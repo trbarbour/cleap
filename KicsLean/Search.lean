@@ -410,4 +410,42 @@ def search {α : Type} [Normalize α] (P : Program α) (k : Nat)
     (budget : Nat := defaultBudget) : SearchResult α :=
   searchRounds P budget (rounds k) ⟨[], .exhaustive, []⟩
 
+/-! ## Display
+
+Kept out of `Core` and `Lifted`, whose definitions must be axiom-free (string functions
+from Lean core use `propext`). -/
+
+instance : ToString ID where
+  toString i := "_" ++ String.intercalate "." ((i.path.reverse).map toString)
+
+namespace N.L
+
+/-- Display a normalised value: a numeral, or `succ`s over an open hole `_p`. -/
+def render : N.L → String
+  | .zero => "0"
+  | .succ n => match toNat? n with
+    | some k => toString (k + 1)
+    | none => "S(" ++ render n ++ ")"
+  | .hole i => toString i
+  | .fail => "fail"
+  | .cut => "cut"
+  | .choice i _ _ => "choice " ++ toString i
+  | .guard g _ x => "guard " ++ toString g ++ " " ++ render x
+
+end N.L
+
+namespace Bool.L
+
+/-- Display a normalised value. -/
+def render : Bool.L → String
+  | .false => "false"
+  | .true => "true"
+  | .hole i => toString i
+  | .fail => "fail"
+  | .cut => "cut"
+  | .choice i _ _ => "choice " ++ toString i
+  | .guard g _ x => "guard " ++ toString g ++ " " ++ render x
+
+end Bool.L
+
 end KicsLean

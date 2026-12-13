@@ -36,9 +36,6 @@ def path : ID → Path
 def child (k : Nat) : ID → ID
   | prog p => prog (k :: p)
 
-instance : ToString ID where
-  toString i := "_" ++ String.intercalate "." ((i.path.reverse).map toString)
-
 end ID
 
 /-- A supply is a path (B3). -/
@@ -164,7 +161,7 @@ def coin (s : Supply) : N.L := .choice s.id (fun _ => .zero) (fun _ => .succ .ze
 /-- A fresh logic variable. -/
 def free {α : Type} [NonDet α] (s : Supply) : α := NonDet.hole s.id
 
-/-! ## Conversions for tests and display -/
+/-! ## Conversions for tests -/
 
 namespace N.L
 
@@ -179,18 +176,6 @@ def toNat? : N.L → Option Nat
   | .succ n => (toNat? n).map (· + 1)
   | _ => none
 
-/-- Display a normalised value: a numeral, or `succ`s over an open hole `_p`. -/
-def render : N.L → String
-  | .zero => "0"
-  | .succ n => match toNat? n with
-    | some k => toString (k + 1)
-    | none => "S(" ++ render n ++ ")"
-  | .hole i => toString i
-  | .fail => "fail"
-  | .cut => "cut"
-  | .choice i _ _ => "choice " ++ toString i
-  | .guard g _ x => "guard " ++ toString g ++ " " ++ render x
-
 end N.L
 
 namespace Bool.L
@@ -200,16 +185,6 @@ def toBool? : Bool.L → Option Bool
   | .false => some Bool.false
   | .true => some Bool.true
   | _ => none
-
-/-- Display a normalised value. -/
-def render : Bool.L → String
-  | .false => "false"
-  | .true => "true"
-  | .hole i => toString i
-  | .fail => "fail"
-  | .cut => "cut"
-  | .choice i _ _ => "choice " ++ toString i
-  | .guard g _ x => "guard " ++ toString g ++ " " ++ render x
 
 end Bool.L
 
