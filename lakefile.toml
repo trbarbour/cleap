@@ -1,0 +1,13 @@
+name = "KicsLean"
+defaultTargets = ["KicsLean", "bench"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "KicsLean"
+
+[[lean_exe]]
+name = "bench"
+root = "Bench"
