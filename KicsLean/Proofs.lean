@@ -12,6 +12,7 @@ Theorems of step 2 (doc/TASK.md):
 4. Fuel monotonicity: `add_mono`, `double_mono`, and also `not_mono`, `half_mono`,
    `isZeroSum_mono`, `ensure_mono`, `unify_mono`, and a whole program (`T4`-shaped,
    `guardedDouble_mono`).
+5. Not proved: as stated it is false for open answers (`theorem5_counterexample`).
 -/
 
 namespace KicsLean
@@ -475,5 +476,30 @@ theorem guardedDouble_eval_stable (c : N.L) {n m : Nat} (h : n ≤ m) {D : Decis
     {v : N.L} (hv : eval D (guardedDouble c n Supply.root) = .value v) :
     eval D (guardedDouble c m Supply.root) = .value v :=
   N.L.eval_mono (guardedDouble_mono c h _) hv
+
+
+/-! ## 5. Exhaustiveness: the brief's statement does not hold with open answers
+
+Theorem 5 of the brief reads: if `searchAt n P` returns `exhaustive`, then every `v` with
+`eval D (P n s₀) = value v` for some `D` is among the answers. With open answers (B12)
+this is false: the program `free` is searched exhaustively and reports the open hole
+`_`, but a map that decides the hole evaluates it to `0`, which is not reported. The
+statement needs "is an instance of some answer" (see REPORT.md). -/
+
+/-- The program `free`. -/
+def freeProgram : Program N.L := fun _ s => free s
+
+/-- The ground value of an outcome, if any. -/
+def Outcome.toNat? : Outcome N.L → Option Nat
+  | .value v => v.toNat?
+  | _ => none
+
+/-- Counterexample to theorem 5 as stated: the round is exhaustive, its only answer is
+the open hole (no ground value), and yet some map evaluates the program to `0`. -/
+theorem theorem5_counterexample :
+    (searchAt freeProgram 3 10).flag = .exhaustive ∧
+    (searchAt freeProgram 3 10).answers.map (fun a => a.value.toNat?) = [none] ∧
+    Outcome.toNat? (eval [(.prog [], .ctor 0)] (freeProgram 3 Supply.root)) = some 0 := by
+  decide
 
 end KicsLean

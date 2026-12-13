@@ -56,9 +56,17 @@ def canonF (D : DecisionMap) : Nat → Path → Path
   | 0, p => p
   | f + 1, p => canonStep D (canonF D f) p
 
+/-- Whether the map holds any alias. -/
+def hasAlias (D : DecisionMap) : Bool :=
+  D.any fun e => match e.2 with
+    | .alias _ => true
+    | .ctor _ => false
+
 /-- The canonical representative of an ID. Alias chains are acyclic by construction
-(`addBind`), so `D.length + 1` alias steps suffice. -/
-def canon (D : DecisionMap) (i : ID) : ID := .prog (canonF D (D.length + 1) i.path)
+(`addBind`), so `D.length + 1` alias steps suffice. Without aliases every ID is its own
+representative, which skips the walk (a large share of the search time otherwise). -/
+def canon (D : DecisionMap) (i : ID) : ID :=
+  if D.hasAlias then .prog (canonF D (D.length + 1) i.path) else i
 
 /-- The decision for the canonical representative of `i`. -/
 def decision (D : DecisionMap) (i : ID) : Option Decision := D.lookup (D.canon i)
