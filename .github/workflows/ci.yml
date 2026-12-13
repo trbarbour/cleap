@@ -1,0 +1,36 @@
+# CI for KicsLean. Each step's requirement is traced in doc/CHECKS.md.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      # C1: forbidden keywords in the sources (TASK.md acceptance, "checked with grep").
+      - name: Check sources for forbidden keywords
+        run: ./scripts/check-forbidden.sh
+
+      # C2: build on the pinned toolchain, warnings are errors, so a `sorry`
+      #     warning or a failing `#guard` test fails the build.
+      # C3: `lake test` runs the `audit` executable (testDriver in lakefile.toml).
+      - name: Build and audit
+        uses: leanprover/lean-action@v1
+        with:
+          build-args: "--wfail"
+          test: true
+          lint: false
+
+      # C4: the checks themselves reject known-bad fixtures.
+      - name: Self-test the checks
+        run: ./scripts/test-checks.sh
