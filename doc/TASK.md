@@ -4,13 +4,13 @@ Dec 13, 2026 · @Timothy Barbour
 
 ## Goal and scope
 
-Build prototype steps 1 and 2 of the design "Logic programming for Lean 4 via the KiCS2 transformation": a hand-lifted core and its search, in plain Lean 4, with search soundness proved and four regression tests passing. The milestone checks the core of the design before any metaprogramming is written.
+Build prototype steps 1 and 2 of the design "Logic programming for Lean 4 via the KiCS2 transformation": a hand-lifted core and its search, in plain Lean 4, with search soundness proved and the regression tests T1–T8 passing. The milestone checks the core of the design before any metaprogramming is written.
 
 Everything is written by hand: no macros, no elaborators, no `MetaM`. Where the design and this brief disagree, follow this brief and record the disagreement in the report. Where neither decides something, choose, keep the choice small and reversible, and record it.
 
 ## Inputs and environment
 
-- **Design document:** `DESIGN.md`, a Markdown export of the design doc, in the repository root. Relevant sections: Meaning, Strictness and termination, The transformation adapted to Lean (Lifted types, Lifted functions, Supply and IDs, Search), and decisions D1–D4, D10–D12, D22, D23, D27.
+- **Design document:** `doc/DESIGN.md`, a Markdown export of the design doc. Relevant sections: Meaning, Strictness and termination, The transformation adapted to Lean (Lifted types, Lifted functions, Supply and IDs, Search), and decisions D1–D4, D10–D12, D22, D23, D27.
 - **Lean:** 4.25.0, pinned in `lean-toolchain`. No Mathlib and no other dependencies; Lean core only.
 - **Layout:** a Lake package `KicsLean` with modules `KicsLean/Core.lean` (IDs, supply, lifted types), `KicsLean/Lifted.lean` (lifted functions), `KicsLean/Search.lean` (denotation and search), `KicsLean/Proofs.lean`, `KicsLean/Tests.lean`, and an executable `bench` for the measurements.
 - **Build:** `lake build` must succeed with no errors and no warnings about `sorry`.
