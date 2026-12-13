@@ -1,0 +1,138 @@
+# Traceability: requirements → decisions → verification
+
+Draft, Dec 13, 2026. Sources: `doc/DESIGN.md` (requirements L1–L12, decisions D1–D27, open questions Q1–Q11, prototype steps 1–7) and `doc/TASK.md` (milestone decisions B1–B15, theorems Th1–Th5, tests T1–T8, measurements M1–M2, acceptance checks).
+
+Verification items used below:
+
+| Id | Item | Source |
+| --- | --- | --- |
+| Th1 | Search soundness per round: every `(v, D)` from `searchAt n P` has `eval D (P n s₀) = value v` | TASK step 2, theorem 1 |
+| Th2 | Search soundness across rounds: every answer of `search k P` is in `answers P` | TASK step 2, theorem 2 |
+| Th3 | `eval` is monotone in the approximation order `⊑` (`cut` below everything) | TASK step 2, theorem 3 |
+| Th4 | Fuel monotonicity: `n ≤ m → f n x ⊑ f m x` (required for `add`, `double`; stated for the rest) | TASK step 2, theorem 4 |
+| Th5 | Per-round exhaustiveness: flag `exhaustive` ⇒ every value of `eval D (P n s₀)` is reported. **Optional** ("if time allows") | TASK step 2, theorem 5 |
+| C1 | `lake build` succeeds with no `sorry` | TASK acceptance |
+| C2 | `grep`: no `partial`, `unsafe`, `implemented_by`, `partial_fixpoint`, `@[extern]` | TASK acceptance |
+| C3 | Every lifted definition structural (no `termination_by` / `decreasing_by`), `#print axioms` empty | TASK step 1 and acceptance |
+| C4 | Theorem axioms limited to `propext`, `Quot.sound`, `Classical.choice` | TASK acceptance |
+| T1–T8 | Regression and coverage tests, as `#guard` in `Tests.lean` | TASK tests |
+| M1 | Round growth under iterative deepening (Q2) | TASK measurements |
+| M2 | `Unit → T` versus `Thunk T` for suspended children (Q6) | TASK measurements |
+
+Coverage levels: **Full** means the milestone verifies the requirement as far as it applies to hand-lifted first-order code; **Partial** means some clauses are verified; **None** means nothing in the milestone verifies it; **Later** names the prototype step whose plan covers it; **Gap** means no planned step names a test or theorem for it.
+
+## 1. Requirements L1–L12
+
+| Req | Decisions serving it | Milestone B-items | Verified in milestone by | Coverage | Later / gaps |
+| --- | --- | --- | --- | --- | --- |
+| L1 Conservative | D6, D7 | — | — | **None** | Step 3 (scoped `<\|>`, skeletons). **G1:** no planned test that existing programs keep syntax, typing, meaning *and performance*; DESIGN only reports `<\|>` scoping as "tested" during review. |
+| L2 Minimal | D1, D7, D10, D24 | B6, B8 | Choice: T1, T2, T7. Logic variables: T3–T6. Unification: T4–T6. Failure: only through a disagreeing `bind` (T4–T6). | **Partial** | Encapsulated search: step 7 (D24). **G2:** no test uses an explicit `fail` node. Minimality itself is a review criterion, not testable. |
+| L3 Totality kept | D3, D4, D11, D20 | B1, B9, B14 | C2, C3; fuel `cut` behaviour T3, T4 | **Full** (for hand-written code) | Generated code: step 3 must re-run C2/C3 on generated declarations. Tier 2 (D20): step 4. |
+| L4 Declarative meaning | D6, D12, D13, D14, D16, D18, D19, D22, D23, D24, D27 | B10–B13, B15 | Soundness: Th1, Th2. Union over fuel justified by Th3 + Th4 (add, double only). Once-only reporting: T8. Flag: T1–T8. | **Partial** | Adequacy theorems (D22): step 3. Undecided label: step 5. **G3:** "complete in the limit" has no planned theorem in any step; Th5 (per-round exhaustiveness) is optional. **G4:** Th4 only required for `add`, `double`; `half`, `isZeroSum`, `not`, `unify` may be left unproved. |
+| L5 Call-time choice | D1, D11, D24, D27 | B3 | T1 (`double coin` → 0, 2) against T2 (`add coin coin` → 0, 1, 1, 2) | **Full** (first-order) | Supply at application (D27): out of scope here; no step of the prototype plan names it. **G5:** no planned test of the `let f := fun _ => coin; f () + f ()` example. Capsules (D24): step 7. |
+| L6 Demand-driven branching | D1, D2, D10 | B5, B9 | Pull-tabbing: T7. Narrowing a hole when inspected: T3–T6. | **Partial** | **G6:** no test that an *uninspected* choice or failure does not branch, e.g. a lifted `const zero coin` giving one answer, or `const zero fail` giving 0 (DESIGN "Strict evaluation doesn't change the meaning"). |
+| L7 Search independent of evaluation | D25 | B14 (BFS only) | — | **None** | DFS, iterative deepening, parallel: step 7. **G7:** no planned test that all strategies yield the same answer multiset on the same tree. |
+| L8 Reuse of Lean definitions | D8, D9, D20, D21 | — | — | **None** (out of scope) | Step 4 (`Nat.gcd`, division, tier 1). No named tests yet. |
+| L9 Kernel-checked | D3, D5, D13, D14, D17, D18 | — | C2, C3, C4 | **Full** (for hand-written code) | Generated output (D5): step 3. Checker soundness (D14): step 5. |
+| L10 Cost | D4, D9, D11 | B1 | M1, M2 (measured only) | **Partial** | **G8:** no acceptance threshold, and nothing compares lifted deterministic code with plain Lean speed. Determinism analysis (D11): no step names it. Q9: step 5. |
+| L11 Types and proofs deterministic | D21, D26 | — | — | **None** | Steps 3–4. **G9:** no planned test that a logic value cannot reach a type index or proof (tier 3 rejection messages). |
+| L12 Extensible constraint domains | D9, D13, D15, D16, D17, D19 | B6 (`atom` stub only) | — | **None** (out of scope) | Step 5 ("each theory added only through `Theory`"); step 6 (CHR). |
+
+## 2. Milestone decisions B1–B15
+
+| B | Refines | Verified by | Notes |
+| --- | --- | --- | --- |
+| B1 `Susp := Unit → α` | D4, Q6 | C3 (structural through `l ()`), M2 | |
+| B2 `Path := List Nat`, `prog` namespace only | D11 | T2, T3 | Solver namespace and cached hash deferred. |
+| B3 Supply split discipline | D11, L5 | T1, T2, T3 | |
+| B4 Variable owns ID subtree | D11 | T3 (ID-collision regression), T4 | |
+| B5 Binary decisions, hole narrows to `choice` with its own ID | D10, L6 | T3–T6 | Types with more than two constructors deferred; no planned test. |
+| B6 `Constraint := bind \| atom` stub | D10, D13 | T4–T6 | Disagreeing `bind` fails the branch: exercised implicitly in T4–T6, no dedicated test. |
+| B7 Guard asserted once per path | DESIGN "Guards carry IDs" | — | **G10:** untested. With `bind`-only constraints a repeated assertion is idempotent, so the behaviour is invisible in answers; it could be checked by counting assertions, or a test where pull-tabbing copies a guard (e.g. `double` of a guarded value). |
+| B8 `=:=` spine-first; hole–hole is `alias`; no occurs check | D10 | T4, T5b, T6 | **G11:** no test unifies two holes, so `alias` is never exercised. Occurs check: note only. |
+| B9 Fuel 0 expands a hole once into `cut` children | D3 | T3, T4 thresholds | |
+| B10 `DecisionMap` as association list | (proof convenience) | Th1 | |
+| B11 `Outcome := value \| fail \| cut \| need` | DESIGN "The denotation" | Th1, Th3 | |
+| B12 Normalised answers; partial `_p` allowed; `cut` answers dropped; multiset | D23, L4 | T2, T3 (duplicates), T3/T4 (cut answers dropped) | **G12:** no test produces a partial answer containing an undecided hole `_p`. |
+| B13 `searchAt` and rounds 1, 2, 4, … with dedup by path | D23 | T8, Th2 | |
+| B14 BFS structural on a node budget; exhausted budget ⇒ `cut` | L3, L7 | — | **G13:** no test exhausts the node budget. |
+| B15 Flag `exhaustive \| cut` (`undecided` unreachable) | D12 | T1–T8; Th5 (optional) | |
+
+## 3. Tests and theorems → what they verify (reverse view)
+
+| Item | Requirements | Decisions | B-items |
+| --- | --- | --- | --- |
+| T1 `double coin` | L5, L6 | D1, D11, D12 | B3, B12, B15 |
+| T2 `add coin coin` | L5 | D11 | B2, B3, B12 |
+| T3 `add free coin` at 3 | L3, L6 | D3, D11, D12 | B2–B5, B9, B12 |
+| T4 `x + x =:= 4` | L2, L4, L6 | D3, D10, D12 | B4–B9, B12 |
+| T5 `half` | L6 | D3 (flattening) | B5, B8, B9 |
+| T6 `isZeroSum` | L6 | D3 (fuel-indexed matcher) | B5, B8 |
+| T7 `not (choice …)` | L6 | D1 | B5 |
+| T8 `search 8` on T3 | L4 | D23 | B13 |
+| Th1, Th2 | L4 | D12, D23 (and D14 in miniature) | B10, B11, B13 |
+| Th3, Th4 | L4 | D3, D22 (monotonicity half) | B9, B11 |
+| Th5 | L4 | D12 | B15 |
+| C1–C4 | L3, L9 | D3, D5 | B1 |
+| M1 | L10 | D3 (Q2) | B13 |
+| M2 | L10 | D4 (Q6) | B1 |
+
+## 4. Decisions D1–D27 in the milestone
+
+| D | Serves | Milestone | Verified by / deferred to |
+| --- | --- | --- | --- |
+| D1 Pull-tabbing | L2, L5, L6 | Yes | T1, T2, T7 |
+| D2 Lifted type per inductive | L6 | By hand | Compiles (C1); generation in step 3 |
+| D3 Fuel recursion, matchers, flattening | L3, L9 | Yes | C3, T5, T6, M1 |
+| D4 Strict + `Susp` | L3, L10 | Yes | C3, M2 |
+| D5 Elaborator / `MetaM` only | L9 | No | Step 3 |
+| D6 Skeletons | L1, L4 | No | Step 3 |
+| D7 Scoped `<\|>` | L1, L2 | No | Step 3 (see G1) |
+| D8 Case-tree lifting | L8 | No | Step 3 |
+| D9 Native numbers / theory terms | L8, L10, L12 | No | Step 5 |
+| D10 `=:=` binds IDs | L2, L6 | Yes (no numbers) | T4–T6; G11 |
+| D11 IDs and supply | L3, L5, L10 | Partly (no hash, no solver namespace, no determinism analysis) | T1–T4 |
+| D12 Three-valued flag | L4 | Two values | T1–T8, Th5 |
+| D13 Checked steps | L4, L9, L12 | `bind` only | Step 5 |
+| D14 One soundness theorem over `checkStep` | L4, L9 | Analogue for `bind` | Th1; full form step 5 |
+| D15 Initial theories | L12 | No | Step 5 |
+| D16 Nonlinear narrowing, ℕ subtraction/division | L4, L12 | No | Step 5 |
+| D17 CHR engine | L9, L12 | No | Step 6 |
+| D18 No meta-logical primitives | L4, L9 | Trivially (none written) | Step 6 |
+| D19 Guards only steer | L4, L12 | No | Step 6 |
+| D20 Tier 2 / tier 3 | L3, L8 | No | Step 4 |
+| D21 Proof-carrying types | L8, L11 | No | Step 4 |
+| D22 Adequacy + monotonicity | L4 | Monotonicity only | Th3, Th4; adequacy step 3 |
+| D23 Report once | L4 | Yes | T8, Th2 |
+| D24 Set functions | L2, L4, L5 | No | Step 7 |
+| D25 Parallel search | L7 | No | Step 7 |
+| D26 `free` at indexed types | L11 | No | No step names it (Q1) |
+| D27 Supply at application | L4, L5 | No (out of scope, though TASK lists it as relevant) | No step names it (G5) |
+
+## 5. Gaps and inconsistencies
+
+Gaps (no planned test or theorem):
+
+- **G1** L1: no test of conservativity, including unchanged performance of ordinary Lean code.
+- **G2** L2: explicit `fail` never appears in a test.
+- **G3** L4: completeness in the limit has no theorem anywhere; per-round exhaustiveness (Th5) is optional.
+- **G4** L4: fuel monotonicity required only for `add` and `double`.
+- **G5** L5/D27: supply-at-application and the `f () + f ()` example are in no prototype step.
+- **G6** L6: no test that an uninspected choice or failure does not branch.
+- **G7** L7: no test that strategies agree.
+- **G8** L10: no threshold and no comparison with plain Lean; the determinism analysis is in no step.
+- **G9** L11: no test that tier 3 rejects logic values in types or proofs.
+- **G10** B7: once-per-path guard assertion untested.
+- **G11** B8: hole–hole `alias` untested.
+- **G12** B12: partial answers with `_p` untested.
+- **G13** B14: node-budget exhaustion untested.
+- D26 and D27 are assigned to no prototype step.
+
+Cheap additions for this milestone, if wanted (G2, G6, G10–G13): `const zero coin` → 0 exhaustive; `const zero fail` → 0; `let x := free; let y := free; guard (x =:= y); guard (x =:= 1); y` → 1 (alias); `let x := free; guard (isZeroSum x x =:= false); x` at low fuel → a partial answer `succ _p`; a query with a node budget of 1 → flag `cut`.
+
+Inconsistencies in TASK.md that affect tracing:
+
+- "four regression tests" in the goal, but eight tests T1–T8.
+- T4 and T5 each name several rows or queries under one id; sub-ids (T4a–c, T5a–b) would make results traceable.
+- D27 is listed among the relevant decisions but is out of scope.
+- `DESIGN.md` is said to be in the repository root; it is in `doc/`.
