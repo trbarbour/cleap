@@ -1,0 +1,56 @@
+# Build and CI checks
+
+How the KicsLean package is built and which automated checks guard it, each traced to the requirement that needs it. Requirements are from `doc/DESIGN.md` (L1–L12, D1–D27) and `doc/TASK.md` (acceptance criteria, "AC").
+
+## Package
+
+| Item | Choice | Traces to |
+| --- | --- | --- |
+| Toolchain | `lean-toolchain` pins `leanprover/lean4:v4.25.0` | TASK "Inputs and environment" |
+| Dependencies | None; Lean core only | TASK "Inputs and environment" |
+| Library `KicsLean` | Modules `Core`, `Lifted`, `Search`, `Proofs`, `Tests`; the root module imports all of them, so `lake build` runs the `#guard` tests | TASK "Layout", AC 1 |
+| Executable `bench` | Root `Bench.lean`, for M1 and M2 | TASK "Layout", "Measurements" |
+| Executable `audit` | Root `Audit/Main.lean`; Lake's `testDriver`, so `lake test` runs it | C3 below |
+| Library `AuditFixtures` | Deliberately bad declarations; not a default target | C4 below |
+| Options | `autoImplicit = false`, `relaxedAutoImplicit = false` | Compile-time error detection: a misspelt variable is an error, not a new implicit argument |
+
+## Checks
+
+CI (`.github/workflows/ci.yml`) runs these on every push to `main` and every pull request. Each can be run locally with the same command.
+
+| # | Check | Command | Fails on | Traces to |
+| --- | --- | --- | --- | --- |
+| C1 | Text check of the sources | `scripts/check-forbidden.sh` | The words `sorry`, `admit`, `partial`, `unsafe`, `implemented_by`, `partial_fixpoint`, `extern`, `native_decide`, `termination_by`, `decreasing_by` anywhere in `KicsLean*.lean` or `Bench*.lean`, comments included | AC 2 ("checked with grep"), AC 3, L3, L9 |
+| C2 | Strict build | `lake build --wfail` | Any error or warning, including "declaration uses `sorry`" and a failing `#guard` | AC 1, L9 |
+| C3 | Semantic audit | `lake test` (= `lake exe audit`) | Rules R1–R8 below, on every declaration in modules under `KicsLean` and `Bench` | AC 2, AC 3, AC 4, L3, L9 |
+| C4 | Self-test of C1 and C3 | `scripts/test-checks.sh` | C1 accepting `AuditFixtures/Bad.lean`, or C3's report on the fixtures differing from `AuditFixtures/expected-audit.txt` | Guards C1 and C3 against passing vacuously |
+
+### Audit rules (C3)
+
+| Rule | Rejects | Traces to |
+| --- | --- | --- |
+| R1 | `unsafe` declarations | L9, AC 2 |
+| R2 | `partial def` (an `opaque` with an `_unsafe_rec` companion) and any other partial declaration | L3, AC 2 |
+| R3 | `@[implemented_by]` | L9, AC 2 |
+| R4 | `@[extern]` | AC 2 |
+| R5 | Axioms declared by the package | L9 |
+| R6 | Definitions using `WellFounded.fix` or `Lean.Order.fix` (well-founded recursion, `partial_fixpoint`) | L3, D3, AC 3 |
+| R7 | Dependence on any axiom other than `propext`, `Quot.sound`, `Classical.choice`; this catches `sorryAx` and `native_decide`'s `Lean.ofReduceBool` | AC 4 |
+| R8 | Any axiom at all in a non-theorem declaration of `KicsLean.Core` or `KicsLean.Lifted` | AC 3 ("`#print axioms` reports no axioms for any lifted definition") |
+
+The audit fails if it finds no declarations at all, so a wrong module list cannot pass vacuously.
+
+## Design choices
+
+**Text check and semantic audit, not one or the other.** TASK.md asks for a `grep`, which is simple and catches the keywords wherever they appear, but it can't see a `sorry` introduced by a tactic or macro, an axiom reached through a helper, or well-founded recursion that Lean chose without `termination_by`. The audit inspects what the kernel received and catches those, but it can't see source-level intent such as a comment. Each covers the other's gaps, so both run.
+
+**Own audit tool rather than `lean-action`'s `axiom-audit` option.** The upstream option audits only the package's root namespace, while the lifted types are named `N.L`, `Bool.L` and so on, outside any `KicsLean` namespace. Its README warns it needs a recent enough Lean, untested here on 4.25, and it checks axioms only. The local tool selects declarations by module, which matches the layout, and also enforces R1–R6 and R8.
+
+**Warnings as errors (`--wfail`).** Lean reports `sorry` only as a warning. Making every warning fatal catches it at build time and keeps the build clean of linter warnings too. If a specific linter proves noisy, it can be turned off by name in `lakefile.toml` rather than dropping `--wfail`.
+
+**Golden-file self-test.** The fixtures' expected report is stored verbatim, so any change in what the audit reports, including a rule that stops firing, fails CI. The file is tied to Lean 4.25.0's auxiliary names (for example `_proof_1_1`) and must be regenerated when the toolchain changes: `lake exe audit --axiom-free AuditFixtures.AxiomFree AuditFixtures 2> AuditFixtures/expected-audit.txt`.
+
+## Not yet covered
+
+- Kernel replay with `leanchecker`: bundled only from Lean 4.28; on 4.25 it would mean building the external `lean4checker`. Worth adding if the toolchain moves.
+- "Every lifted definition is structural" is enforced by R6 for all definitions in the package. Search (B14) and the bench are expected to be structural too, so this is not narrowed to the lifted modules.
