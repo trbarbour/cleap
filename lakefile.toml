@@ -1,6 +1,11 @@
+# KicsLean: prototype steps 1-2 of doc/DESIGN.md, as briefed in doc/TASK.md.
+# Lean core only: no dependencies (TASK.md, "Inputs and environment").
 name = "KicsLean"
+version = "0.1.0"
 defaultTargets = ["KicsLean", "bench"]
+testDriver = "audit"
 
+# Strict elaboration: no implicit binders introduced by typos.
 [leanOptions]
 autoImplicit = false
 relaxedAutoImplicit = false
@@ -8,6 +13,17 @@ relaxedAutoImplicit = false
 [[lean_lib]]
 name = "KicsLean"
 
+# M1 and M2 measurements (TASK.md, "Tests and measurements").
 [[lean_exe]]
 name = "bench"
 root = "Bench"
+
+# Semantic audit of the compiled environment; see doc/CHECKS.md.
+# Deliberately bad declarations that the self-test expects the audit to reject.
+[[lean_lib]]
+name = "AuditFixtures"
+
+[[lean_exe]]
+name = "audit"
+root = "Audit.Main"
+supportInterpreter = true
