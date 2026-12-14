@@ -123,11 +123,11 @@ theorem build_stable (hD : D.WellScoped) {r : ID → Nat} (hr : IsRank D r)
 /-- The valuation of a well-scoped map. -/
 def model (D : DecisionMap) : Valuation := D.build (D.length + 1)
 
-/-- **U3.** Every well-scoped map is satisfied by some coherent valuation. -/
-theorem exists_model (hD : D.WellScoped) : ∃ σ, Coherent σ ∧ (σ ⊨ D) := by
+/-- The model of a well-scoped map is coherent and satisfies the map. -/
+theorem model_spec (hD : D.WellScoped) : Coherent D.model ∧ (D.model ⊨ D) := by
   obtain ⟨r₀, hr₀⟩ := hD.acyclic
   obtain ⟨r, hr, hb⟩ := exists_bounded_rank hr₀
-  refine ⟨D.model, ?_, ?_⟩
+  refine ⟨?_, ?_⟩
   · intro i t ht
     simp only [model] at ht ⊢
     rcases hl : D.lookup (D.canon i) with _ | ⟨k, a⟩ | j
@@ -155,6 +155,16 @@ theorem exists_model (hD : D.WellScoped) : ∃ σ, Coherent σ ∧ (σ ⊨ D) :=
       have hfix := canon_fix hD (hD.keys _ he) (by simp [lookup_of_mem hD.nodup he])
       simp only [Decision.holds, model, build, hfix, lookup_of_mem hD.nodup he]
       simp [GTerm.ctorIs, GTerm.index, GTerm.arity, GTerm.args]
+
+/-- **U3.** Every well-scoped map is satisfied by some coherent valuation. -/
+theorem exists_model (hD : D.WellScoped) : ∃ σ, Coherent σ ∧ (σ ⊨ D) :=
+  ⟨D.model, model_spec hD⟩
+
+/-- The model gives an undecided in-scope ID constructor 0 with no arguments. -/
+theorem model_undecided (hD : D.WellScoped) {c : ID} (hs : D.ScopedIn c)
+    (hl : D.lookup c = none) : D.model c = .app 0 [] := by
+  have hfix := canon_fix hD hs (by simp [hl])
+  simp only [model, build, hfix, hl]
 
 end Model
 

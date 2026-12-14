@@ -530,6 +530,196 @@ theorem Bool.L.children_wellScoped (hM : MergeSpec) (hD : D.WellScoped) {Γ : Sc
 
 end Simulate
 
+
+
+/-! ### G10 is preserved by narrowing
+
+Narrowing a hole in scope gives a choice whose branches are good when the continuation
+keeps goodness under the extended scope: the argument holes it introduces are in scope
+under the branch's decision. -/
+
+theorem InScope.cons {Γ : Scope} (e : ID × Nat) : ∀ {i : ID}, InScope Γ i → InScope (e :: Γ) i
+  | .prog _, _ => trivial
+  | .arg _ _, ⟨hp, a, hm, ht⟩ => ⟨InScope.cons e hp, a, List.mem_cons_of_mem _ hm, ht⟩
+
+theorem N.L.narrow_good {Γ : Scope} {i : ID} (hi : InScope Γ i) {k : N.L → N.L}
+    (hk : ∀ a x, N.L.Good ((i, a) :: Γ) x → N.L.Good ((i, a) :: Γ) (k x)) :
+    N.L.Good Γ (N.L.narrow i k) := by
+  refine .choice hi fun q a h => ?_
+  match q, h with
+  | 0, h => cases h; exact hk _ _ .zero
+  | 1, h =>
+    cases h
+    exact hk _ _ (.succ (.hole ⟨InScope.cons _ hi, 1, List.mem_cons_self, Nat.zero_lt_one⟩))
+
+theorem Bool.L.narrow_good {Γ : Scope} {i : ID} (hi : InScope Γ i) {k : Bool.L → Bool.L}
+    (hk : ∀ a x, Bool.L.Good ((i, a) :: Γ) x → Bool.L.Good ((i, a) :: Γ) (k x)) :
+    Bool.L.Good Γ (Bool.L.narrow i k) := by
+  refine .choice hi fun q a h => ?_
+  match q, h with
+  | 0, h => cases h; exact hk _ _ .false
+  | 1, h => cases h; exact hk _ _ .true
+
+/-! ## Normal forms and S3
+
+A value `probe` returns has only constructors and holes at undecided in-scope IDs. The
+model of the map (U3) gives each such hole constructor 0, which decodes, so every value
+has an instance under the model. -/
+
+section NormalForm
+
+variable {D : DecisionMap}
+
+/-- Normal forms of `N.L` under `D`. -/
+inductive N.L.NF (D : DecisionMap) : N.L → Prop
+  | zero : N.L.NF D .zero
+  | succ {x : N.L} : N.L.NF D x → N.L.NF D (.succ x)
+  | hole {c : ID} : D.ScopedIn c → D.lookup c = none → N.L.NF D (.hole c)
+
+/-- Normal forms of `Bool.L` under `D`. -/
+inductive Bool.L.NF (D : DecisionMap) : Bool.L → Prop
+  | false : Bool.L.NF D .false
+  | true : Bool.L.NF D .true
+  | hole {c : ID} : D.ScopedIn c → D.lookup c = none → Bool.L.NF D (.hole c)
+
+theorem N.L.resolve_nf (hD : D.WellScoped) :
+    ∀ f i {a : N.L}, D.ScopedIn (D.canon i) → N.L.resolve D f i = .value a → N.L.NF D a
+  | 0, _, _, _, h => by simp [N.L.resolve] at h
+  | f + 1, i, a, hs, h => by
+    obtain ⟨r₀, hr₀⟩ := hD.acyclic
+    obtain ⟨r, hr, hb⟩ := exists_bounded_rank hr₀
+    rcases hl : D.lookup (D.canon i) with _ | ⟨k, a'⟩ | j
+    · simp [N.L.resolve, hl] at h; subst h; exact .hole hs hl
+    · simp only [N.L.resolve] at h
+      split at h
+      · rename_i hx; rw [hl] at hx; cases hx
+      · cases h; exact .zero
+      · rename_i hx
+        rw [hl] at hx; cases hx
+        cases hp : N.L.resolve D f (i.child 0) with
+        | value a'' =>
+          rw [hp] at h; simp [Probe.map] at h; subst h
+          refine .succ (N.L.resolve_nf hD f (i.child 0) ?_ hp)
+          have hs' : D.ScopedIn (.arg 0 (D.canon i)) :=
+            ⟨hD.keys _ (lookup_mem hl), 1, 1, lookup_mem hl, Nat.zero_lt_one⟩
+          simp only [ID.child]
+          rw [canon_arg_decided hD hl Nat.zero_lt_one]
+          exact (canon_scoped hD hr hb hs').1
+        | _ => rw [hp] at h; simp [Probe.map] at h
+      · cases h
+    · exact absurd hl (lookup_canon_ne_alias hD i j)
+
+theorem N.L.probe_nf (hD : D.WellScoped) {Γ : Scope} {t : N.L} (ht : N.L.Good Γ t) :
+    ScopeIn D Γ → ∀ {a : N.L}, N.L.probe D t = .value a → N.L.NF D a := by
+  induction ht with
+  | zero => intro _ a h; simp [N.L.probe] at h; subst h; exact .zero
+  | succ _ ih =>
+    intro hΓ a h
+    simp only [N.L.probe] at h
+    cases hp : N.L.probe D _ with
+    | value a' => rw [hp] at h; simp [Probe.map] at h; subst h; exact .succ (ih hΓ hp)
+    | _ => rw [hp] at h; simp [Probe.map] at h
+  | @choice Γ i ars alts hi _ ih =>
+    intro hΓ a h
+    simp only [N.L.probe] at h
+    split at h
+    · cases h
+    · rename_i d hl
+      split at h
+      · rename_i k hp
+        cases d with
+        | alias _ => simp [Decision.pick] at hp
+        | ctor k' a' =>
+          simp only [Decision.pick] at hp
+          split at hp
+          · rename_i hars
+            cases hp
+            refine ih k a' hars ?_ h
+            intro p b hpb
+            rcases List.mem_cons.mp hpb with he | hpb
+            · obtain ⟨rfl, rfl⟩ := Prod.mk.inj he; exact ⟨k, hl⟩
+            · exact hΓ _ _ hpb
+          · cases hp
+      · cases h
+  | fail => intro _ _ h; simp [N.L.probe] at h
+  | @hole Γ i hi =>
+    intro hΓ a h
+    simp only [N.L.probe] at h
+    exact N.L.resolve_nf hD _ i (Reach.scoped_canon hD rfl (hi.reach hΓ)) h
+  | @guard Γ g c x hg _ ih =>
+    intro hΓ a h
+    simp only [N.L.probe] at h
+    split at h
+    · exact ih hΓ h
+    · cases h
+    · cases h
+  | cut => intro _ _ h; simp [N.L.probe] at h
+
+theorem Bool.L.probe_nf (hD : D.WellScoped) {Γ : Scope} {t : Bool.L} (ht : Bool.L.Good Γ t) :
+    ScopeIn D Γ → ∀ {a : Bool.L}, Bool.L.probe D t = .value a → Bool.L.NF D a := by
+  induction ht with
+  | false => intro _ a h; simp [Bool.L.probe] at h; subst h; exact .false
+  | true => intro _ a h; simp [Bool.L.probe] at h; subst h; exact .true
+  | @choice Γ i ars alts hi _ ih =>
+    intro hΓ a h
+    simp only [Bool.L.probe] at h
+    split at h
+    · cases h
+    · rename_i d hl
+      split at h
+      · rename_i k hp
+        cases d with
+        | alias _ => simp [Decision.pick] at hp
+        | ctor k' a' =>
+          simp only [Decision.pick] at hp
+          split at hp
+          · rename_i hars
+            cases hp
+            refine ih k a' hars ?_ h
+            intro p b hpb
+            rcases List.mem_cons.mp hpb with he | hpb
+            · obtain ⟨rfl, rfl⟩ := Prod.mk.inj he; exact ⟨k, hl⟩
+            · exact hΓ _ _ hpb
+          · cases hp
+      · cases h
+  | fail => intro _ _ h; simp [Bool.L.probe] at h
+  | @hole Γ i hi =>
+    intro hΓ a h
+    simp only [Bool.L.probe, Bool.L.resolve] at h
+    have hs := Reach.scoped_canon hD rfl (hi.reach hΓ)
+    split at h
+    · rename_i hl; cases h; exact .hole hs hl
+    · cases h; exact .false
+    · cases h; exact .true
+    · cases h
+  | @guard Γ g c x hg _ ih =>
+    intro hΓ a h
+    simp only [Bool.L.probe] at h
+    split at h
+    · exact ih hΓ h
+    · cases h
+    · cases h
+  | cut => intro _ _ h; simp [Bool.L.probe] at h
+
+theorem N.L.nf_instance (hD : D.WellScoped) {a : N.L} (h : N.L.NF D a) :
+    ∃ v, N.L.sem D.model a = .value v := by
+  induction h with
+  | zero => exact ⟨0, rfl⟩
+  | succ _ ih => obtain ⟨v, hv⟩ := ih; exact ⟨v + 1, by simp [N.L.sem, hv, Sem.map]⟩
+  | hole hs hl =>
+    exact ⟨0, by simp [N.L.sem, model_undecided hD hs hl, N.L.decode, Sem.ofOption]⟩
+
+theorem Bool.L.nf_instance (hD : D.WellScoped) {a : Bool.L} (h : Bool.L.NF D a) :
+    ∃ v, Bool.L.sem D.model a = .value v := by
+  cases h with
+  | false => exact ⟨_, rfl⟩
+  | true => exact ⟨_, rfl⟩
+  | hole hs hl =>
+    exact ⟨Bool.false, by simp [Bool.L.sem, model_undecided hD hs hl, Bool.L.decode,
+      Sem.ofOption]⟩
+
+end NormalForm
+
 /-! ## Types with a complete search
 
 What C1 and W3 need of a lifted type, per node. Instances: `N.L` and `Bool.L`. -/
@@ -549,6 +739,10 @@ class Completes (α : Type) (β : outParam Type) [Normalize α] [Semantics α β
     D.WellScoped → Coherent σ → (σ ⊨ D) → Semantics.sem σ t = .value v →
     (∃ a, Normalize.probe D t = .value a) ∨
     ∃ D', D' ∈ children D (Normalize.probe D t) ∧ D'.WellScoped ∧ (σ ⊨ D')
+  /-- A value of a good term under a well-scoped map has an instance (S3, one node). -/
+  has_instance : ∀ {D : DecisionMap} {t a : α}, Good t → D.WellScoped →
+    Normalize.probe D t = .value a → ∃ (σ : Valuation) (v : β), Coherent σ ∧ (σ ⊨ D) ∧
+      Instance σ a v
 
 theorem ScopeIn.nil (D : DecisionMap) : ScopeIn D [] := fun _ _ h => by cases h
 
@@ -560,6 +754,9 @@ instance : Completes N.L Nat where
   children_ws hM _ _ ht hD := N.L.children_wellScoped hM hD ht (ScopeIn.nil _)
   simulate hM _ _ _ _ ht hD hc hs hv :=
     N.L.simulate hM hD hc hs ht _ (ScopeIn.nil _) (ScopeSat.nil _) hv
+  has_instance ht hD h :=
+    let ⟨v, hv⟩ := N.L.nf_instance hD (N.L.probe_nf hD ht (ScopeIn.nil _) h)
+    ⟨_, v, (model_spec hD).1, (model_spec hD).2, hv⟩
 
 instance : Completes Bool.L Bool where
   Good := Bool.L.Good []
@@ -567,6 +764,9 @@ instance : Completes Bool.L Bool where
   children_ws hM _ _ ht hD := Bool.L.children_wellScoped hM hD ht (ScopeIn.nil _)
   simulate hM _ _ _ _ ht hD hc hs hv :=
     Bool.L.simulate hM hD hc hs ht _ (ScopeIn.nil _) (ScopeSat.nil _) hv
+  has_instance ht hD h :=
+    let ⟨v, hv⟩ := Bool.L.nf_instance hD (Bool.L.probe_nf hD ht (ScopeIn.nil _) h)
+    ⟨_, v, (model_spec hD).1, (model_spec hD).2, hv⟩
 
 /-- The root of every search is well-scoped. -/
 theorem DecisionMap.wellScoped_nil : DecisionMap.WellScoped [] where
@@ -735,6 +935,23 @@ theorem searchAt_answers_good (hM : MergeSpec) (P : Program α) (n budget : Nat)
       (σ ⊨ a.map) → Instance σ a.value v → answers P v :=
   fun a ha => searchAt_answers P n budget (Completes.good_scoped hG) a ha
     (searchAt_wellScoped hM P n budget hG a ha)
+
+/-- **S3 (soundness, part two).** Every answer a round of a good program reports has an
+instance: a coherent `σ ⊨ D` and a `v` with `v = a[σ]`, which is then an answer of the
+program (S2). -/
+theorem searchAt_has_instance (hM : MergeSpec) (P : Program α) (n budget : Nat)
+    (hG : Completes.Good (P n Supply.root)) :
+    ∀ a ∈ (searchAt P n budget).answers, ∃ (σ : Valuation) (v : β), Coherent σ ∧
+      (σ ⊨ a.map) ∧ Instance σ a.value v ∧ answers P v := by
+  intro a ha
+  have he := searchAt_sound P n budget a ha
+  have hp : Normalize.probe a.map (P n Supply.root) = .value a.value := by
+    simp only [eval] at he
+    cases hq : Normalize.probe a.map (P n Supply.root) <;> rw [hq] at he <;>
+      simp_all [Probe.toOutcome]
+  have hws := searchAt_wellScoped hM P n budget hG a ha
+  obtain ⟨σ, v, hc, hs, hv⟩ := Completes.has_instance hG hws hp
+  exact ⟨σ, v, hc, hs, hv, searchAt_answers_good hM P n budget hG a ha σ v hc hs hv⟩
 
 /-- **C1 (per-round completeness).** If round `n` of a good program is exhaustive, every
 coherent `σ` and `v` with `sem σ (P n s₀) = value v` have a reported answer `(a, D)` with
