@@ -561,8 +561,300 @@ theorem step_alias (hD : D.WellScoped) {i j : ID} (hi : D.Reach [] i) (hj : D.Re
     · exact absurd hl2 (hnj y)
   · exact absurd hl1 (hni x)
 
+/-! ## M1: the merge case (step 2d)
+
+Aliasing two different, decided canonical IDs `ci`, `cj` with the same constructor
+aliases their argument holes pairwise, each by a recursive `addAliasF` on the map the
+earlier pairs built (C2). The proof (`aliasSpec`) is an induction on the fuel, with the
+specification of one aliasing step (`AliasSpec`) as the induction statement.
+
+The fuel is bounded through the *ancestors* of the recursion: the list `A` of decided
+canonical IDs that the current call is merging below. Every rank of the current map puts
+the current canonical ID strictly below each ancestor, so the ancestors are distinct
+`ctor` keys; merging adds only `alias` entries (`addAliasF_aliasOnly`), so there are never
+more ancestors than `ctor` entries in the original map. The fuel `D.length + 1` of
+`addBind` is therefore never exhausted on a well-scoped map (doc/TASK-2d.md, M1). -/
+
+section Merge
+
+/-- In a well-scoped map, an in-scope ID is reachable. -/
+theorem ScopedIn.reach (hD : D.WellScoped) : ∀ {i : ID}, D.ScopedIn i → D.Reach [] i
+  | .prog _, _ => trivial
+  | .arg t p, ⟨hp, k, a, hm, ht⟩ => by
+    refine ⟨ScopedIn.reach hD hp, .inl ⟨k, a, ?_, ht⟩⟩
+    have hl := lookup_of_mem hD.nodup hm
+    simp only [decision, canon_fix hD hp (by simp [hl]), hl]
+
+/-- Canonicalising an in-scope ID does not raise its rank, for every rank of the map. -/
+theorem canon_le_rank (hD : D.WellScoped) {r : ID → Nat} (hr : IsRank D r) {j : ID}
+    (hj : D.ScopedIn j) : r (D.canon j) ≤ r j := by
+  have h1 := chain_stable hD hr (max (r j + 1) (D.length + 1)) j (by omega) hj
+  have h2 := canonF_stable hD (max (r j + 1) (D.length + 1)) j (by omega)
+  rw [canon_eq, ← h2]
+  exact h1.2.2.2
+
+theorem IsRank.mono {D' : DecisionMap} {r : ID → Nat} (h : Extends D' D) (hr : IsRank D' r) :
+    IsRank D r := by
+  obtain ⟨e, rfl⟩ := h
+  exact ⟨fun i j hm => hr.1 i j (List.mem_append_right _ hm),
+    fun i k a hm => hr.2 i k a (List.mem_append_right _ hm)⟩
+
+/-- `D'` is `D` with `alias` entries added in front. -/
+def AliasOnly (D' D : DecisionMap) : Prop :=
+  ∃ e : DecisionMap, D' = e ++ D ∧ ∀ x ∈ e, ∃ j, x.2 = Decision.alias j
+
+theorem AliasOnly.refl (D : DecisionMap) : AliasOnly D D := ⟨[], rfl, by simp⟩
+
+theorem AliasOnly.trans {D₁ D₂ D₃ : DecisionMap} (h₁ : AliasOnly D₂ D₁) (h₂ : AliasOnly D₃ D₂) :
+    AliasOnly D₃ D₁ := by
+  obtain ⟨e₁, rfl, h₁⟩ := h₁
+  obtain ⟨e₂, rfl, h₂⟩ := h₂
+  refine ⟨e₂ ++ e₁, by simp, fun x hx => ?_⟩
+  rcases List.mem_append.mp hx with hx | hx
+  · exact h₂ x hx
+  · exact h₁ x hx
+
+theorem AliasOnly.extends {D' : DecisionMap} (h : AliasOnly D' D) : Extends D' D := by
+  obtain ⟨e, rfl, _⟩ := h; exact ⟨e, rfl⟩
+
+theorem aliasArgs_aliasOnly {rec : DecisionMap → ID → ID → Option DecisionMap}
+    (hrec : ∀ D i j D', rec D i j = some D' → AliasOnly D' D) (ci cj : ID) :
+    ∀ ts D D', aliasArgs rec ci cj ts D = some D' → AliasOnly D' D
+  | [], D, D', h => by simp only [aliasArgs, Option.some.injEq] at h; subst h; exact .refl _
+  | t :: ts, D, D', h => by
+    simp only [aliasArgs] at h
+    split at h
+    · rename_i D₁ h₁
+      exact (hrec _ _ _ _ h₁).trans (aliasArgs_aliasOnly hrec ci cj ts D₁ D' h)
+    · cases h
+
+/-- Aliasing adds only `alias` entries. -/
+theorem addAliasF_aliasOnly : ∀ f D i j D', addAliasF f D i j = some D' → AliasOnly D' D
+  | 0, _, _, _, _, h => by simp [addAliasF] at h
+  | f + 1, D, i, j, D', h => by
+    simp only [addAliasF] at h
+    split at h
+    · cases h; exact .refl _
+    · split at h
+      · split at h
+        · cases h
+        · cases h; exact ⟨[_], rfl, by simp⟩
+      · split at h
+        · cases h
+        · cases h; exact ⟨[_], rfl, by simp⟩
+      · split at h
+        · exact aliasArgs_aliasOnly (addAliasF_aliasOnly f) _ _ _ _ _ h
+        · cases h
+      · cases h
+
+/-- The keys of the `ctor` entries. -/
+def ctorKeys (D : DecisionMap) : List ID :=
+  D.filterMap fun e => match e.2 with
+    | .ctor _ _ => some e.1
+    | .alias _ => none
+
+theorem ctorKeys_aliasOnly {D' : DecisionMap} (h : AliasOnly D' D) : D'.ctorKeys = D.ctorKeys := by
+  obtain ⟨e, rfl, he⟩ := h
+  simp only [ctorKeys, List.filterMap_append]
+  suffices hn : e.filterMap (fun e : ID × Decision => match e.2 with
+      | .ctor _ _ => some e.1
+      | .alias _ => none) = [] by rw [hn]; rfl
+  apply List.filterMap_eq_nil_iff.mpr
+  intro x hx
+  obtain ⟨j, hj⟩ := he x hx
+  simp [hj]
+
+theorem mem_ctorKeys {i : ID} {k a : Nat} (h : (i, Decision.ctor k a) ∈ D) : i ∈ D.ctorKeys :=
+  List.mem_filterMap.mpr ⟨_, h, rfl⟩
+
+theorem ctorKeys_length_le (D : DecisionMap) : D.ctorKeys.length ≤ D.length :=
+  List.length_filterMap_le _ _
+
+/-- A duplicate-free list inside another is no longer. -/
+theorem nodup_length_le {α : Type} [DecidableEq α] :
+    ∀ {l₁ : List α} (l₂ : List α), l₁.Nodup → (∀ x ∈ l₁, x ∈ l₂) → l₁.length ≤ l₂.length
+  | [], _, _, _ => Nat.zero_le _
+  | x :: l₁, l₂, hnd, hsub => by
+    simp only [List.nodup_cons] at hnd
+    have hx : x ∈ l₂ := hsub x List.mem_cons_self
+    have ih := nodup_length_le (l₂.erase x) hnd.2 (fun y hy => by
+      have hyx : y ≠ x := fun e => hnd.1 (e ▸ hy)
+      exact (List.mem_erase_of_ne hyx).mpr (hsub y (List.mem_cons_of_mem _ hy)))
+    rw [List.length_erase_of_mem hx] at ih
+    have : 0 < l₂.length := List.length_pos_of_mem hx
+    simp only [List.length_cons]
+    omega
+
+/-- The specification of one aliasing step at fuel `f`: W1, U2 and the completeness half
+of U1 for `addAliasF f D i j`. -/
+structure AliasSpec (f : Nat) (D : DecisionMap) (i j : ID) : Prop where
+  ws : ∀ D', D.addAliasF f i j = some D' → D'.WellScoped
+  sat : ∀ D', D.addAliasF f i j = some D' → ∀ σ, Coherent σ →
+    ((σ ⊨ D') ↔ (σ ⊨ D) ∧ σ i = σ j)
+  complete : ∀ σ, Coherent σ → (σ ⊨ D) → σ i = σ j → ∃ D', D.addAliasF f i j = some D'
+
+/-- Outside the merge case, the fuel is not used. -/
+theorem addAliasF_nonmerge {i j : ID} (hnm : ¬ MergeCase D i j) (f g : Nat) :
+    D.addAliasF (f + 1) i j = D.addAliasF (g + 1) i j := by
+  rw [addAliasF_succ, addAliasF_succ]
+  split
+  · rfl
+  · rename_i hcc
+    split
+    · rfl
+    · rfl
+    · rename_i k a k' a' hl hl'
+      exact absurd ⟨hcc, ⟨k, a, hl⟩, ⟨k', a', hl'⟩⟩ hnm
+    · rfl
+
+/-- The merge step: aliasing the argument pairs `arg t ci`, `arg t cj` for `t ∈ ts` in
+turn, given the specification of each recursive call on every well-scoped map reached. -/
+theorem aliasArgs_spec {f : Nat} {D₀ : DecisionMap} {ci cj : ID} {ts : List Nat}
+    (hrec : ∀ Dc : DecisionMap, Dc.WellScoped → AliasOnly Dc D₀ → ∀ t, t ∈ ts →
+      AliasSpec f Dc (.arg t ci) (.arg t cj)) :
+    ∀ (us : List Nat), (∀ t ∈ us, t ∈ ts) → ∀ Dc : DecisionMap, Dc.WellScoped →
+      AliasOnly Dc D₀ →
+      (∀ D', aliasArgs (addAliasF f) ci cj us Dc = some D' → D'.WellScoped ∧
+        ∀ σ, Coherent σ → ((σ ⊨ D') ↔ (σ ⊨ Dc) ∧ ∀ t ∈ us, σ (.arg t ci) = σ (.arg t cj))) ∧
+      (∀ σ, Coherent σ → (σ ⊨ Dc) → (∀ t ∈ us, σ (.arg t ci) = σ (.arg t cj)) →
+        ∃ D', aliasArgs (addAliasF f) ci cj us Dc = some D')
+  | [], _, Dc, hDc, _ => by
+    refine ⟨fun D' h => ?_, fun _ _ _ _ => ⟨Dc, rfl⟩⟩
+    simp only [aliasArgs, Option.some.injEq] at h; subst h
+    exact ⟨hDc, fun σ _ => ⟨fun h => ⟨h, by simp⟩, fun h => h.1⟩⟩
+  | t :: us, hus, Dc, hDc, hao => by
+    have hstep := hrec Dc hDc hao t (hus t List.mem_cons_self)
+    refine ⟨fun D' h => ?_, fun σ hc hs heq => ?_⟩
+    · simp only [aliasArgs] at h
+      split at h
+      · rename_i D₁ h₁
+        have hD₁ := hstep.ws D₁ h₁
+        have hao₁ := hao.trans (addAliasF_aliasOnly f Dc _ _ D₁ h₁)
+        obtain ⟨hws, hsat⟩ := (aliasArgs_spec hrec us (fun x hx => hus x
+          (List.mem_cons_of_mem _ hx)) D₁ hD₁ hao₁).1 D' h
+        refine ⟨hws, fun σ hc => ?_⟩
+        rw [hsat σ hc, hstep.sat D₁ h₁ σ hc]
+        simp only [List.mem_cons, forall_eq_or_imp]
+        constructor
+        · rintro ⟨⟨h1, h2⟩, h3⟩; exact ⟨h1, h2, h3⟩
+        · rintro ⟨h1, h2, h3⟩; exact ⟨⟨h1, h2⟩, h3⟩
+      · cases h
+    · obtain ⟨D₁, h₁⟩ := hstep.complete σ hc hs (heq t List.mem_cons_self)
+      have hs₁ := (hstep.sat D₁ h₁ σ hc).mpr ⟨hs, heq t List.mem_cons_self⟩
+      have hao₁ := hao.trans (addAliasF_aliasOnly f Dc _ _ D₁ h₁)
+      obtain ⟨D', h'⟩ := (aliasArgs_spec hrec us (fun x hx => hus x
+          (List.mem_cons_of_mem _ hx)) D₁ (hstep.ws D₁ h₁) hao₁).2 σ hc hs₁
+        (fun x hx => heq x (List.mem_cons_of_mem _ hx))
+      exact ⟨D', by simp only [aliasArgs, ID.child, h₁, h']⟩
+
+/-- **M1, generalised over the fuel and the ancestors of the recursion.** -/
+theorem aliasSpec : ∀ (f : Nat) (D : DecisionMap) (A : List ID) (i j : ID), D.WellScoped →
+    D.Reach [] i → D.Reach [] j → A.Nodup → (∀ x ∈ A, x ∈ D.ctorKeys) →
+    (∀ r, IsRank D r → ∀ x ∈ A, r (D.canon i) < r x) →
+    D.ctorKeys.length + 1 ≤ f + A.length → AliasSpec f D i j
+  | 0, D, A, _, _, _, _, _, hnd, hA, _, hf => by
+    have := nodup_length_le D.ctorKeys hnd hA
+    omega
+  | f + 1, D, A, i, j, hD, hi, hj, hnd, hA, hrk, hf => by
+    by_cases hm : MergeCase D i j
+    rotate_left
+    · have hs := step_alias hD hi hj hm
+      have e : D.addAliasF (f + 1) i j = D.addBind (i, .alias j) :=
+        addAliasF_nonmerge hm f D.length
+      refine ⟨fun D' h => hs.ws D' (e ▸ h), fun D' h σ hc => ?_, fun σ hc hs' hij => ?_⟩
+      · rw [hs.sat D' (e ▸ h) σ hc]; simp [Decision.holds]
+      · rw [e]; exact hs.complete σ hc hs' (by simp [Decision.holds, hij])
+    obtain ⟨hcc, ⟨k, a, hl⟩, ⟨k', a', hl'⟩⟩ := hm
+    have hci : D.ScopedIn (D.canon i) := hD.keys _ (lookup_mem hl)
+    have hcj : D.ScopedIn (D.canon j) := hD.keys _ (lookup_mem hl')
+    -- the two canonical terms, under any model of the map
+    have hterm : ∀ σ, Coherent σ → (σ ⊨ D) → (σ i = σ j ↔ k = k' ∧ a = a' ∧
+        ∀ t, t < a → σ (.arg t (D.canon i)) = σ (.arg t (D.canon j))) := by
+      intro σ hc hs
+      have h1 := holds_ctor (hs _ (lookup_mem hl))
+      have h2 := holds_ctor (hs _ (lookup_mem hl'))
+      simp only at h1 h2
+      rw [← Reach.canon_eq hD hc hs hi, ← Reach.canon_eq hD hc hs hj]
+      constructor
+      · intro he
+        refine ⟨h1.1.symm.trans (he ▸ h2.1), h1.2.symm.trans (he ▸ h2.2), fun t ht => ?_⟩
+        rw [← hc _ t (by omega), ← hc _ t (by rw [← he]; omega)]
+        simp only [he]
+      · rintro ⟨rfl, rfl, hargs⟩
+        exact hc.eq_of_args (h1.1.trans h2.1.symm) (h1.2.trans h2.2.symm)
+          (fun t ht => hargs t (by omega))
+    have hred : D.addAliasF (f + 1) i j = if k = k' ∧ a = a' then
+        aliasArgs (addAliasF f) (D.canon i) (D.canon j) (List.range a) D else none := by
+      rw [addAliasF_succ, if_neg hcc, hl, hl']
+    by_cases hka : k = k' ∧ a = a'
+    rotate_left
+    · rw [if_neg hka] at hred
+      refine ⟨fun D' h => (by rw [hred] at h; cases h), fun D' h => (by rw [hred] at h; cases h),
+        fun σ hc hs hij => ?_⟩
+      obtain ⟨h1, h2, _⟩ := (hterm σ hc hs).mp hij
+      exact absurd ⟨h1, h2⟩ hka
+    rw [if_pos hka] at hred
+    obtain ⟨rfl, rfl⟩ := hka
+    -- the recursive calls satisfy the specification on every map the loop reaches
+    have hrec : ∀ Dc : DecisionMap, Dc.WellScoped → AliasOnly Dc D → ∀ t, t ∈ List.range a →
+        AliasSpec f Dc (.arg t (D.canon i)) (.arg t (D.canon j)) := by
+      intro Dc hDc hao t ht
+      have ht : t < a := List.mem_range.mp ht
+      have hsub : ∀ e ∈ D, e ∈ Dc := fun e he => by
+        obtain ⟨E, rfl, _⟩ := hao; exact List.mem_append_right _ he
+      have hsi : Dc.ScopedIn (.arg t (D.canon i)) :=
+        ⟨ScopedIn.mono hsub hci, k, a, hsub _ (lookup_mem hl), ht⟩
+      have hsj : Dc.ScopedIn (.arg t (D.canon j)) :=
+        ⟨ScopedIn.mono hsub hcj, k, a, hsub _ (lookup_mem hl'), ht⟩
+      have hkeys := ctorKeys_aliasOnly hao
+      have hnotin : D.canon i ∉ A := by
+        intro hin
+        obtain ⟨r, hr⟩ := hD.acyclic
+        exact Nat.lt_irrefl _ (hrk r hr _ hin)
+      refine aliasSpec f Dc (D.canon i :: A) _ _ hDc (ScopedIn.reach hDc hsi)
+        (ScopedIn.reach hDc hsj) (List.nodup_cons.mpr ⟨hnotin, hnd⟩) ?_ ?_ ?_
+      · intro x hx
+        rw [hkeys]
+        rcases List.mem_cons.mp hx with rfl | hx
+        · exact mem_ctorKeys (lookup_mem hl)
+        · exact hA x hx
+      · intro r hr x hx
+        have h1 := canon_le_rank hDc hr hsi
+        have h2 := hr.2 _ _ _ (hsub _ (lookup_mem hl)) t ht
+        rcases List.mem_cons.mp hx with rfl | hx
+        · omega
+        · have := hrk r (IsRank.mono hao.extends hr) x hx
+          omega
+      · rw [hkeys]; simp only [List.length_cons]; omega
+    have hloop := aliasArgs_spec hrec (List.range a) (fun _ h => h) D hD (.refl D)
+    refine ⟨fun D' h => (hloop.1 D' (hred ▸ h)).1, fun D' h σ hc => ?_,
+      fun σ hc hs hij => ?_⟩
+    · rw [(hloop.1 D' (hred ▸ h)).2 σ hc]
+      constructor
+      · rintro ⟨hs, hargs⟩
+        exact ⟨hs, (hterm σ hc hs).mpr ⟨rfl, rfl, fun t ht => hargs t (List.mem_range.mpr ht)⟩⟩
+      · rintro ⟨hs, hij⟩
+        obtain ⟨_, _, hargs⟩ := (hterm σ hc hs).mp hij
+        exact ⟨hs, fun t ht => hargs t (List.mem_range.mp ht)⟩
+    · obtain ⟨_, _, hargs⟩ := (hterm σ hc hs).mp hij
+      rw [hred]
+      exact hloop.2 σ hc hs (fun t ht => hargs t (List.mem_range.mp ht))
+
+/-- **M1.** The merge case of aliasing satisfies its specification on well-scoped maps:
+`MergeSpec` is a theorem, no longer a hypothesis. -/
+theorem mergeSpec : MergeSpec := by
+  intro D i j hD hi hj _
+  have h := aliasSpec (D.length + 1) D [] i j hD hi hj List.nodup_nil (by simp)
+    (by simp) (by have := ctorKeys_length_le D; simp; omega)
+  have e : D.addBind (i, .alias j) = D.addAliasF (D.length + 1) i j := rfl
+  refine ⟨fun D' h' => h.ws D' (e ▸ h'), fun D' h' σ hc => ?_, fun σ hc hs hh => ?_⟩
+  · rw [h.sat D' (e ▸ h') σ hc]; simp [Decision.holds]
+  · rw [e]; exact h.complete σ hc hs (by simpa [Decision.holds] using hh)
+
+end Merge
+
 /-- **W1, U1, U2 per binding**, given the merge case. -/
-theorem step_spec (hM : MergeSpec) (hD : D.WellScoped) {b : ID × Decision}
+theorem step_spec (hD : D.WellScoped) {b : ID × Decision}
     (hb : D.BindOK b) : StepSpec D b := by
   obtain ⟨i, d⟩ := b
   obtain ⟨hi, hj⟩ := hb
@@ -570,7 +862,7 @@ theorem step_spec (hM : MergeSpec) (hD : D.WellScoped) {b : ID × Decision}
   | ctor k a => exact step_ctor hD hi
   | alias j =>
     by_cases hm : MergeCase D i j
-    · exact hM D i j hD hi (hj j rfl) hm
+    · exact mergeSpec D i j hD hi (hj j rfl) hm
     · exact step_alias hD hi (hj j rfl) hm
 
 /-! ## U1, U2 and W1 for binding lists -/
@@ -582,7 +874,7 @@ def BindsWS' : DecisionMap → Binds → Prop
   | D, b :: bs => D.BindOK b ∧ ∀ D', D.addBind b = some D' → BindsWS' D' bs
 
 /-- **W1, U1, U2 for a list of bindings**, given the merge case. -/
-theorem addBinds_spec (hM : MergeSpec) :
+theorem addBinds_spec :
     ∀ (bs : Binds) (D : DecisionMap), D.WellScoped → BindsWS' D bs →
       (∀ D', D.addBinds bs = some D' → D'.WellScoped ∧
         ∀ σ, Coherent σ → ((σ ⊨ D') ↔ (σ ⊨ D) ∧ (σ ⊨ bs))) ∧
@@ -592,13 +884,13 @@ theorem addBinds_spec (hM : MergeSpec) :
     simp only [addBinds, Option.some.injEq] at h; subst h
     exact ⟨hD, fun σ _ => ⟨fun h => ⟨h, by simp [Sat]⟩, fun h => h.1⟩⟩
   | b :: bs, D, hD, ⟨hb, hbs⟩ => by
-    have hstep := step_spec hM hD hb
+    have hstep := step_spec hD hb
     refine ⟨fun D' h => ?_, fun σ hc hs hbs' => ?_⟩
     · simp only [addBinds] at h
       split at h
       · rename_i D₁ h₁
         have hD₁ := hstep.ws D₁ h₁
-        obtain ⟨hws, hsat⟩ := (addBinds_spec hM bs D₁ hD₁ (hbs D₁ h₁)).1 D' h
+        obtain ⟨hws, hsat⟩ := (addBinds_spec bs D₁ hD₁ (hbs D₁ h₁)).1 D' h
         refine ⟨hws, fun σ hc => ?_⟩
         rw [hsat σ hc, hstep.sat D₁ h₁ σ hc, sat_cons]
         constructor
@@ -608,15 +900,15 @@ theorem addBinds_spec (hM : MergeSpec) :
     · rw [sat_cons] at hbs'
       obtain ⟨D₁, h₁⟩ := hstep.complete σ hc hs hbs'.1
       have hs₁ := (hstep.sat D₁ h₁ σ hc).mpr ⟨hs, hbs'.1⟩
-      obtain ⟨D', h'⟩ := (addBinds_spec hM bs D₁ (hstep.ws D₁ h₁) (hbs D₁ h₁)).2 σ hc hs₁ hbs'.2
+      obtain ⟨D', h'⟩ := (addBinds_spec bs D₁ (hstep.ws D₁ h₁) (hbs D₁ h₁)).2 σ hc hs₁ hbs'.2
       exact ⟨D', by simp only [addBinds, h₁, h']⟩
 
 /-- **U1.** For a well-scoped map and well-scoped bindings, adding the bindings succeeds
 exactly when some coherent valuation satisfies the map and the bindings. -/
-theorem addBinds_some_iff (hM : MergeSpec) (hD : D.WellScoped) {bs : Binds}
+theorem addBinds_some_iff (hD : D.WellScoped) {bs : Binds}
     (hbs : BindsWS' D bs) :
     (∃ D', D.addBinds bs = some D') ↔ ∃ σ, Coherent σ ∧ (σ ⊨ D) ∧ (σ ⊨ bs) := by
-  have h := addBinds_spec hM bs D hD hbs
+  have h := addBinds_spec bs D hD hbs
   constructor
   · rintro ⟨D', hD'⟩
     obtain ⟨hws, hsat⟩ := h.1 D' hD'
@@ -627,15 +919,15 @@ theorem addBinds_some_iff (hM : MergeSpec) (hD : D.WellScoped) {bs : Binds}
 
 /-- **U2.** After adding well-scoped bindings, the coherent valuations satisfying the result
 are exactly those that satisfy the map and the bindings. -/
-theorem addBinds_sat_iff (hM : MergeSpec) (hD : D.WellScoped) {bs : Binds}
+theorem addBinds_sat_iff (hD : D.WellScoped) {bs : Binds}
     (hbs : BindsWS' D bs) {D' : DecisionMap} (h : D.addBinds bs = some D') {σ : Valuation}
     (hc : Coherent σ) : (σ ⊨ D') ↔ (σ ⊨ D) ∧ (σ ⊨ bs) :=
-  ((addBinds_spec hM bs D hD hbs).1 D' h).2 σ hc
+  ((addBinds_spec bs D hD hbs).1 D' h).2 σ hc
 
 /-- **W1.** Adding well-scoped bindings keeps a map well-scoped. -/
-theorem addBinds_wellScoped (hM : MergeSpec) (hD : D.WellScoped) {bs : Binds}
+theorem addBinds_wellScoped (hD : D.WellScoped) {bs : Binds}
     (hbs : BindsWS' D bs) {D' : DecisionMap} (h : D.addBinds bs = some D') : D'.WellScoped :=
-  ((addBinds_spec hM bs D hD hbs).1 D' h).1
+  ((addBinds_spec bs D hD hbs).1 D' h).1
 
 end Spec
 

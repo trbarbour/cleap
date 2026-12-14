@@ -141,13 +141,13 @@ theorem branchMaps_wellScoped (hD : D.WellScoped) {c : ID} (hc : D.ScopedIn c)
     · exact branchMaps_wellScoped hD hc hcl ars (k₀ + 1) D' h
 
 /-- How a guard continues when its bindings are satisfiable. -/
-theorem checkConstraint_bind (hM : MergeSpec) (hD : D.WellScoped) (hc : Coherent σ)
+theorem checkConstraint_bind (hD : D.WellScoped) (hc : Coherent σ)
     (hs : σ ⊨ D) {bs : Binds} (hbs : D.BindsWS' bs) (hsat : σ ⊨ bs) :
     checkConstraint D (.bind bs) = .ok ∨
       ∃ j D', checkConstraint D (.bind bs) = .missing j D' ∧ D'.WellScoped ∧ (σ ⊨ D') := by
-  obtain ⟨D', hD'⟩ := (addBinds_spec hM bs D hD hbs).2 σ hc hs hsat
-  have hws := addBinds_wellScoped hM hD hbs hD'
-  have hsD' := (addBinds_sat_iff hM hD hbs hD' hc).mpr ⟨hs, hsat⟩
+  obtain ⟨D', hD'⟩ := (addBinds_spec bs D hD hbs).2 σ hc hs hsat
+  have hws := addBinds_wellScoped hD hbs hD'
+  have hsD' := (addBinds_sat_iff hD hbs hD' hc).mpr ⟨hs, hsat⟩
   simp only [checkConstraint, hD']
   split
   · exact .inl rfl
@@ -157,7 +157,7 @@ theorem checkConstraint_bind (hM : MergeSpec) (hD : D.WellScoped) (hc : Coherent
 
 /-- The guard of a good term, under a well-scoped map: `ok`, or `missing` with a
 well-scoped extension. -/
-theorem checkConstraint_ws (hM : MergeSpec) (hD : D.WellScoped) {Γ : Scope} {c : Constraint}
+theorem checkConstraint_ws (hD : D.WellScoped) {Γ : Scope} {c : Constraint}
     (hg : GuardOK Γ c) (hΓ : ScopeIn D Γ) {j : ID} {D' : DecisionMap}
     (h : checkConstraint D c = .missing j D') : D'.WellScoped := by
   cases c with
@@ -166,7 +166,7 @@ theorem checkConstraint_ws (hM : MergeSpec) (hD : D.WellScoped) {Γ : Scope} {c 
     split at h
     · cases h
     · rename_i D₁ h₁
-      have hws := addBinds_wellScoped hM hD (hg.2 bs rfl D hD hΓ) h₁
+      have hws := addBinds_wellScoped hD (hg.2 bs rfl D hD hΓ) h₁
       split at h
       · cases h
       · split at h
@@ -175,7 +175,7 @@ theorem checkConstraint_ws (hM : MergeSpec) (hD : D.WellScoped) {Γ : Scope} {c 
   | atom _ => simp [checkConstraint] at h
 
 /-- **The search along a valuation, one node, `N.L`.** -/
-theorem N.L.simulate (hM : MergeSpec) (hD : D.WellScoped) (hc : Coherent σ) (hs : σ ⊨ D)
+theorem N.L.simulate (hD : D.WellScoped) (hc : Coherent σ) (hs : σ ⊨ D)
     {Γ : Scope} {t : N.L} (ht : N.L.Good Γ t) :
     ∀ v, ScopeIn D Γ → ScopeSat σ Γ → N.L.sem σ t = .value v →
       (∃ a, N.L.probe D t = .value a) ∨
@@ -265,7 +265,7 @@ theorem N.L.simulate (hM : MergeSpec) (hD : D.WellScoped) (hc : Coherent σ) (hs
       | atom _ => simp [Constraint.holds] at hholds
       | bind bs =>
         simp only [Constraint.holds, satB_iff] at hholds
-        rcases checkConstraint_bind hM hD hc hs (hg.2 bs rfl D hD hΓ) hholds with
+        rcases checkConstraint_bind hD hc hs (hg.2 bs rfl D hD hΓ) hholds with
           hok | ⟨j, D', hmiss, hws, hsD'⟩
         · have hprobe : N.L.probe D (.guard g (.bind bs) x) = N.L.probe D x := by
             simp [N.L.probe, hok]
@@ -295,7 +295,7 @@ theorem N.L.resolve_children {D : DecisionMap} :
     · rfl
 
 /-- **W3, one node, `N.L`.** The children of a well-scoped node are well-scoped. -/
-theorem N.L.children_wellScoped (hM : MergeSpec) (hD : D.WellScoped) {Γ : Scope} {t : N.L}
+theorem N.L.children_wellScoped (hD : D.WellScoped) {Γ : Scope} {t : N.L}
     (ht : N.L.Good Γ t) : ScopeIn D Γ → ∀ D' ∈ children D (N.L.probe D t), D'.WellScoped := by
   induction ht with
   | zero => intro _ _ h; simp [N.L.probe, children] at h
@@ -341,7 +341,7 @@ theorem N.L.children_wellScoped (hM : MergeSpec) (hD : D.WellScoped) {Γ : Scope
     · rename_i j D₁ hmiss
       simp only [children, List.mem_singleton] at h
       subst h
-      exact checkConstraint_ws hM hD hg hΓ hmiss
+      exact checkConstraint_ws hD hg hΓ hmiss
   | cut => intro _ _ h; simp [N.L.probe, children] at h
 
 /-! ### The same on `Bool.L` -/
@@ -395,7 +395,7 @@ theorem Bool.L.resolve_children {D : DecisionMap} (i : ID) :
   split <;> rfl
 
 /-- **The search along a valuation, one node, `Bool.L`.** -/
-theorem Bool.L.simulate (hM : MergeSpec) (hD : D.WellScoped) (hc : Coherent σ) (hs : σ ⊨ D)
+theorem Bool.L.simulate (hD : D.WellScoped) (hc : Coherent σ) (hs : σ ⊨ D)
     {Γ : Scope} {t : Bool.L} (ht : Bool.L.Good Γ t) :
     ∀ v, ScopeIn D Γ → ScopeSat σ Γ → Bool.L.sem σ t = .value v →
       (∃ a, Bool.L.probe D t = .value a) ∨
@@ -470,7 +470,7 @@ theorem Bool.L.simulate (hM : MergeSpec) (hD : D.WellScoped) (hc : Coherent σ) 
       | atom _ => simp [Constraint.holds] at hholds
       | bind bs =>
         simp only [Constraint.holds, satB_iff] at hholds
-        rcases checkConstraint_bind hM hD hc hs (hg.2 bs rfl D hD hΓ) hholds with
+        rcases checkConstraint_bind hD hc hs (hg.2 bs rfl D hD hΓ) hholds with
           hok | ⟨j, D', hmiss, hws, hsD'⟩
         · have hprobe : Bool.L.probe D (.guard g (.bind bs) x) = Bool.L.probe D x := by
             simp [Bool.L.probe, hok]
@@ -482,7 +482,7 @@ theorem Bool.L.simulate (hM : MergeSpec) (hD : D.WellScoped) (hc : Coherent σ) 
   | cut => intro _ _ _ h; cases h
 
 /-- **W3, one node, `Bool.L`.** -/
-theorem Bool.L.children_wellScoped (hM : MergeSpec) (hD : D.WellScoped) {Γ : Scope}
+theorem Bool.L.children_wellScoped (hD : D.WellScoped) {Γ : Scope}
     {t : Bool.L} (ht : Bool.L.Good Γ t) :
     ScopeIn D Γ → ∀ D' ∈ children D (Bool.L.probe D t), D'.WellScoped := by
   induction ht with
@@ -525,7 +525,7 @@ theorem Bool.L.children_wellScoped (hM : MergeSpec) (hD : D.WellScoped) {Γ : Sc
     · rename_i j D₁ hmiss
       simp only [children, List.mem_singleton] at h
       subst h
-      exact checkConstraint_ws hM hD hg hΓ hmiss
+      exact checkConstraint_ws hD hg hΓ hmiss
   | cut => intro _ _ h; simp [Bool.L.probe, children] at h
 
 end Simulate
@@ -732,10 +732,10 @@ class Completes (α : Type) (β : outParam Type) [Normalize α] [Semantics α β
   /-- Good terms satisfy S1's hypothesis. -/
   good_scoped : ∀ {t : α}, Good t → Agrees.Scoped t
   /-- W3, one node. -/
-  children_ws : MergeSpec → ∀ {D : DecisionMap} {t : α}, Good t → D.WellScoped →
+  children_ws : ∀ {D : DecisionMap} {t : α}, Good t → D.WellScoped →
     ∀ D' ∈ children D (Normalize.probe D t), D'.WellScoped
   /-- The search along a valuation, one node. -/
-  simulate : MergeSpec → ∀ {D : DecisionMap} {σ : Valuation} {t : α} {v : β}, Good t →
+  simulate : ∀ {D : DecisionMap} {σ : Valuation} {t : α} {v : β}, Good t →
     D.WellScoped → Coherent σ → (σ ⊨ D) → Semantics.sem σ t = .value v →
     (∃ a, Normalize.probe D t = .value a) ∨
     ∃ D', D' ∈ children D (Normalize.probe D t) ∧ D'.WellScoped ∧ (σ ⊨ D')
@@ -751,9 +751,9 @@ theorem ScopeSat.nil (σ : Valuation) : ScopeSat σ [] := fun _ _ h => by cases 
 instance : Completes N.L Nat where
   Good := N.L.Good []
   good_scoped h := h.scoped
-  children_ws hM _ _ ht hD := N.L.children_wellScoped hM hD ht (ScopeIn.nil _)
-  simulate hM _ _ _ _ ht hD hc hs hv :=
-    N.L.simulate hM hD hc hs ht _ (ScopeIn.nil _) (ScopeSat.nil _) hv
+  children_ws ht hD := N.L.children_wellScoped hD ht (ScopeIn.nil _)
+  simulate ht hD hc hs hv :=
+    N.L.simulate hD hc hs ht _ (ScopeIn.nil _) (ScopeSat.nil _) hv
   has_instance ht hD h :=
     let ⟨v, hv⟩ := N.L.nf_instance hD (N.L.probe_nf hD ht (ScopeIn.nil _) h)
     ⟨_, v, (model_spec hD).1, (model_spec hD).2, hv⟩
@@ -761,9 +761,9 @@ instance : Completes N.L Nat where
 instance : Completes Bool.L Bool where
   Good := Bool.L.Good []
   good_scoped h := h.scoped
-  children_ws hM _ _ ht hD := Bool.L.children_wellScoped hM hD ht (ScopeIn.nil _)
-  simulate hM _ _ _ _ ht hD hc hs hv :=
-    Bool.L.simulate hM hD hc hs ht _ (ScopeIn.nil _) (ScopeSat.nil _) hv
+  children_ws ht hD := Bool.L.children_wellScoped hD ht (ScopeIn.nil _)
+  simulate ht hD hc hs hv :=
+    Bool.L.simulate hD hc hs ht _ (ScopeIn.nil _) (ScopeSat.nil _) hv
   has_instance ht hD h :=
     let ⟨v, hv⟩ := Bool.L.nf_instance hD (Bool.L.probe_nf hD ht (ScopeIn.nil _) h)
     ⟨_, v, (model_spec hD).1, (model_spec hD).2, hv⟩
@@ -918,28 +918,28 @@ section Rounds
 variable {α β : Type} [Normalize α] [Semantics α β] [Agrees α β] [Completes α β]
 
 /-- **W3.** Every map a round of a good program reports is well-scoped. -/
-theorem searchAt_wellScoped (hM : MergeSpec) (P : Program α) (n budget : Nat)
+theorem searchAt_wellScoped (P : Program α) (n budget : Nat)
     (hG : Completes.Good (P n Supply.root)) :
     ∀ a ∈ (searchAt P n budget).answers, a.map.WellScoped := by
   intro a ha
   simp only [searchAt, List.mem_reverse] at ha
   exact bfs_answers_inv _ DecisionMap.WellScoped
-    (fun _ hD => Completes.children_ws hM hG hD) _ _ _ _
+    (fun _ hD => Completes.children_ws hG hD) _ _ _ _
     (by simp [DecisionMap.wellScoped_nil]) (fun _ h => by simp at h) a ha
 
 /-- S2 with its map hypothesis discharged by W3: every instance of an answer a round of a
 good program reports is an answer of the program. -/
-theorem searchAt_answers_good (hM : MergeSpec) (P : Program α) (n budget : Nat)
+theorem searchAt_answers_good (P : Program α) (n budget : Nat)
     (hG : Completes.Good (P n Supply.root)) :
     ∀ a ∈ (searchAt P n budget).answers, ∀ (σ : Valuation) (v : β), Coherent σ →
       (σ ⊨ a.map) → Instance σ a.value v → answers P v :=
   fun a ha => searchAt_answers P n budget (Completes.good_scoped hG) a ha
-    (searchAt_wellScoped hM P n budget hG a ha)
+    (searchAt_wellScoped P n budget hG a ha)
 
 /-- **S3 (soundness, part two).** Every answer a round of a good program reports has an
 instance: a coherent `σ ⊨ D` and a `v` with `v = a[σ]`, which is then an answer of the
 program (S2). -/
-theorem searchAt_has_instance (hM : MergeSpec) (P : Program α) (n budget : Nat)
+theorem searchAt_has_instance (P : Program α) (n budget : Nat)
     (hG : Completes.Good (P n Supply.root)) :
     ∀ a ∈ (searchAt P n budget).answers, ∃ (σ : Valuation) (v : β), Coherent σ ∧
       (σ ⊨ a.map) ∧ Instance σ a.value v ∧ answers P v := by
@@ -949,14 +949,14 @@ theorem searchAt_has_instance (hM : MergeSpec) (P : Program α) (n budget : Nat)
     simp only [eval] at he
     cases hq : Normalize.probe a.map (P n Supply.root) <;> rw [hq] at he <;>
       simp_all [Probe.toOutcome]
-  have hws := searchAt_wellScoped hM P n budget hG a ha
+  have hws := searchAt_wellScoped P n budget hG a ha
   obtain ⟨σ, v, hc, hs, hv⟩ := Completes.has_instance hG hws hp
-  exact ⟨σ, v, hc, hs, hv, searchAt_answers_good hM P n budget hG a ha σ v hc hs hv⟩
+  exact ⟨σ, v, hc, hs, hv, searchAt_answers_good P n budget hG a ha σ v hc hs hv⟩
 
 /-- **C1 (per-round completeness).** If round `n` of a good program is exhaustive, every
 coherent `σ` and `v` with `sem σ (P n s₀) = value v` have a reported answer `(a, D)` with
 `σ ⊨ D` and `v = a[σ]`. Only the absence of a budget cut is used. -/
-theorem searchAt_complete (hM : MergeSpec) (P : Program α) (n budget : Nat)
+theorem searchAt_complete (P : Program α) (n budget : Nat)
     (hG : Completes.Good (P n Supply.root))
     (hex : (searchAt P n budget).flags.exhaustive = true)
     (σ : Valuation) (v : β) (hc : Coherent σ)
@@ -969,7 +969,7 @@ theorem searchAt_complete (hM : MergeSpec) (P : Program α) (n budget : Nat)
   let I : DecisionMap → Prop := fun D => D.WellScoped ∧ (σ ⊨ D)
   obtain ⟨x, hx, ⟨hws, hsx⟩, hpx⟩ := bfs_covers (P n Supply.root) I
     (fun D ⟨hD, hs⟩ => by
-      rcases Completes.simulate hM hG hD hc hs hv with h | ⟨D', h1, h2, h3⟩
+      rcases Completes.simulate hG hD hc hs hv with h | ⟨D', h1, h2, h3⟩
       · exact .inl h
       · exact .inr ⟨D', h1, h2, h3⟩)
     budget [[]] [] _ hcut [] (by simp)
@@ -984,7 +984,7 @@ theorem searchAt_complete (hM : MergeSpec) (P : Program α) (n budget : Nat)
 exhaustive, then for every `m ≥ n`, every coherent `σ` and `v` with
 `sem σ (P m s₀) = value v` have an answer `(a, D)` reported by round `n` with `σ ⊨ D` and
 `v = a[σ]`. -/
-theorem theoremE [ApproxOrder α] [LawfulProbe α] (hM : MergeSpec) (P : Refining α)
+theorem theoremE [ApproxOrder α] [LawfulProbe α] (P : Refining α)
     {n m : Nat} (budget : Nat) (hnm : n ≤ m) (hG : Completes.Good (P.run m Supply.root))
     (hex : (searchAt P.run n budget).flags.exhaustive = true)
     (σ : Valuation) (v : β) (hc : Coherent σ)
@@ -995,7 +995,7 @@ theorem theoremE [ApproxOrder α] [LawfulProbe α] (hM : MergeSpec) (P : Refinin
     exact hex.1.1
   have hs := Refining.searchAt_stable P budget hnm hnc
   rw [← hs] at hex ⊢
-  exact searchAt_complete hM P.run m budget hG hex σ v hc hv
+  exact searchAt_complete P.run m budget hG hex σ v hc hv
 
 end Rounds
 
@@ -1011,9 +1011,9 @@ theorem coin_good (s : Supply) : N.L.Good [] (coin s) := by
 
 /-- C1 for `coin`: every value of `coin` under a coherent valuation is an instance of a
 reported answer of an exhaustive round. -/
-theorem coin_complete (hM : MergeSpec) (σ : Valuation) (v : Nat) (hc : Coherent σ)
+theorem coin_complete (σ : Valuation) (v : Nat) (hc : Coherent σ)
     (hv : N.L.sem σ (coin Supply.root) = .value v) :
     ∃ a ∈ (searchAt (fun _ s => coin s) 0 10).answers, (σ ⊨ a.map) ∧ Instance σ a.value v :=
-  searchAt_complete hM (fun _ s => coin s) 0 10 (coin_good _) (by decide +kernel) σ v hc hv
+  searchAt_complete (fun _ s => coin s) 0 10 (coin_good _) (by decide +kernel) σ v hc hv
 
 end KicsLean
