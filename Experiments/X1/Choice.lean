@@ -80,18 +80,18 @@ example : Logic.choice 1 (0 : Nat) (fun _ => 1) = Logic.choice 1 0 (fun _ => 1) 
 
 /-! ## Inside `logic def`, every `<|>` is a logic choice with its own site (D7) -/
 
-logic def coin : N := .zero <|> .succ .zero
+@[logic] def coin : N := .zero <|> .succ .zero
 #assert_choice_sites coin 1
 
-logic def three : N := .zero <|> .succ .zero <|> .succ (.succ .zero)
+@[logic] def three : N := .zero <|> .succ .zero <|> .succ (.succ .zero)
 #assert_choice_sites three 2
 
 -- On `Option` values too: the scoped rule does not look at the type.
-logic def optC : Option N := some .zero <|> none
+@[logic] def optC : Option N := some .zero <|> none
 #assert_choice_sites optC 1
 
 -- Inside nested `do` blocks: the `do` elaborator elaborates each term with macros active.
-logic def doC : Option N := do
+@[logic] def doC : Option N := do
   let x ← (some .zero <|> none)
   let y ← (do let z ← (some x <|> some (.succ x)); pure (.succ z))
   pure y
@@ -99,8 +99,8 @@ logic def doC : Option N := do
 
 /-! ## `failed` and `free` -/
 
-logic def nothing : N := failed
-logic def someN : N := free
+@[logic] def nothing : N := failed
+@[logic] def someN : N := free
 
 -- `failed` at an empty type is not expressible (a stated restriction, D6).
 /--
@@ -110,7 +110,7 @@ error: failed to synthesize
 Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
 -/
 #guard_msgs in
-logic def nothingAtEmpty : Empty := failed
+@[logic] def nothingAtEmpty : Empty := failed
 
 -- No plain-typed `coin` exists (D6).
 /--

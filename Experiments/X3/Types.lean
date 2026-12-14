@@ -3,7 +3,7 @@ import Experiments.Meta.LiftType
 /-!
 # X3: generated lifted types (D2, Q5)
 
-`logic type T` on the types the brief lists. Checks: the generated signatures, the arities on
+`attribute [logic] T` on the types the brief lists. Checks: the generated signatures, the arities on
 `narrow`'s choice, the argument holes it builds, `embed` on ground values (all by `rfl` or
 `decide`, so by kernel reduction), and the cases the generator rejects.
 -/
@@ -39,15 +39,15 @@ structure Pt where
 
 end X3
 
-logic type Bool
-logic type X3.N
-logic type List
-logic type Prod
-logic type X3.Color
-logic type Option
-logic type X3.Tree
-logic type X3.Ev
-logic type X3.Pt
+attribute [logic] Bool
+attribute [logic] X3.N
+attribute [logic] List
+attribute [logic] Prod
+attribute [logic] X3.Color
+attribute [logic] Option
+attribute [logic] X3.Tree
+attribute [logic] X3.Ev
+attribute [logic] X3.Pt
 
 namespace X3
 
@@ -170,16 +170,16 @@ end X3
 
 /-- error: logic: function-typed fields are not supported: ∀ (a : X3.N), X3.Fn -/
 #guard_msgs in
-logic type X3.Fn
+attribute [logic] X3.Fn
 
 /-- error: logic: constructor X3.Clash.fail clashes with an extra constructor of the lifted type -/
 #guard_msgs in
-logic type X3.Clash
+attribute [logic] X3.Clash
 
 /-- error: logic: indexed families are not supported here (D26) -/
 #guard_msgs in
-logic type X3.Vec
+attribute [logic] X3.Vec
 
-/-- error: logic: type `Nat` has no lifted type yet (use `logic type Nat`) -/
+/-- error: logic: type `Nat` has no lifted type yet (use `attribute [logic] Nat`) -/
 #guard_msgs in
-logic type X3.HasNat
+attribute [logic] X3.HasNat

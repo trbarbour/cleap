@@ -7,6 +7,7 @@ All five experiments have a result. Lean 4.25.0 accepts everything claimed below
 The main results:
 
 - A `logic def` is elaborated into a skeleton under the reserved namespace `LogicSkel` by a **scoped macro rule**. A scoped elaborator can't do this job.
+- The surface is an **attribute**: `@[logic] def`, `attribute [logic] T` and `attribute [logic rigid] f`. It reserves no word, so existing code that uses `logic` as an identifier keeps working (finding 1, revised after review).
 - Lifted types are generated for all nine types in the brief, including the nested and mutual ones. **Nothing had to be turned off for `SizeOf`.**
 - The case-tree lifter lifts **all 15 functions in the table from `logic def` skeletons**, plus `coin`, `double`, a choice-site test and a higher-order client. It also lifts **11 core definitions**: `List.append`, `zip`, `zipWith`, `take`, `drop`, `foldl`, `map`, `filter`, `unzip`, `reverse` and `Nat.add`.
 - The **design findings** below matter most: the flattening rule in D3 needed a correction, name resolution has two gaps, and D27 has consequences that the design doesn't mention yet.
@@ -22,6 +23,7 @@ The main results:
 | X1 | `decide` and `rfl` can't prove `Logic.choice 1 0 (fun _ => 1) = 0`; two site numbers aren't definitionally equal | Accepted (both proofs fail; errors pinned) | `X1/Choice.lean` |
 | X1 | `<|>` on `Option` values and inside nested `do` blocks in a `logic def` | Accepted. Every occurrence becomes a logic choice | `X1/Choice.lean` (`optC`, `doC`) |
 | X1 | `failed` at `Empty` | Rejected, as designed: `failed to synthesize Nonempty Empty` | `X1/Choice.lean` |
+| X1 | `logic` as a reserved command keyword (global, non-reserved, scoped) versus an attribute surface | The **attribute surface** is accepted: `logic` and `rigid` stay identifiers, and other commands are unchanged. The keyword variants fail or reserve the word (finding 1) | `X1/Surface.lean` |
 | X2 | Same namespace, `open`, qualified, across an import, mutual block, fewer arguments, a local shadowing a logic def | Accepted | `X2/Defs.lean`, `X2/Names.lean` |
 | X2 | Same short name at two namespace levels | Accepted with a workaround: explicit open declarations reproduce innermost-first priority. Plain `simple` opens made it ambiguous | `X2/Names.lean` (`Inner.g`) |
 | X2 | A logic def named like a root declaration or alias (`not`) | **Fails**: `ambiguous identifier not … [Bool.not, LogicSkel.X4.not]` (finding 3) | Run during X4; tests use `neg` |
@@ -44,13 +46,19 @@ The main results:
 | X4 | `List.unzip` with the brief's flattening rule | **Failed** (`fail to show termination … G k lvl tail`) until the rule was corrected (finding 6) | `X4/Core.lean`, comment |
 | X4 | Compiler intermediate form (Q4) | Inspected, not used: missing for skeletons, types erased (finding 14) | `X4/IR.lean` |
 | X4 | Sanity checks: ground = `embed` of the original, pull-tabbing, `fail`, narrowing, fuel 0 | Accepted, all by `rfl` (kernel reduction) | `X4/Skeletons.lean`, `X4/Core.lean` |
-| X5 | `logic derive f`, `logic rigid f`, `#logic_tier f`, refusal of a silent tier change | Accepted | `X5/Tiers.lean` |
+| X5 | `attribute [logic] f`, `attribute [logic rigid] f`, `#logic_tier f`, refusal of a silent tier change | Accepted | `X5/Tiers.lean` |
 | X5 | Tier 1 attempts on `log2` (well-founded) and `Nat.lcm` (`/` through an instance) | Rejected with a message; no tier recorded | `X5/Tiers.lean` |
 | Rules | Every generated declaration structural and axiom-free | Accepted: 150 declarations, audit G1–G3 | `Experiments/Audit.lean`, `AuditSelfTest.lean` |
 
 ## 2. Design findings
 
-1. **`logic` must be a reserved keyword.** With a non-reserved `&"logic"`, a command that ends in a term swallows the next line's `logic` as an argument: `example … := rfl` followed by `logic def coin …` parses as `rfl logic`. The keyword works, but nothing named `logic` can then be used as an identifier in files that import the library. An attribute (`@[logic] def`) would avoid this. It would also elaborate a public plain-typed declaration, which D6 rejects. Proposal: state in *Surface* that `logic` is a keyword.
+1. **`logic` needs no reserved word: the surface is an attribute.** A first version made `logic` a global command keyword. Tim's review of PR 9 pointed out that this breaks existing code that uses `logic` as an identifier. Four alternatives were then tested (`X1/Surface.lean` and scratch files):
+   - **A global keyword** (`syntax "logic " … : command`) works, but every file that imports the library loses `logic` as an identifier. Rejected.
+   - **A non-reserved command keyword** (`&"logic"`) keeps the identifier, but a command that ends in a term swallows the next line's `logic`: `example … := rfl` followed by `logic def coin …` parses as `rfl logic`. Rejected, because the failure depends on the preceding command.
+   - **A scoped keyword** (`scoped syntax "logic " …`, active after `open Logic`) works. Lean's token table is scoped, so the word is reserved only where the namespace is open, but there it still breaks identifiers named `logic`. Kept as the fallback.
+   - **An attribute surface works and reserves nothing. It is now used.** The forms are `@[logic] def f …`, a `mutual` block whose members all carry `@[logic]`, `attribute [logic] T` (lifts a type), `attribute [logic] f` (tier 1, lifts a function) and `attribute [logic rigid] f` (tier 2). The `attr` category reads a leading identifier-like atom without reserving it, which is why `simp` isn't reserved either. So `logic` and `rigid` stay identifiers, tested in a file that imports the whole surface. Command elaborators for Lean's `declaration`, `mutual` and `attribute` kinds see these forms first and throw `unsupportedSyntax` for anything without `logic`, so every other command reaches Lean's own elaborator unchanged (tested: `@[simp]`, `attribute [local simp]`, plain `mutual`). D6 still holds, because the declaration is rewritten into its skeleton before Lean sees it, and no plain `f` is declared. `logic` is never registered as a real attribute, so a use that no interceptor takes fails with Lean's own error. Misuse is rejected with a message: another attribute next to `logic`, `local` or `scoped logic`, `@[logic rigid] def`, `@[logic] theorem`, a `mutual` block that mixes the two kinds, and `rigid` on a type. An attribute surface also lets groups use Lean's own `mutual` block, so the separate `logic mutual … end` form is gone.
+
+   The cost is one more elaborator tried on every declaration and `attribute` command in importing files. It does a constant-time check of the attribute list. Several elaborators for one syntax kind, tried newest first with `unsupportedSyntax` falling through, is a documented extension point (`KeyedDeclsAttribute`). Proposal: state the attribute surface in *Surface*.
 2. **D7's "scoped elaboration rule" has to be a scoped *macro* rule.** Term elaboration expands macros before it tries elaborators (`Lean.Elab.Term.elabTermAux`). The core `<|>` macro always applies, so a scoped `elab_rules` for `<|>` is never consulted. This was tested: the elaborator's log line never appears. The macro takes priority because the newest matching macro is tried first. The site number is a fresh macro scope. It is unique within the module, but not stable when earlier lines change. That doesn't matter, because sites only need to be distinct, and lifting numbers IDs from the supply anyway.
 3. **Skeleton name resolution (Q13) has two gaps.** Skeletons live at `LogicSkel.<public name>`. Logic bodies see them through open declarations that `logic def` adds while elaborating.
    - Plain `simple` opens of every namespace prefix make a name ambiguous when it exists at two levels (tested). The experiment instead adds one *explicit* open per logic def and per prefix, innermost first, which reproduces Lean's priority among skeletons.
@@ -81,7 +89,7 @@ The main results:
     - it is optimised output: `take`'s `[] ↦ []` branch returns its input.
 
     Lifting from it would also tie the lift to the compiler rather than to the kernel-checked definition.
-15. **Tier bookkeeping.** A failed `logic derive` must record no tier. The first version recorded one, and that was fixed. Well-founded definitions are detected (`WF.eqnInfoExt`) and rejected with a pointer to `logic rigid` (D20).
+15. **Tier bookkeeping.** A failed `attribute [logic] f` must record no tier. The first version recorded one, and that was fixed. Well-founded definitions are detected (`WF.eqnInfoExt`) and rejected with a pointer to `attribute [logic rigid]` (D20).
 
 ## 3. Answers to open questions
 
@@ -93,7 +101,7 @@ The main results:
 
   The intermediate form was inspected and rejected as a primary source (finding 14). It would be worth reconsidering only as a normaliser for instance-heavy bodies.
 - **Q5 (`SizeOf`):** not needed with the n-ary node (finding 5). Nothing else relied on it: the generated lifts are structural (`brecOn`) and never fall back to well-founded recursion. The audit's G2 confirms this for all 150 declarations.
-- **Q11 (default tier), proposal:** a `logic def` is always tier 1; its body is written for logic mode, and a failure is a compile error. For an existing definition with no declaration, **use tier 2 as the default once it exists**, and make tier 1 opt-in with `logic derive`. Until tier 2 exists, using an undeclared existing function should be an error that names it and suggests `logic derive`. "Tier 1 where it lifts", the design's candidate, makes the tier depend on the recursion form. D20 forbids exactly that, since a library refactoring would change answers. Rigid lifting doesn't depend on the recursion form. Automatic tier 1 lifting failed in these cases from X4 and X5:
+- **Q11 (default tier), proposal:** a `logic def` is always tier 1; its body is written for logic mode, and a failure is a compile error. For an existing definition with no declaration, **use tier 2 as the default once it exists**, and make tier 1 opt-in with `attribute [logic] f`. Until tier 2 exists, using an undeclared existing function should be an error that names it and suggests `attribute [logic] f`. "Tier 1 where it lifts", the design's candidate, makes the tier depend on the recursion form. D20 forbids exactly that, since a library refactoring would change answers. Rigid lifting doesn't depend on the recursion form. Automatic tier 1 lifting failed in these cases from X4 and X5:
   - well-founded recursion (`log2`);
   - literals and instance arithmetic (`List.length`, `Nat.lcm`);
   - names clashing with root declarations (`not`);
@@ -106,11 +114,11 @@ The main results:
 | Choice | Why |
 | --- | --- |
 | Skeleton of `A.f` is `LogicSkel.A.f`, declared as `_root_.LogicSkel.A.f` | Qualified references (`Lib.add`) then resolve through one open declaration; mirrors the public name |
-| `logic def` accepts only `def`, with an optional doc comment; other modifiers are rejected | Small and reversible |
-| `logic mutual def … def … end` for groups | `logic def` is not a declaration, so Lean's own `mutual` block can't contain it |
+| `@[logic] def` accepts only `def`, with an optional doc comment; other modifiers and attributes are rejected | Small and reversible |
+| Groups use Lean's own `mutual` block, and every member must carry `@[logic]` | The attribute surface makes a separate group form unnecessary (finding 1) |
 | A `logic def` may not reuse the name of a plain declaration | Avoids silent shadowing (finding 3) |
-| `logic def` only elaborates; lifting is `logic derive f`, which also declares tier 1 | One entry point for both sources, and X5's command does the lifting |
-| `logic type T` generates the whole mutual group; generated commands are elaborated at the root namespace | `_root_.T.L` can't refer to the type being declared (tested), so plain absolute names are used at the root |
+| `@[logic] def` only elaborates; lifting is `attribute [logic] f`, which also declares tier 1 | One entry point for both sources, and X5's command does the lifting |
+| `attribute [logic] T` generates the whole mutual group; generated commands are elaborated at the root namespace | `_root_.T.L` can't refer to the type being declared (tested), so plain absolute names are used at the root |
 | Lifted types take parameters `(α : Type)`, at universe 0 | The design's lifted types are in `Type` |
 | `embed` is defined with the recursor, so it is `noncomputable` | Uniform for nested and mutual types; it is used only in kernel-checked tests |
 | `T.L.choice?` and `T.L.branch` are generated for the tests | Lets tests observe pull-tabbing without search |
@@ -131,7 +139,7 @@ The main results:
 
 **Architecture.** The experiment's split worked and is worth keeping:
 
-- *Surface*: keyword, scoped macro and skeleton elaboration;
+- *Surface*: the `logic` attribute interceptors, scoped macro and skeleton elaboration;
 - *Names*: identifier resolution; replace the open-declaration approach (finding 3);
 - *Types*: lifted types, instances, `narrow`, `embed`;
 - *CaseTree*: recover trees from the structural pre-definition and matchers;
@@ -173,7 +181,7 @@ Emit syntax and let Lean elaborate it, rather than building kernel terms directl
 
 | Requirement or decision | Where exercised |
 | --- | --- |
-| L1 (conservative): `<|>` unchanged outside logic mode | `X1/Choice.lean` |
+| L1 (conservative): `<|>` unchanged outside logic mode; no reserved word, other declarations unchanged | `X1/Choice.lean`, `X1/Surface.lean` |
 | L3, L9 (structural, kernel-checked, no axioms) | `Meta/Audit.lean`, `Audit.lean` (G1–G3), `AuditSelfTest.lean` |
 | L5, D1 (call-time choice, pull-tabbing) | `X4/Skeletons.lean` (`double`, pull-tab checks) |
 | L8 (lift existing definitions) | `X4/Core.lean` |
@@ -190,7 +198,7 @@ Emit syntax and let Lean elaborate it, rather than building kernel terms directl
 
 ## Proposed changes to DESIGN.md
 
-- *Surface*: `logic` is a reserved keyword (finding 1).
+- *Surface*: the `logic` attribute surface, so no word is reserved (finding 1).
 - *Elaboration* and D7: "a scoped macro rule" instead of "a scoped elaboration rule" (finding 2).
 - *Elaboration* and Q13: skeletons at `LogicSkel.<name>`; name resolution done by the generator (finding 3).
 - *Lifted types* and Q5: drop "the generator turns that instance off" (finding 5).

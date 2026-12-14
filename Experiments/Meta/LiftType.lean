@@ -7,7 +7,7 @@ import Experiments.Meta.Shape
 
 Metaprogram module (exempt from the text check by name).
 
-`logic type T` generates, for the inductive type `T` and every type in its mutual group:
+`attribute [logic] T` generates, for the inductive type `T` and every type in its mutual group:
 
 * `T.L`: the original constructors with lifted fields, plus the extra constructors of
   `Shape.extraCtors`. Parameters become `(α : Type)`; a parameter stands for the lifted element
@@ -54,7 +54,7 @@ partial def liftTypeSyntax (group : List Name) (ps : Array (Expr × Ident)) (t :
       if group.contains c then pure (rootIdent (liftedTypeName c))
       else match findIn liftedTypeExt (← getEnv) c with
         | some info => pure (mkCIdent info.lifted)
-        | none => throwError "logic: type `{c}` has no lifted type yet (use `logic type {c}`)"
+        | none => throwError "logic: type `{c}` has no lifted type yet (use `attribute [logic] {c}`)"
     let args ← t.getAppArgs.mapM (liftTypeSyntax group ps)
     if args.isEmpty then return lifted
     `($lifted $args*)
@@ -191,14 +191,11 @@ def mkEmbed (t : Name) : MetaM Name := do
       modifyEnv (addNoncomputable · name)
       return name
 
-/-- `logic type T`: generate the lifted types of `T`'s mutual group (see the module doc). -/
-syntax (name := logicType) "logic " &"type " ident : command
+/-- Generates the lifted types of `t`'s mutual group (see the module doc). Elaborated at the
+root namespace. -/
+def liftTypeGroup (t : Name) : CommandElabM Unit := atRoot (go t)
 
-@[command_elab logicType] def elabLogicType : CommandElab := fun stx => do
-  let t ← liftTermElabM <| realizeGlobalConstNoOverloadWithInfo stx[2]
-  atRoot (liftType t)
-
-where liftType (t : Name) : CommandElabM Unit := do
+where go (t : Name) : CommandElabM Unit := do
   let iv ← liftTermElabM <| getConstInfoInduct t
   let group := iv.all
   for g in group do
@@ -295,5 +292,22 @@ where liftType (t : Name) : CommandElabM Unit := do
     let e ← liftTermElabM <| mkEmbed g
     generated := generated.push e
   recordGenerated generated
+
+/-- `attribute [logic] T` for inductive types `T`: generates their lifted types. This
+interceptor serves files that import `LiftType` without `Tier`; `Tier`'s interceptor, tried
+first where both are loaded, also takes functions. Any other `attribute` command falls through
+unchanged. -/
+@[command_elab Lean.Parser.Command.attribute] def elabLogicTypeAttr : CommandElab := fun stx => do
+  let some rigid ← logicAttrOf? stx[2].getSepArgs | throwUnsupportedSyntax
+  let env ← getEnv
+  let mut types : Array Name := #[]
+  for id in stx[4].getArgs do
+    let t? ← try some <$> liftTermElabM (realizeGlobalConstNoOverloadWithInfo id)
+      catch _ => pure none
+    let some t := t? | throwUnsupportedSyntax
+    unless (env.find? t matches some (.inductInfo _)) do throwUnsupportedSyntax
+    types := types.push t
+  if rigid then throwErrorAt stx[2] "logic: `rigid` applies to functions, not types"
+  for t in types do liftTypeGroup t
 
 end Exp.Meta

@@ -13,9 +13,9 @@ inductive N where
 
 namespace Lib
 
-logic def coin : N := .zero <|> .succ .zero
+@[logic] def coin : N := .zero <|> .succ .zero
 
-logic def add : N → N → N
+@[logic] def add : N → N → N
   | .zero, y => y
   | .succ x, y => .succ (add x y)
 

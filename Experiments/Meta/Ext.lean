@@ -68,9 +68,9 @@ initialize liftedFunExt : MapExt LiftedFun ← registerMapExt `Exp.Meta.liftedFu
 
 /-- The tier of a function in logic mode (D20). -/
 inductive Tier where
-  /-- `logic derive f`: narrowing lift from the case tree. -/
+  /-- `attribute [logic] f`: narrowing lift from the case tree. -/
   | derive
-  /-- `logic rigid f`: rigid lift (no lifting behind it yet, TASK-3x X5). -/
+  /-- `attribute [logic rigid] f`: rigid lift (no lifting behind it yet, TASK-3x X5). -/
   | rigid
   deriving Inhabited, Repr, BEq
 
@@ -90,5 +90,43 @@ def findIn {α : Type} [Inhabited α] (ext : MapExt α) (env : Environment) (k :
 /-- Records generated declarations for the audit. -/
 def recordGenerated {m : Type → Type} [Monad m] [MonadEnv m] (ns : Array Name) : m Unit :=
   modifyEnv fun env => ns.foldl (fun env n => generatedExt.addEntry env n) env
+
+/-! ## The `logic` attribute surface
+
+`logic` is never a token of the command category. It is the syntax of an attribute, and the
+`attr` category reads a leading identifier-like atom without reserving it, so `logic` and
+`rigid` stay usable as identifiers in every importing file. The `@[logic]` and
+`attribute [logic …]` forms are intercepted by command elaborators before Lean's own
+declaration and `attribute` elaborators run (`LogicDef`, `LiftType`, `Tier`), so no plain
+declaration is made and no `logic` attribute is ever registered with Lean: a use the
+interceptors don't take fails with Lean's own error. -/
+
+/-- `@[logic]` (a `logic def`, or tier 1 for an existing name) and `@[logic rigid]` (tier 2). -/
+syntax (name := logicAttr) "logic" (ppSpace &"rigid")? : attr
+
+/-- Whether an `attrInstance` node is a global `logic` attribute instance. -/
+def isLogicAttr (inst : Syntax) : Bool := inst[1].getKind == ``logicAttr
+
+/-- Whether a `logic` attribute instance carries `rigid`. -/
+def isRigidAttr (inst : Syntax) : Bool := !inst[1][1].isNone
+
+/-- Checks the attribute instances of one interception site: `logic` must be the only
+attribute, global, and appear once. Returns `none` when no `logic` attribute is present (the
+site is not ours), and otherwise whether it is `rigid`. -/
+def logicAttrOf? {m : Type → Type} [Monad m] [MonadError m]
+    (insts : Array Syntax) : m (Option Bool) := do
+  let logics := insts.filter isLogicAttr
+  if logics.isEmpty then return none
+  unless logics.size == 1 && insts.size == 1 do
+    throwErrorAt insts[0]! "logic: `logic` must be the only attribute here"
+  let inst := logics[0]!
+  unless inst[0].isNone || inst[0][0].isNone do
+    throwErrorAt inst "logic: `logic` can't be `local` or `scoped`"
+  return some (isRigidAttr inst)
+
+/-- The attribute instances of a declaration's modifiers. -/
+def declAttrInstances (decl : Syntax) : Array Syntax :=
+  let opt := decl[0][1]
+  if opt.getNumArgs == 0 then #[] else opt[0][1].getSepArgs
 
 end Exp.Meta
