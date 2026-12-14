@@ -13,6 +13,12 @@ for f in AuditFixtures/Bad.lean; do
   fi
 done
 
+# 1b. The exemption for experiment metaprograms is what lets them pass: checked directly, an
+#     exempt file is rejected (it really uses `partial def`).
+if ./scripts/check-forbidden.sh Experiments/Meta/LiftFun.lean >/dev/null 2>&1; then
+  fail "check-forbidden.sh accepted Experiments/Meta/LiftFun.lean when named explicitly"
+fi
+
 # 2. The audit reports exactly the expected violations, and exits 1.
 lake build AuditFixtures audit >/dev/null
 set +e

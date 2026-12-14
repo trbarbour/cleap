@@ -2,7 +2,7 @@
 # Lean core only: no dependencies (TASK.md, "Inputs and environment").
 name = "KicsLean"
 version = "0.1.0"
-defaultTargets = ["KicsLean", "bench"]
+defaultTargets = ["KicsLean", "bench", "Experiments"]
 testDriver = "audit"
 
 # Strict elaboration: no implicit binders introduced by typos.
@@ -27,3 +27,7 @@ name = "AuditFixtures"
 name = "audit"
 root = "Audit.Main"
 supportInterpreter = true
+
+# Step 3 experiments (doc/TASK-3x.md): elaboration and generation, independent of KicsLean.
+[[lean_lib]]
+name = "Experiments"
