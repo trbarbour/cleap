@@ -11,7 +11,7 @@ All five parts of the brief are done, and the optional differential tests (H6, R
 | Criterion | Status |
 | --- | --- |
 | `lake build --wfail` succeeds; all tests pass as part of the build | **Met.** All earlier tests give the same answers and flags. The tests that used the unrestricted `search` moved as H4 says (section 3). |
-| No `sorry`, `partial`, `unsafe`, `implemented_by`, `partial_fixpoint` or `@[extern]`; audit R6–R8 pass | **Met.** `scripts/check-forbidden.sh`: 37 files clean. `lake test`: 3,205 declarations, no violations. `scripts/test-checks.sh`: all checks reject their fixtures. |
+| No `sorry`, `partial`, `unsafe`, `implemented_by`, `partial_fixpoint` or `@[extern]`; audit R6–R8 pass | **Met.** `scripts/check-forbidden.sh`: 40 files clean. `lake test`: 3,634 declarations (after merging step T2), no violations. `scripts/test-checks.sh`: all checks reject their fixtures. |
 | M1, M2, G1, G2 proved; `MergeSpec` is not a hypothesis of any final theorem | **Met.** `MergeSpec` remains only as the statement that `mergeSpec` proves. |
 | P1 for at least `not.L`, `add.L`, `ensure.L` and `unify`; P2 for the programs it covers | **Met**, and P1 also covers the optional `double.L`, `half.L` and `isZeroSum.L`. |
 | The public iterative search requires a refining program (H4); E2 proved | **Met.** |
@@ -133,6 +133,8 @@ For each generated program, the `Good` proof and the refinement proof should the
 4. For mutual groups (`half`, `half₂`), one conjunction per group, as `half.G_good` does.
 
 **Per program:** `P_good n s` by composing the `_good` lemmas, and `P.refines` by composing the `_mono` lemmas. Then `Refining.search_complete` applies with no further obligation.
+
+**Shared scope lemmas.** Step T2 (`RigidProofs.lean`, merged while this PR was open) defines its own `Scope.Sub`, `InScope.mono`, `BindsScoped.mono`, `GuardOK.mono` and `ScopeIn.anti`, with the same meaning as this step's. Both modules sit in one library, so the names clashed. The brief keeps the T2 files out of this step, so this step's copies are renamed `Scope.Incl` and `*.mono_incl` / `ScopeIn.anti_incl`. Step 3i should move one copy into a shared module (for example `Scope.lean`) and have both use it.
 
 ### Proposed changes to `doc/DESIGN.md` (not edited)
 

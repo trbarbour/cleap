@@ -27,7 +27,7 @@ def allowedAxioms : List Name := [``propext, ``Quot.sound, ``Classical.choice]
 
 /-- Default modules whose non-theorem declarations must use no axioms at all
 (TASK.md: "`#print axioms` reports no axioms for any lifted definition"). -/
-def defaultAxiomFree : List Name := [`KicsLean.Core, `KicsLean.Lifted]
+def defaultAxiomFree : List Name := [`KicsLean.Core, `KicsLean.Lifted, `KicsLean.Rigid]
 
 /-- Default roots: the library and the bench executable. -/
 def defaultRoots : List Name := [`KicsLean, `Bench]

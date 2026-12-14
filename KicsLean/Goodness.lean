@@ -27,79 +27,79 @@ open DecisionMap
 /-! ## Scope monotonicity -/
 
 /-- `Γ` is contained in `Γ'`. -/
-def Scope.Sub (Γ Γ' : Scope) : Prop := ∀ e ∈ Γ, e ∈ Γ'
+def Scope.Incl (Γ Γ' : Scope) : Prop := ∀ e ∈ Γ, e ∈ Γ'
 
-theorem Scope.Sub.refl (Γ : Scope) : Scope.Sub Γ Γ := fun _ h => h
+theorem Scope.Incl.refl (Γ : Scope) : Scope.Incl Γ Γ := fun _ h => h
 
-theorem Scope.Sub.cons {Γ Γ' : Scope} (h : Scope.Sub Γ Γ') (e : ID × Nat) :
-    Scope.Sub (e :: Γ) (e :: Γ') := by
+theorem Scope.Incl.cons {Γ Γ' : Scope} (h : Scope.Incl Γ Γ') (e : ID × Nat) :
+    Scope.Incl (e :: Γ) (e :: Γ') := by
   intro x hx
   rcases List.mem_cons.mp hx with rfl | hx
   · exact List.mem_cons_self
   · exact List.mem_cons_of_mem _ (h x hx)
 
-theorem Scope.Sub.cons_right {Γ Γ' : Scope} (h : Scope.Sub Γ Γ') (e : ID × Nat) :
-    Scope.Sub Γ (e :: Γ') := fun x hx => List.mem_cons_of_mem _ (h x hx)
+theorem Scope.Incl.cons_right {Γ Γ' : Scope} (h : Scope.Incl Γ Γ') (e : ID × Nat) :
+    Scope.Incl Γ (e :: Γ') := fun x hx => List.mem_cons_of_mem _ (h x hx)
 
-theorem Scope.Sub.trans {Γ₁ Γ₂ Γ₃ : Scope} (h₁ : Scope.Sub Γ₁ Γ₂) (h₂ : Scope.Sub Γ₂ Γ₃) :
-    Scope.Sub Γ₁ Γ₃ := fun x hx => h₂ x (h₁ x hx)
+theorem Scope.Incl.trans {Γ₁ Γ₂ Γ₃ : Scope} (h₁ : Scope.Incl Γ₁ Γ₂) (h₂ : Scope.Incl Γ₂ Γ₃) :
+    Scope.Incl Γ₁ Γ₃ := fun x hx => h₂ x (h₁ x hx)
 
-theorem Scope.Sub.extend {Γ Γ' : Scope} (h : Scope.Sub Γ Γ') (b : ID × Decision) :
-    Scope.Sub (Γ.extend b) (Γ'.extend b) := by
+theorem Scope.Incl.extend {Γ Γ' : Scope} (h : Scope.Incl Γ Γ') (b : ID × Decision) :
+    Scope.Incl (Γ.extend b) (Γ'.extend b) := by
   obtain ⟨i, d⟩ := b
   cases d with
   | ctor k a => exact h.cons _
   | alias _ => exact h
 
-theorem Scope.Sub.extend_right {Γ Γ' : Scope} (h : Scope.Sub Γ Γ') (b : ID × Decision) :
-    Scope.Sub Γ (Γ'.extend b) := by
+theorem Scope.Incl.extend_right {Γ Γ' : Scope} (h : Scope.Incl Γ Γ') (b : ID × Decision) :
+    Scope.Incl Γ (Γ'.extend b) := by
   obtain ⟨i, d⟩ := b
   cases d with
   | ctor k a => exact h.cons_right _
   | alias _ => exact h
 
-theorem InScope.mono {Γ Γ' : Scope} (h : Scope.Sub Γ Γ') : ∀ {i : ID}, InScope Γ i → InScope Γ' i
+theorem InScope.mono_incl {Γ Γ' : Scope} (h : Scope.Incl Γ Γ') : ∀ {i : ID}, InScope Γ i → InScope Γ' i
   | .prog _, _ => trivial
-  | .arg _ _, ⟨hp, a, hm, ht⟩ => ⟨InScope.mono h hp, a, h _ hm, ht⟩
+  | .arg _ _, ⟨hp, a, hm, ht⟩ => ⟨InScope.mono_incl h hp, a, h _ hm, ht⟩
 
-theorem BindsScoped.mono : ∀ (bs : Binds) {Γ Γ' : Scope}, Scope.Sub Γ Γ' →
+theorem BindsScoped.mono_incl : ∀ (bs : Binds) {Γ Γ' : Scope}, Scope.Incl Γ Γ' →
     BindsScoped Γ bs → BindsScoped Γ' bs
   | [], _, _, _, _ => trivial
   | (_, _) :: bs, _, _, h, ⟨hi, hj, hbs⟩ =>
-    ⟨InScope.mono h hi, fun j hd => InScope.mono h (hj j hd), BindsScoped.mono bs (h.extend _) hbs⟩
+    ⟨InScope.mono_incl h hi, fun j hd => InScope.mono_incl h (hj j hd), BindsScoped.mono_incl bs (h.extend _) hbs⟩
 
-theorem Constraint.Scoped.mono {Γ Γ' : Scope} (h : Scope.Sub Γ Γ') :
+theorem Constraint.Scoped.mono {Γ Γ' : Scope} (h : Scope.Incl Γ Γ') :
     ∀ {c : Constraint}, c.Scoped Γ → c.Scoped Γ'
-  | .bind bs, hc => BindsScoped.mono bs h hc
+  | .bind bs, hc => BindsScoped.mono_incl bs h hc
   | .atom _, _ => trivial
 
-theorem ScopeIn.anti {D : DecisionMap} {Γ Γ' : Scope} (h : Scope.Sub Γ Γ') (hΓ : ScopeIn D Γ') :
+theorem ScopeIn.anti_incl {D : DecisionMap} {Γ Γ' : Scope} (h : Scope.Incl Γ Γ') (hΓ : ScopeIn D Γ') :
     ScopeIn D Γ := fun p a hm => hΓ p a (h _ hm)
 
-theorem GuardOK.mono {Γ Γ' : Scope} (h : Scope.Sub Γ Γ') {c : Constraint} (hc : GuardOK Γ c) :
+theorem GuardOK.mono_incl {Γ Γ' : Scope} (h : Scope.Incl Γ Γ') {c : Constraint} (hc : GuardOK Γ c) :
     GuardOK Γ' c :=
-  ⟨Constraint.Scoped.mono h hc.1, fun bs he D hD hΓ => hc.2 bs he D hD (ScopeIn.anti h hΓ)⟩
+  ⟨Constraint.Scoped.mono h hc.1, fun bs he D hD hΓ => hc.2 bs he D hD (ScopeIn.anti_incl h hΓ)⟩
 
 theorem N.L.Good.mono {Γ : Scope} {t : N.L} (ht : N.L.Good Γ t) :
-    ∀ {Γ' : Scope}, Scope.Sub Γ Γ' → N.L.Good Γ' t := by
+    ∀ {Γ' : Scope}, Scope.Incl Γ Γ' → N.L.Good Γ' t := by
   induction ht with
   | zero => intro _ _; exact .zero
   | succ _ ih => intro _ h; exact .succ (ih h)
-  | choice hi _ ih => intro _ h; exact .choice (InScope.mono h hi) fun k a hk => ih k a hk (h.cons _)
+  | choice hi _ ih => intro _ h; exact .choice (InScope.mono_incl h hi) fun k a hk => ih k a hk (h.cons _)
   | fail => intro _ _; exact .fail
-  | hole hi => intro _ h; exact .hole (InScope.mono h hi)
-  | guard hc _ ih => intro _ h; exact .guard (hc.mono h) (ih h)
+  | hole hi => intro _ h; exact .hole (InScope.mono_incl h hi)
+  | guard hc _ ih => intro _ h; exact .guard (hc.mono_incl h) (ih h)
   | cut => intro _ _; exact .cut
 
 theorem Bool.L.Good.mono {Γ : Scope} {t : Bool.L} (ht : Bool.L.Good Γ t) :
-    ∀ {Γ' : Scope}, Scope.Sub Γ Γ' → Bool.L.Good Γ' t := by
+    ∀ {Γ' : Scope}, Scope.Incl Γ Γ' → Bool.L.Good Γ' t := by
   induction ht with
   | false => intro _ _; exact .false
   | true => intro _ _; exact .true
-  | choice hi _ ih => intro _ h; exact .choice (InScope.mono h hi) fun k a hk => ih k a hk (h.cons _)
+  | choice hi _ ih => intro _ h; exact .choice (InScope.mono_incl h hi) fun k a hk => ih k a hk (h.cons _)
   | fail => intro _ _; exact .fail
-  | hole hi => intro _ h; exact .hole (InScope.mono h hi)
-  | guard hc _ ih => intro _ h; exact .guard (hc.mono h) (ih h)
+  | hole hi => intro _ h; exact .hole (InScope.mono_incl h hi)
+  | guard hc _ ih => intro _ h; exact .guard (hc.mono_incl h) (ih h)
   | cut => intro _ _; exact .cut
 
 /-! ## Maps only gain decisions -/
@@ -232,14 +232,14 @@ theorem BindsScoped.snoc : ∀ (bs : Binds) {Γ : Scope} {i : ID} {d : Decision}
   | [], _, _, _, _, hi, hj => ⟨hi, hj, trivial⟩
   | (_, _) :: bs, _, _, _, ⟨h₁, h₂, h₃⟩, hi, hj => ⟨h₁, h₂, BindsScoped.snoc bs h₃ hi hj⟩
 
-theorem extendAll_sub : ∀ (bs : Binds) {Γ Γ' : Scope}, Scope.Sub Γ Γ' →
-    Scope.Sub (extendAll Γ bs) (extendAll Γ' bs)
+theorem extendAll_sub : ∀ (bs : Binds) {Γ Γ' : Scope}, Scope.Incl Γ Γ' →
+    Scope.Incl (extendAll Γ bs) (extendAll Γ' bs)
   | [], _, _, h => h
   | b :: bs, _, _, h => extendAll_sub bs (h.extend b)
 
-theorem sub_extendAll : ∀ (bs : Binds) (Γ : Scope), Scope.Sub Γ (extendAll Γ bs)
-  | [], Γ => Scope.Sub.refl Γ
-  | b :: bs, Γ => ((Scope.Sub.refl Γ).extend_right b).trans (sub_extendAll bs _)
+theorem sub_extendAll : ∀ (bs : Binds) (Γ : Scope), Scope.Incl Γ (extendAll Γ bs)
+  | [], Γ => Scope.Incl.refl Γ
+  | b :: bs, Γ => ((Scope.Incl.refl Γ).extend_right b).trans (sub_extendAll bs _)
 
 /-! ## Collected bindings (H2)
 
@@ -256,11 +256,11 @@ def post (Γ : Scope) (bs : Binds) : Scope := extendAll Γ bs.reverse
 theorem BindsOK.nil (Γ : Scope) : BindsOK Γ [] :=
   ⟨trivial, fun bs he _ _ _ => by cases he; trivial⟩
 
-theorem BindsOK.mono {Γ Γ' : Scope} (h : Scope.Sub Γ Γ') {bs : Binds} (hb : BindsOK Γ bs) :
-    BindsOK Γ' bs := GuardOK.mono h hb
+theorem BindsOK.mono {Γ Γ' : Scope} (h : Scope.Incl Γ Γ') {bs : Binds} (hb : BindsOK Γ bs) :
+    BindsOK Γ' bs := GuardOK.mono_incl h hb
 
-theorem post_mono {Γ Γ' : Scope} (h : Scope.Sub Γ Γ') (bs : Binds) :
-    Scope.Sub (post Γ bs) (post Γ' bs) := extendAll_sub _ h
+theorem post_mono {Γ Γ' : Scope} (h : Scope.Incl Γ Γ') (bs : Binds) :
+    Scope.Incl (post Γ bs) (post Γ' bs) := extendAll_sub _ h
 
 /-- One more binding whose IDs lie in the scope after the earlier ones keeps the guard
 good: this is H2's "parent first". -/
@@ -284,21 +284,21 @@ theorem post_cons_ctor (Γ : Scope) (bs : Binds) (i : ID) (k a : Nat) :
   exact List.mem_cons_self
 
 theorem post_cons_sub (Γ : Scope) (bs : Binds) (b : ID × Decision) :
-    Scope.Sub (post Γ bs) (post Γ (b :: bs)) := by
+    Scope.Incl (post Γ bs) (post Γ (b :: bs)) := by
   simp only [post, List.reverse_cons, extendAll, List.foldl_append, List.foldl_cons,
     List.foldl_nil]
-  exact (Scope.Sub.refl _).extend_right b
+  exact (Scope.Incl.refl _).extend_right b
 
-theorem sub_post (Γ : Scope) (bs : Binds) : Scope.Sub Γ (post Γ bs) := sub_extendAll _ _
+theorem sub_post (Γ : Scope) (bs : Binds) : Scope.Incl Γ (post Γ bs) := sub_extendAll _ _
 
 /-! ## G1, G2: the unifiers are good (H2) -/
 
 /-- A unification continuation is good: given a good guard of collected bindings in any
 larger scope, it returns a good term there. -/
 def KOK (Γ : Scope) (k : UnifyK) : Prop :=
-  ∀ Γ' bs', Scope.Sub Γ Γ' → BindsOK Γ' bs' → Bool.L.Good Γ' (k bs')
+  ∀ Γ' bs', Scope.Incl Γ Γ' → BindsOK Γ' bs' → Bool.L.Good Γ' (k bs')
 
-theorem KOK.mono {Γ Γ' : Scope} {k : UnifyK} (hk : KOK Γ k) (h : Scope.Sub Γ Γ') : KOK Γ' k :=
+theorem KOK.mono {Γ Γ' : Scope} {k : UnifyK} (hk : KOK Γ k) (h : Scope.Incl Γ Γ') : KOK Γ' k :=
   fun Γ'' bs' h' hb => hk Γ'' bs' (h.trans h') hb
 
 theorem unify.done_good (g : ID) (Γ : Scope) : KOK Γ (unify.done g) := by
@@ -309,8 +309,8 @@ theorem unify.done_good (g : ID) (Γ : Scope) : KOK Γ (unify.done g) := by
   · exact .guard hb .true
 
 /-- Extending the scope by a choice. -/
-theorem Scope.Sub.choice (Γ : Scope) (e : ID × Nat) : Scope.Sub Γ (e :: Γ) :=
-  (Scope.Sub.refl Γ).cons_right e
+theorem Scope.Incl.choice (Γ : Scope) (e : ID × Nat) : Scope.Incl Γ (e :: Γ) :=
+  (Scope.Incl.refl Γ).cons_right e
 
 namespace N.L
 
@@ -324,11 +324,11 @@ theorem bindK_good {Γ : Scope} {b : N.L} (hb : N.L.Good Γ b) :
   | @succ Γ x _ ih =>
     intro i bs k hbs hi hk
     exact ih (hbs.cons hi (fun _ h => by cases h))
-      ⟨InScope.mono (post_cons_sub _ _ _) hi, 1, post_cons_ctor _ _ _ _ _, Nat.zero_lt_one⟩ hk
+      ⟨InScope.mono_incl (post_cons_sub _ _ _) hi, 1, post_cons_ctor _ _ _ _ _, Nat.zero_lt_one⟩ hk
   | @choice Γ j ars alts hj _ ih =>
     intro i bs k hbs hi hk
     exact .choice hj fun q a hq => ih q a hq (hbs.mono (.choice _ _))
-      (InScope.mono (post_mono (.choice _ _) bs) hi) (hk.mono (.choice _ _))
+      (InScope.mono_incl (post_mono (.choice _ _) bs) hi) (hk.mono (.choice _ _))
   | fail => intro _ _ _ _ _ _; exact .fail
   | @hole Γ j hj =>
     intro i bs k hbs hi hk
@@ -336,7 +336,7 @@ theorem bindK_good {Γ : Scope} {b : N.L} (hb : N.L.Good Γ b) :
     split
     · exact hk Γ bs (.refl _) hbs
     · exact hk Γ _ (.refl _) (hbs.cons hi fun j' h => by
-        cases h; exact InScope.mono (sub_post Γ bs) hj)
+        cases h; exact InScope.mono_incl (sub_post Γ bs) hj)
   | guard hc _ ih =>
     intro i bs k hbs hi hk
     exact .guard hc (ih hbs hi hk)
@@ -354,13 +354,13 @@ theorem unifyZero_good {Γ : Scope} {b : N.L} (hb : N.L.Good Γ b) :
   | fail => intro _ _ _ _; exact .fail
   | @hole Γ j hj =>
     intro bs k hbs hk
-    exact hk Γ _ (.refl _) (hbs.cons (InScope.mono (sub_post Γ bs) hj) (fun _ h => by cases h))
+    exact hk Γ _ (.refl _) (hbs.cons (InScope.mono_incl (sub_post Γ bs) hj) (fun _ h => by cases h))
   | guard hc _ ih => intro bs k hbs hk; exact .guard hc (ih hbs hk)
   | cut => intro _ _ _ _; exact .cut
 
 theorem unifySucc_good {rec : N.L → Binds → UnifyK → Bool.L} {a : N.L} {Γ : Scope}
     {b : N.L} (hb : N.L.Good Γ b) :
-    (∀ Γ' b bs k, Scope.Sub Γ Γ' → N.L.Good Γ' b → BindsOK Γ' bs → KOK Γ' k →
+    (∀ Γ' b bs k, Scope.Incl Γ Γ' → N.L.Good Γ' b → BindsOK Γ' bs → KOK Γ' k →
       Bool.L.Good Γ' (rec b bs k)) → N.L.Good Γ a →
     ∀ {bs : Binds} {k : UnifyK}, BindsOK Γ bs → KOK Γ k →
       Bool.L.Good Γ (N.L.unifySucc rec a b bs k) := by
@@ -372,19 +372,19 @@ theorem unifySucc_good {rec : N.L → Binds → UnifyK → Bool.L} {a : N.L} {Γ
   | @choice Γ j ars alts hj _ ih =>
     intro hrec ha bs k hbs hk
     exact .choice hj fun q c hq => ih q c hq
-      (fun Γ' b bs k h => hrec Γ' b bs k ((Scope.Sub.choice Γ _).trans h))
+      (fun Γ' b bs k h => hrec Γ' b bs k ((Scope.Incl.choice Γ _).trans h))
       (ha.mono (.choice _ _)) (hbs.mono (.choice _ _)) (hk.mono (.choice _ _))
   | fail => intro _ _ _ _ _ _; exact .fail
   | @hole Γ j hj =>
     intro _ ha bs k hbs hk
-    exact bindK_good (.succ ha) hbs (InScope.mono (sub_post Γ bs) hj) hk
+    exact bindK_good (.succ ha) hbs (InScope.mono_incl (sub_post Γ bs) hj) hk
   | guard hc _ ih =>
     intro hrec ha bs k hbs hk
     exact .guard hc (ih hrec ha hbs hk)
   | cut => intro _ _ _ _ _ _; exact .cut
 
 theorem unifyK_good {Γ : Scope} {a : N.L} (ha : N.L.Good Γ a) :
-    ∀ {Γ' : Scope}, Scope.Sub Γ Γ' → ∀ {b : N.L} {bs : Binds} {k : UnifyK},
+    ∀ {Γ' : Scope}, Scope.Incl Γ Γ' → ∀ {b : N.L} {bs : Binds} {k : UnifyK},
       N.L.Good Γ' b → BindsOK Γ' bs → KOK Γ' k → Bool.L.Good Γ' (N.L.unifyK a b bs k) := by
   induction ha with
   | zero => intro _ _ _ _ _ hb hbs hk; exact unifyZero_good hb hbs hk
@@ -394,15 +394,15 @@ theorem unifyK_good {Γ : Scope} {a : N.L} (ha : N.L.Good Γ a) :
       (hx.mono h) hbs hk
   | @choice Γ i ars alts hi _ ih =>
     intro Γ' h b bs k hb hbs hk
-    exact .choice (InScope.mono h hi) fun q c hq => ih q c hq (h.cons _)
+    exact .choice (InScope.mono_incl h hi) fun q c hq => ih q c hq (h.cons _)
       (hb.mono (.choice _ _)) (hbs.mono (.choice _ _)) (hk.mono (.choice _ _))
   | fail => intro _ _ _ _ _ _ _ _; exact .fail
   | @hole Γ i hi =>
     intro Γ' h b bs k hb hbs hk
-    exact bindK_good hb hbs (InScope.mono (Scope.Sub.trans h (sub_post Γ' bs)) hi) hk
+    exact bindK_good hb hbs (InScope.mono_incl (Scope.Incl.trans h (sub_post Γ' bs)) hi) hk
   | guard hc _ ih =>
     intro Γ' h b bs k hb hbs hk
-    exact .guard (hc.mono h) (ih h hb hbs hk)
+    exact .guard (hc.mono_incl h) (ih h hb hbs hk)
   | cut => intro _ _ _ _ _ _ _ _; exact .cut
 
 /-- **G1.** `a =:= b` on `N.L` is good when `a` and `b` are: every guard it emits carries
@@ -429,7 +429,7 @@ theorem bindK_good {Γ : Scope} {b : Bool.L} (hb : Bool.L.Good Γ b) :
   | @choice Γ j ars alts hj _ ih =>
     intro i bs k hbs hi hk
     exact .choice hj fun q a hq => ih q a hq (hbs.mono (.choice _ _))
-      (InScope.mono (post_mono (.choice _ _) bs) hi) (hk.mono (.choice _ _))
+      (InScope.mono_incl (post_mono (.choice _ _) bs) hi) (hk.mono (.choice _ _))
   | fail => intro _ _ _ _ _ _; exact .fail
   | @hole Γ j hj =>
     intro i bs k hbs hi hk
@@ -437,7 +437,7 @@ theorem bindK_good {Γ : Scope} {b : Bool.L} (hb : Bool.L.Good Γ b) :
     split
     · exact hk Γ bs (.refl _) hbs
     · exact hk Γ _ (.refl _) (hbs.cons hi fun j' h => by
-        cases h; exact InScope.mono (sub_post Γ bs) hj)
+        cases h; exact InScope.mono_incl (sub_post Γ bs) hj)
   | guard hc _ ih =>
     intro i bs k hbs hi hk
     exact .guard hc (ih hbs hi hk)
@@ -465,12 +465,12 @@ theorem unifyConst_good (c : Nat) {Γ : Scope} {b : Bool.L} (hb : Bool.L.Good Γ
   | fail => intro _ _ _ _; exact .fail
   | @hole Γ j hj =>
     intro bs k hbs hk
-    exact hk Γ _ (.refl _) (hbs.cons (InScope.mono (sub_post Γ bs) hj) (fun _ h => by cases h))
+    exact hk Γ _ (.refl _) (hbs.cons (InScope.mono_incl (sub_post Γ bs) hj) (fun _ h => by cases h))
   | guard hc _ ih => intro bs k hbs hk; exact .guard hc (ih hbs hk)
   | cut => intro _ _ _ _; exact .cut
 
 theorem unifyK_good {Γ : Scope} {a : Bool.L} (ha : Bool.L.Good Γ a) :
-    ∀ {Γ' : Scope}, Scope.Sub Γ Γ' → ∀ {b : Bool.L} {bs : Binds} {k : UnifyK},
+    ∀ {Γ' : Scope}, Scope.Incl Γ Γ' → ∀ {b : Bool.L} {bs : Binds} {k : UnifyK},
       Bool.L.Good Γ' b → BindsOK Γ' bs → KOK Γ' k →
         Bool.L.Good Γ' (Bool.L.unifyK a b bs k) := by
   induction ha with
@@ -478,15 +478,15 @@ theorem unifyK_good {Γ : Scope} {a : Bool.L} (ha : Bool.L.Good Γ a) :
   | true => intro _ _ _ _ _ hb hbs hk; exact unifyConst_good 1 hb hbs hk
   | @choice Γ i ars alts hi _ ih =>
     intro Γ' h b bs k hb hbs hk
-    exact .choice (InScope.mono h hi) fun q c hq => ih q c hq (h.cons _)
+    exact .choice (InScope.mono_incl h hi) fun q c hq => ih q c hq (h.cons _)
       (hb.mono (.choice _ _)) (hbs.mono (.choice _ _)) (hk.mono (.choice _ _))
   | fail => intro _ _ _ _ _ _ _ _; exact .fail
   | @hole Γ i hi =>
     intro Γ' h b bs k hb hbs hk
-    exact bindK_good hb hbs (InScope.mono (Scope.Sub.trans h (sub_post Γ' bs)) hi) hk
+    exact bindK_good hb hbs (InScope.mono_incl (Scope.Incl.trans h (sub_post Γ' bs)) hi) hk
   | guard hc _ ih =>
     intro Γ' h b bs k hb hbs hk
-    exact .guard (hc.mono h) (ih h hb hbs hk)
+    exact .guard (hc.mono_incl h) (ih h hb hbs hk)
   | cut => intro _ _ _ _ _ _ _ _; exact .cut
 
 /-- **G2.** `a =:= b` on `Bool.L` is good when `a` and `b` are. -/
@@ -506,18 +506,18 @@ the fuel-indexed `f.L` follows by induction on the fuel, since its continuation 
 
 /-- A continuation into `N.L` that is good in every scope containing `Γ`. -/
 def KGoodN {α : Type} (G : Scope → α → Prop) (Γ : Scope) (k : α → N.L) : Prop :=
-  ∀ Γ', Scope.Sub Γ Γ' → ∀ t, G Γ' t → N.L.Good Γ' (k t)
+  ∀ Γ', Scope.Incl Γ Γ' → ∀ t, G Γ' t → N.L.Good Γ' (k t)
 
 /-- A continuation into `Bool.L` that is good in every scope containing `Γ`. -/
 def KGoodB {α : Type} (G : Scope → α → Prop) (Γ : Scope) (k : α → Bool.L) : Prop :=
-  ∀ Γ', Scope.Sub Γ Γ' → ∀ t, G Γ' t → Bool.L.Good Γ' (k t)
+  ∀ Γ', Scope.Incl Γ Γ' → ∀ t, G Γ' t → Bool.L.Good Γ' (k t)
 
 theorem KGoodN.mono {α : Type} {G : Scope → α → Prop} {Γ Γ' : Scope} {k : α → N.L}
-    (hk : KGoodN G Γ k) (h : Scope.Sub Γ Γ') : KGoodN G Γ' k :=
+    (hk : KGoodN G Γ k) (h : Scope.Incl Γ Γ') : KGoodN G Γ' k :=
   fun Γ'' h' t ht => hk Γ'' (h.trans h') t ht
 
 theorem KGoodB.mono {α : Type} {G : Scope → α → Prop} {Γ Γ' : Scope} {k : α → Bool.L}
-    (hk : KGoodB G Γ k) (h : Scope.Sub Γ Γ') : KGoodB G Γ' k :=
+    (hk : KGoodB G Γ k) (h : Scope.Incl Γ Γ') : KGoodB G Γ' k :=
   fun Γ'' h' t ht => hk Γ'' (h.trans h') t ht
 
 theorem cutK_goodN {α : Type} (G : Scope → α → Prop) (Γ : Scope) :
