@@ -985,4 +985,128 @@ def mergeOracle (bs : Binds) (D : DecisionMap) : Bool :=
   [(wx, .ctor 0 2), (.arg 0 wx, .ctor 0 0), (.arg 1 wx, .ctor 0 0), (wy, .ctor 0 2),
    (.arg 1 wy, .ctor 1 1), (wx, .alias wy)])
 
+
+/-! ## R1: differential tests of H1 against the valuation oracle (H6)
+
+A deterministic generator (a linear congruential sequence, no randomness at build time)
+draws binding lists over three `N.L` variables and their argument holes up to depth 2.
+Lists that H1 runs successfully from the empty map give the base maps `D`, which are
+checked to be well-scoped. Each case is a base map and a second list `bs`; H1 runs `bs`
+on `D`. The oracle is the family of coherent valuations that give the three variables
+the numerals 0–3 (64 valuations), plus the valuations built from the maps of the case
+(`valOf`), which satisfy them when they are well-scoped (U3):
+
+* `success D'`: for each valuation, `σ ⊨ D'` exactly when `σ ⊨ D` and `σ ⊨ bs`, and some
+  valuation of the family satisfies `D'` (a witness, so no case passes vacuously);
+* `inconsistent p`: no valuation of the family satisfies `D` and the first `p + 1`
+  bindings;
+* `illScoped p`: no oracle; such cases are counted, not checked.
+
+The numeral valuations alone missed the witness in 38 of the cases (terms of depth up to
+5, after aliasing); the map-built valuations supply it. -/
+
+/-- The three variables of R1. -/
+def rVars : List ID := [.prog [200], .prog [201], .prog [202]]
+
+/-- The IDs bindings may name: the variables and their argument holes to depth 2. -/
+def rPool : Array ID :=
+  (rVars.flatMap fun x => [x, .arg 0 x, .arg 0 (.arg 0 x)]).toArray
+
+/-- A numeral as a ground term. -/
+def gnum : Nat → GTerm
+  | 0 => .app 0 []
+  | k + 1 => .app 1 [gnum k]
+
+/-- The valuation giving the variables the numerals `vs`, extended coherently. -/
+def rVal (vs : List Nat) : Valuation
+  | .prog p => match rVars.idxOf? (.prog p) with
+    | some k => gnum (vs.getD k 0)
+    | none => .app 0 []
+  | .arg t i => match rVal vs i with
+    | .app _ (g :: _) => if t = 0 then g else .app 0 []
+    | _ => .app 0 []
+
+/-- The oracle's family: all `vs` with values 0–3. -/
+def rFamily : List Valuation :=
+  (List.range 4).flatMap fun a => (List.range 4).flatMap fun b => (List.range 4).map fun c =>
+    rVal [a, b, c]
+
+-- The family is coherent: every argument of a valuation's term is the valuation at the
+-- argument hole (checked on the pool).
+#guard rFamily.all fun σ => rPool.all fun i =>
+  (List.range (σ i).arity).all fun t => (σ i).args[t]? == some (σ (.arg t i))
+
+/-- The bindings that decide every ancestor of `i` as `succ`, root first. -/
+def parentsFirst : ID → Binds
+  | .prog _ => []
+  | .arg _ p => parentsFirst p ++ [(p, .ctor 1 1)]
+
+/-- The next generated binding list, of 1 to 3 drawn bindings, and the next seed. Three
+times in four a drawn binding is preceded by bindings that decide its ancestors (and its
+alias target's), so most lists are well-scoped; the rest test `illScoped`. -/
+def rBinds (seed : Nat) : Binds × Nat :=
+  let x₀ := lcg seed
+  let len := (x₀ / 65536) % 3 + 1
+  (List.range len).foldl (fun (acc : Binds × Nat) _ =>
+    let x₁ := lcg acc.2
+    let x₂ := lcg x₁
+    let x₃ := lcg x₂
+    let x₄ := lcg x₃
+    let i := rPool[(x₁ / 65536) % rPool.size]!
+    let j := rPool[(x₃ / 65536) % rPool.size]!
+    let d : Decision := match (x₂ / 65536) % 4 with
+      | 0 => .ctor 0 0
+      | 1 => .ctor 1 1
+      | _ => .alias j
+    let pre : Binds := if (x₄ / 65536) % 4 == 0 then [] else
+      parentsFirst i ++ (match d with
+        | .alias j => parentsFirst j
+        | .ctor _ _ => [])
+    (acc.1 ++ pre ++ [(i, d)], x₄)) ([], x₀)
+
+/-- `count` generated binding lists. -/
+def rLists (seed count : Nat) : List Binds :=
+  ((List.range count).foldl (fun (acc : List Binds × Nat) _ =>
+    let (bs, s) := rBinds acc.2
+    (bs :: acc.1, s)) ([], seed)).1
+
+/-- Base maps: the generated lists H1 runs successfully from the empty map. -/
+def rBases : List DecisionMap :=
+  [] :: (rLists 7 200).filterMap fun bs => successMap? (DecisionMap.bindingTest [] bs)
+
+/-- The oracle's family for a case: the 64 numeral valuations, plus the valuations built
+from the maps involved (`valOf`, fill 0 and 1), which satisfy them. -/
+def rFamilyFor (Ds : List DecisionMap) : List Valuation :=
+  rFamily ++ Ds.flatMap fun D => [valOf D 0, valOf D 1]
+
+/-- The verdict of one case: `some true` if it agrees with the oracle, `some false` if
+not, `none` if it is ill-scoped. -/
+def rCase (D : DecisionMap) (bs : Binds) : Option Bool :=
+  match D.bindingTest bs with
+  | .illScoped _ => none
+  | .success D' =>
+    let fam := rFamilyFor [D, D']
+    some (fam.all (fun σ => satB σ D' == (satB σ D && satB σ bs)) &&
+      fam.any (fun σ => satB σ D'))
+  | .inconsistent p =>
+    some ((rFamilyFor [D]).all fun σ => !(satB σ D && satB σ (bs.take (p + 1))))
+
+/-- The cases: every base map with each of `count` generated lists. -/
+def rCases (count : Nat) : List (DecisionMap × Binds) :=
+  rBases.flatMap fun D => (rLists (D.length + 11) count).map fun bs => (D, bs)
+
+-- The base maps are well-scoped, and there are enough of them.
+#guard rBases.all DecisionMap.wellScoped
+#guard rBases.length ≥ 80
+-- R1: every well-scoped case agrees with the oracle …
+#guard (rCases 12).all fun (D, bs) => (rCase D bs).getD true
+-- … and there are a few hundred of them, with both successes and inconsistencies.
+#guard ((rCases 12).filter fun (D, bs) => (rCase D bs).isSome).length ≥ 800
+#guard (rCases 12).any fun (D, bs) => match D.bindingTest bs with
+  | .inconsistent _ => true
+  | _ => false
+#guard (rCases 12).any fun (D, bs) => match D.bindingTest bs with
+  | .success D' => D'.length > D.length + 1
+  | _ => false
+
 end KicsLean.Tests
