@@ -389,6 +389,246 @@ theorem wellScoped_add_alias (hD : D.WellScoped) {x y : ID} (hx : D.ScopedIn x)
 
 end W1
 
+/-! ## U1, U2 and W1 per binding -/
+
+section Spec
+
+variable {D : DecisionMap}
+
+theorem sat_cons {σ : Valuation} {e : ID × Decision} {D : List (ID × Decision)} :
+    (σ ⊨ e :: D) ↔ e.2.holds σ e.1 = true ∧ (σ ⊨ D) := by
+  simp [Sat]
+
+/-- The merge case of aliasing (C2): both canonical IDs decided, and different. -/
+def MergeCase (D : DecisionMap) (i j : ID) : Prop :=
+  D.canon i ≠ D.canon j ∧ (∃ k a, D.lookup (D.canon i) = some (.ctor k a)) ∧
+    (∃ k a, D.lookup (D.canon j) = some (.ctor k a))
+
+/-- The specification of adding one binding: W1, U2 and the completeness half of U1. -/
+structure StepSpec (D : DecisionMap) (b : ID × Decision) : Prop where
+  /-- W1. -/
+  ws : ∀ D', D.addBind b = some D' → D'.WellScoped
+  /-- U2. -/
+  sat : ∀ D', D.addBind b = some D' → ∀ σ, Coherent σ →
+    ((σ ⊨ D') ↔ (σ ⊨ D) ∧ b.2.holds σ b.1 = true)
+  /-- U1, completeness: a satisfiable binding is added. -/
+  complete : ∀ σ, Coherent σ → (σ ⊨ D) → b.2.holds σ b.1 = true → ∃ D', D.addBind b = some D'
+
+/-- A well-scoped binding (G9): its ID and its alias target are reachable in `D`. -/
+def BindOK (D : DecisionMap) : ID × Decision → Prop
+  | (i, d) => D.Reach [] i ∧ ∀ j, d = .alias j → D.Reach [] j
+
+/-- **The merge case, stated** (the brief allows it): the specification of adding
+`alias j` when `i` and `j` have different, decided canonical IDs. -/
+def MergeSpec : Prop :=
+  ∀ (D : DecisionMap) (i j : ID), D.WellScoped → D.Reach [] i → D.Reach [] j →
+    MergeCase D i j → StepSpec D (i, .alias j)
+
+/-- Under a model, a reachable ID and its canonical ID have the same term. -/
+theorem Reach.canon_eq (hD : D.WellScoped) {σ : Valuation} (hc : Coherent σ) (hs : σ ⊨ D)
+    {i : ID} (hi : D.Reach [] i) : σ (D.canon i) = σ i :=
+  (canon_agree (hD.models hc hs) (Reach.defined hD hc hs hi)).2
+
+/-- **W1, U1, U2 for a `ctor` binding.** -/
+theorem step_ctor (hD : D.WellScoped) {i : ID} {k a : Nat} (hi : D.Reach [] i) :
+    StepSpec D (i, .ctor k a) := by
+  have hci := Reach.scoped_canon hD rfl hi
+  rcases hl : D.lookup (D.canon i) with _ | ⟨k', a'⟩ | j'
+  · have hadd : D.addBind (i, .ctor k a) = some ((D.canon i, .ctor k a) :: D) := by
+      simp [addBind, hl]
+    refine ⟨fun D' h => ?_, fun D' h σ hc => ?_, fun _ _ _ _ => ⟨_, hadd⟩⟩
+    · rw [hadd] at h; cases h; exact wellScoped_add_ctor hD hci hl k a
+    · rw [hadd] at h; cases h
+      rw [sat_cons]
+      constructor
+      · rintro ⟨h1, h2⟩
+        refine ⟨h2, ?_⟩
+        simp only [Decision.holds] at h1 ⊢
+        rwa [← Reach.canon_eq hD hc h2 hi]
+      · rintro ⟨h2, h1⟩
+        refine ⟨?_, h2⟩
+        simp only [Decision.holds] at h1 ⊢
+        rwa [Reach.canon_eq hD hc h2 hi]
+  · by_cases heq : k = k' ∧ a = a'
+    · obtain ⟨rfl, rfl⟩ := heq
+      have hadd : D.addBind (i, .ctor k a) = some D := by simp [addBind, hl]
+      refine ⟨fun D' h => ?_, fun D' h σ hc => ?_, fun _ _ _ _ => ⟨_, hadd⟩⟩
+      · rw [hadd] at h; cases h; exact hD
+      · rw [hadd] at h; cases h
+        refine ⟨fun h2 => ⟨h2, ?_⟩, fun h => h.1⟩
+        have := h2 _ (lookup_mem hl)
+        simp only [Decision.holds] at this ⊢
+        rwa [← Reach.canon_eq hD hc h2 hi]
+    · have hadd : D.addBind (i, .ctor k a) = none := by simp [addBind, hl, heq]
+      refine ⟨(fun D' h => by rw [hadd] at h; cases h), (fun D' h => by rw [hadd] at h; cases h),
+        fun σ hc hs hh => ?_⟩
+      exfalso
+      have h1 := holds_ctor (hs _ (lookup_mem hl))
+      have h2 := holds_ctor hh
+      simp only at h1 h2
+      rw [Reach.canon_eq hD hc hs hi] at h1
+      exact heq ⟨h2.1.symm.trans h1.1, h2.2.symm.trans h1.2⟩
+  · exact absurd hl (lookup_canon_ne_alias hD i j')
+
+theorem addAliasF_succ (f : Nat) (i j : ID) :
+    D.addAliasF (f + 1) i j =
+      if D.canon i = D.canon j then some D
+      else match D.lookup (D.canon i), D.lookup (D.canon j) with
+        | none, _ => if D.occurs (D.canon i) (D.canon j) then none
+            else some ((D.canon i, .alias (D.canon j)) :: D)
+        | _, none => if D.occurs (D.canon j) (D.canon i) then none
+            else some ((D.canon j, .alias (D.canon i)) :: D)
+        | some (.ctor k a), some (.ctor k' a') =>
+          if k = k' ∧ a = a' then aliasArgs (addAliasF f) (D.canon i) (D.canon j) (List.range a) D
+          else none
+        | _, _ => none := rfl
+
+/-- The occurs check succeeding rules out every model that makes the two IDs equal. -/
+theorem occurs_no_model (hD : D.WellScoped) {x y : ID} (hy : D.ScopedIn y)
+    (hyl : ∀ j', D.lookup y ≠ some (.alias j')) (hxy : x ≠ y) (hocc : D.occurs x y = true)
+    {σ : Valuation} (hc : Coherent σ) (hs : σ ⊨ D) : σ x ≠ σ y := by
+  obtain ⟨r₀, hr₀⟩ := hD.acyclic
+  obtain ⟨r, hr, hb⟩ := exists_bounded_rank hr₀
+  have hfix := canon_fix hD hy hyl
+  have := occursF_subterm hD hr hb hc hs x (D.length + 1) y hocc (by rw [hfix]; have := hb y; omega)
+  rw [hfix] at this
+  intro he
+  rcases this with h | h
+  · exact hxy h.symm
+  · rw [he] at h; exact Nat.lt_irrefl _ h
+
+/-- **W1, U1, U2 for an alias binding, except the merge case.** -/
+theorem step_alias (hD : D.WellScoped) {i j : ID} (hi : D.Reach [] i) (hj : D.Reach [] j)
+    (hnm : ¬ MergeCase D i j) : StepSpec D (i, .alias j) := by
+  have hci := Reach.scoped_canon hD rfl hi
+  have hcj := Reach.scoped_canon hD rfl hj
+  have hni := lookup_canon_ne_alias hD i
+  have hnj := lookup_canon_ne_alias hD j
+  have heqv : ∀ σ, Coherent σ → (σ ⊨ D) →
+      (σ (D.canon i) = σ (D.canon j) ↔ σ i = σ j) := by
+    intro σ hc hs
+    rw [Reach.canon_eq hD hc hs hi, Reach.canon_eq hD hc hs hj]
+  have hdef : D.addBind (i, .alias j) = D.addAliasF (D.length + 1) i j := rfl
+  by_cases hcc : D.canon i = D.canon j
+  · have hadd : D.addBind (i, .alias j) = some D := by rw [hdef, addAliasF_succ, if_pos hcc]
+    refine ⟨fun D' h => ?_, fun D' h σ hc => ?_, fun _ _ _ _ => ⟨_, hadd⟩⟩
+    · rw [hadd] at h; cases h; exact hD
+    · rw [hadd] at h; cases h
+      refine ⟨fun hs => ⟨hs, ?_⟩, fun h => h.1⟩
+      simp only [Decision.holds, decide_eq_true_eq]
+      exact (heqv σ hc hs).mp (by rw [hcc])
+  -- the case where one side is undecided: alias it to the other
+  have undecided : ∀ {x y : ID}, D.ScopedIn x → D.lookup x = none → D.ScopedIn y →
+      (∀ j', D.lookup y ≠ some (.alias j')) → x ≠ y →
+      (∀ σ, Coherent σ → (σ ⊨ D) → (σ x = σ y ↔ σ i = σ j)) →
+      ∀ res, res = (if D.occurs x y then none else some ((x, Decision.alias y) :: D)) →
+        D.addBind (i, .alias j) = res → StepSpec D (i, .alias j) := by
+    intro x y hx hxl hy hyl hxy hiff res hres hadd
+    by_cases hocc : D.occurs x y = true
+    · rw [hres, if_pos hocc] at hadd
+      refine ⟨(fun D' h => by rw [hadd] at h; cases h), (fun D' h => by rw [hadd] at h; cases h),
+        fun σ hc hs hh => ?_⟩
+      simp only [Decision.holds, decide_eq_true_eq] at hh
+      exact absurd ((hiff σ hc hs).mpr hh) (occurs_no_model hD hy hyl hxy hocc hc hs)
+    · rw [hres, if_neg hocc] at hadd
+      refine ⟨fun D' h => ?_, fun D' h σ hc => ?_, fun _ _ _ _ => ⟨_, hadd⟩⟩
+      · rw [hadd] at h; cases h
+        exact wellScoped_add_alias hD hx hxl hy (by simpa using hocc)
+      · rw [hadd] at h; cases h
+        rw [sat_cons]
+        simp only [Decision.holds, decide_eq_true_eq]
+        constructor
+        · rintro ⟨h1, h2⟩; exact ⟨h2, (hiff σ hc h2).mp h1⟩
+        · rintro ⟨h2, h1⟩; exact ⟨(hiff σ hc h2).mpr h1, h2⟩
+  rcases hl1 : D.lookup (D.canon i) with _ | ⟨k, a⟩ | x
+  · exact undecided hci hl1 hcj hnj hcc (heqv) _ rfl
+      (by rw [hdef, addAliasF_succ, if_neg hcc, hl1]; cases D.lookup (D.canon j) <;> rfl)
+  · rcases hl2 : D.lookup (D.canon j) with _ | ⟨k', a'⟩ | y
+    · exact undecided hcj hl2 hci hni (Ne.symm hcc)
+        (fun σ hc hs => by rw [eq_comm]; exact heqv σ hc hs) _ rfl
+        (by rw [hdef, addAliasF_succ, if_neg hcc, hl1, hl2])
+    · exact absurd ⟨hcc, ⟨k, a, hl1⟩, ⟨k', a', hl2⟩⟩ hnm
+    · exact absurd hl2 (hnj y)
+  · exact absurd hl1 (hni x)
+
+/-- **W1, U1, U2 per binding**, given the merge case. -/
+theorem step_spec (hM : MergeSpec) (hD : D.WellScoped) {b : ID × Decision}
+    (hb : D.BindOK b) : StepSpec D b := by
+  obtain ⟨i, d⟩ := b
+  obtain ⟨hi, hj⟩ := hb
+  cases d with
+  | ctor k a => exact step_ctor hD hi
+  | alias j =>
+    by_cases hm : MergeCase D i j
+    · exact hM D i j hD hi (hj j rfl) hm
+    · exact step_alias hD hi (hj j rfl) hm
+
+/-! ## U1, U2 and W1 for binding lists -/
+
+/-- A binding list is well-scoped for `D` (G9), read along the maps it builds: each
+binding is well-scoped for the map that the earlier ones built. -/
+def BindsWS' : DecisionMap → Binds → Prop
+  | _, [] => True
+  | D, b :: bs => D.BindOK b ∧ ∀ D', D.addBind b = some D' → BindsWS' D' bs
+
+/-- **W1, U1, U2 for a list of bindings**, given the merge case. -/
+theorem addBinds_spec (hM : MergeSpec) :
+    ∀ (bs : Binds) (D : DecisionMap), D.WellScoped → BindsWS' D bs →
+      (∀ D', D.addBinds bs = some D' → D'.WellScoped ∧
+        ∀ σ, Coherent σ → ((σ ⊨ D') ↔ (σ ⊨ D) ∧ (σ ⊨ bs))) ∧
+      (∀ σ, Coherent σ → (σ ⊨ D) → (σ ⊨ bs) → ∃ D', D.addBinds bs = some D')
+  | [], D, hD, _ => by
+    refine ⟨fun D' h => ?_, fun _ _ _ _ => ⟨D, rfl⟩⟩
+    simp only [addBinds, Option.some.injEq] at h; subst h
+    exact ⟨hD, fun σ _ => ⟨fun h => ⟨h, by simp [Sat]⟩, fun h => h.1⟩⟩
+  | b :: bs, D, hD, ⟨hb, hbs⟩ => by
+    have hstep := step_spec hM hD hb
+    refine ⟨fun D' h => ?_, fun σ hc hs hbs' => ?_⟩
+    · simp only [addBinds] at h
+      split at h
+      · rename_i D₁ h₁
+        have hD₁ := hstep.ws D₁ h₁
+        obtain ⟨hws, hsat⟩ := (addBinds_spec hM bs D₁ hD₁ (hbs D₁ h₁)).1 D' h
+        refine ⟨hws, fun σ hc => ?_⟩
+        rw [hsat σ hc, hstep.sat D₁ h₁ σ hc, sat_cons]
+        constructor
+        · rintro ⟨⟨h1, h2⟩, h3⟩; exact ⟨h1, h2, h3⟩
+        · rintro ⟨h1, h2, h3⟩; exact ⟨⟨h1, h2⟩, h3⟩
+      · cases h
+    · rw [sat_cons] at hbs'
+      obtain ⟨D₁, h₁⟩ := hstep.complete σ hc hs hbs'.1
+      have hs₁ := (hstep.sat D₁ h₁ σ hc).mpr ⟨hs, hbs'.1⟩
+      obtain ⟨D', h'⟩ := (addBinds_spec hM bs D₁ (hstep.ws D₁ h₁) (hbs D₁ h₁)).2 σ hc hs₁ hbs'.2
+      exact ⟨D', by simp only [addBinds, h₁, h']⟩
+
+/-- **U1.** For a well-scoped map and well-scoped bindings, adding the bindings succeeds
+exactly when some coherent valuation satisfies the map and the bindings. -/
+theorem addBinds_some_iff (hM : MergeSpec) (hD : D.WellScoped) {bs : Binds}
+    (hbs : BindsWS' D bs) :
+    (∃ D', D.addBinds bs = some D') ↔ ∃ σ, Coherent σ ∧ (σ ⊨ D) ∧ (σ ⊨ bs) := by
+  have h := addBinds_spec hM bs D hD hbs
+  constructor
+  · rintro ⟨D', hD'⟩
+    obtain ⟨hws, hsat⟩ := h.1 D' hD'
+    obtain ⟨σ, hc, hs⟩ := exists_model hws
+    exact ⟨σ, hc, (hsat σ hc).mp hs⟩
+  · rintro ⟨σ, hc, hs, hbs'⟩
+    exact h.2 σ hc hs hbs'
+
+/-- **U2.** After adding well-scoped bindings, the coherent valuations satisfying the result
+are exactly those that satisfy the map and the bindings. -/
+theorem addBinds_sat_iff (hM : MergeSpec) (hD : D.WellScoped) {bs : Binds}
+    (hbs : BindsWS' D bs) {D' : DecisionMap} (h : D.addBinds bs = some D') {σ : Valuation}
+    (hc : Coherent σ) : (σ ⊨ D') ↔ (σ ⊨ D) ∧ (σ ⊨ bs) :=
+  ((addBinds_spec hM bs D hD hbs).1 D' h).2 σ hc
+
+/-- **W1.** Adding well-scoped bindings keeps a map well-scoped. -/
+theorem addBinds_wellScoped (hM : MergeSpec) (hD : D.WellScoped) {bs : Binds}
+    (hbs : BindsWS' D bs) {D' : DecisionMap} (h : D.addBinds bs = some D') : D'.WellScoped :=
+  ((addBinds_spec hM bs D hD hbs).1 D' h).1
+
+end Spec
+
 end DecisionMap
 
 end KicsLean

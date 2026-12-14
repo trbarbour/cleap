@@ -5,6 +5,8 @@ import KicsLean.Order
 import KicsLean.Meaning
 import KicsLean.WellScoped
 import KicsLean.Agreement
+import KicsLean.Invariants
+import KicsLean.Unification
 import KicsLean.Reference
 import KicsLean.Proofs
 import KicsLean.Tests
