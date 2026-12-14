@@ -10,4 +10,6 @@ import KicsLean.Unification
 import KicsLean.Reference
 import KicsLean.Proofs
 import KicsLean.Completeness
+import KicsLean.Goodness
+import KicsLean.GoodPrograms
 import KicsLean.Tests
