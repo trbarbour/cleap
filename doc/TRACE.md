@@ -136,3 +136,19 @@ Inconsistencies in TASK.md that affect tracing:
 - T4 and T5 each name several rows or queries under one id; sub-ids (T4a–c, T5a–b) would make results traceable.
 - D27 is listed among the relevant decisions but is out of scope.
 - `DESIGN.md` is said to be in the repository root; it is in `doc/`.
+
+## 6. Step 2b (TASK-2.md): decisions C1–C7 → verification
+
+Added with step 2b. New verification items: theorem E (search side proved; full statement `TheoremE` stated over built maps), A (`add_adequate`, `not_adequate`), U (stated as `Reference.UnifySpec`, tested by U11), tests U1–U11, P1–P3, L1–L3, the C4 and C5 tests in `Tests.lean`, and measurement M3. Details and evidence: `REPORT-2.md`.
+
+| Decision | Serves | Verified by |
+| --- | --- | --- |
+| C1 Arity in `ctor` decisions | L4 (D10) | U2 (narrowed variable merged with a bound one); U11 merge family; arities carried on `choice` (REPORT-2 finding 1) |
+| C2 Aliasing two decided variables | L2, L4 (D10) | U1, U2, U5, U6, U10; U11 (≈ 3,300 systematic merges plus sampled sequences) |
+| C3 Occurs check | L3, L4 (D10) | U7, U8, U9 (rejected by `addBinds` itself, not by `resolve` fuel); U11 |
+| C4 Three flags | L4 (D12) | C4 tests (both cuts at once); R1 flag translation of T1–T8 |
+| C5 Early stop for refining programs | L4 (D12, D23) | `Refining.searchAt_stable`, `Refining.search_eq`; early-stop test on T4; M3 |
+| C6 Answers unchanged | L4 (D23) | T8, U3, U4 (open answers) |
+| C7 Lifted pairs | L5 (D1) | P1–P3, pair `=:=` test |
+
+Gaps closed: **G2** (explicit `fail`: L1, L3), **G3** in part (search side of exhaustiveness), **G4** (monotonicity proved for every function, as before), **G6** (L1, L2: an uninspected failure or variable does not branch), **G11** (U3, U4), **G12** (U3, U4, X4), **G13** (C4 tests). Still open: completeness of one exhaustive round (the rest of theorem E) and theorem U.
