@@ -27,7 +27,8 @@ def allowedAxioms : List Name := [``propext, ``Quot.sound, ``Classical.choice]
 
 /-- Default modules whose non-theorem declarations must use no axioms at all
 (TASK.md: "`#print axioms` reports no axioms for any lifted definition"). -/
-def defaultAxiomFree : List Name := [`KicsLean.Core, `KicsLean.Lifted, `Cleap.Prelude]
+def defaultAxiomFree : List Name :=
+  [`KicsLean.Core, `KicsLean.Lifted, `KicsLean.Rigid, `Cleap.Prelude]
 
 /-- Default roots: the library, the bench executable, and the runtime part of the Cleap
 generator that generated code refers to (doc/TASK-3y.md). The generator's metaprograms are not

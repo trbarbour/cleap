@@ -153,7 +153,53 @@ Added with step 2b. New verification items: theorem E (search side proved; full 
 
 Gaps closed: **G2** (explicit `fail`: L1, L3), **G3** in part (search side of exhaustiveness), **G4** (monotonicity proved for every function, as before), **G6** (L1, L2: an uninspected failure or variable does not branch), **G11** (U3, U4), **G12** (U3, U4, X4), **G13** (C4 tests). Still open: completeness of one exhaustive round (the rest of theorem E) and theorem U.
 
-## 7. Step 3y (TASK-3y.md): sharing, surface and names → verification
+## 7. Step T2 (TASK-T2.md): the tier 2 rigid lift → verification
+
+Added with step T2. Modules `KicsLean/Rigid.lean` (definitions), `KicsLean/RigidProofs.lean` (A1–A6) and `KicsLean/RigidTests.lean` (K1–K10). Details and evidence: `REPORT-T2.md`.
+
+| Item | Serves | Verified by |
+| --- | --- | --- |
+| R1 `Known` (make known, CPS, fuel pattern) | L8, L3 (D20) | Structural (audit R6), axiom-free (audit R8 now covers `KicsLean.Rigid`); A1–A5 per argument type as `KnownLaws` fields for `N.L`, `Bool.L` |
+| R2 `Embed` | L8 (D20) | A1 (`rigid1_embed`, …), `EmbedLaws` for `N.L`, `Bool.L` |
+| R3 `rigid1`, `rigid2`, `rigid3` | L8 (D20) | A1–A5; K1, K2, K8, K10, `rigid3` test |
+| R4 Proof arguments from `Decidable`; false obligation is `fail` | L8, L11 (D20, D21) | `rigidDec_embed_neg`, `rigidDec_complete`; K4, K6, `Nat.sub` tests |
+| R5 Fuel is the caller's level | L3 (D3) | K10 (mixing tiers), K7 thresholds |
+| R6 Tier 2 is strict | L6, L8 (D20) | K5, K6, K7 against tier 1 `ignore`, `first`; A6 |
+| A1 Adequacy | L4 (D22) | `rigid1_embed`, `rigid2_embed`, `rigidDec_embed_pos/neg`, `rigidDec2_embed_pos/neg` |
+| A2 Argument-monotone | L4 (D22) | `rigid1_mono`, `rigid2_mono`, `rigidDec_mono`, `rigidDec2_mono` |
+| A3 Goodness, scoping | L4 (D22, G9, G10) | `rigid1_good`, `rigid2_good`, `rigidDec_good`, `rigid1_scoped`, `rigid2_scoped`, `rigidDec_scoped` |
+| A4 Soundness under a valuation | L4 | `rigid1_sound`, `rigid2_sound`, `rigidDec_sound`, `rigidDec2_sound` |
+| A5 Completeness under a valuation | L4 | `rigid1_complete`, `rigid2_complete`, `rigidDec_complete`, `rigidDec2_complete` |
+| A6 Subset of tier 1 | L8 (D20) | `ignore_subset`, `first_subset`; general form `rigid1_subset`, under tier 1 completeness as hypothesis |
+| K9 Pull-tabbing keeps IDs | L5 (D1) | `rfl` examples in `RigidTests.lean` |
+
+Coverage change: **L8** moves from None to Partial (tier 2 by hand for `N.L`, `Bool.L`, `Color.L`, lists and pairs; generation is step 3i; `Fin`, subtypes and structures with Prop fields are not covered). **D20** is verified for the combinator; the tier declaration and the elaborator default are step 3i. **D21** only for `Decidable` preconditions of function arguments.
+
+## 8. Step 2d (TASK-2d.md): decisions H1–H6 → verification
+
+Added with step 2d. All the theorems listed are proved, with axioms at most `propext`, `Quot.sound` and `Classical.choice`. Details and evidence: `REPORT-2d.md`.
+
+| Decision | Serves | Verified by |
+| --- | --- | --- |
+| H1 Binding-list test result | L4 (D10, D22) | `bindingTest`, `bindOKB_sound`, `bindingTestFrom_success`, `bindingTestFrom_inconsistent` (Unification.lean); tests B1 (U11 families, never `illScoped`), B2 (W4 and U12 negatives, `illScoped` at the right position), B3 (`inconsistent` at 1) |
+| H2 Meaning of G9 for a unifier | L4 (D22) | G1 `N.L.unify_good`, G2 `Bool.L.unify_good` (Goodness.lean), through `unifyK_good` generalised over accumulated bindings (`BindsOK`) and continuation (`KOK`) |
+| H3 Goodness of lifted functions | L4 (D22) | P1: `not.L_good`, `add.L_good`, `double.L_good`, `half.L_good`, `isZeroSum.L_good`, `ensure.L_goodN`, `ensure.L_goodB`, plus the primitives `coin`, `free`, `ofNat` (Goodness.lean) |
+| H4 Public search needs a refining program | L4 (D12, D23) | `Refining.search` is the only multi-round search; `searchAllRounds` kept and documented as unsound for deduplication; `Refining.search_eq`; test R2 (pins why) |
+| H5 E for the accumulated list | L4 (D23) | D1 `sameAs_lookup`, D2 `N.L.eval_sameAs`/`Bool.L.eval_sameAs`, D3 `probe_of_eval`, D4 `suppressed_covers`, E2 `Refining.search_complete` (Accumulated.lean) |
+| H6 Differential tests | L4 (D10) | R1 (≥ 800 well-scoped cases against the valuation oracle, Tests.lean) |
+
+| Theorem | Statement | Where |
+| --- | --- | --- |
+| M1 | `mergeSpec : MergeSpec` | Unification.lean |
+| M2 | W1, U1, U2 for binding lists with no `MergeSpec` hypothesis | `addBinds_spec`, `addBinds_some_iff`, `addBinds_sat_iff`, `addBinds_wellScoped` |
+| P2 | `Good` at every fuel for T1–T7 and U1–U9 | GoodPrograms.lean (`T1_good` … `U9b_good`) |
+| C2 | C1, W3, S3, E with no `MergeSpec` hypothesis, `Good` discharged | `Completes` instances (Completeness.lean); `GoodProgram`, `T4_complete`, `guardedDouble_search_complete`, `guardedAdd_search_complete` (GoodPrograms.lean) |
+
+Test B4 checks merges (a failure at depth 2, a success that aliases nested argument holes) against an oracle.
+
+Gaps closed: the **MergeSpec** hypothesis of step 2c; **G9** for unifiers (previously only tested); E for the deduplicated multi-round result (**G3** in full for refining programs). Still open: see `REPORT-2d.md`, section 5 ("Recommendations for step 3i").
+
+## 9. Step 3y (TASK-3y.md): sharing, surface and names → verification
 
 Added with step 3y (the `Cleap` library). New verification items: tests Y1.1–Y1.12, S1–S5, the Y3 name cases, the Y4 shapes and the Y5 regressions, all as `#guard_msgs` or `#guard` in `Cleap/Tests/`, so `lake build` runs them; the generated-declaration audit pinned at 239; the import-only comparison C6. Details and evidence: `REPORT-3y.md`.
 

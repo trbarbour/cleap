@@ -180,7 +180,7 @@ Step 3i should either generate `Prod.L` and retire `Pair.L`, or map `Prod` to `P
 | D11 (supply sites) | `Meta/Lift.lean`, `Tests/RegressFuns.lean` (`coin`, `twoCoins`) |
 | Q13, Q16 | Section 3 |
 
-`doc/TRACE.md` section 7 has the same mapping in the trace format, and `doc/CHECKS.md` documents C1, C5 and the new C6.
+`doc/TRACE.md` section 9 has the same mapping in the trace format, and `doc/CHECKS.md` documents C1, C5 and the new C6.
 
 ## Proposed changes to DESIGN.md
 

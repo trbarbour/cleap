@@ -8,7 +8,8 @@ Theorems of step 2 (doc/TASK.md):
 1. `searchAt_sound`: every `(v, D)` returned by `searchAt n P` satisfies
    `eval D (P n s₀) = value v`; and, restated over valuations in step 2c (S2), every
    instance of it is in `answers P` (`searchAt_answers`).
-2. `search_sound`: the same for every answer `search k P` reports (S2).
+2. `searchAllRounds_sound`, `Refining.search_sound`: the same for every answer the
+   iterative searches report (S2).
 3. `N.L.eval_mono`, `Bool.L.eval_mono`: `eval` is monotone in the approximation order `⊑`.
 4. Fuel monotonicity: `add_mono`, `double_mono`, and also `not_mono`, `half_mono`,
    `isZeroSum_mono`, `ensure_mono`, `unify_mono`, and a whole program (`T4`-shaped,
@@ -126,9 +127,9 @@ theorem searchRounds_sound (stop : Bool) (P : Program α) (budget : Nat)
     · exact ih _ h'
 
 /-- **S2 across rounds** (theorem 2). -/
-theorem search_sound (P : Program α) (k budget : Nat)
+theorem searchAllRounds_sound (P : Program α) (k budget : Nat)
     (hP : ∀ n, Agrees.Scoped (P n Supply.root)) :
-    ∀ a ∈ (search P k budget).answers, SoundAnswer P a :=
+    ∀ a ∈ (searchAllRounds P k budget).answers, SoundAnswer P a :=
   searchRounds_sound false P budget hP _ _ (fun _ h => by simp at h)
 
 /-- S2 for the search that stops early (C5). -/
@@ -681,8 +682,8 @@ theorem rounds_sorted (k : Nat) : (rounds k).Pairwise (· ≤ ·) := by
 that stops after the first exhaustive round reports the same answers, in the same order,
 and the same flags as the search that runs every round. -/
 theorem Refining.search_eq (P : Refining α) (k budget : Nat) :
-    (P.search k budget).answers = (KicsLean.search P.run k budget).answers ∧
-    (P.search k budget).flags = (KicsLean.search P.run k budget).flags :=
+    (P.search k budget).answers = (searchAllRounds P.run k budget).answers ∧
+    (P.search k budget).flags = (searchAllRounds P.run k budget).flags :=
   searchRounds_stop_eq P budget _ _ (rounds_sorted k)
 
 end Stability
