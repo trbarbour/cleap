@@ -1,4 +1,4 @@
-import KicsLean.Reference
+import KicsLean.Proofs
 
 /-!
 # KicsLean.Tests: regression tests T1–T8 (doc/TASK.md)
@@ -123,6 +123,34 @@ def roundIs (P : Program N.L) (n : Nat) (expected : List Nat) (flags : Flags) : 
   s.answers.length == r.answers.length &&
   r.answers.all (fun a => (s.answers.filter (fun b => a.map.sameAs b.map)).length == 1) &&
   nats s.answers == nats r.answers && s.flags == Flags.cut
+
+/-! ## C4: the flags are independent
+
+A round can be cut by fuel and by the node budget at once; the old single flag could not
+say so. -/
+
+-- T3 at fuel 3 with a budget of 2 nodes: work is left, no `cut` met yet.
+#guard (searchAt T3 3 2).flags == ⟨false, true, false⟩
+-- T3 at fuel 0 with a budget of 2 nodes: the second node is a `cut`, and work is left.
+#guard (searchAt T3 0 2).flags == ⟨true, true, false⟩
+-- T3 at fuel 3 with the default budget: only `narrowingCut`.
+#guard (searchAt T3 3).flags == ⟨true, false, false⟩
+
+/-! ## The early stop (C5)
+
+`guardedDoubleR 4` is T4 with its refinement proof (`Proofs.lean`). T4 is exhaustive from
+fuel 5, so `Refining.search 64` runs rounds 1, 2, 4, 8 and stops; `search 64` runs all
+seven rounds and reports the same answers and flags (`Refining.search_eq`). -/
+
+#guard
+  let e := (guardedDoubleR (N.L.ofNat 4)).search 64
+  let s := search (guardedDoubleR (N.L.ofNat 4)).run 64
+  e.perRound.map (·.1) == [1, 2, 4, 8] && s.perRound.map (·.1) == [1, 2, 4, 8, 16, 32, 64] &&
+  nats e.answers == some [2] && nats s.answers == some [2] && e.flags == .none && s.flags == .none
+
+-- A program without a proof never stops early: T3 is never exhaustive, and T4 as a plain
+-- program runs every round too.
+#guard ((search T4 64).perRound.map (·.1)) == [1, 2, 4, 8, 16, 32, 64]
 
 /-! ## Extra tests -/
 
