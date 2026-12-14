@@ -202,6 +202,11 @@ end N.L
 
 namespace Bool.L
 
+/-- The lifted value of a `Bool`. -/
+def ofBool : Bool → Bool.L
+  | Bool.false => .false
+  | Bool.true => .true
+
 /-- A ground normal value as a `Bool`. -/
 def toBool? : Bool.L → Option Bool
   | .false => some Bool.false
