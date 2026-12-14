@@ -152,3 +152,27 @@ Added with step 2b. New verification items: theorem E (search side proved; full 
 | C7 Lifted pairs | L5 (D1) | P1–P3, pair `=:=` test |
 
 Gaps closed: **G2** (explicit `fail`: L1, L3), **G3** in part (search side of exhaustiveness), **G4** (monotonicity proved for every function, as before), **G6** (L1, L2: an uninspected failure or variable does not branch), **G11** (U3, U4), **G12** (U3, U4, X4), **G13** (C4 tests). Still open: completeness of one exhaustive round (the rest of theorem E) and theorem U.
+
+## 7. Step 2d (TASK-2d.md): decisions H1–H6 → verification
+
+Added with step 2d. All the theorems listed are proved, with axioms at most `propext`, `Quot.sound` and `Classical.choice`. Details and evidence: `REPORT-2d.md`.
+
+| Decision | Serves | Verified by |
+| --- | --- | --- |
+| H1 Binding-list test result | L4 (D10, D22) | `bindingTest`, `bindOKB_sound`, `bindingTestFrom_success`, `bindingTestFrom_inconsistent` (Unification.lean); tests B1 (U11 families, never `illScoped`), B2 (W4 and U12 negatives, `illScoped` at the right position), B3 (`inconsistent` at 1) |
+| H2 Meaning of G9 for a unifier | L4 (D22) | G1 `N.L.unify_good`, G2 `Bool.L.unify_good` (Goodness.lean), through `unifyK_good` generalised over accumulated bindings (`BindsOK`) and continuation (`KOK`) |
+| H3 Goodness of lifted functions | L4 (D22) | P1: `not.L_good`, `add.L_good`, `double.L_good`, `half.L_good`, `isZeroSum.L_good`, `ensure.L_goodN`, `ensure.L_goodB`, plus the primitives `coin`, `free`, `ofNat` (Goodness.lean) |
+| H4 Public search needs a refining program | L4 (D12, D23) | `Refining.search` is the only multi-round search; `searchAllRounds` kept and documented as unsound for deduplication; `Refining.search_eq`; test R2 (pins why) |
+| H5 E for the accumulated list | L4 (D23) | D1 `sameAs_lookup`, D2 `N.L.eval_sameAs`/`Bool.L.eval_sameAs`, D3 `probe_of_eval`, D4 `suppressed_covers`, E2 `Refining.search_complete` (Accumulated.lean) |
+| H6 Differential tests | L4 (D10) | R1 (≥ 800 well-scoped cases against the valuation oracle, Tests.lean) |
+
+| Theorem | Statement | Where |
+| --- | --- | --- |
+| M1 | `mergeSpec : MergeSpec` | Unification.lean |
+| M2 | W1, U1, U2 for binding lists with no `MergeSpec` hypothesis | `addBinds_spec`, `addBinds_some_iff`, `addBinds_sat_iff`, `addBinds_wellScoped` |
+| P2 | `Good` at every fuel for T1–T7 and U1–U9 | GoodPrograms.lean (`T1_good` … `U9b_good`) |
+| C2 | C1, W3, S3, E with no `MergeSpec` hypothesis, `Good` discharged | `Completes` instances (Completeness.lean); `GoodProgram`, `T4_complete`, `guardedDouble_search_complete`, `guardedAdd_search_complete` (GoodPrograms.lean) |
+
+Test B4 checks merges (a failure at depth 2, a success that aliases nested argument holes) against an oracle.
+
+Gaps closed: the **MergeSpec** hypothesis of step 2c; **G9** for unifiers (previously only tested); E for the deduplicated multi-round result (**G3** in full for refining programs). Still open: see `REPORT-2d.md`, section 5 ("Recommendations for step 3i").

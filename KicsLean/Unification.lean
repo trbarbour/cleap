@@ -13,10 +13,16 @@ well-scoped maps (G8) and coherent valuations (G3):
 * **U1** (`addBind_some_iff`, `addBinds_some_iff`): adding succeeds exactly when some
   coherent valuation satisfies the map and the bindings.
 
-All are proved for `ctor` bindings and for aliasing when at least one side is
-undecided. The merge of two decided variables (C2) is the hypothesis `MergeSpec`, as the
-brief allows. W2 for the occurs check is `occursF_stable`; for `resolve` it is in
+All are proved for every binding. Step 2c proved them for `ctor` bindings and for
+aliasing when at least one side is undecided, with the merge of two decided variables
+(C2) as the hypothesis `MergeSpec`. Step 2d (doc/TASK-2d.md, M1) proves the merge case
+(`aliasSpec`, `mergeSpec`), so `MergeSpec` is a theorem and no longer a hypothesis of
+anything. W2 for the occurs check is `occursF_stable`; for `resolve` it is in
 `Completeness.lean`.
+
+Step 2d also adds the binding-list test of H1 (`bindingTest`), which tells an ill-scoped
+binding from an inconsistent one, with its soundness (`bindingTestFrom_success`,
+`bindingTestFrom_inconsistent`).
 
 Binding lists are well-scoped in the sense of G9, read along the map they build
 (`BindsWS'`): each binding's ID, and each alias target, is reachable in the map built by

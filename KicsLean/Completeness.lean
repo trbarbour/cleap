@@ -16,8 +16,11 @@ import KicsLean.Proofs
   node reachable from the root within the budget, and recorded every value it met
   (`bfs_covers`).
 * **W3** (`searchAt_wellScoped`): every reported map is well-scoped, for good programs.
-* **C1** (`searchAt_complete`) and **E** (`theoremE`), with the merge case of U1 and U2
-  (`MergeSpec`) as hypothesis.
+* **C1** (`searchAt_complete`) and **E** (`theoremE`). Step 2c had the merge case of U1
+  and U2 (`MergeSpec`) as a hypothesis; step 2d proved it (`mergeSpec`) and removed it.
+  The remaining hypothesis, `Good`, is discharged for programs built from the lifted
+  functions in `Goodness.lean` and `GoodPrograms.lean`; E for the list `Refining.search`
+  reports is in `Accumulated.lean`.
 -/
 
 namespace KicsLean
