@@ -1,0 +1,654 @@
+import Cleap.Meta.Plan
+
+/-!
+# Cleap.Meta.Lift: generated lifted functions (D3, D8, D11, D27; TASK-3y Y1)
+
+Metaprogram module (exempt from the text check by name).
+
+`liftGroup f` lifts the definition `f` and the rest of its mutual group. It emits, per unit (a
+function, a flattened auxiliary or a matcher):
+
+* `u.G (k…) (lvl : Nat) [s : Supply] (closures…) (params…) : S.L → R.L`, a single-level match
+  on the structural argument with one alternative per constructor, plus the extra alternatives
+  of `Shape.extraAlts`; one continuation `k` per unit of the group, the next fuel level;
+* `u.L : Nat → …`, the fuel wrapper: `0 ↦ u.G (cut…) 0`, `n + 1 ↦ u.G (·.L n…) (n + 1)`.
+
+A definition with no match is lifted to `f.L (lvl : Nat) [s : Supply] params… := body'`.
+
+## Sharing (D27, "Lifting preserves sharing")
+
+The rules, as the brief states them, and where each is implemented:
+
+* **A source redex is never beta-reduced.** `(fun x => b) a` lifts to `let x := a'; b'`
+  (`liftRedex`). Only the administrative lambdas of matchers are reduced, and only on variable
+  or constructor arguments (`CaseTree.betaVarsWith`).
+* **A `let` stays a `let`** (`liftExpr`), and an expression discriminant is bound once
+  (`closureMatcher`).
+* **An under-applied function binds the arguments it has before building its closure**
+  (`partialApp`): `add coin` lifts to `let a := coin'; fun s y => add.L lvl a y`.
+* **One supply per group of lambdas in a definition**, for direct, fully applied calls of a
+  known definition: `f.L lvl s x₁ … xₙ`, where `x₁ … xₙ` are the definition's leading lambdas.
+  What its body returns after a `let` or a `match` is a function *value*.
+* **A function value takes one supply per arrow**: `A → B → C` lifts to
+  `Supply → A.L → Supply → B.L → C.L` (`liftTy`), since its type doesn't reveal how its lambdas
+  were grouped. Sites in a lambda's body use the supply of its innermost arrow, so every full
+  application allocates afresh, and a partial application allocates nothing.
+* **A function value fixes its fuel level where it is created**: lambdas capture `lvl`.
+* **A choice between functions takes its ID when built** and acts pointwise
+  (`Cleap.instNonDetFun`): `(f <|> g)` is `choice2 i (fun _ => f') (fun _ => g')` at the type
+  `Supply → A.L → B.L`.
+
+Supply (D11): a group takes `s : Supply` when its body might use a site: a placeholder, a call
+of a lifted function that takes one, or an application of a function value. Each site gets
+`Supply.site n s`, with `n` unique in the group.
+-/
+
+open Lean Elab Command Meta
+
+namespace Cleap.Meta
+
+/-- `CaseTree.betaVarsWith` with the environment's constructors. -/
+def betaVars (e : Expr) : LiftM Expr := do
+  let env ← getEnv
+  return betaVarsWith (fun c => env.isConstructor c) e
+
+/-! ## Types -/
+
+/-- Lifts a type to syntax. Type parameters stand for themselves; `T args ↦ T.L args'`;
+`A → B ↦ Supply → A' → B'` per arrow (D27); `Unit` stays `Unit` (closure thunks). -/
+partial def liftTy (t : Expr) : LiftM Term := do
+  let t ← instantiateMVars t
+  if t.isConstOf ``Unit then return ← `(Unit)
+  if t.isFVar then
+    if (← get).typeParams.contains t then return ← localIdent t
+    throwError "lift: cannot lift the type {t}"
+  if t.isArrow then
+    let .forallE _ d b _ := t | unreachable!
+    if b.hasLooseBVars then throwError "lift: dependent function type {t}"
+    return ← `(KicsLean.Supply → $(← liftTy d) → $(← liftTy b))
+  if t.isForall then throwError "lift: dependent function type {t}"
+  match t.getAppFn with
+  | .const c _ =>
+    let some info := findIn liftedTypeExt (← getEnv) c
+      | throwError "lift: type `{c}` has no lifted type (use `deriving instance Lifted for {c}`)"
+    let args ← t.getAppArgs.mapM liftTy
+    if args.isEmpty then return mkCIdent info.lifted
+    `($(mkCIdent info.lifted) $args*)
+  | _ => throwError "lift: cannot lift the type {t}"
+
+/-- Lifts the type of a closure local: its first `n` arrows are its own parameters, applied
+without a supply; the rest is a lifted value type. -/
+partial def liftClosureTy (t : Expr) (n : Nat) : LiftM Term := do
+  match n, t with
+  | 0, _ => liftTy t
+  | n + 1, .forallE _ d b _ =>
+    if b.hasLooseBVars then throwError "lift: dependent closure type {t}"
+    `($(← liftTy d) → $(← liftClosureTy b n))
+  | _, _ => throwError "lift: closure type {t} has too few arrows"
+
+/-- The lifted type of a local: a closure's own type, or a value's. -/
+def localTy (x : Expr) : LiftM Term := do
+  let ty ← inCtx (inferType x)
+  match (← get).closureArity[x.fvarId!]? with
+  | some n => liftClosureTy ty n
+  | none => liftTy ty
+
+/-- The lifted constructor of an original constructor. -/
+def liftedCtor (ctor : Name) : LiftM Name := do
+  let cv ← getConstInfoCtor ctor
+  let some info := findIn liftedTypeExt (← getEnv) cv.induct
+    | throwError "lift: type `{cv.induct}` has no lifted type (use `deriving instance Lifted for {cv.induct}`)"
+  let some (_, l) := info.ctors.find? (·.1 == ctor) | throwError "lift: no lifted {ctor}"
+  return l
+
+/-- The error for a call of a function that has no lift: it is tier 2 (D20), either declared
+or by default, and rigid lifts are connected only in step 3i. -/
+def noLiftError {α : Type} (c : Name) : LiftM α := do
+  match findIn tierExt (← getEnv) c with
+  | some .rigid =>
+    throwError "logic: `{c}` is declared tier 2 (rigid), and rigid lifts are not connected yet (step 3i)"
+  | _ =>
+    throwError "logic: `{c}` is tier 2 (rigid): it has no tier declaration, so logic code uses it rigidly, and rigid lifts are not connected yet (step 3i)"
+
+/-! ## Analysis -/
+
+/-- Whether an expression might use a supply site: a placeholder, a lifted function that takes
+a supply, or an application of a function value (D11, D27). An over-approximation. -/
+def needsSupplyExpr (env : Environment) (closures : FVarIdSet) (e : Expr) : Bool :=
+  (e.find? fun sub => match sub with
+    | .const c _ =>
+      c == ``Logic.choice || c == ``Logic.free ||
+        (findIn liftedFunExt env c |>.map (·.supply) |>.getD false)
+    | .app .. =>
+      match sub.getAppFn.consumeMData with
+      | .fvar fid => !closures.contains fid
+      | .const .. => false
+      | _ => true
+    | _ => false).isSome
+
+/-- Whether evaluating `e` does no work that allocates IDs: a variable, a lambda, a type, a
+constant other than a placeholder or a supply-taking constant, or a constructor applied to such
+values. Eta-expanding the body of a definition that is an under-application with such
+arguments preserves sharing, since nothing would be bound. -/
+partial def isValueExpr (env : Environment) (e : Expr) : Bool :=
+  match e.consumeMData with
+  | .fvar _ | .lam .. | .sort _ | .lit _ | .forallE .. => true
+  | .const c _ =>
+    !(c == ``Logic.choice || c == ``Logic.failed || c == ``Logic.free) &&
+      !(findIn liftedFunExt env c |>.map (·.groupArity == 0) |>.getD false)
+  | e@(.app ..) =>
+    match e.getAppFn.consumeMData with
+    | .const c _ => (env.find? c matches some (.ctorInfo _)) && e.getAppArgs.all (isValueExpr env)
+    | _ => false
+  | _ => false
+
+/-! ## Bodies -/
+
+/-- The argument order of `L`: a main unit takes the structural argument at its original
+position, an auxiliary or matcher takes it last. -/
+def argOrder {α : Type} (isMain : Bool) (pos : Nat) (st : α) (ps : Array α) : Array α :=
+  if isMain then (ps.toList.take pos ++ [st] ++ ps.toList.drop pos).toArray else ps.push st
+
+/-- Context while lifting the body of one unit. -/
+structure BodyCtx where
+  group : LGroup
+  /-- Continuation identifiers, one per unit of the group. -/
+  ks : Array Ident
+  lvl : Ident
+  supply? : Option Ident
+  /-- Base name for matchers created while lifting this body. -/
+  baseName : Name
+
+/-- `let x₁ : T₁ := v₁; …; body`. -/
+def mkLets (binds : Array (Ident × Term × Term)) (body : Term) : MetaM Term :=
+  binds.foldrM (fun (x, t, v) b => `(let $x:ident : $t := $v; $b)) body
+
+mutual
+
+/-- Lifts an expression (D27: sharing is preserved, see the module doc). -/
+partial def liftExpr (ctx : BodyCtx) (e : Expr) : LiftM Term := do
+  if let some t ← matcherTree e then
+    return ← liftTree ctx t
+  match e with
+  | .fvar _ => localIdent e
+  | .mdata _ b => liftExpr ctx b
+  | .letE n t v b _ =>
+    let v' ← liftExpr ctx v
+    let x ← newLocal n t
+    let b' ← liftExpr ctx (b.instantiate1 x)
+    `(let $(← localIdent x) : $(← liftTy t) := $v'; $b')
+  | .lam .. => liftLambda ctx e
+  | .lit _ => throwError "lift: literals are not supported yet (D9): {e}"
+  | _ =>
+    let fn := e.getAppFn.consumeMData
+    let args := e.getAppArgs
+    match fn with
+    | .const c _ => liftConstApp ctx c args
+    | .lam .. => liftRedex ctx fn args
+    | .fvar fid =>
+      if (← get).closureVars.contains fid then
+        let ar := (← get).closureArity[fid]?.getD args.size
+        let own := args[:ar].toArray
+        let call : Term ← if own.size == 1 && own[0]! == mkConst ``Unit.unit then `($(← localIdent fn) ())
+          else `($(← localIdent fn) $(← own.mapM (liftExpr ctx))*)
+        return ← liftValueApp ctx call args[ar:].toArray
+      liftValueApp ctx (← localIdent fn) args
+    | _ =>
+      -- A function-valued expression applied to arguments.
+      let f' ← liftExpr ctx fn
+      liftValueApp ctx (← `(($f'))) args
+
+/-- A source redex `(fun x₁ … xₖ => b) a₁ … aₙ`: each argument is bound once with `let`, never
+substituted (D27). Arguments beyond the lambdas are applied to the resulting value. -/
+partial def liftRedex (ctx : BodyCtx) (fn : Expr) (args : Array Expr) : LiftM Term := do
+  let mut f := fn
+  let mut i := 0
+  let mut binds : Array (Ident × Term × Term) := #[]
+  while h : i < args.size do
+    match f with
+    | .lam n ty b _ =>
+      let a' ← liftExpr ctx args[i]
+      let x ← newLocal n ty
+      binds := binds.push (← localIdent x, ← liftTy ty, a')
+      f := b.instantiate1 x
+      i := i + 1
+    | .mdata _ b => f := b
+    | _ => break
+  let core ← liftExpr ctx (mkAppN f args[i:])
+  mkLets binds core
+
+/-- Applies a lifted function value to arguments, one supply per arrow (D27). -/
+partial def liftValueApp (ctx : BodyCtx) (head : Term) (args : Array Expr) : LiftM Term := do
+  let mut r := head
+  for a in args do
+    let s ← siteSupply ctx
+    r ← `($r $s $(← liftExpr ctx a))
+  return r
+
+/-- `fun x₁ … xₙ => b` as a function value: `fun (s₁ : Supply) (x₁ : A₁') => … fun sₙ xₙ =>
+b'`, where `b'` takes its sites from `sₙ` and captures the current fuel level (D27). -/
+partial def liftLambda (ctx : BodyCtx) (e : Expr) : LiftM Term := do
+  let (xs, body) ← introLambdas e
+  let ss ← xs.mapM fun _ => newLocal `s (mkConst ``KicsLean.Supply)
+  let some sLast := ss.back? | liftExpr ctx body
+  let body' ← liftExpr { ctx with supply? := some (← localIdent sLast) } body
+  let mut r := body'
+  for (x, s) in (xs.zip ss).reverse do
+    r ← `(fun ($(← localIdent s) : KicsLean.Supply) ($(← localIdent x) : $(← localTy x)) => $r)
+  return r
+
+/-- The supply for a new site. -/
+partial def siteSupply (ctx : BodyCtx) : LiftM Term := do
+  let some s := ctx.supply? | throwError "lift: a supply is needed here but the group has none"
+  let n ← freshSite
+  `(Cleap.Supply.site $(quote n) $s)
+
+/-- A partial application: binds the arguments it has (D27), then builds a function value over
+the missing explicit binders of `ty` (the callee's type, already instantiated with the given
+arguments), whose innermost body is `mk sₙ args`. -/
+partial def partialApp (ctx : BodyCtx) (given : Array (Expr × Bool)) (ty : Expr)
+    (mk : Option Term → Array Term → LiftM Term) : LiftM Term := do
+  let mut binds : Array (Ident × Term × Term) := #[]
+  let mut args' : Array Term := #[]
+  for (a, explicit) in given do
+    unless explicit do continue
+    if a.consumeMData.isFVar then
+      args' := args'.push (← liftExpr ctx a)
+    else
+      let aTy ← inCtx (inferType a)
+      let x ← newLocal `a aTy
+      binds := binds.push (← localIdent x, ← liftTy aTy, ← liftExpr ctx a)
+      args' := args'.push (← localIdent x)
+  -- The missing binders.
+  let missing ← inCtx <| forallTelescopeReducing ty fun ys _ => ys.mapM fun y => do
+    return (← y.fvarId!.getUserName, ← inferType y, (← y.fvarId!.getBinderInfo).isExplicit)
+  let mut xs : Array (Ident × Term) := #[]
+  for (n, t, explicit) in missing do
+    unless explicit do throwError "lift: a partial application with a missing implicit argument"
+    if t.hasLooseBVars then throwError "lift: a partial application at a dependent type"
+    let x ← newLocal n t
+    xs := xs.push (← localIdent x, ← liftTy t)
+  let ss ← xs.mapM fun _ => freshIdent `s
+  let call ← mk (ss.back?.map fun s => ⟨s.raw⟩) (args' ++ xs.map fun (x, _) => (⟨x.raw⟩ : Term))
+  let mut r := call
+  for ((x, t), s) in (xs.zip ss).reverse do
+    r ← `(fun ($s : KicsLean.Supply) ($x : $t) => $r)
+  mkLets binds r
+
+/-- Applications of constants. -/
+partial def liftConstApp (ctx : BodyCtx) (c : Name) (args : Array Expr) : LiftM Term := do
+  let env ← getEnv
+  -- Placeholders (D6).
+  if c == ``Logic.choice && args.size ≥ 4 then
+    let a' ← liftExpr ctx args[2]!
+    let b' ← liftExpr ctx (← betaVars (mkApp args[3]! (mkConst ``Unit.unit)))
+    let n ← freshSite
+    let some sv := ctx.supply? | throwError "lift: a supply is needed here but the group has none"
+    let ch ← `(Cleap.choice2 (Cleap.Supply.idAt $(quote n) $sv) (fun _ => $a') (fun _ => $b'))
+    return ← liftValueApp ctx (← `(($ch))) args[4:].toArray
+  if c == ``Logic.failed && args.size ≥ 2 then
+    return ← liftValueApp ctx (← `((KicsLean.NonDet.fail))) args[2:].toArray
+  if c == ``Logic.free && args.size ≥ 2 then
+    if (← inCtx (whnf args[0]!)).isForall then
+      throwError "logic: `free` at a function type is not supported (D27)"
+    let n ← freshSite
+    let some sv := ctx.supply? | throwError "lift: a supply is needed here but the group has none"
+    return ← `(KicsLean.NonDet.hole (Cleap.Supply.idAt $(quote n) $sv))
+  let ci ← getConstInfo c
+  let explicitMask ← inCtx (forallTelescopeReducing ci.type fun xs _ => xs.mapM fun x => do
+    return (← x.fvarId!.getBinderInfo).isExplicit)
+  let instTy ← inCtx (instantiateForall ci.type args[:min args.size explicitMask.size].toArray)
+  let mask := fun (i : Nat) => explicitMask[i]?.getD true
+  -- Constructors.
+  if let .ctorInfo cv := ci then
+    let lc ← liftedCtor c
+    let n := cv.numParams + cv.numFields
+    if args.size < n then
+      let given := args.mapIdx fun i a => (a, mask i && i ≥ cv.numParams)
+      return ← partialApp ctx given instTy fun _ as => do
+        if as.isEmpty then `($(mkCIdent lc)) else `($(mkCIdent lc) $as*)
+    let fields' ← args[cv.numParams:n].toArray.mapM (liftExpr ctx)
+    let r : Term ← if fields'.isEmpty then `($(mkCIdent lc)) else `($(mkCIdent lc) $fields'*)
+    return r
+  -- Calls inside the group.
+  if let some m := ctx.group.members.find? (·.source == c) then
+    let n := m.numTypeParams + m.arity
+    unless args.size ≥ n do
+      throwError "lift: a partial application of `{c}` inside its own group is not supported"
+    let vals := args[m.numTypeParams:n].toArray
+    let some st := vals[m.structPos]? | throwError "lift: recursive call without its structural argument"
+    let others' ← (vals.toList.eraseIdx m.structPos).toArray.mapM (liftExpr ctx)
+    let st' ← liftExpr ctx st
+    let sArg ← if ctx.group.supply then pure #[← siteSupply ctx] else pure #[]
+    let call ← `($(mkIdent (m.unitName ++ `G)) $ctx.ks* $ctx.lvl $sArg* $others'* $st')
+    return ← liftValueApp ctx (← `(($call))) args[n:].toArray
+  -- Lifted functions.
+  if let some lf := findIn liftedFunExt env c then
+    let n := lf.groupArity
+    if args.size < n then
+      let given := args.mapIdx fun i a => (a, mask i)
+      return ← partialApp ctx given instTy fun s? as => do
+        let sArg : Array Term ← if lf.supply then
+            match s? with
+            | some s => pure #[s]
+            | none => pure #[← siteSupply ctx]
+          else pure #[]
+        `($(mkCIdent lf.lift) $ctx.lvl $sArg* $as*)
+    let mut args' : Array Term := #[]
+    for i in [:n] do
+      if mask i then args' := args'.push (← liftExpr ctx args[i]!)
+    let sArg ← if lf.supply then pure #[← siteSupply ctx] else pure #[]
+    let call ← `($(mkCIdent lf.lift) $ctx.lvl $sArg* $args'*)
+    return ← liftValueApp ctx (← `(($call))) args[n:].toArray
+  noLiftError c
+
+/-- Lifts a case tree below a unit's root. -/
+partial def liftTree (ctx : BodyCtx) (t : CaseTree) : LiftM Term := do
+  match t with
+  | .leaf e => liftExpr ctx e
+  | .bindDiscr x sub =>
+    let some d := (← get).exprDiscrs[x.fvarId!]? | throwError "lift: unknown discriminant {x}"
+    let d' ← liftExpr ctx d
+    let sub' ← liftTree ctx sub
+    `(let $(← localIdent x) : $(← localTy x) := $d'; $sub')
+  | .node id x _ _ =>
+    if let some aux := (← get).flattened[id]? then
+      let some u := ctx.group.units.find? (·.name == aux)
+        | throwError "lift: planned auxiliary {aux} is not in the group"
+      let ps' ← u.params.mapM fun p => do
+        match u.susp.find? (·.1 == p) with
+        | some (_, call) => `(fun (_ : Unit) => $(← liftExpr ctx call))
+        | none => liftExpr ctx p
+      let sArg : Array Term := ctx.supply?.map (fun (s : Ident) => (⟨s.raw⟩ : Term)) |>.toArray
+      let sArg := if ctx.group.supply then sArg else #[]
+      let cs ← ctx.group.closures.mapM localIdent
+      `($(mkIdent (aux ++ `G)) $ctx.ks* $ctx.lvl $sArg* $cs* $ps'* $(← localIdent x))
+    else
+      closureMatcher ctx t
+
+/-- A fuel-indexed matcher whose leaves are closures built here (D3). An expression
+discriminant was bound once with `let` where its `match` is (`CaseTree.bindDiscr`, D27). -/
+partial def closureMatcher (ctx : BodyCtx) (t : CaseTree) : LiftM Term := do
+  let .node _ x _ _ := t | throwError "lift: closureMatcher on a leaf"
+  let (mtree, cls) ← splitTree #[x] #[] t
+  let some e0 := (leavesOf t)[0]? | throwError "lift: empty tree"
+  let resTy ← inCtx (inferType e0)
+  let name ← freshUnitName ctx.baseName "M"
+  let mu : LUnit := { name, struct := x, params := #[], structPos := 0, tree := mtree, resTy }
+  genGroup { members := #[], units := #[mu], closures := cls.map (·.1), supply := false } 0
+  -- The closures, built in the caller so that recursive calls stay under its match.
+  let closureTerms ← cls.mapM fun (_, vars, sub) => do
+    let body ← liftTree ctx sub
+    if vars.isEmpty then `(fun (_ : Unit) => $body) else do
+      let bs ← vars.mapM fun v => do
+        `(Parser.Term.funBinder| ($(← localIdent v) : $(← localTy v)))
+      `(fun $bs* => $body)
+  `($(mkIdent (name ++ `L)) $ctx.lvl $closureTerms* $(← localIdent x))
+
+/-- The root match of a unit: `fun x => match x with …`, with the extra alternatives. -/
+partial def liftRootAlts (ctx : BodyCtx) (ui : Nat) : LiftM Term := do
+  let u := ctx.group.units[ui]!
+  let .node _ _ ind branches := u.tree | throwError "lift: unit without a root match"
+  let some tinfo := findIn liftedTypeExt (← getEnv) ind
+    | throwError "lift: type `{ind}` has no lifted type (use `deriving instance Lifted for {ind}`)"
+  let mut alts : Array (TSyntax ``Parser.Term.matchAlt) := #[]
+  for (ctor, fields, sub) in branches do
+    let lc ← liftedCtor ctor
+    let body ← liftTree ctx sub
+    let fieldIds ← fields.mapM localIdent
+    let pat : Term ← if fieldIds.isEmpty then `($(mkCIdent lc)) else `($(mkCIdent lc) $fieldIds*)
+    alts := alts.push (← `(Parser.Term.matchAltExpr| | $pat => $body))
+  let sArg : Array Term := if ctx.group.supply then ctx.supply?.map (fun (s : Ident) => (⟨s.raw⟩ : Term)) |>.toArray else #[]
+  let cs ← ctx.group.closures.mapM localIdent
+  let ps ← u.params.mapM localIdent
+  let some k := ctx.ks[ui]? | throwError "lift: missing continuation"
+  let recur := fun (t : Term) => do
+    `($(mkIdent (u.name ++ `G)) $ctx.ks* $ctx.lvl $sArg* $cs* $ps* $t)
+  let narrowK := fun (i : Term) => do
+    `($(mkCIdent tinfo.narrow) $i ($k $sArg* $ps*))
+  alts := alts ++ (← Shape.extraAlts tinfo.lifted recur narrowK)
+  let x ← freshIdent `x
+  `(fun $x:ident => match $x:ident with $alts:matchAlt*)
+
+/-- Generates the `G` and `L` declarations of a group; the first `mainCount` units are the
+main units of `g.members` (their `L` takes the original argument order). -/
+partial def genGroup (g : LGroup) (mainCount : Nat) : LiftM Unit := do
+  -- Plan flattening first, so the set of units (and continuations) is known.
+  let mut units := g.units
+  let mut i := 0
+  while h : i < units.size do
+    units := units ++ (← planUnit g.members units[i])
+    i := i + 1
+  let g := { g with units }
+  let ks ← units.mapM fun _ => freshIdent `k
+  let lvl ← freshIdent `lvl
+  let s ← freshIdent `s
+  let ctx : BodyCtx := { group := g, ks, lvl, supply? := if g.supply then some s else none
+                         baseName := g.units[0]!.name }
+  let sigTypes ← inCtx do
+    let mut ts := #[]
+    for u in units do
+      ts := ts.push u.resTy |>.push (← inferType u.struct)
+      for p in u.params do ts := ts.push (← inferType p)
+    for c in g.closures do ts := ts.push (← inferType c)
+    return ts
+  let tps ← typeParamBinders sigTypes
+  let kBinders ← (units.zip ks).mapM fun (u, k) => do
+    `(Parser.Term.bracketedBinderF| ($k : $(← unitKType u g.supply)))
+  let sBinder ← if g.supply then pure #[← `(Parser.Term.bracketedBinderF| ($s : KicsLean.Supply))] else pure #[]
+  let cBinders ← g.closures.mapM fun c => do
+    `(Parser.Term.bracketedBinderF| ($(← localIdent c) : $(← localTy c)))
+  let mut gDecls : Array (TSyntax `command) := #[]
+  for h : ui in [:units.size] do
+    let u := units[ui]
+    let body ← liftRootAlts ctx ui
+    let pBinders ← u.params.mapM fun p => do
+      `(Parser.Term.bracketedBinderF| ($(← localIdent p) : $(← localTy p)))
+    let sT ← liftTy (← inCtx (inferType u.struct))
+    let rT ← liftTy u.resTy
+    gDecls := gDecls.push (← `(command|
+      def $(mkIdent (u.name ++ `G)):ident $tps:bracketedBinder* $kBinders:bracketedBinder*
+          ($lvl : Nat) $sBinder:bracketedBinder* $cBinders:bracketedBinder* $pBinders:bracketedBinder* :
+          $sT → $rT := $body))
+  emit (mkMutual gDecls)
+  -- Fuel wrappers.
+  let n ← freshIdent `n
+  let m ← freshIdent `m
+  let sIds : Array Ident := if g.supply then #[s] else #[]
+  let cIds ← g.closures.mapM localIdent
+  let sFun ← if g.supply then pure #[← `(Parser.Term.funBinder| ($s : KicsLean.Supply))] else pure #[]
+  let cFun ← g.closures.mapM fun c => do
+    `(Parser.Term.funBinder| ($(← localIdent c) : $(← localTy c)))
+  let lOrder := fun {α : Type} (ui : Nat) (u : LUnit) (st : α) (ps : Array α) =>
+    argOrder (ui < mainCount) u.structPos st ps
+  let cutKs ← units.mapM fun v => do
+    let arity := (if g.supply then 1 else 0) + v.params.size + 1
+    let holes ← (List.replicate arity ()).toArray.mapM fun _ => `(Parser.Term.funBinder| _)
+    `(fun $holes* => KicsLean.NonDet.cut)
+  let nextKs ← units.mapIdxM fun vi v => do
+    let vps : Array Ident ← v.params.mapM fun _ => freshIdent `p
+    let vx : Ident ← freshIdent `x
+    let vargs : Array Term := (lOrder vi v vx vps).map fun i => ⟨i.raw⟩
+    let sB ← if g.supply then pure #[← `(Parser.Term.funBinder| ($s : KicsLean.Supply))] else pure #[]
+    let pB ← vps.mapM fun p => `(Parser.Term.funBinder| $p:ident)
+    `(fun $sB* $pB* $vx:ident => $(mkIdent (v.name ++ `L)) $m $sIds* $cIds* $vargs*)
+  let mut lDecls : Array (TSyntax `command) := #[]
+  for h : ui in [:units.size] do
+    let u := units[ui]
+    let ps ← u.params.mapM localIdent
+    let st ← localIdent u.struct
+    let ordered := lOrder ui u u.struct u.params
+    let binders ← ordered.mapM fun p => do
+      `(Parser.Term.funBinder| ($(← localIdent p) : $(← localTy p)))
+    let mut lType ← liftTy u.resTy
+    for p in ordered.reverse do
+      lType ← `($(← localTy p) → $lType)
+    for c in g.closures.reverse do
+      lType ← `($(← localTy c) → $lType)
+    if g.supply then lType ← `(KicsLean.Supply → $lType)
+    let gName := mkIdent (u.name ++ `G)
+    lDecls := lDecls.push (← `(command|
+      def $(mkIdent (u.name ++ `L)):ident $tps:bracketedBinder* : Nat → $lType :=
+        fun $n:ident => match $n:ident with
+          | 0 => fun $sFun* $cFun* $binders* => $gName $cutKs* 0 $sIds* $cIds* $ps* $st
+          | $m + 1 => fun $sFun* $cFun* $binders* =>
+              $gName $nextKs* ($m + 1) $sIds* $cIds* $ps* $st))
+  emit (mkMutual lDecls)
+  modify fun st => { st with generated := st.generated ++ units.flatMap fun u => #[u.name ++ `G, u.name ++ `L] }
+
+/-- The type of a unit's continuation: `[Supply →] params → S.L → R.L`. -/
+partial def unitKType (u : LUnit) (supply : Bool) : LiftM Term := do
+  let mut r ← `($(← liftTy (← inCtx (inferType u.struct))) → $(← liftTy u.resTy))
+  for p in u.params.reverse do
+    r ← `($(← localTy p) → $r)
+  if supply then r ← `(KicsLean.Supply → $r)
+  return r
+
+/-- `{α : Type} [NonDet α]` for the group's type parameters that occur in `tys` (a matcher may
+not mention all of them, and an unused `[NonDet α]` can't be inferred; REPORT-3x finding 11). -/
+partial def typeParamBinders (tys : Array Expr) : LiftM (Array (TSyntax ``Parser.Term.bracketedBinder)) := do
+  let tys ← tys.mapM instantiateMVars
+  let tps := (← get).typeParams.filter fun t => tys.any (·.containsFVar t.fvarId!)
+  let mut bs := #[]
+  for t in tps do
+    bs := bs.push (← `(Parser.Term.bracketedBinderF| {$(← localIdent t) : Type}))
+  for t in tps do
+    bs := bs.push (← `(Parser.Term.bracketedBinderF| [KicsLean.NonDet $(← localIdent t)]))
+  return bs
+
+end
+
+/-! ## Entry point -/
+
+/-- Lifts `src` and its mutual group. Returns the recorded entries; the commands are in the
+state. -/
+def liftGroupM (src : Name) : LiftM (Array (Name × LiftedFun)) := do
+  let env ← getEnv
+  if (WF.eqnInfoExt.find? env src).isSome then
+    throwError "logic: `{src}` uses well-founded recursion; tier 1 needs structural recursion (D20: declare it `logic_rigid`)"
+  let (names, eqn?) := match Structural.eqnInfoExt.find? env src with
+    | some info => (info.declNames, some info)
+    | none => (#[src], none)
+  if eqn?.isNone then
+    if let some _ := (← getConstInfo src).value? then pure ()
+    else throwError "logic: `{src}` has no definition to lift"
+  let mut members : Array Member := #[]
+  let mut mains : Array LUnit := #[]
+  let mut plains : Array (Name × Array Expr × Expr) := #[]
+  let mut needSupply := false
+  for n in names do
+    let ci ← getConstInfo n
+    let (lparams, value, recArg?) ← match Structural.eqnInfoExt.find? env n with
+      | some info => pure (info.levelParams, info.value, some info.recArgPos)
+      | none => match ci.value? with
+        | some v => pure (ci.levelParams, v, none)
+        | none => throwError "logic: `{n}` has no definition"
+    let value := value.instantiateLevelParams lparams (lparams.map fun _ => levelZero)
+    let (xs, body) ← introLambdas value
+    let body ← betaVars body
+    -- A point-free body (`zipWith Prod.mk`) is eta-expanded when that binds nothing (D27).
+    let (xs, body) ← do
+      let bty ← inCtx (whnf (← inferType body))
+      if bty.isForall && (← matcherTree body).isNone && isValueExpr env body then
+        let lam ← inCtx (etaExpand body)
+        let (ys, body') ← introLambdas lam
+        pure (xs ++ ys, ← betaVars body')
+      else pure (xs, body)
+    -- Leading type parameters (shared across the group).
+    let mut ntp := 0
+    for x in xs do
+      if (← inCtx (inferType x)).isSort then ntp := ntp + 1 else break
+    let tps := xs[:ntp].toArray
+    let st ← get
+    let (vals, body) ← if st.typeParams.isEmpty then do
+        modify fun s => { s with typeParams := tps }
+        pure (xs[ntp:].toArray, body)
+      else do
+        unless st.typeParams.size == tps.size do
+          throwError "logic: members of a group with different type parameters"
+        let sub := fun (e : Expr) => e.replaceFVars tps st.typeParams
+        let mut vals := #[]
+        let mut body := body
+        for x in xs[ntp:] do
+          let x' ← newLocal (← inCtx x.fvarId!.getUserName) (sub (← inCtx (inferType x)))
+          body := body.replaceFVar x x'
+          vals := vals.push x'
+        pure (vals, sub body)
+    for x in vals do
+      if (← inCtx x.fvarId!.getBinderInfo).isInstImplicit then
+        throwError "logic: instance arguments are not supported ({n})"
+    if needsSupplyExpr env (← get).closureVars body then needSupply := true
+    let resTy ← inCtx (inferType body)
+    let unitName := publicName env n
+    let tree? ← matcherTree body
+    let pos? := match tree? with
+      | some (.node _ x _ _) => vals.findIdx? (· == x)
+      | _ => none
+    match tree?, pos?, recArg? with
+    | some tree, some pos, _ =>
+      if let some r := recArg? then
+        unless r == ntp + pos do
+          throwError "logic: `{n}` first cases on argument {pos}, not on its structural argument {r - ntp}"
+      let .node _ x _ _ := tree | unreachable!
+      members := members.push { source := n, unitName, structPos := pos, arity := vals.size,
+                                numTypeParams := ntp, groupArity := xs.size }
+      mains := mains.push { name := unitName, struct := x, params := (vals.toList.eraseIdx pos).toArray,
+                            structPos := pos, tree, resTy }
+    | _, _, some _ =>
+      throwError "logic: recursive `{n}` doesn't start with a match on its structural argument"
+    | _, _, none =>
+      plains := plains.push (unitName, vals, body)
+  if !plains.isEmpty && names.size > 1 then
+    throwError "logic: a mutual group with a member without a match on an argument"
+  let mut entries := #[]
+  if let some (unitName, vals, body) := plains[0]? then
+    -- No match on an argument: `f.L lvl [s] args := body'`.
+    let lvl ← freshIdent `lvl
+    let s ← freshIdent `s
+    let ctx : BodyCtx := { group := { members := #[], units := #[], closures := #[], supply := needSupply }
+                           ks := #[], lvl, supply? := if needSupply then some s else none
+                           baseName := unitName }
+    -- Recorded before the body is lifted, so that the entry's group arity is known.
+    let groupArity := (← get).typeParams.size + vals.size
+    let body' ← liftExpr ctx body
+    let tps ← typeParamBinders ((← inCtx (vals.mapM inferType)).push (← inCtx (inferType body)))
+    let sB ← if needSupply then pure #[← `(Parser.Term.bracketedBinderF| ($s : KicsLean.Supply))] else pure #[]
+    let vB ← vals.mapM fun v => do
+      `(Parser.Term.bracketedBinderF| ($(← localIdent v) : $(← localTy v)))
+    emit (← `(command| def $(mkIdent (unitName ++ `L)):ident $tps:bracketedBinder* ($lvl : Nat)
+      $sB:bracketedBinder* $vB:bracketedBinder* : $(← liftTy (← inCtx (inferType body))) := $body'))
+    modify fun st => { st with generated := st.generated.push (unitName ++ `L) }
+    entries := entries.push (src, { source := src, lift := unitName ++ `L, supply := needSupply, groupArity })
+  else
+    genGroup { members, units := mains, closures := #[], supply := needSupply } mains.size
+    for mb in members do
+      entries := entries.push (mb.source, { source := mb.source, lift := mb.unitName ++ `L,
+                                            supply := needSupply, groupArity := mb.groupArity })
+  return entries
+
+/-- Option: log the generated commands. -/
+register_option cleap.showGenerated : Bool := {
+  defValue := false
+  descr := "log the declarations the Cleap generator emits for a lifted function" }
+
+/-- Lifts `src` and its group, elaborates the result at the root namespace and records it.
+Returns whether it succeeded; on failure the environment is left as it was. -/
+def liftGroup (src : Name) : CommandElabM Bool := do
+  if (findIn liftedFunExt (← getEnv) src).isSome then return true
+  let env0 ← getEnv
+  let (entries, st) ← liftTermElabM <| (liftGroupM src).run {}
+  if cleap.showGenerated.get (← getOptions) then
+    for c in st.out do
+      logInfo m!"{← liftCoreM <| PrettyPrinter.ppCommand c}"
+  let hadErrors ← MonadLog.hasErrors
+  atRoot do
+    for c in st.out do elabCommand c
+  if !hadErrors && (← MonadLog.hasErrors) then
+    setEnv env0
+    return false
+  for e in entries do
+    modifyEnv fun env => liftedFunExt.addEntry env e
+  recordGenerated st.generated
+  return true
+
+end Cleap.Meta

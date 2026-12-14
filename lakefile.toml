@@ -31,3 +31,7 @@ supportInterpreter = true
 # Step 3 experiments (doc/TASK-3x.md): elaboration and generation, independent of KicsLean.
 [[lean_lib]]
 name = "Experiments"
+
+# Step 3y (doc/TASK-3y.md): the first version of the real generator.
+[[lean_lib]]
+name = "Cleap"
