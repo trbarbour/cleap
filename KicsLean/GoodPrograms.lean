@@ -1,4 +1,5 @@
 import KicsLean.Goodness
+import KicsLean.Accumulated
 import KicsLean.Tests
 
 /-!
@@ -190,5 +191,40 @@ theorem T4_complete (n budget : Nat) (hex : (searchAt T4 n budget).flags.exhaust
     (hv : N.L.sem σ (T4 n Supply.root) = .value v) :
     ∃ a ∈ (searchAt T4 n budget).answers, (σ ⊨ a.map) ∧ Instance σ a.value v :=
   T4_goodP.complete n budget hex σ v hc hv
+
+
+/-! ## E2 for concrete refining programs
+
+`guardedDoubleR c` (T4's shape) and `guardedAddR c` (M1's query) are good for every good
+target `c`, so E2 applies to them with no hypothesis beyond the search's flags. -/
+
+theorem guardedDouble_good {c : N.L} (hc : N.L.Good [] c) (n : Nat) (s : Supply) :
+    N.L.Good [] (guardedDouble c n s) :=
+  ensure.L_goodN n (N.L.unify_good _ (add.L_good n (free_goodN _ _) (free_goodN _ _)) hc)
+    (free_goodN _ _)
+
+theorem guardedAdd_good {c : N.L} (hc : N.L.Good [] c) (n : Nat) (s : Supply) :
+    N.L.Good [] (guardedAdd c n s) :=
+  ensure.L_goodN n (N.L.unify_good _ (add.L_good n (free_goodN _ _) (free_goodN _ _)) hc)
+    (free_goodN _ _)
+
+/-- **E2 for T4's shape**: if `Refining.search` on `guardedDoubleR c` reports exhaustive,
+the reported list covers every value at every fuel from the last round on. -/
+theorem guardedDouble_search_complete {c : N.L} (hc : N.L.Good [] c) (k budget : Nat)
+    (hex : ((guardedDoubleR c).search k budget).flags.exhaustive = true) :
+    ∃ n ∈ rounds k, ∀ m, n ≤ m → ∀ (σ : Valuation) (v : Nat), Coherent σ →
+      N.L.sem σ (guardedDouble c m Supply.root) = .value v →
+      ∃ a ∈ ((guardedDoubleR c).search k budget).answers, (σ ⊨ a.map) ∧
+        Instance σ a.value v :=
+  Refining.search_complete (guardedDoubleR c) (fun n => guardedDouble_good hc n _) k budget hex
+
+/-- **E2 for M1's query** `add x y =:= c`. -/
+theorem guardedAdd_search_complete {c : N.L} (hc : N.L.Good [] c) (k budget : Nat)
+    (hex : ((guardedAddR c).search k budget).flags.exhaustive = true) :
+    ∃ n ∈ rounds k, ∀ m, n ≤ m → ∀ (σ : Valuation) (v : Nat), Coherent σ →
+      N.L.sem σ (guardedAdd c m Supply.root) = .value v →
+      ∃ a ∈ ((guardedAddR c).search k budget).answers, (σ ⊨ a.map) ∧
+        Instance σ a.value v :=
+  Refining.search_complete (guardedAddR c) (fun n => guardedAdd_good hc n _) k budget hex
 
 end KicsLean.Tests

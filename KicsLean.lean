@@ -11,5 +11,6 @@ import KicsLean.Reference
 import KicsLean.Proofs
 import KicsLean.Completeness
 import KicsLean.Goodness
+import KicsLean.Accumulated
 import KicsLean.GoodPrograms
 import KicsLean.Tests
