@@ -155,7 +155,7 @@ def X3 : Program N.L := fun n s =>
   let x : N.L := free s₁
   ensure.L n (unify s₂ x (.succ x)) x
 
--- X3: without an occurs check the binding is cyclic; resolving it fails, so no answer.
+-- X3: the occurs check (C3) rejects the cyclic binding, so no answer.
 #guard roundIs X3 2 [] .none
 
 /-- X4: an open answer: `free` alone is reported as its hole `_p` (B12). -/

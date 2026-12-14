@@ -1,4 +1,4 @@
-import KicsLean.Search
+import KicsLean.Reference
 
 /-!
 # KicsLean.Proofs: search soundness, approximation order, fuel monotonicity
@@ -13,6 +13,17 @@ Theorems of step 2 (doc/TASK.md):
    `isZeroSum_mono`, `ensure_mono`, `unify_mono`, and a whole program (`T4`-shaped,
    `guardedDouble_mono`).
 5. Not proved: as stated it is false for open answers (`theorem5_counterexample`).
+
+Step 2b (doc/TASK-2.md):
+
+* E, search side: `Refining.searchAt_stable` (a round without `narrowingCut` is repeated
+  exactly by every later round) and `Refining.search_eq` (the early stop, C5, reports the
+  same answers and flags as running every round).
+* E, full statement: `TheoremE`, reduced to per-round completeness by
+  `theoremE_of_round_complete`; over arbitrary maps it is false
+  (`theoremE_arbitrary_map_counterexample`). Not proved.
+* A: `add_adequate`, `not_adequate`.
+* Monotonicity of the continuation-passing `=:=`: `unify_mono`.
 -/
 
 namespace KicsLean
@@ -916,5 +927,81 @@ theorem theorem5_counterexample :
     (searchAt freeProgram 3 10).answers.map (fun a => a.value.toNat?) = [none] ∧
     Outcome.toNat? (eval [(.prog [], .ctor 0 0)] (freeProgram 3 Supply.root)) = some 0 := by
   decide
+
+end KicsLean
+
+namespace KicsLean
+
+/-! ## E′. Theorem E quantifies over maps the search can build
+
+Theorem E as briefed quantifies over every decision map `D`. That is false: a map is just
+a list, and a list can hold a cyclic binding that no `addBind` would ever produce, under
+which `x =:= succ x` holds. The program `let x := free; guard (x =:= succ x); 1` is
+searched exhaustively with no answer, yet the cyclic map evaluates it to `1`. So `D` must
+range over maps built by `addBind` from the empty map (`Reference.Built`). -/
+
+/-- `let x := free; guard (x =:= succ x); 1`. -/
+def cyclicGuard : Program N.L := fun n s =>
+  let (s₁, s₂) := Supply.split s
+  let x : N.L := free s₁
+  ensure.L n (unify s₂ x (.succ x)) (N.L.ofNat 1)
+
+/-- Counterexample to theorem E over arbitrary maps: every round is exhaustive with no
+answer, but a cyclic map (`x ↦ succ _`, `0 :: x ↦ alias x`) evaluates the program to `1`. -/
+theorem theoremE_arbitrary_map_counterexample :
+    (searchAt cyclicGuard 3 10).flags = Flags.none ∧
+    (searchAt cyclicGuard 3 10).answers.length = 0 ∧
+    Outcome.toNat? (eval [(.prog [0, 0], .alias (.prog [0])), (.prog [0], .ctor 1 1)]
+      (cyclicGuard 3 Supply.root)) = some 1 := by
+  decide
+
+/-- `v` is `a` with its open holes resolved through `D`: every `hole c` left in the
+answer `a` is replaced by what `D` resolves it to. `none` if a hole does not resolve. -/
+def N.L.instantiate (D : DecisionMap) : N.L → Option N.L
+  | .zero => some .zero
+  | .succ a => (N.L.instantiate D a).map .succ
+  | .hole c => match N.L.probe D (.hole c) with
+    | .value v => some v
+    | _ => none
+  | _ => none
+
+/-- `Dₐ` is contained in `D` up to canonical IDs: each of its bindings already holds in
+`D`, which is to say adding it leaves `D` unchanged. Two variables that `D` makes equal
+may still have different canonical IDs there (C2 keeps both decided entries), so the
+containment is judged by `addBind`, not by comparing entries. -/
+def Contained (Dₐ D : DecisionMap) : Prop := ∀ b ∈ Dₐ, D.addBind b = some D
+
+/-- **Theorem E, full statement (on `N.L`; not proved in this step).** For a program that
+refines with fuel, if round `n` is exhaustive, then for every larger fuel `m`, every map
+`D` the search can build and every value `v` of the program under `D`, some reported
+answer `(a, Dₐ)` has `Dₐ` contained in `D` and `v` is `a` resolved through `D`.
+
+`Refining.searchAt_stable` reduces it to round `n` itself (every later round has the same
+answers and flags), so what is missing is completeness of one exhaustive round, which
+needs the correctness of `addBinds` against `D` (most of theorem U). The quantifier is
+over built maps because over all maps the statement is false
+(`theoremE_arbitrary_map_counterexample`). -/
+def TheoremE (P : Refining N.L) (n : Nat) : Prop :=
+  (searchAt P.run n).flags.exhaustive = true →
+    ∀ m, n ≤ m → ∀ D, Reference.Built D → ∀ v, eval D (P.run m Supply.root) = .value v →
+      ∃ a ∈ (searchAt P.run n).answers, Contained a.map D ∧ N.L.instantiate D a.value = some v
+
+/-- The part of theorem E that is proved: the later rounds repeat round `n`, so
+`TheoremE` follows from completeness of each exhaustive round on its own fuel. -/
+theorem theoremE_of_round_complete (P : Refining N.L) (n : Nat)
+    (hcomplete : ∀ m D v, (searchAt P.run m).flags.exhaustive = true →
+      Reference.Built D → eval D (P.run m Supply.root) = .value v →
+        ∃ a ∈ (searchAt P.run m).answers, Contained a.map D ∧
+          N.L.instantiate D a.value = some v) :
+    TheoremE P n := by
+  intro hex m hm D hD v hv
+  have hc : (searchAt P.run n).flags.narrowingCut = false := by
+    simp only [Flags.exhaustive, Bool.and_eq_true, Bool.not_eq_true'] at hex
+    exact hex.1.1
+  have hs := Refining.searchAt_stable P defaultBudget hm hc
+  have hex' : (searchAt P.run m).flags.exhaustive = true := by rw [hs]; exact hex
+  obtain ⟨a, ha, h⟩ := hcomplete m D v hex' hD hv
+  rw [hs] at ha
+  exact ⟨a, ha, h⟩
 
 end KicsLean
