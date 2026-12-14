@@ -26,7 +26,7 @@ open NonDet (cut)
 def not.G (k : Bool.L → Bool.L) : Bool.L → Bool.L
   | .false => .true
   | .true => .false
-  | .choice i l r => .choice i (fun _ => not.G k (l ())) (fun _ => not.G k (r ()))
+  | .choice i ar l r => .choice i ar (fun _ => not.G k (l ())) (fun _ => not.G k (r ()))
   | .fail => .fail
   | .hole i => Bool.L.narrow i k
   | .guard g c x => .guard g c (not.G k x)
@@ -43,7 +43,7 @@ def not.L : Nat → Bool.L → Bool.L
 def add.G (y : N.L) (k : N.L → N.L) : N.L → N.L
   | .zero => y
   | .succ x => .succ (add.G y k x)
-  | .choice i l r => .choice i (fun _ => add.G y k (l ())) (fun _ => add.G y k (r ()))
+  | .choice i ar l r => .choice i ar (fun _ => add.G y k (l ())) (fun _ => add.G y k (r ()))
   | .fail => .fail
   | .hole i => N.L.narrow i k
   | .guard g c x => .guard g c (add.G y k x)
@@ -71,7 +71,7 @@ mutual
 def half.G (k₁ k₂ : N.L → N.L) : N.L → N.L
   | .zero => .zero
   | .succ m => half₂.G k₁ k₂ m
-  | .choice i l r => .choice i (fun _ => half.G k₁ k₂ (l ())) (fun _ => half.G k₁ k₂ (r ()))
+  | .choice i ar l r => .choice i ar (fun _ => half.G k₁ k₂ (l ())) (fun _ => half.G k₁ k₂ (r ()))
   | .fail => .fail
   | .hole i => N.L.narrow i k₁
   | .guard g c x => .guard g c (half.G k₁ k₂ x)
@@ -81,8 +81,8 @@ def half.G (k₁ k₂ : N.L → N.L) : N.L → N.L
 def half₂.G (k₁ k₂ : N.L → N.L) : N.L → N.L
   | .zero => .zero
   | .succ m => .succ (half.G k₁ k₂ m)
-  | .choice i l r =>
-    .choice i (fun _ => half₂.G k₁ k₂ (l ())) (fun _ => half₂.G k₁ k₂ (r ()))
+  | .choice i ar l r =>
+    .choice i ar (fun _ => half₂.G k₁ k₂ (l ())) (fun _ => half₂.G k₁ k₂ (r ()))
   | .fail => .fail
   | .hole i => N.L.narrow i k₂
   | .guard g c x => .guard g c (half₂.G k₁ k₂ x)
@@ -110,8 +110,8 @@ own fuel-indexed matcher `isZeroSum.M`, structural on the scrutinee (D3). -/
 def isZeroSum.MG (k : N.L → Bool.L) : N.L → Bool.L
   | .zero => .true
   | .succ _ => .false
-  | .choice i l r =>
-    .choice i (fun _ => isZeroSum.MG k (l ())) (fun _ => isZeroSum.MG k (r ()))
+  | .choice i ar l r =>
+    .choice i ar (fun _ => isZeroSum.MG k (l ())) (fun _ => isZeroSum.MG k (r ()))
   | .fail => .fail
   | .hole i => N.L.narrow i k
   | .guard g c x => .guard g c (isZeroSum.MG k x)
@@ -134,8 +134,8 @@ it writes `guard (a =:= b); x`. -/
 def ensure.G {α : Type} [NonDet α] (x : α) (k : Bool.L → α) : Bool.L → α
   | .false => NonDet.fail
   | .true => x
-  | .choice i l r =>
-    NonDet.choice i (fun _ => ensure.G x k (l ())) (fun _ => ensure.G x k (r ()))
+  | .choice i ar l r =>
+    NonDet.choice i ar (fun _ => ensure.G x k (l ())) (fun _ => ensure.G x k (r ()))
   | .fail => NonDet.fail
   | .hole i => Bool.L.narrow i k
   | .guard g c b => NonDet.guard g c (ensure.G x k b)
@@ -146,116 +146,253 @@ def ensure.L {α : Type} [NonDet α] : Nat → Bool.L → α → α
   | 0, b, x => ensure.G x cutK b
   | n + 1, b, x => ensure.G x (fun b' => ensure.L n b' x) b
 
-/-! ## Unification `=:=` (B6, B7, B8; D10)
+/-! ## Unification `=:=` (B6, B7, B8; C1–C3; D10)
 
-`unify s a b` compares `a` and `b` spine-first and fails at the first mismatch. A hole
-against a constructor term binds the hole's `ctor` decision and, recursively, its argument
-holes (B4); hole against hole is `alias`. The bindings found along one path are collected
-and emitted as one `guard g (bind bs) true`, where `g` is the ID taken from the call-site
-supply (B7). Choices on either side are pull-tabbed.
+`unifyK a b bs k` compares `a` and `b` spine-first and fails at the first mismatch of two
+constructors. A hole against a constructor term binds the hole's `ctor` decision, with the
+constructor's arity (C1), and, recursively, its argument holes (B4); hole against hole is
+`alias`. The bindings found along one path are collected in `bs` and handed to the
+continuation `k`; at the top, `unify.done` emits them as one `guard g (bind bs) true`,
+where `g` is the ID taken from the call-site supply (B7). Continuations let a constructor
+with several arguments (`cons`, `mk`) unify its arguments one after another, threading the
+bindings, while every function stays structural on its first term argument. Choices on
+either side are pull-tabbed.
 
 Holes are bound, never expanded, so `=:=` needs no fuel at all, ground or not.
 
-No occurs check in this milestone: `x =:= succ x` binds `x` to `ctor 1` and its argument
-hole to `alias x`, a cyclic term. Evaluation then rejects the answer when resolving it
-runs out of map (see `N.L.resolve`). An occurs check would go in `N.L.bindHole`, case
-`hole j`. -/
+Bindings are only collected here. Whether they are consistent with the bindings made
+earlier on the same path, including aliasing two decided variables (C2) and the occurs
+check (C3), is decided by the search when it adds them to its decision map
+(`DecisionMap.addBinds` in `Search.lean`). A cycle such as `x =:= succ x` can only be
+closed by an `alias` binding, where that check runs. -/
 
 /-- Emit the collected bindings (kept in reverse) as one guard; no guard if there are none. -/
 def unify.done (g : ID) : Binds → Bool.L
   | [] => .true
   | bs => .guard g (.bind bs.reverse) .true
 
+/-- The continuation of a unification: it receives the bindings collected so far. -/
+abbrev UnifyK := Binds → Bool.L
+
+/-- Unification at a lifted type, in continuation-passing style. -/
+class Unify (α : Type) where
+  /-- `bindK i b bs k`: bind the hole `i` to the term `b`. -/
+  bindK : ID → α → Binds → UnifyK → Bool.L
+  /-- `unifyK a b bs k`: unify `a` with `b`. -/
+  unifyK : α → α → Binds → UnifyK → Bool.L
+
+/-- `a =:= b`, with the guard ID taken from the supply `s` (B7). -/
+def unify {α : Type} [Unify α] (s : Supply) (a b : α) : Bool.L :=
+  Unify.unifyK a b [] (unify.done s.id)
+
 namespace N.L
 
 /-- Bind the hole `i` to the term `b`. -/
-def bindHole (g : ID) (i : ID) : N.L → Binds → Bool.L
-  | .zero, bs => unify.done g ((i, .ctor 0) :: bs)
-  | .succ b, bs => bindHole g (i.child 0) b ((i, .ctor 1) :: bs)
-  | .hole j, bs => if i = j then unify.done g bs else unify.done g ((i, .alias j) :: bs)
-  | .choice j l r, bs =>
-    .choice j (fun _ => bindHole g i (l ()) bs) (fun _ => bindHole g i (r ()) bs)
-  | .fail, _ => .fail
-  | .guard g' c x, bs => .guard g' c (bindHole g i x bs)
-  | .cut, _ => .cut
-
-/-- Unify `zero` with `b`. -/
-def unifyZero (g : ID) : N.L → Binds → Bool.L
-  | .zero, bs => unify.done g bs
-  | .succ _, _ => .fail
-  | .hole j, bs => unify.done g ((j, .ctor 0) :: bs)
-  | .choice j l r, bs =>
-    .choice j (fun _ => unifyZero g (l ()) bs) (fun _ => unifyZero g (r ()) bs)
-  | .fail, _ => .fail
-  | .guard g' c x, bs => .guard g' c (unifyZero g x bs)
-  | .cut, _ => .cut
-
-/-- Unify `succ a` with `b`; `rec` unifies `a` with a term. -/
-def unifySucc (g : ID) (rec : N.L → Binds → Bool.L) (a : N.L) : N.L → Binds → Bool.L
-  | .zero, _ => .fail
-  | .succ b, bs => rec b bs
-  | .hole j, bs => bindHole g (j.child 0) a ((j, .ctor 1) :: bs)
-  | .choice j l r, bs =>
-    .choice j (fun _ => unifySucc g rec a (l ()) bs) (fun _ => unifySucc g rec a (r ()) bs)
-  | .fail, _ => .fail
-  | .guard g' c x, bs => .guard g' c (unifySucc g rec a x bs)
-  | .cut, _ => .cut
-
-/-- Unification with an accumulator of bindings: structural on `a`, then on `b`. -/
-def unifyB (g : ID) : N.L → N.L → Binds → Bool.L
-  | .zero, b, bs => unifyZero g b bs
-  | .succ a, b, bs => unifySucc g (unifyB g a) a b bs
-  | .hole i, b, bs => bindHole g i b bs
-  | .choice i l r, b, bs =>
-    .choice i (fun _ => unifyB g (l ()) b bs) (fun _ => unifyB g (r ()) b bs)
+def bindK (i : ID) : N.L → Binds → UnifyK → Bool.L
+  | .zero, bs, k => k ((i, .ctor 0 0) :: bs)
+  | .succ b, bs, k => bindK (i.child 0) b ((i, .ctor 1 1) :: bs) k
+  | .hole j, bs, k => if i = j then k bs else k ((i, .alias j) :: bs)
+  | .choice j ar l r, bs, k =>
+    .choice j ar (fun _ => bindK i (l ()) bs k) (fun _ => bindK i (r ()) bs k)
   | .fail, _, _ => .fail
-  | .guard g' c a, b, bs => .guard g' c (unifyB g a b bs)
+  | .guard g c x, bs, k => .guard g c (bindK i x bs k)
   | .cut, _, _ => .cut
 
-/-- `a =:= b` on `N.L`, with the guard ID taken from the supply `s` (B7). -/
-def unify (s : Supply) (a b : N.L) : Bool.L := unifyB s.id a b []
+/-- Unify `zero` with `b`. -/
+def unifyZero : N.L → Binds → UnifyK → Bool.L
+  | .zero, bs, k => k bs
+  | .succ _, _, _ => .fail
+  | .hole j, bs, k => k ((j, .ctor 0 0) :: bs)
+  | .choice j ar l r, bs, k =>
+    .choice j ar (fun _ => unifyZero (l ()) bs k) (fun _ => unifyZero (r ()) bs k)
+  | .fail, _, _ => .fail
+  | .guard g c x, bs, k => .guard g c (unifyZero x bs k)
+  | .cut, _, _ => .cut
+
+/-- Unify `succ a` with `b`; `rec` unifies `a` with a term. -/
+def unifySucc (rec : N.L → Binds → UnifyK → Bool.L) (a : N.L) :
+    N.L → Binds → UnifyK → Bool.L
+  | .zero, _, _ => .fail
+  | .succ b, bs, k => rec b bs k
+  | .hole j, bs, k => bindK j (.succ a) bs k
+  | .choice j ar l r, bs, k =>
+    .choice j ar (fun _ => unifySucc rec a (l ()) bs k) (fun _ => unifySucc rec a (r ()) bs k)
+  | .fail, _, _ => .fail
+  | .guard g c x, bs, k => .guard g c (unifySucc rec a x bs k)
+  | .cut, _, _ => .cut
+
+/-- Unification: structural on `a`, then on `b`. -/
+def unifyK : N.L → N.L → Binds → UnifyK → Bool.L
+  | .zero, b, bs, k => unifyZero b bs k
+  | .succ a, b, bs, k => unifySucc (unifyK a) a b bs k
+  | .hole i, b, bs, k => bindK i b bs k
+  | .choice i ar l r, b, bs, k =>
+    .choice i ar (fun _ => unifyK (l ()) b bs k) (fun _ => unifyK (r ()) b bs k)
+  | .fail, _, _, _ => .fail
+  | .guard g c a, b, bs, k => .guard g c (unifyK a b bs k)
+  | .cut, _, _, _ => .cut
 
 end N.L
+
+instance : Unify N.L := ⟨N.L.bindK, N.L.unifyK⟩
 
 namespace Bool.L
 
 /-- Bind the hole `i` to the term `b`. -/
-def bindHole (g : ID) (i : ID) : Bool.L → Binds → Bool.L
-  | .false, bs => unify.done g ((i, .ctor 0) :: bs)
-  | .true, bs => unify.done g ((i, .ctor 1) :: bs)
-  | .hole j, bs => if i = j then unify.done g bs else unify.done g ((i, .alias j) :: bs)
-  | .choice j l r, bs =>
-    .choice j (fun _ => bindHole g i (l ()) bs) (fun _ => bindHole g i (r ()) bs)
-  | .fail, _ => .fail
-  | .guard g' c x, bs => .guard g' c (bindHole g i x bs)
-  | .cut, _ => .cut
-
-/-- Unify the constant with constructor index `k` (`false` = 0, `true` = 1) with `b`. -/
-def unifyConst (g : ID) (k : Nat) : Bool.L → Binds → Bool.L
-  | .false, bs => if k = 0 then unify.done g bs else .fail
-  | .true, bs => if k = 1 then unify.done g bs else .fail
-  | .hole j, bs => unify.done g ((j, .ctor k) :: bs)
-  | .choice j l r, bs =>
-    .choice j (fun _ => unifyConst g k (l ()) bs) (fun _ => unifyConst g k (r ()) bs)
-  | .fail, _ => .fail
-  | .guard g' c x, bs => .guard g' c (unifyConst g k x bs)
-  | .cut, _ => .cut
-
-/-- Unification with an accumulator of bindings. -/
-def unifyB (g : ID) : Bool.L → Bool.L → Binds → Bool.L
-  | .false, b, bs => unifyConst g 0 b bs
-  | .true, b, bs => unifyConst g 1 b bs
-  | .hole i, b, bs => bindHole g i b bs
-  | .choice i l r, b, bs =>
-    .choice i (fun _ => unifyB g (l ()) b bs) (fun _ => unifyB g (r ()) b bs)
+def bindK (i : ID) : Bool.L → Binds → UnifyK → Bool.L
+  | .false, bs, k => k ((i, .ctor 0 0) :: bs)
+  | .true, bs, k => k ((i, .ctor 1 0) :: bs)
+  | .hole j, bs, k => if i = j then k bs else k ((i, .alias j) :: bs)
+  | .choice j ar l r, bs, k =>
+    .choice j ar (fun _ => bindK i (l ()) bs k) (fun _ => bindK i (r ()) bs k)
   | .fail, _, _ => .fail
-  | .guard g' c a, b, bs => .guard g' c (unifyB g a b bs)
+  | .guard g c x, bs, k => .guard g c (bindK i x bs k)
   | .cut, _, _ => .cut
 
-/-- `a =:= b` on `Bool.L`, with the guard ID taken from the supply `s` (B7). -/
-def unify (s : Supply) (a b : Bool.L) : Bool.L := unifyB s.id a b []
+/-- Unify the constant with constructor index `c` (`false` = 0, `true` = 1) with `b`. -/
+def unifyConst (c : Nat) : Bool.L → Binds → UnifyK → Bool.L
+  | .false, bs, k => if c = 0 then k bs else .fail
+  | .true, bs, k => if c = 1 then k bs else .fail
+  | .hole j, bs, k => k ((j, .ctor c 0) :: bs)
+  | .choice j ar l r, bs, k =>
+    .choice j ar (fun _ => unifyConst c (l ()) bs k) (fun _ => unifyConst c (r ()) bs k)
+  | .fail, _, _ => .fail
+  | .guard g d x, bs, k => .guard g d (unifyConst c x bs k)
+  | .cut, _, _ => .cut
+
+/-- Unification. -/
+def unifyK : Bool.L → Bool.L → Binds → UnifyK → Bool.L
+  | .false, b, bs, k => unifyConst 0 b bs k
+  | .true, b, bs, k => unifyConst 1 b bs k
+  | .hole i, b, bs, k => bindK i b bs k
+  | .choice i ar l r, b, bs, k =>
+    .choice i ar (fun _ => unifyK (l ()) b bs k) (fun _ => unifyK (r ()) b bs k)
+  | .fail, _, _, _ => .fail
+  | .guard g c a, b, bs, k => .guard g c (unifyK a b bs k)
+  | .cut, _, _, _ => .cut
 
 end Bool.L
+
+instance : Unify Bool.L := ⟨Bool.L.bindK, Bool.L.unifyK⟩
+
+namespace List.L
+
+variable {α : Type} [Unify α]
+
+/-- Bind the hole `i` to the list `b`; the head is bound by the element type. -/
+def bindK (i : ID) : List.L α → Binds → UnifyK → Bool.L
+  | .nil, bs, k => k ((i, .ctor 0 0) :: bs)
+  | .cons h t, bs, k =>
+    Unify.bindK (i.child 0) h ((i, .ctor 1 2) :: bs) (fun bs' => bindK (i.child 1) t bs' k)
+  | .hole j, bs, k => if i = j then k bs else k ((i, .alias j) :: bs)
+  | .choice j ar l r, bs, k =>
+    .choice j ar (fun _ => bindK i (l ()) bs k) (fun _ => bindK i (r ()) bs k)
+  | .fail, _, _ => .fail
+  | .guard g c x, bs, k => .guard g c (bindK i x bs k)
+  | .cut, _, _ => .cut
+
+/-- Unify `nil` with `b`. -/
+def unifyNil : List.L α → Binds → UnifyK → Bool.L
+  | .nil, bs, k => k bs
+  | .cons _ _, _, _ => .fail
+  | .hole j, bs, k => k ((j, .ctor 0 0) :: bs)
+  | .choice j ar l r, bs, k =>
+    .choice j ar (fun _ => unifyNil (l ()) bs k) (fun _ => unifyNil (r ()) bs k)
+  | .fail, _, _ => .fail
+  | .guard g c x, bs, k => .guard g c (unifyNil x bs k)
+  | .cut, _, _ => .cut
+
+/-- Unify `cons h t` with `b`; `rec` unifies `t` with a list. -/
+def unifyCons (rec : List.L α → Binds → UnifyK → Bool.L) (h : α) (t : List.L α) :
+    List.L α → Binds → UnifyK → Bool.L
+  | .nil, _, _ => .fail
+  | .cons h' t', bs, k => Unify.unifyK h h' bs (fun bs' => rec t' bs' k)
+  | .hole j, bs, k => bindK j (.cons h t) bs k
+  | .choice j ar l r, bs, k =>
+    .choice j ar (fun _ => unifyCons rec h t (l ()) bs k)
+      (fun _ => unifyCons rec h t (r ()) bs k)
+  | .fail, _, _ => .fail
+  | .guard g c x, bs, k => .guard g c (unifyCons rec h t x bs k)
+  | .cut, _, _ => .cut
+
+/-- Unification: structural on `a`, then on `b`. -/
+def unifyK : List.L α → List.L α → Binds → UnifyK → Bool.L
+  | .nil, b, bs, k => unifyNil b bs k
+  | .cons h t, b, bs, k => unifyCons (unifyK t) h t b bs k
+  | .hole i, b, bs, k => bindK i b bs k
+  | .choice i ar l r, b, bs, k =>
+    .choice i ar (fun _ => unifyK (l ()) b bs k) (fun _ => unifyK (r ()) b bs k)
+  | .fail, _, _, _ => .fail
+  | .guard g c a, b, bs, k => .guard g c (unifyK a b bs k)
+  | .cut, _, _, _ => .cut
+
+end List.L
+
+instance {α : Type} [Unify α] : Unify (List.L α) := ⟨List.L.bindK, List.L.unifyK⟩
+
+namespace Pair.L
+
+variable {α β : Type} [Unify α] [Unify β]
+
+/-- Bind the hole `i` to the pair `p`. -/
+def bindK (i : ID) : Pair.L α β → Binds → UnifyK → Bool.L
+  | .mk a b, bs, k =>
+    Unify.bindK (i.child 0) a ((i, .ctor 0 2) :: bs) (fun bs' => Unify.bindK (i.child 1) b bs' k)
+  | .hole j, bs, k => if i = j then k bs else k ((i, .alias j) :: bs)
+  | .choice j ar l r, bs, k =>
+    .choice j ar (fun _ => bindK i (l ()) bs k) (fun _ => bindK i (r ()) bs k)
+  | .fail, _, _ => .fail
+  | .guard g c x, bs, k => .guard g c (bindK i x bs k)
+  | .cut, _, _ => .cut
+
+/-- Unify `mk a b` with `p`. -/
+def unifyMk (a : α) (b : β) : Pair.L α β → Binds → UnifyK → Bool.L
+  | .mk a' b', bs, k => Unify.unifyK a a' bs (fun bs' => Unify.unifyK b b' bs' k)
+  | .hole j, bs, k => bindK j (.mk a b) bs k
+  | .choice j ar l r, bs, k =>
+    .choice j ar (fun _ => unifyMk a b (l ()) bs k) (fun _ => unifyMk a b (r ()) bs k)
+  | .fail, _, _ => .fail
+  | .guard g c x, bs, k => .guard g c (unifyMk a b x bs k)
+  | .cut, _, _ => .cut
+
+/-- Unification. -/
+def unifyK : Pair.L α β → Pair.L α β → Binds → UnifyK → Bool.L
+  | .mk a b, p, bs, k => unifyMk a b p bs k
+  | .hole i, p, bs, k => bindK i p bs k
+  | .choice i ar l r, p, bs, k =>
+    .choice i ar (fun _ => unifyK (l ()) p bs k) (fun _ => unifyK (r ()) p bs k)
+  | .fail, _, _, _ => .fail
+  | .guard g c a, p, bs, k => .guard g c (unifyK a p bs k)
+  | .cut, _, _, _ => .cut
+
+end Pair.L
+
+instance {α β : Type} [Unify α] [Unify β] : Unify (Pair.L α β) := ⟨Pair.L.bindK, Pair.L.unifyK⟩
+
+/-! ## `ignore` and `first` (L1–L3 of the step 2b tests)
+
+`ignore _ = 1` has no pattern, so it never inspects its argument: a failure or a free
+variable passed to it is never evaluated (L6). `first (x :: _) = x` has no rule for `[]`,
+which therefore fails. -/
+
+/-- Lifted `ignore`. It takes fuel only to keep the uniform shape. -/
+def ignore.L {α : Type} (_n : Nat) (_x : α) : N.L := .succ .zero
+
+/-- Lifted body of `first`. -/
+def first.G {α : Type} [NonDet α] (k : List.L α → α) : List.L α → α
+  | .nil => NonDet.fail
+  | .cons h _ => h
+  | .choice i ar l r =>
+    NonDet.choice i ar (fun _ => first.G k (l ())) (fun _ => first.G k (r ()))
+  | .fail => NonDet.fail
+  | .hole i => List.L.narrow i k
+  | .guard g c x => NonDet.guard g c (first.G k x)
+  | .cut => NonDet.cut
+
+/-- Lifted `first`. -/
+def first.L {α : Type} [NonDet α] : Nat → List.L α → α
+  | 0 => first.G cutK
+  | n + 1 => first.G (first.L n)
 
 /-! ## `append` (polymorphic lifted type) -/
 
@@ -264,7 +401,7 @@ def append.G {α : Type} [NonDet α] (ys : List.L α) (k : List.L α → List.L 
     List.L α → List.L α
   | .nil => ys
   | .cons h t => .cons h (append.G ys k t)
-  | .choice i l r => .choice i (fun _ => append.G ys k (l ())) (fun _ => append.G ys k (r ()))
+  | .choice i ar l r => .choice i ar (fun _ => append.G ys k (l ())) (fun _ => append.G ys k (r ()))
   | .fail => .fail
   | .hole i => List.L.narrow i k
   | .guard g c x => .guard g c (append.G ys k x)

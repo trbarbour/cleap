@@ -1,31 +1,43 @@
 import KicsLean.Lifted
+import KicsLean.Order
 
 /-!
 # KicsLean.Search: denotation and breadth-first search
 
-Prototype step 2 (doc/TASK.md).
+Prototype step 2 (doc/TASK.md), corrected in step 2b (doc/TASK-2.md, C1–C5).
 
 * `eval D t` follows choices and holes through the decision map `D`, checks every
   guard against `D`, and normalises the value (no `choice`, `guard` or `cut` remains).
   Its result is an `Outcome` (B11).
 * `answers P v` is the denotation: some fuel and some map make `eval` produce `v` (L4).
 * `searchAt n P` explores `P n s₀` breadth-first over decision maps (B14) and
-  `search k P` runs rounds at fuel 1, 2, 4, … up to `k` (B13).
+  `search k P` runs rounds at fuel 1, 2, 4, … below `k`, then `k` (B13, C5).
 
 **How the search walks the tree.** A search node is a decision map. Visiting it runs
-`probe D t`, which is `eval` with one more outcome: `assume i bs`, meaning that a guard's
-bindings are consistent with `D` but not yet in it. On `need i` the node gets two
-children, `(i, ctor 0) :: D` and `(i, ctor 1) :: D`; on `assume i bs` it gets one child,
-`D` extended with `bs`. Each visit therefore re-walks the tree from its root
-(restart at the search level). This makes search soundness nearly immediate: an answer
-is reported only when `eval` itself returned it. The cost is a factor of the tree depth;
-performance is not a goal of this milestone (B10).
+`probe D t`, which is `eval` with one more outcome: `assume i D'`, meaning that a guard's
+bindings are consistent with `D` but not yet in it, and `D'` is `D` with them added. On
+`need i ar` the node gets two children, `(i, ctor 0 ar.1) :: D` and
+`(i, ctor 1 ar.2) :: D`; on `assume i D'` it gets the one child `D'`. Each visit
+re-walks the tree from its root (restart at the search level), so an answer is reported
+only when `eval` itself returned it.
 
-**Aliases (B5, D10).** `alias j` decisions are resolved by `canon`, which follows
-aliases at every prefix of a path, so the argument holes of an aliased variable are
-aliased too. Bindings are always stored at canonical IDs, and an alias is only ever
-added between two distinct canonical IDs, at least one of them undecided. This is
-union–find without ranks or path compression.
+**The decision map (C1–C3, D10).** Bindings are stored at canonical IDs. `canon` follows
+`alias` decisions at every prefix of a path, so the argument holes of an aliased
+variable are aliased too. `addBind` adds one binding:
+
+* `ctor`: on an undecided canonical ID it is recorded; on a decided one the constructor
+  index and arity must agree.
+* `alias` (C2): both sides are canonicalised. Equal: nothing to do. One undecided: it
+  becomes an alias of the other, after the occurs check (C3). Both decided: indices and
+  arities must agree, and the argument holes are aliased pairwise by the same procedure.
+  The two decided IDs stay separate entries; their arguments now share canonical IDs.
+
+A cycle can only be closed by aliasing an undecided ID into a term that contains it, so
+the occurs check sits there. It walks the term through aliases and constructor edges.
+
+**Guards.** A `bind` guard holds in `D` when adding its bindings changes nothing; it is
+violated when adding them fails; otherwise its bindings are missing (F6). `eval` and the
+search therefore judge a guard with the same function, `addBinds`.
 -/
 
 namespace KicsLean
@@ -60,33 +72,73 @@ def canonF (D : DecisionMap) : Nat → Path → Path
 def hasAlias (D : DecisionMap) : Bool :=
   D.any fun e => match e.2 with
     | .alias _ => true
-    | .ctor _ => false
+    | .ctor _ _ => false
 
 /-- The canonical representative of an ID. Alias chains are acyclic by construction
 (`addBind`), so `D.length + 1` alias steps suffice. Without aliases every ID is its own
-representative, which skips the walk (a large share of the search time otherwise). -/
+representative, which skips the walk. -/
 def canon (D : DecisionMap) (i : ID) : ID :=
   if D.hasAlias then .prog (canonF D (D.length + 1) i.path) else i
 
 /-- The decision for the canonical representative of `i`. -/
 def decision (D : DecisionMap) (i : ID) : Option Decision := D.lookup (D.canon i)
 
-/-- Add one binding at canonical IDs; `none` if it disagrees with `D` (B6). -/
-def addBind (D : DecisionMap) : ID × Decision → Option DecisionMap
-  | (i, .ctor k) =>
-    let c := D.canon i
-    match D.lookup c with
-    | none => some ((c, .ctor k) :: D)
-    | some (.ctor k') => if k = k' then some D else none
-    | some (.alias _) => none
-  | (i, .alias j) =>
+/-- Whether `p` holds for some `t < a`. -/
+def anyBelow (p : Nat → Bool) : Nat → Bool
+  | 0 => false
+  | a + 1 => p a || anyBelow p a
+
+/-- Whether the canonical ID `c` occurs in the term of `j`: it is `j`'s representative,
+or occurs below it through the argument holes of a decided ID (C3). The fuel bounds the
+depth of the walk; running out counts as "occurs", so the answer errs towards failure.
+On maps built by `addBind` the walk is shorter than the number of `ctor` entries plus
+one, and the fuel `D.length + 1` never runs out (tested, `Tests.lean`, U7–U9 and U11). -/
+def occursF (D : DecisionMap) (c : ID) : Nat → ID → Bool
+  | 0, _ => true
+  | f + 1, j =>
+    let cj := D.canon j
+    if cj = c then true
+    else match D.lookup cj with
+      | some (.ctor _ a) => anyBelow (fun t => occursF D c f (cj.child t)) a
+      | _ => false
+
+/-- The occurs check, with fuel `D.length + 1`. -/
+def occurs (D : DecisionMap) (c j : ID) : Bool := D.occursF c (D.length + 1) j
+
+/-- Alias the argument holes `t :: ci` and `t :: cj` for each `t` in the list, using
+`rec` for each pair. -/
+def aliasArgs (rec : DecisionMap → ID → ID → Option DecisionMap) (ci cj : ID) :
+    List Nat → DecisionMap → Option DecisionMap
+  | [], D => some D
+  | t :: ts, D => match rec D (ci.child t) (cj.child t) with
+    | some D' => aliasArgs rec ci cj ts D'
+    | none => none
+
+/-- Add `alias i j` (C2), with fuel for the depth of merging. Running out fails; on maps
+built by `addBind` the depth is at most the number of `ctor` entries, so the fuel
+`D.length + 1` that `addBind` gives never runs out. -/
+def addAliasF : Nat → DecisionMap → ID → ID → Option DecisionMap
+  | 0, _, _, _ => none
+  | f + 1, D, i, j =>
     let ci := D.canon i
     let cj := D.canon j
     if ci = cj then some D
     else match D.lookup ci, D.lookup cj with
-      | none, _ => some ((ci, .alias cj) :: D)
-      | _, none => some ((cj, .alias ci) :: D)
+      | none, _ => if D.occurs ci cj then none else some ((ci, .alias cj) :: D)
+      | _, none => if D.occurs cj ci then none else some ((cj, .alias ci) :: D)
+      | some (.ctor k a), some (.ctor k' a') =>
+        if k = k' ∧ a = a' then aliasArgs (addAliasF f) ci cj (List.range a) D else none
       | _, _ => none
+
+/-- Add one binding at canonical IDs; `none` if it is inconsistent with `D` (B6, C2, C3). -/
+def addBind (D : DecisionMap) : ID × Decision → Option DecisionMap
+  | (i, .ctor k a) =>
+    let c := D.canon i
+    match D.lookup c with
+    | none => some ((c, .ctor k a) :: D)
+    | some (.ctor k' a') => if k = k' ∧ a = a' then some D else none
+    | some (.alias _) => none
+  | (i, .alias j) => addAliasF (D.length + 1) D i j
 
 /-- Add a list of bindings in order. -/
 def addBinds (D : DecisionMap) : Binds → Option DecisionMap
@@ -101,51 +153,40 @@ def sameAs (D D' : DecisionMap) : Bool :=
 
 end DecisionMap
 
-/-! ## Checking constraints (B6) -/
+/-! ## Checking constraints (B6, F6) -/
 
 /-- Result of checking a constraint against a map. -/
 inductive Check where
   /-- Every binding holds in the map. -/
   | ok
-  /-- Some binding disagrees with the map. -/
+  /-- The bindings are inconsistent with the map. -/
   | bad
-  /-- No binding disagrees, but some are not yet in the map; `i` is the first. -/
-  | missing (i : ID)
-  deriving DecidableEq, Repr
+  /-- Consistent, but not all in the map: `D'` is the map with them added, and `i` the
+  first ID that `D'` adds. -/
+  | missing (i : ID) (D' : DecisionMap)
 
-/-- Check one binding. Two decided variables that are not aliased count as disagreeing;
-a structural comparison of their terms is left for later (see REPORT.md). -/
-def checkBind (D : DecisionMap) : ID × Decision → Check
-  | (i, .ctor k) => match D.decision i with
-    | some (.ctor k') => if k = k' then .ok else .bad
-    | some (.alias _) => .bad
-    | none => .missing (D.canon i)
-  | (i, .alias j) =>
-    if D.canon i = D.canon j then .ok
-    else match D.decision i, D.decision j with
-      | none, _ => .missing (D.canon i)
-      | _, none => .missing (D.canon j)
-      | _, _ => .bad
-
-/-- Check a list of bindings: `bad` wins over `missing`, which wins over `ok`. -/
-def checkBinds (D : DecisionMap) : Binds → Check
-  | [] => .ok
-  | b :: bs => match checkBind D b, checkBinds D bs with
-    | .bad, _ => .bad
-    | _, .bad => .bad
-    | .missing i, _ => .missing i
-    | _, .missing i => .missing i
-    | .ok, .ok => .ok
-
-/-- Check a constraint. `atom` is never produced in this milestone and fails. -/
+/-- Check a constraint: add its bindings and see whether that fails or changes the map.
+`atom` is never produced before step 5 and fails. -/
 def checkConstraint (D : DecisionMap) : Constraint → Check
-  | .bind bs => checkBinds D bs
+  | .bind bs => match D.addBinds bs with
+    | none => .bad
+    | some D' => if D'.length = D.length then .ok
+      else match D' with
+        | (i, _) :: _ => .missing i D'
+        | [] => .ok
   | .atom _ => .bad
 
-/-- The bindings of a constraint. -/
-def Constraint.binds : Constraint → Binds
-  | .bind bs => bs
-  | .atom _ => []
+/-- A branch of a binary `choice`. -/
+inductive Branch where
+  | left
+  | right
+
+/-- How a decided `choice` with arities `ar` continues; `none` if the decision does not
+fit the choice (fail). -/
+def Decision.pick (ar : Arities) : Decision → Option Branch
+  | .ctor 0 a => if a = ar.1 then some .left else none
+  | .ctor 1 a => if a = ar.2 then some .right else none
+  | _ => none
 
 /-! ## Outcomes (B11) -/
 
@@ -156,14 +197,14 @@ inductive Outcome (α : Type) where
   | cut
   | need (i : ID)
 
-/-- `eval` plus one outcome used only by the search: `assume i bs`, a guard whose
-bindings `bs` are consistent with the map but not all in it; `i` is undecided. -/
+/-- `eval` plus what the search needs: the arities of an undecided choice, and
+`assume i D'`, a guard whose bindings are consistent with the map but not all in it. -/
 inductive Probe (α : Type) where
   | value (v : α)
   | fail
   | cut
-  | need (i : ID)
-  | assume (i : ID) (bs : Binds)
+  | need (i : ID) (ar : Arities)
+  | assume (i : ID) (D' : DecisionMap)
 
 namespace Probe
 
@@ -172,23 +213,23 @@ def map {α β : Type} (f : α → β) : Probe α → Probe β
   | value v => value (f v)
   | fail => fail
   | cut => cut
-  | need i => need i
-  | assume i bs => assume i bs
+  | need i ar => need i ar
+  | assume i D' => assume i D'
 
 /-- Combine two probes left to right. -/
 def seq2 {α β γ : Type} (f : α → β → γ) : Probe α → Probe β → Probe γ
   | value a, pb => pb.map (f a)
   | fail, _ => fail
   | cut, _ => cut
-  | need i, _ => need i
-  | assume i bs, _ => assume i bs
+  | need i ar, _ => need i ar
+  | assume i D', _ => assume i D'
 
-/-- Forget `assume`: a missing binding is an undecided ID. -/
+/-- Forget what only the search needs: a missing binding is an undecided ID. -/
 def toOutcome {α : Type} : Probe α → Outcome α
   | value v => .value v
   | fail => .fail
   | cut => .cut
-  | need i => .need i
+  | need i _ => .need i
   | assume i _ => .need i
 
 end Probe
@@ -202,34 +243,36 @@ class Normalize (α : Type) where
 namespace N.L
 
 /-- Resolve a hole through the map, building decided constructors with argument holes
-`0 :: p` (B5). Running out of fuel means a cyclic term (no occurs check, B8): `fail`. -/
+`0 :: i` (B5). Not structural on the term (F7): the fuel is the map size plus one, which
+never runs out on maps built by `addBind`, because they are acyclic (C3). -/
 def resolve (D : DecisionMap) : Nat → ID → Probe N.L
   | 0, _ => .fail
   | f + 1, i =>
     let c := D.canon i
     match D.lookup c with
     | none => .value (.hole c)
-    | some (.ctor 0) => .value .zero
-    | some (.ctor 1) => (resolve D f (c.child 0)).map .succ
+    | some (.ctor 0 0) => .value .zero
+    | some (.ctor 1 1) => (resolve D f (i.child 0)).map .succ
     | some _ => .fail
 
 /-- Evaluate one step of the search: structural on the term. -/
 def probe (D : DecisionMap) : N.L → Probe N.L
   | .zero => .value .zero
   | .succ x => (probe D x).map .succ
-  | .choice i l r =>
+  | .choice i ar l r =>
     let c := D.canon i
     match D.lookup c with
-    | none => .need c
-    | some (.ctor 0) => probe D (l ())
-    | some (.ctor 1) => probe D (r ())
-    | some _ => .fail
+    | none => .need c ar
+    | some d => match d.pick ar with
+      | some .left => probe D (l ())
+      | some .right => probe D (r ())
+      | none => .fail
   | .fail => .fail
   | .hole i => resolve D (D.length + 1) i
   | .guard _ c x => match checkConstraint D c with
     | .ok => probe D x
     | .bad => .fail
-    | .missing j => .assume j c.binds
+    | .missing j D' => .assume j D'
   | .cut => .cut
 
 end N.L
@@ -243,27 +286,28 @@ def resolve (D : DecisionMap) (i : ID) : Probe Bool.L :=
   let c := D.canon i
   match D.lookup c with
   | none => .value (.hole c)
-  | some (.ctor 0) => .value .false
-  | some (.ctor 1) => .value .true
+  | some (.ctor 0 0) => .value .false
+  | some (.ctor 1 0) => .value .true
   | some _ => .fail
 
 /-- Evaluate one step of the search: structural on the term. -/
 def probe (D : DecisionMap) : Bool.L → Probe Bool.L
   | .false => .value .false
   | .true => .value .true
-  | .choice i l r =>
+  | .choice i ar l r =>
     let c := D.canon i
     match D.lookup c with
-    | none => .need c
-    | some (.ctor 0) => probe D (l ())
-    | some (.ctor 1) => probe D (r ())
-    | some _ => .fail
+    | none => .need c ar
+    | some d => match d.pick ar with
+      | some .left => probe D (l ())
+      | some .right => probe D (r ())
+      | none => .fail
   | .fail => .fail
   | .hole i => resolve D i
   | .guard _ c x => match checkConstraint D c with
     | .ok => probe D x
     | .bad => .fail
-    | .missing j => .assume j c.binds
+    | .missing j D' => .assume j D'
   | .cut => .cut
 
 end Bool.L
@@ -281,10 +325,10 @@ def resolve (D : DecisionMap) : Nat → ID → Probe (List.L α)
     let c := D.canon i
     match D.lookup c with
     | none => .value (.hole c)
-    | some (.ctor 0) => .value .nil
-    | some (.ctor 1) =>
-      Probe.seq2 List.L.cons (Normalize.probe D (NonDet.hole (c.child 0) : α))
-        (resolve D f (c.child 1))
+    | some (.ctor 0 0) => .value .nil
+    | some (.ctor 1 2) =>
+      Probe.seq2 List.L.cons (Normalize.probe D (NonDet.hole (i.child 0) : α))
+        (resolve D f (i.child 1))
     | some _ => .fail
 
 /-- Evaluate one step of the search: structural on the list, elements by their own
@@ -292,24 +336,63 @@ instance. -/
 def probe (D : DecisionMap) : List.L α → Probe (List.L α)
   | .nil => .value .nil
   | .cons h t => Probe.seq2 List.L.cons (Normalize.probe D h) (probe D t)
-  | .choice i l r =>
+  | .choice i ar l r =>
     let c := D.canon i
     match D.lookup c with
-    | none => .need c
-    | some (.ctor 0) => probe D (l ())
-    | some (.ctor 1) => probe D (r ())
-    | some _ => .fail
+    | none => .need c ar
+    | some d => match d.pick ar with
+      | some .left => probe D (l ())
+      | some .right => probe D (r ())
+      | none => .fail
   | .fail => .fail
   | .hole i => resolve D (D.length + 1) i
   | .guard _ c x => match checkConstraint D c with
     | .ok => probe D x
     | .bad => .fail
-    | .missing j => .assume j c.binds
+    | .missing j D' => .assume j D'
   | .cut => .cut
 
 end List.L
 
 instance {α : Type} [Normalize α] [NonDet α] : Normalize (List.L α) := ⟨List.L.probe⟩
+
+namespace Pair.L
+
+variable {α β : Type} [Normalize α] [NonDet α] [Normalize β] [NonDet β]
+
+/-- Resolve a pair hole; its two argument holes are holes of the component types. -/
+def resolve (D : DecisionMap) (i : ID) : Probe (Pair.L α β) :=
+  let c := D.canon i
+  match D.lookup c with
+  | none => .value (.hole c)
+  | some (.ctor 0 2) =>
+    Probe.seq2 Pair.L.mk (Normalize.probe D (NonDet.hole (i.child 0) : α))
+      (Normalize.probe D (NonDet.hole (i.child 1) : β))
+  | some _ => .fail
+
+/-- Evaluate one step of the search. -/
+def probe (D : DecisionMap) : Pair.L α β → Probe (Pair.L α β)
+  | .mk a b => Probe.seq2 Pair.L.mk (Normalize.probe D a) (Normalize.probe D b)
+  | .choice i ar l r =>
+    let c := D.canon i
+    match D.lookup c with
+    | none => .need c ar
+    | some d => match d.pick ar with
+      | some .left => probe D (l ())
+      | some .right => probe D (r ())
+      | none => .fail
+  | .fail => .fail
+  | .hole i => resolve D i
+  | .guard _ c x => match checkConstraint D c with
+    | .ok => probe D x
+    | .bad => .fail
+    | .missing j D' => .assume j D'
+  | .cut => .cut
+
+end Pair.L
+
+instance {α β : Type} [Normalize α] [NonDet α] [Normalize β] [NonDet β] :
+    Normalize (Pair.L α β) := ⟨Pair.L.probe⟩
 
 /-! ## Denotation (L4) -/
 
@@ -325,14 +408,37 @@ make `eval` produce it, at the root supply. -/
 def answers {α : Type} [Normalize α] (P : Program α) (v : α) : Prop :=
   ∃ n D, eval D (P n Supply.root) = .value v
 
-/-! ## Breadth-first search (B12–B15) -/
+/-- A program that refines with fuel: `P n s ⊑ P m s` whenever `n ≤ m` (C5, theorem E).
+Programs built from lifted functions satisfy it by their argument-monotone lemmas. -/
+structure Refining (α : Type) [ApproxOrder α] where
+  run : Program α
+  refines : ∀ {n m : Nat} (s : Supply), n ≤ m → ApproxOrder.le (run n s) (run m s)
 
-/-- Completeness flag (B15, D12). `undecided` cannot occur yet. -/
-inductive Flag where
-  | exhaustive
-  | cut
-  | undecided
+/-! ## Breadth-first search (B12–B15, C4, C5) -/
+
+/-- Completeness flags (C4, D12). A round is exhaustive when all three are false.
+`undecided` has no producer before step 5. -/
+structure Flags where
+  /-- Fuel ran out somewhere: the round met a `cut` node. -/
+  narrowingCut : Bool
+  /-- The node budget ran out with work left. -/
+  budgetCut : Bool
+  /-- A constraint theory left something undecided (step 5). -/
+  undecided : Bool
   deriving DecidableEq, Repr
+
+namespace Flags
+
+/-- All three flags false. -/
+def none : Flags := ⟨false, false, false⟩
+
+/-- Only `narrowingCut` set: the old flag `cut` of steps 1–2. -/
+def cut : Flags := ⟨true, false, false⟩
+
+/-- All three flags false. -/
+def exhaustive (f : Flags) : Bool := !f.narrowingCut && !f.budgetCut && !f.undecided
+
+end Flags
 
 /-- An answer and the decision map that produced it (B12). -/
 structure Answer (α : Type) where
@@ -343,29 +449,34 @@ structure Answer (α : Type) where
 structure Result (α : Type) where
   /-- Answers, in the order found (newest first while the search runs). -/
   answers : List (Answer α)
-  flag : Flag
+  flags : Flags
   /-- Search nodes visited: one `probe` each. -/
   nodes : Nat
+
+/-- The children of a search node with the given probe. -/
+def children {α : Type} (D : DecisionMap) : Probe α → List DecisionMap
+  | .need i ar => [(i, .ctor 0 ar.1) :: D, (i, .ctor 1 ar.2) :: D]
+  | .assume _ D' => [D']
+  | _ => []
+
+/-- Record the probe of a node in the result. -/
+def record {α : Type} (D : DecisionMap) (r : Result α) : Probe α → Result α
+  | .value v => { r with answers := ⟨v, D⟩ :: r.answers, nodes := r.nodes + 1 }
+  | .cut => { r with flags := { r.flags with narrowingCut := true }, nodes := r.nodes + 1 }
+  | _ => { r with nodes := r.nodes + 1 }
 
 /-- Visit one search node: its children and the updated result. -/
 def visit {α : Type} [Normalize α] (t : α) (D : DecisionMap) (r : Result α) :
     List DecisionMap × Result α :=
-  let r := { r with nodes := r.nodes + 1 }
-  match Normalize.probe D t with
-  | .value v => ([], { r with answers := ⟨v, D⟩ :: r.answers })
-  | .fail => ([], r)
-  | .cut => ([], { r with flag := .cut })
-  | .need i => ([(i, .ctor 0) :: D, (i, .ctor 1) :: D], r)
-  | .assume _ bs => match D.addBinds bs with
-    | some D' => if D'.length = D.length then ([], r) else ([D'], r)
-    | none => ([], r)
+  let p := Normalize.probe D t
+  (children D p, record D r p)
 
 /-- Breadth-first search over a queue `front ++ back.reverse`, structural on the node
-budget (B14). An exhausted budget with work left sets the flag to `cut`. -/
+budget (B14). An exhausted budget with work left sets `budgetCut`. -/
 def bfs {α : Type} [Normalize α] (t : α) :
     Nat → List DecisionMap → List DecisionMap → Result α → Result α
   | 0, [], [], r => r
-  | 0, _, _, r => { r with flag := .cut }
+  | 0, _, _, r => { r with flags := { r.flags with budgetCut := true } }
   | b + 1, D :: front, back, r =>
     let (cs, r') := visit t D r
     bfs t b front (cs.reverse ++ back) r'
@@ -382,11 +493,11 @@ def defaultBudget : Nat := 1000000
 /-- Search the tree of `P n s₀` at one fuel level (B13). Answers in the order found. -/
 def searchAt {α : Type} [Normalize α] (P : Program α) (n : Nat)
     (budget : Nat := defaultBudget) : Result α :=
-  let r := bfs (P n Supply.root) budget [[]] [] ⟨[], .exhaustive, 0⟩
+  let r := bfs (P n Supply.root) budget [[]] [] ⟨[], Flags.none, 0⟩
   { r with answers := r.answers.reverse }
 
-/-- Fuel levels of the rounds of `search k`: 1, 2, 4, … up to `k`, then `k` itself if it
-is not a power of two; `[0]` for `k = 0`. -/
+/-- Fuel levels of the rounds of `search k`: 1, 2, 4, … below `k`, then `k` itself;
+`[0]` for `k = 0`. -/
 def rounds (k : Nat) : List Nat :=
   if k = 0 then [0]
   else
@@ -397,26 +508,35 @@ def rounds (k : Nat) : List Nat :=
 structure SearchResult (α : Type) where
   /-- Each answer once, in the order first found (D23). -/
   answers : List (Answer α)
-  /-- The flag of the last round. -/
-  flag : Flag
-  /-- Per round: fuel, nodes visited, new answers reported. -/
+  /-- The flags of the last round run (C4). -/
+  flags : Flags
+  /-- Per round run: fuel, nodes visited, new answers reported. -/
   perRound : List (Nat × Nat × Nat)
 
 /-- Run the given rounds, reporting an answer only if no earlier one had the same
-decision path (B13). -/
-def searchRounds {α : Type} [Normalize α] (P : Program α) (budget : Nat) :
+decision path (B13). With `stop`, stop after the first exhaustive round (C5). -/
+def searchRounds {α : Type} [Normalize α] (stop : Bool) (P : Program α) (budget : Nat) :
     List Nat → SearchResult α → SearchResult α
   | [], acc => acc
   | n :: ns, acc =>
     let r := searchAt P n budget
     let new := r.answers.filter (fun a => !(acc.answers.any (fun b => a.map.sameAs b.map)))
-    searchRounds P budget ns
-      ⟨acc.answers ++ new, r.flag, acc.perRound ++ [(n, r.nodes, new.length)]⟩
+    let acc' : SearchResult α :=
+      ⟨acc.answers ++ new, r.flags, acc.perRound ++ [(n, r.nodes, new.length)]⟩
+    if stop && r.flags.exhaustive then acc' else searchRounds stop P budget ns acc'
 
-/-- Rounds of increasing fuel up to `k` (B13). -/
+/-- Rounds of increasing fuel up to `k` (B13), all of them: `P` carries no proof that it
+refines with fuel, so an exhaustive round does not justify stopping (C5). -/
 def search {α : Type} [Normalize α] (P : Program α) (k : Nat)
     (budget : Nat := defaultBudget) : SearchResult α :=
-  searchRounds P budget (rounds k) ⟨[], .exhaustive, []⟩
+  searchRounds false P budget (rounds k) ⟨[], Flags.none, []⟩
+
+/-- Rounds of increasing fuel up to `k`, stopping after the first exhaustive round (C5,
+D23). Justified by `Refining.search_eq` in `Proofs.lean`: for a program that refines with
+fuel, every later round gives the same result. -/
+def Refining.search {α : Type} [Normalize α] [ApproxOrder α] (P : Refining α) (k : Nat)
+    (budget : Nat := defaultBudget) : SearchResult α :=
+  searchRounds true P.run budget (rounds k) ⟨[], Flags.none, []⟩
 
 /-! ## Display
 
@@ -437,7 +557,7 @@ def render : N.L → String
   | .hole i => toString i
   | .fail => "fail"
   | .cut => "cut"
-  | .choice i _ _ => "choice " ++ toString i
+  | .choice i _ _ _ => "choice " ++ toString i
   | .guard g _ x => "guard " ++ toString g ++ " " ++ render x
 
 end N.L
@@ -451,7 +571,7 @@ def render : Bool.L → String
   | .hole i => toString i
   | .fail => "fail"
   | .cut => "cut"
-  | .choice i _ _ => "choice " ++ toString i
+  | .choice i _ _ _ => "choice " ++ toString i
   | .guard g _ x => "guard " ++ toString g ++ " " ++ render x
 
 end Bool.L

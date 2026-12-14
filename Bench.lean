@@ -1,8 +1,9 @@
 /-
-`bench` executable: measurements M1 and M2 of doc/TASK.md.
+`bench` executable: measurements M1 and M2 of doc/TASK.md, M3 of doc/TASK-2.md.
 
 Usage:
   lake exe bench m1              -- M1, round growth (Q2)
+  lake exe bench m3              -- M3, early stop (TASK-2.md, C5)
   lake exe bench m2 <rep> <k>    -- M2, one run: rep ∈ {core, susp, thunk}, k coins
   lake exe bench                 -- both, M2 for a few sizes (time only)
 
@@ -40,7 +41,7 @@ def peakKB : IO (Option Nat) := do
 def N.L.size : N.L → Nat
   | .zero => 1
   | .succ x => size x + 1
-  | .choice _ l r => size (l ()) + size (r ()) + 1
+  | .choice _ _ l r => size (l ()) + size (r ()) + 1
   | .fail => 1
   | .hole _ => 1
   | .guard _ _ x => size x + 1
@@ -52,7 +53,7 @@ def addTo10 : Program N.L := fun n s =>
   let (s₂, s₃) := Supply.split s'
   let x : N.L := free s₁
   let y : N.L := free s₂
-  ensure.L n (N.L.unify s₃ (add.L n x y) (N.L.ofNat 10)) x
+  ensure.L n (unify s₃ (add.L n x y) (N.L.ofNat 10)) x
 
 /-- `let x, y, z := free; guard (add (add x y) z =:= 6); x`: a call chain of two. -/
 def nestedTo6 : Program N.L := fun n s =>
@@ -62,7 +63,7 @@ def nestedTo6 : Program N.L := fun n s =>
   let x : N.L := free s₁
   let y : N.L := free s₂
   let z : N.L := free s₃
-  ensure.L n (N.L.unify s₄ (add.L n (add.L n x y) z) (N.L.ofNat 6)) x
+  ensure.L n (unify s₄ (add.L n (add.L n x y) z) (N.L.ofNat 6)) x
 
 /-- `let x, y, z := free; add (add x y) z`, unconstrained: fuel bounds each call chain,
 so `z` gets a full budget whatever `x` and `y` used. -/
@@ -70,6 +71,12 @@ def nestedFree : Program N.L := fun n s =>
   let (s₁, s') := Supply.split s
   let (s₂, s₃) := Supply.split s'
   add.L n (add.L n (free s₁) (free s₂)) (free s₃)
+
+/-- The flags in the report's notation: `exhaustive`, or the flags that are set. -/
+def flagStr (f : Flags) : String :=
+  if f.exhaustive then "exhaustive"
+  else String.intercalate "+" ((if f.narrowingCut then ["narrowingCut"] else []) ++
+    (if f.budgetCut then ["budgetCut"] else []) ++ (if f.undecided then ["undecided"] else []))
 
 /-- One row per fuel level `k`: per-round search nodes and tree size, and `search k`
 against a single `searchAt k`. -/
@@ -83,7 +90,7 @@ def m1Query (name : String) (P : Program N.L) (ks : List Nat) : IO Unit := do
     let (s, ts) ← timed fun _ => search P k
     let sNodes := s.perRound.foldl (fun acc x => acc + x.2.1) 0
     let ratio := sNodes.toFloat / (max r.nodes 1).toFloat
-    IO.println s!"| {k} | {size} | {r.nodes} | {r.answers.length} | {repr r.flag} | {sNodes} | {s.answers.length} | {ratio} | {tr} | {ts} |"
+    IO.println s!"| {k} | {size} | {r.nodes} | {r.answers.length} | {flagStr r.flags} | {sNodes} | {s.answers.length} | {ratio} | {tr} | {ts} |"
 
 /-- M1. -/
 def m1 : IO Unit := do
@@ -97,6 +104,22 @@ def m1 : IO Unit := do
   IO.println s!"- T3: {(search Tests.T3 64).perRound}"
   IO.println s!"- add x y =:= 10: {(search addTo10 64).perRound}"
   IO.println s!"- add (add x y) z =:= 6: {(search nestedTo6 64).perRound}"
+
+/-! ## M3: the early stop (C5) on M1's `add x y =:= 10` -/
+
+/-- M3: `search k` (all rounds, as M1) against `Refining.search k` (stops after the first
+exhaustive round), on `guardedAdd 10`, which is `addTo10` with its refinement proof. -/
+def m3 : IO Unit := do
+  IO.println "## M3: early stop on `add x y =:= 10` (C5)\n"
+  IO.println "| k | search k: rounds | nodes (all rounds) | answers | flags | Refining.search k: rounds | nodes | answers | flags | ms search | ms Refining.search |"
+  IO.println "|---|---|---|---|---|---|---|---|---|---|---|"
+  let R := guardedAddR (N.L.ofNat 10)
+  for k in [1, 2, 4, 8, 16, 32, 64] do
+    let (s, ts) ← timed fun _ => search R.run k
+    let (e, te) ← timed fun _ => R.search k
+    let nodes (x : SearchResult N.L) := x.perRound.foldl (fun acc r => acc + r.2.1) 0
+    IO.println s!"| {k} | {s.perRound.length} | {nodes s} | {s.answers.length} | {flagStr s.flags} | {e.perRound.length} | {nodes e} | {e.answers.length} | {flagStr e.flags} | {ts} | {te} |"
+  IO.println s!"\nPer-round detail of `Refining.search 64`: {(R.search 64).perRound}"
 
 /-! ## M2: suspension representation (Q6)
 
@@ -146,9 +169,9 @@ def NS.probe (D : DecisionMap) : Nat → NS → Probe NS
   | d + 1, .succ x => (probe D d x).map .succ
   | d + 1, .choice i l r =>
     match D.lookup i with
-    | none => .need i
-    | some (.ctor 0) => probe D d (l ())
-    | some (.ctor 1) => probe D d (r ())
+    | none => .need i (0, 0)
+    | some (.ctor 0 _) => probe D d (l ())
+    | some (.ctor 1 _) => probe D d (r ())
     | some _ => .fail
   | _ + 1, .cut => .cut
 
@@ -159,9 +182,9 @@ def NT.probe (D : DecisionMap) : Nat → NT → Probe NT
   | d + 1, .succ x => (probe D d x).map .succ
   | d + 1, .choice i l r =>
     match D.lookup i with
-    | none => .need i
-    | some (.ctor 0) => probe D d l.get
-    | some (.ctor 1) => probe D d r.get
+    | none => .need i (0, 0)
+    | some (.ctor 0 _) => probe D d l.get
+    | some (.ctor 1 _) => probe D d r.get
     | some _ => .fail
   | _ + 1, .cut => .cut
 
@@ -226,10 +249,13 @@ end Bench
 def main (args : List String) : IO Unit := do
   match args with
   | ["m1"] => Bench.m1
+  | ["m3"] => Bench.m3
   | ["m2", rep, k] => Bench.m2Run rep k.toNat!
   | ["m2-header"] => Bench.m2Header
   | _ =>
     Bench.m1
+    IO.println ""
+    Bench.m3
     IO.println "\n## M2: suspension representation (Q6), one process (peak RSS is cumulative)\n"
     Bench.m2Header
     for k in [4, 6, 8] do

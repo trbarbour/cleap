@@ -1,4 +1,4 @@
-import KicsLean.Search
+import KicsLean.Proofs
 
 /-!
 # KicsLean.Tests: regression tests T1–T8 (doc/TASK.md)
@@ -7,6 +7,11 @@ Every test is a `#guard`, so `lake build` fails if one breaks. T1–T4 are the d
 regression tests (prototype plan, step 2); T5–T7 cover the step 1 functions; T8 checks
 once-only reporting across rounds (D23). Extra tests (X*) cover aliasing, the missing
 occurs check, `Bool.L` unification and `append`.
+
+Step 2b (doc/TASK-2.md) adds U1–U11 (unification), P1–P3 (pairs), L1–L3 (laziness of
+failure) and checks the early stop of `Refining.search` (C5). T1–T8 and X1–X6 are R1:
+unchanged answers, flags translated to C4 (`exhaustive` is `Flags.none`, `cut` is
+`Flags.cut`).
 -/
 
 namespace KicsLean.Tests
@@ -32,7 +37,7 @@ def T3 : Program N.L := fun n s =>
 def T4 : Program N.L := fun n s =>
   let (s₁, s₂) := Supply.split s
   let x : N.L := free s₁
-  ensure.L n (N.L.unify s₂ (add.L n x x) (N.L.ofNat 4)) x
+  ensure.L n (unify s₂ (add.L n x x) (N.L.ofNat 4)) x
 
 /-- T5a: `half coin`. -/
 def T5a : Program N.L := fun n s => half.L n (coin s)
@@ -41,7 +46,7 @@ def T5a : Program N.L := fun n s => half.L n (coin s)
 def T5b : Program N.L := fun n s =>
   let (s₁, s₂) := Supply.split s
   let x : N.L := free s₁
-  ensure.L n (N.L.unify s₂ (half.L n x) (N.L.ofNat 1)) x
+  ensure.L n (unify s₂ (half.L n x) (N.L.ofNat 1)) x
 
 /-- T6: `let x := free; let y := free; guard (isZeroSum x y =:= true); x`. -/
 def T6 : Program N.L := fun n s =>
@@ -49,11 +54,11 @@ def T6 : Program N.L := fun n s =>
   let (s₂, s₃) := Supply.split s'
   let x : N.L := free s₁
   let y : N.L := free s₂
-  ensure.L n (Bool.L.unify s₃ (isZeroSum.L n x y) .true) x
+  ensure.L n (unify s₃ (isZeroSum.L n x y) .true) x
 
 /-- T7: `not (choice i true false)`, written with `choice` directly. -/
 def T7 : Program Bool.L := fun n s =>
-  not.L n (.choice s.id (fun _ => .true) (fun _ => .false))
+  not.L n (.choice s.id (0, 0) (fun _ => .true) (fun _ => .false))
 
 /-! ## Helpers -/
 
@@ -65,46 +70,46 @@ def nats (as : List (Answer N.L)) : Option (List Nat) :=
 def bools (as : List (Answer Bool.L)) : Option (List Bool) :=
   (as.mapM (fun (a : Answer Bool.L) => a.value.toBool?)).map (·.mergeSort (fun a b => !a || b))
 
-/-- `searchAt P n` gives exactly `expected` (as a multiset) and flag `flag`. -/
-def roundIs (P : Program N.L) (n : Nat) (expected : List Nat) (flag : Flag) : Bool :=
+/-- `searchAt P n` gives exactly `expected` (as a multiset) and flags `flags`. -/
+def roundIs (P : Program N.L) (n : Nat) (expected : List Nat) (flags : Flags) : Bool :=
   let r := searchAt P n
-  nats r.answers == some expected && r.flag == flag
+  nats r.answers == some expected && r.flags == flags
 
 /-! ## T1–T4: the design's regression tests -/
 
 -- T1: `double coin` gives 0, 2, exhaustive, at any fuel (call-time choice, L5).
-#guard (List.range 9).all fun n => roundIs T1 n [0, 2] .exhaustive
+#guard (List.range 9).all fun n => roundIs T1 n [0, 2] .none
 
 -- T2: `add coin coin` gives 0, 1, 1, 2, exhaustive, at any fuel.
-#guard (List.range 9).all fun n => roundIs T2 n [0, 1, 1, 2] .exhaustive
+#guard (List.range 9).all fun n => roundIs T2 n [0, 1, 1, 2] .none
 
 -- T3: `add free coin` at fuel 3 gives 0, 1, 1, 2, 2, 3 with flag cut.
-#guard roundIs T3 3 [0, 1, 1, 2, 2, 3] .cut
+#guard roundIs T3 3 [0, 1, 1, 2, 2, 3] Flags.cut
 
 -- T4: no answer at fuel 0–2 (cut); 2 with cut at 3–4; 2 exhaustive from 5.
-#guard [0, 1, 2].all fun n => roundIs T4 n [] .cut
-#guard [3, 4].all fun n => roundIs T4 n [2] .cut
-#guard (List.range' 5 12).all fun n => roundIs T4 n [2] .exhaustive
+#guard [0, 1, 2].all fun n => roundIs T4 n [] Flags.cut
+#guard [3, 4].all fun n => roundIs T4 n [2] Flags.cut
+#guard (List.range' 5 12).all fun n => roundIs T4 n [2] .none
 
 /-! ## T5–T7: the step 1 functions -/
 
 -- T5a: `half coin` gives 0, 0, exhaustive, at any fuel.
-#guard (List.range 9).all fun n => roundIs T5a n [0, 0] .exhaustive
+#guard (List.range 9).all fun n => roundIs T5a n [0, 0] .none
 
 -- T5b: `guard (half x =:= 1); x` gives 2, 3, exhaustive from fuel 4.
 -- Below: nothing (cut) at fuel 0–2, only 2 (cut) at fuel 3.
-#guard [0, 1, 2].all fun n => roundIs T5b n [] .cut
-#guard roundIs T5b 3 [2] .cut
-#guard (List.range' 4 12).all fun n => roundIs T5b n [2, 3] .exhaustive
+#guard [0, 1, 2].all fun n => roundIs T5b n [] Flags.cut
+#guard roundIs T5b 3 [2] Flags.cut
+#guard (List.range' 4 12).all fun n => roundIs T5b n [2, 3] .none
 
 -- T6: `guard (isZeroSum x y =:= true); x` gives 0, exhaustive from fuel 1; cut at 0.
-#guard roundIs T6 0 [] .cut
-#guard (List.range' 1 12).all fun n => roundIs T6 n [0] .exhaustive
+#guard roundIs T6 0 [] Flags.cut
+#guard (List.range' 1 12).all fun n => roundIs T6 n [0] .none
 
 -- T7: `not (choice i true false)` gives false, true, exhaustive, at any fuel.
 #guard (List.range 9).all fun n =>
   let r := searchAt T7 n
-  bools r.answers == some [false, true] && r.flag == .exhaustive
+  bools r.answers == some [false, true] && r.flags == .none
 
 /-! ## T8: rounds report each answer once (B13, D23) -/
 
@@ -117,7 +122,35 @@ def roundIs (P : Program N.L) (n : Nat) (expected : List Nat) (flag : Flag) : Bo
   let r := searchAt T3 8
   s.answers.length == r.answers.length &&
   r.answers.all (fun a => (s.answers.filter (fun b => a.map.sameAs b.map)).length == 1) &&
-  nats s.answers == nats r.answers && s.flag == .cut
+  nats s.answers == nats r.answers && s.flags == Flags.cut
+
+/-! ## C4: the flags are independent
+
+A round can be cut by fuel and by the node budget at once; the old single flag could not
+say so. -/
+
+-- T3 at fuel 3 with a budget of 2 nodes: work is left, no `cut` met yet.
+#guard (searchAt T3 3 2).flags == ⟨false, true, false⟩
+-- T3 at fuel 0 with a budget of 2 nodes: the second node is a `cut`, and work is left.
+#guard (searchAt T3 0 2).flags == ⟨true, true, false⟩
+-- T3 at fuel 3 with the default budget: only `narrowingCut`.
+#guard (searchAt T3 3).flags == ⟨true, false, false⟩
+
+/-! ## The early stop (C5)
+
+`guardedDoubleR 4` is T4 with its refinement proof (`Proofs.lean`). T4 is exhaustive from
+fuel 5, so `Refining.search 64` runs rounds 1, 2, 4, 8 and stops; `search 64` runs all
+seven rounds and reports the same answers and flags (`Refining.search_eq`). -/
+
+#guard
+  let e := (guardedDoubleR (N.L.ofNat 4)).search 64
+  let s := search (guardedDoubleR (N.L.ofNat 4)).run 64
+  e.perRound.map (·.1) == [1, 2, 4, 8] && s.perRound.map (·.1) == [1, 2, 4, 8, 16, 32, 64] &&
+  nats e.answers == some [2] && nats s.answers == some [2] && e.flags == .none && s.flags == .none
+
+-- A program without a proof never stops early: T3 is never exhaustive, and T4 as a plain
+-- program runs every round too.
+#guard ((search T4 64).perRound.map (·.1)) == [1, 2, 4, 8, 16, 32, 64]
 
 /-! ## Extra tests -/
 
@@ -128,10 +161,10 @@ def X1 : Program N.L := fun n s =>
   let (s₃, s₄) := Supply.split s''
   let x : N.L := free s₁
   let y : N.L := free s₂
-  ensure.L n (N.L.unify s₃ x y) (ensure.L n (N.L.unify s₄ y (N.L.ofNat 1)) x)
+  ensure.L n (unify s₃ x y) (ensure.L n (unify s₄ y (N.L.ofNat 1)) x)
 
 -- X1: the alias carries the binding of `y` to `x`, including the argument hole of `y`.
-#guard roundIs X1 2 [1] .exhaustive
+#guard roundIs X1 2 [1] .none
 
 /-- X2: like X1, but `x` is bound after the alias: `x =:= y; x =:= 1; y`. -/
 def X2 : Program N.L := fun n s =>
@@ -140,35 +173,35 @@ def X2 : Program N.L := fun n s =>
   let (s₃, s₄) := Supply.split s''
   let x : N.L := free s₁
   let y : N.L := free s₂
-  ensure.L n (N.L.unify s₃ x y) (ensure.L n (N.L.unify s₄ x (N.L.ofNat 1)) y)
+  ensure.L n (unify s₃ x y) (ensure.L n (unify s₄ x (N.L.ofNat 1)) y)
 
-#guard roundIs X2 2 [1] .exhaustive
+#guard roundIs X2 2 [1] .none
 
 /-- X3: `let x := free; guard (x =:= succ x); x`, which needs an occurs check. -/
 def X3 : Program N.L := fun n s =>
   let (s₁, s₂) := Supply.split s
   let x : N.L := free s₁
-  ensure.L n (N.L.unify s₂ x (.succ x)) x
+  ensure.L n (unify s₂ x (.succ x)) x
 
--- X3: without an occurs check the binding is cyclic; resolving it fails, so no answer.
-#guard roundIs X3 2 [] .exhaustive
+-- X3: the occurs check (C3) rejects the cyclic binding, so no answer.
+#guard roundIs X3 2 [] .none
 
 /-- X4: an open answer: `free` alone is reported as its hole `_p` (B12). -/
 def X4 : Program N.L := fun _ s => free s
 
 #guard
   let r := searchAt X4 3
-  r.answers.map (·.value.render) == ["_"] && r.flag == .exhaustive
+  r.answers.map (·.value.render) == ["_"] && r.flags == .none
 
 /-- X5: `Bool.L` unification: `let b := free; guard (not b =:= true); b`. -/
 def X5 : Program Bool.L := fun n s =>
   let (s₁, s₂) := Supply.split s
   let b : Bool.L := free s₁
-  ensure.L n (Bool.L.unify s₂ (not.L n b) .true) b
+  ensure.L n (unify s₂ (not.L n b) .true) b
 
 #guard
   let r := searchAt X5 1
-  bools r.answers == some [false] && r.flag == .exhaustive
+  bools r.answers == some [false] && r.flags == .none
 
 /-- X6: `append [coin] (free)` on `List.L N.L`; the result's length is fixed. -/
 def X6 : Program (List.L N.L) := fun n s =>
@@ -184,7 +217,7 @@ def listNats : List.L N.L → Option (List Nat)
 
 #guard
   let r := searchAt X6 2
-  r.answers.length == 2 && r.flag == .exhaustive &&
+  r.answers.length == 2 && r.flags == .none &&
   (r.answers.map (fun a => match a.value with
     | .cons h (.cons _ (.hole _)) => h.toNat?
     | _ => none)) == [some 0, some 1]
@@ -194,5 +227,429 @@ example : add.L 3 (N.L.ofNat 2) (N.L.ofNat 1) = N.L.ofNat 3 := rfl
 example : half.L 4 (N.L.ofNat 5) = N.L.ofNat 2 := rfl
 example : not.L 0 .true = .false := rfl
 example : isZeroSum.L 1 .zero .zero = .true := rfl
+
+
+/-! ## Step 2b: helpers
+
+A query has variables, drawn from disjoint supplies, and a list of constraints, each a
+`Bool.L` that still waits for its guard's supply; the program asserts the constraints in
+order with `ensure` and then returns its result. U10 reorders the constraints. -/
+
+/-- The `k`-th supply of a family: `0 :: s`, `0 :: 1 :: s`, …: disjoint subtrees. -/
+def nth (s : Supply) : Nat → Supply
+  | 0 => (Supply.split s).1
+  | k + 1 => nth (Supply.split s).2 k
+
+/-- `c₁ &> c₂ &> … &> x`. -/
+def guards {α : Type} [NonDet α] (n : Nat) : List Bool.L → α → α
+  | [], x => x
+  | c :: cs, x => ensure.L n c (guards n cs x)
+
+/-- A query: constraints and result, given fuel and the variables' supplies. -/
+structure Query (α : Type) where
+  cs : Nat → (Nat → Supply) → List (Supply → Bool.L)
+  res : Nat → (Nat → Supply) → α
+
+/-- The program of a query, with its constraints in the order `perm` (indices into the
+constraint list; `[]` keeps the written order). Guard supplies follow the written order. -/
+def Query.prog {α : Type} [NonDet α] (q : Query α) (perm : List Nat := []) : Program α :=
+  fun n s =>
+    let (sv, sg) := Supply.split s
+    let v := nth sv
+    let cs := (q.cs n v).zipIdx.map (fun (c, k) => c (nth sg k))
+    let cs' := if perm.isEmpty then cs else perm.filterMap (cs[·]?)
+    guards n cs' (q.res n v)
+
+/-- A variable of type `N.L`. -/
+def vN (v : Nat → Supply) (k : Nat) : N.L := free (v k)
+
+/-- A variable of type `List.L N.L`. -/
+def vL (v : Nat → Supply) (k : Nat) : List.L N.L := free (v k)
+
+/-- Numerals. -/
+def num (k : Nat) : N.L := N.L.ofNat k
+
+/-- A list of numerals. -/
+def nums : List Nat → List.L N.L
+  | [] => .nil
+  | k :: ks => .cons (num k) (nums ks)
+
+/-- Display a list answer. -/
+def renderL : List.L N.L → String
+  | .nil => "[]"
+  | .cons h t => h.render ++ " :: " ++ renderL t
+  | .hole i => toString i
+  | _ => "?"
+
+/-- The rendered answers of a round, sorted, and its flags. -/
+def shape (r : Result N.L) : List String × Flags :=
+  ((r.answers.map (·.value.render)).mergeSort, r.flags)
+
+/-- The six orders of three constraints. -/
+def perms3 : List (List Nat) :=
+  [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]]
+
+/-! ## U1–U9: unification -/
+
+/-- U1: `x =:= 1; y =:= 1; x =:= y; x` (the bug: two decided variables aliased, C2). -/
+def U1 : Query N.L where
+  cs _ v := [(unify · (vN v 0) (num 1)), (unify · (vN v 1) (num 1)), (unify · (vN v 0) (vN v 1))]
+  res _ v := vN v 0
+
+-- U1: 1, exhaustive, at any fuel (no narrowing).
+#guard (List.range 6).all fun n => roundIs U1.prog n [1] .none
+
+/-- U2: `add x 0 =:= 1; y =:= 1; x =:= y; x` (`x` decided by narrowing, `y` by binding). -/
+def U2 : Query N.L where
+  cs n v := [(unify · (add.L n (vN v 0) .zero) (num 1)), (unify · (vN v 1) (num 1)),
+    (unify · (vN v 0) (vN v 1))]
+  res _ v := vN v 0
+
+-- U2: nothing, cut, at fuel 0–1; 1, exhaustive, from fuel 2 ("enough fuel" = 2).
+#guard [0, 1].all fun n => roundIs U2.prog n [] Flags.cut
+#guard (List.range' 2 10).all fun n => roundIs U2.prog n [1] .none
+
+/-- U3: `x =:= x; x`. -/
+def U3 : Query N.L where
+  cs _ v := [(unify · (vN v 0) (vN v 0))]
+  res _ v := vN v 0
+
+-- U3: one open answer, exhaustive, at any fuel, and no enumeration: one search node, and
+-- `=:=` emits no binding at all.
+#guard (List.range 6).all fun n =>
+  let r := searchAt U3.prog n
+  (r.answers.map (·.value.render)) == ["_0.0"] && r.flags == .none && r.nodes == 1
+#guard unify [] (vN (nth []) 0) (vN (nth []) 0) matches .true
+
+/-- U4: `x =:= y; y =:= x; x`. -/
+def U4 : Query N.L where
+  cs _ v := [(unify · (vN v 0) (vN v 1)), (unify · (vN v 1) (vN v 0))]
+  res _ v := vN v 0
+
+-- U4: one open answer (`x`'s representative is `y`), exhaustive.
+#guard (List.range 6).all fun n =>
+  let r := searchAt U4.prog n
+  (r.answers.map (·.value.render)) == ["_0.1.0"] && r.flags == .none
+
+/-- U5: `x =:= [1]; y =:= [2]; x =:= y` (lists; reconciliation of two decided terms). -/
+def U5 : Query (List.L N.L) where
+  cs _ v := [(unify · (vL v 0) (nums [1])), (unify · (vL v 1) (nums [2])),
+    (unify · (vL v 0) (vL v 1))]
+  res _ v := vL v 0
+
+/-- U6: `x =:= y; x =:= [1]; y =:= [2]` (alias first). -/
+def U6 : Query (List.L N.L) where
+  cs _ v := [(unify · (vL v 0) (vL v 1)), (unify · (vL v 0) (nums [1])),
+    (unify · (vL v 1) (nums [2]))]
+  res _ v := vL v 0
+
+-- U5, U6: no answer, exhaustive, at any fuel.
+#guard (List.range 6).all fun n =>
+  let r := searchAt U5.prog n
+  r.answers.isEmpty && r.flags == .none
+#guard (List.range 6).all fun n =>
+  let r := searchAt U6.prog n
+  r.answers.isEmpty && r.flags == .none
+
+/-- U7: `x =:= succ x; x`. -/
+def U7 : Query N.L where
+  cs _ v := [(unify · (vN v 0) (.succ (vN v 0)))]
+  res _ v := vN v 0
+
+-- U7: no answer, exhaustive.
+#guard (List.range 6).all fun n => roundIs U7.prog n [] .none
+
+/-- The bindings of a plain `=:=`, read off its guard. -/
+def bindsOf : Bool.L → Option Binds
+  | .true => some []
+  | .guard _ (.bind bs) .true => some bs
+  | _ => none
+
+/-- The map after a list of plain unifications from the empty map, if they succeed. -/
+def mapAfter : List Bool.L → Option DecisionMap
+  | [] => some []
+  | u :: us => do
+    let D ← mapAfter us
+    D.addBinds (← bindsOf u)
+
+-- U7 fails by the occurs check, not by `resolve` running out of fuel: the bindings are
+-- `x ↦ succ _`, `0 :: x ↦ alias x`; the second is rejected by `addBinds` itself (the
+-- `ctor` binding alone is accepted), and at that point `occurs` reports the cycle.
+#guard
+  let x : N.L := free [7]
+  match bindsOf (unify [] x (.succ x)) with
+  | some [b₁, b₂] => match DecisionMap.addBinds [] [b₁] with
+    | some D => D.addBinds [b₂] == none && D.occurs (D.canon (ID.prog [0, 7])) (.prog [7])
+    | none => false
+  | _ => false
+
+/-- U8: `xs =:= 1 :: xs`. -/
+def U8 : Query (List.L N.L) where
+  cs _ v := [(unify · (vL v 0) (.cons (num 1) (vL v 0)))]
+  res _ v := vL v 0
+
+-- U8: no answer, exhaustive; rejected by `addBinds` (occurs check).
+#guard (List.range 6).all fun n =>
+  let r := searchAt U8.prog n
+  r.answers.isEmpty && r.flags == .none
+#guard
+  let xs : List.L N.L := free [7]
+  mapAfter [unify [] xs (.cons (num 1) xs)] == none
+
+/-- U9a: `x =:= succ y; y =:= x`. -/
+def U9a : Query N.L where
+  cs _ v := [(unify · (vN v 0) (.succ (vN v 1))), (unify · (vN v 1) (vN v 0))]
+  res _ v := vN v 0
+
+/-- U9b: `x =:= succ y; y =:= succ x`. -/
+def U9b : Query N.L where
+  cs _ v := [(unify · (vN v 0) (.succ (vN v 1))), (unify · (vN v 1) (.succ (vN v 0)))]
+  res _ v := vN v 0
+
+-- U9: no answer, exhaustive, by the occurs check (`addBinds` rejects the second
+-- constraint on the map built by the first).
+#guard (List.range 6).all fun n => roundIs U9a.prog n [] .none && roundIs U9b.prog n [] .none
+#guard
+  let x : N.L := free [7]
+  let y : N.L := free [8]
+  mapAfter [unify [] y x, unify [] x (.succ y)] == none &&
+  mapAfter [unify [] y (.succ x), unify [] x (.succ y)] == none &&
+  (mapAfter [unify [] x (.succ y)]).isSome
+
+/-! ## U10: the order of constraints does not matter -/
+
+-- Every order of U1, U2, U5 and U6 gives the same answers and flags as the written one.
+#guard [0, 1, 2, 4].all fun n => perms3.all fun p =>
+  shape (searchAt (U1.prog p) n) == shape (searchAt U1.prog n)
+#guard [0, 1, 2, 4].all fun n => perms3.all fun p =>
+  shape (searchAt (U2.prog p) n) == shape (searchAt U2.prog n)
+#guard [0, 2].all fun n => perms3.all fun p =>
+  let r := searchAt (U5.prog p) n
+  let r₀ := searchAt U5.prog n
+  r.answers.length == r₀.answers.length && r.flags == r₀.flags
+#guard [0, 2].all fun n => perms3.all fun p =>
+  let r := searchAt (U6.prog p) n
+  let r₀ := searchAt U6.prog n
+  r.answers.length == r₀.answers.length && r.flags == r₀.flags
+-- … and the orders that make U2 succeed only after narrowing agree at every fuel.
+#guard (List.range 6).all fun n => perms3.all fun p =>
+  shape (searchAt (U2.prog p) n) == shape (searchAt U2.prog n)
+
+/-! ## U11: comparison with the reference unifier
+
+All terms up to size 4 (constructors plus variables) over three `N.L` variables, and over
+three list variables with those as elements. For every equation `a =:= b` between two such
+terms of the same type, from the empty map, the real unifier (`unify`, then `addBinds`)
+and the reference (`Reference.unifyRef`) agree on success, and on the solution: the six
+variables resolve to the same terms up to renaming. The same is checked for every
+sequence of two `N.L` equations up to size 3, and for a fixed pseudo-random sample of
+sequences of three mixed equations, which are needed to alias two decided variables. -/
+
+/-- The six variables. -/
+def varIDs : List ID := [.prog [100], .prog [101], .prog [102], .prog [103], .prog [104], .prog [105]]
+
+/-- `N.L` terms of size exactly `k` over the first three variables. -/
+def nTerms : Nat → List N.L
+  | 0 => []
+  | 1 => .zero :: ([100, 101, 102].map fun p => .hole (.prog [p]))
+  | k + 2 => (nTerms (k + 1)).map .succ
+
+/-- `N.L` terms up to size `k`. -/
+def nTermsUpTo (k : Nat) : List N.L := (List.range (k + 1)).flatMap nTerms
+
+/-- List terms by size, sizes `0 … k`: a table, so that each size is built from smaller ones
+by structural recursion. A `cons` of size `S` has a head of size `i + 1` and a tail of size
+`S - 2 - i`. -/
+def lTable : Nat → Array (List (List.L N.L))
+  | 0 => #[[]]
+  | k + 1 =>
+    let t := lTable k
+    let new : List (List.L N.L) :=
+      if k = 0 then .nil :: ([103, 104, 105].map fun p => .hole (.prog [p]))
+      else (List.range k).flatMap fun i =>
+        (nTerms (i + 1)).flatMap fun h => (t[k - 1 - i]!).map fun tl => .cons h tl
+    t.push new
+
+/-- List terms of size exactly `k`. -/
+def lTerms (k : Nat) : List (List.L N.L) := (lTable k)[k]!
+
+/-- An equation, as the real unifier sees it and as the reference does. -/
+structure Eqn where
+  real : Bool.L
+  ref : Reference.Term × Reference.Term
+
+instance : Inhabited Eqn := ⟨⟨.true, (default, default)⟩⟩
+
+/-- The equation `a =:= b` on `N.L`. -/
+def eqN (a b : N.L) : Option Eqn := do
+  pure ⟨unify [99] a b, (← Reference.N.toTerm a, ← Reference.N.toTerm b)⟩
+
+/-- The equation `a =:= b` on lists. -/
+def eqL (a b : List.L N.L) : Option Eqn := do
+  pure ⟨unify [99] a b, (← Reference.L.toTerm a, ← Reference.L.toTerm b)⟩
+
+/-- The six variables resolved through a real map, as terms. -/
+def realSolution (D : DecisionMap) : Option (List Reference.Term) := do
+  let ns ← [100, 101, 102].mapM fun p => match N.L.probe D (.hole (.prog [p])) with
+    | .value v => Reference.N.toTerm v
+    | _ => none
+  let ls ← [103, 104, 105].mapM fun p => match List.L.probe D (.hole (.prog [p]) : List.L N.L) with
+    | .value v => Reference.L.toTerm v
+    | _ => none
+  pure (ns ++ ls)
+
+/-- The six variables under a reference substitution. -/
+def refSolution (σ : Reference.Subst) : List Reference.Term :=
+  varIDs.map fun v => (Reference.Term.var v).subst σ
+
+/-- Real and reference agree on a sequence of equations: same success, and the same
+solution up to renaming. `false` also if the reference runs out of fuel or a real
+resolution does not produce a plain value (it would, if `resolve`'s fuel ran out). -/
+def agree (eqs : List Eqn) : Bool :=
+  let real := mapAfter (eqs.map (·.real)).reverse
+  let ref := eqs.foldl (fun acc e => match acc with
+    | some (some σ) => Reference.unifyRef σ e.ref.1 e.ref.2
+    | other => other) (some (some []))
+  match real, ref with
+  | none, some none => true
+  | some D, some (some σ) => match realSolution D with
+    | some ts => Reference.canonicalNames ts == Reference.canonicalNames (refSolution σ)
+    | none => false
+  | _, _ => false
+
+/-- All `N.L` equations with sides up to size `k`. -/
+def eqnsN (k : Nat) : List Eqn :=
+  (nTermsUpTo k).flatMap fun a => (nTermsUpTo k).filterMap fun b => eqN a b
+
+/-- All list equations with sides up to size `k`. -/
+def eqnsL (k : Nat) : List Eqn :=
+  let ts := (List.range (k + 1)).flatMap lTerms
+  ts.flatMap fun a => ts.filterMap fun b => eqL a b
+
+-- The term counts, so that the comparison cannot pass vacuously.
+#guard (nTermsUpTo 4).length == 16
+#guard ((List.range 5).flatMap lTerms).length == 36
+#guard (eqnsN 4).length == 256 && (eqnsL 4).length == 1296
+
+-- U11: single equations up to size 4.
+#guard (eqnsN 4).all fun e => agree [e]
+#guard (eqnsL 4).all fun e => agree [e]
+
+-- Sequences of two `N.L` equations up to size 3.
+#guard (eqnsN 3).all fun e₁ => (eqnsN 3).all fun e₂ => agree [e₁, e₂]
+
+/-- A linear congruential generator, for a fixed sample. -/
+def lcg (x : Nat) : Nat := (x * 1103515245 + 12345) % 2147483648
+
+/-- `count` sequences of three equations drawn from `pool`, deterministically. -/
+def sample (pool : Array Eqn) (count : Nat) : List (List Eqn) :=
+  ((List.range count).foldl (fun (acc : List (List Eqn) × Nat) _ =>
+    let x₁ := lcg acc.2
+    let x₂ := lcg x₁
+    let x₃ := lcg x₂
+    let pick (x : Nat) := pool[(x / 65536) % pool.size]!
+    ([pick x₁, pick x₂, pick x₃] :: acc.1, x₃)) ([], 1)).1
+
+/-- Equations that the sample draws from: the list equations up to size 4 and the
+`N.L` equations up to size 3. -/
+def pool : Array Eqn := ((eqnsL 4) ++ (eqnsN 3)).toArray
+
+-- Sequences of three, sampled.
+#guard (sample pool 4000).all agree
+
+/-- Ordered pairs of distinct variables among `ps`. -/
+def varPairs (ps : List Nat) : List (Nat × Nat) :=
+  ps.flatMap fun p => (ps.filter (· ≠ p)).map fun q => (p, q)
+
+-- Systematic merges (C2): `x =:= t₁; y =:= t₂; x =:= y` for all distinct variables `x`,
+-- `y` and all terms `t₁`, `t₂` up to size 3, so that both are decided when aliased
+-- (unless `t₁` or `t₂` is a variable, or the occurs check bites first).
+#guard (varPairs [100, 101, 102]).all fun (p, q) =>
+  let x : N.L := .hole (.prog [p])
+  let y : N.L := .hole (.prog [q])
+  (nTermsUpTo 3).all fun t₁ => (nTermsUpTo 3).all fun t₂ =>
+    match eqN x t₁, eqN y t₂, eqN x y with
+    | some e₁, some e₂, some e₃ => agree [e₁, e₂, e₃]
+    | _, _, _ => false
+#guard (varPairs [103, 104, 105]).all fun (p, q) =>
+  let x : List.L N.L := .hole (.prog [p])
+  let y : List.L N.L := .hole (.prog [q])
+  let ts := (List.range 4).flatMap lTerms
+  ts.all fun t₁ => ts.all fun t₂ =>
+    match eqL x t₁, eqL y t₂, eqL x y with
+    | some e₁, some e₂, some e₃ => agree [e₁, e₂, e₃]
+    | _, _, _ => false
+
+/-! ## P1–P3: pairs (C7) -/
+
+/-- A pair answer of two numerals. -/
+def pairNats : Pair.L N.L N.L → Option (Nat × Nat)
+  | .mk a b => do pure (← a.toNat?, ← b.toNat?)
+  | _ => none
+
+/-- The answers of a pair round, sorted, if all are pairs of numerals. -/
+def pairs (r : Result (Pair.L N.L N.L)) : Option (List (Nat × Nat)) :=
+  (r.answers.mapM (fun a => pairNats a.value)).map
+    (·.mergeSort (fun p q => p.1 < q.1 || (p.1 = q.1 && p.2 ≤ q.2)))
+
+/-- P1: `let x := coin; (x, x)`. -/
+def P1 : Program (Pair.L N.L N.L) := fun _ s =>
+  let x := coin s
+  .mk x x
+
+/-- P2: `x =:= coin; (x, x)`. -/
+def P2 : Program (Pair.L N.L N.L) := fun n s =>
+  let (s₁, s') := Supply.split s
+  let (s₂, s₃) := Supply.split s'
+  let x : N.L := free s₁
+  ensure.L n (unify s₃ x (coin s₂)) (.mk x x)
+
+/-- P3: `(coin, coin)`. -/
+def P3 : Program (Pair.L N.L N.L) := fun _ s =>
+  let (s₁, s₂) := Supply.split s
+  .mk (coin s₁) (coin s₂)
+
+-- P1, P2: only equal pairs; P3: all four. Exhaustive at any fuel (no narrowing).
+#guard (List.range 6).all fun n =>
+  let r := searchAt P1 n
+  pairs r == some [(0, 0), (1, 1)] && r.flags == .none
+#guard (List.range 6).all fun n =>
+  let r := searchAt P2 n
+  pairs r == some [(0, 0), (1, 1)] && r.flags == .none
+#guard (List.range 6).all fun n =>
+  let r := searchAt P3 n
+  pairs r == some [(0, 0), (0, 1), (1, 0), (1, 1)] && r.flags == .none
+
+-- `=:=` on pairs: `(x, 1) =:= (0, y); (x, y)` gives `(0, 1)`.
+#guard
+  let P : Program (Pair.L N.L N.L) := fun n s =>
+    let (s₁, s') := Supply.split s
+    let (s₂, s₃) := Supply.split s'
+    let x : N.L := free s₁
+    let y : N.L := free s₂
+    ensure.L n (unify s₃ (Pair.L.mk x (num 1)) (.mk (num 0) y)) (.mk x y)
+  let r := searchAt P 0
+  pairs r == some [(0, 1)] && r.flags == .none
+
+/-! ## L1–L3: failure is a value (DESIGN, "Strict evaluation doesn't change the meaning") -/
+
+/-- L1: `ignore failed`. -/
+def L1 : Program N.L := fun n _ => ignore.L n (NonDet.fail : N.L)
+
+/-- L2: `ignore free`. -/
+def L2 : Program N.L := fun n s => ignore.L n (free s : N.L)
+
+/-- L3: `first (1 :: failed)`. -/
+def L3 : Program N.L := fun n _ => first.L n (.cons (num 1) .fail)
+
+#guard (List.range 4).all fun n => roundIs L1 n [1] .none
+#guard (List.range 4).all fun n => roundIs L2 n [1] .none
+#guard (List.range 4).all fun n => roundIs L3 n [1] .none
+
+-- `first` narrows a free list and fails on `[]`: `first free` at fuel 1 gives one open
+-- answer, the head hole, exhaustively.
+#guard
+  let r := searchAt (fun n s => first.L n (free s : List.L N.L)) 1
+  r.answers.length == 1 && r.flags == .none
 
 end KicsLean.Tests
