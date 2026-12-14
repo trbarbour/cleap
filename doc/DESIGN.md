@@ -16,6 +16,8 @@ The design was reviewed on 2026-12-13 by a separate agent that had not seen how 
 
 On 13 December, a second independent review (Astra) and the report of the step 1–2 prototype (`REPORT.md` in the repository) were triaged against this design; their corrections are reflected throughout.
 
+On 14 December, the report of prototype step 2b (`REPORT-2.md`) was reviewed. It led to the valuation-based denotation, the n-ary `choice` node and the corrected unification specification below.
+
 ## Requirements
 
 Twelve requirements; every decision later in the doc names the ones it serves.
@@ -49,17 +51,23 @@ So logic computations live in lifted types, written `L α` here. Inside them, re
 
 ### The denotation
 
-A decision map `D` assigns a branch to each choice ID, a constructor to each logic-variable ID, and a value to each theory variable. Evaluating `t : L α` at fuel `n` under `D` is an ordinary, total Lean function giving a value, a failure, a cut, or a report that it needs an undecided ID. Then:
+A valuation `σ` assigns a finite term to every ID: a branch to each choice ID, a constructor term to each logic variable, and later a value to each theory variable. It is coherent: if `σ` gives variable `i` a constructor with arguments, the argument holes `t :: i` have exactly those arguments. `sem σ t` evaluates a lifted value under a valuation. It is total and structural, needs no fuel, and gives a value, a failure or a cut. Then:
 
 ```latex
-\mathrm{answers}(t) = \{\, v \mid \exists n\, D.\ \mathrm{eval}_n(t, D) = \mathrm{value}(v) \,\}
+\mathrm{answers}(t) = \{\, v \mid \exists n\, \sigma.\ \sigma \text{ coherent} \wedge \mathrm{sem}_\sigma(t_n) = \mathrm{value}(v) \,\}
 ```
 
-Taking the union over fuel is sound only if more fuel refines a result and never contradicts it. Lifted values carry an approximation order `⊑`: `cut` is below everything, constructors and choices are compared fieldwise with the same IDs, and `fail` is only below `fail`. Each lifted function comes with a generated lemma in argument-monotone form, `n ≤ m → x ⊑ x' → f.L n s x ⊑ f.L m s x'`, and evaluation under a fixed map either returns `cut` or is unchanged by refinement. The prototype proves these for all its functions; monotonicity in fuel alone would not compose across calls.
+Here `t_n` is the program at fuel `n`. Decision maps are the search's partial descriptions of valuations. A map is valid when some coherent valuation satisfies all its entries; a cyclic binding such as `x =:= succ x` has none, so it contributes no answers. An answer is a value with open holes together with a map, and denotes its instances under the valuations that satisfy the map.
 
-`eval` requires a guard's bindings to be present in the map, not merely consistent with it; a missing binding counts as an undecided ID.
+Defining answers over every decision map would be wrong. A map is only a list, and the prototype has a formal counterexample: under a cyclic map, `x =:= succ x; 1` evaluates to 1.
 
-**Exhaustiveness theorem (to be proved):** for a program that refines with fuel (P n s ⊑ P m s whenever n ≤ m, which programs built from lifted functions satisfy by their generated lemmas), if a round is exhaustive, then at every larger fuel every value `v` obtained under a map `D` is an instance of a reported answer. That is, the answer's map is contained in `D` up to canonical IDs, and `v` is the answer with its open holes resolved through `D`. The stronger reading, that every such `v` is itself reported, is false once answers can contain unbound variables; the prototype has a formal counterexample.
+Taking the union over fuel is sound only if more fuel refines a result and never contradicts it. Lifted values carry an approximation order `⊑`: `cut` is below everything, constructors and choices are compared fieldwise with the same IDs, and `fail` is only below `fail`. Each lifted function comes with a generated lemma in argument-monotone form, `n ≤ m → x ⊑ x' → f.L n s x ⊑ f.L m s x'`, and evaluation either returns `cut` or is unchanged by refinement. The prototype proves these for all its functions; monotonicity in fuel alone would not compose across calls.
+
+`eval D t` is the search's evaluator under a decision map. It requires a guard's bindings to be present in the map, not merely consistent with it; a missing binding counts as an undecided ID. It agrees with `sem σ t` for every valuation satisfying `D`, on terms that refer to an argument hole only under its parent's decision (Q14).
+
+**Search soundness** has two parts. Every instance of a reported answer is an answer; this needs only the agreement of `eval` and `sem`. And every reported answer has an instance, because its map is valid; this needs the unification specification (D10).
+
+**Exhaustiveness theorem (search side proved; the rest to be proved):** take a program that refines with fuel, `P n s ⊑ P m s` whenever `n ≤ m`, which programs built from lifted functions satisfy by their generated lemmas. A round with no narrowing cut is repeated exactly by every later round with the same node budget (proved in the prototype). If the round is exhaustive, then at every larger fuel, every value obtained under a coherent valuation `σ` is an instance of a reported answer whose map `σ` satisfies. The stronger reading, that every such value is itself reported, is false once answers can contain unbound variables; the prototype has a formal counterexample for that too.
 
 `answers` is defined on the transformation's output, so search soundness alone says nothing about whether the transformation is right. Each lifted function that has a plain original (an existing definition, or a `logic def` without choice, failure or free variables) gets a generated adequacy theorem on arguments known under a decision map: for every `D`, if `eval D x = value (embed v)`, then `eval D (f.L n s x)` is `value (embed (f v))` or `cut`, and is the value for all large enough `n`. This covers choices, variables and guards in arguments, and rules out a lift that is correct only on plain inputs. For the remaining `logic def`s, and for behaviour on partial arguments, the lifted declaration and its tier are the meaning until a reference semantics exists (Q12).
 
@@ -79,7 +87,7 @@ The assumption holds: direction of data flow and search order don't change `answ
 
 Failure is a value (a `fail` node), not an exception. So a failure nobody inspects doesn't propagate: `(fun _ => 1) failed` gives 1 in Lean, as in lazy Curry. Because every evaluation step terminates (L3), there is no non-terminating argument for strictness to expose. Answer sets therefore agree with Curry's lazy semantics on the first-order total fragment. This holds for tier 1 lifts; tier 2 lifts are strict in every argument (D20).
 
-Strictness affects cost. Arguments nobody uses are still evaluated, such as an expensive tail in `first (1 :: expensiveTail)`. Suspended `choice` children are not memoised, so a child forced by several consumers is recomputed each time, a sharing loss KiCS2 doesn't have. The prototype measured the alternative: `Thunk` children were 2.4–2.9× slower with up to 6× the peak memory, so suspensions stay `Unit → T` (D4).
+Strictness affects cost. Arguments nobody uses are still evaluated, such as an expensive tail in `first (1 :: expensiveTail)`. Suspended `choice` children are not memoised, so a child forced by several consumers is recomputed each time, a sharing loss KiCS2 doesn't have. The prototype measured the alternative: `Thunk` children were 2.4–2.9× slower with up to 6× the peak memory, so suspensions stay plain functions, measured as `Unit → T` (D4).
 
 ## Strictness and termination
 
@@ -88,14 +96,14 @@ Laziness is not needed. Each job KiCS2 gave to Haskell's laziness has a strict, 
 | What KiCS2 used laziness for | Replacement in Lean |
 | --- | --- |
 | Branching only on demand | Unchanged: a `choice` node is a value, and it branches only when a `match` inspects it (pull-tabbing works the same under strict evaluation). |
-| Not computing both alternatives up front | `choice` children are suspended: `choice id (l r : Susp T)`, with `Susp T` = `Unit → T` by default (D4). |
+| Not computing both alternatives up front | A `choice` node holds its alternatives as a function, `choice i ars (alts : Nat → T)`, so an alternative is computed only when selected (D2, D4). |
 | Infinite generators standing for logic variables | A `hole id` constructor, expanded one constructor level at a time when inspected. |
 | Infinite search spaces | Rounds of increasing fuel; a `cut` node marks where a round ran out. |
 | Infinite user-written generators such as `nats = 0 ? map succ nats` | Excluded. Lean rejects them as non-terminating; that is L3 working as intended. |
 
 ### The one obstacle: expanding a hole is corecursion
 
-Pull-tabbing a choice is structural recursion. Recursing into `l ()` from `choice i l r` is accepted, because Lean treats applications of function-typed fields as structurally smaller. This was confirmed for plain, mutual, nested and indexed types.
+Pull-tabbing a choice is structural recursion. Recursing into `alts k` from `choice i ars alts` is accepted, because Lean treats applications of function-typed fields as structurally smaller. This was confirmed for plain, mutual, nested and indexed types with `Unit → T` fields, and for a Peano type with the n-ary node.
 
 Expanding a hole is not. In `isEven (hole i)`, the hole becomes `zero` or `succ (hole i')`, and the function then recurses on `succ (hole i')`, which is not smaller than `hole i`. Lifted functions that narrow are corecursive, so Lean rightly rejects them. Three ways out:
 
@@ -123,7 +131,7 @@ Consequences of fuel:
 - **Totality is structural**, given the two transformations, so definitions stay kernel-reducible (L3, L9).
 - **Fuel bounds each call chain, not each search path.** In `f (h x)`, both `h` and `f` get a full budget. So round sizes can grow faster than geometrically, and the cost of iterative deepening is an open measurement (Q2).
 - **Code outside logic mode never touches fuel.** Inside logic mode, every lifted `match` may meet a hole and needs `k`.
-- **Each answer is reported once**, in the first round that finds it (D23). Answers are found again in every later round, so the search filters them by decision path; IDs are stable across rounds while constraints are bindings (D23). The search stops at the first exhaustive round.
+- **Each answer is reported once**, in the first round that finds it (D23). Answers are found again in every later round, so the search filters them by decision path; IDs are stable across rounds while constraints are bindings (D23). The search stops at the first round with no narrowing cut and nothing undecided, when the node budget per round is constant; later rounds would repeat it.
 - **`cut` nodes report exhaustiveness.** A round that met no `cut` in any inspected position, including inside fully normalised answers, explored the whole space. A `cut` in a position nobody inspects is ignored.
 - **The search driver takes an explicit budget.** Looping forever over increasing budgets is left to the user's own `partial def main`, an existing Lean feature the transformation doesn't use (L3).
 
@@ -164,16 +172,23 @@ Each inductive type gets a generated lifted type: the original constructors with
 inductive List.L (α : Type) where
   | nil
   | cons (head : α) (tail : List.L α)          -- α is itself a lifted type
-  | choice (i : ID) (l r : Susp (List.L α))     -- suspended alternatives (D4)
+  | choice (i : ID) (ars : List Nat) (alts : Nat → List.L α)
+      -- branch k for k < ars.length; ars[k] = arity of its constructor
   | fail
   | hole (i : ID)                              -- logic variable; owns the IDs below i
   | guard (g : ID) (c : Constraint) (x : List.L α)   -- constraint, asserted once per path
   | cut                                        -- fuel ran out here
 ```
 
-`Constraint := bind (bs : List (ID × Decision)) | atom (a : Atom)`, where `Decision := ctor (index : Nat) | alias (j : ID)`. `=:=` on inductive types produces `bind` and never expands a hole, so it takes no fuel; theories produce `atom`.
+A program choice `a <|> b` has `ars = [0, 0]`. Narrowing a hole lists one branch per constructor, so types with one or many constructors need no special case. The function field is the suspension (D4). The choice must carry the arities itself: a choice lives at the result type of the function that narrowed, not at the hole's type, so no per-type table could supply them.
 
-The search keeps bindings at canonical IDs. Aliasing two variables that are both already decided merges them: the constructor indices must agree, and the argument holes are aliased pairwise and merged recursively, using each type's constructor arities, which the generator emits. Before a variable is bound or aliased, an occurs check through aliases and constructor edges rejects cycles. **Specification, to be proved against a plain substitution:** the solutions after `a =:= b` are exactly the earlier solutions under which `a` and `b` denote the same finite term. Binding constraints are idempotent, so they need no record of asserted guards.
+`Constraint := bind (bs : List (ID × Decision)) | atom (a : Atom)`, where `Decision := ctor (index arity : Nat) | alias (j : ID)`. `=:=` on inductive types produces `bind` and never expands a hole, so it takes no fuel; theories produce `atom`. A unifier passes a continuation, so that a constructor's arguments are unified in turn, and it emits a parent's binding before its arguments' bindings.
+
+The search keeps bindings at canonical IDs. The arity in a `ctor` decision comes from the choice node that narrowing built, or from `=:=`. Aliasing two decided variables requires equal index and arity and aliases their argument holes pairwise. Both entries stay, so equal value does not mean equal canonical ID, and a binding guard holds exactly when adding it leaves the map unchanged. An occurs check runs when an undecided variable is aliased.
+
+Maps are kept well-scoped: no entry at or below an aliased ID, an argument entry only under a decided parent with enough arity, and no cycles. Parent-first bindings preserve this. Maps built by arbitrary sequences of bindings need not be well-scoped: they can hold orphaned or contradictory entries (tested).
+
+**Specification, to be proved for well-scoped maps and coherent valuations:** adding the bindings of `a =:= b` succeeds exactly when some valuation satisfying the map makes `a` and `b` equal; the valuations satisfying the result are exactly those; and every well-scoped map is satisfied by some valuation. Binding constraints are idempotent, so they need no record of asserted guards.
 
 A variable bound by `=:=` and inspected later is narrowed on its own ID, and the decision map selects the branch; this consumes one fuel level.
 
@@ -189,7 +204,7 @@ Each `match` gains alternatives for the new constructors:
 def not.L (k : Bool.L → Bool.L) : Bool.L → Bool.L    -- k = next fuel level
   | .false        => .true
   | .true         => .false
-  | .choice i l r => .choice i (fun _ => not.L k (l ())) (fun _ => not.L k (r ()))
+  | .choice i ars alts => .choice i ars (fun j => not.L k (alts j))
   | .fail         => .fail
   | .cut          => .cut
   | .hole i       => narrow i k                      -- expand one level, continue with k
@@ -233,7 +248,7 @@ Every lifted function gets a generated fuel-monotonicity lemma in argument-monot
 
 ### Search
 
-`search (fuel := k) (strategy := .bfs) t` runs rounds at fuel 1, 2, 4, … below `k`, then `k` itself, and stops at the first exhaustive round (D23). Each branch carries a persistent `Branch` value: the decision map, with bindings at canonical IDs (D10); the atom log; the set of active atoms; and per-theory solver caches. Answers are resolved through the decision map before they are reported: a `hole i` inside an answer may already be decided. Resolving a decided variable is not structural on the term; it runs under a bound of the map's size plus one, which suffices because bindings are acyclic. The result lists one derivation per decision path, each an answer with its map, together with the three flags (D12).
+`search (fuel := k) (strategy := .bfs) t` runs rounds at fuel 1, 2, 4, … below `k`, then `k` itself, and stops at the first round with no narrowing cut and nothing undecided (D23). Each branch carries a persistent `Branch` value: the decision map, with bindings at canonical IDs (D10); the atom log; the set of active atoms; and per-theory solver caches. Answers are resolved through the decision map before they are reported: a `hole i` inside an answer may already be decided. Resolving a decided variable is not structural on the term; it runs under a bound of the map's size plus one, which suffices because bindings are acyclic. The result lists one derivation per decision path, each an answer with its map, together with the three flags (D12).
 
 Encapsulated search inside logic code follows Curry's set functions (D24). Parallel search forks at choice nodes and merges in tree order (D25).
 
@@ -254,7 +269,7 @@ inductive Nat.L where
   | det (n : Nat)                         -- known: native arithmetic, full speed
   | lin (e : LinExpr)                     -- unknown: linear expression over variables
   | nonlin (t : Term)                     -- nonlinear, until a factor is narrowed
-  | choice (i : ID) (l r : Susp Nat.L)
+  | choice (i : ID) (ars : List Nat) (alts : Nat → Nat.L)
   | fail
   | guard (g : ID) (c : Constraint) (x : Nat.L)
   | cut
@@ -388,17 +403,17 @@ Three decisions shape everything else: pull-tabbing over monadic branching (D1),
 | Id | Decision | Rejected alternatives, and why | Serves |
 | --- | --- | --- | --- |
 | D1 | KiCS2 pull-tabbing with choice IDs | **Monadic branching** (a search monad with `do`-notation): forces monadic style and branches at every bind, even for values never inspected, so `(fun _ => 1) coin` gives the answer 1 twice. Pull-tabbing keeps direct style and branches only on inspection. | L2, L5, L6 |
-| D2 | A generated lifted type per inductive type, with `choice`, `fail`, `hole`, `guard` and `cut` added | **One generic wrapper `ND α` around plain `α`:** can't place a hole inside a structure, such as `cons 1 (hole i)`, which narrowing needs. (`ND α` is used only inside the tier 2 combinator.) | L6 |
+| D2 | A generated lifted type per inductive type, with an n-ary `choice` carrying constructor arities, `fail`, `hole`, `guard` and `cut` added | **One generic wrapper `ND α` around plain `α`:** can't place a hole inside a structure, such as `cons 1 (hole i)`, which narrowing needs. (`ND α` is used only inside the tier 2 combinator.) **A binary choice with a per-type arity table:** the choice lives at the result type of the narrowing function, so the table can't supply the arity; and types with one or many constructors would need special cases. | L6 |
 | D3 | Narrowing fuel as the outer structural recursion, passing the current level of called functions; a fuel-indexed matcher per non-argument scrutinee, receiving its branches as closures; nested patterns flattened first | **`partial` / `partial_fixpoint`:** admit unbounded recursion. **Restart on each hole:** total, but repeats all prior work per expansion; kept as the fallback. | L3, L9 |
-| D4 | Strict evaluation; `choice` children suspended through one abstraction `Susp := Unit → T` | **Laziness throughout (`Thunk` in every field):** heavy, and reference counting leaks on cyclic structures. **`Thunk` children:** measured 2.4–2.9× slower with up to 6× the peak memory, and recursion through `.get` isn't structural. | L3, L10 |
+| D4 | Strict evaluation; a `choice` node's alternatives are a function `Nat → T`, which is the suspension | **Laziness throughout (`Thunk` in every field):** heavy, and reference counting leaks on cyclic structures. **`Thunk` children:** measured 2.4–2.9× slower with up to 6× the peak memory, and recursion through `.get` isn't structural. | L3, L10 |
 | D5 | Everything happens in the elaborator and `MetaM`; output is ordinary declarations | **A pass in Lean's code generator:** the compiled code would differ from what the kernel checked. | L9 |
 | D6 | A `logic def` is elaborated at plain types against site-tagged opaque placeholders into a skeleton under a reserved namespace; only the lifted form is public. No proof from a skeleton is trusted: lifting erases proofs and re-establishes each obligation by a run-time decision, or rejects the definition. | **Elaborating at lifted types:** every literal, instance and `match` breaks (tested). **A public plain-typed version:** theorems about it would disagree with execution. **Transparent placeholders:** `decide` then proves facts the lifted program doesn't satisfy (tested). **Private skeletons:** can't be referenced across modules. | L1, L4, L11 |
 | D7 | The choice operator reaches `Logic.choice` through a scoped elaboration rule, active only inside `logic def`, which also inserts a site number | **A global instance on lifted types:** never consulted when bodies elaborate at plain types, and adds instance search to every use of the operator. **A new operator such as Curry's `?`:** clashes with Lean's `?` in names and metavariables. | L1, L2 |
 | D8 | Tier 1 lifting works from the definition's case tree (`casesOn` inside its matchers) | **Equation lemmas:** overlapping patterns carry negative side conditions, and inner matches still appear as matcher applications. **Kernel recursors (`brecOn`):** obscure the rules. | L8 |
 | D9 | Numbers are a native value when known and a theory term when not. A match on `n + 1` over an unknown becomes a split between `e = 0` and `e ≥ 1`. Binary (ℕ, ℤ) and Stern–Brocot (ℚ) narrowing are only labeling strategies. | **A binary representation:** Lean's functions on `Nat` match `n + 1`, which isn't a subterm in binary, so none would lift structurally. **Unary narrowing:** exponentially slow. **Narrowing alone:** can't refute or describe infinite answer sets, and is impossible over ℝ. | L8, L10, L12 |
-| D10 | `=:=` binds and never expands holes, so it takes no fuel. Bindings are kept at canonical IDs; aliasing two decided variables merges them using per-type constructor arities; an occurs check rejects cycles. Specified against a plain substitution: the solutions after `a =:= b` are exactly the earlier ones under which `a` and `b` denote the same finite term. Lean's `==` is lifted from `BEq`. | **Only `==`:** forces enumeration where binding would do. **Treating two decided variables as a disagreement:** the prototype then reports no answers, flagged exhaustive, for the satisfiable query `x =:= 1; y =:= 1; x =:= y` (tested). | L2, L4, L6 |
+| D10 | `=:=` binds and never expands holes, so it takes no fuel; unifiers pass continuations and bind parents before arguments. Bindings are kept at canonical IDs; aliasing two decided variables merges them using the arity recorded in each decision; an occurs check guards the aliasing of undecided variables; maps stay well-scoped. Specified against coherent valuations (Meaning). Lean's `==` is lifted from `BEq`. | **Only `==`:** forces enumeration where binding would do. **Treating two decided variables as a disagreement:** the first prototype then reported no answers, flagged exhaustive, for the satisfiable query `x =:= 1; y =:= 1; x =:= y` (tested, now fixed). **Specifying over every map the binding operation can build:** such maps can hold orphaned or contradictory entries (tested), and the specification is then false. | L2, L4, L6 |
 | D11 | Two ID namespaces (program, solver); each logic variable owns its ID subtree; paths are shared cons-lists with a cached hash; a determinism analysis omits the supply wherever no choice or variable can arise | **Path numbers:** cost linear time per split and lookup at depth. **IDs without reserved subtrees:** collide with a variable's sub-IDs (an answer was lost in a prototype). **A lazy supply tree:** needs laziness. **A counter:** impure. | L3, L5, L10 |
-| D12 | Search results carry three independent flags: narrowing cut, budget cut, undecided. A round is exhaustive when all three are false; then, for a program that refines with fuel, every value at any larger fuel is an instance of a reported answer (theorem to be proved). Stopping early is allowed only for such programs. | **One three-valued flag:** a round can be both cut and undecided. **Answers only:** "no answer" would be ambiguous. | L4 |
+| D12 | Search results carry three independent flags: narrowing cut, budget cut, undecided. A round is exhaustive when all three are false; then, for a program that refines with fuel, every value under any coherent valuation at any larger fuel is an instance of a reported answer (search side proved). Stopping early is allowed only for such programs. | **One three-valued flag:** a round can be both cut and undecided. **Answers only:** "no answer" would be ambiguous. | L4 |
 | D13 | Theories propose steps (derive, split, close, fresh variables referred to by index with a sort, removed atoms) and the search applies each only after the theory's checker accepts it. The search owns the per-branch state and the active atoms; solvers see a read-only `BranchView`. Atoms are first-order and stay in `Type`; theories register by tag. | **Solvers writing branch state directly:** soundness would then need verified solvers. **Constraints packaged with their theory:** forces every lifted type into `Type 1`. **Lifted types parametrised by one constraint type:** closes the set of theories per program. | L4, L9, L12 |
 | D14 | Search soundness is one theorem over `checkStep` and `checkModel`; each theory proves both checkers sound once. The whole propagation loop draws on one per-branch budget. | **Verified solvers:** far more proof work. **Trusted solvers:** break L9. **Per-call fuel only:** doesn't bound the propagation loop. | L3, L4, L9 |
 | D15 | Initial theories: linear rational arithmetic (Farkas certificates) and quantifier-free linear integer arithmetic (cutting-plane certificates; `unknown` when fuel runs out) | **Branch-and-bound with Farkas leaves:** never terminates on `2x − 2y = 1`. **Polynomial real arithmetic now:** expensive, with hard certificates; can be added later as one more theory. | L12 |
@@ -408,8 +423,8 @@ Three decisions shape everything else: pull-tabbing over monadic branching (D1),
 | D19 | Guards only steer: soundness comes from each rule's lemma, which uses the guard's logical part alone. Rules that need `var` for soundness are written as disjunctions. | **Admitting rules by classifying their guards:** unnecessary once every step is checked. | L4, L12 |
 | D20 | Tier 2: other computable functions are called unchanged on arguments made known first, with proof arguments from `Decidable` instances; tier 2 is strict in every argument. A function's tier is part of its meaning: fixed by an explicit declaration (`logic derive`, `logic rigid`) with a documented default, and changed silently only with a proof that both lifts agree. Tier 3 is rejected with a message. | **Tier 1 for everything:** well-founded recursion and proof-carrying code would block most of the library. **Choosing the tier automatically by recursion form:** a library refactoring would change a logic program's answers. | L3, L8 |
 | D21 | Proof-carrying types lift to their carriers: `Fin n` to an integer with bounds atoms; subtypes and structures with Prop fields to their data fields, with one guard per Prop field at every construction and at `free`; `Decidable p` to the lifted `Bool`. Proofs are erased. | **Lifting proofs:** a proof about an undetermined value can't exist. **Dropping Prop fields:** a `free` structure could then violate its invariant. | L8, L11 |
-| D22 | Each lifted function gets generated lemmas: fuel monotonicity in argument-monotone form, and, with a plain original, adequacy on arguments known under any decision map | **Search soundness alone:** says nothing about whether the transformation is right. **Monotonicity in fuel only:** doesn't compose across calls and can't justify exhaustiveness. **Adequacy on plain inputs only:** a defective lift can satisfy it. **A full reference semantics now:** research-size (Q12). | L4 |
-| D23 | Each answer is reported once, in the first round that reaches it; answers are resolved through the decision map; a `cut` inside an answer counts; search stops at the first exhaustive round. Once-only reporting is guaranteed while constraints are bindings; with theory atoms, answers from different rounds may overlap, and the result means the union of the regions they denote. | **Reporting every round's answers:** repeats every answer in each later round. | L4 |
+| D22 | Each lifted function gets generated lemmas: fuel monotonicity in argument-monotone form, and, with a plain original, adequacy on arguments known under any decision map. Adequacy is proved in the prototype for `add` and `not`; for structural recursion with narrowing, the fuel needed is the argument's value plus one. | **Search soundness alone:** says nothing about whether the transformation is right. **Monotonicity in fuel only:** doesn't compose across calls and can't justify exhaustiveness. **Adequacy on plain inputs only:** a defective lift can satisfy it. **A full reference semantics now:** research-size (Q12). | L4 |
+| D23 | Each answer is reported once, in the first round that reaches it; answers are resolved through the decision map; a `cut` inside an answer counts. Search stops at the first round with no narrowing cut and nothing undecided, given a constant node budget per round. For binding-only programs later rounds repeat that round exactly (proved); with theories the stop is justified by coverage, not repetition. Once-only reporting is guaranteed while constraints are bindings; with theory atoms, answers from different rounds may overlap, and the result means the union of the regions they denote. | **Reporting every round's answers:** repeats every answer in each later round. | L4 |
 | D24 | Encapsulated search follows Curry's set functions: a capsule has its own sub-supply, outer choices are pulled out, and a capsule returns a collection (a bag, in tree order) only if its inner search was exhaustive. It may depend on outer values only through ground data, outer choices and outer variables narrowed outside. Constraints on outer variables alone are split by negation where the theory has one; a constraint or binding linking inner and outer variables leaves the capsule undecided until the theory offers projection (Q8). | **Partial collections:** an `isEmpty` could be true at one fuel level and false at the next, breaking fuel monotonicity. **Negating a constraint that mentions inner variables:** the outer condition is a projection, not a negation. | L2, L4, L5 |
 | D25 | Parallel search forks at choice nodes with `Task.spawn`, merges in tree order and splits the budget deterministically. A first-answer query with cancellation is a separate `IO` API. | **A shared budget counter:** results would depend on scheduling. | L7 |
 | D26 | `free` at an indexed type requires a derivable `NonDet`: index types are data, constructor result indices are patterns over fields, and undetermined index-typed fields are enumerated under fuel. Matcher reconstruction for indexed types is untested. | **Narrowing arbitrary indexed families:** needs index analysis that is unsolved in general. Other indexed types still get choice, failure and matching. | L11 |
@@ -442,6 +457,7 @@ The prototype settled Q2 and Q6 by measurement. Q12 is the largest open question
 | Q11 | Which tier does a function get when no declaration is given? | Tier 1 where it lifts, with a warning when a function falls back to tier 2. To be decided with the step 4 experiments. | L1, L8 |
 | Q12 | A reference semantics for the first-order core (call-time choice over partial values), and a proof that lifting agrees with it | Research-size. Until then, behaviour on partial arguments is defined by the lift and its tier (D22). | L4 |
 | Q13 | Skeleton names across namespaces, imports, partial application and mutual recursion | A reserved namespace plus an environment extension (D6); to be tested in step 3. | L1, L8 |
+| Q14 | Terms that refer to argument holes a constructor doesn't have: excluded by a hypothesis on terms, or made harmless by changing how aliases reach descendants? | A hypothesis on terms for now; lifted code satisfies it by construction. | L4 |
 
 ## Prototype plan
 
@@ -458,3 +474,5 @@ The first milestone proves the semantics before any automation: hand-lift a smal
 5. **Theories.** `Branch`, `BranchView`, `Step`, both checkers and the search-soundness theorem; linear rational arithmetic with its Farkas checker; then integer arithmetic with its cutting-plane checker; `det`/`lin` numbers. Each theory is added only through `Theory`, which tests L12.
 6. **CHR.** The `findMatch` / `applyChecked` engine over the search's active atoms; a small classic solver such as `leq` with its per-rule lemmas; then a port of an existing solver that uses `var/1` (Q10).
 7. **Encapsulated and parallel search** (D24, D25).
+
+The corrections of step 2 are done (`REPORT-2.md`), except the full exhaustiveness theorem and the unification specification. Those form **step 2c**, before any generated `=:=`: the n-ary `choice` node; valuations and `sem`, with soundness restated; the well-scoped map invariant; the unification specification; per-round completeness and the rest of the exhaustiveness theorem. The step 3 experiments that don't depend on maps or proofs (skeletons, case-tree recovery, generated types) can run in parallel.
