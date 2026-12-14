@@ -365,7 +365,10 @@ partial def planNodes (members : Array Member) (unitName : Name) (structFields :
   match t with
   | .leaf _ => return #[]
   | .node id x _ bs =>
-    let calls := (leavesOf t).foldl (fun acc l => acc ++ recCallArgs members l) #[]
+    -- Calls hidden in expression scrutinees count too (`match f t with …`).
+    let mut calls := #[]
+    for e in leavesOf t ++ scrutineesOf t do
+      calls := calls ++ recCallArgs members (← expandDiscrs e)
     let bound := boundIn t
     if structFields.contains x && calls.all (bound.contains ·) then
       let params := (← freeLocals t).filter (· != x)
@@ -604,7 +607,14 @@ partial def genGroup (g : LGroup) (mainCount : Nat) : LiftM Unit := do
   let s ← freshIdent `s
   let ctx : BodyCtx := { group := g, ks, lvl, supply? := if g.supply then some s else none
                          baseName := g.units[0]!.name }
-  let tps ← typeParamBinders
+  let sigTypes ← inCtx do
+    let mut ts := #[]
+    for u in units do
+      ts := ts.push u.resTy |>.push (← inferType u.struct)
+      for p in u.params do ts := ts.push (← inferType p)
+    for c in g.closures do ts := ts.push (← inferType c)
+    return ts
+  let tps ← typeParamBinders sigTypes
   let kBinders ← (units.zip ks).mapM fun (u, k) => do
     `(Parser.Term.bracketedBinderF| ($k : $(← unitKType u g.supply)))
   let sBinder ← if g.supply then pure #[← `(Parser.Term.bracketedBinderF| ($s : Exp.Supply))] else pure #[]
@@ -676,9 +686,11 @@ partial def unitKType (u : LUnit) (supply : Bool) : LiftM Term := do
   if supply then r ← `(Exp.Supply → $r)
   return r
 
-/-- `{α : Type} [Exp.NonDet α]` for the group's type parameters. -/
-partial def typeParamBinders : LiftM (Array (TSyntax ``Parser.Term.bracketedBinder)) := do
-  let tps := (← get).typeParams
+/-- `{α : Type} [Exp.NonDet α]` for the group's type parameters that occur in `tys` (a
+matcher may not mention all of them, and an unused `[Exp.NonDet α]` cannot be inferred). -/
+partial def typeParamBinders (tys : Array Expr) : LiftM (Array (TSyntax ``Parser.Term.bracketedBinder)) := do
+  let tys ← tys.mapM instantiateMVars
+  let tps := (← get).typeParams.filter fun t => tys.any (·.containsFVar t.fvarId!)
   let mut bs := #[]
   for t in tps do
     bs := bs.push (← `(Parser.Term.bracketedBinderF| {$(← localIdent t) : Type}))
@@ -772,7 +784,7 @@ def liftGroupM (src : Name) : LiftM (Array (Name × LiftedFun)) := do
                            ks := #[], lvl, supply? := if needSupply then some s else none
                            baseName := unitName }
     let body' ← liftExpr ctx body
-    let tps ← typeParamBinders
+    let tps ← typeParamBinders ((← inCtx (vals.mapM inferType)).push (← inCtx (inferType body)))
     let sB ← if needSupply then pure #[← `(Parser.Term.bracketedBinderF| ($s : Exp.Supply))] else pure #[]
     let vB ← vals.mapM fun v => do
       `(Parser.Term.bracketedBinderF| ($(← localIdent v) : $(← liftTy (← inCtx (inferType v)))))
