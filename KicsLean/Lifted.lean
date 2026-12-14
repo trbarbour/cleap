@@ -13,7 +13,8 @@ For each function `f`:
   `f.L (n + 1) = f.G … (f.L n)`.
 
 Every `match` has alternatives for all five extra constructors. `choice` is pull-tabbed:
-the function is pushed into both suspended children, keeping the choice's ID (D1, L5).
+the function is pushed into every alternative, keeping the choice's ID and arities (D1,
+L5, G1).
 -/
 
 namespace KicsLean
@@ -26,7 +27,7 @@ open NonDet (cut)
 def not.G (k : Bool.L → Bool.L) : Bool.L → Bool.L
   | .false => .true
   | .true => .false
-  | .choice i ar l r => .choice i ar (fun _ => not.G k (l ())) (fun _ => not.G k (r ()))
+  | .choice i ars alts => .choice i ars (fun q => not.G k (alts q))
   | .fail => .fail
   | .hole i => Bool.L.narrow i k
   | .guard g c x => .guard g c (not.G k x)
@@ -43,7 +44,7 @@ def not.L : Nat → Bool.L → Bool.L
 def add.G (y : N.L) (k : N.L → N.L) : N.L → N.L
   | .zero => y
   | .succ x => .succ (add.G y k x)
-  | .choice i ar l r => .choice i ar (fun _ => add.G y k (l ())) (fun _ => add.G y k (r ()))
+  | .choice i ars alts => .choice i ars (fun q => add.G y k (alts q))
   | .fail => .fail
   | .hole i => N.L.narrow i k
   | .guard g c x => .guard g c (add.G y k x)
@@ -71,7 +72,7 @@ mutual
 def half.G (k₁ k₂ : N.L → N.L) : N.L → N.L
   | .zero => .zero
   | .succ m => half₂.G k₁ k₂ m
-  | .choice i ar l r => .choice i ar (fun _ => half.G k₁ k₂ (l ())) (fun _ => half.G k₁ k₂ (r ()))
+  | .choice i ars alts => .choice i ars (fun q => half.G k₁ k₂ (alts q))
   | .fail => .fail
   | .hole i => N.L.narrow i k₁
   | .guard g c x => .guard g c (half.G k₁ k₂ x)
@@ -81,8 +82,8 @@ def half.G (k₁ k₂ : N.L → N.L) : N.L → N.L
 def half₂.G (k₁ k₂ : N.L → N.L) : N.L → N.L
   | .zero => .zero
   | .succ m => .succ (half.G k₁ k₂ m)
-  | .choice i ar l r =>
-    .choice i ar (fun _ => half₂.G k₁ k₂ (l ())) (fun _ => half₂.G k₁ k₂ (r ()))
+  | .choice i ars alts =>
+    .choice i ars (fun q => half₂.G k₁ k₂ (alts q))
   | .fail => .fail
   | .hole i => N.L.narrow i k₂
   | .guard g c x => .guard g c (half₂.G k₁ k₂ x)
@@ -110,8 +111,8 @@ own fuel-indexed matcher `isZeroSum.M`, structural on the scrutinee (D3). -/
 def isZeroSum.MG (k : N.L → Bool.L) : N.L → Bool.L
   | .zero => .true
   | .succ _ => .false
-  | .choice i ar l r =>
-    .choice i ar (fun _ => isZeroSum.MG k (l ())) (fun _ => isZeroSum.MG k (r ()))
+  | .choice i ars alts =>
+    .choice i ars (fun q => isZeroSum.MG k (alts q))
   | .fail => .fail
   | .hole i => N.L.narrow i k
   | .guard g c x => .guard g c (isZeroSum.MG k x)
@@ -134,8 +135,8 @@ it writes `guard (a =:= b); x`. -/
 def ensure.G {α : Type} [NonDet α] (x : α) (k : Bool.L → α) : Bool.L → α
   | .false => NonDet.fail
   | .true => x
-  | .choice i ar l r =>
-    NonDet.choice i ar (fun _ => ensure.G x k (l ())) (fun _ => ensure.G x k (r ()))
+  | .choice i ars alts =>
+    NonDet.choice i ars (fun q => ensure.G x k (alts q))
   | .fail => NonDet.fail
   | .hole i => Bool.L.narrow i k
   | .guard g c b => NonDet.guard g c (ensure.G x k b)
@@ -192,8 +193,8 @@ def bindK (i : ID) : N.L → Binds → UnifyK → Bool.L
   | .zero, bs, k => k ((i, .ctor 0 0) :: bs)
   | .succ b, bs, k => bindK (i.child 0) b ((i, .ctor 1 1) :: bs) k
   | .hole j, bs, k => if i = j then k bs else k ((i, .alias j) :: bs)
-  | .choice j ar l r, bs, k =>
-    .choice j ar (fun _ => bindK i (l ()) bs k) (fun _ => bindK i (r ()) bs k)
+  | .choice j ars alts, bs, k =>
+    .choice j ars (fun q => bindK i (alts q) bs k)
   | .fail, _, _ => .fail
   | .guard g c x, bs, k => .guard g c (bindK i x bs k)
   | .cut, _, _ => .cut
@@ -203,8 +204,8 @@ def unifyZero : N.L → Binds → UnifyK → Bool.L
   | .zero, bs, k => k bs
   | .succ _, _, _ => .fail
   | .hole j, bs, k => k ((j, .ctor 0 0) :: bs)
-  | .choice j ar l r, bs, k =>
-    .choice j ar (fun _ => unifyZero (l ()) bs k) (fun _ => unifyZero (r ()) bs k)
+  | .choice j ars alts, bs, k =>
+    .choice j ars (fun q => unifyZero (alts q) bs k)
   | .fail, _, _ => .fail
   | .guard g c x, bs, k => .guard g c (unifyZero x bs k)
   | .cut, _, _ => .cut
@@ -215,8 +216,8 @@ def unifySucc (rec : N.L → Binds → UnifyK → Bool.L) (a : N.L) :
   | .zero, _, _ => .fail
   | .succ b, bs, k => rec b bs k
   | .hole j, bs, k => bindK j (.succ a) bs k
-  | .choice j ar l r, bs, k =>
-    .choice j ar (fun _ => unifySucc rec a (l ()) bs k) (fun _ => unifySucc rec a (r ()) bs k)
+  | .choice j ars alts, bs, k =>
+    .choice j ars (fun q => unifySucc rec a (alts q) bs k)
   | .fail, _, _ => .fail
   | .guard g c x, bs, k => .guard g c (unifySucc rec a x bs k)
   | .cut, _, _ => .cut
@@ -226,8 +227,8 @@ def unifyK : N.L → N.L → Binds → UnifyK → Bool.L
   | .zero, b, bs, k => unifyZero b bs k
   | .succ a, b, bs, k => unifySucc (unifyK a) a b bs k
   | .hole i, b, bs, k => bindK i b bs k
-  | .choice i ar l r, b, bs, k =>
-    .choice i ar (fun _ => unifyK (l ()) b bs k) (fun _ => unifyK (r ()) b bs k)
+  | .choice i ars alts, b, bs, k =>
+    .choice i ars (fun q => unifyK (alts q) b bs k)
   | .fail, _, _, _ => .fail
   | .guard g c a, b, bs, k => .guard g c (unifyK a b bs k)
   | .cut, _, _, _ => .cut
@@ -243,8 +244,8 @@ def bindK (i : ID) : Bool.L → Binds → UnifyK → Bool.L
   | .false, bs, k => k ((i, .ctor 0 0) :: bs)
   | .true, bs, k => k ((i, .ctor 1 0) :: bs)
   | .hole j, bs, k => if i = j then k bs else k ((i, .alias j) :: bs)
-  | .choice j ar l r, bs, k =>
-    .choice j ar (fun _ => bindK i (l ()) bs k) (fun _ => bindK i (r ()) bs k)
+  | .choice j ars alts, bs, k =>
+    .choice j ars (fun q => bindK i (alts q) bs k)
   | .fail, _, _ => .fail
   | .guard g c x, bs, k => .guard g c (bindK i x bs k)
   | .cut, _, _ => .cut
@@ -254,8 +255,8 @@ def unifyConst (c : Nat) : Bool.L → Binds → UnifyK → Bool.L
   | .false, bs, k => if c = 0 then k bs else .fail
   | .true, bs, k => if c = 1 then k bs else .fail
   | .hole j, bs, k => k ((j, .ctor c 0) :: bs)
-  | .choice j ar l r, bs, k =>
-    .choice j ar (fun _ => unifyConst c (l ()) bs k) (fun _ => unifyConst c (r ()) bs k)
+  | .choice j ars alts, bs, k =>
+    .choice j ars (fun q => unifyConst c (alts q) bs k)
   | .fail, _, _ => .fail
   | .guard g d x, bs, k => .guard g d (unifyConst c x bs k)
   | .cut, _, _ => .cut
@@ -265,8 +266,8 @@ def unifyK : Bool.L → Bool.L → Binds → UnifyK → Bool.L
   | .false, b, bs, k => unifyConst 0 b bs k
   | .true, b, bs, k => unifyConst 1 b bs k
   | .hole i, b, bs, k => bindK i b bs k
-  | .choice i ar l r, b, bs, k =>
-    .choice i ar (fun _ => unifyK (l ()) b bs k) (fun _ => unifyK (r ()) b bs k)
+  | .choice i ars alts, b, bs, k =>
+    .choice i ars (fun q => unifyK (alts q) b bs k)
   | .fail, _, _, _ => .fail
   | .guard g c a, b, bs, k => .guard g c (unifyK a b bs k)
   | .cut, _, _, _ => .cut
@@ -285,8 +286,8 @@ def bindK (i : ID) : List.L α → Binds → UnifyK → Bool.L
   | .cons h t, bs, k =>
     Unify.bindK (i.child 0) h ((i, .ctor 1 2) :: bs) (fun bs' => bindK (i.child 1) t bs' k)
   | .hole j, bs, k => if i = j then k bs else k ((i, .alias j) :: bs)
-  | .choice j ar l r, bs, k =>
-    .choice j ar (fun _ => bindK i (l ()) bs k) (fun _ => bindK i (r ()) bs k)
+  | .choice j ars alts, bs, k =>
+    .choice j ars (fun q => bindK i (alts q) bs k)
   | .fail, _, _ => .fail
   | .guard g c x, bs, k => .guard g c (bindK i x bs k)
   | .cut, _, _ => .cut
@@ -296,8 +297,8 @@ def unifyNil : List.L α → Binds → UnifyK → Bool.L
   | .nil, bs, k => k bs
   | .cons _ _, _, _ => .fail
   | .hole j, bs, k => k ((j, .ctor 0 0) :: bs)
-  | .choice j ar l r, bs, k =>
-    .choice j ar (fun _ => unifyNil (l ()) bs k) (fun _ => unifyNil (r ()) bs k)
+  | .choice j ars alts, bs, k =>
+    .choice j ars (fun q => unifyNil (alts q) bs k)
   | .fail, _, _ => .fail
   | .guard g c x, bs, k => .guard g c (unifyNil x bs k)
   | .cut, _, _ => .cut
@@ -308,9 +309,8 @@ def unifyCons (rec : List.L α → Binds → UnifyK → Bool.L) (h : α) (t : Li
   | .nil, _, _ => .fail
   | .cons h' t', bs, k => Unify.unifyK h h' bs (fun bs' => rec t' bs' k)
   | .hole j, bs, k => bindK j (.cons h t) bs k
-  | .choice j ar l r, bs, k =>
-    .choice j ar (fun _ => unifyCons rec h t (l ()) bs k)
-      (fun _ => unifyCons rec h t (r ()) bs k)
+  | .choice j ars alts, bs, k =>
+    .choice j ars (fun q => unifyCons rec h t (alts q) bs k)
   | .fail, _, _ => .fail
   | .guard g c x, bs, k => .guard g c (unifyCons rec h t x bs k)
   | .cut, _, _ => .cut
@@ -320,8 +320,8 @@ def unifyK : List.L α → List.L α → Binds → UnifyK → Bool.L
   | .nil, b, bs, k => unifyNil b bs k
   | .cons h t, b, bs, k => unifyCons (unifyK t) h t b bs k
   | .hole i, b, bs, k => bindK i b bs k
-  | .choice i ar l r, b, bs, k =>
-    .choice i ar (fun _ => unifyK (l ()) b bs k) (fun _ => unifyK (r ()) b bs k)
+  | .choice i ars alts, b, bs, k =>
+    .choice i ars (fun q => unifyK (alts q) b bs k)
   | .fail, _, _, _ => .fail
   | .guard g c a, b, bs, k => .guard g c (unifyK a b bs k)
   | .cut, _, _, _ => .cut
@@ -339,8 +339,8 @@ def bindK (i : ID) : Pair.L α β → Binds → UnifyK → Bool.L
   | .mk a b, bs, k =>
     Unify.bindK (i.child 0) a ((i, .ctor 0 2) :: bs) (fun bs' => Unify.bindK (i.child 1) b bs' k)
   | .hole j, bs, k => if i = j then k bs else k ((i, .alias j) :: bs)
-  | .choice j ar l r, bs, k =>
-    .choice j ar (fun _ => bindK i (l ()) bs k) (fun _ => bindK i (r ()) bs k)
+  | .choice j ars alts, bs, k =>
+    .choice j ars (fun q => bindK i (alts q) bs k)
   | .fail, _, _ => .fail
   | .guard g c x, bs, k => .guard g c (bindK i x bs k)
   | .cut, _, _ => .cut
@@ -349,8 +349,8 @@ def bindK (i : ID) : Pair.L α β → Binds → UnifyK → Bool.L
 def unifyMk (a : α) (b : β) : Pair.L α β → Binds → UnifyK → Bool.L
   | .mk a' b', bs, k => Unify.unifyK a a' bs (fun bs' => Unify.unifyK b b' bs' k)
   | .hole j, bs, k => bindK j (.mk a b) bs k
-  | .choice j ar l r, bs, k =>
-    .choice j ar (fun _ => unifyMk a b (l ()) bs k) (fun _ => unifyMk a b (r ()) bs k)
+  | .choice j ars alts, bs, k =>
+    .choice j ars (fun q => unifyMk a b (alts q) bs k)
   | .fail, _, _ => .fail
   | .guard g c x, bs, k => .guard g c (unifyMk a b x bs k)
   | .cut, _, _ => .cut
@@ -359,8 +359,8 @@ def unifyMk (a : α) (b : β) : Pair.L α β → Binds → UnifyK → Bool.L
 def unifyK : Pair.L α β → Pair.L α β → Binds → UnifyK → Bool.L
   | .mk a b, p, bs, k => unifyMk a b p bs k
   | .hole i, p, bs, k => bindK i p bs k
-  | .choice i ar l r, p, bs, k =>
-    .choice i ar (fun _ => unifyK (l ()) p bs k) (fun _ => unifyK (r ()) p bs k)
+  | .choice i ars alts, p, bs, k =>
+    .choice i ars (fun q => unifyK (alts q) p bs k)
   | .fail, _, _, _ => .fail
   | .guard g c a, p, bs, k => .guard g c (unifyK a p bs k)
   | .cut, _, _, _ => .cut
@@ -382,8 +382,8 @@ def ignore.L {α : Type} (_n : Nat) (_x : α) : N.L := .succ .zero
 def first.G {α : Type} [NonDet α] (k : List.L α → α) : List.L α → α
   | .nil => NonDet.fail
   | .cons h _ => h
-  | .choice i ar l r =>
-    NonDet.choice i ar (fun _ => first.G k (l ())) (fun _ => first.G k (r ()))
+  | .choice i ars alts =>
+    NonDet.choice i ars (fun q => first.G k (alts q))
   | .fail => NonDet.fail
   | .hole i => List.L.narrow i k
   | .guard g c x => NonDet.guard g c (first.G k x)
@@ -394,6 +394,40 @@ def first.L {α : Type} [NonDet α] : Nat → List.L α → α
   | 0 => first.G cutK
   | n + 1 => first.G (first.L n)
 
+/-! ## `isRed` (three constructors, test N1) -/
+
+/-- Lifted body of `isRed`. -/
+def isRed.G (k : Color.L → Bool.L) : Color.L → Bool.L
+  | .red => .true
+  | .green => .false
+  | .blue => .false
+  | .choice i ars alts => .choice i ars (fun q => isRed.G k (alts q))
+  | .fail => .fail
+  | .hole i => Color.L.narrow i k
+  | .guard g c x => .guard g c (isRed.G k x)
+  | .cut => .cut
+
+/-- Lifted `isRed`. -/
+def isRed.L : Nat → Color.L → Bool.L
+  | 0 => isRed.G cutK
+  | n + 1 => isRed.G (isRed.L n)
+
+/-! ## `fst` (matching a pair; one-branch narrowing, test N2) -/
+
+/-- Lifted body of `fst`. -/
+def fst.G {α β : Type} [NonDet α] [NonDet β] (k : Pair.L α β → α) : Pair.L α β → α
+  | .mk a _ => a
+  | .choice i ars alts => NonDet.choice i ars (fun q => fst.G k (alts q))
+  | .fail => NonDet.fail
+  | .hole i => Pair.L.narrow i k
+  | .guard g c x => NonDet.guard g c (fst.G k x)
+  | .cut => NonDet.cut
+
+/-- Lifted `fst`. -/
+def fst.L {α β : Type} [NonDet α] [NonDet β] : Nat → Pair.L α β → α
+  | 0 => fst.G cutK
+  | n + 1 => fst.G (fst.L n)
+
 /-! ## `append` (polymorphic lifted type) -/
 
 /-- Lifted body of `append · ys`. -/
@@ -401,7 +435,7 @@ def append.G {α : Type} [NonDet α] (ys : List.L α) (k : List.L α → List.L 
     List.L α → List.L α
   | .nil => ys
   | .cons h t => .cons h (append.G ys k t)
-  | .choice i ar l r => .choice i ar (fun _ => append.G ys k (l ())) (fun _ => append.G ys k (r ()))
+  | .choice i ars alts => .choice i ars (fun q => append.G ys k (alts q))
   | .fail => .fail
   | .hole i => List.L.narrow i k
   | .guard g c x => .guard g c (append.G ys k x)

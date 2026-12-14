@@ -6,8 +6,9 @@ import KicsLean.Reference
 Theorems of step 2 (doc/TASK.md):
 
 1. `searchAt_sound`: every `(v, D)` returned by `searchAt n P` satisfies
-   `eval D (P n s₀) = value v`; hence `answers P v` (`searchAt_answers`).
-2. `search_sound`: every answer `search k P` reports satisfies `answers P v`.
+   `eval D (P n s₀) = value v`; and, restated over valuations in step 2c (S2), every
+   instance of it is in `answers P` (`searchAt_answers`).
+2. `search_sound`: the same for every answer `search k P` reports (S2).
 3. `N.L.eval_mono`, `Bool.L.eval_mono`: `eval` is monotone in the approximation order `⊑`.
 4. Fuel monotonicity: `add_mono`, `double_mono`, and also `not_mono`, `half_mono`,
    `isZeroSum_mono`, `ensure_mono`, `unify_mono`, and a whole program (`T4`-shaped,
@@ -19,9 +20,8 @@ Step 2b (doc/TASK-2.md):
 * E, search side: `Refining.searchAt_stable` (a round without `narrowingCut` is repeated
   exactly by every later round) and `Refining.search_eq` (the early stop, C5, reports the
   same answers and flags as running every round).
-* E, full statement: `TheoremE`, reduced to per-round completeness by
-  `theoremE_of_round_complete`; over arbitrary maps it is false
-  (`theoremE_arbitrary_map_counterexample`). Not proved.
+* E over decision maps is false (`theoremE_arbitrary_map_counterexample`); step 2c states
+  and proves E over valuations in `Completeness.lean`.
 * A: `add_adequate`, `not_adequate`.
 * Monotonicity of the continuation-passing `=:=`: `unify_mono`.
 -/
@@ -81,40 +81,61 @@ theorem searchAt_sound (P : Program α) (n budget : Nat) :
   simp only [searchAt, List.mem_reverse] at ha
   exact bfs_sound _ _ _ _ _ (fun _ h => by simp at h) a ha
 
-/-- Theorem 1, second half: each reported value is in the denotation. -/
-theorem searchAt_answers (P : Program α) (n budget : Nat) :
-    ∀ a ∈ (searchAt P n budget).answers, answers P a.value :=
-  fun a ha => ⟨n, a.map, searchAt_sound P n budget a ha⟩
+/-! ### S2: every instance of a reported answer is an answer
 
-theorem searchRounds_sound (stop : Bool) (P : Program α) (budget : Nat) :
-    ∀ (ns : List Nat) (acc : SearchResult α), (∀ a ∈ acc.answers, answers P a.value) →
-      ∀ a ∈ (searchRounds stop P budget ns acc).answers, answers P a.value := by
+Theorem 1's second half and theorem 2, restated over valuations (G6, G7). A reported
+answer `(a, D)` denotes `a[σ]` for every coherent `σ ⊨ D`; each such instance is in
+`answers P`. This needs S1, hence the program to be scoped (G10) and the map to be
+well-scoped (G8). `searchAt_wellScoped` (W3, `Invariants.lean`) discharges the latter for
+`N.L` and `Bool.L` programs. -/
+
+/-- The conclusion of S2 for one reported answer. -/
+def SoundAnswer {β : Type} [Semantics α β] (P : Program α) (a : Answer α) : Prop :=
+  a.map.WellScoped → ∀ (σ : Valuation) (v : β), Coherent σ → (σ ⊨ a.map) →
+    Instance σ a.value v → answers P v
+
+variable {β : Type} [Semantics α β] [Agrees α β]
+
+/-- **S2, per round** (theorem 1, second half). -/
+theorem searchAt_answers (P : Program α) (n budget : Nat)
+    (hP : Agrees.Scoped (P n Supply.root)) :
+    ∀ a ∈ (searchAt P n budget).answers, SoundAnswer P a := by
+  intro a ha hD σ v hc hs hv
+  have h1 := searchAt_sound P n budget a ha
+  exact ⟨n, σ, hc, (Agrees.agree hD hc hs hP h1).trans hv⟩
+
+theorem searchRounds_sound (stop : Bool) (P : Program α) (budget : Nat)
+    (hP : ∀ n, Agrees.Scoped (P n Supply.root)) :
+    ∀ (ns : List Nat) (acc : SearchResult α), (∀ a ∈ acc.answers, SoundAnswer P a) →
+      ∀ a ∈ (searchRounds stop P budget ns acc).answers, SoundAnswer P a := by
   intro ns
   induction ns with
   | nil => intro acc h; simpa [searchRounds] using h
   | cons n ns ih =>
     intro acc h
     have h' : ∀ a ∈ acc.answers ++ (searchAt P n budget).answers.filter
-        (fun a => !(acc.answers.any (fun b => a.map.sameAs b.map))), answers P a.value := by
+        (fun a => !(acc.answers.any (fun b => a.map.sameAs b.map))), SoundAnswer P a := by
       intro a ha
       simp only [List.mem_append, List.mem_filter] at ha
       rcases ha with ha | ⟨ha, _⟩
       · exact h a ha
-      · exact searchAt_answers P n budget a ha
+      · exact searchAt_answers P n budget (hP n) a ha
     simp only [searchRounds]
     split
     · exact h'
     · exact ih _ h'
 
-/-- **Theorem 2 (search soundness across rounds).** -/
-theorem search_sound (P : Program α) (k budget : Nat) :
-    ∀ a ∈ (search P k budget).answers, answers P a.value :=
-  searchRounds_sound false P budget _ _ (fun _ h => by simp at h)
+/-- **S2 across rounds** (theorem 2). -/
+theorem search_sound (P : Program α) (k budget : Nat)
+    (hP : ∀ n, Agrees.Scoped (P n Supply.root)) :
+    ∀ a ∈ (search P k budget).answers, SoundAnswer P a :=
+  searchRounds_sound false P budget hP _ _ (fun _ h => by simp at h)
 
-/-- Theorem 2 for the search that stops early (C5). -/
-theorem Refining.search_sound [ApproxOrder α] (P : Refining α) (k budget : Nat) :
-    ∀ a ∈ (P.search k budget).answers, answers P.run a.value :=
-  searchRounds_sound true P.run budget _ _ (fun _ h => by simp at h)
+/-- S2 for the search that stops early (C5). -/
+theorem Refining.search_sound [ApproxOrder α] (P : Refining α) (k budget : Nat)
+    (hP : ∀ n, Agrees.Scoped (P.run n Supply.root)) :
+    ∀ a ∈ (P.search k budget).answers, SoundAnswer P.run a :=
+  searchRounds_sound true P.run budget hP _ _ (fun _ h => by simp at h)
 
 end Soundness
 
@@ -132,13 +153,12 @@ theorem probe_approx (D : DecisionMap) {t t' : N.L} (h : t ⊑ t') :
     rcases ih with ih | ih
     · exact .inl (by simp [probe, ih, Probe.map])
     · exact .inr (by simp [probe, ih])
-  | choice _ _ ihl ihr =>
+  | choice _ ih =>
     simp only [probe]
     split
     · exact .inr rfl
     · split
-      · exact ihl ()
-      · exact ihr ()
+      · exact ih _
       · exact .inr rfl
   | fail => exact .inr rfl
   | hole => exact .inr rfl
@@ -168,13 +188,12 @@ theorem probe_approx (D : DecisionMap) {t t' : Bool.L} (h : t ⊑ᵇ t') :
   | cut => exact .inl rfl
   | false => exact .inr rfl
   | true => exact .inr rfl
-  | choice _ _ ihl ihr =>
+  | choice _ ih =>
     simp only [probe]
     split
     · exact .inr rfl
     · split
-      · exact ihl ()
-      · exact ihr ()
+      · exact ih _
       · exact .inr rfl
   | fail => exact .inr rfl
   | hole => exact .inr rfl
@@ -204,19 +223,19 @@ a program feeds one lifted function into another. -/
 
 theorem N.L.narrow_mono {i : ID} {k k' : N.L → N.L} (hk : ∀ z, k z ⊑ k' z) :
     N.L.narrow i k ⊑ N.L.narrow i k' :=
-  .choice (fun _ => hk _) (fun _ => hk _)
+  .choice fun | 0 => hk _ | 1 => hk _ | _ + 2 => .fail
 
 theorem N.L.narrow_mono_b {i : ID} {k k' : N.L → Bool.L} (hk : ∀ z, k z ⊑ᵇ k' z) :
     N.L.narrow i k ⊑ᵇ N.L.narrow i k' :=
-  .choice (fun _ => hk _) (fun _ => hk _)
+  .choice fun | 0 => hk _ | 1 => hk _ | _ + 2 => .fail
 
 theorem Bool.L.narrow_mono {i : ID} {k k' : Bool.L → Bool.L} (hk : ∀ z, k z ⊑ᵇ k' z) :
     Bool.L.narrow i k ⊑ᵇ Bool.L.narrow i k' :=
-  .choice (fun _ => hk _) (fun _ => hk _)
+  .choice fun | 0 => hk _ | 1 => hk _ | _ + 2 => .fail
 
 theorem Bool.L.narrow_mono_n {i : ID} {k k' : Bool.L → N.L} (hk : ∀ z, k z ⊑ k' z) :
     Bool.L.narrow i k ⊑ Bool.L.narrow i k' :=
-  .choice (fun _ => hk _) (fun _ => hk _)
+  .choice fun | 0 => hk _ | 1 => hk _ | _ + 2 => .fail
 
 /-! ### `add` and `double` -/
 
@@ -226,7 +245,7 @@ theorem add.G_mono {y y' : N.L} {k k' : N.L → N.L} (hy : y ⊑ y') (hk : ∀ z
   | cut => exact .cut _
   | zero => exact hy
   | succ _ ih => exact .succ ih
-  | choice _ _ ihl ihr => exact .choice ihl ihr
+  | choice _ ih => exact .choice ih
   | fail => exact .fail
   | hole => exact N.L.narrow_mono hk
   | guard _ ih => exact .guard ih
@@ -260,7 +279,7 @@ theorem not.G_mono {k k' : Bool.L → Bool.L} (hk : ∀ z, k z ⊑ᵇ k' z) {x x
   | cut => exact .cut _
   | false => exact .true
   | true => exact .false
-  | choice _ _ ihl ihr => exact .choice ihl ihr
+  | choice _ ih => exact .choice ih
   | fail => exact .fail
   | hole => exact Bool.L.narrow_mono hk
   | guard _ ih => exact .guard ih
@@ -284,10 +303,9 @@ theorem half.G_mono {k₁ k₁' k₂ k₂' : N.L → N.L} (h₁ : ∀ z, k₁ z 
   | succ _ ih =>
     simp only [half.G, half₂.G]
     exact ⟨ih.2, .succ ih.1⟩
-  | choice _ _ ihl ihr =>
+  | choice _ ih =>
     simp only [half.G, half₂.G]
-    exact ⟨.choice (fun u => (ihl u).1) (fun u => (ihr u).1),
-      .choice (fun u => (ihl u).2) (fun u => (ihr u).2)⟩
+    exact ⟨.choice (fun u => (ih u).1), .choice (fun u => (ih u).2)⟩
   | fail => exact ⟨.fail, .fail⟩
   | hole => exact ⟨N.L.narrow_mono h₁, N.L.narrow_mono h₂⟩
   | guard _ ih =>
@@ -315,7 +333,7 @@ theorem isZeroSum.MG_mono {k k' : N.L → Bool.L} (hk : ∀ z, k z ⊑ᵇ k' z) 
   | cut => exact .cut _
   | zero => exact .true
   | succ => exact .false
-  | choice _ _ ihl ihr => exact .choice ihl ihr
+  | choice _ ih => exact .choice ih
   | fail => exact .fail
   | hole => exact N.L.narrow_mono_b hk
   | guard _ ih => exact .guard ih
@@ -341,7 +359,7 @@ theorem ensure.G_mono {x x' : N.L} {k k' : Bool.L → N.L} (hx : x ⊑ x')
   | cut => exact .cut _
   | false => exact .fail
   | true => exact hx
-  | choice _ _ ihl ihr => exact .choice ihl ihr
+  | choice _ ih => exact .choice ih
   | fail => exact .fail
   | hole => exact Bool.L.narrow_mono_n hk
   | guard _ ih => exact .guard ih
@@ -366,8 +384,8 @@ theorem N.L.bindK_mono {b b' : N.L} (hb : b ⊑ b') :
   | cut => intro _ _ _ _ _; exact .cut _
   | zero => intro _ _ _ _ hk; exact hk _
   | succ _ ih => intro i bs _ _ hk; exact ih _ _ hk
-  | choice _ _ ihl ihr =>
-    intro i bs _ _ hk; exact .choice (fun u => ihl u i bs hk) (fun u => ihr u i bs hk)
+  | choice _ ih =>
+    intro i bs _ _ hk; exact .choice (fun u => ih u i bs hk)
   | fail => intro _ _ _ _ _; exact .fail
   | hole j =>
     intro i bs _ _ hk
@@ -382,8 +400,8 @@ theorem N.L.unifyZero_mono {b b' : N.L} (hb : b ⊑ b') :
   | cut => intro _ _ _ _; exact .cut _
   | zero => intro _ _ _ hk; exact hk _
   | succ => intro _ _ _ _; exact .fail
-  | choice _ _ ihl ihr =>
-    intro bs _ _ hk; exact .choice (fun u => ihl u bs hk) (fun u => ihr u bs hk)
+  | choice _ ih =>
+    intro bs _ _ hk; exact .choice (fun u => ih u bs hk)
   | fail => intro _ _ _ _; exact .fail
   | hole => intro _ _ _ hk; exact hk _
   | guard _ ih => intro bs _ _ hk; exact .guard (ih bs hk)
@@ -401,8 +419,8 @@ theorem N.L.unifySucc_mono {rec rec' : N.L → Binds → UnifyK → Bool.L} {a a
   | cut => intro _ _ _ _; exact .cut _
   | zero => intro _ _ _ _; exact .fail
   | succ h _ => intro bs _ _ hk; exact hrec h bs hk
-  | choice _ _ ihl ihr =>
-    intro bs _ _ hk; exact .choice (fun u => ihl u bs hk) (fun u => ihr u bs hk)
+  | choice _ ih =>
+    intro bs _ _ hk; exact .choice (fun u => ih u bs hk)
   | fail => intro _ _ _ _; exact .fail
   | hole j => intro bs _ _ hk; exact N.L.bindK_mono (.succ ha) j bs hk
   | guard _ ih => intro bs _ _ hk; exact .guard (ih bs hk)
@@ -412,8 +430,8 @@ theorem N.L.unifyK_mono {a a' : N.L} (ha : a ⊑ a') : RecMono (N.L.unifyK a) (N
   | cut => intro _ _ _ _ _ _ _; exact .cut _
   | zero => intro _ _ hb bs _ _ hk; exact N.L.unifyZero_mono hb bs hk
   | succ ha ih => intro _ _ hb bs _ _ hk; exact N.L.unifySucc_mono ih ha hb bs hk
-  | choice _ _ ihl ihr =>
-    intro _ _ hb bs _ _ hk; exact .choice (fun u => ihl u hb bs hk) (fun u => ihr u hb bs hk)
+  | choice _ ih =>
+    intro _ _ hb bs _ _ hk; exact .choice (fun u => ih u hb bs hk)
   | fail => intro _ _ _ _ _ _ _; exact .fail
   | hole i => intro _ _ hb bs _ _ hk; exact N.L.bindK_mono hb i bs hk
   | guard _ ih => intro _ _ hb bs _ _ hk; exact .guard (ih hb bs hk)
@@ -764,7 +782,7 @@ theorem add_hole (D : DecisionMap) {y : N.L} {w : Nat}
     simp only [N.L.probe] at hi
     rcases N.L.resolve_ofNat hi with ⟨hl, _⟩ | ⟨u', _, hu, _⟩
     · simp only [add.G, N.L.narrow, NonDet.choice, N.L.probe, hl, Decision.pick]
-      simp only [↓reduceIte, Nat.zero_add]
+      simp only [Nat.zero_add]
       cases m <;> exact hy
     · cases hu
   | succ u ih =>
@@ -778,7 +796,8 @@ theorem add_hole (D : DecisionMap) {y : N.L} {w : Nat}
       have h' := ih m' (i.child 0) (Nat.le_of_succ_le_succ hm)
         (by simp only [N.L.probe]; exact N.L.resolve_fuel D _ _ _ hr)
       simp only [add.G] at h'
-      simp only [↓reduceIte, add.L, add.G, N.L.probe]
+      simp only [List.getElem?_cons_succ, List.getElem?_cons_zero, ↓reduceIte, add.L, add.G,
+        N.L.probe]
       rw [h']
       rw [N.L.ofNat_succ_add]
       rfl
@@ -799,14 +818,13 @@ theorem add_G_value (D : DecisionMap) {y : N.L} {w : Nat}
     simp only [add.G, N.L.probe]
     rw [ih v' m (by omega) hx', N.L.ofNat_succ_add]
     rfl
-  | choice i ar l r ihl ihr =>
+  | choice i ars alts ih =>
     intro v m hm hx
     simp only [add.G, N.L.probe] at hx ⊢
     split at hx
     · cases hx
     · split at hx
-      · exact ihl () v m hm hx
-      · exact ihr () v m hm hx
+      · exact ih _ v m hm hx
       · cases hx
   | fail => intro v m _ hx; cases hx
   | hole i => intro v m hm hx; exact add_hole D hy v m i hm hx
@@ -846,14 +864,13 @@ theorem not_G_value (D : DecisionMap) (m : Nat) (x : Bool.L) :
   induction x with
   | false => intro b hx; cases b <;> first | rfl | cases hx
   | true => intro b hx; cases b <;> first | rfl | cases hx
-  | choice i ar l r ihl ihr =>
+  | choice i ars alts ih =>
     intro b hx
     simp only [not.G, Bool.L.probe] at hx ⊢
     split at hx
     · cases hx
     · split at hx
-      · exact ihl () b hx
-      · exact ihr () b hx
+      · exact ih _ b hx
       · cases hx
   | fail => intro b hx; cases hx
   | hole i =>
@@ -865,13 +882,13 @@ theorem not_G_value (D : DecisionMap) (m : Nat) (x : Bool.L) :
     · rename_i hl
       rw [hl]
       cases b
-      · simp only [Decision.pick, ↓reduceIte]; cases m <;> rfl
+      · simp only [Decision.pick]; cases m <;> rfl
       · cases hx
     · rename_i hl
       rw [hl]
       cases b
       · cases hx
-      · simp only [Decision.pick, ↓reduceIte]; cases m <;> rfl
+      · simp only [Decision.pick]; cases m <;> rfl
     · cases hx
   | guard g c x ih =>
     intro b hx
@@ -932,13 +949,14 @@ end KicsLean
 
 namespace KicsLean
 
-/-! ## E′. Theorem E quantifies over maps the search can build
+/-! ## E′. Theorem E over decision maps is false
 
 Theorem E as briefed quantifies over every decision map `D`. That is false: a map is just
 a list, and a list can hold a cyclic binding that no `addBind` would ever produce, under
 which `x =:= succ x` holds. The program `let x := free; guard (x =:= succ x); 1` is
-searched exhaustively with no answer, yet the cyclic map evaluates it to `1`. So `D` must
-range over maps built by `addBind` from the empty map (`Reference.Built`). -/
+searched exhaustively with no answer, yet the cyclic map evaluates it to `1`. Step 2c
+(doc/TASK-2c.md, G6) therefore defines `answers` over coherent valuations, under which
+`x =:= succ x` has no solution; theorem E is stated and proved in `Completeness.lean`. -/
 
 /-- `let x := free; guard (x =:= succ x); 1`. -/
 def cyclicGuard : Program N.L := fun n s =>
@@ -947,61 +965,12 @@ def cyclicGuard : Program N.L := fun n s =>
   ensure.L n (unify s₂ x (.succ x)) (N.L.ofNat 1)
 
 /-- Counterexample to theorem E over arbitrary maps: every round is exhaustive with no
-answer, but a cyclic map (`x ↦ succ _`, `0 :: x ↦ alias x`) evaluates the program to `1`. -/
+answer, but a cyclic map (`x ↦ succ _`, `arg 0 x ↦ alias x`) evaluates the program to `1`. -/
 theorem theoremE_arbitrary_map_counterexample :
     (searchAt cyclicGuard 3 10).flags = Flags.none ∧
     (searchAt cyclicGuard 3 10).answers.length = 0 ∧
-    Outcome.toNat? (eval [(.prog [0, 0], .alias (.prog [0])), (.prog [0], .ctor 1 1)]
+    Outcome.toNat? (eval [(.arg 0 (.prog [0]), .alias (.prog [0])), (.prog [0], .ctor 1 1)]
       (cyclicGuard 3 Supply.root)) = some 1 := by
   decide
-
-/-- `v` is `a` with its open holes resolved through `D`: every `hole c` left in the
-answer `a` is replaced by what `D` resolves it to. `none` if a hole does not resolve. -/
-def N.L.instantiate (D : DecisionMap) : N.L → Option N.L
-  | .zero => some .zero
-  | .succ a => (N.L.instantiate D a).map .succ
-  | .hole c => match N.L.probe D (.hole c) with
-    | .value v => some v
-    | _ => none
-  | _ => none
-
-/-- `Dₐ` is contained in `D` up to canonical IDs: each of its bindings already holds in
-`D`, which is to say adding it leaves `D` unchanged. Two variables that `D` makes equal
-may still have different canonical IDs there (C2 keeps both decided entries), so the
-containment is judged by `addBind`, not by comparing entries. -/
-def Contained (Dₐ D : DecisionMap) : Prop := ∀ b ∈ Dₐ, D.addBind b = some D
-
-/-- **Theorem E, full statement (on `N.L`; not proved in this step).** For a program that
-refines with fuel, if round `n` is exhaustive, then for every larger fuel `m`, every map
-`D` the search can build and every value `v` of the program under `D`, some reported
-answer `(a, Dₐ)` has `Dₐ` contained in `D` and `v` is `a` resolved through `D`.
-
-`Refining.searchAt_stable` reduces it to round `n` itself (every later round has the same
-answers and flags), so what is missing is completeness of one exhaustive round, which
-needs the correctness of `addBinds` against `D` (most of theorem U). The quantifier is
-over built maps because over all maps the statement is false
-(`theoremE_arbitrary_map_counterexample`). -/
-def TheoremE (P : Refining N.L) (n : Nat) : Prop :=
-  (searchAt P.run n).flags.exhaustive = true →
-    ∀ m, n ≤ m → ∀ D, Reference.Built D → ∀ v, eval D (P.run m Supply.root) = .value v →
-      ∃ a ∈ (searchAt P.run n).answers, Contained a.map D ∧ N.L.instantiate D a.value = some v
-
-/-- The part of theorem E that is proved: the later rounds repeat round `n`, so
-`TheoremE` follows from completeness of each exhaustive round on its own fuel. -/
-theorem theoremE_of_round_complete (P : Refining N.L) (n : Nat)
-    (hcomplete : ∀ m D v, (searchAt P.run m).flags.exhaustive = true →
-      Reference.Built D → eval D (P.run m Supply.root) = .value v →
-        ∃ a ∈ (searchAt P.run m).answers, Contained a.map D ∧
-          N.L.instantiate D a.value = some v) :
-    TheoremE P n := by
-  intro hex m hm D hD v hv
-  have hc : (searchAt P.run n).flags.narrowingCut = false := by
-    simp only [Flags.exhaustive, Bool.and_eq_true, Bool.not_eq_true'] at hex
-    exact hex.1.1
-  have hs := Refining.searchAt_stable P defaultBudget hm hc
-  have hex' : (searchAt P.run m).flags.exhaustive = true := by rw [hs]; exact hex
-  obtain ⟨a, ha, h⟩ := hcomplete m D v hex' hD hv
-  rw [hs] at ha
-  exact ⟨a, ha, h⟩
 
 end KicsLean

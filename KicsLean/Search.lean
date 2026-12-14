@@ -9,21 +9,21 @@ Prototype step 2 (doc/TASK.md), corrected in step 2b (doc/TASK-2.md, C1–C5).
 * `eval D t` follows choices and holes through the decision map `D`, checks every
   guard against `D`, and normalises the value (no `choice`, `guard` or `cut` remains).
   Its result is an `Outcome` (B11).
-* `answers P v` is the denotation: some fuel and some map make `eval` produce `v` (L4).
+* The denotation `answers` is defined over valuations in `Meaning.lean` (G6).
 * `searchAt n P` explores `P n s₀` breadth-first over decision maps (B14) and
   `search k P` runs rounds at fuel 1, 2, 4, … below `k`, then `k` (B13, C5).
 
 **How the search walks the tree.** A search node is a decision map. Visiting it runs
 `probe D t`, which is `eval` with one more outcome: `assume i D'`, meaning that a guard's
 bindings are consistent with `D` but not yet in it, and `D'` is `D` with them added. On
-`need i ar` the node gets two children, `(i, ctor 0 ar.1) :: D` and
-`(i, ctor 1 ar.2) :: D`; on `assume i D'` it gets the one child `D'`. Each visit
+`need i ars` the node gets one child per branch, `(i, ctor k ars[k]) :: D` for
+`k < ars.length` (G1); on `assume i D'` it gets the one child `D'`. Each visit
 re-walks the tree from its root (restart at the search level), so an answer is reported
 only when `eval` itself returned it.
 
 **The decision map (C1–C3, D10).** Bindings are stored at canonical IDs. `canon` follows
-`alias` decisions at every prefix of a path, so the argument holes of an aliased
-variable are aliased too. `addBind` adds one binding:
+`alias` decisions at every level of an ID (`arg t i` canonicalises `i` first), so the
+argument holes of an aliased variable are aliased too. `addBind` adds one binding:
 
 * `ctor`: on an undecided canonical ID it is recorded; on a decided one the constructor
   index and arity must agree.
@@ -52,21 +52,21 @@ namespace DecisionMap
 /-- Raw lookup. -/
 def lookup (D : DecisionMap) (i : ID) : Option Decision := List.lookup i D
 
-/-- Follow an alias at path `r` using `rec` for the target, if `r` is aliased. -/
-def canonLook (D : DecisionMap) (rec : Path → Path) (r : Path) : Path :=
-  match D.lookup (.prog r) with
-  | some (.alias j) => rec j.path
+/-- Follow an alias at `r` using `rec` for the target, if `r` is aliased. -/
+def canonLook (D : DecisionMap) (rec : ID → ID) (r : ID) : ID :=
+  match D.lookup r with
+  | some (.alias j) => rec j
   | _ => r
 
 /-- One level of canonicalisation: canonicalise the parent first, then this node. -/
-def canonStep (D : DecisionMap) (rec : Path → Path) : Path → Path
-  | [] => canonLook D rec []
-  | k :: q => canonLook D rec (k :: canonStep D rec q)
+def canonStep (D : DecisionMap) (rec : ID → ID) : ID → ID
+  | .prog p => canonLook D rec (.prog p)
+  | .arg t i => canonLook D rec (.arg t (canonStep D rec i))
 
 /-- Canonicalisation with a bound on the number of alias steps. -/
-def canonF (D : DecisionMap) : Nat → Path → Path
-  | 0, p => p
-  | f + 1, p => canonStep D (canonF D f) p
+def canonF (D : DecisionMap) : Nat → ID → ID
+  | 0, i => i
+  | f + 1, i => canonStep D (canonF D f) i
 
 /-- Whether the map holds any alias. -/
 def hasAlias (D : DecisionMap) : Bool :=
@@ -78,7 +78,7 @@ def hasAlias (D : DecisionMap) : Bool :=
 (`addBind`), so `D.length + 1` alias steps suffice. Without aliases every ID is its own
 representative, which skips the walk. -/
 def canon (D : DecisionMap) (i : ID) : ID :=
-  if D.hasAlias then .prog (canonF D (D.length + 1) i.path) else i
+  if D.hasAlias then canonF D (D.length + 1) i else i
 
 /-- The decision for the canonical representative of `i`. -/
 def decision (D : DecisionMap) (i : ID) : Option Decision := D.lookup (D.canon i)
@@ -176,17 +176,12 @@ def checkConstraint (D : DecisionMap) : Constraint → Check
         | [] => .ok
   | .atom _ => .bad
 
-/-- A branch of a binary `choice`. -/
-inductive Branch where
-  | left
-  | right
-
-/-- How a decided `choice` with arities `ar` continues; `none` if the decision does not
-fit the choice (fail). -/
-def Decision.pick (ar : Arities) : Decision → Option Branch
-  | .ctor 0 a => if a = ar.1 then some .left else none
-  | .ctor 1 a => if a = ar.2 then some .right else none
-  | _ => none
+/-- Which branch of a decided `choice` with arities `ars` to follow: `ctor k a` selects
+branch `k` when `k < ars.length` and `ars[k] = a`; `none` if the decision does not fit
+the choice (fail). -/
+def Decision.pick (ars : List Nat) : Decision → Option Nat
+  | .ctor k a => if ars[k]? = some a then some k else none
+  | .alias _ => none
 
 /-! ## Outcomes (B11) -/
 
@@ -203,7 +198,7 @@ inductive Probe (α : Type) where
   | value (v : α)
   | fail
   | cut
-  | need (i : ID) (ar : Arities)
+  | need (i : ID) (ars : List Nat)
   | assume (i : ID) (D' : DecisionMap)
 
 namespace Probe
@@ -213,7 +208,7 @@ def map {α β : Type} (f : α → β) : Probe α → Probe β
   | value v => value (f v)
   | fail => fail
   | cut => cut
-  | need i ar => need i ar
+  | need i ars => need i ars
   | assume i D' => assume i D'
 
 /-- Combine two probes left to right. -/
@@ -221,7 +216,7 @@ def seq2 {α β γ : Type} (f : α → β → γ) : Probe α → Probe β → Pr
   | value a, pb => pb.map (f a)
   | fail, _ => fail
   | cut, _ => cut
-  | need i ar, _ => need i ar
+  | need i ars, _ => need i ars
   | assume i D', _ => assume i D'
 
 /-- Forget what only the search needs: a missing binding is an undecided ID. -/
@@ -259,13 +254,12 @@ def resolve (D : DecisionMap) : Nat → ID → Probe N.L
 def probe (D : DecisionMap) : N.L → Probe N.L
   | .zero => .value .zero
   | .succ x => (probe D x).map .succ
-  | .choice i ar l r =>
+  | .choice i ars alts =>
     let c := D.canon i
     match D.lookup c with
-    | none => .need c ar
-    | some d => match d.pick ar with
-      | some .left => probe D (l ())
-      | some .right => probe D (r ())
+    | none => .need c ars
+    | some d => match d.pick ars with
+      | some k => probe D (alts k)
       | none => .fail
   | .fail => .fail
   | .hole i => resolve D (D.length + 1) i
@@ -294,13 +288,12 @@ def resolve (D : DecisionMap) (i : ID) : Probe Bool.L :=
 def probe (D : DecisionMap) : Bool.L → Probe Bool.L
   | .false => .value .false
   | .true => .value .true
-  | .choice i ar l r =>
+  | .choice i ars alts =>
     let c := D.canon i
     match D.lookup c with
-    | none => .need c ar
-    | some d => match d.pick ar with
-      | some .left => probe D (l ())
-      | some .right => probe D (r ())
+    | none => .need c ars
+    | some d => match d.pick ars with
+      | some k => probe D (alts k)
       | none => .fail
   | .fail => .fail
   | .hole i => resolve D i
@@ -336,13 +329,12 @@ instance. -/
 def probe (D : DecisionMap) : List.L α → Probe (List.L α)
   | .nil => .value .nil
   | .cons h t => Probe.seq2 List.L.cons (Normalize.probe D h) (probe D t)
-  | .choice i ar l r =>
+  | .choice i ars alts =>
     let c := D.canon i
     match D.lookup c with
-    | none => .need c ar
-    | some d => match d.pick ar with
-      | some .left => probe D (l ())
-      | some .right => probe D (r ())
+    | none => .need c ars
+    | some d => match d.pick ars with
+      | some k => probe D (alts k)
       | none => .fail
   | .fail => .fail
   | .hole i => resolve D (D.length + 1) i
@@ -355,6 +347,42 @@ def probe (D : DecisionMap) : List.L α → Probe (List.L α)
 end List.L
 
 instance {α : Type} [Normalize α] [NonDet α] : Normalize (List.L α) := ⟨List.L.probe⟩
+
+namespace Color.L
+
+/-- Resolve a hole through the map. -/
+def resolve (D : DecisionMap) (i : ID) : Probe Color.L :=
+  let c := D.canon i
+  match D.lookup c with
+  | none => .value (.hole c)
+  | some (.ctor 0 0) => .value .red
+  | some (.ctor 1 0) => .value .green
+  | some (.ctor 2 0) => .value .blue
+  | some _ => .fail
+
+/-- Evaluate one step of the search: structural on the term. -/
+def probe (D : DecisionMap) : Color.L → Probe Color.L
+  | .red => .value .red
+  | .green => .value .green
+  | .blue => .value .blue
+  | .choice i ars alts =>
+    let c := D.canon i
+    match D.lookup c with
+    | none => .need c ars
+    | some d => match d.pick ars with
+      | some k => probe D (alts k)
+      | none => .fail
+  | .fail => .fail
+  | .hole i => resolve D i
+  | .guard _ c x => match checkConstraint D c with
+    | .ok => probe D x
+    | .bad => .fail
+    | .missing j D' => .assume j D'
+  | .cut => .cut
+
+end Color.L
+
+instance : Normalize Color.L := ⟨Color.L.probe⟩
 
 namespace Pair.L
 
@@ -373,13 +401,12 @@ def resolve (D : DecisionMap) (i : ID) : Probe (Pair.L α β) :=
 /-- Evaluate one step of the search. -/
 def probe (D : DecisionMap) : Pair.L α β → Probe (Pair.L α β)
   | .mk a b => Probe.seq2 Pair.L.mk (Normalize.probe D a) (Normalize.probe D b)
-  | .choice i ar l r =>
+  | .choice i ars alts =>
     let c := D.canon i
     match D.lookup c with
-    | none => .need c ar
-    | some d => match d.pick ar with
-      | some .left => probe D (l ())
-      | some .right => probe D (r ())
+    | none => .need c ars
+    | some d => match d.pick ars with
+      | some k => probe D (alts k)
       | none => .fail
   | .fail => .fail
   | .hole i => resolve D i
@@ -402,11 +429,6 @@ def eval {α : Type} [Normalize α] (D : DecisionMap) (t : α) : Outcome α :=
 
 /-- A program: fuel and supply to a lifted value. -/
 abbrev Program (α : Type) := Nat → Supply → α
-
-/-- The denotation of a program: `v` is an answer when some fuel and some decision map
-make `eval` produce it, at the root supply. -/
-def answers {α : Type} [Normalize α] (P : Program α) (v : α) : Prop :=
-  ∃ n D, eval D (P n Supply.root) = .value v
 
 /-- A program that refines with fuel: `P n s ⊑ P m s` whenever `n ≤ m` (C5, theorem E).
 Programs built from lifted functions satisfy it by their argument-monotone lemmas. -/
@@ -453,9 +475,15 @@ structure Result (α : Type) where
   /-- Search nodes visited: one `probe` each. -/
   nodes : Nat
 
-/-- The children of a search node with the given probe. -/
+/-- The maps of the branches `k, k + 1, …` of an undecided choice `i` with arities `ars`. -/
+def branchMaps (i : ID) (D : DecisionMap) : Nat → List Nat → List DecisionMap
+  | _, [] => []
+  | k, a :: ars => ((i, .ctor k a) :: D) :: branchMaps i D (k + 1) ars
+
+/-- The children of a search node with the given probe: one per branch of an undecided
+choice (G1), or the map a guard's bindings extend it to. -/
 def children {α : Type} (D : DecisionMap) : Probe α → List DecisionMap
-  | .need i ar => [(i, .ctor 0 ar.1) :: D, (i, .ctor 1 ar.2) :: D]
+  | .need i ars => branchMaps i D 0 ars
   | .assume _ D' => [D']
   | _ => []
 
@@ -543,8 +571,12 @@ def Refining.search {α : Type} [Normalize α] [ApproxOrder α] (P : Refining α
 Kept out of `Core` and `Lifted`, whose definitions must be axiom-free (string functions
 from Lean core use `propext`). -/
 
-instance : ToString ID where
-  toString i := "_" ++ String.intercalate "." ((i.path.reverse).map toString)
+/-- Display an ID: `_p₁.p₂…` for a program ID, with `.t` appended per argument level. -/
+def ID.render : ID → String
+  | .prog p => "_" ++ String.intercalate "." ((p.reverse).map toString)
+  | .arg t i => ID.render i ++ "." ++ toString t
+
+instance : ToString ID := ⟨ID.render⟩
 
 namespace N.L
 
@@ -557,7 +589,7 @@ def render : N.L → String
   | .hole i => toString i
   | .fail => "fail"
   | .cut => "cut"
-  | .choice i _ _ _ => "choice " ++ toString i
+  | .choice i _ _ => "choice " ++ toString i
   | .guard g _ x => "guard " ++ toString g ++ " " ++ render x
 
 end N.L
@@ -571,7 +603,7 @@ def render : Bool.L → String
   | .hole i => toString i
   | .fail => "fail"
   | .cut => "cut"
-  | .choice i _ _ _ => "choice " ++ toString i
+  | .choice i _ _ => "choice " ++ toString i
   | .guard g _ x => "guard " ++ toString g ++ " " ++ render x
 
 end Bool.L

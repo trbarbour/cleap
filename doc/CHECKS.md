@@ -8,7 +8,7 @@ How the KicsLean package is built and which automated checks guard it, each trac
 | --- | --- | --- |
 | Toolchain | `lean-toolchain` pins `leanprover/lean4:v4.25.0` | TASK "Inputs and environment" |
 | Dependencies | None; Lean core only | TASK "Inputs and environment" |
-| Library `KicsLean` | Modules `Core`, `Lifted`, `Order`, `Search`, `Reference`, `Proofs`, `Tests` (`Order` and `Reference` added in step 2b, TASK-2.md); the root module imports all of them, so `lake build` runs the `#guard` tests | TASK "Layout", AC 1 |
+| Library `KicsLean` | Modules `Core`, `Lifted`, `Order`, `Search`, `Meaning`, `WellScoped`, `Agreement`, `Invariants`, `Unification`, `Reference`, `Proofs`, `Completeness`, `Tests` (`Order` and `Reference` added in step 2b, TASK-2.md; `Meaning`, `WellScoped`, `Agreement`, `Invariants`, `Unification` and `Completeness` in step 2c, TASK-2c.md); the root module imports all of them, so `lake build` runs the `#guard` tests | TASK "Layout", AC 1 |
 | Executable `bench` | Root `Bench.lean`, for M1 and M2 | TASK "Layout", "Measurements" |
 | Executable `audit` | Root `Audit/Main.lean`; Lake's `testDriver`, so `lake test` runs it | C3 below |
 | Library `AuditFixtures` | Deliberately bad declarations; not a default target | C4 below |

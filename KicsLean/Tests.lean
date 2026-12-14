@@ -58,7 +58,7 @@ def T6 : Program N.L := fun n s =>
 
 /-- T7: `not (choice i true false)`, written with `choice` directly. -/
 def T7 : Program Bool.L := fun n s =>
-  not.L n (.choice s.id (0, 0) (fun _ => .true) (fun _ => .false))
+  not.L n (.choice s.id [0, 0] fun | 0 => .true | 1 => .false | _ => .fail)
 
 /-! ## Helpers -/
 
@@ -373,13 +373,13 @@ def mapAfter : List Bool.L → Option DecisionMap
     D.addBinds (← bindsOf u)
 
 -- U7 fails by the occurs check, not by `resolve` running out of fuel: the bindings are
--- `x ↦ succ _`, `0 :: x ↦ alias x`; the second is rejected by `addBinds` itself (the
+-- `x ↦ succ _`, `arg 0 x ↦ alias x`; the second is rejected by `addBinds` itself (the
 -- `ctor` binding alone is accepted), and at that point `occurs` reports the cycle.
 #guard
   let x : N.L := free [7]
   match bindsOf (unify [] x (.succ x)) with
   | some [b₁, b₂] => match DecisionMap.addBinds [] [b₁] with
-    | some D => D.addBinds [b₂] == none && D.occurs (D.canon (ID.prog [0, 7])) (.prog [7])
+    | some D => D.addBinds [b₂] == none && D.occurs (D.canon (.arg 0 (.prog [7]))) (.prog [7])
     | none => false
   | _ => false
 
@@ -651,5 +651,179 @@ def L3 : Program N.L := fun n _ => first.L n (.cons (num 1) .fail)
 #guard
   let r := searchAt (fun n s => first.L n (free s : List.L N.L)) 1
   r.answers.length == 1 && r.flags == .none
+
+/-! ## Step 2c (doc/TASK-2c.md): N1–N3, W4–W6, V1, U12 -/
+
+/-- A colour answer. -/
+def colorOf : Color.L → Option Color
+  | .red => some .red
+  | .green => some .green
+  | .blue => some .blue
+  | _ => none
+
+/-- N1: `let c := free; guard (isRed c =:= false); c` on the three-constructor `Color.L`. -/
+def N1 : Program Color.L := fun n s =>
+  let (s₁, s₂) := Supply.split s
+  let c : Color.L := free s₁
+  ensure.L n (unify s₂ (isRed.L n c) .false) c
+
+-- N1: green and blue, exhaustive, from fuel 1 (one narrowing); cut at fuel 0.
+#guard (List.range' 1 5).all fun n =>
+  let r := searchAt N1 n
+  r.answers.map (colorOf ·.value) == [some .green, some .blue] && r.flags == .none
+#guard (searchAt N1 0).answers.isEmpty && (searchAt N1 0).flags == Flags.cut
+
+/-- N2: `let p := free; guard (fst p =:= 1); p` on `Pair.L N.L N.L`. -/
+def N2 : Program (Pair.L N.L N.L) := fun n s =>
+  let (s₁, s₂) := Supply.split s
+  let p : Pair.L N.L N.L := free s₁
+  ensure.L n (unify s₂ (fst.L n p) (num 1)) p
+
+-- N2: one answer `(1, _)`, exhaustive, from fuel 1 (one-branch narrowing of the pair).
+#guard (List.range' 1 5).all fun n =>
+  let r := searchAt N2 n
+  r.flags == .none && match r.answers with
+    | [a] => match a.value with
+      | .mk x (.hole _) => x.toNat? == some 1
+      | _ => false
+    | _ => false
+
+-- N3: P1 `let x := coin; (x, x)` and P3 `(coin, coin)` after G1, as before.
+#guard (List.range 6).all fun n =>
+  pairs (searchAt P1 n) == some [(0, 0), (1, 1)] &&
+  pairs (searchAt P3 n) == some [(0, 0), (0, 1), (1, 0), (1, 1)]
+
+/-! ### W4–W6: well-scoped maps -/
+
+/-- Two root variables. -/
+def wx : ID := .prog [7]
+/-- Two root variables. -/
+def wy : ID := .prog [8]
+
+-- W4: the three ill-scoped maps of the brief are rejected.
+#guard !DecisionMap.wellScoped [(.arg 0 wx, .ctor 0 0)]
+#guard !DecisionMap.wellScoped [(.arg 0 wx, .ctor 0 0), (wx, .alias wy), (wy, .ctor 1 1),
+  (.arg 0 wy, .ctor 1 1), (.arg 0 (.arg 0 wy), .ctor 0 0)]
+#guard !DecisionMap.wellScoped [(wx, .alias (.arg 0 wx))]
+-- … and so are aliases to the argument of an undecided or nullary variable, out-of-range
+-- arguments, and entries below an alias (REVIEW-2B, 5.1).
+#guard !DecisionMap.wellScoped [(wx, .alias (.arg 0 wy))]
+#guard !DecisionMap.wellScoped [(wy, .ctor 0 0), (wx, .alias (.arg 0 wy))]
+#guard !DecisionMap.wellScoped [(wy, .ctor 1 1), (wx, .alias (.arg 1 wy))]
+#guard !DecisionMap.wellScoped [(.arg 0 wx, .ctor 0 0), (wx, .alias wy), (wy, .ctor 1 1)]
+-- A cycle through an argument edge, and duplicate keys.
+#guard !DecisionMap.wellScoped [(.arg 0 wx, .alias wx), (wx, .ctor 1 1)]
+#guard !DecisionMap.wellScoped [(wx, .ctor 0 0), (wx, .ctor 1 1)]
+-- Legitimate maps: a decided variable with a decided argument, aliases into in-scope
+-- arguments, and a merge (`x`, `y` decided, arguments aliased).
+#guard DecisionMap.wellScoped [(.arg 0 wx, .ctor 0 0), (wx, .ctor 1 1)]
+#guard DecisionMap.wellScoped [(.prog [9], .alias (.arg 0 wx)), (wx, .ctor 1 1)]
+#guard DecisionMap.wellScoped [(.arg 0 wx, .alias (.arg 0 wy)), (wy, .ctor 1 1),
+  (wx, .ctor 1 1)]
+
+/-- Every answer map of a round is well-scoped. -/
+def allScoped {α : Type} (r : Result α) : Bool := r.answers.all (·.map.wellScoped)
+
+-- W5: every answer map of every other test is well-scoped.
+#guard (List.range 9).all fun n =>
+  [T1, T2, T3, T4, T5a, T5b, T6, X1, X2, X3, X4, U1.prog, U2.prog, U3.prog, U4.prog,
+    U7.prog, U9a.prog, U9b.prog, L1, L2, L3].all fun P => allScoped (searchAt P n)
+#guard (List.range 6).all fun n =>
+  allScoped (searchAt T7 n) && allScoped (searchAt X5 n) && allScoped (searchAt X6 n) &&
+  allScoped (searchAt U5.prog n) && allScoped (searchAt U6.prog n) &&
+  allScoped (searchAt U8.prog n) && allScoped (searchAt P1 n) && allScoped (searchAt P2 n) &&
+  allScoped (searchAt P3 n) && allScoped (searchAt N1 n) && allScoped (searchAt N2 n)
+#guard [0, 1, 2, 4].all fun n => perms3.all fun p =>
+  allScoped (searchAt (U1.prog p) n) && allScoped (searchAt (U2.prog p) n) &&
+  allScoped (searchAt (U5.prog p) n) && allScoped (searchAt (U6.prog p) n)
+
+-- W6: the counterexample to `UnifySpec`. `[(arg 0 x, ctor 0 0)]` is not well-scoped, and
+-- binding `x` to 2 on it fails. The bindings themselves are parent-first, hence
+-- well-scoped by G9 (the earlier binding decides `x`): it is the map that is ill-scoped.
+#guard
+  let D : DecisionMap := [(.arg 0 wx, .ctor 0 0)]
+  match Reference.bindsOf (.hole wx) (num 2) with
+  | some bs => D.addBinds bs == none && !D.wellScoped && D.bindsWSB [] bs
+  | none => false
+
+/-! ### V1: `eval` agrees with `sem` on valuations satisfying the answer maps -/
+
+/-- A valuation built from a map: each ID gets the term its canonical ID is decided to,
+with argument terms built the same way, and the nullary constructor `fill` where nothing
+is decided. Coherent on well-scoped maps. -/
+def buildF (D : DecisionMap) (fill : Nat) : Nat → ID → GTerm
+  | 0, _ => .app fill []
+  | f + 1, i =>
+    let c := D.canon i
+    match D.lookup c with
+    | some (.ctor k a) => .app k ((List.range a).map fun t => buildF D fill f (.arg t c))
+    | _ => .app fill []
+
+/-- The valuation of `buildF`. -/
+def valOf (D : DecisionMap) (fill : Nat) : Valuation := buildF D fill (D.length + 2)
+
+/-- V1 on one round: for every reported `(a, D)` and the valuations with fill 0 and 1,
+`σ ⊨ D` and `sem σ (P n s₀) = sem σ a`; with fill 0 the instance exists. -/
+def agreesAt {α β : Type} [Normalize α] [Semantics α β] [DecidableEq β] (P : Program α)
+    (n : Nat) : Bool :=
+  (searchAt P n).answers.all fun a =>
+    [0, 1].all (fun fill =>
+      let σ := valOf a.map fill
+      satB σ a.map &&
+        decide (Semantics.sem σ (P n Supply.root) = Semantics.sem σ a.value)) &&
+    match Semantics.sem (valOf a.map 0) a.value with
+    | .value _ => true
+    | _ => false
+
+#guard (List.range 7).all fun n =>
+  [T1, T2, T3, T4, U1.prog, U2.prog, U3.prog, U4.prog, U7.prog, U9a.prog, U9b.prog].all
+    fun P => agreesAt P n
+#guard (List.range 5).all fun n =>
+  agreesAt U5.prog n && agreesAt U6.prog n && agreesAt U8.prog n && agreesAt T7 n &&
+  agreesAt N1 n && agreesAt N2 n && agreesAt X6 n
+-- The non-vacuity of V1: T4 at fuel 5 reports `2`, and under its map `sem` gives 2.
+#guard (searchAt T4 5).answers.all fun a =>
+  N.L.sem (valOf a.map 0) (T4 5 Supply.root) == .value 2
+
+/-! ### U12: ill-scoped binding sequences are negative cases -/
+
+/-- Ill-scoped binding sequences: an argument bound before (or without) its parent, an
+alias into an undecided variable's argument, and the step 2b counterexamples. -/
+def illScoped : List Binds :=
+  let xs := [100, 101, 102].map fun p => ID.prog [p]
+  (xs.flatMap fun x => xs.flatMap fun y =>
+    [[(.arg 0 x, .ctor 0 0)],
+     [(.arg 0 x, .ctor 0 0), (x, .ctor 1 1)],
+     [(.arg 0 x, .ctor 1 1), (x, .alias y)],
+     [(x, .alias (.arg 0 y))],
+     [(y, .ctor 0 0), (x, .alias (.arg 0 y))],
+     [(x, .ctor 1 1), (.arg 1 x, .ctor 0 0)]]) ++
+  [Reference.illScopedBinds, [(wx, .alias (.arg 0 wx))]]
+
+-- U12: `bindsWSB` flags every ill-scoped sequence (so the reference comparison, which
+-- assumes scoped input, is not run on them) …
+#guard illScoped.length == 56
+#guard illScoped.all fun bs => !DecisionMap.bindsWSB [] [] bs
+-- … where `addBinds` accepts one and its result is ill-scoped, `wellScoped` flags that
+-- too, except when a later binding happens to decide the parent first used (as in
+-- `arg 0 x ↦ 0; x ↦ succ _`), which leaves a legitimate map.
+#guard illScoped.all fun bs => match DecisionMap.addBinds [] bs with
+  | some D => !D.wellScoped || (bs.length == 2 && bs.any (·.2 == .ctor 1 1))
+  | none => true
+-- … and every binding sequence that U11 compares is well-scoped at each step.
+/-- Each step of a sequence of plain unifications is well-scoped for the map so far. -/
+def stepsScoped : List Bool.L → Option DecisionMap
+  | [] => some []
+  | u :: us => do
+    let D ← stepsScoped us
+    let bs ← bindsOf u
+    if D.bindsWSB [] bs then D.addBinds bs else none
+
+#guard (eqnsN 4).all fun e => (stepsScoped [e.real]).isSome == (mapAfter [e.real]).isSome
+#guard (eqnsL 4).all fun e => (stepsScoped [e.real]).isSome == (mapAfter [e.real]).isSome
+#guard (sample pool 1000).all fun es =>
+  let us := (es.map (·.real)).reverse
+  (stepsScoped us).isSome == (mapAfter us).isSome &&
+  ((mapAfter us).map DecisionMap.wellScoped).getD true
 
 end KicsLean.Tests
