@@ -1,0 +1,88 @@
+import Experiments.Meta.Ext
+
+/-!
+# Experiments.Meta.Audit: generated declarations are structural and axiom-free
+
+The mechanical check required by TASK-3x ("Rules", acceptance criterion 3). For each
+declaration that a generator recorded in `generatedExt`:
+
+* G1: it is a definition, not `unsafe`, not partial, not `@[implemented_by]`, not `@[extern]`;
+* G2: neither it nor any declaration of this package it depends on uses `WellFounded.fix`,
+  `WellFounded.fixF` or `Lean.Order.fix` (well-founded recursion, `partial_fixpoint`), so the
+  recursion is structural (L3, D3);
+* G3: it depends on no axiom at all (L9; the brief's "no axioms").
+
+Lean's own auxiliaries of a generated declaration (`match_1`, `brecOn` uses) are in the
+package and are covered by G2 and G3 through the dependency walk.
+-/
+
+open Lean Elab Command Meta
+
+namespace Exp.Meta
+
+/-- Constants that mark non-structural recursion. -/
+def nonStructural : List Name := [``WellFounded.fix, ``WellFounded.fixF, `Lean.Order.fix]
+
+/-- Whether `n` was declared by this package (an `Experiments` module or the current one). -/
+def inPackage (env : Environment) (n : Name) : Bool :=
+  match env.getModuleIdxFor? n with
+  | none => true
+  | some idx => match env.header.moduleNames[idx.toNat]? with
+    | some m => (`Experiments).isPrefixOf m
+    | none => false
+
+/-- The violations of one declaration. -/
+def auditDecl (n : Name) : CoreM (List String) := do
+  let env ← getEnv
+  let some ci := env.find? n | return [s!"{n}: not declared"]
+  let mut out : List String := []
+  -- G1.
+  unless ci matches .defnInfo _ do out := s!"G1 {n}: not a definition" :: out
+  if ci.isUnsafe then out := s!"G1 {n}: unsafe" :: out
+  if ci.isPartial then out := s!"G1 {n}: partial" :: out
+  if (Compiler.getImplementedBy? env n).isSome then out := s!"G1 {n}: implemented_by" :: out
+  if isExtern env n then out := s!"G1 {n}: extern" :: out
+  -- G2: walk the package's declarations reachable from `n`.
+  let mut seen : NameSet := {}
+  let mut todo := [n]
+  let mut bad : NameSet := {}
+  while !todo.isEmpty do
+    let m := todo.head!
+    todo := todo.tail!
+    if seen.contains m then continue
+    seen := seen.insert m
+    let some mi := env.find? m | continue
+    for c in mi.getUsedConstantsAsSet.toList do
+      if nonStructural.contains c then bad := bad.insert m
+      if inPackage env c && !seen.contains c then todo := c :: todo
+  unless bad.isEmpty do
+    out := s!"G2 {n}: well-founded recursion in {bad.toList}" :: out
+  -- G3.
+  let axs ← collectAxioms n
+  unless axs.isEmpty do out := s!"G3 {n}: depends on axioms {axs.toList}" :: out
+  return out.reverse
+
+/-- Audits `names`; logs one line per violation and returns how many there were. -/
+def auditNames (names : Array Name) : CommandElabM Nat := do
+  let mut count := 0
+  for n in names do
+    for v in ← liftCoreM (auditDecl n) do
+      logError v
+      count := count + 1
+  return count
+
+/-- `#audit_generated`: audits every recorded generated declaration; an error fails the build.
+It also fails when nothing was recorded, so a broken record cannot pass vacuously. -/
+elab "#audit_generated" : command => do
+  let names := generatedExt.getState (← getEnv)
+  if names.isEmpty then throwError "audit: no generated declarations recorded"
+  let bad ← auditNames names
+  if bad == 0 then
+    logInfo m!"audit: {names.size} generated declarations, structural and axiom-free"
+
+/-- `#audit_decls f g …`: the same checks on named declarations (for the self-test). -/
+elab "#audit_decls " ids:ident* : command => do
+  let names ← ids.mapM fun id => liftTermElabM <| realizeGlobalConstNoOverloadWithInfo id
+  let _ ← auditNames names
+
+end Exp.Meta

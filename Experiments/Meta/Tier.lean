@@ -19,13 +19,17 @@ open Lean Elab Command
 
 namespace Exp.Meta
 
-/-- Records `tier` for `src`, refusing to change an existing declaration (D20). -/
-def declareTier (src : Name) (tier : Tier) : CommandElabM Unit := do
-  match findIn tierExt (← getEnv) src with
-  | some t =>
+/-- Refuses to change an existing tier declaration (D20). -/
+def checkTier (src : Name) (tier : Tier) : CommandElabM Unit := do
+  if let some t := findIn tierExt (← getEnv) src then
     unless t == tier do
       throwError "logic: `{src}` is already declared {repr t}; a tier is not changed silently (D20)"
-  | none => modifyEnv fun env => tierExt.addEntry env (src, tier)
+
+/-- Records `tier` for `src` (after `checkTier`). -/
+def declareTier (src : Name) (tier : Tier) : CommandElabM Unit := do
+  checkTier src tier
+  if (findIn tierExt (← getEnv) src).isNone then
+    modifyEnv fun env => tierExt.addEntry env (src, tier)
 
 syntax (name := logicDerive) "logic " &"derive " ident : command
 syntax (name := logicRigid) "logic " &"rigid " ident : command
@@ -33,9 +37,11 @@ syntax (name := logicTierCmd) "#logic_tier " ident : command
 
 @[command_elab logicDerive] def elabLogicDerive : CommandElab := fun stx => do
   let src ← resolveLogicName ⟨stx[2]⟩
-  declareTier src .derive
+  checkTier src .derive
   liftGroup src
-  -- The rest of a mutual group shares the declaration.
+  -- Recorded only when the lift succeeded; the rest of a mutual group shares it.
+  if (findIn liftedFunExt (← getEnv) src).isNone then return
+  declareTier src .derive
   if let some info := Structural.eqnInfoExt.find? (← getEnv) src then
     for n in info.declNames do declareTier n .derive
 

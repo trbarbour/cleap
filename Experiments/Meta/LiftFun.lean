@@ -709,6 +709,8 @@ def publicName (env : Environment) (src : Name) : Name :=
 /-- Lifts `src` and its mutual group. Returns the generated commands and the recorded entries. -/
 def liftGroupM (src : Name) : LiftM (Array (Name × LiftedFun)) := do
   let env ← getEnv
+  if (WF.eqnInfoExt.find? env src).isSome then
+    throwError "lift: `{src}` uses well-founded recursion; tier 1 needs structural recursion (D20: use `logic rigid {src}`)"
   let (names, eqn?) := match Structural.eqnInfoExt.find? env src with
     | some info => (info.declNames, some info)
     | none => (#[src], none)
