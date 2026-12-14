@@ -113,8 +113,12 @@ def noLiftError {α : Type} (c : Name) : LiftM α := do
 /-! ## Analysis -/
 
 /-- Whether an expression might use a supply site: a placeholder, a lifted function that takes
-a supply, or an application of a function value (D11, D27). An over-approximation. -/
-def needsSupplyExpr (env : Environment) (closures : FVarIdSet) (e : Expr) : Bool :=
+a supply, an application of a function value (D11, D27), or a call of a known function with
+more arguments than its first lambda group takes, since the extra ones apply the function value
+it returns. `arities` gives the group arity of the members of the group being lifted, which are
+not recorded yet. An over-approximation. -/
+def needsSupplyExpr (env : Environment) (arities : NameMap Nat) (closures : FVarIdSet) (e : Expr) :
+    Bool :=
   (e.find? fun sub => match sub with
     | .const c _ =>
       c == ``Logic.choice || c == ``Logic.free ||
@@ -122,7 +126,18 @@ def needsSupplyExpr (env : Environment) (closures : FVarIdSet) (e : Expr) : Bool
     | .app .. =>
       match sub.getAppFn.consumeMData with
       | .fvar fid => !closures.contains fid
-      | .const .. => false
+      | .const c _ =>
+        let arity? : Option Nat := match findIn liftedFunExt env c with
+          | some lf => some lf.groupArity
+          | none => match arities.find? c with
+            | some a => some a
+            | none => match env.find? c with
+              | some (.ctorInfo cv) => some (cv.numParams + cv.numFields)
+              | _ =>
+                if c == ``Logic.choice then some 4
+                else if c == ``Logic.failed || c == ``Logic.free then some 2
+                else none
+        arity?.any (sub.getAppNumArgs > ·)
       | _ => true
     | _ => false).isSome
 
@@ -252,8 +267,10 @@ partial def siteSupply (ctx : BodyCtx) : LiftM Term := do
 
 /-- A partial application: binds the arguments it has (D27), then builds a function value over
 the missing explicit binders of `ty` (the callee's type, already instantiated with the given
-arguments), whose innermost body is `mk sₙ args`. -/
-partial def partialApp (ctx : BodyCtx) (given : Array (Expr × Bool)) (ty : Expr)
+arguments), whose innermost body is `mk sₙ args`. Only the `missing` binders the callee's
+first lambda group still needs are abstracted; a function value it returns is left intact, so
+that the sharing set up when the group is applied is kept (D27). -/
+partial def partialApp (ctx : BodyCtx) (given : Array (Expr × Bool)) (ty : Expr) (missing : Nat)
     (mk : Option Term → Array Term → LiftM Term) : LiftM Term := do
   let mut binds : Array (Ident × Term × Term) := #[]
   let mut args' : Array Term := #[]
@@ -267,7 +284,7 @@ partial def partialApp (ctx : BodyCtx) (given : Array (Expr × Bool)) (ty : Expr
       binds := binds.push (← localIdent x, ← liftTy aTy, ← liftExpr ctx a)
       args' := args'.push (← localIdent x)
   -- The missing binders.
-  let missing ← inCtx <| forallTelescopeReducing ty fun ys _ => ys.mapM fun y => do
+  let missing ← inCtx <| forallBoundedTelescope ty missing fun ys _ => ys.mapM fun y => do
     return (← y.fvarId!.getUserName, ← inferType y, (← y.fvarId!.getBinderInfo).isExplicit)
   let mut xs : Array (Ident × Term) := #[]
   for (n, t, explicit) in missing do
@@ -312,7 +329,7 @@ partial def liftConstApp (ctx : BodyCtx) (c : Name) (args : Array Expr) : LiftM 
     let n := cv.numParams + cv.numFields
     if args.size < n then
       let given := args.mapIdx fun i a => (a, mask i && i ≥ cv.numParams)
-      return ← partialApp ctx given instTy fun _ as => do
+      return ← partialApp ctx given instTy (n - args.size) fun _ as => do
         if as.isEmpty then `($(mkCIdent lc)) else `($(mkCIdent lc) $as*)
     let fields' ← args[cv.numParams:n].toArray.mapM (liftExpr ctx)
     let r : Term ← if fields'.isEmpty then `($(mkCIdent lc)) else `($(mkCIdent lc) $fields'*)
@@ -332,9 +349,17 @@ partial def liftConstApp (ctx : BodyCtx) (c : Name) (args : Array Expr) : LiftM 
   -- Lifted functions.
   if let some lf := findIn liftedFunExt env c then
     let n := lf.groupArity
+    -- The generated declaration takes its type parameters implicitly and every value
+    -- parameter explicitly, whatever the source binder's visibility.
+    let ntp ← inCtx (forallTelescopeReducing ci.type fun xs _ => do
+      let mut k := 0
+      for x in xs do
+        if (← inferType x).isSort then k := k + 1 else break
+      return k)
+    let mask := fun (i : Nat) => decide (i ≥ ntp)
     if args.size < n then
       let given := args.mapIdx fun i a => (a, mask i)
-      return ← partialApp ctx given instTy fun s? as => do
+      return ← partialApp ctx given instTy (n - args.size) fun s? as => do
         let sArg : Array Term ← if lf.supply then
             match s? with
             | some s => pure #[s]
@@ -542,7 +567,8 @@ def liftGroupM (src : Name) : LiftM (Array (Name × LiftedFun)) := do
   let mut members : Array Member := #[]
   let mut mains : Array LUnit := #[]
   let mut plains : Array (Name × Array Expr × Expr) := #[]
-  let mut needSupply := false
+  let mut bodies : Array Expr := #[]
+  let mut arities : NameMap Nat := {}
   for n in names do
     let ci ← getConstInfo n
     let (lparams, value, recArg?) ← match Structural.eqnInfoExt.find? env n with
@@ -555,12 +581,13 @@ def liftGroupM (src : Name) : LiftM (Array (Name × LiftedFun)) := do
     let body ← betaVars body
     -- A point-free body (`zipWith Prod.mk`) is eta-expanded when that binds nothing (D27).
     let (xs, body) ← do
-      let bty ← inCtx (whnf (← inferType body))
+      let bty ← inCtx (do whnf (← inferType body))
       if bty.isForall && (← matcherTree body).isNone && isValueExpr env body then
         let lam ← inCtx (etaExpand body)
         let (ys, body') ← introLambdas lam
         pure (xs ++ ys, ← betaVars body')
       else pure (xs, body)
+    arities := arities.insert n xs.size
     -- Leading type parameters (shared across the group).
     let mut ntp := 0
     for x in xs do
@@ -584,7 +611,7 @@ def liftGroupM (src : Name) : LiftM (Array (Name × LiftedFun)) := do
     for x in vals do
       if (← inCtx x.fvarId!.getBinderInfo).isInstImplicit then
         throwError "logic: instance arguments are not supported ({n})"
-    if needsSupplyExpr env (← get).closureVars body then needSupply := true
+    bodies := bodies.push body
     let resTy ← inCtx (inferType body)
     let unitName := publicName env n
     let tree? ← matcherTree body
@@ -605,6 +632,8 @@ def liftGroupM (src : Name) : LiftM (Array (Name × LiftedFun)) := do
       throwError "logic: recursive `{n}` doesn't start with a match on its structural argument"
     | _, _, none =>
       plains := plains.push (unitName, vals, body)
+  let closures := (← get).closureVars
+  let needSupply := bodies.any (needsSupplyExpr env arities closures)
   if !plains.isEmpty && names.size > 1 then
     throwError "logic: a mutual group with a member without a match on an argument"
   let mut entries := #[]

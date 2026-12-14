@@ -111,6 +111,10 @@ structure LiftState where
   /-- The number of leading arrows of each closure local that are its own parameters (applied
   without a supply); the rest of its type is a lifted value type. -/
   closureArity : Std.HashMap FVarId Nat := {}
+  /-- The closure locals that are suspended sibling calls `Unit → R` (D3), a subset of
+  `closureVars`. Unlike matcher closures they are parameters of auxiliaries, so an auxiliary
+  nested in another forwards the ones it uses. -/
+  suspVars : FVarIdSet := {}
   /-- Locals standing for an expression scrutinee. -/
   exprDiscrs : Std.HashMap FVarId Expr := {}
   /-- Type parameters of the group being lifted. -/
@@ -319,9 +323,10 @@ def expandDiscrs (e : Expr) : LiftM Expr := do
   let ds := (← get).exprDiscrs
   return ds.fold (fun e fid d => e.replaceFVar (.fvar fid) d) e
 
-/-- Free locals of a tree (leaves and scrutinees), excluding those it binds, type parameters
-and closures; in order of first occurrence. -/
-def freeLocals (t : CaseTree) : LiftM (Array Expr) := do
+/-- The locals that occur in a tree (leaves and scrutinees), are not bound by it and satisfy
+`keep`; in order of first occurrence. An expression discriminant bound inside the tree is
+replaced by its expression, whose locals occur here. -/
+def localsOf (t : CaseTree) (keep : LiftState → FVarId → Bool) : LiftM (Array Expr) := do
   let bound := boundIn t
   let st ← get
   -- An expression discriminant bound inside `t` (by `let`) is not free; its expression's locals
@@ -342,11 +347,19 @@ def freeLocals (t : CaseTree) : LiftM (Array Expr) := do
   for e in es do
     for fid in (Lean.collectFVars {} e).fvarIds do
       let x := Expr.fvar fid
-      unless seen.contains fid || bound.contains x || st.typeParams.contains x ||
-          st.closureVars.contains fid || innerDiscrs.contains x do
+      unless seen.contains fid || bound.contains x || innerDiscrs.contains x || !keep st fid do
         out := out.push x
         seen := seen.insert fid
   return out
+
+/-- Free locals of a tree (leaves and scrutinees), excluding those it binds, type parameters
+and closures; in order of first occurrence. -/
+def freeLocals (t : CaseTree) : LiftM (Array Expr) :=
+  localsOf t fun st fid => !st.typeParams.contains (.fvar fid) && !st.closureVars.contains fid
+
+/-- The suspended sibling calls (`LiftState.suspVars`) that occur free in a tree. -/
+def freeSuspensions (t : CaseTree) : LiftM (Array Expr) :=
+  localsOf t fun st fid => st.suspVars.contains fid
 
 
 end Cleap.Meta

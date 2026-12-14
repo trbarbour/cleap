@@ -213,7 +213,6 @@ def elabLogicGroup (cmd : Syntax) (members : Array LogicMember) : CommandElabM U
   -- Step 1: elaborate at the public names, with stubs for every other logic definition.
   let wrapped ← `(command| open Logic.Surface in $(⟨cmd⟩):command)
   let surface := [OpenDecl.explicit `failed ``Logic.failed, OpenDecl.explicit `free ``Logic.free]
-  let ren0 : NameMap Name := (skeletonExt.getState env0).toList.foldl (fun m (p, s) => m.insert p s) {}
   let result? ← withStubs pubs cmd do
     let stubs := (← getEnv)
     withScope (fun sc => { sc with openDecls := surface ++ sc.openDecls }) (elabCommand wrapped)
@@ -240,10 +239,15 @@ def elabLogicGroup (cmd : Syntax) (members : Array LogicMember) : CommandElabM U
     let auxInfos ← aux.mapM fun n => do
       let some ci := env1.find? n | throwError "logic: `{n}` vanished"
       return (n, ci, Match.Extension.getMatcherInfo? env1 n, getReducibilityStatusCore env1 n)
-    return some (infos, auxInfos)
-  let some (infos, auxInfos) := result? | setEnv env0; return
-  -- Step 2: rename, re-add the auxiliary declarations, declare the skeletons.
-  let mut ren := ren0
+    return some (infos, auxInfos, stubNames)
+  let some (infos, auxInfos, stubNames) := result? | setEnv env0; return
+  -- Step 2: rename, re-add the auxiliary declarations, declare the skeletons. Only the public
+  -- names that were stubbed are renamed: a plain declaration that now owns a logic definition's
+  -- public name keeps its meaning.
+  let mut ren : NameMap Name := stubNames.foldl (init := {}) fun m p =>
+    match findIn skeletonExt env0 p with
+    | some s => m.insert p s
+    | none => m
   for m in members do ren := ren.insert m.pub m.skel
   for (n, _, _, _) in auxInfos do
     let n' := match members.find? (·.pub.isPrefixOf n) with

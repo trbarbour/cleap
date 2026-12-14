@@ -70,6 +70,7 @@ partial def suspendExpr (members : Array Member) (isSib : Expr → Expr → Bool
               let sr ← newLocal `rec (← inCtx (mkArrow (mkConst ``Unit) ty))
               modify fun s => s.push (sr, call)
               modifyThe LiftState fun s => { s with closureVars := s.closureVars.insert sr.fvarId!
+                                                    suspVars := s.suspVars.insert sr.fvarId!
                                                     closureArity := s.closureArity.insert sr.fvarId! 1 }
               let rest ← args[n:].toArray.mapM (suspendExpr members isSib)
               return mkAppN (mkApp sr (mkConst ``Unit.unit)) rest
@@ -119,7 +120,11 @@ partial def planNodes (members : Array Member) (unitName : Name) (structFields :
           let (d', susp') ← (suspendExpr members isSib d).run susp
           modify fun s => { s with exprDiscrs := s.exprDiscrs.insert y.fvarId! d' }
           susp := susp'
-      let params := ((← freeLocals t').filter (· != x)) ++ susp.map (·.1)
+      -- Suspensions made for an enclosing auxiliary that this node still uses are forwarded
+      -- unchanged: they are parameters there, and plain locals here.
+      let mine := susp.map (·.1)
+      let inherited := (← freeSuspensions t').filter (!mine.contains ·)
+      let params := ((← freeLocals t').filter (· != x)) ++ inherited ++ mine
       let name ← freshUnitName unitName "A"
       modify fun s => { s with flattened := s.flattened.insert id name }
       return #[{ name, struct := x, params, structPos := params.size, tree := t', resTy, susp }]

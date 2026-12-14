@@ -2,7 +2,7 @@
 
 14 December 2026 · brief: `doc/TASK-3y.md` · code: `Cleap/` (Lake libraries `Cleap`, `CleapTests`, `CleapCompat`)
 
-All four parts of the brief are done, in its order, and every acceptance criterion is met. `lake build --wfail` succeeds with the three new libraries. Every expected failure is pinned with `#guard_msgs`. `Cleap/Tests/Audit.lean` confirms mechanically that all **239 generated declarations** are structural and axiom-free. The existing checks pass, extended to `Cleap/`: `lake test`, `scripts/check-forbidden.sh` and `scripts/test-checks.sh`. There is also a new check, `scripts/check-compat.sh` (C6). Nothing under `KicsLean/` or `Experiments/` was edited.
+All four parts of the brief are done, in its order, and every acceptance criterion is met. `lake build --wfail` succeeds with the three new libraries. Every expected failure is pinned with `#guard_msgs`. `Cleap/Tests/Audit.lean` confirms mechanically that all **263 generated declarations** are structural and axiom-free. The existing checks pass, extended to `Cleap/`: `lake test`, `scripts/check-forbidden.sh` and `scripts/test-checks.sh`. There is also a new check, `scripts/check-compat.sh` (C6). Nothing under `KicsLean/` or `Experiments/` was edited.
 
 The main results:
 
@@ -59,7 +59,8 @@ The main results:
 | S3 import-only compatibility | Passed: identical pinned `#print` and `#check` output with and without `import Cleap` | `CleapCompat/`, `scripts/check-compat.sh` |
 | S4 `@[logic] theorem`, a partly marked `mutual`, a second tier declaration | Rejected with a message | `Tests/Surface.lean` |
 | S5 `@[logic, simp] def` | Passed: `simp` unfolds `two.L`; without it, the same `simp` makes no progress | ″ |
-| Audit: every generated declaration structural and axiom-free | Passed: 239 declarations; the audit's self-test rejects well-founded recursion and an axiom | `Tests/Audit.lean`, `Tests/AuditSelfTest.lean` |
+| Review regressions R1–R5 (pull request review) | Passed: each failed before its fix (finding 12) | `Tests/Review.lean` |
+| Audit: every generated declaration structural and axiom-free | Passed: 263 declarations; the audit's self-test rejects well-founded recursion and an axiom | `Tests/Audit.lean`, `Tests/AuditSelfTest.lean` |
 
 ## 2. Design findings
 
@@ -90,6 +91,7 @@ The main results:
 9. **Attributes on the lifted declaration.** `simp` works (S5). Copying other attributes is right for attributes about unfolding or inlining (`inline`, `reducible`, `simp`). It is wrong for attributes that claim a relation to the *plain* type: `instance` (the lifted declaration has another type), `csimp` (needs an equation between plain functions), `export`, `extern`, `implemented_by` and `match_pattern`. Only `simp` is tested. **Proposal:** keep an allow-list (`simp`, `inline`, `reducible`, `irreducible`) and reject the rest with a message.
 10. **The placeholders keep the experiments' names** (`Logic.choice`, `Logic.Surface`), as the brief asks. So `Cleap` and `Experiments` can't be imported into one module.
 11. **`narrow` agrees with `KicsLean`'s hand-written ones.** See section 5.
+12. **Review of the pull request found six generator defects, all fixed and pinned in `Tests/Review.lean`.** Five came from the automated review and one was found while reproducing them. (R1) A suspension made for one auxiliary wasn't forwarded to an auxiliary nested below it, so a sibling call two patterns deep was unbound. (R2) An under-application took the callee's whole type as missing, past its first lambda group, so `let f := h; f .zero` mistyped. (R3) Calls dropped implicit *value* arguments, which the lifted declaration takes explicitly. A body that is a bare variable also failed (a type was inferred outside the local context). (R4) Renaming replaced a plain declaration that later took a logic definition's public name with the logic skeleton, a silent wrong answer. (R5) A call with more arguments than the callee's first lambda group needed a supply that the caller didn't take. Each test failed before its fix. **Lesson:** the Y-tests covered the brief's shapes but not their combinations (nesting depth, binder visibility, returned functions). Step 3i should add generated combinations of these, not just hand-picked cases.
 
 ## 3. Answers
 
@@ -170,7 +172,7 @@ Step 3i should either generate `Prod.L` and retire `Pair.L`, or map `Prod` to `P
 | Requirement or decision | Where exercised |
 | --- | --- |
 | L1 (conservative): no reserved word, other declarations unchanged, `<\|>` unchanged outside | `Tests/Surface.lean` (S1, S2, fall-through), `CleapCompat/` (S3) |
-| L3, L9 (structural, kernel-checked, no axioms) | `Meta/Audit.lean`, `Tests/Audit.lean` (239 declarations), `Tests/AuditSelfTest.lean`, `lake test` on `Cleap.Prelude` |
+| L3, L9 (structural, kernel-checked, no axioms) | `Meta/Audit.lean`, `Tests/Audit.lean` (263 declarations), `Tests/AuditSelfTest.lean`, `lake test` on `Cleap.Prelude` |
 | L4, L5, D27 (sharing, call-time choice) | `Tests/Sharing.lean` (Y1.1–Y1.12), `Tests/Q16.lean`, `Tests/Shapes.lean` (`tw`, `tw2`) |
 | L8, D8, D20 (existing definitions, tiers) | `Tests/RegressCore.lean`, `Tests/Surface.lean` (tiers) |
 | D2 (lifted types, n-ary node, `narrow`) | `Meta/Types.lean`, `Tests/RegressTypes.lean` |
