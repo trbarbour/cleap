@@ -152,3 +152,25 @@ Added with step 2b. New verification items: theorem E (search side proved; full 
 | C7 Lifted pairs | L5 (D1) | P1–P3, pair `=:=` test |
 
 Gaps closed: **G2** (explicit `fail`: L1, L3), **G3** in part (search side of exhaustiveness), **G4** (monotonicity proved for every function, as before), **G6** (L1, L2: an uninspected failure or variable does not branch), **G11** (U3, U4), **G12** (U3, U4, X4), **G13** (C4 tests). Still open: completeness of one exhaustive round (the rest of theorem E) and theorem U.
+
+## 7. Step T2 (TASK-T2.md): the tier 2 rigid lift → verification
+
+Added with step T2. Modules `KicsLean/Rigid.lean` (definitions), `KicsLean/RigidProofs.lean` (A1–A6) and `KicsLean/RigidTests.lean` (K1–K10). Details and evidence: `REPORT-T2.md`.
+
+| Item | Serves | Verified by |
+| --- | --- | --- |
+| R1 `Known` (make known, CPS, fuel pattern) | L8, L3 (D20) | Structural (audit R6), axiom-free (audit R8 now covers `KicsLean.Rigid`); A1–A5 per argument type as `KnownLaws` fields for `N.L`, `Bool.L` |
+| R2 `Embed` | L8 (D20) | A1 (`rigid1_embed`, …), `EmbedLaws` for `N.L`, `Bool.L` |
+| R3 `rigid1`, `rigid2`, `rigid3` | L8 (D20) | A1–A5; K1, K2, K8, K10, `rigid3` test |
+| R4 Proof arguments from `Decidable`; false obligation is `fail` | L8, L11 (D20, D21) | `rigidDec_embed_neg`, `rigidDec_complete`; K4, K6, `Nat.sub` tests |
+| R5 Fuel is the caller's level | L3 (D3) | K10 (mixing tiers), K7 thresholds |
+| R6 Tier 2 is strict | L6, L8 (D20) | K5, K6, K7 against tier 1 `ignore`, `first`; A6 |
+| A1 Adequacy | L4 (D22) | `rigid1_embed`, `rigid2_embed`, `rigidDec_embed_pos/neg`, `rigidDec2_embed_pos/neg` |
+| A2 Argument-monotone | L4 (D22) | `rigid1_mono`, `rigid2_mono`, `rigidDec_mono`, `rigidDec2_mono` |
+| A3 Goodness, scoping | L4 (D22, G9, G10) | `rigid1_good`, `rigid2_good`, `rigidDec_good`, `rigid1_scoped`, `rigid2_scoped`, `rigidDec_scoped` |
+| A4 Soundness under a valuation | L4 | `rigid1_sound`, `rigid2_sound`, `rigidDec_sound`, `rigidDec2_sound` |
+| A5 Completeness under a valuation | L4 | `rigid1_complete`, `rigid2_complete`, `rigidDec_complete`, `rigidDec2_complete` |
+| A6 Subset of tier 1 | L8 (D20) | `ignore_subset`, `first_subset`; general form `rigid1_subset`, under tier 1 completeness as hypothesis |
+| K9 Pull-tabbing keeps IDs | L5 (D1) | `rfl` examples in `RigidTests.lean` |
+
+Coverage change: **L8** moves from None to Partial (tier 2 by hand for `N.L`, `Bool.L`, `Color.L`, lists and pairs; generation is step 3i; `Fin`, subtypes and structures with Prop fields are not covered). **D20** is verified for the combinator; the tier declaration and the elaborator default are step 3i. **D21** only for `Decidable` preconditions of function arguments.

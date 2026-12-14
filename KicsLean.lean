@@ -11,3 +11,6 @@ import KicsLean.Reference
 import KicsLean.Proofs
 import KicsLean.Completeness
 import KicsLean.Tests
+import KicsLean.Rigid
+import KicsLean.RigidProofs
+import KicsLean.RigidTests
