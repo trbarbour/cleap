@@ -1,4 +1,4 @@
-import KicsLean.Search
+import KicsLean.Agreement
 
 /-!
 # KicsLean.Reference: a plain reference unifier, and the statement of theorem U
@@ -8,8 +8,11 @@ Step 2b (doc/TASK-2.md, theorem U and test U11). The real unifier collects bindi
 reference here is the textbook one: first-order terms, an idempotent substitution, and
 Robinson's algorithm with an occurs check, written for clarity rather than speed.
 
-`Tests.lean` compares the two exhaustively on small terms (U11). Theorem U itself is
-stated as `UnifySpec` below and not proved in this step (see REPORT-2.md).
+`Tests.lean` compares the two exhaustively on small terms (U11, U12). Step 2b stated
+theorem U here as `UnifySpec`, over maps built by `addBind` from the empty map
+(`Built`). Both were wrong and are removed in step 2c (doc/TASK-2c.md): such maps can be
+ill-scoped, and the statement did not require coherent valuations. What remains of them
+is `built_admits_ill_scoped` below, which records why.
 -/
 
 namespace KicsLean.Reference
@@ -131,33 +134,31 @@ def canonicalNames (ts : List Term) : List Term :=
   let σ : Subst := vs.zipIdx.map fun (v, n) => (v, .var (.prog [n]))
   Term.substList σ ts
 
-/-! ## Theorem U, stated
+/-! ## Why `Built` and `UnifySpec` were removed (step 2c)
 
-A *ground* term has no variables. An assignment `σ : ID → GTerm` solves a decision map
-when every `ctor` entry holds (the ID's term has that constructor, with the entry's arity,
-and its arguments are the terms of the argument holes `t :: i`) and every `alias` entry
-holds (both IDs have the same term). -/
+Step 2b quantified theorem U over maps built by `addBind` from the empty map. That admits
+maps no lifted program builds, because `addBind` accepts bindings in any order: below,
+`addBinds` accepts a sequence that decides `arg 0 x` before `x`, aliases `x` to `y` and
+then decides `y` as 2. The result says that `x`'s argument is zero while `x = y = 2`, so no
+coherent valuation satisfies it, and `wellScoped` rejects it. Theorem U is now stated over
+well-scoped maps and bindings (`Unification.lean`). -/
 
-/-- Ground finite terms. -/
-inductive GTerm where
-  | app (k : Nat) (args : List GTerm)
+/-- The variables of the example. -/
+def exX : ID := .prog [7]
+/-- The variables of the example. -/
+def exY : ID := .prog [8]
 
-/-- `σ` satisfies one decision. -/
-def Holds (σ : ID → GTerm) : ID × Decision → Prop
-  | (i, .ctor k a) => ∃ args : List GTerm, σ i = .app k args ∧ args.length = a ∧
-      ∀ (t : Nat) (h : t < args.length), args[t] = σ (i.child t)
-  | (i, .alias j) => σ i = σ j
+/-- An ill-scoped binding sequence that `addBinds` accepts. -/
+def illScopedBinds : Binds :=
+  [(.arg 0 exX, .ctor 0 0), (exX, .alias exY), (exY, .ctor 1 1), (.arg 0 exY, .ctor 1 1),
+    (.arg 0 (.arg 0 exY), .ctor 0 0)]
 
-/-- `σ` solves the map `D`. Only the first entry for each ID counts, as in `lookup`. -/
-def Solves (σ : ID → GTerm) (D : DecisionMap) : Prop :=
-  ∀ i d, D.lookup i = some d → Holds σ (i, d)
-
-/-- The ground term a plain `N.L` term denotes under `σ`. -/
-def N.denote (σ : ID → GTerm) : N.L → Option GTerm
-  | .zero => some (.app 0 [])
-  | .succ n => (N.denote σ n).map fun t => .app 1 [t]
-  | .hole i => some (σ i)
-  | _ => none
+/-- `Built` admitted an unsatisfiable map: `addBinds` from the empty map accepts the
+sequence, and `wellScoped` rejects the result. -/
+theorem built_admits_ill_scoped :
+    ∃ D : DecisionMap, DecisionMap.addBinds [] illScopedBinds = some D ∧
+      DecisionMap.wellScoped D = false :=
+  ⟨_, rfl, by decide⟩
 
 /-- The bindings `a =:= b` collects, for plain terms: `none` if it fails at once. -/
 def bindsOf (a b : N.L) : Option Binds :=
@@ -165,20 +166,5 @@ def bindsOf (a b : N.L) : Option Binds :=
   | .true => some []
   | .guard _ (.bind bs) .true => some bs
   | _ => none
-
-/-- A map the search can build: from the empty map by `addBind`. -/
-inductive Built : DecisionMap → Prop
-  | empty : Built []
-  | step {D D' : DecisionMap} {b : ID × Decision} : Built D → D.addBind b = some D' → Built D'
-
-/-- **Theorem U (statement, on `N.L`).** On a map the search can build, the solutions
-after `a =:= b` are exactly the earlier solutions under which `a` and `b` denote the same
-finite term; if `=:=` or `addBinds` fails, there are none. Not proved in this step; U11
-tests it exhaustively on small terms. -/
-def UnifySpec : Prop :=
-  ∀ (D : DecisionMap) (a b : N.L) (σ : ID → GTerm), Built D →
-    (N.denote σ a).isSome → (N.denote σ b).isSome →
-    ((∃ bs D', bindsOf a b = some bs ∧ D.addBinds bs = some D' ∧ Solves σ D') ↔
-      (Solves σ D ∧ N.denote σ a = N.denote σ b))
 
 end KicsLean.Reference

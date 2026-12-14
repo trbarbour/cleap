@@ -6,8 +6,9 @@ import KicsLean.Reference
 Theorems of step 2 (doc/TASK.md):
 
 1. `searchAt_sound`: every `(v, D)` returned by `searchAt n P` satisfies
-   `eval D (P n s₀) = value v`; hence `answers P v` (`searchAt_answers`).
-2. `search_sound`: every answer `search k P` reports satisfies `answers P v`.
+   `eval D (P n s₀) = value v`; and, restated over valuations in step 2c (S2), every
+   instance of it is in `answers P` (`searchAt_answers`).
+2. `search_sound`: the same for every answer `search k P` reports (S2).
 3. `N.L.eval_mono`, `Bool.L.eval_mono`: `eval` is monotone in the approximation order `⊑`.
 4. Fuel monotonicity: `add_mono`, `double_mono`, and also `not_mono`, `half_mono`,
    `isZeroSum_mono`, `ensure_mono`, `unify_mono`, and a whole program (`T4`-shaped,
@@ -19,9 +20,8 @@ Step 2b (doc/TASK-2.md):
 * E, search side: `Refining.searchAt_stable` (a round without `narrowingCut` is repeated
   exactly by every later round) and `Refining.search_eq` (the early stop, C5, reports the
   same answers and flags as running every round).
-* E, full statement: `TheoremE`, reduced to per-round completeness by
-  `theoremE_of_round_complete`; over arbitrary maps it is false
-  (`theoremE_arbitrary_map_counterexample`). Not proved.
+* E over decision maps is false (`theoremE_arbitrary_map_counterexample`); step 2c states
+  and proves E over valuations in `Completeness.lean`.
 * A: `add_adequate`, `not_adequate`.
 * Monotonicity of the continuation-passing `=:=`: `unify_mono`.
 -/
@@ -81,40 +81,61 @@ theorem searchAt_sound (P : Program α) (n budget : Nat) :
   simp only [searchAt, List.mem_reverse] at ha
   exact bfs_sound _ _ _ _ _ (fun _ h => by simp at h) a ha
 
-/-- Theorem 1, second half: each reported value is in the denotation. -/
-theorem searchAt_answers (P : Program α) (n budget : Nat) :
-    ∀ a ∈ (searchAt P n budget).answers, answers P a.value :=
-  fun a ha => ⟨n, a.map, searchAt_sound P n budget a ha⟩
+/-! ### S2: every instance of a reported answer is an answer
 
-theorem searchRounds_sound (stop : Bool) (P : Program α) (budget : Nat) :
-    ∀ (ns : List Nat) (acc : SearchResult α), (∀ a ∈ acc.answers, answers P a.value) →
-      ∀ a ∈ (searchRounds stop P budget ns acc).answers, answers P a.value := by
+Theorem 1's second half and theorem 2, restated over valuations (G6, G7). A reported
+answer `(a, D)` denotes `a[σ]` for every coherent `σ ⊨ D`; each such instance is in
+`answers P`. This needs S1, hence the program to be scoped (G10) and the map to be
+well-scoped (G8). `searchAt_wellScoped` (W3, `Invariants.lean`) discharges the latter for
+`N.L` and `Bool.L` programs. -/
+
+/-- The conclusion of S2 for one reported answer. -/
+def SoundAnswer {β : Type} [Semantics α β] (P : Program α) (a : Answer α) : Prop :=
+  a.map.WellScoped → ∀ (σ : Valuation) (v : β), Coherent σ → (σ ⊨ a.map) →
+    Instance σ a.value v → answers P v
+
+variable {β : Type} [Semantics α β] [Agrees α β]
+
+/-- **S2, per round** (theorem 1, second half). -/
+theorem searchAt_answers (P : Program α) (n budget : Nat)
+    (hP : Agrees.Scoped (P n Supply.root)) :
+    ∀ a ∈ (searchAt P n budget).answers, SoundAnswer P a := by
+  intro a ha hD σ v hc hs hv
+  have h1 := searchAt_sound P n budget a ha
+  exact ⟨n, σ, hc, (Agrees.agree hD hc hs hP h1).trans hv⟩
+
+theorem searchRounds_sound (stop : Bool) (P : Program α) (budget : Nat)
+    (hP : ∀ n, Agrees.Scoped (P n Supply.root)) :
+    ∀ (ns : List Nat) (acc : SearchResult α), (∀ a ∈ acc.answers, SoundAnswer P a) →
+      ∀ a ∈ (searchRounds stop P budget ns acc).answers, SoundAnswer P a := by
   intro ns
   induction ns with
   | nil => intro acc h; simpa [searchRounds] using h
   | cons n ns ih =>
     intro acc h
     have h' : ∀ a ∈ acc.answers ++ (searchAt P n budget).answers.filter
-        (fun a => !(acc.answers.any (fun b => a.map.sameAs b.map))), answers P a.value := by
+        (fun a => !(acc.answers.any (fun b => a.map.sameAs b.map))), SoundAnswer P a := by
       intro a ha
       simp only [List.mem_append, List.mem_filter] at ha
       rcases ha with ha | ⟨ha, _⟩
       · exact h a ha
-      · exact searchAt_answers P n budget a ha
+      · exact searchAt_answers P n budget (hP n) a ha
     simp only [searchRounds]
     split
     · exact h'
     · exact ih _ h'
 
-/-- **Theorem 2 (search soundness across rounds).** -/
-theorem search_sound (P : Program α) (k budget : Nat) :
-    ∀ a ∈ (search P k budget).answers, answers P a.value :=
-  searchRounds_sound false P budget _ _ (fun _ h => by simp at h)
+/-- **S2 across rounds** (theorem 2). -/
+theorem search_sound (P : Program α) (k budget : Nat)
+    (hP : ∀ n, Agrees.Scoped (P n Supply.root)) :
+    ∀ a ∈ (search P k budget).answers, SoundAnswer P a :=
+  searchRounds_sound false P budget hP _ _ (fun _ h => by simp at h)
 
-/-- Theorem 2 for the search that stops early (C5). -/
-theorem Refining.search_sound [ApproxOrder α] (P : Refining α) (k budget : Nat) :
-    ∀ a ∈ (P.search k budget).answers, answers P.run a.value :=
-  searchRounds_sound true P.run budget _ _ (fun _ h => by simp at h)
+/-- S2 for the search that stops early (C5). -/
+theorem Refining.search_sound [ApproxOrder α] (P : Refining α) (k budget : Nat)
+    (hP : ∀ n, Agrees.Scoped (P.run n Supply.root)) :
+    ∀ a ∈ (P.search k budget).answers, SoundAnswer P.run a :=
+  searchRounds_sound true P.run budget hP _ _ (fun _ h => by simp at h)
 
 end Soundness
 
@@ -928,13 +949,14 @@ end KicsLean
 
 namespace KicsLean
 
-/-! ## E′. Theorem E quantifies over maps the search can build
+/-! ## E′. Theorem E over decision maps is false
 
 Theorem E as briefed quantifies over every decision map `D`. That is false: a map is just
 a list, and a list can hold a cyclic binding that no `addBind` would ever produce, under
 which `x =:= succ x` holds. The program `let x := free; guard (x =:= succ x); 1` is
-searched exhaustively with no answer, yet the cyclic map evaluates it to `1`. So `D` must
-range over maps built by `addBind` from the empty map (`Reference.Built`). -/
+searched exhaustively with no answer, yet the cyclic map evaluates it to `1`. Step 2c
+(doc/TASK-2c.md, G6) therefore defines `answers` over coherent valuations, under which
+`x =:= succ x` has no solution; theorem E is stated and proved in `Completeness.lean`. -/
 
 /-- `let x := free; guard (x =:= succ x); 1`. -/
 def cyclicGuard : Program N.L := fun n s =>
@@ -950,54 +972,5 @@ theorem theoremE_arbitrary_map_counterexample :
     Outcome.toNat? (eval [(.arg 0 (.prog [0]), .alias (.prog [0])), (.prog [0], .ctor 1 1)]
       (cyclicGuard 3 Supply.root)) = some 1 := by
   decide
-
-/-- `v` is `a` with its open holes resolved through `D`: every `hole c` left in the
-answer `a` is replaced by what `D` resolves it to. `none` if a hole does not resolve. -/
-def N.L.instantiate (D : DecisionMap) : N.L → Option N.L
-  | .zero => some .zero
-  | .succ a => (N.L.instantiate D a).map .succ
-  | .hole c => match N.L.probe D (.hole c) with
-    | .value v => some v
-    | _ => none
-  | _ => none
-
-/-- `Dₐ` is contained in `D` up to canonical IDs: each of its bindings already holds in
-`D`, which is to say adding it leaves `D` unchanged. Two variables that `D` makes equal
-may still have different canonical IDs there (C2 keeps both decided entries), so the
-containment is judged by `addBind`, not by comparing entries. -/
-def Contained (Dₐ D : DecisionMap) : Prop := ∀ b ∈ Dₐ, D.addBind b = some D
-
-/-- **Theorem E, full statement (on `N.L`; not proved in this step).** For a program that
-refines with fuel, if round `n` is exhaustive, then for every larger fuel `m`, every map
-`D` the search can build and every value `v` of the program under `D`, some reported
-answer `(a, Dₐ)` has `Dₐ` contained in `D` and `v` is `a` resolved through `D`.
-
-`Refining.searchAt_stable` reduces it to round `n` itself (every later round has the same
-answers and flags), so what is missing is completeness of one exhaustive round, which
-needs the correctness of `addBinds` against `D` (most of theorem U). The quantifier is
-over built maps because over all maps the statement is false
-(`theoremE_arbitrary_map_counterexample`). -/
-def TheoremE (P : Refining N.L) (n : Nat) : Prop :=
-  (searchAt P.run n).flags.exhaustive = true →
-    ∀ m, n ≤ m → ∀ D, Reference.Built D → ∀ v, eval D (P.run m Supply.root) = .value v →
-      ∃ a ∈ (searchAt P.run n).answers, Contained a.map D ∧ N.L.instantiate D a.value = some v
-
-/-- The part of theorem E that is proved: the later rounds repeat round `n`, so
-`TheoremE` follows from completeness of each exhaustive round on its own fuel. -/
-theorem theoremE_of_round_complete (P : Refining N.L) (n : Nat)
-    (hcomplete : ∀ m D v, (searchAt P.run m).flags.exhaustive = true →
-      Reference.Built D → eval D (P.run m Supply.root) = .value v →
-        ∃ a ∈ (searchAt P.run m).answers, Contained a.map D ∧
-          N.L.instantiate D a.value = some v) :
-    TheoremE P n := by
-  intro hex m hm D hD v hv
-  have hc : (searchAt P.run n).flags.narrowingCut = false := by
-    simp only [Flags.exhaustive, Bool.and_eq_true, Bool.not_eq_true'] at hex
-    exact hex.1.1
-  have hs := Refining.searchAt_stable P defaultBudget hm hc
-  have hex' : (searchAt P.run m).flags.exhaustive = true := by rw [hs]; exact hex
-  obtain ⟨a, ha, h⟩ := hcomplete m D v hex' hD hv
-  rw [hs] at ha
-  exact ⟨a, ha, h⟩
 
 end KicsLean

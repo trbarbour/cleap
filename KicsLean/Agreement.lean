@@ -541,4 +541,16 @@ theorem Bool.L.agree {t a : Bool.L} (hD : D.WellScoped) (hc : Coherent σ) (hs :
 
 end S1
 
+/-- Lifted types for which S1 is proved: a scope predicate on terms (G10, at the empty
+scope) and agreement of `eval` with `sem` under it. -/
+class Agrees (α : Type) (β : outParam Type) [Normalize α] [Semantics α β] where
+  /-- G10 at the top of a program. -/
+  Scoped : α → Prop
+  /-- S1. -/
+  agree : ∀ {D : DecisionMap} {σ : Valuation} {t a : α}, D.WellScoped → Coherent σ →
+    (σ ⊨ D) → Scoped t → eval D t = .value a → Semantics.sem σ t = Semantics.sem σ a
+
+instance : Agrees N.L Nat := ⟨N.L.Scoped [], N.L.agree⟩
+instance : Agrees Bool.L Bool := ⟨Bool.L.Scoped [], Bool.L.agree⟩
+
 end KicsLean
