@@ -51,7 +51,7 @@ So logic computations live in lifted types, written `L α` here. Inside them, re
 
 ### The denotation
 
-A valuation `σ` assigns a finite term to every ID: a branch to each choice ID, a constructor term to each logic variable, and later a value to each theory variable. It is coherent: if `σ` gives variable `i` a constructor with arguments, the argument holes `t :: i` have exactly those arguments. `sem σ t` evaluates a lifted value under a valuation. It is total and structural, needs no fuel, and gives a value, a failure or a cut. Then:
+A valuation `σ` assigns a finite term to every ID: a branch to each choice ID, a constructor term to each logic variable, and later a value to each theory variable. It is coherent: if `σ` gives variable `i` a constructor with arguments, the argument holes `t :: i` have exactly those arguments. `sem σ t` evaluates a lifted value under a valuation. It is total and structural, needs no fuel, and gives a value, a failure or a cut. At a choice it follows branch k only when the valuation gives constructor k with the branch's arity, and fails otherwise, so a valuation that selects a branch satisfies the decision the search records for it. Then:
 
 ```latex
 \mathrm{answers}(t) = \{\, v \mid \exists n\, \sigma.\ \sigma \text{ coherent} \wedge \mathrm{sem}_\sigma(t_n) = \mathrm{value}(v) \,\}
