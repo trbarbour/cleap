@@ -1,4 +1,5 @@
 import KicsLean.Proofs
+import KicsLean.Completeness
 
 /-!
 # KicsLean.Tests: regression tests T1–T8 (doc/TASK.md)
@@ -111,14 +112,21 @@ def roundIs (P : Program N.L) (n : Nat) (expected : List Nat) (flags : Flags) : 
   let r := searchAt T7 n
   bools r.answers == some [false, true] && r.flags == .none
 
-/-! ## T8: rounds report each answer once (B13, D23) -/
+/-! ## T8: rounds report each answer once (B13, D23)
 
--- `search 8` on T3 runs rounds 1, 2, 4, 8 …
-#guard ((search T3 8).perRound.map (·.1)) == [1, 2, 4, 8]
+Step 2d (H4) moved this test to the public iterative search, `Refining.search`, which
+needs T3's refinement proof: `add` is argument-monotone (`add_mono`). -/
+
+/-- T3 with its refinement proof. -/
+def T3R : Refining N.L :=
+  ⟨T3, fun _ h => add_mono h (N.L.Approx.refl _) (N.L.Approx.refl _)⟩
+
+-- `Refining.search 8` on T3 runs rounds 1, 2, 4, 8 (T3 is never exhaustive) …
+#guard ((T3R.search 8).perRound.map (·.1)) == [1, 2, 4, 8]
 
 -- … reports exactly the answers of `searchAt 8`, each decision path once, flag cut.
 #guard
-  let s := search T3 8
+  let s := T3R.search 8
   let r := searchAt T3 8
   s.answers.length == r.answers.length &&
   r.answers.all (fun a => (s.answers.filter (fun b => a.map.sameAs b.map)).length == 1) &&
@@ -139,18 +147,36 @@ say so. -/
 /-! ## The early stop (C5)
 
 `guardedDoubleR 4` is T4 with its refinement proof (`Proofs.lean`). T4 is exhaustive from
-fuel 5, so `Refining.search 64` runs rounds 1, 2, 4, 8 and stops; `search 64` runs all
-seven rounds and reports the same answers and flags (`Refining.search_eq`). -/
+fuel 5, so `Refining.search 64` runs rounds 1, 2, 4, 8 and stops; the all-rounds
+reference `searchAllRounds 64` runs all seven rounds and reports the same answers and
+flags (`Refining.search_eq`). -/
 
 #guard
   let e := (guardedDoubleR (N.L.ofNat 4)).search 64
-  let s := search (guardedDoubleR (N.L.ofNat 4)).run 64
+  let s := searchAllRounds (guardedDoubleR (N.L.ofNat 4)).run 64
   e.perRound.map (·.1) == [1, 2, 4, 8] && s.perRound.map (·.1) == [1, 2, 4, 8, 16, 32, 64] &&
   nats e.answers == some [2] && nats s.answers == some [2] && e.flags == .none && s.flags == .none
 
--- A program without a proof never stops early: T3 is never exhaustive, and T4 as a plain
--- program runs every round too.
-#guard ((search T4 64).perRound.map (·.1)) == [1, 2, 4, 8, 16, 32, 64]
+-- Without a proof there is no early stop: the all-rounds reference runs every round.
+#guard ((searchAllRounds T4 64).perRound.map (·.1)) == [1, 2, 4, 8, 16, 32, 64]
+
+/-! ## R2: why the public iterative search needs a refining program (H4)
+
+A program that returns `zero` at fuel 1 and `succ zero` at fuel 2, both under the empty
+map, does not refine with fuel. Deduplicating across rounds by decision path drops its
+second value (REVIEW-2C-3X 2.6). -/
+
+/-- R2: `zero` at fuel 0 and 1, `succ zero` from fuel 2: not refining. -/
+def R2 : Program N.L := fun n _ => if n ≤ 1 then .zero else .succ .zero
+
+-- The all-rounds search reports only 0: round 2's answer has the same (empty) map as
+-- round 1's, so it is suppressed. Pinned as the record of why `search` was withdrawn.
+#guard
+  let s := searchAllRounds R2 2
+  s.perRound.map (·.1) == [1, 2] && nats s.answers == some [0] &&
+  s.perRound.map (·.2.2) == [1, 0]
+-- One round at fuel 2 gives 1.
+#guard nats (searchAt R2 2).answers == some [1]
 
 /-! ## Extra tests -/
 
@@ -810,20 +836,277 @@ def illScoped : List Binds :=
 #guard illScoped.all fun bs => match DecisionMap.addBinds [] bs with
   | some D => !D.wellScoped || (bs.length == 2 && bs.any (·.2 == .ctor 1 1))
   | none => true
--- … and every binding sequence that U11 compares is well-scoped at each step.
-/-- Each step of a sequence of plain unifications is well-scoped for the map so far. -/
-def stepsScoped : List Bool.L → Option DecisionMap
-  | [] => some []
-  | u :: us => do
-    let D ← stepsScoped us
-    let bs ← bindsOf u
-    if D.bindsWSB [] bs then D.addBinds bs else none
+/-! ## Step 2d (doc/TASK-2d.md): B1–B4
 
-#guard (eqnsN 4).all fun e => (stepsScoped [e.real]).isSome == (mapAfter [e.real]).isSome
-#guard (eqnsL 4).all fun e => (stepsScoped [e.real]).isSome == (mapAfter [e.real]).isSome
-#guard (sample pool 1000).all fun es =>
-  let us := (es.map (·.real)).reverse
-  (stepsScoped us).isSome == (mapAfter us).isSome &&
-  ((mapAfter us).map DecisionMap.wellScoped).getD true
+The binding-list test of H1 (`DecisionMap.bindingTest`) runs a list one binding at a
+time and tells an ill-scoped binding from an inconsistent one. It replaces step 2c's
+comparison of success patterns (`stepsScoped`, REVIEW-2C-3X 2.4). -/
+
+/-- Whether a test result is `illScoped` at position `n`. -/
+def isIllAt (n : Nat) : DecisionMap.BindingTestResult → Bool
+  | .illScoped m => m == n
+  | _ => false
+
+/-- Whether a test result is `inconsistent` at position `n`. -/
+def isBadAt (n : Nat) : DecisionMap.BindingTestResult → Bool
+  | .inconsistent m => m == n
+  | _ => false
+
+/-- Whether a test result is `illScoped` anywhere. -/
+def isIll : DecisionMap.BindingTestResult → Bool
+  | .illScoped _ => true
+  | _ => false
+
+/-- The map of a successful test. -/
+def successMap? : DecisionMap.BindingTestResult → Option DecisionMap
+  | .success D => some D
+  | _ => none
+
+/-- The outcomes of a sequence of plain unifications, in order, each tested with H1 on the
+map the earlier ones built: `none` if one was ill-scoped, otherwise how many were tested
+and whether the sequence ended in an inconsistency (or a failure found by `=:=` itself). -/
+def testEqns (us : List Bool.L) : Option (Nat × Bool) :=
+  go [] 0 us
+where
+  go (D : DecisionMap) (n : Nat) : List Bool.L → Option (Nat × Bool)
+    | [] => some (n, false)
+    | u :: us => match bindsOf u with
+      | none => some (n + 1, true)
+      | some bs => match D.bindingTest bs with
+        | .illScoped _ => none
+        | .inconsistent _ => some (n + 1, true)
+        | .success D' => go D' (n + 1) us
+
+-- B1: H1 never reports `illScoped` on the U11 families: single equations up to size 4 …
+#guard (eqnsN 4).all fun e => (testEqns [e.real]).isSome
+#guard (eqnsL 4).all fun e => (testEqns [e.real]).isSome
+-- … pairs of `N.L` equations up to size 3, and the sampled triples.
+#guard (eqnsN 3).all fun e₁ => (eqnsN 3).all fun e₂ => (testEqns [e₁.real, e₂.real]).isSome
+#guard (sample pool 4000).all fun es => (testEqns (es.map (·.real))).isSome
+-- Non-vacuity: among the triples, some end inconsistent (the unsatisfiable ones) and some
+-- succeed throughout.
+#guard (sample pool 4000).any fun es => testEqns (es.map (·.real)) == some (3, false)
+#guard (sample pool 4000).any fun es => match testEqns (es.map (·.real)) with
+  | some (_, true) => true
+  | _ => false
+-- Non-vacuity of the inconsistent branch of H1 itself, not only `=:=`'s own failure:
+-- `x =:= 1` then `x =:= 2`.
+#guard
+  let x : ID := .prog [100]
+  match bindsOf (unify [99] (.hole x : N.L) (num 1)), bindsOf (unify [99] (.hole x : N.L) (num 2)) with
+  | some b₁, some b₂ => match DecisionMap.bindingTest [] b₁ with
+    | .success D => isBadAt 1 (D.bindingTest b₂)
+    | _ => false
+  | _, _ => false
+
+/-- U12's ill-scoped sequences with the position of their first ill-scoped binding. -/
+def illScopedAt : List (Binds × Nat) :=
+  let xs := [100, 101, 102].map fun p => ID.prog [p]
+  (xs.flatMap fun x => xs.flatMap fun y =>
+    [([(.arg 0 x, .ctor 0 0)], 0),
+     ([(.arg 0 x, .ctor 0 0), (x, .ctor 1 1)], 0),
+     ([(.arg 0 x, .ctor 1 1), (x, .alias y)], 0),
+     ([(x, .alias (.arg 0 y))], 0),
+     ([(y, .ctor 0 0), (x, .alias (.arg 0 y))], 1),
+     ([(x, .ctor 1 1), (.arg 1 x, .ctor 0 0)], 1)]) ++
+  [(Reference.illScopedBinds, 0), ([(wx, .alias (.arg 0 wx))], 0)]
+
+-- B2: the three ill-scoped maps of W4, read as binding sequences, …
+#guard isIllAt 0 (DecisionMap.bindingTest [] [(.arg 0 wx, .ctor 0 0)])
+#guard isIllAt 0 (DecisionMap.bindingTest [] Reference.illScopedBinds)
+#guard isIllAt 0 (DecisionMap.bindingTest [] [(wx, .alias (.arg 0 wx))])
+-- … and read newest first, as the map lists them, the second fails at its first entry too.
+#guard isIllAt 0 (DecisionMap.bindingTest [] Reference.illScopedBinds.reverse)
+-- … and U12's negative cases, at the right position.
+#guard illScopedAt.map (·.1) == illScoped
+#guard illScopedAt.all fun (bs, n) => isIllAt n (DecisionMap.bindingTest [] bs)
+
+-- B3: an inconsistent but well-scoped list: `x := 0` then `x := 1`.
+#guard isBadAt 1 (DecisionMap.bindingTest [] [(wx, .ctor 0 0), (wx, .ctor 1 1)])
+-- and its mirror on a decided argument: `x := succ _`, `arg 0 x := 0`, `arg 0 x := succ _`.
+#guard isBadAt 2 (DecisionMap.bindingTest []
+  [(wx, .ctor 1 1), (.arg 0 wx, .ctor 0 0), (.arg 0 wx, .ctor 1 1)])
+
+/-- `x := 2` and `y := 3`, as bindings, then `x := y`: the merge fails at depth 2. -/
+def mergeFail : Binds :=
+  [(wx, .ctor 1 1), (.arg 0 wx, .ctor 1 1), (.arg 0 (.arg 0 wx), .ctor 0 0),
+   (wy, .ctor 1 1), (.arg 0 wy, .ctor 1 1), (.arg 0 (.arg 0 wy), .ctor 1 1),
+   (wx, .alias wy)]
+
+/-- `x := succ (succ _a)`, `y := succ (succ _b)`, then `x := y`: the merge succeeds and
+aliases the nested holes `_a` and `_b`. -/
+def mergeNested : Binds :=
+  [(wx, .ctor 1 1), (.arg 0 wx, .ctor 1 1), (wy, .ctor 1 1), (.arg 0 wy, .ctor 1 1),
+   (wx, .alias wy)]
+
+/-- Lists: `x := succ _ :: _`, `y := _ :: (_ :: _)`, then `x := y`. The merge aliases the
+undecided head of `y` to the decided head of `x`, and the undecided tail of `x` to the
+decided tail of `y`. -/
+def mergeList : Binds :=
+  [(wx, .ctor 1 2), (.arg 0 wx, .ctor 1 1), (wy, .ctor 1 2), (.arg 1 wy, .ctor 1 2),
+   (wx, .alias wy)]
+
+/-- The oracle for a successful merge: the map is well-scoped, and the valuations built
+from it (fill 0 and 1) satisfy every binding. -/
+def mergeOracle (bs : Binds) (D : DecisionMap) : Bool :=
+  D.wellScoped && [0, 1].all fun fill => satB (valOf D fill) bs
+
+-- B4: the failing merge is inconsistent at the alias (position 6), not ill-scoped …
+#guard isBadAt 6 (DecisionMap.bindingTest [] mergeFail)
+-- … and no valuation in the oracle's family satisfies it: the first six bindings are
+-- satisfiable, the alias is not.
+#guard match DecisionMap.bindingTest [] (mergeFail.take 6) with
+  | .success D => mergeOracle (mergeFail.take 6) D &&
+      [0, 1].all fun fill => !satB (valOf D fill) mergeFail
+  | _ => false
+-- The nested merge succeeds, aliases `_a` and `_b`, and satisfies the oracle.
+#guard match DecisionMap.bindingTest [] mergeNested with
+  | .success D => mergeOracle mergeNested D &&
+      D.canon (.arg 0 (.arg 0 wx)) == D.canon (.arg 0 (.arg 0 wy)) &&
+      (D.canon (.arg 0 (.arg 0 wx)) != .arg 0 (.arg 0 wx) ||
+       D.canon (.arg 0 (.arg 0 wy)) != .arg 0 (.arg 0 wy))
+  | _ => false
+-- After the nested merge, `x` and `y` resolve to the same open term `S(S(_))`.
+#guard match DecisionMap.bindingTest [] mergeNested with
+  | .success D => match N.L.probe D (.hole wx), N.L.probe D (.hole wy) with
+    | .value (.succ (.succ (.hole a))), .value (.succ (.succ (.hole b))) => a == b
+    | _, _ => false
+  | _ => false
+-- The list merge succeeds in both directions of aliasing argument holes.
+#guard match DecisionMap.bindingTest [] mergeList with
+  | .success D => mergeOracle mergeList D &&
+      D.canon (.arg 0 wx) == D.canon (.arg 0 wy) && D.canon (.arg 1 wx) == D.canon (.arg 1 wy) &&
+      D.lookup (D.canon (.arg 0 wy)) == some (.ctor 1 1) &&
+      D.lookup (D.canon (.arg 1 wx)) == some (.ctor 1 2)
+  | _ => false
+-- A merge whose second argument pair conflicts after the first succeeded: pairs
+-- `x := (0, 0)`, `y := (_, 1)`, then `x := y`.
+#guard isBadAt 5 (DecisionMap.bindingTest []
+  [(wx, .ctor 0 2), (.arg 0 wx, .ctor 0 0), (.arg 1 wx, .ctor 0 0), (wy, .ctor 0 2),
+   (.arg 1 wy, .ctor 1 1), (wx, .alias wy)])
+
+
+/-! ## R1: differential tests of H1 against the valuation oracle (H6)
+
+A deterministic generator (a linear congruential sequence, no randomness at build time)
+draws binding lists over three `N.L` variables and their argument holes up to depth 2.
+Lists that H1 runs successfully from the empty map give the base maps `D`, which are
+checked to be well-scoped. Each case is a base map and a second list `bs`; H1 runs `bs`
+on `D`. The oracle is the family of coherent valuations that give the three variables
+the numerals 0–3 (64 valuations), plus the valuations built from the maps of the case
+(`valOf`), which satisfy them when they are well-scoped (U3):
+
+* `success D'`: for each valuation, `σ ⊨ D'` exactly when `σ ⊨ D` and `σ ⊨ bs`, and some
+  valuation of the family satisfies `D'` (a witness, so no case passes vacuously);
+* `inconsistent p`: no valuation of the family satisfies `D` and the first `p + 1`
+  bindings;
+* `illScoped p`: no oracle; such cases are counted, not checked.
+
+The numeral valuations alone missed the witness in 38 of the cases (terms of depth up to
+5, after aliasing); the map-built valuations supply it. -/
+
+/-- The three variables of R1. -/
+def rVars : List ID := [.prog [200], .prog [201], .prog [202]]
+
+/-- The IDs bindings may name: the variables and their argument holes to depth 2. -/
+def rPool : Array ID :=
+  (rVars.flatMap fun x => [x, .arg 0 x, .arg 0 (.arg 0 x)]).toArray
+
+/-- A numeral as a ground term. -/
+def gnum : Nat → GTerm
+  | 0 => .app 0 []
+  | k + 1 => .app 1 [gnum k]
+
+/-- The valuation giving the variables the numerals `vs`, extended coherently. -/
+def rVal (vs : List Nat) : Valuation
+  | .prog p => match rVars.idxOf? (.prog p) with
+    | some k => gnum (vs.getD k 0)
+    | none => .app 0 []
+  | .arg t i => match rVal vs i with
+    | .app _ (g :: _) => if t = 0 then g else .app 0 []
+    | _ => .app 0 []
+
+/-- The oracle's family: all `vs` with values 0–3. -/
+def rFamily : List Valuation :=
+  (List.range 4).flatMap fun a => (List.range 4).flatMap fun b => (List.range 4).map fun c =>
+    rVal [a, b, c]
+
+-- The family is coherent: every argument of a valuation's term is the valuation at the
+-- argument hole (checked on the pool).
+#guard rFamily.all fun σ => rPool.all fun i =>
+  (List.range (σ i).arity).all fun t => (σ i).args[t]? == some (σ (.arg t i))
+
+/-- The bindings that decide every ancestor of `i` as `succ`, root first. -/
+def parentsFirst : ID → Binds
+  | .prog _ => []
+  | .arg _ p => parentsFirst p ++ [(p, .ctor 1 1)]
+
+/-- The next generated binding list, of 1 to 3 drawn bindings, and the next seed. Three
+times in four a drawn binding is preceded by bindings that decide its ancestors (and its
+alias target's), so most lists are well-scoped; the rest test `illScoped`. -/
+def rBinds (seed : Nat) : Binds × Nat :=
+  let x₀ := lcg seed
+  let len := (x₀ / 65536) % 3 + 1
+  (List.range len).foldl (fun (acc : Binds × Nat) _ =>
+    let x₁ := lcg acc.2
+    let x₂ := lcg x₁
+    let x₃ := lcg x₂
+    let x₄ := lcg x₃
+    let i := rPool[(x₁ / 65536) % rPool.size]!
+    let j := rPool[(x₃ / 65536) % rPool.size]!
+    let d : Decision := match (x₂ / 65536) % 4 with
+      | 0 => .ctor 0 0
+      | 1 => .ctor 1 1
+      | _ => .alias j
+    let pre : Binds := if (x₄ / 65536) % 4 == 0 then [] else
+      parentsFirst i ++ (match d with
+        | .alias j => parentsFirst j
+        | .ctor _ _ => [])
+    (acc.1 ++ pre ++ [(i, d)], x₄)) ([], x₀)
+
+/-- `count` generated binding lists. -/
+def rLists (seed count : Nat) : List Binds :=
+  ((List.range count).foldl (fun (acc : List Binds × Nat) _ =>
+    let (bs, s) := rBinds acc.2
+    (bs :: acc.1, s)) ([], seed)).1
+
+/-- Base maps: the generated lists H1 runs successfully from the empty map. -/
+def rBases : List DecisionMap :=
+  [] :: (rLists 7 200).filterMap fun bs => successMap? (DecisionMap.bindingTest [] bs)
+
+/-- The oracle's family for a case: the 64 numeral valuations, plus the valuations built
+from the maps involved (`valOf`, fill 0 and 1), which satisfy them. -/
+def rFamilyFor (Ds : List DecisionMap) : List Valuation :=
+  rFamily ++ Ds.flatMap fun D => [valOf D 0, valOf D 1]
+
+/-- The verdict of one case: `some true` if it agrees with the oracle, `some false` if
+not, `none` if it is ill-scoped. -/
+def rCase (D : DecisionMap) (bs : Binds) : Option Bool :=
+  match D.bindingTest bs with
+  | .illScoped _ => none
+  | .success D' =>
+    let fam := rFamilyFor [D, D']
+    some (fam.all (fun σ => satB σ D' == (satB σ D && satB σ bs)) &&
+      fam.any (fun σ => satB σ D'))
+  | .inconsistent p =>
+    some ((rFamilyFor [D]).all fun σ => !(satB σ D && satB σ (bs.take (p + 1))))
+
+/-- The cases: every base map with each of `count` generated lists. -/
+def rCases (count : Nat) : List (DecisionMap × Binds) :=
+  rBases.flatMap fun D => (rLists (D.length + 11) count).map fun bs => (D, bs)
+
+-- The base maps are well-scoped, and there are enough of them.
+#guard rBases.all DecisionMap.wellScoped
+#guard rBases.length ≥ 80
+-- R1: every well-scoped case agrees with the oracle …
+#guard (rCases 12).all fun (D, bs) => (rCase D bs).getD true
+-- … and there are a few hundred of them, with both successes and inconsistencies.
+#guard ((rCases 12).filter fun (D, bs) => (rCase D bs).isSome).length ≥ 800
+#guard (rCases 12).any fun (D, bs) => match D.bindingTest bs with
+  | .inconsistent _ => true
+  | _ => false
+#guard (rCases 12).any fun (D, bs) => match D.bindingTest bs with
+  | .success D' => D'.length > D.length + 1
+  | _ => false
 
 end KicsLean.Tests
