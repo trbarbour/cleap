@@ -19,7 +19,7 @@ namespace Exp.Meta.Shape
 def extraNames : List Name := [`choice, `fail, `hole, `guard, `cut]
 
 /-- The extra constructors of the lifted type `self` (D2; n-ary choice per TASK-2c G1). -/
-def extraCtors (self : Term) : CommandElabM (Array (TSyntax ``Parser.Command.ctor)) := do
+def extraCtors {m : Type → Type} [Monad m] [MonadQuotation m] (self : Term) : m (Array (TSyntax ``Parser.Command.ctor)) := do
   return #[
     ← `(Parser.Command.ctor| | $(mkIdent `choice):ident ($(mkIdent `i) : Exp.ID)
           ($(mkIdent `ars) : List Nat) ($(mkIdent `alts) : Nat → $self)),
@@ -30,7 +30,7 @@ def extraCtors (self : Term) : CommandElabM (Array (TSyntax ``Parser.Command.cto
     ← `(Parser.Command.ctor| | $(mkIdent `cut):ident)]
 
 /-- The `NonDet` instance value for a lifted type named `lifted`. -/
-def nonDetValue (lifted : Name) : CommandElabM Term := do
+def nonDetValue {m : Type → Type} [Monad m] [MonadQuotation m] (lifted : Name) : m Term := do
   let c (n : Name) : Ident := mkCIdent (lifted ++ n)
   `(⟨$(c `choice), $(c `fail), $(c `hole), $(c `guard), $(c `cut)⟩)
 
@@ -43,8 +43,9 @@ def nonDetValue (lifted : Name) : CommandElabM Term := do
 * `guard g c x`: keep the guard, continue on `x`.
 
 `recur t` is the recursive call of the current function on `t`. -/
-def extraAlts (lifted : Name) (recur : Term → CommandElabM Term) (narrowK : Term → CommandElabM Term) :
-    CommandElabM (Array (TSyntax ``Parser.Term.matchAlt)) := do
+def extraAlts {m : Type → Type} [Monad m] [MonadQuotation m] (lifted : Name)
+    (recur : Term → m Term) (narrowK : Term → m Term) :
+    m (Array (TSyntax ``Parser.Term.matchAlt)) := do
   let c (n : Name) : Ident := mkCIdent (lifted ++ n)
   -- Hygienic names: they cannot capture or be captured by user names.
   let i : Ident ← `(i)
