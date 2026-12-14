@@ -9,7 +9,7 @@ Prototype step 2 (doc/TASK.md), corrected in step 2b (doc/TASK-2.md, C1–C5).
 * `eval D t` follows choices and holes through the decision map `D`, checks every
   guard against `D`, and normalises the value (no `choice`, `guard` or `cut` remains).
   Its result is an `Outcome` (B11).
-* `answers P v` is the denotation: some fuel and some map make `eval` produce `v` (L4).
+* The denotation `answers` is defined over valuations in `Meaning.lean` (G6).
 * `searchAt n P` explores `P n s₀` breadth-first over decision maps (B14) and
   `search k P` runs rounds at fuel 1, 2, 4, … below `k`, then `k` (B13, C5).
 
@@ -429,11 +429,6 @@ def eval {α : Type} [Normalize α] (D : DecisionMap) (t : α) : Outcome α :=
 
 /-- A program: fuel and supply to a lifted value. -/
 abbrev Program (α : Type) := Nat → Supply → α
-
-/-- The denotation of a program: `v` is an answer when some fuel and some decision map
-make `eval` produce it, at the root supply. -/
-def answers {α : Type} [Normalize α] (P : Program α) (v : α) : Prop :=
-  ∃ n D, eval D (P n Supply.root) = .value v
 
 /-- A program that refines with fuel: `P n s ⊑ P m s` whenever `n ≤ m` (C5, theorem E).
 Programs built from lifted functions satisfy it by their argument-monotone lemmas. -/
