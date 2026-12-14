@@ -11,7 +11,8 @@ Prototype step 2 (doc/TASK.md), corrected in step 2b (doc/TASK-2.md, C1–C5).
   Its result is an `Outcome` (B11).
 * The denotation `answers` is defined over valuations in `Meaning.lean` (G6).
 * `searchAt n P` explores `P n s₀` breadth-first over decision maps (B14) and
-  `search k P` runs rounds at fuel 1, 2, 4, … below `k`, then `k` (B13, C5).
+  `Refining.search k P` runs rounds at fuel 1, 2, 4, … below `k`, then `k`, for a program
+  that refines with fuel, and stops at the first exhaustive one (B13, C5, H4).
 
 **How the search walks the tree.** A search node is a decision map. Visiting it runs
 `probe D t`, which is `eval` with one more outcome: `assume i D'`, meaning that a guard's
@@ -553,15 +554,22 @@ def searchRounds {α : Type} [Normalize α] (stop : Bool) (P : Program α) (budg
       ⟨acc.answers ++ new, r.flags, acc.perRound ++ [(n, r.nodes, new.length)]⟩
     if stop && r.flags.exhaustive then acc' else searchRounds stop P budget ns acc'
 
-/-- Rounds of increasing fuel up to `k` (B13), all of them: `P` carries no proof that it
-refines with fuel, so an exhaustive round does not justify stopping (C5). -/
-def search {α : Type} [Normalize α] (P : Program α) (k : Nat)
+/-- Rounds of increasing fuel up to `k` (B13), all of them, with duplicate suppression.
+Not a public interface (doc/TASK-2d.md, H4): for a program that does not refine with fuel,
+suppressing an answer because an earlier round reported the same decision path can lose
+a value (REVIEW-2C-3X 2.6; test R2). It is kept, under this name, as the reference that
+`Refining.search_eq` compares the early stop with, and for the measurements M1 and M3.
+Use `Refining.search` for iterative search and `searchAt` for one round. -/
+def searchAllRounds {α : Type} [Normalize α] (P : Program α) (k : Nat)
     (budget : Nat := defaultBudget) : SearchResult α :=
   searchRounds false P budget (rounds k) ⟨[], Flags.none, []⟩
 
-/-- Rounds of increasing fuel up to `k`, stopping after the first exhaustive round (C5,
-D23). Justified by `Refining.search_eq` in `Proofs.lean`: for a program that refines with
-fuel, every later round gives the same result. -/
+/-- **The public iterative search** (H4): rounds of increasing fuel up to `k`, stopping
+after the first exhaustive round (C5, D23). It takes a `Refining` program, one with its
+proof of refinement. The early stop is justified by `Refining.search_eq` in
+`Proofs.lean`: for a program that refines with fuel, every later round gives the same
+result; the deduplicated list is covered by `Refining.search_complete` (E2,
+`Accumulated.lean`). -/
 def Refining.search {α : Type} [Normalize α] [ApproxOrder α] (P : Refining α) (k : Nat)
     (budget : Nat := defaultBudget) : SearchResult α :=
   searchRounds true P.run budget (rounds k) ⟨[], Flags.none, []⟩

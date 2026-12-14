@@ -112,14 +112,21 @@ def roundIs (P : Program N.L) (n : Nat) (expected : List Nat) (flags : Flags) : 
   let r := searchAt T7 n
   bools r.answers == some [false, true] && r.flags == .none
 
-/-! ## T8: rounds report each answer once (B13, D23) -/
+/-! ## T8: rounds report each answer once (B13, D23)
 
--- `search 8` on T3 runs rounds 1, 2, 4, 8 …
-#guard ((search T3 8).perRound.map (·.1)) == [1, 2, 4, 8]
+Step 2d (H4) moved this test to the public iterative search, `Refining.search`, which
+needs T3's refinement proof: `add` is argument-monotone (`add_mono`). -/
+
+/-- T3 with its refinement proof. -/
+def T3R : Refining N.L :=
+  ⟨T3, fun _ h => add_mono h (N.L.Approx.refl _) (N.L.Approx.refl _)⟩
+
+-- `Refining.search 8` on T3 runs rounds 1, 2, 4, 8 (T3 is never exhaustive) …
+#guard ((T3R.search 8).perRound.map (·.1)) == [1, 2, 4, 8]
 
 -- … reports exactly the answers of `searchAt 8`, each decision path once, flag cut.
 #guard
-  let s := search T3 8
+  let s := T3R.search 8
   let r := searchAt T3 8
   s.answers.length == r.answers.length &&
   r.answers.all (fun a => (s.answers.filter (fun b => a.map.sameAs b.map)).length == 1) &&
@@ -140,18 +147,36 @@ say so. -/
 /-! ## The early stop (C5)
 
 `guardedDoubleR 4` is T4 with its refinement proof (`Proofs.lean`). T4 is exhaustive from
-fuel 5, so `Refining.search 64` runs rounds 1, 2, 4, 8 and stops; `search 64` runs all
-seven rounds and reports the same answers and flags (`Refining.search_eq`). -/
+fuel 5, so `Refining.search 64` runs rounds 1, 2, 4, 8 and stops; the all-rounds
+reference `searchAllRounds 64` runs all seven rounds and reports the same answers and
+flags (`Refining.search_eq`). -/
 
 #guard
   let e := (guardedDoubleR (N.L.ofNat 4)).search 64
-  let s := search (guardedDoubleR (N.L.ofNat 4)).run 64
+  let s := searchAllRounds (guardedDoubleR (N.L.ofNat 4)).run 64
   e.perRound.map (·.1) == [1, 2, 4, 8] && s.perRound.map (·.1) == [1, 2, 4, 8, 16, 32, 64] &&
   nats e.answers == some [2] && nats s.answers == some [2] && e.flags == .none && s.flags == .none
 
--- A program without a proof never stops early: T3 is never exhaustive, and T4 as a plain
--- program runs every round too.
-#guard ((search T4 64).perRound.map (·.1)) == [1, 2, 4, 8, 16, 32, 64]
+-- Without a proof there is no early stop: the all-rounds reference runs every round.
+#guard ((searchAllRounds T4 64).perRound.map (·.1)) == [1, 2, 4, 8, 16, 32, 64]
+
+/-! ## R2: why the public iterative search needs a refining program (H4)
+
+A program that returns `zero` at fuel 1 and `succ zero` at fuel 2, both under the empty
+map, does not refine with fuel. Deduplicating across rounds by decision path drops its
+second value (REVIEW-2C-3X 2.6). -/
+
+/-- R2: `zero` at fuel 0 and 1, `succ zero` from fuel 2: not refining. -/
+def R2 : Program N.L := fun n _ => if n ≤ 1 then .zero else .succ .zero
+
+-- The all-rounds search reports only 0: round 2's answer has the same (empty) map as
+-- round 1's, so it is suppressed. Pinned as the record of why `search` was withdrawn.
+#guard
+  let s := searchAllRounds R2 2
+  s.perRound.map (·.1) == [1, 2] && nats s.answers == some [0] &&
+  s.perRound.map (·.2.2) == [1, 0]
+-- One round at fuel 2 gives 1.
+#guard nats (searchAt R2 2).answers == some [1]
 
 /-! ## Extra tests -/
 

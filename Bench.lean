@@ -92,7 +92,7 @@ def m1Query (name : String) (P : Program N.L) (ks : List Nat) : IO Unit := do
   for k in ks do
     let size := N.L.size (P k Supply.root)
     let (r, tr) ← timed fun _ => searchAt P k
-    let (s, ts) ← timed fun _ => search P k
+    let (s, ts) ← timed fun _ => searchAllRounds P k
     let sNodes := s.perRound.foldl (fun acc x => acc + x.2.1) 0
     let ratio := sNodes.toFloat / (max r.nodes 1).toFloat
     IO.println s!"| {k} | {size} | {r.nodes} | {r.answers.length} | {flagStr r.flags} | {sNodes} | {s.answers.length} | {ratio} | {tr} | {ts} |"
@@ -106,9 +106,9 @@ def m1 : IO Unit := do
   m1Query "add (add x y) z =:= 6 (extra: a call chain)" nestedTo6 ks
   m1Query "add (add x y) z, unconstrained (extra)" nestedFree [1, 2, 4, 8, 16, 32]
   IO.println "\n### Per-round detail of `search 64` (fuel, nodes, new answers)\n"
-  IO.println s!"- T3: {(search Tests.T3 64).perRound}"
-  IO.println s!"- add x y =:= 10: {(search addTo10 64).perRound}"
-  IO.println s!"- add (add x y) z =:= 6: {(search nestedTo6 64).perRound}"
+  IO.println s!"- T3: {(searchAllRounds Tests.T3 64).perRound}"
+  IO.println s!"- add x y =:= 10: {(searchAllRounds addTo10 64).perRound}"
+  IO.println s!"- add (add x y) z =:= 6: {(searchAllRounds nestedTo6 64).perRound}"
 
 /-! ## M3: the early stop (C5) on M1's `add x y =:= 10` -/
 
@@ -120,7 +120,7 @@ def m3 : IO Unit := do
   IO.println "|---|---|---|---|---|---|---|---|---|---|---|"
   let R := guardedAddR (N.L.ofNat 10)
   for k in [1, 2, 4, 8, 16, 32, 64] do
-    let (s, ts) ← timed fun _ => search R.run k
+    let (s, ts) ← timed fun _ => searchAllRounds R.run k
     let (e, te) ← timed fun _ => R.search k
     let nodes (x : SearchResult N.L) := x.perRound.foldl (fun acc r => acc + r.2.1) 0
     IO.println s!"| {k} | {s.perRound.length} | {nodes s} | {s.answers.length} | {flagStr s.flags} | {e.perRound.length} | {nodes e} | {e.answers.length} | {flagStr e.flags} | {ts} | {te} |"
