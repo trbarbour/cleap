@@ -51,11 +51,43 @@ where
     | .mdata _ b => go b acc
     | _ => acc
 
-/-- Replaces every occurrence of `old` in the leaves of `t` by `new`. -/
-partial def replaceInTree (old new : Expr) : CaseTree → CaseTree
-  | .leaf e => .leaf (e.replace fun sub => if sub == old then some new else none)
-  | .bindDiscr x t => .bindDiscr x (replaceInTree old new t)
-  | .node id x ind bs => .node id x ind (bs.map fun (c, fs, sub) => (c, fs, replaceInTree old new sub))
+/-- Replaces each occurrence of a sibling call in `e` (one for which `isSib call structArg`
+holds) by `rec ()` for a new suspension local `rec : Unit → R`, recorded with its call. -/
+partial def suspendExpr (members : Array Member) (isSib : Expr → Expr → Bool) (e : Expr) :
+    StateRefT (Array (Expr × Expr)) LiftM Expr := do
+  match e with
+  | .app .. =>
+    let fn := e.getAppFn
+    let args := e.getAppArgs
+    if let .const c _ := fn then
+      if let some m := members.find? (·.source == c) then
+        let n := m.numTypeParams + m.arity
+        if let some a := args[m.numTypeParams + m.structPos]? then
+          if args.size ≥ n then
+            let call := mkAppN fn args[:n]
+            if isSib call a then
+              let ty ← inCtx (inferType call)
+              let sr ← newLocal `rec (← inCtx (mkArrow (mkConst ``Unit) ty))
+              modify fun s => s.push (sr, call)
+              modifyThe LiftState fun s => { s with closureVars := s.closureVars.insert sr.fvarId!
+                                                    closureArity := s.closureArity.insert sr.fvarId! 1 }
+              let rest ← args[n:].toArray.mapM (suspendExpr members isSib)
+              return mkAppN (mkApp sr (mkConst ``Unit.unit)) rest
+    let fn' ← suspendExpr members isSib fn
+    let args' ← args.mapM (suspendExpr members isSib)
+    return mkAppN fn' args'
+  | .lam n t b bi => return .lam n t (← suspendExpr members isSib b) bi
+  | .letE n t v b nd => return .letE n t (← suspendExpr members isSib v) (← suspendExpr members isSib b) nd
+  | .mdata d b => return .mdata d (← suspendExpr members isSib b)
+  | _ => return e
+
+/-- `suspendExpr` on every leaf of a tree. -/
+partial def suspendTree (members : Array Member) (isSib : Expr → Expr → Bool) :
+    CaseTree → StateRefT (Array (Expr × Expr)) LiftM CaseTree
+  | .leaf e => return .leaf (← suspendExpr members isSib e)
+  | .bindDiscr x t => return .bindDiscr x (← suspendTree members isSib t)
+  | .node id x ind bs => return .node id x ind (← bs.mapM fun (c, fs, sub) => do
+      return (c, fs, ← suspendTree members isSib sub))
 
 /-- Plans flattening for the nodes of `t` below a unit's root (D3, see the module doc). -/
 partial def planNodes (members : Array Member) (unitName : Name) (structFields : Array Expr)
@@ -74,27 +106,19 @@ partial def planNodes (members : Array Member) (unitName : Name) (structFields :
     for y in discrsBoundIn t do
       if let some d := st.exprDiscrs[y.fvarId!]? then calls := calls ++ recCalls members d
     let own := fun ((_, a) : Expr × Expr) => a.isFVar && bound.contains a
-    let sibling := fun ((c, _) : Expr × Expr) => !isBound c
+    let sibling := fun ((c, _) : Expr × Expr) => !c.hasLooseBVars && !isBound c
     if structFields.contains x && calls.all (fun c => own c || sibling c) then
-      -- Suspend each distinct sibling call (D3: "passed to the auxiliary as a suspended
-      -- argument built in the caller").
-      let mut t' := t
-      let mut susp : Array (Expr × Expr) := #[]
-      for (c, a) in calls do
-        if own (c, a) || susp.any (·.2 == c) then continue
-        let ty ← inCtx (inferType c)
-        let srTy ← inCtx (mkArrow (mkConst ``Unit) ty)
-        let sr ← newLocal `rec srTy
-        modify fun s => { s with closureVars := s.closureVars.insert sr.fvarId!
-                                 closureArity := s.closureArity.insert sr.fvarId! 1 }
-        let call := mkApp sr (mkConst ``Unit.unit)
-        t' := replaceInTree c call t'
-        -- Inside expression scrutinees of this node too.
-        for y in discrsBoundIn t do
-          if let some d := (← get).exprDiscrs[y.fvarId!]? then
-            let d' := d.replace fun sub => if sub == c then some call else none
-            modify fun s => { s with exprDiscrs := s.exprDiscrs.insert y.fvarId! d' }
-        susp := susp.push (sr, c)
+      -- Suspend each sibling call (D3: "passed to the auxiliary as a suspended argument built in
+      -- the caller"), one parameter per occurrence: two occurrences of a call are two calls,
+      -- each with its own supply site (call-time choice).
+      let isSib := fun (c : Expr) (a : Expr) => !(a.isFVar && bound.contains a) && sibling (c, a)
+      let (t', susp0) ← (suspendTree members isSib t).run #[]
+      let mut susp := susp0
+      for y in discrsBoundIn t do
+        if let some d := (← get).exprDiscrs[y.fvarId!]? then
+          let (d', susp') ← (suspendExpr members isSib d).run susp
+          modify fun s => { s with exprDiscrs := s.exprDiscrs.insert y.fvarId! d' }
+          susp := susp'
       let params := ((← freeLocals t').filter (· != x)) ++ susp.map (·.1)
       let name ← freshUnitName unitName "A"
       modify fun s => { s with flattened := s.flattened.insert id name }
