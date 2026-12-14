@@ -58,10 +58,16 @@ end Supply
 
 /-! ## Decisions and constraints (B5, B6) -/
 
-/-- A decision for one ID (B5). For a binary `choice`, `ctor 0` is left and `ctor 1` right;
-for a variable, `ctor k` builds constructor `k`. `alias j` makes a variable equal to `j`. -/
+/-- A decision for one ID (B5, C1). For a binary `choice`, `ctor 0 a` is left and `ctor 1 a`
+right; for a variable, `ctor k a` builds constructor `k`, whose `a` arguments are the holes
+`0 :: p`, …, `(a - 1) :: p`. `alias j` makes a variable equal to `j`.
+
+The arity is recorded by whoever creates the decision (C1): `bindHole` knows the type it
+binds, and narrowing puts the arities of both constructors on its `choice` node, from where
+the search copies them when it decides the choice. The search needs the arity to merge two
+decided variables (C2) and to walk a term for the occurs check (C3). -/
 inductive Decision where
-  | ctor (index : Nat)
+  | ctor (index arity : Nat)
   | alias (j : ID)
   deriving DecidableEq, Repr, Inhabited
 
@@ -81,6 +87,12 @@ inductive Constraint where
 `l ()` stays structural. `Thunk` is only measured (M2, in `Bench.lean`). -/
 abbrev Susp (α : Type) := Unit → α
 
+/-- The arities of the constructors that the left and right branch of a `choice` build,
+when the choice is the narrowing of a variable (C1). The search records them in the
+`ctor` decisions it creates for the choice. A choice that is not a narrowing (`coin`)
+carries `(0, 0)`; its ID is never a variable, so its arities are never read. -/
+abbrev Arities := Nat × Nat
+
 /-! ## Lifted types (D2)
 
 Each type has its original constructors, plus `choice`, `fail`, `hole`, `guard` and
@@ -91,7 +103,7 @@ Each type has its original constructors, plus `choice`, `fail`, `hole`, `guard` 
 inductive Bool.L where
   | false
   | true
-  | choice (i : ID) (l r : Susp Bool.L)
+  | choice (i : ID) (ar : Arities) (l r : Susp Bool.L)
   | fail
   | hole (i : ID)
   | guard (g : ID) (c : Constraint) (x : Bool.L)
@@ -101,7 +113,7 @@ inductive Bool.L where
 inductive N.L where
   | zero
   | succ (n : N.L)
-  | choice (i : ID) (l r : Susp N.L)
+  | choice (i : ID) (ar : Arities) (l r : Susp N.L)
   | fail
   | hole (i : ID)
   | guard (g : ID) (c : Constraint) (x : N.L)
@@ -111,17 +123,26 @@ inductive N.L where
 inductive List.L (α : Type) where
   | nil
   | cons (head : α) (tail : List.L α)
-  | choice (i : ID) (l r : Susp (List.L α))
+  | choice (i : ID) (ar : Arities) (l r : Susp (List.L α))
   | fail
   | hole (i : ID)
   | guard (g : ID) (c : Constraint) (x : List.L α)
+  | cut
+
+/-- Lifted pairs (C7): one constructor `mk` of arity 2, plus the five extra constructors. -/
+inductive Pair.L (α β : Type) where
+  | mk (fst : α) (snd : β)
+  | choice (i : ID) (ar : Arities) (l r : Susp (Pair.L α β))
+  | fail
+  | hole (i : ID)
+  | guard (g : ID) (c : Constraint) (x : Pair.L α β)
   | cut
 
 /-! ## The `NonDet` class (D2) -/
 
 /-- The five extra constructors, available at every lifted type. -/
 class NonDet (α : Type) where
-  choice : ID → Susp α → Susp α → α
+  choice : ID → Arities → Susp α → Susp α → α
   fail : α
   hole : ID → α
   guard : ID → Constraint → α → α
@@ -130,6 +151,7 @@ class NonDet (α : Type) where
 instance : NonDet Bool.L := ⟨.choice, .fail, .hole, .guard, .cut⟩
 instance : NonDet N.L := ⟨.choice, .fail, .hole, .guard, .cut⟩
 instance {α : Type} : NonDet (List.L α) := ⟨.choice, .fail, .hole, .guard, .cut⟩
+instance {α β : Type} : NonDet (Pair.L α β) := ⟨.choice, .fail, .hole, .guard, .cut⟩
 
 /-- The continuation used at fuel 0: every expansion of a hole is `cut` (B9). -/
 def cutK {α β : Type} [NonDet β] : α → β := fun _ => NonDet.cut
@@ -138,25 +160,25 @@ def cutK {α β : Type} [NonDet β] : α → β := fun _ => NonDet.cut
 
 `narrow i k` expands the hole `i` into a `choice` with the hole's own ID; branch `k`
 builds constructor `k` with argument holes `0 :: p`, `1 :: p`, … and continues with the
-next fuel level `k`. -/
+next fuel level `k`. The choice carries the arities of the two constructors (C1). -/
 
 /-- Narrow a `Bool.L` hole. -/
 def Bool.L.narrow {β : Type} [NonDet β] (i : ID) (k : Bool.L → β) : β :=
-  NonDet.choice i (fun _ => k .false) (fun _ => k .true)
+  NonDet.choice i (0, 0) (fun _ => k .false) (fun _ => k .true)
 
 /-- Narrow an `N.L` hole. -/
 def N.L.narrow {β : Type} [NonDet β] (i : ID) (k : N.L → β) : β :=
-  NonDet.choice i (fun _ => k .zero) (fun _ => k (.succ (.hole (i.child 0))))
+  NonDet.choice i (0, 1) (fun _ => k .zero) (fun _ => k (.succ (.hole (i.child 0))))
 
 /-- Narrow a `List.L` hole. The head hole is a hole of the element type. -/
 def List.L.narrow {α β : Type} [NonDet α] [NonDet β] (i : ID) (k : List.L α → β) : β :=
-  NonDet.choice i (fun _ => k .nil)
+  NonDet.choice i (0, 2) (fun _ => k .nil)
     (fun _ => k (.cons (NonDet.hole (i.child 0)) (.hole (i.child 1))))
 
 /-! ## Primitives (B3) -/
 
 /-- `coin s = choice (id s) 0 1`. -/
-def coin (s : Supply) : N.L := .choice s.id (fun _ => .zero) (fun _ => .succ .zero)
+def coin (s : Supply) : N.L := .choice s.id (0, 0) (fun _ => .zero) (fun _ => .succ .zero)
 
 /-- A fresh logic variable. -/
 def free {α : Type} [NonDet α] (s : Supply) : α := NonDet.hole s.id
