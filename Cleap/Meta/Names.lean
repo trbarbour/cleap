@@ -65,6 +65,9 @@ def withStubs {α : Type} (exclude : NameSet) (stx : Syntax) (x : CommandElabM �
 its skeleton (through a stub), any other name to its constant. -/
 def resolveLogicName (id : Ident) : CommandElabM Name := do
   let n ← withStubs {} id <| liftTermElabM <| realizeGlobalConstNoOverloadWithInfo id
+  -- Only a name that resolved to a stub stands for a logic definition. A declaration that
+  -- exists outside the stubs (a plain one that took a logic definition's public name) is itself.
+  if (← getEnv).contains n then return n
   return (findIn skeletonExt (← getEnv) n).getD n
 
 end Cleap.Meta

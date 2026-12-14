@@ -610,6 +610,13 @@ def liftGroupM (src : Name) : LiftM (Array (Name × LiftedFun)) := do
     for x in vals do
       if (← inCtx x.fvarId!.getBinderInfo).isInstImplicit then
         throwError "logic: instance arguments are not supported ({n})"
+    -- A type parameter that only the body mentions can't be inferred where the lifted function
+    -- is called: calls pass type arguments implicitly, by unification with the signature.
+    let sig ← inCtx do return (← vals.mapM inferType).push (← inferType body)
+    for t in (← get).typeParams do
+      if body.containsFVar t.fvarId! && !sig.any (·.containsFVar t.fvarId!) then
+        throwError "logic: type parameter `{← inCtx t.fvarId!.getUserName}` of `{publicName env n}` occurs only in its body, so calls of the lifted function could not infer it; mention it in the signature"
+
     bodies := bodies.push body
     let resTy ← inCtx (inferType body)
     let unitName := publicName env n

@@ -285,11 +285,13 @@ def elabLogicGroup (cmd : Syntax) (members : Array LogicMember) : CommandElabM U
   for m in members do
     modifyEnv fun env => skeletonExt.addEntry env (m.pub, m.skel)
     modifyEnv fun env => tierExt.addEntry env (m.skel, .narrowing)
-  let some first := members[0]? | return
-  let ok ← try liftGroup first.skel catch e => setEnv env0; throw e
-  unless ok do
-    setEnv env0
-    return
+  -- A marked `mutual` block may hold several dependency groups: lift each member. `liftGroup`
+  -- does nothing for a member already lifted with an earlier one's group.
+  for m in members do
+    let ok ← try liftGroup m.skel catch e => setEnv env0; throw e
+    unless ok do
+      setEnv env0
+      return
   for m in members do
     let lifted := m.pub ++ `L
     if let some doc := m.doc? then

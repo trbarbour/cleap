@@ -16,6 +16,11 @@ Each section pins one defect the review found, with a test that failed before it
 * R5 (D11): a call with more arguments than the callee's first lambda group makes the caller
   take a supply.
 * R6: an under-applied constructor passes its implicit fields to the lifted constructor.
+* R7 (D6, D20): tier queries and tier attributes on a plain declaration that took a logic
+  definition's public name act on the plain declaration.
+* R8: a type parameter that only the body mentions is rejected with a message, since calls of
+  the lifted function infer type arguments from the signature.
+* R9: a marked `mutual` block of independent definitions lifts every member.
 -/
 
 namespace Cleap.Tests.Review
@@ -105,5 +110,29 @@ inductive Box where
 #guard answersAre (r6.L 4 []) [n 0, n 1]
 @[logic] def r6full : N := unbox (Box.mk (x := coin) .zero)
 #guard answersAre (r6full.L 4 []) [n 0, n 1]
+
+/-! ## R7: tiers of a plain declaration at a logic definition's public name -/
+
+@[logic] def tf : N := .zero
+def tf : N := .succ .zero
+attribute [logic_rigid] tf
+/-- info: Cleap.Tests.Review.tf: tier 2 (rigid) -/
+#guard_msgs in #logic_tier tf
+
+/-! ## R8: type parameters only in the body -/
+
+/--
+error: logic: type parameter `α` of `Cleap.Tests.Review.phantom` occurs only in its body, so calls of the lifted function could not infer it; mention it in the signature
+-/
+#guard_msgs in @[logic] def phantom {α : Type} : N := let _xs : List α := []; .zero
+
+/-! ## R9: a `mutual` block of independent definitions -/
+
+mutual
+@[logic] def ma : N := .zero
+@[logic] def mb : N := .succ .zero
+end
+@[logic] def useMb : N := add ma mb
+#guard answersAre (useMb.L 4) [n 1]
 
 end Cleap.Tests.Review
