@@ -9,7 +9,7 @@ variable's term. `sem σ t` evaluates a lifted value under `σ`: it is total, st
 the term and takes no fuel. The denotation of a program is the set of values `sem`
 produces at some fuel under some coherent valuation (`answers`, G6).
 
-Decision maps are the search's partial descriptions of valuations: `σ ⊨ D` (G5) says that
+Decision maps are the search's incomplete descriptions of valuations: `σ ⊨ D` (G5) says that
 `σ` satisfies every entry of `D`.
 
 **Scoped terms (G10, Q14).** `eval D t` and `sem σ t` agree only on terms that refer to an
@@ -28,7 +28,7 @@ namespace KicsLean
 choice ID takes the value `app k []` for branch `k`. -/
 inductive GTerm where
   | app (k : Nat) (args : List GTerm)
-  deriving Repr, Inhabited
+  deriving Inhabited
 
 mutual
 /-- Decidable equality of ground terms (the deriving handler does not cover nested

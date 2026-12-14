@@ -188,6 +188,64 @@ theorem ScopedIn.defined {D : DecisionMap} {σ : Valuation} (hs : σ ⊨ D) :
     obtain ⟨as, he, hl⟩ := GTerm.ctorIs_iff.mp this
     rw [he]; simpa [hl] using ht
 
+/-! ## Well-scoped bindings (G9) -/
+
+/-- `i` is reachable for a binding (G9): a root, or an argument hole `arg t p` of a
+reachable `p` that the map decides (through its canonical ID) or an earlier binding of
+the list decides (`Γ`), in each case with arity above `t`. -/
+def Reach (D : DecisionMap) (Γ : Scope) : ID → Prop
+  | .prog _ => True
+  | .arg t p => Reach D Γ p ∧
+      ((∃ k a, D.decision p = some (.ctor k a) ∧ t < a) ∨ ∃ a, (p, a) ∈ Γ ∧ t < a)
+
+/-- A binding list is well-scoped for `D` (G9): each binding's ID and each alias target is
+reachable, where earlier `ctor` bindings extend the scope. -/
+def BindsWS (D : DecisionMap) : Scope → Binds → Prop
+  | _, [] => True
+  | Γ, (i, d) :: bs => D.Reach Γ i ∧ (∀ j, d = .alias j → D.Reach Γ j) ∧
+      BindsWS D (Γ.extend (i, d)) bs
+
+/-- `Reach`, as a function. -/
+def reachB (D : DecisionMap) (Γ : Scope) : ID → Bool
+  | .prog _ => true
+  | .arg t p => reachB D Γ p &&
+      ((match D.decision p with
+        | some (.ctor _ a) => decide (t < a)
+        | _ => false) ||
+       Γ.any fun e => e.1 == p && decide (t < e.2))
+
+/-- `BindsWS`, as a function. -/
+def bindsWSB (D : DecisionMap) : Scope → Binds → Bool
+  | _, [] => true
+  | Γ, (i, d) :: bs => D.reachB Γ i &&
+      (match d with
+        | .alias j => D.reachB Γ j
+        | .ctor _ _ => true) &&
+      bindsWSB D (Γ.extend (i, d)) bs
+
+theorem reachB_sound (D : DecisionMap) (Γ : Scope) :
+    ∀ i, D.reachB Γ i = true → D.Reach Γ i
+  | .prog _, _ => trivial
+  | .arg t p, h => by
+    simp only [reachB, Bool.and_eq_true, Bool.or_eq_true, List.any_eq_true,
+      beq_iff_eq, decide_eq_true_eq] at h
+    refine ⟨reachB_sound D Γ p h.1, ?_⟩
+    rcases h.2 with h | ⟨⟨q, a⟩, hm, rfl, ht⟩
+    · left
+      split at h
+      · rename_i k a hd; exact ⟨k, a, hd, by simpa using h⟩
+      · cases h
+    · exact .inr ⟨a, hm, ht⟩
+
+theorem bindsWSB_sound (D : DecisionMap) : ∀ Γ bs, D.bindsWSB Γ bs = true → D.BindsWS Γ bs
+  | _, [], _ => trivial
+  | Γ, (i, d) :: bs, h => by
+    simp only [bindsWSB, Bool.and_eq_true] at h
+    obtain ⟨⟨hi, hd⟩, hbs⟩ := h
+    refine ⟨reachB_sound D Γ i hi, fun j hj => ?_, bindsWSB_sound D _ bs hbs⟩
+    subst hj
+    exact reachB_sound D Γ j hd
+
 end DecisionMap
 
 end KicsLean

@@ -2,6 +2,9 @@ import KicsLean.Core
 import KicsLean.Lifted
 import KicsLean.Search
 import KicsLean.Order
+import KicsLean.Meaning
+import KicsLean.WellScoped
+import KicsLean.Agreement
 import KicsLean.Reference
 import KicsLean.Proofs
 import KicsLean.Tests
