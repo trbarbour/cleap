@@ -15,6 +15,7 @@ Each section pins one defect the review found, with a test that failed before it
   meaning.
 * R5 (D11): a call with more arguments than the callee's first lambda group makes the caller
   take a supply.
+* R6: an under-applied constructor passes its implicit fields to the lifted constructor.
 -/
 
 namespace Cleap.Tests.Review
@@ -91,5 +92,18 @@ error: logic: `Cleap.Tests.Review.sf` is tier 2 (rigid): it has no tier declarat
 #guard answersAre (gg.L 4 []) [n 0]
 @[logic] def gg2 : N := ff coin .zero
 #guard answersAre (gg2.L 4 []) [n 0, n 1]
+
+/-! ## R6: implicit constructor fields in an under-application -/
+
+inductive Box where
+  | mk {x : N} (y : N)
+  deriving Lifted
+
+@[logic] def unbox : Box → N
+  | @Box.mk x _ => x
+@[logic] def r6 : N := let f := Box.mk (x := coin); unbox (f .zero)
+#guard answersAre (r6.L 4 []) [n 0, n 1]
+@[logic] def r6full : N := unbox (Box.mk (x := coin) .zero)
+#guard answersAre (r6full.L 4 []) [n 0, n 1]
 
 end Cleap.Tests.Review

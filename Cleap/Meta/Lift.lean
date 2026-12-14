@@ -319,16 +319,15 @@ partial def liftConstApp (ctx : BodyCtx) (c : Name) (args : Array Expr) : LiftM 
     let some sv := ctx.supply? | throwError "lift: a supply is needed here but the group has none"
     return ← `(KicsLean.NonDet.hole (Cleap.Supply.idAt $(quote n) $sv))
   let ci ← getConstInfo c
-  let explicitMask ← inCtx (forallTelescopeReducing ci.type fun xs _ => xs.mapM fun x => do
-    return (← x.fvarId!.getBinderInfo).isExplicit)
-  let instTy ← inCtx (instantiateForall ci.type args[:min args.size explicitMask.size].toArray)
-  let mask := fun (i : Nat) => explicitMask[i]?.getD true
+  let binders ← inCtx (forallTelescopeReducing ci.type fun xs _ => pure xs.size)
+  let instTy ← inCtx (instantiateForall ci.type args[:min args.size binders].toArray)
   -- Constructors.
   if let .ctorInfo cv := ci then
     let lc ← liftedCtor c
     let n := cv.numParams + cv.numFields
     if args.size < n then
-      let given := args.mapIdx fun i a => (a, mask i && i ≥ cv.numParams)
+      -- The lifted constructor takes every field explicitly.
+      let given := args.mapIdx fun i a => (a, decide (i ≥ cv.numParams))
       return ← partialApp ctx given instTy (n - args.size) fun _ as => do
         if as.isEmpty then `($(mkCIdent lc)) else `($(mkCIdent lc) $as*)
     let fields' ← args[cv.numParams:n].toArray.mapM (liftExpr ctx)
