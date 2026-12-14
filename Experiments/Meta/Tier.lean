@@ -5,10 +5,11 @@ import Experiments.Meta.LiftFun
 
 Metaprogram module (exempt from the text check by name).
 
-* `logic derive f` declares `f` tier 1 (narrowing lift) and lifts it with its mutual group,
-  from its case tree (`LiftFun`). `f` may be a `logic def` (its skeleton is lifted) or any
-  existing definition.
-* `logic rigid f` declares `f` tier 2. There is no rigid lift behind it yet (TASK-3x X5).
+* `attribute [logic] f` declares `f` tier 1 (narrowing lift) and lifts it with its mutual
+  group, from its case tree (`LiftFun`). `f` may be a `logic def` (its skeleton is lifted) or
+  any existing definition. On an inductive type it generates the lifted types instead.
+* `attribute [logic rigid] f` declares `f` tier 2. There is no rigid lift behind it yet
+  (TASK-3x X5).
 * `#logic_tier f` prints the declared tier.
 
 A tier is never changed silently (D20): declaring a different tier for a function that already
@@ -31,12 +32,10 @@ def declareTier (src : Name) (tier : Tier) : CommandElabM Unit := do
   if (findIn tierExt (← getEnv) src).isNone then
     modifyEnv fun env => tierExt.addEntry env (src, tier)
 
-syntax (name := logicDerive) "logic " &"derive " ident : command
-syntax (name := logicRigid) "logic " &"rigid " ident : command
 syntax (name := logicTierCmd) "#logic_tier " ident : command
 
-@[command_elab logicDerive] def elabLogicDerive : CommandElab := fun stx => do
-  let src ← resolveLogicName ⟨stx[2]⟩
+/-- Declares `src` tier 1 and lifts its mutual group from its case tree. -/
+def deriveFun (src : Name) : CommandElabM Unit := do
   checkTier src .derive
   liftGroup src
   -- Recorded only when the lift succeeded; the rest of a mutual group shares it.
@@ -45,15 +44,29 @@ syntax (name := logicTierCmd) "#logic_tier " ident : command
   if let some info := Structural.eqnInfoExt.find? (← getEnv) src then
     for n in info.declNames do declareTier n .derive
 
-@[command_elab logicRigid] def elabLogicRigid : CommandElab := fun stx => do
-  let src ← resolveLogicName ⟨stx[2]⟩
-  declareTier src .rigid
+/-- `attribute [logic] xs` and `attribute [logic rigid] xs`. Each name may be a `logic def`
+(its skeleton is meant), an existing function, or an inductive type:
+
+* a type: its lifted types are generated (`LiftType`);
+* a function, `logic`: declared tier 1 and lifted (`deriveFun`);
+* a function, `logic rigid` attribute: declared tier 2 (no rigid lift yet, TASK-3x X5).
+
+Any other `attribute` command falls through unchanged. -/
+@[command_elab Lean.Parser.Command.attribute] def elabLogicAttr : CommandElab := fun stx => do
+  let some rigid ← logicAttrOf? stx[2].getSepArgs | throwUnsupportedSyntax
+  for id in stx[4].getArgs do
+    let src ← resolveLogicName ⟨id⟩
+    if (← getEnv).find? src matches some (.inductInfo _) then
+      if rigid then throwErrorAt id "logic: `rigid` applies to functions, not types"
+      liftTypeGroup src
+    else if rigid then declareTier src .rigid
+    else deriveFun src
 
 @[command_elab logicTierCmd] def elabLogicTier : CommandElab := fun stx => do
   let src ← resolveLogicName ⟨stx[1]⟩
   match findIn tierExt (← getEnv) src with
-  | some .derive => logInfo m!"{src}: tier 1 (logic derive)"
-  | some .rigid => logInfo m!"{src}: tier 2 (logic rigid)"
+  | some .derive => logInfo m!"{src}: tier 1 (attribute [logic])"
+  | some .rigid => logInfo m!"{src}: tier 2 (attribute [logic rigid])"
   | none => logInfo m!"{src}: no tier declared"
 
 end Exp.Meta

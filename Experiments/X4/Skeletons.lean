@@ -5,7 +5,7 @@ import Experiments.X3.Types
 # X4, source 1: lifting `logic def` skeletons from their case trees (D3, D8, D27)
 
 Each function of the brief's table is written as a `logic def` and lifted with
-`logic derive`. Every generated declaration is checked mechanically for structural recursion
+`attribute [logic]`. Every generated declaration is checked mechanically for structural recursion
 and axioms in `Experiments.Audit`. The sanity checks below need no search and hold by kernel
 reduction (`rfl`): on ground arguments a lift equals `embed` of its skeleton's value; on a
 `choice` argument the result is a `choice` with the same ID (pull-tabbing); on `fail` it is
@@ -18,51 +18,51 @@ resolution.
 open Exp
 open X3 (N Tree)
 
-logic type Ordering
+attribute [logic] Ordering
 
 namespace X4
-logic def neg : Bool → Bool
+@[logic] def neg : Bool → Bool
   | true => false
   | false => true
-logic derive neg
-logic def andB : Bool → Bool → Bool
+attribute [logic] neg
+@[logic] def andB : Bool → Bool → Bool
   | true, b => b
   | false, _ => false
-logic derive andB
-logic def append {α : Type} : List α → List α → List α
+attribute [logic] andB
+@[logic] def append {α : Type} : List α → List α → List α
   | [], ys => ys
   | x :: xs, ys => x :: append xs ys
-logic derive append
-logic def add : N → N → N
+attribute [logic] append
+@[logic] def add : N → N → N
   | .zero, y => y
   | .succ x, y => .succ (add x y)
-logic derive add
-logic def half : N → N
+attribute [logic] add
+@[logic] def half : N → N
   | .zero => .zero
   | .succ .zero => .zero
   | .succ (.succ n) => .succ (half n)
-logic derive half
-logic def zip {α β : Type} : List α → List β → List (α × β)
+attribute [logic] half
+@[logic] def zip {α β : Type} : List α → List β → List (α × β)
   | x :: xs, y :: ys => (x, y) :: zip xs ys
   | _, _ => []
-logic derive zip
-logic def take {α : Type} : N → List α → List α
+attribute [logic] zip
+@[logic] def take {α : Type} : N → List α → List α
   | .zero, _ => []
   | .succ _, [] => []
   | .succ n, x :: xs => x :: take n xs
-logic derive take
-logic def drop {α : Type} : N → List α → List α
+attribute [logic] take
+@[logic] def drop {α : Type} : N → List α → List α
   | .zero, xs => xs
   | .succ _, [] => []
   | .succ n, _ :: xs => drop n xs
-logic derive drop
-logic def cmpN : N → N → Ordering
+attribute [logic] drop
+@[logic] def cmpN : N → N → Ordering
   | .zero, .zero => .eq
   | .zero, .succ _ => .lt
   | .succ _, .zero => .gt
   | .succ a, .succ b => cmpN a b
-logic derive cmpN
-logic def lex : List N → List N → Ordering
+attribute [logic] cmpN
+@[logic] def lex : List N → List N → Ordering
   | [], [] => .eq
   | [], _ :: _ => .lt
   | _ :: _, [] => .gt
@@ -70,42 +70,42 @@ logic def lex : List N → List N → Ordering
     | .lt => .lt
     | .eq => lex xs ys
     | .gt => .gt
-logic derive lex
-logic mutual
-  def isEven : N → Bool
+attribute [logic] lex
+mutual
+  @[logic] def isEven : N → Bool
     | .zero => true
     | .succ n => isOdd n
-  def isOdd : N → Bool
+  @[logic] def isOdd : N → Bool
     | .zero => false
     | .succ n => isEven n
 end
-logic derive isEven
-logic mutual
-  def size : Tree → N
+attribute [logic] isEven
+mutual
+  @[logic] def size : Tree → N
     | .node _ kids => .succ (sizeList kids)
-  def sizeList : List Tree → N
+  @[logic] def sizeList : List Tree → N
     | [] => .zero
     | t :: ts => add (size t) (sizeList ts)
 end
-logic derive size
-logic def map {α β : Type} (f : α → β) : List α → List β
+attribute [logic] size
+@[logic] def map {α β : Type} (f : α → β) : List α → List β
   | [] => []
   | x :: xs => f x :: map f xs
-logic derive map
-logic def foldl {α β : Type} (f : β → α → β) (b : β) : List α → β
+attribute [logic] map
+@[logic] def foldl {α β : Type} (f : β → α → β) (b : β) : List α → β
   | [] => b
   | x :: xs => foldl f (f b x) xs
-logic derive foldl
-logic def coin : N := .zero <|> .succ .zero
-logic derive coin
-logic def double (x : N) : N := add x x
-logic derive double
+attribute [logic] foldl
+@[logic] def coin : N := .zero <|> .succ .zero
+attribute [logic] coin
+@[logic] def double (x : N) : N := add x x
+attribute [logic] double
 -- A function value passed to a higher-order function (D27).
-logic def negAll (xs : List Bool) : List Bool := map neg xs
-logic derive negAll
+@[logic] def negAll (xs : List Bool) : List Bool := map neg xs
+attribute [logic] negAll
 -- Two occurrences of one choice site get different IDs (REVIEW-2B, section 10).
-logic def twoCoins : N := add coin coin
-logic derive twoCoins
+@[logic] def twoCoins : N := add coin coin
+attribute [logic] twoCoins
 
 /-! ## Sanity checks -/
 

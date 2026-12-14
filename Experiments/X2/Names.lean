@@ -17,7 +17,7 @@ def two : N := .succ (.succ .zero)
 
 namespace Lib
 -- Same namespace, across the import.
-logic def double (x : N) : N := add x x
+@[logic] def double (x : N) : N := add x x
 
 /-- info: X2.Lib.add ↦ LogicSkel.X2.Lib.add -/
 #guard_msgs in #assert_skeleton add ↦ LogicSkel.X2.Lib.add
@@ -28,7 +28,7 @@ end Lib
 namespace Client
 
 -- Qualified, without `open`.
-logic def q : N := Lib.add Lib.coin two
+@[logic] def q : N := Lib.add Lib.coin two
 /--
 info: def LogicSkel.X2.Client.q : N :=
 LogicSkel.X2.Lib.add LogicSkel.X2.Lib.coin two
@@ -37,7 +37,7 @@ LogicSkel.X2.Lib.add LogicSkel.X2.Lib.coin two
 
 -- With `open`.
 open Lib in
-logic def o : N := add coin two
+@[logic] def o : N := add coin two
 /--
 info: def LogicSkel.X2.Client.o : N :=
 LogicSkel.X2.Lib.add LogicSkel.X2.Lib.coin two
@@ -46,7 +46,7 @@ LogicSkel.X2.Lib.add LogicSkel.X2.Lib.coin two
 
 -- Applied to fewer arguments than it takes.
 open Lib in
-logic def addTwo : N → N := add two
+@[logic] def addTwo : N → N := add two
 /--
 info: def LogicSkel.X2.Client.addTwo : N → N :=
 LogicSkel.X2.Lib.add two
@@ -55,7 +55,7 @@ LogicSkel.X2.Lib.add two
 
 -- A local variable shadows a logic definition.
 open Lib in
-logic def shadow (coin : N) : N := add coin coin
+@[logic] def shadow (coin : N) : N := add coin coin
 /--
 info: def LogicSkel.X2.Client.shadow : N → N :=
 fun coin => LogicSkel.X2.Lib.add coin coin
@@ -65,11 +65,11 @@ fun coin => LogicSkel.X2.Lib.add coin coin
 end Client
 
 -- A mutual block.
-logic mutual
-  def isEven : N → Bool
+mutual
+  @[logic] def isEven : N → Bool
     | .zero => true
     | .succ n => isOdd n
-  def isOdd : N → Bool
+  @[logic] def isOdd : N → Bool
     | .zero => false
     | .succ n => isEven n
 end
@@ -79,10 +79,10 @@ end
 #guard_msgs in #assert_skeleton isOdd ↦ LogicSkel.X2.isOdd
 
 -- The same short name at two namespace levels: the innermost wins, as in plain Lean.
-logic def f : N := .zero
+@[logic] def f : N := .zero
 namespace Inner
-logic def f : N := .succ .zero
-logic def g : N := f
+@[logic] def f : N := .succ .zero
+@[logic] def g : N := f
 /--
 info: def LogicSkel.X2.Inner.g : N :=
 LogicSkel.X2.Inner.f
@@ -106,10 +106,10 @@ but is expected to have type
 in the application
   Lib.add true
 -/
-#guard_msgs in logic def e1 : N := Lib.add true .zero
+#guard_msgs in @[logic] def e1 : N := Lib.add true .zero
 
 /-- error: Unknown identifier `Lib.mul` -/
-#guard_msgs in logic def e2 : N := Lib.mul two two
+#guard_msgs in @[logic] def e2 : N := Lib.mul two two
 
 /--
 error: fail to show termination for
@@ -122,12 +122,12 @@ no parameters suitable for structural recursion
 
 well-founded recursion cannot be used, `LogicSkel.X2.e3` does not take any (non-fixed) arguments
 -/
-#guard_msgs in logic def e3 (x : N) : N := e3 x
+#guard_msgs in @[logic] def e3 (x : N) : N := e3 x
 
 /--
 error: Missing cases:
 (N.succ _)
 -/
-#guard_msgs in logic def e4 (x : N) : N := match x with | .zero => Lib.coin
+#guard_msgs in @[logic] def e4 (x : N) : N := match x with | .zero => Lib.coin
 
 end X2

@@ -4,7 +4,7 @@ import Experiments.X3.Types
 /-!
 # X4, source 2: lifting existing definitions from Lean core (D8, D20, Q4)
 
-`logic derive` on core definitions, with the same case-tree lifter as for skeletons. The source
+`attribute [logic]` on core definitions, with the same case-tree lifter as for skeletons. The source
 is the pre-definition Lean keeps for structural recursion (`Structural.eqnInfoExt`, with the
 matchers and direct recursive calls, before `brecOn` compilation), so `brecOn` never has to be
 read back. Universe-polymorphic definitions are lifted at `Type` (levels set to zero). The
@@ -18,42 +18,42 @@ numbers instead (D9), so this is only to exercise the case trees of `take`, `dro
 
 open Exp
 
-logic type Nat
+attribute [logic] Nat
 
-logic derive List.append
-logic derive List.take
-logic derive List.drop
-logic derive List.foldl
-logic derive List.map
-logic derive List.filter
-logic derive List.replicate
-logic derive Nat.add
+attribute [logic] List.append
+attribute [logic] List.take
+attribute [logic] List.drop
+attribute [logic] List.foldl
+attribute [logic] List.map
+attribute [logic] List.filter
+attribute [logic] List.replicate
+attribute [logic] Nat.add
 -- `List.zip` is `List.zipWith Prod.mk`, not recursive itself: its lift needs `zipWith`'s.
-logic derive List.zipWith
-logic derive List.zip
+attribute [logic] List.zipWith
+attribute [logic] List.zip
 -- `List.reverse` is `reverseAux as []`: lift the auxiliary first.
-logic derive List.reverseAux
-logic derive List.reverse
+attribute [logic] List.reverseAux
+attribute [logic] List.reverse
 
 /-! ## What fails, and why -/
 
 -- `length` uses `+ 1`: a literal and an `HAdd` instance, neither of which has a lift. The
 -- compiler's intermediate form has `Nat.add` and a literal instead (see `X4.IR`).
-/-- error: lift: no lift for `OfNat.ofNat` (use `logic derive OfNat.ofNat`, or tier 2 when it exists) -/
+/-- error: lift: no lift for `OfNat.ofNat` (use `attribute [logic] OfNat.ofNat`, or tier 2 when it exists) -/
 #guard_msgs in
-logic derive List.length
+attribute [logic] List.length
 
 -- A definition whose dependency has no lift names the missing function.
 def lengthOf (xs : List Bool) : Nat := xs.length
-/-- error: lift: no lift for `List.length` (use `logic derive List.length`, or tier 2 when it exists) -/
+/-- error: lift: no lift for `List.length` (use `attribute [logic] List.length`, or tier 2 when it exists) -/
 #guard_msgs in
-logic derive lengthOf
+attribute [logic] lengthOf
 
 -- `unzip` matches the head against a pair and recurses on the tail inside a `match` on the
 -- recursive call's result. It lifts once the planner counts calls hidden in scrutinees: an
 -- earlier version flattened the pair pattern into an auxiliary, and Lean then rejected the
 -- recursion (`unzip t` is not below the head).
-logic derive List.unzip
+attribute [logic] List.unzip
 
 namespace X4Core
 

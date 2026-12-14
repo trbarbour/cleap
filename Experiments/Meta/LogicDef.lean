@@ -2,13 +2,15 @@ import Experiments.Placeholders
 import Experiments.Meta.Ext
 
 /-!
-# Experiments.Meta.LogicDef: the `logic def` command (X1, X2; D6, D7, Q13)
+# Experiments.Meta.LogicDef: `@[logic] def` (X1, X2; D6, D7, Q13)
 
 Metaprogram module (exempt from the text check by name).
 
-`logic def f … := body` elaborates `body` at plain types into the skeleton `LogicSkel.<ns>.f`
-(`noncomputable`, never executed) and records `<ns>.f ↦ LogicSkel.<ns>.f` in `skeletonExt`.
-No plain-typed `<ns>.f` is declared (D6). `logic mutual … end` does the same for a group.
+`@[logic] def f … := body` elaborates `body` at plain types into the skeleton
+`LogicSkel.<ns>.f` (`noncomputable`, never executed) and records `<ns>.f ↦ LogicSkel.<ns>.f`
+in `skeletonExt`. The attribute is intercepted before Lean's declaration elaborator, so no
+plain-typed `<ns>.f` is declared (D6). `mutual` blocks whose members all carry `@[logic]` do the
+same for a group. `logic` is not a keyword (see `Ext`, the `logic` attribute surface).
 
 While a body is elaborated:
 
@@ -120,21 +122,31 @@ def elabSkeletons (cmd : Syntax) (names : Array (Name × Name)) : CommandElabM U
     if env.contains skel then
       modifyEnv fun env => skeletonExt.addEntry env (pub, skel)
 
-/-- `logic def f … := body`. -/
-syntax (name := logicDef) "logic " Parser.Command.declaration : command
+/-- The attribute-free declaration of a `@[logic] def`, or `none` if it has no `logic`
+attribute. `@[logic rigid]` is a tier declaration, not a definition form. -/
+def logicDecl? (decl : Syntax) : CommandElabM (Option Syntax) := do
+  let some rigid ← logicAttrOf? (declAttrInstances decl) | return none
+  if rigid then
+    throwErrorAt decl[0] "logic: `@[logic rigid]` declares the tier of an existing function; use `attribute [logic rigid] f`"
+  return some (decl.setArg 0 (decl[0].setArg 1 mkNullNode))
 
-/-- `logic mutual def f … def g … end`. -/
-syntax (name := logicMutual) "logic " "mutual" (ppLine Parser.Command.declaration)+ ppDedent(ppLine "end") :
-  command
-
-@[command_elab logicDef] def elabLogicDef : CommandElab := fun stx => do
-  let (pub, skel, decl') ← skeletonDecl stx[1]
+/-- `@[logic] def f … := body`: intercepted before Lean's declaration elaborator, so no plain
+`f` is declared (D6). Declarations without `@[logic]` fall through unchanged. -/
+@[command_elab Lean.Parser.Command.declaration] def elabLogicDef : CommandElab := fun stx => do
+  let some decl ← logicDecl? stx | throwUnsupportedSyntax
+  let (pub, skel, decl') ← skeletonDecl decl
   elabSkeletons decl' #[(pub, skel)]
 
-@[command_elab logicMutual] def elabLogicMutual : CommandElab := fun stx => do
+/-- `mutual @[logic] def f … @[logic] def g … end`: a group of logic definitions. Every member
+must carry `@[logic]`; a block without any falls through unchanged. -/
+@[command_elab Lean.Parser.Command.mutual] def elabLogicMutual : CommandElab := fun stx => do
+  let members := stx[1].getArgs
+  let stripped ← members.mapM logicDecl?
+  if stripped.all Option.isNone then throwUnsupportedSyntax
   let mut decls : Array Syntax := #[]
   let mut names : Array (Name × Name) := #[]
-  for d in stx[2].getArgs do
+  for (m, d?) in members.zip stripped do
+    let some d := d? | throwErrorAt m "logic: in a mutual block with `@[logic]` definitions, every member needs `@[logic]`"
     let (pub, skel, d') ← skeletonDecl d
     decls := decls.push d'
     names := names.push (pub, skel)
