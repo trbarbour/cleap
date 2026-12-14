@@ -285,9 +285,35 @@ def elabLogicGroup (cmd : Syntax) (members : Array LogicMember) : CommandElabM U
   for m in members do
     modifyEnv fun env => skeletonExt.addEntry env (m.pub, m.skel)
     modifyEnv fun env => tierExt.addEntry env (m.skel, .narrowing)
-  -- A marked `mutual` block may hold several dependency groups: lift each member. `liftGroup`
-  -- does nothing for a member already lifted with an earlier one's group.
-  for m in members do
+  -- A marked `mutual` block may hold several dependency groups: lift each member, callees
+  -- first (a depth-first post-order over the calls between members; a cycle is one recursive
+  -- group, lifted whole by its first member). `liftGroup` does nothing for a member already
+  -- lifted with an earlier one's group.
+  let env1 ← getEnv
+  let skels := members.map (·.skel)
+  let callees := fun (m : LogicMember) =>
+    let used := match env1.find? m.skel with
+      | some ci => ci.type.getUsedConstants ++
+          (ci.value?.map (fun (v : Expr) => v.getUsedConstants) |>.getD #[])
+      | none => #[]
+    members.filter fun c => c.skel != m.skel && used.contains c.skel
+  let mut order : Array LogicMember := #[]
+  let mut started : NameSet := {}
+  for root in members do
+    -- An explicit stack: (member, whether its callees were pushed).
+    let mut stack : Array (LogicMember × Bool) := #[(root, false)]
+    repeat
+      let some (m, expanded) := stack.back? | break
+      stack := stack.pop
+      if expanded then
+        unless order.any (·.skel == m.skel) do order := order.push m
+      else if !started.contains m.skel then
+        started := started.insert m.skel
+        stack := stack.push (m, true)
+        for c in callees m do
+          unless started.contains c.skel do stack := stack.push (c, false)
+  unless order.size == skels.size do throwError "logic: internal error ordering the mutual block"
+  for m in order do
     let ok ← try liftGroup m.skel catch e => setEnv env0; throw e
     unless ok do
       setEnv env0

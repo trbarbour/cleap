@@ -115,6 +115,9 @@ structure LiftState where
   `closureVars`. Unlike matcher closures they are parameters of auxiliaries, so an auxiliary
   nested in another forwards the ones it uses. -/
   suspVars : FVarIdSet := {}
+  /-- The type parameters each generated unit declares, by unit name: calls pass them by name,
+  since a unit's arguments need not determine them. -/
+  unitTps : NameMap (Array Expr) := {}
   /-- Locals standing for an expression scrutinee. -/
   exprDiscrs : Std.HashMap FVarId Expr := {}
   /-- Type parameters of the group being lifted. -/

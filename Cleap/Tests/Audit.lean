@@ -18,6 +18,6 @@ definition, structural (no well-founded recursion reached through the package) a
 is noticed.
 -/
 
-/-- info: audit: 276 generated declarations, structural and axiom-free -/
+/-- info: audit: 285 generated declarations, structural and axiom-free -/
 #guard_msgs in
 #audit_generated

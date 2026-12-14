@@ -21,6 +21,10 @@ Each section pins one defect the review found, with a test that failed before it
 * R8: a type parameter that only the body mentions is rejected with a message, since calls of
   the lifted function infer type arguments from the signature.
 * R9: a marked `mutual` block of independent definitions lifts every member.
+* R10: a flattened auxiliary that doesn't mention a type parameter of its group is called with
+  it, by name.
+* R11: a marked `mutual` block whose members call each other without a cycle is lifted callees
+  first.
 -/
 
 namespace Cleap.Tests.Review
@@ -134,5 +138,25 @@ mutual
 end
 @[logic] def useMb : N := add ma mb
 #guard answersAre (useMb.L 4) [n 1]
+
+/-! ## R10: type parameters an auxiliary doesn't mention -/
+
+@[logic] def ftp {α : Type} (_x : α) : N → N
+  | .zero => .zero
+  | .succ .zero => .zero
+  | .succ (.succ k) => k
+@[logic] def useFtp : N := ftp (α := N) .zero (.succ (.succ (.succ .zero)))
+#guard answersAre (useFtp.L 4) [n 1]
+@[logic] def useFtpCoin : N := ftp (α := N) .zero (.succ (.succ coin))
+#guard answersAre (useFtpCoin.L 4 []) [n 0, n 1]
+
+/-! ## R11: a `mutual` block lifted in dependency order -/
+
+mutual
+@[logic] def da : N := .succ db
+@[logic] def db : N := dc
+@[logic] def dc : N := .zero
+end
+#guard answersAre (da.L 4) [n 1]
 
 end Cleap.Tests.Review

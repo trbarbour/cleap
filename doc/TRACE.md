@@ -201,7 +201,7 @@ Gaps closed: the **MergeSpec** hypothesis of step 2c; **G9** for unifiers (previ
 
 ## 9. Step 3y (TASK-3y.md): sharing, surface and names → verification
 
-Added with step 3y (the `Cleap` library). New verification items: tests Y1.1–Y1.12, S1–S5, the Y3 name cases, the Y4 shapes and the Y5 regressions, all as `#guard_msgs` or `#guard` in `Cleap/Tests/`, so `lake build` runs them; the generated-declaration audit pinned at 276; the import-only comparison C6. Details and evidence: `REPORT-3y.md`.
+Added with step 3y (the `Cleap` library). New verification items: tests Y1.1–Y1.12, S1–S5, the Y3 name cases, the Y4 shapes and the Y5 regressions, all as `#guard_msgs` or `#guard` in `Cleap/Tests/`, so `lake build` runs them; the generated-declaration audit pinned at 285; the import-only comparison C6. Details and evidence: `REPORT-3y.md`.
 
 | Requirement or decision | Verified by |
 | --- | --- |
@@ -214,7 +214,7 @@ Added with step 3y (the `Cleap` library). New verification items: tests Y1.1–Y
 | D6 skeletons, stubs, no public plain declaration | Y3 cases in `Cleap/Tests/Names.lean` (definitions in `NamesDefs.lean`); stub cost by `scripts/stub-cost.sh` (REPORT-3y section 3) |
 | D7 scoped choice | S2 in `Cleap/Tests/Surface.lean` |
 | D11 supply sites | `coin`, `twoCoins` in `Cleap/Tests/RegressFuns.lean` |
-| Review regressions R1–R9 (D3, D6, D11, D27) | `Cleap/Tests/Review.lean` |
+| Review regressions R1–R11 (D3, D6, D11, D27) | `Cleap/Tests/Review.lean` |
 | X3/X4 regression (Y5) | `Cleap/Tests/RegressTypes.lean`, `RegressFuns.lean`, `RegressCore.lean` |
 
 Gaps closed: **G1** in part (S3: an ordinary module is unchanged by `import Cleap`; performance not measured), **G5** (D27: supply at application, `f () + f ()` as Y1.10). Still open from this step: named patterns `m@p` (an `Eq` discriminant) are rejected with a message; see REPORT-3y section 5.

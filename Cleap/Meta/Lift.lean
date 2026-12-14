@@ -110,6 +110,20 @@ def noLiftError {α : Type} (c : Name) : LiftM α := do
   | _ =>
     throwError "logic: `{c}` is tier 2 (rigid): it has no tier declaration, so logic code uses it rigidly, and rigid lifts are not connected yet (step 3i)"
 
+/-- `u.sfx (α := α) … args`: a call of a generated unit, passing the type parameters it
+declares by name, since its arguments need not determine them (a flattened auxiliary may not
+mention all of the group's type parameters). -/
+def unitApp (u : Name) (sfx : Name) (args : Array Term) : LiftM Term := do
+  let tps := ((← get).unitTps.find? u).getD #[]
+  let mut named : Array Term := #[]
+  for t in tps do
+    let x ← localIdent t
+    named := named.push ⟨(← `(Parser.Term.namedArgument| ($x:ident := $x))).raw⟩
+  return Syntax.mkApp (mkIdent (u ++ sfx)) (named ++ args)
+
+/-- Identifiers as terms. -/
+def idTerms (xs : Array Ident) : Array Term := xs.map fun x => ⟨x.raw⟩
+
 /-! ## Analysis -/
 
 /-- Whether an expression might use a supply site: a placeholder, a lifted function that takes
@@ -343,7 +357,7 @@ partial def liftConstApp (ctx : BodyCtx) (c : Name) (args : Array Expr) : LiftM 
     let others' ← (vals.toList.eraseIdx m.structPos).toArray.mapM (liftExpr ctx)
     let st' ← liftExpr ctx st
     let sArg ← if ctx.group.supply then pure #[← siteSupply ctx] else pure #[]
-    let call ← `($(mkIdent (m.unitName ++ `G)) $ctx.ks* $ctx.lvl $sArg* $others'* $st')
+    let call ← unitApp m.unitName `G (idTerms ctx.ks ++ #[(⟨ctx.lvl.raw⟩ : Term)] ++ sArg ++ others' ++ #[st'])
     return ← liftValueApp ctx (← `(($call))) args[n:].toArray
   -- Lifted functions.
   if let some lf := findIn liftedFunExt env c then
@@ -393,7 +407,8 @@ partial def liftTree (ctx : BodyCtx) (t : CaseTree) : LiftM Term := do
       let sArg : Array Term := ctx.supply?.map (fun (s : Ident) => (⟨s.raw⟩ : Term)) |>.toArray
       let sArg := if ctx.group.supply then sArg else #[]
       let cs ← ctx.group.closures.mapM localIdent
-      `($(mkIdent (aux ++ `G)) $ctx.ks* $ctx.lvl $sArg* $cs* $ps'* $(← localIdent x))
+      unitApp aux `G (idTerms ctx.ks ++ #[(⟨ctx.lvl.raw⟩ : Term)] ++ sArg ++ idTerms cs ++ ps' ++
+        #[(⟨(← localIdent x).raw⟩ : Term)])
     else
       closureMatcher ctx t
 
@@ -414,7 +429,7 @@ partial def closureMatcher (ctx : BodyCtx) (t : CaseTree) : LiftM Term := do
       let bs ← vars.mapM fun v => do
         `(Parser.Term.funBinder| ($(← localIdent v) : $(← localTy v)))
       `(fun $bs* => $body)
-  `($(mkIdent (name ++ `L)) $ctx.lvl $closureTerms* $(← localIdent x))
+  unitApp name `L (#[(⟨ctx.lvl.raw⟩ : Term)] ++ closureTerms ++ #[(⟨(← localIdent x).raw⟩ : Term)])
 
 /-- The root match of a unit: `fun x => match x with …`, with the extra alternatives. -/
 partial def liftRootAlts (ctx : BodyCtx) (ui : Nat) : LiftM Term := do
@@ -434,7 +449,7 @@ partial def liftRootAlts (ctx : BodyCtx) (ui : Nat) : LiftM Term := do
   let ps ← u.params.mapM localIdent
   let some k := ctx.ks[ui]? | throwError "lift: missing continuation"
   let recur := fun (t : Term) => do
-    `($(mkIdent (u.name ++ `G)) $ctx.ks* $ctx.lvl $sArg* $cs* $ps* $t)
+    unitApp u.name `G (idTerms ctx.ks ++ #[(⟨ctx.lvl.raw⟩ : Term)] ++ sArg ++ idTerms cs ++ idTerms ps ++ #[t])
   let narrowK := fun (i : Term) => do
     `($(mkCIdent tinfo.narrow) $i ($k $sArg* $ps*))
   alts := alts ++ (← Shape.extraAlts tinfo.lifted recur narrowK)
@@ -464,6 +479,8 @@ partial def genGroup (g : LGroup) (mainCount : Nat) : LiftM Unit := do
     for c in g.closures do ts := ts.push (← inferType c)
     return ts
   let tps ← typeParamBinders sigTypes
+  let used ← typeParamsIn sigTypes
+  for u in units do modify fun st => { st with unitTps := st.unitTps.insert u.name used }
   let kBinders ← (units.zip ks).mapM fun (u, k) => do
     `(Parser.Term.bracketedBinderF| ($k : $(← unitKType u g.supply)))
   let sBinder ← if g.supply then pure #[← `(Parser.Term.bracketedBinderF| ($s : KicsLean.Supply))] else pure #[]
@@ -502,7 +519,8 @@ partial def genGroup (g : LGroup) (mainCount : Nat) : LiftM Unit := do
     let vargs : Array Term := (lOrder vi v vx vps).map fun i => ⟨i.raw⟩
     let sB ← if g.supply then pure #[← `(Parser.Term.funBinder| ($s : KicsLean.Supply))] else pure #[]
     let pB ← vps.mapM fun p => `(Parser.Term.funBinder| $p:ident)
-    `(fun $sB* $pB* $vx:ident => $(mkIdent (v.name ++ `L)) $m $sIds* $cIds* $vargs*)
+    let call ← unitApp v.name `L (#[(⟨m.raw⟩ : Term)] ++ idTerms sIds ++ idTerms cIds ++ vargs)
+    `(fun $sB* $pB* $vx:ident => $call)
   let mut lDecls : Array (TSyntax `command) := #[]
   for h : ui in [:units.size] do
     let u := units[ui]
@@ -517,13 +535,16 @@ partial def genGroup (g : LGroup) (mainCount : Nat) : LiftM Unit := do
     for c in g.closures.reverse do
       lType ← `($(← localTy c) → $lType)
     if g.supply then lType ← `(KicsLean.Supply → $lType)
-    let gName := mkIdent (u.name ++ `G)
+    let rest : Array Term := idTerms sIds ++ idTerms cIds ++ idTerms ps ++ #[(⟨st.raw⟩ : Term)]
+    let zero ← `(0)
+    let succ ← `($m + 1)
+    let call0 ← unitApp u.name `G (cutKs ++ #[zero] ++ rest)
+    let callS ← unitApp u.name `G (nextKs ++ #[succ] ++ rest)
     lDecls := lDecls.push (← `(command|
       def $(mkIdent (u.name ++ `L)):ident $tps:bracketedBinder* : Nat → $lType :=
         fun $n:ident => match $n:ident with
-          | 0 => fun $sFun* $cFun* $binders* => $gName $cutKs* 0 $sIds* $cIds* $ps* $st
-          | $m + 1 => fun $sFun* $cFun* $binders* =>
-              $gName $nextKs* ($m + 1) $sIds* $cIds* $ps* $st))
+          | 0 => fun $sFun* $cFun* $binders* => $call0
+          | $m + 1 => fun $sFun* $cFun* $binders* => $callS))
   emit (mkMutual lDecls)
   modify fun st => { st with generated := st.generated ++ units.flatMap fun u => #[u.name ++ `G, u.name ++ `L] }
 
@@ -535,11 +556,15 @@ partial def unitKType (u : LUnit) (supply : Bool) : LiftM Term := do
   if supply then r ← `(KicsLean.Supply → $r)
   return r
 
+/-- The group's type parameters that occur in `tys`. -/
+partial def typeParamsIn (tys : Array Expr) : LiftM (Array Expr) := do
+  let tys ← tys.mapM instantiateMVars
+  return (← get).typeParams.filter fun t => tys.any (·.containsFVar t.fvarId!)
+
 /-- `{α : Type} [NonDet α]` for the group's type parameters that occur in `tys` (a matcher may
 not mention all of them, and an unused `[NonDet α]` can't be inferred; REPORT-3x finding 11). -/
 partial def typeParamBinders (tys : Array Expr) : LiftM (Array (TSyntax ``Parser.Term.bracketedBinder)) := do
-  let tys ← tys.mapM instantiateMVars
-  let tps := (← get).typeParams.filter fun t => tys.any (·.containsFVar t.fvarId!)
+  let tps ← typeParamsIn tys
   let mut bs := #[]
   for t in tps do
     bs := bs.push (← `(Parser.Term.bracketedBinderF| {$(← localIdent t) : Type}))
