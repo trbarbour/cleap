@@ -12,6 +12,7 @@ How the KicsLean package is built and which automated checks guard it, each trac
 | Executable `bench` | Root `Bench.lean`, for M1 and M2 | TASK "Layout", "Measurements" |
 | Executable `audit` | Root `Audit/Main.lean`; Lake's `testDriver`, so `lake test` runs it | C3 below |
 | Library `AuditFixtures` | Deliberately bad declarations; not a default target | C4 below |
+| Library `Experiments` | Step 3 experiments (`doc/TASK-3x.md`): prelude, metaprograms in `Experiments/Meta/`, tests per experiment, `Experiments/Audit.lean`; a default target, so `lake build` runs its tests | TASK-3x "Layout", acceptance 1 |
 | Options | `autoImplicit = false`, `relaxedAutoImplicit = false` | Compile-time error detection: a misspelt variable is an error, not a new implicit argument |
 
 ## Checks
@@ -20,10 +21,11 @@ CI (`.github/workflows/ci.yml`) runs these on every push to `main` and every pul
 
 | # | Check | Command | Fails on | Traces to |
 | --- | --- | --- | --- | --- |
-| C1 | Text check of the sources | `scripts/check-forbidden.sh` | The words `sorry`, `admit`, `partial`, `unsafe`, `implemented_by`, `partial_fixpoint`, `extern`, `native_decide`, `termination_by`, `decreasing_by` anywhere in `KicsLean*.lean` or `Bench*.lean`, comments included | AC 2 ("checked with grep"), AC 3, L3, L9 |
+| C1 | Text check of the sources | `scripts/check-forbidden.sh` | The words `sorry`, `admit`, `partial`, `unsafe`, `implemented_by`, `partial_fixpoint`, `extern`, `native_decide`, `termination_by`, `decreasing_by` anywhere in `KicsLean*.lean`, `Bench*.lean` or `Experiments*.lean`, comments included, except the metaprogram files listed by name in the script (every listed file must exist) | AC 2 ("checked with grep"), AC 3, L3, L9; TASK-3x Rules |
 | C2 | Strict build | `lake build --wfail` | Any error or warning, including "declaration uses `sorry`" and a failing `#guard` | AC 1, L9 |
 | C3 | Semantic audit | `lake test` (= `lake exe audit`) | Rules R1–R8 below, on every declaration in modules under `KicsLean` and `Bench` | AC 2, AC 3, AC 4, L3, L9 |
-| C4 | Self-test of C1 and C3 | `scripts/test-checks.sh` | C1 accepting `AuditFixtures/Bad.lean`, or C3's report on the fixtures differing from `AuditFixtures/expected-audit.txt` | Guards C1 and C3 against passing vacuously |
+| C4 | Self-test of C1 and C3 | `scripts/test-checks.sh` | C1 accepting `AuditFixtures/Bad.lean` or an exempt metaprogram named explicitly, or C3's report on the fixtures differing from `AuditFixtures/expected-audit.txt` | Guards C1 and C3 against passing vacuously |
+| C5 | Audit of generated declarations | part of C2: `Experiments/Audit.lean` runs `#audit_generated` | Any declaration a generator recorded that is not a plain definition (G1), reaches `WellFounded.fix`, `WellFounded.fixF` or `Lean.Order.fix` through the package's declarations (G2), or depends on any axiom (G3); also an empty record, and a change in the pinned count. `Experiments/AuditSelfTest.lean` checks that it rejects well-founded recursion and an axiom | TASK-3x Rules and acceptance 3 |
 
 ### Audit rules (C3)
 

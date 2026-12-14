@@ -4,7 +4,7 @@ import Experiments.X2.Defs
 # X2: skeleton names (Q13)
 
 Name resolution from one `logic def` to another, across namespaces, `open`, an import
-(`Experiments.X2.Defs`), a mutual block, partial application and local shadowing; and what the
+(`Experiments.X2.Defs`), a mutual block, application to fewer arguments and local shadowing; and what the
 user sees when a `logic def` body has an error.
 -/
 
@@ -44,7 +44,7 @@ LogicSkel.X2.Lib.add LogicSkel.X2.Lib.coin two
 -/
 #guard_msgs in #print LogicSkel.X2.Client.o
 
--- Partial application.
+-- Applied to fewer arguments than it takes.
 open Lib in
 logic def addTwo : N → N := add two
 /--
