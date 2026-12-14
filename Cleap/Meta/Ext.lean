@@ -1,0 +1,124 @@
+import Lean
+
+/-!
+# Cleap.Meta.Ext: environment extensions and the `logic` attribute syntax
+
+Metaprogram module (exempt from the text check by name, see `scripts/check-forbidden.sh`).
+
+* `skeletonExt` maps the public name of every logic definition to its skeleton (D6, Q13).
+* `liftedTypeExt` maps an inductive type to its generated lifted type (D2).
+* `liftedFunExt` maps a source definition (a skeleton or an existing definition) to its lift.
+* `tierExt` records declared tiers (D20).
+* `generatedExt` lists every generated lifted declaration, for the mechanical check that they
+  are structural and axiom-free (TASK-3y, Rules).
+-/
+
+open Lean
+
+namespace Cleap.Meta
+
+/-- The namespace that holds skeletons: the skeleton of `A.b` is `LogicSkel.A.b` (Q13). -/
+def skelRoot : Name := `LogicSkel
+
+/-- A persistent map from names, built from entries. -/
+abbrev MapExt (α : Type) := SimplePersistentEnvExtension (Name × α) (NameMap α)
+
+/-- Registers a `MapExt`. Later entries for the same key replace earlier ones. -/
+def registerMapExt {α : Type} [Inhabited α] (name : Name) : IO (MapExt α) :=
+  registerSimplePersistentEnvExtension {
+    name
+    addEntryFn := fun m (k, v) => m.insert k v
+    addImportedFn := fun arrs =>
+      arrs.foldl (fun m a => a.foldl (fun m (k, v) => m.insert k v) m) {} }
+
+/-- Skeleton map: public name ↦ skeleton name. -/
+initialize skeletonExt : MapExt Name ← registerMapExt `Cleap.Meta.skeletonExt
+
+/-- What the generators know about a lifted inductive type. -/
+structure LiftedType where
+  /-- The original type. -/
+  orig : Name
+  /-- The generated type, `T.L`. -/
+  lifted : Name
+  /-- Original constructor ↦ lifted constructor, in constructor order. -/
+  ctors : Array (Name × Name)
+  /-- Number of type parameters. -/
+  numParams : Nat
+  /-- `T.L.narrow`. -/
+  narrow : Name
+  /-- `T.L.embed`, structural and computable. -/
+  embed : Name
+  deriving Inhabited, Repr
+
+/-- Lifted types: original type ↦ info. -/
+initialize liftedTypeExt : MapExt LiftedType ← registerMapExt `Cleap.Meta.liftedTypeExt
+
+/-- What the generators know about a lifted function. -/
+structure LiftedFun where
+  /-- The definition it was lifted from (a skeleton or an existing definition). -/
+  source : Name
+  /-- The fuel-indexed lift `f.L : Nat → [Supply →] group → R.L`. -/
+  lift : Name
+  /-- Whether `f.L` takes a supply after the fuel (D11, D27). -/
+  supply : Bool
+  /-- The number of leading binders of the source (type parameters included) that `f.L` takes
+  as one group: its first group of lambdas (D27). A call with fewer arguments is an under-
+  application; arguments beyond the group are applied to the function value it returns. -/
+  groupArity : Nat
+  deriving Inhabited, Repr
+
+/-- Lifted functions: source definition ↦ info. -/
+initialize liftedFunExt : MapExt LiftedFun ← registerMapExt `Cleap.Meta.liftedFunExt
+
+/-- The tier of a function in logic mode (D20). -/
+inductive Tier where
+  /-- Tier 1, narrowing lift from the case tree: every logic definition, and existing
+  definitions declared with `logic_narrowing`. -/
+  | narrowing
+  /-- Tier 2, rigid lift, declared with `logic_rigid` (the combinator is TASK-T2's). -/
+  | rigid
+  deriving Inhabited, Repr, BEq
+
+/-- How a tier is shown to the user. -/
+def Tier.describe : Tier → String
+  | .narrowing => "tier 1 (narrowing)"
+  | .rigid => "tier 2 (rigid)"
+
+/-- Declared tiers: function (a skeleton or an existing definition) ↦ tier. -/
+initialize tierExt : MapExt Tier ← registerMapExt `Cleap.Meta.tierExt
+
+/-- Every generated lifted declaration. -/
+initialize generatedExt : SimplePersistentEnvExtension Name (Array Name) ←
+  registerSimplePersistentEnvExtension {
+    addEntryFn := Array.push
+    addImportedFn := fun arrs => arrs.foldl (· ++ ·) #[] }
+
+/-- Looks up a map extension, including imported entries. -/
+def findIn {α : Type} [Inhabited α] (ext : MapExt α) (env : Environment) (k : Name) : Option α :=
+  (ext.getState env).find? k
+
+/-- Records generated declarations for the audit. -/
+def recordGenerated {m : Type → Type} [Monad m] [MonadEnv m] (ns : Array Name) : m Unit :=
+  modifyEnv fun env => ns.foldl (fun env n => generatedExt.addEntry env n) env
+
+/-- The public name of a skeleton, or the name itself. -/
+def publicName (env : Environment) (src : Name) : Name :=
+  ((skeletonExt.getState env).toList.find? (·.2 == src)).map (·.1) |>.getD src
+
+/-! ## The `logic` attribute syntax
+
+`logic` is the syntax of an attribute, never a token of the command category. The `attr`
+category reads a leading identifier-like atom without reserving it, so `logic` stays an
+identifier in every importing file (REPORT-3x finding 1). `@[logic]` is intercepted by command
+elaborators before Lean's own declaration elaborator runs (`Surface`), so no plain declaration
+is made and no `logic` attribute is registered with Lean: a use the interceptor doesn't take
+fails with Lean's own error. The tier attributes `logic_narrowing` and `logic_rigid` are
+ordinary attributes on existing definitions (`Surface`). -/
+
+/-- `@[logic]`: a logic definition. -/
+syntax (name := logicAttr) "logic" : attr
+
+/-- Whether an `attrInstance` node is a `logic` attribute instance. -/
+def isLogicAttr (inst : Syntax) : Bool := inst[1].getKind == ``logicAttr
+
+end Cleap.Meta

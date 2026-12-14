@@ -1,0 +1,349 @@
+import Cleap.Meta.Names
+
+/-!
+# Cleap.Meta.Surface: `@[logic] def`, the tier attributes and `#logic_tier` (D6, D7, D20)
+
+Metaprogram module (exempt from the text check by name).
+
+## `@[logic] def` (TASK-3y Y2)
+
+An elaborator registered for Lean's own `declaration` syntax, and one for `mutual`, take
+declarations marked `@[logic]` before the stock elaborators; every other declaration falls
+through unchanged (`throwUnsupportedSyntax`). `logic` is never a reserved word (REPORT-3x
+finding 1). A logic definition `P` goes through three steps:
+
+1. **Elaborate at the public name, with stubs** (`Names`). The `def` is elaborated as written,
+   at `P`, `noncomputable`, with `<|>`, `failed` and `free` meaning the placeholders, and with a
+   temporary stub at the public name of every other visible logic definition. Recursion and
+   mutual recursion resolve as in any Lean definition, and every message, including a
+   termination error, names `P` (REPORT-3x finding 4).
+2. **Restore and rename.** The pre-definition (`Structural.eqnInfoExt`) or value of each
+   member, and the auxiliary declarations it uses (its matchers), are read; the environment is
+   restored, so no plain-typed `P` and no stub remains; references are renamed: `P ↦
+   LogicSkel.P`, every stub to its skeleton, `P.match_1 ↦ LogicSkel.P.match_1`. The matchers
+   are re-added under their new names, and the skeletons are declared from the renamed
+   pre-definitions by Lean's own `addPreDefinitions`, so they are compiled by structural
+   recursion again.
+3. **Lift.** The skeletons are recorded (D6) and declared tier 1 (D20), and lifted (`Lift`).
+   Attributes other than `logic` are applied to the public lifted declaration `P.L`
+   (`@[logic, simp]` keeps `simp`), and a doc comment goes to `P.L` too.
+
+`@[logic]` on anything other than `def` is rejected with a message, as is a `mutual` block
+with only some members marked.
+
+## Tiers (D20)
+
+* `attribute [logic_narrowing] f` derives the tier 1 lift of an existing definition and its
+  group, and records tier 1. A failed derivation records nothing and leaves no declaration.
+* `attribute [logic_rigid] f` records tier 2. It generates nothing: TASK-T2 provides the
+  combinator, and step 3i wires it in.
+* `#logic_tier f` prints the tier.
+* A logic definition is tier 1. An existing definition with no declaration is tier 2; a call
+  of one from a logic body is an error naming it (`Lift.noLiftError`).
+* A recorded tier is never changed.
+-/
+
+open Lean Elab Command Meta
+
+namespace Logic.Surface
+
+/-- D7: a scoped macro rule. Macros are expanded before term elaborators, and the newest
+matching macro is tried first, so this rule overrides the core `<|>` macro wherever
+`Logic.Surface` is open, and only there (REPORT-3x finding 2). The site number is a fresh
+macro scope, unique within the module. -/
+scoped macro_rules
+  | `($a <|> $b) => do
+      let n ← withFreshMacroScope MonadQuotation.getCurrMacroScope
+      `(Logic.choice $(quote n) $a (fun _ => $b))
+
+end Logic.Surface
+
+namespace Cleap.Meta
+
+/-! ## Tiers -/
+
+/-- Refuses to change an existing tier declaration (D20). -/
+def checkTier {m : Type → Type} [Monad m] [MonadEnv m] [MonadError m] (src : Name) (tier : Tier) : m Unit := do
+  if let some t := findIn tierExt (← getEnv) src then
+    unless t == tier do
+      throwError "logic: `{src}` is already declared {t.describe}; a recorded tier is never changed (D20)"
+
+/-- Records `tier` for `src` (after `checkTier`). -/
+def declareTier {m : Type → Type} [Monad m] [MonadEnv m] [MonadError m] (src : Name) (tier : Tier) : m Unit := do
+  checkTier src tier
+  if (findIn tierExt (← getEnv) src).isNone then
+    modifyEnv fun env => tierExt.addEntry env (src, tier)
+
+/-- `logic_narrowing`: derive the tier 1 lift of an existing definition and its group. -/
+def deriveNarrowing (src : Name) : CoreM Unit := do
+  if (← getEnv).find? src matches some (.inductInfo _) then
+    throwError "logic: `logic_narrowing` applies to functions; for a type use `deriving instance Lifted for {src}`"
+  checkTier src .narrowing
+  if (findIn tierExt (← getEnv) src).isSome then return
+  let ok ← try liftCommandElabM (liftGroup src)
+    catch e => throwError "logic: the tier 1 derivation of `{src}` failed, so no tier is recorded: {e.toMessageData}"
+  unless ok do throwError "logic: the tier 1 derivation of `{src}` failed, so no tier is recorded"
+  let names := match Structural.eqnInfoExt.find? (← getEnv) src with
+    | some info => info.declNames
+    | none => #[src]
+  for n in names do declareTier n .narrowing
+
+initialize registerBuiltinAttribute {
+  name := `logic_narrowing
+  descr := "tier 1 (D20): derive the narrowing lift of an existing definition from its case tree"
+  applicationTime := .afterCompilation
+  add := fun decl _ kind => do
+    unless kind == .global do throwError "logic: `logic_narrowing` must be global"
+    deriveNarrowing decl }
+
+initialize registerBuiltinAttribute {
+  name := `logic_rigid
+  descr := "tier 2 (D20): logic code calls this definition rigidly, with its arguments made known first"
+  applicationTime := .afterCompilation
+  add := fun decl _ kind => do
+    unless kind == .global do throwError "logic: `logic_rigid` must be global"
+    if (← getEnv).find? decl matches some (.inductInfo _) then
+      throwError "logic: `logic_rigid` applies to functions, not types"
+    declareTier decl .rigid }
+
+syntax (name := logicTierCmd) "#logic_tier " ident : command
+
+@[command_elab logicTierCmd] def elabLogicTier : CommandElab := fun stx => do
+  let src ← resolveLogicName ⟨stx[1]⟩
+  let env ← getEnv
+  let shown := publicName env src
+  match findIn tierExt env src with
+  | some t => logInfo m!"{shown}: {t.describe}"
+  | none => logInfo m!"{shown}: no tier declared, so logic code uses it as tier 2 (rigid)"
+
+/-! ## `@[logic] def` -/
+
+/-- One member of a logic group, as parsed. -/
+structure LogicMember where
+  /-- The declaration, with `@[logic]` removed and `noncomputable` added. -/
+  decl : Syntax
+  pub : Name
+  skel : Name
+  /-- Attribute instances other than `logic`, for the lifted declaration. -/
+  attrs : Array Syntax
+  doc? : Option (TSyntax ``Parser.Command.docComment)
+  ref : Syntax
+
+/-- The attribute instances of a declaration's modifiers. -/
+def declAttrInstances (decl : Syntax) : Array Syntax :=
+  let opt := decl[0][1]
+  if opt.getNumArgs == 0 then #[] else opt[0][1].getSepArgs
+
+/-- The kind of declaration, for messages. -/
+def declKindName (defn : Syntax) : String :=
+  match defn.getKind with
+  | ``Parser.Command.theorem => "theorem"
+  | ``Parser.Command.instance => "instance"
+  | ``Parser.Command.abbrev => "abbrev"
+  | ``Parser.Command.opaque => "opaque"
+  | ``Parser.Command.structure => "structure"
+  | ``Parser.Command.inductive => "inductive"
+  | ``Parser.Command.example => "example"
+  | ``Parser.Command.axiom => "axiom"
+  | k => k.toString
+
+/-- The member of a `@[logic]` declaration, or `none` if it has no `logic` attribute. -/
+def logicMember? (decl : Syntax) : CommandElabM (Option LogicMember) := do
+  let insts := declAttrInstances decl
+  let logics := insts.filter isLogicAttr
+  if logics.isEmpty then return none
+  unless logics.size == 1 do throwErrorAt logics[1]! "logic: `logic` appears twice"
+  let inst := logics[0]!
+  unless inst[0].isNone || inst[0][0].isNone do
+    throwErrorAt inst "logic: `logic` can't be `local` or `scoped`"
+  let mods := decl[0]
+  let defn := decl[1]
+  unless defn.getKind == ``Parser.Command.definition do
+    throwErrorAt defn "logic: `@[logic]` applies only to `def`, not to `{declKindName defn}`"
+  -- Keep a doc comment and attributes; reject other modifiers (small and reversible).
+  for i in [2:mods.getNumArgs] do
+    unless mods[i].isNone do
+      throwErrorAt mods[i] "logic: modifiers other than a doc comment and attributes are not supported on a logic definition"
+  let declId := defn[1]
+  let shortName := declId[0].getId
+  if shortName.isAnonymous || (`_root_).isPrefixOf shortName then
+    throwErrorAt declId "logic: the name must be relative to the current namespace"
+  let pub := (← getCurrNamespace) ++ shortName
+  let env ← getEnv
+  if env.contains pub then
+    throwErrorAt declId m!"logic: `{pub}` is already a declaration"
+  if (findIn skeletonExt env pub).isSome then
+    throwErrorAt declId m!"logic: `{pub}` is already a logic definition"
+  let doc? : Option (TSyntax ``Parser.Command.docComment) :=
+    if mods[0].isNone then none else some ⟨mods[0][0]⟩
+  -- `declModifiers` has no quotation category; take the node from a quoted declaration.
+  let ncMods := (← `(command| noncomputable def x := 0)).raw[0]
+  let decl' := decl.setArg 0 ncMods
+  return some { decl := decl', pub, skel := skelRoot ++ pub,
+                attrs := insts.filter (!isLogicAttr ·), doc?, ref := decl }
+
+/-- The constants that `roots` use, transitively, that are not in `env0` and not in `skip`, in
+dependency order (a constant after those it uses). -/
+partial def newConstants (env0 env1 : Environment) (skip : NameSet) (roots : Array Expr) : Array Name :=
+  let rec visit (n : Name) (st : NameSet × Array Name) : NameSet × Array Name :=
+    let (seen, out) := st
+    if seen.contains n || env0.contains n || skip.contains n then (seen, out) else
+    let seen := seen.insert n
+    match env1.find? n with
+    | none => (seen, out)
+    | some ci =>
+      let uses := ci.type.getUsedConstants ++ (ci.value?.map (·.getUsedConstants) |>.getD #[])
+      let (seen, out) := uses.foldl (fun st m => visit m st) (seen, out)
+      (seen, out.push n)
+  let uses := roots.foldl (fun acc e => acc ++ e.getUsedConstants) #[]
+  (uses.foldl (fun st m => visit m st) ({}, #[])).2
+
+/-- Renames constants in `e` by `ren`. -/
+def renameConsts (ren : NameMap Name) (e : Expr) : Expr :=
+  e.replace fun sub => match sub with
+    | .const n ls => (ren.find? n).map (Expr.const · ls)
+    | _ => none
+
+/-- Elaborates a logic group (see the module doc). `cmd` is the declaration or `mutual` block
+to elaborate in step 1. -/
+def elabLogicGroup (cmd : Syntax) (members : Array LogicMember) : CommandElabM Unit := do
+  let env0 ← getEnv
+  let hadErrors ← MonadLog.hasErrors
+  let pubs : NameSet := members.foldl (fun s m => s.insert m.pub) {}
+  -- Step 1: elaborate at the public names, with stubs for every other logic definition.
+  let wrapped ← `(command| open Logic.Surface in $(⟨cmd⟩):command)
+  let surface := [OpenDecl.explicit `failed ``Logic.failed, OpenDecl.explicit `free ``Logic.free]
+  let result? ← withStubs pubs cmd do
+    let stubs := (← getEnv)
+    withScope (fun sc => { sc with openDecls := surface ++ sc.openDecls }) (elabCommand wrapped)
+    if !hadErrors && (← MonadLog.hasErrors) then return none
+    let env1 ← getEnv
+    let mut infos : Array (LogicMember × ConstantInfo × Expr) := #[]
+    for m in members do
+      let some ci := env1.find? m.pub | throwError "logic: `{m.pub}` was not declared"
+      if (WF.eqnInfoExt.find? env1 m.pub).isSome then
+        throwErrorAt m.ref "logic: `{m.pub}` is not structurally recursive; a logic definition must be (L3, D3)"
+      let value ← match Structural.eqnInfoExt.find? env1 m.pub with
+        | some info => pure info.value
+        | none => match ci.value? with
+          | some v => pure v
+          | none => throwError "logic: `{m.pub}` has no value"
+      infos := infos.push (m, ci, value)
+    -- The stubs are exactly the constants of `stubs` that are not in `env0`.
+    let skip := (members.map (·.pub)).foldl (·.insert ·) ({} : NameSet)
+    let stubNames := (skeletonExt.getState env0).toList.filterMap fun (p, _) =>
+      if stubs.contains p && !env0.contains p then some p else none
+    let skip := stubNames.foldl (·.insert ·) skip
+    let roots := infos.foldl (fun acc (_, ci, v) => acc.push ci.type |>.push v) #[]
+    let aux := newConstants env0 env1 skip roots
+    let auxInfos ← aux.mapM fun n => do
+      let some ci := env1.find? n | throwError "logic: `{n}` vanished"
+      return (n, ci, Match.Extension.getMatcherInfo? env1 n, getReducibilityStatusCore env1 n)
+    return some (infos, auxInfos, stubNames)
+  let some (infos, auxInfos, stubNames) := result? | setEnv env0; return
+  -- Step 2: rename, re-add the auxiliary declarations, declare the skeletons. Only the public
+  -- names that were stubbed are renamed: a plain declaration that now owns a logic definition's
+  -- public name keeps its meaning.
+  let mut ren : NameMap Name := stubNames.foldl (init := {}) fun m p =>
+    match findIn skeletonExt env0 p with
+    | some s => m.insert p s
+    | none => m
+  for m in members do ren := ren.insert m.pub m.skel
+  for (n, _, _, _) in auxInfos do
+    let n' := match members.find? (·.pub.isPrefixOf n) with
+      | some m => n.replacePrefix m.pub m.skel
+      | none => skelRoot ++ n
+    ren := ren.insert n n'
+  try
+    for (n, ci, mi?, red) in auxInfos do
+      let some n' := ren.find? n | unreachable!
+      if mi?.isNone && (Structural.eqnInfoExt.find? (← getEnv) n).isSome then
+        throwError "logic: auxiliary recursive definitions (`where`, `let rec`) are not supported yet: `{n}`"
+      let decl ← match ci with
+        | .defnInfo v =>
+          let v' : DefinitionVal := { v with name := n', type := renameConsts ren v.type, value := renameConsts ren v.value }
+          pure (Declaration.defnDecl v')
+        | .thmInfo v =>
+          let v' : TheoremVal := { v with name := n', type := renameConsts ren v.type, value := renameConsts ren v.value }
+          pure (Declaration.thmDecl v')
+        | _ => throwError "logic: unexpected auxiliary declaration `{n}`"
+      liftCoreM <| addDecl decl
+      if let some mi := mi? then modifyEnv fun env => Match.Extension.addMatcherInfo env n' mi
+      setReducibilityStatus n' red
+    let preDefs := infos.map fun (m, ci, v) =>
+      ({ ref := m.ref, kind := .def, levelParams := ci.levelParams,
+         modifiers := { computeKind := .noncomputable }, declName := m.skel, binders := mkNullNode,
+         type := renameConsts ren ci.type, value := renameConsts ren v,
+         termination := .none } : PreDefinition)
+    liftTermElabM do
+      addPreDefinitions (← getLCtx, ← getLocalInstances) preDefs
+  catch e =>
+    setEnv env0
+    throw e
+  if !hadErrors && (← MonadLog.hasErrors) then setEnv env0; return
+  -- Step 3: record, declare tier 1, lift, apply the other attributes to the lifted declaration.
+  for m in members do
+    modifyEnv fun env => skeletonExt.addEntry env (m.pub, m.skel)
+    modifyEnv fun env => tierExt.addEntry env (m.skel, .narrowing)
+  -- A marked `mutual` block may hold several dependency groups: lift each member, callees
+  -- first (a depth-first post-order over the calls between members; a cycle is one recursive
+  -- group, lifted whole by its first member). `liftGroup` does nothing for a member already
+  -- lifted with an earlier one's group.
+  let env1 ← getEnv
+  let skels := members.map (·.skel)
+  let callees := fun (m : LogicMember) =>
+    let used := match env1.find? m.skel with
+      | some ci => ci.type.getUsedConstants ++
+          (ci.value?.map (fun (v : Expr) => v.getUsedConstants) |>.getD #[])
+      | none => #[]
+    members.filter fun c => c.skel != m.skel && used.contains c.skel
+  let mut order : Array LogicMember := #[]
+  let mut started : NameSet := {}
+  for root in members do
+    -- An explicit stack: (member, whether its callees were pushed).
+    let mut stack : Array (LogicMember × Bool) := #[(root, false)]
+    repeat
+      let some (m, expanded) := stack.back? | break
+      stack := stack.pop
+      if expanded then
+        unless order.any (·.skel == m.skel) do order := order.push m
+      else if !started.contains m.skel then
+        started := started.insert m.skel
+        stack := stack.push (m, true)
+        for c in callees m do
+          unless started.contains c.skel do stack := stack.push (c, false)
+  unless order.size == skels.size do throwError "logic: internal error ordering the mutual block"
+  for m in order do
+    let ok ← try liftGroup m.skel catch e => setEnv env0; throw e
+    unless ok do
+      setEnv env0
+      return
+  for m in members do
+    let lifted := m.pub ++ `L
+    if let some doc := m.doc? then
+      addDocStringCore lifted (← getDocStringText doc)
+    unless m.attrs.isEmpty do
+      liftTermElabM do
+        let attrs ← elabAttrs m.attrs
+        Term.applyAttributes lifted attrs
+
+/-- `@[logic] def f … := body`: intercepted before Lean's declaration elaborator, so no plain
+`f` is declared (D6). Declarations without `@[logic]` fall through unchanged. -/
+@[command_elab Lean.Parser.Command.declaration] def elabLogicDef : CommandElab := fun stx => do
+  let some m ← logicMember? stx | throwUnsupportedSyntax
+  elabLogicGroup m.decl #[m]
+
+/-- `mutual @[logic] def f … @[logic] def g … end`: a group of logic definitions. Every member
+must carry `@[logic]`; a block without any falls through unchanged. -/
+@[command_elab Lean.Parser.Command.mutual] def elabLogicMutual : CommandElab := fun stx => do
+  let decls := stx[1].getArgs
+  let ms ← decls.mapM logicMember?
+  if ms.all Option.isNone then throwUnsupportedSyntax
+  let mut members : Array LogicMember := #[]
+  for (d, m?) in decls.zip ms do
+    let some m := m? | throwErrorAt d "logic: in a `mutual` block with `@[logic]` definitions, every member needs `@[logic]`"
+    members := members.push m
+  let cmd := mkNode ``Parser.Command.mutual #[mkAtom "mutual", mkNullNode (members.map (·.decl)), mkAtom "end"]
+  elabLogicGroup cmd members
+
+end Cleap.Meta

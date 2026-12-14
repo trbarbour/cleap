@@ -31,6 +31,10 @@ jobs:
           test: true
           lint: false
 
+      # C6: the import-only compatibility modules are the same module (TASK-3y S3).
+      - name: Check the import-only compatibility modules
+        run: ./scripts/check-compat.sh
+
       # C4: the checks themselves reject known-bad fixtures.
       - name: Self-test the checks
         run: ./scripts/test-checks.sh

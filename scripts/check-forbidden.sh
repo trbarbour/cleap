@@ -8,6 +8,8 @@
 # In Experiments/ (doc/TASK-3x.md), metaprogram sources may use `partial def`, as Lean's own
 # metaprograms do; they are exempt by the explicit list below, never by a pattern. The code
 # they generate is checked semantically instead (Experiments/Audit.lean).
+# The same holds for the metaprograms of the Cleap generator (doc/TASK-3y.md, Rules); the code
+# they generate is checked by `#audit_generated` in Cleap/Tests/Audit.lean.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -19,6 +21,13 @@ exempt=(
   'Experiments/Meta/LiftFun.lean'
   'Experiments/Meta/LiftType.lean'
   'Experiments/Meta/Audit.lean'
+  'Cleap/Meta/Audit.lean'
+  'Cleap/Meta/CaseTree.lean'
+  'Cleap/Meta/Lift.lean'
+  'Cleap/Meta/Names.lean'
+  'Cleap/Meta/Plan.lean'
+  'Cleap/Meta/Surface.lean'
+  'Cleap/Meta/Types.lean'
 )
 for f in "${exempt[@]}"; do
   if [ ! -f "$f" ]; then
@@ -27,12 +36,13 @@ for f in "${exempt[@]}"; do
   fi
 done
 
-# Usage: check-forbidden.sh [FILE ...]  (default: the library, bench and experiment sources)
+# Usage: check-forbidden.sh [FILE ...]  (default: the library, bench, experiment and Cleap sources)
 if [ "$#" -gt 0 ]; then
   files=("$@")
 else
   mapfile -t candidates < <(git ls-files -- 'KicsLean.lean' 'KicsLean/*.lean' 'Bench.lean' \
-    'Bench/*.lean' 'Experiments.lean' 'Experiments/*.lean')
+    'Bench/*.lean' 'Experiments.lean' 'Experiments/*.lean' 'Cleap.lean' 'Cleap/*.lean' \
+    'CleapTests.lean' 'CleapCompat/*.lean')
   files=()
   for f in "${candidates[@]}"; do
     skip=0

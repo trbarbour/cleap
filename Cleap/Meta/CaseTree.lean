@@ -1,0 +1,368 @@
+import Cleap.Placeholders
+import Cleap.Meta.Types
+
+/-!
+# Cleap.Meta.CaseTree: recovering case trees, and the lifter's state (D8)
+
+Metaprogram module (exempt from the text check by name).
+
+The lifter reads the *pre-definition* Lean keeps for structural recursion
+(`Structural.eqnInfoExt`: the body with matchers and direct recursive calls, before `brecOn`
+compilation), or the definition's value when it is not recursive, and recovers the case tree
+of every matcher by unfolding it to its `casesOn` applications (D8, REPORT-3x finding 7).
+
+**Sharing (D27, TASK-3y Y1).** Unfolding a matcher substitutes its alternatives and
+discriminants into its body. Those are the only redexes this module reduces, and only when the
+arguments are variables or constructors (`betaVarsWith`): the administrative lambdas that matcher
+elaboration introduced. A source redex such as `(fun x => add x x) coin` is never reduced here;
+the lifter binds it (`Lift`). An expression discriminant (`match f x with …`) becomes a local
+that the lifter binds once with `let`, rather than an expression substituted back into every
+branch that mentions it.
+-/
+
+open Lean Elab Command Meta
+
+namespace Cleap.Meta
+
+/-! ## State -/
+
+/-- A recovered case tree (D8). Nodes carry an id, so that a planned flattening can refer to
+one node even when two nodes case on the same local. -/
+inductive CaseTree where
+  /-- `casesOn x`: one branch per constructor, with the constructor's field locals. -/
+  | node (id : Nat) (x : Expr) (ind : Name) (branches : Array (Name × Array Expr × CaseTree))
+  /-- A right-hand side. -/
+  | leaf (e : Expr)
+  /-- `let x := e; t` for an expression discriminant `x ↦ e` (recorded in `exprDiscrs`): the
+  discriminant is evaluated once, where its `match` is (D27). -/
+  | bindDiscr (x : Expr) (t : CaseTree)
+  deriving Inhabited
+
+/-- Reduces head redexes whose arguments are variables, types or constructor constants: the
+administrative lambdas of matcher elaboration (alternatives applied to their fields, `fun _ =>
+rhs` applied to `()`). A redex with any other argument, including a constant such as `coin`, is
+a source redex and is left for the lifter, which binds it (D27: "never beta-reduce a source
+redex"). `isCtor` decides which constants are constructors. -/
+partial def betaVarsWith (isCtor : Name → Bool) (e : Expr) : Expr :=
+  match e.getAppFn.consumeMData with
+  | .lam _ _ b _ =>
+    let args := e.getAppArgs
+    match args[0]? with
+    | some a =>
+      let a' := a.consumeMData
+      let atomic := a'.isFVar || a'.isSort || (a'.isConst && (isCtor a'.constName! || a'.constName! == ``Unit.unit))
+      if atomic then betaVarsWith isCtor (mkAppN (b.instantiate1 a) args[1:])
+      else e
+    | none => e
+  | _ => e
+
+/-- One generated function: a group member, a flattened auxiliary or a matcher. -/
+structure LUnit where
+  /-- Base name; the unit declares `name.G` and `name.L`. -/
+  name : Name
+  /-- The structural argument (a local). -/
+  struct : Expr
+  /-- Other arguments, in order (locals), without the structural argument. -/
+  params : Array Expr
+  /-- For a group member: where the structural argument goes among `params` in the original
+  order, so that `L` takes the original order. Auxiliaries and matchers take it last. -/
+  structPos : Nat
+  /-- The tree, rooted at a node on `struct`. -/
+  tree : CaseTree
+  /-- Suspended recursive calls on a sibling (D3, TASK-3y Y4): each pairs a parameter of the
+  unit (a local of type `Unit → R`, also listed in `params`) with the call the caller suspends
+  into it. -/
+  susp : Array (Expr × Expr) := #[]
+  /-- The original result type. -/
+  resTy : Expr
+  deriving Inhabited
+
+/-- The original functions of a group. -/
+structure Member where
+  source : Name
+  /-- The public base name (`f` for `f.G`, `f.L`). -/
+  unitName : Name
+  /-- Index of the structural argument among the value parameters. -/
+  structPos : Nat
+  /-- Number of value parameters (after the type parameters). -/
+  arity : Nat
+  /-- Number of leading type parameters. -/
+  numTypeParams : Nat
+  /-- Number of leading binders of the source value (its first group of lambdas). -/
+  groupArity : Nat
+  deriving Inhabited
+
+/-- A mutual group of units, generated together. -/
+structure LGroup where
+  members : Array Member
+  units : Array LUnit
+  /-- Closure locals shared by every unit of a matcher group. -/
+  closures : Array Expr
+  supply : Bool
+  deriving Inhabited
+
+structure LiftState where
+  lctx : LocalContext := {}
+  /-- Syntax names of locals. -/
+  names : Std.HashMap FVarId Name := {}
+  usedNames : NameSet := {}
+  /-- Locals that are matcher closures (applied without a supply). -/
+  closureVars : FVarIdSet := {}
+  /-- The number of leading arrows of each closure local that are its own parameters (applied
+  without a supply); the rest of its type is a lifted value type. -/
+  closureArity : Std.HashMap FVarId Nat := {}
+  /-- The closure locals that are suspended sibling calls `Unit → R` (D3), a subset of
+  `closureVars`. Unlike matcher closures they are parameters of auxiliaries, so an auxiliary
+  nested in another forwards the ones it uses. -/
+  suspVars : FVarIdSet := {}
+  /-- The type parameters each generated unit declares, by unit name: calls pass them by name,
+  since a unit's arguments need not determine them. -/
+  unitTps : NameMap (Array Expr) := {}
+  /-- Locals standing for an expression scrutinee. -/
+  exprDiscrs : Std.HashMap FVarId Expr := {}
+  /-- Type parameters of the group being lifted. -/
+  typeParams : Array Expr := #[]
+  /-- Planned flattenings: node id ↦ auxiliary unit name. -/
+  flattened : Std.HashMap Nat Name := {}
+  /-- Commands to elaborate, in order. -/
+  out : Array (TSyntax `command) := #[]
+  /-- Generated declaration names. -/
+  generated : Array Name := #[]
+  counter : Nat := 0
+  sites : Nat := 0
+  nodeIds : Nat := 0
+
+abbrev LiftM := StateRefT LiftState TermElabM
+
+/-- Runs a `MetaM` computation in the lifting context. -/
+def inCtx {α : Type} (x : MetaM α) : LiftM α := do
+  withLCtx (← get).lctx {} x
+
+/-- A fresh syntax name based on `n`. -/
+def freshSynName (n : Name) : LiftM Name := do
+  let base := cleanName n "x" 0
+  let mut cand := base
+  let mut k := 1
+  while (← get).usedNames.contains cand do
+    cand := base.appendIndexAfter k
+    k := k + 1
+  modify fun s => { s with usedNames := s.usedNames.insert cand }
+  return cand
+
+/-- A new local of type `ty`, kept in the lifting context. -/
+def newLocal (n : Name) (ty : Expr) : LiftM Expr := do
+  let fid ← mkFreshFVarId
+  let nm ← freshSynName n
+  modify fun s => { s with lctx := s.lctx.mkLocalDecl fid n ty, names := s.names.insert fid nm }
+  return .fvar fid
+
+/-- The identifier of a local. -/
+def localIdent (x : Expr) : LiftM Ident := do
+  match x with
+  | .fvar fid =>
+    match (← get).names[fid]? with
+    | some n => return mkIdent n
+    | none => throwError "lift: unknown local {x}"
+  | _ => throwError "lift: not a local: {x}"
+
+/-- A hygienic identifier, distinct from every other. -/
+def freshIdent (n : Name) : LiftM Ident := do
+  return mkIdent (← mkFreshUserName n)
+
+/-- Instantiates up to `max?` leading lambdas of `e` with new locals. -/
+def introLambdas (e : Expr) (max? : Option Nat := none) : LiftM (Array Expr × Expr) := do
+  let mut xs : Array Expr := #[]
+  let mut e := e
+  repeat
+    if let some m := max? then
+      if xs.size ≥ m then break
+    match e with
+    | .lam n ty b _ =>
+      let x ← newLocal n (ty.instantiateRev xs)
+      xs := xs.push x
+      e := b
+    | _ => break
+  return (xs, e.instantiateRev xs)
+
+def freshUnitName (base : Name) (tag : String) : LiftM Name := do
+  let k := (← get).counter + 1
+  modify fun s => { s with counter := k }
+  return base ++ Name.mkSimple s!"{tag}{k}"
+
+def freshSite : LiftM Nat := do
+  let k := (← get).sites
+  modify fun s => { s with sites := k + 1 }
+  return k
+
+def freshNodeId : LiftM Nat := do
+  let k := (← get).nodeIds
+  modify fun s => { s with nodeIds := k + 1 }
+  return k
+
+def emit (c : TSyntax `command) : LiftM Unit := modify fun s => { s with out := s.out.push c }
+
+/-- `mutual … end` around several declarations; a single declaration stays as it is. -/
+def mkMutual (ds : Array (TSyntax `command)) : TSyntax `command :=
+  if h : ds.size = 1 then ds[0]
+  else ⟨mkNode ``Parser.Command.mutual #[mkAtom "mutual", mkNullNode (ds.map (·.raw)), mkAtom "end"]⟩
+
+/-! ## Types -/
+
+/-! ## Case trees (D8) -/
+
+mutual
+
+/-- Walks a matcher body (after beta reduction) into a case tree. A right-hand side that is
+itself a matcher application is walked too (its tree is inlined). -/
+partial def walkCases (e : Expr) : LiftM CaseTree := do
+  let env ← getEnv
+  let e := betaVarsWith (fun c => env.isConstructor c) e
+  match e.getAppFn with
+  | .const cn _ =>
+    if isCasesOnRecursor env cn then
+      let ind := cn.getPrefix
+      let iv ← getConstInfoInduct ind
+      let args := e.getAppArgs
+      let nPre := iv.numParams + 1 + iv.numIndices
+      let some major := args[nPre]? | throwError "lift: partial casesOn {e}"
+      unless major.isFVar do throwError "lift: casesOn on a non-variable {major}"
+      let minors := args[nPre + 1 : nPre + 1 + iv.ctors.length].toArray
+      let extra := args[nPre + 1 + iv.ctors.length :].toArray
+      let params := args[:iv.numParams].toArray
+      let lvls ← inCtx do
+        let ty ← whnf (← inferType major)
+        pure ty.getAppFn.constLevels!
+      let mut branches := #[]
+      for (ctor, minor) in iv.ctors.toArray.zip minors do
+        let cv ← getConstInfoCtor ctor
+        let (fields, body) ← introLambdas minor (some cv.numFields)
+        unless fields.size == cv.numFields do
+          throwError "lift: unexpected minor premise for {ctor}"
+        let ctorApp := mkAppN (mkConst ctor lvls) (params ++ fields)
+        let body := (betaVarsWith (fun c => env.isConstructor c) (mkAppN body extra)).replaceFVar major ctorApp
+        branches := branches.push (ctor, fields, ← walkCases body)
+      return .node (← freshNodeId) major ind branches
+    if let some t ← matcherTree e then return t
+    return .leaf e
+  | _ => return .leaf e
+
+/-- The case tree of a matcher application, if `e` is one. Expression discriminants become
+locals recorded in `exprDiscrs`. -/
+partial def matcherTree (e : Expr) : LiftM (Option CaseTree) := do
+  let env ← getEnv
+  let e := betaVarsWith (fun c => env.isConstructor c) e
+  let some m ← inCtx (matchMatcherApp? e) | return none
+  if m.discrInfos.any (·.hName?.isSome) then
+    throwError "lift: `match h : …` is not supported"
+  let info ← getConstInfo m.matcherName
+  let some v := info.value? | throwError "lift: matcher {m.matcherName} has no value"
+  let v := v.instantiateLevelParams info.levelParams m.matcherLevels.toList
+  let mut discrs := #[]
+  for d in m.discrs do
+    if d.isFVar then discrs := discrs.push d
+    else
+      let x ← newLocal `d (← inCtx (inferType d))
+      modify fun s => { s with exprDiscrs := s.exprDiscrs.insert x.fvarId! d }
+      discrs := discrs.push x
+  let body := betaVarsWith (fun c => env.isConstructor c) (v.beta (m.params ++ #[m.motive] ++ discrs ++ m.alts))
+  let mut t ← walkCases (mkAppN body m.remaining)
+  for d in discrs.reverse do
+    if (← get).exprDiscrs.contains d.fvarId! then t := .bindDiscr d t
+  return some t
+
+end
+
+/-! ## Analysis -/
+
+/-- Fields bound anywhere in a tree. -/
+partial def boundIn : CaseTree → Array Expr
+  | .leaf _ => #[]
+  | .bindDiscr x t => #[x] ++ boundIn t
+  | .node _ _ _ bs => bs.foldl (fun acc (_, fs, t) => acc ++ fs ++ boundIn t) #[]
+
+/-- Leaves of a tree. -/
+partial def leavesOf : CaseTree → Array Expr
+  | .leaf e => #[e]
+  | .bindDiscr _ t => leavesOf t
+  | .node _ _ _ bs => bs.foldl (fun acc (_, _, t) => acc ++ leavesOf t) #[]
+
+/-- Expression discriminants bound inside a tree. -/
+partial def discrsBoundIn : CaseTree → Array Expr
+  | .leaf _ => #[]
+  | .bindDiscr x t => #[x] ++ discrsBoundIn t
+  | .node _ _ _ bs => bs.foldl (fun acc (_, _, t) => acc ++ discrsBoundIn t) #[]
+
+/-- Scrutinees of a tree. -/
+partial def scrutineesOf : CaseTree → Array Expr
+  | .leaf _ => #[]
+  | .bindDiscr _ t => scrutineesOf t
+  | .node _ x _ bs => bs.foldl (fun acc (_, _, t) => acc ++ scrutineesOf t) #[x]
+
+/-- Arguments in structural position of calls to group members in `e`. -/
+partial def recCallArgs (members : Array Member) (e : Expr) : Array Expr :=
+  go e #[]
+where
+  go (e : Expr) (acc : Array Expr) : Array Expr :=
+    match e with
+    | .app .. =>
+      let fn := e.getAppFn
+      let args := e.getAppArgs
+      let acc := args.foldl (fun acc a => go a acc) acc
+      match fn with
+      | .const c _ =>
+        match members.find? (·.source == c) with
+        | some m => match args[m.numTypeParams + m.structPos]? with
+          | some a => acc.push a
+          | none => acc
+        | none => acc
+      | _ => go fn acc
+    | .lam _ t b _ => go b (go t acc)
+    | .letE _ t v b _ => go b (go v (go t acc))
+    | .mdata _ b => go b acc
+    | _ => acc
+
+/-- Expands expression-scrutinee locals in `e`. -/
+def expandDiscrs (e : Expr) : LiftM Expr := do
+  let ds := (← get).exprDiscrs
+  return ds.fold (fun e fid d => e.replaceFVar (.fvar fid) d) e
+
+/-- The locals that occur in a tree (leaves and scrutinees), are not bound by it and satisfy
+`keep`; in order of first occurrence. An expression discriminant bound inside the tree is
+replaced by its expression, whose locals occur here. -/
+def localsOf (t : CaseTree) (keep : LiftState → FVarId → Bool) : LiftM (Array Expr) := do
+  let bound := boundIn t
+  let st ← get
+  -- An expression discriminant bound inside `t` (by `let`) is not free; its expression's locals
+  -- are. One bound outside is an ordinary free local.
+  let innerDiscrs := discrsBoundIn t
+  let mut out : Array Expr := #[]
+  let mut seen : FVarIdSet := {}
+  -- Inner discriminants are replaced by their expressions (whose locals are free here).
+  let expandInner := fun (e : Expr) => Id.run do
+    let mut e := e
+    for _ in [:innerDiscrs.size + 1] do
+      for d in innerDiscrs do
+        if let some v := st.exprDiscrs[d.fvarId!]? then e := e.replaceFVar d v
+    return e
+  let mut es := #[]
+  for e in leavesOf t do es := es.push (expandInner e)
+  for x in scrutineesOf t do es := es.push (expandInner x)
+  for e in es do
+    for fid in (Lean.collectFVars {} e).fvarIds do
+      let x := Expr.fvar fid
+      unless seen.contains fid || bound.contains x || innerDiscrs.contains x || !keep st fid do
+        out := out.push x
+        seen := seen.insert fid
+  return out
+
+/-- Free locals of a tree (leaves and scrutinees), excluding those it binds, type parameters
+and closures; in order of first occurrence. -/
+def freeLocals (t : CaseTree) : LiftM (Array Expr) :=
+  localsOf t fun st fid => !st.typeParams.contains (.fvar fid) && !st.closureVars.contains fid
+
+/-- The suspended sibling calls (`LiftState.suspVars`) that occur free in a tree. -/
+def freeSuspensions (t : CaseTree) : LiftM (Array Expr) :=
+  localsOf t fun st fid => st.suspVars.contains fid
+
+
+end Cleap.Meta
