@@ -929,6 +929,108 @@ theorem addBinds_wellScoped (hD : D.WellScoped) {bs : Binds}
     (hbs : BindsWS' D bs) {D' : DecisionMap} (h : D.addBinds bs = some D') : D'.WellScoped :=
   ((addBinds_spec bs D hD hbs).1 D' h).1
 
+/-! ## H1: testing a binding list one binding at a time (step 2d)
+
+`bindingTest D bs` runs `bs` one binding at a time. Before each binding it checks `BindOK`
+in the current map with `reachB`; if that fails the result is `illScoped` at the
+binding's position, if adding the binding fails it is `inconsistent` there, and
+otherwise the run goes on. This replaces step 2c's comparison of success patterns
+(doc/REVIEW-2C-3X.md 2.4): the two failure causes are told apart. -/
+
+/-- The outcome of `bindingTest` (doc/TASK-2d.md, H1). The position is counted from 0.
+The brief names the field `at`, a Lean keyword, so it is `pos` here. -/
+inductive BindingTestResult where
+  | illScoped (pos : Nat)
+  | inconsistent (pos : Nat)
+  | success (D : DecisionMap)
+  deriving Repr
+
+/-- `BindOK`, decided with `reachB`. -/
+def bindOKB (D : DecisionMap) : ID × Decision → Bool
+  | (i, d) => D.reachB [] i && match d with
+    | .alias j => D.reachB [] j
+    | .ctor _ _ => true
+
+/-- Run a binding list from position `n` (H1). -/
+def bindingTestFrom (D : DecisionMap) (n : Nat) : Binds → BindingTestResult
+  | [] => .success D
+  | b :: bs =>
+    if D.bindOKB b then
+      match D.addBind b with
+      | some D' => bindingTestFrom D' (n + 1) bs
+      | none => .inconsistent n
+    else .illScoped n
+
+/-- Run a binding list one binding at a time (H1). -/
+def bindingTest (D : DecisionMap) (bs : Binds) : BindingTestResult := D.bindingTestFrom 0 bs
+
+theorem bindOKB_sound {D : DecisionMap} {b : ID × Decision} (h : D.bindOKB b = true) :
+    D.BindOK b := by
+  obtain ⟨i, d⟩ := b
+  simp only [bindOKB, Bool.and_eq_true] at h
+  refine ⟨reachB_sound D [] i h.1, fun j hj => ?_⟩
+  subst hj
+  exact reachB_sound D [] j h.2
+
+/-- A successful test means the list is well-scoped along the maps it builds (G9) and
+`addBinds` gives the same map. -/
+theorem bindingTestFrom_success : ∀ (bs : Binds) (D D' : DecisionMap) (n : Nat),
+    D.bindingTestFrom n bs = .success D' → BindsWS' D bs ∧ D.addBinds bs = some D'
+  | [], D, D', n, h => by
+    simp only [bindingTestFrom, BindingTestResult.success.injEq] at h
+    subst h; exact ⟨trivial, rfl⟩
+  | b :: bs, D, D', n, h => by
+    simp only [bindingTestFrom] at h
+    split at h
+    · rename_i hok
+      split at h
+      · rename_i D₁ h₁
+        obtain ⟨hws, hadd⟩ := bindingTestFrom_success bs D₁ D' (n + 1) h
+        refine ⟨⟨bindOKB_sound hok, fun D₂ h₂ => ?_⟩, by simp only [addBinds, h₁, hadd]⟩
+        rw [h₁] at h₂; cases h₂; exact hws
+      · cases h
+    · cases h
+
+/-- An `inconsistent` result on a well-scoped map means no coherent valuation satisfies the
+map and the bindings up to and including that position (U1). -/
+theorem bindingTestFrom_inconsistent : ∀ (bs : Binds) (D : DecisionMap) (n m : Nat),
+    D.WellScoped → D.bindingTestFrom n bs = .inconsistent m →
+      ¬ ∃ σ, Coherent σ ∧ (σ ⊨ D) ∧ (σ ⊨ bs.take (m + 1 - n))
+  | [], _, _, _, _, h => by simp [bindingTestFrom] at h
+  | b :: bs, D, n, m, hD, h => by
+    simp only [bindingTestFrom] at h
+    split at h
+    · rename_i hok
+      have hstep := step_spec hD (bindOKB_sound hok)
+      split at h
+      · rename_i D₁ h₁
+        have hle : n + 1 ≤ m := by
+          revert h; generalize n + 1 = n'; intro h
+          clear h₁ hstep hok
+          induction bs generalizing D₁ n' with
+          | nil => simp [bindingTestFrom] at h
+          | cons b' bs ih =>
+            simp only [bindingTestFrom] at h
+            split at h
+            · split at h
+              · have := ih _ _ h; omega
+              · cases h; omega
+            · cases h
+        rintro ⟨σ, hc, hs, hbs⟩
+        have e : m + 1 - n = (m + 1 - (n + 1)) + 1 := by omega
+        rw [e, List.take_succ_cons, sat_cons] at hbs
+        have hs₁ := (hstep.sat D₁ h₁ σ hc).mpr ⟨hs, hbs.1⟩
+        exact bindingTestFrom_inconsistent bs D₁ (n + 1) m (hstep.ws D₁ h₁) h
+          ⟨σ, hc, hs₁, hbs.2⟩
+      · rename_i h₁
+        simp only [BindingTestResult.inconsistent.injEq] at h
+        subst h
+        rintro ⟨σ, hc, hs, hbs⟩
+        rw [show n + 1 - n = 0 + 1 by omega, List.take_succ_cons, sat_cons] at hbs
+        obtain ⟨D₁, hD₁⟩ := hstep.complete σ hc hs hbs.1
+        rw [h₁] at hD₁; cases hD₁
+    · cases h
+
 end Spec
 
 end DecisionMap

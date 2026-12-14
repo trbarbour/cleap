@@ -1,4 +1,5 @@
 import KicsLean.Proofs
+import KicsLean.Completeness
 
 /-!
 # KicsLean.Tests: regression tests T1–T8 (doc/TASK.md)
@@ -810,20 +811,153 @@ def illScoped : List Binds :=
 #guard illScoped.all fun bs => match DecisionMap.addBinds [] bs with
   | some D => !D.wellScoped || (bs.length == 2 && bs.any (·.2 == .ctor 1 1))
   | none => true
--- … and every binding sequence that U11 compares is well-scoped at each step.
-/-- Each step of a sequence of plain unifications is well-scoped for the map so far. -/
-def stepsScoped : List Bool.L → Option DecisionMap
-  | [] => some []
-  | u :: us => do
-    let D ← stepsScoped us
-    let bs ← bindsOf u
-    if D.bindsWSB [] bs then D.addBinds bs else none
+/-! ## Step 2d (doc/TASK-2d.md): B1–B4
 
-#guard (eqnsN 4).all fun e => (stepsScoped [e.real]).isSome == (mapAfter [e.real]).isSome
-#guard (eqnsL 4).all fun e => (stepsScoped [e.real]).isSome == (mapAfter [e.real]).isSome
-#guard (sample pool 1000).all fun es =>
-  let us := (es.map (·.real)).reverse
-  (stepsScoped us).isSome == (mapAfter us).isSome &&
-  ((mapAfter us).map DecisionMap.wellScoped).getD true
+The binding-list test of H1 (`DecisionMap.bindingTest`) runs a list one binding at a
+time and tells an ill-scoped binding from an inconsistent one. It replaces step 2c's
+comparison of success patterns (`stepsScoped`, REVIEW-2C-3X 2.4). -/
+
+/-- Whether a test result is `illScoped` at position `n`. -/
+def isIllAt (n : Nat) : DecisionMap.BindingTestResult → Bool
+  | .illScoped m => m == n
+  | _ => false
+
+/-- Whether a test result is `inconsistent` at position `n`. -/
+def isBadAt (n : Nat) : DecisionMap.BindingTestResult → Bool
+  | .inconsistent m => m == n
+  | _ => false
+
+/-- Whether a test result is `illScoped` anywhere. -/
+def isIll : DecisionMap.BindingTestResult → Bool
+  | .illScoped _ => true
+  | _ => false
+
+/-- The map of a successful test. -/
+def successMap? : DecisionMap.BindingTestResult → Option DecisionMap
+  | .success D => some D
+  | _ => none
+
+/-- The outcomes of a sequence of plain unifications, in order, each tested with H1 on the
+map the earlier ones built: `none` if one was ill-scoped, otherwise how many were tested
+and whether the sequence ended in an inconsistency (or a failure found by `=:=` itself). -/
+def testEqns (us : List Bool.L) : Option (Nat × Bool) :=
+  go [] 0 us
+where
+  go (D : DecisionMap) (n : Nat) : List Bool.L → Option (Nat × Bool)
+    | [] => some (n, false)
+    | u :: us => match bindsOf u with
+      | none => some (n + 1, true)
+      | some bs => match D.bindingTest bs with
+        | .illScoped _ => none
+        | .inconsistent _ => some (n + 1, true)
+        | .success D' => go D' (n + 1) us
+
+-- B1: H1 never reports `illScoped` on the U11 families: single equations up to size 4 …
+#guard (eqnsN 4).all fun e => (testEqns [e.real]).isSome
+#guard (eqnsL 4).all fun e => (testEqns [e.real]).isSome
+-- … pairs of `N.L` equations up to size 3, and the sampled triples.
+#guard (eqnsN 3).all fun e₁ => (eqnsN 3).all fun e₂ => (testEqns [e₁.real, e₂.real]).isSome
+#guard (sample pool 4000).all fun es => (testEqns (es.map (·.real))).isSome
+-- Non-vacuity: among the triples, some end inconsistent (the unsatisfiable ones) and some
+-- succeed throughout.
+#guard (sample pool 4000).any fun es => testEqns (es.map (·.real)) == some (3, false)
+#guard (sample pool 4000).any fun es => match testEqns (es.map (·.real)) with
+  | some (_, true) => true
+  | _ => false
+-- Non-vacuity of the inconsistent branch of H1 itself, not only `=:=`'s own failure:
+-- `x =:= 1` then `x =:= 2`.
+#guard
+  let x : ID := .prog [100]
+  match bindsOf (unify [99] (.hole x : N.L) (num 1)), bindsOf (unify [99] (.hole x : N.L) (num 2)) with
+  | some b₁, some b₂ => match DecisionMap.bindingTest [] b₁ with
+    | .success D => isBadAt 1 (D.bindingTest b₂)
+    | _ => false
+  | _, _ => false
+
+/-- U12's ill-scoped sequences with the position of their first ill-scoped binding. -/
+def illScopedAt : List (Binds × Nat) :=
+  let xs := [100, 101, 102].map fun p => ID.prog [p]
+  (xs.flatMap fun x => xs.flatMap fun y =>
+    [([(.arg 0 x, .ctor 0 0)], 0),
+     ([(.arg 0 x, .ctor 0 0), (x, .ctor 1 1)], 0),
+     ([(.arg 0 x, .ctor 1 1), (x, .alias y)], 0),
+     ([(x, .alias (.arg 0 y))], 0),
+     ([(y, .ctor 0 0), (x, .alias (.arg 0 y))], 1),
+     ([(x, .ctor 1 1), (.arg 1 x, .ctor 0 0)], 1)]) ++
+  [(Reference.illScopedBinds, 0), ([(wx, .alias (.arg 0 wx))], 0)]
+
+-- B2: the three ill-scoped maps of W4, read as binding sequences, …
+#guard isIllAt 0 (DecisionMap.bindingTest [] [(.arg 0 wx, .ctor 0 0)])
+#guard isIllAt 0 (DecisionMap.bindingTest [] Reference.illScopedBinds)
+#guard isIllAt 0 (DecisionMap.bindingTest [] [(wx, .alias (.arg 0 wx))])
+-- … and read newest first, as the map lists them, the second fails at its first entry too.
+#guard isIllAt 0 (DecisionMap.bindingTest [] Reference.illScopedBinds.reverse)
+-- … and U12's negative cases, at the right position.
+#guard illScopedAt.map (·.1) == illScoped
+#guard illScopedAt.all fun (bs, n) => isIllAt n (DecisionMap.bindingTest [] bs)
+
+-- B3: an inconsistent but well-scoped list: `x := 0` then `x := 1`.
+#guard isBadAt 1 (DecisionMap.bindingTest [] [(wx, .ctor 0 0), (wx, .ctor 1 1)])
+-- and its mirror on a decided argument: `x := succ _`, `arg 0 x := 0`, `arg 0 x := succ _`.
+#guard isBadAt 2 (DecisionMap.bindingTest []
+  [(wx, .ctor 1 1), (.arg 0 wx, .ctor 0 0), (.arg 0 wx, .ctor 1 1)])
+
+/-- `x := 2` and `y := 3`, as bindings, then `x := y`: the merge fails at depth 2. -/
+def mergeFail : Binds :=
+  [(wx, .ctor 1 1), (.arg 0 wx, .ctor 1 1), (.arg 0 (.arg 0 wx), .ctor 0 0),
+   (wy, .ctor 1 1), (.arg 0 wy, .ctor 1 1), (.arg 0 (.arg 0 wy), .ctor 1 1),
+   (wx, .alias wy)]
+
+/-- `x := succ (succ _a)`, `y := succ (succ _b)`, then `x := y`: the merge succeeds and
+aliases the nested holes `_a` and `_b`. -/
+def mergeNested : Binds :=
+  [(wx, .ctor 1 1), (.arg 0 wx, .ctor 1 1), (wy, .ctor 1 1), (.arg 0 wy, .ctor 1 1),
+   (wx, .alias wy)]
+
+/-- Lists: `x := succ _ :: _`, `y := _ :: (_ :: _)`, then `x := y`. The merge aliases the
+undecided head of `y` to the decided head of `x`, and the undecided tail of `x` to the
+decided tail of `y`. -/
+def mergeList : Binds :=
+  [(wx, .ctor 1 2), (.arg 0 wx, .ctor 1 1), (wy, .ctor 1 2), (.arg 1 wy, .ctor 1 2),
+   (wx, .alias wy)]
+
+/-- The oracle for a successful merge: the map is well-scoped, and the valuations built
+from it (fill 0 and 1) satisfy every binding. -/
+def mergeOracle (bs : Binds) (D : DecisionMap) : Bool :=
+  D.wellScoped && [0, 1].all fun fill => satB (valOf D fill) bs
+
+-- B4: the failing merge is inconsistent at the alias (position 6), not ill-scoped …
+#guard isBadAt 6 (DecisionMap.bindingTest [] mergeFail)
+-- … and no valuation in the oracle's family satisfies it: the first six bindings are
+-- satisfiable, the alias is not.
+#guard match DecisionMap.bindingTest [] (mergeFail.take 6) with
+  | .success D => mergeOracle (mergeFail.take 6) D &&
+      [0, 1].all fun fill => !satB (valOf D fill) mergeFail
+  | _ => false
+-- The nested merge succeeds, aliases `_a` and `_b`, and satisfies the oracle.
+#guard match DecisionMap.bindingTest [] mergeNested with
+  | .success D => mergeOracle mergeNested D &&
+      D.canon (.arg 0 (.arg 0 wx)) == D.canon (.arg 0 (.arg 0 wy)) &&
+      (D.canon (.arg 0 (.arg 0 wx)) != .arg 0 (.arg 0 wx) ||
+       D.canon (.arg 0 (.arg 0 wy)) != .arg 0 (.arg 0 wy))
+  | _ => false
+-- After the nested merge, `x` and `y` resolve to the same open term `S(S(_))`.
+#guard match DecisionMap.bindingTest [] mergeNested with
+  | .success D => match N.L.probe D (.hole wx), N.L.probe D (.hole wy) with
+    | .value (.succ (.succ (.hole a))), .value (.succ (.succ (.hole b))) => a == b
+    | _, _ => false
+  | _ => false
+-- The list merge succeeds in both directions of aliasing argument holes.
+#guard match DecisionMap.bindingTest [] mergeList with
+  | .success D => mergeOracle mergeList D &&
+      D.canon (.arg 0 wx) == D.canon (.arg 0 wy) && D.canon (.arg 1 wx) == D.canon (.arg 1 wy) &&
+      D.lookup (D.canon (.arg 0 wy)) == some (.ctor 1 1) &&
+      D.lookup (D.canon (.arg 1 wx)) == some (.ctor 1 2)
+  | _ => false
+-- A merge whose second argument pair conflicts after the first succeeded: pairs
+-- `x := (0, 0)`, `y := (_, 1)`, then `x := y`.
+#guard isBadAt 5 (DecisionMap.bindingTest []
+  [(wx, .ctor 0 2), (.arg 0 wx, .ctor 0 0), (.arg 1 wx, .ctor 0 0), (wy, .ctor 0 2),
+   (.arg 1 wy, .ctor 1 1), (wx, .alias wy)])
 
 end KicsLean.Tests
