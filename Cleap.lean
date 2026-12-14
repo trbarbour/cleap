@@ -1,6 +1,23 @@
 import Cleap.Meta.Surface
-import Cleap.Tests.Sharing
-import Cleap.Tests.Surface
-import Cleap.Tests.Q16
-import Cleap.Tests.Names
-import Cleap.Tests.Shapes
+import Cleap.Meta.Audit
+
+/-!
+# Cleap: the generator, first version (doc/TASK-3y.md)
+
+Logic programming for Lean 4 through the KiCS2 transformation (doc/DESIGN.md). Importing this
+module gives the surface: `@[logic] def`, `attribute [logic_narrowing]` and
+`attribute [logic_rigid]`, `#logic_tier`, and `deriving Lifted`.
+
+Modules (the split REPORT-3x section 5 recommends):
+
+* `Cleap.Prelude`, `Cleap.Placeholders`: what generated code and skeletons refer to;
+* `Cleap.Meta.Ext`: environment extensions and the `logic` attribute syntax;
+* `Cleap.Meta.Shape`: the one place that names the extra constructors;
+* `Cleap.Meta.Types`: `deriving Lifted`;
+* `Cleap.Meta.CaseTree`, `Cleap.Meta.Plan`, `Cleap.Meta.Lift`: lifting functions;
+* `Cleap.Meta.Names`: name resolution through stubs;
+* `Cleap.Meta.Surface`: `@[logic] def`, the tiers;
+* `Cleap.Meta.Audit`: generated code is structural and axiom-free.
+
+The tests are in `Cleap/Tests/`; `lake build` builds them through `CleapTests`.
+-/

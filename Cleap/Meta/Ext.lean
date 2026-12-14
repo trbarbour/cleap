@@ -62,7 +62,7 @@ structure LiftedFun where
   /-- Whether `f.L` takes a supply after the fuel (D11, D27). -/
   supply : Bool
   /-- The number of leading binders of the source (type parameters included) that `f.L` takes
-  as one group: its first group of lambdas (D27). A call with fewer arguments is a partial
+  as one group: its first group of lambdas (D27). A call with fewer arguments is an under-
   application; arguments beyond the group are applied to the function value it returns. -/
   groupArity : Nat
   deriving Inhabited, Repr

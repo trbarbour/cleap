@@ -11,8 +11,8 @@ sees reliably.
 Each rule names the requirement it enforces; doc/CHECKS.md has the full table.
 
 Usage: `lake exe audit [--axiom-free MODULE]... [ROOT ...]`
-(default roots: `KicsLean Bench`; default axiom-free modules:
-`KicsLean.Core KicsLean.Lifted`). Every module whose name is a root or starts
+(default roots: `KicsLean Bench Cleap.Prelude`; default axiom-free modules:
+`KicsLean.Core KicsLean.Lifted Cleap.Prelude`). Every module whose name is a root or starts
 with a root is audited.
 Exit code 0 when no rule is violated, 1 on a violation, 2 on bad arguments.
 -/
@@ -27,10 +27,12 @@ def allowedAxioms : List Name := [``propext, ``Quot.sound, ``Classical.choice]
 
 /-- Default modules whose non-theorem declarations must use no axioms at all
 (TASK.md: "`#print axioms` reports no axioms for any lifted definition"). -/
-def defaultAxiomFree : List Name := [`KicsLean.Core, `KicsLean.Lifted]
+def defaultAxiomFree : List Name := [`KicsLean.Core, `KicsLean.Lifted, `Cleap.Prelude]
 
-/-- Default roots: the library and the bench executable. -/
-def defaultRoots : List Name := [`KicsLean, `Bench]
+/-- Default roots: the library, the bench executable, and the runtime part of the Cleap
+generator that generated code refers to (doc/TASK-3y.md). The generator's metaprograms are not
+audited here (they may use `partial def`); the code they generate is (`#audit_generated`). -/
+def defaultRoots : List Name := [`KicsLean, `Bench, `Cleap.Prelude]
 
 /-- Command-line configuration. -/
 structure Config where

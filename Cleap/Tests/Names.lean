@@ -16,7 +16,7 @@ open Cleap.Tests
 /-- A helper used by the bodies below. A plain definition would be tier 2 (D20). -/
 @[logic] def two : N := .succ (.succ .zero)
 
-/-! ## Across a module, qualified, with `open`, partial application -/
+/-! ## Across a module, qualified, with `open`, application to fewer arguments -/
 
 namespace Client
 @[logic] def q : N := Lib.add Lib.coin two

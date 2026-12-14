@@ -2,7 +2,7 @@
 # Lean core only: no dependencies (TASK.md, "Inputs and environment").
 name = "KicsLean"
 version = "0.1.0"
-defaultTargets = ["KicsLean", "bench", "Experiments"]
+defaultTargets = ["KicsLean", "bench", "Experiments", "Cleap", "CleapTests", "CleapCompat"]
 testDriver = "audit"
 
 # Strict elaboration: no implicit binders introduced by typos.
@@ -35,3 +35,14 @@ name = "Experiments"
 # Step 3y (doc/TASK-3y.md): the first version of the real generator.
 [[lean_lib]]
 name = "Cleap"
+
+# Its tests: the modules under Cleap/Tests/, through the root CleapTests.lean.
+[[lean_lib]]
+name = "CleapTests"
+roots = ["CleapTests"]
+
+# S3 (TASK-3y): ordinary Lean builds identically with and without `import Cleap`. The two
+# modules declare the same names, so they are separate roots, never imported together.
+[[lean_lib]]
+name = "CleapCompat"
+roots = ["CleapCompat.With", "CleapCompat.Without"]

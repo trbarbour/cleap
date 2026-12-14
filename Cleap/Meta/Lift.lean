@@ -127,8 +127,8 @@ def needsSupplyExpr (env : Environment) (closures : FVarIdSet) (e : Expr) : Bool
     | _ => false).isSome
 
 /-- Whether evaluating `e` does no work that allocates IDs: a variable, a lambda, a type, a
-constant other than a placeholder or a supply-taking constant, or a constructor applied to such
-values. Eta-expanding the body of a definition that is an under-application with such
+constant other than a placeholder or a constant that is not a function, or a constructor or a
+partial application of a lifted function applied to such values. Eta-expanding the body of a definition that is an under-application with such
 arguments preserves sharing, since nothing would be bound. -/
 partial def isValueExpr (env : Environment) (e : Expr) : Bool :=
   match e.consumeMData with
@@ -138,7 +138,14 @@ partial def isValueExpr (env : Environment) (e : Expr) : Bool :=
       !(findIn liftedFunExt env c |>.map (·.groupArity == 0) |>.getD false)
   | e@(.app ..) =>
     match e.getAppFn.consumeMData with
-    | .const c _ => (env.find? c matches some (.ctorInfo _)) && e.getAppArgs.all (isValueExpr env)
+    | .const c _ =>
+      -- A constructor application, or a partial application of a lifted function (it binds
+      -- its arguments and allocates nothing), of values.
+      let partialLifted := (findIn liftedFunExt env c).any (e.getAppNumArgs < ·.groupArity)
+      let isCtorOrType := match env.find? c with
+        | some (.ctorInfo _) | some (.inductInfo _) => true
+        | _ => false
+      (isCtorOrType || partialLifted) && e.getAppArgs.all (isValueExpr env)
     | _ => false
   | _ => false
 
