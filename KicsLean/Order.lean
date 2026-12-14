@@ -5,7 +5,7 @@ import KicsLean.Core
 
 `t ⊑ t'`: `t'` is `t` with some `cut`s replaced by more tree (doc/DESIGN.md, Meaning).
 `cut` is below everything; the order is congruent on constructors and pointwise on
-suspended children, and a `choice` keeps its ID and arities.
+alternatives, and a `choice` keeps its ID and arities.
 
 Moved here from `Proofs.lean` in step 2b, because the search needs the order to state
 which programs may stop early (`Refining`, C5).
@@ -23,9 +23,9 @@ inductive N.L.Approx : N.L → N.L → Prop
   | cut (t : N.L) : N.L.Approx .cut t
   | zero : N.L.Approx .zero .zero
   | succ {a b : N.L} : N.L.Approx a b → N.L.Approx (.succ a) (.succ b)
-  | choice {i : ID} {ar : Arities} {l l' r r' : Susp N.L} :
-      (∀ u, N.L.Approx (l u) (l' u)) → (∀ u, N.L.Approx (r u) (r' u)) →
-      N.L.Approx (.choice i ar l r) (.choice i ar l' r')
+  | choice {i : ID} {ars : List Nat} {alts alts' : Nat → N.L} :
+      (∀ k, N.L.Approx (alts k) (alts' k)) →
+      N.L.Approx (.choice i ars alts) (.choice i ars alts')
   | fail : N.L.Approx .fail .fail
   | hole (i : ID) : N.L.Approx (.hole i) (.hole i)
   | guard {g : ID} {c : Constraint} {x x' : N.L} :
@@ -36,9 +36,9 @@ inductive Bool.L.Approx : Bool.L → Bool.L → Prop
   | cut (t : Bool.L) : Bool.L.Approx .cut t
   | false : Bool.L.Approx .false .false
   | true : Bool.L.Approx .true .true
-  | choice {i : ID} {ar : Arities} {l l' r r' : Susp Bool.L} :
-      (∀ u, Bool.L.Approx (l u) (l' u)) → (∀ u, Bool.L.Approx (r u) (r' u)) →
-      Bool.L.Approx (.choice i ar l r) (.choice i ar l' r')
+  | choice {i : ID} {ars : List Nat} {alts alts' : Nat → Bool.L} :
+      (∀ k, Bool.L.Approx (alts k) (alts' k)) →
+      Bool.L.Approx (.choice i ars alts) (.choice i ars alts')
   | fail : Bool.L.Approx .fail .fail
   | hole (i : ID) : Bool.L.Approx (.hole i) (.hole i)
   | guard {g : ID} {c : Constraint} {x x' : Bool.L} :
@@ -50,9 +50,9 @@ inductive List.L.Approx {α : Type} [ApproxOrder α] : List.L α → List.L α �
   | nil : List.L.Approx .nil .nil
   | cons {h h' : α} {t t' : List.L α} :
       ApproxOrder.le h h' → List.L.Approx t t' → List.L.Approx (.cons h t) (.cons h' t')
-  | choice {i : ID} {ar : Arities} {l l' r r' : Susp (List.L α)} :
-      (∀ u, List.L.Approx (l u) (l' u)) → (∀ u, List.L.Approx (r u) (r' u)) →
-      List.L.Approx (.choice i ar l r) (.choice i ar l' r')
+  | choice {i : ID} {ars : List Nat} {alts alts' : Nat → List.L α} :
+      (∀ k, List.L.Approx (alts k) (alts' k)) →
+      List.L.Approx (.choice i ars alts) (.choice i ars alts')
   | fail : List.L.Approx .fail .fail
   | hole (i : ID) : List.L.Approx (.hole i) (.hole i)
   | guard {g : ID} {c : Constraint} {x x' : List.L α} :
@@ -64,9 +64,9 @@ inductive Pair.L.Approx {α β : Type} [ApproxOrder α] [ApproxOrder β] :
   | cut (t : Pair.L α β) : Pair.L.Approx .cut t
   | mk {a a' : α} {b b' : β} :
       ApproxOrder.le a a' → ApproxOrder.le b b' → Pair.L.Approx (.mk a b) (.mk a' b')
-  | choice {i : ID} {ar : Arities} {l l' r r' : Susp (Pair.L α β)} :
-      (∀ u, Pair.L.Approx (l u) (l' u)) → (∀ u, Pair.L.Approx (r u) (r' u)) →
-      Pair.L.Approx (.choice i ar l r) (.choice i ar l' r')
+  | choice {i : ID} {ars : List Nat} {alts alts' : Nat → Pair.L α β} :
+      (∀ k, Pair.L.Approx (alts k) (alts' k)) →
+      Pair.L.Approx (.choice i ars alts) (.choice i ars alts')
   | fail : Pair.L.Approx .fail .fail
   | hole (i : ID) : Pair.L.Approx (.hole i) (.hole i)
   | guard {g : ID} {c : Constraint} {x x' : Pair.L α β} :
@@ -90,7 +90,7 @@ namespace N.L
 @[refl] theorem Approx.refl : ∀ t : N.L, t ⊑ t
   | .zero => .zero
   | .succ a => .succ (Approx.refl a)
-  | .choice _ _ l r => .choice (fun u => Approx.refl (l u)) (fun u => Approx.refl (r u))
+  | .choice _ _ alts => .choice (fun k => Approx.refl (alts k))
   | .fail => .fail
   | .hole i => .hole i
   | .guard _ _ x => .guard (Approx.refl x)
@@ -101,8 +101,8 @@ theorem Approx.trans {a b c : N.L} (h₁ : a ⊑ b) (h₂ : b ⊑ c) : a ⊑ c :
   | cut => exact .cut _
   | zero => exact h₂
   | succ _ ih => cases h₂ with | succ h => exact .succ (ih h)
-  | choice _ _ ihl ihr =>
-    cases h₂ with | choice hl hr => exact .choice (fun u => ihl u (hl u)) (fun u => ihr u (hr u))
+  | choice _ ih =>
+    cases h₂ with | choice h => exact .choice (fun k => ih k (h k))
   | fail => exact h₂
   | hole => exact h₂
   | guard _ ih => cases h₂ with | guard h => exact .guard (ih h)
@@ -114,7 +114,7 @@ namespace Bool.L
 @[refl] theorem Approx.refl : ∀ t : Bool.L, t ⊑ᵇ t
   | .false => .false
   | .true => .true
-  | .choice _ _ l r => .choice (fun u => Approx.refl (l u)) (fun u => Approx.refl (r u))
+  | .choice _ _ alts => .choice (fun k => Approx.refl (alts k))
   | .fail => .fail
   | .hole i => .hole i
   | .guard _ _ x => .guard (Approx.refl x)
@@ -129,7 +129,7 @@ theorem List.L.Approx.refl {α : Type} [ApproxOrder α] [ApproxRefl α] :
     ∀ t : List.L α, List.L.Approx t t
   | .nil => .nil
   | .cons h t => .cons (ApproxRefl.refl h) (List.L.Approx.refl t)
-  | .choice _ _ l r => .choice (fun u => List.L.Approx.refl (l u)) (fun u => List.L.Approx.refl (r u))
+  | .choice _ _ alts => .choice (fun k => List.L.Approx.refl (alts k))
   | .fail => .fail
   | .hole i => .hole i
   | .guard _ _ x => .guard (List.L.Approx.refl x)
@@ -138,7 +138,7 @@ theorem List.L.Approx.refl {α : Type} [ApproxOrder α] [ApproxRefl α] :
 theorem Pair.L.Approx.refl {α β : Type} [ApproxOrder α] [ApproxOrder β] [ApproxRefl α]
     [ApproxRefl β] : ∀ t : Pair.L α β, Pair.L.Approx t t
   | .mk a b => .mk (ApproxRefl.refl a) (ApproxRefl.refl b)
-  | .choice _ _ l r => .choice (fun u => Pair.L.Approx.refl (l u)) (fun u => Pair.L.Approx.refl (r u))
+  | .choice _ _ alts => .choice (fun k => Pair.L.Approx.refl (alts k))
   | .fail => .fail
   | .hole i => .hole i
   | .guard _ _ x => .guard (Pair.L.Approx.refl x)

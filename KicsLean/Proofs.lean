@@ -132,13 +132,12 @@ theorem probe_approx (D : DecisionMap) {t t' : N.L} (h : t ⊑ t') :
     rcases ih with ih | ih
     · exact .inl (by simp [probe, ih, Probe.map])
     · exact .inr (by simp [probe, ih])
-  | choice _ _ ihl ihr =>
+  | choice _ ih =>
     simp only [probe]
     split
     · exact .inr rfl
     · split
-      · exact ihl ()
-      · exact ihr ()
+      · exact ih _
       · exact .inr rfl
   | fail => exact .inr rfl
   | hole => exact .inr rfl
@@ -168,13 +167,12 @@ theorem probe_approx (D : DecisionMap) {t t' : Bool.L} (h : t ⊑ᵇ t') :
   | cut => exact .inl rfl
   | false => exact .inr rfl
   | true => exact .inr rfl
-  | choice _ _ ihl ihr =>
+  | choice _ ih =>
     simp only [probe]
     split
     · exact .inr rfl
     · split
-      · exact ihl ()
-      · exact ihr ()
+      · exact ih _
       · exact .inr rfl
   | fail => exact .inr rfl
   | hole => exact .inr rfl
@@ -204,19 +202,19 @@ a program feeds one lifted function into another. -/
 
 theorem N.L.narrow_mono {i : ID} {k k' : N.L → N.L} (hk : ∀ z, k z ⊑ k' z) :
     N.L.narrow i k ⊑ N.L.narrow i k' :=
-  .choice (fun _ => hk _) (fun _ => hk _)
+  .choice fun | 0 => hk _ | 1 => hk _ | _ + 2 => .fail
 
 theorem N.L.narrow_mono_b {i : ID} {k k' : N.L → Bool.L} (hk : ∀ z, k z ⊑ᵇ k' z) :
     N.L.narrow i k ⊑ᵇ N.L.narrow i k' :=
-  .choice (fun _ => hk _) (fun _ => hk _)
+  .choice fun | 0 => hk _ | 1 => hk _ | _ + 2 => .fail
 
 theorem Bool.L.narrow_mono {i : ID} {k k' : Bool.L → Bool.L} (hk : ∀ z, k z ⊑ᵇ k' z) :
     Bool.L.narrow i k ⊑ᵇ Bool.L.narrow i k' :=
-  .choice (fun _ => hk _) (fun _ => hk _)
+  .choice fun | 0 => hk _ | 1 => hk _ | _ + 2 => .fail
 
 theorem Bool.L.narrow_mono_n {i : ID} {k k' : Bool.L → N.L} (hk : ∀ z, k z ⊑ k' z) :
     Bool.L.narrow i k ⊑ Bool.L.narrow i k' :=
-  .choice (fun _ => hk _) (fun _ => hk _)
+  .choice fun | 0 => hk _ | 1 => hk _ | _ + 2 => .fail
 
 /-! ### `add` and `double` -/
 
@@ -226,7 +224,7 @@ theorem add.G_mono {y y' : N.L} {k k' : N.L → N.L} (hy : y ⊑ y') (hk : ∀ z
   | cut => exact .cut _
   | zero => exact hy
   | succ _ ih => exact .succ ih
-  | choice _ _ ihl ihr => exact .choice ihl ihr
+  | choice _ ih => exact .choice ih
   | fail => exact .fail
   | hole => exact N.L.narrow_mono hk
   | guard _ ih => exact .guard ih
@@ -260,7 +258,7 @@ theorem not.G_mono {k k' : Bool.L → Bool.L} (hk : ∀ z, k z ⊑ᵇ k' z) {x x
   | cut => exact .cut _
   | false => exact .true
   | true => exact .false
-  | choice _ _ ihl ihr => exact .choice ihl ihr
+  | choice _ ih => exact .choice ih
   | fail => exact .fail
   | hole => exact Bool.L.narrow_mono hk
   | guard _ ih => exact .guard ih
@@ -284,10 +282,9 @@ theorem half.G_mono {k₁ k₁' k₂ k₂' : N.L → N.L} (h₁ : ∀ z, k₁ z 
   | succ _ ih =>
     simp only [half.G, half₂.G]
     exact ⟨ih.2, .succ ih.1⟩
-  | choice _ _ ihl ihr =>
+  | choice _ ih =>
     simp only [half.G, half₂.G]
-    exact ⟨.choice (fun u => (ihl u).1) (fun u => (ihr u).1),
-      .choice (fun u => (ihl u).2) (fun u => (ihr u).2)⟩
+    exact ⟨.choice (fun u => (ih u).1), .choice (fun u => (ih u).2)⟩
   | fail => exact ⟨.fail, .fail⟩
   | hole => exact ⟨N.L.narrow_mono h₁, N.L.narrow_mono h₂⟩
   | guard _ ih =>
@@ -315,7 +312,7 @@ theorem isZeroSum.MG_mono {k k' : N.L → Bool.L} (hk : ∀ z, k z ⊑ᵇ k' z) 
   | cut => exact .cut _
   | zero => exact .true
   | succ => exact .false
-  | choice _ _ ihl ihr => exact .choice ihl ihr
+  | choice _ ih => exact .choice ih
   | fail => exact .fail
   | hole => exact N.L.narrow_mono_b hk
   | guard _ ih => exact .guard ih
@@ -341,7 +338,7 @@ theorem ensure.G_mono {x x' : N.L} {k k' : Bool.L → N.L} (hx : x ⊑ x')
   | cut => exact .cut _
   | false => exact .fail
   | true => exact hx
-  | choice _ _ ihl ihr => exact .choice ihl ihr
+  | choice _ ih => exact .choice ih
   | fail => exact .fail
   | hole => exact Bool.L.narrow_mono_n hk
   | guard _ ih => exact .guard ih
@@ -366,8 +363,8 @@ theorem N.L.bindK_mono {b b' : N.L} (hb : b ⊑ b') :
   | cut => intro _ _ _ _ _; exact .cut _
   | zero => intro _ _ _ _ hk; exact hk _
   | succ _ ih => intro i bs _ _ hk; exact ih _ _ hk
-  | choice _ _ ihl ihr =>
-    intro i bs _ _ hk; exact .choice (fun u => ihl u i bs hk) (fun u => ihr u i bs hk)
+  | choice _ ih =>
+    intro i bs _ _ hk; exact .choice (fun u => ih u i bs hk)
   | fail => intro _ _ _ _ _; exact .fail
   | hole j =>
     intro i bs _ _ hk
@@ -382,8 +379,8 @@ theorem N.L.unifyZero_mono {b b' : N.L} (hb : b ⊑ b') :
   | cut => intro _ _ _ _; exact .cut _
   | zero => intro _ _ _ hk; exact hk _
   | succ => intro _ _ _ _; exact .fail
-  | choice _ _ ihl ihr =>
-    intro bs _ _ hk; exact .choice (fun u => ihl u bs hk) (fun u => ihr u bs hk)
+  | choice _ ih =>
+    intro bs _ _ hk; exact .choice (fun u => ih u bs hk)
   | fail => intro _ _ _ _; exact .fail
   | hole => intro _ _ _ hk; exact hk _
   | guard _ ih => intro bs _ _ hk; exact .guard (ih bs hk)
@@ -401,8 +398,8 @@ theorem N.L.unifySucc_mono {rec rec' : N.L → Binds → UnifyK → Bool.L} {a a
   | cut => intro _ _ _ _; exact .cut _
   | zero => intro _ _ _ _; exact .fail
   | succ h _ => intro bs _ _ hk; exact hrec h bs hk
-  | choice _ _ ihl ihr =>
-    intro bs _ _ hk; exact .choice (fun u => ihl u bs hk) (fun u => ihr u bs hk)
+  | choice _ ih =>
+    intro bs _ _ hk; exact .choice (fun u => ih u bs hk)
   | fail => intro _ _ _ _; exact .fail
   | hole j => intro bs _ _ hk; exact N.L.bindK_mono (.succ ha) j bs hk
   | guard _ ih => intro bs _ _ hk; exact .guard (ih bs hk)
@@ -412,8 +409,8 @@ theorem N.L.unifyK_mono {a a' : N.L} (ha : a ⊑ a') : RecMono (N.L.unifyK a) (N
   | cut => intro _ _ _ _ _ _ _; exact .cut _
   | zero => intro _ _ hb bs _ _ hk; exact N.L.unifyZero_mono hb bs hk
   | succ ha ih => intro _ _ hb bs _ _ hk; exact N.L.unifySucc_mono ih ha hb bs hk
-  | choice _ _ ihl ihr =>
-    intro _ _ hb bs _ _ hk; exact .choice (fun u => ihl u hb bs hk) (fun u => ihr u hb bs hk)
+  | choice _ ih =>
+    intro _ _ hb bs _ _ hk; exact .choice (fun u => ih u hb bs hk)
   | fail => intro _ _ _ _ _ _ _; exact .fail
   | hole i => intro _ _ hb bs _ _ hk; exact N.L.bindK_mono hb i bs hk
   | guard _ ih => intro _ _ hb bs _ _ hk; exact .guard (ih hb bs hk)
@@ -764,7 +761,7 @@ theorem add_hole (D : DecisionMap) {y : N.L} {w : Nat}
     simp only [N.L.probe] at hi
     rcases N.L.resolve_ofNat hi with ⟨hl, _⟩ | ⟨u', _, hu, _⟩
     · simp only [add.G, N.L.narrow, NonDet.choice, N.L.probe, hl, Decision.pick]
-      simp only [↓reduceIte, Nat.zero_add]
+      simp only [Nat.zero_add]
       cases m <;> exact hy
     · cases hu
   | succ u ih =>
@@ -778,7 +775,8 @@ theorem add_hole (D : DecisionMap) {y : N.L} {w : Nat}
       have h' := ih m' (i.child 0) (Nat.le_of_succ_le_succ hm)
         (by simp only [N.L.probe]; exact N.L.resolve_fuel D _ _ _ hr)
       simp only [add.G] at h'
-      simp only [↓reduceIte, add.L, add.G, N.L.probe]
+      simp only [List.getElem?_cons_succ, List.getElem?_cons_zero, ↓reduceIte, add.L, add.G,
+        N.L.probe]
       rw [h']
       rw [N.L.ofNat_succ_add]
       rfl
@@ -799,14 +797,13 @@ theorem add_G_value (D : DecisionMap) {y : N.L} {w : Nat}
     simp only [add.G, N.L.probe]
     rw [ih v' m (by omega) hx', N.L.ofNat_succ_add]
     rfl
-  | choice i ar l r ihl ihr =>
+  | choice i ars alts ih =>
     intro v m hm hx
     simp only [add.G, N.L.probe] at hx ⊢
     split at hx
     · cases hx
     · split at hx
-      · exact ihl () v m hm hx
-      · exact ihr () v m hm hx
+      · exact ih _ v m hm hx
       · cases hx
   | fail => intro v m _ hx; cases hx
   | hole i => intro v m hm hx; exact add_hole D hy v m i hm hx
@@ -846,14 +843,13 @@ theorem not_G_value (D : DecisionMap) (m : Nat) (x : Bool.L) :
   induction x with
   | false => intro b hx; cases b <;> first | rfl | cases hx
   | true => intro b hx; cases b <;> first | rfl | cases hx
-  | choice i ar l r ihl ihr =>
+  | choice i ars alts ih =>
     intro b hx
     simp only [not.G, Bool.L.probe] at hx ⊢
     split at hx
     · cases hx
     · split at hx
-      · exact ihl () b hx
-      · exact ihr () b hx
+      · exact ih _ b hx
       · cases hx
   | fail => intro b hx; cases hx
   | hole i =>
@@ -865,13 +861,13 @@ theorem not_G_value (D : DecisionMap) (m : Nat) (x : Bool.L) :
     · rename_i hl
       rw [hl]
       cases b
-      · simp only [Decision.pick, ↓reduceIte]; cases m <;> rfl
+      · simp only [Decision.pick]; cases m <;> rfl
       · cases hx
     · rename_i hl
       rw [hl]
       cases b
       · cases hx
-      · simp only [Decision.pick, ↓reduceIte]; cases m <;> rfl
+      · simp only [Decision.pick]; cases m <;> rfl
     · cases hx
   | guard g c x ih =>
     intro b hx
@@ -947,11 +943,11 @@ def cyclicGuard : Program N.L := fun n s =>
   ensure.L n (unify s₂ x (.succ x)) (N.L.ofNat 1)
 
 /-- Counterexample to theorem E over arbitrary maps: every round is exhaustive with no
-answer, but a cyclic map (`x ↦ succ _`, `0 :: x ↦ alias x`) evaluates the program to `1`. -/
+answer, but a cyclic map (`x ↦ succ _`, `arg 0 x ↦ alias x`) evaluates the program to `1`. -/
 theorem theoremE_arbitrary_map_counterexample :
     (searchAt cyclicGuard 3 10).flags = Flags.none ∧
     (searchAt cyclicGuard 3 10).answers.length = 0 ∧
-    Outcome.toNat? (eval [(.prog [0, 0], .alias (.prog [0])), (.prog [0], .ctor 1 1)]
+    Outcome.toNat? (eval [(.arg 0 (.prog [0]), .alias (.prog [0])), (.prog [0], .ctor 1 1)]
       (cyclicGuard 3 Supply.root)) = some 1 := by
   decide
 

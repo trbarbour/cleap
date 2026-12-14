@@ -58,7 +58,7 @@ def T6 : Program N.L := fun n s =>
 
 /-- T7: `not (choice i true false)`, written with `choice` directly. -/
 def T7 : Program Bool.L := fun n s =>
-  not.L n (.choice s.id (0, 0) (fun _ => .true) (fun _ => .false))
+  not.L n (.choice s.id [0, 0] fun | 0 => .true | 1 => .false | _ => .fail)
 
 /-! ## Helpers -/
 
@@ -373,13 +373,13 @@ def mapAfter : List Bool.L → Option DecisionMap
     D.addBinds (← bindsOf u)
 
 -- U7 fails by the occurs check, not by `resolve` running out of fuel: the bindings are
--- `x ↦ succ _`, `0 :: x ↦ alias x`; the second is rejected by `addBinds` itself (the
+-- `x ↦ succ _`, `arg 0 x ↦ alias x`; the second is rejected by `addBinds` itself (the
 -- `ctor` binding alone is accepted), and at that point `occurs` reports the cycle.
 #guard
   let x : N.L := free [7]
   match bindsOf (unify [] x (.succ x)) with
   | some [b₁, b₂] => match DecisionMap.addBinds [] [b₁] with
-    | some D => D.addBinds [b₂] == none && D.occurs (D.canon (ID.prog [0, 7])) (.prog [7])
+    | some D => D.addBinds [b₂] == none && D.occurs (D.canon (.arg 0 (.prog [7]))) (.prog [7])
     | none => false
   | _ => false
 

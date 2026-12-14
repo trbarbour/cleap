@@ -36,12 +36,17 @@ def peakKB : IO (Option Nat) := do
 
 /-! ## M1: round growth (Q2) -/
 
-/-- Size of the tree of a value at a fixed fuel: every node, with both children of every
+/-- `f 0 + … + f (n - 1)`. -/
+def sumBelow (f : Nat → Nat) : Nat → Nat
+  | 0 => 0
+  | n + 1 => sumBelow f n + f n
+
+/-- Size of the tree of a value at a fixed fuel: every node, with every branch of every
 `choice` forced. -/
 def N.L.size : N.L → Nat
   | .zero => 1
   | .succ x => size x + 1
-  | .choice _ _ l r => size (l ()) + size (r ()) + 1
+  | .choice _ ars alts => sumBelow (fun k => size (alts k)) ars.length + 1
   | .fail => 1
   | .hole _ => 1
   | .guard _ _ x => size x + 1
@@ -169,7 +174,7 @@ def NS.probe (D : DecisionMap) : Nat → NS → Probe NS
   | d + 1, .succ x => (probe D d x).map .succ
   | d + 1, .choice i l r =>
     match D.lookup i with
-    | none => .need i (0, 0)
+    | none => .need i [0, 0]
     | some (.ctor 0 _) => probe D d (l ())
     | some (.ctor 1 _) => probe D d (r ())
     | some _ => .fail
@@ -182,7 +187,7 @@ def NT.probe (D : DecisionMap) : Nat → NT → Probe NT
   | d + 1, .succ x => (probe D d x).map .succ
   | d + 1, .choice i l r =>
     match D.lookup i with
-    | none => .need i (0, 0)
+    | none => .need i [0, 0]
     | some (.ctor 0 _) => probe D d l.get
     | some (.ctor 1 _) => probe D d r.get
     | some _ => .fail
