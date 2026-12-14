@@ -152,3 +152,22 @@ Added with step 2b. New verification items: theorem E (search side proved; full 
 | C7 Lifted pairs | L5 (D1) | P1–P3, pair `=:=` test |
 
 Gaps closed: **G2** (explicit `fail`: L1, L3), **G3** in part (search side of exhaustiveness), **G4** (monotonicity proved for every function, as before), **G6** (L1, L2: an uninspected failure or variable does not branch), **G11** (U3, U4), **G12** (U3, U4, X4), **G13** (C4 tests). Still open: completeness of one exhaustive round (the rest of theorem E) and theorem U.
+
+## 7. Step 3y (TASK-3y.md): sharing, surface and names → verification
+
+Added with step 3y (the `Cleap` library). New verification items: tests Y1.1–Y1.12, S1–S5, the Y3 name cases, the Y4 shapes and the Y5 regressions, all as `#guard_msgs` or `#guard` in `Cleap/Tests/`, so `lake build` runs them; the generated-declaration audit pinned at 239; the import-only comparison C6. Details and evidence: `REPORT-3y.md`.
+
+| Requirement or decision | Verified by |
+| --- | --- |
+| L1 conservative extension: no reserved word, other declarations unchanged | S1, S2 and the fall-through tests in `Cleap/Tests/Surface.lean`; S3 by `CleapCompat/With.lean` and `Without.lean`, compared by C6 |
+| L3, L9 structural and kernel-checked, no axioms | `#audit_generated` in `Cleap/Tests/Audit.lean` (C5), its self-test `Cleap/Tests/AuditSelfTest.lean`; `lake test` covers `Cleap.Prelude` (C3) |
+| L4, L5, D27 sharing and call-time choice | Y1.1–Y1.12 (`Cleap/Tests/Sharing.lean`); Q16 (`Cleap/Tests/Q16.lean`); `tw`, `tw2` (`Cleap/Tests/Shapes.lean`) |
+| L8, D8, D20 existing definitions and tiers | `Cleap/Tests/RegressCore.lean`; tier tests and S4 in `Cleap/Tests/Surface.lean` |
+| D2 lifted types, n-ary node, `narrow` | `Cleap/Tests/RegressTypes.lean`; `deriving Lifted` in `Cleap/Tests/Basic.lean` |
+| D3 fuel, matchers, flattening, suspended siblings | Y4 (`half`, `mixed`, `mixedScrut`, `unzip`) in `Cleap/Tests/Shapes.lean`, accepted by the kernel as structural and audited by C5 |
+| D6 skeletons, stubs, no public plain declaration | Y3 cases in `Cleap/Tests/Names.lean` (definitions in `NamesDefs.lean`); stub cost by `scripts/stub-cost.sh` (REPORT-3y section 3) |
+| D7 scoped choice | S2 in `Cleap/Tests/Surface.lean` |
+| D11 supply sites | `coin`, `twoCoins` in `Cleap/Tests/RegressFuns.lean` |
+| X3/X4 regression (Y5) | `Cleap/Tests/RegressTypes.lean`, `RegressFuns.lean`, `RegressCore.lean` |
+
+Gaps closed: **G1** in part (S3: an ordinary module is unchanged by `import Cleap`; performance not measured), **G5** (D27: supply at application, `f () + f ()` as Y1.10). Still open from this step: named patterns `m@p` (an `Eq` discriminant) are rejected with a message; see REPORT-3y section 5.
