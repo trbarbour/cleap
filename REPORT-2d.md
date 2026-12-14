@@ -11,7 +11,7 @@ All five parts of the brief are done, and the optional differential tests (H6, R
 | Criterion | Status |
 | --- | --- |
 | `lake build --wfail` succeeds; all tests pass as part of the build | **Met.** All earlier tests give the same answers and flags. The tests that used the unrestricted `search` moved as H4 says (section 3). |
-| No `sorry`, `partial`, `unsafe`, `implemented_by`, `partial_fixpoint` or `@[extern]`; audit R6–R8 pass | **Met.** `scripts/check-forbidden.sh`: 36 files clean. `lake test`: 3,181 declarations, no violations. `scripts/test-checks.sh`: all checks reject their fixtures. |
+| No `sorry`, `partial`, `unsafe`, `implemented_by`, `partial_fixpoint` or `@[extern]`; audit R6–R8 pass | **Met.** `scripts/check-forbidden.sh`: 37 files clean. `lake test`: 3,205 declarations, no violations. `scripts/test-checks.sh`: all checks reject their fixtures. |
 | M1, M2, G1, G2 proved; `MergeSpec` is not a hypothesis of any final theorem | **Met.** `MergeSpec` remains only as the statement that `mergeSpec` proves. |
 | P1 for at least `not.L`, `add.L`, `ensure.L` and `unify`; P2 for the programs it covers | **Met**, and P1 also covers the optional `double.L`, `half.L` and `isZeroSum.L`. |
 | The public iterative search requires a refining program (H4); E2 proved | **Met.** |
