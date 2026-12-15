@@ -14,6 +14,7 @@ Modules (the split REPORT-3x section 5 recommends):
 * `Cleap.Meta.Ext`: environment extensions and the `logic` attribute syntax;
 * `Cleap.Meta.Shape`: the one place that names the extra constructors;
 * `Cleap.Meta.Types`: `deriving Lifted`;
+* `Cleap.Meta.Connect`: connecting generated types to the verified runtime (TASK-3i J1);
 * `Cleap.Meta.CaseTree`, `Cleap.Meta.Plan`, `Cleap.Meta.Lift`: lifting functions;
 * `Cleap.Meta.Names`: name resolution through stubs;
 * `Cleap.Meta.Surface`: `@[logic] def`, the tiers;

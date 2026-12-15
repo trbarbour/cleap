@@ -11,6 +11,8 @@ Metaprogram module (exempt from the text check by name, see `scripts/check-forbi
 * `tierExt` records declared tiers (D20).
 * `generatedExt` lists every generated lifted declaration, for the mechanical check that they
   are structural and axiom-free (TASK-3y, Rules).
+* `generatedProofExt` lists generated theorems and bundles, checked with the permitted axioms
+  (TASK-3i J7).
 -/
 
 open Lean
@@ -52,6 +54,24 @@ structure LiftedType where
 
 /-- Lifted types: original type ↦ info. -/
 initialize liftedTypeExt : MapExt LiftedType ← registerMapExt `Cleap.Meta.liftedTypeExt
+
+/-- How a lifted type is connected to the verified runtime (TASK-3i J1): its reference type
+and the generated maps. -/
+structure Connection where
+  /-- The reference lifted type, such as `KicsLean.N.L`. -/
+  ref : Name
+  /-- The reference's ground values, such as `Nat`. -/
+  val : Name
+  /-- `T.L.toRef`, `T.L.ofRef`. -/
+  toRef : Name
+  ofRef : Name
+  /-- `T.L.refIso : KicsLean.RefIso T.L ref` and `T.L.valIso : KicsLean.ValIso T val`. -/
+  refIso : Name
+  valIso : Name
+  deriving Inhabited, Repr
+
+/-- Connected types: original type ↦ connection. -/
+initialize connectionExt : MapExt Connection ← registerMapExt `Cleap.Meta.connectionExt
 
 /-- What the generators know about a lifted function. -/
 structure LiftedFun where
@@ -100,6 +120,18 @@ def findIn {α : Type} [Inhabited α] (ext : MapExt α) (env : Environment) (k :
 /-- Records generated declarations for the audit. -/
 def recordGenerated {m : Type → Type} [Monad m] [MonadEnv m] (ns : Array Name) : m Unit :=
   modifyEnv fun env => ns.foldl (fun env n => generatedExt.addEntry env n) env
+
+/-- Generated theorems, and *bundles*: definitions whose value packs a generated theorem (a
+`RefIso`, a transported `Completes`). Audited by rule P (TASK-3i J7): structural, and no axiom
+beyond `propext`, `Quot.sound` and `Classical.choice`, so no `sorryAx`. -/
+initialize generatedProofExt : SimplePersistentEnvExtension Name (Array Name) ←
+  registerSimplePersistentEnvExtension {
+    addEntryFn := Array.push
+    addImportedFn := fun arrs => arrs.foldl (· ++ ·) #[] }
+
+/-- Records generated theorems and bundles for the audit (rule P). -/
+def recordGeneratedProofs {m : Type → Type} [Monad m] [MonadEnv m] (ns : Array Name) : m Unit :=
+  modifyEnv fun env => ns.foldl (fun env n => generatedProofExt.addEntry env n) env
 
 /-- The public name of a skeleton, or the name itself. -/
 def publicName (env : Environment) (src : Name) : Name :=

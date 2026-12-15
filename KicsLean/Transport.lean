@@ -23,10 +23,16 @@ denotations.
 
 namespace KicsLean
 
-/-- A lifted type `α` isomorphic to the reference type `ρ`. -/
-structure RefIso (α ρ : Type) where
+/-- The two maps between a lifted type `α` and its reference type `ρ`, without the proofs.
+The computational instances (`normalize`, `semantics`, `approxOrder`, `unify`) take only
+these, so a generated instance built from them stays free of axioms (the audit's rule G3);
+the proofs live in `RefIso`. -/
+structure RefMaps (α ρ : Type) where
   toRef : α → ρ
   ofRef : ρ → α
+
+/-- A lifted type `α` isomorphic to the reference type `ρ`. -/
+structure RefIso (α ρ : Type) extends RefMaps α ρ where
   of_to : ∀ a, ofRef (toRef a) = a
   to_of : ∀ r, toRef (ofRef r) = r
 
@@ -66,20 +72,20 @@ theorem Sem.map_eq_value {γ δ : Type} {f : γ → δ} {s : Sem γ} {d : δ}
 /-! ## The instances -/
 
 /-- `Normalize` by transport: probe the reference term and map back. -/
-def normalize [Normalize ρ] (I : RefIso α ρ) : Normalize α :=
+def normalize [Normalize ρ] (I : RefMaps α ρ) : Normalize α :=
   ⟨fun D t => (Normalize.probe D (I.toRef t)).map I.ofRef⟩
 
 /-- `Semantics` by transport: decode and evaluate through the reference, then map the
-ground value. -/
-def semantics [Semantics ρ β'] (I : RefIso α ρ) (V : ValIso β β') : Semantics α β :=
-  ⟨fun g => (Semantics.decode ρ g).map V.fwd, fun σ t => (Semantics.sem σ (I.toRef t)).map V.fwd⟩
+ground value with `fwd` (`ValIso.fwd`). -/
+def semantics [Semantics ρ β'] (I : RefMaps α ρ) (fwd : β' → β) : Semantics α β :=
+  ⟨fun g => (Semantics.decode ρ g).map fwd, fun σ t => (Semantics.sem σ (I.toRef t)).map fwd⟩
 
 /-- `ApproxOrder` by transport. -/
-def approxOrder [ApproxOrder ρ] (I : RefIso α ρ) : ApproxOrder α :=
+def approxOrder [ApproxOrder ρ] (I : RefMaps α ρ) : ApproxOrder α :=
   ⟨fun a b => ApproxOrder.le (I.toRef a) (I.toRef b)⟩
 
 /-- `Unify` by transport: unify the reference terms. -/
-def unify [Unify ρ] (I : RefIso α ρ) : Unify α :=
+def unify [Unify ρ] (I : RefMaps α ρ) : Unify α :=
   ⟨fun i b bs k => Unify.bindK i (I.toRef b) bs k,
    fun a b bs k => Unify.unifyK (I.toRef a) (I.toRef b) bs k⟩
 
@@ -88,39 +94,39 @@ section Laws
 variable [Normalize ρ] [Semantics ρ β'] (I : RefIso α ρ) (V : ValIso β β')
 
 theorem probe_eq (D : DecisionMap) (t : α) :
-    @Normalize.probe α (normalize I) D t = (Normalize.probe D (I.toRef t)).map I.ofRef := rfl
+    @Normalize.probe α (normalize I.toRefMaps) D t = (Normalize.probe D (I.toRef t)).map I.ofRef := rfl
 
 omit [Normalize ρ] in
 theorem sem_eq (σ : Valuation) (t : α) :
-    @Semantics.sem α β (semantics I V) σ t = (Semantics.sem σ (I.toRef t)).map V.fwd := rfl
+    @Semantics.sem α β (semantics I.toRefMaps V.fwd) σ t = (Semantics.sem σ (I.toRef t)).map V.fwd := rfl
 
 /-- A value of the transported probe is the image of a value of the reference probe. -/
 theorem probe_value {D : DecisionMap} {t a : α}
-    (h : @Normalize.probe α (normalize I) D t = .value a) :
+    (h : @Normalize.probe α (normalize I.toRefMaps) D t = .value a) :
     Normalize.probe D (I.toRef t) = .value (I.toRef a) := by
   rw [probe_eq] at h
   obtain ⟨c, hc, rfl⟩ := Probe.map_eq_value h
   rw [hc, I.to_of]
 
 theorem eval_value {D : DecisionMap} {t a : α}
-    (h : @eval α (normalize I) D t = .value a) : eval D (I.toRef t) = .value (I.toRef a) := by
-  have hp : @Normalize.probe α (normalize I) D t = .value a := by
+    (h : @eval α (normalize I.toRefMaps) D t = .value a) : eval D (I.toRef t) = .value (I.toRef a) := by
+  have hp : @Normalize.probe α (normalize I.toRefMaps) D t = .value a := by
     simp only [eval] at h
-    cases hq : @Normalize.probe α (normalize I) D t <;> rw [hq] at h <;>
+    cases hq : @Normalize.probe α (normalize I.toRefMaps) D t <;> rw [hq] at h <;>
       simp_all [Probe.toOutcome]
   simp only [eval, probe_value I hp, Probe.toOutcome]
 
 /-- `Agrees` by transport. -/
-def agrees [Agrees ρ β'] : @Agrees α β (normalize I) (semantics I V) :=
-  @Agrees.mk α β (normalize I) (semantics I V) (fun t => Agrees.Scoped (I.toRef t))
+def agrees [Agrees ρ β'] : @Agrees α β (normalize I.toRefMaps) (semantics I.toRefMaps V.fwd) :=
+  @Agrees.mk α β (normalize I.toRefMaps) (semantics I.toRefMaps V.fwd) (fun t => Agrees.Scoped (I.toRef t))
     fun hD hc hs ht he => by
       show (Semantics.sem _ (I.toRef _)).map V.fwd = (Semantics.sem _ (I.toRef _)).map V.fwd
       rw [Agrees.agree hD hc hs ht (eval_value I he)]
 
 /-- `Completes` by transport. -/
 def completes [Agrees ρ β'] [Completes ρ β'] :
-    @Completes α β (normalize I) (semantics I V) (agrees I V) :=
-  @Completes.mk α β (normalize I) (semantics I V) (agrees I V)
+    @Completes α β (normalize I.toRefMaps) (semantics I.toRefMaps V.fwd) (agrees I V) :=
+  @Completes.mk α β (normalize I.toRefMaps) (semantics I.toRefMaps V.fwd) (agrees I V)
     (fun t => Completes.Good (I.toRef t))
     (fun h => Completes.good_scoped (α := ρ) h)
     (fun ht hD D' hD' => by
@@ -141,8 +147,8 @@ def completes [Agrees ρ β'] [Completes ρ β'] :
 
 /-- `LawfulProbe` by transport. -/
 theorem lawfulProbe [ApproxOrder ρ] [LawfulProbe ρ] :
-    @LawfulProbe α (normalize I) (approxOrder I) :=
-  @LawfulProbe.mk α (normalize I) (approxOrder I) fun D t t' h => by
+    @LawfulProbe α (normalize I.toRefMaps) (approxOrder I.toRefMaps) :=
+  @LawfulProbe.mk α (normalize I.toRefMaps) (approxOrder I.toRefMaps) fun D t t' h => by
     rcases LawfulProbe.probe_approx (α := ρ) D h with h | h
     · exact .inl (by rw [probe_eq, h]; rfl)
     · exact .inr (by rw [probe_eq, probe_eq, h])
@@ -151,7 +157,7 @@ omit [Normalize ρ] in
 /-- The denotation by transport: `v` is an answer of `P` exactly when it is the image of an
 answer of the reference program `toRef ∘ P`. -/
 theorem answers_iff (P : Program α) (v : β) :
-    @answers α β (semantics I V) P v ↔
+    @answers α β (semantics I.toRefMaps V.fwd) P v ↔
       ∃ v', answers (fun n s => I.toRef (P n s)) v' ∧ V.fwd v' = v := by
   constructor
   · rintro ⟨n, σ, hc, hv⟩

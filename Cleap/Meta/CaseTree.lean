@@ -1,5 +1,5 @@
 import Cleap.Placeholders
-import Cleap.Meta.Types
+import Cleap.Meta.Connect
 
 /-!
 # Cleap.Meta.CaseTree: recovering case trees, and the lifter's state (D8)

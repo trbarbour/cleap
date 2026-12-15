@@ -133,7 +133,7 @@ checked on a wrapper type around `N.L`, standing in for a generated copy. -/
 structure Copy where
   ref : N.L
 
-def copyIso : RefIso Copy N.L := ⟨Copy.ref, Copy.mk, fun _ => rfl, fun _ => rfl⟩
+def copyIso : RefIso Copy N.L := ⟨⟨Copy.ref, Copy.mk⟩, fun _ => rfl, fun _ => rfl⟩
 
 def natIso : ValIso Nat Nat := ⟨id, id, fun _ => rfl, fun _ => rfl⟩
 
@@ -142,7 +142,7 @@ def copyAdd : Program Copy := fun n s => Copy.mk (refAdd.run n s)
 
 /-- **T1 by transport.** The copy's answers are those of the reference: `{0, 1, 2}`. -/
 theorem copyAdd_answers (v : Nat) :
-    @answers Copy Nat (Transport.semantics copyIso natIso) copyAdd v ↔ v ≤ 2 := by
+    @answers Copy Nat (Transport.semantics copyIso.toRefMaps natIso.fwd) copyAdd v ↔ v ≤ 2 := by
   rw [Transport.answers_iff copyIso natIso]
   exact ⟨fun ⟨_, h, hv⟩ => hv ▸ (refAdd_answers _).mp h,
     fun h => ⟨v, (refAdd_answers v).mpr h, rfl⟩⟩

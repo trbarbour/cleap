@@ -19,6 +19,13 @@ def good : Nat → Nat
   | 0 => 0
   | n + 1 => good n
 
+/-- A theorem with the permitted axioms (rule P accepts it). -/
+theorem okThm (p : Prop) [Decidable p] : p ∨ ¬p := Classical.em p
+
+/-- A theorem resting on an axiom outside the permitted three (rule P rejects it):
+`Lean.trustCompiler`, the axiom behind compiled evaluation in proofs. -/
+theorem badThm : True := Lean.trustCompiler
+
 end CleapAuditSelfTest
 
 /--
@@ -30,3 +37,7 @@ error: G3 CleapAuditSelfTest.ax: depends on axioms [Classical.choice]
 -/
 #guard_msgs in
 #audit_decls CleapAuditSelfTest.wf CleapAuditSelfTest.ax CleapAuditSelfTest.good
+
+/-- error: P CleapAuditSelfTest.badThm: depends on axioms [Lean.trustCompiler] -/
+#guard_msgs in
+#audit_proofs CleapAuditSelfTest.okThm CleapAuditSelfTest.badThm CleapAuditSelfTest.good

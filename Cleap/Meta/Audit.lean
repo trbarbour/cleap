@@ -12,6 +12,11 @@ declaration that a generator recorded in `generatedExt`:
   recursion is structural (L3, D3);
 * G3: it depends on no axiom at all (L9; the brief's "no axioms").
 
+Generated theorems and *bundles* (definitions packing a generated theorem), recorded in
+`generatedProofExt`, are checked by rule P instead (TASK-3i J7): G1 without "a definition"
+(a theorem is allowed), G2, and no axiom beyond `propext`, `Quot.sound` and
+`Classical.choice` (so no `sorryAx`).
+
 Lean's own auxiliaries of a generated declaration (`match_1`, `brecOn` uses) are in the
 package and are covered by G2 and G3 through the dependency walk.
 -/
@@ -31,13 +36,19 @@ def inPackage (env : Environment) (n : Name) : Bool :=
     | some m => (`Cleap).isPrefixOf m
     | none => false
 
-/-- The violations of one declaration. -/
-def auditDecl (n : Name) : CoreM (List String) := do
+/-- The axioms a generated theorem or bundle may use (TASK-3i, Rules). -/
+def permittedAxioms : List Name := [``propext, ``Quot.sound, ``Classical.choice]
+
+/-- The violations of one declaration; `proof` selects rule P (theorems and bundles). -/
+def auditDecl (n : Name) (proof : Bool := false) : CoreM (List String) := do
   let env ← getEnv
   let some ci := env.find? n | return [s!"{n}: not declared"]
   let mut out : List String := []
   -- G1.
-  unless ci matches .defnInfo _ do out := s!"G1 {n}: not a definition" :: out
+  if proof then
+    unless ci matches .defnInfo _ | .thmInfo _ do out := s!"P {n}: not a definition or theorem" :: out
+  else
+    unless ci matches .defnInfo _ do out := s!"G1 {n}: not a definition" :: out
   if ci.isUnsafe then out := s!"G1 {n}: unsafe" :: out
   if ci.isPartial then out := s!"G1 {n}: partial" :: out
   if (Compiler.getImplementedBy? env n).isSome then out := s!"G1 {n}: implemented_by" :: out
@@ -57,16 +68,20 @@ def auditDecl (n : Name) : CoreM (List String) := do
       if inPackage env c && !seen.contains c then todo := c :: todo
   unless bad.isEmpty do
     out := s!"G2 {n}: well-founded recursion in {bad.toList}" :: out
-  -- G3.
+  -- G3, or P's axiom rule.
   let axs ← collectAxioms n
-  unless axs.isEmpty do out := s!"G3 {n}: depends on axioms {axs.toList}" :: out
+  if proof then
+    let extra := axs.toList.filter (!permittedAxioms.contains ·)
+    unless extra.isEmpty do out := s!"P {n}: depends on axioms {extra}" :: out
+  else
+    unless axs.isEmpty do out := s!"G3 {n}: depends on axioms {axs.toList}" :: out
   return out.reverse
 
 /-- Audits `names`; logs one line per violation and returns how many there were. -/
-def auditNames (names : Array Name) : CommandElabM Nat := do
+def auditNames (names : Array Name) (proof : Bool := false) : CommandElabM Nat := do
   let mut count := 0
   for n in names do
-    for v in ← liftCoreM (auditDecl n) do
+    for v in ← liftCoreM (auditDecl n proof) do
       logError v
       count := count + 1
   return count
@@ -76,13 +91,21 @@ It also fails when nothing was recorded, so a broken record cannot pass vacuousl
 elab "#audit_generated" : command => do
   let names := generatedExt.getState (← getEnv)
   if names.isEmpty then throwError "audit: no generated declarations recorded"
+  let proofs := generatedProofExt.getState (← getEnv)
   let bad ← auditNames names
-  if bad == 0 then
-    logInfo m!"audit: {names.size} generated declarations, structural and axiom-free"
+  let badP ← auditNames proofs (proof := true)
+  if bad + badP == 0 then
+    logInfo m!"audit: {names.size} generated declarations, structural and axiom-free; \
+      {proofs.size} generated proofs, structural with permitted axioms"
 
 /-- `#audit_decls f g …`: the same checks on named declarations (for the self-test). -/
 elab "#audit_decls " ids:ident* : command => do
   let names ← ids.mapM fun id => liftTermElabM <| realizeGlobalConstNoOverloadWithInfo id
   let _ ← auditNames names
+
+/-- `#audit_proofs f g …`: rule P on named declarations (for the self-test). -/
+elab "#audit_proofs " ids:ident* : command => do
+  let names ← ids.mapM fun id => liftTermElabM <| realizeGlobalConstNoOverloadWithInfo id
+  let _ ← auditNames names (proof := true)
 
 end Cleap.Meta
