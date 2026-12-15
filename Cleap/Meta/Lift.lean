@@ -1,4 +1,5 @@
 import Cleap.Meta.Plan
+import Cleap.Meta.Admissible
 
 /-!
 # Cleap.Meta.Lift: generated lifted functions (D3, D8, D11, D27; TASK-3y Y1)
@@ -348,6 +349,8 @@ partial def liftConstApp (ctx : BodyCtx) (c : Name) (args : Array Expr) : LiftM 
   if c == ``Logic.free && args.size ≥ 2 then
     if (← inCtx (whnf args[0]!)).isForall then
       throwError "logic: `free` at a function type is not supported (D27)"
+    -- Every branch narrowing will offer must have a ground instance (Q15).
+    inCtx (checkAdmissible args[0]!)
     let n ← freshSite
     let some sv := ctx.supply? | throwError "lift: a supply is needed here but the group has none"
     return ← `(KicsLean.NonDet.hole (Cleap.Supply.idAt $(quote n) $sv))
