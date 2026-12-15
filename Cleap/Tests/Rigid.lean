@@ -17,6 +17,7 @@ transport for connected types, and `KicsLean.Embed` is the generated `T.L.embed`
 * RK4: a rigid call inside a closure, behind a logic alias, and behind a local alias (a
   call with a missing argument).
 * RK5: a tier 1 function applied to a rigid result (K10).
+* RK7: instance arguments: the default one runs; another one is refused, not replaced.
 * RK6: refusals: a proof argument (a decidable precondition has no surface yet), more than
   three value arguments, and a type that isn't connected.
 -/
@@ -129,5 +130,26 @@ error: logic: `Cleap.Tests.Rigid.lenN` is called rigidly (tier 2), but an argume
   List N
 -/
 #guard_msgs in @[logic] def useLen : N := lenN [coin]
+
+/-! ## RK7: instance arguments are kept, or the call is refused
+
+The generated call re-elaborates `f`'s instance arguments. A call with the default instance
+runs; a call with another instance is refused rather than silently running the default. -/
+
+instance : HMul N N N := ⟨mulN⟩
+
+/-- Another multiplication: always zero. -/
+def zeroMul : HMul N N N := ⟨fun _ _ => .zero⟩
+
+@[logic] def mulDefault : N := (.succ (.succ .zero) : N) * (.succ (.succ .zero) : N)
+#guard answersAre (mulDefault.L 4) [n 4]
+
+/--
+error: logic: `HMul.hMul` is called rigidly (tier 2), but its instance argument
+  zeroMul
+is not the one Lean finds by default, and generated code would find that one instead
+-/
+#guard_msgs in
+@[logic] def mulOther : N := @HMul.hMul N N N zeroMul (.succ .zero) (.succ .zero)
 
 end Cleap.Tests.Rigid

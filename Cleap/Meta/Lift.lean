@@ -461,9 +461,11 @@ partial def liftRigid (ctx : BodyCtx) (c : Name) (ci : ConstantInfo) (args : Arr
     throwError m!"logic: `{c}` is called rigidly (tier 2), but {why}"
   let shape ← inCtx <| forallTelescopeReducing ci.type fun xs body => do
     let mut vals : Array Nat := #[]
+    let mut insts : Array Nat := #[]
     for i in [:xs.size] do
       let x := xs[i]!
       let t ← inferType x
+      if (← x.fvarId!.getBinderInfo).isInstImplicit then insts := insts.push i
       if (← x.fvarId!.getBinderInfo).isExplicit then
         if t.isSort then return Except.error m!"it has an explicit type argument"
         if ← Meta.isProp t then
@@ -477,11 +479,24 @@ partial def liftRigid (ctx : BodyCtx) (c : Name) (ci : ConstantInfo) (args : Arr
       return Except.error m!"its result type depends on an argument"
     if (← whnf body).isForall then
       return Except.error m!"it returns a function"
-    return Except.ok (xs.size, vals)
-  let (nb, vals) ← match shape with
+    return Except.ok (xs.size, vals, insts)
+  let (nb, vals, insts) ← match shape with
     | .ok r => pure r
     | .error m => fail m
   unless vals.size ≤ 3 do fail m!"it has {vals.size} value arguments (at most 3)"
+  -- The generated call names only `c` and leaves implicit and instance arguments to
+  -- elaboration. Implicit ones are determined by the value and result types; an instance
+  -- argument must be the one Lean finds by default (up to definitional equality), or the
+  -- generated code would silently call a different function.
+  for i in insts do
+    let some a := args[i]? | continue
+    if a.hasFVar then fail m!"its instance argument{indentExpr a}\nis local, and generated code can't name it"
+    let found ← inCtx (synthInstance? (← inferType a))
+    let same ← match found with
+      | some s => inCtx (isDefEq s a)
+      | none => pure false
+    unless same do
+      fail m!"its instance argument{indentExpr a}\nis not the one Lean finds by default, and generated code would find that one instead"
   -- Every value argument's type and the result type must be connected (J1).
   let connected (t : Expr) : LiftM Bool := do
     let t ← inCtx (whnf t)
