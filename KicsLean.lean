@@ -15,6 +15,10 @@ import KicsLean.Accumulated
 import KicsLean.GoodPrograms
 import KicsLean.Equality
 import KicsLean.EqualityTests
+import KicsLean.SearchSound
+import KicsLean.SemLemmas
+import KicsLean.Transport
+import KicsLean.ReferenceMilestone
 import KicsLean.Tests
 import KicsLean.Rigid
 import KicsLean.RigidProofs
