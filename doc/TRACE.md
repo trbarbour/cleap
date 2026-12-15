@@ -218,3 +218,11 @@ Added with step 3y (the `Cleap` library). New verification items: tests Y1.1–Y
 | X3/X4 regression (Y5) | `Cleap/Tests/RegressTypes.lean`, `RegressFuns.lean`, `RegressCore.lean` |
 
 Gaps closed: **G1** in part (S3: an ordinary module is unchanged by `import Cleap`; performance not measured), **G5** (D27: supply at application, `f () + f ()` as Y1.10). Still open from this step: named patterns `m@p` (an `Eq` discriminant) are rejected with a message; see REPORT-3y section 5.
+
+## 10. Review of steps 3y, 2d and T2 (REVIEW-3Y-2D-T2.md) → verification
+
+Follow-up work items from `doc/REVIEW-3Y-2D-T2.md`, section 7. Each row names the review's requirement and what now verifies it.
+
+| Requirement (review section) | Decision | Verified by |
+| --- | --- | --- |
+| §2, §7 priority 1: a point-free alias or forwarding function keeps the callee's application boundaries | D27 | B1–B5 in `Cleap/Tests/Boundaries.lean` (top-level alias, alias of an alias, forwarding function, whole-group call as body; recorded group arities pinned); implemented by `etaBound` in `Cleap/Meta/Lift.lean` |
