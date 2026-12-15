@@ -44,6 +44,13 @@ inductive ImplicitPeano where
   | succ {pred : ImplicitPeano}
   deriving Lifted
 
+/-- Regression (Codex on PR 27): a constructor named like a generated helper leaves the type
+unconnected instead of making `deriving Lifted` fail. -/
+inductive Token where
+  | toRef
+  | other
+  deriving Lifted
+
 /-! ## C1: which types connect -/
 
 /-- info: Cleap.Tests.N.L is connected to KicsLean.N.L over Nat -/
@@ -60,6 +67,11 @@ inductive ImplicitPeano where
 
 example (v : Nat) : ImplicitPeano.L.toVal (ImplicitPeano.L.ofVal v) = v :=
   ImplicitPeano.L.toVal_ofVal v
+
+/-- info: Cleap.Tests.Connect.Token.L is not connected to the runtime -/
+#guard_msgs in #logic_connection Token
+
+example : Token.L := Token.L.toRef
 
 /-- info: List.L is not connected to the runtime -/
 #guard_msgs in #logic_connection List

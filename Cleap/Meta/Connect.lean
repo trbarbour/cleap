@@ -31,7 +31,8 @@ arities match a reference in `refShapes` in order. Today: Peano shape `(0, 1)` �
 over `Nat`, and two constants `(0, 0)` ↦ `KicsLean.Bool.L` over `Bool`. Every other type is
 lifted as before and gets no runtime instances (it can still be enumerated by the tests).
 Matching by shape is safe: the round-trip theorems are checked, so a match that isn't an
-isomorphism can't elaborate.
+isomorphism can't elaborate. A type whose lifted namespace already holds one of the generated
+names (a constructor `toRef`) is left unconnected rather than rejected.
 -/
 
 open Lean Elab Command Meta
@@ -189,12 +190,23 @@ def connectType (t : Name) (r : RefShape) (ctors : List (Name × Nat)) : Command
     ref := r.ref, val := r.val, toRef := n `toRef, ofRef := n `ofRef, refIso := n `refIso,
     valIso := n `valIso })
 
-/-- Connects every type of `t`'s group that has a reference shape. -/
+/-- The suffixes of every declaration `connectType` adds under `T.L`. -/
+def connectionSuffixes : List Name :=
+  [`toRef, `ofRef, `toVal, `ofVal, `ofRef_toRef, `toRef_ofRef, `ofVal_toVal, `toVal_ofVal,
+   `refMaps, `refIso, `valIso, `instNormalize, `instSemantics, `instApproxOrder, `instUnify,
+   `instAgrees, `instCompletes, `instLawfulProbe, `narrow_eq, `toRef_narrow]
+
+/-- Connects every type of `t`'s group that has a reference shape. A type for which one of
+the generated names is already taken (a constructor named `toRef`, say) is left unconnected,
+so that connecting never makes `deriving Lifted` fail. -/
 def connectGroup (t : Name) : CommandElabM Unit := do
   let iv ← liftTermElabM <| getConstInfoInduct t
   for g in iv.all do
     if let some (r, cs) ← liftTermElabM <| findReference g then
-      connectType g r cs
+      let env ← getEnv
+      let L := liftedTypeName g
+      unless connectionSuffixes.any (fun s => env.contains (L ++ s)) do
+        connectType g r cs
 
 /-- The deriving handler of `Lifted`: generates the lifted types of each named type's mutual
 group, once per group (`Cleap.Meta.Types`), then connects those with a reference shape. -/
