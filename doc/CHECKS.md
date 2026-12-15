@@ -9,6 +9,7 @@ How the KicsLean package is built and which automated checks guard it, each trac
 | Toolchain | `lean-toolchain` pins `leanprover/lean4:v4.25.0` | TASK "Inputs and environment" |
 | Dependencies | None; Lean core only | TASK "Inputs and environment" |
 | Library `KicsLean` | Modules `Core`, `Lifted`, `Order`, `Search`, `Meaning`, `WellScoped`, `Agreement`, `Invariants`, `Unification`, `Reference`, `Proofs`, `Completeness`, `Tests` (`Order` and `Reference` added in step 2b, TASK-2.md; `Meaning`, `WellScoped`, `Agreement`, `Invariants`, `Unification` and `Completeness` in step 2c, TASK-2c.md); the root module imports all of them, so `lake build` runs the `#guard` tests | TASK "Layout", AC 1 |
+| Modules `Equality`, `EqualityTests` | Review follow-up (REVIEW-3Y-2D-T2 §4.2): `=:=` decides equality of its operands for `N.L` and `Bool.L`, with differential tests on generated operand pairs; imported by the root module | D10, D22 |
 | Modules `Rigid`, `RigidProofs`, `RigidTests` | Step T2 (`doc/TASK-T2.md`): the tier 2 rigid lift, theorems A1–A6 and tests K1–K10, imported last by the root module; `KicsLean.Rigid` is in the audit's default axiom-free list, so R8 covers it as it covers `Core` and `Lifted` | TASK-T2 "Acceptance criteria", L8, D20 |
 | Executable `bench` | Root `Bench.lean`, for M1 and M2 | TASK "Layout", "Measurements" |
 | Executable `audit` | Root `Audit/Main.lean`; Lake's `testDriver`, so `lake test` runs it | C3 below |
