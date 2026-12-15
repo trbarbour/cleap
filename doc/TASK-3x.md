@@ -13,7 +13,7 @@ Where the design and this brief disagree, follow this brief and record the disag
 ## Inputs and layout
 
 - **Design:** `doc/DESIGN.md`. Relevant: The transformation adapted to Lean (Elaboration, Surface, Lifted types, Lifted functions, Lifting existing definitions), Strictness and termination (the fuel pattern, matchers, flattening), D2, D3, D6, D7, D8, D20, Q4, Q5, Q11, Q13.
-- **Hand-written model:** `KicsLean/Core.lean` and `KicsLean/Lifted.lean` show the shape generated code should have (`f.G`, `f.L`, `f.M`; see `REPORT.md`, recommendation 1). Read them; don't import or edit them. Step 2c is changing them.
+- **Hand-written model:** `KicsLean/Core.lean` and `KicsLean/Lifted.lean` show the shape generated code should have (`f.G`, `f.L`, `f.M`; see `doc/reports/REPORT.md`, recommendation 1). Read them; don't import or edit them. Step 2c is changing them.
 - **Lean:** 4.25.0, core only (no Mathlib, no other dependencies).
 - **Layout:** a new Lake library `Experiments`, in `Experiments/` with root `Experiments.lean`, added to `lakefile.toml` as its own `lean_lib`. Touch nothing under `KicsLean/`, `Audit/` or `doc/` except as said below.
 - **Prelude:** `Experiments/Prelude.lean` defines what generated code targets, independently of `KicsLean`: `ID`, `Supply`, a stub `Constraint`, and the class `NonDet α` with `choice (i : ID) (ars : List Nat) (alts : Nat → α)`, `fail`, `hole`, `guard` and `cut`. Generated code must build and match lifted values only through `NonDet` and per-type `narrow` functions, so that the node shape can later change in one place.
@@ -88,11 +88,11 @@ Until step 2c lands:
 - [ ] `lake build --wfail` succeeds with the `Experiments` library; the existing checks pass, extended as under Rules.
 - [ ] X1–X5 each have a result: working code with its checks, or a recorded failing case with the error.
 - [ ] Every generated lifted declaration that is claimed to work is structural and axiom-free, confirmed mechanically.
-- [ ] `REPORT-3x.md` is written.
+- [ ] `doc/reports/REPORT-3x.md` is written.
 
 ## What to report back
 
-Write `REPORT-3x.md` in the repository root with:
+Write `doc/reports/REPORT-3x.md` with:
 
 1. **Results table:** for each experiment and each type or function in it: accepted, accepted with a stated workaround, or failed (smallest failing case, error message).
 2. **Design findings:** anything in `doc/DESIGN.md` that proved wrong, unworkable or underspecified, with the evidence. This matters most.

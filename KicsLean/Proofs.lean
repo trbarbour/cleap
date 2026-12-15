@@ -928,7 +928,7 @@ Theorem 5 of the brief reads: if `searchAt n P` returns `exhaustive`, then every
 `eval D (P n s₀) = value v` for some `D` is among the answers. With open answers (B12)
 this is false: the program `free` is searched exhaustively and reports the open hole
 `_`, but a map that decides the hole evaluates it to `0`, which is not reported. The
-statement needs "is an instance of some answer" (see REPORT.md). -/
+statement needs "is an instance of some answer" (see doc/reports/REPORT.md). -/
 
 /-- The program `free`. -/
 def freeProgram : Program N.L := fun _ s => free s

@@ -14,11 +14,11 @@ The working assumption, from the objective: logic programming differs from funct
 
 The design was reviewed on 2026-12-13 by a separate agent that had not seen how it was produced. Its claims about Lean were tested on Lean 4.25.0, and its corrections are reflected throughout.
 
-On 13 December, a second independent review (Astra) and the report of the step 1–2 prototype (`REPORT.md` in the repository) were triaged against this design; their corrections are reflected throughout.
+On 13 December, a second independent review (Astra) and the report of the step 1–2 prototype (`doc/reports/REPORT.md` in the repository) were triaged against this design; their corrections are reflected throughout.
 
-On 14 December, the report of prototype step 2b (`REPORT-2.md`) was reviewed. It led to the valuation-based denotation, the n-ary `choice` node and the corrected unification specification below.
+On 14 December, the report of prototype step 2b (`doc/reports/REPORT-2.md`) was reviewed. It led to the valuation-based denotation, the n-ary `choice` node and the corrected unification specification below.
 
-On 14 December, the reports of step 2c and the step 3 experiments (`REPORT-2c.md`, `REPORT-3x.md`) and two further reviews (`doc/REVIEW-2B.md`, `doc/REVIEW-2C-3X.md`) were triaged. They led to the `@[logic]` surface without a reserved word, the sharing rules for lifting, and the tier defaults below.
+On 14 December, the reports of step 2c and the step 3 experiments (`doc/reports/REPORT-2c.md`, `doc/reports/REPORT-3x.md`) and two further reviews (`doc/REVIEW-2B.md`, `doc/REVIEW-2C-3X.md`) were triaged. They led to the `@[logic]` surface without a reserved word, the sharing rules for lifting, and the tier defaults below.
 
 ## Requirements
 
@@ -480,9 +480,9 @@ The prototype settled Q2 and Q6 by measurement. Step 2c and the step 3 experimen
 
 The first milestone proves the semantics before any automation: hand-lift a small example, then prove search sound and run the regression tests.
 
-1. **Hand-lifted core, no metaprogramming.** Done (`REPORT.md`).
-2. **Denotation and search.** Done, corrected in step 2b (`REPORT-2.md`) and rebuilt on valuations in step 2c (`REPORT-2c.md`): `sem`, well-scoped maps, the unification specification except the merge case, per-round completeness and the exhaustiveness theorem for good programs. Next, **step 2d**: the merge case, the proof that unifiers emit well-scoped bindings and preserve goodness, the result for the accumulated list, and an iterative search that requires a refining program.
-3. **Elaboration and generation.** Experiments done (`REPORT-3x.md`): placeholders, skeleton names, lifted types including nested and mutual ones, case-tree lifting of 15 functions and 11 core definitions, tier records. They found two sharing defects, name clashes and the flattening condition. Next, **step 3y**: the `@[logic]` surface, tier attributes and `deriving Lifted`; a lifter that passes the sharing regressions; the suspended-sibling case; name resolution through stubs. Then **step 3i**: the generator pointed at the real runtime, with generated monotonicity and goodness proofs.
+1. **Hand-lifted core, no metaprogramming.** Done (`doc/reports/REPORT.md`).
+2. **Denotation and search.** Done, corrected in step 2b (`doc/reports/REPORT-2.md`) and rebuilt on valuations in step 2c (`doc/reports/REPORT-2c.md`): `sem`, well-scoped maps, the unification specification except the merge case, per-round completeness and the exhaustiveness theorem for good programs. Next, **step 2d**: the merge case, the proof that unifiers emit well-scoped bindings and preserve goodness, the result for the accumulated list, and an iterative search that requires a refining program.
+3. **Elaboration and generation.** Experiments done (`doc/reports/REPORT-3x.md`): placeholders, skeleton names, lifted types including nested and mutual ones, case-tree lifting of 15 functions and 11 core definitions, tier records. They found two sharing defects, name clashes and the flattening condition. Next, **step 3y**: the `@[logic]` surface, tier attributes and `deriving Lifted`; a lifter that passes the sharing regressions; the suspended-sibling case; name resolution through stubs. Then **step 3i**: the generator pointed at the real runtime, with generated monotonicity and goodness proofs.
 4. **Existing definitions.** Tier attributes; the tier 2 rigid lift (**step T2**); tier 1 lifting on demand and proof-carrying types; native numbers (D9) before any wider library lifting.
 5. **Theories.** `Branch`, `BranchView`, `Step`, both checkers and the search-soundness theorem; linear rational arithmetic with its Farkas checker; then integer arithmetic with its cutting-plane checker. Each theory is added only through `Theory`, which tests L12.
 6. **CHR.** The `findMatch` / `applyChecked` engine over the search's active atoms; a small classic solver such as `leq` with its per-rule lemmas; then a port of an existing solver that uses `var/1` (Q10).

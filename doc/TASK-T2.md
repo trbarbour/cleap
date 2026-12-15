@@ -80,7 +80,7 @@ As `#guard`s in `RigidTests.lean`. Observe answers with `searchAt` or `eval` fro
 - [ ] A1–A5 are proved for `rigid1` and `rigid2` at `N.L` and `Bool.L`; A6 for `ignore` and `first`.
 - [ ] K1–K10 pass.
 - [ ] Only new files are added, plus the import lines, the audit entry and the `CHECKS.md` row.
-- [ ] `REPORT-T2.md` is written.
+- [ ] `doc/reports/REPORT-T2.md` is written.
 
 ## Out of scope
 
@@ -91,7 +91,7 @@ As `#guard`s in `RigidTests.lean`. Observe answers with `searchAt` or `eval` fro
 
 ## What to report back
 
-Write `REPORT-T2.md` in the repository root with:
+Write `doc/reports/REPORT-T2.md` with:
 
 1. **Status:** each acceptance criterion, met or not, and for each theorem: proved, under which hypotheses, stated, or missing.
 2. **Design findings:** anything in `doc/DESIGN.md` or R1–R6 that proved wrong, unworkable or underspecified, with the evidence. This matters most. In particular, whether "answers are a subset of what tier 1 would give" holds in general, and how fuel should be shared between making arguments known and the caller's own recursion.

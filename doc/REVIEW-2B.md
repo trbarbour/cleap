@@ -16,7 +16,7 @@ This review covers the implementation at [79a3fff](https://github.com/trbarbour/
 | [#5](https://github.com/trbarbour/cleap/pull/5) | Unification fixes, flags, early termination and proofs | Merged, [CI passed](https://github.com/trbarbour/cleap/actions/runs/49196653775) |
 | [#6](https://github.com/trbarbour/cleap/pull/6) | Valuation semantics, n-ary choice and unification specification | Open, [CI passed](https://github.com/trbarbour/cleap/actions/runs/49199589141) |
 
-**Publication note.** PR #6 subsequently merged. [PR #7](https://github.com/trbarbour/cleap/pull/7) added the [step 2c brief](TASK-2c.md) and [step 3 experiments](TASK-3x.md), and clarified arity checking in `sem`. The findings below retain the original review scope. The briefs describe planned work, separate from the evidence in [REPORT.md](../REPORT.md) and [REPORT-2.md](../REPORT-2.md).
+**Publication note.** PR #6 subsequently merged. [PR #7](https://github.com/trbarbour/cleap/pull/7) added the [step 2c brief](TASK-2c.md) and [step 3 experiments](TASK-3x.md), and clarified arity checking in `sem`. The findings below retain the original review scope. The briefs describe planned work, separate from the evidence in [REPORT.md](reports/REPORT.md) and [REPORT-2.md](reports/REPORT-2.md).
 
 ## 2. Progress against the original review
 
@@ -54,7 +54,7 @@ $$
 
 This stronger form composes across calls. In [Proofs.lean](../KicsLean/Proofs.lean), `Refining.searchAt_stable` establishes that a round with no narrowing cut repeats at every larger fuel for a refining program and a fixed node budget.
 
-[Measurement M3](../REPORT-2.md) counts all nodes visited across rounds for `add x y =:= 10`.
+[Measurement M3](reports/REPORT-2.md) counts all nodes visited across rounds for `add x y =:= 10`.
 
 | Maximum fuel | All rounds | Early stop |
 |---:|---:|---:|

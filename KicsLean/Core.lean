@@ -199,7 +199,7 @@ def List.L.narrow {α β : Type} [NonDet α] [NonDet β] (i : ID) (k : List.L α
     | _ => NonDet.fail
 
 /-- Narrow a `Pair.L` hole: one branch, since pairs have one constructor (G2). This
-replaces the guard of REPORT-2.md, finding 9. -/
+replaces the guard of doc/reports/REPORT-2.md, finding 9. -/
 def Pair.L.narrow {α β γ : Type} [NonDet α] [NonDet β] [NonDet γ] (i : ID)
     (k : Pair.L α β → γ) : γ :=
   NonDet.choice i [2] fun

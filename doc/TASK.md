@@ -127,7 +127,7 @@ The milestone is done when all of these hold:
 - [ ] Theorems 1, 2 and 3 of step 2 are proved, and theorem 4 for `add` and `double`. Their `#print axioms` lists at most `propext`, `Quot.sound` and `Classical.choice`.
 - [ ] T1–T4 give exactly the results in the table.
 - [ ] M1 and M2 have been run and recorded.
-- [ ] `REPORT.md` is written (see below).
+- [ ] `doc/reports/REPORT.md` is written (see below).
 
 ## Out of scope
 
@@ -143,7 +143,7 @@ These belong to later prototype steps. Leave them out even if they look easy, so
 
 ## What to report back
 
-Write `REPORT.md` in the repository root with:
+Write `doc/reports/REPORT.md` with:
 
 1. **Status:** each acceptance criterion, met or not.
 2. **Design findings:** anything in `DESIGN.md` or in B1–B15 that proved wrong, unworkable or underspecified, with the evidence (Lean error, counterexample, failing test). This matters more than anything else in the report.

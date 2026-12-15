@@ -25,7 +25,7 @@ Where the design and this brief disagree, follow this brief and record the disag
   - Relevant sections: The transformation adapted to Lean (all of it, especially "Lifting preserves sharing"), and Strictness and termination (the fuel pattern and the two transformations).
   - Relevant decisions: D3, D6, D7, D8, D11, D20, D27. Open questions: Q13, Q16.
 - **Earlier work:**
-  - `REPORT-3x.md`;
+  - `doc/reports/REPORT-3x.md`;
   - `doc/REVIEW-2C-3X.md` section 1;
   - the code in `Experiments/`, which stays as the record of the experiments.
 - **Lean:** 4.25.0, core only.
@@ -147,7 +147,7 @@ The sharing table (Y1), the name cases (Y3), the recursion shapes (Y4) and the r
 - [ ] Y4's four functions are accepted as structural.
 - [ ] Y5: every X3/X4 item regenerated, or listed with its error.
 - [ ] Every generated declaration claimed to work is structural and axiom-free, confirmed mechanically.
-- [ ] `REPORT-3y.md` is written.
+- [ ] `doc/reports/REPORT-3y.md` is written.
 
 ## Out of scope
 
@@ -158,7 +158,7 @@ The sharing table (Y1), the name cases (Y3), the recursion shapes (Y4) and the r
 
 ## What to report back
 
-Write `REPORT-3y.md` in the repository root with:
+Write `doc/reports/REPORT-3y.md` with:
 
 1. **Results table:** each test and each item, with one of: passed, passed with a stated workaround, or failed (smallest failing case and error).
 2. **Design findings:** anything in `doc/DESIGN.md` that proved wrong, unworkable or underspecified, with the evidence. This matters most. In particular, whether the sharing rules are complete, and whether the declaration-elaborator approach is robust. Report what it depends on in Lean's internals, and how stable those look.
