@@ -35,7 +35,7 @@ every theorem against the exception list.
 -/
 
 /--
-info: audit: 509 generated declarations, structural, axiom-free computation, profiles: 508 none, 1 propext + Quot.sound; 289 generated proofs, structural, profiles: 201 none, 78 propext + Quot.sound, 10 propext + Quot.sound + Classical.choice
+info: audit: 509 generated declarations, structural, axiom-free computation, profiles: 508 none, 1 propext + Quot.sound; 289 generated proofs, structural, profiles: 201 none, 88 propext + Quot.sound
 -/
 #guard_msgs in
 #audit_generated
@@ -43,21 +43,21 @@ info: audit: 509 generated declarations, structural, axiom-free computation, pro
 /-! ## Headline profiles (TASK-A1, A1.2) -/
 
 /--
-info: KicsLean.theoremE: propext + Quot.sound + Classical.choice; choice roots [KicsLean.bfs_eq]
+info: KicsLean.theoremE: propext + Quot.sound
 ---
-info: KicsLean.Refining.search_complete: propext + Quot.sound + Classical.choice; choice roots [KicsLean.bfs_eq, KicsLean.rounds_sorted, KicsLean.sameAs_refl, KicsLean.Refining.search_complete]
+info: KicsLean.Refining.search_complete: propext + Quot.sound
 ---
-info: KicsLean.DecisionMap.mergeSpec: propext + Quot.sound + Classical.choice; choice roots [KicsLean.DecisionMap.aliasSpec, KicsLean.DecisionMap.nodup_length_le, KicsLean.DecisionMap.wellScoped_add_alias]
+info: KicsLean.DecisionMap.mergeSpec: propext + Quot.sound
 -/
 #guard_msgs in
 #axiom_profile KicsLean.theoremE KicsLean.Refining.search_complete KicsLean.DecisionMap.mergeSpec
 
 /--
-info: Cleap.Tests.Milestone.answers_iff: propext + Quot.sound + Classical.choice; choice roots [KicsLean.addAliasF_same, KicsLean.addBind_same_holds, KicsLean.DecisionMap.aliasSpec, KicsLean.DecisionMap.model_spec, KicsLean.DecisionMap.nodup_length_le, KicsLean.DecisionMap.step_spec, KicsLean.DecisionMap.wellScoped_add_alias, KicsLean.Bool.L.narrow_sound, KicsLean.N.L.narrow_sound, KicsLean.N.L.simulate]
+info: Cleap.Tests.Milestone.answers_iff: propext + Quot.sound
 ---
-info: Cleap.Tests.Milestone.search_exact: propext + Quot.sound + Classical.choice; choice roots [KicsLean.addAliasF_same, KicsLean.addBind_same_holds, KicsLean.DecisionMap.aliasSpec, KicsLean.DecisionMap.model_spec, KicsLean.DecisionMap.nodup_length_le, KicsLean.DecisionMap.step_spec, KicsLean.DecisionMap.wellScoped_add_alias, KicsLean.Bool.L.narrow_sound, KicsLean.N.L.narrow_sound, KicsLean.N.L.simulate]
+info: Cleap.Tests.Milestone.search_exact: propext + Quot.sound
 ---
-info: Cleap.Tests.Milestone.search_has_instance: propext + Quot.sound + Classical.choice; choice roots [KicsLean.addAliasF_same, KicsLean.addBind_same_holds, KicsLean.DecisionMap.aliasSpec, KicsLean.DecisionMap.model_spec, KicsLean.DecisionMap.nodup_length_le, KicsLean.DecisionMap.step_spec, KicsLean.DecisionMap.wellScoped_add_alias, KicsLean.N.L.simulate]
+info: Cleap.Tests.Milestone.search_has_instance: propext + Quot.sound
 ---
 info: Cleap.Tests.Correspondence.toRef_add: propext + Quot.sound
 -/

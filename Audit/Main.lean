@@ -11,7 +11,7 @@ sees reliably.
 Each rule names the requirement it enforces; doc/CHECKS.md has the full table.
 
 Usage: `lake exe audit [--axiom-free MODULE]... [--profile-root MODULE]...
-[--exclude MODULE]... [--emit-exceptions] [--report] [ROOT ...]`
+[--exclude MODULE]... [--emit-exceptions] [--report] [--self-test-exceptions] [ROOT ...]`
 (default roots: `KicsLean Bench Cleap.Prelude`; default axiom-free modules:
 `KicsLean.Core KicsLean.Lifted KicsLean.Rigid Cleap.Prelude`). Every module whose name is a
 root or starts with a root is audited by R1–R8.
@@ -23,7 +23,8 @@ excluded modules and their submodules (default `Cleap.Tests.AuditSelfTest`, the 
 deliberately bad fixtures, and `Cleap.Meta`, the generator's metaprograms, whose structures'
 automatic theorems are not verified claims). `--emit-exceptions` prints the current inventory as the Lean source of
 `Audit/ExceptionData.lean` (reasons and next steps kept from the list for roots already in it)
-and exits 0; `--report` prints the inventory grouped by root.
+and exits 0; `--report` prints the inventory grouped by root; `--self-test-exceptions` checks
+against the self-test's list instead of the real one.
 Exit code 0 when no rule is violated, 1 on a violation, 2 on bad arguments.
 -/
 import Lean
@@ -68,6 +69,8 @@ structure Config where
   profileRoots : List Name
   excluded : List Name
   mode : Mode
+  /-- Check R9 against `selfTestExceptions` instead of the real list (`scripts/test-checks.sh`). -/
+  selfTestList : Bool
 
 /-- The arguments as given, before defaults. -/
 structure RawArgs where
@@ -76,6 +79,7 @@ structure RawArgs where
   profileRoots : List Name := []
   excluded : List Name := []
   mode : Mode := .audit
+  selfTestList : Bool := false
 
 /-- Parses the command line (see the module comment). -/
 def parseArgs : List String → Except String RawArgs
@@ -95,6 +99,9 @@ def parseArgs : List String → Except String RawArgs
   | "--report" :: rest => do
       let r ← parseArgs rest
       .ok { r with mode := .report }
+  | "--self-test-exceptions" :: rest => do
+      let r ← parseArgs rest
+      .ok { r with selfTestList := true }
   | [o] => if o == "--axiom-free" || o == "--profile-root" || o == "--exclude" then
         .error s!"{o} needs a module name"
       else if o.startsWith "-" then .error s!"unknown option {o}"
@@ -113,7 +120,8 @@ def Config.ofArgs (args : List String) : Except String Config := do
              else if r.roots.isEmpty then defaultProfileRoots else r.roots
            excluded := if !r.excluded.isEmpty then r.excluded
              else if r.roots.isEmpty then defaultExcluded else []
-           mode := r.mode }
+           mode := r.mode
+           selfTestList := r.selfTestList }
 
 /-- Constants whose direct use marks a definition as non-structural
 (L3 and D3: lifted code is structural; no well-founded recursion and no
@@ -273,6 +281,21 @@ def checkExceptions (env : Environment) (needs : Array Need) (groups : List Exce
           remove it from the exception list" :: warns
   return (vs, warns.reverse)
 
+/-- The exception list of the self-test (`--self-test-exceptions`, `scripts/test-checks.sh`),
+over `AuditFixtures/Classical.lean`: one entry that admits `usesEm` but not `viaHelper`, which
+needs choice through the same root; one stale entry, which must give a warning; and one
+unknown name, which must be a violation. -/
+def selfTestExceptions : List ExceptionGroup :=
+  [{ root := `AuditFixtures.Classical.usesEm, uses := [``Classical.em]
+     reason := "fixture", next := "none"
+     decls := [`AuditFixtures.Classical.usesEm] },
+   { root := `AuditFixtures.Classical.constructive, uses := []
+     reason := "fixture: stale", next := "none"
+     decls := [`AuditFixtures.Classical.constructive] },
+   { root := `AuditFixtures.Classical.usesEm, uses := [``Classical.em]
+     reason := "fixture: unknown name", next := "none"
+     decls := [`AuditFixtures.Classical.noSuchTheorem] }]
+
 /-- The inventory grouped by root: root, the core constants it uses, its dependants. -/
 def groupByRoot (needs : Array Need) : Array (Name × Array Name × Array Name) := Id.run do
   let mut m : NameMap (NameSet × NameSet) := {}
@@ -343,14 +366,15 @@ def main (args : List String) : IO UInt32 := do
       IO.println s!"{r} (via {es.toList}): {ds.size}"
     return 0
   | .audit => pure ()
-  let ((r9, warns), _) := (Audit.checkExceptions env needs Audit.exceptions
-    (cfg.profileRoots == Audit.defaultProfileRoots)).run memo
+  let list := if cfg.selfTestList then Audit.selfTestExceptions else Audit.exceptions
+  let ((r9, warns), _) := (Audit.checkExceptions env needs list
+    (cfg.selfTestList || cfg.profileRoots == Audit.defaultProfileRoots)).run memo
   let ((count, vs), _) ← (Audit.auditEnv cfg env).toIO ctx { env }
   let sorted := (vs ++ r9).toArray.qsort (fun a b => a.render < b.render)
   for w in warns do
     IO.println w
   IO.println s!"R9: {scope.size} declarations checked, {needs.size} need Classical.choice, \
-    all on the exception list ({Audit.exceptions.length} roots)" |> fun act =>
+    all on the exception list ({list.length} roots)" |> fun act =>
     if r9.isEmpty then act else pure ()
   for v in sorted do
     IO.eprintln v.render
