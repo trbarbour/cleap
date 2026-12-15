@@ -22,6 +22,8 @@ On 14 December, the reports of step 2c and the step 3 experiments (`doc/reports/
 
 ## Requirements
 
+See also the [proposed architecture principles](ARCHITECTURE.md) and [adoption plan](ADOPTION.md) for L13–L22, including the first source-semantics milestone for Q12.
+
 Twelve requirements; every decision later in the doc names the ones it serves.
 
 | Id | Requirement | Source |

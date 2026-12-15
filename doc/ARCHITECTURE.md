@@ -1,0 +1,191 @@
+# CLeaP architecture principles
+
+15 December 2026 · Proposed supplement to [DESIGN.md](DESIGN.md) · [Adoption plan and acceptance tests](ADOPTION.md)
+
+**A CLeaP program describes a relation. A run spends a finite budget finding evidence about that relation.** A successful run may represent infinitely many solutions. An unsuccessful run can establish impossibility only if it carries an adequate completeness argument.
+
+Consider a query with fresh Peano numbers `x` and `y`, the constraint `x =:= succ y` and result `(x, y)`. One residual answer should describe every pair `(n+1, n)`. Replacing the second result component with a fresh `z` preserves both coordinate projections but admits `(1, 7)`. That single test distinguishes a system that preserves dependencies from one that merely computes plausible values for each variable. It motivates the semantics, representation and verification strategy below.
+
+## How to use this guide
+
+Keep [L1–L12](DESIGN.md#requirements). The following proposed additions state design obligations. Their numbers are used here for discussion until adopted in DESIGN and [TRACE](TRACE.md). They do not describe the present level of verification. The [Step 3i report](reports/REPORT-3i.md) records the implementation baseline.
+
+| ID | Proposed requirement | Review question |
+| --- | --- | --- |
+| L13 | Constructive core and explicit computational witnesses | What executable object supplies the witness, decision or bound? |
+| L14 | Preservation of scope, sorts and state validity | Which theorem prevents two incompatible demands on the same hole? |
+| L15 | Independent source semantics | Could the specification catch the same mistake in two backends? |
+| L16 | Compositional semantics and proofs | What facts about a component suffice to reason about its use? |
+| L17 | Preservation of solution spaces | Are all correlations preserved, including those involving hidden variables? |
+| L18 | Explicit observations and equivalence | Can any permitted context distinguish the proposed rewrite? |
+| L19 | Effective convergence of bounded search | Which resources grow and which work is eventually scheduled? |
+| L20 | Auditable assumptions | What must a user trust to accept this particular result? |
+| L21 | Representation independence | Which laws let us replace a data structure or algorithm? |
+| L22 | Explicit proof obligations | Can another prover or a human supply the same evidence? |
+
+## 1. Give the source a meaning before choosing an algorithm
+
+### Constructive logic programming
+
+KiCS2 supplies techniques for implementing sharing, narrowing and search. Using these techniques commits CLeaP to no particular classical axiom. Even ordinary definite Horn clauses have a constructive reading. To establish a goal, select a clause, supply witnesses for its local variables and establish its premises. A successful derivation contains evidence. Failure to find a derivation within a bound establishes far less.
+
+There is no single type-theoretic successor to logic programming. Three complementary ideas are useful here.
+
+* **Relations as types or propositions.** Define `Solves Γ e ρ v` as a judgement about an expression, an environment and an observable result. Inductive rules can describe finite successful derivations. Put data needed at run time in `Type`.
+* **Proof search as execution.** Clause selection, unification and the order in which subgoals are explored can be studied independently of what makes a derivation valid. Uniform proofs and logical frameworks such as LF illustrate this approach. Any proposed completeness claim still needs hypotheses about the fragment and scheduling.
+* **Relational execution.** A single relation may support many directions of use. An executable search can return a substitution with residual constraints long before it has a ground witness for every variable. Preserve this capability when adding dependent types or proof arguments.
+
+For example, the relation `Add a b c` can have rules `Add zero b b` and `Add a b c → Add (succ a) b (succ c)`. A derivation can check a triple. An evaluator might compute `c` given `a,b`, while a solver finds decompositions of `c`. Proving the rules correct alone supplies neither an enumeration strategy nor a termination bound for every mode. Keep KiCS2 as a candidate implementation and require it to implement the agreed source observations.
+
+In particular, do not derive negation from unsuccessful bounded search. If negation is introduced, give it explicit logical rules and state when a negative result is justified. A verified decision procedure for a closed constraint is a good first case.
+
+### Three separate responsibilities
+
+| Layer | Defines | Independence test |
+| --- | --- | --- |
+| Source theory | Well-formed expressions, binding, partial information, demand, derivability, observations | Can state and prove a sharing example without importing the lifter, lifted constructors or search |
+| Translation and execution | Generated Lean, identifiers, narrowing, unification, constraint stores, scheduling | Can replace a representation while retaining the source theorem |
+| Verification | Correspondence between source and target, state preservation, search soundness and coverage | A mutant that duplicates a shared choice fails a specified check even if Lean accepts its types |
+
+[Reference.lean](../KicsLean/Reference.lean) concerns a reference unifier. [Correspondence.lean](../Cleap/Tests/Correspondence.lean) validates particular generated definitions. Both are valuable. Q12 additionally needs a small language with its own binding and evaluation rules. Its very first example should distinguish **two uses of one binding** from **two evaluations of one expression**. The [first source milestone](ADOPTION.md#s1-independent-source-rules) defines the scope.
+
+## 2. Preserve demand, sharing and effects
+
+For a coin yielding 0 or 1, `let x := coin; (x,x)` gives the diagonal. `(coin,coin)` gives all four pairs. A semantics that independently substitutes the set `{0,1}` at each variable occurrence loses this distinction. Pass an environment that relates occurrences to bindings, or use a let-based calculus with explicit sharing. A definition of `let` that eagerly requires a total successful value also gets `let x := failed; zero` wrong.
+
+At every binding boundary specify what is shared, what is fresh and what is demanded. Captured choices persist across uses of a closure. Choices allocated in its body are fresh per invocation. A partially applied function keeps the arguments already supplied. These are semantic obligations of D27. The numeric supply paths are one implementation.
+
+Track possible effects internally even if they never appear in user syntax. Include branching, fresh allocation, failure, constraint introduction, demand for ground data and observation of search. An ordinary deterministic callee can still force a failing argument or trigger enumeration. Distinguish this from a function that can safely be evaluated eagerly. Infer effects conservatively and use proved sufficient conditions to justify inlining, beta and eta rewrites, common subexpression elimination, memoisation, specialisation or a deterministic fast path.
+
+Keep L11. Types, indices and proofs in the host remain deterministic. A term that stands for a computation during elaboration can have ordinary Lean equalities that are invalid as rewrites of the source program. In particular, reflexivity of a skeleton does not justify identifying two evaluations of `coin`. Validate all uses of host equations across the translation boundary. Avoid a general axiom manufacturing proofs for unresolved preconditions.
+
+## 3. Decide what equality a client can observe
+
+| Relation | Permitted use |
+| --- | --- |
+| Lean definitional equality | Kernel conversion and elaboration |
+| Propositional equality `a = b` | Rewriting with a proof in the appropriate theory |
+| `BEq.beq` | Execute the resolved user operation, which may implement a different comparison |
+| `Decidable (a = b)` | Supply evidence for one side of equality when an executable decision is required |
+| `a =:= b` | Constrain a space of valuations according to the specified demand and unification rules |
+| Logical equivalence of constraints | Preserve the same models after accounting for private variables |
+| Observational equivalence of programs | Permit replacement in the stated class of contexts |
+
+Require evidence such as the appropriate `LawfulBEq` laws before using Boolean comparison as mathematical equality. Even that does not prove that replacing a comparison with unification preserves the behaviour on **unknown** inputs. Likewise, preserve the resolved `OfNat` instance and implicit arguments. A Peano-shaped type may interpret a numeral in a surprising but legal way.
+
+### Sets, bags and order
+
+`zero` and `zero <|> zero` have the same set of ground answers. An exhaustive bag collector can count one success in the first case and two in the second. A tree-order collector can distinguish `a <|> b` from `b <|> a`. Thus L4's set interpretation is useful for ordinary solution queries but insufficient for all D24 contexts.
+
+Use a relation for ordinary solution membership. Before exposing encapsulated search, specify which successful derivations count, how outer choices are factored out, what reordering is permitted and whether duplicates from repeated fuel rounds count. Replaying a path at higher fuel should not invent a new source derivation. D23's suppression of repeated paths and elimination of equal **values** are different operations.
+
+If D24 retains ordered bags, define a canonical source order independent of worker arrival order. Require a stronger preservation theorem inside capsules or restrict optimisations there. A partial bag cannot support a sound negative `isEmpty` test. A first-answer API that exposes timing belongs behind its own explicit interface. Keep budgets and diagnostic counters outside ordinary value equivalence unless the API makes them observable.
+
+### What univalence changes
+
+Lean identifies proofs of the same proposition by definitional proof irrelevance. Since equality lives in `Prop`, uniqueness of identity proofs follows for Lean equality. Proof erasure also affects execution. These are distinct design questions. In homotopy type theory, univalence relates identity of types in a universe to equivalence of those types. It neither equates all equivalent programs by reduction nor selects the right observations for a language. Even within HoTT, sets have unique identity proofs.
+
+The useful architectural lesson is to say **which structure an equivalence preserves**. A bijection between carriers can exchange the meanings of two constructors. A correct connection must preserve constructor tags, field positions, demand, narrowing and the relevant observations. Record these laws in Lean structures with explicit maps or relations. Neither a new foundational axiom nor a change of proof assistant is needed for that work.
+
+## 4. Design representations around the hard operations
+
+### Sorts first, subsorts when justified
+
+Russell's hierarchy of types addresses unrestricted self-application and paradox. Order-sorted algebra organises domain sorts by a subsort relation. Lean universe levels address a different question again. A CLeaP variable of a given sort needs a consistent meaning even when the domain has **no** subsort ordering.
+
+Start with many-sorted terms. Give each constructor a result sort and an ordered list of argument sorts. Track each live data root's sort and distinguish constructor decisions from ordinary branch selections. Derive child sorts from the signature. Require all aliases to respect the context and all state transitions to preserve it, including guard insertion, alias merging and model construction.
+
+A useful counterexample is a lifted `N × (N × N)` with distinct holes `i` and `j` in its two fields. A structurally well-scoped map can alias `i` to `j`. The canonical undecided hole would have to decode as both a number and a pair. In the structural encoding these require incompatible arities. Per-type inhabitants cannot repair that map. The local instance theorem must quantify over sort-compatible maps or reachable states carrying that invariant. See [the design review](https://github.com/trbarbour/cleap/pull/37).
+
+Only add a subsort order for a demonstrated need. For instance, `Positive ≤ Nat` would require a specified inclusion, coherent compositions along different paths, a rule for narrowing under both restrictions and a completeness argument when several common subsorts are possible. Mapping `Nat` into `Int` does not by itself let an integer variable range over negative values after aliasing with a natural. Keep distinct roots and an explicit embedding constraint until those laws exist.
+
+### Choose between indexed data and predicates deliberately
+
+Use indices when they prevent commonplace mistakes locally, for example a typed source variable in a context. A compact raw map with a proof of `Valid Γ D` may suit a heterogeneous runtime better. For either representation, prove validity initially, preservation by each transition and existence of a joint model for every successful answer. Context growth must preserve old meanings. Derive one completion per canonical undecided class, shared by every occurrence.
+
+[Transport.lean](../KicsLean/Transport.lean) uses two-sided inverses. A constructor-preserving Peano codec cannot round-trip an arbitrary raw product node. For a generic syntax, compare a sort-indexed reference with a raw reference restricted to its well-formed image. The latter needs proofs of closure and successful decoding. Keep ground valuation trees distinct from executable terms containing choices, guards, holes, failure and cut.
+
+For each proposed representation, write down a competing design and compare the costs of constructing, sharing, matching, merging, projecting, decoding and proving preservation. Measure repeated fields, very deep aliases and contradictory constraints. A compact graph may expand exponentially when converted to a tree. Preserve the sharing already used by the [witness recipes](../Cleap/Meta/Admissible.lean).
+
+Specify a map by lookup, a constraint by its models and an answer by its instances. Prove invariance under consistent fresh renaming, irrelevance of disjoint decisions and equivalence of alternative representations. Use executable data with extensional specifications. Introduce quotient types where they simplify the client laws and retain useful computation. Avoid making every runtime operation transport dependent data across propositional equalities.
+
+## 5. Specify answers and constraint transformations by their models
+
+Let `Sol(q,ρ,v)` mean that the source query has result `v` at the visible assignment `ρ`. Let `Inst(a,ρ,v)` mean that **one** coherent, sort-correct valuation extends `ρ`, satisfies the entire answer store and yields `v`. Quantify existentially over private IDs. Two independent existential witnesses for the two coordinates of a pair would lose their correlation.
+
+For a reported family `R` require the following separate properties.
+
+1. **Soundness.** Every instance of every member of `R` satisfies `Sol`.
+2. **Non-vacuity.** Every confirmed member of `R` has an instance. Keep an unresolved candidate separately labelled.
+3. **Coverage.** Under the stated exhaustiveness assumptions, every solution is an instance of some member of `R`.
+4. **Progress.** Under a specified fair schedule, each finitely derivable solution in the supported fragment is eventually covered. This may hold even when exhaustive termination is impossible.
+
+A successful equality constraint on known, defined operands must preserve exactly the compatible prior solutions. If the operation branches, take the union of successor relations after hiding any new private variables. A binding of two fresh variables to zero would preserve a genuine instance while losing almost all solutions of `x =:= y`. For partial operands state separately what must be demanded, when mismatching constructors suffice, and how failure or a cut is propagated. Preserve the counterexample [`selfUnify_illTyped`](../KicsLean/Equality.lean) until the new hypotheses explain precisely why it is excluded.
+
+Use these laws to review CLP extensions.
+
+* A derived constraint must follow from the current store. A split must cover the original models. A closed branch requires an inconsistency certificate. A purported model must satisfy the full store.
+* Projection onto visible variables is existential quantification. Dropping `y` from `x = succ y` over naturals leaves `x > 0`. Dropping the atom entirely admits zero. Retain the residual store if exact elimination cannot be certified.
+* Answer subsumption is inclusion of instance relations. Dropping a subsumed answer may preserve membership while changing a bag or derivation count. Recheck the observation contract.
+* Treat a solver timeout or an unsupported theory as incomplete knowledge. No such outcome justifies closing a branch. Retain D13–D14's checked steps and checked models.
+
+## 6. Keep the core constructive and the trust boundary visible
+
+Adopt a project policy, with migration tracked in [A1](ADOPTION.md#a1-audit-and-constructivity).
+
+| Scope | Target |
+| --- | --- |
+| Generated computation and designated core definitions | Retain existing axiom-free and structural checks. Identify any external call boundary explicitly. |
+| CLeaP correctness proofs, generated evidence and verified examples | Permit at most `propext` and `Quot.sound` transitively. Exclude `Classical.choice`. Keep a stricter empty list wherever practical. |
+| External Lean dependencies | Report the complete assumption set. Distinguish classical dependencies, other assumptions and executable availability. Only claim the constructive profile when the full dependency graph qualifies. |
+
+Ban opening `Classical`, the `classical` tactic and direct classical principles in the verified core as a development rule. Check resolved dependencies as the authority. A tactic may import choice without spelling it. Conversely, a constructive proof by contradiction of a negation, or a case split using a concrete decision procedure, is legitimate. Isolate negative audit fixtures. A classical correctness proof can accompany an executable algorithm. That fact cannot certify constructive provenance or executable witness extraction.
+
+Lean erases proofs in `Prop`. If clients must consume a witness, supply data in `Type`, for example a subtype with a checked property. A decision of `∃ x, P x` supplies a positive proof or a refutation. The positive proof alone provides no general executable projection to `x`. Use a witness-producing solver when the caller needs `x`. Keep executable availability, kernel reduction and logical assumptions as separate checks. Extensional axioms can obstruct reduction through casts.
+
+For tier 2 preconditions, provide an explicit request to check an obligation on each demanded ground alternative. Require an executable decider, construct the local proof in the positive branch, fail only that alternative on a negative decision, and preserve a cut if grounding ran out of fuel. Begin with nondependent result types. [The existing combinators](../KicsLean/Rigid.lean) give the intended execution rule. A later symbolic implementation may propagate constraints earlier if it proves the appropriate preservation and progress laws.
+
+Keep the trusted part small. A complex lifter, tactic or solver may propose an implementation, proof or certificate. Validate the result against a statement fixed independently from the proposed output. Record the source identity, resolved arguments, tier, observation and hypotheses in that statement. A kernel-checked theorem about a weaker proposition can be perfectly valid and useless. Require an explicit bridge from the user's declaration to the source syntax being certified.
+
+A verified Lean definition also makes no promise about allocation, stack depth, compiler correctness, native dependencies or availability in a freestanding environment. Treat a Linux-kernel target as a separate feasibility project. Isolate a small first-order subset and specify memory, stack, ABI, failure handling and runtime services before considering deployment. Proof erasure alone cannot establish those properties.
+
+## 7. Relate fuel to work without promising an oracle
+
+A fuel index approximates a computation. A cost model assigns a price to specified operations. Neither determines in general how long an arbitrary relational query will take. Computational type theory supplies ways to express and prove bounds for particular algorithms and input modes. It cannot turn arbitrary search into a terminating decision procedure.
+
+Separate three questions.
+
+| Question | Suitable evidence |
+| --- | --- |
+| How much unfolding suffices along this successful derivation? | A demand function or induction on the derivation, related to the actual fuel convention |
+| How much search work suffices to visit it? | A scheduling argument and bounds on competing work, branching and solver effort |
+| When are all solutions covered? | A coverage or exhaustion theorem for the whole remaining space, possibly via a symbolic answer |
+
+A useful experiment is addition on Peano numbers. For a fixed ground first argument, count each inspected successor and the terminal zero in an **abstract** cost model. This gives `C(0)=1` and `C(n+1)=1+C(n)`, hence `n+1` inspections. Relate it separately to [the existing demand lemmas](../KicsLean/SemLemmas.lean). The same recurrence does not price allocation, alias traversal, unification or the search for every decomposition. Do not report an inspection count as a fuel or wall-clock bound without a correspondence theorem.
+
+Increasing fuel with a fixed node budget can miss a finite answer forever. A concrete starting schedule for finitely branching computations is to run stages with fuel, node budget and solver allowance each growing as `2^k`. This is a candidate, not a fairness proof. Show that every finite successful derivation has a stable finite demand, that its pending work is eventually visited and that replay or deduplication cannot discard it. Growing scalar bounds alone do not prevent starvation if a scheduler always favours an expanding left branch. Check conjunction as well as disjunction.
+
+Prove persistence of already established instances under refinement. Prove separately when an exhaustive round permits early stopping, using the precise hypotheses of [SearchSound.lean](../KicsLean/SearchSound.lean). Preserve narrowing cuts, budget cuts and unresolved constraints independently. Keep explicit bounded recursion for the core. Structural or well-founded recursion with a clear measure remains useful. Prefer a fold or shared recursion scheme where it centralises a preservation proof.
+
+## 8. What to require of a change
+
+A contributor should be able to answer the following in a PR.
+
+1. Which source observations and effect assumptions does this change preserve?
+2. Which invariant covers each new state, and who proves preservation?
+3. Where is the constructive algorithm, and which independent specification checks it?
+4. Which counterexample would expose a loss of answers, sharing, scope or progress?
+5. What can callers conclude when a proof, decision or search runs out of resources?
+6. Can a different representation or hand-written proof satisfy the same interface?
+
+Allow proof obligations to be discharged by generated lemmas, other automation or explicit proofs. Distinguish a checked proof, an unsupported feature, exhausted proof resources, an internal error and a checked counterexample. Never turn a tactic timeout into evidence of falsity. Require named release examples to retain their promised capabilities under CI.
+
+Defer wholesale dependent indexing, a universal raw term encoding, arbitrary dependent logic variables, unbounded evaluation in the total core and formalisation of all Lean elaboration. Adopt a more complex abstraction when a concrete example and its proof obligations demonstrate the benefit.
+
+## Further reading
+
+* [Lean on propositions](https://lean-lang.org/doc/reference/latest/The-Type-System/Propositions/) and [Axioms and Computation](https://lean-lang.org/theorem_proving_in_lean4/Axioms-and-Computation/) explain elimination, proof irrelevance, extensionality and choice.
+* [Russell's paradox](https://plato.stanford.edu/archives/spr2026/entries/russell-paradox/), [Goguen and Meseguer on order-sorted algebra](https://homepage.cs.uiowa.edu/~fleck/181content/osa1.pdf) and [the HoTT book](https://homotopytypetheory.org/book/) address distinct foundational questions.
+* [Pfenning on logical frameworks](https://www.cs.cmu.edu/~fp/public/papers/handbook00.pdf), [call-time choice and let-rewriting](https://arxiv.org/abs/1209.2617) and [certified semantics for relational programming](https://arxiv.org/abs/2005.01018) illustrate three approaches to specifying and executing judgements.
+* [Type- and scope-safe syntax](https://arxiv.org/abs/2001.11001) and [CompCert's account of semantic preservation](https://compcert.org/man/manual.pdf) inform the source and translation boundaries.
+* [Backtracking and interleaving](https://okmij.org/ftp/Computation/LogicT.pdf) and [A cost-aware logical framework](https://arxiv.org/abs/2107.04663) separate scheduling questions from cost specifications.
