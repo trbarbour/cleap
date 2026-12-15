@@ -14,6 +14,7 @@ the connection (J1). A query is a `@[logic] def` with no parameters; its lift is
 * Q3: parsing and precedence (`=:=` at `=`, `&>` looser and right-associative).
 * Q4: `=:=` at a type that isn't connected is rejected with a message.
 * Q5: `=:=` on Booleans, and nested guards.
+* Q6: outside logic declarations the operators are not tokens.
 -/
 
 namespace Cleap.Tests.Constraints
@@ -72,14 +73,32 @@ theorem q_eq (lvl : Nat) (s : KicsLean.Supply) :
 #guard values (KicsLean.searchAt (fun lvl s => same.L lvl s (N.L.succ N.L.zero) N.L.zero) 2) = []
 #guard values (KicsLean.searchAt double2.L 6) = [some (n 1)]
 
--- Outside a logic definition the operators have no meaning.
-/-- error: logic: `=:=` and `&>` are only available inside `@[logic]` definitions -/
-#guard_msgs in
-example : Bool := N.zero =:= N.zero
+/-! ## Q6: the operators exist only inside `@[logic]` declarations
 
-/-- error: logic: `=:=` and `&>` are only available inside `@[logic]` definitions -/
-#guard_msgs in
-example : N := true &> N.zero
+Outside, `=:=` and `&>` are not tokens: they don't parse, and other syntax that writes `=`
+then `:=` adjacently keeps its meaning. Collisions with another library's operators are in
+`Cleap/Tests/Operators.lean`. -/
+
+open Lean Elab Command in
+/-- A term fails to parse in the current environment. -/
+def noParse (src : String) : CommandElabM Unit := do
+  match Parser.runParserCategory (← getEnv) `term src with
+  | .ok stx => throwError "parsed outside a logic definition: {stx}"
+  | .error _ => pure ()
+
+#eval noParse "N.zero =:= N.zero"
+#eval noParse "true &> N.zero"
+
+/-- A user's syntax with the atoms `=` and `:=`, written adjacently. Under global tokens,
+`=:=` lexed as one token and this failed. -/
+syntax (name := eqq) "eqq " term:51 "=" ":=" term:51 : term
+macro_rules | `(eqq $a = := $b) => `($a = $b)
+
+example : eqq 1 =:= 1 := rfl
+
+-- The scope ends with the logic declaration: the next declaration is plain again.
+@[logic] def sameN (a b : N) : N := a =:= b &> a
+#eval noParse "N.zero =:= N.zero"
 
 /-! ## Q4: `=:=` needs a connected type -/
 
