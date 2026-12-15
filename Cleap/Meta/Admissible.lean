@@ -135,18 +135,51 @@ def inhabitedRecipes (rs : Array Reached) : MetaM (Array (Option Recipe)) := do
 def inhabitedTypes (rs : Array Reached) : MetaM (Array Bool) := do
   return (← inhabitedRecipes rs).map Option.isSome
 
-/-- The ground value that the recipes give for reached type `i` (J6). `fuel` bounds the depth;
-the recipes' order makes `rs.size` enough. -/
-def buildWitness (rs : Array Reached) (rcp : Array (Option Recipe)) : Nat → Nat → MetaM Expr
-  | 0, _ => throwError "logic: ground witness: recipe depth exceeded"
-  | fuel + 1, i => do
+/-- The reached types that the recipe of `root` needs, each after the types its fields need
+(post-order), and how many recipe fields use each. Each type is visited once, so the work is
+linear in the recipe graph, which is acyclic: recipes are found in an order in which every
+field's type already had one. `fuel` bounds the depth; `rs.size + 1` is enough. -/
+def recipeOrder (rs : Array Reached) (rcp : Array (Option Recipe)) (root : Nat) :
+    MetaM (Array Nat × Array Nat) := do
+  let rec visit : Nat → Nat → StateT (Array Nat × Array Nat) MetaM Unit
+    | 0, _ => throwError "logic: ground witness: recipe depth exceeded"
+    | fuel + 1, i => do
+      let (order, refs) ← get
+      set (order, refs.modify i (· + 1))
+      if refs[i]! > 0 then return
+      let some r := rcp[i]! | throwError "logic: ground witness: `{rs[i]!.ty}` has no finite ground value"
+      for j in r.fields do visit fuel j
+      modify fun (order, refs) => (order.push i, refs)
+  let ((), order, refs) ← (visit (rs.size + 1) root).run (#[], rs.map fun _ => 0)
+  return (order, refs)
+
+/-- The ground value that the recipes give for reached type `root` (J6). A type that several
+fields use is built once and `let`-bound, so the value is linear in the recipe graph; one used
+once is inlined. -/
+def buildWitness (rs : Array Reached) (rcp : Array (Option Recipe)) (root : Nat) : MetaM Expr := do
+  let (order, refs) ← recipeOrder rs rcp root
+  let build (vals : Array (Option Expr)) (i : Nat) : MetaM Expr := do
     let some r := rcp[i]! | throwError "logic: ground witness: `{rs[i]!.ty}` has no finite ground value"
     let t := rs[i]!.ty
     let .const I us := t.getAppFn | throwError "logic: ground witness: `{t}` is not inductive"
     let iv ← getConstInfoInduct I
     let ps := t.getAppArgs[:iv.numParams].toArray
-    let fs ← r.fields.mapM (buildWitness rs rcp fuel)
+    let fs ← r.fields.mapM fun j => do
+      let some v := vals[j]! | throwError "logic: ground witness: recipe order broken at `{rs[j]!.ty}`"
+      pure v
     return mkAppN (mkConst r.ctor us) (ps ++ fs)
+  -- Walk `order`, binding shared values with `let` (as free variables, abstracted at the end).
+  let rec go : List Nat → Array (Option Expr) → Array Expr → MetaM Expr
+    | i :: rest, vals, lets => do
+      let e ← build vals i
+      if i != root && refs[i]! > 1 then
+        withLetDecl ((`w).appendIndexAfter lets.size) rs[i]!.ty e fun x =>
+          go rest (vals.set! i (some x)) (lets.push x)
+      else go rest (vals.set! i (some e)) lets
+    | [], vals, lets => do
+      let some v := vals[root]! | throwError "logic: ground witness: no value for the root"
+      mkLetFVars lets v
+  go order.toList (rs.map fun _ => none) #[]
 
 /-- A finite ground value of `τ`, built from the admissibility recipes (J6), or why there is
 none. The value is type-checked here; `logic_witness` also has the kernel check it. -/
@@ -155,7 +188,7 @@ def groundWitness (τ : Expr) : MetaM Expr := do
   | .error _ => throwError "logic: ground witness: `{τ}` is not admissible (see `free`'s checks)"
   | .ok rs =>
     let rcp ← inhabitedRecipes rs
-    let w ← buildWitness rs rcp (rs.size + 1) 0
+    let w ← buildWitness rs rcp 0
     unless ← isDefEq (← inferType w) τ do throwError "logic: ground witness has the wrong type"
     return w
 
