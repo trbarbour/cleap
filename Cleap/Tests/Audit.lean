@@ -12,6 +12,7 @@ import Cleap.Tests.Boundaries
 import Cleap.Tests.Admissible
 import Cleap.Tests.Connect
 import Cleap.Tests.Constraints
+import Cleap.Tests.Evidence
 
 /-!
 # The audit of every generated lifted declaration (TASK-3y, Rules and acceptance criteria)
@@ -24,6 +25,6 @@ are pinned, so that a generator that stops recording its output
 is noticed.
 -/
 
-/-- info: audit: 406 generated declarations, structural and axiom-free; 55 generated proofs, structural with permitted axioms -/
+/-- info: audit: 411 generated declarations, structural and axiom-free; 235 generated proofs, structural with permitted axioms -/
 #guard_msgs in
 #audit_generated

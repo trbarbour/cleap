@@ -1,5 +1,5 @@
 import Cleap.Meta.Types
-import KicsLean.Transport
+import KicsLean.MonoGeneric
 
 /-!
 # Cleap.Meta.Connect: generated types on the verified runtime (TASK-3i I1, decision J1)
@@ -50,14 +50,20 @@ structure RefShape where
   /-- The reference's ground values and their constructors, in the same order. -/
   val : Name
   valCtors : List Name
+  /-- The reference's approximation order (an inductive), for the order-preservation lemmas. -/
+  refApprox : Name
+  /-- The reference's `=:=` monotonicity lemma, if it has one. -/
+  unifyMono : Option Name
 
 /-- The references (J1). Small and reversible: a new reference needs its instances and laws in
 `KicsLean`, and an entry here. -/
 def refShapes : List RefShape := [
   { ref := ``KicsLean.N.L, refCtors := [``KicsLean.N.L.zero, ``KicsLean.N.L.succ],
-    arities := [0, 1], val := ``Nat, valCtors := [``Nat.zero, ``Nat.succ] },
+    arities := [0, 1], val := ``Nat, valCtors := [``Nat.zero, ``Nat.succ],
+    refApprox := ``KicsLean.N.L.Approx, unifyMono := some ``KicsLean.unify_mono },
   { ref := ``KicsLean.Bool.L, refCtors := [``KicsLean.Bool.L.false, ``KicsLean.Bool.L.true],
-    arities := [0, 0], val := ``Bool, valCtors := [``Bool.false, ``Bool.true] }]
+    arities := [0, 0], val := ``Bool, valCtors := [``Bool.false, ``Bool.true],
+    refApprox := ``KicsLean.Bool.L.Approx, unifyMono := none }]
 
 /-- The constructors and arities of `t` when `t` has a connectable shape: alone in its group,
 no parameters or indices, every field of type `t`. -/
@@ -124,6 +130,37 @@ def roundTripCommand (name : Name) (dom there back : Name) : CommandElabM (TSynt
       $(mkCIdent back) ($(mkCIdent there) $x) = $x := by
     induction $x:ident <;> simp_all only [$(mkCIdent there):ident, $(mkCIdent back):ident])
 
+/-- The native approximation order of a connected lifted type `L` (J1, J2): `cut` below
+everything, and congruence for every constructor. `ctors` are the lifted constructors other
+than the extra ones, with their arities (every field has type `L`). -/
+def approxCommand (L : Name) (ctors : List (Name × Nat)) : CommandElabM (TSyntax `command) := do
+  let A := mkIdent (L ++ `Approx)
+  let LT := mkCIdent L
+  let c (s : Name) : Ident := mkCIdent (L ++ s)
+  let mut cs : Array (TSyntax ``Parser.Command.ctor) := #[]
+  cs := cs.push (← `(Parser.Command.ctor| | $(mkIdent `cut):ident (t : $LT) : $A $(c `cut) t))
+  for (lc, k) in ctors do
+    let short := mkIdent (Name.mkSimple (lc.getString!))
+    let as := (List.range k).toArray.map fun j => mkIdent (Name.mkSimple s!"a{j}")
+    let bs := (List.range k).toArray.map fun j => mkIdent (Name.mkSimple s!"b{j}")
+    let hs := (List.range k).toArray.map fun j => mkIdent (Name.mkSimple s!"h{j}")
+    let mut binders : Array (TSyntax ``Parser.Term.bracketedBinder) := #[]
+    for j in [:k] do
+      binders := binders.push (← `(Parser.Term.bracketedBinderF| {$(as[j]!) $(bs[j]!) : $LT}))
+    for j in [:k] do
+      binders := binders.push (← `(Parser.Term.bracketedBinderF| ($(hs[j]!) : $A $(as[j]!) $(bs[j]!))))
+    let lhs ← appOrConst (mkCIdent lc) (as.map (⟨·.raw⟩))
+    let rhs ← appOrConst (mkCIdent lc) (bs.map (⟨·.raw⟩))
+    cs := cs.push (← `(Parser.Command.ctor| | $short:ident $binders:bracketedBinder* : $A $lhs $rhs))
+  cs := cs ++ #[
+    ← `(Parser.Command.ctor| | $(mkIdent `choice):ident {i : KicsLean.ID} {ars : List Nat} {alts alts' : Nat → $LT}
+          (h : ∀ k, $A (alts k) (alts' k)) : $A ($(c `choice) i ars alts) ($(c `choice) i ars alts')),
+    ← `(Parser.Command.ctor| | $(mkIdent `fail):ident : $A $(c `fail) $(c `fail)),
+    ← `(Parser.Command.ctor| | $(mkIdent `hole):ident (i : KicsLean.ID) : $A ($(c `hole) i) ($(c `hole) i)),
+    ← `(Parser.Command.ctor| | $(mkIdent `guard):ident {g : KicsLean.ID} {c : KicsLean.Constraint} {x x' : $LT}
+          (h : $A x x') : $A ($(c `guard) g c x) ($(c `guard) g c x'))]
+  `(command| inductive $A:ident : $LT → $LT → Prop where $cs:ctor*)
+
 /-- Connects the lifted type of `t` to the reference `r` (see the module doc). -/
 def connectType (t : Name) (r : RefShape) (ctors : List (Name × Nat)) : CommandElabM Unit :=
   atRoot do
@@ -159,16 +196,32 @@ def connectType (t : Name) (r : RefShape) (ctors : List (Name × Nat)) : Command
     KicsLean.Transport.normalize $(id `refMaps)))
   elabCommand (← `(command| instance $(mkIdent (n `instSemantics)):ident : KicsLean.Semantics $LT $TT :=
     KicsLean.Transport.semantics $(id `refMaps) $(id `ofVal)))
+  -- The native order (J1, J2): its induction principle drives the per-unit proofs.
+  elabCommand (← approxCommand L lifted)
   elabCommand (← `(command| instance $(mkIdent (n `instApproxOrder)):ident : KicsLean.ApproxOrder $LT :=
-    KicsLean.Transport.approxOrder $(id `refMaps)))
+    ⟨$(id `Approx)⟩))
   elabCommand (← `(command| instance $(mkIdent (n `instUnify)):ident : KicsLean.Unify $LT :=
     KicsLean.Transport.unify $(id `refMaps)))
   elabCommand (← `(command| instance $(mkIdent (n `instAgrees)):ident : KicsLean.Agrees $LT $TT :=
     KicsLean.Transport.agrees $(id `refIso) $(id `valIso)))
   elabCommand (← `(command| instance $(mkIdent (n `instCompletes)):ident : KicsLean.Completes $LT $TT :=
     KicsLean.Transport.completes $(id `refIso) $(id `valIso)))
+  let x : Ident ← `(x)
+  let h : Ident ← `(h)
+  let rA := mkCIdent r.refApprox
+  elabCommand (← `(command| theorem $(mkIdent (n `approx_refl)):ident ($x : $LT) : $(id `Approx) $x $x := by
+    induction $x:ident <;> constructor <;> assumption))
+  elabCommand (← `(command| theorem $(mkIdent (n `toRef_mono)):ident {a b : $LT} ($h : $(id `Approx) a b) :
+      $rA ($(id `toRef) a) ($(id `toRef) b) := by
+    induction $h:ident <;> simp only [$(id `toRef):ident] <;> constructor <;> assumption))
+  elabCommand (← `(command| theorem $(mkIdent (n `ofRef_mono)):ident {a b : $RT} ($h : $rA a b) :
+      $(id `Approx) ($(id `ofRef) a) ($(id `ofRef) b) := by
+    induction $h:ident <;> simp only [$(id `ofRef):ident] <;> constructor <;> assumption))
   elabCommand (← `(command| instance $(mkIdent (n `instLawfulProbe)):ident : KicsLean.LawfulProbe $LT :=
-    KicsLean.Transport.lawfulProbe $(id `refIso)))
+    KicsLean.Transport.lawfulProbeOf $(id `refIso) $(id `Approx) $(id `toRef_mono)))
+  elabCommand (← `(command| instance $(mkIdent (n `instMonoTarget)):ident : KicsLean.MonoTarget $LT :=
+    ⟨$(mkCIdent (n `Approx.cut)), $(mkCIdent (n `Approx.fail)), $(mkCIdent (n `Approx.choice)),
+      $(mkCIdent (n `Approx.guard))⟩))
   let β : Ident ← `(β)
   let i : Ident ← `(i)
   let k : Ident ← `(k)
@@ -181,20 +234,37 @@ def connectType (t : Name) (r : RefShape) (ctors : List (Name × Nat)) : Command
   elabCommand (← `(command| theorem $(mkIdent (n `toRef_narrow)):ident {$β : Type} [KicsLean.NonDet $β]
       ($i : KicsLean.ID) ($k : $RT → $β) :
       $(id `narrow) $i (fun $z => $k ($(id `toRef) $z)) = $narrowRef $i $k := rfl))
+  let hn : Ident ← `(h)
+  elabCommand (← `(command| theorem $(mkIdent (n `narrow_mono)):ident {$β : Type} [KicsLean.NonDet $β]
+      [KicsLean.ApproxOrder $β] [KicsLean.MonoTarget $β] {$i : KicsLean.ID} {k k' : $LT → $β}
+      ($hn : ∀ z, KicsLean.ApproxOrder.le (k z) (k' z)) :
+      KicsLean.ApproxOrder.le ($(id `narrow) $i k) ($(id `narrow) $i k') := by
+    unfold $(id `narrow):ident
+    exact KicsLean.MonoTarget.choice_le fun j => by
+      split <;> first | exact $hn:ident _ | exact KicsLean.MonoTarget.fail_le))
+  let mut monoLemmas : Array Name := #[n `approx_refl, n `toRef_mono, n `ofRef_mono, n `narrow_mono]
+  if let some um := r.unifyMono then
+    elabCommand (← `(command| theorem $(mkIdent (n `unify_mono)):ident (s : KicsLean.Supply)
+        {a a' b b' : $LT} (ha : KicsLean.ApproxOrder.le a a') (hb : KicsLean.ApproxOrder.le b b') :
+        KicsLean.Bool.L.Approx (KicsLean.unify s a b) (KicsLean.unify s a' b') :=
+      $(mkCIdent um) s ($(id `toRef_mono) ha) ($(id `toRef_mono) hb)))
+    monoLemmas := monoLemmas.push (n `unify_mono)
   if (← MonadLog.hasErrors) then return
   recordGenerated (#[`toRef, `ofRef, `toVal, `ofVal, `refMaps, `instNormalize, `instSemantics,
     `instApproxOrder, `instUnify].map n)
   recordGeneratedProofs (#[`ofRef_toRef, `toRef_ofRef, `ofVal_toVal, `toVal_ofVal, `refIso,
-    `valIso, `instAgrees, `instCompletes, `instLawfulProbe, `narrow_eq, `toRef_narrow].map n)
+    `valIso, `instAgrees, `instCompletes, `instLawfulProbe, `narrow_eq, `toRef_narrow,
+    `instMonoTarget].map n ++ monoLemmas)
   modifyEnv fun env => connectionExt.addEntry env (t, {
     ref := r.ref, val := r.val, toRef := n `toRef, ofRef := n `ofRef, refIso := n `refIso,
-    valIso := n `valIso })
+    valIso := n `valIso, approx := n `Approx, monoLemmas })
 
 /-- The suffixes of every declaration `connectType` adds under `T.L`. -/
 def connectionSuffixes : List Name :=
   [`toRef, `ofRef, `toVal, `ofVal, `ofRef_toRef, `toRef_ofRef, `ofVal_toVal, `toVal_ofVal,
    `refMaps, `refIso, `valIso, `instNormalize, `instSemantics, `instApproxOrder, `instUnify,
-   `instAgrees, `instCompletes, `instLawfulProbe, `narrow_eq, `toRef_narrow]
+   `instAgrees, `instCompletes, `instLawfulProbe, `narrow_eq, `toRef_narrow, `Approx,
+   `approx_refl, `toRef_mono, `ofRef_mono, `instMonoTarget, `narrow_mono, `unify_mono]
 
 /-- Connects every type of `t`'s group that has a reference shape. A type for which one of
 the generated names is already taken (a constructor named `toRef`, say) is left unconnected,
