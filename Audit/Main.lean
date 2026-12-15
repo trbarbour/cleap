@@ -10,13 +10,25 @@ sees reliably.
 
 Each rule names the requirement it enforces; doc/CHECKS.md has the full table.
 
-Usage: `lake exe audit [--axiom-free MODULE]... [ROOT ...]`
+Usage: `lake exe audit [--axiom-free MODULE]... [--profile-root MODULE]...
+[--exclude MODULE]... [--emit-exceptions] [--report] [ROOT ...]`
 (default roots: `KicsLean Bench Cleap.Prelude`; default axiom-free modules:
-`KicsLean.Core KicsLean.Lifted Cleap.Prelude`). Every module whose name is a root or starts
-with a root is audited.
+`KicsLean.Core KicsLean.Lifted KicsLean.Rigid Cleap.Prelude`). Every module whose name is a
+root or starts with a root is audited by R1–R8.
+
+Rule R9 (TASK-A1, check 3 and the exception list) covers every theorem in the modules under
+the profile roots (default `KicsLean Bench Cleap CleapTests`, or the roots when roots are given
+and no profile root is), and every declaration a generator recorded there, except in the
+excluded modules and their submodules (default `Cleap.Tests.AuditSelfTest`, the self-test's
+deliberately bad fixtures, and `Cleap.Meta`, the generator's metaprograms, whose structures'
+automatic theorems are not verified claims). `--emit-exceptions` prints the current inventory as the Lean source of
+`Audit/ExceptionData.lean` (reasons and next steps kept from the list for roots already in it)
+and exits 0; `--report` prints the inventory grouped by root.
 Exit code 0 when no rule is violated, 1 on a violation, 2 on bad arguments.
 -/
 import Lean
+import Cleap.Meta.Audit
+import Audit.ExceptionData
 
 open Lean
 
@@ -35,27 +47,73 @@ generator that generated code refers to (doc/TASK-3y.md). The generator's metapr
 audited here (they may use `partial def`); the code they generate is (`#audit_generated`). -/
 def defaultRoots : List Name := [`KicsLean, `Bench, `Cleap.Prelude]
 
+/-- Default modules of rule R9: the runtime, the generator, and its tests with every generated
+declaration (TASK-A1, A1.2). -/
+def defaultProfileRoots : List Name := [`KicsLean, `Bench, `Cleap, `CleapTests]
+
+/-- Modules R9 skips by default: deliberately bad fixtures of the self-test. -/
+def defaultExcluded : List Name := [`Cleap.Tests.AuditSelfTest, `Cleap.Meta]
+
+/-- What the run does besides auditing. -/
+inductive Mode where
+  | audit
+  | emitExceptions
+  | report
+  deriving BEq
+
 /-- Command-line configuration. -/
 structure Config where
   roots : List Name
   axiomFree : List Name
+  profileRoots : List Name
+  excluded : List Name
+  mode : Mode
 
-/-- Parses `[--axiom-free MODULE]... [ROOT ...]`. -/
-def parseArgs : List String → Except String (List Name × List Name)
-  | [] => .ok ([], [])
+/-- The arguments as given, before defaults. -/
+structure RawArgs where
+  roots : List Name := []
+  axiomFree : List Name := []
+  profileRoots : List Name := []
+  excluded : List Name := []
+  mode : Mode := .audit
+
+/-- Parses the command line (see the module comment). -/
+def parseArgs : List String → Except String RawArgs
+  | [] => .ok {}
   | "--axiom-free" :: m :: rest => do
-      let (rs, afs) ← parseArgs rest
-      .ok (rs, m.toName :: afs)
-  | ["--axiom-free"] => .error "--axiom-free needs a module name"
+      let r ← parseArgs rest
+      .ok { r with axiomFree := m.toName :: r.axiomFree }
+  | "--profile-root" :: m :: rest => do
+      let r ← parseArgs rest
+      .ok { r with profileRoots := m.toName :: r.profileRoots }
+  | "--exclude" :: m :: rest => do
+      let r ← parseArgs rest
+      .ok { r with excluded := m.toName :: r.excluded }
+  | "--emit-exceptions" :: rest => do
+      let r ← parseArgs rest
+      .ok { r with mode := .emitExceptions }
+  | "--report" :: rest => do
+      let r ← parseArgs rest
+      .ok { r with mode := .report }
+  | [o] => if o == "--axiom-free" || o == "--profile-root" || o == "--exclude" then
+        .error s!"{o} needs a module name"
+      else if o.startsWith "-" then .error s!"unknown option {o}"
+      else .ok { roots := [o.toName] }
   | a :: rest => do
       if a.startsWith "-" then .error s!"unknown option {a}"
-      let (rs, afs) ← parseArgs rest
-      .ok (a.toName :: rs, afs)
+      let r ← parseArgs rest
+      .ok { r with roots := a.toName :: r.roots }
 
 def Config.ofArgs (args : List String) : Except String Config := do
-  let (rs, afs) ← parseArgs args
-  return { roots := if rs.isEmpty then defaultRoots else rs
-           axiomFree := if afs.isEmpty then defaultAxiomFree else afs }
+  let r ← parseArgs args
+  let roots := if r.roots.isEmpty then defaultRoots else r.roots
+  return { roots
+           axiomFree := if r.axiomFree.isEmpty then defaultAxiomFree else r.axiomFree
+           profileRoots := if !r.profileRoots.isEmpty then r.profileRoots
+             else if r.roots.isEmpty then defaultProfileRoots else r.roots
+           excluded := if !r.excluded.isEmpty then r.excluded
+             else if r.roots.isEmpty then defaultExcluded else []
+           mode := r.mode }
 
 /-- Constants whose direct use marks a definition as non-structural
 (L3 and D3: lifted code is structural; no well-founded recursion and no
@@ -139,6 +197,123 @@ def auditEnv (cfg : Config) (env : Environment) :
     vs := (← checkConst cfg env mod n ci) ++ vs
   return (count, vs)
 
+/-! ## Rule R9: check 3 and the exception list (TASK-A1, A1.2) -/
+
+open Cleap.Meta (axiomsOf pathTo classicalRoots renderPath AxiomMemo)
+
+/-- Whether `n` was declared by this package rather than by Lean itself. -/
+def inThisPackage (env : Environment) (n : Name) : Bool :=
+  match env.getModuleIdxFor? n with
+  | none => true
+  | some idx => match env.header.moduleNames[idx.toNat]? with
+    | some m => !([`Init, `Std, `Lean, `Lake].any (·.isPrefixOf m))
+    | none => false
+
+def moduleOf (env : Environment) (n : Name) : Option Name := do
+  let idx ← env.getModuleIdxFor? n
+  env.header.moduleNames[idx.toNat]?
+
+/-- The declarations R9 covers: every theorem in the profile modules, and every declaration a
+generator recorded there; internal auxiliaries are covered through the declarations that use
+them. Sorted by name. -/
+def r9Scope (cfg : Config) (env : Environment) : Array Name := Id.run do
+  let inScope (n : Name) : Bool := match moduleOf env n with
+    | some m => isAudited cfg.profileRoots m && !isAudited cfg.excluded m
+    | none => false
+  let mut out : NameSet := {}
+  for (n, ci) in env.constants.map₁.toList do
+    if ci matches .thmInfo _ && !n.isInternal && inScope n then out := out.insert n
+  for n in Cleap.Meta.generatedExt.getState env ++ Cleap.Meta.generatedProofExt.getState env do
+    if inScope n then out := out.insert n
+  return out.toList.toArray.qsort Name.lt
+
+/-- One declaration's need for `Classical.choice`: its roots, each with the core constant it
+enters through. -/
+structure Need where
+  decl : Name
+  roots : Array (Name × Name)
+
+/-- The declarations in scope that need `Classical.choice`, with their roots. -/
+def classicalNeeds (env : Environment) (scope : Array Name) : StateM AxiomMemo (Array Need) := do
+  let mut out := #[]
+  for n in scope do
+    if (← axiomsOf env n).contains ``Classical.choice then
+      out := out.push { decl := n, roots := ← classicalRoots env (inThisPackage env) n }
+  return out
+
+/-- The violations and warnings of R9. -/
+def checkExceptions (env : Environment) (needs : Array Need) (groups : List ExceptionGroup)
+    (wholeList : Bool) : StateM AxiomMemo (List Violation × List String) := do
+  let mut vs : List Violation := []
+  let mut warns : List String := []
+  -- The list itself is checked only on a run over the default profile modules, where every
+  -- listed name must exist (a fixture run loads other modules).
+  let groupsChecked := if wholeList then groups else []
+  -- Every name on the list exists.
+  for g in groupsChecked do
+    unless env.contains g.root do
+      vs := ⟨g.root, "R9 exceptions", "root on the exception list is not declared"⟩ :: vs
+    for d in g.decls do
+      unless env.contains d do
+        vs := ⟨d, "R9 exceptions", s!"listed under {g.root} but not declared"⟩ :: vs
+  -- Every need is listed.
+  for nd in needs do
+    for (r, e) in nd.roots do
+      let listed := groups.any fun g => g.root == r && g.decls.contains nd.decl
+      unless listed do
+        let p ← pathTo env nd.decl ``Classical.choice
+        vs := ⟨nd.decl, "R9 classical", s!"needs Classical.choice through {r} (via {e}), \
+          not on the exception list: {renderPath p}"⟩ :: vs
+  -- The list only shrinks: an entry that is no longer needed is reported.
+  for g in groupsChecked do
+    for d in g.decls do
+      let still := needs.any fun nd => nd.decl == d && nd.roots.any (·.1 == g.root)
+      if env.contains d && !still then
+        warns := s!"R9 warning: {d} no longer needs Classical.choice through {g.root}; \
+          remove it from the exception list" :: warns
+  return (vs, warns.reverse)
+
+/-- The inventory grouped by root: root, the core constants it uses, its dependants. -/
+def groupByRoot (needs : Array Need) : Array (Name × Array Name × Array Name) := Id.run do
+  let mut m : NameMap (NameSet × NameSet) := {}
+  for nd in needs do
+    for (r, e) in nd.roots do
+      let (es, ds) := (m.find? r).getD ({}, {})
+      m := m.insert r (es.insert e, ds.insert nd.decl)
+  let arr := m.toList.toArray.map fun (r, es, ds) =>
+    (r, es.toList.toArray.qsort Name.lt, ds.toList.toArray.qsort Name.lt)
+  return arr.qsort fun a b => a.1.lt b.1
+
+/-- Lean source for a name. -/
+def nameSrc (n : Name) : String := "`" ++ n.toString
+
+/-- A string literal. -/
+def strSrc (s : String) : String := s.quote
+
+/-- The Lean source of `Audit/ExceptionData.lean` for the current inventory, keeping the
+reasons and next steps of roots already on the list. -/
+def emitExceptions (needs : Array Need) (old : List ExceptionGroup) : String := Id.run do
+  let mut out := "import Audit.Exceptions\n\n/-! The exception list (TASK-A1, V4); see \
+    `Audit/Exceptions.lean`. Generated by\n`lake exe audit --emit-exceptions`, then given \
+    reasons and next steps by hand. -/\n\nnamespace Audit\n\n\
+    def exceptions : List ExceptionGroup := [\n"
+  let groups := groupByRoot needs
+  for h : i in [:groups.size] do
+    let (r, es, ds) := groups[i]
+    let prev := old.find? (·.root == r)
+    let reason := (prev.map (·.reason)).getD "TODO"
+    let next := (prev.map (·.next)).getD "TODO"
+    let usesSrc := ", ".intercalate (es.toList.map nameSrc)
+    out := out ++ "  { root := " ++ nameSrc r ++ "\n    uses := [" ++ usesSrc ++ "]\n" ++
+      "    reason := " ++ strSrc reason ++ "\n    next := " ++ strSrc next ++ "\n    decls := [\n"
+    for h : j in [:ds.size] do
+      let sep := if j + 1 == ds.size then "]" else ","
+      out := out ++ s!"      {nameSrc ds[j]}{sep}\n"
+    let sep := if i + 1 == groups.size then " }" else " },"
+    out := out ++ s!"   {sep}\n"
+  out := out ++ "]\n\nend Audit\n"
+  return out
+
 end Audit
 
 def main (args : List String) : IO UInt32 := do
@@ -147,10 +322,36 @@ def main (args : List String) : IO UInt32 := do
     | .error e => IO.eprintln s!"audit: {e}"; return 2
   let roots := cfg.roots
   initSearchPath (← findSysroot)
-  let env ← importModules (roots.map ({ module := · })).toArray {}
-  let ctx : Core.Context := { fileName := "<audit>", fileMap := default }
+  let mods := (roots ++ cfg.profileRoots).eraseDups
+  -- The generators' records (`generatedExt`, `generatedProofExt`) are environment extensions
+  -- registered by `initialize` in `Cleap.Meta.Ext`, which this executable imports, so their
+  -- imported entries are loaded with `loadExts`.
+  let env ← importModules (mods.map ({ module := · })).toArray {} (loadExts := true)
+  let ctx : Core.Context := { fileName := "<audit>", fileMap := default, maxHeartbeats := 0 }
+  -- R9: check 3 over the profile modules, against the exception list.
+  let scope := Audit.r9Scope cfg env
+  let (needs, memo) := (Audit.classicalNeeds env scope).run {}
+  match cfg.mode with
+  | .emitExceptions =>
+    IO.print (Audit.emitExceptions needs Audit.exceptions)
+    return 0
+  | .report =>
+    let recorded := Cleap.Meta.generatedExt.getState env ++ Cleap.Meta.generatedProofExt.getState env
+    IO.println s!"R9 scope: {scope.size} declarations ({recorded.size} recorded), \
+      {needs.size} need Classical.choice"
+    for (r, es, ds) in Audit.groupByRoot needs do
+      IO.println s!"{r} (via {es.toList}): {ds.size}"
+    return 0
+  | .audit => pure ()
+  let ((r9, warns), _) := (Audit.checkExceptions env needs Audit.exceptions
+    (cfg.profileRoots == Audit.defaultProfileRoots)).run memo
   let ((count, vs), _) ← (Audit.auditEnv cfg env).toIO ctx { env }
-  let sorted := vs.toArray.qsort (fun a b => a.render < b.render)
+  let sorted := (vs ++ r9).toArray.qsort (fun a b => a.render < b.render)
+  for w in warns do
+    IO.println w
+  IO.println s!"R9: {scope.size} declarations checked, {needs.size} need Classical.choice, \
+    all on the exception list ({Audit.exceptions.length} roots)" |> fun act =>
+    if r9.isEmpty then act else pure ()
   for v in sorted do
     IO.eprintln v.render
   -- A vacuous pass would hide a misconfigured root list.
