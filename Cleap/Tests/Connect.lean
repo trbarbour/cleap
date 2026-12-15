@@ -68,21 +68,31 @@ inductive Token where
 example (v : Nat) : ImplicitPeano.L.toVal (ImplicitPeano.L.ofVal v) = v :=
   ImplicitPeano.L.toVal_ofVal v
 
-/-- info: Cleap.Tests.Connect.Token.L is not connected to the runtime -/
+/--
+info: Cleap.Tests.Connect.Token.L is not connected to the runtime; it has a generated probe (search without proofs)
+-/
 #guard_msgs in #logic_connection Token
 
 example : Token.L := Token.L.toRef
 
-/-- info: List.L is not connected to the runtime -/
+/--
+info: List.L is not connected to the runtime; it has a generated probe (search without proofs)
+-/
 #guard_msgs in #logic_connection List
 
-/-- info: Option.L is not connected to the runtime -/
+/--
+info: Option.L is not connected to the runtime; it has a generated probe (search without proofs)
+-/
 #guard_msgs in #logic_connection Option
 
-/-- info: Cleap.Tests.Connect.Tri.L is not connected to the runtime -/
+/--
+info: Cleap.Tests.Connect.Tri.L is not connected to the runtime; it has a generated probe (search without proofs)
+-/
 #guard_msgs in #logic_connection Tri
 
-/-- info: Cleap.Tests.Connect.Tagged.L is not connected to the runtime -/
+/--
+info: Cleap.Tests.Connect.Tagged.L is not connected to the runtime; it has a generated probe (search without proofs)
+-/
 #guard_msgs in #logic_connection Tagged
 
 /-! ## C2: the instances resolve, and decode into the user's type -/
@@ -110,15 +120,17 @@ theorem sem_hole :
     KicsLean.Semantics.sem (fun _ => .app 1 [.app 0 []]) (N.L.hole (.prog [])) =
       .value (n 1) := rfl
 
--- No `Normalize` for an unconnected type.
+-- An unconnected type has a generated probe (TASK-3i I6) but no laws: no `Semantics`.
+example : KicsLean.Normalize Tri.L := inferInstance
+
 /--
 error: failed to synthesize
-  KicsLean.Normalize Tri.L
+  KicsLean.Semantics Tri.L Tri
 
 Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
 -/
 #guard_msgs in
-example : KicsLean.Normalize Tri.L := inferInstance
+example : KicsLean.Semantics Tri.L Tri := inferInstance
 
 /-! ## C3: the generated theorems -/
 
