@@ -17,6 +17,7 @@ import Cleap.Tests.Correspondence
 import Cleap.Tests.Milestone
 import Cleap.Tests.SearchDiff
 import Cleap.Tests.Rigid
+import Cleap.Tests.Witness
 
 /-!
 # The audit of every generated lifted declaration (TASK-3y, Rules and acceptance criteria)
@@ -29,6 +30,6 @@ are pinned, so that a generator that stops recording its output
 is noticed.
 -/
 
-/-- info: audit: 480 generated declarations, structural and axiom-free; 259 generated proofs, structural with permitted axioms -/
+/-- info: audit: 484 generated declarations, structural and axiom-free; 259 generated proofs, structural with permitted axioms -/
 #guard_msgs in
 #audit_generated
