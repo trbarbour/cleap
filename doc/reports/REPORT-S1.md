@@ -81,7 +81,7 @@ No disagreement was found between the brief and DESIGN on the semantics itself. 
 
 **C8. Wiring.** One `[[lean_lib]]` stanza, plus `CleapSource` in `defaultTargets`. Without that, `lake build --wfail` in CI would not build the library or run its pinned axioms. One line at the end of `scripts/test-checks.sh` runs `check-source-deps.sh --self-test` (D1 and D2). One CI step runs the check on the real tree. The `CHECKS.md` row is numbered **CS1**, not C7, so that it can't collide with the new audit checks of step A1, which edits the same table in parallel.
 
-**C9. The dependency check is an allowlist.** A module may import `Init`, `Std`, `Lean`, or an existing `Cleap.Source` module, and nothing else. A denylist of `KicsLean` and `Cleap.Meta` would let a new library slip through. The self-test checks that the fixture is rejected *for its `KicsLean.Core` import*, so a check that fails for some unrelated reason doesn't pass the test.
+**C9. The dependency check is an allowlist.** A module may import `Init`, `Std`, `Lean`, or an existing `Cleap.Source` module, and nothing else. A denylist of `KicsLean` and `Cleap.Meta` would let a new library slip through. The self-test checks that the fixture is rejected *for its `KicsLean.Core` import*, so a check that fails for some unrelated reason doesn't pass the test. Imports are read with Lean's own header parser (`lean --deps-json`), not a line pattern. The first version used `sed`, and Codex's review of PR 40 showed it missed `import` followed by the module name on the next line. A second fixture, `source-deps-split`, pins that case.
 
 ## 4. Proof cost, and what the next slice needs
 

@@ -7,7 +7,8 @@
 #
 # Usage: check-source-deps.sh [TREE]   check TREE/Cleap/Source (default: the repository)
 #        check-source-deps.sh --self-test
-#          D1: the fixture tree scripts/fixtures/source-deps-bad must be rejected;
+#          D1: the fixture tree scripts/fixtures/source-deps-bad must be rejected, and so must
+#          scripts/fixtures/source-deps-split (the module name on the line after `import`);
 #          D2: the real Cleap/Source must be accepted.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -19,6 +20,14 @@ if [ "${1:-}" = "--self-test" ]; then
   set -e
   if [ "$rc" -ne 1 ] || ! grep -q 'imports KicsLean.Core, outside' <<<"$out"; then
     echo "check-source-deps: the fixture importing KicsLean.Core was not rejected for it (D1)" >&2
+    exit 1
+  fi
+  set +e
+  out=$(./scripts/check-source-deps.sh scripts/fixtures/source-deps-split 2>&1 >/dev/null)
+  rc=$?
+  set -e
+  if [ "$rc" -ne 1 ] || ! grep -q 'imports KicsLean.Core, outside' <<<"$out"; then
+    echo "check-source-deps: the split-line import of KicsLean.Core was not rejected (D1b)" >&2
     exit 1
   fi
   ./scripts/check-source-deps.sh >/dev/null || {
@@ -38,25 +47,29 @@ mapfile -t files < <(find "$dir" -name '*.lean' | sort)
 
 bad=0
 for f in "${files[@]}"; do
-  # Import commands, with Lean's optional `public`/`private`/`meta` modifiers; one or more
-  # module names may follow `import`.
-  while IFS= read -r mods; do
-    for m in $mods; do
-      case "$m" in
-        Init|Init.*|Std|Std.*|Lean|Lean.*) ;;
-        Cleap.Source.*)
-          rel="${m//./\/}.lean"
-          if [ ! -f "$tree/$rel" ]; then
-            echo "check-source-deps: $f imports $m, which is not a module under $dir" >&2
-            bad=1
-          fi ;;
-        *)
-          echo "check-source-deps: $f imports $m, outside Lean core and Cleap.Source" >&2
-          bad=1 ;;
-      esac
-    done
-  done < <(sed -nE 's/^[[:space:]]*((public|private|meta)[[:space:]]+)*import[[:space:]]+//p' "$f" \
-             | sed -E 's/--.*$//')
+  # Lean's own header parser (`lean --deps-json`) lists the imports, so every form Lean accepts
+  # (modifiers, several names per command, names on a later line, comments) is seen exactly as
+  # Lean sees it. It parses the header only and resolves nothing, so the fixture need not build.
+  json=$(lean --deps-json "$f") || { echo "check-source-deps: lean could not read $f" >&2; exit 2; }
+  if ! grep -q '"errors":\[\]' <<<"$json"; then
+    echo "check-source-deps: lean reports header errors in $f: $json" >&2
+    bad=1
+    continue
+  fi
+  while IFS= read -r m; do
+    case "$m" in
+      Init|Init.*|Std|Std.*|Lean|Lean.*) ;;
+      Cleap.Source.*)
+        rel="${m//./\/}.lean"
+        if [ ! -f "$tree/$rel" ]; then
+          echo "check-source-deps: $f imports $m, which is not a module under $dir" >&2
+          bad=1
+        fi ;;
+      *)
+        echo "check-source-deps: $f imports $m, outside Lean core and Cleap.Source" >&2
+        bad=1 ;;
+    esac
+  done < <(grep -oE '"module":"[^"]*"' <<<"$json" | sed -E 's/^"module":"(.*)"$/\1/')
 done
 
 [ "$bad" -eq 0 ] || exit 1
