@@ -136,7 +136,7 @@ def needsSupplyExpr (env : Environment) (arities : NameMap Nat) (closures : FVar
     Bool :=
   (e.find? fun sub => match sub with
     | .const c _ =>
-      c == ``Logic.choice || c == ``Logic.free ||
+      c == ``Logic.choice || c == ``Logic.free || c == ``Logic.unify ||
         (findIn liftedFunExt env c |>.map (·.supply) |>.getD false)
     | .app .. =>
       match sub.getAppFn.consumeMData with
@@ -151,6 +151,7 @@ def needsSupplyExpr (env : Environment) (arities : NameMap Nat) (closures : FVar
               | _ =>
                 if c == ``Logic.choice then some 4
                 else if c == ``Logic.failed || c == ``Logic.free then some 2
+                else if c == ``Logic.unify || c == ``Logic.ensure then some 3
                 else none
         arity?.any (sub.getAppNumArgs > ·)
       | _ => true
@@ -164,7 +165,8 @@ partial def isValueExpr (env : Environment) (e : Expr) : Bool :=
   match e.consumeMData with
   | .fvar _ | .lam .. | .sort _ | .lit _ | .forallE .. => true
   | .const c _ =>
-    !(c == ``Logic.choice || c == ``Logic.failed || c == ``Logic.free) &&
+    !(c == ``Logic.choice || c == ``Logic.failed || c == ``Logic.free || c == ``Logic.unify ||
+        c == ``Logic.ensure) &&
       !(findIn liftedFunExt env c |>.map (·.groupArity == 0) |>.getD false)
   | e@(.app ..) =>
     match e.getAppFn.consumeMData with
@@ -214,6 +216,12 @@ structure BodyCtx where
   supply? : Option Ident
   /-- Base name for matchers created while lifting this body. -/
   baseName : Name
+
+/-- The connection of the generated `Bool.L`, needed by `=:=` and `&>` (TASK-3i I2). -/
+def boolConnection {m : Type → Type} [Monad m] [MonadEnv m] [MonadError m] : m Connection := do
+  match findIn connectionExt (← getEnv) ``Bool with
+  | some c => return c
+  | none => throwError "logic: `=:=` and `&>` need `deriving instance Lifted for Bool`"
 
 /-- `let x₁ : T₁ := v₁; …; body`. -/
 def mkLets (binds : Array (Ident × Term × Term)) (body : Term) : MetaM Term :=
@@ -354,6 +362,30 @@ partial def liftConstApp (ctx : BodyCtx) (c : Name) (args : Array Expr) : LiftM 
     let n ← freshSite
     let some sv := ctx.supply? | throwError "lift: a supply is needed here but the group has none"
     return ← `(KicsLean.NonDet.hole (Cleap.Supply.idAt $(quote n) $sv))
+  if c == ``Logic.unify && args.size ≥ 3 then
+    -- `a =:= b` (D10): the operands' type must be connected to the runtime (J1), and the
+    -- result crosses from `KicsLean.Bool.L` to the generated `Bool.L` through `ofRef`.
+    let ty ← inCtx (whnf args[0]!)
+    let connected := match ty.getAppFn.constName? with
+      | some t => (findIn connectionExt env t).isSome
+      | none => false
+    unless connected do
+      throwError "logic: `=:=` at type `{ty}` needs a type connected to the runtime \
+        (Peano or two-constant shape, TASK-3i J1)"
+    let bc ← boolConnection
+    let a' ← liftExpr ctx args[1]!
+    let b' ← liftExpr ctx args[2]!
+    let n ← freshSite
+    let some sv := ctx.supply? | throwError "lift: a supply is needed here but the group has none"
+    let u ← `($(mkCIdent bc.ofRef) (KicsLean.unify (Cleap.Supply.site $(quote n) $sv) $a' $b'))
+    return ← liftValueApp ctx (← `(($u))) args[3:].toArray
+  if c == ``Logic.ensure && args.size ≥ 3 then
+    -- `b &> x`: the generated `Bool.L` crosses to `KicsLean.Bool.L` through `toRef`.
+    let bc ← boolConnection
+    let b' ← liftExpr ctx args[1]!
+    let x' ← liftExpr ctx args[2]!
+    let e ← `(KicsLean.ensure.L $ctx.lvl ($(mkCIdent bc.toRef) $b') $x')
+    return ← liftValueApp ctx (← `(($e))) args[3:].toArray
   let ci ← getConstInfo c
   let binders ← inCtx (forallTelescopeReducing ci.type fun xs _ => pure xs.size)
   let instTy ← inCtx (instantiateForall ci.type args[:min args.size binders].toArray)
