@@ -16,6 +16,8 @@ the kernel) and shows it.
 * W5: a type used by several fields is built once and `let`-bound, so a chain of types each
   with two fields of the previous one gives a value linear in the chain, not exponential
   (Codex review of PR 35).
+* W6: a field of a universe-polymorphic type used at universe 1 gets its witness at universe 1
+  (Codex review of PR 35).
 -/
 
 namespace Cleap.Tests.Witness
@@ -122,5 +124,17 @@ structure E30 where (l r : E29)
 #guard_msgs (drop info) in #logic_witness E30
 
 example : E30.groundWitness.l.r.l.r.l = E30.groundWitness.r.l.r.l.r := rfl
+
+/-! ## W6: universes of the reached types -/
+
+universe u in
+structure U where
+  x : ULift.{u, 0} Bool
+
+structure Wrap where
+  w : U.{1}
+
+/-- info: Cleap.Tests.Witness.Wrap.groundWitness := { w := { x := { down := false } } } -/
+#guard_msgs in #logic_witness Wrap
 
 end Cleap.Tests.Witness

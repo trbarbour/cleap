@@ -50,11 +50,16 @@ inductive Inadmissible where
   | tooLarge
   | empty (t : Expr) (via : Option (Name × Expr))
 
-/-- The field types of constructor `c` of the inductive application `I ps`. -/
-def admissibleFields (c : Name) (ps : Array Expr) : MetaM (Except Inadmissible (Array Expr)) := do
+/-- The field types of constructor `c` of the inductive application `I.{us} ps`. The
+constructor's universe parameters are the inductive's, so they are instantiated with `us`: the
+field types, and the witnesses built from them, live in the same universes as the type that
+reached them. -/
+def admissibleFields (c : Name) (us : List Level) (ps : Array Expr) :
+    MetaM (Except Inadmissible (Array Expr)) := do
   let cv ← getConstInfoCtor c
-  let ty ← instantiateForall (cv.type.instantiateLevelParams cv.levelParams
-    (cv.levelParams.map fun _ => levelZero)) ps
+  unless cv.levelParams.length == us.length do
+    throwError "logic: constructor `{c}` has {cv.levelParams.length} universe parameters, its type {us.length}"
+  let ty ← instantiateForall (cv.type.instantiateLevelParams cv.levelParams us) ps
   forallTelescopeReducing ty fun xs _ => do
     let mut out := #[]
     for x in xs do
@@ -82,7 +87,7 @@ def reachTypes (τ : Expr) : MetaM (Except Inadmissible (Array Reached)) := do
     if done.size ≥ maxReachable then return .error .tooLarge
     if t.isForall then return .error (.function t)
     if t.hasFVar || t.hasMVar then return .error (.open_ t)
-    let .const I _ := t.getAppFn | return .error (.notInductive t)
+    let .const I us := t.getAppFn | return .error (.notInductive t)
     let some (.inductInfo iv) := (← getEnv).find? I | return .error (.notInductive t)
     -- An indexed family: a constructor may not return the requested indices, so the fixed
     -- point below, which ignores constructor results, would be unsound (D26).
@@ -90,7 +95,7 @@ def reachTypes (τ : Expr) : MetaM (Except Inadmissible (Array Reached)) := do
     let ps := t.getAppArgs[:iv.numParams].toArray
     let mut ctors := #[]
     for c in iv.ctors do
-      match ← admissibleFields c ps with
+      match ← admissibleFields c us ps with
       | .error e => return .error e
       | .ok fs =>
         ctors := ctors.push (c, fs)

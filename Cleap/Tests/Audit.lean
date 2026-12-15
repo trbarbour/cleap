@@ -30,6 +30,6 @@ are pinned, so that a generator that stops recording its output
 is noticed.
 -/
 
-/-- info: audit: 486 generated declarations, structural and axiom-free; 259 generated proofs, structural with permitted axioms -/
+/-- info: audit: 487 generated declarations, structural and axiom-free; 259 generated proofs, structural with permitted axioms -/
 #guard_msgs in
 #audit_generated
