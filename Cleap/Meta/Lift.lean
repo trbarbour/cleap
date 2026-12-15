@@ -178,6 +178,25 @@ partial def isValueExpr (env : Environment) (e : Expr) : Bool :=
     | _ => false
   | _ => false
 
+/-- How many binders eta-expanding the point-free value body `e` may add without moving an
+application boundary (D27; REVIEW-3Y-2D-T2 §2): the parameters still missing from the head's
+first lambda group, for a lifted function or a constructor. `none` for any other head, such as
+a function parameter, whose grouping is unknown: flattening through its arrows would defer
+every call to the last argument, and so make each later application choose again. -/
+def etaBound (env : Environment) (e : Expr) : Option Nat :=
+  let e := e.consumeMData
+  match e.getAppFn.consumeMData with
+  | .const c _ =>
+    let k := e.getAppNumArgs
+    match findIn liftedFunExt env c with
+    | some lf => if k < lf.groupArity then some (lf.groupArity - k) else none
+    | none => match env.find? c with
+      | some (.ctorInfo cv) =>
+        let n := cv.numParams + cv.numFields
+        if k < n then some (n - k) else none
+      | _ => none
+  | _ => none
+
 /-! ## Bodies -/
 
 /-- The argument order of `L`: a main unit takes the structural argument at its original
@@ -603,14 +622,18 @@ def liftGroupM (src : Name) : LiftM (Array (Name × LiftedFun)) := do
     let value := value.instantiateLevelParams lparams (lparams.map fun _ => levelZero)
     let (xs, body) ← introLambdas value
     let body ← betaVars body
-    -- A point-free body (`zipWith Prod.mk`) is eta-expanded when that binds nothing (D27).
+    -- A point-free body (`zipWith Prod.mk`) is eta-expanded when that binds nothing, and only
+    -- up to the end of its head's first lambda group (`etaBound`, D27): a function that group
+    -- returns stays a value, so the definition keeps the head's application boundaries.
     let (xs, body) ← do
       let bty ← inCtx (do whnf (← inferType body))
-      if bty.isForall && (← matcherTree body).isNone && isValueExpr env body then
-        let lam ← inCtx (etaExpand body)
-        let (ys, body') ← introLambdas lam
+      match bty.isForall, (← matcherTree body).isNone && isValueExpr env body, etaBound env body with
+      | true, true, some k =>
+        let lam ← inCtx <| forallBoundedTelescope (← inferType body) k fun ys _ =>
+          mkLambdaFVars ys (mkAppN body ys)
+        let (ys, body') ← introLambdas lam (some k)
         pure (xs ++ ys, ← betaVars body')
-      else pure (xs, body)
+      | _, _, _ => pure (xs, body)
     arities := arities.insert n xs.size
     -- Leading type parameters (shared across the group).
     let mut ntp := 0

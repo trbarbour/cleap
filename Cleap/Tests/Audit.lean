@@ -8,6 +8,7 @@ import Cleap.Tests.RegressTypes
 import Cleap.Tests.RegressFuns
 import Cleap.Tests.RegressCore
 import Cleap.Tests.Review
+import Cleap.Tests.Boundaries
 
 /-!
 # The audit of every generated lifted declaration (TASK-3y, Rules and acceptance criteria)
@@ -18,6 +19,6 @@ definition, structural (no well-founded recursion reached through the package) a
 is noticed.
 -/
 
-/-- info: audit: 285 generated declarations, structural and axiom-free -/
+/-- info: audit: 295 generated declarations, structural and axiom-free -/
 #guard_msgs in
 #audit_generated
