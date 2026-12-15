@@ -24,7 +24,11 @@ conservative. It rejects:
 * a reachable type with no finite ground value (`Empty`; a type whose constructors are all
   recursive), even when the outer type is inhabited by another constructor (`List Empty`);
 * a type that mentions a type variable or a local, whose instances can't be checked here;
-* a dependent field, a non-inductive type, or more than `maxReachable` reachable types.
+* an indexed family (D26): the fixed point ignores which indices a constructor returns, so
+  `OnlyTrue false` would count as inhabited by `yes : OnlyTrue true`;
+* a dependent field, a non-inductive type, or more than `maxReachable` distinct reachable
+  types (a conservative implementation bound: types are compared syntactically after
+  weak-head normalisation, so definitionally equal spellings count separately).
 
 A rejection is a clear error at the `free` site, never a wrong answer.
 -/
@@ -42,6 +46,7 @@ inductive Inadmissible where
   | notInductive (t : Expr)
   | open_ (t : Expr)
   | dependent (ctor : Name)
+  | indexed (t : Expr)
   | tooLarge
   | empty (t : Expr) (via : Option (Name × Expr))
 
@@ -78,6 +83,9 @@ def reachTypes (τ : Expr) : MetaM (Except Inadmissible (Array Reached)) := do
     if t.hasFVar || t.hasMVar then return .error (.open_ t)
     let .const I _ := t.getAppFn | return .error (.notInductive t)
     let some (.inductInfo iv) := (← getEnv).find? I | return .error (.notInductive t)
+    -- An indexed family: a constructor may not return the requested indices, so the fixed
+    -- point below, which ignores constructor results, would be unsound (D26).
+    if iv.numIndices ≠ 0 then return .error (.indexed t)
     let ps := t.getAppArgs[:iv.numParams].toArray
     let mut ctors := #[]
     for c in iv.ctors do
@@ -136,6 +144,7 @@ def checkAdmissible (τ : Expr) : MetaM Unit := do
     | .notInductive t => pure m!"`{t}` is not an inductive type"
     | .open_ t => pure m!"`{t}` mentions a type variable or local, so its instances can't be checked here"
     | .dependent c => pure m!"constructor `{c}` has a dependent field"
+    | .indexed t => pure m!"`{t}` is an indexed family, whose constructors may not produce its indices (D26)"
     | .tooLarge => pure m!"more than {maxReachable} types are reachable through its fields"
     | .empty t none => pure m!"`{t}` has no finite ground value"
     | .empty t (some (c, p)) =>
