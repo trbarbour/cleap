@@ -55,16 +55,20 @@ structure RefShape where
   refApprox : Name
   /-- The reference's `=:=` monotonicity lemma, if it has one. -/
   unifyMono : Option Name
+  /-- The reference's embedding of ground values (its `KicsLean.Embed` function). -/
+  refEmbed : Name
 
 /-- The references (J1). Small and reversible: a new reference needs its instances and laws in
 `KicsLean`, and an entry here. -/
 def refShapes : List RefShape := [
   { ref := ``KicsLean.N.L, refCtors := [``KicsLean.N.L.zero, ``KicsLean.N.L.succ],
     arities := [0, 1], val := ``Nat, valCtors := [``Nat.zero, ``Nat.succ],
-    refApprox := ``KicsLean.N.L.Approx, unifyMono := some ``KicsLean.unify_mono },
+    refApprox := ``KicsLean.N.L.Approx, unifyMono := some ``KicsLean.unify_mono,
+    refEmbed := ``KicsLean.N.L.ofNat },
   { ref := ``KicsLean.Bool.L, refCtors := [``KicsLean.Bool.L.false, ``KicsLean.Bool.L.true],
     arities := [0, 0], val := ``Bool, valCtors := [``Bool.false, ``Bool.true],
-    refApprox := ``KicsLean.Bool.L.Approx, unifyMono := none }]
+    refApprox := ``KicsLean.Bool.L.Approx, unifyMono := none,
+    refEmbed := ``KicsLean.Bool.L.ofBool }]
 
 /-- The constructors and arities of `t` when `t` has a connectable shape: alone in its group,
 no parameters or indices, every field of type `t`. -/
@@ -207,6 +211,24 @@ def connectType (t : Name) (r : RefShape) (ctors : List (Name × Nat)) : Command
     KicsLean.Transport.agrees $(id `refIso) $(id `valIso)))
   elabCommand (← `(command| instance $(mkIdent (n `instCompletes)):ident : KicsLean.Completes $LT $TT :=
     KicsLean.Transport.completes $(id `refIso) $(id `valIso)))
+  -- Tier 2 (J5): `Known` by transport, `Embed` from the generated `T.L.embed` (one embedding:
+  -- `KicsLean.Embed` is `Cleap.Lifted`'s), with `embed_toRef` linking it to the reference's.
+  let kR : Ident ← `(R)
+  let kn : Ident ← `(n)
+  let kx : Ident ← `(x)
+  let kk : Ident ← `(κ)
+  let ka : Ident ← `(a)
+  elabCommand (← `(command| instance $(mkIdent (n `instKnown)):ident : KicsLean.Known $LT $TT :=
+    ⟨fun {$kR} _ $kn $kx $kk => KicsLean.known $kn ($(id `toRef) $kx) (fun $ka => $kk ($(id `ofVal) $ka))⟩))
+  -- High priority: `Embed`'s lifted type is an `outParam`, so inside Cleap a rigid result of
+  -- type `T` must find the generated `T.L` before the reference's (`Embed Nat KicsLean.N.L`).
+  elabCommand (← `(command| instance (priority := high) $(mkIdent (n `instEmbed)):ident :
+      KicsLean.Embed $TT $LT := ⟨$(id `embed)⟩))
+  let eb : Ident ← `(b)
+  elabCommand (← `(command| theorem $(mkIdent (n `embed_toRef)):ident ($eb : $TT) :
+      $(id `toRef) ($(id `embed) $eb) = $(mkCIdent r.refEmbed) ($(id `toVal) $eb) := by
+    induction $eb:ident <;> simp_all [$(id `embed):ident, $(id `toRef):ident, $(id `toVal):ident,
+      $(mkCIdent r.refEmbed):ident]))
   let x : Ident ← `(x)
   let h : Ident ← `(h)
   let rA := mkCIdent r.refApprox
@@ -252,10 +274,10 @@ def connectType (t : Name) (r : RefShape) (ctors : List (Name × Nat)) : Command
     monoLemmas := monoLemmas.push (n `unify_mono)
   if (← MonadLog.hasErrors) then return
   recordGenerated (#[`toRef, `ofRef, `toVal, `ofVal, `refMaps, `instNormalize, `instSemantics,
-    `instApproxOrder, `instUnify].map n)
+    `instApproxOrder, `instUnify, `instKnown, `instEmbed].map n)
   recordGeneratedProofs (#[`ofRef_toRef, `toRef_ofRef, `ofVal_toVal, `toVal_ofVal, `refIso,
     `valIso, `instAgrees, `instCompletes, `instLawfulProbe, `narrow_eq, `toRef_narrow,
-    `instMonoTarget].map n ++ monoLemmas)
+    `instMonoTarget, `embed_toRef].map n ++ monoLemmas)
   modifyEnv fun env => connectionExt.addEntry env (t, {
     ref := r.ref, val := r.val, toRef := n `toRef, ofRef := n `ofRef, refIso := n `refIso,
     valIso := n `valIso, approx := n `Approx, monoLemmas })
@@ -265,7 +287,8 @@ def connectionSuffixes : List Name :=
   [`toRef, `ofRef, `toVal, `ofVal, `ofRef_toRef, `toRef_ofRef, `ofVal_toVal, `toVal_ofVal,
    `refMaps, `refIso, `valIso, `instNormalize, `instSemantics, `instApproxOrder, `instUnify,
    `instAgrees, `instCompletes, `instLawfulProbe, `narrow_eq, `toRef_narrow, `Approx,
-   `approx_refl, `toRef_mono, `ofRef_mono, `instMonoTarget, `narrow_mono, `unify_mono]
+   `approx_refl, `toRef_mono, `ofRef_mono, `instMonoTarget, `narrow_mono, `unify_mono,
+   `instKnown, `instEmbed, `embed_toRef]
 
 /-! ## Search without proofs: a generated `Normalize` for unconnected types (TASK-3i I6)
 
@@ -409,7 +432,8 @@ def connectGroup (t : Name) : CommandElabM Unit := do
     if let some (r, cs) ← liftTermElabM <| findReference g then
       unless connectionSuffixes.any (fun s => env.contains (L ++ s)) do
         connectType g r cs
-    if (findIn connectionExt (← getEnv) g).isNone &&
+    let env ← getEnv
+    if (findIn connectionExt env g).isNone && !(← MonadLog.hasErrors) &&
         !probeSuffixes.any (fun s => env.contains (L ++ s)) then
       probeType g
 

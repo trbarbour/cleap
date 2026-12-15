@@ -228,6 +228,38 @@ def boolConnection {m : Type → Type} [Monad m] [MonadEnv m] [MonadError m] : m
 def mkLets (binds : Array (Ident × Term × Term)) (body : Term) : MetaM Term :=
   binds.foldrM (fun (x, t, v) b => `(let $x:ident : $t := $v; $b)) body
 
+/-- Re-elaborates the callee of a rigid call the way the generated call will: `c` with a
+fresh metavariable for each argument, the explicit ones' types and the result type unified with
+the source call's, and instance arguments synthesized (Lean fills in no default for an
+implicit `optParam`). Returns
+the first implicit or instance argument that doesn't come out as the source's (up to
+definitional equality), with the reason, or `none` when all do. -/
+def rebuiltMismatch (c : Name) (args : Array Expr) (nb : Nat) :
+    MetaM (Option (Nat × Expr × MessageData)) := withNewMCtxDepth do
+  let k := min args.size nb
+  let cm ← mkConstWithFreshMVarLevels c
+  let origTy ← inferType (mkAppN cm args[:k])
+  let (ms, bis, rest) ← forallMetaTelescopeReducing (← inferType cm) (some k)
+  for i in [:k] do
+    if bis[i]!.isExplicit then
+      discard <| isDefEq (← inferType ms[i]!) (← inferType args[i]!)
+  discard <| isDefEq rest origTy
+  for i in [:k] do
+    if bis[i]!.isInstImplicit && !(← ms[i]!.mvarId!.isAssigned) then
+      if let some s ← synthInstance? (← instantiateMVars (← inferType ms[i]!)) then
+        discard <| isDefEq ms[i]! s
+  for i in [:k] do
+    if bis[i]!.isExplicit then continue
+    let a := args[i]!
+    if a.hasFVar then
+      return some (i, a, m!"is local, and generated code can't name it")
+    let v ← instantiateMVars ms[i]!
+    if v.hasExprMVar then
+      return some (i, a, m!"is not determined by the argument and result types, and generated code can't name it")
+    unless ← isDefEq v a do
+      return some (i, a, m!"is not the one generated code would find:{indentExpr v}")
+  return none
+
 mutual
 
 /-- Lifts an expression (D27: sharing is preserved, see the module doc). -/
@@ -440,7 +472,99 @@ partial def liftConstApp (ctx : BodyCtx) (c : Name) (args : Array Expr) : LiftM 
     let sArg ← if lf.supply then pure #[← siteSupply ctx] else pure #[]
     let call ← `($(mkCIdent lf.lift) $ctx.lvl $sArg* $args'*)
     return ← liftValueApp ctx (← `(($call))) args[n:].toArray
-  noLiftError c
+  liftRigid ctx c ci args instTy
+
+/-- Tier 2 (J5, TASK-3i I7): a call of a function with no lift is emitted inline as
+`KicsLean.rigid1/2/3 f lvl x₁ …`: each argument is made known (narrowed if it is a hole, at
+fuel `lvl`), then `f` runs unchanged on plain values, and its result is embedded. Implicit and
+instance arguments are left to elaboration; the explicit ones, one to three, are the lifted
+arguments, each let-bound once (K8, K9), so a shared argument is narrowed once. A partial
+application becomes a function value over the missing arguments. Refused with a message: a
+function declared tier 1 (it should have a lift), an explicit type or proof argument (a
+decidable precondition has no surface yet), a dependent result, more than three value
+arguments, and argument or result types not connected to the runtime (J1). -/
+partial def liftRigid (ctx : BodyCtx) (c : Name) (ci : ConstantInfo) (args : Array Expr)
+    (instTy : Expr) : LiftM Term := do
+  let env ← getEnv
+  if findIn tierExt env c == some .narrowing then noLiftError c
+  if c == ``OfNat.ofNat then
+    throwError "logic: numeric literals are not supported yet (they need native numbers, D9)"
+  let fail {α : Type} (why : MessageData) : LiftM α :=
+    throwError m!"logic: `{c}` is called rigidly (tier 2), but {why}"
+  let shape ← inCtx <| forallTelescopeReducing ci.type fun xs body => do
+    let mut vals : Array Nat := #[]
+    let mut insts : Array Nat := #[]
+    for i in [:xs.size] do
+      let x := xs[i]!
+      let t ← inferType x
+      if (← x.fvarId!.getBinderInfo).isInstImplicit then insts := insts.push i
+      if (← x.fvarId!.getBinderInfo).isExplicit then
+        if t.isSort then return Except.error m!"it has an explicit type argument"
+        if ← Meta.isProp t then
+          return Except.error m!"it takes a proof argument (decidable preconditions have no surface yet)"
+        vals := vals.push i
+    for j in [:xs.size] do
+      let tj ← inferType xs[j]!
+      if vals.any fun i => tj.containsFVar xs[i]!.fvarId! then
+        return Except.error m!"a later argument's type depends on an argument"
+    if vals.any fun i => body.containsFVar xs[i]!.fvarId! then
+      return Except.error m!"its result type depends on an argument"
+    if (← whnf body).isForall then
+      return Except.error m!"it returns a function"
+    return Except.ok (xs.size, vals, insts)
+  let (nb, vals, insts) ← match shape with
+    | .ok r => pure r
+    | .error m => fail m
+  unless vals.size ≤ 3 do fail m!"it has {vals.size} value arguments (at most 3)"
+  -- The generated call names only `c` and leaves every implicit and instance argument to
+  -- elaboration. Each must come out as the source call's own argument (up to definitional
+  -- equality), or the generated code would silently call a different function.
+  if let some (i, a, why) ← inCtx (rebuiltMismatch c args nb) then
+    let what := if insts.contains i then "instance argument" else "implicit argument"
+    fail m!"its {what}{indentExpr a}\n{why}"
+  -- Every value argument's type and the result type must be connected (J1).
+  let connected (t : Expr) : LiftM Bool := do
+    let t ← inCtx (whnf t)
+    return match t.getAppFn.constName? with
+      | some n => (findIn connectionExt env n).isSome
+      | none => false
+  let given := vals.filter (· < args.size)
+  for i in given do
+    let t ← inCtx (inferType args[i]!)
+    unless ← connected t do fail m!"an argument type is not connected to the runtime (J1):{indentExpr t}"
+  let restTy ← inCtx <| forallTelescopeReducing instTy fun ys r => do
+    let mut tys := #[]
+    for y in ys do tys := tys.push (← inferType y)
+    return (tys, r)
+  for t in restTy.1 do
+    unless ← connected t do fail m!"an argument type is not connected to the runtime (J1):{indentExpr t}"
+  unless ← connected restTy.2 do
+    fail m!"its result type is not connected to the runtime (J1):{indentExpr restTy.2}"
+  modifyEnv fun env => rigidCalleeExt.addEntry env (c, ())
+  let f := mkCIdent c
+  let mk (as : Array Term) : LiftM Term := do
+    match as.size with
+    | 0 => `(KicsLean.embed $f)
+    | 1 => `(KicsLean.rigid1 $f $ctx.lvl $as*)
+    | 2 => `(KicsLean.rigid2 $f $ctx.lvl $as*)
+    | _ => `(KicsLean.rigid3 $f $ctx.lvl $as*)
+  if args.size < nb then
+    let explicitPos := fun (i : Nat) => vals.contains i
+    let given := args.mapIdx fun i a => (a, explicitPos i)
+    return ← partialApp ctx given instTy (nb - args.size) fun _ as => mk as
+  let mut binds : Array (Ident × Term × Term) := #[]
+  let mut as : Array Term := #[]
+  for i in vals do
+    let a := args[i]!
+    if a.consumeMData.isFVar then
+      as := as.push (← liftExpr ctx a)
+    else
+      let aTy ← inCtx (inferType a)
+      let x ← newLocal `r aTy
+      binds := binds.push (← localIdent x, ← liftTy aTy, ← liftExpr ctx a)
+      as := as.push ⟨(← localIdent x).raw⟩
+  let call ← mkLets binds (← mk as)
+  liftValueApp ctx (← `(($call))) args[nb:].toArray
 
 /-- Lifts a case tree below a unit's root. -/
 partial def liftTree (ctx : BodyCtx) (t : CaseTree) : LiftM Term := do
