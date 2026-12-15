@@ -50,11 +50,16 @@ inductive Inadmissible where
   | tooLarge
   | empty (t : Expr) (via : Option (Name × Expr))
 
-/-- The field types of constructor `c` of the inductive application `I ps`. -/
-def admissibleFields (c : Name) (ps : Array Expr) : MetaM (Except Inadmissible (Array Expr)) := do
+/-- The field types of constructor `c` of the inductive application `I.{us} ps`. The
+constructor's universe parameters are the inductive's, so they are instantiated with `us`: the
+field types, and the witnesses built from them, live in the same universes as the type that
+reached them. -/
+def admissibleFields (c : Name) (us : List Level) (ps : Array Expr) :
+    MetaM (Except Inadmissible (Array Expr)) := do
   let cv ← getConstInfoCtor c
-  let ty ← instantiateForall (cv.type.instantiateLevelParams cv.levelParams
-    (cv.levelParams.map fun _ => levelZero)) ps
+  unless cv.levelParams.length == us.length do
+    throwError "logic: constructor `{c}` has {cv.levelParams.length} universe parameters, its type {us.length}"
+  let ty ← instantiateForall (cv.type.instantiateLevelParams cv.levelParams us) ps
   forallTelescopeReducing ty fun xs _ => do
     let mut out := #[]
     for x in xs do
@@ -67,6 +72,7 @@ def admissibleFields (c : Name) (ps : Array Expr) : MetaM (Except Inadmissible (
 structure Reached where
   ty : Expr
   ctors : Array (Name × Array Expr)
+  deriving Inhabited
 
 /-- Explore the distinct types reachable from `τ` through constructor fields, breadth first.
 Types are compared in normal form and queued at most once, so each step explores a new type
@@ -81,7 +87,7 @@ def reachTypes (τ : Expr) : MetaM (Except Inadmissible (Array Reached)) := do
     if done.size ≥ maxReachable then return .error .tooLarge
     if t.isForall then return .error (.function t)
     if t.hasFVar || t.hasMVar then return .error (.open_ t)
-    let .const I _ := t.getAppFn | return .error (.notInductive t)
+    let .const I us := t.getAppFn | return .error (.notInductive t)
     let some (.inductInfo iv) := (← getEnv).find? I | return .error (.notInductive t)
     -- An indexed family: a constructor may not return the requested indices, so the fixed
     -- point below, which ignores constructor results, would be unsound (D26).
@@ -89,7 +95,7 @@ def reachTypes (τ : Expr) : MetaM (Except Inadmissible (Array Reached)) := do
     let ps := t.getAppArgs[:iv.numParams].toArray
     let mut ctors := #[]
     for c in iv.ctors do
-      match ← admissibleFields c ps with
+      match ← admissibleFields c us ps with
       | .error e => return .error e
       | .ok fs =>
         ctors := ctors.push (c, fs)
@@ -100,23 +106,96 @@ def reachTypes (τ : Expr) : MetaM (Except Inadmissible (Array Reached)) := do
     done := done.push { ty := t, ctors }
   return if todo.isEmpty then .ok done else .error .tooLarge
 
-/-- The reachable types that have a finite ground value: the least fixed point of "some
-constructor has only inhabited fields". -/
-def inhabitedTypes (rs : Array Reached) : MetaM (Array Bool) := do
+/-- How to build a ground value of a reachable type (J6): a constructor whose fields are all
+inhabited, with the index in the reached array of each field's type. -/
+structure Recipe where
+  ctor : Name
+  fields : Array Nat
+
+/-- For each reachable type, a recipe for a finite ground value if it has one: the least fixed
+point of "some constructor has only inhabited fields", recording the first constructor that
+succeeded (J6). Recipes are found in an order in which every field's type already had one, so
+following them terminates. -/
+def inhabitedRecipes (rs : Array Reached) : MetaM (Array (Option Recipe)) := do
   -- Field types in the same normal form as `Reached.ty`.
   let norm ← rs.mapM fun r => r.ctors.mapM fun (c, fs) => do
     return (c, ← fs.mapM fun f => do whnf (← instantiateMVars f))
   let idx := fun (t : Expr) => rs.findIdx? (·.ty == t)
-  let mut inh := rs.map fun _ => false
+  let mut rcp : Array (Option Recipe) := rs.map fun _ => none
   for _ in [:rs.size + 1] do
     let mut changed := false
     for i in [:rs.size] do
-      if inh[i]! then continue
-      if norm[i]!.any fun (_, fs) => fs.all fun f => (idx f).any (inh[·]!) then
-        inh := inh.set! i true
+      if rcp[i]!.isSome then continue
+      let found := norm[i]!.findSome? fun (c, fs) =>
+        let is := fs.filterMap idx
+        if is.size == fs.size && is.all (rcp[·]!.isSome) then some { ctor := c, fields := is }
+        else none
+      if let some r := found then
+        rcp := rcp.set! i (some r)
         changed := true
     if !changed then break
-  return inh
+  return rcp
+
+/-- The reachable types that have a finite ground value. -/
+def inhabitedTypes (rs : Array Reached) : MetaM (Array Bool) := do
+  return (← inhabitedRecipes rs).map Option.isSome
+
+/-- The reached types that the recipe of `root` needs, each after the types its fields need
+(post-order), and how many recipe fields use each. Each type is visited once, so the work is
+linear in the recipe graph, which is acyclic: recipes are found in an order in which every
+field's type already had one. `fuel` bounds the depth; `rs.size + 1` is enough. -/
+def recipeOrder (rs : Array Reached) (rcp : Array (Option Recipe)) (root : Nat) :
+    MetaM (Array Nat × Array Nat) := do
+  let rec visit : Nat → Nat → StateT (Array Nat × Array Nat) MetaM Unit
+    | 0, _ => throwError "logic: ground witness: recipe depth exceeded"
+    | fuel + 1, i => do
+      let (order, refs) ← get
+      set (order, refs.modify i (· + 1))
+      if refs[i]! > 0 then return
+      let some r := rcp[i]! | throwError "logic: ground witness: `{rs[i]!.ty}` has no finite ground value"
+      for j in r.fields do visit fuel j
+      modify fun (order, refs) => (order.push i, refs)
+  let ((), order, refs) ← (visit (rs.size + 1) root).run (#[], rs.map fun _ => 0)
+  return (order, refs)
+
+/-- The ground value that the recipes give for reached type `root` (J6). A type that several
+fields use is built once and `let`-bound, so the value is linear in the recipe graph; one used
+once is inlined. -/
+def buildWitness (rs : Array Reached) (rcp : Array (Option Recipe)) (root : Nat) : MetaM Expr := do
+  let (order, refs) ← recipeOrder rs rcp root
+  let build (vals : Array (Option Expr)) (i : Nat) : MetaM Expr := do
+    let some r := rcp[i]! | throwError "logic: ground witness: `{rs[i]!.ty}` has no finite ground value"
+    let t := rs[i]!.ty
+    let .const I us := t.getAppFn | throwError "logic: ground witness: `{t}` is not inductive"
+    let iv ← getConstInfoInduct I
+    let ps := t.getAppArgs[:iv.numParams].toArray
+    let fs ← r.fields.mapM fun j => do
+      let some v := vals[j]! | throwError "logic: ground witness: recipe order broken at `{rs[j]!.ty}`"
+      pure v
+    return mkAppN (mkConst r.ctor us) (ps ++ fs)
+  -- Walk `order`, binding shared values with `let` (as free variables, abstracted at the end).
+  let rec go : List Nat → Array (Option Expr) → Array Expr → MetaM Expr
+    | i :: rest, vals, lets => do
+      let e ← build vals i
+      if i != root && refs[i]! > 1 then
+        withLetDecl ((`w).appendIndexAfter lets.size) rs[i]!.ty e fun x =>
+          go rest (vals.set! i (some x)) (lets.push x)
+      else go rest (vals.set! i (some e)) lets
+    | [], vals, lets => do
+      let some v := vals[root]! | throwError "logic: ground witness: no value for the root"
+      mkLetFVars lets v
+  go order.toList (rs.map fun _ => none) #[]
+
+/-- A finite ground value of `τ`, built from the admissibility recipes (J6), or why there is
+none. The value is type-checked here; `logic_witness` also has the kernel check it. -/
+def groundWitness (τ : Expr) : MetaM Expr := do
+  match ← reachTypes τ with
+  | .error _ => throwError "logic: ground witness: `{τ}` is not admissible (see `free`'s checks)"
+  | .ok rs =>
+    let rcp ← inhabitedRecipes rs
+    let w ← buildWitness rs rcp 0
+    unless ← isDefEq (← inferType w) τ do throwError "logic: ground witness has the wrong type"
+    return w
 
 /-- `none` if `free` may range over `τ`, else the reason it may not. -/
 def admissible (τ : Expr) : MetaM (Option Inadmissible) := do
@@ -150,5 +229,25 @@ def checkAdmissible (τ : Expr) : MetaM Unit := do
     | .empty t (some (c, p)) =>
       pure m!"narrowing `{p}` offers constructor `{c}`, whose field of type `{t}` has no finite ground value"
   throwError m!"logic: `free` at type `{τ}` is not supported: {msg} (Q15)"
+
+open Elab Command in
+/-- `#logic_witness T`, for a type `T` with no parameters: declares `T.groundWitness : T`, the
+ground value the admissibility recipes give (J6), checked by the kernel, and shows it. The
+proof-side use (a sort-directed model for `DecisionMap.build`) is later work; until then
+`free` keeps its conservative rejection. -/
+elab "#logic_witness " id:ident : command => do
+  let t ← liftTermElabM <| realizeGlobalConstNoOverloadWithInfo id
+  let name := t ++ `groundWitness
+  liftTermElabM do
+    let iv ← getConstInfoInduct t
+    unless iv.numParams == 0 && iv.levelParams.isEmpty do
+      throwError "logic: `#logic_witness` needs a type with no parameters; `{t}` has some"
+    let ty := mkConst t
+    let w ← groundWitness ty
+    let decl : DefinitionVal :=
+      { name := name, levelParams := [], type := ty, value := w, hints := .abbrev, safety := .safe }
+    addAndCompile (.defnDecl decl)
+    logInfo m!"{name} := {w}"
+  recordGenerated #[name]
 
 end Cleap.Meta
