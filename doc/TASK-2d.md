@@ -4,7 +4,7 @@
 
 ## Goal and scope
 
-Step 2c proved the exhaustiveness theorem E per exhaustive round, but under three conditions (`REPORT-2c.md` section 1.3, `doc/REVIEW-2C-3X.md` sections 2.3–2.6). The first two are the hypotheses `MergeSpec` and `Good`; the third is that E is stated per round rather than for the list the iterative search reports. This step removes them. In order:
+Step 2c proved the exhaustiveness theorem E per exhaustive round, but under three conditions (`doc/reports/REPORT-2c.md` section 1.3, `doc/REVIEW-2C-3X.md` sections 2.3–2.6). The first two are the hypotheses `MergeSpec` and `Good`; the third is that E is stated per round rather than for the list the iterative search reports. This step removes them. In order:
 
 1. Make the scope tests tell their failure causes apart, and add differential tests from well-scoped maps.
 2. Prove the merge case of unification, so `MergeSpec` stops being a hypothesis.
@@ -28,7 +28,7 @@ Where the design and this brief disagree, follow this brief and record the disag
 
 - **Design:** `doc/DESIGN.md`. Relevant sections: Meaning (soundness, exhaustiveness), Lifted types (well-scoped maps, good programs, the specification), Strictness and termination (consequences of fuel), Search. Relevant decisions: D10, D12, D22, D23.
 - **Earlier work:**
-  - `REPORT-2c.md`, especially 1.3, findings 4–6 and section 6;
+  - `doc/reports/REPORT-2c.md`, especially 1.3, findings 4–6 and section 6;
   - `doc/REVIEW-2C-3X.md` sections 2.3–2.6;
   - the code in `KicsLean/`.
 - **Lean:** 4.25.0, core only. `lake build --wfail`, `lake test`, `scripts/check-forbidden.sh` and `scripts/test-checks.sh` must keep passing.
@@ -81,7 +81,7 @@ As `#guard`s in `Tests.lean`, or in a new test module if it grows too large. All
 - [ ] P1 is proved for at least `not.L`, `add.L`, `ensure.L` and `unify`, and P2 for the programs it covers.
 - [ ] The public iterative search requires a refining program (H4); E2 is proved.
 - [ ] B1–B4 and R2 pass; R1 if H6 was done.
-- [ ] `REPORT-2d.md` is written.
+- [ ] `doc/reports/REPORT-2d.md` is written.
 
 ## Out of scope
 
@@ -93,7 +93,7 @@ As `#guard`s in `Tests.lean`, or in a new test module if it grows too large. All
 
 ## What to report back
 
-Write `REPORT-2d.md` in the repository root with:
+Write `doc/reports/REPORT-2d.md` with:
 
 1. **Status:** each acceptance criterion, met or not. For each theorem: proved, proved under which hypotheses, stated, or missing.
 2. **Design findings:** anything in `doc/DESIGN.md` or H1–H6 that proved wrong, unworkable or underspecified, with the evidence. This matters most. In particular, report whether goodness is compositional as the design claims, and whether the `sameAs` filter needed changing.

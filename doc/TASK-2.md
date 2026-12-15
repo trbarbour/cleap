@@ -18,7 +18,7 @@ Everything is still written by hand: no macros, no elaborators, no `MetaM`. Wher
 ## Inputs
 
 - **Design:** `doc/DESIGN.md`, updated on 13 December. Relevant: Meaning (approximation order, exhaustiveness theorem, adequacy), Lifted types (unification paragraphs), Search, and decisions D10, D12, D22, D23.
-- **Previous brief and report:** `doc/TASK.md` (decisions B1–B15 still hold unless changed below) and `REPORT.md` (findings F1–F11).
+- **Previous brief and report:** `doc/TASK.md` (decisions B1–B15 still hold unless changed below) and `doc/reports/REPORT.md` (findings F1–F11).
 - **Second review:** `doc/Astra-CLeaP-design-review.md`, §6 (exhaustiveness), §7 (unification) and §16 (regression suite).
 - **Lean:** 4.25.0, Lean core only, as before. `lake build --wfail`, `lake test` and `scripts/check-forbidden.sh` must keep passing.
 
@@ -77,7 +77,7 @@ Add to `Tests.lean` as `#guard`s, next to T1–T8. Numbers are Peano `N.L` value
 - [ ] Every lifted definition is still structural and axiom-free (audit R6, R8).
 - [ ] Theorems E and A are proved; the existing theorems still hold; theorem U is stated, and proved or covered by U11.
 - [ ] M3 is recorded.
-- [ ] `REPORT-2.md` is written.
+- [ ] `doc/reports/REPORT-2.md` is written.
 
 ## Out of scope
 
@@ -89,7 +89,7 @@ Add to `Tests.lean` as `#guard`s, next to T1–T8. Numbers are Peano `N.L` value
 
 ## What to report back
 
-Write `REPORT-2.md` in the repository root with:
+Write `doc/reports/REPORT-2.md` with:
 
 1. **Status:** each acceptance criterion, met or not.
 2. **Design findings:** anything in `doc/DESIGN.md` or in C1–C7 that proved wrong, unworkable or underspecified, with the evidence. This matters most.

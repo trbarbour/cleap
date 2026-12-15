@@ -21,7 +21,7 @@ Everything is still hand-written: no macros, no elaborators, no `MetaM`. A paral
 ## Inputs
 
 - **Design:** `doc/DESIGN.md`. Relevant: Meaning (valuations, soundness in two parts, exhaustiveness), Lifted types (n-ary `choice`, constraints, well-scoped maps, the specification), Search, D2, D4, D10, D12, D23, Q14.
-- **Earlier work:** `REPORT-2.md` (findings 1–9), `doc/TASK-2.md` (C1–C7 hold unless changed below), the code in `KicsLean/`.
+- **Earlier work:** `doc/reports/REPORT-2.md` (findings 1–9), `doc/TASK-2.md` (C1–C7 hold unless changed below), the code in `KicsLean/`.
 - **Lean:** 4.25.0, core only. `lake build --wfail`, `lake test`, `scripts/check-forbidden.sh` and `scripts/test-checks.sh` must keep passing.
 
 ## Why the step 2b statements must change
@@ -94,7 +94,7 @@ As `#guard`s in `Tests.lean`. All existing tests (T1–T8, X1–X6, U1–U11, P1
 - [ ] S1 and S2 are proved.
 - [ ] W1, W2, U1, U2 are proved for `ctor` bindings and undecided aliases; U3 is proved.
 - [ ] C1 and E are proved, with at most U1 and U2 (merge case) as hypotheses.
-- [ ] `REPORT-2c.md` is written.
+- [ ] `doc/reports/REPORT-2c.md` is written.
 
 ## Out of scope
 
@@ -106,7 +106,7 @@ As `#guard`s in `Tests.lean`. All existing tests (T1–T8, X1–X6, U1–U11, P1
 
 ## What to report back
 
-Write `REPORT-2c.md` in the repository root with:
+Write `doc/reports/REPORT-2c.md` with:
 
 1. **Status:** each acceptance criterion, met or not, and for each theorem: proved, proved under which hypotheses, stated, or missing.
 2. **Design findings:** anything in `doc/DESIGN.md` or G1–G11 that proved wrong, unworkable or underspecified, with the evidence. This matters most.

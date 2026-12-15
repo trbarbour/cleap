@@ -139,7 +139,7 @@ Inconsistencies in TASK.md that affect tracing:
 
 ## 6. Step 2b (TASK-2.md): decisions C1–C7 → verification
 
-Added with step 2b. New verification items: theorem E (search side proved; full statement `TheoremE` stated over built maps), A (`add_adequate`, `not_adequate`), U (stated as `Reference.UnifySpec`, tested by U11), tests U1–U11, P1–P3, L1–L3, the C4 and C5 tests in `Tests.lean`, and measurement M3. Details and evidence: `REPORT-2.md`.
+Added with step 2b. New verification items: theorem E (search side proved; full statement `TheoremE` stated over built maps), A (`add_adequate`, `not_adequate`), U (stated as `Reference.UnifySpec`, tested by U11), tests U1–U11, P1–P3, L1–L3, the C4 and C5 tests in `Tests.lean`, and measurement M3. Details and evidence: `doc/reports/REPORT-2.md`.
 
 | Decision | Serves | Verified by |
 | --- | --- | --- |
@@ -155,7 +155,7 @@ Gaps closed: **G2** (explicit `fail`: L1, L3), **G3** in part (search side of ex
 
 ## 7. Step T2 (TASK-T2.md): the tier 2 rigid lift → verification
 
-Added with step T2. Modules `KicsLean/Rigid.lean` (definitions), `KicsLean/RigidProofs.lean` (A1–A6) and `KicsLean/RigidTests.lean` (K1–K10). Details and evidence: `REPORT-T2.md`.
+Added with step T2. Modules `KicsLean/Rigid.lean` (definitions), `KicsLean/RigidProofs.lean` (A1–A6) and `KicsLean/RigidTests.lean` (K1–K10). Details and evidence: `doc/reports/REPORT-T2.md`.
 
 | Item | Serves | Verified by |
 | --- | --- | --- |
@@ -177,7 +177,7 @@ Coverage change: **L8** moves from None to Partial (tier 2 by hand for `N.L`, `B
 
 ## 8. Step 2d (TASK-2d.md): decisions H1–H6 → verification
 
-Added with step 2d. All the theorems listed are proved, with axioms at most `propext`, `Quot.sound` and `Classical.choice`. Details and evidence: `REPORT-2d.md`.
+Added with step 2d. All the theorems listed are proved, with axioms at most `propext`, `Quot.sound` and `Classical.choice`. Details and evidence: `doc/reports/REPORT-2d.md`.
 
 | Decision | Serves | Verified by |
 | --- | --- | --- |
@@ -197,11 +197,11 @@ Added with step 2d. All the theorems listed are proved, with axioms at most `pro
 
 Test B4 checks merges (a failure at depth 2, a success that aliases nested argument holes) against an oracle.
 
-Gaps closed: the **MergeSpec** hypothesis of step 2c; **G9** for unifiers (previously only tested); E for the deduplicated multi-round result (**G3** in full for refining programs). Still open: see `REPORT-2d.md`, section 5 ("Recommendations for step 3i").
+Gaps closed: the **MergeSpec** hypothesis of step 2c; **G9** for unifiers (previously only tested); E for the deduplicated multi-round result (**G3** in full for refining programs). Still open: see `doc/reports/REPORT-2d.md`, section 5 ("Recommendations for step 3i").
 
 ## 9. Step 3y (TASK-3y.md): sharing, surface and names → verification
 
-Added with step 3y (the `Cleap` library). New verification items: tests Y1.1–Y1.12, S1–S5, the Y3 name cases, the Y4 shapes and the Y5 regressions, all as `#guard_msgs` or `#guard` in `Cleap/Tests/`, so `lake build` runs them; the generated-declaration audit pinned at 285; the import-only comparison C6. Details and evidence: `REPORT-3y.md`.
+Added with step 3y (the `Cleap` library). New verification items: tests Y1.1–Y1.12, S1–S5, the Y3 name cases, the Y4 shapes and the Y5 regressions, all as `#guard_msgs` or `#guard` in `Cleap/Tests/`, so `lake build` runs them; the generated-declaration audit pinned at 285; the import-only comparison C6. Details and evidence: `doc/reports/REPORT-3y.md`.
 
 | Requirement or decision | Verified by |
 | --- | --- |
