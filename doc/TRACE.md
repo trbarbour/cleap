@@ -254,3 +254,20 @@ One row per part, added as each part merges.
 | C1–C8: combinations through the verified search (alias × free × `=:=`; shared choice × guard; cut operand in both orders; closure over a free variable; tier 2 × shared variable; mutual pair; no conclusion from a low round; no evidence → no `R`, reason reported) | REPORT-3y lessons; L5, D27, H4 | `Cleap/Tests/Combinations.lean` |
 | Step report | all of the above | `doc/reports/REPORT-3i.md` |
 | I3, J7: run a plain definition, refinement a separate theorem, `Refining` a recorded bundle | L9 | rule P (`Cleap/Meta/Audit.lean`); counts 411 + 235 in `Cleap/Tests/Audit.lean` |
+
+## 12. Requirements L13–L22 (design round of 15 December) → planned verification
+
+L13–L22 were adopted from `doc/ARCHITECTURE.md` on 15 December, some reworded (`doc/DESIGN.md`, Requirements). Each row names the decisions that serve it, what verifies it today, and the step that is planned to close the gap. *Target* marks a requirement that is not yet met by design.
+
+| Req | Decisions | Verified today by | Status | Planned |
+| --- | --- | --- | --- | --- |
+| L13 Constructive core | D29 | Audit rule G3: generated definitions use no axioms, up to rigid callees. 103 of 1,140 runtime theorems depend on `Classical.choice` (Fable, 15 December). | Partial; proofs are a *target* | A1: three-part audit, pinned exception list, decidable `Dep` |
+| L14 Sorts and state validity | D28, D30 | Single-sort maps only (`Completes` for `N.L`, `Bool.L`). The cross-sort alias of REVIEW-24-36 §2 is admitted today. | Gap | R1 pins the counterexample; R2 proves compatibility on one product signature |
+| L15 Independent source semantics | D34 | Nothing independent of the lifter. `Correspondence.lean` validates `add` against its skeleton. | Gap; *target* | S1: source rules; S2: paired validation with mutants |
+| L16 Compositional evidence | D22 | Per-unit monotonicity is generated. Goodness of `sumTwo` is composed by hand. | Partial | E1: per-construct lemmas, composed by the case tree |
+| L17 Answers preserve solution spaces | D28, D33 | `sumTwo` exactness (T1–T3) for ground answers only. | Gap for open answers | R1 (`positive`), R2 (joint `(x, y)` against `(x, z)`) |
+| L18 Explicit observations | D33 | `SearchDiff.lean` compares multisets. | Contract stated; no interface exposes more | Before D24 and D25 |
+| L19 Effective convergence | D23 | Exhaustiveness per round and for `Refining.search` (E2). No fairness result. | *Target* | F1 (Q18) |
+| L20 Auditable assumptions | D29, D31 | Pinned `#print axioms` on milestone theorems. The audit stops at rigid callees by name, which violates L20. | Gap | A1 |
+| L21 Representation independence | D11, D30 | Transport by whole-type isomorphisms; maps specified by valuations. | Partial | R2 (Q17) |
+| L22 Explicit proof obligations | D32 | `#logic_evidence` records why a unit has no `Refining` bundle (C8). | Partial | E1: capability report per query, checked in CI |
