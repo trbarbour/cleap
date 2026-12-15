@@ -23,4 +23,12 @@ noncomputable opaque failed {α : Type u} [Nonempty α] : α
 /-- `free` inside a logic definition: a fresh logic variable. -/
 noncomputable opaque free {α : Type u} [Nonempty α] : α
 
+/-- `a =:= b` inside a logic definition: equational constraint, `true` when the operands unify
+(D10). Lifted to `KicsLean.unify` with the guard ID from the site's supply (TASK-3i I2). -/
+opaque unify {α : Type u} (a b : α) : Bool := true
+
+/-- `b &> x` inside a logic definition: `x` when `b` is `true`, failure otherwise. Lifted to
+`KicsLean.ensure.L` (TASK-3i I2). -/
+opaque ensure {α : Type u} (b : Bool) (x : α) : α := x
+
 end Logic

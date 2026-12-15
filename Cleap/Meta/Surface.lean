@@ -13,7 +13,8 @@ through unchanged (`throwUnsupportedSyntax`). `logic` is never a reserved word (
 finding 1). A logic definition `P` goes through three steps:
 
 1. **Elaborate at the public name, with stubs** (`Names`). The `def` is elaborated as written,
-   at `P`, `noncomputable`, with `<|>`, `failed` and `free` meaning the placeholders, and with a
+   at `P`, `noncomputable`, with `<|>`, `failed`, `free`, `=:=` and `&>` meaning the
+   placeholders, and with a
    temporary stub at the public name of every other visible logic definition. Recursion and
    mutual recursion resolve as in any Lean definition, and every message, including a
    termination error, names `P` (REPORT-3x finding 4).
@@ -47,6 +48,23 @@ open Lean Elab Command Meta
 
 namespace Logic.Surface
 
+/-- `a =:= b`: an equational constraint (D10; TASK-3i I2), at the precedence of `=`, so
+`x + y =:= z` reads `(x + y) =:= z`. The token is global, because a scoped token would not
+exist yet when the declaration is parsed (the namespace is opened only to elaborate it); the
+meaning is scoped: the macro below applies only inside logic definitions, and anywhere else
+the elaborator `elabOutside` rejects it. -/
+syntax:50 term:51 " =:= " term:51 : term
+
+/-- `b &> x`: `x` under the constraint `b` (TASK-3i I2). Binds looser than `=:=` and `∧`, and
+associates to the right, so `c₁ &> c₂ &> x` reads `c₁ &> (c₂ &> x)`. Global token, scoped
+meaning, as for `=:=`. -/
+syntax:25 term:26 " &> " term:25 : term
+
+/-- Outside a logic definition, `=:=` and `&>` have no meaning. -/
+@[term_elab Logic.Surface.«term_=:=_», term_elab Logic.Surface.«term_&>_»]
+def elabOutside : Lean.Elab.Term.TermElab := fun stx _ =>
+  throwErrorAt stx "logic: `=:=` and `&>` are only available inside `@[logic]` definitions"
+
 /-- D7: a scoped macro rule. Macros are expanded before term elaborators, and the newest
 matching macro is tried first, so this rule overrides the core `<|>` macro wherever
 `Logic.Surface` is open, and only there (REPORT-3x finding 2). The site number is a fresh
@@ -55,6 +73,10 @@ scoped macro_rules
   | `($a <|> $b) => do
       let n ← withFreshMacroScope MonadQuotation.getCurrMacroScope
       `(Logic.choice $(quote n) $a (fun _ => $b))
+
+scoped macro_rules
+  | `($a =:= $b) => `(Logic.unify $a $b)
+  | `($b &> $x) => `(Logic.ensure $b $x)
 
 end Logic.Surface
 
