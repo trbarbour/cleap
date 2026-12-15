@@ -353,20 +353,7 @@ def liftTypeGroup (t : Name) : CommandElabM Unit := atRoot do
       $insts:bracketedBinder* : Cleap.Lifted $origT $liftT := ⟨$body⟩))
   recordGenerated generated
 
-/-- The deriving handler of `Lifted`: generates the lifted types of each named type's mutual
-group, once per group. -/
-def derivingLifted (types : Array Name) : CommandElabM Bool := do
-  let mut done : NameSet := {}
-  for t in types do
-    unless (← getEnv).find? t matches some (.inductInfo _) do
-      throwError "logic: `deriving Lifted` needs an inductive type or structure; `{t}` is not one"
-    if done.contains t then continue
-    let iv ← liftTermElabM <| getConstInfoInduct t
-    liftTypeGroup t
-    done := iv.all.foldl (·.insert ·) done
-  return true
-
-initialize registerDerivingHandler ``Cleap.Lifted derivingLifted
+-- The deriving handler is registered in `Cleap.Meta.Connect`, which also connects the types.
 
 end Cleap.Meta
 
