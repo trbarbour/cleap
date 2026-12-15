@@ -28,8 +28,9 @@ rule P (J7).
 **Which types connect.** A type connects when it is alone in its mutual group, has no
 parameters or indices, every constructor field has the type itself, and its constructor
 arities match a reference in `refShapes` in order. Today: Peano shape `(0, 1)` ↦ `KicsLean.N.L`
-over `Nat`, and two constants `(0, 0)` ↦ `KicsLean.Bool.L` over `Bool`. Every other type is
-lifted as before and gets no runtime instances (it can still be enumerated by the tests).
+over `Nat`, and two constants `(0, 0)` ↦ `KicsLean.Bool.L` over `Bool`. Every other type alone
+in its group gets only a generated `Normalize` (search without proofs, TASK-3i I6; see
+"Search without proofs" below).
 Matching by shape is safe: the round-trip theorems are checked, so a match that isn't an
 isomorphism can't elaborate. A type whose lifted namespace already holds one of the generated
 names (a constructor `toRef`) is left unconnected rather than rejected.
@@ -266,17 +267,151 @@ def connectionSuffixes : List Name :=
    `instAgrees, `instCompletes, `instLawfulProbe, `narrow_eq, `toRef_narrow, `Approx,
    `approx_refl, `toRef_mono, `ofRef_mono, `instMonoTarget, `narrow_mono, `unify_mono]
 
+/-! ## Search without proofs: a generated `Normalize` for unconnected types (TASK-3i I6)
+
+A type with no reference shape (`Prod`, `List`, `Option`, user records) gets no laws, but
+`KicsLean.searchAt` needs only `Normalize`. For such a type the generator emits the probe that
+the hand-written `List.L`/`Pair.L` probes follow:
+
+* `T.L.resolve D f i`: a hole through the map, building a decided constructor with argument
+  holes `i.child j` (fuel `f`, as in the reference);
+* `T.L.probe D t`: structural on `t`; fields of type `T.L` recurse, other fields use their own
+  `Normalize`;
+* `instance T.L.instNormalize`, needing `NonDet` and `Normalize` for each parameter.
+
+These are plain definitions (audited axiom-free) and carry **no proofs**: a search over an
+unconnected type is the real `searchAt`, but its soundness and completeness theorems don't
+apply, because `Semantics`, `Agrees` and `Completes` are absent. The I6 differential tests use
+it to check the test enumerator against the search. Only a type alone in its group, with no
+indices, gets it; a field whose `Normalize` doesn't exist (a nested occurrence such as
+`List.L T.L`) leaves the type without one, silently. -/
+
+/-- The fields of each lifted constructor other than the extra ones: for each, whether its type
+is the lifted type itself (with the same parameters). -/
+def probeShape (L : Name) (srcCtors : List Name) : MetaM (Option (Nat × List (Name × List Bool))) := do
+  let iv ← getConstInfoInduct L
+  unless iv.all == [L] && iv.numIndices == 0 do return none
+  let mut out := []
+  for c in srcCtors do
+    let lc := L ++ c.componentsRev.head!
+    let cv ← getConstInfoCtor lc
+    let selfs ← forallTelescopeReducing cv.type fun xs _ => do
+      let ps := xs[:iv.numParams].toArray
+      let self := mkAppN (.const L (iv.levelParams.map Level.param)) ps
+      (xs[iv.numParams:].toArray).toList.mapM fun x => do
+        return (← instantiateMVars (← inferType x)) == self
+    out := out ++ [(lc, selfs)]
+  return some (iv.numParams, out)
+
+/-- The suffixes of every declaration `probeType` adds under `T.L`. -/
+def probeSuffixes : List Name := [`resolve, `probe, `instNormalize]
+
+/-- Emits `T.L.resolve`, `T.L.probe` and the `Normalize` instance for the unconnected type `t`
+(see above). Restores the environment and the messages if they fail to elaborate. -/
+def probeType (t : Name) : CommandElabM Unit := do
+  let L := liftedTypeName t
+  let srcCtors := (← liftTermElabM <| getConstInfoInduct t).ctors
+  let some (np, ctors) ← liftTermElabM <| probeShape L srcCtors | return
+  let env0 ← getEnv
+  let msgs0 := (← get).messages
+  let hadErrors ← MonadLog.hasErrors
+  try
+    atRoot do
+      let n (s : Name) : Name := L ++ s
+      let id (s : Name) : Ident := mkCIdent (n s)
+      let ps : Array Ident := (List.range np).toArray.map fun k => mkIdent (Name.mkSimple s!"p{k}")
+      let LT ← `($(mkCIdent L) $ps*)
+      let mut binders : Array (TSyntax ``Parser.Term.bracketedBinder) := #[]
+      for p in ps do
+        binders := binders.push (← `(Parser.Term.bracketedBinderF| {$p : Type}))
+        binders := binders.push (← `(Parser.Term.bracketedBinderF| [KicsLean.NonDet $p]))
+        binders := binders.push (← `(Parser.Term.bracketedBinderF| [KicsLean.Normalize $p]))
+      let D : Ident ← `(D)
+      let i : Ident ← `(i)
+      let c : Ident ← `(c)
+      let f : Ident ← `(f)
+      -- `resolve`: build a decided constructor from probes of its argument holes.
+      let mut ralts : Array (TSyntax ``Parser.Term.matchAlt) := #[]
+      for (k, (lc, selfs)) in ctors.zipIdx.map (fun (x, k) => (k, x)) do
+        let mut acc ← `(KicsLean.Probe.value (@$(mkCIdent lc) $ps*))
+        for (self, j) in selfs.zipIdx do
+          let hole ← if self then `($(mkIdent (n `resolve)) $D $f (($i).child $(quote j)))
+            else `(KicsLean.Normalize.probe $D (KicsLean.NonDet.hole (($i).child $(quote j))))
+          acc ← `(KicsLean.Probe.seq2 id $acc $hole)
+        ralts := ralts.push (← `(Parser.Term.matchAltExpr|
+          | some (.ctor $(quote k) $(quote selfs.length)) => $acc))
+      ralts := ralts.push (← `(Parser.Term.matchAltExpr| | none => .value (@$(id `hole) $ps* $c)))
+      ralts := ralts.push (← `(Parser.Term.matchAltExpr| | some _ => .fail))
+      elabCommand (← `(command|
+        def $(mkIdent (n `resolve)):ident $binders:bracketedBinder* ($D : KicsLean.DecisionMap) :
+            Nat → KicsLean.ID → KicsLean.Probe $LT
+          | 0, _ => .fail
+          | $f + 1, $i =>
+            let $c := ($D).canon $i
+            match ($D).lookup $c with $ralts:matchAlt*))
+      -- `probe`: structural on the term.
+      let x : Ident ← `(x)
+      let mut palts : Array (TSyntax ``Parser.Term.matchAlt) := #[]
+      for (lc, selfs) in ctors do
+        let vs := patVars selfs.length
+        let mut acc ← `(KicsLean.Probe.value (@$(mkCIdent lc) $ps*))
+        for (self, v) in selfs.zip vs.toList do
+          let sub ← if self then `($(mkIdent (n `probe)) $D $v) else `(KicsLean.Normalize.probe $D $v)
+          acc ← `(KicsLean.Probe.seq2 id $acc $sub)
+        let pat ← `(@$(mkCIdent lc) $(← ps.mapM fun _ => `(_))* $(vs.map (⟨·.raw⟩))*)
+        palts := palts.push (← `(Parser.Term.matchAltExpr| | $pat => $acc))
+      let ars : Ident ← `(ars)
+      let as : Ident ← `(alts)
+      let d : Ident ← `(d)
+      let k : Ident ← `(k)
+      let j : Ident ← `(j)
+      let D' : Ident ← `(D')
+      let cc : Ident ← `(cc)
+      let y : Ident ← `(y)
+      let w (s : Name) : Ident := mkCIdent (L ++ s)
+      palts := palts ++ #[
+        ← `(Parser.Term.matchAltExpr| | @$(w `choice) $(← ps.mapM fun _ => `(_))* $i $ars $as =>
+            let $c := ($D).canon $i
+            match ($D).lookup $c with
+            | none => .need $c $ars
+            | some $d => match ($d).pick $ars with
+              | some $k => $(mkIdent (n `probe)) $D ($as $k)
+              | none => .fail),
+        ← `(Parser.Term.matchAltExpr| | @$(w `fail) $(← ps.mapM fun _ => `(_))* => .fail),
+        ← `(Parser.Term.matchAltExpr| | @$(w `hole) $(← ps.mapM fun _ => `(_))* $i =>
+            $(id `resolve) $D (($D).length + 1) $i),
+        ← `(Parser.Term.matchAltExpr| | @$(w `guard) $(← ps.mapM fun _ => `(_))* _ $cc $y =>
+            match KicsLean.checkConstraint $D $cc with
+            | .ok => $(mkIdent (n `probe)) $D $y
+            | .bad => .fail
+            | .missing $j $D' => .assume $j $D'),
+        ← `(Parser.Term.matchAltExpr| | @$(w `cut) $(← ps.mapM fun _ => `(_))* => .cut)]
+      elabCommand (← `(command|
+        def $(mkIdent (n `probe)):ident $binders:bracketedBinder* ($D : KicsLean.DecisionMap)
+            ($x : $LT) : KicsLean.Probe $LT := match $x:ident with $palts:matchAlt*))
+      elabCommand (← `(command|
+        instance $(mkIdent (n `instNormalize)):ident $binders:bracketedBinder* :
+            KicsLean.Normalize $LT := ⟨$(id `probe)⟩))
+      if !hadErrors && (← MonadLog.hasErrors) then throwError "the probe did not elaborate"
+      recordGenerated (probeSuffixes.toArray.map n)
+  catch _ =>
+    setEnv env0
+    modify fun st => { st with messages := msgs0 }
+
 /-- Connects every type of `t`'s group that has a reference shape. A type for which one of
 the generated names is already taken (a constructor named `toRef`, say) is left unconnected,
 so that connecting never makes `deriving Lifted` fail. -/
 def connectGroup (t : Name) : CommandElabM Unit := do
   let iv ← liftTermElabM <| getConstInfoInduct t
   for g in iv.all do
+    let env ← getEnv
+    let L := liftedTypeName g
     if let some (r, cs) ← liftTermElabM <| findReference g then
-      let env ← getEnv
-      let L := liftedTypeName g
       unless connectionSuffixes.any (fun s => env.contains (L ++ s)) do
         connectType g r cs
+    if (findIn connectionExt (← getEnv) g).isNone &&
+        !probeSuffixes.any (fun s => env.contains (L ++ s)) then
+      probeType g
 
 /-- The deriving handler of `Lifted`: generates the lifted types of each named type's mutual
 group, once per group (`Cleap.Meta.Types`), then connects those with a reference shape. -/
@@ -295,11 +430,14 @@ def derivingLifted (types : Array Name) : CommandElabM Bool := do
 initialize registerDerivingHandler ``Cleap.Lifted derivingLifted
 
 /-- `#logic_connection T`: shows the reference that `T.L` was connected to, or that it has
-none. -/
+none, and then whether it has a generated probe. -/
 elab "#logic_connection " id:ident : command => do
   let t ← liftTermElabM <| realizeGlobalConstNoOverloadWithInfo id
   match findIn connectionExt (← getEnv) t with
   | some c => logInfo m!"{t}.L is connected to {c.ref} over {c.val}"
-  | none => logInfo m!"{t}.L is not connected to the runtime"
+  | none =>
+    if (← getEnv).contains (liftedTypeName t ++ `instNormalize) then
+      logInfo m!"{t}.L is not connected to the runtime; it has a generated probe (search without proofs)"
+    else logInfo m!"{t}.L is not connected to the runtime"
 
 end Cleap.Meta
