@@ -1,4 +1,5 @@
 import Cleap.Meta.Plan
+import Cleap.Meta.Evidence
 import Cleap.Meta.Admissible
 
 /-!
@@ -520,6 +521,7 @@ partial def genGroup (g : LGroup) (mainCount : Nat) : LiftM Unit := do
     units := units ++ (← planUnit g.members units[i])
     i := i + 1
   let g := { g with units }
+  modify fun st => { st with groupUnits := units.map (·.name) }
   let ks ← units.mapM fun _ => freshIdent `k
   let lvl ← freshIdent `lvl
   let s ← freshIdent `s
@@ -774,6 +776,10 @@ def liftGroup (src : Name) : CommandElabM Bool := do
   for e in entries do
     modifyEnv fun env => liftedFunExt.addEntry env e
   recordGenerated st.generated
+  -- Refinement evidence (TASK-3i I3, J2); a group outside its scope gets none.
+  let lifts := entries.map (·.2.lift)
+  if st.groupUnits.isEmpty then emitEvidence #[] lifts[0]? lifts
+  else emitEvidence st.groupUnits none lifts
   return true
 
 end Cleap.Meta

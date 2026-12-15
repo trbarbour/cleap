@@ -68,6 +68,10 @@ structure Connection where
   /-- `T.L.refIso : KicsLean.RefIso T.L ref` and `T.L.valIso : KicsLean.ValIso T val`. -/
   refIso : Name
   valIso : Name
+  /-- `T.L.Approx`, the native approximation order. -/
+  approx : Name
+  /-- Monotonicity lemmas the evidence tactic may use for this type (J2). -/
+  monoLemmas : Array Name
   deriving Inhabited, Repr
 
 /-- Connected types: original type ↦ connection. -/

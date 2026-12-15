@@ -15,6 +15,7 @@ Modules (the split REPORT-3x section 5 recommends):
 * `Cleap.Meta.Shape`: the one place that names the extra constructors;
 * `Cleap.Meta.Types`: `deriving Lifted`;
 * `Cleap.Meta.Connect`: connecting generated types to the verified runtime (TASK-3i J1);
+* `Cleap.Meta.Evidence`, `Cleap.PreludeProofs`: generated monotonicity proofs and `Refining` bundles (TASK-3i J2, J7);
 * `Cleap.Meta.CaseTree`, `Cleap.Meta.Plan`, `Cleap.Meta.Lift`: lifting functions;
 * `Cleap.Meta.Names`: name resolution through stubs;
 * `Cleap.Meta.Surface`: `@[logic] def`, the tiers;

@@ -128,6 +128,8 @@ structure LiftState where
   out : Array (TSyntax `command) := #[]
   /-- Generated declaration names. -/
   generated : Array Name := #[]
+  /-- The units of the group just generated, in continuation order (for the evidence, J2). -/
+  groupUnits : Array Name := #[]
   counter : Nat := 0
   sites : Nat := 0
   nodeIds : Nat := 0
