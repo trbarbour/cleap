@@ -228,6 +228,38 @@ def boolConnection {m : Type → Type} [Monad m] [MonadEnv m] [MonadError m] : m
 def mkLets (binds : Array (Ident × Term × Term)) (body : Term) : MetaM Term :=
   binds.foldrM (fun (x, t, v) b => `(let $x:ident : $t := $v; $b)) body
 
+/-- Re-elaborates the callee of a rigid call the way the generated call will: `c` with a
+fresh metavariable for each argument, the explicit ones' types and the result type unified with
+the source call's, and instance arguments synthesized (Lean fills in no default for an
+implicit `optParam`). Returns
+the first implicit or instance argument that doesn't come out as the source's (up to
+definitional equality), with the reason, or `none` when all do. -/
+def rebuiltMismatch (c : Name) (args : Array Expr) (nb : Nat) :
+    MetaM (Option (Nat × Expr × MessageData)) := withNewMCtxDepth do
+  let k := min args.size nb
+  let cm ← mkConstWithFreshMVarLevels c
+  let origTy ← inferType (mkAppN cm args[:k])
+  let (ms, bis, rest) ← forallMetaTelescopeReducing (← inferType cm) (some k)
+  for i in [:k] do
+    if bis[i]!.isExplicit then
+      discard <| isDefEq (← inferType ms[i]!) (← inferType args[i]!)
+  discard <| isDefEq rest origTy
+  for i in [:k] do
+    if bis[i]!.isInstImplicit && !(← ms[i]!.mvarId!.isAssigned) then
+      if let some s ← synthInstance? (← instantiateMVars (← inferType ms[i]!)) then
+        discard <| isDefEq ms[i]! s
+  for i in [:k] do
+    if bis[i]!.isExplicit then continue
+    let a := args[i]!
+    if a.hasFVar then
+      return some (i, a, m!"is local, and generated code can't name it")
+    let v ← instantiateMVars ms[i]!
+    if v.hasExprMVar then
+      return some (i, a, m!"is not determined by the argument and result types, and generated code can't name it")
+    unless ← isDefEq v a do
+      return some (i, a, m!"is not the one generated code would find:{indentExpr v}")
+  return none
+
 mutual
 
 /-- Lifts an expression (D27: sharing is preserved, see the module doc). -/
@@ -484,19 +516,12 @@ partial def liftRigid (ctx : BodyCtx) (c : Name) (ci : ConstantInfo) (args : Arr
     | .ok r => pure r
     | .error m => fail m
   unless vals.size ≤ 3 do fail m!"it has {vals.size} value arguments (at most 3)"
-  -- The generated call names only `c` and leaves implicit and instance arguments to
-  -- elaboration. Implicit ones are determined by the value and result types; an instance
-  -- argument must be the one Lean finds by default (up to definitional equality), or the
-  -- generated code would silently call a different function.
-  for i in insts do
-    let some a := args[i]? | continue
-    if a.hasFVar then fail m!"its instance argument{indentExpr a}\nis local, and generated code can't name it"
-    let found ← inCtx (synthInstance? (← inferType a))
-    let same ← match found with
-      | some s => inCtx (isDefEq s a)
-      | none => pure false
-    unless same do
-      fail m!"its instance argument{indentExpr a}\nis not the one Lean finds by default, and generated code would find that one instead"
+  -- The generated call names only `c` and leaves every implicit and instance argument to
+  -- elaboration. Each must come out as the source call's own argument (up to definitional
+  -- equality), or the generated code would silently call a different function.
+  if let some (i, a, why) ← inCtx (rebuiltMismatch c args nb) then
+    let what := if insts.contains i then "instance argument" else "implicit argument"
+    fail m!"its {what}{indentExpr a}\n{why}"
   -- Every value argument's type and the result type must be connected (J1).
   let connected (t : Expr) : LiftM Bool := do
     let t ← inCtx (whnf t)
