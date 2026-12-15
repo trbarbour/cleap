@@ -229,3 +229,14 @@ Follow-up work items from `doc/REVIEW-3Y-2D-T2.md`, section 7. Each row names th
 | §4.2, §7 priority 3: `=:=` succeeds exactly when its Peano or Boolean operands are equal (self-unification, clashes, aliases, cycles, shared choices; failure, guards and cuts treated separately) | D10, D22 | `N.L.unify_values`, `unify_true_iff`, `unify_ne_false`, `unify_cut`, `unify_sem`, `unify_self`, `unify_cycle`, `unify_alias`, `unify_hole_succ`, `unify_shared_choice`, `selfUnify_illTyped`, and the `Bool.L` versions (`KicsLean/Equality.lean`); differential tests over generated operand pairs in both orders (`KicsLean/EqualityTests.lean`, §4.3) |
 | §3, §7 priority 6 (part): `free` only at types whose every narrowing branch has a ground instance; no free function reached through a container | Q15, D27 | A1–A4 in `Cleap/Tests/Admissible.lean` (`List Empty`, `List (Bool → Bool)`, recursive-only type, type variable, function in a product rejected; Peano, lists, pairs, trees accepted; deterministic lists of functions unaffected); implemented by `checkAdmissible` in `Cleap/Meta/Admissible.lean` |
 | REVIEW-19-22 §3, §4.3, §5.2, §6: indexed families rejected by the `free` check; partly supplied first groups; exact demand of `=:=` on cut operands; Boolean family size pinned; DESIGN status reconciled | D26, D27, D10, Q15 | `OnlyTrue` and 64/65-type bound cases in `Cleap/Tests/Admissible.lean`; B6, B7 in `Cleap/Tests/Boundaries.lean`; exact-demand guards in `KicsLean/EqualityTests.lean`; `doc/DESIGN.md` Meaning, unification specification and prototype plan |
+
+## 11. Step 3i (TASK-3i.md): integration → verification
+
+One row per part, added as each part merges.
+
+| Item (TASK-3i) | Requirements and decisions | Verified by |
+| --- | --- | --- |
+| I0: soundness of the reported list (W3, S2, S3) and exactness of an exhaustive search | L4, D12, D23 | `Refining.search_mem`, `search_wellScoped`, `search_answers`, `search_has_instance`, `search_exact` (`KicsLean/SearchSound.lean`) |
+| I0, J2 (shape law for `sem`), J3: valuation adequacy of `add`, `ensure`, `=:=` and `narrow`, fuel bounded by `need` | Q12, L4 | `add.L_sound`, `add.L_complete`, `ensure.L_sound`, `ensure.L_complete`, `unify_sound`, `unify_complete`, `N.L.narrow_complete`, `Bool.L.narrow_complete` (`KicsLean/SemLemmas.lean`) |
+| I0, J1: instances and the denotation carried across a reference isomorphism | L8, D2, D6 | `RefIso`, `ValIso`, `Transport.lawfulProbe`, `Transport.answers_iff` (`KicsLean/Transport.lean`); `copyAdd_answers` |
+| I0, T1, T3, T4 on the hand-written reference `guardedAdd` | L4, D12, D23 | `refAdd_answers` (answers are exactly `{0, 1, 2}`), `refAdd_search` (8 rounds exhaustive; covered values = answers), `refAdd_search_result` (`decide +kernel`) in `KicsLean/ReferenceMilestone.lean` |
