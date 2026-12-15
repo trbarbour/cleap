@@ -49,21 +49,19 @@ open Lean Elab Command Meta
 namespace Logic.Surface
 
 /-- `a =:= b`: an equational constraint (D10; TASK-3i I2), at the precedence of `=`, so
-`x + y =:= z` reads `(x + y) =:= z`. The token is global, because a scoped token would not
-exist yet when the declaration is parsed (the namespace is opened only to elaborate it); the
-meaning is scoped: the macro below applies only inside logic definitions, and anywhere else
-the elaborator `elabOutside` rejects it. -/
-syntax:50 term:51 " =:= " term:51 : term
+`x + y =:= z` reads `(x + y) =:= z`.
+
+The syntax is **scoped**: the token exists only where `Logic.Surface` is open, and Cleap opens
+it only while it parses a declaration marked `@[logic]` (`logicDecl` below). Elsewhere, in
+files that import Cleap too, `=:=` is not a token, so existing code that writes `=` then `:=`
+adjacently, or that defines its own `=:=`, is unaffected (Tim's decision, 2026-12-15).
+`priority := high` makes this syntax win over another library's global `=:=` inside a logic
+definition, instead of an ambiguous parse. -/
+scoped syntax:50 (name := unifyStx) (priority := high) term:51 " =:= " term:51 : term
 
 /-- `b &> x`: `x` under the constraint `b` (TASK-3i I2). Binds looser than `=:=` and `∧`, and
-associates to the right, so `c₁ &> c₂ &> x` reads `c₁ &> (c₂ &> x)`. Global token, scoped
-meaning, as for `=:=`. -/
-syntax:25 term:26 " &> " term:25 : term
-
-/-- Outside a logic definition, `=:=` and `&>` have no meaning. -/
-@[term_elab Logic.Surface.«term_=:=_», term_elab Logic.Surface.«term_&>_»]
-def elabOutside : Lean.Elab.Term.TermElab := fun stx _ =>
-  throwErrorAt stx "logic: `=:=` and `&>` are only available inside `@[logic]` definitions"
+associates to the right, so `c₁ &> c₂ &> x` reads `c₁ &> (c₂ &> x)`. Scoped, as `=:=`. -/
+scoped syntax:25 (name := ensureStx) (priority := high) term:26 " &> " term:25 : term
 
 /-- D7: a scoped macro rule. Macros are expanded before term elaborators, and the newest
 matching macro is tried first, so this rule overrides the core `<|>` macro wherever
@@ -79,6 +77,57 @@ scoped macro_rules
   | `($b &> $x) => `(Logic.ensure $b $x)
 
 end Logic.Surface
+
+namespace Cleap.Meta
+
+/-! ## Parsing logic declarations with the logic syntax
+
+A `@[logic]` declaration must be parsed with the scoped syntax of `Logic.Surface` active,
+but attributes act only after parsing. `logicDecl` is a command parser tried before the stock
+one on commands that start with a doc comment or `@[`: it parses the declaration modifiers,
+and if they carry `logic` it rewinds and parses the whole declaration as
+`open scoped Logic.Surface in` would. Otherwise it fails without consuming input, and the
+stock `declaration` parser runs as if Cleap weren't there. The result is an ordinary
+`declaration` node, so the elaborators below are unchanged. Members of a `mutual` block are
+parsed as commands, so each marked member goes through here too. -/
+
+open Lean Parser in
+/-- The parser function of `logicDecl`. -/
+def logicDeclFn : ParserFn := fun c s =>
+  let iniSz := s.stackSize
+  let iniPos := s.pos
+  let s1 := (Command.declModifiers false).fn c s
+  if s1.hasError then
+    s1.restore iniSz iniPos |>.mkUnexpectedError "" (pushMissing := true)
+  else
+    let mods := s1.stxStack.back
+    let attrs := mods[1]
+    let insts := if attrs.getNumArgs == 0 then #[] else attrs[0][1].getSepArgs
+    if insts.any isLogicAttr then
+      let openStx := mkNode ``Command.openScoped #[mkAtom "scoped", mkNullNode #[mkIdent `Logic.Surface]]
+      withOpenDeclFnCore openStx Command.declaration.fn c (s1.restore iniSz iniPos)
+    else
+      s1.restore iniSz iniPos |>.mkUnexpectedError "" (pushMissing := true)
+
+open Lean Parser in
+/-- `p` with the logic syntax active when `p`'s modifiers carry `@[logic]`; `p` is
+`Command.declaration`, named so that the formatter and parenthesizer can delegate to it. -/
+def withLogicScope (_p : Parser) : Parser :=
+  { fn := logicDeclFn, info := (optional Command.docComment >> symbol "@[").info }
+
+open Lean PrettyPrinter in
+@[combinator_formatter withLogicScope]
+def withLogicScope.formatter (p : Formatter) : Formatter := p
+
+open Lean PrettyPrinter in
+@[combinator_parenthesizer withLogicScope]
+def withLogicScope.parenthesizer (p : Parenthesizer) : Parenthesizer := p
+
+open Lean Parser in
+/-- A declaration marked `@[logic]`, parsed with the logic syntax. -/
+@[command_parser 5000] def logicDecl : Parser := withLogicScope Command.declaration
+
+end Cleap.Meta
 
 namespace Cleap.Meta
 
