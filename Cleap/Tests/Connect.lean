@@ -37,6 +37,13 @@ inductive Tagged where
   | tag (b : Bool) (t : Tagged)
   deriving Lifted
 
+/-- Regression (Codex on PR 27): a Peano type whose recursive field is implicit connects; the
+generated maps apply its constructor explicitly. -/
+inductive ImplicitPeano where
+  | zero
+  | succ {pred : ImplicitPeano}
+  deriving Lifted
+
 /-! ## C1: which types connect -/
 
 /-- info: Cleap.Tests.N.L is connected to KicsLean.N.L over Nat -/
@@ -47,6 +54,12 @@ inductive Tagged where
 
 /-- info: Cleap.Tests.Connect.Coin.L is connected to KicsLean.Bool.L over Bool -/
 #guard_msgs in #logic_connection Coin
+
+/-- info: Cleap.Tests.Connect.ImplicitPeano.L is connected to KicsLean.N.L over Nat -/
+#guard_msgs in #logic_connection ImplicitPeano
+
+example (v : Nat) : ImplicitPeano.L.toVal (ImplicitPeano.L.ofVal v) = v :=
+  ImplicitPeano.L.toVal_ofVal v
 
 /-- info: List.L is not connected to the runtime -/
 #guard_msgs in #logic_connection List

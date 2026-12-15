@@ -80,9 +80,10 @@ def findReference (t : Name) : MetaM (Option (RefShape × List (Name × Nat))) :
 /-- Fresh-looking pattern variables `a0 … a(n-1)`. -/
 def patVars (n : Nat) : Array Ident := (List.range n).toArray.map fun k => mkIdent (Name.mkSimple s!"a{k}")
 
-/-- An application `f a…`, or `f` alone. -/
+/-- An explicit application `@f a…`, or `f` alone. Explicit, so that a constructor whose
+field is implicit (`succ {pred : Peano}`) still takes its field positionally. -/
 def appOrConst (f : Ident) (args : Array Term) : CommandElabM Term :=
-  if args.isEmpty then `($f) else `($f $args*)
+  if args.isEmpty then `($f) else `(@$f $args*)
 
 /-- A structural map between two types with the same constructors, given as pairs
 (source constructor, target constructor, arity). With `extras = some (src, tgt)`, the extra
