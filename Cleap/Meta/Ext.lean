@@ -33,6 +33,11 @@ def registerMapExt {α : Type} [Inhabited α] (name : Name) : IO (MapExt α) :=
     addImportedFn := fun arrs =>
       arrs.foldl (fun m a => a.foldl (fun m (k, v) => m.insert k v) m) {} }
 
+/-- Functions called rigidly (tier 2, TASK-3i I7) from generated code: user code that runs
+unchanged on plain values. The audit treats them as boundaries: their own recursion and
+axioms are the user's, not the generator's (G2, G3). -/
+initialize rigidCalleeExt : MapExt Unit ← registerMapExt `Cleap.Meta.rigidCalleeExt
+
 /-- Skeleton map: public name ↦ skeleton name. -/
 initialize skeletonExt : MapExt Name ← registerMapExt `Cleap.Meta.skeletonExt
 

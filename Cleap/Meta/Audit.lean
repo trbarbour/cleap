@@ -19,6 +19,11 @@ Generated theorems and *bundles* (definitions packing a generated theorem), reco
 
 Lean's own auxiliaries of a generated declaration (`match_1`, `brecOn` uses) are in the
 package and are covered by G2 and G3 through the dependency walk.
+
+**Rigid callees.** A function that generated code calls rigidly (tier 2, TASK-3i I7) is user
+code run unchanged on plain values, such as `Nat.gcd` by well-founded recursion. The walks of
+G2 and G3 stop at it (`rigidCalleeExt`): its recursion and axioms are the user's, and the
+generated code around it must still be structural and axiom-free.
 -/
 
 open Lean Elab Command Meta
@@ -35,6 +40,26 @@ def inPackage (env : Environment) (n : Name) : Bool :=
   | some idx => match env.header.moduleNames[idx.toNat]? with
     | some m => (`Cleap).isPrefixOf m
     | none => false
+
+/-- Whether generated code calls `n` rigidly (a boundary of the walks). -/
+def isRigidCallee (env : Environment) (n : Name) : Bool := (findIn rigidCalleeExt env n).isSome
+
+/-- The axioms `n` depends on, not looking inside rigid callees. -/
+def collectAxiomsUpTo (env : Environment) (n : Name) : Array Name := Id.run do
+  let mut seen : NameSet := {}
+  let mut todo := [n]
+  let mut axs : Array Name := #[]
+  while !todo.isEmpty do
+    let m := todo.head!
+    todo := todo.tail!
+    if seen.contains m then continue
+    seen := seen.insert m
+    if m != n && isRigidCallee env m then continue
+    let some mi := env.find? m | continue
+    if mi matches .axiomInfo _ then axs := axs.push m
+    for c in mi.getUsedConstantsAsSet.toList do
+      unless seen.contains c do todo := c :: todo
+  return axs
 
 /-- The axioms a generated theorem or bundle may use (TASK-3i, Rules). -/
 def permittedAxioms : List Name := [``propext, ``Quot.sound, ``Classical.choice]
@@ -65,11 +90,11 @@ def auditDecl (n : Name) (proof : Bool := false) : CoreM (List String) := do
     let some mi := env.find? m | continue
     for c in mi.getUsedConstantsAsSet.toList do
       if nonStructural.contains c then bad := bad.insert m
-      if inPackage env c && !seen.contains c then todo := c :: todo
+      if inPackage env c && !seen.contains c && !isRigidCallee env c then todo := c :: todo
   unless bad.isEmpty do
     out := s!"G2 {n}: well-founded recursion in {bad.toList}" :: out
   -- G3, or P's axiom rule.
-  let axs ← collectAxioms n
+  let axs := collectAxiomsUpTo env n
   if proof then
     let extra := axs.toList.filter (!permittedAxioms.contains ·)
     unless extra.isEmpty do out := s!"P {n}: depends on axioms {extra}" :: out

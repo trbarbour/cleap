@@ -36,7 +36,7 @@ open Cleap.Tests
 `length` uses `+ 1`: a literal and an `HAdd` instance, neither of which has a lift (D9). -/
 
 /--
-error: logic: the tier 1 derivation of `List.length` failed, so no tier is recorded: logic: `OfNat.ofNat` is tier 2 (rigid): it has no tier declaration, so logic code uses it rigidly, and rigid lifts are not connected yet (step 3i)
+error: logic: the tier 1 derivation of `List.length` failed, so no tier is recorded: logic: numeric literals are not supported yet (they need native numbers, D9)
 -/
 #guard_msgs in
 attribute [logic_narrowing] List.length
@@ -44,7 +44,8 @@ attribute [logic_narrowing] List.length
 -- A definition whose dependency has no lift names the missing function.
 def lengthOf (xs : List Bool) : Nat := xs.length
 /--
-error: logic: the tier 1 derivation of `Cleap.Tests.RegressCore.lengthOf` failed, so no tier is recorded: logic: `List.length` is tier 2 (rigid): it has no tier declaration, so logic code uses it rigidly, and rigid lifts are not connected yet (step 3i)
+error: logic: the tier 1 derivation of `Cleap.Tests.RegressCore.lengthOf` failed, so no tier is recorded: logic: `List.length` is called rigidly (tier 2), but an argument type is not connected to the runtime (J1):
+  List Bool
 -/
 #guard_msgs in
 attribute [logic_narrowing] lengthOf

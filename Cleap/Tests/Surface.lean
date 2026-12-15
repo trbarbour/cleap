@@ -153,13 +153,13 @@ error: logic: the tier 1 derivation of `Cleap.Tests.Surface.len` failed, so no t
 /-- info: Cleap.Tests.Surface.len: no tier declared, so logic code uses it as tier 2 (rigid) -/
 #guard_msgs in #logic_tier len
 
--- Calls of tier 2 functions from logic code are errors until step 3i.
+-- A call of a tier 2 function is a rigid call (TASK-3i I7): `ident` runs on the known value.
+@[logic] def useIdent (b : Bool) : Bool := ident b
+example : useIdent.L 0 _root_.Bool.L.true = _root_.Bool.L.true := rfl
+-- A rigid call at a type that isn't connected is refused.
 /--
-error: logic: `Cleap.Tests.Surface.ident` is declared tier 2 (rigid), and rigid lifts are not connected yet (step 3i)
--/
-#guard_msgs in @[logic] def useIdent (b : Bool) : Bool := ident b
-/--
-error: logic: `Cleap.Tests.Surface.pe` is tier 2 (rigid): it has no tier declaration, so logic code uses it rigidly, and rigid lifts are not connected yet (step 3i)
+error: logic: `Cleap.Tests.Surface.pe` is called rigidly (tier 2), but an argument type is not connected to the runtime (J1):
+  Nat
 -/
 #guard_msgs in @[logic] def usePe : Bool := pe Nat.zero
 -- A failed logic definition leaves nothing behind.

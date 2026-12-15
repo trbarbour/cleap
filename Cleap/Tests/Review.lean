@@ -84,15 +84,14 @@ parameter. Applying `f := h` to `.zero` once, then the result twice, shares `y`.
 
 The plain `sf` declared after the logic `sf` takes its public name, and `sg` refers to it: the
 generator must not replace it with the logic `sf`'s skeleton. The plain `sf` has no tier
-declaration, so it is rigid, and the error names it. -/
+declaration, so it is rigid: since TASK-3i I7 the call embeds its value, `succ zero`, and not
+the logic `sf`'s `zero`. -/
 
 @[logic] def sf : N := .zero
 def sf : N := .succ .zero
 example : sf = n 1 := rfl
-/--
-error: logic: `Cleap.Tests.Review.sf` is tier 2 (rigid): it has no tier declaration, so logic code uses it rigidly, and rigid lifts are not connected yet (step 3i)
--/
-#guard_msgs in @[logic] def sg : N := sf
+@[logic] def sg : N := sf
+#guard answersAre (sg.L 4) [n 1]
 
 /-! ## R5: oversaturated calls need a supply -/
 
