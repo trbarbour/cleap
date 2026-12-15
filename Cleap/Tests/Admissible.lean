@@ -82,6 +82,13 @@ error: logic: `free` at type `Loop` is not supported: narrowing `Loop` offers co
 error: logic: `free` at type `Option Loop` is not supported: narrowing `Option Loop` offers constructor `Option.some`, whose field of type `Loop` has no finite ground value (Q15)
 -/
 #guard_msgs (whitespace := lax) in #check_admissible Option Loop
+/-- A constructor with 70 fields of one type reaches only two distinct types: the bound counts
+distinct types, not fields (review of this check). -/
+inductive Wide : Type where
+  | mk (b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 b13 b14 b15 b16 b17 b18 b19 b20 b21 b22 b23 b24 b25 b26 b27 b28 b29 b30 b31 b32 b33 b34 b35 b36 b37 b38 b39 b40 b41 b42 b43 b44 b45 b46 b47 b48 b49 b50 b51 b52 b53 b54 b55 b56 b57 b58 b59 b60 b61 b62 b63 b64 b65 b66 b67 b68 b69 : Bool)
+
+/-- info: admissible: Wide -/
+#guard_msgs (whitespace := lax) in #check_admissible Wide
 /-- info: admissible: List (List T) × Option Bool -/
 #guard_msgs (whitespace := lax) in #check_admissible List (List T) × Option Bool
 

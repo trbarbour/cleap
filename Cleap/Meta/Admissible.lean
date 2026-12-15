@@ -63,16 +63,16 @@ structure Reached where
   ty : Expr
   ctors : Array (Name × Array Expr)
 
-/-- Explore the types reachable from `τ` through constructor fields, breadth first, with at
-most `fuel` steps. -/
+/-- Explore the distinct types reachable from `τ` through constructor fields, breadth first.
+Types are compared in normal form and queued at most once, so each step explores a new type
+and `maxReachable` bounds distinct types, however often a field type repeats. -/
 def reachTypes (τ : Expr) : MetaM (Except Inadmissible (Array Reached)) := do
+  let norm := fun (t : Expr) => do whnf (← instantiateMVars t)
   let mut done : Array Reached := #[]
-  let mut todo : Array Expr := #[τ]
+  let mut todo : Array Expr := #[← norm τ]
   for _ in [:maxReachable + 1] do
-    let some t := todo.back? | return .ok done
-    todo := todo.pop
-    let t ← whnf (← instantiateMVars t)
-    if done.any (·.ty == t) then continue
+    let some t := todo[0]? | return .ok done
+    todo := todo.eraseIdxIfInBounds 0
     if done.size ≥ maxReachable then return .error .tooLarge
     if t.isForall then return .error (.function t)
     if t.hasFVar || t.hasMVar then return .error (.open_ t)
@@ -85,7 +85,10 @@ def reachTypes (τ : Expr) : MetaM (Except Inadmissible (Array Reached)) := do
       | .error e => return .error e
       | .ok fs =>
         ctors := ctors.push (c, fs)
-        todo := todo ++ fs
+        for f in fs do
+          let f ← norm f
+          unless f == t || done.any (·.ty == f) || todo.contains f do
+            todo := todo.push f
     done := done.push { ty := t, ctors }
   return if todo.isEmpty then .ok done else .error .tooLarge
 
