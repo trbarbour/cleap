@@ -89,6 +89,38 @@ inductive Wide : Type where
 
 /-- info: admissible: Wide -/
 #guard_msgs (whitespace := lax) in #check_admissible Wide
+/-- An indexed family: `yes` returns `OnlyTrue true`, so `OnlyTrue false` is empty although
+`yes` has no fields (REVIEW-19-22 §5.2). Indexed families are rejected outright. -/
+inductive OnlyTrue : Bool → Type where
+  | yes : OnlyTrue true
+
+/--
+error: logic: `free` at type `OnlyTrue false` is not supported: `OnlyTrue false` is an indexed family, whose constructors may not produce its indices (D26) (Q15)
+-/
+#guard_msgs (whitespace := lax) in #check_admissible OnlyTrue false
+/--
+error: logic: `free` at type `List (OnlyTrue false)` is not supported: `OnlyTrue false` is an indexed family, whose constructors may not produce its indices (D26) (Q15)
+-/
+#guard_msgs (whitespace := lax) in #check_admissible List (OnlyTrue false)
+
+open Lean Elab Command in
+/-- Runs the admissibility check and prints only whether it accepts or why not, for types too
+large to print. -/
+elab "#admissible_verdict " t:term : command => liftTermElabM do
+  let τ ← Term.elabType t
+  let v := match ← Cleap.Meta.admissible τ with
+    | none => "accepted"
+    | some .tooLarge => "too large"
+    | some _ => "rejected"
+  logInfo m!"{v}"
+
+-- The bound on distinct reachable types: `Option` nested 63 times over `Bool` reaches exactly
+-- 64 types and is accepted; nested 64 times it reaches 65 and is rejected.
+/-- info: accepted -/
+#guard_msgs in #admissible_verdict Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Bool)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+/-- info: too large -/
+#guard_msgs in #admissible_verdict Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Option (Bool))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))
+
 /-- info: admissible: List (List T) × Option Bool -/
 #guard_msgs (whitespace := lax) in #check_admissible List (List T) × Option Bool
 

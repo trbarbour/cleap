@@ -89,5 +89,21 @@ def bresults : List (Bool × Sem Bool) :=
 #guard (bresults.filter (·.2 == .fail)).length > 50
 #guard (bresults.filter (·.2 == .cut)).length > 50
 #guard bresults.all (·.2 != .value Bool.false)
+#guard bresults.length = 18 * 8 * 8
+
+/-! ## Exact demand (REVIEW-19-22 §4.3)
+
+The theorems allow failure or a cut when an operand is cut; these pin the current
+left-to-right behaviour exactly, since it decides whether a round can be exhaustive. -/
+
+def σ0 : Valuation := Valuation.ofRoots fun _ => .app 0 []
+
+-- A constructor clash is seen before the cut field is inspected.
+#guard Bool.L.sem σ0 (unify [5] N.L.zero (.succ .cut)) == .fail
+-- Comparing the children needs the right child, which is cut.
+#guard Bool.L.sem σ0 (unify [5] (N.L.succ .zero) (.succ .cut)) == .cut
+-- The left operand ends evaluation first.
+#guard Bool.L.sem σ0 (unify [5] N.L.fail .cut) == .fail
+#guard Bool.L.sem σ0 (unify [5] N.L.cut .fail) == .cut
 
 end KicsLean.EqualityTests
