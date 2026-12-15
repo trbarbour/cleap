@@ -9,18 +9,22 @@ The audit of every declaration a generator recorded (`generatedExt`: lifted defi
 `generatedProofExt`: generated theorems and *bundles*, definitions that pack a generated theorem)
 has three checks, which replace the single walk of steps 3y and 3i (TASK-A1, V1):
 
-1. **Structural** (G2 of TASK-3x): no declaration of this package reachable from it uses
+1. **Structural** (G2 of TASK-3x): no generated declaration reachable from it uses
    `WellFounded.fix`, `WellFounded.fixF` or `Lean.Order.fix`, so its recursion is structural
-   (L3, D3). The walk has no boundary. It follows only this package's declarations, so the
-   recursion form of a core function such as `Nat.gcd` is not the generated code's.
-2. **Computation** (L13, first sentence): a generated *definition* reaches no axiom in a
-   computationally relevant position. Proofs and types are erased by the compiler, so an axiom
-   used only inside them is logical, not computational, and is left to check 3 (TASK-A1, F4).
-   This is the only walk with a boundary: it does not enter `f` where `f` is the function
-   argument of a tier 2 combinator (`KicsLean.rigid1/2/3`, `rigidDec`, `rigidDec2`, or the
-   plain value of `KicsLean.embed`) *in the term being walked*, and `f` is registered as a
-   rigid callee. The boundary is read off the audited term itself, so no registration
-   elsewhere and no import order can change a verdict (V2).
+   (L3, D3). The walk has no boundary, but it follows generated code only: declarations a
+   generator recorded, Lean's auxiliaries of them, and the Cleap library (`inGeneratedScope`).
+   So the recursion form of a function called rigidly, such as `Nat.gcd` or a user's own
+   well-founded function, is not the generated code's (TASK-A1, F2).
+2. **Computation** (L13, first sentence; G3 of TASK-3x): a generated *definition* depends on
+   no axiom at all, in any position, up to the callees of its tier 2 calls. Each axiom found
+   is classified (TASK-A1, F4): *computational* if the compiled code needs it (proofs and types
+   are erased, so it fails the executable requirement), *logical* if only proofs and types do.
+   For a bundle, which packs theorems, only computational axioms are violations; its logical
+   ones are judged by check 3. This is the only walk with a boundary: it does not enter `f`
+   where `f` is the function argument of a tier 2 combinator (`KicsLean.rigid1/2/3`,
+   `rigidDec`, `rigidDec2`, or the plain value of `KicsLean.embed`) *in the term being walked*,
+   and `f` is registered as a rigid callee. The boundary is read off the audited term itself,
+   so no registration elsewhere and no import order can change a verdict (V2).
 3. **Dependencies** (L13 target, L20): a transitive walk over every constant, with no
    boundary. Rigid callees, helpers, instances and proof bundles are all traversed. Each axiom
    found is reported with a dependency path. The *profile* of a declaration is computed from
@@ -361,9 +365,30 @@ def check2Axioms (env : Environment) (n : Name) : Array (Name × List Name) := I
     return p
   return (found.qsort Name.lt).map fun a => (a, path a)
 
-/-- Check 1: the package's declarations reachable from `n` that use well-founded recursion.
-No boundary (V1, V2). -/
-def structuralViolations (env : Environment) (n : Name) : Array Name := Id.run do
+/-- Whether check 1 follows `c`: generated code, never user code. That is a declaration a
+generator recorded (or one being audited), one of Lean's auxiliaries of such a declaration
+(named below it: `f.L.match_1`, `f.L._sunfold`, `T.L.brecOn`), or a declaration of the Cleap
+library outside its tests (`Cleap.Prelude`). The scope comes from the generator's record of
+its own output, so registering a rigid call anywhere cannot change it (V2). -/
+def inGeneratedScope (env : Environment) (generated : NameSet) (c : Name) : Bool :=
+  owned c || libraryModule
+where
+  owned : Name → Bool
+    | .anonymous => false
+    | n@(.str p _) => generated.contains n || owned p
+    | n@(.num p _) => generated.contains n || owned p
+  libraryModule : Bool :=
+    match env.getModuleIdxFor? c with
+    | none => false
+    | some idx => match env.header.moduleNames[idx.toNat]? with
+      | some m => (`Cleap).isPrefixOf m && !(`Cleap.Tests).isPrefixOf m
+      | none => false
+
+/-- Check 1: the generated declarations reachable from `n` that use well-founded recursion
+(V1). The walk follows generated code only (`inGeneratedScope`), so a user function called
+rigidly, such as one by well-founded recursion, is not part of it; check 3 still reports that
+function's axioms. -/
+def structuralViolations (env : Environment) (generated : NameSet) (n : Name) : Array Name := Id.run do
   let mut seen : NameSet := {}
   let mut todo := [n]
   let mut bad : Array Name := #[]
@@ -375,12 +400,13 @@ def structuralViolations (env : Environment) (n : Name) : Array Name := Id.run d
     let some mi := env.find? m | continue
     for c in mi.getUsedConstantsAsSet.toList do
       if nonStructural.contains c && !bad.contains m then bad := bad.push m
-      if inPackage env c && !seen.contains c then todo := c :: todo
+      if inGeneratedScope env generated c && !seen.contains c then todo := c :: todo
   return bad.qsort Name.lt
 
 /-- The violations of one recorded declaration, and its profile. `proof` selects the rules of
 `generatedProofExt` (a theorem is allowed, and profile `classical` at most). -/
-def auditDecl (n : Name) (proof : Bool := false) : AuditM (List String × Profile) := do
+def auditDecl (n : Name) (proof : Bool := false) (generated : NameSet := {}) :
+    AuditM (List String × Profile) := do
   let env ← getEnv
   let some ci := env.find? n | return ([s!"{n}: not declared"], .beyond)
   let mut out : Array String := #[]
@@ -394,7 +420,7 @@ def auditDecl (n : Name) (proof : Bool := false) : AuditM (List String × Profil
   if (Compiler.getImplementedBy? env n).isSome then out := out.push s!"G1 {n}: implemented_by"
   if isExtern env n then out := out.push s!"G1 {n}: extern"
   -- Check 1.
-  let bad := structuralViolations env n
+  let bad := structuralViolations env (generated.insert n) n
   unless bad.isEmpty do out := out.push s!"structural {n}: well-founded recursion in {bad.toList}"
   -- Check 2, for definitions (generated or bundles): no axiom at all, up to tier 2 callees.
   -- Each axiom found is classified: computational if the compiled code needs it (it fails the
@@ -427,10 +453,13 @@ def auditDecl (n : Name) (proof : Bool := false) : AuditM (List String × Profil
 of declarations at each profile. -/
 def auditNames (names : Array Name) (proof : Bool := false) :
     AuditM (Nat × Array (Profile × Nat)) := do
+  let env ← getEnv
+  let generated : NameSet := (generatedExt.getState env ++ generatedProofExt.getState env ++
+    names).foldl (·.insert ·) {}
   let mut count := 0
   let mut tally : Array (Profile × Nat) := #[(.none, 0), (.proof, 0), (.classical, 0), (.beyond, 0)]
   for n in names do
-    let (vs, p) ← auditDecl n proof
+    let (vs, p) ← auditDecl n proof generated
     tally := tally.map fun (q, k) => if q == p then (q, k + 1) else (q, k)
     for v in vs do
       logError v
@@ -453,9 +482,9 @@ elab "#audit_generated" : command => do
   let ((bad, t), (badP, tP)) ← runAudit do
     return (← auditNames names, ← auditNames proofs (proof := true))
   if bad + badP == 0 then
-    logInfo m!"audit: {names.size} generated declarations, structural, axiom-free \
-      computation, profiles: {renderTally t}; {proofs.size} generated proofs, structural, \
-      profiles: {renderTally tP}"
+    logInfo m!"audit: {names.size} generated declarations, structural, axiom-free up to tier 2 \
+      callees, profiles: {renderTally t}; {proofs.size} generated proofs, structural, \
+      executable, profiles: {renderTally tP}"
 
 /-- `#audit_decls f g …`: the three checks on named declarations, as generated definitions
 (for the self-test). -/

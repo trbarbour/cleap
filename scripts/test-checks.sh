@@ -23,6 +23,18 @@ if ./scripts/check-forbidden.sh Cleap/Meta/Lift.lean >/dev/null 2>&1; then
   fail "check-forbidden.sh accepted Cleap/Meta/Lift.lean when named explicitly"
 fi
 
+# 1b'. The development rule of TASK-A1 (V6) rejects each of the five classical forms in code,
+#      and ignores them in comments.
+set +e
+./scripts/check-classical.sh AuditFixtures/ClassicalText.lean >/dev/null 2>/tmp/classical-out.txt
+rc=$?
+set -e
+[ "$rc" -eq 1 ] || fail "check-classical.sh accepted AuditFixtures/ClassicalText.lean"
+n=$(grep -c '^AuditFixtures/ClassicalText.lean:' /tmp/classical-out.txt || true)
+[ "$n" -eq 5 ] || fail "check-classical.sh reported $n of the 5 classical uses in the fixture"
+./scripts/check-classical.sh AuditFixtures/ClassicalComments.lean >/dev/null \
+  || fail "check-classical.sh rejected classical principles named only in comments"
+
 # 1c. The import-only compatibility check (S3, doc/TASK-3y.md) rejects modules that differ.
 tmp=$(mktemp -d)
 cp -r scripts CleapCompat "$tmp"/

@@ -44,6 +44,14 @@ def gcdW (a b : N) : N := n (Nat.gcd (toNat a) (toNat b))
 
 @[logic] def f2 : N := gcdW four six
 
+/-- A user's own function by well-founded recursion, called rigidly: its recursion form does
+not fail check 1 either, since check 1 follows generated code only. -/
+def halve (n : Nat) : Nat := if n = 0 then 0 else halve (n / 2) + 1
+
+def halveW (a : N) : N := n (halve (toNat a))
+
+@[logic] def f2' : N := halveW four
+
 /-! ## F3: a disallowed axiom behind a rigid wrapper
 
 The axiom is reached through an indirect helper, and a theorem uses the wrapper. Check 3 fails,
@@ -97,7 +105,7 @@ error: dependencies CleapAuditSelfTest.badThm: Lean.trustCompiler is outside pro
 /-! F2 -/
 
 #guard_msgs in
-#audit_decls CleapAuditSelfTest.f2.L
+#audit_decls CleapAuditSelfTest.f2.L CleapAuditSelfTest.f2'.L
 
 /--
 info: CleapAuditSelfTest.f2.L: profile propext + Quot.sound
@@ -106,6 +114,15 @@ info: CleapAuditSelfTest.f2.L: profile propext + Quot.sound
 -/
 #guard_msgs in
 #audit_report CleapAuditSelfTest.f2.L
+
+/--
+info: CleapAuditSelfTest.f2'.L: profile propext + Quot.sound
+  propext: CleapAuditSelfTest.f2'.L → CleapAuditSelfTest.halveW → CleapAuditSelfTest.halve → CleapAuditSelfTest.halve._proof_2 → Int.lt_mul_ediv_self_add → Int.add_lt_add_left → Int.add_le_add_left → Int.add_assoc → eq_self → eq_true → propext
+  Quot.sound: CleapAuditSelfTest.f2'.L → CleapAuditSelfTest.halveW → CleapAuditSelfTest.halve → CleapAuditSelfTest.halve._proof_2 → Lean.Omega.combo_sat' → Lean.Omega.Coeffs.combo_eq_smul_add_smul → Lean.Omega.IntList.combo_eq_smul_add_smul → funext → Quot.sound
+  rigid callees [CleapAuditSelfTest.halveW]
+-/
+#guard_msgs in
+#audit_report CleapAuditSelfTest.f2'.L
 
 /-! F3, before the unrelated registration -/
 
