@@ -12,6 +12,11 @@ congruences of `MonoTarget`:
 * `ensure.G_le`, `ensure.L_le`: `b &> x` is monotone in fuel, in `b` and in `x`;
 * `Transport.lawfulProbeOf`: `LawfulProbe` for a type whose order is its own (a generated
   native `Approx`), given that `toRef` and `ofRef` preserve the order.
+
+It also holds `NonDetHom` (step 3i, I5): a map between `NonDet` types that commutes with
+`choice`, `fail`, `guard` and `cut` commutes with every runtime combinator written over
+`NonDet` alone (`narrow`, `ensure`). A generated `toRef` is one, by `rfl`, so a generated
+query can be read as a reference program.
 -/
 
 namespace KicsLean
@@ -58,5 +63,49 @@ theorem lawfulProbeOf (I : RefIso α ρ) (le : α → α → Prop)
     · exact .inr (by rw [probe_eq, probe_eq, h])
 
 end Transport
+
+/-! ## `NonDet` homomorphisms (step 3i, I5) -/
+
+/-- A map that commutes with the `NonDet` constructors. -/
+structure NonDetHom {α β : Type} [NonDet α] [NonDet β] (h : α → β) : Prop where
+  choice : ∀ (i : ID) (ars : List Nat) (alts : Nat → α),
+    h (NonDet.choice i ars alts) = NonDet.choice i ars (fun q => h (alts q))
+  fail : h NonDet.fail = NonDet.fail
+  guard : ∀ (g : ID) (c : Constraint) (x : α), h (NonDet.guard g c x) = NonDet.guard g c (h x)
+  cut : h NonDet.cut = NonDet.cut
+
+namespace NonDetHom
+
+variable {α β : Type} [NonDet α] [NonDet β] {h : α → β}
+
+theorem bool_narrow (H : NonDetHom h) (i : ID) (k : Bool.L → α) :
+    h (Bool.L.narrow i k) = Bool.L.narrow i (fun z => h (k z)) := by
+  unfold Bool.L.narrow
+  rw [H.choice]; congr 1; funext q
+  rcases q with _ | _ | q
+  · rfl
+  · rfl
+  · exact H.fail
+
+theorem ensure_G (H : NonDetHom h) (x : α) (k : Bool.L → α) :
+    ∀ b : Bool.L, h (ensure.G x k b) = ensure.G (h x) (fun z => h (k z)) b
+  | .false => H.fail
+  | .true => rfl
+  | .choice i ars alts => by
+    simp only [ensure.G]; rw [H.choice]; congr 1; funext q; exact ensure_G H x k (alts q)
+  | .fail => H.fail
+  | .hole i => bool_narrow H i k
+  | .guard g c b => by simp only [ensure.G]; rw [H.guard, ensure_G H x k b]
+  | .cut => H.cut
+
+/-- `h (b &> x) = b &> h x`, at every fuel. -/
+theorem ensure_L (H : NonDetHom h) : ∀ (n : Nat) (b : Bool.L) (x : α),
+    h (ensure.L n b x) = ensure.L n b (h x)
+  | 0, b, x => by
+    simp only [ensure.L]; rw [ensure_G H]; congr 1; funext z; exact H.cut
+  | n + 1, b, x => by
+    simp only [ensure.L]; rw [ensure_G H]; congr 1; funext z; exact ensure_L H n z x
+
+end NonDetHom
 
 end KicsLean
