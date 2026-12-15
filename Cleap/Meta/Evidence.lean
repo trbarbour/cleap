@@ -356,7 +356,7 @@ def emitEvidence (units : Array Name) (plain : Option Name) (lifts : Array Name)
     if !hadErrors && (← MonadLog.hasErrors) then
       throwError "the proof did not elaborate"
   catch e =>
-    let msg ← e.toMessageData.toString
+    let msg ← (← addMessageContext e.toMessageData).toString
     setEnv env0
     modify fun st => { st with messages := msgs0 }
     record msg
