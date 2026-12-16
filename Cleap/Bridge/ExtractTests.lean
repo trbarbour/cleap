@@ -65,7 +65,30 @@ theorem x2_shadowMatch : source% shadowMatch =
     (.let_ .zero (.let_ .one (.pair (.let_ (.pair v0 (.var (.there .here))) (.fst v0))
       (.var (.there .here)))) : Tm [] (.pair .bit .bit)) := rfl
 
+/-- A source redex is read as a `let`, never beta-reduced: beta-reduction would duplicate the
+choice, and `caseBit coin coin zero` would observe `one`, which the generated code (which binds
+the argument once) never answers (Codex on PR 44). -/
+@[logic] def redex : Bit :=
+  (fun x : Bit => match x with | .zero => x | .one => .zero) (Bit.zero <|> Bit.one)
+
+theorem x1_redex : source% redex = (.let_ .coin (.caseBit v0 v0 .zero) : Tm [] .bit) := rfl
+
 /-! ## X3: outside the fragment -/
+
+/-- A pair `match` whose body inspects no field demands the pair in the generated code but
+not in a source `let`, so it is rejected (Codex on PR 44). -/
+@[logic] def ignoresPair : Bit :=
+  match ((failed : Bit), (failed : Bit)) with
+  | (_, _) => Bit.zero
+
+/--
+error: source%: a pair `match` whose body does not first inspect a field is not in the fragment: the `match` demands the pair, a source `let` would not
+  match (Logic.failed, Logic.failed) with
+  | (fst, snd) => Bit.zero
+-/
+#guard_msgs in
+example : Tm [] .bit := source% ignoresPair
+
 
 @[logic] def callsOther : Bit := e1b
 

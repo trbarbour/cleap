@@ -22,10 +22,13 @@ constructor 0 as `zero`), and `Prod` of such types. Terms:
 | constructor 0, constructor 1 | `zero`, `one` |
 | `(a, b)` | `pair a b` |
 | `match s with \| c₀ => t \| c₁ => f`, on `bit` | `caseBit s t f` (alternatives in either order) |
-| `match s with \| (a, b) => body` | `let_ s body`, with `a` read as `fst #0` and `b` as `snd #0` |
+| `match s with \| (a, b) => body`, where `body` first inspects `a` or `b` | `let_ s body`, with `a` read as `fst #0` and `b` as `snd #0` |
+| `(fun x => b) a` | `let_ a b`: a source redex binds its argument once |
 
 A pair match is a `let` of its scrutinee because a `match` evaluates the scrutinee once: the
-two pattern variables must observe one value (call-time choice). Anything else, such as a call
+two pattern variables must observe one value (call-time choice). A `match` also demands the
+pair, which a source `let` does not; the two agree only when the body inspects a field before
+anything else (`headDemands`), so other pair matches are rejected. Anything else, such as a call
 to another definition, a `fun`, `Logic.free` or a nested pattern, is an error naming the
 construct.
 
@@ -112,6 +115,20 @@ def altFor (m : MatcherApp) (c : Name) : MetaM Nat := do
       | throwError "source%: cannot tell which alternative handles {c}"
     return k
 
+/-- Whether `e` is strict in one of the variables `vs`: before anything else it is one of
+them, or it is a `match` whose scrutinee is. Then every non-bottom observation of `e`
+demands that variable, so reading a pair `match` as a lazy `let` loses no demand: in the
+source, `fst p` derives a non-bottom value only if `p` derives a pair (Codex on PR 44). -/
+def headDemands (vs : Array FVarId) : Nat → Expr → MetaM Bool
+  | 0, _ => return false
+  | fuel + 1, e => do
+    match (← instantiateMVars e).headBeta with
+    | .fvar f => return vs.contains f
+    | e' =>
+      let some m ← matchMatcherApp? e' | return false
+      unless m.discrs.size == 1 do return false
+      headDemands vs fuel m.discrs[0]!
+
 /-- The source term of a `match` (see the module doc), given the reader for subterms. -/
 def matchOf (rec : Scope → Expr → MetaM Expr) (s : Scope) (e : Expr) (m : MatcherApp) :
     MetaM Expr := do
@@ -138,6 +155,8 @@ def matchOf (rec : Scope → Expr → MetaM Expr) (s : Scope) (e : Expr) (m : Ma
     return ← withLocalDeclD `p dty fun p => do
       lambdaBoundedTelescope m.alts[0]! 2 fun xs body => do
         unless xs.size == 2 do throwError "source%: unsupported pair alternative"
+        unless ← headDemands (xs.map (·.fvarId!)) 64 body do
+          throwError "source%: a pair `match` whose body does not first inspect a field is not in the fragment: the `match` demands the pair, a source `let` would not{indentExpr e}"
         let s' := .proj xs[1]!.fvarId! false p.fvarId! :: .proj xs[0]!.fvarId! true p.fvarId! ::
           .binder p.fvarId! pty :: s
         mkAppM ``Cleap.Source.Tm.let_ #[ed, ← body |> rec s']
@@ -149,7 +168,15 @@ def tmOfAux : Nat → Scope → Expr → MetaM Expr
   | fuel + 1, s, e => do
   let rec' := tmOfAux fuel
   let e ← instantiateMVars e
-  let e := e.headBeta
+  -- An applied `fun` is a source redex. It is read as a `let` of its first argument, which
+  -- binds the argument once, as the lifter does (D27), and never beta-reduced: that would
+  -- duplicate a choice (Codex on PR 44).
+  let e := match e.getAppFn with
+    | .lam n t b _ =>
+      if e.getAppNumArgs == 0 then e else
+      let args := e.getAppArgs
+      .letE n t args[0]! (mkAppN b (args.extract 1 args.size)) true
+    | _ => e
   match e with
   | .letE n t v b _ =>
     let ty ← tyOf t

@@ -35,7 +35,7 @@ All in namespace `Cleap.Bridge`. "None" means no axioms.
 | X2 | Shadowed names read to the right binder | `x2_e7`, `x2_shadowPair`, `x2_shadowMatch` | none |
 | X3 | A call, a function, `free`, a non-logic name: rejected with a message | pinned `#guard_msgs` | — |
 
-The S→T halves give one coherent valuation that produces the value at **every** fuel (`n₀ = 0`), which is persistence at larger fuel in its strongest form. The queries call no recursive function and contain no holes, so fuel never matters (finding 4). The generated code of the bridge passes the generated-code audit: 63 declarations, all with no axioms.
+The S→T halves give one coherent valuation that produces the value at **every** fuel (`n₀ = 0`), which is persistence at larger fuel in its strongest form. The queries call no recursive function and contain no holes, so fuel never matters (finding 4). The generated code of the bridge passes the generated-code audit: 69 declarations, all with no axioms.
 
 ## 2. Design findings
 
@@ -67,7 +67,7 @@ The S→T halves give one coherent valuation that produces the value at **every*
 
 **C5. Mutants are `Program`s in the bridge, not a lifter variant.** A mutated lifter would change the generator, which this step must not touch. Each mutant differs from the generated code at one site. Where that holds by `rfl` it is stated (`e1p_eq`, `e3_eq`); for `e1b` it holds semantically (finding 2). "The paired theorem fails" is stated as a proposition (`LosesSoundness`, `LosesCompleteness`) and proved, not left to a failing tactic.
 
-**C6. The reader is a term elaborator over the skeleton, with structural recursion on a depth bound.** It reads `LogicSkel.d`, which is the elaborated user term with the placeholders, so it does not share the lifter's case trees (ADOPTION: "avoid deriving both sides from a single already-transformed case tree"). It is total, so it needed no exemption from check C1. A `match` on a two-constant type is read by constructor, not by position: the reader asks Lean which alternative a constructor reduces to (`x1_swapped`).
+**C6. The reader is a term elaborator over the skeleton, with structural recursion on a depth bound.** Codex's review of PR 44 found two ways the first version disagreed with the generated code. It beta-reduced an applied `fun`, which duplicates a choice; a source redex is now read as a `let` of its argument, as the lifter binds it (`x1_redex`). And it read every pair `match` as a lazy `let`, although the generated `match` demands the pair; a pair match is now accepted only when its body inspects a field first, which makes the two agree, and is otherwise rejected (`ignoresPair`). Both are reader bugs of exactly the kind the remaining trusted step allows, which is the argument for verifying the reader later. It reads `LogicSkel.d`, which is the elaborated user term with the placeholders, so it does not share the lifter's case trees (ADOPTION: "avoid deriving both sides from a single already-transformed case tree"). It is total, so it needed no exemption from check C1. A `match` on a two-constant type is read by constructor, not by position: the reader asks Lean which alternative a constructor reduces to (`x1_swapped`).
 
 ## 4. Proof cost
 
