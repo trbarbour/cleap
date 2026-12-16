@@ -704,3 +704,14 @@ No TASK brief: the plan is Fable's, recorded in `doc/reports/REPORT-N3.md`.
 | A source rule for the checked conditional, order-free | L8, L15, D35 | `Tm.checked`, `Derives.checked`, `checked_iff`; `afbf_obs`, `twoMinusOne_obs` (`Cleap/Source/Checked.lean`) |
 | The callee's argument order is operational: same pairing, different flags | D35 | `d35_order_operational`, `afbf_paired`, `afbF_paired`, `twoMinusOne_paired` (`Cleap/Bridge/CheckedPaired.lean`) |
 | The axioms of the source layer stay as pinned (no `propext` from indexed matches) | L13, L20 | `Cleap/Source/Axioms.lean` |
+
+## 38. Step N4: atom pairings from a lemma library
+
+No TASK brief: the plan is Fable's, recorded in `doc/reports/REPORT-N4.md`.
+
+| Item | Requirements and decisions | Verified by |
+| --- | --- | --- |
+| A partial-value reading of reference terms, agreeing with the joint semantics | L4, D12, D37 | `pval`, `pval_iff` (`Cleap/Bridge/PVal.lean`) |
+| One soundness rule per source former, for the atom fragment | L15, L16, D32, D34 | `Snd.*`, `SndB.atom`, `answersA_sound` (`Cleap/Bridge/PairSound.lean`) |
+| Generated matchers read as the reference case function | L9, D34 | `IsCaseL.toRef`, `pval_caseL` |
+| Soundness of eight atom programs (shared and repeated operands, `match`, let-bound choice) from the rules alone | L5, L15, L17 | `X_snd`, `X_sound`; `dropped_operand` (`Cleap/Bridge/AtomPairedGen.lean`) |
