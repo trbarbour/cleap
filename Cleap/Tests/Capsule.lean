@@ -3,13 +3,16 @@ import Cleap.Tests.Constrained
 import KicsLean.Capsule
 
 /-!
-# Cleap.Tests.Capsule: capsules, first slice (step C2a)
+# Cleap.Tests.Capsule: capsules at the level of sets (steps C2a, C2c)
 
-doc/TASK-C2.md; `KicsLean/Capsule.lean`; doc/REVIEW-D23-25.md (accepted). The tests of
-doc/ADOPTION.md C1 that concern capsules, at the level of sets:
+doc/TASK-C2.md; doc/TASK-C2c.md; `KicsLean/Capsule.lean`; doc/REVIEW-D23-25.md (accepted). The
+tests of doc/ADOPTION.md C1 that concern capsules, at the level of sets:
 
-* `zero` against `zero <|> zero`: both decided, with the same members. (Their raw answer lists
-  have lengths 1 and 2: `Cleap.Tests.Exhibits.multiplicity`, not promised.)
+* `zero` against `zero <|> zero`: both decided, and since step C2c **equal** (R2): the set-level
+  result is a `MemSet`, so the two capsules are the same value. (Their raw answer lists have
+  lengths 1 and 2: `Cleap.Tests.Exhibits.multiplicity`, not promised.)
+* R1: Astra's `visibleSize` (doc/REVIEW-55-61.md) no longer type-checks on the capsule result;
+  the error is pinned.
 * swapped branches: the same capsule, by `Quotient.sound`;
 * a repeated fuel round: the same capsule;
 * an unfinished inner search: undecided at every fuel;
@@ -22,7 +25,7 @@ namespace Cleap.Tests.Capsule
 
 open Cleap.Tests
 open Cleap.Tests.Exhibits
-open KicsLean (capsule Capsule Bag readAll)
+open KicsLean (capsule Capsule MemSet readAll)
 
 /-- Reading ground answers of the generated Peano type. -/
 instance : KicsLean.GroundRead N.L N where
@@ -49,16 +52,74 @@ theorem zero_capsules :
   decide +kernel
 
 /-- Membership in either capsule is the denotation, by `capsule_mem_iff`. -/
-theorem zero2_mem_iff {B : Bag N} (h : capsule zero2.R 4 = .decided B) (v : N) :
+theorem zero2_mem_iff {B : MemSet N} (h : capsule zero2.R 4 = .decided B) (v : N) :
     B.Mem v ↔ KicsLean.answers zero2.R.run v :=
   KicsLean.capsule_mem_iff zero2.R (fun n => zero2.good n) h v
+
+/-- **R2: the set-level capsules of `zero1` and `zero2` are equal**: both decide `{0}`. Under
+C2a's bags they had sizes 1 and 2, readable by any client (doc/REVIEW-55-61.md). -/
+theorem zero_capsules_eq : capsule (β := N) zero1.R 4 = capsule zero2.R 4 := by
+  rw [KicsLean.capsule_of (vs := [n 0]) (by decide +kernel) (by decide +kernel),
+    KicsLean.capsule_of (vs := [n 0, n 0]) (by decide +kernel) (by decide +kernel),
+    MemSet.ofList_dup]
+
+/-- Q1 at `Nat`: `{0} = {0, 0}`, and equality is having the same members. -/
+example : MemSet.ofList [0] = MemSet.ofList [0, 0] := MemSet.ofList_zero_dup
+example : MemSet.ofList [1, 2, 1] = MemSet.ofList [2, 1] :=
+  MemSet.ofList_eq_iff.mpr fun x => by
+    constructor <;> intro h <;> simp only [List.mem_cons, List.mem_nil_iff, or_false] at h ⊢ <;>
+      omega
+example : MemSet.ofList [1] ≠ MemSet.ofList [1, 2] := fun h =>
+  absurd ((MemSet.ofList_eq_iff.mp h 2).mpr (List.mem_cons_of_mem _ List.mem_cons_self))
+    (by decide)
+
+/-! **R1, pinned.** The client eliminator of doc/REVIEW-55-61.md read 1 and 2 from C2a's bags.
+Written as Astra wrote it, against the set-level result it no longer elaborates: the result is
+not a permutation quotient. -/
+
+/--
+error: Application type mismatch: The argument
+  b
+has type
+  MemSet β
+but is expected to have type
+  Quotient (List.isSetoid β)
+in the application
+  Quotient.lift (fun xs => xs.length) ⋯ b
+-/
+#guard_msgs in
+def visibleSize {β : Type} (b : MemSet β) : Nat :=
+  Quotient.lift (fun xs : List β => xs.length) (fun _ _ h => List.Perm.length_eq h) b
+
+/-! With the quotient's own relation named, the kernel asks for a proof that length respects
+having the same members, which is false (`[0]`, `[0, 0]`), so it can't be given. -/
+
+/--
+error: Application type mismatch: The argument
+  h
+has type
+  x✝¹ ≈ x✝
+but is expected to have type
+  x✝¹.Perm x✝
+in the application
+  List.Perm.length_eq h
+-/
+#guard_msgs in
+def visibleSize' {β : Type} (b : MemSet β) : Nat :=
+  Quotient.lift (s := KicsLean.sameMembersSetoid β) (fun xs : List β => xs.length)
+    (fun _ _ h => List.Perm.length_eq h) b
+
+/-- R1, in general: **no function on the set-level result**, into any type, tells `[a]` from
+`[a, a]`. -/
+example {γ : Type} (f : MemSet N → γ) : f (MemSet.ofList [n 0]) = f (MemSet.ofList [n 0, n 0]) :=
+  MemSet.observe_dup f (n 0)
 
 /-! ## Swapped branches -/
 
 theorem swapped : capsule (β := N) zeroOne.R 4 = capsule oneZero.R 4 := by
   rw [KicsLean.capsule_of (vs := [n 0, n 1]) (by decide +kernel) (by decide +kernel),
     KicsLean.capsule_of (vs := [n 1, n 0]) (by decide +kernel) (by decide +kernel)]
-  exact congrArg Capsule.decided (Bag.ofList_perm (List.Perm.swap _ _ []))
+  exact congrArg Capsule.decided (MemSet.ofList_perm (List.Perm.swap _ _ []))
 
 /-! ## A repeated fuel round -/
 
@@ -124,6 +185,8 @@ theorem outer_choice :
 #guard_msgs in #print axioms swapped
 /-- info: 'Cleap.Tests.Capsule.endless_undecided' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms endless_undecided
+/-- info: 'Cleap.Tests.Capsule.zero_capsules_eq' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms zero_capsules_eq
 /-- info: 'Cleap.Tests.Capsule.zero2_mem_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms zero2_mem_iff
 
