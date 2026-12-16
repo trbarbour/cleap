@@ -403,3 +403,15 @@ Rows are added as the parts of E1 merge. E1 also inherits R2's open obligation W
 | T7: bounded branching is needed | Q20 | `wide_missed` (observed for six stages) |
 | F1.4, K9, T8: inspections against fuel in ground and narrowing modes; nodes; the replay bound | ADOPTION F1 | `KicsLean/Cost.lean` (`addT_fst`, `addT_snd`, `add.L_ofNat`, `add.L_need`, `add.L_hole_iff`, `need_le_inspections`), `Refining.searchFair_totalNodes_le`; `ground_nodes`, `sumTo_nodes`, `sumTo3_replay` (`Cleap/Tests/Cost.lean`) |
 | F1.5, K10, T9: depth-first search is not fair under the coupled schedule | L7 | `KicsLean/DepthFirst.lean` (test-only); `dfs_contrast_bfs`, `dfs_contrast_misses`, `dfs_contrast_finds` (observed for six stages) |
+
+## 20. Step C1, first slice: checked constraint steps (`doc/TASK-C1.md`)
+
+| Item (TASK-C1) | Requirements and decisions | Verified by |
+| --- | --- | --- |
+| C1.0, K1–K3, T0: the model relation before any checker; linear integer atoms | L17, D13, D15 (deviation) | `KicsLean/Linear.lean` (`Lin`, `Atom`, `Models`, `eval_add`, `eval_scale`); `checkDerive` has no axioms |
+| C1.1, T1–T5: derivation, closure, split and model laws; false certificates rejected; the sign test is needed | L4, L9, D14 | `checkDerive_sound`, `checkClose_sound`, `split_sound`, `checkModel_sound`; `t1_derives`, `t2_closed`, `t3_cover`, `t4_model`, `t5_*`, `t5_mutant_unsound` (`Cleap/Tests/Solver.lean`) |
+| C1.2, K4–K6, T6: the checked driver over any untrusted solver | L9, D14 | `KicsLean/Solver.lean` (`solve_models_iff`, `solve_all_closed`, `solve_model_sound`); `t6_liar`, `t6_fuel0`, `t6_unknown`, `t6_splitter`, `t6_k5` |
+| C1.3, K8, K14, T7, T8: exact projection or none; entailed-atom removal with its precondition | L17, L18, Q8 | `project_iff`, `dropEntailed_iff`; `t7_law`, `t7_mutant_fails`, `t7_none`, `t8_law`, `t8_unchecked` |
+| C1.4, K9–K13, T9–T12: atoms on a query's answers; coverage with atoms; the first `undecided` | L4, L17, D12 | `KicsLean/Constrained.lean` (`coversC_bridge_iff`, `Refining.bridge_complete`, `confirmed_models`, `bridge_exhaustive`, `bridge_fuel0`); `t10_covers`, `t11_covers`, `t11_shown`, `t12` (`Cleap/Tests/Constrained.lean`) |
+| C1.5, K15, T13: counts, order and value merging are not promised | L18, D33 | `multiplicity`, `order`, `rounds`, `merge_loses` (`Cleap/Tests/Exhibits.lean`) |
+| C1.R: capsules, counts, order, parallel search need a decision before C2 | D23–D25, D33 | `doc/REVIEW-D23-25.md` (open, Tim's decision) |
