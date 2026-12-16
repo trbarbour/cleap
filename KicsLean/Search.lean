@@ -165,9 +165,12 @@ inductive Check where
   /-- Consistent, but not all in the map: `D'` is the map with them added, and `i` the
   first ID that `D'` adds. -/
   | missing (i : ID) (D' : DecisionMap)
+  /-- A theory atom: the binding-only search can't decide it, so its probes cut (K12 of
+  doc/TASK-C3a.md). The branch search of `KicsLean.Branch` posts it instead. -/
+  | atom
 
 /-- Check a constraint: add its bindings and see whether that fails or changes the map.
-`atom` is never produced before step 5 and fails. -/
+An `atom` is undecided here: `.atom`, which every probe reads as a cut. -/
 def checkConstraint (D : DecisionMap) : Constraint → Check
   | .bind bs => match D.addBinds bs with
     | none => .bad
@@ -175,7 +178,17 @@ def checkConstraint (D : DecisionMap) : Constraint → Check
       else match D' with
         | (i, _) :: _ => .missing i D'
         | [] => .ok
-  | .atom _ => .bad
+  | .atom _ => .atom
+
+/-- Bindings never check as an atom. -/
+theorem checkConstraint_bind_ne_atom (D : DecisionMap) (bs : Binds) :
+    checkConstraint D (.bind bs) ≠ .atom := by
+  simp only [checkConstraint]
+  split
+  · nofun
+  · split
+    · nofun
+    · split <;> nofun
 
 /-- Which branch of a decided `choice` with arities `ars` to follow: `ctor k a` selects
 branch `k` when `k < ars.length` and `ars[k] = a`; `none` if the decision does not fit
@@ -267,6 +280,7 @@ def probe (D : DecisionMap) : N.L → Probe N.L
   | .guard _ c x => match checkConstraint D c with
     | .ok => probe D x
     | .bad => .fail
+    | .atom => .cut
     | .missing j D' => .assume j D'
   | .cut => .cut
 
@@ -301,6 +315,7 @@ def probe (D : DecisionMap) : Bool.L → Probe Bool.L
   | .guard _ c x => match checkConstraint D c with
     | .ok => probe D x
     | .bad => .fail
+    | .atom => .cut
     | .missing j D' => .assume j D'
   | .cut => .cut
 
@@ -342,6 +357,7 @@ def probe (D : DecisionMap) : List.L α → Probe (List.L α)
   | .guard _ c x => match checkConstraint D c with
     | .ok => probe D x
     | .bad => .fail
+    | .atom => .cut
     | .missing j D' => .assume j D'
   | .cut => .cut
 
@@ -378,6 +394,7 @@ def probe (D : DecisionMap) : Color.L → Probe Color.L
   | .guard _ c x => match checkConstraint D c with
     | .ok => probe D x
     | .bad => .fail
+    | .atom => .cut
     | .missing j D' => .assume j D'
   | .cut => .cut
 
@@ -414,6 +431,7 @@ def probe (D : DecisionMap) : Pair.L α β → Probe (Pair.L α β)
   | .guard _ c x => match checkConstraint D c with
     | .ok => probe D x
     | .bad => .fail
+    | .atom => .cut
     | .missing j D' => .assume j D'
   | .cut => .cut
 

@@ -19,8 +19,9 @@ allowance, so every non-empty log is unresolved.
 * **B8**: a guard in an unselected alternative, or in an argument a function drops, asserts nothing.
 * **B9**: `x + x = 2`: one column, coefficient 2; witnessed with `x = 1`.
 * **B10**: a pair-sorted ID, or a field of a root decided to zero: refused.
-* **B11**: K12's fallback: the binding-only search on B1's term reports an exhaustive empty result
-  (today's behaviour, pinned; doc/reports/REPORT-C3a.md).
+* **B11**: K12: the binding-only search on B1's term reports no answer and is not exhaustive (an
+  atom guard probes as a cut); B7's term is not exhaustive there either; B8's still is; a generated
+  type's probe cuts on an atom guard (doc/reports/REPORT-C3a.md §5).
 -/
 
 namespace Cleap.Tests.Branch
@@ -287,14 +288,32 @@ theorem b10_dead :
       (.guard g1 (.atom (eqC (.arg 0 xId) 0)) (.hole xId))) 10) = ([], false, false, [g1]) := by
   decide +kernel
 
-/-! ## B11: K12's fallback, pinned -/
+/-! ## B11: K12 -/
 
-/-- The binding-only search on B1's term: the atom guard probes as `bad`, so the round reports an
-exhaustive empty result. K12 asks for a non-exhaustive one; that needs a fourth outcome of
-`checkConstraint` and is reported, not done (doc/reports/REPORT-C3a.md). -/
-theorem b11_pinned :
-    let r := bfs b1 10 [[]] [] ⟨[], Flags.none, 0⟩
-    r.answers.length = 0 ∧ r.flags.exhaustive = true := by
+/-- The binding-only round of `t`. -/
+def bonly (t : KicsLean.N.L) : Result KicsLean.N.L := bfs t 10 [[]] [] ⟨[], Flags.none, 0⟩
+
+/-- **B11 (K12).** The binding-only search on B1's term reports no answer and does not call the
+result exhaustive: the atom guard probes as a cut (`Check.atom`), which sets `narrowingCut`. -/
+theorem b11 : (bonly b1).answers.length = 0 ∧ (bonly b1).flags.narrowingCut = true ∧
+    (bonly b1).flags.exhaustive = false := by
+  decide +kernel
+
+/-- B7's term (a guarded `failed`) is not exhaustive under the binding-only search either: the
+guard cuts before the failure is reached. This is the price of K12; the branch search decides it
+(`b7_empty`). -/
+theorem b11_b7 : (bonly b7).flags.exhaustive = false := by
+  decide +kernel
+
+/-- An atom guard in a deselected alternative is never probed: still exhaustive, with its value. -/
+theorem b11_b8 : (bonly b8alt).answers.map (·.value.toNat?) = [some 0] ∧
+    (bonly b8alt).flags.exhaustive = true := by
+  decide +kernel
+
+/-- On a generated type, an atom guard probes as a cut. -/
+theorem b11_generated :
+    (match Normalize.probe [] (NonDet.guard g1 (.atom (eqC xId 0)) NonDet.fail : Cleap.Tests.N.L)
+      with | .cut => true | _ => false) = true := by
   decide +kernel
 
 /-- The branch search on the same term is not exhaustive (B1). -/

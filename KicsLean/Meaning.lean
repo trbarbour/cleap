@@ -127,8 +127,9 @@ def satB (σ : Valuation) (D : List (ID × Decision)) : Bool :=
 theorem satB_iff (σ : Valuation) (D : List (ID × Decision)) : satB σ D = true ↔ (σ ⊨ D) := by
   simp [satB, Sat]
 
-/-- A constraint holds under `σ`: its bindings are satisfied. `atom` has no producer
-before step 5 and never holds, as in `checkConstraint`. -/
+/-- A constraint holds under `σ`: its bindings are satisfied. The binding-only meaning gives an
+`atom` no truth (`false`); a guard on one means a cut (`Constraint.gate`). The joint meaning of
+`KicsLean.Branch` reads atoms by `LinAtom.truth`. -/
 def Constraint.holds (σ : Valuation) : Constraint → Bool
   | .bind bs => satB σ bs
   | .atom _ => false
@@ -163,6 +164,40 @@ def ofOption {β : Type} : Option β → Sem β
 
 end Sem
 
+/-- **A guard's meaning** (K12 of doc/TASK-C3a.md): bindings pass `s` if they hold and fail
+otherwise; an atom is undecided in the binding-only meaning, so it cuts. -/
+def Constraint.gate {β : Type} (σ : Valuation) (c : Constraint) (s : Sem β) : Sem β :=
+  match c with
+  | .bind _ => if c.holds σ then s else .fail
+  | .atom _ => .cut
+
+@[simp] theorem Constraint.gate_bind {β : Type} (σ : Valuation) (bs : Binds) (s : Sem β) :
+    (Constraint.bind bs).gate σ s = if (Constraint.bind bs).holds σ then s else .fail := rfl
+
+@[simp] theorem Constraint.gate_atom {β : Type} (σ : Valuation) (a : LinAtom) (s : Sem β) :
+    (Constraint.atom a).gate σ s = .cut := rfl
+
+theorem Constraint.gate_eq_of_holds {β : Type} {σ : Valuation} {c : Constraint} {s : Sem β}
+    (h : c.holds σ = true) : c.gate σ s = s := by
+  cases c with
+  | bind bs => rw [gate_bind, if_pos h]
+  | atom a => cases h
+
+theorem Constraint.gate_value_if {β : Type} {σ : Valuation} {c : Constraint} {s : Sem β} {v : β}
+    (h : c.gate σ s = .value v) : (if c.holds σ then s else .fail) = .value v := by
+  cases c with
+  | bind bs => exact h
+  | atom a => cases h
+
+theorem Constraint.gate_value {β : Type} {σ : Valuation} {c : Constraint} {s : Sem β} {v : β}
+    (h : c.gate σ s = .value v) : c.holds σ = true ∧ s = .value v := by
+  cases c with
+  | bind bs =>
+    cases hh : (Constraint.bind bs).holds σ with
+    | true => rw [gate_bind, hh, if_pos rfl] at h; exact ⟨rfl, h⟩
+    | false => rw [gate_bind, hh, if_neg Bool.false_ne_true] at h; cases h
+  | atom a => cases h
+
 /-- Lifted types with a meaning under valuations (G4): the plain type `β` of their ground
 values, how a ground term decodes into it, and `sem`. -/
 class Semantics (α : Type) (β : outParam Type) where
@@ -193,7 +228,7 @@ def sem (σ : Valuation) : N.L → Sem Nat
     | none => .fail
   | .fail => .fail
   | .hole i => .ofOption (decode (σ i))
-  | .guard _ c x => if c.holds σ then sem σ x else .fail
+  | .guard _ c x => c.gate σ (sem σ x)
   | .cut => .cut
 
 end N.L
@@ -217,7 +252,7 @@ def sem (σ : Valuation) : Bool.L → Sem Bool
     | none => .fail
   | .fail => .fail
   | .hole i => .ofOption (decode (σ i))
-  | .guard _ c x => if c.holds σ then sem σ x else .fail
+  | .guard _ c x => c.gate σ (sem σ x)
   | .cut => .cut
 
 end Bool.L
@@ -243,7 +278,7 @@ def sem (σ : Valuation) : Color.L → Sem Color
     | none => .fail
   | .fail => .fail
   | .hole i => .ofOption (decode (σ i))
-  | .guard _ c x => if c.holds σ then sem σ x else .fail
+  | .guard _ c x => c.gate σ (sem σ x)
   | .cut => .cut
 
 end Color.L
@@ -269,7 +304,7 @@ def sem (σ : Valuation) : List.L α → Sem (List β)
     | none => .fail
   | .fail => .fail
   | .hole i => .ofOption (decode (α := α) (σ i))
-  | .guard _ c x => if c.holds σ then sem σ x else .fail
+  | .guard _ c x => c.gate σ (sem σ x)
   | .cut => .cut
 
 end List.L
@@ -294,7 +329,7 @@ def sem (σ : Valuation) : Pair.L α β → Sem (α' × β')
     | none => .fail
   | .fail => .fail
   | .hole i => .ofOption (decode (α := α) (β := β) (σ i))
-  | .guard _ c x => if c.holds σ then sem σ x else .fail
+  | .guard _ c x => c.gate σ (sem σ x)
   | .cut => .cut
 
 end Pair.L

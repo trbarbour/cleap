@@ -243,6 +243,7 @@ def bprobe (b : Branch) : N.L → BProbe N.L
   | .guard _ (.bind bs) x => match checkConstraint b.map (.bind bs) with
     | .ok => bprobe b x
     | .bad => .fail
+    | .atom => .cut
     | .missing j D' => .assume j D'
   | .guard g (.atom a) x => match b.log.lookup g with
     | none => .post g a
@@ -307,7 +308,7 @@ theorem semA_realize (σ : Valuation) : ∀ t : N.L, semA σ t = sem σ (realize
   | hole i => rfl
   | guard g c x ih =>
     cases c with
-    | bind bs => simp only [semA, realize, sem, ih]
+    | bind bs => simp only [semA, realize, sem, Constraint.gate, ih]
     | atom a =>
       simp only [semA, realize]
       split
@@ -343,6 +344,7 @@ theorem bprobe_cases (b : Branch) : ∀ t : N.L,
       cases hc : checkConstraint b.map (.bind bs) with
       | ok => simpa [bprobe, erase, probe, hc] using ih
       | bad => exact .inr (.inr (by simp [bprobe, erase, probe, hc, BProbe.lift]))
+      | atom => exact absurd hc (checkConstraint_bind_ne_atom _ _)
       | missing j D' => exact .inr (.inr (by simp [bprobe, erase, probe, hc, BProbe.lift]))
     | atom a =>
       cases hl : b.log.lookup g with
@@ -391,6 +393,7 @@ theorem bprobe_realize {σ : Valuation} {b : Branch} (hA : b.log.AllTrue σ) : �
         apply BProbe.realize_of_eq (q := .fail)
         · simp [bprobe, hc, BProbe.lift]
         · simp [realize, probe, hc]
+      | atom => exact absurd hc (checkConstraint_bind_ne_atom _ _)
       | missing j D' =>
         apply BProbe.realize_of_eq (q := .assume j D')
         · simp [bprobe, hc, BProbe.lift]
@@ -441,6 +444,7 @@ theorem assume_extends (b : Branch) {j : ID} {D' : DecisionMap} : ∀ {t : N.L},
       cases hc : checkConstraint b.map (.bind bs) with
       | ok => exact ih (by simpa [bprobe, hc] using h)
       | bad => simp [bprobe, hc] at h
+      | atom => exact absurd hc (checkConstraint_bind_ne_atom _ _)
       | missing j' D₁ =>
         simp [bprobe, hc] at h
         obtain ⟨rfl, rfl⟩ := h
@@ -519,8 +523,45 @@ theorem noAtom_bprobe (b : Branch) : ∀ {t : N.L}, NoAtom t → bprobe b t = .l
     cases hc : checkConstraint b.map (.bind bs) with
     | ok => simpa [bprobe, probe, hc] using ih
     | bad => simp [bprobe, probe, hc, BProbe.lift]
+    | atom => exact absurd hc (checkConstraint_bind_ne_atom _ _)
     | missing j D' => simp [bprobe, probe, hc, BProbe.lift]
   | cut => rfl
+
+/-- **K12 as a theorem.** The binding-only meaning approximates the joint one: where `sem` is not
+a cut, `semA` agrees with it. An atom guard cuts in `sem`, so it never claims a value or a
+failure that the atom's truth could change. -/
+theorem sem_semA (σ : Valuation) : ∀ t : N.L, sem σ t ≠ .cut → semA σ t = sem σ t := by
+  intro t
+  induction t with
+  | zero => intro _; rfl
+  | succ x ih =>
+    intro h
+    simp only [sem] at h
+    simp only [semA, sem]
+    cases hs : sem σ x with
+    | cut => rw [hs] at h; exact absurd rfl h
+    | value w => rw [ih (by rw [hs]; nofun), hs]
+    | fail => rw [ih (by rw [hs]; nofun), hs]
+  | choice i ars alts ih =>
+    intro h
+    simp only [sem] at h
+    simp only [semA, sem]
+    cases hc : choose σ i ars with
+    | none => rfl
+    | some k => rw [hc] at h; exact ih k h
+  | fail => intro _; rfl
+  | hole i => intro _; rfl
+  | guard g c x ih =>
+    intro h
+    cases c with
+    | atom a => exact absurd rfl h
+    | bind bs =>
+      simp only [sem, Constraint.gate_bind] at h
+      simp only [semA, sem, Constraint.gate_bind]
+      cases hb : (Constraint.bind bs).holds σ with
+      | true => rw [hb, if_pos rfl] at h; rw [if_pos rfl, if_pos rfl, ih h]
+      | false => rfl
+  | cut => intro h; exact absurd rfl h
 
 theorem noAtom_semA (σ : Valuation) : ∀ {t : N.L}, NoAtom t → semA σ t = sem σ t := by
   intro t h
@@ -533,7 +574,7 @@ theorem noAtom_semA (σ : Valuation) : ∀ {t : N.L}, NoAtom t → semA σ t = s
     | some k => simpa [semA, sem, hc] using ih k
   | fail => rfl
   | hole => rfl
-  | guard _ ih => simp only [semA, sem, ih]
+  | guard _ ih => simp only [semA, sem, Constraint.gate, ih]
   | cut => rfl
 
 end N.L
@@ -558,6 +599,7 @@ def bprobe (b : Branch) : Bool.L → BProbe Bool.L
   | .guard _ (.bind bs) x => match checkConstraint b.map (.bind bs) with
     | .ok => bprobe b x
     | .bad => .fail
+    | .atom => .cut
     | .missing j D' => .assume j D'
   | .guard g (.atom a) x => match b.log.lookup g with
     | none => .post g a
@@ -622,7 +664,7 @@ theorem semA_realize (σ : Valuation) : ∀ t : Bool.L, semA σ t = sem σ (real
   | hole i => rfl
   | guard g c x ih =>
     cases c with
-    | bind bs => simp only [semA, realize, sem, ih]
+    | bind bs => simp only [semA, realize, sem, Constraint.gate, ih]
     | atom a =>
       simp only [semA, realize]
       split
@@ -653,6 +695,7 @@ theorem bprobe_cases (b : Branch) : ∀ t : Bool.L,
       cases hc : checkConstraint b.map (.bind bs) with
       | ok => simpa [bprobe, erase, probe, hc] using ih
       | bad => exact .inr (.inr (by simp [bprobe, erase, probe, hc, BProbe.lift]))
+      | atom => exact absurd hc (checkConstraint_bind_ne_atom _ _)
       | missing j D' => exact .inr (.inr (by simp [bprobe, erase, probe, hc, BProbe.lift]))
     | atom a =>
       cases hl : b.log.lookup g with
@@ -694,6 +737,7 @@ theorem bprobe_realize {σ : Valuation} {b : Branch} (hA : b.log.AllTrue σ) : �
         apply BProbe.realize_of_eq (q := .fail)
         · simp [bprobe, hc, BProbe.lift]
         · simp [realize, probe, hc]
+      | atom => exact absurd hc (checkConstraint_bind_ne_atom _ _)
       | missing j D' =>
         apply BProbe.realize_of_eq (q := .assume j D')
         · simp [bprobe, hc, BProbe.lift]
@@ -742,6 +786,7 @@ theorem assume_extends (b : Branch) {j : ID} {D' : DecisionMap} : ∀ {t : Bool.
       cases hc : checkConstraint b.map (.bind bs) with
       | ok => exact ih (by simpa [bprobe, hc] using h)
       | bad => simp [bprobe, hc] at h
+      | atom => exact absurd hc (checkConstraint_bind_ne_atom _ _)
       | missing j' D₁ =>
         simp [bprobe, hc] at h
         obtain ⟨rfl, rfl⟩ := h
@@ -822,8 +867,38 @@ theorem noAtom_bprobe (b : Branch) : ∀ {t : Bool.L}, NoAtom t →
     cases hc : checkConstraint b.map (.bind bs) with
     | ok => simpa [bprobe, probe, hc] using ih
     | bad => simp [bprobe, probe, hc, BProbe.lift]
+    | atom => exact absurd hc (checkConstraint_bind_ne_atom _ _)
     | missing j D' => simp [bprobe, probe, hc, BProbe.lift]
   | cut => rfl
+
+/-- **K12 as a theorem.** The binding-only meaning approximates the joint one: where `sem` is not
+a cut, `semA` agrees with it. An atom guard cuts in `sem`, so it never claims a value or a
+failure that the atom's truth could change. -/
+theorem sem_semA (σ : Valuation) : ∀ t : Bool.L, sem σ t ≠ .cut → semA σ t = sem σ t := by
+  intro t
+  induction t with
+  | false => intro _; rfl
+  | true => intro _; rfl
+  | choice i ars alts ih =>
+    intro h
+    simp only [sem] at h
+    simp only [semA, sem]
+    cases hc : choose σ i ars with
+    | none => rfl
+    | some k => rw [hc] at h; exact ih k h
+  | fail => intro _; rfl
+  | hole i => intro _; rfl
+  | guard g c x ih =>
+    intro h
+    cases c with
+    | atom a => exact absurd rfl h
+    | bind bs =>
+      simp only [sem, Constraint.gate_bind] at h
+      simp only [semA, sem, Constraint.gate_bind]
+      cases hb : (Constraint.bind bs).holds σ with
+      | true => rw [hb, if_pos rfl] at h; rw [if_pos rfl, if_pos rfl, ih h]
+      | false => rfl
+  | cut => intro h; exact absurd rfl h
 
 theorem noAtom_semA (σ : Valuation) : ∀ {t : Bool.L}, NoAtom t → semA σ t = sem σ t := by
   intro t h
@@ -836,7 +911,7 @@ theorem noAtom_semA (σ : Valuation) : ∀ {t : Bool.L}, NoAtom t → semA σ t 
     | some k => simpa [semA, sem, hc] using ih k
   | fail => rfl
   | hole => rfl
-  | guard _ ih => simp only [semA, sem, ih]
+  | guard _ ih => simp only [semA, sem, Constraint.gate, ih]
   | cut => rfl
 
 end Bool.L
@@ -997,5 +1072,11 @@ theorem Branch.Valid.extend {S : SortCtx} {b : Branch} (hb : b.Valid S) {D' : De
 #guard_msgs in #print axioms Branch.Valid.post
 /-- info: 'KicsLean.N.L.bprobe' does not depend on any axioms -/
 #guard_msgs in #print axioms N.L.bprobe
+/-- info: 'KicsLean.N.L.sem_semA' does not depend on any axioms -/
+#guard_msgs in #print axioms N.L.sem_semA
+/-- info: 'KicsLean.Bool.L.sem_semA' does not depend on any axioms -/
+#guard_msgs in #print axioms Bool.L.sem_semA
+/-- info: 'KicsLean.Constraint.gate_value' does not depend on any axioms -/
+#guard_msgs in #print axioms Constraint.gate_value
 
 end KicsLean

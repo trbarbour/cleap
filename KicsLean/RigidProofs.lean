@@ -55,7 +55,7 @@ class SemTarget (R : Type) (β : outParam Type) [NonDet R] [Semantics R β] : Pr
   sem_fail : ∀ σ : Valuation, Semantics.sem σ (NonDet.fail : R) = .fail
   sem_cut : ∀ σ : Valuation, Semantics.sem σ (NonDet.cut : R) = .cut
   sem_guard : ∀ (σ : Valuation) (g : ID) (c : Constraint) (x : R),
-    Semantics.sem σ (NonDet.guard g c x) = if c.holds σ then Semantics.sem σ x else .fail
+    Semantics.sem σ (NonDet.guard g c x) = c.gate σ (Semantics.sem σ x)
 
 instance : MonoTarget N.L := ⟨.cut, .fail, .choice, .guard⟩
 instance : MonoTarget Bool.L := ⟨.cut, .fail, .choice, .guard⟩
@@ -90,9 +90,7 @@ theorem sem_guard_value {σ : Valuation} {g : ID} {c : Constraint} {x : R} {v : 
     (h : Semantics.sem σ (NonDet.guard g c x) = .value v) :
     c.holds σ = true ∧ Semantics.sem σ x = .value v := by
   rw [SemTarget.sem_guard] at h
-  split at h
-  · exact ⟨‹_›, h⟩
-  · exact Sem.noConfusion h
+  exact Constraint.gate_value h
 
 end SemFacts
 
@@ -549,7 +547,7 @@ theorem knownG_sound {σ : Valuation} (hσ : Coherent σ) {k : N.L → (Nat → 
   | .guard g c x, _, _, h => by
     obtain ⟨hc, h⟩ := sem_guard_value h
     obtain ⟨a, ha, h⟩ := knownG_sound hσ hk x h
-    exact ⟨a, by simp [sem, hc, ha], h⟩
+    exact ⟨a, by simp [sem, Constraint.gate_eq_of_holds hc, ha], h⟩
   | .cut, _, _, h => absurd h sem_cut_ne
 
 theorem known_sound {σ : Valuation} (hσ : Coherent σ) :
@@ -608,12 +606,10 @@ theorem knownG_complete {σ : Valuation} (hσ : Coherent σ) {M : Nat}
       · simp [need, ID.child, hg']; omega
   | .guard g c x, κ, a, h, hn => by
     simp only [sem] at h
-    split at h
-    · rename_i hc
-      show Semantics.sem σ (NonDet.guard g c _) = _
-      rw [SemTarget.sem_guard, if_pos hc]
+    obtain ⟨hc, h⟩ := Constraint.gate_value h
+    · show Semantics.sem σ (NonDet.guard g c _) = _
+      rw [SemTarget.sem_guard, Constraint.gate_eq_of_holds hc]
       exact knownG_complete hσ hk x h hn
-    · cases h
   | .cut, _, _, h, _ => by cases h
 
 theorem known_complete {σ : Valuation} (hσ : Coherent σ) :
@@ -802,7 +798,7 @@ theorem knownG_sound {k : Bool.L → (Bool → R) → R} {σ : Valuation}
   | .guard g c x, _, _, h => by
     obtain ⟨hc, h⟩ := sem_guard_value h
     obtain ⟨a, ha, h⟩ := knownG_sound hk x h
-    exact ⟨a, by simp [sem, hc, ha], h⟩
+    exact ⟨a, by simp [sem, Constraint.gate_eq_of_holds hc, ha], h⟩
   | .cut, _, _, h => absurd h sem_cut_ne
 
 theorem known_sound {σ : Valuation} (_ : Coherent σ) :
@@ -856,12 +852,10 @@ theorem knownG_complete {σ : Valuation} {M : Nat}
       exact hk .true κ _ rfl (by simp [need]; omega)
   | .guard g c x, κ, a, h, hn => by
     simp only [sem] at h
-    split at h
-    · rename_i hc
-      show Semantics.sem σ (NonDet.guard g c _) = _
-      rw [SemTarget.sem_guard, if_pos hc]
+    obtain ⟨hc, h⟩ := Constraint.gate_value h
+    · show Semantics.sem σ (NonDet.guard g c _) = _
+      rw [SemTarget.sem_guard, Constraint.gate_eq_of_holds hc]
       exact knownG_complete hk x h hn
-    · cases h
   | .cut, _, _, h, _ => by cases h
 
 theorem known_complete {σ : Valuation} (_ : Coherent σ) :
@@ -1250,7 +1244,7 @@ theorem first_subsetG {σ : Valuation} (hσ : Coherent σ) {n : Nat}
   | .guard g c x, v, h => by
     obtain ⟨hc, h⟩ := sem_guard_value h
     show Semantics.sem σ (NonDet.guard g c _) = _
-    rw [SemTarget.sem_guard, if_pos hc]
+    rw [SemTarget.sem_guard, Constraint.gate_eq_of_holds hc]
     exact first_subsetG hσ hk hkw x h
   | .cut, _, h => absurd h sem_cut_ne
 
