@@ -1,39 +1,59 @@
-import Cleap.Bridge.Paired
+import Cleap.Bridge.Statement
+import Cleap.Bridge.ExtractTests
 import Cleap.Meta.Capability
 
 /-!
-# Cleap.Bridge.Capability: the capability `source` (step E1, E1.0; K1, K2)
+# Cleap.Bridge.Capability: the capability `source` of step S2's queries (steps E1, S3)
 
-doc/TASK-E1.md. The fixed statement of source-level correspondence: the source term `e`
-observes exactly the decoded answers of the program `P` (S2's V3). It lives in the bridge
-because it mentions the source semantics, which the runtime does not import.
-
-S2's paired theorems are registered as proofs of it, so `#logic_capabilities` reports them.
+doc/TASK-E1.md, E1.0 (K1, K2); doc/TASK-S3.md, S3.0 (G1, G2, G4). The statement
+(`Cleap.Bridge.SourceLevel`) is in `Cleap.Bridge.Statement`. This module gives `Bit` its
+faithful encoding (C1) and registers S2's paired theorems, restated about `source% q` (C4), so
+`#logic_capabilities` reports them.
 -/
 
 namespace Cleap.Bridge
 
-open Cleap.Source (Obs Val Ty Tm)
+open Cleap.Source (Obs Val Ty Tm Total)
 
-/-- **Capability `source`.** `e` observes exactly the decoded answers of `P`. -/
-def SourceLevel {α β : Type} [KicsLean.Semantics α β] {a : Ty} (e : Tm [] a) (enc : β → Val a)
-    (P : KicsLean.Program α) : Prop :=
-  ∀ b, Obs e (enc b) ↔ KicsLean.answers P b
+/-! ## `Bit` as `bit` (step S3, G2) -/
 
+
+instance : Faithful Bit .bit where
+  enc := enc
+  injective := enc_injective
+  onto h := let ⟨b, hb⟩ := total_enc h; ⟨b, hb.symm⟩
+  total b := by cases b <;> constructor
+  ctors := (Bit.zero, Bit.one)
+  preserves := ⟨rfl, rfl⟩
+
+/-- The registered encoding of `Bit` is S2's `enc`. -/
+theorem faithful_bit_enc : (Faithful.enc : Bit → Val .bit) = enc := rfl
+
+/-! ## G4: the queries of step S2 keep `source`
+
+Each statement is the fixed one (G1): the term the reader extracts, `source% q`, and the
+registered encoding. S2's paired theorems are about S1's hand-written trees; the extraction
+equalities `x1_*` (`Cleap.Bridge.ExtractTests`) carry them over. -/
+
+open ExtractTests in
 @[logic_capability e1b source]
-theorem e1b_source : SourceLevel Source.Examples.e1b enc e1b.L := p1
+theorem e1b_source : SourceLevel (source% e1b) Faithful.enc e1b.L := x1_e1b ▸ p1
 
+open ExtractTests in
 @[logic_capability e1p source]
-theorem e1p_source : SourceLevel SourceTrees.e1p enc e1p.L := p1p
+theorem e1p_source : SourceLevel (source% e1p) Faithful.enc e1p.L := x1_e1p ▸ p1p
 
+open ExtractTests in
 @[logic_capability e2b source]
-theorem e2b_source : SourceLevel Source.Examples.e2b enc e2b.L := p2
+theorem e2b_source : SourceLevel (source% e2b) Faithful.enc e2b.L := x1_e2b ▸ p2
 
+open ExtractTests in
 @[logic_capability e3 source]
-theorem e3_source : SourceLevel Source.Examples.e3 enc (ofConst e3.L) := p3
+theorem e3_source : SourceLevel (source% e3) Faithful.enc (ofConst e3.L) := x1_e3 ▸ p3
 
+open ExtractTests in
 @[logic_capability e5 source]
-theorem e5_source : SourceLevel SourceTrees.e5m enc (ofConst e5.L) := p4
+theorem e5_source : SourceLevel (source% e5) Faithful.enc (ofConst e5.L) := x1_e5 ▸ p4
 
 -- `iterates` is proved since E1.1 (T2): before it, a definition with nested match sites got
 -- evidence for its innermost site only. `good` is generated since E1.3, so exactness follows,

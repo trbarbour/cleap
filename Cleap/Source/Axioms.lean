@@ -1,5 +1,6 @@
 import Cleap.Source.Renaming
 import Cleap.Source.Controls
+import Cleap.Source.UnknownControls
 
 /-!
 # Pinned assumptions of the S1 headline theorems (test D3)
@@ -69,5 +70,38 @@ namespace Cleap.Source
 
 /-- info: 'Cleap.Source.subst_disagrees_on_e1b' depends on axioms: [propext] -/
 #guard_msgs in #print axioms subst_disagrees_on_e1b
+
+/-! Step S3 (doc/TASK-S3.md): U1–U8, N3, N4. R1–R3 are the pins above, re-proved with the new
+constructs. -/
+
+/-- info: 'Cleap.Source.Unknowns.u1_obs' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Unknowns.u1_obs
+
+/-- info: 'Cleap.Source.Unknowns.u2_obs' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Unknowns.u2_obs
+
+/-- info: 'Cleap.Source.Unknowns.u3_obs' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Unknowns.u3_obs
+
+/-- info: 'Cleap.Source.Unknowns.u4_obs' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Unknowns.u4_obs
+
+/-- info: 'Cleap.Source.Unknowns.u5_obs' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Unknowns.u5_obs
+
+/-- info: 'Cleap.Source.Unknowns.u6_obs' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Unknowns.u6_obs
+
+/-- info: 'Cleap.Source.Unknowns.u7_obs' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Unknowns.u7_obs
+
+/-- info: 'Cleap.Source.Unknowns.u8_obs' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Unknowns.u8_obs
+
+/-- info: 'Cleap.Source.rechoose_disagrees_on_u2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms rechoose_disagrees_on_u2
+
+/-- info: 'Cleap.Source.approxEq_disagrees_on_u5' depends on axioms: [propext] -/
+#guard_msgs in #print axioms approxEq_disagrees_on_u5
 
 end Cleap.Source

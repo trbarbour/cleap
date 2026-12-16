@@ -33,10 +33,15 @@ migrated=(
   'Cleap/Source/Axioms.lean' 'Cleap/Source/Controls.lean' 'Cleap/Source/Examples.lean'
   'Cleap/Source/Renaming.lean' 'Cleap/Source/Semantics.lean' 'Cleap/Source/Syntax.lean'
   'Cleap/Source/Value.lean'
+  # Step S3 (doc/TASK-S3.md): unknowns, equality and guards.
+  'Cleap/Source/Unknowns.lean' 'Cleap/Source/UnknownControls.lean'
   # The bridge of step S2 (library CleapBridge, doc/TASK-S2.md).
   'Cleap/Bridge/Axioms.lean' 'Cleap/Bridge/Capability.lean' 'Cleap/Bridge/Extract.lean' 'Cleap/Bridge/ExtractTests.lean'
   'Cleap/Bridge/Mutants.lean' 'Cleap/Bridge/Paired.lean' 'Cleap/Bridge/SourceTrees.lean'
   'Cleap/Bridge/Target.lean'
+  # Step S3: faithful encodings, the fixed statement, the open pairings.
+  'Cleap/Bridge/Faithful.lean' 'Cleap/Bridge/Statement.lean' 'Cleap/Bridge/CapabilityFixtures.lean'
+  'Cleap/Bridge/OpenPaired.lean' 'Cleap/Bridge/AxiomsOpen.lean'
 )
 
 pattern='(\bopen\s+Classical\b|(^|[^.[:alnum:]_])classical\b|\bClassical\.(byCases|em|choice)\b)'

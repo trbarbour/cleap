@@ -480,6 +480,25 @@ Revises PR 47 (§18.2). Report: `doc/reports/REPORT-E1-tier2.md`, section "Step 
 | C1b.5, W10, T10: a run of no stages is not exhaustive | L19, D23 | `Flags.noRun`, `startAcc` (`KicsLean/Fair.lean`); `Refining.searchOver_nil`, `Refining.searchOver_ne_nil`, `search_eq_searchOver` (`KicsLean/FairSound.lean`); `t10_no_stages` (`Cleap/Tests/Fairness.lean`) |
 | Report | — | `doc/reports/REPORT-C1b.md` (findings against D36 and W1–W10) |
 
+## 24. Step S3: source slice with unknowns, and source claims bound to the source (`doc/TASK-S3.md`)
+
+| Item (TASK-S3) | Requirements and decisions | Verified by |
+| --- | --- | --- |
+| S3.0, G1, C1: the statement of `source` is fixed in full: the term the reader extracts, `source% q`, and the registered encoding | L15, L22, D32 | `Cleap/Meta/Capability.lean` (`statementOf`, `sourceTermOf`, `faithfulOf`); `Cleap/Bridge/Statement.lean` (`SourceLevel`) |
+| G2, C1: faithful encodings, a class with four laws (injective, onto, total, preserves constructors), instances for `Bit` and the Peano numbers; the constructor list checked against the declared constructors | L15, L22, D32 | `Cleap/Bridge/Faithful.lean` (`Faithful`, `Ctors`, `Preserves`); instances in `Cleap/Bridge/Capability.lean` and `Cleap/Bridge/OpenPaired.lean`; `checkFaithfulCtors`, `#logic_encoding` |
+| C2, C3, C5: true theorems with a constant encoding, another tree, or the swapped encoding are refused as `source`; C3 accepted through an equivalence (G3) | L22, D32 | `Cleap/Bridge/CapabilityFixtures.lean` (`c2_true`, `c3_true`, `coin_equiv`, `c3_source`, `swapEnc_*`, `c5_true`, `swappedInstance`; refusals pinned) |
+| G3: other pairings register as `paired`, printed with their term and encoding; `SourceLevel.of_obs_iff` | L22 | `Capability.paired`, `pairedOf`; pinned `#logic_capabilities e2b` in `CapabilityFixtures.lean` |
+| C4, G4: the five queries of S2 keep `source`, restated about `source% q` | L15, D32 | `e1b_source` … `e5_source` (`Cleap/Bridge/Capability.lean`), pinned in `Cleap/Bridge/Axioms.lean` |
+| S3.1, G5–G7: numbers, unknowns, strict equality on total values, guards | L15, L17, D34, Q12 | `Cleap/Source/{Syntax,Value,Semantics}.lean` (`Tm.free`, `Tm.eq`, `Tm.guard`, `Tm.caseNat`; `Derives.free`, `Derives.eq`, `Derives.guard`) |
+| R1–R3 with the new constructs | L15 | `Derives.rename_iff`, `Derives.weaken_iff`, `Derives.mono` (`Cleap/Source/{Renaming,Semantics}.lean`) |
+| S3.2, U1–U8 (both directions) | L15, L17 | `Cleap/Source/Unknowns.lean` (`u1_obs` … `u8_obs`) |
+| N3, N4: an unknown re-chosen at each use; equality on agreement of approximations | L15 | `Cleap/Source/UnknownControls.lean` (`rechoose_disagrees_on_u2`, `approxEq_disagrees_on_u5`) |
+| S3.3, X1: the reader reads `free`, `=:=`, `&>`, the Peano constructors and a `match` on a number | L15, D34 | `Cleap/Bridge/Extract.lean`; `x1_positive`, `x1_cyclic`, `x1_u6q`, `x1_pred` (`OpenPaired.lean`), `x1_usesFree`, `x1_guardedBit` (`ExtractTests.lean`) |
+| B1–B3: `positive`, `cyclic` and U6 as a query paired with the source and registered as `source` | L15, L17, L22 | `b1`, `b2`, `u6q_no_answer`, `b3` (`Cleap/Bridge/OpenPaired.lean`); pinned in `Cleap/Bridge/AxiomsOpen.lean` |
+| M4: a mutant of `positive` with a fresh result answers `zero`, which the source excludes | L15 | `positiveM_answers_zero`, `m4` |
+| S3.4: the argument-order regression for checked conditionals; the callee's order governs | L6, D35 | `aFailsBFree`, `aFreeBFails`, `aFailsBFree_emitted`, `aFailsBFree_fail` (`Cleap/Tests/Precondition.lean`) |
+| Report | — | `doc/reports/REPORT-S3.md` (findings against D32, D34, G1–G8; section 6 for S3.4) |
+
 ## 25. Step C2: capsules (`doc/TASK-C2.md`; C2a sets, C2b counts)
 
 | Item (TASK-C2) | Requirements and decisions | Verified by |
@@ -552,3 +571,27 @@ Section 27 records D13, D23 and D36. This round adds:
 | D33 count gate | No hole or guard in the evaluated term means no variable | Narrowing replaces a data hole by a choice (run) | **Revise:** the gate is a property of the source. Preferred: a kernel-checked provenance invariant; interim: a generator check, removed when P1 gives generated programs a sort context |
 | D12 `undecided` | The flag is raised where an obligation is first left open | A guarded failure must still be exhaustively empty | **Revise:** computed from the candidates that survive unresolved |
 | D14 work account | One budget per branch | Shared within a call since C1b; a fresh allowance per guard would defeat it | **Retain**, and extend across calls in C3b |
+
+## 31. Step C2c: capsules that can't reveal counts, and a count gate on the source (`doc/TASK-C2c.md`)
+
+Revises section 25's rows P1 and C2b G1 (`doc/REVIEW-55-61.md`, #58–59).
+
+| Item (TASK-C2c) | Requirements and decisions | Verified by |
+| --- | --- | --- |
+| M1, Q1: the set-level result is lists up to the same members; `[0]` and `[0, 0]` are equal | L18, D24, D33 | `KicsLean/Capsule.lean` (`MemSet`, `MemSet.ofList_dup`, `ofList_zero_dup`, `ofList_eq_iff`, `ext`, `observe_dup`) |
+| R1: a client can't read multiplicity from a capsule | L18, D24 | `visibleSize`, `visibleSize'` (`Cleap/Tests/Capsule.lean`, errors pinned) |
+| Q2: the set-level laws over `MemSet`; decided capsules are equal | L4, D24 | `capsule_mem_iff`, `capsule_isEmpty_iff`, `capsule_decided_agree`, `capsule_decided_eq`, `capsule_undecided_of_not_exhaustive`, `capsule_undecided_of_rounds` |
+| R2: `zero1` and `zero2` have equal set-level capsules | L18, D24 | `zero_capsules_eq`; `row_zero2`; `zero1`'s refusal (`Cleap/Tests/CapsuleCount.lean`) |
+| M2, Q3: the permutation quotient only behind `CountedBag`; `forget` commutes with evaluation | D24, D33 | `KicsLean/CapsuleCount.lean` (`Bag`, `Bag.toMemSet`, `CountedBag.forget`, `groundAnswers`, `forget_capsuleCounted`, `capsuleCounted_count`) |
+| Q4: counts stable across fuel; count laws | L2, D33 | `groundAnswers_stable`, `capsule_stable`, `capsuleCounted_stable`, `CountedBag.count_pos_iff`, `CountedBag.size_eq_zero_iff`; `replay`, `folds` |
+| M3, M4: the count gate is a property of the source, checked by a trusted metaprogram and recorded | L18, L20, L22, D33, Q22 | `Cleap/Meta/CountGate.lean` (`checkSource`, `countGateExt`, `count_gate`, `#count_gate`); R3–R5 refusals and the report, pinned (`Cleap/Tests/CapsuleCount.lean`) |
+| M4: no gate is made without the source check | L20, D29 | `CountGate` (private constructor) and `#count_gate_audit` (every mention of the gate), pinned in `Cleap/Tests/CapsuleCount.lean` and `Cleap/Tests/Audit.lean`, with the fixtures `bypassFixture` (the `constructor` tactic), `transportFixture` (definitional equality of programs) and `consumeFixture` (a gate used at another program); `gateProgExt`; an implicit bundle `q.R` must be generated |
+| M3: the walk sees `free` hidden in a plain definition | L20, D33 | `reachesFree`; the refusal of `viaWrapper` (`Cleap/Tests/CapsuleCount.lean`) |
+| The gate audit as a rule of `lake exe audit` | L20, D29 | Open: when `Audit/Main.lean` is next changed |
+| Rows 4, 5 and the shared extra through `count_gate` | D28, D33 | Open: when generated products get a `Refining` bundle |
+| A `count` row in `#logic_capabilities` | L22 | Open: after S3 (`Cleap/Meta/Capability.lean`) |
+| M6, G1: the term-level condition is necessary, not sufficient | D33 | `HoleFreeRuns` (was `VarFree`), the field `CountGate.holeFree`; `narrow_holeFree`; `boolZero_two` |
+| R6, R7: the five rows and the parallel rows unchanged | D33, L7 | `row_zero`, `row_zero2`, `row_unused` (gated); `row_shared`, `row_two`, `extra_sameArms` (ground answer list); `extra_outer`; `rows_parallel` (`Cleap/Tests/Parallel.lean`) |
+| M5, G2 (optional): the provenance invariant on hand-built programs | L23, D28, D33 | `Prov`, `Provenance`, `Prov.noVar`, `zeroOrZero_provenance`, `boolZeroShape_not_provenance`, `boolZeroShape_mislabelled` (`Cleap/Tests/CapsuleCount.lean`) |
+| M5 in the library: the invariant generated for each query, replacing the source check and the audit | L23, D28 | Open: after step P1 gives generated programs a sort context |
+| Report | | `doc/reports/REPORT-C2.md` §4 |

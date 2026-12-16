@@ -11,7 +11,9 @@ not the lifter's output, so the two sides of a paired theorem are not derived fr
 already-transformed case tree (ADOPTION S2).
 
 **Fragment.** Types: a data type with exactly two constructors and no fields (read as `bit`,
-constructor 0 as `zero`), and `Prod` of such types. Terms:
+constructor 0 as `zero`); since step S3 a Peano-shaped type, with one constructor without
+fields and one whose single field has the type itself (read as `nat`); and `Prod` of such
+types. Terms:
 
 | Skeleton | Source term |
 | --- | --- |
@@ -24,12 +26,17 @@ constructor 0 as `zero`), and `Prod` of such types. Terms:
 | `match s with \| c₀ => t \| c₁ => f`, on `bit` | `caseBit s t f` (alternatives in either order) |
 | `match s with \| (a, b) => body`, where `body` first inspects `a` or `b` | `let_ s body`, with `a` read as `fst #0` and `b` as `snd #0` |
 | `(fun x => b) a` | `let_ a b`: a source redex binds its argument once |
+| (S3) the constructors of a Peano-shaped type | `nzero`, `succ e` |
+| (S3) `match s with \| z => t \| s n => f`, on a Peano-shaped type | `caseNat s t f`, with `n` bound |
+| (S3) `Logic.free` | `free` |
+| (S3) `a =:= b` (`Logic.unify a b`) | `eq a b` |
+| (S3) `c &> x` (`Logic.ensure c x`) | `guard c x` |
 
 A pair match is a `let` of its scrutinee because a `match` evaluates the scrutinee once: the
 two pattern variables must observe one value (call-time choice). A `match` also demands the
 pair, which a source `let` does not; the two agree only when the body inspects a field before
 anything else (`headDemands`), so other pair matches are rejected. Anything else, such as a call
-to another definition, a `fun`, `Logic.free` or a nested pattern, is an error naming the
+to another definition, a `fun` or a nested pattern, is an error naming the
 construct.
 
 **Trust.** This reader is unverified meta code. Its output is checked against hand-written
@@ -78,17 +85,41 @@ def bitCtors? (ty : Expr) : MetaM (Option (Name × Name)) := do
     else return none
   | _ => return none
 
+/-- The constructors of a Peano-shaped type, zero first: no parameters or indices, two
+constructors, one without fields and one whose only field has the type itself (step S3). -/
+def natCtors? (ty : Expr) : MetaM (Option (Name × Name)) := do
+  let ty ← whnf ty
+  let .const n _ := ty.getAppFn | return none
+  unless ty.getAppNumArgs == 0 do return none
+  let some (.inductInfo info) := (← getEnv).find? n | return none
+  unless info.numParams == 0 && info.numIndices == 0 do return none
+  let succLike (c : Name) : MetaM Bool := do
+    let ci ← getConstInfoCtor c
+    unless ci.numFields == 1 do return false
+    forallTelescopeReducing ci.type fun xs _ => do
+      let fty ← whnf (← inferType xs[0]!)
+      return fty.isConstOf n
+  match info.ctors with
+  | [c₀, c₁] =>
+    let n₀ := (← getConstInfoCtor c₀).numFields
+    let n₁ := (← getConstInfoCtor c₁).numFields
+    if n₀ == 0 && (← succLike c₁) then return some (c₀, c₁)
+    if n₁ == 0 && (← succLike c₀) then return some (c₁, c₀)
+    return none
+  | _ => return none
+
 /-- The source type of a skeleton type. Structural on a depth bound, as every recursion here
 is: the metaprograms of this library are total (check C1 exempts none of them). -/
 def tyOfAux : Nat → Expr → MetaM Expr
   | 0, ty => throwError "source%: type too deep{indentExpr ty}"
   | fuel + 1, ty => do
   if (← bitCtors? ty).isSome then return mkConst ``Cleap.Source.Ty.bit
+  if (← natCtors? ty).isSome then return mkConst ``Cleap.Source.Ty.nat
   let ty' ← whnf ty
   if ty'.isAppOfArity ``Prod 2 then
     return mkApp2 (mkConst ``Cleap.Source.Ty.pair) (← tyOfAux fuel ty'.appFn!.appArg!)
       (← tyOfAux fuel ty'.appArg!)
-  throwError "source%: unsupported type{indentExpr ty}\n(only a type with two constants, and pairs of such types)"
+  throwError "source%: unsupported type{indentExpr ty}\n(only a type with two constants, a Peano-shaped type, and pairs of such types)"
 
 /-- The source type of a skeleton type. -/
 def tyOf (ty : Expr) : MetaM Expr := tyOfAux 64 ty
@@ -108,9 +139,12 @@ def varOf (fv : FVarId) : Scope → MetaM Expr
 to `c` and to fresh alternatives, reduce, and see which alternative is the head. -/
 def altFor (m : MatcherApp) (c : Name) : MetaM Nat := do
   let f := mkAppN (mkConst m.matcherName m.matcherLevels.toList) (m.params.push m.motive)
-  let ty ← instantiateForall (← inferType f) #[mkConst c]
+  -- A constructor with fields (the successor, step S3) is applied to fresh variables.
+  forallTelescopeReducing (← inferType (mkConst c)) fun fields _ => do
+  let cv := mkAppN (mkConst c) fields
+  let ty ← instantiateForall (← inferType f) #[cv]
   forallBoundedTelescope ty m.alts.size fun alts _ => do
-    let r ← whnfD (mkAppN (mkApp f (mkConst c)) alts)
+    let r ← whnfD (mkAppN (mkApp f cv) alts)
     let some k := alts.findIdx? (· == r.getAppFn)
       | throwError "source%: cannot tell which alternative handles {c}"
     return k
@@ -146,6 +180,21 @@ def matchOf (rec : Scope → Expr → MetaM Expr) (s : Scope) (e : Expr) (m : Ma
         throwError "source%: unsupported alternative{indentExpr a}"
       rec s a.bindingBody!
     return ← mkAppM ``Cleap.Source.Tm.caseBit #[← rec s d, ← branch k₀, ← branch k₁]
+  if let some (cz, cs) ← natCtors? dty then
+    unless m.alts.size == 2 do throwError "source%: a `match` on a number needs two alternatives"
+    let kz ← altFor m cz
+    let ks ← altFor m cs
+    let az := m.alts[kz]!
+    unless m.altNumParams[kz]! == 1 && az.isLambda && !az.bindingBody!.hasLooseBVars do
+      throwError "source%: unsupported alternative{indentExpr az}"
+    let ez ← rec s az.bindingBody!
+    let as := m.alts[ks]!
+    unless m.altNumParams[ks]! == 1 do
+      throwError "source%: unsupported alternative{indentExpr as}"
+    let es ← lambdaBoundedTelescope as 1 fun xs body => do
+      unless xs.size == 1 do throwError "source%: unsupported successor alternative{indentExpr as}"
+      rec (.binder xs[0]!.fvarId! (mkConst ``Cleap.Source.Ty.nat) :: s) body
+    return ← mkAppM ``Cleap.Source.Tm.caseNat #[← rec s d, ez, es]
   let dty' ← whnf dty
   if dty'.isAppOfArity ``Prod 2 then
     unless m.alts.size == 1 && m.altNumParams[0]! == 2 do
@@ -209,12 +258,22 @@ def tmOfAux : Nat → Scope → Expr → MetaM Expr
       unless args.size == 4 do throwError "source%: a pair applied to {args.size} arguments"
       mkAppM ``Cleap.Source.Tm.pair #[← rec' s args[2]!, ← rec' s args[3]!]
     | .const ``Logic.free _ =>
-      throwError "source%: `free` is not in the fragment (free variables are the next source slice)"
+      mkAppOptM ``Cleap.Source.Tm.free #[some ctx, some (← tyOf (← inferType e))]
+    | .const ``Logic.unify _ =>
+      unless args.size == 3 do throwError "source%: `=:=` applied to {args.size} arguments"
+      mkAppM ``Cleap.Source.Tm.eq #[← rec' s args[1]!, ← rec' s args[2]!]
+    | .const ``Logic.ensure _ =>
+      unless args.size == 3 do throwError "source%: `&>` applied to {args.size} arguments"
+      mkAppM ``Cleap.Source.Tm.guard #[← rec' s args[1]!, ← rec' s args[2]!]
     | .const c _ =>
       if args.isEmpty then
         if let some (c₀, c₁) ← bitCtors? (← inferType e) then
           if c == c₀ then return ← mkAppOptM ``Cleap.Source.Tm.zero #[some ctx]
           if c == c₁ then return ← mkAppOptM ``Cleap.Source.Tm.one #[some ctx]
+      if let some (cz, cs) ← natCtors? (← inferType e) then
+        if c == cz && args.isEmpty then return ← mkAppOptM ``Cleap.Source.Tm.nzero #[some ctx]
+        if c == cs && args.size == 1 then
+          return ← mkAppM ``Cleap.Source.Tm.succ #[← rec' s args[0]!]
       throwError "source%: unsupported constant `{c}` (calls to other definitions are not in the fragment)"
     | .lam .. => throwError "source%: functions are not in the fragment{indentExpr e}"
     | _ => throwError "source%: unsupported construct{indentExpr e}"
@@ -233,7 +292,7 @@ def ofDecl (n : Name) : MetaM Expr := do
   tmOf [] v
 
 /-- `source% d`: the source term (`Cleap.Source.Tm [] a`) of the `@[logic]` declaration `d`. -/
-elab "source% " id:ident : term => do
+elab (name := sourceTerm) "source% " id:ident : term => do
   -- A `@[logic] def d` declares `LogicSkel.d` and `d.L`, not `d` itself, so the name is
   -- resolved through the lift, with the usual namespace and `open` rules.
   let lifted := mkIdentFrom id (id.getId ++ `L)

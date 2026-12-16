@@ -8,7 +8,9 @@ Sánchez-Hernández), typed by `Ty`:
 
 * `bot` (`⊥`) stands for a part that was never demanded;
 * `zero`, `one` are the constructors of `bit`;
-* `pair v w` is a pair whose fields are approximated independently.
+* `pair v w` is a pair whose fields are approximated independently;
+* `nzero`, `succ v` are the numbers (step S3, G5): an approximate number is `⊥`, zero, or the
+  successor of an approximate number.
 
 `Le v w` (`v ⊑ w`) is the information order: `⊥` is below everything, and constructors are
 compared field by field. `Total v` says that `v` contains no `⊥`; only total values are
@@ -23,6 +25,8 @@ inductive Val : Ty → Type where
   | zero : Val .bit
   | one : Val .bit
   | pair {a b : Ty} : Val a → Val b → Val (.pair a b)
+  | nzero : Val .nat
+  | succ : Val .nat → Val .nat
   deriving DecidableEq, Repr
 
 /-- The information order `v ⊑ w` (S1c). -/
@@ -32,6 +36,8 @@ inductive Le : {a : Ty} → Val a → Val a → Prop where
   | one : Le .one .one
   | pair {a b : Ty} {v₁ w₁ : Val a} {v₂ w₂ : Val b} :
       Le v₁ w₁ → Le v₂ w₂ → Le (.pair v₁ v₂) (.pair w₁ w₂)
+  | nzero : Le .nzero .nzero
+  | succ {v w : Val .nat} : Le v w → Le (.succ v) (.succ w)
 
 @[inherit_doc] infix:50 " ⊑ " => Le
 
@@ -40,6 +46,8 @@ inductive Total : {a : Ty} → Val a → Prop where
   | zero : Total .zero
   | one : Total .one
   | pair {a b : Ty} {v : Val a} {w : Val b} : Total v → Total w → Total (.pair v w)
+  | nzero : Total .nzero
+  | succ {v : Val .nat} : Total v → Total (.succ v)
 
 namespace Le
 
@@ -48,6 +56,8 @@ theorem refl {a : Ty} : (v : Val a) → v ⊑ v
   | .zero => .zero
   | .one => .one
   | .pair v w => .pair (refl v) (refl w)
+  | .nzero => .nzero
+  | .succ v => .succ (refl v)
 
 theorem trans {a : Ty} {u v w : Val a} (h₁ : u ⊑ v) (h₂ : v ⊑ w) : u ⊑ w := by
   induction h₁ with
@@ -57,6 +67,8 @@ theorem trans {a : Ty} {u v w : Val a} (h₁ : u ⊑ v) (h₂ : v ⊑ w) : u ⊑
   | pair _ _ ih₁ ih₂ =>
     cases h₂ with
     | pair h₁' h₂' => exact .pair (ih₁ h₁') (ih₂ h₂')
+  | nzero => exact h₂
+  | succ _ ih => cases h₂ with | succ h => exact .succ (ih h)
 
 theorem antisymm {a : Ty} {v w : Val a} (h₁ : v ⊑ w) (h₂ : w ⊑ v) : v = w := by
   induction h₁ with
@@ -66,6 +78,8 @@ theorem antisymm {a : Ty} {v w : Val a} (h₁ : v ⊑ w) (h₂ : w ⊑ v) : v = 
   | pair _ _ ih₁ ih₂ =>
     cases h₂ with
     | pair h₁' h₂' => rw [ih₁ h₁', ih₂ h₂']
+  | nzero => rfl
+  | succ _ ih => cases h₂ with | succ h => rw [ih h]
 
 /-- Only `⊥` is below `⊥`. -/
 theorem bot_iff {a : Ty} {v : Val a} : v ⊑ .bot ↔ v = .bot :=
@@ -88,6 +102,20 @@ theorem pair_iff {a b : Ty} {v : Val (.pair a b)} {w₁ : Val a} {w₂ : Val b} 
     · exact .bot
     · exact .pair h₁ h₂
 
+theorem nzero_iff {v : Val .nat} : v ⊑ .nzero ↔ v = .bot ∨ v = .nzero :=
+  ⟨fun h => by cases h <;> simp, fun h => by rcases h with rfl | rfl <;> constructor⟩
+
+theorem succ_iff {v : Val .nat} {w : Val .nat} :
+    v ⊑ .succ w ↔ v = .bot ∨ ∃ v', v = .succ v' ∧ v' ⊑ w := by
+  constructor
+  · intro h
+    cases h with
+    | bot => exact .inl rfl
+    | succ h => exact .inr ⟨_, rfl, h⟩
+  · rintro (rfl | ⟨v', rfl, h⟩)
+    · exact .bot
+    · exact .succ h
+
 end Le
 
 namespace Total
@@ -103,6 +131,8 @@ theorem le_eq {a : Ty} {v w : Val a} (ht : Total v) (h : v ⊑ w) : v = w := by
   | pair _ _ ih₁ ih₂ =>
     cases h with
     | pair h₁ h₂ => rw [ih₁ h₁, ih₂ h₂]
+  | nzero => cases h; rfl
+  | succ _ ih => cases h with | succ h => rw [ih h]
 
 theorem pair_iff {a b : Ty} {v : Val a} {w : Val b} :
     Total (.pair v w) ↔ Total v ∧ Total w :=
@@ -112,6 +142,24 @@ theorem pair_iff {a b : Ty} {v : Val a} {w : Val b} :
 theorem bit_iff {v : Val .bit} : Total v ↔ v = .zero ∨ v = .one :=
   ⟨fun h => by cases h <;> simp, fun h => by rcases h with rfl | rfl <;> constructor⟩
 
+theorem succ_iff {v : Val .nat} : Total (.succ v) ↔ Total v :=
+  ⟨fun h => by cases h with | succ h => exact h, .succ⟩
+
 end Total
+
+/-- No number is its own successor, approximately or not (used for the occurs check, U5). -/
+theorem Val.succ_ne_self : (v : Val .nat) → Val.succ v ≠ v
+  | .bot => nofun
+  | .nzero => nofun
+  | .succ v => fun h => Val.succ_ne_self v (Val.succ.inj h)
+
+/-- The numeral `n` as a total source value. -/
+def Val.ofNat : Nat → Val .nat
+  | 0 => .nzero
+  | n + 1 => .succ (Val.ofNat n)
+
+theorem Total.ofNat : (n : Nat) → Total (Val.ofNat n)
+  | 0 => .nzero
+  | n + 1 => .succ (Total.ofNat n)
 
 end Cleap.Source

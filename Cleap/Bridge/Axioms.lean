@@ -1,4 +1,5 @@
 import Cleap.Bridge.ExtractTests
+import Cleap.Bridge.Capability
 import Cleap.Meta.Audit
 
 /-!
@@ -47,7 +48,27 @@ namespace Cleap.Bridge
 /-- info: 'Cleap.Bridge.ExtractTests.p1_decl' depends on axioms: [propext] -/
 #guard_msgs in #print axioms ExtractTests.p1_decl
 
-/-- info: audit: 69 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 69 none; 152 generated proofs, structural, executable, profiles: 131 none, 21 propext + Quot.sound -/
+/-! Step S3 (doc/TASK-S3.md, C4, G3): S2's queries restated about `source% q`. -/
+
+/-- info: 'Cleap.Bridge.e1b_source' depends on axioms: [propext] -/
+#guard_msgs in #print axioms e1b_source
+
+/-- info: 'Cleap.Bridge.e1p_source' depends on axioms: [propext] -/
+#guard_msgs in #print axioms e1p_source
+
+/-- info: 'Cleap.Bridge.e2b_source' depends on axioms: [propext] -/
+#guard_msgs in #print axioms e2b_source
+
+/-- info: 'Cleap.Bridge.e3_source' depends on axioms: [propext] -/
+#guard_msgs in #print axioms e3_source
+
+/-- info: 'Cleap.Bridge.e5_source' depends on axioms: [propext] -/
+#guard_msgs in #print axioms e5_source
+
+/-- info: 'Cleap.Bridge.SourceLevel.of_obs_iff' does not depend on any axioms -/
+#guard_msgs in #print axioms SourceLevel.of_obs_iff
+
+/-- info: audit: 86 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 86 none; 190 generated proofs, structural, executable, profiles: 153 none, 37 propext + Quot.sound -/
 #guard_msgs in
 #audit_generated
 
