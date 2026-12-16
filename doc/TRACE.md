@@ -711,7 +711,7 @@ No TASK brief: the plan is Fable's, recorded in `doc/reports/REPORT-N4.md`.
 
 | Item | Requirements and decisions | Verified by |
 | --- | --- | --- |
-| A partial-value reading of reference terms, agreeing with the joint semantics | L4, D12, D37 | `pval`, `pval_iff` (`Cleap/Bridge/PVal.lean`) |
+| An approximate-value reading of reference terms, agreeing with the joint semantics | L4, D12, D37 | `pval`, `pval_iff` (`Cleap/Bridge/PVal.lean`) |
 | One soundness rule per source former, for the atom fragment | L15, L16, D32, D34 | `Snd.*`, `SndB.atom`, `answersA_sound` (`Cleap/Bridge/PairSound.lean`) |
 | Generated matchers read as the reference case function | L9, D34 | `IsCaseL.toRef`, `pval_caseL` |
 | Soundness of eight atom programs (shared and repeated operands, `match`, let-bound choice) from the rules alone | L5, L15, L17 | `X_snd`, `X_sound`; `dropped_operand` (`Cleap/Bridge/AtomPairedGen.lean`) |

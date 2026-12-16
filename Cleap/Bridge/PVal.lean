@@ -3,16 +3,16 @@ import Cleap.Source.Semantics
 import Cleap.Prelude
 
 /-!
-# Cleap.Bridge.PVal: the partial value of a reference term (step N4)
+# Cleap.Bridge.PVal: the approximate value of a reference term (step N4)
 
 doc/reports/REPORT-N4.md, Fable's design. The joint semantics `N.L.semA σ t` gives a value
-only when the whole term has one: `succ failed` has none. The source needs the partial value
+only when the whole term has one: `succ failed` has none. The source needs the approximate value
 `succ ⊥`, since a source variable bound to it still matches a successor pattern. `pval σ t` is
 that reading: the source value (`Cleap.Source.Val .nat`) of the reference term `t` under `σ`,
 with `⊥` where `semA` fails or cuts. It is a second reading of the runtime, anchored to the
 first by `pval_iff`: `semA` gives `b` exactly when `pval` gives the numeral of `b`.
 
-* `gval g`: the partial number of a ground term (`app 0 []` zero, `app 1 [g]` a successor).
+* `gval g`: the approximate number of a ground term (`app 0 []` zero, `app 1 [g]` a successor).
 * `pval σ t`, structural on `t`; `pval_iff`.
 * `pval` of the runtime's formers the generated code uses: `choice2`, `ensure.L` over a
   hole-free condition, and the reference case function `caseL`, which mirrors the generated
@@ -26,13 +26,13 @@ namespace PVal
 open Cleap.Source (Val Total)
 open KicsLean (Valuation Coherent GTerm ID choose)
 
-/-- The partial number of a ground term: anything that is not zero or a successor is `⊥`. -/
+/-- The approximate number of a ground term: anything that is not zero or a successor is `⊥`. -/
 def gval : GTerm → Val .nat
   | .app 0 [] => .nzero
   | .app 1 [g] => .succ (gval g)
   | _ => .bot
 
-/-- **The partial value of a reference number term** under `σ`. -/
+/-- **The approximate value of a reference number term** under `σ`. -/
 def pval (σ : Valuation) : KicsLean.N.L → Val .nat
   | .zero => .nzero
   | .succ x => .succ (pval σ x)
@@ -289,7 +289,7 @@ theorem choose_narrow {σ : Valuation} (hσ : Coherent σ) {i : ID} {q : Nat}
     · rw [if_neg hc] at h; cases h
 
 /-- **The case function reads a branch**: nothing; or the scrutinee is zero and the result
-the zero branch's; or the scrutinee is the successor of the partial value of some `p`, and the
+the zero branch's; or the scrutinee is the successor of the approximate value of some `p`, and the
 result `f p`'s. -/
 theorem pval_caseL {σ : Valuation} (hσ : Coherent σ) (z : KicsLean.N.L)
     (f : KicsLean.N.L → KicsLean.N.L) :

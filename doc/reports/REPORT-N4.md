@@ -13,8 +13,8 @@ Every theorem depends on at most `propext` and `Quot.sound`, and the axioms are 
 | Question | Decision | Alternatives rejected |
 | --- | --- | --- |
 | The shape of the general result | A **library of per-former lemmas** (`Snd.var`, `Snd.let_`, `Snd.choice`, `Snd.guard`, `SndB.atom`, `Snd.case`, …), syntax-directed so a later generator is mechanical | A theorem over reflected target syntax: the target is a shallow embedding, so this is re-implementing the lifter in Lean, the verified lifter D34 rules out. A generator now: only once the lemma shapes are stable. |
-| How target terms are read | **`pval σ t`, a partial-value reading** of reference terms (`⊥` where `semA` fails or cuts), anchored to `semA` by `pval_iff` | `semA` alone: `let y := succ failed` has no `semA` value, but the source needs `succ ⊥` for a later `match`. **Decision to record (proposal):** `pval` is a second reading of the runtime, justified only through `pval_iff`. |
-| Ground terms that are not numbers | `gval`: `app 0 []` zero, `app 1 [g]` a successor, anything else `⊥`, **partially** (`app 1 [junk]` is `succ ⊥`) | Decoding the whole term or nothing: unsound for a `match` whose successor branch ignores the predecessor (the target picks the branch, the source would see `⊥`). |
+| How target terms are read | **`pval σ t`, a approximate-value reading** of reference terms (`⊥` where `semA` fails or cuts), anchored to `semA` by `pval_iff` | `semA` alone: `let y := succ failed` has no `semA` value, but the source needs `succ ⊥` for a later `match`. **Decision to record (proposal):** `pval` is a second reading of the runtime, justified only through `pval_iff`. |
+| Ground terms that are not numbers | `gval`: `app 0 []` zero, `app 1 [g]` a successor, anything else `⊥`, **approximately** (`app 1 [junk]` is `succ ⊥`) | Decoding the whole term or nothing: unsound for a `match` whose successor branch ignores the predecessor (the target picks the branch, the source would see `⊥`). |
 | Sharing | No hypothesis: an environment entry is `pval σ t` for the one `σ`, so every inlined copy of `t` reads the same value (call-time choice) | |
 | Repeated operands | The operand lists related pairwise (`OpsRel`); `linVal` and `opsVal` sum in the same order | |
 | Generated matchers | One generic lemma `IsCaseL.toRef`: a matcher given by its defining equations (each `rfl`) is the reference `caseL` through `toRef` | Per-matcher proofs. |
@@ -24,7 +24,7 @@ Every theorem depends on at most `propext` and `Quot.sound`, and the axioms are 
 
 | Item | Theorem or test | Axioms |
 | --- | --- | --- |
-| The partial number of a ground term; the partial value of a term | `gval`, `pval`, `gval_iff` | p |
+| The approximate number of a ground term; the approximate value of a term | `gval`, `pval`, `gval_iff` | p |
 | **`pval` agrees with the joint semantics on values** | `pval_iff` | p |
 | `pval` of `choice2`, of `ensure.L` over a hole-free condition | `pval_choice2`, `pval_ensureL` | none |
 | The reference case function and what it reads | `caseG`, `caseL`, `choose_narrow`, `pval_caseL` | p |
@@ -45,7 +45,7 @@ p = `[propext]`, pQ = `[propext, Quot.sound]`. The generated-code audit of the m
 
 ## 4. Proposals and items for Tim (DESIGN.md is not edited)
 
-- **Decision (proposal):** `pval` as the bridge's partial-value reading of the runtime, anchored by `pval_iff` (§1).
+- **Decision (proposal):** `pval` as the bridge's approximate-value reading of the runtime, anchored by `pval_iff` (§1).
 - Whether `SourceLevelA` results may register as the capability `source` (tied to N2; N4 registers nothing).
 - `=:=` together with atoms is out of the fragment; the natural next slice.
 

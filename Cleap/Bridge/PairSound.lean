@@ -5,7 +5,7 @@ import Cleap.Bridge.Faithful
 # Cleap.Bridge.PairSound: soundness of atom pairings, one lemma per former (step N4a)
 
 doc/reports/REPORT-N4.md, Fable's design. `Snd σ ρ e t` says that the source term `e` derives,
-under `ρ`, the partial value of the reference term `t` under `σ` (`PVal.pval`). Each lemma below
+under `ρ`, the approximate value of the reference term `t` under `σ` (`PVal.pval`). Each lemma below
 is one rule, for one former of the fragment, so the soundness of a concrete program is assembled
 from the rules, with no computation of its meaning:
 
@@ -110,7 +110,7 @@ theorem eq_ofNat_of_num? : ∀ {u : Val .nat} {n : Nat}, u.num? = some n → u =
       rw [hu] at h'; cases h'
       rw [eq_ofNat_of_num? hu]; rfl
 
-/-- The source reading of a partial value is the joint semantics of its term. -/
+/-- The source reading of a approximate value is the joint semantics of its term. -/
 theorem num?_pval (σ : Valuation) (t : KicsLean.N.L) :
     (pval σ t).num? = match KicsLean.N.L.semA σ t with
       | .value n => some n
@@ -127,7 +127,7 @@ theorem num?_pval (σ : Valuation) (t : KicsLean.N.L) :
     | some m => have := (pval_iff σ t m).mpr (eq_ofNat_of_num? hn); rw [h] at this; cases this
 
 /-- An operand of the source atom and one of the runtime's: the same coefficient, and the
-variable bound to the operand's partial value. -/
+variable bound to the operand's approximate value. -/
 def OpRel (σ : Valuation) (ρ : Env Γ) (p : Int × Var Γ .nat) (q : Int × KicsLean.N.L) : Prop :=
   p.1 = q.1 ∧ ρ.get p.2 = pval σ q.2
 
