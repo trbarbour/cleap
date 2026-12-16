@@ -1,4 +1,5 @@
 import Cleap.Tests.Rigid
+import Cleap.Meta.Capability
 
 /-!
 # Cleap.Tests.Precondition: checked preconditions of tier 2 callees (TASK-E1, E1.5, test T6)
@@ -154,20 +155,171 @@ dividend the good branch is `2 / 1`. -/
   let r := KicsLean.searchAt pFree.L 0
   r.answers.isEmpty && r.flags.narrowingCut && !r.flags.exhaustive
 
-/-! ## T6f: the emitted term is the generic reading of `if h :`
+/-! ## T6f: the emitted term is the condition-first reading of `if h :` (D35)
 
-`rigidDec f n x` is `known n x (fun a => if h : p a then embed (f a h) else fail)`: the
-argument is made known, then the condition is decided on the ground value. -/
+The condition of `dCoin` mentions only the divisor `c`, so `c` is made known first, the
+condition is decided on each ground value, and only where it holds is the dividend made known
+(`KicsLean.rigidCond2b`). PR 47 emitted the strict `rigidDec2`, which made the dividend known
+first (TASK-E2, P7: changed for D35). -/
 
 theorem dCoin_generic (k : Nat) (s : KicsLean.Supply) :
     dCoin.L k s =
-      KicsLean.known k (Rigid.six.L k : N.L) (fun (a : N) =>
-        KicsLean.known k (Rigid.coin.L k (Cleap.Supply.site 0 s) : N.L) (fun (c : N) =>
-          if h : 0 < toNat c then KicsLean.embed (divP a c h) else KicsLean.NonDet.fail)) :=
+      KicsLean.known k (Rigid.coin.L k (Cleap.Supply.site 0 s) : N.L) (fun (c : N) =>
+        if h : 0 < toNat c then
+          KicsLean.known k (Rigid.six.L k : N.L) (fun (a : N) => KicsLean.embed (divP a c h))
+        else KicsLean.NonDet.fail) :=
   rfl
 
 /-- info: 'Cleap.Tests.Precondition.dCoin_generic' does not depend on any axioms -/
 #guard_msgs in #print axioms dCoin_generic
+
+/-! ## TASK-E2: the condition is tested first (D35)
+
+P1–P6 and P8 of `doc/TASK-E2.md`. `zeroDivisor` and `hiddenDemand` are the counterexamples of
+`doc/REVIEW-39-53.md` §1, run against PR 47. -/
+
+/-- P1: the condition is on the divisor `zero`, so the free dividend is never inspected. -/
+@[logic] def zeroDivisor : N :=
+  let a : N := free
+  let b := zero
+  if h : 0 < toNat b then divP a b h else failed
+
+-- Exhaustive and empty at every fuel (PR 47: `([], false)` with a narrowing cut).
+#guard [0, 1, 4].all fun k => run zeroDivisor.L k = ([], true)
+
+/-- P2's tier 2 function: it ignores its second argument, but logic code calls it strictly. -/
+def keep (b _ignored : N) : N := b
+
+/--
+error: logic: `Cleap.Tests.Precondition.predP` is called rigidly (tier 2), but the condition of `if h :`
+  0 < toNat (keep b Logic.failed)
+is not its precondition at these arguments
+  0 < toNat b
+before unfolding (D35): its subterm
+  keep b Logic.failed
+stands where the precondition has
+  b
+-/
+#guard_msgs in
+@[logic] def hiddenDemand : N :=
+  let b := two
+  if h : 0 < toNat (keep b failed) then predP b h else failed
+
+/-- P3: the dividend, outside the condition, is a choice that the result uses again. Both uses
+see one decision: `0 / 2 + 0` and `1 / 2 + 1`, never `0 / 2 + 1`. -/
+@[logic] def sharedOut : N :=
+  let a := Rigid.coin
+  let b := two
+  Rigid.addR (if h : 0 < toNat b then divP a b h else failed) a
+
+#guard run sharedOut.L 4 = ([some (n 0), some (n 1)], true)
+
+/-- P4: the divisor is `0` or `2`, the dividend free. -/
+@[logic] def zeroOrTwo : N := .zero <|> .succ (.succ .zero)
+
+@[logic] def p4 : N :=
+  let a : N := free
+  let b := zeroOrTwo
+  if h : 0 < toNat b then divP a b h else failed
+
+-- The zero branch fails without narrowing the dividend; the other enumerates numerators
+-- 0, 1, 2 below fuel 3 and keeps a narrowing cut.
+#guard
+  let r := KicsLean.searchAt p4.L 3
+  Constraints.values r = [some (n 0), some (n 0), some (n 1)] && r.flags.narrowingCut
+
+/-- P4's zero branch on its own: a theorem, at every fuel and for any dividend (A7). -/
+theorem p4_zero_branch (k : Nat) (x : N.L) :
+    (KicsLean.rigidCond2b divP k x (N.L.zero) : N.L) = KicsLean.NonDet.fail := by
+  cases k <;> rfl
+
+/-- P5 (K4): a direct call with a proof about an unknown argument. The obligation `a ≤ a` holds
+for every `a`, so a proof exists although `a` is a choice; the call stays strict. -/
+@[logic] def subSelf : N :=
+  let a := Rigid.coin
+  subP a a (Nat.le_refl _)
+
+#guard run subSelf.L 4 = ([some (n 0), some (n 0)], true)
+
+theorem subSelf_strict (k : Nat) (s : KicsLean.Supply) :
+    subSelf.L k s =
+      let a := Rigid.coin.L k (Cleap.Supply.site 0 s)
+      (KicsLean.rigidDec2 subP k a a : N.L) :=
+  rfl
+
+/-- P6 (K5): a nondefault decider. `Pos2` has a default instance and, in this section, a local
+one of higher priority; the generated term decides with the local one, the one the source
+elaborated. -/
+def Pos2 (a : N) : Prop := 0 < toNat a
+
+instance (a : N) : Decidable (Pos2 a) := Nat.decLt 0 (toNat a)
+
+/-- The nondefault decider: by cases on the number. -/
+def decPos2 (a : N) : Decidable (Pos2 a) :=
+  match h : toNat a with
+  | 0 => isFalse (by unfold Pos2; rw [h]; exact Nat.lt_irrefl 0)
+  | _ + 1 => isTrue (by unfold Pos2; rw [h]; exact Nat.succ_pos _)
+
+def predPos2 (a : N) (_h : Pos2 a) : N := n (toNat a - 1)
+
+section
+attribute [local instance high] decPos2
+
+@[logic] def p6 : N :=
+  let a := Rigid.coin
+  if h : Pos2 a then predPos2 a h else failed
+
+theorem p6_term (k : Nat) (s : KicsLean.Supply) :
+    p6.L k s =
+      KicsLean.known k (Rigid.coin.L k (Cleap.Supply.site 0 s) : N.L) (fun (a : N) =>
+        @dite _ (Pos2 a) (decPos2 a) (fun h => KicsLean.embed (predPos2 a h))
+          (fun _ => KicsLean.NonDet.fail)) :=
+  rfl
+end
+
+#guard run p6.L 4 = ([some (n 0)], true)
+
+/-- info: 'Cleap.Tests.Precondition.p6_term' does not depend on any axioms -/
+#guard_msgs in #print axioms p6_term
+
+-- P8: the generator proves `iterates` and `good` for queries using the form (K7).
+/-- info: Cleap.Tests.Precondition.zeroDivisor: iterates proved, good proved, exact proved, source unsupported -/
+#guard_msgs in #logic_outcomes zeroDivisor
+/-- info: Cleap.Tests.Precondition.sharedOut: iterates proved, good proved, exact proved, source unsupported -/
+#guard_msgs in #logic_outcomes sharedOut
+/-- info: Cleap.Tests.Precondition.p4: iterates proved, good proved, exact proved, source unsupported -/
+#guard_msgs in #logic_outcomes p4
+
+/-! ## Axioms of the condition-first theorems (TASK-E2, A1–A7): none -/
+
+/-- info: 'KicsLean.rigidCond2a_embed_pos' does not depend on any axioms -/
+#guard_msgs in #print axioms KicsLean.rigidCond2a_embed_pos
+/-- info: 'KicsLean.rigidCond2b_embed_neg' does not depend on any axioms -/
+#guard_msgs in #print axioms KicsLean.rigidCond2b_embed_neg
+/-- info: 'KicsLean.rigidCond2a_mono'' does not depend on any axioms -/
+#guard_msgs in #print axioms KicsLean.rigidCond2a_mono'
+/-- info: 'KicsLean.rigidCond2b_mono'' does not depend on any axioms -/
+#guard_msgs in #print axioms KicsLean.rigidCond2b_mono'
+/-- info: 'KicsLean.rigidCond2a_good'' does not depend on any axioms -/
+#guard_msgs in #print axioms KicsLean.rigidCond2a_good'
+/-- info: 'KicsLean.rigidCond2b_good'' does not depend on any axioms -/
+#guard_msgs in #print axioms KicsLean.rigidCond2b_good'
+/-- info: 'KicsLean.rigidCond2a_sound' does not depend on any axioms -/
+#guard_msgs in #print axioms KicsLean.rigidCond2a_sound
+/-- info: 'KicsLean.rigidCond2b_sound' does not depend on any axioms -/
+#guard_msgs in #print axioms KicsLean.rigidCond2b_sound
+/-- info: 'KicsLean.rigidCond2a_complete_neg' does not depend on any axioms -/
+#guard_msgs in #print axioms KicsLean.rigidCond2a_complete_neg
+/-- info: 'KicsLean.rigidCond2b_complete_neg' does not depend on any axioms -/
+#guard_msgs in #print axioms KicsLean.rigidCond2b_complete_neg
+/-- info: 'KicsLean.rigidCond2a_of_strict' does not depend on any axioms -/
+#guard_msgs in #print axioms KicsLean.rigidCond2a_of_strict
+/-- info: 'KicsLean.rigidCond2b_of_strict' does not depend on any axioms -/
+#guard_msgs in #print axioms KicsLean.rigidCond2b_of_strict
+/-- info: 'KicsLean.rigidDec2_condFirst' does not depend on any axioms -/
+#guard_msgs in #print axioms KicsLean.rigidDec2_condFirst
+/-- info: 'Cleap.Tests.Precondition.p4_zero_branch' does not depend on any axioms -/
+#guard_msgs in #print axioms p4_zero_branch
 
 /-! ## Evidence: with E1.1's `rigidDec_mono'`, the queries with a supply get `R`
 
@@ -181,6 +333,19 @@ example : KicsLean.Refining N.L := pFree.R
 #guard !(pFree.R.search 8).flags.exhaustive
 
 /-! ## T6g: refusals -/
+
+/-- A precondition that mentions no value argument. -/
+def constP (a : N) (_h : 0 < 1) : N := a
+
+-- Choice not fixed by TASK-E2: such a condition is refused (it could be decided once, before
+-- any argument, but no use has been seen).
+/--
+error: logic: `Cleap.Tests.Precondition.constP` is called rigidly (tier 2), but the condition of `if h :` mentions none of its value arguments, and such a condition is not supported (TASK-E2)
+-/
+#guard_msgs in
+@[logic] def useConst : N :=
+  let a := two
+  if h : 0 < 1 then constP a h else failed
 
 /-- A precondition that is not the callee's last argument. -/
 def divFirst (a : N) (_h : 0 < toNat a) (b : N) : N := n (toNat b / toNat a)

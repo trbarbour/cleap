@@ -449,3 +449,21 @@ The review's three counterexamples were run on Lean 4.25.0 and hold: `zeroDiviso
 | D24, D25, D33 Abstract bag; order unobservable; counts for ground capsules (Tim accepted `doc/REVIEW-D23-25.md` on 16 December) | L18 | Step C1's exhibits (`multiplicity`, `order`, `merge_loses`) | Capsules, after C1b |
 | Q21 Field sorts under sums | L14 | Position-determined field sorts only (`Srt.field`) | Before any sum type is connected |
 | Q22 What a count means beyond ground capsules | L15, L18 | None; the source judgement is a relation | A source trace semantics that agrees with the ground case on five pinned examples |
+
+## 22. Step E2: checked conditionals that test their condition first (`doc/TASK-E2.md`)
+
+Revises PR 47 (§18.2). Report: `doc/reports/REPORT-E1-tier2.md`, section "Step E2".
+
+| Item (TASK-E2) | Requirements and decisions | Verified by |
+| --- | --- | --- |
+| E2.0: PR 47 integrated with main; both test families and module lists active | CHECKS | merge commit; `CleapTests.lean`, `KicsLean.lean`, `scripts/check-classical.sh` |
+| K2, P2: the condition is the callee's predicate at local value arguments, before unfolding; `hiddenDemand` refused, naming the subterm | D35, D31 | `guardDiff`, `liftRigid` (`Cleap/Meta/Lift.lean`); `hiddenDemand` (`Cleap/Tests/Precondition.lean`) |
+| K1: condition-first demand; A6 agreement with the strict call when the condition mentions every argument | D35, D20 | `rigidCond2a`, `rigidCond2b` (`KicsLean/Rigid.lean`); `rigidDec_condFirst`, `rigidDec2_condFirst` (`KicsLean/RigidCond.lean`) |
+| A1–A5, A7: adequacy, monotonicity, goodness, soundness, completeness with the fuel each outcome needs, refinement of the strict call | D35, L16 | `KicsLean/RigidCond.lean`; axioms pinned (none) in `Cleap/Tests/Precondition.lean` |
+| K7, P8: generated `iterates`, `good`, `exact` for queries using the form | D32, L22 | `rigidCond2a_mono'`, `…_good'` registered in `Cleap/Meta/Evidence.lean`, `Cleap/Meta/Goodness.lean`; `#logic_outcomes` pins for `zeroDivisor`, `sharedOut`, `p4` |
+| P1: `zeroDivisor` exhaustive and empty at fuel 0, 1, 4 | D35 | `zeroDivisor` |
+| P3: a shared choice outside the condition | L5, D27 | `sharedOut` |
+| P4: the zero branch fails without narrowing the free dividend | D35 | `p4`, `p4_zero_branch` |
+| K4, P5: a direct call with a proof about an unknown argument stays strict | D20 | `subSelf`, `subSelf_strict` |
+| K5, P6: a nondefault decider is the one decided at run time | D31 | `p6`, `p6_term` |
+| P7: PR 47's tests: T6f changed to the condition-first term (`dCoin_generic`), the rest unchanged | D35 | `Cleap/Tests/Precondition.lean`, `Cleap/Tests/Grounding.lean` |

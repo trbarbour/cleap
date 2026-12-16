@@ -261,6 +261,35 @@ def rebuiltMismatch (c : Name) (args : Array Expr) (nb : Nat) :
       return some (i, a, m!"is not the one generated code would find:{indentExpr v}")
   return none
 
+/-- The first place where the condition `a` of an `if h :` and the callee's precondition `b`
+differ before unfolding (D35, TASK-E2 K2): `none` when they are the same term up to metadata,
+universe levels and instance arguments, which are compared at reducible transparency. -/
+partial def guardDiff (a b : Expr) : MetaM (Option (Expr × Expr)) := do
+  let a := (← instantiateMVars a).consumeMData
+  let b := (← instantiateMVars b).consumeMData
+  if a == b then return none
+  match a, b with
+  | .const n ls, .const n' ls' =>
+    if n == n' && ls.length == ls'.length then
+      for (l, l') in ls.zip ls' do
+        unless ← isLevelDefEq l l' do return some (a, b)
+      return none
+    return some (a, b)
+  | .app .., .app .. =>
+    let fa := a.getAppFn
+    let as := a.getAppArgs
+    let bs := b.getAppArgs
+    unless as.size == bs.size do return some (a, b)
+    if let some d ← guardDiff fa b.getAppFn then return some d
+    let info ← getFunInfoNArgs fa as.size
+    for h : i in [:as.size] do
+      let inst := (info.paramInfo[i]?.map (·.isInstImplicit)).getD false
+      if inst then
+        unless ← withReducible (isDefEq as[i] bs[i]!) do return some (as[i], bs[i]!)
+      else if let some d ← guardDiff as[i] bs[i]! then return some d
+    return none
+  | _, _ => return some (a, b)
+
 /-- The precondition of a tier 2 callee `c` whose last binder (at `pi`) is a proof (TASK-E1,
 E1.5, decision K8′): the proposition, abstracted over the value binders `vals` (one or two),
 with every other binder instantiated from the call's arguments `args` (at least `pi` of them),
@@ -534,10 +563,14 @@ one of two forms:
 * a call with a proof argument, `f x pf` (K8's literal form; `pre? = none`);
 * Lean's `if h : p x then f x h else failed` (`liftDite`, `pre? = some (p x, inst)`), since a
   logic definition can't prove anything about a nondeterministic argument (its placeholders
-  are opaque). `args` then excludes the proof, the condition must be the callee's
-  precondition at the call's arguments, each value argument the condition mentions must be a
-  local variable (so the condition and the call see one value), and the `if`'s instance must be
-  the one generated code finds (D31).
+  are opaque). `args` then excludes the proof; the condition must be the callee's predicate
+  applied to the call's arguments, compared before any unfolding (`guardDiff`; D35, TASK-E2
+  K2); each value argument the condition mentions must be a local variable (so the condition
+  and the call see one value); and the `if`'s instance must be the one generated code finds
+  (D31). The condition is tested first (D35, TASK-E2 K1): the arguments it mentions are made
+  known and it is decided before the others are made known (`rigidCond2a`, `rigidCond2b` when it
+  mentions one of two arguments; `rigidDec`, `rigidDec2` when it mentions all). A supplied
+  proof keeps the strict `rigidDec`/`rigidDec2` (K4).
 
 The instance is synthesised here and must be computable and free of `Classical.choice` in
 computational positions (K9). Refused with a message: a function declared tier 1 (it should
@@ -606,25 +639,36 @@ partial def liftRigid (ctx : BodyCtx) (c : Name) (ci : ConstantInfo) (args : Arr
     let what := if insts.contains i then "instance argument" else "implicit argument"
     fail m!"its {what}{indentExpr a}\n{why}"
   -- The precondition, its instance (K9) and, for `if h :`, agreement with the condition (D31).
+  -- `mentions[j]`: whether the precondition mentions the `j`-th value argument.
+  let mut mentions : Array Bool := #[]
   if let some pi := proof? then
     let (pAbs, iAbs) ← match ← inCtx (preconditionOf c args vals pi) with
       | .ok r => pure r
       | .error m => fail m
+    mentions ← vals.mapM fun i => inCtx <| forallTelescopeReducing ci.type fun xs _ => do
+      let t ← inferType xs[pi]!
+      return t.containsFVar xs[i]!.fvarId!
+    if pre?.isSome && !mentions.any id then
+      fail m!"the condition of `if h :` mentions none of its value arguments, and such a \
+        condition is not supported (TASK-E2)"
     if let some (cond, dInst) := pre? then
       let vargs := vals.map (args[·]!)
-      let pHere := pAbs.beta vargs
-      unless ← inCtx (isDefEq cond pHere) do
-        fail m!"the condition of `if h :`{indentExpr cond}\nis not its precondition at these arguments:{indentExpr pHere}"
-      for i in vals do
-        let mentioned ← inCtx <| forallTelescopeReducing ci.type fun xs _ => do
-          let t ← inferType xs[pi]!
-          return t.containsFVar xs[i]!.fvarId!
-        if mentioned && !args[i]!.consumeMData.isFVar then
+      for (i, m) in vals.zip mentions do
+        if m && !args[i]!.consumeMData.isFVar then
           fail m!"the condition of `if h :` is about the argument{indentExpr args[i]!}\nwhich is \
             not a local variable: bind it with `let` first, so the condition and the call see one value"
+      -- D35, TASK-E2 K2: the condition is the callee's predicate at these arguments, compared
+      -- before any unfolding (instance arguments at reducible transparency), so that a hidden
+      -- demand such as `p (g b failed)` with `g` reducing to `b` is never dropped.
+      let pHere := pAbs.beta vargs
+      if let some (x, y) ← inCtx (guardDiff cond pHere) then
+        fail (← inCtx (addMessageContext m!"the condition of `if h :`{indentExpr cond}\nis not \
+          its precondition at these arguments{indentExpr pHere}\nbefore unfolding (D35): its \
+          subterm{indentExpr x}\nstands where the precondition has{indentExpr y}"))
       let iHere := iAbs.beta vargs
       unless ← inCtx (isDefEq dInst iHere) do
-        fail m!"the `Decidable` instance of `if h :`{indentExpr dInst}\nis not the one generated code would find:{indentExpr iHere}"
+        fail (← inCtx (addMessageContext m!"the `Decidable` instance of `if h :`{indentExpr dInst}\nis \
+          not the one generated code would find:{indentExpr iHere}"))
   -- Every value argument's type and the result type must be connected (J1).
   let connected (t : Expr) : LiftM Bool := do
     let t ← inCtx (whnf t)
@@ -649,8 +693,13 @@ partial def liftRigid (ctx : BodyCtx) (c : Name) (ci : ConstantInfo) (args : Arr
   let f := mkCIdent c
   let mk (as : Array Term) : LiftM Term := do
     if proof?.isSome then
-      if as.size == 1 then `(KicsLean.rigidDec $f $ctx.lvl $as*)
-      else `(KicsLean.rigidDec2 $f $ctx.lvl $as*)
+      -- K4: a supplied proof keeps the strict call. D35, TASK-E2 K1: `if h :` makes known the
+      -- arguments its condition mentions first, decides, and only then the others.
+      if pre?.isNone || mentions.all id then
+        if as.size == 1 then `(KicsLean.rigidDec $f $ctx.lvl $as*)
+        else `(KicsLean.rigidDec2 $f $ctx.lvl $as*)
+      else if mentions == #[true, false] then `(KicsLean.rigidCond2a $f $ctx.lvl $as*)
+      else `(KicsLean.rigidCond2b $f $ctx.lvl $as*)
     else match as.size with
     | 0 => `(KicsLean.embed $f)
     | 1 => `(KicsLean.rigid1 $f $ctx.lvl $as*)
