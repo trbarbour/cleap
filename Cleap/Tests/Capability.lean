@@ -76,6 +76,25 @@ theorem narrowed.R.good : ∀ k : Empty, KicsLean.Capability.GoodAtEveryFuel (na
 /-- info: Cleap.Tests.Capability.narrowed: iterates internal error, good unsupported, exact unsupported, source unsupported -/
 #guard_msgs in #logic_outcomes narrowed
 
+-- When the lifted function's own goodness fails, its reason is shown for the bundle too (Codex
+-- on PR 50); a name already taken fails with a message rather than a panic of `addDecl`.
+def lowReason.L.good : Nat := 0
+
+@[logic] def lowReason (k : N) : N :=
+  let x : N := free
+  (x =:= k) &> x
+
+/--
+info: Cleap.Tests.Capability.lowReason:
+  iterates: proved by Cleap.Tests.Capability.lowReason.R (Refining.refines, for every argument); axioms: none
+  good: unsupported: `Cleap.Tests.Capability.lowReason.L.good` has already been declared
+  exact: unsupported: needs `iterates` and `good`
+  source: unsupported: no paired source theorem (step S2's bridge)
+  rigid callees: none
+  axioms of Cleap.Tests.Capability.lowReason.R: none; computational: none
+-/
+#guard_msgs in #logic_capabilities lowReason
+
 -- When the bundle's goodness fails, its reason is kept (Codex on PR 50).
 def withReason.R.good : Nat := 0
 

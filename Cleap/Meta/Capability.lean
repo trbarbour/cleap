@@ -245,7 +245,9 @@ def capabilities (q : Name) : MetaM (List (Capability × Outcome)) := do
       if generatedGood then .proved s!"{q ++ `good} (generated)" #[q ++ `good]
       else if paramGood then
         .proved s!"{q ++ `R ++ `good} (generated, for every argument)" #[q ++ `R ++ `good]
-      else match findIn noGoodExt env (if paramOk then q ++ `R else l) with
+      -- The bundle's own reason first, else the lifted function's (Codex on PR 50).
+      else match (if paramOk then findIn noGoodExt env (q ++ `R) else none) <|>
+          findIn noGoodExt env l with
         | some why => classifyReason why
         | none =>
           if prog.isNone then .unsupported "a definition with parameters has no goodness of its bundle"

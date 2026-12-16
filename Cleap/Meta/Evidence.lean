@@ -147,6 +147,8 @@ def binderIdents (stmt : Expr) (max : Nat := 1000000) : Array Ident := Id.run do
 /-- Proves `stmt` by `tac` and adds it as the theorem `name`. -/
 def addTheorem (name : Name) (stmt : Expr) (tac : TSyntax ``Parser.Tactic.tacticSeq) :
     TermElabM Unit := do
+  -- `addDecl` panics on a name already taken; fail with a message instead (Codex on PR 50).
+  if (← getEnv).contains name then throwError "`{name}` has already been declared"
   let mvar ← mkFreshExprMVar stmt
   let gs ← Term.withoutErrToSorry <| Tactic.run mvar.mvarId! (Tactic.withoutRecover (Tactic.evalTactic tac))
   synthesizeSyntheticMVarsNoPostponing
