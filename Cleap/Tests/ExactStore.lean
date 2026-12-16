@@ -7,7 +7,7 @@ import KicsLean.ExactStore
 doc/TASK-C1b.md X1–X4, T2–T5, T7, T9.
 
 * **X4**: for `positive` (`x =:= succ y &> x`) with `x = 0`, the exact store
-  `{x ≥ 0, x = c + 1, c ≥ 0, c = y, y ≥ 0}` (column 3 is the private hole `c = arg 0 x`) and the
+  `{x ≥ 0, x = c + 1, y ≥ 0, c ≥ 0, c = y}` (column 2 is the private hole `c = arg 0 x`) and the
   atom have a checked closing certificate.
 * **T3**: with a solver that combines atoms, the exact bridge drops the answer: exhaustive and empty.
 * **T2**: the alias `x =:= y` with `x = 0, y = 1`: closed on the exact store.
@@ -59,18 +59,19 @@ def posMap : KicsLean.DecisionMap := [(.arg 0 xId, .alias yId), (xId, .ctor 1 1)
 theorem posMap_eq : (OpenAnswer.positive.R.search 1).answers.map (·.map) = [posMap] := by
   decide +kernel
 
-/-- The exact store of `positive`'s map: columns `x, y, x, c`; five atoms. -/
+/-- The exact store of `positive`'s map: columns `x, y, c`; five atoms. -/
 theorem posStore :
+    (exactStore natCtx posMap [xId, yId]).map (·.cols) = some [xId, yId, .arg 0 xId] ∧
     (exactStore natCtx posMap [xId, yId]).map (·.atoms) = some
-      [.le ⟨[-1], 0⟩, .eq ⟨[1, 0, 0, -1], -1⟩, .le ⟨[0, 0, 0, -1], 0⟩, .eq ⟨[0, -1, 0, 1], 0⟩,
-        .le ⟨[0, -1], 0⟩] := by
+      [.le ⟨[-1], 0⟩, .eq ⟨[1, 0, -1], -1⟩, .le ⟨[0, -1], 0⟩, .le ⟨[0, 0, -1], 0⟩,
+        .eq ⟨[0, -1, 1], 0⟩] := by
   decide +kernel
 
 /-- **X4.** The exact store and `x = 0` have a checked closing certificate:
 `−(x − c − 1) − (c − y) + x + (−y) = 1 > 0`. -/
 theorem x4_certificate :
-    checkClose ([.le ⟨[-1], 0⟩, .eq ⟨[1, 0, 0, -1], -1⟩, .le ⟨[0, 0, 0, -1], 0⟩,
-      .eq ⟨[0, -1, 0, 1], 0⟩, .le ⟨[0, -1], 0⟩] ++ [xZero]) [(1, -1), (3, -1), (5, 1), (4, 1)] = true := by
+    checkClose ([.le ⟨[-1], 0⟩, .eq ⟨[1, 0, -1], -1⟩, .le ⟨[0, -1], 0⟩, .le ⟨[0, 0, -1], 0⟩,
+      .eq ⟨[0, -1, 1], 0⟩] ++ [xZero]) [(1, -1), (4, -1), (5, 1), (2, 1)] = true := by
   decide
 
 /-- The relaxed store of the same answer has no closing certificate: it has the model `[0, 0]`. -/
@@ -92,10 +93,10 @@ theorem t2_closed :
       (same.R.search 1)).flags.exhaustive = true := by
   decide +kernel
 
-/-- **T4.** `positive` with `x = 2`: witnessed with `x = 2, y = 1` (column 2 is unused, column 3
-is the hole `c = 1`), and exhaustive. -/
+/-- **T4.** `positive` with `x = 2`: witnessed with `x = 2, y = 1` (column 2 is the hole
+`c = 1`), and exhaustive. -/
 theorem t4_exact :
-    shown (runP natCtx boxSolver [xTwo] 1) = [(none, .witnessed [2, 1, 0, 1])] ∧
+    shown (runP natCtx boxSolver [xTwo] 1) = [(none, .witnessed [2, 1, 1])] ∧
     (runP natCtx boxSolver [xTwo] 1).flags.exhaustive = true := by
   decide +kernel
 
@@ -122,28 +123,43 @@ theorem t4_covers : ∃ v : N, CoversC [xId, yId] [xTwo] (runP natCtx boxSolver 
       simp only [List.map_cons, hl, labelTag, List.cons.injEq, Prod.mk.injEq] at this
       exact absurd this.1.2 (by intro h; cases h)
 
-/-- **T4, a large model.** With `x = 50` and the model `[50, 49, 0, 49]` the answer is witnessed
+/-- **T4, a large model.** With `x = 50` and the model `[50, 49, 49]` the answer is witnessed
 at search fuel 1: the value check on the program term does not cut here, since the answer's value
 is the hole `x` itself. -/
 theorem t4_large :
-    shown (runP natCtx (fixedSolver [50, 49, 0, 49]) [.eq ⟨[1], -50⟩] 1) =
-      [(none, .witnessed [50, 49, 0, 49])] := by
+    shown (runP natCtx (fixedSolver [50, 49, 49]) [.eq ⟨[1], -50⟩] 1) =
+      [(none, .witnessed [50, 49, 49])] := by
   decide +kernel
 
 /-- **T5.** `positive` with `x ≥ 1`: witnessed for one model; the result keeps its atoms and the
 search's own map. -/
 theorem t5_exact :
-    shown (runP natCtx boxSolver [xGe1] 1) = [(none, .witnessed [1, 0, 0, 0])] ∧
+    shown (runP natCtx boxSolver [xGe1] 1) = [(none, .witnessed [1, 0, 0])] ∧
     (runP natCtx boxSolver [xGe1] 1).atoms = [xGe1] ∧
     (runP natCtx boxSolver [xGe1] 1).plain.map (·.map) = [posMap] := by
   decide +kernel
 
 /-- **T7.** With `x` of pair sort the exact store is not built; the relaxed path labels the answer
-(a store model, as in step C1b.1). -/
+at most a store model (W7), even where the relaxed model would lift (`positive_ge1` is witnessed on
+the relaxed bridge), and the result is then undecided. -/
 theorem t7_pair :
     (exactStore pairCtx posMap [xId, yId]).isNone = true ∧
-    shown (runP pairCtx boxSolver [xZero] 1) = [(none, .storeModel [0, 0])] := by
-  refine ⟨by decide +kernel, by decide +kernel⟩
+    shown (runP pairCtx boxSolver [xZero] 1) = [(none, .storeModel [0, 0])] ∧
+    shown (runP pairCtx boxSolver [xGe1] 1) = [(none, .storeModel [1, 0])] ∧
+    (runP pairCtx boxSolver [xGe1] 1).flags.undecided = true := by
+  refine ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
+
+/-- Columns are given to distinct IDs: two listed successors whose children alias one hole. -/
+@[logic] def twoSucc : N :=
+  let x : N := free; let y : N := free; let z : N := free
+  (x =:= N.succ z) &> (y =:= N.succ z) &> x
+
+/-- Five distinct IDs (`x, y, z`, the two holes), five columns; concatenating the raw chains
+would have given ten. -/
+theorem twoSucc_width :
+    ((twoSucc.R.search 1).answers.map fun a =>
+      ((exactStore natCtx a.map [xId, yId, .prog [2]]).map (·.cols.length))) = [some 5] := by
+  decide +kernel
 
 /-- **T9.** An atom over column 5 with two listed variables is refused. -/
 theorem t9_refused :

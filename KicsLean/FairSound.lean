@@ -28,15 +28,34 @@ variable {α β : Type} [Normalize α]
 /-- The accumulated search of a refining program over the given stages, stopping after the
 first exhaustive one. -/
 def Refining.searchOver [ApproxOrder α] (P : Refining α) (sts : List Stage) : SearchResult α :=
-  searchStages true P.run sts ⟨[], Flags.none, []⟩
+  searchStages true P.run sts startAcc
 
 theorem Refining.searchFair_eq [ApproxOrder α] (P : Refining α) (k base : Nat) :
     P.searchFair k base = P.searchOver (fairStages base k) := rfl
 
 /-- `Refining.search` is the search over constant-budget stages at the fuels of `rounds k`. -/
 theorem Refining.search_eq_searchOver [ApproxOrder α] (P : Refining α) (k budget : Nat) :
-    P.search k budget = P.searchOver ((rounds k).map fun n => ⟨n, budget⟩) :=
-  searchRounds_eq_searchStages true P.run budget (rounds k) _
+    P.search k budget = P.searchOver ((rounds k).map fun n => ⟨n, budget⟩) := by
+  have hne : rounds k ≠ [] := by
+    unfold rounds; split
+    · exact List.cons_ne_nil _ _
+    · dsimp only; split
+      · exact List.ne_nil_of_mem (List.mem_map.mpr ⟨0, List.mem_range.mpr (Nat.succ_pos _), rfl⟩)
+      · exact List.ne_nil_of_mem (List.mem_append_right _ (List.mem_singleton_self k))
+  rw [Refining.search, searchRounds_eq_searchStages]
+  unfold Refining.searchOver
+  cases h : rounds k with
+  | nil => exact absurd h hne
+  | cons n ns => exact searchStages_cons_acc true P.run _ _ [] _ _ []
+
+/-- **W10.** A run over no stages is not exhaustive. -/
+theorem Refining.searchOver_nil [ApproxOrder α] (P : Refining α) :
+    (P.searchOver []).flags.exhaustive = false := rfl
+
+/-- So an exhaustive run ran at least one stage. -/
+theorem Refining.searchOver_ne_nil [ApproxOrder α] (P : Refining α) {sts : List Stage}
+    (h : (P.searchOver sts).flags.exhaustive = true) : sts ≠ [] := by
+  rintro rfl; rw [Refining.searchOver_nil] at h; cases h
 
 /-- Every answer that the stages report was already accumulated, or was reported by one of
 the stages run. -/
@@ -161,10 +180,10 @@ theorem fairStages_nodes_sum (base : Nat) :
 last stage. -/
 theorem Refining.searchFair_totalNodes_le [ApproxOrder α] (P : Refining α) (k base : Nat) :
     (P.searchFair k base).totalNodes + base ≤ base * 2 ^ (k + 1) := by
-  have h := searchStages_totalNodes_le true P.run (fairStages base k) ⟨[], Flags.none, []⟩
+  have h := searchStages_totalNodes_le true P.run (fairStages base k) startAcc
   have := fairStages_nodes_sum base k
-  simp only [SearchResult.totalNodes, List.map_nil, List.sum_nil, Nat.zero_add] at h
-  simp only [Refining.searchFair, SearchResult.totalNodes]
+  simp only [SearchResult.totalNodes, List.map_nil, List.sum_nil, Nat.zero_add, startAcc] at h
+  simp only [Refining.searchFair, SearchResult.totalNodes, startAcc]
   omega
 
 section Sound
@@ -271,7 +290,7 @@ theorem Refining.searchOver_complete (P : Refining α)
       Semantics.sem σ (P.run m Supply.root) = .value v →
       ∃ a ∈ (P.searchOver sts).answers, (σ ⊨ a.map) ∧ Instance σ a.value v := by
   obtain ⟨st, hst, hexn, hcov, hfr⟩ := searchStages_stop P.run sts _ hne
-    (fun _ _ b hb => by simp at hb) hs hex
+    (fun _ _ b hb => by simp [startAcc] at hb) hs hex
   refine ⟨st, hst, fun m hnm σ v hc hv => ?_⟩
   obtain ⟨a, ha, hsa, _⟩ := theoremE P st.nodes hnm (hG m) hexn σ v hc hv
   obtain ⟨b, hb, hab⟩ := hcov a ha

@@ -286,6 +286,14 @@ theorem dfs_contrast_finds :
       ⟨[], KicsLean.Flags.none, []⟩).answers = [some 1] := by
   decide +kernel
 
+/-! ## TASK-C1b T10: a run of no stages -/
+
+/-- **T10 (W10).** A run over no stages reports a budget cut, not exhaustive; the public search,
+which always runs a stage, is unchanged. -/
+theorem t10_no_stages :
+    (lose.R.searchOver []).flags.exhaustive = false ∧ (lose.R.searchOver []).flags.budgetCut = true :=
+  ⟨KicsLean.Refining.searchOver_nil _, rfl⟩
+
 /-! ## Axioms (pinned) -/
 
 /-- info: 'Cleap.Tests.Fairness.behind2_discovered' depends on axioms: [propext, Quot.sound] -/

@@ -48,9 +48,28 @@ def chainF (D : DecisionMap) : Nat → ID → List ID
     | some (.ctor 1 1) => chainF D f (.arg 0 u)
     | _ => []
 
-/-- The interned IDs: the listed variables, then the chains from them. -/
+/-- The elements of a list not in `seen`, each once, in order of first occurrence. -/
+def dedupAux : List ID → List ID → List ID
+  | _, [] => []
+  | seen, v :: vs => if seen.contains v then dedupAux seen vs else v :: dedupAux (v :: seen) vs
+
+theorem mem_dedupAux : ∀ {seen L : List ID} {u : ID}, u ∈ dedupAux seen L → u ∈ L ∧ u ∉ seen
+  | _, [], _, h => by simp [dedupAux] at h
+  | seen, v :: vs, u, h => by
+    simp only [dedupAux] at h
+    split at h
+    · obtain ⟨h1, h2⟩ := mem_dedupAux h
+      exact ⟨List.mem_cons_of_mem _ h1, h2⟩
+    · rename_i hc
+      rcases List.mem_cons.mp h with rfl | h
+      · exact ⟨List.mem_cons_self, fun hm => hc (List.contains_iff_mem.mpr hm)⟩
+      · obtain ⟨h1, h2⟩ := mem_dedupAux h
+        exact ⟨List.mem_cons_of_mem _ h1, fun hm => h2 (List.mem_cons_of_mem _ hm)⟩
+
+/-- The interned IDs: the listed variables, then the IDs of the chains from them that are new,
+each once (so the store's width is the number of distinct IDs plus repeated listed variables). -/
 def interned (D : DecisionMap) (vars : List ID) : List ID :=
-  vars ++ vars.flatMap (chainF D (D.length + 1))
+  vars ++ dedupAux vars (vars.flatMap (chainF D (D.length + 1)))
 
 /-- The column of `u`: the position of its first occurrence. -/
 def idxIn : List ID → ID → Nat
@@ -219,7 +238,7 @@ theorem interned_nat (hσ : Coherent σ) (hD : σ ⊨ D) {vars : List ID} (hN : 
   intro u hu
   rcases List.mem_append.mp hu with hu | hu
   · exact hN u hu
-  · obtain ⟨v, hv, hw⟩ := List.mem_flatMap.mp hu
+  · obtain ⟨v, hv, hw⟩ := List.mem_flatMap.mp (mem_dedupAux hu).1
     exact chain_nat hσ hD _ v (hN v hv) u hw
 
 /-- The environment at an interned ID's column is its natural. -/
@@ -451,7 +470,7 @@ theorem interned_scoped {D : DecisionMap} (hD : D.WellScoped) {vars : List ID}
   intro u hu
   rcases List.mem_append.mp hu with hu | hu
   · exact hv u hu
-  · obtain ⟨v, hvm, hw⟩ := List.mem_flatMap.mp hu
+  · obtain ⟨v, hvm, hw⟩ := List.mem_flatMap.mp (mem_dedupAux hu).1
     exact chain_scoped hD _ v (hv v hvm) u hw
 
 /-- **The pinned valuation reads every interned ID as its column's number**, by the store's
@@ -648,10 +667,17 @@ def labelExact (D : DecisionMap) (U : List ID) (m : List Int) : Label :=
   | some D' => if hasValue D' t then .witnessed m D' else .storeModel m
   | none => .storeModel m
 
-/-- Classify one answer, on its exact store where that is built. -/
+/-- A label at most a store model (W7). -/
+def capLabel : Label → Label
+  | .witnessed m _ => .storeModel m
+  | l => l
+
+/-- Classify one answer, on its exact store where that is built. Otherwise the answer is classified
+on the relaxed store and labelled at most a store model (W7): outside the numeric context a model
+must not be lifted into a witness. -/
 def classifyX (a : Answer α) : Option (CAnswer α) :=
   match exactStore S a.map vars with
-  | none => classify solver fuel vars Γ t a
+  | none => (classify solver fuel vars Γ t a).map fun c => ⟨c.answer, capLabel c.label⟩
   | some E =>
     let ls := solve solver fuel (E.atoms ++ Γ)
     if ls.all Leaf.isClosed then none
@@ -682,7 +708,8 @@ theorem classifyX_answer {a : Answer α} {c : CAnswer α} (h : classifyX S solve
     c.answer = a := by
   simp only [classifyX] at h
   split at h
-  · exact classify_answer solver fuel vars Γ t h
+  · obtain ⟨c', hc', rfl⟩ := Option.map_eq_some_iff.mp h
+    exact (classify_answer solver fuel vars Γ t hc' : c'.answer = a)
   · split at h
     · cases h
     · split at h <;> (simp only [Option.some.injEq] at h; subst h; rfl)
@@ -702,7 +729,8 @@ theorem bridgeX_keeps (hw : atomsWithin vars.length Γ = true) {r : SearchResult
     exact ⟨c, List.mem_filterMap.mpr ⟨a, ha, hc⟩, classifyX_answer S solver fuel vars Γ t hc⟩
   simp only [classifyX]
   split
-  · exact classify_keeps solver fuel vars Γ t hσ hD hN hΓ
+  · obtain ⟨c, hc⟩ := classify_keeps solver fuel vars Γ t hσ hD hN hΓ
+    rw [hc]; exact ⟨_, rfl⟩
   · rename_i E hE
     obtain ⟨hm, hagree⟩ := exactStore_sound hσ hD hN hE
     have hmod : Models (envAt σ E.cols) (E.atoms ++ Γ) :=
@@ -756,7 +784,9 @@ theorem Refining.witnessedX_sound (P : Refining α) (hG : ∀ n, Completes.Good 
   obtain ⟨a, ha, hac⟩ := List.mem_filterMap.mp hc
   simp only [classifyX] at hac
   split at hac
-  · exact Refining.classify_witnessed P hG k budget solver fuel vars Γ ha hac hl
+  · -- The relaxed fallback is capped at a store model (W7): never witnessed.
+    obtain ⟨c', _, rfl⟩ := Option.map_eq_some_iff.mp hac
+    cases hl' : c'.label <;> rw [hl'] at hl <;> cases hl
   · rename_i E hE
     split at hac
     · cases hac
