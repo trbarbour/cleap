@@ -60,3 +60,4 @@ import KicsLean.BranchRounds
 import KicsLean.BranchPar
 import KicsLean.AtomGuard
 import KicsLean.BranchTransport
+import KicsLean.ParallelTasks

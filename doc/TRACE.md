@@ -681,3 +681,12 @@ No TASK brief: the plan is Fable's, recorded in `doc/reports/REPORT-N1.md`.
 | A sort context generated for every first-order lifted definition | D28, L14 | `f.ctxR`, `f.ctx` (`Cleap/Meta/Lift.lean`); `rfl` examples, `twice`/`useTwice` (pinned) (`Cleap/Tests/AtomSurface.lean`) |
 | The search on the generated type under the generated context; a wrong sort is refused | D28, D37 | `two_row_gen`, `two_row_badSort` |
 | The joint pairing at the generated type, with the generated context | L4, L15, D12 | `Transport.answersA_iff` (`KicsLean/AtomGuard.lean`); `two_answersA_L`, `two_paired_L` |
+
+## 36. Step N5: parallel rounds with bounded tasks
+
+No TASK brief: the plan is Fable's, recorded in `doc/reports/REPORT-N5.md`.
+
+| Item | Requirements and decisions | Verified by |
+| --- | --- | --- |
+| A parallel round starts at most `k` tasks, none for workers with no budget | D25, F1 | `taskCount_le`, `taskCount_zero` (`KicsLean/ParallelTasks.lean`); `exhausted`, `bounded` (`Cleap/Tests/ParallelTasks.lean`) |
+| The bounded version is the model, so agreement is unchanged | D25 | `parRoundChunked_eq`, `parSearchAtChunked_agrees`; `chunked_rows` |
