@@ -10,7 +10,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 # Migrated modules: every module of the verified runtime, all freed of Classical.choice by
-# step A1 (doc/reports/REPORT-A1.md), and the generator's runtime support. Listed by name,
+# step A1 (doc/reports/REPORT-A1.md), the generator's runtime support, and the source
+# semantics of step S1. Listed by name,
 # never by pattern, so a new module joins only when someone marks it; each must exist.
 migrated=(
   'KicsLean/Accumulated.lean' 'KicsLean/Agreement.lean' 'KicsLean/Completeness.lean'
@@ -23,6 +24,10 @@ migrated=(
   'KicsLean/SemLemmas.lean' 'KicsLean/Tests.lean' 'KicsLean/Transport.lean'
   'KicsLean/Unification.lean' 'KicsLean/WellScoped.lean'
   'Cleap/Prelude.lean' 'Cleap/PreludeProofs.lean'
+  # The source semantics of step S1 (library CleapSource, doc/TASK-S1.md).
+  'Cleap/Source/Axioms.lean' 'Cleap/Source/Controls.lean' 'Cleap/Source/Examples.lean'
+  'Cleap/Source/Renaming.lean' 'Cleap/Source/Semantics.lean' 'Cleap/Source/Syntax.lean'
+  'Cleap/Source/Value.lean'
 )
 
 pattern='(\bopen\s+Classical\b|(^|[^.[:alnum:]_])classical\b|\bClassical\.(byCases|em|choice)\b)'
