@@ -52,3 +52,6 @@ import KicsLean.Parallel
 import KicsLean.Constrained
 import KicsLean.Grounding
 import KicsLean.RigidCond
+import KicsLean.AtomTheory
+import KicsLean.Branch
+import KicsLean.BranchSearch

@@ -629,6 +629,185 @@ theorem searchB_exhaustive {solver : List Atom → Verdict} {credit : Nat} {t : 
 
 end Theorems
 
+
+/-! ## A1 and A2: agreement with the binding-only search and with step C1b's bridge -/
+
+section Agreement
+
+variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β] [Completes α β]
+  [SortedTerm α β] [BranchTerm α β] (S : SortCtx)
+
+/-- The branch with map `D` and log `A`. -/
+def wrapB (A : AtomLog) (D : DecisionMap) : Branch := ⟨D, A⟩
+
+/-- A binding-only result as a branch result, every branch with the log `A`. -/
+def embR (A : AtomLog) (r : Result α) : BResult α :=
+  ⟨r.answers.map fun x => ⟨x.value, ⟨x.map, A⟩⟩, r.flags, [], r.nodes⟩
+
+/-- One visit, when the branch probe under the log `A` is the binding-only probe of `u`. -/
+theorem bvisit_sim {t u : α} {A : AtomLog}
+    (h : ∀ D, BranchTerm.bprobe ⟨D, A⟩ t = .lift (Normalize.probe D u)) (D : DecisionMap)
+    (r : Result α) :
+    bvisit S t ⟨D, A⟩ (embR A r) = ((visit u D r).1.map (wrapB A), embR A (visit u D r).2) := by
+  simp only [bvisit, visit, h]
+  cases Normalize.probe D u <;>
+    simp [BProbe.lift, bchildren, brecord, refusedP, children, record, embR, wrapB]
+
+/-- **The simulation.** If the branch probe under the log `A` is the binding-only probe of `u` at
+every map, `bbfs` on `t` is `bfs` on `u`, node for node, with every branch carrying `A`. -/
+theorem bbfs_sim {t u : α} {A : AtomLog}
+    (h : ∀ D, BranchTerm.bprobe ⟨D, A⟩ t = .lift (Normalize.probe D u)) :
+    ∀ (k : Nat) (F B : List DecisionMap) (r : Result α),
+      bbfs S t k (F.map (wrapB A)) (B.map (wrapB A)) (embR A r) = embR A (bfs u k F B r) := by
+  intro k
+  induction k with
+  | zero => intro F B r; cases F <;> cases B <;> rfl
+  | succ k ih =>
+    intro F B r
+    cases F with
+    | cons D F =>
+      simp only [List.map_cons, bbfs, bfs]
+      rw [show wrapB A D = ⟨D, A⟩ from rfl, bvisit_sim S h D r]
+      simp only
+      rw [← ih F ((visit u D r).1.reverse ++ B) (visit u D r).2]
+      simp [List.map_reverse]
+    | nil =>
+      simp only [List.map_nil, bbfs, bfs, ← List.map_reverse]
+      cases hB : B.reverse with
+      | nil => rfl
+      | cons D F =>
+        simp only [List.map_cons]
+        rw [show wrapB A D = ⟨D, A⟩ from rfl, bvisit_sim S h D r]
+        simp only
+        rw [← ih F (visit u D r).1.reverse (visit u D r).2]
+        simp [List.map_reverse]
+
+/-- **A1.** On a term without atom guards, the branch search reports the answers of `bfs` at the
+same budget, in the same order, each with an empty log and witnessed, and the same flags; nothing
+is refused. -/
+theorem searchB_noAtom (solver : List Atom → Verdict) (credit : Nat) {t : α}
+    (hN : BranchTerm.NoAtom t) (budget : Nat) :
+    let r := bfs t budget [[]] [] ⟨[], Flags.none, 0⟩
+    (searchB S solver credit t budget).candidates =
+      r.answers.reverse.map (fun x => ⟨⟨x.value, ⟨x.map, []⟩⟩, .witnessed []⟩) ∧
+    (searchB S solver credit t budget).flags = r.flags ∧
+    (searchB S solver credit t budget).refused = [] := by
+  intro r
+  have hsim := bbfs_sim S (A := []) (u := t) (fun D => BranchTerm.noAtom_bprobe ⟨D, []⟩ hN)
+    budget [[]] [] ⟨[], Flags.none, 0⟩
+  have e1 : bbfs S t budget [Branch.root] [] ⟨[], Flags.none, [], 0⟩ = embR [] r := hsim
+  have hc : (searchB S solver credit t budget).candidates =
+      r.answers.reverse.map (fun x => ⟨⟨x.value, ⟨x.map, []⟩⟩, .witnessed []⟩) := by
+    have key : ∀ l : List (Answer α),
+        (l.map fun x => (⟨x.value, ⟨x.map, []⟩⟩ : BAnswer α)).filterMap
+            (fun x => (leafLabel S solver credit x.branch).map (fun l => (⟨x, l⟩ : Candidate α))) =
+          l.map (fun x => (⟨⟨x.value, ⟨x.map, []⟩⟩, .witnessed []⟩ : Candidate α)) := by
+      intro l; induction l with
+      | nil => rfl
+      | cons x l ih => rw [List.map_cons, List.filterMap_cons, ih]; simp [leafLabel]
+    simp only [searchB, e1, embR, ← List.map_reverse]
+    exact key _
+  refine ⟨hc, ?_, by simp [searchB, e1, embR]⟩
+  have hany : (searchB S solver credit t budget).candidates.any (·.label.isUnresolved) = false := by
+    rw [hc]; simp [BLabel.isUnresolved]
+  simp only [searchB] at hany ⊢
+  rw [hany, e1]
+  simp only [embR, Bool.or_false]
+
+omit [NonDet α] in
+theorem bfs_shift {u : α} : ∀ (k : Nat) (F B : List DecisionMap) (r : Result α) (m : Nat),
+    bfs u k F B { r with nodes := r.nodes + m } =
+      { bfs u k F B r with nodes := (bfs u k F B r).nodes + m } := by
+  have hrec : ∀ (D : DecisionMap) (r : Result α) (m : Nat) (p : Probe α),
+      record D { r with nodes := r.nodes + m } p = { record D r p with nodes := (record D r p).nodes + m } := by
+    intro D r m p
+    cases p <;> simp [record] <;> omega
+  intro k
+  induction k with
+  | zero => intro F B r m; cases F <;> cases B <;> rfl
+  | succ k ih =>
+    intro F B r m
+    cases F with
+    | cons D F =>
+      simp only [bfs, visit]
+      rw [hrec]; exact ih _ _ _ m
+    | nil =>
+      simp only [bfs]
+      split
+      · rfl
+      · simp only [visit]; rw [hrec]; exact ih _ _ _ m
+
+omit [NonDet α] in
+theorem bfs_front_back {u : α} (k : Nat) (D : DecisionMap) (r : Result α) :
+    bfs u k [] [D] r = bfs u k [D] [] r := by
+  cases k with
+  | zero => rfl
+  | succ k => simp [bfs]
+
+/-- **A2.** For one unconditional atom guard at the root of a term without other atom guards, per
+coherent sorted valuation, the branch search covers exactly what step C1b's `bridgeX` covers for the
+same atom over a binding-only round of the body with one node less of budget (the root's post), for
+every solver credit and solver fuel. -/
+theorem searchB_root_iff (solver : List Atom → Verdict) (credit fuel : Nat) {g : ID} {a : LinAtom}
+    {u : α} (hN : BranchTerm.NoAtom u) (hr : a.refsOK S [] = true) (k : Nat)
+    {σ : Valuation} (v : β) (hσ : Coherent σ) (hs : Sorted S σ) :
+    let A : AtomLog := [(g, a)]
+    let R := searchAt (fun _ _ => u) 0 k
+    (∃ c ∈ (searchB S solver credit (NonDet.guard g (.atom a) u) (k + 1)).candidates,
+        c.answer.branch.Holds S σ ∧ Instance σ c.answer.value v) ↔
+      ∃ c ∈ (bridgeX S solver fuel A.cols A.toAtoms u ⟨R.answers, R.flags, []⟩).answers,
+        (σ ⊨ c.answer.map) ∧ Instance σ c.answer.value v ∧ NatAt σ A.cols ∧
+          Linear.Models (envAt σ A.cols) A.toAtoms := by
+  intro A R
+  have hl : A.lookup g = some a := by simp [A, List.lookup]
+  have hsimP : ∀ D, BranchTerm.bprobe ⟨D, A⟩ (NonDet.guard g (.atom a) u) =
+      .lift (Normalize.probe D u) := fun D => by
+    rw [BranchTerm.guard_logged _ u hl]; exact BranchTerm.noAtom_bprobe _ hN
+  -- the root posts the guard, then the search is `bfs` on the body
+  have hroot : bbfs S (NonDet.guard g (.atom a) u) (k + 1) [Branch.root] []
+      ⟨[], Flags.none, [], 0⟩ = embR A (bfs u k [[]] [] ⟨[], Flags.none, 1⟩) := by
+    have hpost : BranchTerm.bprobe (⟨[], []⟩ : Branch) (NonDet.guard g (.atom a) u) = .post g a :=
+      BranchTerm.guard_fresh _ u (by simp)
+    simp only [bbfs, bvisit, Branch.root, hpost, bchildren, hr, if_true, brecord, refusedP,
+      Bool.not_true, Bool.false_eq_true, if_false, List.reverse_cons, List.reverse_nil,
+      List.nil_append]
+    rw [← bfs_front_back]
+    exact bbfs_sim S hsimP k [] [[]] ⟨[], Flags.none, 1⟩
+  have hans : (bfs u k [[]] [] ⟨[], Flags.none, 1⟩).answers =
+      (bfs u k [[]] [] ⟨[], Flags.none, 0⟩).answers := by
+    have := bfs_shift k [[]] [] (u := u) ⟨[], Flags.none, 0⟩ 1
+    simp only [Nat.zero_add] at this
+    rw [this]
+  have hR : R.answers = (bfs u k [[]] [] ⟨[], Flags.none, 0⟩).answers.reverse := rfl
+  have hw := A.atomsWithin
+  constructor
+  · rintro ⟨c, hc, hH, hI⟩
+    obtain ⟨hx, _⟩ := mem_searchB hc
+    rw [hroot] at hx
+    simp only [embR, List.mem_map] at hx
+    obtain ⟨x, hx, hcx⟩ := hx
+    have hb : c.answer.branch = ⟨x.map, A⟩ := by rw [← hcx]
+    have hv : c.answer.value = x.value := by rw [← hcx]
+    rw [hb] at hH
+    obtain ⟨hN', hM⟩ := AtomLog.true_iff.mp hH.atoms
+    have hxR : x ∈ (⟨R.answers, R.flags, []⟩ : SearchResult α).answers := by
+      simp only [hR, List.mem_reverse, ← hans]; exact hx
+    obtain ⟨c', hc', hc'x⟩ := bridgeX_keeps S solver fuel A.cols A.toAtoms u hw hxR hσ hH.sat hN' hM
+    refine ⟨c', hc', ?_, ?_, hN', hM⟩
+    · rw [hc'x]; exact hH.sat
+    · rw [hc'x, ← hv]; exact hI
+  · rintro ⟨c, hc, hsD, hI, hN', hM⟩
+    have hx := mem_bridgeX S solver fuel A.cols A.toAtoms u hc
+    simp only [hR, List.mem_reverse, ← hans] at hx
+    have hA : A.AllTrue σ := AtomLog.true_iff.mpr ⟨hN', hM⟩
+    obtain ⟨l, hl'⟩ := leafLabel_some (S := S) (solver := solver) (credit := credit)
+      (b := ⟨c.answer.map, A⟩) hσ hsD hA
+    refine ⟨⟨⟨c.answer.value, ⟨c.answer.map, A⟩⟩, l⟩, ?_, ⟨hσ, hs, hsD, hA⟩, hI⟩
+    simp only [searchB, List.mem_filterMap, List.mem_reverse, hroot, embR, List.mem_map]
+    exact ⟨_, ⟨c.answer, hx, rfl⟩, by simp [hl']⟩
+
+end Agreement
+
 /-! ## Axioms (pinned) -/
 
 /-- info: 'KicsLean.searchB_sound' depends on axioms: [propext, Quot.sound] -/
@@ -639,5 +818,9 @@ end Theorems
 #guard_msgs in #print axioms searchB_witnessed
 /-- info: 'KicsLean.searchB_exhaustive' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms searchB_exhaustive
+/-- info: 'KicsLean.searchB_noAtom' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms searchB_noAtom
+/-- info: 'KicsLean.searchB_root_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms searchB_root_iff
 
 end KicsLean
