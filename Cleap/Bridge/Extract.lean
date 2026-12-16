@@ -1,0 +1,244 @@
+import Lean
+import Cleap.Source.Syntax
+import Cleap.Placeholders
+
+/-!
+# Cleap.Bridge.Extract: from a `@[logic]` declaration to a source term (doc/TASK-S2.md, V7)
+
+`source% d` elaborates to the `Cleap.Source.Tm [] a` that the declaration `d` denotes. It reads
+the skeleton `LogicSkel.d`, the plain-typed definition that the lifter itself reads (D6), and
+not the lifter's output, so the two sides of a paired theorem are not derived from one
+already-transformed case tree (ADOPTION S2).
+
+**Fragment.** Types: a data type with exactly two constructors and no fields (read as `bit`,
+constructor 0 as `zero`), and `Prod` of such types. Terms:
+
+| Skeleton | Source term |
+| --- | --- |
+| `let x := e; b`, `have x := e; b` | `let_ e b`, with `x` a de Bruijn index |
+| a bound variable | `var`, its index counted from the innermost binder |
+| `Logic.choice n a (fun _ => b)` | `choice a b` |
+| `Logic.failed` | `failed` |
+| constructor 0, constructor 1 | `zero`, `one` |
+| `(a, b)` | `pair a b` |
+| `match s with \| c₀ => t \| c₁ => f`, on `bit` | `caseBit s t f` (alternatives in either order) |
+| `match s with \| (a, b) => body`, where `body` first inspects `a` or `b` | `let_ s body`, with `a` read as `fst #0` and `b` as `snd #0` |
+| `(fun x => b) a` | `let_ a b`: a source redex binds its argument once |
+
+A pair match is a `let` of its scrutinee because a `match` evaluates the scrutinee once: the
+two pattern variables must observe one value (call-time choice). A `match` also demands the
+pair, which a source `let` does not; the two agree only when the body inspects a field before
+anything else (`headDemands`), so other pair matches are rejected. Anything else, such as a call
+to another definition, a `fun`, `Logic.free` or a nested pattern, is an error naming the
+construct.
+
+**Trust.** This reader is unverified meta code. Its output is checked against hand-written
+source terms by `rfl` (`Cleap.Bridge.ExtractTests`), and the remaining trusted step is that it
+reads the skeleton as Lean means it. The names of binders are used only to report errors:
+indices come from binder positions, so shadowing cannot capture (tests X2).
+-/
+
+namespace Cleap.Bridge.Extract
+
+open Lean Meta Elab Term
+
+/-- A binder in scope: a real source binder, or a pattern variable of a pair match, which stands
+for a projection of the binder that holds the scrutinee. -/
+inductive Entry where
+  /-- A source binder of type `ty` (an `Expr` of type `Cleap.Source.Ty`). -/
+  | binder (fv : FVarId) (ty : Expr)
+  /-- The first (`true`) or second field of the pair bound by the binder `pairFv`. -/
+  | proj (fv : FVarId) (first : Bool) (pairFv : FVarId)
+
+/-- The scope, innermost first. Only `binder` entries count towards de Bruijn indices. -/
+abbrev Scope := List Entry
+
+def Entry.fvarId : Entry → FVarId
+  | .binder fv _ => fv
+  | .proj fv _ _ => fv
+
+/-- The source context `Γ` of a scope: the types of its binders, innermost first. -/
+def ctxExpr : Scope → MetaM Expr
+  | [] => mkAppOptM ``List.nil #[some (mkConst ``Cleap.Source.Ty)]
+  | .binder _ ty :: s => do mkAppM ``List.cons #[ty, ← ctxExpr s]
+  | .proj .. :: s => ctxExpr s
+
+/-- The constructors of a two-constant type, or `none` if the type is not of that shape. -/
+def bitCtors? (ty : Expr) : MetaM (Option (Name × Name)) := do
+  let ty ← whnf ty
+  let .const n _ := ty.getAppFn | return none
+  unless ty.getAppNumArgs == 0 do return none
+  let some (.inductInfo info) := (← getEnv).find? n | return none
+  match info.ctors with
+  | [c₀, c₁] =>
+    let n₀ := (← getConstInfoCtor c₀).numFields
+    let n₁ := (← getConstInfoCtor c₁).numFields
+    if n₀ == 0 && n₁ == 0 && info.numParams == 0 && info.numIndices == 0 then
+      return some (c₀, c₁)
+    else return none
+  | _ => return none
+
+/-- The source type of a skeleton type. Structural on a depth bound, as every recursion here
+is: the metaprograms of this library are total (check C1 exempts none of them). -/
+def tyOfAux : Nat → Expr → MetaM Expr
+  | 0, ty => throwError "source%: type too deep{indentExpr ty}"
+  | fuel + 1, ty => do
+  if (← bitCtors? ty).isSome then return mkConst ``Cleap.Source.Ty.bit
+  let ty' ← whnf ty
+  if ty'.isAppOfArity ``Prod 2 then
+    return mkApp2 (mkConst ``Cleap.Source.Ty.pair) (← tyOfAux fuel ty'.appFn!.appArg!)
+      (← tyOfAux fuel ty'.appArg!)
+  throwError "source%: unsupported type{indentExpr ty}\n(only a type with two constants, and pairs of such types)"
+
+/-- The source type of a skeleton type. -/
+def tyOf (ty : Expr) : MetaM Expr := tyOfAux 64 ty
+
+/-- The de Bruijn variable of the binder `fv`: an `Expr` of type `Var Γ a`. -/
+def varOf (fv : FVarId) : Scope → MetaM Expr
+  | [] => throwError "source%: internal error, a variable is not in scope"
+  | .binder fv' ty :: s => do
+    if fv' == fv then
+      mkAppOptM ``Cleap.Source.Var.here #[some (← ctxExpr s), some ty]
+    else
+      let x ← varOf fv s
+      mkAppOptM ``Cleap.Source.Var.there #[none, none, some ty, some x]
+  | .proj .. :: s => varOf fv s
+
+/-- Which alternative of a one-discriminant matcher handles constructor `c`: apply the matcher
+to `c` and to fresh alternatives, reduce, and see which alternative is the head. -/
+def altFor (m : MatcherApp) (c : Name) : MetaM Nat := do
+  let f := mkAppN (mkConst m.matcherName m.matcherLevels.toList) (m.params.push m.motive)
+  let ty ← instantiateForall (← inferType f) #[mkConst c]
+  forallBoundedTelescope ty m.alts.size fun alts _ => do
+    let r ← whnfD (mkAppN (mkApp f (mkConst c)) alts)
+    let some k := alts.findIdx? (· == r.getAppFn)
+      | throwError "source%: cannot tell which alternative handles {c}"
+    return k
+
+/-- Whether `e` is strict in one of the variables `vs`: before anything else it is one of
+them, or it is a `match` whose scrutinee is. Then every non-bottom observation of `e`
+demands that variable, so reading a pair `match` as a lazy `let` loses no demand: in the
+source, `fst p` derives a non-bottom value only if `p` derives a pair (Codex on PR 44). -/
+def headDemands (vs : Array FVarId) : Nat → Expr → MetaM Bool
+  | 0, _ => return false
+  | fuel + 1, e => do
+    match (← instantiateMVars e).headBeta with
+    | .fvar f => return vs.contains f
+    | e' =>
+      let some m ← matchMatcherApp? e' | return false
+      unless m.discrs.size == 1 do return false
+      headDemands vs fuel m.discrs[0]!
+
+/-- The source term of a `match` (see the module doc), given the reader for subterms. -/
+def matchOf (rec : Scope → Expr → MetaM Expr) (s : Scope) (e : Expr) (m : MatcherApp) :
+    MetaM Expr := do
+  unless m.discrs.size == 1 && m.remaining.isEmpty do
+    throwError "source%: only a `match` on one scrutinee is in the fragment{indentExpr e}"
+  let d := m.discrs[0]!
+  let dty ← inferType d
+  if let some (c₀, c₁) ← bitCtors? dty then
+    unless m.alts.size == 2 do throwError "source%: a `match` on a bit needs two alternatives"
+    let k₀ ← altFor m c₀
+    let k₁ ← altFor m c₁
+    let branch (k : Nat) : MetaM Expr := do
+      let a := m.alts[k]!
+      unless m.altNumParams[k]! == 1 && a.isLambda && !a.bindingBody!.hasLooseBVars do
+        throwError "source%: unsupported alternative{indentExpr a}"
+      rec s a.bindingBody!
+    return ← mkAppM ``Cleap.Source.Tm.caseBit #[← rec s d, ← branch k₀, ← branch k₁]
+  let dty' ← whnf dty
+  if dty'.isAppOfArity ``Prod 2 then
+    unless m.alts.size == 1 && m.altNumParams[0]! == 2 do
+      throwError "source%: only the pattern `(a, b)` is in the fragment for a pair{indentExpr e}"
+    let pty ← tyOf dty
+    let ed ← rec s d
+    return ← withLocalDeclD `p dty fun p => do
+      lambdaBoundedTelescope m.alts[0]! 2 fun xs body => do
+        unless xs.size == 2 do throwError "source%: unsupported pair alternative"
+        unless ← headDemands (xs.map (·.fvarId!)) 64 body do
+          throwError "source%: a pair `match` whose body does not first inspect a field is not in the fragment: the `match` demands the pair, a source `let` would not{indentExpr e}"
+        let s' := .proj xs[1]!.fvarId! false p.fvarId! :: .proj xs[0]!.fvarId! true p.fvarId! ::
+          .binder p.fvarId! pty :: s
+        mkAppM ``Cleap.Source.Tm.let_ #[ed, ← body |> rec s']
+  throwError "source%: a `match` on an unsupported type{indentExpr dty}"
+
+/-- The source term of a skeleton expression, under the scope `s`, within a depth bound. -/
+def tmOfAux : Nat → Scope → Expr → MetaM Expr
+  | 0, _, e => throwError "source%: expression too deep{indentExpr e}"
+  | fuel + 1, s, e => do
+  let rec' := tmOfAux fuel
+  let e ← instantiateMVars e
+  -- An applied `fun` is a source redex. It is read as a `let` of its first argument, which
+  -- binds the argument once, as the lifter does (D27), and never beta-reduced: that would
+  -- duplicate a choice (Codex on PR 44).
+  let e := match e.getAppFn with
+    | .lam n t b _ =>
+      if e.getAppNumArgs == 0 then e else
+      let args := e.getAppArgs
+      .letE n t args[0]! (mkAppN b (args.extract 1 args.size)) true
+    | _ => e
+  match e with
+  | .letE n t v b _ =>
+    let ty ← tyOf t
+    let ev ← rec' s v
+    withLocalDeclD n t fun x => do
+      let eb ← rec' (.binder x.fvarId! ty :: s) (b.instantiate1 x)
+      mkAppM ``Cleap.Source.Tm.let_ #[ev, eb]
+  | .fvar fv =>
+    match s.find? (·.fvarId == fv) with
+    | some (.binder ..) => mkAppM ``Cleap.Source.Tm.var #[← varOf fv s]
+    | some (.proj _ first p) =>
+      let pv ← mkAppM ``Cleap.Source.Tm.var #[← varOf p s]
+      mkAppM (if first then ``Cleap.Source.Tm.fst else ``Cleap.Source.Tm.snd) #[pv]
+    | none => throwError "source%: a variable that is not bound in the declaration{indentExpr e}"
+  | _ =>
+    if let some m ← matchMatcherApp? e then return ← matchOf rec' s e m
+    let fn := e.getAppFn
+    let args := e.getAppArgs
+    let ctx ← ctxExpr s
+    match fn with
+    | .const ``Logic.choice _ =>
+      unless args.size == 4 do throwError "source%: `<|>` applied to {args.size} arguments"
+      let b := args[3]!
+      unless b.isLambda && !b.bindingBody!.hasLooseBVars do
+        throwError "source%: the right operand of `<|>` is not a suspension{indentExpr b}"
+      mkAppM ``Cleap.Source.Tm.choice #[← rec' s args[2]!, ← rec' s b.bindingBody!]
+    | .const ``Logic.failed _ =>
+      mkAppOptM ``Cleap.Source.Tm.failed #[some ctx, some (← tyOf (← inferType e))]
+    | .const ``Prod.mk _ =>
+      unless args.size == 4 do throwError "source%: a pair applied to {args.size} arguments"
+      mkAppM ``Cleap.Source.Tm.pair #[← rec' s args[2]!, ← rec' s args[3]!]
+    | .const ``Logic.free _ =>
+      throwError "source%: `free` is not in the fragment (free variables are the next source slice)"
+    | .const c _ =>
+      if args.isEmpty then
+        if let some (c₀, c₁) ← bitCtors? (← inferType e) then
+          if c == c₀ then return ← mkAppOptM ``Cleap.Source.Tm.zero #[some ctx]
+          if c == c₁ then return ← mkAppOptM ``Cleap.Source.Tm.one #[some ctx]
+      throwError "source%: unsupported constant `{c}` (calls to other definitions are not in the fragment)"
+    | .lam .. => throwError "source%: functions are not in the fragment{indentExpr e}"
+    | _ => throwError "source%: unsupported construct{indentExpr e}"
+
+/-- The source term of a skeleton expression. -/
+def tmOf (s : Scope) (e : Expr) : MetaM Expr := tmOfAux 10000 s e
+
+/-- The source term of the declaration `n`, read from its skeleton. -/
+def ofDecl (n : Name) : MetaM Expr := do
+  let skel := `LogicSkel ++ n
+  let some ci := (← getEnv).find? skel
+    | throwError "source%: `{n}` has no skeleton `{skel}` (is it a `@[logic]` definition?)"
+  let some v := ci.value? | throwError "source%: `{skel}` has no value"
+  unless (← whnf ci.type).isForall == false do
+    throwError "source%: `{n}` has parameters (functions are not in the fragment)"
+  tmOf [] v
+
+/-- `source% d`: the source term (`Cleap.Source.Tm [] a`) of the `@[logic]` declaration `d`. -/
+elab "source% " id:ident : term => do
+  -- A `@[logic] def d` declares `LogicSkel.d` and `d.L`, not `d` itself, so the name is
+  -- resolved through the lift, with the usual namespace and `open` rules.
+  let lifted := mkIdentFrom id (id.getId ++ `L)
+  let n ← try realizeGlobalConstNoOverloadWithInfo lifted catch _ =>
+    throwErrorAt id "source%: `{id.getId}` is not a `@[logic]` definition (no `{id.getId}.L`)"
+  ofDecl n.getPrefix
+
+end Cleap.Bridge.Extract
