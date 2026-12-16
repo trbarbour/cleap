@@ -1,6 +1,6 @@
 # Task brief: step S3 (source slice with unknowns, and source claims bound to the source)
 
-16 December 2026 · Drafted by Claude for Timothy Barbour · Follows `doc/REVIEW-39-53.md` §3 and §6, `doc/reports/REPORT-S1.md` §4, `doc/reports/REPORT-S2.md` §5, and `doc/DESIGN.md` L15, L17, D32, D34, Q12
+16 December 2026 · Drafted by Claude for Timothy Barbour · Amended later that day after `doc/REVIEW-55-61.md` (G2, C5, S3.4) · Follows `doc/REVIEW-39-53.md` §3 and §6, `doc/reports/REPORT-S1.md` §4, `doc/reports/REPORT-S2.md` §5, and `doc/DESIGN.md` L15, L17, D32, D34, Q12
 
 ## Goal and scope
 
@@ -15,10 +15,13 @@ Parts, in stop order:
 - **S3.1** Extend the source layer: natural numbers, unknowns, strict equality and guards.
 - **S3.2** Examples and controls in the source layer alone.
 - **S3.3** Extend the reader, and prove the paired theorems for `positive`, `cyclic` and a cross-layer negative example.
+- **S3.4** (Optional, a separate small PR) The argument-order regression for checked conditionals (D35). A callee takes `a` then `b`; the written condition mentions `b` before `a`; one of them fails and the other is free. Pin the answers and flags in `Cleap/Tests/Precondition.lean`, and state in the report which order governs: the callee's argument order or the condition's. This is the one file outside this brief's area you may edit.
 
 Two tasks run in parallel:
-- `doc/TASK-E2.md` works on PR 47's branch (`Cleap/Meta/Lift.lean`, `KicsLean/Rigid*.lean`);
-- `doc/TASK-C1b.md` edits `KicsLean/Constrained.lean`, `Solver.lean`, `Fair*.lean`.
+- `doc/TASK-C3a.md` changes `Constraint.atom` in `KicsLean/Core.lean` and adds search modules;
+- `doc/TASK-C2c.md` edits `KicsLean/Capsule*.lean` and adds a module under `Cleap/Meta/`.
+
+(Steps E2 and C1b, which ran beside this brief when it was written, are merged.)
 
 You may edit `Cleap/Source/`, `Cleap/Bridge/`, `Cleap/Meta/Capability.lean`, the capability tests, and add modules there. Don't edit `Cleap/Meta/Lift.lean` or anything under `KicsLean/`; if a runtime lemma is missing, prove it in the bridge and report it.
 
@@ -40,7 +43,7 @@ As in `doc/TASK-S1.md` and `doc/TASK-S2.md`. `CleapSource` imports only Lean cor
 | # | Question | Decision |
 | --- | --- | --- |
 | G1 | What `source` certifies | The statement is fixed, not unified: `SourceLevel (source% q) enc P`, where `source% q` is the term the reader extracts from `q`'s declaration, and `enc` is the encoding registered for the result type. A theorem with any other term or encoding does not register as `source`. |
-| G2 | A faithful encoding | A class, one instance per connected result type, with the encoding and two laws: it is injective, and every total source value of the type is the encoding of something. Instances for the bit type and for numbers. |
+| G2 | A faithful encoding | A class, one instance per connected result type, with the encoding and four laws: it is injective; every total source value of the type is the encoding of something; the encoding of every ordinary result is a total source value; and it preserves constructors, so that each constructor of the result type is sent to the source constructor of the same meaning. Instances for the bit type and for numbers. |
 | G3 | Other pairings | A theorem about a hand-written term or another encoding registers under a separate kind, shown by `#logic_capabilities` as *paired with a supplied specification*, with the term and the encoding printed. An explicit route stays for a hand-proved equivalence: a theorem `Obs e v ↔ Obs (source% q) v` lets a pairing with `e` and the registered encoding count as `source`. |
 | G4 | Existing registrations | `e1b`, `e2b`, `e3` use S1's trees, which `x1_*` prove equal to `source%`: re-register them as `source` through that equality. `e1p` and `e5` likewise, through their extraction equalities. None may silently lose the capability. |
 | G5 | Numbers | A source type of natural numbers with `zero`, `succ` and a case construct. Values are partial: bottom, zero, or the successor of a partial value. |
@@ -58,6 +61,7 @@ As in `doc/TASK-S1.md` and `doc/TASK-S2.md`. `CleapSource` imports only Lean cor
 | C2 | Negative fixture: for a query with both bit answers, the theorem with the term `zero` and a constant encoding is true (prove it) and is refused as `source` | Required |
 | C3 | Negative fixture: an unrelated source tree with the same observations is refused as `source` without an equivalence theorem, and accepted with one (G3) | Required |
 | C4 | G4: the five existing queries keep `source` | Required |
+| C5 | Negative fixture: the encoding that swaps the two bits is injective, onto and total (prove it), and is refused because it doesn't preserve constructors | Required |
 
 **Source layer (S3.1, S3.2).** Each example in both directions.
 
@@ -91,7 +95,7 @@ As in `doc/TASK-S1.md` and `doc/TASK-S2.md`. `CleapSource` imports only Lean cor
 ## Acceptance criteria
 
 - [ ] Every check of `doc/CHECKS.md` passes, including the source dependency check; axioms pinned.
-- [ ] S3.0: C1–C4. `#logic_capabilities` output for the fixtures is pinned.
+- [ ] S3.0: C1–C5. `#logic_capabilities` output for the fixtures is pinned.
 - [ ] S3.1 and S3.2: U1–U8, R1–R3, N3, N4.
 - [ ] S3.3: X1, B1–B3, M4, or a report of exactly what is proved.
 - [ ] `doc/TRACE.md` gains section 24. `doc/reports/REPORT-S3.md` is written.
