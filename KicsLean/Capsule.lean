@@ -192,9 +192,10 @@ def readAll {α β : Type} [Semantics α β] [GroundRead α β] : List (Answer �
     | _, _ => none
 
 /-- **The ground answers of an exhaustive run**, one per reported answer, in search order;
-`none` unless the run is exhaustive and every answer is ground. This list is internal: the
-capsule exposes it only as a set (`capsule`), and only the count gate exposes it as a bag
-(`capsuleCounted`, TASK-C2c M2). -/
+`none` unless the run is exhaustive and every answer is ground. This is the search's own
+output (as `P.search` is), not a capsule observation: D33's restriction is on the capsule
+interface, which exposes it as a set (`capsule`), or as a bag behind the count gate
+(`capsuleCounted`, TASK-C2c M2). Lean code that holds `P` can always count its answers. -/
 def groundAnswers {α β : Type} [Normalize α] [ApproxOrder α] [Semantics α β] [GroundRead α β]
     (P : Refining α) (k : Nat) (budget : Nat := defaultBudget) : Option (List β) :=
   let r := P.search k budget

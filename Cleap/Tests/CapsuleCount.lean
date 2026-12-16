@@ -254,7 +254,7 @@ count_gate unusedFree := unusedFree_holeFree
 
 -- **R5**: refused, naming the callee.
 /--
-error: count gate: `Cleap.Tests.CapsuleCount.callsFree` is refused: `free` occurs in `Cleap.Tests.CapsuleCount.pickFree`, a tier 1 definition `Cleap.Tests.CapsuleCount.callsFree` calls. A counted capsule needs a query whose source, and the source of every tier 1 definition it calls, has no `free`, used or not (TASK-C2c M3)
+error: count gate: `Cleap.Tests.CapsuleCount.callsFree` is refused: `free` occurs in `Cleap.Tests.CapsuleCount.pickFree`, a definition `Cleap.Tests.CapsuleCount.callsFree` calls. A counted capsule needs a query whose source, and the source of every tier 1 definition it calls, has no `free`, used or not (TASK-C2c M3)
 -/
 #guard_msgs in
 count_gate callsFree := fun _ => .zero
@@ -269,6 +269,28 @@ is not a bundle of `Cleap.Tests.CapsuleCount.zeroC`: its run is not definitional
 #guard_msgs in
 count_gate zeroC for zero2.R := zero2_holeFree
 
+/-- A plain definition that hides a `free`, and a query that uses it. The lift accepts the
+wrapper as an existing definition, so the walk must look inside plain definitions too. -/
+noncomputable def myFree : N := Logic.free
+
+-- The query is declared and checked inside `withoutModifyingEnv`: its generated code can't be
+-- compiled (it calls a noncomputable definition) and fails the generated-code audit (it needs
+-- `Classical.choice` through `Logic.free`), a second defence. The lift and the skeleton are
+-- still declared, which is what the source check sees. **R5, through a wrapper**: refused,
+-- naming the plain definition.
+/--
+error: count gate: `Cleap.Tests.CapsuleCount.viaWrapper` is refused: `free` occurs in `Cleap.Tests.CapsuleCount.myFree`, a definition `Cleap.Tests.CapsuleCount.viaWrapper` calls. A counted capsule needs a query whose source, and the source of every tier 1 definition it calls, has no `free`, used or not (TASK-C2c M3)
+---
+error: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'myFree', which is 'noncomputable'
+-/
+#guard_msgs in
+set_option hygiene false in
+run_cmd do
+  let env ← Lean.getEnv
+  Lean.Elab.Command.elabCommand (← `(@[logic] def viaWrapper : N := myFree))
+  Lean.Elab.Command.elabCommand (← `(count_gate viaWrapper := fun _ => .zero))
+  Lean.setEnv env
+
 /-! ## The capability report (M4: checked by the generator) -/
 
 /--
@@ -281,7 +303,7 @@ info: Cleap.Tests.Exhibits.zero2
 
 /--
 info: Cleap.Tests.CapsuleCount.callsFree
-  count gate: count gate: `Cleap.Tests.CapsuleCount.callsFree` is refused: `free` occurs in `Cleap.Tests.CapsuleCount.pickFree`, a tier 1 definition `Cleap.Tests.CapsuleCount.callsFree` calls. A counted capsule needs a query whose source, and the source of every tier 1 definition it calls, has no `free`, used or not (TASK-C2c M3)
+  count gate: count gate: `Cleap.Tests.CapsuleCount.callsFree` is refused: `free` occurs in `Cleap.Tests.CapsuleCount.pickFree`, a definition `Cleap.Tests.CapsuleCount.callsFree` calls. A counted capsule needs a query whose source, and the source of every tier 1 definition it calls, has no `free`, used or not (TASK-C2c M3)
   definitions checked: [Cleap.Tests.CapsuleCount.callsFree, Cleap.Tests.CapsuleCount.pickFree]
   gate: not declared
 -/
@@ -419,12 +441,17 @@ end Provenance
 A private constructor does not stop the `constructor` tactic. The audit finds a gate made that
 way; the fixture below is the one it must find. -/
 
+/-- A gate obtained by definitional equality: `unusedFree` (refused, R4) and `unused` compile
+to the same program, so `unused`'s gate type-checks as `unusedFree`'s. The kernel sees only the
+program; M3 is a property of the source. The audit must report it. -/
+theorem transportFixture : KicsLean.CountGate unusedFree.R := unused.countGate
+
 /-- A gate made by hand, bypassing the source check: what the audit must report. -/
 theorem bypassFixture (P : KicsLean.Refining N.L) (h : HoleFreeRuns P) : KicsLean.CountGate P := by
   constructor; exact h
 
 /--
-info: count gate audit: 5 gates declared by `count_gate`; made without it: [Cleap.Tests.CapsuleCount.bypassFixture]
+info: count gate audit: 5 gates declared by `count_gate`; made without it: [Cleap.Tests.CapsuleCount.bypassFixture, Cleap.Tests.CapsuleCount.transportFixture]
 -/
 #guard_msgs in #count_gate_audit
 

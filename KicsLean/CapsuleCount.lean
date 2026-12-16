@@ -2,20 +2,23 @@ import KicsLean.Capsule
 import KicsLean.Proofs
 
 /-!
-# Counted capsules (step C2b)
+# Counted capsules (steps C2b, C2c)
 
-doc/TASK-C2.md (C2b); doc/REVIEW-D23-25.md question 2 (accepted: counts only for ground inner
+doc/TASK-C2.md (C2b); doc/TASK-C2c.md; doc/REVIEW-D23-25.md question 2 (accepted: counts only for ground inner
 computations with no variables); doc/REVIEW-39-53.md §5 (the five-row table, the test oracle);
 doc/DESIGN.md D24, D33, Q22.
 
-C2a's capsule observes sets. This module adds **multiplicity** (`size`, `count`) and an
-order-independent **fold**, and gates them by typing:
+The set-level capsule observes sets (`MemSet`). This module adds **multiplicity** (`size`,
+`count`) and an order-independent **fold**, on `CountedBag`, a bag (lists up to permutation)
+reached only through a gate:
 
-* **The gate.** `VarFree P` says that every run of the inner program is built without holes
-  and without guards (`HoleFree`): the inner computation has no logic variables, so no answer
-  comes from narrowing one. A `CountedBag` has a private constructor, and the only way to get
-  one is `capsuleCounted P h k budget` with `h : VarFree P`. A capsule of a program with
-  variables (C2a's `capsule`) has no count to call.
+* **The gate (C2c).** `capsuleCounted P g k budget` needs `g : CountGate P`. A gate is declared
+  by the command `count_gate q := h` (`Cleap/Meta/CountGate.lean`) after a check of the
+  **source** of `q`: no `free` in `q` or in any tier 1 definition it calls (M3). The kernel
+  checks nothing about the source: the gate is a proposition about the compiled program, so it
+  is enforced by the command plus an audit of every mention of `CountGate`
+  (`#count_gate_audit`, M4). The gate carries `HoleFreeRuns P` (C2b's `VarFree`), necessary but
+  not sufficient (`narrow_holeFree`, G1).
 * **What is counted.** A counted capsule holds one entry per answer of the exhaustive inner
   search, and the search reports each decision path once (D23). For a program without
   variables, a decision path is a selection of arms of the choices the value demands. This is
@@ -205,7 +208,7 @@ end CountedBag
 /-! ## The gate (step C2c, M3–M6)
 
 A counted capsule needs a `CountGate P`. Its constructor is private, so it is made only here and
-by the count-gate elaborator `countGate% q h` (`Cleap/Meta/CountGate.lean`), which checks the
+by the command `count_gate q := h` (`Cleap/Meta/CountGate.lean`), which checks the
 **source** of the logic definition `q` (M3: no `free` in `q` or in any tier 1 logic definition
 it calls, transitively, used or not) and records the result. That check is done by a trusted
 metaprogram, not proved (M4). The gate also carries `HoleFreeRuns P`, the old term-level
@@ -255,9 +258,11 @@ theorem narrow_holeFree (i : ID) : N.L.NoVar (Bool.L.narrow i fun _ => N.L.zero)
     · exact .zero
     · exact .fail
 
-/-- **The count gate** (M3–M5). The constructor is private: a gate is made only by the
-count-gate elaborator (`Cleap/Meta/CountGate.lean`), after a source check by a trusted
-metaprogram (M4). The preferred design (M5, L23) replaces that check by a kernel-checked
+/-- **The count gate** (M3–M5). The constructor is private, which stops `⟨h⟩` and the name
+`CountGate.mk` elsewhere but not the `constructor` tactic, and a gate of one program is a gate
+of every program definitionally equal to it. So the seal is the `count_gate` command, after a
+source check by a trusted metaprogram (M4), plus `#count_gate_audit`, which lists every other
+declaration that mentions `CountGate`. The preferred design (M5, L23) replaces that check by a kernel-checked
 provenance invariant once generated programs have a sort context (step P1). -/
 structure CountGate {α : Type} [ApproxOrder α] [HoleFree α] (P : Refining α) : Prop where
   private mk ::
@@ -315,7 +320,8 @@ variable {α β : Type} [Normalize α] [ApproxOrder α] [Semantics α β] [Groun
 
 /-- **The counted capsule of a closed inner query without variables**: the bag of the ground
 answers of an exhaustive run (`groundAnswers`, one entry per reported answer). The gate `_g` is
-not inspected; it can't be had without the source check (M4). -/
+not inspected. A gate is declared only by `count_gate`, after the source check; any other
+mention of `CountGate` in the package is reported by `#count_gate_audit` (M4). -/
 def capsuleCounted (P : Refining α) (_g : CountGate P) (k : Nat) (budget : Nat := defaultBudget) :
     CountedCapsule β :=
   match groundAnswers P k budget with

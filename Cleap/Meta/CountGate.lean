@@ -27,10 +27,16 @@ is private to `KicsLean/CapsuleCount.lean`. This module is the only other place 
   only when `P.run` is definitionally the program of `q` (`Cleap.Meta.programOf`).
 * **`#count_gate q`** reports the gate as a capability row: *checked by the generator*, not
   proved (M4). `#logic_capabilities` (`Cleap/Meta/Capability.lean`) is outside this step's files.
-* **`#count_gate_audit`** lists every declaration of the package whose value or type uses the
-  gate's constructor and is neither in `KicsLean/CapsuleCount.lean` nor declared by
-  `count_gate`. A private constructor does not stop the `constructor` tactic (tested), so this
-  audit is what catches a gate made by hand. The tests pin its output.
+* **`#count_gate_audit`** lists every declaration of the package whose value or type mentions
+  `KicsLean.CountGate` or one of its constants and is neither in `KicsLean/CapsuleCount.lean`
+  nor declared by `count_gate`. A private constructor does not stop the `constructor` tactic,
+  and a gate of one program is a gate of every program definitionally equal to it (both
+  tested), so this audit is what enforces M3 beyond the command. The tests pin its output. It
+  also lists a legitimate generic lemma that takes a gate as a hypothesis: none exists outside
+  `KicsLean/CapsuleCount.lean` today, and one should be added there.
+* **Parameters.** `count_gate q := h` for a query with parameters declares one gate for every
+  argument. That is sound because the parameters of `q.R` are plain Lean values (embedded
+  source arguments), which add no logic variable.
 
 The check trusts this metaprogram (M4). The preferred design (M5, L23) is a kernel-checked
 provenance invariant: every choice ID of a run is a program choice site of the program's sort
@@ -63,7 +69,39 @@ known arguments, with no logic variable of their own. -/
 def entersWalk (env : Environment) (c : Name) : Bool :=
   skelRoot.isPrefixOf c || (findIn tierExt env c).any (· == .narrowing)
 
-/-- **The source check (M3)**: walk the skeleton of `q` and everything tier 1 it refers to. -/
+/-- The modules of Lean itself, which the walks skip. -/
+def isLeanModule (m : Name) : Bool :=
+  [`Init, `Std, `Lean, `Lake].contains m.getRoot
+
+/-- Whether `c` is declared by Lean itself. -/
+def isLeanConst (env : Environment) (c : Name) : Bool :=
+  match env.getModuleIdxFor? c with
+  | some i => isLeanModule env.header.moduleNames[i.toNat]!
+  | none => false
+
+/-- Whether a plain definition outside Lean itself reaches `Logic.free` through the
+definitions it uses (Fable's review: a wrapper `def myFree := Logic.free`). `fuel` bounds the
+walk by the number of constants visited. -/
+def reachesFree (env : Environment) (start : Name) : Bool := Id.run do
+  let mut todo : Array Name := #[start]
+  let mut seen : NameSet := ({} : NameSet).insert start
+  let mut fuel := 100000
+  while todo.size > 0 do
+    if fuel == 0 then return true
+    fuel := fuel - 1
+    let c := todo.back!
+    todo := todo.pop
+    if c == ``Logic.free then return true
+    let some ci := env.find? c | continue
+    let uses := ci.value?.map (·.getUsedConstants) |>.getD #[]
+    for u in uses do
+      if !seen.contains u && !isLeanConst env u then
+        seen := seen.insert u
+        todo := todo.push u
+  return false
+
+/-- **The source check (M3)**: walk the skeleton of `q` and everything tier 1 it refers to; a
+plain definition it refers to must not reach `free` either. -/
 def checkSource (env : Environment) (q : Name) : Except MessageData GateRecord := do
   let some skel := findIn skeletonExt env q
     | throw m!"count gate: `{q}` is not a logic definition (it has no skeleton)"
@@ -84,9 +122,13 @@ def checkSource (env : Environment) (q : Name) : Except MessageData GateRecord :
       let owner := if isAux then publicName env (c.getPrefix) else shown
       unless frees.contains owner do frees := frees.push owner
     for u in uses do
-      if !seen.contains u && entersWalk env u then
-        seen := seen.insert u
+      if seen.contains u then continue
+      seen := seen.insert u
+      if entersWalk env u then
         todo := todo.push u
+      else if u != ``Logic.free && !isLeanConst env u && reachesFree env u then
+        -- A plain definition that hides a `free` is reported by its own name.
+        unless frees.contains u do frees := frees.push u
   return { passed := frees.isEmpty, frees, checked }
 
 /-- The record of `q`, computed and recorded at the first request (M4). -/
@@ -101,7 +143,7 @@ def gateRecord (q : Name) : CoreM GateRecord := do
 /-- The refusal message (R3–R5). -/
 def refusal (q : Name) (r : GateRecord) : MessageData :=
   let where_ := r.frees.toList.map fun f =>
-    if f == q then m!"`free` occurs in `{f}`" else m!"`free` occurs in `{f}`, a tier 1 definition `{q}` calls"
+    if f == q then m!"`free` occurs in `{f}`" else m!"`free` occurs in `{f}`, a definition `{q}` calls"
   m!"count gate: `{q}` is refused: {MessageData.joinSep where_ "; "}. A counted capsule needs a \
     query whose source, and the source of every tier 1 definition it calls, has no `free`, \
     used or not (TASK-C2c M3)"
@@ -185,17 +227,23 @@ def elabCountGateReport : CommandElab := fun stx => do
     else refusal q r
   let decl := match findIn gateDeclExt env q with
     | some d => m!"declared: `{d}`"
-    | none => m!"not declared"
+    | none =>
+      if env.contains (q ++ `R) then m!"not declared"
+      else m!"not declared; `{q}` has no generated bundle `{q ++ `R}`"
   logInfo m!"{q}\n  count gate: {outcome}\n  definitions checked: {r.checked.toList}\n  gate: {decl}"
 
-/-- The modules of Lean itself, which the audit skips. -/
-def isLeanModule (m : Name) : Bool :=
-  [`Init, `Std, `Lean, `Lake].contains m.getRoot
+/-- Whether `c` is `KicsLean.CountGate` or one of its constants (constructor, projection,
+recursor), whatever their privacy. -/
+def isGateConst (c : Name) : Bool :=
+  (privateToUserName? c |>.getD c) |> fun u => u == ``KicsLean.CountGate || (``KicsLean.CountGate).isPrefixOf u
 
-/-- **The gate audit**: declarations that use the gate's constructor without `count_gate`. -/
+/-- **The gate audit** (Fable's review): every declaration outside `KicsLean.CapsuleCount` that
+mentions the gate at all, in its type or value, and is not declared by `count_gate`. Mentions,
+not only the constructor: a gate of `unused.R` is a gate of `unusedFree.R` by definitional
+equality, and a transport or an ascription mentions the gate's type. A declaration that wraps
+the name is itself listed, so aliasing doesn't hide one. -/
 def gateBypasses : MetaM (Array Name) := do
   let env ← getEnv
-  let ctor ← gateCtor
   let declared := (gateDeclExt.getState env).toList.map (·.2)
   let home := `KicsLean.CapsuleCount
   let mut out := #[]
@@ -205,7 +253,7 @@ def gateBypasses : MetaM (Array Name) := do
       if isLeanModule m || m == home then continue
     if declared.contains n then continue
     let uses := ci.type.getUsedConstants ++ (ci.value?.map (·.getUsedConstants) |>.getD #[])
-    if uses.contains ctor then out := out.push n
+    if uses.any isGateConst then out := out.push n
   return out.qsort (·.toString < ·.toString)
 
 /-- `#count_gate_audit`: the gates declared by `count_gate`, and every bypass. -/
@@ -215,6 +263,6 @@ syntax (name := countGateAudit) "#count_gate_audit" : command
 def elabCountGateAudit : CommandElab := fun _ => do
   let bypasses ← liftTermElabM gateBypasses
   let n := (gateDeclExt.getState (← getEnv)).size
-  logInfo m!"count gate audit: {n} gates declared by `count_gate`; made without it: {bypasses.toList}"
+  logInfo m!"count gate audit: {n} gates declared by `count_gate`; made without it: [{", ".intercalate (bypasses.toList.map toString)}]"
 
 end Cleap.Meta

@@ -539,7 +539,11 @@ Revises section 25's rows P1 and C2b G1 (`doc/REVIEW-55-61.md`, #58–59).
 | M2, Q3: the permutation quotient only behind `CountedBag`; `forget` commutes with evaluation | D24, D33 | `KicsLean/CapsuleCount.lean` (`Bag`, `Bag.toMemSet`, `CountedBag.forget`, `groundAnswers`, `forget_capsuleCounted`, `capsuleCounted_count`) |
 | Q4: counts stable across fuel; count laws | L2, D33 | `groundAnswers_stable`, `capsule_stable`, `capsuleCounted_stable`, `CountedBag.count_pos_iff`, `CountedBag.size_eq_zero_iff`; `replay`, `folds` |
 | M3, M4: the count gate is a property of the source, checked by a trusted metaprogram and recorded | L18, L20, L22, D33, Q22 | `Cleap/Meta/CountGate.lean` (`checkSource`, `countGateExt`, `count_gate`, `#count_gate`); R3–R5 refusals and the report, pinned (`Cleap/Tests/CapsuleCount.lean`) |
-| M4: no gate is made without the source check | L20, D29 | `CountGate` (private constructor) and `#count_gate_audit`, pinned in `Cleap/Tests/CapsuleCount.lean` and `Cleap/Tests/Audit.lean`, with the fixture `bypassFixture` |
+| M4: no gate is made without the source check | L20, D29 | `CountGate` (private constructor) and `#count_gate_audit` (every mention of the gate), pinned in `Cleap/Tests/CapsuleCount.lean` and `Cleap/Tests/Audit.lean`, with the fixtures `bypassFixture` (the `constructor` tactic) and `transportFixture` (definitional equality of programs) |
+| M3: the walk sees `free` hidden in a plain definition | L20, D33 | `reachesFree`; the refusal of `viaWrapper` (`Cleap/Tests/CapsuleCount.lean`) |
+| The gate audit as a rule of `lake exe audit` | L20, D29 | Open: when `Audit/Main.lean` is next changed |
+| Rows 4, 5 and the shared extra through `count_gate` | D28, D33 | Open: when generated products get a `Refining` bundle |
+| A `count` row in `#logic_capabilities` | L22 | Open: after S3 (`Cleap/Meta/Capability.lean`) |
 | M6, G1: the term-level condition is necessary, not sufficient | D33 | `HoleFreeRuns` (was `VarFree`), the field `CountGate.holeFree`; `narrow_holeFree`; `boolZero_two` |
 | R6, R7: the five rows and the parallel rows unchanged | D33, L7 | `row_zero`, `row_zero2`, `row_unused` (gated); `row_shared`, `row_two`, `extra_sameArms` (ground answer list); `extra_outer`; `rows_parallel` (`Cleap/Tests/Parallel.lean`) |
 | M5, G2 (optional): the provenance invariant on hand-built programs | L23, D28, D33 | `Prov`, `Provenance`, `Prov.noVar`, `zeroOrZero_provenance`, `boolZeroShape_not_provenance`, `boolZeroShape_mislabelled` (`Cleap/Tests/CapsuleCount.lean`) |
