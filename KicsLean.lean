@@ -37,3 +37,9 @@ import KicsLean.RigidMono
 import KicsLean.GoodGeneric
 import KicsLean.RigidGood
 import KicsLean.MonoSem
+import KicsLean.Fair
+import KicsLean.FairSound
+import KicsLean.Levels
+import KicsLean.FairDiscovery
+import KicsLean.Cost
+import KicsLean.DepthFirst
