@@ -125,6 +125,7 @@ inductive Pair.L.Scoped : Scope → Pair.L α β → Prop
       Pair.L.Scoped Γ x → Pair.L.Scoped Γ (.guard g c x)
   | cut {Γ : Scope} : Pair.L.Scoped Γ .cut
 
+omit [NonDet α] [NonDet β] in
 theorem Pair.L.Good.scoped {Γ : Scope} {t : Pair.L α β} (h : Pair.L.Good Γ t) :
     Pair.L.Scoped Γ t := by
   induction h with

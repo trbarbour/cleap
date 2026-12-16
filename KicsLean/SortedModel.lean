@@ -89,9 +89,9 @@ theorem canon_arg_undecided (hD : D.WellScoped) {i : ID} (hl : D.lookup (D.canon
   rw [canon_arg]
   simp [canonLook, hn]
 
-/-- **Z9.** The sorted model of a compatible well-scoped map is coherent and satisfies the
-map. -/
-theorem smodel_coherent_sat (hD : D.WellScoped) (hC : Compatible Γ D) :
+/-- **Z9.** The sorted model of a well-scoped map is coherent and satisfies the map: neither
+needs compatibility, which only sortedness (`sbuild_sorted`) uses. -/
+theorem smodel_coherent_sat (hD : D.WellScoped) :
     Coherent (smodel Γ D) ∧ (smodel Γ D ⊨ D) := by
   obtain ⟨r₀, hr₀⟩ := hD.acyclic
   obtain ⟨r, hr, hb⟩ := exists_bounded_rank hr₀
@@ -210,7 +210,7 @@ theorem smodel_spec (hD : D.WellScoped) (hC : Compatible Γ D) :
     Coherent (smodel Γ D) ∧ (smodel Γ D ⊨ D) ∧ Sorted Γ (smodel Γ D) := by
   obtain ⟨r₀, hr₀⟩ := hD.acyclic
   obtain ⟨r, hr, hb⟩ := exists_bounded_rank hr₀
-  refine ⟨(smodel_coherent_sat hD hC).1, (smodel_coherent_sat hD hC).2, ?_⟩
+  refine ⟨(smodel_coherent_sat hD).1, (smodel_coherent_sat hD).2, ?_⟩
   intro i s hs
   exact sbuild_sorted hD hC hr hb (D.length + 1) i s (by have := hb (D.canon i); omega) hs
 
@@ -294,36 +294,28 @@ theorem encode_decode : ∀ (s : Srt) (g : GTerm), hasSort s g = Bool.true →
     obtain ⟨v', hv', he'⟩ := encode_decode b g' h.2
     exact ⟨mk v v', by simp [decode, hv, hv'], by simp [encode, he, he']⟩
 
+/-- A successful decode is an encoding. -/
+theorem decode_spec : ∀ (s : Srt) (g : GTerm) (v : IVal s), decode s g = some v → g = v.encode
+  | .nat, .app 0 [], v, h => by simp [decode] at h; subst h; rfl
+  | .nat, .app 1 [g], v, h => by
+    simp only [decode, Option.map_eq_some_iff] at h
+    obtain ⟨w, hw, rfl⟩ := h
+    simp [encode, decode_spec .nat g w hw]
+  | .bool, .app 0 [], v, h => by simp [decode] at h; subst h; rfl
+  | .bool, .app 1 [], v, h => by simp [decode] at h; subst h; rfl
+  | .prod a b, .app 0 [g, g'], v, h => by
+    simp only [decode, Option.bind_eq_bind, Option.pure_def, Option.bind_eq_some_iff,
+      Option.some.injEq] at h
+    obtain ⟨w, hw, w', hw', rfl⟩ := h
+    simp [encode, decode_spec a g w hw, decode_spec b g' w' hw']
+
 /-- Off the image, decoding fails. -/
 theorem decode_none (s : Srt) (g : GTerm) (h : hasSort s g = Bool.false) : decode s g = none := by
   cases hd : decode s g with
   | none => rfl
   | some v =>
-    exfalso
-    have : g = v.encode := by
-      have h2 := decode_encode v
-      -- `decode` is injective on its image: decode both and compare encodings.
-      obtain ⟨w, hw, he⟩ := encode_decode s v.encode (hasSort_encode v)
-      rw [h2] at hw; cases hw
-      clear h2 he
-      exact (decode_spec s g v hd)
-    rw [this, hasSort_encode] at h
+    rw [decode_spec s g v hd, hasSort_encode] at h
     cases h
-where
-  /-- A successful decode is an encoding. -/
-  decode_spec : ∀ (s : Srt) (g : GTerm) (v : IVal s), decode s g = some v → g = v.encode
-    | .nat, .app 0 [], v, h => by simp [decode] at h; subst h; rfl
-    | .nat, .app 1 [g], v, h => by
-      simp only [decode, Option.map_eq_some_iff] at h
-      obtain ⟨w, hw, rfl⟩ := h
-      simp [encode, decode_spec .nat g w hw]
-    | .bool, .app 0 [], v, h => by simp [decode] at h; subst h; rfl
-    | .bool, .app 1 [], v, h => by simp [decode] at h; subst h; rfl
-    | .prod a b, .app 0 [g, g'], v, h => by
-      simp only [decode, Option.bind_eq_bind, Option.pure_def, Option.bind_eq_some_iff,
-        Option.some.injEq] at h
-      obtain ⟨w, hw, w', hw', rfl⟩ := h
-      simp [encode, decode_spec a g w hw, decode_spec b g' w' hw']
 
 end IVal
 
