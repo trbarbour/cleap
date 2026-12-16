@@ -4,6 +4,7 @@ import KicsLean.RigidMono
 import KicsLean.GoodGeneric
 import KicsLean.Goodness
 import KicsLean.RigidGood
+import KicsLean.MonoSem
 
 /-!
 # Cleap.Meta.Connect: generated types on the verified runtime (TASK-3i I1, decision J1)
@@ -420,6 +421,10 @@ def connectType (t : Name) (r : RefShape) (ctors : List (Name × Nat)) : Command
     unfold $(id `narrow):ident
     exact KicsLean.MonoTarget.choice_le fun j => by
       split <;> first | exact $hn:ident _ | exact KicsLean.MonoTarget.fail_le))
+  -- Values survive refinement (TASK-E1, E1.4, K7), by transport.
+  elabCommand (← `(command| instance $(mkIdent (n `instMonoSem)):ident : KicsLean.MonoSem $LT $TT :=
+    KicsLean.MonoSem.transport $(id `toRef) (fun h => $(id `toRef_mono) h) $(id `ofVal)
+      (fun _ _ => rfl)))
   let mut monoLemmas : Array Name := #[n `approx_refl, n `toRef_mono, n `ofRef_mono, n `narrow_mono]
   if let some um := r.unifyMono then
     elabCommand (← `(command| theorem $(mkIdent (n `unify_mono)):ident (s : KicsLean.Supply)
@@ -433,7 +438,7 @@ def connectType (t : Name) (r : RefShape) (ctors : List (Name × Nat)) : Command
     `instApproxOrder, `instUnify, `instKnown, `instEmbed].map n)
   recordGeneratedProofs (#[`ofRef_toRef, `toRef_ofRef, `ofVal_toVal, `toVal_ofVal, `refIso,
     `valIso, `instAgrees, `instCompletes, `instLawfulProbe, `narrow_eq, `toRef_narrow,
-    `instMonoTarget, `embed_toRef, `instApproxRefl, `instKnownMono].map n ++ monoLemmas)
+    `instMonoTarget, `embed_toRef, `instApproxRefl, `instKnownMono, `instMonoSem].map n ++ monoLemmas)
   modifyEnv fun env => connectionExt.addEntry env (t, {
     ref := r.ref, val := r.val, toRef := n `toRef, ofRef := n `ofRef, refIso := n `refIso,
     valIso := n `valIso, approx := n `Approx, monoLemmas, goodLemmas })
@@ -444,7 +449,7 @@ def connectionSuffixes : List Name :=
    `refMaps, `refIso, `valIso, `instNormalize, `instSemantics, `instApproxOrder, `instUnify,
    `instAgrees, `instCompletes, `instLawfulProbe, `narrow_eq, `toRef_narrow, `Approx,
    `approx_refl, `toRef_mono, `ofRef_mono, `instMonoTarget, `narrow_mono, `unify_mono,
-   `instKnown, `instEmbed, `embed_toRef, `instApproxRefl, `instKnownMono]
+   `instKnown, `instEmbed, `embed_toRef, `instApproxRefl, `instKnownMono, `instMonoSem]
 
 
 /-! ## Search without proofs: a generated `Normalize` for unconnected types (TASK-3i I6)

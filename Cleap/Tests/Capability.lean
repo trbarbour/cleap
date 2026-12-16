@@ -32,14 +32,31 @@ info: Cleap.Tests.Constraints.q:
 
 /--
 info: Cleap.Tests.SumTo.sumTo:
-  iterates: unsupported: a definition with parameters has no `R` yet (doc/TASK-E1.md, E1.4)
-  good: unsupported: a definition with parameters has no program
-  exact: unsupported: needs `iterates` and `good`
+  iterates: proved by Cleap.Tests.SumTo.sumTo.R (Refining.refines, for every argument); axioms: none
+  good: proved by Cleap.Tests.SumTo.sumTo.R.good (generated, for every argument); axioms: propext + Quot.sound
+  exact: proved by KicsLean.Capability.exact_of (iterates, good), for every argument; axioms: propext + Quot.sound
   source: unsupported: no paired source theorem (step S2's bridge)
   rigid callees: none
-  axioms of Cleap.Tests.SumTo.sumTo.L: none; computational: none
+  axioms of Cleap.Tests.SumTo.sumTo.R: none; computational: none
 -/
 #guard_msgs in #logic_capabilities SumTo.sumTo
+
+/-- Exactness for `sumTo k`, for every target `k`, from the generated bundle and its goodness
+(E1.4, T4). -/
+example (k : N) (rounds budget : Nat)
+    (hex : ((SumTo.sumTo.R k).search rounds budget).flags.exhaustive = true) :=
+  KicsLean.Capability.exact_of (SumTo.sumTo.R k).refines (SumTo.sumTo.R.good k) rounds budget hex
+
+-- A declaration that merely has the name `f.R` of a definition with parameters is no
+-- evidence: the generated bundle is then not emitted, and the impostor is reported.
+def twice.R (_k : N) : Nat := 0
+
+@[logic] def twice (k : N) : N :=
+  let x : N := free
+  (x =:= k) &> x
+
+/-- info: Cleap.Tests.Capability.twice: iterates internal error, good unsupported, exact unsupported, source unsupported -/
+#guard_msgs in #logic_outcomes twice
 
 -- A rigid callee is listed, and its monotonicity no longer blocks `iterates` (E1.1, T2).
 /--

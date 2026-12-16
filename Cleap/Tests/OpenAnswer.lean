@@ -303,6 +303,15 @@ theorem cyclic_absent (v : N) : ¬ KicsLean.answers cyclic.R.run v :=
   KicsLean.Refining.not_answers_of_empty cyclic.R cyclic_good 4 _ cyclic_search.1
     (List.eq_nil_of_length_eq_zero cyclic_search.2.1) (fun σ _ _ _ h hv => sem_mono σ h hv) v
 
+/-- **T5** (step E1, E1.4). C3 again, with no hypothesis about the type: values survive
+refinement by the generated `MonoSem` instance of `N.L` (`N.L.instMonoSem`), and goodness is
+the generated `cyclic.good`. -/
+theorem cyclic_absent' (v : N) : ¬ KicsLean.answers cyclic.R.run v :=
+  KicsLean.Refining.not_answers_of_empty' cyclic.R cyclic.good 4 _ cyclic_search.1
+    (List.eq_nil_of_length_eq_zero cyclic_search.2.1) v
+
+example : KicsLean.MonoSem N.L N := N.L.instMonoSem
+
 /-- No value is covered by any run of `cyclic`, exhaustive or not (S2 and C3). -/
 theorem cyclic_not_covered (k budget : Nat) (v : N) : ¬ Covers (cyclic.R.search k budget) v :=
   fun h => cyclic_absent v (KicsLean.Refining.answers_of_covers cyclic.R cyclic_good k budget h)
@@ -391,6 +400,9 @@ theorem c5b_exhausts :
 
 /-- info: 'Cleap.Tests.OpenAnswer.cyclic_absent' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms cyclic_absent
+
+/-- info: 'Cleap.Tests.OpenAnswer.cyclic_absent'' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms cyclic_absent'
 
 /-- info: 'Cleap.Tests.OpenAnswer.starved' does not depend on any axioms -/
 #guard_msgs in #print axioms starved

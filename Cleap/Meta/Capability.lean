@@ -20,6 +20,10 @@ Metaprogram module. doc/TASK-E1.md; doc/DESIGN.md L20, L22, D32.
 * `source` (`Cleap.Bridge.SourceLevel`, the bridge's statement): a registered paired theorem,
   else unsupported.
 
+A definition with parameters `q a₁ …` has no single program. Its capabilities hold **for every
+argument**: `iterates` by the generated bundle `q.R a₁ …` (E1.4), `good` by `q.R.good`, both
+checked against the fixed statements for each run `(q.R a₁ …).run`.
+
 The statements are fixed (K1). A proof written by hand is registered with
 `@[logic_capability q cap]`, which checks with `isDefEq` that the theorem states exactly the
 capability for `q`, and rejects anything else (K2). An outcome is `proved`, `unsupported`,
@@ -162,11 +166,37 @@ def classifyReason (why : String) : Outcome :=
     .internalError why
   else .unsupported why
 
+/-- For a definition with parameters `q a₁ …` (TASK-E1, E1.4): whether `q.R` is its bundle
+(each run `(q.R a₁ …).run` is `fun n s => q.L n s (embed a₁) …`, checked by `isDefEq`), and
+whether `q.R.good` states `GoodAtEveryFuel` of every run. A user declaration that merely has
+the name is no evidence. -/
+def paramBundle (q l : Name) : MetaM (Bool × Bool) := do
+  let env ← getEnv
+  unless env.contains (q ++ `R) do return (false, false)
+  try
+    forallTelescopeReducing (← inferType (mkConst (q ++ `R))) fun xs _ => do
+      if xs.isEmpty then return (false, false)
+      let run ← mkAppM ``KicsLean.Refining.run #[mkAppN (mkConst (q ++ `R)) xs]
+      let embs ← xs.mapM fun x => mkAppM ``KicsLean.Embed.embed #[x]
+      let P ← withLocalDeclD `n (mkConst ``Nat) fun n =>
+        withLocalDeclD `s (mkConst ``KicsLean.Supply) fun s =>
+          mkLambdaFVars #[n, s] (mkAppN (mkConst l) (#[n, s] ++ embs))
+      unless ← isDefEq run P do return (false, false)
+      let goodOk ← if env.contains (q ++ `R ++ `good) then
+          try
+            let stmt ← mkForallFVars xs (← mkAppM ``KicsLean.Capability.GoodAtEveryFuel #[run])
+            isDefEq (← inferType (mkConst (q ++ `R ++ `good))) stmt
+          catch _ => pure false
+        else pure false
+      return (true, goodOk)
+  catch _ => return (false, false)
+
 /-- The outcome of each capability of `q`. -/
 def capabilities (q : Name) : MetaM (List (Capability × Outcome)) := do
   let env ← getEnv
   let l ← liftOf q
   let prog ← programOf q
+  let (paramOk, paramGood) ← if prog.isNone then paramBundle q l else pure (false, false)
   let registered (c : Capability) : Option Outcome :=
     (findIn capabilityExt env (c.key q)).map fun t => .proved s!"{t} (registered)" #[t]
   -- A bundle counts only if it is a `Refining` program whose run is this query's program: a
@@ -184,13 +214,13 @@ def capabilities (q : Name) : MetaM (List (Capability × Outcome)) := do
     | some o => o
     | none =>
       if bundleOk then .proved s!"{q ++ `R} (Refining.refines)" #[q ++ `R]
+      else if paramOk then .proved s!"{q ++ `R} (Refining.refines, for every argument)" #[q ++ `R]
       else if env.contains (q ++ `R) then
         .internalError s!"`{q ++ `R}` is not a `Refining` bundle of `{l}`"
       else match findIn noEvidenceExt env l with
         | some why => classifyReason why
         | none =>
-          if prog.isNone then
-            .unsupported "a definition with parameters has no `R` yet (doc/TASK-E1.md, E1.4)"
+          if prog.isNone then .unsupported "a definition with parameters has no bundle `R`"
           else if (findIn monoExt env l).isSome then
             .unsupported "monotone, but takes no supply, so no bundle"
           else .unsupported "no evidence recorded"
@@ -208,15 +238,21 @@ def capabilities (q : Name) : MetaM (List (Capability × Outcome)) := do
     | some o => o
     | none =>
       if generatedGood then .proved s!"{q ++ `good} (generated)" #[q ++ `good]
+      else if paramGood then
+        .proved s!"{q ++ `R ++ `good} (generated, for every argument)" #[q ++ `R ++ `good]
       else match findIn noGoodExt env l with
         | some why => classifyReason why
         | none =>
-          if prog.isNone then .unsupported "a definition with parameters has no program"
+          if prog.isNone then .unsupported "a definition with parameters has no goodness of its bundle"
           else .unsupported "no goodness recorded"
-  let lawful ← match prog with
-    | some P => do
-      let ty ← inferType (mkApp2 P (mkConst ``Nat.zero) (mkConst ``KicsLean.Supply.root))
-      let ty ← whnf ty
+  -- The lifted result type: the type of each run, with or without parameters.
+  let resTy? ← match prog with
+    | some P => some <$> (whnf =<< inferType (mkApp2 P (mkConst ``Nat.zero) (mkConst ``KicsLean.Supply.root)))
+    | none =>
+      if paramOk then forallTelescopeReducing (← inferType (mkConst l)) fun _ r => some <$> whnf r
+      else pure none
+  let lawful ← match resTy? with
+    | some ty => do
       -- A type without an approximation order has no lawful probe either; building the
       -- class application would fail on the missing instance (Codex on PR 45).
       try pure (← synthInstance? (← mkAppOptM ``KicsLean.LawfulProbe #[some ty, none, none])).isSome
@@ -224,7 +260,8 @@ def capabilities (q : Name) : MetaM (List (Capability × Outcome)) := do
     | none => pure false
   let exact : Outcome :=
     if iter.isProved && good.isProved then
-      if lawful then .proved "KicsLean.Capability.exact_of (iterates, good)"
+      if lawful then
+        .proved s!"KicsLean.Capability.exact_of (iterates, good){if paramOk then ", for every argument" else ""}"
         (iter.evidence ++ good.evidence ++ #[``KicsLean.Capability.exact_of])
       else .unsupported "the lifted type has no lawful probe"
     else .unsupported "needs `iterates` and `good`"

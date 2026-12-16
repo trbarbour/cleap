@@ -182,6 +182,32 @@ def goodPlain (lift : Name) : CommandElabM Unit := do
     proofs := proofs.push (base ++ `good)
   recordGeneratedProofs proofs
 
+/-- Goodness of the bundle `f.R` of a definition with parameters (TASK-E1, E1.4), when
+`emitParamBundle` made one and `f.L.good` exists:
+`f.R.good : ∀ a₁ …, KicsLean.Capability.GoodAtEveryFuel (f.R a₁ …).run`, from `f.L.good` at
+the root scope with embedded (hence good) arguments. -/
+def goodParamBundle (lift : Name) : CommandElabM Unit := do
+  let env ← getEnv
+  let base := lift.getPrefix
+  let some (.defnInfo rInfo) := env.find? (base ++ `R) | return
+  unless (findIn goodExt env lift).isSome do return
+  let arity ← liftTermElabM <| forallTelescopeReducing rInfo.type fun xs _ => pure xs.size
+  if arity == 0 then return
+  let res ← liftTermElabM do
+    forallTelescopeReducing (← inferType (← mkConstWithLevelParams lift)) fun _ res => whnf res
+  let some c := goodConnection? env res | return
+  let toRefSW := mkCIdent (c.toRef.getPrefix ++ `toRef_sw)
+  let goodIff := mkCIdent (c.ref ++ `good_iff)
+  let as := (List.range arity).toArray.map fun i => mkIdent (Name.mkSimple s!"a{i}")
+  let embs ← as.mapM fun a => `(KicsLean.embed $a)
+  let hyps ← as.mapM fun a => `(KicsLean.embed_good' $a)
+  atRoot <| elabCommand (← `(command|
+    theorem $(mkIdent (base ++ `R ++ `good)):ident :
+        ∀ $as*, KicsLean.Capability.GoodAtEveryFuel ($(mkCIdent (base ++ `R)) $as*).run :=
+      fun $as* n => ($goodIff).2 ($toRefSW
+        ($(mkCIdent (lift ++ `good)) n KicsLean.Supply.root $embs* [] $hyps*))))
+  recordGeneratedProofs #[base ++ `R ++ `good]
+
 /-- Goodness of a group of units `units` (each with `u.G` and `u.L`), as `evidenceGroup` does
 monotonicity: (1) all bodies at once by induction on the scrutinee's scope predicate `T.L.SW`,
 with the continuations' hypotheses after it, since the scope grows under a choice; (2) the
@@ -317,5 +343,15 @@ def emitGoodness (units : Array Name) (plain : Option Name) (lifts : Array Name)
     setEnv env0
     modify fun st => { st with messages := msgs0 }
     record msg
+  -- Bundles of definitions with parameters (E1.4); a failure leaves the rest in place.
+  for l in lifts do
+    let env1 ← getEnv
+    let msgs1 := (← get).messages
+    try
+      goodParamBundle l
+      if !hadErrors && (← MonadLog.hasErrors) then throwError "the bundle did not elaborate"
+    catch _ =>
+      setEnv env1
+      modify fun st => { st with messages := msgs1 }
 
 end Cleap.Meta

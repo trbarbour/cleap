@@ -365,6 +365,47 @@ register_option logic.evidence.maxHeartbeats : Nat := {
   descr := "heartbeat limit for monotonicity evidence (0: use maxHeartbeats)"
 }
 
+/-- The connected argument types of a lift `f.L : Nat → Supply → A₁.L → … → T.L` with at least
+one argument, as the source types `Aᵢ`; `none` for any other shape (TASK-E1, E1.4). -/
+def paramSources (env : Environment) (ty : Expr) : MetaM (Option (Array Name)) :=
+  forallTelescopeReducing ty fun xs res => do
+    let tys ← xs.mapM fun x => inferType x
+    unless tys.size ≥ 3 && tys[0]!.isConstOf ``Nat && tys[1]!.isConstOf ``KicsLean.Supply do
+      return none
+    unless (connectionOfLifted env (← whnf res)).isSome do return none
+    let mut out := #[]
+    for t in tys[2:] do
+      match (← whnf t).consumeMData with
+      | .const L [] =>
+        if (connectionOfLifted env (.const L [])).isSome then out := out.push L.getPrefix
+        else return none
+      | _ => return none
+    return some out
+
+/-- The bundle of a definition with parameters (TASK-E1, E1.4, T4):
+`f.R (a₁ : A₁) … : Refining T.L := ⟨fun n s => f.L n s (embed a₁) …, …⟩`, refinement from
+`f.L.mono` at equal (reflexively approximated) embedded arguments. -/
+def emitParamBundle (lift : Name) : CommandElabM Unit := do
+  let env ← getEnv
+  unless (findIn monoExt env lift).isSome do return
+  let ty ← liftTermElabM <| inferType (← mkConstWithLevelParams lift)
+  let some srcs ← liftTermElabM <| paramSources env ty | return
+  let resTy ← liftTermElabM <| forallTelescopeReducing ty fun _ res => do
+    withOptions (pp.fullNames.set · true) <| PrettyPrinter.delab (← whnf res)
+  let as := (List.range srcs.size).toArray.map fun i => mkIdent (Name.mkSimple s!"a{i}")
+  let binders ← (as.zip srcs).mapM fun (a, t) =>
+    `(Parser.Term.bracketedBinderF| ($a : $(mkCIdent t)))
+  let embs ← as.mapM fun a => `(KicsLean.embed $a)
+  let mut monoArgs : Array Term := #[]
+  for _ in as do
+    monoArgs := monoArgs ++ #[← `(_), ← `(_), ← `(KicsLean.ApproxRefl.refl _)]
+  let base := lift.getPrefix
+  atRoot <| elabCommand (← `(command|
+    def $(mkIdent (base ++ `R)):ident $binders:bracketedBinder* : KicsLean.Refining $resTy :=
+      ⟨fun n s => $(mkCIdent lift) n s $embs*,
+       fun s h => $(mkCIdent (lift ++ `mono)) _ _ h s $monoArgs*⟩))
+  recordGeneratedProofs #[base ++ `R]
+
 /-- Tries to emit evidence for a lifted group: `units` (with `u.G`, `u.L`), or the plain lift
 `plain`. Restores the environment and records the reason when it fails. -/
 def emitEvidence (units : Array Name) (plain : Option Name) (lifts : Array Name) :
@@ -390,6 +431,16 @@ def emitEvidence (units : Array Name) (plain : Option Name) (lifts : Array Name)
     setEnv env0
     modify fun st => { st with messages := msgs0 }
     record msg
+  -- Bundles of definitions with parameters (E1.4); a failure leaves the evidence in place.
+  for l in lifts do
+    let env1 ← getEnv
+    let msgs1 := (← get).messages
+    try
+      emitParamBundle l
+      if !hadErrors && (← MonadLog.hasErrors) then throwError "the bundle did not elaborate"
+    catch _ =>
+      setEnv env1
+      modify fun st => { st with messages := msgs1 }
 
 /-- `#logic_evidence f.L`: whether the lifted function `f.L` has monotonicity evidence, and
 why not. -/
