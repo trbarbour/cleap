@@ -480,11 +480,16 @@ Revises PR 47 (§18.2). Report: `doc/reports/REPORT-E1-tier2.md`, section "Step 
 | C1b.5, W10, T10: a run of no stages is not exhaustive | L19, D23 | `Flags.noRun`, `startAcc` (`KicsLean/Fair.lean`); `Refining.searchOver_nil`, `Refining.searchOver_ne_nil`, `search_eq_searchOver` (`KicsLean/FairSound.lean`); `t10_no_stages` (`Cleap/Tests/Fairness.lean`) |
 | Report | — | `doc/reports/REPORT-C1b.md` (findings against D36 and W1–W10) |
 
-## 25. Step C2a: capsules at the level of sets (`doc/TASK-C2.md`)
+## 25. Step C2: capsules (`doc/TASK-C2.md`; C2a sets, C2b counts)
 
 | Item (TASK-C2) | Requirements and decisions | Verified by |
 | --- | --- | --- |
 | P1: an abstract bag whose eliminators can't observe order | L18, D24, D33 | `KicsLean/Capsule.lean` (`Bag`, `Bag.isEmpty`, `Bag.member`, `Bag.any`, `Bag.all`, `member_iff`, `isEmpty_iff`, `ofList_perm`); `swapped` (`Cleap/Tests/Capsule.lean`) |
 | P2, P3: decided only at an exhaustive round with ground answers | L2, L4, L5, D24, D36 | `capsule_decided`, `capsule_undecided_of_not_exhaustive`, `capsule_undecided_of_rounds`; `endless_undecided`, `budget_cut`, `positive_undecided` |
 | C1–C3: membership, emptiness and agreement are the denotation's | L4, D24 | `capsule_mem_iff`, `capsule_isEmpty_iff`, `capsule_decided_agree`; `zero_capsules`, `zero2_mem_iff`, `repeated_round`, `outer_choice` |
-| C2b: counts and folds | L18, D33, Q22 | Planned (`doc/TASK-C2.md`) |
+| C2b G1: counts only behind a static no-variables gate | L18, D24, D33, Q22; REVIEW-D23-25 Q2 | `KicsLean/CapsuleCount.lean` (`HoleFree`, `VarFree`, `CountedBag` with a private constructor, `capsuleCounted`); `zero1_not_varFree` (`Cleap/Tests/CapsuleCount.lean`) |
+| C2b G2: size, count and an order-independent fold; D33's law as a special case | L18, D33; TASK-C2 P5 | `perm_foldl`, `rightComm_of`, `CountedBag.fold`, `CountedBag.reduce`, `CountedBag.size`, `CountedBag.count`; `folds` |
+| C2b G3: counts cohere with the set level | D24, D33 | `CountedBag.count_pos_iff`, `CountedBag.size_eq_zero_iff`, `forget_capsuleCounted`, `capsuleCounted_decided` |
+| C2b G4: the bag, counts included, is stable across fuel for the actual schedule | L2, D24; REVIEW-39-53 §5 (questions 4, 5) | `rounds_extend`, `searchRounds_append`, `searchRounds_last`, `Refining.search_stable`, `capsule_stable`, `capsuleCounted_stable`; `replay` |
+| C2b G5: the five-row table of REVIEW-39-53 §5 and its extra cases | D33, Q22 | `row_zero`, `row_zero2`, `row_unused`, `row_shared`, `row_two`, `extra_sameArms`, `extra_outer` |
+| C2b: report | | `doc/reports/REPORT-C2.md` |
