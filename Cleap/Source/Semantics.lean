@@ -16,7 +16,13 @@ with let-rewriting (CRWL style):
 * `failed` has no rule of its own, so it derives only `⊥`;
 * constructors derive themselves; pairs derive their fields independently;
 * a projection demands only the field it returns (the other field may be `⊥`);
-* a case demands only the constructor it inspects.
+* a case demands only the constructor it inspects;
+* (step S3) numbers are like the other constructors, and a case on a successor binds *one*
+  approximation of the predecessor, as `let` does (G5);
+* (S3, G6) an unknown `free` derives **every** approximate value of its type: bound by `let`,
+  it is one value seen at every use (`let_`); unbound, each occurrence is its own unknown;
+* (S3, G7) `a =:= b` derives success (`one`) when `a` and `b` derive one **total** value, and
+  nothing else but `⊥`; `c &> e` derives `v` when `c` derives success and `e` derives `v`.
 
 Choices recorded in `doc/reports/REPORT-S1.md`: the choice rules carry no "non-bottom" side
 condition (S1d says the arm's observation is non-bottom); since `bot` already derives `⊥`
@@ -61,6 +67,20 @@ inductive Derives : {Γ : Ctx} → {a : Ty} → Env Γ → Tm Γ a → Val a →
       Derives ρ s .zero → Derives ρ t v → Derives ρ (.caseBit s t f) v
   | caseOne {Γ : Ctx} {c : Ty} {ρ : Env Γ} {s : Tm Γ .bit} {t f : Tm Γ c} {v : Val c} :
       Derives ρ s .one → Derives ρ f v → Derives ρ (.caseBit s t f) v
+  | nzero {Γ : Ctx} {ρ : Env Γ} : Derives ρ .nzero .nzero
+  | succ {Γ : Ctx} {ρ : Env Γ} {e : Tm Γ .nat} {v : Val .nat} :
+      Derives ρ e v → Derives ρ (.succ e) (.succ v)
+  | caseNZero {Γ : Ctx} {c : Ty} {ρ : Env Γ} {s : Tm Γ .nat} {z : Tm Γ c} {f : Tm (.nat :: Γ) c}
+      {v : Val c} :
+      Derives ρ s .nzero → Derives ρ z v → Derives ρ (.caseNat s z f) v
+  | caseSucc {Γ : Ctx} {c : Ty} {ρ : Env Γ} {s : Tm Γ .nat} {z : Tm Γ c} {f : Tm (.nat :: Γ) c}
+      {u : Val .nat} {v : Val c} :
+      Derives ρ s (.succ u) → Derives (.cons u ρ) f v → Derives ρ (.caseNat s z f) v
+  | free {Γ : Ctx} {a : Ty} {ρ : Env Γ} {v : Val a} : Derives ρ .free v
+  | eq {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e₁ e₂ : Tm Γ a} {w : Val a} :
+      Total w → Derives ρ e₁ w → Derives ρ e₂ w → Derives ρ (.eq e₁ e₂) .one
+  | guard {Γ : Ctx} {a : Ty} {ρ : Env Γ} {c : Tm Γ .bit} {e : Tm Γ a} {v : Val a} :
+      Derives ρ c .one → Derives ρ e v → Derives ρ (.guard c e) v
 
 /-- Observations of a closed expression (S1e): total values derivable in the empty
 environment. There is no fuel and no timeout in this layer, so neither can be an observation. -/
@@ -96,6 +116,25 @@ theorem Derives.mono {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {v : Val a}
   | snd _ ih => intro v' hle; exact .snd (ih (.pair .bot hle))
   | caseZero hs _ _ ih => intro v' hle; exact .caseZero hs (ih hle)
   | caseOne hs _ _ ih => intro v' hle; exact .caseOne hs (ih hle)
+  | nzero =>
+    intro v' hle
+    rcases Le.nzero_iff.mp hle with rfl | rfl
+    · exact .bot
+    · exact .nzero
+  | succ _ ih =>
+    intro v' hle
+    rcases Le.succ_iff.mp hle with rfl | ⟨v'', rfl, h⟩
+    · exact .bot
+    · exact .succ (ih h)
+  | caseNZero hs _ _ ih => intro v' hle; exact .caseNZero hs (ih hle)
+  | caseSucc hs _ _ ih => intro v' hle; exact .caseSucc hs (ih hle)
+  | free => intro v' _; exact .free
+  | eq ht h₁ h₂ =>
+    intro v' hle
+    rcases Le.one_iff.mp hle with rfl | rfl
+    · exact .bot
+    · exact .eq ht h₁ h₂
+  | guard hc _ _ ih => intro v' hle; exact .guard hc (ih hle)
 
 /-! ## Inversion: one equation per term former
 
@@ -208,6 +247,85 @@ theorem caseBit_iff {c : Ty} {s : Tm Γ .bit} {t f : Tm Γ c} {v : Val c} :
     · exact .bot
     · exact .caseZero hs ht
     · exact .caseOne hs hf
+
+theorem nzero_iff {v : Val .nat} : Derives ρ (.nzero : Tm Γ .nat) v ↔ v ⊑ .nzero := by
+  constructor
+  · intro h; cases h <;> constructor
+  · intro h; rcases Le.nzero_iff.mp h with rfl | rfl
+    · exact .bot
+    · exact .nzero
+
+theorem succ_iff {e : Tm Γ .nat} {v : Val .nat} :
+    Derives ρ (.succ e) v ↔ v = .bot ∨ ∃ v', v = .succ v' ∧ Derives ρ e v' := by
+  constructor
+  · intro h
+    cases h with
+    | bot => exact .inl rfl
+    | succ h => exact .inr ⟨_, rfl, h⟩
+  · rintro (rfl | ⟨v', rfl, h⟩)
+    · exact .bot
+    · exact .succ h
+
+theorem succ_succ_iff {e : Tm Γ .nat} {v : Val .nat} :
+    Derives ρ (.succ e) (.succ v) ↔ Derives ρ e v := by
+  rw [succ_iff]
+  constructor
+  · rintro (h | ⟨v', h, h'⟩)
+    · cases h
+    · cases h; exact h'
+  · intro h; exact .inr ⟨_, rfl, h⟩
+
+theorem caseNat_iff {c : Ty} {s : Tm Γ .nat} {z : Tm Γ c} {f : Tm (.nat :: Γ) c} {v : Val c} :
+    Derives ρ (.caseNat s z f) v ↔
+      v = .bot ∨ (Derives ρ s .nzero ∧ Derives ρ z v) ∨
+        ∃ u, Derives ρ s (.succ u) ∧ Derives (.cons u ρ) f v := by
+  constructor
+  · intro h
+    cases h with
+    | bot => exact .inl rfl
+    | caseNZero hs hz => exact .inr (.inl ⟨hs, hz⟩)
+    | caseSucc hs hf => exact .inr (.inr ⟨_, hs, hf⟩)
+  · rintro (rfl | ⟨hs, hz⟩ | ⟨u, hs, hf⟩)
+    · exact .bot
+    · exact .caseNZero hs hz
+    · exact .caseSucc hs hf
+
+/-- An unknown derives every approximate value of its type (G6). -/
+theorem free_iff {a : Ty} {v : Val a} : Derives ρ (.free : Tm Γ a) v ↔ True :=
+  ⟨fun _ => trivial, fun _ => .free⟩
+
+theorem eq_iff {a : Ty} {e₁ e₂ : Tm Γ a} {v : Val .bit} :
+    Derives ρ (.eq e₁ e₂) v ↔
+      v = .bot ∨ (v = .one ∧ ∃ w, Total w ∧ Derives ρ e₁ w ∧ Derives ρ e₂ w) := by
+  constructor
+  · intro h
+    cases h with
+    | bot => exact .inl rfl
+    | eq ht h₁ h₂ => exact .inr ⟨rfl, _, ht, h₁, h₂⟩
+  · rintro (rfl | ⟨rfl, w, ht, h₁, h₂⟩)
+    · exact .bot
+    · exact .eq ht h₁ h₂
+
+/-- Equality succeeds exactly on a common total value (G7). -/
+theorem eq_one_iff {a : Ty} {e₁ e₂ : Tm Γ a} :
+    Derives ρ (.eq e₁ e₂) .one ↔ ∃ w, Total w ∧ Derives ρ e₁ w ∧ Derives ρ e₂ w := by
+  rw [eq_iff]
+  constructor
+  · rintro (h | ⟨_, h⟩)
+    · cases h
+    · exact h
+  · intro h; exact .inr ⟨rfl, h⟩
+
+theorem guard_iff {a : Ty} {c : Tm Γ .bit} {e : Tm Γ a} {v : Val a} :
+    Derives ρ (.guard c e) v ↔ v = .bot ∨ (Derives ρ c .one ∧ Derives ρ e v) := by
+  constructor
+  · intro h
+    cases h with
+    | bot => exact .inl rfl
+    | guard hc he => exact .inr ⟨hc, he⟩
+  · rintro (rfl | ⟨hc, he⟩)
+    · exact .bot
+    · exact .guard hc he
 
 end Derives
 

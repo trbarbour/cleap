@@ -100,11 +100,20 @@ example : Tm [] .bit := source% callsOther
 #guard_msgs in
 example : Tm [] .bit := source% force
 
+/-- Since step S3 `free` is in the fragment (it was rejected here in step S2). -/
 @[logic] def usesFree : Bit := let x : Bit := free; x
 
-/-- error: source%: `free` is not in the fragment (free variables are the next source slice) -/
-#guard_msgs in
-example : Tm [] .bit := source% usesFree
+theorem x1_usesFree : source% usesFree = (.let_ .free v0 : Tm [] .bit) := rfl
+
+deriving instance Lifted for Bool
+
+/-- `=:=` and `&>` at `Bit` (step S3): `let x := free; (x =:= one) &> x`. -/
+@[logic] def guardedBit : Bit :=
+  let x : Bit := free
+  (x =:= Bit.one) &> x
+
+theorem x1_guardedBit : source% guardedBit =
+    (.let_ .free (.guard (.eq v0 .one) v0) : Tm [] .bit) := rfl
 
 /-- error: source%: `Bit.zero` is not a `@[logic]` definition (no `Bit.zero.L`) -/
 #guard_msgs in

@@ -1,0 +1,54 @@
+import Cleap.Bridge.Faithful
+import Cleap.Source.Semantics
+import KicsLean.Meaning
+
+/-!
+# Cleap.Bridge.Statement: the statement of the capability `source` (steps E1 and S3)
+
+doc/TASK-E1.md, E1.0; doc/TASK-S3.md, G1 and G3. `SourceLevel e enc P` says that the source
+term `e` observes exactly the encoded answers of the program `P` (S2's V3).
+
+**What `source` certifies (G1).** Registration (`Cleap.Meta.statementOf`) fixes every argument:
+`e` is `source% q`, the term the reader extracts from `q`'s declaration, and `enc` is
+`Faithful.enc` of the registered encoding of `q`'s result type. A theorem about another term or
+another encoding registers only as `paired` (with a supplied specification), and
+`#logic_capabilities` prints the term and the encoding.
+
+**The explicit route (G3).** A hand-proved equivalence `∀ v, Obs e v ↔ Obs (source% q) v`
+turns a pairing with `e` and the registered encoding into the fixed statement
+(`SourceLevel.of_obs_iff`); the result then registers as `source`.
+
+This module imports only the source layer and the runtime's meaning (`KicsLean.Meaning`), so
+both the bit-valued queries of `Cleap.Bridge.Target` and the open queries of the tests can use
+it.
+-/
+
+namespace Cleap.Bridge
+
+open Cleap.Source (Obs Val Ty Tm)
+
+/-- **Capability `source`.** `e` observes exactly the encoded answers of `P`. -/
+def SourceLevel {α β : Type} [KicsLean.Semantics α β] {a : Ty} (e : Tm [] a) (enc : β → Val a)
+    (P : KicsLean.Program α) : Prop :=
+  ∀ b, Obs e (enc b) ↔ KicsLean.answers P b
+
+/-- **G3, the explicit route.** Two source terms with the same observations pair with the same
+programs. -/
+theorem SourceLevel.of_obs_iff {α β : Type} [KicsLean.Semantics α β] {a : Ty} {e e' : Tm [] a}
+    {enc : β → Val a} {P : KicsLean.Program α} (h : ∀ v, Obs e v ↔ Obs e' v)
+    (hp : SourceLevel e enc P) : SourceLevel e' enc P :=
+  fun b => (h (enc b)).symm.trans (hp b)
+
+/-- With a faithful encoding, `SourceLevel` determines every observation: a total source value
+is an observation iff it encodes an answer. -/
+theorem SourceLevel.obs_iff {α β : Type} [KicsLean.Semantics α β] {a : Ty} [inst : Faithful β a]
+    {e : Tm [] a} {P : KicsLean.Program α} (h : SourceLevel e Faithful.enc P) (v : Val a) :
+    Obs e v ↔ ∃ b, Faithful.enc b = v ∧ KicsLean.answers P b := by
+  constructor
+  · intro hv
+    obtain ⟨b, rfl⟩ := inst.onto hv.1
+    exact ⟨b, rfl, (h b).mp hv⟩
+  · rintro ⟨b, rfl, hb⟩
+    exact (h b).mpr hb
+
+end Cleap.Bridge
