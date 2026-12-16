@@ -56,3 +56,5 @@ import KicsLean.AtomTheory
 import KicsLean.Branch
 import KicsLean.BranchSearch
 import KicsLean.BranchPrune
+import KicsLean.BranchRounds
+import KicsLean.BranchPar
