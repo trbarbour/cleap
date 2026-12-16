@@ -1,5 +1,6 @@
 import Cleap.Source.Semantics
 
+
 /-!
 # Stability under renaming and weakening (step S1, R1 and R2)
 
@@ -95,6 +96,26 @@ theorem Derives.rename_iff {Γ : Ctx} {a : Ty} (e : Tm Γ a) :
       | nil => rfl
       | cons p ts ih => simp only [List.map_cons, linVal, h _ p.2, ih]
     simp only [Tm.rename, Derives.atom_iff, hl]
+  | recNat s z f ihs ihz ihf =>
+    intro Δ r ρ ρ' v h
+    have hi : ∀ (n : Val .nat) (v : Val _),
+        Iter ρ' (z.rename r) (f.rename r.lift.lift) n v ↔ Iter ρ z f n v := by
+      intro n v
+      constructor
+      · intro hh
+        induction hh with
+        | bot => exact .bot
+        | zero hz => exact .zero ((ihz h).mp hz)
+        | succ _ hf ih => exact .succ ih ((ihf ((h.lift _).lift _)).mp hf)
+      · intro hh
+        induction hh with
+        | bot => exact .bot
+        | zero hz => exact .zero ((ihz h).mpr hz)
+        | succ _ hf ih => exact .succ ih ((ihf ((h.lift _).lift _)).mpr hf)
+    simp only [Tm.rename, Derives.recNat_iff, ihs h, hi]
+  | checked o x y =>
+    intro Δ r ρ ρ' v h
+    simp only [Tm.rename, Derives.checked_iff, h _ x, h _ y]
 
 /-- `cons u ρ` agrees with `ρ` along `Ren.skip`. -/
 theorem Env.Agree.skip {Γ : Ctx} {b : Ty} (ρ : Env Γ) (u : Val b) :
