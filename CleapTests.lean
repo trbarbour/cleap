@@ -20,3 +20,4 @@ import Cleap.Tests.Grounding
 import Cleap.Tests.Branch
 import Cleap.Tests.Prune
 import Cleap.Tests.Rounds
+import Cleap.Tests.ParPrune

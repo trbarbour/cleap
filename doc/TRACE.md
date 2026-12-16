@@ -646,5 +646,8 @@ No TASK brief: the plan is Fable's, recorded in `doc/reports/REPORT-C3c.md`.
 | Solver work over a run is bounded by the credit | L3, D14 | `searchPStages_spent_le`; `r_b6_spent` |
 | An exhaustive round covers every later fuel | L4, D23 | `searchP_stable`, `searchP_covers_later`, `searchPStages_complete`; `LawfulBProbe` |
 | No candidate equality, suppression or deduplication | D23, D33 | By construction (`searchPStages`) |
-| Parallel rounds with credit | D25, L7 | Open: part 2 |
+| Parallel rounds: credit rides in the nodes, only the node budget is split | D25, L7 | `parP`, `pworkers` (`KicsLean/BranchPar.lean`); `q_b6_credit` (`Cleap/Tests/ParPrune.lean`) |
+| Parallel rounds are sound, cover, witness and account as the sequential one | L4, L14, L17, D14 | `parP_valid`, `parP_sound`, `parP_covers`, `parP_witnessed`, `parP_exhaustive`, `parP_spent_le` |
+| The merge order is unobservable; tasks equal the model | D25, D33 | `parP_schedule`, `parPTasks_eq`; `q_b6`, `q_b6_rev` |
+| A deterministic split can starve a branch: cut, never wrong | D25, L19 | `q_lop_starved`, `q_b6_cut` |
 
