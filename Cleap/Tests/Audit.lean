@@ -47,7 +47,7 @@ every theorem against the exception list.
 -/
 
 /--
-info: audit: 592 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 591 none, 1 propext + Quot.sound; 909 generated proofs, structural, executable, profiles: 528 none, 381 propext + Quot.sound
+info: audit: 593 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 592 none, 1 propext + Quot.sound; 911 generated proofs, structural, executable, profiles: 530 none, 381 propext + Quot.sound
 -/
 #guard_msgs in
 #audit_generated
@@ -56,7 +56,7 @@ info: audit: 592 generated declarations, structural, axiom-free up to tier 2 cal
 `count_gate` after the source check, except the one fixture that the audit must find. -/
 
 /--
-info: count gate audit: 5 gates declared by `count_gate`; made without it: [Cleap.Tests.CapsuleCount.bypassFixture, Cleap.Tests.CapsuleCount.transportFixture]
+info: count gate audit: 5 gates declared by `count_gate`; made without it: [Cleap.Tests.CapsuleCount.bypassFixture, Cleap.Tests.CapsuleCount.consumeFixture, Cleap.Tests.CapsuleCount.transportFixture]
 -/
 #guard_msgs in
 #count_gate_audit

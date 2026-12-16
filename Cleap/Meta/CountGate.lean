@@ -63,6 +63,10 @@ initialize countGateExt : MapExt GateRecord ← registerMapExt `Cleap.Meta.count
 /-- Gates declared by `count_gate`: query ↦ the declaration `q.countGate`. -/
 initialize gateDeclExt : MapExt Name ← registerMapExt `Cleap.Meta.gateDeclExt
 
+/-- The program of each declared gate: `q.countGate ↦ fun xs => P xs`, so that the audit can
+check that a gate is used only at its own program (Codex on PR 66). -/
+initialize gateProgExt : MapExt Expr ← registerMapExt `Cleap.Meta.gateProgExt
+
 /-- Whether the walk enters `c`: a skeleton or one of its auxiliaries (under `LogicSkel`), or a
 definition declared tier 1 (`logic_narrowing`). Tier 2 functions are plain Lean code called on
 known arguments, with no logic variable of their own. -/
@@ -195,14 +199,19 @@ def elabCountGate : CommandElab := fun stx => do
         let some ci := (← getEnv).find? rName
           | throwErrorAt stx[1] "count gate: `{q}` has no generated bundle `{rName}`; use \
               `count_gate {q} for P := h` with a bundle whose run is `{q}`'s program"
+        -- Only the generator's own bundle is trusted by name (Codex on PR 66): a user
+        -- declaration that happens to be called `q.R` is not.
+        unless (generatedProofExt.getState (← getEnv)).contains rName do
+          throwErrorAt stx[1] "count gate: `{rName}` was not generated for `{q}`; use \
+              `count_gate {q} for P := h`, which checks the bundle's run"
         let c := Lean.mkConst rName (ci.levelParams.map Level.param)
         pure (ci.levelParams, ci.type, fun xs => mkAppN c xs)
     let ctor ← gateCtor
-    let (hType, gType) ← forallTelescope pType fun xs _ => do
+    let (hType, gType, progFn) ← forallTelescope pType fun xs _ => do
       let P := mkP xs
       let hT ← mkAppM ``KicsLean.HoleFreeRuns #[P]
       let gT ← mkAppM ``KicsLean.CountGate #[P]
-      return (← mkForallFVars xs hT, ← mkForallFVars xs gT)
+      return (← mkForallFVars xs hT, ← mkForallFVars xs gT, ← mkLambdaFVars xs P)
     let mkVal := fun (h : Expr) => forallTelescope hType fun ys _ => do
       mkLambdaFVars ys (← mkAppM ctor #[mkAppN h ys])
     let h ← elabTermEnsuringType hStx hType
@@ -213,6 +222,7 @@ def elabCountGate : CommandElab := fun stx => do
     let gType ← instantiateMVars gType
     addDecl <| .thmDecl { name := declName, levelParams := lparams, type := gType, value := val }
     modifyEnv fun env => gateDeclExt.addEntry env (q, declName)
+    modifyEnv fun env => gateProgExt.addEntry env (declName, progFn)
 
 /-- `#count_gate q`: the count gate as a capability row (M4: checked by the generator). -/
 syntax (name := countGateReport) "#count_gate " ident : command
@@ -237,6 +247,73 @@ recursor), whatever their privacy. -/
 def isGateConst (c : Name) : Bool :=
   (privateToUserName? c |>.getD c) |> fun u => u == ``KicsLean.CountGate || (``KicsLean.CountGate).isPrefixOf u
 
+/-- The gate-taking constants of the library: for each constant of `KicsLean.CapsuleCount` with
+a binder `g : CountGate P`, the positions of `P` and `g` among its arguments. -/
+def gateConsumers : MetaM (Array (Name × Nat × Nat)) := do
+  let env ← getEnv
+  let some home := env.getModuleIdx? `KicsLean.CapsuleCount
+    | throwError "count gate: `KicsLean.CapsuleCount` is not imported"
+  let mut out := #[]
+  for (n, ci) in env.constants.map₁.toList do
+    unless env.getModuleIdxFor? n == some home do continue
+    if isGateConst n then continue
+    let pos ← forallTelescope ci.type fun xs _ => do
+      let mut r : Option (Nat × Nat) := none
+      for i in [0:xs.size] do
+        let t ← inferType xs[i]!
+        if t.isAppOf ``KicsLean.CountGate then
+          if let some j := xs.findIdx? (· == t.appArg!) then r := r <|> some (j, i)
+      return r
+    if let some (j, i) := pos then out := out.push (n, j, i)
+  return out
+
+/-- Whether the application `e` of a gate-taking constant (program at `j`, gate at `i`) uses a
+gate declared by `count_gate` at that gate's own program. An application too short to have a
+gate, or one whose gate is anything but a declared gate, fails. -/
+def consumesOwnGate (env : Environment) (e : Expr) (j i : Nat) : Bool :=
+  let args := e.getAppArgs
+  if h : i < args.size then
+    let g := args[i].consumeMData
+    let P := args[j]!.consumeMData
+    match g.getAppFn with
+    | .const d _ => match findIn gateProgExt env d with
+      | some prog => (prog.beta g.getAppArgs).headBeta == P.headBeta
+      | none => false
+    | _ => false
+  else false
+
+/-- Declarations outside the library that use a gate-taking constant with a gate that is not
+its program's own (Codex on PR 66: `capsuleCounted unusedFree.R unused.countGate` type-checks by
+definitional equality and mentions no `CountGate` constant). -/
+def gateMisuses (consumers : Array (Name × Nat × Nat)) (ci : ConstantInfo) : MetaM Bool := do
+  let env ← getEnv
+  -- A walk over maximal applications (an application's function prefixes are not visited, so
+  -- `capsuleCounted P` inside `capsuleCounted P g k` is not mistaken for a short application).
+  let rec visit (fuel : Nat) (e : Expr) : StateM (Std.HashSet Expr) Bool := do
+    match fuel with
+    | 0 => return true
+    | fuel + 1 =>
+      if (← get).contains e then return false
+      modify (·.insert e)
+      match e with
+      | .app .. =>
+        let fn := e.getAppFn
+        if let .const c _ := fn then
+          if let some (_, j, i) := consumers.find? (·.1 == c) then
+            if !consumesOwnGate env e j i then return true
+        for a in e.getAppArgs do
+          if ← visit fuel a then return true
+        if fn.isConst then return false
+        visit fuel fn
+      | .lam _ t b _ | .forallE _ t b _ => return (← visit fuel t) || (← visit fuel b)
+      | .letE _ t v b _ => return (← visit fuel t) || (← visit fuel v) || (← visit fuel b)
+      | .mdata _ b => visit fuel b
+      | .proj _ _ b => visit fuel b
+      | .const c _ => return consumers.any (·.1 == c)
+      | _ => return false
+  let run (e : Expr) : Bool := (visit 10000 e |>.run' {}).run
+  return run ci.type || (ci.value?.map run |>.getD false)
+
 /-- **The gate audit** (Fable's review): every declaration outside `KicsLean.CapsuleCount` that
 mentions the gate at all, in its type or value, and is not declared by `count_gate`. Mentions,
 not only the constructor: a gate of `unused.R` is a gate of `unusedFree.R` by definitional
@@ -244,6 +321,7 @@ equality, and a transport or an ascription mentions the gate's type. A declarati
 the name is itself listed, so aliasing doesn't hide one. -/
 def gateBypasses : MetaM (Array Name) := do
   let env ← getEnv
+  let consumers ← gateConsumers
   let declared := (gateDeclExt.getState env).toList.map (·.2)
   let home := `KicsLean.CapsuleCount
   let mut out := #[]
@@ -254,6 +332,8 @@ def gateBypasses : MetaM (Array Name) := do
     if declared.contains n then continue
     let uses := ci.type.getUsedConstants ++ (ci.value?.map (·.getUsedConstants) |>.getD #[])
     if uses.any isGateConst then out := out.push n
+    else if consumers.any (fun (c, _, _) => uses.contains c) then
+      if ← gateMisuses consumers ci then out := out.push n
   return out.qsort (·.toString < ·.toString)
 
 /-- `#count_gate_audit`: the gates declared by `count_gate`, and every bypass. -/

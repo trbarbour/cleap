@@ -446,12 +446,31 @@ to the same program, so `unused`'s gate type-checks as `unusedFree`'s. The kerne
 program; M3 is a property of the source. The audit must report it. -/
 theorem transportFixture : KicsLean.CountGate unusedFree.R := unused.countGate
 
+/-- A gate consumed at another program by definitional equality, with no `CountGate` in sight
+(Codex on PR 66): what the audit must report. -/
+def consumeFixture : CountedCapsule N := capsuleCounted unusedFree.R unused.countGate 4
+
+/-- A query whose lift takes no supply has no generated bundle; a user declaration named
+`zeroD.R` is not trusted as one (Codex on PR 66). Checked with the environment restored. -/
+@[logic] def zeroD : N := N.zero
+
+/--
+error: count gate: `Cleap.Tests.CapsuleCount.zeroD.R` was not generated for `Cleap.Tests.CapsuleCount.zeroD`; use `count_gate Cleap.Tests.CapsuleCount.zeroD for P := h`, which checks the bundle's run
+-/
+#guard_msgs in
+set_option hygiene false in
+run_cmd do
+  let env ← Lean.getEnv
+  Lean.Elab.Command.elabCommand (← `(def zeroD.R : KicsLean.Refining N.L := unusedFree.R))
+  Lean.Elab.Command.elabCommand (← `(count_gate zeroD := unusedFree_holeFree))
+  Lean.setEnv env
+
 /-- A gate made by hand, bypassing the source check: what the audit must report. -/
 theorem bypassFixture (P : KicsLean.Refining N.L) (h : HoleFreeRuns P) : KicsLean.CountGate P := by
   constructor; exact h
 
 /--
-info: count gate audit: 5 gates declared by `count_gate`; made without it: [Cleap.Tests.CapsuleCount.bypassFixture, Cleap.Tests.CapsuleCount.transportFixture]
+info: count gate audit: 5 gates declared by `count_gate`; made without it: [Cleap.Tests.CapsuleCount.bypassFixture, Cleap.Tests.CapsuleCount.consumeFixture, Cleap.Tests.CapsuleCount.transportFixture]
 -/
 #guard_msgs in #count_gate_audit
 
