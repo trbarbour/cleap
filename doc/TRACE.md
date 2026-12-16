@@ -31,7 +31,7 @@ Coverage levels: **Full** means the milestone verifies the requirement as far as
 | L4 Declarative meaning | D6, D12, D13, D14, D16, D18, D19, D22, D23, D24, D27 | B10–B13, B15 | Soundness: Th1, Th2. Union over fuel justified by Th3 + Th4 (add, double only). Once-only reporting: T8. Flag: T1–T8. | **Partial** | Adequacy theorems (D22): step 3. Undecided label: step 5. **G3:** "complete in the limit" has no planned theorem in any step; Th5 (per-round exhaustiveness) is optional. **G4:** Th4 only required for `add`, `double`; `half`, `isZeroSum`, `not`, `unify` may be left unproved. |
 | L5 Call-time choice | D1, D11, D24, D27 | B3 | T1 (`double coin` → 0, 2) against T2 (`add coin coin` → 0, 1, 1, 2) | **Full** (first-order) | Supply at application (D27): out of scope here; no step of the prototype plan names it. **G5:** no planned test of the `let f := fun _ => coin; f () + f ()` example. Capsules (D24): step 7. |
 | L6 Demand-driven branching | D1, D2, D10 | B5, B9 | Pull-tabbing: T7. Narrowing a hole when inspected: T3–T6. | **Partial** | **G6:** no test that an *uninspected* choice or failure does not branch, e.g. a lifted `const zero coin` giving one answer, or `const zero fail` giving 0 (DESIGN "Strict evaluation doesn't change the meaning"). |
-| L7 Search independent of evaluation | D25 | B14 (BFS only) | — | **None** | DFS, iterative deepening, parallel: step 7. **G7:** no planned test that all strategies yield the same answer multiset on the same tree. |
+| L7 Search independent of evaluation | D25 | B14 (BFS only) | — | **None** | DFS, iterative deepening, parallel: step 7. **G7:** no planned test that all strategies yield the same answer multiset on the same tree. Parallel against breadth-first: proved in step C4 (`parSearchAt_agrees`, §26). |
 | L8 Reuse of Lean definitions | D8, D9, D20, D21 | — | — | **None** (out of scope) | Step 4 (`Nat.gcd`, division, tier 1). No named tests yet. |
 | L9 Kernel-checked | D3, D5, D13, D14, D17, D18 | — | C2, C3, C4 | **Full** (for hand-written code) | Generated output (D5): step 3. Checker soundness (D14): step 5. |
 | L10 Cost | D4, D9, D11 | B1 | M1, M2 (measured only) | **Partial** | **G8:** no acceptance threshold, and nothing compares lifted deterministic code with plain Lean speed. Determinism analysis (D11): no step names it. Q9: step 5. |
@@ -105,7 +105,7 @@ Coverage levels: **Full** means the milestone verifies the requirement as far as
 | D22 Adequacy + monotonicity | L4 | Monotonicity only | Th3, Th4; adequacy step 3 |
 | D23 Report once | L4 | Yes | T8, Th2 |
 | D24 Set functions | L2, L4, L5 | No | Step 7 |
-| D25 Parallel search | L7 | No | Step 7 |
+| D25 Parallel search | L7 | First slice (step C4, §26): one fork level, pure model and tasks | Recursive forking, work stealing, first-answer `IO` API |
 | D26 `free` at indexed types | L11 | No | No step names it (Q1) |
 | D27 Supply at application | L4, L5 | No (out of scope, though TASK lists it as relevant) | No step names it (G5) |
 
@@ -493,3 +493,17 @@ Revises PR 47 (§18.2). Report: `doc/reports/REPORT-E1-tier2.md`, section "Step 
 | C2b G4: the bag, counts included, is stable across fuel for the actual schedule | L2, D24; REVIEW-39-53 §5 (questions 4, 5) | `rounds_extend`, `searchRounds_append`, `searchRounds_last`, `Refining.search_stable`, `capsule_stable`, `capsuleCounted_stable`; `replay` |
 | C2b G5: the five-row table of REVIEW-39-53 §5 and its extra cases | D33, Q22 | `row_zero`, `row_zero2`, `row_unused`, `row_shared`, `row_two`, `extra_sameArms`, `extra_outer` |
 | C2b: report | | `doc/reports/REPORT-C2.md` |
+
+## 26. Step C4: parallel search, first slice (`doc/TASK-C4.md`)
+
+| Item (TASK-C4) | Requirements and decisions | Verified by |
+| --- | --- | --- |
+| P1: a deterministic budget split | D25; REVIEW-D23-25 Q7 | `KicsLean/Parallel.lean` (`split`, `split_length`, `split_sum`, `split_share_ge`) |
+| P2: completion order is unobservable | L18, D25, D33 | `Schedule`, `mergeAll_closed`, `mergeAll_perm`, `parSearchAt_schedule`, `parSearchAt_bag`; `all_orders`, `reversed_eq` (`Cleap/Tests/Parallel.lean`) |
+| P3: the version with tasks is the model | D25 | `parRoundTasks_eq`; `tasks_eq` |
+| P4: every answer is a node of the tree, at every budget and order | L2, L7 | `bfs_real`, `recordAll_real`, `parRound_sound` |
+| P5: agreement with the sequential round when neither stops for budget (answers up to order, flags, node count) | L7 (G7), D25 | `subtree`, `Full`, `bfs_trace`, `visited_levels`, `nodes_agree`, `parRound_agrees`, `parSearchAt_agrees` |
+| P6: the same bag, counts included | D33 | `parSearchAt_bag_eq`; `rows_parallel` |
+| A deterministic split can starve a branch | REVIEW-39-53 §5 | `starved` (flags honest; twice the budget finishes) |
+| Rejected: a shared budget counter | D25 | `shared_counter_depends_on_order` |
+| Report | | `doc/reports/REPORT-C4.md` |

@@ -12,6 +12,7 @@ import Cleap.Tests.Constrained
 import Cleap.Tests.ExactStore
 import Cleap.Tests.Capsule
 import Cleap.Tests.CapsuleCount
+import Cleap.Tests.Parallel
 import Cleap.Tests.Capability
 import Cleap.Tests.Precondition
 import Cleap.Tests.RigidInstances
