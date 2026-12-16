@@ -215,6 +215,7 @@ end DecisionMap
 def Check.Alike : Check → Check → Prop
   | .ok, .ok => True
   | .bad, .bad => True
+  | .atom, .atom => True
   | .missing i _, .missing i' _ => i = i'
   | _, _ => False
 

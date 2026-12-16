@@ -262,9 +262,9 @@ theorem N.L.simulate (hD : D.WellScoped) (hc : Coherent σ) (hs : σ ⊨ D)
   | @guard Γ g c x hg _ ih =>
     intro v hΓ hΓσ h
     simp only [N.L.sem] at h
-    split at h
-    · rename_i hholds
-      cases c with
+    obtain ⟨hholds, hx⟩ := Constraint.gate_value h
+    clear h
+    · cases c with
       | atom _ => simp [Constraint.holds] at hholds
       | bind bs =>
         simp only [Constraint.holds, satB_iff] at hholds
@@ -272,11 +272,10 @@ theorem N.L.simulate (hD : D.WellScoped) (hc : Coherent σ) (hs : σ ⊨ D)
           hok | ⟨j, D', hmiss, hws, hsD'⟩
         · have hprobe : N.L.probe D (.guard g (.bind bs) x) = N.L.probe D x := by
             simp [N.L.probe, hok]
-          rw [hprobe]; exact ih v hΓ hΓσ h
+          rw [hprobe]; exact ih v hΓ hΓσ hx
         · right
           refine ⟨D', ?_, hws, hsD'⟩
           simp [N.L.probe, hmiss, children]
-    · cases h
   | cut => intro _ _ _ h; cases h
 
 theorem children_map {α β : Type} {D : DecisionMap} (f : α → β) (p : Probe α) :
@@ -340,6 +339,7 @@ theorem N.L.children_wellScoped (hD : D.WellScoped) {Γ : Scope} {t : N.L}
     simp only [N.L.probe] at h
     split at h
     · exact ih hΓ D' h
+    · simp [children] at h
     · simp [children] at h
     · rename_i j D₁ hmiss
       simp only [children, List.mem_singleton] at h
@@ -467,9 +467,9 @@ theorem Bool.L.simulate (hD : D.WellScoped) (hc : Coherent σ) (hs : σ ⊨ D)
   | @guard Γ g c x hg _ ih =>
     intro v hΓ hΓσ h
     simp only [Bool.L.sem] at h
-    split at h
-    · rename_i hholds
-      cases c with
+    obtain ⟨hholds, hx⟩ := Constraint.gate_value h
+    clear h
+    · cases c with
       | atom _ => simp [Constraint.holds] at hholds
       | bind bs =>
         simp only [Constraint.holds, satB_iff] at hholds
@@ -477,11 +477,10 @@ theorem Bool.L.simulate (hD : D.WellScoped) (hc : Coherent σ) (hs : σ ⊨ D)
           hok | ⟨j, D', hmiss, hws, hsD'⟩
         · have hprobe : Bool.L.probe D (.guard g (.bind bs) x) = Bool.L.probe D x := by
             simp [Bool.L.probe, hok]
-          rw [hprobe]; exact ih v hΓ hΓσ h
+          rw [hprobe]; exact ih v hΓ hΓσ hx
         · right
           refine ⟨D', ?_, hws, hsD'⟩
           simp [Bool.L.probe, hmiss, children]
-    · cases h
   | cut => intro _ _ _ h; cases h
 
 /-- **W3, one node, `Bool.L`.** -/
@@ -524,6 +523,7 @@ theorem Bool.L.children_wellScoped (hD : D.WellScoped) {Γ : Scope}
     simp only [Bool.L.probe] at h
     split at h
     · exact ih hΓ D' h
+    · simp [children] at h
     · simp [children] at h
     · rename_i j D₁ hmiss
       simp only [children, List.mem_singleton] at h
@@ -656,6 +656,7 @@ theorem N.L.probe_nf (hD : D.WellScoped) {Γ : Scope} {t : N.L} (ht : N.L.Good �
     · exact ih hΓ h
     · cases h
     · cases h
+    · cases h
   | cut => intro _ _ h; simp [N.L.probe] at h
 
 theorem Bool.L.probe_nf (hD : D.WellScoped) {Γ : Scope} {t : Bool.L} (ht : Bool.L.Good Γ t) :
@@ -700,6 +701,7 @@ theorem Bool.L.probe_nf (hD : D.WellScoped) {Γ : Scope} {t : Bool.L} (ht : Bool
     simp only [Bool.L.probe] at h
     split at h
     · exact ih hΓ h
+    · cases h
     · cases h
     · cases h
   | cut => intro _ _ h; simp [Bool.L.probe] at h

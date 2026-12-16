@@ -92,10 +92,11 @@ theorem addG_sound (hσ : Coherent σ) {y : N.L} {k : N.L → N.L}
     exact ⟨a, b, ht a ha, hb, hv⟩
   | .guard g c x, _, h => by
     simp only [add.G, sem] at h
+    replace h := Constraint.gate_value_if h
     split at h
     · rename_i hc
       obtain ⟨a, b, ha, hb, hv⟩ := addG_sound hσ hk x h
-      exact ⟨a, b, by simp [sem, hc, ha], hb, hv⟩
+      exact ⟨a, b, by simp [sem, Constraint.gate_eq_of_holds hc, ha], hb, hv⟩
     · cases h
   | .cut, _, h => by cases h
 
@@ -141,9 +142,10 @@ theorem addG_complete (hσ : Coherent σ) {M : Nat} {y : N.L} {b : Nat}
     exact hk t a ht (by omega)
   | .guard g c x, a, h, hn => by
     simp only [sem] at h
+    replace h := Constraint.gate_value_if h
     split at h
     · rename_i hc
-      simp only [add.G, sem, hc, if_true]
+      simp only [add.G, sem, Constraint.gate_eq_of_holds hc]
       exact addG_complete hσ hy hk x h hn
     · cases h
   | .cut, _, h, _ => by cases h
@@ -226,7 +228,7 @@ theorem ensureG_sound {x : R} {k : Bool.L → R}
   | .guard g c b, _, h => by
     obtain ⟨hc, h⟩ := sem_guard_value h
     obtain ⟨hb, hx⟩ := ensureG_sound hk b h
-    exact ⟨by simp [sem, hc, hb], hx⟩
+    exact ⟨by simp [sem, Constraint.gate_eq_of_holds hc, hb], hx⟩
   | .cut, _, h => absurd h sem_cut_ne
 
 /-- **J3, sound half, for `ensure`.** A value of `ensure.L n b x` is a value of `x`, with
@@ -264,10 +266,11 @@ theorem ensureG_complete {M : Nat} {x : R} {k : Bool.L → R}
     exact hk t ht (by omega)
   | .guard g c b, h, hn => by
     simp only [sem] at h
+    replace h := Constraint.gate_value_if h
     split at h
     · rename_i hc
       show Semantics.sem σ (NonDet.guard g c _) = _
-      rw [SemTarget.sem_guard, if_pos hc]
+      rw [SemTarget.sem_guard, Constraint.gate_eq_of_holds hc]
       exact ensureG_complete hk b h hn
     · cases h
   | .cut, h, _ => by cases h

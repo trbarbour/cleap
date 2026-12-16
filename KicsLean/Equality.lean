@@ -215,7 +215,7 @@ def gsem (σ : Valuation) : N.L → Sem GTerm
     | none => .fail
   | .fail => .fail
   | .hole i => .value (σ i)
-  | .guard _ c x => if c.holds σ then gsem σ x else .fail
+  | .guard _ c x => c.gate σ (gsem σ x)
   | .cut => .cut
 
 /-- `sem` is `gsem` followed by decoding. -/
@@ -233,10 +233,13 @@ theorem sem_eq_gsem (σ : Valuation) : ∀ t : N.L, sem σ t = (gsem σ t).decod
   | .fail => rfl
   | .hole i => rfl
   | .guard _ c x => by
-    simp only [sem, gsem]
-    split
-    · exact sem_eq_gsem σ x
-    · rfl
+    cases c with
+    | bind bs₀ =>
+      simp only [sem, gsem, Constraint.gate]
+      split
+      · exact sem_eq_gsem σ x
+      · rfl
+    | atom _ => rfl
   | .cut => rfl
 
 /-- Decoding is injective. -/
@@ -326,10 +329,13 @@ theorem bindK_outcome (hσ : Coherent σ) :
       fun q => bindK_outcome hσ (alts q) i bs k
   | .fail, _, _, _ => .of_fail_right rfl rfl
   | .guard g c x, i, bs, k => by
-    simp only [bindK, gsem, Bool.L.sem]
-    split
-    · exact bindK_outcome hσ x i bs k
-    · exact .of_fail_right rfl rfl
+    cases c with
+    | bind bs₀ =>
+      simp only [bindK, gsem, Bool.L.sem, Constraint.gate]
+      split
+      · exact bindK_outcome hσ x i bs k
+      · exact .of_fail_right rfl rfl
+    | atom _ => exact .of_cut_right rfl rfl
   | .cut, _, _, _ => .of_cut_right rfl rfl
 
 /-- `unifyZero b`: `zero` against `b`. -/
@@ -350,10 +356,13 @@ theorem unifyZero_outcome :
       fun q => unifyZero_outcome (alts q) bs k
   | .fail, _, _ => .of_fail_right rfl rfl
   | .guard g c x, bs, k => by
-    simp only [unifyZero, gsem, Bool.L.sem]
-    split
-    · exact unifyZero_outcome x bs k
-    · exact .of_fail_right rfl rfl
+    cases c with
+    | bind bs₀ =>
+      simp only [unifyZero, gsem, Bool.L.sem, Constraint.gate]
+      split
+      · exact unifyZero_outcome x bs k
+      · exact .of_fail_right rfl rfl
+    | atom _ => exact .of_cut_right rfl rfl
   | .cut, _, _ => .of_cut_right rfl rfl
 
 /-- `unifySucc rec a b`: `succ a` against `b`, given the outcome of `rec` on `a`. -/
@@ -375,10 +384,13 @@ theorem unifySucc_outcome (hσ : Coherent σ) (rec : N.L → Binds → UnifyK �
       fun q => unifySucc_outcome hσ rec a hrec (alts q) bs k
   | .fail, _, _ => .of_fail_right rfl rfl
   | .guard g c x, bs, k => by
-    simp only [unifySucc, gsem, Bool.L.sem]
-    split
-    · exact unifySucc_outcome hσ rec a hrec x bs k
-    · exact .of_fail_right rfl rfl
+    cases c with
+    | bind bs₀ =>
+      simp only [unifySucc, gsem, Bool.L.sem, Constraint.gate]
+      split
+      · exact unifySucc_outcome hσ rec a hrec x bs k
+      · exact .of_fail_right rfl rfl
+    | atom _ => exact .of_cut_right rfl rfl
   | .cut, _, _ => .of_cut_right rfl rfl
 
 /-- `unifyK a b`: the main lemma, by structural induction on `a`. -/
@@ -396,10 +408,13 @@ theorem unifyK_outcome (hσ : Coherent σ) :
     | none => exact .of_fail_left rfl rfl
   | .fail, _, _, _ => .of_fail_left rfl rfl
   | .guard g c a, b, bs, k => by
-    simp only [unifyK, gsem, Bool.L.sem]
-    split
-    · exact unifyK_outcome hσ a b bs k
-    · exact .of_fail_left rfl rfl
+    cases c with
+    | bind bs₀ =>
+      simp only [unifyK, gsem, Bool.L.sem, Constraint.gate]
+      split
+      · exact unifyK_outcome hσ a b bs k
+      · exact .of_fail_left rfl rfl
+    | atom _ => exact .of_cut_left rfl rfl
   | .cut, _, _, _ => .of_cut_left rfl rfl
 
 end N.L
@@ -416,7 +431,7 @@ theorem unify_done_sem (σ : Valuation) (g : ID) (bs : Binds) :
       cases h₁ : satB σ (b :: bs).reverse <;> cases h₂ : satB σ (b :: bs) <;> try rfl
       · exact absurd ((satB_iff _ _).mpr ((sat_reverse σ _).mpr ((satB_iff _ _).mp h₂))) (fun h => by rw [h₁] at h; cases h)
       · exact absurd ((satB_iff _ _).mpr ((sat_reverse σ _).mp ((satB_iff _ _).mp h₁))) (fun h => by rw [h₂] at h; cases h)
-    simp only [unify.done, Bool.L.sem, Constraint.holds, this]
+    simp only [unify.done, Bool.L.sem, Constraint.gate, Constraint.holds, this]
 
 /-- Consequences of an outcome for the top-level call. -/
 theorem outcome_top {σ : Valuation} {ga gb : Sem GTerm} {r : Sem Bool} (g : ID)
@@ -552,7 +567,7 @@ def gsem (σ : Valuation) : Bool.L → Sem GTerm
     | none => .fail
   | .fail => .fail
   | .hole i => .value (σ i)
-  | .guard _ c x => if c.holds σ then gsem σ x else .fail
+  | .guard _ c x => c.gate σ (gsem σ x)
   | .cut => .cut
 
 /-- `sem` is `gsem` followed by decoding. -/
@@ -567,10 +582,13 @@ theorem sem_eq_gsem (σ : Valuation) : ∀ t : Bool.L, sem σ t = (gsem σ t).de
   | .fail => rfl
   | .hole i => rfl
   | .guard _ c x => by
-    simp only [sem, gsem]
-    split
-    · exact sem_eq_gsem σ x
-    · rfl
+    cases c with
+    | bind bs₀ =>
+      simp only [sem, gsem, Constraint.gate]
+      split
+      · exact sem_eq_gsem σ x
+      · rfl
+    | atom _ => rfl
   | .cut => rfl
 
 /-- Decoding is injective. -/
@@ -624,10 +642,13 @@ theorem bindK_outcome :
     outcome_choice_right (fun b => bindK i b bs k) alts fun q => bindK_outcome (alts q) i bs k
   | .fail, _, _, _ => .of_fail_right rfl rfl
   | .guard g c x, i, bs, k => by
-    simp only [bindK, gsem, Bool.L.sem]
-    split
-    · exact bindK_outcome x i bs k
-    · exact .of_fail_right rfl rfl
+    cases c with
+    | bind bs₀ =>
+      simp only [bindK, gsem, Bool.L.sem, Constraint.gate]
+      split
+      · exact bindK_outcome x i bs k
+      · exact .of_fail_right rfl rfl
+    | atom _ => exact .of_cut_right rfl rfl
   | .cut, _, _, _ => .of_cut_right rfl rfl
 
 /-- `unifyConst c b`: the constant with constructor index `c` against `b`. -/
@@ -653,10 +674,13 @@ theorem unifyConst_outcome (c : Nat) :
       fun q => unifyConst_outcome c (alts q) bs k
   | .fail, _, _ => .of_fail_right rfl rfl
   | .guard g d x, bs, k => by
-    simp only [unifyConst, gsem, Bool.L.sem]
-    split
-    · exact unifyConst_outcome c x bs k
-    · exact .of_fail_right rfl rfl
+    cases d with
+    | bind bs₀ =>
+      simp only [unifyConst, gsem, Bool.L.sem, Constraint.gate]
+      split
+      · exact unifyConst_outcome c x bs k
+      · exact .of_fail_right rfl rfl
+    | atom _ => exact .of_cut_right rfl rfl
   | .cut, _, _ => .of_cut_right rfl rfl
 
 /-- `unifyK a b`: the main lemma. -/
@@ -674,10 +698,13 @@ theorem unifyK_outcome :
     | none => exact .of_fail_left rfl rfl
   | .fail, _, _, _ => .of_fail_left rfl rfl
   | .guard g c a, b, bs, k => by
-    simp only [unifyK, gsem, Bool.L.sem]
-    split
-    · exact unifyK_outcome a b bs k
-    · exact .of_fail_left rfl rfl
+    cases c with
+    | bind bs₀ =>
+      simp only [unifyK, gsem, Bool.L.sem, Constraint.gate]
+      split
+      · exact unifyK_outcome a b bs k
+      · exact .of_fail_left rfl rfl
+    | atom _ => exact .of_cut_left rfl rfl
   | .cut, _, _, _ => .of_cut_left rfl rfl
 
 /-- **Operand equality (untyped)** for Booleans. Coherence is not needed: Boolean

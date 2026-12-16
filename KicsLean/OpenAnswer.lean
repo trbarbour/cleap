@@ -119,9 +119,10 @@ theorem N.L.sem_approx (σ : Valuation) {t t' : N.L} (h : N.L.Approx t t') :
   | guard _ ih =>
     intro v hv
     simp only [N.L.sem] at hv ⊢
+    replace hv := Constraint.gate_value_if hv
     split at hv
     · rename_i hc
-      rw [if_pos hc]
+      rw [Constraint.gate_eq_of_holds hc]
       exact ih hv
     · cases hv
 

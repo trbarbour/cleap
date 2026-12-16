@@ -177,8 +177,9 @@ theorem Pair.L.probe_agree (hm : Models σ D) {Γ : Scope} {t : Pair.L α β}
     simp only [Pair.L.probe] at h
     split at h
     · rename_i hok
-      simp only [Pair.L.sem, checkConstraint_ok_holds hm hok hc hΓ, if_true]
+      simp only [Pair.L.sem, Constraint.gate_eq_of_holds (checkConstraint_ok_holds hm hok hc hΓ)]
       exact ih a hΓ h
+    · cases h
     · cases h
     · cases h
   | cut => intro a _ h; cases h
@@ -220,6 +221,7 @@ theorem Pair.L.children_wellScoped (hD : D.WellScoped) {Γ : Scope} {t : Pair.L 
     simp only [Pair.L.probe] at h
     split at h
     · exact ih hΓ D' h
+    · simp [children] at h
     · simp [children] at h
     · rename_i j D₁ hmiss
       simp only [children, List.mem_singleton] at h
@@ -299,9 +301,9 @@ theorem Pair.L.simulate (hD : D.WellScoped) (hc : Coherent σ) (hs : σ ⊨ D)
   | @guard Γ g c x hg _ ih =>
     intro v hΓ hΓσ h
     simp only [Pair.L.sem] at h
-    split at h
-    · rename_i hholds
-      cases c with
+    obtain ⟨hholds, hx⟩ := Constraint.gate_value h
+    clear h
+    · cases c with
       | atom _ => simp [Constraint.holds] at hholds
       | bind bs =>
         simp only [Constraint.holds, satB_iff] at hholds
@@ -309,11 +311,10 @@ theorem Pair.L.simulate (hD : D.WellScoped) (hc : Coherent σ) (hs : σ ⊨ D)
           hok | ⟨j, D', hmiss, hws, hsD'⟩
         · have hprobe : Pair.L.probe D (.guard g (.bind bs) x) = Pair.L.probe D x := by
             simp [Pair.L.probe, hok]
-          rw [hprobe]; exact ih v hΓ hΓσ h
+          rw [hprobe]; exact ih v hΓ hΓσ hx
         · right
           refine ⟨D', ?_, hws, hsD'⟩
           simp [Pair.L.probe, hmiss, children]
-    · cases h
   | cut => intro _ _ _ h; cases h
 
 /-- A value of a good tuple has an instance under the untyped model, through its
@@ -352,6 +353,7 @@ theorem Pair.L.model_instance (hD : D.WellScoped) {Γ : Scope} {t : Pair.L α β
     simp only [Pair.L.probe] at h
     split at h
     · exact ih hΓ h
+    · cases h
     · cases h
     · cases h
   | cut => intro _ a h; simp [Pair.L.probe] at h
@@ -430,6 +432,7 @@ theorem Pair.L.probe_approx (D : DecisionMap) {t t' : Pair.L α β} (h : Pair.L.
     simp only [Pair.L.probe]
     split
     · exact ih
+    · exact .inr rfl
     · exact .inr rfl
     · exact .inr rfl
 

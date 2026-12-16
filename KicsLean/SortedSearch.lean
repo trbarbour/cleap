@@ -137,6 +137,7 @@ theorem N.L.probe_ok (hC : Compatible Γ D) {t : N.L} (ht : N.L.Typed Γ t) :
     split
     · exact ih
     · trivial
+    · trivial
     · rename_i j D' h; exact checkConstraint_compatible hC hc h
   | cut => trivial
 
@@ -163,6 +164,7 @@ theorem N.L.probe_value (hC : Compatible Γ D) {t : N.L} (ht : N.L.Typed Γ t) :
     simp only [N.L.probe] at h
     split at h
     · exact ih h
+    · cases h
     · cases h
     · cases h
   | cut => intro a h; simp [N.L.probe] at h
@@ -233,6 +235,7 @@ theorem Bool.L.probe_ok (hC : Compatible Γ D) {t : Bool.L} (ht : Bool.L.Typed �
     split
     · exact ih
     · trivial
+    · trivial
     · rename_i j D' h; exact checkConstraint_compatible hC hc h
   | cut => trivial
 
@@ -263,6 +266,7 @@ theorem Bool.L.probe_value (hC : Compatible Γ D) {t : Bool.L} (ht : Bool.L.Type
     simp only [Bool.L.probe] at h
     split at h
     · exact ih h
+    · cases h
     · cases h
     · cases h
   | cut => intro a h; simp [Bool.L.probe] at h
@@ -346,6 +350,7 @@ theorem Pair.L.probe_ok (hC : Compatible Γ D) {t : Pair.L α β} (ht : Pair.L.T
     split
     · exact ih
     · trivial
+    · trivial
     · rename_i j D' h; exact checkConstraint_compatible hC hc h
   | cut => trivial
 
@@ -382,6 +387,7 @@ theorem Pair.L.probe_value (hC : Compatible Γ D) {t : Pair.L α β} (ht : Pair.
     simp only [Pair.L.probe] at h
     split at h
     · exact ih h
+    · cases h
     · cases h
     · cases h
   | cut => intro a h; simp [Pair.L.probe] at h

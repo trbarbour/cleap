@@ -569,7 +569,8 @@ def probeType (t : Name) : CommandElabM Unit := do
             match KicsLean.checkConstraint $D $cc with
             | .ok => $(mkIdent (n `probe)) $D $y
             | .bad => .fail
-            | .missing $j $D' => .assume $j $D'),
+            | .missing $j $D' => .assume $j $D'
+            | .atom => .cut),
         ← `(Parser.Term.matchAltExpr| | @$(w `cut) $(← ps.mapM fun _ => `(_))* => .cut)]
       elabCommand (← `(command|
         def $(mkIdent (n `probe)):ident $binders:bracketedBinder* ($D : KicsLean.DecisionMap)

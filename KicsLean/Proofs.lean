@@ -169,6 +169,7 @@ theorem probe_approx (D : DecisionMap) {t t' : N.L} (h : t ⊑ t') :
     · exact ih
     · exact .inr rfl
     · exact .inr rfl
+    · exact .inr rfl
 
 /-- **Theorem 3 (`eval` is monotone in `⊑`), for `N.L`.** -/
 theorem eval_mono {D : DecisionMap} {t t' : N.L} {v : N.L} (h : t ⊑ t')
@@ -202,6 +203,7 @@ theorem probe_approx (D : DecisionMap) {t t' : Bool.L} (h : t ⊑ᵇ t') :
     simp only [probe]
     split
     · exact ih
+    · exact .inr rfl
     · exact .inr rfl
     · exact .inr rfl
 
@@ -872,6 +874,7 @@ theorem add_G_value (D : DecisionMap) {y : N.L} {w : Nat}
     · exact ih v m hm hx
     · cases hx
     · cases hx
+    · cases hx
   | cut => intro v m _ hx; cases hx
 
 /-- **Theorem A for `add`.** If `D` evaluates `x` to `v` and `y` to `w`, then `add` at
@@ -932,6 +935,7 @@ theorem not_G_value (D : DecisionMap) (m : Nat) (x : Bool.L) :
     simp only [not.G, Bool.L.probe] at hx ⊢
     split at hx
     · exact ih b hx
+    · cases hx
     · cases hx
     · cases hx
   | cut => intro b hx; cases hx

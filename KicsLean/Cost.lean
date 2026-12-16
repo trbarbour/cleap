@@ -102,6 +102,7 @@ theorem addG_need {M : Nat} (hσ : Coherent σ) {y : N.L} {k : N.L → N.L}
       omega
   | .guard g c x, _, h => by
     simp only [add.G, sem] at h
+    replace h := Constraint.gate_value_if h
     split at h
     · simp only [need]; exact addG_need hσ hk x h
     · cases h
@@ -167,6 +168,7 @@ theorem need_le_inspections {x : N.L} {a b : Nat} (hx : sem σ x = .value a) :
     | guard g c x ih =>
       intro a h
       simp only [sem] at h
+      replace h := Constraint.gate_value_if h
       split at h
       · simp only [need]; exact ih h
       · cases h

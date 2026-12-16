@@ -589,8 +589,8 @@ Implements section 29's row D37 for its first slice. Report: `doc/reports/REPORT
 | K5: dead and non-number references refused | L21, D28 | `LinAtom.refsOK`; B10 |
 | A1: no atom guards, same as `bfs` | L23, D37 | `searchB_noAtom` |
 | A2: one root guard, same coverage as `bridgeX` | L23, D36 | `searchB_root_iff` |
-| K12: the binding-only search must not call an atom-guarded term exhaustively empty | L4, D37 | Open: today's behaviour pinned (`b11_pinned`); blocks C3d; candidate fix in the report §3.4 |
-| One meaning for atoms (`sem` reads atoms by truth) | L23, D37 | Open: proposed for C3d (report §3.3); `semA` meanwhile |
+| K12: the binding-only search must not call an atom-guarded term exhaustively empty | L4, D12, D37 | `Check.atom`, `Constraint.gate`, `N.L.sem_semA`, `Bool.L.sem_semA`; `b11`, `b11_b7`, `b11_b8`, `b11_generated` (report §5) |
+| One meaning for atoms, or `sem` as the binding-only approximation | L23, D37 | Open: design review before C3d (report §5); `sem_semA` bridges meanwhile |
 | Refutation at guards; credit across guards and forks | L3, D14 | Open: C3b (report §4) |
 
 ## 31. Step C2c: capsules that can't reveal counts, and a count gate on the source (`doc/TASK-C2c.md`)

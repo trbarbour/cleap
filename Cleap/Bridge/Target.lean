@@ -57,11 +57,12 @@ theorem sem_choice (i : ID) (ars : List Nat) (alts : Nat → Bit.L) :
   split <;> rename_i h <;> rw [h] <;> rfl
 
 theorem sem_guard (g : ID) (c : Constraint) (y : Bit.L) :
-    Semantics.sem σ (NonDet.guard g c y : Bit.L) =
-      if c.holds σ then Semantics.sem σ y else .fail := by
+    Semantics.sem σ (NonDet.guard g c y : Bit.L) = c.gate σ (Semantics.sem σ y) := by
   show Sem.map Bit.L.ofVal (KicsLean.Bool.L.sem σ (KicsLean.Bool.L.guard g c _)) = _
   simp only [KicsLean.Bool.L.sem]
-  cases c.holds σ <;> rfl
+  cases c with
+  | bind bs => simp only [Constraint.gate_bind]; cases (Constraint.bind bs).holds σ <;> rfl
+  | atom a => rfl
 
 /-- The constant that `σ` chooses at the choice ID `i` of a generated `zero <|> one`; `fail`
 when `σ i` is no branch of a binary choice. -/
@@ -143,9 +144,13 @@ theorem IsCase.sem {F : Bit.L → Bit.L} {k₀ k₁ : Bit.L} (hF : IsCase F k₀
     rw [hF.guard]
     show _ = caseS (Semantics.sem σ (NonDet.guard g c y : Bit.L)) _ _
     rw [sem_guard, sem_guard]
-    split
-    · exact ih
-    · rfl
+    cases c with
+    | bind bs =>
+      simp only [Constraint.gate_bind]
+      split
+      · exact ih
+      · rfl
+    | atom a => rfl
   | cut => rw [hF.cut]; rfl
 
 /-! ## The queries -/

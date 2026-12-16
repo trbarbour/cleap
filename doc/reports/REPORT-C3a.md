@@ -19,7 +19,7 @@ Every theorem depends on at most `propext` and `Quot.sound`, and the axioms are 
 | Every check of `doc/CHECKS.md`; axioms pinned; the new test module is built by `lake test` | Met. The tests use no `@[logic]`, so the audit's pin is unchanged |
 | C3a.0–C3a.1: V1–V3, T1, B1 (state), B3, B10 | Met |
 | C3a.2–C3a.3: S1–S4, B1–B9 | Met |
-| C3a.4: A1, A2, B11 | A1 and A2 met; B11 by K12's fallback: today's behaviour pinned (§3.4) |
+| C3a.4: A1, A2, B11 | Met. B11 first by K12's fallback (§3.4), then fixed in a follow-up (§5) |
 | TRACE §30; this report | Met |
 
 | Id | Theorem | Axioms |
@@ -49,7 +49,7 @@ pQ = `[propext, Quot.sound]`. The definitions `LinAtom.truth`, `LinAtom.toAtom` 
 | B8 | guard in a deselected alternative; in a dropped argument | logs nothing, witnessed (`b8_alt`, `b8_arg`) |
 | B9 | `x + x = 2` | one column, coefficient 2 (`b9_columns`); witnessed with `x = 1` (`b9_view`) |
 | B10 | pair-sorted ID; field of a root decided to zero | refused before evaluation (`b10_pair`, `b10_dead`) |
-| B11 | the binding-only search on B1's term | exhaustive and empty: today's behaviour, pinned (`b11_pinned`); the branch search is not exhaustive (`b11_branch`) |
+| B11 | the binding-only search on B1's term | after §5: no answer, `narrowingCut`, not exhaustive (`b11`); B7's term not exhaustive (`b11_b7`); B8's still exhaustive (`b11_b8`); a generated type cuts (`b11_generated`); the branch search is not exhaustive (`b11_branch`) |
 
 ## 2. What was built
 
@@ -73,7 +73,7 @@ S3 follows `doc/REVIEW-55-61.md` "A shorter route": the witness valuation is the
 
 The binding-only `sem` and `Constraint.holds` keep today's reading of an atom guard (it fails). The branch search is judged against a separate joint meaning, `semA`, that reads atoms by `LinAtom.truth`. This kept every existing statement unchanged, as the brief asks. **Proposal for C3d:** once the binding-only entry points no longer need the stub's reading, make `sem` read atoms by `truth` and drop `semA` (`semA_realize` then becomes the identity on atom-free terms). Until then a reader of `sem` sees atom guards fail.
 
-### 3.4 K12: the fallback
+### 3.4 K12: the fallback (fixed since, §5)
 
 The binding-only probe sends an atom guard through `checkConstraint`, which answers `.bad`; the branch fails; the round reports an exhaustive empty result (`b11_pinned`). K12 asks for undecided or the invalid outcome. That is not a local change: `checkConstraint` has three outcomes that the generator matches on (`Cleap/Meta/Connect.lean`), and the agreement and completeness proofs case on them. Per the brief, today's behaviour is pinned and **the surface slice C3d is blocked on it**. A candidate fix for C3d: let an atom guard probe and mean `cut` in the binding-only layer (`sem` gives `.cut`, the probe gives `.cut`). A cut sets `narrowingCut`, so the round is not exhaustive, and probe and `sem` keep agreeing. Its cost is the guard cases of the agreement and completeness proofs.
 
@@ -95,3 +95,17 @@ Every value leaf with a non-empty log builds the exact store from its whole map 
 - **Where a refutation plugs in.** In `bchildren`'s `post` case, after `refsOK`: build the exact store of the map with the extended log, run the solver, and drop the child when every leaf is closed. `closed_no_truth` is already the coverage obligation: a closed store leaves no valuation that makes the log true, so S2's induction goes through with one more case. The same check can run after an `assume` or `need` step when the log is non-empty, since a binding can close a store.
 - **Threading credit.** K4 keeps credit out of `Branch`. Carry it beside the branch in the frontier, `(Branch × Nat)`, split it at `branchMaps` forks (step C4's even split, remainder first), spend it at guard checks, and give the rest to the leaf. The account to prove is step C1b's `solve_leaves_le` summed over a round: total solver work at most the round's credit.
 - **A theorem to keep.** S4 and A1 should survive unchanged: a refutation only removes candidates that S2 no longer needs.
+
+## 5. Follow-up: K12 fixed
+
+Advised by Fable (no escalation). The binding-only layer now reads an atom guard as undecided:
+
+- `Check` gains a fourth outcome, `atom`; `checkConstraint D (.atom _) = .atom`; every probe maps it to `.cut` (`KicsLean/Search.lean`, the branch probes, and the generator's probe, `Cleap/Meta/Connect.lean`, one match alternative). The constructor makes Lean's exhaustiveness check find every consumer (`Check.Alike` gained a case).
+- Every `sem` (and `gsem`) guard case is `c.gate σ (sem σ x)`, with `Constraint.gate` in `Meaning.lean`: bindings pass or fail as before; an atom cuts. `Constraint.holds` is unchanged.
+- One class field changed: `SemTarget.sem_guard` now states the `gate` form. It is an internal proof interface that mirrors `Meaning.lean`; Fable judged the change consequential, not a weakening. No headline statement gained a hypothesis or lost a conclusion: `Agrees`, `Completes`, `SortedTerm`, `BranchTerm`, S1–S4, A1, A2 are verbatim. The repaired proofs only gained the atom case of guards, which is vacuous wherever a value is claimed.
+- **New theorem** `N.L.sem_semA`, `Bool.L.sem_semA`: where `sem` is not a cut, `semA` equals it. The binding-only meaning approximates the joint one. Under the old reading this was false (`sem` said `fail` where an atom could be true). No axioms.
+- Cost: a guarded `failed` (B7) is no longer exhaustive under the binding-only search; the branch search decides it.
+
+**Proposals (not DESIGN.md edits).**
+- D12: a narrowing cut also arises when a binding-only search meets an atom guard.
+- §3.3 is revised: once K12 holds, merging `semA` into `sem` conflicts with `Completes.simulate` (the probe cuts where `sem` would give a value). Either `sem` stays the binding-only approximation, bridged by `sem_semA`, or `Completes` is restated. This is for the design review before the C3d brief.

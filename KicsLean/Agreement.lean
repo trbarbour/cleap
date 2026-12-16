@@ -458,8 +458,9 @@ theorem N.L.probe_agree (hm : Models σ D) {Γ : Scope} {t : N.L} (ht : N.L.Scop
     simp only [N.L.probe] at h
     split at h
     · rename_i hok
-      simp only [N.L.sem, checkConstraint_ok_holds hm hok hc hΓ, if_true]
+      simp only [N.L.sem, Constraint.gate_eq_of_holds (checkConstraint_ok_holds hm hok hc hΓ)]
       exact ih a hΓ h
+    · cases h
     · cases h
     · cases h
   | cut => intro a _ h; cases h
@@ -518,8 +519,9 @@ theorem Bool.L.probe_agree (hm : Models σ D) {Γ : Scope} {t : Bool.L} (ht : Bo
     simp only [Bool.L.probe] at h
     split at h
     · rename_i hok
-      simp only [Bool.L.sem, checkConstraint_ok_holds hm hok hc hΓ, if_true]
+      simp only [Bool.L.sem, Constraint.gate_eq_of_holds (checkConstraint_ok_holds hm hok hc hΓ)]
       exact ih a hΓ h
+    · cases h
     · cases h
     · cases h
   | cut => intro a _ h; cases h

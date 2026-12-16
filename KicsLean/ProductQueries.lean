@@ -134,7 +134,7 @@ theorem sem_guarded (σ : Valuation) (bs : Binds) (i j : ID) (m : Nat) (s : Supp
     Semantics.sem σ ((guarded bs (Pair.L.mk (N.L.hole i) (N.L.hole j))).run m s) = .value v ↔
       (σ ⊨ bs) ∧ N.L.decode (σ i) = some v.1 ∧ N.L.decode (σ j) = some v.2 := by
   show Pair.L.sem σ (.guard _ (.bind bs) (Pair.L.mk (N.L.hole i) (N.L.hole j))) = _ ↔ _
-  simp only [Pair.L.sem, Constraint.holds]
+  simp only [Pair.L.sem, Constraint.gate_bind, Constraint.holds]
   by_cases hb : satB σ bs = true
   · rw [if_pos hb, ← satB_iff]
     simp only [hb, true_and, Semantics.sem, N.L.sem]
