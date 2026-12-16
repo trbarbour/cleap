@@ -208,6 +208,13 @@ def swCommand (L : Name) (ctors : List (Name × Nat)) : CommandElabM (TSyntax `c
   `(command| inductive $S:ident ($Gc : KicsLean.Scope → KicsLean.Constraint → Prop) :
       KicsLean.Scope → $LT → Prop where $cs:ctor*)
 
+/-- The suffixes of the goodness declarations `connectGoodness` adds under `T.L`. They are not
+part of `connectionSuffixes`: a collision with one of them (a constructor named `SW`, say) costs
+the type its goodness only, never its runtime connection. -/
+def goodnessSuffixes : List Name :=
+  [`SW, `instScopeShape, `toRef_sw, `ofRef_sw, `toRef_good, `ofRef_good, `unify_good,
+   `hole_good, `narrow_good, `instKnownSW, `embed_sw, `instEmbedSW]
+
 /-- The goodness lemmas of a connected type (TASK-E1, E1.3): its scope predicate, `ScopeShape`
 instance, `toRef`/`ofRef` in both directions, `=:=`, and one lemma per constructor in the
 generic form `KicsLean.GoodS`. Returns the lemmas for the walker; empty if any failed, in which
@@ -216,6 +223,8 @@ else changes, K11). -/
 def connectGoodness (t L : Name) (r : RefShape) (lifted : List (Name × Nat)) :
     CommandElabM (Array Name) := do
   let env0 ← getEnv
+  -- A name already taken (a constructor named `SW`, say): no goodness, nothing else changes.
+  if goodnessSuffixes.any (fun s => env0.contains (L ++ s)) then return #[]
   let msgs0 := (← get).messages
   let errors0 := msgs0.toList.filter (·.severity == .error) |>.length
   let n (s : Name) : Name := L ++ s
@@ -435,9 +444,8 @@ def connectionSuffixes : List Name :=
    `refMaps, `refIso, `valIso, `instNormalize, `instSemantics, `instApproxOrder, `instUnify,
    `instAgrees, `instCompletes, `instLawfulProbe, `narrow_eq, `toRef_narrow, `Approx,
    `approx_refl, `toRef_mono, `ofRef_mono, `instMonoTarget, `narrow_mono, `unify_mono,
-   `instKnown, `instEmbed, `embed_toRef, `instApproxRefl, `instKnownMono, `SW, `instScopeShape,
-   `toRef_sw, `ofRef_sw, `toRef_good, `ofRef_good, `unify_good, `hole_good, `narrow_good,
-   `instKnownSW, `embed_sw, `instEmbedSW]
+   `instKnown, `instEmbed, `embed_toRef, `instApproxRefl, `instKnownMono]
+
 
 /-! ## Search without proofs: a generated `Normalize` for unconnected types (TASK-3i I6)
 
