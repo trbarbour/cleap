@@ -515,3 +515,30 @@ Revises PR 47 (§18.2). Report: `doc/reports/REPORT-E1-tier2.md`, section "Step 
 Evidence for L23 is a reviewable decision record. Check that it answers the from-scratch question, gives a distinguishing example or criterion, and separates the preferred design from migration work. Track any interim compromise through its stated reconsideration trigger.
 
 The C3 review revisits D13, D23 and D36 against the inconsistent-guards example, replay with residuals and the failed witness lift. These are recommendations pending the C3 decision. This entry records neither an implementation proof nor a completed audit of earlier decisions.
+
+## 28. Design round after steps E2, C1b, C2 and C4 (`doc/REVIEW-55-61.md`) → planned verification
+
+Astra's two capsule examples were run on Lean 4.25.0 at `3288516` and hold: a client eliminator built with `Quotient.lift` reads 1 and 2 from the set-level capsules of `zero1` and `zero2`; and a query that matches on a free Boolean with zero on both arms gives two answers, while the term it narrows to has no hole or guard. Sections 24, 29 and 30 are reserved for steps S3, C3a and C2c.
+
+| Decision or question | Requirements | Evidence today | Planned |
+| --- | --- | --- | --- |
+| D37 Branch record for theory atoms | L12, L14, L17, L21, L23 | `Constraint.atom` is a stub; atoms attach to a query (`bridgeX`) | C3a: `Valid`, `Holds`, posting, a leaf-checking reference search, three separate theorems; then C3b–C3d |
+| D24 Set-level result hides counts | L18 | `Bag` is the permutation quotient; `visibleSize` reads multiplicity | C2c: the membership quotient, `forget` commuting with evaluation |
+| D33 Count gate on the source | L18 | `VarFree` inspects the evaluated term; `boolZero`'s shape passes it | C2c: a generator-checked source certificate now; a provenance invariant after P1 |
+| D32 Faithful encoding | L15, L22 | Only the program is fixed at registration | S3, with the totality and constructor laws and a bit-swap fixture |
+| D35 Order of triggering arguments | L6 | Callee order, untested when the condition names them differently | S3.4 (optional): one regression and a statement of which order governs |
+| D14 Solver credit across calls | L3 | One account within a call (`solve_leaves_le`) | C3b: credit threaded through guards and divided at forks |
+| D23 Accumulation with residual atoms | L4, L17 | Suppression by equal binding maps (`Accumulated.lean`), sound for bindings only | C3c: self-contained rounds first; suppression only with a coverage proof |
+| D25 Tasks bounded by work | L10 | Task creation is not bounded by nodes visited | Before solver calls run in parallel rounds (C3c) |
+| D36 X3b: a checked exact-store model is always witnessed | L17 | X3a proved; the runtime check stays | C3a reports whether the shorter route works at the leaf |
+
+### L23 applied to the decisions this round changes
+
+Section 27 records D13, D23 and D36. This round adds:
+
+| Decision | Original assumption | What is known now | Outcome |
+| --- | --- | --- | --- |
+| D24, D33 capsule result | An abstract bag with a private counted constructor hides counts | Any function that respects permutation, such as length, descends to the bag (run) | **Revise:** two quotients, membership for the ordinary result and permutation for the counted one. Preferred from scratch too: the type should carry exactly the observations D33 allows |
+| D33 count gate | No hole or guard in the evaluated term means no variable | Narrowing replaces a data hole by a choice (run) | **Revise:** the gate is a property of the source. Preferred: a kernel-checked provenance invariant; interim: a generator check, removed when P1 gives generated programs a sort context |
+| D12 `undecided` | The flag is raised where an obligation is first left open | A guarded failure must still be exhaustively empty | **Revise:** computed from the candidates that survive unresolved |
+| D14 work account | One budget per branch | Shared within a call since C1b; a fresh allowance per guard would defeat it | **Retain**, and extend across calls in C3b |
