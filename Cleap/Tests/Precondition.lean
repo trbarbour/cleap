@@ -278,7 +278,7 @@ error: logic: `if h : … then … else …` is supported only as a checked prec
   let a := Rigid.coin
   if _h : 0 < toNat a then a else failed
 
--- A partial application of a callee with a precondition.
+-- A callee with a precondition applied to fewer than all of its arguments.
 /--
 error: logic: `Cleap.Tests.Precondition.predP` is called rigidly (tier 2), but it has a precondition, and a call of it must give every argument
 -/
