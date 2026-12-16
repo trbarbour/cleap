@@ -507,3 +507,11 @@ Revises PR 47 (§18.2). Report: `doc/reports/REPORT-E1-tier2.md`, section "Step 
 | A deterministic split can starve a branch | REVIEW-39-53 §5 | `starved` (flags honest; twice the budget finishes) |
 | Rejected: a shared budget counter | D25 | `shared_counter_depends_on_order` |
 | Report | | `doc/reports/REPORT-C4.md` |
+
+## 27. L23, architectural integrity
+
+[Requirement](DESIGN.md#requirements) · [Review process](ARCHITECTURE.md#9-architectural-integrity) · [First application](REVIEW-55-61.md#applying-l23-to-c3-and-earlier-decisions)
+
+Evidence for L23 is a reviewable decision record. Check that it answers the from-scratch question, gives a distinguishing example or criterion, and separates the preferred design from migration work. Track any interim compromise through its stated reconsideration trigger.
+
+The C3 review revisits D13, D23 and D36 against the inconsistent-guards example, replay with residuals and the failed witness lift. These are recommendations pending the C3 decision. This entry records neither an implementation proof nor a completed audit of earlier decisions.
