@@ -505,7 +505,10 @@ theorem narrow_sound {σ : Valuation} (hσ : Coherent σ) {i : ID} {k : N.L → 
       subst hidx
       cases as with
       | nil => show Sem.ofOption (decode (σ i)) = _; rw [hσ']; rfl
-      | cons _ _ => simp at har
+      | cons _ _ =>
+        have := Option.some.inj har
+        simp only [GTerm.arity_app, List.length_cons] at this
+        exfalso; omega
   | 1, har, h =>
     refine ⟨.succ (.hole (i.child 0)), fun a ha => ?_, h⟩
     cases hσ' : σ i with
@@ -760,7 +763,10 @@ theorem narrow_sound {σ : Valuation} {i : ID} {k : Bool.L → R} {v : β}
       subst hidx
       cases as with
       | nil => show Sem.ofOption (decode (σ i)) = _; rw [hσ']; rfl
-      | cons _ _ => simp at har
+      | cons _ _ =>
+        have := Option.some.inj har
+        simp only [GTerm.arity_app, List.length_cons] at this
+        exfalso; omega
   | 1, har, h =>
     refine ⟨.true, fun a ha => ?_, h⟩
     cases ha
@@ -771,7 +777,10 @@ theorem narrow_sound {σ : Valuation} {i : ID} {k : Bool.L → R} {v : β}
       subst hidx
       cases as with
       | nil => show Sem.ofOption (decode (σ i)) = _; rw [hσ']; rfl
-      | cons _ _ => simp at har
+      | cons _ _ =>
+        have := Option.some.inj har
+        simp only [GTerm.arity_app, List.length_cons] at this
+        exfalso; omega
   | q + 2, _, h => exact absurd h sem_fail_ne
 
 theorem knownG_sound {k : Bool.L → (Bool → R) → R} {σ : Valuation}

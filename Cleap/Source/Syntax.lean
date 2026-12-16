@@ -1,0 +1,118 @@
+/-!
+# Source syntax (step S1, decisions S1a and S1b)
+
+The first slice of CLeaP's source language, given a meaning of its own without the lifter,
+lifted types, decision maps or search (L15, D34, Q12). Lean core only; this library imports
+nothing from `KicsLean` or `Cleap` (enforced by `scripts/check-source-deps.sh`).
+
+* Types (S1a): one two-constructor data type `bit` (`zero`, `one`) and pairs.
+* Binding (S1b): intrinsically scoped and typed de Bruijn indices. A term `Tm Γ a` is well
+  scoped and well typed by construction, so capture (E7) cannot even be written.
+* Renamings `Ren Γ Δ` are context morphisms; `Tm.rename` acts on terms (used for R1 and R2).
+* Substitutions `Sub Γ Δ` exist only for the negative control N2 (`Controls.lean`): the real
+  semantics never substitutes.
+-/
+
+namespace Cleap.Source
+
+/-- Source types (S1a): the two-constructor data type and pairs. -/
+inductive Ty : Type where
+  | bit : Ty
+  | pair (a b : Ty) : Ty
+  deriving DecidableEq, Repr
+
+/-- Typed contexts: the innermost binding is the head. -/
+abbrev Ctx : Type := List Ty
+
+/-- Intrinsically typed de Bruijn indices (S1b): `Var Γ a` is a proof that `a` occurs in `Γ`,
+together with the position at which it occurs. -/
+inductive Var : Ctx → Ty → Type where
+  | here {Γ : Ctx} {a : Ty} : Var (a :: Γ) a
+  | there {Γ : Ctx} {a b : Ty} : Var Γ a → Var (b :: Γ) a
+  deriving DecidableEq, Repr
+
+/-- Source terms (S1a). No functions, no free variables, no recursion in this slice.
+
+* `let_ e₁ e₂` binds `e₁` as index `here` in `e₂`;
+* `choice e₁ e₂` is `e₁ <|> e₂`;
+* `failed` has no value;
+* `caseBit s t f` inspects `s` and continues with `t` on `zero`, `f` on `one`. -/
+inductive Tm : Ctx → Ty → Type where
+  | var {Γ : Ctx} {a : Ty} : Var Γ a → Tm Γ a
+  | let_ {Γ : Ctx} {a b : Ty} : Tm Γ a → Tm (a :: Γ) b → Tm Γ b
+  | choice {Γ : Ctx} {a : Ty} : Tm Γ a → Tm Γ a → Tm Γ a
+  | failed {Γ : Ctx} {a : Ty} : Tm Γ a
+  | zero {Γ : Ctx} : Tm Γ .bit
+  | one {Γ : Ctx} : Tm Γ .bit
+  | pair {Γ : Ctx} {a b : Ty} : Tm Γ a → Tm Γ b → Tm Γ (.pair a b)
+  | fst {Γ : Ctx} {a b : Ty} : Tm Γ (.pair a b) → Tm Γ a
+  | snd {Γ : Ctx} {a b : Ty} : Tm Γ (.pair a b) → Tm Γ b
+  | caseBit {Γ : Ctx} {c : Ty} : Tm Γ .bit → Tm Γ c → Tm Γ c → Tm Γ c
+  deriving Repr
+
+/-- `coin` abbreviates `zero <|> one`; each occurrence is a fresh expression. -/
+def Tm.coin {Γ : Ctx} : Tm Γ .bit := .choice .zero .one
+
+/-! ## Renamings (context morphisms) -/
+
+/-- A renaming from `Γ` to `Δ`: every variable of `Γ` goes to a variable of `Δ` of the same
+type. Not required to be injective, so contraction is a renaming too. -/
+abbrev Ren (Γ Δ : Ctx) : Type := (a : Ty) → Var Γ a → Var Δ a
+
+/-- Extends a renaming under one more binding. -/
+def Ren.lift {Γ Δ : Ctx} {b : Ty} (r : Ren Γ Δ) : Ren (b :: Γ) (b :: Δ)
+  | _, .here => .here
+  | a, .there x => .there (r a x)
+
+/-- The renaming that skips one new innermost binding (weakening). -/
+def Ren.skip {Γ : Ctx} {b : Ty} : Ren Γ (b :: Γ) := fun _ x => .there x
+
+/-- Applies a renaming to a term (structural on the term). -/
+def Tm.rename {Γ Δ : Ctx} {a : Ty} (r : Ren Γ Δ) : Tm Γ a → Tm Δ a
+  | .var x => .var (r _ x)
+  | .let_ e₁ e₂ => .let_ (e₁.rename r) (e₂.rename r.lift)
+  | .choice e₁ e₂ => .choice (e₁.rename r) (e₂.rename r)
+  | .failed => .failed
+  | .zero => .zero
+  | .one => .one
+  | .pair e₁ e₂ => .pair (e₁.rename r) (e₂.rename r)
+  | .fst e => .fst (e.rename r)
+  | .snd e => .snd (e.rename r)
+  | .caseBit s t f => .caseBit (s.rename r) (t.rename r) (f.rename r)
+
+/-- Weakening: the same term under one more, unused, innermost binding. -/
+def Tm.weaken {Γ : Ctx} {a b : Ty} (e : Tm Γ a) : Tm (b :: Γ) a := e.rename Ren.skip
+
+/-! ## Substitutions (only for the negative control N2) -/
+
+/-- A substitution from `Γ` to `Δ`: every variable of `Γ` goes to a term over `Δ`. -/
+abbrev Sub (Γ Δ : Ctx) : Type := (a : Ty) → Var Γ a → Tm Δ a
+
+/-- Extends a substitution under one more binding. -/
+def Sub.lift {Γ Δ : Ctx} {b : Ty} (s : Sub Γ Δ) : Sub (b :: Γ) (b :: Δ)
+  | _, .here => .var .here
+  | a, .there x => (s a x).weaken
+
+/-- Applies a substitution to a term (structural on the term). -/
+def Tm.subst {Γ Δ : Ctx} {a : Ty} (s : Sub Γ Δ) : Tm Γ a → Tm Δ a
+  | .var x => s _ x
+  | .let_ e₁ e₂ => .let_ (e₁.subst s) (e₂.subst s.lift)
+  | .choice e₁ e₂ => .choice (e₁.subst s) (e₂.subst s)
+  | .failed => .failed
+  | .zero => .zero
+  | .one => .one
+  | .pair e₁ e₂ => .pair (e₁.subst s) (e₂.subst s)
+  | .fst e => .fst (e.subst s)
+  | .snd e => .snd (e.subst s)
+  | .caseBit c t f => .caseBit (c.subst s) (t.subst s) (f.subst s)
+
+/-- The substitution that replaces the innermost variable by `e` and renumbers the rest. -/
+def Sub.single {Γ : Ctx} {b : Ty} (e : Tm Γ b) : Sub (b :: Γ) Γ
+  | _, .here => e
+  | _, .there x => .var x
+
+/-- `body[e/x]` for the innermost variable `x`. -/
+def Tm.subst0 {Γ : Ctx} {a b : Ty} (body : Tm (b :: Γ) a) (e : Tm Γ b) : Tm Γ a :=
+  body.subst (Sub.single e)
+
+end Cleap.Source

@@ -10,4 +10,6 @@ R7 axioms: AuditFixtures.Bad.usesNativeDecide._proof_1_1: depends on [Lean.ofRed
 R7 axioms: AuditFixtures.Bad.usesNativeDecide: depends on [Lean.ofReduceBool, Lean.trustCompiler]
 R7 axioms: AuditFixtures.Bad.usesSorry: depends on [sorryAx]
 R8 axiom-free: AuditFixtures.AxiomFree.choosy: definition depends on [Classical.choice]
-audit: 12 violation(s) in 26 declarations
+R9 classical: AuditFixtures.Classical.usesEm: needs Classical.choice through AuditFixtures.Classical.usesEm (via Classical.em), not on the exception list: AuditFixtures.Classical.usesEm → Classical.em → Classical.choose → Classical.indefiniteDescription → Classical.choice
+R9 classical: AuditFixtures.Classical.viaHelper: needs Classical.choice through AuditFixtures.Classical.usesEm (via Classical.em), not on the exception list: AuditFixtures.Classical.viaHelper → AuditFixtures.Classical.usesEm → Classical.em → Classical.choose → Classical.indefiniteDescription → Classical.choice
+audit: 14 violation(s) in 29 declarations

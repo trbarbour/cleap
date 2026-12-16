@@ -429,10 +429,10 @@ theorem Refining.search_complete (P : Refining α) (hG : ∀ n, Completes.Good (
       ∃ a ∈ (P.search k budget).answers, (σ ⊨ a.map) ∧ Instance σ a.value v := by
   have hne : rounds k ≠ [] := by
     unfold rounds; split
-    · simp
+    · exact List.cons_ne_nil _ _
     · dsimp only; split
-      · simp
-      · simp
+      · exact List.ne_nil_of_mem (List.mem_map.mpr ⟨0, List.mem_range.mpr (Nat.succ_pos _), rfl⟩)
+      · exact List.ne_nil_of_mem (List.mem_append_right _ (List.mem_singleton_self k))
   obtain ⟨n, hn, hexn, hcov, hfr⟩ := searchRounds_stop P.run budget (rounds k) _ hne
     (fun _ _ b hb => by simp at hb) (rounds_sorted k) hex
   refine ⟨n, hn, fun m hnm σ v hc hv => ?_⟩

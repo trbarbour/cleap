@@ -1,0 +1,76 @@
+#!/usr/bin/env bash
+# Development rule of doc/TASK-A1.md (V6): modules marked migrated use no classical principle
+# directly. Rejects `open Classical`, the `classical` tactic, `Classical.byCases`,
+# `Classical.em` and `Classical.choice` in the code of every migrated module. Comments are
+# removed first, so a comment may name these principles to explain why they are avoided.
+#
+# This text check only catches mistakes early. The authority is the resolved dependency
+# check: rule R9 of `lake exe audit` and check 3 of `#audit_generated` (doc/CHECKS.md).
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+# Migrated modules: every module of the verified runtime, all freed of Classical.choice by
+# step A1 (doc/reports/REPORT-A1.md), the generator's runtime support, and the source
+# semantics of step S1. Listed by name,
+# never by pattern, so a new module joins only when someone marks it; each must exist.
+migrated=(
+  'KicsLean/Accumulated.lean' 'KicsLean/Agreement.lean' 'KicsLean/Completeness.lean'
+  'KicsLean/Core.lean' 'KicsLean/Equality.lean' 'KicsLean/EqualityTests.lean'
+  'KicsLean/GoodPrograms.lean' 'KicsLean/Goodness.lean' 'KicsLean/Invariants.lean'
+  'KicsLean/Lifted.lean' 'KicsLean/Meaning.lean' 'KicsLean/MonoGeneric.lean'
+  'KicsLean/Order.lean' 'KicsLean/Proofs.lean' 'KicsLean/Reference.lean'
+  'KicsLean/ReferenceMilestone.lean' 'KicsLean/Rigid.lean' 'KicsLean/RigidProofs.lean'
+  'KicsLean/RigidTests.lean' 'KicsLean/Search.lean' 'KicsLean/SearchSound.lean'
+  'KicsLean/SemLemmas.lean' 'KicsLean/Tests.lean' 'KicsLean/Transport.lean'
+  'KicsLean/Unification.lean' 'KicsLean/WellScoped.lean'
+  'Cleap/Prelude.lean' 'Cleap/PreludeProofs.lean'
+  # The source semantics of step S1 (library CleapSource, doc/TASK-S1.md).
+  'Cleap/Source/Axioms.lean' 'Cleap/Source/Controls.lean' 'Cleap/Source/Examples.lean'
+  'Cleap/Source/Renaming.lean' 'Cleap/Source/Semantics.lean' 'Cleap/Source/Syntax.lean'
+  'Cleap/Source/Value.lean'
+)
+
+pattern='(\bopen\s+Classical\b|(^|[^.[:alnum:]_])classical\b|\bClassical\.(byCases|em|choice)\b)'
+
+# Usage: check-classical.sh [FILE ...]  (default: the migrated modules)
+if [ "$#" -gt 0 ]; then
+  files=("$@")
+else
+  files=("${migrated[@]}")
+fi
+
+status=0
+for f in "${files[@]}"; do
+  if [ ! -f "$f" ]; then
+    echo "check-classical: $f does not exist" >&2
+    exit 1
+  fi
+  # Remove nested block comments and line comments, keeping line numbers.
+  if perl -0777 -ne '
+      my $s = $_; my $out = ""; my $depth = 0; my $i = 0; my $n = length $s;
+      while ($i < $n) {
+        my $two = substr($s, $i, 2);
+        if ($depth == 0 && $two eq "--") {
+          my $j = index($s, "\n", $i); $j = $n if $j < 0; $i = $j; next;
+        }
+        if ($two eq "/-") { $depth++; $i += 2; next; }
+        if ($depth > 0 && $two eq "-/") { $depth--; $i += 2; next; }
+        my $c = substr($s, $i, 1);
+        $out .= ($depth > 0 && $c ne "\n") ? " " : $c;
+        $i++;
+      }
+      my $ln = 0; my $bad = 0;
+      for my $line (split /\n/, $out, -1) {
+        $ln++;
+        if ($line =~ /'"$pattern"'/) { print STDERR "'"$f"':$ln: $line\n"; $bad = 1; }
+      }
+      exit($bad ? 0 : 1);' "$f"; then
+    status=1
+  fi
+done
+
+if [ "$status" -ne 0 ]; then
+  echo "check-classical: classical principle used directly in a migrated module (above)" >&2
+  exit 1
+fi
+echo "check-classical: ${#files[@]} migrated modules use no classical principle directly"

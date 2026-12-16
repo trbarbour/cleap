@@ -271,3 +271,42 @@ L13–L22 were adopted from `doc/ARCHITECTURE.md` on 15 December, some reworded 
 | L20 Auditable assumptions | D29, D31 | Pinned `#print axioms` on milestone theorems. The audit stops at rigid callees by name, which violates L20. | Gap | A1 |
 | L21 Representation independence | D11, D30 | Transport by whole-type isomorphisms; maps specified by valuations. | Partial | R2 (Q17) |
 | L22 Explicit proof obligations | D32 | `#logic_evidence` records why a unit has no `Refining` bundle (C8). | Partial | E1: capability report per query, checked in CI |
+
+## 14. Step A1 (TASK-A1.md): audit and constructivity → verification
+
+Step A1 serves L13 (constructive core) and L20 (auditable assumptions) through D29. For these two requirements this section supersedes the "Verified today" and "Status" columns of section 12. Decisions V1–V6 are the brief's.
+
+| Requirement or decision | Serves | Verified by |
+| --- | --- | --- |
+| V1, D29 (1): generated definitions are structural; no boundary | L3, L9 | check 1 in `Cleap/Meta/Audit.lean` (`structuralViolations`, scope `inGeneratedScope`); F1, F2 (the recursion of `Nat.gcd`, and of a user's own well-founded function, is not the generated code's) in `Cleap/Tests/AuditSelfTest.lean` |
+| V1, D29 (2): generated definitions use no axioms, up to the callees of their tier 2 calls; each axiom classified as computational or logical | L13 | check 2 (`check2Axioms`, `compAxioms`); F2 (stops at the wrapper), F4 (`compUse` not executable, `proofUse` logical) |
+| V2: only check 2 stops, at a callee read off the audited term | L20 | `rigidCallee?`, `usedOutsideRigid`; F3 fails before and after an unrelated registration of the same wrapper; `#audit_report` lists the rigid callees where check 2 stopped |
+| V1, D29 (3): a transitive axiom report over every constant, with paths | L13, L20 | check 3 (`axiomsOf`, `axiomReport`, `#audit_report`); F2 (path to `propext` through `Nat.gcd`), F3 (path to the fixture axiom through the helper, from the generated definition and from a theorem using the wrapper) |
+| V3: profiles computed from axioms | L13 | `Profile.ofAxioms`; counts per profile pinned in `Cleap/Tests/Audit.lean`; headline profiles pinned with `#axiom_profile` (theorem E, `Refining.search_complete`, `mergeSpec`, the milestone's `answers_iff`, `search_exact`, `search_has_instance`, `toRef_add`, the T2 theorems A1–A6) |
+| V4: an exception list that only shrinks; CI fails on a new dependency | L13, L20 | rule R9 of `lake exe audit` (`Audit/Main.lean`), list in `Audit/ExceptionData.lean`; F5 (`AuditFixtures/Classical.lean`), self-test list in `scripts/test-checks.sh`. Start: 121 declarations, 16 roots. End: empty |
+| V5, A1.3: remove the classical roots without weakening a statement | L13 | `wellScoped_add_alias` by the occurs check (`occursF_antitone`, `occursF_succ_canon`); `decidableMergeCase` (`aliasSpec`, `step_spec`); `Probe.decidableEqCut` (`bfs_eq`); local proofs replacing twelve classical core lemmas. `KicsLean`: 103 of 1,140 theorems needed `Classical.choice`, now 0 of 1,147 |
+| V6: no direct classical principle in migrated modules | L13 | `scripts/check-classical.sh` (C7), fixtures `AuditFixtures/ClassicalText.lean`, `AuditFixtures/ClassicalComments.lean` |
+| Step report | all of the above | `doc/reports/REPORT-A1.md` |
+
+## 15. Step S1: independent source rules (`doc/TASK-S1.md`)
+
+The first slice of L15's source semantics, in the library `CleapSource` (`Cleap/Source/`), which imports only Lean core and itself (D34, checked by CS1). Every headline theorem's axioms are pinned in `Cleap/Source/Axioms.lean`: at most `propext` and `Quot.sound` (L13's target, met here).
+
+| Item (TASK-S1) | Requirements and decisions | Verified by |
+| --- | --- | --- |
+| S1a, S1b: typed syntax with intrinsically scoped de Bruijn variables, renaming, weakening | L15, D34 | `Ty`, `Var`, `Tm`, `Ren`, `Tm.rename`, `Tm.weaken` (`Cleap/Source/Syntax.lean`) |
+| S1c: approximate values ordered by information, total values | L15, Q12 | `Val`, `Le` (`⊑`, reflexive, transitive, antisymmetric), `Total`, `Total.le_eq` (`Cleap/Source/Value.lean`) |
+| S1d, S1e: finite derivability with call-time choice, observations | L4, L5, L6, Q12 | `Derives`, `Obs`, inversion equations `Derives.*_iff` (`Cleap/Source/Semantics.lean`) |
+| R3: monotonicity in the observed value | L4 | `Derives.mono` |
+| E1, E6: two uses of one binding share one value (call-time choice) | L5, D27 | `Examples.e1_obs`, `Examples.e6_obs` (`Cleap/Source/Examples.lean`) |
+| E2: two evaluations of one expression are independent | L5, D27 | `Examples.e2_obs`, `Examples.e2_obs_four` |
+| E3, E5: an undemanded failure is harmless; demand is per constructor and per field | L6, "Strict evaluation doesn't change the meaning" | `Examples.e3_obs`, `Examples.e5_obs` |
+| E4: a demanded failure fails | L4 | `Examples.e4_obs` |
+| E7: shadowing without capture | L15 | `Examples.e7_obs` |
+| R1, R2: stability under weakening and under any renaming (context morphism, contraction included) | L15 | `Derives.weaken_iff`, `Derives.let_unused_iff`, `Derives.rename_iff` (`Cleap/Source/Renaming.lean`) |
+| N1: an eager `let` loses E3 | L6 | `DerivesEager`, `eager_e3_no_obs`, `eager_disagrees_on_e3` (`Cleap/Source/Controls.lean`) |
+| N2: substitution (run-time choice) admits `(0, 1)` for E1 | L5, D27 | `DerivesSubst`, `e1_subst_body`, `subst_e1_admits_01`, `subst_disagrees_on_e1` |
+| E1b, E2b (beyond the brief): E1 and E2 at type `bit` through an equality test `same`, for step S2, whose runtime connects `bit`-shaped types but not pairs; N2 admits `one` for E1b | L5, D27, D34 | `Examples.e1b_obs`, `Examples.e2b_obs`, `subst_disagrees_on_e1b` |
+| D1, D2: dependency direction | D34 | `scripts/check-source-deps.sh` (CS1) and its self-test, fixture `scripts/fixtures/source-deps-bad` |
+| D3: pinned assumptions | L13, L20 | `Cleap/Source/Axioms.lean` |
+| Step report | all of the above | `doc/reports/REPORT-S1.md` |

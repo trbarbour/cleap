@@ -71,6 +71,12 @@ def arity (g : GTerm) : Nat := g.args.length
 /-- `g` has constructor `k` with `a` arguments. -/
 def ctorIs (g : GTerm) (k a : Nat) : Bool := g.index == k && g.arity == a
 
+/-- `n == n` at `Nat`, proved without axioms. It takes priority over core's `beq_self_eq_true`,
+whose `LawfulBEq Nat` instance goes through the lawful-order instances of `Nat`, which use
+`Classical.choice` in Lean 4.25; `simp` on `ctorIs` would otherwise make the proofs that use it
+classical (TASK-A1, A1.3). -/
+@[simp high] theorem nat_beq_self (n : Nat) : (n == n) = true := decide_eq_true rfl
+
 @[simp] theorem index_app (k : Nat) (as : List GTerm) : (app k as).index = k := rfl
 @[simp] theorem args_app (k : Nat) (as : List GTerm) : (app k as).args = as := rfl
 @[simp] theorem arity_app (k : Nat) (as : List GTerm) : (app k as).arity = as.length := rfl

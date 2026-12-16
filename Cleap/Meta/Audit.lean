@@ -1,34 +1,51 @@
 import Cleap.Meta.Ext
 
 /-!
-# Cleap.Meta.Audit: generated declarations are structural and axiom-free
+# Cleap.Meta.Audit: the audit in three parts (D29, TASK-A1)
 
-The mechanical check required by TASK-3x ("Rules", acceptance criterion 3) and carried over by TASK-3y ("Rules"). For each
-declaration that a generator recorded in `generatedExt`:
+Metaprogram module (exempt from the text check by name, see `scripts/check-forbidden.sh`).
 
-* G1: it is a definition, not `unsafe`, not partial, not `@[implemented_by]`, not `@[extern]`;
-* G2: neither it nor any declaration of this package it depends on uses `WellFounded.fix`,
-  `WellFounded.fixF` or `Lean.Order.fix` (well-founded recursion, `partial_fixpoint`), so the
-  recursion is structural (L3, D3);
-* G3: it depends on no axiom at all (L9; the brief's "no axioms").
+The audit of every declaration a generator recorded (`generatedExt`: lifted definitions;
+`generatedProofExt`: generated theorems and *bundles*, definitions that pack a generated theorem)
+has three checks, which replace the single walk of steps 3y and 3i (TASK-A1, V1):
 
-Generated theorems and *bundles* (definitions packing a generated theorem), recorded in
-`generatedProofExt`, are checked by rule P instead (TASK-3i J7): G1 without "a definition"
-(a theorem is allowed), G2, and no axiom beyond `propext`, `Quot.sound` and
-`Classical.choice` (so no `sorryAx`).
+1. **Structural** (G2 of TASK-3x): no generated declaration reachable from it uses
+   `WellFounded.fix`, `WellFounded.fixF` or `Lean.Order.fix`, so its recursion is structural
+   (L3, D3). The walk has no boundary, but it follows generated code only: declarations a
+   generator recorded, Lean's auxiliaries of them, and the Cleap library (`inGeneratedScope`).
+   So the recursion form of a function called rigidly, such as `Nat.gcd` or a user's own
+   well-founded function, is not the generated code's (TASK-A1, F2).
+2. **Computation** (L13, first sentence; G3 of TASK-3x): a generated *definition* depends on
+   no axiom at all, in any position, up to the callees of its tier 2 calls. Each axiom found
+   is classified (TASK-A1, F4): *computational* if the compiled code needs it (proofs and types
+   are erased, so it fails the executable requirement), *logical* if only proofs and types do.
+   For a bundle, which packs theorems, only computational axioms are violations; its logical
+   ones are judged by check 3. This is the only walk with a boundary: it does not enter `f`
+   where `f` is the function argument of a tier 2 combinator (`KicsLean.rigid1/2/3`,
+   `rigidDec`, `rigidDec2`, or the plain value of `KicsLean.embed`) *in the term being walked*,
+   and `f` is registered as a rigid callee. The boundary is read off the audited term itself,
+   so no registration elsewhere and no import order can change a verdict (V2).
+3. **Dependencies** (L13 target, L20): a transitive walk over every constant, with no
+   boundary. Rigid callees, helpers, instances and proof bundles are all traversed. Each axiom
+   found is reported with a dependency path. The *profile* of a declaration is computed from
+   its axioms (V3): `none`, `proof` (at most `propext` and `Quot.sound`), `classical` (also
+   `Classical.choice`), or `beyond` (anything else, such as `sorryAx`). A generated definition
+   may have profile `proof` at most; a generated theorem or bundle may have `classical` at
+   most here, and the exception list (`Audit/Exceptions.lean`, enforced by `lake exe audit`,
+   rule R9) decides which declarations may need `Classical.choice`.
 
-Lean's own auxiliaries of a generated declaration (`match_1`, `brecOn` uses) are in the
-package and are covered by G2 and G3 through the dependency walk.
+G1 still holds for every recorded declaration: not `unsafe`, not partial, not
+`@[implemented_by]`, not `@[extern]`; a definition (or, for `generatedProofExt`, a theorem).
 
-**Rigid callees.** A function that generated code calls rigidly (tier 2, TASK-3i I7) is user
-code run unchanged on plain values, such as `Nat.gcd` by well-founded recursion. The walks of
-G2 and G3 stop at it (`rigidCalleeExt`): its recursion and axioms are the user's, and the
-generated code around it must still be structural and axiom-free.
+The functions here are shared with the `audit` executable (`Audit/Main.lean`), which runs check
+3 over every theorem of the package against the exception list.
 -/
 
 open Lean Elab Command Meta
 
 namespace Cleap.Meta
+
+/-! ## Common definitions -/
 
 /-- Constants that mark non-structural recursion. -/
 def nonStructural : List Name := [``WellFounded.fix, ``WellFounded.fixF, `Lean.Order.fix]
@@ -41,47 +58,340 @@ def inPackage (env : Environment) (n : Name) : Bool :=
     | some m => (`Cleap).isPrefixOf m
     | none => false
 
-/-- Whether generated code calls `n` rigidly (a boundary of the walks). -/
+/-- Whether a generator registered `n` as a function it calls rigidly (tier 2, TASK-3i I7).
+Registration alone never stops a walk: see `rigidCallee?`. -/
 def isRigidCallee (env : Environment) (n : Name) : Bool := (findIn rigidCalleeExt env n).isSome
 
-/-- The axioms `n` depends on, not looking inside rigid callees. -/
-def collectAxiomsUpTo (env : Environment) (n : Name) : Array Name := Id.run do
-  let mut seen : NameSet := {}
-  let mut todo := [n]
-  let mut axs : Array Name := #[]
-  while !todo.isEmpty do
-    let m := todo.head!
-    todo := todo.tail!
-    if seen.contains m then continue
-    seen := seen.insert m
-    if m != n && isRigidCallee env m then continue
-    let some mi := env.find? m | continue
-    if mi matches .axiomInfo _ then axs := axs.push m
-    for c in mi.getUsedConstantsAsSet.toList do
-      unless seen.contains c do todo := c :: todo
-  return axs
+/-! ## Profiles (TASK-A1, V3) -/
 
-/-- The axioms a generated theorem or bundle may use (TASK-3i, Rules). -/
+/-- The axioms of L13's target profile for proofs. -/
+def proofAxioms : List Name := [``propext, ``Quot.sound]
+
+/-- The axioms any generated theorem or bundle may use, `Classical.choice` only on the
+exception list (TASK-3i J7, TASK-A1 V3). -/
 def permittedAxioms : List Name := [``propext, ``Quot.sound, ``Classical.choice]
 
-/-- The violations of one declaration; `proof` selects rule P (theorems and bundles). -/
-def auditDecl (n : Name) (proof : Bool := false) : CoreM (List String) := do
-  let env ← getEnv
-  let some ci := env.find? n | return [s!"{n}: not declared"]
-  let mut out : List String := []
-  -- G1.
-  if proof then
-    unless ci matches .defnInfo _ | .thmInfo _ do out := s!"P {n}: not a definition or theorem" :: out
-  else
-    unless ci matches .defnInfo _ do out := s!"G1 {n}: not a definition" :: out
-  if ci.isUnsafe then out := s!"G1 {n}: unsafe" :: out
-  if ci.isPartial then out := s!"G1 {n}: partial" :: out
-  if (Compiler.getImplementedBy? env n).isSome then out := s!"G1 {n}: implemented_by" :: out
-  if isExtern env n then out := s!"G1 {n}: extern" :: out
-  -- G2: walk the package's declarations reachable from `n`.
+/-- The permitted assumption profiles, from strictest to weakest (TASK-A1, V3), and `beyond`
+for anything outside them. A profile is always computed from the axioms, never declared. -/
+inductive Profile where
+  /-- No axioms: generated computation. -/
+  | none
+  /-- At most `propext` and `Quot.sound`: L13's target for proofs. -/
+  | proof
+  /-- Also `Classical.choice`: allowed only for a declaration on the exception list. -/
+  | classical
+  /-- An axiom outside the three permitted ones. -/
+  | beyond
+  deriving BEq, Repr, Inhabited
+
+/-- Strictness order: `p.le q` when every declaration of profile `p` is allowed at `q`. -/
+def Profile.rank : Profile → Nat
+  | .none => 0
+  | .proof => 1
+  | .classical => 2
+  | .beyond => 3
+
+def Profile.le (p q : Profile) : Bool := p.rank ≤ q.rank
+
+def Profile.name : Profile → String
+  | .none => "none"
+  | .proof => "propext + Quot.sound"
+  | .classical => "propext + Quot.sound + Classical.choice"
+  | .beyond => "beyond the permitted axioms"
+
+/-- The least profile that allows the axioms `axs`. -/
+def Profile.ofAxioms (axs : Array Name) : Profile :=
+  if axs.isEmpty then .none
+  else if axs.all proofAxioms.contains then .proof
+  else if axs.all permittedAxioms.contains then .classical
+  else .beyond
+
+theorem Profile.ofAxioms_empty : Profile.ofAxioms #[] = .none := rfl
+
+/-! ## Check 3: the transitive dependency walk
+
+`axiomsOf` is memoised over the whole environment, so that running it over thousands of
+theorems shares the walk through Lean core. The dependency graph of kernel declarations is
+acyclic except through `unsafe` declarations; a constant met again while it is still being
+walked contributes nothing (a cycle can only pass through `unsafe` code, which G1 and audit
+rule R1 reject separately). -/
+
+/-- Memo of the axioms each constant depends on (sorted by name, without duplicates). -/
+abbrev AxiomMemo := Std.HashMap Name (Array Name)
+
+/-- Sorted union without duplicates. -/
+def unionNames (a b : Array Name) : Array Name :=
+  (b.foldl (fun acc n => if acc.contains n then acc else acc.push n) a).qsort Name.lt
+
+/-- The axioms `n` depends on transitively, through every constant (check 3). -/
+partial def axiomsOf (env : Environment) (n : Name) : StateM AxiomMemo (Array Name) := do
+  if let some axs := (← get)[n]? then return axs
+  -- Placeholder while `n` is being walked (see the module note on cycles).
+  modify (·.insert n #[])
+  let some ci := env.find? n | return #[]
+  let mut axs : Array Name := if ci matches .axiomInfo _ then #[n] else #[]
+  for c in ci.getUsedConstantsAsSet.toList do
+    axs := unionNames axs (← axiomsOf env c)
+  modify (·.insert n axs)
+  return axs
+
+/-- A dependency path from `n` to the axiom `ax`, both included: at each step, the first used
+constant (in name order) that still depends on `ax`. Runs after `axiomsOf n`, so the memo
+holds every constant met. -/
+partial def pathTo (env : Environment) (n ax : Name) : StateM AxiomMemo (List Name) := do
+  if n == ax then return [ax]
+  let some ci := env.find? n | return [n]
+  let used := ci.getUsedConstantsAsSet.toList.toArray.qsort Name.lt
+  for c in used do
+    if c != n && (← axiomsOf env c).contains ax then
+      return n :: (← pathTo env c ax)
+  return [n]
+
+/-- The axioms of `n`, each with a dependency path (check 3). -/
+def axiomReport (env : Environment) (n : Name) :
+    StateM AxiomMemo (Array (Name × List Name)) := do
+  let axs ← axiomsOf env n
+  axs.mapM fun ax => return (ax, ← pathTo env n ax)
+
+/-- Renders a dependency path. -/
+def renderPath (p : List Name) : String := " → ".intercalate (p.map toString)
+
+/-- The roots through which `n` needs `Classical.choice`: each declaration `r` of the package
+(`pkg r`), reached from `n` through declarations of the package, that directly uses a constant
+`e` outside the package which needs `Classical.choice`; reported as `(r, e)`. Internal
+auxiliaries (`foo._proof_1`) are reported as the declaration they belong to. -/
+partial def classicalRoots (env : Environment) (pkg : Name → Bool) (n : Name) :
+    StateM AxiomMemo (Array (Name × Name)) := do
   let mut seen : NameSet := {}
   let mut todo := [n]
-  let mut bad : NameSet := {}
+  let mut out : Array (Name × Name) := #[]
+  while !todo.isEmpty do
+    let m := todo.head!
+    todo := todo.tail!
+    if seen.contains m then continue
+    seen := seen.insert m
+    let some ci := env.find? m | continue
+    for c in ci.getUsedConstantsAsSet.toList.toArray.qsort Name.lt do
+      unless (← axiomsOf env c).contains ``Classical.choice do continue
+      if pkg c then
+        unless seen.contains c do todo := c :: todo
+      else
+        let r := ownerOf m
+        unless out.contains (r, c) do out := out.push (r, c)
+  return out.qsort fun a b => a.1.lt b.1 || (a.1 == b.1 && a.2.lt b.2)
+where
+  /-- `foo._proof_1` ↦ `foo`: drop trailing internal components. -/
+  ownerOf : Name → Name
+    | n@(.str p s) => if s.startsWith "_" && !p.isAnonymous then ownerOf p else n
+    | n@(.num p _) => if p.isAnonymous then n else ownerOf p
+    | n => n
+
+/-! ## Check 2: axioms in computational positions -/
+
+/-- The tier 2 combinators, each with the explicit binder whose argument is the rigidly
+called function (or, for `embed`, the plain value of a call with no value arguments). -/
+def rigidCombinators : List (Name × Option Name) :=
+  [(`KicsLean.rigid1, some `f), (`KicsLean.rigid2, some `f), (`KicsLean.rigid3, some `f),
+   (`KicsLean.rigidDec, some `f), (`KicsLean.rigidDec2, some `f), (`KicsLean.Embed.embed, none)]
+
+/-- The position of the binder named `binder` in the type of `fn`, or of its last binder when
+`binder` is `none` (the value argument of `embed`, whose binder is anonymous). -/
+def binderIndex (env : Environment) (fn : Name) (binder : Option Name) : Option Nat := do
+  let ci ← env.find? fn
+  let names := ci.type.getForallBinderNames
+  match binder with
+  | some b => names.idxOf? b
+  | none => if names.isEmpty then none else some (names.length - 1)
+
+/-- If `f args` is a tier 2 call whose callee is a registered rigid callee, the callee and the
+argument position that holds it (check 2's only boundary, V2). For `embed`, its value
+argument is the callee only when its head is a registered rigid callee. -/
+def rigidCallee? (env : Environment) (f : Expr) (args : Array Expr) : Option (Name × Nat) := do
+  let fn ← f.constName?
+  let (_, binder) ← rigidCombinators.find? (·.1 == fn)
+  let i ← binderIndex env fn binder
+  let a ← args[i]?
+  let c ← a.getAppFn.constName?
+  if isRigidCallee env c then some (c, i) else none
+
+/-- What check 2 found below a constant: axioms reached computationally, each with its path
+from that constant, and the rigid callees at which the walk stopped. -/
+structure CompResult where
+  axioms : Array (Name × List Name) := #[]
+  rigid : Array Name := #[]
+  deriving Inhabited
+
+/-- Memo of check 2 per constant. A constant's result depends only on its own value and on
+the results of the constants it uses computationally, since the boundary is read off each
+term (V2); so one memo serves every audited declaration. -/
+abbrev CompMemo := Std.HashMap Name CompResult
+
+/-- Whether `e` is erased by the compiler: a proof, a type, or a type former. -/
+def isErased (e : Expr) : MetaM Bool := do
+  try
+    if ← isProof e then return true
+    if ← isType e then return true
+    let t ← whnfD (← inferType e)
+    -- A type former such as `fun α => List α`.
+    return (← forallTelescopeReducing t fun _ b => return b.isSort)
+  catch _ => return false
+
+mutual
+/-- The constants `e` uses in computational positions, and the rigid callees it calls. -/
+partial def compConsts (e : Expr) : StateRefT (NameSet × NameSet) MetaM Unit := do
+  if ← isErased e then return
+  match e with
+  | .mdata _ b => compConsts b
+  | .proj _ _ b => compConsts b
+  | .lam .. => lambdaTelescope e fun _ b => compConsts b
+  | .letE n t v b _ =>
+    compConsts v
+    withLetDecl n t v fun x => compConsts (b.instantiate1 x)
+  | .const c _ => modify fun (cs, rs) => (cs.insert c, rs)
+  | .app .. =>
+    let f := e.getAppFn
+    let args := e.getAppArgs
+    let skip := rigidCallee? (← getEnv) f args
+    if let some (c, _) := skip then modify fun (cs, rs) => (cs, rs.insert c)
+    match f with
+    | .const c _ => modify fun (cs, rs) => (cs.insert c, rs)
+    | _ => compConsts f
+    for h : i in [:args.size] do
+      unless skip.any (·.2 == i) do compConsts args[i]
+  | _ => return
+end
+
+/-- Check 2 below the constant `n`: walks the value of every definition reached through
+computational positions. Theorems are never computational. -/
+partial def compAxioms (n : Name) : StateRefT CompMemo MetaM CompResult := do
+  if let some r := (← get)[n]? then return r
+  modify (·.insert n {})
+  let env ← getEnv
+  let some ci := env.find? n | return {}
+  let value? : Option Expr := match ci with
+    | .defnInfo d => some d.value
+    | .opaqueInfo d => some d.value
+    | _ => none
+  let mut res : CompResult := {}
+  if ci matches .axiomInfo _ then res := { res with axioms := #[(n, [n])] }
+  if let some v := value? then
+    let ((), (cs, rs)) ← (compConsts v).run ({}, {})
+    res := { res with rigid := rs.toList.toArray.qsort Name.lt }
+    for c in cs.toList.toArray.qsort Name.lt do
+      if c == n then continue
+      let r ← compAxioms c
+      for (ax, p) in r.axioms do
+        unless res.axioms.any (·.1 == ax) do res := { res with axioms := res.axioms.push (ax, n :: p) }
+  modify (·.insert n res)
+  return res
+
+/-! ## The three checks on one declaration -/
+
+/-- The state shared by the audit of many declarations. -/
+structure AuditState where
+  axioms : AxiomMemo := {}
+  comp : CompMemo := {}
+
+abbrev AuditM := StateRefT AuditState MetaM
+
+def runAxioms {α : Type} (x : StateM AxiomMemo α) : AuditM α := do
+  let (a, m) := x.run (← get).axioms
+  modify fun s => { s with axioms := m }
+  return a
+
+def runComp (n : Name) : AuditM CompResult := do
+  let (r, m) ← (compAxioms n).run (← get).comp
+  modify fun s => { s with comp := m }
+  return r
+
+/-- The constants `e` uses, except the callee of each tier 2 call in it (check 2's boundary,
+read off the term, V2). Shared subterms are visited once. -/
+partial def usedOutsideRigid (env : Environment) (e : Expr) : NameSet :=
+  (go e).run ({}, {}) |>.2.1
+where
+  go (e : Expr) : StateM (NameSet × Std.HashSet Expr) Unit := do
+    if (← get).2.contains e then return
+    modify fun (cs, seen) => (cs, seen.insert e)
+    match e with
+    | .app .. =>
+      let f := e.getAppFn
+      let args := e.getAppArgs
+      let skip := rigidCallee? env f args
+      go f
+      for h : i in [:args.size] do
+        unless skip.any (·.2 == i) do go args[i]
+    | .const c _ => modify fun (cs, seen) => (cs.insert c, seen)
+    | .lam _ t b _ | .forallE _ t b _ => go t; go b
+    | .letE _ t v b _ => go t; go v; go b
+    | .mdata _ b | .proj _ _ b => go b
+    | _ => return
+
+/-- The constants check 2 follows from `ci`: all it uses, except where a tier 2 call's callee is
+skipped. Only terms that mention a tier 2 combinator need the traversal. -/
+def check2Used (env : Environment) (ci : ConstantInfo) : NameSet :=
+  let all := ci.getUsedConstantsAsSet
+  if rigidCombinators.any (all.contains ·.1) then
+    let fromType := usedOutsideRigid env ci.type
+    match ci.value? (allowOpaque := true) with
+    | some v => (usedOutsideRigid env v).toList.foldl (·.insert ·) fromType
+    | none => fromType
+  else all
+
+/-- Check 2's walk from `n`: every axiom reached through any position, up to the tier 2
+callees of the terms walked, each with a path. -/
+def check2Axioms (env : Environment) (n : Name) : Array (Name × List Name) := Id.run do
+  let mut parent : NameMap Name := {}
+  let mut seen : NameSet := ({} : NameSet).insert n
+  let mut queue : Array Name := #[n]
+  let mut next := 0
+  let mut found : Array Name := #[]
+  while h : next < queue.size do
+    let m := queue[next]
+    next := next + 1
+    let some mi := env.find? m | continue
+    if mi matches .axiomInfo _ then found := found.push m
+    for c in (check2Used env mi).toList.toArray.qsort Name.lt do
+      unless seen.contains c do
+        seen := seen.insert c
+        parent := parent.insert c m
+        queue := queue.push c
+  let path (a : Name) : List Name := Id.run do
+    let mut p := [a]
+    let mut cur := a
+    for _ in [:parent.size + 1] do
+      match parent.find? cur with
+      | some q => p := q :: p; cur := q
+      | none => break
+    return p
+  return (found.qsort Name.lt).map fun a => (a, path a)
+
+/-- Whether check 1 follows `c`: generated code, never user code. That is a declaration a
+generator recorded (or one being audited), one of Lean's auxiliaries of such a declaration
+(named below it: `f.L.match_1`, `f.L._sunfold`, `T.L.brecOn`), or a declaration of the Cleap
+library outside its tests (`Cleap.Prelude`). The scope comes from the generator's record of
+its own output, so registering a rigid call anywhere cannot change it (V2). -/
+def inGeneratedScope (env : Environment) (generated : NameSet) (c : Name) : Bool :=
+  owned c || libraryModule
+where
+  owned : Name → Bool
+    | .anonymous => false
+    | n@(.str p _) => generated.contains n || owned p
+    | n@(.num p _) => generated.contains n || owned p
+  libraryModule : Bool :=
+    match env.getModuleIdxFor? c with
+    | none => false
+    | some idx => match env.header.moduleNames[idx.toNat]? with
+      | some m => (`Cleap).isPrefixOf m && !(`Cleap.Tests).isPrefixOf m
+      | none => false
+
+/-- Check 1: the generated declarations reachable from `n` that use well-founded recursion
+(V1). The walk follows generated code only (`inGeneratedScope`), so a user function called
+rigidly, such as one by well-founded recursion, is not part of it; check 3 still reports that
+function's axioms. -/
+def structuralViolations (env : Environment) (generated : NameSet) (n : Name) : Array Name := Id.run do
+  let mut seen : NameSet := {}
+  let mut todo := [n]
+  let mut bad : Array Name := #[]
   while !todo.isEmpty do
     let m := todo.head!
     todo := todo.tail!
@@ -89,48 +399,143 @@ def auditDecl (n : Name) (proof : Bool := false) : CoreM (List String) := do
     seen := seen.insert m
     let some mi := env.find? m | continue
     for c in mi.getUsedConstantsAsSet.toList do
-      if nonStructural.contains c then bad := bad.insert m
-      if inPackage env c && !seen.contains c && !isRigidCallee env c then todo := c :: todo
-  unless bad.isEmpty do
-    out := s!"G2 {n}: well-founded recursion in {bad.toList}" :: out
-  -- G3, or P's axiom rule.
-  let axs := collectAxiomsUpTo env n
-  if proof then
-    let extra := axs.toList.filter (!permittedAxioms.contains ·)
-    unless extra.isEmpty do out := s!"P {n}: depends on axioms {extra}" :: out
-  else
-    unless axs.isEmpty do out := s!"G3 {n}: depends on axioms {axs.toList}" :: out
-  return out.reverse
+      if nonStructural.contains c && !bad.contains m then bad := bad.push m
+      if inGeneratedScope env generated c && !seen.contains c then todo := c :: todo
+  return bad.qsort Name.lt
 
-/-- Audits `names`; logs one line per violation and returns how many there were. -/
-def auditNames (names : Array Name) (proof : Bool := false) : CommandElabM Nat := do
+/-- The violations of one recorded declaration, and its profile. `proof` selects the rules of
+`generatedProofExt` (a theorem is allowed, and profile `classical` at most). -/
+def auditDecl (n : Name) (proof : Bool := false) (generated : NameSet := {}) :
+    AuditM (List String × Profile) := do
+  let env ← getEnv
+  let some ci := env.find? n | return ([s!"{n}: not declared"], .beyond)
+  let mut out : Array String := #[]
+  -- G1.
+  if proof then
+    unless ci matches .defnInfo _ | .thmInfo _ do out := out.push s!"G1 {n}: not a definition or theorem"
+  else
+    unless ci matches .defnInfo _ do out := out.push s!"G1 {n}: not a definition"
+  if ci.isUnsafe then out := out.push s!"G1 {n}: unsafe"
+  if ci.isPartial then out := out.push s!"G1 {n}: partial"
+  if (Compiler.getImplementedBy? env n).isSome then out := out.push s!"G1 {n}: implemented_by"
+  if isExtern env n then out := out.push s!"G1 {n}: extern"
+  -- Check 1.
+  let bad := structuralViolations env (generated.insert n) n
+  unless bad.isEmpty do out := out.push s!"structural {n}: well-founded recursion in {bad.toList}"
+  -- Check 2, for definitions (generated or bundles): no axiom at all, up to tier 2 callees.
+  -- Each axiom found is classified: computational if the compiled code needs it (it fails the
+  -- executable requirement), logical if only proofs and types do (TASK-A1, F4).
+  -- A bundle (a definition in `generatedProofExt`) packs theorems, so only the executable
+  -- requirement applies to it; its logical axioms are judged by check 3.
+  if ci matches .defnInfo _ then
+    let found := check2Axioms env n
+    unless found.isEmpty do
+      let comp ← runComp n
+      for (ax, p) in found do
+        match comp.axioms.find? (·.1 == ax) with
+        | some (_, cp) =>
+          out := out.push s!"computation {n}: uses {ax} computationally (not executable): {renderPath cp}"
+        | none =>
+          unless proof do
+            out := out.push s!"computation {n}: uses {ax} in a proof or type (logical): {renderPath p}"
+  -- Check 3.
+  let rep ← runAxioms (axiomReport env n)
+  let prof := Profile.ofAxioms (rep.map (·.1))
+  let ceiling : Profile := if proof then .classical else .proof
+  unless prof.le ceiling do
+    for (ax, p) in rep do
+      let allowed := if proof then permittedAxioms else proofAxioms
+      unless allowed.contains ax do
+        out := out.push s!"dependencies {n}: {ax} is outside profile {ceiling.name}: {renderPath p}"
+  return (out.toList, prof)
+
+/-- Audits `names`; logs one line per violation; returns the violation count and the number
+of declarations at each profile. -/
+def auditNames (names : Array Name) (proof : Bool := false) :
+    AuditM (Nat × Array (Profile × Nat)) := do
+  let env ← getEnv
+  let generated : NameSet := (generatedExt.getState env ++ generatedProofExt.getState env ++
+    names).foldl (·.insert ·) {}
   let mut count := 0
+  let mut tally : Array (Profile × Nat) := #[(.none, 0), (.proof, 0), (.classical, 0), (.beyond, 0)]
   for n in names do
-    for v in ← liftCoreM (auditDecl n proof) do
+    let (vs, p) ← auditDecl n proof generated
+    tally := tally.map fun (q, k) => if q == p then (q, k + 1) else (q, k)
+    for v in vs do
       logError v
       count := count + 1
-  return count
+  return (count, tally)
 
-/-- `#audit_generated`: audits every recorded generated declaration; an error fails the build.
-It also fails when nothing was recorded, so a broken record cannot pass vacuously. -/
+def renderTally (t : Array (Profile × Nat)) : String :=
+  ", ".intercalate (t.toList.filter (·.2 != 0) |>.map fun (p, k) => s!"{k} {p.name}")
+
+def runAudit {α : Type} (x : AuditM α) : CommandElabM α :=
+  liftTermElabM (x.run' {})
+
+/-- `#audit_generated`: the three checks on every recorded generated declaration; an error
+fails the build. It also fails when nothing was recorded, so a broken record cannot pass
+vacuously. The summary gives the counts per profile. -/
 elab "#audit_generated" : command => do
   let names := generatedExt.getState (← getEnv)
   if names.isEmpty then throwError "audit: no generated declarations recorded"
   let proofs := generatedProofExt.getState (← getEnv)
-  let bad ← auditNames names
-  let badP ← auditNames proofs (proof := true)
+  let ((bad, t), (badP, tP)) ← runAudit do
+    return (← auditNames names, ← auditNames proofs (proof := true))
   if bad + badP == 0 then
-    logInfo m!"audit: {names.size} generated declarations, structural and axiom-free; \
-      {proofs.size} generated proofs, structural with permitted axioms"
+    logInfo m!"audit: {names.size} generated declarations, structural, axiom-free up to tier 2 \
+      callees, profiles: {renderTally t}; {proofs.size} generated proofs, structural, \
+      executable, profiles: {renderTally tP}"
 
-/-- `#audit_decls f g …`: the same checks on named declarations (for the self-test). -/
+/-- `#audit_decls f g …`: the three checks on named declarations, as generated definitions
+(for the self-test). -/
 elab "#audit_decls " ids:ident* : command => do
   let names ← ids.mapM fun id => liftTermElabM <| realizeGlobalConstNoOverloadWithInfo id
-  let _ ← auditNames names
+  let _ ← runAudit (auditNames names)
 
-/-- `#audit_proofs f g …`: rule P on named declarations (for the self-test). -/
+/-- `#audit_proofs f g …`: the same, as generated theorems or bundles (for the self-test). -/
 elab "#audit_proofs " ids:ident* : command => do
   let names ← ids.mapM fun id => liftTermElabM <| realizeGlobalConstNoOverloadWithInfo id
-  let _ ← auditNames names (proof := true)
+  let _ ← runAudit (auditNames names (proof := true))
+
+/-- Whether a module belongs to the verified runtime or the generator's output: `KicsLean`,
+`Cleap`, or the current module. -/
+def inRuntimeOrPackage (env : Environment) (n : Name) : Bool :=
+  match env.getModuleIdxFor? n with
+  | none => true
+  | some idx => match env.header.moduleNames[idx.toNat]? with
+    | some m => (`Cleap).isPrefixOf m || (`KicsLean).isPrefixOf m
+    | none => false
+
+/-- `#audit_report f`: check 3's report for one declaration: its profile, each axiom with a
+dependency path, the roots through which it needs `Classical.choice`, and the rigid callees
+at which check 2 stops (L20). -/
+elab "#audit_report " id:ident : command => do
+  let n ← liftTermElabM <| realizeGlobalConstNoOverloadWithInfo id
+  let env ← getEnv
+  let msg ← runAudit do
+    let rep ← runAxioms (axiomReport env n)
+    let roots ← runAxioms (classicalRoots env (inRuntimeOrPackage env) n)
+    let rigid ← if (env.find? n).any (· matches .defnInfo _) then
+      pure (← runComp n).rigid else pure #[]
+    let lines := rep.toList.map fun (ax, p) => s!"\n  {ax}: {renderPath p}"
+    let rootLines := roots.toList.map fun (r, e) => s!"\n  choice root {r} via {e}"
+    let rigidLine := if rigid.isEmpty then "" else s!"\n  rigid callees {rigid.toList}"
+    return s!"{n}: profile {(Profile.ofAxioms (rep.map (·.1))).name}" ++
+      String.join lines ++ String.join rootLines ++ rigidLine
+  logInfo msg
+
+/-- `#axiom_profile f g …`: one line per declaration with its computed profile and its
+`Classical.choice` roots, for pinning headline theorems (TASK-A1, A1.2). -/
+elab "#axiom_profile " ids:ident* : command => do
+  let env ← getEnv
+  for id in ids do
+    let n ← liftTermElabM <| realizeGlobalConstNoOverloadWithInfo id
+    let msg ← runAudit do
+      let axs ← runAxioms (axiomsOf env n)
+      let roots ← runAxioms (classicalRoots env (inRuntimeOrPackage env) n)
+      let rs := roots.toList.map (·.1) |>.eraseDups
+      let tail := if rs.isEmpty then "" else s!"; choice roots {rs}"
+      return s!"{n}: {(Profile.ofAxioms axs).name}{tail}"
+    logInfo msg
 
 end Cleap.Meta

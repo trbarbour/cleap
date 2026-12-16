@@ -21,9 +21,14 @@ jobs:
       - name: Check sources for forbidden keywords
         run: ./scripts/check-forbidden.sh
 
+      # C7: migrated modules use no classical principle directly (TASK-A1, V6).
+      - name: Check migrated modules for classical principles
+        run: ./scripts/check-classical.sh
+
       # C2: build on the pinned toolchain, warnings are errors, so a `sorry`
       #     warning or a failing `#guard` test fails the build.
-      # C3: `lake test` runs the `audit` executable (testDriver in lakefile.toml).
+      # C3: `lake test` runs the `audit` executable (testDriver in lakefile.toml), including
+      #     rule R9, the exception list for Classical.choice (TASK-A1).
       - name: Build and audit
         uses: leanprover/lean-action@v1
         with:
@@ -38,3 +43,7 @@ jobs:
       # C4: the checks themselves reject known-bad fixtures.
       - name: Self-test the checks
         run: ./scripts/test-checks.sh
+
+      # CS1: the source semantics imports only Lean core and itself (doc/TASK-S1.md).
+      - name: Check the source semantics' dependencies
+        run: ./scripts/check-source-deps.sh
