@@ -1,6 +1,7 @@
 import KicsLean.Branch
 import KicsLean.Goodness
 import KicsLean.Proofs
+import KicsLean.GoodGeneric
 
 /-!
 # The runtime of `atom!` (step C3d, part 1)
@@ -383,6 +384,34 @@ theorem linAtom_mono (s : Supply) (rel : LinRel) {ops ops' : List (Int × N.L)} 
     | cons ha _ ih => intro _ _ _ _ hk; exact linK_mono _ ha _ _ fun _ _ => ih _ _ hk
   exact this h [] k fun _ _ => .refl _
 
+/-! ## The generator's forms (Codex on PR 72)
+
+The evidence walkers (`Cleap.Meta.MonoTac`) are syntax-directed: they follow the head of a term
+and need a congruence lemma per head. The lifted `atom!` is `linAtom s rel [(c₁, a₁), …] k` with
+a literal list, so the operand premises are stated as inductive predicates over that list
+(`OpsLe`, `OpsGoodS`), which the walker takes apart constructor by constructor. -/
+
+/-- Each operand of the list is good (the walker's form of `∀ p ∈ ops, N.L.Good Γ p.2`). -/
+inductive OpsGoodS (Γ : Scope) : List (Int × N.L) → Prop
+  | nil : OpsGoodS Γ []
+  | cons {c : Int} {a : N.L} {ops : List (Int × N.L)} :
+      GoodS Γ a → OpsGoodS Γ ops → OpsGoodS Γ ((c, a) :: ops)
+
+theorem OpsGoodS.good {Γ : Scope} : ∀ {ops : List (Int × N.L)}, OpsGoodS Γ ops →
+    ∀ p ∈ ops, N.L.Good Γ p.2
+  | _, .cons ha _, _, .head _ => N.L.good_iff.2 ha
+  | _, .cons _ hs, p, .tail _ hp => hs.good p hp
+
+/-- **`atom!` is good**, in the walker's form. -/
+theorem linAtom_sw (s : Supply) (rel : LinRel) {Γ : Scope} {ops : List (Int × N.L)}
+    (hops : OpsGoodS Γ ops) (k : Int) : GoodS Γ (linAtom s rel ops k) :=
+  Bool.L.good_iff.1 (linAtom_good s rel hops.good k)
+
+/-- **`atom!` is monotone**, in the walker's form. -/
+theorem linAtom_le (s : Supply) (rel : LinRel) {ops ops' : List (Int × N.L)} (h : OpsLe ops ops')
+    (k : Int) : ApproxOrder.le (linAtom s rel ops k) (linAtom s rel ops' k) :=
+  linAtom_mono s rel h k
+
 /-! ## Axioms (pinned) -/
 
 /-- info: 'KicsLean.linAtom_semA' depends on axioms: [propext, Quot.sound] -/
@@ -395,5 +424,9 @@ theorem linAtom_mono (s : Supply) (rel : LinRel) {ops ops' : List (Int × N.L)} 
 #guard_msgs in #print axioms linAtom_typed
 /-- info: 'KicsLean.linAtom_mono' does not depend on any axioms -/
 #guard_msgs in #print axioms linAtom_mono
+/-- info: 'KicsLean.linAtom_sw' depends on axioms: [propext] -/
+#guard_msgs in #print axioms linAtom_sw
+/-- info: 'KicsLean.linAtom_le' does not depend on any axioms -/
+#guard_msgs in #print axioms linAtom_le
 
 end KicsLean

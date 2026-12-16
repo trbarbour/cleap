@@ -231,6 +231,40 @@ theorem two_par :
       r.exhaustive) = ([[0], [1]], true) := by
   decide +kernel
 
+/-! ## Atoms over parameters (Codex on PR 72)
+
+A helper whose only ID-demanding operation is an atom gets a supply (`bounded`), and atoms over
+parameters get generated monotonicity and goodness evidence (`linAtom_le`, `linAtom_sw`), so a
+query calling them is evidenced too (`useBounded.R`, `useBounded.good`). -/
+
+@[logic] def bounded (x : N) : Bool := atom!(x ≤ 2)
+@[logic] def check (x : N) : Bool := atom!(x ≤ 2) <|> false
+@[logic] def twoOps (x y : N) : Bool := atom!(x + 2 * y ≤ 4) <|> atom!(x = y)
+@[logic] def useBounded : N := let x : N := free; bounded x &> x
+
+/-- info: Cleap.Tests.AtomSurface.bounded.L is monotone: Cleap.Tests.AtomSurface.bounded.L.mono -/
+#guard_msgs in #logic_evidence bounded.L
+/-- info: Cleap.Tests.AtomSurface.check.L is monotone: Cleap.Tests.AtomSurface.check.L.mono -/
+#guard_msgs in #logic_evidence check.L
+/-- info: Cleap.Tests.AtomSurface.twoOps.L is monotone: Cleap.Tests.AtomSurface.twoOps.L.mono -/
+#guard_msgs in #logic_evidence twoOps.L
+/-- info: Cleap.Tests.AtomSurface.useBounded.L is monotone: Cleap.Tests.AtomSurface.useBounded.L.mono -/
+#guard_msgs in #logic_evidence useBounded.L
+
+example : ∀ (lvl : Nat) (s : KicsLean.Supply) (x y : N.L) (Γ : KicsLean.Scope),
+    KicsLean.GoodS Γ x → KicsLean.GoodS Γ y → KicsLean.GoodS Γ (twoOps.L lvl s x y) :=
+  twoOps.L.good
+example : KicsLean.Capability.GoodAtEveryFuel useBounded.L := useBounded.good
+example : KicsLean.Refining N.L := useBounded.R
+
+theorem bounded_row : run (useBounded.L 3 .root).toRef =
+    ([([(.prog [0, 1], ⟨[(x0, 1)], -2, .le⟩)], [0])], true, [], 2) := by
+  decide +kernel
+
+theorem bounded_exact : sems (useBounded.L 3 .root).toRef 3 =
+    [(0, 0), (0, 1), (0, 2), (1, 0), (1, 1), (1, 2), (2, 0), (2, 1), (2, 2)] := by
+  decide +kernel
+
 /-! ## `>` and `≥` -/
 
 @[logic] def gt : N := let x : N := free; atom!(x > 2) &> atom!(4 ≥ x + 1) &> x

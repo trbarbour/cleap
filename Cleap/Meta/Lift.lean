@@ -138,7 +138,7 @@ def needsSupplyExpr (env : Environment) (arities : NameMap Nat) (closures : FVar
     Bool :=
   (e.find? fun sub => match sub with
     | .const c _ =>
-      c == ``Logic.choice || c == ``Logic.free || c == ``Logic.unify ||
+      c == ``Logic.choice || c == ``Logic.free || c == ``Logic.unify || c == ``Logic.atom ||
         (findIn liftedFunExt env c |>.map (·.supply) |>.getD false)
     | .app .. =>
       match sub.getAppFn.consumeMData with
@@ -154,6 +154,7 @@ def needsSupplyExpr (env : Environment) (arities : NameMap Nat) (closures : FVar
                 if c == ``Logic.choice then some 4
                 else if c == ``Logic.failed || c == ``Logic.free then some 2
                 else if c == ``Logic.unify || c == ``Logic.ensure then some 3
+                else if c == ``Logic.atom then some 3
                 else none
         arity?.any (sub.getAppNumArgs > ·)
       | _ => true
@@ -168,7 +169,7 @@ partial def isValueExpr (env : Environment) (e : Expr) : Bool :=
   | .fvar _ | .lam .. | .sort _ | .lit _ | .forallE .. => true
   | .const c _ =>
     !(c == ``Logic.choice || c == ``Logic.failed || c == ``Logic.free || c == ``Logic.unify ||
-        c == ``Logic.ensure) &&
+        c == ``Logic.ensure || c == ``Logic.atom) &&
       !(findIn liftedFunExt env c |>.map (·.groupArity == 0) |>.getD false)
   | e@(.app ..) =>
     match e.getAppFn.consumeMData with

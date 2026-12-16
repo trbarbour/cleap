@@ -25,7 +25,7 @@ pQ = `[propext, Quot.sound]`.
 - **Grammar.** `atom!(lhs rel rhs)`, `rel` one of `≤ < ≥ > =`; a side is `t₁ + … + tₙ`, each a numeral, an operand (any `term:max`) or `numeral * operand`. The numerals, `+`, `*` and the relation are tokens: no `LE`, `HAdd` or `OfNat` instance of the operands' type is consulted (`rev_same`). Scoped in `Logic.Surface`, as `=:=`.
 - **Normalisation.** The macro writes `lhs - rhs ≤ 0` (`<` adds one to the constant; `≥` and `>` swap the sides) or `lhs - rhs = 0`, keeps operands in written order and merges nothing. The placeholder is `Logic.atom (r : Logic.Rel) (l : Logic.Lin α) : Bool`.
 - **Runtime.** `N.L.linK` reads an operand by its spine: `zero` ends, `succ` adds the coefficient to the constant, a hole contributes the term `(i, c)`; choices are pull-tabbed and guards hoisted, as `=:=` does. Holes are never narrowed, so no fuel is needed. `linAtom` always ends in one guard `guard g (atom ⟨terms, const, rel⟩) true`, with `g` the call site's ID.
-- **Lifter.** The operands' type must be connected with a Peano shape (its reference is `KicsLean.N.L`); each operand crosses by `toRef`, the result by the `Bool` connection's `ofRef`. The generator's evidence (`X.R`, monotonicity and goodness) is produced for definitions with `atom!` without changes, and the audit finds the generated declarations structural and axiom-free.
+- **Lifter.** The operands' type must be connected with a Peano shape (its reference is `KicsLean.N.L`); each operand crosses by `toRef`, the result by the `Bool` connection's `ofRef`. The generator's evidence (`X.R`, monotonicity and goodness) is produced for definitions with `atom!`, and the audit finds the generated declarations structural and axiom-free. Two gaps found by Codex review are closed: the supply analysis now counts `Logic.atom` as demanding an ID (a helper whose only such operation is an atom was refused), and the evidence walkers have congruence lemmas for an atom over parameters (`linAtom_le`, `linAtom_sw`, with the literal operand list taken apart by `OpsLe` and `OpsGoodS`). Before, such a helper silently had no evidence, since with a `free` operand both sides of the monotonicity goal are equal and reflexivity closed it.
 
 ## 3. Tests (the validation cases)
 
@@ -37,6 +37,7 @@ pQ = `[propext, Quot.sound]`.
 | Invalid sort: a `Bool` operand refused at compile time; a non-numeral coefficient refused by the macro | `badSort`, `badCoef` (pinned messages) |
 | Private child: a `match`-bound predecessor is `arg 0 x` (answers exactly 2); `x = 2 * y` keeps `y` (answers exactly the evens); an atom on a dead child is refused | `pred_row`, `pred_exact`, `evens_row`, `evens_exact`, `dead_row` |
 | Astra's two branches: answers exactly 0 and 3, never 1 or 2; the same under rounds and parallel rounds | `two_row`, `two_exact`, `two_rounds`, `two_par` |
+| Atoms over parameters: an atom-only helper is lifted with a supply; helpers and a query calling one get monotonicity and goodness evidence | `bounded_row`, `bounded_exact`, pinned `#logic_evidence` for `bounded`, `check`, `twoOps`, `useBounded` |
 | `>` and `≥` | `gt_row` |
 
 "Exactly" is checked against `semA` on a grid of valuations (values below 6 or 7), not proved for all valuations.
