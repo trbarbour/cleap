@@ -329,3 +329,25 @@ The first slice of L15's source semantics, in the library `CleapSource` (`Cleap/
 | D1, D2: dependency direction | D34 | `scripts/check-source-deps.sh` (CS1) and its self-test, fixture `scripts/fixtures/source-deps-bad` |
 | D3: pinned assumptions | L13, L20 | `Cleap/Source/Axioms.lean` |
 | Step report | all of the above | `doc/reports/REPORT-S1.md` |
+
+## 16. Step S2: translation validation (`doc/TASK-S2.md`)
+
+Paired source/target theorems for the first queries, in the library `CleapBridge` (`Cleap/Bridge/`), which imports both `CleapSource` and `Cleap`; neither imports it (D34). The source side of every theorem is `Cleap.Source.Obs`, the target side `KicsLean.answers` on the generated `.L`. Every headline theorem's axioms are pinned in `Cleap/Bridge/Axioms.lean`: at most `propext` (L13's target, met).
+
+| Item (TASK-S2) | Requirements and decisions | Verified by |
+| --- | --- | --- |
+| V4: per-construct meaning of generated code (constants, `choice2`, `fail`, `guard`, `cut`, any generated case on a two-constant type) | Q12, D34 | `sem_choice`, `sem_guard`, `sem_coin`, `IsCase`, `IsCase.sem` (`Cleap/Bridge/Target.lean`) |
+| P1: `let x := coin; same x x` observes exactly what the generated code answers (`zero`), at every fuel. It tests the case tree: the generator substitutes the matched constant, so the shared choice ID is inspected once (REPORT-S2, finding 1) | L5, D27, D34, Q12 | `p1_ts`, `p1_st`, `p1` (`Cleap/Bridge/Paired.lean`) |
+| P1p: the same through a pair, so the shared choice ID itself is inspected twice: this is the test of sharing through the ID | L5, D27 | `SourceTrees.e1p_obs`, `p1p` |
+| P2: `same coin coin`: both bits, two choice IDs | L5, D27 | `p2_ts`, `p2_st`, `p2` |
+| P3, P4: an undemanded failure (`let`, the second field of a pair) is harmless in the generated code too ("Strict evaluation doesn't change the meaning") | L6, D20 | `p3`, `p4`, `SourceTrees.e5m_obs` |
+| M1: lost sharing breaks the target-to-source half | D27, D34 | `m1_e1pLost`, `m1_e1pLost_fails`, `m1_e1bLost_fails` (`Cleap/Bridge/Mutants.lean`) |
+| M2: added sharing breaks the source-to-target half | L5, D34 | `m2_e2bShared`, `m2_e2bShared_fails` |
+| M3: an eager `let` breaks the source-to-target half (target image of S1's N1) | L6, D34 | `m3_e3Eager`, `m3_e3Eager_fails` |
+| V7, X1: the source term read from each user declaration is S1's hand-written tree | L15, D34 | `source%` (`Cleap/Bridge/Extract.lean`), `x1_*`, `p1_decl` (`Cleap/Bridge/ExtractTests.lean`) |
+| X2: capture at the boundary where names become indices (REPORT-S1, finding 1) | L15 | `x2_e7`, `x2_shadowPair`, `x2_shadowMatch` |
+| X3: constructs outside the fragment are rejected | L15 | pinned errors in `ExtractTests.lean` |
+| A: pinned assumptions; generated code audited | L13, L20, D29 | `Cleap/Bridge/Axioms.lean` |
+| Step report | all of the above | `doc/reports/REPORT-S2.md` |
+
+**Remaining trusted step.** `source%` is unverified meta code; its outputs are checked by `rfl` against hand-written trees, so a paired theorem is about the user's declaration up to the reader's fidelity to Lean's `let`, `have` and `match`.
