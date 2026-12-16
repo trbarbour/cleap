@@ -42,6 +42,26 @@ def Env.get : {Γ : Ctx} → {a : Ty} → Env Γ → Var Γ a → Val a
   | _, _, .cons v _, .here => v
   | _, _, .cons _ ρ, .there x => ρ.get x
 
+/-- The number a total numeral denotes (step C3d). -/
+def Val.num? : {a : Ty} → Val a → Option Nat
+  | _, .nzero => some 0
+  | _, .succ v => (Val.num? v).map (· + 1)
+  | _, _ => none
+
+/-- The value `Σ c · x` of an atom's terms under `ρ`, if every variable is a total number
+(step C3d). Written independently of the runtime's `LinAtom.sumRead`; the two meet only in the
+bridge. -/
+def linVal {Γ : Ctx} (ρ : Env Γ) : List (Int × Var Γ .nat) → Option Int
+  | [] => some 0
+  | (c, x) :: ts => match (ρ.get x).num?, linVal ρ ts with
+    | some n, some s => some (c * n + s)
+    | _, _ => none
+
+/-- The relation of an atom on the value of its expression (step C3d). -/
+def Rel.test : Rel → Int → Bool
+  | .le, s => decide (s ≤ 0)
+  | .eq, s => decide (s = 0)
+
 /-- `Derives ρ e v` (S1d). -/
 inductive Derives : {Γ : Ctx} → {a : Ty} → Env Γ → Tm Γ a → Val a → Prop where
   | bot {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} : Derives ρ e .bot
@@ -81,6 +101,10 @@ inductive Derives : {Γ : Ctx} → {a : Ty} → Env Γ → Tm Γ a → Val a →
       Total w → Derives ρ e₁ w → Derives ρ e₂ w → Derives ρ (.eq e₁ e₂) .one
   | guard {Γ : Ctx} {a : Ty} {ρ : Env Γ} {c : Tm Γ .bit} {e : Tm Γ a} {v : Val a} :
       Derives ρ c .one → Derives ρ e v → Derives ρ (.guard c e) v
+  /-- A linear atom succeeds when its variables are total numbers and the relation holds
+  (step C3d). It never derives `zero`, as `eq` doesn't. -/
+  | atom {Γ : Ctx} {ρ : Env Γ} {rel : Rel} {ts : List (Int × Var Γ .nat)} {k s : Int} :
+      linVal ρ ts = some s → rel.test (s + k) = true → Derives ρ (.atom rel ts k) .one
 
 /-- Observations of a closed expression (S1e): total values derivable in the empty
 environment. There is no fuel and no timeout in this layer, so neither can be an observation. -/
@@ -135,6 +159,11 @@ theorem Derives.mono {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {v : Val a}
     · exact .bot
     · exact .eq ht h₁ h₂
   | guard hc _ _ ih => intro v' hle; exact .guard hc (ih hle)
+  | atom hs hr =>
+    intro v' hle
+    rcases Le.one_iff.mp hle with rfl | rfl
+    · exact .bot
+    · exact .atom hs hr
 
 /-! ## Inversion: one equation per term former
 
@@ -326,6 +355,29 @@ theorem guard_iff {a : Ty} {c : Tm Γ .bit} {e : Tm Γ a} {v : Val a} :
   · rintro (rfl | ⟨hc, he⟩)
     · exact .bot
     · exact .guard hc he
+
+/-- An atom derives success exactly when its terms have a value satisfying the relation
+(step C3d). -/
+theorem atom_iff {rel : Rel} {ts : List (Int × Var Γ .nat)} {k : Int} {v : Val .bit} :
+    Derives ρ (.atom rel ts k) v ↔
+      v = .bot ∨ (v = .one ∧ ∃ s, linVal ρ ts = some s ∧ rel.test (s + k) = true) := by
+  constructor
+  · intro h
+    cases h with
+    | bot => exact .inl rfl
+    | atom hs hr => exact .inr ⟨rfl, _, hs, hr⟩
+  · rintro (rfl | ⟨rfl, s, hs, hr⟩)
+    · exact .bot
+    · exact .atom hs hr
+
+theorem atom_one_iff {rel : Rel} {ts : List (Int × Var Γ .nat)} {k : Int} :
+    Derives ρ (.atom rel ts k) .one ↔ ∃ s, linVal ρ ts = some s ∧ rel.test (s + k) = true := by
+  rw [atom_iff]
+  constructor
+  · rintro (h | ⟨_, h⟩)
+    · cases h
+    · exact h
+  · intro h; exact .inr ⟨rfl, h⟩
 
 end Derives
 

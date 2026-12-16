@@ -412,6 +412,95 @@ theorem linAtom_le (s : Supply) (rel : LinRel) {ops ops' : List (Int × N.L)} (h
     (k : Int) : ApproxOrder.le (linAtom s rel ops k) (linAtom s rel ops' k) :=
   linAtom_mono s rel h k
 
+/-! ## The joint denotation (step C3d, part 2) -/
+
+/-- **The joint denotation**: `v` is an answer when some fuel `n` and some coherent valuation
+`σ`, sorted by `S`, give `semA σ (P n s₀) = value v`. Beside `answers`, which reads atoms by the
+binding-only `sem` (an atom guard cuts there); with atoms the denotation is this one. -/
+def answersA {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β] [Completes α β]
+    [SortedTerm α β] [BranchTerm α β] (S : SortCtx)
+    (P : Program α) (v : β) : Prop :=
+  ∃ (n : Nat) (σ : Valuation), Coherent σ ∧ Sorted S σ ∧ BranchTerm.semA σ (P n Supply.root) = .value v
+
+/-- `Bool.L` terms without holes: what an atom gives. -/
+inductive Bool.L.HoleFree : Bool.L → Prop
+  | false : Bool.L.HoleFree .false
+  | true : Bool.L.HoleFree .true
+  | choice {i : ID} {ars : List Nat} {alts : Nat → Bool.L} : (∀ k, Bool.L.HoleFree (alts k)) →
+      Bool.L.HoleFree (.choice i ars alts)
+  | fail : Bool.L.HoleFree .fail
+  | guard {g : ID} {c : Constraint} {x : Bool.L} : Bool.L.HoleFree x → Bool.L.HoleFree (.guard g c x)
+  | cut : Bool.L.HoleFree .cut
+
+theorem linK_holeFree (c : Int) (a : N.L) :
+    ∀ {ts : List (ID × Int)} {k0 : Int} {k : LinK}, (∀ ts k0, Bool.L.HoleFree (k ts k0)) →
+      Bool.L.HoleFree (N.L.linK c a ts k0 k) := by
+  induction a with
+  | zero => intro _ _ _ hk; exact hk _ _
+  | succ _ ih => intro _ _ _ hk; exact ih hk
+  | hole _ => intro _ _ _ hk; exact hk _ _
+  | choice _ _ _ ih => intro _ _ _ hk; exact .choice fun q => ih q hk
+  | fail => intro _ _ _ _; exact .fail
+  | guard _ _ _ ih => intro _ _ _ hk; exact .guard (ih hk)
+  | cut => intro _ _ _ _; exact .cut
+
+/-- An atom has no holes. -/
+theorem linAtom_holeFree (s : Supply) (rel : LinRel) (ops : List (Int × N.L)) (k : Int) :
+    Bool.L.HoleFree (linAtom s rel ops k) := by
+  have : ∀ (ops : List (Int × N.L)) {ts k0} {kk : LinK}, (∀ ts k0, Bool.L.HoleFree (kk ts k0)) →
+      Bool.L.HoleFree (linOps ops ts k0 kk) := by
+    intro ops
+    induction ops with
+    | nil => intro _ _ _ hk; exact hk _ _
+    | cons p ops ih =>
+      intro _ _ _ hk
+      obtain ⟨c, a⟩ := p
+      exact linK_holeFree c a fun _ _ => ih hk
+  exact this ops fun _ _ => .guard .true
+
+/-- `b &> x` under the joint meaning, for a condition without holes: `x`'s meaning when `b`
+gives `true`. -/
+theorem ensureG_semA (σ : Valuation) (x : N.L) (k : Bool.L → N.L) {b : Bool.L}
+    (hb : Bool.L.HoleFree b) : N.L.semA σ (ensure.G x k b) =
+      match Bool.L.semA σ b with
+      | .value true => N.L.semA σ x
+      | .value false => .fail
+      | .fail => .fail
+      | .cut => .cut := by
+  induction hb with
+  | false => rfl
+  | true => rfl
+  | @choice i ars alts _ ih =>
+    simp only [ensure.G, NonDet.choice, N.L.semA, Bool.L.semA]
+    cases choose σ i ars with
+    | some q => exact ih q
+    | none => rfl
+  | fail => rfl
+  | @guard g c x' _ ih =>
+    cases c with
+    | bind bs =>
+      simp only [ensure.G, NonDet.guard, N.L.semA, Bool.L.semA]
+      split
+      · exact ih
+      · rfl
+    | atom a =>
+      simp only [ensure.G, NonDet.guard, N.L.semA, Bool.L.semA]
+      split
+      · exact ih
+      · rfl
+  | cut => rfl
+
+theorem ensureL_semA (σ : Valuation) (n : Nat) (x : N.L) {b : Bool.L} (hb : Bool.L.HoleFree b) :
+    N.L.semA σ (ensure.L n b x) =
+      match Bool.L.semA σ b with
+      | .value true => N.L.semA σ x
+      | .value false => .fail
+      | .fail => .fail
+      | .cut => .cut := by
+  cases n with
+  | zero => exact ensureG_semA σ x _ hb
+  | succ n => exact ensureG_semA σ x _ hb
+
 /-! ## Axioms (pinned) -/
 
 /-- info: 'KicsLean.linAtom_semA' depends on axioms: [propext, Quot.sound] -/
@@ -424,6 +513,12 @@ theorem linAtom_le (s : Supply) (rel : LinRel) {ops ops' : List (Int × N.L)} (h
 #guard_msgs in #print axioms linAtom_typed
 /-- info: 'KicsLean.linAtom_mono' does not depend on any axioms -/
 #guard_msgs in #print axioms linAtom_mono
+/-- info: 'KicsLean.linAtom_holeFree' does not depend on any axioms -/
+#guard_msgs in #print axioms linAtom_holeFree
+/-- info: 'KicsLean.ensureG_semA' does not depend on any axioms -/
+#guard_msgs in #print axioms ensureG_semA
+/-- info: 'KicsLean.ensureL_semA' does not depend on any axioms -/
+#guard_msgs in #print axioms ensureL_semA
 /-- info: 'KicsLean.linAtom_sw' depends on axioms: [propext] -/
 #guard_msgs in #print axioms linAtom_sw
 /-- info: 'KicsLean.linAtom_le' does not depend on any axioms -/

@@ -1,10 +1,10 @@
 # Report: step C3d (the `atom!` surface and its source rule)
 
-16 December 2026 · plan: Fable's design review after step C3c (there is no TASK brief; this report records the plan) · design: `doc/DESIGN.md` D37, D10, L14, L17, L23 · code: `KicsLean/AtomGuard.lean` (new), `Cleap/Placeholders.lean`, `Cleap/Meta/Surface.lean`, `Cleap/Meta/Lift.lean` · tests: `Cleap/Tests/AtomSurface.lean` (new) · trace: `doc/TRACE.md` §34
+16 December 2026 · plan: Fable's design review after step C3c (there is no TASK brief; this report records the plan) · design: `doc/DESIGN.md` D37, D10, L14, L17, L23 · code: `KicsLean/AtomGuard.lean` (new), `Cleap/Placeholders.lean`, `Cleap/Meta/Surface.lean`, `Cleap/Meta/Lift.lean`, `Cleap/Meta/Evidence.lean`, `Cleap/Meta/Goodness.lean`; part 2: `Cleap/Source/Syntax.lean`, `Semantics.lean`, `Renaming.lean`, `Cleap/Bridge/Extract.lean` · tests: `Cleap/Tests/AtomSurface.lean`, `Cleap/Bridge/AtomPaired.lean` (new) · trace: `doc/TRACE.md` §34
 
 > **Linear atoms can be written in logic code.** `atom!(x + 2 * y ≤ 5)` inside a `@[logic]` definition lifts to one atom guard, which the pruned search (step C3b), its rounds and its parallel rounds (step C3c) post, prune with and check at the leaf. Under the joint meaning the atom gives `true` exactly when every operand has a value and the relation holds, and never gives `false` (`linAtom_semA`).
 
-Every theorem depends on at most `propext` and `Quot.sound`, and the axioms are pinned. Part 1 (target and surface) is in this change; part 2 (source rule and bridge) follows.
+Every theorem depends on at most `propext` and `Quot.sound`, and the axioms are pinned. Part 1 (target and surface) is PR 72; part 2 (source rule and bridge) follows it.
 
 ## 1. Plan and status
 
@@ -42,6 +42,20 @@ pQ = `[propext, Quot.sound]`.
 
 "Exactly" is checked against `semA` on a grid of valuations (values below 6 or 7), not proved for all valuations.
 
+## 3b. Part 2: the source rule and the bridge
+
+| Item | Theorem or test | Axioms |
+| --- | --- | --- |
+| Source syntax: `Rel` (`le`, `eq`) and `Tm.atom rel [(c, x), …] k : Tm Γ .bit`, operands variables of sort `nat` | `Cleap/Source/Syntax.lean` (rename; substitution never meets an atom) | |
+| Truth rule: `atom` derives `one` when every operand has a number (`Val.num?`, structural) and the relation holds of `Σ c · n + k`; nothing else | `Derives.atom`, `Derives.atom_iff` (none), `Derives.atom_one_iff` (propext); monotone and renaming-invariant | |
+| `source%` reads `atom!` over let-bound variables; any other operand is refused | `x1_two` (`rfl`); `nonVar` (pinned message) | none |
+| The joint denotation | `answersA S P v := ∃ n σ, Coherent σ ∧ Sorted S σ ∧ semA σ (P n root) = value v`; `ensureL_semA`, `linAtom_holeFree` | none |
+| The joint pairing statement | `SourceLevelA S e enc P := ∀ b, Obs e (enc b) ↔ answersA S P b` | |
+| Astra's two branches paired | `two_obs` (source: exactly 0 and 3), `two_answersA` (program: exactly 0 and 3), `two_paired` | pQ |
+| Mutant: first relation flipped | `flipped_unpaired` (it answers 1, which the source excludes) | pQ |
+
+The two truth rules, `linVal` with `Rel.test` in the source and `LinAtom.truth` in the runtime, are written independently and meet only in `two_paired`. `SourceLevel` (over `answers`) is unchanged; `SourceLevelA` stands beside it, as `answersA` beside `answers`. As planned, the sort context is supplied by hand (`ctxTwo`) and the program is run through `toRef`.
+
 ## 4. Proposals for `doc/DESIGN.md`
 
 Not edited here.
@@ -54,5 +68,5 @@ Not edited here.
 
 ## 5. Open
 
-- Part 2: `Tm.atom` in the source, its truth rule, `source%`, `answersA`, `SourceLevelA`, paired theorems and mutants.
+- A general theorem that `source%` of any `atom!` program is paired (here one program and one mutant, by hand), and `answersA` with a generated sort context (P1).
 - `twoGuards_exact` for all valuations (here a grid check).
