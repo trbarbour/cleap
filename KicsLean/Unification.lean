@@ -359,20 +359,59 @@ theorem wellScoped_add_ctor (hD : D.WellScoped) {c : ID} (hc : D.ScopedIn c)
           Nat.add_lt_add_iff_right]
         exact hr.2 _ _ _ hmD t ht
 
-open Classical in
+/-- With less fuel the occurs check answers `true` at least as often: running out of fuel
+counts as "occurs" (A1, V5: the bounded check is conservative at its fuel limit). -/
+theorem occursF_antitone (c : ID) : ∀ {f g : Nat}, f ≤ g → ∀ j : ID,
+    D.occursF c g j = true → D.occursF c f j = true
+  | 0, _, _, _, _ => rfl
+  | f + 1, 0, h, _, _ => absurd h (Nat.not_succ_le_zero f)
+  | f + 1, g + 1, h, j, hg => by
+    rw [occursF_succ] at hg ⊢
+    by_cases hcj : D.canon j = c
+    · rw [if_pos hcj]
+    · rw [if_neg hcj] at hg ⊢
+      split at hg
+      · obtain ⟨t, ht, hp⟩ := anyBelow_true hg
+        exact anyBelow_of ht (occursF_antitone c (Nat.le_of_succ_le_succ h) _ hp)
+      · cases hg
+
+/-- The occurs check at a successor fuel depends only on the canonical ID. -/
+theorem occursF_succ_canon (c : ID) (f : Nat) {i j : ID} (h : D.canon i = D.canon j) :
+    D.occursF c (f + 1) i = D.occursF c (f + 1) j := by
+  rw [occursF_succ, occursF_succ, h]
+
 /-- Aliasing an undecided in-scope `x` to an in-scope `y` whose term does not contain `x`
-keeps the map well-scoped. -/
+keeps the map well-scoped.
+
+The rank of the extended map lifts every ID whose term contains `x` above `y`. "Contains"
+is decided by the occurs check `D.occurs x`, not by the proposition `Dep D x`: the check is
+closed under alias edges (it depends on the canonical ID only) and under argument edges (it
+is antitone in fuel), it holds at `x` (`occursF_of_dep`), and the hypothesis says it fails
+at `y`. So no classical case split is needed (TASK-A1, V5). -/
 theorem wellScoped_add_alias (hD : D.WellScoped) {x y : ID} (hx : D.ScopedIn x)
     (hxl : D.lookup x = none) (hy : D.ScopedIn y) (hno : D.occurs x y = false) :
     DecisionMap.WellScoped ((x, Decision.alias y) :: D) := by
   have hsub : ∀ e ∈ D, e ∈ (x, Decision.alias y) :: D := fun e he => List.mem_cons_of_mem _ he
   obtain ⟨r₀, hr₀⟩ := hD.acyclic
   obtain ⟨r, hr, hb⟩ := exists_bounded_rank hr₀
-  have hnd : ¬ Dep D x y := by
-    intro hd
-    have h1 := occursF_of_dep hD hr hx hxl hd (D.length + 1) (by have := hb y; omega)
-    simp only [occurs] at hno
-    rw [h1] at hno; cases hno
+  -- `g z`: the term of `z` contains `x`, decided by the occurs check.
+  let g : ID → Bool := fun z => D.occurs x z
+  have gx : g x = true :=
+    occursF_of_dep hD hr hx hxl Dep.base (D.length + 1) (by have := hb x; omega)
+  have gy : g y = false := hno
+  have g_alias : ∀ {i j : ID}, (i, Decision.alias j) ∈ D → g i = g j := fun hm =>
+    occursF_succ_canon x D.length (canon_alias hD hm)
+  have g_arg : ∀ {i : ID} {k a t : Nat}, (i, Decision.ctor k a) ∈ D → t < a →
+      g (.arg t i) = true → g i = true := by
+    intro i k a t hm ht hgt
+    have hl := lookup_of_mem hD.nodup hm
+    have hfix := canon_fix hD (hD.keys _ hm) (by simp [hl])
+    show D.occursF x (D.length + 1) i = true
+    rw [occursF_succ, hfix]
+    by_cases hix : i = x
+    · rw [if_pos hix]
+    · rw [if_neg hix, hl]
+      exact anyBelow_of ht (occursF_antitone x (Nat.le_succ _) _ hgt)
   refine ⟨?_, ?_, ?_, ?_⟩
   · simp only [List.map_cons, List.nodup_cons]; exact ⟨not_mem_keys hxl, hD.nodup⟩
   · intro e he
@@ -385,23 +424,22 @@ theorem wellScoped_add_alias (hD : D.WellScoped) {x y : ID} (hx : D.ScopedIn x)
       cases he
       exact ScopedIn.mono hsub hy
     · exact ScopedIn.mono hsub (hD.targets _ _ hm)
-  · refine ⟨fun z => r z + (if Dep D x z then r y + 1 else 0), fun i j hm => ?_,
+  · refine ⟨fun z => r z + (if g z = true then r y + 1 else 0), fun i j hm => ?_,
       fun i k a hm t ht => ?_⟩
     · rcases List.mem_cons.mp hm with he | hm
       · obtain ⟨rfl, he⟩ := Prod.mk.inj he
         cases he
-        simp only [hnd, Dep.base, ↓reduceIte]
+        simp only [gx, gy, ↓reduceIte, Bool.false_eq_true]
         omega
       · have := hr.1 _ _ hm
-        by_cases hdj : Dep D x j
-        · simp only [hdj, Dep.alias hm hdj, ↓reduceIte]; omega
-        · simp only [hdj, ↓reduceIte]; split <;> omega
+        simp only [g_alias hm]
+        split <;> omega
     · rcases List.mem_cons.mp hm with he | hm
       · cases he
       · have := hr.2 _ _ _ hm t ht
-        by_cases hdj : Dep D x (.arg t i)
-        · simp only [hdj, Dep.arg hm ht hdj, ↓reduceIte]; omega
-        · simp only [hdj, ↓reduceIte]; split <;> omega
+        by_cases hgt : g (.arg t i) = true
+        · simp only [hgt, g_arg hm ht hgt, ↓reduceIte]; omega
+        · simp only [hgt, Bool.false_eq_true, ↓reduceIte]; split <;> omega
 
 end W1
 
@@ -419,6 +457,18 @@ theorem sat_cons {σ : Valuation} {e : ID × Decision} {D : List (ID × Decision
 def MergeCase (D : DecisionMap) (i j : ID) : Prop :=
   D.canon i ≠ D.canon j ∧ (∃ k a, D.lookup (D.canon i) = some (.ctor k a)) ∧
     (∃ k a, D.lookup (D.canon j) = some (.ctor k a))
+
+/-- Whether a lookup found a `ctor` entry, decided by cases (TASK-A1, V5). -/
+instance decidableIsCtor (o : Option Decision) : Decidable (∃ k a, o = some (.ctor k a)) :=
+  match o with
+  | none => isFalse fun ⟨_, _, h⟩ => nomatch h
+  | some (.alias _) => isFalse fun ⟨_, _, h⟩ => nomatch h
+  | some (.ctor k a) => isTrue ⟨k, a, rfl⟩
+
+/-- The merge case is decidable: a disequality of IDs and two lookups. So the case splits on
+it in `aliasSpec` and `step_spec` need no classical reasoning (TASK-A1, A1.3). -/
+instance decidableMergeCase (D : DecisionMap) (i j : ID) : Decidable (MergeCase D i j) :=
+  inferInstanceAs (Decidable (_ ∧ _ ∧ _))
 
 /-- The specification of adding one binding: W1, U2 and the completeness half of U1. -/
 structure StepSpec (D : DecisionMap) (b : ID × Decision) : Prop where
@@ -676,6 +726,38 @@ theorem mem_ctorKeys {i : ID} {k a : Nat} (h : (i, Decision.ctor k a) ∈ D) : i
 theorem ctorKeys_length_le (D : DecisionMap) : D.ctorKeys.length ≤ D.length :=
   List.length_filterMap_le _ _
 
+/-- `List.mem_erase_of_ne` (one direction), proved here by induction: the core lemma depends
+on `Classical.choice` in Lean 4.25 (TASK-A1, A1.3). -/
+theorem mem_erase_of_ne_constr {α : Type} [DecidableEq α] {a b : α} (hab : a ≠ b) :
+    ∀ {l : List α}, a ∈ l → a ∈ l.erase b
+  | c :: l, h => by
+    by_cases hcb : c = b
+    · subst hcb
+      have : (c :: l).erase c = l := by simp
+      rw [this]
+      rcases List.mem_cons.mp h with rfl | h
+      · exact absurd rfl hab
+      · exact h
+    · have : (c :: l).erase b = c :: l.erase b := by simp [hcb]
+      rw [this]
+      rcases List.mem_cons.mp h with rfl | h
+      · exact List.mem_cons_self
+      · exact List.mem_cons_of_mem _ (mem_erase_of_ne_constr hab h)
+
+/-- `List.length_erase_of_mem`, proved here by induction for the same reason. -/
+theorem length_erase_of_mem_constr {α : Type} [DecidableEq α] {a : α} :
+    ∀ {l : List α}, a ∈ l → (l.erase a).length + 1 = l.length
+  | c :: l, h => by
+    by_cases hca : c = a
+    · subst hca
+      have : (c :: l).erase c = l := by simp
+      rw [this]; rfl
+    · have : (c :: l).erase a = c :: l.erase a := by simp [hca]
+      rw [this]
+      rcases List.mem_cons.mp h with rfl | h
+      · exact absurd rfl hca
+      · simp only [List.length_cons, length_erase_of_mem_constr h]
+
 /-- A duplicate-free list inside another is no longer. -/
 theorem nodup_length_le {α : Type} [DecidableEq α] :
     ∀ {l₁ : List α} (l₂ : List α), l₁.Nodup → (∀ x ∈ l₁, x ∈ l₂) → l₁.length ≤ l₂.length
@@ -685,9 +767,8 @@ theorem nodup_length_le {α : Type} [DecidableEq α] :
     have hx : x ∈ l₂ := hsub x List.mem_cons_self
     have ih := nodup_length_le (l₂.erase x) hnd.2 (fun y hy => by
       have hyx : y ≠ x := fun e => hnd.1 (e ▸ hy)
-      exact (List.mem_erase_of_ne hyx).mpr (hsub y (List.mem_cons_of_mem _ hy)))
-    rw [List.length_erase_of_mem hx] at ih
-    have : 0 < l₂.length := List.length_pos_of_mem hx
+      exact mem_erase_of_ne_constr hyx (hsub y (List.mem_cons_of_mem _ hy)))
+    have hl := length_erase_of_mem_constr hx
     simp only [List.length_cons]
     omega
 
@@ -760,6 +841,9 @@ theorem aliasSpec : ∀ (f : Nat) (D : DecisionMap) (A : List ID) (i j : ID), D.
     D.ctorKeys.length + 1 ≤ f + A.length → AliasSpec f D i j
   | 0, D, A, _, _, _, _, _, hnd, hA, _, hf => by
     have := nodup_length_le D.ctorKeys hnd hA
+    -- `exfalso` first: `omega` on a goal that is not arithmetic argues by contradiction
+    -- classically (`Classical.byContradiction`).
+    exfalso
     omega
   | f + 1, D, A, i, j, hD, hi, hj, hnd, hA, hrk, hf => by
     by_cases hm : MergeCase D i j

@@ -23,6 +23,11 @@ root = "Bench"
 [[lean_lib]]
 name = "AuditFixtures"
 
+# The exception list for `Classical.choice` that the audit enforces (rule R9, doc/TASK-A1.md).
+[[lean_lib]]
+name = "AuditData"
+roots = ["Audit.Exceptions", "Audit.ExceptionData"]
+
 [[lean_exe]]
 name = "audit"
 root = "Audit.Main"

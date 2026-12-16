@@ -194,19 +194,19 @@ theorem addS_eq_addP : ∀ a b, addS a b = addP a b
 
 /-! ## Axioms (pinned)
 
-At most the three permitted axioms; `Classical.choice` in the sound halves comes from the
-reference lemma `KicsLean.N.L.add.L_sound`. -/
+At most `propext` and `Quot.sound`. Until step A1 the sound halves also needed
+`Classical.choice`, through the reference lemma `KicsLean.N.L.add.L_sound` (TASK-A1, A1.3). -/
 
 /-- info: 'Cleap.Tests.Correspondence.toRef_add' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms toRef_add
 
-/-- info: 'Cleap.Tests.Correspondence.add.L_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'Cleap.Tests.Correspondence.add.L_sound' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms add.L_sound
 
 /-- info: 'Cleap.Tests.Correspondence.add.L_complete' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms add.L_complete
 
-/-- info: 'Cleap.Tests.Correspondence.addP.L_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'Cleap.Tests.Correspondence.addP.L_sound' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms addP.L_sound
 
 /-- info: 'Cleap.Tests.Correspondence.addP.L_complete' depends on axioms: [propext, Quot.sound] -/
