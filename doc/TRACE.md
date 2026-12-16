@@ -480,6 +480,24 @@ Revises PR 47 (§18.2). Report: `doc/reports/REPORT-E1-tier2.md`, section "Step 
 | C1b.5, W10, T10: a run of no stages is not exhaustive | L19, D23 | `Flags.noRun`, `startAcc` (`KicsLean/Fair.lean`); `Refining.searchOver_nil`, `Refining.searchOver_ne_nil`, `search_eq_searchOver` (`KicsLean/FairSound.lean`); `t10_no_stages` (`Cleap/Tests/Fairness.lean`) |
 | Report | — | `doc/reports/REPORT-C1b.md` (findings against D36 and W1–W10) |
 
+## 24. Step S3: source slice with unknowns, and source claims bound to the source (`doc/TASK-S3.md`)
+
+| Item (TASK-S3) | Requirements and decisions | Verified by |
+| --- | --- | --- |
+| S3.0, G1, C1: the statement of `source` is fixed in full: the term the reader extracts, `source% q`, and the registered encoding | L15, L22, D32 | `Cleap/Meta/Capability.lean` (`statementOf`, `sourceTermOf`, `faithfulOf`); `Cleap/Bridge/Statement.lean` (`SourceLevel`) |
+| G2, C1: faithful encodings, a class with four laws (injective, onto, total, preserves constructors), instances for `Bit` and the Peano numbers; the constructor list checked against the declared constructors | L15, L22, D32 | `Cleap/Bridge/Faithful.lean` (`Faithful`, `Ctors`, `Preserves`); instances in `Cleap/Bridge/Capability.lean` and `Cleap/Bridge/OpenPaired.lean`; `checkFaithfulCtors`, `#logic_encoding` |
+| C2, C3, C5: true theorems with a constant encoding, another tree, or the swapped encoding are refused as `source`; C3 accepted through an equivalence (G3) | L22, D32 | `Cleap/Bridge/CapabilityFixtures.lean` (`c2_true`, `c3_true`, `coin_equiv`, `c3_source`, `swapEnc_*`, `c5_true`, `swappedInstance`; refusals pinned) |
+| G3: other pairings register as `paired`, printed with their term and encoding; `SourceLevel.of_obs_iff` | L22 | `Capability.paired`, `pairedOf`; pinned `#logic_capabilities e2b` in `CapabilityFixtures.lean` |
+| C4, G4: the five queries of S2 keep `source`, restated about `source% q` | L15, D32 | `e1b_source` … `e5_source` (`Cleap/Bridge/Capability.lean`), pinned in `Cleap/Bridge/Axioms.lean` |
+| S3.1, G5–G7: numbers, unknowns, strict equality on total values, guards | L15, L17, D34, Q12 | `Cleap/Source/{Syntax,Value,Semantics}.lean` (`Tm.free`, `Tm.eq`, `Tm.guard`, `Tm.caseNat`; `Derives.free`, `Derives.eq`, `Derives.guard`) |
+| R1–R3 with the new constructs | L15 | `Derives.rename_iff`, `Derives.weaken_iff`, `Derives.mono` (`Cleap/Source/{Renaming,Semantics}.lean`) |
+| S3.2, U1–U8 (both directions) | L15, L17 | `Cleap/Source/Unknowns.lean` (`u1_obs` … `u8_obs`) |
+| N3, N4: an unknown re-chosen at each use; equality on agreement of approximations | L15 | `Cleap/Source/UnknownControls.lean` (`rechoose_disagrees_on_u2`, `approxEq_disagrees_on_u5`) |
+| S3.3, X1: the reader reads `free`, `=:=`, `&>`, the Peano constructors and a `match` on a number | L15, D34 | `Cleap/Bridge/Extract.lean`; `x1_positive`, `x1_cyclic`, `x1_u6q`, `x1_pred` (`OpenPaired.lean`), `x1_usesFree`, `x1_guardedBit` (`ExtractTests.lean`) |
+| B1–B3: `positive`, `cyclic` and U6 as a query paired with the source and registered as `source` | L15, L17, L22 | `b1`, `b2`, `u6q_no_answer`, `b3` (`Cleap/Bridge/OpenPaired.lean`); pinned in `Cleap/Bridge/AxiomsOpen.lean` |
+| M4: a mutant of `positive` with a fresh result answers `zero`, which the source excludes | L15 | `positiveM_answers_zero`, `m4` |
+| Report | — | `doc/reports/REPORT-S3.md` (findings against D32, D34, G1–G8) |
+
 ## 25. Step C2: capsules (`doc/TASK-C2.md`; C2a sets, C2b counts)
 
 | Item (TASK-C2) | Requirements and decisions | Verified by |

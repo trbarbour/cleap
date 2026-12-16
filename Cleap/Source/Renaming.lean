@@ -65,6 +65,27 @@ theorem Derives.rename_iff {Γ : Ctx} {a : Ty} (e : Tm Γ a) :
   | caseBit s t f ihs iht ihf =>
     intro Δ r ρ ρ' v h
     simp only [Tm.rename, Derives.caseBit_iff, ihs h, iht h, ihf h]
+  | nzero =>
+    intro Δ r ρ ρ' v _
+    simp only [Tm.rename, Derives.nzero_iff]
+  | succ e ih =>
+    intro Δ r ρ ρ' v h
+    simp only [Tm.rename, Derives.succ_iff, ih h]
+  | caseNat s z f ihs ihz ihf =>
+    intro Δ r ρ ρ' v h
+    simp only [Tm.rename, Derives.caseNat_iff, ihs h, ihz h]
+    exact or_congr_right (or_congr_right
+      ⟨fun ⟨u, h₁, h₂⟩ => ⟨u, h₁, (ihf (h.lift u)).mp h₂⟩,
+       fun ⟨u, h₁, h₂⟩ => ⟨u, h₁, (ihf (h.lift u)).mpr h₂⟩⟩)
+  | free =>
+    intro Δ r ρ ρ' v _
+    simp only [Tm.rename, Derives.free_iff]
+  | eq e₁ e₂ ih₁ ih₂ =>
+    intro Δ r ρ ρ' v h
+    simp only [Tm.rename, Derives.eq_iff, ih₁ h, ih₂ h]
+  | guard c e ihc ihe =>
+    intro Δ r ρ ρ' v h
+    simp only [Tm.rename, Derives.guard_iff, ihc h, ihe h]
 
 /-- `cons u ρ` agrees with `ρ` along `Ren.skip`. -/
 theorem Env.Agree.skip {Γ : Ctx} {b : Ty} (ρ : Env Γ) (u : Val b) :

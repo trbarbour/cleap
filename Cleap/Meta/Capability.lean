@@ -18,7 +18,12 @@ Metaprogram module. doc/TASK-E1.md; doc/DESIGN.md L20, L22, D32.
 * `exact`: derived by `KicsLean.Capability.exact_of` when `iterates` and `good` are proved and
   the lifted type has a lawful probe;
 * `source` (`Cleap.Bridge.SourceLevel`, the bridge's statement): a registered paired theorem,
-  else unsupported.
+  else unsupported. Since step S3 (doc/TASK-S3.md, G1) the statement is fixed in full: the
+  source term is `source% q`, the term the reader extracts from `q`'s declaration, and the
+  encoding is `Faithful.enc` of the registered faithful encoding of `q`'s result type, whose
+  constructors are checked (`checkFaithfulCtors`, G2). A theorem about another term or
+  encoding registers as `paired` instead (G3), which is not a capability row: it is printed
+  under the `source` row with its term and encoding.
 
 A definition with parameters `q a₁ …` has no single program. Its capabilities hold **for every
 argument**: `iterates` by the generated bundle `q.R a₁ …` (E1.4), `good` by `q.R.good`, both
@@ -41,17 +46,21 @@ inductive Capability where
   | good
   | exact
   | source
+  /-- A pairing with a supplied specification: `SourceLevel e enc P` for any `e` and `enc`
+  (step S3, G3). Not a capability of `q`'s source; registered and printed apart. -/
+  | paired
   deriving BEq, Inhabited, Repr
 
 namespace Capability
 
-def all : List Capability := [.iterates, .good, .exact, .source]
+def all : List Capability := [.iterates, .good, .exact, .source, .paired]
 
 def name : Capability → String
   | .iterates => "iterates"
   | .good => "good"
   | .exact => "exact"
   | .source => "source"
+  | .paired => "paired"
 
 def ofName? (s : String) : Option Capability := all.find? (·.name == s)
 
@@ -115,31 +124,101 @@ def programOf (q : Name) : MetaM (Option Expr) := do
         (.lam `s (mkConst ``KicsLean.Supply) (mkApp (mkConst l) (.bvar 1)) .default) .default))
     return none
 
-/-- The fixed statement of a capability for the program `P` (K1). `exact` is derived, never
-registered. -/
-def statementOf (c : Capability) (P : Expr) : MetaM Expr := do
+/-- The declared constructors of the inductive type `β`, in declaration order. -/
+def declaredCtors (β : Expr) : MetaM (List Name) := do
+  let β ← whnf β
+  let .const n _ := β.getAppFn | throwError "logic: {β} is not an inductive type"
+  let some (.inductInfo info) := (← getEnv).find? n | throwError "logic: {β} is not an inductive type"
+  return info.ctors
+
+/-- **G2, the constructor check.** The faithful encoding `inst : Faithful β a` lists `β`'s
+constructors as the reader `source%` reads them: for `bit`, the two constants in declaration
+order (the reader reads constructor 0 as `zero`); for `nat`, the constructor without fields,
+then the one with a field. Law 4 (`Preserves`, kernel-checked in the instance) is stated
+relative to that list, so together they say that `enc` preserves `β`'s own constructors. -/
+def checkFaithfulCtors (β a inst : Expr) : MetaM Unit := do
+  let cs ← whnf (mkApp3 (mkConst `Cleap.Bridge.Faithful.ctors) β a inst)
+  unless cs.isAppOfArity ``Prod.mk 4 do
+    throwError "logic: the faithful encoding{indentExpr inst}\nhas no constructor list of a connected source type"
+  let listed := #[cs.appFn!.appArg!, cs.appArg!]
+  let decl ← declaredCtors β
+  let ta ← whnf a
+  let expected : Array Name ← match decl with
+    | [c₀, c₁] =>
+      let n₀ := (← getConstInfoCtor c₀).numFields
+      let n₁ := (← getConstInfoCtor c₁).numFields
+      if ta.isConstOf `Cleap.Source.Ty.bit && n₀ == 0 && n₁ == 0 then pure #[c₀, c₁]
+      else if ta.isConstOf `Cleap.Source.Ty.nat && n₀ == 0 && n₁ == 1 then pure #[c₀, c₁]
+      else if ta.isConstOf `Cleap.Source.Ty.nat && n₁ == 0 && n₀ == 1 then pure #[c₁, c₀]
+      else throwError "logic: {β} does not have the constructors of the source type{indentExpr a}"
+    | _ => throwError "logic: {β} does not have the constructors of the source type{indentExpr a}"
+  for (e, c) in listed.zip expected do
+    unless ← isDefEq e (mkConst c ((← getConstInfo c).levelParams.map fun _ => levelZero)) do
+      throwError "logic: the faithful encoding{indentExpr inst}\nlists{indentExpr e}\nwhere the reader reads `{c}`: its constructors must be {", ".intercalate (expected.toList.map toString)} in this order (doc/TASK-S3.md, G2)"
+
+/-- The registered faithful encoding of `β`: the instance of `Cleap.Bridge.Faithful β a`, its
+source type `a`, and its constructors checked (G2). -/
+def faithfulOf (β : Expr) : MetaM (Expr × Expr) := do
+  unless (← getEnv).contains `Cleap.Bridge.Faithful do
+    throwError "logic: the capability `source` needs `Cleap.Bridge.Faithful` (import the bridge)"
+  let a ← mkFreshExprMVar (mkConst `Cleap.Source.Ty)
+  let cls := mkApp2 (mkConst `Cleap.Bridge.Faithful) β a
+  let some inst ← synthInstance? cls
+    | throwError "logic: the result type{indentExpr β}\nhas no faithful encoding (`Cleap.Bridge.Faithful`, doc/TASK-S3.md G2)"
+  let a ← instantiateMVars a
+  checkFaithfulCtors β a inst
+  return (inst, a)
+
+/-- The source term of the query `q`: `source% q`, elaborated through its syntax kind, so this
+module needs no import of the bridge's reader. -/
+def sourceTermOf (q : Name) : MetaM Expr := do
+  let stx := Syntax.node .none `Cleap.Bridge.Extract.sourceTerm #[Syntax.atom .none "source% ", mkIdent q]
+  let e ← (Term.elabTerm stx none <* Term.synthesizeSyntheticMVarsNoPostponing).run'
+  instantiateMVars e
+
+/-- The fixed statement of a capability for the program `P` of the query `q` (K1). `exact` is
+derived, never registered. -/
+def statementOf (c : Capability) (q : Name) (P : Expr) : MetaM Expr := do
   match c with
   | .iterates => mkAppM ``KicsLean.Capability.Iterates #[P]
   | .good => mkAppM ``KicsLean.Capability.GoodAtEveryFuel #[P]
-  | .source =>
+  | .source | .paired =>
     unless (← getEnv).contains `Cleap.Bridge.SourceLevel do
-      throwError "logic: the capability `source` needs `Cleap.Bridge.SourceLevel` (import the bridge)"
-    -- The source term and its decoding are read off the registered theorem: metavariables
-    -- that `isDefEq` assigns; only the program is fixed.
-    let c := Lean.mkConst `Cleap.Bridge.SourceLevel
-    let (xs, _, _) ← forallMetaTelescope (← inferType c)
+      throwError "logic: the capability `{c.name}` needs `Cleap.Bridge.SourceLevel` (import the bridge)"
+    let k := Lean.mkConst `Cleap.Bridge.SourceLevel
+    -- xs = [α, β, Semantics α β, a, e, enc, P]
+    let (xs, _, _) ← forallMetaTelescope (← inferType k)
     unless ← isDefEq xs.back! P do
       throwError "logic: the program{indentExpr P}\nis not a program of a type with a semantics"
-    return mkAppN c xs
+    if c == .source then
+      -- G1: nothing is read off the theorem. The term is the reader's, the encoding the
+      -- registered one.
+      -- The answer type `β` is the semantics' output (an `outParam`): synthesize it.
+      let some sem ← synthInstance? (← instantiateMVars (← inferType xs[2]!))
+        | throwError "logic: the program{indentExpr P}\nhas no semantics"
+      unless ← isDefEq xs[2]! sem do throwError "logic: internal error, cannot fix the semantics"
+      let β ← instantiateMVars xs[1]!
+      let (inst, a) ← faithfulOf β
+      unless ← isDefEq xs[3]! a do
+        throwError "logic: the faithful encoding of{indentExpr β}\nis not at the source type of the query"
+      unless ← isDefEq xs[5]! (mkApp3 (mkConst `Cleap.Bridge.Faithful.enc) β a inst) do
+        throwError "logic: internal error, cannot fix the encoding"
+      let e ← sourceTermOf q
+      unless ← isDefEq xs[4]! e do
+        throwError "logic: the source term of `{q}` is not at the source type of its encoding"
+    -- `paired`: the term and the encoding are read off the theorem (G3).
+    instantiateMVars (mkAppN k xs)
   | .exact => throwError "logic: `exact` is derived from `iterates` and `good`; register those"
 
 /-- Checks that `thm` proves the capability `c` of `q`, and registers it (K2). -/
 def registerCapability (thm q : Name) (c : Capability) : MetaM Unit := do
   let some P ← programOf q
     | throwError "logic: `{q}` has parameters, so it has no program to state `{c.name}` of"
-  let stmt ← statementOf c P
+  let stmt ← statementOf c q P
   let ty ← inferType (mkConst thm ((← getConstInfo thm).levelParams.map Level.param))
   unless ← isDefEq ty stmt do
+    if c == .source then
+      throwError "logic: `{thm}` does not state the capability `source` of `{q}`: the statement is fixed, with the term `source% {q}` and the registered encoding (doc/TASK-S3.md, G1); expected{indentExpr stmt}\nA theorem about another term or encoding registers as `paired`; an equivalence with `source% {q}` gives the fixed statement (`Cleap.Bridge.SourceLevel.of_obs_iff`)."
     throwError "logic: `{thm}` does not state the capability `{c.name}` of `{q}`; expected{indentExpr stmt}"
   modifyEnv fun env => capabilityExt.addEntry env (c.key q, thm)
 
@@ -154,7 +233,7 @@ initialize registerBuiltinAttribute {
     let qId : Ident := ⟨stx[1]⟩
     let cId : Ident := ⟨stx[2]⟩
     let some c := Capability.ofName? cId.getId.toString
-      | throwError "logic: unknown capability `{cId.getId}` (iterates, good or source)"
+      | throwError "logic: unknown capability `{cId.getId}` (iterates, good, source or paired)"
     let l ← realizeGlobalConstNoOverloadWithInfo (mkIdentFrom qId (qId.getId ++ `L))
     discard <| (registerCapability decl l.getPrefix c).run' }
 
@@ -234,7 +313,7 @@ def capabilities (q : Name) : MetaM (List (Capability × Outcome)) := do
     | some P =>
       if env.contains (q ++ `good) then
         try
-          let stmt ← statementOf .good P
+          let stmt ← statementOf .good q P
           isDefEq (← inferType (mkConst (q ++ `good))) stmt
         catch _ => pure false
       else pure false
@@ -277,8 +356,19 @@ def capabilities (q : Name) : MetaM (List (Capability × Outcome)) := do
     | none => .unsupported "no paired source theorem (step S2's bridge)"
   return [(.iterates, iter), (.good, good), (.exact, exact), (.source, source)]
 
+/-- The pairing of `q` with a supplied specification (step S3, G3), if one is registered: the
+theorem, and the term and encoding it is about. -/
+def pairedOf (q : Name) : MetaM (Option (Name × Expr × Expr)) := do
+  let some thm := findIn capabilityExt (← getEnv) (Capability.paired.key q) | return none
+  let ty ← whnfR (← instantiateMVars (← inferType (mkConst thm)))
+  let ty := ty.consumeMData
+  unless ty.isAppOfArity `Cleap.Bridge.SourceLevel 7 do return some (thm, ty, ty)
+  let args := ty.getAppArgs
+  return some (thm, args[4]!, args[5]!)
+
 /-- `#logic_capabilities q`: what is proved about the logic definition `q`, what is not and why,
-the functions it calls rigidly and its axioms (TASK-E1, E1.0). -/
+the functions it calls rigidly and its axioms (TASK-E1, E1.0). A pairing with a supplied
+specification (step S3, G3) is printed under the `source` row, with its term and encoding. -/
 elab "#logic_capabilities " id:ident : command => do
   let l ← liftTermElabM <| realizeGlobalConstNoOverloadWithInfo (mkIdentFrom id (id.getId ++ `L))
   let q := l.getPrefix
@@ -299,7 +389,20 @@ elab "#logic_capabilities " id:ident : command => do
       for ev in o.evidence do axs := unionNames axs (← runAxioms (axiomsOf env ev))
       return s!"\n  {c.name}: {o.render}; axioms: {(Profile.ofAxioms axs).name}"
     else return s!"\n  {c.name}: {o.render}"
-  logInfo m!"{q}:{String.join lines}{tail}"
+  let paired ← liftTermElabM do
+    match ← pairedOf q with
+    | none => return m!""
+    | some (thm, e, enc) =>
+      return m!"\n  paired with a supplied specification: {thm} (registered), not `source`; term: {e}; encoding: {enc}"
+  logInfo m!"{q}:{String.join lines}{paired}{tail}"
+
+/-- `#logic_encoding β`: the registered faithful encoding of the result type `β`, after the
+constructor check (step S3, G2); an error if there is none or the check fails. -/
+elab "#logic_encoding " t:term : command => liftTermElabM do
+  let β ← Term.elabType t
+  let (inst, a) ← faithfulOf β
+  let cs ← declaredCtors β
+  logInfo m!"{β}: faithful encoding {inst} as {a}; constructors {", ".intercalate (cs.map toString)} read by the reader as the source constructors"
 
 /-- `#logic_outcomes q`: the kind of each capability's outcome, on one line, for pinning where
 the message can vary between runs, such as the point at which a heartbeat limit stops (K3). -/
