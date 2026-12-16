@@ -15,7 +15,7 @@ A `source proved` label now means what it says. The statement it certifies is fi
 | S3.1 and S3.2: U1–U8, R1–R3, N3, N4 | Met | Section 1.2 |
 | S3.3: X1, B1–B3, M4 | Met | Section 1.2 |
 | `doc/TRACE.md` section 24; this report | Met | |
-| S3.4 (optional, separate PR) | Not done in this PR | Section 5 |
+| S3.4 (optional, separate PR) | Met in the follow-up PR | Section 6 |
 
 ### Theorems and tests
 
@@ -101,5 +101,18 @@ None with D32 or D34 as written. F4 refines D32's "faithful encoding": the const
 
 1. **Function clauses with structural recursion** in the source: a `Ty` of functions is not needed if top-level definitions are a fixed signature, as in CRWL's program rules; `Derives` gains a rule for calls that unfolds one clause, and R1–R3 extend by induction on derivations rather than terms.
 2. **`sumTo` as a paired theorem with its fuel bound:** the target side needs fuel `≥` the recursion depth of the answer; the paired statement becomes `Obs e (enc b) ↔ answers P b` with the target's `answers` already existentially quantified over fuel, so the bound is a lemma on the (T→S) side only.
-3. **A rule for the checked conditional of `doc/TASK-E2.md`**, and with it S3.4's question of which argument order governs (the callee's or the condition's). S3.4 is optional and was not done in this PR; it can follow as its own small PR.
+3. **A rule for the checked conditional of `doc/TASK-E2.md`**, using S3.4's answer (section 6): the callee's argument order governs.
 4. **Generated faithful encodings** (F4) and a single `Lifted` derivation for `Prod` and `Bool` (F6).
+
+## 6. S3.4: which argument order governs a checked conditional (D35)
+
+`Cleap/Tests/Precondition.lean`, section "TASK-S3, S3.4". The callee `subP` takes `a` then `b`; its condition `toNat b ≤ toNat a` names `b` first. One argument fails and the other is free.
+
+| Query | Answers | Flags at fuel 0, 1, 4 | Pinned by |
+| --- | --- | --- | --- |
+| `aFailsBFree` (`a := failed`, `b := free`) | none | exhaustive; no narrowing cut, budget cut or `undecided` | `#guard`s; `aFailsBFree_fail` (the generated program is `fail` at every fuel, no axioms) |
+| `aFreeBFails` (`a := free`, `b := failed`) | none | never exhaustive; narrowing cut | `#guard`s |
+
+**The callee's argument order governs.** The emitted call is `rigidDec2 subP k a b` (`aFailsBFree_emitted`, by `rfl`): `a` is made known first, whatever order the condition names the arguments in. When `a` fails, the call fails before `b` is inspected; when `a` is free, it is narrowed first and `b`'s failure is met on every alternative, so the search never exhausts. If the condition's order governed, the two results would be swapped. **Finding:** the two queries have the same source meaning (no observation), but only one of them is exhaustive, so the order is observable in the flags and must be stated by D35's rule; making the order follow the condition, or deciding a failing argument before narrowing a free one, would make both exhaustive. Recommend that D35 state the callee's order as the rule, as now, and that a source rule for the checked conditional (section 5, item 3) record the flag difference as operational, not denotational.
+
+The generated-code audit count in `Cleap/Tests/Audit.lean` rises by the two queries (595 declarations, 919 proofs).

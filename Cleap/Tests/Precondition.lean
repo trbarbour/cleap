@@ -487,4 +487,52 @@ error: logic: `Cleap.Tests.Precondition.predP` is called rigidly (tier 2), but i
   let f := predP (.succ .zero)
   f (by decide)
 
+/-! ## TASK-S3, S3.4: which argument order governs (D35)
+
+`subP` takes `a` then `b`; its condition `toNat b ≤ toNat a` mentions `b` before `a`. One
+argument fails and the other is free. If the condition's order governed, `aFreeBFails` would
+fail at once and `aFailsBFree` would narrow `b` without end. The pins show the opposite: the
+**callee's argument order governs**. `a` is made known first; when it fails, the call fails
+before `b` is inspected (exhaustive and empty at every fuel); when it is free, it is narrowed
+first, and `b`'s failure is met on every alternative, so the search never exhausts. -/
+
+/-- `a` fails, `b` is free. -/
+@[logic] def aFailsBFree : N :=
+  let a : N := failed
+  let b : N := free
+  if h : toNat b ≤ toNat a then subP a b h else failed
+
+/-- `a` is free, `b` fails. -/
+@[logic] def aFreeBFails : N :=
+  let a : N := free
+  let b : N := failed
+  if h : toNat b ≤ toNat a then subP a b h else failed
+
+-- No answer, exhaustive, no flag raised, at every fuel tried.
+#guard [0, 1, 4].all fun k => run aFailsBFree.L k = ([], true)
+#guard [0, 1, 4].all fun k =>
+  let f := (KicsLean.searchAt aFailsBFree.L k).flags
+  !f.narrowingCut && !f.budgetCut && !f.undecided
+
+-- No answer, never exhaustive: a narrowing cut at every fuel tried.
+#guard [0, 1, 4].all fun k => run aFreeBFails.L k = ([], false)
+#guard [0, 1, 4].all fun k =>
+  let f := (KicsLean.searchAt aFreeBFails.L k).flags
+  f.narrowingCut && !f.budgetCut && !f.undecided
+
+/-- The emitted call takes the arguments in the callee's order, whatever order the condition
+names them in. -/
+theorem aFailsBFree_emitted (k : Nat) (s : KicsLean.Supply) :
+    aFailsBFree.L k s =
+      (KicsLean.rigidDec2 (AL := N.L) (BL := N.L) subP k KicsLean.NonDet.fail
+        (KicsLean.NonDet.hole (Cleap.Supply.idAt 0 s)) : N.L) := rfl
+
+/-- `a`'s failure ends the call at every fuel, before `b` is inspected. -/
+theorem aFailsBFree_fail (k : Nat) (s : KicsLean.Supply) :
+    aFailsBFree.L k s = KicsLean.NonDet.fail := by
+  cases k <;> rfl
+
+/-- info: 'Cleap.Tests.Precondition.aFailsBFree_fail' does not depend on any axioms -/
+#guard_msgs in #print axioms aFailsBFree_fail
+
 end Cleap.Tests.Precondition
