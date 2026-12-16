@@ -11,7 +11,10 @@ doc/TASK-C1.md, T9–T12; `KicsLean/Constrained.lean`.
 * **T10** a free `x` with the atom `x = y + 1`: coverage is the positive numbers, as R1's
   `positive` reaches by binding.
 * **T11** `q` (`add x y =:= 2 &> x`) with the atom `x ≥ 1`: the answer `0` is dropped by a checked
-  closure; `1` and `2` are confirmed; coverage is `{1, 2}`.
+  closure; `1` and `2` are witnessed; coverage is `{1, 2}`.
+* **Witness regressions** (doc/REVIEW-39-53.md §2): `positive` with `x = 0` and an alias with
+  `x = 0, y = 1` have store models but no solution: candidates, `undecided`. A positive control is
+  witnessed, and `witnessed_covers` gives it an instance.
 * **T12** solver fuel 0: all three answers kept and unresolved, `undecided` set, not exhaustive.
 
 The solver is an untrusted test solver (`boxSolver`): it looks for a model in a small box, then
@@ -55,9 +58,21 @@ def xGe1 : Atom := .le ⟨[-1], 1⟩
 /-- `x = y + 1`. -/
 def xEq : Atom := .eq ⟨[1, -1], -1⟩
 
+/-- A label without its refined map. -/
+inductive Tag where
+  | witnessed (m : List Int)
+  | candidate (m : List Int)
+  | unresolved
+  deriving DecidableEq, Repr
+
+def labelTag : Label → Tag
+  | .witnessed m _ => .witnessed m
+  | .candidate m => .candidate m
+  | .unresolved => .unresolved
+
 /-- Ground values and labels of a constrained result. -/
-def shown (r : CResult N.L) : List (Option Nat × Label) :=
-  r.answers.map fun c => (KicsLean.N.L.toNat? (N.L.toRef c.answer.value), c.label)
+def shown (r : CResult N.L) : List (Option Nat × Tag) :=
+  r.answers.map fun c => (KicsLean.N.L.toNat? (N.L.toRef c.answer.value), labelTag c.label)
 
 theorem ofVal_eq_n : ∀ k : Nat, N.L.ofVal k = n k
   | 0 => rfl
@@ -84,11 +99,12 @@ theorem instance_of_toNat' (σ : Valuation) {t : N.L} {k : Nat}
 
 /-- The constrained result of `q`. -/
 def r11 (fuel : Nat) : CResult N.L :=
-  bridge boxSolver fuel [xId, yId] [xGe1] (Constraints.q.R.search 8)
+  bridge boxSolver fuel [xId, yId] [xGe1] (Constraints.q.R.run 8 KicsLean.Supply.root)
+    (Constraints.q.R.search 8)
 
-/-- `0` is dropped (closed); `1` and `2` are confirmed with checked models; exhaustive. -/
+/-- `0` is dropped (closed); `1` and `2` are witnessed; exhaustive. -/
 theorem t11_shown :
-    shown (r11 1) = [(some 1, .confirmed [1, 1]), (some 2, .confirmed [2, 0])] ∧
+    shown (r11 1) = [(some 1, .witnessed [1, 1]), (some 2, .witnessed [2, 0])] ∧
     (r11 1).flags.exhaustive = true := by
   decide +kernel
 
@@ -186,7 +202,8 @@ theorem t12 :
 /-- A free variable, unconstrained by the program. -/
 @[logic] def freeX : N := let x : N := free; x
 
-def r10 : CResult N.L := bridge boxSolver 1 [xId, yId] [xEq] (freeX.R.search 4)
+def r10 : CResult N.L :=
+  bridge boxSolver 1 [xId, yId] [xEq] (freeX.R.run 4 KicsLean.Supply.root) (freeX.R.search 4)
 
 /-- Is a reference term the hole `x`? -/
 def isHoleX : KicsLean.N.L → Bool
@@ -199,10 +216,10 @@ theorem isHoleX_eq : ∀ {t : KicsLean.N.L}, isHoleX t = true → t = .hole xId
     rw [h]
   | .zero, h | .succ _, h | .choice .., h | .fail, h | .guard .., h | .cut, h => by cases h
 
-/-- One answer, the open hole `x` with an empty map, confirmed with the model `x = 1, y = 0`. -/
+/-- One answer, the open hole `x` with an empty map, witnessed with the model `x = 1, y = 0`. -/
 theorem t10_shape :
     (r10.plain.all fun a => a.map.isEmpty && isHoleX (N.L.toRef a.value)) = true ∧
-    r10.plain.length = 1 ∧ (r10.answers.map (·.label)) = [.confirmed [1, 0]] ∧
+    r10.plain.length = 1 ∧ (r10.answers.map (fun c => labelTag c.label)) = [.witnessed [1, 0]] ∧
     r10.flags.exhaustive = true := by
   decide +kernel
 
@@ -275,6 +292,69 @@ theorem t10_covers (v : N) :
           rw [KicsLean.N.L.decode_num]; rfl
         rw [e0, e1]; omega
 
+/-! ## Witness regressions (doc/REVIEW-39-53.md §2) -/
+
+/-- `x = 0`. -/
+def xZero : Atom := .eq ⟨[1], 0⟩
+
+/-- `positive` (`x =:= succ y &> x`) with `x = 0`: the relaxed store `{x = 0, x ≥ 0, y ≥ 0}` has
+the model `[0, 0]`, but no valuation satisfies the map and `x = 0`. A candidate, not witnessed, and
+the result is undecided. (Before the fix it was labelled confirmed with `undecided` clear.) -/
+theorem positive_x0 :
+    shown (bridge boxSolver 1 [xId, yId] [xZero] (OpenAnswer.positive.R.run 1 KicsLean.Supply.root)
+        (OpenAnswer.positive.R.search 1)) = [(none, .candidate [0, 0])] ∧
+    (bridge boxSolver 1 [xId, yId] [xZero] (OpenAnswer.positive.R.run 1 KicsLean.Supply.root)
+        (OpenAnswer.positive.R.search 1)).flags.undecided = true := by
+  decide +kernel
+
+/-- An alias: `x =:= y &> x`. -/
+@[logic] def same : N := let x : N := free; let y : N := free; (x =:= y) &> x
+
+/-- `x = 0`, `y = 1`. -/
+def x0y1 : List Atom := [.eq ⟨[1], 0⟩, .eq ⟨[0, 1], -1⟩]
+
+/-- The alias with `x = 0, y = 1`: the store has the model `[0, 1]`; the map's alias rejects it. -/
+theorem alias_x0y1 :
+    shown (bridge boxSolver 1 [xId, yId] x0y1 (same.R.run 1 KicsLean.Supply.root)
+        (same.R.search 1)) = [(none, .candidate [0, 1])] ∧
+    (bridge boxSolver 1 [xId, yId] x0y1 (same.R.run 1 KicsLean.Supply.root)
+        (same.R.search 1)).flags.undecided = true := by
+  decide +kernel
+
+/-- `x = 2`, `y = 1`. -/
+def x2y1 : List Atom := [.eq ⟨[1], -2⟩, .eq ⟨[0, 1], -1⟩]
+
+def rPos : CResult N.L :=
+  bridge boxSolver 1 [xId, yId] x2y1 (OpenAnswer.positive.R.run 1 KicsLean.Supply.root)
+    (OpenAnswer.positive.R.search 1)
+
+/-- The control: `positive` with `x = 2, y = 1` is witnessed, and the result is exhaustive. -/
+theorem positive_x2y1 :
+    shown rPos = [(none, .witnessed [2, 1])] ∧ rPos.flags.exhaustive = true := by
+  decide +kernel
+
+/-- The control's witnessed answer has a constrained instance, by `witnessed_covers`. -/
+theorem positive_x2y1_covers : ∃ v : N, CoversC [xId, yId] x2y1 rPos.plain v := by
+  cases h : rPos.answers with
+  | nil => have := positive_x2y1.1; rw [shown, h] at this; cases this
+  | cons c cs =>
+    have hc : c ∈ rPos.answers := by rw [h]; exact List.mem_cons_self
+    cases hl : c.label with
+    | witnessed m D' =>
+      obtain ⟨v, a, ha, hrest⟩ := KicsLean.Linear.Refining.witnessed_covers OpenAnswer.positive.R
+        OpenAnswer.positive_good 1 KicsLean.defaultBudget boxSolver 1 [xId, yId] x2y1 hc hl
+      rw [List.mem_singleton] at ha
+      subst ha
+      exact ⟨v, c.answer, List.mem_map.mpr ⟨c, hc, rfl⟩, hrest⟩
+    | candidate m =>
+      have := positive_x2y1.1; rw [shown, h] at this
+      simp only [List.map_cons, hl, labelTag, List.cons.injEq, Prod.mk.injEq] at this
+      exact absurd this.1.2 (by intro h; cases h)
+    | unresolved =>
+      have := positive_x2y1.1; rw [shown, h] at this
+      simp only [List.map_cons, hl, labelTag, List.cons.injEq, Prod.mk.injEq] at this
+      exact absurd this.1.2 (by intro h; cases h)
+
 /-! ## Axioms (pinned) -/
 
 /-- info: 'Cleap.Tests.Constrained.t11_covers' depends on axioms: [propext, Quot.sound] -/
@@ -283,5 +363,7 @@ theorem t10_covers (v : N) :
 #guard_msgs in #print axioms t10_covers
 /-- info: 'Cleap.Tests.Constrained.t12' does not depend on any axioms -/
 #guard_msgs in #print axioms t12
+/-- info: 'Cleap.Tests.Constrained.positive_x2y1_covers' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms positive_x2y1_covers
 
 end Cleap.Tests.Constrained

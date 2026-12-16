@@ -1,5 +1,6 @@
 import KicsLean.Solver
 import KicsLean.Accumulated
+import KicsLean.SearchSound
 
 /-!
 # Constrained queries: atoms on a query's answers (step C1, C1.4)
@@ -15,9 +16,14 @@ answer's store: the atoms, `x ≥ 0` for every variable (naturals as integers, K
 for every variable that the answer's map fixes to the numeral `n`.
 
 * every leaf closed: the answer is **dropped** (it has no instance that satisfies the atoms);
-* a checked model: the answer is kept, **confirmed**, with the model;
-* otherwise: kept, **unresolved**, and the result's `undecided` flag is set (D12's first
-  producer). An unresolved answer may have no constrained instance at all.
+* a checked model of the store that also passes the joint checks (the model's numerals added to
+  the answer's map by checked bindings): kept, **witnessed** (`witnessed_covers`);
+* a checked model of the store only: kept, **candidate**. The store is a relaxation of the map,
+  so a candidate may have no solution (REVIEW-39-53 §2);
+* otherwise: kept, **unresolved**.
+
+The result's `undecided` flag is set when some kept answer is not witnessed (D12's first
+producer).
 
 **Coverage with atoms** (K10): `CoversC vars Γ as v` asks for one coherent `σ` that satisfies a
 reported answer's map, gives its value the value `v`, gives every variable a natural, and
@@ -32,36 +38,34 @@ open KicsLean
 
 /-! ## What an answer's map fixes -/
 
-/-- The constructor that the map decides for `i`, if a `ctor` entry for `i` exists. -/
-def lookupCtor (i : ID) : DecisionMap → Option (Nat × Nat)
+/-- The first decision the map records for `i`. -/
+def lookupDec (i : ID) : DecisionMap → Option Decision
   | [] => none
-  | (j, .ctor k a) :: D => if j = i then some (k, a) else lookupCtor i D
-  | (_, .alias _) :: D => lookupCtor i D
+  | (j, d) :: D => if j = i then some d else lookupDec i D
 
-theorem lookupCtor_sound {σ : Valuation} {i : ID} {k a : Nat} :
-    ∀ D : DecisionMap, (σ ⊨ D) → lookupCtor i D = some (k, a) → (σ i).ctorIs k a = true
+theorem lookupDec_sound {σ : Valuation} {i : ID} {d : Decision} :
+    ∀ D : DecisionMap, (σ ⊨ D) → lookupDec i D = some d → d.holds σ i = true
   | [], _, h => by cases h
-  | (j, .ctor k' a') :: D, hD, h => by
-    simp only [lookupCtor] at h
+  | (j, d') :: D, hD, h => by
+    simp only [lookupDec] at h
     split at h
     · rename_i hj
       subst hj
-      simp only [Option.some.injEq, Prod.mk.injEq] at h
-      obtain ⟨rfl, rfl⟩ := h
+      simp only [Option.some.injEq] at h
+      subst h
       exact hD _ List.mem_cons_self
-    · exact lookupCtor_sound D (fun e he => hD e (List.mem_cons_of_mem _ he)) h
-  | (_, .alias _) :: D, hD, h =>
-    lookupCtor_sound D (fun e he => hD e (List.mem_cons_of_mem _ he)) h
+    · exact lookupDec_sound D (fun e he => hD e (List.mem_cons_of_mem _ he)) h
 
-/-- The numeral that the map fixes for `i`, following `succ` entries at most `d` deep. -/
+/-- The numeral that the map fixes for `i`, following `succ` and alias entries at most `d` steps. -/
 def numeral (D : DecisionMap) : Nat → ID → Option Nat
   | 0, _ => none
   | d + 1, i =>
-    match lookupCtor i D with
-    | some (k, a) =>
+    match lookupDec i D with
+    | some (.ctor k a) =>
       if k = 0 ∧ a = 0 then some 0
       else if k = 1 ∧ a = 1 then (numeral D d (.arg 0 i)).map (· + 1)
       else none
+    | some (.alias j) => numeral D d j
     | none => none
 
 theorem numeral_sound {σ : Valuation} (hσ : Coherent σ) {D : DecisionMap} (hD : σ ⊨ D) :
@@ -71,7 +75,7 @@ theorem numeral_sound {σ : Valuation} (hσ : Coherent σ) {D : DecisionMap} (hD
     simp only [numeral] at h
     split at h
     · rename_i k a hl
-      have hc := lookupCtor_sound D hD hl
+      have hc : (σ i).ctorIs k a = true := lookupDec_sound D hD hl
       obtain ⟨as, hi, hlen⟩ := GTerm.ctorIs_iff.mp hc
       split at h
       · rename_i hka
@@ -101,6 +105,10 @@ theorem numeral_sound {σ : Valuation} (hσ : Coherent σ) {D : DecisionMap} (hD
               rw [hg, numeral_sound hσ hD d _ m hm]
               rfl
         · cases h
+    · rename_i j hl
+      have hc : decide (σ i = σ j) = true := lookupDec_sound D hD hl
+      rw [of_decide_eq_true hc]
+      exact numeral_sound hσ hD d j n h
     · cases h
 
 /-! ## The store of an answer -/
@@ -182,25 +190,133 @@ theorem envAt_models_store {σ : Valuation} (hσ : Coherent σ) {D : DecisionMap
     refine ⟨n, rfl, ?_⟩
     simp only [envAt, Nat.zero_add, hj, Option.bind_some, hd, Option.getD_some]
 
+/-! ## Joint witnesses
+
+A model of the answer's store is only a candidate: the store is a relaxation of the answer's map
+(it keeps numerals the map fixes, not the relation between open variables), so a store model need
+not come from any valuation (REVIEW-39-53 §2: `positive` with `x = 0`). An answer is
+**witnessed** when the model's numerals can be added to the answer's map by checked bindings
+(`bindingTest`), the program still has a value under the refined map, and the refined map fixes
+every variable to the model's number. Every check is computed; `witnessed_covers` proves that a
+witnessed answer has a constrained instance. -/
+
+/-- Bindings that fix `i` to the numeral `n`. -/
+def numBinds (i : ID) : Nat → Binds
+  | 0 => [(i, .ctor 0 0)]
+  | n + 1 => (i, .ctor 1 1) :: numBinds (.arg 0 i) n
+
+/-- Bindings that fix every variable to the model's number; `none` on a negative entry. -/
+def pinBinds : List ID → List Int → Option Binds
+  | [], _ => some []
+  | i :: is, m => if 0 ≤ m.headD 0 then (pinBinds is m.tail).map (numBinds i (m.headD 0).toNat ++ ·)
+    else none
+
+/-- The answer's map refined by the model's numerals, if the bindings are well-scoped and
+consistent. -/
+def lift (D : DecisionMap) (vars : List ID) (m : List Int) : Option DecisionMap :=
+  match pinBinds vars m with
+  | none => none
+  | some bs => match D.bindingTest bs with
+    | .success D' => some D'
+    | _ => none
+
+/-- The refined map fixes every variable to the model's number, and the model has no entries
+beyond the variables. -/
+def fixesAll (D' : DecisionMap) (vars : List ID) (m : List Int) : Bool :=
+  decide (m.length ≤ vars.length) &&
+    (List.range vars.length).all fun k => match vars[k]? with
+      | some i => match numeral D' D'.length i with
+        | some n => decide ((n : Int) = m.getD k 0)
+        | none => false
+      | none => false
+
+/-- The program term still has a value under the refined map. -/
+def hasValue {α : Type} [Normalize α] (D' : DecisionMap) (t : α) : Bool :=
+  match Normalize.probe D' t with
+  | .value _ => true
+  | _ => false
+
+theorem lift_spec {D D' : DecisionMap} {vars : List ID} {m : List Int}
+    (h : lift D vars m = some D') : ∃ bs, D.BindsWS' bs ∧ D.addBinds bs = some D' := by
+  simp only [lift] at h
+  split at h
+  · cases h
+  · rename_i bs _
+    split at h
+    · rename_i D₁ h₁
+      simp only [Option.some.injEq] at h
+      subst h
+      exact ⟨bs, DecisionMap.bindingTestFrom_success bs D D₁ 0 h₁⟩
+    · cases h
+
+theorem getD_of_length_le {m : List Int} {k : Nat} (h : m.length ≤ k) : m.getD k 0 = 0 := by
+  simp only [List.getD_eq_getElem?_getD, List.getElem?_eq_none_iff.mpr h, Option.getD_none]
+
+/-- **A refined map that fixes every variable determines the environment**: under any coherent
+valuation that satisfies it, the environment is the model's. -/
+theorem fixesAll_env {σ : Valuation} (hσ : Coherent σ) {D' : DecisionMap} (hD : σ ⊨ D')
+    {vars : List ID} {m : List Int} (h : fixesAll D' vars m = true) :
+    NatAt σ vars ∧ envAt σ vars = envOf m := by
+  simp only [fixesAll, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true, List.mem_range] at h
+  obtain ⟨hlen, hall⟩ := h
+  have key : ∀ k i, vars[k]? = some i → ∃ n, N.L.decode (σ i) = some n ∧ (n : Int) = m.getD k 0 := by
+    intro k i hk
+    have hlt : k < vars.length := (List.getElem?_eq_some_iff.mp hk).1
+    have := hall k hlt
+    rw [hk] at this
+    simp only at this
+    cases hn : numeral D' D'.length i with
+    | none => rw [hn] at this; cases this
+    | some n =>
+      rw [hn] at this
+      exact ⟨n, numeral_sound hσ hD _ _ _ hn, of_decide_eq_true this⟩
+  constructor
+  · intro i hi
+    obtain ⟨k, hk⟩ := List.mem_iff_getElem?.mp hi
+    obtain ⟨n, hn, _⟩ := key k i hk
+    rw [hn]; rfl
+  · funext k
+    cases hk : vars[k]? with
+    | none =>
+      have hge : vars.length ≤ k := List.getElem?_eq_none_iff.mp hk
+      simp only [envAt, hk, Option.bind_none, Option.getD_none, envOf]
+      rw [getD_of_length_le (Nat.le_trans hlen hge)]
+      rfl
+    | some i =>
+      obtain ⟨n, hn, hm⟩ := key k i hk
+      simp only [envAt, hk, Option.bind_some, hn, Option.getD_some, envOf]
+      exact hm
+
 /-! ## The bridge -/
 
 /-- How a kept answer is labelled. -/
 inductive Label where
-  | confirmed (m : List Int)
+  /-- A checked joint witness: the model `m` and the refined map `D'` (`witnessed_covers`). -/
+  | witnessed (m : List Int) (D' : DecisionMap)
+  /-- A model of the relaxed store only: not evidence that the answer has a solution. -/
+  | candidate (m : List Int)
   | unresolved
-  deriving DecidableEq, Repr
+  deriving Repr
 
-def Label.isUnresolved : Label → Bool
-  | .unresolved => true
+def Label.isWitnessed : Label → Bool
+  | .witnessed _ _ => true
   | _ => false
+
+/-- The store model a label carries, if any. -/
+def Label.storeModel? : Label → Option (List Int)
+  | .witnessed m _ => some m
+  | .candidate m => some m
+  | .unresolved => none
 
 /-- A kept answer and its label. -/
 structure CAnswer (α : Type) where
   answer : Answer α
   label : Label
 
-/-- The result of a constrained query. -/
+/-- The result of a constrained query, with the variables and atoms it was run with. -/
 structure CResult (α : Type) where
+  vars : List ID
+  atoms : List Atom
   answers : List (CAnswer α)
   flags : Flags
 
@@ -211,20 +327,28 @@ def Leaf.modelOf : Leaf → Option (List Int)
   | .model m _ => some m
   | _ => none
 
-/-- Classify one answer: `none` drops it. -/
-def classify {α : Type} (solver : List Atom → Verdict) (fuel : Nat) (vars : List ID)
-    (Γ : List Atom) (a : Answer α) : Option (CAnswer α) :=
+/-- Label a store model: witnessed when the joint checks pass, otherwise a candidate. -/
+def labelModel {α : Type} [Normalize α] (vars : List ID) (t : α) (D : DecisionMap) (m : List Int) :
+    Label :=
+  match lift D vars m with
+  | some D' => if hasValue D' t && fixesAll D' vars m then .witnessed m D' else .candidate m
+  | none => .candidate m
+
+/-- Classify one answer: `none` drops it. `t` is the program term the answers came from (at the
+search's largest fuel), used for the witness check. -/
+def classify {α : Type} [Normalize α] (solver : List Atom → Verdict) (fuel : Nat) (vars : List ID)
+    (Γ : List Atom) (t : α) (a : Answer α) : Option (CAnswer α) :=
   let ls := solve solver fuel (storeOf vars Γ a.map)
   if ls.all Leaf.isClosed then none
   else match ls.findSome? Leaf.modelOf with
-    | some m => some ⟨a, .confirmed m⟩
+    | some m => some ⟨a, labelModel vars t a.map m⟩
     | none => some ⟨a, .unresolved⟩
 
-/-- **The bridge.** `undecided` is set exactly when some kept answer is unresolved (K11). -/
-def bridge {α : Type} (solver : List Atom → Verdict) (fuel : Nat) (vars : List ID)
-    (Γ : List Atom) (r : SearchResult α) : CResult α :=
-  let as := r.answers.filterMap (classify solver fuel vars Γ)
-  ⟨as, { r.flags with undecided := r.flags.undecided || as.any (·.label.isUnresolved) }⟩
+/-- **The bridge.** `undecided` is set exactly when some kept answer is not witnessed (K11). -/
+def bridge {α : Type} [Normalize α] (solver : List Atom → Verdict) (fuel : Nat) (vars : List ID)
+    (Γ : List Atom) (t : α) (r : SearchResult α) : CResult α :=
+  let as := r.answers.filterMap (classify solver fuel vars Γ t)
+  ⟨vars, Γ, as, { r.flags with undecided := r.flags.undecided || as.any (!·.label.isWitnessed) }⟩
 
 /-- **K10.** Coverage with atoms. -/
 def CoversC {α β : Type} [Semantics α β] (vars : List ID) (Γ : List Atom) (as : List (Answer α))
@@ -234,26 +358,27 @@ def CoversC {α β : Type} [Semantics α β] (vars : List ID) (Γ : List Atom) (
 
 section Laws
 
-variable {α : Type} (solver : List Atom → Verdict) (fuel : Nat) (vars : List ID) (Γ : List Atom)
+variable {α : Type} [Normalize α] (solver : List Atom → Verdict) (fuel : Nat) (vars : List ID)
+  (Γ : List Atom) (t : α)
 
-theorem classify_answer {a : Answer α} {c : CAnswer α} (h : classify solver fuel vars Γ a = some c) :
+theorem classify_answer {a : Answer α} {c : CAnswer α} (h : classify solver fuel vars Γ t a = some c) :
     c.answer = a := by
   simp only [classify] at h
   split at h
   · cases h
   · split at h <;> (simp only [Option.some.injEq] at h; subst h; rfl)
 
-theorem mem_bridge {r : SearchResult α} {c : CAnswer α} (hc : c ∈ (bridge solver fuel vars Γ r).answers) :
-    c.answer ∈ r.answers := by
+theorem mem_bridge {r : SearchResult α} {c : CAnswer α}
+    (hc : c ∈ (bridge solver fuel vars Γ t r).answers) : c.answer ∈ r.answers := by
   obtain ⟨a, ha, hac⟩ := List.mem_filterMap.mp hc
-  rw [classify_answer solver fuel vars Γ hac]; exact ha
+  rw [classify_answer solver fuel vars Γ t hac]; exact ha
 
 /-- **The bridge drops nothing that has a constrained instance**, for every solver and fuel. -/
 theorem bridge_keeps {r : SearchResult α} {a : Answer α} (ha : a ∈ r.answers) {σ : Valuation}
     (hσ : Coherent σ) (hD : σ ⊨ a.map) (hN : NatAt σ vars) (hΓ : Models (envAt σ vars) Γ) :
-    ∃ c ∈ (bridge solver fuel vars Γ r).answers, c.answer = a := by
+    ∃ c ∈ (bridge solver fuel vars Γ t r).answers, c.answer = a := by
   have hmod := envAt_models_store hσ hD hN hΓ
-  cases hc : classify solver fuel vars Γ a with
+  cases hc : classify solver fuel vars Γ t a with
   | none =>
     simp only [classify] at hc
     split at hc
@@ -261,18 +386,18 @@ theorem bridge_keeps {r : SearchResult α} {a : Answer α} (ha : a ∈ r.answers
       exact absurd hmod (solve_all_closed solver hall _)
     · split at hc <;> cases hc
   | some c =>
-    exact ⟨c, List.mem_filterMap.mpr ⟨a, ha, hc⟩, classify_answer solver fuel vars Γ hc⟩
+    exact ⟨c, List.mem_filterMap.mpr ⟨a, ha, hc⟩, classify_answer solver fuel vars Γ t hc⟩
 
 /-- **T9, soundness and exactness of coverage.** The bridge's coverage with atoms is the search's,
 for every solver and every solver fuel. -/
 theorem coversC_bridge_iff {β : Type} [Semantics α β] (r : SearchResult α) (v : β) :
-    CoversC vars Γ (bridge solver fuel vars Γ r).plain v ↔ CoversC vars Γ r.answers v := by
+    CoversC vars Γ (bridge solver fuel vars Γ t r).plain v ↔ CoversC vars Γ r.answers v := by
   constructor
   · rintro ⟨a, ha, σ, h⟩
     obtain ⟨c, hc, rfl⟩ := List.mem_map.mp ha
-    exact ⟨c.answer, mem_bridge solver fuel vars Γ hc, σ, h⟩
+    exact ⟨c.answer, mem_bridge solver fuel vars Γ t hc, σ, h⟩
   · rintro ⟨a, ha, σ, hσ, hD, hI, hN, hΓ⟩
-    obtain ⟨c, hc, rfl⟩ := bridge_keeps solver fuel vars Γ ha hσ hD hN hΓ
+    obtain ⟨c, hc, rfl⟩ := bridge_keeps solver fuel vars Γ t ha hσ hD hN hΓ
     exact ⟨c.answer, List.mem_map.mpr ⟨c, hc, rfl⟩, σ, hσ, hD, hI, hN, hΓ⟩
 
 theorem findSome_modelOf : ∀ (ls : List Leaf) {m : List Int}, ls.findSome? Leaf.modelOf = some m →
@@ -292,12 +417,21 @@ theorem findSome_modelOf : ∀ (ls : List Leaf) {m : List Int}, ls.findSome? Lea
       obtain ⟨Δ, hΔ⟩ := findSome_modelOf ls h
       exact ⟨Δ, List.mem_cons_of_mem _ hΔ⟩
 
-/-- **A confirmed answer's model is checked**: it models the answer's store (K12: lifting it to a
-coherent valuation is not claimed here). -/
-theorem confirmed_models {r : SearchResult α} {c : CAnswer α} {m : List Int}
-    (hc : c ∈ (bridge solver fuel vars Γ r).answers) (hl : c.label = .confirmed m) :
-    Models (envOf m) (storeOf vars Γ c.answer.map) := by
-  obtain ⟨a, _, hac⟩ := List.mem_filterMap.mp hc
+theorem labelModel_storeModel (D : DecisionMap) (m : List Int) :
+    (labelModel vars t D m).storeModel? = some m := by
+  simp only [labelModel]
+  split
+  · split <;> rfl
+  · rfl
+
+/-- The classification of a kept answer with a store model: the model's checked store, and the
+label computed from it. -/
+theorem classify_model {r : SearchResult α} {c : CAnswer α}
+    (hc : c ∈ (bridge solver fuel vars Γ t r).answers) {m : List Int}
+    (hl : c.label.storeModel? = some m) :
+    c.answer ∈ r.answers ∧ Models (envOf m) (storeOf vars Γ c.answer.map) ∧
+      c.label = labelModel vars t c.answer.map m := by
+  obtain ⟨a, ha, hac⟩ := List.mem_filterMap.mp hc
   simp only [classify] at hac
   split at hac
   · cases hac
@@ -305,17 +439,26 @@ theorem confirmed_models {r : SearchResult α} {c : CAnswer α} {m : List Int}
     · rename_i m' hm
       simp only [Option.some.injEq] at hac
       subst hac
-      simp only [Label.confirmed.injEq] at hl
-      subst hl
+      have hmm : m' = m := by
+        have := labelModel_storeModel vars t a.map m'
+        rw [hl] at this; cases this; rfl
+      subst hmm
       obtain ⟨Δ, hΔ⟩ := findSome_modelOf _ hm
-      exact solve_model_sound solver fuel _ _ Δ hΔ
+      exact ⟨ha, solve_model_sound solver fuel _ _ Δ hΔ, rfl⟩
     · simp only [Option.some.injEq] at hac; subst hac; cases hl
 
-/-- **K11.** An exhaustive bridge result has an exhaustive search under it and no unresolved
-answer. -/
+/-- **A store model is checked against the relaxed store** (both labels). It is not evidence of a
+solution; `witnessed_covers` is. -/
+theorem storeModel_models {r : SearchResult α} {c : CAnswer α} {m : List Int}
+    (hc : c ∈ (bridge solver fuel vars Γ t r).answers) (hl : c.label.storeModel? = some m) :
+    Models (envOf m) (storeOf vars Γ c.answer.map) :=
+  (classify_model solver fuel vars Γ t hc hl).2.1
+
+/-- **K11.** An exhaustive bridge result has an exhaustive search under it and only witnessed
+answers. -/
 theorem bridge_exhaustive {r : SearchResult α}
-    (h : (bridge solver fuel vars Γ r).flags.exhaustive = true) :
-    r.flags.exhaustive = true ∧ ∀ c ∈ (bridge solver fuel vars Γ r).answers, c.label.isUnresolved = false := by
+    (h : (bridge solver fuel vars Γ t r).flags.exhaustive = true) :
+    r.flags.exhaustive = true ∧ ∀ c ∈ (bridge solver fuel vars Γ t r).answers, c.label.isWitnessed = true := by
   simp only [bridge, Flags.exhaustive, Bool.and_eq_true, Bool.not_eq_true', Bool.or_eq_false_iff,
     List.any_eq_false] at h
   obtain ⟨⟨h1, h2⟩, h3, h4⟩ := h
@@ -325,7 +468,7 @@ theorem bridge_exhaustive {r : SearchResult α}
 
 /-- **T12, generically.** At solver fuel 0 every answer is kept, unresolved. -/
 theorem bridge_fuel0 (r : SearchResult α) :
-    (bridge solver 0 vars Γ r).answers = r.answers.map fun a => ⟨a, .unresolved⟩ := by
+    (bridge solver 0 vars Γ t r).answers = r.answers.map fun a => ⟨a, .unresolved⟩ := by
   simp only [bridge]
   induction r.answers with
   | nil => rfl
@@ -335,6 +478,86 @@ theorem bridge_fuel0 (r : SearchResult α) :
     rfl
 
 end Laws
+
+/-! ## Witnessed answers have constrained instances -/
+
+theorem le_of_mem_rounds {k n : Nat} (h : n ∈ rounds k) : n ≤ k := by
+  unfold rounds at h
+  split at h
+  · rename_i hk
+    rw [List.mem_singleton] at h; omega
+  · rename_i hk
+    have hpow : ∀ j, j ∈ List.range (Nat.log2 k + 1) → 2 ^ j ≤ k := by
+      intro j hj
+      rw [List.mem_range] at hj
+      exact Nat.le_trans (Nat.pow_le_pow_right (by decide) (by omega)) (Nat.log2_self_le hk)
+    simp only at h
+    split at h
+    · obtain ⟨j, hj, rfl⟩ := List.mem_map.mp h
+      exact hpow j hj
+    · rcases List.mem_append.mp h with h | h
+      · obtain ⟨j, hj, rfl⟩ := List.mem_map.mp h
+        exact hpow j hj
+      · rw [List.mem_singleton] at h; omega
+
+section Witness
+
+variable {α β : Type} [Normalize α] [Semantics α β] [Agrees α β] [Completes α β] [ApproxOrder α]
+  [LawfulProbe α]
+
+/-- Every reported answer's map gives the program at the search's largest fuel its value. -/
+theorem Refining.search_eval_top (P : Refining α) (k budget : Nat) :
+    ∀ a ∈ (P.search k budget).answers, eval a.map (P.run k Supply.root) = .value a.value := by
+  intro a ha
+  rcases searchRounds_mem true P.run budget (rounds k) ⟨[], Flags.none, []⟩ a ha with h | ⟨n, hn, h⟩
+  · cases h
+  · have h1 := searchAt_sound P.run n budget a h
+    rw [eval_value_iff] at h1 ⊢
+    exact Refining.probe_value_mono P (le_of_mem_rounds hn) _ _ h1
+
+/-- **Witnessed answers have constrained instances.** For a good refining program, every answer
+that the bridge labels witnessed has an instance under one coherent valuation that satisfies its
+map, gives every variable a natural and satisfies the atoms. -/
+theorem Refining.witnessed_covers (P : Refining α) (hG : ∀ n, Completes.Good (P.run n Supply.root))
+    (k budget : Nat) (solver : List Atom → Verdict) (fuel : Nat) (vars : List ID) (Γ : List Atom)
+    {c : CAnswer α}
+    (hc : c ∈ (bridge solver fuel vars Γ (P.run k Supply.root) (P.search k budget)).answers)
+    {m : List Int} {D' : DecisionMap} (hl : c.label = .witnessed m D') :
+    ∃ v : β, CoversC vars Γ [c.answer] v := by
+  have hsm : c.label.storeModel? = some m := by rw [hl]; rfl
+  obtain ⟨ha, hmod, hlab⟩ := classify_model solver fuel vars Γ _ hc hsm
+  have hws := Refining.search_wellScoped P hG k budget _ ha
+  simp only [labelModel] at hlab
+  split at hlab
+  · rename_i D₁ hlift
+    split at hlab
+    · rename_i hchk
+      rw [hl] at hlab
+      cases hlab
+      simp only [Bool.and_eq_true] at hchk
+      obtain ⟨hval, hfix⟩ := hchk
+      obtain ⟨bs, hbs, hadd⟩ := lift_spec hlift
+      have hws' := DecisionMap.addBinds_wellScoped hws hbs hadd
+      simp only [hasValue] at hval
+      split at hval
+      · rename_i a' hp
+        obtain ⟨σ, v, hσ, hsD, hI⟩ := Completes.has_instance (hG k) hws' hp
+        have hsat := (DecisionMap.addBinds_sat_iff hws hbs hadd hσ).mp hsD
+        have hgood := Completes.good_scoped (hG k)
+        have e1 := Agrees.agree hws' hσ hsD hgood ((eval_value_iff _ _ _).mpr hp)
+        have e2 := Agrees.agree hws hσ hsat.1 hgood (Refining.search_eval_top P k budget _ ha)
+        have hI' : Instance σ c.answer.value v := by
+          show Semantics.sem σ c.answer.value = _
+          rw [← e2, e1]; exact hI
+        obtain ⟨hN, henv⟩ := fixesAll_env hσ hsD hfix
+        refine ⟨v, c.answer, List.mem_singleton_self _, σ, hσ, hsat.1, hI', hN, ?_⟩
+        rw [henv]
+        exact (models_append.mp hmod).1
+      · cases hval
+    · rw [hl] at hlab; cases hlab
+  · rw [hl] at hlab; cases hlab
+
+end Witness
 
 /-! ## Exhaustive coverage carries over -/
 
@@ -352,11 +575,11 @@ theorem Refining.bridge_complete (P : Refining α) (hG : ∀ n, Completes.Good (
     ∃ n, ∀ m, n ≤ m → ∀ (σ : Valuation) (v : β), Coherent σ →
       Semantics.sem σ (P.run m Supply.root) = .value v → NatAt σ vars →
       Models (envAt σ vars) Γ →
-      CoversC vars Γ (bridge solver fuel vars Γ (P.search k budget)).plain v := by
+      CoversC vars Γ (bridge solver fuel vars Γ (P.run k Supply.root) (P.search k budget)).plain v := by
   obtain ⟨n, _, hn⟩ := Refining.search_complete P hG k budget hex
   refine ⟨n, fun m hm σ v hσ hv hN hΓ => ?_⟩
   obtain ⟨a, ha, hD, hI⟩ := hn m hm σ v hσ hv
-  exact (coversC_bridge_iff solver fuel vars Γ _ v).mpr ⟨a, ha, σ, hσ, hD, hI, hN, hΓ⟩
+  exact (coversC_bridge_iff solver fuel vars Γ (P.run k Supply.root) _ v).mpr ⟨a, ha, σ, hσ, hD, hI, hN, hΓ⟩
 
 end Complete
 
@@ -364,8 +587,10 @@ end Complete
 
 /-- info: 'KicsLean.Linear.coversC_bridge_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms coversC_bridge_iff
-/-- info: 'KicsLean.Linear.confirmed_models' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms confirmed_models
+/-- info: 'KicsLean.Linear.storeModel_models' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms storeModel_models
+/-- info: 'KicsLean.Linear.Refining.witnessed_covers' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Refining.witnessed_covers
 /-- info: 'KicsLean.Linear.Refining.bridge_complete' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Refining.bridge_complete
 /-- info: 'KicsLean.Linear.bridge_exhaustive' depends on axioms: [propext, Quot.sound] -/

@@ -1,6 +1,6 @@
 # Review: multiplicity, order and capsules (D23, D24, D25, D33)
 
-16 December 2026 · Written by Claude for Timothy Barbour, with design advice from Fable · Required by `doc/ADOPTION.md` C1 ("settle D23–D25 together") before capsules, any ordered collection API, parallel merge, or an optimisation that changes multiplicity · **Needs Tim's decision** before step C2 (capsules) starts
+16 December 2026 · Written by Claude for Timothy Barbour, with design advice from Fable · Required by `doc/ADOPTION.md` C1 ("settle D23–D25 together") before capsules, any ordered collection API, parallel merge, or an optimisation that changes multiplicity · **Decided:** Tim accepted all eight recommendations on 16 December 2026
 
 ## Why now
 
@@ -30,6 +30,11 @@ D24 says a capsule returns "a collection (a bag, in tree order) only if its inne
 - **D33:** names the capsule's observations (membership, emptiness, count where defined) and the rewrites that preserve them.
 - **D23:** unchanged for queries; a note that its once-only reporting is not elimination of equal values inside a capsule.
 
-## Decision needed
+## Decision
+
+Tim accepted the eight recommendations (16 December 2026). Two refinements, from `doc/REVIEW-39-53.md` §5 and design advice from Fable, sit inside that decision: a fold's law is right-commutativity (`f (f b x) y = f (f b y) x`), since commutativity of a binary operation alone does not make a sequential fold order-independent; and counts come in a second capsule slice, behind a static check that the inner computation has no free variables, with REVIEW-39-53's table of expected counts as the test oracle. If the target disagrees with a row of that table, counts are withheld and the question goes back to Tim.
+
+The original request:
+
 
 Accept the eight recommendations, or choose otherwise per question. Until then, step C1 builds only what observes membership (`Covers`), and no capsule, collection API, parallel merge or multiplicity-changing optimisation is started.
