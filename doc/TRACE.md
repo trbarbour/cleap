@@ -715,3 +715,6 @@ No TASK brief: the plan is Fable's, recorded in `doc/reports/REPORT-N4.md`.
 | One soundness rule per source former, for the atom fragment | L15, L16, D32, D34 | `Snd.*`, `SndB.atom`, `answersA_sound` (`Cleap/Bridge/PairSound.lean`) |
 | Generated matchers read as the reference case function | L9, D34 | `IsCaseL.toRef`, `pval_caseL` |
 | Soundness of eight atom programs (shared and repeated operands, `match`, let-bound choice) from the rules alone | L5, L15, L17 | `X_snd`, `X_sound`; `dropped_operand` (`Cleap/Bridge/AtomPairedGen.lean`) |
+| Completeness: one rule per source former; a derivation's choices become a sorted root assignment | L4, L15, L16, D12, D28, D32 | `Cmp.*`, `Supp`, `RootsOK`, `sorted_val`, `answersA_complete` (`Cleap/Bridge/PairComplete.lean`) |
+| The general pairing from the two halves | L4, L5, L15, D37 | `paired_of`; `X_paired` for the eight examples; `two_paired'` (C3d statement), `SourceLevelA.of_ref`, `two_paired_L'` |
+| A lifter that drops a repeated operand, or duplicates a let-bound choice, is caught | L5, D1, D11 | `rep1M_unpaired`, `letChoiceM_unpaired` (`Cleap/Bridge/AtomPairedGen.lean`) |
