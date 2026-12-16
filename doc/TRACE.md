@@ -272,6 +272,25 @@ L13–L22 were adopted from `doc/ARCHITECTURE.md` on 15 December, some reworded 
 | L21 Representation independence | D11, D30 | Transport by whole-type isomorphisms; maps specified by valuations. | Partial | R2 (Q17) |
 | L22 Explicit proof obligations | D32 | `#logic_evidence` records why a unit has no `Refining` bundle (C8). | Partial | E1: capability report per query, checked in CI |
 
+## 13. Step R1 (TASK-R1.md): open answers and a negative control → verification
+
+Step R1 serves L14 (sorts and state validity: the gap is pinned), L17 (answers preserve solution spaces: one finite answer for infinitely many solutions) and L19 (convergence: exhaustive means complete, a starved run claims nothing), through D10, D12, D23 and D28. Decisions K1–K5 are the brief's. Every headline theorem's axioms are pinned with `#guard_msgs` on `#print axioms`: at most `propext` and `Quot.sound` (after step A1), the concrete runs none.
+
+| Theorem group (TASK-R1) | Serves | Verified by |
+| --- | --- | --- |
+| X1–X3: a well-scoped map that aliases a number hole to a pair hole; no ground term decodes at both sorts | L14, D28 (gap recorded, R2 closes it) | `x1`, `x2`, `x3`, `no_model` in `KicsLean/SortCounterexample.lean` |
+| K1, K4: coverage with one valuation per answer; coverage of an exhaustive run from a search-free success theorem and soundness, thresholds combined by `max` | L17, L19, D23 | `Covers`, `Refining.covers_iff`, `Refining.answers_of_covers` in `KicsLean/OpenAnswer.lean` |
+| Absence: an exhaustive empty run proves that the program has no answer at any fuel; values survive refinement | L19, D12 | `Refining.not_answers_of_empty`, `N.L.sem_approx` (`KicsLean/OpenAnswer.lean`); `sem_mono` (`Cleap/Tests/OpenAnswer.lean`) |
+| D10: `=:=` demands no fuel under any valuation | L6, D10 | `N.L.need_unify` (`KicsLean/OpenAnswer.lean`) |
+| K2: residual answers, decidable | L17 | `N.L.residual` (`KicsLean/OpenAnswer.lean`); checked on runs by `search1_result`, `searchAt_result` (O1, O2) |
+| P1–P6: `positive` has one residual answer whose instances are exactly the positive numbers, at every fuel, for every exhaustive run | L17, L4 | `search1_result`, `sem_positive`, `search_sound`, `covers_iff`, `answer_instances`, `search_has_instance`, `answers_iff` in `Cleap/Tests/OpenAnswer.lean` |
+| C1–C3: `x =:= succ x` is exhaustively empty, rejected by the occurs check; no answer by denotation and by the search alone | L19, D10, D12 | `cyclic_search`, `cyclic_rejected_by_occurs`, `cyclic_alias_otherwise` (O3, light form), `cyclic_no_answer`, `cyclic_absent`, `cyclic_not_covered` |
+| C4: starved runs report `budgetCut`, not exhaustive, run every round, cover nothing | L19, D12, D23 | `starved`, `fed`, `starved_covers_nothing` |
+| C5: a tier 2 identity on a free `Bool` exhausts (finite grounding), unlike `c5f` | L19, D31 | `c5b_exhausts` |
+| G1–G3: `sumTo k` for every `k`: search-free success for fuel `m ≥ a + 1`, coverage of every exhaustive run, T1 of step 3i without a run | L17, L19 | `sem_sumTo`, `answers_iff`, `covers_iff`, `t1_searchFree`, `o4` (O4) in `Cleap/Tests/SumTo.lean` |
+| Generated-code audit for R1's modules | L9, L13 | `#audit_generated` pinned at the end of `Cleap/Tests/SumTo.lean` |
+| Step report | all of the above | `doc/reports/REPORT-R1.md` |
+
 ## 14. Step A1 (TASK-A1.md): audit and constructivity → verification
 
 Step A1 serves L13 (constructive core) and L20 (auditable assumptions) through D29. For these two requirements this section supersedes the "Verified today" and "Status" columns of section 12. Decisions V1–V6 are the brief's.

@@ -241,10 +241,10 @@ theorem N.L.decode_num : ∀ k : Nat, N.L.decode (num k) = some k
 
 /-! ## Axioms (pinned) -/
 
-/-- info: 'KicsLean.Refining.covers_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'KicsLean.Refining.covers_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Refining.covers_iff
 
-/-- info: 'KicsLean.Refining.not_answers_of_empty' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'KicsLean.Refining.not_answers_of_empty' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Refining.not_answers_of_empty
 
 /-- info: 'KicsLean.N.L.sem_approx' does not depend on any axioms -/

@@ -213,13 +213,13 @@ theorem o4 :
 /-- info: 'Cleap.Tests.SumTo.sem_sumTo' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms sem_sumTo
 
-/-- info: 'Cleap.Tests.SumTo.covers_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'Cleap.Tests.SumTo.covers_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms covers_iff
 
-/-- info: 'Cleap.Tests.SumTo.answers_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'Cleap.Tests.SumTo.answers_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms answers_iff
 
-/-- info: 'Cleap.Tests.SumTo.t1_searchFree' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'Cleap.Tests.SumTo.t1_searchFree' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms t1_searchFree
 
 /-- info: 'Cleap.Tests.SumTo.o4' does not depend on any axioms -/
@@ -230,7 +230,7 @@ theorem o4 :
 `Cleap/Tests/Audit.lean` pins the count for the whole test library and is edited by step A1, so
 step R1 audits its own modules here (doc/TASK-R1.md). -/
 
-/-- info: audit: 107 generated declarations, structural and axiom-free; 80 generated proofs, structural with permitted axioms -/
+/-- info: audit: 107 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 106 none, 1 propext + Quot.sound; 80 generated proofs, structural, executable, profiles: 60 none, 20 propext + Quot.sound -/
 #guard_msgs in
 #audit_generated
 

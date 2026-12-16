@@ -368,16 +368,16 @@ theorem c5b_exhausts :
 /-- info: 'Cleap.Tests.OpenAnswer.sem_positive' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms sem_positive
 
-/-- info: 'Cleap.Tests.OpenAnswer.answers_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'Cleap.Tests.OpenAnswer.answers_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms answers_iff
 
-/-- info: 'Cleap.Tests.OpenAnswer.search_sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'Cleap.Tests.OpenAnswer.search_sound' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms search_sound
 
-/-- info: 'Cleap.Tests.OpenAnswer.covers_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'Cleap.Tests.OpenAnswer.covers_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms covers_iff
 
-/-- info: 'Cleap.Tests.OpenAnswer.answer_instances' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'Cleap.Tests.OpenAnswer.answer_instances' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms answer_instances
 
 /-- info: 'Cleap.Tests.OpenAnswer.search1_result' does not depend on any axioms -/
@@ -386,10 +386,10 @@ theorem c5b_exhausts :
 /-- info: 'Cleap.Tests.OpenAnswer.cyclic_search' does not depend on any axioms -/
 #guard_msgs in #print axioms cyclic_search
 
-/-- info: 'Cleap.Tests.OpenAnswer.cyclic_no_answer' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'Cleap.Tests.OpenAnswer.cyclic_no_answer' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms cyclic_no_answer
 
-/-- info: 'Cleap.Tests.OpenAnswer.cyclic_absent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'Cleap.Tests.OpenAnswer.cyclic_absent' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms cyclic_absent
 
 /-- info: 'Cleap.Tests.OpenAnswer.starved' does not depend on any axioms -/
