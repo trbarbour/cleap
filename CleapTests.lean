@@ -4,6 +4,8 @@ import Cleap.Tests.AuditSelfTest
 import Cleap.Tests.Operators
 import Cleap.Tests.OpenAnswer
 import Cleap.Tests.SumTo
+import Cleap.Tests.Fairness
+import Cleap.Tests.Cost
 import Cleap.Tests.Capability
 import Cleap.Tests.Precondition
 import Cleap.Tests.RigidInstances

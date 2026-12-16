@@ -409,3 +409,15 @@ Written by the thread for E1.5 and E1.6, which ran in parallel with E1.1–E1.4.
 | T8a: a rigid identity on a free `Bool` is exhaustive from fuel 1 | L3, D20 | `idFreeB` (`Cleap/Tests/Grounding.lean`) |
 | T8b: on a free `N`, `narrowingCut` at fuels 0–8, and no fuel and no budget is exhaustive | L3, D20, D23 | `idFree_never_exhaustive`; generic `bfs_clean`, `probe_known_cut`, `searchAt_known_hole_not_exhaustive` (`KicsLean/Grounding.lean`); axioms pinned (`propext`, `Quot.sound`) |
 | T8c: `failed` against a free `N`, both argument orders (strict left to right) | D20 | `failFirst`, `freeFirst` |
+
+## 19. Step F1: fairness and cost (`doc/TASK-F1.md`)
+
+| Item (TASK-F1) | Requirements and decisions | Verified by |
+| --- | --- | --- |
+| F1.0, K2, K8, K12, T0: resources as stages, the accumulated search over any stages, the coupled schedule; the old search is the constant-budget instance | L19, D23, Q18 | `KicsLean/Fair.lean` (`Stage`, `searchStages`, `fairStages`, `Refining.searchFair`, `searchRounds_eq_searchStages`); `t0` (`Cleap/Tests/Fairness.lean`) |
+| F1.1, T1–T4: which resource ran out; a round is not monotone in fuel at fixed nodes; the growing competitor; the conjunction | D23, D33 | `t1`, `t2`, `behind2_never` (every `k`), `behind2_answers`, `branch2_fits`, `behind2_fair`, `conj_fair` (`Cleap/Tests/Fairness.lean`) |
+| F1.2, K7, T5: soundness, E2, exactness, coverage and absence over any nonempty stage list sorted by fuel; coverage grows with the stages | L4, L17, D23 | `KicsLean/FairSound.lean` (`Refining.searchOver_complete`, `searchOver_covers_iff`, `searchOver_not_answers_of_empty`, `searchStages_prefix`); `sumTo_covers_iff_fair` |
+| F1.3, K1, K5, K6, T6: breadth-first search visits level by level; a derivation persists at more fuel; fair discovery over any stages and at the coupled schedule with a computable bound; the denotational corollary | L19, Q18, Q20 | `KicsLean/Levels.lean` (`bfs_levels`, `levelCount_le_width`), `KicsLean/FairDiscovery.lean` (`Derivation.mono`, `Refining.searchOver_discovers`, `searchFair_discovers`, `answers_discovered`); `behind2_discovered` |
+| T7: bounded branching is needed | Q20 | `wide_missed` (observed for six stages) |
+| F1.4, K9, T8: inspections against fuel in ground and narrowing modes; nodes; the replay bound | ADOPTION F1 | `KicsLean/Cost.lean` (`addT_fst`, `addT_snd`, `add.L_ofNat`, `add.L_need`, `add.L_hole_iff`, `need_le_inspections`), `Refining.searchFair_totalNodes_le`; `ground_nodes`, `sumTo_nodes`, `sumTo3_replay` (`Cleap/Tests/Cost.lean`) |
+| F1.5, K10, T9: depth-first search is not fair under the coupled schedule | L7 | `KicsLean/DepthFirst.lean` (test-only); `dfs_contrast_bfs`, `dfs_contrast_misses`, `dfs_contrast_finds` (observed for six stages) |
