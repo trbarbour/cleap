@@ -15,7 +15,7 @@ Parts E1.5 and E1.6 ran in a thread of their own, in parallel with E1.1–E1.4 (
 
 **Pinned axioms.** `d62_embed` and `dCoin_generic`: none. `idFree_never_exhaustive` (and the generic `searchAt_known_hole_not_exhaustive`): `propext`, `Quot.sound`. Within L13.
 
-**Pinned counts changed deliberately.** `usePred` in `Cleap/Tests/Rigid.lean` (RK6) was a refusal ("decidable preconditions have no surface yet") and is now accepted, with answer `0`. It adds one generated declaration, and with E1.1 and E1.3 (PRs 48, 49) two generated proofs (`usePred.R`, `usePred.good`). On main after PR 49 the audit pins become 108 declarations and 193 proofs (`Cleap/Tests/SumTo.lean`) and 526 declarations and 655 proofs (`Cleap/Tests/Audit.lean`).
+**Pinned counts changed deliberately.** `usePred` in `Cleap/Tests/Rigid.lean` (RK6) was a refusal ("decidable preconditions have no surface yet") and is now accepted, with answer `0`. It adds one generated declaration, and with E1.1 and E1.3 (PRs 48–50) two generated proofs (`usePred.R`, `usePred.good`). On main after PR 50 the audit pins become 108 declarations and 201 proofs (`Cleap/Tests/SumTo.lean`) and 526 declarations and 669 proofs (`Cleap/Tests/Audit.lean`).
 
 **Checks.** `lake build --wfail`, `lake test` (audit: no violations, R9: no `Classical.choice`), and every script in `doc/CHECKS.md` pass. `KicsLean/Grounding.lean` joins the migrated list of `scripts/check-classical.sh`.
 

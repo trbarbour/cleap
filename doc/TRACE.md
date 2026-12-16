@@ -389,6 +389,8 @@ Rows are added as the parts of E1 merge. E1 also inherits R2's open obligation W
 | T9: a forced resource outcome | K3 | `logic.evidence.maxHeartbeats`; `starved` (`Cleap/Tests/Capability.lean`) |
 | E1.3, K5, T3: generated goodness, generic over `ScopeShape` (`GoodS Γ t := SW GuardOK Γ t`), with a generated scope predicate `T.L.SW` per connected type | L13, L22, G9, G10, K5 | `KicsLean/GoodGeneric.lean`, `KicsLean/RigidGood.lean`; `connectGoodness` (`Cleap/Meta/Connect.lean`); `Cleap/Meta/Goodness.lean` (`f.L.good`, `G_good_all`, `L_good_all`, `q.good`); `cleap_good` (`Cleap/Meta/MonoTac.lean`) |
 | T3: generated `q.good` agrees with the hand proofs; `exact_of` from generated hypotheses only | L22 | `positive.good`, `sumTwo.good`, the `exact_of` example (`Cleap/Tests/Capability.lean`); `e1b` exact (`Cleap/Bridge/Capability.lean`) |
+| E1.4, T4: the bundle `f.R a₁ …` of a definition with parameters, and its goodness `f.R.good`; capabilities reported for every argument | L17, L22, R1 K4 | `emitParamBundle` (`Cleap/Meta/Evidence.lean`), `goodParamBundle` (`Cleap/Meta/Goodness.lean`), `paramBundle` (`Cleap/Meta/Capability.lean`); `sumTo.R`, `R_eq`, `covers_iff` over `sumTo.R.good` (`Cleap/Tests/SumTo.lean`); the `sumTo` pin and `exact_of` example (`Cleap/Tests/Capability.lean`) |
+| E1.4, T5: values survive refinement as a class law, `MonoSem`, generated for every connected type | R1 §2.5, L17 | `KicsLean/MonoSem.lean` (`MonoSem.transport`, `Refining.not_answers_of_empty'`); `T.L.instMonoSem` (`Cleap/Meta/Connect.lean`); `cyclic_absent'` (`Cleap/Tests/OpenAnswer.lean`) |
 
 ### 18.2 Step E1, tier 2 surface (parts E1.5 and E1.6)
 

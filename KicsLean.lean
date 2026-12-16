@@ -36,4 +36,5 @@ import KicsLean.Capability
 import KicsLean.RigidMono
 import KicsLean.GoodGeneric
 import KicsLean.RigidGood
+import KicsLean.MonoSem
 import KicsLean.Grounding
