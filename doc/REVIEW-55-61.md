@@ -34,6 +34,24 @@ There is a second independent problem. [`Completes.has_instance`](https://github
 
 An implementation may physically pack everything into one structure. The proof interface still needs a binding projection with its old laws, an independent log and a joint satisfaction relation. This is the D13 design in substance.
 
+### Applying L23 to C3 and earlier decisions
+
+[Architectural integrity (L23)](ARCHITECTURE.md#9-architectural-integrity) asks us to set aside the cost of changing today's search code. **If we were designing CLeaP from scratch today, knowing what we know about unification, sorted valuations, constraint solving and search, what would we put in a branch?**
+
+Even without a single existing Lean theorem, I would want to construct a valuation for the structural bindings and separately ask whether any such valuation satisfies the outstanding obligations. Adding an assertion can eliminate the last solution without making a single binding malformed. That is why I would choose **2(a)**. A unique guard key answers where to find an assertion. It tells us nothing about whether the assertions can hold together.
+
+The best case for **2(b)** is that one persistent index could support lookup and replay for both kinds of entries. If measurements warrant that implementation, require projections with the same laws as the two components above. Keeping the types of `probe` and `bfs` unchanged is a migration benefit. It cannot decide what their correctness theorems should mean. Likewise, **2(c)** could reconstruct the conjunction at a leaf, but a solver asked to prune earlier needs access to the prefix of demanded assertions.
+
+Apply the same test retrospectively to the decisions C3 touches.
+
+| Decision | What we now know | Judgement |
+| --- | --- | --- |
+| D13, ownership | An unresolved branch can be structurally valid and have no model. The search must retain the assertions even if the solver has no budget. | **Retain** search ownership and the map/log separation. Derive any solver cache from that state. |
+| D23, reporting | Replaying a binding path sufficed for binding-only rounds. Equal binding maps can accompany different residuals, and a later round can establish a witness for a previously unresolved candidate. | **Retain** the binding-only theorem. **Revise** any proposed reuse of its suppression rule for C3. Start with self-contained rounds and prove coverage before suppressing anything across rounds. |
+| D36, evidence | A model of a relaxation may fail to lift. Moving the atoms into the search leaves that counterexample intact. | **Retain** the joint witness requirement. Check one valuation against the bindings, demanded atoms and result together. |
+
+Stage the implementation by first comparing leaf checking on the new branch with the query-level reference where both express the same constraints. Add early closure once the checker can justify it. This sequence reduces migration risk while fixing the intended meaning from the outset.
+
 ### A minimal branch and its invariants
 
 Use the following as a specification sketch. The dimensions are deliberately separate.
