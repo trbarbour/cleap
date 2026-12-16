@@ -370,4 +370,5 @@ Step R2 serves L14 (sorts and state validity), L17 (answers preserve solution sp
 | Z14: a free pair (the untyped model fails, the sorted one succeeds), a nested product with a repeated field, the counterexample typed but rejected | L14, Q15 | `freePair_untyped_fails`, `freePair_sorted`, `freePair_instances`, `nested_instances`, `nested_value`, `z14c_no_instance` (`KicsLean/SortedTests.lean`) |
 | Z15, Y8: search completeness for tuple products | L4, L19 | `ScopedComplete`, `Pair.L.simulate`, `Pair.L.children_wellScoped`, `Pair.L.probe_agree`, `Pair.L.probe_approx`; instances `Agrees`, `Completes`, `LawfulProbe` (`KicsLean/Products.lean`) |
 | Z16–Z18, Y7: joint answers `(x, y)`, `(x, z)` and the diagonal, for every exhaustive run; `(1, 7)` separates the first two | L17, L19, D28 | `pairSucc_covers_iff`, `pairFresh_covers_iff`, `pairDiag_covers_iff`, `separates`, `runs` (`KicsLean/ProductQueries.lean`) |
+| **Open obligation:** W3 (reported maps are well-scoped) for programs with product-sorted variables; Z13 assumes it, Z14 checks it on its runs | L14 | Gap; planned in E1 (REPORT-R2 §2.5) |
 | Step report | all of the above | `doc/reports/REPORT-R2.md` |
