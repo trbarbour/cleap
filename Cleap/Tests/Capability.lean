@@ -21,7 +21,7 @@ open Cleap.Tests
 
 /--
 info: Cleap.Tests.Constraints.q:
-  iterates: proved by Cleap.Tests.Constraints.q.R (Refining.refines)
+  iterates: proved by Cleap.Tests.Constraints.q.R (Refining.refines); axioms: none
   good: unsupported: goodness is not generated yet (doc/TASK-E1.md, E1.3)
   exact: unsupported: needs `iterates` and `good`
   source: unsupported: no paired source theorem (step S2's bridge)
@@ -81,6 +81,18 @@ theorem positive_good : KicsLean.Capability.GoodAtEveryFuel OpenAnswer.positive.
 /-- info: Cleap.Tests.OpenAnswer.positive: iterates proved, good proved, exact proved, source unsupported -/
 #guard_msgs in #logic_outcomes OpenAnswer.positive
 
+-- Each proved capability reports the axioms of its own proof, a registered one included.
+/--
+info: Cleap.Tests.OpenAnswer.positive:
+  iterates: proved by Cleap.Tests.OpenAnswer.positive.R (Refining.refines); axioms: none
+  good: proved by Cleap.Tests.Capability.positive_good (registered); axioms: propext + Quot.sound
+  exact: proved by KicsLean.Capability.exact_of (iterates, good); axioms: propext + Quot.sound
+  source: unsupported: no paired source theorem (step S2's bridge)
+  rigid callees: none
+  axioms of Cleap.Tests.OpenAnswer.positive.R: none; computational: none
+-/
+#guard_msgs in #logic_capabilities OpenAnswer.positive
+
 /-- Exactness for `positive`, from the two capabilities and nothing else. -/
 example (k budget : Nat)
     (hex : (KicsLean.Capability.Iterates.refining (P := OpenAnswer.positive.L)
@@ -105,5 +117,19 @@ error: logic: `exact` is derived from `iterates` and `good`; register those
 @[logic_capability OpenAnswer.cyclic exact]
 theorem wrong2 : KicsLean.Capability.GoodAtEveryFuel OpenAnswer.cyclic.L :=
   OpenAnswer.cyclic_good
+
+/-! ## Codex on PR 45 -/
+
+-- A parameterless query at an unconnected type: no approximation order, so no lawful probe;
+-- the inventory reports it instead of failing.
+/-- info: Cleap.Tests.Evidence.someT: iterates unsupported, good unsupported, exact unsupported, source unsupported -/
+#guard_msgs in #logic_outcomes Evidence.someT
+
+-- A declaration that merely has the name of a bundle is not evidence.
+@[logic] def noBundle : Shapes.T := free
+def noBundle.R : Nat := 0
+
+/-- info: Cleap.Tests.Capability.noBundle: iterates internal error, good unsupported, exact unsupported, source unsupported -/
+#guard_msgs in #logic_outcomes noBundle
 
 end Cleap.Tests.Capability

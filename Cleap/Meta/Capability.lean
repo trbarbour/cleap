@@ -56,27 +56,33 @@ end Capability
 
 /-- The outcome of a capability for a query (K3). -/
 inductive Outcome where
-  | proved (thm : String)
+  /-- Proved; `evidence` lists the declarations the proof consists of, whose axioms the
+  inventory reports (Codex on PR 45). -/
+  | proved (thm : String) (evidence : Array Name)
   | unsupported (why : String)
   | resources (what : String)
   | internalError (msg : String)
   deriving Inhabited
 
 def Outcome.render : Outcome → String
-  | .proved t => s!"proved by {t}"
+  | .proved t _ => s!"proved by {t}"
   | .unsupported w => s!"unsupported: {w}"
   | .resources w => s!"resources: {w}"
   | .internalError m => s!"internal error: {m}"
 
 /-- The kind of an outcome, without its text: what tests pin where the text can vary (K3). -/
 def Outcome.kind : Outcome → String
-  | .proved _ => "proved"
+  | .proved _ _ => "proved"
   | .unsupported _ => "unsupported"
   | .resources _ => "resources"
   | .internalError _ => "internal error"
 
+def Outcome.evidence : Outcome → Array Name
+  | .proved _ ev => ev
+  | _ => #[]
+
 def Outcome.isProved : Outcome → Bool
-  | .proved _ => true
+  | .proved _ _ => true
   | _ => false
 
 /-- Registered proofs of capabilities: `q ++ cap ↦ theorem` (K2). -/
@@ -160,11 +166,24 @@ def capabilities (q : Name) : MetaM (List (Capability × Outcome)) := do
   let l ← liftOf q
   let prog ← programOf q
   let registered (c : Capability) : Option Outcome :=
-    (findIn capabilityExt env (c.key q)).map fun t => .proved s!"{t} (registered)"
+    (findIn capabilityExt env (c.key q)).map fun t => .proved s!"{t} (registered)" #[t]
+  -- A bundle counts only if it is a `Refining` program whose run is this query's program: a
+  -- user declaration that merely has the name `q.R` is no evidence (Codex on PR 45).
+  let bundleOk ← match prog with
+    | some P =>
+      if env.contains (q ++ `R) then
+        try
+          let run ← mkAppM ``KicsLean.Refining.run #[mkConst (q ++ `R)]
+          isDefEq run P
+        catch _ => pure false
+      else pure false
+    | none => pure false
   let iter : Outcome := match registered .iterates with
     | some o => o
     | none =>
-      if env.contains (q ++ `R) then .proved s!"{q ++ `R} (Refining.refines)"
+      if bundleOk then .proved s!"{q ++ `R} (Refining.refines)" #[q ++ `R]
+      else if env.contains (q ++ `R) then
+        .internalError s!"`{q ++ `R}` is not a `Refining` bundle of `{l}`"
       else match findIn noEvidenceExt env l with
         | some why => classifyReason why
         | none =>
@@ -180,11 +199,15 @@ def capabilities (q : Name) : MetaM (List (Capability × Outcome)) := do
     | some P => do
       let ty ← inferType (mkApp2 P (mkConst ``Nat.zero) (mkConst ``KicsLean.Supply.root))
       let ty ← whnf ty
-      pure (← synthInstance? (← mkAppOptM ``KicsLean.LawfulProbe #[some ty, none, none])).isSome
+      -- A type without an approximation order has no lawful probe either; building the
+      -- class application would fail on the missing instance (Codex on PR 45).
+      try pure (← synthInstance? (← mkAppOptM ``KicsLean.LawfulProbe #[some ty, none, none])).isSome
+      catch _ => pure false
     | none => pure false
   let exact : Outcome :=
     if iter.isProved && good.isProved then
       if lawful then .proved "KicsLean.Capability.exact_of (iterates, good)"
+        (iter.evidence ++ good.evidence ++ #[``KicsLean.Capability.exact_of])
       else .unsupported "the lifted type has no lawful probe"
     else .unsupported "needs `iterates` and `good`"
   let source : Outcome := match registered .source with
@@ -207,7 +230,13 @@ elab "#logic_capabilities " id:ident : command => do
     let compAx := if comp.axioms.isEmpty then "none"
       else ", ".intercalate (comp.axioms.toList.map (toString ·.1))
     return s!"\n  rigid callees: {rigid}\n  axioms of {target}: {(Profile.ofAxioms axs).name}; computational: {compAx}"
-  let lines := rows.map fun (c, o) => s!"\n  {c.name}: {o.render}"
+  -- Each proved capability with the axioms of the declarations its proof consists of.
+  let lines ← runAudit <| rows.mapM fun (c, o) => do
+    if o.isProved then
+      let mut axs : Array Name := #[]
+      for ev in o.evidence do axs := unionNames axs (← runAxioms (axiomsOf env ev))
+      return s!"\n  {c.name}: {o.render}; axioms: {(Profile.ofAxioms axs).name}"
+    else return s!"\n  {c.name}: {o.render}"
   logInfo m!"{q}:{String.join lines}{tail}"
 
 /-- `#logic_outcomes q`: the kind of each capability's outcome, on one line, for pinning where
