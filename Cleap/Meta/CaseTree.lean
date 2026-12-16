@@ -128,8 +128,13 @@ structure LiftState where
   out : Array (TSyntax `command) := #[]
   /-- Generated declaration names. -/
   generated : Array Name := #[]
-  /-- The units of the group just generated, in continuation order (for the evidence, J2). -/
-  groupUnits : Array Name := #[]
+  /-- The units of the main group, in continuation order (for the evidence, J2); `none` when
+  the definition has no match on an argument (a plain lift). -/
+  mainGroup? : Option (Array Name) := none
+  /-- The units of each match-site group (`f.Mk`), in the order their generation started. A
+  site's closures are built by its caller, so a site never calls a site started after it
+  (step E1.1: evidence is emitted for every group, innermost first). -/
+  siteGroups : Array (Array Name) := #[]
   counter : Nat := 0
   sites : Nat := 0
   nodeIds : Nat := 0

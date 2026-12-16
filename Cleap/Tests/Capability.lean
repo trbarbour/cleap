@@ -41,21 +41,31 @@ info: Cleap.Tests.SumTo.sumTo:
 -/
 #guard_msgs in #logic_capabilities SumTo.sumTo
 
--- A rigid callee is listed; today its monotonicity proof fails (E1.1 fixes it).
+-- A rigid callee is listed, and its monotonicity no longer blocks `iterates` (E1.1, T2).
 /--
 info: Cleap.Tests.Combinations.c5:
-  iterates: internal error: failed
+  iterates: proved by Cleap.Tests.Combinations.c5.R (Refining.refines); axioms: propext + Quot.sound
   good: unsupported: goodness is not generated yet (doc/TASK-E1.md, E1.3)
   exact: unsupported: needs `iterates` and `good`
   source: unsupported: no paired source theorem (step S2's bridge)
   rigid callees: Cleap.Tests.Rigid.addR
-  axioms of Cleap.Tests.Combinations.c5.L: none; computational: none
+  axioms of Cleap.Tests.Combinations.c5.R: propext + Quot.sound; computational: none
 -/
 #guard_msgs in #logic_capabilities Combinations.c5
 
--- `e2b` exhausts the default heartbeats (E1.2 fixes it): a resource outcome, pinned by kind.
-/-- info: Cleap.Tests.Combinations.e2b: iterates resources, good unsupported, exact unsupported, source unsupported -/
+-- `e2b` now gets its evidence under the default heartbeats (E1.2, T1).
+/-- info: Cleap.Tests.Combinations.e2b: iterates proved, good unsupported, exact unsupported, source unsupported -/
 #guard_msgs in #logic_outcomes Combinations.e2b
+
+-- A resource outcome, kept deliberately (doc/ADOPTION.md, E1): the same body as `e2b` with a
+-- heartbeat limit for its evidence alone that is far too small. Pinned by kind, since where the
+-- limit stops varies.
+set_option logic.evidence.maxHeartbeats 1 in
+@[logic] def starved : N := let x : N := free
+  (Boundaries.aliasH .zero x =:= Combinations.one) &> (Boundaries.forward Sharing.h .zero x =:= Combinations.two) &> x
+
+/-- info: Cleap.Tests.Capability.starved: iterates resources, good unsupported, exact unsupported, source unsupported -/
+#guard_msgs in #logic_outcomes starved
 
 /-! ## T9: unsupported, deterministically -/
 

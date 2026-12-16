@@ -91,9 +91,14 @@ example {t : KicsLean.Supply} (ht : Cleap.Supply.Below t (Cleap.Supply.site 2 []
 @[logic] def e2b : N := let x : N := free
   (Boundaries.aliasH .zero x =:= one) &> (Boundaries.forward Sharing.h .zero x =:= two) &> x
 #guard run e2b.L 8 = ([some (n 1)], true)
+-- E1 test T1: the evidence is found under the default heartbeats (step E1.2's syntax-directed
+-- `cleap_mono`; before it, `e2b` needed `maxHeartbeats 1000000`).
+#guard (e2b.R.search 8).flags.exhaustive
 
-set_option maxHeartbeats 1000000 in
-/-- The same, with the evidence's heartbeat limit raised (see C8). -/
+-- The heartbeat pin: the same unit gets its evidence at half the default limit, so the
+-- default leaves at least 2x headroom. (Before E1.2 it needed `maxHeartbeats 1000000`.)
+set_option maxHeartbeats 100000 in
+/-- The same as `e2b`, kept as the performance twin (doc/ADOPTION.md, E1). -/
 @[logic] def e2c : N := let x : N := free
   (Boundaries.aliasH .zero x =:= one) &> (Boundaries.forward Sharing.h .zero x =:= two) &> x
 #guard (e2c.R.search 8).flags.exhaustive
@@ -142,6 +147,9 @@ round reports a narrowing cut (K5, K7). -/
 
 @[logic] def c5 : N := let x : N := Sharing.coin; (Rigid.addR x x =:= two) &> x
 #guard run c5.L 8 = ([some (n 1)], true)
+-- E1 test T2: a tier 2 call (`addR`) no longer blocks evidence (E1.1, `rigid2_mono'`).
+#guard (c5.R.search 8).flags.exhaustive
+example : (c5.R.search 8).flags.exhaustive = true := by decide +kernel
 
 @[logic] def c5f : N := let x : N := free; (Rigid.addR x x =:= two) &> x
 #guard run c5f.L 8 = ([some (n 1)], false)
@@ -175,24 +183,12 @@ fuel 8 the answer `2` is found and the search is exhaustive. -/
 #guard (c7.R.search 1).answers.isEmpty && !(c7.R.search 1).flags.exhaustive
 #guard (c7.R.search 8).flags.exhaustive
 
-/-! ## C8: no evidence
+/-! ## C8: evidence for every unit above
 
-A unit with no proved evidence keeps its lifted code, so `searchAt` runs it, but it has no
-`R`, so `Refining.search` can't be applied (H4). The reason is recorded. Two cases:
-* `e2b`: the proof exists (`e2c` above) but needs more than the default heartbeats;
-* `c5`: a tier 2 call has no monotonicity lemma (T10 is not done).
--/
+Before step E1, `e2b` (heartbeats) and `c5` (a tier 2 call) had no `R`. Both now have one
+(T1, T2 above); `#logic_evidence` reports it. -/
 
-/-- error: Unknown identifier `e2b.R` -/
-#guard_msgs in #check e2b.R
-
-/-- error: Unknown identifier `c5.R` -/
-#guard_msgs in #check c5.R
-
--- `#logic_evidence e2b.L` reports a heartbeat timeout; where it stops (`whnf` or the
--- elaborator) varies between runs, so the message isn't pinned.
-
-/-- info: Cleap.Tests.Combinations.c5.L has no evidence: failed -/
+/-- info: Cleap.Tests.Combinations.c5.L is monotone: Cleap.Tests.Combinations.c5.L.mono -/
 #guard_msgs in #logic_evidence c5.L
 
 end Cleap.Tests.Combinations

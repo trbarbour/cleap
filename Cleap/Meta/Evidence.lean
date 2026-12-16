@@ -1,5 +1,6 @@
 import Cleap.Meta.Connect
 import Cleap.PreludeProofs
+import Cleap.Meta.MonoTac
 
 /-!
 # Cleap.Meta.Evidence: generated refinement evidence (TASK-3i I3, decisions J2 and J7)
@@ -19,12 +20,15 @@ the pair `k`, `k'`. The conclusion is `f args ⊑ f args'`.
 
 * the units of a group (`u.G`) are mutually recursive at one level, so one theorem proves all
   of them at once by induction on the scrutinee's `Approx`, with one conjunct per unit; each
-  case unfolds the units and closes with `solve_by_elim` over the constructor congruences, the
+  case unfolds the units and closes with `cleap_mono` (E1.2: one lemma per head symbol) over the constructor congruences, the
   `narrow`, `=:=`, `&>` and `toRef`/`ofRef` lemmas, the lemmas of the lifted functions called,
   and the hypotheses; `u.G_mono` are its projections;
 * the fuel wrappers (`u.L`) by induction on the fuel, from `u.G_mono`; `u.L_mono` are the
   projections;
-* a definition without a match (`f.L lvl [s] args := body`) by unfolding and `solve_by_elim`.
+* a definition without a match (`f.L lvl [s] args := body`) by unfolding and `cleap_mono`.
+
+Every group of a definition is attempted, callees first: its match sites (`f.Mk`), innermost
+first, then its main group or plain lift (E1.1).
 
 A parameterless definition with a supply, such as a query, also gets the **bundle**
 `f.R : KicsLean.Refining T.L := ⟨f.L, f.L_mono …⟩` (J7: the run is a plain definition, the
@@ -96,7 +100,9 @@ partial def withMonoArgs {α : Type} [Inhabited α] (env : Environment) (tys : L
     let a := Name.mkSimple s!"a{idx}"
     let a' := Name.mkSimple s!"a{idx}'"
     let h := Name.mkSimple s!"h{idx}"
-    if ty.isConstOf ``KicsLean.Supply then
+    if ty.isConstOf ``KicsLean.Supply || ty.isConstOf ``PUnit || ty.isConstOf ``Unit then
+      -- A supply, or the `Unit` argument of a suspended continuation (`Unit → T.L`, which
+      -- every generated case function takes, TASK-E1, E1.1): one value, shared by both sides.
       withLocalDeclD a ty fun x => do
         withMonoArgs env rest (idx + 1) fun ls rs bs => k (#[x] ++ ls) (#[x] ++ rs) (#[x] ++ bs)
     else if ty.isConstOf ``Nat then
@@ -149,7 +155,7 @@ def addTheorem (name : Name) (stmt : Expr) (tac : TSyntax ``Parser.Tactic.tactic
   if val.hasMVar || val.hasSyntheticSorry then throwError "proof incomplete"
   addDecl (.thmDecl { name, levelParams := [], type := ← instantiateMVars stmt, value := val })
 
-/-- The lemmas `solve_by_elim` may use, for the connected types and the functions called. -/
+/-- The lemmas `cleap_mono` may use, for the connected types and the functions called. -/
 def monoLemmaIdents (env : Environment) (called : Array Name) : Array Ident := Id.run do
   let mut out : Array Ident := #[]
   for (t, c) in (connectionExt.getState env).toList do
@@ -160,7 +166,12 @@ def monoLemmaIdents (env : Environment) (called : Array Name) : Array Ident := I
   for f in called do
     if let some m := findIn monoExt env f then out := out.push (mkCIdent m)
   out := out ++ #[mkCIdent ``KicsLean.ensure.L_le, mkCIdent ``KicsLean.MonoTarget.cut_le,
+    mkCIdent ``KicsLean.MonoTarget.choice_le, mkCIdent ``KicsLean.MonoTarget.fail_le,
+    mkCIdent ``KicsLean.MonoTarget.guard_le,
     mkCIdent ``Cleap.choice2_mono,
+    -- Tier 2 calls (TASK-E1, E1.1): monotone in the fuel and in each lifted argument.
+    mkCIdent ``KicsLean.rigid1_mono', mkCIdent ``KicsLean.rigid2_mono',
+    mkCIdent ``KicsLean.rigidDec_mono', mkCIdent ``KicsLean.rigidDec2_mono',
     mkCIdent ``Nat.succ_le_succ, mkCIdent ``Nat.zero_le, mkCIdent ``Nat.le_refl]
   return out
 
@@ -171,16 +182,19 @@ def calledLifts (env : Environment) (n : Name) (own : Array Name := #[]) :
   let some ci := env.find? n | return #[]
   let some v := ci.value? | return #[]
   let lifts := (liftedFunExt.getState env).toList.map (·.2.lift)
-  let called := v.getUsedConstants.filter fun c => lifts.contains c && !own.contains c
+  -- A match site's `f.Mk.L` is no entry of `liftedFunExt`; it is known by its evidence, or by
+  -- the reason it has none (step E1.1).
+  let isLift (c : Name) := lifts.contains c || (findIn monoExt env c).isSome ||
+    (findIn noEvidenceExt env c).isSome
+  let called := v.getUsedConstants.filter fun c => isLift c && !own.contains c
   for c in called do
     if (findIn monoExt env c).isNone then
       throwError "it calls `{c}`, which has no evidence"
   return called
 
-/-- `solve_by_elim` over `lemmas`. -/
+/-- The syntax-directed walk over `lemmas` (TASK-E1, E1.2, K4; `Cleap.Meta.MonoTac`). -/
 def closeTac (lemmas : Array Ident) : CommandElabM (TSyntax `tactic) := do
-  let ts ← lemmas.mapM fun l => `(Parser.Tactic.SolveByElim.arg| $l:ident)
-  `(tactic| solve_by_elim (maxDepth := 40) [$ts,*])
+  `(tactic| cleap_mono [$lemmas,*])
 
 /-- `simp only [d₁, …]` unfolding the declarations `ds`. -/
 def unfoldTac (ds : Array Ident) : CommandElabM (TSyntax `tactic) := do
@@ -219,7 +233,9 @@ def evidencePlain (lift : Name) : CommandElabM Unit := do
     return (tys.size == 2 && tys[0]!.isConstOf ``Nat && tys[1]!.isConstOf ``KicsLean.Supply, res)
   if isQuery then
     let base := lift.getPrefix
-    let resStx ← liftTermElabM <| PrettyPrinter.delab res
+    -- Full names: the bundle is elaborated at the root, where the caller's `open`s don't hold.
+    let resStx ← liftTermElabM <| withOptions (pp.fullNames.set · true) <|
+      PrettyPrinter.delab res
     atRoot <| elabCommand (← `(command|
       def $(mkIdent (base ++ `R)):ident : KicsLean.Refining $resStx :=
         ⟨$(mkCIdent lift), fun s h => $(mkCIdent (lift ++ `mono)) _ _ h s⟩))
@@ -340,6 +356,15 @@ def evidenceGroup (units : Array Name) : CommandElabM Unit := do
   for l in lNames do
     modifyEnv fun env => monoExt.addEntry env (l, l ++ `mono)
 
+/-- A heartbeat limit for the evidence of a lifted group alone (0, the default: the ambient
+`maxHeartbeats`). It exists so that a test can pin the resource outcome deterministically
+(doc/ADOPTION.md, E1: "record heartbeat exhaustion as a resource outcome") without depending on
+how cheap lifting is compared with its proof. -/
+register_option logic.evidence.maxHeartbeats : Nat := {
+  defValue := 0
+  descr := "heartbeat limit for monotonicity evidence (0: use maxHeartbeats)"
+}
+
 /-- Tries to emit evidence for a lifted group: `units` (with `u.G`, `u.L`), or the plain lift
 `plain`. Restores the environment and records the reason when it fails. -/
 def emitEvidence (units : Array Name) (plain : Option Name) (lifts : Array Name) :
@@ -348,11 +373,16 @@ def emitEvidence (units : Array Name) (plain : Option Name) (lifts : Array Name)
   let msgs0 := (← get).messages
   let hadErrors ← MonadLog.hasErrors
   let record (msg : String) : CommandElabM Unit :=
-    for p in lifts do modifyEnv fun env => noEvidenceExt.addEntry env (p, msg)
+    for p in lifts ++ units.map (· ++ `L) do
+      modifyEnv fun env => noEvidenceExt.addEntry env (p, msg)
+  let limit := logic.evidence.maxHeartbeats.get (← getOptions)
+  let limited (x : CommandElabM Unit) : CommandElabM Unit :=
+    if limit == 0 then x
+    else withScope (fun sc => { sc with opts := maxHeartbeats.set sc.opts limit }) x
   try
-    match plain with
-    | some l => evidencePlain l
-    | none => evidenceGroup units
+    limited <| match plain with
+      | some l => evidencePlain l
+      | none => evidenceGroup units
     if !hadErrors && (← MonadLog.hasErrors) then
       throwError "the proof did not elaborate"
   catch e =>
