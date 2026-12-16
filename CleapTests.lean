@@ -9,6 +9,7 @@ import Cleap.Tests.Cost
 import Cleap.Tests.Solver
 import Cleap.Tests.Exhibits
 import Cleap.Tests.Constrained
+import Cleap.Tests.ExactStore
 import Cleap.Tests.Capability
 import Cleap.Tests.Precondition
 import Cleap.Tests.RigidInstances

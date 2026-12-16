@@ -135,6 +135,34 @@ theorem t6_k5 (ρ : Nat → Int) : Models ρ [.eq ⟨[1], -1⟩] ↔
     ∃ l ∈ solve splitter 3 [.eq ⟨[1], -1⟩], ∃ Δ, l.store = some Δ ∧ Models ρ Δ :=
   solve_models_iff splitter ρ 3 _
 
+/-! ## TASK-C1b T8: one work account across a split (W8, B1) -/
+
+/-- A solver that splits forever on `x`, which only adds redundant atoms. -/
+def forever : List Atom → Verdict := fun _ => .split 0 0
+
+/-- The driver of step C1, kept here as a test-only copy: each child of a split gets the remaining
+fuel, so the leaves can number `2 ^ fuel`. -/
+def solveOld (solver : List Atom → Verdict) : Nat → List Atom → List Leaf
+  | 0, Γ => [.unresolved Γ]
+  | f + 1, Γ =>
+    match solver Γ with
+    | .derive a c => if checkDerive Γ a c then solveOld solver f (a :: Γ) else [.unresolved Γ]
+    | .split x c => solveOld solver f ((splitAtoms x c).1 :: Γ) ++ solveOld solver f ((splitAtoms x c).2 :: Γ)
+    | .close c => if checkClose Γ c then [.closed] else [.unresolved Γ]
+    | .model m => if checkModel Γ m then [.model m Γ] else [.unresolved Γ]
+    | .unknown => [.unresolved Γ]
+
+/-- **T8.** At budget 10 the shared account gives 11 leaves and spends the whole budget, so at most
+10 solver calls; the old per-branch fuel gives `2 ^ 10` leaves. -/
+theorem t8_account :
+    (solve forever 10 [xGe1]).length = 11 ∧ (solveW forever 10 10 [xGe1]).2 = 0 ∧
+    (solveOld forever 10 [xGe1]).length = 1024 := by
+  decide +kernel
+
+/-- **B1**, for every solver: at most `f + 1` leaves. -/
+example (s : List Atom → Verdict) (Γ : List Atom) : (solve s 10 Γ).length ≤ 11 :=
+  solve_leaves_le s 10 Γ
+
 /-! ## T7: projection -/
 
 /-- Projecting `y` out of `{x = y + 1, y ≥ 0}` substitutes `y = x - 1` into `y ≥ 0`. -/

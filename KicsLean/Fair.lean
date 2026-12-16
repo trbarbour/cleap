@@ -80,6 +80,19 @@ theorem searchRounds_eq_searchStages (stop : Bool) (P : Program α) (budget : Na
 def fairStages (base k : Nat) : List Stage :=
   (List.range (k + 1)).map fun j => ⟨2 ^ j, base * 2 ^ j⟩
 
+/-- The flags of a run in which no stage ran (W10 of doc/TASK-C1b.md, D23): `budgetCut`, since
+no resource was given, so a run of no stages never reports exhaustive. Any stage run replaces
+them with its own flags. -/
+def Flags.noRun : Flags := ⟨false, true, false⟩
+
+/-- The accumulator a run over stages starts from. -/
+def startAcc {α : Type} : SearchResult α := ⟨[], Flags.noRun, []⟩
+
+/-- The flags of the start accumulator don't matter once a stage runs. -/
+theorem searchStages_cons_acc (stop : Bool) (P : Program α) (st : Stage) (sts : List Stage)
+    (as : List (Answer α)) (f g : Flags) (pr : List (Nat × Nat × Nat)) :
+    searchStages stop P (st :: sts) ⟨as, f, pr⟩ = searchStages stop P (st :: sts) ⟨as, g, pr⟩ := rfl
+
 /-- Default nodes of the first fair stage. -/
 def fairBase : Nat := 16
 
@@ -88,7 +101,7 @@ first exhaustive one. Like `Refining.search`, it takes a program with its refine
 which justifies reporting each decision path once and the early stop. -/
 def Refining.searchFair [ApproxOrder α] (P : Refining α) (k : Nat) (base : Nat := fairBase) :
     SearchResult α :=
-  searchStages true P.run (fairStages base k) ⟨[], Flags.none, []⟩
+  searchStages true P.run (fairStages base k) startAcc
 
 theorem fairStages_mono (base : Nat) {i j : Nat} (h : i ≤ j) :
     (⟨2 ^ i, base * 2 ^ i⟩ : Stage) ≤ ⟨2 ^ j, base * 2 ^ j⟩ :=

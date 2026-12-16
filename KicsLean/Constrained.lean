@@ -373,10 +373,10 @@ theorem mem_bridge {r : SearchResult α} {c : CAnswer α}
   obtain ⟨a, ha, hac⟩ := List.mem_filterMap.mp hc
   rw [classify_answer solver fuel vars Γ t hac]; exact ha
 
-/-- **The bridge drops nothing that has a constrained instance**, for every solver and fuel. -/
-theorem bridge_keeps {r : SearchResult α} {a : Answer α} (ha : a ∈ r.answers) {σ : Valuation}
+/-- **Classification drops nothing that has a constrained instance**, for every solver and fuel. -/
+theorem classify_keeps {a : Answer α} {σ : Valuation}
     (hσ : Coherent σ) (hD : σ ⊨ a.map) (hN : NatAt σ vars) (hΓ : Models (envAt σ vars) Γ) :
-    ∃ c ∈ (bridge solver fuel vars Γ t r).answers, c.answer = a := by
+    ∃ c, classify solver fuel vars Γ t a = some c := by
   have hmod := envAt_models_store hσ hD hN hΓ
   cases hc : classify solver fuel vars Γ t a with
   | none =>
@@ -385,8 +385,14 @@ theorem bridge_keeps {r : SearchResult α} {a : Answer α} (ha : a ∈ r.answers
     · rename_i hall
       exact absurd hmod (solve_all_closed solver hall _)
     · split at hc <;> cases hc
-  | some c =>
-    exact ⟨c, List.mem_filterMap.mpr ⟨a, ha, hc⟩, classify_answer solver fuel vars Γ t hc⟩
+  | some c => exact ⟨c, rfl⟩
+
+/-- **The bridge drops nothing that has a constrained instance**, for every solver and fuel. -/
+theorem bridge_keeps {r : SearchResult α} {a : Answer α} (ha : a ∈ r.answers) {σ : Valuation}
+    (hσ : Coherent σ) (hD : σ ⊨ a.map) (hN : NatAt σ vars) (hΓ : Models (envAt σ vars) Γ) :
+    ∃ c ∈ (bridge solver fuel vars Γ t r).answers, c.answer = a := by
+  obtain ⟨c, hc⟩ := classify_keeps solver fuel vars Γ t hσ hD hN hΓ
+  exact ⟨c, List.mem_filterMap.mpr ⟨a, ha, hc⟩, classify_answer solver fuel vars Γ t hc⟩
 
 /-- **T9, soundness and exactness of coverage.** The bridge's coverage with atoms is the search's,
 for every solver and every solver fuel. -/
@@ -424,14 +430,11 @@ theorem labelModel_storeModel (D : DecisionMap) (m : List Int) :
   · split <;> rfl
   · rfl
 
-/-- The classification of a kept answer with a store model: the model's checked store, and the
-label computed from it. -/
-theorem classify_model {r : SearchResult α} {c : CAnswer α}
-    (hc : c ∈ (bridge solver fuel vars Γ t r).answers) {m : List Int}
-    (hl : c.label.storeModel? = some m) :
-    c.answer ∈ r.answers ∧ Models (envOf m) (storeOf vars Γ c.answer.map) ∧
-      c.label = labelModel vars t c.answer.map m := by
-  obtain ⟨a, ha, hac⟩ := List.mem_filterMap.mp hc
+/-- The classification of an answer with a store model: the model's checked store, and the label
+computed from it. -/
+theorem classify_model' {a : Answer α} {c : CAnswer α} (hac : classify solver fuel vars Γ t a = some c)
+    {m : List Int} (hl : c.label.storeModel? = some m) :
+    c.answer = a ∧ Models (envOf m) (storeOf vars Γ a.map) ∧ c.label = labelModel vars t a.map m := by
   simp only [classify] at hac
   split at hac
   · cases hac
@@ -444,8 +447,19 @@ theorem classify_model {r : SearchResult α} {c : CAnswer α}
         rw [hl] at this; cases this; rfl
       subst hmm
       obtain ⟨Δ, hΔ⟩ := findSome_modelOf _ hm
-      exact ⟨ha, solve_model_sound solver fuel _ _ Δ hΔ, rfl⟩
+      exact ⟨rfl, solve_model_sound solver fuel _ _ Δ hΔ, rfl⟩
     · simp only [Option.some.injEq] at hac; subst hac; cases hl
+
+/-- The classification of a kept answer with a store model: the model's checked store, and the
+label computed from it. -/
+theorem classify_model {r : SearchResult α} {c : CAnswer α}
+    (hc : c ∈ (bridge solver fuel vars Γ t r).answers) {m : List Int}
+    (hl : c.label.storeModel? = some m) :
+    c.answer ∈ r.answers ∧ Models (envOf m) (storeOf vars Γ c.answer.map) ∧
+      c.label = labelModel vars t c.answer.map m := by
+  obtain ⟨a, ha, hac⟩ := List.mem_filterMap.mp hc
+  obtain ⟨rfl, h2, h3⟩ := classify_model' solver fuel vars Γ t hac hl
+  exact ⟨ha, h2, h3⟩
 
 /-- **A store model is checked against the relaxed store** (both labels). It is not evidence of a
 solution; `witnessed_sound` is. -/
@@ -515,17 +529,17 @@ theorem Refining.search_eval_top (P : Refining α) (k budget : Nat) :
     rw [eval_value_iff] at h1 ⊢
     exact Refining.probe_value_mono P (le_of_mem_rounds hn) _ _ h1
 
-/-- **Witnessed answers have constrained instances.** For a good refining program, every answer
-that the bridge labels witnessed has an instance under one coherent valuation that satisfies its
-map, gives every variable a natural and satisfies the atoms. -/
-theorem Refining.witnessed_sound (P : Refining α) (hG : ∀ n, Completes.Good (P.run n Supply.root))
+/-- **A witnessed classification has a constrained instance**, for an answer of a good refining
+program's search. -/
+theorem Refining.classify_witnessed (P : Refining α) (hG : ∀ n, Completes.Good (P.run n Supply.root))
     (k budget : Nat) (solver : List Atom → Verdict) (fuel : Nat) (vars : List ID) (Γ : List Atom)
-    {c : CAnswer α}
-    (hc : c ∈ (bridge solver fuel vars Γ (P.run k Supply.root) (P.search k budget)).answers)
+    {a : Answer α} (ha : a ∈ (P.search k budget).answers) {c : CAnswer α}
+    (hac : classify solver fuel vars Γ (P.run k Supply.root) a = some c)
     {m : List Int} {D' : DecisionMap} (hl : c.label = .witnessed m D') :
     ∃ v : β, CoversC vars Γ [c.answer] v := by
   have hsm : c.label.storeModel? = some m := by rw [hl]; rfl
-  obtain ⟨ha, hmod, hlab⟩ := classify_model solver fuel vars Γ _ hc hsm
+  obtain ⟨hca, hmod, hlab⟩ := classify_model' solver fuel vars Γ _ hac hsm
+  subst hca
   have hws := Refining.search_wellScoped P hG k budget _ ha
   simp only [labelModel] at hlab
   split at hlab
@@ -556,6 +570,18 @@ theorem Refining.witnessed_sound (P : Refining α) (hG : ∀ n, Completes.Good (
       · cases hval
     · rw [hl] at hlab; cases hlab
   · rw [hl] at hlab; cases hlab
+
+/-- **Witnessed answers have constrained instances.** For a good refining program, every answer
+that the bridge labels witnessed has an instance under one coherent valuation that satisfies its
+map, gives every variable a natural and satisfies the atoms. -/
+theorem Refining.witnessed_sound (P : Refining α) (hG : ∀ n, Completes.Good (P.run n Supply.root))
+    (k budget : Nat) (solver : List Atom → Verdict) (fuel : Nat) (vars : List ID) (Γ : List Atom)
+    {c : CAnswer α}
+    (hc : c ∈ (bridge solver fuel vars Γ (P.run k Supply.root) (P.search k budget)).answers)
+    {m : List Int} {D' : DecisionMap} (hl : c.label = .witnessed m D') :
+    ∃ v : β, CoversC vars Γ [c.answer] v := by
+  obtain ⟨a, ha, hac⟩ := List.mem_filterMap.mp hc
+  exact Refining.classify_witnessed P hG k budget solver fuel vars Γ ha hac hl
 
 /-- **R2 (TASK-C1b).** An exhaustive constrained result has only witnessed answers, and each of
 them has an instance under one valuation that satisfies its map and the atoms. -/

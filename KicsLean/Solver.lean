@@ -61,78 +61,101 @@ def isUnresolved : Leaf → Bool
 
 end Leaf
 
-/-- **The checked driver.** -/
-def solve (solver : List Atom → Verdict) : Nat → List Atom → List Leaf
-  | 0, Γ => [.unresolved Γ]
-  | f + 1, Γ =>
+/-- **The checked driver, with one work account** (W8 of doc/TASK-C1b.md). `solveW s d b Γ`
+returns the leaves and the budget left. Every solver call spends one unit of the budget `b`, and
+the budget left by the first child of a split is what the second child gets: one account across a
+split, not one per branch. The depth `d` only makes the recursion structural; `solve` starts with
+`d = b`, and since each call lowers both, the depth never runs out first. -/
+def solveW (solver : List Atom → Verdict) : Nat → Nat → List Atom → List Leaf × Nat
+  | 0, b, Γ => ([.unresolved Γ], b)
+  | _ + 1, 0, Γ => ([.unresolved Γ], 0)
+  | d + 1, b + 1, Γ =>
     match solver Γ with
-    | .derive a c => if checkDerive Γ a c then solve solver f (a :: Γ) else [.unresolved Γ]
-    | .split x c => solve solver f ((splitAtoms x c).1 :: Γ) ++ solve solver f ((splitAtoms x c).2 :: Γ)
-    | .close c => if checkClose Γ c then [.closed] else [.unresolved Γ]
-    | .model m => if checkModel Γ m then [.model m Γ] else [.unresolved Γ]
-    | .unknown => [.unresolved Γ]
+    | .derive a c => if checkDerive Γ a c then solveW solver d b (a :: Γ) else ([.unresolved Γ], b)
+    | .split x c =>
+      let r₁ := solveW solver d b ((splitAtoms x c).1 :: Γ)
+      let r₂ := solveW solver d r₁.2 ((splitAtoms x c).2 :: Γ)
+      (r₁.1 ++ r₂.1, r₂.2)
+    | .close c => (if checkClose Γ c then [.closed] else [.unresolved Γ], b)
+    | .model m => (if checkModel Γ m then [.model m Γ] else [.unresolved Γ], b)
+    | .unknown => ([.unresolved Γ], b)
+
+/-- **The checked driver** with budget `f`. -/
+def solve (solver : List Atom → Verdict) (f : Nat) (Γ : List Atom) : List Leaf :=
+  (solveW solver f f Γ).1
 
 /-- Every store of a leaf contains the original store. -/
-theorem solve_extends (solver : List Atom → Verdict) :
-    ∀ (f : Nat) (Γ : List Atom), ∀ l ∈ solve solver f Γ, ∀ Δ, l.store = some Δ → ∀ a ∈ Γ, a ∈ Δ
-  | 0, Γ, l, hl, Δ, hs, a, ha => by
-    simp only [solve, List.mem_singleton] at hl; subst hl
+theorem solveW_extends (solver : List Atom → Verdict) :
+    ∀ (d b : Nat) (Γ : List Atom), ∀ l ∈ (solveW solver d b Γ).1, ∀ Δ, l.store = some Δ →
+      ∀ a ∈ Γ, a ∈ Δ
+  | 0, b, Γ, l, hl, Δ, hs, a, ha => by
+    simp only [solveW, List.mem_singleton] at hl; subst hl
     simp only [Leaf.store, Option.some.injEq] at hs; subst hs; exact ha
-  | f + 1, Γ, l, hl, Δ, hs, a, ha => by
-    simp only [solve] at hl
+  | d + 1, 0, Γ, l, hl, Δ, hs, a, ha => by
+    simp only [solveW, List.mem_singleton] at hl; subst hl
+    simp only [Leaf.store, Option.some.injEq] at hs; subst hs; exact ha
+  | d + 1, b + 1, Γ, l, hl, Δ, hs, a, ha => by
+    have unres : l = .unresolved Γ → a ∈ Δ := fun h => by
+      subst h; simp only [Leaf.store, Option.some.injEq] at hs; subst hs; exact ha
+    simp only [solveW] at hl
     split at hl
     · split at hl
-      · exact solve_extends solver f _ l hl Δ hs a (List.mem_cons_of_mem _ ha)
-      · simp only [List.mem_singleton] at hl; subst hl
-        simp only [Leaf.store, Option.some.injEq] at hs; subst hs; exact ha
+      · exact solveW_extends solver d b _ l hl Δ hs a (List.mem_cons_of_mem _ ha)
+      · exact unres (List.mem_singleton.mp hl)
     · rcases List.mem_append.mp hl with hl | hl
-      · exact solve_extends solver f _ l hl Δ hs a (List.mem_cons_of_mem _ ha)
-      · exact solve_extends solver f _ l hl Δ hs a (List.mem_cons_of_mem _ ha)
+      · exact solveW_extends solver d _ _ l hl Δ hs a (List.mem_cons_of_mem _ ha)
+      · exact solveW_extends solver d _ _ l hl Δ hs a (List.mem_cons_of_mem _ ha)
     · split at hl
       · simp only [List.mem_singleton] at hl; subst hl; cases hs
-      · simp only [List.mem_singleton] at hl; subst hl
-        simp only [Leaf.store, Option.some.injEq] at hs; subst hs; exact ha
+      · exact unres (List.mem_singleton.mp hl)
     · split at hl
       · simp only [List.mem_singleton] at hl; subst hl
         simp only [Leaf.store, Option.some.injEq] at hs; subst hs; exact ha
-      · simp only [List.mem_singleton] at hl; subst hl
-        simp only [Leaf.store, Option.some.injEq] at hs; subst hs; exact ha
-    · simp only [List.mem_singleton] at hl; subst hl
-      simp only [Leaf.store, Option.some.injEq] at hs; subst hs; exact ha
+      · exact unres (List.mem_singleton.mp hl)
+    · exact unres (List.mem_singleton.mp hl)
+
+theorem solve_extends (solver : List Atom → Verdict) (f : Nat) (Γ : List Atom) :
+    ∀ l ∈ solve solver f Γ, ∀ Δ, l.store = some Δ → ∀ a ∈ Γ, a ∈ Δ :=
+  solveW_extends solver f f Γ
+
+/-- The driver theorem for `solveW`, at every depth and budget. -/
+theorem solveW_models (solver : List Atom → Verdict) (ρ : Nat → Int) :
+    ∀ (d b : Nat) (Γ : List Atom), Models ρ Γ →
+      ∃ l ∈ (solveW solver d b Γ).1, ∃ Δ, l.store = some Δ ∧ Models ρ Δ
+  | 0, b, Γ, hΓ => ⟨.unresolved Γ, by simp [solveW], Γ, rfl, hΓ⟩
+  | d + 1, 0, Γ, hΓ => ⟨.unresolved Γ, by simp [solveW], Γ, rfl, hΓ⟩
+  | d + 1, b + 1, Γ, hΓ => by
+    simp only [solveW]
+    split
+    · rename_i a c _
+      split
+      · rename_i hc
+        exact solveW_models solver ρ d b (a :: Γ) (Models.cons.mpr ⟨checkDerive_sound hc hΓ, hΓ⟩)
+      · exact ⟨.unresolved Γ, by simp, Γ, rfl, hΓ⟩
+    · rename_i x c _
+      rcases split_sound x c ρ with h | h
+      · obtain ⟨l, hl, rest⟩ := solveW_models solver ρ d b _ (Models.cons.mpr ⟨h, hΓ⟩)
+        exact ⟨l, List.mem_append_left _ hl, rest⟩
+      · obtain ⟨l, hl, rest⟩ := solveW_models solver ρ d _ _ (Models.cons.mpr ⟨h, hΓ⟩)
+        exact ⟨l, List.mem_append_right _ hl, rest⟩
+    · rename_i c _
+      split
+      · rename_i hc; exact absurd hΓ (checkClose_sound hc ρ)
+      · exact ⟨.unresolved Γ, by simp, Γ, rfl, hΓ⟩
+    · rename_i m _
+      split
+      · exact ⟨.model m Γ, by simp, Γ, rfl, hΓ⟩
+      · exact ⟨.unresolved Γ, by simp, Γ, rfl, hΓ⟩
+    · exact ⟨.unresolved Γ, by simp, Γ, rfl, hΓ⟩
 
 /-- **T6, the driver theorem** (K5), for every solver: `ρ` models the store iff it models the
-store of some leaf that is not closed. -/
+store of some leaf that is not closed. Unchanged by the shared budget (W8). -/
 theorem solve_models_iff (solver : List Atom → Verdict) (ρ : Nat → Int) :
     ∀ (f : Nat) (Γ : List Atom),
       Models ρ Γ ↔ ∃ l ∈ solve solver f Γ, ∃ Δ, l.store = some Δ ∧ Models ρ Δ := by
   intro f Γ
   constructor
-  · intro hΓ
-    induction f generalizing Γ with
-    | zero => exact ⟨.unresolved Γ, by simp [solve], Γ, rfl, hΓ⟩
-    | succ f ih =>
-      simp only [solve]
-      split
-      · rename_i a c _
-        split
-        · rename_i hc
-          exact ih (a :: Γ) (Models.cons.mpr ⟨checkDerive_sound hc hΓ, hΓ⟩)
-        · exact ⟨.unresolved Γ, by simp, Γ, rfl, hΓ⟩
-      · rename_i x c _
-        rcases split_sound x c ρ with h | h
-        · obtain ⟨l, hl, rest⟩ := ih _ (Models.cons.mpr ⟨h, hΓ⟩)
-          exact ⟨l, List.mem_append_left _ hl, rest⟩
-        · obtain ⟨l, hl, rest⟩ := ih _ (Models.cons.mpr ⟨h, hΓ⟩)
-          exact ⟨l, List.mem_append_right _ hl, rest⟩
-      · rename_i c _
-        split
-        · rename_i hc; exact absurd hΓ (checkClose_sound hc ρ)
-        · exact ⟨.unresolved Γ, by simp, Γ, rfl, hΓ⟩
-      · rename_i m _
-        split
-        · exact ⟨.model m Γ, by simp, Γ, rfl, hΓ⟩
-        · exact ⟨.unresolved Γ, by simp, Γ, rfl, hΓ⟩
-      · exact ⟨.unresolved Γ, by simp, Γ, rfl, hΓ⟩
+  · exact solveW_models solver ρ f f Γ
   · rintro ⟨l, hl, Δ, hs, hΔ⟩
     exact Models.of_subset (solve_extends solver f Γ l hl Δ hs) hΔ
 
@@ -146,21 +169,23 @@ theorem solve_all_closed (solver : List Atom → Verdict) {f : Nat} {Γ : List A
   cases l <;> simp_all [Leaf.isClosed, Leaf.store]
 
 /-- A `model` leaf carries a model of the original store. -/
-theorem solve_model_sound (solver : List Atom → Verdict) :
-    ∀ (f : Nat) (Γ : List Atom) (m : List Int) (Δ : List Atom), Leaf.model m Δ ∈ solve solver f Γ →
-      Models (envOf m) Γ := by
-  intro f Γ m Δ hl
-  induction f generalizing Γ with
-  | zero => simp [solve] at hl
-  | succ f ih =>
-    simp only [solve] at hl
+theorem solveW_model_sound (solver : List Atom → Verdict) :
+    ∀ (d b : Nat) (Γ : List Atom) (m : List Int) (Δ : List Atom),
+      Leaf.model m Δ ∈ (solveW solver d b Γ).1 → Models (envOf m) Γ
+  | 0, _, _, _, _, hl => by simp [solveW] at hl
+  | _ + 1, 0, _, _, _, hl => by simp [solveW] at hl
+  | d + 1, b + 1, Γ, m, Δ, hl => by
+    simp only [solveW] at hl
     split at hl
     · split at hl
-      · exact Models.of_subset (fun a ha => List.mem_cons_of_mem _ ha) (ih _ hl)
+      · exact Models.of_subset (fun a ha => List.mem_cons_of_mem _ ha)
+          (solveW_model_sound solver d b _ m Δ hl)
       · simp at hl
     · rcases List.mem_append.mp hl with hl | hl
-      · exact Models.of_subset (fun a ha => List.mem_cons_of_mem _ ha) (ih _ hl)
-      · exact Models.of_subset (fun a ha => List.mem_cons_of_mem _ ha) (ih _ hl)
+      · exact Models.of_subset (fun a ha => List.mem_cons_of_mem _ ha)
+          (solveW_model_sound solver d _ _ m Δ hl)
+      · exact Models.of_subset (fun a ha => List.mem_cons_of_mem _ ha)
+          (solveW_model_sound solver d _ _ m Δ hl)
     · split at hl <;> simp at hl
     · split at hl
       · rename_i hm
@@ -169,6 +194,61 @@ theorem solve_model_sound (solver : List Atom → Verdict) :
         exact checkModel_sound hm
       · simp at hl
     · simp at hl
+
+theorem solve_model_sound (solver : List Atom → Verdict) (f : Nat) (Γ : List Atom) (m : List Int)
+    (Δ : List Atom) (hl : Leaf.model m Δ ∈ solve solver f Γ) : Models (envOf m) Γ :=
+  solveW_model_sound solver f f Γ m Δ hl
+
+/-! ## The work account (W8, B1) -/
+
+/-- The budget left never exceeds the budget given. -/
+theorem solveW_left_le (solver : List Atom → Verdict) :
+    ∀ (d b : Nat) (Γ : List Atom), (solveW solver d b Γ).2 ≤ b
+  | 0, b, Γ => Nat.le_refl b
+  | _ + 1, 0, Γ => Nat.le_refl 0
+  | d + 1, b + 1, Γ => by
+    simp only [solveW]
+    split
+    · split
+      · exact Nat.le_succ_of_le (solveW_left_le solver d b _)
+      · exact Nat.le_succ b
+    · exact Nat.le_succ_of_le (Nat.le_trans (solveW_left_le solver d _ _)
+        (solveW_left_le solver d b _))
+    · exact Nat.le_succ b
+    · exact Nat.le_succ b
+    · exact Nat.le_succ b
+
+/-- **B1, leaves.** The leaves number at most the budget spent plus one. Each solver call spends
+one unit, so the solver calls number at most the budget spent, which is at most the budget. -/
+theorem solveW_leaves_le (solver : List Atom → Verdict) :
+    ∀ (d b : Nat) (Γ : List Atom),
+      (solveW solver d b Γ).1.length + (solveW solver d b Γ).2 ≤ b + 1
+  | 0, b, Γ => by simp [solveW]; omega
+  | _ + 1, 0, Γ => by simp [solveW]
+  | d + 1, b + 1, Γ => by
+    simp only [solveW]
+    split
+    · rename_i a _ _
+      split
+      · have := solveW_leaves_le solver d b (a :: Γ); omega
+      · simp; omega
+    · rename_i x c _
+      have h₁ := solveW_leaves_le solver d b ((splitAtoms x c).1 :: Γ)
+      have h₂ := solveW_leaves_le solver d (solveW solver d b ((splitAtoms x c).1 :: Γ)).2
+        ((splitAtoms x c).2 :: Γ)
+      simp only [List.length_append]
+      omega
+    · split <;> (simp; omega)
+    · split <;> (simp; omega)
+    · simp; omega
+
+/-- **B1 (`solve_leaves_le`).** With budget `f` the driver returns at most `f + 1` leaves, for
+every solver; the per-branch fuel of step C1 allowed `2 ^ f`. -/
+theorem solve_leaves_le (solver : List Atom → Verdict) (f : Nat) (Γ : List Atom) :
+    (solve solver f Γ).length ≤ f + 1 := by
+  have := solveW_leaves_le solver f f Γ
+  simp only [solve]
+  omega
 
 /-! ## Projection (K8) -/
 
@@ -372,6 +452,8 @@ theorem dropEntailed_iff (c : Comb) (Γ : List Atom) (ρ : Nat → Int) :
 
 /-- info: 'KicsLean.Linear.solve_models_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms solve_models_iff
+/-- info: 'KicsLean.Linear.solve_leaves_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms solve_leaves_le
 
 /-- info: 'KicsLean.Linear.project_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms project_iff
