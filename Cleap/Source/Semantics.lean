@@ -62,6 +62,31 @@ def Rel.test : Rel → Int → Bool
   | .le, s => decide (s ≤ 0)
   | .eq, s => decide (s = 0)
 
+theorem Val.nat_ind {P : Val .nat → Prop} (bot : P .bot) (nzero : P .nzero)
+    (succ : ∀ u, P u → P (.succ u)) : ∀ u, P u := by
+  have : ∀ (a : Ty) (u : Val a) (h : a = .nat), P (h ▸ u) := by
+    intro a u
+    induction u with
+    | bot => intro h; subst h; exact bot
+    | zero => intro h; cases h
+    | one => intro h; cases h
+    | pair _ _ _ _ => intro h; cases h
+    | nzero => intro _; exact nzero
+    | succ u ih => intro _; exact succ u (ih rfl)
+  exact fun u => this _ u rfl
+
+/-- The numeral term of a number value; `⊥` is `failed`. -/
+def Val.quote {Γ : Ctx} : {a : Ty} → Val a → Tm Γ .nat
+  -- Ranges over every type index (like `Val.num?`), so the match needs no index
+  -- unification and the definition stays axiom-free; only `Val .nat` is ever quoted.
+  | _, .nzero => .nzero
+  | _, .succ u => .succ (Val.quote u)
+  | _, _ => .failed
+
+/-- The checked operation on numbers: `none` when its condition fails (step N3). -/
+def Op2.eval : Op2 → Nat → Nat → Option Nat
+  | .monus, m, n => if n ≤ m then some (m - n) else none
+
 /-- `Derives ρ e v` (S1d). -/
 inductive Derives : {Γ : Ctx} → {a : Ty} → Env Γ → Tm Γ a → Val a → Prop where
   | bot {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} : Derives ρ e .bot
@@ -105,6 +130,18 @@ inductive Derives : {Γ : Ctx} → {a : Ty} → Env Γ → Tm Γ a → Val a →
   (step C3d). It never derives `zero`, as `eq` doesn't. -/
   | atom {Γ : Ctx} {ρ : Env Γ} {rel : Rel} {ts : List (Int × Var Γ .nat)} {k s : Int} :
       linVal ρ ts = some s → rel.test (s + k) = true → Derives ρ (.atom rel ts k) .one
+  | recZero {Γ : Ctx} {c : Ty} {ρ : Env Γ} {s : Tm Γ .nat} {z : Tm Γ c}
+      {f : Tm (c :: .nat :: Γ) c} {v : Val c} :
+      Derives ρ s .nzero → Derives ρ z v → Derives ρ (.recNat s z f) v
+  | recSucc {Γ : Ctx} {c : Ty} {ρ : Env Γ} {s : Tm Γ .nat} {z : Tm Γ c}
+      {f : Tm (c :: .nat :: Γ) c} {u : Val .nat} {r v : Val c} :
+      Derives ρ s (.succ u) → Derives ρ (.recNat u.quote z f) r →
+      Derives (.cons r (.cons u ρ)) f v → Derives ρ (.recNat s z f) v
+  /-- A checked conditional derives (an approximation of) its result when both variables are
+  total numbers and the condition holds (step N3). -/
+  | checked {Γ : Ctx} {ρ : Env Γ} {o : Op2} {x y : Var Γ .nat} {m n k : Nat} {v : Val .nat} :
+      (ρ.get x).num? = some m → (ρ.get y).num? = some n → o.eval m n = some k →
+      v ⊑ Val.ofNat k → Derives ρ (.checked o x y) v
 
 /-- Observations of a closed expression (S1e): total values derivable in the empty
 environment. There is no fuel and no timeout in this layer, so neither can be an observation. -/
@@ -164,6 +201,9 @@ theorem Derives.mono {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {v : Val a}
     rcases Le.one_iff.mp hle with rfl | rfl
     · exact .bot
     · exact .atom hs hr
+  | recZero hs _ _ ih => intro v' hle; exact .recZero hs (ih hle)
+  | recSucc hs hr _ _ _ ih => intro v' hle; exact .recSucc hs hr (ih hle)
+  | checked hx hy he hv => intro v' hle; exact .checked hx hy he (Le.trans hle hv)
 
 /-! ## Inversion: one equation per term former
 
@@ -370,6 +410,21 @@ theorem atom_iff {rel : Rel} {ts : List (Int × Var Γ .nat)} {k : Int} {v : Val
     · exact .bot
     · exact .atom hs hr
 
+/-- A checked conditional derives exactly the approximations of its result, when both
+variables are total numbers and the condition holds (step N3). -/
+theorem checked_iff {o : Op2} {x y : Var Γ .nat} {v : Val .nat} :
+    Derives ρ (.checked o x y) v ↔
+      v = .bot ∨ ∃ m n k, (ρ.get x).num? = some m ∧ (ρ.get y).num? = some n ∧
+        o.eval m n = some k ∧ v ⊑ Val.ofNat k := by
+  constructor
+  · intro h
+    cases h with
+    | bot => exact .inl rfl
+    | checked hx hy he hv => exact .inr ⟨_, _, _, hx, hy, he, hv⟩
+  · rintro (rfl | ⟨m, n, k, hx, hy, he, hv⟩)
+    · exact .bot
+    · exact .checked hx hy he hv
+
 theorem atom_one_iff {rel : Rel} {ts : List (Int × Var Γ .nat)} {k : Int} :
     Derives ρ (.atom rel ts k) .one ↔ ∃ s, linVal ρ ts = some s ∧ rel.test (s + k) = true := by
   rw [atom_iff]
@@ -378,6 +433,169 @@ theorem atom_one_iff {rel : Rel} {ts : List (Int × Var Γ .nat)} {k : Int} :
     · cases h
     · exact h
   · intro h; exact .inr ⟨rfl, h⟩
+
+
+theorem quote_iff {n : Val .nat} : ∀ {u : Val .nat}, Derives ρ (u.quote : Tm Γ .nat) n ↔ n ⊑ u := by
+  intro u
+  induction n using Val.nat_ind generalizing u with
+  | bot => exact ⟨fun _ => .bot, fun _ => .bot⟩
+  | nzero =>
+    induction u using Val.nat_ind with
+    | bot => simp only [Val.quote, failed_iff, Le.bot_iff]
+    | nzero => simp only [Val.quote, nzero_iff]
+    | succ u _ => simp only [Val.quote, succ_iff]; constructor
+                  · rintro (h | ⟨_, h, _⟩) <;> cases h
+                  · intro h; cases h
+  | succ n ih =>
+    induction u using Val.nat_ind with
+    | bot => simp only [Val.quote, failed_iff, Le.bot_iff]
+    | nzero => simp only [Val.quote, nzero_iff]
+    | succ u _ =>
+      simp only [Val.quote, succ_succ_iff, ih]
+      exact ⟨.succ, fun h => by cases h; assumption⟩
+
+theorem recNat_step {c : Ty} {s : Tm Γ .nat} {z : Tm Γ c} {f : Tm (c :: .nat :: Γ) c}
+    {v : Val c} :
+    Derives ρ (.recNat s z f) v ↔
+      v = .bot ∨ (Derives ρ s .nzero ∧ Derives ρ z v) ∨
+        ∃ u r, Derives ρ s (.succ u) ∧ Derives ρ (.recNat u.quote z f) r ∧
+          Derives (.cons r (.cons u ρ)) f v := by
+  constructor
+  · intro h
+    cases h with
+    | bot => exact .inl rfl
+    | recZero hs hz => exact .inr (.inl ⟨hs, hz⟩)
+    | recSucc hs hr hf => exact .inr (.inr ⟨_, _, hs, hr, hf⟩)
+  · rintro (rfl | ⟨hs, hz⟩ | ⟨u, r, hs, hr, hf⟩)
+    · exact .bot
+    · exact .recZero hs hz
+    · exact .recSucc hs hr hf
+
+end Derives
+
+/-- Pointwise order on environments. -/
+def Env.Le {Γ : Ctx} (ρ ρ' : Env Γ) : Prop := ∀ (a : Ty) (x : Var Γ a), ρ.get x ⊑ ρ'.get x
+
+theorem Env.Le.cons {Γ : Ctx} {a : Ty} {ρ ρ' : Env Γ} {u u' : Val a} (hu : u ⊑ u')
+    (h : Env.Le ρ ρ') : Env.Le (.cons u ρ) (.cons u' ρ') := by
+  intro b x
+  cases x with
+  | here => exact hu
+  | there x => exact h b x
+
+theorem Val.num?_le : ∀ {u u' : Val .nat} {n : Nat}, u.num? = some n → u ⊑ u' → u'.num? = some n
+  | .nzero, _, _, h, .nzero => h
+  | .succ u, _, n, h, .succ (w := w) hl => by
+    simp only [Val.num?] at h ⊢
+    cases hu : u.num? with
+    | none => rw [hu] at h; cases h
+    | some m => rw [hu] at h; rw [Val.num?_le hu hl]; exact h
+
+theorem linVal_le {Γ : Ctx} {ρ ρ' : Env Γ} (h : Env.Le ρ ρ') :
+    ∀ {ts : List (Int × Var Γ .nat)} {s : Int}, linVal ρ ts = some s → linVal ρ' ts = some s
+  | [], _, hs => hs
+  | (c, x) :: ts, s, hs => by
+    simp only [linVal] at hs ⊢
+    cases hx : (ρ.get x).num? with
+    | none => rw [hx] at hs; cases hs
+    | some n =>
+      cases ht : linVal ρ ts with
+      | none => rw [hx, ht] at hs; cases hs
+      | some t => rw [hx, ht] at hs; rw [Val.num?_le hx (h _ x), linVal_le h ht]; exact hs
+
+/-- **R4.** `Derives` is monotone in the environment. -/
+theorem Derives.env_mono {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {v : Val a}
+    (h : Derives ρ e v) : ∀ {ρ' : Env Γ}, Env.Le ρ ρ' → Derives ρ' e v := by
+  induction h with
+  | bot => intro _ _; exact .bot
+  | var hx => intro ρ' hl; exact .var (hx.trans (hl _ _))
+  | let_ _ _ ih₁ ih₂ => intro ρ' hl; exact .let_ (ih₁ hl) (ih₂ (hl.cons (.refl _)))
+  | choiceL _ ih => intro ρ' hl; exact .choiceL (ih hl)
+  | choiceR _ ih => intro ρ' hl; exact .choiceR (ih hl)
+  | zero => intro _ _; exact .zero
+  | one => intro _ _; exact .one
+  | pair _ _ ih₁ ih₂ => intro ρ' hl; exact .pair (ih₁ hl) (ih₂ hl)
+  | fst _ ih => intro ρ' hl; exact .fst (ih hl)
+  | snd _ ih => intro ρ' hl; exact .snd (ih hl)
+  | caseZero _ _ ih₁ ih₂ => intro ρ' hl; exact .caseZero (ih₁ hl) (ih₂ hl)
+  | caseOne _ _ ih₁ ih₂ => intro ρ' hl; exact .caseOne (ih₁ hl) (ih₂ hl)
+  | nzero => intro _ _; exact .nzero
+  | succ _ ih => intro ρ' hl; exact .succ (ih hl)
+  | caseNZero _ _ ih₁ ih₂ => intro ρ' hl; exact .caseNZero (ih₁ hl) (ih₂ hl)
+  | caseSucc _ _ ih₁ ih₂ => intro ρ' hl; exact .caseSucc (ih₁ hl) (ih₂ (hl.cons (.refl _)))
+  | free => intro _ _; exact .free
+  | eq ht _ _ ih₁ ih₂ => intro ρ' hl; exact .eq ht (ih₁ hl) (ih₂ hl)
+  | guard _ _ ih₁ ih₂ => intro ρ' hl; exact .guard (ih₁ hl) (ih₂ hl)
+  | atom hs hr => intro ρ' hl; exact .atom (linVal_le hl hs) hr
+  | checked hx hy he hv =>
+    intro ρ' hl; exact .checked (Val.num?_le hx (hl _ _)) (Val.num?_le hy (hl _ _)) he hv
+  | recZero _ _ ih₁ ih₂ => intro ρ' hl; exact .recZero (ih₁ hl) (ih₂ hl)
+  | recSucc _ _ _ ih₁ ih₂ ih₃ =>
+    intro ρ' hl; exact .recSucc (ih₁ hl) (ih₂ hl) (ih₃ ((hl.cons (.refl _)).cons (.refl _)))
+
+/-- The recursor on a number value. -/
+inductive Iter {Γ : Ctx} {c : Ty} (ρ : Env Γ) (z : Tm Γ c) (f : Tm (c :: .nat :: Γ) c) :
+    Val .nat → Val c → Prop
+  | bot {n : Val .nat} : Iter ρ z f n .bot
+  | zero {v : Val c} : Derives ρ z v → Iter ρ z f .nzero v
+  | succ {u : Val .nat} {r v : Val c} :
+      Iter ρ z f u r → Derives (.cons r (.cons u ρ)) f v → Iter ρ z f (.succ u) v
+
+theorem Iter.le {Γ : Ctx} {c : Ty} {ρ : Env Γ} {z : Tm Γ c} {f : Tm (c :: .nat :: Γ) c}
+    {n : Val .nat} {v : Val c} (h : Iter ρ z f n v) :
+    ∀ {n' : Val .nat}, n ⊑ n' → Iter ρ z f n' v := by
+  induction h with
+  | bot => intro _ _; exact .bot
+  | zero hz => intro n' hl; cases hl; exact .zero hz
+  | succ _ hf ih =>
+    intro n' hl
+    cases hl with
+    | succ hl =>
+      exact .succ (ih hl)
+        (hf.env_mono (Env.Le.cons (.refl _) (Env.Le.cons hl (fun _ _ => .refl _))))
+
+namespace Derives
+variable {Γ : Ctx} {ρ : Env Γ}
+
+theorem recNat_quote_iff {c : Ty} {z : Tm Γ c} {f : Tm (c :: .nat :: Γ) c} {u : Val .nat}
+    {v : Val c} : Derives ρ (.recNat u.quote z f) v ↔ Iter ρ z f u v := by
+  constructor
+  · intro h
+    generalize he : Tm.recNat u.quote z f = e at h
+    induction h generalizing u with
+    | recZero hs hz _ _ =>
+      cases he
+      have := quote_iff.mp hs
+      cases this; exact .zero hz
+    | recSucc hs hr hf _ ih _ =>
+      cases he
+      have hl := quote_iff.mp hs
+      cases hl with
+      | succ hl =>
+        exact .succ ((ih rfl).le hl)
+          (hf.env_mono (Env.Le.cons (.refl _) (Env.Le.cons hl (fun _ _ => .refl _))))
+    | bot => exact .bot
+    | _ => cases he
+  · intro h
+    induction h with
+    | bot => exact .bot
+    | zero hz => exact .recZero (quote_iff.mpr (.refl _)) hz
+    | succ _ hf ih => exact .recSucc (quote_iff.mpr (.refl _)) ih hf
+
+theorem recNat_iff {c : Ty} {s : Tm Γ .nat} {z : Tm Γ c} {f : Tm (c :: .nat :: Γ) c}
+    {v : Val c} :
+    Derives ρ (.recNat s z f) v ↔ ∃ n, Derives ρ s n ∧ Iter ρ z f n v := by
+  rw [recNat_step]
+  constructor
+  · rintro (rfl | ⟨hs, hz⟩ | ⟨u, r, hs, hr, hf⟩)
+    · exact ⟨.bot, .bot, .bot⟩
+    · exact ⟨.nzero, hs, .zero hz⟩
+    · exact ⟨.succ u, hs, .succ (recNat_quote_iff.mp hr) hf⟩
+  · rintro ⟨n, hs, hi⟩
+    cases hi with
+    | bot => exact .inl rfl
+    | zero hz => exact .inr (.inl ⟨hs, hz⟩)
+    | succ hr hf => exact .inr (.inr ⟨_, _, hs, recNat_quote_iff.mpr hr, hf⟩)
 
 end Derives
 

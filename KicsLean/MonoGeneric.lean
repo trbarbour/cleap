@@ -106,6 +106,37 @@ theorem ensure_L (H : NonDetHom h) : ∀ (n : Nat) (b : Bool.L) (x : α),
   | n + 1, b, x => by
     simp only [ensure.L]; rw [ensure_G H]; congr 1; funext z; exact ensure_L H n z x
 
+theorem n_narrow (H : NonDetHom h) (i : ID) (k : N.L → α) :
+    h (N.L.narrow i k) = N.L.narrow i (fun z => h (k z)) := by
+  unfold N.L.narrow
+  rw [H.choice]; congr 1; funext q
+  rcases q with _ | _ | q
+  · rfl
+  · rfl
+  · exact H.fail
+
+/-- `h` commutes with `N.L.knownG` when it commutes with the hole continuation (step N3). -/
+theorem n_knownG (H : NonDetHom h) {k : N.L → (Nat → α) → α} {k' : N.L → (Nat → β) → β}
+    (hk : ∀ t (κ : Nat → α), h (k t κ) = k' t (fun a => h (κ a))) :
+    ∀ (x : N.L) (κ : Nat → α), h (N.L.knownG k x κ) = N.L.knownG k' x (fun a => h (κ a))
+  | .zero, _ => rfl
+  | .succ x, κ => n_knownG H hk x (fun a => κ (a + 1))
+  | .choice i ars alts, κ => by
+    simp only [N.L.knownG]; rw [H.choice]; congr 1; funext q; exact n_knownG H hk (alts q) κ
+  | .fail, _ => H.fail
+  | .hole i, κ => by
+    simp only [N.L.knownG]; rw [n_narrow H]; congr 1; funext t; exact hk t κ
+  | .guard g c x, κ => by simp only [N.L.knownG]; rw [H.guard, n_knownG H hk x κ]
+  | .cut, _ => H.cut
+
+/-- `h (known n x κ) = known n x (h ∘ κ)` for the reference numbers, at every fuel (step N3:
+the generated `Known` reads through `toRef`, so a generated rigid call's reference reading is
+the reference rigid call). -/
+theorem n_known (H : NonDetHom h) : ∀ (n : Nat) (x : N.L) (κ : Nat → α),
+    h (N.L.known n x κ) = N.L.known n x (fun a => h (κ a))
+  | 0, x, κ => n_knownG H (fun _ _ => H.cut) x κ
+  | n + 1, x, κ => n_knownG H (fun t κ => n_known H n t κ) x κ
+
 end NonDetHom
 
 end KicsLean

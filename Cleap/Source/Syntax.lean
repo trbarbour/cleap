@@ -44,7 +44,14 @@ inductive Rel : Type where
   | eq
   deriving DecidableEq, Repr
 
-/-- Source terms (S1a; S3). No functions and no recursion in this slice.
+/-- The operation of a checked conditional (step N3): `monus a b` is `a - b`, checked by
+`b ≤ a`. One constructor; a second waits for a use (D35's accepted conditions). -/
+inductive Op2 : Type where
+  | monus
+  deriving DecidableEq, Repr
+
+/-- Source terms (S1a; S3). No functions; since step N3 the recursor `recNat` and the checked
+conditional `checked`.
 
 * `let_ e₁ e₂` binds `e₁` as index `here` in `e₂`;
 * `choice e₁ e₂` is `e₁ <|> e₂`;
@@ -79,6 +86,16 @@ inductive Tm : Ctx → Ty → Type where
   (`one`) when every variable is a total number and the relation holds. Its operands are
   variables, not terms: a surface operand is bound by `let` first. -/
   | atom {Γ : Ctx} (rel : Rel) (ts : List (Int × Var Γ .nat)) (k : Int) : Tm Γ .bit
+  /-- Structural recursion on a number (step N3, source function clauses): `recNat s z f`
+  is `z` when `s` is zero, and `f` with the predecessor bound as `#1` and the recursive
+  result as `#0` when `s` is a successor. The recursive result is bound once, and the
+  parameters other than the recursion argument stay fixed. -/
+  | recNat {Γ : Ctx} {c : Ty} : Tm Γ .nat → Tm Γ c → Tm (c :: .nat :: Γ) c → Tm Γ c
+  /-- The checked conditional `if h : p x y then f x y h else failed` of a tier 2 operation
+  `o` on two number variables (step N3, D35): the result of `o` when both are total numbers
+  and its condition holds, else no value. The rule reads both variables at once, so it fixes
+  no order; the order the runtime makes them known in is operational (D35). -/
+  | checked {Γ : Ctx} (o : Op2) (x y : Var Γ .nat) : Tm Γ .nat
   deriving Repr
 
 /-- `coin` abbreviates `zero <|> one`; each occurrence is a fresh expression. -/
@@ -117,6 +134,8 @@ def Tm.rename {Γ Δ : Ctx} {a : Ty} (r : Ren Γ Δ) : Tm Γ a → Tm Δ a
   | .eq e₁ e₂ => .eq (e₁.rename r) (e₂.rename r)
   | .guard c e => .guard (c.rename r) (e.rename r)
   | .atom rel ts k => .atom rel (ts.map fun p => (p.1, r _ p.2)) k
+  | .recNat s z f => .recNat (s.rename r) (z.rename r) (f.rename r.lift.lift)
+  | .checked o x y => .checked o (r _ x) (r _ y)
 
 /-- Weakening: the same term under one more, unused, innermost binding. -/
 def Tm.weaken {Γ : Ctx} {a b : Ty} (e : Tm Γ a) : Tm (b :: Γ) a := e.rename Ren.skip
@@ -152,6 +171,8 @@ def Tm.subst {Γ Δ : Ctx} {a : Ty} (s : Sub Γ Δ) : Tm Γ a → Tm Δ a
   -- An atom ranges over variables, and a substitution maps them to terms: the controls of N2
   -- never meet an atom, so it is mapped to `failed` rather than given a reading.
   | .atom _ _ _ => .failed
+  | .checked _ _ _ => .failed
+  | .recNat t z f => .recNat (t.subst s) (z.subst s) (f.subst s.lift.lift)
 
 /-- The substitution that replaces the innermost variable by `e` and renumbers the rest. -/
 def Sub.single {Γ : Ctx} {b : Ty} (e : Tm Γ b) : Sub (b :: Γ) Γ

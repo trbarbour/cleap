@@ -35,6 +35,8 @@ migrated=(
   'Cleap/Source/Value.lean'
   # Step S3 (doc/TASK-S3.md): unknowns, equality and guards.
   'Cleap/Source/Unknowns.lean' 'Cleap/Source/UnknownControls.lean'
+  # Step N3: structural recursion and the checked conditional.
+  'Cleap/Source/Recursion.lean' 'Cleap/Source/Checked.lean'
   # The bridge of step S2 (library CleapBridge, doc/TASK-S2.md).
   'Cleap/Bridge/Axioms.lean' 'Cleap/Bridge/Capability.lean' 'Cleap/Bridge/Extract.lean' 'Cleap/Bridge/ExtractTests.lean'
   'Cleap/Bridge/Mutants.lean' 'Cleap/Bridge/Paired.lean' 'Cleap/Bridge/SourceTrees.lean'
@@ -42,6 +44,8 @@ migrated=(
   # Step S3: faithful encodings, the fixed statement, the open pairings.
   'Cleap/Bridge/Faithful.lean' 'Cleap/Bridge/Statement.lean' 'Cleap/Bridge/CapabilityFixtures.lean'
   'Cleap/Bridge/OpenPaired.lean' 'Cleap/Bridge/AxiomsOpen.lean' 'Cleap/Bridge/AtomPaired.lean'
+  # Step N3: the recursive and checked pairings.
+  'Cleap/Bridge/RecPaired.lean' 'Cleap/Bridge/CheckedPaired.lean'
 )
 
 pattern='(\bopen\s+Classical\b|(^|[^.[:alnum:]_])classical\b|\bClassical\.(byCases|em|choice)\b)'

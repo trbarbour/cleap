@@ -1,6 +1,8 @@
 import Cleap.Source.Renaming
 import Cleap.Source.Controls
 import Cleap.Source.UnknownControls
+import Cleap.Source.Recursion
+import Cleap.Source.Checked
 
 /-!
 # Pinned assumptions of the S1 headline theorems (test D3)
@@ -109,5 +111,31 @@ constructs. -/
 
 /-- info: 'Cleap.Source.Derives.atom_one_iff' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Derives.atom_one_iff
+
+/-! Step N3: structural recursion and the checked conditional. -/
+
+/-- info: 'Cleap.Source.Val.quote' does not depend on any axioms -/
+#guard_msgs in #print axioms Val.quote
+
+/-- info: 'Cleap.Source.Derives.recNat_iff' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Derives.recNat_iff
+
+/-- info: 'Cleap.Source.Derives.checked_iff' does not depend on any axioms -/
+#guard_msgs in #print axioms Derives.checked_iff
+
+/-- info: 'Cleap.Source.Derives.env_mono' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Derives.env_mono
+
+/-- info: 'Cleap.Source.Recursion.sumTo_obs' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Recursion.sumTo_obs
+
+/-- info: 'Cleap.Source.Recursion.sumToM_obs_one' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Recursion.sumToM_obs_one
+
+/-- info: 'Cleap.Source.Checked.afbf_obs' does not depend on any axioms -/
+#guard_msgs in #print axioms Checked.afbf_obs
+
+/-- info: 'Cleap.Source.Checked.twoMinusOne_obs' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Checked.twoMinusOne_obs
 
 end Cleap.Source

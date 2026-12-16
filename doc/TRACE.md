@@ -690,3 +690,17 @@ No TASK brief: the plan is Fable's, recorded in `doc/reports/REPORT-N5.md`.
 | --- | --- | --- |
 | A parallel round starts at most `k` tasks, none for workers with no budget | D25, F1 | `taskCount_le`, `taskCount_zero` (`KicsLean/ParallelTasks.lean`); `exhausted`, `bounded` (`Cleap/Tests/ParallelTasks.lean`) |
 | The bounded version is the model, so agreement is unchanged | D25 | `parRoundChunked_eq`, `parSearchAtChunked_agrees`; `chunked_rows` |
+
+## 37. Step N3: structural recursion and the checked conditional in the source
+
+No TASK brief: the plan is Fable's, recorded in `doc/reports/REPORT-N3.md`.
+
+| Item | Requirements and decisions | Verified by |
+| --- | --- | --- |
+| A source recursor that recurses on the value of its argument, with no fuel | L8, L15, D34 | `Tm.recNat`, `Derives.recZero`, `Derives.recSucc`, `recNat_iff` (`Cleap/Source/Semantics.lean`); `Derives.rename_iff` (`Renaming.lean`) |
+| `sumTo` in the source: exact observations, no fuel | L4, L15, L17 | `Recursion.sumTo_obs` (`Cleap/Source/Recursion.lean`) |
+| `sumTo` paired for every target; the fuel bound only in completeness | L4, L15, D32 | `sumTo_paired`, `sumTo_sound`, `sumTo_complete`, `sumTwo_paired` (`Cleap/Bridge/RecPaired.lean`) |
+| A mutant of the recursion step is caught | L15, L22 | `sumToM_obs_one`, `m5` |
+| A source rule for the checked conditional, order-free | L8, L15, D35 | `Tm.checked`, `Derives.checked`, `checked_iff`; `afbf_obs`, `twoMinusOne_obs` (`Cleap/Source/Checked.lean`) |
+| The callee's argument order is operational: same pairing, different flags | D35 | `d35_order_operational`, `afbf_paired`, `afbF_paired`, `twoMinusOne_paired` (`Cleap/Bridge/CheckedPaired.lean`) |
+| The axioms of the source layer stay as pinned (no `propext` from indexed matches) | L13, L20 | `Cleap/Source/Axioms.lean` |
