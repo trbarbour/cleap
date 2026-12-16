@@ -415,3 +415,19 @@ Rows are added as the parts of E1 merge. E1 also inherits R2's open obligation W
 | C1.4, K9–K13, T9–T12: atoms on a query's answers; coverage with atoms; the first `undecided` | L4, L17, D12 | `KicsLean/Constrained.lean` (`coversC_bridge_iff`, `Refining.bridge_complete`, `confirmed_models`, `bridge_exhaustive`, `bridge_fuel0`); `t10_covers`, `t11_covers`, `t11_shown`, `t12` (`Cleap/Tests/Constrained.lean`) |
 | C1.5, K15, T13: counts, order and value merging are not promised | L18, D33 | `multiplicity`, `order`, `rounds`, `merge_loses` (`Cleap/Tests/Exhibits.lean`) |
 | C1.R: capsules, counts, order, parallel search need a decision before C2 | D23–D25, D33 | `doc/REVIEW-D23-25.md` (open, Tim's decision) |
+
+## 21. Design round of 16 December (`doc/REVIEW-39-53.md`) → planned verification
+
+The review's three counterexamples were run on Lean 4.25.0 and hold: `zeroDivisor` and `hiddenDemand` on PR 47 at `f132a64`, and `positive` with the atom `x = 0` on `main` at `56a8b6c`. Sections 22, 23 and 24 are reserved for steps E2, C1b and S3.
+
+| Decision or question | Requirements | Evidence today | Planned |
+| --- | --- | --- | --- |
+| D35 Checked conditionals test their condition first | L6, L8, L15 | PR 47 emits the strict call: `zeroDivisor` is never exhaustive; `hiddenDemand` is accepted and answers 1 | E2: K1, K2, tests P1–P8 |
+| D36 A store model is not a witness | L14, L17, L22 | `bridge` labels `positive` with `x = 0` as `confirmed [0, 0]`, nothing undecided | C1b: labels, checked witness, exact store with both directions |
+| D32 Source-level claims bound to the extracted term | L15, L22 | `statementOf .source` unifies the term and encoding with the registered theorem | S3: fixed statement, faithful encoding class, negative fixtures |
+| D14 One work account across splits | L3 | `solve` passes the remaining fuel to both children | C1b: threaded budget, call and leaf bounds |
+| D23 No stage run is not exhaustive | L19 | An empty stage list reports `Flags.none` | C1b (optional part) |
+| D28 One invariant for scope and sorts | L14 | Separate `SortedTerm` and `ScopedComplete`; well-scopedness of product-sorted maps checked per run | P1, after E2 |
+| D24, D25, D33 Abstract bag; order unobservable; counts for ground capsules (Tim accepted `doc/REVIEW-D23-25.md` on 16 December) | L18 | Step C1's exhibits (`multiplicity`, `order`, `merge_loses`) | Capsules, after C1b |
+| Q21 Field sorts under sums | L14 | Position-determined field sorts only (`Srt.field`) | Before any sum type is connected |
+| Q22 What a count means beyond ground capsules | L15, L18 | None; the source judgement is a relation | A source trace semantics that agrees with the ground case on five pinned examples |
