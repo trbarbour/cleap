@@ -428,10 +428,24 @@ beyond the budget's reach costs no more than the budget. -/
 def prefixUpTo (t : α) (budget : Nat) :
     Nat → List DecisionMap → List DecisionMap → Option (List DecisionMap × List DecisionMap)
   | 0, acc, level => some (acc, level)
-  | k + 1, acc, level =>
-    if acc.length + level.length ≤ budget then
-      prefixUpTo t budget k (acc ++ level) (level.flatMap (kids t))
+  | _ + 1, acc, [] => some (acc, [])
+  | k + 1, acc, D :: level =>
+    if acc.length + (D :: level).length ≤ budget then
+      prefixUpTo t budget k (acc ++ D :: level) ((D :: level).flatMap (kids t))
     else none
+
+theorem levels_nil {t : α} {j : Nat} (h : levels t j = []) : ∀ i, levels t (j + i) = []
+  | 0 => h
+  | i + 1 => by
+    show (levels t (j + i)).flatMap (kids t) = []
+    rw [levels_nil h i]; rfl
+
+theorem flatMap_levels_nil {t : α} {j : Nat} (h : levels t j = []) :
+    ∀ k, (List.range' j k).flatMap (levels t) = []
+  | 0 => rfl
+  | k + 1 => by
+    rw [List.range'_succ, List.flatMap_cons, h, List.nil_append]
+    exact flatMap_levels_nil (by have := levels_nil h 1; exact this) k
 
 theorem prefixUpTo_some (t : α) (budget : Nat) : ∀ (k j : Nat) (acc pre fr : List DecisionMap),
     prefixUpTo t budget k acc (levels t j) = some (pre, fr) →
@@ -441,9 +455,18 @@ theorem prefixUpTo_some (t : α) (budget : Nat) : ∀ (k j : Nat) (acc pre fr : 
     obtain ⟨rfl, rfl⟩ := h
     exact ⟨by simp, rfl⟩
   | k + 1, j, acc, pre, fr, h => by
+    cases hl : levels t j with
+    | nil =>
+      rw [hl] at h
+      simp only [prefixUpTo, Option.some.injEq, Prod.mk.injEq] at h
+      obtain ⟨rfl, rfl⟩ := h
+      exact ⟨by rw [flatMap_levels_nil hl, List.append_nil], (levels_nil hl (k + 1)).symm⟩
+    | cons D rest =>
+    rw [hl] at h
     simp only [prefixUpTo] at h
     split at h
-    · obtain ⟨h1, h2⟩ := prefixUpTo_some t budget k (j + 1) (acc ++ levels t j) pre fr h
+    · rw [← hl] at h
+      obtain ⟨h1, h2⟩ := prefixUpTo_some t budget k (j + 1) (acc ++ levels t j) pre fr h
       refine ⟨?_, ?_⟩
       · rw [h1, List.range'_succ, List.flatMap_cons, List.append_assoc]
       · rw [h2, show j + 1 + k = j + (k + 1) by omega]

@@ -130,6 +130,12 @@ theorem deep_fork_small_budget :
     summary (parSearchAt three 1 30 2 Schedule.inOrder) = summary (searchAt three 1 2) := by
   decide +kernel
 
+/-- A fork depth (1000) far past the depth of the tree (3): the prefix stops at the first empty
+level. -/
+theorem fork_below_tree :
+    summary (parSearchAt three 1 1000 100 Schedule.inOrder) = summary (searchAt three 1 100) := by
+  decide +kernel
+
 /-! ## The rejected alternative: a shared budget counter -/
 
 /-- Workers draw from one counter in the order they run. -/
