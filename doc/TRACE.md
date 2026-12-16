@@ -633,3 +633,18 @@ No TASK brief: the plan is Fable's, recorded in `doc/reports/REPORT-C3b.md`.
 | Credit policy (reserve for leaves), caching the store, refunds | L3, D14 | Open (report §4) |
 | Replay across rounds, parallel rounds | D23, L7 | Open: C3c, after a design review |
 
+## 33. Step C3c: rounds and parallel rounds of the pruned search
+
+No TASK brief: the plan is Fable's, recorded in `doc/reports/REPORT-C3c.md`.
+
+| Item | Requirements and decisions | Verified by |
+| --- | --- | --- |
+| A constrained run returns the last round's self-contained snapshot | D23 | `searchPStages_last`, `searchPStages_first` (`KicsLean/BranchRounds.lean`); `r_b1_last` (`Cleap/Tests/Rounds.lean`) |
+| A run of no stages is not exhaustive | D23 | `searchPStages_nil`; `r_nil` |
+| Witnesses kept across rounds, tagged by fuel, each present at its fuel | D23, L17 | `searchPStages_witness`, `searchPStages_present`; `r_b9`, `r_b9_stream`, `r_grows` |
+| Fuel, nodes and credit grow together | L19, Q18 | `fairPStages`; `r_b6` |
+| Solver work over a run is bounded by the credit | L3, D14 | `searchPStages_spent_le`; `r_b6_spent` |
+| An exhaustive round covers every later fuel | L4, D23 | `searchP_stable`, `searchP_covers_later`, `searchPStages_complete`; `LawfulBProbe` |
+| No candidate equality, suppression or deduplication | D23, D33 | By construction (`searchPStages`) |
+| Parallel rounds with credit | D25, L7 | Open: part 2 |
+
