@@ -265,6 +265,63 @@ theorem bounded_exact : sems (useBounded.L 3 .root).toRef 3 =
     [(0, 0), (0, 1), (0, 2), (1, 0), (1, 1), (1, 2), (2, 0), (2, 1), (2, 2)] := by
   decide +kernel
 
+/-! ## Generated contexts and the generated type (step N1)
+
+Each lifted definition gets its sort context (`f.ctx`), and the generated `N.L` gets the
+sorted and branch instances by transport, so the search runs on the generated type under the
+generated context, with no `toRef` and no hand context. A context that gives `x` the wrong sort
+is refused. -/
+
+/-- What a round on the generated type shows. -/
+def runG (S : KicsLean.SortCtx) (t : N.L) :
+    List (KicsLean.AtomLog × List Int) × Bool × List ID × Nat :=
+  let r := searchP S combSolver 40 5 t 30
+  (r.candidates.map fun c => (c.answer.branch.log, match c.label with
+      | .witnessed m => m
+      | .unresolved => []),
+    r.exhaustive, r.refused, r.nodes)
+
+/-- The same row as `two_row` (through `toRef`, everything a number), here on the generated
+type under its generated context. -/
+theorem two_row_gen : runG twoGuards.ctx (twoGuards.L 3 .root) =
+    ([([(.prog [1], ⟨[(x0, 1)], 0, .le⟩)], [0]), ([(.prog [2], ⟨[(x0, 1)], -1, .eq⟩)], [1])],
+      true, [], 5) := by
+  decide +kernel
+
+/-- A wrong-sort context: `x` a Boolean. Both atoms are refused; the round is not exhaustive. -/
+def boolX : KicsLean.SortCtx := fun p =>
+  if p = [0] then some (.data .bool) else if p = [3] then some .branch else none
+
+theorem two_row_badSort : runG boolX (twoGuards.L 3 .root) = ([], false, [.prog [2], .prog [1]], 3) := by
+  decide +kernel
+
+/-! The generated contexts of a few logic variables: Peano, Boolean, a product and a nested
+product, and a call (`useBounded` continues in `bounded`'s context at its call site 1). -/
+
+@[logic] def freeB : Bool := free
+@[logic] def freeP : N × Bool := free
+@[logic] def freeNP : N × (Bool × N) := free
+
+example : twoGuards.ctx [0] = some (.data .nat) := rfl
+example : twoGuards.ctx [3] = some .branch := rfl
+example : twoGuards.ctx [1] = none := rfl
+example : freeB.ctx [0] = some (.data .bool) := rfl
+example : freeP.ctx [0] = some (.data (.prod .nat .bool)) := rfl
+example : freeNP.ctx [0] = some (.data (.prod .nat (.prod .bool .nat))) := rfl
+example : useBounded.ctx [0] = some (.data .nat) := rfl
+example : useBounded.ctx [5, 1] = bounded.ctx [5] := rfl
+
+/-! A definition that applies a function value has no static context (its sites hang off each
+application's supply, D27), and neither has a caller. -/
+
+@[logic] def twice (f : N → N) (x : N) : N := f (f x)
+@[logic] def useTwice : N := twice N.succ free
+
+/-- error: Unknown identifier `twice.ctx` -/
+#guard_msgs in #check twice.ctx
+/-- error: Unknown identifier `useTwice.ctx` -/
+#guard_msgs in #check useTwice.ctx
+
 /-! ## `>` and `≥` -/
 
 @[logic] def gt : N := let x : N := free; atom!(x > 2) &> atom!(4 ≥ x + 1) &> x

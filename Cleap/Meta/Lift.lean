@@ -203,6 +203,27 @@ def etaBound (env : Environment) (e : Expr) : Option Nat :=
       | _ => none
   | _ => none
 
+/-- The sort (`KicsLean.Srt`) of a logic variable's type, as syntax, when it has one (step N1):
+a type connected to `KicsLean.N.L` or `KicsLean.Bool.L`, or a product of such types. -/
+partial def srtStx (ty : Expr) : LiftM (Option Term) := do
+  let ty ← inCtx (whnf ty)
+  let env ← getEnv
+  match ty.getAppFn.constName? with
+  | some ``Prod =>
+    let args := ty.getAppArgs
+    unless args.size == 2 do return none
+    let some a ← srtStx args[0]! | return none
+    let some b ← srtStx args[1]! | return none
+    return some (← `(KicsLean.Srt.prod $a $b))
+  | some t =>
+    match findIn connectionExt env t with
+    | some c =>
+      if c.ref == ``KicsLean.N.L then return some (← `(KicsLean.Srt.nat))
+      else if c.ref == ``KicsLean.Bool.L then return some (← `(KicsLean.Srt.bool))
+      else return none
+    | none => return none
+  | none => return none
+
 /-! ## Bodies -/
 
 /-- The argument order of `L`: a main unit takes the structural argument at its original
@@ -219,6 +240,9 @@ structure BodyCtx where
   supply? : Option Ident
   /-- Base name for matchers created while lifting this body. -/
   baseName : Name
+  /-- Inside a lambda, whose sites hang off the supply of each application (D27), so their
+  paths are not known statically (step N1). -/
+  dynamic : Bool := false
 
 /-- The connection of the generated `Bool.L`, needed by `=:=` and `&>` (TASK-3i I2). -/
 def boolConnection {m : Type → Type} [Monad m] [MonadEnv m] [MonadError m] : m Connection := do
@@ -420,7 +444,7 @@ partial def liftRedex (ctx : BodyCtx) (fn : Expr) (args : Array Expr) : LiftM Te
 partial def liftValueApp (ctx : BodyCtx) (head : Term) (args : Array Expr) : LiftM Term := do
   let mut r := head
   for a in args do
-    let s ← siteSupply ctx
+    let s ← siteSupply ctx none
     r ← `($r $s $(← liftExpr ctx a))
   return r
 
@@ -430,16 +454,19 @@ partial def liftLambda (ctx : BodyCtx) (e : Expr) : LiftM Term := do
   let (xs, body) ← introLambdas e
   let ss ← xs.mapM fun _ => newLocal `s (mkConst ``KicsLean.Supply)
   let some sLast := ss.back? | liftExpr ctx body
-  let body' ← liftExpr { ctx with supply? := some (← localIdent sLast) } body
+  let body' ← liftExpr { ctx with supply? := some (← localIdent sLast), dynamic := true } body
   let mut r := body'
   for (x, s) in (xs.zip ss).reverse do
     r ← `(fun ($(← localIdent s) : KicsLean.Supply) ($(← localIdent x) : $(← localTy x)) => $r)
   return r
 
 /-- The supply for a new site. -/
-partial def siteSupply (ctx : BodyCtx) : LiftM Term := do
+partial def siteSupply (ctx : BodyCtx) (kind : Option SiteKind) : LiftM Term := do
   let some s := ctx.supply? | throwError "lift: a supply is needed here but the group has none"
   let n ← freshSite
+  match kind with
+  | some k => if ctx.dynamic then noCtx "a call inside a lambda" else noteSite n k
+  | none => noCtx "an application of a function value"
   `(Cleap.Supply.site $(quote n) $s)
 
 /-- A partial application: binds the arguments it has (D27), then builds a function value over
@@ -484,6 +511,7 @@ partial def liftConstApp (ctx : BodyCtx) (c : Name) (args : Array Expr) : LiftM 
     let a' ← liftExpr ctx args[2]!
     let b' ← liftExpr ctx (← betaVars (mkApp args[3]! (mkConst ``Unit.unit)))
     let n ← freshSite
+    if ctx.dynamic then noCtx "a choice inside a lambda" else noteSite n .branch
     let some sv := ctx.supply? | throwError "lift: a supply is needed here but the group has none"
     let ch ← `(Cleap.choice2 (Cleap.Supply.idAt $(quote n) $sv) (fun _ => $a') (fun _ => $b'))
     return ← liftValueApp ctx (← `(($ch))) args[4:].toArray
@@ -495,6 +523,10 @@ partial def liftConstApp (ctx : BodyCtx) (c : Name) (args : Array Expr) : LiftM 
     -- Every branch narrowing will offer must have a ground instance (Q15).
     inCtx (checkAdmissible args[0]!)
     let n ← freshSite
+    if ctx.dynamic then noCtx "a logic variable inside a lambda"
+    else match ← srtStx args[0]! with
+      | some st => noteSite n (.data st)
+      | none => noCtx s!"a logic variable of a type with no sort"
     let some sv := ctx.supply? | throwError "lift: a supply is needed here but the group has none"
     return ← `(KicsLean.NonDet.hole (Cleap.Supply.idAt $(quote n) $sv))
   if c == ``Logic.unify && args.size ≥ 3 then
@@ -582,7 +614,7 @@ partial def liftConstApp (ctx : BodyCtx) (c : Name) (args : Array Expr) : LiftM 
     let some st := vals[m.structPos]? | throwError "lift: recursive call without its structural argument"
     let others' ← (vals.toList.eraseIdx m.structPos).toArray.mapM (liftExpr ctx)
     let st' ← liftExpr ctx st
-    let sArg ← if ctx.group.supply then pure #[← siteSupply ctx] else pure #[]
+    let sArg ← if ctx.group.supply then pure #[← siteSupply ctx (some .callSelf)] else pure #[]
     let call ← unitApp m.unitName `G (idTerms ctx.ks ++ #[(⟨ctx.lvl.raw⟩ : Term)] ++ sArg ++ others' ++ #[st'])
     return ← liftValueApp ctx (← `(($call))) args[n:].toArray
   -- Lifted functions.
@@ -602,13 +634,17 @@ partial def liftConstApp (ctx : BodyCtx) (c : Name) (args : Array Expr) : LiftM 
         let sArg : Array Term ← if lf.supply then
             match s? with
             | some s => pure #[s]
-            | none => pure #[← siteSupply ctx]
+            | none => pure #[← siteSupply ctx none]
           else pure #[]
         `($(mkCIdent lf.lift) $ctx.lvl $sArg* $as*)
     let mut args' : Array Term := #[]
     for i in [:n] do
       if mask i then args' := args'.push (← liftExpr ctx args[i]!)
-    let sArg ← if lf.supply then pure #[← siteSupply ctx] else pure #[]
+    let ctxR := lf.lift.getPrefix ++ `ctxR
+    if lf.supply && !env.contains ctxR then noCtx s!"a call of `{lf.lift.getPrefix}`, which has no sort context"
+    let sArg ← if lf.supply then
+        pure #[← siteSupply ctx (if env.contains ctxR then some (.callExt ctxR) else none)]
+      else pure #[]
     let call ← `($(mkCIdent lf.lift) $ctx.lvl $sArg* $args'*)
     return ← liftValueApp ctx (← `(($call))) args[n:].toArray
   liftRigid ctx c ci args instTy
@@ -1015,6 +1051,39 @@ end
 
 /-! ## Entry point -/
 
+/-- The sort context of each source `f` of a lifted group (step N1), when every site is known:
+`f.ctxR` reads a root path from the outermost site inward (`Supply.site` puts the newest site
+first, so `f.ctx p := f.ctxR p.reverse`). A choice's site is a branch site, a logic variable's
+site is a data root of its type's sort, and a call's site continues in the callee's context;
+everything else has none. -/
+def emitSortCtx (sources : Array Name) : LiftM Unit := do
+  if (← get).noCtx?.isSome then return
+  let kinds := (← get).siteKinds
+  for src in sources do
+    let self := mkIdent (src ++ `ctxR)
+    let r ← freshIdent `r
+    let mut alts : Array (TSyntax ``Parser.Term.matchAlt) := #[]
+    for (n, k) in kinds do
+      let alt ← match k with
+        | .branch => `(Parser.Term.matchAltExpr| | $(quote n), [] => some KicsLean.Site.branch)
+        | .data st => `(Parser.Term.matchAltExpr| | $(quote n), [] => some (KicsLean.Site.data $st))
+        | .callSelf => `(Parser.Term.matchAltExpr| | $(quote n), $r:ident => $self $r)
+        | .callExt g => `(Parser.Term.matchAltExpr| | $(quote n), $r:ident => $(mkCIdent g) $r)
+      alts := alts.push alt
+    alts := alts.push (← `(Parser.Term.matchAltExpr| | _, _ => none))
+    let p ← freshIdent `p
+    let m ← freshIdent `m
+    let rest ← freshIdent `rest
+    emit (← `(command|
+      /-- The sort context of the lifted definition, read from the outermost site (step N1). -/
+      def $self:ident : List Nat → Option KicsLean.Site
+        | [] => none
+        | $m:ident :: $rest:ident => match $m:ident, $rest:ident with $alts:matchAlt*))
+    emit (← `(command|
+      /-- The sort context of the lifted definition (step N1). -/
+      def $(mkIdent (src ++ `ctx)):ident : KicsLean.SortCtx := fun $p => $self (List.reverse $p)))
+    modify fun st => { st with generated := st.generated ++ #[src ++ `ctxR, src ++ `ctx] }
+
 /-- Lifts `src` and its mutual group. Returns the recorded entries; the commands are in the
 state. -/
 def liftGroupM (src : Name) : LiftM (Array (Name × LiftedFun)) := do
@@ -1134,6 +1203,7 @@ def liftGroupM (src : Name) : LiftM (Array (Name × LiftedFun)) := do
     for mb in members do
       entries := entries.push (mb.source, { source := mb.source, lift := mb.unitName ++ `L,
                                             supply := needSupply, groupArity := mb.groupArity })
+  emitSortCtx (entries.map (·.2.lift.getPrefix))
   return entries
 
 /-- Option: log the generated commands. -/

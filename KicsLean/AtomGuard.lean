@@ -2,6 +2,7 @@ import KicsLean.Branch
 import KicsLean.Goodness
 import KicsLean.Proofs
 import KicsLean.GoodGeneric
+import KicsLean.BranchTransport
 
 /-!
 # The runtime of `atom!` (step C3d, part 1)
@@ -422,6 +423,26 @@ def answersA {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees
     (P : Program α) (v : β) : Prop :=
   ∃ (n : Nat) (σ : Valuation), Coherent σ ∧ Sorted S σ ∧ BranchTerm.semA σ (P n Supply.root) = .value v
 
+/-- **The joint denotation by transport** (step N1): `v` is a joint answer of a program over a
+generated type exactly when it is the image of a joint answer of the reference program
+`toRef ∘ P`. -/
+theorem Transport.answersA_iff {α ρ β β' : Type} [NonDet α] [NonDet ρ] [Normalize ρ]
+    [Semantics ρ β'] [Agrees ρ β'] [Completes ρ β'] [SortedTerm ρ β'] [BranchTerm ρ β']
+    (I : RefIso α ρ) (V : ValIso β β') (H : RefHom α ρ I.toRefMaps) (S : SortCtx)
+    (P : Program α) (v : β) :
+    @answersA α β _ (Transport.normalize I.toRefMaps) (Transport.semantics I.toRefMaps V.fwd)
+        (Transport.agrees I V) (Transport.completes I V) (Transport.sortedTerm I V H)
+        (Transport.branchTerm I V H) S P v ↔
+      ∃ v', answersA S (fun n s => I.toRef (P n s)) v' ∧ V.fwd v' = v := by
+  constructor
+  · rintro ⟨n, σ, hc, hs, hv⟩
+    obtain ⟨v', hv', rfl⟩ := Transport.Sem.map_eq_value hv
+    exact ⟨v', ⟨n, σ, hc, hs, hv'⟩, rfl⟩
+  · rintro ⟨v', ⟨n, σ, hc, hs, hv'⟩, rfl⟩
+    refine ⟨n, σ, hc, hs, ?_⟩
+    show (BranchTerm.semA σ (I.toRef (P n Supply.root))).map V.fwd = _
+    rw [hv']; rfl
+
 /-- `Bool.L` terms without holes: what an atom gives. -/
 inductive Bool.L.HoleFree : Bool.L → Prop
   | false : Bool.L.HoleFree .false
@@ -515,6 +536,8 @@ theorem ensureL_semA (σ : Valuation) (n : Nat) (x : N.L) {b : Bool.L} (hb : Boo
 #guard_msgs in #print axioms linAtom_mono
 /-- info: 'KicsLean.linAtom_holeFree' does not depend on any axioms -/
 #guard_msgs in #print axioms linAtom_holeFree
+/-- info: 'KicsLean.Transport.answersA_iff' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Transport.answersA_iff
 /-- info: 'KicsLean.ensureG_semA' does not depend on any axioms -/
 #guard_msgs in #print axioms ensureG_semA
 /-- info: 'KicsLean.ensureL_semA' does not depend on any axioms -/
