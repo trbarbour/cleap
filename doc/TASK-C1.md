@@ -78,10 +78,10 @@ ADOPTION's capsule and parallel tests (an outer choice shared with a capsule, an
 
 ## Acceptance criteria
 
-- [ ] `lake build --wfail`, `lake test` and every check pass.
-- [ ] T0–T13 for the parts done, with axioms pinned.
-- [ ] TRACE gains a C1 section; DESIGN updated (D12 producer, D13–D15 status, K2's deviation, Q8).
-- [ ] `doc/reports/REPORT-C1.md` and `doc/REVIEW-D23-25.md` are written.
+- [x] `lake build --wfail`, `lake test` and every check pass.
+- [x] T0–T13 for the parts done, with axioms pinned.
+- [x] TRACE gains a C1 section; DESIGN updated (D12 producer, D13–D15 status, K2's deviation, Q8).
+- [x] `doc/reports/REPORT-C1.md` and `doc/REVIEW-D23-25.md` are written.
 
 ## Out of scope
 

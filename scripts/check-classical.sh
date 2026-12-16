@@ -14,7 +14,7 @@ cd "$(dirname "$0")/.."
 # semantics of step S1. Listed by name,
 # never by pattern, so a new module joins only when someone marks it; each must exist.
 migrated=(
-  'KicsLean/Accumulated.lean' 'KicsLean/Capability.lean' 'KicsLean/RigidMono.lean' 'KicsLean/GoodGeneric.lean' 'KicsLean/RigidGood.lean' 'KicsLean/MonoSem.lean' 'KicsLean/Fair.lean' 'KicsLean/FairSound.lean' 'KicsLean/Levels.lean' 'KicsLean/FairDiscovery.lean' 'KicsLean/Cost.lean' 'KicsLean/DepthFirst.lean' 'KicsLean/Linear.lean' 'KicsLean/Solver.lean' 'KicsLean/Agreement.lean' 'KicsLean/Completeness.lean'
+  'KicsLean/Accumulated.lean' 'KicsLean/Capability.lean' 'KicsLean/RigidMono.lean' 'KicsLean/GoodGeneric.lean' 'KicsLean/RigidGood.lean' 'KicsLean/MonoSem.lean' 'KicsLean/Fair.lean' 'KicsLean/FairSound.lean' 'KicsLean/Levels.lean' 'KicsLean/FairDiscovery.lean' 'KicsLean/Cost.lean' 'KicsLean/DepthFirst.lean' 'KicsLean/Linear.lean' 'KicsLean/Solver.lean' 'KicsLean/Constrained.lean' 'KicsLean/Agreement.lean' 'KicsLean/Completeness.lean'
   'KicsLean/Core.lean' 'KicsLean/Equality.lean' 'KicsLean/EqualityTests.lean'
   'KicsLean/GoodPrograms.lean' 'KicsLean/Goodness.lean' 'KicsLean/Invariants.lean'
   'KicsLean/Lifted.lean' 'KicsLean/Meaning.lean' 'KicsLean/MonoGeneric.lean'

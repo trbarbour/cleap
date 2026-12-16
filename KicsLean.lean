@@ -45,3 +45,4 @@ import KicsLean.Cost
 import KicsLean.DepthFirst
 import KicsLean.Linear
 import KicsLean.Solver
+import KicsLean.Constrained
