@@ -192,7 +192,8 @@ where
 called function (or, for `embed`, the plain value of a call with no value arguments). -/
 def rigidCombinators : List (Name × Option Name) :=
   [(`KicsLean.rigid1, some `f), (`KicsLean.rigid2, some `f), (`KicsLean.rigid3, some `f),
-   (`KicsLean.rigidDec, some `f), (`KicsLean.rigidDec2, some `f), (`KicsLean.Embed.embed, none)]
+   (`KicsLean.rigidDec, some `f), (`KicsLean.rigidDec2, some `f),
+   (`KicsLean.rigidCond2a, some `f), (`KicsLean.rigidCond2b, some `f), (`KicsLean.Embed.embed, none)]
 
 /-- The position of the binder named `binder` in the type of `fn`, or of its last binder when
 `binder` is `none` (the value argument of `embed`, whose binder is anonymous). -/

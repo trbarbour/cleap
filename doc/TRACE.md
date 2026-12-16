@@ -392,6 +392,24 @@ Rows are added as the parts of E1 merge. E1 also inherits R2's open obligation W
 | E1.4, T4: the bundle `f.R a₁ …` of a definition with parameters, and its goodness `f.R.good`; capabilities reported for every argument | L17, L22, R1 K4 | `emitParamBundle` (`Cleap/Meta/Evidence.lean`), `goodParamBundle` (`Cleap/Meta/Goodness.lean`), `paramBundle` (`Cleap/Meta/Capability.lean`); `sumTo.R`, `R_eq`, `covers_iff` over `sumTo.R.good` (`Cleap/Tests/SumTo.lean`); the `sumTo` pin and `exact_of` example (`Cleap/Tests/Capability.lean`) |
 | E1.4, T5: values survive refinement as a class law, `MonoSem`, generated for every connected type | R1 §2.5, L17 | `KicsLean/MonoSem.lean` (`MonoSem.transport`, `Refining.not_answers_of_empty'`); `T.L.instMonoSem` (`Cleap/Meta/Connect.lean`); `cyclic_absent'` (`Cleap/Tests/OpenAnswer.lean`) |
 
+### 18.2 Step E1, tier 2 surface (parts E1.5 and E1.6)
+
+Written by the thread for E1.5 and E1.6, which ran in parallel with E1.1–E1.4. Report: `doc/reports/REPORT-E1-tier2.md`.
+
+| Item (TASK-E1) | Requirements and decisions | Verified by |
+| --- | --- | --- |
+| K8′ (revises K8): a precondition is requested with `if h : p x then f x h else failed`, or by supplying a proof; emitted as `rigidDec`/`rigidDec2`, proof erased | L8, D20, D21, Q19 | `liftRigid`, `liftDite`, `preconditionOf` (`Cleap/Meta/Lift.lean`) |
+| T6a: a positive ground call equals the embedded result, in both forms | L8, D20 | `d62_embed`, `d62i_embed` (`Cleap/Tests/Precondition.lean`) |
+| T6b: a negative call is `fail` | L8, D20 | `d60_fail` and its `#guard` |
+| T6c: under a shared choice only the bad branch fails; condition and call see one value | L5, D27 | `dCoin`, `dShared`, `s3c`, `sc1`, `pc` |
+| T6d: fuel 0 on a free argument: no answer, `narrowingCut`, not exhaustive | D12, D23 | `pFree` |
+| T6f: the emitted term is the generic reading of `if h :` (make known, then decide) | D20, D21 | `dCoin_generic` (by `rfl`, no axioms) |
+| T6g: refusals: proof not last, three value arguments, dependent result, undecidable, noncomputable or classical instance (K9), stronger condition, condition on an expression, other `if h :` shapes, partial application | L8, D21, D31 | pinned messages in `Cleap/Tests/Precondition.lean` |
+| T7: noncanonical `OfNat` refused (D9); local non-default `Mul` accepted in scope, refused when passed explicitly out of scope; a `BEq` that disagrees with `=`: answers follow the instance; two instances that unfold to the same term accepted | D9, D31 | `Cleap/Tests/RigidInstances.lean` |
+| T8a: a rigid identity on a free `Bool` is exhaustive from fuel 1 | L3, D20 | `idFreeB` (`Cleap/Tests/Grounding.lean`) |
+| T8b: on a free `N`, `narrowingCut` at fuels 0–8, and no fuel and no budget is exhaustive | L3, D20, D23 | `idFree_never_exhaustive`; generic `bfs_clean`, `probe_known_cut`, `searchAt_known_hole_not_exhaustive` (`KicsLean/Grounding.lean`); axioms pinned (`propext`, `Quot.sound`) |
+| T8c: `failed` against a free `N`, both argument orders (strict left to right) | D20 | `failFirst`, `freeFirst` |
+
 ## 19. Step F1: fairness and cost (`doc/TASK-F1.md`)
 
 | Item (TASK-F1) | Requirements and decisions | Verified by |
@@ -431,6 +449,24 @@ The review's three counterexamples were run on Lean 4.25.0 and hold: `zeroDiviso
 | D24, D25, D33 Abstract bag; order unobservable; counts for ground capsules (Tim accepted `doc/REVIEW-D23-25.md` on 16 December) | L18 | Step C1's exhibits (`multiplicity`, `order`, `merge_loses`) | Capsules, after C1b |
 | Q21 Field sorts under sums | L14 | Position-determined field sorts only (`Srt.field`) | Before any sum type is connected |
 | Q22 What a count means beyond ground capsules | L15, L18 | None; the source judgement is a relation | A source trace semantics that agrees with the ground case on five pinned examples |
+
+## 22. Step E2: checked conditionals that test their condition first (`doc/TASK-E2.md`)
+
+Revises PR 47 (§18.2). Report: `doc/reports/REPORT-E1-tier2.md`, section "Step E2".
+
+| Item (TASK-E2) | Requirements and decisions | Verified by |
+| --- | --- | --- |
+| E2.0: PR 47 integrated with main; both test families and module lists active | CHECKS | merge commit; `CleapTests.lean`, `KicsLean.lean`, `scripts/check-classical.sh` |
+| K2, P2: the condition is the callee's predicate at local value arguments, before unfolding; `hiddenDemand` refused, naming the subterm | D35, D31 | `guardDiff`, `liftRigid` (`Cleap/Meta/Lift.lean`); `hiddenDemand` (`Cleap/Tests/Precondition.lean`) |
+| K1: condition-first demand; A6 agreement with the strict call when the condition mentions every argument | D35, D20 | `rigidCond2a`, `rigidCond2b` (`KicsLean/Rigid.lean`); `rigidDec_condFirst`, `rigidDec2_condFirst` (`KicsLean/RigidCond.lean`) |
+| A1–A5, A7: adequacy, monotonicity, goodness, soundness, completeness with the fuel each outcome needs, refinement of the strict call | D35, L16 | `KicsLean/RigidCond.lean`; axioms pinned (none) in `Cleap/Tests/Precondition.lean` |
+| K7, P8: generated `iterates`, `good`, `exact` for queries using the form | D32, L22 | `rigidCond2a_mono'`, `…_good'` registered in `Cleap/Meta/Evidence.lean`, `Cleap/Meta/Goodness.lean`; `#logic_outcomes` pins for `zeroDivisor`, `sharedOut`, `p4` |
+| P1: `zeroDivisor` exhaustive and empty at fuel 0, 1, 4 | D35 | `zeroDivisor` |
+| P3: a shared choice outside the condition | L5, D27 | `sharedOut` |
+| P4: the zero branch fails without narrowing the free dividend | D35 | `p4`, `p4_zero_branch` |
+| K4, P5: a direct call with a proof about an unknown argument stays strict | D20 | `subSelf`, `subSelf_strict` |
+| K5, P6: a nondefault decider is the one decided at run time | D31 | `p6`, `p6_term` |
+| P7: PR 47's tests: T6f changed to the condition-first term (`dCoin_generic`), the rest unchanged | D35 | `Cleap/Tests/Precondition.lean`, `Cleap/Tests/Grounding.lean` |
 
 ## 23. Step C1b: witnesses, exact stores and one work account (`doc/TASK-C1b.md`)
 

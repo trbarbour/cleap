@@ -47,3 +47,5 @@ import KicsLean.Linear
 import KicsLean.Solver
 import KicsLean.ExactStore
 import KicsLean.Constrained
+import KicsLean.Grounding
+import KicsLean.RigidCond

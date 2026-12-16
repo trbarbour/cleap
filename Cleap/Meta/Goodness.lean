@@ -2,6 +2,7 @@ import Cleap.Meta.Evidence
 import Cleap.PreludeProofs
 import KicsLean.Capability
 import KicsLean.RigidGood
+import KicsLean.RigidCond
 
 /-!
 # Cleap.Meta.Goodness: generated goodness (step E1, E1.3)
@@ -142,7 +143,8 @@ def goodLemmaIdents (env : Environment) (callees : Array Name) : Array Ident := 
     mkCIdent ``KicsLean.GoodS.cut, mkCIdent ``KicsLean.GoodS.choice,
     mkCIdent ``KicsLean.GoodS.guard, mkCIdent ``KicsLean.rigid1_good',
     mkCIdent ``KicsLean.rigid2_good', mkCIdent ``KicsLean.rigidDec_good',
-    mkCIdent ``KicsLean.rigidDec2_good', mkCIdent ``KicsLean.embed_good']
+    mkCIdent ``KicsLean.rigidDec2_good', mkCIdent ``KicsLean.rigidCond2a_good',
+    mkCIdent ``KicsLean.rigidCond2b_good', mkCIdent ``KicsLean.embed_good']
   for (_, c) in (connectionExt.getState env).toList do
     out := out ++ c.goodLemmas.map mkCIdent
   return out ++ callees.map mkCIdent
