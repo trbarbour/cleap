@@ -430,7 +430,7 @@ Written by the thread for E1.5 and E1.6, which ran in parallel with E1.1–E1.4.
 | C1.1, T1–T5: derivation, closure, split and model laws; false certificates rejected; the sign test is needed | L4, L9, D14 | `checkDerive_sound`, `checkClose_sound`, `split_sound`, `checkModel_sound`; `t1_derives`, `t2_closed`, `t3_cover`, `t4_model`, `t5_*`, `t5_mutant_unsound` (`Cleap/Tests/Solver.lean`) |
 | C1.2, K4–K6, T6: the checked driver over any untrusted solver | L9, D14 | `KicsLean/Solver.lean` (`solve_models_iff`, `solve_all_closed`, `solve_model_sound`); `t6_liar`, `t6_fuel0`, `t6_unknown`, `t6_splitter`, `t6_k5` |
 | C1.3, K8, K14, T7, T8: exact projection or none; entailed-atom removal with its precondition | L17, L18, Q8 | `project_iff`, `dropEntailed_iff`; `t7_law`, `t7_mutant_fails`, `t7_none`, `t8_law`, `t8_unchecked` |
-| C1.4, K9–K13, T9–T12: atoms on a query's answers; coverage with atoms; the first `undecided` | L4, L17, D12 | `KicsLean/Constrained.lean` (`coversC_bridge_iff`, `Refining.bridge_complete`, `confirmed_models`, `bridge_exhaustive`, `bridge_fuel0`); `t10_covers`, `t11_covers`, `t11_shown`, `t12` (`Cleap/Tests/Constrained.lean`) |
+| C1.4, K9–K13, T9–T12: atoms on a query's answers; coverage with atoms; the first `undecided` | L4, L17, D12 | `KicsLean/Constrained.lean` (`coversC_bridge_iff`, `Refining.bridge_complete`, `storeModel_models`, `Refining.witnessed_sound`, `bridge_exhaustive`, `bridge_fuel0`); `t10_covers`, `t11_covers`, `t11_shown`, `t12`, `positive_x0`, `alias_x0y1`, `positive_x2y1_covers` (`Cleap/Tests/Constrained.lean`) |
 | C1.5, K15, T13: counts, order and value merging are not promised | L18, D33 | `multiplicity`, `order`, `rounds`, `merge_loses` (`Cleap/Tests/Exhibits.lean`) |
 | C1.R: capsules, counts, order, parallel search need a decision before C2 | D23–D25, D33 | `doc/REVIEW-D23-25.md` (open, Tim's decision) |
 
@@ -467,3 +467,10 @@ Revises PR 47 (§18.2). Report: `doc/reports/REPORT-E1-tier2.md`, section "Step 
 | K4, P5: a direct call with a proof about an unknown argument stays strict | D20 | `subSelf`, `subSelf_strict` |
 | K5, P6: a nondefault decider is the one decided at run time | D31 | `p6`, `p6_term` |
 | P7: PR 47's tests: T6f changed to the condition-first term (`dCoin_generic`), the rest unchanged | D35 | `Cleap/Tests/Precondition.lean`, `Cleap/Tests/Grounding.lean` |
+
+## 23. Step C1b: witnesses, exact stores and one work account (`doc/TASK-C1b.md`)
+
+| Item (TASK-C1b) | Requirements and decisions | Verified by |
+| --- | --- | --- |
+| C1b.0, R0, T1, T2: the two counterexamples as regressions | L17, L22, D36 | `positive_x0_never` (every solver and solver fuel: never witnessed), `positive_x0`, `alias_x0y1` (`Cleap/Tests/Constrained.lean`) |
+| C1b.1, W1–W4, R1–R3, T4–T6 (relaxed halves): labels `witnessed` / `storeModel` / `unresolved`; a checked joint witness; `undecided` unless every kept answer is witnessed | L4, L17, D12, D36 | `KicsLean/Constrained.lean` (`lift`, `labelModel`, `Refining.witnessed_sound`, `Refining.bridge_exhaustive'`, `coversC_bridge_iff`, `Refining.bridge_complete`); `positive_x2y1`, `positive_x2y1_covers`, `positive_x2_relaxed`, `positive_ge1`, `t10_shape`, `t11_shown` |
