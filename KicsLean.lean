@@ -24,3 +24,5 @@ import KicsLean.Tests
 import KicsLean.Rigid
 import KicsLean.RigidProofs
 import KicsLean.RigidTests
+import KicsLean.SortCounterexample
+import KicsLean.OpenAnswer
