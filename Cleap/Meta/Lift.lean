@@ -1,6 +1,7 @@
 import Cleap.Meta.Plan
 import Cleap.Meta.Evidence
 import Cleap.Meta.Admissible
+import Cleap.Meta.Audit
 
 /-!
 # Cleap.Meta.Lift: generated lifted functions (D3, D8, D11, D27; TASK-3y Y1)
@@ -260,6 +261,48 @@ def rebuiltMismatch (c : Name) (args : Array Expr) (nb : Nat) :
       return some (i, a, m!"is not the one generated code would find:{indentExpr v}")
   return none
 
+/-- The precondition of a tier 2 callee `c` whose last binder (at `pi`) is a proof (TASK-E1,
+E1.5, decision K8′): the proposition, abstracted over the value binders `vals` (one or two),
+with every other binder instantiated from the call's arguments `args` (at least `pi` of them),
+together with its `Decidable` instance, abstracted the same way. This is what the generated
+`rigidDec`/`rigidDec2` call elaborates to: `p := fun a b => P a b` by pattern unification, and the
+instance of `∀ a b, Decidable (p a b)`. Fails with a reason when the proposition has no instance,
+when the instance is local, noncomputable, or needs `Classical.choice` in a computational
+position (K9, A1's check 2 on the instance term). -/
+def preconditionOf (c : Name) (args : Array Expr) (vals : Array Nat) (pi : Nat) :
+    MetaM (Except MessageData (Expr × Expr)) := do
+  let cm ← mkConstWithFreshMVarLevels c
+  let rec go (i : Nat) (ty : Expr) (acc : Array Expr) (fuel : Nat) :
+      MetaM (Except MessageData (Expr × Expr)) := do
+    match fuel with
+    | 0 => return .error m!"its type has fewer binders than expected"
+    | fuel + 1 =>
+    let ty ← whnf ty
+    let .forallE n d b _ := ty | return .error m!"its type has fewer binders than expected"
+    if i < pi then
+      if vals.contains i then
+        withLocalDeclD n d fun x => go (i + 1) (b.instantiate1 x) (acc.push x) fuel
+      else
+        go (i + 1) (b.instantiate1 args[i]!) acc fuel
+    else
+      let p := d.cleanupAnnotations
+      let some inst ← synthInstance? (mkApp (mkConst ``Decidable) p)
+        | return .error (← addMessageContext m!"its precondition is not decidable: no `Decidable` instance for{indentExpr p}")
+      let inst ← instantiateMVars inst
+      if (Lean.collectFVars {} inst).fvarIds.any (fun f => !acc.any (·.fvarId! == f)) then
+        return .error (← addMessageContext m!"the `Decidable` instance of its precondition is local, and generated code can't name it:{indentExpr inst}")
+      -- K9: computable, and no `Classical.choice` in a computational position.
+      let ((), (cs, _)) ← (Cleap.Meta.compConsts inst).run ({}, {})
+      let env ← getEnv
+      for k in cs.toList do
+        if isNoncomputable env k then
+          return .error (← addMessageContext m!"the `Decidable` instance of its precondition is noncomputable (`{k}`):{indentExpr inst}")
+      let (rs, _) ← (cs.toList.mapM Cleap.Meta.compAxioms).run {}
+      if rs.any (·.axioms.any (·.1 == ``Classical.choice)) then
+        return .error (← addMessageContext m!"the `Decidable` instance of its precondition needs `Classical.choice`:{indentExpr inst}")
+      return .ok (← mkLambdaFVars acc p, ← mkLambdaFVars acc inst)
+  go 0 (← inferType cm) #[] (pi + 1)
+
 mutual
 
 /-- Lifts an expression (D27: sharing is preserved, see the module doc). -/
@@ -419,6 +462,7 @@ partial def liftConstApp (ctx : BodyCtx) (c : Name) (args : Array Expr) : LiftM 
     let x' ← liftExpr ctx args[2]!
     let e ← `(KicsLean.ensure.L $ctx.lvl ($(mkCIdent bc.toRef) $b') $x')
     return ← liftValueApp ctx (← `(($e))) args[3:].toArray
+  if c == ``dite then return ← liftDite ctx args
   let ci ← getConstInfo c
   let binders ← inCtx (forallTelescopeReducing ci.type fun xs _ => pure xs.size)
   let instTy ← inCtx (instantiateForall ci.type args[:min args.size binders].toArray)
@@ -479,21 +523,40 @@ partial def liftConstApp (ctx : BodyCtx) (c : Name) (args : Array Expr) : LiftM 
 fuel `lvl`), then `f` runs unchanged on plain values, and its result is embedded. Implicit and
 instance arguments are left to elaboration; the explicit ones, one to three, are the lifted
 arguments, each let-bound once (K8, K9), so a shared argument is narrowed once. A partial
-application becomes a function value over the missing arguments. Refused with a message: a
-function declared tier 1 (it should have a lift), an explicit type or proof argument (a
-decidable precondition has no surface yet), a dependent result, more than three value
-arguments, and argument or result types not connected to the runtime (J1). -/
+application becomes a function value over the missing arguments.
+
+**Preconditions** (TASK-E1, E1.5, decision K8′). A callee whose last explicit binder is a proof
+of a decidable proposition `p a` (or `p a b`) over its one or two value arguments is emitted as
+`KicsLean.rigidDec f lvl x` (or `rigidDec2`): the proposition is decided on each ground
+alternative, and a false one is `fail`. The source proof is erased (D21). The request comes in
+one of two forms:
+
+* a call with a proof argument, `f x pf` (K8's literal form; `pre? = none`);
+* Lean's `if h : p x then f x h else failed` (`liftDite`, `pre? = some (p x, inst)`), since a
+  logic definition can't prove anything about a nondeterministic argument (its placeholders
+  are opaque). `args` then excludes the proof, the condition must be the callee's
+  precondition at the call's arguments, each value argument the condition mentions must be a
+  local variable (so the condition and the call see one value), and the `if`'s instance must be
+  the one generated code finds (D31).
+
+The instance is synthesised here and must be computable and free of `Classical.choice` in
+computational positions (K9). Refused with a message: a function declared tier 1 (it should
+have a lift), an explicit type argument, a proof argument that isn't last, a precondition over
+zero or more than two value arguments, a dependent result, more than three value arguments,
+and argument or result types not connected to the runtime (J1). -/
 partial def liftRigid (ctx : BodyCtx) (c : Name) (ci : ConstantInfo) (args : Array Expr)
-    (instTy : Expr) : LiftM Term := do
+    (instTy : Expr) (pre? : Option (Expr × Expr) := none) : LiftM Term := do
   let env ← getEnv
   if findIn tierExt env c == some .narrowing then noLiftError c
   if c == ``OfNat.ofNat then
     throwError "logic: numeric literals are not supported yet (they need native numbers, D9)"
   let fail {α : Type} (why : MessageData) : LiftM α :=
     throwError m!"logic: `{c}` is called rigidly (tier 2), but {why}"
-  let shape ← inCtx <| forallTelescopeReducing ci.type fun xs body => do
+  let shape : Except MessageData (Nat × Array Nat × Array Nat × Option Nat) ←
+      inCtx <| forallTelescopeReducing ci.type fun xs body => do
     let mut vals : Array Nat := #[]
     let mut insts : Array Nat := #[]
+    let mut proof? : Option Nat := none
     for i in [:xs.size] do
       let x := xs[i]!
       let t ← inferType x
@@ -501,27 +564,67 @@ partial def liftRigid (ctx : BodyCtx) (c : Name) (ci : ConstantInfo) (args : Arr
       if (← x.fvarId!.getBinderInfo).isExplicit then
         if t.isSort then return Except.error m!"it has an explicit type argument"
         if ← Meta.isProp t then
-          return Except.error m!"it takes a proof argument (decidable preconditions have no surface yet)"
-        vals := vals.push i
+          if i + 1 != xs.size then
+            return Except.error m!"it takes a proof argument that is not its last argument \
+              (a precondition must be the last argument, TASK-E1 E1.5)"
+          proof? := some i
+        else
+          vals := vals.push i
     for j in [:xs.size] do
+      if proof? == some j then continue
       let tj ← inferType xs[j]!
       if vals.any fun i => tj.containsFVar xs[i]!.fvarId! then
         return Except.error m!"a later argument's type depends on an argument"
+    if let some pi := proof? then
+      if body.containsFVar xs[pi]!.fvarId! then
+        return Except.error m!"its result type depends on its proof argument"
     if vals.any fun i => body.containsFVar xs[i]!.fvarId! then
       return Except.error m!"its result type depends on an argument"
+    if proof?.isSome then
+      unless vals.size == 1 || vals.size == 2 do
+        return Except.error m!"its precondition is over {vals.size} value arguments \
+          (`rigidDec` and `rigidDec2` take one or two)"
     if (← whnf body).isForall then
       return Except.error m!"it returns a function"
-    return Except.ok (xs.size, vals, insts)
-  let (nb, vals, insts) ← match shape with
+    return Except.ok (xs.size, vals, insts, proof?)
+  let (nb, vals, insts, proof?) ← match shape with
     | .ok r => pure r
     | .error m => fail m
   unless vals.size ≤ 3 do fail m!"it has {vals.size} value arguments (at most 3)"
+  if pre?.isSome && proof?.isNone then
+    fail m!"it takes no proof argument, so `if h : …` has nothing to check"
+  -- The arguments that are not proofs.
+  let nArgs := match proof? with
+    | some pi => pi
+    | none => nb
+  if proof?.isSome && pre?.isNone && args.size < nb then
+    fail m!"it has a precondition, and a call of it must give every argument"
   -- The generated call names only `c` and leaves every implicit and instance argument to
   -- elaboration. Each must come out as the source call's own argument (up to definitional
   -- equality), or the generated code would silently call a different function.
-  if let some (i, a, why) ← inCtx (rebuiltMismatch c args nb) then
+  if let some (i, a, why) ← inCtx (rebuiltMismatch c args[:min args.size nArgs] nArgs) then
     let what := if insts.contains i then "instance argument" else "implicit argument"
     fail m!"its {what}{indentExpr a}\n{why}"
+  -- The precondition, its instance (K9) and, for `if h :`, agreement with the condition (D31).
+  if let some pi := proof? then
+    let (pAbs, iAbs) ← match ← inCtx (preconditionOf c args vals pi) with
+      | .ok r => pure r
+      | .error m => fail m
+    if let some (cond, dInst) := pre? then
+      let vargs := vals.map (args[·]!)
+      let pHere := pAbs.beta vargs
+      unless ← inCtx (isDefEq cond pHere) do
+        fail m!"the condition of `if h :`{indentExpr cond}\nis not its precondition at these arguments:{indentExpr pHere}"
+      for i in vals do
+        let mentioned ← inCtx <| forallTelescopeReducing ci.type fun xs _ => do
+          let t ← inferType xs[pi]!
+          return t.containsFVar xs[i]!.fvarId!
+        if mentioned && !args[i]!.consumeMData.isFVar then
+          fail m!"the condition of `if h :` is about the argument{indentExpr args[i]!}\nwhich is \
+            not a local variable: bind it with `let` first, so the condition and the call see one value"
+      let iHere := iAbs.beta vargs
+      unless ← inCtx (isDefEq dInst iHere) do
+        fail m!"the `Decidable` instance of `if h :`{indentExpr dInst}\nis not the one generated code would find:{indentExpr iHere}"
   -- Every value argument's type and the result type must be connected (J1).
   let connected (t : Expr) : LiftM Bool := do
     let t ← inCtx (whnf t)
@@ -536,19 +639,24 @@ partial def liftRigid (ctx : BodyCtx) (c : Name) (ci : ConstantInfo) (args : Arr
     let mut tys := #[]
     for y in ys do tys := tys.push (← inferType y)
     return (tys, r)
-  for t in restTy.1 do
-    unless ← connected t do fail m!"an argument type is not connected to the runtime (J1):{indentExpr t}"
+  -- With a precondition the call is complete, and only the proof can remain in `instTy`.
+  unless proof?.isSome do
+    for t in restTy.1 do
+      unless ← connected t do fail m!"an argument type is not connected to the runtime (J1):{indentExpr t}"
   unless ← connected restTy.2 do
     fail m!"its result type is not connected to the runtime (J1):{indentExpr restTy.2}"
   modifyEnv fun env => rigidCalleeExt.addEntry env (c, ())
   let f := mkCIdent c
   let mk (as : Array Term) : LiftM Term := do
-    match as.size with
+    if proof?.isSome then
+      if as.size == 1 then `(KicsLean.rigidDec $f $ctx.lvl $as*)
+      else `(KicsLean.rigidDec2 $f $ctx.lvl $as*)
+    else match as.size with
     | 0 => `(KicsLean.embed $f)
     | 1 => `(KicsLean.rigid1 $f $ctx.lvl $as*)
     | 2 => `(KicsLean.rigid2 $f $ctx.lvl $as*)
     | _ => `(KicsLean.rigid3 $f $ctx.lvl $as*)
-  if args.size < nb then
+  if args.size < nArgs then
     let explicitPos := fun (i : Nat) => vals.contains i
     let given := args.mapIdx fun i a => (a, explicitPos i)
     return ← partialApp ctx given instTy (nb - args.size) fun _ as => mk as
@@ -564,7 +672,41 @@ partial def liftRigid (ctx : BodyCtx) (c : Name) (ci : ConstantInfo) (args : Arr
       binds := binds.push (← localIdent x, ← liftTy aTy, ← liftExpr ctx a)
       as := as.push ⟨(← localIdent x).raw⟩
   let call ← mkLets binds (← mk as)
-  liftValueApp ctx (← `(($call))) args[nb:].toArray
+  let rest := if pre?.isSome then #[] else args[nb:].toArray
+  liftValueApp ctx (← `(($call))) rest
+
+/-- `if h : p then t h else e h` (`dite`) in logic code: supported only as the request to check
+a tier 2 callee's precondition (TASK-E1, E1.5, decision K8′), `if h : p x then f x h else
+failed`, which `liftRigid` emits as `rigidDec`/`rigidDec2`. Any other shape is refused with a
+message; the general lift of `if h :` (DESIGN, "Decidable p becomes the lifted Bool") is a
+separate work item. -/
+partial def liftDite (ctx : BodyCtx) (args : Array Expr) : LiftM Term := do
+  let failD {α : Type} (why : MessageData) : LiftM α :=
+    throwError m!"logic: `if h : … then … else …` is supported only as a checked precondition, \
+      `if h : p x then f x h else failed` with `f` called rigidly (TASK-E1 E1.5), but {why}"
+  unless args.size == 5 do failD m!"it is applied to further arguments or is incomplete"
+  let cond := args[1]!
+  let dInst := args[2]!
+  let .lam _ _ eb _ := args[4]!.consumeMData | failD m!"its else branch is not `failed`"
+  let eb := eb.consumeMData
+  unless eb.getAppFn.consumeMData.isConstOf ``Logic.failed && eb.getAppNumArgs == 2 &&
+      !eb.hasLooseBVars do
+    failD m!"its else branch is not `failed` (a general `if h :` is not supported yet)"
+  let .lam _ _ tb _ := args[3]!.consumeMData | failD m!"its then branch is not a call"
+  let tb := tb.consumeMData
+  let .const f _ := tb.getAppFn.consumeMData | failD m!"its then branch is not a call of a named function"
+  let targs := tb.getAppArgs
+  unless targs.size > 0 && targs.back!.consumeMData == .bvar 0 do
+    failD m!"its then branch doesn't pass `h` as the last argument of `{f}`"
+  let targs := targs.pop
+  if targs.any (·.hasLooseBVars) then failD m!"its then branch uses `h` other than as the proof argument"
+  let env ← getEnv
+  if (findIn liftedFunExt env f).isSome || ctx.group.members.any (·.source == f) ||
+      env.isConstructor f then
+    failD m!"`{f}` is not called rigidly (tier 2)"
+  let ci ← getConstInfo f
+  let instTy ← inCtx (instantiateForall ci.type targs)
+  liftRigid ctx f ci targs instTy (pre? := some (cond, dInst))
 
 /-- Lifts a case tree below a unit's root. -/
 partial def liftTree (ctx : BodyCtx) (t : CaseTree) : LiftM Term := do

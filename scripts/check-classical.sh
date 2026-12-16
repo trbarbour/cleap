@@ -16,7 +16,7 @@ cd "$(dirname "$0")/.."
 migrated=(
   'KicsLean/Accumulated.lean' 'KicsLean/Capability.lean' 'KicsLean/Agreement.lean' 'KicsLean/Completeness.lean'
   'KicsLean/Core.lean' 'KicsLean/Equality.lean' 'KicsLean/EqualityTests.lean'
-  'KicsLean/GoodPrograms.lean' 'KicsLean/Goodness.lean' 'KicsLean/Invariants.lean'
+  'KicsLean/GoodPrograms.lean' 'KicsLean/Goodness.lean' 'KicsLean/Grounding.lean' 'KicsLean/Invariants.lean'
   'KicsLean/Lifted.lean' 'KicsLean/Meaning.lean' 'KicsLean/MonoGeneric.lean'
   'KicsLean/Order.lean' 'KicsLean/Proofs.lean' 'KicsLean/Reference.lean'
   'KicsLean/ReferenceMilestone.lean' 'KicsLean/Rigid.lean' 'KicsLean/RigidProofs.lean'

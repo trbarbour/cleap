@@ -5,3 +5,6 @@ import Cleap.Tests.Operators
 import Cleap.Tests.OpenAnswer
 import Cleap.Tests.SumTo
 import Cleap.Tests.Capability
+import Cleap.Tests.Precondition
+import Cleap.Tests.RigidInstances
+import Cleap.Tests.Grounding

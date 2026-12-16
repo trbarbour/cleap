@@ -33,3 +33,4 @@ import KicsLean.SortedTests
 import KicsLean.Products
 import KicsLean.ProductQueries
 import KicsLean.Capability
+import KicsLean.Grounding

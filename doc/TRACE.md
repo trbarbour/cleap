@@ -383,3 +383,21 @@ Rows are added as the parts of E1 merge. E1 also inherits R2's open obligation W
 | K1: the capability `source`, stated in the bridge; S2's paired theorems registered | L15, L22, D34 | `Cleap.Bridge.SourceLevel`, `e1b_source` … `e5_source` (`Cleap/Bridge/Capability.lean`) |
 | K2: hand-written proofs registered against the fixed statement, others rejected | L22 | `@[logic_capability q cap]` (`Cleap/Meta/Capability.lean`); `positive_good`, the rejected `wrong`, `wrong2` (`Cleap/Tests/Capability.lean`) |
 | K3, T0, T9: per-query inventory with outcome kinds, rigid callees and axioms | L20, L22, D32 | `#logic_capabilities`, `#logic_outcomes`; pins in `Cleap/Tests/Capability.lean` |
+
+### 18.2 Step E1, tier 2 surface (parts E1.5 and E1.6)
+
+Written by the thread for E1.5 and E1.6, which ran in parallel with E1.1–E1.4. Report: `doc/reports/REPORT-E1-tier2.md`.
+
+| Item (TASK-E1) | Requirements and decisions | Verified by |
+| --- | --- | --- |
+| K8′ (revises K8): a precondition is requested with `if h : p x then f x h else failed`, or by supplying a proof; emitted as `rigidDec`/`rigidDec2`, proof erased | L8, D20, D21, Q19 | `liftRigid`, `liftDite`, `preconditionOf` (`Cleap/Meta/Lift.lean`) |
+| T6a: a positive ground call equals the embedded result, in both forms | L8, D20 | `d62_embed`, `d62i_embed` (`Cleap/Tests/Precondition.lean`) |
+| T6b: a negative call is `fail` | L8, D20 | `d60_fail` and its `#guard` |
+| T6c: under a shared choice only the bad branch fails; condition and call see one value | L5, D27 | `dCoin`, `dShared`, `s3c`, `sc1`, `pc` |
+| T6d: fuel 0 on a free argument: no answer, `narrowingCut`, not exhaustive | D12, D23 | `pFree` |
+| T6f: the emitted term is the generic reading of `if h :` (make known, then decide) | D20, D21 | `dCoin_generic` (by `rfl`, no axioms) |
+| T6g: refusals: proof not last, three value arguments, dependent result, undecidable, noncomputable or classical instance (K9), stronger condition, condition on an expression, other `if h :` shapes, partial application | L8, D21, D31 | pinned messages in `Cleap/Tests/Precondition.lean` |
+| T7: noncanonical `OfNat` refused (D9); local non-default `Mul` accepted in scope, refused when passed explicitly out of scope; a `BEq` that disagrees with `=`: answers follow the instance; two instances that unfold to the same term accepted | D9, D31 | `Cleap/Tests/RigidInstances.lean` |
+| T8a: a rigid identity on a free `Bool` is exhaustive from fuel 1 | L3, D20 | `idFreeB` (`Cleap/Tests/Grounding.lean`) |
+| T8b: on a free `N`, `narrowingCut` at fuels 0–8, and no fuel and no budget is exhaustive | L3, D20, D23 | `idFree_never_exhaustive`; generic `bfs_clean`, `probe_known_cut`, `searchAt_known_hole_not_exhaustive` (`KicsLean/Grounding.lean`); axioms pinned (`propext`, `Quot.sound`) |
+| T8c: `failed` against a free `N`, both argument orders (strict left to right) | D20 | `failFirst`, `freeFirst` |
