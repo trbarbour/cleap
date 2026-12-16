@@ -77,11 +77,28 @@ inductive Decision where
 /-- A list of bindings, as produced by `=:=` (B6, B8). -/
 abbrev Binds := List (ID × Decision)
 
-/-- Constraints carried by `guard` (B6). `atom` is a stub for the constraint theories of
-step 5 and is never produced in this milestone. -/
+/-- The relation of a linear atom: `≤ 0` or `= 0` (K1 of doc/TASK-C3a.md). -/
+inductive LinRel where
+  | le
+  | eq
+  deriving DecidableEq, Repr, Inhabited
+
+/-- **The payload of a theory atom** (K1 of doc/TASK-C3a.md, D37): a linear integer atom over
+IDs, `Σ c · x + const ≤ 0` or `= 0`. Each term is an ID and its coefficient; an ID may occur more
+than once, and its occurrences add. What it means and how it is checked live in one module,
+`KicsLean.AtomTheory` (K2); elsewhere it is opaque. -/
+structure LinAtom where
+  terms : List (ID × Int)
+  const : Int
+  rel : LinRel
+  deriving DecidableEq, Repr, Inhabited
+
+/-- Constraints carried by `guard` (B6). `bind` holds bindings; `atom` holds a theory atom
+(D37). The binding-only search and `sem` give an atom no meaning: it fails, as the stub of
+earlier steps did. The branch search of `KicsLean.Branch` posts it and checks it at the leaf. -/
 inductive Constraint where
   | bind (bs : Binds)
-  | atom (a : Unit)
+  | atom (a : LinAtom)
   deriving DecidableEq, Repr, Inhabited
 
 /-! ## Lifted types (D2)
