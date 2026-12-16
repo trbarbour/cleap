@@ -22,8 +22,8 @@ open Cleap.Tests
 /--
 info: Cleap.Tests.Constraints.q:
   iterates: proved by Cleap.Tests.Constraints.q.R (Refining.refines); axioms: none
-  good: unsupported: goodness is not generated yet (doc/TASK-E1.md, E1.3)
-  exact: unsupported: needs `iterates` and `good`
+  good: proved by Cleap.Tests.Constraints.q.good (generated); axioms: propext + Quot.sound
+  exact: proved by KicsLean.Capability.exact_of (iterates, good); axioms: propext + Quot.sound
   source: unsupported: no paired source theorem (step S2's bridge)
   rigid callees: none
   axioms of Cleap.Tests.Constraints.q.R: none; computational: none
@@ -33,7 +33,7 @@ info: Cleap.Tests.Constraints.q:
 /--
 info: Cleap.Tests.SumTo.sumTo:
   iterates: unsupported: a definition with parameters has no `R` yet (doc/TASK-E1.md, E1.4)
-  good: unsupported: goodness is not generated yet (doc/TASK-E1.md, E1.3)
+  good: unsupported: a definition with parameters has no program
   exact: unsupported: needs `iterates` and `good`
   source: unsupported: no paired source theorem (step S2's bridge)
   rigid callees: none
@@ -45,8 +45,8 @@ info: Cleap.Tests.SumTo.sumTo:
 /--
 info: Cleap.Tests.Combinations.c5:
   iterates: proved by Cleap.Tests.Combinations.c5.R (Refining.refines); axioms: propext + Quot.sound
-  good: unsupported: goodness is not generated yet (doc/TASK-E1.md, E1.3)
-  exact: unsupported: needs `iterates` and `good`
+  good: proved by Cleap.Tests.Combinations.c5.good (generated); axioms: propext + Quot.sound
+  exact: proved by KicsLean.Capability.exact_of (iterates, good); axioms: propext + Quot.sound
   source: unsupported: no paired source theorem (step S2's bridge)
   rigid callees: Cleap.Tests.Rigid.addR
   axioms of Cleap.Tests.Combinations.c5.R: propext + Quot.sound; computational: none
@@ -54,7 +54,7 @@ info: Cleap.Tests.Combinations.c5:
 #guard_msgs in #logic_capabilities Combinations.c5
 
 -- `e2b` now gets its evidence under the default heartbeats (E1.2, T1).
-/-- info: Cleap.Tests.Combinations.e2b: iterates proved, good unsupported, exact unsupported, source unsupported -/
+/-- info: Cleap.Tests.Combinations.e2b: iterates proved, good proved, exact proved, source unsupported -/
 #guard_msgs in #logic_outcomes Combinations.e2b
 
 -- A resource outcome, kept deliberately (doc/ADOPTION.md, E1): the same body as `e2b` with a
@@ -64,7 +64,7 @@ set_option logic.evidence.maxHeartbeats 1 in
 @[logic] def starved : N := let x : N := free
   (Boundaries.aliasH .zero x =:= Combinations.one) &> (Boundaries.forward Sharing.h .zero x =:= Combinations.two) &> x
 
-/-- info: Cleap.Tests.Capability.starved: iterates resources, good unsupported, exact unsupported, source unsupported -/
+/-- info: Cleap.Tests.Capability.starved: iterates resources, good proved, exact unsupported, source unsupported -/
 #guard_msgs in #logic_outcomes starved
 
 /-! ## T9: unsupported, deterministically -/
@@ -72,7 +72,7 @@ set_option logic.evidence.maxHeartbeats 1 in
 /--
 info: Cleap.Tests.Shapes.mixed:
   iterates: unsupported: type `Cleap.Tests.Shapes.T.L` is not connected to the runtime
-  good: unsupported: goodness is not generated yet (doc/TASK-E1.md, E1.3)
+  good: unsupported: goodness: scrutinee type `Cleap.Tests.Shapes.T.L` has no goodness lemmas
   exact: unsupported: needs `iterates` and `good`
   source: unsupported: no paired source theorem (step S2's bridge)
   rigid callees: none
@@ -141,5 +141,29 @@ def noBundle.R : Nat := 0
 
 /-- info: Cleap.Tests.Capability.noBundle: iterates internal error, good unsupported, exact unsupported, source unsupported -/
 #guard_msgs in #logic_outcomes noBundle
+
+/-! ## T3: generated goodness (E1.3)
+
+The generator proves `q.good : GoodAtEveryFuel q.L` for queries; the hand proofs of steps 3i and
+R1 state the same proposition, so they agree with it by proof irrelevance. -/
+
+example : (OpenAnswer.positive.good : KicsLean.Capability.GoodAtEveryFuel OpenAnswer.positive.L) =
+    positive_good := rfl
+
+example : (Milestone.sumTwo.good : KicsLean.Capability.GoodAtEveryFuel Milestone.sumTwo.L) =
+    fun n => Milestone.sumTwo_good n := rfl
+
+-- `Refining.search_exact` for `sumTwo`, from generated hypotheses only: `sumTwo.R` (E1.1–E1.2)
+-- and `sumTwo.good` (E1.3).
+example (k budget : Nat)
+    (hex : (KicsLean.Capability.Iterates.refining (P := Milestone.sumTwo.L)
+      Milestone.sumTwo.R.refines |>.search k budget).flags.exhaustive = true) :=
+  KicsLean.Capability.exact_of Milestone.sumTwo.R.refines Milestone.sumTwo.good k budget hex
+
+/-- info: 'Cleap.Tests.Milestone.sumTwo.good' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Milestone.sumTwo.good
+
+/-- info: Cleap.Tests.Milestone.sumTwo: iterates proved, good proved, exact proved, source unsupported -/
+#guard_msgs in #logic_outcomes Milestone.sumTwo
 
 end Cleap.Tests.Capability

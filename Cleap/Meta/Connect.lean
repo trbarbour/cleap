@@ -1,6 +1,9 @@
 import Cleap.Meta.Types
 import KicsLean.MonoGeneric
 import KicsLean.RigidMono
+import KicsLean.GoodGeneric
+import KicsLean.Goodness
+import KicsLean.RigidGood
 
 /-!
 # Cleap.Meta.Connect: generated types on the verified runtime (TASK-3i I1, decision J1)
@@ -167,6 +170,141 @@ def approxCommand (L : Name) (ctors : List (Name × Nat)) : CommandElabM (TSynta
           (h : $A x x') : $A ($(c `guard) g c x) ($(c `guard) g c x'))]
   `(command| inductive $A:ident : $LT → $LT → Prop where $cs:ctor*)
 
+/-- The scope predicate of a connected lifted type `L` (TASK-E1, E1.3, decision K5):
+`L.SW Gc Γ t` when every hole and choice ID of `t` is in scope and every guard satisfies `Gc`,
+with the same rules as the reference's `SW` (`KicsLean/RigidProofs.lean`). An inductive of its
+own, not a definition through `toRef`, so that the generated goodness proofs go by induction
+on it. -/
+def swCommand (L : Name) (ctors : List (Name × Nat)) : CommandElabM (TSyntax `command) := do
+  let S := mkIdent (L ++ `SW)
+  let LT := mkCIdent L
+  let c (s : Name) : Ident := mkCIdent (L ++ s)
+  let Gc := mkIdent `Gc
+  let mut cs : Array (TSyntax ``Parser.Command.ctor) := #[]
+  for (lc, k) in ctors do
+    let short := mkIdent (Name.mkSimple (lc.getString!))
+    let as := (List.range k).toArray.map fun j => mkIdent (Name.mkSimple s!"a{j}")
+    let hs := (List.range k).toArray.map fun j => mkIdent (Name.mkSimple s!"h{j}")
+    let mut binders : Array (TSyntax ``Parser.Term.bracketedBinder) := #[]
+    binders := binders.push (← `(Parser.Term.bracketedBinderF| {Γ : KicsLean.Scope}))
+    for j in [:k] do
+      binders := binders.push (← `(Parser.Term.bracketedBinderF| {$(as[j]!) : $LT}))
+    for j in [:k] do
+      binders := binders.push (← `(Parser.Term.bracketedBinderF| ($(hs[j]!) : $S $Gc Γ $(as[j]!))))
+    let t ← appOrConst (mkCIdent lc) (as.map (⟨·.raw⟩))
+    cs := cs.push (← `(Parser.Command.ctor| | $short:ident $binders:bracketedBinder* : $S $Gc Γ $t))
+  cs := cs ++ #[
+    ← `(Parser.Command.ctor| | $(mkIdent `choice):ident {Γ : KicsLean.Scope} {i : KicsLean.ID}
+          {ars : List Nat} {alts : Nat → $LT} (hi : KicsLean.InScope Γ i)
+          (h : ∀ k a, ars[k]? = some a → $S $Gc ((i, a) :: Γ) (alts k)) :
+          $S $Gc Γ ($(c `choice) i ars alts)),
+    ← `(Parser.Command.ctor| | $(mkIdent `fail):ident {Γ : KicsLean.Scope} : $S $Gc Γ $(c `fail)),
+    ← `(Parser.Command.ctor| | $(mkIdent `hole):ident {Γ : KicsLean.Scope} {i : KicsLean.ID}
+          (hi : KicsLean.InScope Γ i) : $S $Gc Γ ($(c `hole) i)),
+    ← `(Parser.Command.ctor| | $(mkIdent `guard):ident {Γ : KicsLean.Scope} {g : KicsLean.ID}
+          {c : KicsLean.Constraint} {x : $LT} (hc : $Gc Γ c) (h : $S $Gc Γ x) :
+          $S $Gc Γ ($(c `guard) g c x)),
+    ← `(Parser.Command.ctor| | $(mkIdent `cut):ident {Γ : KicsLean.Scope} : $S $Gc Γ $(c `cut))]
+  `(command| inductive $S:ident ($Gc : KicsLean.Scope → KicsLean.Constraint → Prop) :
+      KicsLean.Scope → $LT → Prop where $cs:ctor*)
+
+/-- The goodness lemmas of a connected type (TASK-E1, E1.3): its scope predicate, `ScopeShape`
+instance, `toRef`/`ofRef` in both directions, `=:=`, and one lemma per constructor in the
+generic form `KicsLean.GoodS`. Returns the lemmas for the walker; empty if any failed, in which
+case the environment is left as it was (goodness is then unsupported for the type, and nothing
+else changes, K11). -/
+def connectGoodness (t L : Name) (r : RefShape) (lifted : List (Name × Nat)) :
+    CommandElabM (Array Name) := do
+  let env0 ← getEnv
+  let msgs0 := (← get).messages
+  let errors0 := msgs0.toList.filter (·.severity == .error) |>.length
+  let n (s : Name) : Name := L ++ s
+  let id (s : Name) : Ident := mkCIdent (n s)
+  let LT := mkCIdent L
+  let RT := mkCIdent r.ref
+  let refSW := mkCIdent (r.ref ++ `SW)
+  -- Synchronous, so that a proof that fails is seen here and not after the command.
+  withScope (fun sc => { sc with opts := Elab.async.set sc.opts false }) <| try
+    elabCommand (← swCommand L lifted)
+    elabCommand (← `(command| theorem $(mkIdent (n `SW.weaken)):ident
+        {Gc : KicsLean.Scope → KicsLean.Constraint → Prop} (hG : KicsLean.GcMono Gc)
+        {Γ Γ' : KicsLean.Scope} {t : $LT} (hs : KicsLean.Scope.Sub Γ Γ') (h : $(id `SW) Gc Γ t) :
+        $(id `SW) Gc Γ' t := by
+      induction h generalizing Γ' with
+      | choice hi _ ih => exact .choice (KicsLean.InScope.mono hs hi) fun k a h => ih k a h (hs.cons _)
+      | hole hi => exact .hole (KicsLean.InScope.mono hs hi)
+      | guard hc _ ih => exact .guard (hG _ _ _ hs hc) (ih hs)
+      | _ => constructor <;> (first | assumption | (apply_assumption; assumption))))
+    elabCommand (← `(command| instance $(mkIdent (n `instScopeShape)):ident : KicsLean.ScopeShape $LT :=
+      ⟨$(id `SW), $(id `SW.weaken), $(mkCIdent (n `SW.choice)), $(mkCIdent (n `SW.fail)),
+        $(mkCIdent (n `SW.cut)), $(mkCIdent (n `SW.guard))⟩))
+    elabCommand (← `(command| theorem $(mkIdent (n `toRef_sw)):ident
+        {Gc : KicsLean.Scope → KicsLean.Constraint → Prop} {Γ : KicsLean.Scope} {t : $LT}
+        (h : $(id `SW) Gc Γ t) : $refSW Gc Γ ($(id `toRef) t) := by
+      induction h <;> simp only [$(id `toRef):ident] <;> constructor <;> assumption))
+    elabCommand (← `(command| theorem $(mkIdent (n `ofRef_sw)):ident
+        {Gc : KicsLean.Scope → KicsLean.Constraint → Prop} {Γ : KicsLean.Scope} {t : $RT}
+        (h : $refSW Gc Γ t) : $(id `SW) Gc Γ ($(id `ofRef) t) := by
+      induction h <;> simp only [$(id `ofRef):ident] <;> constructor <;> assumption))
+    -- The walker's forms, over `GoodS` (scoped, `GuardOK` guards).
+    elabCommand (← `(command| theorem $(mkIdent (n `toRef_good)):ident {Γ : KicsLean.Scope} {t : $LT}
+        (h : KicsLean.GoodS Γ t) : KicsLean.GoodS Γ ($(id `toRef) t) := $(id `toRef_sw) h))
+    elabCommand (← `(command| theorem $(mkIdent (n `ofRef_good)):ident {Γ : KicsLean.Scope} {t : $RT}
+        (h : KicsLean.GoodS Γ t) : KicsLean.GoodS Γ ($(id `ofRef) t) := $(id `ofRef_sw) h))
+    elabCommand (← `(command| theorem $(mkIdent (n `unify_good)):ident (s : KicsLean.Supply)
+        {Γ : KicsLean.Scope} {a b : $LT} (ha : KicsLean.GoodS Γ a) (hb : KicsLean.GoodS Γ b) :
+        KicsLean.GoodS Γ (KicsLean.unify s a b : KicsLean.Bool.L) :=
+      KicsLean.Bool.L.good_iff.1 ($(mkCIdent (r.ref ++ `unify_good)) s
+        ($(mkCIdent (r.ref ++ `good_iff)).2 ($(id `toRef_sw) ha))
+        ($(mkCIdent (r.ref ++ `good_iff)).2 ($(id `toRef_sw) hb)))))
+    elabCommand (← `(command| theorem $(mkIdent (n `hole_good)):ident {Γ : KicsLean.Scope}
+        {i : KicsLean.ID} (hi : KicsLean.InScope Γ i) :
+        KicsLean.GoodS Γ (KicsLean.NonDet.hole i : $LT) := $(mkCIdent (n `SW.hole)) hi))
+    elabCommand (← `(command| theorem $(mkIdent (n `narrow_good)):ident {β : Type} [KicsLean.NonDet β]
+        [KicsLean.ScopeShape β] {Γ : KicsLean.Scope} {i : KicsLean.ID} (hi : KicsLean.InScope Γ i)
+        {k : $LT → β} (hk : ∀ a t, KicsLean.GoodS ((i, a) :: Γ) t → KicsLean.GoodS ((i, a) :: Γ) (k t)) :
+        KicsLean.GoodS Γ ($(id `narrow) i k) :=
+      $(mkCIdent (r.ref ++ `narrow_sw)) (k := fun r => k ($(id `ofRef) r)) hi
+        fun a _ ht => hk a _ ($(id `ofRef_sw) ht)))
+    -- Tier 2 (E1.3): law A3 by transport through `toRef_sw`, and embedded values scoped.
+    elabCommand (← `(command| instance $(mkIdent (n `instKnownSW)):ident :
+        KicsLean.KnownSW $LT $(mkCIdent t) :=
+      ⟨@fun _ hG _ _ _ _ _ _ _ hx hk => KicsLean.KnownSW.known_sw (L := $RT) hG ($(id `toRef_sw) hx)
+        (fun Γ' hs _ => hk Γ' hs _)⟩))
+    elabCommand (← `(command| theorem $(mkIdent (n `embed_sw)):ident
+        (Gc : KicsLean.Scope → KicsLean.Constraint → Prop) (Γ : KicsLean.Scope) (b : $(mkCIdent t)) :
+        $(id `SW) Gc Γ ($(id `embed) b) := by
+      induction b <;> simp only [$(id `embed):ident] <;> constructor <;> assumption))
+    elabCommand (← `(command| instance $(mkIdent (n `instEmbedSW)):ident :
+        KicsLean.EmbedSW $(mkCIdent t) $LT := ⟨$(id `embed_sw)⟩))
+    let mut lemmas : Array Name := #[n `toRef_good, n `ofRef_good, n `unify_good, n `hole_good,
+      n `narrow_good]
+    for (lc, k) in lifted do
+      let short := Name.mkSimple (lc.getString!)
+      let as := (List.range k).toArray.map fun j => mkIdent (Name.mkSimple s!"a{j}")
+      let hs := (List.range k).toArray.map fun j => mkIdent (Name.mkSimple s!"h{j}")
+      let mut binders : Array (TSyntax ``Parser.Term.bracketedBinder) := #[]
+      binders := binders.push (← `(Parser.Term.bracketedBinderF| {Γ : KicsLean.Scope}))
+      for j in [:k] do
+        binders := binders.push (← `(Parser.Term.bracketedBinderF| {$(as[j]!) : $LT}))
+      for j in [:k] do
+        binders := binders.push (← `(Parser.Term.bracketedBinderF| ($(hs[j]!) : KicsLean.GoodS Γ $(as[j]!))))
+      let t ← appOrConst (mkCIdent lc) (as.map (⟨·.raw⟩))
+      let pf ← appOrConst (mkCIdent (n (`SW ++ short))) (#[(← `(_)), (← `(_))] ++ as.map (⟨·.raw⟩) ++ hs.map (⟨·.raw⟩))
+      let nm := n (short.appendAfter "_good")
+      elabCommand (← `(command| theorem $(mkIdent nm):ident $binders:bracketedBinder* :
+          KicsLean.GoodS Γ $t := $pf))
+      lemmas := lemmas.push nm
+    let errors := (← get).messages.toList.filter (·.severity == .error) |>.length
+    if errors > errors0 then throwError "the goodness lemmas did not elaborate"
+    recordGeneratedProofs (#[`SW.weaken, `instScopeShape, `toRef_sw, `ofRef_sw, `instKnownSW,
+      `embed_sw, `instEmbedSW].map n ++ lemmas)
+    return lemmas
+  catch _ =>
+    setEnv env0
+    modify fun st => { st with messages := msgs0 }
+    return #[]
+
 /-- Connects the lifted type of `t` to the reference `r` (see the module doc). -/
 def connectType (t : Name) (r : RefShape) (ctors : List (Name × Nat)) : CommandElabM Unit :=
   atRoot do
@@ -281,6 +419,7 @@ def connectType (t : Name) (r : RefShape) (ctors : List (Name × Nat)) : Command
       $(mkCIdent um) s ($(id `toRef_mono) ha) ($(id `toRef_mono) hb)))
     monoLemmas := monoLemmas.push (n `unify_mono)
   if (← MonadLog.hasErrors) then return
+  let goodLemmas ← connectGoodness t L r lifted
   recordGenerated (#[`toRef, `ofRef, `toVal, `ofVal, `refMaps, `instNormalize, `instSemantics,
     `instApproxOrder, `instUnify, `instKnown, `instEmbed].map n)
   recordGeneratedProofs (#[`ofRef_toRef, `toRef_ofRef, `ofVal_toVal, `toVal_ofVal, `refIso,
@@ -288,7 +427,7 @@ def connectType (t : Name) (r : RefShape) (ctors : List (Name × Nat)) : Command
     `instMonoTarget, `embed_toRef, `instApproxRefl, `instKnownMono].map n ++ monoLemmas)
   modifyEnv fun env => connectionExt.addEntry env (t, {
     ref := r.ref, val := r.val, toRef := n `toRef, ofRef := n `ofRef, refIso := n `refIso,
-    valIso := n `valIso, approx := n `Approx, monoLemmas })
+    valIso := n `valIso, approx := n `Approx, monoLemmas, goodLemmas })
 
 /-- The suffixes of every declaration `connectType` adds under `T.L`. -/
 def connectionSuffixes : List Name :=
@@ -296,7 +435,9 @@ def connectionSuffixes : List Name :=
    `refMaps, `refIso, `valIso, `instNormalize, `instSemantics, `instApproxOrder, `instUnify,
    `instAgrees, `instCompletes, `instLawfulProbe, `narrow_eq, `toRef_narrow, `Approx,
    `approx_refl, `toRef_mono, `ofRef_mono, `instMonoTarget, `narrow_mono, `unify_mono,
-   `instKnown, `instEmbed, `embed_toRef, `instApproxRefl, `instKnownMono]
+   `instKnown, `instEmbed, `embed_toRef, `instApproxRefl, `instKnownMono, `SW, `instScopeShape,
+   `toRef_sw, `ofRef_sw, `toRef_good, `ofRef_good, `unify_good, `hole_good, `narrow_good,
+   `instKnownSW, `embed_sw, `instEmbedSW]
 
 /-! ## Search without proofs: a generated `Normalize` for unconnected types (TASK-3i I6)
 

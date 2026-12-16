@@ -34,3 +34,5 @@ import KicsLean.Products
 import KicsLean.ProductQueries
 import KicsLean.Capability
 import KicsLean.RigidMono
+import KicsLean.GoodGeneric
+import KicsLean.RigidGood

@@ -1,0 +1,321 @@
+import Cleap.Meta.Evidence
+import Cleap.PreludeProofs
+import KicsLean.Capability
+import KicsLean.RigidGood
+
+/-!
+# Cleap.Meta.Goodness: generated goodness (step E1, E1.3)
+
+Metaprogram module. doc/TASK-E1.md, E1.3; design with Fable's advice (REPORT-E1).
+
+For a lifted function `f.L` whose result type is connected, the generator proves
+
+  `f.L.good : ∀ args Γ, (hypotheses) → KicsLean.GoodS Γ (f.L args)`
+
+where `GoodS Γ t` (`KicsLean/GoodGeneric.lean`) says that `t` is scoped in `Γ` and its guards
+are `GuardOK`: the hypothesis of the search's soundness and completeness theorems (G9, G10).
+The hypotheses are, per argument: `GoodS Γ a` for a connected argument; `KSW G Γ k` (good in
+every larger scope) for a continuation `k : A → R`, with `G` goodness of `A`, or `True` for
+`A = Unit`; nothing for the fuel and the supply.
+
+The proof is syntax-directed (K4), by `cleap_good` over the per-construct lemmas: the generic
+ones (`ensure.L_sw`, `choice2_sw`, the supply's IDs in scope), the generated ones of every
+connected type (`T.L.ctor_good`, `hole_good`, `unify_good`, `toRef_good`, `ofRef_good`) and
+the callees' own `good`. A query `q` (fuel and supply only) also gets
+
+  `q.good : KicsLean.Capability.GoodAtEveryFuel q.L`
+
+through `T.L.toRef_sw` and the reference's `good_iff`; `#logic_capabilities` reports it.
+
+**Scope (this part).** A definition without a match on an argument (a plain lift). Groups
+(match sites and recursive units) are reported as unsupported with that reason. A failure is
+recorded and leaves everything else in place (K11): a missing goodness proof never removes
+`q.R`.
+-/
+
+open Lean Elab Command Meta Term
+
+namespace Cleap.Meta
+
+/-- Goodness proofs: `f.L ↦ f.L.good`. -/
+initialize goodExt : MapExt Name ← registerMapExt `Cleap.Meta.goodExt
+
+/-- Why a lifted function has no goodness proof. -/
+initialize noGoodExt : MapExt String ← registerMapExt `Cleap.Meta.noGoodExt
+
+/-- The connection of a type whose goodness lemmas were generated. -/
+def goodConnection? (env : Environment) (ty : Expr) : Option Connection :=
+  match connectionOfLifted env ty with
+  | some c => if c.goodLemmas.isEmpty then none else some c
+  | none => none
+
+/-- `GoodS Γ t`. -/
+def goodSExpr (Γ t : Expr) : MetaM Expr := do
+  mkAppOptM ``KicsLean.GoodS #[none, none, none, Γ, t]
+
+/-- Whether `ty` is a fuel, a supply or `Unit`: an argument that needs no hypothesis. -/
+def isPlainArg (ty : Expr) : Bool :=
+  ty.isConstOf ``KicsLean.Supply || ty.isConstOf ``Nat || ty.isConstOf ``PUnit ||
+    ty.isConstOf ``Unit
+
+/-- `ty` with `Supply` kept (it is an abbreviation) and anything else in weak head form. -/
+def normArgTy (ty : Expr) : MetaM Expr := do
+  let ty ← instantiateMVars ty
+  if ty.isConstOf ``KicsLean.Supply then pure ty else whnf ty
+
+/-- The goodness of an argument `x` in `Γ`, or `none` when it needs no hypothesis:
+`GoodS Γ x` for a connected argument; for a continuation `x : A₁ → … → Aₙ → R`,
+`∀ Γ', Scope.Sub Γ Γ' → ∀ a₁, (G₁) → … → GoodS Γ' (x a₁ … aₙ)`, good in every larger scope
+(narrowing extends the scope), with `Gᵢ` the goodness of `aᵢ` (none for a `Unit`). Fails with
+a message for a type outside the scope. -/
+def argGood (env : Environment) (Γ x : Expr) : MetaM (Option Expr) := do
+  let ty ← normArgTy (← inferType x)
+  if isPlainArg ty then return none
+  if (goodConnection? env ty).isSome then return some (← goodSExpr Γ x)
+  unless ty.isForall do throwError "goodness: type `{ty}` has no goodness lemmas"
+  forallTelescopeReducing ty fun as r => do
+    let r ← whnf r
+    unless (goodConnection? env r).isSome do
+      throwError "goodness: continuation result type `{r}` has no goodness lemmas"
+    withLocalDeclD `Γ' (mkConst ``KicsLean.Scope) fun Γ' => do
+      withLocalDeclD `hΓ (← mkAppM ``KicsLean.Scope.Sub #[Γ, Γ']) fun hΓ => do
+        let rec go (i : Nat) (bs : Array Expr) : MetaM Expr := do
+          if h : i < as.size then
+            let a := as[i]
+            let aty ← normArgTy (← inferType a)
+            if isPlainArg aty then go (i + 1) bs
+            else if (goodConnection? env aty).isSome then
+              withLocalDeclD (Name.mkSimple s!"ha{i}") (← goodSExpr Γ' a) fun ha =>
+                go (i + 1) (bs.push ha)
+            else throwError "goodness: continuation argument type `{aty}` has no goodness lemmas"
+          else
+            -- Binder order: `Γ'`, `hΓ`, the arguments, then their hypotheses.
+            mkForallFVars (#[Γ', hΓ] ++ as ++ bs) (← goodSExpr Γ' (mkAppN x as))
+        termination_by as.size - i
+        some <$> go 0 #[]
+
+/-- Binds a goodness hypothesis in `Γ` for each of `xs` that needs one, and calls `k` with
+them in order. -/
+def withGoodHyps {α : Type} (env : Environment) (Γ : Expr) (xs : Array Expr)
+    (k : Array Expr → MetaM α) (pre : String := "h") : MetaM α :=
+  let rec go (i : Nat) (hs : Array Expr) : MetaM α := do
+    if h : i < xs.size then
+      match ← argGood env Γ xs[i] with
+      | some hty => withLocalDeclD (Name.mkSimple s!"{pre}{i}") hty fun hx => go (i + 1) (hs.push hx)
+      | none => go (i + 1) hs
+    else k hs
+  termination_by xs.size - i
+  go 0 #[]
+
+/-- The goodness statement of `f : ty`: `∀ args Γ, hyps → GoodS Γ (f args)`. -/
+def goodStmt (env : Environment) (f ty : Expr) : MetaM Expr :=
+  forallTelescopeReducing ty fun xs res => do
+    let res ← whnf res
+    unless (goodConnection? env res).isSome do
+      throwError "goodness: result type `{res}` has no goodness lemmas"
+    withLocalDeclD `Γ (mkConst ``KicsLean.Scope) fun Γ =>
+      withGoodHyps env Γ xs fun hs => do
+        mkForallFVars (xs ++ #[Γ] ++ hs) (← goodSExpr Γ (mkAppN f xs))
+
+/-- The lifted functions that `n`'s value calls (its own units `own` excepted). Fails, naming
+one, when a callee has no goodness proof. -/
+def goodCallees (env : Environment) (n : Name) (own : Array Name := #[]) : MetaM (Array Name) := do
+  let some ci := env.find? n | return #[]
+  let some v := ci.value? | return #[]
+  let lifts := (liftedFunExt.getState env).toList.map (·.2.lift)
+  let isLift (c : Name) := lifts.contains c || (findIn monoExt env c).isSome ||
+    (findIn noEvidenceExt env c).isSome || (findIn goodExt env c).isSome ||
+    (findIn noGoodExt env c).isSome
+  let called := v.getUsedConstants.filter fun c => isLift c && !own.contains c
+  let mut out := #[]
+  for c in called do
+    match findIn goodExt env c with
+    | some g => out := out.push g
+    | none => throwError "it calls `{c}`, which has no goodness proof"
+  return out
+
+/-- The lemmas `cleap_good` may use: the generic ones, every connected type's, the callees'. -/
+def goodLemmaIdents (env : Environment) (callees : Array Name) : Array Ident := Id.run do
+  let mut out : Array Ident := #[
+    mkCIdent ``KicsLean.ensure.L_sw, mkCIdent ``Cleap.choice2_sw, mkCIdent ``Cleap.idAt_inScope,
+    mkCIdent ``KicsLean.supply_inScope, mkCIdent ``KicsLean.GoodS.fail,
+    mkCIdent ``KicsLean.GoodS.cut, mkCIdent ``KicsLean.GoodS.choice,
+    mkCIdent ``KicsLean.GoodS.guard, mkCIdent ``KicsLean.rigid1_good',
+    mkCIdent ``KicsLean.rigid2_good', mkCIdent ``KicsLean.rigidDec_good',
+    mkCIdent ``KicsLean.rigidDec2_good', mkCIdent ``KicsLean.embed_good']
+  for (_, c) in (connectionExt.getState env).toList do
+    out := out ++ c.goodLemmas.map mkCIdent
+  return out ++ callees.map mkCIdent
+
+/-- Distinct identifiers `b0 b1 …` for the first `max` binders of `stmt`: the binders' own
+names can repeat or be inaccessible, and `intro` only needs names. -/
+def freshIdents (stmt : Expr) (max : Nat := 1000000) : Array Ident :=
+  (List.range (binderIdents stmt max).size).toArray.map fun i => mkIdent (Name.mkSimple s!"b{i}")
+
+/-- Goodness of a plain lift `f.L` (no match on an argument), and `q.good` for a query. -/
+def goodPlain (lift : Name) : CommandElabM Unit := do
+  let env ← getEnv
+  let callees ← liftTermElabM <| goodCallees env lift
+  let lemmas := goodLemmaIdents env callees
+  let fc ← liftTermElabM <| mkConstWithLevelParams lift
+  let ty ← liftTermElabM <| inferType fc
+  let stmt ← liftTermElabM <| goodStmt env fc ty
+  let names := freshIdents stmt
+  liftTermElabM <| addTheorem (lift ++ `good) stmt
+    (← `(Parser.Tactic.tacticSeq| intro $names*; simp only [$(mkCIdent lift):ident]; cleap_good [$lemmas,*]))
+  let mut proofs := #[lift ++ `good]
+  modifyEnv fun env => goodExt.addEntry env (lift, lift ++ `good)
+  -- A query: fuel, a supply, nothing else.
+  let (isQuery, res) ← liftTermElabM <| forallTelescopeReducing ty fun xs res => do
+    let tys : Array Expr ← xs.mapM fun x => inferType x
+    return (tys.size == 2 && tys[0]!.isConstOf ``Nat && tys[1]!.isConstOf ``KicsLean.Supply,
+      ← whnf res)
+  if isQuery then
+    let some c := goodConnection? env res | throwError "goodness: no connection for `{res}`"
+    let base := lift.getPrefix
+    let toRefSW := mkCIdent (c.toRef.getPrefix ++ `toRef_sw)
+    let goodIff := mkCIdent (c.ref ++ `good_iff)
+    atRoot <| elabCommand (← `(command|
+      theorem $(mkIdent (base ++ `good)):ident :
+          KicsLean.Capability.GoodAtEveryFuel $(mkCIdent lift) :=
+        fun n => ($goodIff).2 ($toRefSW ($(mkCIdent (lift ++ `good)) n KicsLean.Supply.root []))))
+    proofs := proofs.push (base ++ `good)
+  recordGeneratedProofs proofs
+
+/-- Goodness of a group of units `units` (each with `u.G` and `u.L`), as `evidenceGroup` does
+monotonicity: (1) all bodies at once by induction on the scrutinee's scope predicate `T.L.SW`,
+with the continuations' hypotheses after it, since the scope grows under a choice; (2) the
+projections `u.G.good`; (3) the fuel wrappers by induction on the fuel; (4) `u.L.good`. -/
+def goodGroup (units : Array Name) : CommandElabM Unit := do
+  let env ← getEnv
+  let m := units.size
+  let gNames := units.map (· ++ `G)
+  let lNames := units.map (· ++ `L)
+  let mut callees : Array Name := #[]
+  for g in gNames do callees := callees ++ (← liftTermElabM <| goodCallees env g lNames)
+  let lemmas := goodLemmaIdents env callees
+  let close ← `(tactic| cleap_good [$lemmas,*])
+  let gIds := gNames.map mkCIdent
+  let g0 ← liftTermElabM <| mkConstWithLevelParams gNames[0]!
+  -- 1. The bodies.
+  let (groupStmt, nCommon) ← liftTermElabM do
+    forallTelescopeReducing (← inferType g0) fun xs _ => do
+      let nCommon := m + 1
+      unless nCommon < xs.size do throwError "unexpected unit shape"
+      let common := xs[:nCommon].toArray
+      let scrTy ← whnf (← inferType xs.back!)
+      let some c := goodConnection? env scrTy
+        | throwError "goodness: scrutinee type `{scrTy}` has no goodness lemmas"
+      let swName := c.toRef.getPrefix ++ `SW
+      withLocalDeclD `Γ (mkConst ``KicsLean.Scope) fun Γ => withLocalDeclD `x scrTy fun x => do
+        withLocalDeclD `hx (mkApp3 (mkConst swName) (mkConst ``KicsLean.GuardOK) Γ x) fun hx => do
+          withGoodHyps (pre := "hc") env Γ common fun chs => do
+            let conj ← gNames.mapM fun g => do
+              let gc ← mkConstWithLevelParams g
+              let tyj ← instantiateForall (← inferType gc) common
+              forallTelescopeReducing tyj fun ps _ => do
+                let params := ps.pop
+                withGoodHyps (pre := "hp") env Γ params fun phs => do
+                  mkForallFVars (params ++ phs) (← goodSExpr Γ (mkAppN gc (common ++ params ++ #[x])))
+            return (← mkForallFVars (common ++ #[Γ, x, hx] ++ chs) (mkAnds conj.toList), nCommon)
+  let unfoldG ← unfoldTac gIds
+  let groupName := units[0]! ++ `G_good_all
+  let names := freshIdents groupStmt (nCommon + 3)
+  let hxId := names.back!
+  liftTermElabM <| addTheorem groupName groupStmt (← `(Parser.Tactic.tacticSeq|
+    intro $names*
+    induction $hxId:ident <;> intros <;> cleap_split_ands <;> $unfoldG:tactic <;> and_intros <;>
+      intros <;> $close:tactic))
+  let mut proofs := #[groupName]
+  -- 2. The projections `u.G.good`: common values, `Γ x hx`, common hypotheses, then the
+  -- unit's parameters and theirs, in the order of the group statement.
+  for j in [:m] do
+    let gc ← liftTermElabM <| mkConstWithLevelParams gNames[j]!
+    let stmt ← liftTermElabM do
+      forallTelescopeReducing (← inferType gc) fun xs _ => do
+        let common := xs[:nCommon].toArray
+        let params := xs[nCommon:xs.size - 1].toArray
+        let x := xs.back!
+        let some c := goodConnection? env (← whnf (← inferType x))
+          | throwError "goodness: no scope predicate"
+        let swName := c.toRef.getPrefix ++ `SW
+        withLocalDeclD `Γ (mkConst ``KicsLean.Scope) fun Γ => do
+          withLocalDeclD `hx (mkApp3 (mkConst swName) (mkConst ``KicsLean.GuardOK) Γ x) fun hx => do
+            withGoodHyps (pre := "hc") env Γ common fun chs =>
+              withGoodHyps (pre := "hp") env Γ params fun phs => do
+              mkForallFVars (common ++ #[Γ, x, hx] ++ chs ++ params ++ phs)
+                (← goodSExpr Γ (mkAppN gc xs))
+    let ns := freshIdents stmt
+    -- The group conclusion's `j`-th conjunct takes the parameters and their hypotheses.
+    let headCount := (← liftTermElabM do
+      forallTelescopeReducing groupStmt fun ys _ => pure ys.size)
+    let headNs := ns[:headCount].toArray
+    let restNs := ns[headCount:].toArray
+    let app ← `($(mkCIdent groupName) $(headNs.map (⟨·.raw⟩))*)
+    let pr ← projTerm app j m
+    let body ← if restNs.isEmpty then pure pr else `($pr $(restNs.map (⟨·.raw⟩))*)
+    liftTermElabM <| addTheorem (gNames[j]! ++ `good) stmt
+      (← `(Parser.Tactic.tacticSeq| intro $ns*; exact $body))
+    proofs := proofs.push (gNames[j]! ++ `good)
+  -- 3. The fuel wrappers, by induction on the fuel.
+  let gGoods := gNames.map fun g => mkCIdent (g ++ `good)
+  let closeL ← `(tactic| cleap_good [$(lemmas ++ gGoods),*])
+  let lIds := lNames.map mkCIdent
+  let lStmt ← liftTermElabM do
+    withLocalDeclD `n (mkConst ``Nat) fun n => do
+      let conj ← lNames.mapM fun l => do
+        let lc ← mkConstWithLevelParams l
+        let rest ← instantiateForall (← inferType lc) #[n]
+        -- `goodStmt` of `l n`, a function of the remaining arguments.
+        goodStmt env (mkApp lc n) rest
+      mkForallFVars #[n] (mkAnds conj.toList)
+  let unfoldL ← unfoldTac lIds
+  let lName := units[0]! ++ `L_good_all
+  let nId := mkIdent `n
+  let ihId := mkIdent `ih
+  liftTermElabM <| addTheorem lName lStmt (← `(Parser.Tactic.tacticSeq|
+    intro $nId:ident
+    induction $nId:ident with
+    | zero => and_intros <;> intros <;> $unfoldL:tactic <;> $closeL:tactic
+    | succ $nId:ident $ihId:ident =>
+      cleap_split_ands
+      and_intros <;> intros <;> $unfoldL:tactic <;> $closeL:tactic))
+  proofs := proofs.push lName
+  -- 4. The projections `u.L.good`, in `goodStmt`'s order.
+  for j in [:m] do
+    let lc ← liftTermElabM <| mkConstWithLevelParams lNames[j]!
+    let stmt ← liftTermElabM do goodStmt env lc (← inferType lc)
+    let ns := freshIdents stmt
+    let pr ← projTerm (← `($(mkCIdent lName) $(ns[0]!))) j m
+    let restNs := ns[1:].toArray
+    let body ← if restNs.isEmpty then pure pr else `($pr $(restNs.map (⟨·.raw⟩))*)
+    liftTermElabM <| addTheorem (lNames[j]! ++ `good) stmt
+      (← `(Parser.Tactic.tacticSeq| intro $ns*; exact $body))
+    proofs := proofs.push (lNames[j]! ++ `good)
+  recordGeneratedProofs proofs
+  for l in lNames do
+    modifyEnv fun env => goodExt.addEntry env (l, l ++ `good)
+
+/-- Tries to emit goodness for a lifted group (as `emitEvidence`, which runs first). A failure
+is recorded for every unit and changes nothing else (K11). -/
+def emitGoodness (units : Array Name) (plain : Option Name) (lifts : Array Name) :
+    CommandElabM Unit := do
+  let env0 ← getEnv
+  let msgs0 := (← get).messages
+  let hadErrors ← MonadLog.hasErrors
+  let record (msg : String) : CommandElabM Unit :=
+    for p in lifts ++ units.map (· ++ `L) do
+      modifyEnv fun env => noGoodExt.addEntry env (p, msg)
+  try
+    match plain with
+    | some l => goodPlain l
+    | none => goodGroup units
+    if !hadErrors && (← MonadLog.hasErrors) then
+      throwError "the goodness proof did not elaborate"
+  catch e =>
+    let msg ← (← addMessageContext e.toMessageData).toString
+    setEnv env0
+    modify fun st => { st with messages := msgs0 }
+    record msg
+
+end Cleap.Meta
