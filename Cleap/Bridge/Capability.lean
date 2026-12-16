@@ -35,10 +35,21 @@ theorem e3_source : SourceLevel Source.Examples.e3 enc (ofConst e3.L) := p3
 @[logic_capability e5 source]
 theorem e5_source : SourceLevel SourceTrees.e5m enc (ofConst e5.L) := p4
 
--- `iterates` is unsupported: a generated case function takes `Unit → Bit.L` continuations,
--- which the generator's monotonicity proofs don't cover yet (doc/TASK-E1.md, E1.1).
-/-- info: Cleap.Bridge.e1b: iterates unsupported, good unsupported, exact unsupported, source proved -/
+-- `iterates` is proved since E1.1 (T2): before it, a definition with nested match sites got
+-- evidence for its innermost site only.
+/-- info: Cleap.Bridge.e1b: iterates proved, good unsupported, exact unsupported, source proved -/
 #guard_msgs in #logic_outcomes e1b
+
+-- T2: the bundle of S2's sharing query exists, and the search exhausts.
+#guard (e1b.R.search 4).flags.exhaustive
+
+-- `e1p` shares through a pair, and `Prod.L` is not connected to the runtime (sort-safe
+-- products are R2's; their monotonicity is not in E1's scope), so its match site has no
+-- evidence, and the reason now reaches the caller.
+/-- info: Cleap.Bridge.e1p.L has no evidence: it calls `Cleap.Bridge.e1p.M1.L`, which has no evidence -/
+#guard_msgs in #logic_evidence e1p.L
+/-- info: Cleap.Bridge.e1p.M1.L has no evidence: type `Prod.L Cleap.Bridge.Bit.L Cleap.Bridge.Bit.L` is not connected to the runtime -/
+#guard_msgs in #logic_evidence e1p.M1.L
 
 /-- info: Cleap.Bridge.e3: iterates unsupported, good unsupported, exact unsupported, source proved -/
 #guard_msgs in #logic_outcomes e3

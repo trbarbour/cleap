@@ -1,5 +1,6 @@
 import Cleap.Meta.Types
 import KicsLean.MonoGeneric
+import KicsLean.RigidMono
 
 /-!
 # Cleap.Meta.Connect: generated types on the verified runtime (TASK-3i I1, decision J1)
@@ -240,6 +241,13 @@ def connectType (t : Name) (r : RefShape) (ctors : List (Name × Nat)) : Command
   elabCommand (← `(command| theorem $(mkIdent (n `ofRef_mono)):ident {a b : $RT} ($h : $rA a b) :
       $(id `Approx) ($(id `ofRef) a) ($(id `ofRef) b) := by
     induction $h:ident <;> simp only [$(id `ofRef):ident] <;> constructor <;> assumption))
+  -- Monotonicity of tier 2 calls (TASK-E1, E1.1): reflexivity of the order, and law A2 of
+  -- `known` by transport from the reference's, through `toRef_mono`.
+  elabCommand (← `(command| instance $(mkIdent (n `instApproxRefl)):ident : KicsLean.ApproxRefl $LT :=
+    ⟨$(id `approx_refl)⟩))
+  elabCommand (← `(command| instance $(mkIdent (n `instKnownMono)):ident : KicsLean.KnownMono $LT $TT :=
+    ⟨fun hnm hx hk => KicsLean.KnownMono.known_mono (L := $RT) hnm ($(id `toRef_mono) hx)
+      (fun _ => hk _)⟩))
   elabCommand (← `(command| instance $(mkIdent (n `instLawfulProbe)):ident : KicsLean.LawfulProbe $LT :=
     KicsLean.Transport.lawfulProbeOf $(id `refIso) $(id `Approx) $(id `toRef_mono)))
   elabCommand (← `(command| instance $(mkIdent (n `instMonoTarget)):ident : KicsLean.MonoTarget $LT :=
@@ -277,7 +285,7 @@ def connectType (t : Name) (r : RefShape) (ctors : List (Name × Nat)) : Command
     `instApproxOrder, `instUnify, `instKnown, `instEmbed].map n)
   recordGeneratedProofs (#[`ofRef_toRef, `toRef_ofRef, `ofVal_toVal, `toVal_ofVal, `refIso,
     `valIso, `instAgrees, `instCompletes, `instLawfulProbe, `narrow_eq, `toRef_narrow,
-    `instMonoTarget, `embed_toRef].map n ++ monoLemmas)
+    `instMonoTarget, `embed_toRef, `instApproxRefl, `instKnownMono].map n ++ monoLemmas)
   modifyEnv fun env => connectionExt.addEntry env (t, {
     ref := r.ref, val := r.val, toRef := n `toRef, ofRef := n `ofRef, refIso := n `refIso,
     valIso := n `valIso, approx := n `Approx, monoLemmas })
@@ -288,7 +296,7 @@ def connectionSuffixes : List Name :=
    `refMaps, `refIso, `valIso, `instNormalize, `instSemantics, `instApproxOrder, `instUnify,
    `instAgrees, `instCompletes, `instLawfulProbe, `narrow_eq, `toRef_narrow, `Approx,
    `approx_refl, `toRef_mono, `ofRef_mono, `instMonoTarget, `narrow_mono, `unify_mono,
-   `instKnown, `instEmbed, `embed_toRef]
+   `instKnown, `instEmbed, `embed_toRef, `instApproxRefl, `instKnownMono]
 
 /-! ## Search without proofs: a generated `Normalize` for unconnected types (TASK-3i I6)
 

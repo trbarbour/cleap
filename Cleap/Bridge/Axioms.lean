@@ -47,7 +47,7 @@ namespace Cleap.Bridge
 /-- info: 'Cleap.Bridge.ExtractTests.p1_decl' depends on axioms: [propext] -/
 #guard_msgs in #print axioms ExtractTests.p1_decl
 
-/-- info: audit: 69 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 69 none; 26 generated proofs, structural, executable, profiles: 16 none, 10 propext + Quot.sound -/
+/-- info: audit: 69 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 69 none; 78 generated proofs, structural, executable, profiles: 67 none, 11 propext + Quot.sound -/
 #guard_msgs in
 #audit_generated
 
