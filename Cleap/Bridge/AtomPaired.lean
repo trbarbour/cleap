@@ -244,6 +244,30 @@ theorem branch_value {σ : Valuation} {n : Nat} {s : KicsLean.Supply} {rel : Kic
   | fail => rw [ha] at h; cases h
   | cut => rw [ha] at h; cases h
 
+/-- **Exactness for every valuation** (the tagged form of `two_exact`, which checks a grid): the
+program gives a value only on the first branch with `x = 0`, returning 0, or on the second with
+`x = 1`, returning 3. The crossed assignments give nothing. -/
+theorem two_exact_all (n : Nat) (σ : Valuation) (v : Nat)
+    (h : KicsLean.N.L.semA σ (twoP n KicsLean.Supply.root) = .value v) :
+    ∃ m : Nat, KicsLean.N.L.decode (σ (.prog [0])) = some m ∧
+      ((choose σ (.prog [3]) [0, 0] = some 0 ∧ m = 0 ∧ v = 0) ∨
+        (choose σ (.prog [3]) [0, 0] = some 1 ∧ m = 1 ∧ v = 3)) := by
+  rw [twoP_semA] at h
+  rcases hq : choose σ (.prog [3]) [0, 0] with _ | _ | _ | q
+  · rw [hq] at h; cases h
+  · rw [hq] at h
+    obtain ⟨m, hd, hr, hv⟩ := branch_value h
+    have hr' := of_decide_eq_true hr
+    simp only [KicsLean.N.L.semA, hd, KicsLean.Sem.ofOption, KicsLean.Sem.value.injEq] at hv
+    exact ⟨m, hd, .inl ⟨rfl, by omega, by omega⟩⟩
+  · rw [hq] at h
+    obtain ⟨m, hd, hr, hv⟩ := branch_value h
+    have hr' := of_decide_eq_true hr
+    simp only [KicsLean.N.L.semA, hd, KicsLean.Sem.ofOption, KicsLean.Sem.map] at hv
+    simp at hv
+    exact ⟨m, hd, .inr ⟨rfl, by omega, by omega⟩⟩
+  · rw [hq] at h; cases h
+
 /-- **The program answers exactly 0 and 3 under the joint denotation.** -/
 theorem two_answersA (b : Nat) : answersA ctxTwo twoP b ↔ b = 0 ∨ b = 3 := by
   constructor
@@ -306,6 +330,8 @@ example : Tm [] .nat := source% nonVar
 #guard_msgs in #print axioms two_paired
 /-- info: 'Cleap.Bridge.AtomPaired.flipped_unpaired' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms flipped_unpaired
+/-- info: 'Cleap.Bridge.AtomPaired.two_exact_all' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms two_exact_all
 /-- info: 'Cleap.Bridge.AtomPaired.x1_two' does not depend on any axioms -/
 #guard_msgs in #print axioms x1_two
 

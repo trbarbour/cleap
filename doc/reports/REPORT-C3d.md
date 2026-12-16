@@ -16,7 +16,7 @@ Part 1, in Fable's stop order.
 | Evidence for the generator | `linAtom_good` (propext), `linAtom_typed`, `linAtom_mono` (none) | |
 | Surface, macro, lifter | `atom!` in `Logic.Surface`; `Logic.atom` in `Lift.lean` | |
 | Validation cases | `Cleap/Tests/AtomSurface.lean` | |
-| `twoGuards_exact` as a theorem for all valuations | Not done: checked on a grid of valuations (`two_exact`) | |
+| `twoGuards_exact` as a theorem for all valuations | `two_exact_all` (`Cleap/Bridge/AtomPaired.lean`, tagged by branch and `x`); the grid check `two_exact` stays as a regression | pQ |
 
 pQ = `[propext, Quot.sound]`.
 
@@ -69,4 +69,3 @@ Not edited here.
 ## 5. Open
 
 - A general theorem that `source%` of any `atom!` program is paired (here one program and one mutant, by hand), and `answersA` with a generated sort context (P1).
-- `twoGuards_exact` for all valuations (here a grid check).
