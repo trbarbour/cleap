@@ -26,7 +26,7 @@ On 16 December, the reports of steps R1, A1, S1, S2, R2, E1, F1 and the first sl
 
 ## Requirements
 
-Twenty-two requirements; every decision later in the doc names the ones it serves. L1–L12 come from the objective. L13–L22 come from Astra's [architecture principles](https://github.com/trbarbour/cleap/blob/main/doc/ARCHITECTURE.md), adopted on 15 December, some of them reworded. A part marked *target* is not yet met; the [adoption plan](https://github.com/trbarbour/cleap/blob/main/doc/ADOPTION.md) and the prototype plan say how it will be.
+Twenty-three requirements. Each decision below names the requirements it serves. L23 governs how we choose and revisit those decisions. L1–L12 come from the objective. L13–L22 come from Astra's [architecture principles](https://github.com/trbarbour/cleap/blob/main/doc/ARCHITECTURE.md), adopted on 15 December, some of them reworded. A part marked *target* is not yet met; the [adoption plan](https://github.com/trbarbour/cleap/blob/main/doc/ADOPTION.md) and the prototype plan say how it will be.
 
 | Id | Requirement | Source |
 | --- | --- | --- |
@@ -52,6 +52,7 @@ Twenty-two requirements; every decision later in the doc names the ones it serve
 | L20 | **Auditable assumptions.** Every verified claim reports its transitive axioms and the plain functions it calls rigidly. No registration or import order can hide a dependency. *Status (A1):* met by the three-part audit (D29). | ADOPTION A1 |
 | L21 | **Representation independence.** A data structure is specified by its observations: a map by lookup, a constraint by its models, an answer by its instances. Client theorems use only that specification, so a representation can be replaced without re-proving its clients. | D11; ARCHITECTURE §4 |
 | L22 | **Explicit proof obligations.** Each capability a query offers (D32) is a fixed statement, which generated lemmas, other automation or a hand-written proof may discharge. A failed or timed-out proof is reported as a missing capability, never as evidence of falsity. *Status (E1):* `#logic_capabilities` reports each capability with its outcome kind, rigid callees and axioms. | REPORT-3i finding 7; ARCHITECTURE §8 |
+| L23 | **Architectural integrity.** For significant decisions, ask “If we were designing CLeaP from scratch today, knowing what we know now, what would we choose and why?” Compare viable alternatives for semantic correctness, mathematical fit, simplicity, compositionality, extensibility and long-term maintenance. Expediency alone cannot justify the design. Give past effort no weight. Record the preferred design separately from the migration plan. Revisit earlier decisions when their assumptions change or when substantially revising the affected component. | [ARCHITECTURE §9](ARCHITECTURE.md#9-architectural-integrity) · [C3 question 2](REVIEW-55-61.md#applying-l23-to-c3-and-earlier-decisions) |
 
 ## Meaning
 

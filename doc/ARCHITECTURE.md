@@ -1,6 +1,6 @@
 # CLeaP architecture principles
 
-15 December 2026 · Proposed supplement to [DESIGN.md](DESIGN.md) · [Adoption plan and acceptance tests](ADOPTION.md)
+15 December 2026 · Updated 16 December for L23 · Supplement to [DESIGN.md](DESIGN.md) · [Adoption plan and acceptance tests](ADOPTION.md)
 
 **A CLeaP program describes a relation. A run spends a finite budget finding evidence about that relation.** A successful run may represent infinitely many solutions. An unsuccessful run can establish impossibility only if it carries an adequate completeness argument.
 
@@ -8,9 +8,9 @@ Consider a query with fresh Peano numbers `x` and `y`, the constraint `x =:= suc
 
 ## How to use this guide
 
-Keep [L1–L12](DESIGN.md#requirements). The following proposed additions state design obligations. Their numbers are used here for discussion until adopted in DESIGN and [TRACE](TRACE.md). They do not describe the present level of verification. The [Step 3i report](reports/REPORT-3i.md) records the implementation baseline.
+Keep [L1–L12](DESIGN.md#requirements). The following obligations are summarised here for review. See [DESIGN](DESIGN.md#requirements) for the requirements and [TRACE](TRACE.md) for evidence. They do not describe the present level of verification. The [Step 3i report](reports/REPORT-3i.md) records the implementation baseline.
 
-| ID | Proposed requirement | Review question |
+| ID | Requirement | Review question |
 | --- | --- | --- |
 | L13 | Constructive core and explicit computational witnesses | What executable object supplies the witness, decision or bound? |
 | L14 | Preservation of scope, sorts and state validity | Which theorem prevents two incompatible demands on the same hole? |
@@ -22,6 +22,7 @@ Keep [L1–L12](DESIGN.md#requirements). The following proposed additions state 
 | L20 | Auditable assumptions | What must a user trust to accept this particular result? |
 | L21 | Representation independence | Which laws let us replace a data structure or algorithm? |
 | L22 | Explicit proof obligations | Can another prover or a human supply the same evidence? |
+| L23 | [Architectural integrity](#9-architectural-integrity) | What would we choose today if we were starting from scratch, and why? |
 
 ## 1. Give the source a meaning before choosing an algorithm
 
@@ -181,6 +182,26 @@ A contributor should be able to answer the following in a PR.
 Allow proof obligations to be discharged by generated lemmas, other automation or explicit proofs. Distinguish a checked proof, an unsupported feature, exhausted proof resources, an internal error and a checked counterexample. Never turn a tactic timeout into evidence of falsity. Require named release examples to retain their promised capabilities under CI.
 
 Defer wholesale dependent indexing, a universal raw term encoding, arbitrary dependent logic variables, unbounded evaluation in the total core and formalisation of all Lean elaboration. Adopt a more complex abstraction when a concrete example and its proof obligations demonstrate the benefit.
+
+## 9. Architectural integrity
+
+For a significant decision about semantics, representation, a public interface or a proof obligation, include the following thought experiment in the decision record.
+
+> If we were designing CLeaP from scratch today, knowing what we know now, what would we choose and why?
+
+Keep the requirements, counterexamples, measurements and lessons learned. Imagine that no implementation or proof has yet been written. Include the current design among the candidates. A useful answer identifies a case that distinguishes them and says which invariant, observation or cost decides the issue. A few sentences usually suffice.
+
+**Choose the design.** Rule out violations of the semantics and required guarantees. Compare the remaining alternatives on mathematical fit, conceptual simplicity, compositionality, extensibility and long-term maintenance. Include real constraints such as bounded resources and promised compatibility. Apply the same criteria to each alternative. A smaller diff, fewer proofs to edit or an earlier milestone cannot by themselves justify an architecture. Past investment carries no weight.
+
+**Learn from the proofs.** When a proof breaks, ask whether its statement is still true. A counterexample to an old premise is a design finding. A proof that now needs unrelated hypotheses in every case may reveal a poor abstraction. The ongoing burden of those hypotheses matters even if the initial rewrite is easy. Conversely, replacing many proofs once may buy a simpler invariant for every future extension.
+
+**Plan the transition.** Record the preferred design first. Then assess future migration work, regression risk and how to preserve guarantees at each step. If a real constraint forces an interim compromise, name the constraint, its consequences, the limits on what can be claimed, and a concrete trigger for removal or reconsideration. No interim step may claim a guarantee it cannot support.
+
+### Retrospective application
+
+Apply L23 to earlier decisions as their assumptions change or the affected component undergoes substantial revision. Start with decisions implicated by known counterexamples or imminent work. Reopen a known correctness issue immediately. A routine edit need not trigger a review of the entire system.
+
+For each decision revisited, record the original assumption, the evidence now available, and whether to retain, revise or retire the choice. Link the outcome to the decision and its evidence in [TRACE](TRACE.md). If the earlier reasoning rested only on convenience, supply an independent justification or reopen the choice. The exercise can vindicate an existing design. See [the C3 review](REVIEW-55-61.md#applying-l23-to-c3-and-earlier-decisions) for examples.
 
 ## Further reading
 
