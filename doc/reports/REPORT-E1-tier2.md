@@ -15,7 +15,7 @@ Parts E1.5 and E1.6 ran in a thread of their own, in parallel with E1.1–E1.4 (
 
 **Pinned axioms.** `d62_embed` and `dCoin_generic`: none. `idFree_never_exhaustive` (and the generic `searchAt_known_hole_not_exhaustive`): `propext`, `Quot.sound`. Within L13.
 
-**Pinned counts changed deliberately.** `usePred` in `Cleap/Tests/Rigid.lean` (RK6) was a refusal ("decidable preconditions have no surface yet") and is now accepted, with answer `0`. It adds one generated declaration, so the audit pins move from 107 to 108 (`Cleap/Tests/SumTo.lean`) and from 509 to 510 (`Cleap/Tests/Audit.lean`), all with the `none` profile.
+**Pinned counts changed deliberately.** `usePred` in `Cleap/Tests/Rigid.lean` (RK6) was a refusal ("decidable preconditions have no surface yet") and is now accepted, with answer `0`. It adds one generated declaration and, after E1.1 (PR 48), one generated proof (`usePred.R`), so the audit pins move to 108 declarations and 102 proofs (`Cleap/Tests/SumTo.lean`) and to 510 declarations and 332 proofs (`Cleap/Tests/Audit.lean`).
 
 **Checks.** `lake build --wfail`, `lake test` (audit: no violations, R9: no `Classical.choice`), and every script in `doc/CHECKS.md` pass. `KicsLean/Grounding.lean` joins the migrated list of `scripts/check-classical.sh`.
 
@@ -67,5 +67,5 @@ Tier 2 makes its arguments known left to right. `firstN failed (free)` fails bef
 
 - A proof term over `h` in the then branch (`if h : b ≠ 0 then div a b (pos_of_ne h)`): would need the emitted `f` to be a lambda over source types; refused for now.
 - The general `if h :` lift (D21's `Decidable p` to lifted `Bool`).
-- Evidence (`q.R`) for queries with `rigidDec` comes from E1.1's registration of the monotonicity lemmas; this work adds no evidence of its own.
+- Evidence (`q.R`) for queries with `rigidDec` comes from E1.1's `rigidDec_mono'` (PR 48): `dCoin.R`, `dShared.R`, `pFree.R` exist and are pinned, `dCoin.R.search 8` is exhaustive. Queries that take no supply (`d62`) get no `R`, by the generator's existing rule.
 - `pp.explicit` in the instance-mismatch message.

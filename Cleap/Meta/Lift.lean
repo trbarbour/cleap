@@ -787,7 +787,9 @@ partial def genGroup (g : LGroup) (mainCount : Nat) : LiftM Unit := do
     units := units ++ (← planUnit g.members units[i])
     i := i + 1
   let g := { g with units }
-  modify fun st => { st with groupUnits := units.map (·.name) }
+  let names := units.map (·.name)
+  modify fun st => if mainCount == 0 then { st with siteGroups := st.siteGroups.push names }
+    else { st with mainGroup? := some names }
   let ks ← units.mapM fun _ => freshIdent `k
   let lvl ← freshIdent `lvl
   let s ← freshIdent `s
@@ -1042,10 +1044,14 @@ def liftGroup (src : Name) : CommandElabM Bool := do
   for e in entries do
     modifyEnv fun env => liftedFunExt.addEntry env e
   recordGenerated st.generated
-  -- Refinement evidence (TASK-3i I3, J2); a group outside its scope gets none.
+  -- Refinement evidence (TASK-3i I3, J2); a group outside its scope gets none. Every group
+  -- gets its attempt, callees first: the match sites (innermost first), then the main group
+  -- or the plain lift (step E1.1; before it, only the last group generated was attempted).
   let lifts := entries.map (·.2.lift)
-  if st.groupUnits.isEmpty then emitEvidence #[] lifts[0]? lifts
-  else emitEvidence st.groupUnits none lifts
+  for g in st.siteGroups.reverse do emitEvidence g none (g.map (· ++ `L))
+  match st.mainGroup? with
+  | some g => emitEvidence g none lifts
+  | none => emitEvidence #[] lifts[0]? lifts
   return true
 
 end Cleap.Meta

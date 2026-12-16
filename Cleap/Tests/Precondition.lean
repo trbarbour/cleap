@@ -169,6 +169,17 @@ theorem dCoin_generic (k : Nat) (s : KicsLean.Supply) :
 /-- info: 'Cleap.Tests.Precondition.dCoin_generic' does not depend on any axioms -/
 #guard_msgs in #print axioms dCoin_generic
 
+/-! ## Evidence: with E1.1's `rigidDec_mono'`, the queries with a supply get `R`
+
+`d62` and `d62i` take no supply and get no `R`; that is the generator's rule for such
+queries, not something about preconditions. -/
+
+example : KicsLean.Refining N.L := dCoin.R
+example : KicsLean.Refining N.L := dShared.R
+example : KicsLean.Refining N.L := pFree.R
+#guard (dCoin.R.search 8).flags.exhaustive
+#guard !(pFree.R.search 8).flags.exhaustive
+
 /-! ## T6g: refusals -/
 
 /-- A precondition that is not the callee's last argument. -/

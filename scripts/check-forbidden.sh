@@ -27,6 +27,7 @@ exempt=(
   'Cleap/Meta/Connect.lean'
   'Cleap/Meta/Evidence.lean'
   'Cleap/Meta/Lift.lean'
+  'Cleap/Meta/MonoTac.lean'
   'Cleap/Meta/Names.lean'
   'Cleap/Meta/Plan.lean'
   'Cleap/Meta/Surface.lean'
