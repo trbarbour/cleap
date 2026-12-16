@@ -19,7 +19,7 @@ Out of scope: capsules inside logic code, outer links with certified projection 
 | P2 | When decided | Only when the inner `Refining.search` reports exhaustive and every reported answer reads as a ground value (`GroundRead`). Otherwise the capsule is `undecided`, never an incomplete collection (D24). |
 | P3 | Ground reading | `GroundRead.read a = some v → ∀ σ, Instance σ a v`. A residual answer such as `positive`'s `succ y` doesn't read, so the capsule is undecided (presence needs a witness, D36). |
 | P4 | Multiplicity | The bag keeps the reported answers' multiplicity, but C2a exposes no eliminator that sees it. |
-| P5 | Fold law | Deferred to C2b. DESIGN D33 states commutativity and associativity for a binary reduction. Fable advised right-commutativity, `f (f b x) y = f (f b y) x`, for a fold with a seed. C2b records which one it uses. |
+| P5 | Fold law | Resolved in C2b as agreement, not conflict: `fold` takes right-commutativity, `f (f b x) y = f (f b y) x`, the law for a left fold with a seed; DESIGN D33's commutativity and associativity for a binary reduction implies it (`rightComm_of`), and `reduce` is the corollary. |
 
 ## Theorems (C2a)
 
@@ -33,3 +33,22 @@ Out of scope: capsules inside logic code, outer links with certified projection 
 ## Tests (C2a)
 
 `zero` and `zero <|> zero`; swapped arms give the same capsule; a repeated round; an unfinished inner search is undecided at every fuel; a budget cut; a residual answer is undecided though exhaustive; an outer choice at the query level gives one capsule per arm.
+
+## C2b: counts and folds (done)
+
+Design advice from Fable (no escalation): a static gate rather than a run-time check; a counted bag that only the gated constructor can produce; right-commutativity as the fold law; real pairs for the table's pair rows; stability of the bag, counts included, across fuel.
+
+| # | Decision |
+| --- | --- |
+| G1 | `VarFree P := ∀ n, HoleFree.holeFree (P.run n Supply.root)`: every run is built without holes and guards. `HoleFree` has instances for the runtime's `N.L` and `Pair.L`; tests give one for the generated Peano type. A map-based check would be unsound: choice and hole IDs share one namespace. |
+| G2 | `CountedBag β` wraps a `Bag β` with a private constructor. The only producer is `capsuleCounted P (h : VarFree P) k budget`. `size`, `count`, `fold`, `reduce` exist only on `CountedBag`, so C2a's `capsule` has no count to call. |
+| G3 | A count is the number of answers of the exhaustive inner search with that value. The search reports each decision path once (D23); without variables a path is a selection of arms of the demanded choices. |
+| G4 | Stability across fuel is required for the bag, counts included, at a fixed budget, for the actual schedule `rounds`. |
+
+| Id | Statement |
+| --- | --- |
+| C5 | `CountedBag.count_pos_iff`, `CountedBag.size_eq_zero_iff`, `forget_capsuleCounted`: counts cohere with membership and emptiness, and forgetting them gives C2a's capsule |
+| C6 | `capsuleCounted_stable`, `capsule_stable`: a decided capsule is the same bag at every larger fuel |
+| C7 | `perm_foldl`, `rightComm_of`: the fold law and D33's special case |
+
+Tests (`Cleap/Tests/CapsuleCount.lean`): the five rows of REVIEW-39-53 §5 (1, 2, 1, 2, 4), a shared choice with equal arms (2), replay at larger fuel, an outer choice (one family per arm, not multiplied), counts, size, `reduce` and a right-commutative fold on one capsule, and the gate refusing `zero1`, which has a variable.
