@@ -20,8 +20,8 @@ transport for connected types, and `KicsLean.Embed` is the generated `T.L.embed`
 * RK7: implicit and instance arguments: the ones generated code finds run; others are
   refused, not replaced (an instance other than the default, an implicit value the types
   don't determine).
-* RK6: refusals: a proof argument (a decidable precondition has no surface yet), more than
-  three value arguments, and a type that isn't connected.
+* RK6: refusals: more than three value arguments, and a type that isn't connected. A proof
+  argument, once refused, is now a checked precondition (TASK-E1 E1.5).
 -/
 
 namespace Cleap.Tests.Rigid
@@ -113,10 +113,10 @@ def predN (a : N) (_h : a ≠ .zero) : N := match a with
   | .zero => .zero
   | .succ m => m
 
-/--
-error: logic: `Cleap.Tests.Rigid.predN` is called rigidly (tier 2), but it takes a proof argument (decidable preconditions have no surface yet)
--/
-#guard_msgs in @[logic] def usePred : N := predN (.succ .zero) (fun h => N.noConfusion h)
+/-- Once refused here; since TASK-E1 E1.5 a decidable precondition is checked at run time
+(`rigidDec`) and the source proof is erased. See `Cleap/Tests/Precondition.lean` (T6). -/
+@[logic] def usePred : N := predN (.succ .zero) (fun h => N.noConfusion h)
+#guard answersAre (usePred.L 4) [n 0]
 
 def add4 (a b c d : N) : N := addR a (addR b (addR c d))
 

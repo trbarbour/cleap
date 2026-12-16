@@ -19,6 +19,9 @@ import Cleap.Tests.SearchDiff
 import Cleap.Tests.Rigid
 import Cleap.Tests.Witness
 import Cleap.Tests.Combinations
+import Cleap.Tests.Precondition
+import Cleap.Tests.RigidInstances
+import Cleap.Tests.Grounding
 
 /-!
 # The audit of every generated declaration (TASK-3y, TASK-3i J7, TASK-A1)
@@ -35,7 +38,7 @@ every theorem against the exception list.
 -/
 
 /--
-info: audit: 525 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 524 none, 1 propext + Quot.sound; 667 generated proofs, structural, executable, profiles: 414 none, 253 propext + Quot.sound
+info: audit: 554 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 553 none, 1 propext + Quot.sound; 769 generated proofs, structural, executable, profiles: 427 none, 342 propext + Quot.sound
 -/
 #guard_msgs in
 #audit_generated

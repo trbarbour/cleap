@@ -15,7 +15,8 @@ made known first (L8, D20). Everything here is hand-written: step 3i generates i
   constructor level and made known at the next level; at fuel 0 every branch is `cut`.
   A constructor is made known field by field, left to right, at the current level.
 * `Embed P L` (R2) is the way back: a plain value as a lifted one.
-* `rigid1`, `rigid2`, `rigid3` (R3) and `rigidDec`, `rigidDec2` (R4) are the lifts. A
+* `rigid1`, `rigid2`, `rigid3` (R3) and `rigidDec`, `rigidDec2` (R4) are the lifts;
+  `rigidCond2a`, `rigidCond2b` are the condition-first checked conditionals (D35, TASK-E2). A
   false proof obligation is `fail`.
 
 Fuel (R5): the fuel passed to a rigid lift is the caller's current level. Tier 2 is
@@ -222,6 +223,20 @@ arguments (R4), such as `Nat.div` with `0 < b` or `Nat.sub` with `b ≤ a`. -/
 def rigidDec2 [Embed C CL] [NonDet CL] {p : A → B → Prop} [∀ a b, Decidable (p a b)]
     (f : (a : A) → (b : B) → p a b → C) (n : Nat) (x : AL) (y : BL) : CL :=
   known n x (fun a => known n y (fun b => if h : p a b then embed (f a b h) else fail))
+
+/-- The checked conditional `if h : p a then f a b h else failed` with the condition on the
+first of two arguments (D35, TASK-E2 K1): make the first argument known, decide `p`, and only
+on success make the second known. -/
+def rigidCond2a [Embed C CL] [NonDet CL] {p : A → Prop} [DecidablePred p]
+    (f : (a : A) → (b : B) → p a → C) (n : Nat) (x : AL) (y : BL) : CL :=
+  known n x (fun a => if h : p a then known n y (fun b => embed (f a b h)) else fail)
+
+/-- The checked conditional with the condition on the second of two arguments, such as a
+division by a positive divisor: make the second argument known, decide `p`, and only on
+success make the first known. A false condition never inspects the first argument. -/
+def rigidCond2b [Embed C CL] [NonDet CL] {p : B → Prop} [DecidablePred p]
+    (f : (a : A) → (b : B) → p b → C) (n : Nat) (x : AL) (y : BL) : CL :=
+  known n y (fun b => if h : p b then known n x (fun a => embed (f a b h)) else fail)
 
 end Rigid
 

@@ -16,10 +16,10 @@ cd "$(dirname "$0")/.."
 migrated=(
   'KicsLean/Accumulated.lean' 'KicsLean/Capability.lean' 'KicsLean/RigidMono.lean' 'KicsLean/GoodGeneric.lean' 'KicsLean/RigidGood.lean' 'KicsLean/MonoSem.lean' 'KicsLean/Fair.lean' 'KicsLean/FairSound.lean' 'KicsLean/Levels.lean' 'KicsLean/FairDiscovery.lean' 'KicsLean/Cost.lean' 'KicsLean/DepthFirst.lean' 'KicsLean/Linear.lean' 'KicsLean/Solver.lean' 'KicsLean/Constrained.lean' 'KicsLean/Agreement.lean' 'KicsLean/Completeness.lean'
   'KicsLean/Core.lean' 'KicsLean/Equality.lean' 'KicsLean/EqualityTests.lean'
-  'KicsLean/GoodPrograms.lean' 'KicsLean/Goodness.lean' 'KicsLean/Invariants.lean'
+  'KicsLean/GoodPrograms.lean' 'KicsLean/Goodness.lean' 'KicsLean/Grounding.lean' 'KicsLean/Invariants.lean'
   'KicsLean/Lifted.lean' 'KicsLean/Meaning.lean' 'KicsLean/MonoGeneric.lean'
   'KicsLean/Order.lean' 'KicsLean/Proofs.lean' 'KicsLean/Reference.lean'
-  'KicsLean/ReferenceMilestone.lean' 'KicsLean/Rigid.lean' 'KicsLean/RigidProofs.lean'
+  'KicsLean/ReferenceMilestone.lean' 'KicsLean/Rigid.lean' 'KicsLean/RigidCond.lean' 'KicsLean/RigidProofs.lean'
   'KicsLean/RigidTests.lean' 'KicsLean/Search.lean' 'KicsLean/SearchSound.lean'
   'KicsLean/SemLemmas.lean' 'KicsLean/Tests.lean' 'KicsLean/Transport.lean'
   'KicsLean/Unification.lean' 'KicsLean/WellScoped.lean'

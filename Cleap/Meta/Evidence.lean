@@ -1,4 +1,5 @@
 import Cleap.Meta.Connect
+import KicsLean.RigidCond
 import Cleap.PreludeProofs
 import Cleap.Meta.MonoTac
 
@@ -174,6 +175,8 @@ def monoLemmaIdents (env : Environment) (called : Array Name) : Array Ident := I
     -- Tier 2 calls (TASK-E1, E1.1): monotone in the fuel and in each lifted argument.
     mkCIdent ``KicsLean.rigid1_mono', mkCIdent ``KicsLean.rigid2_mono',
     mkCIdent ``KicsLean.rigidDec_mono', mkCIdent ``KicsLean.rigidDec2_mono',
+    -- Condition-first checked conditionals (D35, TASK-E2 K7).
+    mkCIdent ``KicsLean.rigidCond2a_mono', mkCIdent ``KicsLean.rigidCond2b_mono',
     mkCIdent ``Nat.succ_le_succ, mkCIdent ``Nat.zero_le, mkCIdent ``Nat.le_refl]
   return out
 
