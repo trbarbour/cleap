@@ -189,6 +189,40 @@ theorem AtomLog.mem_of_lookup : ∀ {A : AtomLog} {g : ID} {a : LinAtom}, A.look
       simp only [List.lookup, this] at h
       exact List.mem_cons_of_mem _ (AtomLog.mem_of_lookup h)
 
+/-- A guard's bindings that are missing extend the map. -/
+theorem checkConstraint_missing_extends {D D' : DecisionMap} {c : Constraint} {j : ID}
+    (h : checkConstraint D c = .missing j D') : Extends D' D := by
+  cases c with
+  | atom _ => simp [checkConstraint] at h
+  | bind bs =>
+    simp only [checkConstraint] at h
+    split at h
+    · cases h
+    · rename_i D₁ h₁
+      split at h
+      · cases h
+      · split at h
+        · cases h; exact addBinds_extends h₁
+        · cases h
+
+theorem N.L.resolve_ne_assume {D : DecisionMap} {j : ID} {D' : DecisionMap} :
+    ∀ (f : Nat) (i : ID), N.L.resolve D f i ≠ .assume j D'
+  | 0, _ => by simp [N.L.resolve]
+  | f + 1, i => by
+    simp only [N.L.resolve]
+    split
+    · simp
+    · simp
+    · intro h
+      cases hr : N.L.resolve D f (i.child 0) <;> rw [hr] at h <;> simp [Probe.map] at h
+      exact N.L.resolve_ne_assume f _ hr
+    · simp
+
+theorem Bool.L.resolve_ne_assume {D : DecisionMap} {j : ID} {D' : DecisionMap} (i : ID) :
+    Bool.L.resolve D i ≠ .assume j D' := by
+  simp only [Bool.L.resolve]
+  split <;> (try split) <;> simp
+
 /-! ## `N.L` -/
 
 namespace N.L
@@ -379,6 +413,46 @@ theorem bprobe_realize {σ : Valuation} {b : Branch} (hA : b.log.AllTrue σ) : �
         · apply BProbe.realize_of_clash (g := g) (a := a)
           simp [bprobe, hl, he]
   | cut => apply BProbe.realize_of_eq (q := .cut) <;> rfl
+
+theorem assume_extends (b : Branch) {j : ID} {D' : DecisionMap} : ∀ {t : N.L},
+    bprobe b t = .assume j D' → Extends D' b.map := by
+  intro t h
+  induction t with
+  | zero => simp [bprobe] at h
+  | succ x ih =>
+    exact ih (BProbe.map_eq_lift (p := .assume j D') h |>.elim fun p' ⟨h1, h2⟩ => by
+      cases p' <;> simp [Probe.map] at h2; obtain ⟨rfl, rfl⟩ := h2; exact h1)
+  | choice i ars alts ih =>
+    cases hl : b.map.lookup (b.map.canon i) with
+    | none => simp [bprobe, hl] at h
+    | some d =>
+      cases hk : d.pick ars with
+      | none => simp [bprobe, hl, hk] at h
+      | some k => exact ih k (by simpa [bprobe, hl, hk] using h)
+  | fail => simp [bprobe] at h
+  | hole i =>
+    simp only [bprobe] at h
+    cases hr : N.L.resolve b.map (b.map.length + 1) i <;> rw [hr] at h <;> simp [BProbe.lift] at h
+    obtain ⟨rfl, rfl⟩ := h
+    exact absurd hr (N.L.resolve_ne_assume _ _)
+  | guard g c x ih =>
+    cases c with
+    | bind bs =>
+      cases hc : checkConstraint b.map (.bind bs) with
+      | ok => exact ih (by simpa [bprobe, hc] using h)
+      | bad => simp [bprobe, hc] at h
+      | missing j' D₁ =>
+        simp [bprobe, hc] at h
+        obtain ⟨rfl, rfl⟩ := h
+        exact checkConstraint_missing_extends hc
+    | atom a =>
+      cases hl : b.log.lookup g with
+      | none => simp [bprobe, hl] at h
+      | some a' =>
+        by_cases he : a' = a
+        · subst he; exact ih (by simpa [bprobe, hl] using h)
+        · simp [bprobe, hl, he] at h
+  | cut => simp [bprobe] at h
 
 theorem erase_good : ∀ {Γ : Scope} {t : N.L}, N.L.Good Γ t → N.L.Good Γ (erase t) := by
   intro Γ t h
@@ -643,6 +717,44 @@ theorem bprobe_realize {σ : Valuation} {b : Branch} (hA : b.log.AllTrue σ) : �
           simp [bprobe, hl, he]
   | cut => apply BProbe.realize_of_eq (q := .cut) <;> rfl
 
+theorem assume_extends (b : Branch) {j : ID} {D' : DecisionMap} : ∀ {t : Bool.L},
+    bprobe b t = .assume j D' → Extends D' b.map := by
+  intro t h
+  induction t with
+  | false => simp [bprobe] at h
+  | true => simp [bprobe] at h
+  | choice i ars alts ih =>
+    cases hl : b.map.lookup (b.map.canon i) with
+    | none => simp [bprobe, hl] at h
+    | some d =>
+      cases hk : d.pick ars with
+      | none => simp [bprobe, hl, hk] at h
+      | some k => exact ih k (by simpa [bprobe, hl, hk] using h)
+  | fail => simp [bprobe] at h
+  | hole i =>
+    simp only [bprobe] at h
+    cases hr : Bool.L.resolve b.map i <;> rw [hr] at h <;> simp [BProbe.lift] at h
+    obtain ⟨rfl, rfl⟩ := h
+    exact absurd hr (Bool.L.resolve_ne_assume _)
+  | guard g c x ih =>
+    cases c with
+    | bind bs =>
+      cases hc : checkConstraint b.map (.bind bs) with
+      | ok => exact ih (by simpa [bprobe, hc] using h)
+      | bad => simp [bprobe, hc] at h
+      | missing j' D₁ =>
+        simp [bprobe, hc] at h
+        obtain ⟨rfl, rfl⟩ := h
+        exact checkConstraint_missing_extends hc
+    | atom a =>
+      cases hl : b.log.lookup g with
+      | none => simp [bprobe, hl] at h
+      | some a' =>
+        by_cases he : a' = a
+        · subst he; exact ih (by simpa [bprobe, hl] using h)
+        · simp [bprobe, hl, he] at h
+  | cut => simp [bprobe] at h
+
 theorem erase_good : ∀ {Γ : Scope} {t : Bool.L}, Bool.L.Good Γ t → Bool.L.Good Γ (erase t) := by
   intro Γ t h
   induction h with
@@ -758,6 +870,18 @@ class BranchTerm (α : Type) (β : outParam Type) [NonDet α] [Normalize α] [Se
   erase_typed : ∀ {S : SortCtx} {t : α}, SortedTerm.Typed S t → SortedTerm.Typed S (erase t)
   noAtom_bprobe : ∀ (b : Branch) {t : α}, NoAtom t → bprobe b t = .lift (Normalize.probe b.map t)
   noAtom_semA : ∀ (σ : Valuation) {t : α}, NoAtom t → semA σ t = Semantics.sem σ t
+  /-- The only map an `assume` asks for extends the branch's map. -/
+  assume_extends : ∀ (b : Branch) {j : ID} {D' : DecisionMap} {t : α},
+    bprobe b t = .assume j D' → Extends D' b.map
+  /-- An atom guard whose key is logged with its payload is passed. -/
+  guard_logged : ∀ (b : Branch) {g : ID} {a : LinAtom} (x : α), b.log.lookup g = some a →
+    bprobe b (NonDet.guard g (.atom a) x) = bprobe b x
+  /-- An atom guard whose key is not logged is posted. -/
+  guard_fresh : ∀ (b : Branch) {g : ID} {a : LinAtom} (x : α), b.log.lookup g = none →
+    bprobe b (NonDet.guard g (.atom a) x) = .post g a
+  /-- The joint meaning of an atom guard. -/
+  semA_guard : ∀ (σ : Valuation) (g : ID) (a : LinAtom) (x : α),
+    semA σ (NonDet.guard g (.atom a) x) = if a.truth σ then semA σ x else .fail
 
 instance : BranchTerm N.L Nat where
   bprobe := N.L.bprobe
@@ -773,6 +897,10 @@ instance : BranchTerm N.L Nat where
   erase_typed h := N.L.erase_typed h
   noAtom_bprobe b _ h := N.L.noAtom_bprobe b h
   noAtom_semA σ _ h := N.L.noAtom_semA σ h
+  assume_extends b _ _ _ h := N.L.assume_extends b h
+  guard_logged b _ _ x h := by simp [N.L.bprobe, h]
+  guard_fresh b _ _ x h := by simp [N.L.bprobe, h]
+  semA_guard _ _ _ _ := rfl
 
 instance : BranchTerm Bool.L Bool where
   bprobe := Bool.L.bprobe
@@ -788,6 +916,10 @@ instance : BranchTerm Bool.L Bool where
   erase_typed h := Bool.L.erase_typed h
   noAtom_bprobe b _ h := Bool.L.noAtom_bprobe b h
   noAtom_semA σ _ h := Bool.L.noAtom_semA σ h
+  assume_extends b _ _ _ h := Bool.L.assume_extends b h
+  guard_logged b _ _ x h := by simp [Bool.L.bprobe, h]
+  guard_fresh b _ _ x h := by simp [Bool.L.bprobe, h]
+  semA_guard _ _ _ _ := rfl
 
 /-! ## Posting (K7, V3) -/
 
