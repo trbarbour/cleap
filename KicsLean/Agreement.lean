@@ -244,10 +244,12 @@ theorem addAliasF_same (hm : Models σ D) :
     · split at h
       · split at h
         · cases h
-        · have := congrArg List.length (Option.some.inj h); simp at this
+        · have := congrArg List.length (Option.some.inj h)
+          simp only [List.length_cons] at this; exfalso; omega
       · split at h
         · cases h
-        · have := congrArg List.length (Option.some.inj h); simp at this
+        · have := congrArg List.length (Option.some.inj h)
+          simp only [List.length_cons] at this; exfalso; omega
       · rename_i k a k' a' hl hl'
         split at h
         · rename_i hka
@@ -273,7 +275,8 @@ theorem addBind_same_holds (hm : Models σ D) {i : ID} {d : Decision}
   | ctor k a =>
     simp only [addBind] at h
     split at h
-    · have := congrArg List.length (Option.some.inj h); simp at this
+    · have := congrArg List.length (Option.some.inj h)
+      simp only [List.length_cons] at this; exfalso; omega
     · rename_i k' a' hl
       split at h
       · rename_i hka

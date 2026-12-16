@@ -267,15 +267,16 @@ theorem searchM_exact (v : N) :
     exact ⟨a, ha, σFor 1, KicsLean.Valuation.ofRoots_coherent _,
       fun e he => List.all_eq_true.mp (hm a ha).2 e he, instance_of_ground (hm a ha).1 _⟩
 
-/-! ## Axioms (pinned): at most the three permitted; the search facts and `sumTwo.R` use none. -/
+/-! ## Axioms (pinned): at most `propext` and `Quot.sound` (`Classical.choice` too before step
+A1, TASK-A1); the search facts and `sumTwo.R` use none. -/
 
-/-- info: 'Cleap.Tests.Milestone.answers_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'Cleap.Tests.Milestone.answers_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms answers_iff
 
-/-- info: 'Cleap.Tests.Milestone.search_exact' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'Cleap.Tests.Milestone.search_exact' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms search_exact
 
-/-- info: 'Cleap.Tests.Milestone.search_has_instance' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'Cleap.Tests.Milestone.search_has_instance' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms search_has_instance
 
 /-- info: 'Cleap.Tests.Milestone.two_not_covered2' depends on axioms: [propext, Quot.sound] -/

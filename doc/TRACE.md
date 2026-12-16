@@ -272,6 +272,22 @@ L13–L22 were adopted from `doc/ARCHITECTURE.md` on 15 December, some reworded 
 | L21 Representation independence | D11, D30 | Transport by whole-type isomorphisms; maps specified by valuations. | Partial | R2 (Q17) |
 | L22 Explicit proof obligations | D32 | `#logic_evidence` records why a unit has no `Refining` bundle (C8). | Partial | E1: capability report per query, checked in CI |
 
+## 14. Step A1 (TASK-A1.md): audit and constructivity → verification
+
+Step A1 serves L13 (constructive core) and L20 (auditable assumptions) through D29. For these two requirements this section supersedes the "Verified today" and "Status" columns of section 12. Decisions V1–V6 are the brief's.
+
+| Requirement or decision | Serves | Verified by |
+| --- | --- | --- |
+| V1, D29 (1): generated definitions are structural; no boundary | L3, L9 | check 1 in `Cleap/Meta/Audit.lean` (`structuralViolations`, scope `inGeneratedScope`); F1, F2 (the recursion of `Nat.gcd`, and of a user's own well-founded function, is not the generated code's) in `Cleap/Tests/AuditSelfTest.lean` |
+| V1, D29 (2): generated definitions use no axioms, up to the callees of their tier 2 calls; each axiom classified as computational or logical | L13 | check 2 (`check2Axioms`, `compAxioms`); F2 (stops at the wrapper), F4 (`compUse` not executable, `proofUse` logical) |
+| V2: only check 2 stops, at a callee read off the audited term | L20 | `rigidCallee?`, `usedOutsideRigid`; F3 fails before and after an unrelated registration of the same wrapper; `#audit_report` lists the rigid callees where check 2 stopped |
+| V1, D29 (3): a transitive axiom report over every constant, with paths | L13, L20 | check 3 (`axiomsOf`, `axiomReport`, `#audit_report`); F2 (path to `propext` through `Nat.gcd`), F3 (path to the fixture axiom through the helper, from the generated definition and from a theorem using the wrapper) |
+| V3: profiles computed from axioms | L13 | `Profile.ofAxioms`; counts per profile pinned in `Cleap/Tests/Audit.lean`; headline profiles pinned with `#axiom_profile` (theorem E, `Refining.search_complete`, `mergeSpec`, the milestone's `answers_iff`, `search_exact`, `search_has_instance`, `toRef_add`, the T2 theorems A1–A6) |
+| V4: an exception list that only shrinks; CI fails on a new dependency | L13, L20 | rule R9 of `lake exe audit` (`Audit/Main.lean`), list in `Audit/ExceptionData.lean`; F5 (`AuditFixtures/Classical.lean`), self-test list in `scripts/test-checks.sh`. Start: 121 declarations, 16 roots. End: empty |
+| V5, A1.3: remove the classical roots without weakening a statement | L13 | `wellScoped_add_alias` by the occurs check (`occursF_antitone`, `occursF_succ_canon`); `decidableMergeCase` (`aliasSpec`, `step_spec`); `Probe.decidableEqCut` (`bfs_eq`); local proofs replacing twelve classical core lemmas. `KicsLean`: 103 of 1,140 theorems needed `Classical.choice`, now 0 of 1,147 |
+| V6: no direct classical principle in migrated modules | L13 | `scripts/check-classical.sh` (C7), fixtures `AuditFixtures/ClassicalText.lean`, `AuditFixtures/ClassicalComments.lean` |
+| Step report | all of the above | `doc/reports/REPORT-A1.md` |
+
 ## 15. Step S1: independent source rules (`doc/TASK-S1.md`)
 
 The first slice of L15's source semantics, in the library `CleapSource` (`Cleap/Source/`), which imports only Lean core and itself (D34, checked by CS1). Every headline theorem's axioms are pinned in `Cleap/Source/Axioms.lean`: at most `propext` and `Quot.sound` (L13's target, met here).

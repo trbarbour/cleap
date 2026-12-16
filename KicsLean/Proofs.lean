@@ -544,6 +544,17 @@ theorem visit_eq {t t' : α} (h : ProbeBelow t t') (D : DecisionMap) (r : Result
   · exact absurd h hc
   · simp only [visit, h]
 
+/-- Whether a probe is `cut`, decided by cases. `Probe` has no `DecidableEq` (its values need
+not have one), and without this instance `by_cases` would fall back to classical logic
+(TASK-A1, A1.3). -/
+instance Probe.decidableEqCut (p : Probe α) : Decidable (p = .cut) :=
+  match p with
+  | .cut => isTrue rfl
+  | .value _ => isFalse fun h => nomatch h
+  | .fail => isFalse fun h => nomatch h
+  | .need _ _ => isFalse fun h => nomatch h
+  | .assume _ _ => isFalse fun h => nomatch h
+
 /-- If the run on `t` meets no `cut`, the run on `t'` is identical. -/
 theorem bfs_eq {t t' : α} (h : ProbeBelow t t') : ∀ (b : Nat) (front back : List DecisionMap)
     (r : Result α), (bfs t b front back r).flags.narrowingCut = false →
@@ -592,7 +603,32 @@ def Covered (r : Result α) (acc : SearchResult α) : Prop :=
   ∀ a ∈ r.answers, acc.answers.any (fun b => a.map.sameAs b.map) = true
 
 theorem sameAs_refl (D : DecisionMap) : D.sameAs D = true := by
-  simp [DecisionMap.sameAs]
+  -- Not `simp [DecisionMap.sameAs]`: `beq_self_eq_true` at `Nat` goes through the
+  -- lawful-order instances of `Nat`, which use `Classical.choice` in Lean 4.25 (TASK-A1, A1.3).
+  have h : D.all (fun e => D.contains e) = true :=
+    List.all_eq_true.mpr fun _ he => List.elem_eq_true_of_mem he
+  have hl : (D.length == D.length) = true := decide_eq_true rfl
+  simp only [DecisionMap.sameAs, h, hl, Bool.and_self]
+
+/-- A filter that keeps nothing is empty; the direction of `List.filter_eq_nil_iff` that is
+needed, proved by induction because the core lemma uses `Classical.choice` in Lean 4.25. -/
+theorem filter_eq_nil_of {β : Type} {p : β → Bool} :
+    ∀ {l : List β}, (∀ a ∈ l, p a = false) → l.filter p = []
+  | [], _ => rfl
+  | a :: l, h => by
+    rw [List.filter_cons, h a List.mem_cons_self]
+    exact filter_eq_nil_of fun b hb => h b (List.mem_cons_of_mem _ hb)
+
+/-- `List.range n` is strictly increasing; proved by induction because the core lemma
+`List.pairwise_lt_range` uses `Classical.choice` in Lean 4.25. -/
+theorem pairwise_lt_range_constr : ∀ n : Nat, (List.range n).Pairwise (· < ·)
+  | 0 => List.Pairwise.nil
+  | n + 1 => by
+    rw [List.range_succ, List.pairwise_append]
+    exact ⟨pairwise_lt_range_constr n, List.pairwise_singleton _ _,
+      fun a ha b hb => by
+        rw [List.mem_singleton] at hb
+        exact hb ▸ List.mem_range.mp ha⟩
 
 /-- Once a round `n` without `narrowingCut` has been run, every later round adds nothing
 and leaves its flags in place. -/
@@ -610,8 +646,8 @@ theorem searchRounds_after (P : Refining α) (budget n : Nat)
     have hs := Refining.searchAt_stable P budget (hm m (by simp)) hc
     have hnew : (searchAt P.run m budget).answers.filter
         (fun a => !(acc.answers.any (fun b => a.map.sameAs b.map))) = [] := by
-      rw [hs, List.filter_eq_nil_iff]
-      intro a ha
+      rw [hs]
+      refine filter_eq_nil_of fun a ha => ?_
       simp [hcov a ha]
     simp only [searchRounds, Bool.false_and, Bool.false_eq_true, ↓reduceIte, hnew,
       List.append_nil, List.length_nil]
@@ -665,7 +701,7 @@ theorem rounds_sorted (k : Nat) : (rounds k).Pairwise (· ≤ ·) := by
     dsimp only
     have hps : ((List.range (Nat.log2 k + 1)).map (2 ^ ·)).Pairwise (· ≤ ·) := by
       rw [List.pairwise_map]
-      exact (List.pairwise_lt_range).imp fun h => Nat.pow_le_pow_right (by decide) (Nat.le_of_lt h)
+      exact (pairwise_lt_range_constr _).imp fun h => Nat.pow_le_pow_right (by decide) (Nat.le_of_lt h)
     split
     · exact hps
     · rw [List.pairwise_append]
