@@ -51,6 +51,13 @@ inductive Token where
   | other
   deriving Lifted
 
+/-- Regression (Codex on PR 49): a constructor named like a goodness helper (`SW`) costs the
+type its goodness only; it stays connected to the runtime. -/
+inductive Sw where
+  | SW
+  | other
+  deriving Lifted
+
 /-! ## C1: which types connect -/
 
 /-- info: Cleap.Tests.N.L is connected to KicsLean.N.L over Nat -/
@@ -72,6 +79,11 @@ example (v : Nat) : ImplicitPeano.L.toVal (ImplicitPeano.L.ofVal v) = v :=
 info: Cleap.Tests.Connect.Token.L is not connected to the runtime; it has a generated probe (search without proofs)
 -/
 #guard_msgs in #logic_connection Token
+
+/-- info: Cleap.Tests.Connect.Sw.L is connected to KicsLean.Bool.L over Bool -/
+#guard_msgs in #logic_connection Sw
+
+example : (Sw.L.toVal (Sw.L.ofVal true)) = true := Sw.L.toVal_ofVal true
 
 example : Token.L := Token.L.toRef
 

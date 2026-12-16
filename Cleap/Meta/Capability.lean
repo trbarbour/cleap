@@ -1,4 +1,4 @@
-import Cleap.Meta.Evidence
+import Cleap.Meta.Goodness
 import Cleap.Meta.Audit
 import KicsLean.Capability
 
@@ -12,7 +12,9 @@ Metaprogram module. doc/TASK-E1.md; doc/DESIGN.md L20, L22, D32.
 
 * `iterates` (`KicsLean.Capability.Iterates`): proved by the bundle `q.R` when the generator
   proved monotonicity; otherwise the reason it recorded;
-* `good` (`KicsLean.Capability.GoodAtEveryFuel`): a registered proof, else unsupported;
+* `good` (`KicsLean.Capability.GoodAtEveryFuel`): a registered proof, else the generated
+  `q.good` (E1.3, `Cleap.Meta.Goodness`) once checked against the statement, else the reason
+  the generator recorded;
 * `exact`: derived by `KicsLean.Capability.exact_of` when `iterates` and `good` are proved and
   the lifted type has a lawful probe;
 * `source` (`Cleap.Bridge.SourceLevel`, the bridge's statement): a registered paired theorem,
@@ -192,9 +194,25 @@ def capabilities (q : Name) : MetaM (List (Capability × Outcome)) := do
           else if (findIn monoExt env l).isSome then
             .unsupported "monotone, but takes no supply, so no bundle"
           else .unsupported "no evidence recorded"
+  -- A generated `q.good` counts only if it states the fixed capability (as for bundles).
+  let generatedGood ← match prog with
+    | some P =>
+      if env.contains (q ++ `good) then
+        try
+          let stmt ← statementOf .good P
+          isDefEq (← inferType (mkConst (q ++ `good))) stmt
+        catch _ => pure false
+      else pure false
+    | none => pure false
   let good : Outcome := match registered .good with
     | some o => o
-    | none => .unsupported "goodness is not generated yet (doc/TASK-E1.md, E1.3)"
+    | none =>
+      if generatedGood then .proved s!"{q ++ `good} (generated)" #[q ++ `good]
+      else match findIn noGoodExt env l with
+        | some why => classifyReason why
+        | none =>
+          if prog.isNone then .unsupported "a definition with parameters has no program"
+          else .unsupported "no goodness recorded"
   let lawful ← match prog with
     | some P => do
       let ty ← inferType (mkApp2 P (mkConst ``Nat.zero) (mkConst ``KicsLean.Supply.root))

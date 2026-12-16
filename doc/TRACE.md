@@ -387,6 +387,8 @@ Rows are added as the parts of E1 merge. E1 also inherits R2's open obligation W
 | E1.1, T2: evidence for every group of a definition (match sites innermost first, then the main group or plain lift), and for the callers of match sites | J2, L16 | `liftGroup` (`Cleap/Meta/Lift.lean`), `calledLifts` (`Cleap/Meta/Evidence.lean`); `Cleap.Bridge.e1b.R`, the pinned reason for `e1p` (`Cleap/Bridge/Capability.lean`) |
 | E1.2, K4, T1: syntax-directed monotonicity proofs, indexed by head symbol | K4 | `cleap_mono` (`Cleap/Meta/MonoTac.lean`); `e2b.R` under default heartbeats, `e2c` at 100,000 (`Cleap/Tests/Combinations.lean`) |
 | T9: a forced resource outcome | K3 | `logic.evidence.maxHeartbeats`; `starved` (`Cleap/Tests/Capability.lean`) |
+| E1.3, K5, T3: generated goodness, generic over `ScopeShape` (`GoodS Γ t := SW GuardOK Γ t`), with a generated scope predicate `T.L.SW` per connected type | L13, L22, G9, G10, K5 | `KicsLean/GoodGeneric.lean`, `KicsLean/RigidGood.lean`; `connectGoodness` (`Cleap/Meta/Connect.lean`); `Cleap/Meta/Goodness.lean` (`f.L.good`, `G_good_all`, `L_good_all`, `q.good`); `cleap_good` (`Cleap/Meta/MonoTac.lean`) |
+| T3: generated `q.good` agrees with the hand proofs; `exact_of` from generated hypotheses only | L22 | `positive.good`, `sumTwo.good`, the `exact_of` example (`Cleap/Tests/Capability.lean`); `e1b` exact (`Cleap/Bridge/Capability.lean`) |
 
 ### 18.2 Step E1, tier 2 surface (parts E1.5 and E1.6)
 

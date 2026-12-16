@@ -1,5 +1,5 @@
 import Cleap.Prelude
-import KicsLean.RigidProofs
+import KicsLean.GoodGeneric
 
 /-!
 # Cleap.PreludeProofs: laws of the prelude's combinators (TASK-3i I3)
@@ -84,5 +84,24 @@ theorem Supply.id_below_sites_ne {n m : Nat} {s t u : KicsLean.Supply} (hnm : n 
 theorem Supply.arg_ne_id (k : Nat) (i : KicsLean.ID) (s : KicsLean.Supply) :
     KicsLean.ID.arg k i ≠ KicsLean.Supply.id s := by
   simp [KicsLean.Supply.id]
+
+end Cleap
+
+namespace Cleap
+
+/-- A program choice `a <|> b` is good when both operands are, in the scope extended by the
+choice (step E1, E1.3). Its ID comes from the supply, so it is in scope. -/
+theorem choice2_sw {α : Type} [KicsLean.NonDet α] [KicsLean.ScopeShape α] {Γ : KicsLean.Scope}
+    {i : KicsLean.ID} {a b : Unit → α} (hi : KicsLean.InScope Γ i)
+    (ha : ∀ u, KicsLean.GoodS ((i, 0) :: Γ) (a u)) (hb : ∀ u, KicsLean.GoodS ((i, 0) :: Γ) (b u)) :
+    KicsLean.GoodS Γ (choice2 i a b) :=
+  KicsLean.ScopeShape.choice hi fun
+    | 0, _, h => by cases h; exact ha ()
+    | 1, _, h => by cases h; exact hb ()
+    | _ + 2, _, h => by cases h
+
+/-- A supply site's ID is in every scope. -/
+theorem idAt_inScope (Γ : KicsLean.Scope) (n : Nat) (s : KicsLean.Supply) :
+    KicsLean.InScope Γ (Supply.idAt n s) := trivial
 
 end Cleap
