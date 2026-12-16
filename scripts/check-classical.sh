@@ -14,7 +14,7 @@ cd "$(dirname "$0")/.."
 # semantics of step S1. Listed by name,
 # never by pattern, so a new module joins only when someone marks it; each must exist.
 migrated=(
-  'KicsLean/Accumulated.lean' 'KicsLean/Agreement.lean' 'KicsLean/Completeness.lean'
+  'KicsLean/Accumulated.lean' 'KicsLean/Capability.lean' 'KicsLean/Agreement.lean' 'KicsLean/Completeness.lean'
   'KicsLean/Core.lean' 'KicsLean/Equality.lean' 'KicsLean/EqualityTests.lean'
   'KicsLean/GoodPrograms.lean' 'KicsLean/Goodness.lean' 'KicsLean/Invariants.lean'
   'KicsLean/Lifted.lean' 'KicsLean/Meaning.lean' 'KicsLean/MonoGeneric.lean'
@@ -29,7 +29,7 @@ migrated=(
   'Cleap/Source/Renaming.lean' 'Cleap/Source/Semantics.lean' 'Cleap/Source/Syntax.lean'
   'Cleap/Source/Value.lean'
   # The bridge of step S2 (library CleapBridge, doc/TASK-S2.md).
-  'Cleap/Bridge/Axioms.lean' 'Cleap/Bridge/Extract.lean' 'Cleap/Bridge/ExtractTests.lean'
+  'Cleap/Bridge/Axioms.lean' 'Cleap/Bridge/Capability.lean' 'Cleap/Bridge/Extract.lean' 'Cleap/Bridge/ExtractTests.lean'
   'Cleap/Bridge/Mutants.lean' 'Cleap/Bridge/Paired.lean' 'Cleap/Bridge/SourceTrees.lean'
   'Cleap/Bridge/Target.lean'
 )

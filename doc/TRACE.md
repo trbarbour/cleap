@@ -351,3 +351,14 @@ Paired source/target theorems for the first queries, in the library `CleapBridge
 | Step report | all of the above | `doc/reports/REPORT-S2.md` |
 
 **Remaining trusted step.** `source%` is unverified meta code; its outputs are checked by `rfl` against hand-written trees, so a paired theorem is about the user's declaration up to the reader's fidelity to Lean's `let`, `have` and `match`.
+
+## 18. Step E1: evidence and tier 2 (`doc/TASK-E1.md`)
+
+Section 17 is reserved for step R2, which runs in parallel. Rows are added as the parts of E1 merge.
+
+| Item (TASK-E1) | Requirements and decisions | Verified by |
+| --- | --- | --- |
+| K1: fixed capability statements `iterates`, `good`; exactness derived from them | L22, D32 | `KicsLean.Capability.Iterates`, `GoodAtEveryFuel`, `exact_of` (`KicsLean/Capability.lean`) |
+| K1: the capability `source`, stated in the bridge; S2's paired theorems registered | L15, L22, D34 | `Cleap.Bridge.SourceLevel`, `e1b_source` … `e5_source` (`Cleap/Bridge/Capability.lean`) |
+| K2: hand-written proofs registered against the fixed statement, others rejected | L22 | `@[logic_capability q cap]` (`Cleap/Meta/Capability.lean`); `positive_good`, the rejected `wrong`, `wrong2` (`Cleap/Tests/Capability.lean`) |
+| K3, T0, T9: per-query inventory with outcome kinds, rigid callees and axioms | L20, L22, D32 | `#logic_capabilities`, `#logic_outcomes`; pins in `Cleap/Tests/Capability.lean` |

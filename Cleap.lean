@@ -1,5 +1,6 @@
 import Cleap.Meta.Surface
 import Cleap.Meta.Audit
+import Cleap.Meta.Capability
 
 /-!
 # Cleap: the generator, first version (doc/TASK-3y.md)
