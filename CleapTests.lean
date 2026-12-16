@@ -17,3 +17,4 @@ import Cleap.Tests.Capability
 import Cleap.Tests.Precondition
 import Cleap.Tests.RigidInstances
 import Cleap.Tests.Grounding
+import Cleap.Tests.Branch

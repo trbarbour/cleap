@@ -572,6 +572,27 @@ Section 27 records D13, D23 and D36. This round adds:
 | D12 `undecided` | The flag is raised where an obligation is first left open | A guarded failure must still be exhaustively empty | **Revise:** computed from the candidates that survive unresolved |
 | D14 work account | One budget per branch | Shared within a call since C1b; a fresh allowance per guard would defeat it | **Retain**, and extend across calls in C3b |
 
+## 30. Step C3a: theory atoms inside the search (`doc/TASK-C3a.md`)
+
+Implements section 29's row D37 for its first slice. Report: `doc/reports/REPORT-C3a.md`.
+
+| Item (TASK-C3a) | Requirements and decisions | Verified by |
+| --- | --- | --- |
+| K1: the payload is a linear integer atom over IDs | L12, D37 | `LinAtom` (`KicsLean/Core.lean`); no other module needed repair |
+| K2, K3, T1: one theory module; truth under a valuation; renaming to columns; the check is sound for truth | L12, L14, D37, Q23 | `KicsLean/AtomTheory.lean` (`LinAtom.truth`, `truth_iff`, `AtomLog.true_iff`, `closed_no_truth`) |
+| K4–K6: branch record, `Valid`, `Holds` | L17, L21, D37 | `KicsLean/Branch.lean` (`Branch`, `Branch.Valid`, `Branch.Holds`) |
+| V1: posting and binding steps keep `Valid` | L21, D37 | `Branch.Valid.post`, `Branch.Valid.extend`, `bchildren_valid`, `bbfs_valid` |
+| V2: a valid branch need not hold | L21, D37 | `b1_valid`, `b1_unsat` (`Cleap/Tests/Branch.lean`); `exists_model` unchanged |
+| K7, V3: only demanded guards post; idempotence; clash; progress | L21, D37 | `N.L.bprobe`, `N.L.post_idem`, `N.L.post_clash`, `post_fresh`, `post_not_again`; B3, B8 |
+| K8–K10: leaf check on the exact store; per-answer logs; `undecided` computed | L14, L17, D36, D37 | `KicsLean/BranchSearch.lean` (`leafLabel`, `searchB`); B1, B2, B4, B5, B7, B9 |
+| S1–S4: soundness of instances, coverage of candidates, presence, exhaustive rounds | L4, L14, L17, D36 | `searchB_sound`, `searchB_covers`, `searchB_witnessed`, `searchB_exhaustive`; B6 (`b6_exact`) |
+| K5: dead and non-number references refused | L21, D28 | `LinAtom.refsOK`; B10 |
+| A1: no atom guards, same as `bfs` | L23, D37 | `searchB_noAtom` |
+| A2: one root guard, same coverage as `bridgeX` | L23, D36 | `searchB_root_iff` |
+| K12: the binding-only search must not call an atom-guarded term exhaustively empty | L4, D37 | Open: today's behaviour pinned (`b11_pinned`); blocks C3d; candidate fix in the report §3.4 |
+| One meaning for atoms (`sem` reads atoms by truth) | L23, D37 | Open: proposed for C3d (report §3.3); `semA` meanwhile |
+| Refutation at guards; credit across guards and forks | L3, D14 | Open: C3b (report §4) |
+
 ## 31. Step C2c: capsules that can't reveal counts, and a count gate on the source (`doc/TASK-C2c.md`)
 
 Revises section 25's rows P1 and C2b G1 (`doc/REVIEW-55-61.md`, #58–59).
