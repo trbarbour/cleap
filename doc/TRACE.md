@@ -479,3 +479,12 @@ Revises PR 47 (§18.2). Report: `doc/reports/REPORT-E1-tier2.md`, section "Step 
 | C1b.3, W8, B1, T8: one work account across the children of a split | L3, D14 | `KicsLean/Solver.lean` (`solveW`, `solve_models_iff` unchanged, `solve_leaves_le`, `solveW_leaves_le`); `t8_account` (`Cleap/Tests/Solver.lean`) |
 | C1b.5, W10, T10: a run of no stages is not exhaustive | L19, D23 | `Flags.noRun`, `startAcc` (`KicsLean/Fair.lean`); `Refining.searchOver_nil`, `Refining.searchOver_ne_nil`, `search_eq_searchOver` (`KicsLean/FairSound.lean`); `t10_no_stages` (`Cleap/Tests/Fairness.lean`) |
 | Report | — | `doc/reports/REPORT-C1b.md` (findings against D36 and W1–W10) |
+
+## 25. Step C2a: capsules at the level of sets (`doc/TASK-C2.md`)
+
+| Item (TASK-C2) | Requirements and decisions | Verified by |
+| --- | --- | --- |
+| P1: an abstract bag whose eliminators can't observe order | L18, D24, D33 | `KicsLean/Capsule.lean` (`Bag`, `Bag.isEmpty`, `Bag.member`, `Bag.any`, `Bag.all`, `member_iff`, `isEmpty_iff`, `ofList_perm`); `swapped` (`Cleap/Tests/Capsule.lean`) |
+| P2, P3: decided only at an exhaustive round with ground answers | L2, L4, L5, D24, D36 | `capsule_decided`, `capsule_undecided_of_not_exhaustive`, `capsule_undecided_of_rounds`; `endless_undecided`, `budget_cut`, `positive_undecided` |
+| C1–C3: membership, emptiness and agreement are the denotation's | L4, D24 | `capsule_mem_iff`, `capsule_isEmpty_iff`, `capsule_decided_agree`; `zero_capsules`, `zero2_mem_iff`, `repeated_round`, `outer_choice` |
+| C2b: counts and folds | L18, D33, Q22 | Planned (`doc/TASK-C2.md`) |
