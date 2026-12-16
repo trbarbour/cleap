@@ -337,8 +337,8 @@ Paired source/target theorems for the first queries, in the library `CleapBridge
 | Item (TASK-S2) | Requirements and decisions | Verified by |
 | --- | --- | --- |
 | V4: per-construct meaning of generated code (constants, `choice2`, `fail`, `guard`, `cut`, any generated case on a two-constant type) | Q12, D34 | `sem_choice`, `sem_guard`, `sem_coin`, `IsCase`, `IsCase.sem` (`Cleap/Bridge/Target.lean`) |
-| P1: `let x := coin; same x x` observes exactly what the generated code answers (`zero`), at every fuel | L5, D27, D34, Q12 | `p1_ts`, `p1_st`, `p1` (`Cleap/Bridge/Paired.lean`) |
-| P1p: the same through a pair, so the shared choice ID itself is inspected twice | L5, D27 | `SourceTrees.e1p_obs`, `p1p` |
+| P1: `let x := coin; same x x` observes exactly what the generated code answers (`zero`), at every fuel. It tests the case tree: the generator substitutes the matched constant, so the shared choice ID is inspected once (REPORT-S2, finding 1) | L5, D27, D34, Q12 | `p1_ts`, `p1_st`, `p1` (`Cleap/Bridge/Paired.lean`) |
+| P1p: the same through a pair, so the shared choice ID itself is inspected twice: this is the test of sharing through the ID | L5, D27 | `SourceTrees.e1p_obs`, `p1p` |
 | P2: `same coin coin`: both bits, two choice IDs | L5, D27 | `p2_ts`, `p2_st`, `p2` |
 | P3, P4: an undemanded failure (`let`, the second field of a pair) is harmless in the generated code too ("Strict evaluation doesn't change the meaning") | L6, D20 | `p3`, `p4`, `SourceTrees.e5m_obs` |
 | M1: lost sharing breaks the target-to-source half | D27, D34 | `m1_e1pLost`, `m1_e1pLost_fails`, `m1_e1bLost_fails` (`Cleap/Bridge/Mutants.lean`) |
