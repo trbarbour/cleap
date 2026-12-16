@@ -38,6 +38,40 @@ Theorems:
 
 namespace KicsLean
 
+/-! ## Bags: the carrier of counted results (TASK-C2c M2)
+
+The permutation quotient, moved here from `KicsLean/Capsule.lean` by step C2c. It may reveal
+multiplicity (a function such as `length` respects permutation and descends to it), so it is the
+carrier of `CountedBag` only; the ordinary capsule result is a `MemSet`. -/
+
+/-- Lists up to permutation. -/
+def permSetoid (β : Type) : Setoid (List β) :=
+  ⟨List.Perm, ⟨List.Perm.refl, List.Perm.symm, List.Perm.trans⟩⟩
+
+/-- **A finite bag**: a list up to permutation. -/
+def Bag (β : Type) : Type := Quotient (permSetoid β)
+
+namespace Bag
+
+variable {β : Type}
+
+def ofList (l : List β) : Bag β := Quotient.mk (permSetoid β) l
+
+theorem perm_any (p : β → Bool) {l₁ l₂ : List β} (h : List.Perm l₁ l₂) : l₁.any p = l₂.any p :=
+  MemSet.any_congr p fun _ => h.mem_iff
+
+/-- Permuted lists give the same bag. -/
+theorem ofList_perm {l₁ l₂ : List β} (h : List.Perm l₁ l₂) : ofList l₁ = ofList l₂ :=
+  Quotient.sound h
+
+/-- **Forget multiplicity** (M2): a bag's set of members. -/
+def toMemSet (B : Bag β) : MemSet β :=
+  Quotient.lift (s := permSetoid β) MemSet.ofList (fun _ _ h => MemSet.ofList_perm h) B
+
+theorem toMemSet_ofList (l : List β) : (ofList l).toMemSet = MemSet.ofList l := rfl
+
+end Bag
+
 /-! ## Order-independent folds over lists -/
 
 /-- The law under which a left fold ignores order. -/
@@ -116,7 +150,7 @@ only counted bags are those of `capsuleCounted`, which demands a proof that the 
 computation has no variables. -/
 structure CountedBag (β : Type) where
   private mk ::
-  /-- The underlying bag (set-level observations). -/
+  /-- The underlying bag. -/
   bag : Bag β
 
 namespace CountedBag
@@ -139,21 +173,25 @@ def size (B : CountedBag β) : Nat := B.fold (fun n _ => n + 1) (fun _ _ _ => rf
 def count [DecidableEq β] (v : β) (B : CountedBag β) : Nat :=
   B.fold (countStep v) (countStep_rightComm v) 0
 
+/-- **Forget the counts** (M2): the set of members. -/
+def forget (B : CountedBag β) : MemSet β := B.bag.toMemSet
+
 /-- **A positive count is membership.** -/
-theorem count_pos_iff [DecidableEq β] (v : β) (B : CountedBag β) : 0 < B.count v ↔ B.bag.Mem v := by
-  unfold count fold
+theorem count_pos_iff [DecidableEq β] (v : β) (B : CountedBag β) :
+    0 < B.count v ↔ B.forget.Mem v := by
+  unfold count fold forget
   generalize B.bag = b
   induction b using Quotient.ind with
   | _ l => exact foldl_countStep_lt v l 0
 
 /-- **Size zero is emptiness.** -/
-theorem size_eq_zero_iff (B : CountedBag β) : B.size = 0 ↔ B.bag.isEmpty = true := by
-  unfold size fold
+theorem size_eq_zero_iff (B : CountedBag β) : B.size = 0 ↔ B.forget.isEmpty = true := by
+  unfold size fold forget
   generalize B.bag = b
   induction b using Quotient.ind with
   | _ l =>
-    show l.foldl (fun n _ => n + 1) 0 = 0 ↔ l.isEmpty = true
-    rw [foldl_succ_length, Nat.zero_add]
+    show l.foldl (fun n _ => n + 1) 0 = 0 ↔ (MemSet.ofList l).isEmpty = true
+    rw [foldl_succ_length, Nat.zero_add, MemSet.isEmpty_ofList]
     cases l with
     | nil => exact ⟨fun _ => rfl, fun _ => rfl⟩
     | cons x l => exact ⟨fun h => (nomatch h), fun h => (nomatch h)⟩
@@ -164,7 +202,15 @@ theorem fold_mk (l : List β) (f : γ → β → γ) (hf : RightComm f) (b : γ)
 
 end CountedBag
 
-/-! ## The gate: no variables -/
+/-! ## The gate (step C2c, M3–M6)
+
+A counted capsule needs a `CountGate P`. Its constructor is private, so it is made only here and
+by the count-gate elaborator `countGate% q h` (`Cleap/Meta/CountGate.lean`), which checks the
+**source** of the logic definition `q` (M3: no `free` in `q` or in any tier 1 logic definition
+it calls, transitively, used or not) and records the result. That check is done by a trusted
+metaprogram, not proved (M4). The gate also carries `HoleFreeRuns P`, the old term-level
+condition (C2b's `VarFree`, renamed, M6): necessary, and no longer sufficient, because
+narrowing turns a data hole into an ordinary-looking choice (`narrow_holeFree`, G1). -/
 
 /-- Terms built without holes and without guards. A guard only arises from a binding of a hole,
 so a computation without holes has none; excluding guards keeps the check local. -/
@@ -192,10 +238,31 @@ inductive Pair.L.NoVar {α β : Type} [HoleFree α] [HoleFree β] : Pair.L α β
 
 instance {α β : Type} [HoleFree α] [HoleFree β] : HoleFree (Pair.L α β) := ⟨Pair.L.NoVar⟩
 
-/-- **The inner computation has no variables**: every run, at every fuel, is built without
-holes and guards. -/
-def VarFree {α : Type} [ApproxOrder α] [HoleFree α] (P : Refining α) : Prop :=
+/-- **Every evaluated run is built without holes and guards** (C2b's `VarFree`, renamed by step
+C2c, M6). A property of the evaluated term, not of the source: it does **not** mean that the
+inner computation has no variables (`narrow_holeFree`). -/
+def HoleFreeRuns {α : Type} [ApproxOrder α] [HoleFree α] (P : Refining α) : Prop :=
   ∀ n, HoleFree.holeFree (P.run n Supply.root)
+
+/-- **G1, the target-level counterexample** (doc/REVIEW-55-61.md): narrowing a Boolean hole
+with a continuation that returns zero either way leaves a choice with no hole or guard. So a
+program with a variable, `let b := free; match b with | true => 0 | false => 0`, has hole-free
+runs and two answers. -/
+theorem narrow_holeFree (i : ID) : N.L.NoVar (Bool.L.narrow i fun _ => N.L.zero) :=
+  .choice fun j => by
+    rcases j with _ | _ | j
+    · exact .zero
+    · exact .zero
+    · exact .fail
+
+/-- **The count gate** (M3–M5). The constructor is private: a gate is made only by the
+count-gate elaborator (`Cleap/Meta/CountGate.lean`), after a source check by a trusted
+metaprogram (M4). The preferred design (M5, L23) replaces that check by a kernel-checked
+provenance invariant once generated programs have a sort context (step P1). -/
+structure CountGate {α : Type} [ApproxOrder α] [HoleFree α] (P : Refining α) : Prop where
+  private mk ::
+  /-- The necessary term-level condition (M6). -/
+  holeFree : HoleFreeRuns P
 
 /-! ## Ground reading of pairs -/
 
@@ -239,31 +306,43 @@ inductive CountedCapsule (β : Type) where
 /-- Forget the counts. -/
 def CountedCapsule.forget {β : Type} : CountedCapsule β → Capsule β
   | .undecided => .undecided
-  | .decided B => .decided B.bag
+  | .decided B => .decided B.forget
 
 section Counted
 
 variable {α β : Type} [Normalize α] [ApproxOrder α] [Semantics α β] [GroundRead α β]
   [HoleFree α]
 
-/-- **The counted capsule of a closed inner query without variables.** The proof `_h` is the
-gate (REVIEW-D23-25, question 2); it is not inspected. -/
-def capsuleCounted (P : Refining α) (_h : VarFree P) (k : Nat) (budget : Nat := defaultBudget) :
+/-- **The counted capsule of a closed inner query without variables**: the bag of the ground
+answers of an exhaustive run (`groundAnswers`, one entry per reported answer). The gate `_g` is
+not inspected; it can't be had without the source check (M4). -/
+def capsuleCounted (P : Refining α) (_g : CountGate P) (k : Nat) (budget : Nat := defaultBudget) :
     CountedCapsule β :=
-  match capsule P k budget with
-  | .undecided => .undecided
-  | .decided B => .decided ⟨B⟩
+  match groundAnswers P k budget with
+  | some vs => .decided ⟨Bag.ofList vs⟩
+  | none => .undecided
 
-/-- **Forgetting counts gives C2a's capsule**, so every set-level law carries over. -/
-theorem forget_capsuleCounted (P : Refining α) (h : VarFree P) (k budget : Nat) :
-    (capsuleCounted (β := β) P h k budget).forget = capsule P k budget := by
-  unfold capsuleCounted
-  split <;> rename_i hc <;> rw [hc] <;> rfl
+/-- **Q3: forgetting counts commutes with evaluation**: it gives the set-level capsule at the
+same fuel and budget, so every set-level law carries over. -/
+theorem forget_capsuleCounted (P : Refining α) (g : CountGate P) (k budget : Nat) :
+    (capsuleCounted (β := β) P g k budget).forget = capsule P k budget := by
+  unfold capsuleCounted capsule
+  cases groundAnswers (β := β) P k budget <;> rfl
 
-theorem capsuleCounted_decided {P : Refining α} {h : VarFree P} {k budget : Nat}
-    {B : CountedBag β} (hB : capsuleCounted P h k budget = .decided B) :
-    capsule P k budget = .decided B.bag := by
-  rw [← forget_capsuleCounted P h k budget, hB]
+theorem capsuleCounted_decided {P : Refining α} {g : CountGate P} {k budget : Nat}
+    {B : CountedBag β} (hB : capsuleCounted P g k budget = .decided B) :
+    capsule P k budget = .decided B.forget := by
+  rw [← forget_capsuleCounted P g k budget, hB]
+  rfl
+
+/-- The counts of a decided counted capsule are those of the ground answer list. -/
+theorem capsuleCounted_count [DecidableEq β] {P : Refining α} {g : CountGate P} {k budget : Nat}
+    {B : CountedBag β} {vs : List β} (hB : capsuleCounted P g k budget = .decided B)
+    (hv : groundAnswers P k budget = some vs) (v : β) :
+    B.count v = vs.foldl (countStep v) 0 := by
+  unfold capsuleCounted at hB
+  rw [hv] at hB
+  cases hB
   rfl
 
 end Counted
@@ -431,21 +510,35 @@ section CapsuleStable
 variable {α β : Type} [Normalize α] [ApproxOrder α] [LawfulProbe α] [Semantics α β]
   [GroundRead α β]
 
-/-- **A decided capsule stays decided, with the same bag, at every larger fuel** (same budget). -/
-theorem capsule_stable (P : Refining α) {k k' budget : Nat} (hk : k ≤ k') {B : Bag β}
-    (h : capsule P k budget = .decided B) : capsule P k' budget = .decided B := by
-  have hex := (capsule_decided h).1
+/-- **The ground answers are stable across fuel** (same budget). -/
+theorem groundAnswers_stable (P : Refining α) {k k' budget : Nat} (hk : k ≤ k') {vs : List β}
+    (h : groundAnswers P k budget = some vs) : groundAnswers P k' budget = some vs := by
+  have hex := (groundAnswers_some h).1
   obtain ⟨ha, hf⟩ := Refining.search_stable P budget hk hex
   rw [← h]
-  simp only [capsule, ha, hf]
+  simp only [groundAnswers, ha, hf]
 
-/-- **Counts are stable across fuel**: a decided counted capsule is the same counted bag at every
-larger fuel (same budget). -/
-theorem capsuleCounted_stable [HoleFree α] (P : Refining α) (hP : VarFree P) {k k' budget : Nat}
-    (hk : k ≤ k') {B : CountedBag β} (h : capsuleCounted P hP k budget = .decided B) :
-    capsuleCounted P hP k' budget = .decided B := by
-  unfold capsuleCounted
-  rw [capsule_stable P hk (capsuleCounted_decided h)]
+/-- **A decided capsule stays decided, with the same set, at every larger fuel** (same budget). -/
+theorem capsule_stable (P : Refining α) {k k' budget : Nat} (hk : k ≤ k') {B : MemSet β}
+    (h : capsule P k budget = .decided B) : capsule P k' budget = .decided B := by
+  unfold capsule at h ⊢
+  split at h
+  · rename_i vs hvs
+    rw [groundAnswers_stable P hk hvs]
+    exact h
+  · cases h
+
+/-- **Q4: counts are stable across fuel**: a decided counted capsule is the same counted bag at
+every larger fuel (same budget). -/
+theorem capsuleCounted_stable [HoleFree α] (P : Refining α) (g : CountGate P) {k k' budget : Nat}
+    (hk : k ≤ k') {B : CountedBag β} (h : capsuleCounted P g k budget = .decided B) :
+    capsuleCounted P g k' budget = .decided B := by
+  unfold capsuleCounted at h ⊢
+  split at h
+  · rename_i vs hvs
+    rw [groundAnswers_stable P hk hvs]
+    exact h
+  · cases h
 
 end CapsuleStable
 
@@ -453,12 +546,16 @@ end CapsuleStable
 
 /-- info: 'KicsLean.capsuleCounted_stable' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms capsuleCounted_stable
-/-- info: 'KicsLean.CountedBag.count_pos_iff' depends on axioms: [propext] -/
+/-- info: 'KicsLean.CountedBag.count_pos_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms CountedBag.count_pos_iff
-/-- info: 'KicsLean.CountedBag.size_eq_zero_iff' depends on axioms: [propext] -/
+/-- info: 'KicsLean.CountedBag.size_eq_zero_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms CountedBag.size_eq_zero_iff
-/-- info: 'KicsLean.forget_capsuleCounted' does not depend on any axioms -/
+/-- info: 'KicsLean.forget_capsuleCounted' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms forget_capsuleCounted
+/-- info: 'KicsLean.capsule_stable' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms capsule_stable
+/-- info: 'KicsLean.narrow_holeFree' does not depend on any axioms -/
+#guard_msgs in #print axioms narrow_holeFree
 /-- info: 'KicsLean.capsuleCounted' does not depend on any axioms -/
 #guard_msgs in #print axioms capsuleCounted
 

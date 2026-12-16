@@ -525,3 +525,23 @@ Tim asked whether `=:=` accepts unverified unifiers. Reviewed with Fable (no esc
 | The surface `=:=` reaches only proved unifiers: `N.L`, `Bool.L` and their transports to connected generated types; any other type is refused | L9, D10, D30 | `Cleap/Meta/Lift.lean` (gate on `connectionExt`); Q4 (`Cleap/Tests/Constraints.lean`) |
 | The runtime's unifiers for lists and pairs have no proved laws, so their `Unify` instances are scoped to `KicsLean.Unverified` and used only by tests and exhibits | L9 | `KicsLean/Lifted.lean`; negative tests in `Cleap/Tests/Connect.lean` (no instance without `open scoped KicsLean.Unverified`) |
 | Laws for the pair and list unifiers; a `LawfulUnify` class that the surface gate and `Transport.unify` would require | L9, D10, D28 | Open: with R2's open obligation on product-sorted maps (planned under E1) |
+
+## 31. Step C2c: capsules that can't reveal counts, and a count gate on the source (`doc/TASK-C2c.md`)
+
+Revises section 25's rows P1 and C2b G1 (`doc/REVIEW-55-61.md`, #58–59).
+
+| Item (TASK-C2c) | Requirements and decisions | Verified by |
+| --- | --- | --- |
+| M1, Q1: the set-level result is lists up to the same members; `[0]` and `[0, 0]` are equal | L18, D24, D33 | `KicsLean/Capsule.lean` (`MemSet`, `MemSet.ofList_dup`, `ofList_zero_dup`, `ofList_eq_iff`, `ext`, `observe_dup`) |
+| R1: a client can't read multiplicity from a capsule | L18, D24 | `visibleSize`, `visibleSize'` (`Cleap/Tests/Capsule.lean`, errors pinned) |
+| Q2: the set-level laws over `MemSet`; decided capsules are equal | L4, D24 | `capsule_mem_iff`, `capsule_isEmpty_iff`, `capsule_decided_agree`, `capsule_decided_eq`, `capsule_undecided_of_not_exhaustive`, `capsule_undecided_of_rounds` |
+| R2: `zero1` and `zero2` have equal set-level capsules | L18, D24 | `zero_capsules_eq`; `row_zero2`; `zero1`'s refusal (`Cleap/Tests/CapsuleCount.lean`) |
+| M2, Q3: the permutation quotient only behind `CountedBag`; `forget` commutes with evaluation | D24, D33 | `KicsLean/CapsuleCount.lean` (`Bag`, `Bag.toMemSet`, `CountedBag.forget`, `groundAnswers`, `forget_capsuleCounted`, `capsuleCounted_count`) |
+| Q4: counts stable across fuel; count laws | L2, D33 | `groundAnswers_stable`, `capsule_stable`, `capsuleCounted_stable`, `CountedBag.count_pos_iff`, `CountedBag.size_eq_zero_iff`; `replay`, `folds` |
+| M3, M4: the count gate is a property of the source, checked by a trusted metaprogram and recorded | L18, L20, L22, D33, Q22 | `Cleap/Meta/CountGate.lean` (`checkSource`, `countGateExt`, `count_gate`, `#count_gate`); R3–R5 refusals and the report, pinned (`Cleap/Tests/CapsuleCount.lean`) |
+| M4: no gate is made without the source check | L20, D29 | `CountGate` (private constructor) and `#count_gate_audit`, pinned in `Cleap/Tests/CapsuleCount.lean` and `Cleap/Tests/Audit.lean`, with the fixture `bypassFixture` |
+| M6, G1: the term-level condition is necessary, not sufficient | D33 | `HoleFreeRuns` (was `VarFree`), the field `CountGate.holeFree`; `narrow_holeFree`; `boolZero_two` |
+| R6, R7: the five rows and the parallel rows unchanged | D33, L7 | `row_zero`, `row_zero2`, `row_unused` (gated); `row_shared`, `row_two`, `extra_sameArms` (ground answer list); `extra_outer`; `rows_parallel` (`Cleap/Tests/Parallel.lean`) |
+| M5, G2 (optional): the provenance invariant on hand-built programs | L23, D28, D33 | `Prov`, `Provenance`, `Prov.noVar`, `zeroOrZero_provenance`, `boolZeroShape_not_provenance`, `boolZeroShape_mislabelled` (`Cleap/Tests/CapsuleCount.lean`) |
+| M5 in the library: the invariant generated for each query, replacing the source check and the audit | L23, D28 | Open: after step P1 gives generated programs a sort context |
+| Report | | `doc/reports/REPORT-C2.md` §4 |
