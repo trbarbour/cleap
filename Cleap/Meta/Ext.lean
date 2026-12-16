@@ -77,6 +77,9 @@ structure Connection where
   approx : Name
   /-- Monotonicity lemmas the evidence tactic may use for this type (J2). -/
   monoLemmas : Array Name
+  /-- Goodness lemmas the goodness walker may use for this type (TASK-E1, E1.3); empty when
+  the type's scope predicate could not be generated. -/
+  goodLemmas : Array Name := #[]
   deriving Inhabited, Repr
 
 /-- Connected types: original type ↦ connection. -/

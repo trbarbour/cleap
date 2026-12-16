@@ -1,5 +1,5 @@
 import Cleap.Meta.Plan
-import Cleap.Meta.Evidence
+import Cleap.Meta.Goodness
 import Cleap.Meta.Admissible
 
 /-!
@@ -910,6 +910,11 @@ def liftGroup (src : Name) : CommandElabM Bool := do
   match st.mainGroup? with
   | some g => emitEvidence g none lifts
   | none => emitEvidence #[] lifts[0]? lifts
+  -- Goodness (TASK-E1, E1.3), in the same order; independent of the evidence (K11).
+  for g in st.siteGroups.reverse do emitGoodness g none (g.map (· ++ `L))
+  match st.mainGroup? with
+  | some g => emitGoodness g none lifts
+  | none => emitGoodness #[] lifts[0]? lifts
   return true
 
 end Cleap.Meta

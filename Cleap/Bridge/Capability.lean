@@ -36,8 +36,9 @@ theorem e3_source : SourceLevel Source.Examples.e3 enc (ofConst e3.L) := p3
 theorem e5_source : SourceLevel SourceTrees.e5m enc (ofConst e5.L) := p4
 
 -- `iterates` is proved since E1.1 (T2): before it, a definition with nested match sites got
--- evidence for its innermost site only.
-/-- info: Cleap.Bridge.e1b: iterates proved, good unsupported, exact unsupported, source proved -/
+-- evidence for its innermost site only. `good` is generated since E1.3, so exactness follows,
+-- with every capability of S2's sharing query proved.
+/-- info: Cleap.Bridge.e1b: iterates proved, good proved, exact proved, source proved -/
 #guard_msgs in #logic_outcomes e1b
 
 -- T2: the bundle of S2's sharing query exists, and the search exhausts.

@@ -1,4 +1,5 @@
 import Lean
+import KicsLean.GoodGeneric
 
 /-!
 # Cleap.Meta.MonoTac: syntax-directed monotonicity proofs (step E1, E1.2; decision K4)
@@ -36,10 +37,21 @@ def keysOf (e : Expr) : MetaM (Array Name) := do
   let k₂ := headKey? (← whnfR e)
   return (#[k₁, k₂].filterMap id).toList.eraseDups.toArray
 
-/-- The left side of a relation `R … a b`: the second-to-last explicit argument. -/
-def lhs? (e : Expr) : Option Expr :=
+/-- Which argument of a goal the walk follows. Monotonicity goals `R … a b` follow the left
+side `a` (the second-to-last argument); goodness goals `GoodS Γ t` (step E1.3) follow the
+subject `t` (the last). -/
+inductive Mode | mono | good
+  deriving BEq, Inhabited
+
+/-- The followed argument of a goal (see `Mode`). -/
+def subject? (m : Mode) (e : Expr) : Option Expr :=
   let args := e.getAppArgs
-  if args.size ≥ 2 then some args[args.size - 2]! else none
+  match m with
+  | .mono => if args.size ≥ 2 then some args[args.size - 2]! else none
+  | .good => args.back?
+
+/-- The left side of a relation `R … a b`: the second-to-last explicit argument. -/
+def lhs? (e : Expr) : Option Expr := subject? .mono e
 
 /-- A candidate: the term to apply and the key of its conclusion's left side (`none` for a
 lemma whose left side is a variable: tried as a fallback). -/
@@ -50,15 +62,65 @@ structure Cand where
   keys : Array Name
 
 /-- The candidate of a lemma or hypothesis of type `ty`. -/
-def candOf (term ty : Expr) : MetaM Cand := do
+def candOf (m : Mode) (term ty : Expr) : MetaM Cand := do
   forallTelescopeReducing ty fun xs concl => do
-    let some l := lhs? (← whnfR concl) | return { term, keys := #[] }
+    let some l := subject? m (← whnfR concl) | return { term, keys := #[] }
     -- A left side headed by one of the lemma's own variables matches anything.
     if l.getAppFn.isFVar && xs.contains l.getAppFn then return { term, keys := #[] }
     return { term, keys := ← keysOf l }
 
+/-- Tries to close `g` by applying `e` with no subgoals left. -/
+def tryClose (g : MVarId) (e : Expr) : MetaM Bool := do
+  let s ← saveState
+  try
+    let gs ← g.apply e
+    if gs.isEmpty then return true
+    s.restore; return false
+  catch _ => s.restore; return false
+
+/-- Closes a scope inclusion `Scope.Sub Γ Γ'` (goodness, E1.3): reflexivity, a hypothesis, a
+choice extension, a cons on both sides, or a hypothesis followed by more of these. A leaf
+closer with a small depth (K4). -/
+partial def subClose (fuel : Nat) (g : MVarId) : MetaM Bool := do
+  if fuel == 0 then return false
+  if ← g.isAssigned then return true
+  if ← tryClose g (← mkConstWithFreshMVarLevels ``KicsLean.Scope.Sub.refl) then return true
+  if ← tryClose g (← mkConstWithFreshMVarLevels ``KicsLean.Scope.Sub.choice) then return true
+  -- Only hypotheses that are inclusions: unifying an inclusion with anything else unfolds
+  -- `Sub` and membership, which can exhaust the recursion depth.
+  let hyps ← g.withContext do
+    return (← getLCtx).foldl (init := #[]) fun acc d =>
+      if d.isImplementationDetail || !d.type.isAppOfArity ``KicsLean.Scope.Sub 2 then acc
+      else acc.push d.toExpr
+  for h in hyps do
+    if ← tryClose g h then return true
+  -- A hypothesis `Sub A Γ'` closes `Sub Γ Γ'` after `Sub Γ A`.
+  for h in hyps do
+    let s ← saveState
+    try
+      let gs ← g.apply (← mkConstWithFreshMVarLevels ``KicsLean.Scope.Sub.trans)
+      -- `gs` = `h₁ : Sub Γ ?A`, `h₂ : Sub ?A Γ'`: `h₂` from the hypothesis, then `h₁`.
+      match gs with
+      | h₁ :: h₂ :: _ =>
+        if ← h₂.withContext (isDefEq (.mvar h₂) h) then
+          if ← subClose (fuel - 1) h₁ then return true
+        s.restore
+      | _ => s.restore
+    catch _ => s.restore
+  -- `Sub (e :: Γ) (e :: Γ')` from `Sub Γ Γ'`.
+  let s ← saveState
+  try
+    let gs ← g.apply (← mkConstWithFreshMVarLevels ``KicsLean.Scope.Sub.cons)
+    let mut ok := true
+    for sg in gs do
+      unless ← subClose (fuel - 1) sg do ok := false; break
+    if ok then return true
+    s.restore
+  catch _ => s.restore
+  return false
+
 /-- One step of the walk on `g`, within the depth bound `fuel`. Returns `true` if `g` closed. -/
-partial def walk (lemmas : Array Cand) (fuel : Nat) (g : MVarId) : MetaM Bool := do
+partial def walk (m : Mode) (lemmas : Array Cand) (fuel : Nat) (g : MVarId) : MetaM Bool := do
   if fuel == 0 then return false
   if ← g.isAssigned then return true
   let g ← (do let (_, g') ← g.intros; pure g')
@@ -67,13 +129,18 @@ partial def walk (lemmas : Array Cand) (fuel : Nat) (g : MVarId) : MetaM Bool :=
   if ty.isAppOfArity ``LE.le 4 then
     for c in [``Nat.le_refl, ``Nat.zero_le] do
       if ← tryClose g (mkConst c) then return true
+  -- Goodness side conditions: scopes, and the trivial argument condition of `Unit` arguments.
+  if ty.isAppOfArity ``KicsLean.Scope.Sub 2 then return ← subClose 6 g
+  if ty.isConstOf ``True then return ← tryClose g (mkConst ``True.intro)
+  if ty.isAppOfArity ``KicsLean.InScope 2 then
+    if ← tryClose g (mkConst ``True.intro) then return true
   -- Hypotheses first: they are the arguments' own monotonicity.
   let hyps ← g.withContext do
     let mut out := #[]
     for d in (← getLCtx) do
-      unless d.isImplementationDetail do out := out.push (← candOf d.toExpr d.type)
+      unless d.isImplementationDetail do out := out.push (← candOf m d.toExpr d.type)
     return out
-  let keys ← g.withContext do match lhs? ty with
+  let keys ← g.withContext do match subject? m ty with
     | some l => keysOf l
     | none => pure #[]
   let matching := (hyps ++ lemmas).filter fun c => c.keys.any keys.contains
@@ -84,29 +151,53 @@ partial def walk (lemmas : Array Cand) (fuel : Nat) (g : MVarId) : MetaM Bool :=
       let subgoals ← g.apply c.term { synthAssignedInstances := true, allowSynthFailures := false }
       let mut ok := true
       for sg in subgoals do
-        unless ← walk lemmas (fuel - 1) sg do ok := false; break
+        unless ← walk m lemmas (fuel - 1) sg do ok := false; break
       if ok then return true
       s.restore
     catch _ => s.restore
+  -- Goodness: a hypothesis about the same subject in a smaller scope, weakened (scopes grow
+  -- under a choice and in a continuation).
+  if m == .good then
+    let decls ← g.withContext do return (← getLCtx).decls.toList.filterMap id
+    for d in decls do
+      if d.isImplementationDetail then continue
+      -- Only a hypothesis about the goal's subject (by key): unifying with others can unfold
+      -- far.
+      let dKeys ← g.withContext do
+        let dty ← whnfR (← instantiateMVars d.type)
+        match subject? .good dty with
+        | some l => if dty.getAppFn.isConst then keysOf l else pure #[]
+        | none => pure #[]
+      unless dKeys.any keys.contains do continue
+      let s ← saveState
+      try
+        let gs ← g.apply (← mkConstWithFreshMVarLevels ``KicsLean.GoodS.weaken)
+        -- `gs` = `h : Sub ?Γ Γ'`, `ht : GoodS ?Γ t`: `ht` from the hypothesis, then `h`.
+        match gs with
+        | h :: ht :: _ =>
+          if ← ht.withContext (isDefEq (.mvar ht) d.toExpr) then
+            if ← subClose 6 h then return true
+          s.restore
+        | _ => s.restore
+      catch _ => s.restore
   return false
-where
-  tryClose (g : MVarId) (e : Expr) : MetaM Bool := do
-    let s ← saveState
-    try
-      let gs ← g.apply e
-      if gs.isEmpty then return true
-      s.restore; return false
-    catch _ => s.restore; return false
 
-/-- `cleap_mono [l₁, …]`: see the module doc. -/
-elab "cleap_mono " "[" ls:ident,* "]" : tactic => do
-  let lemmas ← ls.getElems.mapM fun l => do
+/-- The walk in mode `m` over the named lemmas, on the main goal. -/
+def runWalk (m : Mode) (tac : String) (ls : Array Ident) : TacticM Unit := do
+  let lemmas ← ls.mapM fun l => do
     let c ← realizeGlobalConstNoOverloadWithInfo l
     let e ← mkConstWithFreshMVarLevels c
-    candOf e (← inferType e)
+    candOf m e (← inferType e)
   let g ← getMainGoal
-  unless ← walk lemmas 400 g do
-    throwError "cleap_mono: no congruence lemma closes the goal{indentExpr (← g.getType)}"
+  unless ← walk m lemmas 400 g do
+    throwError "{tac}: no congruence lemma closes the goal{indentExpr (← g.getType)}"
   replaceMainGoal []
+
+/-- `cleap_mono [l₁, …]`: see the module doc. -/
+elab "cleap_mono " "[" ls:ident,* "]" : tactic => runWalk .mono "cleap_mono" ls.getElems
+
+/-- `cleap_good [l₁, …]`: the same walk on goodness goals `GoodS Γ t`, following `t`
+(step E1.3). -/
+elab "cleap_good " "[" ls:ident,* "]" : tactic => runWalk .good "cleap_good" ls.getElems
 
 end Cleap.Meta.MonoTac
