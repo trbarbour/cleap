@@ -351,3 +351,24 @@ Paired source/target theorems for the first queries, in the library `CleapBridge
 | Step report | all of the above | `doc/reports/REPORT-S2.md` |
 
 **Remaining trusted step.** `source%` is unverified meta code; its outputs are checked by `rfl` against hand-written trees, so a paired theorem is about the user's declaration up to the reader's fidelity to Lean's `let`, `have` and `match`.
+
+## 17. Step R2 (TASK-R2.md): sort-safe products → verification
+
+Step R2 serves L14 (sorts and state validity), L17 (answers preserve solution spaces) and L21 (representation independence), through D10, D28 and D30, and answers Q17 for first-order products. Decisions Y1–Y8 are the brief's. Every headline theorem's axioms are pinned with `#guard_msgs` on `#print axioms`: at most `propext` and `Quot.sound`, the concrete runs none. For L14 this section supersedes the "Verified today" and "Status" columns of section 12: the gap is closed for the signature `nat | bool | prod`, except W3 for product-sorted variables (open obligation below); sums remain (REPORT-R2 §2.2).
+
+| Theorem group (TASK-R2) | Serves | Verified by |
+| --- | --- | --- |
+| Z1, Y1: the closed signature, field sorts determined by position, sort predicate and witnesses | L14, D28, Q15 | `Srt`, `Srt.ctors`, `Srt.field`, `Srt.field_ctors`, `hasSort`, `hasSort_witness` (`KicsLean/Sorts.lean`) |
+| Z2, Y2, Y3: sort context with data roots and branch sites; compatibility, decidable | L14, D28 | `SortCtx`, `Site`, `sortOf`, `Compatible`, `compatibleB_iff` |
+| Z3: X1–X3 change status: the cross-sort map is well-scoped and not compatible | L14, D28 | `SortCounterexample.x4`; X1–X3 kept in `KicsLean/SortCounterexample.lean` |
+| Z4: same-sort alias, independent pair holes, shared component compatible | L14 | `z4_sameSort`, `z4_independent`, `z4_shared`, `z4_shared_wrong` |
+| Z5–Z7: canonicalisation keeps sorts; binding, aliasing, merging, guard insertion and branch selection preserve compatibility | L14, D10, D28 | `sortOf_canon`, `addAliasF_compatible`, `addBind_compatible`, `addBinds_compatible`, `checkConstraint_compatible`, `branchMaps_compatible`, `children_compatible` |
+| Z8: a contradiction in the second field of a merge fails after the first field succeeded | L14, D10 | `z8`, `z8_agree` |
+| Z9, Y5: one coherent, map-satisfying, sorted model per compatible well-scoped map, one completion per canonical class | L14, L17, D28 | `smodel`, `smodel_spec`, `smodel_canon` (`KicsLean/SortedModel.lean`) |
+| Z10, Q17: indexed values against the raw image, with closure, decoding and round trips | L21, D30, Q17 | `IVal`, `IVal.encode_decode`, `IVal.decode_encode`, `IVal.decode_none`, `RVal.toI_toR`, `IVal.toR_toI`; comparison in REPORT-R2 §2.7 |
+| Z11–Z13, Y4, Y6: typed terms per lifted type; the instance theorem over compatible states; compatibility carried through the search | L14, L4, D28 | `SortedTerm` (instances `N.L`, `Bool.L`, `Pair.L`), `sorted_has_instance`, `searchAt_compatible`, `searchAt_has_instance_sorted` (`KicsLean/SortedSearch.lean`) |
+| Z14: a free pair (the untyped model fails, the sorted one succeeds), a nested product with a repeated field, the counterexample typed but rejected | L14, Q15 | `freePair_untyped_fails`, `freePair_sorted`, `freePair_instances`, `nested_instances`, `nested_value`, `z14c_no_instance` (`KicsLean/SortedTests.lean`) |
+| Z15, Y8: search completeness for tuple products | L4, L19 | `ScopedComplete`, `Pair.L.simulate`, `Pair.L.children_wellScoped`, `Pair.L.probe_agree`, `Pair.L.probe_approx`; instances `Agrees`, `Completes`, `LawfulProbe` (`KicsLean/Products.lean`) |
+| Z16–Z18, Y7: joint answers `(x, y)`, `(x, z)` and the diagonal, for every exhaustive run; `(1, 7)` separates the first two | L17, L19, D28 | `pairSucc_covers_iff`, `pairFresh_covers_iff`, `pairDiag_covers_iff`, `separates`, `runs` (`KicsLean/ProductQueries.lean`) |
+| **Open obligation:** W3 (reported maps are well-scoped) for programs with product-sorted variables; Z13 assumes it, Z14 checks it on its runs | L14 | Gap; planned in E1 (REPORT-R2 §2.5) |
+| Step report | all of the above | `doc/reports/REPORT-R2.md` |
