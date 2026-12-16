@@ -232,10 +232,13 @@ def mkLets (binds : Array (Ident × Term × Term)) (body : Term) : MetaM Term :=
 /-- Re-elaborates the callee of a rigid call the way the generated call will: `c` with a
 fresh metavariable for each argument, the explicit ones' types and the result type unified with
 the source call's, and instance arguments synthesized (Lean fills in no default for an
-implicit `optParam`). Returns
+implicit `optParam`). With `proof := true` the callee's next binder (after the `nb` given
+arguments) is a precondition, and only the type after it is unified: the precondition may
+mention an implicit or instance argument, and unifying it with the source's would copy the
+source's argument instead of checking it (Codex on PR 47). Returns
 the first implicit or instance argument that doesn't come out as the source's (up to
 definitional equality), with the reason, or `none` when all do. -/
-def rebuiltMismatch (c : Name) (args : Array Expr) (nb : Nat) :
+def rebuiltMismatch (c : Name) (args : Array Expr) (nb : Nat) (proof : Bool := false) :
     MetaM (Option (Nat × Expr × MessageData)) := withNewMCtxDepth do
   let k := min args.size nb
   let cm ← mkConstWithFreshMVarLevels c
@@ -244,7 +247,18 @@ def rebuiltMismatch (c : Name) (args : Array Expr) (nb : Nat) :
   for i in [:k] do
     if bis[i]!.isExplicit then
       discard <| isDefEq (← inferType ms[i]!) (← inferType args[i]!)
-  discard <| isDefEq rest origTy
+  -- Past a precondition binder: the result type, which doesn't depend on the proof (checked by
+  -- the caller), so the body has no loose bound variable.
+  let past (t : Expr) : MetaM Expr := do
+    match ← whnf t with
+    | .forallE _ _ b _ =>
+      if b.hasLooseBVars then throwError "logic: a result type that depends on a proof"
+      return b
+    | t => return t
+  if proof && k == nb then
+    discard <| isDefEq (← past rest) (← past origTy)
+  else
+    discard <| isDefEq rest origTy
   for i in [:k] do
     if bis[i]!.isInstImplicit && !(← ms[i]!.mvarId!.isAssigned) then
       if let some s ← synthInstance? (← instantiateMVars (← inferType ms[i]!)) then
@@ -635,7 +649,7 @@ partial def liftRigid (ctx : BodyCtx) (c : Name) (ci : ConstantInfo) (args : Arr
   -- The generated call names only `c` and leaves every implicit and instance argument to
   -- elaboration. Each must come out as the source call's own argument (up to definitional
   -- equality), or the generated code would silently call a different function.
-  if let some (i, a, why) ← inCtx (rebuiltMismatch c args[:min args.size nArgs] nArgs) then
+  if let some (i, a, why) ← inCtx (rebuiltMismatch c args[:min args.size nArgs] nArgs proof?.isSome) then
     let what := if insts.contains i then "instance argument" else "implicit argument"
     fail m!"its {what}{indentExpr a}\n{why}"
   -- The precondition, its instance (K9) and, for `if h :`, agreement with the condition (D31).

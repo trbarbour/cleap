@@ -334,6 +334,30 @@ example : KicsLean.Refining N.L := pFree.R
 
 /-! ## T6g: refusals -/
 
+-- An instance argument that only the precondition mentions (Codex on PR 47): the source picks
+-- `mulZero`, generated code would find `instMulNat`, so the runtime would test another
+-- predicate. Refused, like any instance generated code wouldn't find (D31).
+/-- A nondefault `Mul Nat`. -/
+def mulZero : Mul Nat := ⟨fun _ _ => 0⟩
+
+/-- A precondition that depends on a `Mul Nat` instance. -/
+def CondW [Mul Nat] (a : N) : Prop := toNat a * 1 = toNat a
+
+instance [Mul Nat] (a : N) : Decidable (CondW a) := by unfold CondW; infer_instance
+
+def predW [Mul Nat] (a : N) (_h : CondW a) : N := a
+
+/--
+error: logic: `Cleap.Tests.Precondition.predW` is called rigidly (tier 2), but its instance argument
+  mulZero
+is not the one generated code would find:
+  instMulNat
+-/
+#guard_msgs in
+@[logic] def useW : N :=
+  let a := two
+  if h : @CondW mulZero a then @predW mulZero a h else failed
+
 /-- A precondition that mentions no value argument. -/
 def constP (a : N) (_h : 0 < 1) : N := a
 

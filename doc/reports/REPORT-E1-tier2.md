@@ -136,7 +136,12 @@ For the source slice after `doc/TASK-S3.md`, the rule for `if h : p ys then f xs
 - **Side conditions** (static, as in K2): `p ys` is syntactically the callee's precondition applied to variables; the decider is the elaborated instance; the else branch is `failed`.
 - **Adequacy target.** The paired theorem should mirror A4/A5: the lifted value is `embed v` iff the source rule gives `v`, with fuel needed only for `ys` when the condition fails. A general `else` branch (D34) would add a second premise and drop the "no demand on `xs \ ys`" clause only in the else branch.
 
-### 5.5 Proposed changes to `doc/DESIGN.md` (not made, per the brief)
+### 5.5 Codex review of the E2 head (two findings, both fixed)
+
+- **Audit coverage.** `Cleap/Tests/Precondition.lean`, `RigidInstances.lean` and `Grounding.lean` were imported after the `#audit_generated` commands, so their generated declarations got only R9. They are now imported by `Cleap/Tests/Audit.lean`; the pin moves to 554 declarations and 769 proofs (553/1 and 427/342 by profile), with no violation. Other test modules imported only by `CleapTests.lean` (`Fairness`, `Cost`, `Solver`, `Exhibits`, `Constrained`, `Capability`) belong to other steps and are left as they are; worth a sweep.
+- **An instance argument only the precondition mentions.** `rebuiltMismatch` unified the callee's remaining type, precondition included, with the source's, so an instance argument that appears only in the precondition was copied from the source instead of checked: `@predW mulZero a h` was accepted while generated code would decide with `instMulNat`. Reconstruction now unifies only the result type past the proof binder; `useW` is refused with the D31 message (checked to be accepted before the fix).
+
+### 5.6 Proposed changes to `doc/DESIGN.md` (not made, per the brief)
 
 - D35: record that a condition mentioning no value argument is refused (choice 1), and the two-argument limit (E2-7).
 - Laws of `known`: the optional upper fuel law of E2-2, if a later step needs fuel-free refinement.
