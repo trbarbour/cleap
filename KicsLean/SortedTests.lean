@@ -23,6 +23,8 @@ instances from the sorted instance theorem (Z13).
 namespace KicsLean.SortedTests
 
 open KicsLean
+-- The unifiers for lists and pairs have no proved laws: tests only (KicsLean/Lifted.lean).
+open scoped KicsLean.Unverified
 
 /-- A constraint whose bindings the checker accepts is typed. -/
 theorem constraintOK_of_check {Γ : SortCtx} {bs : Binds}

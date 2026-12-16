@@ -328,7 +328,15 @@ def unifyK : List.L α → List.L α → Binds → UnifyK → Bool.L
 
 end List.L
 
-instance {α : Type} [Unify α] : Unify (List.L α) := ⟨List.L.bindK, List.L.unifyK⟩
+namespace Unverified
+
+/-- Unification on lifted lists. **No laws are proved for it** (no operand-level meaning, no
+goodness, no sort safety): tests and exhibits only, so the instance is scoped to
+`KicsLean.Unverified`. The surface `=:=` never reaches it (it is refused at unconnected types,
+`Cleap/Meta/Lift.lean`). Proof planned with products under E1 (TRACE, R2's open obligation). -/
+scoped instance {α : Type} [Unify α] : Unify (List.L α) := ⟨List.L.bindK, List.L.unifyK⟩
+
+end Unverified
 
 namespace Pair.L
 
@@ -367,7 +375,14 @@ def unifyK : Pair.L α β → Pair.L α β → Binds → UnifyK → Bool.L
 
 end Pair.L
 
-instance {α β : Type} [Unify α] [Unify β] : Unify (Pair.L α β) := ⟨Pair.L.bindK, Pair.L.unifyK⟩
+namespace Unverified
+
+/-- Unification on lifted pairs. **No laws are proved for it**: tests and exhibits only, scoped
+to `KicsLean.Unverified` like the instance for lists. -/
+scoped instance {α β : Type} [Unify α] [Unify β] : Unify (Pair.L α β) :=
+  ⟨Pair.L.bindK, Pair.L.unifyK⟩
+
+end Unverified
 
 /-! ## `ignore` and `first` (L1–L3 of the step 2b tests)
 

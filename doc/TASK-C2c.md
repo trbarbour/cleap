@@ -85,7 +85,7 @@ Where the design and this brief disagree, follow this brief and record the disag
 - [ ] Every check of `doc/CHECKS.md` passes; axioms pinned; the audit re-pinned.
 - [ ] C2c.0 and C2c.1: Q1–Q4, R1, R2, R6, R7.
 - [ ] C2c.2: G1, R3–R5; the capability report shows the gate as checked by the generator.
-- [ ] `doc/TRACE.md` gains section 30. `doc/reports/REPORT-C2.md` gains a section for this step.
+- [ ] `doc/TRACE.md` gains section 31. `doc/reports/REPORT-C2.md` gains a section for this step.
 
 ## Out of scope
 

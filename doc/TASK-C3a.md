@@ -87,7 +87,7 @@ Hand-built terms over `N.L` and `Bool.L`, in a new test module.
 - [ ] C3a.0–C3a.1: V1–V3, T1, B1 (state only), B3, B10.
 - [ ] C3a.2–C3a.3: S1–S4, B1–B9.
 - [ ] C3a.4: A1, A2, B11 (or K12's fallback, reported).
-- [ ] `doc/TRACE.md` gains section 29. `doc/reports/REPORT-C3a.md` is written.
+- [ ] `doc/TRACE.md` gains section 30. `doc/reports/REPORT-C3a.md` is written.
 
 ## Out of scope
 
