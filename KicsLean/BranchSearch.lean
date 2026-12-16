@@ -1,0 +1,643 @@
+import KicsLean.Branch
+
+/-!
+# KicsLean.BranchSearch: the reference search over branches, the leaf check, and S1–S4, A1, A2
+
+doc/TASK-C3a.md C3a.2–C3a.4, K7–K12, S1–S4, A1, A2; doc/DESIGN.md D37, D12, D23, D36.
+
+**The search (K7, K11).** `bbfs` is the breadth-first search of `KicsLean.Search` over branches
+instead of maps: a node is a branch, a visit is one `bprobe`. A `need` gives one child per branch
+of the choice, an `assume` the extended map, a `post` the branch with the atom logged, once its
+references pass `LinAtom.refsOK` (K5). A post whose references fail that check, and a clash, are
+**refused**: the key goes in `refused`, the node has no child, and the round can't be exhaustive.
+One self-contained round; no accumulation and no deduplication (D23).
+
+**The leaf check (K8).** At a value, the candidate's log is checked once: the exact store of
+step C1b is built afresh from the map and the log's references (`exactStore`), the log's atoms are
+renamed to its columns through the checked table (`AtomLog.toAtoms`), and the checked driver
+runs (`solve`). All leaves closed: the candidate is dropped (`closed_no_truth`). A checked model:
+**witnessed**. Otherwise **unresolved**. An empty log has nothing to check and is witnessed. Each
+candidate keeps its own log (K9).
+
+**Flags (K10).** `undecided` is computed from the candidates that survive unresolved, nothing is
+set at a guard: a guarded `failed` whose solver call would be inconclusive leaves nothing behind
+(test B7). Budget and narrowing cuts keep their meaning.
+
+**Theorems.** Over a term that is good (`Completes.Good`) and typed (`SortedTerm.Typed S`):
+
+* **S1** `searchB_sound`: every valuation that holds for a candidate's branch and gives its
+  value an instance gives that instance as a value of the joint semantics `semA` of the term:
+  an answer of the program in which every demanded atom is true;
+* **S2** `searchB_covers`: without a budget cut and with nothing refused, every coherent sorted
+  valuation under which `semA` has a value is covered by a candidate, witnessed or unresolved;
+* **S3** `searchB_witnessed`: a witnessed candidate has an instance under one valuation that holds
+  for its branch (the joint model of the map pinned to the solver's numbers, `smodel`);
+* **S4** `searchB_exhaustive`: an exhaustive round has only witnessed candidates.
+* **A1** `searchB_noAtom`: on a term without atom guards, the branch search reports the answers and
+  flags of `bfs` at the same budget.
+* **A2** `searchB_root_iff`: for one unconditional atom guard at the root, per valuation, the branch
+  search covers exactly what step C1b's `bridgeX` covers for the same atom over a binding-only round
+  with one node less of budget.
+-/
+
+namespace KicsLean
+
+open Linear
+
+/-! ## Results -/
+
+/-- An answer of the branch search: a value and the branch that produced it (K9). -/
+structure BAnswer (α : Type) where
+  value : α
+  branch : Branch
+
+/-- The result of a round of `bbfs`. -/
+structure BResult (α : Type) where
+  /-- Answers, newest first while the search runs. -/
+  answers : List (BAnswer α)
+  flags : Flags
+  /-- Guard keys whose atom was refused: a clash, or references that fail `refsOK` (K5, K7). -/
+  refused : List ID
+  nodes : Nat
+
+section Search
+
+variable {α : Type} (S : SortCtx)
+
+/-- The children of a branch node. -/
+def bchildren (b : Branch) : BProbe α → List Branch
+  | .need i ars => (branchMaps i b.map 0 ars).map fun D => ⟨D, b.log⟩
+  | .assume _ D' => [⟨D', b.log⟩]
+  | .post g a => if a.refsOK S b.map then [⟨b.map, (g, a) :: b.log⟩] else []
+  | _ => []
+
+/-- Whether a probe is refused. -/
+def refusedP (b : Branch) : BProbe α → Bool
+  | .post _ a => !a.refsOK S b.map
+  | .clash _ _ => true
+  | _ => false
+
+/-- The key of a probe that posts or clashes. -/
+def keyOf : BProbe α → ID
+  | .post g _ => g
+  | .clash g _ => g
+  | _ => .prog []
+
+/-- Record a node's probe. -/
+def brecord (b : Branch) (r : BResult α) (p : BProbe α) : BResult α :=
+  let refused := if refusedP S b p then keyOf p :: r.refused else r.refused
+  match p with
+  | .value v => ⟨⟨v, b⟩ :: r.answers, r.flags, refused, r.nodes + 1⟩
+  | .cut => ⟨r.answers, { r.flags with narrowingCut := true }, refused, r.nodes + 1⟩
+  | _ => ⟨r.answers, r.flags, refused, r.nodes + 1⟩
+
+variable [NonDet α] [Normalize α] {β : Type} [Semantics α β] [Agrees α β] [Completes α β]
+  [SortedTerm α β] [BranchTerm α β]
+
+/-- Visit one node. -/
+def bvisit (t : α) (b : Branch) (r : BResult α) : List Branch × BResult α :=
+  let p := BranchTerm.bprobe b t
+  (bchildren S b p, brecord S b r p)
+
+/-- **The search over branches**: `bfs`, node for node, over branches. -/
+def bbfs (t : α) : Nat → List Branch → List Branch → BResult α → BResult α
+  | 0, [], [], r => r
+  | 0, _, _, r => { r with flags := { r.flags with budgetCut := true } }
+  | b + 1, B :: front, back, r =>
+    let (cs, r') := bvisit S t B r
+    bbfs t b front (cs.reverse ++ back) r'
+  | b + 1, [], back, r =>
+    match back.reverse with
+    | [] => r
+    | B :: front =>
+      let (cs, r') := bvisit S t B r
+      bbfs t b front cs.reverse r'
+
+end Search
+
+/-! ## The leaf check (K8) -/
+
+/-- The label of a surviving candidate. -/
+inductive BLabel where
+  /-- A checked model `m` of the exact store and the log's column atoms. -/
+  | witnessed (m : List Int)
+  /-- The solver neither closed nor modelled the store. -/
+  | unresolved
+  deriving DecidableEq, Repr
+
+def BLabel.isUnresolved : BLabel → Bool
+  | .unresolved => true
+  | _ => false
+
+/-- **K8.** Check a branch at a value: `none` drops it (a checked refutation). -/
+def leafLabel (S : SortCtx) (solver : List Atom → Verdict) (credit : Nat) (b : Branch) :
+    Option BLabel :=
+  if b.log.isEmpty then some (.witnessed [])
+  else match exactStore S b.map b.log.cols with
+    | none => some .unresolved
+    | some E =>
+      let ls := solve solver credit (E.atoms ++ b.log.toAtoms)
+      if ls.all Leaf.isClosed then none
+      else match ls.findSome? Leaf.modelOf with
+        | some m => some (.witnessed m)
+        | none => some .unresolved
+
+/-- A candidate: an answer of the search and its label. -/
+structure Candidate (α : Type) where
+  answer : BAnswer α
+  label : BLabel
+
+/-- The result of a round with the leaf check. -/
+structure BSearchResult (α : Type) where
+  /-- Candidates, in the order found; each carries its own log (K9). -/
+  candidates : List (Candidate α)
+  flags : Flags
+  refused : List ID
+  nodes : Nat
+
+/-- Exhaustive: no cut, nothing undecided, nothing refused. -/
+def BSearchResult.exhaustive {α : Type} (r : BSearchResult α) : Bool :=
+  r.flags.exhaustive && r.refused.isEmpty
+
+section Round
+
+variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β] [Completes α β]
+  [SortedTerm α β] [BranchTerm α β]
+
+/-- **One round of the branch search (K11)**, with the leaf check. `undecided` is computed from
+the surviving unresolved candidates (K10). -/
+def searchB (S : SortCtx) (solver : List Atom → Verdict) (credit : Nat) (t : α)
+    (budget : Nat := defaultBudget) : BSearchResult α :=
+  let r := bbfs S t budget [Branch.root] [] ⟨[], Flags.none, [], 0⟩
+  let cs := r.answers.reverse.filterMap fun x => (leafLabel S solver credit x.branch).map (⟨x, ·⟩)
+  ⟨cs, { r.flags with undecided := r.flags.undecided || cs.any (·.label.isUnresolved) },
+    r.refused, r.nodes⟩
+
+end Round
+
+/-! ## Generic laws of `bbfs` -/
+
+section Laws
+
+variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β] [Completes α β]
+  [SortedTerm α β] [BranchTerm α β] (S : SortCtx)
+
+omit [NonDet α] [Normalize α] in
+theorem brecord_answers (b : Branch) (r : BResult α) (p : BProbe α) {x : BAnswer α}
+    (h : x ∈ (brecord S b r p).answers) :
+    x ∈ r.answers ∨ (x.branch = b ∧ p = .value x.value) := by
+  cases p <;> simp only [brecord, List.mem_cons] at h
+  case value v =>
+    rcases h with rfl | h
+    · exact .inr ⟨rfl, rfl⟩
+    · exact .inl h
+  all_goals exact .inl h
+
+omit [NonDet α] [Normalize α] in
+theorem brecord_answers_mono (b : Branch) (r : BResult α) (p : BProbe α) {x : BAnswer α}
+    (h : x ∈ r.answers) : x ∈ (brecord S b r p).answers := by
+  cases p <;> simp [brecord, h]
+
+omit [NonDet α] [Normalize α] in
+theorem brecord_value (b : Branch) (r : BResult α) {a : α} :
+    ⟨a, b⟩ ∈ (brecord S b r (.value a)).answers := by
+  simp [brecord]
+
+omit [NonDet α] [Normalize α] in
+theorem brecord_refused_mono (b : Branch) (r : BResult α) (p : BProbe α) {g : ID}
+    (h : g ∈ r.refused) : g ∈ (brecord S b r p).refused := by
+  cases p <;> simp only [brecord] <;> split <;> simp [h]
+
+omit [NonDet α] [Normalize α] in
+theorem brecord_refused (b : Branch) (r : BResult α) {p : BProbe α} (h : refusedP S b p = true) :
+    (brecord S b r p).refused ≠ [] := by
+  cases p <;> simp [brecord, h]
+
+theorem bbfs_mono (t : α) : ∀ (k : Nat) (F B : List Branch) (r : BResult α),
+    (∀ x ∈ r.answers, x ∈ (bbfs S t k F B r).answers) ∧
+    (∀ g ∈ r.refused, g ∈ (bbfs S t k F B r).refused) := by
+  intro k
+  induction k with
+  | zero => intro F B r; cases F <;> cases B <;> simp [bbfs]
+  | succ k ih =>
+    intro F B r
+    cases F with
+    | cons b F =>
+      exact ⟨fun x hx => (ih _ _ _).1 x (brecord_answers_mono S b r _ hx),
+        fun g hg => (ih _ _ _).2 g (brecord_refused_mono S b r _ hg)⟩
+    | nil =>
+      simp only [bbfs]
+      split
+      · exact ⟨fun x hx => hx, fun g hg => hg⟩
+      · rename_i b F _
+        exact ⟨fun x hx => (ih _ _ _).1 x (brecord_answers_mono S b r _ hx),
+          fun g hg => (ih _ _ _).2 g (brecord_refused_mono S b r _ hg)⟩
+
+/-- **Coverage over branches.** Let `I` be an invariant of nodes such that every node with `I`
+has a value, a child with `I`, or is refused. If `bbfs` ends without a budget cut and with nothing
+refused, every queued node with `I` leads to a recorded answer whose branch has `I`. -/
+theorem bbfs_covers (t : α) (I : Branch → Prop)
+    (hstep : ∀ b, I b → (∃ a, BranchTerm.bprobe b t = .value a) ∨
+      (∃ b' ∈ bchildren S b (BranchTerm.bprobe b t), I b') ∨
+      refusedP S b (BranchTerm.bprobe b t) = true) :
+    ∀ (k : Nat) (F B : List Branch) (r : BResult α),
+      (bbfs S t k F B r).flags.budgetCut = false → (bbfs S t k F B r).refused = [] →
+      ∀ b ∈ F ++ B.reverse, I b →
+        ∃ x ∈ (bbfs S t k F B r).answers, I x.branch ∧
+          BranchTerm.bprobe x.branch t = .value x.value := by
+  have hone : ∀ (k : Nat) (b₀ : Branch) (rest back : List Branch) (r : BResult α),
+      (∀ (F' B' : List Branch) (r' : BResult α),
+        (bbfs S t k F' B' r').flags.budgetCut = false → (bbfs S t k F' B' r').refused = [] →
+        ∀ b ∈ F' ++ B'.reverse, I b →
+          ∃ x ∈ (bbfs S t k F' B' r').answers, I x.branch ∧
+            BranchTerm.bprobe x.branch t = .value x.value) →
+      (bbfs S t k rest ((bvisit S t b₀ r).1.reverse ++ back) (bvisit S t b₀ r).2).flags.budgetCut =
+        false →
+      (bbfs S t k rest ((bvisit S t b₀ r).1.reverse ++ back) (bvisit S t b₀ r).2).refused = [] →
+      ∀ b ∈ b₀ :: (rest ++ back.reverse), I b →
+        ∃ x ∈ (bbfs S t k rest ((bvisit S t b₀ r).1.reverse ++ back) (bvisit S t b₀ r).2).answers,
+          I x.branch ∧ BranchTerm.bprobe x.branch t = .value x.value := by
+    intro k b₀ rest back r ih hcut href b hb hI
+    rcases List.mem_cons.mp hb with rfl | hb
+    · rcases hstep b hI with ⟨a, ha⟩ | ⟨b', hb', hI'⟩ | hr
+      · refine ⟨⟨a, b⟩, (bbfs_mono S t _ _ _ _).1 _ ?_, hI, ha⟩
+        simp only [bvisit, ha]; exact brecord_value S b r
+      · exact ih _ _ _ hcut href b' (by simp [bvisit, hb']) hI'
+      · exfalso
+        have hne := brecord_refused S b r hr
+        obtain ⟨g, hg⟩ := List.exists_mem_of_ne_nil _ hne
+        have := (bbfs_mono S t k rest ((bvisit S t b r).1.reverse ++ back) (bvisit S t b r).2).2 g
+          (by simpa [bvisit] using hg)
+        rw [href] at this; cases this
+    · exact ih _ _ _ hcut href b (by
+        simp only [List.reverse_append, List.reverse_reverse, List.mem_append] at hb ⊢
+        rcases hb with h | h <;> simp [h]) hI
+  intro k
+  induction k with
+  | zero =>
+    intro F B r hcut _ b hb _
+    cases F <;> cases B <;> simp_all [bbfs]
+  | succ k ih =>
+    intro F B r hcut href b hb hI
+    cases F with
+    | cons b₀ F => exact hone k b₀ F B r ih hcut href b (by simpa using hb) hI
+    | nil =>
+      simp only [List.nil_append] at hb
+      rcases hbr : B.reverse with _ | ⟨b₀, F⟩
+      · rw [hbr] at hb; cases hb
+      · rw [hbr] at hb
+        simp only [bbfs, hbr] at hcut href ⊢
+        have := hone k b₀ F [] r ih (by simpa using hcut) (by simpa using href) b
+          (by simpa using hb) hI
+        simp only [List.append_nil] at this
+        exact this
+
+/-- The branches of recorded answers keep any property the queue keeps, and the recorded answers
+are values of their branch's probe. -/
+theorem bbfs_answers_inv (t : α) (I : Branch → Prop)
+    (hch : ∀ b, I b → ∀ b' ∈ bchildren S b (BranchTerm.bprobe b t), I b') :
+    ∀ (k : Nat) (F B : List Branch) (r : BResult α),
+      (∀ b ∈ F ++ B.reverse, I b) →
+      (∀ x ∈ r.answers, I x.branch ∧ BranchTerm.bprobe x.branch t = .value x.value) →
+      ∀ x ∈ (bbfs S t k F B r).answers, I x.branch ∧
+        BranchTerm.bprobe x.branch t = .value x.value := by
+  have hvis : ∀ (b : Branch) (r : BResult α), I b →
+      (∀ x ∈ r.answers, I x.branch ∧ BranchTerm.bprobe x.branch t = .value x.value) →
+      ∀ x ∈ (bvisit S t b r).2.answers, I x.branch ∧
+        BranchTerm.bprobe x.branch t = .value x.value := by
+    intro b r hb hr x hx
+    rcases brecord_answers S b r _ hx with h | ⟨h1, h2⟩
+    · exact hr x h
+    · rw [h1]; exact ⟨hb, h2⟩
+  intro k
+  induction k with
+  | zero => intro F B r _ hr; cases F <;> cases B <;> simpa [bbfs] using hr
+  | succ k ih =>
+    intro F B r hq hr
+    cases F with
+    | cons b F =>
+      refine ih _ _ _ ?_ (hvis b r (hq b (by simp)) hr)
+      intro b' hb'
+      simp only [List.reverse_append, List.reverse_reverse, List.mem_append] at hb'
+      rcases hb' with h | h | h
+      · exact hq b' (by simp [h])
+      · exact hq b' (by simp [h])
+      · exact hch b (hq b (by simp)) b' (by simpa [bvisit] using h)
+    | nil =>
+      simp only [bbfs]
+      split
+      · exact hr
+      · rename_i b F hbr
+        have hq' : ∀ b' ∈ b :: F, I b' := fun b' h => hq b' (by simp [hbr, h])
+        refine ih _ _ _ ?_ (hvis b r (hq' b (by simp)) hr)
+        intro b' hb'
+        simp only [List.reverse_reverse, List.mem_append] at hb'
+        rcases hb' with h | h
+        · exact hq' b' (by simp [h])
+        · exact hch b (hq' b (by simp)) b' (by simpa [bvisit] using h)
+
+end Laws
+
+/-! ## V1 through the search: every queued branch is valid -/
+
+section Valid
+
+variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β] [Completes α β]
+  [SortedTerm α β] [BranchTerm α β] {S : SortCtx}
+
+theorem extends_sub {D D' : DecisionMap} (h : Extends D' D) : ∀ e ∈ D, e ∈ D' := by
+  obtain ⟨E, rfl⟩ := h; exact fun e he => List.mem_append_right _ he
+
+theorem branchMaps_extends {c : ID} {D : DecisionMap} :
+    ∀ (k : Nat) (ars : List Nat), ∀ D' ∈ branchMaps c D k ars, Extends D' D
+  | _, [], _, h => by simp [branchMaps] at h
+  | k, a :: ars, D', h => by
+    simp only [branchMaps, List.mem_cons] at h
+    rcases h with rfl | h
+    · exact Extends.cons _
+    · exact branchMaps_extends (k + 1) ars D' h
+
+/-- **V1.** The children of a valid branch of a good, typed term are valid. -/
+theorem bchildren_valid {t : α} (hG : Completes.Good t) (ht : SortedTerm.Typed S t)
+    {b : Branch} (hb : b.Valid S) : ∀ b' ∈ bchildren S b (BranchTerm.bprobe b t), b'.Valid S := by
+  intro b' hb'
+  rcases BranchTerm.bprobe_cases b t with ⟨g, a, h, hl⟩ | ⟨g, a, a', h, _, _⟩ | h
+  · rw [h] at hb'
+    simp only [bchildren] at hb'
+    split at hb'
+    · rename_i hr
+      rw [List.mem_singleton.mp hb']
+      exact hb.post hl hr
+    · cases hb'
+  · rw [h] at hb'; cases hb'
+  · rw [h] at hb'
+    generalize hq : Normalize.probe b.map (BranchTerm.erase t) = q at h hb'
+    have hws := Completes.children_ws (BranchTerm.erase_good hG) hb.ws
+    have hok := SortedTerm.probe_ok hb.compat (BranchTerm.erase_typed (S := S) ht)
+    rw [hq] at hws hok
+    have hC := children_compatible hb.compat hok
+    cases q with
+    | need i ars =>
+      simp only [BProbe.lift, bchildren, List.mem_map] at hb'
+      obtain ⟨D', hD', rfl⟩ := hb'
+      exact hb.extend (hws D' (by simpa [children] using hD'))
+        (hC D' (by simpa [children] using hD')) (extends_sub (branchMaps_extends 0 ars D' hD'))
+    | assume j D' =>
+      simp only [BProbe.lift, bchildren, List.mem_singleton] at hb'
+      subst hb'
+      exact hb.extend (hws D' (by simp [children])) (hC D' (by simp [children]))
+        (extends_sub (BranchTerm.assume_extends b h))
+    | value _ => simp [BProbe.lift, bchildren] at hb'
+    | fail => simp [BProbe.lift, bchildren] at hb'
+    | cut => simp [BProbe.lift, bchildren] at hb'
+
+/-- Every answer of a round of a good, typed term has a valid branch and is the value of its
+branch's probe. -/
+theorem bbfs_valid {t : α} (hG : Completes.Good t) (ht : SortedTerm.Typed S t) (k : Nat) :
+    ∀ x ∈ (bbfs S t k [Branch.root] [] ⟨[], Flags.none, [], 0⟩).answers,
+      x.branch.Valid S ∧ BranchTerm.bprobe x.branch t = .value x.value :=
+  bbfs_answers_inv S t (Branch.Valid S) (fun _ hb => bchildren_valid hG ht hb) k _ _ _
+    (by simp [Branch.valid_root]) (fun _ h => by cases h)
+
+end Valid
+
+/-! ## S1–S4 -/
+
+section Theorems
+
+variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β] [Completes α β]
+  [SortedTerm α β] [BranchTerm α β] {S : SortCtx}
+
+theorem mem_searchB {solver : List Atom → Verdict} {credit : Nat} {t : α} {budget : Nat}
+    {c : Candidate α} (hc : c ∈ (searchB S solver credit t budget).candidates) :
+    c.answer ∈ (bbfs S t budget [Branch.root] [] ⟨[], Flags.none, [], 0⟩).answers ∧
+      leafLabel S solver credit c.answer.branch = some c.label := by
+  simp only [searchB, List.mem_filterMap, List.mem_reverse] at hc
+  obtain ⟨x, hx, hxc⟩ := hc
+  obtain ⟨l, hl, rfl⟩ := Option.map_eq_some_iff.mp hxc
+  exact ⟨hx, hl⟩
+
+/-- A branch's value, under a valuation that holds for it, is the realized term's value. -/
+theorem value_realize {b : Branch} {t a : α} {σ : Valuation} (hA : b.log.AllTrue σ)
+    (h : BranchTerm.bprobe b t = .value a) :
+    Normalize.probe b.map (BranchTerm.realize σ t) = .value a :=
+  (BranchTerm.bprobe_realize hA t).1 (.value a) h
+
+/-- **S1, soundness of instances.** For a candidate with branch `b`, every valuation that holds for
+`b` and gives the candidate's value an instance `v` gives `v` as a value of the joint semantics of
+the term: an answer of the program in which every demanded atom is true. -/
+theorem searchB_sound (solver : List Atom → Verdict) (credit : Nat) {t : α} (budget : Nat)
+    (hG : Completes.Good t) (ht : SortedTerm.Typed S t) {c : Candidate α}
+    (hc : c ∈ (searchB S solver credit t budget).candidates) {σ : Valuation} {v : β}
+    (hH : c.answer.branch.Holds S σ) (hI : Instance σ c.answer.value v) :
+    BranchTerm.semA σ t = .value v := by
+  obtain ⟨hx, _⟩ := mem_searchB hc
+  obtain ⟨hV, hp⟩ := bbfs_valid hG ht budget _ hx
+  have hr := value_realize hH.atoms hp
+  have he : eval c.answer.branch.map (BranchTerm.realize σ t) = .value c.answer.value := by
+    simp [eval, hr, Probe.toOutcome]
+  have := Agrees.agree hV.ws hH.coherent hH.sat
+    (Completes.good_scoped (BranchTerm.realize_good σ hG)) he
+  rw [BranchTerm.semA_realize, this]
+  exact hI
+
+/-- The leaf check keeps every branch that holds under some valuation. -/
+theorem leafLabel_some {solver : List Atom → Verdict} {credit : Nat} {b : Branch} {σ : Valuation}
+    (hσ : Coherent σ) (hD : σ ⊨ b.map) (hA : b.log.AllTrue σ) :
+    ∃ l, leafLabel S solver credit b = some l := by
+  unfold leafLabel
+  split
+  · exact ⟨_, rfl⟩
+  · split
+    · exact ⟨_, rfl⟩
+    · rename_i E hE
+      dsimp only
+      split
+      · rename_i hall; exact absurd hA (closed_no_truth solver credit hE hall hσ hD)
+      · split
+        · exact ⟨_, rfl⟩
+        · exact ⟨_, rfl⟩
+
+/-- **S2, coverage of candidates.** If the round has no budget cut and refuses nothing, every
+coherent sorted valuation under which the joint semantics of the term has a value `v` is covered
+by a candidate, witnessed or unresolved: its branch holds and `v` is an instance of its value. -/
+theorem searchB_covers (solver : List Atom → Verdict) (credit : Nat) {t : α} (budget : Nat)
+    (hG : Completes.Good t) (ht : SortedTerm.Typed S t)
+    (hcut : (searchB S solver credit t budget).flags.budgetCut = false)
+    (href : (searchB S solver credit t budget).refused = [])
+    {σ : Valuation} {v : β} (hσ : Coherent σ) (hs : Sorted S σ)
+    (hv : BranchTerm.semA σ t = .value v) :
+    ∃ c ∈ (searchB S solver credit t budget).candidates, c.answer.branch.Holds S σ ∧
+      Instance σ c.answer.value v := by
+  have hv' : Semantics.sem σ (BranchTerm.realize σ t) = .value v := by
+    rw [← BranchTerm.semA_realize]; exact hv
+  have hGr := BranchTerm.realize_good σ hG
+  let I : Branch → Prop := fun b => b.Valid S ∧ b.Holds S σ
+  have hstep : ∀ b, I b → (∃ a, BranchTerm.bprobe b t = .value a) ∨
+      (∃ b' ∈ bchildren S b (BranchTerm.bprobe b t), I b') ∨
+      refusedP S b (BranchTerm.bprobe b t) = true := by
+    intro b ⟨hV, hH⟩
+    have hsim := Completes.simulate hGr hV.ws hH.coherent hH.sat hv'
+    have hreal := BranchTerm.bprobe_realize hH.atoms t
+    rcases BranchTerm.bprobe_cases b t with ⟨g, a, h, hl⟩ | ⟨g, a, a', h, _, _⟩ | h
+    · -- a fresh post: the atom is true, since the realized term does not fail here
+      have htr : a.truth σ = true := by
+        rcases hreal.2 g a h with h1 | h1
+        · exact h1
+        · exfalso
+          rw [h1] at hsim
+          rcases hsim with ⟨_, h2⟩ | ⟨_, h2, _⟩
+          · cases h2
+          · simp [children] at h2
+      by_cases hr : a.refsOK S b.map = true
+      · refine .inr (.inl ⟨⟨b.map, (g, a) :: b.log⟩, by simp [h, bchildren, hr], hV.post hl hr,
+          ⟨hH.coherent, hH.sorted, hH.sat, AtomLog.true_cons.mpr ⟨htr, hH.atoms⟩⟩⟩)
+      · exact .inr (.inr (by simp [h, refusedP, hr]))
+    · exact .inr (.inr (by simp [h, refusedP]))
+    · have hp := hreal.1 _ h
+      rcases hsim with ⟨a, ha⟩ | ⟨D', hD', hws', hsD'⟩
+      · rw [hp] at ha
+        exact .inl ⟨a, by rw [h, ha]; rfl⟩
+      · rw [hp] at hD'
+        refine .inr (.inl ⟨⟨D', b.log⟩, ?_, ?_, hH.coherent, hH.sorted, hsD', hH.atoms⟩)
+        · rw [h]
+          generalize Normalize.probe b.map (BranchTerm.erase t) = q at hD'
+          cases q <;> simp_all [BProbe.lift, bchildren, children]
+        · have hch := bchildren_valid hG ht hV
+          refine hch ⟨D', b.log⟩ ?_
+          rw [h]
+          generalize Normalize.probe b.map (BranchTerm.erase t) = q at hD'
+          cases q <;> simp_all [BProbe.lift, bchildren, children]
+  have hcut' : (bbfs S t budget [Branch.root] [] ⟨[], Flags.none, [], 0⟩).flags.budgetCut =
+      false := by simpa [searchB] using hcut
+  have href' : (bbfs S t budget [Branch.root] [] ⟨[], Flags.none, [], 0⟩).refused = [] := by
+    simpa [searchB] using href
+  obtain ⟨x, hx, ⟨hV, hH⟩, hpx⟩ := bbfs_covers S t I hstep budget _ _ _ hcut' href'
+    Branch.root (by simp) ⟨Branch.valid_root S, hσ, hs, (fun _ h => by cases h),
+      AtomLog.true_nil σ⟩
+  obtain ⟨l, hl⟩ := leafLabel_some (S := S) (solver := solver) (credit := credit) hH.coherent hH.sat
+    hH.atoms
+  refine ⟨⟨x, l⟩, ?_, hH, ?_⟩
+  · simp only [searchB, List.mem_filterMap, List.mem_reverse]
+    exact ⟨x, hx, by simp [hl]⟩
+  · have hr := value_realize hH.atoms hpx
+    have he : eval x.branch.map (BranchTerm.realize σ t) = .value x.value := by
+      simp [eval, hr, Probe.toOutcome]
+    have := Agrees.agree hV.ws hH.coherent hH.sat (Completes.good_scoped hGr) he
+    unfold Instance; rw [← this]; exact hv'
+
+/-- Numeral pins fit the number sort. -/
+theorem numBinds_ok {u : ID} (hu : sortOf S u = some .nat) :
+    ∀ (n : Nat), ∀ e ∈ numBinds u n, BindOK S e := by
+  intro n
+  induction n generalizing u with
+  | zero =>
+    intro e he
+    simp only [numBinds, List.mem_singleton] at he; subst he
+    show CtorOK S u 0 0
+    simp [CtorOK, hu, Srt.ctors]
+  | succ n ih =>
+    intro e he
+    simp only [numBinds, List.mem_cons] at he
+    rcases he with rfl | he
+    · show CtorOK S u 1 1
+      simp [CtorOK, hu, Srt.ctors]
+    · exact ih (by simp [sortOf_arg, hu, Srt.field]) e he
+
+/-- The pins of an exact store fit the number sort. -/
+theorem pins_ok {D : DecisionMap} {vars : List ID} {E : ExactStore}
+    (h : exactStore S D vars = some E) (ρ : Nat → Int) :
+    ∀ e ∈ pinsOf D E.cols ρ, BindOK S e := by
+  obtain ⟨hok, hc, _⟩ := exactStore_spec h
+  intro e he
+  simp only [pinsOf, List.mem_flatMap] at he
+  obtain ⟨u, hu, he⟩ := he
+  simp only [undecidedIn, List.mem_filter, mem_nubID] at hu
+  have hall : (interned D vars).all (fun u => sortOf S u == some .nat) = true := by
+    simp only [exactOK, Bool.and_eq_true] at hok; exact hok.1.2
+  rw [hc] at hu
+  have := List.all_eq_true.mp hall u hu.1
+  exact numBinds_ok (beq_iff_eq.mp this) _ e he
+
+/-- **S3, presence.** A witnessed candidate has an instance under one valuation that holds for its
+branch: the joint sorted model of its map pinned to the solver's numbers. -/
+theorem searchB_witnessed (solver : List Atom → Verdict) (credit : Nat) {t : α} (budget : Nat)
+    (hG : Completes.Good t) (ht : SortedTerm.Typed S t) {c : Candidate α}
+    (hc : c ∈ (searchB S solver credit t budget).candidates) {m : List Int}
+    (hl : c.label = .witnessed m) :
+    ∃ (σ : Valuation) (v : β), c.answer.branch.Holds S σ ∧ Instance σ c.answer.value v := by
+  obtain ⟨hx, hlab⟩ := mem_searchB hc
+  obtain ⟨hV, hp⟩ := bbfs_valid hG ht budget _ hx
+  -- the value is typed: the probe is the binding-only probe of the erased term
+  have hpe : Normalize.probe c.answer.branch.map (BranchTerm.erase t) = .value c.answer.value := by
+    rcases BranchTerm.bprobe_cases c.answer.branch t with ⟨g, a, h, _⟩ | ⟨g, a, _, h, _, _⟩ | h
+    · rw [hp] at h; cases h
+    · rw [hp] at h; cases h
+    · rw [hp] at h
+      generalize Normalize.probe c.answer.branch.map (BranchTerm.erase t) = q at h ⊢
+      cases q <;> simp_all [BProbe.lift]
+  have hvt := SortedTerm.probe_value hV.compat (BranchTerm.erase_typed (S := S) ht) hpe
+  generalize hb : c.answer.branch = b at hV hlab hpe
+  unfold leafLabel at hlab
+  split at hlab
+  · -- an empty log: the joint sorted model of the map
+    rename_i hemp
+    obtain ⟨hc', hs', hso⟩ := smodel_spec hV.ws hV.compat
+    obtain ⟨v, hv⟩ := SortedTerm.sem_value hso hvt
+    refine ⟨smodel S b.map, v, ⟨hc', hso, hs', ?_⟩, hv⟩
+    intro e he
+    rw [List.isEmpty_iff] at hemp; rw [hemp] at he; cases he
+  · split at hlab
+    · rw [hl] at hlab; cases hlab
+    · rename_i E hE
+      dsimp only at hlab
+      split at hlab
+      · cases hlab
+      · split at hlab
+        · rename_i m' hm
+          obtain ⟨Δ, hΔ⟩ := findSome_modelOf _ hm
+          have hmod := solve_model_sound solver credit _ _ Δ hΔ
+          obtain ⟨hmE, hmA⟩ := models_append.mp hmod
+          obtain ⟨hbs, D', hadd, hws'⟩ := exact_pins_add hV.ws hE (envOf m')
+          have hC' := addBinds_compatible hV.compat (pins_ok hE (envOf m')) hadd
+          obtain ⟨hc', hs', hso⟩ := smodel_spec hws' hC'
+          obtain ⟨hsD, hsP⟩ := (DecisionMap.addBinds_sat_iff hV.ws hbs hadd hc').mp hs'
+          obtain ⟨hN, henv⟩ := pinned_env hV.ws hE hmE hc' hsD hsP
+          have hA : b.log.AllTrue (smodel S D') :=
+            AtomLog.true_iff.mpr ⟨hN, (models_congr b.log.atomsWithin henv).mpr hmA⟩
+          obtain ⟨v, hv⟩ := SortedTerm.sem_value hso hvt
+          exact ⟨smodel S D', v, ⟨hc', hso, hsD, hA⟩, hv⟩
+        · rw [hl] at hlab; cases hlab
+
+/-- **S4.** An exhaustive round has only witnessed candidates; with S2 and S3, its candidates
+are exactly the solutions. -/
+theorem searchB_exhaustive {solver : List Atom → Verdict} {credit : Nat} {t : α} {budget : Nat}
+    (h : (searchB S solver credit t budget).exhaustive = true) :
+    ∀ c ∈ (searchB S solver credit t budget).candidates, ∃ m, c.label = .witnessed m := by
+  intro c hc
+  simp only [BSearchResult.exhaustive, Flags.exhaustive, Bool.and_eq_true, Bool.not_eq_true',
+    searchB, Bool.or_eq_false_iff] at h
+  have hany := h.1.2.2
+  cases hl : c.label with
+  | witnessed m => exact ⟨m, rfl⟩
+  | unresolved =>
+    exfalso
+    have : (searchB S solver credit t budget).candidates.any (·.label.isUnresolved) = true :=
+      List.any_eq_true.mpr ⟨c, hc, by simp [hl, BLabel.isUnresolved]⟩
+    simp only [searchB] at this
+    rw [this] at hany; cases hany
+
+end Theorems
+
+/-! ## Axioms (pinned) -/
+
+/-- info: 'KicsLean.searchB_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms searchB_sound
+/-- info: 'KicsLean.searchB_covers' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms searchB_covers
+/-- info: 'KicsLean.searchB_witnessed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms searchB_witnessed
+/-- info: 'KicsLean.searchB_exhaustive' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms searchB_exhaustive
+
+end KicsLean
