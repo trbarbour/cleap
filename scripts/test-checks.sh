@@ -75,3 +75,4 @@ set -e
 [ "$rc" -eq 2 ] || fail "audit exited with $rc on a bad option, expected 2"
 
 echo "test-checks: all checks reject their fixtures"
+./scripts/check-source-deps.sh --self-test  # D1, D2 of doc/TASK-S1.md (CS1)

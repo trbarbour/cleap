@@ -2,7 +2,7 @@
 # Lean core only: no dependencies (TASK.md, "Inputs and environment").
 name = "KicsLean"
 version = "0.1.0"
-defaultTargets = ["KicsLean", "bench", "Experiments", "Cleap", "CleapTests", "CleapCompat"]
+defaultTargets = ["KicsLean", "bench", "Experiments", "Cleap", "CleapTests", "CleapCompat", "CleapSource"]
 testDriver = "audit"
 
 # Strict elaboration: no implicit binders introduced by typos.
@@ -51,3 +51,11 @@ roots = ["CleapTests"]
 [[lean_lib]]
 name = "CleapCompat"
 roots = ["CleapCompat.With", "CleapCompat.Without"]
+
+# Step S1 (doc/TASK-S1.md): the source semantics, a meaning of the first-order core stated
+# without the lifter or the runtime (L15, D34). Lean core only: its modules import nothing
+# from KicsLean or Cleap (scripts/check-source-deps.sh). No root module; every module under
+# Cleap/Source/ belongs to it.
+[[lean_lib]]
+name = "CleapSource"
+globs = ["Cleap.Source.+"]

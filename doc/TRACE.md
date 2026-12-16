@@ -287,3 +287,26 @@ Step A1 serves L13 (constructive core) and L20 (auditable assumptions) through D
 | V5, A1.3: remove the classical roots without weakening a statement | L13 | `wellScoped_add_alias` by the occurs check (`occursF_antitone`, `occursF_succ_canon`); `decidableMergeCase` (`aliasSpec`, `step_spec`); `Probe.decidableEqCut` (`bfs_eq`); local proofs replacing twelve classical core lemmas. `KicsLean`: 103 of 1,140 theorems needed `Classical.choice`, now 0 of 1,147 |
 | V6: no direct classical principle in migrated modules | L13 | `scripts/check-classical.sh` (C7), fixtures `AuditFixtures/ClassicalText.lean`, `AuditFixtures/ClassicalComments.lean` |
 | Step report | all of the above | `doc/reports/REPORT-A1.md` |
+
+## 15. Step S1: independent source rules (`doc/TASK-S1.md`)
+
+The first slice of L15's source semantics, in the library `CleapSource` (`Cleap/Source/`), which imports only Lean core and itself (D34, checked by CS1). Every headline theorem's axioms are pinned in `Cleap/Source/Axioms.lean`: at most `propext` and `Quot.sound` (L13's target, met here).
+
+| Item (TASK-S1) | Requirements and decisions | Verified by |
+| --- | --- | --- |
+| S1a, S1b: typed syntax with intrinsically scoped de Bruijn variables, renaming, weakening | L15, D34 | `Ty`, `Var`, `Tm`, `Ren`, `Tm.rename`, `Tm.weaken` (`Cleap/Source/Syntax.lean`) |
+| S1c: approximate values ordered by information, total values | L15, Q12 | `Val`, `Le` (`⊑`, reflexive, transitive, antisymmetric), `Total`, `Total.le_eq` (`Cleap/Source/Value.lean`) |
+| S1d, S1e: finite derivability with call-time choice, observations | L4, L5, L6, Q12 | `Derives`, `Obs`, inversion equations `Derives.*_iff` (`Cleap/Source/Semantics.lean`) |
+| R3: monotonicity in the observed value | L4 | `Derives.mono` |
+| E1, E6: two uses of one binding share one value (call-time choice) | L5, D27 | `Examples.e1_obs`, `Examples.e6_obs` (`Cleap/Source/Examples.lean`) |
+| E2: two evaluations of one expression are independent | L5, D27 | `Examples.e2_obs`, `Examples.e2_obs_four` |
+| E3, E5: an undemanded failure is harmless; demand is per constructor and per field | L6, "Strict evaluation doesn't change the meaning" | `Examples.e3_obs`, `Examples.e5_obs` |
+| E4: a demanded failure fails | L4 | `Examples.e4_obs` |
+| E7: shadowing without capture | L15 | `Examples.e7_obs` |
+| R1, R2: stability under weakening and under any renaming (context morphism, contraction included) | L15 | `Derives.weaken_iff`, `Derives.let_unused_iff`, `Derives.rename_iff` (`Cleap/Source/Renaming.lean`) |
+| N1: an eager `let` loses E3 | L6 | `DerivesEager`, `eager_e3_no_obs`, `eager_disagrees_on_e3` (`Cleap/Source/Controls.lean`) |
+| N2: substitution (run-time choice) admits `(0, 1)` for E1 | L5, D27 | `DerivesSubst`, `e1_subst_body`, `subst_e1_admits_01`, `subst_disagrees_on_e1` |
+| E1b, E2b (beyond the brief): E1 and E2 at type `bit` through an equality test `same`, for step S2, whose runtime connects `bit`-shaped types but not pairs; N2 admits `one` for E1b | L5, D27, D34 | `Examples.e1b_obs`, `Examples.e2b_obs`, `subst_disagrees_on_e1b` |
+| D1, D2: dependency direction | D34 | `scripts/check-source-deps.sh` (CS1) and its self-test, fixture `scripts/fixtures/source-deps-bad` |
+| D3: pinned assumptions | L13, L20 | `Cleap/Source/Axioms.lean` |
+| Step report | all of the above | `doc/reports/REPORT-S1.md` |
