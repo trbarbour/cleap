@@ -5,6 +5,7 @@ import KicsLean.GoodGeneric
 import KicsLean.Goodness
 import KicsLean.RigidGood
 import KicsLean.AtomGuard
+import KicsLean.BranchTransport
 import KicsLean.MonoSem
 
 /-!
@@ -361,6 +362,16 @@ def connectType (t : Name) (r : RefShape) (ctors : List (Name × Nat)) : Command
     KicsLean.Transport.agrees $(id `refIso) $(id `valIso)))
   elabCommand (← `(command| instance $(mkIdent (n `instCompletes)):ident : KicsLean.Completes $LT $TT :=
     KicsLean.Transport.completes $(id `refIso) $(id `valIso)))
+  -- The sorted and branch searches (step N1): by transport, `toRef` commuting with holes and
+  -- guards by definition.
+  elabCommand (← `(command| theorem $(mkIdent (n `refHom)):ident :
+      KicsLean.RefHom $LT $RT $(id `refMaps) := ⟨fun _ => rfl, fun _ _ _ => rfl⟩))
+  elabCommand (← `(command| instance $(mkIdent (n `instSortedTerm)):ident :
+      KicsLean.SortedTerm $LT $TT :=
+    KicsLean.Transport.sortedTerm $(id `refIso) $(id `valIso) $(id `refHom)))
+  elabCommand (← `(command| instance $(mkIdent (n `instBranchTerm)):ident :
+      KicsLean.BranchTerm $LT $TT :=
+    KicsLean.Transport.branchTerm $(id `refIso) $(id `valIso) $(id `refHom)))
   -- Tier 2 (J5): `Known` by transport, `Embed` from the generated `T.L.embed` (one embedding:
   -- `KicsLean.Embed` is `Cleap.Lifted`'s), with `embed_toRef` linking it to the reference's.
   let kR : Ident ← `(R)
@@ -439,7 +450,8 @@ def connectType (t : Name) (r : RefShape) (ctors : List (Name × Nat)) : Command
     `instApproxOrder, `instUnify, `instKnown, `instEmbed].map n)
   recordGeneratedProofs (#[`ofRef_toRef, `toRef_ofRef, `ofVal_toVal, `toVal_ofVal, `refIso,
     `valIso, `instAgrees, `instCompletes, `instLawfulProbe, `narrow_eq, `toRef_narrow,
-    `instMonoTarget, `embed_toRef, `instApproxRefl, `instKnownMono, `instMonoSem].map n ++ monoLemmas)
+    `instMonoTarget, `embed_toRef, `instApproxRefl, `instKnownMono, `instMonoSem, `refHom,
+    `instSortedTerm, `instBranchTerm].map n ++ monoLemmas)
   modifyEnv fun env => connectionExt.addEntry env (t, {
     ref := r.ref, val := r.val, toRef := n `toRef, ofRef := n `ofRef, refIso := n `refIso,
     valIso := n `valIso, approx := n `Approx, monoLemmas, goodLemmas })
@@ -450,7 +462,8 @@ def connectionSuffixes : List Name :=
    `refMaps, `refIso, `valIso, `instNormalize, `instSemantics, `instApproxOrder, `instUnify,
    `instAgrees, `instCompletes, `instLawfulProbe, `narrow_eq, `toRef_narrow, `Approx,
    `approx_refl, `toRef_mono, `ofRef_mono, `instMonoTarget, `narrow_mono, `unify_mono,
-   `instKnown, `instEmbed, `embed_toRef, `instApproxRefl, `instKnownMono, `instMonoSem]
+   `instKnown, `instEmbed, `embed_toRef, `instApproxRefl, `instKnownMono, `instMonoSem, `refHom,
+   `instSortedTerm, `instBranchTerm]
 
 
 /-! ## Search without proofs: a generated `Normalize` for unconnected types (TASK-3i I6)

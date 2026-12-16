@@ -669,3 +669,15 @@ No TASK brief: the plan is Fable's, recorded in `doc/reports/REPORT-C3d.md`.
 | `source%` reads `atom!` over let-bound variables, refuses other operands | L15, D37 | `x1_two`, `nonVar` (pinned message) (`Cleap/Bridge/AtomPaired.lean`) |
 | The joint denotation and the joint pairing | L4, L15, D12 | `answersA`, `ensureL_semA` (`KicsLean/AtomGuard.lean`); `SourceLevelA`, `two_paired`, `flipped_unpaired`, `two_exact_all` (`Cleap/Bridge/AtomPaired.lean`) |
 
+
+## 35. Step N1: generated sort contexts and branch instances
+
+No TASK brief: the plan is Fable's, recorded in `doc/reports/REPORT-N1.md`.
+
+| Item | Requirements and decisions | Verified by |
+| --- | --- | --- |
+| Astra's two branches exact for every valuation | D37, L14 | `two_exact_all` (`Cleap/Bridge/AtomPaired.lean`) |
+| Sorted and branch instances for generated types by transport | J1, D28, D37 | `Transport.sortedTerm`, `Transport.branchTerm` (`KicsLean/BranchTransport.lean`); `T.L.instSortedTerm`, `T.L.instBranchTerm` (`Cleap/Meta/Connect.lean`) |
+| A sort context generated for every first-order lifted definition | D28, L14 | `f.ctxR`, `f.ctx` (`Cleap/Meta/Lift.lean`); `rfl` examples, `twice`/`useTwice` (pinned) (`Cleap/Tests/AtomSurface.lean`) |
+| The search on the generated type under the generated context; a wrong sort is refused | D28, D37 | `two_row_gen`, `two_row_badSort` |
+| The joint pairing at the generated type, with the generated context | L4, L15, D12 | `Transport.answersA_iff` (`KicsLean/AtomGuard.lean`); `two_answersA_L`, `two_paired_L` |
