@@ -23,6 +23,11 @@ migrated=(
   'KicsLean/RigidTests.lean' 'KicsLean/Search.lean' 'KicsLean/SearchSound.lean'
   'KicsLean/SemLemmas.lean' 'KicsLean/Tests.lean' 'KicsLean/Transport.lean'
   'KicsLean/Unification.lean' 'KicsLean/WellScoped.lean'
+  # Step R2 (doc/TASK-R2.md): sorts, the sorted model and products.
+  'KicsLean/Sorts.lean' 'KicsLean/SortedModel.lean' 'KicsLean/SortedSearch.lean'
+  'KicsLean/SortedTests.lean' 'KicsLean/Products.lean' 'KicsLean/ProductQueries.lean'
+  # Step R1's two runtime modules, which predate this list's last update.
+  'KicsLean/SortCounterexample.lean' 'KicsLean/OpenAnswer.lean'
   'Cleap/Prelude.lean' 'Cleap/PreludeProofs.lean'
   # The source semantics of step S1 (library CleapSource, doc/TASK-S1.md).
   'Cleap/Source/Axioms.lean' 'Cleap/Source/Controls.lean' 'Cleap/Source/Examples.lean'
