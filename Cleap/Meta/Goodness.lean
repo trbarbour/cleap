@@ -144,7 +144,10 @@ def goodLemmaIdents (env : Environment) (callees : Array Name) : Array Ident := 
     mkCIdent ``KicsLean.GoodS.guard, mkCIdent ``KicsLean.rigid1_good',
     mkCIdent ``KicsLean.rigid2_good', mkCIdent ``KicsLean.rigidDec_good',
     mkCIdent ``KicsLean.rigidDec2_good', mkCIdent ``KicsLean.rigidCond2a_good',
-    mkCIdent ``KicsLean.rigidCond2b_good', mkCIdent ``KicsLean.embed_good']
+    mkCIdent ``KicsLean.rigidCond2b_good', mkCIdent ``KicsLean.embed_good',
+    -- `atom!` (step C3d; Codex on PR 72): the atom, then its literal operand list.
+    mkCIdent ``KicsLean.linAtom_sw, mkCIdent ``KicsLean.OpsGoodS.nil,
+    mkCIdent ``KicsLean.OpsGoodS.cons]
   for (_, c) in (connectionExt.getState env).toList do
     out := out ++ c.goodLemmas.map mkCIdent
   return out ++ callees.map mkCIdent

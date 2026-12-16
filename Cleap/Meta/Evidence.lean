@@ -177,6 +177,8 @@ def monoLemmaIdents (env : Environment) (called : Array Name) : Array Ident := I
     mkCIdent ``KicsLean.rigidDec_mono', mkCIdent ``KicsLean.rigidDec2_mono',
     -- Condition-first checked conditionals (D35, TASK-E2 K7).
     mkCIdent ``KicsLean.rigidCond2a_mono', mkCIdent ``KicsLean.rigidCond2b_mono',
+    -- `atom!` (step C3d; Codex on PR 72): the atom, then its literal operand list.
+    mkCIdent ``KicsLean.linAtom_le, mkCIdent ``KicsLean.OpsLe.nil, mkCIdent ``KicsLean.OpsLe.cons,
     mkCIdent ``Nat.succ_le_succ, mkCIdent ``Nat.zero_le, mkCIdent ``Nat.le_refl]
   return out
 

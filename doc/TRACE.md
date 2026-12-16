@@ -651,3 +651,18 @@ No TASK brief: the plan is Fable's, recorded in `doc/reports/REPORT-C3c.md`.
 | The merge order is unobservable; tasks equal the model | D25, D33 | `parP_schedule`, `parPTasks_eq`; `q_b6`, `q_b6_rev` |
 | A deterministic split can starve a branch: cut, never wrong | D25, L19 | `q_lop_starved`, `q_b6_cut` |
 
+## 34. Step C3d: the `atom!` surface and its source rule
+
+No TASK brief: the plan is Fable's, recorded in `doc/reports/REPORT-C3d.md`.
+
+| Item | Requirements and decisions | Verified by |
+| --- | --- | --- |
+| An explicit atom form in logic code, read as tokens, no instances consulted | D37, L12 | `atom!` (`Cleap/Meta/Surface.lean`); `rev_same` (`Cleap/Tests/AtomSurface.lean`) |
+| The meaning of an atom: true exactly when operands have values and the relation holds; never false | L14, L17, D37 | `linAtom_semA`, `linAtom_ne_false` (`KicsLean/AtomGuard.lean`) |
+| Operands read by spine, never narrowed; no fuel | D37, D10 | `N.L.linK`; `between_row`, `pred_row` |
+| Evidence for generated code with atoms | L21, D29 | `linAtom_good`, `linAtom_typed`, `linAtom_mono`; the audit (`Cleap/Tests/Audit.lean`) |
+| Invalid operands refused at compile time | L12, L14 | `badSort`, `badCoef`, `plainLe` (pinned messages) |
+| Atoms through pruning, rounds and parallel rounds | D23, D25, D37 | `two_row`, `two_rounds`, `two_par` |
+| Private children and private unknowns | L14, D37 | `pred_exact`, `evens_exact`, `dead_row` |
+| Source truth rule and bridge | L4, L15, L23 | Open: part 2 |
+

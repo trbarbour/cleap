@@ -31,6 +31,7 @@ import Cleap.Tests.Capability
 import Cleap.Tests.ExactStore
 import Cleap.Tests.Capsule
 import Cleap.Tests.CapsuleCount
+import Cleap.Tests.AtomSurface
 
 /-!
 # The audit of every generated declaration (TASK-3y, TASK-3i J7, TASK-A1)
@@ -47,7 +48,7 @@ every theorem against the exception list.
 -/
 
 /--
-info: audit: 595 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 594 none, 1 propext + Quot.sound; 919 generated proofs, structural, executable, profiles: 530 none, 389 propext + Quot.sound
+info: audit: 610 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 609 none, 1 propext + Quot.sound; 979 generated proofs, structural, executable, profiles: 564 none, 415 propext + Quot.sound
 -/
 #guard_msgs in
 #audit_generated
