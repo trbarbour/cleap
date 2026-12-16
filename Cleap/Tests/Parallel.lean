@@ -123,6 +123,13 @@ theorem starved :
     summary (parSearchAt lopsided 1 1 18 Schedule.inOrder) = summary (searchAt lopsided 1 9) := by
   decide +kernel
 
+/-- A fork depth beyond the budget's reach: the prefix is refused after the levels the budget
+covers, and the round is the sequential one. -/
+theorem deep_fork_small_budget :
+    KicsLean.prefixUpTo t3 2 30 [] [[]] = none ∧
+    summary (parSearchAt three 1 30 2 Schedule.inOrder) = summary (searchAt three 1 2) := by
+  decide +kernel
+
 /-! ## The rejected alternative: a shared budget counter -/
 
 /-- Workers draw from one counter in the order they run. -/

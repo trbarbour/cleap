@@ -402,10 +402,14 @@ def Result.merge (a b : Result α) : Result α :=
       a.flags.undecided || b.flags.undecided⟩,
     a.nodes + b.nodes⟩
 
-/-- Merge results in the order given (the order in which the workers finish). -/
-def mergeAll (r : Result α) : List (Result α) → Result α
-  | [] => r
-  | w :: ws => mergeAll (r.merge w) ws
+/-- Merge results in the order given (the order in which the workers finish): answers joined
+once, flags or-ed, nodes added. -/
+def mergeAll (r : Result α) (ws : List (Result α)) : Result α :=
+  ⟨r.answers ++ ws.flatMap (·.answers),
+    ⟨r.flags.narrowingCut || ws.any (·.flags.narrowingCut),
+      r.flags.budgetCut || ws.any (·.flags.budgetCut),
+      r.flags.undecided || ws.any (·.flags.undecided)⟩,
+    r.nodes + natSum (ws.map (·.nodes))⟩
 
 /-- **A completion order**: a way to permute the workers' results, with its proof. -/
 structure Schedule where
@@ -418,9 +422,47 @@ def Schedule.inOrder : Schedule := ⟨fun l => l, fun _ => List.Perm.refl _⟩
 /-- Workers finish in the reverse order. -/
 def Schedule.reversed : Schedule := ⟨List.reverse, fun _ => List.reverse_perm _⟩
 
-/-- The workers: the nodes at depth `d`, each with its share of what the prefix leaves. -/
+/-- The prefix above depth `k` below `level`, built level by level, with the frontier at
+depth `k`. It refuses (`none`) as soon as the prefix would exceed the budget, so a fork depth
+beyond the budget's reach costs no more than the budget. -/
+def prefixUpTo (t : α) (budget : Nat) :
+    Nat → List DecisionMap → List DecisionMap → Option (List DecisionMap × List DecisionMap)
+  | 0, acc, level => some (acc, level)
+  | k + 1, acc, level =>
+    if acc.length + level.length ≤ budget then
+      prefixUpTo t budget k (acc ++ level) (level.flatMap (kids t))
+    else none
+
+theorem prefixUpTo_some (t : α) (budget : Nat) : ∀ (k j : Nat) (acc pre fr : List DecisionMap),
+    prefixUpTo t budget k acc (levels t j) = some (pre, fr) →
+      pre = acc ++ (List.range' j k).flatMap (levels t) ∧ fr = levels t (j + k)
+  | 0, j, acc, pre, fr, h => by
+    simp only [prefixUpTo, Option.some.injEq, Prod.mk.injEq] at h
+    obtain ⟨rfl, rfl⟩ := h
+    exact ⟨by simp, rfl⟩
+  | k + 1, j, acc, pre, fr, h => by
+    simp only [prefixUpTo] at h
+    split at h
+    · obtain ⟨h1, h2⟩ := prefixUpTo_some t budget k (j + 1) (acc ++ levels t j) pre fr h
+      refine ⟨?_, ?_⟩
+      · rw [h1, List.range'_succ, List.flatMap_cons, List.append_assoc]
+      · rw [h2, show j + 1 + k = j + (k + 1) by omega]
+    · cases h
+
+theorem prefixUpTo_root {t : α} {budget d : Nat} {pre fr : List DecisionMap}
+    (h : prefixUpTo t budget d [] [[]] = some (pre, fr)) :
+    pre = prefixNodes t d ∧ fr = levels t d := by
+  obtain ⟨h1, h2⟩ := prefixUpTo_some t budget d 0 [] pre fr h
+  refine ⟨?_, by rw [h2, Nat.zero_add]⟩
+  rw [h1, List.nil_append, prefixNodes, List.range_eq_range']
+
+/-- The workers: the nodes of a frontier, each with its share of what is left. -/
+def workersOf (fr : List DecisionMap) (rest : Nat) : List (DecisionMap × Nat) :=
+  fr.zip (split rest fr.length)
+
+/-- The workers of the round at depth `d`. -/
 def workers (t : α) (d budget : Nat) : List (DecisionMap × Nat) :=
-  (levels t d).zip (split (budget - (prefixNodes t d).length) (levels t d).length)
+  workersOf (levels t d) (budget - (prefixNodes t d).length)
 
 /-- One worker: breadth-first search from its node with its share. -/
 def runWorker (t : α) (w : DecisionMap × Nat) : Result α := bfs t w.2 [w.1] [] emptyResult
@@ -428,25 +470,28 @@ def runWorker (t : α) (w : DecisionMap × Nat) : Result α := bfs t w.2 [w.1] [
 /-- **The parallel round** at depth `d`. If the budget doesn't cover the prefix, the round is
 the sequential one. -/
 def parRound (t : α) (d budget : Nat) (sched : Schedule) : Result α :=
-  if (prefixNodes t d).length ≤ budget then
-    mergeAll (recordAll t (prefixNodes t d) emptyResult)
-      (sched.order ((workers t d budget).map (runWorker t)))
-  else bfs t budget [[]] [] emptyResult
+  match prefixUpTo t budget d [] [[]] with
+  | some (pre, fr) =>
+    mergeAll (recordAll t pre emptyResult)
+      (sched.order ((workersOf fr (budget - pre.length)).map (runWorker t)))
+  | none => bfs t budget [[]] [] emptyResult
 
 /-- The same round with each worker in a task. -/
 def parRoundTasks (t : α) (d budget : Nat) (sched : Schedule) : Result α :=
-  if (prefixNodes t d).length ≤ budget then
-    mergeAll (recordAll t (prefixNodes t d) emptyResult)
-      (sched.order (((workers t d budget).map fun w =>
+  match prefixUpTo t budget d [] [[]] with
+  | some (pre, fr) =>
+    mergeAll (recordAll t pre emptyResult)
+      (sched.order (((workersOf fr (budget - pre.length)).map fun w =>
         Task.spawn fun _ => runWorker t w).map Task.get))
-  else bfs t budget [[]] [] emptyResult
+  | none => bfs t budget [[]] [] emptyResult
 
 /-- **The version with tasks is the model.** -/
 theorem parRoundTasks_eq (t : α) (d budget : Nat) (sched : Schedule) :
     parRoundTasks t d budget sched = parRound t d budget sched := by
   unfold parRoundTasks parRound
-  rw [List.map_map]
-  rfl
+  split
+  · rw [List.map_map]; rfl
+  · rfl
 
 /-- One round of parallel search at fuel `n`. -/
 def parSearchAt (P : Program α) (n d budget : Nat) (sched : Schedule) : Result α :=
@@ -455,20 +500,14 @@ def parSearchAt (P : Program α) (n d budget : Nat) (sched : Schedule) : Result 
 /-! ## Merging is independent of completion order -/
 
 omit [Normalize α] in
-theorem mergeAll_closed : ∀ (r : Result α) (ws : List (Result α)),
+theorem mergeAll_closed (r : Result α) (ws : List (Result α)) :
     (mergeAll r ws).answers = r.answers ++ ws.flatMap (·.answers) ∧
       (mergeAll r ws).flags =
         ⟨r.flags.narrowingCut || ws.any (·.flags.narrowingCut),
           r.flags.budgetCut || ws.any (·.flags.budgetCut),
           r.flags.undecided || ws.any (·.flags.undecided)⟩ ∧
-      (mergeAll r ws).nodes = r.nodes + natSum (ws.map (·.nodes))
-  | r, [] => by cases r; simp [mergeAll, natSum]
-  | r, w :: ws => by
-    obtain ⟨ha, hf, hn⟩ := mergeAll_closed (r.merge w) ws
-    rw [show mergeAll r (w :: ws) = mergeAll (r.merge w) ws from rfl, ha, hf, hn]
-    simp only [Result.merge, List.flatMap_cons, List.any_cons,
-      List.map_cons, natSum, List.append_assoc, Bool.or_assoc]
-    exact ⟨trivial, trivial, by omega⟩
+      (mergeAll r ws).nodes = r.nodes + natSum (ws.map (·.nodes)) :=
+  ⟨rfl, rfl, rfl⟩
 
 /-- Results equal up to the order of their answers. -/
 def Result.Equiv (a b : Result α) : Prop :=
@@ -582,9 +621,16 @@ theorem parRound_agrees (t : α) (d budget : Nat) (sched : Schedule)
     (hs : (bfs t budget [[]] [] emptyResult).flags.budgetCut = false) :
     (parRound t d budget sched).Equiv (bfs t budget [[]] [] emptyResult) := by
   unfold parRound at hp ⊢
-  split at hp
-  · rename_i hle
-    rw [if_pos hle]
+  cases hpre : prefixUpTo t budget d [] [[]] with
+  | none => exact ⟨List.Perm.refl _, rfl, rfl⟩
+  | some pf =>
+    obtain ⟨pre, fr⟩ := pf
+    obtain ⟨rfl, rfl⟩ := prefixUpTo_root hpre
+    rw [hpre] at hp
+    change (mergeAll (recordAll t (prefixNodes t d) emptyResult)
+      (sched.order ((workers t d budget).map (runWorker t)))).flags.budgetCut = false at hp
+    change (mergeAll (recordAll t (prefixNodes t d) emptyResult)
+      (sched.order ((workers t d budget).map (runWorker t)))).Equiv _
     let ws := workers t d budget
     let rs := sched.order (ws.map (runWorker t))
     obtain ⟨ha, hf, hn⟩ := mergeAll_closed (recordAll t (prefixNodes t d) emptyResult) rs
@@ -651,9 +697,6 @@ theorem parRound_agrees (t : α) (d budget : Nat) (sched : Schedule)
           rw [hsub] at this
           exact this
       rw [this, emptyResult_nodes, Nat.zero_add]
-  · rename_i hle
-    rw [if_neg hle]
-    exact ⟨List.Perm.refl _, rfl, rfl⟩
 
 /-- **Agreement at the level of `searchAt`.** -/
 theorem parSearchAt_agrees (P : Program α) (n d budget : Nat) (sched : Schedule)
