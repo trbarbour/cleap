@@ -18,3 +18,4 @@ import Cleap.Tests.Precondition
 import Cleap.Tests.RigidInstances
 import Cleap.Tests.Grounding
 import Cleap.Tests.Branch
+import Cleap.Tests.Prune

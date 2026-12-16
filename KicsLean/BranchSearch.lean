@@ -423,6 +423,18 @@ theorem value_realize {b : Branch} {t a : α} {σ : Valuation} (hA : b.log.AllTr
     Normalize.probe b.map (BranchTerm.realize σ t) = .value a :=
   (BranchTerm.bprobe_realize hA t).1 (.value a) h
 
+/-- S1 for one branch: a valid branch whose probe is a value. -/
+theorem branch_sound {t : α} (hG : Completes.Good t) {b : Branch} {a : α} (hV : b.Valid S)
+    (hp : BranchTerm.bprobe b t = .value a) {σ : Valuation} {v : β} (hH : b.Holds S σ)
+    (hI : Instance σ a v) : BranchTerm.semA σ t = .value v := by
+  have hr := value_realize hH.atoms hp
+  have he : eval b.map (BranchTerm.realize σ t) = .value a := by
+    simp [eval, hr, Probe.toOutcome]
+  have := Agrees.agree hV.ws hH.coherent hH.sat
+    (Completes.good_scoped (BranchTerm.realize_good σ hG)) he
+  rw [BranchTerm.semA_realize, this]
+  exact hI
+
 /-- **S1, soundness of instances.** For a candidate with branch `b`, every valuation that holds for
 `b` and gives the candidate's value an instance `v` gives `v` as a value of the joint semantics of
 the term: an answer of the program in which every demanded atom is true. -/
@@ -433,13 +445,7 @@ theorem searchB_sound (solver : List Atom → Verdict) (credit : Nat) {t : α} (
     BranchTerm.semA σ t = .value v := by
   obtain ⟨hx, _⟩ := mem_searchB hc
   obtain ⟨hV, hp⟩ := bbfs_valid hG ht budget _ hx
-  have hr := value_realize hH.atoms hp
-  have he : eval c.answer.branch.map (BranchTerm.realize σ t) = .value c.answer.value := by
-    simp [eval, hr, Probe.toOutcome]
-  have := Agrees.agree hV.ws hH.coherent hH.sat
-    (Completes.good_scoped (BranchTerm.realize_good σ hG)) he
-  rw [BranchTerm.semA_realize, this]
-  exact hI
+  exact branch_sound hG hV hp hH hI
 
 /-- The leaf check keeps every branch that holds under some valuation. -/
 theorem leafLabel_some {solver : List Atom → Verdict} {credit : Nat} {b : Branch} {σ : Valuation}
@@ -458,6 +464,62 @@ theorem leafLabel_some {solver : List Atom → Verdict} {credit : Nat} {b : Bran
         · exact ⟨_, rfl⟩
         · exact ⟨_, rfl⟩
 
+/-- The step of S2's induction: a valid branch that holds under `σ`, where the joint semantics has
+a value, has a value, a child that is valid and holds, or is refused. -/
+theorem covers_step {t : α} (hG : Completes.Good t) (ht : SortedTerm.Typed S t) {σ : Valuation}
+    {v : β} (hv : BranchTerm.semA σ t = .value v) :
+    ∀ b : Branch, b.Valid S ∧ b.Holds S σ → (∃ a, BranchTerm.bprobe b t = .value a) ∨
+      (∃ b' ∈ bchildren S b (BranchTerm.bprobe b t), b'.Valid S ∧ b'.Holds S σ) ∨
+      refusedP S b (BranchTerm.bprobe b t) = true := by
+  have hv' : Semantics.sem σ (BranchTerm.realize σ t) = .value v := by
+    rw [← BranchTerm.semA_realize]; exact hv
+  have hGr := BranchTerm.realize_good σ hG
+  intro b ⟨hV, hH⟩
+  have hsim := Completes.simulate hGr hV.ws hH.coherent hH.sat hv'
+  have hreal := BranchTerm.bprobe_realize hH.atoms t
+  rcases BranchTerm.bprobe_cases b t with ⟨g, a, h, hl⟩ | ⟨g, a, a', h, _, _⟩ | h
+  · -- a fresh post: the atom is true, since the realized term does not fail here
+    have htr : a.truth σ = true := by
+      rcases hreal.2 g a h with h1 | h1
+      · exact h1
+      · exfalso
+        rw [h1] at hsim
+        rcases hsim with ⟨_, h2⟩ | ⟨_, h2, _⟩
+        · cases h2
+        · simp [children] at h2
+    by_cases hr : a.refsOK S b.map = true
+    · refine .inr (.inl ⟨⟨b.map, (g, a) :: b.log⟩, by simp [h, bchildren, hr], hV.post hl hr,
+        ⟨hH.coherent, hH.sorted, hH.sat, AtomLog.true_cons.mpr ⟨htr, hH.atoms⟩⟩⟩)
+    · exact .inr (.inr (by simp [h, refusedP, hr]))
+  · exact .inr (.inr (by simp [h, refusedP]))
+  · have hp := hreal.1 _ h
+    rcases hsim with ⟨a, ha⟩ | ⟨D', hD', hws', hsD'⟩
+    · rw [hp] at ha
+      exact .inl ⟨a, by rw [h, ha]; rfl⟩
+    · rw [hp] at hD'
+      refine .inr (.inl ⟨⟨D', b.log⟩, ?_, ?_, hH.coherent, hH.sorted, hsD', hH.atoms⟩)
+      · rw [h]
+        generalize Normalize.probe b.map (BranchTerm.erase t) = q at hD'
+        cases q <;> simp_all [BProbe.lift, bchildren, children]
+      · have hch := bchildren_valid hG ht hV
+        refine hch ⟨D', b.log⟩ ?_
+        rw [h]
+        generalize Normalize.probe b.map (BranchTerm.erase t) = q at hD'
+        cases q <;> simp_all [BProbe.lift, bchildren, children]
+
+/-- The end of S2: the value of a valid branch that holds is an instance of the program's value. -/
+theorem branch_instance {t : α} (hG : Completes.Good t) {b : Branch} {a : α} (hV : b.Valid S)
+    (hp : BranchTerm.bprobe b t = .value a) {σ : Valuation} {v : β} (hH : b.Holds S σ)
+    (hv : BranchTerm.semA σ t = .value v) : Instance σ a v := by
+  have hv' : Semantics.sem σ (BranchTerm.realize σ t) = .value v := by
+    rw [← BranchTerm.semA_realize]; exact hv
+  have hGr := BranchTerm.realize_good σ hG
+  have hr := value_realize hH.atoms hp
+  have he : eval b.map (BranchTerm.realize σ t) = .value a := by
+    simp [eval, hr, Probe.toOutcome]
+  have := Agrees.agree hV.ws hH.coherent hH.sat (Completes.good_scoped hGr) he
+  unfold Instance; rw [← this]; exact hv'
+
 /-- **S2, coverage of candidates.** If the round has no budget cut and refuses nothing, every
 coherent sorted valuation under which the joint semantics of the term has a value `v` is covered
 by a candidate, witnessed or unresolved: its branch holds and `v` is an instance of its value. -/
@@ -469,45 +531,8 @@ theorem searchB_covers (solver : List Atom → Verdict) (credit : Nat) {t : α} 
     (hv : BranchTerm.semA σ t = .value v) :
     ∃ c ∈ (searchB S solver credit t budget).candidates, c.answer.branch.Holds S σ ∧
       Instance σ c.answer.value v := by
-  have hv' : Semantics.sem σ (BranchTerm.realize σ t) = .value v := by
-    rw [← BranchTerm.semA_realize]; exact hv
-  have hGr := BranchTerm.realize_good σ hG
   let I : Branch → Prop := fun b => b.Valid S ∧ b.Holds S σ
-  have hstep : ∀ b, I b → (∃ a, BranchTerm.bprobe b t = .value a) ∨
-      (∃ b' ∈ bchildren S b (BranchTerm.bprobe b t), I b') ∨
-      refusedP S b (BranchTerm.bprobe b t) = true := by
-    intro b ⟨hV, hH⟩
-    have hsim := Completes.simulate hGr hV.ws hH.coherent hH.sat hv'
-    have hreal := BranchTerm.bprobe_realize hH.atoms t
-    rcases BranchTerm.bprobe_cases b t with ⟨g, a, h, hl⟩ | ⟨g, a, a', h, _, _⟩ | h
-    · -- a fresh post: the atom is true, since the realized term does not fail here
-      have htr : a.truth σ = true := by
-        rcases hreal.2 g a h with h1 | h1
-        · exact h1
-        · exfalso
-          rw [h1] at hsim
-          rcases hsim with ⟨_, h2⟩ | ⟨_, h2, _⟩
-          · cases h2
-          · simp [children] at h2
-      by_cases hr : a.refsOK S b.map = true
-      · refine .inr (.inl ⟨⟨b.map, (g, a) :: b.log⟩, by simp [h, bchildren, hr], hV.post hl hr,
-          ⟨hH.coherent, hH.sorted, hH.sat, AtomLog.true_cons.mpr ⟨htr, hH.atoms⟩⟩⟩)
-      · exact .inr (.inr (by simp [h, refusedP, hr]))
-    · exact .inr (.inr (by simp [h, refusedP]))
-    · have hp := hreal.1 _ h
-      rcases hsim with ⟨a, ha⟩ | ⟨D', hD', hws', hsD'⟩
-      · rw [hp] at ha
-        exact .inl ⟨a, by rw [h, ha]; rfl⟩
-      · rw [hp] at hD'
-        refine .inr (.inl ⟨⟨D', b.log⟩, ?_, ?_, hH.coherent, hH.sorted, hsD', hH.atoms⟩)
-        · rw [h]
-          generalize Normalize.probe b.map (BranchTerm.erase t) = q at hD'
-          cases q <;> simp_all [BProbe.lift, bchildren, children]
-        · have hch := bchildren_valid hG ht hV
-          refine hch ⟨D', b.log⟩ ?_
-          rw [h]
-          generalize Normalize.probe b.map (BranchTerm.erase t) = q at hD'
-          cases q <;> simp_all [BProbe.lift, bchildren, children]
+  have hstep := covers_step (S := S) hG ht hv
   have hcut' : (bbfs S t budget [Branch.root] [] ⟨[], Flags.none, [], 0⟩).flags.budgetCut =
       false := by simpa [searchB] using hcut
   have href' : (bbfs S t budget [Branch.root] [] ⟨[], Flags.none, [], 0⟩).refused = [] := by
@@ -520,11 +545,7 @@ theorem searchB_covers (solver : List Atom → Verdict) (credit : Nat) {t : α} 
   refine ⟨⟨x, l⟩, ?_, hH, ?_⟩
   · simp only [searchB, List.mem_filterMap, List.mem_reverse]
     exact ⟨x, hx, by simp [hl]⟩
-  · have hr := value_realize hH.atoms hpx
-    have he : eval x.branch.map (BranchTerm.realize σ t) = .value x.value := by
-      simp [eval, hr, Probe.toOutcome]
-    have := Agrees.agree hV.ws hH.coherent hH.sat (Completes.good_scoped hGr) he
-    unfold Instance; rw [← this]; exact hv'
+  · exact branch_instance hG hV hpx hH hv
 
 /-- Numeral pins fit the number sort. -/
 theorem numBinds_ok {u : ID} (hu : sortOf S u = some .nat) :
@@ -559,25 +580,22 @@ theorem pins_ok {D : DecisionMap} {vars : List ID} {E : ExactStore}
   have := List.all_eq_true.mp hall u hu.1
   exact numBinds_ok (beq_iff_eq.mp this) _ e he
 
-/-- **S3, presence.** A witnessed candidate has an instance under one valuation that holds for its
-branch: the joint sorted model of its map pinned to the solver's numbers. -/
-theorem searchB_witnessed (solver : List Atom → Verdict) (credit : Nat) {t : α} (budget : Nat)
-    (hG : Completes.Good t) (ht : SortedTerm.Typed S t) {c : Candidate α}
-    (hc : c ∈ (searchB S solver credit t budget).candidates) {m : List Int}
-    (hl : c.label = .witnessed m) :
-    ∃ (σ : Valuation) (v : β), c.answer.branch.Holds S σ ∧ Instance σ c.answer.value v := by
-  obtain ⟨hx, hlab⟩ := mem_searchB hc
-  obtain ⟨hV, hp⟩ := bbfs_valid hG ht budget _ hx
+/-- S3 for one branch. -/
+theorem branch_witnessed {solver : List Atom → Verdict} {credit : Nat} {t : α}
+    (ht : SortedTerm.Typed S t) {b₀ : Branch} {a₀ : α} (hV : b₀.Valid S)
+    (hp : BranchTerm.bprobe b₀ t = .value a₀) {l : BLabel}
+    (hlab : leafLabel S solver credit b₀ = some l) {m : List Int} (hl : l = .witnessed m) :
+    ∃ (σ : Valuation) (v : β), b₀.Holds S σ ∧ Instance σ a₀ v := by
   -- the value is typed: the probe is the binding-only probe of the erased term
-  have hpe : Normalize.probe c.answer.branch.map (BranchTerm.erase t) = .value c.answer.value := by
-    rcases BranchTerm.bprobe_cases c.answer.branch t with ⟨g, a, h, _⟩ | ⟨g, a, _, h, _, _⟩ | h
+  have hpe : Normalize.probe b₀.map (BranchTerm.erase t) = .value a₀ := by
+    rcases BranchTerm.bprobe_cases b₀ t with ⟨g, a, h, _⟩ | ⟨g, a, _, h, _, _⟩ | h
     · rw [hp] at h; cases h
     · rw [hp] at h; cases h
     · rw [hp] at h
-      generalize Normalize.probe c.answer.branch.map (BranchTerm.erase t) = q at h ⊢
+      generalize Normalize.probe b₀.map (BranchTerm.erase t) = q at h ⊢
       cases q <;> simp_all [BProbe.lift]
   have hvt := SortedTerm.probe_value hV.compat (BranchTerm.erase_typed (S := S) ht) hpe
-  generalize hb : c.answer.branch = b at hV hlab hpe
+  generalize hb : b₀ = b at hV hlab hpe
   unfold leafLabel at hlab
   split at hlab
   · -- an empty log: the joint sorted model of the map
@@ -608,6 +626,17 @@ theorem searchB_witnessed (solver : List Atom → Verdict) (credit : Nat) {t : �
           obtain ⟨v, hv⟩ := SortedTerm.sem_value hso hvt
           exact ⟨smodel S D', v, ⟨hc', hso, hsD, hA⟩, hv⟩
         · rw [hl] at hlab; cases hlab
+
+/-- **S3, presence.** A witnessed candidate has an instance under one valuation that holds for its
+branch: the joint sorted model of its map pinned to the solver's numbers. -/
+theorem searchB_witnessed (solver : List Atom → Verdict) (credit : Nat) {t : α} (budget : Nat)
+    (hG : Completes.Good t) (ht : SortedTerm.Typed S t) {c : Candidate α}
+    (hc : c ∈ (searchB S solver credit t budget).candidates) {m : List Int}
+    (hl : c.label = .witnessed m) :
+    ∃ (σ : Valuation) (v : β), c.answer.branch.Holds S σ ∧ Instance σ c.answer.value v := by
+  obtain ⟨hx, hlab⟩ := mem_searchB hc
+  obtain ⟨hV, hp⟩ := bbfs_valid hG ht budget _ hx
+  exact branch_witnessed ht hV hp hlab hl
 
 /-- **S4.** An exhaustive round has only witnessed candidates; with S2 and S3, its candidates
 are exactly the solutions. -/

@@ -616,3 +616,20 @@ Revises section 25's rows P1 and C2b G1 (`doc/REVIEW-55-61.md`, #58–59).
 | M5, G2 (optional): the provenance invariant on hand-built programs | L23, D28, D33 | `Prov`, `Provenance`, `Prov.noVar`, `zeroOrZero_provenance`, `boolZeroShape_not_provenance`, `boolZeroShape_mislabelled` (`Cleap/Tests/CapsuleCount.lean`) |
 | M5 in the library: the invariant generated for each query, replacing the source check and the audit | L23, D28 | Open: after step P1 gives generated programs a sort context |
 | Report | | `doc/reports/REPORT-C2.md` §4 |
+
+## 32. Step C3b: pruning at guards, with the solver credit threaded
+
+No TASK brief: the plan is Fable's, recorded in `doc/reports/REPORT-C3b.md`.
+
+| Item | Requirements and decisions | Verified by |
+| --- | --- | --- |
+| A refuted branch holds under no valuation | L14, D36, D37 | `refute_sound` (`KicsLean/BranchPrune.lean`), from `closed_no_truth` |
+| Soundness, coverage, presence and exhaustive rounds for the pruned search | L4, L14, L17, D36 | `searchP_sound`, `searchP_covers`, `searchP_witnessed`, `searchP_exhaustive` |
+| Pruning sets no flag; an inconclusive check sets nothing | D12 | `pvisit_budgetCut`; `p_b1`, `p_b2` (`Cleap/Tests/Prune.lean`) |
+| One credit for a round: fuel at guards and leaves at most the credit | L3, D14 | `searchP_spent_le`; `searchP_slice_zero` |
+| No atom guards: `bfs` with no solver work | L23, D37 | `searchP_noAtom`; `bfs_eq_gbfs` |
+| The branch record is unchanged; credit rides beside it | D37 (K4) | `PResult`, `pvisit` |
+| Pruning saves nodes | L3 | `p_b2_fewer`, `p_wide`, `p_wide_nodes`, `p_b4rev` |
+| Credit policy (reserve for leaves), caching the store, refunds | L3, D14 | Open (report §4) |
+| Replay across rounds, parallel rounds | D23, L7 | Open: C3c, after a design review |
+
