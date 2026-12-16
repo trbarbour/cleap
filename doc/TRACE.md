@@ -496,7 +496,8 @@ Revises PR 47 (§18.2). Report: `doc/reports/REPORT-E1-tier2.md`, section "Step 
 | S3.3, X1: the reader reads `free`, `=:=`, `&>`, the Peano constructors and a `match` on a number | L15, D34 | `Cleap/Bridge/Extract.lean`; `x1_positive`, `x1_cyclic`, `x1_u6q`, `x1_pred` (`OpenPaired.lean`), `x1_usesFree`, `x1_guardedBit` (`ExtractTests.lean`) |
 | B1–B3: `positive`, `cyclic` and U6 as a query paired with the source and registered as `source` | L15, L17, L22 | `b1`, `b2`, `u6q_no_answer`, `b3` (`Cleap/Bridge/OpenPaired.lean`); pinned in `Cleap/Bridge/AxiomsOpen.lean` |
 | M4: a mutant of `positive` with a fresh result answers `zero`, which the source excludes | L15 | `positiveM_answers_zero`, `m4` |
-| Report | — | `doc/reports/REPORT-S3.md` (findings against D32, D34, G1–G8) |
+| S3.4: the argument-order regression for checked conditionals; the callee's order governs | L6, D35 | `aFailsBFree`, `aFreeBFails`, `aFailsBFree_emitted`, `aFailsBFree_fail` (`Cleap/Tests/Precondition.lean`) |
+| Report | — | `doc/reports/REPORT-S3.md` (findings against D32, D34, G1–G8; section 6 for S3.4) |
 
 ## 25. Step C2: capsules (`doc/TASK-C2.md`; C2a sets, C2b counts)
 
