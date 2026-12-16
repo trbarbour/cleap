@@ -104,4 +104,10 @@ constructs. -/
 /-- info: 'Cleap.Source.approxEq_disagrees_on_u5' depends on axioms: [propext] -/
 #guard_msgs in #print axioms approxEq_disagrees_on_u5
 
+/-- info: 'Cleap.Source.Derives.atom_iff' does not depend on any axioms -/
+#guard_msgs in #print axioms Derives.atom_iff
+
+/-- info: 'Cleap.Source.Derives.atom_one_iff' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Derives.atom_one_iff
+
 end Cleap.Source

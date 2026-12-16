@@ -664,5 +664,8 @@ No TASK brief: the plan is Fable's, recorded in `doc/reports/REPORT-C3d.md`.
 | Invalid operands refused at compile time | L12, L14 | `badSort`, `badCoef`, `plainLe` (pinned messages) |
 | Atoms through pruning, rounds and parallel rounds | D23, D25, D37 | `two_row`, `two_rounds`, `two_par` |
 | Private children and private unknowns | L14, D37 | `pred_exact`, `evens_exact`, `dead_row` |
-| Source truth rule and bridge | L4, L15, L23 | Open: part 2 |
+| Atoms in helpers and over parameters get a supply and evidence | L21, D29 | `linAtom_le`, `linAtom_sw`; `bounded_row`, pinned `#logic_evidence` (`Cleap/Tests/AtomSurface.lean`) |
+| Source truth rule: an atom over variables derives success when the relation holds of their values | L4, L23, D37 | `Tm.atom`, `Derives.atom`, `Derives.atom_iff` (`Cleap/Source/`) |
+| `source%` reads `atom!` over let-bound variables, refuses other operands | L15, D37 | `x1_two`, `nonVar` (pinned message) (`Cleap/Bridge/AtomPaired.lean`) |
+| The joint denotation and the joint pairing | L4, L15, D12 | `answersA`, `ensureL_semA` (`KicsLean/AtomGuard.lean`); `SourceLevelA`, `two_paired`, `flipped_unpaired` |
 

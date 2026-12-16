@@ -41,7 +41,7 @@ migrated=(
   'Cleap/Bridge/Target.lean'
   # Step S3: faithful encodings, the fixed statement, the open pairings.
   'Cleap/Bridge/Faithful.lean' 'Cleap/Bridge/Statement.lean' 'Cleap/Bridge/CapabilityFixtures.lean'
-  'Cleap/Bridge/OpenPaired.lean' 'Cleap/Bridge/AxiomsOpen.lean'
+  'Cleap/Bridge/OpenPaired.lean' 'Cleap/Bridge/AxiomsOpen.lean' 'Cleap/Bridge/AtomPaired.lean'
 )
 
 pattern='(\bopen\s+Classical\b|(^|[^.[:alnum:]_])classical\b|\bClassical\.(byCases|em|choice)\b)'

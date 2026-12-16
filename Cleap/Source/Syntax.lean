@@ -38,6 +38,12 @@ inductive Var : Ctx → Ty → Type where
   | there {Γ : Ctx} {a b : Ty} : Var Γ a → Var (b :: Γ) a
   deriving DecidableEq, Repr
 
+/-- The relation of a linear atom (step C3d): `≤ 0` or `= 0`. -/
+inductive Rel : Type where
+  | le
+  | eq
+  deriving DecidableEq, Repr
+
 /-- Source terms (S1a; S3). No functions and no recursion in this slice.
 
 * `let_ e₁ e₂` binds `e₁` as index `here` in `e₂`;
@@ -69,6 +75,10 @@ inductive Tm : Ctx → Ty → Type where
   | eq {Γ : Ctx} {a : Ty} : Tm Γ a → Tm Γ a → Tm Γ .bit
   /-- The guard `c &> e` (S3, G7): `e`'s values, when `c` derives success (`one`). -/
   | guard {Γ : Ctx} {a : Ty} : Tm Γ .bit → Tm Γ a → Tm Γ a
+  /-- A linear atom `Σ c · x + k rel 0` over number variables (step C3d, `atom!`): succeeds
+  (`one`) when every variable is a total number and the relation holds. Its operands are
+  variables, not terms: a surface operand is bound by `let` first. -/
+  | atom {Γ : Ctx} (rel : Rel) (ts : List (Int × Var Γ .nat)) (k : Int) : Tm Γ .bit
   deriving Repr
 
 /-- `coin` abbreviates `zero <|> one`; each occurrence is a fresh expression. -/
@@ -106,6 +116,7 @@ def Tm.rename {Γ Δ : Ctx} {a : Ty} (r : Ren Γ Δ) : Tm Γ a → Tm Δ a
   | .free => .free
   | .eq e₁ e₂ => .eq (e₁.rename r) (e₂.rename r)
   | .guard c e => .guard (c.rename r) (e.rename r)
+  | .atom rel ts k => .atom rel (ts.map fun p => (p.1, r _ p.2)) k
 
 /-- Weakening: the same term under one more, unused, innermost binding. -/
 def Tm.weaken {Γ : Ctx} {a b : Ty} (e : Tm Γ a) : Tm (b :: Γ) a := e.rename Ren.skip
@@ -138,6 +149,9 @@ def Tm.subst {Γ Δ : Ctx} {a : Ty} (s : Sub Γ Δ) : Tm Γ a → Tm Δ a
   | .free => .free
   | .eq e₁ e₂ => .eq (e₁.subst s) (e₂.subst s)
   | .guard c e => .guard (c.subst s) (e.subst s)
+  -- An atom ranges over variables, and a substitution maps them to terms: the controls of N2
+  -- never meet an atom, so it is mapped to `failed` rather than given a reading.
+  | .atom _ _ _ => .failed
 
 /-- The substitution that replaces the innermost variable by `e` and renumbers the rest. -/
 def Sub.single {Γ : Ctx} {b : Ty} (e : Tm Γ b) : Sub (b :: Γ) Γ

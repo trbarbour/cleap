@@ -211,6 +211,14 @@ def matchOf (rec : Scope → Expr → MetaM Expr) (s : Scope) (e : Expr) (m : Ma
         mkAppM ``Cleap.Source.Tm.let_ #[ed, ← body |> rec s']
   throwError "source%: a `match` on an unsupported type{indentExpr dty}"
 
+/-- `x` is a variable bound as a binder (not a pair projection) in `s`. -/
+def isBoundVar (s : Scope) (x : Expr) : Bool :=
+  if x.isFVar then
+    match s.find? (·.fvarId == x.fvarId!) with
+    | some (.binder ..) => true
+    | _ => false
+  else false
+
 /-- The source term of a skeleton expression, under the scope `s`, within a depth bound. -/
 def tmOfAux : Nat → Scope → Expr → MetaM Expr
   | 0, _, e => throwError "source%: expression too deep{indentExpr e}"
@@ -262,6 +270,36 @@ def tmOfAux : Nat → Scope → Expr → MetaM Expr
     | .const ``Logic.unify _ =>
       unless args.size == 3 do throwError "source%: `=:=` applied to {args.size} arguments"
       mkAppM ``Cleap.Source.Tm.eq #[← rec' s args[1]!, ← rec' s args[2]!]
+    | .const ``Logic.atom _ =>
+      -- `atom!` (step C3d): a source atom ranges over variables, so each operand must be a
+      -- variable bound by `let` (or a `match`), of number type.
+      unless args.size == 3 do throwError "source%: `atom!` applied to {args.size} arguments"
+      let rel ← match (← whnf args[1]!).constName? with
+        | some ``Logic.Rel.le => pure (Lean.mkConst ``Cleap.Source.Rel.le)
+        | some ``Logic.Rel.eq => pure (Lean.mkConst ``Cleap.Source.Rel.eq)
+        | _ => throwError "source%: `atom!` needs a literal relation"
+      let varTy ← mkAppM ``Cleap.Source.Var #[ctx, mkConst ``Cleap.Source.Ty.nat]
+      let pairTy ← mkAppM ``Prod #[mkConst ``Int, varTy]
+      let mut ts : Array Expr := #[]
+      let mut l := args[2]!
+      let mut k? : Option Expr := none
+      for _ in [:l.approxDepth.toNat + 1] do
+        let l' ← instantiateMVars l
+        if l'.isAppOfArity ``Logic.Lin.nil 2 then
+          k? := some l'.appArg!
+          break
+        else if l'.isAppOfArity ``Logic.Lin.cons 4 then
+          let x ← instantiateMVars (l'.getArg! 2)
+          unless isBoundVar s x do
+            throwError "source%: an `atom!` operand must be a variable (bind it with `let`){indentExpr x}"
+          unless (← natCtors? (← inferType x)).isSome do
+            throwError "source%: an `atom!` operand must be a number{indentExpr x}"
+          let v ← varOf x.fvarId! s
+          ts := ts.push (← mkAppOptM ``Prod.mk #[some (mkConst ``Int), some varTy, some (l'.getArg! 1), some v])
+          l := l'.getArg! 3
+        else throwError "source%: `atom!` needs a literal linear expression"
+      let some k := k? | throwError "source%: `atom!` needs a literal linear expression"
+      mkAppOptM ``Cleap.Source.Tm.atom #[some ctx, some rel, some (← mkListLit pairTy ts.toList), some k]
     | .const ``Logic.ensure _ =>
       unless args.size == 3 do throwError "source%: `&>` applied to {args.size} arguments"
       mkAppM ``Cleap.Source.Tm.guard #[← rec' s args[1]!, ← rec' s args[2]!]

@@ -86,6 +86,15 @@ theorem Derives.rename_iff {Γ : Ctx} {a : Ty} (e : Tm Γ a) :
   | guard c e ihc ihe =>
     intro Δ r ρ ρ' v h
     simp only [Tm.rename, Derives.guard_iff, ihc h, ihe h]
+  | atom rel ts k =>
+    intro Δ r ρ ρ' v h
+    have hl : ∀ ts : List (Int × Var _ .nat),
+        linVal ρ' (ts.map fun p => (p.1, r _ p.2)) = linVal ρ ts := by
+      intro ts
+      induction ts with
+      | nil => rfl
+      | cons p ts ih => simp only [List.map_cons, linVal, h _ p.2, ih]
+    simp only [Tm.rename, Derives.atom_iff, hl]
 
 /-- `cons u ρ` agrees with `ρ` along `Ren.skip`. -/
 theorem Env.Agree.skip {Γ : Ctx} {b : Ty} (ρ : Env Γ) (u : Val b) :
