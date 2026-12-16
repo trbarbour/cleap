@@ -372,3 +372,14 @@ Step R2 serves L14 (sorts and state validity), L17 (answers preserve solution sp
 | Z16–Z18, Y7: joint answers `(x, y)`, `(x, z)` and the diagonal, for every exhaustive run; `(1, 7)` separates the first two | L17, L19, D28 | `pairSucc_covers_iff`, `pairFresh_covers_iff`, `pairDiag_covers_iff`, `separates`, `runs` (`KicsLean/ProductQueries.lean`) |
 | **Open obligation:** W3 (reported maps are well-scoped) for programs with product-sorted variables; Z13 assumes it, Z14 checks it on its runs | L14 | Gap; planned in E1 (REPORT-R2 §2.5) |
 | Step report | all of the above | `doc/reports/REPORT-R2.md` |
+
+## 18. Step E1: evidence and tier 2 (`doc/TASK-E1.md`)
+
+Rows are added as the parts of E1 merge. E1 also inherits R2's open obligation W3 for product-sorted variables (section 17).
+
+| Item (TASK-E1) | Requirements and decisions | Verified by |
+| --- | --- | --- |
+| K1: fixed capability statements `iterates`, `good`; exactness derived from them | L22, D32 | `KicsLean.Capability.Iterates`, `GoodAtEveryFuel`, `exact_of` (`KicsLean/Capability.lean`) |
+| K1: the capability `source`, stated in the bridge; S2's paired theorems registered | L15, L22, D34 | `Cleap.Bridge.SourceLevel`, `e1b_source` … `e5_source` (`Cleap/Bridge/Capability.lean`) |
+| K2: hand-written proofs registered against the fixed statement, others rejected | L22 | `@[logic_capability q cap]` (`Cleap/Meta/Capability.lean`); `positive_good`, the rejected `wrong`, `wrong2` (`Cleap/Tests/Capability.lean`) |
+| K3, T0, T9: per-query inventory with outcome kinds, rigid callees and axioms | L20, L22, D32 | `#logic_capabilities`, `#logic_outcomes`; pins in `Cleap/Tests/Capability.lean` |
