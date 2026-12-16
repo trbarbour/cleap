@@ -428,6 +428,6 @@ The review's three counterexamples were run on Lean 4.25.0 and hold: `zeroDiviso
 | D14 One work account across splits | L3 | `solve` passes the remaining fuel to both children | C1b: threaded budget, call and leaf bounds |
 | D23 No stage run is not exhaustive | L19 | An empty stage list reports `Flags.none` | C1b (optional part) |
 | D28 One invariant for scope and sorts | L14 | Separate `SortedTerm` and `ScopedComplete`; well-scopedness of product-sorted maps checked per run | P1, after E2 |
-| D24, D25, D33 Order unobservable, counts unavailable | L18 | Step C1's exhibits (`multiplicity`, `order`, `merge_loses`) | Capsules, after C1b and the decision on Q22 |
+| D24, D25, D33 Abstract bag; order unobservable; counts for ground capsules (Tim accepted `doc/REVIEW-D23-25.md` on 16 December) | L18 | Step C1's exhibits (`multiplicity`, `order`, `merge_loses`) | Capsules, after C1b |
 | Q21 Field sorts under sums | L14 | Position-determined field sorts only (`Srt.field`) | Before any sum type is connected |
-| Q22 What a count means | L15, L18 | None; the source judgement is a relation | A trace semantics, if Tim accepts the proposal |
+| Q22 What a count means beyond ground capsules | L15, L18 | None; the source judgement is a relation | A source trace semantics that agrees with the ground case on five pinned examples |

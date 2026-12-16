@@ -93,7 +93,7 @@ Where the design and this brief disagree, follow this brief and record the disag
 
 ## Out of scope
 
-- Capsules, counts and any collection interface (they wait for Q22 and for this step).
+- Capsules and any collection interface (they wait for this step).
 - Atoms inside the search node (`Constraint.atom`), which needs its own design debate.
 - New theories: divisibility certificates, rationals, disequalities.
 - Sums and generated products.
