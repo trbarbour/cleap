@@ -144,6 +144,30 @@ Hint: Additional diagnostic information may be available using the `set_option d
 #guard_msgs in
 example : KicsLean.Semantics Tri.L Tri := inferInstance
 
+-- The runtime's unifiers for pairs and lists have no proved laws, so their instances are
+-- scoped to `KicsLean.Unverified` (tests only): nothing resolves them by default.
+
+/--
+error: failed to synthesize
+  KicsLean.Unify (KicsLean.Pair.L KicsLean.N.L KicsLean.N.L)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+-/
+#guard_msgs in
+example : KicsLean.Unify (KicsLean.Pair.L KicsLean.N.L KicsLean.N.L) := inferInstance
+
+/--
+error: failed to synthesize
+  KicsLean.Unify (KicsLean.List.L KicsLean.N.L)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+-/
+#guard_msgs in
+example : KicsLean.Unify (KicsLean.List.L KicsLean.N.L) := inferInstance
+
+open scoped KicsLean.Unverified in
+example : KicsLean.Unify (KicsLean.Pair.L KicsLean.N.L KicsLean.N.L) := inferInstance
+
 /-! ## C3: the generated theorems -/
 
 example (t : N.L) : N.L.ofRef (N.L.toRef t) = t := N.L.ofRef_toRef t

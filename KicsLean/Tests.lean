@@ -18,6 +18,8 @@ unchanged answers, flags translated to C4 (`exhaustive` is `Flags.none`, `cut` i
 namespace KicsLean.Tests
 
 open KicsLean
+-- The unifiers for lists and pairs have no proved laws: tests only (KicsLean/Lifted.lean).
+open scoped KicsLean.Unverified
 
 /-! ## Programs -/
 

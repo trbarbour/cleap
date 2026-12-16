@@ -49,7 +49,7 @@ Coverage levels: **Full** means the milestone verifies the requirement as far as
 | B5 Binary decisions, hole narrows to `choice` with its own ID | D10, L6 | T3–T6 | Types with more than two constructors deferred; no planned test. |
 | B6 `Constraint := bind \| atom` stub | D10, D13 | T4–T6 | Disagreeing `bind` fails the branch: exercised implicitly in T4–T6, no dedicated test. |
 | B7 Guard asserted once per path | DESIGN "Guards carry IDs" | — | **G10:** untested. With `bind`-only constraints a repeated assertion is idempotent, so the behaviour is invisible in answers; it could be checked by counting assertions, or a test where pull-tabbing copies a guard (e.g. `double` of a guarded value). |
-| B8 `=:=` spine-first; hole–hole is `alias`; no occurs check | D10 | T4, T5b, T6 | **G11:** no test unifies two holes, so `alias` is never exercised. Occurs check: note only. |
+| B8 `=:=` spine-first; hole–hole is `alias`; the unifier does no occurs check, `addBinds` does (for every type) | D10 | T4, T5b, T6; U8 (`KicsLean/Tests.lean`) | **G11:** no test unifies two holes, so `alias` is never exercised. |
 | B9 Fuel 0 expands a hole once into `cut` children | D3 | T3, T4 thresholds | |
 | B10 `DecisionMap` as association list | (proof convenience) | Th1 | |
 | B11 `Outcome := value \| fail \| cut \| need` | DESIGN "The denotation" | Th1, Th3 | |
@@ -507,3 +507,13 @@ Revises PR 47 (§18.2). Report: `doc/reports/REPORT-E1-tier2.md`, section "Step 
 | A deterministic split can starve a branch | REVIEW-39-53 §5 | `starved` (flags honest; twice the budget finishes) |
 | Rejected: a shared budget counter | D25 | `shared_counter_depends_on_order` |
 | Report | | `doc/reports/REPORT-C4.md` |
+
+## 27. Unifiers with and without proved laws (16 December 2026)
+
+Tim asked whether `=:=` accepts unverified unifiers. Reviewed with Fable (no escalation).
+
+| Item | Requirements and decisions | Verified by |
+| --- | --- | --- |
+| The surface `=:=` reaches only proved unifiers: `N.L`, `Bool.L` and their transports to connected generated types; any other type is refused | L9, D10, D30 | `Cleap/Meta/Lift.lean` (gate on `connectionExt`); Q4 (`Cleap/Tests/Constraints.lean`) |
+| The runtime's unifiers for lists and pairs have no proved laws, so their `Unify` instances are scoped to `KicsLean.Unverified` and used only by tests and exhibits | L9 | `KicsLean/Lifted.lean`; negative tests in `Cleap/Tests/Connect.lean` (no instance without `open scoped KicsLean.Unverified`) |
+| Laws for the pair and list unifiers; a `LawfulUnify` class that the surface gate and `Transport.unify` would require | L9, D10, D28 | Open: with R2's open obligation on product-sorted maps (planned under E1) |
