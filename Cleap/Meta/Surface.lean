@@ -63,6 +63,82 @@ scoped syntax:50 (name := unifyStx) (priority := high) term:51 " =:= " term:51 :
 associates to the right, so `c₁ &> c₂ &> x` reads `c₁ &> (c₂ &> x)`. Scoped, as `=:=`. -/
 scoped syntax:25 (name := ensureStx) (priority := high) term:26 " &> " term:25 : term
 
+/-! ### `atom!` (step C3d)
+
+`atom!(lhs rel rhs)`: a linear integer atom over Peano operands (D37). `rel` is one of `≤`, `<`,
+`≥`, `>`, `=`; each side is a sum `t₁ + … + tₙ` of numerals, operands, and `num * operand`.
+Numerals, `+`, `*` and the relation are tokens of this grammar, read by the macro and never
+elaborated, so no `LE`, `HAdd` or `OfNat` instance of the operands' type is consulted. The
+macro normalises to `lhs - rhs ≤ 0` (`<` adds one; `≥` and `>` swap the sides) or `= 0`, keeps
+the operands in written order and merges nothing. Scoped, as `=:=`. -/
+
+/-- One summand of a side of `atom!`. -/
+declare_syntax_cat logicLinTerm
+/-- A numeral or an operand. -/
+scoped syntax (name := linOne) term:max : logicLinTerm
+/-- A numeral coefficient times an operand. -/
+scoped syntax (name := linMul) term:max " * " term:max : logicLinTerm
+
+/-- The relation of `atom!`. -/
+declare_syntax_cat logicRel
+scoped syntax (name := relLe) " ≤ " : logicRel
+scoped syntax (name := relLt) " < " : logicRel
+scoped syntax (name := relGe) " ≥ " : logicRel
+scoped syntax (name := relGt) " > " : logicRel
+scoped syntax (name := relEq) " = " : logicRel
+
+/-- `atom!(lhs rel rhs)`. -/
+scoped syntax:max (name := atomStx) (priority := high) "atom!(" sepBy1(logicLinTerm, " + ")
+  logicRel sepBy1(logicLinTerm, " + ") ")" : term
+
+/-- An integer literal for the placeholder spine. -/
+def intLit (i : Int) : MacroM Term :=
+  match i with
+  | .ofNat n => `(Int.ofNat $(quote n))
+  | .negSucc n => `(Int.negSucc $(quote n))
+
+/-- The summands of one side, with sign `sgn`, added to the operands and the constant. -/
+def linSide (sgn : Int) (side : Array Syntax) (ops : Array (Int × Term)) (k : Int) :
+    MacroM (Array (Int × Term) × Int) := do
+  let mut ops := ops
+  let mut k := k
+  for t in side do
+    if t.getKind == ``linOne then
+      match t[0].isNatLit? with
+      | some n => k := k + sgn * n
+      | none => ops := ops.push (sgn, ⟨t[0]⟩)
+    else if t.getKind == ``linMul then
+      match t[0].isNatLit? with
+      | some n => ops := ops.push (sgn * n, ⟨t[2]⟩)
+      | none => Macro.throwErrorAt t[0] "atom!: a coefficient must be a numeral"
+    else Macro.throwErrorAt t "atom!: unexpected summand"
+  return (ops, k)
+
+/-- The expansion of `atom!`. -/
+@[scoped macro atomStx] def expandAtom : Macro := fun stx => do
+    let l := stx[1].getSepArgs
+    let r := stx[2]
+    let m := stx[3].getSepArgs
+    -- `le` with the sides in the order `first - second (+ extra) ≤ 0`, or `eq`.
+    let (rel, first, second, extra) ← match r.getKind with
+      | ``relLe => pure (``Logic.Rel.le, l, m, (0 : Int))
+      | ``relLt => pure (``Logic.Rel.le, l, m, 1)
+      | ``relGe => pure (``Logic.Rel.le, m, l, 0)
+      | ``relGt => pure (``Logic.Rel.le, m, l, 1)
+      | ``relEq => pure (``Logic.Rel.eq, l, m, 0)
+      | _ => Macro.throwErrorAt r "atom!: unexpected relation"
+    -- the operands in written order
+    let (ops, k) ← if r.getKind == ``relGe || r.getKind == ``relGt then do
+        let (ops, k) ← linSide (-1) second #[] 0
+        linSide 1 first ops k
+      else do
+        let (ops, k) ← linSide 1 first #[] 0
+        linSide (-1) second ops k
+    let mut spine ← `(Logic.Lin.nil $(← intLit (k + extra)))
+    for (c, x) in ops.reverse do
+      spine ← `(Logic.Lin.cons $(← intLit c) $x $spine)
+    `(Logic.atom $(mkIdent rel) $spine)
+
 /-- D7: a scoped macro rule. Macros are expanded before term elaborators, and the newest
 matching macro is tried first, so this rule overrides the core `<|>` macro wherever
 `Logic.Surface` is open, and only there (REPORT-3x finding 2). The site number is a fresh

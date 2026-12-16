@@ -346,6 +346,21 @@ def preconditionOf (c : Name) (args : Array Expr) (vals : Array Nat) (pi : Nat) 
       return .ok (← mkLambdaFVars acc p, ← mkLambdaFVars acc inst)
   go 0 (← inferType cm) #[] (pi + 1)
 
+/-- An integer literal of `atom!`'s spine (`Int.ofNat n` or `Int.negSucc n`), as a term. -/
+def intTerm (e : Expr) : MetaM Term := do
+  let e ← instantiateMVars e
+  let lit (a : Expr) : MetaM Nat := do
+    match (← whnf a).rawNatLit? <|> a.nat? with
+    | some n => pure n
+    | none => throwError "logic: an `atom!` coefficient must be a numeral"
+  if e.isAppOfArity ``Int.ofNat 1 then
+    let n ← lit e.appArg!
+    `(($(quote n) : Int))
+  else if e.isAppOfArity ``Int.negSucc 1 then
+    let n ← lit e.appArg!
+    `((-$(quote (n + 1)) : Int))
+  else throwError "logic: an `atom!` coefficient must be a numeral"
+
 mutual
 
 /-- Lifts an expression (D27: sharing is preserved, see the module doc). -/
@@ -498,6 +513,42 @@ partial def liftConstApp (ctx : BodyCtx) (c : Name) (args : Array Expr) : LiftM 
     let some sv := ctx.supply? | throwError "lift: a supply is needed here but the group has none"
     let u ← `($(mkCIdent bc.ofRef) (KicsLean.unify (Cleap.Supply.site $(quote n) $sv) $a' $b'))
     return ← liftValueApp ctx (← `(($u))) args[3:].toArray
+  if c == ``Logic.atom && args.size ≥ 3 then
+    -- `atom!` (step C3d): the operands' type must be connected to the runtime with a Peano
+    -- shape; each operand crosses to `KicsLean.N.L` through `toRef`, and the result crosses
+    -- from `KicsLean.Bool.L` through `ofRef`. The macro's spine must be literal.
+    let ty ← inCtx (whnf args[0]!)
+    let conn? := match ty.getAppFn.constName? with
+      | some t => findIn connectionExt env t
+      | none => none
+    let some conn := conn?.filter (·.ref == ``KicsLean.N.L) |
+      throwError "logic: `atom!` operand at type `{ty}` needs a Peano-shaped type connected to \
+        the runtime"
+    let rel ← match (← inCtx (whnf args[1]!)).constName? with
+      | some ``Logic.Rel.le => `(KicsLean.LinRel.le)
+      | some ``Logic.Rel.eq => `(KicsLean.LinRel.eq)
+      | _ => throwError "logic: `atom!` needs a literal relation"
+    let mut ops : Array Term := #[]
+    let mut l := args[2]!
+    let mut k? : Option Term := none
+    for _ in [:l.approxDepth.toNat + 1] do
+      let l' ← inCtx (instantiateMVars l)
+      if l'.isAppOfArity ``Logic.Lin.nil 2 then
+        k? := some (← inCtx (intTerm l'.appArg!))
+        break
+      else if l'.isAppOfArity ``Logic.Lin.cons 4 then
+        let c ← inCtx (intTerm (l'.getArg! 1))
+        let x' ← liftExpr ctx (l'.getArg! 2)
+        ops := ops.push (← `(($c, $(mkCIdent conn.toRef) $x')))
+        l := l'.getArg! 3
+      else throwError "logic: `atom!` needs a literal linear expression"
+    let some k := k? | throwError "logic: `atom!` needs a literal linear expression"
+    let bc ← boolConnection
+    let n ← freshSite
+    let some sv := ctx.supply? | throwError "lift: a supply is needed here but the group has none"
+    let a ← `($(mkCIdent bc.ofRef)
+      (KicsLean.linAtom (Cleap.Supply.site $(quote n) $sv) $rel [$ops,*] $k))
+    return ← liftValueApp ctx (← `(($a))) args[3:].toArray
   if c == ``Logic.ensure && args.size ≥ 3 then
     -- `b &> x`: the generated `Bool.L` crosses to `KicsLean.Bool.L` through `toRef`.
     let bc ← boolConnection

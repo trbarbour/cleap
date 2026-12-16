@@ -4,6 +4,7 @@ import KicsLean.RigidMono
 import KicsLean.GoodGeneric
 import KicsLean.Goodness
 import KicsLean.RigidGood
+import KicsLean.AtomGuard
 import KicsLean.MonoSem
 
 /-!

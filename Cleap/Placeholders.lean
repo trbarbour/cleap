@@ -31,4 +31,20 @@ opaque unify {α : Type u} (a b : α) : Bool := true
 `KicsLean.ensure.L` (TASK-3i I2). -/
 opaque ensure {α : Type u} (b : Bool) (x : α) : α := x
 
+/-- The relation of `atom!` after its macro normalises it: `≤ 0` or `= 0` (step C3d). -/
+inductive Rel where
+  | le
+  | eq
+
+/-- The linear expression of `atom!`, as its macro writes it: coefficient and operand pairs in
+written order, then the constant (step C3d). -/
+inductive Lin (α : Type u) where
+  | nil (k : Int)
+  | cons (c : Int) (x : α) (rest : Lin α)
+
+/-- `atom!(lhs rel rhs)` inside a logic definition: a linear integer atom over Peano operands,
+`Σ c · x + k rel 0` (D37; step C3d). Lifted to `KicsLean.linAtom` with the guard ID from the
+site's supply. -/
+opaque atom {α : Type u} (r : Rel) (l : Lin α) : Bool := true
+
 end Logic
