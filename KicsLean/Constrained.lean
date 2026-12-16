@@ -17,9 +17,9 @@ for every variable that the answer's map fixes to the numeral `n`.
 
 * every leaf closed: the answer is **dropped** (it has no instance that satisfies the atoms);
 * a checked model of the store that also passes the joint checks (the model's numerals added to
-  the answer's map by checked bindings): kept, **witnessed** (`witnessed_covers`);
-* a checked model of the store only: kept, **candidate**. The store is a relaxation of the map,
-  so a candidate may have no solution (REVIEW-39-53 §2);
+  the answer's map by checked bindings): kept, **witnessed** (`witnessed_sound`);
+* a checked model of the store only: kept, **store model** (D36). The store is a relaxation of the map,
+  so a store model may have no solution (REVIEW-39-53 §2);
 * otherwise: kept, **unresolved**.
 
 The result's `undecided` flag is set when some kept answer is not witnessed (D12's first
@@ -192,12 +192,12 @@ theorem envAt_models_store {σ : Valuation} (hσ : Coherent σ) {D : DecisionMap
 
 /-! ## Joint witnesses
 
-A model of the answer's store is only a candidate: the store is a relaxation of the answer's map
+A model of the answer's store is only a store model: the store is a relaxation of the answer's map
 (it keeps numerals the map fixes, not the relation between open variables), so a store model need
 not come from any valuation (REVIEW-39-53 §2: `positive` with `x = 0`). An answer is
 **witnessed** when the model's numerals can be added to the answer's map by checked bindings
 (`bindingTest`), the program still has a value under the refined map, and the refined map fixes
-every variable to the model's number. Every check is computed; `witnessed_covers` proves that a
+every variable to the model's number. Every check is computed; `witnessed_sound` proves that a
 witnessed answer has a constrained instance. -/
 
 /-- Bindings that fix `i` to the numeral `n`. -/
@@ -291,10 +291,10 @@ theorem fixesAll_env {σ : Valuation} (hσ : Coherent σ) {D' : DecisionMap} (hD
 
 /-- How a kept answer is labelled. -/
 inductive Label where
-  /-- A checked joint witness: the model `m` and the refined map `D'` (`witnessed_covers`). -/
+  /-- A checked joint witness: the model `m` and the refined map `D'` (`witnessed_sound`). -/
   | witnessed (m : List Int) (D' : DecisionMap)
   /-- A model of the relaxed store only: not evidence that the answer has a solution. -/
-  | candidate (m : List Int)
+  | storeModel (m : List Int)
   | unresolved
   deriving Repr
 
@@ -305,7 +305,7 @@ def Label.isWitnessed : Label → Bool
 /-- The store model a label carries, if any. -/
 def Label.storeModel? : Label → Option (List Int)
   | .witnessed m _ => some m
-  | .candidate m => some m
+  | .storeModel m => some m
   | .unresolved => none
 
 /-- A kept answer and its label. -/
@@ -327,12 +327,12 @@ def Leaf.modelOf : Leaf → Option (List Int)
   | .model m _ => some m
   | _ => none
 
-/-- Label a store model: witnessed when the joint checks pass, otherwise a candidate. -/
+/-- Label a store model: witnessed when the joint checks pass, otherwise a store model. -/
 def labelModel {α : Type} [Normalize α] (vars : List ID) (t : α) (D : DecisionMap) (m : List Int) :
     Label :=
   match lift D vars m with
-  | some D' => if hasValue D' t && fixesAll D' vars m then .witnessed m D' else .candidate m
-  | none => .candidate m
+  | some D' => if hasValue D' t && fixesAll D' vars m then .witnessed m D' else .storeModel m
+  | none => .storeModel m
 
 /-- Classify one answer: `none` drops it. `t` is the program term the answers came from (at the
 search's largest fuel), used for the witness check. -/
@@ -448,7 +448,7 @@ theorem classify_model {r : SearchResult α} {c : CAnswer α}
     · simp only [Option.some.injEq] at hac; subst hac; cases hl
 
 /-- **A store model is checked against the relaxed store** (both labels). It is not evidence of a
-solution; `witnessed_covers` is. -/
+solution; `witnessed_sound` is. -/
 theorem storeModel_models {r : SearchResult α} {c : CAnswer α} {m : List Int}
     (hc : c ∈ (bridge solver fuel vars Γ t r).answers) (hl : c.label.storeModel? = some m) :
     Models (envOf m) (storeOf vars Γ c.answer.map) :=
@@ -518,7 +518,7 @@ theorem Refining.search_eval_top (P : Refining α) (k budget : Nat) :
 /-- **Witnessed answers have constrained instances.** For a good refining program, every answer
 that the bridge labels witnessed has an instance under one coherent valuation that satisfies its
 map, gives every variable a natural and satisfies the atoms. -/
-theorem Refining.witnessed_covers (P : Refining α) (hG : ∀ n, Completes.Good (P.run n Supply.root))
+theorem Refining.witnessed_sound (P : Refining α) (hG : ∀ n, Completes.Good (P.run n Supply.root))
     (k budget : Nat) (solver : List Atom → Verdict) (fuel : Nat) (vars : List ID) (Γ : List Atom)
     {c : CAnswer α}
     (hc : c ∈ (bridge solver fuel vars Γ (P.run k Supply.root) (P.search k budget)).answers)
@@ -557,6 +557,21 @@ theorem Refining.witnessed_covers (P : Refining α) (hG : ∀ n, Completes.Good 
     · rw [hl] at hlab; cases hlab
   · rw [hl] at hlab; cases hlab
 
+/-- **R2 (TASK-C1b).** An exhaustive constrained result has only witnessed answers, and each of
+them has an instance under one valuation that satisfies its map and the atoms. -/
+theorem Refining.bridge_exhaustive' (P : Refining α) (hG : ∀ n, Completes.Good (P.run n Supply.root))
+    (k budget : Nat) (solver : List Atom → Verdict) (fuel : Nat) (vars : List ID) (Γ : List Atom)
+    (h : (bridge solver fuel vars Γ (P.run k Supply.root) (P.search k budget)).flags.exhaustive = true) :
+    ∀ c ∈ (bridge solver fuel vars Γ (P.run k Supply.root) (P.search k budget)).answers,
+      c.label.isWitnessed = true ∧ ∃ v : β, CoversC vars Γ [c.answer] v := by
+  intro c hc
+  have hw := (bridge_exhaustive solver fuel vars Γ _ h).2 c hc
+  refine ⟨hw, ?_⟩
+  cases hl : c.label with
+  | witnessed m D' => exact Refining.witnessed_sound P hG k budget solver fuel vars Γ hc hl
+  | storeModel m => rw [hl] at hw; cases hw
+  | unresolved => rw [hl] at hw; cases hw
+
 end Witness
 
 /-! ## Exhaustive coverage carries over -/
@@ -589,8 +604,10 @@ end Complete
 #guard_msgs in #print axioms coversC_bridge_iff
 /-- info: 'KicsLean.Linear.storeModel_models' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms storeModel_models
-/-- info: 'KicsLean.Linear.Refining.witnessed_covers' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms Refining.witnessed_covers
+/-- info: 'KicsLean.Linear.Refining.witnessed_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Refining.witnessed_sound
+/-- info: 'KicsLean.Linear.Refining.bridge_exhaustive'' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Refining.bridge_exhaustive'
 /-- info: 'KicsLean.Linear.Refining.bridge_complete' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Refining.bridge_complete
 /-- info: 'KicsLean.Linear.bridge_exhaustive' depends on axioms: [propext, Quot.sound] -/

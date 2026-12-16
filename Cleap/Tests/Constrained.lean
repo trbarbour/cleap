@@ -13,8 +13,8 @@ doc/TASK-C1.md, T9–T12; `KicsLean/Constrained.lean`.
 * **T11** `q` (`add x y =:= 2 &> x`) with the atom `x ≥ 1`: the answer `0` is dropped by a checked
   closure; `1` and `2` are witnessed; coverage is `{1, 2}`.
 * **Witness regressions** (doc/REVIEW-39-53.md §2): `positive` with `x = 0` and an alias with
-  `x = 0, y = 1` have store models but no solution: candidates, `undecided`. A positive control is
-  witnessed, and `witnessed_covers` gives it an instance.
+  `x = 0, y = 1` have store models but no solution: store models only, `undecided`. A positive control is
+  witnessed, and `witnessed_sound` gives it an instance.
 * **T12** solver fuel 0: all three answers kept and unresolved, `undecided` set, not exhaustive.
 
 The solver is an untrusted test solver (`boxSolver`): it looks for a model in a small box, then
@@ -61,13 +61,13 @@ def xEq : Atom := .eq ⟨[1, -1], -1⟩
 /-- A label without its refined map. -/
 inductive Tag where
   | witnessed (m : List Int)
-  | candidate (m : List Int)
+  | storeModel (m : List Int)
   | unresolved
   deriving DecidableEq, Repr
 
 def labelTag : Label → Tag
   | .witnessed m _ => .witnessed m
-  | .candidate m => .candidate m
+  | .storeModel m => .storeModel m
   | .unresolved => .unresolved
 
 /-- Ground values and labels of a constrained result. -/
@@ -298,14 +298,56 @@ theorem t10_covers (v : N) :
 def xZero : Atom := .eq ⟨[1], 0⟩
 
 /-- `positive` (`x =:= succ y &> x`) with `x = 0`: the relaxed store `{x = 0, x ≥ 0, y ≥ 0}` has
-the model `[0, 0]`, but no valuation satisfies the map and `x = 0`. A candidate, not witnessed, and
+the model `[0, 0]`, but no valuation satisfies the map and `x = 0`. A store model, not witnessed, and
 the result is undecided. (Before the fix it was labelled confirmed with `undecided` clear.) -/
 theorem positive_x0 :
     shown (bridge boxSolver 1 [xId, yId] [xZero] (OpenAnswer.positive.R.run 1 KicsLean.Supply.root)
-        (OpenAnswer.positive.R.search 1)) = [(none, .candidate [0, 0])] ∧
+        (OpenAnswer.positive.R.search 1)) = [(none, .storeModel [0, 0])] ∧
     (bridge boxSolver 1 [xId, yId] [xZero] (OpenAnswer.positive.R.run 1 KicsLean.Supply.root)
         (OpenAnswer.positive.R.search 1)).flags.undecided = true := by
   decide +kernel
+
+/-- A natural whose term has constructor `succ` is not zero. -/
+theorem decode_succ_ne {g : KicsLean.GTerm} (h : g.ctorIs 1 1 = true)
+    (hs : (KicsLean.N.L.decode g).isSome = true) : (KicsLean.N.L.decode g).getD 0 ≠ 0 := by
+  match g, h with
+  | .app 1 [g'], _ =>
+    simp only [KicsLean.N.L.decode] at hs ⊢
+    cases hd : KicsLean.N.L.decode g' with
+    | none => rw [hd] at hs; cases hs
+    | some n => simp only [Option.map_some, Option.getD_some]; exact Nat.succ_ne_zero n
+
+/-- **R0 (TASK-C1b), for every solver and solver fuel.** `positive` with `x = 0` is never labelled
+witnessed: a witness would give, by `witnessed_sound`, one valuation with `x = succ y` and
+`x = 0`. -/
+theorem positive_x0_never (solver : List Atom → Verdict) (fuel : Nat) :
+    ∀ c ∈ (bridge solver fuel [xId, yId] [xZero] (OpenAnswer.positive.R.run 1 KicsLean.Supply.root)
+        (OpenAnswer.positive.R.search 1)).answers, c.label.isWitnessed = false := by
+  intro c hc
+  cases hl : c.label with
+  | storeModel m => rfl
+  | unresolved => rfl
+  | witnessed m D' =>
+    exfalso
+    obtain ⟨_, a, ha, σ, _, hD, _, hN, hΓ⟩ := KicsLean.Linear.Refining.witnessed_sound (β := N)
+      OpenAnswer.positive.R OpenAnswer.positive_good 1 KicsLean.defaultBudget solver fuel
+      [xId, yId] [xZero] hc hl
+    rw [List.mem_singleton] at ha
+    subst ha
+    have hmem := mem_bridge solver fuel [xId, yId] [xZero] _ hc
+    have hmaps : (OpenAnswer.positive.R.search 1).answers.map (·.map) =
+        [[(.arg 0 xId, .alias yId), (xId, .ctor 1 1)]] := by decide +kernel
+    have hmap : c.answer.map = [(.arg 0 xId, .alias yId), (xId, .ctor 1 1)] := by
+      have := List.mem_map_of_mem (f := (·.map)) hmem
+      rw [hmaps, List.mem_singleton] at this
+      exact this
+    have hx : (σ xId).ctorIs 1 1 = true := hD (xId, .ctor 1 1) (by rw [hmap]; simp)
+    have h0 := Models.singleton.mp hΓ
+    simp only [xZero, Atom.holds, Lin.eval, dot, envAt] at h0
+    have e : ([xId, yId][0]?.bind fun i => KicsLean.N.L.decode (σ i)) =
+        KicsLean.N.L.decode (σ xId) := rfl
+    rw [e] at h0
+    exact decode_succ_ne hx (hN xId (by simp)) (by omega)
 
 /-- An alias: `x =:= y &> x`. -/
 @[logic] def same : N := let x : N := free; let y : N := free; (x =:= y) &> x
@@ -316,7 +358,7 @@ def x0y1 : List Atom := [.eq ⟨[1], 0⟩, .eq ⟨[0, 1], -1⟩]
 /-- The alias with `x = 0, y = 1`: the store has the model `[0, 1]`; the map's alias rejects it. -/
 theorem alias_x0y1 :
     shown (bridge boxSolver 1 [xId, yId] x0y1 (same.R.run 1 KicsLean.Supply.root)
-        (same.R.search 1)) = [(none, .candidate [0, 1])] ∧
+        (same.R.search 1)) = [(none, .storeModel [0, 1])] ∧
     (bridge boxSolver 1 [xId, yId] x0y1 (same.R.run 1 KicsLean.Supply.root)
         (same.R.search 1)).flags.undecided = true := by
   decide +kernel
@@ -333,7 +375,7 @@ theorem positive_x2y1 :
     shown rPos = [(none, .witnessed [2, 1])] ∧ rPos.flags.exhaustive = true := by
   decide +kernel
 
-/-- The control's witnessed answer has a constrained instance, by `witnessed_covers`. -/
+/-- The control's witnessed answer has a constrained instance, by `witnessed_sound`. -/
 theorem positive_x2y1_covers : ∃ v : N, CoversC [xId, yId] x2y1 rPos.plain v := by
   cases h : rPos.answers with
   | nil => have := positive_x2y1.1; rw [shown, h] at this; cases this
@@ -341,12 +383,12 @@ theorem positive_x2y1_covers : ∃ v : N, CoversC [xId, yId] x2y1 rPos.plain v :
     have hc : c ∈ rPos.answers := by rw [h]; exact List.mem_cons_self
     cases hl : c.label with
     | witnessed m D' =>
-      obtain ⟨v, a, ha, hrest⟩ := KicsLean.Linear.Refining.witnessed_covers OpenAnswer.positive.R
+      obtain ⟨v, a, ha, hrest⟩ := KicsLean.Linear.Refining.witnessed_sound OpenAnswer.positive.R
         OpenAnswer.positive_good 1 KicsLean.defaultBudget boxSolver 1 [xId, yId] x2y1 hc hl
       rw [List.mem_singleton] at ha
       subst ha
       exact ⟨v, c.answer, List.mem_map.mpr ⟨c, hc, rfl⟩, hrest⟩
-    | candidate m =>
+    | storeModel m =>
       have := positive_x2y1.1; rw [shown, h] at this
       simp only [List.map_cons, hl, labelTag, List.cons.injEq, Prod.mk.injEq] at this
       exact absurd this.1.2 (by intro h; cases h)
@@ -355,7 +397,38 @@ theorem positive_x2y1_covers : ∃ v : N, CoversC [xId, yId] x2y1 rPos.plain v :
       simp only [List.map_cons, hl, labelTag, List.cons.injEq, Prod.mk.injEq] at this
       exact absurd this.1.2 (by intro h; cases h)
 
+/-! ## Relaxed-store halves of TASK-C1b T4 and T5 -/
+
+/-- `x = 2`. -/
+def xTwo : Atom := .eq ⟨[1], -2⟩
+
+/-- **T4, relaxed store.** `positive` with `x = 2` alone: the box solver's first model `[2, 0]`
+doesn't lift (the map says `x = y + 1`), so the answer stays a store model (W3), not dropped, and
+the result is undecided. -/
+theorem positive_x2_relaxed :
+    shown (bridge boxSolver 1 [xId, yId] [xTwo] (OpenAnswer.positive.R.run 1 KicsLean.Supply.root)
+        (OpenAnswer.positive.R.search 1)) = [(none, .storeModel [2, 0])] ∧
+    (bridge boxSolver 1 [xId, yId] [xTwo] (OpenAnswer.positive.R.run 1 KicsLean.Supply.root)
+        (OpenAnswer.positive.R.search 1)).flags.undecided = true := by
+  decide +kernel
+
+def rGe1 : CResult N.L :=
+  bridge boxSolver 1 [xId, yId] [xGe1] (OpenAnswer.positive.R.run 1 KicsLean.Supply.root)
+    (OpenAnswer.positive.R.search 1)
+
+/-- **T5, relaxed store.** `positive` with `x ≥ 1`: the model `[1, 0]` lifts, so the answer is
+witnessed. The kept answer is the search's answer with its own map, not the pinned one, and the
+result keeps its atoms: one witness is not a description of every solution. -/
+theorem positive_ge1 :
+    shown rGe1 = [(none, .witnessed [1, 0])] ∧ rGe1.flags.exhaustive = true ∧
+    rGe1.atoms = [xGe1] ∧ rGe1.vars = [xId, yId] ∧
+    rGe1.plain.map (·.map) = (OpenAnswer.positive.R.search 1).answers.map (·.map) := by
+  decide +kernel
+
 /-! ## Axioms (pinned) -/
+
+/-- info: 'Cleap.Tests.Constrained.positive_x0_never' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms positive_x0_never
 
 /-- info: 'Cleap.Tests.Constrained.t11_covers' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms t11_covers
