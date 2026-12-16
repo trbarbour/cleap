@@ -168,14 +168,19 @@ def classifyReason (why : String) : Outcome :=
 
 /-- For a definition with parameters `q a₁ …` (TASK-E1, E1.4): whether `q.R` is its bundle
 (each run `(q.R a₁ …).run` is `fun n s => q.L n s (embed a₁) …`, checked by `isDefEq`), and
-whether `q.R.good` states `GoodAtEveryFuel` of every run. A user declaration that merely has
-the name is no evidence. -/
+whether `q.R.good` states `GoodAtEveryFuel` of every run. The parameters must range over `q`'s
+source types. A user declaration that merely has the name is no evidence. -/
 def paramBundle (q l : Name) : MetaM (Bool × Bool) := do
   let env ← getEnv
   unless env.contains (q ++ `R) do return (false, false)
   try
+    -- The parameter domains must be `q`'s own source types, in order (Codex on PR 50): a
+    -- bundle over a narrower domain (a subtype, `Empty`) would prove nothing about `q`.
+    let some srcs ← paramSources env (← inferType (mkConst l)) | return (false, false)
     forallTelescopeReducing (← inferType (mkConst (q ++ `R))) fun xs _ => do
-      if xs.isEmpty then return (false, false)
+      if xs.isEmpty || xs.size != srcs.size then return (false, false)
+      for (x, src) in xs.zip srcs do
+        unless ← isDefEq (← inferType x) (mkConst src) do return (false, false)
       let run ← mkAppM ``KicsLean.Refining.run #[mkAppN (mkConst (q ++ `R)) xs]
       let embs ← xs.mapM fun x => mkAppM ``KicsLean.Embed.embed #[x]
       let P ← withLocalDeclD `n (mkConst ``Nat) fun n =>
@@ -240,7 +245,7 @@ def capabilities (q : Name) : MetaM (List (Capability × Outcome)) := do
       if generatedGood then .proved s!"{q ++ `good} (generated)" #[q ++ `good]
       else if paramGood then
         .proved s!"{q ++ `R ++ `good} (generated, for every argument)" #[q ++ `R ++ `good]
-      else match findIn noGoodExt env l with
+      else match findIn noGoodExt env (if paramOk then q ++ `R else l) with
         | some why => classifyReason why
         | none =>
           if prog.isNone then .unsupported "a definition with parameters has no goodness of its bundle"

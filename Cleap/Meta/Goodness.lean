@@ -349,9 +349,17 @@ def emitGoodness (units : Array Name) (plain : Option Name) (lifts : Array Name)
     let msgs1 := (← get).messages
     try
       goodParamBundle l
-      if !hadErrors && (← MonadLog.hasErrors) then throwError "the bundle did not elaborate"
-    catch _ =>
+      if !hadErrors && (← MonadLog.hasErrors) then
+        -- The first new error says why.
+        let new := (← get).messages.toList.drop msgs1.toList.length
+        match new.find? (·.severity == .error) with
+        | some m => throwError "the bundle did not elaborate: {← m.data.toString}"
+        | none => throwError "the bundle did not elaborate"
+    catch e =>
+      -- Keep the reason, under the bundle's name, for `#logic_capabilities` (Codex on PR 50).
+      let msg ← (← addMessageContext e.toMessageData).toString
       setEnv env1
       modify fun st => { st with messages := msgs1 }
+      modifyEnv fun env => noGoodExt.addEntry env (l.getPrefix ++ `R, msg)
 
 end Cleap.Meta

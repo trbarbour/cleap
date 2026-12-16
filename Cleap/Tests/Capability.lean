@@ -58,6 +58,42 @@ def twice.R (_k : N) : Nat := 0
 /-- info: Cleap.Tests.Capability.twice: iterates internal error, good unsupported, exact unsupported, source unsupported -/
 #guard_msgs in #logic_outcomes twice
 
+-- A bundle over a narrower domain than the definition's own parameters proves nothing about
+-- it (Codex on PR 50): here the evidence is starved, so no bundle is generated, and a hand
+-- bundle over `Empty` (with an eliminating `Embed`) is not accepted.
+instance : KicsLean.Embed Empty N.L := ⟨Empty.elim⟩
+
+set_option logic.evidence.maxHeartbeats 1 in
+@[logic] def narrowed (k : N) : N := let x : N := free
+  (Boundaries.aliasH .zero x =:= k) &> (Boundaries.forward Sharing.h .zero x =:= Combinations.two) &> x
+
+def narrowed.R (k : Empty) : KicsLean.Refining N.L :=
+  ⟨fun n s => narrowed.L n s (KicsLean.embed k), fun _ _ => k.elim⟩
+
+theorem narrowed.R.good : ∀ k : Empty, KicsLean.Capability.GoodAtEveryFuel (narrowed.R k).run :=
+  fun k => k.elim
+
+/-- info: Cleap.Tests.Capability.narrowed: iterates internal error, good unsupported, exact unsupported, source unsupported -/
+#guard_msgs in #logic_outcomes narrowed
+
+-- When the bundle's goodness fails, its reason is kept (Codex on PR 50).
+def withReason.R.good : Nat := 0
+
+@[logic] def withReason (k : N) : N :=
+  let x : N := free
+  (x =:= k) &> x
+
+/--
+info: Cleap.Tests.Capability.withReason:
+  iterates: proved by Cleap.Tests.Capability.withReason.R (Refining.refines, for every argument); axioms: none
+  good: internal error: the bundle did not elaborate: `Cleap.Tests.Capability.withReason.R.good` has already been declared
+  exact: unsupported: needs `iterates` and `good`
+  source: unsupported: no paired source theorem (step S2's bridge)
+  rigid callees: none
+  axioms of Cleap.Tests.Capability.withReason.R: none; computational: none
+-/
+#guard_msgs in #logic_capabilities withReason
+
 -- A rigid callee is listed, and its monotonicity no longer blocks `iterates` (E1.1, T2).
 /--
 info: Cleap.Tests.Combinations.c5:
