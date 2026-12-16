@@ -26,4 +26,10 @@ import KicsLean.RigidProofs
 import KicsLean.RigidTests
 import KicsLean.SortCounterexample
 import KicsLean.OpenAnswer
+import KicsLean.Sorts
+import KicsLean.SortedModel
+import KicsLean.SortedSearch
+import KicsLean.SortedTests
+import KicsLean.Products
+import KicsLean.ProductQueries
 import KicsLean.Capability
