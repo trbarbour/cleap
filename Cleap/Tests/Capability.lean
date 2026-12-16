@@ -32,14 +32,86 @@ info: Cleap.Tests.Constraints.q:
 
 /--
 info: Cleap.Tests.SumTo.sumTo:
-  iterates: unsupported: a definition with parameters has no `R` yet (doc/TASK-E1.md, E1.4)
-  good: unsupported: a definition with parameters has no program
+  iterates: proved by Cleap.Tests.SumTo.sumTo.R (Refining.refines, for every argument); axioms: none
+  good: proved by Cleap.Tests.SumTo.sumTo.R.good (generated, for every argument); axioms: propext + Quot.sound
+  exact: proved by KicsLean.Capability.exact_of (iterates, good), for every argument; axioms: propext + Quot.sound
+  source: unsupported: no paired source theorem (step S2's bridge)
+  rigid callees: none
+  axioms of Cleap.Tests.SumTo.sumTo.R: none; computational: none
+-/
+#guard_msgs in #logic_capabilities SumTo.sumTo
+
+/-- Exactness for `sumTo k`, for every target `k`, from the generated bundle and its goodness
+(E1.4, T4). -/
+example (k : N) (rounds budget : Nat)
+    (hex : ((SumTo.sumTo.R k).search rounds budget).flags.exhaustive = true) :=
+  KicsLean.Capability.exact_of (SumTo.sumTo.R k).refines (SumTo.sumTo.R.good k) rounds budget hex
+
+-- A declaration that merely has the name `f.R` of a definition with parameters is no
+-- evidence: the generated bundle is then not emitted, and the impostor is reported.
+def twice.R (_k : N) : Nat := 0
+
+@[logic] def twice (k : N) : N :=
+  let x : N := free
+  (x =:= k) &> x
+
+/-- info: Cleap.Tests.Capability.twice: iterates internal error, good unsupported, exact unsupported, source unsupported -/
+#guard_msgs in #logic_outcomes twice
+
+-- A bundle over a narrower domain than the definition's own parameters proves nothing about
+-- it (Codex on PR 50): here the evidence is starved, so no bundle is generated, and a hand
+-- bundle over `Empty` (with an eliminating `Embed`) is not accepted.
+instance : KicsLean.Embed Empty N.L := ⟨Empty.elim⟩
+
+set_option logic.evidence.maxHeartbeats 1 in
+@[logic] def narrowed (k : N) : N := let x : N := free
+  (Boundaries.aliasH .zero x =:= k) &> (Boundaries.forward Sharing.h .zero x =:= Combinations.two) &> x
+
+def narrowed.R (k : Empty) : KicsLean.Refining N.L :=
+  ⟨fun n s => narrowed.L n s (KicsLean.embed k), fun _ _ => k.elim⟩
+
+theorem narrowed.R.good : ∀ k : Empty, KicsLean.Capability.GoodAtEveryFuel (narrowed.R k).run :=
+  fun k => k.elim
+
+/-- info: Cleap.Tests.Capability.narrowed: iterates internal error, good unsupported, exact unsupported, source unsupported -/
+#guard_msgs in #logic_outcomes narrowed
+
+-- When the lifted function's own goodness fails, its reason is shown for the bundle too (Codex
+-- on PR 50); a name already taken fails with a message rather than a panic of `addDecl`.
+def lowReason.L.good : Nat := 0
+
+@[logic] def lowReason (k : N) : N :=
+  let x : N := free
+  (x =:= k) &> x
+
+/--
+info: Cleap.Tests.Capability.lowReason:
+  iterates: proved by Cleap.Tests.Capability.lowReason.R (Refining.refines, for every argument); axioms: none
+  good: unsupported: `Cleap.Tests.Capability.lowReason.L.good` has already been declared
   exact: unsupported: needs `iterates` and `good`
   source: unsupported: no paired source theorem (step S2's bridge)
   rigid callees: none
-  axioms of Cleap.Tests.SumTo.sumTo.L: none; computational: none
+  axioms of Cleap.Tests.Capability.lowReason.R: none; computational: none
 -/
-#guard_msgs in #logic_capabilities SumTo.sumTo
+#guard_msgs in #logic_capabilities lowReason
+
+-- When the bundle's goodness fails, its reason is kept (Codex on PR 50).
+def withReason.R.good : Nat := 0
+
+@[logic] def withReason (k : N) : N :=
+  let x : N := free
+  (x =:= k) &> x
+
+/--
+info: Cleap.Tests.Capability.withReason:
+  iterates: proved by Cleap.Tests.Capability.withReason.R (Refining.refines, for every argument); axioms: none
+  good: internal error: the bundle did not elaborate: `Cleap.Tests.Capability.withReason.R.good` has already been declared
+  exact: unsupported: needs `iterates` and `good`
+  source: unsupported: no paired source theorem (step S2's bridge)
+  rigid callees: none
+  axioms of Cleap.Tests.Capability.withReason.R: none; computational: none
+-/
+#guard_msgs in #logic_capabilities withReason
 
 -- A rigid callee is listed, and its monotonicity no longer blocks `iterates` (E1.1, T2).
 /--

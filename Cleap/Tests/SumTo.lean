@@ -6,17 +6,17 @@ import Cleap.Meta.Audit
 
 doc/TASK-R1.md, G1–G3; doc/REVIEW-24-36.md §1; doc/DESIGN.md L17, L19.
 
-`sumTo k` has a parameter, and the generator emits no `R` for a definition with parameters
-(only `sumTo.L : Nat → Supply → N.L → N.L` and its monotonicity lemma `sumTo.L.mono`). The
-refining program for each `k` is built here by hand, `R k`, from `sumTo.L.mono` and a
-goodness proof by the reference goodness lemmas, as `Milestone.sumTwo_good` does.
+`sumTo k` has a parameter. Since step E1 (E1.4, T4) the generator emits its refining program
+`sumTo.R : N → Refining N.L` (from `sumTo.L.mono`) and the goodness `sumTo.R.good`; G2 is
+stated over them. Step R1 built both by hand; the hand goodness `R_good` stays as a regression
+that the generated bundle has the meaning R1 proved.
 
 * **G1** `sem_sumTo`: search-free success. For every `k` and every `a`, `b` with
   `add a b = k`, the valuation `x := a`, `y := b` gives the value `a` at every fuel
   `m ≥ a + 1`. The bound is the addition's demand on `x` (`need σ x = a + 1`, J3); the guard's
   demand is `0` (`KicsLean.N.L.need_unify`). `y` is never narrowed, so the bound doesn't depend
   on `b` or on `k`.
-* **G2** `covers_iff`: for every `k` and every exhaustive run of `R k`, coverage is exactly
+* **G2** `covers_iff`: for every `k` and every exhaustive run of `sumTo.R k`, coverage is exactly
   `{v | ∃ b, add v b = k}` (K4: G1 plus soundness, no enumeration of answers).
 * **G3** `Milestone.answers_iff` (T1 of step 3i) re-derived for `k = two` from G1 and the
   soundness direction, with no run (`t1_searchFree`). The old proof stays as a regression.
@@ -46,14 +46,14 @@ theorem toRef_sumTo (n : Nat) (s : KicsLean.Supply) (k : N.L) :
   rw [Milestone.toRef_hom.ensure_L, Milestone.unify_eq, Correspondence.toRef_add]
   rfl
 
-/-- The refining program of `sumTo k`, by hand: the generator emits no `R` for a definition
-with parameters. Refinement from the generated `sumTo.L.mono`. -/
-def R (k : N) : KicsLean.Refining N.L :=
-  ⟨fun n s => sumTo.L n s (N.L.embed k),
-   fun s h => sumTo.L.mono _ _ h s _ _ (approx_refl _)⟩
+/-- **T4.** The generated bundle is R1's hand-made one: `sumTo.L` at the embedded target. -/
+theorem R_eq (k : N) :
+    sumTo.R k = ⟨fun n s => sumTo.L n s (N.L.embed k),
+      fun s h => sumTo.L.mono _ _ h s _ _ (approx_refl _)⟩ := rfl
 
+/-- R1's goodness by hand, now over the generated bundle (regression for `sumTo.R.good`). -/
 theorem R_good (k : N) (n : Nat) :
-    KicsLean.Completes.Good ((R k).run n KicsLean.Supply.root) := by
+    KicsLean.Completes.Good ((sumTo.R k).run n KicsLean.Supply.root) := by
   show KicsLean.Completes.Good (sumTo.L n _ (N.L.embed k)).toRef
   rw [toRef_sumTo, N.L.embed_toRef]
   exact KicsLean.ensure.L_goodN n (KicsLean.N.L.unify_good _
@@ -129,7 +129,7 @@ theorem sem_sumTo {k a b : N} (h : Correspondence.addS a b = k) {m : Nat} (hm : 
 /-! ## Soundness and G2 -/
 
 /-- Every answer of `sumTo k` is the `x` of a solution of `add x y = k`. -/
-theorem answers_sound {k v : N} (h : KicsLean.answers (R k).run v) :
+theorem answers_sound {k v : N} (h : KicsLean.answers (sumTo.R k).run v) :
     ∃ w, Correspondence.addS v w = k := by
   obtain ⟨n, σ, hσ, hv⟩ := h
   have hv' := sem_value hv
@@ -149,7 +149,7 @@ theorem answers_sound {k v : N} (h : KicsLean.answers (R k).run v) :
 
 /-- The denotation of `sumTo k`, without search: the `x` of the solutions of `add x y = k`. -/
 theorem answers_iff (k v : N) :
-    KicsLean.answers (R k).run v ↔ ∃ w, Correspondence.addS v w = k := by
+    KicsLean.answers (sumTo.R k).run v ↔ ∃ w, Correspondence.addS v w = k := by
   constructor
   · exact answers_sound
   · rintro ⟨w, hw⟩
@@ -158,9 +158,9 @@ theorem answers_iff (k v : N) :
 /-- **G2.** For every target `k` and every run of `sumTo k` that reports exhaustive, the covered
 values are exactly the `x` of the solutions of `add x y = k`. -/
 theorem covers_iff (k : N) (rounds budget : Nat)
-    (hex : ((R k).search rounds budget).flags.exhaustive = true) (v : N) :
-    Covers ((R k).search rounds budget) v ↔ ∃ w, Correspondence.addS v w = k :=
-  KicsLean.Refining.covers_iff (R k) (R_good k) rounds budget hex _
+    (hex : ((sumTo.R k).search rounds budget).flags.exhaustive = true) (v : N) :
+    Covers ((sumTo.R k).search rounds budget) v ↔ ∃ w, Correspondence.addS v w = k :=
+  KicsLean.Refining.covers_iff (sumTo.R k) (sumTo.R.good k) rounds budget hex _
     (fun _ h => answers_sound h)
     (fun v ⟨w, hw⟩ => ⟨σS v w, m₀ v, σS_coherent v w, fun _ hm => sem_sumTo hw hm⟩) v
 
@@ -201,11 +201,11 @@ def values (r : KicsLean.SearchResult N.L) : List (Option Nat) :=
 /-- **O4.** `sumTo 0`, `sumTo 1`, `sumTo 3`: exhaustive, with answers `{0}`, `{0, 1}`,
 `{0, 1, 2, 3}`, in the order found. -/
 theorem o4 :
-    ((R (n 0)).search 8).flags.exhaustive = true ∧ values ((R (n 0)).search 8) = [some 0] ∧
-    ((R (n 1)).search 8).flags.exhaustive = true ∧
-      values ((R (n 1)).search 8) = [some 0, some 1] ∧
-    ((R (n 3)).search 8).flags.exhaustive = true ∧
-      values ((R (n 3)).search 8) = [some 0, some 1, some 2, some 3] := by
+    ((sumTo.R (n 0)).search 8).flags.exhaustive = true ∧ values ((sumTo.R (n 0)).search 8) = [some 0] ∧
+    ((sumTo.R (n 1)).search 8).flags.exhaustive = true ∧
+      values ((sumTo.R (n 1)).search 8) = [some 0, some 1] ∧
+    ((sumTo.R (n 3)).search 8).flags.exhaustive = true ∧
+      values ((sumTo.R (n 3)).search 8) = [some 0, some 1, some 2, some 3] := by
   decide +kernel
 
 /-! ## Axioms (pinned) -/
@@ -222,6 +222,12 @@ theorem o4 :
 /-- info: 'Cleap.Tests.SumTo.t1_searchFree' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms t1_searchFree
 
+/-- info: 'Cleap.Tests.SumTo.sumTo.R.good' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sumTo.R.good
+
+/-- info: 'Cleap.Tests.SumTo.sumTo.R' does not depend on any axioms -/
+#guard_msgs in #print axioms sumTo.R
+
 /-- info: 'Cleap.Tests.SumTo.o4' does not depend on any axioms -/
 #guard_msgs in #print axioms o4
 
@@ -230,7 +236,7 @@ theorem o4 :
 `Cleap/Tests/Audit.lean` pins the count for the whole test library and is edited by step A1, so
 step R1 audits its own modules here (doc/TASK-R1.md). -/
 
-/-- info: audit: 107 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 106 none, 1 propext + Quot.sound; 191 generated proofs, structural, executable, profiles: 107 none, 84 propext + Quot.sound -/
+/-- info: audit: 107 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 106 none, 1 propext + Quot.sound; 199 generated proofs, structural, executable, profiles: 110 none, 89 propext + Quot.sound -/
 #guard_msgs in
 #audit_generated
 
