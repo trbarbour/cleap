@@ -354,7 +354,7 @@ Paired source/target theorems for the first queries, in the library `CleapBridge
 
 ## 17. Step R2 (TASK-R2.md): sort-safe products → verification
 
-Step R2 serves L14 (sorts and state validity), L17 (answers preserve solution spaces) and L21 (representation independence), through D10, D28 and D30, and answers Q17 for first-order products. Decisions Y1–Y8 are the brief's. Every headline theorem's axioms are pinned with `#guard_msgs` on `#print axioms`: at most `propext` and `Quot.sound`, the concrete runs none. For L14 this section supersedes the "Verified today" and "Status" columns of section 12: the gap is closed for the signature `nat | bool | prod`; sums remain (REPORT-R2 §2.2).
+Step R2 serves L14 (sorts and state validity), L17 (answers preserve solution spaces) and L21 (representation independence), through D10, D28 and D30, and answers Q17 for first-order products. Decisions Y1–Y8 are the brief's. Every headline theorem's axioms are pinned with `#guard_msgs` on `#print axioms`: at most `propext` and `Quot.sound`, the concrete runs none. For L14 this section supersedes the "Verified today" and "Status" columns of section 12: the gap is closed for the signature `nat | bool | prod`, except W3 for product-sorted variables (open obligation below); sums remain (REPORT-R2 §2.2).
 
 | Theorem group (TASK-R2) | Serves | Verified by |
 | --- | --- | --- |
