@@ -224,6 +224,67 @@ theorem searchIStages_present (sch : ISchedule) (stop : Bool) (P : Program α)
 
 end Indexed
 
+/-! ## A fixed radius returns models inside its box (the control of U1.0) -/
+
+/-- Every model leaf of the driver was proposed by the solver, on some store. -/
+theorem solveW_model_proposed (solver : List Atom → Verdict) :
+    ∀ (d b : Nat) (Γ : List Atom) {m : List Int} {Δ : List Atom},
+      Leaf.model m Δ ∈ (solveW solver d b Γ).1 → ∃ Γ', solver Γ' = .model m
+  | 0, _, _, _, _, h => by simp [solveW] at h
+  | _ + 1, 0, _, _, _, h => by simp [solveW] at h
+  | d + 1, b + 1, Γ, m, Δ, h => by
+    simp only [solveW] at h
+    split at h
+    · split at h
+      · exact solveW_model_proposed solver d b _ h
+      · simp at h
+    · rcases List.mem_append.mp h with h | h
+      · exact solveW_model_proposed solver d b _ h
+      · exact solveW_model_proposed solver d _ _ h
+    · split at h <;> simp at h
+    · rename_i m' hs
+      split at h
+      · simp only [List.mem_singleton, Leaf.model.injEq] at h
+        obtain ⟨rfl, -⟩ := h
+        exact ⟨Γ, hs⟩
+      · simp at h
+    · simp at h
+
+/-- The box enumeration of radius `r` proposes only points of `[-r, r]`. -/
+theorem boxStep_model_le {r : Nat} {Γ : List Atom} {m : List Int} (h : boxStep r Γ = .model m) :
+    ∀ x ∈ m, x.natAbs ≤ r := by
+  unfold boxStep at h
+  split at h
+  · cases h
+  · rename_i hb
+    split at h
+    · cases h
+    · rename_i hf
+      cases h
+      intro x hx
+      obtain ⟨i, hir, rfl⟩ := List.mem_map.mp hx
+      have h1 : ¬ (lo r Γ i < hi r Γ i) := fun hlt => by
+        have := List.find?_eq_none.mp hf i hir
+        simp only [decide_eq_true_eq] at this
+        exact this hlt
+      have h2 : badCol r Γ i = false := by
+        cases hc : badCol r Γ i
+        · rfl
+        · exact absurd (List.any_eq_true.mpr ⟨i, hir, hc⟩) hb
+      simp only [badCol, Bool.or_eq_false_iff, decide_eq_false_iff_not] at h2
+      omega
+
+/-- **The fixed-radius control** (U1.0): every model the driver returns with the reference solver of
+radius `r` lies in `[-r, r]`, at every budget. A store whose models all lie outside the box is never
+witnessed at that radius, however much credit is given. -/
+theorem refSolverC_model_le (closer : List Atom → Option Comb) (r f : Nat) (Γ : List Atom)
+    {m : List Int} {Δ : List Atom} (h : Leaf.model m Δ ∈ solve (refSolverC closer r) f Γ) :
+    ∀ x ∈ m, x.natAbs ≤ r := by
+  obtain ⟨Γ', hΓ'⟩ := solveW_model_proposed _ f f Γ h
+  rcases refSolverC_cases closer r Γ' with ⟨c, -, hc⟩ | hb
+  · rw [hc] at hΓ'; cases hΓ'
+  · rw [hb] at hΓ'; exact boxStep_model_le hΓ'
+
 /-! ## N3–N5: the run -/
 
 section Run
@@ -408,5 +469,7 @@ end Model
 #guard_msgs in #print axioms searchIStages_present
 /-- info: 'KicsLean.searchP_witnessed_model' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms searchP_witnessed_model
+/-- info: 'KicsLean.refSolverC_model_le' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms refSolverC_model_le
 
 end KicsLean
