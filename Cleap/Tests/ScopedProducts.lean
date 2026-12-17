@@ -20,8 +20,8 @@ doc/TASK-P1.md X1, C1–C3; Astra, doc/REVIEW-97-104.md §4; Fable's ruling for 
   read; the bindings hold under a well-formed valuation too.
 
 The witnesses here are coherent (`Valuation.ofRoots`) and their roots are well-formed trees;
-that `ofRoots` of well-formed roots is a well-typed valuation for contexts with products is X2,
-proved with the product repair in step P1.1.
+that `ofRoots` of well-formed roots is a well-typed valuation for contexts with products is X2
+(`KicsLean/ScopedRepair.lean`), applied to these witnesses in `Cleap/Tests/ScopedConservation.lean`.
 * **Liveness (Astra §4, X3).** A root-down repair can't keep every equality: a malformed pair's
   first child and an independent number root, both 7, are separated by any repair that replaces
   the pair by the canonical one. The child is not live (no legal head above it), so X3 states
