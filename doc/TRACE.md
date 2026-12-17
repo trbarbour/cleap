@@ -784,6 +784,10 @@ In progress; `doc/reports/REPORT-V2.md`.
 | V4 on T2: a recursive query paired from the rules; generated recursions reach the reference by `rfl` | L4, L15, L16, D38 | `IsRecG`, `IsRecL`, `add_toRef`, `mixG_toRef`, `mixQ_paired` (`Cleap/Bridge/PairRecGen.lean`) |
 | V7: a step that reuses another branch's recursive result is refuted | L16, D38 | `mixQM_unpaired` |
 | V5: the checked conditional's rules in both operational orders, with the same hypotheses; N3's checked examples paired from them | L15, L16, D35 | `known_ok`, `known_val`, `Snd.checked`, `CmpF.checked`, `Snd.checkedR`, `CmpF.checkedR`, `twoMinusOne_pairedA`, `afbf_pairedA`, `afbF_pairedA` (`Cleap/Bridge/PairChecked.lean`) |
+| V2.3, F7: bind-guard rules; soundness relativised to well-typed valuations at the top; operands atom-free | L14, L15, D39 | `unify_holeFree`, `unify_noAtom`, `DecOK`, `NatHoles.decOK`, `Snd.unify`, `Snd.unifyR`, `Cmp.unify`, `CmpF.unify`, `CmpF.unifyL`, `answersA_soundT`, `paired_ofFT` (`Cleap/Bridge/PairUnify.lean`) |
+| V6, T6: `=:=` beside an atom paired from the rules; its answers pinned | L15, L16 | `t6_paired`, `t6_answers` (`Cleap/Bridge/PairUnifyGen.lean`) |
+| V8: dropping the bind guard and keeping the atom is refuted | L16 | `t6M_unpaired` |
+| V4 on `sumTo`: a bind guard over a recursion paired from the rules | L4, L15, D38 | `NoAtom.recL`, `sumTwo_pairedA` |
 
 ## 43. Type terminology (`doc/TYPE-TERMINOLOGY.md`, PR 88; Tim approved 17 December)
 
