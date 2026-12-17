@@ -107,7 +107,7 @@ The generator now proves, for each query lifted as a plain body (no match sites,
 
 The audit pins of five test and bridge modules moved because the new proofs are recorded as generated proofs; no profile outside `none` and `propext + Quot.sound` appeared.
 
-**Finding: the registry does not yet meet D39's typedness rule.** D39, as amended by PR 85, says a query without typedness evidence does not hold `source`. Today `statementOf` requires only the generated context. After stage 2 (§9), seven of the nine registered `source` results have generated typing: `b1` (`positive`), `b2` (`cyclic`), `b3` (`u6q`), `e1b`, `e2b` (and `c3`, which is stated over `e2b`), `e3`. Two do not: `e1p` and `e5` match on a pair, and products have no typing (Q24). They hold `source` on no-data evidence (their contexts sort nothing, so sorted equals raw for any program). No claim is false. Fable's advice: no-data evidence is not typedness, since it holds for any program; whether to demote `e1p` and `e5` to `sourceRaw` or to accept no-data evidence for them is Tim's call, and the gate (require `q.typed` at registration) waits for it.
+**Finding: the registry does not yet meet D39's typedness rule.** D39, as amended by PR 85, says a query without typedness evidence does not hold `source`. Today `statementOf` requires only the generated context. After stage 2 (§9), seven of the nine registered `source` results have generated typing: `b1` (`positive`), `b2` (`cyclic`), `b3` (`u6q`), `e1b`, `e2b` (and `c3`, which is stated over `e2b`), `e3`. Two do not: `e1p` and `e5` match on a pair, and products have no typing (Q24). They hold `source` on no-data evidence (their contexts sort nothing, so sorted equals raw for any program). No claim is false. Fable's advice: no-data evidence is not typedness, since it holds for any program; Tim chose to demote `e1p` and `e5` to `sourceRaw`; the gate is §10.
 
 **Scope.** Stage 1 covers plain lifts; stage 2 (§9) adds match sites. Products have no `SortedTerm` instance, so they get neither typing nor conservation (Q24's product case stays open).
 
@@ -131,4 +131,17 @@ Match sites are compiled to matcher units `u.G` (one step on the scrutinee) and 
 The walk `cleap_typed` now also closes an equation by a hypothesis (the sort of a typed hole, in narrowing). The audit's dependency-path search (`pathTo`, `Cleap/Meta/Audit.lean`) now skips constants already on the path: the new inductive `T.L.TY` and its constructors mention each other, and the search looped. Audit pins moved only by the new generated proofs.
 
 Recursion is not attempted separately: recursive units share the group machinery, but no recursive query was examined in this step.
+
+## 10. The `source` gate (D39)
+
+Tim chose (17 December) to demote the two queries without typing evidence. `statementOf` now requires, for `source`, a declaration `q.typed` whose type is `∀ n, SortedTerm.Typed q.ctx (P n Supply.root)` for the query's program `P` (checked by type, so a hand-written proof of the same statement also counts). Otherwise registration is refused with the `#logic_typing` reason, and the message names `sourceRaw`.
+
+| Item | Where |
+| --- | --- |
+| The gate | `statementOf`, `.source` branch (`Cleap/Meta/Capability.lean`) |
+| `e1p`, `e5` registered as `sourceRaw` (`e1p_sourceRaw`, `e5_sourceRaw`); their sorted theorems `e1p_source`, `e5_source` stay, unregistered | `Cleap/Bridge/Capability.lean`, pins in `Cleap/Bridge/Axioms.lean` |
+| Registering `e5_source` as `source` is refused, message pinned | `Cleap/Bridge/Capability.lean` |
+| The seven other registered `source` results pass the gate unchanged | full build |
+
+Products can restore both once pair typing exists (Q24).
 

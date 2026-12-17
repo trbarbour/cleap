@@ -52,10 +52,15 @@ theorem e1b_source : SourceLevel e1b.ctx (source% e1b) Faithful.enc e1b.L :=
 
 theorem e1p_noData : ∀ p s, e1p.ctx p ≠ some (.data s) := by noData_tac e1p.ctx e1p.ctxR
 
-open ExtractTests in
-@[logic_capability e1p source]
+/-- `e1p`'s sorted pairing. True, but not registered as `source`: `e1p` matches on a pair, so it
+has no typing evidence (D39; Tim's decision of 17 December demotes it to `sourceRaw`). -/
 theorem e1p_source : SourceLevel e1p.ctx (source% e1p) Faithful.enc e1p.L :=
-  SourceLevel.of_raw (KicsLean.answers_iff_raw_of_noData e1p_noData _) (x1_e1p ▸ p1p)
+  SourceLevel.of_raw (KicsLean.answers_iff_raw_of_noData e1p_noData _) (ExtractTests.x1_e1p ▸ p1p)
+
+open ExtractTests in
+/-- `e1p` holds the unsorted claim `sourceRaw`. -/
+@[logic_capability e1p sourceRaw]
+theorem e1p_sourceRaw : SourceLevelRaw (source% e1p) Faithful.enc e1p.L := x1_e1p ▸ p1p
 
 theorem e2b_noData : ∀ p s, e2b.ctx p ≠ some (.data s) := by noData_tac e2b.ctx e2b.ctxR
 
@@ -73,10 +78,21 @@ theorem e3_source : SourceLevel e3.ctx (source% e3) Faithful.enc (ofConst e3.L) 
 
 theorem e5_noData : ∀ p s, e5.ctx p ≠ some (.data s) := by noData_tac e5.ctx e5.ctxR
 
-open ExtractTests in
-@[logic_capability e5 source]
+/-- `e5`'s sorted pairing; not registered as `source`, as `e1p_source`. -/
 theorem e5_source : SourceLevel e5.ctx (source% e5) Faithful.enc (ofConst e5.L) :=
-  SourceLevel.of_raw (KicsLean.answers_iff_raw_of_noData e5_noData _) (x1_e5 ▸ p4)
+  SourceLevel.of_raw (KicsLean.answers_iff_raw_of_noData e5_noData _) (ExtractTests.x1_e5 ▸ p4)
+
+open ExtractTests in
+/-- `e5` holds the unsorted claim `sourceRaw`. -/
+@[logic_capability e5 sourceRaw]
+theorem e5_sourceRaw : SourceLevelRaw (source% e5) Faithful.enc (ofConst e5.L) := x1_e5 ▸ p4
+
+-- D39: registering `source` without typing evidence is refused, naming the reason.
+/--
+error: logic: `Cleap.Bridge.e5` has no typing evidence `Cleap.Bridge.e5.typed` (D39: `source` needs evidence that the program uses its sort context; `#logic_typing Cleap.Bridge.e5`: it calls `M1.L`, which is not typed: typing: scrutinee type `Prod.L Cleap.Bridge.Bit.L Cleap.Bridge.Bit.L` has no typing lemmas); the unsorted claim is `sourceRaw`
+-/
+#guard_msgs in
+attribute [logic_capability e5 source] e5_source
 
 -- `iterates` is proved since E1.1 (T2): before it, a definition with nested match sites got
 -- evidence for its innermost site only. `good` is generated since E1.3, so exactness follows,

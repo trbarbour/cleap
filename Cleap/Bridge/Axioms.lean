@@ -64,6 +64,10 @@ namespace Cleap.Bridge
 
 /-- info: 'Cleap.Bridge.e5_source' depends on axioms: [propext] -/
 #guard_msgs in #print axioms e5_source
+/-- info: 'Cleap.Bridge.e1p_sourceRaw' depends on axioms: [propext] -/
+#guard_msgs in #print axioms e1p_sourceRaw
+/-- info: 'Cleap.Bridge.e5_sourceRaw' depends on axioms: [propext] -/
+#guard_msgs in #print axioms e5_sourceRaw
 
 /-- info: 'Cleap.Bridge.SourceLevelRaw.of_obs_iff' does not depend on any axioms -/
 #guard_msgs in #print axioms SourceLevelRaw.of_obs_iff

@@ -1,4 +1,5 @@
 import Cleap.Meta.Goodness
+import Cleap.Meta.Typing
 import Cleap.Meta.Audit
 import KicsLean.Capability
 
@@ -210,6 +211,19 @@ def statementOf (c : Capability) (q : Name) (P : Expr) : MetaM Expr := do
         throwError "logic: `{q}` has no generated sort context `{ctx}`, so `source` (answers over sorted valuations, step N2) cannot be stated for it; the unsorted claim is `sourceRaw`"
       unless ← isDefEq xs[4]! (mkConst ctx) do
         throwError "logic: internal error, cannot fix the sort context"
+      -- D39 (step N2d; Tim's decision of 17 December): the program needs typedness evidence,
+      -- `q.typed` with the fixed statement, whoever proved it.
+      let typed := q ++ `typed
+      let why := ((noTypedExt.getState (← getEnv)).find? (q ++ `L)).getD "no typing proof"
+      let refuse : MetaM Unit := throwError "logic: `{q}` has no typing evidence `{typed}` (D39: `source` needs evidence that the program uses its sort context; `#logic_typing {q}`: {why}); the unsorted claim is `sourceRaw`"
+      match (← getEnv).find? typed with
+      | none => refuse
+      | some ci =>
+        let want ← withLocalDeclD `n (mkConst ``Nat) fun n => do
+          mkForallFVars #[n] (← mkAppOptM ``KicsLean.SortedTerm.Typed
+            #[none, none, none, none, none, none, mkConst ctx,
+              (mkApp2 P n (mkConst ``KicsLean.Supply.root)).headBeta])
+        unless ← isDefEq ci.type want do refuse
     if c != .paired then
       -- G1: nothing is read off the theorem. The term is the reader's, the encoding the
       -- registered one.
