@@ -66,6 +66,7 @@ import KicsLean.RefSolver
 import KicsLean.LocalDiscovery
 import KicsLean.DeliveryPolicy
 import KicsLean.Counters
+import KicsLean.Schedule
 import KicsLean.AtomGuard
 import KicsLean.Answers
 import KicsLean.SortedAnswers
