@@ -1,8 +1,8 @@
 # Report: step K2 (local discovery, a solver that makes progress, the counters; open items of the V2 record)
 
-17 December 2026 · brief: `doc/TASK-K2.md` · design: `doc/DESIGN.md` D14, D25, D34, D38, D40, L19, Q18 · code: `KicsLean/RefSolver.lean`, `KicsLean/LocalDiscovery.lean`, `KicsLean/DeliveryPolicy.lean`, `KicsLean/Counters.lean` (new), `Cleap/Tests/SolverProgress.lean`, `Cleap/Tests/LocalDiscovery.lean`, `Cleap/Tests/DeliveryPolicy.lean`, `Cleap/Tests/Counters.lean` (new) · trace: `doc/TRACE.md` §47
+17 December 2026 · brief: `doc/TASK-K2.md` · design: `doc/DESIGN.md` D14, D25, D34, D38, D40, L19, Q18 · code: `KicsLean/RefSolver.lean`, `KicsLean/LocalDiscovery.lean`, `KicsLean/DeliveryPolicy.lean`, `KicsLean/Counters.lean` (new), `KicsLean/BranchPar.lean`, `BenchY4.lean` and `scripts/bench-y4.sh` (new), `Cleap/Tests/SolverProgress.lean`, `Cleap/Tests/LocalDiscovery.lean`, `Cleap/Tests/DeliveryPolicy.lean`, `Cleap/Tests/Counters.lean` (new) · trace: `doc/TRACE.md` §47
 
-**Status: in progress.** Parts are delivered in stop order, one pull request per group: A0 and A1 in PR 99, A2 in PR 100 (both merged), A3 and A4 together next.
+**Status: in progress.** Parts are delivered in stop order, one pull request per group: A0 and A1 in PR 99, A2 in PR 100, A3 and A4 in PR 101 (all merged), A5 next.
 
 Every theorem depends on at most `propext` and `Quot.sound`, and the headline axioms are pinned. The statements of `Progress`, `delivery`, `delivery_stage`, `searchPStages_complete`, `searchP_spent_le` and `paired_ofF` are unchanged.
 
@@ -21,6 +21,7 @@ Every theorem depends on at most `propext` and `Quot.sound`, and the headline ax
 | H8 (A3) | Done: the requirement computed backwards along a known path (`r ↦ k · (r + c)` at an edge with `k` children and cap `c`) suffices, and never exceeds the forward bound of `delivery_stage`. Two binary edges, cap 5, target 1: 34 against 44. On `tb` (a guard, then two binary choices) the backward requirement is 39 against 128 forwards, and 39 is the least credit at which all four leaves are witnessed | `backward_sufficient`, `reqBack_le_forward`, `backward_two_binary`; `tb_bounds`, `tb_39`, `tb_least` |
 | H9 (A4) | Done: attempts, invocations and fuel allocated are named apart; invocations are counted by a ghost counter beside the engine that changes nothing in the round, and are at most attempts. `b1` at credit 0 makes one attempt with no fuel and no invocation; `b6` at credit 40 makes four of each | `PSearchResult.attempts`, `PSearchResult.fuelAllocated`, `invocations`, `gbfs_ghostI`, `invocations_le_attempts` (`KicsLean/Counters.lean`); `h9_attempt_without_invocation`, `h9_b6` (`Cleap/Tests/Counters.lean`) |
 | H10, Y3 (A4) | Done: under the slice (5), `b6` leaves both candidates unresolved at every credit 0 to 10 (each checked), one at 11 (split 6 and 5), none at 12: 12 is the least credit. The reserve witnesses both from 2 | `p1_least`, `p1_slice_below_11`, `p1_slice_least`, `p1_reserve_from_2` |
+| Y4 (A5) | Done: `gprefix` binds the level it expands once (`let l := glevel …`), and `gprefix_level` proves it the same function as the old text, by `rfl`; no proof about the prefix changed. In compiled code the two versions evaluate exactly the same: probe entries equal the logical node count, store builds equal the guard checks attempted, and solver calls equal the attempts, at every fork depth, with a wide frontier and with an exhausted prefix (table in §3) | `gprefix`, `gprefix_level` (`KicsLean/BranchPar.lean`); `BenchY4.lean`, `scripts/bench-y4.sh` |
 | Y2 (A1) | Done: every row of `Cleap/Tests/Prune.lean` (REPORT-C3b) gives the same view (labels, flags, nodes, fuel, calls) under the old solver and under the reference solver with the old solver's closures as its closer. Without a closer, the rows the old solver closed stay unresolved; no row loses soundness | `y2_rows`, `y2_b2_open` |
 
 ## 2. Design findings
@@ -39,4 +40,29 @@ Every theorem depends on at most `propext` and `Quot.sound`, and the headline ax
 
 **A failed store build is never an attempt today (W9).** The brief names a failed store build as an attempt with no invocation. In the engine as it is, a check whose columns are outside the Peano part is refused before the solver is reached, so it is counted in `refused`, not in `calls` (with every path typed bool, or untyped, `b1` makes 0 attempts and records 1 refusal). The only attempts with no invocation are checks with no fuel. `invokes` still counts a failed build as no invocation, so the counters stay correct if refusal and checking come apart (B1.5 changes `refused`).
 
+**What Y4 measured.** Nothing was wasted, before or after the change. Lean's compiler already shared the two occurrences of `glevel visit l r` in the old text, so each level was visited once (the `twice` columns of §3 equal the `once` columns and the logical counts). Kernel evaluation shares too: a `decide +kernel` of a fork-depth-4 round over a 31-choice tree takes the same time with either text (1.7 to 2.0 s, within run-to-run noise). Binding the level once makes the single visit a property of the text rather than of an optimisation, at no proof cost. Each probe entry is a logical node; each store build is a guard check that `calls` counts, so the counters of A4 describe the compiled work exactly; and no store is built twice for one check. No speed-up is claimed.
+
 **Progress and refutation are separate (W3).** The box alone refutes nothing; with a closer it decides every C3b row as the old solver did. A test backend is the pair: a closer for refutation, the box for models.
+
+## 3. Y4: what a pruned parallel round evaluates
+
+`scripts/bench-y4.sh`, compiled (`BenchY4.lean`). The term is `k`-way choices nested `depth` deep, each child guarded by `x = 0`, so a round visits `2 · depth + 1` levels (choices, guards, leaves); reference solver of radius 2, slice 5, credit 10⁶, workers in order. Probe entries are evaluations of the visit function, store builds the checks those evaluations attempted, solver calls the evaluations of the solver (guards and leaves), each counted by a `dbgTrace` line. `once` is today's `gprefix`; `twice` is the old text, which named the level twice. Fork depths from 9 on depth 4, and 5 or 6 on depth 2, exhaust the tree within the prefix; node budgets 5, 12 and 40 exhaust the budget within it, so the prefix hands an unexpanded level to the workers.
+
+| k | depth | fork depth | node budget | logical nodes / attempts | once: probes / builds / solver calls | twice: probes / builds / solver calls |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2 | 4 | 0 | 100000 | 61 / 74 | 61 / 58 / 74 | 61 / 58 / 74 |
+| 2 | 4 | 2 | 100000 | 61 / 74 | 61 / 58 / 74 | 61 / 58 / 74 |
+| 2 | 4 | 4 | 100000 | 61 / 74 | 61 / 58 / 74 | 61 / 58 / 74 |
+| 2 | 4 | 6 | 100000 | 61 / 74 | 61 / 58 / 74 | 61 / 58 / 74 |
+| 2 | 4 | 8 | 100000 | 61 / 74 | 61 / 58 / 74 | 61 / 58 / 74 |
+| 2 | 4 | 10 | 100000 | 61 / 74 | 61 / 58 / 74 | 61 / 58 / 74 |
+| 8 | 2 | 0 | 100000 | 145 / 200 | 145 / 136 / 200 | 145 / 136 / 200 |
+| 8 | 2 | 1 | 100000 | 145 / 200 | 145 / 136 / 200 | 145 / 136 / 200 |
+| 8 | 2 | 2 | 100000 | 145 / 200 | 145 / 136 / 200 | 145 / 136 / 200 |
+| 8 | 2 | 3 | 100000 | 145 / 200 | 145 / 136 / 200 | 145 / 136 / 200 |
+| 8 | 2 | 4 | 100000 | 145 / 200 | 145 / 136 / 200 | 145 / 136 / 200 |
+| 2 | 2 | 5 | 100000 | 13 / 14 | 13 / 10 / 14 | 13 / 10 / 14 |
+| 2 | 2 | 6 | 100000 | 13 / 14 | 13 / 10 / 14 | 13 / 10 / 14 |
+| 8 | 2 | 2 | 5 | 5 / 4 | 5 / 4 / 4 | 5 / 4 / 4 |
+| 8 | 2 | 2 | 12 | 12 / 32 | 12 / 32 / 32 | 12 / 32 / 32 |
+| 8 | 2 | 2 | 40 | 40 / 95 | 40 / 95 / 95 | 40 / 95 / 95 |

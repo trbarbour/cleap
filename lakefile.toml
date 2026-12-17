@@ -2,7 +2,7 @@
 # Lean core only: no dependencies (TASK.md, "Inputs and environment").
 name = "KicsLean"
 version = "0.1.0"
-defaultTargets = ["KicsLean", "bench", "Experiments", "Cleap", "CleapTests", "CleapCompat", "CleapSource", "CleapBridge"]
+defaultTargets = ["KicsLean", "bench", "bench-y4", "Experiments", "Cleap", "CleapTests", "CleapCompat", "CleapSource", "CleapBridge"]
 testDriver = "audit"
 
 # Strict elaboration: no implicit binders introduced by typos.
@@ -17,6 +17,11 @@ name = "KicsLean"
 [[lean_exe]]
 name = "bench"
 root = "Bench"
+
+# Y4 of doc/TASK-K2.md: what the prefix of a pruned parallel round evaluates.
+[[lean_exe]]
+name = "bench-y4"
+root = "BenchY4"
 
 # Semantic audit of the compiled environment; see doc/CHECKS.md.
 # Deliberately bad declarations that the self-test expects the audit to reject.
