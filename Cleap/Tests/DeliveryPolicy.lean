@@ -66,4 +66,19 @@ theorem tb_least : tbAt 39 = (true, true) ∧ tbAt 36 = (false, true) ∧
     (List.range 39).all (fun c => !(tbAt c).1) = true ∧ (List.range 36).all (fun c => !(tbAt c).2) = true := by
   decide +kernel
 
+/-! ## After Astra's review (W7, W8)
+
+`tb`'s edges differ (`(1, 5)`, then two `(2, 5)`); the general comparison applies with `A = 2`,
+`c = 5`. The halving policy keeps 5 of 10 and 0 of 1; the parity policy keeps 10 of 10 and 0 of
+11. -/
+
+theorem tb_le_forward : reqBack [(1, 5), (2, 5), (2, 5)] 1 ≤ (1 + 3 * 5) * 2 ^ 3 :=
+  reqBack_le_forward_of_le (by decide) (by decide)
+
+theorem keeps_rows :
+    FeePolicy.half.keeps 10 = 5 ∧ FeePolicy.half.keeps 1 = 1 ∧ FeePolicy.half.keeps 0 = 0 ∧
+    FeePolicy.parity.keeps 10 = 10 ∧ FeePolicy.parity.keeps 11 = 0 ∧
+    FeePolicy.whole.keeps 10 = 0 ∧ (FeePolicy.slice 5).keeps 10 = 5 := by
+  decide
+
 end Cleap.Tests.DeliveryPolicy

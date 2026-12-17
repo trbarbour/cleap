@@ -77,3 +77,12 @@ Every theorem depends on at most `propext` and `Quot.sound`, and the headline ax
 | 8 | 2 | 2 | 5 | 5 / 4 | 5 / 4 / 4 | 5 / 4 / 4 |
 | 8 | 2 | 2 | 12 | 12 / 32 | 12 / 32 / 32 | 12 / 32 / 32 |
 | 8 | 2 | 2 | 40 | 40 / 95 | 40 / 95 / 95 | 40 / 95 / 95 |
+
+## 4. After Astra's review (`doc/REVIEW-K2-DESIGN.md`)
+
+Tim accepted the four recommendations on 17 December. Fable planned the work: W8's comparison for edges that differ and W7's pins first; then W1's schedule theorem; then W8's prediction from a derivation; then H13's open pairing, whose reader half waits for step B1 (it edits `Extract.lean`).
+
+| Item | Status | Evidence |
+| --- | --- | --- |
+| W8, edges that differ | Done: the recurrence is monotone in each edge's bounds and in the target, so a path whose edges are each bounded by `A` and `c` needs backwards at most `(L + d · c) · A ^ d` | `reqBack_mono`, `reqBack_le_forward_of_le`; `tb_le_forward` |
+| W7, a cap is not a prerequisite | Done, as pins: `capped_keeps` (`L + c` for `L`), `half_keeps` (`2 L`) with `half_not_capped`, `whole_keeps` (nothing), `parity_no_threshold` with `parity_unbounded`. `deliveryP` stays the capped theorem; the `DeliveryBound` interface is not added, since no client computes a threshold for an uncapped policy (L24 with L13) | `KicsLean/DeliveryPolicy.lean`; `keeps_rows` |
