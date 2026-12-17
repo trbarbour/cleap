@@ -1,0 +1,218 @@
+import KicsLean.BranchReserve
+import KicsLean.BranchDelivery
+
+/-!
+# KicsLean.DeliveryPolicy: delivery for every capped fee policy, and the backward bound (K2, A3)
+
+doc/TASK-K2.md W7, W8, H7, H8; doc/DESIGN.md D14, D25, L19, Q18.
+
+Step K1 proved delivery for the slice policy (`delivery`, `delivery_stage`). Here:
+
+* **H7** (`deliveryP`): delivery for any `FeePolicy` whose check takes at most `cap` of a share
+  (`Capped`): the share at the end of a path of depth `d` with `m` charges is at least
+  `credit / A ^ d - m * cap`. The slice policy is capped by its slice (`slice_capped`), the reserve
+  by its slice too (`reserve_capped`, which is what `reserve_fee_le_slice` gives). A policy that
+  may take the whole share (`FeePolicy.whole`) has no delivery bound: a charged child keeps
+  nothing, at any credit (`whole_kept_zero`).
+* **H8** (`backward_sufficient`): for a known path, the requirement computed backwards from the
+  leaf, `r ↦ k * (r + c)` at an edge with `k` children and charge cap `c`, is sufficient. It never
+  exceeds the forward bound of `delivery_stage` on a uniform path (`reqBack_le_forward`), and is
+  smaller in general: 34 against 44 for two binary charged edges, cap 5, target 1
+  (`backward_two_binary`).
+
+The statements of `delivery` and `delivery_stage` are unchanged; they are the slice instance.
+-/
+
+namespace KicsLean
+
+open Linear
+
+/-- **A capped policy**: no check takes more than `cap`, whatever the share. -/
+def FeePolicy.Capped (pol : FeePolicy) (cap : Nat) : Prop := ∀ s, pol.allow s ≤ cap
+
+theorem slice_capped (slice : Nat) : (FeePolicy.slice slice).Capped slice := fun _ => Nat.le_refl _
+
+theorem reserve_capped (sl r : Nat) : (FeePolicy.reserve sl r).Capped sl := fun _ => Nat.min_le_left _ _
+
+/-- The policy that lets a check take the whole share. -/
+def FeePolicy.whole : FeePolicy := ⟨fun s => s⟩
+
+section Prune
+
+variable (S : TypingCtx) (solver : List Atom → Verdict) (pol : FeePolicy)
+
+theorem prune_shareP : ∀ (kids : List Branch) (ss : List Nat),
+    ∀ n ∈ (prune S solver pol kids ss).1, ∃ s ∈ ss, n.2 = s - fee pol n.1 s
+  | [], _, n, h => by simp [prune] at h
+  | _ :: _, [], n, h => by simp [prune] at h
+  | b :: bs, s :: ss, n, h => by
+    simp only [prune] at h
+    split at h
+    · obtain ⟨s', hs', he⟩ := prune_shareP bs ss n h
+      exact ⟨s', List.mem_cons_of_mem _ hs', he⟩
+    · rcases List.mem_cons.mp h with rfl | h
+      · exact ⟨s, List.mem_cons_self .., rfl⟩
+      · obtain ⟨s', hs', he⟩ := prune_shareP bs ss n h
+        exact ⟨s', List.mem_cons_of_mem _ hs', he⟩
+
+theorem fee_le_cap {cap : Nat} (hc : pol.Capped cap) (b : Branch) (s : Nat) :
+    fee pol b s ≤ charge cap b := by
+  unfold fee charge
+  split
+  · exact Nat.le_refl _
+  · exact Nat.le_trans (Nat.min_le_left _ _) (hc s)
+
+/-- **K1 for a capped policy.** -/
+theorem kept_share_geP {cap : Nat} (hc : pol.Capped cap) {kids : List Branch} {c A : Nat}
+    (hk : kids.length ≤ A) :
+    ∀ n ∈ (prune S solver pol kids (split c kids.length)).1, c / A - charge cap n.1 ≤ n.2 := by
+  intro n hn
+  obtain ⟨s, hs, he⟩ := prune_shareP S solver pol kids _ n hn
+  have h0 : 0 < kids.length := by
+    cases kids with
+    | nil => simp [prune] at hn
+    | cons _ _ => exact Nat.succ_pos _
+  rw [he]
+  have h1 := split_ge_of_le hk h0 s hs
+  have h2 := fee_le_cap pol hc n.1 s
+  omega
+
+/-- **No bound without a cap.** Under `whole`, a kept child with a non-empty log keeps nothing. -/
+theorem whole_kept_zero : ∀ (kids : List Branch) (ss : List Nat),
+    ∀ n ∈ (prune S solver FeePolicy.whole kids ss).1, n.1.log.isEmpty = false → n.2 = 0 := by
+  intro kids ss n hn hne
+  obtain ⟨s, -, he⟩ := prune_shareP S solver FeePolicy.whole kids ss n hn
+  rw [he]
+  simp only [fee, hne, Bool.false_eq_true, if_false, FeePolicy.whole, Nat.min_self, Nat.sub_self]
+
+end Prune
+
+/-! ## H7: delivery along a path, for a capped policy -/
+
+section Path
+
+variable {α : Type} [NonDet α] [Normalize α] {β : Type} [Semantics α β] [Agrees α β]
+  [Completes α β] [TermTyping α β] [BranchTerm α β]
+  (S : TypingCtx) (solver : List Atom → Verdict) (pol : FeePolicy) (t : α)
+
+/-- The kept children of a node under a policy. -/
+def keptP (n : Branch × Nat) : List (Branch × Nat) :=
+  let kids := bchildren S n.1 (BranchTerm.bprobe n.1 t)
+  (prune S solver pol kids (split n.2 kids.length)).1
+
+theorem pvisit_fstP (n : Branch × Nat) (r : PResult α) :
+    (pvisit S solver pol t n r).1 = keptP S solver pol t n := rfl
+
+/-- A path under a policy, as `CreditPath`. -/
+inductive CreditPathP (A : Nat) : Branch × Nat → Branch × Nat → Nat → Nat → Prop
+  | nil {n : Branch × Nat} : CreditPathP A n n 0 0
+  | step {n n₁ n' : Branch × Nat} {d m : Nat} :
+      (bchildren S n.1 (BranchTerm.bprobe n.1 t)).length ≤ A → n₁ ∈ keptP S solver pol t n →
+      CreditPathP A n₁ n' d m → CreditPathP A n n' (d + 1) (m + if n₁.1.log.isEmpty then 0 else 1)
+
+/-- **H7, delivery for a capped policy** (W7). -/
+theorem deliveryP {cap : Nat} (hc : pol.Capped cap) {A : Nat} {n n' : Branch × Nat} {d m : Nat}
+    (h : CreditPathP S solver pol t A n n' d m) : n.2 / A ^ d - m * cap ≤ n'.2 := by
+  induction h with
+  | nil => simp
+  | @step n n₁ n' d m hA h₁ _ ih =>
+    have k1 := kept_share_geP S solver pol hc hA n₁ h₁
+    have hch : charge cap n₁.1 = (if n₁.1.log.isEmpty then 0 else 1) * cap := by
+      unfold charge; split <;> simp
+    have e : n.2 / A ^ (d + 1) = n.2 / A / A ^ d := by
+      rw [Nat.pow_succ, Nat.mul_comm, Nat.div_div_eq_div_mul]
+    have step₁ : n.2 / A / A ^ d - charge cap n₁.1 ≤ n₁.2 / A ^ d := by
+      calc n.2 / A / A ^ d - charge cap n₁.1
+          ≤ (n.2 / A - charge cap n₁.1) / A ^ d := sub_div_ge _ _ _
+        _ ≤ n₁.2 / A ^ d := Nat.div_le_div_right k1
+    rw [e, Nat.add_mul]
+    rw [hch] at step₁
+    omega
+
+/-- A path of the slice policy is a path of `CreditPathP` (the same kept children). -/
+theorem CreditPath.toP {slice A : Nat} {n n' : Branch × Nat} {d m : Nat}
+    (h : CreditPath S solver slice t A n n' d m) : CreditPathP S solver (FeePolicy.slice slice) t A n n' d m := by
+  induction h with
+  | nil => exact .nil
+  | step hA h₁ _ ih => exact .step hA h₁ ih
+
+/-- `delivery` is the slice instance of `deliveryP`. -/
+theorem delivery_of_deliveryP {slice A : Nat} {n n' : Branch × Nat} {d m : Nat}
+    (h : CreditPath S solver slice t A n n' d m) : n.2 / A ^ d - m * slice ≤ n'.2 :=
+  deliveryP S solver _ t (slice_capped slice) h.toP
+
+/-! ## H8: the backward bound -/
+
+/-- **A path with its edges**: each step records `k`, a bound on the node's children, and `c`, a
+bound on what the policy may take from the child kept. -/
+inductive EdgePath : Branch × Nat → Branch × Nat → List (Nat × Nat) → Prop
+  | nil {n : Branch × Nat} : EdgePath n n []
+  | step {n n₁ n' : Branch × Nat} {k c : Nat} {es : List (Nat × Nat)} :
+      (bchildren S n.1 (BranchTerm.bprobe n.1 t)).length ≤ k → n₁ ∈ keptP S solver pol t n →
+      (∀ s, fee pol n₁.1 s ≤ c) → EdgePath n₁ n' es → EdgePath n n' ((k, c) :: es)
+
+/-- **The requirement computed backwards** from a leaf target `L`: `r ↦ k * (r + c)` per edge. -/
+def reqBack : List (Nat × Nat) → Nat → Nat
+  | [], L => L
+  | (k, c) :: es, L => k * (reqBack es L + c)
+
+/-- **H8, the backward bound is sufficient** (W8). -/
+theorem backward_sufficient {n n' : Branch × Nat} {es : List (Nat × Nat)}
+    (h : EdgePath S solver pol t n n' es) {L : Nat} (hL : reqBack es L ≤ n.2) : L ≤ n'.2 := by
+  induction h with
+  | nil => exact hL
+  | @step n n₁ n' k c es hk h₁ hc _ ih =>
+    apply ih
+    simp only [reqBack] at hL
+    obtain ⟨s, hs, he⟩ := prune_shareP S solver pol _ _ n₁ h₁
+    have hne : 0 < (bchildren S n.1 (BranchTerm.bprobe n.1 t)).length := by
+      cases hkids : bchildren S n.1 (BranchTerm.bprobe n.1 t) with
+      | nil => simp [keptP, hkids, prune] at h₁
+      | cons _ _ => exact Nat.succ_pos _
+    have hk0 : 0 < k := Nat.lt_of_lt_of_le hne hk
+    have h1 := split_ge_of_le hk hne s hs
+    have h2 : reqBack es L + c ≤ n.2 / k := (Nat.le_div_iff_mul_le hk0).mpr (by
+      rw [Nat.mul_comm]; exact hL)
+    have h3 := hc s
+    rw [he]
+    omega
+
+end Path
+
+/-- The backward requirement on a uniform path of `d` edges never exceeds the forward bound
+`(L + d * c) * A ^ d` of `delivery_stage`, for `A ≥ 1`. -/
+theorem reqBack_le_forward {A c L : Nat} (hA : 1 ≤ A) :
+    ∀ d, reqBack (List.replicate d (A, c)) L ≤ (L + d * c) * A ^ d
+  | 0 => by simp [reqBack]
+  | d + 1 => by
+    have ih := reqBack_le_forward (c := c) (L := L) hA d
+    simp only [List.replicate_succ, reqBack]
+    have hp : A ≤ A ^ (d + 1) := by
+      have := Nat.pow_le_pow_right hA (Nat.succ_le_succ (Nat.zero_le d))
+      simpa using this
+    calc A * (reqBack (List.replicate d (A, c)) L + c)
+        ≤ A * ((L + d * c) * A ^ d + c) := Nat.mul_le_mul_left _ (Nat.add_le_add_right ih _)
+      _ = (L + d * c) * A ^ (d + 1) + c * A := by
+          rw [Nat.mul_add, Nat.pow_succ, Nat.mul_comm A c]
+          rw [Nat.mul_comm A ((L + d * c) * A ^ d), Nat.mul_assoc]
+      _ ≤ (L + d * c) * A ^ (d + 1) + c * A ^ (d + 1) :=
+          Nat.add_le_add_left (Nat.mul_le_mul_left _ hp) _
+      _ = (L + (d + 1) * c) * A ^ (d + 1) := by
+          rw [← Nat.add_mul, Nat.succ_mul, Nat.add_assoc]
+
+/-- **H8, the example**: two binary charged edges, cap 5, target 1: 34 backwards, 44 forwards. -/
+theorem backward_two_binary :
+    reqBack [(2, 5), (2, 5)] 1 = 34 ∧ (1 + 2 * 5) * 2 ^ 2 = 44 := ⟨rfl, rfl⟩
+
+/-! ## Pins -/
+
+/-- info: 'KicsLean.deliveryP' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms deliveryP
+/-- info: 'KicsLean.backward_sufficient' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms backward_sufficient
+/-- info: 'KicsLean.reqBack_le_forward' depends on axioms: [propext] -/
+#guard_msgs in #print axioms reqBack_le_forward
+/-- info: 'KicsLean.whole_kept_zero' depends on axioms: [propext] -/
+#guard_msgs in #print axioms whole_kept_zero
+
+end KicsLean
