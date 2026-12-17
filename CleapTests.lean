@@ -24,3 +24,4 @@ import Cleap.Tests.Rounds
 import Cleap.Tests.ParPrune
 import Cleap.Tests.AtomSurface
 import Cleap.Tests.ParallelTasks
+import Cleap.Tests.ResourceContracts

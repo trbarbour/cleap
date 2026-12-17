@@ -791,6 +791,18 @@ Complete; `doc/reports/REPORT-V2.md`.
 | V2.4, F8: the reader reads a structural recursion on a number as `recNat` and a registered checked conditional as `checked`; refusals named | L15, D32, D35, D38 | `recCallOf`, `checkedOf` (`Cleap/Bridge/Extract.lean`), `CheckedOp` (`Cleap/Bridge/CheckedOp.lean`), `subP_monus`, `subQ_monus` (`Cleap/Bridge/CheckedOps.lean`) |
 | T4, T5: the reader's output equals N3's terms; refusals pinned | L15, D32 | `Cleap/Bridge/ExtractRecTests.lean` |
 
+## 42. Step K1 (TASK-K1.md): resource contracts
+
+K1.0, K1.1, K1.2, K1.4 done; K1.3 open; `doc/reports/REPORT-K1.md`.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| K1, K2, K3: credit delivered along a path, from an explicit stage on | L19, D25, C2 | `kept_share_ge`, `CreditPath`, `delivery`, `delivery_stage` (`KicsLean/BranchDelivery.lean`) |
+| K6: the call account; a call can cost no fuel | D14, C1 | `searchP_calls_le`, `gbfs_ghost`; `k6_call_no_fuel` (`Cleap/Tests/ResourceContracts.lean`) |
+| K4, K5: solver progress as a named hypothesis; the unknown solver as its negative control | L19, C4, C5 | `Progress`, `leafLabel_witnessed`, `witnessed_on_path`, `unknown_unresolved`, `unknown_empty_log` (`KicsLean/SolverProgress.lean`) |
+| K8, K9: at most `k` tasks, none for `k = 0`, results equal to the model | D23, Q18, C7, C8 | `taskCount_le_limit` (`KicsLean/ParallelTasks.lean`), `parPChunked_eq`, `pTaskCount_le_limit` (`KicsLean/BranchParTasks.lean`); P4, P5 |
+| P3: K3's prediction against the first witnessing stage | L19 | `p3_*` |
+
 ## 43. Type terminology (`doc/TYPE-TERMINOLOGY.md`, PR 88; Tim approved 17 December)
 
 A rename only: CLeaP *type*, *type code* for its representation, Lean *universe* for `Sort u`. No signature changes beyond names; constructor numbering, encodings, search and audit policy unchanged. Module paths are kept (`KicsLean/Sorts.lean`, `SortedModel`, `SortedSearch`, `SortedAnswers`, `SortedUnify`, `SortedGeneric`, `SortedTests`, `SortCounterexample`); historical reports and reviews keep the old names.

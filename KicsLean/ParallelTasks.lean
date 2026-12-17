@@ -54,21 +54,25 @@ theorem flatten_chunksOf (k : Nat) (ws : List (DecisionMap × Nat)) :
 /-- One chunk: its workers one after another. -/
 def runChunk (t : α) (c : List (DecisionMap × Nat)) : List (Result α) := c.map (runWorker t)
 
-/-- The task of a chunk: started when the chunk is live, a finished value otherwise. -/
-def chunkTask (t : α) (c : List (DecisionMap × Nat)) : Task (List (Result α)) :=
-  if Chunk.live c then Task.spawn fun _ => runChunk t c else Task.pure (runChunk t c)
+/-- Whether a chunk gets a task under the limit `k`: never with `k = 0` (the round runs inline,
+step K1, C7), else when it is live. -/
+def Chunk.spawns (k : Nat) (c : List (DecisionMap × Nat)) : Bool := k != 0 && Chunk.live c
 
-/-- **The parallel round with at most `max k 1` tasks.** All tasks are started before any is
-awaited. -/
+/-- The task of a chunk: started when it spawns, a finished value otherwise. -/
+def chunkTask (k : Nat) (t : α) (c : List (DecisionMap × Nat)) : Task (List (Result α)) :=
+  if Chunk.spawns k c then Task.spawn fun _ => runChunk t c else Task.pure (runChunk t c)
+
+/-- **The parallel round with at most `k` tasks** (none for `k = 0`, step K1). All tasks are
+started before any is awaited. -/
 def parRoundChunked (t : α) (d budget k : Nat) (sched : Schedule) : Result α :=
   match prefixUpTo t budget d [] [[]] with
   | some (pre, fr) =>
-    let ts := (chunksOf k (workersOf fr (budget - pre.length))).map (chunkTask t)
+    let ts := (chunksOf k (workersOf fr (budget - pre.length))).map (chunkTask k t)
     mergeAll (recordAll t pre emptyResult) (sched.order (ts.map Task.get).flatten)
   | none => bfs t budget [[]] [] emptyResult
 
-theorem chunkTask_get (t : α) (c : List (DecisionMap × Nat)) :
-    (chunkTask t c).get = runChunk t c := by
+theorem chunkTask_get (k : Nat) (t : α) (c : List (DecisionMap × Nat)) :
+    (chunkTask k t c).get = runChunk t c := by
   unfold chunkTask; split <;> rfl
 
 /-- **The chunked round is the model.** -/
@@ -81,15 +85,24 @@ theorem parRoundChunked_eq (t : α) (d budget k : Nat) (sched : Schedule) :
     obtain ⟨pre, fr⟩ := p
     dsimp only
     rw [List.map_map]
-    have hf : (Task.get ∘ chunkTask t) = runChunk t := funext (chunkTask_get t)
+    have hf : (Task.get ∘ chunkTask k t) = runChunk t := funext (chunkTask_get k t)
     rw [hf]
     unfold runChunk
     rw [← List.map_flatten, flatten_chunksOf]
 
+/-- A filter that keeps nothing (a copy of `filter_nil_of`, needed earlier). -/
+theorem filter_nil_of' {β : Type} {p : β → Bool} : ∀ {l : List β}, (∀ a ∈ l, p a = false) →
+    l.filter p = []
+  | [], _ => rfl
+  | a :: l, h => by
+    rw [List.filter_cons, h a (List.mem_cons_self ..)]
+    exact filter_nil_of' fun b hb => h b (List.mem_cons_of_mem _ hb)
+
 /-- The number of tasks the chunked round starts. -/
 def taskCount (t : α) (d budget k : Nat) : Nat :=
   match prefixUpTo t budget d [] [[]] with
-  | some (pre, fr) => ((chunksOf k (workersOf fr (budget - pre.length))).filter Chunk.live).length
+  | some (pre, fr) =>
+    ((chunksOf k (workersOf fr (budget - pre.length))).filter (Chunk.spawns k)).length
   | none => 0
 
 /-- **At most `max k 1` tasks.** -/
@@ -103,6 +116,18 @@ theorem taskCount_le (t : α) (d budget k : Nat) : taskCount t d budget k ≤ ma
     refine Nat.le_trans (List.length_filter_le _ _) ?_
     rw [chunksOf, cut_length, split_length]
     exact Nat.le_refl _
+
+/-- **K9, the limit is a limit**: at most `k` tasks; with `k = 0`, none. -/
+theorem taskCount_le_limit (t : α) (d budget k : Nat) : taskCount t d budget k ≤ k := by
+  cases k with
+  | succ k => exact Nat.le_trans (taskCount_le t d budget (k + 1)) (Nat.le_of_eq (Nat.max_eq_left (by omega)))
+  | zero =>
+    unfold taskCount
+    cases prefixUpTo t budget d [] [[]] with
+    | none => exact Nat.le_refl _
+    | some p =>
+      show List.length (List.filter (fun c => (0 != 0 && Chunk.live c)) _) ≤ 0
+      exact Nat.le_of_eq (by rw [List.length_eq_zero_iff]; exact filter_nil_of' fun _ _ => rfl)
 
 theorem workersOf_zero : ∀ (fr : List DecisionMap) (w : DecisionMap × Nat),
     w ∈ workersOf fr 0 → w.2 = 0 := by
@@ -151,7 +176,8 @@ theorem taskCount_zero (t : α) (d budget k : Nat) {pre fr : List DecisionMap}
       exact List.mem_flatten.mpr ⟨c, hc, hw⟩
     rw [show budget - pre.length = 0 by omega] at hw'
     exact workersOf_zero fr w hw'
-  exact Chunk.live_false c hall
+  show (k != 0 && Chunk.live c) = false
+  rw [Chunk.live_false c hall, Bool.and_false]
 
 /-- One chunked round at fuel `n`. -/
 def parSearchAtChunked (P : Program α) (n d budget k : Nat) (sched : Schedule) : Result α :=
@@ -175,6 +201,8 @@ theorem parSearchAtChunked_agrees [Normalize α] (P : Program α) (n d budget k 
 #guard_msgs in #print axioms parRoundChunked_eq
 /-- info: 'KicsLean.taskCount_le' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms taskCount_le
+/-- info: 'KicsLean.taskCount_le_limit' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms taskCount_le_limit
 /-- info: 'KicsLean.taskCount_zero' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms taskCount_zero
 /-- info: 'KicsLean.parSearchAtChunked_agrees' depends on axioms: [propext, Quot.sound] -/
