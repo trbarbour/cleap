@@ -71,6 +71,7 @@ import KicsLean.Prediction
 import KicsLean.AtomGuard
 import KicsLean.Answers
 import KicsLean.SortedAnswers
+import KicsLean.ScopedRepair
 import KicsLean.SortedUnify
 import KicsLean.SortedGeneric
 import KicsLean.BranchTransport
