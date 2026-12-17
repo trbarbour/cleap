@@ -515,17 +515,22 @@ elab (name := sourceTerm) "source% " id:ident : term => do
     throwErrorAt id "source%: `{id.getId}` is not a `@[logic]` definition (no `{id.getId}.L`)"
   ofDecl n.getPrefix
 
-/-- The instances the reader chooses for the source term of `q` (R4 of doc/TASK-B1.md), as the
-constants of each instantiated instance term, arguments included, without repeats: an instance
-function applied to a witness depends on the witness too. Empty when `q` has no readable term. -/
-def readerChoicesOf (q : Name) : MetaM (Array Name) := do
-  let some (_, insts) ← (some <$> ofDeclWith q) <|> pure none | return #[]
+/-- **One read** of the query `q` (R4 of doc/TASK-B1.md): its source term, and the constants of
+every instance the reader chose for it, each instantiated term walked whole, arguments included
+(an instance function applied to a witness depends on the witness too), without repeats. A read
+that fails fails here, with its cause; an instance left with an unassigned variable is refused,
+since its dependencies are not known. -/
+def readSource (q : Name) : MetaM (Expr × Array Name) := do
+  let (e, insts) ← ofDeclWith q
   let mut acc : Array Name := #[]
   for i in insts do
-    for c in (← instantiateMVars i).getUsedConstants do
+    let i ← instantiateMVars i
+    if i.hasMVar then
+      throwError "source%: an instance the reader chose for `{q}` is not fully determined:{indentExpr i}\nso its dependencies are not known"
+    for c in i.getUsedConstants do
       unless acc.contains c do acc := acc.push c
-  return acc
+  return (e, acc)
 
-initialize Cleap.Meta.readerChoiceHook.set readerChoicesOf
+initialize Cleap.Meta.sourceReaderHook.set (some readSource)
 
 end Cleap.Bridge.Extract
