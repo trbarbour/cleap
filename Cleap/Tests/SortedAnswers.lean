@@ -72,7 +72,7 @@ theorem flat_ctxNN : FlatCtx ctxNN := by
 def σ0 (g : GTerm) : Valuation :=
   Valuation.ofRoots fun p => if p = [0] then g else .app 0 []
 
-theorem t1_raw : KicsLean.answers P1 1 :=
+theorem t1_raw : KicsLean.answersRaw P1 1 :=
   ⟨0, σ0 (.app 1 [.app 0 []]), Valuation.ofRoots_coherent _, rfl⟩
 
 /-- A Boolean tree is never the number 1. -/
@@ -100,7 +100,7 @@ theorem t1_sorted_zero : answersSorted ctxB P1 0 := by
 /-- **T1.** The raw relation answers 1; under a Boolean context the sorted one does not. The
 program is not typed under that context (its hole is a number), so conservation does not
 apply. -/
-theorem t1 : KicsLean.answers P1 1 ∧ ¬ answersSorted ctxB P1 1 ∧ answersSorted ctxB P1 0 :=
+theorem t1 : KicsLean.answersRaw P1 1 ∧ ¬ answersSorted ctxB P1 1 ∧ answersSorted ctxB P1 0 :=
   ⟨t1_raw, t1_sorted_not, t1_sorted_zero⟩
 
 /-! ## T2: a mixed alias is sorted, not compatible -/
@@ -131,7 +131,7 @@ def σU : Valuation :=
   Valuation.ofRoots fun p =>
     if p = [0] then .app 1 [.app 0 []] else if p = [1] then .app 7 [] else .app 0 []
 
-theorem t3_raw : KicsLean.answers P1 1 := ⟨0, σU, Valuation.ofRoots_coherent _, rfl⟩
+theorem t3_raw : KicsLean.answersRaw P1 1 := ⟨0, σU, Valuation.ofRoots_coherent _, rfl⟩
 
 theorem t3_unsorted : ¬ Sorted ctxNN σU := fun h => nomatch h x1 .nat rfl
 
@@ -209,7 +209,7 @@ theorem anyN_flat : FlatCtx anyN.ctx := by
   · split at h <;> cases h
 
 /-- **T5.** The generated query has the same sorted and raw answers. -/
-theorem t5 (v : N) : answersSorted anyN.ctx anyN.R.run v ↔ KicsLean.answers anyN.R.run v :=
+theorem t5 (v : N) : answersSorted anyN.ctx anyN.R.run v ↔ KicsLean.answersRaw anyN.R.run v :=
   answersSorted_iff_raw anyN_flat anyN_typed v
 
 /-! ## T6: agreement with the joint relation without atoms -/

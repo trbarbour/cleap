@@ -7,7 +7,7 @@ doc/DESIGN.md, Meaning: a valuation `σ` assigns a finite ground term to every I
 *coherent* when the argument holes of a variable hold exactly the arguments of the
 variable's term. `sem σ t` evaluates a lifted value under `σ`: it is total, structural on
 the term and takes no fuel. The denotation of a program is the set of values `sem`
-produces at some fuel under some coherent valuation (`answers`, G6).
+produces at some fuel under some coherent valuation (`answersRaw`, G6).
 
 Decision maps are the search's incomplete descriptions of valuations: `σ ⊨ D` (G5) says that
 `σ` satisfies every entry of `D`.
@@ -339,9 +339,11 @@ instance {α α' β β' : Type} [Semantics α α'] [Semantics β β'] :
 
 /-! ## The denotation (G6, G7) -/
 
-/-- The denotation of a program (G6, L4): `v` is an answer when some fuel `n` and some
-coherent valuation `σ` give `sem σ (P n s₀) = value v`. -/
-def answers {α β : Type} [Semantics α β] (P : Program α) (v : β) : Prop :=
+/-- The raw denotation of a program (G6, L4): `v` is an answer when some fuel `n` and some
+coherent valuation `σ` give `sem σ (P n s₀) = value v`. The valuations are not required to be
+sorted; the sorted relation is `answersSorted` (`KicsLean/SortedAnswers.lean`, step N2), equal to
+this one for typed programs over number and Boolean contexts. -/
+def answersRaw {α β : Type} [Semantics α β] (P : Program α) (v : β) : Prop :=
   ∃ (n : Nat) (σ : Valuation), Coherent σ ∧ Semantics.sem σ (P n Supply.root) = .value v
 
 /-- `v` is the instance `a[σ]` of a normalised answer `a` under `σ` (G7): `sem σ a`

@@ -416,7 +416,7 @@ theorem linAtom_le (s : Supply) (rel : LinRel) {ops ops' : List (Int × N.L)} (h
 /-! ## The joint denotation (step C3d, part 2) -/
 
 /-- **The joint denotation**: `v` is an answer when some fuel `n` and some coherent valuation
-`σ`, sorted by `S`, give `semA σ (P n s₀) = value v`. Beside `answers`, which reads atoms by the
+`σ`, sorted by `S`, give `semA σ (P n s₀) = value v`. Beside `answersRaw`, which reads atoms by the
 binding-only `sem` (an atom guard cuts there); with atoms the denotation is this one. -/
 def answersA {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β] [Completes α β]
     [SortedTerm α β] [BranchTerm α β] (S : SortCtx)

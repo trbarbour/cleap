@@ -149,7 +149,7 @@ theorem toRef_u6q (n : Nat) (s : KicsLean.Supply) :
 
 /-- **B3, target side.** `u6q` has no answer at any fuel under any coherent valuation: `x` would
 mean both a successor and zero. Binding alone, no narrowing. -/
-theorem u6q_no_answer (v : N) : ¬ KicsLean.answers u6q.L v := by
+theorem u6q_no_answer (v : N) : ¬ KicsLean.answersRaw u6q.L v := by
   rintro ⟨m, σ, hσ, hv⟩
   have hv' := sem_value hv
   change KicsLean.N.L.sem σ (u6q.L m KicsLean.Supply.root).toRef = _ at hv'
@@ -184,13 +184,13 @@ def σM : Valuation :=
 theorem σM_coherent : Coherent σM := Valuation.ofRoots_coherent _
 
 /-- The mutant answers `zero` (at fuel 0). -/
-theorem positiveM_answers_zero : KicsLean.answers positiveM.L N.zero := by
+theorem positiveM_answers_zero : KicsLean.answersRaw positiveM.L N.zero := by
   refine ⟨0, σM, σM_coherent, ?_⟩
   decide +kernel
 
 /-- **M4.** The mutant answers `zero`, which the source of `positive` excludes, so the mutant
 does not pair with `source% positive` under the registered encoding. -/
-theorem m4 : KicsLean.answers positiveM.L N.zero ∧ ¬ Obs (source% positive) (Faithful.enc N.zero) ∧
+theorem m4 : KicsLean.answersRaw positiveM.L N.zero ∧ ¬ Obs (source% positive) (Faithful.enc N.zero) ∧
     ¬ SourceLevel (source% positive) Faithful.enc positiveM.L := by
   have hn : ¬ Obs (source% positive) (Faithful.enc N.zero) := by
     rw [x1_positive, u4_obs]

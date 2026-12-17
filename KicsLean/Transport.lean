@@ -157,8 +157,8 @@ omit [Normalize ρ] in
 /-- The denotation by transport: `v` is an answer of `P` exactly when it is the image of an
 answer of the reference program `toRef ∘ P`. -/
 theorem answers_iff (P : Program α) (v : β) :
-    @answers α β (semantics I.toRefMaps V.fwd) P v ↔
-      ∃ v', answers (fun n s => I.toRef (P n s)) v' ∧ V.fwd v' = v := by
+    @answersRaw α β (semantics I.toRefMaps V.fwd) P v ↔
+      ∃ v', answersRaw (fun n s => I.toRef (P n s)) v' ∧ V.fwd v' = v := by
   constructor
   · rintro ⟨n, σ, hc, hv⟩
     rw [sem_eq] at hv

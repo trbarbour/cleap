@@ -70,7 +70,7 @@ theorem twoMinusOne_embed (m : Nat) :
 
 /-! ## The target sides -/
 
-theorem afbf_no_answer (v : N) : ¬ KicsLean.answers Precondition.aFreeBFails.R.run v := by
+theorem afbf_no_answer (v : N) : ¬ KicsLean.answersRaw Precondition.aFreeBFails.R.run v := by
   rintro ⟨m, σ, hσ, hv⟩
   have hv' := OpenAnswer.sem_value hv
   change KicsLean.N.L.sem σ (Precondition.aFreeBFails.L m KicsLean.Supply.root).toRef = _ at hv'
@@ -78,7 +78,7 @@ theorem afbf_no_answer (v : N) : ¬ KicsLean.answers Precondition.aFreeBFails.R.
   obtain ⟨_, _, h⟩ := KicsLean.N.L.known_sound (R := KicsLean.N.L) (β := Nat) hσ hv'
   exact KicsLean.sem_fail_ne h
 
-theorem afbF_no_answer (v : N) : ¬ KicsLean.answers afbF.R.run v := by
+theorem afbF_no_answer (v : N) : ¬ KicsLean.answersRaw afbF.R.run v := by
   rintro ⟨m, σ, hσ, hv⟩
   have hv' := OpenAnswer.sem_value hv
   change KicsLean.N.L.sem σ (afbF.L m KicsLean.Supply.root).toRef = _ at hv'
@@ -94,7 +94,7 @@ theorem twoMinusOne_sem (σ : KicsLean.Valuation) (m : Nat) :
   rw [N.L.ofVal_toVal]
 
 theorem twoMinusOne_answers (v : N) :
-    KicsLean.answers (prog twoMinusOne.L) v ↔ v = N.succ N.zero := by
+    KicsLean.answersRaw (prog twoMinusOne.L) v ↔ v = N.succ N.zero := by
   constructor
   · rintro ⟨m, σ, _, hv⟩
     have h := (twoMinusOne_sem σ m).symm.trans hv

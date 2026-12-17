@@ -11,7 +11,7 @@ that relation beside the raw one, with no change to any existing statement:
 * `answersWith ev S P v`: the common sorted existential over a supplied interpretation `ev`.
   `answersSorted` is it at the binding meaning `Semantics.sem`; `answersA` is it at the joint
   meaning (`answersA_iff_with`, by `Iff.rfl`).
-* `answersSorted.raw`: forgetting sortedness gives the raw relation (`answers`).
+* `answersSorted.raw`: forgetting sortedness gives the raw relation (`answersRaw`).
 * **Conservation.** For a context whose data roots are numbers or Booleans (`FlatCtx`), the
   *repair* `repairV S σ` of a coherent valuation is coherent and sorted (`coherent_repairV`,
   `sorted_repairV`), and every typed reference term keeps its binding value under it
@@ -48,7 +48,7 @@ theorem answersA_iff_with {α β : Type} [NonDet α] [Normalize α] [Semantics �
 
 /-- Forgetting sortedness gives the raw relation. -/
 theorem answersSorted.raw {α β : Type} [Semantics α β] {S : SortCtx} {P : Program α} {v : β}
-    (h : answersSorted S P v) : answers P v :=
+    (h : answersSorted S P v) : answersRaw P v :=
   let ⟨n, σ, hc, _, hv⟩ := h
   ⟨n, σ, hc, hv⟩
 
@@ -421,7 +421,7 @@ theorem sorted_success {S : SortCtx} (hF : FlatCtx S) {t : α} (ht : SortedTerm.
 Booleans, the sorted and the raw binding relations agree. -/
 theorem answersSorted_iff_raw {S : SortCtx} (hF : FlatCtx S) {P : Program α}
     (hT : ∀ n, SortedTerm.Typed S (P n Supply.root)) (v : β) :
-    answersSorted S P v ↔ answers P v := by
+    answersSorted S P v ↔ answersRaw P v := by
   constructor
   · exact answersSorted.raw
   · rintro ⟨n, σ, hσ, h⟩

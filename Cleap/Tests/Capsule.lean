@@ -53,7 +53,7 @@ theorem zero_capsules :
 
 /-- Membership in either capsule is the denotation, by `capsule_mem_iff`. -/
 theorem zero2_mem_iff {B : MemSet N} (h : capsule zero2.R 4 = .decided B) (v : N) :
-    B.Mem v ↔ KicsLean.answers zero2.R.run v :=
+    B.Mem v ↔ KicsLean.answersRaw zero2.R.run v :=
   KicsLean.capsule_mem_iff zero2.R (fun n => zero2.good n) h v
 
 /-- **R2: the set-level capsules of `zero1` and `zero2` are equal**: both decide `{0}`. Under

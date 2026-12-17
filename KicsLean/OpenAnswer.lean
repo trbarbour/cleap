@@ -46,7 +46,7 @@ taking fuel `max n₀ m₀`. -/
 theorem Refining.covers_iff (P : Refining α)
     (hG : ∀ n, Completes.Good (P.run n Supply.root)) (k budget : Nat)
     (hex : (P.search k budget).flags.exhaustive = true) (R : β → Prop)
-    (hsound : ∀ v, answers P.run v → R v)
+    (hsound : ∀ v, answersRaw P.run v → R v)
     (hsucc : ∀ v, R v → ∃ (σ : Valuation) (m₀ : Nat), Coherent σ ∧
       ∀ m, m₀ ≤ m → Semantics.sem σ (P.run m Supply.root) = .value v) (v : β) :
     Covers (P.search k budget) v ↔ R v := by
@@ -63,7 +63,7 @@ omit [LawfulProbe α] in
 /-- Soundness of coverage alone (S2), for any run, exhaustive or not. -/
 theorem Refining.answers_of_covers (P : Refining α)
     (hG : ∀ n, Completes.Good (P.run n Supply.root)) (k budget : Nat) {v : β}
-    (h : Covers (P.search k budget) v) : answers P.run v := by
+    (h : Covers (P.search k budget) v) : answersRaw P.run v := by
   obtain ⟨a, ha, σ, hσ, hs, hi⟩ := h
   exact Refining.search_answers P hG k budget a ha σ v hσ hs hi
 
@@ -78,7 +78,7 @@ theorem Refining.not_answers_of_empty (P : Refining α)
     (hnil : (P.search k budget).answers = [])
     (hmono : ∀ (σ : Valuation) {t t' : α} {v : β}, ApproxOrder.le t t' →
       Semantics.sem σ t = .value v → Semantics.sem σ t' = .value v) (v : β) :
-    ¬ answers P.run v := by
+    ¬ answersRaw P.run v := by
   rintro ⟨m, σ, hσ, hv⟩
   obtain ⟨n₀, _, hcov⟩ := Refining.search_complete P hG k budget hex
   have hv' : Semantics.sem σ (P.run (max n₀ m) Supply.root) = .value v :=

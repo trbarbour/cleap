@@ -7,7 +7,7 @@ Theorems of step 2 (doc/TASK.md):
 
 1. `searchAt_sound`: every `(v, D)` returned by `searchAt n P` satisfies
    `eval D (P n s₀) = value v`; and, restated over valuations in step 2c (S2), every
-   instance of it is in `answers P` (`searchAt_answers`).
+   instance of it is in `answersRaw P` (`searchAt_answers`).
 2. `searchAllRounds_sound`, `Refining.search_sound`: the same for every answer the
    iterative searches report (S2).
 3. `N.L.eval_mono`, `Bool.L.eval_mono`: `eval` is monotone in the approximation order `⊑`.
@@ -86,14 +86,14 @@ theorem searchAt_sound (P : Program α) (n budget : Nat) :
 
 Theorem 1's second half and theorem 2, restated over valuations (G6, G7). A reported
 answer `(a, D)` denotes `a[σ]` for every coherent `σ ⊨ D`; each such instance is in
-`answers P`. This needs S1, hence the program to be scoped (G10) and the map to be
+`answersRaw P`. This needs S1, hence the program to be scoped (G10) and the map to be
 well-scoped (G8). `searchAt_wellScoped` (W3, `Invariants.lean`) discharges the latter for
 `N.L` and `Bool.L` programs. -/
 
 /-- The conclusion of S2 for one reported answer. -/
 def SoundAnswer {β : Type} [Semantics α β] (P : Program α) (a : Answer α) : Prop :=
   a.map.WellScoped → ∀ (σ : Valuation) (v : β), Coherent σ → (σ ⊨ a.map) →
-    Instance σ a.value v → answers P v
+    Instance σ a.value v → answersRaw P v
 
 variable {β : Type} [Semantics α β] [Agrees α β]
 
@@ -446,7 +446,7 @@ theorem unify_mono (s : Supply) {a a' b b' : N.L} (ha : a ⊑ a') (hb : b ⊑ b'
 
 /-! ### A whole program
 
-Composition is what the denotation needs: `answers P` takes the union over fuel, which is
+Composition is what the denotation needs: `answersRaw P` takes the union over fuel, which is
 sound only if `P n s ⊑ P m s` for `n ≤ m`. The argument-monotone lemmas compose. This is
 the shape of T4, for any target `c`. -/
 
@@ -996,7 +996,7 @@ Theorem E as briefed quantifies over every decision map `D`. That is false: a ma
 a list, and a list can hold a cyclic binding that no `addBind` would ever produce, under
 which `x =:= succ x` holds. The program `let x := free; guard (x =:= succ x); 1` is
 searched exhaustively with no answer, yet the cyclic map evaluates it to `1`. Step 2c
-(doc/TASK-2c.md, G6) therefore defines `answers` over coherent valuations, under which
+(doc/TASK-2c.md, G6) therefore defines `answersRaw` over coherent valuations, under which
 `x =:= succ x` has no solution; theorem E is stated and proved in `Completeness.lean`. -/
 
 /-- `let x := free; guard (x =:= succ x); 1`. -/

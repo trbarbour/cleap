@@ -52,3 +52,9 @@ The module audits its generated declarations (`#audit_generated`, pinned).
 * **Generated `Conserves` instances.** `Transport.conserves` is instantiated by hand in the tests. `Connect` does not emit it, because a generated product type has no reference instance (products are outside `FlatCtx`). Emitting it for number and Boolean types is a small change for N2c.
 * **Products.** Conservation over product contexts needs a repair that rebuilds a pair from its repaired children, with the witness only for a missing head. Not needed for any current source result.
 * **N2c question for Tim** (recorded, not blocking N2a): should a query without a generated context lose the `source` capability, or keep it under a separate raw name? Astra favours the separately named raw capability.
+
+## 5. N2b: the raw relation renamed
+
+`KicsLean.answers` is now `KicsLean.answersRaw`, everywhere it is used (84 uses in 30 modules, and the backquoted names in comments). No statement, proof or axiom pin changes otherwise; the test helper `Cleap.Tests.answers` (a list of collapsed results) keeps its name. This frees the name `answers` for the sorted relation in N2c.
+
+Fable's review of the `=:=` finding (§4): none of the nine registered `source` results needs a typing lemma for `unify`. Six have no data roots, so every valuation is sorted for them; `positive` is test T4; `cyclic` and `u6q` have no answers under either relation. The typing lemma, and typing of generated programs in general, is a later step (N2d).

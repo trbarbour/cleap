@@ -69,7 +69,7 @@ program. -/
 theorem Refining.search_answers (P : Refining α)
     (hG : ∀ n, Completes.Good (P.run n Supply.root)) (k budget : Nat) :
     ∀ a ∈ (P.search k budget).answers, ∀ (σ : Valuation) (v : β), Coherent σ →
-      (σ ⊨ a.map) → Instance σ a.value v → answers P.run v := by
+      (σ ⊨ a.map) → Instance σ a.value v → answersRaw P.run v := by
   intro a ha
   obtain ⟨n, hn⟩ := Refining.search_mem P k budget a ha
   exact searchAt_answers_good P.run n budget (hG n) a hn
@@ -79,7 +79,7 @@ of the program. -/
 theorem Refining.search_has_instance (P : Refining α)
     (hG : ∀ n, Completes.Good (P.run n Supply.root)) (k budget : Nat) :
     ∀ a ∈ (P.search k budget).answers, ∃ (σ : Valuation) (v : β), Coherent σ ∧
-      (σ ⊨ a.map) ∧ Instance σ a.value v ∧ answers P.run v := by
+      (σ ⊨ a.map) ∧ Instance σ a.value v ∧ answersRaw P.run v := by
   intro a ha
   obtain ⟨n, hn⟩ := Refining.search_mem P k budget a ha
   exact searchAt_has_instance P.run n budget (hG n) a hn
@@ -95,7 +95,7 @@ theorem Refining.search_exact [LawfulProbe α] (P : Refining α)
     ∃ n₀, ∀ (v : β),
       ((∃ a ∈ (P.search k budget).answers, ∃ σ, Coherent σ ∧ (σ ⊨ a.map) ∧
           Instance σ a.value v) →
-        answers P.run v) ∧
+        answersRaw P.run v) ∧
       ((∃ m σ, n₀ ≤ m ∧ Coherent σ ∧ Semantics.sem σ (P.run m Supply.root) = .value v) →
         ∃ a ∈ (P.search k budget).answers, ∃ σ, Coherent σ ∧ (σ ⊨ a.map) ∧
           Instance σ a.value v) := by

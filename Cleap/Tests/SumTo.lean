@@ -129,7 +129,7 @@ theorem sem_sumTo {k a b : N} (h : Correspondence.addS a b = k) {m : Nat} (hm : 
 /-! ## Soundness and G2 -/
 
 /-- Every answer of `sumTo k` is the `x` of a solution of `add x y = k`. -/
-theorem answers_sound {k v : N} (h : KicsLean.answers (sumTo.R k).run v) :
+theorem answers_sound {k v : N} (h : KicsLean.answersRaw (sumTo.R k).run v) :
     ∃ w, Correspondence.addS v w = k := by
   obtain ⟨n, σ, hσ, hv⟩ := h
   have hv' := sem_value hv
@@ -149,7 +149,7 @@ theorem answers_sound {k v : N} (h : KicsLean.answers (sumTo.R k).run v) :
 
 /-- The denotation of `sumTo k`, without search: the `x` of the solutions of `add x y = k`. -/
 theorem answers_iff (k v : N) :
-    KicsLean.answers (sumTo.R k).run v ↔ ∃ w, Correspondence.addS v w = k := by
+    KicsLean.answersRaw (sumTo.R k).run v ↔ ∃ w, Correspondence.addS v w = k := by
   constructor
   · exact answers_sound
   · rintro ⟨w, hw⟩
@@ -176,7 +176,7 @@ theorem toRef_sumTwo_eq (fuel : Nat) :
 /-- **G3.** T1 of step 3i (`Milestone.answers_iff`), from G1 and the soundness direction
 (`Milestone.answers_sound`), without the 8-round run, so without the scheduler's counts. -/
 theorem t1_searchFree (v : N) :
-    KicsLean.answers Milestone.sumTwo.R.run v ↔ ∃ w, Correspondence.addS v w = Milestone.twoS := by
+    KicsLean.answersRaw Milestone.sumTwo.R.run v ↔ ∃ w, Correspondence.addS v w = Milestone.twoS := by
   constructor
   · intro h
     obtain ⟨a, b, hab, rfl⟩ := Milestone.answers_sound h

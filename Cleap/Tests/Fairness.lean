@@ -134,7 +134,7 @@ theorem behind2_never (k : Nat) (v : N) : ¬ KicsLean.Covers ((behind2.R four).s
 
 /-- **T3, the answer exists:** `1` is an answer of `behind2 4`, from a round at fuel 5 with
 enough nodes and the generated goodness (S3, `searchAt_has_instance`). -/
-theorem behind2_answers : KicsLean.answers (behind2.R four).run (N.L.ofVal 1) := by
+theorem behind2_answers : KicsLean.answersRaw (behind2.R four).run (N.L.ofVal 1) := by
   have h : ∃ a ∈ (searchAt (behind2.R four).run 5 1000).answers, Milestone.toNat? a.value = some 1 := by
     decide +kernel
   obtain ⟨a, ha, hv⟩ := h
