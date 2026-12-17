@@ -1,5 +1,6 @@
 import Cleap.Meta.Plan
 import Cleap.Meta.Goodness
+import Cleap.Meta.Typing
 import Cleap.Meta.Admissible
 import Cleap.Meta.Audit
 
@@ -1242,6 +1243,12 @@ def liftGroup (src : Name) : CommandElabM Bool := do
   match st.mainGroup? with
   | some g => emitGoodness g none lifts
   | none => emitGoodness #[] lifts[0]? lifts
+  -- Typing (step N2d): the match sites (stage 2), then a plain query (stage 1).
+  for g in st.siteGroups.reverse do emitTypedGroup g
+  match st.mainGroup?, lifts[0]? with
+  | none, some l => emitTyping l
+  | some g, _ => emitTypedGroup g
+  | _, none => pure ()
   return true
 
 end Cleap.Meta

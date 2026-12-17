@@ -25,6 +25,18 @@ valuations that are **sorted** by its context; doc/reports/REPORT-N2.md. Tests:
   witness.
 * **M1, M2, ill-typed contexts are refused.** `positive` is not typed when its root `x` is
   declared Boolean; unifying a number hole with a branch site's hole is not typed.
+* **T8, generated typing (N2d stage 1).** The generator proves `q.typed`, `q.ctx_flat` and
+  `q.sorted_iff_raw` for plain queries: `anyN` (no `=:=`; the `Conserves` instance is now the
+  generated `N.L.instConserves`), `positive` (cross-checked against T7), a Boolean query.
+* **T9, `cyclic`.** The generated conservation carries `cyclic`'s emptiness to the sorted
+  relation.
+* **M3, products.** A product query gets no typing, with its reason recorded.
+* **T10, match sites (N2d stage 2).** A match on a free variable narrows it; the generated
+  typing of the match site (`flipC.L.typed`, by induction on `Coin.L.TY`) makes the query typed
+  and conserving.
+* **M4, a mis-sorted scrutinee.** Under a context that declares the narrowed root a number, the
+  query is not typed: narrowing offers two constants where a number's second constructor has a
+  field.
 -/
 
 namespace Cleap.Tests.SortedAnswers
@@ -168,9 +180,6 @@ open Cleap.Tests
   let x : N := free
   N.succ x
 
-/-- **`Conserves` for the generated `N.L`**, by transport. -/
-instance : Conserves N.L N := Transport.conserves N.L.refIso N.L.valIso N.L.refHom
-
 theorem anyN_typed (n : Nat) : SortedTerm.Typed anyN.ctx (anyN.R.run n Supply.root) :=
   show KicsLean.N.L.Typed anyN.ctx (.succ (.hole (.prog [0]))) from .succ (.hole rfl)
 
@@ -247,9 +256,99 @@ theorem m2 (s : Supply) :
     obtain ⟨_, _, h1⟩ := hc _ (List.mem_singleton.mpr rfl)
     cases h1
 
+/-! ## T8, T9, M3: generated typing (step N2d, stage 1) -/
+
+/-- **T8.** The generated conservation of `anyN` agrees with T5's hand proof. -/
+theorem t8_anyN (v : N) :
+    KicsLean.answers anyN.ctx anyN.R.run v ↔ KicsLean.answersRaw anyN.R.run v :=
+  anyN.sorted_iff_raw v
+
+open Cleap.Tests.OpenAnswer in
+/-- **T8.** `positive`'s generated typing, with `=:=`, states what T7 proves by hand. -/
+theorem t8_positive (v : N) :
+    KicsLean.answers positive.ctx positive.R.run v ↔ KicsLean.answersRaw positive.R.run v :=
+  positive.sorted_iff_raw v
+
+open Cleap.Tests.OpenAnswer in
+/-- **T8.** The generated typing is T7's: the same statement at every fuel. -/
+example (n : Nat) : SortedTerm.Typed positive.ctx (positive.L n Supply.root) := positive.typed n
+
+/-- A Boolean query: a free Boolean. -/
+@[logic] def pickB : Bool :=
+  let b : Bool := free
+  b
+
+/-- **T8.** A Boolean query is typed and conserving. -/
+theorem t8_pickB (v : Bool) :
+    KicsLean.answers pickB.ctx pickB.R.run v ↔ KicsLean.answersRaw pickB.R.run v :=
+  pickB.sorted_iff_raw v
+
+/-- info: anyN: typed: anyN.typed; conserving: anyN.sorted_iff_raw -/
+#guard_msgs in #logic_typing anyN
+/-- info: pickB: typed: pickB.typed; conserving: pickB.sorted_iff_raw -/
+#guard_msgs in #logic_typing pickB
+
+open Cleap.Tests.OpenAnswer in
+/-- **T9.** `cyclic` has no sorted answer: the generated conservation and R1's `cyclic`. -/
+theorem t9 (v : N) : ¬ KicsLean.answers cyclic.ctx cyclic.R.run v := fun h =>
+  cyclic_no_answer v ((cyclic.sorted_iff_raw v).1 h)
+
+/-- A product query. -/
+@[logic] def pairN : N × N :=
+  let x : N := free
+  (x, N.succ x)
+
+-- **M3.** Products get no generated typing, and the reason is recorded.
+/--
+info: pairN: not typed: the result type has no `SortedTerm` instance (typing of products is not generated); not conserving: not typed
+-/
+#guard_msgs in #logic_typing pairN
+
+/-! ## T10, M4: match sites (step N2d, stage 2) -/
+
+/-- A two-constant type. -/
+inductive Coin where
+  | heads
+  | tails
+  deriving DecidableEq, Repr, Inhabited, Lifted
+
+/-- A match on its argument. -/
+@[logic] def flipC (c : Coin) : Coin := match c with | .heads => .tails | .tails => .heads
+
+/-- The match narrows a free coin. -/
+@[logic] def flipFree : Coin := let x : Coin := free; flipC x
+
+/-- info: flipC: typed: flipC.L.typed; not conserving: not a query -/
+#guard_msgs in #logic_typing flipC
+/-- info: flipFree: typed: flipFree.typed; conserving: flipFree.sorted_iff_raw -/
+#guard_msgs in #logic_typing flipFree
+
+/-- **T10.** The narrowing query's sorted and raw answers agree, by generated typing. -/
+theorem t10 (v : Coin) :
+    KicsLean.answers flipFree.ctx (fun n s => flipFree.L n s) v ↔
+      KicsLean.answersRaw (fun n s => flipFree.L n s) v :=
+  flipFree.sorted_iff_raw v
+
+/-- `flipFree`'s root declared a number. -/
+def ctxNat : SortCtx
+  | [0] => some (.data .nat)
+  | _ => none
+
+/-- **M4.** Under `ctxNat` the query is not typed: a number's constructor `succ` has a field,
+and the narrowing choice offers two constants. -/
+theorem m4 : ¬ SortedTerm.Typed ctxNat (flipFree.L 1 Supply.root) := by
+  intro h
+  have h' := Coin.L.TY_of_typed h
+  simp only [flipFree.L, flipC.L, flipC.G] at h'
+  cases h' with
+  | choice hc _ =>
+    obtain ⟨fs, hfs, hlen⟩ := hc 1 0 rfl
+    cases hfs
+    cases hlen
+
 /-! ## Axioms -/
 
-/-- info: audit: 174 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 173 none, 1 propext + Quot.sound; 207 generated proofs, structural, executable, profiles: 113 none, 94 propext + Quot.sound -/
+/-- info: audit: 203 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 202 none, 1 propext + Quot.sound; 360 generated proofs, structural, executable, profiles: 166 none, 194 propext + Quot.sound -/
 #guard_msgs in
 #audit_generated
 /-- info: 'Cleap.Tests.SortedAnswers.t1' does not depend on any axioms -/
@@ -270,5 +369,13 @@ theorem m2 (s : Supply) :
 #guard_msgs in #print axioms m1
 /-- info: 'Cleap.Tests.SortedAnswers.m2' depends on axioms: [propext] -/
 #guard_msgs in #print axioms m2
+/-- info: 'Cleap.Tests.SortedAnswers.t8_positive' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms t8_positive
+/-- info: 'Cleap.Tests.SortedAnswers.t9' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms t9
+/-- info: 'Cleap.Tests.SortedAnswers.t10' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms t10
+/-- info: 'Cleap.Tests.SortedAnswers.m4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms m4
 
 end Cleap.Tests.SortedAnswers

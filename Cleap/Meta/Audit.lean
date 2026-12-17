@@ -137,14 +137,17 @@ partial def axiomsOf (env : Environment) (n : Name) : StateM AxiomMemo (Array Na
 
 /-- A dependency path from `n` to the axiom `ax`, both included: at each step, the first used
 constant (in name order) that still depends on `ax`. Runs after `axiomsOf n`, so the memo
-holds every constant met. -/
-partial def pathTo (env : Environment) (n ax : Name) : StateM AxiomMemo (List Name) := do
+holds every constant met. Constants already on the path are skipped: an inductive and its
+constructors mention each other (the typing predicates of step N2d). -/
+partial def pathTo (env : Environment) (n ax : Name) (seen : NameSet := {}) :
+    StateM AxiomMemo (List Name) := do
   if n == ax then return [ax]
   let some ci := env.find? n | return [n]
+  let seen := seen.insert n
   let used := ci.getUsedConstantsAsSet.toList.toArray.qsort Name.lt
   for c in used do
-    if c != n && (← axiomsOf env c).contains ax then
-      return n :: (← pathTo env c ax)
+    if !seen.contains c && (← axiomsOf env c).contains ax then
+      return n :: (← pathTo env c ax seen)
   return [n]
 
 /-- The axioms of `n`, each with a dependency path (check 3). -/

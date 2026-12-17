@@ -98,4 +98,23 @@ theorem e5_source : SourceLevel e5.ctx (source% e5) Faithful.enc (ofConst e5.L) 
 /-- info: Cleap.Bridge.e3: iterates unsupported, good unsupported, exact unsupported, source proved -/
 #guard_msgs in #logic_outcomes e3
 
+
+-- Typing (step N2d; D39): seven of the nine registered `source` queries have generated typing
+-- evidence. `e1p` and `e5` match on a pair, and products have no typing (Q24), so they hold
+-- `source` on no-data evidence only (doc/reports/REPORT-N2.md §9).
+/-- info: e1b: typed: e1b.typed; conserving: e1b.sorted_iff_raw -/
+#guard_msgs in #logic_typing e1b
+/-- info: e2b: typed: e2b.typed; conserving: e2b.sorted_iff_raw -/
+#guard_msgs in #logic_typing e2b
+/-- info: e3: typed: e3.typed; conserving: e3.sorted_iff_raw -/
+#guard_msgs in #logic_typing e3
+/--
+info: e1p: not typed: it calls `M1.L`, which is not typed: typing: scrutinee type `Prod.L Cleap.Bridge.Bit.L Cleap.Bridge.Bit.L` has no typing lemmas; not conserving: not typed
+-/
+#guard_msgs in #logic_typing e1p
+/--
+info: e5: not typed: it calls `M1.L`, which is not typed: typing: scrutinee type `Prod.L Cleap.Bridge.Bit.L Cleap.Bridge.Bit.L` has no typing lemmas; not conserving: not typed
+-/
+#guard_msgs in #logic_typing e5
+
 end Cleap.Bridge

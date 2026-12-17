@@ -62,5 +62,6 @@ import KicsLean.AtomGuard
 import KicsLean.Answers
 import KicsLean.SortedAnswers
 import KicsLean.SortedUnify
+import KicsLean.SortedGeneric
 import KicsLean.BranchTransport
 import KicsLean.ParallelTasks
