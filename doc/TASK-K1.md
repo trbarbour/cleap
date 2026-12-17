@@ -22,7 +22,7 @@ Parts, in stop order:
 
 Two tasks run in parallel:
 
-- step N2 (in progress) edits `KicsLean/Meaning.lean`, the sorted modules, the capability statement and the generator's typedness;
+- steps N2b and N2c (N2a is merged, `doc/reports/REPORT-N2.md`) rename the raw relation, make the public `answers` the sorted one, and edit `KicsLean/Meaning.lean`, `SortedAnswers.lean`, the capability statement and the generator;
 - `doc/TASK-V2.md` adds modules under `Cleap/Bridge/` and `Cleap/Source/`.
 
 You may edit `KicsLean/BranchPrune.lean`, `BranchRounds.lean`, `BranchPar.lean`, `ParallelTasks.lean`, add modules beside them, and edit `Cleap/Tests/Prune.lean`, `Rounds.lean`, `ParPrune.lean`, `ParallelTasks.lean`. Don't change the statements of `searchP_spent_le`, `searchPStages_complete`, `searchPStages_present`, `parPTasks_eq` or `parRoundChunked_eq`; if a part needs one changed, stop and report.
@@ -79,7 +79,7 @@ Where the design and this brief disagree, follow this brief and record the disag
 - [ ] Every check of `doc/CHECKS.md` passes; axioms pinned; the audit re-pinned.
 - [ ] K1.0: K6 and the current `k = 0` behaviour pinned. K1.1: K1–K3, P3.
 - [ ] K1.2: K4, K5. K1.3: K7, P1, P2. K1.4: K8, K9, P4, P5.
-- [ ] `doc/TRACE.md` gains section 41. `doc/reports/REPORT-K1.md` is added.
+- [ ] `doc/TRACE.md` gains section 42. `doc/reports/REPORT-K1.md` is added.
 
 ## Out of scope
 

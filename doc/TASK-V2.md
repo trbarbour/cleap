@@ -18,7 +18,7 @@ Parts, in stop order:
 
 Two tasks run in parallel:
 
-- step N2 (the sorted binding relation, in progress) edits `KicsLean/Meaning.lean`, the sorted modules, the capability statement and the generator's typedness;
+- steps N2b and N2c (N2a is merged, `doc/reports/REPORT-N2.md`) rename the raw relation, make the public `answers` the sorted one, and edit `KicsLean/Meaning.lean`, `SortedAnswers.lean`, the capability statement and the generator;
 - `doc/TASK-K1.md` edits `KicsLean/BranchPrune.lean`, `BranchRounds.lean`, `BranchPar.lean`, `ParallelTasks.lean` and their tests.
 
 You may add modules under `Cleap/Bridge/` and `Cleap/Source/`, edit `Cleap/Bridge/Extract.lean` and `ExtractTests.lean`, and add tests. Don't change the statements of `Snd`, `Cmp`, `paired_of`, `answersA` or `SourceLevelA`; add beside them. Don't edit `Cleap/Bridge/Statement.lean` or `Cleap/Meta/Capability.lean`: registration of joint pairings waits for N2 and the step after it.
@@ -75,7 +75,7 @@ Where the design and this brief disagree, follow this brief and record the disag
 - [ ] V2.0: T1–T3 pinned. V2.1: V1, V2.
 - [ ] V2.2: V3–V5, V7. V2.3: V6, V8, T6. V2.4: T4, T5.
 - [ ] No registered capability changes. Joint pairings stay unregistered.
-- [ ] `doc/TRACE.md` gains section 40. `doc/reports/REPORT-V2.md` is added.
+- [ ] `doc/TRACE.md` gains section 41. `doc/reports/REPORT-V2.md` is added.
 
 ## Out of scope
 

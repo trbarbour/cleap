@@ -719,14 +719,28 @@ No TASK brief: the plan is Fable's, recorded in `doc/reports/REPORT-N4.md`.
 | The general pairing from the two halves | L4, L5, L15, D37 | `paired_of`; `X_paired` for the eight examples; `two_paired'` (C3d statement), `SourceLevelA.of_ref`, `two_paired_L'` |
 | A lifter that drops a repeated operand, or duplicates a let-bound choice, is caught | L5, D1, D11 | `rep1M_unpaired`, `letChoiceM_unpaired` (`Cleap/Bridge/AtomPairedGen.lean`) |
 
-## 39. Design round after steps C2c, C3a–C3d, S3 and N1–N5 (`doc/REVIEW-63-79.md`) → planned verification
+## 39. Step N2: answers over sorted valuations
 
-Claude Code recorded the decisions of these steps in `doc/DESIGN.md` (PR 79), with Astra's corrections. This round adds D39 and Q24, and extends D10, D12, D14, D23, D24, D25, D28, D32, D34, D37, D38 and L19. No Lean check was run this round: the claims below that are marked "not run" are Astra's, made without Lean, and are set as tests in the briefs. Sections 40 and 41 are reserved for steps V2 and K1.
+No TASK brief: the plan is Fable's, after `doc/REVIEW-63-79.md` §1; recorded in `doc/reports/REPORT-N2.md`.
+
+| Item | Requirements and decisions | Verified by |
+| --- | --- | --- |
+| The sorted relation over an interpretation; the joint relation as an instance | L4, L14, D12, D28 | `answersWith`, `answersSorted`, `answersA_iff_with` (`KicsLean/SortedAnswers.lean`) |
+| A coherent valuation repairs to a coherent sorted one | L4, D28 | `repairV`, `coherent_repairV`, `sorted_repairV` |
+| Typed programs keep their values under the repair, for number and Boolean contexts | L4, D12, D28 | `N.L.sem_repair`, `Bool.L.sem_repair`, `Conserves`, `Transport.conserves` |
+| Sorted and raw answers agree on typed programs | L4, L14, D12 | `answersSorted_iff_raw`; `t3`, `t5` (`Cleap/Tests/SortedAnswers.lean`) |
+| Sorted and joint answers agree without atoms | L4, D37 | `N.L.answersSorted_iff_answersA`; `t6` |
+| An ill-typed context changes the answers; a mixed alias is sorted but not compatible | L4, D28 | `t1`, `t2` |
+| The generated `positive` query under its generated context | L4, L17 | `t4` |
+
+## 40. Design round after steps C2c, C3a–C3d, S3 and N1–N5 (`doc/REVIEW-63-79.md`) → planned verification
+
+Claude Code recorded the decisions of these steps in `doc/DESIGN.md` (PR 79), with Astra's corrections. This round adds D39 and Q24, and extends D10, D12, D14, D23, D24, D25, D28, D32, D34, D37, D38 and L19. No Lean check was run this round: the claims below that are marked "not run" are Astra's, made without Lean, and are set as tests in the briefs. Step N2a (section 39, PR 82) landed while this round was in review: it proves conservation for contexts of numbers and Booleans, without `=:=`. Sections 41 and 42 are reserved for steps V2 and K1.
 
 | Decision or question | Requirements | Evidence today | Planned |
 | --- | --- | --- | --- |
 | D39 Public meaning over sorted valuations | L14, L17, L21, L22, L23 | `answersA` requires `Sorted`; `answers` does not (`Meaning.lean`) | N2 (in progress): the sorted binding relation over a supplied interpretation, the context fixed from the declaration, the public names migrated |
-| Q24 Conservation | L14, L17 | None; the canonical sorted model gives some value, not the same one | N2: repair by sort for the reference numbers and Booleans; products and Q21 later |
+| Q24 Conservation | L14, L17 | `answersSorted_iff_raw` for typed programs over flat contexts (N2a) | N2c: typed bind constraints from `unify`, generated instances; products and Q21 later |
 | D28 Generated typedness | L14, L16 | Contexts generated (N1); typedness by hand | N2, with a negative capability report on `twice` and `useTwice` |
 | D32 Registration fixes reading, context, encoding, program | L15, L20, L22 | Only the program and the extracted term are fixed (S3) | Step B1, after N2; a public runner that shows refusals and unsupported theory paths |
 | D34, D38 Completeness fuel depends on the derivation | L15, L16 | `paired_of` takes completeness at one fuel; recursion paired by hand (N3) | V2: `CmpF`, `paired_ofF`, rules for `recNat`, `checked` and bind guards |
