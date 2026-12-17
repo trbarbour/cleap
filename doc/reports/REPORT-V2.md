@@ -1,8 +1,8 @@
 # Report: step V2 (pairings for recursion, checked conditionals and `=:=` beside atoms)
 
-17 December 2026 · brief: `doc/TASK-V2.md` · design: `doc/DESIGN.md` D34, D35, D37, D38, L15, L16, L23 · code: `Cleap/Bridge/V2Regressions.lean`, `PairCompleteF.lean`, `AtomPairedGenF.lean`, `PairRec.lean`, `PairRecGen.lean` (new) · trace: `doc/TRACE.md` §41
+17 December 2026 · brief: `doc/TASK-V2.md` · design: `doc/DESIGN.md` D34, D35, D37, D38, L15, L16, L23 · code: `Cleap/Bridge/V2Regressions.lean`, `PairCompleteF.lean`, `AtomPairedGenF.lean`, `PairRec.lean`, `PairRecGen.lean`, `PairChecked.lean` (new) · trace: `doc/TRACE.md` §41
 
-**Status: in progress.** This report covers V2.0, V2.1 and the recursion half of V2.2 (V3, V4 on T2's query, V7). Checked conditionals (V5), bind guards (V2.3) and the reader (V2.4) follow in later PRs; their rows say *open*. The vocabulary follows `doc/TYPE-TERMINOLOGY.md` (well-typed valuations, typing contexts).
+**Status: in progress.** This report covers V2.0, V2.1 and V2.2 (V3, V4 on T2's query, V5, V7). Bind guards (V2.3) and the reader (V2.4) follow in later PRs; their rows say *open*. The vocabulary follows `doc/TYPE-TERMINOLOGY.md` (well-typed valuations, typing contexts).
 
 > **A recursive query is paired from the per-former rules alone.** `mixQ_paired` gives the joint pairing of `mixG (one ? two)`, whose step adds the predecessor to the recursive result, with its source recursion. The proof uses `Snd.recNat`, `CmpF.recNat`, the v1 rules and `paired_ofF`, with no computation of the program's meaning. The mutant `mixQM`, which takes the recursive result from an independent copy of the scrutinee's choice, answers the mixed value 2 and is refuted (`mixQM_unpaired`). The eight pairings of step N4 follow unchanged from `paired_ofF`.
 
@@ -20,7 +20,8 @@ Every theorem depends on at most `propext` and `Quot.sound`, and the axioms are 
 | V3 | Done | `Snd.recNat`, `CmpF.recNat` (`PairRec`) |
 | V4 | Done on T2's query (`mixQ_paired`); `sumTo` waits for V2.3 (its source uses `=:=` on a compound term) | `PairRecGen` |
 | V7 | Done | `mixQM_unpaired` |
-| V5, V6, V8, T4–T6 | Open | |
+| V5 | Done: `Snd.checked`, `CmpF.checked` and the mirror-image rules for the other operational order; `2 − 1` (exactly 1) and both orders of N3's free/failed example (empty) paired from the rules | `twoMinusOne_pairedA`, `afbf_pairedA`, `afbF_pairedA` (`PairChecked`) |
+| V6, V8, T4–T6 | Open | |
 
 ## 2. Design findings
 
@@ -42,6 +43,12 @@ Every theorem depends on at most `propext` and `Quot.sound`, and the axioms are 
 
 **`Supp` has no guard case.** A term with a guard has no support in the sense of `Supp`, so a recursion whose zero branch or step contains a guard is outside `CmpF.recNat` until V2.3 adds bind guards to `Supp` (F7).
 
+**F6, the operational order as a rule.** It can be stated without fixing the callee's argument list: the target forms `chk` (first argument made known first) and `chkR` (second first) satisfy rules with **identical hypotheses** (`Snd.checked`/`Snd.checkedR`, `CmpF.checked`/`CmpF.checkedR`). The order is a property of the target term, invisible to observations and answers, and visible only in the search flags (`CheckedPaired.d35_order_operational`). For n arguments the rule would quantify over a permutation; nothing in the proofs depends on which permutation. This supports D35's reading (callee order operational, source rule order-free). The completeness rule is natively `CmpF`: the fuel must make both arguments known, and a hole valued `a` needs fuel `a + 1` (`known_val`), so it depends on the derivation's values.
+
+**`known` needs no hypothesis about types.** `known_ok` (soundness) and `known_val` (completeness) hold under any coherent valuation.
+
+**Constant folding.** With ground arguments the generated `2 − 1` is `embed 1` at every fuel; the rule-based target `chk m 2 1 monusK` reduces to the same term, so the pairing still goes through the rules (`twoMinusOne_chk` by `rfl`).
+
 ## 3. Not done yet
 
-V5 (checked rules), V2.3 (bind guards, V6, V8, T6, `sumTo` for V4), V2.4 (reader: T4, T5), and the remaining design questions of the brief (F6 as a rule; mutual recursion in the reader).
+V2.3 (bind guards, V6, V8, T6, `sumTo` for V4), V2.4 (reader: T4, T5), and the remaining design question of the brief (mutual recursion in the reader).

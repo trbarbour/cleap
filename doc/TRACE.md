@@ -783,6 +783,7 @@ In progress; `doc/reports/REPORT-V2.md`.
 | V3: the recursion rules; the reference recursion (structural on the term, fuel only for narrowing) | L4, L15, D38 | `recG`, `recL`, `Snd.recNat`, `CmpF.recNat`, `recL_mono`, `sel_zero`, `sel_succ` (`Cleap/Bridge/PairRec.lean`) |
 | V4 on T2: a recursive query paired from the rules; generated recursions reach the reference by `rfl` | L4, L15, L16, D38 | `IsRecG`, `IsRecL`, `add_toRef`, `mixG_toRef`, `mixQ_paired` (`Cleap/Bridge/PairRecGen.lean`) |
 | V7: a step that reuses another branch's recursive result is refuted | L16, D38 | `mixQM_unpaired` |
+| V5: the checked conditional's rules in both operational orders, with the same hypotheses; N3's checked examples paired from them | L15, L16, D35 | `known_ok`, `known_val`, `Snd.checked`, `CmpF.checked`, `Snd.checkedR`, `CmpF.checkedR`, `twoMinusOne_pairedA`, `afbf_pairedA`, `afbF_pairedA` (`Cleap/Bridge/PairChecked.lean`) |
 
 ## 43. Type terminology (`doc/TYPE-TERMINOLOGY.md`, PR 88; Tim approved 17 December)
 
