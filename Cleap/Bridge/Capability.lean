@@ -31,29 +31,52 @@ theorem faithful_bit_enc : (Faithful.enc : Bit → Val .bit) = enc := rfl
 
 /-! ## G4: the queries of step S2 keep `source`
 
-Each statement is the fixed one (G1): the term the reader extracts, `source% q`, and the
-registered encoding. S2's paired theorems are about S1's hand-written trees; the extraction
-equalities `x1_*` (`Cleap.Bridge.ExtractTests`) carry them over. -/
+Each statement is the fixed one (G1): the generated context `q.ctx`, the term the reader
+extracts, `source% q`, and the registered encoding. S2's paired theorems are about S1's
+hand-written trees and raw answers; the extraction equalities `x1_*` (`Cleap.Bridge.ExtractTests`)
+carry them over, and since these queries have no data roots (only choices), every valuation is
+sorted and the sorted answers are the raw ones (`KicsLean.answers_iff_raw_of_noData`, step N2). -/
+
+/-- A generated context (`X.ctx`, `X.ctxR`) has no data root. -/
+macro "noData_tac" c:ident r:ident : tactic => `(tactic| (
+  intro p s h
+  simp only [$c:ident, $r:ident] at h
+  repeat (first | (split at h) | cases h)))
+
+theorem e1b_noData : ∀ p s, e1b.ctx p ≠ some (.data s) := by noData_tac e1b.ctx e1b.ctxR
 
 open ExtractTests in
 @[logic_capability e1b source]
-theorem e1b_source : SourceLevel (source% e1b) Faithful.enc e1b.L := x1_e1b ▸ p1
+theorem e1b_source : SourceLevel e1b.ctx (source% e1b) Faithful.enc e1b.L :=
+  SourceLevel.of_raw (KicsLean.answers_iff_raw_of_noData e1b_noData _) (x1_e1b ▸ p1)
+
+theorem e1p_noData : ∀ p s, e1p.ctx p ≠ some (.data s) := by noData_tac e1p.ctx e1p.ctxR
 
 open ExtractTests in
 @[logic_capability e1p source]
-theorem e1p_source : SourceLevel (source% e1p) Faithful.enc e1p.L := x1_e1p ▸ p1p
+theorem e1p_source : SourceLevel e1p.ctx (source% e1p) Faithful.enc e1p.L :=
+  SourceLevel.of_raw (KicsLean.answers_iff_raw_of_noData e1p_noData _) (x1_e1p ▸ p1p)
+
+theorem e2b_noData : ∀ p s, e2b.ctx p ≠ some (.data s) := by noData_tac e2b.ctx e2b.ctxR
 
 open ExtractTests in
 @[logic_capability e2b source]
-theorem e2b_source : SourceLevel (source% e2b) Faithful.enc e2b.L := x1_e2b ▸ p2
+theorem e2b_source : SourceLevel e2b.ctx (source% e2b) Faithful.enc e2b.L :=
+  SourceLevel.of_raw (KicsLean.answers_iff_raw_of_noData e2b_noData _) (x1_e2b ▸ p2)
+
+theorem e3_noData : ∀ p s, e3.ctx p ≠ some (.data s) := by noData_tac e3.ctx e3.ctxR
 
 open ExtractTests in
 @[logic_capability e3 source]
-theorem e3_source : SourceLevel (source% e3) Faithful.enc (ofConst e3.L) := x1_e3 ▸ p3
+theorem e3_source : SourceLevel e3.ctx (source% e3) Faithful.enc (ofConst e3.L) :=
+  SourceLevel.of_raw (KicsLean.answers_iff_raw_of_noData e3_noData _) (x1_e3 ▸ p3)
+
+theorem e5_noData : ∀ p s, e5.ctx p ≠ some (.data s) := by noData_tac e5.ctx e5.ctxR
 
 open ExtractTests in
 @[logic_capability e5 source]
-theorem e5_source : SourceLevel (source% e5) Faithful.enc (ofConst e5.L) := x1_e5 ▸ p4
+theorem e5_source : SourceLevel e5.ctx (source% e5) Faithful.enc (ofConst e5.L) :=
+  SourceLevel.of_raw (KicsLean.answers_iff_raw_of_noData e5_noData _) (x1_e5 ▸ p4)
 
 -- `iterates` is proved since E1.1 (T2): before it, a definition with nested match sites got
 -- evidence for its innermost site only. `good` is generated since E1.3, so exactness follows,

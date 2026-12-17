@@ -28,10 +28,16 @@ namespace Cleap.Bridge
 /-- info: 'Cleap.Bridge.OpenPaired.m4' depends on axioms: [propext] -/
 #guard_msgs in #print axioms OpenPaired.m4
 
+/-- info: 'Cleap.Bridge.OpenPaired.m4_sorted' depends on axioms: [propext] -/
+#guard_msgs in #print axioms OpenPaired.m4_sorted
+
+/-- info: 'Cleap.Bridge.OpenPaired.b1_raw' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms OpenPaired.b1_raw
+
 /-- info: 'Cleap.Bridge.OpenPaired.x1_pred' does not depend on any axioms -/
 #guard_msgs in #print axioms OpenPaired.x1_pred
 
-/-- info: audit: 182 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 181 none, 1 propext + Quot.sound; 223 generated proofs, structural, executable, profiles: 125 none, 98 propext + Quot.sound -/
+/-- info: audit: 183 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 182 none, 1 propext + Quot.sound; 227 generated proofs, structural, executable, profiles: 128 none, 99 propext + Quot.sound -/
 #guard_msgs in
 #audit_generated
 

@@ -18,12 +18,17 @@ Metaprogram module. doc/TASK-E1.md; doc/DESIGN.md L20, L22, D32.
 * `exact`: derived by `KicsLean.Capability.exact_of` when `iterates` and `good` are proved and
   the lifted type has a lawful probe;
 * `source` (`Cleap.Bridge.SourceLevel`, the bridge's statement): a registered paired theorem,
-  else unsupported. Since step S3 (doc/TASK-S3.md, G1) the statement is fixed in full: the
+  else unsupported. Since step S3 (doc/TASK-S3.md, G1) the statement is fixed in full; since
+  step N2 it is about answers over valuations sorted by `q.ctx`, the generated sort context (a
+  query without one cannot state it). The
   source term is `source% q`, the term the reader extracts from `q`'s declaration, and the
   encoding is `Faithful.enc` of the registered faithful encoding of `q`'s result type, whose
   constructors are checked (`checkFaithfulCtors`, G2). A theorem about another term or
   encoding registers as `paired` instead (G3), which is not a capability row: it is printed
   under the `source` row with its term and encoding.
+* `sourceRaw` (`Cleap.Bridge.SourceLevelRaw`, step N2): the same fixed term and encoding over
+  raw answers (all coherent valuations), for a query without a generated sort context. A row
+  only when registered.
 
 A definition with parameters `q a₁ …` has no single program. Its capabilities hold **for every
 argument**: `iterates` by the generated bundle `q.R a₁ …` (E1.4), `good` by `q.R.good`, both
@@ -46,20 +51,25 @@ inductive Capability where
   | good
   | exact
   | source
-  /-- A pairing with a supplied specification: `SourceLevel e enc P` for any `e` and `enc`
-  (step S3, G3). Not a capability of `q`'s source; registered and printed apart. -/
+  /-- The unsorted claim (step N2, Tim's decision): the fixed statement of `source` over raw
+  answers (`Cleap.Bridge.SourceLevelRaw`), for a query without a generated sort context. A row
+  of its own, shown only when registered. -/
+  | sourceRaw
+  /-- A pairing with a supplied specification: `SourceLevelRaw e enc P` for any `e` and `enc`
+  (step S3, G3), over raw answers. Not a capability of `q`'s source; registered and printed apart. -/
   | paired
   deriving BEq, Inhabited, Repr
 
 namespace Capability
 
-def all : List Capability := [.iterates, .good, .exact, .source, .paired]
+def all : List Capability := [.iterates, .good, .exact, .source, .sourceRaw, .paired]
 
 def name : Capability → String
   | .iterates => "iterates"
   | .good => "good"
   | .exact => "exact"
   | .source => "source"
+  | .sourceRaw => "sourceRaw"
   | .paired => "paired"
 
 def ofName? (s : String) : Option Capability := all.find? (·.name == s)
@@ -182,15 +192,25 @@ def statementOf (c : Capability) (q : Name) (P : Expr) : MetaM Expr := do
   match c with
   | .iterates => mkAppM ``KicsLean.Capability.Iterates #[P]
   | .good => mkAppM ``KicsLean.Capability.GoodAtEveryFuel #[P]
-  | .source | .paired =>
-    unless (← getEnv).contains `Cleap.Bridge.SourceLevel do
-      throwError "logic: the capability `{c.name}` needs `Cleap.Bridge.SourceLevel` (import the bridge)"
-    let k := Lean.mkConst `Cleap.Bridge.SourceLevel
-    -- xs = [α, β, Semantics α β, a, e, enc, P]
+  | .source | .sourceRaw | .paired =>
+    let kn := if c == .source then `Cleap.Bridge.SourceLevel else `Cleap.Bridge.SourceLevelRaw
+    unless (← getEnv).contains kn do
+      throwError "logic: the capability `{c.name}` needs `{kn}` (import the bridge)"
+    let k := Lean.mkConst kn
+    -- source: xs = [α, β, Semantics α β, a, S, e, enc, P]; the others: the same without S.
     let (xs, _, _) ← forallMetaTelescope (← inferType k)
     unless ← isDefEq xs.back! P do
       throwError "logic: the program{indentExpr P}\nis not a program of a type with a semantics"
+    -- The position of the term: after the context for `source`.
+    let o := if c == .source then 1 else 0
     if c == .source then
+      -- Step N2: the context is the generated one.
+      let ctx := q ++ `ctx
+      unless (← getEnv).contains ctx do
+        throwError "logic: `{q}` has no generated sort context `{ctx}`, so `source` (answers over sorted valuations, step N2) cannot be stated for it; the unsorted claim is `sourceRaw`"
+      unless ← isDefEq xs[4]! (mkConst ctx) do
+        throwError "logic: internal error, cannot fix the sort context"
+    if c != .paired then
       -- G1: nothing is read off the theorem. The term is the reader's, the encoding the
       -- registered one.
       -- The answer type `β` is the semantics' output (an `outParam`): synthesize it.
@@ -201,12 +221,12 @@ def statementOf (c : Capability) (q : Name) (P : Expr) : MetaM Expr := do
       let (inst, a) ← faithfulOf β
       unless ← isDefEq xs[3]! a do
         throwError "logic: the faithful encoding of{indentExpr β}\nis not at the source type of the query"
-      unless ← isDefEq xs[5]! (mkApp3 (mkConst `Cleap.Bridge.Faithful.enc) β a inst) do
+      unless ← isDefEq xs[5 + o]! (mkApp3 (mkConst `Cleap.Bridge.Faithful.enc) β a inst) do
         throwError "logic: internal error, cannot fix the encoding"
       let e ← sourceTermOf q
-      unless ← isDefEq xs[4]! e do
+      unless ← isDefEq xs[4 + o]! e do
         throwError "logic: the source term of `{q}` is not at the source type of its encoding"
-    -- `paired`: the term and the encoding are read off the theorem (G3).
+    -- `paired`: the term and the encoding are read off the theorem (G3), over raw answers.
     instantiateMVars (mkAppN k xs)
   | .exact => throwError "logic: `exact` is derived from `iterates` and `good`; register those"
 
@@ -217,8 +237,10 @@ def registerCapability (thm q : Name) (c : Capability) : MetaM Unit := do
   let stmt ← statementOf c q P
   let ty ← inferType (mkConst thm ((← getConstInfo thm).levelParams.map Level.param))
   unless ← isDefEq ty stmt do
+    if c == .sourceRaw then
+      throwError "logic: `{thm}` does not state the capability `sourceRaw` of `{q}`: the statement is fixed, with the term `source% {q}` and the registered encoding, over raw answers (step N2); expected{indentExpr stmt}"
     if c == .source then
-      throwError "logic: `{thm}` does not state the capability `source` of `{q}`: the statement is fixed, with the term `source% {q}` and the registered encoding (doc/TASK-S3.md, G1); expected{indentExpr stmt}\nA theorem about another term or encoding registers as `paired`; an equivalence with `source% {q}` gives the fixed statement (`Cleap.Bridge.SourceLevel.of_obs_iff`)."
+      throwError "logic: `{thm}` does not state the capability `source` of `{q}`: the statement is fixed, with the context `{q}.ctx`, the term `source% {q}` and the registered encoding (doc/TASK-S3.md, G1; step N2); expected{indentExpr stmt}\nA theorem about another term or encoding registers as `paired`; an equivalence with `source% {q}` gives the fixed statement (`Cleap.Bridge.SourceLevel.of_obs_iff`)."
     throwError "logic: `{thm}` does not state the capability `{c.name}` of `{q}`; expected{indentExpr stmt}"
   modifyEnv fun env => capabilityExt.addEntry env (c.key q, thm)
 
@@ -354,7 +376,11 @@ def capabilities (q : Name) : MetaM (List (Capability × Outcome)) := do
   let source : Outcome := match registered .source with
     | some o => o
     | none => .unsupported "no paired source theorem (step S2's bridge)"
-  return [(.iterates, iter), (.good, good), (.exact, exact), (.source, source)]
+  -- The unsorted claim is a row only when registered (step N2).
+  let raw := match registered .sourceRaw with
+    | some o => [(Capability.sourceRaw, o)]
+    | none => []
+  return [(.iterates, iter), (.good, good), (.exact, exact), (.source, source)] ++ raw
 
 /-- The pairing of `q` with a supplied specification (step S3, G3), if one is registered: the
 theorem, and the term and encoding it is about. -/
@@ -362,7 +388,7 @@ def pairedOf (q : Name) : MetaM (Option (Name × Expr × Expr)) := do
   let some thm := findIn capabilityExt (← getEnv) (Capability.paired.key q) | return none
   let ty ← whnfR (← instantiateMVars (← inferType (mkConst thm)))
   let ty := ty.consumeMData
-  unless ty.isAppOfArity `Cleap.Bridge.SourceLevel 7 do return some (thm, ty, ty)
+  unless ty.isAppOfArity `Cleap.Bridge.SourceLevelRaw 7 do return some (thm, ty, ty)
   let args := ty.getAppArgs
   return some (thm, args[4]!, args[5]!)
 

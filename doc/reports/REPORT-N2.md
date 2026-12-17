@@ -51,10 +51,27 @@ The module audits its generated declarations (`#audit_generated`, pinned).
 * **Typing of `=:=`.** There is no lemma that the bind constraints made by `unify` are typed (`ConstraintOK`) for typed operands. So conservation does not yet cover programs with `=:=`; T4 proves `positive` directly by its sorted witness instead. N2c needs either such a lemma, or a sorted witness per registered source result. This is the main risk for N2c.
 * **Generated `Conserves` instances.** `Transport.conserves` is instantiated by hand in the tests. `Connect` does not emit it, because a generated product type has no reference instance (products are outside `FlatCtx`). Emitting it for number and Boolean types is a small change for N2c.
 * **Products.** Conservation over product contexts needs a repair that rebuilds a pair from its repaired children, with the witness only for a missing head. Not needed for any current source result.
-* **N2c question for Tim** (recorded, not blocking N2a): should a query without a generated context lose the `source` capability, or keep it under a separate raw name? Astra favours the separately named raw capability.
+* **N2c question for Tim**: should a query without a generated context lose the `source` capability, or keep it under a separate raw name? Astra favoured the separately named raw capability; **Tim chose it** (17 December), see §6.
 
 ## 5. N2b: the raw relation renamed
 
 `KicsLean.answers` is now `KicsLean.answersRaw`, everywhere it is used (84 uses in 30 modules, and the backquoted names in comments). No statement, proof or axiom pin changes otherwise; the test helper `Cleap.Tests.answers` (a list of collapsed results) keeps its name. This frees the name `answers` for the sorted relation in N2c.
 
 Fable's review of the `=:=` finding (§4): none of the nine registered `source` results needs a typing lemma for `unify`. Six have no data roots, so every valuation is sorted for them; `positive` is test T4; `cyclic` and `u6q` have no answers under either relation. The typing lemma, and typing of generated programs in general, is a later step (N2d).
+
+## 6. N2c: `answers` and `source` are sorted
+
+| Item | Where | Notes |
+| --- | --- | --- |
+| **`answers S P v`**, the public denotation: coherent valuations sorted by `S` | `KicsLean/Answers.lean` | Was `answersSorted` (N2a). `answersWith` and `answers.raw` moved here, so the bridge's statement needs only `Meaning` and `SortedModel`. |
+| No data roots: every valuation is sorted | `sorted_of_noData`, `answers_iff_raw_of_noData` | Fable's lemma for the choice-only queries. |
+| **`SourceLevel S e enc P`** (sorted) and `SourceLevelRaw e enc P` (the old statement) | `Cleap/Bridge/Statement.lean` | `SourceLevel.of_raw` turns a raw pairing into a sorted one given the two relations agree; `of_obs_iff`, `obs_iff` for both. |
+| **`source` fixes `S := q.ctx`** | `Cleap.Meta.statementOf` | A query without a generated context cannot state `source`; the error says so (pinned with `lamQ`, a query applying a function value). |
+| **`sourceRaw`**, Tim's decision (keep the unsorted claim under its own name) | `Cleap.Meta.Capability` | The same fixed term and encoding over raw answers; a capability row only when registered (`positive` registers both). |
+| `paired` stays raw | `statementOf` | A supplied specification; its statement is read off the theorem. |
+| The nine registered `source` results, re-proved sorted | `e1b`, `e1p`, `e2b`, `e3`, `e5` (`Bridge/Capability.lean`, via `noData_tac` and `of_raw`); `c3_source` (`of_obs_iff` after `of_raw`); `b1` (`OpenAnswer.sorted_answers_iff`, moved from the N2a test); `b2`, `b3` (both sides empty, via `answers.raw`) | No statement was false under the sorted relation, so nothing needed Tim. |
+| M4 under the sorted statement | `m4_sorted` | The mutant answers `zero` under its own context (witness `σM`, sorted), so no sorted pairing holds either. |
+
+Unchanged: the raw paired theorems (`p1`…`p4`, `answers_iff`, `*_no_answer`, `sumTo_paired`, the `checked` pairings, mutants) are stated with `answersRaw` / `SourceLevelRaw`; the generic runtime theorems stay raw. `SourceLevelA S` (atoms read by their truth) and `SourceLevel S` agree on atom-free programs (`N.L.answers_iff_answersA`); they are kept apart.
+
+Later (N2d, Fable): a typing lemma for `unify`'s bind constraints and typing of generated programs, so `answers_iff_raw` applies to `=:=` queries without a hand witness; `Connect` could then emit `Conserves` for number and Boolean types.

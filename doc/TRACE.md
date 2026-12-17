@@ -725,11 +725,14 @@ No TASK brief: the plan is Fable's, after `doc/REVIEW-63-79.md` §1; recorded in
 
 | Item | Requirements and decisions | Verified by |
 | --- | --- | --- |
-| The sorted relation over an interpretation; the joint relation as an instance | L4, L14, D12, D28 | `answersWith`, `answersSorted`, `answersA_iff_with` (`KicsLean/SortedAnswers.lean`) |
+| The sorted relation over an interpretation; the joint relation as an instance | L4, L14, D12, D28 | `answersWith`, `answers` (`KicsLean/Answers.lean`), `answersA_iff_with` (`KicsLean/SortedAnswers.lean`) |
 | A coherent valuation repairs to a coherent sorted one | L4, D28 | `repairV`, `coherent_repairV`, `sorted_repairV` |
 | Typed programs keep their values under the repair, for number and Boolean contexts | L4, D12, D28 | `N.L.sem_repair`, `Bool.L.sem_repair`, `Conserves`, `Transport.conserves` |
-| Sorted and raw answers agree on typed programs | L4, L14, D12 | `answersSorted_iff_raw`; `t3`, `t5` (`Cleap/Tests/SortedAnswers.lean`) |
-| Sorted and joint answers agree without atoms | L4, D37 | `N.L.answersSorted_iff_answersA`; `t6` |
+| Sorted and raw answers agree on typed programs | L4, L14, D12 | `answers_iff_raw`; `t3`, `t5` (`Cleap/Tests/SortedAnswers.lean`) |
+| Sorted and joint answers agree without atoms | L4, D37 | `N.L.answers_iff_answersA`; `t6` |
 | An ill-typed context changes the answers; a mixed alias is sorted but not compatible | L4, D28 | `t1`, `t2` |
 | The generated `positive` query under its generated context | L4, L17 | `t4` |
+| The public denotation is sorted; no data roots means sorted equals raw | L4, L14, D12, D28 | `answers`, `answers.raw`, `answers_iff_raw_of_noData` (`KicsLean/Answers.lean`) |
+| `source` is stated over sorted answers under the generated context; the unsorted claim is `sourceRaw` (Tim's decision) | L15, D32, D28 | `SourceLevel`, `SourceLevelRaw`, `SourceLevel.of_raw` (`Cleap/Bridge/Statement.lean`); `statementOf` (`Cleap/Meta/Capability.lean`); `lamQ_true` error and `#logic_outcomes positive` (`Cleap/Bridge/OpenPaired.lean`) |
+| The registered `source` results hold over sorted answers | L15, L17, D32 | `e1b_source` … `e5_source`, `c3_source`, `b1`, `b2`, `b3`, `m4_sorted` |
 

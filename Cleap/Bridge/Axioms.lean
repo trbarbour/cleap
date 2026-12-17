@@ -65,8 +65,14 @@ namespace Cleap.Bridge
 /-- info: 'Cleap.Bridge.e5_source' depends on axioms: [propext] -/
 #guard_msgs in #print axioms e5_source
 
+/-- info: 'Cleap.Bridge.SourceLevelRaw.of_obs_iff' does not depend on any axioms -/
+#guard_msgs in #print axioms SourceLevelRaw.of_obs_iff
+
 /-- info: 'Cleap.Bridge.SourceLevel.of_obs_iff' does not depend on any axioms -/
 #guard_msgs in #print axioms SourceLevel.of_obs_iff
+
+/-- info: 'Cleap.Bridge.SourceLevel.of_raw' does not depend on any axioms -/
+#guard_msgs in #print axioms SourceLevel.of_raw
 
 /-- info: audit: 116 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 116 none; 196 generated proofs, structural, executable, profiles: 155 none, 41 propext + Quot.sound -/
 #guard_msgs in

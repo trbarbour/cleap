@@ -11,7 +11,7 @@ recursive `@[logic] def add`; its source term `Recursion.sumToT` calls the sourc
 (`Tm.add`). The reader does not read calls (`source%` is unchanged in N3), so the source term is
 written by hand and the theorems register as `paired`, not `source`.
 
-* **`sumTo_paired`.** For every target `k`, `SourceLevel (sumToT (encN k)) Faithful.enc
+* **`sumTo_paired`.** For every target `k`, `SourceLevelRaw (sumToT (encN k)) Faithful.enc
   (sumTo.R k).run`: the source observations at `enc b` are exactly the answers `b`. Neither
   side mentions fuel: the source by `sumTo_obs`, the target by `SumTo.answers_iff`.
 * **`sumTo_sound`, `sumTo_complete`.** The two directions, stated against the runs. Only
@@ -52,7 +52,7 @@ theorem obs_iff_add (k b : N) :
 /-- **`sumTo_paired`.** For every target `k`, the recursive source term pairs with the
 generated refining program, with no fuel on either side. -/
 theorem sumTo_paired (k : N) :
-    SourceLevel (sumToT (encN k)) Faithful.enc (SumTo.sumTo.R k).run := by
+    SourceLevelRaw (sumToT (encN k)) Faithful.enc (SumTo.sumTo.R k).run := by
   intro b
   show Obs (sumToT (encN k)) (encN b) ↔ _
   rw [SumTo.answers_iff, encN_eq k, sumTo_obs]
@@ -75,7 +75,7 @@ theorem sumTo_complete {k v : N} (h : Obs (sumToT (encN k)) (encN v)) :
 /-- **`sumTwo_paired`.** The milestone query `sumTwo` with `sumToT 2`. -/
 @[logic_capability Cleap.Tests.Milestone.sumTwo paired]
 theorem sumTwo_paired :
-    SourceLevel (sumToT (Val.ofNat 2)) Faithful.enc Milestone.sumTwo.R.run := by
+    SourceLevelRaw (sumToT (Val.ofNat 2)) Faithful.enc Milestone.sumTwo.R.run := by
   intro b
   show Obs (sumToT (Val.ofNat 2)) (encN b) ↔ _
   rw [SumTo.t1_searchFree, sumTo_obs]
@@ -92,7 +92,7 @@ theorem sumTo_zero_not_one : ¬ KicsLean.answersRaw (SumTo.sumTo.R N.zero).run (
 `1`, so the mutant does not pair with `sumTo`'s program. -/
 theorem m5 : Obs (sumToM (encN N.zero)) (encN (N.succ N.zero)) ∧
     ¬ KicsLean.answersRaw (SumTo.sumTo.R N.zero).run (N.succ N.zero) ∧
-    ¬ SourceLevel (sumToM (encN N.zero)) Faithful.enc (SumTo.sumTo.R N.zero).run :=
+    ¬ SourceLevelRaw (sumToM (encN N.zero)) Faithful.enc (SumTo.sumTo.R N.zero).run :=
   ⟨Cleap.Source.Recursion.sumToM_obs_one, sumTo_zero_not_one,
     fun h => sumTo_zero_not_one ((h (N.succ N.zero)).mp Cleap.Source.Recursion.sumToM_obs_one)⟩
 

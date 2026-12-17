@@ -1,6 +1,7 @@
 import Cleap.Tests.Milestone
 import Cleap.Tests.Rigid
 import KicsLean.OpenAnswer
+import KicsLean.SortedAnswers
 
 /-!
 # Cleap.Tests.OpenAnswer: one answer for infinitely many solutions, and absence (step R1)
@@ -192,6 +193,47 @@ theorem answers_iff (v : N) : KicsLean.answersRaw positive.R.run v ↔ ∃ n, v 
   · exact answers_sound
   · rintro ⟨n, rfl⟩
     exact ⟨0, σP n, σP_coherent n, sem_positive n 0⟩
+
+/-! ## Sorted answers (step N2) -/
+
+theorem num_hasSort : ∀ k, KicsLean.hasSort .nat (num k) = true
+  | 0 => rfl
+  | k + 1 => num_hasSort k
+
+theorem σP_sorted (n : N) : KicsLean.Sorted positive.ctx (σP n) := by
+  have hF : KicsLean.FlatCtx positive.ctx := by
+    intro p a b h
+    simp only [positive.ctx, positive.ctxR] at h
+    split at h
+    · cases h
+    · split at h <;> cases h
+  refine KicsLean.sorted_ofRoots hF fun p s h => ?_
+  simp only [positive.ctx, positive.ctxR] at h
+  split at h
+  · cases h
+  · rename_i m rest hp
+    split at h
+    · cases h
+      have : p = [0] := by
+        have := congrArg List.reverse hp
+        simpa using this
+      subst this
+      exact num_hasSort _
+    · cases h
+      have : p = [1] := by
+        have := congrArg List.reverse hp
+        simpa using this
+      subst this
+      exact num_hasSort _
+    · cases h
+
+/-- **P7, sorted.** Every positive number is a sorted answer of `positive`, and nothing else is. -/
+theorem sorted_answers_iff (v : N) :
+    KicsLean.answers positive.ctx positive.R.run v ↔ ∃ n, v = N.succ n := by
+  constructor
+  · exact fun h => answers_sound h.raw
+  · rintro ⟨n, rfl⟩
+    exact ⟨0, σP n, σP_coherent n, σP_sorted n, sem_positive n 0⟩
 
 /-- **P3.** Every instance of every reported answer of every run is a positive number. -/
 theorem search_sound (k budget : Nat) :

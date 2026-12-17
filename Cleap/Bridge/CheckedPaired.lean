@@ -106,18 +106,18 @@ theorem twoMinusOne_answers (v : N) :
 /-! ## The pairings -/
 
 /-- **`afbf_paired`.** Both sides are empty. -/
-theorem afbf_paired : SourceLevel afbfT Faithful.enc Precondition.aFreeBFails.R.run :=
+theorem afbf_paired : SourceLevelRaw afbfT Faithful.enc Precondition.aFreeBFails.R.run :=
   fun b => iff_of_false (afbf_obs _) (afbf_no_answer b)
 
 /-- **`afbF_paired`.** Both sides are empty. -/
-theorem afbF_paired : SourceLevel afbfT Faithful.enc afbF.R.run :=
+theorem afbF_paired : SourceLevelRaw afbfT Faithful.enc afbF.R.run :=
   fun b => iff_of_false (afbf_obs _) (afbF_no_answer b)
 
 /-- **`d35_order_operational`.** The two programs pair with the same source term, so they have
 the same observations, but only the one whose callee takes the failed argument first is
 exhaustive: the order is operational, the source rule order-free (D35). -/
 theorem d35_order_operational :
-    SourceLevel afbfT Faithful.enc Precondition.aFreeBFails.R.run ∧ SourceLevel afbfT Faithful.enc afbF.R.run ∧
+    SourceLevelRaw afbfT Faithful.enc Precondition.aFreeBFails.R.run ∧ SourceLevelRaw afbfT Faithful.enc afbF.R.run ∧
       (Precondition.aFreeBFails.R.search 4).flags.exhaustive = false ∧ (afbF.R.search 4).flags.exhaustive = true :=
   ⟨afbf_paired, afbF_paired, by decide +kernel, by decide +kernel⟩
 
@@ -126,7 +126,7 @@ theorem d35_order_operational :
 #guard [0, 1, 2, 6].all fun k => (afbF.R.search k).flags.exhaustive
 
 /-- **`twoMinusOne_paired`.** `2 − 1` observes and answers exactly `1`. -/
-theorem twoMinusOne_paired : SourceLevel twoMinusOneT Faithful.enc (prog twoMinusOne.L) := by
+theorem twoMinusOne_paired : SourceLevelRaw twoMinusOneT Faithful.enc (prog twoMinusOne.L) := by
   intro b
   show Obs twoMinusOneT (encN b) ↔ _
   rw [twoMinusOne_obs, twoMinusOne_answers]

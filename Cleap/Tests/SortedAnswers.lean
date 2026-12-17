@@ -13,7 +13,7 @@ valuations that are **sorted** by its context; doc/reports/REPORT-N2.md. Tests:
   is sorted, but no alias between them is compatible (`AliasOK` fails): sortedness alone does
   not decide alias compatibility.
 * **T3, unused root.** A raw witness may put an ill-sorted tree at a root the program never
-  reads. It is not sorted, but its repair is, and the answer survives (`answersSorted_iff_raw`).
+  reads. It is not sorted, but its repair is, and the answer survives (`answers_iff_raw`).
 * **T4, `positive`.** The generated query `(x =:= succ y) &> x` answers exactly the positive
   numbers under its generated context, with the sorted witness `σP n`.
 * **T5, transport.** `Conserves` for a generated type by transport, and conservation for a
@@ -81,7 +81,7 @@ theorem bool_ne_one {g : GTerm} (h : hasSort .bool g = true) : KicsLean.N.L.deco
   | .app 0 [], _ => decide
   | .app 1 [], _ => decide
 
-theorem t1_sorted_not : ¬ answersSorted ctxB P1 1 := by
+theorem t1_sorted_not : ¬ KicsLean.answers ctxB P1 1 := by
   rintro ⟨n, σ, _, hs, hv⟩
   have hb : hasSort .bool (σ x0) = true := hs x0 .bool rfl
   have hd : KicsLean.N.L.decode (σ x0) = some 1 := by
@@ -91,7 +91,7 @@ theorem t1_sorted_not : ¬ answersSorted ctxB P1 1 := by
     | some w => rw [h] at hv; cases hv; rfl
   exact bool_ne_one hb hd
 
-theorem t1_sorted_zero : answersSorted ctxB P1 0 := by
+theorem t1_sorted_zero : KicsLean.answers ctxB P1 0 := by
   refine ⟨0, σ0 (.app 0 []), Valuation.ofRoots_coherent _, ?_, rfl⟩
   refine sorted_ofRoots flat_ctxB fun p s h => ?_
   match p, h with
@@ -100,7 +100,7 @@ theorem t1_sorted_zero : answersSorted ctxB P1 0 := by
 /-- **T1.** The raw relation answers 1; under a Boolean context the sorted one does not. The
 program is not typed under that context (its hole is a number), so conservation does not
 apply. -/
-theorem t1 : KicsLean.answersRaw P1 1 ∧ ¬ answersSorted ctxB P1 1 ∧ answersSorted ctxB P1 0 :=
+theorem t1 : KicsLean.answersRaw P1 1 ∧ ¬ KicsLean.answers ctxB P1 1 ∧ KicsLean.answers ctxB P1 0 :=
   ⟨t1_raw, t1_sorted_not, t1_sorted_zero⟩
 
 /-! ## T2: a mixed alias is sorted, not compatible -/
@@ -140,51 +140,18 @@ theorem P1_typed (n : Nat) : SortedTerm.Typed ctxNN (P1 n Supply.root) :=
 
 /-- **T3.** The raw witness is unsorted; its repair is sorted, keeps the read root and resets
 the unused one, so the answer survives. -/
-theorem t3 : answersSorted ctxNN P1 1 ∧ repairV ctxNN σU x1 = .app 0 [] ∧
+theorem t3 : KicsLean.answers ctxNN P1 1 ∧ repairV ctxNN σU x1 = .app 0 [] ∧
     repairV ctxNN σU x0 = σU x0 :=
-  ⟨(answersSorted_iff_raw flat_ctxNN P1_typed 1).2 t3_raw, rfl, rfl⟩
+  ⟨(answers_iff_raw flat_ctxNN P1_typed 1).2 t3_raw, rfl, rfl⟩
 
 /-! ## T4: `positive` under its generated context -/
 
-theorem num_hasSort : ∀ k, hasSort .nat (KicsLean.Tests.Milestone.num k) = true
-  | 0 => rfl
-  | k + 1 => num_hasSort k
 
 open Cleap.Tests Cleap.Tests.OpenAnswer in
-theorem σP_sorted (n : N) : Sorted positive.ctx (σP n) := by
-  have hF : FlatCtx positive.ctx := by
-    intro p a b h
-    simp only [positive.ctx, positive.ctxR] at h
-    split at h
-    · cases h
-    · split at h <;> cases h
-  refine sorted_ofRoots hF fun p s h => ?_
-  simp only [positive.ctx, positive.ctxR] at h
-  split at h
-  · cases h
-  · rename_i m rest hp
-    split at h
-    · cases h
-      have : p = [0] := by
-        have := congrArg List.reverse hp
-        simpa using this
-      subst this
-      exact num_hasSort _
-    · cases h
-      have : p = [1] := by
-        have := congrArg List.reverse hp
-        simpa using this
-      subst this
-      exact num_hasSort _
-    · cases h
-
-open Cleap.Tests Cleap.Tests.OpenAnswer in
-/-- **T4.** Every positive number is a sorted answer of `positive`, and nothing else is. -/
-theorem t4 (v : N) : answersSorted positive.ctx positive.R.run v ↔ ∃ n, v = N.succ n := by
-  constructor
-  · exact fun h => answers_sound h.raw
-  · rintro ⟨n, rfl⟩
-    exact ⟨0, σP n, σP_coherent n, σP_sorted n, sem_positive n 0⟩
+/-- **T4.** Every positive number is a sorted answer of `positive`, and nothing else is
+(`OpenAnswer.sorted_answers_iff`). -/
+theorem t4 (v : N) : KicsLean.answers positive.ctx positive.R.run v ↔ ∃ n, v = N.succ n :=
+  sorted_answers_iff v
 
 /-! ## T5: transport, and a generated query without `=:=` -/
 
@@ -209,14 +176,14 @@ theorem anyN_flat : FlatCtx anyN.ctx := by
   · split at h <;> cases h
 
 /-- **T5.** The generated query has the same sorted and raw answers. -/
-theorem t5 (v : N) : answersSorted anyN.ctx anyN.R.run v ↔ KicsLean.answersRaw anyN.R.run v :=
-  answersSorted_iff_raw anyN_flat anyN_typed v
+theorem t5 (v : N) : KicsLean.answers anyN.ctx anyN.R.run v ↔ KicsLean.answersRaw anyN.R.run v :=
+  answers_iff_raw anyN_flat anyN_typed v
 
 /-! ## T6: agreement with the joint relation without atoms -/
 
 /-- **T6.** `P1` has no atom guard, so its sorted and joint answers agree, under any context. -/
-theorem t6 (S : SortCtx) (v : Nat) : answersSorted S P1 v ↔ answersA S P1 v :=
-  KicsLean.N.L.answersSorted_iff_answersA (fun _ => .hole) v
+theorem t6 (S : SortCtx) (v : Nat) : KicsLean.answers S P1 v ↔ answersA S P1 v :=
+  KicsLean.N.L.answers_iff_answersA (fun _ => .hole) v
 
 theorem t6_ctxNN : answersA ctxNN P1 1 := (t6 ctxNN 1).1 t3.1
 
