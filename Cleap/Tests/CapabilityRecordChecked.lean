@@ -22,7 +22,7 @@ theorem afbF_sourceRaw : SourceLevelRaw (source% afbF) Faithful.enc afbF.R.run :
   Cleap.Bridge.ExtractRecTests.t4_afbF ▸ afbF_paired
 
 /--
-info: Cleap.Bridge.CheckedPaired.afbF: program Cleap.Bridge.CheckedPaired.afbF.L; typing context: generated (Cleap.Bridge.CheckedPaired.afbF.ctx)
+info: Cleap.Bridge.CheckedPaired.afbF: program Cleap.Bridge.CheckedPaired.afbF.L; typing context: generated (Cleap.Bridge.CheckedPaired.afbF.ctx); reading: binding
   sourceRaw: Cleap.Tests.CapabilityRecordChecked.afbF_sourceRaw; evidence: [Cleap.Tests.CapabilityRecordChecked.afbF_sourceRaw, Cleap.Bridge.instFaithfulNNat, Cleap.Bridge.CheckedOps.subQ_monus]; axioms: propext + Quot.sound
 -/
 #guard_msgs in #logic_record afbF

@@ -171,6 +171,7 @@ info: Cleap.Bridge.e2b:
   exact: proved by KicsLean.Capability.exact_of (iterates, good); axioms: propext + Quot.sound
   source: proved by Cleap.Bridge.CapabilityFixtures.c3_source (registered); axioms: propext + Quot.sound
   paired with a supplied specification: Cleap.Bridge.CapabilityFixtures.c2_true (registered), not `source`; term: Tm.zero; encoding: constEnc
+  reading: binding
   rigid callees: none
   axioms of Cleap.Bridge.e2b.R: none; computational: none
 -/
