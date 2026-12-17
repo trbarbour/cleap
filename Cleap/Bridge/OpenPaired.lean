@@ -133,7 +133,7 @@ theorem b1_raw : SourceLevelRaw (source% positive) Faithful.enc positive.R.run :
 @[logic] def lamQ : N := let f : N → N := fun _ => (free : N); f N.zero
 
 -- So `source` cannot be stated for it (step N2); the raw claim is `sourceRaw`.
-/-- error: logic: `Cleap.Bridge.OpenPaired.lamQ` has no generated typing context `Cleap.Bridge.OpenPaired.lamQ.ctx`, so `source` (answers over well-typed valuations, step N2) cannot be stated for it; the raw claim is `sourceRaw` -/
+/-- error: logic: `Cleap.Bridge.OpenPaired.lamQ` has no generated typing context: the lifter declined to emit one (a logic variable inside a lambda), so `source` (answers over well-typed valuations, step N2) cannot be stated for it; the raw claim is `sourceRaw` -/
 #guard_msgs in
 @[logic_capability lamQ source]
 theorem lamQ_true : True := trivial

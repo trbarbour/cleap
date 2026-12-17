@@ -1229,6 +1229,12 @@ def liftGroup (src : Name) : CommandElabM Bool := do
     return false
   for e in entries do
     modifyEnv fun env => liftedFunExt.addEntry env e
+  -- The origin of each query's typing context (R2 of doc/TASK-B1.md), as `emitTypingCtx` decided.
+  let origin : CtxOrigin := match st.noCtx? with
+    | some why => .declined why
+    | none => .generated
+  for e in entries do
+    modifyEnv fun env => ctxOriginExt.addEntry env (e.2.lift.getPrefix, origin)
   recordGenerated st.generated
   -- Refinement evidence (TASK-3i I3, J2); a group outside its scope gets none. Every group
   -- gets its attempt, callees first: the match sites (innermost first), then the main group

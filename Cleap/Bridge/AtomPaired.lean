@@ -26,13 +26,9 @@ open Cleap.Source (Obs Val Ty Tm Total Derives Env Le Var Rel linVal)
 open KicsLean (Valuation Coherent WellTypedValuation TypingCtx answersA choose)
 open Cleap.Tests.AtomSurface
 
-/-- **Capability `source`, joint.** `e` observes exactly the encoded answers of `P` under the
-joint denotation. -/
-def SourceLevelA {α β : Type} [KicsLean.NonDet α] [KicsLean.Normalize α] [KicsLean.Semantics α β]
-    [KicsLean.Agrees α β] [KicsLean.Completes α β] [KicsLean.TermTyping α β]
-    [KicsLean.BranchTerm α β] {a : Ty} (S : TypingCtx) (e : Tm [] a) (enc : β → Val a)
-    (P : KicsLean.Program α) : Prop :=
-  ∀ b, Obs e (enc b) ↔ answersA S P b
+-- **Capability `source`, joint**: now in `Cleap.Bridge.Statement` (step B1, R5), over the joint
+-- meaning alone (`KicsLean.JointSem`); exported here under its old name.
+export Cleap.Bridge (SourceLevelA)
 
 /-! ## Numbers in the source -/
 
@@ -322,7 +318,7 @@ theorem two_answersA_L (b : Cleap.Tests.N) :
     answersA twoGuards.ctx twoGuards.L b ↔
       Cleap.Tests.N.L.toVal b = 0 ∨ Cleap.Tests.N.L.toVal b = 3 := by
   refine (KicsLean.Transport.answersA_iff Cleap.Tests.N.L.refIso Cleap.Tests.N.L.valIso
-    Cleap.Tests.N.L.refHom _ _ _).trans ?_
+    _ _ _).trans ?_
   constructor
   · rintro ⟨v', h, rfl⟩
     have e : Cleap.Tests.N.L.toVal (Cleap.Tests.N.L.valIso.fwd v') = v' :=

@@ -72,6 +72,9 @@ inductive Entry where
 /-- The scope, innermost first. Only `binder` entries count towards de Bruijn indices. -/
 abbrev Scope := List Entry
 
+/-- The reader's monad: it collects the `CheckedOp` instances it chose. -/
+abbrev ReadM := StateRefT (Array Expr) MetaM
+
 def Entry.fvarId : Entry → FVarId
   | .binder fv _ => fv
   | .proj fv _ _ => fv
@@ -176,8 +179,8 @@ def headDemands (vs : Array FVarId) : Nat → Expr → MetaM Bool
       headDemands vs fuel m.discrs[0]!
 
 /-- The source term of a `match` (see the module doc), given the reader for subterms. -/
-def matchOf (rec : Scope → Expr → MetaM Expr) (s : Scope) (e : Expr) (m : MatcherApp) :
-    MetaM Expr := do
+def matchOf (rec : Scope → Expr → ReadM Expr) (s : Scope) (e : Expr) (m : MatcherApp) :
+    ReadM Expr := do
   unless m.discrs.size == 1 && m.remaining.isEmpty do
     throwError "source%: only a `match` on one scrutinee is in the fragment{indentExpr e}"
   let d := m.discrs[0]!
@@ -186,7 +189,7 @@ def matchOf (rec : Scope → Expr → MetaM Expr) (s : Scope) (e : Expr) (m : Ma
     unless m.alts.size == 2 do throwError "source%: a `match` on a bit needs two alternatives"
     let k₀ ← altFor m c₀
     let k₁ ← altFor m c₁
-    let branch (k : Nat) : MetaM Expr := do
+    let branch (k : Nat) : ReadM Expr := do
       let a := m.alts[k]!
       unless m.altNumParams[k]! == 1 && a.isLambda && !a.bindingBody!.hasLooseBVars do
         throwError "source%: unsupported alternative{indentExpr a}"
@@ -268,8 +271,8 @@ in the successor alternative, on the predecessor and the unchanged other paramet
 recursive call bound to `#0` and the predecessor to `#1`. The arguments are variables (others are
 first bound by `let`, once each, as the lifter binds them, D27); the recursion's own parameter is
 a fresh variable that neither alternative may mention. -/
-def recCallOf (rec : Scope → Expr → MetaM Expr) (s : Scope) (e : Expr) (c : Name)
-    (ls : List Level) (args : Array Expr) : MetaM Expr := do
+def recCallOf (rec : Scope → Expr → ReadM Expr) (s : Scope) (e : Expr) (c : Name)
+    (ls : List Level) (args : Array Expr) : ReadM Expr := do
   let env ← getEnv
   let some info := Structural.eqnInfoExt.find? env c | throwError "source%: internal error, no recursion info for `{c}`"
   unless info.declNames.size == 1 do
@@ -278,7 +281,7 @@ def recCallOf (rec : Scope → Expr → MetaM Expr) (s : Scope) (e : Expr) (c : 
   let k := info.recArgPos
   -- Bind every argument that is not a variable, once, then read the call on variables.
   unless args.all (isBoundVar s ·) do
-    let rec bindArgs : List Expr → Array Expr → Array Expr → MetaM Expr
+    let rec bindArgs : List Expr → Array Expr → Array Expr → ReadM Expr
       | [], acc, xs => mkLetFVars xs (mkAppN (.const c ls) acc)
       | a :: as, acc, xs =>
         if isBoundVar s a then bindArgs as (acc.push a) xs
@@ -335,7 +338,7 @@ def recCallOf (rec : Scope → Expr → MetaM Expr) (s : Scope) (e : Expr) (c : 
 `body` mention exactly two bound number variables, is read as `checked o x y` when an instance
 `CheckedOp o z s (fun x y => c) (fun x y h => body)` resolves for exactly one order of the two
 variables: a kernel-checked theorem that the condition and the callee compute `o`. -/
-def checkedOf (s : Scope) (e : Expr) (args : Array Expr) : MetaM Expr := do
+def checkedOf (s : Scope) (e : Expr) (args : Array Expr) : ReadM Expr := do
   unless args.size == 5 do throwError "source%: `if h : _ then _ else _` applied to {args.size} arguments"
   let c := args[1]!
   let t := args[3]!
@@ -357,20 +360,22 @@ def checkedOf (s : Scope) (e : Expr) (args : Array Expr) : MetaM Expr := do
     unless vs.contains x do vs := vs.push x
   unless vs.size == 2 do
     throwError "source%: a checked conditional must read exactly two distinct variables, not {vs.size}{indentExpr e}"
-  let tryOrder (a b : Expr) : MetaM (Option Expr) := do
+  let tryOrder (a b : Expr) : MetaM (Option (Expr × Expr)) := do
     let P ← mkLambdaFVars #[a, b] c
     let F ← mkLambdaFVars #[a, b] t
     let o ← mkFreshExprMVar (mkConst ``Cleap.Source.Op2)
     let inst ← mkAppM ``Cleap.Bridge.CheckedOp #[o, mkConst cz, mkConst cs, P, F]
     match ← (try synthInstance? inst catch _ => pure none) with
-    | some _ => return some (← instantiateMVars o)
+    | some i => return some (← instantiateMVars o, ← instantiateMVars i)
     | none => return none
   let x := vs[0]!
   let y := vs[1]!
   match ← tryOrder x y, ← tryOrder y x with
-  | some o, none =>
+  | some (o, i), none =>
+    modify (·.push i)
     mkAppM ``Cleap.Source.Tm.checked #[o, ← varOf x.fvarId! s, ← varOf y.fvarId! s]
-  | none, some o =>
+  | none, some (o, i) =>
+    modify (·.push i)
     mkAppM ``Cleap.Source.Tm.checked #[o, ← varOf y.fvarId! s, ← varOf x.fvarId! s]
   | some _, some _ =>
     throwError "source%: a checked conditional registered in both argument orders is ambiguous{indentExpr e}"
@@ -378,7 +383,7 @@ def checkedOf (s : Scope) (e : Expr) (args : Array Expr) : MetaM Expr := do
     throwError "source%: no registered checked operation (`CheckedOp`) for this conditional{indentExpr e}"
 
 /-- The source term of a skeleton expression, under the scope `s`, within a depth bound. -/
-def tmOfAux : Nat → Scope → Expr → MetaM Expr
+def tmOfAux : Nat → Scope → Expr → ReadM Expr
   | 0, _, e => throwError "source%: expression too deep{indentExpr e}"
   | fuel + 1, s, e => do
   let rec' := tmOfAux fuel
@@ -484,17 +489,22 @@ def tmOfAux : Nat → Scope → Expr → MetaM Expr
     | _ => throwError "source%: unsupported construct{indentExpr e}"
 
 /-- The source term of a skeleton expression. -/
-def tmOf (s : Scope) (e : Expr) : MetaM Expr := tmOfAux 10000 s e
+def tmOf (s : Scope) (e : Expr) : ReadM Expr := tmOfAux 10000 s e
 
-/-- The source term of the declaration `n`, read from its skeleton. -/
-def ofDecl (n : Name) : MetaM Expr := do
+/-- The source term of the declaration `n`, read from its skeleton, with the `CheckedOp`
+instances the reader chose (R4 of doc/TASK-B1.md: evidence of every capability that uses the
+term). -/
+def ofDeclWith (n : Name) : MetaM (Expr × Array Expr) := do
   let skel := `LogicSkel ++ n
   let some ci := (← getEnv).find? skel
     | throwError "source%: `{n}` has no skeleton `{skel}` (is it a `@[logic]` definition?)"
   let some v := ci.value? | throwError "source%: `{skel}` has no value"
   unless (← whnf ci.type).isForall == false do
     throwError "source%: `{n}` has parameters (functions are not in the fragment)"
-  tmOf [] v
+  (tmOf [] v).run #[]
+
+/-- The source term of the declaration `n`, read from its skeleton. -/
+def ofDecl (n : Name) : MetaM Expr := return (← ofDeclWith n).1
 
 /-- `source% d`: the source term (`Cleap.Source.Tm [] a`) of the `@[logic]` declaration `d`. -/
 elab (name := sourceTerm) "source% " id:ident : term => do
@@ -504,5 +514,23 @@ elab (name := sourceTerm) "source% " id:ident : term => do
   let n ← try realizeGlobalConstNoOverloadWithInfo lifted catch _ =>
     throwErrorAt id "source%: `{id.getId}` is not a `@[logic]` definition (no `{id.getId}.L`)"
   ofDecl n.getPrefix
+
+/-- **One read** of the query `q` (R4 of doc/TASK-B1.md): its source term, and the constants of
+every instance the reader chose for it, each instantiated term walked whole, arguments included
+(an instance function applied to a witness depends on the witness too), without repeats. A read
+that fails fails here, with its cause; an instance left with an unassigned variable is refused,
+since its dependencies are not known. -/
+def readSource (q : Name) : MetaM (Expr × Array Name) := do
+  let (e, insts) ← ofDeclWith q
+  let mut acc : Array Name := #[]
+  for i in insts do
+    let i ← instantiateMVars i
+    if i.hasMVar then
+      throwError "source%: an instance the reader chose for `{q}` is not fully determined:{indentExpr i}\nso its dependencies are not known"
+    for c in i.getUsedConstants do
+      unless acc.contains c do acc := acc.push c
+  return (e, acc)
+
+initialize Cleap.Meta.sourceReaderHook.set (some readSource)
 
 end Cleap.Bridge.Extract

@@ -836,7 +836,7 @@ theorem paired_of {S : KicsLean.TypingCtx} {e : Tm [] .nat} {P : KicsLean.Progra
 /-- info: 'Cleap.Bridge.PairComplete.Cmp.atom' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Cmp.atom
 
-/-- info: 'Cleap.Bridge.PairComplete.paired_of' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Cleap.Bridge.PairComplete.paired_of' depends on axioms: [propext] -/
 #guard_msgs in #print axioms paired_of
 
 end PairComplete

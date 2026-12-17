@@ -436,9 +436,9 @@ example {S : KicsLean.TypingCtx} {e : Tm [] .nat} {P : KicsLean.Program KicsLean
 #guard_msgs in #print axioms Snd.unifyR
 /-- info: 'Cleap.Bridge.PairUnify.CmpF.unifyL' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms CmpF.unifyL
-/-- info: 'Cleap.Bridge.PairUnify.answersA_soundT' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Cleap.Bridge.PairUnify.answersA_soundT' depends on axioms: [propext] -/
 #guard_msgs in #print axioms answersA_soundT
-/-- info: 'Cleap.Bridge.PairUnify.paired_ofFT' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Cleap.Bridge.PairUnify.paired_ofFT' depends on axioms: [propext] -/
 #guard_msgs in #print axioms paired_ofFT
 
 end Cleap.Bridge.PairUnify

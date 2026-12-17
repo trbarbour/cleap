@@ -41,6 +41,37 @@ initialize rigidCalleeExt : MapExt Unit ← registerMapExt `Cleap.Meta.rigidCall
 /-- Skeleton map: public name ↦ skeleton name. -/
 initialize skeletonExt : MapExt Name ← registerMapExt `Cleap.Meta.skeletonExt
 
+/-- Where the typing context of a lifted query came from (R2 of doc/TASK-B1.md). -/
+inductive CtxOrigin where
+  /-- The lifter emitted `q.ctx` for the query. -/
+  | generated
+  /-- The lifter declined to emit a context, for the reason given. -/
+  | declined (why : String)
+  deriving Inhabited, BEq, Repr
+
+/-- The origin of each lifted query's typing context, written by the lifter for every query it
+lifts (`q ↦ origin`). `source` consults it: a declaration that merely has the name `q.ctx` is not
+a generated context. -/
+initialize ctxOriginExt : MapExt CtxOrigin ← registerMapExt `Cleap.Meta.ctxOriginExt
+
+/-- **The reader**, in one read (R4 of doc/TASK-B1.md): the source term of a query and the
+constants of every instance it chose for it (the `CheckedOp` instance of each checked conditional,
+arguments included). The reader lives in `Cleap.Bridge.Extract`, above this module, and installs
+itself here when it is loaded. Until then there is none, and a statement that needs the term is
+refused: a missing reader is never taken for a reading that chose no instance. -/
+initialize sourceReaderHook : IO.Ref (Option (Name → MetaM (Expr × Array Name))) ← IO.mkRef none
+
+/-- **A registration** (R1, R4 of doc/TASK-B1.md): the fixed statement the theorem was checked
+against, and every declaration the capability rests on, collected while that statement was built.
+Its axiom profile is the union over `evidence`. -/
+structure Registration where
+  statement : Expr
+  evidence : Array Name
+  deriving Inhabited
+
+/-- The registration of each registered capability (`q ++ cap ↦ registration`). -/
+initialize registrationExt : MapExt Registration ← registerMapExt `Cleap.Meta.registrationExt
+
 /-- What the generators know about a lifted inductive type. -/
 structure LiftedType where
   /-- The original type. -/

@@ -522,6 +522,14 @@ def connectType (t : Name) (r : RefShape) (ctors : List (Name × Nat)) : Command
   elabCommand (← `(command| instance $(mkIdent (n `instBranchTerm)):ident :
       KicsLean.BranchTerm $LT $TT :=
     KicsLean.Transport.branchTerm $(id `refIso) $(id `valIso) $(id `refHom)))
+  -- The joint meaning without the search classes, and its agreement with the search's (R6 of
+  -- doc/TASK-B1.md).
+  elabCommand (← `(command| instance $(mkIdent (n `instJointSem)):ident :
+      KicsLean.JointSem $LT $TT :=
+    KicsLean.Transport.jointSem $(id `toRef) $(id `ofVal)))
+  elabCommand (← `(command| instance $(mkIdent (n `instLawfulJoint)):ident :
+      KicsLean.LawfulJoint $LT $TT :=
+    KicsLean.Transport.lawfulJoint $(id `refIso) $(id `valIso) $(id `refHom)))
   -- Tier 2 (J5): `Known` by transport, `Embed` from the generated `T.L.embed` (one embedding:
   -- `KicsLean.Embed` is `Cleap.Lifted`'s), with `embed_toRef` linking it to the reference's.
   let kR : Ident ← `(R)
@@ -598,11 +606,11 @@ def connectType (t : Name) (r : RefShape) (ctors : List (Name × Nat)) : Command
   let goodLemmas ← connectGoodness t L r lifted
   let typedLemmas ← connectTyping t L r lifted
   recordGenerated (#[`toRef, `ofRef, `toVal, `ofVal, `refMaps, `instNormalize, `instSemantics,
-    `instApproxOrder, `instUnify, `instKnown, `instEmbed].map n)
+    `instApproxOrder, `instUnify, `instKnown, `instEmbed, `instJointSem].map n)
   recordGeneratedProofs (#[`ofRef_toRef, `toRef_ofRef, `ofVal_toVal, `toVal_ofVal, `refIso,
     `valIso, `instAgrees, `instCompletes, `instLawfulProbe, `narrow_eq, `toRef_narrow,
     `instMonoTarget, `embed_toRef, `instApproxRefl, `instKnownMono, `instMonoSem, `refHom,
-    `instTermTyping, `instBranchTerm].map n ++ monoLemmas)
+    `instTermTyping, `instBranchTerm, `instLawfulJoint].map n ++ monoLemmas)
   modifyEnv fun env => connectionExt.addEntry env (t, {
     ref := r.ref, val := r.val, toRef := n `toRef, ofRef := n `ofRef, refIso := n `refIso,
     valIso := n `valIso, approx := n `Approx, monoLemmas, goodLemmas, typedLemmas })
@@ -614,7 +622,7 @@ def connectionSuffixes : List Name :=
    `instAgrees, `instCompletes, `instLawfulProbe, `narrow_eq, `toRef_narrow, `Approx,
    `approx_refl, `toRef_mono, `ofRef_mono, `instMonoTarget, `narrow_mono, `unify_mono,
    `instKnown, `instEmbed, `embed_toRef, `instApproxRefl, `instKnownMono, `instMonoSem, `refHom,
-   `instTermTyping, `instBranchTerm]
+   `instTermTyping, `instBranchTerm, `instJointSem, `instLawfulJoint]
 
 
 /-! ## Search without proofs: a generated `Normalize` for unconnected types (TASK-3i I6)

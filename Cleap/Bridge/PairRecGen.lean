@@ -272,7 +272,7 @@ theorem mixQM_unpaired : ¬ AtomPaired.SourceLevelA mixQM.ctx mixT AtomPaired.en
 #guard_msgs in #print axioms mixG_toRef
 /-- info: 'Cleap.Bridge.PairRecGen.mixQ_paired' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms mixQ_paired
-/-- info: 'Cleap.Bridge.PairRecGen.mixQM_unpaired' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Cleap.Bridge.PairRecGen.mixQM_unpaired' depends on axioms: [propext] -/
 #guard_msgs in #print axioms mixQM_unpaired
 
 end Cleap.Bridge.PairRecGen

@@ -48,7 +48,7 @@ every theorem against the exception list.
 -/
 
 /--
-info: audit: 1055 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 1054 none, 1 propext + Quot.sound; 1375 generated proofs, structural, executable, profiles: 646 none, 729 propext + Quot.sound
+info: audit: 1061 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 1060 none, 1 propext + Quot.sound; 1381 generated proofs, structural, executable, profiles: 646 none, 735 propext + Quot.sound
 -/
 #guard_msgs in
 #audit_generated

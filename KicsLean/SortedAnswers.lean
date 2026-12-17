@@ -30,10 +30,23 @@ namespace KicsLean
 
 `answersWith`, `answers` and `answers.raw` are in `KicsLean.Answers`. -/
 
-/-- The joint relation is the well-typed existential at the joint meaning. -/
-theorem answersA_iff_with {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β]
-    [Completes α β] [TermTyping α β] [BranchTerm α β] (S : TypingCtx) (P : Program α) (v : β) :
-    answersA S P v ↔ answersWith BranchTerm.semA S P v := Iff.rfl
+/-- The joint relation is the well-typed existential at the search's joint meaning, where the
+search agrees with the joint meaning (`LawfulJoint`; `answersA_iff_with` gives it at
+`JointSem.semA` by definition, step B1). -/
+theorem answersA_iff_branch {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β]
+    [Completes α β] [TermTyping α β] [BranchTerm α β] [JointSem α β] [LawfulJoint α β]
+    (S : TypingCtx) (P : Program α) (v : β) :
+    answersA S P v ↔ answersWith BranchTerm.semA S P v :=
+  answersWith_congr fun _ σ => (LawfulJoint.semA_eq σ _).symm
+
+/-- **Q3 for every lifted type**: without atom guards the binding and joint readings give the
+same answers (step B1, R5). -/
+theorem answers_iff_answersA_of_noAtom {α β : Type} [NonDet α] [Normalize α] [Semantics α β]
+    [Agrees α β] [Completes α β] [TermTyping α β] [BranchTerm α β] [JointSem α β]
+    [LawfulJoint α β] {S : TypingCtx} {P : Program α}
+    (h : ∀ n, BranchTerm.NoAtom (P n Supply.root)) (v : β) : answers S P v ↔ answersA S P v :=
+  answers_iff_answersA_of fun n σ =>
+    (LawfulJoint.semA_eq σ _).symm.trans (BranchTerm.noAtom_semA σ (h n))
 
 /-! ## Contexts of numbers and Booleans -/
 
@@ -493,9 +506,13 @@ theorem wellTyped_ofRoots {S : TypingCtx} (hF : FlatCtx S) {r : Path → GTerm}
 #guard_msgs in #print axioms answers_iff_raw
 /-- info: 'KicsLean.wellTyped_ofRoots' does not depend on any axioms -/
 #guard_msgs in #print axioms wellTyped_ofRoots
-/-- info: 'KicsLean.N.L.answers_iff_answersA' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'KicsLean.answersA_iff_branch' does not depend on any axioms -/
+#guard_msgs in #print axioms answersA_iff_branch
+/-- info: 'KicsLean.answers_iff_answersA_of_noAtom' does not depend on any axioms -/
+#guard_msgs in #print axioms answers_iff_answersA_of_noAtom
+/-- info: 'KicsLean.N.L.answers_iff_answersA' depends on axioms: [propext] -/
 #guard_msgs in #print axioms N.L.answers_iff_answersA
-/-- info: 'KicsLean.Bool.L.answers_iff_answersA' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'KicsLean.Bool.L.answers_iff_answersA' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Bool.L.answers_iff_answersA
 /-- info: 'KicsLean.Transport.conserves' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Transport.conserves

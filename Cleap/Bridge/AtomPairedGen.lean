@@ -392,7 +392,7 @@ theorem SourceLevelA.of_ref {S : KicsLean.TypingCtx} {e : Tm [] .nat} {P : KicsL
     (h : AtomPaired.SourceLevelA S e AtomPaired.encNat fun n s => (P n s).toRef) :
     AtomPaired.SourceLevelA S e AtomPaired.encN P := fun b => by
   have ht := KicsLean.Transport.answersA_iff Cleap.Tests.N.L.refIso Cleap.Tests.N.L.valIso
-    Cleap.Tests.N.L.refHom S P b
+    S P b
   refine (h _).trans ⟨fun hv => ht.mpr ⟨_, hv, Cleap.Tests.N.L.valIso.fwd_bwd b⟩, fun hb => ?_⟩
   obtain ⟨v', hv, rfl⟩ := ht.mp hb
   have e : Cleap.Tests.N.L.toVal (Cleap.Tests.N.L.valIso.fwd v') = v' :=
@@ -547,13 +547,13 @@ theorem letChoiceM_unpaired : ¬ AtomPaired.SourceLevelA letChoiceM.ctx (source%
 /-- info: 'Cleap.Bridge.AtomPairedGen.letChoice_paired_L' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms letChoice_paired_L
 
-/-- info: 'Cleap.Bridge.AtomPairedGen.rep1M_unpaired' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Cleap.Bridge.AtomPairedGen.rep1M_unpaired' does not depend on any axioms -/
 #guard_msgs in #print axioms rep1M_unpaired
 
-/-- info: 'Cleap.Bridge.AtomPairedGen.letChoiceM_unpaired' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Cleap.Bridge.AtomPairedGen.letChoiceM_unpaired' depends on axioms: [propext] -/
 #guard_msgs in #print axioms letChoiceM_unpaired
 
-/-- info: audit: 251 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 250 none, 1 propext + Quot.sound; 407 generated proofs, structural, executable, profiles: 203 none, 204 propext + Quot.sound -/
+/-- info: audit: 253 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 252 none, 1 propext + Quot.sound; 409 generated proofs, structural, executable, profiles: 203 none, 206 propext + Quot.sound -/
 #guard_msgs in
 #audit_generated
 

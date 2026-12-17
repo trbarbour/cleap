@@ -180,20 +180,36 @@ def faithfulOf (β : Expr) : MetaM (Expr × Expr) := do
   checkFaithfulCtors β a inst
   return (inst, a)
 
-/-- The source term of the query `q`: `source% q`, elaborated through its syntax kind, so this
-module needs no import of the bridge's reader. -/
-def sourceTermOf (q : Name) : MetaM Expr := do
-  let stx := Syntax.node .none `Cleap.Bridge.Extract.sourceTerm #[Syntax.atom .none "source% ", mkIdent q]
-  let e ← (Term.elabTerm stx none <* Term.synthesizeSyntheticMVarsNoPostponing).run'
-  instantiateMVars e
+/-- The constants of an instantiated instance term, arguments included, without repeats (R4 of
+doc/TASK-B1.md): the declaration of an instance function can't tell which arguments a use
+supplied. An instance with an unassigned variable is refused: its dependencies are not known. -/
+def instanceConsts (what : String) (i : Expr) : MetaM (Array Name) := do
+  let i ← instantiateMVars i
+  if i.hasMVar then
+    throwError "logic: the {what} is not fully determined:{indentExpr i}\nso its dependencies are not known"
+  let mut acc : Array Name := #[]
+  for c in i.getUsedConstants do
+    unless acc.contains c do acc := acc.push c
+  return acc
 
-/-- The fixed statement of a capability for the program `P` of the query `q` (K1). `exact` is
-derived, never registered. -/
-def statementOf (c : Capability) (q : Name) (P : Expr) : MetaM Expr := do
+/-- One read of the source term of `q`, with the constants of the instances the reader chose
+(`sourceReaderHook`). Refused when no reader is loaded, and when the read fails, with its
+cause. -/
+def readSourceOf (q : Name) : MetaM (Expr × Array Name) := do
+  let some read ← sourceReaderHook.get
+    | throwError "logic: no source reader is loaded (import `Cleap.Bridge.Extract`), so the source term of `{q}` and the instances it uses can't be read"
+  read q
+
+/-- The fixed statement of a capability for the program `P` of the query `q` (K1), with the
+evidence collected while building it (R4 of doc/TASK-B1.md): for `source` and `sourceRaw`, the
+constants of the whole `Faithful` instance and of the instances the reader chose, from the same
+read that gives the statement its term. `exact` is derived, never registered. -/
+def statementOf (c : Capability) (q : Name) (P : Expr) : MetaM (Expr × Array Name) := do
   match c with
-  | .iterates => mkAppM ``KicsLean.Capability.Iterates #[P]
-  | .good => mkAppM ``KicsLean.Capability.GoodAtEveryFuel #[P]
+  | .iterates => return (← mkAppM ``KicsLean.Capability.Iterates #[P], #[])
+  | .good => return (← mkAppM ``KicsLean.Capability.GoodAtEveryFuel #[P], #[])
   | .source | .sourceRaw | .paired =>
+    let mut ev : Array Name := #[]
     let kn := if c == .source then `Cleap.Bridge.SourceLevel else `Cleap.Bridge.SourceLevelRaw
     unless (← getEnv).contains kn do
       throwError "logic: the capability `{c.name}` needs `{kn}` (import the bridge)"
@@ -206,9 +222,17 @@ def statementOf (c : Capability) (q : Name) (P : Expr) : MetaM Expr := do
     let o := if c == .source then 1 else 0
     if c == .source then
       -- Step N2: the context is the generated one.
+      -- R2 of doc/TASK-B1.md: the lifter's record says the context is generated; a declaration
+      -- that only has the name `q.ctx` is not taken for it.
       let ctx := q ++ `ctx
+      match (ctxOriginExt.getState (← getEnv)).find? q with
+      | some .generated => pure ()
+      | some (.declined why) =>
+        throwError "logic: `{q}` has no generated typing context: the lifter declined to emit one ({why}), so `source` (answers over well-typed valuations, step N2) cannot be stated for it; the raw claim is `sourceRaw`"
+      | none =>
+        throwError "logic: `{q}` has no generated typing context: the lifter recorded none for it, so `source` (answers over well-typed valuations, step N2) cannot be stated for it; the raw claim is `sourceRaw`"
       unless (← getEnv).contains ctx do
-        throwError "logic: `{q}` has no generated typing context `{ctx}`, so `source` (answers over well-typed valuations, step N2) cannot be stated for it; the raw claim is `sourceRaw`"
+        throwError "logic: internal error, the lifter recorded a typing context for `{q}` but `{ctx}` is missing"
       unless ← isDefEq xs[4]! (mkConst ctx) do
         throwError "logic: internal error, cannot fix the typing context"
       -- D39 (step N2d; Tim's decision of 17 December): the program needs typedness evidence,
@@ -237,18 +261,55 @@ def statementOf (c : Capability) (q : Name) (P : Expr) : MetaM Expr := do
         throwError "logic: the faithful encoding of{indentExpr β}\nis not at the source type of the query"
       unless ← isDefEq xs[5 + o]! (mkApp3 (mkConst `Cleap.Bridge.Faithful.enc) β a inst) do
         throwError "logic: internal error, cannot fix the encoding"
-      let e ← sourceTermOf q
+      -- R4: the whole instance, arguments included: registration attests its laws.
+      ev := ev ++ (← instanceConsts "faithful encoding's instance" inst)
+      -- The term and the reader's instances come from one read; a failed read refuses.
+      let (e, choices) ← readSourceOf q
       unless ← isDefEq xs[4 + o]! e do
         throwError "logic: the source term of `{q}` is not at the source type of its encoding"
+      for n in choices do
+        unless ev.contains n do ev := ev.push n
     -- `paired`: the term and the encoding are read off the theorem (G3), over raw answers.
-    instantiateMVars (mkAppN k xs)
+    return (← instantiateMVars (mkAppN k xs), ev)
   | .exact => throwError "logic: `exact` is derived from `iterates` and `good`; register those"
+
+/-- The constants a conservation proof `hS` is built from: its head and the heads of its explicit
+proof arguments that are constants (`answers_iff_raw_of_noData e1b_noData _` gives both). -/
+def conservationOf (hS : Expr) : MetaM (Array Name) := do
+  let some h := hS.getAppFn.consumeMData.constName? | return #[]
+  let mut out : Array Name := #[h]
+  let mut ty ← inferType (mkConst h ((← getConstInfo h).levelParams.map Level.param))
+  for x in hS.getAppArgs do
+    let ty' ← whnf ty
+    let .forallE _ _ b bi := ty' | break
+    if bi.isExplicit && (← isProof x) then
+      if let some c := x.getAppFn.consumeMData.constName? then
+        unless out.contains c do out := out.push c
+    ty := b.instantiate1 x
+  return out
+
+/-- **The evidence of a registration** (R4 of doc/TASK-B1.md): the theorem, then what building
+the statement collected (`fromStatement`: the `Faithful` instance and the reader's instances),
+then for `source` the typing proof `q.typed` and, when the proof is `SourceLevel.of_raw hS h`,
+the conservation theorem. -/
+def evidenceOf (thm q : Name) (c : Capability) (fromStatement : Array Name) :
+    MetaM (Array Name) := do
+  let mut ev : Array Name := #[thm]
+  let push (ev : Array Name) (n : Name) : Array Name := if ev.contains n then ev else ev.push n
+  for n in fromStatement do ev := push ev n
+  if c == .source then
+    ev := push ev (q ++ `typed)
+    if let some v := ((← getEnv).find? thm).bind (·.value?) then
+      let v := v.consumeMData
+      if v.isAppOfArity `Cleap.Bridge.SourceLevel.of_raw 10 then
+        for n in ← conservationOf v.getAppArgs[8]! do ev := push ev n
+  return ev
 
 /-- Checks that `thm` proves the capability `c` of `q`, and registers it (K2). -/
 def registerCapability (thm q : Name) (c : Capability) : MetaM Unit := do
   let some P ← programOf q
     | throwError "logic: `{q}` has parameters, so it has no program to state `{c.name}` of"
-  let stmt ← statementOf c q P
+  let (stmt, fromStatement) ← statementOf c q P
   let ty ← inferType (mkConst thm ((← getConstInfo thm).levelParams.map Level.param))
   unless ← isDefEq ty stmt do
     if c == .sourceRaw then
@@ -256,7 +317,9 @@ def registerCapability (thm q : Name) (c : Capability) : MetaM Unit := do
     if c == .source then
       throwError "logic: `{thm}` does not state the capability `source` of `{q}`: the statement is fixed, with the context `{q}.ctx`, the term `source% {q}` and the registered encoding (doc/TASK-S3.md, G1; step N2); expected{indentExpr stmt}\nA theorem about another term or encoding registers as `paired`; an equivalence with `source% {q}` gives the fixed statement (`Cleap.Bridge.SourceLevel.of_obs_iff`)."
     throwError "logic: `{thm}` does not state the capability `{c.name}` of `{q}`; expected{indentExpr stmt}"
+  let ev ← evidenceOf thm q c fromStatement
   modifyEnv fun env => capabilityExt.addEntry env (c.key q, thm)
+  modifyEnv fun env => registrationExt.addEntry env (c.key q, { statement := stmt, evidence := ev })
 
 syntax (name := logic_capability) "logic_capability " ident ident : attr
 
@@ -317,8 +380,12 @@ def capabilities (q : Name) : MetaM (List (Capability × Outcome)) := do
   let l ← liftOf q
   let prog ← programOf q
   let (paramOk, paramGood) ← if prog.isNone then paramBundle q l else pure (false, false)
+  -- A registration without its stored record is an internal error, never the theorem alone.
   let registered (c : Capability) : Option Outcome :=
-    (findIn capabilityExt env (c.key q)).map fun t => .proved s!"{t} (registered)" #[t]
+    (findIn capabilityExt env (c.key q)).map fun t =>
+      match findIn registrationExt env (c.key q) with
+      | some r => .proved s!"{t} (registered)" r.evidence
+      | none => .internalError s!"{t} is registered, but its evidence record is missing"
   -- A bundle counts only if it is a `Refining` program whose run is this query's program: a
   -- user declaration that merely has the name `q.R` is no evidence (Codex on PR 45).
   let bundleOk ← match prog with
@@ -349,7 +416,7 @@ def capabilities (q : Name) : MetaM (List (Capability × Outcome)) := do
     | some P =>
       if env.contains (q ++ `good) then
         try
-          let stmt ← statementOf .good q P
+          let (stmt, _) ← statementOf .good q P
           isDefEq (← inferType (mkConst (q ++ `good))) stmt
         catch _ => pure false
       else pure false
@@ -451,5 +518,29 @@ elab "#logic_outcomes " id:ident : command => do
   let q := l.getPrefix
   let rows ← liftTermElabM <| capabilities q
   logInfo m!"{q}: {", ".intercalate (rows.map fun (c, o) => s!"{c.name} {o.kind}")}"
+
+/-- `#logic_record q`: the record of the query `q` (R1 of doc/TASK-B1.md): its program, the origin
+of its typing context, and for each registered capability its theorem, its evidence and the
+axiom profile of the evidence taken together (R4). The statement each theorem was checked against
+is stored with its evidence (`registrationExt`); a registration without that record is shown as
+incomplete, with no profile. -/
+elab "#logic_record " id:ident : command => do
+  let l ← liftTermElabM <| realizeGlobalConstNoOverloadWithInfo (mkIdentFrom id (id.getId ++ `L))
+  let q := l.getPrefix
+  let env ← getEnv
+  let origin := match findIn ctxOriginExt env q with
+    | some .generated => s!"generated ({q ++ `ctx})"
+    | some (.declined why) => s!"none: the lifter declined ({why})"
+    | none => "none recorded"
+  let caps := [Capability.iterates, .good, .source, .sourceRaw, .paired]
+  let lines ← runAudit <| caps.filterMapM fun c => do
+    let some thm := findIn capabilityExt env (c.key q) | return none
+    let some r := findIn registrationExt env (c.key q)
+      | return some s!"\n  {c.name}: {thm}; evidence: missing (incomplete record); no profile"
+    let ev := r.evidence
+    let mut axs : Array Name := #[]
+    for e in ev do axs := unionNames axs (← runAxioms (axiomsOf env e))
+    return some s!"\n  {c.name}: {thm}; evidence: {ev.toList}; axioms: {(Profile.ofAxioms axs).name}"
+  logInfo m!"{q}: program {l}; typing context: {origin}{String.join lines}"
 
 end Cleap.Meta
