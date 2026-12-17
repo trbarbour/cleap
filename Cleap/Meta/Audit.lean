@@ -156,20 +156,28 @@ walk in progress, the result is final and equals a fresh walk's (Q1 of doc/TASK-
 def axiomsOf (env : Environment) (n : Name) : StateM AxiomMemo (Array Name) :=
   return (← axiomsWalk env n).1
 
-/-- A dependency path from `n` to the axiom `ax`, both included: at each step, the first used
-constant (in name order) that still depends on `ax`. Runs after `axiomsOf n`, so the memo
-holds every constant met. Constants already on the path are skipped: an inductive and its
-constructors mention each other (the typing predicates of step N2d). -/
-partial def pathTo (env : Environment) (n ax : Name) (seen : NameSet := {}) :
-    StateM AxiomMemo (List Name) := do
-  if n == ax then return [ax]
-  let some ci := env.find? n | return [n]
-  let seen := seen.insert n
+/-- A depth-first search for a dependency path from `n` to `ax`, trying used constants in name
+order and only those that depend on `ax`. `visited` holds every constant already tried, on any
+branch, so each is entered at most once; a branch that cannot reach `ax` without a visited
+constant is abandoned and the next one tried. -/
+partial def pathSearch (env : Environment) (n ax : Name) :
+    StateT NameSet (StateM AxiomMemo) (Option (List Name)) := do
+  if n == ax then return some [ax]
+  let some ci := env.find? n | return none
+  modify (·.insert n)
   let used := ci.getUsedConstantsAsSet.toList.toArray.qsort Name.lt
   for c in used do
-    if !seen.contains c && (← axiomsOf env c).contains ax then
-      return n :: (← pathTo env c ax seen)
-  return [n]
+    if (← get).contains c then continue
+    unless (← (axiomsOf env c : StateM AxiomMemo _)).contains ax do continue
+    if let some p ← pathSearch env c ax then return some (n :: p)
+  return none
+
+/-- A dependency path from `n` to the axiom `ax`, both included: the first in the depth-first
+order of `pathSearch`. An inductive type and its constructors mention each other (the typing
+predicates of step N2d), so a branch may lead back into the path; the search backtracks there
+(Codex on PR 98). `[n]` if no path is found, which `axiomsOf` rules out for its own axioms. -/
+def pathTo (env : Environment) (n ax : Name) : StateM AxiomMemo (List Name) := do
+  return (← (pathSearch env n ax).run' {}).getD [n]
 
 /-- The axioms of `n`, each with a dependency path (check 3). -/
 def axiomReport (env : Environment) (n : Name) :

@@ -39,6 +39,21 @@ def walks (env : Environment) : List (List Name) :=
 open Lean in
 #eval show CoreM Unit from do logInfo (toString (walks (← getEnv)))
 
+-- The dependency paths reach the axiom from both members of the cycle: from `A`, the search
+-- tries `A.mk` first (name order), whose only route back is through `A`, so it backtracks
+-- (Codex on PR 98).
+/--
+info: Cleap.Tests.AuditCycle.A: profile beyond the permitted axioms
+  Cleap.Tests.AuditCycle.bad: Cleap.Tests.AuditCycle.A → Cleap.Tests.AuditCycle.Tbad → Cleap.Tests.AuditCycle.bad
+-/
+#guard_msgs in #audit_report A
+
+/--
+info: Cleap.Tests.AuditCycle.A.mk: profile beyond the permitted axioms
+  Cleap.Tests.AuditCycle.bad: Cleap.Tests.AuditCycle.A.mk → Cleap.Tests.AuditCycle.A → Cleap.Tests.AuditCycle.Tbad → Cleap.Tests.AuditCycle.bad
+-/
+#guard_msgs in #audit_report A.mk
+
 /-- info: audit cycles: [Cleap.Tests.AuditCycle.A, Cleap.Tests.AuditCycle.A.mk]; the shared memo equals fresh walks in both orders -/
 #guard_msgs in
 #audit_cycles_on A
