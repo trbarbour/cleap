@@ -943,3 +943,16 @@ This round ports L24 into the design doc, adds Q26, answers Q24 for typed and sc
 | D14 cap | A cap belongs in the contract of a fee policy (REPORT-K2) | The half-share policy delivers with no cap (L24) | **Retain** the cap as sufficient and optional |
 | D32 hand context | A hand route might be stated simply | There is no specification of "the" context apart from the lifter's walk | **Close** the route |
 
+## 50. Step U1 (TASK-U1.md): a theorem about a run: indexed rounds, one derivation, the returned model
+
+Complete (U1.0 to U1.5); `doc/reports/REPORT-U1.md`. One hypothesis of N3 is not discharged for a generated query: the common branching bound (REPORT-U1 F3).
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| U1.0: the fixed-radius control, for every credit: a reference solver of radius `r` returns only models in `[-r, r]` (Z2); an unbuilt store is unresolved at every credit, a pair-typed atom refused with its reason (Z3) | D40, L19, I9 | `solveW_model_proposed`, `refSolverC_model_le`, `leafLabel_unbuilt` (`KicsLean/IndexedRounds.lean`); `z2_label`, `z2_unwitnessed`, `z2_stream` (`Cleap/Tests/IndexedRounds.lean`); `z3_rounds`, `z3_label` (`Cleap/Tests/RunTheorem.lean`) |
+| U1.1: indexed rounds, the schedule selects the solver; the fixed solver is the constant case (N1); the stream tags index and fuel (Z4) | D40, I1, I2, I3 | `ISchedule`, `refSchedule`, `IRounds`, `searchIStages`, `searchIStages_const`, `searchIStages_witness`, `searchIStages_present`; `z4_stream`, `z4_forget` |
+| U1.2: the threshold without a term (N2); the run theorem, one derivation carried through refinement (N3); a growing sibling (Z1) and `sib` (Z6) | L19, Q20, L24, I4, I5, I6 | `schedule_threshold` (`KicsLean/Schedule.lean`); `JDerivation.refine`, `run_witnessed`; `z_run`, `z_stages`, `z_branching`; `sib_run` |
+| U1.3: the witness stream, stopping off (N4) and on (N5, Z5) | L19, I7 | `run_stream`, `run_stream_stop`, `searchIStages_of_round`, `searchIStages_of_round_stop`, `searchIStages_last`; `sib_stream`, `z_stream_8`, `z5_run` |
+| U1.4: the returned model (N6); the two-model control (N7) | D36, L17, I8 | `ModelCert`, `branch_witnessed_model`, `searchP_witnessed_model`; `two_certificate` |
+| U1.5: a generated query with an atom and a recursive sibling (Z7) | L19, L15 | `z7_run` (branching bound a hypothesis), `z7_typed` (by hand), `instLawfulBProbeN` (by hand), `z7_stages` (`Cleap/Tests/RunGenerated.lean`) |
+
