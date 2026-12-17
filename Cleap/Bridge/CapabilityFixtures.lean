@@ -35,12 +35,12 @@ theorem e2b_answers (b : Bit) : KicsLean.answersRaw e2b.L b :=
 def constEnc : Bit → Val .bit := fun _ => .zero
 
 /-- **C2, true.** The term `zero` with the constant encoding pairs with `e2b`. -/
-theorem c2_true : SourceLevel (Tm.zero : Tm [] .bit) constEnc e2b.L :=
+theorem c2_true : SourceLevelRaw (Tm.zero : Tm [] .bit) constEnc e2b.L :=
   fun b => ⟨fun _ => e2b_answers b, fun _ => ⟨.zero, .zero⟩⟩
 
 /--
-error: logic: `Cleap.Bridge.CapabilityFixtures.c2_true` does not state the capability `source` of `Cleap.Bridge.e2b`: the statement is fixed, with the term `source% Cleap.Bridge.e2b` and the registered encoding (doc/TASK-S3.md, G1); expected
-  SourceLevel
+error: logic: `Cleap.Bridge.CapabilityFixtures.c2_true` does not state the capability `source` of `Cleap.Bridge.e2b`: the statement is fixed, with the context `Cleap.Bridge.e2b.ctx`, the term `source% Cleap.Bridge.e2b` and the registered encoding (doc/TASK-S3.md, G1; step N2); expected
+  SourceLevel e2b.ctx
     ((Tm.zero.choice Tm.one).caseBit ((Tm.zero.choice Tm.one).caseBit Tm.zero Tm.one)
       ((Tm.zero.choice Tm.one).caseBit Tm.one Tm.zero))
     Faithful.enc e2b.L
@@ -61,12 +61,12 @@ theorem coin_obs (v : Val .bit) : Obs (Tm.coin : Tm [] .bit) v ↔ v = .zero ∨
     · exact ⟨.one, .choiceR .one⟩
 
 /-- **C3, true.** `coin` pairs with `e2b` under the registered encoding. -/
-theorem c3_true : SourceLevel (Tm.coin : Tm [] .bit) Faithful.enc e2b.L :=
+theorem c3_true : SourceLevelRaw (Tm.coin : Tm [] .bit) Faithful.enc e2b.L :=
   fun b => ((coin_obs _).trans (Source.Examples.e2b_obs _).symm).trans (p2 b)
 
 /--
-error: logic: `Cleap.Bridge.CapabilityFixtures.c3_true` does not state the capability `source` of `Cleap.Bridge.e2b`: the statement is fixed, with the term `source% Cleap.Bridge.e2b` and the registered encoding (doc/TASK-S3.md, G1); expected
-  SourceLevel
+error: logic: `Cleap.Bridge.CapabilityFixtures.c3_true` does not state the capability `source` of `Cleap.Bridge.e2b`: the statement is fixed, with the context `Cleap.Bridge.e2b.ctx`, the term `source% Cleap.Bridge.e2b` and the registered encoding (doc/TASK-S3.md, G1; step N2); expected
+  SourceLevel e2b.ctx
     ((Tm.zero.choice Tm.one).caseBit ((Tm.zero.choice Tm.one).caseBit Tm.zero Tm.one)
       ((Tm.zero.choice Tm.one).caseBit Tm.one Tm.zero))
     Faithful.enc e2b.L
@@ -81,8 +81,9 @@ theorem coin_equiv (v : Val .bit) : Obs (Tm.coin : Tm [] .bit) v ↔ Obs (source
 
 /-- **C3, accepted with the equivalence (G3).** -/
 @[logic_capability e2b source]
-theorem c3_source : SourceLevel (source% e2b) Faithful.enc e2b.L :=
-  SourceLevel.of_obs_iff coin_equiv c3_true
+theorem c3_source : SourceLevel e2b.ctx (source% e2b) Faithful.enc e2b.L :=
+  SourceLevel.of_obs_iff coin_equiv
+    (SourceLevel.of_raw (KicsLean.answers_iff_raw_of_noData e2b_noData _) c3_true)
 
 /-! ## C5: the swapped encoding -/
 
@@ -107,14 +108,14 @@ theorem swapEnc_not_preserves : ¬ Preserves .bit ((Bit.zero, Bit.one) : Ctors B
   fun h => nomatch h.1
 
 /-- **C5, true.** `e2b` is symmetric, so it pairs with the swap. -/
-theorem c5_true : SourceLevel (source% e2b) swapEnc e2b.L := by
+theorem c5_true : SourceLevelRaw (source% e2b) swapEnc e2b.L := by
   intro b
   rw [ExtractTests.x1_e2b, Source.Examples.e2b_obs]
   exact iff_of_true (by cases b <;> simp [swapEnc]) (e2b_answers b)
 
 /--
-error: logic: `Cleap.Bridge.CapabilityFixtures.c5_true` does not state the capability `source` of `Cleap.Bridge.e2b`: the statement is fixed, with the term `source% Cleap.Bridge.e2b` and the registered encoding (doc/TASK-S3.md, G1); expected
-  SourceLevel
+error: logic: `Cleap.Bridge.CapabilityFixtures.c5_true` does not state the capability `source` of `Cleap.Bridge.e2b`: the statement is fixed, with the context `Cleap.Bridge.e2b.ctx`, the term `source% Cleap.Bridge.e2b` and the registered encoding (doc/TASK-S3.md, G1; step N2); expected
+  SourceLevel e2b.ctx
     ((Tm.zero.choice Tm.one).caseBit ((Tm.zero.choice Tm.one).caseBit Tm.zero Tm.one)
       ((Tm.zero.choice Tm.one).caseBit Tm.one Tm.zero))
     Faithful.enc e2b.L

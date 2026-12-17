@@ -1,16 +1,20 @@
 import Cleap.Bridge.Faithful
 import Cleap.Source.Semantics
-import KicsLean.Meaning
+import KicsLean.Answers
 
 /-!
 # Cleap.Bridge.Statement: the statement of the capability `source` (steps E1 and S3)
 
-doc/TASK-E1.md, E1.0; doc/TASK-S3.md, G1 and G3. `SourceLevel e enc P` says that the source
-term `e` observes exactly the encoded answers of the program `P` (S2's V3).
+doc/TASK-E1.md, E1.0; doc/TASK-S3.md, G1 and G3. `SourceLevel S e enc P` says that the source
+term `e` observes exactly the encoded answers of the program `P` under the sort context `S`:
+its answers over coherent valuations sorted by `S` (S2's V3; step N2, doc/REVIEW-63-79.md §1).
+`SourceLevelRaw e enc P` is the same over all coherent valuations (`KicsLean.answersRaw`); the
+two agree when `P` is typed by a context of numbers and Booleans (`SourceLevel.of_raw`).
 
 **What `source` certifies (G1).** Registration (`Cleap.Meta.statementOf`) fixes every argument:
-`e` is `source% q`, the term the reader extracts from `q`'s declaration, and `enc` is
-`Faithful.enc` of the registered encoding of `q`'s result type. A theorem about another term or
+`S` is `q.ctx`, the generated sort context of `q` (step N1), `e` is `source% q`, the term the
+reader extracts from `q`'s declaration, and `enc` is `Faithful.enc` of the registered encoding
+of `q`'s result type. A theorem about another term or
 another encoding registers only as `paired` (with a supplied specification), and
 `#logic_capabilities` prints the term and the encoding.
 
@@ -18,7 +22,7 @@ another encoding registers only as `paired` (with a supplied specification), and
 turns a pairing with `e` and the registered encoding into the fixed statement
 (`SourceLevel.of_obs_iff`); the result then registers as `source`.
 
-This module imports only the source layer and the runtime's meaning (`KicsLean.Meaning`), so
+This module imports only the source layer and the runtime's meaning (`KicsLean.Answers`), so
 both the bit-valued queries of `Cleap.Bridge.Target` and the open queries of the tests can use
 it.
 -/
@@ -27,22 +31,55 @@ namespace Cleap.Bridge
 
 open Cleap.Source (Obs Val Ty Tm)
 
-/-- **Capability `source`.** `e` observes exactly the encoded answers of `P`. -/
-def SourceLevel {α β : Type} [KicsLean.Semantics α β] {a : Ty} (e : Tm [] a) (enc : β → Val a)
-    (P : KicsLean.Program α) : Prop :=
+/-- **Capability `source`** (step N2). `e` observes exactly the encoded answers of `P` under
+the sort context `S`. -/
+def SourceLevel {α β : Type} [KicsLean.Semantics α β] {a : Ty} (S : KicsLean.SortCtx)
+    (e : Tm [] a) (enc : β → Val a) (P : KicsLean.Program α) : Prop :=
+  ∀ b, Obs e (enc b) ↔ KicsLean.answers S P b
+
+/-- **The unsorted pairing.** `e` observes exactly the encoded answers of `P` over all coherent
+valuations (the statement of `source` before step N2; the capability `paired`). -/
+def SourceLevelRaw {α β : Type} [KicsLean.Semantics α β] {a : Ty} (e : Tm [] a)
+    (enc : β → Val a) (P : KicsLean.Program α) : Prop :=
   ∀ b, Obs e (enc b) ↔ KicsLean.answersRaw P b
+
+/-- An unsorted pairing gives the sorted one when the two relations agree. -/
+theorem SourceLevel.of_raw {α β : Type} [KicsLean.Semantics α β] {a : Ty} {S : KicsLean.SortCtx}
+    {e : Tm [] a} {enc : β → Val a} {P : KicsLean.Program α}
+    (hS : ∀ b, KicsLean.answers S P b ↔ KicsLean.answersRaw P b) (h : SourceLevelRaw e enc P) :
+    SourceLevel S e enc P :=
+  fun b => (h b).trans (hS b).symm
 
 /-- **G3, the explicit route.** Two source terms with the same observations pair with the same
 programs. -/
-theorem SourceLevel.of_obs_iff {α β : Type} [KicsLean.Semantics α β] {a : Ty} {e e' : Tm [] a}
+theorem SourceLevel.of_obs_iff {α β : Type} [KicsLean.Semantics α β] {a : Ty}
+    {S : KicsLean.SortCtx} {e e' : Tm [] a} {enc : β → Val a} {P : KicsLean.Program α}
+    (h : ∀ v, Obs e v ↔ Obs e' v) (hp : SourceLevel S e enc P) : SourceLevel S e' enc P :=
+  fun b => (h (enc b)).symm.trans (hp b)
+
+/-- G3 for the unsorted pairing. -/
+theorem SourceLevelRaw.of_obs_iff {α β : Type} [KicsLean.Semantics α β] {a : Ty} {e e' : Tm [] a}
     {enc : β → Val a} {P : KicsLean.Program α} (h : ∀ v, Obs e v ↔ Obs e' v)
-    (hp : SourceLevel e enc P) : SourceLevel e' enc P :=
+    (hp : SourceLevelRaw e enc P) : SourceLevelRaw e' enc P :=
   fun b => (h (enc b)).symm.trans (hp b)
 
 /-- With a faithful encoding, `SourceLevel` determines every observation: a total source value
 is an observation iff it encodes an answer. -/
 theorem SourceLevel.obs_iff {α β : Type} [KicsLean.Semantics α β] {a : Ty} [inst : Faithful β a]
-    {e : Tm [] a} {P : KicsLean.Program α} (h : SourceLevel e Faithful.enc P) (v : Val a) :
+    {S : KicsLean.SortCtx} {e : Tm [] a} {P : KicsLean.Program α}
+    (h : SourceLevel S e Faithful.enc P) (v : Val a) :
+    Obs e v ↔ ∃ b, Faithful.enc b = v ∧ KicsLean.answers S P b := by
+  constructor
+  · intro hv
+    obtain ⟨b, rfl⟩ := inst.onto hv.1
+    exact ⟨b, rfl, (h b).mp hv⟩
+  · rintro ⟨b, rfl, hb⟩
+    exact (h b).mpr hb
+
+/-- `SourceLevel.obs_iff` for the unsorted pairing. -/
+theorem SourceLevelRaw.obs_iff {α β : Type} [KicsLean.Semantics α β] {a : Ty}
+    [inst : Faithful β a] {e : Tm [] a} {P : KicsLean.Program α}
+    (h : SourceLevelRaw e Faithful.enc P) (v : Val a) :
     Obs e v ↔ ∃ b, Faithful.enc b = v ∧ KicsLean.answersRaw P b := by
   constructor
   · intro hv

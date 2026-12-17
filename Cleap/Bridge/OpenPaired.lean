@@ -117,19 +117,35 @@ theorem encN_succ_iff (b : N) : (∃ w, Total w ∧ encN b = .succ w) ↔ ∃ n,
 
 /-- **B1.** -/
 @[logic_capability Cleap.Tests.OpenAnswer.positive source]
-theorem b1 : SourceLevel (source% positive) Faithful.enc positive.R.run := by
+theorem b1 : SourceLevel positive.ctx (source% positive) Faithful.enc positive.R.run := by
+  intro b
+  rw [x1_positive, u4_obs, OpenAnswer.sorted_answers_iff]
+  exact encN_succ_iff b
+
+/-- B1 over raw answers, registered as the unsorted claim `sourceRaw` (step N2). -/
+@[logic_capability Cleap.Tests.OpenAnswer.positive sourceRaw]
+theorem b1_raw : SourceLevelRaw (source% positive) Faithful.enc positive.R.run := by
   intro b
   rw [x1_positive, u4_obs, OpenAnswer.answers_iff]
   exact encN_succ_iff b
+
+/-- A query that applies a function value has no generated sort context (step N1). -/
+@[logic] def lamQ : N := let f : N → N := fun _ => (free : N); f N.zero
+
+-- So `source` cannot be stated for it (step N2); the unsorted claim is `sourceRaw`.
+/-- error: logic: `Cleap.Bridge.OpenPaired.lamQ` has no generated sort context `Cleap.Bridge.OpenPaired.lamQ.ctx`, so `source` (answers over sorted valuations, step N2) cannot be stated for it; the unsorted claim is `sourceRaw` -/
+#guard_msgs in
+@[logic_capability lamQ source]
+theorem lamQ_true : True := trivial
 
 /-! ## B2: `cyclic` -/
 
 /-- **B2.** Both sides are empty. -/
 @[logic_capability Cleap.Tests.OpenAnswer.cyclic source]
-theorem b2 : SourceLevel (source% cyclic) Faithful.enc cyclic.R.run := by
+theorem b2 : SourceLevel cyclic.ctx (source% cyclic) Faithful.enc cyclic.R.run := by
   intro b
   rw [x1_cyclic]
-  exact iff_of_false (u5_obs _) (OpenAnswer.cyclic_no_answer b)
+  exact iff_of_false (u5_obs _) fun h => OpenAnswer.cyclic_no_answer b h.raw
 
 /-! ## B3: U6 as a query -/
 
@@ -166,10 +182,10 @@ theorem u6q_no_answer (v : N) : ¬ KicsLean.answersRaw u6q.L v := by
 
 /-- **B3.** The pairing holds: both sides are empty. -/
 @[logic_capability u6q source]
-theorem b3 : SourceLevel (source% u6q) Faithful.enc u6q.L := by
+theorem b3 : SourceLevel u6q.ctx (source% u6q) Faithful.enc u6q.L := by
   intro b
   rw [x1_u6q]
-  exact iff_of_false (u6_obs _) (u6q_no_answer b)
+  exact iff_of_false (u6_obs _) fun h => u6q_no_answer b h.raw
 
 /-! ## M4: the mutant whose result is a fresh unknown -/
 
@@ -188,10 +204,33 @@ theorem positiveM_answers_zero : KicsLean.answersRaw positiveM.L N.zero := by
   refine ⟨0, σM, σM_coherent, ?_⟩
   decide +kernel
 
+/-- The witness is sorted by the mutant's generated context (every root a number). -/
+theorem σM_sorted : KicsLean.Sorted positiveM.ctx σM := by
+  have hF : KicsLean.FlatCtx positiveM.ctx := by
+    intro p a b h
+    simp only [positiveM.ctx, positiveM.ctxR] at h
+    repeat (first | (split at h) | cases h)
+  refine KicsLean.sorted_ofRoots hF fun p s h => ?_
+  simp only [positiveM.ctx, positiveM.ctxR] at h
+  repeat (first | (split at h) | (cases h; split <;> exact OpenAnswer.num_hasSort _) | cases h)
+
+/-- **M4, sorted.** The mutant answers `zero` under its own context too, so it does not pair
+with `source% positive` under the sorted statement either. -/
+theorem m4_sorted : KicsLean.answers positiveM.ctx positiveM.L N.zero ∧
+    ¬ SourceLevel positiveM.ctx (source% positive) Faithful.enc positiveM.L := by
+  have hz : KicsLean.answers positiveM.ctx positiveM.L N.zero :=
+    ⟨0, σM, σM_coherent, σM_sorted, by decide +kernel⟩
+  refine ⟨hz, fun h => ?_⟩
+  have hn : ¬ Obs (source% positive) (Faithful.enc N.zero) := by
+    rw [x1_positive, u4_obs]
+    rintro ⟨_, _, h⟩
+    cases h
+  exact hn ((h N.zero).mpr hz)
+
 /-- **M4.** The mutant answers `zero`, which the source of `positive` excludes, so the mutant
 does not pair with `source% positive` under the registered encoding. -/
 theorem m4 : KicsLean.answersRaw positiveM.L N.zero ∧ ¬ Obs (source% positive) (Faithful.enc N.zero) ∧
-    ¬ SourceLevel (source% positive) Faithful.enc positiveM.L := by
+    ¬ SourceLevelRaw (source% positive) Faithful.enc positiveM.L := by
   have hn : ¬ Obs (source% positive) (Faithful.enc N.zero) := by
     rw [x1_positive, u4_obs]
     rintro ⟨_, _, h⟩
@@ -201,7 +240,7 @@ theorem m4 : KicsLean.answersRaw positiveM.L N.zero ∧ ¬ Obs (source% positive
 /-! ## Capabilities -/
 
 /--
-info: Cleap.Tests.OpenAnswer.positive: iterates proved, good proved, exact proved, source proved
+info: Cleap.Tests.OpenAnswer.positive: iterates proved, good proved, exact proved, source proved, sourceRaw proved
 -/
 #guard_msgs in #logic_outcomes Cleap.Tests.OpenAnswer.positive
 

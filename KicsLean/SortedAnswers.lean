@@ -1,26 +1,24 @@
 import KicsLean.AtomGuard
 import KicsLean.Equality
+import KicsLean.Answers
 
 /-!
-# KicsLean.SortedAnswers: answers under sorted valuations (step N2a)
+# KicsLean.SortedAnswers: sorted and raw answers agree on typed programs (steps N2a, N2c)
 
-doc/REVIEW-63-79.md §1, doc/reports/REPORT-N2.md. The public meaning of a typed query is to
-range over valuations that are **coherent and sorted** by the query's context. This module adds
-that relation beside the raw one, with no change to any existing statement:
+doc/REVIEW-63-79.md §1, doc/reports/REPORT-N2.md. The public meaning of a typed query,
+`answers S P v` (`KicsLean.Answers`), ranges over valuations that are **coherent and sorted** by
+the query's context. This module relates it to the raw relation `answersRaw`:
 
-* `answersWith ev S P v`: the common sorted existential over a supplied interpretation `ev`.
-  `answersSorted` is it at the binding meaning `Semantics.sem`; `answersA` is it at the joint
-  meaning (`answersA_iff_with`, by `Iff.rfl`).
-* `answersSorted.raw`: forgetting sortedness gives the raw relation (`answersRaw`).
+* `answersA` is the sorted existential at the joint meaning (`answersA_iff_with`, `Iff.rfl`).
 * **Conservation.** For a context whose data roots are numbers or Booleans (`FlatCtx`), the
   *repair* `repairV S σ` of a coherent valuation is coherent and sorted (`coherent_repairV`,
   `sorted_repairV`), and every typed reference term keeps its binding value under it
   (`N.L.sem_repair`, `Bool.L.sem_repair`). So a typed program has the same answers under the
-  two relations (`answersSorted_iff_raw`). The repair keeps a legal constructor head and repairs
+  two relations (`answers_iff_raw`). The repair keeps a legal constructor head and repairs
   its fields; a malformed head becomes the sort's witness. It is one function of (sort, tree),
   so an alias between two IDs of one sort survives it. A generated type conserves by
   transport (`Transport.conserves`).
-* Without atom guards the sorted and joint relations agree (`N.L.answersSorted_iff_answersA`).
+* Without atom guards the sorted and joint relations agree (`N.L.answers_iff_answersA`).
 
 Products are outside `FlatCtx`: a malformed pair head forces the witness, whose children
 disagree with the independently repaired child IDs (REPORT-N2, open).
@@ -28,29 +26,14 @@ disagree with the independently repaired child IDs (REPORT-N2, open).
 
 namespace KicsLean
 
-/-! ## The relations -/
+/-! ## The relations
 
-/-- **The sorted existential over an interpretation** (REVIEW-63-79 §1): some fuel and some
-coherent valuation, sorted by `S`, under which `ev` gives `P` the value `v`. -/
-def answersWith {α β : Type} (ev : Valuation → α → Sem β) (S : SortCtx) (P : Program α)
-    (v : β) : Prop :=
-  ∃ (n : Nat) (σ : Valuation), Coherent σ ∧ Sorted S σ ∧ ev σ (P n Supply.root) = .value v
-
-/-- **The sorted binding relation** (N2): coherent, sorted valuations under the binding meaning,
-where a demanded theory atom cuts. -/
-def answersSorted {α β : Type} [Semantics α β] (S : SortCtx) (P : Program α) (v : β) : Prop :=
-  answersWith Semantics.sem S P v
+`answersWith`, `answers` and `answers.raw` are in `KicsLean.Answers`. -/
 
 /-- The joint relation is the sorted existential at the joint meaning. -/
 theorem answersA_iff_with {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β]
     [Completes α β] [SortedTerm α β] [BranchTerm α β] (S : SortCtx) (P : Program α) (v : β) :
     answersA S P v ↔ answersWith BranchTerm.semA S P v := Iff.rfl
-
-/-- Forgetting sortedness gives the raw relation. -/
-theorem answersSorted.raw {α β : Type} [Semantics α β] {S : SortCtx} {P : Program α} {v : β}
-    (h : answersSorted S P v) : answersRaw P v :=
-  let ⟨n, σ, hc, _, hv⟩ := h
-  ⟨n, σ, hc, hv⟩
 
 /-! ## Contexts of numbers and Booleans -/
 
@@ -419,11 +402,11 @@ theorem sorted_success {S : SortCtx} (hF : FlatCtx S) {t : α} (ht : SortedTerm.
 
 /-- **N2 conservation.** For a program typed at every fuel under a context of numbers and
 Booleans, the sorted and the raw binding relations agree. -/
-theorem answersSorted_iff_raw {S : SortCtx} (hF : FlatCtx S) {P : Program α}
+theorem answers_iff_raw {S : SortCtx} (hF : FlatCtx S) {P : Program α}
     (hT : ∀ n, SortedTerm.Typed S (P n Supply.root)) (v : β) :
-    answersSorted S P v ↔ answersRaw P v := by
+    answers S P v ↔ answersRaw P v := by
   constructor
-  · exact answersSorted.raw
+  · exact answers.raw
   · rintro ⟨n, σ, hσ, h⟩
     obtain ⟨σ', hc, hs, h'⟩ := sorted_success hF (hT n) hσ h
     exact ⟨n, σ', hc, hs, h'⟩
@@ -434,18 +417,18 @@ end Generic
 
 /-- Without atom guards the binding and joint meanings coincide (`N.L.noAtom_semA`), so the
 sorted relation is the joint one. -/
-theorem N.L.answersSorted_iff_answersA {S : SortCtx} {P : Program N.L}
-    (h : ∀ n, N.L.NoAtom (P n Supply.root)) (v : Nat) : answersSorted S P v ↔ answersA S P v := by
+theorem N.L.answers_iff_answersA {S : SortCtx} {P : Program N.L}
+    (h : ∀ n, N.L.NoAtom (P n Supply.root)) (v : Nat) : answers S P v ↔ answersA S P v := by
   constructor
   · rintro ⟨n, σ, hc, hs, hv⟩
     exact ⟨n, σ, hc, hs, (N.L.noAtom_semA σ (h n)).trans hv⟩
   · rintro ⟨n, σ, hc, hs, hv⟩
     exact ⟨n, σ, hc, hs, (N.L.noAtom_semA σ (h n)).symm.trans hv⟩
 
-/-- `N.L.answersSorted_iff_answersA` for Booleans. -/
-theorem Bool.L.answersSorted_iff_answersA {S : SortCtx} {P : Program Bool.L}
+/-- `N.L.answers_iff_answersA` for Booleans. -/
+theorem Bool.L.answers_iff_answersA {S : SortCtx} {P : Program Bool.L}
     (h : ∀ n, Bool.L.NoAtom (P n Supply.root)) (v : Bool) :
-    answersSorted S P v ↔ answersA S P v := by
+    answers S P v ↔ answersA S P v := by
   constructor
   · rintro ⟨n, σ, hc, hs, hv⟩
     exact ⟨n, σ, hc, hs, (Bool.L.noAtom_semA σ (h n)).trans hv⟩
@@ -506,14 +489,14 @@ theorem sorted_ofRoots {S : SortCtx} (hF : FlatCtx S) {r : Path → GTerm}
 #guard_msgs in #print axioms Bool.L.sem_repair
 /-- info: 'KicsLean.sorted_success' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms sorted_success
-/-- info: 'KicsLean.answersSorted_iff_raw' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms answersSorted_iff_raw
+/-- info: 'KicsLean.answers_iff_raw' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms answers_iff_raw
 /-- info: 'KicsLean.sorted_ofRoots' does not depend on any axioms -/
 #guard_msgs in #print axioms sorted_ofRoots
-/-- info: 'KicsLean.N.L.answersSorted_iff_answersA' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms N.L.answersSorted_iff_answersA
-/-- info: 'KicsLean.Bool.L.answersSorted_iff_answersA' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms Bool.L.answersSorted_iff_answersA
+/-- info: 'KicsLean.N.L.answers_iff_answersA' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms N.L.answers_iff_answersA
+/-- info: 'KicsLean.Bool.L.answers_iff_answersA' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Bool.L.answers_iff_answersA
 /-- info: 'KicsLean.Transport.conserves' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Transport.conserves
 

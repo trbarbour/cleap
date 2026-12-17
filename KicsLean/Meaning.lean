@@ -341,7 +341,7 @@ instance {α α' β β' : Type} [Semantics α α'] [Semantics β β'] :
 
 /-- The raw denotation of a program (G6, L4): `v` is an answer when some fuel `n` and some
 coherent valuation `σ` give `sem σ (P n s₀) = value v`. The valuations are not required to be
-sorted; the sorted relation is `answersSorted` (`KicsLean/SortedAnswers.lean`, step N2), equal to
+sorted; the sorted relation, the public one, is `answers` (`KicsLean/Answers.lean`, step N2), equal to
 this one for typed programs over number and Boolean contexts. -/
 def answersRaw {α β : Type} [Semantics α β] (P : Program α) (v : β) : Prop :=
   ∃ (n : Nat) (σ : Valuation), Coherent σ ∧ Semantics.sem σ (P n Supply.root) = .value v
