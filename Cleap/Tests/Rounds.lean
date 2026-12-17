@@ -36,7 +36,7 @@ def b9t : KicsLean.N.L := .guard g1 (.atom twoX) (.hole xId)
 
 /-- What a run shows: the snapshot, the witness stream and the rounds. -/
 def rview (r : PRounds KicsLean.N.L) :
-    (List (Nat × Bool × List Int) × Bool × Bool × List ID × Nat × Nat × Nat) ×
+    (List (Nat × Bool × List Int) × Bool × Bool × List Refusal × Nat × Nat × Nat) ×
       List (Nat × List Int) × List (Nat × Nat × Nat × Nat) :=
   (pview r.last,
     r.witnesses.map (fun p => (p.1, match p.2.label with
