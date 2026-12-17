@@ -403,6 +403,11 @@ section Model
 variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β] [Completes α β]
   [TermTyping α β] [BranchTerm α β] {S : TypingCtx}
 
+/-- **The certificate** a client checks before showing numbers as bindings (I8): the valuation
+reads, on every listed column, the number the model gives it. -/
+def ModelCert (σ : Valuation) (cols : List ID) (m : List Int) : Prop :=
+  NatAt σ cols ∧ ∀ k, k < cols.length → envAt σ cols k = envOf m k
+
 /-- **N6 for one branch.** A witnessed leaf with a non-empty log: some valuation holds for the
 branch, gives the value an instance, and reads, on every column the log lists, the number the
 returned model `m` gives that column (through the decoding of the exact store). Columns the log
@@ -411,8 +416,7 @@ theorem branch_witnessed_model {solver : List Atom → Verdict} {credit : Nat} {
     (ht : TermTyping.Typed S t) {b : Branch} {a : α} (hV : b.Valid S)
     (hp : BranchTerm.bprobe b t = .value a) {m : List Int}
     (hlab : leafLabel S solver credit b = some (.witnessed m)) (hne : b.log.isEmpty = false) :
-    ∃ (σ : Valuation) (v : β), b.Holds S σ ∧ Instance σ a v ∧ NatAt σ b.log.cols ∧
-      ∀ k, k < b.log.cols.length → envAt σ b.log.cols k = envOf m k := by
+    ∃ (σ : Valuation) (v : β), b.Holds S σ ∧ Instance σ a v ∧ ModelCert σ b.log.cols m := by
   have hpe : Normalize.probe b.map (BranchTerm.erase t) = .value a := by
     rcases BranchTerm.bprobe_cases b t with ⟨g, a', h, _⟩ | ⟨g, a', _, h, _, _⟩ | h
     · rw [hp] at h; cases h
@@ -454,8 +458,7 @@ theorem searchP_witnessed_model {solver : List Atom → Verdict} {credit : Nat} 
     (hc : c ∈ (searchP S solver credit slice t budget).candidates) {m : List Int}
     (hl : c.label = .witnessed m) (hne : c.answer.branch.log.isEmpty = false) :
     ∃ (σ : Valuation) (v : β), c.answer.branch.Holds S σ ∧ Instance σ c.answer.value v ∧
-      NatAt σ c.answer.branch.log.cols ∧ ∀ k, k < c.answer.branch.log.cols.length →
-        envAt σ c.answer.branch.log.cols k = envOf m k := by
+      ModelCert σ c.answer.branch.log.cols m := by
   obtain ⟨k, hx, hlab⟩ := mem_searchP hc
   obtain ⟨hV, hp⟩ := pbfs_valid hG ht budget _ hx
   rw [hl] at hlab

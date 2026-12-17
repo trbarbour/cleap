@@ -179,6 +179,55 @@ theorem z5_run :
       pview R.last = ([(1, false, [4])], false, true, [], 2, 16, 2) ∧ sview R = [(4, 16, 1, [4])] := by
   decide +kernel
 
+/-! ## N7: the returned model is a certificate; presence is not -/
+
+/-- `x ≤ 1` (`x` is a number, so `x = 0` and `x = 1` both satisfy it) in front of a fixed result. -/
+def two : KicsLean.N.L := .guard g1 (.atom ⟨[(Cleap.Tests.Constrained.xId, 1)], -1, .le⟩) .zero
+
+theorem two_good : Completes.Good (β := Nat) two := .guard ⟨trivial, fun _ h => nomatch h⟩ .zero
+theorem two_typed : TermTyping.Typed (β := Nat) ctx6 two := .guard trivial .zero
+
+/-- The round: one candidate, its log one atom over the column `x`, witnessed by `[0]`; and `[1]`
+is a model of the same store. -/
+theorem two_round : (searchP ctx6 (refSolver 2) 100 5 two 10).candidates.map
+    (fun c => (c.answer.branch.log.isEmpty, c.answer.branch.log.cols,
+      match c.label with | .witnessed m => some m | .unresolved => none,
+      (exactStore ctx6 c.answer.branch.map c.answer.branch.log.cols).map
+        (fun E => checkModel (E.atoms ++ c.answer.branch.log.toAtoms) [1]))) =
+    [(false, [Cleap.Tests.Constrained.xId], some [0], some true)] := by
+  decide +kernel
+
+/-- **N7.** The candidate's returned model `[0]` is a certificate for some valuation that holds for
+its branch and gives its fixed result (N6). For that valuation the other model `[1]`, which also
+satisfies the store, is rejected on the listed column `x`. The presence theorem alone
+(`searchP_witnessed`) names no numbers, so it accepts either. -/
+theorem two_certificate : ∃ c ∈ (searchP ctx6 (refSolver 2) 100 5 two 10).candidates,
+    c.label = .witnessed [0] ∧
+    (∃ (σ : Valuation) (v : Nat), c.answer.branch.Holds ctx6 σ ∧ Instance σ c.answer.value v ∧
+      ModelCert σ c.answer.branch.log.cols [0] ∧ ¬ ModelCert σ c.answer.branch.log.cols [1]) ∧
+    (∃ (σ : Valuation) (v : Nat), c.answer.branch.Holds ctx6 σ ∧ Instance σ c.answer.value v) := by
+  have hr := two_round
+  cases h : (searchP ctx6 (refSolver 2) 100 5 two 10).candidates with
+  | nil => rw [h] at hr; cases hr
+  | cons c cs =>
+    have hm : c ∈ (searchP ctx6 (refSolver 2) 100 5 two 10).candidates := by
+      rw [h]; exact List.mem_cons_self ..
+    rw [h] at hr
+    simp only [List.map_cons, List.cons.injEq, Prod.mk.injEq] at hr
+    obtain ⟨⟨hne, hcols, hl, -⟩, -⟩ := hr
+    cases hlab : c.label with
+    | unresolved => rw [hlab] at hl; cases hl
+    | witnessed m =>
+      rw [hlab] at hl
+      cases hl
+      refine ⟨c, List.mem_cons_self .., hlab, ?_, searchP_witnessed (β := Nat) 10 two_good two_typed hm hlab⟩
+      obtain ⟨σ, v, hH, hI, hC⟩ := searchP_witnessed_model (β := Nat) 10 two_good two_typed hm hlab hne
+      refine ⟨σ, v, hH, hI, hC, fun hC' => ?_⟩
+      have h0 := hC.2 0 (by rw [hcols]; decide)
+      have h1 := hC'.2 0 (by rw [hcols]; decide)
+      rw [h0] at h1
+      simp [envOf] at h1
+
 /-! ## Axioms (pinned) -/
 
 /-- info: 'Cleap.Tests.IndexedRounds.sib_run' depends on axioms: [propext, Quot.sound] -/
@@ -187,5 +236,7 @@ theorem z5_run :
 #guard_msgs in #print axioms sib_stream
 /-- info: 'Cleap.Tests.IndexedRounds.z2_unwitnessed' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms z2_unwitnessed
+/-- info: 'Cleap.Tests.IndexedRounds.two_certificate' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms two_certificate
 
 end Cleap.Tests.IndexedRounds
