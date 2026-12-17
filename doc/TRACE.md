@@ -900,3 +900,32 @@ In progress; `doc/reports/REPORT-K2.md` §4.
 | W8: the prediction starts from a joint derivation with its edges, not from a path of the pruned tree; `reqBack` of its edges is sufficient credit for any policy and solver | L19, D14, W8 | `JEdges`, `JPath.toJEdges`, `JEdges.toEdgePath`, `predicted_delivery`, `predicted_delivery_capped` (`KicsLean/Prediction.lean`); `sib_predicted`, `sib_predicted_forward`, `sib_credit_rows` (`Cleap/Tests/Prediction.lean`) |
 | H13 (rule half): a parameterised declaration pairs open, over a typed environment, with support and freshness side conditions; a call instantiates it by `let`; the `(k, x)` regression shows the choice shared in source and target | L17, D34, W12, H13 | `sumToOpen`, `sumTo_open_snd`, `sumTo_open_cmpF`, `sumToCall_paired`, `sumToCall_paired_reader`, `kx_obs_five`, `kFixed_not_obs`, `indep_obs`, `kxT_rows`, `kFixedT_rows`, `indepT_rows` (`Cleap/Bridge/SumToOpen.lean`) |
 | H13 (reader half): `source%` reads a parameterised declaration open in its parameters; recursions and function parameters stay refused; queries stay closed | L17, D34, H13 | `ofDeclOpenWith` (`Cleap/Bridge/Extract.lean`); `x_force_open` (`Cleap/Bridge/ExtractTests.lean`); `twice` refusal (`Cleap/Bridge/ExtractRecTests.lean`); `sumTo_source`, `sumToCall_paired_source` (`Cleap/Bridge/SumToOpen.lean`) |
+
+## 49. Design round after steps B1, K2 and P1.0–P1.2 (`doc/REVIEW-107-116.md`) → planned verification
+
+This round ports L24 into the design doc, adds Q26, answers Q24 for typed and scoped binding terms, and extends L19, D12, D14, D28, D29, D32, D34, D36, D38, D39, D40 and Q20. No Lean was run this round. Three of the review's claims about code were confirmed by reading `main` at `0328e05`: the runner takes one solver for every stage and its stages have no index (`KicsLean/BranchRounds.lean`); `searchP_witnessed` drops the model its label carries; and the messages for a missing context or typing proof recommend `sourceRaw` whatever the reading, while a missing reading is treated as binding when a statement is built (`Cleap/Meta/Capability.lean`). Section 46 stays reserved for step P1; sections 50 and 51 are reserved for steps U1 and B2.
+
+| Decision or question | Requirements | Evidence today | Planned |
+| --- | --- | --- | --- |
+| D40 The schedule selects the solver's stage | L3, L19, L24 | `schedule_witnessed` for one term; the runner takes one solver | U1.1: indexed rounds, the fixed solver as the constant case |
+| L19 A theorem about a run | L19 | A threshold per term; program fuel grows in the runner | U1.2, U1.3: one derivation carried through refinement, one threshold, the witness stream; Z1 as the acceptance test, Z2 as the control |
+| Q20 Branching for a run | L19 | `BBranching` per term, a hypothesis | U1: one bound common to the refinements; weakening to visited prefixes later |
+| D36 The returned model | L17, L18 | `searchP_witnessed` gives presence; the model is dropped | U1.4: agreement of the model with the valuation on listed columns; a two-model control |
+| Q26 From a source answer to a derivation | L15, L19 | Open | Not planned yet; after U1 |
+| D32 Fallback advice; missing reading | L20, L22 | Messages recommend `sourceRaw` to joint queries; missing reading read as binding | B2.1, B2.2 |
+| D34 The reading of a call | L15, L16 | `source%` reads declarations open; a call of a non-recursive declaration is outside | B2.4: arguments bound once, in context order; two mutants |
+| D28, Q24 Scoped conservation | L14, L17 | Proved for typed, scoped binding terms with instances (P1.1, P1.2) | P1.3 to P1.5 (in progress): pair scrutinees, the joint `t6`, a free product root with generated scope |
+| D14 Delivery without a cap | L3, L24 | Caps sufficient, not necessary (pins) | Deferred until a client computes a budget for an uncapped policy |
+| D29 Axiom walk | L13, L20 | Fixed in B1.1; no pin moved; CI compares with fresh walks | None |
+| D12 Refusal reasons | L17 | Built in B1.5, one reason per occurrence | None |
+
+### L23 applied to the decisions this round changes
+
+| Decision | Original assumption | What is known now | Outcome |
+| --- | --- | --- | --- |
+| D40 the runner | One solver serves every round; growth of credit is enough | A staged solver needs its stage from the schedule; a fixed radius never reaches a model outside its box | **Revise:** rounds are indexed and the schedule selects the solver. Preferred from scratch too; the fixed solver is the constant case |
+| L19 | A theorem per term describes what a run finds | The runner changes the term at every stage; a threshold per fuel gives none for the run | **Revise:** the run theorem carries one derivation through refinement |
+| D36 | Presence is what a witness is for | A client that shows bindings, and a capsule that projects, need the model tied to the valuation | **Revise:** a corollary beside the presence theorem |
+| D14 cap | A cap belongs in the contract of a fee policy (REPORT-K2) | The half-share policy delivers with no cap (L24) | **Retain** the cap as sufficient and optional |
+| D32 hand context | A hand route might be stated simply | There is no specification of "the" context apart from the lifter's walk | **Close** the route |
+
