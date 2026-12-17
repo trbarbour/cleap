@@ -1,6 +1,6 @@
 # CLeaP architecture principles
 
-15 December 2026 · Updated 16 December for L23 · Supplement to [DESIGN.md](DESIGN.md) · [Adoption plan and acceptance tests](ADOPTION.md)
+15 December 2026 · Updated 17 December for L24 · Supplement to [DESIGN.md](DESIGN.md) · [Adoption plan and acceptance tests](ADOPTION.md)
 
 **A CLeaP program describes a relation. A run spends a finite budget finding evidence about that relation.** A successful run may represent infinitely many solutions. An unsuccessful run can establish impossibility only if it carries an adequate completeness argument.
 
@@ -23,6 +23,7 @@ Keep [L1–L12](DESIGN.md#requirements). The following obligations are summarise
 | L21 | Representation independence | Which laws let us replace a data structure or algorithm? |
 | L22 | Explicit proof obligations | Can another prover or a human supply the same evidence? |
 | L23 | [Architectural integrity](#9-architectural-integrity) | What would we choose today if we were starting from scratch, and why? |
+| L24 | [Weakest sufficient assumptions](#10-weakest-sufficient-assumptions) | Which guarantee would fail if we dropped this assumption? |
 
 ## 1. Give the source a meaning before choosing an algorithm
 
@@ -202,6 +203,16 @@ Keep the requirements, counterexamples, measurements and lessons learned. Imagin
 Apply L23 to earlier decisions as their assumptions change or the affected component undergoes substantial revision. Start with decisions implicated by known counterexamples or imminent work. Reopen a known correctness issue immediately. A routine edit need not trigger a review of the entire system.
 
 For each decision revisited, record the original assumption, the evidence now available, and whether to retain, revise or retire the choice. Link the outcome to the decision and its evidence in [TRACE](TRACE.md). If the earlier reasoning rested only on convenience, supply an independent justification or reopen the choice. The exercise can vindicate an existing design. See [the C3 review](REVIEW-55-61.md#applying-l23-to-c3-and-earlier-decisions) for examples.
+
+## 10. Weakest sufficient assumptions
+
+For each capability, state what its consumer must be able to conclude. Require only the laws needed to justify that conclusion. Keep stronger sufficient conditions available as separate lemmas or optional capabilities. This applies to the assumptions we impose on providers. Preserve every guarantee promised to clients.
+
+**Review test.** Try to construct a provider that violates a proposed condition yet meets the guarantee. If it succeeds, identify the weaker law both implementations satisfy. If the stronger condition buys a distinct guarantee, name that guarantee and attach the condition there. A useful counterexample is enough to improve a contract without proving that a unique weakest formulation exists.
+
+L24 and L13 answer independent questions. L24 asks *which property does the client need?* L13 asks *which data must the client be able to compute?* A proof of eventual delivery can live in `Prop`. A scheduler that calculates a sufficient budget needs an executable bound in `Type` and a proof that it suffices. An executable uniform fee cap meets the second test but excludes a policy that charges half of each share and still delivers any finite target. Conversely, a bare existence proof of a sufficient budget leaves the scheduler without a number to use.
+
+See [the K2 recommendations](REVIEW-K2-DESIGN.md) for the delivery example and its consequences for scheduling and source translation.
 
 ## Further reading
 
