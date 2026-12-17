@@ -27,3 +27,4 @@ import Cleap.Tests.ParallelTasks
 import Cleap.Tests.ResourceContracts
 import Cleap.Tests.ReservePolicy
 import Cleap.Tests.SolverProgress
+import Cleap.Tests.LocalDiscovery
