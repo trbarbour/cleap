@@ -1,8 +1,8 @@
 # Report: step V2 (pairings for recursion, checked conditionals and `=:=` beside atoms)
 
-17 December 2026 · brief: `doc/TASK-V2.md` · design: `doc/DESIGN.md` D34, D35, D37, D38, L15, L16, L23 · code: `Cleap/Bridge/V2Regressions.lean`, `PairCompleteF.lean`, `AtomPairedGenF.lean`, `PairRec.lean`, `PairRecGen.lean`, `PairChecked.lean`, `PairUnify.lean`, `PairUnifyGen.lean` (new) · trace: `doc/TRACE.md` §41
+17 December 2026 · brief: `doc/TASK-V2.md` · design: `doc/DESIGN.md` D34, D35, D37, D38, L15, L16, L23 · code: `Cleap/Bridge/V2Regressions.lean`, `PairCompleteF.lean`, `AtomPairedGenF.lean`, `PairRec.lean`, `PairRecGen.lean`, `PairChecked.lean`, `PairUnify.lean`, `PairUnifyGen.lean`, `CheckedOp.lean`, `CheckedOps.lean`, `ExtractRecTests.lean` (new), `Extract.lean` (reader) · trace: `doc/TRACE.md` §41
 
-**Status: in progress.** This report covers V2.0 to V2.3 (V3 to V8, T1 to T3, T6). The reader (V2.4: T4, T5) follows in a later PR; its rows say *open*. The vocabulary follows `doc/TYPE-TERMINOLOGY.md` (well-typed valuations, typing contexts).
+**Status: complete.** This report covers V2.0 to V2.4 (V3 to V8, T1 to T6). The vocabulary follows `doc/TYPE-TERMINOLOGY.md` (well-typed valuations, typing contexts).
 
 > **A recursive query is paired from the per-former rules alone.** `mixQ_paired` gives the joint pairing of `mixG (one ? two)`, whose step adds the predecessor to the recursive result, with its source recursion. The proof uses `Snd.recNat`, `CmpF.recNat`, the v1 rules and `paired_ofF`, with no computation of the program's meaning. The mutant `mixQM`, which takes the recursive result from an independent copy of the scrutinee's choice, answers the mixed value 2 and is refuted (`mixQM_unpaired`). The eight pairings of step N4 follow unchanged from `paired_ofF`.
 
@@ -24,7 +24,8 @@ Every theorem depends on at most `propext` and `Quot.sound`, and the axioms are 
 | V6 | Done: `Snd.unify`, `Snd.unifyR`, `Cmp.unify`, `CmpF.unify`, `CmpF.unifyL`, with the top theorem `paired_ofFT` (soundness under well-typed valuations); `t6` (`x =:= succ y`, then `x ≤ 2`) paired from the rules | `t6_paired` (`PairUnify`, `PairUnifyGen`) |
 | T6 | Pinned: `t6` answers exactly 0 and 1 | `t6_answers`, `t6_obs`, `t6_obs_le` |
 | V8 | Done: dropping the bind guard and keeping the atom answers 2, so the mutant is not paired with `t6`'s source | `t6M_unpaired` |
-| T4, T5 | Open (V2.4, reader) | |
+| T4 | Done: `source%` reads `sumTo` at target 2 as `sumToT 2`, both orders of N3's free/failed example as `afbfT`, and `2 − 1` as `twoMinusOneT`, all by `rfl`; also `add 1 1` (arguments bound by `let`) and a step adding two | `t4_sumTo`, `t4_afbf`, `t4_afbF`, `t4_twoMinusOne`, `t4_addLit`, `t4_twice` (`ExtractRecTests`) |
+| T5 | Done: two recursive calls, recursion on two numbers at once, a checked conditional over one variable, and an unregistered callee are refused, with pinned messages | `ExtractRecTests` |
 
 ## 2. Design findings
 
@@ -60,6 +61,12 @@ Every theorem depends on at most `propext` and `Quot.sound`, and the axioms are 
 
 **Fuel.** `CmpF.unifyL` takes the fuel the left operand's derivation chose; the body and the right operand are fixed terms. A query with recursions on both sides would combine the two fuels with `CmpF.mono`.
 
+**F8, the reader.** Fable's ruling (17 December) is followed.
+- *Recursion.* The lifter's pre-definition of `add` is `match x, y with | zero, y => y | succ x, y => succ (add x y)`: two discriminants, and the fixed argument of the recursive call is a pattern variable. So the reader accepts a `match` whose discriminants are the parameters, finds each alternative by applying the matcher to `zero` or `succ p` and the fixed variables and reducing, and refuses when that does not reduce (a fixed parameter is matched). The recursive parameter is a fresh variable outside the scope, and an alternative that reads it is refused: otherwise `match x with | zero => x | …` would read the top-level argument. Arguments that are not variables are bound once by `let` (D27). A parameterised definition such as `sumTo k` stays outside the fragment (`source%` reads closed declarations), so T4 reads a closed copy with the literal inlined.
+- *Checked conditionals.* No callee name is trusted: an instance `CheckedOp o z s p f` proves, against the source's `Op2.eval`, that the condition and the callee compute `o`. The reader abstracts the two operands in both orders and emits `checked o x y` for the order whose instance resolves, so `subP a b` and `subQ b a` read alike (F6). `isDefEq` against a canonical monus does not work (Fable measured it). This adds a **registration duty to D35**: each tier 2 operation used under a checked conditional needs one `CheckedOp` theorem. A callee over one variable twice (`subP a a h`) is refused, a recorded limit.
+
+**Mutual recursion in the reader (the brief's question).** It would need: the group's pre-definitions (`info.declNames`), a source former for a mutual recursor (the source has only `recNat`, one function, one result), and the same matcher analysis per member. The fixed-parameter shape above carries over. The source change is the large part; the reader's is modest.
+
 ## 3. Not done yet
 
-V2.4 (reader: T4, T5), and the remaining design question of the brief (mutual recursion in the reader). `sumTo` is paired at target 2, the target the generated query fixes; a family over every target would need a generated query per target or a parameter.
+Nothing in the brief. `sumTo` is paired at target 2, the target the generated query fixes; a family over every target would need a generated query per target or a parameter.
