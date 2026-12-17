@@ -200,6 +200,33 @@ def readSourceOf (q : Name) : MetaM (Expr × Array Name) := do
     | throwError "logic: no source reader is loaded (import `Cleap.Bridge.Extract`), so the source term of `{q}` and the instances it uses can't be read"
   read q
 
+/-- Why a joint reading is joint, as a message may say it (M2 of doc/TASK-B2.md). The reading is a
+conservative classification of the generated group (`Cleap.Meta.readingOf`): `via` mentions
+`KicsLean.linAtom`, which the atom may never reach, or is a callee whose reading is joint or was
+never recorded. So a message says that the query *may* post an atom through `via`, never that it
+does, and names a callee without a record as such. -/
+def viaText (env : Environment) (via : Name) : String :=
+  let direct := match (env.find? via).bind (·.value?) with
+    | some v => v.getUsedConstants.contains `KicsLean.linAtom
+    | none => false
+  if direct then s!"`{via}` may post an atom"
+  else match findIn readingExt env via.getPrefix with
+    | some (.joint _) => s!"`{via}` may post an atom: its reading is joint"
+    | some .binding => s!"`{via}` may post an atom"
+    | none => s!"`{via}` may post an atom: it is a callee with no recorded reading"
+
+/-- The end of a message that refuses `source` for want of evidence (M1 of doc/TASK-B2.md): the
+raw claim `sourceRaw` is a fallback only for a binding query. For a joint query the binding
+reading cuts at atoms, and a cut is not a failure, so there is no raw fallback. -/
+def fallbackText (env : Environment) : Option Name → String
+  | none => "; the raw claim is `sourceRaw`"
+  | some via => s!"; the reading is joint ({viaText env via}), and the binding reading cuts at atoms, so there is no raw fallback: `source` is stated jointly (`Cleap.Bridge.SourceLevelA`) once the evidence exists"
+
+/-- The refusal of a claim stated as the query's own reading when no reading is recorded (M3 of
+doc/TASK-B2.md). -/
+def noReadingMsg (q : Name) (c : String) : MessageData :=
+  m!"logic: `{q}` has no recorded reading (the lifter records one for every query it lifts), so `{c}`, a claim stated as the query's own reading, cannot be stated for it (M3 of doc/TASK-B2.md); a pairing with a supplied specification registers as `paired`"
+
 /-- The fixed statement of a capability for the program `P` of the query `q` (K1), with the
 evidence collected while building it (R4 of doc/TASK-B1.md): for `source` and `sourceRaw`, the
 constants of the whole `Faithful` instance and of the instances the reader chose, from the same
@@ -213,12 +240,18 @@ def statementOf (c : Capability) (q : Name) (P : Expr) : MetaM (Expr × Array Na
     -- R5 of doc/TASK-B1.md: the reading is the query's. A query whose program can post an atom
     -- is stated jointly; the binding statements (`source` binding, `sourceRaw`) cut at the atom,
     -- and a cut is not a failure.
-    let joint? := match findIn readingExt (← getEnv) q with
+    -- B2.2 (M3 of doc/TASK-B2.md): a claim stated as the query's own reading needs a recorded
+    -- reading. A missing one is never taken for binding. `paired`, whose statement is read off
+    -- the theorem, needs none.
+    let reading? := findIn readingExt (← getEnv) q
+    if c != .paired && reading?.isNone then throwError (noReadingMsg q c.name)
+    let joint? := match reading? with
       | some (.joint via) => some via
       | _ => none
+    let fallback := fallbackText (← getEnv) joint?
     if c == .sourceRaw then
       if let some via := joint? then
-        throwError "logic: `{q}`'s reading is joint (`{via}` posts an atom); the raw binding claim `sourceRaw` cuts at the atom, and a cut is not a failure; state `source` jointly (`Cleap.Bridge.SourceLevelA`)"
+        throwError "logic: `{q}`'s reading is joint ({viaText (← getEnv) via}); the raw binding claim `sourceRaw` cuts at atoms, and a cut is not a failure; state `source` jointly (`Cleap.Bridge.SourceLevelA`)"
     let kn := if c == .source then
         (if joint?.isSome then `Cleap.Bridge.SourceLevelA else `Cleap.Bridge.SourceLevel)
       else `Cleap.Bridge.SourceLevelRaw
@@ -239,9 +272,9 @@ def statementOf (c : Capability) (q : Name) (P : Expr) : MetaM (Expr × Array Na
       match (ctxOriginExt.getState (← getEnv)).find? q with
       | some .generated => pure ()
       | some (.declined why) =>
-        throwError "logic: `{q}` has no generated typing context: the lifter declined to emit one ({why}), so `source` (answers over well-typed valuations, step N2) cannot be stated for it; the raw claim is `sourceRaw`"
+        throwError "logic: `{q}` has no generated typing context: the lifter declined to emit one ({why}), so `source` (answers over well-typed valuations, step N2) cannot be stated for it{fallback}"
       | none =>
-        throwError "logic: `{q}` has no generated typing context: the lifter recorded none for it, so `source` (answers over well-typed valuations, step N2) cannot be stated for it; the raw claim is `sourceRaw`"
+        throwError "logic: `{q}` has no generated typing context: the lifter recorded none for it, so `source` (answers over well-typed valuations, step N2) cannot be stated for it{fallback}"
       unless (← getEnv).contains ctx do
         throwError "logic: internal error, the lifter recorded a typing context for `{q}` but `{ctx}` is missing"
       unless ← isDefEq xs[4]! (mkConst ctx) do
@@ -250,7 +283,7 @@ def statementOf (c : Capability) (q : Name) (P : Expr) : MetaM (Expr × Array Na
       -- `q.typed` with the fixed statement, whoever proved it.
       let typed := q ++ `typed
       let why := ((noTypedExt.getState (← getEnv)).find? (q ++ `L)).getD "no typing proof"
-      let refuse : MetaM Unit := throwError "logic: `{q}` has no typing evidence `{typed}` (D39: `source` needs evidence that the program uses its typing context; `#logic_typing {q}`: {why}); the raw claim is `sourceRaw`"
+      let refuse : MetaM Unit := throwError "logic: `{q}` has no typing evidence `{typed}` (D39: `source` needs evidence that the program uses its typing context; `#logic_typing {q}`: {why}){fallback}"
       match (← getEnv).find? typed with
       | none => refuse
       | some ci =>
@@ -325,7 +358,7 @@ def registerCapability (thm q : Name) (c : Capability) : MetaM Unit := do
   if c == .source then
     if let some (.joint via) := findIn readingExt (← getEnv) q then
       if (← whnfR ty).consumeMData.isAppOf `Cleap.Bridge.SourceLevel || ty.consumeMData.isAppOf `Cleap.Bridge.SourceLevel then
-        throwError "logic: `{q}`'s reading is joint (`{via}` posts an atom); `{thm}` is a binding statement, which cuts at the atom, and a cut is not a failure; state `Cleap.Bridge.SourceLevelA` (R5 of doc/TASK-B1.md)"
+        throwError "logic: `{q}`'s reading is joint ({viaText (← getEnv) via}); `{thm}` is a binding statement, which cuts at the atom, and a cut is not a failure; state `Cleap.Bridge.SourceLevelA` (R5 of doc/TASK-B1.md)"
   unless ← isDefEq ty stmt do
     if c == .sourceRaw then
       throwError "logic: `{thm}` does not state the capability `sourceRaw` of `{q}`: the statement is fixed, with the term `source% {q}` and the registered encoding, over raw answers (step N2); expected{indentExpr stmt}"
@@ -471,7 +504,10 @@ def capabilities (q : Name) : MetaM (List (Capability × Outcome)) := do
     else .unsupported "needs `iterates` and `good`"
   let source : Outcome := match registered .source with
     | some o => o
-    | none => .unsupported "no paired source theorem (step S2's bridge)"
+    | none =>
+      if (findIn readingExt env q).isNone then
+        .unsupported "no recorded reading, so no claim stated as the query's own (M3 of doc/TASK-B2.md)"
+      else .unsupported "no paired source theorem (step S2's bridge)"
   -- The raw claim is a row only when registered (step N2).
   let raw := match registered .sourceRaw with
     | some o => [(Capability.sourceRaw, o)]
@@ -492,7 +528,7 @@ def pairedOf (q : Name) : MetaM (Option (Name × Expr × Expr)) := do
 def readingText (env : Environment) (q : Name) : String :=
   match findIn readingExt env q with
   | some .binding => "binding"
-  | some (.joint via) => s!"joint ({via} posts an atom)"
+  | some (.joint via) => s!"joint ({viaText env via})"
   | none => "none recorded"
 
 /-- `#logic_capabilities q`: what is proved about the logic definition `q`, what is not and why,
@@ -562,7 +598,9 @@ elab "#logic_record " id:ident : command => do
     let ev := r.evidence
     let mut axs : Array Name := #[]
     for e in ev do axs := unionNames axs (← runAxioms (axiomsOf env e))
-    return some s!"\n  {c.name}: {thm}; evidence: {ev.toList}; axioms: {(Profile.ofAxioms axs).name}"
+    -- A pairing with a supplied specification is labelled as such (M3 of doc/TASK-B2.md).
+    let label := if c == .paired then "paired (a supplied specification, not the query's reading)" else c.name
+    return some s!"\n  {label}: {thm}; evidence: {ev.toList}; axioms: {(Profile.ofAxioms axs).name}"
   logInfo m!"{q}: program {l}; typing context: {origin}; reading: {readingText env q}{String.join lines}"
 
 end Cleap.Meta
