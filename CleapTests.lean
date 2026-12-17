@@ -32,4 +32,5 @@ import Cleap.Tests.ReservePolicy
 import Cleap.Tests.SolverProgress
 import Cleap.Tests.LocalDiscovery
 import Cleap.Tests.DeliveryPolicy
+import Cleap.Tests.Prediction
 import Cleap.Tests.Counters
