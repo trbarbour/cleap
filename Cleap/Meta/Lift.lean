@@ -1212,6 +1212,27 @@ register_option cleap.showGenerated : Bool := {
   defValue := false
   descr := "log the declarations the Cleap generator emits for a lifted function" }
 
+/-- The reading of a lifted group from the declarations it generated (R5 of doc/TASK-B1.md): joint
+when one of them mentions `KicsLean.linAtom` (the only form `atom!` lifts to), or calls the lift
+of another query whose reading is joint; a lift with no recorded reading counts as joint, so a
+missed atom can't make the reading binding. Over-approximate: an atom that can never be
+posted still makes the reading joint, which only asks for the joint statement. -/
+def readingOf (env : Environment) (generated : Array Name) : Reading := Id.run do
+  let gen : NameSet := (generatedExt.getState env).foldl (·.insert ·) {}
+  for d in generated do
+    let some ci := env.find? d | continue
+    let some v := ci.value? | continue
+    let used := v.getUsedConstants
+    if used.contains ``KicsLean.linAtom then return .joint d
+    for c in used do
+      if generated.contains c then continue
+      -- Another generated lift (`f.L`, or a match site of another group).
+      if c.isStr && c.getString! == "L" && gen.contains c then
+        match findIn readingExt env c.getPrefix with
+        | some .binding => pure ()
+        | some (.joint _) | none => return .joint c
+  return .binding
+
 /-- Lifts `src` and its group, elaborates the result at the root namespace and records it.
 Returns whether it succeeded; on failure the environment is left as it was. -/
 def liftGroup (src : Name) : CommandElabM Bool := do
@@ -1235,6 +1256,11 @@ def liftGroup (src : Name) : CommandElabM Bool := do
     | none => .generated
   for e in entries do
     modifyEnv fun env => ctxOriginExt.addEntry env (e.2.lift.getPrefix, origin)
+  -- The reading of the group (R5 of doc/TASK-B1.md), syntactically: joint if a declaration the
+  -- group generated mentions `linAtom`, or calls a lift whose reading is joint or unrecorded.
+  let reading := readingOf (← getEnv) st.generated
+  for e in entries do
+    modifyEnv fun env => readingExt.addEntry env (e.2.lift.getPrefix, reading)
   recordGenerated st.generated
   -- Refinement evidence (TASK-3i I3, J2); a group outside its scope gets none. Every group
   -- gets its attempt, callees first: the match sites (innermost first), then the main group

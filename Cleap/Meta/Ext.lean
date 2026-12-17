@@ -54,6 +54,17 @@ lifts (`q ↦ origin`). `source` consults it: a declaration that merely has the 
 a generated context. -/
 initialize ctxOriginExt : MapExt CtxOrigin ← registerMapExt `Cleap.Meta.ctxOriginExt
 
+/-- **The reading of a lifted query** (R5 of doc/TASK-B1.md): joint when its program can post a
+theory atom (an `atom!` in its group or in a lifted callee), binding otherwise. `via` names a
+declaration that posts, for messages. -/
+inductive Reading where
+  | binding
+  | joint (via : Name)
+  deriving Inhabited, BEq, Repr
+
+/-- The reading of each lifted query (`q ↦ reading`), written by the lifter. -/
+initialize readingExt : MapExt Reading ← registerMapExt `Cleap.Meta.readingExt
+
 /-- **The reader**, in one read (R4 of doc/TASK-B1.md): the source term of a query and the
 constants of every instance it chose for it (the `CheckedOp` instance of each checked conditional,
 arguments included). The reader lives in `Cleap.Bridge.Extract`, above this module, and installs

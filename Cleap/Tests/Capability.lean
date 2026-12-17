@@ -25,6 +25,7 @@ info: Cleap.Tests.Constraints.q:
   good: proved by Cleap.Tests.Constraints.q.good (generated); axioms: propext + Quot.sound
   exact: proved by KicsLean.Capability.exact_of (iterates, good); axioms: propext + Quot.sound
   source: unsupported: no paired source theorem (step S2's bridge)
+  reading: binding
   rigid callees: none
   axioms of Cleap.Tests.Constraints.q.R: none; computational: none
 -/
@@ -36,6 +37,7 @@ info: Cleap.Tests.SumTo.sumTo:
   good: proved by Cleap.Tests.SumTo.sumTo.R.good (generated, for every argument); axioms: propext + Quot.sound
   exact: proved by KicsLean.Capability.exact_of (iterates, good), for every argument; axioms: propext + Quot.sound
   source: unsupported: no paired source theorem (step S2's bridge)
+  reading: binding
   rigid callees: none
   axioms of Cleap.Tests.SumTo.sumTo.R: none; computational: none
 -/
@@ -90,6 +92,7 @@ info: Cleap.Tests.Capability.lowReason:
   good: unsupported: `Cleap.Tests.Capability.lowReason.L.good` has already been declared
   exact: unsupported: needs `iterates` and `good`
   source: unsupported: no paired source theorem (step S2's bridge)
+  reading: binding
   rigid callees: none
   axioms of Cleap.Tests.Capability.lowReason.R: none; computational: none
 -/
@@ -108,6 +111,7 @@ info: Cleap.Tests.Capability.withReason:
   good: internal error: the bundle did not elaborate: `Cleap.Tests.Capability.withReason.R.good` has already been declared
   exact: unsupported: needs `iterates` and `good`
   source: unsupported: no paired source theorem (step S2's bridge)
+  reading: binding
   rigid callees: none
   axioms of Cleap.Tests.Capability.withReason.R: none; computational: none
 -/
@@ -120,6 +124,7 @@ info: Cleap.Tests.Combinations.c5:
   good: proved by Cleap.Tests.Combinations.c5.good (generated); axioms: propext + Quot.sound
   exact: proved by KicsLean.Capability.exact_of (iterates, good); axioms: propext + Quot.sound
   source: unsupported: no paired source theorem (step S2's bridge)
+  reading: binding
   rigid callees: Cleap.Tests.Rigid.addR
   axioms of Cleap.Tests.Combinations.c5.R: propext + Quot.sound; computational: none
 -/
@@ -147,6 +152,7 @@ info: Cleap.Tests.Shapes.mixed:
   good: unsupported: goodness: scrutinee type `Cleap.Tests.Shapes.T.L` has no goodness lemmas
   exact: unsupported: needs `iterates` and `good`
   source: unsupported: no paired source theorem (step S2's bridge)
+  reading: binding
   rigid callees: none
   axioms of Cleap.Tests.Shapes.mixed.L: none; computational: none
 -/
@@ -170,6 +176,7 @@ info: Cleap.Tests.OpenAnswer.positive:
   good: proved by Cleap.Tests.Capability.positive_good (registered); axioms: propext + Quot.sound
   exact: proved by KicsLean.Capability.exact_of (iterates, good); axioms: propext + Quot.sound
   source: unsupported: no paired source theorem (step S2's bridge)
+  reading: binding
   rigid callees: none
   axioms of Cleap.Tests.OpenAnswer.positive.R: none; computational: none
 -/

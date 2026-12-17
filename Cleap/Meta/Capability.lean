@@ -210,7 +210,18 @@ def statementOf (c : Capability) (q : Name) (P : Expr) : MetaM (Expr × Array Na
   | .good => return (← mkAppM ``KicsLean.Capability.GoodAtEveryFuel #[P], #[])
   | .source | .sourceRaw | .paired =>
     let mut ev : Array Name := #[]
-    let kn := if c == .source then `Cleap.Bridge.SourceLevel else `Cleap.Bridge.SourceLevelRaw
+    -- R5 of doc/TASK-B1.md: the reading is the query's. A query whose program can post an atom
+    -- is stated jointly; the binding statements (`source` binding, `sourceRaw`) cut at the atom,
+    -- and a cut is not a failure.
+    let joint? := match findIn readingExt (← getEnv) q with
+      | some (.joint via) => some via
+      | _ => none
+    if c == .sourceRaw then
+      if let some via := joint? then
+        throwError "logic: `{q}`'s reading is joint (`{via}` posts an atom); the raw binding claim `sourceRaw` cuts at the atom, and a cut is not a failure; state `source` jointly (`Cleap.Bridge.SourceLevelA`)"
+    let kn := if c == .source then
+        (if joint?.isSome then `Cleap.Bridge.SourceLevelA else `Cleap.Bridge.SourceLevel)
+      else `Cleap.Bridge.SourceLevelRaw
     unless (← getEnv).contains kn do
       throwError "logic: the capability `{c.name}` needs `{kn}` (import the bridge)"
     let k := Lean.mkConst kn
@@ -253,7 +264,7 @@ def statementOf (c : Capability) (q : Name) (P : Expr) : MetaM (Expr × Array Na
       -- registered one.
       -- The answer type `β` is the semantics' output (an `outParam`): synthesize it.
       let some sem ← synthInstance? (← instantiateMVars (← inferType xs[2]!))
-        | throwError "logic: the program{indentExpr P}\nhas no semantics"
+        | throwError "logic: the program{indentExpr P}\nhas no {if kn == `Cleap.Bridge.SourceLevelA then "joint semantics" else "semantics"}"
       unless ← isDefEq xs[2]! sem do throwError "logic: internal error, cannot fix the semantics"
       let β ← instantiateMVars xs[1]!
       let (inst, a) ← faithfulOf β
@@ -311,6 +322,10 @@ def registerCapability (thm q : Name) (c : Capability) : MetaM Unit := do
     | throwError "logic: `{q}` has parameters, so it has no program to state `{c.name}` of"
   let (stmt, fromStatement) ← statementOf c q P
   let ty ← inferType (mkConst thm ((← getConstInfo thm).levelParams.map Level.param))
+  if c == .source then
+    if let some (.joint via) := findIn readingExt (← getEnv) q then
+      if (← whnfR ty).consumeMData.isAppOf `Cleap.Bridge.SourceLevel || ty.consumeMData.isAppOf `Cleap.Bridge.SourceLevel then
+        throwError "logic: `{q}`'s reading is joint (`{via}` posts an atom); `{thm}` is a binding statement, which cuts at the atom, and a cut is not a failure; state `Cleap.Bridge.SourceLevelA` (R5 of doc/TASK-B1.md)"
   unless ← isDefEq ty stmt do
     if c == .sourceRaw then
       throwError "logic: `{thm}` does not state the capability `sourceRaw` of `{q}`: the statement is fixed, with the term `source% {q}` and the registered encoding, over raw answers (step N2); expected{indentExpr stmt}"
@@ -473,6 +488,13 @@ def pairedOf (q : Name) : MetaM (Option (Name × Expr × Expr)) := do
   let args := ty.getAppArgs
   return some (thm, args[4]!, args[5]!)
 
+/-- The reading of `q` as the reports print it (R5 of doc/TASK-B1.md). -/
+def readingText (env : Environment) (q : Name) : String :=
+  match findIn readingExt env q with
+  | some .binding => "binding"
+  | some (.joint via) => s!"joint ({via} posts an atom)"
+  | none => "none recorded"
+
 /-- `#logic_capabilities q`: what is proved about the logic definition `q`, what is not and why,
 the functions it calls rigidly and its axioms (TASK-E1, E1.0). A pairing with a supplied
 specification (step S3, G3) is printed under the `source` row, with its term and encoding. -/
@@ -488,7 +510,7 @@ elab "#logic_capabilities " id:ident : command => do
     let rigid := if comp.rigid.isEmpty then "none" else ", ".intercalate (comp.rigid.toList.map toString)
     let compAx := if comp.axioms.isEmpty then "none"
       else ", ".intercalate (comp.axioms.toList.map (toString ·.1))
-    return s!"\n  rigid callees: {rigid}\n  axioms of {target}: {(Profile.ofAxioms axs).name}; computational: {compAx}"
+    return s!"\n  reading: {readingText env q}\n  rigid callees: {rigid}\n  axioms of {target}: {(Profile.ofAxioms axs).name}; computational: {compAx}"
   -- Each proved capability with the axioms of the declarations its proof consists of.
   let lines ← runAudit <| rows.mapM fun (c, o) => do
     if o.isProved then
@@ -541,6 +563,6 @@ elab "#logic_record " id:ident : command => do
     let mut axs : Array Name := #[]
     for e in ev do axs := unionNames axs (← runAxioms (axiomsOf env e))
     return some s!"\n  {c.name}: {thm}; evidence: {ev.toList}; axioms: {(Profile.ofAxioms axs).name}"
-  logInfo m!"{q}: program {l}; typing context: {origin}{String.join lines}"
+  logInfo m!"{q}: program {l}; typing context: {origin}; reading: {readingText env q}{String.join lines}"
 
 end Cleap.Meta
