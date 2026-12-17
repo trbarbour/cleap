@@ -515,13 +515,16 @@ elab (name := sourceTerm) "source% " id:ident : term => do
     throwErrorAt id "source%: `{id.getId}` is not a `@[logic]` definition (no `{id.getId}.L`)"
   ofDecl n.getPrefix
 
-/-- The instances the reader chooses for the source term of `q` (R4 of doc/TASK-B1.md), as
-constants, without repeats; empty when `q` has no readable term. -/
+/-- The instances the reader chooses for the source term of `q` (R4 of doc/TASK-B1.md), as the
+constants of each instantiated instance term, arguments included, without repeats: an instance
+function applied to a witness depends on the witness too. Empty when `q` has no readable term. -/
 def readerChoicesOf (q : Name) : MetaM (Array Name) := do
   let some (_, insts) ← (some <$> ofDeclWith q) <|> pure none | return #[]
-  return insts.foldl (fun acc i => match i.getAppFn.constName? with
-    | some c => if acc.contains c then acc else acc.push c
-    | none => acc) #[]
+  let mut acc : Array Name := #[]
+  for i in insts do
+    for c in (← instantiateMVars i).getUsedConstants do
+      unless acc.contains c do acc := acc.push c
+  return acc
 
 initialize Cleap.Meta.readerChoiceHook.set readerChoicesOf
 
