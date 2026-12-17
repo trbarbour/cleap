@@ -14,6 +14,9 @@ Step K1 proved delivery for the slice policy (`delivery`, `delivery_stage`). Her
   by its slice too (`reserve_capped`, which is what `reserve_fee_le_slice` gives). A policy that
   may take the whole share (`FeePolicy.whole`) has no delivery bound: a charged child keeps
   nothing, at any credit (`whole_kept_zero`).
+* **W7, W8 after Astra's review** (doc/REVIEW-K2-DESIGN.md): the backward bound on edges that
+  differ (`reqBack_mono`, `reqBack_le_forward_of_le`); a cap is sufficient and not necessary
+  (`half_keeps`, `half_not_capped`, `parity_no_threshold`, `parity_unbounded`).
 * **H8** (`backward_sufficient`): for a known path, the requirement computed backwards from the
   leaf, `r ↦ k * (r + c)` at an edge with `k` children and charge cap `c`, is sufficient. It never
   exceeds the forward bound of `delivery_stage` on a uniform path (`reqBack_le_forward`), and is
@@ -204,6 +207,102 @@ theorem reqBack_le_forward {A c L : Nat} (hA : 1 ≤ A) :
 theorem backward_two_binary :
     reqBack [(2, 5), (2, 5)] 1 = 34 ∧ (1 + 2 * 5) * 2 ^ 2 = 44 := ⟨rfl, rfl⟩
 
+/-! ## W8: edges that differ (Astra's review of K2)
+
+On a path whose edges differ, each bounded by the same maxima `A` and `c`, the backward
+requirement still never exceeds the forward bound: the recurrence is monotone in every edge and
+in the target (`reqBack_mono`). -/
+
+/-- Two lists of edges of the same length, each edge of the first bounded by the second's. -/
+inductive EdgesLe : List (Nat × Nat) → List (Nat × Nat) → Prop
+  | nil : EdgesLe [] []
+  | cons {k c k' c' : Nat} {es es' : List (Nat × Nat)} :
+      k ≤ k' → c ≤ c' → EdgesLe es es' → EdgesLe ((k, c) :: es) ((k', c') :: es')
+
+/-- The backward requirement is monotone in each edge's bounds and in the leaf target. -/
+theorem reqBack_mono : ∀ {es es' : List (Nat × Nat)}, EdgesLe es es' →
+    ∀ {L L' : Nat}, L ≤ L' → reqBack es L ≤ reqBack es' L'
+  | _, _, .nil, _, _, h => h
+  | _, _, .cons hk hc hr, _, _, h =>
+    Nat.mul_le_mul hk (Nat.add_le_add (reqBack_mono hr h) hc)
+
+theorem edgesLe_replicate {A c : Nat} : ∀ {es : List (Nat × Nat)}, (∀ e ∈ es, e.1 ≤ A ∧ e.2 ≤ c) →
+    EdgesLe es (List.replicate es.length (A, c))
+  | [], _ => .nil
+  | (k, c') :: _, h =>
+    have he := h (k, c') (List.mem_cons_self ..)
+    .cons he.1 he.2 (edgesLe_replicate fun e' he' => h e' (List.mem_cons_of_mem _ he'))
+
+/-- **W8, varying edges**: a path whose edges are each bounded by `A` children and charge `c`
+needs backwards at most what `delivery_stage` asks forwards. -/
+theorem reqBack_le_forward_of_le {A c L : Nat} (hA : 1 ≤ A) {es : List (Nat × Nat)}
+    (h : ∀ e ∈ es, e.1 ≤ A ∧ e.2 ≤ c) :
+    reqBack es L ≤ (L + es.length * c) * A ^ es.length :=
+  Nat.le_trans (reqBack_mono (edgesLe_replicate h) (Nat.le_refl L)) (reqBack_le_forward hA _)
+
+/-! ## W7: a cap is sufficient, not necessary (Astra's review of K2, L24)
+
+What a charged child keeps of a share `s` is `s - min (allow s) s`. The table of the review, row
+by row: a capped policy needs `L + c` for `L`; the halving policy needs `2 L` and has no uniform
+cap; the whole-share policy delivers nothing; and a policy that consumes every odd share has no
+threshold at all, though its residual is unbounded. So a cap stays a convenient sufficient
+condition (`deliveryP`) and is not a prerequisite of delivery. No `DeliveryBound` interface is
+added: no client computes a threshold for an uncapped policy yet. -/
+
+/-- What a charged check leaves of a share. -/
+def FeePolicy.keeps (pol : FeePolicy) (s : Nat) : Nat := s - min (pol.allow s) s
+
+/-- A capped policy: `L + c` suffices for `L`. -/
+theorem capped_keeps {pol : FeePolicy} {c : Nat} (hc : pol.Capped c) {L s : Nat} (h : L + c ≤ s) :
+    L ≤ pol.keeps s := by
+  have := hc s
+  unfold FeePolicy.keeps
+  omega
+
+/-- **The halving policy**: a check may take half the share, rounded down. -/
+def FeePolicy.half : FeePolicy := ⟨fun s => s / 2⟩
+
+/-- `2 L` suffices for `L`. -/
+theorem half_keeps {L s : Nat} (h : 2 * L ≤ s) : L ≤ FeePolicy.half.keeps s := by
+  show L ≤ s - min (s / 2) s
+  omega
+
+/-- The halving policy has no uniform cap. -/
+theorem half_not_capped (cap : Nat) : ¬ FeePolicy.half.Capped cap := fun h => by
+  have := h (2 * cap + 2)
+  have e : FeePolicy.half.allow (2 * cap + 2) = cap + 1 := by
+    show (2 * cap + 2) / 2 = cap + 1
+    omega
+  omega
+
+/-- The whole-share policy leaves nothing. -/
+theorem whole_keeps (s : Nat) : FeePolicy.whole.keeps s = 0 := by
+  show s - min s s = 0
+  rw [Nat.min_self, Nat.sub_self]
+
+/-- **The parity policy**: even shares are left whole, odd ones consumed. -/
+def FeePolicy.parity : FeePolicy := ⟨fun s => if s % 2 = 0 then 0 else s⟩
+
+/-- No threshold guarantees the parity policy one unit: above every bound there is a share it
+consumes. -/
+theorem parity_no_threshold (N : Nat) : ∃ s, N ≤ s ∧ FeePolicy.parity.keeps s = 0 :=
+  ⟨2 * N + 1, by omega, by
+    show 2 * N + 1 - min (if (2 * N + 1) % 2 = 0 then 0 else 2 * N + 1) (2 * N + 1) = 0
+    have e : (2 * N + 1) % 2 = 1 := by omega
+    rw [e]
+    show 2 * N + 1 - min (2 * N + 1) (2 * N + 1) = 0
+    rw [Nat.min_self, Nat.sub_self]⟩
+
+/-- Yet its residual is unbounded. -/
+theorem parity_unbounded (N : Nat) : ∃ s, N ≤ FeePolicy.parity.keeps s :=
+  ⟨2 * N, by
+    show N ≤ 2 * N - min (if (2 * N) % 2 = 0 then 0 else 2 * N) (2 * N)
+    have e : (2 * N) % 2 = 0 := by omega
+    rw [e]
+    show N ≤ 2 * N - min 0 (2 * N)
+    rw [Nat.zero_min]
+    omega⟩
+
 /-! ## Pins -/
 
 /-- info: 'KicsLean.deliveryP' depends on axioms: [propext, Quot.sound] -/
@@ -214,5 +313,11 @@ theorem backward_two_binary :
 #guard_msgs in #print axioms reqBack_le_forward
 /-- info: 'KicsLean.whole_kept_zero' depends on axioms: [propext] -/
 #guard_msgs in #print axioms whole_kept_zero
+/-- info: 'KicsLean.reqBack_le_forward_of_le' depends on axioms: [propext] -/
+#guard_msgs in #print axioms reqBack_le_forward_of_le
+/-- info: 'KicsLean.half_not_capped' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms half_not_capped
+/-- info: 'KicsLean.parity_no_threshold' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms parity_no_threshold
 
 end KicsLean

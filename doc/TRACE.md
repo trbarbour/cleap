@@ -887,3 +887,12 @@ Complete except the optional A6; `doc/reports/REPORT-K2.md`.
 | H11: `Supp.guard`: a guarded term reads the roots of its constraint (bindings, alias targets, atom IDs) and of its continuation; a guard inside a let-bound term paired | W12, D34, F7 (REVIEW-81-95) | `csupp`, `Supp.guard`, `truth_agree`, `satB_agree` (`Cleap/Bridge/PairComplete.lean`); `letGuard_paired` (`Cleap/Bridge/GuardSupp.lean`) |
 | H12, H13: `sumTo`'s body at a choice of two targets, paired from the rules at the reader's own term of the declaration | D34, D38, V4, T4 (REVIEW-81-95) | `sumChoice_paired`, `sumChoice_source` (`Cleap/Bridge/SumChoice.lean`) |
 | Y6: a recursion whose single scrutinee is a pair is refused, pinned | T5, L3, D3 | `pairRec` (`Cleap/Bridge/ExtractRecTests.lean`) |
+
+## 48. After Astra's review of K2 (`doc/REVIEW-K2-DESIGN.md`, L24; Tim accepted 17 December)
+
+In progress; `doc/reports/REPORT-K2.md` §4.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| W8: the backward bound on edges that differ, each bounded by the same maxima, never exceeds the forward bound | L19, D14, W8 | `EdgesLe`, `reqBack_mono`, `reqBack_le_forward_of_le` (`KicsLean/DeliveryPolicy.lean`); `tb_le_forward` (`Cleap/Tests/DeliveryPolicy.lean`) |
+| W7: a uniform cap is sufficient for delivery, not necessary: the halving policy delivers with `2 L` and has no cap; the parity policy has no threshold though its residual is unbounded; no `DeliveryBound` interface until a client computes one | L24, L13, D25 | `FeePolicy.keeps`, `capped_keeps`, `half_keeps`, `half_not_capped`, `whole_keeps`, `parity_no_threshold`, `parity_unbounded`; `keeps_rows` |
