@@ -18,14 +18,14 @@ Every theorem depends on at most `propext` and `Quot.sound`, and the axioms are 
 | V1 | Done | `Cmp.toF`, `CmpF.mono`, `pval_mono` (no axioms) |
 | V2 | Done: `paired_ofF`; the eight v1 pairings re-derived unchanged | `AtomPairedGenF` |
 | V3 | Done | `Snd.recNat`, `CmpF.recNat` (`PairRec`) |
-| V4 | Done on T2's query (`mixQ_paired`) and on `sumTo` at target 2 (`sumTwo_pairedA`: the bind guard reads the recursion `add x y`) | `PairRecGen`, `PairUnifyGen` |
+| V4 | Done on T2's query (`mixQ_paired`) and on `sumTo` at target 2 (`sumTwo_pairedA`: the bind guard reads the recursion `add x y`). *Amended in step K2:* the case asked for, `sumTo` at a choice of two targets, was not done here; K2 adds it (`sumChoice_paired`, H12) | `PairRecGen`, `PairUnifyGen`; `Cleap/Bridge/SumChoice.lean` |
 | V7 | Done | `mixQM_unpaired` |
 | V5 | Done: `Snd.checked`, `CmpF.checked` and the mirror-image rules for the other operational order; `2 − 1` (exactly 1) and both orders of N3's free/failed example (empty) paired from the rules | `twoMinusOne_pairedA`, `afbf_pairedA`, `afbF_pairedA` (`PairChecked`) |
 | V6 | Done: `Snd.unify`, `Snd.unifyR`, `Cmp.unify`, `CmpF.unify`, `CmpF.unifyL`, with the top theorem `paired_ofFT` (soundness under well-typed valuations); `t6` (`x =:= succ y`, then `x ≤ 2`) paired from the rules | `t6_paired` (`PairUnify`, `PairUnifyGen`) |
 | T6 | Pinned: `t6` answers exactly 0 and 1 | `t6_answers`, `t6_obs`, `t6_obs_le` |
 | V8 | Done: dropping the bind guard and keeping the atom answers 2, so the mutant is not paired with `t6`'s source | `t6M_unpaired` |
-| T4 | Done: `source%` reads `sumTo` at target 2 as `sumToT 2`, both orders of N3's free/failed example as `afbfT`, and `2 − 1` as `twoMinusOneT`, all by `rfl`; also `add 1 1` (arguments bound by `let`) and a step adding two | `t4_sumTo`, `t4_afbf`, `t4_afbF`, `t4_twoMinusOne`, `t4_addLit`, `t4_twice` (`ExtractRecTests`) |
-| T5 | Done: two recursive calls, recursion on two numbers at once, a checked conditional over one variable, and an unregistered callee are refused, with pinned messages | `ExtractRecTests` |
+| T4 | Done: `source%` reads `sumTo` at target 2 as `sumToT 2`, both orders of N3's free/failed example as `afbfT`, and `2 − 1` as `twoMinusOneT`, all by `rfl`; also `add 1 1` (arguments bound by `let`) and a step adding two. *Amended in step K2:* `sumTo` and `2 − 1` were read on inlined copies, so no theorem connected the reader's term and the target of one declaration; K2's `sumChoice_paired` does (H13), and `sumTo` itself still needs a typed open source context (REPORT-K2 §2) | `t4_sumTo`, `t4_afbf`, `t4_afbF`, `t4_twoMinusOne`, `t4_addLit`, `t4_twice` (`ExtractRecTests`); `sumChoice_paired` |
+| T5 | Done: two recursive calls, recursion on two numbers at once, a checked conditional over one variable, and an unregistered callee are refused, with pinned messages. *Amended in step K2:* recursion over a single pair, as specified, was not pinned (`bothQ` matches two numbers); K2 pins it (`pairRec`, refused at `@[logic]`, Y6) | `ExtractRecTests` |
 
 ## 2. Design findings
 
@@ -45,7 +45,7 @@ Every theorem depends on at most `propext` and `Quot.sound`, and the axioms are 
 
 **Sorts.** No rule needed a hypothesis about types beyond what N4 used (`RootsOK`: every data root a number). N2's well-typed relation supplies nothing more for this fragment.
 
-**`Supp` has no guard case.** A term with a guard has no support in the sense of `Supp`, so a recursion whose zero branch or step contains a guard is outside `CmpF.recNat` until V2.3 adds bind guards to `Supp` (F7).
+**`Supp` has no guard case.** A term with a guard has no support in the sense of `Supp`, so a recursion whose zero branch or step contains a guard is outside `CmpF.recNat` until V2.3 adds bind guards to `Supp` (F7). *Amended in step K2:* V2.3 did not add it, though this report's F7 entry read as done; K2 adds `Supp.guard` (H11, `letGuard_paired`).
 
 **F6, the operational order as a rule.** It can be stated without fixing the callee's argument list: the target forms `chk` (first argument made known first) and `chkR` (second first) satisfy rules with **identical hypotheses** (`Snd.checked`/`Snd.checkedR`, `CmpF.checked`/`CmpF.checkedR`). The order is a property of the target term, invisible to observations and answers, and visible only in the search flags (`CheckedPaired.d35_order_operational`). For n arguments the rule would quantify over a permutation; nothing in the proofs depends on which permutation. This supports D35's reading (callee order operational, source rule order-free). The completeness rule is natively `CmpF`: the fuel must make both arguments known, and a hole valued `a` needs fuel `a + 1` (`known_val`), so it depends on the derivation's values.
 

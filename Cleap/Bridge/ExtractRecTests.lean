@@ -12,8 +12,9 @@ import Cleap.Source.Recursion
   literals inlined: `sumTo` has a parameter, and `twoMinusOne` calls a non-recursive definition,
   both outside the fragment.
 * **T5.** A plain recursion that the lifter calls rigidly, a recursion with two recursive calls, a recursion on two numbers at once (a pair of
-  arguments: the `match` decides on a fixed parameter), a checked conditional over one variable
-  and an unregistered one are refused, with pinned messages.
+  arguments: the `match` decides on a fixed parameter), a recursion whose single scrutinee is a
+  pair (refused at `@[logic]`, step K2), a checked conditional over one variable and an
+  unregistered one are refused, with pinned messages.
 -/
 
 namespace Cleap.Bridge.ExtractRecTests
@@ -93,6 +94,19 @@ error: source%: the recursion's `match` must decide on its recursive parameter a
 -/
 #guard_msgs in
 example : Tm [] .nat := source% bothQ
+
+/-! **Recursion whose single scrutinee is a pair** (step K2, Y6). Lean has no structural
+recursion on a pair, which is not a recursive type: it accepts `pairRec` by well-founded
+recursion, and `@[logic]` refuses it before `source%` could read it, so the reader's own check
+(a recursion on a parameter that is not a number) is not reached. -/
+
+/--
+error: logic: `Cleap.Bridge.ExtractRecTests.pairRec` is not structurally recursive; a logic definition must be (L3, D3)
+-/
+#guard_msgs in
+@[logic] def pairRec : N × N → N
+  | (.zero, b) => b
+  | (.succ a, b) => pairRec (a, b)
 
 /-- One variable twice. -/
 @[logic] def sameVar : N :=

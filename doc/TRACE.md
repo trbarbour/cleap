@@ -854,7 +854,7 @@ That `statementOf` accepts any declaration named `q.ctx` was confirmed by readin
 
 ## 47. Step K2 (TASK-K2.md): local discovery, a solver that makes progress, the counters
 
-In progress; `doc/reports/REPORT-K2.md`.
+Complete except the optional A6; `doc/reports/REPORT-K2.md`.
 
 | Facility | Requirement | Evidence |
 | --- | --- | --- |
@@ -865,3 +865,11 @@ In progress; `doc/reports/REPORT-K2.md`.
 | H4: local discovery: a joint derivation is answered by every round with node budget `width A d`, with a credit path to its leaf; no exhaustive round assumed | L19, Q20, W4 | `local_discovery`, `gbfs_levels_state`, `JDerivation.mono` (`KicsLean/LocalDiscovery.lean`) |
 | H5: discovery, delivery and the staged law combined: a witnessed candidate from an explicit stage, no progress hypothesis | L19, D14, D40, W5, W6 | `witnessed_of_derivation` |
 | H6: an infinite sibling: no exhaustive round, the shallow solution witnessed from stage 8 | L19, D40 | `not_exhaustive_of_cutPath`; `sib_never_exhaustive`, `sib_witnessed`, `sib_stages` (`Cleap/Tests/LocalDiscovery.lean`) |
+| H7: delivery for every policy with a uniform charge cap; a policy without a cap starves its leaves | D14, D25, W7 | `deliveryP`, `reserve_capped`, `whole_kept_zero` (`KicsLean/DeliveryPolicy.lean`); `whole_starves` (`Cleap/Tests/DeliveryPolicy.lean`) |
+| H8: the backward requirement along a known path suffices and is at most the forward bound | D14, W8 | `backward_sufficient`, `reqBack_le_forward`, `backward_two_binary`; `tb_bounds`, `tb_39`, `tb_least` |
+| H9: check attempts, solver invocations and fuel allocated named apart; invocations ≤ attempts | D14, W9 | `invocations`, `invocations_le_attempts` (`KicsLean/Counters.lean`); `h9_attempt_without_invocation`, `h9_b6` (`Cleap/Tests/Counters.lean`) |
+| H10, Y3: least slice credit for `b6` is 12, every smaller credit checked | D25, W10 | `p1_slice_below_11`, `p1_slice_least`, `p1_reserve_from_2` |
+| Y4: the prefix of a pruned parallel round binds each level once; probes, store builds and solver calls counted in compiled code against the logical counts | D14, D25, W9 | `gprefix`, `gprefix_level` (`KicsLean/BranchPar.lean`); `BenchY4.lean`, `scripts/bench-y4.sh`; REPORT-K2 §3 |
+| H11: `Supp.guard`: a guarded term reads the roots of its constraint (bindings, alias targets, atom IDs) and of its continuation; a guard inside a let-bound term paired | W12, D34, F7 (REVIEW-81-95) | `csupp`, `Supp.guard`, `truth_agree`, `satB_agree` (`Cleap/Bridge/PairComplete.lean`); `letGuard_paired` (`Cleap/Bridge/GuardSupp.lean`) |
+| H12, H13: `sumTo`'s body at a choice of two targets, paired from the rules at the reader's own term of the declaration | D34, D38, V4, T4 (REVIEW-81-95) | `sumChoice_paired`, `sumChoice_source` (`Cleap/Bridge/SumChoice.lean`) |
+| Y6: a recursion whose single scrutinee is a pair is refused, pinned | T5, L3, D3 | `pairRec` (`Cleap/Bridge/ExtractRecTests.lean`) |

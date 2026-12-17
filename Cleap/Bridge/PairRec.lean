@@ -241,6 +241,7 @@ theorem Supp.recG {R : List (List Nat)} {k : KicsLean.N.L → KicsLean.N.L} {z :
       | 0 => hk _ .zero
       | 1 => hk _ (.succ (.hole hi))
       | _ + 2 => .fail
+  | _, .guard hc hx => .guard hc (Supp.recG hk hz hst hx)
   | _, .cut => .cut
 
 /-- The reference recursion keeps supports. -/
