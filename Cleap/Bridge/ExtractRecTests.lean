@@ -9,8 +9,9 @@ import Cleap.Source.Recursion
 * **T4.** `source%` reads a call of a structural recursion on a number as `recNat`, and a
   checked conditional with a registered operation (`CheckedOp`) as `checked`; the results are
   N3's hand-written terms, by `rfl`. `sumTo` and `2 − 1` are read on closed copies with the
-  literals inlined: `sumTo` has a parameter, and `twoMinusOne` calls a non-recursive definition,
-  both outside the fragment.
+  literals inlined: `twoMinusOne` calls a non-recursive definition, outside the fragment. Since
+  K2's H13 `sumTo` itself is read open in its parameter (`Cleap.Bridge.SumToOpen.sumTo_source`);
+  a recursion such as `twice` is still read only at its calls (`twice_refused`).
 * **T5.** A plain recursion that the lifter calls rigidly, a recursion with two recursive calls, a recursion on two numbers at once (a pair of
   arguments: the `match` decides on a fixed parameter), a recursion whose single scrutinee is a
   pair (refused at `@[logic]`, step K2), a checked conditional over one variable and an
@@ -45,6 +46,11 @@ theorem t4_addLit : source% addLit =
   | .succ p => .succ (.succ (twice p))
 
 @[logic] def twiceQ : N := let x : N := free; twice x
+
+/-! A recursion is read only at its calls, not open on its own (after K2, H13). -/
+/-- error: source%: `Cleap.Bridge.ExtractRecTests.twice` is recursive; a recursion is read at its calls (as `recNat`), not on its own -/
+#guard_msgs in
+example : Unit := (fun _ => ()) (source% twice)
 
 theorem t4_twice : source% twiceQ =
     (.let_ .free (.recNat (.var .here) .nzero (.succ (.succ (.var .here)))) : Tm [] .nat) := rfl
