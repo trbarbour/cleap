@@ -6,6 +6,7 @@ import Cleap.Tests.AuditSelfTest
 import Cleap.Tests.Operators
 import Cleap.Tests.OpenAnswer
 import Cleap.Tests.SortedAnswers
+import Cleap.Tests.ScopedProducts
 import Cleap.Tests.SumTo
 import Cleap.Tests.Fairness
 import Cleap.Tests.Cost
