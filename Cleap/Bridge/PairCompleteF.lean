@@ -129,7 +129,7 @@ theorem paired_of_eq {S : KicsLean.TypingCtx} {e : Tm [] .nat} {P : KicsLean.Pro
 
 /-- info: 'Cleap.Bridge.PairCompleteF.pval_mono' does not depend on any axioms -/
 #guard_msgs in #print axioms pval_mono
-/-- info: 'Cleap.Bridge.PairCompleteF.paired_ofF' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Cleap.Bridge.PairCompleteF.paired_ofF' depends on axioms: [propext] -/
 #guard_msgs in #print axioms paired_ofF
 
 end PairCompleteF

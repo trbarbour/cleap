@@ -43,6 +43,30 @@ def SourceLevelRaw {α β : Type} [KicsLean.Semantics α β] {a : Ty} (e : Tm []
     (enc : β → Val a) (P : KicsLean.Program α) : Prop :=
   ∀ b, Obs e (enc b) ↔ KicsLean.answersRaw P b
 
+/-- **Capability `source`, joint** (step C3d; R5 of doc/TASK-B1.md). `e` observes exactly the
+encoded answers of `P` under the joint meaning, where a theory atom is read by its truth, over
+valuations well-typed in `S`. The statement of `source` for a query whose program can post an
+atom. -/
+def SourceLevelA {α β : Type} [KicsLean.JointSem α β] {a : Ty} (S : KicsLean.TypingCtx)
+    (e : Tm [] a) (enc : β → Val a) (P : KicsLean.Program α) : Prop :=
+  ∀ b, Obs e (enc b) ↔ KicsLean.answersA S P b
+
+/-- **Q3, for the statement**: where the joint and binding meanings agree on every run, the
+binding and joint statements are the same claim. -/
+theorem SourceLevel.iff_joint {α β : Type} [KicsLean.Semantics α β] [KicsLean.JointSem α β]
+    {a : Ty} {S : KicsLean.TypingCtx} {e : Tm [] a} {enc : β → Val a} {P : KicsLean.Program α}
+    (h : ∀ n σ, KicsLean.JointSem.semA σ (P n KicsLean.Supply.root) =
+      KicsLean.Semantics.sem σ (P n KicsLean.Supply.root)) :
+    SourceLevel S e enc P ↔ SourceLevelA S e enc P :=
+  ⟨fun hp b => (hp b).trans (KicsLean.answers_iff_answersA_of h),
+   fun hp b => (hp b).trans (KicsLean.answers_iff_answersA_of h).symm⟩
+
+/-- Two source terms with the same observations pair jointly with the same programs. -/
+theorem SourceLevelA.of_obs_iff {α β : Type} [KicsLean.JointSem α β] {a : Ty}
+    {S : KicsLean.TypingCtx} {e e' : Tm [] a} {enc : β → Val a} {P : KicsLean.Program α}
+    (h : ∀ v, Obs e v ↔ Obs e' v) (hp : SourceLevelA S e enc P) : SourceLevelA S e' enc P :=
+  fun b => (h (enc b)).symm.trans (hp b)
+
 /-- A raw pairing gives the well-typed one when the two relations agree. -/
 theorem SourceLevel.of_raw {α β : Type} [KicsLean.Semantics α β] {a : Ty} {S : KicsLean.TypingCtx}
     {e : Tm [] a} {enc : β → Val a} {P : KicsLean.Program α}
@@ -87,5 +111,10 @@ theorem SourceLevelRaw.obs_iff {α β : Type} [KicsLean.Semantics α β] {a : Ty
     exact ⟨b, rfl, (h b).mp hv⟩
   · rintro ⟨b, rfl, hb⟩
     exact (h b).mpr hb
+
+/-- info: 'Cleap.Bridge.SourceLevel.iff_joint' does not depend on any axioms -/
+#guard_msgs in #print axioms SourceLevel.iff_joint
+/-- info: 'Cleap.Bridge.SourceLevelA.of_obs_iff' does not depend on any axioms -/
+#guard_msgs in #print axioms SourceLevelA.of_obs_iff
 
 end Cleap.Bridge

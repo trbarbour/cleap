@@ -82,6 +82,20 @@ info: Cleap.Bridge.CapabilityRecordTests.e5o: program Cleap.Bridge.CapabilityRec
 -/
 #guard_msgs in #logic_record e5o
 
+/-! ## Q3: an atom-free query means the same under both readings (step B1.4)
+
+`e5o` posts no atom, so its registered binding statement gives the joint one. -/
+
+theorem e5o_noAtom (n : Nat) : BranchTerm.NoAtom (ofConst e5o.L n Supply.root) := by
+  show Bool.L.NoAtom (Bit.L.toRef (e5o.L n))
+  rw [e5o_L]; constructor
+
+theorem e5o_joint : SourceLevelA e5o.ctx (source% e5o) Faithful.enc (ofConst e5o.L) :=
+  fun b => (e5o_source b).trans (answers_iff_answersA_of_noAtom e5o_noAtom b)
+
+/-- info: 'Cleap.Bridge.CapabilityRecordTests.e5o_joint' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms e5o_joint
+
 /-! ## E1: a classical typing proof -/
 
 @[logic] def e5c : Bit := match (Bit.zero, (failed : Bit)) with | (a, _) => a

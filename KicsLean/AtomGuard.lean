@@ -3,6 +3,7 @@ import KicsLean.Goodness
 import KicsLean.Proofs
 import KicsLean.GoodGeneric
 import KicsLean.BranchTransport
+import KicsLean.Answers
 
 /-!
 # The runtime of `atom!` (step C3d, part 1)
@@ -415,24 +416,49 @@ theorem linAtom_le (s : Supply) (rel : LinRel) {ops ops' : List (Int × N.L)} (h
 
 /-! ## The joint denotation (step C3d, part 2) -/
 
-/-- **The joint denotation**: `v` is an answer when some fuel `n` and some coherent valuation
-`σ`, well-typed in `S`, give `semA σ (P n s₀) = value v`. Beside `answersRaw`, which reads atoms by the
-binding-only `sem` (an atom guard cuts there); with atoms the denotation is this one. -/
-def answersA {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β] [Completes α β]
-    [TermTyping α β] [BranchTerm α β] (S : TypingCtx)
-    (P : Program α) (v : β) : Prop :=
-  ∃ (n : Nat) (σ : Valuation), Coherent σ ∧ WellTypedValuation S σ ∧ BranchTerm.semA σ (P n Supply.root) = .value v
+/-- The joint meaning of a number term, without the search classes (R6 of doc/TASK-B1.md). -/
+instance : JointSem N.L Nat := ⟨N.L.semA⟩
+
+/-- The joint meaning of a Boolean term. -/
+instance : JointSem Bool.L Bool := ⟨Bool.L.semA⟩
+
+@[simp] theorem N.L.jointSem_eq (σ : Valuation) (t : N.L) : JointSem.semA σ t = N.L.semA σ t := rfl
+@[simp] theorem Bool.L.jointSem_eq (σ : Valuation) (t : Bool.L) :
+    JointSem.semA σ t = Bool.L.semA σ t := rfl
+
+/-- **The joint meaning by transport**: read the image. -/
+def Transport.jointSem {α ρ β β' : Type} [JointSem ρ β'] (toRef : α → ρ) (fwd : β' → β) :
+    JointSem α β :=
+  ⟨fun σ t => (JointSem.semA σ (toRef t)).map fwd⟩
+
+/-- **The search agrees with the joint meaning** (R6): the executable `BranchTerm.semA` is the
+joint meaning. -/
+class LawfulJoint (α : Type) (β : outParam Type) [NonDet α] [Normalize α] [Semantics α β]
+    [Agrees α β] [Completes α β] [TermTyping α β] [BranchTerm α β] [JointSem α β] : Prop where
+  semA_eq : ∀ (σ : Valuation) (t : α), BranchTerm.semA σ t = JointSem.semA σ t
+
+instance : LawfulJoint N.L Nat := ⟨fun _ _ => rfl⟩
+instance : LawfulJoint Bool.L Bool := ⟨fun _ _ => rfl⟩
+
+/-- Agreement by transport. -/
+theorem Transport.lawfulJoint {α ρ β β' : Type} [NonDet α] [NonDet ρ] [Normalize ρ]
+    [Semantics ρ β'] [Agrees ρ β'] [Completes ρ β'] [TermTyping ρ β'] [BranchTerm ρ β']
+    [JointSem ρ β'] [LawfulJoint ρ β']
+    (I : RefIso α ρ) (V : ValIso β β') (H : RefHom α ρ I.toRefMaps) :
+    @LawfulJoint α β _ (Transport.normalize I.toRefMaps) (Transport.semantics I.toRefMaps V.fwd)
+      (Transport.agrees I V) (Transport.completes I V) (Transport.termTyping I V H)
+      (Transport.branchTerm I V H) (Transport.jointSem I.toRef V.fwd) :=
+  @LawfulJoint.mk α β _ (Transport.normalize I.toRefMaps) (Transport.semantics I.toRefMaps V.fwd)
+    (Transport.agrees I V) (Transport.completes I V) (Transport.termTyping I V H)
+    (Transport.branchTerm I V H) (Transport.jointSem I.toRef V.fwd)
+    (fun σ t => congrArg (Sem.map V.fwd) (LawfulJoint.semA_eq σ (I.toRef t)))
 
 /-- **The joint denotation by transport** (step N1): `v` is a joint answer of a program over a
 generated type exactly when it is the image of a joint answer of the reference program
 `toRef ∘ P`. -/
-theorem Transport.answersA_iff {α ρ β β' : Type} [NonDet α] [NonDet ρ] [Normalize ρ]
-    [Semantics ρ β'] [Agrees ρ β'] [Completes ρ β'] [TermTyping ρ β'] [BranchTerm ρ β']
-    (I : RefIso α ρ) (V : ValIso β β') (H : RefHom α ρ I.toRefMaps) (S : TypingCtx)
-    (P : Program α) (v : β) :
-    @answersA α β _ (Transport.normalize I.toRefMaps) (Transport.semantics I.toRefMaps V.fwd)
-        (Transport.agrees I V) (Transport.completes I V) (Transport.termTyping I V H)
-        (Transport.branchTerm I V H) S P v ↔
+theorem Transport.answersA_iff {α ρ β β' : Type} [JointSem ρ β']
+    (I : RefIso α ρ) (V : ValIso β β') (S : TypingCtx) (P : Program α) (v : β) :
+    @answersA α β (Transport.jointSem I.toRef V.fwd) S P v ↔
       ∃ v', answersA S (fun n s => I.toRef (P n s)) v' ∧ V.fwd v' = v := by
   constructor
   · rintro ⟨n, σ, hc, hs, hv⟩
@@ -440,7 +466,7 @@ theorem Transport.answersA_iff {α ρ β β' : Type} [NonDet α] [NonDet ρ] [No
     exact ⟨v', ⟨n, σ, hc, hs, hv'⟩, rfl⟩
   · rintro ⟨v', ⟨n, σ, hc, hs, hv'⟩, rfl⟩
     refine ⟨n, σ, hc, hs, ?_⟩
-    show (BranchTerm.semA σ (I.toRef (P n Supply.root))).map V.fwd = _
+    show (JointSem.semA σ (I.toRef (P n Supply.root))).map V.fwd = _
     rw [hv']; rfl
 
 /-- `Bool.L` terms without holes: what an atom gives. -/
@@ -536,6 +562,8 @@ theorem ensureL_semA (σ : Valuation) (n : Nat) (x : N.L) {b : Bool.L} (hb : Boo
 #guard_msgs in #print axioms linAtom_mono
 /-- info: 'KicsLean.linAtom_holeFree' does not depend on any axioms -/
 #guard_msgs in #print axioms linAtom_holeFree
+/-- info: 'KicsLean.Transport.lawfulJoint' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Transport.lawfulJoint
 /-- info: 'KicsLean.Transport.answersA_iff' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Transport.answersA_iff
 /-- info: 'KicsLean.ensureG_semA' does not depend on any axioms -/

@@ -220,7 +220,7 @@ theorem answersA_sound {e : Tm [] .nat} {P : KicsLean.Program KicsLean.N.L}
 /-- info: 'Cleap.Bridge.PairSound.Snd.case' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Snd.case
 
-/-- info: 'Cleap.Bridge.PairSound.answersA_sound' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'Cleap.Bridge.PairSound.answersA_sound' depends on axioms: [propext] -/
 #guard_msgs in #print axioms answersA_sound
 
 end PairSound
