@@ -96,9 +96,21 @@ example : Tm [] .bit := source% ignoresPair
 #guard_msgs in
 example : Tm [] .bit := source% callsOther
 
-/-- error: source%: `Cleap.Bridge.force` has parameters (functions are not in the fragment) -/
+/-- A declaration with parameters is read open in them (after K2, H13): `force a b` is a term
+over `[b, a]`, `b` innermost. -/
+theorem x_force_open : source% force =
+    (.caseBit (.var (.there .here)) (.var .here) (.var .here) : Tm [.bit, .bit] .bit) := rfl
+
+/-- A parameter of function type is not a source binder. -/
+@[logic] def applyTo (f : Bit → Bit) : Bit := f Bit.zero
+
+/--
+error: source%: unsupported type
+  Bit → Bit
+(only a type with two constants, a Peano-shaped type, and pairs of such types)
+-/
 #guard_msgs in
-example : Tm [] .bit := source% force
+example : Unit := (fun _ => ()) (source% applyTo)
 
 /-- Since step S3 `free` is in the fragment (it was rejected here in step S2). -/
 @[logic] def usesFree : Bit := let x : Bit := free; x

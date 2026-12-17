@@ -51,6 +51,13 @@ anything else (`headDemands`), so other pair matches are rejected. Anything else
 to another definition, a `fun` or a nested pattern, is an error naming the
 construct.
 
+**Open declarations** (after K2, H13 of doc/REVIEW-K2-DESIGN.md). `source% d` of a declaration
+with explicit parameters `p₁ … pₙ` of source types reads its body *open*: a `Tm Γ a` with
+`Γ = [tₙ, …, t₁]`, the last parameter innermost (`#0`), as the scope of a `let` would bind them
+(`ofDeclOpenWith`). Its pairing is stated over a typed environment and instantiated at a call
+by `let` (`Cleap.Bridge.SumToOpen`). A recursive declaration is still read only at its calls,
+and the statement reader (`readSource`) still reads closed queries only.
+
 **Trust.** This reader is unverified meta code. Its output is checked against hand-written
 source terms by `rfl` (`Cleap.Bridge.ExtractTests`), and the remaining trusted step is that it
 reads the skeleton as Lean means it. The names of binders are used only to report errors:
@@ -506,14 +513,41 @@ def ofDeclWith (n : Name) : MetaM (Expr × Array Expr) := do
 /-- The source term of the declaration `n`, read from its skeleton. -/
 def ofDecl (n : Name) : MetaM Expr := return (← ofDeclWith n).1
 
-/-- `source% d`: the source term (`Cleap.Source.Tm [] a`) of the `@[logic]` declaration `d`. -/
+/-- **The open reading** (after K2, H13): the source term of the declaration `n`, open in its
+explicit parameters: a `Tm Γ a` with `Γ` the parameters' source types, the last parameter
+innermost. A declaration with no parameters is read as by `ofDeclWith`. Implicit or instance
+parameters, parameters whose type is not a source type, and recursive declarations (read only at
+their calls, as `recNat`) are refused. -/
+def ofDeclOpenWith (n : Name) : MetaM (Expr × Array Expr) := do
+  let skel := `LogicSkel ++ n
+  let some ci := (← getEnv).find? skel
+    | throwError "source%: `{n}` has no skeleton `{skel}` (is it a `@[logic]` definition?)"
+  let some v := ci.value? | throwError "source%: `{skel}` has no value"
+  if (Structural.eqnInfoExt.find? (← getEnv) skel).isSome ||
+      (WF.eqnInfoExt.find? (← getEnv) skel).isSome then
+    throwError "source%: `{n}` is recursive; a recursion is read at its calls (as `recNat`), not on its own"
+  let arity ← forallTelescopeReducing ci.type fun ps _ => do
+    for p in ps do
+      unless (← p.fvarId!.getBinderInfo).isExplicit do
+        throwError "source%: `{n}` has an implicit or instance parameter (not in the fragment)"
+    return ps.size
+  lambdaBoundedTelescope v arity fun xs body => do
+    unless xs.size == arity do
+      throwError "source%: the value of `{skel}` is not a `fun` over its {arity} parameters"
+    let mut sc : Scope := []
+    for x in xs do
+      sc := .binder x.fvarId! (← tyOf (← inferType x)) :: sc
+    (tmOf sc body).run #[]
+
+/-- `source% d`: the source term of the `@[logic]` declaration `d`: `Cleap.Source.Tm [] a` for a
+closed one, `Tm Γ a` open in its parameters otherwise (`ofDeclOpenWith`). -/
 elab (name := sourceTerm) "source% " id:ident : term => do
   -- A `@[logic] def d` declares `LogicSkel.d` and `d.L`, not `d` itself, so the name is
   -- resolved through the lift, with the usual namespace and `open` rules.
   let lifted := mkIdentFrom id (id.getId ++ `L)
   let n ← try realizeGlobalConstNoOverloadWithInfo lifted catch _ =>
     throwErrorAt id "source%: `{id.getId}` is not a `@[logic]` definition (no `{id.getId}.L`)"
-  ofDecl n.getPrefix
+  return (← ofDeclOpenWith n.getPrefix).1
 
 /-- **One read** of the query `q` (R4 of doc/TASK-B1.md): its source term, and the constants of
 every instance the reader chose for it, each instantiated term walked whole, arguments included

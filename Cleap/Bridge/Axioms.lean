@@ -78,7 +78,7 @@ namespace Cleap.Bridge
 /-- info: 'Cleap.Bridge.SourceLevel.of_raw' does not depend on any axioms -/
 #guard_msgs in #print axioms SourceLevel.of_raw
 
-/-- info: audit: 118 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 118 none; 292 generated proofs, structural, executable, profiles: 165 none, 127 propext + Quot.sound -/
+/-- info: audit: 119 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 119 none; 294 generated proofs, structural, executable, profiles: 167 none, 127 propext + Quot.sound -/
 #guard_msgs in
 #audit_generated
 

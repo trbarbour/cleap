@@ -18,8 +18,11 @@ over a typed environment that binds `#k` to a target term `kt`:
 * `sumToCall_paired`: the instantiation. `sumToCall := sumTo (1 ? 2)` pairs with
   `let k := 1 ? 2; sumToOpen`, by `Snd.let_` and `CmpF.let_` over the open results. That term is
   the reader's term of `sumChoice` (`sumChoice_open`, by `rfl`), so the call and the inlined body
-  pair with the same source term. Reading `source% sumToCall` itself (a call of a parameterised
-  declaration) is the reader half of H13, which waits for step B1 (`Extract.lean`).
+  pair with the same source term;
+* `sumTo_source` (the reader half): `source% sumTo` is read open in its parameter, and is
+  `sumToOpen` by `rfl`, so the open pairing is the pairing of the reader's term of `sumTo`
+  (`sumTo_source_snd`, `sumTo_source_cmpF`, `sumToCall_paired_source`). Reading a *call* of a
+  parameterised declaration (`source% sumToCall`) stays outside the fragment.
 
 **The `(k, x)` regression.** Returning the choice beside the answer shows whether `k` is shared:
 `let k := 1 ? 2; (k, sumToOpen)` observes exactly `(1, 0), (1, 1), (2, 0), (2, 1), (2, 2)`
@@ -138,6 +141,29 @@ term of `sumChoice`. -/
 theorem sumToCall_paired_reader : AtomPaired.SourceLevelA sumToCall.ctx (source% sumChoice)
     AtomPaired.encNat fun n s => (sumToCall.L n s).toRef := by
   rw [sumChoice_open]; exact sumToCall_paired
+
+/-! ## The reader's open term -/
+
+/-- **H13, the reader half.** The reader reads `sumTo` open in its parameter. -/
+theorem sumTo_source : source% Cleap.Tests.SumTo.sumTo = sumToOpen := rfl
+
+/-- The open pairing at the reader's term of `sumTo`. -/
+theorem sumTo_source_snd {σ : Valuation} (hσ : Coherent σ) (n : Nat) (s : KicsLean.Supply)
+    {kt : KicsLean.N.L} (hna : NoAtom kt) (hdec : DecOK σ kt) :
+    Snd σ (.cons (pval σ kt) .nil) (source% Cleap.Tests.SumTo.sumTo) (sumToR n s kt) :=
+  sumTo_open_snd hσ n s hna hdec
+
+theorem sumTo_source_cmpF {S : KicsLean.TypingCtx} {R : List (List Nat)} (s : KicsLean.Supply)
+    {kt : KicsLean.N.L} (hS₀ : S (0 :: s) = some (.data .nat)) (hS₁ : S (1 :: s) = some (.data .nat))
+    (h₀ : (0 :: s) ∉ R) (h₁ : (1 :: s) ∉ R) (hna : NoAtom kt) :
+    CmpF S R (.cons kt .nil) (source% Cleap.Tests.SumTo.sumTo) fun n => sumToR n s kt :=
+  sumTo_open_cmpF s hS₀ hS₁ h₀ h₁ hna
+
+/-- The call `sumTo (1 ? 2)` pairs with the reader's open term of `sumTo` under `let`. -/
+theorem sumToCall_paired_source : AtomPaired.SourceLevelA sumToCall.ctx
+    (.let_ kS (source% Cleap.Tests.SumTo.sumTo)) AtomPaired.encNat
+    fun n s => (sumToCall.L n s).toRef :=
+  sumToCall_paired
 
 /-! ## The open term in the source -/
 
@@ -336,6 +362,9 @@ theorem indepT_rows : (some (some 1, some 2)) ∈ (pairs (KicsLean.searchAt inde
 
 /-- info: 'Cleap.Bridge.SumToOpen.indepT_rows' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms indepT_rows
+
+/-- info: 'Cleap.Bridge.SumToOpen.sumToCall_paired_source' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sumToCall_paired_source
 
 /-- info: 'Cleap.Bridge.SumToOpen.kxT_rows' does not depend on any axioms -/
 #guard_msgs in #print axioms kxT_rows
