@@ -239,11 +239,40 @@ theorem mixQ_paired : AtomPaired.SourceLevelA mixQ.ctx mixT AtomPaired.encNat
     fun n s => (mixQ.L n s).toRef :=
   paired_ofF (fun n σ hσ => mixQ_snd n σ hσ) mixQ_cmpF (by natOnly_tac mixQ.ctx mixQ.ctxR)
 
+/-! ## V7: a recursive mutant -/
+
+/-- A step that reuses the recursive result of another branch: the recursion's result comes
+from an independent copy of the scrutinee's choice. -/
+@[logic] def mixGM : N → N → N
+  | .zero, _ => .zero
+  | .succ p, .zero => .succ p
+  | .succ p, .succ q => .succ (Cleap.Tests.Constraints.add p (mixG q))
+
+/-- `mixQ` with the scrutinee's choice duplicated, one copy for the predecessor and one for the
+recursive result. -/
+@[logic] def mixQM : N :=
+  mixGM (N.succ N.zero <|> N.succ (N.succ N.zero)) (N.succ N.zero <|> N.succ (N.succ N.zero))
+
+/-- The mixed history: predecessor 0 (from one), recursive result `mixG 1 = 1` (from two),
+answer 2. -/
+theorem mixQM_answers_two :
+    KicsLean.answersA mixQM.ctx (fun n s => (mixQM.L n s).toRef) 2 :=
+  ⟨6, val (upd (fun _ => gn 0) [1] (.app 1 [])), AtomPaired.coherent_val _,
+    wellTyped_val ((rootsOK_zero (by natOnly_tac mixQM.ctx mixQM.ctxR)).upd_branch rfl _),
+    by decide +kernel⟩
+
+/-- **V7.** The mutant does not pair with T2's source: it answers the mixed value 2. -/
+theorem mixQM_unpaired : ¬ AtomPaired.SourceLevelA mixQM.ctx mixT AtomPaired.encNat
+    fun n s => (mixQM.L n s).toRef := fun h =>
+  mix_unmixed (by rw [← encNat_eq]; exact (h 2).mpr mixQM_answers_two)
+
 /-! ## Pins -/
 
 /-- info: 'Cleap.Bridge.PairRecGen.mixG_toRef' depends on axioms: [Quot.sound] -/
 #guard_msgs in #print axioms mixG_toRef
 /-- info: 'Cleap.Bridge.PairRecGen.mixQ_paired' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms mixQ_paired
+/-- info: 'Cleap.Bridge.PairRecGen.mixQM_unpaired' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms mixQM_unpaired
 
 end Cleap.Bridge.PairRecGen
