@@ -44,7 +44,7 @@ theorem exact_of [Normalize α] [Semantics α β] [Agrees α β] [Completes α �
     ∃ n₀, ∀ (v : β),
       ((∃ a ∈ (hI.refining.search k budget).answers, ∃ σ, Coherent σ ∧ (σ ⊨ a.map) ∧
           Instance σ a.value v) →
-        answers P v) ∧
+        answersRaw P v) ∧
       ((∃ m σ, n₀ ≤ m ∧ Coherent σ ∧ Semantics.sem σ (P m Supply.root) = .value v) →
         ∃ a ∈ (hI.refining.search k budget).answers, ∃ σ, Coherent σ ∧ (σ ⊨ a.map) ∧
           Instance σ a.value v) :=

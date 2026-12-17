@@ -937,7 +937,7 @@ good program reports is an answer of the program. -/
 theorem searchAt_answers_good (P : Program α) (n budget : Nat)
     (hG : Completes.Good (P n Supply.root)) :
     ∀ a ∈ (searchAt P n budget).answers, ∀ (σ : Valuation) (v : β), Coherent σ →
-      (σ ⊨ a.map) → Instance σ a.value v → answers P v :=
+      (σ ⊨ a.map) → Instance σ a.value v → answersRaw P v :=
   fun a ha => searchAt_answers P n budget (Completes.good_scoped hG) a ha
     (searchAt_wellScoped P n budget hG a ha)
 
@@ -947,7 +947,7 @@ program (S2). -/
 theorem searchAt_has_instance (P : Program α) (n budget : Nat)
     (hG : Completes.Good (P n Supply.root)) :
     ∀ a ∈ (searchAt P n budget).answers, ∃ (σ : Valuation) (v : β), Coherent σ ∧
-      (σ ⊨ a.map) ∧ Instance σ a.value v ∧ answers P v := by
+      (σ ⊨ a.map) ∧ Instance σ a.value v ∧ answersRaw P v := by
   intro a ha
   have he := searchAt_sound P n budget a ha
   have hp : Normalize.probe a.map (P n Supply.root) = .value a.value := by

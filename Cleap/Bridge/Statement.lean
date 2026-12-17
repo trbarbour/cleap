@@ -30,7 +30,7 @@ open Cleap.Source (Obs Val Ty Tm)
 /-- **Capability `source`.** `e` observes exactly the encoded answers of `P`. -/
 def SourceLevel {α β : Type} [KicsLean.Semantics α β] {a : Ty} (e : Tm [] a) (enc : β → Val a)
     (P : KicsLean.Program α) : Prop :=
-  ∀ b, Obs e (enc b) ↔ KicsLean.answers P b
+  ∀ b, Obs e (enc b) ↔ KicsLean.answersRaw P b
 
 /-- **G3, the explicit route.** Two source terms with the same observations pair with the same
 programs. -/
@@ -43,7 +43,7 @@ theorem SourceLevel.of_obs_iff {α β : Type} [KicsLean.Semantics α β] {a : Ty
 is an observation iff it encodes an answer. -/
 theorem SourceLevel.obs_iff {α β : Type} [KicsLean.Semantics α β] {a : Ty} [inst : Faithful β a]
     {e : Tm [] a} {P : KicsLean.Program α} (h : SourceLevel e Faithful.enc P) (v : Val a) :
-    Obs e v ↔ ∃ b, Faithful.enc b = v ∧ KicsLean.answers P b := by
+    Obs e v ↔ ∃ b, Faithful.enc b = v ∧ KicsLean.answersRaw P b := by
   constructor
   · intro hv
     obtain ⟨b, rfl⟩ := inst.onto hv.1

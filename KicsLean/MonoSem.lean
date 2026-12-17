@@ -74,7 +74,7 @@ theorem Refining.not_answers_of_empty' [MonoSem α β] (P : Refining α)
     (hG : ∀ n, Completes.Good (P.run n Supply.root)) (k budget : Nat)
     (hex : (P.search k budget).flags.exhaustive = true)
     (hnil : (P.search k budget).answers = []) (v : β) :
-    ¬ answers P.run v :=
+    ¬ answersRaw P.run v :=
   Refining.not_answers_of_empty P hG k budget hex hnil (fun σ _ _ _ h hv => MonoSem.sem_mono σ h hv) v
 
 /-! ## Axioms (pinned) -/

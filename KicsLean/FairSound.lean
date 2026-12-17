@@ -194,7 +194,7 @@ variable [Semantics α β] [Agrees α β] [Completes α β] [ApproxOrder α]
 theorem Refining.searchOver_answers (P : Refining α)
     (hG : ∀ n, Completes.Good (P.run n Supply.root)) (sts : List Stage) :
     ∀ a ∈ (P.searchOver sts).answers, ∀ (σ : Valuation) (v : β), Coherent σ →
-      (σ ⊨ a.map) → Instance σ a.value v → answers P.run v := by
+      (σ ⊨ a.map) → Instance σ a.value v → answersRaw P.run v := by
   intro a ha
   obtain ⟨st, _, hn⟩ := Refining.searchOver_mem P sts a ha
   exact searchAt_answers_good P.run st.fuel st.nodes (hG st.fuel) a hn
@@ -203,7 +203,7 @@ theorem Refining.searchOver_answers (P : Refining α)
 theorem Refining.searchOver_has_instance (P : Refining α)
     (hG : ∀ n, Completes.Good (P.run n Supply.root)) (sts : List Stage) :
     ∀ a ∈ (P.searchOver sts).answers, ∃ (σ : Valuation) (v : β), Coherent σ ∧
-      (σ ⊨ a.map) ∧ Instance σ a.value v ∧ answers P.run v := by
+      (σ ⊨ a.map) ∧ Instance σ a.value v ∧ answersRaw P.run v := by
   intro a ha
   obtain ⟨st, _, hn⟩ := Refining.searchOver_mem P sts a ha
   exact searchAt_has_instance P.run st.fuel st.nodes (hG st.fuel) a hn
@@ -211,7 +211,7 @@ theorem Refining.searchOver_has_instance (P : Refining α)
 /-- Soundness of coverage, for any run, exhaustive or not. -/
 theorem Refining.searchOver_answers_of_covers (P : Refining α)
     (hG : ∀ n, Completes.Good (P.run n Supply.root)) (sts : List Stage) {v : β}
-    (h : Covers (P.searchOver sts) v) : answers P.run v := by
+    (h : Covers (P.searchOver sts) v) : answersRaw P.run v := by
   obtain ⟨a, ha, σ, hσ, hs, hi⟩ := h
   exact Refining.searchOver_answers P hG sts a ha σ v hσ hs hi
 
@@ -303,7 +303,7 @@ theorem Refining.searchOver_exact (P : Refining α)
     (hs : sts.Pairwise (fun s t => s.fuel ≤ t.fuel))
     (hex : (P.searchOver sts).flags.exhaustive = true) :
     ∃ n₀, ∀ (v : β),
-      (Covers (P.searchOver sts) v → answers P.run v) ∧
+      (Covers (P.searchOver sts) v → answersRaw P.run v) ∧
       ((∃ m σ, n₀ ≤ m ∧ Coherent σ ∧ Semantics.sem σ (P.run m Supply.root) = .value v) →
         Covers (P.searchOver sts) v) := by
   obtain ⟨st, _, hcov⟩ := Refining.searchOver_complete P hG sts hne hs hex
@@ -317,7 +317,7 @@ theorem Refining.searchOver_covers_iff (P : Refining α)
     (hG : ∀ n, Completes.Good (P.run n Supply.root)) (sts : List Stage) (hne : sts ≠ [])
     (hs : sts.Pairwise (fun s t => s.fuel ≤ t.fuel))
     (hex : (P.searchOver sts).flags.exhaustive = true) (R : β → Prop)
-    (hsound : ∀ v, answers P.run v → R v)
+    (hsound : ∀ v, answersRaw P.run v → R v)
     (hsucc : ∀ v, R v → ∃ (σ : Valuation) (m₀ : Nat), Coherent σ ∧
       ∀ m, m₀ ≤ m → Semantics.sem σ (P.run m Supply.root) = .value v) (v : β) :
     Covers (P.searchOver sts) v ↔ R v := by
@@ -335,7 +335,7 @@ theorem Refining.searchOver_not_answers_of_empty [MonoSem α β] (P : Refining �
     (hG : ∀ n, Completes.Good (P.run n Supply.root)) (sts : List Stage) (hne : sts ≠ [])
     (hs : sts.Pairwise (fun s t => s.fuel ≤ t.fuel))
     (hex : (P.searchOver sts).flags.exhaustive = true)
-    (hnil : (P.searchOver sts).answers = []) (v : β) : ¬ answers P.run v := by
+    (hnil : (P.searchOver sts).answers = []) (v : β) : ¬ answersRaw P.run v := by
   rintro ⟨m, σ, hσ, hv⟩
   obtain ⟨st, _, hcov⟩ := Refining.searchOver_complete P hG sts hne hs hex
   have hv' : Semantics.sem σ (P.run (max st.fuel m) Supply.root) = .value v :=

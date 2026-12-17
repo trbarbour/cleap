@@ -25,7 +25,7 @@ theorem x1_e1p : source% Cleap.Bridge.e1p = SourceTrees.e1p := rfl
 theorem x1_e5 : source% Cleap.Bridge.e5 = SourceTrees.e5m := rfl
 
 /-- The paired theorem P1, restated about the term read from the declaration `e1b`. -/
-theorem p1_decl (b : Bit) : Obs (source% Cleap.Bridge.e1b) (enc b) ↔ KicsLean.answers e1b.L b := p1 b
+theorem p1_decl (b : Bit) : Obs (source% Cleap.Bridge.e1b) (enc b) ↔ KicsLean.answersRaw e1b.L b := p1 b
 
 /-- Alternatives written in the other order are read by constructor, not by position. -/
 @[logic] def swapped : Bit :=

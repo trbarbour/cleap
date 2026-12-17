@@ -334,7 +334,7 @@ variable [Agrees α β] [Completes α β] [LawfulProbe α]
 whose values survive refinement. -/
 theorem capsule_mem_iff [MonoSem α β] (P : Refining α)
     (hG : ∀ n, Completes.Good (P.run n Supply.root)) {k budget : Nat} {B : MemSet β}
-    (h : capsule P k budget = .decided B) (v : β) : B.Mem v ↔ answers P.run v := by
+    (h : capsule P k budget = .decided B) (v : β) : B.Mem v ↔ answersRaw P.run v := by
   obtain ⟨hex, vs, hvs, rfl⟩ := capsule_decided h
   rw [MemSet.mem_ofList]
   constructor
@@ -358,7 +358,7 @@ theorem capsule_mem_iff [MonoSem α β] (P : Refining α)
 /-- **Emptiness of a decided capsule is absence.** -/
 theorem capsule_isEmpty_iff [MonoSem α β] (P : Refining α)
     (hG : ∀ n, Completes.Good (P.run n Supply.root)) {k budget : Nat} {B : MemSet β}
-    (h : capsule P k budget = .decided B) : B.isEmpty = true ↔ ∀ v, ¬ answers P.run v := by
+    (h : capsule P k budget = .decided B) : B.isEmpty = true ↔ ∀ v, ¬ answersRaw P.run v := by
   rw [MemSet.isEmpty_iff]
   exact ⟨fun h' v hv => h' v ((capsule_mem_iff P hG h v).mpr hv),
     fun h' v hv => h' v ((capsule_mem_iff P hG h v).mp hv)⟩

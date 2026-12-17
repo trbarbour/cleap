@@ -21,7 +21,7 @@ tactic would not be evidence.
 
 namespace Cleap.Bridge
 
-open KicsLean (Valuation Sem Semantics choose ID Supply Coherent answers NonDet)
+open KicsLean (Valuation Sem Semantics choose ID Supply Coherent answersRaw NonDet)
 open Cleap.Source (Obs Val)
 
 /-- The generated `zero <|> one` at choice ID `i`. -/
@@ -30,11 +30,11 @@ abbrev coinL (i : ID) : Bit.L := Cleap.choice2 i (fun _ => Bit.L.zero) (fun _ =>
 /-- A paired theorem's target-to-source half fails for `P` against `e` when `P` has an answer
 that `e` does not observe. -/
 def LosesSoundness (e : Cleap.Source.Tm [] .bit) (P : KicsLean.Program Bit.L) : Prop :=
-  ¬ ∀ b, answers P b → Obs e (enc b)
+  ¬ ∀ b, answersRaw P b → Obs e (enc b)
 
 /-- A paired theorem's source-to-target half fails when `e` observes a value `P` never gives. -/
 def LosesCompleteness (e : Cleap.Source.Tm [] .bit) (P : KicsLean.Program Bit.L) : Prop :=
-  ¬ ∀ b, Obs e (enc b) → answers P b
+  ¬ ∀ b, Obs e (enc b) → answersRaw P b
 
 /-! ## M1: lost sharing -/
 
@@ -58,7 +58,7 @@ theorem sem_e1pLost (σ : Valuation) (n : Nat) :
   rfl
 
 /-- **M1.** The lost-sharing mutant of `e1p` gives `one`, which the source excludes. -/
-theorem m1_e1pLost : answers e1pLost .one ∧ ¬ Obs SourceTrees.e1p (enc .one) := by
+theorem m1_e1pLost : answersRaw e1pLost .one ∧ ¬ Obs SourceTrees.e1p (enc .one) := by
   refine ⟨⟨0, σ2 id₁ .one .zero, σ2_coherent _ _ _, ?_⟩, fun h => ?_⟩
   · rw [sem_e1pLost, coinS_σ2_other id₁_ne_id₀.symm, coinS_σ2_self]; rfl
   · cases (SourceTrees.e1p_obs _).mp h
@@ -87,7 +87,7 @@ theorem e1bLost_sem_e2b (σ : Valuation) (n : Nat) :
   rfl
 
 /-- **M1 for `e1b`.** The mutant gives `one`, which the source excludes. -/
-theorem m1_e1bLost : answers e1bLost .one ∧ ¬ Obs Source.Examples.e1b (enc .one) := by
+theorem m1_e1bLost : answersRaw e1bLost .one ∧ ¬ Obs Source.Examples.e1b (enc .one) := by
   refine ⟨?_, fun h => ?_⟩
   · obtain ⟨σ, hσ, hv⟩ := p2_st .one ((Source.Examples.e2b_obs _).mpr (.inr rfl))
     exact ⟨0, σ, hσ, by rw [e1bLost_sem_e2b]; exact hv 0⟩
@@ -116,7 +116,7 @@ theorem sem_e2bShared (σ : Valuation) (n : Nat) :
   rfl
 
 /-- **M2.** The added-sharing mutant of `e2b` never gives `one`, which the source observes. -/
-theorem m2_e2bShared : Obs Source.Examples.e2b (enc .one) ∧ ¬ answers e2bShared .one := by
+theorem m2_e2bShared : Obs Source.Examples.e2b (enc .one) ∧ ¬ answersRaw e2bShared .one := by
   refine ⟨(Source.Examples.e2b_obs _).mpr (.inr rfl), ?_⟩
   rintro ⟨n, σ, _, hv⟩
   rw [sem_e2bShared] at hv
@@ -144,7 +144,7 @@ theorem e3_eq (n : Nat) (s : Supply) : ofConst e3.L n s = Bit.L.zero := rfl
 
 /-- **M3.** The eager mutant of `e3` has no answer at all, so it loses `zero`, which the
 source observes. -/
-theorem m3_e3Eager : Obs Source.Examples.e3 (enc .zero) ∧ ∀ b, ¬ answers e3Eager b := by
+theorem m3_e3Eager : Obs Source.Examples.e3 (enc .zero) ∧ ∀ b, ¬ answersRaw e3Eager b := by
   refine ⟨(Source.Examples.e3_obs _).mpr rfl, ?_⟩
   rintro b ⟨n, σ, _, hv⟩
   have : Semantics.sem σ (e3Eager n Supply.root) = .fail :=

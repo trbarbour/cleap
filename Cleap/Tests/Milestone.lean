@@ -133,7 +133,7 @@ noncomputable abbrev twoS : N := LogicSkel.Cleap.Tests.Milestone.two
 /-- Sound half of T1, in reference numbers: an answer is the `x` of a solution of
 `x + y = 2`. Read through `toRef` (`Transport.answers_iff`), then the I0 lemmas for
 `ensure`, `=:=` and `add`. -/
-theorem answers_sound {v : N} (h : KicsLean.answers sumTwo.R.run v) :
+theorem answers_sound {v : N} (h : KicsLean.answersRaw sumTwo.R.run v) :
     ∃ a b : Nat, a + b = 2 ∧ v = N.L.ofVal a := by
   obtain ⟨v', ⟨n, σ, hσ, hv⟩, hfw⟩ :=
     (KicsLean.Transport.answers_iff N.L.refIso N.L.valIso _ v).mp h
@@ -165,7 +165,7 @@ theorem add_eq_two {v w : N} (h : Correspondence.addS v w = twoS) :
 /-- **T1.** The answers of the generated query are exactly the `x` of the solutions of the
 source equation `add x y = two`. -/
 theorem answers_iff (v : N) :
-    KicsLean.answers sumTwo.R.run v ↔ ∃ w, Correspondence.addS v w = twoS := by
+    KicsLean.answersRaw sumTwo.R.run v ↔ ∃ w, Correspondence.addS v w = twoS := by
   constructor
   · intro h
     obtain ⟨a, b, hab, rfl⟩ := answers_sound h
@@ -204,7 +204,7 @@ theorem search_exact (v : N) :
 /-- **T4.** Every reported answer has a coherent instance, which is an answer (S3). -/
 theorem search_has_instance :
     ∀ a ∈ r.answers, ∃ (σ : KicsLean.Valuation) (v : N), KicsLean.Coherent σ ∧ (σ ⊨ a.map) ∧
-      KicsLean.Instance σ a.value v ∧ KicsLean.answers sumTwo.R.run v :=
+      KicsLean.Instance σ a.value v ∧ KicsLean.answersRaw sumTwo.R.run v :=
   KicsLean.Refining.search_has_instance sumTwo.R sumTwo_good 8 _
 
 /-! ## T5: negative controls -/

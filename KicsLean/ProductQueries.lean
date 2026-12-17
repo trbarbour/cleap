@@ -186,7 +186,7 @@ theorem decode_σabc_z (a b c : Nat) : N.L.decode (σabc a b c zId) = some c := 
 
 /-! ## Z16: `(x, y)` -/
 
-theorem pairSucc_sound {v : Nat × Nat} (h : answers pairSucc.run v) : v.1 = v.2 + 1 := by
+theorem pairSucc_sound {v : Nat × Nat} (h : answersRaw pairSucc.run v) : v.1 = v.2 + 1 := by
   obtain ⟨m, σ, hc, hv⟩ := h
   obtain ⟨hs, h1, h2⟩ := (sem_guarded σ _ _ _ m _ v).mp hv
   rw [sat_succ hc hs] at h1
@@ -209,7 +209,7 @@ theorem pairSucc_covers_iff (k budget : Nat)
 
 /-! ## Z17: `(x, z)` -/
 
-theorem pairFresh_sound {v : Nat × Nat} (h : answers pairFresh.run v) : ∃ n, v.1 = n + 1 := by
+theorem pairFresh_sound {v : Nat × Nat} (h : answersRaw pairFresh.run v) : ∃ n, v.1 = n + 1 := by
   obtain ⟨m, σ, hc, hv⟩ := h
   obtain ⟨hs, h1, _⟩ := (sem_guarded σ _ _ _ m _ v).mp hv
   rw [sat_succ hc hs] at h1
@@ -237,7 +237,7 @@ theorem pairFresh_covers_iff (k budget : Nat)
 
 /-! ## Z18: the diagonal -/
 
-theorem pairDiag_sound {v : Nat × Nat} (h : answers pairDiag.run v) : v.1 = v.2 := by
+theorem pairDiag_sound {v : Nat × Nat} (h : answersRaw pairDiag.run v) : v.1 = v.2 := by
   obtain ⟨m, σ, _, hv⟩ := h
   obtain ⟨hs, h1, h2⟩ := (sem_guarded σ _ _ _ m _ v).mp hv
   have he := hs _ List.mem_cons_self

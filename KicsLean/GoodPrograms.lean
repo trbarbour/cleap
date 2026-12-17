@@ -156,7 +156,7 @@ theorem GoodProgram.wellScoped {P : Program α} (hP : GoodProgram P) (n budget :
 /-- **C2, S3.** -/
 theorem GoodProgram.has_instance {P : Program α} (hP : GoodProgram P) (n budget : Nat) :
     ∀ a ∈ (searchAt P n budget).answers, ∃ (σ : Valuation) (v : β), Coherent σ ∧
-      (σ ⊨ a.map) ∧ Instance σ a.value v ∧ answers P v :=
+      (σ ⊨ a.map) ∧ Instance σ a.value v ∧ answersRaw P v :=
   searchAt_has_instance P n budget (hP n _)
 
 /-- **C2, C1.** -/

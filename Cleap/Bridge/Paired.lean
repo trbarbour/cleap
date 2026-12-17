@@ -5,9 +5,9 @@ import Cleap.Bridge.SourceTrees
 # Cleap.Bridge.Paired: paired source/target theorems (doc/TASK-S2.md, P1–P4)
 
 For each query, the source observations (`Cleap.Source.Obs` on a `Cleap.Source.Tm`, step S1)
-and the target denotation (`KicsLean.answers` on the generated `.L`) are proved to agree (V3):
+and the target denotation (`KicsLean.answersRaw` on the generated `.L`) are proved to agree (V3):
 
-* **(T→S)** `answers P b → Obs e (enc b)`: every value that some fuel and some coherent
+* **(T→S)** `answersRaw P b → Obs e (enc b)`: every value that some fuel and some coherent
   valuation give the generated code is a source observation;
 * **(S→T)** `Obs e (enc b) → ∃ σ, Coherent σ ∧ ∀ n, sem σ (P n root) = value b`: every source
   observation is produced by one coherent valuation at **every** fuel (so `n₀ = 0`: these
@@ -29,7 +29,7 @@ per-construct lemmas of `Cleap.Bridge.Target`.
 
 namespace Cleap.Bridge
 
-open KicsLean (Valuation Sem Semantics choose ID Supply Coherent answers GTerm)
+open KicsLean (Valuation Sem Semantics choose ID Supply Coherent answersRaw GTerm)
 open Cleap.Source (Obs Val Total)
 
 /-! ## Decoding -/
@@ -205,7 +205,7 @@ theorem caseS_diag_zero {σ : Valuation} {i : ID} {b : Bit}
 /-! ## P1: `let x := coin; same x x` -/
 
 /-- **P1 (T→S).** -/
-theorem p1_ts (b : Bit) (h : answers e1b.L b) : Obs Source.Examples.e1b (enc b) := by
+theorem p1_ts (b : Bit) (h : answersRaw e1b.L b) : Obs Source.Examples.e1b (enc b) := by
   obtain ⟨n, σ, _, hv⟩ := h
   rw [sem_e1b] at hv
   rw [caseS_same_zero hv]
@@ -219,13 +219,13 @@ theorem p1_st (b : Bit) (h : Obs Source.Examples.e1b (enc b)) :
   exact ⟨σc .zero, σc_coherent _, fun n => by rw [sem_e1b, coinS_σc]; rfl⟩
 
 /-- **P1.** -/
-theorem p1 (b : Bit) : Obs Source.Examples.e1b (enc b) ↔ answers e1b.L b :=
+theorem p1 (b : Bit) : Obs Source.Examples.e1b (enc b) ↔ answersRaw e1b.L b :=
   ⟨fun h => let ⟨σ, hσ, hv⟩ := p1_st b h; ⟨0, σ, hσ, hv 0⟩, p1_ts b⟩
 
 /-! ## P1p: E1b through a pair -/
 
 /-- **P1p (T→S).** -/
-theorem p1p_ts (b : Bit) (h : answers e1p.L b) : Obs SourceTrees.e1p (enc b) := by
+theorem p1p_ts (b : Bit) (h : answersRaw e1p.L b) : Obs SourceTrees.e1p (enc b) := by
   obtain ⟨n, σ, _, hv⟩ := h
   rw [sem_e1p] at hv
   rw [caseS_diag_zero hv]
@@ -239,13 +239,13 @@ theorem p1p_st (b : Bit) (h : Obs SourceTrees.e1p (enc b)) :
   exact ⟨σc .zero, σc_coherent _, fun n => by rw [sem_e1p, coinS_σc]; rfl⟩
 
 /-- **P1p.** -/
-theorem p1p (b : Bit) : Obs SourceTrees.e1p (enc b) ↔ answers e1p.L b :=
+theorem p1p (b : Bit) : Obs SourceTrees.e1p (enc b) ↔ answersRaw e1p.L b :=
   ⟨fun h => let ⟨σ, hσ, hv⟩ := p1p_st b h; ⟨0, σ, hσ, hv 0⟩, p1p_ts b⟩
 
 /-! ## P2: `same coin coin` -/
 
 /-- **P2 (T→S).** Every target value is observed: the source admits both bits. -/
-theorem p2_ts (b : Bit) (_ : answers e2b.L b) : Obs Source.Examples.e2b (enc b) :=
+theorem p2_ts (b : Bit) (_ : answersRaw e2b.L b) : Obs Source.Examples.e2b (enc b) :=
   (Source.Examples.e2b_obs _).mpr (by cases b <;> simp [enc])
 
 /-- **P2 (S→T)**, at every fuel. `one` needs the first `coin` at `zero` and the second at
@@ -260,13 +260,13 @@ theorem p2_st (b : Bit) (_ : Obs Source.Examples.e2b (enc b)) :
     rfl
 
 /-- **P2.** -/
-theorem p2 (b : Bit) : Obs Source.Examples.e2b (enc b) ↔ answers e2b.L b :=
+theorem p2 (b : Bit) : Obs Source.Examples.e2b (enc b) ↔ answersRaw e2b.L b :=
   ⟨fun h => let ⟨σ, hσ, hv⟩ := p2_st b h; ⟨0, σ, hσ, hv 0⟩, p2_ts b⟩
 
 /-! ## P3: `let x := failed; zero` -/
 
 /-- **P3 (T→S).** -/
-theorem p3_ts (b : Bit) (h : answers (ofConst e3.L) b) : Obs Source.Examples.e3 (enc b) := by
+theorem p3_ts (b : Bit) (h : answersRaw (ofConst e3.L) b) : Obs Source.Examples.e3 (enc b) := by
   obtain ⟨n, σ, _, hv⟩ := h
   rw [sem_e3] at hv
   cases hv
@@ -280,13 +280,13 @@ theorem p3_st (b : Bit) (h : Obs Source.Examples.e3 (enc b)) :
   exact ⟨σc .zero, σc_coherent _, fun n => sem_e3 _ n⟩
 
 /-- **P3.** -/
-theorem p3 (b : Bit) : Obs Source.Examples.e3 (enc b) ↔ answers (ofConst e3.L) b :=
+theorem p3 (b : Bit) : Obs Source.Examples.e3 (enc b) ↔ answersRaw (ofConst e3.L) b :=
   ⟨fun h => let ⟨σ, hσ, hv⟩ := p3_st b h; ⟨0, σ, hσ, hv 0⟩, p3_ts b⟩
 
 /-! ## P4: the first field of `(zero, failed)` -/
 
 /-- **P4 (T→S).** -/
-theorem p4_ts (b : Bit) (h : answers (ofConst e5.L) b) : Obs SourceTrees.e5m (enc b) := by
+theorem p4_ts (b : Bit) (h : answersRaw (ofConst e5.L) b) : Obs SourceTrees.e5m (enc b) := by
   obtain ⟨n, σ, _, hv⟩ := h
   rw [sem_e5] at hv
   cases hv
@@ -300,7 +300,7 @@ theorem p4_st (b : Bit) (h : Obs SourceTrees.e5m (enc b)) :
   exact ⟨σc .zero, σc_coherent _, fun n => sem_e5 _ n⟩
 
 /-- **P4.** -/
-theorem p4 (b : Bit) : Obs SourceTrees.e5m (enc b) ↔ answers (ofConst e5.L) b :=
+theorem p4 (b : Bit) : Obs SourceTrees.e5m (enc b) ↔ answersRaw (ofConst e5.L) b :=
   ⟨fun h => let ⟨σ, hσ, hv⟩ := p4_st b h; ⟨0, σ, hσ, hv 0⟩, p4_ts b⟩
 
 end Cleap.Bridge

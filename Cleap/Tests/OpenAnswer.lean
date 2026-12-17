@@ -163,7 +163,7 @@ theorem sem_positive (n : N) (m : Nat) :
   rw [N.L.ofVal_toVal]
 
 /-- Sound half of P6, against the reference: the value of `x` is a successor. -/
-theorem answers_sound {v : N} (h : KicsLean.answers positive.R.run v) : ∃ n, v = N.succ n := by
+theorem answers_sound {v : N} (h : KicsLean.answersRaw positive.R.run v) : ∃ n, v = N.succ n := by
   obtain ⟨m, σ, hσ, hv⟩ := h
   have hv' := sem_value hv
   change KicsLean.N.L.sem σ (positive.L m KicsLean.Supply.root).toRef = _ at hv'
@@ -187,7 +187,7 @@ theorem answers_sound {v : N} (h : KicsLean.answers positive.R.run v) : ∃ n, v
     rfl
 
 /-- **P6.** The denotation of `positive` is the positive numbers, without search. -/
-theorem answers_iff (v : N) : KicsLean.answers positive.R.run v ↔ ∃ n, v = N.succ n := by
+theorem answers_iff (v : N) : KicsLean.answersRaw positive.R.run v ↔ ∃ n, v = N.succ n := by
   constructor
   · exact answers_sound
   · rintro ⟨n, rfl⟩
@@ -256,7 +256,7 @@ theorem answer_instances :
 /-- **P5**, as S3: every reported answer has an instance that is an answer. -/
 theorem search_has_instance :
     ∀ a ∈ r1.answers, ∃ (σ : Valuation) (v : N), Coherent σ ∧ (σ ⊨ a.map) ∧
-      Instance σ a.value v ∧ KicsLean.answers positive.R.run v :=
+      Instance σ a.value v ∧ KicsLean.answersRaw positive.R.run v :=
   KicsLean.Refining.search_has_instance positive.R positive_good 1 _
 
 /-! ## R1.2 The negative control `cyclic` -/
@@ -288,7 +288,7 @@ theorem cyclic_alias_otherwise :
 /-- **C2.** `cyclic` has no answer under any coherent valuation, at any fuel, without search:
 finite ground terms have no solution of `x = succ x` (`KicsLean.N.L.unify_cycle`). Cyclic
 rational trees are outside the specification. -/
-theorem cyclic_no_answer (v : N) : ¬ KicsLean.answers cyclic.R.run v := by
+theorem cyclic_no_answer (v : N) : ¬ KicsLean.answersRaw cyclic.R.run v := by
   rintro ⟨m, σ, hσ, hv⟩
   have hv' := sem_value hv
   change KicsLean.N.L.sem σ (cyclic.L m KicsLean.Supply.root).toRef = _ at hv'
@@ -299,14 +299,14 @@ theorem cyclic_no_answer (v : N) : ¬ KicsLean.answers cyclic.R.run v := by
 
 /-- **C3.** Absence, from the search alone: C1 and E2 (`Refining.not_answers_of_empty`), with
 values surviving refinement (`sem_mono`). A user may cite this without C2. -/
-theorem cyclic_absent (v : N) : ¬ KicsLean.answers cyclic.R.run v :=
+theorem cyclic_absent (v : N) : ¬ KicsLean.answersRaw cyclic.R.run v :=
   KicsLean.Refining.not_answers_of_empty cyclic.R cyclic_good 4 _ cyclic_search.1
     (List.eq_nil_of_length_eq_zero cyclic_search.2.1) (fun σ _ _ _ h hv => sem_mono σ h hv) v
 
 /-- **T5** (step E1, E1.4). C3 again, with no hypothesis about the type: values survive
 refinement by the generated `MonoSem` instance of `N.L` (`N.L.instMonoSem`), and goodness is
 the generated `cyclic.good`. -/
-theorem cyclic_absent' (v : N) : ¬ KicsLean.answers cyclic.R.run v :=
+theorem cyclic_absent' (v : N) : ¬ KicsLean.answersRaw cyclic.R.run v :=
   KicsLean.Refining.not_answers_of_empty' cyclic.R cyclic.good 4 _ cyclic_search.1
     (List.eq_nil_of_length_eq_zero cyclic_search.2.1) v
 

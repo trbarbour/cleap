@@ -59,7 +59,7 @@ theorem sumTo_paired (k : N) :
   exact obs_iff_add k b
 
 /-- **Soundness.** Every answer of `sumTo k` is a source observation. -/
-theorem sumTo_sound {k v : N} (h : KicsLean.answers (SumTo.sumTo.R k).run v) :
+theorem sumTo_sound {k v : N} (h : KicsLean.answersRaw (SumTo.sumTo.R k).run v) :
     Obs (sumToT (encN k)) (encN v) :=
   (sumTo_paired k v).mpr h
 
@@ -84,14 +84,14 @@ theorem sumTwo_paired :
 /-! ## M5 -/
 
 /-- `sumTo 0` does not answer `1`. -/
-theorem sumTo_zero_not_one : ¬ KicsLean.answers (SumTo.sumTo.R N.zero).run (N.succ N.zero) := by
+theorem sumTo_zero_not_one : ¬ KicsLean.answersRaw (SumTo.sumTo.R N.zero).run (N.succ N.zero) := by
   intro h
   exact Cleap.Source.Recursion.sumTo_not_obs_one (sumTo_sound h)
 
 /-- **M5.** The mutant source term observes `1` at `k = 0`, and `sumTo 0` does not answer
 `1`, so the mutant does not pair with `sumTo`'s program. -/
 theorem m5 : Obs (sumToM (encN N.zero)) (encN (N.succ N.zero)) ∧
-    ¬ KicsLean.answers (SumTo.sumTo.R N.zero).run (N.succ N.zero) ∧
+    ¬ KicsLean.answersRaw (SumTo.sumTo.R N.zero).run (N.succ N.zero) ∧
     ¬ SourceLevel (sumToM (encN N.zero)) Faithful.enc (SumTo.sumTo.R N.zero).run :=
   ⟨Cleap.Source.Recursion.sumToM_obs_one, sumTo_zero_not_one,
     fun h => sumTo_zero_not_one ((h (N.succ N.zero)).mp Cleap.Source.Recursion.sumToM_obs_one)⟩

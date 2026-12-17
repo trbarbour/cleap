@@ -8,7 +8,7 @@ import Cleap.Bridge.Extract
 Fable's design review before C3d (`doc/reports/REPORT-C3d.md`).
 
 * `SourceLevelA`: the source observes exactly the encoded answers of the **joint** denotation
-  `KicsLean.answersA` (atoms read by their truth). `SourceLevel` is stated over `answers`, which
+  `KicsLean.answersA` (atoms read by their truth). `SourceLevel` is stated over `answersRaw`, which
   reads an atom guard as a cut, so it cannot hold of a program with atoms.
 * **X1.** `source% twoGuards` is the source term with two atoms, by `rfl`.
 * **Pairing.** Astra's two branches `(atom!(x ≤ 0) &> x) <|> (atom!(x = 1) &> succ (succ x))`:

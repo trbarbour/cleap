@@ -9,7 +9,7 @@ Prototype step 2 (doc/TASK.md), corrected in step 2b (doc/TASK-2.md, C1–C5).
 * `eval D t` follows choices and holes through the decision map `D`, checks every
   guard against `D`, and normalises the value (no `choice`, `guard` or `cut` remains).
   Its result is an `Outcome` (B11).
-* The denotation `answers` is defined over valuations in `Meaning.lean` (G6).
+* The denotation `answersRaw` is defined over valuations in `Meaning.lean` (G6).
 * `searchAt n P` explores `P n s₀` breadth-first over decision maps (B14) and
   `Refining.search k P` runs rounds at fuel 1, 2, 4, … below `k`, then `k`, for a program
   that refines with fuel, and stops at the first exhaustive one (B13, C5, H4).

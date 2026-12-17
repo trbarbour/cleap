@@ -47,7 +47,7 @@ theorem sem_of_toNat (σ : Valuation) : ∀ {t : N.L} {v : Nat}, t.toNat? = some
 abbrev refAdd : Refining N.L := guardedAddR two
 
 /-- **T1 on the reference, sound half.** Every answer of `x + y =:= 2 &> x` is at most 2. -/
-theorem refAdd_answers_le {v : Nat} (h : answers refAdd.run v) : v ≤ 2 := by
+theorem refAdd_answers_le {v : Nat} (h : answersRaw refAdd.run v) : v ≤ 2 := by
   obtain ⟨n, σ, hσ, hv⟩ := h
   -- `guardedAdd two n root = ensure.L n (unify s₃ (add.L n x y) two) x`.
   obtain ⟨hb, hx⟩ := Bool.L.ensure.L_sound (R := N.L) (β := Nat) hv
@@ -110,7 +110,7 @@ theorem refAdd_covered_iff (v : Nat) :
 
 /-- **T1 on the reference.** The answers of `x + y =:= 2 &> x` are exactly the solutions of
 `x + y = 2` projected on `x`. -/
-theorem refAdd_answers (v : Nat) : answers refAdd.run v ↔ v ≤ 2 := by
+theorem refAdd_answers (v : Nat) : answersRaw refAdd.run v ↔ v ≤ 2 := by
   refine ⟨refAdd_answers_le, fun hv => ?_⟩
   obtain ⟨a, ha, σ, hσ, hs, hi⟩ := (refAdd_covered_iff v).mpr hv
   exact Refining.search_answers refAdd refAdd_good 8 _ a ha σ v hσ hs hi
@@ -120,7 +120,7 @@ answers cover are exactly the program's answers. -/
 theorem refAdd_search :
     (refAdd.search 8).flags.exhaustive = true ∧
     ∀ v : Nat, (∃ a ∈ (refAdd.search 8).answers, ∃ σ, Coherent σ ∧ (σ ⊨ a.map) ∧
-        Instance σ a.value v) ↔ answers refAdd.run v :=
+        Instance σ a.value v) ↔ answersRaw refAdd.run v :=
   ⟨refAdd_search_result.1, fun v => (refAdd_covered_iff v).trans (refAdd_answers v).symm⟩
 
 /-! ## Transport (J1) on the reference
@@ -142,7 +142,7 @@ def copyAdd : Program Copy := fun n s => Copy.mk (refAdd.run n s)
 
 /-- **T1 by transport.** The copy's answers are those of the reference: `{0, 1, 2}`. -/
 theorem copyAdd_answers (v : Nat) :
-    @answers Copy Nat (Transport.semantics copyIso.toRefMaps natIso.fwd) copyAdd v ↔ v ≤ 2 := by
+    @answersRaw Copy Nat (Transport.semantics copyIso.toRefMaps natIso.fwd) copyAdd v ↔ v ≤ 2 := by
   rw [Transport.answers_iff copyIso natIso]
   exact ⟨fun ⟨_, h, hv⟩ => hv ▸ (refAdd_answers _).mp h,
     fun h => ⟨v, (refAdd_answers v).mpr h, rfl⟩⟩

@@ -26,7 +26,7 @@ open Cleap.Source (Obs Val Ty Tm Total Derives Le)
 open Cleap.Bridge
 
 /-- Every bit is an answer of `e2b`. -/
-theorem e2b_answers (b : Bit) : KicsLean.answers e2b.L b :=
+theorem e2b_answers (b : Bit) : KicsLean.answersRaw e2b.L b :=
   (p2 b).mp ((Source.Examples.e2b_obs _).mpr (by cases b <;> simp [enc]))
 
 /-! ## C2: a constant encoding -/
