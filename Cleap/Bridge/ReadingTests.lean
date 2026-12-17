@@ -73,7 +73,7 @@ theorem gq_binding : SourceLevel gq.ctx (source% gq) Faithful.enc gq.L := fun b 
 
 -- G1: the binding statement is true but refused for a joint query.
 /--
-error: logic: `Cleap.Bridge.ReadingTests.gq`'s reading is joint (`Cleap.Bridge.ReadingTests.gq.L` posts an atom); `Cleap.Bridge.ReadingTests.gq_binding_reg` is a binding statement, which cuts at the atom, and a cut is not a failure; state `Cleap.Bridge.SourceLevelA` (R5 of doc/TASK-B1.md)
+error: logic: `Cleap.Bridge.ReadingTests.gq`'s reading is joint (`Cleap.Bridge.ReadingTests.gq.L` may post an atom); `Cleap.Bridge.ReadingTests.gq_binding_reg` is a binding statement, which cuts at the atom, and a cut is not a failure; state `Cleap.Bridge.SourceLevelA` (R5 of doc/TASK-B1.md)
 -/
 #guard_msgs in
 @[logic_capability gq source] theorem gq_binding_reg :
@@ -81,7 +81,7 @@ error: logic: `Cleap.Bridge.ReadingTests.gq`'s reading is joint (`Cleap.Bridge.R
 
 -- `sourceRaw` is refused for a joint query.
 /--
-error: logic: `Cleap.Bridge.ReadingTests.gq`'s reading is joint (`Cleap.Bridge.ReadingTests.gq.L` posts an atom); the raw binding claim `sourceRaw` cuts at the atom, and a cut is not a failure; state `source` jointly (`Cleap.Bridge.SourceLevelA`)
+error: logic: `Cleap.Bridge.ReadingTests.gq`'s reading is joint (`Cleap.Bridge.ReadingTests.gq.L` may post an atom); the raw binding claim `sourceRaw` cuts at atoms, and a cut is not a failure; state `source` jointly (`Cleap.Bridge.SourceLevelA`)
 -/
 #guard_msgs in
 @[logic_capability gq sourceRaw] theorem gq_raw_reg :
@@ -93,7 +93,7 @@ error: logic: `Cleap.Bridge.ReadingTests.gq`'s reading is joint (`Cleap.Bridge.R
     SourceLevelA gq.ctx (source% gq) Faithful.enc gq.L := gq_joint
 
 /--
-info: Cleap.Bridge.ReadingTests.gq: program Cleap.Bridge.ReadingTests.gq.L; typing context: generated (Cleap.Bridge.ReadingTests.gq.ctx); reading: joint (Cleap.Bridge.ReadingTests.gq.L posts an atom)
+info: Cleap.Bridge.ReadingTests.gq: program Cleap.Bridge.ReadingTests.gq.L; typing context: generated (Cleap.Bridge.ReadingTests.gq.ctx); reading: joint (`Cleap.Bridge.ReadingTests.gq.L` may post an atom)
   source: Cleap.Bridge.ReadingTests.gq_joint_reg; evidence: [Cleap.Bridge.ReadingTests.gq_joint_reg, Cleap.Bridge.instFaithfulNNat, Cleap.Bridge.ReadingTests.gq.typed]; axioms: propext + Quot.sound
 -/
 #guard_msgs in #logic_record gq
@@ -103,7 +103,7 @@ info: Cleap.Bridge.ReadingTests.gq:
   good: proved by Cleap.Bridge.ReadingTests.gq.good (generated); axioms: propext + Quot.sound
   exact: proved by KicsLean.Capability.exact_of (iterates, good); axioms: propext + Quot.sound
   source: proved by Cleap.Bridge.ReadingTests.gq_joint_reg (registered); axioms: propext + Quot.sound
-  reading: joint (Cleap.Bridge.ReadingTests.gq.L posts an atom)
+  reading: joint (`Cleap.Bridge.ReadingTests.gq.L` may post an atom)
   rigid callees: none
   axioms of Cleap.Bridge.ReadingTests.gq.R: none; computational: none
 -/

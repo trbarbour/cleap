@@ -48,6 +48,8 @@ migrated=(
   'Cleap/Bridge/RecPaired.lean' 'Cleap/Bridge/CheckedPaired.lean'
   # Step N4: atom pairings from a lemma library.
   'Cleap/Bridge/PVal.lean' 'Cleap/Bridge/PairSound.lean' 'Cleap/Bridge/PairComplete.lean' 'Cleap/Bridge/AtomPairedGen.lean' 'Cleap/Bridge/V2Regressions.lean' 'Cleap/Bridge/PairCompleteF.lean' 'Cleap/Bridge/AtomPairedGenF.lean' 'Cleap/Bridge/PairRec.lean' 'Cleap/Bridge/PairRecGen.lean' 'Cleap/Bridge/PairChecked.lean' 'Cleap/Bridge/PairUnify.lean' 'Cleap/Bridge/PairUnifyGen.lean'
+  # Step B2 (doc/TASK-B2.md, B2.3): the open pairing of `sumTo` (after K2, H13), and B2's modules.
+  'Cleap/Bridge/SumToOpen.lean' 'Cleap/Bridge/ReadingDiagnosticsTests.lean' 'Cleap/Bridge/MissingReadingTests.lean'
 )
 
 pattern='(\bopen\s+Classical\b|(^|[^.[:alnum:]_])classical\b|\bClassical\.(byCases|em|choice)\b)'
