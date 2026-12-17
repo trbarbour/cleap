@@ -5,6 +5,11 @@ on:
   push:
     branches: [main]
   pull_request:
+    # A PR that changes only documentation gets the same result as main: no step reads a
+    # Markdown file (doc/CHECKS.md). Such a PR merges on review alone (Tim, 17 December).
+    paths-ignore:
+      - 'doc/**'
+      - '**/*.md'
   workflow_dispatch:
 
 permissions:

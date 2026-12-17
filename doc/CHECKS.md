@@ -26,7 +26,7 @@ How the KicsLean package is built and which automated checks guard it, each trac
 
 ## Checks
 
-CI (`.github/workflows/ci.yml`) runs these on every push to `main` and every pull request. Each can be run locally with the same command.
+CI (`.github/workflows/ci.yml`) runs these on every push to `main` and every pull request that changes more than documentation. A pull request that changes only `doc/**` or Markdown files is skipped (`paths-ignore`): no check reads those files, so its result would be main's; such a pull request merges on review alone (Tim, 17 December). Each check can be run locally with the same command.
 
 | # | Check | Command | Fails on | Traces to |
 | --- | --- | --- | --- | --- |
