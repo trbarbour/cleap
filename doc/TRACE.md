@@ -718,3 +718,18 @@ No TASK brief: the plan is Fable's, recorded in `doc/reports/REPORT-N4.md`.
 | Completeness: one rule per source former; a derivation's choices become a sorted root assignment | L4, L15, L16, D12, D28, D32 | `Cmp.*`, `Supp`, `RootsOK`, `sorted_val`, `answersA_complete` (`Cleap/Bridge/PairComplete.lean`) |
 | The general pairing from the two halves | L4, L5, L15, D37 | `paired_of`; `X_paired` for the eight examples; `two_paired'` (C3d statement), `SourceLevelA.of_ref`, `two_paired_L'` |
 | A lifter that drops a repeated operand, or duplicates a let-bound choice, is caught | L5, D1, D11 | `rep1M_unpaired`, `letChoiceM_unpaired` (`Cleap/Bridge/AtomPairedGen.lean`) |
+
+## 39. Step N2: answers over sorted valuations
+
+No TASK brief: the plan is Fable's, after `doc/REVIEW-63-79.md` §1; recorded in `doc/reports/REPORT-N2.md`.
+
+| Item | Requirements and decisions | Verified by |
+| --- | --- | --- |
+| The sorted relation over an interpretation; the joint relation as an instance | L4, L14, D12, D28 | `answersWith`, `answersSorted`, `answersA_iff_with` (`KicsLean/SortedAnswers.lean`) |
+| A coherent valuation repairs to a coherent sorted one | L4, D28 | `repairV`, `coherent_repairV`, `sorted_repairV` |
+| Typed programs keep their values under the repair, for number and Boolean contexts | L4, D12, D28 | `N.L.sem_repair`, `Bool.L.sem_repair`, `Conserves`, `Transport.conserves` |
+| Sorted and raw answers agree on typed programs | L4, L14, D12 | `answersSorted_iff_raw`; `t3`, `t5` (`Cleap/Tests/SortedAnswers.lean`) |
+| Sorted and joint answers agree without atoms | L4, D37 | `N.L.answersSorted_iff_answersA`; `t6` |
+| An ill-typed context changes the answers; a mixed alias is sorted but not compatible | L4, D28 | `t1`, `t2` |
+| The generated `positive` query under its generated context | L4, L17 | `t4` |
+
