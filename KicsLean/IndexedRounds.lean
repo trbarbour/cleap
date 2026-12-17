@@ -285,6 +285,14 @@ theorem refSolverC_model_le (closer : List Atom → Option Comb) (r f : Nat) (Γ
   · rw [hc] at hΓ'; cases hΓ'
   · rw [hb] at hΓ'; exact boxStep_model_le hΓ'
 
+/-- **Where the exact store is not built** (I9, Z3): a leaf with a non-empty log is unresolved, for
+every solver and every credit. More credit cannot fix it. -/
+theorem leafLabel_unbuilt (S : TypingCtx) (solver : List Atom → Verdict) (credit : Nat) {b : Branch}
+    (hne : b.log.isEmpty = false) (hE : exactStore S b.map b.log.cols = none) :
+    leafLabel S solver credit b = some .unresolved := by
+  unfold leafLabel
+  rw [if_neg (by rw [hne]; exact Bool.false_ne_true), hE]
+
 /-! ## N3–N5: the run -/
 
 section Run

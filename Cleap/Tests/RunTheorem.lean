@@ -1,4 +1,5 @@
 import Cleap.Tests.IndexedRounds
+import Cleap.Tests.ExactStore
 
 /-!
 # The run theorem on a growing sibling (step U1, Z1)
@@ -14,6 +15,9 @@ of `sib`, `2x = 8`, whose model `x = 4` lies outside the first boxes (radius 0 t
 * The rounds of the reference schedule: no round is exhaustive, the node count grows with the
   stage, and the shallow witness is reported from stage 5 on (`z_stages`); the stream of eight
   rounds has it at 5, 6 and 7 (`z_stream_8`).
+* **Z3**: an atom on a pair-typed column is refused, with its reason, at every one of ten stages
+  (`z3_rounds`); a leaf whose exact store is not built is unresolved at every credit (`z3_label`,
+  from `leafLabel_unbuilt`).
 -/
 
 namespace Cleap.Tests.RunTheorem
@@ -216,6 +220,32 @@ theorem z_stream_8 :
     sview (searchIStages ctxZ 5 (refSchedule fun _ => none) false zR.run (List.range 8)
       IRounds.start) = [(5, 32, 1, [4]), (6, 64, 1, [4]), (7, 128, 1, [4])] := by
   decide +kernel
+
+/-! ## Z3: a column the exact store cannot take -/
+
+/-- `x` (`.prog [0]`) is a pair. -/
+def pairCtxZ : TypingCtx := fun p => if p = [0] then some (.data (.prod .nat .nat)) else some (.data .nat)
+
+/-- An atom on the pair-typed `x`. -/
+def pz : KicsLean.N.L := .guard g1 (.atom (eqC Cleap.Tests.Constrained.xId 4)) .zero
+
+def pzR : Refining KicsLean.N.L := ⟨fun _ _ => pz, fun _ _ => KicsLean.N.L.Approx.refl pz⟩
+
+/-- **Z3, the run.** Ten rounds of the reference schedule, credit up to 512: no candidate at any
+stage, the post refused with its reason (a wrong type code), no round exhaustive. -/
+theorem z3_rounds : (List.range 10).map (fun j =>
+    let r := roundI pairCtxZ 5 (refSchedule fun _ => none) pzR.run j
+    (r.candidates.length, r.refused, r.exhaustive)) =
+    (List.range 10).map (fun _ => (0, [⟨g1, .wrongType⟩], false)) := by
+  decide +kernel
+
+/-- **Z3, the label.** A branch that did log an atom on a column whose store is not built (here
+`positive`'s map, whose `x` is a pair under `pairCtxZ`) is unresolved at every credit. -/
+theorem z3_label (solver : List Atom → Verdict) (credit : Nat) :
+    leafLabel pairCtxZ solver credit
+      ⟨Cleap.Tests.ExactStore.posMap, [(g1, eqC Cleap.Tests.Constrained.xId 1)]⟩ =
+      some .unresolved :=
+  leafLabel_unbuilt pairCtxZ solver credit rfl (Option.isNone_iff_eq_none.mp (by decide +kernel))
 
 /-! ## Axioms (pinned) -/
 
