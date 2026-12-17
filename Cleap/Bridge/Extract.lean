@@ -2,6 +2,7 @@ import Lean
 import Cleap.Source.Syntax
 import Cleap.Placeholders
 import Cleap.Bridge.CheckedOp
+import Cleap.Meta.Ext
 
 /-!
 # Cleap.Bridge.Extract: from a `@[logic]` declaration to a source term (doc/TASK-S2.md, V7)
@@ -471,6 +472,10 @@ def tmOfAux : Nat → Scope → Expr → MetaM Expr
         if c == cs && args.size == 1 then
           return ← mkAppM ``Cleap.Source.Tm.succ #[← rec' s args[0]!]
       if (Structural.eqnInfoExt.find? (← getEnv) c).isSome then
+        -- Only a callee the lifter lifts by narrowing has the lazy recursion `recNat` means;
+        -- any other is called rigidly, its arguments made ground first (Codex on PR 93).
+        unless (Cleap.Meta.findIn Cleap.Meta.liftedFunExt (← getEnv) c).isSome do
+          throwError "source%: `{c}` is called rigidly (it has no narrowing lift); only a `@[logic]` recursion is read as `recNat`"
         return ← recCallOf rec' s e c (fn.constLevels!) args
       if (WF.eqnInfoExt.find? (← getEnv) c).isSome then
         throwError "source%: `{c}` uses well-founded recursion; only structural recursion on a number is in the fragment"

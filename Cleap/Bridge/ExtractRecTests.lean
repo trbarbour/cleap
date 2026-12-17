@@ -11,7 +11,7 @@ import Cleap.Source.Recursion
   N3's hand-written terms, by `rfl`. `sumTo` and `2 − 1` are read on closed copies with the
   literals inlined: `sumTo` has a parameter, and `twoMinusOne` calls a non-recursive definition,
   both outside the fragment.
-* **T5.** A recursion with two recursive calls, a recursion on two numbers at once (a pair of
+* **T5.** A plain recursion that the lifter calls rigidly, a recursion with two recursive calls, a recursion on two numbers at once (a pair of
   arguments: the `match` decides on a fixed parameter), a checked conditional over one variable
   and an unregistered one are refused, with pinned messages.
 -/
@@ -122,5 +122,19 @@ error: source%: no registered checked operation (`CheckedOp`) for this condition
 -/
 #guard_msgs in
 example : Tm [] .nat := source% unreg
+
+/-- A plain structural recursion, which the lifter calls rigidly (its arguments ground first):
+not read as `recNat`, whose zero branch would ignore the failed second argument (Codex on PR 93). -/
+def plainF : N → N → N
+  | .zero, _ => .zero
+  | .succ p, b => plainF p b
+
+@[logic] def callsPlain : N := let a : N := N.zero; let b : N := failed; plainF a b
+
+/--
+error: source%: `Cleap.Bridge.ExtractRecTests.plainF` is called rigidly (it has no narrowing lift); only a `@[logic]` recursion is read as `recNat`
+-/
+#guard_msgs in
+example : Tm [] .nat := source% callsPlain
 
 end Cleap.Bridge.ExtractRecTests
