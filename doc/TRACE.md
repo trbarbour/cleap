@@ -943,3 +943,16 @@ This round ports L24 into the design doc, adds Q26, answers Q24 for typed and sc
 | D14 cap | A cap belongs in the contract of a fee policy (REPORT-K2) | The half-share policy delivers with no cap (L24) | **Retain** the cap as sufficient and optional |
 | D32 hand context | A hand route might be stated simply | There is no specification of "the" context apart from the lifter's walk | **Close** the route |
 
+
+## 51. Step B2 (TASK-B2.md): the record's diagnostics; the reading of an ordinary call
+
+Complete; `doc/reports/REPORT-B2.md`.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| B2.1: the fallback advice follows the reading: `sourceRaw` recommended only to binding queries; a joint query told the missing evidence and that there is no raw fallback (M1) | D32, L20, L22 | `fallbackText`, `statementOf` (`Cleap/Meta/Capability.lean`); J1 `jq1`, J2 `jq2`, J3 `bq1`, `bq2` (`Cleap/Bridge/ReadingDiagnosticsTests.lean`) |
+| B2.1: a reading is reported as "may post an atom", and a callee with no record is named as such (M2) | D32, L20 | `viaText`, `readingText`; J4 `uq`, `unreach`; `ReadingTests` pins |
+| B2.2: a claim stated as the query's own reading requires a recorded reading; `paired` stays, labelled a supplied specification (M3) | D32, L20, L22 | `noReadingMsg`, `statementOf`, `#logic_record`; J5 `hq` (`Cleap/Bridge/MissingReadingTests.lean`), before-state in its module doc |
+| B2.3: the open pairing of `sumTo` on the migration list | L13, A1 V6 | `scripts/check-classical.sh` (J6) |
+| B2.4: a call of a non-recursive `@[logic]` declaration read as its arguments bound once, in context order (M4); higher-order arguments, unsaturated applications and unreadable callees refused (M5) | D34, L15, L16 | `letChain`, `callOf` (`Cleap/Bridge/Extract.lean`); D1 `call1_reads`, `call2_reads`; J7 `sumToCall_reads`; J8 `callHof`, `unsatApp`, `callLamBody` (`Cleap/Bridge/CallReading.lean`); `callsOther` (`ExtractTests`) |
+| B2.4: a call's pairing from the callee's open pairing; distinguishable arguments; one choice used twice; two independent mutants | D34, L4, L15 | D2 `f2_open_snd`, `f2_open_cmpF`, `call2_paired`, `call2_obs`; D3 `call1_obs`; D4 `call2Rev_caught`, `call1Dup_caught`, `mutants_independent`; `callKonst_obs` |
