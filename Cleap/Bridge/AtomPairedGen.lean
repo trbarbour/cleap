@@ -211,42 +211,42 @@ theorem letChoice_snd (n : Nat) (σ : Valuation) (hσ : Coherent σ) :
 
 /-! ## Soundness of the joint answers -/
 
-theorem two_sound (S : KicsLean.SortCtx) {b : Nat}
+theorem two_sound (S : KicsLean.TypingCtx) {b : Nat}
     (h : KicsLean.answersA S (fun n s => (twoGuards.L n s).toRef) b) :
     Obs (source% twoGuards) (Val.ofNat b) :=
   answersA_sound (fun n σ _ => two_snd n σ) S h
 
-theorem between_sound (S : KicsLean.SortCtx) {b : Nat}
+theorem between_sound (S : KicsLean.TypingCtx) {b : Nat}
     (h : KicsLean.answersA S (fun n s => (between.L n s).toRef) b) :
     Obs (source% between) (Val.ofNat b) :=
   answersA_sound (fun n σ _ => between_snd n σ) S h
 
-theorem rep1_sound (S : KicsLean.SortCtx) {b : Nat}
+theorem rep1_sound (S : KicsLean.TypingCtx) {b : Nat}
     (h : KicsLean.answersA S (fun n s => (rep1.L n s).toRef) b) :
     Obs (source% rep1) (Val.ofNat b) :=
   answersA_sound (fun n σ _ => rep1_snd n σ) S h
 
-theorem rep2_sound (S : KicsLean.SortCtx) {b : Nat}
+theorem rep2_sound (S : KicsLean.TypingCtx) {b : Nat}
     (h : KicsLean.answersA S (fun n s => (rep2.L n s).toRef) b) :
     Obs (source% rep2) (Val.ofNat b) :=
   answersA_sound (fun n σ _ => rep2_snd n σ) S h
 
-theorem gt_sound (S : KicsLean.SortCtx) {b : Nat}
+theorem gt_sound (S : KicsLean.TypingCtx) {b : Nat}
     (h : KicsLean.answersA S (fun n s => (gt.L n s).toRef) b) :
     Obs (source% gt) (Val.ofNat b) :=
   answersA_sound (fun n σ _ => gt_snd n σ) S h
 
-theorem evens_sound (S : KicsLean.SortCtx) {b : Nat}
+theorem evens_sound (S : KicsLean.TypingCtx) {b : Nat}
     (h : KicsLean.answersA S (fun n s => (evens.L n s).toRef) b) :
     Obs (source% evens) (Val.ofNat b) :=
   answersA_sound (fun n σ _ => evens_snd n σ) S h
 
-theorem predAtom_sound (S : KicsLean.SortCtx) {b : Nat}
+theorem predAtom_sound (S : KicsLean.TypingCtx) {b : Nat}
     (h : KicsLean.answersA S (fun n s => (predAtom.L n s).toRef) b) :
     Obs (source% predAtom) (Val.ofNat b) :=
   answersA_sound (fun n σ hσ => predAtom_snd n σ hσ) S h
 
-theorem letChoice_sound (S : KicsLean.SortCtx) {b : Nat}
+theorem letChoice_sound (S : KicsLean.TypingCtx) {b : Nat}
     (h : KicsLean.answersA S (fun n s => (letChoice.L n s).toRef) b) :
     Obs (source% letChoice) (Val.ofNat b) :=
   answersA_sound (fun n σ hσ => letChoice_snd n σ hσ) S h
@@ -265,7 +265,7 @@ theorem dropped_operand (σ : Valuation) (u : Val .nat) (t : KicsLean.N.L) :
 
 For each example, `X_cmp`: the run at fuel 1 (any fuel for the examples without a `match`) is
 `Cmp`-related to `source% X`, from the rules of `Cleap.Bridge.PairComplete`; the side
-conditions (sort of each root, a root not already protected, supports) are closed by `rfl` and
+conditions (type code of each root, a root not already protected, supports) are closed by `rfl` and
 `decide`. With `X_snd`, `paired_of` gives `X_paired`. -/
 
 open PairComplete
@@ -388,7 +388,7 @@ theorem letChoice_paired : AtomPaired.SourceLevelA letChoice.ctx (source% letCho
 /-! ### At the generated type -/
 
 /-- **A reference pairing transports to the generated type** (`Transport.answersA_iff`). -/
-theorem SourceLevelA.of_ref {S : KicsLean.SortCtx} {e : Tm [] .nat} {P : KicsLean.Program N.L}
+theorem SourceLevelA.of_ref {S : KicsLean.TypingCtx} {e : Tm [] .nat} {P : KicsLean.Program N.L}
     (h : AtomPaired.SourceLevelA S e AtomPaired.encNat fun n s => (P n s).toRef) :
     AtomPaired.SourceLevelA S e AtomPaired.encN P := fun b => by
   have ht := KicsLean.Transport.answersA_iff Cleap.Tests.N.L.refIso Cleap.Tests.N.L.valIso
@@ -445,7 +445,7 @@ theorem rep1_not_two : ¬ Obs (source% rep1) (Val.ofNat 2) := by
 theorem rep1M_answers_two :
     KicsLean.answersA rep1M.ctx (fun n s => (rep1M.L n s).toRef) 2 :=
   ⟨3, val (upd (fun _ => gn 0) [0] (gn 2)), AtomPaired.coherent_val _,
-    sorted_val ((rootsOK_zero (by natOnly_tac rep1M.ctx rep1M.ctxR)).upd_data rfl 2), by decide +kernel⟩
+    wellTyped_val ((rootsOK_zero (by natOnly_tac rep1M.ctx rep1M.ctxR)).upd_data rfl 2), by decide +kernel⟩
 
 /-- **The dropped operand is caught.** -/
 theorem rep1M_unpaired : ¬ AtomPaired.SourceLevelA rep1M.ctx (source% rep1) AtomPaired.encNat
@@ -480,7 +480,7 @@ theorem letChoice_not_one : ¬ Obs (source% letChoice) (Val.ofNat 1) := by
 theorem letChoiceM_answers_one :
     KicsLean.answersA letChoiceM.ctx (fun n s => (letChoiceM.L n s).toRef) 1 :=
   ⟨3, val (upd (fun _ => gn 0) [0] (.app 1 [])), AtomPaired.coherent_val _,
-    sorted_val ((rootsOK_zero (by natOnly_tac letChoiceM.ctx letChoiceM.ctxR)).upd_branch rfl _),
+    wellTyped_val ((rootsOK_zero (by natOnly_tac letChoiceM.ctx letChoiceM.ctxR)).upd_branch rfl _),
     by decide +kernel⟩
 
 /-- **Run-time choice is caught.** -/

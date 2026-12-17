@@ -15,7 +15,7 @@ doc/TASK-C1b.md X1–X4, T2–T5, T7, T9.
   `[2, 0]` stays a store model, `positive_x2_relaxed`); with `x = 50`, at search fuel 1, still
   witnessed (the value check does not cut a large model here).
 * **T5**: `positive` with `x ≥ 1`: witnessed for one model; the result keeps its atoms.
-* **T7**: a context that gives `x` a pair sort: the exact store is not built and the relaxed path
+* **T7**: a context that gives `x` a pair type code: the exact store is not built and the relaxed path
   labels the answer.
 * **T9**: an atom over column 5 with two listed variables is refused.
 -/
@@ -24,14 +24,14 @@ namespace Cleap.Tests.ExactStore
 
 open Cleap.Tests
 open Cleap.Tests.Constrained
-open KicsLean (SortCtx Site Srt)
+open KicsLean (TypingCtx Site TypeCode)
 open KicsLean.Linear
 
-/-- Every root has the sort of numbers. -/
-def natCtx : SortCtx := fun _ => some (.data .nat)
+/-- Every root has the type code of numbers. -/
+def natCtx : TypingCtx := fun _ => some (.data .nat)
 
 /-- `x` (path `[0]`) is a pair. -/
-def pairCtx : SortCtx := fun p => if p = [0] then some (.data (.prod .nat .nat)) else some (.data .nat)
+def pairCtx : TypingCtx := fun p => if p = [0] then some (.data (.prod .nat .nat)) else some (.data .nat)
 
 /-- All sign vectors of length `n`. -/
 def signs : Nat → List (List Int)
@@ -50,7 +50,7 @@ def combSolver (Γ : List Atom) : Verdict :=
 def fixedSolver (m : List Int) : List Atom → Verdict := fun _ => .model m
 
 /-- The exact bridge on `positive` at search fuel `k`. -/
-def runP (S : SortCtx) (s : List Atom → Verdict) (Γ : List Atom) (k : Nat) : CResult N.L :=
+def runP (S : TypingCtx) (s : List Atom → Verdict) (Γ : List Atom) (k : Nat) : CResult N.L :=
   bridgeX S s 1 [xId, yId] Γ (OpenAnswer.positive.R.run k KicsLean.Supply.root)
     (OpenAnswer.positive.R.search k)
 
@@ -139,7 +139,7 @@ theorem t5_exact :
     (runP natCtx boxSolver [xGe1] 1).plain.map (·.map) = [posMap] := by
   decide +kernel
 
-/-- **T7.** With `x` of pair sort the exact store is not built; the relaxed path labels the answer
+/-- **T7.** With `x` of pair type code the exact store is not built; the relaxed path labels the answer
 at most a store model (W7), even where the relaxed model would lift (`positive_ge1` is witnessed on
 the relaxed bridge), and the result is then undecided. -/
 theorem t7_pair :

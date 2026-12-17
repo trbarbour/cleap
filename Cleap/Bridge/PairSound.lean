@@ -194,7 +194,7 @@ theorem Snd.case {σ : Valuation} (hσ : Coherent σ) {ρ : Env Γ} {s : Tm Γ .
 /-- **`answersA_sound`.** If every run is `Snd`-related to `e` under every coherent `σ`, every
 joint answer is an observation. -/
 theorem answersA_sound {e : Tm [] .nat} {P : KicsLean.Program KicsLean.N.L}
-    (hs : ∀ n σ, Coherent σ → Snd σ .nil e (P n KicsLean.Supply.root)) (S : KicsLean.SortCtx)
+    (hs : ∀ n σ, Coherent σ → Snd σ .nil e (P n KicsLean.Supply.root)) (S : KicsLean.TypingCtx)
     {b : Nat} (h : KicsLean.answersA S P b) : Obs e (Val.ofNat b) := by
   obtain ⟨n, σ, hσ, -, hv⟩ := h
   have hp := (pval_iff σ _ b).mp hv

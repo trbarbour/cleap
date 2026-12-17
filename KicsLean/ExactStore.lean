@@ -36,7 +36,7 @@ namespace KicsLean.Linear
 
 section Store
 
-variable {S : SortCtx}
+variable {S : TypingCtx}
 
 /-! ## Interning -/
 
@@ -158,16 +158,16 @@ structure ExactStore where
   atoms : List Atom
 
 /-- The checks under which the exact store is built (W7): the listed variables are distinct and
-scoped, every interned ID has the sort of numbers in the context `S`, and every interned entry is
-in the Peano part. The sort check is not used by the laws; it keeps a pair-sorted or unsorted ID
+scoped, every interned ID has the type code of numbers in the context `S`, and every interned entry is
+in the Peano part. The type-code check is not used by the laws; it keeps a pair-typed or untyped ID
 out of the store, so that no witness gives it a number (W7, L14). -/
-def exactOK (S : SortCtx) (D : DecisionMap) (vars : List ID) : Bool :=
+def exactOK (S : TypingCtx) (D : DecisionMap) (vars : List ID) : Bool :=
   decide vars.Nodup && vars.all D.scopedInB &&
-    (interned D vars).all (fun u => sortOf S u == some .nat) &&
+    (interned D vars).all (fun u => typeCodeOf S u == some .nat) &&
     (interned D vars).all (entryOK D (interned D vars))
 
 /-- **W5.** The exact store, or `none` outside the Peano part (W7). -/
-def exactStore (S : SortCtx) (D : DecisionMap) (vars : List ID) : Option ExactStore :=
+def exactStore (S : TypingCtx) (D : DecisionMap) (vars : List ID) : Option ExactStore :=
   if exactOK S D vars then
     some ⟨interned D vars, (nubID (interned D vars)).flatMap (entryAtoms D (interned D vars))⟩
   else none
@@ -658,7 +658,7 @@ inductive Refusal where
 
 section BridgeX
 
-variable {α : Type} [Normalize α] (S : SortCtx) (solver : List Atom → Verdict) (fuel : Nat) (vars : List ID)
+variable {α : Type} [Normalize α] (S : TypingCtx) (solver : List Atom → Verdict) (fuel : Nat) (vars : List ID)
   (Γ : List Atom) (t : α)
 
 /-- Label an exact-store model: pin it into the map; witnessed when the program has a value. -/
@@ -776,7 +776,7 @@ variable {α β : Type} [Normalize α] [Semantics α β] [Agrees α β] [Complet
 witnessed has an instance under one coherent valuation that satisfies its map, reads the listed
 variables as naturals and satisfies the atoms. -/
 theorem Refining.witnessedX_sound (P : Refining α) (hG : ∀ n, Completes.Good (P.run n Supply.root))
-    (k budget : Nat) (S : SortCtx) (solver : List Atom → Verdict) (fuel : Nat) (vars : List ID) (Γ : List Atom)
+    (k budget : Nat) (S : TypingCtx) (solver : List Atom → Verdict) (fuel : Nat) (vars : List ID) (Γ : List Atom)
     (hw : atomsWithin vars.length Γ = true) {c : CAnswer α}
     (hc : c ∈ (bridgeX S solver fuel vars Γ (P.run k Supply.root) (P.search k budget)).answers)
     {m : List Int} {D' : DecisionMap} (hl : c.label = .witnessed m D') :
@@ -827,7 +827,7 @@ theorem Refining.witnessedX_sound (P : Refining α) (hG : ∀ n, Completes.Good 
 /-- **R2 on the exact store.** An exhaustive exact-bridge result has only witnessed answers, each
 with a constrained instance. -/
 theorem Refining.bridgeX_exhaustive' (P : Refining α) (hG : ∀ n, Completes.Good (P.run n Supply.root))
-    (k budget : Nat) (S : SortCtx) (solver : List Atom → Verdict) (fuel : Nat) (vars : List ID) (Γ : List Atom)
+    (k budget : Nat) (S : TypingCtx) (solver : List Atom → Verdict) (fuel : Nat) (vars : List ID) (Γ : List Atom)
     (hw : atomsWithin vars.length Γ = true)
     (h : (bridgeX S solver fuel vars Γ (P.run k Supply.root) (P.search k budget)).flags.exhaustive = true) :
     ∀ c ∈ (bridgeX S solver fuel vars Γ (P.run k Supply.root) (P.search k budget)).answers,
@@ -843,7 +843,7 @@ theorem Refining.bridgeX_exhaustive' (P : Refining α) (hG : ∀ n, Completes.Go
 /-- **Completeness with atoms on the exact store.** -/
 theorem Refining.bridgeX_complete (P : Refining α) (hG : ∀ n, Completes.Good (P.run n Supply.root))
     (k budget : Nat) (hex : (P.search k budget).flags.exhaustive = true)
-    (S : SortCtx) (solver : List Atom → Verdict) (fuel : Nat) (vars : List ID) (Γ : List Atom)
+    (S : TypingCtx) (solver : List Atom → Verdict) (fuel : Nat) (vars : List ID) (Γ : List Atom)
     (hw : atomsWithin vars.length Γ = true) :
     ∃ n, ∀ m, n ≤ m → ∀ (σ : Valuation) (v : β), Coherent σ →
       Semantics.sem σ (P.run m Supply.root) = .value v → NatAt σ vars →

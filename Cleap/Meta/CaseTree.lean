@@ -101,12 +101,12 @@ structure LGroup where
   supply : Bool
   deriving Inhabited
 
-/-- What a site of a lifted definition is to its sort context (step N1): the ID of a program
-choice, the ID of a logic variable of a sort, or the supply of a call, whose IDs the callee's
+/-- What a site of a lifted definition is to its typing context (step N1): the ID of a program
+choice, the ID of a logic variable with a type code, or the supply of a call, whose IDs the callee's
 context describes. Sites of guards (`=:=`, `atom!`) decide nothing and are not recorded. -/
 inductive SiteKind where
   | branch
-  /-- `KicsLean.Site.data s`, with `s` the syntax of a `KicsLean.Srt`. -/
+  /-- `KicsLean.Site.data s`, with `s` the syntax of a `KicsLean.TypeCode`. -/
   | data (s : TSyntax `term)
   /-- A call of a unit lifted in the same run: its sites are numbered with this run's. -/
   | callSelf
@@ -152,7 +152,7 @@ structure LiftState where
   sites : Nat := 0
   /-- The kind of each recorded site (step N1). -/
   siteKinds : Array (Nat × SiteKind) := #[]
-  /-- Why no sort context can be generated for this definition, if one can't (step N1). -/
+  /-- Why no typing context can be generated for this definition, if one can't (step N1). -/
   noCtx? : Option String := none
   nodeIds : Nat := 0
 
@@ -222,7 +222,7 @@ def freshSite : LiftM Nat := do
 def noteSite (n : Nat) (k : SiteKind) : LiftM Unit :=
   modify fun s => { s with siteKinds := s.siteKinds.push (n, k) }
 
-/-- Records that the definition gets no sort context, keeping the first reason (step N1). -/
+/-- Records that the definition gets no typing context, keeping the first reason (step N1). -/
 def noCtx (why : String) : LiftM Unit :=
   modify fun s => if s.noCtx?.isSome then s else { s with noCtx? := some why }
 

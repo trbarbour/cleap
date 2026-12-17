@@ -1,11 +1,11 @@
 import KicsLean.WellScoped
 
 /-!
-# KicsLean.SortCounterexample: a well-scoped map with no model at two sorts (step R1, X1–X3)
+# KicsLean.SortCounterexample: a well-scoped map with no model at two types (step R1, X1–X3)
 
 doc/TASK-R1.md, R1.0; doc/REVIEW-24-36.md §2; doc/DESIGN.md, D28 (traces to L14, L17).
 
-`WellScoped` (G8) and the untyped decision map say nothing about sorts. The map
+`WellScoped` (G8) and the untyped decision map say nothing about type codes. The map
 `D = [(i, alias j)]`, with `i = prog [0]` and `j = prog [1]`, is well-scoped and is what
 `addBind` builds from the empty map (**X1**). Probing `i` at the number type and `j` at the
 pair type both resolve to the same open hole `j` (**X2**). But a valuation satisfying `D` gives
@@ -14,11 +14,11 @@ numbers (**X3**). So the instance argument of steps 2c–3i ("every reported ans
 instance", `searchAt_has_instance`), which builds a model from per-type default witnesses, has
 no model to build for an answer that reads `i` as a number and `j` as a pair.
 
-**This is the gap D28 closes** (sort-compatible states, step R2). It is not a search bug:
+**This is the gap D28 closes** (type-compatible states, step R2). It is not a search bug:
 nothing here shows that the search builds this map from a well-typed program. The proved
-theorems of steps 2c–3i are about single-sort maps (`N.L`, `Bool.L` and types transported to
+theorems of steps 2c–3i are about single-type maps (`N.L`, `Bool.L` and types transported to
 them), where the gap cannot arise. X1–X3 are pinned so that R2 changes their status (for
-example by proving that the map is not sort-compatible) rather than deleting them.
+example by proving that the map is not type-compatible) rather than deleting them.
 -/
 
 namespace KicsLean.SortCounterexample
@@ -29,7 +29,7 @@ def i : ID := .prog [0]
 /-- The pair variable. -/
 def j : ID := .prog [1]
 
-/-- The cross-sort alias. -/
+/-- The cross-type alias. -/
 def D : DecisionMap := [(i, .alias j)]
 
 /-- **X1.** `D` is well-scoped (by the checker, `wellScoped_sound`), and `addBind` builds it

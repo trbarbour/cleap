@@ -204,23 +204,23 @@ def etaBound (env : Environment) (e : Expr) : Option Nat :=
       | _ => none
   | _ => none
 
-/-- The sort (`KicsLean.Srt`) of a logic variable's type, as syntax, when it has one (step N1):
+/-- The type code (`KicsLean.TypeCode`) of a logic variable's type, as syntax, when it has one (step N1):
 a type connected to `KicsLean.N.L` or `KicsLean.Bool.L`, or a product of such types. -/
-partial def srtStx (ty : Expr) : LiftM (Option Term) := do
+partial def typeCodeStx (ty : Expr) : LiftM (Option Term) := do
   let ty ← inCtx (whnf ty)
   let env ← getEnv
   match ty.getAppFn.constName? with
   | some ``Prod =>
     let args := ty.getAppArgs
     unless args.size == 2 do return none
-    let some a ← srtStx args[0]! | return none
-    let some b ← srtStx args[1]! | return none
-    return some (← `(KicsLean.Srt.prod $a $b))
+    let some a ← typeCodeStx args[0]! | return none
+    let some b ← typeCodeStx args[1]! | return none
+    return some (← `(KicsLean.TypeCode.prod $a $b))
   | some t =>
     match findIn connectionExt env t with
     | some c =>
-      if c.ref == ``KicsLean.N.L then return some (← `(KicsLean.Srt.nat))
-      else if c.ref == ``KicsLean.Bool.L then return some (← `(KicsLean.Srt.bool))
+      if c.ref == ``KicsLean.N.L then return some (← `(KicsLean.TypeCode.nat))
+      else if c.ref == ``KicsLean.Bool.L then return some (← `(KicsLean.TypeCode.bool))
       else return none
     | none => return none
   | none => return none
@@ -525,9 +525,9 @@ partial def liftConstApp (ctx : BodyCtx) (c : Name) (args : Array Expr) : LiftM 
     inCtx (checkAdmissible args[0]!)
     let n ← freshSite
     if ctx.dynamic then noCtx "a logic variable inside a lambda"
-    else match ← srtStx args[0]! with
+    else match ← typeCodeStx args[0]! with
       | some st => noteSite n (.data st)
-      | none => noCtx s!"a logic variable of a type with no sort"
+      | none => noCtx s!"a logic variable of a type with no type code"
     let some sv := ctx.supply? | throwError "lift: a supply is needed here but the group has none"
     return ← `(KicsLean.NonDet.hole (Cleap.Supply.idAt $(quote n) $sv))
   if c == ``Logic.unify && args.size ≥ 3 then
@@ -642,7 +642,7 @@ partial def liftConstApp (ctx : BodyCtx) (c : Name) (args : Array Expr) : LiftM 
     for i in [:n] do
       if mask i then args' := args'.push (← liftExpr ctx args[i]!)
     let ctxR := lf.lift.getPrefix ++ `ctxR
-    if lf.supply && !env.contains ctxR then noCtx s!"a call of `{lf.lift.getPrefix}`, which has no sort context"
+    if lf.supply && !env.contains ctxR then noCtx s!"a call of `{lf.lift.getPrefix}`, which has no typing context"
     let sArg ← if lf.supply then
         pure #[← siteSupply ctx (if env.contains ctxR then some (.callExt ctxR) else none)]
       else pure #[]
@@ -1052,12 +1052,12 @@ end
 
 /-! ## Entry point -/
 
-/-- The sort context of each source `f` of a lifted group (step N1), when every site is known:
+/-- The typing context of each source `f` of a lifted group (step N1), when every site is known:
 `f.ctxR` reads a root path from the outermost site inward (`Supply.site` puts the newest site
 first, so `f.ctx p := f.ctxR p.reverse`). A choice's site is a branch site, a logic variable's
-site is a data root of its type's sort, and a call's site continues in the callee's context;
+site is a data root of its type's type code, and a call's site continues in the callee's context;
 everything else has none. -/
-def emitSortCtx (sources : Array Name) : LiftM Unit := do
+def emitTypingCtx (sources : Array Name) : LiftM Unit := do
   if (← get).noCtx?.isSome then return
   let kinds := (← get).siteKinds
   for src in sources do
@@ -1076,13 +1076,13 @@ def emitSortCtx (sources : Array Name) : LiftM Unit := do
     let m ← freshIdent `m
     let rest ← freshIdent `rest
     emit (← `(command|
-      /-- The sort context of the lifted definition, read from the outermost site (step N1). -/
+      /-- The typing context of the lifted definition, read from the outermost site (step N1). -/
       def $self:ident : List Nat → Option KicsLean.Site
         | [] => none
         | $m:ident :: $rest:ident => match $m:ident, $rest:ident with $alts:matchAlt*))
     emit (← `(command|
-      /-- The sort context of the lifted definition (step N1). -/
-      def $(mkIdent (src ++ `ctx)):ident : KicsLean.SortCtx := fun $p => $self (List.reverse $p)))
+      /-- The typing context of the lifted definition (step N1). -/
+      def $(mkIdent (src ++ `ctx)):ident : KicsLean.TypingCtx := fun $p => $self (List.reverse $p)))
     modify fun st => { st with generated := st.generated ++ #[src ++ `ctxR, src ++ `ctx] }
 
 /-- Lifts `src` and its mutual group. Returns the recorded entries; the commands are in the
@@ -1204,7 +1204,7 @@ def liftGroupM (src : Name) : LiftM (Array (Name × LiftedFun)) := do
     for mb in members do
       entries := entries.push (mb.source, { source := mb.source, lift := mb.unitName ++ `L,
                                             supply := needSupply, groupArity := mb.groupArity })
-  emitSortCtx (entries.map (·.2.lift.getPrefix))
+  emitTypingCtx (entries.map (·.2.lift.getPrefix))
   return entries
 
 /-- Option: log the generated commands. -/

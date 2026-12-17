@@ -30,7 +30,7 @@ open Linear
 /-- **Monotone branch probes**: refining a term changes its branch probe only where the probe of
 the coarser term cuts. -/
 class LawfulBProbe (α : Type) [NonDet α] [Normalize α] [ApproxOrder α] {β : Type} [Semantics α β]
-    [Agrees α β] [Completes α β] [SortedTerm α β] [BranchTerm α β] : Prop where
+    [Agrees α β] [Completes α β] [TermTyping α β] [BranchTerm α β] : Prop where
   bprobe_approx : ∀ (b : Branch) {t t' : α}, ApproxOrder.le t t' →
     BranchTerm.bprobe b t = .cut ∨ BranchTerm.bprobe b t' = BranchTerm.bprobe b t
 
@@ -149,7 +149,7 @@ end Stable
 section PStable
 
 variable {α β : Type} [NonDet α] [Normalize α] [ApproxOrder α] [Semantics α β] [Agrees α β]
-  [Completes α β] [SortedTerm α β] [BranchTerm α β] (S : SortCtx) (solver : List Atom → Verdict)
+  [Completes α β] [TermTyping α β] [BranchTerm α β] (S : TypingCtx) (solver : List Atom → Verdict)
   (slice : Nat)
 
 omit [ApproxOrder α] in
@@ -205,11 +205,11 @@ theorem searchP_stable (P : Refining α) {n m : Nat} (h : n ≤ m) (credit budge
 /-- **Coverage of later fuel.** A pruned round at fuel `n` with no cut and nothing refused covers
 every solution of the program at any fuel `m ≥ n`. -/
 theorem searchP_covers_later (P : Refining α) {n m : Nat} (h : n ≤ m) (credit budget : Nat)
-    (hG : Completes.Good (P.run m Supply.root)) (ht : SortedTerm.Typed S (P.run m Supply.root))
+    (hG : Completes.Good (P.run m Supply.root)) (ht : TermTyping.Typed S (P.run m Supply.root))
     (hnc : (searchP S solver credit slice (P.run n Supply.root) budget).flags.narrowingCut = false)
     (hcut : (searchP S solver credit slice (P.run n Supply.root) budget).flags.budgetCut = false)
     (href : (searchP S solver credit slice (P.run n Supply.root) budget).refused = [])
-    {σ : Valuation} {v : β} (hσ : Coherent σ) (hs : Sorted S σ)
+    {σ : Valuation} {v : β} (hσ : Coherent σ) (hs : WellTypedValuation S σ)
     (hv : BranchTerm.semA σ (P.run m Supply.root) = .value v) :
     ∃ c ∈ (searchP S solver credit slice (P.run n Supply.root) budget).candidates,
       c.answer.branch.Holds S σ ∧ Instance σ c.answer.value v := by
@@ -254,7 +254,7 @@ def witnessedAt {α : Type} (n : Nat) (cs : List (Candidate α)) : List (Nat × 
 section Rounds
 
 variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β] [Completes α β]
-  [SortedTerm α β] [BranchTerm α β] (S : SortCtx) (solver : List Atom → Verdict) (slice : Nat)
+  [TermTyping α β] [BranchTerm α β] (S : TypingCtx) (solver : List Atom → Verdict) (slice : Nat)
 
 /-- One round at a stage. -/
 def roundP (P : Program α) (st : PStage) : PSearchResult α :=
@@ -351,7 +351,7 @@ theorem searchPStages_witness (stop : Bool) (P : Program α) :
 at its fuel: one valuation holds for its branch, gives its value an instance, and gives that
 instance as a value of the joint semantics. -/
 theorem searchPStages_present (stop : Bool) (P : Program α)
-    (hG : ∀ n, Completes.Good (P n Supply.root)) (ht : ∀ n, SortedTerm.Typed S (P n Supply.root))
+    (hG : ∀ n, Completes.Good (P n Supply.root)) (ht : ∀ n, TermTyping.Typed S (P n Supply.root))
     (sts : List PStage) {n : Nat} {c : Candidate α}
     (h : (n, c) ∈ (searchPStages S solver slice stop P sts PRounds.start).witnesses) :
     ∃ (σ : Valuation) (v : β), c.answer.branch.Holds S σ ∧ Instance σ c.answer.value v ∧
@@ -394,13 +394,13 @@ solution of the program at that stage's fuel or any later fuel is covered by one
 candidates. -/
 theorem searchPStages_complete [ApproxOrder α] [LawfulBProbe α] (stop : Bool) (P : Refining α)
     (hG : ∀ n, Completes.Good (P.run n Supply.root))
-    (ht : ∀ n, SortedTerm.Typed S (P.run n Supply.root))
+    (ht : ∀ n, TermTyping.Typed S (P.run n Supply.root))
     (sts : List PStage) (acc : PRounds α)
     (hex : (searchPStages S solver slice stop P.run sts acc).last.exhaustive = true)
     (hne : sts ≠ []) :
     ∃ st ∈ sts, (searchPStages S solver slice stop P.run sts acc).last =
         roundP S solver slice P.run st ∧
-      ∀ m, st.fuel ≤ m → ∀ {σ : Valuation} {v : β}, Coherent σ → Sorted S σ →
+      ∀ m, st.fuel ≤ m → ∀ {σ : Valuation} {v : β}, Coherent σ → WellTypedValuation S σ →
         BranchTerm.semA σ (P.run m Supply.root) = .value v →
         ∃ c ∈ (searchPStages S solver slice stop P.run sts acc).last.candidates,
           c.answer.branch.Holds S σ ∧ Instance σ c.answer.value v := by

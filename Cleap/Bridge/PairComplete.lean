@@ -13,8 +13,8 @@ by construction), changed one root at a time:
 * `free` at root `p` sets `p` to a numeral covering the source value;
 * `choice` at root `c` sets `c` to the side taken.
 
-`Cmp S F τ e t`: from any sorted root assignment `r` whose environment covers the source
-environment, every value `e` derives is covered by `t` under some sorted `r'` that differs from
+`Cmp S F τ e t`: from any well-typed root assignment `r` whose environment covers the source
+environment, every value `e` derives is covered by `t` under some well-typed `r'` that differs from
 `r` only on the footprint `F`. Footprints are lists of root paths; the rules ask for the
 disjointness of the footprints with the supports (`Supp`) of the bound terms they must not
 disturb, each decidable on concrete lists.
@@ -437,32 +437,32 @@ theorem envOf_agree {R : List (List Nat)} {r r' : List Nat → GTerm} (hR : Agre
     show Env.cons _ _ = Env.cons _ _
     rw [pval_agree hR h.1, envOf_agree hR h.2]
 
-/-! ## Sorted root assignments -/
+/-! ## Well-typed root assignments -/
 
 /-- Every data root of `S` is a number, and `r` gives it a numeral. -/
-def RootsOK (S : KicsLean.SortCtx) (r : List Nat → GTerm) : Prop :=
+def RootsOK (S : KicsLean.TypingCtx) (r : List Nat → GTerm) : Prop :=
   ∀ p s, S p = some (.data s) → s = .nat ∧ ∃ m, r p = gn m
 
 /-- Every data root of `S` is a number. -/
-def NatOnly (S : KicsLean.SortCtx) : Prop := ∀ p s, S p = some (.data s) → s = .nat
+def NatOnly (S : KicsLean.TypingCtx) : Prop := ∀ p s, S p = some (.data s) → s = .nat
 
-/-- Root assignments that are sorted give sorted valuations (generalises
-`AtomPaired.sortOf_two`). -/
-theorem sortOf_val {S : KicsLean.SortCtx} {r : List Nat → GTerm} (hr : RootsOK S r) :
-    ∀ (i : ID) (s : KicsLean.Srt), KicsLean.sortOf S i = some s → s = .nat ∧ ∃ m, val r i = gn m
+/-- Root assignments that are well-typed give well-typed valuations (generalises
+`AtomPaired.typeCodeOf_two`). -/
+theorem typeCodeOf_val {S : KicsLean.TypingCtx} {r : List Nat → GTerm} (hr : RootsOK S r) :
+    ∀ (i : ID) (s : KicsLean.TypeCode), KicsLean.typeCodeOf S i = some s → s = .nat ∧ ∃ m, val r i = gn m
   | .prog p, s, h => by
     have hd : S p = some (.data s) := by
-      revert h; simp only [KicsLean.sortOf]; split
+      revert h; simp only [KicsLean.typeCodeOf]; split
       · intro h; cases h; assumption
       · intro h; cases h
     exact hr p s hd
   | .arg t i, s, h => by
-    rw [KicsLean.sortOf_arg] at h
-    cases hi : KicsLean.sortOf S i with
+    rw [KicsLean.typeCodeOf_arg] at h
+    cases hi : KicsLean.typeCodeOf S i with
     | none => rw [hi] at h; cases h
     | some s0 =>
       rw [hi] at h
-      obtain ⟨rfl, m, hm⟩ := sortOf_val hr i s0 hi
+      obtain ⟨rfl, m, hm⟩ := typeCodeOf_val hr i s0 hi
       cases t with
       | zero =>
         cases h
@@ -474,11 +474,11 @@ theorem sortOf_val {S : KicsLean.SortCtx} {r : List Nat → GTerm} (hr : RootsOK
         | succ m => exact ⟨m, rfl⟩
       | succ t => cases h
 
-theorem sorted_val {S : KicsLean.SortCtx} {r : List Nat → GTerm} (hr : RootsOK S r) :
-    KicsLean.Sorted S (val r) := by
+theorem wellTyped_val {S : KicsLean.TypingCtx} {r : List Nat → GTerm} (hr : RootsOK S r) :
+    KicsLean.WellTypedValuation S (val r) := by
   intro i s h
-  obtain ⟨rfl, m, hm⟩ := sortOf_val hr i s h
-  rw [hm]; exact AtomPaired.hasSort_gn m
+  obtain ⟨rfl, m, hm⟩ := typeCodeOf_val hr i s h
+  rw [hm]; exact AtomPaired.matchesTypeCode_gn m
 
 /-- `r` with root `c` set to `g`. -/
 def upd (r : List Nat → GTerm) (c : List Nat) (g : GTerm) : List Nat → GTerm :=
@@ -493,7 +493,7 @@ theorem upd_agree {R : List (List Nat)} {c : List Nat} (hc : c ∉ R) (r : List 
   show r q = if q = c then g else r q
   rw [if_neg hne]
 
-theorem RootsOK.upd_data {S : KicsLean.SortCtx} {r : List Nat → GTerm} (hr : RootsOK S r)
+theorem RootsOK.upd_data {S : KicsLean.TypingCtx} {r : List Nat → GTerm} (hr : RootsOK S r)
     {c : List Nat} (hc : S c = some (.data .nat)) (m : Nat) : RootsOK S (upd r c (gn m)) := by
   intro q s hq
   by_cases e : q = c
@@ -505,7 +505,7 @@ theorem RootsOK.upd_data {S : KicsLean.SortCtx} {r : List Nat → GTerm} (hr : R
     show (if q = c then gn m else r q) = gn m'
     rw [if_neg e]; exact hm
 
-theorem RootsOK.upd_branch {S : KicsLean.SortCtx} {r : List Nat → GTerm} (hr : RootsOK S r)
+theorem RootsOK.upd_branch {S : KicsLean.TypingCtx} {r : List Nat → GTerm} (hr : RootsOK S r)
     {c : List Nat} (hc : S c = some .branch) (g : GTerm) : RootsOK S (upd r c g) := by
   intro q s hq
   by_cases e : q = c
@@ -517,16 +517,16 @@ theorem RootsOK.upd_branch {S : KicsLean.SortCtx} {r : List Nat → GTerm} (hr :
 
 /-! ## Completeness -/
 
-/-- **The completeness relation.** If the bound terms read only `R`, then from every sorted root
+/-- **The completeness relation.** If the bound terms read only `R`, then from every well-typed root
 assignment `r` whose environment covers the source environment, every value `e` derives is
-covered by `t` under some sorted `r'` that agrees with `r` on `R`. -/
-def Cmp {Γ : Ctx} (S : KicsLean.SortCtx) (R : List (List Nat)) (τ : TEnv Γ) (e : Tm Γ .nat)
+covered by `t` under some well-typed `r'` that agrees with `r` on `R`. -/
+def Cmp {Γ : Ctx} (S : KicsLean.TypingCtx) (R : List (List Nat)) (τ : TEnv Γ) (e : Tm Γ .nat)
     (t : KicsLean.N.L) : Prop :=
   SuppEnv R τ → ∀ (r : List Nat → GTerm) (ρ : Env Γ) (v : Val .nat), RootsOK S r →
     Env.Le ρ (envOf (val r) τ) → Derives ρ e v →
       ∃ r', RootsOK S r' ∧ AgreeOn R r r' ∧ v ⊑ pval (val r') t
 
-variable {Γ : Ctx} {S : KicsLean.SortCtx} {R : List (List Nat)} {τ : TEnv Γ}
+variable {Γ : Ctx} {S : KicsLean.TypingCtx} {R : List (List Nat)} {τ : TEnv Γ}
 
 theorem Cmp.var (x : Var Γ .nat) : Cmp S R τ (.var x) (τ.get x) := by
   intro _ r ρ v hr hρ h
@@ -682,21 +682,21 @@ theorem encNat_eq : ∀ b, AtomPaired.encNat b = Val.ofNat b
   | 0 => rfl
   | b + 1 => by show Val.succ _ = Val.succ _; rw [encNat_eq b]
 
-theorem rootsOK_zero {S : KicsLean.SortCtx} (hS : NatOnly S) : RootsOK S fun _ => gn 0 :=
+theorem rootsOK_zero {S : KicsLean.TypingCtx} (hS : NatOnly S) : RootsOK S fun _ => gn 0 :=
   fun p s hp => ⟨hS p s hp, 0, rfl⟩
 
 /-- **`answersA_complete`.** If the program's run at some fuel is `Cmp`-related to `e` from the
 empty environment, every observation is a joint answer. -/
-theorem answersA_complete {S : KicsLean.SortCtx} {e : Tm [] .nat}
+theorem answersA_complete {S : KicsLean.TypingCtx} {e : Tm [] .nat}
     {P : KicsLean.Program KicsLean.N.L} {n : Nat} (hc : Cmp S [] .nil e (P n KicsLean.Supply.root))
     (hS : NatOnly S) {b : Nat} (h : Obs e (Val.ofNat b)) : KicsLean.answersA S P b := by
   obtain ⟨r', hr', -, hle⟩ := hc trivial (fun _ => gn 0) .nil _ (rootsOK_zero hS)
     (fun _ x => nomatch x) h.2
-  exact ⟨n, val r', AtomPaired.coherent_val r', sorted_val hr',
+  exact ⟨n, val r', AtomPaired.coherent_val r', wellTyped_val hr',
     (pval_iff _ _ b).mpr ((Total.ofNat b).le_eq hle).symm⟩
 
 /-- **`paired_of`.** Soundness at every fuel and completeness at one give the pairing. -/
-theorem paired_of {S : KicsLean.SortCtx} {e : Tm [] .nat} {P : KicsLean.Program KicsLean.N.L}
+theorem paired_of {S : KicsLean.TypingCtx} {e : Tm [] .nat} {P : KicsLean.Program KicsLean.N.L}
     (hs : ∀ n σ, Coherent σ → Snd σ .nil e (P n KicsLean.Supply.root)) {n : Nat}
     (hc : Cmp S [] .nil e (P n KicsLean.Supply.root)) (hS : NatOnly S) :
     AtomPaired.SourceLevelA S e AtomPaired.encNat P := fun b => by

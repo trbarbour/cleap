@@ -21,7 +21,7 @@ The validation cases of Fable's design review (slice C3.4 of `doc/REVIEW-55-61.m
 * **Nonstandard comparison instance**: with a reversed `LE N` in scope, `atom!(x ≤ 2)` lifts to
   the same term (`rev_same`); a plain `decide (x ≤ 0)` in logic code is not an atom and is
   refused (pinned message).
-* **Invalid sort**: an operand of type `Bool` is refused at compile time; a non-numeral
+* **Invalid type code**: an operand of type `Bool` is refused at compile time; a non-numeral
   coefficient is refused by the macro (pinned messages).
 * **Private child**: (a) the predecessor bound by a `match` is the child ID `arg 0 x`, under the
   successor decision; answers exactly 2. (b) `atom!(x = 2 * y)` keeps `y` in the log; the
@@ -157,11 +157,11 @@ error: logic: `Decidable.decide` is called rigidly (tier 2), but it has an expli
 
 end Reversed
 
-/-! ## Invalid sort and coefficient -/
+/-! ## Invalid type code and coefficient -/
 
 /-- error: logic: `atom!` operand at type `Bool` needs a Peano-shaped type connected to the runtime -/
 #guard_msgs (whitespace := lax) in
-@[logic] def badSort : N := let b : Bool := free; atom!(b ≤ 1) &> N.zero
+@[logic] def badType : N := let b : Bool := free; atom!(b ≤ 1) &> N.zero
 
 /-- error: atom!: a coefficient must be a numeral -/
 #guard_msgs (whitespace := lax) in
@@ -267,13 +267,13 @@ theorem bounded_exact : sems (useBounded.L 3 .root).toRef 3 =
 
 /-! ## Generated contexts and the generated type (step N1)
 
-Each lifted definition gets its sort context (`f.ctx`), and the generated `N.L` gets the
-sorted and branch instances by transport, so the search runs on the generated type under the
-generated context, with no `toRef` and no hand context. A context that gives `x` the wrong sort
+Each lifted definition gets its typing context (`f.ctx`), and the generated `N.L` gets the
+well-typed and branch instances by transport, so the search runs on the generated type under the
+generated context, with no `toRef` and no hand context. A context that gives `x` the wrong type code
 is refused. -/
 
 /-- What a round on the generated type shows. -/
-def runG (S : KicsLean.SortCtx) (t : N.L) :
+def runG (S : KicsLean.TypingCtx) (t : N.L) :
     List (KicsLean.AtomLog × List Int) × Bool × List ID × Nat :=
   let r := searchP S combSolver 40 5 t 30
   (r.candidates.map fun c => (c.answer.branch.log, match c.label with
@@ -288,11 +288,11 @@ theorem two_row_gen : runG twoGuards.ctx (twoGuards.L 3 .root) =
       true, [], 5) := by
   decide +kernel
 
-/-- A wrong-sort context: `x` a Boolean. Both atoms are refused; the round is not exhaustive. -/
-def boolX : KicsLean.SortCtx := fun p =>
+/-- A wrong-typing context: `x` a Boolean. Both atoms are refused; the round is not exhaustive. -/
+def boolX : KicsLean.TypingCtx := fun p =>
   if p = [0] then some (.data .bool) else if p = [3] then some .branch else none
 
-theorem two_row_badSort : runG boolX (twoGuards.L 3 .root) = ([], false, [.prog [2], .prog [1]], 3) := by
+theorem two_row_badType : runG boolX (twoGuards.L 3 .root) = ([], false, [.prog [2], .prog [1]], 3) := by
   decide +kernel
 
 /-! The generated contexts of a few logic variables: Peano, Boolean, a product and a nested

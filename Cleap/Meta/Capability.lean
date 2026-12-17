@@ -20,7 +20,7 @@ Metaprogram module. doc/TASK-E1.md; doc/DESIGN.md L20, L22, D32.
   the lifted type has a lawful probe;
 * `source` (`Cleap.Bridge.SourceLevel`, the bridge's statement): a registered paired theorem,
   else unsupported. Since step S3 (doc/TASK-S3.md, G1) the statement is fixed in full; since
-  step N2 it is about answers over valuations sorted by `q.ctx`, the generated sort context (a
+  step N2 it is about answers over valuations well-typed in `q.ctx`, the generated typing context (a
   query without one cannot state it). The
   source term is `source% q`, the term the reader extracts from `q`'s declaration, and the
   encoding is `Faithful.enc` of the registered faithful encoding of `q`'s result type, whose
@@ -28,7 +28,7 @@ Metaprogram module. doc/TASK-E1.md; doc/DESIGN.md L20, L22, D32.
   encoding registers as `paired` instead (G3), which is not a capability row: it is printed
   under the `source` row with its term and encoding.
 * `sourceRaw` (`Cleap.Bridge.SourceLevelRaw`, step N2): the same fixed term and encoding over
-  raw answers (all coherent valuations), for a query without a generated sort context. A row
+  raw answers (all coherent valuations), for a query without a generated typing context. A row
   only when registered.
 
 A definition with parameters `q a₁ …` has no single program. Its capabilities hold **for every
@@ -52,8 +52,8 @@ inductive Capability where
   | good
   | exact
   | source
-  /-- The unsorted claim (step N2, Tim's decision): the fixed statement of `source` over raw
-  answers (`Cleap.Bridge.SourceLevelRaw`), for a query without a generated sort context. A row
+  /-- The raw claim (step N2, Tim's decision): the fixed statement of `source` over raw
+  answers (`Cleap.Bridge.SourceLevelRaw`), for a query without a generated typing context. A row
   of its own, shown only when registered. -/
   | sourceRaw
   /-- A pairing with a supplied specification: `SourceLevelRaw e enc P` for any `e` and `enc`
@@ -208,19 +208,19 @@ def statementOf (c : Capability) (q : Name) (P : Expr) : MetaM Expr := do
       -- Step N2: the context is the generated one.
       let ctx := q ++ `ctx
       unless (← getEnv).contains ctx do
-        throwError "logic: `{q}` has no generated sort context `{ctx}`, so `source` (answers over sorted valuations, step N2) cannot be stated for it; the unsorted claim is `sourceRaw`"
+        throwError "logic: `{q}` has no generated typing context `{ctx}`, so `source` (answers over well-typed valuations, step N2) cannot be stated for it; the raw claim is `sourceRaw`"
       unless ← isDefEq xs[4]! (mkConst ctx) do
-        throwError "logic: internal error, cannot fix the sort context"
+        throwError "logic: internal error, cannot fix the typing context"
       -- D39 (step N2d; Tim's decision of 17 December): the program needs typedness evidence,
       -- `q.typed` with the fixed statement, whoever proved it.
       let typed := q ++ `typed
       let why := ((noTypedExt.getState (← getEnv)).find? (q ++ `L)).getD "no typing proof"
-      let refuse : MetaM Unit := throwError "logic: `{q}` has no typing evidence `{typed}` (D39: `source` needs evidence that the program uses its sort context; `#logic_typing {q}`: {why}); the unsorted claim is `sourceRaw`"
+      let refuse : MetaM Unit := throwError "logic: `{q}` has no typing evidence `{typed}` (D39: `source` needs evidence that the program uses its typing context; `#logic_typing {q}`: {why}); the raw claim is `sourceRaw`"
       match (← getEnv).find? typed with
       | none => refuse
       | some ci =>
         let want ← withLocalDeclD `n (mkConst ``Nat) fun n => do
-          mkForallFVars #[n] (← mkAppOptM ``KicsLean.SortedTerm.Typed
+          mkForallFVars #[n] (← mkAppOptM ``KicsLean.TermTyping.Typed
             #[none, none, none, none, none, none, mkConst ctx,
               (mkApp2 P n (mkConst ``KicsLean.Supply.root)).headBeta])
         unless ← isDefEq ci.type want do refuse
@@ -390,7 +390,7 @@ def capabilities (q : Name) : MetaM (List (Capability × Outcome)) := do
   let source : Outcome := match registered .source with
     | some o => o
     | none => .unsupported "no paired source theorem (step S2's bridge)"
-  -- The unsorted claim is a row only when registered (step N2).
+  -- The raw claim is a row only when registered (step N2).
   let raw := match registered .sourceRaw with
     | some o => [(Capability.sourceRaw, o)]
     | none => []

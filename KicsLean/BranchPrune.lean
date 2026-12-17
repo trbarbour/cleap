@@ -281,7 +281,7 @@ structure PResult (α : Type) where
 
 section Prune
 
-variable (S : SortCtx) (solver : List Atom → Verdict) (slice : Nat)
+variable (S : TypingCtx) (solver : List Atom → Verdict) (slice : Nat)
 
 /-- **A certified refutation** with fuel `f`: the exact store of the branch's map and the columns
 of its log, with the log's atoms, has every leaf closed. False for an empty log, for no fuel, and
@@ -323,7 +323,7 @@ def precord (n : Branch × Nat) (r : PResult α) (p : BProbe α) : PResult α :=
 def pcut (r : PResult α) : PResult α := { r with flags := { r.flags with budgetCut := true } }
 
 variable [NonDet α] [Normalize α] {β : Type} [Semantics α β] [Agrees α β] [Completes α β]
-  [SortedTerm α β] [BranchTerm α β]
+  [TermTyping α β] [BranchTerm α β]
 
 /-- Visit one node: its credit is split among the children of its probe, and the children are
 pruned. -/
@@ -364,11 +364,11 @@ def leafCall {α : Type} (x : BAnswer α × Nat) : Nat := if x.1.branch.log.isEm
 section Round
 
 variable {α : Type} [NonDet α] [Normalize α] {β : Type} [Semantics α β] [Agrees α β]
-  [Completes α β] [SortedTerm α β] [BranchTerm α β]
+  [Completes α β] [TermTyping α β] [BranchTerm α β]
 
 /-- **One pruned round with the leaf check** (step C3b). `credit` is the round's solver credit,
 `slice` the most a guard check may take of a branch's share. -/
-def searchP (S : SortCtx) (solver : List Atom → Verdict) (credit slice : Nat) (t : α)
+def searchP (S : TypingCtx) (solver : List Atom → Verdict) (credit slice : Nat) (t : α)
     (budget : Nat := defaultBudget) : PSearchResult α :=
   let r := pbfs S solver slice t credit budget
   let cs := r.answers.reverse.filterMap fun x =>
@@ -383,7 +383,7 @@ end Round
 
 section PruneLaws
 
-variable (S : SortCtx) (solver : List Atom → Verdict) (slice : Nat)
+variable (S : TypingCtx) (solver : List Atom → Verdict) (slice : Nat)
 
 theorem fee_le (b : Branch) (s : Nat) : fee slice b s ≤ s := by
   unfold fee; split
@@ -473,7 +473,7 @@ end PruneLaws
 section VisitLaws
 
 variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β] [Completes α β]
-  [SortedTerm α β] [BranchTerm α β] (S : SortCtx) (solver : List Atom → Verdict) (slice : Nat)
+  [TermTyping α β] [BranchTerm α β] (S : TypingCtx) (solver : List Atom → Verdict) (slice : Nat)
   (t : α)
 
 theorem pvisit_kids (n : Branch × Nat) (r : PResult α) :
@@ -548,12 +548,12 @@ end VisitLaws
 section Theorems
 
 variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β] [Completes α β]
-  [SortedTerm α β] [BranchTerm α β] {S : SortCtx} {solver : List Atom → Verdict}
+  [TermTyping α β] [BranchTerm α β] {S : TypingCtx} {solver : List Atom → Verdict}
   {credit slice : Nat}
 
 /-- Every answer of a pruned round of a good, typed term has a valid branch and is the value of
 its branch's probe. -/
-theorem pbfs_valid {t : α} (hG : Completes.Good t) (ht : SortedTerm.Typed S t) (budget : Nat) :
+theorem pbfs_valid {t : α} (hG : Completes.Good t) (ht : TermTyping.Typed S t) (budget : Nat) :
     ∀ x ∈ (pbfs S solver slice t credit budget).answers,
       x.1.branch.Valid S ∧ BranchTerm.bprobe x.1.branch t = .value x.1.value := by
   refine gbfs_inv (pvisit S solver slice t) pcut (fun n : Branch × Nat => n.1.Valid S)
@@ -577,7 +577,7 @@ theorem mem_searchP {t : α} {budget : Nat} {c : Candidate α}
   exact ⟨x.2, hx, hl⟩
 
 /-- **P1, soundness of instances** (S1 for `searchP`). -/
-theorem searchP_sound {t : α} (budget : Nat) (hG : Completes.Good t) (ht : SortedTerm.Typed S t)
+theorem searchP_sound {t : α} (budget : Nat) (hG : Completes.Good t) (ht : TermTyping.Typed S t)
     {c : Candidate α} (hc : c ∈ (searchP S solver credit slice t budget).candidates)
     {σ : Valuation} {v : β} (hH : c.answer.branch.Holds S σ) (hI : Instance σ c.answer.value v) :
     BranchTerm.semA σ t = .value v := by
@@ -587,10 +587,10 @@ theorem searchP_sound {t : α} (budget : Nat) (hG : Completes.Good t) (ht : Sort
 
 /-- **P2, coverage of candidates** (S2 for `searchP`). Pruning drops only refuted children, and
 a refuted child holds under no valuation, so the child that a valuation follows is kept. -/
-theorem searchP_covers {t : α} (budget : Nat) (hG : Completes.Good t) (ht : SortedTerm.Typed S t)
+theorem searchP_covers {t : α} (budget : Nat) (hG : Completes.Good t) (ht : TermTyping.Typed S t)
     (hcut : (searchP S solver credit slice t budget).flags.budgetCut = false)
     (href : (searchP S solver credit slice t budget).refused = [])
-    {σ : Valuation} {v : β} (hσ : Coherent σ) (hs : Sorted S σ)
+    {σ : Valuation} {v : β} (hσ : Coherent σ) (hs : WellTypedValuation S σ)
     (hv : BranchTerm.semA σ t = .value v) :
     ∃ c ∈ (searchP S solver credit slice t budget).candidates, c.answer.branch.Holds S σ ∧
       Instance σ c.answer.value v := by
@@ -640,7 +640,7 @@ theorem searchP_covers {t : α} (budget : Nat) (hG : Completes.Good t) (ht : Sor
 
 /-- **P3, presence** (S3 for `searchP`). -/
 theorem searchP_witnessed {t : α} (budget : Nat) (hG : Completes.Good t)
-    (ht : SortedTerm.Typed S t) {c : Candidate α}
+    (ht : TermTyping.Typed S t) {c : Candidate α}
     (hc : c ∈ (searchP S solver credit slice t budget).candidates) {m : List Int}
     (hl : c.label = .witnessed m) :
     ∃ (σ : Valuation) (v : β), c.answer.branch.Holds S σ ∧ Instance σ c.answer.value v := by
@@ -693,7 +693,7 @@ end Theorems
 section Agreement
 
 variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β] [Completes α β]
-  [SortedTerm α β] [BranchTerm α β] (S : SortCtx) (solver : List Atom → Verdict) (slice : Nat)
+  [TermTyping α β] [BranchTerm α β] (S : TypingCtx) (solver : List Atom → Verdict) (slice : Nat)
 
 /-- A pruned result as a binding-only result. -/
 def forgetP (r : PResult α) : Result α :=
@@ -840,7 +840,7 @@ end Agreement
 
 /-! ## A zero slice: no checks at guards -/
 
-theorem prune_slice_zero (S : SortCtx) (solver : List Atom → Verdict) :
+theorem prune_slice_zero (S : TypingCtx) (solver : List Atom → Verdict) :
     ∀ (kids : List Branch) (ss : List Nat),
       (prune S solver 0 kids ss).2.1 = 0 ∧ (prune S solver 0 kids ss).2.2 = 0
   | [], _ => ⟨rfl, rfl⟩
@@ -853,7 +853,7 @@ theorem prune_slice_zero (S : SortCtx) (solver : List Atom → Verdict) :
 
 /-- With a zero slice no guard is checked: the round's solver work is its leaf checks only. -/
 theorem searchP_slice_zero {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β]
-    [Completes α β] [SortedTerm α β] [BranchTerm α β] (S : SortCtx) (solver : List Atom → Verdict)
+    [Completes α β] [TermTyping α β] [BranchTerm α β] (S : TypingCtx) (solver : List Atom → Verdict)
     (credit : Nat) (t : α) (budget : Nat) :
     (searchP S solver credit 0 t budget).spent =
         natSum ((pbfs S solver 0 t credit budget).answers.map leafFuel) ∧

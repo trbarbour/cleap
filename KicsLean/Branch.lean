@@ -11,9 +11,9 @@ guard keys (the guard's ID) and the atoms they assert. Solver allowance, caches 
 are not part of it.
 
 **Validity and meaning are separate (K5, K6).** `Branch.Valid S b`: the map is well-scoped and
-compatible with the sort context `S`, every logged atom refers to IDs that are live under the
-map (`ScopedIn`) and have the number sort, and no key has two payloads. `Branch.Holds S σ b`: `σ`
-is coherent and sorted for `S`, satisfies the map in the existing sense (`σ ⊨ D`), and makes every
+compatible with the typing context `S`, every logged atom refers to IDs that are live under the
+map (`ScopedIn`) and have the number type code, and no key has two payloads. `Branch.Holds S σ b`: `σ`
+is coherent and well-typed for `S`, satisfies the map in the existing sense (`σ ⊨ D`), and makes every
 logged atom true (`LinAtom.truth`, K3). A valid branch need not hold (V2, `Cleap/Tests/Branch.lean`).
 
 **The probe (K7).** `bprobe b t` is the binding-only `probe` with one more case. At an atom guard
@@ -36,7 +36,7 @@ proposal to merge the two). Two transformations connect the levels:
   (`BranchTerm.bprobe_realize`).
 
 Both keep good and typed terms good and typed, so the binding-only theorems (`Completes`,
-`Agrees`, `SortedTerm`) apply to them. Instances: `N.L`, `Bool.L`.
+`Agrees`, `TermTyping`) apply to them. Instances: `N.L`, `Bool.L`.
 -/
 
 namespace KicsLean
@@ -52,32 +52,32 @@ structure Branch where
 def Branch.root : Branch := ⟨[], []⟩
 
 /-- **K5. Validity.** -/
-structure Branch.Valid (S : SortCtx) (b : Branch) : Prop where
+structure Branch.Valid (S : TypingCtx) (b : Branch) : Prop where
   /-- The bindings are well-scoped (G8). -/
   ws : b.map.WellScoped
-  /-- The bindings are compatible with the sort context (D28). -/
+  /-- The bindings are compatible with the typing context (D28). -/
   compat : Compatible S b.map
-  /-- Every atom refers to live IDs of the number sort. -/
-  refs : ∀ e ∈ b.log, ∀ x ∈ e.2.refs, b.map.ScopedIn x ∧ sortOf S x = some .nat
+  /-- Every atom refers to live IDs of the number type code. -/
+  refs : ∀ e ∈ b.log, ∀ x ∈ e.2.refs, b.map.ScopedIn x ∧ typeCodeOf S x = some .nat
   /-- No key has two payloads: each key is logged once. -/
   keys : (b.log.map Prod.fst).Nodup
 
 /-- **K6. The joint meaning of a branch.** -/
-structure Branch.Holds (S : SortCtx) (σ : Valuation) (b : Branch) : Prop where
+structure Branch.Holds (S : TypingCtx) (σ : Valuation) (b : Branch) : Prop where
   coherent : Coherent σ
-  sorted : Sorted S σ
+  wellTyped : WellTypedValuation S σ
   sat : σ ⊨ b.map
   atoms : b.log.AllTrue σ
 
 /-- The references of a valid branch are checked by `refsOK`. -/
-theorem LinAtom.refsOK_spec {S : SortCtx} {D : DecisionMap} {a : LinAtom}
-    (h : a.refsOK S D = true) : ∀ x ∈ a.refs, D.ScopedIn x ∧ sortOf S x = some .nat := by
+theorem LinAtom.refsOK_spec {S : TypingCtx} {D : DecisionMap} {a : LinAtom}
+    (h : a.refsOK S D = true) : ∀ x ∈ a.refs, D.ScopedIn x ∧ typeCodeOf S x = some .nat := by
   intro x hx
   have := List.all_eq_true.mp h x hx
   simp only [Bool.and_eq_true, beq_iff_eq] at this
   exact ⟨DecisionMap.scopedInB_sound D x this.1, this.2⟩
 
-theorem Branch.valid_root (S : SortCtx) : Branch.root.Valid S where
+theorem Branch.valid_root (S : TypingCtx) : Branch.root.Valid S where
   ws := DecisionMap.wellScoped_nil
   compat := Compatible.nil S
   refs := fun _ h => by cases h
@@ -491,7 +491,7 @@ theorem realize_good (σ : Valuation) : ∀ {Γ : Scope} {t : N.L}, N.L.Good Γ 
       · exact .fail
   | cut => exact .cut
 
-theorem erase_typed {S : SortCtx} : ∀ {t : N.L}, N.L.Typed S t → N.L.Typed S (erase t) := by
+theorem erase_typed {S : TypingCtx} : ∀ {t : N.L}, N.L.Typed S t → N.L.Typed S (erase t) := by
   intro t h
   induction h with
   | zero => exact .zero
@@ -833,7 +833,7 @@ theorem realize_good (σ : Valuation) : ∀ {Γ : Scope} {t : Bool.L}, Bool.L.Go
       · exact .fail
   | cut => exact .cut
 
-theorem erase_typed {S : SortCtx} : ∀ {t : Bool.L}, Bool.L.Typed S t →
+theorem erase_typed {S : TypingCtx} : ∀ {t : Bool.L}, Bool.L.Typed S t →
     Bool.L.Typed S (erase t) := by
   intro t h
   induction h with
@@ -920,7 +920,7 @@ end Bool.L
 
 /-- What the branch search needs of a lifted type. Instances: `N.L`, `Bool.L`. -/
 class BranchTerm (α : Type) (β : outParam Type) [NonDet α] [Normalize α] [Semantics α β]
-    [Agrees α β] [Completes α β] [SortedTerm α β] where
+    [Agrees α β] [Completes α β] [TermTyping α β] where
   /-- K7. -/
   bprobe : Branch → α → BProbe α
   /-- Drop every atom guard. -/
@@ -942,7 +942,7 @@ class BranchTerm (α : Type) (β : outParam Type) [NonDet α] [Normalize α] [Se
       Normalize.probe b.map (realize σ t) = .fail)
   erase_good : ∀ {t : α}, Completes.Good t → Completes.Good (erase t)
   realize_good : ∀ (σ : Valuation) {t : α}, Completes.Good t → Completes.Good (realize σ t)
-  erase_typed : ∀ {S : SortCtx} {t : α}, SortedTerm.Typed S t → SortedTerm.Typed S (erase t)
+  erase_typed : ∀ {S : TypingCtx} {t : α}, TermTyping.Typed S t → TermTyping.Typed S (erase t)
   noAtom_bprobe : ∀ (b : Branch) {t : α}, NoAtom t → bprobe b t = .lift (Normalize.probe b.map t)
   noAtom_semA : ∀ (σ : Valuation) {t : α}, NoAtom t → semA σ t = Semantics.sem σ t
   /-- The only map an `assume` asks for extends the branch's map. -/
@@ -1001,7 +1001,7 @@ instance : BranchTerm Bool.L Bool where
 section Posting
 
 variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β] [Completes α β]
-  [SortedTerm α β] [BranchTerm α β]
+  [TermTyping α β] [BranchTerm α β]
 
 /-- **V3, idempotence.** A key already logged with the same payload changes nothing: the probe
 passes the guard, with the same branch. -/
@@ -1041,7 +1041,7 @@ theorem lookup_none_not_mem {A : AtomLog} {g : ID} (h : A.lookup g = none) :
 
 /-- **V1, posting.** Posting a fresh key whose atom passes the reference check keeps a branch
 valid. -/
-theorem Branch.Valid.post {S : SortCtx} {b : Branch} (hb : b.Valid S) {g : ID} {a : LinAtom}
+theorem Branch.Valid.post {S : TypingCtx} {b : Branch} (hb : b.Valid S) {g : ID} {a : LinAtom}
     (hl : b.log.lookup g = none) (hr : a.refsOK S b.map = true) :
     Branch.Valid S ⟨b.map, (g, a) :: b.log⟩ where
   ws := hb.ws
@@ -1054,8 +1054,8 @@ theorem Branch.Valid.post {S : SortCtx} {b : Branch} (hb : b.Valid S) {g : ID} {
   keys := List.nodup_cons.mpr ⟨lookup_none_not_mem hl, hb.keys⟩
 
 /-- **V1, binding.** Moving to a well-scoped compatible map that extends the old one keeps a
-branch valid: references stay live (`ScopedIn` is monotone) and sorts do not depend on the map. -/
-theorem Branch.Valid.extend {S : SortCtx} {b : Branch} (hb : b.Valid S) {D' : DecisionMap}
+branch valid: references stay live (`ScopedIn` is monotone) and type codes do not depend on the map. -/
+theorem Branch.Valid.extend {S : TypingCtx} {b : Branch} (hb : b.Valid S) {D' : DecisionMap}
     (hws : D'.WellScoped) (hC : Compatible S D') (hsub : ∀ e ∈ b.map, e ∈ D') :
     Branch.Valid S ⟨D', b.log⟩ where
   ws := hws

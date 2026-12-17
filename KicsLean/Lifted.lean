@@ -331,7 +331,7 @@ end List.L
 namespace Unverified
 
 /-- Unification on lifted lists. **No laws are proved for it** (no operand-level meaning, no
-goodness, no sort safety): tests and exhibits only, so the instance is scoped to
+goodness, no type code safety): tests and exhibits only, so the instance is scoped to
 `KicsLean.Unverified`. The surface `=:=` never reaches it (it is refused at unconnected types,
 `Cleap/Meta/Lift.lean`). Proof planned with products under E1 (TRACE, R2's open obligation). -/
 scoped instance {α : Type} [Unify α] : Unify (List.L α) := ⟨List.L.bindK, List.L.unifyK⟩

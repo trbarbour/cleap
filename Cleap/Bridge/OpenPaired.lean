@@ -119,21 +119,21 @@ theorem encN_succ_iff (b : N) : (∃ w, Total w ∧ encN b = .succ w) ↔ ∃ n,
 @[logic_capability Cleap.Tests.OpenAnswer.positive source]
 theorem b1 : SourceLevel positive.ctx (source% positive) Faithful.enc positive.R.run := by
   intro b
-  rw [x1_positive, u4_obs, OpenAnswer.sorted_answers_iff]
+  rw [x1_positive, u4_obs, OpenAnswer.wellTyped_answers_iff]
   exact encN_succ_iff b
 
-/-- B1 over raw answers, registered as the unsorted claim `sourceRaw` (step N2). -/
+/-- B1 over raw answers, registered as the raw claim `sourceRaw` (step N2). -/
 @[logic_capability Cleap.Tests.OpenAnswer.positive sourceRaw]
 theorem b1_raw : SourceLevelRaw (source% positive) Faithful.enc positive.R.run := by
   intro b
   rw [x1_positive, u4_obs, OpenAnswer.answers_iff]
   exact encN_succ_iff b
 
-/-- A query that applies a function value has no generated sort context (step N1). -/
+/-- A query that applies a function value has no generated typing context (step N1). -/
 @[logic] def lamQ : N := let f : N → N := fun _ => (free : N); f N.zero
 
--- So `source` cannot be stated for it (step N2); the unsorted claim is `sourceRaw`.
-/-- error: logic: `Cleap.Bridge.OpenPaired.lamQ` has no generated sort context `Cleap.Bridge.OpenPaired.lamQ.ctx`, so `source` (answers over sorted valuations, step N2) cannot be stated for it; the unsorted claim is `sourceRaw` -/
+-- So `source` cannot be stated for it (step N2); the raw claim is `sourceRaw`.
+/-- error: logic: `Cleap.Bridge.OpenPaired.lamQ` has no generated typing context `Cleap.Bridge.OpenPaired.lamQ.ctx`, so `source` (answers over well-typed valuations, step N2) cannot be stated for it; the raw claim is `sourceRaw` -/
 #guard_msgs in
 @[logic_capability lamQ source]
 theorem lamQ_true : True := trivial
@@ -204,22 +204,22 @@ theorem positiveM_answers_zero : KicsLean.answersRaw positiveM.L N.zero := by
   refine ⟨0, σM, σM_coherent, ?_⟩
   decide +kernel
 
-/-- The witness is sorted by the mutant's generated context (every root a number). -/
-theorem σM_sorted : KicsLean.Sorted positiveM.ctx σM := by
+/-- The witness is well-typed by the mutant's generated context (every root a number). -/
+theorem σM_wellTyped : KicsLean.WellTypedValuation positiveM.ctx σM := by
   have hF : KicsLean.FlatCtx positiveM.ctx := by
     intro p a b h
     simp only [positiveM.ctx, positiveM.ctxR] at h
     repeat (first | (split at h) | cases h)
-  refine KicsLean.sorted_ofRoots hF fun p s h => ?_
+  refine KicsLean.wellTyped_ofRoots hF fun p s h => ?_
   simp only [positiveM.ctx, positiveM.ctxR] at h
-  repeat (first | (split at h) | (cases h; split <;> exact OpenAnswer.num_hasSort _) | cases h)
+  repeat (first | (split at h) | (cases h; split <;> exact OpenAnswer.num_matchesTypeCode _) | cases h)
 
-/-- **M4, sorted.** The mutant answers `zero` under its own context too, so it does not pair
-with `source% positive` under the sorted statement either. -/
-theorem m4_sorted : KicsLean.answers positiveM.ctx positiveM.L N.zero ∧
+/-- **M4, well-typed.** The mutant answers `zero` under its own context too, so it does not pair
+with `source% positive` under the well-typed statement either. -/
+theorem m4_wellTyped : KicsLean.answers positiveM.ctx positiveM.L N.zero ∧
     ¬ SourceLevel positiveM.ctx (source% positive) Faithful.enc positiveM.L := by
   have hz : KicsLean.answers positiveM.ctx positiveM.L N.zero :=
-    ⟨0, σM, σM_coherent, σM_sorted, by decide +kernel⟩
+    ⟨0, σM, σM_coherent, σM_wellTyped, by decide +kernel⟩
   refine ⟨hz, fun h => ?_⟩
   have hn : ¬ Obs (source% positive) (Faithful.enc N.zero) := by
     rw [x1_positive, u4_obs]

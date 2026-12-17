@@ -23,12 +23,12 @@ candidate keeps its own log (K9).
 set at a guard: a guarded `failed` whose solver call would be inconclusive leaves nothing behind
 (test B7). Budget and narrowing cuts keep their meaning.
 
-**Theorems.** Over a term that is good (`Completes.Good`) and typed (`SortedTerm.Typed S`):
+**Theorems.** Over a term that is good (`Completes.Good`) and typed (`TermTyping.Typed S`):
 
 * **S1** `searchB_sound`: every valuation that holds for a candidate's branch and gives its
   value an instance gives that instance as a value of the joint semantics `semA` of the term:
   an answer of the program in which every demanded atom is true;
-* **S2** `searchB_covers`: without a budget cut and with nothing refused, every coherent sorted
+* **S2** `searchB_covers`: without a budget cut and with nothing refused, every coherent well-typed
   valuation under which `semA` has a value is covered by a candidate, witnessed or unresolved;
 * **S3** `searchB_witnessed`: a witnessed candidate has an instance under one valuation that holds
   for its branch (the joint model of the map pinned to the solver's numbers, `smodel`);
@@ -62,7 +62,7 @@ structure BResult (α : Type) where
 
 section Search
 
-variable {α : Type} (S : SortCtx)
+variable {α : Type} (S : TypingCtx)
 
 /-- The children of a branch node. -/
 def bchildren (b : Branch) : BProbe α → List Branch
@@ -92,7 +92,7 @@ def brecord (b : Branch) (r : BResult α) (p : BProbe α) : BResult α :=
   | _ => ⟨r.answers, r.flags, refused, r.nodes + 1⟩
 
 variable [NonDet α] [Normalize α] {β : Type} [Semantics α β] [Agrees α β] [Completes α β]
-  [SortedTerm α β] [BranchTerm α β]
+  [TermTyping α β] [BranchTerm α β]
 
 /-- Visit one node. -/
 def bvisit (t : α) (b : Branch) (r : BResult α) : List Branch × BResult α :=
@@ -130,7 +130,7 @@ def BLabel.isUnresolved : BLabel → Bool
   | _ => false
 
 /-- **K8.** Check a branch at a value: `none` drops it (a checked refutation). -/
-def leafLabel (S : SortCtx) (solver : List Atom → Verdict) (credit : Nat) (b : Branch) :
+def leafLabel (S : TypingCtx) (solver : List Atom → Verdict) (credit : Nat) (b : Branch) :
     Option BLabel :=
   if b.log.isEmpty then some (.witnessed [])
   else match exactStore S b.map b.log.cols with
@@ -162,11 +162,11 @@ def BSearchResult.exhaustive {α : Type} (r : BSearchResult α) : Bool :=
 section Round
 
 variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β] [Completes α β]
-  [SortedTerm α β] [BranchTerm α β]
+  [TermTyping α β] [BranchTerm α β]
 
 /-- **One round of the branch search (K11)**, with the leaf check. `undecided` is computed from
 the surviving unresolved candidates (K10). -/
-def searchB (S : SortCtx) (solver : List Atom → Verdict) (credit : Nat) (t : α)
+def searchB (S : TypingCtx) (solver : List Atom → Verdict) (credit : Nat) (t : α)
     (budget : Nat := defaultBudget) : BSearchResult α :=
   let r := bbfs S t budget [Branch.root] [] ⟨[], Flags.none, [], 0⟩
   let cs := r.answers.reverse.filterMap fun x => (leafLabel S solver credit x.branch).map (⟨x, ·⟩)
@@ -180,7 +180,7 @@ end Round
 section Laws
 
 variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β] [Completes α β]
-  [SortedTerm α β] [BranchTerm α β] (S : SortCtx)
+  [TermTyping α β] [BranchTerm α β] (S : TypingCtx)
 
 omit [NonDet α] [Normalize α] in
 theorem brecord_answers (b : Branch) (r : BResult α) (p : BProbe α) {x : BAnswer α}
@@ -343,7 +343,7 @@ end Laws
 section Valid
 
 variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β] [Completes α β]
-  [SortedTerm α β] [BranchTerm α β] {S : SortCtx}
+  [TermTyping α β] [BranchTerm α β] {S : TypingCtx}
 
 theorem extends_sub {D D' : DecisionMap} (h : Extends D' D) : ∀ e ∈ D, e ∈ D' := by
   obtain ⟨E, rfl⟩ := h; exact fun e he => List.mem_append_right _ he
@@ -358,7 +358,7 @@ theorem branchMaps_extends {c : ID} {D : DecisionMap} :
     · exact branchMaps_extends (k + 1) ars D' h
 
 /-- **V1.** The children of a valid branch of a good, typed term are valid. -/
-theorem bchildren_valid {t : α} (hG : Completes.Good t) (ht : SortedTerm.Typed S t)
+theorem bchildren_valid {t : α} (hG : Completes.Good t) (ht : TermTyping.Typed S t)
     {b : Branch} (hb : b.Valid S) : ∀ b' ∈ bchildren S b (BranchTerm.bprobe b t), b'.Valid S := by
   intro b' hb'
   rcases BranchTerm.bprobe_cases b t with ⟨g, a, h, hl⟩ | ⟨g, a, a', h, _, _⟩ | h
@@ -373,7 +373,7 @@ theorem bchildren_valid {t : α} (hG : Completes.Good t) (ht : SortedTerm.Typed 
   · rw [h] at hb'
     generalize hq : Normalize.probe b.map (BranchTerm.erase t) = q at h hb'
     have hws := Completes.children_ws (BranchTerm.erase_good hG) hb.ws
-    have hok := SortedTerm.probe_ok hb.compat (BranchTerm.erase_typed (S := S) ht)
+    have hok := TermTyping.probe_ok hb.compat (BranchTerm.erase_typed (S := S) ht)
     rw [hq] at hws hok
     have hC := children_compatible hb.compat hok
     cases q with
@@ -393,7 +393,7 @@ theorem bchildren_valid {t : α} (hG : Completes.Good t) (ht : SortedTerm.Typed 
 
 /-- Every answer of a round of a good, typed term has a valid branch and is the value of its
 branch's probe. -/
-theorem bbfs_valid {t : α} (hG : Completes.Good t) (ht : SortedTerm.Typed S t) (k : Nat) :
+theorem bbfs_valid {t : α} (hG : Completes.Good t) (ht : TermTyping.Typed S t) (k : Nat) :
     ∀ x ∈ (bbfs S t k [Branch.root] [] ⟨[], Flags.none, [], 0⟩).answers,
       x.branch.Valid S ∧ BranchTerm.bprobe x.branch t = .value x.value :=
   bbfs_answers_inv S t (Branch.Valid S) (fun _ hb => bchildren_valid hG ht hb) k _ _ _
@@ -406,7 +406,7 @@ end Valid
 section Theorems
 
 variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β] [Completes α β]
-  [SortedTerm α β] [BranchTerm α β] {S : SortCtx}
+  [TermTyping α β] [BranchTerm α β] {S : TypingCtx}
 
 theorem mem_searchB {solver : List Atom → Verdict} {credit : Nat} {t : α} {budget : Nat}
     {c : Candidate α} (hc : c ∈ (searchB S solver credit t budget).candidates) :
@@ -439,7 +439,7 @@ theorem branch_sound {t : α} (hG : Completes.Good t) {b : Branch} {a : α} (hV 
 `b` and gives the candidate's value an instance `v` gives `v` as a value of the joint semantics of
 the term: an answer of the program in which every demanded atom is true. -/
 theorem searchB_sound (solver : List Atom → Verdict) (credit : Nat) {t : α} (budget : Nat)
-    (hG : Completes.Good t) (ht : SortedTerm.Typed S t) {c : Candidate α}
+    (hG : Completes.Good t) (ht : TermTyping.Typed S t) {c : Candidate α}
     (hc : c ∈ (searchB S solver credit t budget).candidates) {σ : Valuation} {v : β}
     (hH : c.answer.branch.Holds S σ) (hI : Instance σ c.answer.value v) :
     BranchTerm.semA σ t = .value v := by
@@ -466,7 +466,7 @@ theorem leafLabel_some {solver : List Atom → Verdict} {credit : Nat} {b : Bran
 
 /-- The step of S2's induction: a valid branch that holds under `σ`, where the joint semantics has
 a value, has a value, a child that is valid and holds, or is refused. -/
-theorem covers_step {t : α} (hG : Completes.Good t) (ht : SortedTerm.Typed S t) {σ : Valuation}
+theorem covers_step {t : α} (hG : Completes.Good t) (ht : TermTyping.Typed S t) {σ : Valuation}
     {v : β} (hv : BranchTerm.semA σ t = .value v) :
     ∀ b : Branch, b.Valid S ∧ b.Holds S σ → (∃ a, BranchTerm.bprobe b t = .value a) ∨
       (∃ b' ∈ bchildren S b (BranchTerm.bprobe b t), b'.Valid S ∧ b'.Holds S σ) ∨
@@ -489,7 +489,7 @@ theorem covers_step {t : α} (hG : Completes.Good t) (ht : SortedTerm.Typed S t)
         · simp [children] at h2
     by_cases hr : a.refsOK S b.map = true
     · refine .inr (.inl ⟨⟨b.map, (g, a) :: b.log⟩, by simp [h, bchildren, hr], hV.post hl hr,
-        ⟨hH.coherent, hH.sorted, hH.sat, AtomLog.true_cons.mpr ⟨htr, hH.atoms⟩⟩⟩)
+        ⟨hH.coherent, hH.wellTyped, hH.sat, AtomLog.true_cons.mpr ⟨htr, hH.atoms⟩⟩⟩)
     · exact .inr (.inr (by simp [h, refusedP, hr]))
   · exact .inr (.inr (by simp [h, refusedP]))
   · have hp := hreal.1 _ h
@@ -497,7 +497,7 @@ theorem covers_step {t : α} (hG : Completes.Good t) (ht : SortedTerm.Typed S t)
     · rw [hp] at ha
       exact .inl ⟨a, by rw [h, ha]; rfl⟩
     · rw [hp] at hD'
-      refine .inr (.inl ⟨⟨D', b.log⟩, ?_, ?_, hH.coherent, hH.sorted, hsD', hH.atoms⟩)
+      refine .inr (.inl ⟨⟨D', b.log⟩, ?_, ?_, hH.coherent, hH.wellTyped, hsD', hH.atoms⟩)
       · rw [h]
         generalize Normalize.probe b.map (BranchTerm.erase t) = q at hD'
         cases q <;> simp_all [BProbe.lift, bchildren, children]
@@ -521,13 +521,13 @@ theorem branch_instance {t : α} (hG : Completes.Good t) {b : Branch} {a : α} (
   unfold Instance; rw [← this]; exact hv'
 
 /-- **S2, coverage of candidates.** If the round has no budget cut and refuses nothing, every
-coherent sorted valuation under which the joint semantics of the term has a value `v` is covered
+coherent well-typed valuation under which the joint semantics of the term has a value `v` is covered
 by a candidate, witnessed or unresolved: its branch holds and `v` is an instance of its value. -/
 theorem searchB_covers (solver : List Atom → Verdict) (credit : Nat) {t : α} (budget : Nat)
-    (hG : Completes.Good t) (ht : SortedTerm.Typed S t)
+    (hG : Completes.Good t) (ht : TermTyping.Typed S t)
     (hcut : (searchB S solver credit t budget).flags.budgetCut = false)
     (href : (searchB S solver credit t budget).refused = [])
-    {σ : Valuation} {v : β} (hσ : Coherent σ) (hs : Sorted S σ)
+    {σ : Valuation} {v : β} (hσ : Coherent σ) (hs : WellTypedValuation S σ)
     (hv : BranchTerm.semA σ t = .value v) :
     ∃ c ∈ (searchB S solver credit t budget).candidates, c.answer.branch.Holds S σ ∧
       Instance σ c.answer.value v := by
@@ -547,8 +547,8 @@ theorem searchB_covers (solver : List Atom → Verdict) (credit : Nat) {t : α} 
     exact ⟨x, hx, by simp [hl]⟩
   · exact branch_instance hG hV hpx hH hv
 
-/-- Numeral pins fit the number sort. -/
-theorem numBinds_ok {u : ID} (hu : sortOf S u = some .nat) :
+/-- Numeral pins fit the number type code. -/
+theorem numBinds_ok {u : ID} (hu : typeCodeOf S u = some .nat) :
     ∀ (n : Nat), ∀ e ∈ numBinds u n, BindOK S e := by
   intro n
   induction n generalizing u with
@@ -556,16 +556,16 @@ theorem numBinds_ok {u : ID} (hu : sortOf S u = some .nat) :
     intro e he
     simp only [numBinds, List.mem_singleton] at he; subst he
     show CtorOK S u 0 0
-    simp [CtorOK, hu, Srt.ctors]
+    simp [CtorOK, hu, TypeCode.ctors]
   | succ n ih =>
     intro e he
     simp only [numBinds, List.mem_cons] at he
     rcases he with rfl | he
     · show CtorOK S u 1 1
-      simp [CtorOK, hu, Srt.ctors]
-    · exact ih (by simp [sortOf_arg, hu, Srt.field]) e he
+      simp [CtorOK, hu, TypeCode.ctors]
+    · exact ih (by simp [typeCodeOf_arg, hu, TypeCode.field]) e he
 
-/-- The pins of an exact store fit the number sort. -/
+/-- The pins of an exact store fit the number type code. -/
 theorem pins_ok {D : DecisionMap} {vars : List ID} {E : ExactStore}
     (h : exactStore S D vars = some E) (ρ : Nat → Int) :
     ∀ e ∈ pinsOf D E.cols ρ, BindOK S e := by
@@ -574,7 +574,7 @@ theorem pins_ok {D : DecisionMap} {vars : List ID} {E : ExactStore}
   simp only [pinsOf, List.mem_flatMap] at he
   obtain ⟨u, hu, he⟩ := he
   simp only [undecidedIn, List.mem_filter, mem_nubID] at hu
-  have hall : (interned D vars).all (fun u => sortOf S u == some .nat) = true := by
+  have hall : (interned D vars).all (fun u => typeCodeOf S u == some .nat) = true := by
     simp only [exactOK, Bool.and_eq_true] at hok; exact hok.1.2
   rw [hc] at hu
   have := List.all_eq_true.mp hall u hu.1
@@ -582,7 +582,7 @@ theorem pins_ok {D : DecisionMap} {vars : List ID} {E : ExactStore}
 
 /-- S3 for one branch. -/
 theorem branch_witnessed {solver : List Atom → Verdict} {credit : Nat} {t : α}
-    (ht : SortedTerm.Typed S t) {b₀ : Branch} {a₀ : α} (hV : b₀.Valid S)
+    (ht : TermTyping.Typed S t) {b₀ : Branch} {a₀ : α} (hV : b₀.Valid S)
     (hp : BranchTerm.bprobe b₀ t = .value a₀) {l : BLabel}
     (hlab : leafLabel S solver credit b₀ = some l) {m : List Int} (hl : l = .witnessed m) :
     ∃ (σ : Valuation) (v : β), b₀.Holds S σ ∧ Instance σ a₀ v := by
@@ -594,14 +594,14 @@ theorem branch_witnessed {solver : List Atom → Verdict} {credit : Nat} {t : α
     · rw [hp] at h
       generalize Normalize.probe b₀.map (BranchTerm.erase t) = q at h ⊢
       cases q <;> simp_all [BProbe.lift]
-  have hvt := SortedTerm.probe_value hV.compat (BranchTerm.erase_typed (S := S) ht) hpe
+  have hvt := TermTyping.probe_value hV.compat (BranchTerm.erase_typed (S := S) ht) hpe
   generalize hb : b₀ = b at hV hlab hpe
   unfold leafLabel at hlab
   split at hlab
-  · -- an empty log: the joint sorted model of the map
+  · -- an empty log: the joint well-typed model of the map
     rename_i hemp
     obtain ⟨hc', hs', hso⟩ := smodel_spec hV.ws hV.compat
-    obtain ⟨v, hv⟩ := SortedTerm.sem_value hso hvt
+    obtain ⟨v, hv⟩ := TermTyping.sem_value hso hvt
     refine ⟨smodel S b.map, v, ⟨hc', hso, hs', ?_⟩, hv⟩
     intro e he
     rw [List.isEmpty_iff] at hemp; rw [hemp] at he; cases he
@@ -623,14 +623,14 @@ theorem branch_witnessed {solver : List Atom → Verdict} {credit : Nat} {t : α
           obtain ⟨hN, henv⟩ := pinned_env hV.ws hE hmE hc' hsD hsP
           have hA : b.log.AllTrue (smodel S D') :=
             AtomLog.true_iff.mpr ⟨hN, (models_congr b.log.atomsWithin henv).mpr hmA⟩
-          obtain ⟨v, hv⟩ := SortedTerm.sem_value hso hvt
+          obtain ⟨v, hv⟩ := TermTyping.sem_value hso hvt
           exact ⟨smodel S D', v, ⟨hc', hso, hsD, hA⟩, hv⟩
         · rw [hl] at hlab; cases hlab
 
 /-- **S3, presence.** A witnessed candidate has an instance under one valuation that holds for its
-branch: the joint sorted model of its map pinned to the solver's numbers. -/
+branch: the joint well-typed model of its map pinned to the solver's numbers. -/
 theorem searchB_witnessed (solver : List Atom → Verdict) (credit : Nat) {t : α} (budget : Nat)
-    (hG : Completes.Good t) (ht : SortedTerm.Typed S t) {c : Candidate α}
+    (hG : Completes.Good t) (ht : TermTyping.Typed S t) {c : Candidate α}
     (hc : c ∈ (searchB S solver credit t budget).candidates) {m : List Int}
     (hl : c.label = .witnessed m) :
     ∃ (σ : Valuation) (v : β), c.answer.branch.Holds S σ ∧ Instance σ c.answer.value v := by
@@ -664,7 +664,7 @@ end Theorems
 section Agreement
 
 variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β] [Completes α β]
-  [SortedTerm α β] [BranchTerm α β] (S : SortCtx)
+  [TermTyping α β] [BranchTerm α β] (S : TypingCtx)
 
 /-- The branch with map `D` and log `A`. -/
 def wrapB (A : AtomLog) (D : DecisionMap) : Branch := ⟨D, A⟩
@@ -774,12 +774,12 @@ theorem bfs_front_back {u : α} (k : Nat) (D : DecisionMap) (r : Result α) :
   | succ k => simp [bfs]
 
 /-- **A2.** For one unconditional atom guard at the root of a term without other atom guards, per
-coherent sorted valuation, the branch search covers exactly what step C1b's `bridgeX` covers for the
+coherent well-typed valuation, the branch search covers exactly what step C1b's `bridgeX` covers for the
 same atom over a binding-only round of the body with one node less of budget (the root's post), for
 every solver credit and solver fuel. -/
 theorem searchB_root_iff (solver : List Atom → Verdict) (credit fuel : Nat) {g : ID} {a : LinAtom}
     {u : α} (hN : BranchTerm.NoAtom u) (hr : a.refsOK S [] = true) (k : Nat)
-    {σ : Valuation} (v : β) (hσ : Coherent σ) (hs : Sorted S σ) :
+    {σ : Valuation} (v : β) (hσ : Coherent σ) (hs : WellTypedValuation S σ) :
     let A : AtomLog := [(g, a)]
     let R := searchAt (fun _ _ => u) 0 k
     (∃ c ∈ (searchB S solver credit (NonDet.guard g (.atom a) u) (k + 1)).candidates,

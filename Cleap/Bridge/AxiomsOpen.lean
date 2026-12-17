@@ -28,8 +28,8 @@ namespace Cleap.Bridge
 /-- info: 'Cleap.Bridge.OpenPaired.m4' depends on axioms: [propext] -/
 #guard_msgs in #print axioms OpenPaired.m4
 
-/-- info: 'Cleap.Bridge.OpenPaired.m4_sorted' depends on axioms: [propext] -/
-#guard_msgs in #print axioms OpenPaired.m4_sorted
+/-- info: 'Cleap.Bridge.OpenPaired.m4_wellTyped' depends on axioms: [propext] -/
+#guard_msgs in #print axioms OpenPaired.m4_wellTyped
 
 /-- info: 'Cleap.Bridge.OpenPaired.b1_raw' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms OpenPaired.b1_raw

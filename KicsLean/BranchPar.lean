@@ -187,7 +187,7 @@ def PResult.mergeAll {α : Type} (r : PResult α) (ws : List (PResult α)) : PRe
 
 section Finish
 
-variable {α : Type} (S : SortCtx) (solver : List Atom → Verdict)
+variable {α : Type} (S : TypingCtx) (solver : List Atom → Verdict)
 
 /-- The leaf check and the accounting that `searchP` applies to the result of `pbfs`. -/
 def finishP (r : PResult α) : PSearchResult α :=
@@ -198,7 +198,7 @@ def finishP (r : PResult α) : PSearchResult α :=
     r.calls + natSum (r.answers.map leafCall)⟩
 
 theorem searchP_eq_finishP [NonDet α] [Normalize α] {β : Type} [Semantics α β] [Agrees α β]
-    [Completes α β] [SortedTerm α β] [BranchTerm α β] (credit slice : Nat) (t : α)
+    [Completes α β] [TermTyping α β] [BranchTerm α β] (credit slice : Nat) (t : α)
     (budget : Nat) :
     searchP S solver credit slice t budget = finishP S solver (pbfs S solver slice t credit budget) :=
   rfl
@@ -250,7 +250,7 @@ end Finish
 section Par
 
 variable {α : Type} [NonDet α] [Normalize α] {β : Type} [Semantics α β] [Agrees α β]
-  [Completes α β] [SortedTerm α β] [BranchTerm α β] (S : SortCtx) (solver : List Atom → Verdict)
+  [Completes α β] [TermTyping α β] [BranchTerm α β] (S : TypingCtx) (solver : List Atom → Verdict)
   (slice : Nat)
 
 /-- The workers: the frontier's nodes, each with its share of the node budget left. -/
@@ -316,7 +316,7 @@ end Par
 section Theorems
 
 variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β] [Completes α β]
-  [SortedTerm α β] [BranchTerm α β] {S : SortCtx} {solver : List Atom → Verdict}
+  [TermTyping α β] [BranchTerm α β] {S : TypingCtx} {solver : List Atom → Verdict}
   {credit slice : Nat}
 
 omit [NonDet α] [Normalize α] in
@@ -329,10 +329,10 @@ theorem mem_mergeAll {r : PResult α} {ws : List (PResult α)} {x : BAnswer α �
     exact .inr ⟨w, hw, hx⟩
 
 /-- The answers valid for `t`. -/
-def AllValid (S : SortCtx) (t : α) (r : PResult α) : Prop :=
+def AllValid (S : TypingCtx) (t : α) (r : PResult α) : Prop :=
   ∀ x ∈ r.answers, x.1.branch.Valid S ∧ BranchTerm.bprobe x.1.branch t = .value x.1.value
 
-theorem pvisit_valid {t : α} (hG : Completes.Good t) (ht : SortedTerm.Typed S t)
+theorem pvisit_valid {t : α} (hG : Completes.Good t) (ht : TermTyping.Typed S t)
     (n : Branch × Nat) (r : PResult α) (hn : n.1.Valid S) (hr : AllValid S t r) :
     AllValid S t (pvisit S solver slice t n r).2 ∧
       ∀ c ∈ (pvisit S solver slice t n r).1, c.1.Valid S := by
@@ -344,7 +344,7 @@ theorem pvisit_valid {t : α} (hG : Completes.Good t) (ht : SortedTerm.Typed S t
 
 /-- **Q0.** Every answer of the merged parallel round of a good, typed term has a valid branch
 and is the value of its branch's probe. -/
-theorem parP_valid {t : α} (hG : Completes.Good t) (ht : SortedTerm.Typed S t) (d budget : Nat)
+theorem parP_valid {t : α} (hG : Completes.Good t) (ht : TermTyping.Typed S t) (d budget : Nat)
     (sched : Schedule) : AllValid S t (parPRaw S solver slice t credit d budget sched) := by
   have hv := fun n r hn hr => pvisit_valid (solver := solver) (slice := slice) hG ht n r hn hr
   obtain ⟨hpre, hfr⟩ := gprefix_inv (pvisit S solver slice t) (fun n : Branch × Nat => n.1.Valid S)
@@ -363,7 +363,7 @@ theorem parP_valid {t : α} (hG : Completes.Good t) (ht : SortedTerm.Typed S t) 
       emptyP (fun n hn => by simp at hn; rw [hn]; exact hw1) (fun _ h => nomatch h) x hx
 
 /-- **Q1, soundness of instances.** -/
-theorem parP_sound {t : α} (hG : Completes.Good t) (ht : SortedTerm.Typed S t) (d budget : Nat)
+theorem parP_sound {t : α} (hG : Completes.Good t) (ht : TermTyping.Typed S t) (d budget : Nat)
     (sched : Schedule) {c : Candidate α}
     (hc : c ∈ (parP S solver slice credit t d budget sched).candidates)
     {σ : Valuation} {v : β} (hH : c.answer.branch.Holds S σ) (hI : Instance σ c.answer.value v) :
@@ -373,7 +373,7 @@ theorem parP_sound {t : α} (hG : Completes.Good t) (ht : SortedTerm.Typed S t) 
   exact branch_sound hG hV hp hH hI
 
 /-- **Q3, presence.** -/
-theorem parP_witnessed {t : α} (hG : Completes.Good t) (ht : SortedTerm.Typed S t) (d budget : Nat)
+theorem parP_witnessed {t : α} (hG : Completes.Good t) (ht : TermTyping.Typed S t) (d budget : Nat)
     (sched : Schedule) {c : Candidate α}
     (hc : c ∈ (parP S solver slice credit t d budget sched).candidates) {m : List Int}
     (hl : c.label = .witnessed m) :
@@ -390,11 +390,11 @@ theorem parP_exhaustive {t : α} {d budget : Nat} {sched : Schedule}
 
 /-- **Q2, coverage.** A parallel round with no budget cut and nothing refused has, for every
 solution, a candidate whose branch holds under its valuation, with the solution as an instance. -/
-theorem parP_covers {t : α} (hG : Completes.Good t) (ht : SortedTerm.Typed S t) (d budget : Nat)
+theorem parP_covers {t : α} (hG : Completes.Good t) (ht : TermTyping.Typed S t) (d budget : Nat)
     (sched : Schedule)
     (hcut : (parP S solver slice credit t d budget sched).flags.budgetCut = false)
     (href : (parP S solver slice credit t d budget sched).refused = [])
-    {σ : Valuation} {v : β} (hσ : Coherent σ) (hs : Sorted S σ)
+    {σ : Valuation} {v : β} (hσ : Coherent σ) (hs : WellTypedValuation S σ)
     (hv : BranchTerm.semA σ t = .value v) :
     ∃ c ∈ (parP S solver slice credit t d budget sched).candidates, c.answer.branch.Holds S σ ∧
       Instance σ c.answer.value v := by

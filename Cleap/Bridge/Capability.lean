@@ -35,7 +35,7 @@ Each statement is the fixed one (G1): the generated context `q.ctx`, the term th
 extracts, `source% q`, and the registered encoding. S2's paired theorems are about S1's
 hand-written trees and raw answers; the extraction equalities `x1_*` (`Cleap.Bridge.ExtractTests`)
 carry them over, and since these queries have no data roots (only choices), every valuation is
-sorted and the sorted answers are the raw ones (`KicsLean.answers_iff_raw_of_noData`, step N2). -/
+well-typed and the well-typed answers are the raw ones (`KicsLean.answers_iff_raw_of_noData`, step N2). -/
 
 /-- A generated context (`X.ctx`, `X.ctxR`) has no data root. -/
 macro "noData_tac" c:ident r:ident : tactic => `(tactic| (
@@ -52,13 +52,13 @@ theorem e1b_source : SourceLevel e1b.ctx (source% e1b) Faithful.enc e1b.L :=
 
 theorem e1p_noData : ∀ p s, e1p.ctx p ≠ some (.data s) := by noData_tac e1p.ctx e1p.ctxR
 
-/-- `e1p`'s sorted pairing. True, but not registered as `source`: `e1p` matches on a pair, so it
+/-- `e1p`'s well-typed pairing. True, but not registered as `source`: `e1p` matches on a pair, so it
 has no typing evidence (D39; Tim's decision of 17 December demotes it to `sourceRaw`). -/
 theorem e1p_source : SourceLevel e1p.ctx (source% e1p) Faithful.enc e1p.L :=
   SourceLevel.of_raw (KicsLean.answers_iff_raw_of_noData e1p_noData _) (ExtractTests.x1_e1p ▸ p1p)
 
 open ExtractTests in
-/-- `e1p` holds the unsorted claim `sourceRaw`. -/
+/-- `e1p` holds the raw claim `sourceRaw`. -/
 @[logic_capability e1p sourceRaw]
 theorem e1p_sourceRaw : SourceLevelRaw (source% e1p) Faithful.enc e1p.L := x1_e1p ▸ p1p
 
@@ -78,18 +78,18 @@ theorem e3_source : SourceLevel e3.ctx (source% e3) Faithful.enc (ofConst e3.L) 
 
 theorem e5_noData : ∀ p s, e5.ctx p ≠ some (.data s) := by noData_tac e5.ctx e5.ctxR
 
-/-- `e5`'s sorted pairing; not registered as `source`, as `e1p_source`. -/
+/-- `e5`'s well-typed pairing; not registered as `source`, as `e1p_source`. -/
 theorem e5_source : SourceLevel e5.ctx (source% e5) Faithful.enc (ofConst e5.L) :=
   SourceLevel.of_raw (KicsLean.answers_iff_raw_of_noData e5_noData _) (ExtractTests.x1_e5 ▸ p4)
 
 open ExtractTests in
-/-- `e5` holds the unsorted claim `sourceRaw`. -/
+/-- `e5` holds the raw claim `sourceRaw`. -/
 @[logic_capability e5 sourceRaw]
 theorem e5_sourceRaw : SourceLevelRaw (source% e5) Faithful.enc (ofConst e5.L) := x1_e5 ▸ p4
 
 -- D39: registering `source` without typing evidence is refused, naming the reason.
 /--
-error: logic: `Cleap.Bridge.e5` has no typing evidence `Cleap.Bridge.e5.typed` (D39: `source` needs evidence that the program uses its sort context; `#logic_typing Cleap.Bridge.e5`: it calls `M1.L`, which is not typed: typing: scrutinee type `Prod.L Cleap.Bridge.Bit.L Cleap.Bridge.Bit.L` has no typing lemmas); the unsorted claim is `sourceRaw`
+error: logic: `Cleap.Bridge.e5` has no typing evidence `Cleap.Bridge.e5.typed` (D39: `source` needs evidence that the program uses its typing context; `#logic_typing Cleap.Bridge.e5`: it calls `M1.L`, which is not typed: typing: scrutinee type `Prod.L Cleap.Bridge.Bit.L Cleap.Bridge.Bit.L` has no typing lemmas); the raw claim is `sourceRaw`
 -/
 #guard_msgs in
 attribute [logic_capability e5 source] e5_source
@@ -103,7 +103,7 @@ attribute [logic_capability e5 source] e5_source
 -- T2: the bundle of S2's sharing query exists, and the search exhausts.
 #guard (e1b.R.search 4).flags.exhaustive
 
--- `e1p` shares through a pair, and `Prod.L` is not connected to the runtime (sort-safe
+-- `e1p` shares through a pair, and `Prod.L` is not connected to the runtime (type-safe
 -- products are R2's; their monotonicity is not in E1's scope), so its match site has no
 -- evidence, and the reason now reaches the caller.
 /-- info: Cleap.Bridge.e1p.L has no evidence: it calls `Cleap.Bridge.e1p.M1.L`, which has no evidence -/
@@ -118,11 +118,11 @@ attribute [logic_capability e5 source] e5_source
 -- Typing (step N2d; D39): seven of the nine registered `source` queries have generated typing
 -- evidence. `e1p` and `e5` match on a pair, and products have no typing (Q24), so they hold
 -- `source` on no-data evidence only (doc/reports/REPORT-N2.md §9).
-/-- info: e1b: typed: e1b.typed; conserving: e1b.sorted_iff_raw -/
+/-- info: e1b: typed: e1b.typed; conserving: e1b.wellTyped_iff_raw -/
 #guard_msgs in #logic_typing e1b
-/-- info: e2b: typed: e2b.typed; conserving: e2b.sorted_iff_raw -/
+/-- info: e2b: typed: e2b.typed; conserving: e2b.wellTyped_iff_raw -/
 #guard_msgs in #logic_typing e2b
-/-- info: e3: typed: e3.typed; conserving: e3.sorted_iff_raw -/
+/-- info: e3: typed: e3.typed; conserving: e3.wellTyped_iff_raw -/
 #guard_msgs in #logic_typing e3
 /--
 info: e1p: not typed: it calls `M1.L`, which is not typed: typing: scrutinee type `Prod.L Cleap.Bridge.Bit.L Cleap.Bridge.Bit.L` has no typing lemmas; not conserving: not typed

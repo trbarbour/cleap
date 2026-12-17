@@ -74,10 +74,10 @@ def toAtom (cols : List ID) (a : LinAtom) : Atom :=
 def colsOK (cols : List ID) (a : LinAtom) : Bool := a.refs.all cols.contains
 
 /-- **Validity of the references (K5)**: every referenced ID is live under the map (in its scope)
-and has the sort of numbers. A field of a root decided to zero is not live; a pair-sorted ID has
-the wrong sort. -/
-def refsOK (S : SortCtx) (D : DecisionMap) (a : LinAtom) : Bool :=
-  a.refs.all fun x => D.scopedInB x && sortOf S x == some .nat
+and has the type code of numbers. A field of a root decided to zero is not live; a pair-typed ID has
+the wrong type code. -/
+def refsOK (S : TypingCtx) (D : DecisionMap) (a : LinAtom) : Bool :=
+  a.refs.all fun x => D.scopedInB x && typeCodeOf S x == some .nat
 
 /-! ## Laws -/
 
@@ -253,7 +253,7 @@ end AtomLog
 
 section Check
 
-variable {S : SortCtx}
+variable {S : TypingCtx}
 
 /-- **T1, the check.** If the checked driver closes every leaf of the exact store of the log's
 references together with the log's column atoms, no coherent valuation that satisfies the map

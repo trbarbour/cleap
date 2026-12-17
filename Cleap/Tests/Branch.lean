@@ -18,7 +18,7 @@ allowance, so every non-empty log is unresolved.
 * **B7**: a guarded `failed`, credit 0: exhaustive and empty.
 * **B8**: a guard in an unselected alternative, or in an argument a function drops, asserts nothing.
 * **B9**: `x + x = 2`: one column, coefficient 2; witnessed with `x = 1`.
-* **B10**: a pair-sorted ID, or a field of a root decided to zero: refused.
+* **B10**: a pair-typed ID, or a field of a root decided to zero: refused.
 * **B11**: K12: the binding-only search on B1's term reports no answer and is not exhaustive (an
   atom guard probes as a cut); B7's term is not exhaustive there either; B8's still is; a generated
   type's probe cuts on an atom guard (doc/reports/REPORT-C3a.md §5).
@@ -40,7 +40,7 @@ def c6 : ID := .prog [20]
 def eqC (x : ID) (c : Int) : LinAtom := ⟨[(x, 1)], -c, .eq⟩
 
 /-- Path `[20]` is a branch site; every other root is a number. -/
-def ctx6 : SortCtx := fun p => if p = [20] then some .branch else some (.data .nat)
+def ctx6 : TypingCtx := fun p => if p = [20] then some .branch else some (.data .nat)
 
 /-- What a result shows: per candidate the log length, whether unresolved, and the model;
 then `undecided`, exhaustive, refused keys. -/
@@ -137,7 +137,7 @@ theorem b6_good : Completes.Good (β := Nat) b6 := by
   | 0, _ => exact .guard ⟨trivial, fun _ h => nomatch h⟩ .zero
   | 1, _ => exact .guard ⟨trivial, fun _ h => nomatch h⟩ (.succ .zero)
 
-theorem b6_typed : SortedTerm.Typed (β := Nat) ctx6 b6 := by
+theorem b6_typed : TermTyping.Typed (β := Nat) ctx6 b6 := by
   refine KicsLean.N.L.Typed.choice (fun k a hk => ?_) fun k => ?_
   · match k, hk with
     | 0, h => cases h; exact ⟨rfl, rfl⟩

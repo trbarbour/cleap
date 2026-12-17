@@ -233,7 +233,7 @@ def checkAdmissible (τ : Expr) : MetaM Unit := do
 open Elab Command in
 /-- `#logic_witness T`, for a type `T` with no parameters: declares `T.groundWitness : T`, the
 ground value the admissibility recipes give (J6), checked by the kernel, and shows it. The
-proof-side use (a sort-directed model for `DecisionMap.build`) is later work; until then
+proof-side use (a type-directed model for `DecisionMap.build`) is later work; until then
 `free` keeps its conservative rejection. -/
 elab "#logic_witness " id:ident : command => do
   let t ← liftTermElabM <| realizeGlobalConstNoOverloadWithInfo id
