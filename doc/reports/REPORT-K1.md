@@ -1,8 +1,8 @@
 # Report: step K1 (resource contracts: credit delivery, the fuel unit, solver progress, task limits)
 
-17 December 2026 · brief: `doc/TASK-K1.md` · design: `doc/DESIGN.md` D14, D23, D25, L3, L10, L19, Q18 · code: `KicsLean/BranchDelivery.lean`, `SolverProgress.lean`, `BranchParTasks.lean` (new), `KicsLean/ParallelTasks.lean` (the `k = 0` contract), `Cleap/Tests/ResourceContracts.lean` (new) · trace: `doc/TRACE.md` §42
+17 December 2026 · brief: `doc/TASK-K1.md` · design: `doc/DESIGN.md` D14, D23, D25, L3, L10, L19, Q18 · code: `KicsLean/BranchDelivery.lean`, `SolverProgress.lean`, `BranchParTasks.lean`, `BranchReserve.lean` (new), `KicsLean/BranchPrune.lean` (`FeePolicy`), `KicsLean/ParallelTasks.lean` (the `k = 0` contract), `Cleap/Tests/ResourceContracts.lean`, `Cleap/Tests/ReservePolicy.lean` (new) · trace: `doc/TRACE.md` §42
 
-**Status: K1.0, K1.1, K1.2 and K1.4 done; K1.3 (the leaf reserve) open**, for a follow-up PR (§3).
+**Status: complete.** K1.0, K1.1, K1.2 and K1.4 in PR 94; K1.3 (the leaf reserve) in a follow-up PR (§3).
 
 > **Credit reaches the leaf, and the bound is tight on a chain.** Along a path of depth `d` with at most `A` children per step and `m` fee-paying steps, the leaf keeps at least `credit / A ^ d − m · slice` (`delivery`). So from an explicit stage of `fairPStages` on, the leaf has any fuel `L` asked for (`delivery_stage`). On a chain of three guards with slice 5, the predicted credit (16) is exactly the first credit that witnesses the leaf (`p3_*`). Witnessing also needs the solver to make progress (`Progress`, a hypothesis). The solver that always answers unknown never witnesses a branch with a log, at any credit (`unknown_unresolved`).
 
@@ -18,7 +18,9 @@ Every theorem depends on at most `propext` and `Quot.sound`, and the axioms are 
 | K4 | Done under `Progress`: a branch with a satisfiable store is witnessed from a leaf fuel on; with K3, from an explicit stage on, once the round answers it. Satisfiability follows from a covered solution (`satisfiable_of_true`) | `leafLabel_witnessed`, `searchP_witnessed_of_progress`, `witnessed_on_path` |
 | K5 | Done: the unknown solver leaves every branch with a log unresolved, at any credit; atom-free answers are still witnessed | `unknown_unresolved`, `unknown_empty_log`, `k5_b6`, `k5_b6_more`, `k5_atomFree` |
 | K6 | Done: calls are at most the charged children of the visited nodes plus the answers with a log, counted by a ghost counter that provably changes nothing. A call can cost no fuel | `searchP_calls_le`, `gbfs_ghost`, `k6_call_no_fuel` |
-| K7, P1, P2 | Open (K1.3) | |
+| K7 | Done: the pruned search and its theorems are stated once for any `FeePolicy`; the reserve policy has the work account, soundness, coverage and witnesses by instantiation | `FeePolicy`, `searchP_reserve_spent_le`, `searchP_reserve_sound`, `searchP_reserve_covers`, `searchP_reserve_witnessed`, `reserve_keeps`, `reserve_fee_le_slice` |
+| P1 | Done: `b6` at credit 10 is starved under the slice and witnessed under the reserve (slice 5, reserve 1) at the same credit. Least credit that witnesses both candidates: 2 under the reserve; the slice leaves both unresolved up to 10. The chain of P3 needs 16 under the slice and 1 under the reserve | `b6_starved`, `p1_b6_reserve`, `p1_least`, `p1_chain3` |
+| P2 | Done: table in §3. No row loses soundness (K7) | `p2_*` (`Cleap/Tests/ReservePolicy.lean`) |
 | K8 | Done: the chunked pruned round equals `parP` for every `k` and schedule, with at most `k` tasks (none for `k = 0`) | `parPChunked_eq`, `pTaskCount_le_limit` |
 | K9 | Done: the binding round with `k = 0` starts no task and equals its model. Before this step `k = 0` meant one chunk, and a task when live | `taskCount_le_limit`, `parRoundChunked_eq` (unchanged) |
 | P3 | Done: K3's prediction equals the first witnessing credit on a chain of three guards | `p3_leaf`, `p3_unresolved`, `p3_witnessed`, `p3_prediction` |
@@ -39,8 +41,27 @@ Every theorem depends on at most `propext` and `Quot.sound`, and the axioms are 
 
 **C8, the repeated prefix.** Not re-measured here. REPORT-N5's measurement stands: each pruned round probes its prefix once before it forks, and the chunked round changes only how workers are grouped. No speed-up is claimed.
 
-## 3. Not done: K1.3, the leaf reserve
+## 3. K1.3: the leaf reserve
 
-C6 asks for a second fee policy beside the present one, selected by a parameter. Both policies must satisfy `spent ≤ credit` and C3b's theorems. Today `fee` is fixed inside `prune`, `pvisit`, `pbfs` and `searchP`. A parameter means either a parallel pipeline with its own copies of soundness and coverage, or generalising the pipeline over a fee policy. In the second option the present functions become instances, so no protected statement changes. I chose the second, as a separate PR. It touches the 900-line `BranchPrune.lean` and the proofs above it, so it should not ride with this one.
+**How it is built.** `FeePolicy` (in `KicsLean/BranchPrune.lean`) says how much of its share a child with a log may spend on a check; `fee` caps it by the share. `prune`, `pvisit`, `pbfs`, `searchP` and every theorem of step C3b now take a policy. A number coerces to the slice policy (`FeePolicy.slice`), so every caller and every protected statement reads as before and elaborates to the same search; no proof above `BranchPrune` changed. `FeePolicy.reserve slice r` lets a check take at most `slice` of what the share holds above `r` (C6). I preferred this to a parallel pipeline: one set of theorems, and K7 is an instantiation (`KicsLean/BranchReserve.lean`).
 
-On the brief's question about the reserve's form: a constant reserve helps only at small credits, because the fee loss is constant anyway (§2). A fraction of the share keeps the leaf's part proportional, at the cost of the guards' checks at small credits. Growing it with the stage gives the leaf the credit growth and the guards a constant. P1 and P2 will decide, and the default stays until they do.
+**P2, the benchmarks of REPORT-C3b** (slice 5; reserve: slice 5, reserve 1; same credits as `Cleap/Tests/Prune.lean`):
+
+| Row (credit) | Slice: witnessed / refuted / unresolved, fuel, calls | Reserve: same |
+| --- | --- | --- |
+| B2 (10) | 0 / refuted at guard / 0, 10, 2 | 0 / refuted at guard / 0, 9, 2 |
+| B3 (40) | 1 / – / 0, 40, 2 | 1 / – / 0, 40, 2 |
+| B4 (10) | 0 / refuted / 0, 5, 1 | 0 / refuted / 0, 5, 1 |
+| B5 (10) | 0 / refuted / 0, 10, 2 | 0 / refuted / 0, 9, 2 |
+| B6 (40) | 2 / – / 0, 40, 4 | 2 / – / 0, 40, 4 |
+| B6 (10), P1 | 0 / – / 2, 10, 4 | **2** / – / 0, 10, 4 |
+| B8 (40) | 1 / – / 0, 0, 0 | 1 / – / 0, 0, 0 |
+| B9 (40) | 1 / – / 0, 40, 2 | 1 / – / 0, 40, 2 |
+| wide (40) | 0 / refuted, 2 nodes / 0, 10, 2 | same |
+| B4 reversed (40) | 0 / refuted / 0, 10, 2 | same |
+| wide (6) | 0 / refuted, 2 nodes / 0, 6, 2 | 0 / – / **7**, 11 nodes, 6, 9 |
+| B1 (6) | refuted at guard, 2 nodes | refuted at the leaf, 3 nodes |
+
+**Finding: neither policy dominates.** The reserve gives the leaf its fuel at small credits (B6 witnessed from credit 2 against 11 and more; the P3 chain from 1 against 16). It costs guard checks deeper down: below a second guard the share can be all reserve, so the check is skipped. `wide` at credit 6 then searches its eight-way choice and returns seven unresolved candidates where the slice refutes in two nodes. So **the default stays the slice**, and the reserve is selected by passing `FeePolicy.reserve` (C6 as written).
+
+**On the reserve's form.** A constant reserve is what the rows show; its failure is the deep guard with a small share. A fraction of the share would fail the same way at small credits. Growing the reserve with the stage, against a constant slice, keeps both: at early stages the guards are checked as now, and once `delivery_stage` says the leaf would get `L` anyway, a reserve of `L` costs the guards nothing they would use. Proposal for D25: keep `FeePolicy` as the parameter, and let a staged round choose `reserve 0` up to the stage of K3 and `reserve L` after it. Not built here; `FeePolicy.allow` sees the share only, so a staged policy is a policy per stage, which `fairPStages` can pass without changing the pipeline.

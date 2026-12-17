@@ -793,7 +793,7 @@ Complete; `doc/reports/REPORT-V2.md`.
 
 ## 42. Step K1 (TASK-K1.md): resource contracts
 
-K1.0, K1.1, K1.2, K1.4 done; K1.3 open; `doc/reports/REPORT-K1.md`.
+Complete (K1.0–K1.4); `doc/reports/REPORT-K1.md`.
 
 | Facility | Requirement | Evidence |
 | --- | --- | --- |
@@ -802,6 +802,8 @@ K1.0, K1.1, K1.2, K1.4 done; K1.3 open; `doc/reports/REPORT-K1.md`.
 | K4, K5: solver progress as a named hypothesis; the unknown solver as its negative control | L19, C4, C5 | `Progress`, `leafLabel_witnessed`, `witnessed_on_path`, `unknown_unresolved`, `unknown_empty_log` (`KicsLean/SolverProgress.lean`) |
 | K8, K9: at most `k` tasks, none for `k = 0`, results equal to the model | D23, Q18, C7, C8 | `taskCount_le_limit` (`KicsLean/ParallelTasks.lean`), `parPChunked_eq`, `pTaskCount_le_limit` (`KicsLean/BranchParTasks.lean`); P4, P5 |
 | P3: K3's prediction against the first witnessing stage | L19 | `p3_*` |
+| C6, K7: a fee policy as a parameter (a number is the slice policy); the leaf reserve keeps the work account, soundness, coverage and witnesses | D25, L19, C6 | `FeePolicy` (`KicsLean/BranchPrune.lean`), `reserve_keeps`, `reserve_fee_le_slice`, `searchP_reserve_*` (`KicsLean/BranchReserve.lean`) |
+| P1, P2: the reserve against the slice on the C3b benchmarks; neither dominates, the slice stays the default | D25, C6 | `p1_*`, `p2_*` (`Cleap/Tests/ReservePolicy.lean`) |
 
 ## 43. Type terminology (`doc/TYPE-TERMINOLOGY.md`, PR 88; Tim approved 17 December)
 
