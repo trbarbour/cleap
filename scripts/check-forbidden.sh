@@ -46,7 +46,7 @@ done
 if [ "$#" -gt 0 ]; then
   files=("$@")
 else
-  mapfile -t candidates < <(git ls-files -- 'KicsLean.lean' 'KicsLean/*.lean' 'Bench.lean' \
+  mapfile -t candidates < <(git ls-files -- 'KicsLean.lean' 'KicsLean/*.lean' 'Bench*.lean' \
     'Bench/*.lean' 'Experiments.lean' 'Experiments/*.lean' 'Cleap.lean' 'Cleap/*.lean' \
     'CleapTests.lean' 'CleapCompat/*.lean')
   files=()
