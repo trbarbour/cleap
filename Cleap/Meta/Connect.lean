@@ -773,6 +773,92 @@ def connectGroup (t : Name) : CommandElabM Unit := do
         !probeSuffixes.any (fun s => env.contains (L ++ s)) then
       probeType g
 
+/-! ## The product table (step P1.3)
+
+`Prod.L` is lifted by `deriving Lifted` in a user module, so its typing can't live in a library
+module. Its table is fixed text, elaborated at the root right after `Prod.L` is lifted, in the
+same module (so that two modules importing it share one table):
+a typing predicate `Prod.L.TY` for pairs of typed fields (the rules of a reference type's
+`Typed`, with `mk` taking typed fields and `hole` at the product type code), and narrowing. No
+`TermTyping` instance: a pair is typed only as a scrutinee or an argument, never as a result. -/
+
+/-- The source of the product table. -/
+def prodTableSrc : List String := [
+"inductive Prod.L.TY {α β α' β' : Type} [KicsLean.NonDet α] [KicsLean.Normalize α]
+    [KicsLean.Semantics α α'] [KicsLean.TermTyping α α'] [KicsLean.NonDet β] [KicsLean.Normalize β]
+    [KicsLean.Semantics β β'] [KicsLean.TermTyping β β'] (Γ : KicsLean.TypingCtx) : Prod.L α β → Prop where
+  | mk {a : α} {b : β} (ha : KicsLean.TermTyping.Typed Γ a) (hb : KicsLean.TermTyping.Typed Γ b) :
+      Prod.L.TY Γ (Prod.L.mk a b)
+  | choice {i : KicsLean.ID} {ars : List Nat} {alts : Nat → Prod.L α β} (hc : KicsLean.ChoiceOK Γ i ars)
+      (h : ∀ k, Prod.L.TY Γ (alts k)) : Prod.L.TY Γ (Prod.L.choice i ars alts)
+  | fail : Prod.L.TY Γ Prod.L.fail
+  | hole {i : KicsLean.ID} (hi : KicsLean.typeCodeOf Γ i =
+      some (KicsLean.TypeCode.prod (KicsLean.TermTyping.typeCode α) (KicsLean.TermTyping.typeCode β))) :
+      Prod.L.TY Γ (Prod.L.hole i)
+  | guard {g : KicsLean.ID} {c : KicsLean.Constraint} {x : Prod.L α β} (hc : KicsLean.ConstraintOK Γ c)
+      (h : Prod.L.TY Γ x) : Prod.L.TY Γ (Prod.L.guard g c x)
+  | cut : Prod.L.TY Γ Prod.L.cut",
+"theorem Prod.L.narrow_typed {α β α' β' γ δ : Type} [KicsLean.NonDet α] [KicsLean.Normalize α]
+    [KicsLean.Semantics α α'] [KicsLean.TermTyping α α'] [KicsLean.NonDet β] [KicsLean.Normalize β]
+    [KicsLean.Semantics β β'] [KicsLean.TermTyping β β'] [KicsLean.NonDet γ] [KicsLean.Normalize γ]
+    [KicsLean.Semantics γ δ] [KicsLean.TermTyping γ δ] [KicsLean.TypedShape γ δ]
+    {Γ : KicsLean.TypingCtx} {i : KicsLean.ID}
+    (hi : KicsLean.typeCodeOf Γ i =
+      some (KicsLean.TypeCode.prod (KicsLean.TermTyping.typeCode α) (KicsLean.TermTyping.typeCode β)))
+    {k : Prod.L α β → γ} (hk : ∀ t, Prod.L.TY Γ t → KicsLean.TermTyping.Typed Γ (k t)) :
+    KicsLean.TermTyping.Typed Γ (Prod.L.narrow i k) := by
+  unfold Prod.L.narrow
+  apply KicsLean.TypedShape.choice_typed
+  · intro j a h
+    cases j with
+    | zero =>
+      cases h
+      show KicsLean.CtorOK Γ i 0 2
+      unfold KicsLean.CtorOK; rw [hi]; exact ⟨_, rfl, rfl⟩
+    | succ j => cases h
+  · intro j
+    match j with
+    | 0 =>
+      exact hk _ (.mk (KicsLean.TermTyping.hole_typed (by
+          show KicsLean.typeCodeOf Γ (.arg 0 i) = _
+          rw [KicsLean.typeCodeOf_arg, hi]; rfl))
+        (KicsLean.TermTyping.hole_typed (by
+          show KicsLean.typeCodeOf Γ (.arg 1 i) = _
+          rw [KicsLean.typeCodeOf_arg, hi]; rfl)))
+    | _ + 1 => exact KicsLean.TypedShape.fail_typed",
+"theorem Prod.L.hole_TY {α β α' β' : Type} [KicsLean.NonDet α] [KicsLean.Normalize α]
+    [KicsLean.Semantics α α'] [KicsLean.TermTyping α α'] [KicsLean.NonDet β] [KicsLean.Normalize β]
+    [KicsLean.Semantics β β'] [KicsLean.TermTyping β β'] {Γ : KicsLean.TypingCtx} {i : KicsLean.ID}
+    (hi : KicsLean.typeCodeOf Γ i =
+      some (KicsLean.TypeCode.prod (KicsLean.TermTyping.typeCode α) (KicsLean.TermTyping.typeCode β))) :
+    Prod.L.TY Γ (KicsLean.NonDet.hole i : Prod.L α β) := Prod.L.TY.hole hi"]
+
+/-- The names the product table declares that the walker uses. -/
+def prodTableLemmas : List Name :=
+  [`Prod.L.TY.mk, `Prod.L.TY.choice, `Prod.L.TY.fail, `Prod.L.TY.hole, `Prod.L.TY.guard,
+   `Prod.L.TY.cut, `Prod.L.narrow_typed, `Prod.L.hole_TY]
+
+/-- Elaborates the product table when `Prod.L` exists and the table doesn't yet. A failure
+leaves the environment as it was (K11); the pair scrutinee's reason then says so. -/
+def ensureProdTable : CommandElabM Unit := do
+  let env0 ← getEnv
+  unless env0.contains `Prod.L && !env0.contains `Prod.L.TY do return
+  let msgs0 := (← get).messages
+  let errors0 := msgs0.toList.filter (·.severity == .error) |>.length
+  try
+    for src in prodTableSrc do
+      -- The linter reports a binder of the generated text against the user's `deriving` line.
+      let stx ← ofExcept <| Parser.runParserCategory (← getEnv) `command
+        ("set_option linter.unusedVariables false in\n" ++ src)
+      atRoot <| withScope (fun sc => { sc with opts := Elab.async.set sc.opts false }) <|
+        elabCommand stx
+    let errors := (← get).messages.toList.filter (·.severity == .error) |>.length
+    if errors > errors0 then throwError "the product table did not elaborate"
+    recordGeneratedProofs #[`Prod.L.narrow_typed, `Prod.L.hole_TY]
+  catch _ =>
+    setEnv env0
+    modify fun st => { st with messages := msgs0 }
+
 /-- The deriving handler of `Lifted`: generates the lifted types of each named type's mutual
 group, once per group (`Cleap.Meta.Types`), then connects those with a reference shape. -/
 def derivingLifted (types : Array Name) : CommandElabM Bool := do
@@ -784,6 +870,7 @@ def derivingLifted (types : Array Name) : CommandElabM Bool := do
     let iv ← liftTermElabM <| getConstInfoInduct t
     liftTypeGroup t
     unless (← MonadLog.hasErrors) do connectGroup t
+    if t == ``Prod then ensureProdTable
     done := iv.all.foldl (·.insert ·) done
   return true
 

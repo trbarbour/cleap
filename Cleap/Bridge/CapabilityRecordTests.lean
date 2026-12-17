@@ -13,7 +13,8 @@ Fixtures outside the audited tree: one declared axiom (O1) and one proof that us
   then failed later, in the reader. Now the lifter records the origin of each context
   (`ctxOriginExt`, R2) and `source` is refused with the lifter's reason.
 * **O2.** A hand-written proof of the fixed statement `q.typed`, for a query whose context was
-  generated and whose typing the generator declines (a pair scrutinee, as `e5`), is accepted
+  generated and whose typing the generator leaves alone (turned off: `set_option cleap.typing
+  false`; it declined pair scrutinees such as `e5`'s until step P1.3), is accepted
   and listed as evidence.
 * **E1.** The same query with a typing proof that uses `Classical.choice`: the profile of
   `source` is classical, though the pairing needs only `propext` and `Quot.sound`. Before
@@ -59,12 +60,14 @@ theorem lamQ2_raw : True := trivial
 
 /-! ## O2: a hand-written typing proof -/
 
-/-- `e5` again: the first field of `(zero, failed)`. -/
+set_option cleap.typing false in
+/-- `e5` again: the first field of `(zero, failed)`. The generator types pair scrutinees since
+step P1.3, so it is turned off here, leaving the typing to the hand. -/
 @[logic] def e5o : Bit := match (Bit.zero, (failed : Bit)) with | (a, _) => a
 
 theorem e5o_L (n : Nat) : e5o.L n = Bit.L.zero := by cases n <;> rfl
 
-/-- The fixed statement, proved by hand (the generator declines: a pair scrutinee). -/
+/-- The fixed statement, proved by hand (the generator is off). -/
 theorem e5o.typed : ∀ n, TermTyping.Typed e5o.ctx (e5o.L n) := fun n => by
   rw [e5o_L]; exact Bit.L.TY.typed Bit.L.TY.zero
 
@@ -113,6 +116,7 @@ theorem e5o_joint : SourceLevelA e5o.ctx (source% e5o) Faithful.enc (ofConst e5o
 
 /-! ## E1: a classical typing proof -/
 
+set_option cleap.typing false in
 @[logic] def e5c : Bit := match (Bit.zero, (failed : Bit)) with | (a, _) => a
 
 theorem e5c_L (n : Nat) : e5c.L n = Bit.L.zero := by cases n <;> rfl
@@ -185,8 +189,7 @@ def mkFaithful [h : BitLaws] : Faithful Bit .bit where
 
 theorem e5f_L (n : Nat) : e5f.L n = Bit.L.zero := by cases n <;> rfl
 
-theorem e5f.typed : ∀ n, TermTyping.Typed e5f.ctx (e5f.L n) := fun n => by
-  rw [e5f_L]; exact Bit.L.TY.typed Bit.L.TY.zero
+-- `e5f.typed` is generated (step P1.3).
 
 theorem e5f_noData : ∀ p s, e5f.ctx p ≠ some (.data s) := by noData_tac e5f.ctx e5f.ctxR
 
