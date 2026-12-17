@@ -1,6 +1,8 @@
 import Lean
 import Cleap.Source.Syntax
 import Cleap.Placeholders
+import Cleap.Bridge.CheckedOp
+import Cleap.Meta.Ext
 
 /-!
 # Cleap.Bridge.Extract: from a `@[logic]` declaration to a source term (doc/TASK-S2.md, V7)
@@ -31,6 +33,16 @@ types. Terms:
 | (S3) `Logic.free` | `free` |
 | (S3) `a =:= b` (`Logic.unify a b`) | `eq a b` |
 | (S3) `c &> x` (`Logic.ensure c x`) | `guard c x` |
+| (V2.4) `f a₁ … aₙ`, `f` a structural recursion on a number with one recursive call | `recNat x z step` (`recCallOf`), non-variable arguments first bound by `let` |
+| (V2.4) `if h : c then g … h else failed` with a registered `CheckedOp` | `checked o x y` (`checkedOf`) |
+
+A recursion is read only when its pre-definition (`Structural.eqnInfoExt`, as the lifter reads
+it) is a `match` on its parameters that decides on the recursive one alone, and its successor
+alternative calls it once, on the predecessor and the unchanged other parameters. Mutual and
+well-founded recursion, several recursive calls, a recursion on a non-number and an alternative
+that reads the recursive parameter are refused. A checked conditional is read only when a
+`CheckedOp` instance proves, against `Op2.eval`, that its condition and callee compute the
+operation (`Cleap.Bridge.CheckedOp`); the reader trusts no callee name.
 
 A pair match is a `let` of its scrutinee because a `match` evaluates the scrutinee once: the
 two pattern variables must observe one value (call-time choice). A `match` also demands the
@@ -219,6 +231,152 @@ def isBoundVar (s : Scope) (x : Expr) : Bool :=
     | _ => false
   else false
 
+/-- The occurrences of the constant `c` as an application head in `e` (each with its arguments). -/
+def callsOf (c : Name) (e : Expr) : Array Expr :=
+  let rec go : Nat → Expr → Array Expr → Array Expr
+    | 0, _, acc => acc
+    | fuel + 1, e, acc =>
+      if e.getAppFn.isConstOf c then
+        e.getAppArgs.foldl (fun acc a => go fuel a acc) (acc.push e)
+      else
+        match e with
+        | .app f a => go fuel a (go fuel f acc)
+        | .lam _ t b _ => go fuel b (go fuel t acc)
+        | .forallE _ t b _ => go fuel b (go fuel t acc)
+        | .letE _ t v b _ => go fuel b (go fuel v (go fuel t acc))
+        | .mdata _ b => go fuel b acc
+        | .proj _ _ b => go fuel b acc
+        | _ => acc
+  go (e.approxDepth.toNat + 1) e #[]
+
+/-- Which alternative of the matcher `m` handles the discriminants `ds`, and with which
+arguments: apply it to fresh alternatives, reduce, and read the head (V2.4). -/
+def altWith (m : MatcherApp) (ds : Array Expr) : MetaM (Option (Nat × Array Expr)) := do
+  let f := mkAppN (Lean.mkConst m.matcherName m.matcherLevels.toList) (m.params.push m.motive)
+  let ty ← instantiateForall (← inferType f) ds
+  forallBoundedTelescope ty m.alts.size fun alts _ => do
+    let r ← whnfD (mkAppN (mkAppN f ds) alts)
+    let some k := alts.findIdx? (· == r.getAppFn) | return none
+    let rargs := r.getAppArgs
+    if rargs.any (fun a => alts.any (a.containsFVar ·.fvarId!)) then return none
+    return some (k, rargs)
+
+/-- **V2.4, a structural recursion on a number** (D38, F8). The call `f a₁ … aₙ` of a
+`@[logic]` function whose pre-definition is a `match` on its parameters, with one recursive call
+in the successor alternative, on the predecessor and the unchanged other parameters, is read as
+`recNat x z step`: `z` is the zero alternative, `step` the successor alternative with the
+recursive call bound to `#0` and the predecessor to `#1`. The arguments are variables (others are
+first bound by `let`, once each, as the lifter binds them, D27); the recursion's own parameter is
+a fresh variable that neither alternative may mention. -/
+def recCallOf (rec : Scope → Expr → MetaM Expr) (s : Scope) (e : Expr) (c : Name)
+    (ls : List Level) (args : Array Expr) : MetaM Expr := do
+  let env ← getEnv
+  let some info := Structural.eqnInfoExt.find? env c | throwError "source%: internal error, no recursion info for `{c}`"
+  unless info.declNames.size == 1 do
+    throwError "source%: mutual recursion (`{c}` with {info.declNames.toList.erase c}) is not in the fragment"
+  let value := info.value.instantiateLevelParams info.levelParams ls
+  let k := info.recArgPos
+  -- Bind every argument that is not a variable, once, then read the call on variables.
+  unless args.all (isBoundVar s ·) do
+    let rec bindArgs : List Expr → Array Expr → Array Expr → MetaM Expr
+      | [], acc, xs => mkLetFVars xs (mkAppN (.const c ls) acc)
+      | a :: as, acc, xs =>
+        if isBoundVar s a then bindArgs as (acc.push a) xs
+        else do withLetDecl `a (← inferType a) a fun x => bindArgs as (acc.push x) (xs.push x)
+    return ← rec s (← bindArgs args.toList #[] #[])
+  lambdaTelescope value fun ps body => do
+  unless ps.size == args.size do
+    throwError "source%: the recursive call {e} is applied to {args.size} arguments, not {ps.size}"
+  for p in ps do
+    unless (← p.fvarId!.getBinderInfo).isExplicit do
+      throwError "source%: a recursion with implicit parameters is not in the fragment{indentExpr e}"
+  let some (cz, cs) ← natCtors? (← inferType ps[k]!)
+    | throwError "source%: a recursion on a parameter that is not a number is not in the fragment{indentExpr e}"
+  -- The fixed parameters become the caller's variables; the recursive one stays fresh.
+  let fixed := (List.range ps.size).filter (· != k)
+  let sub := ps.mapIdx fun i p => if i == k then p else args[i]!
+  let body := body.replaceFVars ps sub
+  let some m ← matchMatcherApp? body
+    | throwError "source%: the body of a recursion must be a `match` on its parameters{indentExpr body}"
+  unless m.remaining.isEmpty && m.discrs.all (fun d => sub.contains d) do
+    throwError "source%: the body of a recursion must be a `match` on its parameters{indentExpr body}"
+  let ty ← inferType e
+  let cty ← tyOf ty
+  let natTy := Lean.mkConst ``Cleap.Source.Ty.nat
+  -- The zero alternative.
+  let dz := m.discrs.map fun d => if d == ps[k]! then Lean.mkConst cz else d
+  let some (kz, az) ← altWith m dz
+    | throwError "source%: the recursion's `match` must decide on its recursive parameter alone (a fixed parameter is matched){indentExpr body}"
+  let ez := m.alts[kz]!.beta az
+  if ez.containsFVar ps[k]!.fvarId! then
+    throwError "source%: the zero alternative of a recursion reads the recursive parameter{indentExpr ez}"
+  let tz ← rec s ez
+  -- The successor alternative, with the predecessor `p`.
+  withLocalDeclD `p (← inferType ps[k]!) fun p => do
+  let ds := m.discrs.map fun d => if d == ps[k]! then mkApp (Lean.mkConst cs) p else d
+  let some (ks, as) ← altWith m ds
+    | throwError "source%: the recursion's `match` must decide on its recursive parameter alone (a fixed parameter is matched){indentExpr body}"
+  let es := m.alts[ks]!.beta as
+  if es.containsFVar ps[k]!.fvarId! then
+    throwError "source%: the successor alternative of a recursion reads the recursive parameter{indentExpr es}"
+  let calls := callsOf c es
+  unless calls.size == 1 do
+    throwError "source%: a recursion with {calls.size} recursive calls is not in the fragment (exactly one)"
+  let call := calls[0]!
+  let cargs := call.getAppArgs
+  unless cargs.size == ps.size && cargs[k]! == p && fixed.all (fun i => cargs[i]! == args[i]!) do
+    throwError "source%: the recursive call must be on the predecessor, with the other parameters unchanged{indentExpr call}"
+  withLocalDeclD `r ty fun r => do
+  let es' := es.replace fun x => if x == call then some r else none
+  let tf ← rec (.binder r.fvarId! cty :: .binder p.fvarId! natTy :: s) es'
+  mkAppM ``Cleap.Source.Tm.recNat #[← rec s args[k]!, tz, tf]
+
+/-- **V2.4, a checked conditional** (D35, F8). `if h : c then body else failed`, where `c` and
+`body` mention exactly two bound number variables, is read as `checked o x y` when an instance
+`CheckedOp o z s (fun x y => c) (fun x y h => body)` resolves for exactly one order of the two
+variables: a kernel-checked theorem that the condition and the callee compute `o`. -/
+def checkedOf (s : Scope) (e : Expr) (args : Array Expr) : MetaM Expr := do
+  unless args.size == 5 do throwError "source%: `if h : _ then _ else _` applied to {args.size} arguments"
+  let c := args[1]!
+  let t := args[3]!
+  let el := args[4]!
+  unless el.isLambda && !el.bindingBody!.hasLooseBVars && el.bindingBody!.isAppOf ``Logic.failed do
+    throwError "source%: a checked conditional's `else` branch must be `failed`{indentExpr e}"
+  unless t.isLambda do throwError "source%: unsupported checked conditional{indentExpr e}"
+  let ty ← inferType e
+  let some (cz, cs) ← natCtors? ty
+    | throwError "source%: a checked conditional must return a number{indentExpr e}"
+  -- The bound number variables that the condition and the branch mention.
+  let mut vs : Array Expr := #[]
+  for fv in (collectFVars {} (← instantiateMVars (mkApp2 (mkConst ``Unit.unit) c t))).fvarIds do
+    let x := mkFVar fv
+    unless isBoundVar s x do
+      throwError "source%: a checked conditional's operands must be variables (bind them with `let`){indentExpr e}"
+    unless (← natCtors? (← inferType x)).isSome do
+      throwError "source%: a checked conditional's operands must be numbers{indentExpr e}"
+    unless vs.contains x do vs := vs.push x
+  unless vs.size == 2 do
+    throwError "source%: a checked conditional must read exactly two distinct variables, not {vs.size}{indentExpr e}"
+  let tryOrder (a b : Expr) : MetaM (Option Expr) := do
+    let P ← mkLambdaFVars #[a, b] c
+    let F ← mkLambdaFVars #[a, b] t
+    let o ← mkFreshExprMVar (mkConst ``Cleap.Source.Op2)
+    let inst ← mkAppM ``Cleap.Bridge.CheckedOp #[o, mkConst cz, mkConst cs, P, F]
+    match ← (try synthInstance? inst catch _ => pure none) with
+    | some _ => return some (← instantiateMVars o)
+    | none => return none
+  let x := vs[0]!
+  let y := vs[1]!
+  match ← tryOrder x y, ← tryOrder y x with
+  | some o, none =>
+    mkAppM ``Cleap.Source.Tm.checked #[o, ← varOf x.fvarId! s, ← varOf y.fvarId! s]
+  | none, some o =>
+    mkAppM ``Cleap.Source.Tm.checked #[o, ← varOf y.fvarId! s, ← varOf x.fvarId! s]
+  | some _, some _ =>
+    throwError "source%: a checked conditional registered in both argument orders is ambiguous{indentExpr e}"
+  | none, none =>
+    throwError "source%: no registered checked operation (`CheckedOp`) for this conditional{indentExpr e}"
+
 /-- The source term of a skeleton expression, under the scope `s`, within a depth bound. -/
 def tmOfAux : Nat → Scope → Expr → MetaM Expr
   | 0, _, e => throwError "source%: expression too deep{indentExpr e}"
@@ -300,6 +458,7 @@ def tmOfAux : Nat → Scope → Expr → MetaM Expr
         else throwError "source%: `atom!` needs a literal linear expression"
       let some k := k? | throwError "source%: `atom!` needs a literal linear expression"
       mkAppOptM ``Cleap.Source.Tm.atom #[some ctx, some rel, some (← mkListLit pairTy ts.toList), some k]
+    | .const ``dite _ => checkedOf s e args
     | .const ``Logic.ensure _ =>
       unless args.size == 3 do throwError "source%: `&>` applied to {args.size} arguments"
       mkAppM ``Cleap.Source.Tm.guard #[← rec' s args[1]!, ← rec' s args[2]!]
@@ -312,6 +471,14 @@ def tmOfAux : Nat → Scope → Expr → MetaM Expr
         if c == cz && args.isEmpty then return ← mkAppOptM ``Cleap.Source.Tm.nzero #[some ctx]
         if c == cs && args.size == 1 then
           return ← mkAppM ``Cleap.Source.Tm.succ #[← rec' s args[0]!]
+      if (Structural.eqnInfoExt.find? (← getEnv) c).isSome then
+        -- Only a callee the lifter lifts by narrowing has the lazy recursion `recNat` means;
+        -- any other is called rigidly, its arguments made ground first (Codex on PR 93).
+        unless (Cleap.Meta.findIn Cleap.Meta.liftedFunExt (← getEnv) c).isSome do
+          throwError "source%: `{c}` is called rigidly (it has no narrowing lift); only a `@[logic]` recursion is read as `recNat`"
+        return ← recCallOf rec' s e c (fn.constLevels!) args
+      if (WF.eqnInfoExt.find? (← getEnv) c).isSome then
+        throwError "source%: `{c}` uses well-founded recursion; only structural recursion on a number is in the fragment"
       throwError "source%: unsupported constant `{c}` (calls to other definitions are not in the fragment)"
     | .lam .. => throwError "source%: functions are not in the fragment{indentExpr e}"
     | _ => throwError "source%: unsupported construct{indentExpr e}"

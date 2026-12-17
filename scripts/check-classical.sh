@@ -38,7 +38,7 @@ migrated=(
   # Step N3: structural recursion and the checked conditional.
   'Cleap/Source/Recursion.lean' 'Cleap/Source/Checked.lean'
   # The bridge of step S2 (library CleapBridge, doc/TASK-S2.md).
-  'Cleap/Bridge/Axioms.lean' 'Cleap/Bridge/Capability.lean' 'Cleap/Bridge/Extract.lean' 'Cleap/Bridge/ExtractTests.lean'
+  'Cleap/Bridge/Axioms.lean' 'Cleap/Bridge/Capability.lean' 'Cleap/Bridge/Extract.lean' 'Cleap/Bridge/ExtractTests.lean' 'Cleap/Bridge/ExtractRecTests.lean' 'Cleap/Bridge/CheckedOp.lean' 'Cleap/Bridge/CheckedOps.lean'
   'Cleap/Bridge/Mutants.lean' 'Cleap/Bridge/Paired.lean' 'Cleap/Bridge/SourceTrees.lean'
   'Cleap/Bridge/Target.lean'
   # Step S3: faithful encodings, the fixed statement, the open pairings.

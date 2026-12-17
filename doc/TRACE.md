@@ -774,7 +774,7 @@ Claude Code recorded the decisions of these steps in `doc/DESIGN.md` (PR 79), wi
 
 ## 41. Step V2 (TASK-V2.md): pairings for recursion, checked conditionals and `=:=` beside atoms
 
-In progress; `doc/reports/REPORT-V2.md`.
+Complete; `doc/reports/REPORT-V2.md`.
 
 | Facility | Requirement | Evidence |
 | --- | --- | --- |
@@ -788,6 +788,8 @@ In progress; `doc/reports/REPORT-V2.md`.
 | V6, T6: `=:=` beside an atom paired from the rules; its answers pinned | L15, L16 | `t6_paired`, `t6_answers` (`Cleap/Bridge/PairUnifyGen.lean`) |
 | V8: dropping the bind guard and keeping the atom is refuted | L16 | `t6M_unpaired` |
 | V4 on `sumTo`: a bind guard over a recursion paired from the rules | L4, L15, D38 | `NoAtom.recL`, `sumTwo_pairedA` |
+| V2.4, F8: the reader reads a structural recursion on a number as `recNat` and a registered checked conditional as `checked`; refusals named | L15, D32, D35, D38 | `recCallOf`, `checkedOf` (`Cleap/Bridge/Extract.lean`), `CheckedOp` (`Cleap/Bridge/CheckedOp.lean`), `subP_monus`, `subQ_monus` (`Cleap/Bridge/CheckedOps.lean`) |
+| T4, T5: the reader's output equals N3's terms; refusals pinned | L15, D32 | `Cleap/Bridge/ExtractRecTests.lean` |
 
 ## 43. Type terminology (`doc/TYPE-TERMINOLOGY.md`, PR 88; Tim approved 17 December)
 
