@@ -25,6 +25,20 @@ open KicsLean Cleap.Bridge
 /-- info: 'Prod.L.hole_TY' does not depend on any axioms -/
 #guard_msgs in #print axioms Prod.L.hole_TY
 
+/-! ## The registry: `e1p` and `e5` hold `source` again, with their typing as evidence -/
+
+/--
+info: Cleap.Bridge.e1p: program Cleap.Bridge.e1p.L; typing context: generated (Cleap.Bridge.e1p.ctx); reading: binding
+  source: Cleap.Bridge.e1p_source; evidence: [Cleap.Bridge.e1p_source, Cleap.Bridge.instFaithfulBitBit, Cleap.Bridge.e1p.typed, KicsLean.answers_iff_raw_of_noData, Cleap.Bridge.e1p_noData]; axioms: propext + Quot.sound
+-/
+#guard_msgs in #logic_record e1p
+
+/--
+info: Cleap.Bridge.e5: program Cleap.Bridge.e5.L; typing context: generated (Cleap.Bridge.e5.ctx); reading: binding
+  source: Cleap.Bridge.e5_source; evidence: [Cleap.Bridge.e5_source, Cleap.Bridge.instFaithfulBitBit, Cleap.Bridge.e5.typed, KicsLean.answers_iff_raw_of_noData, Cleap.Bridge.e5_noData]; axioms: propext + Quot.sound
+-/
+#guard_msgs in #logic_record e5
+
 /-! ## Negative control: a nested pair -/
 
 /-- The first field of the first field of `((zero, failed), one)`. -/

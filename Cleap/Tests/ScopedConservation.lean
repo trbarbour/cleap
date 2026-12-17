@@ -8,7 +8,8 @@ doc/TASK-P1.md X2–X4, C1–C3.
 
 * **X2 on the witnesses.** The witnesses of C1, C2 and C3 are well-typed (`wellTyped_ofRootsT`,
   no `FlatCtx`).
-* **X4 on bindings.** C3's raw witness, repaired, still satisfies its scoped bindings; X1's raw
+* **X4 on bindings.** C1's ill-typed raw witness, repaired, keeps its bindings and the arbitrary
+  value of the shared field. C3's raw witness, repaired, still satisfies its scoped bindings; X1's raw
   witness, repaired, does not satisfy its unscoped ones (the scope premise is needed).
 * **Liveness.** `live_lost` again, with the library repair.
 * **X4 on a program.** A number read from the second field of a pair root: the program is typed
@@ -73,6 +74,33 @@ theorem c3_repaired : satB (repairT Γ σ₃) D₃ = true ∧ WellTypedValuation
   ⟨satB_repairT (Valuation.ofRoots_coherent _) (LiveScope.nil _ _) c3_scoped c3_bindOK c3_raw_sat,
     wellTypedValuation_repairT Γ σ₃⟩
 
+/-- C1's bindings are typed. -/
+theorem c1_bindOK : ∀ b ∈ D₁, BindOK Γ b := by
+  intro b hb
+  simp only [D₁, List.mem_cons, List.not_mem_nil, or_false] at hb
+  rcases hb with rfl | rfl | rfl | rfl
+  · exact ⟨[.nat, .nat], rfl, rfl⟩
+  · exact ⟨[.nat, .nat], rfl, rfl⟩
+  · exact ⟨.prod .nat .nat, rfl, rfl⟩
+  · exact ⟨[.nat], rfl, rfl⟩
+
+/-- An ill-typed raw witness of C1: the shared first field is `5`, the second fields and the
+number root are malformed. -/
+def σ₁ : Valuation := Valuation.ofRoots fun pth =>
+  if pth = [0] ∨ pth = [1] then .app 0 [num 5, .app 7 [.app 0 []]] else .app 3 []
+
+theorem c1_raw_sat : satB σ₁ D₁ = true := by decide
+
+theorem c1_raw_not_typed : ¬ WellTypedValuation Γ σ₁ := fun h =>
+  absurd (h z .nat (by decide)) (by decide)
+
+/-- **C1 by X4**: the repair of the ill-typed witness keeps the bindings, with the shared field's
+value (`5`, arbitrary) kept, and is well-typed. -/
+theorem c1_repaired : satB (repairT Γ σ₁) D₁ = true ∧ repairT Γ σ₁ (.arg 0 p) = num 5 ∧
+    WellTypedValuation Γ (repairT Γ σ₁) :=
+  ⟨satB_repairT (Valuation.ofRoots_coherent _) (LiveScope.nil _ _) c1_scoped c1_bindOK c1_raw_sat,
+    by decide, wellTypedValuation_repairT Γ σ₁⟩
+
 /-- X1 without scope: the repair of the raw witness loses the bindings (as every well-typed
 valuation must, `x1_no_typed`). -/
 theorem x1_repaired_unsat : satB (repairT Γ σ) D = false :=
@@ -131,5 +159,13 @@ theorem second_answers7 : answers Γ second 7 := (second_iff_raw 7).mpr second_r
 #guard_msgs in #print axioms second_raw7
 /-- info: 'Cleap.Tests.ScopedConservation.second_answers7' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms second_answers7
+/-- info: 'Cleap.Tests.ScopedConservation.c1_bindOK' depends on axioms: [propext] -/
+#guard_msgs in #print axioms c1_bindOK
+/-- info: 'Cleap.Tests.ScopedConservation.c1_raw_sat' does not depend on any axioms -/
+#guard_msgs in #print axioms c1_raw_sat
+/-- info: 'Cleap.Tests.ScopedConservation.c1_raw_not_typed' does not depend on any axioms -/
+#guard_msgs in #print axioms c1_raw_not_typed
+/-- info: 'Cleap.Tests.ScopedConservation.c1_repaired' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms c1_repaired
 
 end Cleap.Tests.ScopedConservation
