@@ -11,7 +11,7 @@ adds, beside `Cmp` and `paired_of` and without changing them:
 * **F2, `pval_mono`.** `pval` is monotone in the approximation order of terms, so a family that
   refines with fuel (`Refines T`) has monotone `pval`, and two premises at different fuels
   combine at the larger.
-* **F1, `CmpF`.** For every source derivation, a fuel `n` and a sorted root assignment under
+* **F1, `CmpF`.** For every source derivation, a fuel `n` and a well-typed root assignment under
   which the derived value is below `pval` of `T n`; the fuel is chosen after the derivation.
 * **V1, `Cmp.toF`.** `Cmp` at one fuel gives `CmpF` (for any family through that fuel);
   `CmpF.mono` moves a `CmpF` result to every larger fuel of a refining family.
@@ -70,17 +70,17 @@ theorem Refines.of_iterates {P : KicsLean.Program KicsLean.N.L}
 
 /-! ## F1: completeness with fuel chosen after the derivation -/
 
-/-- **F1, `CmpF`.** If the bound terms read only `R`, then from every sorted root assignment `r`
+/-- **F1, `CmpF`.** If the bound terms read only `R`, then from every well-typed root assignment `r`
 whose environment covers the source environment, every value `e` derives is covered by `T n`,
-for some fuel `n` chosen after the derivation, under some sorted `r'` that agrees with `r` on
+for some fuel `n` chosen after the derivation, under some well-typed `r'` that agrees with `r` on
 `R`. -/
-def CmpF {Γ : Ctx} (S : KicsLean.SortCtx) (R : List (List Nat)) (τ : TEnv Γ) (e : Tm Γ .nat)
+def CmpF {Γ : Ctx} (S : KicsLean.TypingCtx) (R : List (List Nat)) (τ : TEnv Γ) (e : Tm Γ .nat)
     (T : Nat → KicsLean.N.L) : Prop :=
   SuppEnv R τ → ∀ (r : List Nat → GTerm) (ρ : Env Γ) (v : Val .nat), RootsOK S r →
     Env.Le ρ (envOf (val r) τ) → Derives ρ e v →
       ∃ n r', RootsOK S r' ∧ AgreeOn R r r' ∧ v ⊑ pval (val r') (T n)
 
-variable {Γ : Ctx} {S : KicsLean.SortCtx} {R : List (List Nat)} {τ : TEnv Γ}
+variable {Γ : Ctx} {S : KicsLean.TypingCtx} {R : List (List Nat)} {τ : TEnv Γ}
 
 /-- **V1.** `Cmp` at one fuel gives `CmpF`. -/
 theorem Cmp.toF {e : Tm Γ .nat} {T : Nat → KicsLean.N.L} {n : Nat} (h : Cmp S R τ e (T n)) :
@@ -102,16 +102,16 @@ theorem CmpF.mono {e : Tm Γ .nat} {T : Nat → KicsLean.N.L} (hT : Refines T) (
 
 /-- **`answersA_completeF`.** If the program's runs are `CmpF`-related to `e` from the empty
 environment, every observation is a joint answer. -/
-theorem answersA_completeF {S : KicsLean.SortCtx} {e : Tm [] .nat}
+theorem answersA_completeF {S : KicsLean.TypingCtx} {e : Tm [] .nat}
     {P : KicsLean.Program KicsLean.N.L} (hc : CmpF S [] .nil e fun n => P n KicsLean.Supply.root)
     (hS : NatOnly S) {b : Nat} (h : Obs e (Val.ofNat b)) : KicsLean.answersA S P b := by
   obtain ⟨n, r', hr', -, hle⟩ := hc trivial (fun _ => gn 0) .nil _ (rootsOK_zero hS)
     (fun _ x => nomatch x) h.2
-  exact ⟨n, val r', AtomPaired.coherent_val r', sorted_val hr',
+  exact ⟨n, val r', AtomPaired.coherent_val r', wellTyped_val hr',
     (pval_iff _ _ b).mpr ((Total.ofNat b).le_eq hle).symm⟩
 
 /-- **F3, `paired_ofF`.** Soundness at every fuel and `CmpF` give the pairing. -/
-theorem paired_ofF {S : KicsLean.SortCtx} {e : Tm [] .nat} {P : KicsLean.Program KicsLean.N.L}
+theorem paired_ofF {S : KicsLean.TypingCtx} {e : Tm [] .nat} {P : KicsLean.Program KicsLean.N.L}
     (hs : ∀ n σ, Coherent σ → Snd σ .nil e (P n KicsLean.Supply.root))
     (hc : CmpF S [] .nil e fun n => P n KicsLean.Supply.root) (hS : NatOnly S) :
     AtomPaired.SourceLevelA S e AtomPaired.encNat P := fun b => by
@@ -119,7 +119,7 @@ theorem paired_ofF {S : KicsLean.SortCtx} {e : Tm [] .nat} {P : KicsLean.Program
   exact ⟨answersA_completeF hc hS, answersA_sound hs S⟩
 
 /-- **V2.** `paired_of` is the special case of one fuel. -/
-theorem paired_of_eq {S : KicsLean.SortCtx} {e : Tm [] .nat} {P : KicsLean.Program KicsLean.N.L}
+theorem paired_of_eq {S : KicsLean.TypingCtx} {e : Tm [] .nat} {P : KicsLean.Program KicsLean.N.L}
     (hs : ∀ n σ, Coherent σ → Snd σ .nil e (P n KicsLean.Supply.root)) {n : Nat}
     (hc : Cmp S [] .nil e (P n KicsLean.Supply.root)) (hS : NatOnly S) :
     AtomPaired.SourceLevelA S e AtomPaired.encNat P :=
