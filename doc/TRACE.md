@@ -737,6 +737,7 @@ No TASK brief: the plan is Fable's, after `doc/REVIEW-63-79.md` §1; recorded in
 | The registered `source` results hold over sorted answers | L15, L17, D32 | `e1b_source` … `e5_source`, `c3_source`, `b1`, `b2`, `b3`, `m4_sorted` |
 | Unification of typed terms emits typed bindings; `&>` preserves typing (N2d) | L4, D28, Y3 | `N.L.unify_typed`, `Bool.L.unify_typed`, `N.L.ensureL_typed` (`KicsLean/SortedUnify.lean`) |
 | A query with `=:=` is typed by its generated context and conserves; a wrong context is refused | L4, L14, D28 | `positive_typed`, `t7`, `m1`, `m2` (`Cleap/Tests/SortedAnswers.lean`) |
+| Generated typing of plain queries: per-type typing lemmas and `Conserves`, per query `q.typed`, `q.ctx_flat`, `q.sorted_iff_raw`; products refused with a reason (N2d stage 1) | L4, L14, L17, D28, D39, TASK-E1 K11 | `TypedShape`, `ensure.L_typed` (`KicsLean/SortedGeneric.lean`); `connectTyping` (`Cleap/Meta/Connect.lean`); `emitTyping`, `#logic_typing` (`Cleap/Meta/Typing.lean`); `t8_anyN`, `t8_positive`, `t8_pickB`, `t9`, M3 pin (`Cleap/Tests/SortedAnswers.lean`) |
 
 ## 40. Design round after steps C2c, C3a–C3d, S3 and N1–N5 (`doc/REVIEW-63-79.md`) → planned verification
 

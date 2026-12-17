@@ -80,6 +80,9 @@ structure Connection where
   /-- Goodness lemmas the goodness walker may use for this type (TASK-E1, E1.3); empty when
   the type's scope predicate could not be generated. -/
   goodLemmas : Array Name := #[]
+  /-- Typing lemmas the typing walker may use for this type (step N2d); empty when the
+  reference type has no typing shape. -/
+  typedLemmas : Array Name := #[]
   deriving Inhabited, Repr
 
 /-- Connected types: original type ↦ connection. -/

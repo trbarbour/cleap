@@ -40,7 +40,7 @@ def keysOf (e : Expr) : MetaM (Array Name) := do
 /-- Which argument of a goal the walk follows. Monotonicity goals `R … a b` follow the left
 side `a` (the second-to-last argument); goodness goals `GoodS Γ t` (step E1.3) follow the
 subject `t` (the last). -/
-inductive Mode | mono | good
+inductive Mode | mono | good | typed
   deriving BEq, Inhabited
 
 /-- The followed argument of a goal (see `Mode`). -/
@@ -49,6 +49,7 @@ def subject? (m : Mode) (e : Expr) : Option Expr :=
   match m with
   | .mono => if args.size ≥ 2 then some args[args.size - 2]! else none
   | .good => args.back?
+  | .typed => args.back?
 
 /-- The left side of a relation `R … a b`: the second-to-last explicit argument. -/
 def lhs? (e : Expr) : Option Expr := subject? .mono e
@@ -134,6 +135,12 @@ partial def walk (m : Mode) (lemmas : Array Cand) (fuel : Nat) (g : MVarId) : Me
   if ty.isConstOf ``True then return ← tryClose g (mkConst ``True.intro)
   if ty.isAppOfArity ``KicsLean.InScope 2 then
     if ← tryClose g (mkConst ``True.intro) then return true
+  -- Typing side conditions (step N2d): the sort of an ID of the root supply and the site of
+  -- a choice, read off the generated context by computation.
+  if m == .typed && ty.isAppOfArity ``Eq 3 then
+    let s ← saveState
+    try g.refl; return true
+    catch _ => s.restore; return false
   -- Hypotheses first: they are the arguments' own monotonicity.
   let hyps ← g.withContext do
     let mut out := #[]
@@ -199,5 +206,9 @@ elab "cleap_mono " "[" ls:ident,* "]" : tactic => runWalk .mono "cleap_mono" ls.
 /-- `cleap_good [l₁, …]`: the same walk on goodness goals `GoodS Γ t`, following `t`
 (step E1.3). -/
 elab "cleap_good " "[" ls:ident,* "]" : tactic => runWalk .good "cleap_good" ls.getElems
+
+/-- `cleap_typed [l₁, …]`: the same walk on typing goals `SortedTerm.Typed Γ t`, following
+`t` (step N2d); equations (the sort of an ID, a branch site) close by computation. -/
+elab "cleap_typed " "[" ls:ident,* "]" : tactic => runWalk .typed "cleap_typed" ls.getElems
 
 end Cleap.Meta.MonoTac

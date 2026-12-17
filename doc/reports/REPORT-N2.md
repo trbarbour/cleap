@@ -90,3 +90,24 @@ Tim approved N2d (17 December): evidence that a generated program uses its conte
 | M2: aliasing a number hole with a branch site's hole is not typed | `m2` | p |
 
 This closes the finding of §4: conservation now covers queries with `=:=` once their typing is shown. Part 2 (Fable's plan) generates that typing for lifted programs, as `q.good` is generated: a library of per-construct typing lemmas relative to the supply (`CtxAt`), generated `T.L` typing lemmas and a `Conserves` instance in `Connect` (only where the reference type conserves, so products are skipped), and per query `q.typed`, `q.ctx_flat` and `q.sorted_iff_raw`.
+
+## 8. N2d, stage 1: generated typing of plain queries
+
+The generator now proves, for each query lifted as a plain body (no match sites, no recursion), that the program is typed by its own generated context, and from that that its sorted and raw answers agree. Nothing is assumed: each proof is elaborated, and a failure leaves the query as it was with a recorded reason (K11).
+
+| Item | Where | Axioms |
+| --- | --- | --- |
+| A typing shape (fail, cut, choice, guard) for a lifted type, by transport from its reference; `&>` at every fuel and a branch site's binary choice are typed, generically | `TypedShape`, `RefHomC`, `Transport.typedShape`, `ensure.L_typed`, `choiceOK_branch` (`KicsLean/SortedGeneric.lean`); `choice2_typed` (`Cleap/PreludeTyping.lean`) | p; p, q; none; none |
+| Per connected type: `T.L.refHomC`, a `TypedShape` instance, `toRef_typed`/`ofRef_typed`, one `c_typed` lemma per constructor, `unify_typed` when the reference has one, and a `Conserves` instance when the reference conserves (products are skipped) | `connectTyping` (`Cleap/Meta/Connect.lean`) | generated |
+| Per query `q`: `q.typed : ∀ n, SortedTerm.Typed q.ctx (q.L n Supply.root)` by the tactic `cleap_typed` (a `typed` mode of the MonoTac walk), `q.ctx_flat`, and `q.sorted_iff_raw` from `answers_iff_raw` | `emitTyping` (`Cleap/Meta/Typing.lean`), called from `Lift` | generated |
+| `#logic_typing q` reports the typing and conservation of `q`, or why there is none | `Cleap/Meta/Typing.lean` | |
+| T8: `anyN` (no `=:=`; the hand `Conserves N.L N` instance is deleted, the generated one is used), `positive` (with `=:=`; states what T7 proves by hand), and a free Boolean | `t8_anyN`, `t8_positive`, `t8_pickB`, `#logic_typing` pins (`Cleap/Tests/SortedAnswers.lean`) | p, q |
+| T9: `cyclic` has no sorted answer, by the generated conservation and R1's raw result | `t9` | p, q |
+| M3: a product query gets no typing; the reason is pinned | `#logic_typing pairN` | |
+
+The audit pins of five test and bridge modules moved because the new proofs are recorded as generated proofs; no profile outside `none` and `propext + Quot.sound` appeared.
+
+**Scope and what remains.** Stage 1 covers plain lifts. Queries with match sites or recursion record the reason "a definition with match sites or recursion (typing stage 2)"; that includes the queries behind the registered `source` results (`e1b` … `e5`, `c3`), which use matches. So D39's requirement that `source` carry typedness evidence (PR 85) can't yet be met by every registered result from generated evidence alone; those results were re-proved sorted in N2c without the general conservation theorem (no data roots, or a direct witness), which is evidence of a different kind. Products have no `SortedTerm` instance, so they get neither typing nor conservation (Q24's product case stays open).
+
+**For Tim (a report, not a question).** Once stage 2 lands, `source` could be derived from `sourceRaw` plus the generated `q.sorted_iff_raw` instead of being proved sorted directly. Fable's advice: not in N2d.
+

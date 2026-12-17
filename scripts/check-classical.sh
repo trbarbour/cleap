@@ -14,7 +14,7 @@ cd "$(dirname "$0")/.."
 # semantics of step S1. Listed by name,
 # never by pattern, so a new module joins only when someone marks it; each must exist.
 migrated=(
-  'KicsLean/Accumulated.lean' 'KicsLean/Capability.lean' 'KicsLean/RigidMono.lean' 'KicsLean/GoodGeneric.lean' 'KicsLean/RigidGood.lean' 'KicsLean/MonoSem.lean' 'KicsLean/Fair.lean' 'KicsLean/FairSound.lean' 'KicsLean/Levels.lean' 'KicsLean/FairDiscovery.lean' 'KicsLean/Cost.lean' 'KicsLean/DepthFirst.lean' 'KicsLean/Linear.lean' 'KicsLean/Solver.lean' 'KicsLean/Constrained.lean' 'KicsLean/ExactStore.lean' 'KicsLean/Capsule.lean' 'KicsLean/CapsuleCount.lean' 'KicsLean/Parallel.lean' 'KicsLean/AtomTheory.lean' 'KicsLean/Branch.lean' 'KicsLean/BranchSearch.lean' 'KicsLean/BranchPrune.lean' 'KicsLean/BranchRounds.lean' 'KicsLean/BranchPar.lean' 'KicsLean/AtomGuard.lean' 'KicsLean/Answers.lean' 'KicsLean/SortedAnswers.lean' 'KicsLean/SortedUnify.lean' 'KicsLean/BranchTransport.lean' 'KicsLean/ParallelTasks.lean' 'KicsLean/Agreement.lean' 'KicsLean/Completeness.lean'
+  'KicsLean/Accumulated.lean' 'KicsLean/Capability.lean' 'KicsLean/RigidMono.lean' 'KicsLean/GoodGeneric.lean' 'KicsLean/RigidGood.lean' 'KicsLean/MonoSem.lean' 'KicsLean/Fair.lean' 'KicsLean/FairSound.lean' 'KicsLean/Levels.lean' 'KicsLean/FairDiscovery.lean' 'KicsLean/Cost.lean' 'KicsLean/DepthFirst.lean' 'KicsLean/Linear.lean' 'KicsLean/Solver.lean' 'KicsLean/Constrained.lean' 'KicsLean/ExactStore.lean' 'KicsLean/Capsule.lean' 'KicsLean/CapsuleCount.lean' 'KicsLean/Parallel.lean' 'KicsLean/AtomTheory.lean' 'KicsLean/Branch.lean' 'KicsLean/BranchSearch.lean' 'KicsLean/BranchPrune.lean' 'KicsLean/BranchRounds.lean' 'KicsLean/BranchPar.lean' 'KicsLean/AtomGuard.lean' 'KicsLean/Answers.lean' 'KicsLean/SortedAnswers.lean' 'KicsLean/SortedUnify.lean' 'KicsLean/SortedGeneric.lean' 'KicsLean/BranchTransport.lean' 'KicsLean/ParallelTasks.lean' 'KicsLean/Agreement.lean' 'KicsLean/Completeness.lean'
   'KicsLean/Core.lean' 'KicsLean/Equality.lean' 'KicsLean/EqualityTests.lean'
   'KicsLean/GoodPrograms.lean' 'KicsLean/Goodness.lean' 'KicsLean/Grounding.lean' 'KicsLean/Invariants.lean'
   'KicsLean/Lifted.lean' 'KicsLean/Meaning.lean' 'KicsLean/MonoGeneric.lean'
@@ -28,7 +28,7 @@ migrated=(
   'KicsLean/SortedTests.lean' 'KicsLean/Products.lean' 'KicsLean/ProductQueries.lean'
   # Step R1's two runtime modules, which predate this list's last update.
   'KicsLean/SortCounterexample.lean' 'KicsLean/OpenAnswer.lean'
-  'Cleap/Prelude.lean' 'Cleap/PreludeProofs.lean'
+  'Cleap/Prelude.lean' 'Cleap/PreludeProofs.lean' 'Cleap/PreludeTyping.lean'
   # The source semantics of step S1 (library CleapSource, doc/TASK-S1.md).
   'Cleap/Source/Axioms.lean' 'Cleap/Source/Controls.lean' 'Cleap/Source/Examples.lean'
   'Cleap/Source/Renaming.lean' 'Cleap/Source/Semantics.lean' 'Cleap/Source/Syntax.lean'

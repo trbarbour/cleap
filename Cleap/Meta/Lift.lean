@@ -1,5 +1,6 @@
 import Cleap.Meta.Plan
 import Cleap.Meta.Goodness
+import Cleap.Meta.Typing
 import Cleap.Meta.Admissible
 import Cleap.Meta.Audit
 
@@ -1242,6 +1243,12 @@ def liftGroup (src : Name) : CommandElabM Bool := do
   match st.mainGroup? with
   | some g => emitGoodness g none lifts
   | none => emitGoodness #[] lifts[0]? lifts
+  -- Typing of a query (step N2d, stage 1): plain lifts only.
+  match st.mainGroup?, lifts[0]? with
+  | none, some l => emitTyping l
+  | some _, some l =>
+    modifyEnv fun env => noTypedExt.addEntry env (l, "a definition with match sites or recursion (typing stage 2)")
+  | _, none => pure ()
   return true
 
 end Cleap.Meta
