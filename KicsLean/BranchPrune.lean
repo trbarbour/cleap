@@ -272,7 +272,8 @@ structure PResult (α : Type) where
   /-- Answers and their remaining credit, newest first while the search runs. -/
   answers : List (BAnswer α × Nat)
   flags : Flags
-  refused : List ID
+  /-- Refused guard keys, each with its reason (R9 of doc/TASK-B1.md). -/
+  refused : List Refusal
   nodes : Nat
   /-- Fuel handed to the solver at guards. -/
   spent : Nat
@@ -330,7 +331,7 @@ variable {α : Type}
 
 /-- Record a node's probe. -/
 def precord (n : Branch × Nat) (r : PResult α) (p : BProbe α) : PResult α :=
-  let refused := if refusedP S n.1 p then keyOf p :: r.refused else r.refused
+  let refused := (refusalOf S n.1 p).toList.map (⟨keyOf p, ·⟩) ++ r.refused
   match p with
   | .value v => ⟨(⟨v, n.1⟩, n.2) :: r.answers, r.flags, refused, r.nodes + 1, r.spent, r.calls⟩
   | .cut => ⟨r.answers, { r.flags with narrowingCut := true }, refused, r.nodes + 1, r.spent,
@@ -362,7 +363,7 @@ end Prune
 structure PSearchResult (α : Type) where
   candidates : List (Candidate α)
   flags : Flags
-  refused : List ID
+  refused : List Refusal
   nodes : Nat
   /-- Fuel handed to the solver, at guards and at leaves. -/
   spent : Nat
@@ -520,10 +521,29 @@ theorem pvisit_answers_mono (n : Branch × Nat) (r : PResult α) {x : BAnswer α
   show x ∈ (precord S n r _).answers
   cases BranchTerm.bprobe n.1 t <;> simp [precord, h]
 
-theorem pvisit_refused_mono (n : Branch × Nat) (r : PResult α) {g : ID} (h : g ∈ r.refused) :
-    g ∈ (pvisit S solver slice t n r).2.refused := by
+theorem pvisit_refused_mono (n : Branch × Nat) (r : PResult α) {g : Refusal}
+    (h : g ∈ r.refused) : g ∈ (pvisit S solver slice t n r).2.refused := by
   show g ∈ (precord S n r _).refused
-  cases BranchTerm.bprobe n.1 t <;> simp only [precord] <;> split <;> simp [h]
+  cases BranchTerm.bprobe n.1 t <;> simp [precord, h]
+
+/-- **Q4 of doc/TASK-B1.md, pruned**: a new entry of `refused` is the node's key with the reason
+`refusalOf` decided for its probe. -/
+theorem pvisit_refused_reason (n : Branch × Nat) (r : PResult α) {x : Refusal}
+    (h : x ∈ (pvisit S solver slice t n r).2.refused) :
+    x ∈ r.refused ∨ (x.key = keyOf (BranchTerm.bprobe n.1 t) ∧
+      refusalOf S n.1 (BranchTerm.bprobe n.1 t) = some x.reason) := by
+  have key : ∀ p : BProbe α, (precord S n r p).refused =
+      (refusalOf S n.1 p).toList.map (⟨keyOf p, ·⟩) ++ r.refused := by
+    intro p; cases p <;> rfl
+  have : x ∈ (refusalOf S n.1 (BranchTerm.bprobe n.1 t)).toList.map
+      (⟨keyOf (BranchTerm.bprobe n.1 t), ·⟩) ++ r.refused := by
+    change x ∈ (precord S n r _).refused at h
+    rwa [key] at h
+  rcases List.mem_append.mp this with h | h
+  · right
+    obtain ⟨w, hw, rfl⟩ := List.mem_map.mp h
+    exact ⟨rfl, by simpa using hw⟩
+  · exact .inl h
 
 theorem pvisit_budgetCut (n : Branch × Nat) (r : PResult α) :
     (pvisit S solver slice t n r).2.flags.budgetCut = r.flags.budgetCut := by
@@ -534,7 +554,9 @@ theorem pvisit_refused (n : Branch × Nat) (r : PResult α)
     (h : refusedP S n.1 (BranchTerm.bprobe n.1 t) = true) :
     (pvisit S solver slice t n r).2.refused ≠ [] := by
   show (precord S n r _).refused ≠ []
-  cases hp : BranchTerm.bprobe n.1 t <;> rw [hp] at h <;> simp [precord, h]
+  rw [← refusalOf_isSome] at h
+  obtain ⟨w, hw⟩ := Option.isSome_iff_exists.mp h
+  cases hp : BranchTerm.bprobe n.1 t <;> rw [hp] at hw <;> simp [precord, hw]
 
 /-- The credit account of one visit. -/
 theorem pvisit_weight (n : Branch × Nat) (r : PResult α) :
@@ -750,10 +772,10 @@ theorem pvisit_noAtom {t : α} (hN : BranchTerm.NoAtom t) (n : Branch × Nat) (r
   · rw [hfst]
     simp only [visit, pvisit, hp]
     cases hq : Normalize.probe n.1.map t <;>
-      simp [BProbe.lift, bchildren, children, precord, record, forgetP, refusedP, List.map_map,
+      simp [BProbe.lift, bchildren, children, precord, record, forgetP, List.map_map,
         Function.comp_def]
   · show (precord S n r _).refused = _
-    rw [hp]; cases Normalize.probe n.1.map t <;> simp [precord, refusedP, BProbe.lift]
+    rw [hp]; cases Normalize.probe n.1.map t <;> simp [precord, refusalOf, BProbe.lift]
   · show (precord S n r _).spent + _ = _
     rw [h2]; cases BranchTerm.bprobe n.1 t <;> rfl
   · show (precord S n r _).calls + _ = _

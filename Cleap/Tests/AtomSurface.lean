@@ -62,7 +62,7 @@ def σ2 (n m : Nat) : Valuation :=
 def σc (n c : Nat) : Valuation := val fun p => if p = [0] then gn n else .app c []
 
 /-- What a round shows. -/
-def run (t : KicsLean.N.L) : List (KicsLean.AtomLog × List Int) × Bool × List ID × Nat :=
+def run (t : KicsLean.N.L) : List (KicsLean.AtomLog × List Int) × Bool × List KicsLean.Refusal × Nat :=
   let r := searchP natCtx combSolver 40 5 t 30
   (r.candidates.map fun c => (c.answer.branch.log, match c.label with
       | .witnessed m => m
@@ -200,7 +200,7 @@ def deadChild : KicsLean.N.L :=
   .guard (.prog [5]) (.bind [(x0, .ctor 0 0)])
     (.guard (.prog [6]) (.atom ⟨[(.arg 0 x0, 1)], -1, .eq⟩) (.hole x0))
 
-theorem dead_row : run deadChild = ([], false, [.prog [6]], 2) := by
+theorem dead_row : run deadChild = ([], false, [⟨.prog [6], .deadField⟩], 2) := by
   decide +kernel
 
 /-! ## Astra's two branches -/
@@ -274,7 +274,7 @@ is refused. -/
 
 /-- What a round on the generated type shows. -/
 def runG (S : KicsLean.TypingCtx) (t : N.L) :
-    List (KicsLean.AtomLog × List Int) × Bool × List ID × Nat :=
+    List (KicsLean.AtomLog × List Int) × Bool × List KicsLean.Refusal × Nat :=
   let r := searchP S combSolver 40 5 t 30
   (r.candidates.map fun c => (c.answer.branch.log, match c.label with
       | .witnessed m => m
@@ -292,7 +292,8 @@ theorem two_row_gen : runG twoGuards.ctx (twoGuards.L 3 .root) =
 def boolX : KicsLean.TypingCtx := fun p =>
   if p = [0] then some (.data .bool) else if p = [3] then some .branch else none
 
-theorem two_row_badType : runG boolX (twoGuards.L 3 .root) = ([], false, [.prog [2], .prog [1]], 3) := by
+theorem two_row_badType : runG boolX (twoGuards.L 3 .root) =
+    ([], false, [⟨.prog [2], .wrongType⟩, ⟨.prog [1], .wrongType⟩], 3) := by
   decide +kernel
 
 /-! The generated contexts of a few logic variables: Peano, Boolean, a product and a nested

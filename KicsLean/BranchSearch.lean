@@ -9,7 +9,9 @@ doc/TASK-C3a.md C3a.2–C3a.4, K7–K12, S1–S4, A1, A2; doc/DESIGN.md D37, D12
 instead of maps: a node is a branch, a visit is one `bprobe`. A `need` gives one child per branch
 of the choice, an `assume` the extended map, a `post` the branch with the atom logged, once its
 references pass `LinAtom.refsOK` (K5). A post whose references fail that check, and a clash, are
-**refused**: the key goes in `refused`, the node has no child, and the round can't be exhaustive.
+**refused**: the key goes in `refused` with its reason (`RefusalReason`: a clash, a dead field,
+or a wrong type, decided where the probe is refused; R9 of doc/TASK-B1.md), the node has no
+child, and the round can't be exhaustive.
 One self-contained round; no accumulation and no deduplication (D23).
 
 **The leaf check (K8).** At a value, the candidate's log is checked once: the exact store of
@@ -51,13 +53,32 @@ structure BAnswer (α : Type) where
   value : α
   branch : Branch
 
+/-- **Why a probe was refused** (R9 of doc/TASK-B1.md). The three reasons are exclusive; each
+refused probe has exactly one (`refusalOf`, `refusalOf_clash_iff`, `refusalOf_deadField_iff`,
+`refusalOf_wrongType_iff`: Q4). -/
+inductive RefusalReason where
+  /-- The key is already logged with another payload: two atoms under one key. -/
+  | clash
+  /-- A reference names a field the decision map does not have: an ID under a constructor
+  without that field, or under an undecided parent. -/
+  | deadField
+  /-- Every reference is in scope, but one is not a number: an operand of another type. -/
+  | wrongType
+  deriving DecidableEq, Repr, Inhabited
+
+/-- A refused guard key, with the reason it was refused. -/
+structure Refusal where
+  key : ID
+  reason : RefusalReason
+  deriving DecidableEq, Repr, Inhabited
+
 /-- The result of a round of `bbfs`. -/
 structure BResult (α : Type) where
   /-- Answers, newest first while the search runs. -/
   answers : List (BAnswer α)
   flags : Flags
-  /-- Guard keys whose atom was refused: a clash, or references that fail `refsOK` (K5, K7). -/
-  refused : List ID
+  /-- Guard keys whose atom was refused, each with its reason (K5, K7; R9). -/
+  refused : List Refusal
   nodes : Nat
 
 section Search
@@ -77,6 +98,100 @@ def refusedP (b : Branch) : BProbe α → Bool
   | .clash _ _ => true
   | _ => false
 
+/-- **The reason a probe is refused**, if it is (R9): decided where the probe is refused. A post
+whose references fail `refsOK` is a dead field if one is out of scope, otherwise a wrong type. -/
+def refusalOf (b : Branch) : BProbe α → Option RefusalReason
+  | .post _ a =>
+    if a.refsOK S b.map then none
+    else if a.refs.all b.map.scopedInB then some .wrongType else some .deadField
+  | .clash _ _ => some .clash
+  | _ => none
+
+/-- A list whose `all` is false has a member that fails (without `Classical.choice`, unlike
+`List.all_eq_false`). -/
+theorem exists_of_all_false {β : Type} {p : β → Bool} : ∀ {l : List β}, l.all p = false →
+    ∃ x ∈ l, p x = false
+  | [], h => by simp at h
+  | y :: l, h => by
+    cases hy : p y with
+    | false => exact ⟨y, by simp, hy⟩
+    | true =>
+      simp only [List.all_cons, hy, Bool.true_and] at h
+      obtain ⟨x, hx, hp⟩ := exists_of_all_false h
+      exact ⟨x, List.mem_cons_of_mem _ hx, hp⟩
+
+theorem all_false_of_mem {β : Type} {p : β → Bool} {l : List β} {x : β} (hx : x ∈ l)
+    (hp : p x = false) : l.all p = false := by
+  cases h : l.all p with
+  | false => rfl
+  | true => simp [List.all_eq_true.mp h x hx] at hp
+
+/-- A probe is refused exactly when it has a reason. -/
+theorem refusalOf_isSome (b : Branch) (p : BProbe α) : (refusalOf S b p).isSome = refusedP S b p := by
+  cases p with
+  | post g a =>
+    simp only [refusalOf, refusedP]
+    cases a.refsOK S b.map <;> cases a.refs.all b.map.scopedInB <;> rfl
+  | _ => rfl
+
+/-- **Q4, clash.** -/
+theorem refusalOf_clash_iff {b : Branch} {p : BProbe α} :
+    refusalOf S b p = some .clash ↔ ∃ g a, p = .clash g a := by
+  cases p with
+  | post g a =>
+    simp only [refusalOf]
+    cases a.refsOK S b.map <;> cases a.refs.all b.map.scopedInB <;> simp
+  | _ => simp [refusalOf]
+
+/-- **Q4, dead field**: a post with a reference out of scope. -/
+theorem refusalOf_deadField_iff {b : Branch} {p : BProbe α} :
+    refusalOf S b p = some .deadField ↔
+      ∃ g a, p = .post g a ∧ ∃ x ∈ a.refs, b.map.scopedInB x = false := by
+  cases p with
+  | post g a =>
+    simp only [refusalOf, BProbe.post.injEq]
+    cases h₂ : a.refs.all b.map.scopedInB with
+    | true =>
+      have h₃ := List.all_eq_true.mp h₂
+      refine iff_of_false (by cases a.refsOK S b.map <;> simp) ?_
+      rintro ⟨_, _, ⟨rfl, rfl⟩, x, hx, hs⟩
+      simp [h₃ x hx] at hs
+    | false =>
+      obtain ⟨x, hx, hs⟩ := exists_of_all_false h₂
+      have h₁ : a.refsOK S b.map = false := all_false_of_mem hx (by simp [hs])
+      simp only [h₁, Bool.false_eq_true, if_false]
+      exact iff_of_true (by trivial) ⟨g, a, ⟨rfl, rfl⟩, x, hx, hs⟩
+  | _ => simp [refusalOf]
+
+/-- **Q4, wrong type**: a post whose references are all in scope, one of them not a number. -/
+theorem refusalOf_wrongType_iff {b : Branch} {p : BProbe α} :
+    refusalOf S b p = some .wrongType ↔
+      ∃ g a, p = .post g a ∧ (∀ x ∈ a.refs, b.map.scopedInB x = true) ∧
+        ∃ x ∈ a.refs, typeCodeOf S x ≠ some .nat := by
+  cases p with
+  | post g a =>
+    simp only [refusalOf, BProbe.post.injEq]
+    cases h₂ : a.refs.all b.map.scopedInB with
+    | true =>
+      have h₃ := List.all_eq_true.mp h₂
+      cases h₁ : a.refsOK S b.map with
+      | true =>
+        have h₄ := List.all_eq_true.mp h₁
+        refine iff_of_false (by simp) ?_
+        rintro ⟨_, _, ⟨rfl, rfl⟩, _, x, hx, hn⟩
+        have := h₄ x hx
+        simp only [Bool.and_eq_true, beq_iff_eq] at this
+        exact hn this.2
+      | false =>
+        obtain ⟨x, hx, hs⟩ := exists_of_all_false h₁
+        refine iff_of_true (by simp) ⟨g, a, ⟨rfl, rfl⟩, h₃, x, hx, fun hn => ?_⟩
+        simp [h₃ x hx, hn] at hs
+    | false =>
+      refine iff_of_false (by cases a.refsOK S b.map <;> simp) ?_
+      rintro ⟨_, _, ⟨rfl, rfl⟩, hall, -⟩
+      exact absurd (List.all_eq_true.mpr hall) (by simp [h₂])
+  | _ => simp [refusalOf]
+
 /-- The key of a probe that posts or clashes. -/
 def keyOf : BProbe α → ID
   | .post g _ => g
@@ -85,7 +200,7 @@ def keyOf : BProbe α → ID
 
 /-- Record a node's probe. -/
 def brecord (b : Branch) (r : BResult α) (p : BProbe α) : BResult α :=
-  let refused := if refusedP S b p then keyOf p :: r.refused else r.refused
+  let refused := (refusalOf S b p).toList.map (⟨keyOf p, ·⟩) ++ r.refused
   match p with
   | .value v => ⟨⟨v, b⟩ :: r.answers, r.flags, refused, r.nodes + 1⟩
   | .cut => ⟨r.answers, { r.flags with narrowingCut := true }, refused, r.nodes + 1⟩
@@ -152,7 +267,7 @@ structure BSearchResult (α : Type) where
   /-- Candidates, in the order found; each carries its own log (K9). -/
   candidates : List (Candidate α)
   flags : Flags
-  refused : List ID
+  refused : List Refusal
   nodes : Nat
 
 /-- Exhaustive: no cut, nothing undecided, nothing refused. -/
@@ -204,14 +319,30 @@ theorem brecord_value (b : Branch) (r : BResult α) {a : α} :
   simp [brecord]
 
 omit [NonDet α] [Normalize α] in
-theorem brecord_refused_mono (b : Branch) (r : BResult α) (p : BProbe α) {g : ID}
+theorem brecord_refused_mono (b : Branch) (r : BResult α) (p : BProbe α) {g : Refusal}
     (h : g ∈ r.refused) : g ∈ (brecord S b r p).refused := by
-  cases p <;> simp only [brecord] <;> split <;> simp [h]
+  cases p <;> simp [brecord, h]
 
 omit [NonDet α] [Normalize α] in
 theorem brecord_refused (b : Branch) (r : BResult α) {p : BProbe α} (h : refusedP S b p = true) :
     (brecord S b r p).refused ≠ [] := by
-  cases p <;> simp [brecord, h]
+  rw [← refusalOf_isSome] at h
+  obtain ⟨w, hw⟩ := Option.isSome_iff_exists.mp h
+  cases p <;> simp [brecord, hw]
+
+omit [NonDet α] [Normalize α] in
+/-- **Q4, one reason per entry**: a new entry of `refused` is the node's key with the reason
+`refusalOf` decided for its probe. -/
+theorem brecord_refused_reason (b : Branch) (r : BResult α) (p : BProbe α) {x : Refusal}
+    (h : x ∈ (brecord S b r p).refused) :
+    x ∈ r.refused ∨ (x.key = keyOf p ∧ refusalOf S b p = some x.reason) := by
+  have : x ∈ (refusalOf S b p).toList.map (⟨keyOf p, ·⟩) ++ r.refused := by
+    cases p <;> simpa [brecord] using h
+  rcases List.mem_append.mp this with h | h
+  · right
+    obtain ⟨w, hw, rfl⟩ := List.mem_map.mp h
+    exact ⟨rfl, by simpa using hw⟩
+  · exact .inl h
 
 theorem bbfs_mono (t : α) : ∀ (k : Nat) (F B : List Branch) (r : BResult α),
     (∀ x ∈ r.answers, x ∈ (bbfs S t k F B r).answers) ∧
@@ -232,6 +363,45 @@ theorem bbfs_mono (t : α) : ∀ (k : Nat) (F B : List Branch) (r : BResult α),
       · rename_i b F _
         exact ⟨fun x hx => (ih _ _ _).1 x (brecord_answers_mono S b r _ hx),
           fun g hg => (ih _ _ _).2 g (brecord_refused_mono S b r _ hg)⟩
+
+/-- **Q4 of doc/TASK-B1.md, over a round**: every entry of `refused` that the round adds is the key
+of a node it visited, with the one reason `refusalOf` decided for that node's probe. -/
+theorem bbfs_refused_reason (t : α) : ∀ (k : Nat) (F B : List Branch) (r : BResult α),
+    ∀ x ∈ (bbfs S t k F B r).refused, x ∈ r.refused ∨
+      ∃ b, x.key = keyOf (BranchTerm.bprobe b t) ∧
+        refusalOf S b (BranchTerm.bprobe b t) = some x.reason := by
+  intro k
+  induction k with
+  | zero => intro F B r x hx; left; cases F <;> cases B <;> simpa [bbfs] using hx
+  | succ k ih =>
+    have step : ∀ b F' B' (r : BResult α) (x : Refusal),
+        x ∈ (bbfs S t k F' B' (bvisit S t b r).2).refused → x ∈ r.refused ∨
+          ∃ b, x.key = keyOf (BranchTerm.bprobe b t) ∧
+            refusalOf S b (BranchTerm.bprobe b t) = some x.reason := by
+      intro b F' B' r x hx
+      rcases ih _ _ _ x hx with h | h
+      · rcases brecord_refused_reason S b r _ h with h | ⟨hk, hw⟩
+        · exact .inl h
+        · exact .inr ⟨b, hk, hw⟩
+      · exact .inr h
+    intro F B r x hx
+    cases F with
+    | cons b F => exact step b _ _ r x hx
+    | nil =>
+      simp only [bbfs] at hx
+      split at hx
+      · exact .inl hx
+      · exact step _ _ _ r x hx
+
+/-- **Q4 for a round of `searchB`**: each refused entry is a visited node's key with its one
+reason. -/
+theorem searchB_refused_reason (solver : List Atom → Verdict) (credit : Nat) (t : α) (budget : Nat)
+    (x : Refusal) (hx : x ∈ (searchB S solver credit t budget).refused) :
+    ∃ b, x.key = keyOf (BranchTerm.bprobe b t) ∧
+      refusalOf S b (BranchTerm.bprobe b t) = some x.reason := by
+  rcases bbfs_refused_reason S t _ _ _ _ x hx with h | h
+  · simp at h
+  · exact h
 
 /-- **Coverage over branches.** Let `I` be an invariant of nodes such that every node with `I`
 has a value, a child with `I`, or is refused. If `bbfs` ends without a budget cut and with nothing
@@ -680,7 +850,7 @@ theorem bvisit_sim {t u : α} {A : AtomLog}
     bvisit S t ⟨D, A⟩ (embR A r) = ((visit u D r).1.map (wrapB A), embR A (visit u D r).2) := by
   simp only [bvisit, visit, h]
   cases Normalize.probe D u <;>
-    simp [BProbe.lift, bchildren, brecord, refusedP, children, record, embR, wrapB]
+    simp [BProbe.lift, bchildren, brecord, refusalOf, children, record, embR, wrapB]
 
 /-- **The simulation.** If the branch probe under the log `A` is the binding-only probe of `u` at
 every map, `bbfs` on `t` is `bfs` on `u`, node for node, with every branch carrying `A`. -/
@@ -797,9 +967,8 @@ theorem searchB_root_iff (solver : List Atom → Verdict) (credit fuel : Nat) {g
       ⟨[], Flags.none, [], 0⟩ = embR A (bfs u k [[]] [] ⟨[], Flags.none, 1⟩) := by
     have hpost : BranchTerm.bprobe (⟨[], []⟩ : Branch) (NonDet.guard g (.atom a) u) = .post g a :=
       BranchTerm.guard_fresh _ u (by simp)
-    simp only [bbfs, bvisit, Branch.root, hpost, bchildren, hr, if_true, brecord, refusedP,
-      Bool.not_true, Bool.false_eq_true, if_false, List.reverse_cons, List.reverse_nil,
-      List.nil_append]
+    simp only [bbfs, bvisit, Branch.root, hpost, bchildren, hr, if_true, brecord, refusalOf,
+      Option.toList, List.map_nil, List.nil_append, List.reverse_cons, List.reverse_nil]
     rw [← bfs_front_back]
     exact bbfs_sim S hsimP k [] [[]] ⟨[], Flags.none, 1⟩
   have hans : (bfs u k [[]] [] ⟨[], Flags.none, 1⟩).answers =
@@ -851,5 +1020,13 @@ end Agreement
 #guard_msgs in #print axioms searchB_noAtom
 /-- info: 'KicsLean.searchB_root_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms searchB_root_iff
+/-- info: 'KicsLean.searchB_refused_reason' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms searchB_refused_reason
+/-- info: 'KicsLean.refusalOf_deadField_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms refusalOf_deadField_iff
+/-- info: 'KicsLean.refusalOf_wrongType_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms refusalOf_wrongType_iff
+/-- info: 'KicsLean.refusalOf_clash_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms refusalOf_clash_iff
 
 end KicsLean

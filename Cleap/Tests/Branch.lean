@@ -44,7 +44,7 @@ def ctx6 : TypingCtx := fun p => if p = [20] then some .branch else some (.data 
 
 /-- What a result shows: per candidate the log length, whether unresolved, and the model;
 then `undecided`, exhaustive, refused keys. -/
-def view (r : BSearchResult KicsLean.N.L) : List (Nat × Bool × List Int) × Bool × Bool × List ID :=
+def view (r : BSearchResult KicsLean.N.L) : List (Nat × Bool × List Int) × Bool × Bool × List Refusal :=
   (r.candidates.map fun c => (c.answer.branch.log.length, c.label.isUnresolved,
       match c.label with | .witnessed m => m | .unresolved => []),
     r.flags.undecided, r.exhaustive, r.refused)
@@ -97,7 +97,8 @@ theorem b3_same : view (searchB natCtx combSolver 5 b3same 10) = ([(1, false, [0
   decide +kernel
 
 /-- The invalid-translation outcome: the key is refused and the round is not exhaustive. -/
-theorem b3_other : view (searchB natCtx combSolver 5 b3other 10) = ([], false, false, [g1]) := by
+theorem b3_other : view (searchB natCtx combSolver 5 b3other 10) =
+    ([], false, false, [⟨g1, .clash⟩]) := by
   decide +kernel
 
 /-! ## B4, B5 -/
@@ -279,13 +280,47 @@ theorem b9_view :
 /-- `x` is a pair in `pairCtx`. -/
 theorem b10_pair :
     view (searchB pairCtx combSolver 5 (.guard g1 (.atom (eqC xId 0)) (.hole yId)) 10) =
-      ([], false, false, [g1]) := by
+      ([], false, false, [⟨g1, .wrongType⟩]) := by
   decide +kernel
 
 /-- `x` is decided to zero, so its field is not live. -/
 theorem b10_dead :
     view (searchB natCtx combSolver 5 (.guard g0 (.bind [(xId, .ctor 0 0)])
-      (.guard g1 (.atom (eqC (.arg 0 xId) 0)) (.hole xId))) 10) = ([], false, false, [g1]) := by
+      (.guard g1 (.atom (eqC (.arg 0 xId) 0)) (.hole xId))) 10) =
+      ([], false, false, [⟨g1, .deadField⟩]) := by
+  decide +kernel
+
+/-- `x` is a Boolean in `boolXCtx`. -/
+def boolXCtx : TypingCtx := fun _ => some (.data .bool)
+
+/-- **F1 of doc/TASK-B1.md, wrong type**: an atom over a Boolean-typed ID is refused as a wrong
+type (B1.5, R9); `b3_other` is the clash and `b10_dead` the dead field. -/
+theorem f1_bool :
+    view (searchB boolXCtx combSolver 5 (.guard g1 (.atom (eqC xId 0)) (.hole xId)) 10) =
+      ([], false, false, [⟨g1, .wrongType⟩]) := by
+  decide +kernel
+
+/-- `[20]` a branch site, `y` a Boolean, every other root a number. -/
+def ctxMix : TypingCtx := fun p =>
+  if p = [20] then some .branch else if p = [1] then some (.data .bool) else some (.data .nat)
+
+/-- **One key on two branches** (Astra, `doc/REVIEW-97-104.md` §2): `g1` is refused on each
+branch with that branch's reason, a dead field (`x` undecided, so `x`'s field is not live) and a
+wrong type (`y` a Boolean). The entries are per refusal, never merged by key. -/
+theorem refused_twice :
+    view (searchB ctxMix combSolver 5 (.choice c6 [0, 0] fun k =>
+      if k = 0 then .guard g1 (.atom (eqC (.arg 0 xId) 0)) (.hole xId)
+      else .guard g1 (.atom (eqC yId 0)) (.hole xId)) 10) =
+      ([], false, false, [⟨g1, .wrongType⟩, ⟨g1, .deadField⟩]) := by
+  decide +kernel
+
+/-- **One atom, two bad references**: a dead field and a Boolean. The reason is the dead field,
+by the fixed priority of `refusalOf` (out of scope first; `refusalOf_wrongType_iff` asks every
+reference in scope). -/
+theorem refused_both :
+    view (searchB ctxMix combSolver 5
+      (.guard g1 (.atom ⟨[(.arg 0 xId, 1), (yId, 1)], 0, .eq⟩) (.hole xId)) 10) =
+      ([], false, false, [⟨g1, .deadField⟩]) := by
   decide +kernel
 
 /-! ## B11: K12 -/

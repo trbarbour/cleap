@@ -852,6 +852,20 @@ That `statementOf` accepts any declaration named `q.ctx` was confirmed by readin
 | D14 default policy | Fixed slice | Neither slice nor reserve dominates (K1) | **Retain** the slice; decline the staged switch |
 
 
+## 45. Step B1 (TASK-B1.md): the capability record: origin, evidence, reading, refusal reasons
+
+Complete; `doc/reports/REPORT-B1.md`.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| B1.1: the axiom walk caches only results that read no placeholder but their own; one dependency set per cycle in effect | D29, L13, L20, R8 | `axiomsWalk`, `AxiomMemo`; A1 (`Cleap/Tests/AuditCycle.lean`); Q1 `#audit_cycles` (268 constants) in `Cleap/Tests/Audit.lean` |
+| B1.2: the origin of the context recorded by the lifter; `source` refused without a generated context, naming the reason | D32, D39, L15, L22, R1, R2 | `ctxOriginExt`, `statementOf`; O1, O2 (`Cleap/Bridge/CapabilityRecordTests.lean`) |
+| B1.2: no hand-context route | D32, R3 | Left out (REPORT-B1 F4) |
+| B1.3: the evidence of a capability (pairing, `q.typed`, conservation on the raw route, the whole `Faithful` instance, reader instances) and its profile over all of it | D32, L13, L20, R4 | `statementOf` (statement and evidence from one read), `readSource`, `sourceReaderHook`, `instanceConsts`, `evidenceOf`, `registrationExt`, `#logic_record`; E1, E3, `lamQ2_raw` (`Cleap/Bridge/CapabilityRecordTests.lean`), E2 (`Cleap/Tests/CapabilityRecordChecked.lean`) |
+| B1.4a: `answersA` as `answersWith` at a class-free joint semantics; the executable one agrees; atom-free programs read the same both ways | D32, L4, L17, R6, R7 | `JointSem`, `answersA_iff_with`, `LawfulJoint`, `Transport.jointSem`, `Transport.lawfulJoint`; Q2, Q3 (`answers_iff_answersA_of_noAtom`, `SourceLevel.iff_joint`, `e5o_joint`) |
+| B1.4b: the reading of a query, recorded by the lifter; `source` stated over it; binding statements and `sourceRaw` refused for joint queries | D32, L4, L17, R5 | `readingExt`, `readingOf`, `statementOf`; G1, G2 (`Cleap/Bridge/ReadingTests.lean`), G3 (capability pins) |
+| B1.5: a refused key carries its reason (clash, dead field, wrong type), decided where the probe is refused | D12, L17, R9 | `RefusalReason`, `Refusal`, `refusalOf`; Q4 (`refusalOf_*_iff`, `bbfs_refused_reason`, `searchB_refused_reason`, `pvisit_refused_reason`); F1 (`b3_other`, `b10_dead`, `b10_pair`, `f1_bool`); `refused_twice`, `refused_both` |
+
 ## 47. Step K2 (TASK-K2.md): local discovery, a solver that makes progress, the counters
 
 Complete except the optional A6; `doc/reports/REPORT-K2.md`.

@@ -30,7 +30,7 @@ open Cleap.Tests.Constrained (xId yId)
 
 /-- What a pruned result shows. -/
 def pview (r : PSearchResult KicsLean.N.L) :
-    List (Nat × Bool × List Int) × Bool × Bool × List ID × Nat × Nat × Nat :=
+    List (Nat × Bool × List Int) × Bool × Bool × List Refusal × Nat × Nat × Nat :=
   (r.candidates.map fun c => (c.answer.branch.log.length, c.label.isUnresolved,
       match c.label with | .witnessed m => m | .unresolved => []),
     r.flags.undecided, r.exhaustive, r.refused, r.nodes, r.spent, r.calls)
