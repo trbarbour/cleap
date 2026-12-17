@@ -47,7 +47,7 @@ migrated=(
   # Step N3: the recursive and checked pairings.
   'Cleap/Bridge/RecPaired.lean' 'Cleap/Bridge/CheckedPaired.lean'
   # Step N4: atom pairings from a lemma library.
-  'Cleap/Bridge/PVal.lean' 'Cleap/Bridge/PairSound.lean' 'Cleap/Bridge/PairComplete.lean' 'Cleap/Bridge/AtomPairedGen.lean' 'Cleap/Bridge/V2Regressions.lean' 'Cleap/Bridge/PairCompleteF.lean' 'Cleap/Bridge/AtomPairedGenF.lean'
+  'Cleap/Bridge/PVal.lean' 'Cleap/Bridge/PairSound.lean' 'Cleap/Bridge/PairComplete.lean' 'Cleap/Bridge/AtomPairedGen.lean' 'Cleap/Bridge/V2Regressions.lean' 'Cleap/Bridge/PairCompleteF.lean' 'Cleap/Bridge/AtomPairedGenF.lean' 'Cleap/Bridge/PairRec.lean'
 )
 
 pattern='(\bopen\s+Classical\b|(^|[^.[:alnum:]_])classical\b|\bClassical\.(byCases|em|choice)\b)'
