@@ -35,6 +35,7 @@ types. Terms:
 | (S3) `c &> x` (`Logic.ensure c x`) | `guard c x` |
 | (V2.4) `f a₁ … aₙ`, `f` a structural recursion on a number with one recursive call | `recNat x z step` (`recCallOf`), non-variable arguments first bound by `let` |
 | (V2.4) `if h : c then g … h else failed` with a registered `CheckedOp` | `checked o x y` (`checkedOf`) |
+| (B2.4) `f a₁ … aₙ`, `f` a non-recursive `@[logic]` declaration read open | `let_ a₁ (… (let_ aₙ body))` (`callOf`), `body` the open term of `f` |
 
 A recursion is read only when its pre-definition (`Structural.eqnInfoExt`, as the lifter reads
 it) is a `match` on its parameters that decides on the recursive one alone, and its successor
@@ -48,7 +49,7 @@ A pair match is a `let` of its scrutinee because a `match` evaluates the scrutin
 two pattern variables must observe one value (call-time choice). A `match` also demands the
 pair, which a source `let` does not; the two agree only when the body inspects a field before
 anything else (`headDemands`), so other pair matches are rejected. Anything else, such as a call
-to another definition, a `fun` or a nested pattern, is an error naming the
+to a definition that is not `@[logic]`, a `fun` or a nested pattern, is an error naming the
 construct.
 
 **Open declarations** (after K2, H13 of doc/REVIEW-K2-DESIGN.md). `source% d` of a declaration
@@ -57,6 +58,13 @@ with explicit parameters `p₁ … pₙ` of source types reads its body *open*: 
 (`ofDeclOpenWith`). Its pairing is stated over a typed environment and instantiated at a call
 by `let` (`Cleap.Bridge.SumToOpen`). A recursive declaration is still read only at its calls,
 and the statement reader (`readSource`) still reads closed queries only.
+
+**Calls** (step B2, M4 and M5 of doc/TASK-B2.md). A call `f a₁ … aₙ` of a non-recursive
+`@[logic]` declaration is read as `let x₁ := a₁; …; let xₙ := aₙ; body`: each argument bound once,
+in the order of `f`'s open context, so `f`'s open pairing applies under the bindings
+(`Cleap.Bridge.CallReading`). The callee is first read open on its own, so a callee the reader
+refuses is named. An unsaturated application, a callee with a parameter of a function type (a
+higher-order argument) and a callee with an implicit or instance parameter are refused.
 
 **Trust.** This reader is unverified meta code. Its output is checked against hand-written
 source terms by `rfl` (`Cleap.Bridge.ExtractTests`), and the remaining trusted step is that it
@@ -389,6 +397,50 @@ def checkedOf (s : Scope) (e : Expr) (args : Array Expr) : ReadM Expr := do
   | none, none =>
     throwError "source%: no registered checked operation (`CheckedOp`) for this conditional{indentExpr e}"
 
+/-- **B2.4, a call of a non-recursive declaration** (M4, M5 of doc/TASK-B2.md). The call
+`f a₁ … aₙ` of a `@[logic]` declaration `f` that is not a recursion is read as
+`let x₁ := a₁; …; let xₙ := aₙ; body`, with `body` the skeleton of `f` over its parameters: each
+argument is bound once, in the order of `f`'s open context (`ofDeclOpenWith`), so the open theorem
+of `f` applies under those bindings. Refused, each with its own message: a callee with an
+implicit or instance parameter or a parameter of a function type (a higher-order argument), a
+unsaturated application, and a callee whose body the reader can't read open. -/
+def callOf (rec : Scope → Expr → ReadM Expr) (s : Scope) (e : Expr) (c : Name)
+    (ls : List Level) (args : Array Expr) : ReadM Expr := do
+  let some ci := (← getEnv).find? c | throwError "source%: internal error, no declaration `{c}`"
+  -- Messages name the declaration as the user wrote it, not its skeleton.
+  let c := Cleap.Meta.publicName (← getEnv) c
+  let some v := ci.value? | throwError "source%: `{c}` has no value, so its call can't be read"
+  let v := v.instantiateLevelParams ci.levelParams ls
+  let ty := ci.type.instantiateLevelParams ci.levelParams ls
+  let arity ← forallTelescopeReducing ty fun ps _ => do
+    for p in ps do
+      unless (← p.fvarId!.getBinderInfo).isExplicit do
+        throwError "source%: the call of `{c}` is not in the fragment: `{c}` has an implicit or instance parameter{indentExpr e}"
+      if (← whnf (← inferType p)).isForall then
+        throwError "source%: the call of `{c}` is not in the fragment: its parameter `{p}` has a function type, so the call takes a higher-order argument{indentExpr e}"
+    return ps.size
+  if args.size < arity then
+    throwError "source%: an unsaturated application of `{c}` ({args.size} of its {arity} arguments) is not in the fragment{indentExpr e}"
+  if args.size > arity then
+    throwError "source%: `{c}` applied to {args.size} arguments, more than its {arity} parameters{indentExpr e}"
+  -- One pass (Codex on PR 122: a separate validation read made a chain of calls exponential):
+  -- each argument is read in the caller's scope, extended by the binders before it, as the
+  -- `let x := a; …` of M4 would be read; the callee's body is read once, under all of them, and a
+  -- refusal there names the callee.
+  let rec chain : Scope → Expr → List Expr → ReadM Expr
+    | sc, body, [] => do
+      try rec sc body
+      catch ex =>
+        throwError "source%: the call of `{c}` is not in the fragment: the reader can't read `{c}` open: {ex.toMessageData}"
+    | sc, .lam n t b _, a :: as => do
+      let ty ← tyOf t
+      let ea ← rec sc a
+      withLocalDeclD n t fun x => do
+        let eb ← chain (.binder x.fvarId! ty :: sc) (b.instantiate1 x) as
+        mkAppM ``Cleap.Source.Tm.let_ #[ea, eb]
+    | _, _, _ :: _ => throwError "source%: the value of `{c}` is not a `fun` over its {arity} parameters"
+  chain s v args.toList
+
 /-- The source term of a skeleton expression, under the scope `s`, within a depth bound. -/
 def tmOfAux : Nat → Scope → Expr → ReadM Expr
   | 0, _, e => throwError "source%: expression too deep{indentExpr e}"
@@ -406,6 +458,12 @@ def tmOfAux : Nat → Scope → Expr → ReadM Expr
     | _ => e
   match e with
   | .letE n t v b _ =>
+    -- A function-valued `let` of a `@[logic]` declaration is an unsaturated application: read it,
+    -- so that the refusal names it (B2.4, M5), rather than the function type.
+    if (← whnf t).isForall then
+      if let .const c _ := v.getAppFn then
+        if (Cleap.Meta.findIn Cleap.Meta.liftedFunExt (← getEnv) c).isSome then
+          discard <| rec' s v
     let ty ← tyOf t
     let ev ← rec' s v
     withLocalDeclD n t fun x => do
@@ -491,6 +549,9 @@ def tmOfAux : Nat → Scope → Expr → ReadM Expr
         return ← recCallOf rec' s e c (fn.constLevels!) args
       if (WF.eqnInfoExt.find? (← getEnv) c).isSome then
         throwError "source%: `{c}` uses well-founded recursion; only structural recursion on a number is in the fragment"
+      -- B2.4: a call of a non-recursive `@[logic]` declaration (one the lifter lifts).
+      if (Cleap.Meta.findIn Cleap.Meta.liftedFunExt (← getEnv) c).isSome then
+        return ← callOf rec' s e c (fn.constLevels!) args
       throwError "source%: unsupported constant `{c}` (calls to other definitions are not in the fragment)"
     | .lam .. => throwError "source%: functions are not in the fragment{indentExpr e}"
     | _ => throwError "source%: unsupported construct{indentExpr e}"
