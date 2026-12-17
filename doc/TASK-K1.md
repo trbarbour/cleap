@@ -45,7 +45,7 @@ Where the design and this brief disagree, follow this brief and record the disag
 | C2 | Delivery (what is proved) | For a fixed finite path through the tree at a fixed program fuel, with splits of arity at most `A` and `m` guard charges of at most `slice` each, the credit left at its leaf has an explicit lower bound in the round's credit, and the bound is unbounded as the credit grows. So for every target `L` there is a stage of `fairPStages` from which the leaf's fuel is at least `L`, given that the path is visited and none of its branches is refuted. |
 | C3 | Delivery (what is not claimed) | Nothing about the solver. A path that the node budget cuts is the business of reaching, not delivery. A refuted branch is excluded by hypothesis; for a satisfiable log it follows from the soundness of `refute`, which may be used. |
 | C4 | Progress | `Progress solver`: for every satisfiable list of atoms there is a fuel from which the solver returns a checked model. It is a hypothesis on a solver, proved for none in this step. Eventual witnessing is delivery plus progress plus reaching. |
-| C5 | Negative control | A solver that always answers unknown never yields a witnessed candidate, at any stage, on a satisfiable log. This is a theorem, and it shows C4 can't be dropped. |
+| C5 | Negative control | A solver that always answers unknown never yields a witnessed candidate, at any stage, for a branch whose log is satisfiable and not empty. A leaf with an empty log is witnessed without the solver (`leafLabel`), and that stays. This is a theorem, and it shows C4 can't be dropped. |
 | C6 | Leaf reserve | A second policy beside the present one: a guard check may take at most `slice` of what its share holds above a reserve kept for the leaf. Both policies satisfy `spent ≤ credit` and the theorems of C3b. The default changes only if the comparison (K1.3) supports it; otherwise both stay, selected by a parameter. |
 | C7 | Task limit | A limit of `k` means at most `k` tasks. `k = 0` runs inline, with no `Task.spawn`. The same contract for the binding round and the pruned round. The result equals the pure model for every `k`. |
 | C8 | What a task bound is | A bound on tasks created. Not on repeated prefix work, and not on elapsed time. The report measures the prefix probed twice (REPORT-N5) and doesn't claim a speed-up. |
@@ -57,9 +57,9 @@ Where the design and this brief disagree, follow this brief and record the disag
 | K1 | A share after one level: a child of a node with share `s` among at most `A` children keeps at least `s / A - slice` (in the form `split` supports) | Required |
 | K2 | The delivery bound along a path of depth `d` with `m` guards (C2) | Required |
 | K3 | From some stage of `fairPStages` on, the leaf fuel of that path is at least `L` | Required |
-| K4 | Eventual witnessing under `Progress` (C4), for a solution that `searchPStages_complete` covers | Required for K1.2 |
-| K5 | The unknown solver never witnesses (C5) | Required for K1.2 |
-| K6 | `calls` is at most the number of guard children with a non-empty log plus the number of such leaves; an example has `calls > 0` and `spent = 0` | Required |
+| K4 | Eventual witnessing under `Progress` (C4), for a solution that `searchPStages_complete` covers on a branch with a non-empty log | Required for K1.2 |
+| K5 | The unknown solver never witnesses a branch with a non-empty log (C5); an atom-free answer is still witnessed under it | Required for K1.2 |
+| K6 | `calls` is at most the number of children passed to `prune` with a non-empty log, plus the number of answers with a non-empty log. Every child of a visited node counts, the children of a choice below a posted atom included, since each inherits the log and pays a fee. An example has `calls > 0` and `spent = 0` | Required |
 | K7 | The reserve policy satisfies `spent ≤ credit`, and soundness and coverage carry over | Required for K1.3 |
 | K8 | A chunked pruned round equals `parP`, and creates at most `k` tasks; with `k = 0`, none | Required for K1.4 |
 | K9 | The binding round with `k = 0` creates no task and equals its model | Required for K1.4 |
@@ -91,4 +91,4 @@ Where the design and this brief disagree, follow this brief and record the disag
 
 ## What to report back
 
-In `doc/reports/REPORT-K1.md`: the status of each criterion and theorem; **design findings** against D14, D25, L19 and C1–C8, with evidence (this matters most). In particular: the shape of the delivery bound and whether `split`'s larger-shares-first rule helps or hurts it; whether the reserve should be a constant, a fraction of the share, or grow with the stage; whether `Progress` is the right hypothesis for the present solver or needs a bound on model size; and what the pruned round's repeated prefix costs. Don't edit `doc/DESIGN.md`; propose changes in the report.
+In `doc/reports/REPORT-K1.md`: the status of each criterion and theorem; **design findings** against D14, D25, L19 and C1–C8, with evidence (this matters most). In particular: the shape of the delivery bound and whether `split`'s larger-shares-first rule helps or hurts it; whether the reserve should be a constant, a fraction of the share, or grow with the stage; whether refuting again at every choice child below an atom (K6) is worth its calls, or the check should run only where the log or the bindings changed; whether `Progress` is the right hypothesis for the present solver or needs a bound on model size; and what the pruned round's repeated prefix costs. Don't edit `doc/DESIGN.md`; propose changes in the report.
