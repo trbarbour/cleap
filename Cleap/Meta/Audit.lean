@@ -116,10 +116,10 @@ acyclic except through `unsafe` declarations; a constant met again while it is s
 walked contributes nothing (a cycle can only pass through `unsafe` code, which G1 and audit
 rule R1 reject separately). -/
 
-/-- Memo of the axioms each constant depends on (sorted by name, without duplicates). -/
+/-- Memo of the axioms each constant depends on (well-typed in name, without duplicates). -/
 abbrev AxiomMemo := Std.HashMap Name (Array Name)
 
-/-- Sorted union without duplicates. -/
+/-- WellTypedValuation union without duplicates. -/
 def unionNames (a b : Array Name) : Array Name :=
   (b.foldl (fun acc n => if acc.contains n then acc else acc.push n) a).qsort Name.lt
 

@@ -325,7 +325,7 @@ theorem linAtom_good (s : Supply) (rel : LinRel) {Γ : Scope} {ops : List (Int �
     (hops : ∀ p ∈ ops, N.L.Good Γ p.2) (k : Int) : Bool.L.Good Γ (linAtom s rel ops k) :=
   linOps_good ops hops fun _ _ _ _ => .guard ⟨trivial, fun _ h => nomatch h⟩ .true
 
-theorem linK_typed (c : Int) {S : SortCtx} {a : N.L} (ha : N.L.Typed S a) :
+theorem linK_typed (c : Int) {S : TypingCtx} {a : N.L} (ha : N.L.Typed S a) :
     ∀ {ts : List (ID × Int)} {k0 : Int} {k : LinK}, (∀ ts k0, Bool.L.Typed S (k ts k0)) →
       Bool.L.Typed S (N.L.linK c a ts k0 k) := by
   induction ha with
@@ -338,7 +338,7 @@ theorem linK_typed (c : Int) {S : SortCtx} {a : N.L} (ha : N.L.Typed S a) :
   | cut => intro _ _ _ _; exact .cut
 
 /-- **`atom!` is typed** when its operands are. -/
-theorem linAtom_typed (s : Supply) (rel : LinRel) {S : SortCtx} {ops : List (Int × N.L)}
+theorem linAtom_typed (s : Supply) (rel : LinRel) {S : TypingCtx} {ops : List (Int × N.L)}
     (hops : ∀ p ∈ ops, N.L.Typed S p.2) (k : Int) : Bool.L.Typed S (linAtom s rel ops k) := by
   have : ∀ (ops : List (Int × N.L)), (∀ p ∈ ops, N.L.Typed S p.2) →
       ∀ {ts k0} {kk : LinK}, (∀ ts k0, Bool.L.Typed S (kk ts k0)) →
@@ -416,22 +416,22 @@ theorem linAtom_le (s : Supply) (rel : LinRel) {ops ops' : List (Int × N.L)} (h
 /-! ## The joint denotation (step C3d, part 2) -/
 
 /-- **The joint denotation**: `v` is an answer when some fuel `n` and some coherent valuation
-`σ`, sorted by `S`, give `semA σ (P n s₀) = value v`. Beside `answersRaw`, which reads atoms by the
+`σ`, well-typed in `S`, give `semA σ (P n s₀) = value v`. Beside `answersRaw`, which reads atoms by the
 binding-only `sem` (an atom guard cuts there); with atoms the denotation is this one. -/
 def answersA {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β] [Completes α β]
-    [SortedTerm α β] [BranchTerm α β] (S : SortCtx)
+    [TermTyping α β] [BranchTerm α β] (S : TypingCtx)
     (P : Program α) (v : β) : Prop :=
-  ∃ (n : Nat) (σ : Valuation), Coherent σ ∧ Sorted S σ ∧ BranchTerm.semA σ (P n Supply.root) = .value v
+  ∃ (n : Nat) (σ : Valuation), Coherent σ ∧ WellTypedValuation S σ ∧ BranchTerm.semA σ (P n Supply.root) = .value v
 
 /-- **The joint denotation by transport** (step N1): `v` is a joint answer of a program over a
 generated type exactly when it is the image of a joint answer of the reference program
 `toRef ∘ P`. -/
 theorem Transport.answersA_iff {α ρ β β' : Type} [NonDet α] [NonDet ρ] [Normalize ρ]
-    [Semantics ρ β'] [Agrees ρ β'] [Completes ρ β'] [SortedTerm ρ β'] [BranchTerm ρ β']
-    (I : RefIso α ρ) (V : ValIso β β') (H : RefHom α ρ I.toRefMaps) (S : SortCtx)
+    [Semantics ρ β'] [Agrees ρ β'] [Completes ρ β'] [TermTyping ρ β'] [BranchTerm ρ β']
+    (I : RefIso α ρ) (V : ValIso β β') (H : RefHom α ρ I.toRefMaps) (S : TypingCtx)
     (P : Program α) (v : β) :
     @answersA α β _ (Transport.normalize I.toRefMaps) (Transport.semantics I.toRefMaps V.fwd)
-        (Transport.agrees I V) (Transport.completes I V) (Transport.sortedTerm I V H)
+        (Transport.agrees I V) (Transport.completes I V) (Transport.termTyping I V H)
         (Transport.branchTerm I V H) S P v ↔
       ∃ v', answersA S (fun n s => I.toRef (P n s)) v' ∧ V.fwd v' = v := by
   constructor

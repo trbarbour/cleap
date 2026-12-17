@@ -9,7 +9,7 @@ doc/TASK-F1.md, K1, K2, K5, T6; doc/DESIGN.md L19, Q18.
 * `Derivation.mono`: a derivation at fuel `n` is a derivation at every larger fuel, for a
   refining program with a lawful probe (more fuel changes a probe only where it was `cut`,
   and a `cut` node has no children).
-* `Refining.searchOver_discovers`: **any** list of stages sorted by fuel covers every instance
+* `Refining.searchOver_discovers`: **any** list of stages well-typed in fuel covers every instance
   of a derivation of depth `d` at fuel `n`, once it contains a stage with fuel `≥ n` and
   nodes `≥ width A d`, where `A` bounds the branching above depth `d` at that stage's fuel.
   Either the run reaches that stage, which reports the derivation, or it stopped earlier at
@@ -96,7 +96,7 @@ theorem sem_of_derivation (P : Refining α) (hG : ∀ n, Completes.Good (P.run n
   rw [Agrees.agree hws hc hs (Completes.good_scoped (hG m)) he]
   exact hi
 
-/-- **Fair discovery over any stages.** For a good refining program and stages sorted by fuel,
+/-- **Fair discovery over any stages.** For a good refining program and stages well-typed in fuel,
 every instance of a derivation of depth `d` at fuel `n` is covered, once the list contains a
 stage with fuel at least `n` and nodes at least `width A d`, where `A` bounds the branching
 above depth `d` at that stage's fuel. -/

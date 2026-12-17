@@ -11,13 +11,13 @@ The coverage theorem of step R1 (`Refining.covers_iff`, K4) needs `Agrees`, `Com
 that have the per-node lemmas of `N.L` and `Bool.L` at every scope (`ScopedComplete`).
 
 **Tuples only (Y8).** The pair level of a good term has no holes: products are built by `mk`,
-selected by choices and guarded, but no variable has a product sort. Variables of product sort
-need the sorted model (`KicsLean/SortedSearch.lean`), because `DecisionMap.model` gives an open
+selected by choices and guarded, but no variable has a product type code. Variables of product type code
+need the well-typed model (`KicsLean/SortedSearch.lean`), because `DecisionMap.model` gives an open
 pair hole `app 0 []`, which is no pair (`SortedTests.freePair_untyped_fails`). Here every hole
 is a component's, and `has_instance` uses `DecisionMap.model` through the components'
 `model_instance`. For `N.L` and `Bool.L` components that is sound because constructor 0 of both
 is nullary: the coincidence REVIEW-24-36 §2 warns of. It holds for every pair of components
-whose undecided holes the untyped model can fill, and the sorted path does not depend on it.
+whose undecided holes the untyped model can fill, and the well-typed path does not depend on it.
 -/
 
 namespace KicsLean

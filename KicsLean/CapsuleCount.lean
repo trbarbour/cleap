@@ -263,7 +263,7 @@ theorem narrow_holeFree (i : ID) : N.L.NoVar (Bool.L.narrow i fun _ => N.L.zero)
 of every program definitionally equal to it. So the seal is the `count_gate` command, after a
 source check by a trusted metaprogram (M4), plus `#count_gate_audit`, which lists every other
 declaration that mentions `CountGate`. The preferred design (M5, L23) replaces that check by a kernel-checked
-provenance invariant once generated programs have a sort context (step P1). -/
+provenance invariant once generated programs have a typing context (step P1). -/
 structure CountGate {α : Type} [ApproxOrder α] [HoleFree α] (P : Refining α) : Prop where
   private mk ::
   /-- The necessary term-level condition (M6). -/

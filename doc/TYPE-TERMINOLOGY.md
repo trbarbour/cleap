@@ -2,6 +2,8 @@
 
 **Proposed change.** Use *type* for the classification of a logical variable, *type code* for its explicit representation and *universe* for Lean’s `Sort u`. This document specifies a future rename. It leaves the implementation and the decisions in [DESIGN.md](DESIGN.md) unchanged.
 
+**Status (17 December):** applied (TRACE §43). Module paths were kept; historical reports and reviews keep the old names.
+
 ## Why this matters
 
 Consider two logical variables, `x : Nat` and `y : Bool`. They have different types. The types themselves inhabit the same Lean universe, `Type` (also written `Sort 1`). Saying that the variables have “different sorts” invites the reader to compare universes.

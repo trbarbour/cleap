@@ -4,12 +4,12 @@ import KicsLean.SortedSearch
 # KicsLean.SortedTests: pair-typed variables and a nested product (step R2, Z14)
 
 doc/TASK-R2.md, R2.3, Z14. Concrete runs, checked by the kernel (`decide +kernel`), with their
-instances from the sorted instance theorem (Z13).
+instances from the well-typed instance theorem (Z13).
 
 * **Z14a, a free pair.** `p := free` at `N × N`. The run reports one answer, the open hole `p`.
   The untyped model `DecisionMap.model` of steps 2c–3i gives `p` the term `app 0 []`, which is
-  not a pair: under it the answer has **no** value (`freePair_untyped_fails`). The sorted model
-  gives `p` the witness `(0, 0)` (`freePair_sorted`). This is the per-type-witness gap of
+  not a pair: under it the answer has **no** value (`freePair_untyped_fails`). The well-typed model
+  gives `p` the witness `(0, 0)` (`freePair_wellTyped`). This is the per-type-witness gap of
   REVIEW-24-36 §2 in its smallest form: one variable, no alias.
 * **Z14b, a nested product with a repeated field.** `(p =:= (x, x)) &> (p, x)`, with `p` a pair
   and `x` a number. One answer, `((x, x), x)`; its map is compatible (Z13) and its instance is
@@ -27,7 +27,7 @@ open KicsLean
 open scoped KicsLean.Unverified
 
 /-- A constraint whose bindings the checker accepts is typed. -/
-theorem constraintOK_of_check {Γ : SortCtx} {bs : Binds}
+theorem constraintOK_of_check {Γ : TypingCtx} {bs : Binds}
     (h : (bs.all fun b => decisionOKB Γ b.1 b.2) = true) : ConstraintOK Γ (.bind bs) := by
   intro b hb
   simp only [List.all_eq_true] at h
@@ -36,13 +36,13 @@ theorem constraintOK_of_check {Γ : SortCtx} {bs : Binds}
 /-! ## Z14a: a free pair -/
 
 /-- The context: the root path `[]` is a pair of numbers. -/
-def Γp : SortCtx := fun p => if p = [] then some (.data (.prod .nat .nat)) else none
+def Γp : TypingCtx := fun p => if p = [] then some (.data (.prod .nat .nat)) else none
 
 /-- `p := free` at `N × N`. -/
 def freePair : Program (Pair.L N.L N.L) := fun _ s => free s
 
 theorem freePair_typed (n : Nat) :
-    SortedTerm.Typed Γp (freePair n Supply.root) :=
+    TermTyping.Typed Γp (freePair n Supply.root) :=
   Pair.L.Typed.hole (by decide)
 
 /-- The run: one answer, the open hole, under the empty map. -/
@@ -58,8 +58,8 @@ theorem freePair_untyped_fails :
       .fail := by
   decide +kernel
 
-/-- **Z14a.** The sorted model gives it the witness `(0, 0)`. -/
-theorem freePair_sorted :
+/-- **Z14a.** The well-typed model gives it the witness `(0, 0)`. -/
+theorem freePair_wellTyped :
     Semantics.sem (smodel Γp []) (Pair.L.hole (α := N.L) (β := N.L) (.prog [])) =
       .value (0, 0) := by
   decide +kernel
@@ -68,7 +68,7 @@ theorem freePair_sorted :
 theorem freePair_instances :
     ∀ a ∈ (searchAt freePair 1).answers, ∃ v, Coherent (smodel Γp a.map) ∧
       (smodel Γp a.map ⊨ a.map) ∧ Instance (smodel Γp a.map) a.value v :=
-  searchAt_has_instance_sorted freePair 1 _ (freePair_typed 1) (by
+  searchAt_has_instance_wellTyped freePair 1 _ (freePair_typed 1) (by
     intro a ha
     exact DecisionMap.wellScoped_sound (by revert a; decide +kernel))
 
@@ -80,7 +80,7 @@ def pId : ID := .prog [0]
 def xId : ID := .prog [1]
 
 /-- `p` is a pair of numbers, `x` a number. -/
-def Γn : SortCtx := fun p =>
+def Γn : TypingCtx := fun p =>
   if p = [0] then some (.data (.prod .nat .nat))
   else if p = [1] then some (.data .nat) else none
 
@@ -98,7 +98,7 @@ theorem nested_eq (n : Nat) :
     nested n Supply.root = .guard (.prog [2]) (.bind nestedBinds) (.mk (.hole pId) (.hole xId)) := by
   cases n <;> rfl
 
-theorem nested_typed (n : Nat) : SortedTerm.Typed Γn (nested n Supply.root) := by
+theorem nested_typed (n : Nat) : TermTyping.Typed Γn (nested n Supply.root) := by
   rw [nested_eq]
   exact Pair.L.Typed.guard (constraintOK_of_check (by decide))
     (.mk (Pair.L.Typed.hole (by decide)) (N.L.Typed.hole (by decide)))
@@ -122,7 +122,7 @@ theorem nested_maps :
 theorem nested_instances :
     ∀ a ∈ (searchAt nested 1).answers, ∃ v, Coherent (smodel Γn a.map) ∧
       (smodel Γn a.map ⊨ a.map) ∧ Instance (smodel Γn a.map) a.value v :=
-  searchAt_has_instance_sorted nested 1 _ (nested_typed 1) (by
+  searchAt_has_instance_wellTyped nested 1 _ (nested_typed 1) (by
     intro a ha
     apply DecisionMap.wellScoped_sound
     have := nested_maps
@@ -142,7 +142,7 @@ open SortCounterexample in
 def tx : Pair.L N.L (Pair.L N.L N.L) := .mk (.hole i) (.hole j)
 
 open SortCounterexample in
-theorem z14c_typed : SortedTerm.Typed Γx tx :=
+theorem z14c_typed : TermTyping.Typed Γx tx :=
   Pair.L.Typed.mk (N.L.Typed.hole (by decide)) (Pair.L.Typed.hole (by decide))
 
 open SortCounterexample in

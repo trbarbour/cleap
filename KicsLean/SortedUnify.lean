@@ -4,7 +4,7 @@ import KicsLean.Lifted
 /-!
 # KicsLean.SortedUnify: `=:=` of typed terms is typed (step N2d)
 
-doc/REVIEW-63-79.md §1 asks for evidence that a generated program uses its sort context
+doc/REVIEW-63-79.md §1 asks for evidence that a generated program uses its typing context
 correctly; doc/reports/REPORT-N2.md §4 and §6. The binding guard that unification emits is the
 one place where a typed program makes decisions of its own. This module proves that unifying
 two typed terms gives a typed `Bool.L`: every collected binding fits its ID (`BindOK`, Y3), so
@@ -18,11 +18,11 @@ are collected in continuation-passing style, so the statements carry a typed con
 namespace KicsLean
 
 /-- A continuation of unification that, given bindings that fit `Γ`, returns a typed result. -/
-def KTyped (Γ : SortCtx) (k : UnifyK) : Prop :=
+def KTyped (Γ : TypingCtx) (k : UnifyK) : Prop :=
   ∀ bs : Binds, (∀ b ∈ bs, BindOK Γ b) → Bool.L.Typed Γ (k bs)
 
 /-- The top continuation: the collected bindings become one typed guard. -/
-theorem unify.done_typed {Γ : SortCtx} (g : ID) : KTyped Γ (unify.done g) := by
+theorem unify.done_typed {Γ : TypingCtx} (g : ID) : KTyped Γ (unify.done g) := by
   intro bs hbs
   match bs, hbs with
   | [], _ => exact .true
@@ -30,8 +30,8 @@ theorem unify.done_typed {Γ : SortCtx} (g : ID) : KTyped Γ (unify.done g) := b
     exact .guard (fun x hx => hbs x (List.mem_reverse.mp hx)) .true
 
 /-- A constructor of `nat` fits a number ID. -/
-theorem ctorOK_nat {Γ : SortCtx} {i : ID} (hs : sortOf Γ i = some .nat) {k a : Nat}
-    (h : Srt.nat.ctors[k]? = some [] ∧ a = 0 ∨ Srt.nat.ctors[k]? = some [.nat] ∧ a = 1) :
+theorem ctorOK_nat {Γ : TypingCtx} {i : ID} (hs : typeCodeOf Γ i = some .nat) {k a : Nat}
+    (h : TypeCode.nat.ctors[k]? = some [] ∧ a = 0 ∨ TypeCode.nat.ctors[k]? = some [.nat] ∧ a = 1) :
     BindOK Γ (i, .ctor k a) := by
   show CtorOK Γ i k a
   unfold CtorOK
@@ -41,19 +41,19 @@ theorem ctorOK_nat {Γ : SortCtx} {i : ID} (hs : sortOf Γ i = some .nat) {k a :
   · exact ⟨[.nat], h, rfl⟩
 
 /-- A constructor of `bool` fits a Boolean ID. -/
-theorem ctorOK_bool {Γ : SortCtx} {i : ID} (hs : sortOf Γ i = some .bool) {k : Nat}
-    (h : Srt.bool.ctors[k]? = some []) : BindOK Γ (i, .ctor k 0) := by
+theorem ctorOK_bool {Γ : TypingCtx} {i : ID} (hs : typeCodeOf Γ i = some .bool) {k : Nat}
+    (h : TypeCode.bool.ctors[k]? = some []) : BindOK Γ (i, .ctor k 0) := by
   show CtorOK Γ i k 0
   unfold CtorOK
   rw [hs]
   exact ⟨[], h, rfl⟩
 
-/-- Two IDs of one sort may be aliased. -/
-theorem aliasOK_of {Γ : SortCtx} {i j : ID} {s : Srt} (hi : sortOf Γ i = some s)
-    (hj : sortOf Γ j = some s) : BindOK Γ (i, .alias j) :=
+/-- Two IDs of one type code may be aliased. -/
+theorem aliasOK_of {Γ : TypingCtx} {i j : ID} {s : TypeCode} (hi : typeCodeOf Γ i = some s)
+    (hj : typeCodeOf Γ j = some s) : BindOK Γ (i, .alias j) :=
   ⟨s, hi, hj⟩
 
-theorem cons_ok {Γ : SortCtx} {b : ID × Decision} {bs : Binds} (hb : BindOK Γ b)
+theorem cons_ok {Γ : TypingCtx} {b : ID × Decision} {bs : Binds} (hb : BindOK Γ b)
     (hbs : ∀ x ∈ bs, BindOK Γ x) : ∀ x ∈ b :: bs, BindOK Γ x := by
   intro x hx
   cases hx with
@@ -62,15 +62,15 @@ theorem cons_ok {Γ : SortCtx} {b : ID × Decision} {bs : Binds} (hb : BindOK Γ
 
 namespace N.L
 
-theorem bindK_typed {Γ : SortCtx} {k : UnifyK} (hk : KTyped Γ k) :
-    ∀ {b : N.L}, N.L.Typed Γ b → ∀ {i : ID}, sortOf Γ i = some .nat → ∀ {bs : Binds},
+theorem bindK_typed {Γ : TypingCtx} {k : UnifyK} (hk : KTyped Γ k) :
+    ∀ {b : N.L}, N.L.Typed Γ b → ∀ {i : ID}, typeCodeOf Γ i = some .nat → ∀ {bs : Binds},
       (∀ x ∈ bs, BindOK Γ x) → Bool.L.Typed Γ (bindK i b bs k) := by
   intro b hb
   induction hb with
   | zero => intro i hi bs hbs; exact hk _ (cons_ok (ctorOK_nat hi (.inl ⟨rfl, rfl⟩)) hbs)
   | succ _ ih =>
     intro i hi bs hbs
-    exact ih (i := i.child 0) (by show (sortOf Γ i).bind (·.field 0) = _; rw [hi]; rfl)
+    exact ih (i := i.child 0) (by show (typeCodeOf Γ i).bind (·.field 0) = _; rw [hi]; rfl)
       (cons_ok (ctorOK_nat hi (.inr ⟨rfl, rfl⟩)) hbs)
   | choice hok _ ih => intro i hi bs hbs; exact .choice hok fun q => ih q hi hbs
   | fail => intro _ _ _ _; exact .fail
@@ -83,7 +83,7 @@ theorem bindK_typed {Γ : SortCtx} {k : UnifyK} (hk : KTyped Γ k) :
   | guard hc _ ih => intro i hi bs hbs; exact .guard hc (ih hi hbs)
   | cut => intro _ _ _ _; exact .cut
 
-theorem unifyZero_typed {Γ : SortCtx} {k : UnifyK} (hk : KTyped Γ k) :
+theorem unifyZero_typed {Γ : TypingCtx} {k : UnifyK} (hk : KTyped Γ k) :
     ∀ {b : N.L}, N.L.Typed Γ b → ∀ {bs : Binds}, (∀ x ∈ bs, BindOK Γ x) →
       Bool.L.Typed Γ (unifyZero b bs k) := by
   intro b hb
@@ -96,7 +96,7 @@ theorem unifyZero_typed {Γ : SortCtx} {k : UnifyK} (hk : KTyped Γ k) :
   | guard hc _ ih => intro bs hbs; exact .guard hc (ih hbs)
   | cut => intro _ _; exact .cut
 
-theorem unifySucc_typed {Γ : SortCtx} {k : UnifyK} (hk : KTyped Γ k)
+theorem unifySucc_typed {Γ : TypingCtx} {k : UnifyK} (hk : KTyped Γ k)
     {rec : N.L → Binds → UnifyK → Bool.L} {a : N.L}
     (hrec : ∀ {b : N.L}, N.L.Typed Γ b → ∀ {bs : Binds}, (∀ x ∈ bs, BindOK Γ x) →
       Bool.L.Typed Γ (rec b bs k)) (ha : N.L.Typed Γ a) :
@@ -112,7 +112,7 @@ theorem unifySucc_typed {Γ : SortCtx} {k : UnifyK} (hk : KTyped Γ k)
   | guard hc _ ih => intro bs hbs; exact .guard hc (ih hbs)
   | cut => intro _ _; exact .cut
 
-theorem unifyK_typed {Γ : SortCtx} :
+theorem unifyK_typed {Γ : TypingCtx} :
     ∀ {a : N.L}, N.L.Typed Γ a → ∀ {b : N.L}, N.L.Typed Γ b → ∀ {k : UnifyK}, KTyped Γ k →
       ∀ {bs : Binds}, (∀ x ∈ bs, BindOK Γ x) → Bool.L.Typed Γ (unifyK a b bs k) := by
   intro a ha
@@ -128,7 +128,7 @@ theorem unifyK_typed {Γ : SortCtx} :
   | cut => intro _ _ _ _ _ _; exact .cut
 
 /-- **`=:=` of typed numbers is typed.** -/
-theorem unify_typed {Γ : SortCtx} (s : Supply) {a b : N.L} (ha : N.L.Typed Γ a)
+theorem unify_typed {Γ : TypingCtx} (s : Supply) {a b : N.L} (ha : N.L.Typed Γ a)
     (hb : N.L.Typed Γ b) : Bool.L.Typed Γ (unify s a b) :=
   unifyK_typed ha hb (unify.done_typed _) (fun _ h => nomatch h)
 
@@ -136,8 +136,8 @@ end N.L
 
 namespace Bool.L
 
-theorem bindK_typed {Γ : SortCtx} {k : UnifyK} (hk : KTyped Γ k) :
-    ∀ {b : Bool.L}, Bool.L.Typed Γ b → ∀ {i : ID}, sortOf Γ i = some .bool → ∀ {bs : Binds},
+theorem bindK_typed {Γ : TypingCtx} {k : UnifyK} (hk : KTyped Γ k) :
+    ∀ {b : Bool.L}, Bool.L.Typed Γ b → ∀ {i : ID}, typeCodeOf Γ i = some .bool → ∀ {bs : Binds},
       (∀ x ∈ bs, BindOK Γ x) → Bool.L.Typed Γ (bindK i b bs k) := by
   intro b hb
   induction hb with
@@ -154,8 +154,8 @@ theorem bindK_typed {Γ : SortCtx} {k : UnifyK} (hk : KTyped Γ k) :
   | guard hc _ ih => intro i hi bs hbs; exact .guard hc (ih hi hbs)
   | cut => intro _ _ _ _; exact .cut
 
-theorem unifyConst_typed {Γ : SortCtx} {k : UnifyK} (hk : KTyped Γ k) {c : Nat}
-    (hc : Srt.bool.ctors[c]? = some []) :
+theorem unifyConst_typed {Γ : TypingCtx} {k : UnifyK} (hk : KTyped Γ k) {c : Nat}
+    (hc : TypeCode.bool.ctors[c]? = some []) :
     ∀ {b : Bool.L}, Bool.L.Typed Γ b → ∀ {bs : Binds}, (∀ x ∈ bs, BindOK Γ x) →
       Bool.L.Typed Γ (unifyConst c b bs k) := by
   intro b hb
@@ -178,7 +178,7 @@ theorem unifyConst_typed {Γ : SortCtx} {k : UnifyK} (hk : KTyped Γ k) {c : Nat
   | guard hc' _ ih => intro bs hbs; exact .guard hc' (ih hbs)
   | cut => intro _ _; exact .cut
 
-theorem unifyK_typed {Γ : SortCtx} :
+theorem unifyK_typed {Γ : TypingCtx} :
     ∀ {a : Bool.L}, Bool.L.Typed Γ a → ∀ {b : Bool.L}, Bool.L.Typed Γ b → ∀ {k : UnifyK},
       KTyped Γ k → ∀ {bs : Binds}, (∀ x ∈ bs, BindOK Γ x) →
       Bool.L.Typed Γ (unifyK a b bs k) := by
@@ -193,7 +193,7 @@ theorem unifyK_typed {Γ : SortCtx} :
   | cut => intro _ _ _ _ _ _; exact .cut
 
 /-- **`=:=` of typed Booleans is typed.** -/
-theorem unify_typed {Γ : SortCtx} (s : Supply) {a b : Bool.L} (ha : Bool.L.Typed Γ a)
+theorem unify_typed {Γ : TypingCtx} (s : Supply) {a b : Bool.L} (ha : Bool.L.Typed Γ a)
     (hb : Bool.L.Typed Γ b) : Bool.L.Typed Γ (unify s a b) :=
   unifyK_typed ha hb (unify.done_typed _) (fun _ h => nomatch h)
 
@@ -202,7 +202,7 @@ end Bool.L
 /-! ## `ensure` (`b &> x`) -/
 
 /-- Narrowing a Boolean hole is a typed choice. -/
-theorem choiceOK_bool {Γ : SortCtx} {i : ID} (hi : sortOf Γ i = some .bool) :
+theorem choiceOK_bool {Γ : TypingCtx} {i : ID} (hi : typeCodeOf Γ i = some .bool) :
     ChoiceOK Γ i [0, 0] := by
   intro k a h
   show CtorOK Γ i k a
@@ -212,7 +212,7 @@ theorem choiceOK_bool {Γ : SortCtx} {i : ID} (hi : sortOf Γ i = some .bool) :
   | 0, h => cases h; exact ⟨[], rfl, rfl⟩
   | 1, h => cases h; exact ⟨[], rfl, rfl⟩
 
-theorem N.L.ensureG_typed {Γ : SortCtx} {x : N.L} {k : Bool.L → N.L} (hx : N.L.Typed Γ x)
+theorem N.L.ensureG_typed {Γ : TypingCtx} {x : N.L} {k : Bool.L → N.L} (hx : N.L.Typed Γ x)
     (hk : ∀ {b : Bool.L}, Bool.L.Typed Γ b → N.L.Typed Γ (k b)) :
     ∀ {b : Bool.L}, Bool.L.Typed Γ b → N.L.Typed Γ (ensure.G x k b) := by
   intro b hb
@@ -231,7 +231,7 @@ theorem N.L.ensureG_typed {Γ : SortCtx} {x : N.L} {k : Bool.L → N.L} (hx : N.
   | cut => exact .cut
 
 /-- **`b &> x` of a typed condition and a typed number is typed**, at every fuel. -/
-theorem N.L.ensureL_typed {Γ : SortCtx} {x : N.L} (hx : N.L.Typed Γ x) :
+theorem N.L.ensureL_typed {Γ : TypingCtx} {x : N.L} (hx : N.L.Typed Γ x) :
     ∀ (n : Nat) {b : Bool.L}, Bool.L.Typed Γ b → N.L.Typed Γ (ensure.L n b x)
   | 0, _, hb => N.L.ensureG_typed hx (fun _ => .cut) hb
   | n + 1, _, hb => N.L.ensureG_typed hx (fun hb' => N.L.ensureL_typed hx n hb') hb

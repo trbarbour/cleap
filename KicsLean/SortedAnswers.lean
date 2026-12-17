@@ -3,22 +3,22 @@ import KicsLean.Equality
 import KicsLean.Answers
 
 /-!
-# KicsLean.SortedAnswers: sorted and raw answers agree on typed programs (steps N2a, N2c)
+# KicsLean.SortedAnswers: well-typed and raw answers agree on typed programs (steps N2a, N2c)
 
 doc/REVIEW-63-79.md §1, doc/reports/REPORT-N2.md. The public meaning of a typed query,
-`answers S P v` (`KicsLean.Answers`), ranges over valuations that are **coherent and sorted** by
+`answers S P v` (`KicsLean.Answers`), ranges over valuations that are **coherent and well-typed** by
 the query's context. This module relates it to the raw relation `answersRaw`:
 
-* `answersA` is the sorted existential at the joint meaning (`answersA_iff_with`, `Iff.rfl`).
+* `answersA` is the well-typed existential at the joint meaning (`answersA_iff_with`, `Iff.rfl`).
 * **Conservation.** For a context whose data roots are numbers or Booleans (`FlatCtx`), the
-  *repair* `repairV S σ` of a coherent valuation is coherent and sorted (`coherent_repairV`,
-  `sorted_repairV`), and every typed reference term keeps its binding value under it
+  *repair* `repairV S σ` of a coherent valuation is coherent and well-typed (`coherent_repairV`,
+  `wellTypedValuation_repairV`), and every typed reference term keeps its binding value under it
   (`N.L.sem_repair`, `Bool.L.sem_repair`). So a typed program has the same answers under the
   two relations (`answers_iff_raw`). The repair keeps a legal constructor head and repairs
-  its fields; a malformed head becomes the sort's witness. It is one function of (sort, tree),
-  so an alias between two IDs of one sort survives it. A generated type conserves by
+  its fields; a malformed head becomes the type code's witness. It is one function of (type code, tree),
+  so an alias between two IDs of one type code survives it. A generated type conserves by
   transport (`Transport.conserves`).
-* Without atom guards the sorted and joint relations agree (`N.L.answers_iff_answersA`).
+* Without atom guards the well-typed and joint relations agree (`N.L.answers_iff_answersA`).
 
 Products are outside `FlatCtx`: a malformed pair head forces the witness, whose children
 disagree with the independently repaired child IDs (REPORT-N2, open).
@@ -30,24 +30,24 @@ namespace KicsLean
 
 `answersWith`, `answers` and `answers.raw` are in `KicsLean.Answers`. -/
 
-/-- The joint relation is the sorted existential at the joint meaning. -/
+/-- The joint relation is the well-typed existential at the joint meaning. -/
 theorem answersA_iff_with {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β]
-    [Completes α β] [SortedTerm α β] [BranchTerm α β] (S : SortCtx) (P : Program α) (v : β) :
+    [Completes α β] [TermTyping α β] [BranchTerm α β] (S : TypingCtx) (P : Program α) (v : β) :
     answersA S P v ↔ answersWith BranchTerm.semA S P v := Iff.rfl
 
 /-! ## Contexts of numbers and Booleans -/
 
-/-- No data root of `S` is a product: every sorted ID is a number or a Boolean. -/
-def FlatCtx (S : SortCtx) : Prop := ∀ (p : Path) (a b : Srt), S p ≠ some (.data (.prod a b))
+/-- No data root of `S` is a product: every typed ID is a number or a Boolean. -/
+def FlatCtx (S : TypingCtx) : Prop := ∀ (p : Path) (a b : TypeCode), S p ≠ some (.data (.prod a b))
 
-/-- A sort that is a number or a Boolean. -/
-def Srt.Flat (s : Srt) : Prop := s = .nat ∨ s = .bool
+/-- A type code that is a number or a Boolean. -/
+def TypeCode.Flat (s : TypeCode) : Prop := s = .nat ∨ s = .bool
 
-theorem sortOf_flat {S : SortCtx} (hF : FlatCtx S) :
-    ∀ {i : ID} {s : Srt}, sortOf S i = some s → s.Flat
+theorem typeCodeOf_flat {S : TypingCtx} (hF : FlatCtx S) :
+    ∀ {i : ID} {s : TypeCode}, typeCodeOf S i = some s → s.Flat
   | .prog p, s, h => by
     have hd : S p = some (.data s) := by
-      revert h; simp only [sortOf]; split
+      revert h; simp only [typeCodeOf]; split
       · intro h; cases h; assumption
       · intro h; cases h
     cases s with
@@ -55,12 +55,12 @@ theorem sortOf_flat {S : SortCtx} (hF : FlatCtx S) :
     | bool => exact .inr rfl
     | prod a b => exact absurd hd (hF p a b)
   | .arg t i, s, h => by
-    rw [sortOf_arg] at h
-    cases hi : sortOf S i with
+    rw [typeCodeOf_arg] at h
+    cases hi : typeCodeOf S i with
     | none => rw [hi] at h; cases h
     | some s0 =>
       rw [hi] at h
-      rcases sortOf_flat hF hi with rfl | rfl
+      rcases typeCodeOf_flat hF hi with rfl | rfl
       · cases t with
         | zero => cases h; exact .inl rfl
         | succ t => cases h
@@ -68,7 +68,7 @@ theorem sortOf_flat {S : SortCtx} (hF : FlatCtx S) :
 
 /-! ## The repair -/
 
-/-- Repair a tree at sort `nat`: legal heads kept, fields repaired, anything else zero. -/
+/-- Repair a tree at type code `nat`: legal heads kept, fields repaired, anything else zero. -/
 def repairNat : GTerm → GTerm
   | .app 0 [] => .app 0 []
   | .app 1 [g] => .app 1 [repairNat g]
@@ -77,7 +77,7 @@ def repairNat : GTerm → GTerm
   | .app 1 (_ :: _ :: _) => .app 0 []
   | .app (_ + 2) _ => .app 0 []
 
-/-- Repair a tree at sort `bool`: legal heads kept, anything else `false`. -/
+/-- Repair a tree at type code `bool`: legal heads kept, anything else `false`. -/
 def repairBool : GTerm → GTerm
   | .app 0 [] => .app 0 []
   | .app 1 [] => .app 1 []
@@ -85,28 +85,28 @@ def repairBool : GTerm → GTerm
   | .app 1 (_ :: _) => .app 0 []
   | .app (_ + 2) _ => .app 0 []
 
-/-- Repair a tree at a sort. A product becomes its witness (outside `FlatCtx`). -/
-def Srt.repair : Srt → GTerm → GTerm
+/-- Repair a tree at a type code. A product becomes its witness (outside `FlatCtx`). -/
+def TypeCode.repair : TypeCode → GTerm → GTerm
   | .nat => repairNat
   | .bool => repairBool
-  | .prod a b => fun _ => (Srt.prod a b).witness
+  | .prod a b => fun _ => (TypeCode.prod a b).witness
 
-/-- **The repaired valuation**: each sorted ID repaired at its sort, the others unchanged. -/
-def repairV (S : SortCtx) (σ : Valuation) : Valuation := fun i =>
-  match sortOf S i with
+/-- **The repaired valuation**: each typed ID repaired at its type code, the others unchanged. -/
+def repairV (S : TypingCtx) (σ : Valuation) : Valuation := fun i =>
+  match typeCodeOf S i with
   | some s => s.repair (σ i)
   | none => σ i
 
-theorem repairV_some {S : SortCtx} {σ : Valuation} {i : ID} {s : Srt} (h : sortOf S i = some s) :
+theorem repairV_some {S : TypingCtx} {σ : Valuation} {i : ID} {s : TypeCode} (h : typeCodeOf S i = some s) :
     repairV S σ i = s.repair (σ i) := by
-  show (match sortOf S i with
+  show (match typeCodeOf S i with
     | some s => s.repair (σ i)
     | none => σ i) = _
   rw [h]
 
-theorem repairV_none {S : SortCtx} {σ : Valuation} {i : ID} (h : sortOf S i = none) :
+theorem repairV_none {S : TypingCtx} {σ : Valuation} {i : ID} (h : typeCodeOf S i = none) :
     repairV S σ i = σ i := by
-  show (match sortOf S i with
+  show (match typeCodeOf S i with
     | some s => s.repair (σ i)
     | none => σ i) = _
   rw [h]
@@ -128,60 +128,60 @@ theorem repairBool_arity : ∀ g : GTerm, (repairBool g).arity = 0
   | .app 1 (_ :: _) => rfl
   | .app (_ + 2) _ => rfl
 
-theorem hasSort_repairNat : ∀ g : GTerm, hasSort .nat (repairNat g) = true
+theorem matchesTypeCode_repairNat : ∀ g : GTerm, matchesTypeCode .nat (repairNat g) = true
   | .app 0 [] => rfl
-  | .app 1 [g] => hasSort_repairNat g
+  | .app 1 [g] => matchesTypeCode_repairNat g
   | .app 0 (_ :: _) => rfl
   | .app 1 [] => rfl
   | .app 1 (_ :: _ :: _) => rfl
   | .app (_ + 2) _ => rfl
 
-theorem hasSort_repairBool : ∀ g : GTerm, hasSort .bool (repairBool g) = true
+theorem matchesTypeCode_repairBool : ∀ g : GTerm, matchesTypeCode .bool (repairBool g) = true
   | .app 0 [] => rfl
   | .app 1 [] => rfl
   | .app 0 (_ :: _) => rfl
   | .app 1 (_ :: _) => rfl
   | .app (_ + 2) _ => rfl
 
-/-- **The repair is sorted.** -/
-theorem sorted_repairV {S : SortCtx} (hF : FlatCtx S) (σ : Valuation) : Sorted S (repairV S σ) := by
+/-- **The repair is well-typed.** -/
+theorem wellTypedValuation_repairV {S : TypingCtx} (hF : FlatCtx S) (σ : Valuation) : WellTypedValuation S (repairV S σ) := by
   intro i s h
   rw [repairV_some h]
-  rcases sortOf_flat hF h with rfl | rfl
-  · exact hasSort_repairNat _
-  · exact hasSort_repairBool _
+  rcases typeCodeOf_flat hF h with rfl | rfl
+  · exact matchesTypeCode_repairNat _
+  · exact matchesTypeCode_repairBool _
 
 /-- **The repair is coherent.** A number's successor head keeps its field, which coherence of
-`σ` makes the child ID, repaired at the field's sort; unsorted IDs have unsorted children. -/
-theorem coherent_repairV {S : SortCtx} (hF : FlatCtx S) {σ : Valuation} (hσ : Coherent σ) :
+`σ` makes the child ID, repaired at the field's type code; IDs with no type code have children with none. -/
+theorem coherent_repairV {S : TypingCtx} (hF : FlatCtx S) {σ : Valuation} (hσ : Coherent σ) :
     Coherent (repairV S σ) := by
   intro i t ht
-  cases hs : sortOf S i with
+  cases hs : typeCodeOf S i with
   | none =>
-    have hc : sortOf S (.arg t i) = none := by rw [sortOf_arg, hs]; rfl
+    have hc : typeCodeOf S (.arg t i) = none := by rw [typeCodeOf_arg, hs]; rfl
     have ht' : t < (σ i).arity := by rw [repairV_none hs] at ht; exact ht
     simp only [repairV_none hs, repairV_none hc]
     exact hσ i t ht'
   | some s =>
-    rcases sortOf_flat hF hs with rfl | rfl
+    rcases typeCodeOf_flat hF hs with rfl | rfl
     · rcases repairNat_cases (σ i) with e | ⟨g, hg, e⟩
-      · simp only [repairV_some hs, Srt.repair, e, GTerm.arity_app] at ht
+      · simp only [repairV_some hs, TypeCode.repair, e, GTerm.arity_app] at ht
         exact absurd ht (by simp)
       · have ht0 : t = 0 := by
           rw [repairV_some hs] at ht
-          simp only [Srt.repair, e, GTerm.arity_app, List.length_singleton] at ht
+          simp only [TypeCode.repair, e, GTerm.arity_app, List.length_singleton] at ht
           omega
         subst ht0
-        have hc : sortOf S (.arg 0 i) = some .nat := by rw [sortOf_arg, hs]; rfl
+        have hc : typeCodeOf S (.arg 0 i) = some .nat := by rw [typeCodeOf_arg, hs]; rfl
         have hchild : σ (.arg 0 i) = g := by
           have := hσ i 0 (by rw [hg]; exact Nat.zero_lt_one)
           simp only [hg] at this
           exact this.symm
         rw [repairV_some hc, hchild]
-        simp only [repairV_some hs, Srt.repair, e]
+        simp only [repairV_some hs, TypeCode.repair, e]
         rfl
     · rw [repairV_some hs] at ht
-      simp only [Srt.repair, repairBool_arity] at ht
+      simp only [TypeCode.repair, repairBool_arity] at ht
       exact absurd ht (Nat.not_lt_zero _)
 
 /-! ## What the repair keeps -/
@@ -209,8 +209,8 @@ theorem repairBool_of_decode : ∀ {g : GTerm} {v : Bool}, Bool.L.decode g = som
   | .app 1 (_ :: _), _, h => nomatch h
   | .app (_ + 2) _, _, h => nomatch h
 
-/-- A legal constructor head survives the repair at a flat sort. -/
-theorem repair_ctorIs {s : Srt} (hs : s.Flat) {k a : Nat}
+/-- A legal constructor head survives the repair at a flat type code. -/
+theorem repair_ctorIs {s : TypeCode} (hs : s.Flat) {k a : Nat}
     (hok : ∃ fs, s.ctors[k]? = some fs ∧ fs.length = a) {g : GTerm} (h : g.ctorIs k a = true) :
     (s.repair g).ctorIs k a = true := by
   obtain ⟨as, rfl, rfl⟩ := GTerm.ctorIs_iff.mp h
@@ -224,18 +224,18 @@ theorem repair_ctorIs {s : Srt} (hs : s.Flat) {k a : Nat}
     | 1, [], _, _ => rfl
 
 /-- A constructor test that fits its ID survives the repair. -/
-theorem ctorIs_repairV {S : SortCtx} (hF : FlatCtx S) {σ : Valuation} {i : ID} {k a : Nat}
+theorem ctorIs_repairV {S : TypingCtx} (hF : FlatCtx S) {σ : Valuation} {i : ID} {k a : Nat}
     (hok : CtorOK S i k a) (h : (σ i).ctorIs k a = true) : (repairV S σ i).ctorIs k a = true := by
   unfold CtorOK at hok
-  cases hs : sortOf S i with
+  cases hs : typeCodeOf S i with
   | none => rw [repairV_none hs]; exact h
   | some s =>
     rw [hs] at hok
     rw [repairV_some hs]
-    exact repair_ctorIs (sortOf_flat hF hs) hok h
+    exact repair_ctorIs (typeCodeOf_flat hF hs) hok h
 
 /-- A choice that fits its ID chooses the same branch under the repair. -/
-theorem choose_repairV {S : SortCtx} (hF : FlatCtx S) {σ : Valuation} {i : ID} {ars : List Nat}
+theorem choose_repairV {S : TypingCtx} (hF : FlatCtx S) {σ : Valuation} {i : ID} {ars : List Nat}
     (hok : ChoiceOK S i ars) {k : Nat} (h : choose σ i ars = some k) :
     choose (repairV S σ) i ars = some k := by
   unfold choose at h ⊢
@@ -252,7 +252,7 @@ theorem choose_repairV {S : SortCtx} (hF : FlatCtx S) {σ : Valuation} {i : ID} 
   · rw [if_neg hc] at h; cases h
 
 /-- A binding that fits its IDs holds under the repair when it holds. -/
-theorem holds_repairV {S : SortCtx} (hF : FlatCtx S) {σ : Valuation} {i : ID} {d : Decision}
+theorem holds_repairV {S : TypingCtx} (hF : FlatCtx S) {σ : Valuation} {i : ID} {d : Decision}
     (hok : DecisionOK S i d) (h : d.holds σ i = true) : d.holds (repairV S σ) i = true := by
   cases d with
   | ctor k a => exact ctorIs_repairV hF hok h
@@ -263,7 +263,7 @@ theorem holds_repairV {S : SortCtx} (hF : FlatCtx S) {σ : Valuation} {i : ID} {
     rw [repairV_some hi, repairV_some hj, e]
     exact decide_eq_true rfl
 
-theorem satB_repairV {S : SortCtx} (hF : FlatCtx S) {σ : Valuation} :
+theorem satB_repairV {S : TypingCtx} (hF : FlatCtx S) {σ : Valuation} :
     ∀ {bs : List (ID × Decision)}, (∀ b ∈ bs, BindOK S b) → satB σ bs = true →
       satB (repairV S σ) bs = true
   | [], _, _ => rfl
@@ -276,7 +276,7 @@ theorem satB_repairV {S : SortCtx} (hF : FlatCtx S) {σ : Valuation} :
     exact ⟨hb, ht⟩
 
 /-- A typed guard that lets a value through under `σ` lets it through under the repair. -/
-theorem gate_repairV {β : Type} {S : SortCtx} (hF : FlatCtx S) {σ : Valuation} {c : Constraint}
+theorem gate_repairV {β : Type} {S : TypingCtx} (hF : FlatCtx S) {σ : Valuation} {c : Constraint}
     (hc : ConstraintOK S c) {s s' : Sem β} {v : β} (hs : s = .value v → s' = .value v)
     (h : c.gate σ s = .value v) : c.gate (repairV S σ) s' = .value v := by
   cases c with
@@ -293,7 +293,7 @@ theorem gate_repairV {β : Type} {S : SortCtx} (hF : FlatCtx S) {σ : Valuation}
 /-! ## Conservation for the reference types -/
 
 /-- **Conservation for `N.L`.** A typed term keeps its binding value under the repair. -/
-theorem N.L.sem_repair {S : SortCtx} (hF : FlatCtx S) (σ : Valuation) :
+theorem N.L.sem_repair {S : TypingCtx} (hF : FlatCtx S) (σ : Valuation) :
     ∀ {t : N.L}, N.L.Typed S t → ∀ {v : Nat}, N.L.sem σ t = .value v →
       N.L.sem (repairV S σ) t = .value v
   | _, .zero, _, h => h
@@ -329,7 +329,7 @@ theorem N.L.sem_repair {S : SortCtx} (hF : FlatCtx S) (σ : Valuation) :
   | _, .cut, _, h => by cases h
 
 /-- **Conservation for `Bool.L`.** -/
-theorem Bool.L.sem_repair {S : SortCtx} (hF : FlatCtx S) (σ : Valuation) :
+theorem Bool.L.sem_repair {S : TypingCtx} (hF : FlatCtx S) (σ : Valuation) :
     ∀ {t : Bool.L}, Bool.L.Typed S t → ∀ {v : Bool}, Bool.L.sem σ t = .value v →
       Bool.L.sem (repairV S σ) t = .value v
   | _, .false, _, h => h
@@ -360,55 +360,55 @@ theorem Bool.L.sem_repair {S : SortCtx} (hF : FlatCtx S) (σ : Valuation) :
 
 /-! ## The generic statement -/
 
-/-- **Conservation** for a sorted type: a typed term keeps its binding value under the repair
+/-- **Conservation** for a typed family: a typed term keeps its binding value under the repair
 of a coherent valuation, for a context of numbers and Booleans. -/
 class Conserves (α : Type) (β : outParam Type) [NonDet α] [Normalize α] [Semantics α β]
-    [SortedTerm α β] : Prop where
-  sem_repair : ∀ {S : SortCtx} {σ : Valuation} {t : α} {v : β}, FlatCtx S →
-    SortedTerm.Typed S t → Semantics.sem σ t = .value v → Semantics.sem (repairV S σ) t = .value v
+    [TermTyping α β] : Prop where
+  sem_repair : ∀ {S : TypingCtx} {σ : Valuation} {t : α} {v : β}, FlatCtx S →
+    TermTyping.Typed S t → Semantics.sem σ t = .value v → Semantics.sem (repairV S σ) t = .value v
 
 instance : Conserves N.L Nat := ⟨fun hF ht h => N.L.sem_repair hF _ ht h⟩
 
 instance : Conserves Bool.L Bool := ⟨fun hF ht h => Bool.L.sem_repair hF _ ht h⟩
 
 /-- **`Conserves` by transport** (a generated type, through its isomorphism with a reference
-type that conserves). The sorted relation reads the image, so the reference's repair serves. -/
+type that conserves). The well-typed relation reads the image, so the reference's repair serves. -/
 def Transport.conserves {α ρ β β' : Type} [NonDet α] [NonDet ρ] [Normalize ρ] [Semantics ρ β']
-    [SortedTerm ρ β'] [Conserves ρ β'] (I : RefIso α ρ) (V : ValIso β β')
+    [TermTyping ρ β'] [Conserves ρ β'] (I : RefIso α ρ) (V : ValIso β β')
     (H : RefHom α ρ I.toRefMaps) :
     @Conserves α β _ (Transport.normalize I.toRefMaps) (Transport.semantics I.toRefMaps V.fwd)
-      (Transport.sortedTerm I V H) :=
+      (Transport.termTyping I V H) :=
   @Conserves.mk α β _ (Transport.normalize I.toRefMaps) (Transport.semantics I.toRefMaps V.fwd)
-    (Transport.sortedTerm I V H) (fun {S σ t v} hF ht h => by
+    (Transport.termTyping I V H) (fun {S σ t v} hF ht h => by
       show (Semantics.sem (repairV S σ) (I.toRef t)).map V.fwd = .value v
       have h' : (Semantics.sem σ (I.toRef t)).map V.fwd = .value v := h
       cases hs : Semantics.sem σ (I.toRef t) with
       | value w =>
         rw [hs] at h'
-        rw [Conserves.sem_repair (α := ρ) hF (show SortedTerm.Typed S (I.toRef t) from ht) hs]
+        rw [Conserves.sem_repair (α := ρ) hF (show TermTyping.Typed S (I.toRef t) from ht) hs]
         exact h'
       | _ => rw [hs] at h'; cases h')
 
 section Generic
 
-variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [SortedTerm α β] [Conserves α β]
+variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [TermTyping α β] [Conserves α β]
 
-/-- **Conservation, per fuel.** A coherent success of a typed run has a coherent sorted success
+/-- **Conservation, per fuel.** A coherent success of a typed run has a coherent well-typed success
 for the same value at the same fuel. -/
-theorem sorted_success {S : SortCtx} (hF : FlatCtx S) {t : α} (ht : SortedTerm.Typed S t)
+theorem wellTyped_success {S : TypingCtx} (hF : FlatCtx S) {t : α} (ht : TermTyping.Typed S t)
     {σ : Valuation} (hσ : Coherent σ) {v : β} (h : Semantics.sem σ t = .value v) :
-    ∃ σ', Coherent σ' ∧ Sorted S σ' ∧ Semantics.sem σ' t = .value v :=
-  ⟨repairV S σ, coherent_repairV hF hσ, sorted_repairV hF σ, Conserves.sem_repair hF ht h⟩
+    ∃ σ', Coherent σ' ∧ WellTypedValuation S σ' ∧ Semantics.sem σ' t = .value v :=
+  ⟨repairV S σ, coherent_repairV hF hσ, wellTypedValuation_repairV hF σ, Conserves.sem_repair hF ht h⟩
 
 /-- **N2 conservation.** For a program typed at every fuel under a context of numbers and
-Booleans, the sorted and the raw binding relations agree. -/
-theorem answers_iff_raw {S : SortCtx} (hF : FlatCtx S) {P : Program α}
-    (hT : ∀ n, SortedTerm.Typed S (P n Supply.root)) (v : β) :
+Booleans, the well-typed and the raw binding relations agree. -/
+theorem answers_iff_raw {S : TypingCtx} (hF : FlatCtx S) {P : Program α}
+    (hT : ∀ n, TermTyping.Typed S (P n Supply.root)) (v : β) :
     answers S P v ↔ answersRaw P v := by
   constructor
   · exact answers.raw
   · rintro ⟨n, σ, hσ, h⟩
-    obtain ⟨σ', hc, hs, h'⟩ := sorted_success hF (hT n) hσ h
+    obtain ⟨σ', hc, hs, h'⟩ := wellTyped_success hF (hT n) hσ h
     exact ⟨n, σ', hc, hs, h'⟩
 
 end Generic
@@ -416,8 +416,8 @@ end Generic
 /-! ## Agreement with the joint relation on atom-free programs -/
 
 /-- Without atom guards the binding and joint meanings coincide (`N.L.noAtom_semA`), so the
-sorted relation is the joint one. -/
-theorem N.L.answers_iff_answersA {S : SortCtx} {P : Program N.L}
+well-typed relation is the joint one. -/
+theorem N.L.answers_iff_answersA {S : TypingCtx} {P : Program N.L}
     (h : ∀ n, N.L.NoAtom (P n Supply.root)) (v : Nat) : answers S P v ↔ answersA S P v := by
   constructor
   · rintro ⟨n, σ, hc, hs, hv⟩
@@ -426,7 +426,7 @@ theorem N.L.answers_iff_answersA {S : SortCtx} {P : Program N.L}
     exact ⟨n, σ, hc, hs, (N.L.noAtom_semA σ (h n)).symm.trans hv⟩
 
 /-- `N.L.answers_iff_answersA` for Booleans. -/
-theorem Bool.L.answers_iff_answersA {S : SortCtx} {P : Program Bool.L}
+theorem Bool.L.answers_iff_answersA {S : TypingCtx} {P : Program Bool.L}
     (h : ∀ n, Bool.L.NoAtom (P n Supply.root)) (v : Bool) :
     answers S P v ↔ answersA S P v := by
   constructor
@@ -437,34 +437,34 @@ theorem Bool.L.answers_iff_answersA {S : SortCtx} {P : Program Bool.L}
 
 /-! ## Root assignments -/
 
-/-- A valuation built from root assignments is sorted when every data root gets a term of its
-sort (contexts of numbers and Booleans). -/
-theorem sorted_ofRoots {S : SortCtx} (hF : FlatCtx S) {r : Path → GTerm}
-    (hr : ∀ p s, S p = some (.data s) → hasSort s (r p) = true) :
-    Sorted S (Valuation.ofRoots r) := by
+/-- A valuation built from root assignments is well-typed when every data root gets a term of its
+type code (contexts of numbers and Booleans). -/
+theorem wellTyped_ofRoots {S : TypingCtx} (hF : FlatCtx S) {r : Path → GTerm}
+    (hr : ∀ p s, S p = some (.data s) → matchesTypeCode s (r p) = true) :
+    WellTypedValuation S (Valuation.ofRoots r) := by
   intro i
   induction i with
   | prog p =>
     intro s h
     have hd : S p = some (.data s) := by
-      revert h; simp only [sortOf]; split
+      revert h; simp only [typeCodeOf]; split
       · intro h; cases h; assumption
       · intro h; cases h
     exact hr p s hd
   | arg t i ih =>
     intro s h
-    rw [sortOf_arg] at h
-    cases hi : sortOf S i with
+    rw [typeCodeOf_arg] at h
+    cases hi : typeCodeOf S i with
     | none => rw [hi] at h; cases h
     | some s0 =>
       rw [hi] at h
       have hp := ih s0 hi
-      rcases sortOf_flat hF hi with rfl | rfl
+      rcases typeCodeOf_flat hF hi with rfl | rfl
       · cases t with
         | succ t => cases h
         | zero =>
           cases h
-          show hasSort .nat (((Valuation.ofRoots r i).args[0]?).getD (.app 0 [])) = true
+          show matchesTypeCode .nat (((Valuation.ofRoots r i).args[0]?).getD (.app 0 [])) = true
           revert hp
           generalize Valuation.ofRoots r i = g
           intro hp
@@ -475,8 +475,8 @@ theorem sorted_ofRoots {S : SortCtx} (hF : FlatCtx S) {r : Path → GTerm}
 
 /-! ## Axiom pins -/
 
-/-- info: 'KicsLean.sorted_repairV' does not depend on any axioms -/
-#guard_msgs in #print axioms sorted_repairV
+/-- info: 'KicsLean.wellTypedValuation_repairV' does not depend on any axioms -/
+#guard_msgs in #print axioms wellTypedValuation_repairV
 /-- info: 'KicsLean.coherent_repairV' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms coherent_repairV
 /-- info: 'KicsLean.choose_repairV' depends on axioms: [propext, Quot.sound] -/
@@ -487,12 +487,12 @@ theorem sorted_ofRoots {S : SortCtx} (hF : FlatCtx S) {r : Path → GTerm}
 #guard_msgs in #print axioms N.L.sem_repair
 /-- info: 'KicsLean.Bool.L.sem_repair' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Bool.L.sem_repair
-/-- info: 'KicsLean.sorted_success' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms sorted_success
+/-- info: 'KicsLean.wellTyped_success' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms wellTyped_success
 /-- info: 'KicsLean.answers_iff_raw' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms answers_iff_raw
-/-- info: 'KicsLean.sorted_ofRoots' does not depend on any axioms -/
-#guard_msgs in #print axioms sorted_ofRoots
+/-- info: 'KicsLean.wellTyped_ofRoots' does not depend on any axioms -/
+#guard_msgs in #print axioms wellTyped_ofRoots
 /-- info: 'KicsLean.N.L.answers_iff_answersA' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms N.L.answers_iff_answersA
 /-- info: 'KicsLean.Bool.L.answers_iff_answersA' depends on axioms: [propext, Quot.sound] -/

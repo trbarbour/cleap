@@ -6,14 +6,14 @@ import KicsLean.SortedAnswers
 # Cleap.Meta.Typing: generated typing of queries (step N2d, stage 1)
 
 Metaprogram module. doc/reports/REPORT-N2.md §8; Fable's plan; D39 (a query needs evidence
-that its program uses the generated sort context). For a query `q` (fuel and supply only) with
+that its program uses the generated typing context). For a query `q` (fuel and supply only) with
 a generated context `q.ctx`, the generator proves
 
-* `q.typed : ∀ n, SortedTerm.Typed q.ctx (q.L n Supply.root)`, by `cleap_typed` over the
+* `q.typed : ∀ n, TermTyping.Typed q.ctx (q.L n Supply.root)`, by `cleap_typed` over the
   per-construct typing lemmas (`KicsLean.SortedGeneric`, `Cleap.PreludeTyping`, each connected
   type's `T.L.*_typed`);
 * `q.ctx_flat : FlatCtx q.ctx`, when every data root is a number or a Boolean;
-* `q.sorted_iff_raw : ∀ v, answers q.ctx q.R.run v ↔ answersRaw q.R.run v`, from the two and
+* `q.wellTyped_iff_raw : ∀ v, answers q.ctx q.R.run v ↔ answersRaw q.R.run v`, from the two and
   the result type's `Conserves` instance (`KicsLean.answers_iff_raw`).
 
 **Stage 2.** Match sites: each group of matcher units gets `u.G.typed` and `u.L.typed`
@@ -36,7 +36,7 @@ initialize noTypedExt : MapExt String ← registerMapExt `Cleap.Meta.noTypedExt
 def typedLemmaIdents (env : Environment) : Array Ident := Id.run do
   let mut out : Array Ident := #[
     mkCIdent ``KicsLean.ensure.L_typed, mkCIdent ``Cleap.choice2_typed,
-    mkCIdent ``KicsLean.choiceOK_branch, mkCIdent ``KicsLean.SortedTerm.hole_typed,
+    mkCIdent ``KicsLean.choiceOK_branch, mkCIdent ``KicsLean.TermTyping.hole_typed,
     mkCIdent ``KicsLean.TypedShape.fail_typed, mkCIdent ``KicsLean.TypedShape.cut_typed,
     mkCIdent ``KicsLean.TypedShape.choice_typed, mkCIdent ``KicsLean.TypedShape.guard_typed]
   for (_, c) in (connectionExt.getState env).toList do
@@ -56,9 +56,9 @@ def typedConnection? (env : Environment) (ty : Expr) : Option Connection :=
   | some c => if c.typedLemmas.isEmpty then none else some c
   | none => none
 
-/-- `SortedTerm.Typed Γ t`. -/
+/-- `TermTyping.Typed Γ t`. -/
 def typedExpr (Γ t : Expr) : MetaM Expr :=
-  mkAppOptM ``KicsLean.SortedTerm.Typed #[none, none, none, none, none, none, Γ, t]
+  mkAppOptM ``KicsLean.TermTyping.Typed #[none, none, none, none, none, none, Γ, t]
 
 /-- The typing hypothesis of an argument `x` under `Γ`, or `none` when it needs none (fuel,
 supply, `Unit`): `Typed Γ x` for a connected argument; for a continuation
@@ -103,13 +103,13 @@ def typedStmt (env : Environment) (f ty : Expr) : MetaM Expr :=
     let res ← whnf res
     unless (typedConnection? env res).isSome do
       throwError "typing: result type `{res}` has no typing lemmas"
-    withLocalDeclD `Γ (mkConst ``KicsLean.SortCtx) fun Γ =>
+    withLocalDeclD `Γ (mkConst ``KicsLean.TypingCtx) fun Γ =>
       withTypedHyps env Γ xs fun hs => do
         mkForallFVars (xs ++ #[Γ] ++ hs) (← typedExpr Γ (mkAppN f xs))
 
 /-- Typing of a group of match-site units (stage 2), as `goodGroup` proves goodness: (1) the
 bodies by induction on the scrutinee's typing predicate `T.L.TY`; (2) the projections
-`u.G.typed`, from `SortedTerm.Typed` of the scrutinee; (3) the fuel wrappers by induction on
+`u.G.typed`, from `TermTyping.Typed` of the scrutinee; (3) the fuel wrappers by induction on
 the fuel; (4) `u.L.typed`. -/
 def typedGroup (units : Array Name) : CommandElabM Unit := do
   let env ← getEnv
@@ -138,7 +138,7 @@ def typedGroup (units : Array Name) : CommandElabM Unit := do
       let scrTy ← whnf (← inferType xs.back!)
       let c ← tyOf scrTy
       let tyName := c.toRef.getPrefix ++ `TY
-      withLocalDeclD `Γ (mkConst ``KicsLean.SortCtx) fun Γ => withLocalDeclD `x scrTy fun x => do
+      withLocalDeclD `Γ (mkConst ``KicsLean.TypingCtx) fun Γ => withLocalDeclD `x scrTy fun x => do
         withLocalDeclD `hx (mkApp2 (mkConst tyName) Γ x) fun hx => do
           withTypedHyps (pre := "hc") env Γ common fun chs => do
             let conj ← gNames.mapM fun g => do
@@ -158,7 +158,7 @@ def typedGroup (units : Array Name) : CommandElabM Unit := do
     induction $hxId:ident <;> intros <;> cleap_split_ands <;> $unfoldG:tactic <;> and_intros <;>
       intros <;> $close:tactic))
   let mut proofs := #[groupName]
-  -- 2. The projections `u.G.typed`, with `SortedTerm.Typed` of the scrutinee.
+  -- 2. The projections `u.G.typed`, with `TermTyping.Typed` of the scrutinee.
   for j in [:m] do
     let gc ← liftTermElabM <| mkConstWithLevelParams gNames[j]!
     let (stmt, tyOfTyped) ← liftTermElabM do
@@ -167,7 +167,7 @@ def typedGroup (units : Array Name) : CommandElabM Unit := do
         let params := xs[nCommon:xs.size - 1].toArray
         let x := xs.back!
         let c ← tyOf (← whnf (← inferType x))
-        withLocalDeclD `Γ (mkConst ``KicsLean.SortCtx) fun Γ => do
+        withLocalDeclD `Γ (mkConst ``KicsLean.TypingCtx) fun Γ => do
           withLocalDeclD `hx (← typedExpr Γ x) fun hx => do
             withTypedHyps (pre := "hc") env Γ common fun chs =>
               withTypedHyps (pre := "hp") env Γ params fun phs => do
@@ -275,7 +275,7 @@ def emitTyping (lift : Name) : CommandElabM Unit := do
   let record (why : String) : CommandElabM Unit :=
     modifyEnv fun env => noTypedExt.addEntry env (lift, why)
   unless env.contains ctx do
-    record "no generated sort context"; return
+    record "no generated typing context"; return
   let ty ← liftTermElabM do inferType (← mkConstWithLevelParams lift)
   let isQuery ← liftTermElabM <| forallTelescopeReducing ty fun xs _ => do
     let tys : Array Expr ← xs.mapM fun x => inferType x
@@ -288,7 +288,7 @@ def emitTyping (lift : Name) : CommandElabM Unit := do
     let msgs0 ← Core.getMessageLog
     let ok ← try
         let _ ← Term.withoutErrToSorry <| Term.elabTermEnsuringType
-          (← `(KicsLean.SortedTerm.srt $(← Term.exprToSyntax b))) (mkConst ``KicsLean.Srt)
+          (← `(KicsLean.TermTyping.typeCode $(← Term.exprToSyntax b))) (mkConst ``KicsLean.TypeCode)
         Term.synthesizeSyntheticMVarsNoPostponing
         let errs (l : MessageLog) := l.toList.filter (·.severity == .error) |>.length
         pure (errs (← Core.getMessageLog) == errs msgs0)
@@ -296,7 +296,7 @@ def emitTyping (lift : Name) : CommandElabM Unit := do
     Core.setMessageLog msgs0
     return ok
   unless sorted do
-    record "the result type has no `SortedTerm` instance (typing of products is not generated)"
+    record "the result type has no `TermTyping` instance (typing of products is not generated)"
     return
   -- A callee without typing (a match site on a pair, say) is the reason, named.
   if let some v := env.find? lift |>.bind (·.value?) then
@@ -309,7 +309,7 @@ def emitTyping (lift : Name) : CommandElabM Unit := do
   if let some why ← attempt (atRoot <| withScope
       (fun sc => { sc with opts := Elab.async.set sc.opts false }) <| elabCommand (← `(command|
       theorem $(mkIdent typed):ident : ∀ n,
-          KicsLean.SortedTerm.Typed $(mkCIdent ctx) $(← if withSupply
+          KicsLean.TermTyping.Typed $(mkCIdent ctx) $(← if withSupply
             then `($(mkCIdent lift) n KicsLean.Supply.root) else `($(mkCIdent lift) n)) := by
         intro n; simp only [$(mkCIdent lift):ident]; cleap_typed [$lemmas,*]))) then
     record why; return
@@ -323,11 +323,11 @@ def emitTyping (lift : Name) : CommandElabM Unit := do
         intro p a b h
         simp only [$(mkCIdent ctx):ident, $ctxR:ident] at h
         repeat (first | (split at h) | cases h))))).isNone
-  let iff := base ++ `sorted_iff_raw
+  let iff := base ++ `wellTyped_iff_raw
   let recordIff (why : String) : CommandElabM Unit :=
     modifyEnv fun env => noTypedExt.addEntry env (iff, why)
   unless flatOk do
-    recordIff "the sort context is not flat (a data root of product sort)"
+    recordIff "the typing context is not flat (a data root of product type code)"
   if flatOk then
     proofs := proofs.push flat
     let prog : Term ←
@@ -344,7 +344,7 @@ def emitTyping (lift : Name) : CommandElabM Unit := do
   recordGeneratedProofs proofs
 
 /-- `#logic_typing q`: the typing evidence generated for the query `q` (step N2d), or why
-there is none: `q.typed`, and `q.sorted_iff_raw` (conservation). -/
+there is none: `q.typed`, and `q.wellTyped_iff_raw` (conservation). -/
 syntax (name := logicTyping) "#logic_typing " ident : command
 
 @[command_elab logicTyping] def elabLogicTyping : CommandElab := fun stx => do
@@ -356,7 +356,7 @@ syntax (name := logicTyping) "#logic_typing " ident : command
   let typed := match typedExt.getState env |>.find? lift with
     | some t => s!"typed: {rel t}"
     | none => s!"not typed: {(noTypedExt.getState env).find? lift |>.getD "not a lifted query"}"
-  let iff := q ++ `sorted_iff_raw
+  let iff := q ++ `wellTyped_iff_raw
   let cons := if env.contains iff then s!"conserving: {rel iff}"
     else match (noTypedExt.getState env).find? iff with
       | some why => s!"not conserving: {why}"

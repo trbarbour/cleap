@@ -13,7 +13,7 @@ Keep [L1–L12](DESIGN.md#requirements). The following obligations are summarise
 | ID | Requirement | Review question |
 | --- | --- | --- |
 | L13 | Constructive core and explicit computational witnesses | What executable object supplies the witness, decision or bound? |
-| L14 | Preservation of scope, sorts and state validity | Which theorem prevents two incompatible demands on the same hole? |
+| L14 | Preservation of scope, types and state validity | Which theorem prevents two incompatible demands on the same hole? |
 | L15 | Independent source semantics | Could the specification catch the same mistake in two backends? |
 | L16 | Compositional semantics and proofs | What facts about a component suffice to reason about its use? |
 | L17 | Preservation of solution spaces | Are all correlations preserved, including those involving hidden variables? |
@@ -90,21 +90,21 @@ The useful architectural lesson is to say **which structure an equivalence prese
 
 ## 4. Design representations around the hard operations
 
-### Sorts first, subsorts when justified
+### Types first, subtypes when justified
 
-Russell's hierarchy of types addresses unrestricted self-application and paradox. Order-sorted algebra organises domain sorts by a subsort relation. Lean universe levels address a different question again. A CLeaP variable of a given sort needs a consistent meaning even when the domain has **no** subsort ordering.
+Russell's hierarchy of types addresses unrestricted self-application and paradox. Order-sorted algebra organises domain sorts by a subsort relation. Lean universe levels address a different question again. A CLeaP variable of a given type needs a consistent meaning even when the domain has **no** subtype ordering. (In many-sorted logic a *logical sort* is the type of a logical variable; this guide says *type*, *type code* for its representation, and *universe* for Lean’s `Sort u`. See [TYPE-TERMINOLOGY.md](TYPE-TERMINOLOGY.md).)
 
-Start with many-sorted terms. Give each constructor a result sort and an ordered list of argument sorts. Track each live data root's sort and distinguish constructor decisions from ordinary branch selections. Derive child sorts from the signature. Require all aliases to respect the context and all state transitions to preserve it, including guard insertion, alias merging and model construction.
+Start with many-sorted terms. Give each constructor a result type code and an ordered list of argument type codes. Track each live data root's type code and distinguish constructor decisions from ordinary branch selections. Derive child type codes from the signature. Require all aliases to respect the context and all state transitions to preserve it, including guard insertion, alias merging and model construction.
 
-A useful counterexample is a lifted `N × (N × N)` with distinct holes `i` and `j` in its two fields. A structurally well-scoped map can alias `i` to `j`. The canonical undecided hole would have to decode as both a number and a pair. In the structural encoding these require incompatible arities. Per-type inhabitants cannot repair that map. The local instance theorem must quantify over sort-compatible maps or reachable states carrying that invariant. See [the design review](https://github.com/trbarbour/cleap/pull/37).
+A useful counterexample is a lifted `N × (N × N)` with distinct holes `i` and `j` in its two fields. A structurally well-scoped map can alias `i` to `j`. The canonical undecided hole would have to decode as both a number and a pair. In the structural encoding these require incompatible arities. Per-type inhabitants cannot repair that map. The local instance theorem must quantify over type-compatible maps or reachable states carrying that invariant. See [the design review](https://github.com/trbarbour/cleap/pull/37).
 
-Only add a subsort order for a demonstrated need. For instance, `Positive ≤ Nat` would require a specified inclusion, coherent compositions along different paths, a rule for narrowing under both restrictions and a completeness argument when several common subsorts are possible. Mapping `Nat` into `Int` does not by itself let an integer variable range over negative values after aliasing with a natural. Keep distinct roots and an explicit embedding constraint until those laws exist.
+Only add a subtype order for a demonstrated need. For instance, `Positive ≤ Nat` would require a specified inclusion, coherent compositions along different paths, a rule for narrowing under both restrictions and a completeness argument when several common subtypes are possible. Mapping `Nat` into `Int` does not by itself let an integer variable range over negative values after aliasing with a natural. Keep distinct roots and an explicit embedding constraint until those laws exist.
 
 ### Choose between indexed data and predicates deliberately
 
 Use indices when they prevent commonplace mistakes locally, for example a typed source variable in a context. A compact raw map with a proof of `Valid Γ D` may suit a heterogeneous runtime better. For either representation, prove validity initially, preservation by each transition and existence of a joint model for every successful answer. Context growth must preserve old meanings. Derive one completion per canonical undecided class, shared by every occurrence.
 
-[Transport.lean](../KicsLean/Transport.lean) uses two-sided inverses. A constructor-preserving Peano codec cannot round-trip an arbitrary raw product node. For a generic syntax, compare a sort-indexed reference with a raw reference restricted to its well-formed image. The latter needs proofs of closure and successful decoding. Keep ground valuation trees distinct from executable terms containing choices, guards, holes, failure and cut.
+[Transport.lean](../KicsLean/Transport.lean) uses two-sided inverses. A constructor-preserving Peano codec cannot round-trip an arbitrary raw product node. For a generic syntax, compare a reference indexed by type code with a raw reference restricted to its well-formed image. The latter needs proofs of closure and successful decoding. Keep ground valuation trees distinct from executable terms containing choices, guards, holes, failure and cut.
 
 For each proposed representation, write down a competing design and compare the costs of constructing, sharing, matching, merging, projecting, decoding and proving preservation. Measure repeated fields, very deep aliases and contradictory constraints. A compact graph may expand exponentially when converted to a tree. Preserve the sharing already used by the [witness recipes](../Cleap/Meta/Admissible.lean).
 
@@ -112,7 +112,7 @@ Specify a map by lookup, a constraint by its models and an answer by its instanc
 
 ## 5. Specify answers and constraint transformations by their models
 
-Let `Sol(q,ρ,v)` mean that the source query has result `v` at the visible assignment `ρ`. Let `Inst(a,ρ,v)` mean that **one** coherent, sort-correct valuation extends `ρ`, satisfies the entire answer store and yields `v`. Quantify existentially over private IDs. Two independent existential witnesses for the two coordinates of a pair would lose their correlation.
+Let `Sol(q,ρ,v)` mean that the source query has result `v` at the visible assignment `ρ`. Let `Inst(a,ρ,v)` mean that **one** coherent, well-typed valuation extends `ρ`, satisfies the entire answer store and yields `v`. Quantify existentially over private IDs. Two independent existential witnesses for the two coordinates of a pair would lose their correlation.
 
 For a reported family `R` require the following separate properties.
 

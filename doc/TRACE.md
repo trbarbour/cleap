@@ -358,16 +358,16 @@ Step R2 serves L14 (sorts and state validity), L17 (answers preserve solution sp
 
 | Theorem group (TASK-R2) | Serves | Verified by |
 | --- | --- | --- |
-| Z1, Y1: the closed signature, field sorts determined by position, sort predicate and witnesses | L14, D28, Q15 | `Srt`, `Srt.ctors`, `Srt.field`, `Srt.field_ctors`, `hasSort`, `hasSort_witness` (`KicsLean/Sorts.lean`) |
-| Z2, Y2, Y3: sort context with data roots and branch sites; compatibility, decidable | L14, D28 | `SortCtx`, `Site`, `sortOf`, `Compatible`, `compatibleB_iff` |
+| Z1, Y1: the closed signature, field sorts determined by position, sort predicate and witnesses | L14, D28, Q15 | `TypeCode`, `TypeCode.ctors`, `TypeCode.field`, `TypeCode.field_ctors`, `matchesTypeCode`, `matchesTypeCode_witness` (`KicsLean/Sorts.lean`) |
+| Z2, Y2, Y3: sort context with data roots and branch sites; compatibility, decidable | L14, D28 | `TypingCtx`, `Site`, `typeCodeOf`, `Compatible`, `compatibleB_iff` |
 | Z3: X1–X3 change status: the cross-sort map is well-scoped and not compatible | L14, D28 | `SortCounterexample.x4`; X1–X3 kept in `KicsLean/SortCounterexample.lean` |
-| Z4: same-sort alias, independent pair holes, shared component compatible | L14 | `z4_sameSort`, `z4_independent`, `z4_shared`, `z4_shared_wrong` |
-| Z5–Z7: canonicalisation keeps sorts; binding, aliasing, merging, guard insertion and branch selection preserve compatibility | L14, D10, D28 | `sortOf_canon`, `addAliasF_compatible`, `addBind_compatible`, `addBinds_compatible`, `checkConstraint_compatible`, `branchMaps_compatible`, `children_compatible` |
+| Z4: same-sort alias, independent pair holes, shared component compatible | L14 | `z4_sameTypeCode`, `z4_independent`, `z4_shared`, `z4_shared_wrong` |
+| Z5–Z7: canonicalisation keeps sorts; binding, aliasing, merging, guard insertion and branch selection preserve compatibility | L14, D10, D28 | `typeCodeOf_canon`, `addAliasF_compatible`, `addBind_compatible`, `addBinds_compatible`, `checkConstraint_compatible`, `branchMaps_compatible`, `children_compatible` |
 | Z8: a contradiction in the second field of a merge fails after the first field succeeded | L14, D10 | `z8`, `z8_agree` |
 | Z9, Y5: one coherent, map-satisfying, sorted model per compatible well-scoped map, one completion per canonical class | L14, L17, D28 | `smodel`, `smodel_spec`, `smodel_canon` (`KicsLean/SortedModel.lean`) |
 | Z10, Q17: indexed values against the raw image, with closure, decoding and round trips | L21, D30, Q17 | `IVal`, `IVal.encode_decode`, `IVal.decode_encode`, `IVal.decode_none`, `RVal.toI_toR`, `IVal.toR_toI`; comparison in REPORT-R2 §2.7 |
-| Z11–Z13, Y4, Y6: typed terms per lifted type; the instance theorem over compatible states; compatibility carried through the search | L14, L4, D28 | `SortedTerm` (instances `N.L`, `Bool.L`, `Pair.L`), `sorted_has_instance`, `searchAt_compatible`, `searchAt_has_instance_sorted` (`KicsLean/SortedSearch.lean`) |
-| Z14: a free pair (the untyped model fails, the sorted one succeeds), a nested product with a repeated field, the counterexample typed but rejected | L14, Q15 | `freePair_untyped_fails`, `freePair_sorted`, `freePair_instances`, `nested_instances`, `nested_value`, `z14c_no_instance` (`KicsLean/SortedTests.lean`) |
+| Z11–Z13, Y4, Y6: typed terms per lifted type; the instance theorem over compatible states; compatibility carried through the search | L14, L4, D28 | `TermTyping` (instances `N.L`, `Bool.L`, `Pair.L`), `wellTyped_has_instance`, `searchAt_compatible`, `searchAt_has_instance_wellTyped` (`KicsLean/SortedSearch.lean`) |
+| Z14: a free pair (the untyped model fails, the sorted one succeeds), a nested product with a repeated field, the counterexample typed but rejected | L14, Q15 | `freePair_untyped_fails`, `freePair_wellTyped`, `freePair_instances`, `nested_instances`, `nested_value`, `z14c_no_instance` (`KicsLean/SortedTests.lean`) |
 | Z15, Y8: search completeness for tuple products | L4, L19 | `ScopedComplete`, `Pair.L.simulate`, `Pair.L.children_wellScoped`, `Pair.L.probe_agree`, `Pair.L.probe_approx`; instances `Agrees`, `Completes`, `LawfulProbe` (`KicsLean/Products.lean`) |
 | Z16–Z18, Y7: joint answers `(x, y)`, `(x, z)` and the diagonal, for every exhaustive run; `(1, 7)` separates the first two | L17, L19, D28 | `pairSucc_covers_iff`, `pairFresh_covers_iff`, `pairDiag_covers_iff`, `separates`, `runs` (`KicsLean/ProductQueries.lean`) |
 | **Open obligation:** W3 (reported maps are well-scoped) for programs with product-sorted variables; Z13 assumes it, Z14 checks it on its runs | L14 | Gap; planned in E1 (REPORT-R2 §2.5) |
@@ -445,9 +445,9 @@ The review's three counterexamples were run on Lean 4.25.0 and hold: `zeroDiviso
 | D32 Source-level claims bound to the extracted term | L15, L22 | `statementOf .source` unifies the term and encoding with the registered theorem | S3: fixed statement, faithful encoding class, negative fixtures |
 | D14 One work account across splits | L3 | `solve` passes the remaining fuel to both children | C1b: threaded budget, call and leaf bounds |
 | D23 No stage run is not exhaustive | L19 | An empty stage list reports `Flags.none` | C1b (optional part) |
-| D28 One invariant for scope and sorts | L14 | Separate `SortedTerm` and `ScopedComplete`; well-scopedness of product-sorted maps checked per run | P1, after E2 |
+| D28 One invariant for scope and sorts | L14 | Separate `TermTyping` and `ScopedComplete`; well-scopedness of product-sorted maps checked per run | P1, after E2 |
 | D24, D25, D33 Abstract bag; order unobservable; counts for ground capsules (Tim accepted `doc/REVIEW-D23-25.md` on 16 December) | L18 | Step C1's exhibits (`multiplicity`, `order`, `merge_loses`) | Capsules, after C1b |
-| Q21 Field sorts under sums | L14 | Position-determined field sorts only (`Srt.field`) | Before any sum type is connected |
+| Q21 Field sorts under sums | L14 | Position-determined field sorts only (`TypeCode.field`) | Before any sum type is connected |
 | Q22 What a count means beyond ground capsules | L15, L18 | None; the source judgement is a relation | A source trace semantics that agrees with the ground case on five pinned examples |
 
 ## 22. Step E2: checked conditionals that test their condition first (`doc/TASK-E2.md`)
@@ -661,7 +661,7 @@ No TASK brief: the plan is Fable's, recorded in `doc/reports/REPORT-C3d.md`.
 | The meaning of an atom: true exactly when operands have values and the relation holds; never false | L14, L17, D37 | `linAtom_semA`, `linAtom_ne_false` (`KicsLean/AtomGuard.lean`) |
 | Operands read by spine, never narrowed; no fuel | D37, D10 | `N.L.linK`; `between_row`, `pred_row` |
 | Evidence for generated code with atoms | L21, D29 | `linAtom_good`, `linAtom_typed`, `linAtom_mono`; the audit (`Cleap/Tests/Audit.lean`) |
-| Invalid operands refused at compile time | L12, L14 | `badSort`, `badCoef`, `plainLe` (pinned messages) |
+| Invalid operands refused at compile time | L12, L14 | `badType`, `badCoef`, `plainLe` (pinned messages) |
 | Atoms through pruning, rounds and parallel rounds | D23, D25, D37 | `two_row`, `two_rounds`, `two_par` |
 | Private children and private unknowns | L14, D37 | `pred_exact`, `evens_exact`, `dead_row` |
 | Atoms in helpers and over parameters get a supply and evidence | L21, D29 | `linAtom_le`, `linAtom_sw`; `bounded_row`, pinned `#logic_evidence` (`Cleap/Tests/AtomSurface.lean`) |
@@ -677,9 +677,9 @@ No TASK brief: the plan is Fable's, recorded in `doc/reports/REPORT-N1.md`.
 | Item | Requirements and decisions | Verified by |
 | --- | --- | --- |
 | Astra's two branches exact for every valuation | D37, L14 | `two_exact_all` (`Cleap/Bridge/AtomPaired.lean`) |
-| Sorted and branch instances for generated types by transport | J1, D28, D37 | `Transport.sortedTerm`, `Transport.branchTerm` (`KicsLean/BranchTransport.lean`); `T.L.instSortedTerm`, `T.L.instBranchTerm` (`Cleap/Meta/Connect.lean`) |
+| Sorted and branch instances for generated types by transport | J1, D28, D37 | `Transport.termTyping`, `Transport.branchTerm` (`KicsLean/BranchTransport.lean`); `T.L.instTermTyping`, `T.L.instBranchTerm` (`Cleap/Meta/Connect.lean`) |
 | A sort context generated for every first-order lifted definition | D28, L14 | `f.ctxR`, `f.ctx` (`Cleap/Meta/Lift.lean`); `rfl` examples, `twice`/`useTwice` (pinned) (`Cleap/Tests/AtomSurface.lean`) |
-| The search on the generated type under the generated context; a wrong sort is refused | D28, D37 | `two_row_gen`, `two_row_badSort` |
+| The search on the generated type under the generated context; a wrong sort is refused | D28, D37 | `two_row_gen`, `two_row_badType` |
 | The joint pairing at the generated type, with the generated context | L4, L15, D12 | `Transport.answersA_iff` (`KicsLean/AtomGuard.lean`); `two_answersA_L`, `two_paired_L` |
 
 ## 36. Step N5: parallel rounds with bounded tasks
@@ -715,7 +715,7 @@ No TASK brief: the plan is Fable's, recorded in `doc/reports/REPORT-N4.md`.
 | One soundness rule per source former, for the atom fragment | L15, L16, D32, D34 | `Snd.*`, `SndB.atom`, `answersA_sound` (`Cleap/Bridge/PairSound.lean`) |
 | Generated matchers read as the reference case function | L9, D34 | `IsCaseL.toRef`, `pval_caseL` |
 | Soundness of eight atom programs (shared and repeated operands, `match`, let-bound choice) from the rules alone | L5, L15, L17 | `X_snd`, `X_sound`; `dropped_operand` (`Cleap/Bridge/AtomPairedGen.lean`) |
-| Completeness: one rule per source former; a derivation's choices become a sorted root assignment | L4, L15, L16, D12, D28, D32 | `Cmp.*`, `Supp`, `RootsOK`, `sorted_val`, `answersA_complete` (`Cleap/Bridge/PairComplete.lean`) |
+| Completeness: one rule per source former; a derivation's choices become a sorted root assignment | L4, L15, L16, D12, D28, D32 | `Cmp.*`, `Supp`, `RootsOK`, `wellTyped_val`, `answersA_complete` (`Cleap/Bridge/PairComplete.lean`) |
 | The general pairing from the two halves | L4, L5, L15, D37 | `paired_of`; `X_paired` for the eight examples; `two_paired'` (C3d statement), `SourceLevelA.of_ref`, `two_paired_L'` |
 | A lifter that drops a repeated operand, or duplicates a let-bound choice, is caught | L5, D1, D11 | `rep1M_unpaired`, `letChoiceM_unpaired` (`Cleap/Bridge/AtomPairedGen.lean`) |
 
@@ -726,7 +726,7 @@ No TASK brief: the plan is Fable's, after `doc/REVIEW-63-79.md` §1; recorded in
 | Item | Requirements and decisions | Verified by |
 | --- | --- | --- |
 | The sorted relation over an interpretation; the joint relation as an instance | L4, L14, D12, D28 | `answersWith`, `answers` (`KicsLean/Answers.lean`), `answersA_iff_with` (`KicsLean/SortedAnswers.lean`) |
-| A coherent valuation repairs to a coherent sorted one | L4, D28 | `repairV`, `coherent_repairV`, `sorted_repairV` |
+| A coherent valuation repairs to a coherent sorted one | L4, D28 | `repairV`, `coherent_repairV`, `wellTypedValuation_repairV` |
 | Typed programs keep their values under the repair, for number and Boolean contexts | L4, D12, D28 | `N.L.sem_repair`, `Bool.L.sem_repair`, `Conserves`, `Transport.conserves` |
 | Sorted and raw answers agree on typed programs | L4, L14, D12 | `answers_iff_raw`; `t3`, `t5` (`Cleap/Tests/SortedAnswers.lean`) |
 | Sorted and joint answers agree without atoms | L4, D37 | `N.L.answers_iff_answersA`; `t6` |
@@ -734,10 +734,10 @@ No TASK brief: the plan is Fable's, after `doc/REVIEW-63-79.md` §1; recorded in
 | The generated `positive` query under its generated context | L4, L17 | `t4` |
 | The public denotation is sorted; no data roots means sorted equals raw | L4, L14, D12, D28 | `answers`, `answers.raw`, `answers_iff_raw_of_noData` (`KicsLean/Answers.lean`) |
 | `source` is stated over sorted answers under the generated context; the unsorted claim is `sourceRaw` (Tim's decision) | L15, D32, D28 | `SourceLevel`, `SourceLevelRaw`, `SourceLevel.of_raw` (`Cleap/Bridge/Statement.lean`); `statementOf` (`Cleap/Meta/Capability.lean`); `lamQ_true` error and `#logic_outcomes positive` (`Cleap/Bridge/OpenPaired.lean`) |
-| The registered `source` results hold over sorted answers | L15, L17, D32 | `e1b_source` … `e5_source`, `c3_source`, `b1`, `b2`, `b3`, `m4_sorted` |
+| The registered `source` results hold over sorted answers | L15, L17, D32 | `e1b_source` … `e5_source`, `c3_source`, `b1`, `b2`, `b3`, `m4_wellTyped` |
 | Unification of typed terms emits typed bindings; `&>` preserves typing (N2d) | L4, D28, Y3 | `N.L.unify_typed`, `Bool.L.unify_typed`, `N.L.ensureL_typed` (`KicsLean/SortedUnify.lean`) |
 | A query with `=:=` is typed by its generated context and conserves; a wrong context is refused | L4, L14, D28 | `positive_typed`, `t7`, `m1`, `m2` (`Cleap/Tests/SortedAnswers.lean`) |
-| Generated typing of plain queries: per-type typing lemmas and `Conserves`, per query `q.typed`, `q.ctx_flat`, `q.sorted_iff_raw`; products refused with a reason (N2d stage 1) | L4, L14, L17, D28, D39, TASK-E1 K11 | `TypedShape`, `ensure.L_typed` (`KicsLean/SortedGeneric.lean`); `connectTyping` (`Cleap/Meta/Connect.lean`); `emitTyping`, `#logic_typing` (`Cleap/Meta/Typing.lean`); `t8_anyN`, `t8_positive`, `t8_pickB`, `t9`, M3 pin (`Cleap/Tests/SortedAnswers.lean`) |
+| Generated typing of plain queries: per-type typing lemmas and `Conserves`, per query `q.typed`, `q.ctx_flat`, `q.wellTyped_iff_raw`; products refused with a reason (N2d stage 1) | L4, L14, L17, D28, D39, TASK-E1 K11 | `TypedShape`, `ensure.L_typed` (`KicsLean/SortedGeneric.lean`); `connectTyping` (`Cleap/Meta/Connect.lean`); `emitTyping`, `#logic_typing` (`Cleap/Meta/Typing.lean`); `t8_anyN`, `t8_positive`, `t8_pickB`, `t9`, M3 pin (`Cleap/Tests/SortedAnswers.lean`) |
 | Generated typing of match sites: per-type typing predicate `T.L.TY`, narrowing typed, per site group `u.G.typed`/`u.L.typed`; seven of nine registered `source` queries typed, pair matches refused with a reason (N2d stage 2) | L4, L14, L17, D28, D39, Q24 | `N.L.narrow_typed`, `Bool.L.narrow_typed` (`KicsLean/SortedGeneric.lean`); `tyCommand` (`Cleap/Meta/Connect.lean`); `typedGroup` (`Cleap/Meta/Typing.lean`); `t10`, `m4` (`Cleap/Tests/SortedAnswers.lean`); `#logic_typing` pins (`Cleap/Bridge/Capability.lean`) |
 | `source` requires generated typing evidence at registration; `e1p` and `e5` demoted to `sourceRaw` (Tim, 17 December) | L15, D32, D39 | `statementOf` (`Cleap/Meta/Capability.lean`); `e1p_sourceRaw`, `e5_sourceRaw`, refusal pin (`Cleap/Bridge/Capability.lean`) |
 
@@ -747,7 +747,7 @@ Claude Code recorded the decisions of these steps in `doc/DESIGN.md` (PR 79), wi
 
 | Decision or question | Requirements | Evidence today | Planned |
 | --- | --- | --- | --- |
-| D39 Public meaning over sorted valuations | L14, L17, L21, L22, L23 | `answersA` requires `Sorted`; `answers` does not (`Meaning.lean`) | N2 (in progress): the sorted binding relation over a supplied interpretation, the context fixed from the declaration, the public names migrated |
+| D39 Public meaning over sorted valuations | L14, L17, L21, L22, L23 | `answersA` requires `WellTypedValuation`; `answers` does not (`Meaning.lean`) | N2 (in progress): the sorted binding relation over a supplied interpretation, the context fixed from the declaration, the public names migrated |
 | Q24 Conservation | L14, L17 | `answersSorted_iff_raw` for typed programs over flat contexts (N2a) | N2c: typed bind constraints from `unify`, generated instances; products and Q21 later |
 | D28 Generated typedness | L14, L16 | Contexts generated (N1); typedness by hand | N2, with a negative capability report on `twice` and `useTwice` |
 | D32 Registration fixes reading, context, encoding, program | L15, L20, L22 | Only the program and the extracted term are fixed (S3) | Step B1, after N2; a public runner that shows refusals and unsupported theory paths |
@@ -771,3 +771,12 @@ Claude Code recorded the decisions of these steps in `doc/DESIGN.md` (PR 79), wi
 | L19 | Growth of every resource gives convergence | With atoms, a witness also needs credit at the leaf and a solver that progresses | **Revise:** three notions, two further obligations kept apart |
 | D24 gate | To be replaced by sort contexts after P1 | Sortedness constrains assignments, not origin | **Retain** the audit; the replacement is a provenance theorem |
 
+
+## 43. Type terminology (`doc/TYPE-TERMINOLOGY.md`, PR 88; Tim approved 17 December)
+
+A rename only: CLeaP *type*, *type code* for its representation, Lean *universe* for `Sort u`. No signature changes beyond names; constructor numbering, encodings, search and audit policy unchanged. Module paths are kept (`KicsLean/Sorts.lean`, `SortedModel`, `SortedSearch`, `SortedAnswers`, `SortedUnify`, `SortedGeneric`, `SortedTests`, `SortCounterexample`); historical reports and reviews keep the old names.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| `Srt` → `TypeCode`, `SortCtx` → `TypingCtx`, `sortOf` → `typeCodeOf`, `hasSort` → `matchesTypeCode`, `Sorted` → `WellTypedValuation`, `SortedTerm` → `TermTyping` (field `srt` → `typeCode`); lemmas renamed by what they establish (`typeCodeOf_arg`, `matchesTypeCode_witness`, `wellTypedValuation_repairV`, `q.wellTyped_iff_raw`, the `Branch.Holds` field `wellTyped`) | L14, D28, D39 | the build; DESIGN L14, D28, D39, `doc/ARCHITECTURE.md` §4, `doc/CHECKS.md` |
+| D39 and D28 kept apart: a number and a Boolean both encoded `app 0 []` give a well-typed valuation that satisfies the raw alias, and the map is not compatible; positive control with two numbers sharing a code; the product counterexample still fails compatibility | L14, D28, D39 | `t11_zero_false`, `t11_same_code`, `t11_product` (`Cleap/Tests/SortedAnswers.lean`) |

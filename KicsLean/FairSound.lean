@@ -12,7 +12,7 @@ The per-round theorems carry over as for `Refining.search` (`KicsLean.SearchSoun
 
 * `searchStages_mem`: every reported answer was reported by one of the stages run;
 * `Refining.searchOver_answers` (S2), `searchOver_has_instance` (S3);
-* `Refining.searchOver_complete` (E2): for a nonempty list of stages sorted by fuel, an
+* `Refining.searchOver_complete` (E2): for a nonempty list of stages well-typed in fuel, an
   exhaustive result covers every value from the stopping stage's fuel on; each stage may have
   its own node budget. Nonempty matters: over no stages the result is the initial
   accumulator, whose flags (`Flags.none`) say exhaustive with no answers;
@@ -278,7 +278,7 @@ theorem searchStages_stop (P : Program α) :
           (fun u hu => hfr'.mono (hp.1 u hu)) hp.2 hex
         exact ⟨t, List.mem_cons_of_mem _ ht, h1, h2, h3⟩
 
-/-- **E2 over stages.** For a good refining program and stages sorted by fuel, if the run
+/-- **E2 over stages.** For a good refining program and stages well-typed in fuel, if the run
 reports exhaustive, there is a stage (the last one run) such that, at every fuel `m` from its
 fuel on, every coherent `σ` and `v` with `sem σ (P m s₀) = value v` are covered by a reported
 answer. Each stage may have its own node budget. -/
@@ -347,7 +347,7 @@ theorem Refining.searchOver_not_answers_of_empty [MonoSem α β] (P : Refining �
 theorem fairStages_ne_nil (base k : Nat) : fairStages base k ≠ [] := by
   simp [fairStages, List.range_succ]
 
-/-- `List.range` is sorted (by induction, avoiding library lemmas that use classical logic). -/
+/-- `List.range` is well-typed (by induction, avoiding library lemmas that use classical logic). -/
 theorem range_pairwise_le : ∀ n, (List.range n).Pairwise (· ≤ ·)
   | 0 => List.Pairwise.nil
   | n + 1 => by
@@ -357,7 +357,7 @@ theorem range_pairwise_le : ∀ n, (List.range n).Pairwise (· ≤ ·)
         rw [List.mem_singleton] at hb
         rw [hb]; exact Nat.le_of_lt (List.mem_range.mp ha)⟩
 
-/-- The fair stages are sorted by fuel (and by nodes). -/
+/-- The fair stages are well-typed by fuel (and by nodes). -/
 theorem fairStages_sorted (base k : Nat) :
     (fairStages base k).Pairwise (fun s t => s.fuel ≤ t.fuel) := by
   unfold fairStages

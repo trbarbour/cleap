@@ -23,14 +23,14 @@ Fable's design review before C3d (`doc/reports/REPORT-C3d.md`).
 namespace Cleap.Bridge.AtomPaired
 
 open Cleap.Source (Obs Val Ty Tm Total Derives Env Le Var Rel linVal)
-open KicsLean (Valuation Coherent Sorted SortCtx answersA choose)
+open KicsLean (Valuation Coherent WellTypedValuation TypingCtx answersA choose)
 open Cleap.Tests.AtomSurface
 
 /-- **Capability `source`, joint.** `e` observes exactly the encoded answers of `P` under the
 joint denotation. -/
 def SourceLevelA {α β : Type} [KicsLean.NonDet α] [KicsLean.Normalize α] [KicsLean.Semantics α β]
-    [KicsLean.Agrees α β] [KicsLean.Completes α β] [KicsLean.SortedTerm α β]
-    [KicsLean.BranchTerm α β] {a : Ty} (S : SortCtx) (e : Tm [] a) (enc : β → Val a)
+    [KicsLean.Agrees α β] [KicsLean.Completes α β] [KicsLean.TermTyping α β]
+    [KicsLean.BranchTerm α β] {a : Ty} (S : TypingCtx) (e : Tm [] a) (enc : β → Val a)
     (P : KicsLean.Program α) : Prop :=
   ∀ b, Obs e (enc b) ↔ answersA S P b
 
@@ -136,13 +136,13 @@ theorem two_obs (b : Nat) : Obs twoT (encNat b) ↔ b = 0 ∨ b = 3 := by
 /-- The program, read in the reference. -/
 def twoP : KicsLean.Program KicsLean.N.L := fun n s => (twoGuards.L n s).toRef
 
-/-- **The generated sort context** (step N1): `x` (path `[0]`) is a number, the program choice
-(path `[3]`) a branch site, and no other root has a sort. -/
+/-- **The generated typing context** (step N1): `x` (path `[0]`) is a number, the program choice
+(path `[3]`) a branch site, and no other root has a type code. -/
 theorem ctx_two : twoGuards.ctx [0] = some (.data .nat) ∧ twoGuards.ctx [3] = some .branch ∧
     twoGuards.ctx [1] = none ∧ twoGuards.ctx [2] = none := ⟨rfl, rfl, rfl, rfl⟩
 
 /-- The only data root of the generated context is `x`, a number. -/
-theorem ctx_data {p : List Nat} {s : KicsLean.Srt}
+theorem ctx_data {p : List Nat} {s : KicsLean.TypeCode}
     (h : twoGuards.ctx p = some (.data s)) : p = [0] ∧ s = .nat := by
   have hp : p = p.reverse.reverse := (List.reverse_reverse p).symm
   simp only [twoGuards.ctx] at h
@@ -166,26 +166,26 @@ theorem coherent_val (r : List Nat → KicsLean.GTerm) : Coherent (val r) := by
   rw [List.getElem?_eq_getElem]
   rfl
 
-theorem hasSort_gn : ∀ m, KicsLean.hasSort .nat (gn m) = true
+theorem matchesTypeCode_gn : ∀ m, KicsLean.matchesTypeCode .nat (gn m) = true
   | 0 => rfl
-  | m + 1 => hasSort_gn m
+  | m + 1 => matchesTypeCode_gn m
 
-theorem sortOf_two : ∀ (i : KicsLean.ID) (s : KicsLean.Srt), KicsLean.sortOf twoGuards.ctx i = some s →
+theorem typeCodeOf_two : ∀ (i : KicsLean.ID) (s : KicsLean.TypeCode), KicsLean.typeCodeOf twoGuards.ctx i = some s →
     s = .nat ∧ ∀ n c, ∃ m, σT n c i = gn m
   | .prog p, s, h => by
     have hd : twoGuards.ctx p = some (.data s) := by
-      revert h; simp only [KicsLean.sortOf]; split
+      revert h; simp only [KicsLean.typeCodeOf]; split
       · intro h; cases h; assumption
       · intro h; cases h
     obtain ⟨rfl, rfl⟩ := ctx_data hd
     exact ⟨rfl, fun n _ => ⟨n, rfl⟩⟩
   | .arg t i, s, h => by
-    rw [KicsLean.sortOf_arg] at h
-    cases hi : KicsLean.sortOf twoGuards.ctx i with
+    rw [KicsLean.typeCodeOf_arg] at h
+    cases hi : KicsLean.typeCodeOf twoGuards.ctx i with
     | none => rw [hi] at h; cases h
     | some s0 =>
       rw [hi] at h
-      obtain ⟨rfl, hm⟩ := sortOf_two i s0 hi
+      obtain ⟨rfl, hm⟩ := typeCodeOf_two i s0 hi
       cases t with
       | zero =>
         cases h
@@ -198,11 +198,11 @@ theorem sortOf_two : ∀ (i : KicsLean.ID) (s : KicsLean.Srt), KicsLean.sortOf t
         | succ m => exact ⟨m, rfl⟩
       | succ t => cases h
 
-theorem sorted_σT (n c : Nat) : Sorted twoGuards.ctx (σT n c) := by
+theorem wellTyped_σT (n c : Nat) : WellTypedValuation twoGuards.ctx (σT n c) := by
   intro i s h
-  obtain ⟨rfl, hm⟩ := sortOf_two i s h
+  obtain ⟨rfl, hm⟩ := typeCodeOf_two i s h
   obtain ⟨m, hm⟩ := hm n c
-  rw [hm]; exact hasSort_gn m
+  rw [hm]; exact matchesTypeCode_gn m
 
 /-- The program's meaning, by the branch its choice takes. -/
 theorem twoP_semA (n : Nat) (σ : Valuation) : KicsLean.N.L.semA σ (twoP n KicsLean.Supply.root) =
@@ -302,8 +302,8 @@ theorem two_answersA (b : Nat) : answersA twoGuards.ctx twoP b ↔ b = 0 ∨ b =
       omega
     · rw [hq] at h; cases h
   · rintro (rfl | rfl)
-    · exact ⟨3, σT 0 0, coherent_val _, sorted_σT 0 0, by decide +kernel⟩
-    · exact ⟨3, σT 1 1, coherent_val _, sorted_σT 1 1, by decide +kernel⟩
+    · exact ⟨3, σT 0 0, coherent_val _, wellTyped_σT 0 0, by decide +kernel⟩
+    · exact ⟨3, σT 1 1, coherent_val _, wellTyped_σT 1 1, by decide +kernel⟩
 
 /-- **The pairing holds**: the source observes exactly the joint answers of the program. -/
 theorem two_paired : SourceLevelA twoGuards.ctx twoT encNat twoP :=
@@ -311,7 +311,7 @@ theorem two_paired : SourceLevelA twoGuards.ctx twoT encNat twoP :=
 
 /-! ## Without `toRef`: the generated type (step N1)
 
-The generated `N.L` has the sorted and branch instances by transport, so the program is read
+The generated `N.L` has the well-typed and branch instances by transport, so the program is read
 at its own type, with its own values (`N`), under its generated context. -/
 
 /-- The source value of a generated number. -/
@@ -349,7 +349,7 @@ def flipP : KicsLean.Program KicsLean.N.L := fun n s => (flipped.L n s).toRef
 
 /-- **The mutant is unpaired**: it answers 1 (first branch, `x = 1`), which the source excludes. -/
 theorem flipped_unpaired : ¬ SourceLevelA twoGuards.ctx twoT encNat flipP := fun h =>
-  absurd ((two_obs 1).1 ((h 1).2 ⟨3, σT 1 0, coherent_val _, sorted_σT 1 0, by decide +kernel⟩))
+  absurd ((two_obs 1).1 ((h 1).2 ⟨3, σT 1 0, coherent_val _, wellTyped_σT 1 0, by decide +kernel⟩))
     (by decide)
 
 /-! ## Operands must be variables -/

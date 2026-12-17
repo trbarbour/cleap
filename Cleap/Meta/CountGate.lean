@@ -39,8 +39,8 @@ is private to `KicsLean/CapsuleCount.lean`. This module is the only other place 
   source arguments), which add no logic variable.
 
 The check trusts this metaprogram (M4). The preferred design (M5, L23) is a kernel-checked
-provenance invariant: every choice ID of a run is a program choice site of the program's sort
-context, none a data hole. Its trigger is step P1, which gives generated programs a sort context.
+provenance invariant: every choice ID of a run is a program choice site of the program's type code
+context, none a data hole. Its trigger is step P1, which gives generated programs a typing context.
 -/
 
 open Lean Elab Command Meta Term

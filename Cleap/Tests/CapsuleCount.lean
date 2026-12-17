@@ -355,16 +355,16 @@ theorem folds :
 /-! ## C2c.3: the provenance invariant on hand-built typed programs (G2, exploratory)
 
 The preferred gate (TASK-C2c M5, L23): every choice ID of a run is a **program choice site** of
-the program's sort context (`Site.branch`), none a data hole (`Site.data`). Stated here, in the
-tests, over the runtime's `N.L`, and tried on two hand-built programs with hand-written sort
-contexts; the library gets it when step P1 gives generated programs a sort context. -/
+the program's typing context (`Site.branch`), none a data hole (`Site.data`). Stated here, in the
+tests, over the runtime's `N.L`, and tried on two hand-built programs with hand-written type code
+contexts; the library gets it when step P1 gives generated programs a typing context. -/
 
 section Provenance
 
-open KicsLean (SortCtx Site IsBranch Path)
+open KicsLean (TypingCtx Site IsBranch Path)
 
 /-- Every choice is at a branch site of `Γ`; no hole, no guard. -/
-inductive Prov (Γ : SortCtx) : KicsLean.N.L → Prop
+inductive Prov (Γ : TypingCtx) : KicsLean.N.L → Prop
   | zero : Prov Γ .zero
   | succ {x : KicsLean.N.L} : Prov Γ x → Prov Γ (.succ x)
   | choice {i : ID} {ars : List Nat} {alts : Nat → KicsLean.N.L} :
@@ -373,7 +373,7 @@ inductive Prov (Γ : SortCtx) : KicsLean.N.L → Prop
   | cut : Prov Γ .cut
 
 /-- **The invariant implies the old term-level condition** (G2, first half). -/
-theorem Prov.noVar {Γ : SortCtx} : ∀ {t : KicsLean.N.L}, Prov Γ t → KicsLean.N.L.NoVar t
+theorem Prov.noVar {Γ : TypingCtx} : ∀ {t : KicsLean.N.L}, Prov Γ t → KicsLean.N.L.NoVar t
   | _, .zero => .zero
   | _, .succ h => .succ h.noVar
   | _, .choice _ h => .choice fun j => (h j).noVar
@@ -381,10 +381,10 @@ theorem Prov.noVar {Γ : SortCtx} : ∀ {t : KicsLean.N.L}, Prov Γ t → KicsLe
   | _, .cut => .cut
 
 /-- The provenance invariant of a program: at every fuel. -/
-def Provenance (Γ : SortCtx) (P : KicsLean.Refining KicsLean.N.L) : Prop :=
+def Provenance (Γ : TypingCtx) (P : KicsLean.Refining KicsLean.N.L) : Prop :=
   ∀ n, Prov Γ (P.run n Supply.root)
 
-theorem Provenance.holeFree {Γ : SortCtx} {P : KicsLean.Refining KicsLean.N.L}
+theorem Provenance.holeFree {Γ : TypingCtx} {P : KicsLean.Refining KicsLean.N.L}
     (h : Provenance Γ P) : HoleFreeRuns P := fun n => (h n).noVar
 
 /-- The one root path the examples use. -/
@@ -394,8 +394,8 @@ def site0 : Path := 0 :: Supply.root
 def zeroOrZero : KicsLean.Refining KicsLean.N.L :=
   ⟨fun _ s => zeroZero (Supply.id (0 :: s)), fun _ _ => KicsLean.ApproxRefl.refl _⟩
 
-/-- Its sort context: `site0` is a branch site. -/
-def ctxBranch : SortCtx := fun p => if p = site0 then some .branch else none
+/-- Its typing context: `site0` is a branch site. -/
+def ctxBranch : TypingCtx := fun p => if p = site0 then some .branch else none
 
 /-- **G2: the invariant holds for a typed program without data sites**, and gives the old
 condition. -/
@@ -410,8 +410,8 @@ def boolZeroShape : KicsLean.Refining KicsLean.N.L :=
   ⟨fun _ s => KicsLean.Bool.L.narrow (Supply.id (0 :: s)) fun _ => .zero,
     fun _ _ => KicsLean.ApproxRefl.refl _⟩
 
-/-- Its sort context: `site0` is a data root of sort `bool`, the variable `b`. -/
-def ctxData : SortCtx := fun p => if p = site0 then some (.data .bool) else none
+/-- Its typing context: `site0` is a data root of type code `bool`, the variable `b`. -/
+def ctxData : TypingCtx := fun p => if p = site0 then some (.data .bool) else none
 
 /-- It passes the old term-level condition (G1). -/
 theorem boolZeroShape_holeFree : HoleFreeRuns boolZeroShape := fun _ =>
