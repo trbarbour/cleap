@@ -813,3 +813,41 @@ A rename only: CLeaP *type*, *type code* for its representation, Lean *universe*
 | --- | --- | --- |
 | `Srt` → `TypeCode`, `SortCtx` → `TypingCtx`, `sortOf` → `typeCodeOf`, `hasSort` → `matchesTypeCode`, `Sorted` → `WellTypedValuation`, `SortedTerm` → `TermTyping` (field `srt` → `typeCode`); lemmas renamed by what they establish (`typeCodeOf_arg`, `matchesTypeCode_witness`, `wellTypedValuation_repairV`, `q.wellTyped_iff_raw`, the `Branch.Holds` field `wellTyped`) | L14, D28, D39 | the build; DESIGN L14, D28, D39, `doc/ARCHITECTURE.md` §4, `doc/CHECKS.md` |
 | D39 and D28 kept apart: a number and a Boolean both encoded `app 0 []` give a well-typed valuation that satisfies the raw alias, and the map is not compatible; positive control with two numbers sharing a code; the product counterexample still fails compatibility | L14, D28, D39 | `t11_zero_false`, `t11_same_code`, `t11_product` (`Cleap/Tests/SortedAnswers.lean`) |
+
+## 44. Design round after steps N2, V2 and K1 (`doc/REVIEW-81-95.md`) → planned verification
+
+This round adds D40 and Q25, answers Q24 for contexts without product roots, and extends L7, L14, L15, L19, D10, D14, D25, D28, D29, D32, D34, D35, D38, D39 and Q18. The design keeps D39, the raw capability, derivation-dependent fuel and the default slice policy, as the review advises. Three of the review's claims were made without Lean and were run on Lean 4.25.0 at `09eee4e` before they entered the design; all three hold:
+
+- **The malformed-pair example.** Two pair roots aliased, with `ctor 0 0` on the first field of one and `ctor 1 1` on the other: every entry is `Compatible`, a coherent valuation with malformed heads satisfies the bindings, and no coherent well-typed valuation does (`compat`, `coh`, `raw_sat`, `no_typed`; statements in `doc/TASK-P1.md`).
+- **The test solver and `Progress`.** `combSolver` answers unknown on the store `x = 4` at every budget, so `¬ Progress combSolver` (statements in `doc/TASK-K2.md`).
+- **The audit's axiom walk.** With one memo, walking an inductive type and then its constructor reports no axiom for the constructor, where a fresh walk and `#print axioms` report one (example in `doc/TASK-B1.md`). The review had not established a wrong report; this is one, on a built example. None is known in the repository.
+
+That `statementOf` accepts any declaration named `q.ctx` was confirmed by reading, not run. Sections 45, 46 and 47 are reserved for steps B1, P1 and K2.
+
+| Decision or question | Requirements | Evidence today | Planned |
+| --- | --- | --- | --- |
+| D32 Capability record; origin of the context | L15, L20, L22 | `statementOf` checks the name `q.ctx` and the type of `q.typed` | B1.2: a record written by the generator; a hand context only by a named route |
+| D32 All evidence in the audit | L13, L20 | A registered result reports the pairing theorem alone | B1.3: typing proof, conservation, `Faithful` and `CheckedOp` instances in the profile |
+| D32 Reading chosen by the query | L4, L17 | `SourceLevel` is over binding answers; joint pairings unregistered | B1.4: joint when the program can post an atom; `answersA` as `answersWith` at a class-free `semA` |
+| D12 Refusal reasons | L17 | A round records refused keys | B1.5: key clash, dead field, wrong type |
+| D29 Axiom walk across cycles | L13, L20 | Under-report on a built example (run) | B1.1: one dependency set per cycle; a CI comparison with fresh walks |
+| D28, Q24 Scoped conservation for products | L14, L17 | `answers_iff_raw` under `FlatCtx`; the counterexample without scope (run) | P1.0 to P1.2: the example pinned, a repair from the roots, conservation for typed and scoped terms |
+| D39 Pair queries back to `source` | L15 | `e1p`, `e5` hold `sourceRaw` | P1.3: typing of pair scrutinees |
+| D40 Solver progress | L3, L19, L20 | `Progress` a hypothesis; false for the test solver (run) | K2 A0, A1: the failure pinned; a reference solver with staged progress |
+| L19 Local discovery | L19 | Coverage from an exhaustive last round; witnessing given membership | K2 A2: discovery for a finite derivation, and the infinite-sibling example |
+| D14 Delivery for capped policies; counters | L3 | `delivery_stage` for the slice; `calls` counts attempts | K2 A3, A4: any capped policy, the backward bound, three counters |
+| D25 Prefix cost | L10 | Not measured | K2 A5 |
+| D34 `Supp` guard case; V2 record | L15, L16 | No guard case; V4, T4, T5 partly as asked | K2 R1, R2 |
+| D38, Q25 Steps that allocate; mutual recursion | L8, L15 | Outside the rule | Open; not planned yet |
+
+### L23 applied to the decisions this round changes
+
+| Decision | Original assumption | What is known now | Outcome |
+| --- | --- | --- | --- |
+| D40 (was: L19, D14) | Growth of fuel, nodes and credit gives a witness, given a progress hypothesis | The test solver fails the hypothesis; coverage assumes an exhaustive round; the driver passes no fuel to a solver | **Revise:** three theorems, discovery, delivery, progress; a solver takes growing effort as an explicit input. Preferred from scratch too |
+| D32 evidence | The registered theorem is the evidence | Typing and instances are checked apart and need not occur in it | **Revise:** a record per query, and the audit over all of it |
+| D29 axiom walk | The dependency graph is acyclic outside `unsafe` code | Inductive types and their constructors form cycles; a shared memo can under-report (run) | **Revise:** one set per cycle |
+| D28 conservation | Type compatibility of each entry suffices for a well-typed model | With products, field decisions without a parent decision admit a raw witness and no typed one (run) | **Revise:** scope joins the premise. Preferred: one invariant for scope and types |
+| D39 | Well-typed public relation, raw capability apart | N2 was needed by a real translation proof (the bind guard beside atoms) | **Retain** |
+| D14 default policy | Fixed slice | Neither slice nor reserve dominates (K1) | **Retain** the slice; decline the staged switch |
+
