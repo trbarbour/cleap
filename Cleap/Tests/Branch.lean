@@ -300,6 +300,29 @@ theorem f1_bool :
       ([], false, false, [⟨g1, .wrongType⟩]) := by
   decide +kernel
 
+/-- `[20]` a branch site, `y` a Boolean, every other root a number. -/
+def ctxMix : TypingCtx := fun p =>
+  if p = [20] then some .branch else if p = [1] then some (.data .bool) else some (.data .nat)
+
+/-- **One key on two branches** (Astra, `doc/REVIEW-97-104.md` §2): `g1` is refused on each
+branch with that branch's reason, a dead field (`x` undecided, so `x`'s field is not live) and a
+wrong type (`y` a Boolean). The entries are per refusal, never merged by key. -/
+theorem refused_twice :
+    view (searchB ctxMix combSolver 5 (.choice c6 [0, 0] fun k =>
+      if k = 0 then .guard g1 (.atom (eqC (.arg 0 xId) 0)) (.hole xId)
+      else .guard g1 (.atom (eqC yId 0)) (.hole xId)) 10) =
+      ([], false, false, [⟨g1, .wrongType⟩, ⟨g1, .deadField⟩]) := by
+  decide +kernel
+
+/-- **One atom, two bad references**: a dead field and a Boolean. The reason is the dead field,
+by the fixed priority of `refusalOf` (out of scope first; `refusalOf_wrongType_iff` asks every
+reference in scope). -/
+theorem refused_both :
+    view (searchB ctxMix combSolver 5
+      (.guard g1 (.atom ⟨[(.arg 0 xId, 1), (yId, 1)], 0, .eq⟩) (.hole xId)) 10) =
+      ([], false, false, [⟨g1, .deadField⟩]) := by
+  decide +kernel
+
 /-! ## B11: K12 -/
 
 /-- The binding-only round of `t`. -/
