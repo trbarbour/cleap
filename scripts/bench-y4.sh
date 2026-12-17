@@ -18,12 +18,12 @@ row() {
     fi
     printf ' %s / %s / %s |' \
       "$(grep -c '^Y4 visit' /tmp/bench-y4.err || true)" \
-      "$(awk '/^Y4 visit/ {s += $3} END {print s + 0}' /tmp/bench-y4.err)" \
-      "$(grep -c '^Y4 solve' /tmp/bench-y4.err || true)"
+      "$(grep -c '^Y4 solve' /tmp/bench-y4.err || true)" \
+      "$(awk '/^Y4 visit/ {s += $3} END {print s + 0}' /tmp/bench-y4.err)"
   done
   echo
 }
-echo '| k | depth | fork depth | node budget | logical nodes / attempts | once: probes / builds / solver calls | twice: probes / builds / solver calls |'
+echo '| k | depth | fork depth | node budget | logical nodes / attempts | once: probes / solver calls / guard checks | twice: probes / solver calls / guard checks |'
 echo '| --- | --- | --- | --- | --- | --- | --- |'
 for d in 0 2 4 6 8 10; do row 2 4 "$d"; done
 for d in 0 1 2 3 4; do row 8 2 "$d"; done

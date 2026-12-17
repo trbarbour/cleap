@@ -6,9 +6,17 @@ A round's prefix (`gprefix`) used to name the level it expands twice, as
 counts, in compiled code, what each version evaluates, against the logical counts the round
 reports:
 
-* probe entries: evaluations of the visit function (one probe of the term each);
-* store builds: the checks those evaluations attempt (each builds the exact store);
-* solver calls: evaluations of the solver, at guards and at leaves.
+* probe entries: evaluations of the visit function (one probe of the term each), instrumented;
+* solver calls: evaluations of the solver, at guard checks and at leaf checks, instrumented;
+* guard checks: the checks the evaluated visits report (`calls`), a logical count.
+
+Store builds are not instrumented directly: the store is built inside the engine
+(`exactStore`, called by `prune` and `leafLabel`), which this benchmark does not edit. In this
+benchmark every check builds its store (all columns are numbers) and hands it to the solver
+with fuel, and the solver answers the store `x = 0` in one call, so each store build feeds
+exactly one solver call, at guards and at leaves alike: the solver calls count the store builds
+that reach the solver. A store built twice for one check and used twice would show as a second
+solver call.
 
 Counting is by `dbgTrace` on stderr: each instrumented evaluation prints one line, which the
 driver counts. Nothing here is a timing; no speed-up is claimed.
