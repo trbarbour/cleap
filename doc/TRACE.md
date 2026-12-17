@@ -739,7 +739,7 @@ No TASK brief: the plan is Fable's, after `doc/REVIEW-63-79.md` §1; recorded in
 | A query with `=:=` is typed by its generated context and conserves; a wrong context is refused | L4, L14, D28 | `positive_typed`, `t7`, `m1`, `m2` (`Cleap/Tests/SortedAnswers.lean`) |
 | Generated typing of plain queries: per-type typing lemmas and `Conserves`, per query `q.typed`, `q.ctx_flat`, `q.wellTyped_iff_raw`; products refused with a reason (N2d stage 1) | L4, L14, L17, D28, D39, TASK-E1 K11 | `TypedShape`, `ensure.L_typed` (`KicsLean/SortedGeneric.lean`); `connectTyping` (`Cleap/Meta/Connect.lean`); `emitTyping`, `#logic_typing` (`Cleap/Meta/Typing.lean`); `t8_anyN`, `t8_positive`, `t8_pickB`, `t9`, M3 pin (`Cleap/Tests/SortedAnswers.lean`) |
 | Generated typing of match sites: per-type typing predicate `T.L.TY`, narrowing typed, per site group `u.G.typed`/`u.L.typed`; seven of nine registered `source` queries typed, pair matches refused with a reason (N2d stage 2) | L4, L14, L17, D28, D39, Q24 | `N.L.narrow_typed`, `Bool.L.narrow_typed` (`KicsLean/SortedGeneric.lean`); `tyCommand` (`Cleap/Meta/Connect.lean`); `typedGroup` (`Cleap/Meta/Typing.lean`); `t10`, `m4` (`Cleap/Tests/SortedAnswers.lean`); `#logic_typing` pins (`Cleap/Bridge/Capability.lean`) |
-| `source` requires generated typing evidence at registration; `e1p` and `e5` demoted to `sourceRaw` (Tim, 17 December) | L15, D32, D39 | `statementOf` (`Cleap/Meta/Capability.lean`); `e1p_sourceRaw`, `e5_sourceRaw`, refusal pin (`Cleap/Bridge/Capability.lean`) |
+| `source` requires generated typing evidence at registration; `e1p` and `e5` demoted to `sourceRaw` (Tim, 17 December), restored to `source` by step P1.3 (§46) | L15, D32, D39 | `statementOf` (`Cleap/Meta/Capability.lean`); `e1p_sourceRaw`, `e5_sourceRaw` (removed by P1.3), refusal pin (moved to `Cleap/Bridge/PairTypingTests.lean`) |
 
 ## 40. Design round after steps C2c, C3a–C3d, S3 and N1–N5 (`doc/REVIEW-63-79.md`) → planned verification
 
@@ -865,6 +865,20 @@ Complete; `doc/reports/REPORT-B1.md`.
 | B1.4a: `answersA` as `answersWith` at a class-free joint semantics; the executable one agrees; atom-free programs read the same both ways | D32, L4, L17, R6, R7 | `JointSem`, `answersA_iff_with`, `LawfulJoint`, `Transport.jointSem`, `Transport.lawfulJoint`; Q2, Q3 (`answers_iff_answersA_of_noAtom`, `SourceLevel.iff_joint`, `e5o_joint`) |
 | B1.4b: the reading of a query, recorded by the lifter; `source` stated over it; binding statements and `sourceRaw` refused for joint queries | D32, L4, L17, R5 | `readingExt`, `readingOf`, `statementOf`; G1, G2 (`Cleap/Bridge/ReadingTests.lean`), G3 (capability pins) |
 | B1.5: a refused key carries its reason (clash, dead field, wrong type), decided where the probe is refused | D12, L17, R9 | `RefusalReason`, `Refusal`, `refusalOf`; Q4 (`refusalOf_*_iff`, `bbfs_refused_reason`, `searchB_refused_reason`, `pvisit_refused_reason`); F1 (`b3_other`, `b10_dead`, `b10_pair`, `f1_bool`); `refused_twice`, `refused_both` |
+
+## 46. Step P1 (TASK-P1.md): products: scoped conservation, pair typing, `e1p` and `e5` back to `source`
+
+Complete through P1.4 (P1.5 optional, not reached); `doc/reports/REPORT-P1.md`.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| P1.0: products need scope: the malformed-pair map (X1), the positive control (C1), one root opened (C2), an unused pair root (C3), why liveness | D28, S1, Astra §4 | `Cleap/Tests/ScopedProducts.lean` |
+| P1.1: the product repair from the roots, coherent and well-typed in every context (X2) | S2, S3 | `TypeCode.repairT`, `repairT`, `coherent_repairT`, `wellTypedValuation_repairT`, `wellTyped_ofRootsT` (`KicsLean/ScopedRepair.lean`) |
+| P1.1: what the repair keeps, at live IDs (X3) | S4 | `Live`, `LiveScope`, `InScope.live`, `repairT_live`, `repairT_fix`, `ctorIs_repairT`, `alias_repairT`; `live_lost_repairT` |
+| P1.2: scoped conservation, no `FlatCtx` (X4); why the flat theorem is not the special case (X5) | D28, S1, S4, S5 | `N.L.sem_repairT`, `Bool.L.sem_repairT`, `ConservesScoped`, `Transport.conservesScoped`, `TypedScoped`, `wellTyped_success_scoped`, `answers_iff_raw_scoped`; `second_iff_raw`, `c1_repaired`, `c3_repaired`, `x1_repaired_unsat` (`Cleap/Tests/ScopedConservation.lean`) |
+| P1.3: typing of pair scrutinees: the product table with the lifted `Prod`, the generator's pair hypotheses, groups over different scrutinee types | Q24, S6, D39 | `ensureProdTable`, `Prod.L.TY`, `Prod.L.narrow_typed`, `Prod.L.hole_TY` (`Cleap/Meta/Connect.lean`); `hypOf?`, `typedGroup` (`Cleap/Meta/Typing.lean`) |
+| P1.3: `e1p` and `e5` back to `source` with generated typing (X6, C4); D39 refusal pinned on a query with the generator off | D39, L15 | `e1p_source`, `e5_source` (`Cleap/Bridge/Capability.lean`); `#logic_record e1p`, `e5r_true` refusal, nested-pair control `e5n` (`Cleap/Bridge/PairTypingTests.lean`); `cleap.typing` |
+| P1.4: the joint relation of `t6` over both IDs (X7), paired with the pair-valued source; the mutant with the same projection (C5) | L4, L17 | `JointOn`, `t6_semA`, `t6_joint`, `t6pS`, `t6p_obs`, `t6_joint_paired`, `t6M2_answers`, `t6M2_joint`, `t6M2_unpaired` (`Cleap/Bridge/T6Joint.lean`) |
 
 ## 47. Step K2 (TASK-K2.md): local discovery, a solver that makes progress, the counters
 
