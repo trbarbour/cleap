@@ -41,6 +41,28 @@ initialize rigidCalleeExt : MapExt Unit ← registerMapExt `Cleap.Meta.rigidCall
 /-- Skeleton map: public name ↦ skeleton name. -/
 initialize skeletonExt : MapExt Name ← registerMapExt `Cleap.Meta.skeletonExt
 
+/-- Where the typing context of a lifted query came from (R2 of doc/TASK-B1.md). -/
+inductive CtxOrigin where
+  /-- The lifter emitted `q.ctx` for the query. -/
+  | generated
+  /-- The lifter declined to emit a context, for the reason given. -/
+  | declined (why : String)
+  deriving Inhabited, BEq, Repr
+
+/-- The origin of each lifted query's typing context, written by the lifter for every query it
+lifts (`q ↦ origin`). `source` consults it: a declaration that merely has the name `q.ctx` is not
+a generated context. -/
+initialize ctxOriginExt : MapExt CtxOrigin ← registerMapExt `Cleap.Meta.ctxOriginExt
+
+/-- The instances the reader chose for each query's source term (`q ↦ constants`): the
+`CheckedOp` instance of each checked conditional (R4 of doc/TASK-B1.md). Written by `source%`,
+which reads the term the same way every time; evidence of every capability that uses the term. -/
+initialize readerChoiceExt : MapExt (Array Name) ← registerMapExt `Cleap.Meta.readerChoiceExt
+
+/-- The evidence of each registered capability (`q ++ cap ↦ declarations`): the theorem and every
+declaration the capability rests on (R4 of doc/TASK-B1.md). Its axiom profile is the union. -/
+initialize evidenceExt : MapExt (Array Name) ← registerMapExt `Cleap.Meta.evidenceExt
+
 /-- What the generators know about a lifted inductive type. -/
 structure LiftedType where
   /-- The original type. -/
