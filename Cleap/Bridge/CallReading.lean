@@ -419,6 +419,44 @@ theorem callKonst_obs : Obs (source% callKonst) (Val.ofNat 0) :=
 /-- Nor does the target: the lifted call is `0` at every fuel. -/
 theorem callKonst_L (n : Nat) : callKonst.L n = N.L.zero := rfl
 
+/-! ## A chain of calls is read in linear time (Codex on PR 122) -/
+
+/-- Thirty aliases, each calling the one before. A reader that validates a callee by a separate
+read before reading the call visits `2 ^ 30` bodies here; the reader reads each body once. -/
+@[logic] def alias0 : N := N.zero
+@[logic] def alias1 : N := alias0
+@[logic] def alias2 : N := alias1
+@[logic] def alias3 : N := alias2
+@[logic] def alias4 : N := alias3
+@[logic] def alias5 : N := alias4
+@[logic] def alias6 : N := alias5
+@[logic] def alias7 : N := alias6
+@[logic] def alias8 : N := alias7
+@[logic] def alias9 : N := alias8
+@[logic] def alias10 : N := alias9
+@[logic] def alias11 : N := alias10
+@[logic] def alias12 : N := alias11
+@[logic] def alias13 : N := alias12
+@[logic] def alias14 : N := alias13
+@[logic] def alias15 : N := alias14
+@[logic] def alias16 : N := alias15
+@[logic] def alias17 : N := alias16
+@[logic] def alias18 : N := alias17
+@[logic] def alias19 : N := alias18
+@[logic] def alias20 : N := alias19
+@[logic] def alias21 : N := alias20
+@[logic] def alias22 : N := alias21
+@[logic] def alias23 : N := alias22
+@[logic] def alias24 : N := alias23
+@[logic] def alias25 : N := alias24
+@[logic] def alias26 : N := alias25
+@[logic] def alias27 : N := alias26
+@[logic] def alias28 : N := alias27
+@[logic] def alias29 : N := alias28
+@[logic] def alias30 : N := alias29
+
+theorem alias30_reads : source% alias30 = (.nzero : Tm [] .nat) := rfl
+
 /-! ## J8: what stays out (M5) -/
 
 /-- A higher-order callee. -/

@@ -397,16 +397,6 @@ def checkedOf (s : Scope) (e : Expr) (args : Array Expr) : ReadM Expr := do
   | none, none =>
     throwError "source%: no registered checked operation (`CheckedOp`) for this conditional{indentExpr e}"
 
-/-- `fun p₁ … pₙ => body` applied to `a₁ … aₙ`, as `let x₁ := a₁; …; let xₙ := aₙ; body`
-(M4 of doc/TASK-B2.md): each binder of the `fun` becomes a `let` binder with its argument, so
-`xₙ` is innermost (`#0`), as the open reading puts the last parameter. The arguments have no
-loose bound variables, so nothing is shifted. `none` if the value has fewer binders than
-arguments. -/
-def letChain : Expr → List Expr → Option Expr
-  | e, [] => some e
-  | .lam n t b _, a :: as => (letChain b as).map fun r => .letE n t a r true
-  | _, _ :: _ => none
-
 /-- **B2.4, a call of a non-recursive declaration** (M4, M5 of doc/TASK-B2.md). The call
 `f a₁ … aₙ` of a `@[logic]` declaration `f` that is not a recursion is read as
 `let x₁ := a₁; …; let xₙ := aₙ; body`, with `body` the skeleton of `f` over its parameters: each
@@ -433,23 +423,23 @@ def callOf (rec : Scope → Expr → ReadM Expr) (s : Scope) (e : Expr) (c : Nam
     throwError "source%: an unsaturated application of `{c}` ({args.size} of its {arity} arguments) is not in the fragment{indentExpr e}"
   if args.size > arity then
     throwError "source%: `{c}` applied to {args.size} arguments, more than its {arity} parameters{indentExpr e}"
-  -- The callee must be readable open on its own: read its body over its parameters first, so a
-  -- refusal names the callee, not a construct of the caller.
-  let saved ← get
-  try
-    discard <| lambdaBoundedTelescope v arity fun xs body => do
-      unless xs.size == arity do
-        throwError "the value of `{c}` is not a `fun` over its {arity} parameters"
-      let mut sc : Scope := []
-      for x in xs do
-        sc := .binder x.fvarId! (← tyOf (← inferType x)) :: sc
-      rec sc body
-  catch ex =>
-    throwError "source%: the call of `{c}` is not in the fragment: the reader can't read `{c}` open: {ex.toMessageData}"
-  set saved
-  let some chain := letChain v args.toList
-    | throwError "source%: the value of `{c}` is not a `fun` over its {arity} parameters"
-  rec s chain
+  -- One pass (Codex on PR 122: a separate validation read made a chain of calls exponential):
+  -- each argument is read in the caller's scope, extended by the binders before it, as the
+  -- `let x := a; …` of M4 would be read; the callee's body is read once, under all of them, and a
+  -- refusal there names the callee.
+  let rec chain : Scope → Expr → List Expr → ReadM Expr
+    | sc, body, [] => do
+      try rec sc body
+      catch ex =>
+        throwError "source%: the call of `{c}` is not in the fragment: the reader can't read `{c}` open: {ex.toMessageData}"
+    | sc, .lam n t b _, a :: as => do
+      let ty ← tyOf t
+      let ea ← rec sc a
+      withLocalDeclD n t fun x => do
+        let eb ← chain (.binder x.fvarId! ty :: sc) (b.instantiate1 x) as
+        mkAppM ``Cleap.Source.Tm.let_ #[ea, eb]
+    | _, _, _ :: _ => throwError "source%: the value of `{c}` is not a `fun` over its {arity} parameters"
+  chain s v args.toList
 
 /-- The source term of a skeleton expression, under the scope `s`, within a depth bound. -/
 def tmOfAux : Nat → Scope → Expr → ReadM Expr
