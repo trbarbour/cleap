@@ -140,6 +140,9 @@ partial def walk (m : Mode) (lemmas : Array Cand) (fuel : Nat) (g : MVarId) : Me
   if m == .typed && ty.isAppOfArity ``Eq 3 then
     let s ← saveState
     try g.refl; return true
+    catch _ => s.restore
+    -- Or a hypothesis: the sort of a typed hole, in a match site's narrowing.
+    try g.assumption; return true
     catch _ => s.restore; return false
   -- Hypotheses first: they are the arguments' own monotonicity.
   let hyps ← g.withContext do

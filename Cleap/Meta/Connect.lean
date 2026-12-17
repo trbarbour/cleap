@@ -319,9 +319,44 @@ def connectGoodness (t L : Name) (r : RefShape) (lifted : List (Name × Nat)) :
     modify fun st => { st with messages := msgs0 }
     return #[]
 
+/-- The typing predicate of a connected lifted type `L` (step N2d, stage 2): `L.TY Γ t` with the
+same rules as the reference's `Typed`, an inductive of its own so that typing proofs of match
+sites go by induction on it (as `L.SW` for goodness). -/
+def tyCommand (L R : Name) (ctors : List (Name × Nat)) : CommandElabM (TSyntax `command) := do
+  let S := mkIdent (L ++ `TY)
+  let LT := mkCIdent L
+  let RT := mkCIdent R
+  let c (s : Name) : Ident := mkCIdent (L ++ s)
+  let Γ := mkIdent `Γ
+  let mut cs : Array (TSyntax ``Parser.Command.ctor) := #[]
+  for (lc, k) in ctors do
+    let short := mkIdent (Name.mkSimple (lc.getString!))
+    let as := (List.range k).toArray.map fun j => mkIdent (Name.mkSimple s!"a{j}")
+    let hs := (List.range k).toArray.map fun j => mkIdent (Name.mkSimple s!"h{j}")
+    let mut binders : Array (TSyntax ``Parser.Term.bracketedBinder) := #[]
+    for j in [:k] do
+      binders := binders.push (← `(Parser.Term.bracketedBinderF| {$(as[j]!) : $LT}))
+    for j in [:k] do
+      binders := binders.push (← `(Parser.Term.bracketedBinderF| ($(hs[j]!) : $S $Γ $(as[j]!))))
+    let t ← appOrConst (mkCIdent lc) (as.map (⟨·.raw⟩))
+    cs := cs.push (← `(Parser.Command.ctor| | $short:ident $binders:bracketedBinder* : $S $Γ $t))
+  cs := cs ++ #[
+    ← `(Parser.Command.ctor| | $(mkIdent `choice):ident {i : KicsLean.ID}
+          {ars : List Nat} {alts : Nat → $LT} (hc : KicsLean.ChoiceOK $Γ i ars)
+          (h : ∀ k, $S $Γ (alts k)) : $S $Γ ($(c `choice) i ars alts)),
+    ← `(Parser.Command.ctor| | $(mkIdent `fail):ident : $S $Γ $(c `fail)),
+    ← `(Parser.Command.ctor| | $(mkIdent `hole):ident {i : KicsLean.ID}
+          (hi : KicsLean.sortOf $Γ i = some (KicsLean.SortedTerm.srt $RT)) : $S $Γ ($(c `hole) i)),
+    ← `(Parser.Command.ctor| | $(mkIdent `guard):ident {g : KicsLean.ID}
+          {c : KicsLean.Constraint} {x : $LT} (hc : KicsLean.ConstraintOK $Γ c) (h : $S $Γ x) :
+          $S $Γ ($(c `guard) g c x)),
+    ← `(Parser.Command.ctor| | $(mkIdent `cut):ident : $S $Γ $(c `cut))]
+  `(command| inductive $S:ident ($Γ : KicsLean.SortCtx) : $LT → Prop where $cs:ctor*)
+
 /-- The suffixes of the typing declarations `connectTyping` adds under `T.L` (step N2d). -/
 def typingSuffixes : List Name :=
-  [`refHomC, `instTypedShape, `toRef_typed, `ofRef_typed, `unify_typed, `instConserves]
+  [`refHomC, `instTypedShape, `toRef_typed, `ofRef_typed, `unify_typed, `instConserves, `TY,
+   `TY.toRef, `TY.typed, `ofRef_TY, `TY_of_typed, `narrow_typed]
 
 /-- The typing lemmas of a connected type (step N2d): a typing shape by transport, `toRef` and
 `ofRef`, `=:=` (when the reference has `unify_typed`), and one lemma per constructor, from the
@@ -383,9 +418,34 @@ def connectTyping (t L : Name) (r : RefShape) (lifted : List (Name × Nat)) :
       elabCommand (← `(command| theorem $(mkIdent nm):ident $binders:bracketedBinder* :
           KicsLean.SortedTerm.Typed Γ $tm := $pf))
       lemmas := lemmas.push nm
+    -- Stage 2: the typing predicate for induction, both ways, and narrowing.
+    elabCommand (← tyCommand L r.ref lifted)
+    elabCommand (← `(command| theorem $(mkIdent (n `TY.toRef)):ident {Γ : KicsLean.SortCtx}
+        {t : $LT} (h : $(id `TY) Γ t) : $(mkCIdent refTyped) Γ ($(id `toRef) t) := by
+      induction h <;> simp only [$(id `toRef):ident] <;> constructor <;> assumption))
+    elabCommand (← `(command| theorem $(mkIdent (n `TY.typed)):ident {Γ : KicsLean.SortCtx}
+        {t : $LT} (h : $(id `TY) Γ t) : KicsLean.SortedTerm.Typed Γ t := $(id `TY.toRef) h))
+    elabCommand (← `(command| theorem $(mkIdent (n `ofRef_TY)):ident {Γ : KicsLean.SortCtx}
+        {t : $RT} (h : $(mkCIdent refTyped) Γ t) : $(id `TY) Γ ($(id `ofRef) t) := by
+      induction h <;> simp only [$(id `ofRef):ident] <;> constructor <;> assumption))
+    elabCommand (← `(command| theorem $(mkIdent (n `TY_of_typed)):ident {Γ : KicsLean.SortCtx}
+        {t : $LT} (h : KicsLean.SortedTerm.Typed Γ t) : $(id `TY) Γ t := by
+      have h' : $(id `TY) Γ ($(id `ofRef) ($(id `toRef) t)) := $(id `ofRef_TY) h
+      rwa [$(id `ofRef_toRef):ident] at h'))
+    if env0.contains (r.ref ++ `narrow_typed) then
+      elabCommand (← `(command| theorem $(mkIdent (n `narrow_typed)):ident {β γ : Type}
+          [KicsLean.NonDet β] [KicsLean.Normalize β] [KicsLean.Semantics β γ]
+          [KicsLean.SortedTerm β γ] [KicsLean.TypedShape β γ] {Γ : KicsLean.SortCtx}
+          {i : KicsLean.ID} (hi : KicsLean.sortOf Γ i = some (KicsLean.SortedTerm.srt $RT))
+          {k : $LT → β} (hk : ∀ t, KicsLean.SortedTerm.Typed Γ t → KicsLean.SortedTerm.Typed Γ (k t)) :
+          KicsLean.SortedTerm.Typed Γ ($(id `narrow) i k) :=
+        $(mkCIdent (r.ref ++ `narrow_typed)) (k := fun r => k ($(id `ofRef) r)) hi
+          fun _ ht => hk _ ($(id `ofRef_typed) ht)))
+      lemmas := lemmas.push (n `narrow_typed)
     let errors := (← get).messages.toList.filter (·.severity == .error) |>.length
     if errors > errors0 then throwError "the typing lemmas did not elaborate"
-    let mut extra : Array Name := #[n `refHomC, n `instTypedShape]
+    let mut extra : Array Name := #[n `refHomC, n `instTypedShape, n `TY.toRef, n `TY.typed, n `ofRef_TY,
+      n `TY_of_typed]
     -- `Conserves` only where the reference conserves (numbers and Booleans): an attempt that
     -- fails (a product reference) is undone and leaves the rest.
     let env1 ← getEnv

@@ -1243,11 +1243,11 @@ def liftGroup (src : Name) : CommandElabM Bool := do
   match st.mainGroup? with
   | some g => emitGoodness g none lifts
   | none => emitGoodness #[] lifts[0]? lifts
-  -- Typing of a query (step N2d, stage 1): plain lifts only.
+  -- Typing (step N2d): the match sites (stage 2), then a plain query (stage 1).
+  for g in st.siteGroups.reverse do emitTypedGroup g
   match st.mainGroup?, lifts[0]? with
   | none, some l => emitTyping l
-  | some _, some l =>
-    modifyEnv fun env => noTypedExt.addEntry env (l, "a definition with match sites or recursion (typing stage 2)")
+  | some g, _ => emitTypedGroup g
   | _, none => pure ()
   return true
 

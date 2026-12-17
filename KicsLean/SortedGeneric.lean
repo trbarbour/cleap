@@ -111,6 +111,42 @@ theorem choiceOK_branch {Γ : SortCtx} {p : Path} (h : Γ p = some .branch) :
   | 0, hk => cases hk; exact ⟨h, rfl⟩
   | 1, hk => cases hk; exact ⟨h, rfl⟩
 
+/-- Narrowing a number hole is a typed choice. -/
+theorem choiceOK_nat {Γ : SortCtx} {i : ID} (hi : sortOf Γ i = some .nat) :
+    ChoiceOK Γ i [0, 1] := by
+  intro k a h
+  match k, h with
+  | 0, h => cases h; exact ctorOK_nat hi (.inl ⟨rfl, rfl⟩)
+  | 1, h => cases h; exact ctorOK_nat hi (.inr ⟨rfl, rfl⟩)
+
+/-- Narrowing a typed number hole, with a continuation that keeps typing, is typed (stage 2). -/
+theorem N.L.narrow_typed {β γ : Type} [NonDet β] [Normalize β] [Semantics β γ] [SortedTerm β γ]
+    [TypedShape β γ] {Γ : SortCtx} {i : ID} (hi : sortOf Γ i = some .nat) {k : N.L → β}
+    (hk : ∀ t, N.L.Typed Γ t → SortedTerm.Typed Γ (k t)) :
+    SortedTerm.Typed Γ (N.L.narrow i k) := by
+  apply TypedShape.choice_typed (choiceOK_nat hi)
+  intro j
+  match j with
+  | 0 => exact hk _ .zero
+  | 1 => exact hk _ (.succ (.hole (by show sortOf Γ (.arg 0 i) = _; rw [sortOf_arg, hi]; rfl)))
+  | _ + 2 => exact TypedShape.fail_typed
+
+/-- Narrowing a typed Boolean hole, with a continuation that keeps typing, is typed. -/
+theorem Bool.L.narrow_typed {β γ : Type} [NonDet β] [Normalize β] [Semantics β γ] [SortedTerm β γ]
+    [TypedShape β γ] {Γ : SortCtx} {i : ID} (hi : sortOf Γ i = some .bool) {k : Bool.L → β}
+    (hk : ∀ t, Bool.L.Typed Γ t → SortedTerm.Typed Γ (k t)) :
+    SortedTerm.Typed Γ (Bool.L.narrow i k) := by
+  apply TypedShape.choice_typed (choiceOK_bool hi)
+  intro j
+  match j with
+  | 0 => exact hk _ .false
+  | 1 => exact hk _ .true
+  | _ + 2 => exact TypedShape.fail_typed
+
+/-- info: 'KicsLean.N.L.narrow_typed' does not depend on any axioms -/
+#guard_msgs in #print axioms N.L.narrow_typed
+/-- info: 'KicsLean.Bool.L.narrow_typed' does not depend on any axioms -/
+#guard_msgs in #print axioms Bool.L.narrow_typed
 /-- info: 'KicsLean.Transport.typedShape' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Transport.typedShape
 /-- info: 'KicsLean.ensure.L_typed' depends on axioms: [propext, Quot.sound] -/

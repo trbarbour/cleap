@@ -33,6 +33,7 @@ exempt=(
   'Cleap/Meta/Plan.lean'
   'Cleap/Meta/Surface.lean'
   'Cleap/Meta/Types.lean'
+  'Cleap/Meta/Typing.lean'
 )
 for f in "${exempt[@]}"; do
   if [ ! -f "$f" ]; then

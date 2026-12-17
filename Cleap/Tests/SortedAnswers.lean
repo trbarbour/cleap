@@ -31,6 +31,12 @@ valuations that are **sorted** by its context; doc/reports/REPORT-N2.md. Tests:
 * **T9, `cyclic`.** The generated conservation carries `cyclic`'s emptiness to the sorted
   relation.
 * **M3, products.** A product query gets no typing, with its reason recorded.
+* **T10, match sites (N2d stage 2).** A match on a free variable narrows it; the generated
+  typing of the match site (`flipC.L.typed`, by induction on `Coin.L.TY`) makes the query typed
+  and conserving.
+* **M4, a mis-sorted scrutinee.** Under a context that declares the narrowed root a number, the
+  query is not typed: narrowing offers two constants where a number's second constructor has a
+  field.
 -/
 
 namespace Cleap.Tests.SortedAnswers
@@ -298,9 +304,51 @@ info: pairN: not typed: the result type has no `SortedTerm` instance (typing of 
 -/
 #guard_msgs in #logic_typing pairN
 
+/-! ## T10, M4: match sites (step N2d, stage 2) -/
+
+/-- A two-constant type. -/
+inductive Coin where
+  | heads
+  | tails
+  deriving DecidableEq, Repr, Inhabited, Lifted
+
+/-- A match on its argument. -/
+@[logic] def flipC (c : Coin) : Coin := match c with | .heads => .tails | .tails => .heads
+
+/-- The match narrows a free coin. -/
+@[logic] def flipFree : Coin := let x : Coin := free; flipC x
+
+/-- info: flipC: typed: flipC.L.typed; not conserving: not a query -/
+#guard_msgs in #logic_typing flipC
+/-- info: flipFree: typed: flipFree.typed; conserving: flipFree.sorted_iff_raw -/
+#guard_msgs in #logic_typing flipFree
+
+/-- **T10.** The narrowing query's sorted and raw answers agree, by generated typing. -/
+theorem t10 (v : Coin) :
+    KicsLean.answers flipFree.ctx (fun n s => flipFree.L n s) v ↔
+      KicsLean.answersRaw (fun n s => flipFree.L n s) v :=
+  flipFree.sorted_iff_raw v
+
+/-- `flipFree`'s root declared a number. -/
+def ctxNat : SortCtx
+  | [0] => some (.data .nat)
+  | _ => none
+
+/-- **M4.** Under `ctxNat` the query is not typed: a number's constructor `succ` has a field,
+and the narrowing choice offers two constants. -/
+theorem m4 : ¬ SortedTerm.Typed ctxNat (flipFree.L 1 Supply.root) := by
+  intro h
+  have h' := Coin.L.TY_of_typed h
+  simp only [flipFree.L, flipC.L, flipC.G] at h'
+  cases h' with
+  | choice hc _ =>
+    obtain ⟨fs, hfs, hlen⟩ := hc 1 0 rfl
+    cases hfs
+    cases hlen
+
 /-! ## Axioms -/
 
-/-- info: audit: 180 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 179 none, 1 propext + Quot.sound; 251 generated proofs, structural, executable, profiles: 126 none, 125 propext + Quot.sound -/
+/-- info: audit: 203 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 202 none, 1 propext + Quot.sound; 360 generated proofs, structural, executable, profiles: 166 none, 194 propext + Quot.sound -/
 #guard_msgs in
 #audit_generated
 /-- info: 'Cleap.Tests.SortedAnswers.t1' does not depend on any axioms -/
@@ -325,5 +373,9 @@ info: pairN: not typed: the result type has no `SortedTerm` instance (typing of 
 #guard_msgs in #print axioms t8_positive
 /-- info: 'Cleap.Tests.SortedAnswers.t9' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms t9
+/-- info: 'Cleap.Tests.SortedAnswers.t10' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms t10
+/-- info: 'Cleap.Tests.SortedAnswers.m4' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms m4
 
 end Cleap.Tests.SortedAnswers
