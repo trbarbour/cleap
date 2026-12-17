@@ -59,6 +59,7 @@ import KicsLean.BranchPrune
 import KicsLean.BranchRounds
 import KicsLean.BranchPar
 import KicsLean.BranchDelivery
+import KicsLean.BranchReserve
 import KicsLean.BranchParTasks
 import KicsLean.SolverProgress
 import KicsLean.AtomGuard

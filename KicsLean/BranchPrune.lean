@@ -281,7 +281,25 @@ structure PResult (α : Type) where
 
 section Prune
 
-variable (S : TypingCtx) (solver : List Atom → Verdict) (slice : Nat)
+/-- **A fee policy** (C6 of doc/TASK-K1.md): how much of its share `s` a child with a non-empty log
+may spend on a refutation. `fee` caps it by the share, so every policy satisfies `spent ≤ credit`
+and the theorems of step C3b; they are stated once, for any policy. -/
+structure FeePolicy where
+  /-- The most a check may take, given the share. -/
+  allow : Nat → Nat
+
+/-- **The slice policy** (step C3b, the default): a check may take at most `slice`. -/
+@[reducible] def FeePolicy.slice (slice : Nat) : FeePolicy := ⟨fun _ => slice⟩
+
+/-- **The reserve policy** (C6, K1.3): a check may take at most `slice` of what its share holds
+above `reserve`, which is kept for the leaf. -/
+@[reducible] def FeePolicy.reserve (slice reserve : Nat) : FeePolicy := ⟨fun s => min slice (s - reserve)⟩
+
+/-- A number is the slice policy, so callers that pass a slice are unchanged. -/
+instance : Coe Nat FeePolicy := ⟨FeePolicy.slice⟩
+instance {n : Nat} : OfNat FeePolicy n := ⟨FeePolicy.slice n⟩
+
+variable (S : TypingCtx) (solver : List Atom → Verdict) (slice : FeePolicy)
 
 /-- **A certified refutation** with fuel `f`: the exact store of the branch's map and the columns
 of its log, with the log's atoms, has every leaf closed. False for an empty log, for no fuel, and
@@ -293,9 +311,9 @@ def refute (f : Nat) (b : Branch) : Bool :=
     | none => false
     | some E => (solve solver f (E.atoms ++ b.log.toAtoms)).all Leaf.isClosed
 
-/-- What a child with share `s` may spend on its refutation: nothing with an empty log, else at
-most `slice`. -/
-def fee (b : Branch) (s : Nat) : Nat := if b.log.isEmpty then 0 else min slice s
+/-- What a child with share `s` may spend on its refutation: nothing with an empty log, else
+what the policy allows, and never more than the share. -/
+def fee (b : Branch) (s : Nat) : Nat := if b.log.isEmpty then 0 else min (slice.allow s) s
 
 /-- Children with their shares: each pays its fee for a refutation; a refuted child is dropped, a
 kept one carries the rest of its share. Also returns the fuel spent and the calls made. -/
@@ -368,7 +386,7 @@ variable {α : Type} [NonDet α] [Normalize α] {β : Type} [Semantics α β] [A
 
 /-- **One pruned round with the leaf check** (step C3b). `credit` is the round's solver credit,
 `slice` the most a guard check may take of a branch's share. -/
-def searchP (S : TypingCtx) (solver : List Atom → Verdict) (credit slice : Nat) (t : α)
+def searchP (S : TypingCtx) (solver : List Atom → Verdict) (credit : Nat) (slice : FeePolicy) (t : α)
     (budget : Nat := defaultBudget) : PSearchResult α :=
   let r := pbfs S solver slice t credit budget
   let cs := r.answers.reverse.filterMap fun x =>
@@ -383,7 +401,7 @@ end Round
 
 section PruneLaws
 
-variable (S : TypingCtx) (solver : List Atom → Verdict) (slice : Nat)
+variable (S : TypingCtx) (solver : List Atom → Verdict) (slice : FeePolicy)
 
 theorem fee_le (b : Branch) (s : Nat) : fee slice b s ≤ s := by
   unfold fee; split
@@ -473,7 +491,7 @@ end PruneLaws
 section VisitLaws
 
 variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β] [Completes α β]
-  [TermTyping α β] [BranchTerm α β] (S : TypingCtx) (solver : List Atom → Verdict) (slice : Nat)
+  [TermTyping α β] [BranchTerm α β] (S : TypingCtx) (solver : List Atom → Verdict) (slice : FeePolicy)
   (t : α)
 
 theorem pvisit_kids (n : Branch × Nat) (r : PResult α) :
@@ -549,7 +567,7 @@ section Theorems
 
 variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β] [Completes α β]
   [TermTyping α β] [BranchTerm α β] {S : TypingCtx} {solver : List Atom → Verdict}
-  {credit slice : Nat}
+  {credit : Nat} {slice : FeePolicy}
 
 /-- Every answer of a pruned round of a good, typed term has a valid branch and is the value of
 its branch's probe. -/
@@ -693,7 +711,7 @@ end Theorems
 section Agreement
 
 variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β] [Completes α β]
-  [TermTyping α β] [BranchTerm α β] (S : TypingCtx) (solver : List Atom → Verdict) (slice : Nat)
+  [TermTyping α β] [BranchTerm α β] (S : TypingCtx) (solver : List Atom → Verdict) (slice : FeePolicy)
 
 /-- A pruned result as a binding-only result. -/
 def forgetP (r : PResult α) : Result α :=
@@ -847,7 +865,10 @@ theorem prune_slice_zero (S : TypingCtx) (solver : List Atom → Verdict) :
   | _ :: _, [] => ⟨rfl, rfl⟩
   | b :: bs, s :: ss => by
     have ih := prune_slice_zero S solver bs ss
-    have hf : fee 0 b s = 0 := by unfold fee; split <;> simp
+    have hf : fee 0 b s = 0 := by
+      unfold fee; split
+      · rfl
+      · exact Nat.zero_min s
     simp only [prune, hf]
     split <;> simp [ih.1, ih.2]
 
