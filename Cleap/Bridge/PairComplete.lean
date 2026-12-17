@@ -300,8 +300,71 @@ theorem AgreeOn.cons_right {c : List Nat} {R : List (List Nat)} {r r' : List Nat
     (h : AgreeOn (c :: R) r r') : AgreeOn R r r' :=
   fun p hp => h p (List.mem_cons_of_mem c hp)
 
-/-- **`Supp R t`**: `t` reads only the roots in `R` (the fragment's let-bound terms: numerals,
-holes, choices; no guards). -/
+/-- The roots a decision reads besides its own ID lie in `R`: an alias's target (W12). -/
+def dsupp (R : List (List Nat)) : KicsLean.Decision → Prop
+  | .ctor _ _ => True
+  | .alias j => rootOf j ∈ R
+
+/-- The roots of a list of bindings, alias targets included, lie in `R`. -/
+def bsupp (R : List (List Nat)) : KicsLean.Binds → Prop
+  | [] => True
+  | (i, d) :: bs => rootOf i ∈ R ∧ dsupp R d ∧ bsupp R bs
+
+/-- The roots of an atom's terms lie in `R`. -/
+def tsupp (R : List (List Nat)) : List (ID × Int) → Prop
+  | [] => True
+  | (x, _) :: ts => rootOf x ∈ R ∧ tsupp R ts
+
+/-- **The roots a constraint reads lie in `R`** (W12 of doc/TASK-K2.md): a binding reads its ID
+and, for an alias, the alias's target; an atom reads the IDs of its terms. Decidable, so that it
+is decided on concrete lists (`by decide`). -/
+def csupp (R : List (List Nat)) : KicsLean.Constraint → Prop
+  | .bind bs => bsupp R bs
+  | .atom a => tsupp R a.terms
+
+instance dsupp.dec (R : List (List Nat)) : (d : KicsLean.Decision) → Decidable (dsupp R d)
+  | .ctor _ _ => instDecidableTrue
+  | .alias j => inferInstanceAs (Decidable (rootOf j ∈ R))
+
+instance bsupp.dec (R : List (List Nat)) : (bs : KicsLean.Binds) → Decidable (bsupp R bs)
+  | [] => instDecidableTrue
+  | (i, d) :: bs =>
+    have := dsupp.dec R d; have := bsupp.dec R bs
+    inferInstanceAs (Decidable (rootOf i ∈ R ∧ dsupp R d ∧ bsupp R bs))
+
+instance tsupp.dec (R : List (List Nat)) : (ts : List (ID × Int)) → Decidable (tsupp R ts)
+  | [] => instDecidableTrue
+  | (x, _) :: ts =>
+    have := tsupp.dec R ts
+    inferInstanceAs (Decidable (rootOf x ∈ R ∧ tsupp R ts))
+
+instance csupp.dec (R : List (List Nat)) : (c : KicsLean.Constraint) → Decidable (csupp R c)
+  | .bind bs => bsupp.dec R bs
+  | .atom a => tsupp.dec R a.terms
+
+theorem dsupp_mono {R : List (List Nat)} (X : List (List Nat)) :
+    ∀ {d : KicsLean.Decision}, dsupp R d → dsupp (X ++ R) d
+  | .ctor _ _, _ => trivial
+  | .alias _, h => List.mem_append_right X h
+
+theorem bsupp_mono {R : List (List Nat)} (X : List (List Nat)) :
+    ∀ {bs : KicsLean.Binds}, bsupp R bs → bsupp (X ++ R) bs
+  | [], _ => trivial
+  | (_, _) :: _, ⟨h1, h2, h3⟩ => ⟨List.mem_append_right X h1, dsupp_mono X h2, bsupp_mono X h3⟩
+
+theorem tsupp_mono {R : List (List Nat)} (X : List (List Nat)) :
+    ∀ {ts : List (ID × Int)}, tsupp R ts → tsupp (X ++ R) ts
+  | [], _ => trivial
+  | (_, _) :: _, ⟨h1, h2⟩ => ⟨List.mem_append_right X h1, tsupp_mono X h2⟩
+
+theorem csupp_mono {R : List (List Nat)} (X : List (List Nat)) :
+    ∀ {c : KicsLean.Constraint}, csupp R c → csupp (X ++ R) c
+  | .bind _, h => bsupp_mono X h
+  | .atom _, h => tsupp_mono X h
+
+/-- **`Supp R t`**: `t` reads only the roots in `R`: numerals, holes, choices and, from step K2
+(H11), guards, whose constraint reads only `R` (`csupp`) and whose continuation is supported.
+The operands of a unifier are `NoAtom` terms and need no more (W12). -/
 inductive Supp (R : List (List Nat)) : KicsLean.N.L → Prop
   | zero : Supp R .zero
   | succ {x : KicsLean.N.L} : Supp R x → Supp R (.succ x)
@@ -309,6 +372,8 @@ inductive Supp (R : List (List Nat)) : KicsLean.N.L → Prop
       rootOf i ∈ R → (∀ k, Supp R (alts k)) → Supp R (.choice i ars alts)
   | fail : Supp R .fail
   | hole {i : ID} : rootOf i ∈ R → Supp R (.hole i)
+  | guard {g : ID} {c : KicsLean.Constraint} {x : KicsLean.N.L} :
+      csupp R c → Supp R x → Supp R (.guard g c x)
   | cut : Supp R .cut
 
 theorem Supp.mono_append {R : List (List Nat)} (X : List (List Nat)) :
@@ -318,6 +383,7 @@ theorem Supp.mono_append {R : List (List Nat)} (X : List (List Nat)) :
   | _, .choice hi ha => .choice (List.mem_append_right X hi) fun k => (ha k).mono_append X
   | _, .fail => .fail
   | _, .hole hi => .hole (List.mem_append_right X hi)
+  | _, .guard hc hx => .guard (csupp_mono X hc) (hx.mono_append X)
   | _, .cut => .cut
 
 theorem Supp.mono_cons {R : List (List Nat)} (c : List Nat) {t : KicsLean.N.L} (h : Supp R t) :
@@ -327,6 +393,46 @@ theorem Supp.mono_cons {R : List (List Nat)} (c : List Nat) {t : KicsLean.N.L} (
 theorem choose_agree {r r' : List Nat → GTerm} {i : ID} (h : r (rootOf i) = r' (rootOf i))
     (ars : List Nat) : choose (val r) i ars = choose (val r') i ars := by
   unfold choose; rw [val_agree i h]
+
+theorem sumRead_agree {R : List (List Nat)} {r r' : List Nat → GTerm} (hR : AgreeOn R r r') :
+    ∀ (ts : List (ID × Int)), tsupp R ts →
+      KicsLean.LinAtom.sumRead (fun x => KicsLean.N.L.decode (val r x)) ts =
+        KicsLean.LinAtom.sumRead (fun x => KicsLean.N.L.decode (val r' x)) ts
+  | [], _ => rfl
+  | (x, _) :: ts, ⟨h1, h2⟩ => by
+    unfold KicsLean.LinAtom.sumRead
+    rw [val_agree x (hR _ h1), sumRead_agree hR ts h2]
+
+/-- An atom whose IDs' roots lie in `R` has the same truth under agreeing root assignments. -/
+theorem truth_agree {R : List (List Nat)} {r r' : List Nat → GTerm} (hR : AgreeOn R r r')
+    {a : KicsLean.LinAtom} (h : csupp R (.atom a)) : a.truth (val r) = a.truth (val r') := by
+  show KicsLean.LinAtom.truthR _ a = KicsLean.LinAtom.truthR _ a
+  unfold KicsLean.LinAtom.truthR
+  rw [sumRead_agree hR a.terms h]
+
+/-- Bindings whose roots and alias targets lie in `R` hold alike under agreeing root
+assignments. -/
+theorem satB_agree {R : List (List Nat)} {r r' : List Nat → GTerm} (hR : AgreeOn R r r') :
+    ∀ (bs : KicsLean.Binds), bsupp R bs →
+      KicsLean.satB (val r) bs = KicsLean.satB (val r') bs
+  | [], _ => rfl
+  | (i, d) :: bs, ⟨hi, hd, h3⟩ => by
+    have hd' : d.holds (val r) i = d.holds (val r') i := by
+      cases d with
+      | ctor k a =>
+        show (val r i).ctorIs k a = (val r' i).ctorIs k a
+        rw [val_agree i (hR _ hi)]
+      | alias j =>
+        show decide (val r i = val r j) = decide (val r' i = val r' j)
+        rw [val_agree i (hR _ hi), val_agree j (hR _ hd)]
+    show (d.holds (val r) i && KicsLean.satB (val r) bs) = (d.holds (val r') i && KicsLean.satB (val r') bs)
+    rw [hd', satB_agree hR bs h3]
+
+/-- A supported constraint holds alike under agreeing root assignments. -/
+theorem holds_agree {R : List (List Nat)} {r r' : List Nat → GTerm} (hR : AgreeOn R r r')
+    {bs : KicsLean.Binds} (h : csupp R (.bind bs)) :
+    (KicsLean.Constraint.bind bs).holds (val r) = (KicsLean.Constraint.bind bs).holds (val r') :=
+  satB_agree hR bs h
 
 /-- A supported term reads the same approximate value under agreeing root assignments. -/
 theorem pval_agree {R : List (List Nat)} {r r' : List Nat → GTerm} (hR : AgreeOn R r r') :
@@ -340,6 +446,10 @@ theorem pval_agree {R : List (List Nat)} {r r' : List Nat → GTerm} (hR : Agree
     | some k => exact pval_agree hR (ha k)
   | _, .fail => rfl
   | .hole i, .hole hi => by show gval _ = gval _; rw [val_agree i (hR _ hi)]
+  | .guard _ (.bind bs) _, .guard hc hx => by
+    rw [pval.eq_6, pval.eq_6, holds_agree hR hc, pval_agree hR hx]
+  | .guard _ (.atom a) _, .guard hc hx => by
+    rw [pval.eq_7, pval.eq_7, truth_agree hR hc, pval_agree hR hx]
   | _, .cut => rfl
 
 /-- A supported term selects the same branch under agreeing root assignments. -/
@@ -354,6 +464,10 @@ theorem csel_agree {R : List (List Nat)} {r r' : List Nat → GTerm} (hR : Agree
     | some k => exact csel_agree hR (ha k)
   | _, .fail => rfl
   | .hole i, .hole hi => by rw [csel.eq_5, csel.eq_5, val_agree i (hR _ hi)]
+  | .guard _ (.bind bs) _, .guard hc hx => by
+    rw [csel.eq_6, csel.eq_6, holds_agree hR hc, csel_agree hR hx]
+  | .guard _ (.atom a) _, .guard hc hx => by
+    rw [csel.eq_7, csel.eq_7, truth_agree hR hc, csel_agree hR hx]
   | _, .cut => rfl
 
 /-- The predecessor a supported term selects is supported. -/
@@ -370,6 +484,16 @@ theorem Supp.csel {R : List (List Nat)} {σ : Valuation} :
   | .hole i, _, .hole hi, h => by
     obtain ⟨_, _, rfl⟩ := csel_hole_succ h
     exact .hole hi
+  | .guard _ (.bind bs) _, _, .guard _ hx, h => by
+    rw [csel.eq_6] at h
+    cases hb : (KicsLean.Constraint.bind bs).holds σ
+    · rw [hb] at h; cases h
+    · rw [hb, if_pos rfl] at h; exact Supp.csel hx h
+  | .guard _ (.atom a) _, _, .guard _ hx, h => by
+    rw [csel.eq_7] at h
+    cases hb : a.truth σ
+    · rw [hb] at h; cases h
+    · rw [hb, if_pos rfl] at h; exact Supp.csel hx h
   | _, _, .cut, h => nomatch h
 
 /-- One level of the case function keeps supports. -/
@@ -385,6 +509,7 @@ theorem Supp.caseG {R : List (List Nat)} {k : KicsLean.N.L → KicsLean.N.L} {tz
       | 0 => hk _ .zero
       | 1 => hk _ (.succ (.hole hi))
       | _ + 2 => .fail
+  | _, .guard hc hx => .guard hc (Supp.caseG hk hz hf hx)
   | _, .cut => .cut
 
 /-- The case function keeps supports. -/

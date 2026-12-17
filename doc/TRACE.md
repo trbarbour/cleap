@@ -854,7 +854,7 @@ That `statementOf` accepts any declaration named `q.ctx` was confirmed by readin
 
 ## 47. Step K2 (TASK-K2.md): local discovery, a solver that makes progress, the counters
 
-In progress; `doc/reports/REPORT-K2.md`.
+Complete except the optional A6; `doc/reports/REPORT-K2.md`.
 
 | Facility | Requirement | Evidence |
 | --- | --- | --- |
@@ -870,3 +870,6 @@ In progress; `doc/reports/REPORT-K2.md`.
 | H9: check attempts, solver invocations and fuel allocated named apart; invocations ≤ attempts | D14, W9 | `invocations`, `invocations_le_attempts` (`KicsLean/Counters.lean`); `h9_attempt_without_invocation`, `h9_b6` (`Cleap/Tests/Counters.lean`) |
 | H10, Y3: least slice credit for `b6` is 12, every smaller credit checked | D25, W10 | `p1_slice_below_11`, `p1_slice_least`, `p1_reserve_from_2` |
 | Y4: the prefix of a pruned parallel round binds each level once; probes, store builds and solver calls counted in compiled code against the logical counts | D14, D25, W9 | `gprefix`, `gprefix_level` (`KicsLean/BranchPar.lean`); `BenchY4.lean`, `scripts/bench-y4.sh`; REPORT-K2 §3 |
+| H11: `Supp.guard`: a guarded term reads the roots of its constraint (bindings, alias targets, atom IDs) and of its continuation; a guard inside a let-bound term paired | W12, D34, F7 (REVIEW-81-95) | `csupp`, `Supp.guard`, `truth_agree`, `satB_agree` (`Cleap/Bridge/PairComplete.lean`); `letGuard_paired` (`Cleap/Bridge/GuardSupp.lean`) |
+| H12, H13: `sumTo`'s body at a choice of two targets, paired from the rules at the reader's own term of the declaration | D34, D38, V4, T4 (REVIEW-81-95) | `sumChoice_paired`, `sumChoice_source` (`Cleap/Bridge/SumChoice.lean`) |
+| Y6: a recursion whose single scrutinee is a pair is refused, pinned | T5, L3, D3 | `pairRec` (`Cleap/Bridge/ExtractRecTests.lean`) |
