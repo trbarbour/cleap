@@ -1,5 +1,5 @@
 import Cleap.Tests.SolverProgress
-import KicsLean.LocalDiscovery
+import KicsLean.Schedule
 
 /-!
 # Tests of local discovery (step K2, part A2, doc/TASK-K2.md H6)
@@ -199,6 +199,21 @@ theorem sib_witnessed : ∃ σ, ∀ j, 8 ≤ j →
       subst this; simp [envOf]; omega
     · simp only [refFuel, hw, Nat.pow_one]; omega
 
+/-- **W1 on `sib`** (after K2): the general schedule theorem gives the same shape with an
+unnamed stage; `sib_witnessed` names it (8), and `sib_stages` shows the first (5). -/
+theorem sib_schedule : ∃ σ J, ∀ j, J ≤ j →
+    ∃ m, ⟨⟨.zero, leafB⟩, .witnessed m⟩ ∈ (searchP ctx6 (refSolver j) (2 ^ j) 5 sib (2 ^ j)).candidates ∧
+      leafB.Holds ctx6 σ := by
+  obtain ⟨σ, hH⟩ := exists_holding
+  have hs := leaf_store
+  cases hE : exactStore ctx6 leafB.map leafB.log.cols with
+  | none => rw [hE] at hs; cases hs
+  | some E =>
+    rw [hE] at hs
+    simp only [Option.map_some, Option.some.injEq, Prod.mk.injEq] at hs
+    exact ⟨σ, schedule_witnessed (β := Nat) ctx6 (fun _ => none) 5 sib_branching (sib_derivation hH)
+      rfl hE (checkModel_sound hs.1)⟩
+
 /-- The rounds by stage: nothing up to stage 1, unresolved at stages 2 to 4, witnessed from 5 on,
 never exhaustive. -/
 theorem sib_stages : (List.range 10).map (fun j => pview (searchP ctx6 (refSolver j) (2 ^ j) 5 sib (2 ^ j))) =
@@ -213,5 +228,7 @@ theorem sib_stages : (List.range 10).map (fun j => pview (searchP ctx6 (refSolve
 
 /-- info: 'Cleap.Tests.LocalDiscovery.sib_witnessed' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms sib_witnessed
+/-- info: 'Cleap.Tests.LocalDiscovery.sib_schedule' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sib_schedule
 
 end Cleap.Tests.LocalDiscovery
