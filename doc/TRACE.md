@@ -851,3 +851,17 @@ That `statementOf` accepts any declaration named `q.ctx` was confirmed by readin
 | D39 | Well-typed public relation, raw capability apart | N2 was needed by a real translation proof (the bind guard beside atoms) | **Retain** |
 | D14 default policy | Fixed slice | Neither slice nor reserve dominates (K1) | **Retain** the slice; decline the staged switch |
 
+
+## 47. Step K2 (TASK-K2.md): local discovery, a solver that makes progress, the counters
+
+In progress; `doc/reports/REPORT-K2.md`.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| H1: the test solver fails `Progress` on `x = 4`, pinned beside the unknown-solver control | D40, L19 | `not_progress`, `solve_x4` (`Cleap/Tests/SolverProgress.lean`) |
+| H2: a reference solver, one split or one point per unit of fuel, sound through the driver, with the staged law | D40, L19, W2, W3 | `refSolverC`, `refSolverC_staged`, `refSolverC_sound`, `ref_explore` (`KicsLean/RefSolver.lean`); Y1 |
+| H3: no fixed radius meets `Progress`; the stage supplies the radius | D40, W1 | `refSolverC_not_progress` |
+| Y2: the C3b rows with the reference solver and a closer | D40, L19 | `y2_rows`, `y2_b2_open` |
+| H4: local discovery: a joint derivation is answered by every round with node budget `width A d`, with a credit path to its leaf; no exhaustive round assumed | L19, Q20, W4 | `local_discovery`, `gbfs_levels_state`, `JDerivation.mono` (`KicsLean/LocalDiscovery.lean`) |
+| H5: discovery, delivery and the staged law combined: a witnessed candidate from an explicit stage, no progress hypothesis | L19, D14, D40, W5, W6 | `witnessed_of_derivation` |
+| H6: an infinite sibling: no exhaustive round, the shallow solution witnessed from stage 8 | L19, D40 | `not_exhaustive_of_cutPath`; `sib_never_exhaustive`, `sib_witnessed`, `sib_stages` (`Cleap/Tests/LocalDiscovery.lean`) |
