@@ -43,14 +43,24 @@ def glevel : List ν → ρ → List ν × ρ
     (a.1 ++ b.1, b.2)
 
 /-- **The sequential prefix**: expand up to `d` levels while the node budget `b` covers each
-whole level. Returns the frontier, the result and the budget left. -/
+whole level. Returns the frontier, the result and the budget left. The level is bound once
+(step K2, A5), so that each level is visited once in compiled code whatever the compiler shares;
+`gprefix_level` unfolds it. -/
 def gprefix : Nat → Nat → List ν → ρ → List ν × ρ × Nat
   | 0, b, ns, r => (ns, r, b)
   | _ + 1, b, [], r => ([], r, b)
   | d + 1, b, n :: ns, r =>
     if (n :: ns).length ≤ b then
-      gprefix d (b - (n :: ns).length) (glevel visit (n :: ns) r).1 (glevel visit (n :: ns) r).2
+      let l := glevel visit (n :: ns) r
+      gprefix d (b - (n :: ns).length) l.1 l.2
     else (n :: ns, r, b)
+
+/-- The prefix as it read before the level was bound once: the same function. -/
+theorem gprefix_level (d b : Nat) (n : ν) (ns : List ν) (r : ρ) :
+    gprefix visit (d + 1) b (n :: ns) r =
+      if (n :: ns).length ≤ b then
+        gprefix visit d (b - (n :: ns).length) (glevel visit (n :: ns) r).1 (glevel visit (n :: ns) r).2
+      else (n :: ns, r, b) := rfl
 
 /-- An invariant of a level. -/
 theorem glevel_inv (Q : ν → Prop) (P : ρ → Prop)

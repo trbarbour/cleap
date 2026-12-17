@@ -869,3 +869,4 @@ In progress; `doc/reports/REPORT-K2.md`.
 | H8: the backward requirement along a known path suffices and is at most the forward bound | D14, W8 | `backward_sufficient`, `reqBack_le_forward`, `backward_two_binary`; `tb_bounds`, `tb_39`, `tb_least` |
 | H9: check attempts, solver invocations and fuel allocated named apart; invocations ≤ attempts | D14, W9 | `invocations`, `invocations_le_attempts` (`KicsLean/Counters.lean`); `h9_attempt_without_invocation`, `h9_b6` (`Cleap/Tests/Counters.lean`) |
 | H10, Y3: least slice credit for `b6` is 12, every smaller credit checked | D25, W10 | `p1_slice_below_11`, `p1_slice_least`, `p1_reserve_from_2` |
+| Y4: the prefix of a pruned parallel round binds each level once; probes, store builds and solver calls counted in compiled code against the logical counts | D14, D25, W9 | `gprefix`, `gprefix_level` (`KicsLean/BranchPar.lean`); `BenchY4.lean`, `scripts/bench-y4.sh`; REPORT-K2 §3 |
