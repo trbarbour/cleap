@@ -53,6 +53,12 @@ info: audit: 1055 generated declarations, structural, axiom-free up to tier 2 ca
 #guard_msgs in
 #audit_generated
 
+-- Q1 of doc/TASK-B1.md: over every inductive group of the generated declarations, one memo
+-- shared in either order gives each constant the axioms of a fresh walk.
+/-- info: audit cycles: 268 constants in generated inductive groups; the shared memo equals fresh walks in both orders -/
+#guard_msgs in
+#audit_cycles
+
 /-! The count gate (TASK-C2c, M4): every `KicsLean.CountGate` in the tested package is declared by
 `count_gate` after the source check, except the one fixture that the audit must find. -/
 

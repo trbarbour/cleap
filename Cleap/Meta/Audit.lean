@@ -111,29 +111,50 @@ theorem Profile.ofAxioms_empty : Profile.ofAxioms #[] = .none := rfl
 /-! ## Check 3: the transitive dependency walk
 
 `axiomsOf` is memoised over the whole environment, so that running it over thousands of
-theorems shares the walk through Lean core. The dependency graph of kernel declarations is
-acyclic except through `unsafe` declarations; a constant met again while it is still being
-walked contributes nothing (a cycle can only pass through `unsafe` code, which G1 and audit
-rule R1 reject separately). -/
+theorems shares the walk through Lean core. The dependency graph has cycles: an inductive type
+and its constructors mention each other (the typing predicates of step N2d), and so do mutual
+groups. A constant met again while it is still being walked contributes nothing to that walk,
+which is sound only for the walk's own root: everything reachable from the root is walked
+under it. So a result is cached only when the walk read no constant still in progress other
+than itself (rule R8 of doc/TASK-B1.md); any other result is returned to its caller but
+recomputed when met again. Before step B1 every result was cached, and a constructor walked
+inside its type's walk could be cached with fewer axioms than a fresh walk finds
+(`Cleap/Tests/AuditCycle.lean`). -/
 
-/-- Memo of the axioms each constant depends on (well-typed in name, without duplicates). -/
-abbrev AxiomMemo := Std.HashMap Name (Array Name)
+/-- Memo of the axioms each constant depends on (sorted by name, without duplicates), and the
+constants whose walk is in progress. -/
+structure AxiomMemo where
+  done : Std.HashMap Name (Array Name) := {}
+  active : NameSet := {}
 
 /-- WellTypedValuation union without duplicates. -/
 def unionNames (a b : Array Name) : Array Name :=
   (b.foldl (fun acc n => if acc.contains n then acc else acc.push n) a).qsort Name.lt
 
-/-- The axioms `n` depends on transitively, through every constant (check 3). -/
-partial def axiomsOf (env : Environment) (n : Name) : StateM AxiomMemo (Array Name) := do
-  if let some axs := (← get)[n]? then return axs
-  -- Placeholder while `n` is being walked (see the module note on cycles).
-  modify (·.insert n #[])
-  let some ci := env.find? n | return #[]
+/-- The walk of `axiomsOf`: the axioms found, and the constants still in progress that the walk
+read (so the axioms may be fewer than a fresh walk's; the result is cached only when none). -/
+partial def axiomsWalk (env : Environment) (n : Name) :
+    StateM AxiomMemo (Array Name × NameSet) := do
+  if let some axs := (← get).done[n]? then return (axs, {})
+  -- Met again during its own walk: nothing here, and the caller's result is not final.
+  if (← get).active.contains n then return (#[], NameSet.empty.insert n)
+  let some ci := env.find? n | return (#[], {})
+  modify fun m => { m with active := m.active.insert n }
   let mut axs : Array Name := if ci matches .axiomInfo _ then #[n] else #[]
+  let mut opens : NameSet := {}
   for c in ci.getUsedConstantsAsSet.toList do
-    axs := unionNames axs (← axiomsOf env c)
-  modify (·.insert n axs)
-  return axs
+    let (a, o) ← axiomsWalk env c
+    axs := unionNames axs a
+    opens := o.foldl (·.insert ·) opens
+  opens := opens.erase n
+  modify fun m => { m with active := m.active.erase n }
+  if opens.isEmpty then modify fun m => { m with done := m.done.insert n axs }
+  return (axs, opens)
+
+/-- The axioms `n` depends on transitively, through every constant (check 3). Called with no
+walk in progress, the result is final and equals a fresh walk's (Q1 of doc/TASK-B1.md). -/
+def axiomsOf (env : Environment) (n : Name) : StateM AxiomMemo (Array Name) :=
+  return (← axiomsWalk env n).1
 
 /-- A dependency path from `n` to the axiom `ax`, both included: at each step, the first used
 constant (in name order) that still depends on `ax`. Runs after `axiomsOf n`, so the memo
@@ -541,5 +562,58 @@ elab "#axiom_profile " ids:ident* : command => do
       let tail := if rs.isEmpty then "" else s!"; choice roots {rs}"
       return s!"{n}: {(Profile.ofAxioms axs).name}{tail}"
     logInfo msg
+
+/-! ## Q1: the shared memo across cycles (doc/TASK-B1.md, B1.1) -/
+
+/-- The inductive groups of `names`: for each name, and for its prefix (the generator records
+`T.L.TY.toRef`, not the predicate `T.L.TY` itself), an inductive type or constructor found there
+gives its whole mutual group with all constructors. -/
+def inductiveGroups (env : Environment) (names : Array Name) : Array Name := Id.run do
+  let mut out : Array Name := #[]
+  for n in names.flatMap (fun n => #[n, n.getPrefix]) do
+    let ind? := match env.find? n with
+      | some (.inductInfo _) => some n
+      | some (.ctorInfo c) => some c.induct
+      | _ => none
+    if let some i := ind? then
+      if let some (.inductInfo ii) := env.find? i then
+        for m in ii.all do
+          unless out.contains m do out := out.push m
+          if let some (.inductInfo mi) := env.find? m then
+            for c in mi.ctors do unless out.contains c do out := out.push c
+  return out
+
+/-- The constants of `names` whose axioms, walked in order with one shared memo, differ from a
+fresh walk's; checked in the given order and reversed (Q1). -/
+def cycleMismatches (env : Environment) (names : Array Name) : Array Name := Id.run do
+  let fresh := names.map fun n => ((axiomsOf env n).run {}).1
+  let shared (ns : Array Name) : Array (Array Name) := ((ns.mapM (axiomsOf env)).run {}).1
+  let fwd := shared names
+  let bwd := (shared names.reverse).reverse
+  let mut bad : Array Name := #[]
+  for i in [0:names.size] do
+    if fwd[i]! != fresh[i]! || bwd[i]! != fresh[i]! then bad := bad.push names[i]!
+  return bad
+
+/-- `#audit_cycles`: Q1 over the inductive groups of the generated declarations. -/
+elab "#audit_cycles" : command => do
+  let env ← getEnv
+  let gen := generatedExt.getState env ++ generatedProofExt.getState env
+  let groups := inductiveGroups env gen
+  let bad := cycleMismatches env groups
+  if bad.isEmpty then
+    logInfo s!"audit cycles: {groups.size} constants in generated inductive groups; the shared memo equals fresh walks in both orders"
+  else logError s!"audit cycles: the shared memo differs from a fresh walk for {bad.toList}"
+
+/-- `#audit_cycles_on A B …`: Q1 on the inductive groups of the named constants (test A1). -/
+elab "#audit_cycles_on " ids:ident* : command => do
+  let env ← getEnv
+  let mut ns : Array Name := #[]
+  for id in ids do ns := ns.push (← liftTermElabM <| realizeGlobalConstNoOverloadWithInfo id)
+  let groups := inductiveGroups env ns
+  let bad := cycleMismatches env groups
+  if bad.isEmpty then
+    logInfo s!"audit cycles: {groups.toList}; the shared memo equals fresh walks in both orders"
+  else logError s!"audit cycles: the shared memo differs from a fresh walk for {bad.toList}"
 
 end Cleap.Meta
