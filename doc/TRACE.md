@@ -735,4 +735,6 @@ No TASK brief: the plan is Fable's, after `doc/REVIEW-63-79.md` §1; recorded in
 | The public denotation is sorted; no data roots means sorted equals raw | L4, L14, D12, D28 | `answers`, `answers.raw`, `answers_iff_raw_of_noData` (`KicsLean/Answers.lean`) |
 | `source` is stated over sorted answers under the generated context; the unsorted claim is `sourceRaw` (Tim's decision) | L15, D32, D28 | `SourceLevel`, `SourceLevelRaw`, `SourceLevel.of_raw` (`Cleap/Bridge/Statement.lean`); `statementOf` (`Cleap/Meta/Capability.lean`); `lamQ_true` error and `#logic_outcomes positive` (`Cleap/Bridge/OpenPaired.lean`) |
 | The registered `source` results hold over sorted answers | L15, L17, D32 | `e1b_source` … `e5_source`, `c3_source`, `b1`, `b2`, `b3`, `m4_sorted` |
+| Unification of typed terms emits typed bindings; `&>` preserves typing (N2d) | L4, D28, Y3 | `N.L.unify_typed`, `Bool.L.unify_typed`, `N.L.ensureL_typed` (`KicsLean/SortedUnify.lean`) |
+| A query with `=:=` is typed by its generated context and conserves; a wrong context is refused | L4, L14, D28 | `positive_typed`, `t7`, `m1`, `m2` (`Cleap/Tests/SortedAnswers.lean`) |
 

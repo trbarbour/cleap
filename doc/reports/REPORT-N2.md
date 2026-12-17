@@ -75,3 +75,18 @@ Fable's review of the `=:=` finding (§4): none of the nine registered `source` 
 Unchanged: the raw paired theorems (`p1`…`p4`, `answers_iff`, `*_no_answer`, `sumTo_paired`, the `checked` pairings, mutants) are stated with `answersRaw` / `SourceLevelRaw`; the generic runtime theorems stay raw. `SourceLevelA S` (atoms read by their truth) and `SourceLevel S` agree on atom-free programs (`N.L.answers_iff_answersA`); they are kept apart.
 
 Later (N2d, Fable): a typing lemma for `unify`'s bind constraints and typing of generated programs, so `answers_iff_raw` applies to `=:=` queries without a hand witness; `Connect` could then emit `Conserves` for number and Boolean types.
+
+## 7. N2d, part 1: `=:=` of typed terms is typed
+
+Tim approved N2d (17 December): evidence that a generated program uses its context correctly (Astra, REVIEW-63-79 §1).
+
+| Item | Theorem or test | Axioms |
+| --- | --- | --- |
+| A typed continuation of unification; the top continuation emits a typed guard | `KTyped`, `unify.done_typed` (`KicsLean/SortedUnify.lean`) | p |
+| **Unifying typed numbers or Booleans gives a typed `Bool.L`**: every collected binding fits its ID (`BindOK`), so the guard is `ConstraintOK` | `N.L.bindK_typed`, `N.L.unifyK_typed`, **`N.L.unify_typed`**; the same for `Bool.L` | p |
+| `b &> x` of a typed condition and a typed number is typed, at every fuel; narrowing a Boolean hole is a typed choice | `N.L.ensureL_typed`, `choiceOK_bool` | none |
+| T7: `positive` is typed by its generated context, so its sorted and raw answers agree by conservation, with no hand witness | `positive_typed`, `t7` | p, q |
+| M1: under a context declaring `x` Boolean, `positive` is not typed | `m1` | p, q |
+| M2: aliasing a number hole with a branch site's hole is not typed | `m2` | p |
+
+This closes the finding of §4: conservation now covers queries with `=:=` once their typing is shown. Part 2 (Fable's plan) generates that typing for lifted programs, as `q.good` is generated: a library of per-construct typing lemmas relative to the supply (`CtxAt`), generated `T.L` typing lemmas and a `Conserves` instance in `Connect` (only where the reference type conserves, so products are skipped), and per query `q.typed`, `q.ctx_flat` and `q.sorted_iff_raw`.

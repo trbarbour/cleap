@@ -1,5 +1,6 @@
 import Cleap.Tests.OpenAnswer
 import KicsLean.SortedAnswers
+import KicsLean.SortedUnify
 
 /-!
 # Cleap.Tests.SortedAnswers: the sorted relation (step N2a)
@@ -19,6 +20,11 @@ valuations that are **sorted** by its context; doc/reports/REPORT-N2.md. Tests:
 * **T5, transport.** `Conserves` for a generated type by transport, and conservation for a
   generated query with no `=:=`.
 * **T6, atom-free agreement.** Without atom guards the sorted and the joint relation agree.
+* **T7, `=:=` by conservation (N2d).** `positive` is typed by its generated context
+  (`N.L.unify_typed`, `N.L.ensureL_typed`), so its sorted and raw answers agree with no
+  witness.
+* **M1, M2, ill-typed contexts are refused.** `positive` is not typed when its root `x` is
+  declared Boolean; unifying a number hole with a branch site's hole is not typed.
 -/
 
 namespace Cleap.Tests.SortedAnswers
@@ -187,6 +193,60 @@ theorem t6 (S : SortCtx) (v : Nat) : KicsLean.answers S P1 v ↔ answersA S P1 v
 
 theorem t6_ctxNN : answersA ctxNN P1 1 := (t6 ctxNN 1).1 t3.1
 
+/-! ## T7: `positive` by conservation (step N2d) -/
+
+open Cleap.Tests.OpenAnswer in
+/-- `positive` is typed by its generated context, at every fuel: the `=:=` guard is typed. -/
+theorem positive_typed (n : Nat) :
+    SortedTerm.Typed positive.ctx (positive.R.run n Supply.root) := by
+  show KicsLean.N.L.Typed positive.ctx (positive.L n Supply.root).toRef
+  rw [toRef_positive]
+  exact KicsLean.N.L.ensureL_typed (.hole rfl) n
+    (KicsLean.N.L.unify_typed _ (.hole rfl) (.succ (.hole rfl)))
+
+open Cleap.Tests.OpenAnswer in
+theorem positive_flat : FlatCtx positive.ctx := by
+  intro p a b h
+  simp only [positive.ctx, positive.ctxR] at h
+  repeat (first | (split at h) | cases h)
+
+open Cleap.Tests.OpenAnswer in
+/-- **T7.** Sorted and raw answers of `positive` agree, by conservation alone. -/
+theorem t7 (v : N) :
+    KicsLean.answers positive.ctx positive.R.run v ↔ KicsLean.answersRaw positive.R.run v :=
+  answers_iff_raw positive_flat positive_typed v
+
+/-- `positive`'s context with the root `x` declared Boolean. -/
+def ctxBad : SortCtx
+  | [0] => some (.data .bool)
+  | [1] => some (.data .nat)
+  | _ => none
+
+open Cleap.Tests.OpenAnswer in
+/-- **M1.** Under the wrong context `positive` is not typed: its result hole is a number. -/
+theorem m1 : ¬ SortedTerm.Typed ctxBad (positive.R.run 0 Supply.root) := by
+  intro h
+  change KicsLean.N.L.Typed ctxBad (positive.L 0 Supply.root).toRef at h
+  rw [toRef_positive] at h
+  cases h with
+  | guard _ hx => cases hx with
+    | hole h => cases h
+
+/-- Root `[0]` a number, root `[1]` a branch site. -/
+def ctxBr : SortCtx
+  | [0] => some (.data .nat)
+  | [1] => some .branch
+  | _ => none
+
+/-- **M2.** Aliasing a number hole with a branch site's hole is not typed (`AliasOK` fails). -/
+theorem m2 (s : Supply) :
+    ¬ Bool.L.Typed ctxBr (unify s (KicsLean.N.L.hole x0) (KicsLean.N.L.hole x1)) := by
+  intro h
+  cases h with
+  | guard hc _ =>
+    obtain ⟨_, _, h1⟩ := hc _ (List.mem_singleton.mpr rfl)
+    cases h1
+
 /-! ## Axioms -/
 
 /-- info: audit: 174 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 173 none, 1 propext + Quot.sound; 207 generated proofs, structural, executable, profiles: 113 none, 94 propext + Quot.sound -/
@@ -204,5 +264,11 @@ theorem t6_ctxNN : answersA ctxNN P1 1 := (t6 ctxNN 1).1 t3.1
 #guard_msgs in #print axioms t5
 /-- info: 'Cleap.Tests.SortedAnswers.t6' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms t6
+/-- info: 'Cleap.Tests.SortedAnswers.t7' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms t7
+/-- info: 'Cleap.Tests.SortedAnswers.m1' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms m1
+/-- info: 'Cleap.Tests.SortedAnswers.m2' depends on axioms: [propext] -/
+#guard_msgs in #print axioms m2
 
 end Cleap.Tests.SortedAnswers
