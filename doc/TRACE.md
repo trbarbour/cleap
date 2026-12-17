@@ -738,3 +738,33 @@ No TASK brief: the plan is Fable's, after `doc/REVIEW-63-79.md` §1; recorded in
 | Unification of typed terms emits typed bindings; `&>` preserves typing (N2d) | L4, D28, Y3 | `N.L.unify_typed`, `Bool.L.unify_typed`, `N.L.ensureL_typed` (`KicsLean/SortedUnify.lean`) |
 | A query with `=:=` is typed by its generated context and conserves; a wrong context is refused | L4, L14, D28 | `positive_typed`, `t7`, `m1`, `m2` (`Cleap/Tests/SortedAnswers.lean`) |
 
+## 40. Design round after steps C2c, C3a–C3d, S3 and N1–N5 (`doc/REVIEW-63-79.md`) → planned verification
+
+Claude Code recorded the decisions of these steps in `doc/DESIGN.md` (PR 79), with Astra's corrections. This round adds D39 and Q24, and extends D10, D12, D14, D23, D24, D25, D28, D32, D34, D37, D38 and L19. No Lean check was run this round: the claims below that are marked "not run" are Astra's, made without Lean, and are set as tests in the briefs. Step N2a (section 39, PR 82) landed while this round was in review: it proves conservation for contexts of numbers and Booleans, without `=:=`. Sections 41 and 42 are reserved for steps V2 and K1.
+
+| Decision or question | Requirements | Evidence today | Planned |
+| --- | --- | --- | --- |
+| D39 Public meaning over sorted valuations | L14, L17, L21, L22, L23 | `answersA` requires `Sorted`; `answers` does not (`Meaning.lean`) | N2 (in progress): the sorted binding relation over a supplied interpretation, the context fixed from the declaration, the public names migrated |
+| Q24 Conservation | L14, L17 | `answersSorted_iff_raw` for typed programs over flat contexts (N2a) | N2c: typed bind constraints from `unify`, generated instances; products and Q21 later |
+| D28 Generated typedness | L14, L16 | Contexts generated (N1); typedness by hand | N2, with a negative capability report on `twice` and `useTwice` |
+| D32 Registration fixes reading, context, encoding, program | L15, L20, L22 | Only the program and the extracted term are fixed (S3) | Step B1, after N2; a public runner that shows refusals and unsupported theory paths |
+| D34, D38 Completeness fuel depends on the derivation | L15, L16 | `paired_of` takes completeness at one fuel; recursion paired by hand (N3) | V2: `CmpF`, `paired_ofF`, rules for `recNat`, `checked` and bind guards |
+| D38 No mixed histories | L4, L15 | `sumTo` on a parameter only | V2 T2: a choice of two numerals as scrutinee, a step that observes predecessor and result |
+| D37 Demand before simplification | L4 | `linK` reads every operand by its spine; the surface case is not run | V2 T1: `0 * x = 0` over a failing `x` |
+| D34 `pval` out of exhaustion proofs | L16 | `pval` reads cut and failure alike | V2 F4, as a stop condition |
+| L19 Reach, cover, witness | L19 | Reach and cover proved (`searchPStages_complete`); `fairPStages` grows credit; no delivery theorem | K1: delivery along a fixed finite path; `Progress` as a hypothesis; the unknown solver as a control |
+| D14 The unit is fuel; leaf reserve | L3 | `searchP_spent_le`; `b6_starved` | K1: `calls` bounded apart; a reserve policy compared with the slice policy |
+| D25 Task limit | L10 | `taskCount_le` gives `max k 1`; `parPTasks` spawns per worker | K1: `k = 0` inline; the pruned round chunked |
+| D24 Count gate | L18 | Generator check and audit of mentions (C2c) | Kept; replaced only by a theorem from recorded sites to source and computation |
+| D10 Surface `=:=` | L22 | Refused outside numbers, Booleans and their transports (PR 63) | Laws per selected unifier before any new connection |
+
+### L23 applied to the decisions this round changes
+
+| Decision | Original assumption | What is known now | Outcome |
+| --- | --- | --- | --- |
+| D39 (was: Meaning) | Coherent valuations suffice for the binding layer; sorts matter only once atoms decode IDs | The two public meanings differ on atom-free programs, and a client could tell them apart by adding a true constraint | **Revise:** one sorted existential, two readings. Preferred from scratch too. The raw relation stays as a lemma layer |
+| D32 registration | Fixing the program and the source term fixes the claim | A proof could choose the reading or the context; a binding proof about a cut could certify a joint request | **Revise:** four things fixed together from the declaration |
+| D14 unit | One solver invocation | The proved bound is on fuel; a call can cost none | **Revise:** fuel is the unit, calls counted apart |
+| L19 | Growth of every resource gives convergence | With atoms, a witness also needs credit at the leaf and a solver that progresses | **Revise:** three notions, two further obligations kept apart |
+| D24 gate | To be replaced by sort contexts after P1 | Sortedness constrains assignments, not origin | **Retain** the audit; the replacement is a provenance theorem |
+
