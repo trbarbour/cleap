@@ -772,6 +772,19 @@ Claude Code recorded the decisions of these steps in `doc/DESIGN.md` (PR 79), wi
 | D24 gate | To be replaced by sort contexts after P1 | Sortedness constrains assignments, not origin | **Retain** the audit; the replacement is a provenance theorem |
 
 
+## 41. Step V2 (TASK-V2.md): pairings for recursion, checked conditionals and `=:=` beside atoms
+
+In progress; `doc/reports/REPORT-V2.md`.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| V2.0: zero coefficient, mixed histories, call-time choice pinned at source and target | L15, L16, D35, D38 | `Cleap/Bridge/V2Regressions.lean` (T1–T3) |
+| F1–F3, V1, V2: completeness with fuel chosen per derivation; `pval` monotone; the top theorem; the eight v1 pairings unchanged | L4, L15, D38 | `CmpF`, `Cmp.toF`, `CmpF.mono`, `pval_mono`, `paired_ofF` (`Cleap/Bridge/PairCompleteF.lean`); `Cleap/Bridge/AtomPairedGenF.lean` |
+| V3: the recursion rules; the reference recursion (structural on the term, fuel only for narrowing) | L4, L15, D38 | `recG`, `recL`, `Snd.recNat`, `CmpF.recNat`, `recL_mono`, `sel_zero`, `sel_succ` (`Cleap/Bridge/PairRec.lean`) |
+| V4 on T2: a recursive query paired from the rules; generated recursions reach the reference by `rfl` | L4, L15, L16, D38 | `IsRecG`, `IsRecL`, `add_toRef`, `mixG_toRef`, `mixQ_paired` (`Cleap/Bridge/PairRecGen.lean`) |
+| V7: a step that reuses another branch's recursive result is refuted | L16, D38 | `mixQM_unpaired` |
+| V5: the checked conditional's rules in both operational orders, with the same hypotheses; N3's checked examples paired from them | L15, L16, D35 | `known_ok`, `known_val`, `Snd.checked`, `CmpF.checked`, `Snd.checkedR`, `CmpF.checkedR`, `twoMinusOne_pairedA`, `afbf_pairedA`, `afbF_pairedA` (`Cleap/Bridge/PairChecked.lean`) |
+
 ## 43. Type terminology (`doc/TYPE-TERMINOLOGY.md`, PR 88; Tim approved 17 December)
 
 A rename only: CLeaP *type*, *type code* for its representation, Lean *universe* for `Sort u`. No signature changes beyond names; constructor numbering, encodings, search and audit policy unchanged. Module paths are kept (`KicsLean/Sorts.lean`, `SortedModel`, `SortedSearch`, `SortedAnswers`, `SortedUnify`, `SortedGeneric`, `SortedTests`, `SortCounterexample`); historical reports and reviews keep the old names.
