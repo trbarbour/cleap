@@ -92,13 +92,14 @@ open Cleap.Source.Examples (v0)
 open Cleap.Source.Unknowns (v1 v0_total v1_total var_self succ_total)
 open Cleap.Source.Recursion (add_total add_derives)
 
-/-- The step: the successor of the predecessor plus the recursive result. -/
-abbrev stepT {Γ : Ctx} : Tm (.nat :: .nat :: Γ) .nat := .succ (Tm.add v0 v1)
+/-- The step: the successor of the predecessor plus the recursive result (`add` recurses on the
+predecessor, as the target's `Constraints.add p (mixG p)` does). -/
+abbrev stepT {Γ : Ctx} : Tm (.nat :: .nat :: Γ) .nat := .succ (Tm.add v1 v0)
 
-/-- What the recursion computes: `g 0 = 0`, `g (k+1) = (k + g k) + 1`. -/
+/-- What the recursion computes: `g 0 = 0`, `g (k+1) = (g k + k) + 1`. -/
 def g : Nat → Nat
   | 0 => 0
-  | k + 1 => (k + g k) + 1
+  | k + 1 => (g k + k) + 1
 
 /-- A total result of the recursion is `g k` at the numeral `k`. -/
 theorem iter_total {Γ : Ctx} {ρ : Env Γ} {n v : Val .nat} (h : Iter ρ .nzero stepT n v) (ht : Total v) :
@@ -111,18 +112,18 @@ theorem iter_total {Γ : Ctx} {ρ : Env Γ} {n v : Val .nat} (h : Iter ρ .nzero
   | succ _ hf ih =>
     obtain ⟨w', rfl, tw', hw'⟩ := succ_total ht hf
     obtain ⟨a, b, ha, hb, rfl⟩ := add_total hw' tw'
-    have er := v0_total (Total.ofNat a) ha
-    have eu := v1_total (Total.ofNat b) hb
+    have eu := v1_total (Total.ofNat a) ha
+    have er := v0_total (Total.ofNat b) hb
     subst er; subst eu
     obtain ⟨k, hk, hg⟩ := ih (Total.ofNat _)
     obtain rfl := Val.ofNat_injective hk
     obtain rfl := Val.ofNat_injective hg
-    exact ⟨b + 1, rfl, rfl⟩
+    exact ⟨a + 1, rfl, rfl⟩
 
 /-- The recursion computes `g`. -/
 theorem iter_of {Γ : Ctx} {ρ : Env Γ} : ∀ k, Iter ρ .nzero stepT (Val.ofNat k) (Val.ofNat (g k))
   | 0 => .zero (Derives.nzero_iff.mpr (Le.refl _))
-  | k + 1 => .succ (iter_of k) (.succ (add_derives (var_self _) (var_self _)))
+  | k + 1 => .succ (iter_of k) (.succ (add_derives (a := k) (b := g k) (var_self _) (var_self _)))
 
 /-- T2's source: recursion on a choice of two numerals. -/
 def mixT : Tm [] .nat :=
