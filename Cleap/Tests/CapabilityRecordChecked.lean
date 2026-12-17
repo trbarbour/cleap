@@ -5,8 +5,8 @@ import Cleap.Meta.Capability
 # The capability record: a checked conditional's instance is evidence (step B1: E2)
 
 `afbF` reads a checked subtraction; the reader resolves it through the `CheckedOp` instance
-`subQ_monus` (step V2.4). The reader now records the instance it chose
-(`readerChoiceExt`), and the evidence of `source` and of `sourceRaw` for the query includes it
+`subQ_monus` (step V2.4). The reader now returns the instances it chose
+(`readerChoicesOf`, reached through `readerChoiceHook`), and the evidence of `source` and of `sourceRaw` for the query includes it
 (`evidenceOf`, R4 of doc/TASK-B1.md). Before step B1 the reader dropped the instance term.
 -/
 

@@ -282,7 +282,7 @@ def evidenceOf (thm q : Name) (c : Capability) (P : Expr) : MetaM (Array Name) :
       | throwError "logic: the program of `{q}` has no semantics"
     let (inst, _) ← faithfulOf (← instantiateMVars β)
     if let some i := inst.getAppFn.constName? then ev := push ev i
-    for i in (findIn readerChoiceExt (← getEnv) q).getD #[] do ev := push ev i
+    for i in ← (← readerChoiceHook.get) q do ev := push ev i
   if c == .source then
     ev := push ev (q ++ `typed)
     if let some v := ((← getEnv).find? thm).bind (·.value?) then

@@ -513,12 +513,16 @@ elab (name := sourceTerm) "source% " id:ident : term => do
   let lifted := mkIdentFrom id (id.getId ++ `L)
   let n ← try realizeGlobalConstNoOverloadWithInfo lifted catch _ =>
     throwErrorAt id "source%: `{id.getId}` is not a `@[logic]` definition (no `{id.getId}.L`)"
-  let (e, insts) ← ofDeclWith n.getPrefix
-  -- R4 of doc/TASK-B1.md: record the instances the reader chose, as evidence.
-  let names := insts.foldl (fun acc i => match i.getAppFn.constName? with
+  ofDecl n.getPrefix
+
+/-- The instances the reader chooses for the source term of `q` (R4 of doc/TASK-B1.md), as
+constants, without repeats; empty when `q` has no readable term. -/
+def readerChoicesOf (q : Name) : MetaM (Array Name) := do
+  let some (_, insts) ← (some <$> ofDeclWith q) <|> pure none | return #[]
+  return insts.foldl (fun acc i => match i.getAppFn.constName? with
     | some c => if acc.contains c then acc else acc.push c
     | none => acc) #[]
-  modifyEnv fun env => readerChoiceExt.addEntry env (n.getPrefix, names)
-  return e
+
+initialize Cleap.Meta.readerChoiceHook.set readerChoicesOf
 
 end Cleap.Bridge.Extract
