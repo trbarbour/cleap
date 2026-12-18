@@ -53,7 +53,7 @@ migrated=(
   # Step V3 (doc/TASK-V3.md): the refining `let` rule, calls that bind a recursion, `kx` through its choice.
   'Cleap/Bridge/PairLetF.lean' 'Cleap/Bridge/LetFuelCall.lean' 'Cleap/Bridge/KxChoice.lean'
   # Step S4 (doc/TASK-S4.md): generated typing and bounds of atom queries.
-  'Cleap/Bridge/GeneratedEvidenceTests.lean'
+  'Cleap/Bridge/GeneratedEvidenceTests.lean' 'Cleap/Bridge/T6Run.lean'
 )
 
 pattern='(\bopen\s+Classical\b|(^|[^.[:alnum:]_])classical\b|\bClassical\.(byCases|em|choice)\b)'

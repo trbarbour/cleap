@@ -228,12 +228,12 @@ theorem posF_arg (σ : Valuation) : ∀ (f : Nat) (i j : ID) (t : Nat), j ∈ po
     · exact .inr ⟨s, hs, posF_arg σ f _ j t hj ht⟩
 
 /-- The depth of an ID below its root. -/
-def ID.depth : ID → Nat
+def ID.rootDepth : ID → Nat
   | .prog _ => 0
-  | .arg _ i => i.depth + 1
+  | .arg _ i => i.rootDepth + 1
 
 theorem mem_posF_of_defined (σ : Valuation) : ∀ (i : ID), Defined σ i →
-    i ∈ posF σ i.depth (.prog i.root)
+    i ∈ posF σ i.rootDepth (.prog i.root)
   | .prog _, _ => self_mem_posF σ 0 _
   | .arg t i, ⟨hi, ht⟩ => posF_arg σ _ _ i t (mem_posF_of_defined σ i hi) ht
 
@@ -247,14 +247,14 @@ theorem sizeOf_lt_of_getElem? : ∀ (g x : GTerm) (t : Nat), g.args[t]? = some x
 
 /-- Under a coherent valuation a defined ID is no deeper than the size of its root's term. -/
 theorem depth_lt (σ : Valuation) (hc : Coherent σ) : ∀ (i : ID), Defined σ i →
-    i.depth + sizeOf (σ i) ≤ sizeOf (σ (.prog i.root))
-  | .prog _, _ => by simp [ID.depth, ID.root]
+    i.rootDepth + sizeOf (σ i) ≤ sizeOf (σ (.prog i.root))
+  | .prog _, _ => by simp [ID.rootDepth, ID.root]
   | .arg t i, ⟨hi, ht⟩ => by
     have ih := depth_lt σ hc i hi
     have he := hc i t ht
     have hlt : sizeOf (σ (.arg t i)) < sizeOf (σ i) :=
       sizeOf_lt_of_getElem? _ _ t (by rw [← he]; exact List.getElem?_eq_getElem ht)
-    simp only [ID.depth, ID.root]
+    simp only [ID.rootDepth, ID.root]
     omega
 
 /-- The universe of keys: the defined positions below each root of `R`, to the depth `F r`. -/
@@ -698,6 +698,66 @@ theorem derivation_of_semA (hG : Completes.Good t) (ht : TermTyping.Typed S t)
 
 end Derive
 
+/-! ## The syntactic form of the two premises
+
+Every atom guard of a reference term, at every alternative (`N.L.guards`). The σ-path posts a
+sub-list of it, so a term whose guards reuse a key only with one payload (`KeysOK`), and whose
+guards refer only to number roots, meets both premises at every valuation. Both are decidable
+on a concrete term. -/
+
+/-- Every atom guard of a term, at every alternative. -/
+def N.L.guards : N.L → List (ID × LinAtom)
+  | .succ x => guards x
+  | .choice _ ars alts => (List.range ars.length).flatMap fun k => guards (alts k)
+  | .guard _ (.bind _) x => guards x
+  | .guard g (.atom a) x => (g, a) :: guards x
+  | _ => []
+
+theorem N.L.posts_sub_guards (σ : Valuation) : ∀ (t : N.L) {e : ID × LinAtom},
+    e ∈ N.L.posts σ t → e ∈ N.L.guards t
+  | .zero, _, h => nomatch h
+  | .succ x, _, h => N.L.posts_sub_guards σ x h
+  | .choice i ars alts, e, h => by
+    simp only [N.L.posts] at h
+    cases hk : choose σ i ars with
+    | none => rw [hk] at h; exact nomatch h
+    | some k =>
+      rw [hk] at h
+      have hlt := lt_length_of_getElem? ars k _ (choose_some hk).2
+      simp only [N.L.guards, List.mem_flatMap]
+      exact ⟨k, List.mem_range.2 hlt, N.L.posts_sub_guards σ (alts k) h⟩
+  | .fail, _, h => nomatch h
+  | .hole _, _, h => nomatch h
+  | .guard _ (.bind _) x, _, h => N.L.posts_sub_guards σ x h
+  | .guard g (.atom a) x, e, h => by
+    simp only [N.L.posts] at h
+    simp only [N.L.guards]
+    cases h with
+    | head => exact List.mem_cons_self
+    | tail _ h =>
+      split at h
+      · exact List.mem_cons_of_mem _ (N.L.posts_sub_guards σ x h)
+      · exact nomatch h
+  | .cut, _, h => nomatch h
+
+/-- A list of guards reuses a key only with one payload. -/
+def KeysOK (l : List (ID × LinAtom)) : Bool :=
+  l.all fun e => l.all fun e' => !(e.1 == e'.1) || e.2 == e'.2
+
+theorem KeysOK.eq {l : List (ID × LinAtom)} (h : KeysOK l = true) {g : ID} {a a' : LinAtom}
+    (ha : (g, a) ∈ l) (ha' : (g, a') ∈ l) : a = a' := by
+  simp only [KeysOK, List.all_eq_true] at h
+  have := h _ ha _ ha'
+  simpa using this
+
+theorem N.L.keyCons_of_guards {σ : Valuation} {t : N.L} (h : KeysOK (N.L.guards t) = true) :
+    KeyCons (β := Nat) σ t :=
+  fun _ _ _ ha ha' => KeysOK.eq h (N.L.posts_sub_guards σ t ha) (N.L.posts_sub_guards σ t ha')
+
+theorem N.L.rootRefs_of_guards {S : TypingCtx} {σ : Valuation} {t : N.L}
+    (h : (N.L.guards t).all (fun e => e.2.rootOK S) = true) : RootRefs (β := Nat) S σ t :=
+  fun _ he => List.all_eq_true.1 h _ (N.L.posts_sub_guards σ t he)
+
 /-! ## Axioms (pinned) -/
 
 /-- info: 'KicsLean.map_length_le' depends on axioms: [propext, Quot.sound] -/
@@ -708,5 +768,9 @@ end Derive
 #guard_msgs in #print axioms no_refusal
 /-- info: 'KicsLean.derivation_of_semA' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms derivation_of_semA
+/-- info: 'KicsLean.N.L.keyCons_of_guards' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms N.L.keyCons_of_guards
+/-- info: 'KicsLean.N.L.rootRefs_of_guards' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms N.L.rootRefs_of_guards
 
 end KicsLean
