@@ -84,3 +84,5 @@ import KicsLean.SortedGeneric
 import KicsLean.BranchTransport
 import KicsLean.ParallelTasks
 import KicsLean.BoolUnifyMono
+import KicsLean.AliasBranch
+import KicsLean.AliasMatrix
