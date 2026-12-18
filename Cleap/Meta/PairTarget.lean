@@ -500,13 +500,27 @@ def emitTarget (q : Name) (src : Expr) : MetaM Target := do
     let (_, _, lemmas) ← collectSimp (q ++ `L) {} #[] #[]
     return (Tval, eqTy, eqVal, lemmas)
   let Tname := q ++ `T
-  do
+  let eqName := q ++ `toRef_eq
+  let env ← getEnv
+  if env.contains Tname || env.contains eqName then
+    -- J2: a second request reuses the shared target only after checking it against the present
+    -- declaration: both generated, `q.T` the present prediction, `q.toRef_eq` the present equation.
+    let gen := Cleap.Meta.generatedExt.getState env
+    unless gen.contains Tname && env.contains eqName do
+      refuse m!"`{Tname}` or `{eqName}` exists but was not emitted by the generator for this \
+        query: refused, not reused"
+    let some v := (← getConstInfo Tname).value? | refuse m!"`{Tname}` has no value"
+    unless v == Tval do
+      refuse m!"the shared target `{Tname}` does not match the present declaration of \
+        `{q ++ `L}` (its body changed since the target was emitted): refused, not reused"
+    unless (← getConstInfo eqName).type == eqTy do
+      refuse m!"the shared equation `{eqName}` does not state the present target: refused, \
+        not reused"
+  else
     let Tty ← mkArrow (mkConst ``Nat) refTy
     addDecl (Declaration.defnDecl (← mkDefinitionValInferringUnsafe Tname [] Tty Tval
       (.regular 0)))
     Cleap.Meta.recordGenerated #[Tname]
-  let eqName := q ++ `toRef_eq
-  do
     addGenTheorem eqName eqTy eqVal
   let mut roots' : Roots := {}
   for (k, v) in roots.toList do roots' := roots'.insert k (← instantiateMVars v)

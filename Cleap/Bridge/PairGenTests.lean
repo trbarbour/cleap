@@ -242,21 +242,21 @@ theorem call5M_obs_two : Cleap.Source.Obs (source% Cleap.Bridge.S5Call5.call5M)
   Cleap.Bridge.PairSound.answersA_sound (P := fun n s => (Cleap.Bridge.S5Call5.call5M.L n s).toRef)
     (fun n σ hσ => Cleap.Bridge.S5Call5.call5M.snd n σ hσ) _ Cleap.Bridge.S5Call5.call5M_answers_two
 
-/-! ## C1 after V4.3: the route theorems apply no pairing rule -/
+/-! ## C1 after V5.4: the generated claims apply no pairing rule -/
 
 /--
-info: PairGenReg.call5_covered_gen: 0 rule applications: ; hand lemmas called: LetFuelCall.call5.bbranching, LetFuelCall.call5.cmpF, LetFuelCall.call5.good, LetFuelCall.call5.keyCons, LetFuelCall.call5.legal, LetFuelCall.call5.natOnly, LetFuelCall.call5.typed, PairRoute.covered_of_cmpF
+info: LetFuelCall.call5.covered: 0 rule applications: ; hand lemmas called: LetFuelCall.call5.bbranching, LetFuelCall.call5.cmpF, LetFuelCall.call5.good, LetFuelCall.call5.keyCons, LetFuelCall.call5.legal, LetFuelCall.call5.natOnly, LetFuelCall.call5.typed, PairRoute.covered_of_pairing
 ---
-info: PairGenReg.call6_covered_gen: 0 rule applications: ; hand lemmas called: PairRoute.covered_of_cmpF, S5Guard.call6.bbranching, S5Guard.call6.cmpF, S5Guard.call6.good, S5Guard.call6.keyCons, S5Guard.call6.legal, S5Guard.call6.natOnly, S5Guard.call6.typed
+info: S5Guard.call6.covered: 0 rule applications: ; hand lemmas called: PairRoute.covered_of_pairing, S5Guard.call6.bbranching, S5Guard.call6.cmpF, S5Guard.call6.good, S5Guard.call6.keyCons, S5Guard.call6.legal, S5Guard.call6.natOnly, S5Guard.call6.typed
 ---
-info: PairGenReg.call6U_covered_gen: 0 rule applications: ; hand lemmas called: PairRoute.covered_of_cmpF, S5Guard.call6U.bbranching, S5Guard.call6U.cmpF, S5Guard.call6U.good, S5Guard.call6U.keyCons, S5Guard.call6U.legal, S5Guard.call6U.natOnly, S5Guard.call6U.typed
+info: S5Guard.call6U.covered: 0 rule applications: ; hand lemmas called: PairRoute.covered_of_pairing, S5Guard.call6U.bbranching, S5Guard.call6U.cmpF, S5Guard.call6U.good, S5Guard.call6U.keyCons, S5Guard.call6U.legal, S5Guard.call6U.natOnly, S5Guard.call6U.typed
 ---
-info: PairGenReg.predQ_covered_gen: 0 rule applications: ; hand lemmas called: PairRoute.covered_of_cmpF
+info: Cleap.Tests.S5Evidence.predQ.covered: 0 rule applications: ; hand lemmas called: PairRoute.covered_of_pairing
 -/
 #guard_msgs in
-run_meta Cleap.Bridge.PairGenPins.report [`Cleap.Bridge.PairGenReg.call5_covered_gen,
-  `Cleap.Bridge.PairGenReg.call6_covered_gen, `Cleap.Bridge.PairGenReg.call6U_covered_gen,
-  `Cleap.Bridge.PairGenReg.predQ_covered_gen]
+run_meta Cleap.Bridge.PairGenPins.report [`Cleap.Bridge.LetFuelCall.call5.covered,
+  `Cleap.Bridge.S5Guard.call6.covered, `Cleap.Bridge.S5Guard.call6U.covered,
+  `Cleap.Tests.S5Evidence.predQ.covered]
 
 /-! ## C7: axioms of the generated proofs -/
 
@@ -316,25 +316,85 @@ info: 'Cleap.Bridge.LetFuelCall.call5.natOnly' does not depend on any axioms
 #guard_msgs in
 #print axioms Cleap.Bridge.LetFuelCall.call5.natOnly
 /--
-info: 'Cleap.Bridge.PairGenReg.call5_covered_gen' depends on axioms: [propext, Quot.sound]
+info: 'Cleap.Bridge.LetFuelCall.call5.covered' depends on axioms: [propext, Quot.sound]
 -/
 #guard_msgs in
-#print axioms Cleap.Bridge.PairGenReg.call5_covered_gen
+#print axioms Cleap.Bridge.LetFuelCall.call5.covered
 /--
-info: 'Cleap.Bridge.PairGenReg.call6_covered_gen' depends on axioms: [propext, Quot.sound]
+info: 'Cleap.Bridge.LetFuelCall.call5.certified' depends on axioms: [propext, Quot.sound]
 -/
 #guard_msgs in
-#print axioms Cleap.Bridge.PairGenReg.call6_covered_gen
+#print axioms Cleap.Bridge.LetFuelCall.call5.certified
 /--
-info: 'Cleap.Bridge.PairGenReg.call6U_covered_gen' depends on axioms: [propext, Quot.sound]
+info: 'Cleap.Bridge.LetFuelCall.call5.sound' depends on axioms: [propext, Quot.sound]
 -/
 #guard_msgs in
-#print axioms Cleap.Bridge.PairGenReg.call6U_covered_gen
+#print axioms Cleap.Bridge.LetFuelCall.call5.sound
 /--
-info: 'Cleap.Bridge.PairGenReg.predQ_covered_gen' depends on axioms: [propext, Quot.sound]
+info: 'Cleap.Bridge.LetFuelCall.call5.correct' depends on axioms: [propext, Quot.sound]
 -/
 #guard_msgs in
-#print axioms Cleap.Bridge.PairGenReg.predQ_covered_gen
+#print axioms Cleap.Bridge.LetFuelCall.call5.correct
+/--
+info: 'Cleap.Bridge.S5Guard.call6.covered' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Cleap.Bridge.S5Guard.call6.covered
+/--
+info: 'Cleap.Bridge.S5Guard.call6.certified' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Cleap.Bridge.S5Guard.call6.certified
+/--
+info: 'Cleap.Bridge.S5Guard.call6.sound' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Cleap.Bridge.S5Guard.call6.sound
+/--
+info: 'Cleap.Bridge.S5Guard.call6.correct' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Cleap.Bridge.S5Guard.call6.correct
+/--
+info: 'Cleap.Bridge.S5Guard.call6U.covered' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Cleap.Bridge.S5Guard.call6U.covered
+/--
+info: 'Cleap.Bridge.S5Guard.call6U.certified' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Cleap.Bridge.S5Guard.call6U.certified
+/--
+info: 'Cleap.Bridge.S5Guard.call6U.sound' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Cleap.Bridge.S5Guard.call6U.sound
+/--
+info: 'Cleap.Bridge.S5Guard.call6U.correct' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Cleap.Bridge.S5Guard.call6U.correct
+/--
+info: 'Cleap.Tests.S5Evidence.predQ.covered' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Cleap.Tests.S5Evidence.predQ.covered
+/--
+info: 'Cleap.Tests.S5Evidence.predQ.certified' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Cleap.Tests.S5Evidence.predQ.certified
+/--
+info: 'Cleap.Tests.S5Evidence.predQ.sound' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Cleap.Tests.S5Evidence.predQ.sound
+/--
+info: 'Cleap.Tests.S5Evidence.predQ.correct' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Cleap.Tests.S5Evidence.predQ.correct
 /--
 info: 'Cleap.Bridge.PairGenReg.call5_run_sound' depends on axioms: [propext, Quot.sound]
 -/

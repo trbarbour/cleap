@@ -168,4 +168,60 @@ theorem sourceSound_of_snd {S : TypingCtx} {e : Tm [] .nat} {P : Program Cleap.T
     exact Cleap.Bridge.PairSound.answersA_sound (P := fun n s => (P n s).toRef)
       (fun n σ hc => hs n σ hc) S ⟨n, σ, hc, hw, hb⟩
 
+/-! ## V5.3: the three bridges and the joint pairing (J4, J5)
+
+Each bridge takes only its own evidence (J4): source soundness from the soundness half, goodness
+and typing (G1, above); coverage from the completeness half and the five discovery families;
+certification from goodness and typing (`Cleap.Bridge.Certified.of_good_typed`). `Correct` is the
+three together. The pairing statement (J5) is the joint relation `SourceLevelA`, from
+`paired_ofF`, transported through the lift (`toRef`) and the registered encoding. -/
+
+/-- **Coverage at the default schedule** from the completeness half (`covered_of_cmpF` at the
+interval closer). -/
+theorem covered_of_pairing {S : KicsLean.TypingCtx} {e : Tm [] .nat} (P : KicsLean.Refining N.L)
+    (hc : CmpF S [] .nil e fun n => (P.run n KicsLean.Supply.root).toRef) (hS : NatOnly S)
+    (hG : ∀ n, KicsLean.Completes.Good (P.run n KicsLean.Supply.root))
+    (ht : ∀ n, KicsLean.TermTyping.Typed S (P.run n KicsLean.Supply.root))
+    (hK : ∀ n σ, KicsLean.KeyCons (β := N) σ (P.run n KicsLean.Supply.root))
+    (hL : ∀ n, KicsLean.LegalS S [] (P.run n KicsLean.Supply.root)) {A : Nat}
+    (hA : ∀ n, KicsLean.BBranching S (P.run n KicsLean.Supply.root) A) :
+    Cleap.Bridge.Covered S Cleap.Bridge.defaultSchedule e Cleap.Bridge.scalarView P.run :=
+  covered_of_cmpF P hc hS hG ht hK hL hA
+
+/-- **Correctness from the three claims** (Z3): the conjunction, built directly (step B5's
+assembler had not landed when step V5 was built). -/
+theorem correct_of_claims {S : KicsLean.TypingCtx} {e : Tm [] .nat} {P : Program N.L}
+    (hc : Cleap.Bridge.Certified S P) (hs : Cleap.Bridge.SourceSound S e Cleap.Bridge.scalarView P)
+    (hv : Cleap.Bridge.Covered S Cleap.Bridge.defaultSchedule e Cleap.Bridge.scalarView P) :
+    Cleap.Bridge.Correct S Cleap.Bridge.defaultSchedule e Cleap.Bridge.scalarView P :=
+  ⟨hc, hs, hv⟩
+
+/-- **The joint pairing at the lifted type** (J5, G3): from the two halves (`paired_ofF`, over the
+reference run `toRef ∘ P`), transported through the lift and the registered encoding. It is the
+joint relation `answersA`; the binding reading is not reached here. -/
+theorem sourceLevelA_of_halves {S : KicsLean.TypingCtx} {e : Tm [] .nat} (P : Program N.L)
+    (hs : ∀ n σ, Coherent σ → Snd σ .nil e (P n Supply.root).toRef)
+    (hc : CmpF S [] .nil e fun n => (P n Supply.root).toRef) (hS : NatOnly S) :
+    Cleap.Bridge.SourceLevelA S e Cleap.Bridge.Faithful.enc P := by
+  have he : ∀ m, Cleap.Bridge.Faithful.enc (N.L.valIso.fwd m) =
+      Cleap.Bridge.AtomPaired.encNat m := fun m => (enc_ofVal m).trans (encNat_eq m).symm
+  have h := Cleap.Bridge.PairCompleteF.paired_ofF (P := fun n s => (P n s).toRef) hs hc hS
+  intro b
+  refine Iff.trans ?_ (KicsLean.Transport.answersA_iff N.L.refIso N.L.valIso S P b).symm
+  constructor
+  · intro ho
+    refine ⟨N.L.toVal b, (h _).mp ?_, N.L.valIso.fwd_bwd b⟩
+    rw [← he]; exact (N.L.valIso.fwd_bwd b).symm ▸ ho
+  · rintro ⟨v', hv', rfl⟩
+    rw [he]; exact (h v').mpr hv'
+
+/-! ## Axioms -/
+
+/-- info: 'Cleap.Bridge.PairRoute.covered_of_cmpF' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms covered_of_cmpF
+/-- info: 'Cleap.Bridge.PairRoute.sourceSound_of_snd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sourceSound_of_snd
+/-- info: 'Cleap.Bridge.PairRoute.sourceLevelA_of_halves' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sourceLevelA_of_halves
+
 end Cleap.Bridge.PairRoute
