@@ -1,8 +1,8 @@
 # Report: step V6 (a case whose branches recur; a recursive scrutinee, by hand)
 
-18 December 2026 · brief: `doc/TASK-V6.md` · design: `doc/DESIGN.md` D34, D38, L15, L16, Q26 · code: `Cleap/Bridge/CaseRec.lean` (new) · tests: `Cleap/Bridge/CaseRecTests.lean` (new) · trace: `doc/TRACE.md` §70
+18 December 2026 · brief: `doc/TASK-V6.md` · design: `doc/DESIGN.md` D34, D38, L15, L16, Q26 · code: `Cleap/Bridge/CaseRec.lean` (new), `Cleap/Meta/PairGen.lean` (V6.4) · tests: `Cleap/Bridge/CaseRecTests.lean`, `Cleap/Bridge/CaseRecGen.lean` (new), `V5Emission.lean`, `PairGenTests.lean` (re-pinned) · trace: `doc/TRACE.md` §70
 
-**Status: V6.1 to V6.3 complete; V6.4 waits for step V5** (the brief's order). Every rule is proved in the kernel with at most `propext`; every example is paired against the generated program (`q.L`), not only against a predicted family.
+**Status: complete** (V6.1 to V6.4; V6.4 after step V5 merged, on its main). Every rule is proved in the kernel with at most `propext`; every example is paired against the generated program (`q.L`), not only against a predicted family.
 
 > **A case whose branches recur is complete at the generator's one-fuel prediction, in both stages.** Stage one (`CmpF.caseF`, L1) takes the scrutinee at one target and the branches over families; fuel is taken for the branch used and raised by one. Stage two (`CmpF.caseRec`, L6) takes a refining scrutinee family. Astra's hazard is real (L5, a kernel-checked counterexample to a proof that fixes the predecessor where the scrutinee was first covered), but it is a hazard for the **proof**, not for the **prediction**: the one-fuel target `k ↦ caseL k (TZ k) (TF k) (TS k)` is right. What closes the gap is a lemma about the case, not about the query: the branch a case selects is stable along the term order, and the selected predecessor refines with it (`csel_approx`). With the branch monotone in its predecessor as well as its fuel (`BodyMono`), the first of W5's routes works, with no `let`.
 
@@ -19,8 +19,11 @@
 | M2, a case on the predecessor nested in a recursive branch | Done, paired | `caseNestRec`: `match x with \| 0 => 0 \| p + 1 => add (match p with \| 0 => 1 \| q + 1 => q) p`. The reader binds the inner case by `let` (`recCallOf`); its target depends on fuel, so the `let` is `CmpF.letF` over `Cmp.caseC` at fuel 1 (raised by `Cmp.toF`), and its comparison comes from `caseL_mono_all`. `caseNestRec_paired` |
 | L5, the hazard | Done | `caseHaz_hazard` (by the kernel): under `x = 1` the scrutinee `x + x` selects the successor at fuel 1 and at fuel 2 with predecessors reading `⊥` and `1`; the branch `p` demands exactly that; the one-fuel prediction reads `1` at fuel 2 |
 | L6, stage two's rule with an example | Done (route 1) | `CaseRec.CmpF.caseRec`; `caseHaz` (`match x + x with \| 0 => 0 \| p + 1 => p`) paired against its program (`caseHaz_paired`). `csel_approx` (axiom-free), `CmpF.caseRec` (`propext`, from `max`) |
-| L7, M3, M4 (V6.4) | **Pending** | After V5 merges |
-| CHECKS | Done for V6.1–V6.3 | `lake build --wfail`, `lake test` (the audit), `check-forbidden`, `check-classical`, `test-checks` |
+| L7 | Done | `#logic_pairing caseRec` emits `caseRec.cmpF` (17 rule applications, one `CaseRec.CmpF.caseF`) and `caseRec.snd`, each of the hand statement of V6.2 (`CaseRecGen.lean`, by `example`); `caseFail` and `caseNestRec` generated too (M2's shape: `CmpF.letF` over `Cmp.caseC`, its comparison by `caseL_mono_all`). `#logic_claims caseRec` (step V5) now registers `covered` and assembles `correct` |
+| M1 | Superseded at V6.4 | `PairGenTests.lean`: the refusal pin is now the generated pairing's pin |
+| M3 | Done | `caseHaz` (`match x + x with …`) refused: "a case at [1] whose scrutinee recurs: ‹the scrutinee› its target depends on the fuel; …" (`CaseRecGen.lean`). V5's soundness-only test (`V5Emission.lean`, G4/I5) moved from `caseRec`, now paired, to `caseScrut`, a recursive scrutinee, and was re-pinned |
+| M4 | Done | `PairGenPins.report` on the generated proofs: rules only, plus the generic `recL_mono_all`, `caseL_mono_all` and the query's generated `toRef_eq`; a `run_meta` check fails on any other callee (checked to bite by removing `caseL_mono_all` from its list). Axioms pinned: `propext`, `Quot.sound` |
+| CHECKS | Done | `lake build --wfail`, `lake test` (the audit), `check-forbidden`, `check-classical`, `test-checks` |
 | TRACE §70 | Done | |
 
 ## 2. Design findings
@@ -37,7 +40,9 @@
 
 **F6. The case's fuel inside a recursion's step.** The generated matcher is called at the program's fuel, so a case nested in a recursive branch has a fuel-dependent target (`innerT j p = caseL j …` in M2). The emitter's `fuelFree` test will route such a bound term through `CmpF.letF`, whose comparison needs `caseL_mono_all`: the monotonicity solver must learn the case (one row) before V6.4 accepts M2's shape.
 
-**F7. Cost so far.** `CaseRec.lean`: about 120 lines of proof for two rules, one monotonicity lemma and the selection lemma; no change to any existing statement. The hand examples are 20–30 lines each, of which the `toRef` lemma is the same five lines every time (the generator already emits it as `M.toRef_case`).
+**F7. Cost of V6.1 to V6.3.** `CaseRec.lean`: about 120 lines of proof for two rules, one monotonicity lemma and the selection lemma; no change to any existing statement. The hand examples are 20–30 lines each, of which the `toRef` lemma is the same five lines every time (the generator already emits it as `M.toRef_case`).
+
+**F8. V6.4's measured cost against F13 (REPORT-V4: one rule, a monotonicity lemma, about 12 emitter lines).** The emitter dispatch is 22 lines of code in `emitCmpF` (the fuel-free test of the scrutinee, the two families, one rule application, its six premises) and one row in the monotonicity solver (`caseL` → `caseL_mono_all`), which M2's shape needed. The rule and the lemma are as F13 priced them; the emitter is about twice the estimate, because the branches are families and their refinement is a premise each. Nothing in the translation changed, as F13 said. The re-pins: one in `PairGenTests.lean` and three in `V5Emission.lean`, whose example had to move to a shape still outside completeness.
 
 ## 3. Proposals to `doc/DESIGN.md`
 

@@ -1354,7 +1354,7 @@ Complete (V5.0–V5.5); `doc/reports/REPORT-V5.md`. A fresh client module gets `
 
 ## 70. Step V6 (TASK-V6.md): a case whose branches recur; a recursive scrutinee
 
-V6.1 to V6.3 complete, V6.4 waits for step V5; `doc/reports/REPORT-V6.md`. Both stages of a case whose branches recur are proved as rules at the generator's one-fuel prediction; the hazard of a recursive scrutinee is a theorem, and it is a hazard for the proof, not the prediction.
+Complete (V6.1 to V6.4); `doc/reports/REPORT-V6.md`. Both stages of a case whose branches recur are proved as rules at the generator's one-fuel prediction; the hazard of a recursive scrutinee is a theorem, and it is a hazard for the proof, not the prediction.
 
 | Facility | Requirement | Evidence |
 | --- | --- | --- |
@@ -1364,7 +1364,10 @@ V6.1 to V6.3 complete, V6.4 waits for step V5; `doc/reports/REPORT-V6.md`. Both 
 | L6: stage two, a refining scrutinee family and a branch monotone in fuel and predecessor | Q26 (W5, first route) | `CmpF.caseRec`; stage one as its instance, `CmpF.caseF_of_caseRec` |
 | L3: `caseRec` paired and covered by hand application of L1 | Q26, D41 | `caseRec_cmpF`, `caseRec_snd`, `caseRec_paired`, `caseRec_covered` (`Cleap/Bridge/CaseRecTests.lean`) |
 | L4: a failing zero branch; every observation from the successor branch | Q26 (W2) | `caseFail_paired`, `caseFail_obs_succ`, `caseFail_answers_zero` |
-| M1: `caseRec` still refused before V6.4 | D34 | `PairGenTests.lean` (pinned message) |
+| M1: `caseRec` refused before V6.4; generated after it | D34 | `PairGenTests.lean` (pinned) |
+| V6.4, L7: the emitter's dispatch, stage one; `caseRec`, `caseFail`, `caseNestRec` generated; `caseRec` correct | Q26, D34 (W6) | `emitCmpF` (`Cleap/Meta/PairGen.lean`), `caseL_mono_all` in the monotonicity solver; `CaseRecGen.lean`; `#logic_claims caseRec` |
+| M3: a recursive scrutinee refused, naming it | D34 (W6) | `#logic_pairing caseHaz` (`CaseRecGen.lean`); `V5Emission.caseScrut` |
+| M4: no hand lemma in the generated proofs; axioms | D32, L13 | `PairGenPins.report` pins and the `run_meta` check (`CaseRecGen.lean`) |
 | M2: a case on the predecessor nested in a recursive branch | Q26 | `caseNestRec_cmpF` (`CmpF.letF` over `Cmp.caseC`), `caseNestRec_paired` |
 | L5: the hazard of W4 at two fuels | D38 (W4) | `caseHaz_hazard` (by the kernel) |
 | L6's example: a recursive scrutinee paired | Q26 | `caseHaz_cmpF` (by `CmpF.caseRec`), `caseHaz_paired` |
