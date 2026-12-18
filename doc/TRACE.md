@@ -669,7 +669,6 @@ No TASK brief: the plan is Fable's, recorded in `doc/reports/REPORT-C3d.md`.
 | `source%` reads `atom!` over let-bound variables, refuses other operands | L15, D37 | `x1_two`, `nonVar` (pinned message) (`Cleap/Bridge/AtomPaired.lean`) |
 | The joint denotation and the joint pairing | L4, L15, D12 | `answersA`, `ensureL_semA` (`KicsLean/AtomGuard.lean`); `SourceLevelA`, `two_paired`, `flipped_unpaired`, `two_exact_all` (`Cleap/Bridge/AtomPaired.lean`) |
 
-
 ## 35. Step N1: generated sort contexts and branch instances
 
 No TASK brief: the plan is Fable's, recorded in `doc/reports/REPORT-N1.md`.
@@ -771,7 +770,6 @@ Claude Code recorded the decisions of these steps in `doc/DESIGN.md` (PR 79), wi
 | L19 | Growth of every resource gives convergence | With atoms, a witness also needs credit at the leaf and a solver that progresses | **Revise:** three notions, two further obligations kept apart |
 | D24 gate | To be replaced by sort contexts after P1 | Sortedness constrains assignments, not origin | **Retain** the audit; the replacement is a provenance theorem |
 
-
 ## 41. Step V2 (TASK-V2.md): pairings for recursion, checked conditionals and `=:=` beside atoms
 
 Complete; `doc/reports/REPORT-V2.md`.
@@ -850,7 +848,6 @@ That `statementOf` accepts any declaration named `q.ctx` was confirmed by readin
 | D28 conservation | Type compatibility of each entry suffices for a well-typed model | With products, field decisions without a parent decision admit a raw witness and no typed one (run) | **Revise:** scope joins the premise. Preferred: one invariant for scope and types |
 | D39 | Well-typed public relation, raw capability apart | N2 was needed by a real translation proof (the bind guard beside atoms) | **Retain** |
 | D14 default policy | Fixed slice | Neither slice nor reserve dominates (K1) | **Retain** the slice; decline the staged switch |
-
 
 ## 45. Step B1 (TASK-B1.md): the capability record: origin, evidence, reading, refusal reasons
 
@@ -956,3 +953,15 @@ Complete (U1.0 to U1.5); `doc/reports/REPORT-U1.md`. One hypothesis of N3 is not
 | U1.4: the returned model (N6); the two-model control (N7) | D36, L17, I8 | `ModelCert`, `branch_witnessed_model`, `searchP_witnessed_model`; `two_certificate` |
 | U1.5: a generated query with an atom and a recursive sibling (Z7) | L19, L15 | `z7_run` (branching bound a hypothesis), `z7_typed` (by hand), `instLawfulBProbeN` (by hand), `z7_stages` (`Cleap/Tests/RunGenerated.lean`) |
 
+## 51. Step B2 (TASK-B2.md): the record's diagnostics; the reading of an ordinary call
+
+Complete; `doc/reports/REPORT-B2.md`.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| B2.1: the fallback advice follows the reading: `sourceRaw` recommended only to binding queries; a joint query told the missing evidence and that there is no raw fallback (M1) | D32, L20, L22 | `fallbackText`, `statementOf` (`Cleap/Meta/Capability.lean`); J1 `jq1`, J2 `jq2`, J3 `bq1`, `bq2` (`Cleap/Bridge/ReadingDiagnosticsTests.lean`) |
+| B2.1: a reading is reported as "may post an atom", and a callee with no record is named as such (M2) | D32, L20 | `viaText`, `readingText`; J4 `uq`, `unreach`; `ReadingTests` pins |
+| B2.2: a claim stated as the query's own reading requires a recorded reading; `paired` stays, labelled a supplied specification (M3) | D32, L20, L22 | `noReadingMsg`, `statementOf`, `#logic_record`; J5 `hq` (`Cleap/Bridge/MissingReadingTests.lean`), before-state in its module doc |
+| B2.3: the open pairing of `sumTo` on the migration list | L13, A1 V6 | `scripts/check-classical.sh` (J6) |
+| B2.4: a call of a non-recursive `@[logic]` declaration read as its arguments bound once, in context order (M4); higher-order arguments, unsaturated applications and unreadable callees refused (M5) | D34, L15, L16 | `callOf` (`Cleap/Bridge/Extract.lean`); D1 `call1_reads`, `call2_reads`; J7 `sumToCall_reads`; J8 `callHof`, `unsatApp`, `callLamBody` (`Cleap/Bridge/CallReading.lean`); `callsOther` (`ExtractTests`) |
+| B2.4: a call's pairing from the callee's open pairing; distinguishable arguments; one choice used twice; two independent mutants | D34, L4, L15 | D2 `f2_open_snd`, `f2_open_cmpF`, `call2_paired`, `call2_obs`; D3 `call1_obs`; D4 `call2Rev_caught`, `call1Dup_caught`, `mutants_independent`; `callKonst_obs` |

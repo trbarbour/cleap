@@ -92,9 +92,9 @@ example : Tm [] .bit := source% ignoresPair
 
 @[logic] def callsOther : Bit := e1b
 
-/-- error: source%: unsupported constant `LogicSkel.Cleap.Bridge.e1b` (calls to other definitions are not in the fragment) -/
-#guard_msgs in
-example : Tm [] .bit := source% callsOther
+/-- Since step B2 (B2.4) a call of a non-recursive `@[logic]` declaration is read: with no
+arguments, as the callee's term. Before, it was refused as a call to another definition. -/
+example : source% callsOther = source% e1b := rfl
 
 /-- A declaration with parameters is read open in them (after K2, H13): `force a b` is a term
 over `[b, a]`, `b` innermost. -/
