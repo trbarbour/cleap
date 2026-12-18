@@ -20,7 +20,7 @@ instance lemma, and a constructed valuation), and from statements about the fiel
 lemmas (`*_source'`). Soundness is the meaning of the program; completeness is a valuation built
 from the observation (M3). No raw-answer and no search theorem is used.
 
-Also the partial pair `(zero, failed)` (G7, M7) and the mutant of `sharedP` with two holes, which
+Also the half-defined pair `(zero, failed)` (G7, M7) and the mutant of `sharedP` with two holes, which
 pairs with no diagonal source (C2).
 -/
 
@@ -122,7 +122,7 @@ theorem choiceTwice_source :
     exact choiceTwice_sem_diag σ u v
       ((Cleap.Std.ProdJoint.joint_instance σ PairResultRun.coin PairResultRun.coin u v).2 ⟨h₁, h₂⟩)
 
-/-! ## G7: the partial pair `(zero, failed)` (M7) -/
+/-! ## G7: the half-defined pair `(zero, failed)` (M7) -/
 
 /-- `(zero, failed)`: a constant and a failure. -/
 def zeroFailedP : Program BB := fun _ _ => .mk .false .fail

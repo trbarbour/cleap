@@ -1473,3 +1473,21 @@ Confirmed by reading: the name check that stops a second claim request; the erro
 | Q27 products | A column per number leaf of a pair (REPORT-S7 F7) | A pair operand has no linear meaning; a projection is a number reference | **Revise:** projections only, on demand |
 | D36 the public vector | A vector over the raw columns | Expansion appends the solver's remaining vector | **Retain**, with the prefix as the guarantee |
 | D34 the scrutinee | Perhaps read as a `let` (step V6's brief, second route) | The rule needs none | **Retain** the case as a case |
+
+## 77. Step P7 (TASK-P7.md): a source theorem for a typed pair result
+
+Complete for P7.1 to P7.4 (P7.5, the raw route, not attempted and not recommended); `doc/reports/REPORT-P7.md`. A pair result is paired with its source by the fixed statement over typed answers, with an encoding built from its fields'. No search theorem, raw-answer theorem or conservation is used.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| P7.1: `Ctors` and `Preserves` gain a pair case, the field reads and their law; the `bit` and `nat` cases unchanged (G1, C5; M1 as worded is not expressible, F1) | D32, L15 | `Ctors`, `Preserves` (`Cleap/Bridge/Faithful.lean`) |
+| P7.1: the generic pair encoding from the fields', every law from theirs; `Bool` as `bit` (G1, F2) | D32, L14 | `instFaithfulProd`, `encProd_injective`, `encProd_onto`, `encProd_total`, `enc_pair`, `instFaithfulBool` (`Cleap/Bridge/FaithfulProd.lean`) |
+| P7.1: step P5's encodings are the registered ones (C1) | D32 | `enc_eq`, `encP_eq` (`Cleap/Bridge/PairSource.lean`) |
+| P7.2: `SourceLevel` for two free bits, a repeated hole, a repeated choice (G2) | L15, L17, D41 | `twoFree_source`, `shared_source`, `choiceTwice_source` |
+| P7.2: no off-diagonal answer for the repeated hole, at any fuel (G3) | D41 | `shared_no_offDiag`, `shared_not_answer` |
+| P7.2: the partial pair `(zero, failed)` (G7, M7) | D41 | `zeroFailed_no_answer`, `zeroFailed_source` |
+| P7.2: the mutant with two holes fails against the diagonal (C2) | L15 | `sharedMut_offDiag`, `sharedMut_not_source` |
+| P7.3: a generated pair query against `source%` (G4); the typing source's report, `#logic_encoding` and the refused registration pinned (C3, M6) | L15, D39, D41 | `twoFreeQ_source`, `x1_twoFreeQ` (`Cleap/Bridge/PairSourceGen.lean`); REPORT-P7 F5 |
+| P7.4: `SourceLevel` for a pair from its fields and their sharing (G5) | Q24, D34 | `SourceLevel.pair_of_joint`, `SourceLevel.pair_indep`, `Glue`, `SourceLevel.pair_share` (`Cleap/Bridge/PairSourceLemma.lean`); `twoFree_source'`, `shared_source'`, `choiceTwice_source'` |
+| P7.4: a number and a pair of numbers: the encoding composes, and a generated query's `SourceLevel` (G6) | L14, D32 | `nest_instance`, `enc_nest`, `nestQ_source` (`Cleap/Bridge/PairSourceNest.lean`) |
+| Axioms and the generated-code audit (C4) | L13, D29 | `propext` only, pinned; `#audit_generated` pinned in `PairSourceGen.lean` and `PairSourceNest.lean` (F8) |

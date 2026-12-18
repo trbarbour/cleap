@@ -13,8 +13,8 @@ is the fixed statement of `source` for it: the term `source% twoFreeQ` (the read
 answers. Proved by hand, against typed answers (M3).
 
 **Registration (M6)** is not done. `@[logic_capability twoFreeQ source]` is refused before the
-statement is compared, at the encoding: `checkFaithfulCtors` wants a constructor list `(c₀, c₁)`
-and the pair encoding lists `PUnit.unit` (pinned below; `doc/reports/REPORT-P7.md` §3 says what
+statement is compared, at the encoding: `checkFaithfulCtors` reads the listed pair of field reads
+as a constructor list, compares it with `Prod`'s one declared constructor, and refuses (pinned below; `doc/reports/REPORT-P7.md` §3 says what
 registration needs). The typing source's report is pinned as it is today (C3).
 -/
 
@@ -106,9 +106,8 @@ info: twoFreeQ: typed: twoFreeQ.typed; not conserving: the result type has no `C
 #guard_msgs in #logic_typing twoFreeQ
 
 /--
-error: logic: the faithful encoding
-  instFaithfulProd
-has no constructor list of a connected source type
+error: logic: Bit × Bit does not have the constructors of the source type
+  Ty.bit.pair Ty.bit
 -/
 #guard_msgs in
 @[logic_capability twoFreeQ source]
@@ -128,3 +127,24 @@ every generated declaration in this module's environment, `twoFreeQ`'s included.
 /-- info: audit: 122 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 122 none; 637 generated proofs, structural, executable, profiles: 243 none, 394 propext + Quot.sound -/
 #guard_msgs in
 #audit_generated
+
+/-! ## C3: `#logic_encoding` for the result type, as it is today
+
+The pair encoding is found (`instFaithfulProd`) and refused by the constructor check, which has no
+case for a pair: it takes `Prod` for a type that should have two constructors (F5 of `doc/reports/REPORT-P7.md`). The fields' encodings are unchanged (C5). -/
+
+/--
+error: logic: Cleap.Bridge.Bit × Cleap.Bridge.Bit does not have the constructors of the source type
+  Cleap.Source.Ty.bit.pair Cleap.Source.Ty.bit
+-/
+#guard_msgs in #logic_encoding Cleap.Bridge.Bit × Cleap.Bridge.Bit
+
+/--
+info: Cleap.Bridge.Bit: faithful encoding Cleap.Bridge.instFaithfulBitBit as Cleap.Source.Ty.bit; constructors Cleap.Bridge.Bit.zero, Cleap.Bridge.Bit.one read by the reader as the source constructors
+-/
+#guard_msgs in #logic_encoding Cleap.Bridge.Bit
+
+/--
+info: Bool: faithful encoding Cleap.Bridge.instFaithfulBool as Cleap.Source.Ty.bit; constructors Bool.false, Bool.true read by the reader as the source constructors
+-/
+#guard_msgs in #logic_encoding Bool

@@ -9,12 +9,12 @@ doc/TASK-P7.md M1, G1; doc/DESIGN.md D32, D34. A pair result is encoded field by
 class is proved from the fields' laws. No encoding is written per query: a nested pair
 (`N × (N × N)`) is found by instance resolution (G6).
 
-**Law 4 for a pair** (Fable's ruling; `doc/reports/REPORT-P7.md` F1). `Ctors β a` names only `β`,
-so it can't list the fields' constructors. The pair case of `Ctors` is `PUnit` and its
-`Preserves` is `True`; the law itself is `enc_pair` below, together with the requirement that the
-instance used is this generic one (for registration to check by identity, as it checks `ctors`
-for `bit` and `nat`). A law stated through "field reads" `f, g : β → Val _` with
-`enc p = pair (f p) (g p)` would be vacuous: any total encoding meets it, a swapped one included.
+**Law 4 for a pair** (Fable's ruling; `doc/reports/REPORT-P7.md` F1). `Ctors β (pair a b)` lists
+the field reads, here `(enc ∘ fst, enc ∘ snd)`, and `Preserves` says `enc p = pair (f p) (g p)`;
+`enc_pair` is its corollary at a constructed pair. As for `bit` and `nat`, the law has content
+relative to `ctors`, which registration must check: that the reads are the fields' registered
+encodings after the projections, recursively for a nested pair (`checkFaithfulCtors` has no pair
+case yet; B6 owns it).
 
 Also here: `Bool` as `bit` (`false` is `zero`, `true` is `one`), for the runtime's own Booleans
 (`KicsLean.Bool.L`'s meaning is `Bool`), so that step P5's pair-of-bits programs have a
@@ -74,16 +74,18 @@ theorem encProd_onto {v : Val (.pair a b)} (h : Total v) : ∃ p : β₁ × β�
 theorem encProd_total (p : β₁ × β₂) : Total (encProd (a := a) (b := b) p) :=
   .pair (f₁.total p.1) (f₂.total p.2)
 
-/-- **G1.** The faithful encoding of a pair type, from its fields'. Law 4 is `enc_pair`. -/
+/-- **G1.** The faithful encoding of a pair type, from its fields'. Law 4: the field reads are the
+fields' encodings after the projections. -/
 instance instFaithfulProd : Faithful (β₁ × β₂) (.pair a b) where
   enc := encProd
   injective := encProd_injective
   onto := encProd_onto
   total := encProd_total
-  ctors := PUnit.unit
-  preserves := trivial
+  ctors := (fun p => Faithful.enc p.1, fun p => Faithful.enc p.2)
+  preserves _ := rfl
 
-/-- **G1, law 4 for products**: the encoding of a pair is the pair of its fields' encodings. -/
+/-- **G1, law 4 at a constructed pair**: the encoding of a pair is the pair of its fields'
+encodings. -/
 @[simp] theorem enc_pair (x : β₁) (y : β₂) :
     (Faithful.enc (x, y) : Val (.pair a b)) = .pair (Faithful.enc x) (Faithful.enc y) := rfl
 

@@ -1,16 +1,16 @@
 # Report: step P7 (a source theorem for a typed pair result)
 
-18 December 2026 · brief: `doc/TASK-P7.md` · design: `doc/DESIGN.md` D32, D34, D39, D41, L14, L15, L17, Q24 · code: `Cleap/Bridge/Faithful.lean` (pair cases only), `Cleap/Bridge/FaithfulProd.lean` (new), `Cleap/Bridge/PairSourceLemma.lean` (new) · tests: `Cleap/Bridge/PairSource.lean`, `Cleap/Bridge/PairSourceGen.lean`, `Cleap/Bridge/PairSourceNest.lean` (new) · trace: `doc/TRACE.md` §77 · review during the step: Fable (one ruling, F1)
+18 December 2026 · brief: `doc/TASK-P7.md` · design: `doc/DESIGN.md` D32, D34, D39, D41, L14, L15, L17, Q24 · code: `Cleap/Bridge/Faithful.lean` (pair cases only), `Cleap/Bridge/FaithfulProd.lean` (new), `Cleap/Bridge/PairSourceLemma.lean` (new) · tests: `Cleap/Bridge/PairSource.lean`, `Cleap/Bridge/PairSourceGen.lean`, `Cleap/Bridge/PairSourceNest.lean` (new) · trace: `doc/TRACE.md` §77 · review during the step: Fable (two rulings on the encoding, F1)
 
 **Status: complete for P7.1 to P7.4. P7.5 (the raw route, optional) was not attempted, and F6 recommends not building it.**
 
-- `SourceLevel`, `answers` and the product owner's instances are unchanged. `Faithful`'s class is unchanged; only the **pair cases** of `Ctors` and `Preserves` changed, from `Empty` (no instance possible) to `PUnit` and `True`, at Fable's ruling (F1). The brief's "don't change `Faithful`" yields to M1 there and nowhere else.
+- `SourceLevel`, `answers`, the product owner's instances, the fields and laws of the class `Faithful`, and the `bit` and `nat` cases of `Ctors` and `Preserves` are unchanged. Only the **pair cases** changed: from `Empty` (no instance possible) to the field reads `(β → Val a) × (β → Val b)` and the law `enc p = pair (f p) (g p)` (F1; Fable's ruling). Every existing instance and pinned `#logic_encoding` is unchanged (C5).
 - No generator and no `Cleap/Meta` module was touched (B6 owns `Cleap/Meta/Capability.lean`).
 - Every new theorem depends on `propext` alone, not even `Quot.sound`. Axioms are pinned in each module. The two new `@[logic]` queries pass the generated-code audit, pinned in their own modules (F8).
 
 > **A pair result has a source theorem against typed answers, with an encoding built from its fields', and none of it needs a search theorem, a raw-answer theorem or conservation.**
 >
-> - **Encoding (G1).** One generic instance, `Faithful (β₁ × β₂) (pair a b)`, from the fields' instances; laws 1 to 3 are proved from theirs, law 4 is `enc (x, y) = pair (enc x) (enc y)`. A nested pair resolves with no extra code (G6).
+> - **Encoding (G1).** One generic instance, `Faithful (β₁ × β₂) (pair a b)`, from the fields' instances; laws 1 to 3 are proved from theirs, and law 4 says the encoding is the pair of the field reads `(enc ∘ fst, enc ∘ snd)` (corollary `enc (x, y) = pair (enc x) (enc y)`). A nested pair resolves with no extra code (G6).
 > - **Three programs (G2).** `(free, free)` gives all four pairs; `let x := free; (x, x)` and one choice used twice give the diagonal. The statement is the fixed one: every fuel, every coherent, well-typed valuation, every value.
 > - **A generated query (G4).** `twoFreeQ : Bit × Bit`, against `source% twoFreeQ`, its generated context and lift. Registration is refused, at the encoding check only (F5).
 > - **What they share (G5).** `SourceLevel` for `mk (A n) (B n)` from `SourceLevel` for each field and one of two sharing facts: `Glue` (independent fields) or "the same field program twice" (one value used twice, which needs nothing more).
@@ -19,14 +19,15 @@
 
 | Item | Status | Evidence |
 | --- | --- | --- |
-| G1 (P7.1) | Done. `instFaithfulProd`; laws `encProd_injective`, `encProd_onto`, `encProd_total` from the fields'; law 4 `enc_pair` (F1). Also `instFaithfulBool` (F2) | `FaithfulProd.lean` |
+| G1 (P7.1) | Done. `Ctors` and `Preserves` gain a pair case (the field reads and their law), the `bit` and `nat` cases unchanged. `instFaithfulProd`; laws `encProd_injective`, `encProd_onto`, `encProd_total` from the fields'; law 4 by `rfl` with `ctors := (enc ∘ fst, enc ∘ snd)`, corollary `enc_pair` (F1). Also `instFaithfulBool` (F2) | `Faithful.lean`; `FaithfulProd.lean` |
+| C5 | Done. Every existing `Faithful` instance (`Bit`, `N`, the fixtures' `Bit2`) and every pinned `#logic_encoding` (`OpenPaired.lean`, `CapabilityFixtures.lean`) builds unchanged | build |
 | C1 | Done. `enc_eq`, `encP_eq`: step P5's `enc` and `encP` are G1's encodings of `Bool` and `Bool × Bool` | `PairSource.lean` |
 | G2 (P7.2) | Done. `twoFree_source`, `shared_source`, `choiceTwice_source`, each `SourceLevel Γ2 e Faithful.enc P` with P3's source terms (`PairObs.twoFree`, `PairObs.sharedFree`, `Examples.e1`) | `PairSource.lean` |
 | G3 | Done. `shared_no_offDiag`: at no fuel, under no coherent, well-typed valuation, is an off-diagonal pair the meaning of `sharedP`; `shared_not_answer` | `PairSource.lean` |
 | G7 | Done. `zeroFailedP` (`(zero, failed)`): `zeroFailed_no_answer` (no typed answer) and `zeroFailed_source` (pairs with `PairObs.zeroFailed`, both sides empty) | `PairSource.lean` |
 | C2 | Done. `sharedMutP` (two holes): `sharedMut_offDiag` names `(false, true)`, an answer the diagonal source doesn't observe; `sharedMut_not_source` | `PairSource.lean` |
 | G4 (P7.3) | Done. `twoFreeQ_source : SourceLevel twoFreeQ.ctx (source% twoFreeQ) Faithful.enc twoFreeQ.L`; the reader's term pinned by `x1_twoFreeQ` | `PairSourceGen.lean` |
-| C3 | Done, pinned: `#logic_typing twoFreeQ` reports `typed: twoFreeQ.typed; not conserving: the result type has no Conserves instance`. The refusal of `@[logic_capability twoFreeQ source]` is pinned too (M6, F5) | `PairSourceGen.lean` |
+| C3 | Done, pinned: `#logic_typing twoFreeQ` reports `typed: twoFreeQ.typed; not conserving: the result type has no Conserves instance`; `#logic_encoding Bit × Bit` is refused by the constructor check, while `Bit` and `Bool` report their encodings. The refusal of `@[logic_capability twoFreeQ source]` is pinned too (M6, F5) | `PairSourceGen.lean` |
 | G5 (P7.4) | Done. `SourceLevel.pair_of_joint` (general), `SourceLevel.pair_indep` (independent fields, with `Glue`), `SourceLevel.pair_share` (one value used twice). All three G2 programs re-proved from their fields: `twoFree_source'`, `shared_source'`, `choiceTwice_source'` | `PairSourceLemma.lean`; `PairSource.lean` |
 | G6 | Done. `nest_instance` (the encoding of `N × (N × N)` is the generic instance twice, by `rfl`), `enc_nest`; `nestQ_source` for the generated query `let x := free; let y := free; (x, (x, y))` | `PairSourceNest.lean` |
 | C4 | Done: every G2, G4, G6 theorem depends on `[propext]` only, pinned | each module's last lines |
@@ -35,13 +36,12 @@
 
 ## 2. Design findings
 
-**F1. M1 couldn't be met as briefed: no pair instance of `Faithful` could exist (against M1, D32 G2; Fable's ruling).** `Ctors β (pair _ _)` was `Empty`, so the field `ctors` couldn't be inhabited at a pair type, and the brief also forbade changing `Faithful`. `Ctors β a : Type` names only `β`, so its pair case can't name the fields' types or instances, and law 4 can't be stated there without raising the universe or making the class refer to itself. Three options went to Fable:
+**F1. M1 as worded can't be stated; the closest reading was taken (against M1, D32 G2; Fable's two rulings).** Before this step `Ctors β (pair _ _)` was `Empty`, so no pair instance of `Faithful` could exist (the merged brief says so too). The brief's M1 asks for a pair case of `Ctors` that is "the pair constructor over its two field types", with `Preserves` saying the encoding of a constructed pair is the source pair of the fields' encodings. That isn't expressible: `Ctors β a : Type` names only `β`, a type can't be taken apart into `β₁ × β₂`, and a Σ over the field types lives in `Type 1`, which would move the class (whose fields the brief forbids changing) to `Type 1`.
 
-- (A) "field reads" `f, g : β → Val _` with `enc p = pair (f p) (g p)`. **Rejected: vacuous.** With law 3, any encoding meets it, with `f` and `g` the projections of `enc p`, a swapped encoding on `β × β` included.
-- (B) `Ctors` at a pair is `PUnit`, `Preserves` is `True`; law 4 for products is the theorem `enc_pair` plus "the instance is the generic one". **Taken.** It keeps the trust model of `bit` and `nat`: the kernel checks the law, registration checks identity.
-- (C) a second class for pairs. Rejected: registration would have to merge two classes, and it doesn't deliver M1.
+The reading taken, at Fable's revised ruling: the pair case lists the **field reads**, `Ctors β (pair a b) := (β → Val a) × (β → Val b)`, and `Preserves` says `enc p = pair (f p) (g p)`. The generic instance lists `(enc ∘ fst, enc ∘ snd)` and proves the law by `rfl`; `enc_pair` is its corollary at a constructed pair.
 
-The edit is the two pair cases and the module docstring of `Faithful.lean`.
+- **Alone, the law is as weak as the `bit` law.** With law 3, any total encoding meets it for some `f`, `g` (the projections of `enc p`), just as a swapped `bit` encoding meets its law with swapped `ctors`. `Faithful.lean` says so of every case: law 4 is checked relative to `ctors`, and registration checks `ctors`. For a pair, registration must check that the reads are the fields' registered encodings after the projections, recursively (F5).
+- **Considered and dropped.** `Ctors` at a pair `PUnit` and `Preserves` `True`, with law 4 as the theorem `enc_pair` plus a check of instance identity (Fable's first ruling, before the brief was revised). It met "the fourth law included" only trivially and put the law outside the class. A second class for pairs: registration would have to merge two classes.
 
 **F2. The runtime's `Bool` had no encoding.** Step P5's programs are over `KicsLean.Bool.L`, whose meaning is `Bool`; only `Bit` (S2) and the tests' `N` had instances. `instFaithfulBool` (`false` is `zero`, `true` is `one`, declaration order, so `checkFaithfulCtors` would accept it) is in `FaithfulProd.lean`. C1 shows P5's hand-written `enc`, `encP` are exactly the registered encodings.
 
@@ -59,14 +59,15 @@ The edit is the two pair cases and the module docstring of `Faithful.lean`.
 - `source% twoFreeQ` reads;
 - the statement is the fixed one.
 
-The refusal comes from `faithfulOf` → `checkFaithfulCtors`, which wants `ctors` to reduce to `Prod.mk c₀ c₁` and finds `PUnit.unit` (pinned: "the faithful encoding instFaithfulProd has no constructor list of a connected source type").
+The refusal comes from `faithfulOf` → `checkFaithfulCtors`. It finds the listed field reads as a `Prod.mk` of two terms, takes them for two constructors, and compares them with `Prod`'s declared constructors, of which there is one (pinned: "Bit × Bit does not have the constructors of the source type"). `#logic_encoding Bit × Bit` gives the same refusal.
 
 **Conservation is not required.** Registration records a conservation theorem only when the proof is `SourceLevel.of_raw` (`evidenceOf`). The typing source's "not conserving" is a fact about the raw route, not a barrier to `source`.
 
 What registration needs, for `.pair a b` in `checkFaithfulCtors`:
-1. Check by `isDefEq` that the instance is `instFaithfulProd` applied to two instances.
-2. Recurse into them at `a` and `b`, with the field types from `β`.
-3. Leave `instanceConsts` as it is: it already records the whole instance, arguments included (R4).
+1. Take `β` apart as `β₁ × β₂` (refuse anything else) and synthesize `Faithful β₁ a` and `Faithful β₂ b`.
+2. Check by `isDefEq` that the listed reads are `(enc ∘ Prod.fst, enc ∘ Prod.snd)` with those instances' encodings.
+3. Recurse into the fields' instances (a nested pair, or `bit` and `nat` as today).
+4. Leave `instanceConsts` as it is: it already records the whole instance, arguments included (R4).
 
 Evidence for G4 would then be `twoFreeQ_source`, `instFaithfulProd`, `Bit`'s instance and `twoFreeQ.typed`.
 
@@ -82,7 +83,7 @@ Evidence for G4 would then be `twoFreeQ_source`, `instFaithfulProd`, `Bit`'s ins
 
 ## 3. Proposals (for `doc/DESIGN.md`; not edited here)
 
-1. **D32 (G2), law 4 for products:** "A product's encoding is the generic instance built from its fields'. Its law 4 is compositional, `enc (x, y) = pair (enc x) (enc y)`, and registration checks it by instance identity, recursively into the fields, as it checks constructors for `bit` and `nat`."
+1. **D32 (G2), law 4 for products:** "A product's constructor list is its field reads, and its law 4 says the encoding is the source pair of the reads. Registration checks that the reads are the fields' registered encodings after the projections, recursively, as it checks the constructors of `bit` and `nat`."
 2. **Registration of a pair `source`** (F5): the pair branch of `checkFaithfulCtors` above. With it, G4 registers as it stands. The typing source's report for a pair result should then say that `source` doesn't need conservation.
 3. **A frame lemma** (F4): the meaning of a term depends only on the roots it reads, and valuations agreeing on two disjoint root sets merge. With it, `Glue` follows from disjoint roots plus fuel monotonicity, both generator facts.
 4. **One sharing lemma for a vector of unknowns** (F4): `let x⃗ := free⃗; (f x⃗, g x⃗)` from the fields as functions of `x⃗`. It covers `(free, free)` (now `pair_indep`), the diagonal (now `pair_share`) and G6's shape, and is the form a generator for product results would target.
