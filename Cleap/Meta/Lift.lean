@@ -3,6 +3,7 @@ import Cleap.Meta.Goodness
 import Cleap.Meta.Typing
 import Cleap.Meta.Alts
 import Cleap.Meta.ParamEvidence
+import Cleap.Meta.Legal
 import Cleap.Meta.Admissible
 import Cleap.Meta.Audit
 
@@ -1289,6 +1290,11 @@ def liftGroup (src : Name) : CommandElabM Bool := do
   | none, some l => if ← isQueryLift l then emitAlts l else emitAltsParam l
   | some g, _ => emitAltsGroup g
   | _, none => pure ()
+  -- Legality of atom references (step S5.1, C2), in the same order; independent of the rest.
+  for g in st.siteGroups.reverse do emitLegality g none (g.map (· ++ `L))
+  match st.mainGroup? with
+  | some g => emitLegality g none lifts
+  | none => emitLegality #[] lifts[0]? lifts
   return true
 
 end Cleap.Meta

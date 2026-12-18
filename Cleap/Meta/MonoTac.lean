@@ -1,5 +1,6 @@
 import Lean
 import KicsLean.GoodGeneric
+import KicsLean.Legal
 
 /-!
 # Cleap.Meta.MonoTac: syntax-directed monotonicity proofs (step E1, E1.2; decision K4)
@@ -40,7 +41,7 @@ def keysOf (e : Expr) : MetaM (Array Name) := do
 /-- Which argument of a goal the walk follows. Monotonicity goals `R … a b` follow the left
 side `a` (the second-to-last argument); goodness goals `GoodS Γ t` (step E1.3) follow the
 subject `t` (the last). -/
-inductive Mode | mono | good | typed | alts
+inductive Mode | mono | good | typed | alts | legal
   deriving BEq, Inhabited
 
 /-- The followed argument of a goal (see `Mode`). -/
@@ -51,6 +52,7 @@ def subject? (m : Mode) (e : Expr) : Option Expr :=
   | .good => args.back?
   | .typed => args.back?
   | .alts => args.back?
+  | .legal => args.back?
 
 /-- The left side of a relation `R … a b`: the second-to-last explicit argument. -/
 def lhs? (e : Expr) : Option Expr := subject? .mono e
@@ -138,7 +140,8 @@ partial def walk (m : Mode) (lemmas : Array Cand) (fuel : Nat) (g : MVarId) : Me
     if ← tryClose g (mkConst ``True.intro) then return true
   -- Typing side conditions (step N2d): the type code of an ID of the root supply and the site of
   -- a choice, read off the generated context by computation.
-  if m == .typed && ty.isAppOfArity ``Eq 3 then
+  -- Legality (step S5.1) has the same side conditions: a hole's type code.
+  if (m == .typed || m == .legal) && ty.isAppOfArity ``Eq 3 then
     let s ← saveState
     try g.refl; return true
     catch _ => s.restore
@@ -168,7 +171,9 @@ partial def walk (m : Mode) (lemmas : Array Cand) (fuel : Nat) (g : MVarId) : Me
     catch _ => s.restore
   -- Goodness: a hypothesis about the same subject in a smaller scope, weakened (scopes grow
   -- under a choice and in a continuation).
-  if m == .good then
+  -- Legality (step S5.1) weakens the same way, by `LegalS.weaken` (same argument order).
+  if m == .good || m == .legal then
+    let weakenC := if m == .good then ``KicsLean.GoodS.weaken else ``KicsLean.LegalS.weaken
     let decls ← g.withContext do return (← getLCtx).decls.toList.filterMap id
     for d in decls do
       if d.isImplementationDetail then continue
@@ -182,7 +187,7 @@ partial def walk (m : Mode) (lemmas : Array Cand) (fuel : Nat) (g : MVarId) : Me
       unless dKeys.any keys.contains do continue
       let s ← saveState
       try
-        let gs ← g.apply (← mkConstWithFreshMVarLevels ``KicsLean.GoodS.weaken)
+        let gs ← g.apply (← mkConstWithFreshMVarLevels weakenC)
         -- `gs` = `h : Sub ?Γ Γ'`, `ht : GoodS ?Γ t`: `ht` from the hypothesis, then `h`.
         match gs with
         | h :: ht :: _ =>
@@ -214,6 +219,10 @@ elab "cleap_good " "[" ls:ident,* "]" : tactic => runWalk .good "cleap_good" ls.
 /-- `cleap_alts [l₁, …]`: the same walk on bounds on alternatives `AltShape.AW A t`, following
 `t` (step S4, A3); the side conditions `2 ≤ A` close as fuel conditions do, or from a hypothesis. -/
 elab "cleap_alts " "[" ls:ident,* "]" : tactic => runWalk .alts "cleap_alts" ls.getElems
+
+/-- `cleap_legal [l₁, …]`: the same walk on legality goals `LegalS S Γ t`, following `t`
+(step S5.1, C2); scopes weaken by `LegalS.weaken`, and a hole's type code closes as in typing. -/
+elab "cleap_legal " "[" ls:ident,* "]" : tactic => runWalk .legal "cleap_legal" ls.getElems
 
 /-- `cleap_typed [l₁, …]`: the same walk on typing goals `TermTyping.Typed Γ t`, following
 `t` (step N2d); equations (the type code of an ID, a branch site) close by computation. -/

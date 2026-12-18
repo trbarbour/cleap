@@ -1,0 +1,747 @@
+import KicsLean.Derive
+
+/-!
+# KicsLean.KeyShape: pathwise key consistency, compositionally (step S5.2, A5)
+
+doc/TASK-S5.md, A5/A6, with Fable's design (REPORT-S5). The derivation needs **key consistency
+on the σ-path** (`KeyCons σ t`: a key is posted with one payload). The global check `KeysOK` over
+all guards is sufficient but fails on generated code where a choice is lifted out of an atom's
+operand (C4: two payloads under one key, in different alternatives). This module states key
+consistency so that it composes along the generated code:
+
+* a **frame** `K : ID → Option LinAtom`, universally quantified: the payloads of posts of shared
+  values (an argument read twice posts its guards twice, with equal payloads);
+* a **region** `U : ID → Prop` per term: the keys of the term's own posts. Regions of independent
+  computations are disjoint (`Disj`), since every call site has its own supply (`under`).
+
+`KeyS σ K U t`: when the frame leaves the region free, every post of `t` on the σ-path is in the
+frame or in the region, and keys in the region carry one payload. With the empty frame this is
+`KeyCons` (`KeyS.keyCons`).
+
+The per-construct lemmas are stated by membership of posts, never by list equality:
+`KeyS.sub`, `KeyS.choice` (each alternative under its selecting decision: the pathwise step),
+`KeyS.seq` (sequential composition with disjoint regions), `KeyS.bind` (sharing), the guard
+rules (`guard_fresh`, `guard_known`, inversion), and the `&>` and `atom!` lemmas.
+-/
+
+namespace KicsLean
+
+/-! ## Regions -/
+
+/-- A set of keys. -/
+abbrev Region := ID → Prop
+
+namespace Region
+
+/-- No key. -/
+def bot : Region := fun _ => False
+
+/-- One key. -/
+def only (g : ID) : Region := fun h => h = g
+
+/-- Both. -/
+def union (U V : Region) : Region := fun g => U g ∨ V g
+
+/-- The keys of the IDs allocated below a supply. -/
+def under (s : Supply) : Region := fun g => ∃ p, g = .prog (p ++ s)
+
+/-- `U` is contained in `V`. -/
+def Sub (U V : Region) : Prop := ∀ g, U g → V g
+
+theorem Sub.refl (U : Region) : Sub U U := fun _ h => h
+
+theorem Sub.bot (U : Region) : Sub bot U := fun _ h => h.elim
+
+theorem Sub.union_left {U V W : Region} (h : Sub U W) (h' : Sub V W) : Sub (union U V) W :=
+  fun _ hg => hg.elim (h _) (h' _)
+
+theorem Sub.inl {U V W : Region} (h : Sub U V) : Sub U (union V W) := fun _ hg => .inl (h _ hg)
+
+theorem Sub.inr {U V W : Region} (h : Sub U W) : Sub U (union V W) := fun _ hg => .inr (h _ hg)
+
+/-- A site's supply is below its parent. -/
+theorem under_site (n : Nat) (s : Supply) : Sub (under (n :: s)) (under s) := by
+  intro g ⟨p, hp⟩
+  exact ⟨p ++ [n], by simp [hp]⟩
+
+theorem under_id (s : Supply) : under s s.id := ⟨[], rfl⟩
+
+end Region
+
+/-- Two regions share no key. -/
+def Disj (U V : Region) : Prop := ∀ g, U g → V g → False
+
+namespace Disj
+
+theorem symm {U V : Region} (h : Disj U V) : Disj V U := fun g hv hu => h g hu hv
+
+theorem bot_left (V : Region) : Disj Region.bot V := fun _ h _ => h
+
+theorem bot_right (U : Region) : Disj U Region.bot := fun _ _ h => h
+
+theorem sub {U U' V V' : Region} (h : Disj U' V') (hU : Region.Sub U U') (hV : Region.Sub V V') :
+    Disj U V := fun g hu hv => h g (hU g hu) (hV g hv)
+
+theorem union_left {U V W : Region} (h : Disj U W) (h' : Disj V W) : Disj (Region.union U V) W :=
+  fun g hg hw => hg.elim (fun hu => h g hu hw) (fun hv => h' g hv hw)
+
+theorem union_right {U V W : Region} (h : Disj U V) (h' : Disj U W) : Disj U (Region.union V W) :=
+  fun g hu hg => hg.elim (fun hv => h g hu hv) (fun hw => h' g hu hw)
+
+/-- **Two sites of one supply** allocate disjoint keys: `n ≠ m` is a fact about the generated
+site literals. -/
+theorem sites {n m : Nat} (hnm : n ≠ m) (s : Supply) :
+    Disj (Region.under (n :: s)) (Region.under (m :: s)) := by
+  intro g ⟨p, hp⟩ ⟨q, hq⟩
+  rw [hp] at hq
+  simp only [ID.prog.injEq] at hq
+  have hl : p.length = q.length := by
+    have := congrArg List.length hq
+    simp at this
+    omega
+  have := (List.append_inj hq hl).2
+  simp at this
+  exact hnm this
+
+end Disj
+
+/-! ## The class -/
+
+/-- The posts of a term on the σ-path, with the laws the composition lemmas need. -/
+class KeyShape (L : Type) [NonDet L] where
+  posts : Valuation → L → List (ID × LinAtom)
+  posts_choice : ∀ (σ : Valuation) (i : ID) (ars : List Nat) (alts : Nat → L),
+    posts σ (NonDet.choice i ars alts) = match choose σ i ars with
+      | some k => posts σ (alts k)
+      | none => []
+  posts_atom : ∀ (σ : Valuation) (g : ID) (a : LinAtom) (x : L),
+    posts σ (NonDet.guard g (.atom a) x) = (g, a) :: (if a.truth σ then posts σ x else [])
+  posts_bind : ∀ (σ : Valuation) (g : ID) (bs : Binds) (x : L),
+    posts σ (NonDet.guard g (.bind bs) x) = posts σ x
+  posts_fail : ∀ (σ : Valuation), posts σ (NonDet.fail : L) = []
+  posts_cut : ∀ (σ : Valuation), posts σ (NonDet.cut : L) = []
+  posts_hole : ∀ (σ : Valuation) (i : ID), posts σ (NonDet.hole i : L) = []
+
+/-- The posts of a Boolean term on the σ-path (as `N.L.posts`). -/
+def Bool.L.posts (σ : Valuation) : Bool.L → List (ID × LinAtom)
+  | .choice i ars alts => match choose σ i ars with
+    | some k => posts σ (alts k)
+    | none => []
+  | .guard _ (.bind _) x => posts σ x
+  | .guard g (.atom a) x => (g, a) :: (if a.truth σ then posts σ x else [])
+  | _ => []
+
+instance : KeyShape N.L where
+  posts := N.L.posts
+  posts_choice σ i ars alts := by
+    show N.L.posts σ (.choice i ars alts) = _
+    cases h : choose σ i ars <;> simp [N.L.posts, h]
+  posts_atom _ _ _ _ := rfl
+  posts_bind _ _ _ _ := rfl
+  posts_fail _ := rfl
+  posts_cut _ := rfl
+  posts_hole _ _ := rfl
+
+instance : KeyShape Bool.L where
+  posts := Bool.L.posts
+  posts_choice σ i ars alts := by
+    show Bool.L.posts σ (.choice i ars alts) = _
+    cases h : choose σ i ars <;> simp [Bool.L.posts, h]
+  posts_atom _ _ _ _ := rfl
+  posts_bind _ _ _ _ := rfl
+  posts_fail _ := rfl
+  posts_cut _ := rfl
+  posts_hole _ _ := rfl
+
+/-- **Transport** to a lifted type whose constructors `toRef` maps to the reference's. -/
+def KeyShape.ofRef {α ρ : Type} [NonDet α] [NonDet ρ] [KeyShape ρ] (toRef : α → ρ)
+    (hc : ∀ i ars alts, toRef (NonDet.choice i ars alts) = NonDet.choice i ars (fun k => toRef (alts k)))
+    (hg : ∀ g c x, toRef (NonDet.guard g c x) = NonDet.guard g c (toRef x))
+    (hf : toRef NonDet.fail = NonDet.fail) (hu : toRef NonDet.cut = NonDet.cut)
+    (hh : ∀ i, toRef (NonDet.hole i) = NonDet.hole i) : KeyShape α where
+  posts σ t := KeyShape.posts σ (toRef t)
+  posts_choice σ i ars alts := by
+    rw [hc, KeyShape.posts_choice]
+  posts_atom σ g a x := by rw [hg, KeyShape.posts_atom]
+  posts_bind σ g bs x := by rw [hg, KeyShape.posts_bind]
+  posts_fail σ := by rw [hf, KeyShape.posts_fail]
+  posts_cut σ := by rw [hu, KeyShape.posts_cut]
+  posts_hole σ i := by rw [hh, KeyShape.posts_hole]
+
+/-! ## Key consistency in a frame and a region -/
+
+section KeyS
+
+variable {L : Type} [NonDet L] [KeyShape L]
+
+/-- **`KeyS σ K U t`**: if the frame `K` leaves the region `U` free, every post of `t` on the
+σ-path is in the frame (with the frame's payload) or in the region, and keys in the region carry
+one payload. -/
+def KeyS (σ : Valuation) (K : ID → Option LinAtom) (U : Region) (t : L) : Prop :=
+  (∀ g, U g → K g = none) →
+    (∀ e ∈ KeyShape.posts σ t, K e.1 = some e.2 ∨ U e.1) ∧
+    (∀ g a a', (g, a) ∈ KeyShape.posts σ t → (g, a') ∈ KeyShape.posts σ t → U g → a = a')
+
+variable {σ : Valuation} {K : ID → Option LinAtom}
+
+/-- Payloads of one key in posts are equal, in a key-consistent term (frame or region). -/
+theorem KeyS.eq {U : Region} {t : L} (h : KeyS σ K U t) (hK : ∀ g, U g → K g = none) {g : ID}
+    {a a' : LinAtom} (ha : (g, a) ∈ KeyShape.posts σ t) (ha' : (g, a') ∈ KeyShape.posts σ t) :
+    a = a' := by
+  obtain ⟨h1, h2⟩ := h hK
+  rcases h1 _ ha with ka | ua
+  · rcases h1 _ ha' with ka' | ua'
+    · simp only at ka ka'; rw [ka] at ka'; exact Option.some.inj ka'
+    · exact h2 g a a' ha ha' ua'
+  · exact h2 g a a' ha ha' ua
+
+/-- **Weakening the region.** -/
+theorem KeyS.sub {U V : Region} {t : L} (hs : Region.Sub U V) (h : KeyS σ K U t) : KeyS σ K V t := by
+  intro hK
+  have hK' : ∀ g, U g → K g = none := fun g hu => hK g (hs g hu)
+  refine ⟨fun e he => ((h hK').1 e he).imp id (hs _), fun g a a' ha ha' _ => KeyS.eq h hK' ha ha'⟩
+
+/-- **The bridge**: with the empty frame, key consistency in a region is `KeyCons` on the
+σ-path of the posts. -/
+theorem KeyS.cons {U : Region} {t : L} (h : KeyS σ (fun _ => none) U t) :
+    ∀ g a a', (g, a) ∈ KeyShape.posts σ t → (g, a') ∈ KeyShape.posts σ t → a = a' :=
+  fun _ _ _ ha ha' => KeyS.eq h (fun _ _ => rfl) ha ha'
+
+/-- **A choice**: each alternative under its selecting decision (the pathwise step). -/
+theorem KeyS.choice {U : Region} {i : ID} {ars : List Nat} {alts : Nat → L}
+    (h : ∀ k, choose σ i ars = some k → KeyS σ K U (alts k)) :
+    KeyS σ K U (NonDet.choice i ars alts) := by
+  intro hK
+  rw [KeyShape.posts_choice]
+  cases hc : choose σ i ars with
+  | none => exact ⟨fun _ h => (nomatch h), fun _ _ _ h => (nomatch h)⟩
+  | some k => exact h k hc hK
+
+/-- A term with no posts. -/
+theorem KeyS.nil {U : Region} {t : L} (h : KeyShape.posts σ t = []) : KeyS σ K U t := by
+  intro _
+  rw [h]
+  exact ⟨fun _ h => (nomatch h), fun _ _ _ h => (nomatch h)⟩
+
+theorem KeyS.fail {U : Region} : KeyS σ K U (NonDet.fail : L) := KeyS.nil (KeyShape.posts_fail σ)
+
+theorem KeyS.cut {U : Region} : KeyS σ K U (NonDet.cut : L) := KeyS.nil (KeyShape.posts_cut σ)
+
+theorem KeyS.hole {U : Region} {i : ID} : KeyS σ K U (NonDet.hole i : L) :=
+  KeyS.nil (KeyShape.posts_hole σ i)
+
+/-- **A binding guard** posts nothing itself. -/
+theorem KeyS.guard_bind {U : Region} {g : ID} {bs : Binds} {x : L} (h : KeyS σ K U x) :
+    KeyS σ K U (NonDet.guard g (.bind bs) x) := by
+  intro hK; rw [KeyShape.posts_bind]; exact h hK
+
+/-- **A known atom guard**: its key is in the frame with its payload. -/
+theorem KeyS.guard_known {U : Region} {g : ID} {a : LinAtom} {x : L} (hg : K g = some a)
+    (h : KeyS σ K U x) : KeyS σ K U (NonDet.guard g (.atom a) x) := by
+  intro hK
+  rw [KeyShape.posts_atom]
+  have hU : ¬ U g := fun hu => by rw [hK g hu] at hg; cases hg
+  have hx := h hK
+  have mem : ∀ e, e ∈ (if a.truth σ then KeyShape.posts σ x else []) → e ∈ KeyShape.posts σ x := by
+    intro e he; split at he
+    · exact he
+    · nomatch he
+  refine ⟨fun e he => ?_, fun g' b b' hb hb' hu => ?_⟩
+  · rcases List.mem_cons.mp he with rfl | he
+    · exact .inl hg
+    · exact hx.1 e (mem e he)
+  · rcases List.mem_cons.mp hb with hb | hb <;> rcases List.mem_cons.mp hb' with hb' | hb'
+    · cases hb; cases hb'; rfl
+    · cases hb; exact absurd hu hU
+    · cases hb'; exact absurd hu hU
+    · exact hx.2 g' b b' (mem _ hb) (mem _ hb') hu
+
+/-- The frame `K` with key `g` set to `a`. -/
+def frameSet (K : ID → Option LinAtom) (g : ID) (a : LinAtom) : ID → Option LinAtom :=
+  fun h => if h = g then some a else K h
+
+/-- **A fresh atom guard**: its key is the term's own, disjoint from the rest of its region; the
+body is key-consistent in the frame extended by the guard's payload. -/
+theorem KeyS.guard_fresh {U : Region} {g : ID} {a : LinAtom} {x : L}
+    (hd : Disj (Region.only g) U) (h : KeyS σ (frameSet K g a) U x) :
+    KeyS σ K (Region.union (Region.only g) U) (NonDet.guard g (.atom a) x) := by
+  intro hK
+  rw [KeyShape.posts_atom]
+  have hK' : ∀ h, U h → frameSet K g a h = none := by
+    intro h hu
+    have hne : h ≠ g := fun he => hd g rfl (he ▸ hu)
+    simp only [frameSet, if_neg hne]
+    exact hK h (.inr hu)
+  have hx := h hK'
+  have mem : ∀ e, e ∈ (if a.truth σ then KeyShape.posts σ x else []) → e ∈ KeyShape.posts σ x := by
+    intro e he; split at he
+    · exact he
+    · nomatch he
+  -- A post of the body: in the extended frame or the region.
+  have body : ∀ e ∈ KeyShape.posts σ x, (e.1 = g ∧ e.2 = a) ∨ K e.1 = some e.2 ∨ U e.1 := by
+    intro e he
+    rcases hx.1 e he with hf | hu
+    · simp only [frameSet] at hf
+      split at hf
+      · rename_i heq; exact .inl ⟨heq, (Option.some.inj hf).symm⟩
+      · exact .inr (.inl hf)
+    · exact .inr (.inr hu)
+  refine ⟨fun e he => ?_, fun g' b b' hb hb' hu => ?_⟩
+  · rcases List.mem_cons.mp he with rfl | he
+    · exact .inr (.inl rfl)
+    · rcases body e (mem e he) with ⟨h1, _⟩ | hk | hu
+      · exact .inr (.inl h1)
+      · exact .inl hk
+      · exact .inr (.inr hu)
+  · -- The payloads at `g` are all `a`; in `U`, the body's region rule.
+    have atG : ∀ c, (g', c) ∈ (g, a) :: (if a.truth σ then KeyShape.posts σ x else []) → g' = g →
+        c = a := by
+      intro c hc hg
+      rcases List.mem_cons.mp hc with hc | hc
+      · cases hc; rfl
+      · rcases body _ (mem _ hc) with ⟨_, h2⟩ | hk | hu'
+        · exact h2
+        · simp only at hk; rw [hK g' (.inl hg)] at hk; cases hk
+        · exact absurd (hg ▸ hu') (fun hu => hd g rfl hu)
+    rcases hu with hg | hu
+    · rw [atG b hb hg, atG b' hb' hg]
+    · have hne : g' ≠ g := fun he => hd g rfl (he ▸ hu)
+      rcases List.mem_cons.mp hb with hb | hb
+      · cases hb; exact absurd rfl hne
+      rcases List.mem_cons.mp hb' with hb' | hb'
+      · cases hb'; exact absurd rfl hne
+      exact hx.2 g' b b' (mem _ hb) (mem _ hb') hu
+
+/-- **Sequential composition**: the posts of `t` are among those of `a` and `b`, which are
+key-consistent in one frame with disjoint regions. -/
+theorem KeyS.seq {L₁ L₂ : Type} [NonDet L₁] [KeyShape L₁] [NonDet L₂] [KeyShape L₂]
+    {Ua Ub : Region} {a : L₁} {b : L₂} {t : L}
+    (hm : ∀ e ∈ KeyShape.posts σ t, e ∈ KeyShape.posts σ a ∨ e ∈ KeyShape.posts σ b)
+    (hd : Disj Ua Ub) (ha : KeyS σ K Ua a) (hb : KeyS σ K Ub b) :
+    KeyS σ K (Region.union Ua Ub) t := by
+  intro hK
+  have ha' := ha fun g hu => hK g (.inl hu)
+  have hb' := hb fun g hu => hK g (.inr hu)
+  refine ⟨fun e he => ?_, fun g c c' hc hc' hu => ?_⟩
+  · rcases hm e he with he | he
+    · exact (ha'.1 e he).imp id .inl
+    · exact (hb'.1 e he).imp id .inr
+  · -- A key of `Ua` is not in the frame, so its posts are `a`'s; likewise for `Ub`.
+    rcases hu with hu | hu
+    · have inA : ∀ d, (g, d) ∈ KeyShape.posts σ t → (g, d) ∈ KeyShape.posts σ a := by
+        intro d hd'
+        rcases hm _ hd' with h | h
+        · exact h
+        · rcases hb'.1 _ h with hk | hv
+          · simp only at hk; rw [hK g (.inl hu)] at hk; cases hk
+          · exact absurd hv (hd g hu)
+      exact ha'.2 g c c' (inA c hc) (inA c' hc') hu
+    · have inB : ∀ d, (g, d) ∈ KeyShape.posts σ t → (g, d) ∈ KeyShape.posts σ b := by
+        intro d hd'
+        rcases hm _ hd' with h | h
+        · rcases ha'.1 _ h with hk | hv
+          · simp only at hk; rw [hK g (.inr hu)] at hk; cases hk
+          · exact absurd hu (hd g hv)
+        · exact h
+      exact hb'.2 g c c' (inB c hc) (inB c' hc') hu
+
+end KeyS
+
+/-! ## Sharing -/
+
+/-- The first payload of key `g` in a list of posts. -/
+def postLookup : List (ID × LinAtom) → ID → Option LinAtom
+  | [], _ => none
+  | e :: l, g => if e.1 = g then some e.2 else postLookup l g
+
+theorem postLookup_mem : ∀ {l : List (ID × LinAtom)} {g : ID} {a : LinAtom},
+    postLookup l g = some a → (g, a) ∈ l
+  | [], _, _, h => nomatch h
+  | e :: l, g, a, h => by
+    simp only [postLookup] at h
+    split at h
+    · rename_i he; cases h; exact List.mem_cons.mpr (.inl (by rw [← he]))
+    · exact List.mem_cons_of_mem _ (postLookup_mem h)
+
+theorem postLookup_none : ∀ {l : List (ID × LinAtom)} {g : ID}, postLookup l g = none →
+    ∀ a, (g, a) ∉ l
+  | [], _, _, _, h => nomatch h
+  | e :: l, g, h, a, hm => by
+    simp only [postLookup] at h
+    split at h
+    · cases h
+    · rename_i hne
+      rcases List.mem_cons.mp hm with he | hm
+      · exact hne (by rw [← he])
+      · exact postLookup_none h a hm
+
+section Bind
+
+variable {L₁ L₂ : Type} [NonDet L₁] [KeyShape L₁] [NonDet L₂] [KeyShape L₂]
+variable {σ : Valuation} {K : ID → Option LinAtom}
+
+/-- **Sharing** (A5): a value `a` with its own posts, used by `f` any number of times. `f` is
+key-consistent for every frame in which `a` is (`a`'s posts are then in the frame, with equal
+payloads); the frame is `K` overridden by `a`'s posts. -/
+theorem KeyS.bind {Ua U : Region} {a : L₁} {t : L₂} (ha : KeyS σ K Ua a)
+    (hf : ∀ K', KeyS σ K' Region.bot a → KeyS σ K' U t) (hd : Disj Ua U) :
+    KeyS σ K (Region.union Ua U) t := by
+  intro hK
+  have ha' := ha fun g hu => hK g (.inl hu)
+  let K' : ID → Option LinAtom := fun g => match postLookup (KeyShape.posts σ a) g with
+    | some p => some p
+    | none => K g
+  -- `a` is in the frame `K'`.
+  have haK' : KeyS σ K' Region.bot a := by
+    intro _
+    refine ⟨fun e he => .inl ?_, fun _ _ _ _ _ h => h.elim⟩
+    show (match postLookup (KeyShape.posts σ a) e.1 with | some p => some p | none => K e.1) = _
+    cases hl : postLookup (KeyShape.posts σ a) e.1 with
+    | none => exact absurd he (postLookup_none hl e.2)
+    | some p =>
+      have hp := postLookup_mem hl
+      exact congrArg some (KeyS.eq ha (fun g hu => hK g (.inl hu)) hp he)
+  -- `U` is free in `K'`: its keys are neither in the frame nor `a`'s.
+  have hU : ∀ g, U g → K' g = none := by
+    intro g hu
+    show (match postLookup (KeyShape.posts σ a) g with | some p => some p | none => K g) = none
+    cases hl : postLookup (KeyShape.posts σ a) g with
+    | none => exact hK g (.inr hu)
+    | some p =>
+      rcases ha'.1 _ (postLookup_mem hl) with hk | hu'
+      · simp only at hk; rw [hK g (.inr hu)] at hk; cases hk
+      · exact absurd hu (hd g hu')
+  have ht := hf K' haK' hU
+  refine ⟨fun e he => ?_, fun g c c' hc hc' hu => ?_⟩
+  · rcases ht.1 e he with hk | hu
+    · simp only [K'] at hk
+      split at hk
+      · rename_i p hl
+        cases hk
+        exact (ha'.1 _ (postLookup_mem hl)).imp id .inl
+      · exact .inl hk
+    · exact .inr (.inr hu)
+  · rcases hu with hu | hu
+    · -- A key of `a`'s region: not in `U`, so both payloads are `K'`'s.
+      have hnu : ¬ U g := fun h => hd g hu h
+      rcases ht.1 _ hc with hk | h
+      · rcases ht.1 _ hc' with hk' | h'
+        · simp only at hk hk'
+          rw [hk] at hk'
+          exact Option.some.inj hk'
+        · exact absurd h' hnu
+      · exact absurd h hnu
+    · exact ht.2 g c c' hc hc' hu
+
+end Bind
+
+/-! ## `&>` -/
+
+section Ensure
+
+variable {L : Type} [NonDet L] [KeyShape L] {σ : Valuation}
+
+theorem ensure.G_posts {x : L} {k : Bool.L → L}
+    (hk : ∀ c ∈ [Bool.L.false, Bool.L.true], ∀ e ∈ KeyShape.posts σ (k c), e ∈ KeyShape.posts σ x) :
+    ∀ (b : Bool.L), ∀ e ∈ KeyShape.posts σ (ensure.G x k b),
+      e ∈ Bool.L.posts σ b ∨ e ∈ KeyShape.posts σ x := by
+  intro b
+  induction b with
+  | false => intro e he; simp [ensure.G, KeyShape.posts_fail] at he
+  | true => intro e he; exact .inr he
+  | choice i ars alts ih =>
+    intro e he
+    simp only [ensure.G, KeyShape.posts_choice] at he
+    simp only [Bool.L.posts]
+    split at he
+    · rename_i q _; exact ih q e he
+    · nomatch he
+  | fail => intro e he; simp [ensure.G, KeyShape.posts_fail] at he
+  | hole i =>
+    intro e he
+    simp only [ensure.G, Bool.L.narrow, KeyShape.posts_choice] at he
+    split at he
+    · rename_i q _
+      match q, he with
+      | 0, he => exact .inr (hk _ (by simp) e he)
+      | 1, he => exact .inr (hk _ (by simp) e he)
+      | _ + 2, he => simp [KeyShape.posts_fail] at he
+    · nomatch he
+  | guard g c b ih =>
+    intro e he
+    cases c with
+    | bind bs =>
+      simp only [ensure.G, KeyShape.posts_bind] at he
+      simp only [Bool.L.posts]; exact ih e he
+    | atom a =>
+      simp only [ensure.G, KeyShape.posts_atom] at he
+      simp only [Bool.L.posts]
+      rcases List.mem_cons.mp he with rfl | he
+      · exact .inl List.mem_cons_self
+      · split at he
+        · rename_i ht
+          rcases ih e he with h | h
+          · exact .inl (List.mem_cons_of_mem _ (by simp [ht, h]))
+          · exact .inr h
+        · nomatch he
+  | cut => intro e he; simp [ensure.G, KeyShape.posts_cut] at he
+
+theorem ensure.L_posts : ∀ (n : Nat) (b : Bool.L) (x : L), ∀ e ∈ KeyShape.posts σ (ensure.L n b x),
+    e ∈ Bool.L.posts σ b ∨ e ∈ KeyShape.posts σ x
+  | 0, b, x => ensure.G_posts (fun _ _ e he => by
+      simp [cutK, KeyShape.posts_cut] at he) b
+  | n + 1, b, x => ensure.G_posts (fun c hc e he => by
+      have := ensure.L_posts n c x e he
+      rcases this with h | h
+      · simp only [List.mem_cons, List.not_mem_nil, or_false] at hc
+        rcases hc with rfl | rfl <;> simp [Bool.L.posts] at h
+      · exact h) b
+
+/-- **`&>`**: the condition and the body, with disjoint regions. -/
+theorem ensure.L_keys (n : Nat) {K : ID → Option LinAtom} {Ub Ux : Region} {b : Bool.L} {x : L}
+    (hb : KeyS σ K Ub b) (hx : KeyS σ K Ux x) (hd : Disj Ub Ux) :
+    KeyS σ K (Region.union Ub Ux) (ensure.L n b x) :=
+  KeyS.seq (ensure.L_posts n b x) hd hb hx
+
+end Ensure
+
+/-! ## `atom!` -/
+
+section Atom
+
+variable {σ : Valuation}
+
+/-- At most one entry, satisfying `P`. -/
+def OneOf (P : ID × LinAtom → Prop) (p : Option (ID × LinAtom)) : Prop := ∀ q, p = some q → P q
+
+/-- Reading an operand: every post is the operand's, or the continuation's, which posts at most
+one entry outside `Q`, and that entry satisfies `P`. -/
+theorem linK_posts (c : Int) (Q P : ID × LinAtom → Prop) :
+    ∀ (a : N.L) (ts : List (ID × Int)) (k0 : Int) (k : LinK),
+      (∀ ts k0, ∃ p, OneOf P p ∧ ∀ e ∈ Bool.L.posts σ (k ts k0), Q e ∨ p = some e) →
+      ∃ p, OneOf P p ∧ ∀ e ∈ Bool.L.posts σ (N.L.linK c a ts k0 k),
+        (e ∈ N.L.posts σ a ∨ Q e) ∨ p = some e := by
+  intro a
+  induction a with
+  | zero =>
+    intro ts k0 k hk; obtain ⟨p, hP, hp⟩ := hk ts k0
+    exact ⟨p, hP, fun e he => (hp e he).imp .inr id⟩
+  | succ x ih => intro ts k0 k hk; exact ih ts (k0 + c) k hk
+  | hole i =>
+    intro ts k0 k hk; obtain ⟨p, hP, hp⟩ := hk (ts ++ [(i, c)]) k0
+    exact ⟨p, hP, fun e he => (hp e he).imp .inr id⟩
+  | choice j ars alts ih =>
+    intro ts k0 k hk
+    simp only [N.L.linK, Bool.L.posts, N.L.posts]
+    cases hq : choose σ j ars with
+    | none => exact ⟨none, fun _ h => (nomatch h), fun e he => nomatch he⟩
+    | some q =>
+      obtain ⟨p, hP, hp⟩ := ih q ts k0 k hk
+      exact ⟨p, hP, fun e he => hp e he⟩
+  | fail => intro _ _ _ _; exact ⟨none, fun _ h => (nomatch h), fun e he => by simp [N.L.linK, Bool.L.posts] at he⟩
+  | cut => intro _ _ _ _; exact ⟨none, fun _ h => (nomatch h), fun e he => by simp [N.L.linK, Bool.L.posts] at he⟩
+  | guard g cn x ih =>
+    intro ts k0 k hk
+    obtain ⟨p, hP, hp⟩ := ih ts k0 k hk
+    refine ⟨p, hP, fun e he => ?_⟩
+    cases cn with
+    | bind bs =>
+      simp only [N.L.linK, Bool.L.posts] at he
+      simpa only [N.L.posts] using hp e he
+    | atom a =>
+      simp only [N.L.linK, Bool.L.posts] at he
+      rcases List.mem_cons.mp he with rfl | he
+      · exact .inl (.inl (by simp [N.L.posts]))
+      · split at he
+        · rename_i ht
+          rcases hp e he with (h | h) | h
+          · exact .inl (.inl (by simp [N.L.posts, ht, h]))
+          · exact .inl (.inr h)
+          · exact .inr h
+        · nomatch he
+
+/-- Reading the operands in order. -/
+theorem linOps_posts (Q P : ID × LinAtom → Prop) :
+    ∀ (ops : List (Int × N.L)) (ts : List (ID × Int)) (k0 : Int) (k : LinK),
+      (∀ ts k0, ∃ p, OneOf P p ∧ ∀ e ∈ Bool.L.posts σ (k ts k0), Q e ∨ p = some e) →
+      ∃ p, OneOf P p ∧ ∀ e ∈ Bool.L.posts σ (linOps ops ts k0 k),
+        ((∃ o ∈ ops, e ∈ N.L.posts σ o.2) ∨ Q e) ∨ p = some e
+  | [], ts, k0, k, hk => by
+    obtain ⟨p, hP, hp⟩ := hk ts k0
+    exact ⟨p, hP, fun e he => (hp e he).imp .inr id⟩
+  | (c, a) :: ops, ts, k0, k, hk => by
+    simp only [linOps]
+    have hrest : ∀ ts' k0', ∃ p, OneOf P p ∧ ∀ e ∈ Bool.L.posts σ (linOps ops ts' k0' k),
+        ((∃ o ∈ ops, e ∈ N.L.posts σ o.2) ∨ Q e) ∨ p = some e :=
+      fun ts' k0' => linOps_posts Q P ops ts' k0' k hk
+    obtain ⟨p, hP, hp⟩ := linK_posts c _ P a ts k0 _ hrest
+    refine ⟨p, hP, fun e he => ?_⟩
+    rcases hp e he with (h | (h | h)) | h
+    · exact .inl (.inl ⟨(c, a), List.mem_cons_self, h⟩)
+    · obtain ⟨o, ho, h⟩ := h; exact .inl (.inl ⟨o, List.mem_cons_of_mem _ ho, h⟩)
+    · exact .inl (.inr h)
+    · exact .inr h
+
+/-- Each operand of an `atom!` is key-consistent, with pairwise disjoint regions (the walker's
+form, as `OpsLegal`). -/
+inductive OpsKeys (σ : Valuation) (K : ID → Option LinAtom) : Region → List (Int × N.L) → Prop
+  | nil : OpsKeys σ K Region.bot []
+  | cons {c : Int} {a : N.L} {Ua U : Region} {ops : List (Int × N.L)} :
+      KeyS σ K Ua a → OpsKeys σ K U ops → Disj Ua U →
+        OpsKeys σ K (Region.union Ua U) ((c, a) :: ops)
+
+theorem OpsKeys.posts {K : ID → Option LinAtom} : ∀ {U : Region} {ops : List (Int × N.L)},
+    OpsKeys σ K U ops → (∀ g, U g → K g = none) →
+      (∀ o ∈ ops, ∀ e ∈ N.L.posts σ o.2, K e.1 = some e.2 ∨ U e.1) ∧
+      (∀ g a a', (∃ o ∈ ops, (g, a) ∈ N.L.posts σ o.2) → (∃ o ∈ ops, (g, a') ∈ N.L.posts σ o.2) →
+        U g → a = a')
+  | _, _, .nil, _ => ⟨fun _ h => (nomatch h), fun _ _ _ ⟨_, h, _⟩ => (nomatch h)⟩
+  | _, (c, a) :: ops, .cons ha hops hd, hK => by
+    have ha' := ha fun g hu => hK g (.inl hu)
+    have hr := hops.posts fun g hu => hK g (.inr hu)
+    -- A post of one operand, with a key of the region: in that operand's own part.
+    have where1 : ∀ g d, (∃ o ∈ (c, a) :: ops, (g, d) ∈ N.L.posts σ o.2) →
+        (g, d) ∈ N.L.posts σ a ∨ ∃ o ∈ ops, (g, d) ∈ N.L.posts σ o.2 := by
+      intro g d ⟨o, ho, h⟩
+      rcases List.mem_cons.mp ho with rfl | ho
+      · exact .inl h
+      · exact .inr ⟨o, ho, h⟩
+    refine ⟨fun o ho e he => ?_, fun g d d' hd1 hd2 hu => ?_⟩
+    · rcases List.mem_cons.mp ho with rfl | ho
+      · exact (ha'.1 e he).imp id .inl
+      · exact (hr.1 o ho e he).imp id .inr
+    · rcases hu with hu | hu
+      · have inA : ∀ d, (∃ o ∈ (c, a) :: ops, (g, d) ∈ N.L.posts σ o.2) → (g, d) ∈ N.L.posts σ a := by
+          intro d h
+          rcases where1 g d h with h | ⟨o, ho, h⟩
+          · exact h
+          · rcases hr.1 o ho _ h with hk | hv
+            · simp only at hk; rw [hK g (.inl hu)] at hk; cases hk
+            · exact absurd hv (hd g hu)
+        exact ha'.2 g d d' (inA d hd1) (inA d' hd2) hu
+      · have inR : ∀ d, (∃ o ∈ (c, a) :: ops, (g, d) ∈ N.L.posts σ o.2) →
+            ∃ o ∈ ops, (g, d) ∈ N.L.posts σ o.2 := by
+          intro d h
+          rcases where1 g d h with h | h
+          · rcases ha'.1 _ h with hk | hv
+            · simp only at hk; rw [hK g (.inr hu)] at hk; cases hk
+            · exact absurd hu (hd g hv)
+          · exact h
+        exact hr.2 g d d' (inR d hd1) (inR d' hd2) hu
+
+/-- **`atom!`**: the operands' posts, and one atom keyed by the call site's supply, whose region is
+disjoint from the operands'. On one σ-path the atom is posted once. -/
+theorem linAtom_keys (s : Supply) (rel : LinRel) {K : ID → Option LinAtom} {U : Region}
+    {ops : List (Int × N.L)} (hops : OpsKeys σ K U ops) (hd : Disj U (Region.under s)) (k : Int) :
+    KeyS σ K (Region.union U (Region.under s)) (linAtom s rel ops k) := by
+  intro hK
+  have hr := hops.posts fun g hu => hK g (.inl hu)
+  have hs : K s.id = none := hK _ (.inr (Region.under_id s))
+  obtain ⟨p, hP, hp⟩ := linOps_posts (σ := σ) (fun _ => False) (fun e => e.1 = s.id) ops [] k
+    (linAtom.done s.id rel)
+    (fun ts k0 => ⟨some (s.id, ⟨ts, k0, rel⟩), fun q hq => by cases hq; rfl, fun e he => by
+      simp only [linAtom.done, Bool.L.posts, List.mem_cons] at he
+      rcases he with he | he
+      · exact .inr (by rw [he])
+      · split at he <;> simp at he⟩)
+  have hmem : ∀ e ∈ KeyShape.posts σ (linAtom s rel ops k),
+      (∃ o ∈ ops, e ∈ N.L.posts σ o.2) ∨ p = some e := fun e he => by
+    rcases hp e he with (h | h) | h
+    · exact .inl h
+    · exact h.elim
+    · exact .inr h
+  -- An operand's post is in the frame or the operands' region; the atom is at the site's key.
+  have opNotS : ∀ o ∈ ops, ∀ e ∈ N.L.posts σ o.2, e.1 ≠ s.id := by
+    intro o ho e h hs'
+    rcases hr.1 o ho e h with hk | hu
+    · rw [hs', hs] at hk; cases hk
+    · exact hd _ hu (hs' ▸ Region.under_id s)
+  refine ⟨fun e he => ?_, fun g a a' ha ha' hu => ?_⟩
+  · rcases hmem e he with ⟨o, ho, h⟩ | h
+    · exact (hr.1 o ho e h).imp id .inl
+    · exact .inr (.inr (by rw [hP e h]; exact Region.under_id s))
+  · rcases hmem _ ha with ⟨o, ho, h⟩ | h <;> rcases hmem _ ha' with ⟨o', ho', h'⟩ | h'
+    · rcases hu with hu | hu
+      · exact hr.2 g a a' ⟨o, ho, h⟩ ⟨o', ho', h'⟩ hu
+      · exfalso
+        rcases hr.1 o ho _ h with hk | hv
+        · simp only at hk; rw [hK g (.inr hu)] at hk; cases hk
+        · exact hd g hv hu
+    · exact absurd (hP _ h') (opNotS o ho (g, a) h)
+    · exact absurd (hP _ h) (opNotS o' ho' (g, a') h')
+    · rw [h] at h'; cases h'; rfl
+
+end Atom
+
+/-! ## Narrowing, `<|>`, and the bridge -/
+
+section More
+
+variable {R : Type} [NonDet R] [KeyShape R] {σ : Valuation} {K : ID → Option LinAtom}
+
+/-- **Narrowing a number hole**: the continuation, on values with no posts. -/
+theorem N.L.narrow_keys {U : Region} {i : ID} {k : N.L → R}
+    (hk : ∀ x, KeyS σ K Region.bot x → KeyS σ K U (k x)) : KeyS σ K U (N.L.narrow i k) := by
+  refine KeyS.choice fun q _ => ?_
+  match q with
+  | 0 => exact hk _ (KeyS.nil (σ := σ) (L := N.L) rfl)
+  | 1 => exact hk _ (KeyS.nil (σ := σ) (L := N.L) rfl)
+  | _ + 2 => exact KeyS.fail
+
+/-- **Narrowing a Boolean hole.** -/
+theorem Bool.L.narrow_keys {U : Region} {i : ID} {k : Bool.L → R}
+    (hk : ∀ x, KeyS σ K Region.bot x → KeyS σ K U (k x)) : KeyS σ K U (Bool.L.narrow i k) := by
+  refine KeyS.choice fun q _ => ?_
+  match q with
+  | 0 => exact hk _ (KeyS.nil (σ := σ) (L := Bool.L) rfl)
+  | 1 => exact hk _ (KeyS.nil (σ := σ) (L := Bool.L) rfl)
+  | _ + 2 => exact KeyS.fail
+
+/-- **Inversion of a choice in the frame**: each selected alternative is in the frame. -/
+theorem KeyS.choice_inv {i : ID} {ars : List Nat} {alts : Nat → R}
+    (h : KeyS σ K Region.bot (NonDet.choice i ars alts)) :
+    ∀ k, choose σ i ars = some k → KeyS σ K Region.bot (alts k) := by
+  intro k hk hK
+  have h' := h hK
+  rw [KeyShape.posts_choice, hk] at h'
+  exact h'
+
+/-- **Inversion of an atom guard in the frame**: its payload is the frame's, and its body is in
+the frame where the atom is true. -/
+theorem KeyS.guard_inv {g : ID} {a : LinAtom} {x : R}
+    (h : KeyS σ K Region.bot (NonDet.guard g (.atom a) x)) :
+    K g = some a ∧ (a.truth σ = true → KeyS σ K Region.bot x) := by
+  have h' := h fun _ h => h.elim
+  rw [KeyShape.posts_atom] at h'
+  refine ⟨(h'.1 _ List.mem_cons_self).resolve_right id, fun ht _ => ?_⟩
+  refine ⟨fun e he => h'.1 e (List.mem_cons_of_mem _ (by simp [ht, he])),
+    fun _ _ _ _ _ hu => hu.elim⟩
+
+/-- **Inversion of a binding guard in the frame.** -/
+theorem KeyS.guard_bind_inv {g : ID} {bs : Binds} {x : R}
+    (h : KeyS σ K Region.bot (NonDet.guard g (.bind bs) x)) : KeyS σ K Region.bot x := by
+  intro hK; have h' := h hK; rw [KeyShape.posts_bind] at h'; exact h'
+
+end More
+
+/-- **The bridge** to the derivation's premise: a term whose posts are those of its
+`DemandBound`, key-consistent in the empty frame, is key-consistent on the σ-path. -/
+theorem KeyS.keyCons {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β]
+    [Completes α β] [TermTyping α β] [BranchTerm α β] [DemandBound α (β := β)] [KeyShape α]
+    (hp : ∀ σ (t : α), DemandBound.posts (β := β) σ t = KeyShape.posts σ t)
+    {σ : Valuation} {U : Region} {t : α} (h : KeyS σ (fun _ => none) U t) :
+    KeyCons (β := β) σ t := by
+  intro g a a' ha ha'
+  rw [hp] at ha ha'
+  exact KeyS.cons h g a a' ha ha'
+
+/-- info: 'KicsLean.KeyS.keyCons' does not depend on any axioms -/
+#guard_msgs in #print axioms KeyS.keyCons
+
+/-- info: 'KicsLean.linAtom_keys' depends on axioms: [propext] -/
+#guard_msgs in #print axioms linAtom_keys
+
+/-- info: 'KicsLean.KeyS.bind' depends on axioms: [propext] -/
+#guard_msgs in #print axioms KeyS.bind
+
+end KicsLean
