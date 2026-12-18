@@ -79,7 +79,7 @@ theorem call5_covered : Cleap.Bridge.Covered call5.ctx Cleap.Bridge.defaultSched
     (source% call5) Cleap.Bridge.scalarView call5.L := by
   intro v hv
   obtain ⟨n, σ, w, _, _, hv', d, br, t, hD, hI⟩ := call5_derivation hv
-  exact Cleap.Bridge.coversObs_of_derivation (β := Cleap.Tests.N) call5.ctx (fun _ => none) call5.R
+  exact Cleap.Bridge.coversObs_of_derivation (β := Cleap.Tests.N) call5.ctx KicsLean.Linear.intervalCloser call5.R
     call5.good call5.typed (fun m _ => call5.bbranching m) hD hI
     (by
       show some _ = some v

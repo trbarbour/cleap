@@ -1202,6 +1202,25 @@ Three were confirmed by reading `Cleap/Bridge/Statement.lean`: the combined coro
 | D32 scope | The proof's head names what is claimed | An opaque wrapper proves the same statement | **Revise:** from the checked type |
 | D41 alias-free derivation | Enough for the queries at hand | Every unifying query is declined | **Retain** as the special case; Q27 opened |
 
+## 64. Step K4 (TASK-K4.md): the interval closer refines the box step; extrema; the default
+
+Complete (K4.1 to K4.4; optional K4.5 not done); `doc/reports/REPORT-K4.md`. The default schedule is `refSchedule intervalCloser`; the schedule with no closer is the named control.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| K4.1: A1, crossing unit bounds make the box step answer unknown at every radius | D40, L3 | `Crossing`, `boxStep_unknown_of_crossing`, `boxStep_unknown_of_intervalCloser`, `upperOf_of_upperB`, `lowerOf_of_lowerB` (`KicsLean/IntervalRefine.lean`) |
+| K4.1: A2, the local refinement (equal credit, leaves related position by position) | D40, L3, L19 | `solveW_interval_refines`; generic `solveW_refines` over `StepRef`; `stepRef_of_crossing` |
+| K4.1: A3, the first model and its position kept | D40, L19 | `interval_first_model`, `interval_first_model_index`, `interval_solve_first_model` |
+| K4.1: S1, the brute-force comparison as a regression | L3, L24 | `s1Summary` (34,725 runs), `refinesB_sound` (`Cleap/Tests/IntervalRefine.lean`) |
+| K4.2: the extremal closer, one pass with a per-column table | D40, L24 | `extremalCloser`, `xGo`, `XTable`, `xVisits`, `xVisits_le` (`KicsLean/ExtremalCloser.lean`) |
+| K4.2: A4, equal existence of an accepted closure; equal runs | D40 | `extremal_iff_interval`, `extremalCloser_eq_none_iff`, `intervalCloser_eq_none_iff`, `solveW_extremal_eq_interval`, `solveW_closer_eq` |
+| K4.2: S2, K3's controls with the extremal closer; S3, the cost counted | D40, L24 | `s2_*`, S3 `#guard`s (`Cleap/Tests/IntervalRefine.lean`) |
+| K4.3: A5, refutation progress relative to a class closed under adding atoms | D40, L19 | `RefProgress`, `refProgress_crossing_extremal`, `refProgress_crossing_interval`, `Crossing.mono`, `crossing_cons` |
+| K4.4: A6, the route over any closer; the default moved; the named control | D40, L8, L19, L22 | `covered_of_cmpF` (`Cleap/Bridge/S5Guard.lean`), `defaultSchedule`, `noCloserSchedule`, `defaultSchedule_eq` (`Cleap/Bridge/Statement.lean`); the registered statements `t6_covered`, `e12_plain_covered`, `gq_covered`, `call5_covered`, `call6_covered`, `call6U_covered`, `predQ_covered` |
+| K4.4: S4, records name their schedule; the default pinned | L22 | unchanged record pins; `default_is_interval`, `#print` pins (`Cleap/Tests/K7Rounds.lean`) |
+| K4.4: S5, K7 at the default and the control | D40, L19 | `k7_default_covered`, `k7_control_never`, `k7_extremal_exhaustive` |
+| K4.4: S6, no witnessed label lost on the rows of C3b | D40, L3 | `s6_radius4`, `s6_radius2` |
+
 ## 66. Step S6 (TASK-S6.md): posting through an alias, the prototype
 
 Complete (S6.0–S6.4); `doc/reports/REPORT-S6.md`. Nothing of the search, the store or the legality walk changed in place; the alias-aware forms are beside them (X7).
