@@ -47,3 +47,4 @@ import Cleap.Tests.AltBound
 import Cleap.Tests.DeliveryPolicy
 import Cleap.Tests.Prediction
 import Cleap.Tests.Counters
+import Cleap.Tests.ProdP4
