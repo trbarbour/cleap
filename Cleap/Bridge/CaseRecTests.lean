@@ -31,7 +31,8 @@ open Cleap.Tests (N)
 open Cleap.Tests.AtomSurface (val gn)
 open PVal PairSound PairComplete PairCompleteF PairRec PairRecGen PairLetF PairGenRules CaseRec
 open Cleap.Bridge.AtomPairedGen (s₀ hl IsCaseL IsCaseG)
-open Cleap.Bridge.LetFuelCall (addV_cmpF addV_snd suppEnv_get)
+open Cleap.Bridge.LetFuelCall (addV_cmpF addV_snd)
+open Cleap.Bridge.PairRoute (suppEnv_get)
 open Cleap.Bridge.PairGenTests
 
 /-! ## L3: `caseRec` -/
@@ -76,7 +77,7 @@ theorem caseRec_paired : AtomPaired.SourceLevelA caseRec.ctx (source% caseRec) A
 /-- **L3, coverage**: one application of `covered_of_cmpF`, every other argument generated. -/
 theorem caseRec_covered : Cleap.Bridge.Covered caseRec.ctx Cleap.Bridge.defaultSchedule
     (source% caseRec) Cleap.Bridge.scalarView caseRec.R.run :=
-  Cleap.Bridge.S5Guard.covered_of_cmpF caseRec.R caseRec_cmpF
+  Cleap.Bridge.PairRoute.covered_of_cmpF caseRec.R caseRec_cmpF
     (by natOnly_tac caseRec.ctx caseRec.ctxR) caseRec.good caseRec.typed caseRec.keyCons
     caseRec.legal caseRec.bbranching
 
