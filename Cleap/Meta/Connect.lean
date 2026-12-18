@@ -12,6 +12,7 @@ import KicsLean.MonoSem
 import KicsLean.SortedGeneric
 import KicsLean.SortedAnswers
 import KicsLean.AltBound
+import KicsLean.Legal
 
 /-!
 # Cleap.Meta.Connect: generated types on the verified runtime (TASK-3i I1, decision J1)
@@ -619,6 +620,156 @@ def connectAlts (L : Name) (r : RefShape) (lifted : List (Name × Nat)) :
     modify fun st => { st with messages := msgs0 }
     return #[]
 
+/-- Legality lemmas of connected types (step S5.1, C2): original type ↦ the lemmas the
+`cleap_legal` walker may use. Empty or absent: the type has none. -/
+initialize legalLemmasExt : MapExt (Array Name) ← registerMapExt `Cleap.Meta.legalLemmasExt
+
+/-- The legality predicate of a connected lifted type `L` (step S5.1, C2): `L.Legal S Γ t`, with
+the reference's rules (`KicsLean/Legal.lean`): choices and holes in scope, a hole with the type
+code of the reference, atom guards with legal references, no binding guard. An inductive of its
+own, so that the generated legality proofs of match sites go by induction on it. -/
+def legalCommand (L R : Name) (ctors : List (Name × Nat)) : CommandElabM (TSyntax `command) := do
+  let P := mkIdent (L ++ `Legal)
+  let LT := mkCIdent L
+  let RT := mkCIdent R
+  let c (s : Name) : Ident := mkCIdent (L ++ s)
+  let S := mkIdent `S
+  let mut cs : Array (TSyntax ``Parser.Command.ctor) := #[]
+  for (lc, k) in ctors do
+    let short := mkIdent (Name.mkSimple (lc.getString!))
+    let as := (List.range k).toArray.map fun j => mkIdent (Name.mkSimple s!"a{j}")
+    let hs := (List.range k).toArray.map fun j => mkIdent (Name.mkSimple s!"h{j}")
+    let mut binders : Array (TSyntax ``Parser.Term.bracketedBinder) := #[]
+    binders := binders.push (← `(Parser.Term.bracketedBinderF| {Γ : KicsLean.Scope}))
+    for j in [:k] do
+      binders := binders.push (← `(Parser.Term.bracketedBinderF| {$(as[j]!) : $LT}))
+    for j in [:k] do
+      binders := binders.push (← `(Parser.Term.bracketedBinderF| ($(hs[j]!) : $P $S Γ $(as[j]!))))
+    let t ← appOrConst (mkCIdent lc) (as.map (⟨·.raw⟩))
+    cs := cs.push (← `(Parser.Command.ctor| | $short:ident $binders:bracketedBinder* : $P $S Γ $t))
+  cs := cs ++ #[
+    ← `(Parser.Command.ctor| | $(mkIdent `choice):ident {Γ : KicsLean.Scope} {i : KicsLean.ID}
+          {ars : List Nat} {alts : Nat → $LT} (hi : KicsLean.InScope Γ i)
+          (h : ∀ k a, ars[k]? = some a → $P $S ((i, a) :: Γ) (alts k)) :
+          $P $S Γ ($(c `choice) i ars alts)),
+    ← `(Parser.Command.ctor| | $(mkIdent `fail):ident {Γ : KicsLean.Scope} : $P $S Γ $(c `fail)),
+    ← `(Parser.Command.ctor| | $(mkIdent `hole):ident {Γ : KicsLean.Scope} {i : KicsLean.ID}
+          (hi : KicsLean.InScope Γ i)
+          (hc : KicsLean.typeCodeOf $S i = some (KicsLean.TermTyping.typeCode $RT)) :
+          $P $S Γ ($(c `hole) i)),
+    ← `(Parser.Command.ctor| | $(mkIdent `guard):ident {Γ : KicsLean.Scope} {g : KicsLean.ID}
+          {a : KicsLean.LinAtom} {x : $LT} (ha : KicsLean.AtomRefs $S Γ a) (h : $P $S Γ x) :
+          $P $S Γ ($(c `guard) g (.atom a) x)),
+    ← `(Parser.Command.ctor| | $(mkIdent `cut):ident {Γ : KicsLean.Scope} : $P $S Γ $(c `cut))]
+  `(command| inductive $P:ident ($S : KicsLean.TypingCtx) : KicsLean.Scope → $LT → Prop where
+      $cs:ctor*)
+
+/-- The suffixes of the legality declarations `connectLegal` adds under `T.L`. A collision costs
+the type its legality only (K11). -/
+def legalSuffixes : List Name :=
+  [`Legal, `instLegalShape, `toRef_legal, `ofRef_legal, `toRef_lg, `ofRef_lg, `hole_lg,
+   `narrow_lg, `instLegalProbe]
+
+/-- The legality lemmas of a connected type (step S5.1, C2, Fable's design): its predicate,
+`LegalShape` instance, `toRef`/`ofRef` both ways, a hole, narrowing, one lemma per constructor in
+the walker's form `KicsLean.LegalS`, and the bridge's `LegalProbe` by transport. Only for the
+references with a legality predicate (numbers and Booleans). Returns the walker's lemmas; empty
+if any failed, leaving the environment as it was (legality unsupported, nothing else changes,
+K11). -/
+def connectLegal (t L : Name) (r : RefShape) (lifted : List (Name × Nat)) :
+    CommandElabM (Array Name) := do
+  let env0 ← getEnv
+  if legalSuffixes.any (fun s => env0.contains (L ++ s)) then return #[]
+  unless env0.contains (r.ref ++ `Legal) do return #[]
+  let isNum := r.ref == ``KicsLean.N.L
+  let msgs0 := (← get).messages
+  let errors0 := msgs0.toList.filter (·.severity == .error) |>.length
+  let n (s : Name) : Name := L ++ s
+  let id (s : Name) : Ident := mkCIdent (n s)
+  let LT := mkCIdent L
+  let RT := mkCIdent r.ref
+  let refLegal := mkCIdent (r.ref ++ `Legal)
+  withScope (fun sc => { sc with opts := Elab.async.set sc.opts false }) <| try
+    elabCommand (← legalCommand L r.ref lifted)
+    elabCommand (← `(command| theorem $(mkIdent (n `Legal.weaken)):ident {S : KicsLean.TypingCtx}
+        {Γ Γ' : KicsLean.Scope} {t : $LT} (hs : KicsLean.Scope.Sub Γ Γ') (h : $(id `Legal) S Γ t) :
+        $(id `Legal) S Γ' t := by
+      induction h generalizing Γ' with
+      | choice hi _ ih => exact .choice (KicsLean.InScope.mono hs hi) fun k a h => ih k a h (hs.cons _)
+      | hole hi hc => exact .hole (KicsLean.InScope.mono hs hi) hc
+      | guard ha _ ih => exact .guard (ha.mono hs) (ih hs)
+      | _ => constructor <;> (first | assumption | (apply_assumption; assumption))))
+    elabCommand (← `(command| instance $(mkIdent (n `instLegalShape)):ident :
+        KicsLean.LegalShape $LT :=
+      ⟨$(id `Legal), $(id `Legal.weaken), $(mkCIdent (n `Legal.choice)), $(mkCIdent (n `Legal.fail)),
+        $(mkCIdent (n `Legal.cut)), $(mkCIdent (n `Legal.guard))⟩))
+    elabCommand (← `(command| theorem $(mkIdent (n `toRef_legal)):ident {S : KicsLean.TypingCtx}
+        {Γ : KicsLean.Scope} {t : $LT} (h : $(id `Legal) S Γ t) : $refLegal S Γ ($(id `toRef) t) := by
+      induction h <;> simp only [$(id `toRef):ident] <;> constructor <;> assumption))
+    elabCommand (← `(command| theorem $(mkIdent (n `ofRef_legal)):ident {S : KicsLean.TypingCtx}
+        {Γ : KicsLean.Scope} {t : $RT} (h : $refLegal S Γ t) : $(id `Legal) S Γ ($(id `ofRef) t) := by
+      induction h <;> simp only [$(id `ofRef):ident] <;> constructor <;> assumption))
+    elabCommand (← `(command| theorem $(mkIdent (n `toRef_lg)):ident {S : KicsLean.TypingCtx}
+        {Γ : KicsLean.Scope} {t : $LT} (h : KicsLean.LegalS S Γ t) :
+        KicsLean.LegalS S Γ ($(id `toRef) t) := $(id `toRef_legal) h))
+    elabCommand (← `(command| theorem $(mkIdent (n `ofRef_lg)):ident {S : KicsLean.TypingCtx}
+        {Γ : KicsLean.Scope} {t : $RT} (h : KicsLean.LegalS S Γ t) :
+        KicsLean.LegalS S Γ ($(id `ofRef) t) := $(id `ofRef_legal) h))
+    elabCommand (← `(command| theorem $(mkIdent (n `hole_lg)):ident {S : KicsLean.TypingCtx}
+        {Γ : KicsLean.Scope} {i : KicsLean.ID} (hi : KicsLean.InScope Γ i)
+        (hc : KicsLean.typeCodeOf S i = some (KicsLean.TermTyping.typeCode $RT)) :
+        KicsLean.LegalS S Γ (KicsLean.NonDet.hole i : $LT) := $(mkCIdent (n `Legal.hole)) hi hc))
+    -- Narrowing: through the reference's, whose number form needs the hole's type code.
+    if isNum then
+      elabCommand (← `(command| theorem $(mkIdent (n `narrow_lg)):ident {β : Type}
+          [KicsLean.NonDet β] [KicsLean.LegalShape β] {S : KicsLean.TypingCtx} {Γ : KicsLean.Scope}
+          {i : KicsLean.ID} (hi : KicsLean.InScope Γ i)
+          (hc : KicsLean.typeCodeOf S i = some (KicsLean.TermTyping.typeCode $RT)) {k : $LT → β}
+          (hk : ∀ a t, KicsLean.LegalS S ((i, a) :: Γ) t → KicsLean.LegalS S ((i, a) :: Γ) (k t)) :
+          KicsLean.LegalS S Γ ($(id `narrow) i k) :=
+        KicsLean.N.L.narrow_lg (k := fun r => k ($(id `ofRef) r)) hi hc
+          fun a _ ht => hk a _ ($(id `ofRef_legal) ht)))
+    else
+      elabCommand (← `(command| theorem $(mkIdent (n `narrow_lg)):ident {β : Type}
+          [KicsLean.NonDet β] [KicsLean.LegalShape β] {S : KicsLean.TypingCtx} {Γ : KicsLean.Scope}
+          {i : KicsLean.ID} (hi : KicsLean.InScope Γ i) {k : $LT → β}
+          (hk : ∀ a t, KicsLean.LegalS S ((i, a) :: Γ) t → KicsLean.LegalS S ((i, a) :: Γ) (k t)) :
+          KicsLean.LegalS S Γ ($(id `narrow) i k) :=
+        $(mkCIdent (r.ref ++ `narrow_lg)) (k := fun r => k ($(id `ofRef) r)) hi
+          fun a _ ht => hk a _ ($(id `ofRef_legal) ht)))
+    elabCommand (← `(command| instance $(mkIdent (n `instLegalProbe)):ident :
+        KicsLean.LegalProbe $LT (β := $(mkCIdent t)) :=
+      KicsLean.LegalProbe.ofRef $(id `toRef) $(id `ofRef) (fun _ _ => rfl) $(id `toRef_legal)))
+    let mut lemmas : Array Name := #[n `toRef_lg, n `ofRef_lg, n `hole_lg, n `narrow_lg]
+    for (lc, k) in lifted do
+      let short := Name.mkSimple (lc.getString!)
+      let as := (List.range k).toArray.map fun j => mkIdent (Name.mkSimple s!"a{j}")
+      let hs := (List.range k).toArray.map fun j => mkIdent (Name.mkSimple s!"h{j}")
+      let mut binders : Array (TSyntax ``Parser.Term.bracketedBinder) := #[]
+      binders := binders.push (← `(Parser.Term.bracketedBinderF| {S : KicsLean.TypingCtx}))
+      binders := binders.push (← `(Parser.Term.bracketedBinderF| {Γ : KicsLean.Scope}))
+      for j in [:k] do
+        binders := binders.push (← `(Parser.Term.bracketedBinderF| {$(as[j]!) : $LT}))
+      for j in [:k] do
+        binders := binders.push
+          (← `(Parser.Term.bracketedBinderF| ($(hs[j]!) : KicsLean.LegalS S Γ $(as[j]!))))
+      let t ← appOrConst (mkCIdent lc) (as.map (⟨·.raw⟩))
+      let pf ← appOrConst (mkCIdent (n (`Legal ++ short)))
+        (#[(← `(_)), (← `(_))] ++ as.map (⟨·.raw⟩) ++ hs.map (⟨·.raw⟩))
+      let nm := n (short.appendAfter "_lg")
+      elabCommand (← `(command| theorem $(mkIdent nm):ident $binders:bracketedBinder* :
+          KicsLean.LegalS S Γ $t := $pf))
+      lemmas := lemmas.push nm
+    let errors := (← get).messages.toList.filter (·.severity == .error) |>.length
+    if errors > errors0 then throwError "the legality lemmas did not elaborate"
+    recordGeneratedProofs (#[`Legal.weaken, `instLegalShape, `toRef_legal, `ofRef_legal,
+      `instLegalProbe].map n ++ lemmas)
+    return lemmas
+  catch _ =>
+    setEnv env0
+    modify fun st => { st with messages := msgs0 }
+    return #[]
+
 /-- Connects the lifted type of `t` to the reference `r` (see the module doc). -/
 def connectType (t : Name) (r : RefShape) (ctors : List (Name × Nat)) : CommandElabM Unit :=
   atRoot do
@@ -759,6 +910,8 @@ def connectType (t : Name) (r : RefShape) (ctors : List (Name × Nat)) : Command
   let typedLemmas ← connectTyping t L r lifted
   let altsLemmas ← connectAlts L r lifted
   modifyEnv fun env => altsLemmasExt.addEntry env (t, altsLemmas)
+  let legalLemmas ← connectLegal t L r lifted
+  modifyEnv fun env => legalLemmasExt.addEntry env (t, legalLemmas)
   recordGenerated (#[`toRef, `ofRef, `toVal, `ofVal, `refMaps, `instNormalize, `instSemantics,
     `instApproxOrder, `instUnify, `instKnown, `instEmbed, `instJointSem].map n)
   recordGeneratedProofs (#[`ofRef_toRef, `toRef_ofRef, `ofVal_toVal, `toVal_ofVal, `refIso,

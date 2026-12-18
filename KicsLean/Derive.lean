@@ -549,40 +549,6 @@ theorem LinAtom.rootOK_refsOK {S : TypingCtx} {a : LinAtom} (h : a.rootOK S = tr
   | prog p => simpa [DecisionMap.scopedInB] using this
   | arg _ _ => simp at this
 
-/-- **The probe of a legal term** (step S5.1, C2): the per-type part of the bridge from legality
-to `RefsLegal`. At a branch whose map has no alias and decides the scope, every post or clash
-passes `refsOK`; and a legal term never asks for an assumption. -/
-class LegalProbe (α : Type) {β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β]
-    [Completes α β] [TermTyping α β] [BranchTerm α β] [LegalShape α] : Prop where
-  probe : ∀ {S : TypingCtx} {Γ : Scope} {t : α} {b : Branch}, LegalS S Γ t →
-    b.map.hasAlias = false → ScopeIn b.map Γ → ∀ {g : ID} {a : LinAtom},
-      (BranchTerm.bprobe b t = .post g a ∨ BranchTerm.bprobe b t = .clash g a) →
-        a.refsOK S b.map = true
-  noAssume : ∀ {S : TypingCtx} {Γ : Scope} {t : α}, LegalS S Γ t →
-    ∀ (b : Branch) (j : ID) (D' : DecisionMap), BranchTerm.bprobe b t ≠ .assume j D'
-
-instance : LegalProbe N.L (β := Nat) := ⟨fun hL hA hΓ _ _ h => N.L.Legal.probe hL hA hΓ h,
-  fun hL => N.L.Legal.noAssume hL⟩
-
-instance : LegalProbe Bool.L (β := Bool) := ⟨fun hL hA hΓ _ _ h => Bool.L.Legal.probe hL hA hΓ h,
-  fun hL => Bool.L.Legal.noAssume hL⟩
-
-/-- **Transport** to a lifted type whose branch probe is the reference's, mapped, and whose
-legality gives the reference's of the image. -/
-theorem LegalProbe.ofRef {α ρ β β' : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β]
-    [Completes α β] [TermTyping α β] [BranchTerm α β] [LegalShape α] [NonDet ρ] [Normalize ρ]
-    [Semantics ρ β'] [Agrees ρ β'] [Completes ρ β'] [TermTyping ρ β'] [BranchTerm ρ β']
-    [LegalShape ρ] [LegalProbe ρ (β := β')] (toRef : α → ρ) (ofRef : ρ → α)
-    (hb : ∀ (b : Branch) (t : α), BranchTerm.bprobe b t = (BranchTerm.bprobe b (toRef t)).map ofRef)
-    (hlg : ∀ {S : TypingCtx} {Γ : Scope} {t : α}, LegalS S Γ t → LegalS S Γ (toRef t)) :
-    LegalProbe α (β := β) where
-  probe hL hA hΓ _ _ h := by
-    rw [hb] at h
-    exact LegalProbe.probe (β := β') (hlg hL) hA hΓ (BProbe.map_eq_postOrClash h)
-  noAssume hL b j D' h := by
-    rw [hb] at h
-    exact LegalProbe.noAssume (β := β') (hlg hL) b j D' (Transport.BProbe.map_eq_assume h)
-
 section Derive
 
 variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β] [Completes α β]

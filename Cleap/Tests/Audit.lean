@@ -48,14 +48,14 @@ every theorem against the exception list.
 -/
 
 /--
-info: audit: 1061 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 1060 none, 1 propext + Quot.sound; 1817 generated proofs, structural, executable, profiles: 751 none, 1066 propext + Quot.sound
+info: audit: 1061 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 1060 none, 1 propext + Quot.sound; 2074 generated proofs, structural, executable, profiles: 751 none, 1323 propext + Quot.sound
 -/
 #guard_msgs in
 #audit_generated
 
 -- Q1 of doc/TASK-B1.md: over every inductive group of the generated declarations, one memo
 -- shared in either order gives each constant the axioms of a fresh walk.
-/-- info: audit cycles: 316 constants in generated inductive groups; the shared memo equals fresh walks in both orders -/
+/-- info: audit cycles: 364 constants in generated inductive groups; the shared memo equals fresh walks in both orders -/
 #guard_msgs in
 #audit_cycles
 

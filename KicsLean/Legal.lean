@@ -28,13 +28,14 @@ namespace KicsLean
 
 /-! ## Atom references -/
 
-/-- Every ID the atom refers to is in scope and has the type code of numbers. -/
-def AtomRefs (S : TypingCtx) (Γ : Scope) (a : LinAtom) : Prop :=
-  ∀ x ∈ a.refs, InScope Γ x ∧ typeCodeOf S x = some .nat
+/-- Every ID the atom refers to is in scope and has the type code of numbers. A structure, not a
+definition: the walker treats a hypothesis by its conclusion, and would unfold a `∀`. -/
+structure AtomRefs (S : TypingCtx) (Γ : Scope) (a : LinAtom) : Prop where
+  refs : ∀ x ∈ a.refs, InScope Γ x ∧ typeCodeOf S x = some .nat
 
 theorem AtomRefs.mono {S : TypingCtx} {Γ Γ' : Scope} {a : LinAtom} (hs : Scope.Sub Γ Γ')
     (h : AtomRefs S Γ a) : AtomRefs S Γ' a :=
-  fun x hx => ⟨InScope.mono hs (h x hx).1, (h x hx).2⟩
+  ⟨fun x hx => ⟨InScope.mono hs (h.refs x hx).1, (h.refs x hx).2⟩⟩
 
 /-! ## The reference types -/
 
@@ -267,9 +268,9 @@ theorem linAtom_lg (s : Supply) (rel : LinRel) {S : TypingCtx} {Γ : Scope}
     {ops : List (Int × N.L)} (hops : OpsLegal S Γ ops) (k : Int) :
     LegalS S Γ (linAtom s rel ops k) :=
   linOps_lg hops (fun _ h => nomatch h) fun _ _ ts _ hts =>
-    .guard (fun x hx => by
+    .guard ⟨fun x hx => by
       obtain ⟨e, he, rfl⟩ := List.mem_map.mp hx
-      exact hts e he) .true
+      exact hts e he⟩ .true
 
 /-! ## The probe of a legal term (the bridge's per-type part) -/
 
@@ -293,7 +294,7 @@ theorem AtomRefs.refsOK {S : TypingCtx} {Γ : Scope} {a : LinAtom} (h : AtomRefs
     {D : DecisionMap} (hA : D.hasAlias = false) (hΓ : ScopeIn D Γ) : a.refsOK S D = true := by
   simp only [LinAtom.refsOK, List.all_eq_true]
   intro x hx
-  simp [scopedInB_of_scope hA hΓ (h x hx).1, (h x hx).2]
+  simp [scopedInB_of_scope hA hΓ (h.refs x hx).1, (h.refs x hx).2]
 
 /-- A decided choice: the branch the map picks extends the scope with the decision's arity. -/
 theorem ScopeIn.pick {D : DecisionMap} {Γ : Scope} (hΓ : ScopeIn D Γ) (hA : D.hasAlias = false)
@@ -481,5 +482,41 @@ theorem Bool.L.Legal.noAssume {S : TypingCtx} {Γ : Scope} {t : Bool.L} (hL : Bo
 
 /-- info: 'KicsLean.N.L.Legal.probe' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms N.L.Legal.probe
+
+/-! ## The class of the bridge -/
+
+/-- **The probe of a legal term** (step S5.1, C2): the per-type part of the bridge from legality
+to `RefsLegal`. At a branch whose map has no alias and decides the scope, every post or clash
+passes `refsOK`; and a legal term never asks for an assumption. -/
+class LegalProbe (α : Type) {β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β]
+    [Completes α β] [TermTyping α β] [BranchTerm α β] [LegalShape α] : Prop where
+  probe : ∀ {S : TypingCtx} {Γ : Scope} {t : α} {b : Branch}, LegalS S Γ t →
+    b.map.hasAlias = false → ScopeIn b.map Γ → ∀ {g : ID} {a : LinAtom},
+      (BranchTerm.bprobe b t = .post g a ∨ BranchTerm.bprobe b t = .clash g a) →
+        a.refsOK S b.map = true
+  noAssume : ∀ {S : TypingCtx} {Γ : Scope} {t : α}, LegalS S Γ t →
+    ∀ (b : Branch) (j : ID) (D' : DecisionMap), BranchTerm.bprobe b t ≠ .assume j D'
+
+instance : LegalProbe N.L (β := Nat) := ⟨fun hL hA hΓ _ _ h => N.L.Legal.probe hL hA hΓ h,
+  fun hL => N.L.Legal.noAssume hL⟩
+
+instance : LegalProbe Bool.L (β := Bool) := ⟨fun hL hA hΓ _ _ h => Bool.L.Legal.probe hL hA hΓ h,
+  fun hL => Bool.L.Legal.noAssume hL⟩
+
+/-- **Transport** to a lifted type whose branch probe is the reference's, mapped, and whose
+legality gives the reference's of the image. -/
+theorem LegalProbe.ofRef {α ρ β β' : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β]
+    [Completes α β] [TermTyping α β] [BranchTerm α β] [LegalShape α] [NonDet ρ] [Normalize ρ]
+    [Semantics ρ β'] [Agrees ρ β'] [Completes ρ β'] [TermTyping ρ β'] [BranchTerm ρ β']
+    [LegalShape ρ] [LegalProbe ρ (β := β')] (toRef : α → ρ) (ofRef : ρ → α)
+    (hb : ∀ (b : Branch) (t : α), BranchTerm.bprobe b t = (BranchTerm.bprobe b (toRef t)).map ofRef)
+    (hlg : ∀ {S : TypingCtx} {Γ : Scope} {t : α}, LegalS S Γ t → LegalS S Γ (toRef t)) :
+    LegalProbe α (β := β) where
+  probe hL hA hΓ _ _ h := by
+    rw [hb] at h
+    exact LegalProbe.probe (β := β') (hlg hL) hA hΓ (BProbe.map_eq_postOrClash h)
+  noAssume hL b j D' h := by
+    rw [hb] at h
+    exact LegalProbe.noAssume (β := β') (hlg hL) b j D' (Transport.BProbe.map_eq_assume h)
 
 end KicsLean
