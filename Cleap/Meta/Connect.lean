@@ -12,6 +12,7 @@ import KicsLean.MonoSem
 import KicsLean.SortedGeneric
 import KicsLean.SortedAnswers
 import KicsLean.AltBound
+import KicsLean.BoolUnifyMono
 
 /-!
 # Cleap.Meta.Connect: generated types on the verified runtime (TASK-3i I1, decision J1)
@@ -79,7 +80,7 @@ def refShapes : List RefShape := [
     refEmbed := ``KicsLean.N.L.ofNat },
   { ref := ``KicsLean.Bool.L, refCtors := [``KicsLean.Bool.L.false, ``KicsLean.Bool.L.true],
     arities := [0, 0], val := ``Bool, valCtors := [``Bool.false, ``Bool.true],
-    refApprox := ``KicsLean.Bool.L.Approx, unifyMono := none,
+    refApprox := ``KicsLean.Bool.L.Approx, unifyMono := some ``KicsLean.Bool.L.unify_mono,
     refEmbed := ``KicsLean.Bool.L.ofBool }]
 
 /-- The constructors and arities of `t` when `t` has a connectable shape: alone in its group,

@@ -82,6 +82,13 @@ def connectionOfLifted (env : Environment) (ty : Expr) : Option Connection :=
     | _ => none
   | _ => none
 
+/-- `ty` is a pair of connected types, and the product owner's order exists (step P3.1,
+`Cleap.Std.Prod`): a pair is ordered as a scrutinee, an argument or a continuation argument,
+never as a result (Q24). -/
+def isOrderedPair (env : Environment) (ty : Expr) : Bool :=
+  ty.isAppOfArity `Prod.L 2 && env.contains `Prod.L.Approx &&
+    (connectionOfLifted env ty.appFn!.appArg!).isSome && (connectionOfLifted env ty.appArg!).isSome
+
 /-- `ApproxOrder.le a b`. -/
 def leExpr (a b : Expr) : MetaM Expr := mkAppM ``KicsLean.ApproxOrder.le #[a, b]
 
@@ -117,18 +124,23 @@ partial def withMonoArgs {α : Type} [Inhabited α] (env : Environment) (tys : L
         withLocalDeclD h hty fun hx =>
           withMonoArgs env rest (idx + 1) fun ls rs bs =>
             k (#[x] ++ ls) (#[x'] ++ rs) (#[x, x', hx] ++ bs)
-    else if (connectionOfLifted env ty).isSome then
+    else if (connectionOfLifted env ty).isSome || isOrderedPair env ty then
       withLocalDeclD a ty fun x => withLocalDeclD a' ty fun x' => do
         withLocalDeclD h (← leExpr x x') fun hx =>
           withMonoArgs env rest (idx + 1) fun ls rs bs =>
             k (#[x] ++ ls) (#[x'] ++ rs) (#[x, x', hx] ++ bs)
+    else if ty.isAppOf `Prod.L then
+      throwError "type `{ty}` is a pair whose fields are not both connected: the product owner's order covers pairs of connected types (doc/TASK-P3.md P3.1)"
     else
       throwError "type `{ty}` is not connected to the runtime"
 
 /-- The monotonicity statement of the pair `f`, `f'` of type `ty`. -/
 partial def monoStmt (env : Environment) (f f' : Expr) (ty : Expr) : MetaM Expr := do
   forallTelescopeReducing ty fun xs res => do
-    unless (connectionOfLifted env (← whnf res)).isSome do
+    let res ← whnf res
+    if res.isAppOf `Prod.L then
+      throwError "a pair-valued result: refinement is generated for results with a meaning; a pair result has its observation specified (doc/TASK-P3.md P3.4) but no instances for `Prod.L`"
+    unless (connectionOfLifted env res).isSome do
       throwError "result type `{res}` is not connected to the runtime"
     let tys ← xs.mapM inferType
     withMonoArgs env tys.toList (1000 * (xs.size + 1)) fun ls rs bs => do
@@ -180,6 +192,9 @@ def monoLemmaIdents (env : Environment) (called : Array Name) : Array Ident := I
     -- `atom!` (step C3d; Codex on PR 72): the atom, then its literal operand list.
     mkCIdent ``KicsLean.linAtom_le, mkCIdent ``KicsLean.OpsLe.nil, mkCIdent ``KicsLean.OpsLe.cons,
     mkCIdent ``Nat.succ_le_succ, mkCIdent ``Nat.zero_le, mkCIdent ``Nat.le_refl]
+  -- The product owner's order (step P3.1).
+  for n in [`Prod.L.mk_le, `Prod.L.narrow_mono, `Prod.L.le_refl] do
+    if env.contains n then out := out.push (mkCIdent n)
   return out
 
 /-- The lifted functions a declaration's value calls. Fails, naming it, when one of them has
@@ -259,60 +274,85 @@ def evidenceGroup (units : Array Name) : CommandElabM Unit := do
   let mut called : Array Name := #[]
   for g in gNames do called := called ++ (← calledLifts env g lNames)
   let lemmas := monoLemmaIdents env called
-  let close ← closeTac lemmas
-  let gIds := gNames.map mkCIdent
-  -- 1. All units at once, by induction on the scrutinee.
-  let g0 ← liftTermElabM <| mkConstWithLevelParams gNames[0]!
-  let (groupStmt, nCommonIds) ← liftTermElabM do
-    let ty0 ← inferType g0
-    forallTelescopeReducing ty0 fun xs _ => do
-      -- Common binders: everything but the parameters and the scrutinee of unit 0.
-      let gTys ← gNames.mapM fun g => do inferType (← mkConstWithLevelParams g)
-      let counts ← gTys.mapM fun t => forallTelescopeReducing t fun ys _ => pure ys.size
-      let common := counts.foldl min counts[0]! - 0
-      -- The shared prefix: continuations and fuel, the same in every unit. The supply is not
-      -- shared: a recursive call inside a unit passes a site of it (`rec k` at `site n s`), so
-      -- the induction hypothesis must hold for every supply.
-      let nCommon := m + 1
-      unless nCommon ≤ common do throwError "unexpected unit shape"
-      let commonTys ← (xs[:nCommon].toArray).mapM fun x => inferType x
-      let scrTy ← inferType xs.back!
-      withMonoArgs env commonTys.toList 0 fun cl cr cbs => do
-        withLocalDeclD `x scrTy fun x => withLocalDeclD `x' scrTy fun x' => do
-          withLocalDeclD `hx (← leExpr x x') fun hx => do
-            let conj ← gNames.mapIdxM fun j g => do
-              let gc ← mkConstWithLevelParams g
-              let tyj ← instantiateForall (← inferType gc) cl
-              forallTelescopeReducing tyj fun ps _ => do
-                let pTys ← (ps.pop).mapM inferType
-                withMonoArgs env pTys.toList (100 * (j + 1)) fun pl pr pbs => do
-                  mkForallFVars pbs (← leExpr (mkAppN gc (cl ++ pl ++ #[x]))
-                    (mkAppN gc (cr ++ pr ++ #[x'])))
-            return (← mkForallFVars (cbs ++ #[x, x', hx]) (mkAnds conj.toList), cbs.size)
-  let unfoldG ← unfoldTac gIds
-  let groupName := units[0]! ++ `G_mono_all
-  let names := binderIdents groupStmt (nCommonIds + 3)
-  let hxId := mkIdent `hx
-  liftTermElabM <| addTheorem groupName groupStmt (← `(Parser.Tactic.tacticSeq|
-    intro $names*
-    induction $hxId:ident <;> cleap_split_ands <;> $unfoldG:tactic <;> and_intros <;> intros <;>
-      $close:tactic))
-  let mut proofs := #[groupName]
-  -- 2. The projections `u.G_mono`.
-  for j in [:m] do
-    let gc ← liftTermElabM <| mkConstWithLevelParams gNames[j]!
-    let stmt ← liftTermElabM do monoStmt env gc gc (← inferType gc)
-    let ns := binderIdents stmt
-    -- `ns` = common triples, parameter triples, then `x x' hx`.
-    let commonNs := ns[:nCommonIds].toArray
-    let pNs := ns[nCommonIds:ns.size - 3].toArray
-    let xNs := ns[ns.size - 3:].toArray
-    let app ← `($(mkCIdent groupName) $(commonNs.map (⟨·.raw⟩))* $(xNs.map (⟨·.raw⟩))*)
-    let pr ← projTerm app j m
-    let body ← if pNs.isEmpty then pure pr else `($pr $(pNs.map (⟨·.raw⟩))*)
-    liftTermElabM <| addTheorem (gNames[j]! ++ `mono) stmt
-      (← `(Parser.Tactic.tacticSeq| intro $ns*; exact $body))
-    proofs := proofs.push (gNames[j]! ++ `mono)
+  -- Units whose scrutinees have different types (a match on a pair whose field is matched on
+  -- again, step P3.1) are proved in batches of one type, callees first, as `altsGroup` does.
+  let scrTys ← liftTermElabM <| gNames.mapM fun g => do
+    forallTelescopeReducing (← inferType (← mkConstWithLevelParams g)) fun xs _ => do
+      unless m + 1 < xs.size do throwError "unexpected unit shape"
+      whnf (← inferType xs.back!)
+  let oneType := scrTys.all (· == scrTys[0]!)
+  let batches : Array (Array Nat) ← if oneType then pure #[(List.range m).toArray] else do
+    let callsOf (j : Nat) : Array Nat :=
+      match env.find? gNames[j]! |>.bind (·.value?) with
+      | none => #[]
+      | some v => (List.range m).toArray.filter fun i => i != j && v.getUsedConstants.contains gNames[i]!
+    let mut order : Array Nat := #[]
+    let mut progress := true
+    while progress && order.size < m do
+      progress := false
+      for j in [:m] do
+        if !order.contains j && (callsOf j).all order.contains then
+          order := order.push j; progress := true
+    unless order.size == m do
+      throwError "match sites on different scrutinee types call each other"
+    pure (order.map (#[·]))
+  let mut proofs : Array Name := #[]
+  let mut done : Array Ident := #[]
+  for batch in batches do
+    let bNames := batch.map (gNames[·]!)
+    let bm := batch.size
+    let closeB ← closeTac (lemmas ++ done)
+    let gIds := bNames.map mkCIdent
+    -- 1. All units of the batch at once, by induction on the scrutinee.
+    let g0 ← liftTermElabM <| mkConstWithLevelParams bNames[0]!
+    let (groupStmt, nCommonIds) ← liftTermElabM do
+      let ty0 ← inferType g0
+      forallTelescopeReducing ty0 fun xs _ => do
+        -- The shared prefix: continuations and fuel, the same in every unit. The supply is not
+        -- shared: a recursive call inside a unit passes a site of it (`rec k` at `site n s`),
+        -- so the induction hypothesis must hold for every supply.
+        let nCommon := m + 1
+        unless nCommon < xs.size do throwError "unexpected unit shape"
+        let commonTys ← (xs[:nCommon].toArray).mapM fun x => inferType x
+        let scrTy ← inferType xs.back!
+        withMonoArgs env commonTys.toList 0 fun cl cr cbs => do
+          withLocalDeclD `x scrTy fun x => withLocalDeclD `x' scrTy fun x' => do
+            withLocalDeclD `hx (← leExpr x x') fun hx => do
+              let conj ← bNames.mapIdxM fun j g => do
+                let gc ← mkConstWithLevelParams g
+                let tyj ← instantiateForall (← inferType gc) cl
+                forallTelescopeReducing tyj fun ps _ => do
+                  let pTys ← (ps.pop).mapM inferType
+                  withMonoArgs env pTys.toList (100 * (j + 1)) fun pl pr pbs => do
+                    mkForallFVars pbs (← leExpr (mkAppN gc (cl ++ pl ++ #[x]))
+                      (mkAppN gc (cr ++ pr ++ #[x'])))
+              return (← mkForallFVars (cbs ++ #[x, x', hx]) (mkAnds conj.toList), cbs.size)
+    let unfoldG ← unfoldTac gIds
+    let groupName := units[batch[0]!]! ++ `G_mono_all
+    let names := binderIdents groupStmt (nCommonIds + 3)
+    let hxId := mkIdent `hx
+    liftTermElabM <| addTheorem groupName groupStmt (← `(Parser.Tactic.tacticSeq|
+      intro $names*
+      induction $hxId:ident <;> cleap_split_ands <;> $unfoldG:tactic <;> and_intros <;> intros <;>
+        $closeB:tactic))
+    proofs := proofs.push groupName
+    -- 2. The projections `u.G_mono`.
+    for jb in [:bm] do
+      let g := bNames[jb]!
+      let gc ← liftTermElabM <| mkConstWithLevelParams g
+      let stmt ← liftTermElabM do monoStmt env gc gc (← inferType gc)
+      let ns := binderIdents stmt
+      -- `ns` = common triples, parameter triples, then `x x' hx`.
+      let commonNs := ns[:nCommonIds].toArray
+      let pNs := ns[nCommonIds:ns.size - 3].toArray
+      let xNs := ns[ns.size - 3:].toArray
+      let app ← `($(mkCIdent groupName) $(commonNs.map (⟨·.raw⟩))* $(xNs.map (⟨·.raw⟩))*)
+      let pr ← projTerm app jb bm
+      let body ← if pNs.isEmpty then pure pr else `($pr $(pNs.map (⟨·.raw⟩))*)
+      liftTermElabM <| addTheorem (g ++ `mono) stmt
+        (← `(Parser.Tactic.tacticSeq| intro $ns*; exact $body))
+      proofs := proofs.push (g ++ `mono)
+      done := done.push (mkCIdent (g ++ `mono))
   -- 3. The fuel wrappers, by induction on the fuel.
   let gMonos := gNames.map fun g => mkCIdent (g ++ `mono)
   let closeL ← closeTac (lemmas ++ gMonos)

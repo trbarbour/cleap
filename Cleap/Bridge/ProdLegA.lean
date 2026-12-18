@@ -25,4 +25,12 @@ owner's table instantiated at `Bit.L` here. -/
 theorem pairTY (Γ : TypingCtx) : Prod.L.TY Γ (Prod.L.mk Bit.L.one Bit.L.zero) :=
   .mk (Bit.L.TY.typed .one) (Bit.L.TY.typed .zero)
 
+/-- Evidence made in this leg with the owner's order and bound (step P3, X3): a pair of `Bit`
+constants refines itself and is bounded, by the owner's tables instantiated at `Bit.L` here. -/
+theorem pairLe : ApproxOrder.le (Prod.L.mk Bit.L.one Bit.L.zero) (Prod.L.mk Bit.L.one Bit.L.zero) :=
+  Prod.L.mk_le (Bit.L.approx_refl _) (Bit.L.approx_refl _)
+
+theorem pairAW : AltShape.AW 2 (Prod.L.mk Bit.L.one Bit.L.zero) :=
+  Prod.L.mk_aw (Bit.L.one_aw) (Bit.L.zero_aw)
+
 end Cleap.Bridge.ProdLegA
