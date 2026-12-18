@@ -1,4 +1,5 @@
 import Cleap.Bridge.S5Call5
+import Cleap.Bridge.PairRoute
 import Cleap.Tests.S5Evidence
 
 /-!
@@ -34,102 +35,9 @@ open Cleap.Bridge.PairComplete
 open Cleap.Bridge.PairSound (relOf linVal_opsVal test_relOf)
 open Cleap.Bridge.AtomPairedGen (IsCaseG IsCaseL)
 open Cleap.Bridge.PairCompleteF (CmpF answersA_completeF Cmp.toF)
+open Cleap.Bridge.PairRoute
 open Cleap.Bridge.PairRecGen (addR add_toRef)
 open Cleap.Bridge.AtomPairedGen (s₀ toRef_choice2)
-
-/-! ## Two completeness rules with fuel -/
-
-section Rules
-
-variable {Γ : Ctx} {S : KicsLean.TypingCtx} {R : List (List Nat)} {τ : TEnv Γ}
-
-/-- **Choice, with fuel**: the choice's root is set to the side the source takes; that side's
-family chooses the fuel. -/
-theorem CmpF.choice {c : List Nat} (hS : S c = some .branch) (hc : c ∉ R) {e₁ e₂ : Tm Γ .nat}
-    {A B : Nat → KicsLean.N.L} (h₁ : CmpF S (c :: R) τ e₁ A) (h₂ : CmpF S (c :: R) τ e₂ B) :
-    CmpF S R τ (.choice e₁ e₂) fun n => Cleap.choice2 (.prog c) (fun _ => A n) (fun _ => B n) := by
-  intro hτ r ρ v hr hρ h
-  have side : ∀ (k : Nat), k < 2 → ∀ (e' : Tm Γ .nat) (T : Nat → KicsLean.N.L),
-      (∀ n σ, choose σ (.prog c) [0, 0] = some k →
-        pval σ (Cleap.choice2 (.prog c) (fun _ => A n) (fun _ => B n)) = pval σ (T n)) →
-      CmpF S (c :: R) τ e' T → Derives ρ e' v →
-      ∃ n r', RootsOK S r' ∧ AgreeOn R r r' ∧
-        v ⊑ pval (val r') (Cleap.choice2 (.prog c) (fun _ => A n) (fun _ => B n)) := by
-    intro k hk2 e' T hsel hk hd
-    let r₀ := upd r c (.app k [])
-    have ha₀ : AgreeOn R r r₀ := upd_agree hc r _
-    have hρ₀ : Env.Le ρ (envOf (val r₀) τ) := by rw [← envOf_agree ha₀ hτ]; exact hρ
-    obtain ⟨n, r₁, hr₁, ha₁, hle⟩ := hk (hτ.mono_cons c) r₀ ρ v (hr.upd_branch hS _) hρ₀ hd
-    refine ⟨n, r₁, hr₁, ha₀.trans ha₁.cons_right, ?_⟩
-    have hcr : val r₁ (.prog c) = .app k [] :=
-      (ha₁ c (List.mem_cons_self ..)).symm.trans (upd_self r c _)
-    rw [hsel n _ (choose_app hk2 hcr)]; exact hle
-  rcases Derives.choice_iff.mp h with h | h
-  · exact side 0 (by decide) e₁ A (fun _ σ hch => pval_choice_some σ _ hch) h₁ h
-  · exact side 1 (by decide) e₂ B (fun _ σ hch => pval_choice_some σ _ hch) h₂ h
-
-/-- **Atom guard, with fuel**: the body's family chooses the fuel; the guard is read at it. -/
-theorem CmpF.atom {rel : Cleap.Source.Rel} {ts : List (Int × Var Γ .nat)} {k : Int}
-    {e : Tm Γ .nat} {s : KicsLean.Supply} {T : Nat → KicsLean.N.L} (he : CmpF S R τ e T) :
-    CmpF S R τ (.guard (.atom rel ts k) e)
-      fun n => KicsLean.ensure.L n (KicsLean.linAtom s (relOf rel) (opsOf τ ts) k) (T n) := by
-  intro hτ r ρ v hr hρ h
-  rcases Derives.guard_iff.mp h with rfl | ⟨hc, hv⟩
-  · exact ⟨0, r, hr, AgreeOn.refl R r, .bot⟩
-  rcases Derives.atom_iff.mp hc with hb | ⟨-, s', hs, ht⟩
-  · exact nomatch hb
-  obtain ⟨n, r', hr', ha, hle⟩ := he hτ r ρ v hr hρ hv
-  refine ⟨n, r', hr', ha, ?_⟩
-  have hl : linVal (envOf (val r') τ) ts = some s' := by
-    rw [← envOf_agree ha hτ]; exact Cleap.Source.linVal_le hρ hs
-  rw [linVal_opsVal (opsRel_opsOf (val r') τ ts)] at hl
-  have hb : btrue (val r') (KicsLean.linAtom s (relOf rel) (opsOf τ ts) k) = true :=
-    (btrue_iff _ _).mpr ((KicsLean.linAtom_semA _ s _ _ k true).mpr
-      ⟨rfl, s', hl, by rw [← test_relOf]; exact ht⟩)
-  rw [pval_ensureL _ n (T n) (KicsLean.linAtom_holeFree _ _ _ _), if_pos hb]
-  exact hle
-
-/-- **Let of a variable**: the bound term is the variable's, which the environment's support
-covers, so no support premise is needed. -/
-theorem Cmp.letVar (x : Var Γ .nat) {e₂ : Tm (.nat :: Γ) .nat} {t₂ : KicsLean.N.L}
-    (h₂ : Cmp S R (.cons (τ.get x) τ) e₂ t₂) : Cmp S R τ (.let_ (.var x) e₂) t₂ := by
-  intro hτ r ρ v hr hρ h
-  obtain ⟨u, hu, hv⟩ := Derives.let_iff.mp h
-  have hle₁ : u ⊑ pval (val r) (τ.get x) := by
-    rw [← envOf_get]; exact (Derives.var_iff.mp hu).trans (hρ _ x)
-  exact h₂ ⟨LetFuelCall.suppEnv_get hτ x, hτ⟩ r _ v hr (Env.Le.cons hle₁ hρ) hv
-
-end Rules
-
-/-! ## The route: completeness and the generated evidence give coverage -/
-
-/-- **Coverage from completeness.** For a generated number query `P` whose runs are
-`CmpF`-related to `e`: goodness, typing, key consistency and legality at every fuel, and a
-branching bound, give coverage of every observation of `e` at the reference schedule with **any**
-closer (step K4, L8): so at the default schedule (`refSchedule intervalCloser`) and at the named
-control `noCloserSchedule`. -/
-theorem covered_of_cmpF {S : KicsLean.TypingCtx} {e : Tm [] .nat}
-    {closer : List KicsLean.Linear.Atom → Option KicsLean.Linear.Comb} (P : KicsLean.Refining N.L)
-    (hc : CmpF S [] .nil e fun n => (P.run n KicsLean.Supply.root).toRef) (hS : NatOnly S)
-    (hG : ∀ n, KicsLean.Completes.Good (P.run n KicsLean.Supply.root))
-    (ht : ∀ n, KicsLean.TermTyping.Typed S (P.run n KicsLean.Supply.root))
-    (hK : ∀ n σ, KicsLean.KeyCons (β := N) σ (P.run n KicsLean.Supply.root))
-    (hL : ∀ n, KicsLean.LegalS S [] (P.run n KicsLean.Supply.root)) {A : Nat}
-    (hA : ∀ n, KicsLean.BBranching S (P.run n KicsLean.Supply.root) A) :
-    Cleap.Bridge.Covered S (KicsLean.refSchedule closer) e Cleap.Bridge.scalarView P.run := by
-  intro v hv
-  obtain ⟨b, rfl⟩ := Cleap.Source.Total.exists_ofNat hv.1
-  obtain ⟨n, σ, hσ, hw, hs⟩ := answersA_completeF (P := fun n s => (P.run n s).toRef) hc hS hv
-  have hs' : KicsLean.BranchTerm.semA σ (P.run n KicsLean.Supply.root) =
-      .value (N.L.ofVal b) := by
-    show (KicsLean.BranchTerm.semA σ (P.run n KicsLean.Supply.root).toRef).map _ = _
-    have h' : KicsLean.BranchTerm.semA σ (P.run n KicsLean.Supply.root).toRef = .value b := hs
-    rw [h']
-    rfl
-  obtain ⟨d, br, t, hD, hI⟩ := KicsLean.derivation_of_semA_legal (hG n) (ht n) (hK n σ)
-    (KicsLean.LegalS.refsLegal (hL n)) hσ hw hs'
-  exact Cleap.Bridge.coversObs_of_derivation (β := N) S closer P hG ht
-    (fun m _ => hA m) hD hI (by show some _ = some _; rw [Cleap.Bridge.T6Run.enc_ofVal])
 
 /-- `call5`'s body over the hole `[0]`: the bound recursion `b + b`, added to itself. -/
 theorem body_cmpF {S : KicsLean.TypingCtx} {R : List (List Nat)} :
@@ -323,7 +231,7 @@ theorem predQ_covered : Cleap.Bridge.Covered Cleap.Tests.S5Evidence.predQ.ctx Cl
 /--
 info: Cleap.Bridge.S5Guard.call6: program Cleap.Bridge.S5Guard.call6.L; typing context: generated (Cleap.Bridge.S5Guard.call6.ctx); reading: joint (`Cleap.Bridge.S5Guard.call6.L` may post an atom)
   certified: not registered
-  covered: Cleap.Bridge.S5Guard.call6_covered; specification: the reader's term `source% Cleap.Bridge.S5Guard.call6` with the registered encoding; observations: every observation of the specification (a universal statement); schedule: Cleap.Bridge.defaultSchedule; threshold: per observation and fee slice; reading: joint (`Cleap.Bridge.S5Guard.call6.L` may post an atom); evidence by hand: [Cleap.Bridge.S5Guard.call6_covered, Cleap.Bridge.S5Guard.covered_of_cmpF, Cleap.Bridge.S5Guard.call6_cmpF, Cleap.Bridge.instFaithfulNNat, Cleap.Bridge.S5Guard.call6_toRef, Cleap.Bridge.S5Guard.CmpF.choice, Cleap.Bridge.PairChecked.CmpF.let_, Cleap.Bridge.PairComplete.Cmp.free, Cleap.Bridge.S5Guard.CmpF.atom, Cleap.Bridge.S5Guard.body_cmpF, Cleap.Bridge.PairCompleteF.Cmp.toF, Cleap.Bridge.PairComplete.Cmp.nzero, Cleap.Bridge.PairLetF.CmpF.letF, Cleap.Bridge.LetFuelCall.addV_cmpF, Cleap.Bridge.PairRecGen.Supp.addR, Cleap.Bridge.LetFuelCall.letCmp_add₂, Cleap.Bridge.PairLetF.addR_refines, Cleap.Bridge.PairComplete.AgreeOn.refl, Cleap.Bridge.PairComplete.envOf_agree, Cleap.Bridge.PVal.btrue_iff, Cleap.Bridge.PairSound.linVal_opsVal, Cleap.Bridge.PairComplete.opsRel_opsOf, Cleap.Bridge.PairSound.test_relOf, Cleap.Bridge.PVal.pval_ensureL, Cleap.Bridge.PairComplete.upd_agree, Cleap.Bridge.PairComplete.SuppEnv.mono_cons, Cleap.Bridge.PairComplete.RootsOK.upd_branch, Cleap.Bridge.PairComplete.AgreeOn.trans, Cleap.Bridge.PairComplete.AgreeOn.cons_right, Cleap.Bridge.PairComplete.upd_self, Cleap.Bridge.PairComplete.choose_app, Cleap.Bridge.PVal.pval_choice_some, Cleap.Bridge.AtomPairedGen.toRef_choice2, Cleap.Tests.Milestone.toRef_hom, Cleap.Bridge.PairRecGen.add_toRef, Cleap.Bridge.PairCompleteF.answersA_completeF, Cleap.Bridge.T6Run.enc_ofVal]; generated: [Cleap.Bridge.S5Guard.call6.R, Cleap.Bridge.S5Guard.call6.good, Cleap.Bridge.S5Guard.call6.typed, Cleap.Bridge.S5Guard.call6.keyCons, Cleap.Bridge.S5Guard.call6.legal, Cleap.Bridge.S5Guard.call6.bbranching, Bool.L.toRef_ofRef, Cleap.Tests.N.L.instLegalProbe, Cleap.Tests.N.L.instLawfulBProbe]; kind: a theorem about this query; axioms: propext + Quot.sound
+  covered: Cleap.Bridge.S5Guard.call6_covered; specification: the reader's term `source% Cleap.Bridge.S5Guard.call6` with the registered encoding; observations: every observation of the specification (a universal statement); schedule: Cleap.Bridge.defaultSchedule; threshold: per observation and fee slice; reading: joint (`Cleap.Bridge.S5Guard.call6.L` may post an atom); evidence by hand: [Cleap.Bridge.S5Guard.call6_covered, Cleap.Bridge.PairRoute.covered_of_cmpF, Cleap.Bridge.S5Guard.call6_cmpF, Cleap.Bridge.instFaithfulNNat, Cleap.Bridge.S5Guard.call6_toRef, Cleap.Bridge.PairRoute.CmpF.choice, Cleap.Bridge.PairChecked.CmpF.let_, Cleap.Bridge.PairComplete.Cmp.free, Cleap.Bridge.PairRoute.CmpF.atom, Cleap.Bridge.S5Guard.body_cmpF, Cleap.Bridge.PairCompleteF.Cmp.toF, Cleap.Bridge.PairComplete.Cmp.nzero, Cleap.Bridge.PairLetF.CmpF.letF, Cleap.Bridge.LetFuelCall.addV_cmpF, Cleap.Bridge.PairRecGen.Supp.addR, Cleap.Bridge.LetFuelCall.letCmp_add₂, Cleap.Bridge.PairLetF.addR_refines, Cleap.Bridge.AtomPairedGen.toRef_choice2, Cleap.Tests.Milestone.toRef_hom, Cleap.Bridge.PairRecGen.add_toRef]; generated: [Cleap.Bridge.S5Guard.call6.R, Cleap.Bridge.S5Guard.call6.good, Cleap.Bridge.S5Guard.call6.typed, Cleap.Bridge.S5Guard.call6.keyCons, Cleap.Bridge.S5Guard.call6.legal, Cleap.Bridge.S5Guard.call6.bbranching, Bool.L.toRef_ofRef]; kind: a theorem about this query; axioms: propext + Quot.sound
   sound: not registered
   certified and covered (the literal conjunction of the two, not correctness): derived (`Cleap.Bridge.certified_covered`), for every observation, not registered
 -/
@@ -332,7 +240,7 @@ info: Cleap.Bridge.S5Guard.call6: program Cleap.Bridge.S5Guard.call6.L; typing c
 /--
 info: Cleap.Tests.S5Evidence.predQ: program Cleap.Tests.S5Evidence.predQ.L; typing context: generated (Cleap.Tests.S5Evidence.predQ.ctx); reading: joint (`Cleap.Tests.S5Evidence.small.L` may post an atom)
   certified: not registered
-  covered: Cleap.Bridge.S5Guard.predQ_covered; specification: the reader's term `source% Cleap.Tests.S5Evidence.predQ` with the registered encoding; observations: every observation of the specification (a universal statement); schedule: Cleap.Bridge.defaultSchedule; threshold: per observation and fee slice; reading: joint (`Cleap.Tests.S5Evidence.small.L` may post an atom); evidence by hand: [Cleap.Bridge.S5Guard.predQ_covered, Cleap.Bridge.S5Guard.covered_of_cmpF, Cleap.Bridge.PairCompleteF.Cmp.toF, Cleap.Bridge.S5Guard.predQ_cmp, Cleap.Bridge.S5Guard.predQ_natOnly, Cleap.Bridge.instFaithfulNNat, Cleap.Bridge.AtomPairedGen.IsCaseL.toRef, Cleap.Bridge.S5Guard.predQ_caseL, Cleap.Bridge.S5Guard.predQ_case, Cleap.Tests.Milestone.toRef_hom, Cleap.Bridge.PairComplete.Cmp.let_, Cleap.Bridge.PairComplete.Cmp.free, Cleap.Bridge.PairComplete.Cmp.case, Cleap.Bridge.PairComplete.Cmp.var, Cleap.Bridge.PairComplete.Cmp.nzero, Cleap.Bridge.S5Guard.Cmp.letVar, Cleap.Bridge.PairComplete.Cmp.atom, Cleap.Bridge.PairComplete.envOf_get, Cleap.Bridge.LetFuelCall.suppEnv_get, Cleap.Bridge.PairCompleteF.answersA_completeF, Cleap.Bridge.T6Run.enc_ofVal]; generated: [Cleap.Tests.S5Evidence.predQ.R, Cleap.Tests.S5Evidence.predQ.good, Cleap.Tests.S5Evidence.predQ.typed, Cleap.Tests.S5Evidence.predQ.keyCons, Cleap.Tests.S5Evidence.predQ.legal, Cleap.Tests.S5Evidence.predQ.bbranching, Bool.L.toRef_ofRef, Cleap.Tests.N.L.toRef_ofRef, Cleap.Tests.N.L.instLegalProbe, Cleap.Tests.N.L.instLawfulBProbe]; kind: a theorem about this query; axioms: propext + Quot.sound
+  covered: Cleap.Bridge.S5Guard.predQ_covered; specification: the reader's term `source% Cleap.Tests.S5Evidence.predQ` with the registered encoding; observations: every observation of the specification (a universal statement); schedule: Cleap.Bridge.defaultSchedule; threshold: per observation and fee slice; reading: joint (`Cleap.Tests.S5Evidence.small.L` may post an atom); evidence by hand: [Cleap.Bridge.S5Guard.predQ_covered, Cleap.Bridge.PairRoute.covered_of_cmpF, Cleap.Bridge.PairCompleteF.Cmp.toF, Cleap.Bridge.S5Guard.predQ_cmp, Cleap.Bridge.S5Guard.predQ_natOnly, Cleap.Bridge.instFaithfulNNat, Cleap.Bridge.AtomPairedGen.IsCaseL.toRef, Cleap.Bridge.S5Guard.predQ_caseL, Cleap.Bridge.S5Guard.predQ_case, Cleap.Tests.Milestone.toRef_hom, Cleap.Bridge.PairComplete.Cmp.let_, Cleap.Bridge.PairComplete.Cmp.free, Cleap.Bridge.PairComplete.Cmp.case, Cleap.Bridge.PairComplete.Cmp.var, Cleap.Bridge.PairComplete.Cmp.nzero, Cleap.Bridge.PairRoute.Cmp.letVar, Cleap.Bridge.PairComplete.Cmp.atom]; generated: [Cleap.Tests.S5Evidence.predQ.R, Cleap.Tests.S5Evidence.predQ.good, Cleap.Tests.S5Evidence.predQ.typed, Cleap.Tests.S5Evidence.predQ.keyCons, Cleap.Tests.S5Evidence.predQ.legal, Cleap.Tests.S5Evidence.predQ.bbranching, Bool.L.toRef_ofRef, Cleap.Tests.N.L.toRef_ofRef]; kind: a theorem about this query; axioms: propext + Quot.sound
   sound: not registered
   certified and covered (the literal conjunction of the two, not correctness): derived (`Cleap.Bridge.certified_covered`), for every observation, not registered
 -/

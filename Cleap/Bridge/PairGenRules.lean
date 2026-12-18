@@ -1,4 +1,4 @@
-import Cleap.Bridge.S5Guard
+import Cleap.Bridge.PairRoute
 
 /-!
 # Cleap.Bridge.PairGenRules: generic lemmas for the generated pairing (step V4)
