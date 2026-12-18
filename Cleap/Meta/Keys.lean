@@ -372,6 +372,76 @@ def emitKeys (units : Array Name) (plain : Option Name) (lifts : Array Name) :
       if let some why := ← attempt (keysQuery l) then
         modifyEnv fun env => noKeysExt.addEntry env (l.getPrefix ++ `keyCons, why)
 
+/-! ## `keycons`: the rule on hand-written terms (V2) -/
+
+/-- A key posted twice on one path of `e` with payloads not shown equal: the first atom guard
+below another with the same key and a different payload (`anc`: the atom guards above). -/
+partial def keyClash? (e : Expr) (anc : List (Expr × Expr)) :
+    MetaM (Option (Expr × Expr × Expr)) := do
+  let e ← instantiateMVars e
+  match e with
+  | .lam .. => lambdaTelescope e fun _ b => keyClash? b anc
+  | .mdata _ b => keyClash? b anc
+  | _ =>
+    let args := e.getAppArgs
+    let isGuard := match e.getAppFn.constName? with
+      | some (.str _ "guard") => decide (args.size ≥ 3)
+      | _ => false
+    if isGuard then
+      let g := args[args.size - 3]!
+      let c := args[args.size - 2]!
+      let x := args[args.size - 1]!
+      if c.isAppOfArity ``KicsLean.Constraint.atom 1 then
+        let a := c.appArg!
+        for (g', a') in anc do
+          if (← isDefEq g g') && !(← isDefEq a a') then return some (g, a', a)
+        return ← keyClash? x ((g, a) :: anc)
+      return ← keyClash? x anc
+    for a in args do
+      if let some r ← keyClash? a anc then return some r
+    return none
+
+/-- `keycons [d₁, …]` proves `KeyCons σ t` for a term `t` (after unfolding the `dᵢ`) by the
+generated rule (step S5.2, V2): a fresh atom guard extends the frame with its payload
+(`KeyS.guard_fresh`), a reused key must carry the frame's payload (`KeyS.guard_known'`), a choice
+is proved per alternative under its decision. On failure it names a key posted twice on one path
+with payloads it cannot show equal. -/
+syntax (name := keyconsTac) "keycons " "[" ident,* "]" : tactic
+
+@[tactic keyconsTac] def evalKeycons : Tactic.Tactic := fun stx => do
+  let ds : Array Ident := stx[2].getSepArgs.map (⟨·⟩)
+  unless ds.isEmpty do
+    let ls ← ds.mapM fun d => `(Parser.Tactic.simpLemma| $d:ident)
+    Tactic.evalTactic (← `(tactic| simp only [$ls,*]))
+  let g ← Tactic.getMainGoal
+  let t ← g.withContext do
+    let ty ← instantiateMVars (← g.getType)
+    match ty.getAppArgs.back? with
+    | some t => pure t
+    | none => throwError "keycons: the goal is not `KeyCons σ t`"
+  let lemmas : Array Ident := #[mkCIdent ``KicsLean.KeyS.guard_known',
+    mkCIdent ``KicsLean.KeyS.guard_fresh, mkCIdent ``KicsLean.KeyS.guard_bind,
+    mkCIdent ``KicsLean.KeyS.choice, mkCIdent ``KicsLean.KeyS.fail, mkCIdent ``KicsLean.KeyS.cut,
+    mkCIdent ``KicsLean.KeyS.hole,
+    -- A reference term spells its guards and choices as constructors.
+    mkCIdent ``KicsLean.N.L.guard_known_keys, mkCIdent ``KicsLean.N.L.guard_fresh_keys,
+    mkCIdent ``KicsLean.N.L.guard_bind_keys, mkCIdent ``KicsLean.N.L.choice_keys,
+    mkCIdent ``KicsLean.N.L.succ_keys, mkCIdent ``KicsLean.N.L.zero_keys]
+  let s ← saveState
+  try
+    Tactic.evalTactic (← `(tactic| apply KicsLean.KeyS.keyCons (fun _ _ => rfl)))
+    let gs ← Tactic.getGoals
+    let some main := gs.head? | throwError "keycons: no goal"
+    Tactic.setGoals [main]
+    Tactic.evalTactic (← `(tactic| cleap_keys [$lemmas,*]))
+    Tactic.setGoals []
+  catch _ =>
+    s.restore
+    match ← g.withContext (keyClash? t []) with
+    | some (k, a, a') =>
+      throwError "keycons: key {k} is posted twice on one path with payloads{indentExpr a}\nand{indentExpr a'}\nnot shown equal"
+    | none => throwError "keycons: no proof by the generated rule"
+
 /-- `#logic_keys f`: the key-consistency proof generated for `f` (step S5.2, C3) and, for a
 query, `f.keyCons`; or why there is none. -/
 syntax (name := logicKeys) "#logic_keys " ident : command

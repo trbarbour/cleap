@@ -163,8 +163,8 @@ def subRules : Array Name :=
 /-- Region disjointness (step S5.2): two sites of one supply by their literals first. -/
 def disjRules : Array Name :=
   #[``KicsLean.Disj.bot_left, ``KicsLean.Disj.bot_right, ``KicsLean.Disj.sites',
-    ``KicsLean.Disj.union_left, ``KicsLean.Disj.union_right, ``KicsLean.Disj.under_left,
-    ``KicsLean.Disj.under_right]
+    ``KicsLean.Disj.only_only, ``KicsLean.Disj.union_left, ``KicsLean.Disj.union_right,
+    ``KicsLean.Disj.under_left, ``KicsLean.Disj.under_right]
 
 /-- One step of the walk on `g`, within the depth bound `fuel`. Returns `true` if `g` closed. -/
 partial def walk (m : Mode) (lemmas : Array Cand) (fuel : Nat) (g : MVarId) : MetaM Bool := do

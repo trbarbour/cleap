@@ -120,6 +120,11 @@ theorem sites {n m : Nat} (hnm : n ≠ m) (s : Supply) :
   simp at this
   exact hnm this
 
+/-- **Two distinct keys** (the walker's form: the comparison closes by computation). -/
+theorem only_only {g g' : ID} (h : decide (g = g') = false) :
+    Disj (Region.only g) (Region.only g') :=
+  ⟨fun _ h1 h2 => by subst h1; subst h2; simp at h⟩
+
 /-- **Two sites**, in the walker's form: the literal comparison closes by computation. -/
 theorem sites' {n m : Nat} (hnm : (n == m) = false) (s : Supply) :
     Disj (Region.under (n :: s)) (Region.under (m :: s)) :=
@@ -804,6 +809,38 @@ theorem KeyS.guard_cong {L : Type} {_ : NonDet L} {_ : KeyShape L} {U : Region} 
 
 end Walker
 
+/-! ## The rule on reference terms (`keycons`, V2)
+
+The walker indexes a lemma by its subject's head; the generic forms are stated over
+`NonDet.guard`, which a hand-written reference term spells as its constructor. -/
+
+section Ref
+
+variable {σ : Valuation} {K : ID → Option LinAtom} {U : Region}
+
+theorem N.L.guard_known_keys {g : ID} {a : LinAtom} {x : N.L} (hg : K g = some a)
+    (h : a.truth σ = true → KeyS σ K U x) : KeyS σ K U (N.L.guard g (.atom a) x) :=
+  KeyS.guard_known' hg h
+
+theorem N.L.guard_fresh_keys {g : ID} {a : LinAtom} {x : N.L} (hd : Disj (Region.only g) U)
+    (h : KeyS σ (frameSet K g a) U x) :
+    KeyS σ K (Region.union (Region.only g) U) (N.L.guard g (.atom a) x) :=
+  KeyS.guard_fresh hd h
+
+theorem N.L.guard_bind_keys {g : ID} {bs : Binds} {x : N.L} (h : KeyS σ K U x) :
+    KeyS σ K U (N.L.guard g (.bind bs) x) := KeyS.guard_bind h
+
+theorem N.L.choice_keys {i : ID} {ars : List Nat} {alts : Nat → N.L}
+    (h : ∀ k, choose σ i ars = some k → KeyS σ K U (alts k)) :
+    KeyS σ K U (N.L.choice i ars alts) := KeyS.choice h
+
+theorem N.L.succ_keys {x : N.L} (h : KeyS σ K U x) : KeyS σ K U (N.L.succ x) :=
+  KeyS.ofPosts (r := x) rfl h
+
+theorem N.L.zero_keys : KeyS σ K U N.L.zero := KeyS.nil rfl
+
+end Ref
+
 /-! ## `=:=`: the unifier posts only what its operands post -/
 
 section Unify
@@ -1058,5 +1095,17 @@ theorem KeyS.keyCons {α β : Type} [NonDet α] [Normalize α] [Semantics α β]
 
 /-- info: 'KicsLean.KeyS.bind' depends on axioms: [propext] -/
 #guard_msgs in #print axioms KeyS.bind
+
+/-- info: 'KicsLean.N.L.unify_keys' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms N.L.unify_keys
+
+/-- info: 'KicsLean.Bool.L.unify_keys' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Bool.L.unify_keys
+
+/-- info: 'KicsLean.KeyS.choice_cong' does not depend on any axioms -/
+#guard_msgs in #print axioms KeyS.choice_cong
+
+/-- info: 'KicsLean.KeyS.guard_cong' depends on axioms: [propext] -/
+#guard_msgs in #print axioms KeyS.guard_cong
 
 end KicsLean

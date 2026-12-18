@@ -36,10 +36,6 @@ open KicsLean.Linear
 
 @[logic] def e12 : N := N.succ N.zero <|> (let x : N := free; atom!(x + 1 = 3) &> x)
 
-/-- `DemandBound` for the lifted number type, by transport. -/
-instance instDemandBound : DemandBound Cleap.Tests.N.L (β := Cleap.Tests.N) :=
-  DemandBound.ofRef Cleap.Tests.N.L.toRef Cleap.Tests.N.L.ofRef (fun _ _ => rfl) id
-
 def bview (ls : List Branch) : List (DecisionMap × AtomLog) := ls.map fun b => (b.map, b.log)
 
 theorem mem_of_bview {ls : List Branch} {b : Branch} {p : DecisionMap × AtomLog}
@@ -118,6 +114,8 @@ theorem σC_wellTyped : WellTypedValuation e12.ctx σC :=
       | (rename_i hr; have hp := congrArg List.reverse hr; rw [List.reverse_reverse] at hp; subst hp
          first | decide | (cases h; decide) | cases h)
 
+/-- Sufficient checks at fuel 0, kept; the run theorems use the generated `e12.keyCons` and
+`e12.legal` (step S5.2, C3). -/
 theorem e12_keysOK : KeysOK (KicsLean.N.L.guards (e12.L 0 Supply.root).toRef) = true := by
   decide +kernel
 
@@ -136,9 +134,8 @@ theorem e12_constrained : ∃ J, ∀ j, J ≤ j →
     ∃ c ∈ (roundI e12.ctx 5 (refSchedule fun _ => none) e12.R.run j).candidates,
       (∃ m, c.label = .witnessed m) ∧ c.answer.branch.Holds e12.ctx σC ∧
         Instance σC c.answer.value (Cleap.Tests.N.L.ofVal 2) := by
-  obtain ⟨d, b, v, hD, hI⟩ := derivation_of_semA (e12.good 0) (e12.typed 0)
-    (KicsLean.N.L.keyCons_of_guards (σ := σC) e12_keysOK)
-    (KicsLean.N.L.rootRefs_of_guards (σ := σC) e12_rootOK)
+  obtain ⟨d, b, v, hD, hI⟩ := derivation_of_semA_legal (e12.good 0) (e12.typed 0)
+    (e12.keyCons 0 σC) (LegalS.refsLegal (e12.legal 0))
     (Valuation.ofRoots_coherent _) σC_wellTyped e12_semC
   obtain ⟨J, hJ⟩ := run_witnessed_any (β := N) e12.ctx (fun _ => none) 5 e12.R (n := 0)
     (fun m _ => e12.bbranching m) hD

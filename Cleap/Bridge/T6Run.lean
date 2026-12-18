@@ -15,10 +15,11 @@ of the reference schedule, with every premise discharged and nothing taken from 
    joint meaning `b` under `σ`). `t6`'s meaning does not depend on the fuel (`t6_semA`), so the
    same `σ` gives `b` at fuel 0.
 2. **The path, by T8** (`derivation_of_semA`, E9): goodness and typing generated (`t6.good`,
-   `t6.typed`); key consistency and root references from the syntactic form
-   (`N.L.keyCons_of_guards`, `N.L.rootRefs_of_guards`), checked by evaluation on the generated
-   term at fuel 0 (`t6_keysOK`, `t6_rootOK`). `DemandBound` for the lifted type by transport
-   (`instDemandBound`, by hand: the generator does not emit it yet).
+   `t6.typed`); pathwise key consistency generated at every fuel (`t6.keyCons`, step S5.2, C3;
+   `t6_keysOK` stays as a sufficient check, unused); root references from the syntactic form
+   (`N.L.rootRefs_of_guards`), checked by evaluation on the generated term at fuel 0
+   (`t6_rootOK`: legality declines `=:=`, step S5.1). `DemandBound` for the lifted type emitted
+   by transport (`Cleap.Tests.N.L.instDemandBound`, step S5.3).
 3. **The run**: `run_witnessed_any` with the generated bound `t6.bbranching` (E10), and
    `run_stream_stop_any` for stopping on (E11). The log premise is gone (T11 covers the empty log).
 
@@ -35,12 +36,8 @@ open Cleap.Bridge.PairUnifyGen
 open Cleap.Bridge.T6Joint
 open Cleap.Bridge.AtomPairedGen (s₀)
 
-/-- **`DemandBound` for the lifted number type**, by transport (the probe and goodness are the
-reference's by definition). -/
-instance instDemandBound : DemandBound Cleap.Tests.N.L (β := Cleap.Tests.N) :=
-  DemandBound.ofRef Cleap.Tests.N.L.toRef Cleap.Tests.N.L.ofRef (fun _ _ => rfl) id
-
-/-- `t6`'s guards at fuel 0 reuse no key with another payload. -/
+/-- `t6`'s guards at fuel 0 reuse no key with another payload (a sufficient check, kept; the run
+theorems use the generated `t6.keyCons`). -/
 theorem t6_keysOK : KeysOK (KicsLean.N.L.guards (t6.L 0 s₀).toRef) = true := by
   decide +kernel
 
@@ -50,7 +47,7 @@ theorem t6_rootOK :
   decide +kernel
 
 theorem t6_keyCons (σ : Valuation) : KeyCons (β := Cleap.Tests.N) σ (t6.L 0 s₀) :=
-  KicsLean.N.L.keyCons_of_guards (σ := σ) t6_keysOK
+  t6.keyCons 0 σ
 
 theorem t6_rootRefs (σ : Valuation) : RootRefs (β := Cleap.Tests.N) t6.ctx σ (t6.L 0 s₀) :=
   KicsLean.N.L.rootRefs_of_guards (σ := σ) t6_rootOK
@@ -262,7 +259,7 @@ theorem t6_not_covered_20 (slice : Nat) (sch : KicsLean.ISchedule) (j : Nat) {σ
 /--
 info: Cleap.Bridge.PairUnifyGen.t6: program Cleap.Bridge.PairUnifyGen.t6.L; typing context: generated (Cleap.Bridge.PairUnifyGen.t6.ctx); reading: joint (`Cleap.Bridge.PairUnifyGen.t6.L` may post an atom)
   certified: Cleap.Bridge.T6Run.t6_certified; evidence by hand: [Cleap.Bridge.T6Run.t6_certified]; generated: [Cleap.Bridge.PairUnifyGen.t6.good, Cleap.Bridge.PairUnifyGen.t6.typed]; kind: an instance of the universal theorem `Cleap.Bridge.Certified.of_good_typed`; axioms: propext + Quot.sound
-  covered: Cleap.Bridge.T6Run.t6_covered; specification: supplied: t6pS, viewed by t6View; the reader's term beside it: Source.Tm.free.let_ (Source.Tm.free.let_ (((Source.Tm.var Source.Var.here.there).eq (Source.Tm.var Source.Var.here).succ).guard ((Source.Tm.atom Source.Rel.le [(Int.ofNat 1, Source.Var.here.there)] (Int.negSucc 1)).guard (Source.Tm.var Source.Var.here)))); observations: every observation of the specification (a universal statement); schedule: Cleap.Bridge.defaultSchedule; reading: joint (`Cleap.Bridge.PairUnifyGen.t6.L` may post an atom); evidence by hand: [Cleap.Bridge.T6Run.t6_covered, Cleap.Bridge.T6Joint.t6p_obs, Cleap.Bridge.T6Run.t6_derivation, Cleap.Bridge.instFaithfulNNat, Cleap.Bridge.T6Run.enc_ofVal, Cleap.Bridge.T6Joint.t6_joint_paired, Cleap.Bridge.T6Joint.t6_semA, Cleap.Bridge.T6Run.instDemandBound, Cleap.Bridge.T6Run.t6_keyCons, Cleap.Bridge.T6Run.t6_rootRefs, Cleap.Bridge.T6Run.t6_rootOK, Cleap.Bridge.T6Run.t6_keysOK]; generated: [Cleap.Bridge.PairUnifyGen.t6.R, Cleap.Tests.N.L.instLawfulBProbe, Cleap.Bridge.PairUnifyGen.t6.good, Cleap.Bridge.PairUnifyGen.t6.typed, Cleap.Bridge.PairUnifyGen.t6.bbranching]; kind: a theorem about this query; axioms: propext + Quot.sound
+  covered: Cleap.Bridge.T6Run.t6_covered; specification: supplied: t6pS, viewed by t6View; the reader's term beside it: Source.Tm.free.let_ (Source.Tm.free.let_ (((Source.Tm.var Source.Var.here.there).eq (Source.Tm.var Source.Var.here).succ).guard ((Source.Tm.atom Source.Rel.le [(Int.ofNat 1, Source.Var.here.there)] (Int.negSucc 1)).guard (Source.Tm.var Source.Var.here)))); observations: every observation of the specification (a universal statement); schedule: Cleap.Bridge.defaultSchedule; reading: joint (`Cleap.Bridge.PairUnifyGen.t6.L` may post an atom); evidence by hand: [Cleap.Bridge.T6Run.t6_covered, Cleap.Bridge.T6Joint.t6p_obs, Cleap.Bridge.T6Run.t6_derivation, Cleap.Bridge.instFaithfulNNat, Cleap.Bridge.T6Run.enc_ofVal, Cleap.Bridge.T6Joint.t6_joint_paired, Cleap.Bridge.T6Joint.t6_semA, Cleap.Bridge.T6Run.t6_keyCons, Cleap.Bridge.T6Run.t6_rootRefs, Cleap.Bridge.T6Run.t6_rootOK]; generated: [Cleap.Bridge.PairUnifyGen.t6.R, Cleap.Tests.N.L.instLawfulBProbe, Cleap.Bridge.PairUnifyGen.t6.good, Cleap.Bridge.PairUnifyGen.t6.typed, Cleap.Bridge.PairUnifyGen.t6.bbranching, Cleap.Bridge.PairUnifyGen.t6.keyCons]; kind: a theorem about this query; axioms: propext + Quot.sound
   certified and covered: derived (`Cleap.Bridge.certified_covered`), for every observation, not registered
 -/
 #guard_msgs in

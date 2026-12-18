@@ -42,9 +42,8 @@ theorem e12_plain_covered : Cleap.Bridge.CoveredOn e12.ctx Cleap.Bridge.defaultS
   intro v hv _
   rw [List.mem_singleton] at hv
   subst hv
-  obtain ⟨d, b, t, hD, hI⟩ := derivation_of_semA (e12.good 0) (e12.typed 0)
-    (KicsLean.N.L.keyCons_of_guards (σ := σP) e12_keysOK)
-    (KicsLean.N.L.rootRefs_of_guards (σ := σP) e12_rootOK)
+  obtain ⟨d, b, t, hD, hI⟩ := derivation_of_semA_legal (e12.good 0) (e12.typed 0)
+    (e12.keyCons 0 σP) (KicsLean.LegalS.refsLegal (e12.legal 0))
     (Valuation.ofRoots_coherent _) σP_wellTyped e12_sem1
   exact Cleap.Bridge.coversObs_of_derivation (β := N) e12.ctx (fun _ => none) e12.R e12.good
     e12.typed (fun m _ => e12.bbranching m) hD hI
@@ -55,7 +54,7 @@ attribute [logic_capability Cleap.Tests.EmptyLog.e12 covered] e12_plain_covered
 /--
 info: Cleap.Tests.EmptyLog.e12: program Cleap.Tests.EmptyLog.e12.L; typing context: generated (Cleap.Tests.EmptyLog.e12.ctx); reading: joint (`Cleap.Tests.EmptyLog.e12.L` may post an atom)
   certified: Cleap.Bridge.ClaimsTests.e12_cert; evidence by hand: [Cleap.Bridge.ClaimsTests.e12_cert]; generated: [Cleap.Tests.EmptyLog.e12.good, Cleap.Tests.EmptyLog.e12.typed]; kind: an instance of the universal theorem `Cleap.Bridge.Certified.of_good_typed`; axioms: propext + Quot.sound
-  covered: Cleap.Bridge.ClaimsTests.e12_plain_covered; specification: the reader's term `source% Cleap.Tests.EmptyLog.e12` with the registered encoding; observations: the named observations [Val.ofNat 1]; schedule: Cleap.Bridge.defaultSchedule; reading: joint (`Cleap.Tests.EmptyLog.e12.L` may post an atom); evidence by hand: [Cleap.Bridge.ClaimsTests.e12_plain_covered, Cleap.Bridge.instFaithfulNNat, Cleap.Tests.EmptyLog.instDemandBound, Cleap.Tests.EmptyLog.e12_keysOK, Cleap.Tests.EmptyLog.e12_rootOK, Cleap.Bridge.ClaimsTests.σP_wellTyped, Cleap.Bridge.ClaimsTests.e12_sem1, Cleap.Bridge.T6Run.enc_ofVal, Cleap.Tests.EmptyLog.σP_holds]; generated: [Cleap.Tests.EmptyLog.e12.good, Cleap.Tests.EmptyLog.e12.typed, Cleap.Tests.N.L.instLawfulBProbe, Cleap.Tests.EmptyLog.e12.R, Cleap.Tests.EmptyLog.e12.bbranching]; kind: a theorem about this query; axioms: propext + Quot.sound
+  covered: Cleap.Bridge.ClaimsTests.e12_plain_covered; specification: the reader's term `source% Cleap.Tests.EmptyLog.e12` with the registered encoding; observations: the named observations [Val.ofNat 1]; schedule: Cleap.Bridge.defaultSchedule; reading: joint (`Cleap.Tests.EmptyLog.e12.L` may post an atom); evidence by hand: [Cleap.Bridge.ClaimsTests.e12_plain_covered, Cleap.Bridge.instFaithfulNNat, Cleap.Bridge.ClaimsTests.σP_wellTyped, Cleap.Bridge.ClaimsTests.e12_sem1, Cleap.Bridge.T6Run.enc_ofVal, Cleap.Tests.EmptyLog.σP_holds]; generated: [Cleap.Tests.EmptyLog.e12.good, Cleap.Tests.EmptyLog.e12.typed, Cleap.Tests.EmptyLog.e12.keyCons, Cleap.Tests.N.L.instLegalProbe, Cleap.Tests.EmptyLog.e12.legal, Cleap.Tests.N.L.instLawfulBProbe, Cleap.Tests.EmptyLog.e12.R, Cleap.Tests.EmptyLog.e12.bbranching]; kind: a theorem about this query; axioms: propext + Quot.sound
   certified and covered: derived (`Cleap.Bridge.certified_coveredOn`), for the named observations [Val.ofNat 1] only, not registered
 -/
 #guard_msgs in
