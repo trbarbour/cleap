@@ -58,6 +58,8 @@ migrated=(
   'Cleap/Bridge/PairLetF.lean' 'Cleap/Bridge/LetFuelCall.lean' 'Cleap/Bridge/KxChoice.lean'
   # Step S4 (doc/TASK-S4.md): generated typing and bounds of atom queries.
   'Cleap/Bridge/GeneratedEvidenceTests.lean' 'Cleap/Bridge/T6Run.lean'
+  # Step B3 (doc/TASK-B3.md): certification and coverage as registered statements.
+  'Cleap/Bridge/ClaimsTests.lean' 'Cleap/Bridge/ClaimsTypingTests.lean'
 )
 
 pattern='(\bopen\s+Classical\b|(^|[^.[:alnum:]_])classical\b|\bClassical\.(byCases|em|choice)\b)'

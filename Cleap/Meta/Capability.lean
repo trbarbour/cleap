@@ -59,11 +59,19 @@ inductive Capability where
   /-- A pairing with a supplied specification: `SourceLevelRaw e enc P` for any `e` and `enc`
   (step S3, G3), over raw answers. Not a capability of `q`'s source; registered and printed apart. -/
   | paired
+  /-- **Certification** (step B3, D41, N1): `Cleap.Bridge.Certified q.ctx P`, every displayed
+  witness sound at every schedule. -/
+  | certified
+  /-- **Coverage** (step B3, D41, N2–N4): `Cleap.Bridge.Covered` or `CoveredOn` at the stated
+  schedule, of the reader's specification or of a supplied one of several values. Its statement is
+  partly read off the theorem (`registerCoverage`). -/
+  | covered
   deriving BEq, Inhabited, Repr
 
 namespace Capability
 
-def all : List Capability := [.iterates, .good, .exact, .source, .sourceRaw, .paired]
+def all : List Capability :=
+  [.iterates, .good, .exact, .source, .sourceRaw, .paired, .certified, .covered]
 
 def name : Capability → String
   | .iterates => "iterates"
@@ -72,6 +80,8 @@ def name : Capability → String
   | .source => "source"
   | .sourceRaw => "sourceRaw"
   | .paired => "paired"
+  | .certified => "certified"
+  | .covered => "covered"
 
 def ofName? (s : String) : Option Capability := all.find? (·.name == s)
 
@@ -227,6 +237,56 @@ doc/TASK-B2.md). -/
 def noReadingMsg (q : Name) (c : String) : MessageData :=
   m!"logic: `{q}` has no recorded reading (the lifter records one for every query it lifts), so `{c}`, a claim stated as the query's own reading, cannot be stated for it (M3 of doc/TASK-B2.md); a pairing with a supplied specification registers as `paired`"
 
+/-- The program-based construction of the expected typing statement,
+`∀ n, TermTyping.Typed ctx (P n Supply.root)`: the **independent** check that the fixed statement
+(`fixedTypedStmt`, read off the lift) is about the registered program (N8 of doc/TASK-B3.md). -/
+def typedStmtOfProgram (ctx : Expr) (P : Expr) : MetaM Expr :=
+  withLocalDeclD `n (mkConst ``Nat) fun n => do
+    mkForallFVars #[n] (← mkAppOptM ``KicsLean.TermTyping.Typed
+      #[none, none, none, none, none, none, ctx,
+        (mkApp2 P n (mkConst ``KicsLean.Supply.root)).headBeta])
+
+/-- The generated typing context of `q` and its typing evidence, required by a claim stated in
+that context (`source`, step N2 and D39; `certified`, step B3). `claim` names the claim and
+`stated` says what it is about, for the messages; `fallback` ends a refusal. Registration accepts
+exactly when the diagnostic (`typingSource`, `#logic_typing`) reports a generated proof or a hand
+proof of the fixed statement (W7 of doc/TASK-B3.md), and checks independently that the statement
+is about the program `P`. Returns the context's name. -/
+def requireTypedCtx (claim stated : String) (q : Name) (P : Expr) (fallback : String) :
+    MetaM (Name × Name) := do
+  -- R2 of doc/TASK-B1.md: the lifter's record says the context is generated; a declaration
+  -- that only has the name `q.ctx` is not taken for it.
+  let ctx := q ++ `ctx
+  match (ctxOriginExt.getState (← getEnv)).find? q with
+  | some .generated => pure ()
+  | some (.declined why) =>
+    throwError "logic: `{q}` has no generated typing context: the lifter declined to emit one ({why}), so {stated} cannot be stated for it{fallback}"
+  | none =>
+    throwError "logic: `{q}` has no generated typing context: the lifter recorded none for it, so {stated} cannot be stated for it{fallback}"
+  unless (← getEnv).contains ctx do
+    throwError "logic: internal error, the lifter recorded a typing context for `{q}` but `{ctx}` is missing"
+  -- D39 (step N2d; Tim's decision of 17 December): the program needs typedness evidence,
+  -- `q.typed` with the fixed statement, whoever proved it.
+  let typed := q ++ `typed
+  let src ← typingSource (q ++ `L)
+  let why := match src with
+    | .absent why => why
+    | .wrongStatement t => s!"`{t}` is not the fixed statement"
+    | _ => "no typing proof"
+  let refuse {γ : Type} : MetaM γ := throwError "logic: `{q}` has no typing evidence `{typed}` (D39: {claim} needs evidence that the program uses its typing context; `#logic_typing {q}`: {why}){fallback}"
+  match src with
+  | .generated t | .byHand t =>
+    match (← getEnv).find? t with
+    | none => refuse
+    | some ci =>
+      -- The one constructor (N8): the diagnostic's statement.
+      unless ← isDefEq ci.type (← fixedTypedStmt (q ++ `L) ctx) do refuse
+      -- The independent check against the registered program.
+      unless ← isDefEq ci.type (← typedStmtOfProgram (mkConst ctx) P) do
+        throwError "logic: internal error, the fixed typing statement of `{q}` is not about its program{indentExpr P}"
+      return (ctx, t)
+  | _ => refuse
+
 /-- The fixed statement of a capability for the program `P` of the query `q` (K1), with the
 evidence collected while building it (R4 of doc/TASK-B1.md): for `source` and `sourceRaw`, the
 constants of the whole `Faithful` instance and of the instances the reader chose, from the same
@@ -265,36 +325,9 @@ def statementOf (c : Capability) (q : Name) (P : Expr) : MetaM (Expr × Array Na
     -- The position of the term: after the context for `source`.
     let o := if c == .source then 1 else 0
     if c == .source then
-      -- Step N2: the context is the generated one.
-      -- R2 of doc/TASK-B1.md: the lifter's record says the context is generated; a declaration
-      -- that only has the name `q.ctx` is not taken for it.
-      let ctx := q ++ `ctx
-      match (ctxOriginExt.getState (← getEnv)).find? q with
-      | some .generated => pure ()
-      | some (.declined why) =>
-        throwError "logic: `{q}` has no generated typing context: the lifter declined to emit one ({why}), so `source` (answers over well-typed valuations, step N2) cannot be stated for it{fallback}"
-      | none =>
-        throwError "logic: `{q}` has no generated typing context: the lifter recorded none for it, so `source` (answers over well-typed valuations, step N2) cannot be stated for it{fallback}"
-      unless (← getEnv).contains ctx do
-        throwError "logic: internal error, the lifter recorded a typing context for `{q}` but `{ctx}` is missing"
+      let (ctx, _) ← requireTypedCtx "`source`" "`source` (answers over well-typed valuations, step N2)" q P fallback
       unless ← isDefEq xs[4]! (mkConst ctx) do
         throwError "logic: internal error, cannot fix the typing context"
-      -- D39 (step N2d; Tim's decision of 17 December): the program needs typedness evidence,
-      -- `q.typed` with the fixed statement, whoever proved it.
-      let typed := q ++ `typed
-      let why ← match ← typingSource (q ++ `L) with
-        | .absent why => pure why
-        | .wrongStatement t => pure s!"`{t}` is not the fixed statement"
-        | _ => pure "no typing proof"
-      let refuse : MetaM Unit := throwError "logic: `{q}` has no typing evidence `{typed}` (D39: `source` needs evidence that the program uses its typing context; `#logic_typing {q}`: {why}){fallback}"
-      match (← getEnv).find? typed with
-      | none => refuse
-      | some ci =>
-        let want ← withLocalDeclD `n (mkConst ``Nat) fun n => do
-          mkForallFVars #[n] (← mkAppOptM ``KicsLean.TermTyping.Typed
-            #[none, none, none, none, none, none, mkConst ctx,
-              (mkApp2 P n (mkConst ``KicsLean.Supply.root)).headBeta])
-        unless ← isDefEq ci.type want do refuse
     if c != .paired then
       -- G1: nothing is read off the theorem. The term is the reader's, the encoding the
       -- registered one.
@@ -318,6 +351,16 @@ def statementOf (c : Capability) (q : Name) (P : Expr) : MetaM (Expr × Array Na
         unless ev.contains n do ev := ev.push n
     -- `paired`: the term and the encoding are read off the theorem (G3), over raw answers.
     return (← instantiateMVars (mkAppN k xs), ev)
+  | .certified =>
+    unless (← getEnv).contains `Cleap.Bridge.Certified do
+      throwError "logic: the capability `certified` needs `Cleap.Bridge.Certified` (import the bridge)"
+    -- W4 of doc/TASK-B3.md: stated in the generated context, with the typing source's reason
+    -- for a refusal (D39).
+    let (ctx, typed) ← requireTypedCtx "`certified`" "`certified` (every witness sound under one valuation well-typed in the context, D41)" q P ""
+    -- The typing proof registration required is evidence, whether or not the theorem uses it
+    -- (Codex on PR 134).
+    return (← mkAppM `Cleap.Bridge.Certified #[mkConst ctx, P], #[typed])
+  | .covered => throwError "logic: internal error, `covered` is stated by `registerCoverage`"
   | .exact => throwError "logic: `exact` is derived from `iterates` and `good`; register those"
 
 /-- The constants a conservation proof `hS` is built from: its head and the heads of its explicit
@@ -352,8 +395,210 @@ def evidenceOf (thm q : Name) (c : Capability) (fromStatement : Array Name) :
         for n in ← conservationOf v.getAppArgs[8]! do ev := push ev n
   return ev
 
+/-! ## Certification and coverage (step B3, D41)
+
+doc/TASK-B3.md B3.2. Both claims register with `@[logic_capability q certified]` and
+`@[logic_capability q covered]`. Certification's statement is fixed in full (`statementOf`).
+Coverage's is fixed but for what N2–N4 leave open: the specification (the reader's term with the
+registered encoding, or, for an observation of several values, a supplied term and view), and the
+scope (every observation, or a named finite list). Those are read off the theorem and recorded, so
+the record says which. The schedule is the query's **stated schedule**: the default
+`Cleap.Bridge.defaultSchedule`, or one declared with `@[logic_schedule q]`.
+
+The evidence of each claim (N5) is the set of declarations its proof uses, walked from the
+theorem: generated ones (recorded by a generator) and hand ones (theorems and instances outside
+the library) apart. The walk descends through hand theorems of the theorem's own module and the
+query's, and stops at the library and at generated declarations; the axiom profile covers the
+whole proof either way. -/
+
+/-- A query's stated schedule (step B3, W1): `q ↦` an `ISchedule` declaration. -/
+initialize scheduleExt : MapExt Name ← registerMapExt `Cleap.Meta.scheduleExt
+
+/-- What the record shows of a claim beyond its statement and evidence (step B3). -/
+structure ClaimInfo where
+  /-- Evidence a generator recorded. -/
+  generated : Array Name
+  /-- Evidence written by hand. -/
+  byHand : Array Name
+  /-- The kind of evidence (N7): an instance of a universal theorem, or a theorem about this query. -/
+  kind : String
+  /-- For coverage: the specification, as the record prints it. -/
+  spec : String := ""
+  /-- For coverage: the scope, every observation or a named list (N3). -/
+  scope : String := ""
+  /-- For coverage: the stated schedule. -/
+  schedule : Name := .anonymous
+  /-- For coverage: whether the specification was supplied (N4). -/
+  supplied : Bool := false
+  /-- For coverage: every observation (`Covered`), not a named list (`CoveredOn`). -/
+  universal : Bool := true
+  deriving Inhabited
+
+/-- The record of each registered claim (`q ++ cap ↦ info`). -/
+initialize claimExt : MapExt ClaimInfo ← registerMapExt `Cleap.Meta.claimExt
+
+/-- The stated schedule of `q`: its declaration, or the default. -/
+def statedSchedule (q : Name) : MetaM Name := do
+  return (findIn scheduleExt (← getEnv) q).getD `Cleap.Bridge.defaultSchedule
+
+/-- Library modules: their declarations are neither listed nor walked as evidence. -/
+def libraryRoots : List Name :=
+  [`Init, `Std, `Lean, `KicsLean, `Cleap.Source, `Cleap.Prelude, `Cleap.PreludeProofs,
+   `Cleap.Std, `Cleap.Meta, `Cleap.Bridge.Statement, `Cleap.Bridge.Faithful]
+
+def moduleOf (env : Environment) (n : Name) : Name :=
+  match env.getModuleIdxFor? n with
+  | some i => env.header.moduleNames[i.toNat]!
+  | none => env.mainModule
+
+def isLibrary (env : Environment) (n : Name) : Bool :=
+  let m := moduleOf env n
+  libraryRoots.any (·.isPrefixOf m)
+
+def isGeneratedDecl (env : Environment) (n : Name) : Bool :=
+  (generatedProofExt.getState env).contains n || (generatedExt.getState env).contains n
+
+/-- Generated evidence as the record lists it: generated theorems, and the query's bundle `q.R`.
+The generated program, context and instances are what the statement is about, not evidence. -/
+def isGeneratedEvidence (env : Environment) (q n : Name) : Bool :=
+  n == q ++ `R || ((generatedProofExt.getState env).contains n && (env.find? n matches some (.thmInfo _)))
+
+/-- **The evidence of a claim** (N5): `(by hand, generated)`. -/
+def claimEvidence (thm q : Name) : MetaM (Array Name × Array Name) := do
+  let env ← getEnv
+  let home := #[moduleOf env thm, moduleOf env (q ++ `L)]
+  let mut hand : Array Name := #[thm]
+  let mut gen : Array Name := #[]
+  let mut seen : NameSet := NameSet.empty.insert thm
+  let mut todo : Array Name := #[thm]
+  while h : todo.size > 0 do
+    let n := todo.back
+    todo := todo.pop
+    let some ci := env.find? n | continue
+    let some v := ci.value? (allowOpaque := true) | continue
+    for c in v.getUsedConstants ++ ci.type.getUsedConstants do
+      if seen.contains c then continue
+      seen := seen.insert c
+      if isGeneratedDecl env c then
+        if isGeneratedEvidence env q c then gen := gen.push c
+        continue
+      if isLibrary env c then continue
+      let some cc := env.find? c | continue
+      -- Auxiliary proofs and matchers of a walked declaration are part of it.
+      if c.isInternal then todo := todo.push c; continue
+      let isThm := cc matches .thmInfo _
+      if isThm || isInstanceCore env c then hand := hand.push c
+      if isThm && home.contains (moduleOf env c) then todo := todo.push c
+  return (hand, gen)
+
+/-- The kind of a claim's evidence (N7). A finite table of rounds never registers (W3). -/
+def evidenceKind (thm : Name) : MetaM String := do
+  let env ← getEnv
+  let some v := (env.find? thm).bind (·.value?) | return "a theorem about this query"
+  let v := v.consumeMData
+  let some h := v.getAppFn.consumeMData.constName? | return "a theorem about this query"
+  if isLibrary env h && !v.getAppArgs.isEmpty then
+    return s!"an instance of the universal theorem `{h}`"
+  return "a theorem about this query"
+
+/-- The reader's term of `q`, or why there is none. -/
+def readerTerm? (q : Name) : MetaM (Except String (Expr × Array Name)) := do
+  try return .ok (← readSourceOf q)
+  catch e => return .error ((← e.toMessageData.toString).replace "\n" " ")
+
+/-- Whether `a : Cleap.Source.Ty` is an observation of several values (a pair, N4). -/
+def isSeveral (a : Expr) : MetaM Bool := do
+  return (← whnf a).isAppOf `Cleap.Source.Ty.pair
+
+/-- The messages of coverage. -/
+def notCoverageMsg (thm q : Name) : MessageData :=
+  m!"logic: `{thm}` does not state coverage of `{q}`: coverage is universal over late stages, for every observation of a specification (`Cleap.Bridge.Covered`) or for a named finite list of observations (`Cleap.Bridge.CoveredOn`), at the query's stated schedule (N2, N3 of doc/TASK-B3.md); a finite table of rounds is not coverage"
+
+/-- **Registers coverage** (N2–N4): checks `thm` against the coverage statement of `q`, reads its
+specification and scope, and records them with the evidence. -/
+def registerCoverage (thm q : Name) : MetaM Unit := do
+  let env ← getEnv
+  let some P ← programOf q
+    | throwError "logic: `{q}` has parameters, so it has no program to state `covered` of"
+  unless env.contains `Cleap.Bridge.Covered do
+    throwError "logic: the capability `covered` needs `Cleap.Bridge.Covered` (import the bridge)"
+  -- The context is the generated one; coverage needs no typing proof of its own.
+  let ctx := q ++ `ctx
+  unless (findIn ctxOriginExt env q) matches some .generated do
+    throwError "logic: `{q}` has no generated typing context, so `covered` cannot be stated for it"
+  let ty ← instantiateMVars (← inferType (mkConst thm ((← getConstInfo thm).levelParams.map Level.param)))
+  let ty := ty.consumeMData
+  let (scopeList?, args) ←
+    if ty.isAppOfArity `Cleap.Bridge.Covered 15 then pure (none, ty.getAppArgs)
+    else if ty.isAppOfArity `Cleap.Bridge.CoveredOn 16 then
+      pure (some ty.getAppArgs[15]!, ty.getAppArgs.pop)
+    else throwError (notCoverageMsg thm q)
+  -- args: α β [7 instances] a S sch e view P
+  let a := args[9]!
+  let (S, sch, e, view, P') := (args[10]!, args[11]!, args[12]!, args[13]!, args[14]!)
+  unless ← isDefEq S (mkConst ctx) do
+    throwError "logic: `{thm}` states coverage in another typing context than `{ctx}`"
+  unless ← isDefEq P' P do
+    throwError "logic: `{thm}` states coverage of another program than `{q}`'s{indentExpr P}"
+  let sched ← statedSchedule q
+  unless ← isDefEq sch (mkConst sched) do
+    throwError "logic: `{thm}` states coverage at the schedule{indentExpr sch}\nbut `{q}`'s stated schedule is `{sched}` (N2: the default `Cleap.Bridge.defaultSchedule`, or one declared with `@[logic_schedule {q}]`)"
+  -- The whole statement, rebuilt with the query's own instances (Codex on PR 134): only the
+  -- specification, its view and the list of observations come from the theorem.
+  let expected ← match scopeList? with
+    | none => mkAppM `Cleap.Bridge.Covered #[mkConst ctx, mkConst sched, e, view, P]
+    | some L => mkAppM `Cleap.Bridge.CoveredOn #[mkConst ctx, mkConst sched, e, view, P, L]
+  unless ← isDefEq ty expected do
+    throwError "logic: `{thm}` states coverage with other instances than `{q}`'s program uses; expected{indentExpr expected}"
+  -- The specification (N4): the reader's term and the registered encoding, else supplied for an
+  -- observation of several values.
+  let reader ← readerTerm? q
+  -- The checked encoding's instance and the reader's instances are evidence too (R4 of
+  -- doc/TASK-B1.md; Codex on PR 134): the view may unfold to the encoding without naming them.
+  let scalar? : Option (Array Name) ← match reader with
+    | .ok (er, choices) =>
+      (do
+        let β := args[1]!
+        let (inst, a') ← faithfulOf β
+        if (← isDefEq a a') && (← isDefEq e er) &&
+            (← isDefEq view (← mkAppOptM `Cleap.Bridge.scalarView #[β, a', inst])) then
+          let mut ev ← instanceConsts "faithful encoding's instance" inst
+          for n in choices do
+            unless ev.contains n do ev := ev.push n
+          pure (some ev)
+        else pure none)
+      <|> pure none
+    | .error _ => pure none
+  let scalarOk := scalar?.isSome
+  let several ← isSeveral a
+  let readerText : String ← match reader with
+    | .ok (er, _) => pure ((← ppExpr er).pretty 100000)
+    | .error why => pure s!"none: {why}"
+  let (spec, supplied) ← if scalarOk then
+      pure (s!"the reader's term `source% {q}` with the registered encoding", false)
+    else if several then
+      pure (s!"supplied: {(← ppExpr e).pretty 100000}, viewed by {(← ppExpr view).pretty 100000}; the reader's term beside it: {readerText}", true)
+    else match reader with
+      | .error why => throwError "logic: `covered` is refused for `{q}` for want of a specification: the reader cannot read `{q}` ({why}), and a supplied specification is allowed only for an observation of several values (N4 of doc/TASK-B3.md)"
+      | .ok _ => throwError "logic: `{thm}` does not state coverage of `{q}`'s specification: for a scalar query it is `source% {q}` viewed by the registered encoding (`Cleap.Bridge.scalarView`); a supplied specification is allowed only for an observation of several values (N4 of doc/TASK-B3.md)"
+  let scope ← match scopeList? with
+    | none => pure "every observation of the specification (a universal statement)"
+    | some L => pure s!"the named observations {(← ppExpr L).pretty 100000}"
+  let (hand, gen) ← claimEvidence thm q
+  let mut hand := hand
+  for n in scalar?.getD #[] do
+    unless hand.contains n || gen.contains n do hand := hand.push n
+  let kind ← evidenceKind thm
+  let key := Capability.covered.key q
+  modifyEnv fun env => capabilityExt.addEntry env (key, thm)
+  modifyEnv fun env => registrationExt.addEntry env (key, { statement := ty, evidence := hand ++ gen })
+  modifyEnv fun env => claimExt.addEntry env (key,
+    { generated := gen, byHand := hand, kind, spec, scope, schedule := sched, supplied,
+      universal := scopeList?.isNone })
+
 /-- Checks that `thm` proves the capability `c` of `q`, and registers it (K2). -/
 def registerCapability (thm q : Name) (c : Capability) : MetaM Unit := do
+  if c == .covered then return ← registerCoverage thm q
   let some P ← programOf q
     | throwError "logic: `{q}` has parameters, so it has no program to state `{c.name}` of"
   let (stmt, fromStatement) ← statementOf c q P
@@ -368,9 +613,39 @@ def registerCapability (thm q : Name) (c : Capability) : MetaM Unit := do
     if c == .source then
       throwError "logic: `{thm}` does not state the capability `source` of `{q}`: the statement is fixed, with the context `{q}.ctx`, the term `source% {q}` and the registered encoding (doc/TASK-S3.md, G1; step N2); expected{indentExpr stmt}\nA theorem about another term or encoding registers as `paired`; an equivalence with `source% {q}` gives the fixed statement (`Cleap.Bridge.SourceLevel.of_obs_iff`)."
     throwError "logic: `{thm}` does not state the capability `{c.name}` of `{q}`; expected{indentExpr stmt}"
+  if c == .certified then
+    let (hand, gen) ← claimEvidence thm q
+    let mut hand := hand
+    let mut gen := gen
+    for n in fromStatement do
+      unless hand.contains n || gen.contains n do
+        if isGeneratedDecl (← getEnv) n then gen := gen.push n else hand := hand.push n
+    let kind ← evidenceKind thm
+    modifyEnv fun env => capabilityExt.addEntry env (c.key q, thm)
+    modifyEnv fun env => registrationExt.addEntry env (c.key q, { statement := stmt, evidence := hand ++ gen })
+    modifyEnv fun env => claimExt.addEntry env (c.key q, { generated := gen, byHand := hand, kind })
+    return
   let ev ← evidenceOf thm q c fromStatement
   modifyEnv fun env => capabilityExt.addEntry env (c.key q, thm)
   modifyEnv fun env => registrationExt.addEntry env (c.key q, { statement := stmt, evidence := ev })
+
+syntax (name := logic_schedule) "logic_schedule " ident : attr
+
+initialize registerBuiltinAttribute {
+  name := `logic_schedule
+  descr := "declares the stated schedule of a logic definition, at which its coverage is stated (TASK-B3, W1)"
+  applicationTime := .afterTypeChecking
+  add := fun decl stx kind => do
+    unless kind == .global do throwError "logic: `logic_schedule` must be global"
+    let qId : Ident := ⟨stx[1]⟩
+    let l ← realizeGlobalConstNoOverloadWithInfo (mkIdentFrom qId (qId.getId ++ `L))
+    let q := l.getPrefix
+    discard <| (do
+      unless ← isDefEq (← inferType (mkConst decl)) (mkConst `KicsLean.ISchedule) do
+        throwError "logic: `{decl}` is not an `ISchedule`"
+      if (findIn capabilityExt (← getEnv) (Capability.covered.key q)).isSome then
+        throwError "logic: `{q}` already has coverage registered at its stated schedule"
+      modifyEnv fun env => scheduleExt.addEntry env (q, decl)).run' }
 
 syntax (name := logic_capability) "logic_capability " ident ident : attr
 
@@ -383,7 +658,7 @@ initialize registerBuiltinAttribute {
     let qId : Ident := ⟨stx[1]⟩
     let cId : Ident := ⟨stx[2]⟩
     let some c := Capability.ofName? cId.getId.toString
-      | throwError "logic: unknown capability `{cId.getId}` (iterates, good, source or paired)"
+      | throwError "logic: unknown capability `{cId.getId}` (iterates, good, source, sourceRaw, paired, certified or covered)"
     let l ← realizeGlobalConstNoOverloadWithInfo (mkIdentFrom qId (qId.getId ++ `L))
     discard <| (registerCapability decl l.getPrefix c).run' }
 
@@ -593,7 +868,7 @@ elab "#logic_record " id:ident : command => do
     | some .generated => s!"generated ({q ++ `ctx})"
     | some (.declined why) => s!"none: the lifter declined ({why})"
     | none => "none recorded"
-  let caps := [Capability.iterates, .good, .source, .sourceRaw, .paired]
+  let caps := [Capability.iterates, .good, .source, .sourceRaw, .paired, .certified, .covered]
   let lines ← runAudit <| caps.filterMapM fun c => do
     let some thm := findIn capabilityExt env (c.key q) | return none
     let some r := findIn registrationExt env (c.key q)
@@ -601,9 +876,91 @@ elab "#logic_record " id:ident : command => do
     let ev := r.evidence
     let mut axs : Array Name := #[]
     for e in ev do axs := unionNames axs (← runAxioms (axiomsOf env e))
+    -- The claims of step B3: evidence by hand and generated apart (N5), its kind (N7), and for
+    -- coverage the specification, scope and schedule (N2–N4).
+    if let some ci := findIn claimExt env (c.key q) then
+      if c == .covered && ci.schedule != (findIn scheduleExt env q).getD `Cleap.Bridge.defaultSchedule then
+        return some s!"\n  {c.name}: {thm}; registered at the schedule {ci.schedule}, not the stated one (incomplete record); no profile"
+      let cov := if c == .covered then
+          s!"; specification: {ci.spec}; observations: {ci.scope}; schedule: {ci.schedule}; reading: {readingText env q}"
+        else ""
+      return some s!"\n  {c.name}: {thm}{cov}; evidence by hand: {ci.byHand.toList}; generated: {ci.generated.toList}; kind: {ci.kind}; axioms: {(Profile.ofAxioms axs).name}"
     -- A pairing with a supplied specification is labelled as such (M3 of doc/TASK-B2.md).
     let label := if c == .paired then "paired (a supplied specification, not the query's reading)" else c.name
     return some s!"\n  {label}: {thm}; evidence: {ev.toList}; axioms: {(Profile.ofAxioms axs).name}"
-  logInfo m!"{q}: program {l}; typing context: {origin}; reading: {readingText env q}{String.join lines}"
+  -- N6: the combined claim is derived, never registered.
+  let both := (findIn capabilityExt env (Capability.certified.key q)).isSome &&
+    (findIn capabilityExt env (Capability.covered.key q)).isSome
+  let combined := if both then
+      match findIn claimExt env (Capability.covered.key q) with
+      | some ci =>
+        if ci.schedule != (findIn scheduleExt env q).getD `Cleap.Bridge.defaultSchedule then ""
+        else if ci.universal then
+          "\n  certified and covered: derived (`Cleap.Bridge.certified_covered`), for every observation, not registered"
+        else
+          s!"\n  certified and covered: derived (`Cleap.Bridge.certified_coveredOn`), for {ci.scope} only, not registered"
+      | none => ""
+    else ""
+  logInfo m!"{q}: program {l}; typing context: {origin}; reading: {readingText env q}{String.join lines}{combined}"
+
+/-- The outcome of certification for `q` (step B3): registered, else derived from goodness and
+typing (`Cleap.Bridge.Certified.of_good_typed`, elaborated and checked against the statement), else
+why not. -/
+def certifiedOutcome (q : Name) : MetaM Outcome := do
+  let env ← getEnv
+  if let some thm := findIn capabilityExt env (Capability.certified.key q) then
+    return .proved s!"{thm} (registered)" #[thm]
+  let some P ← programOf q | return .unsupported "a definition with parameters has no program"
+  try
+    let (stmt, _) ← statementOf .certified q P
+    let goodThm := (findIn capabilityExt env (Capability.good.key q)).getD (q ++ `good)
+    unless env.contains goodThm do
+      return .unsupported s!"no goodness evidence (`{q ++ `good}`)"
+    let some t ← (do
+        match ← typingSource (q ++ `L) with
+        | .generated t | .byHand t => pure (some t)
+        | _ => pure none) | return .internalError "typing evidence vanished"
+    let pf ← mkAppM `Cleap.Bridge.Certified.of_good_typed #[mkConst goodThm, mkConst t]
+    unless ← isDefEq (← inferType pf) stmt do
+      return .unsupported "goodness and typing do not give the statement"
+    return .proved s!"Cleap.Bridge.Certified.of_good_typed ({goodThm}, {t}), derived" #[goodThm, t]
+  catch e => return .unsupported (← e.toMessageData.toString)
+
+/-- The outcome of coverage for `q` (step B3): registered, else why not (W1, W2). -/
+def coveredOutcome (q : Name) : MetaM Outcome := do
+  let env ← getEnv
+  let sched ← statedSchedule q
+  if let some thm := findIn capabilityExt env (Capability.covered.key q) then
+    -- Records merged at an import are checked again (Codex on PR 134).
+    if let some ci := findIn claimExt env (Capability.covered.key q) then
+      if ci.schedule != sched then
+        return .internalError s!"{thm} is registered at the schedule `{ci.schedule}`, but `{q}`'s stated schedule is `{sched}`"
+    return .proved s!"{thm} (registered)" #[thm]
+  if sched != `Cleap.Bridge.defaultSchedule then
+    let pr := sched ++ `progress
+    let ok ← match env.find? pr with
+      | some ci => (do isDefEq ci.type (← mkAppM `Cleap.Bridge.SchedProgress #[mkConst sched])) <|> pure false
+      | none => pure false
+    unless ok do
+      return .unsupported s!"the stated schedule `{sched}` has no progress evidence (`{pr} : Cleap.Bridge.SchedProgress {sched}`): its solver may never witness a satisfiable log, so no observation is shown to be covered; certification does not need it"
+  match ← readerTerm? q with
+  | .error why => return .unsupported s!"no specification: the reader cannot read `{q}` ({why}), and a supplied specification is allowed only for an observation of several values"
+  | .ok _ => return .unsupported "no coverage theorem registered (a derivation for each observation gives one, `Cleap.Bridge.coversObs_of_derivation`)"
+
+/-- `#logic_claims q`: the two public claims of a run (step B3, D41) and the combined claim, which
+is derived (N6). -/
+elab "#logic_claims " id:ident : command => do
+  let l ← liftTermElabM <| realizeGlobalConstNoOverloadWithInfo (mkIdentFrom id (id.getId ++ `L))
+  let q := l.getPrefix
+  let (cert, cov) ← liftTermElabM do pure (← certifiedOutcome q, ← coveredOutcome q)
+  let env ← getEnv
+  let comb := if cert.isProved && cov.isProved then
+      match findIn claimExt env (Capability.covered.key q) with
+      | some ci =>
+        if ci.universal then "derived from both (`Cleap.Bridge.certified_covered`), for every observation"
+        else s!"derived from both (`Cleap.Bridge.certified_coveredOn`), for {ci.scope} only"
+      | none => "derived from both (`Cleap.Bridge.certified_covered`)"
+    else "not derived: needs both claims"
+  logInfo m!"{q}:\n  certified: {cert.render}\n  covered: {cov.render}\n  certified and covered: {comb}"
 
 end Cleap.Meta

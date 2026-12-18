@@ -447,12 +447,23 @@ def emitTyping (lift : Name) : CommandElabM Unit := do
 
 /-- The fixed statement of `q.typed` for the query lifted as `lift` (D39): every run is typed in
 the generated context `q.ctx`, `∀ n, TermTyping.Typed q.ctx (q.L n Supply.root)` (no supply
-argument for a query of fuel alone). -/
+argument for a query of fuel alone). **The one constructor** of the expected typing statement
+(N8 of doc/TASK-B3.md): `typingSource` (the diagnostic) and capability registration
+(`Cleap.Meta.statementOf`) both call it. The arity is read off the lift's binders, as
+`Cleap.Meta.programOf` reads it: fuel and supply, or fuel alone. A declaration with parameters is
+refused: it has no single program, so no fixed typing statement (step B3, M5). -/
 def fixedTypedStmt (lift ctx : Name) : MetaM Expr := do
   let lc ← mkConstWithLevelParams lift
-  let arity ← forallTelescopeReducing (← inferType lc) fun xs _ => pure xs.size
+  let withSupply? ← forallTelescopeReducing (← inferType lc) fun xs _ => do
+    let tys ← xs.mapM inferType
+    if tys.size == 2 && tys[0]!.isConstOf ``Nat && tys[1]!.isConstOf ``KicsLean.Supply then
+      return some true
+    if tys.size == 1 && tys[0]!.isConstOf ``Nat then return some false
+    return none
+  let some withSupply := withSupply?
+    | throwError "logic: `{lift}` takes parameters (not fuel and a supply alone), so it has no single program and no fixed typing statement"
   withLocalDeclD `n (mkConst ``Nat) fun n => do
-    let run := if arity == 2 then mkApp2 lc n (mkConst ``KicsLean.Supply.root) else mkApp lc n
+    let run := if withSupply then mkApp2 lc n (mkConst ``KicsLean.Supply.root) else mkApp lc n
     mkForallFVars #[n] (← typedExpr (mkConst ctx) run)
 
 /-- Where a query's typing evidence comes from (O6 of doc/TASK-P2.md): the generator, a hand proof
@@ -479,7 +490,10 @@ def typingSource (lift : Name) : MetaM TypingSource := do
     return .absent why
   | some ci =>
     unless env.contains (q ++ `ctx) do return .wrongStatement typed
-    if ← isDefEq ci.type (← fixedTypedStmt lift (q ++ `ctx)) then return .byHand typed
+    -- A declaration with parameters has no fixed statement: its `q.typed` is not evidence.
+    let some want ← try some <$> fixedTypedStmt lift (q ++ `ctx) catch _ => pure none
+      | return .wrongStatement typed
+    if ← isDefEq ci.type want then return .byHand typed
     return .wrongStatement typed
 
 /-- `#logic_typing q`: the typing evidence for the query `q` (step N2d), or why there is none:
