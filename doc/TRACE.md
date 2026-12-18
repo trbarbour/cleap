@@ -1491,6 +1491,20 @@ Complete (B6.1–B6.6); `doc/reports/REPORT-B6.md`. Inspection has no effects; d
 | The pair case of the constructor check (P7's F5) | D32 G2 | `checkFaithfulCtorsAt`; `PairSourceGen` (`twoFreeQ` registers `source`); `B6PairEnc` (swapped reads refused) |
 | Axioms | L13 | `#print axioms` pins in `PathRun.lean`, `PairRouteAt.lean`, `B6Tests.lean` |
 
+## 75. Step V7 (TASK-V7.md): the emitter for a recursive scrutinee; plain unary recursion
+
+Complete (V7.1–V7.4); `doc/reports/REPORT-V7.md`. Two tests have no instance as written (M3, W6/M2); Fable ruled on both, and the forms tested are recorded in the report.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| V7.1: the dispatch on whether the scrutinee's family depends on the fuel; every premise of `CmpF.caseRec` generated, the first that fails named | D38, Q26 (W1–W3) | `emitCmpF`, `caseNat` (`Cleap/Meta/PairGen.lean`) |
+| V7.2: `caseHaz` and three more shapes generated, with their correctness claims | D38, Q26, D41 | L1–L4 (`Cleap/Bridge/V7Tests.lean`; `caseHaz`'s pairing in `CaseRecGen.lean`): `shareHaz_diagonal`, `shareHaz_answers_two`, `failHaz_obs_succ`; M1 `caseHaz_hazard` |
+| Soundness alone where completeness is refused, at the meta level | D38 (W5, W6) | M2 (`nestQ`, `nestSrc`) |
+| A recursion that allocates in its step, refused by name | Q25 (W4, W8) | M3 (`allocHaz`, `addC`); `recToRef` (`Cleap/Meta/PairTarget.lean`) |
+| V7.3: plain unary recursion | D34, Q26 (W7) | `recToRefUnary`; L5 `sixQ.correct`, M6 `sixQ_reads`, `six.toRef_rec` (`Cleap/Bridge/V7Client.lean`); M4 `add3Q`, `shiftQ` |
+| V7.4: a second fresh client; the source observations of both clients | D41, D32 | L6 `sixTerm_obs`, `sixQ_obs`, `sixFree_obs` (`V7Controls.lean`); M5 counts |
+| Axioms | L13 | M7 pins in `V7Tests.lean`, `V7Client.lean`, `V7Controls.lean` |
+
 ## 77. Step P7 (TASK-P7.md): a source theorem for a typed pair result
 
 Complete for P7.1 to P7.4 (P7.5, the raw route, not attempted and not recommended); `doc/reports/REPORT-P7.md`. A pair result is paired with its source by the fixed statement over typed answers, with an encoding built from its fields'. No search theorem, raw-answer theorem or conservation is used.

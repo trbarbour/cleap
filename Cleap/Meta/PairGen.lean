@@ -32,6 +32,7 @@ is unified with the goal, and its premises become the next goals.
 | `recNat s z f` | `PairRec.CmpF.recNat` (`s` complete at one fuel) | `Snd.recNat` |
 | `caseNat s z f`, no recursion inside | `Cmp.toF` at fuel 1 of `Cmp.case` | `Snd.case` |
 | `caseNat s z f`, recursion in a branch, `s`'s target fuel-free | `CaseRec.CmpF.caseF` (step V6.4) | `Snd.case` |
+| `caseNat s z f`, `s`'s target depends on the fuel | `CaseRec.CmpF.caseRec`, each premise generated (step V7.1) | `Snd.case` |
 
 Inside `Cmp` (a scrutinee, a case): `Cmp.var`, `nzero`, `failed`, `succ`, `free`, `choice`,
 `atom`, `PairRoute.Cmp.letVar`, `PairGenRules.Cmp.letC`, `PairGenRules.Cmp.letDrop`, `PairGenRules.Cmp.caseC`.
@@ -44,7 +45,7 @@ on literal root lists by `decide`; supports built structurally (`Supp` construct
 outside the table is a refusal naming it.
 
 Refused (each with a message): strict equality `=:=`, a checked conditional, a guard whose
-condition is not an atom, a recursion in `Cmp` position, a case whose scrutinee recurs (named), a root that the program does not fix, and a program that does not match its source
+condition is not an atom, a recursion in `Cmp` position, a premise of `CmpF.caseRec` that can't be discharged (named, with the subterm), a root that the program does not fix, and a program that does not match its source
 (the differ's report).
 -/
 
@@ -506,21 +507,44 @@ partial def emitCmpF (gen : Gen) (path : Path) (g : MVarId) : MetaM Unit := g.wi
     solveSide log (← argGoal gs `hfm)
   | ``Cleap.Source.Tm.caseNat =>
     if ← hasRec e then
-      -- Step V6.4 (W6): stage one only. The scrutinee's target must not depend on the fuel; the
-      -- branches are paired over families (`CaseRec.CmpF.caseF`). A recursive scrutinee stays
-      -- refused by name, though its rule exists (`CaseRec.CmpF.caseRec`, REPORT-V6 P3).
+      -- A case whose branches or scrutinee recur: the branches are paired over families. The
+      -- dispatch (step V7, W1) is on whether the scrutinee's family depends on the fuel.
       let s := eargs[2]!
-      let some ts ← fuelFree gen (0 :: path) s τ |
-        refuse m!"a case at {toString path} whose scrutinee recurs:{indentExpr s}\nits target \
-          depends on the fuel; the emitter has stage one only (`CmpF.caseF`), and a recursive \
-          scrutinee is refused by name (step V6, W6)"
       let (tz, tf) ← withLocalDeclD `j (mkConst ``Nat) fun j => do
         let tz ← mkLambdaFVars #[j] (← tgt gen.roots none (1 :: path) eargs[3]! τ j)
         let tf ← withLocalDeclD `p refTy fun p => do
           mkLambdaFVars #[j, p] (← tgt gen.roots none (2 :: path) eargs[4]! (p :: τ) j)
         pure (tz, tf)
+      let X ← rootsUnder gen s (0 :: path)
+      match ← fuelFree gen (0 :: path) s τ with
+      | none =>
+        -- Step V7.1 (W1, W2): the scrutinee's family depends on the fuel: stage two,
+        -- `CaseRec.CmpF.caseRec`, with each premise generated and named on failure (W3).
+        let TS ← withLocalDeclD `j (mkConst ``Nat) fun j => do
+          mkLambdaFVars #[j] (← tgt gen.roots none (0 :: path) s τ j)
+        let gs ← applyRule log g ``Cleap.Bridge.CaseRec.CmpF.caseRec
+          [(`X, X), (`TS, TS), (`TZ, tz), (`TF, tf)]
+        let premise (h : Name) (what : String) (act : MVarId → MetaM Unit) : MetaM Unit := do
+          let pg ← argGoal gs h
+          try act pg catch ex =>
+            refuse m!"a case at {toString path} whose scrutinee recurs:{indentExpr s}\n\
+              the premise `{h}` of `CmpF.caseRec` ({what}) can't be discharged: {ex.toMessageData}"
+        premise `hs "completeness of the scrutinee's family" (emitCmpF gen (0 :: path))
+        premise `hsm "refinement of the scrutinee's family" (solveSide log)
+        premise `hts "uniform support of the scrutinee's family" (solveSide log)
+        premise `hz "completeness of the zero branch" (emitCmpF gen (1 :: path))
+        premise `hzm "refinement of the zero branch" (solveSide log)
+        premise `hf "completeness of the successor branch at each predecessor" fun hf => do
+          let (_, hf) ← hf.intro1
+          emitCmpF gen (2 :: path) hf
+        premise `hfm "monotonicity of the successor branch in fuel and predecessor"
+          (solveSide log)
+        return
+      | some ts =>
+      -- W1: the scrutinee's family doesn't depend on the fuel: stage one, `CmpF.caseF`, which
+      -- asks less of the successor branch.
       let gs ← applyRule log g ``Cleap.Bridge.CaseRec.CmpF.caseF
-        [(`X, ← rootsUnder gen s (0 :: path)), (`ts, ts), (`TZ, tz), (`TF, tf)]
+        [(`X, X), (`ts, ts), (`TZ, tz), (`TF, tf)]
       emitCmp gen (0 :: path) 0 (← argGoal gs `hs)
       solveSide log (← argGoal gs `hts)
       emitCmpF gen (1 :: path) (← argGoal gs `hz)

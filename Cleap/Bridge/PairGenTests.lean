@@ -215,7 +215,7 @@ error: source%: the recursive call must be on the predecessor, with the other pa
   | .succ x, y, z => N.succ (add3 x y z)
 @[logic] def add3Q : N := let a : N := free; add3 a a a
 /--
-error: #logic_pairing: `Cleap.Bridge.PairGenTests.add3.L` is not a generated recursion with one fixed parameter (V4 covers exactly one), nor a case on one number whose branches are `Unit → N.L` and `N.L → N.L` (a match Lean compiles into more alternatives, or a successor branch that ignores its predecessor, is outside V4's case table)
+error: #logic_pairing: `Cleap.Bridge.PairGenTests.add3.L` is not a generated recursion with at most one fixed parameter (two or more are outside the table, step V7 W8), nor a case on one number whose branches are `Unit → N.L` and `N.L → N.L` (a match Lean compiles into more alternatives, or a successor branch that ignores its predecessor, is outside V4's case table)
 -/
 #guard_msgs in
 #logic_pairing add3Q
@@ -497,7 +497,7 @@ branch that ignores its predecessor: matcher shapes outside the case table (`IsC
     | .zero => N.zero
     | .succ q => q
 /--
-error: #logic_pairing: `Cleap.Bridge.PairGenTests.caseFlat.M1.L` is not a generated recursion with one fixed parameter (V4 covers exactly one), nor a case on one number whose branches are `Unit → N.L` and `N.L → N.L` (a match Lean compiles into more alternatives, or a successor branch that ignores its predecessor, is outside V4's case table)
+error: #logic_pairing: `Cleap.Bridge.PairGenTests.caseFlat.M1.L` is not a generated recursion with at most one fixed parameter (two or more are outside the table, step V7 W8), nor a case on one number whose branches are `Unit → N.L` and `N.L → N.L` (a match Lean compiles into more alternatives, or a successor branch that ignores its predecessor, is outside V4's case table)
 -/
 #guard_msgs in
 #logic_pairing caseFlat

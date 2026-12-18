@@ -66,12 +66,12 @@ info: #logic_derive_claims Cleap.Bridge.PairGenTests.caseRec at Cleap.Bridge.def
 #guard_msgs in
 #logic_derive_claims caseRec
 
-/-! ## M3: a recursive scrutinee is refused by name -/
+/-! ## M3: a recursive scrutinee, refused by name until step V7; generated since (`CmpF.caseRec`) -/
 
 /--
-error: #logic_pairing: a case at [1] whose scrutinee recurs:
-  (Source.Tm.var Source.Var.here).recNat (Source.Tm.var Source.Var.here) (Source.Tm.var Source.Var.here).succ
-its target depends on the fuel; the emitter has stage one only (`CmpF.caseF`), and a recursive scrutinee is refused by name (step V6, W6)
+info: Cleap.Bridge.CaseRecTests.caseHaz.cmpF: 22 rule applications: Cleap.Bridge.PairGenRules.CmpF.letC ×1, Cleap.Bridge.PairCompleteF.Cmp.toF ×5, Cleap.Bridge.PairComplete.Cmp.free ×1, Cleap.Bridge.PairComplete.Supp.hole ×1, Cleap.Bridge.CaseRec.CmpF.caseRec ×1, Cleap.Bridge.PairRec.CmpF.recNat ×1, Cleap.Bridge.PairComplete.Cmp.var ×4, Cleap.Bridge.PairRecGen.CmpF.succ ×1, Cleap.Bridge.PairComplete.Supp.succ ×2, KicsLean.N.L.Approx.succ ×2, Cleap.Bridge.PairGenRules.recL_mono_all ×1, Cleap.Bridge.PairRec.Supp.recL ×1, Cleap.Bridge.PairComplete.Cmp.nzero ×1
+Cleap.Bridge.CaseRecTests.caseHaz.snd: 10 rule applications: Cleap.Bridge.PairSound.Snd.let_ ×1, Cleap.Bridge.PairSound.Snd.free ×1, Cleap.Bridge.PairSound.Snd.case ×1, Cleap.Bridge.PairRec.Snd.recNat ×1, Cleap.Bridge.PairSound.Snd.var ×4, Cleap.Bridge.PairSound.Snd.succ ×1, Cleap.Bridge.PairSound.Snd.nzero ×1
+reference forms: [Cleap.Tests.Constraints.add.toRef_rec, Cleap.Bridge.CaseRecTests.caseHaz.M1.toRef_case]
 -/
 #guard_msgs in
 #logic_pairing caseHaz
