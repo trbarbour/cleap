@@ -553,7 +553,7 @@ theorem letChoiceM_unpaired : ¬ AtomPaired.SourceLevelA letChoiceM.ctx (source%
 /-- info: 'Cleap.Bridge.AtomPairedGen.letChoiceM_unpaired' depends on axioms: [propext] -/
 #guard_msgs in #print axioms letChoiceM_unpaired
 
-/-- info: audit: 253 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 252 none, 1 propext + Quot.sound; 665 generated proofs, structural, executable, profiles: 244 none, 421 propext + Quot.sound -/
+/-- info: audit: 253 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 252 none, 1 propext + Quot.sound; 666 generated proofs, structural, executable, profiles: 245 none, 421 propext + Quot.sound -/
 #guard_msgs in
 #audit_generated
 

@@ -1102,6 +1102,22 @@ Complete; `doc/reports/REPORT-B3.md`.
 | B3.2: `t6` certified and covered (M1, M2); `e12` certified and its plain answer covered (M3) | D41, Q26 | `t6_certified`, `t6_covered`, `t6View`, `enc_ofVal` (`Cleap/Bridge/T6Run.lean`); `e12_cert`, `e12_plain_covered` (`Cleap/Bridge/ClaimsTests.lean`) |
 | B3.3: no candidate of `t6` at `(2, 0)`, at any index of any schedule (M4) | Q26, L17 | `t6_not_covered_20` |
 | B3.4: one constructor of the typing statement, the independent check against the program, the diagnostic and registration agreeing (M5, W7) | D39, L20 | `fixedTypedStmt`, `typingSource` (`Cleap/Meta/Typing.lean`), `typedStmtOfProgram`, `requireTypedCtx`; `Cleap/Bridge/ClaimsTypingTests.lean` |
+
+## 59. Step P3 (TASK-P3.md): the product owner's order and bound; the observation of a pair result
+
+Complete; `doc/reports/REPORT-P3.md`.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| P3.1: the order on pairs in the owner, generic in the field orders; preorder, `cut` least, the constructor and narrowing monotone (I1) | F1, F2, D42, L16 | `Prod.L.Approx`, `Approx.refl`, `Approx.trans`, `cut_le`, `mk_le`, `le_refl`, `narrow_mono`, `instMonoTarget` (`Cleap/Std/Prod.lean`) |
+| P3.1: the monotonicity walk accepts a pair of connected types as scrutinee, argument and continuation argument; groups of match sites on two scrutinee types proved in batches (REPORT-P3 F2) | F2, L16 | `isOrderedPair`, `withMonoArgs`, `evidenceGroup` (`Cleap/Meta/Evidence.lean`) |
+| P3.2: the bound on pairs in the owner; narrowing has one alternative (I2) | F3, Q20 | `Prod.L.AW`, `AW.mono`, `instAltShape`, `mk_aw`, `hole_aw`, `narrow_aw_one`, `narrow_aw` (`Cleap/Std/Prod.lean`) |
+| P3.2: the bound walk accepts pairs; a pair-valued result refused naming P3.4 (X1, X4) | F3, F4, Q24 | `isBoundedPair`, `hasAlts`, `altsGroup`, `emitAlts` (`Cleap/Meta/Alts.lean`) |
+| P3.3: `=:=` on `Bool.L` monotone; the Boolean reference names it (REPORT-P3 F1, Fable's ruling) | L16 | `KicsLean.Bool.L.unify_mono` (`KicsLean/BoolUnifyMono.lean`); `refShapes` (`Cleap/Meta/Connect.lean`); `bitLinked` |
+| P3.3: a free pair root iterates and runs: `q.R`, `q.alts`, exactness and instances, the run theorem with generated premises (I3, I4, X2) | Q24, L14, L19 | `Cleap/Bridge/PairIterates.lean` |
+| P3.3: the diamond with the new tables (X3) | D42, O3 | `pairLe`, `pairAW` (`ProdLegA.lean`); `ProdDiamond.lean` |
+| P3.4: the observation of a pair result at the source (I5) | F5, F6, D41, L17 | `Cleap/Source/PairObs.lean` |
+| P3.4: the joint instance lemma, fields realisable apart, exposure order (I6, I7, X6) | F5, F7, F8, D41 | `Cleap/Std/ProdJoint.lean` |
 | The new modules on the migration list | L13, A1 V6 | `scripts/check-classical.sh` |
 
 ## 60. Step K3 (TASK-K3.md): a checked interval closer for the reference solver

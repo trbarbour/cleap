@@ -44,6 +44,18 @@ def altsLemmasOf? (env : Environment) (ty : Expr) : Option (Array Name) :=
     | none => none
   | _ => none
 
+/-- `ty` is a pair of types with bound lemmas, and the product owner's bound exists (step P3.2,
+`Cleap.Std.Prod`). A pair is bounded as a scrutinee, an argument or a continuation argument,
+never as a result (Q24). -/
+def isBoundedPair (env : Environment) (ty : Expr) : Bool :=
+  ty.isAppOfArity `Prod.L 2 && env.contains `Prod.L.AW &&
+    (altsLemmasOf? env ty.appFn!.appArg!).isSome && (altsLemmasOf? env ty.appArg!).isSome
+
+/-- A type whose values get a bound hypothesis: a connected type with bound lemmas, or a pair of
+them. -/
+def hasAlts (env : Environment) (ty : Expr) : Bool :=
+  (altsLemmasOf? env ty).isSome || isBoundedPair env ty
+
 /-- `AltShape.AW 2 t`. -/
 def awExpr (t : Expr) : MetaM Expr :=
   mkAppOptM ``KicsLean.AltShape.AW #[none, none, none, mkNatLit altsBound, t]
@@ -54,7 +66,7 @@ def awExpr (t : Expr) : MetaM Expr :=
 def argAW (env : Environment) (x : Expr) : MetaM (Option Expr) := do
   let ty ← normArgTy (← inferType x)
   if isPlainArg ty then return none
-  if (altsLemmasOf? env ty).isSome then return some (← awExpr x)
+  if hasAlts env ty then return some (← awExpr x)
   unless ty.isForall do throwError "alternatives: type `{ty}` has no bound lemmas"
   forallTelescopeReducing ty fun as r => do
     let r ← whnf r
@@ -65,7 +77,7 @@ def argAW (env : Environment) (x : Expr) : MetaM (Option Expr) := do
         let a := as[i]
         let aty ← normArgTy (← inferType a)
         if isPlainArg aty then go (i + 1) bs
-        else if (altsLemmasOf? env aty).isSome then
+        else if hasAlts env aty then
           withLocalDeclD (Name.mkSimple s!"ha{i}") (← awExpr a) fun ha => go (i + 1) (bs.push ha)
         else throwError "alternatives: continuation argument type `{aty}` has no bound lemmas"
       else mkForallFVars (as ++ bs) (← awExpr (mkAppN x as))
@@ -103,6 +115,9 @@ def altsLemmaIdents (env : Environment) : Array Ident := Id.run do
     mkCIdent ``KicsLean.linAtom_aw, mkCIdent ``KicsLean.OpsAW.nil, mkCIdent ``KicsLean.OpsAW.cons]
   for (_, ls) in (altsLemmasExt.getState env).toList do
     out := out ++ ls.map mkCIdent
+  -- The product owner's bound (step P3.2).
+  for n in [`Prod.L.mk_aw, `Prod.L.hole_aw, `Prod.L.narrow_aw] do
+    if env.contains n then out := out.push (mkCIdent n)
   return out
 
 /-- The bound proofs of the lifted functions that `n`'s value calls. -/
@@ -125,6 +140,8 @@ def altsGroup (units : Array Name) : CommandElabM Unit := do
   for g in gNames do callees := callees ++ altsCallees env g lNames
   let lemmas := altsLemmaIdents env ++ callees
   let awOf : Expr → Expr → MetaM Expr := fun scrTy x => do
+    if isBoundedPair env scrTy then
+      return ← mkAppM `Prod.L.AW #[mkNatLit altsBound, x]
     let some _ := altsLemmasOf? env scrTy
       | throwError "alternatives: scrutinee type `{scrTy}` has no bound lemmas"
     let .const L [] := scrTy.consumeMData | throwError "alternatives: unexpected scrutinee type"
@@ -275,6 +292,15 @@ def emitAlts (lift : Name) : CommandElabM Unit := do
       tys.size == 1 && tys[0]!.isConstOf ``Nat, xs.size == 2)
   unless isQuery do
     record "the bound is generated for queries (fuel and supply only)"; return
+  -- A pair-valued result (step P3.2): a pair is bounded as a scrutinee or an argument only; the
+  -- run theorems need a meaning of the result that pairs don't have yet (P3.4, F8).
+  let res ← liftTermElabM <| forallTelescopeReducing ty fun _ r => whnf r
+  unless (altsLemmasOf? env res).isSome do
+    if res.isAppOf `Prod.L then
+      record "a pair-valued result: the bound is generated for results with a meaning; a pair result has its observation specified (doc/TASK-P3.md P3.4) but no instances for `Prod.L`"
+    else
+      record s!"result type `{res}` has no bound lemmas"
+    return
   if let some v := env.find? lift |>.bind (·.value?) then
     for c in v.getUsedConstants do
       if (altsExt.getState env).contains c then continue
