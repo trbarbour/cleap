@@ -4,6 +4,8 @@ import Cleap.Meta.Capability
 import Cleap.Meta.CountGate
 import Cleap.Std.Prod
 import Cleap.Std.ProdJoint
+import Cleap.Std.ProdStep
+import Cleap.Std.ProdModel
 
 /-!
 # Cleap: the generator, first version (doc/TASK-3y.md)
@@ -28,6 +30,8 @@ Modules (the split REPORT-3x section 5 recommends):
 * `Cleap.Std.Prod`: the one owner of the product lift `Prod.L` and its typing table (step P2.1),
   order and bound (step P3).
 * `Cleap.Std.ProdJoint`: what an instance of a pair is, on hand-built products (step P3.4).
+* `Cleap.Std.ProdStep`, `Cleap.Std.ProdModel`: a pair's obligations of `Completes`, as theorems
+  beside the class: one step of simulation and the common model (step P4).
 
 The tests are in `Cleap/Tests/`; `lake build` builds them through `CleapTests`.
 -/

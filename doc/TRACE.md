@@ -1201,3 +1201,57 @@ Three were confirmed by reading `Cleap/Bridge/Statement.lean`: the combined coro
 | D42 owner | The owner holds the lift | Order and bound tables have one identity too | **Retain**, extended: tables with the owner, and one registry |
 | D32 scope | The proof's head names what is claimed | An opaque wrapper proves the same statement | **Revise:** from the checked type |
 | D41 alias-free derivation | Enough for the queries at hand | Every unifying query is declined | **Retain** as the special case; Q27 opened |
+
+## 64. Step K4 (TASK-K4.md): the interval closer refines the box step; extrema; the default
+
+Complete (K4.1 to K4.4; optional K4.5 not done); `doc/reports/REPORT-K4.md`. The default schedule is `refSchedule intervalCloser`; the schedule with no closer is the named control.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| K4.1: A1, crossing unit bounds make the box step answer unknown at every radius | D40, L3 | `Crossing`, `boxStep_unknown_of_crossing`, `boxStep_unknown_of_intervalCloser`, `upperOf_of_upperB`, `lowerOf_of_lowerB` (`KicsLean/IntervalRefine.lean`) |
+| K4.1: A2, the local refinement (equal credit, leaves related position by position) | D40, L3, L19 | `solveW_interval_refines`; generic `solveW_refines` over `StepRef`; `stepRef_of_crossing` |
+| K4.1: A3, the first model and its position kept | D40, L19 | `interval_first_model`, `interval_first_model_index`, `interval_solve_first_model` |
+| K4.1: S1, the brute-force comparison as a regression | L3, L24 | `s1Summary` (34,725 runs), `refinesB_sound` (`Cleap/Tests/IntervalRefine.lean`) |
+| K4.2: the extremal closer, one pass with a per-column table | D40, L24 | `extremalCloser`, `xGo`, `XTable`, `xVisits`, `xVisits_le` (`KicsLean/ExtremalCloser.lean`) |
+| K4.2: A4, equal existence of an accepted closure; equal runs | D40 | `extremal_iff_interval`, `extremalCloser_eq_none_iff`, `intervalCloser_eq_none_iff`, `solveW_extremal_eq_interval`, `solveW_closer_eq` |
+| K4.2: S2, K3's controls with the extremal closer; S3, the cost counted | D40, L24 | `s2_*`, S3 `#guard`s (`Cleap/Tests/IntervalRefine.lean`) |
+| K4.3: A5, refutation progress relative to a class closed under adding atoms | D40, L19 | `RefProgress`, `refProgress_crossing_extremal`, `refProgress_crossing_interval`, `Crossing.mono`, `crossing_cons` |
+| K4.4: A6, the route over any closer; the default moved; the named control | D40, L8, L19, L22 | `covered_of_cmpF` (`Cleap/Bridge/S5Guard.lean`), `defaultSchedule`, `noCloserSchedule`, `defaultSchedule_eq` (`Cleap/Bridge/Statement.lean`); the registered statements `t6_covered`, `e12_plain_covered`, `gq_covered`, `call5_covered`, `call6_covered`, `call6U_covered`, `predQ_covered` |
+| K4.4: S4, records name their schedule; the default pinned | L22 | unchanged record pins; `default_is_interval`, `#print` pins (`Cleap/Tests/K7Rounds.lean`) |
+| K4.4: S5, K7 at the default and the control | D40, L19 | `k7_default_covered`, `k7_control_never`, `k7_extremal_exhaustive` |
+| K4.4: S6, no witnessed label lost on the rows of C3b | D40, L3 | `s6_radius4`, `s6_radius2` |
+
+## 65. Step P4 (TASK-P4.md): a pair result, one step of simulation and a common model
+
+Complete (P4.0 to P4.3); `doc/reports/REPORT-P4.md`. The pair's obligations of `Completes` as theorems beside the class; no instance for `Prod.L`.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| P4.0: the hazard, a number hole and a pair hole at one root, a value of the probe with no joint instance (B1) | Q24, D28, L14 | `no_common`, `raw_probe`, `raw_fields`, `raw_no_joint` (`Cleap/Tests/ProdP4.lean`) |
+| P4.0: fields guarded by `x = 0` and `x = 1`: no probe value under any well-scoped map, no step to a value (B6) | Q24, D41 | `apart_never_value`, `apart_no_step` |
+| P4.1: the probe and children equations of a pair, five outcomes of the left field (B2) | Q24, L24 | `probe_mk`, `probe_mk_value`, `probe_mk_fail`, `probe_mk_cut`, `probe_mk_need`, `probe_mk_assume`, `children_mk`, `children_mk_value`, `children_mk_left` (`Cleap/Std/ProdStep.lean`); `b2_*` |
+| P4.1: one step of simulation at one map, the meaning unchanged (B3); W2 at an argument hole | Q24, L17, L24 | `Good`, `HoleComplete`, `holeComplete_N`, `holeComplete_Bool`, `hole_value`, `simulate`, `one_step`; `b3_N`, `twoCoins_step`, `twoCoins_second` |
+| P4.1: `(zero, failed)`: no total instance; the selected left field gives `zero` (E3) | D41, D20, Q24 | `e3_no_instance`, `e3_probe`, `e3_first` |
+| P4.2: the common model `smodel Γ D` for a typed pair under a compatible map (B4) | Q24, D28, L14, L17 | `ValTY`, `probe_ok`, `probe_value`, `decodePair_wellTyped`, `sem_value`, `common_model`, `common_model_mk` (`Cleap/Std/ProdModel.lean`); `b4_xy`, `b4_Dx` |
+| P4.2: a shaped default for a fresh pair hole, and sharing on the diagonal (B5) | Q24, D28 | `b5_shaped`, `b5_untyped_fails`, `b5_diagonal`, `b5_shared` |
+| P4.2: the hazard rejected by typing in both contexts, and through an alias by compatibility (E1) | Q24, D28, D39 | `e1_untyped`, `e1_num`, `e1_pair`, `e1_alias_ws`, `e1_alias_probe`, `e1_alias_typed`, `e1_alias_incompatible`, `e1_alias_no_joint` |
+| P4.2: a binary constructor for a number hole fails compatibility (E2) | D28, Q24 | `e2` |
+| P3's I6, I7 unchanged (E4) | D41 | `ProdP4.lean` §E4 |
+| P4.3: the recommendation, a typed variant of `has_instance`, untyped `simulate` at a scope | Q24, D41, D42 | `doc/reports/REPORT-P4.md` F2, F3, §3 |
+| The diamond's count leaves out equation lemmas Lean realizes downstream | D42, O3 | `realizedEqn` (`Cleap/Bridge/ProdDiamond.lean`) |
+
+## 66. Step S6 (TASK-S6.md): posting through an alias, the prototype
+
+Complete (S6.0–S6.4); `doc/reports/REPORT-S6.md`. Nothing of the search, the store or the legality walk changed in place; the alias-aware forms are beside them (X7).
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| S6.0: the seven cases as the present search behaves | Q27, L19 | `today_M1`, `today_M2`, `today_M3`, `today_M5`, `today_M6`, `today_M7`, `today_store_M1` (`KicsLean/AliasMatrix.lean`) |
+| S6.1 (X1, R1): the representative is `canon`; it ends, keeps the type code, and keeps the value of a reachable ID | Q27, L14 | `canon_ends`, `canon_typeCode`, `canon_value`; `canon_value_dead` (the premise is needed) (`KicsLean/AliasBranch.lean`) |
+| S6.2 (X2, R2): admission is G9's reachability, read through the parent's representative | Q27, D37, L17 | `LinAtom.refsOKA`, `refsOKA_spec`, `refsOKA_reads`, `Branch.ValidA.reads` |
+| S6.2 (R3): alias-aware validity and its preservation by the children | D37, L19 | `Branch.ValidA`, `ValidA.post`, `ValidA.extend`, `bchildrenA`, `bchildrenA_valid` |
+| X7: agreement with the present forms on alias-free maps | D37, D36 | `refsOKA_eq_refsOK`, `validA_iff_valid`, `bchildrenA_eq`, `refusedPA_eq`, `refusalOfA_eq`, `brecordA_eq`, `exactStoreA_noAlias`; `Valid.toA`, `refusedPA_le` |
+| S6.3 (X3, X4, R4): raw log, canonized at store construction; the store exists, is sound and complete | D36, L14 | `AtomLog.canonize`, `exactStoreA`, `Branch.ValidA.canonize`, `exactStoreA_of_validA`, `exactStoreA_sound`, `exactStoreA_complete`, `exactStoreA_law` |
+| S6.3 (R5): stability under later aliases; certificate replay | D36, L19 | `AtomLog.canonize_extends`, `allTrue_canonize_stable`, `Branch.ValidA.stable`, `leafLabelA`, `leafLabelA_none` |
+| S6.4 (X6, R6): the matrix as represented assignments or refusals, whole rounds of the present and the prototype search | Q27, L19 | `Represented`, `M1`, `M1_valid`, `M1_store`, `M2_admitted`, `M2_holds_iff`, `M2`, `M3`, `M4`, `M5`, `M6`, `M7`; `bbfsA` |
+| The new modules on the migration list | L13, A1 V6 | `scripts/check-classical.sh` |
