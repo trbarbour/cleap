@@ -1745,16 +1745,25 @@ def assembleCorrect (q : Name) (sch? : Option Name := none)
     | .ok a => return a
     | .error why => fail why
   | .spec e v =>
-    -- The request names its specification and view; the type is theirs whatever is imported.
-    let isReader ← (do let (er, _) ← readSourceOf q; isDefEq e er) <|> pure false
-    let r := if isReader then rd else (sp.getD rd)
-    match r with
-    | .ok (pf, ty, _, _) =>
-      let tArgs := ty.getAppArgs
-      unless (← isDefEq tArgs[tArgs.size - 3]! e) && (← isDefEq tArgs[tArgs.size - 2]! v) do
-        fail m!"the registered claims are of the specification{indentExpr tArgs[tArgs.size - 3]!}\nread by{indentExpr tArgs[tArgs.size - 2]!}\nnot of the requested ones"
-      return { proof := pf, type := ty, reader := isReader, lacks := #[], schedule := sched, consts := consts pf }
-    | .error why => fail why
+    -- The request names its specification and view; the type is theirs whatever is imported. The
+    -- route is chosen by both: a supplied specification may be the reader's term read by another
+    -- view (Codex on PR 167).
+    let isReaderTerm ← (do let (er, _) ← readSourceOf q; isDefEq e er) <|> pure false
+    let routes := (if isReaderTerm then #[(rd, true)] else #[]) ++
+      (match sp with | some r => #[(r, false)] | none => #[]) ++
+      (if isReaderTerm then #[] else #[(rd, true)])
+    let mut why? : Option MessageData := none
+    for (r, isRd) in routes do
+      match r with
+      | .ok (pf, ty, _, _) =>
+        let tArgs := ty.getAppArgs
+        if (← isDefEq tArgs[tArgs.size - 3]! e) && (← isDefEq tArgs[tArgs.size - 2]! v) then
+          return { proof := pf, type := ty, reader := isRd, lacks := #[], schedule := sched,
+                   consts := consts pf }
+        if why?.isNone then
+          why? := some m!"the registered claims are of the specification{indentExpr tArgs[tArgs.size - 3]!}\nread by{indentExpr tArgs[tArgs.size - 2]!}\nnot of the requested ones"
+      | .error w => if why?.isNone then why? := some w
+    fail (why?.getD m!"no claims are registered")
   | .strongest =>
     match ← readerResult with
     | .ok a => return a

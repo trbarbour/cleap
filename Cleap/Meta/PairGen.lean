@@ -906,6 +906,11 @@ def checkReuse (name : Name) (stmt : Term) (key? : Option Name) : Elab.TermElabM
   unless ← withReducible (isDefEq old ty) do
     throwError m!"#logic_derive_claims: `{name}` was derived for another statement{indentExpr old}\nthan the one the evidence now gives{indentExpr ty}\nso it is not reused (Y4 of doc/TASK-B6.md)"
   if let some key := key? then
+    -- Two independent imports may each fill the slot; `slotFind` then picks one by import order,
+    -- so a match alone is not the active registration. Refuse while any slot of `q` is in conflict,
+    -- as inspection and assembly do (Codex on PR 167).
+    try Cleap.Meta.checkSlots name.getPrefix
+    catch e => throwError m!"#logic_derive_claims: `{name}` is not reused while a slot of `{name.getPrefix}` is in conflict: {e.toMessageData}"
     match Cleap.Meta.slotFind env key with
     | some t =>
       unless t == name do
