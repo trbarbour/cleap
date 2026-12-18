@@ -149,15 +149,6 @@ class KeyShape (L : Type) [NonDet L] where
   posts_cut : ∀ (σ : Valuation), posts σ (NonDet.cut : L) = []
   posts_hole : ∀ (σ : Valuation) (i : ID), posts σ (NonDet.hole i : L) = []
 
-/-- The posts of a Boolean term on the σ-path (as `N.L.posts`). -/
-def Bool.L.posts (σ : Valuation) : Bool.L → List (ID × LinAtom)
-  | .choice i ars alts => match choose σ i ars with
-    | some k => posts σ (alts k)
-    | none => []
-  | .guard _ (.bind _) x => posts σ x
-  | .guard g (.atom a) x => (g, a) :: (if a.truth σ then posts σ x else [])
-  | _ => []
-
 instance : KeyShape N.L where
   posts := N.L.posts
   posts_choice σ i ars alts := by
@@ -499,9 +490,9 @@ theorem ensure.G_posts {x : L} {k : Bool.L → L}
     intro e he
     simp only [ensure.G, KeyShape.posts_choice] at he
     simp only [Bool.L.posts]
-    split at he
-    · rename_i q _; exact ih q e he
-    · nomatch he
+    cases hc : choose σ i ars with
+    | none => rw [hc] at he; nomatch he
+    | some q => rw [hc] at he; exact ih q e he
   | fail => intro e he; simp [ensure.G, KeyShape.posts_fail] at he
   | hole i =>
     intro e he

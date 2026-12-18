@@ -18,6 +18,9 @@ consistency in a frame and a region (`KicsLean.KeyS`, `KicsLean/KeyShape.lean`).
 * **C4**: `c4` lifts a choice out of an atom's operand: its two alternatives post two payloads
   under one key, so `KeysOK` over all guards is false (`c4_not_keysOK`), and the pathwise theorem
   holds (`c4.keyCons`): on a path only one alternative is taken.
+* **C5**: `DemandBound` by transport is emitted for every connected type (`T.L.instDemandBound`),
+  over the number reference's and the new Boolean reference's instance; `bq` (Boolean-valued)
+  gets `keyCons` through it.
 * **V2**: the generated rule on the hand terms of S4: K8 (a reused key, same payload) has a proof
   (`k8_keyCons'`, by `keycons`); K9 (the clash) has none, and the tactic names the key and the
   two payloads.
@@ -53,6 +56,18 @@ open KicsLean
 example : ∀ (n : Nat) (σ : Valuation),
     KeyCons (β := Cleap.Tests.N) σ (Cleap.Bridge.LetFuelCall.call5.L n Supply.root) :=
   Cleap.Bridge.LetFuelCall.call5.keyCons
+
+/-! ## C5: `DemandBound` emitted, for numbers and Booleans -/
+
+example : DemandBound Cleap.Tests.N.L (β := Cleap.Tests.N) := inferInstance
+example : DemandBound _root_.Bool.L (β := Bool) := inferInstance
+example : DemandBound KicsLean.Bool.L (β := Bool) := inferInstance
+
+/-- A Boolean query with an atom: its key premise is generated through the Boolean instance. -/
+@[logic] def bq : Bool := let x : Cleap.Tests.N := free; atom!(x ≤ 1) &> true
+
+/-- info: bq: keys: bq.L.keys; key consistency: bq.keyCons -/
+#guard_msgs in #logic_keys bq
 
 /-! ## C4: `KeysOK` false, the pathwise theorem true -/
 

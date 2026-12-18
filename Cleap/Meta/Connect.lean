@@ -829,11 +829,11 @@ def connectKeys (t L : Name) (r : RefShape) (lifted : List (Name × Nat)) :
         KicsLean.KeyS σ K U ($(id `narrow) i k) := by
       rw [$(id `narrow_eq):ident]
       exact $(mkCIdent (r.ref ++ `narrow_keys)) fun x hx => hk _ ($(id `ofRef_keys) hx)))
-    -- The derivation's demand bound, by transport (step S5.3, C5): posts are the reference's.
-    if r.ref == ``KicsLean.N.L then
-      elabCommand (← `(command| instance $(mkIdent (n `instDemandBound)):ident :
-          KicsLean.DemandBound $LT (β := $(mkCIdent t)) :=
-        KicsLean.DemandBound.ofRef $(id `toRef) $(id `ofRef) (fun _ _ => rfl) id))
+    -- The derivation's demand bound, by transport (step S5.3, C5): posts are the reference's
+    -- (numbers and Booleans).
+    elabCommand (← `(command| instance $(mkIdent (n `instDemandBound)):ident :
+        KicsLean.DemandBound $LT (β := $(mkCIdent t)) :=
+      KicsLean.DemandBound.ofRef $(id `toRef) $(id `ofRef) (fun _ _ => rfl) id))
     let mut lemmas : Array Name := #[n `toRef_keys, n `ofRef_keys, n `unify_keys, n `hole_keys,
       n `narrow_keys]
     for (lc, k) in lifted do
@@ -858,9 +858,7 @@ def connectKeys (t L : Name) (r : RefShape) (lifted : List (Name × Nat)) :
       else throwError "key consistency: constructor `{lc}` has {k} arguments"
     let errors := (← get).messages.toList.filter (·.severity == .error) |>.length
     if errors > errors0 then throwError "the key-consistency lemmas did not elaborate"
-    let insts := if r.ref == ``KicsLean.N.L then #[n `instKeyShape, n `instDemandBound]
-      else #[n `instKeyShape]
-    recordGeneratedProofs (insts ++ lemmas)
+    recordGeneratedProofs (#[n `instKeyShape, n `instDemandBound] ++ lemmas)
     return lemmas
   catch _ =>
     setEnv env0
