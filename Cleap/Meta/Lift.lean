@@ -1,6 +1,7 @@
 import Cleap.Meta.Plan
 import Cleap.Meta.Goodness
 import Cleap.Meta.Typing
+import Cleap.Meta.Alts
 import Cleap.Meta.Admissible
 import Cleap.Meta.Audit
 
@@ -1280,6 +1281,12 @@ def liftGroup (src : Name) : CommandElabM Bool := do
   match st.mainGroup?, lifts[0]? with
   | none, some l => emitTyping l
   | some g, _ => emitTypedGroup g
+  | _, none => pure ()
+  -- The bound on alternatives (step S4, A3), in the same order; independent of the rest (K11).
+  for g in st.siteGroups.reverse do emitAltsGroup g
+  match st.mainGroup?, lifts[0]? with
+  | none, some l => emitAlts l
+  | some g, _ => emitAltsGroup g
   | _, none => pure ()
   return true
 

@@ -19,17 +19,8 @@ open Cleap.Tests (N)
 open KicsLean
 namespace Cleap.Bridge.ReadingTests
 @[logic] def gq : N := let x : N := free; atom!(x + 1 ≤ 0) &> x
-theorem gq.typed : ∀ n, TermTyping.Typed gq.ctx (gq.L n Supply.root) := fun n => by
-  unfold gq.L
-  apply ensure.L_typed
-  · show KicsLean.Bool.L.Typed _ (_root_.Bool.L.ofRef _).toRef
-    simp only [_root_.Bool.L.toRef_ofRef]
-    apply linAtom_typed
-    intro p hp
-    simp only [List.mem_singleton] at hp
-    subst hp
-    exact TermTyping.hole_typed (α := KicsLean.N.L) (Γ := gq.ctx) (i := Cleap.Supply.idAt 0 Supply.root) rfl
-  · exact TermTyping.hole_typed rfl
+-- `gq.typed` is generated since step S4 (A4: `linAtom_typed'` behind the lifted wrapper); the
+-- hand-written proof it replaces stays as `RunGenerated.z7_typed`.
 open Cleap.Bridge Cleap.Bridge.AtomPairedGen PVal PairSound PairComplete PairCompleteF
 theorem gq_snd (n : Nat) (σ : Valuation) :
     Snd σ .nil (source% gq) (gq.L n s₀).toRef := by

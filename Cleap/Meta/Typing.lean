@@ -52,7 +52,9 @@ def typedLemmaIdents (env : Environment) : Array Ident := Id.run do
     mkCIdent ``KicsLean.ensure.L_typed, mkCIdent ``Cleap.choice2_typed,
     mkCIdent ``KicsLean.choiceOK_branch, mkCIdent ``KicsLean.TermTyping.hole_typed,
     mkCIdent ``KicsLean.TypedShape.fail_typed, mkCIdent ``KicsLean.TypedShape.cut_typed,
-    mkCIdent ``KicsLean.TypedShape.choice_typed, mkCIdent ``KicsLean.TypedShape.guard_typed]
+    mkCIdent ``KicsLean.TypedShape.choice_typed, mkCIdent ``KicsLean.TypedShape.guard_typed,
+    -- `atom!` (step S4, A4): the atom, then its literal operand list.
+    mkCIdent ``Cleap.linAtom_typed', mkCIdent ``Cleap.OpsTyped.nil, mkCIdent ``Cleap.OpsTyped.cons]
   for (_, c) in (connectionExt.getState env).toList do
     out := out ++ c.typedLemmas.map mkCIdent
   for n in prodTableLemmas do

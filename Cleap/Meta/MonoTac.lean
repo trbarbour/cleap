@@ -40,7 +40,7 @@ def keysOf (e : Expr) : MetaM (Array Name) := do
 /-- Which argument of a goal the walk follows. Monotonicity goals `R … a b` follow the left
 side `a` (the second-to-last argument); goodness goals `GoodS Γ t` (step E1.3) follow the
 subject `t` (the last). -/
-inductive Mode | mono | good | typed
+inductive Mode | mono | good | typed | alts
   deriving BEq, Inhabited
 
 /-- The followed argument of a goal (see `Mode`). -/
@@ -50,6 +50,7 @@ def subject? (m : Mode) (e : Expr) : Option Expr :=
   | .mono => if args.size ≥ 2 then some args[args.size - 2]! else none
   | .good => args.back?
   | .typed => args.back?
+  | .alts => args.back?
 
 /-- The left side of a relation `R … a b`: the second-to-last explicit argument. -/
 def lhs? (e : Expr) : Option Expr := subject? .mono e
@@ -209,6 +210,10 @@ elab "cleap_mono " "[" ls:ident,* "]" : tactic => runWalk .mono "cleap_mono" ls.
 /-- `cleap_good [l₁, …]`: the same walk on goodness goals `GoodS Γ t`, following `t`
 (step E1.3). -/
 elab "cleap_good " "[" ls:ident,* "]" : tactic => runWalk .good "cleap_good" ls.getElems
+
+/-- `cleap_alts [l₁, …]`: the same walk on bounds on alternatives `AltShape.AW A t`, following
+`t` (step S4, A3); the side conditions `2 ≤ A` close as fuel conditions do, or from a hypothesis. -/
+elab "cleap_alts " "[" ls:ident,* "]" : tactic => runWalk .alts "cleap_alts" ls.getElems
 
 /-- `cleap_typed [l₁, …]`: the same walk on typing goals `TermTyping.Typed Γ t`, following
 `t` (step N2d); equations (the type code of an ID, a branch site) close by computation. -/
