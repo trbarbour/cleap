@@ -31,7 +31,7 @@ def lg : AtomLog := [(g1, at2 x0), (g2, at2 y0)]
 theorem z1 : lg.cols.length = 2 ∧ (lg.canonize D_M1).cols.length = 1 := by decide
 
 /-- Both posts of Z1 pass admission through representatives. -/
-theorem z1_admitted : (at2 x0).refsOKA S6ctx D_M1 = true ∧ (at2 y0).refsOKA S6ctx D_M1 = true := by
+theorem z1_admitted : (at2 x0).refsOK S6ctx D_M1 = true ∧ (at2 y0).refsOK S6ctx D_M1 = true := by
   decide
 
 /-! ## The terms -/
@@ -63,15 +63,46 @@ def runv (t : N.L) : List (Nat × Nat × Nat × List Int) × List (ID × Refusal
       | .witnessed m => some m
       | .unresolved => none)
 
-/-! ## I1: the matrix before the switch -/
+/-! ## I1 and I2: the matrix before and after the switch
 
-#guard runv tM1 == ([], [(g1, .deadField)], [])
-#guard runv tM2 == ([], [(g1, .deadField)], [])
+I1 was pinned before the switch (S7.0); the rows are kept here as data, and the `#guard`s pin I2,
+the rows after it. Each row is `runv` of the case's term.
+
+| Case | Before the switch (I1) | After the switch (I2) |
+| --- | --- | --- |
+| M1 | no witness; `g1` refused as a dead field | witnessed from index 3, `[0]` |
+| M2 | no witness; `g1` refused as a dead field | witnessed from index 3, `[0]` |
+| M3 | witnessed from index 4, `[0]` | the same |
+| M4 | witnessed from index 3, `[0]` | the same |
+| M5 | no witness; `g1` refused as a dead field | the same |
+| M6 | witnessed from index 4, `[0, 0]` (the raw column `x.0` and the store's private column `y.0`) | witnessed from index 4, `[0]` (one canonical column, `y.0`) |
+| M7 | witnessed at index 5, `[0, 1, 0]` | the same |
+| Z1 | no witness; `g2` (on `y.0`) refused as a dead field | witnessed from index 4, `[0, 0]`: two raw columns read from one canonical column |
+-/
+
+/-- The rows before the switch (I1), as pinned by S7.0. -/
+def beforeSwitch : List (List (Nat × Nat × Nat × List Int) × List (ID × RefusalReason) ×
+    List (Option (List Int))) :=
+  [([], [(g1, .deadField)], []),
+   ([], [(g1, .deadField)], []),
+   ([(4, 16, 1, [0]), (5, 32, 1, [0])], [], [some [0]]),
+   ([(3, 8, 1, [0]), (4, 16, 1, [0]), (5, 32, 1, [0])], [], [some [0]]),
+   ([], [(g1, .deadField)], []),
+   ([(4, 16, 1, [0, 0]), (5, 32, 1, [0, 0])], [], [some [0, 0]]),
+   ([(5, 32, 2, [0, 1, 0])], [], [some [0, 1, 0]]),
+   ([], [(g2, .deadField)], [])]
+
+#guard runv tM1 == ([(3, 8, 1, [0]), (4, 16, 1, [0]), (5, 32, 1, [0])], [], [some [0]])
+#guard runv tM2 == ([(3, 8, 1, [0]), (4, 16, 1, [0]), (5, 32, 1, [0])], [], [some [0]])
 #guard runv tM3 == ([(4, 16, 1, [0]), (5, 32, 1, [0])], [], [some [0]])
 #guard runv tM4 == ([(3, 8, 1, [0]), (4, 16, 1, [0]), (5, 32, 1, [0])], [], [some [0]])
 #guard runv tM5 == ([], [(g1, .deadField)], [])
-#guard runv tM6 == ([(4, 16, 1, [0, 0]), (5, 32, 1, [0, 0])], [], [some [0, 0]])
+#guard runv tM6 == ([(4, 16, 1, [0]), (5, 32, 1, [0])], [], [some [0]])
 #guard runv tM7 == ([(5, 32, 2, [0, 1, 0])], [], [some [0, 1, 0]])
-#guard runv tZ == ([], [(g2, .deadField)], [])
+#guard runv tZ == ([(4, 16, 2, [0, 0]), (5, 32, 2, [0, 0])], [], [some [0, 0]])
+
+-- The rows that changed: M1, M2, M6 and Z1.
+#guard (([tM1, tM2, tM3, tM4, tM5, tM6, tM7, tZ].map runv).zip beforeSwitch).map
+  (fun p => p.1 == p.2) == [false, false, true, true, true, false, true, false]
 
 end KicsLean.S7

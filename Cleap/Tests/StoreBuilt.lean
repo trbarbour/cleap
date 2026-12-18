@@ -73,15 +73,15 @@ theorem k2_valid : k2B.Valid natCtx where
   keys := by decide
 
 /-- **K2.** The store is built (by the theorem, and by evaluation). -/
-theorem k2_store : ∃ E, exactStore natCtx k2B.map k2B.log.cols = some E :=
+theorem k2_store : ∃ E, exactStore natCtx k2B.map k2B.clog.cols = some E :=
   exactStore_of_valid k2_valid
 
 /-- **K2.** The reference solver at radius 2 and fuel 20 leaves it unresolved: one leaf, no model,
 and no refusal for want of a store. (The box enumeration reports an empty interval as unknown, not
 closed; a closer would refute it.) -/
 theorem k2_unresolved :
-    (exactStore natCtx k2B.map k2B.log.cols).map
-      (fun E => (solve (refSolver 2) 20 (E.atoms ++ k2B.log.toAtoms)).map Leaf.isUnresolved) =
+    (exactStore natCtx k2B.map k2B.clog.cols).map
+      (fun E => (solve (refSolver 2) 20 (E.atoms ++ k2B.clog.toAtoms)).map Leaf.isUnresolved) =
       some [true] := by
   decide +kernel
 
@@ -98,7 +98,7 @@ theorem k3_not_valid : ¬ k3B.Valid pairCtx := fun h => by
   cases this
 
 /-- **K3.** No store. -/
-theorem k3_none : (exactStore pairCtx k3B.map k3B.log.cols).isNone = true := by
+theorem k3_none : (exactStore pairCtx k3B.map k3B.clog.cols).isNone = true := by
   decide +kernel
 
 /-- **K3.** In search the post is refused, with its reason, before any store is asked for. -/

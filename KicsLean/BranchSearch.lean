@@ -8,17 +8,20 @@ doc/TASK-C3a.md C3a.2–C3a.4, K7–K12, S1–S4, A1, A2; doc/DESIGN.md D37, D12
 **The search (K7, K11).** `bbfs` is the breadth-first search of `KicsLean.Search` over branches
 instead of maps: a node is a branch, a visit is one `bprobe`. A `need` gives one child per branch
 of the choice, an `assume` the extended map, a `post` the branch with the atom logged, once its
-references pass `LinAtom.refsOK` (K5). A post whose references fail that check, and a clash, are
+references pass `LinAtom.refsOK` (K5; through representatives since step S7: each reference is
+reachable, G9's `Reach`). A post whose references fail that check, and a clash, are
 **refused**: the key goes in `refused` with its reason (`RefusalReason`: a clash, a dead field,
 or a wrong type, decided where the probe is refused; R9 of doc/TASK-B1.md), the node has no
 child, and the round can't be exhaustive.
 One self-contained round; no accumulation and no deduplication (D23).
 
 **The leaf check (K8).** At a value, the candidate's log is checked once: the exact store of
-step C1b is built afresh from the map and the log's references (`exactStore`), the log's atoms are
+step C1b is built afresh from the map and the references of the **canonized** log (`Branch.clog`,
+the log read through the representatives of the map; step S7, X4), the canonized log's atoms are
 renamed to its columns through the checked table (`AtomLog.toAtoms`), and the checked driver
 runs (`solve`). All leaves closed: the candidate is dropped (`closed_no_truth`). A checked model:
-**witnessed**. Otherwise **unresolved**. An empty log has nothing to check and is witnessed. Each
+**witnessed**, with the model **expanded** to the raw log's columns (`AtomLog.expand`, X1), so the
+public model is a vector over the raw columns. Otherwise **unresolved**. An empty log has nothing to check and is witnessed. Each
 candidate keeps its own log (K9).
 
 **Flags (K10).** `undecided` is computed from the candidates that survive unresolved, nothing is
@@ -99,11 +102,11 @@ def refusedP (b : Branch) : BProbe α → Bool
   | _ => false
 
 /-- **The reason a probe is refused**, if it is (R9): decided where the probe is refused. A post
-whose references fail `refsOK` is a dead field if one is out of scope, otherwise a wrong type. -/
+whose references fail `refsOK` is a dead field if one is not reachable, otherwise a wrong type. -/
 def refusalOf (b : Branch) : BProbe α → Option RefusalReason
   | .post _ a =>
     if a.refsOK S b.map then none
-    else if a.refs.all b.map.scopedInB then some .wrongType else some .deadField
+    else if a.refs.all (b.map.reachB []) then some .wrongType else some .deadField
   | .clash _ _ => some .clash
   | _ => none
 
@@ -131,7 +134,7 @@ theorem refusalOf_isSome (b : Branch) (p : BProbe α) : (refusalOf S b p).isSome
   cases p with
   | post g a =>
     simp only [refusalOf, refusedP]
-    cases a.refsOK S b.map <;> cases a.refs.all b.map.scopedInB <;> rfl
+    cases a.refsOK S b.map <;> cases a.refs.all (b.map.reachB []) <;> rfl
   | _ => rfl
 
 /-- **Q4, clash.** -/
@@ -140,17 +143,17 @@ theorem refusalOf_clash_iff {b : Branch} {p : BProbe α} :
   cases p with
   | post g a =>
     simp only [refusalOf]
-    cases a.refsOK S b.map <;> cases a.refs.all b.map.scopedInB <;> simp
+    cases a.refsOK S b.map <;> cases a.refs.all (b.map.reachB []) <;> simp
   | _ => simp [refusalOf]
 
 /-- **Q4, dead field**: a post with a reference out of scope. -/
 theorem refusalOf_deadField_iff {b : Branch} {p : BProbe α} :
     refusalOf S b p = some .deadField ↔
-      ∃ g a, p = .post g a ∧ ∃ x ∈ a.refs, b.map.scopedInB x = false := by
+      ∃ g a, p = .post g a ∧ ∃ x ∈ a.refs, (b.map.reachB []) x = false := by
   cases p with
   | post g a =>
     simp only [refusalOf, BProbe.post.injEq]
-    cases h₂ : a.refs.all b.map.scopedInB with
+    cases h₂ : a.refs.all (b.map.reachB []) with
     | true =>
       have h₃ := List.all_eq_true.mp h₂
       refine iff_of_false (by cases a.refsOK S b.map <;> simp) ?_
@@ -166,12 +169,12 @@ theorem refusalOf_deadField_iff {b : Branch} {p : BProbe α} :
 /-- **Q4, wrong type**: a post whose references are all in scope, one of them not a number. -/
 theorem refusalOf_wrongType_iff {b : Branch} {p : BProbe α} :
     refusalOf S b p = some .wrongType ↔
-      ∃ g a, p = .post g a ∧ (∀ x ∈ a.refs, b.map.scopedInB x = true) ∧
+      ∃ g a, p = .post g a ∧ (∀ x ∈ a.refs, (b.map.reachB []) x = true) ∧
         ∃ x ∈ a.refs, typeCodeOf S x ≠ some .nat := by
   cases p with
   | post g a =>
     simp only [refusalOf, BProbe.post.injEq]
-    cases h₂ : a.refs.all b.map.scopedInB with
+    cases h₂ : a.refs.all (b.map.reachB []) with
     | true =>
       have h₃ := List.all_eq_true.mp h₂
       cases h₁ : a.refsOK S b.map with
@@ -234,7 +237,8 @@ end Search
 
 /-- The label of a surviving candidate. -/
 inductive BLabel where
-  /-- A checked model `m` of the exact store and the log's column atoms. -/
+  /-- A checked model of the exact store and the canonized log's column atoms, expanded to the raw
+  log's columns (`AtomLog.expand`): entry `k` is raw column `k`'s value. -/
   | witnessed (m : List Int)
   /-- The solver neither closed nor modelled the store. -/
   | unresolved
@@ -248,13 +252,13 @@ def BLabel.isUnresolved : BLabel → Bool
 def leafLabel (S : TypingCtx) (solver : List Atom → Verdict) (credit : Nat) (b : Branch) :
     Option BLabel :=
   if b.log.isEmpty then some (.witnessed [])
-  else match exactStore S b.map b.log.cols with
+  else match exactStore S b.map b.clog.cols with
     | none => some .unresolved
     | some E =>
-      let ls := solve solver credit (E.atoms ++ b.log.toAtoms)
+      let ls := solve solver credit (E.atoms ++ b.clog.toAtoms)
       if ls.all Leaf.isClosed then none
       else match ls.findSome? Leaf.modelOf with
-        | some m => some (.witnessed m)
+        | some m => some (.witnessed (b.log.expand b.map m))
         | none => some .unresolved
 
 /-- A candidate: an answer of the search and its label. -/
@@ -618,9 +622,11 @@ theorem searchB_sound (solver : List Atom → Verdict) (credit : Nat) {t : α} (
   exact branch_sound hG hV hp hH hI
 
 /-- The leaf check keeps every branch that holds under some valuation. -/
-theorem leafLabel_some {solver : List Atom → Verdict} {credit : Nat} {b : Branch} {σ : Valuation}
-    (hσ : Coherent σ) (hD : σ ⊨ b.map) (hA : b.log.AllTrue σ) :
+theorem leafLabel_some_of {solver : List Atom → Verdict} {credit : Nat} {b : Branch} {σ : Valuation}
+    (hws : b.map.WellScoped) (hR : ∀ e ∈ b.log, ∀ x ∈ e.2.refs, b.map.Reach [] x)
+    (hσ : Coherent σ) (hD : σ ⊨ b.map) (hA₀ : b.log.AllTrue σ) :
     ∃ l, leafLabel S solver credit b = some l := by
+  have hA := (allTrue_canonize_iff hws hR hσ hD).mpr hA₀
   unfold leafLabel
   split
   · exact ⟨_, rfl⟩
@@ -633,6 +639,12 @@ theorem leafLabel_some {solver : List Atom → Verdict} {credit : Nat} {b : Bran
       · split
         · exact ⟨_, rfl⟩
         · exact ⟨_, rfl⟩
+
+/-- The leaf check keeps every valid branch that holds under some valuation. -/
+theorem leafLabel_some {solver : List Atom → Verdict} {credit : Nat} {b : Branch} {σ : Valuation}
+    (hV : b.Valid S) (hσ : Coherent σ) (hD : σ ⊨ b.map) (hA : b.log.AllTrue σ) :
+    ∃ l, leafLabel S solver credit b = some l :=
+  leafLabel_some_of hV.ws (fun e he x hx => (hV.refs e he x hx).1) hσ hD hA
 
 /-- The step of S2's induction: a valid branch that holds under `σ`, where the joint semantics has
 a value, has a value, a child that is valid and holds, or is refused. -/
@@ -710,7 +722,7 @@ theorem searchB_covers (solver : List Atom → Verdict) (credit : Nat) {t : α} 
   obtain ⟨x, hx, ⟨hV, hH⟩, hpx⟩ := bbfs_covers S t I hstep budget _ _ _ hcut' href'
     Branch.root (by simp) ⟨Branch.valid_root S, hσ, hs, (fun _ h => by cases h),
       AtomLog.true_nil σ⟩
-  obtain ⟨l, hl⟩ := leafLabel_some (S := S) (solver := solver) (credit := credit) hH.coherent hH.sat
+  obtain ⟨l, hl⟩ := leafLabel_some (S := S) (solver := solver) (credit := credit) hV hH.coherent hH.sat
     hH.atoms
   refine ⟨⟨x, l⟩, ?_, hH, ?_⟩
   · simp only [searchB, List.mem_filterMap, List.mem_reverse]
@@ -792,7 +804,8 @@ theorem branch_witnessed {solver : List Atom → Verdict} {credit : Nat} {t : α
           obtain ⟨hsD, hsP⟩ := (DecisionMap.addBinds_sat_iff hV.ws hbs hadd hc').mp hs'
           obtain ⟨hN, henv⟩ := pinned_env hV.ws hE hmE hc' hsD hsP
           have hA : b.log.AllTrue (smodel S D') :=
-            AtomLog.true_iff.mpr ⟨hN, (models_congr b.log.atomsWithin henv).mpr hmA⟩
+            (hV.allTrue_clog hc' hsD).mp
+              (AtomLog.true_iff.mpr ⟨hN, (models_congr b.clog.atomsWithin henv).mpr hmA⟩)
           obtain ⟨v, hv⟩ := TermTyping.sem_value hso hvt
           exact ⟨smodel S D', v, ⟨hc', hso, hsD, hA⟩, hv⟩
         · rw [hl] at hlab; cases hlab
@@ -948,7 +961,7 @@ coherent well-typed valuation, the branch search covers exactly what step C1b's 
 same atom over a binding-only round of the body with one node less of budget (the root's post), for
 every solver credit and solver fuel. -/
 theorem searchB_root_iff (solver : List Atom → Verdict) (credit fuel : Nat) {g : ID} {a : LinAtom}
-    {u : α} (hN : BranchTerm.NoAtom u) (hr : a.refsOK S [] = true) (k : Nat)
+    {u : α} (hN : BranchTerm.NoAtom u) (hG : Completes.Good u) (hr : a.refsOK S [] = true) (k : Nat)
     {σ : Valuation} (v : β) (hσ : Coherent σ) (hs : WellTypedValuation S σ) :
     let A : AtomLog := [(g, a)]
     let R := searchAt (fun _ _ => u) 0 k
@@ -996,10 +1009,14 @@ theorem searchB_root_iff (solver : List Atom → Verdict) (credit fuel : Nat) {g
     · rw [hc'x, ← hv]; exact hI
   · rintro ⟨c, hc, hsD, hI, hN', hM⟩
     have hx := mem_bridgeX S solver fuel A.cols A.toAtoms u hc
+    have hws : c.answer.map.WellScoped := searchAt_wellScoped (fun _ _ => u) 0 k hG c.answer hx
     simp only [hR, List.mem_reverse, ← hans] at hx
     have hA : A.AllTrue σ := AtomLog.true_iff.mpr ⟨hN', hM⟩
-    obtain ⟨l, hl'⟩ := leafLabel_some (S := S) (solver := solver) (credit := credit)
-      (b := ⟨c.answer.map, A⟩) hσ hsD hA
+    obtain ⟨l, hl'⟩ := leafLabel_some_of (S := S) (solver := solver) (credit := credit)
+      (b := ⟨c.answer.map, A⟩) hws (fun e he x hx => by
+        simp only [A, List.mem_singleton] at he; subst he
+        exact DecisionMap.Reach.extends DecisionMap.wellScoped_nil hws (fun _ h => by cases h)
+          (LinAtom.refsOK_spec hr x hx).1) hσ hsD hA
     refine ⟨⟨⟨c.answer.value, ⟨c.answer.map, A⟩⟩, l⟩, ?_, ⟨hσ, hs, hsD, hA⟩, hI⟩
     simp only [searchB, List.mem_filterMap, List.mem_reverse, hroot, embR, List.mem_map]
     exact ⟨_, ⟨c.answer, hx, rfl⟩, by simp [hl']⟩

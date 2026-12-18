@@ -274,10 +274,6 @@ theorem linAtom_lg (s : Supply) (rel : LinRel) {S : TypingCtx} {Γ : Scope}
 
 /-! ## The probe of a legal term (the bridge's per-type part) -/
 
-/-- Without aliases, `canon` is the identity. -/
-theorem canon_noAlias {D : DecisionMap} (h : D.hasAlias = false) (i : ID) : D.canon i = i := by
-  simp [DecisionMap.canon, h]
-
 /-- An ID in scope of a map without aliases that decides the scope is live (`scopedInB`). -/
 theorem scopedInB_of_scope {D : DecisionMap} {Γ : Scope} (hA : D.hasAlias = false)
     (hΓ : ScopeIn D Γ) : ∀ {x : ID}, InScope Γ x → D.scopedInB x = true
@@ -289,12 +285,12 @@ theorem scopedInB_of_scope {D : DecisionMap} {Γ : Scope} (hA : D.hasAlias = fal
     simp only [DecisionMap.scopedInB, scopedInB_of_scope hA hΓ hp, Bool.true_and, List.any_eq_true]
     exact ⟨_, hmem, by simp [ht]⟩
 
-/-- The references of an atom legal in a scope decided by an alias-free map pass `refsOK`. -/
+/-- The references of an atom legal in a scope that the map decides pass `refsOK`: an ID in scope
+is reachable (`InScope.reach`), aliases or not (step S7, X5: the alias-free premise of step S5 is
+dropped for admission). -/
 theorem AtomRefs.refsOK {S : TypingCtx} {Γ : Scope} {a : LinAtom} (h : AtomRefs S Γ a)
-    {D : DecisionMap} (hA : D.hasAlias = false) (hΓ : ScopeIn D Γ) : a.refsOK S D = true := by
-  simp only [LinAtom.refsOK, List.all_eq_true]
-  intro x hx
-  simp [scopedInB_of_scope hA hΓ (h.refs x hx).1, (h.refs x hx).2]
+    {D : DecisionMap} (hΓ : ScopeIn D Γ) : a.refsOK S D = true :=
+  LinAtom.refsOK_of fun x hx => ⟨InScope.reach hΓ (h.refs x hx).1, (h.refs x hx).2⟩
 
 /-- A decided choice: the branch the map picks extends the scope with the decision's arity. -/
 theorem ScopeIn.pick {D : DecisionMap} {Γ : Scope} (hΓ : ScopeIn D Γ) (hA : D.hasAlias = false)
@@ -370,10 +366,10 @@ theorem N.L.Legal.probe {S : TypingCtx} {Γ : Scope} {t : N.L} (hL : N.L.Legal S
     intro hΓ _ _ h
     simp only [N.L.bprobe] at h
     split at h
-    · rcases h with h | h <;> cases h; exact ha.refsOK hA hΓ
+    · rcases h with h | h <;> cases h; exact ha.refsOK hΓ
     · split at h
       · exact ih hΓ h
-      · rcases h with h | h <;> cases h; exact ha.refsOK hA hΓ
+      · rcases h with h | h <;> cases h; exact ha.refsOK hΓ
   | cut => intro _ _ _ h; simp [N.L.bprobe] at h
 
 /-- **A legal number term never asks for an assumption.** -/
@@ -442,10 +438,10 @@ theorem Bool.L.Legal.probe {S : TypingCtx} {Γ : Scope} {t : Bool.L} (hL : Bool.
     intro hΓ _ _ h
     simp only [Bool.L.bprobe] at h
     split at h
-    · rcases h with h | h <;> cases h; exact ha.refsOK hA hΓ
+    · rcases h with h | h <;> cases h; exact ha.refsOK hΓ
     · split at h
       · exact ih hΓ h
-      · rcases h with h | h <;> cases h; exact ha.refsOK hA hΓ
+      · rcases h with h | h <;> cases h; exact ha.refsOK hΓ
   | cut => intro _ _ _ h; simp [Bool.L.bprobe] at h
 
 /-- **A legal Boolean term never asks for an assumption.** -/

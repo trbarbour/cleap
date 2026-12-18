@@ -142,11 +142,11 @@ theorem z7_derivation {σ : Valuation} (hH : leafB.Holds z7.ctx σ) :
   · assumption
   · cases this
 
-theorem leaf_store : ∃ E, exactStore z7.ctx leafB.map leafB.log.cols = some E ∧
-    checkModel (E.atoms ++ leafB.log.toAtoms) [4] = true := by
-  have hs : (exactStore z7.ctx leafB.map leafB.log.cols).map
-      (fun E => checkModel (E.atoms ++ leafB.log.toAtoms) [4]) = some true := by decide +kernel
-  cases hE : exactStore z7.ctx leafB.map leafB.log.cols with
+theorem leaf_store : ∃ E, exactStore z7.ctx leafB.map leafB.clog.cols = some E ∧
+    checkModel (E.atoms ++ leafB.clog.toAtoms) [4] = true := by
+  have hs : (exactStore z7.ctx leafB.map leafB.clog.cols).map
+      (fun E => checkModel (E.atoms ++ leafB.clog.toAtoms) [4]) = some true := by decide +kernel
+  cases hE : exactStore z7.ctx leafB.map leafB.clog.cols with
   | none => rw [hE] at hs; cases hs
   | some E =>
     rw [hE] at hs

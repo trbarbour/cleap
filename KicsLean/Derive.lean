@@ -726,7 +726,7 @@ theorem LinAtom.rootOK_refsOK {S : TypingCtx} {a : LinAtom} (h : a.rootOK S = tr
   intro x hx
   have := h x hx
   cases x with
-  | prog p => simpa [DecisionMap.scopedInB] using this
+  | prog p => simpa [DecisionMap.reachB] using this
   | arg _ _ => simp at this
 
 section Derive

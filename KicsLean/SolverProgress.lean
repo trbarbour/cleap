@@ -56,13 +56,13 @@ theorem satisfiable_of_true {D : DecisionMap} {A : AtomLog} {E : ExactStore}
 /-- **K4 at the leaf.** Under `Progress`, a branch with a non-empty log and a satisfiable store is
 witnessed from some leaf fuel on. -/
 theorem leafLabel_witnessed {solver : List Atom → Verdict} (hP : Progress solver) {b : Branch}
-    (hne : b.log.isEmpty = false) {E : ExactStore} (hE : exactStore S b.map b.log.cols = some E)
-    (hsat : ∃ ρ, Linear.Models ρ (E.atoms ++ b.log.toAtoms)) :
+    (hne : b.log.isEmpty = false) {E : ExactStore} (hE : exactStore S b.map b.clog.cols = some E)
+    (hsat : ∃ ρ, Linear.Models ρ (E.atoms ++ b.clog.toAtoms)) :
     ∃ f₀, ∀ k, f₀ ≤ k → ∃ m, leafLabel S solver k b = some (.witnessed m) := by
   obtain ⟨f₀, hf⟩ := hP _ hsat
   refine ⟨f₀, fun k hk => ?_⟩
   obtain ⟨m, hm⟩ := hf k hk
-  refine ⟨m, ?_⟩
+  refine ⟨b.log.expand b.map m, ?_⟩
   unfold leafLabel
   rw [if_neg (by rw [hne]; exact Bool.false_ne_true), hE]
   simp only
@@ -85,8 +85,8 @@ theorem mem_searchP_of {t : α} {credit budget : Nat} {a : BAnswer α} {k : Nat}
 /-- **K4 in a round.** Under `Progress`, an answer of the round on such a branch is a witnessed
 candidate once its leaf fuel reaches the threshold. -/
 theorem searchP_witnessed_of_progress (hP : Progress solver) {b : Branch}
-    (hne : b.log.isEmpty = false) {E : ExactStore} (hE : exactStore S b.map b.log.cols = some E)
-    (hsat : ∃ ρ, Linear.Models ρ (E.atoms ++ b.log.toAtoms)) :
+    (hne : b.log.isEmpty = false) {E : ExactStore} (hE : exactStore S b.map b.clog.cols = some E)
+    (hsat : ∃ ρ, Linear.Models ρ (E.atoms ++ b.clog.toAtoms)) :
     ∃ f₀, ∀ (t : α) (credit budget : Nat) (v : α) (k : Nat),
       (⟨v, b⟩, k) ∈ (pbfs S solver slice t credit budget).answers → f₀ ≤ k →
       ∃ m, ⟨⟨v, b⟩, .witnessed m⟩ ∈ (searchP S solver credit slice t budget).candidates := by
@@ -99,8 +99,8 @@ theorem searchP_witnessed_of_progress (hP : Progress solver) {b : Branch}
 (at most `A` children per step, `m` charges) from the root of stage `j` is witnessed, once
 answered, at every stage whose credit is at least `(f₀ + m * slice) * A ^ d`. -/
 theorem witnessed_on_path (hP : Progress solver) {b : Branch}
-    (hne : b.log.isEmpty = false) {E : ExactStore} (hE : exactStore S b.map b.log.cols = some E)
-    (hsat : ∃ ρ, Linear.Models ρ (E.atoms ++ b.log.toAtoms)) :
+    (hne : b.log.isEmpty = false) {E : ExactStore} (hE : exactStore S b.map b.clog.cols = some E)
+    (hsat : ∃ ρ, Linear.Models ρ (E.atoms ++ b.clog.toAtoms)) :
     ∃ f₀, ∀ (t : α) (cbase j budget A d mc k : Nat) (v : α),
       CreditPath S solver slice t A (Branch.root, cbase * 2 ^ j) (b, k) d mc →
       (f₀ + mc * slice) * A ^ d ≤ cbase * 2 ^ j →
@@ -127,7 +127,7 @@ theorem leafLabel_unknown {k : Nat} {b : Branch} (hne : b.log.isEmpty = false) :
     leafLabel S unknownSolver k b = some .unresolved := by
   unfold leafLabel
   rw [if_neg (by rw [hne]; exact Bool.false_ne_true)]
-  cases exactStore S b.map b.log.cols with
+  cases exactStore S b.map b.clog.cols with
   | none => rfl
   | some E =>
     simp only [solve, solveW_unknown]

@@ -158,8 +158,8 @@ open KicsLean.Linear in
 /-- The store of K5's candidate, on the columns `x`, `x.0`, `y`, with its log. -/
 def t6Leaf : List (List Atom) :=
   ((roundI t6.ctx 5 (refSchedule fun _ => none) t6.R.run 8).candidates.filterMap fun c =>
-    (KicsLean.Linear.exactStore t6.ctx c.answer.branch.map c.answer.branch.log.cols).map fun E =>
-      E.atoms ++ c.answer.branch.log.toAtoms)
+    (KicsLean.Linear.exactStore t6.ctx c.answer.branch.map c.answer.branch.clog.cols).map fun E =>
+      E.atoms ++ c.answer.branch.clog.toAtoms)
 
 open KicsLean.Linear in
 /-- **K6.** The returned model `[1, 0, 0]` certifies the pair `(1, 0)`; the same candidate's store

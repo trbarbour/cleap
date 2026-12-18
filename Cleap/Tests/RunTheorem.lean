@@ -181,11 +181,11 @@ theorem z_derivation {σ : Valuation} (hH : leafB.Holds ctxZ σ) :
     { coherent := hH.coherent, wellTyped := hH.wellTyped, sat := hH.sat, atoms := AtomLog.true_nil σ }
   exact ⟨.step hv0 h₀ hm₁ (.step hv₁ h₁ hm₂ (.nil hv₂ hH)), leaf_probe⟩
 
-theorem leaf_store : ∃ E, exactStore ctxZ leafB.map leafB.log.cols = some E ∧
-    checkModel (E.atoms ++ leafB.log.toAtoms) [4] = true := by
-  have hs : (exactStore ctxZ leafB.map leafB.log.cols).map
-      (fun E => checkModel (E.atoms ++ leafB.log.toAtoms) [4]) = some true := by decide +kernel
-  cases hE : exactStore ctxZ leafB.map leafB.log.cols with
+theorem leaf_store : ∃ E, exactStore ctxZ leafB.map leafB.clog.cols = some E ∧
+    checkModel (E.atoms ++ leafB.clog.toAtoms) [4] = true := by
+  have hs : (exactStore ctxZ leafB.map leafB.clog.cols).map
+      (fun E => checkModel (E.atoms ++ leafB.clog.toAtoms) [4]) = some true := by decide +kernel
+  cases hE : exactStore ctxZ leafB.map leafB.clog.cols with
   | none => rw [hE] at hs; cases hs
   | some E =>
     rw [hE] at hs

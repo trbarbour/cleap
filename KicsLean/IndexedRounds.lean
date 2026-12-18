@@ -288,7 +288,7 @@ theorem refSolverC_model_le (closer : List Atom → Option Comb) (r f : Nat) (Γ
 /-- **Where the exact store is not built** (I9, Z3): a leaf with a non-empty log is unresolved, for
 every solver and every credit. More credit cannot fix it. -/
 theorem leafLabel_unbuilt (S : TypingCtx) (solver : List Atom → Verdict) (credit : Nat) {b : Branch}
-    (hne : b.log.isEmpty = false) (hE : exactStore S b.map b.log.cols = none) :
+    (hne : b.log.isEmpty = false) (hE : exactStore S b.map b.clog.cols = none) :
     leafLabel S solver credit b = some .unresolved := by
   unfold leafLabel
   rw [if_neg (by rw [hne]; exact Bool.false_ne_true), hE]
@@ -322,11 +322,11 @@ derivation is carried to every later term (I4). -/
 theorem run_witnessed (closer : List Atom → Option Comb) (slice : Nat) (P : Refining α) {n : Nat}
     {σ : Valuation} {A d : Nat} (hA : ∀ m, n ≤ m → BBranching S (P.run m Supply.root) A)
     {b : Branch} {v : α} (hD : JDerivation S (P.run n Supply.root) σ d b v)
-    (hne : b.log.isEmpty = false) {E : ExactStore} (hE : exactStore S b.map b.log.cols = some E)
-    {ρ : Nat → Int} (hρ : Linear.Models ρ (E.atoms ++ b.log.toAtoms)) :
+    (hne : b.log.isEmpty = false) {E : ExactStore} (hE : exactStore S b.map b.clog.cols = some E)
+    {ρ : Nat → Int} (hρ : Linear.Models ρ (E.atoms ++ b.clog.toAtoms)) :
     ∃ J, ∀ j, J ≤ j → ∃ m, ⟨⟨v, b⟩, .witnessed m⟩ ∈
       (roundI S slice (refSchedule closer) P.run j).candidates ∧ b.Holds S σ := by
-  obtain ⟨J, hJ⟩ := schedule_threshold A d slice n (E.atoms ++ b.log.toAtoms) ρ
+  obtain ⟨J, hJ⟩ := schedule_threshold A d slice n (E.atoms ++ b.clog.toAtoms) ρ
   refine ⟨J, fun j hj => ?_⟩
   obtain ⟨hn, hb, hr, hc⟩ := hJ j hj
   have hle : n ≤ 2 ^ j := Nat.le_of_lt (Nat.lt_of_le_of_lt hn (lt_two_pow_self' j))
@@ -337,8 +337,8 @@ leaf's witness at every round `j` from `J` to `k`, tagged with index `j` and fue
 theorem run_stream (closer : List Atom → Option Comb) (slice : Nat) (P : Refining α) {n : Nat}
     {σ : Valuation} {A d : Nat} (hA : ∀ m, n ≤ m → BBranching S (P.run m Supply.root) A)
     {b : Branch} {v : α} (hD : JDerivation S (P.run n Supply.root) σ d b v)
-    (hne : b.log.isEmpty = false) {E : ExactStore} (hE : exactStore S b.map b.log.cols = some E)
-    {ρ : Nat → Int} (hρ : Linear.Models ρ (E.atoms ++ b.log.toAtoms)) :
+    (hne : b.log.isEmpty = false) {E : ExactStore} (hE : exactStore S b.map b.clog.cols = some E)
+    {ρ : Nat → Int} (hρ : Linear.Models ρ (E.atoms ++ b.clog.toAtoms)) :
     ∃ J, ∀ k j, J ≤ j → j ≤ k → ∃ m, (j, 2 ^ j, ⟨⟨v, b⟩, .witnessed m⟩) ∈
       (searchIStages S slice (refSchedule closer) false P.run (List.range (k + 1))
         IRounds.start).witnesses ∧ b.Holds S σ := by
@@ -358,8 +358,8 @@ theorem run_stream_stop (closer : List Atom → Option Comb) (slice : Nat) (P : 
     (ht : ∀ n, TermTyping.Typed S (P.run n Supply.root)) {n : Nat}
     {σ : Valuation} {A d : Nat} (hA : ∀ m, n ≤ m → BBranching S (P.run m Supply.root) A)
     {b : Branch} {v : α} (hD : JDerivation S (P.run n Supply.root) σ d b v)
-    (hne : b.log.isEmpty = false) {E : ExactStore} (hE : exactStore S b.map b.log.cols = some E)
-    {ρ : Nat → Int} (hρ : Linear.Models ρ (E.atoms ++ b.log.toAtoms)) :
+    (hne : b.log.isEmpty = false) {E : ExactStore} (hE : exactStore S b.map b.clog.cols = some E)
+    {ρ : Nat → Int} (hρ : Linear.Models ρ (E.atoms ++ b.clog.toAtoms)) :
     ∃ J, ∀ k, J ≤ k →
       let R := searchIStages S slice (refSchedule closer) true P.run (List.range (k + 1))
         IRounds.start
@@ -411,7 +411,9 @@ def ModelCert (σ : Valuation) (cols : List ID) (m : List Int) : Prop :=
 /-- **N6 for one branch.** A witnessed leaf with a non-empty log: some valuation holds for the
 branch, gives the value an instance, and reads, on every column the log lists, the number the
 returned model `m` gives that column (through the decoding of the exact store). Columns the log
-does not list (private columns of the store) are not mentioned. -/
+does not list (private columns of the store) are not mentioned. Since step S7 the store's columns are
+the canonized log's, and `m` is the solver's model expanded to the raw columns (`AtomLog.expand`):
+Z2 (`AtomLog.expand_cert`) is the step from one to the other. -/
 theorem branch_witnessed_model {solver : List Atom → Verdict} {credit : Nat} {t : α}
     (ht : TermTyping.Typed S t) {b : Branch} {a : α} (hV : b.Valid S)
     (hp : BranchTerm.bprobe b t = .value a) {m : List Int}
@@ -439,15 +441,18 @@ theorem branch_witnessed_model {solver : List Atom → Verdict} {credit : Nat} {
         obtain ⟨Δ, hΔ⟩ := findSome_modelOf _ hm
         have hmod := solve_model_sound solver credit _ _ Δ hΔ
         obtain ⟨hmE, hmA⟩ := models_append.mp hmod
-        obtain ⟨hbs, D', hadd, hws'⟩ := exact_pins_add hV.ws hE (envOf m)
-        have hC' := addBinds_compatible hV.compat (pins_ok hE (envOf m)) hadd
+        obtain ⟨hbs, D', hadd, hws'⟩ := exact_pins_add hV.ws hE (envOf m')
+        have hC' := addBinds_compatible hV.compat (pins_ok hE (envOf m')) hadd
         obtain ⟨hc', hs', hso⟩ := smodel_spec hws' hC'
         obtain ⟨hsD, hsP⟩ := (DecisionMap.addBinds_sat_iff hV.ws hbs hadd hc').mp hs'
         obtain ⟨hN, henv⟩ := pinned_env hV.ws hE hmE hc' hsD hsP
         have hA : b.log.AllTrue (smodel S D') :=
-          AtomLog.true_iff.mpr ⟨hN, (models_congr b.log.atomsWithin henv).mpr hmA⟩
+          (hV.allTrue_clog hc' hsD).mp
+            (AtomLog.true_iff.mpr ⟨hN, (models_congr b.clog.atomsWithin henv).mpr hmA⟩)
         obtain ⟨v, hv⟩ := TermTyping.sem_value hso hvt
-        exact ⟨smodel S D', v, ⟨hc', hso, hsD, hA⟩, hv, hN, henv⟩
+        -- Z2: the canonical model, expanded, is the valuation's reading of the raw columns
+        exact ⟨smodel S D', v, ⟨hc', hso, hsD, hA⟩, hv,
+          AtomLog.expand_cert hV.ws (fun e he x hx => (hV.refs e he x hx).1) hc' hsD hN henv⟩
       · cases hlab
 
 /-- **N6 for `searchP`.** A witnessed candidate with a non-empty log, of a round of a good, typed
