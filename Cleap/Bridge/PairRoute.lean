@@ -1,5 +1,8 @@
 import Cleap.Bridge.PairLetF
-import Cleap.Bridge.OpenPaired
+import Cleap.Bridge.Encoding
+import Cleap.Bridge.Extract
+import Cleap.Source.Unknowns
+import Cleap.Meta.Capability
 import KicsLean.Derive
 
 /-!

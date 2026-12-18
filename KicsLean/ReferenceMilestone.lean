@@ -2,6 +2,7 @@ import KicsLean.GoodPrograms
 import KicsLean.SearchSound
 import KicsLean.SemLemmas
 import KicsLean.Transport
+import KicsLean.Numerals
 
 /-!
 # KicsLean.ReferenceMilestone: the step 3i milestone on the hand-written query (I0)
@@ -61,10 +62,7 @@ theorem refAdd_answers_le {v : Nat} (h : answersRaw refAdd.run v) : v ≤ 2 := b
   cases ha
   omega
 
-/-- A ground term for a number, in the encoding of `N.L.decode`. -/
-def num : Nat → GTerm
-  | 0 => .app 0 []
-  | n + 1 => .app 1 [num n]
+-- `num`: `KicsLean.Numerals` (step E3.1).
 
 /-- The valuation giving `x := v` and `y := 2 - v`: `x` is the root variable at path `[0]`
 and `y` the one at `[0, 1]` (`guardedAdd` splits the supply twice). Coherent by

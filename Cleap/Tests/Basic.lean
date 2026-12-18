@@ -1,4 +1,4 @@
-import Cleap.Meta.Surface
+import Cleap.Std.Peano
 import Cleap.Std.Prod
 
 /-!
@@ -13,14 +13,7 @@ Holes, guards and cuts are out of its scope and show up as `none`.
 
 namespace Cleap.Tests
 
-/-- Peano numbers, as in the experiments: numbers and literals are out of scope (D9). -/
-inductive N where
-  | zero
-  | succ (n : N)
-  deriving DecidableEq, Repr, Lifted
-
-/-- `failed` needs `Nonempty` (TASK-3y Y1). -/
-instance : Nonempty N := ⟨.zero⟩
+-- `N` and its lift: `Cleap.Std.Peano`; the lift of `Bool`: `Cleap.Std.Bool` (step E3.1).
 
 /-- Numerals for the tests. -/
 def n : Nat → N
@@ -29,8 +22,8 @@ def n : Nat → N
 
 end Cleap.Tests
 
--- `Prod` is lifted by its owner, `Cleap.Std.Prod` (step P2.1).
-deriving instance Lifted for Bool, List, Option
+-- `Prod` is lifted by its owner, `Cleap.Std.Prod` (step P2.1); `Bool` by `Cleap.Std.Bool` (step E3.1).
+deriving instance Lifted for List, Option
 
 namespace Cleap.Tests
 

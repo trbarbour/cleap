@@ -1,5 +1,6 @@
 import Cleap.Bridge.PairSound
-import Cleap.Bridge.AtomPaired
+import Cleap.Bridge.Encoding
+import Cleap.Std.Ground
 
 /-!
 # Cleap.Bridge.PairComplete: completeness of atom pairings, one lemma per former (step N4b)

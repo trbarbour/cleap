@@ -19,6 +19,7 @@ import KicsLean.SearchSound
 import KicsLean.SemLemmas
 import KicsLean.Transport
 import KicsLean.MonoGeneric
+import KicsLean.Numerals
 import KicsLean.ReferenceMilestone
 import KicsLean.Tests
 import KicsLean.Rigid

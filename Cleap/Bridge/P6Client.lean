@@ -170,7 +170,7 @@ def completesUsers : MetaM (List (Name × Nat)) := do
 /--
 info: [(`KicsLean.Accumulated, 3), (`KicsLean.Capability, 1), (`KicsLean.Capsule, 4), (`KicsLean.Completeness, 9),
   (`KicsLean.Constrained, 4), (`KicsLean.ExactStore, 3), (`KicsLean.FairDiscovery, 6), (`KicsLean.FairSound, 7),
-  (`KicsLean.GoodPrograms, 3), (`KicsLean.MonoSem, 1), (`KicsLean.OpenAnswer, 3), (`KicsLean.SearchSound, 4)]
+  (`KicsLean.MonoSem, 1), (`KicsLean.OpenAnswer, 3), (`KicsLean.SearchSound, 4)]
 -/
 #guard_msgs in #eval completesUsers
 

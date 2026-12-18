@@ -7,8 +7,10 @@ doc/TASK-V5.md I2; Fable's ruling on V5.1. This module imports only the framewor
 (`Cleap.Bridge.PairRoute`), the generator's rules (`Cleap.Bridge.PairGenRules`) and the generator
 (`Cleap.Meta.PairGen`). It checks that the route lemmas are in scope, that no module defining a
 query of a record is imported and no such query resolves, and it pins, as a ratchet, the modules of
-the closure that still define a closed `@[logic]` declaration (fixture queries of the test tree
-under the pairing theory: REPORT-V5's layering finding) and the number of registrations in scope.
+the closure that define a closed `@[logic]` declaration (fixture queries of the test tree under the
+pairing theory: REPORT-V5's layering finding) and the number of registrations in scope; since step
+E3 both are zero, and the closure, pinned too, holds no module of the test tree (doc/TASK-E3.md C1,
+C2).
 -/
 
 namespace Cleap.Bridge.PairRouteClient
@@ -29,7 +31,11 @@ run_meta do
   let env ← getEnv
   for m in [`Cleap.Bridge.LetFuelCall, `Cleap.Bridge.S5Call5, `Cleap.Bridge.S5Guard,
       `Cleap.Tests.S5Evidence, `Cleap.Bridge.T6Run, `Cleap.Bridge.B4Tests, `Cleap.Bridge.CallReading,
-      `Cleap.Bridge.PairGenReg, `Cleap.Bridge.PairGenTests, `Cleap.Bridge.ClaimsTests] do
+      `Cleap.Bridge.PairGenReg, `Cleap.Bridge.PairGenTests, `Cleap.Bridge.ClaimsTests,
+      -- Step E3: the example modules the pairing theory imported before (REPORT-V5 F1).
+      `Cleap.Bridge.AtomPaired, `Cleap.Bridge.AtomPairedGen, `Cleap.Bridge.CheckedPaired,
+      `Cleap.Bridge.OpenPaired, `Cleap.Bridge.PairRecGen, `Cleap.Bridge.V2Regressions,
+      `Cleap.Bridge.PairCheckedEx, `KicsLean.ReferenceMilestone, `KicsLean.GoodPrograms] do
     if env.header.moduleNames.contains m then throwError "I2: the framework imports {m}"
   for q in [`Cleap.Bridge.LetFuelCall.call5, `Cleap.Bridge.S5Guard.call6,
       `Cleap.Bridge.S5Guard.call6U, `Cleap.Tests.S5Evidence.predQ,
@@ -39,7 +45,7 @@ run_meta do
 /-! ## The ratchet: closed `@[logic]` declarations under the framework, and registrations -/
 
 /-- The modules of the closure that define a closed (parameterless) `@[logic]` declaration, and
-the number of registrations in scope. -/
+the number of registrations in scope. Step E3 brought both to zero (test C1). -/
 def debt : MetaM (List Name × Nat) := do
   let env ← getEnv
   let funs := (Cleap.Meta.liftedFunExt.getState env).toList
@@ -52,30 +58,22 @@ def debt : MetaM (List Name × Nat) := do
   return (mods.toList.mergeSort (·.toString < ·.toString), regs)
 
 /--
-info: ([Cleap.Bridge.AtomPaired,
-  Cleap.Bridge.AtomPairedGen,
-  Cleap.Bridge.CheckedPaired,
-  Cleap.Bridge.OpenPaired,
-  Cleap.Bridge.PairRecGen,
-  Cleap.Bridge.V2Regressions,
-  Cleap.Tests.AtomSurface,
-  Cleap.Tests.Constrained,
-  Cleap.Tests.Constraints,
-  Cleap.Tests.ExactStore,
-  Cleap.Tests.Milestone,
-  Cleap.Tests.OpenAnswer,
-  Cleap.Tests.Precondition,
-  Cleap.Tests.Rigid,
-  Cleap.Tests.Sharing],
- 4)
+info: ([], 0)
 -/
 #guard_msgs in
 run_meta do logInfo m!"{← debt}"
 
+-- C1 as an assertion: the ratchet stays at zero.
+run_meta do
+  let (mods, regs) ← debt
+  unless mods.isEmpty && regs == 0 do
+    throwError "E3 C1: the generator's closure defines closed queries in {mods}, {regs} registrations"
+
 /-! ## The closure (step E3.0)
 
-doc/TASK-E3.md E3.0. The modules of the package that the generator's closure holds, pinned: each
-later part of step E3 removes entries, and any new entry is a change this pin shows. -/
+doc/TASK-E3.md E3.0, C2. The modules of the package that the generator's closure holds, pinned
+(150 when step E3 started, with 13 of the test tree; REPORT-E3 lists them). Any new entry is a
+change this pin shows. -/
 
 /-- The modules of the package (`Cleap`, `KicsLean`) imported, sorted. -/
 def closure : MetaM (List Name) := do
@@ -89,52 +87,42 @@ def testTree : MetaM (List Name) := do
   return (← closure).filter fun m => (`Cleap.Tests).isPrefixOf m || m == `KicsLean.Tests
 
 /--
-info: 150
+info: 130
 -/
 #guard_msgs in
 run_meta do logInfo m!"{(← closure).length}"
 
 /--
-info: [Cleap.Tests.AtomSurface,
- Cleap.Tests.Basic,
- Cleap.Tests.Constrained,
- Cleap.Tests.Constraints,
- Cleap.Tests.Correspondence,
- Cleap.Tests.ExactStore,
- Cleap.Tests.Milestone,
- Cleap.Tests.OpenAnswer,
- Cleap.Tests.Precondition,
- Cleap.Tests.Rigid,
- Cleap.Tests.Sharing,
- Cleap.Tests.SumTo,
- KicsLean.Tests]
+info: []
 -/
 #guard_msgs in
 run_meta do logInfo m!"{← testTree}"
 
+-- C2 as an assertion: no module of the test tree.
+run_meta do
+  let t ← testTree
+  unless t.isEmpty do throwError "E3 C2: the generator's closure holds the test modules {t}"
+
 /--
-info: [Cleap.Bridge.AtomPaired,
- Cleap.Bridge.AtomPairedGen,
- Cleap.Bridge.CaseRec,
+info: [Cleap.Bridge.CaseRec,
  Cleap.Bridge.CheckedOp,
- Cleap.Bridge.CheckedPaired,
+ Cleap.Bridge.Encoding,
  Cleap.Bridge.Extract,
  Cleap.Bridge.Faithful,
- Cleap.Bridge.OpenPaired,
  Cleap.Bridge.PVal,
+ Cleap.Bridge.PairCase,
  Cleap.Bridge.PairChecked,
  Cleap.Bridge.PairComplete,
  Cleap.Bridge.PairCompleteF,
  Cleap.Bridge.PairGenRules,
  Cleap.Bridge.PairLetF,
  Cleap.Bridge.PairRec,
- Cleap.Bridge.PairRecGen,
+ Cleap.Bridge.PairRecRules,
  Cleap.Bridge.PairRoute,
  Cleap.Bridge.PairRouteAt,
  Cleap.Bridge.PairSound,
  Cleap.Bridge.PathRun,
  Cleap.Bridge.Statement,
- Cleap.Bridge.V2Regressions,
  Cleap.Meta.Admissible,
  Cleap.Meta.Alts,
  Cleap.Meta.Audit,
@@ -169,25 +157,11 @@ info: [Cleap.Bridge.AtomPaired,
  Cleap.Source.Syntax,
  Cleap.Source.Unknowns,
  Cleap.Source.Value,
+ Cleap.Std.Add,
+ Cleap.Std.Bool,
+ Cleap.Std.Ground,
  Cleap.Std.HoleSW,
- Cleap.Std.Prod,
- Cleap.Std.ProdCore,
- Cleap.Std.ProdInst,
- Cleap.Std.ProdJoint,
- Cleap.Std.ProdModel,
- Cleap.Std.ProdStep,
- Cleap.Tests.AtomSurface,
- Cleap.Tests.Basic,
- Cleap.Tests.Constrained,
- Cleap.Tests.Constraints,
- Cleap.Tests.Correspondence,
- Cleap.Tests.ExactStore,
- Cleap.Tests.Milestone,
- Cleap.Tests.OpenAnswer,
- Cleap.Tests.Precondition,
- Cleap.Tests.Rigid,
- Cleap.Tests.Sharing,
- Cleap.Tests.SumTo,
+ Cleap.Std.Peano,
  KicsLean.Accumulated,
  KicsLean.Agreement,
  KicsLean.AltBound,
@@ -197,7 +171,6 @@ info: [Cleap.Bridge.AtomPaired,
  KicsLean.BoolUnifyMono,
  KicsLean.Branch,
  KicsLean.BranchDelivery,
- KicsLean.BranchPar,
  KicsLean.BranchPrune,
  KicsLean.BranchRounds,
  KicsLean.BranchSearch,
@@ -216,7 +189,6 @@ info: [Cleap.Bridge.AtomPaired,
  KicsLean.FairDiscovery,
  KicsLean.FairSound,
  KicsLean.GoodGeneric,
- KicsLean.GoodPrograms,
  KicsLean.Goodness,
  KicsLean.IndexedRounds,
  KicsLean.IntervalCloser,
@@ -230,6 +202,7 @@ info: [Cleap.Bridge.AtomPaired,
  KicsLean.Meaning,
  KicsLean.MonoGeneric,
  KicsLean.MonoSem,
+ KicsLean.Numerals,
  KicsLean.OpenAnswer,
  KicsLean.Order,
  KicsLean.Parallel,
@@ -237,7 +210,6 @@ info: [Cleap.Bridge.AtomPaired,
  KicsLean.Proofs,
  KicsLean.RefSolver,
  KicsLean.Reference,
- KicsLean.ReferenceMilestone,
  KicsLean.Rigid,
  KicsLean.RigidCond,
  KicsLean.RigidGood,
@@ -259,7 +231,6 @@ info: [Cleap.Bridge.AtomPaired,
  KicsLean.Sorts,
  KicsLean.SplitComplete,
  KicsLean.StoreBuilt,
- KicsLean.Tests,
  KicsLean.Transport,
  KicsLean.Unification,
  KicsLean.WellScoped]

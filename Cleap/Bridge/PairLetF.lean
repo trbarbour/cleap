@@ -1,5 +1,5 @@
 import Cleap.Bridge.PairChecked
-import Cleap.Bridge.PairRecGen
+import Cleap.Bridge.PairRecRules
 
 /-!
 # Cleap.Bridge.PairLetF: a `let` rule for a bound term that depends on fuel (step V3.1)

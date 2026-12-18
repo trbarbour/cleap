@@ -1,6 +1,8 @@
 import Cleap.Tests.AtomSurface
 import Cleap.Bridge.Statement
 import Cleap.Bridge.Extract
+import Cleap.Bridge.Encoding
+import Cleap.Std.Ground
 
 /-!
 # Cleap.Bridge.AtomPaired: atoms paired with the source (step C3d, part 2)
@@ -26,41 +28,11 @@ open Cleap.Source (Obs Val Ty Tm Total Derives Env Le Var Rel linVal)
 open KicsLean (Valuation Coherent WellTypedValuation TypingCtx answersA choose)
 open Cleap.Tests.AtomSurface
 
--- **Capability `source`, joint**: now in `Cleap.Bridge.Statement` (step B1, R5), over the joint
--- meaning alone (`KicsLean.JointSem`); exported here under its old name.
-export Cleap.Bridge (SourceLevelA)
+-- `SourceLevelA` (exported under this namespace): `Cleap.Bridge.Encoding` (step E3.1).
 
 /-! ## Numbers in the source -/
 
-/-- The source value of a natural number. -/
-def encNat : Nat → Val .nat
-  | 0 => .nzero
-  | n + 1 => .succ (encNat n)
-
-theorem encNat_total : ∀ n, Total (encNat n)
-  | 0 => .nzero
-  | n + 1 => .succ (encNat_total n)
-
-theorem encNat_injective : ∀ {m n : Nat}, encNat m = encNat n → m = n
-  | 0, 0, _ => rfl
-  | _ + 1, _ + 1, h => congrArg (· + 1) (encNat_injective (Val.succ.inj h))
-  | 0, _ + 1, h => nomatch h
-  | _ + 1, 0, h => nomatch h
-
-theorem num_encNat : ∀ {u : Val .nat} {n : Nat}, u.num? = some n → u = encNat n
-  | .bot, _, h => nomatch h
-  | .nzero, n, h => by cases h; rfl
-  | .succ u, n, h => by
-    simp only [Val.num?] at h
-    cases hu : u.num? with
-    | none => rw [hu] at h; cases h
-    | some m =>
-      rw [hu] at h; cases h
-      rw [num_encNat hu]; rfl
-
-theorem encNat_num : ∀ n, (encNat n).num? = some n
-  | 0 => rfl
-  | n + 1 => by simp only [encNat, Val.num?, encNat_num n]; rfl
+-- `encNat` and its lemmas: `Cleap.Bridge.Encoding` (step E3.1).
 
 /-- One term with coefficient 1 over the innermost variable. -/
 theorem lin1 (u : Val .nat) (s : Int) :
@@ -156,15 +128,7 @@ theorem ctx_data {p : List Nat} {s : KicsLean.TypeCode}
 def σT (n c : Nat) : Valuation :=
   val fun p => if p = [0] then gn n else if p = [3] then .app c [] else gn 0
 
-theorem coherent_val (r : List Nat → KicsLean.GTerm) : Coherent (val r) := by
-  intro i t h
-  show _ = ((val r i).args[t]?).getD (gn 0)
-  rw [List.getElem?_eq_getElem]
-  rfl
-
-theorem matchesTypeCode_gn : ∀ m, KicsLean.matchesTypeCode .nat (gn m) = true
-  | 0 => rfl
-  | m + 1 => matchesTypeCode_gn m
+-- `coherent_val`, `matchesTypeCode_gn`: `Cleap.Std.Ground` (step E3.1).
 
 theorem typeCodeOf_two : ∀ (i : KicsLean.ID) (s : KicsLean.TypeCode), KicsLean.typeCodeOf twoGuards.ctx i = some s →
     s = .nat ∧ ∀ n c, ∃ m, σT n c i = gn m
