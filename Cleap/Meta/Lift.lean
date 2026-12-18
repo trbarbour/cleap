@@ -4,6 +4,7 @@ import Cleap.Meta.Typing
 import Cleap.Meta.Alts
 import Cleap.Meta.ParamEvidence
 import Cleap.Meta.Legal
+import Cleap.Meta.Keys
 import Cleap.Meta.Admissible
 import Cleap.Meta.Audit
 
@@ -1295,6 +1296,11 @@ def liftGroup (src : Name) : CommandElabM Bool := do
   match st.mainGroup? with
   | some g => emitLegality g none lifts
   | none => emitLegality #[] lifts[0]? lifts
+  -- Pathwise key consistency (step S5.2, C3), in the same order; independent of the rest.
+  for g in st.siteGroups.reverse do emitKeys g none (g.map (· ++ `L))
+  match st.mainGroup? with
+  | some g => emitKeys g none lifts
+  | none => emitKeys #[] lifts[0]? lifts
   return true
 
 end Cleap.Meta
