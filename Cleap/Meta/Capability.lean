@@ -253,7 +253,7 @@ exactly when the diagnostic (`typingSource`, `#logic_typing`) reports a generate
 proof of the fixed statement (W7 of doc/TASK-B3.md), and checks independently that the statement
 is about the program `P`. Returns the context's name. -/
 def requireTypedCtx (claim stated : String) (q : Name) (P : Expr) (fallback : String) :
-    MetaM Name := do
+    MetaM (Name × Name) := do
   -- R2 of doc/TASK-B1.md: the lifter's record says the context is generated; a declaration
   -- that only has the name `q.ctx` is not taken for it.
   let ctx := q ++ `ctx
@@ -273,7 +273,7 @@ def requireTypedCtx (claim stated : String) (q : Name) (P : Expr) (fallback : St
     | .absent why => why
     | .wrongStatement t => s!"`{t}` is not the fixed statement"
     | _ => "no typing proof"
-  let refuse : MetaM Unit := throwError "logic: `{q}` has no typing evidence `{typed}` (D39: {claim} needs evidence that the program uses its typing context; `#logic_typing {q}`: {why}){fallback}"
+  let refuse {γ : Type} : MetaM γ := throwError "logic: `{q}` has no typing evidence `{typed}` (D39: {claim} needs evidence that the program uses its typing context; `#logic_typing {q}`: {why}){fallback}"
   match src with
   | .generated t | .byHand t =>
     match (← getEnv).find? t with
@@ -284,8 +284,8 @@ def requireTypedCtx (claim stated : String) (q : Name) (P : Expr) (fallback : St
       -- The independent check against the registered program.
       unless ← isDefEq ci.type (← typedStmtOfProgram (mkConst ctx) P) do
         throwError "logic: internal error, the fixed typing statement of `{q}` is not about its program{indentExpr P}"
+      return (ctx, t)
   | _ => refuse
-  return ctx
 
 /-- The fixed statement of a capability for the program `P` of the query `q` (K1), with the
 evidence collected while building it (R4 of doc/TASK-B1.md): for `source` and `sourceRaw`, the
@@ -325,7 +325,7 @@ def statementOf (c : Capability) (q : Name) (P : Expr) : MetaM (Expr × Array Na
     -- The position of the term: after the context for `source`.
     let o := if c == .source then 1 else 0
     if c == .source then
-      let ctx ← requireTypedCtx "`source`" "`source` (answers over well-typed valuations, step N2)" q P fallback
+      let (ctx, _) ← requireTypedCtx "`source`" "`source` (answers over well-typed valuations, step N2)" q P fallback
       unless ← isDefEq xs[4]! (mkConst ctx) do
         throwError "logic: internal error, cannot fix the typing context"
     if c != .paired then
@@ -356,8 +356,10 @@ def statementOf (c : Capability) (q : Name) (P : Expr) : MetaM (Expr × Array Na
       throwError "logic: the capability `certified` needs `Cleap.Bridge.Certified` (import the bridge)"
     -- W4 of doc/TASK-B3.md: stated in the generated context, with the typing source's reason
     -- for a refusal (D39).
-    let ctx ← requireTypedCtx "`certified`" "`certified` (every witness sound under one valuation well-typed in the context, D41)" q P ""
-    return (← mkAppM `Cleap.Bridge.Certified #[mkConst ctx, P], #[])
+    let (ctx, typed) ← requireTypedCtx "`certified`" "`certified` (every witness sound under one valuation well-typed in the context, D41)" q P ""
+    -- The typing proof registration required is evidence, whether or not the theorem uses it
+    -- (Codex on PR 134).
+    return (← mkAppM `Cleap.Bridge.Certified #[mkConst ctx, P], #[typed])
   | .covered => throwError "logic: internal error, `covered` is stated by `registerCoverage`"
   | .exact => throwError "logic: `exact` is derived from `iterates` and `good`; register those"
 
@@ -613,6 +615,11 @@ def registerCapability (thm q : Name) (c : Capability) : MetaM Unit := do
     throwError "logic: `{thm}` does not state the capability `{c.name}` of `{q}`; expected{indentExpr stmt}"
   if c == .certified then
     let (hand, gen) ← claimEvidence thm q
+    let mut hand := hand
+    let mut gen := gen
+    for n in fromStatement do
+      unless hand.contains n || gen.contains n do
+        if isGeneratedDecl (← getEnv) n then gen := gen.push n else hand := hand.push n
     let kind ← evidenceKind thm
     modifyEnv fun env => capabilityExt.addEntry env (c.key q, thm)
     modifyEnv fun env => registrationExt.addEntry env (c.key q, { statement := stmt, evidence := hand ++ gen })
@@ -872,6 +879,8 @@ elab "#logic_record " id:ident : command => do
     -- The claims of step B3: evidence by hand and generated apart (N5), its kind (N7), and for
     -- coverage the specification, scope and schedule (N2–N4).
     if let some ci := findIn claimExt env (c.key q) then
+      if c == .covered && ci.schedule != (findIn scheduleExt env q).getD `Cleap.Bridge.defaultSchedule then
+        return some s!"\n  {c.name}: {thm}; registered at the schedule {ci.schedule}, not the stated one (incomplete record); no profile"
       let cov := if c == .covered then
           s!"; specification: {ci.spec}; observations: {ci.scope}; schedule: {ci.schedule}; reading: {readingText env q}"
         else ""
@@ -885,7 +894,8 @@ elab "#logic_record " id:ident : command => do
   let combined := if both then
       match findIn claimExt env (Capability.covered.key q) with
       | some ci =>
-        if ci.universal then
+        if ci.schedule != (findIn scheduleExt env q).getD `Cleap.Bridge.defaultSchedule then ""
+        else if ci.universal then
           "\n  certified and covered: derived (`Cleap.Bridge.certified_covered`), for every observation, not registered"
         else
           s!"\n  certified and covered: derived (`Cleap.Bridge.certified_coveredOn`), for {ci.scope} only, not registered"
@@ -919,9 +929,13 @@ def certifiedOutcome (q : Name) : MetaM Outcome := do
 /-- The outcome of coverage for `q` (step B3): registered, else why not (W1, W2). -/
 def coveredOutcome (q : Name) : MetaM Outcome := do
   let env ← getEnv
-  if let some thm := findIn capabilityExt env (Capability.covered.key q) then
-    return .proved s!"{thm} (registered)" #[thm]
   let sched ← statedSchedule q
+  if let some thm := findIn capabilityExt env (Capability.covered.key q) then
+    -- Records merged at an import are checked again (Codex on PR 134).
+    if let some ci := findIn claimExt env (Capability.covered.key q) then
+      if ci.schedule != sched then
+        return .internalError s!"{thm} is registered at the schedule `{ci.schedule}`, but `{q}`'s stated schedule is `{sched}`"
+    return .proved s!"{thm} (registered)" #[thm]
   if sched != `Cleap.Bridge.defaultSchedule then
     let pr := sched ++ `progress
     let ok ← match env.find? pr with
