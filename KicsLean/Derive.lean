@@ -572,6 +572,14 @@ structure DInv (b : Branch) : Prop where
   log : ∀ e ∈ b.log, e ∈ DemandBound.posts (β := β) σ t
   roots : RootsIn (DemandBound.roots (β := β) t) b.map
 
+/-- **A2, legality at the posting branch** (step S5): every post reached by the probe at a branch
+that keeps the derivation's invariant passes `refsOK` at that branch. `RootRefs` implies it
+(`RootRefs.legal`); unlike it, a field reference is legal where the path has decided its parent. -/
+def RefsLegal : Prop :=
+  ∀ b : Branch, DInv (β := β) S t σ b → ∀ g a,
+    (BranchTerm.bprobe b t = .post g a ∨ BranchTerm.bprobe b t = .clash g a) →
+      LinAtom.refsOK S b.map a = true
+
 variable {S t σ}
 
 /-- **E8. No refusal** at a holding branch whose log is on the σ-path, for a good, key-consistent
@@ -588,6 +596,23 @@ theorem no_refusal (hG : Completes.Good t) (hK : KeyCons (β := β) σ t) (hR : 
     exact absurd (hK g a' a hm' hm) hne
   · rw [h]; cases Normalize.probe b.map (BranchTerm.erase t) <;> rfl
 
+/-- **C1, E8 with legality** (step S5): no refusal at a branch that keeps the invariant, for a
+good, key-consistent term whose posts are legal where they are posted. -/
+theorem no_refusal_legal (hG : Completes.Good t) (hK : KeyCons (β := β) σ t)
+    (hR : RefsLegal (β := β) S t σ) {b : Branch} (hI : DInv (β := β) S t σ b) :
+    refusedP S b (BranchTerm.bprobe b t) = false := by
+  rcases BranchTerm.bprobe_cases b t with ⟨g, a, h, _⟩ | ⟨g, a, a', h, hl, hne⟩ | h
+  · simp [h, refusedP, hR b hI g a (.inl h)]
+  · have hm := DemandBound.posts_mem (β := β) hG hI.valid hI.holds (.inr h)
+    have hm' := hI.log _ (AtomLog.mem_of_lookup hl)
+    exact absurd (hK g a' a hm' hm) hne
+  · rw [h]; cases Normalize.probe b.map (BranchTerm.erase t) <;> rfl
+
+/-- Root references are legal at every branch (S4's premise is a special case of A2). -/
+theorem RootRefs.legal (hG : Completes.Good t) (hR : RootRefs (β := β) S σ t) :
+    RefsLegal (β := β) S t σ := fun b hI _ _ h =>
+  LinAtom.rootOK_refsOK (hR _ (DemandBound.posts_mem (β := β) hG hI.valid hI.holds h)) b.map
+
 theorem mem_branchMaps' {i : ID} {D : DecisionMap} : ∀ {k : Nat} {ars : List Nat} {D' : DecisionMap},
     D' ∈ branchMaps i D k ars → ∃ k' a, D' = (i, .ctor k' a) :: D
   | _, [], _, h => by simp [branchMaps] at h
@@ -599,7 +624,7 @@ theorem mem_branchMaps' {i : ID} {D : DecisionMap} : ∀ {k : Nat} {ars : List N
 
 /-- One step: a value, or a child that keeps the invariant and grows the map or the log. -/
 theorem dstep (hG : Completes.Good t) (ht : TermTyping.Typed S t) (hK : KeyCons (β := β) σ t)
-    (hR : RootRefs (β := β) S σ t) {v : β} (hv : BranchTerm.semA σ t = .value v) {b : Branch}
+    (hR : RefsLegal (β := β) S t σ) {v : β} (hv : BranchTerm.semA σ t = .value v) {b : Branch}
     (hI : DInv (β := β) S t σ b) :
     (∃ a, BranchTerm.bprobe b t = .value a) ∨
       ∃ b' ∈ bchildren S b (BranchTerm.bprobe b t), DInv (β := β) S t σ b' ∧
@@ -639,7 +664,7 @@ theorem dstep (hG : Completes.Good t) (ht : TermTyping.Typed S t) (hK : KeyCons 
     | fail => rw [hp] at hb'; cases hb'
     | cut => rw [hp] at hb'; cases hb'
     | clash _ _ => rw [hp] at hb'; cases hb'
-  · rw [no_refusal hG hK hR hI.valid hI.holds hI.log] at h; cases h
+  · rw [no_refusal_legal hG hK hR hI] at h; cases h
 
 theorem nodup_of_map_nodup {γ δ : Type} (f : γ → δ) : ∀ {l : List γ}, (l.map f).Nodup → l.Nodup
   | [], _ => List.nodup_nil
@@ -658,7 +683,7 @@ theorem size_le (hc : Coherent σ) {b : Branch} (hI : DInv (β := β) S t σ b) 
   omega
 
 theorem derive_aux (hG : Completes.Good t) (ht : TermTyping.Typed S t) (hK : KeyCons (β := β) σ t)
-    (hR : RootRefs (β := β) S σ t) (hc : Coherent σ) {v : β} (hv : BranchTerm.semA σ t = .value v) :
+    (hR : RefsLegal (β := β) S t σ) (hc : Coherent σ) {v : β} (hv : BranchTerm.semA σ t = .value v) :
     ∀ (n : Nat) (b : Branch), DInv (β := β) S t σ b →
       (univ σ (fun r => sizeOf (σ (.prog r))) (DemandBound.roots (β := β) t)).length +
         (DemandBound.posts (β := β) σ t).length ≤ b.map.length + b.log.length + n →
@@ -681,12 +706,10 @@ theorem derive_aux (hG : Completes.Good t) (ht : TermTyping.Typed S t) (hK : Key
       obtain ⟨d, b'', a, hp, ha⟩ := ih b' hI' hn'
       exact ⟨d + 1, b'', a, .step hI.valid hI.holds hb' hp, ha⟩
 
-/-- **E9. Derivation from success** (T8, with Fable's root-reference premise): a good, typed term
-whose joint meaning under a coherent, well-typed `σ` is `v`, key-consistent and with root
-references on its σ-path, has a finite joint derivation under `σ` whose value has `v` as an
-instance. The valuation and the path come from the source side: no search is used (T9). -/
-theorem derivation_of_semA (hG : Completes.Good t) (ht : TermTyping.Typed S t)
-    (hK : KeyCons (β := β) σ t) (hR : RootRefs (β := β) S σ t) (hc : Coherent σ)
+/-- **C1, E9 with legality** (step S5): as `derivation_of_semA`, with the reference premise
+weakened to legality at the posting branch (A2). -/
+theorem derivation_of_semA_legal (hG : Completes.Good t) (ht : TermTyping.Typed S t)
+    (hK : KeyCons (β := β) σ t) (hR : RefsLegal (β := β) S t σ) (hc : Coherent σ)
     (hw : WellTypedValuation S σ) {v : β} (hv : BranchTerm.semA σ t = .value v) :
     ∃ d b a, JDerivation S t σ d b a ∧ Instance σ a v := by
   have hI0 : DInv (β := β) S t σ Branch.root :=
@@ -695,6 +718,16 @@ theorem derivation_of_semA (hG : Completes.Good t) (ht : TermTyping.Typed S t)
   obtain ⟨d, b, a, hp, ha⟩ := derive_aux hG ht hK hR hc hv _ Branch.root hI0
     (Nat.le_add_left _ _)
   exact ⟨d, b, a, ⟨hp, ha⟩, branch_instance hG (hp.valid_end) ha hp.holds_end hv⟩
+
+/-- **E9. Derivation from success** (T8, with Fable's root-reference premise): a good, typed term
+whose joint meaning under a coherent, well-typed `σ` is `v`, key-consistent and with root
+references on its σ-path, has a finite joint derivation under `σ` whose value has `v` as an
+instance. The valuation and the path come from the source side: no search is used (T9). -/
+theorem derivation_of_semA (hG : Completes.Good t) (ht : TermTyping.Typed S t)
+    (hK : KeyCons (β := β) σ t) (hR : RootRefs (β := β) S σ t) (hc : Coherent σ)
+    (hw : WellTypedValuation S σ) {v : β} (hv : BranchTerm.semA σ t = .value v) :
+    ∃ d b a, JDerivation S t σ d b a ∧ Instance σ a v :=
+  derivation_of_semA_legal hG ht hK (RootRefs.legal hG hR) hc hw hv
 
 end Derive
 
@@ -768,6 +801,8 @@ theorem N.L.rootRefs_of_guards {S : TypingCtx} {σ : Valuation} {t : N.L}
 #guard_msgs in #print axioms no_refusal
 /-- info: 'KicsLean.derivation_of_semA' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms derivation_of_semA
+/-- info: 'KicsLean.derivation_of_semA_legal' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms derivation_of_semA_legal
 /-- info: 'KicsLean.N.L.keyCons_of_guards' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms N.L.keyCons_of_guards
 /-- info: 'KicsLean.N.L.rootRefs_of_guards' depends on axioms: [propext, Quot.sound] -/
