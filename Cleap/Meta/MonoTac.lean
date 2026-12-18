@@ -1,6 +1,7 @@
 import Lean
 import KicsLean.GoodGeneric
 import KicsLean.Legal
+import KicsLean.KeyShape
 
 /-!
 # Cleap.Meta.MonoTac: syntax-directed monotonicity proofs (step E1, E1.2; decision K4)
@@ -41,7 +42,7 @@ def keysOf (e : Expr) : MetaM (Array Name) := do
 /-- Which argument of a goal the walk follows. Monotonicity goals `R … a b` follow the left
 side `a` (the second-to-last argument); goodness goals `GoodS Γ t` (step E1.3) follow the
 subject `t` (the last). -/
-inductive Mode | mono | good | typed | alts | legal
+inductive Mode | mono | good | typed | alts | legal | keys
   deriving BEq, Inhabited
 
 /-- The followed argument of a goal (see `Mode`). -/
@@ -53,6 +54,7 @@ def subject? (m : Mode) (e : Expr) : Option Expr :=
   | .typed => args.back?
   | .alts => args.back?
   | .legal => args.back?
+  | .keys => args.back?
 
 /-- The left side of a relation `R … a b`: the second-to-last explicit argument. -/
 def lhs? (e : Expr) : Option Expr := subject? .mono e
@@ -123,10 +125,55 @@ partial def subClose (fuel : Nat) (g : MVarId) : MetaM Bool := do
   catch _ => s.restore
   return false
 
+/-- Closes a side condition by a fixed set of rules (step S5.2: region inclusion and
+disjointness): a hypothesis of the same predicate, or a rule whose premises close the same way;
+an equation (a literal comparison of sites) by computation. A leaf closer with a small depth (K4). -/
+partial def ruleClose (rules : Array Name) (fuel : Nat) (g : MVarId) : MetaM Bool := do
+  if fuel == 0 then return false
+  if ← g.isAssigned then return true
+  let ty ← whnfR (← instantiateMVars (← g.getType))
+  if ty.isAppOfArity ``Eq 3 then
+    let s ← saveState
+    try g.refl; return true
+    catch _ => s.restore; return false
+  let head := ty.getAppFn.constName?
+  let hyps ← g.withContext do
+    return (← getLCtx).foldl (init := #[]) fun acc d =>
+      if d.isImplementationDetail || d.type.getAppFn.constName? != head then acc
+      else acc.push d.toExpr
+  for h in hyps do
+    if ← tryClose g h then return true
+  for r in rules do
+    let s ← saveState
+    try
+      let gs ← g.apply (← mkConstWithFreshMVarLevels r)
+      let mut ok := true
+      for sg in gs do
+        unless ← ruleClose rules (fuel - 1) sg do ok := false; break
+      if ok then return true
+      s.restore
+    catch _ => s.restore
+  return false
+
+/-- Region inclusion (step S5.2). -/
+def subRules : Array Name :=
+  #[``KicsLean.Region.Sub.refl, ``KicsLean.Region.Sub.bot, ``KicsLean.Region.Sub.union_left,
+    ``KicsLean.Region.Sub.under_cons, ``KicsLean.Region.Sub.inl, ``KicsLean.Region.Sub.inr]
+
+/-- Region disjointness (step S5.2): two sites of one supply by their literals first. -/
+def disjRules : Array Name :=
+  #[``KicsLean.Disj.bot_left, ``KicsLean.Disj.bot_right, ``KicsLean.Disj.sites',
+    ``KicsLean.Disj.only_only, ``KicsLean.Disj.union_left, ``KicsLean.Disj.union_right,
+    ``KicsLean.Disj.under_left, ``KicsLean.Disj.under_right]
+
 /-- One step of the walk on `g`, within the depth bound `fuel`. Returns `true` if `g` closed. -/
 partial def walk (m : Mode) (lemmas : Array Cand) (fuel : Nat) (g : MVarId) : MetaM Bool := do
   if fuel == 0 then return false
   if ← g.isAssigned then return true
+  -- Key consistency (step S5.2): a region a lemma leaves open is fixed by a later subgoal (a
+  -- disjointness or the inclusion of `KeyS.weak`), so it is not a goal of its own (and is not
+  -- introduced: `Region` is a predicate).
+  if m == .keys && (← instantiateMVars (← g.getType)).isConstOf ``KicsLean.Region then return true
   let g ← (do let (_, g') ← g.intros; pure g')
   let ty ← whnfR (← instantiateMVars (← g.getType))
   -- Fuel side conditions.
@@ -141,13 +188,27 @@ partial def walk (m : Mode) (lemmas : Array Cand) (fuel : Nat) (g : MVarId) : Me
   -- Typing side conditions (step N2d): the type code of an ID of the root supply and the site of
   -- a choice, read off the generated context by computation.
   -- Legality (step S5.1) has the same side conditions: a hole's type code.
-  if (m == .typed || m == .legal) && ty.isAppOfArity ``Eq 3 then
+  -- Key consistency (step S5.2): regions.
+  if m == .keys then
+    if ty.isAppOfArity ``KicsLean.Region.Sub 2 then return ← ruleClose subRules 10 g
+    if ty.isAppOfArity ``KicsLean.Disj 2 then return ← ruleClose disjRules 14 g
+  if (m == .typed || m == .legal || m == .keys) && ty.isAppOfArity ``Eq 3 then
     let s ← saveState
     try g.refl; return true
     catch _ => s.restore
     -- Or a hypothesis: the type code of a typed hole, in a match site's narrowing.
     try g.assumption; return true
     catch _ => s.restore; return false
+  -- Key consistency (step S5.2): a hypothesis that is the goal (a match site's scrutinee, whose
+  -- copied choice or guard the lemma states at a type it leaves open).
+  if m == .keys && ty.isAppOfArity ``KicsLean.KeyS 7 then
+    let hs ← g.withContext do
+      return (← getLCtx).foldl (init := #[]) fun acc d =>
+        if !d.isImplementationDetail && d.type.isAppOfArity ``KicsLean.KeyS 7 then
+          acc.push d.toExpr
+        else acc
+    for h in hs do
+      if ← tryClose g h then return true
   -- Hypotheses first: they are the arguments' own monotonicity.
   let hyps ← g.withContext do
     let mut out := #[]
@@ -169,6 +230,22 @@ partial def walk (m : Mode) (lemmas : Array Cand) (fuel : Nat) (g : MVarId) : Me
       if ok then return true
       s.restore
     catch _ => s.restore
+  -- Key consistency (step S5.2): the term's lemma gives its own region; the goal's contains it.
+  -- Only for a goal whose region is known (a premise's region is the lemma's to choose).
+  if m == .keys && ty.isAppOfArity ``KicsLean.KeyS 7 then
+    let U ← instantiateMVars ty.getAppArgs[5]!
+    unless U.isMVar do
+      let s ← saveState
+      try
+        let gs ← g.apply (← mkConstWithFreshMVarLevels ``KicsLean.KeyS.weak)
+        -- `gs` = `h : KeyS ?U t`, `hs : Sub ?U V`: the term first, then the inclusion.
+        match gs with
+        | h :: hs :: _ =>
+          if ← walk m lemmas (fuel - 1) h then
+            if ← ruleClose subRules 10 hs then return true
+          s.restore
+        | _ => s.restore
+      catch _ => s.restore
   -- Goodness: a hypothesis about the same subject in a smaller scope, weakened (scopes grow
   -- under a choice and in a continuation).
   -- Legality (step S5.1) weakens the same way, by `LegalS.weaken` (same argument order).
@@ -223,6 +300,11 @@ elab "cleap_alts " "[" ls:ident,* "]" : tactic => runWalk .alts "cleap_alts" ls.
 /-- `cleap_legal [l₁, …]`: the same walk on legality goals `LegalS S Γ t`, following `t`
 (step S5.1, C2); scopes weaken by `LegalS.weaken`, and a hole's type code closes as in typing. -/
 elab "cleap_legal " "[" ls:ident,* "]" : tactic => runWalk .legal "cleap_legal" ls.getElems
+
+/-- `cleap_keys [l₁, …]`: the same walk on key-consistency goals `KeyS σ K U t`, following `t`
+(step S5.2); a lemma's region is weakened to the goal's (`KeyS.weak`), and region inclusions and
+disjointness close by their rules. -/
+elab "cleap_keys " "[" ls:ident,* "]" : tactic => runWalk .keys "cleap_keys" ls.getElems
 
 /-- `cleap_typed [l₁, …]`: the same walk on typing goals `TermTyping.Typed Γ t`, following
 `t` (step N2d); equations (the type code of an ID, a branch site) close by computation. -/

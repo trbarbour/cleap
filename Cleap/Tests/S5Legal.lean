@@ -39,9 +39,6 @@ open KicsLean
 
 example : ∀ n, LegalS predQ.ctx [] (predQ.L n Supply.root) := predQ.legal
 
-/-- `DemandBound` for the lifted number type, by transport (emitted in S5.3). -/
-local instance : DemandBound Cleap.Tests.N.L (β := Cleap.Tests.N) :=
-  DemandBound.ofRef Cleap.Tests.N.L.toRef Cleap.Tests.N.L.ofRef (fun _ _ => rfl) id
 
 /-- **C2 for `predQ`**: its posts are legal at every branch of the derivation, at every fuel and
 every valuation, although it posts an atom on a field. -/

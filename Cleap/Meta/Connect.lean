@@ -14,6 +14,7 @@ import KicsLean.SortedAnswers
 import KicsLean.AltBound
 import KicsLean.Legal
 import KicsLean.BoolUnifyMono
+import KicsLean.KeyShape
 
 /-!
 # Cleap.Meta.Connect: generated types on the verified runtime (TASK-3i I1, decision J1)
@@ -771,6 +772,99 @@ def connectLegal (t L : Name) (r : RefShape) (lifted : List (Name × Nat)) :
     modify fun st => { st with messages := msgs0 }
     return #[]
 
+/-- Key-consistency lemmas of connected types (step S5.2): `T ↦` the walker's lemmas, and the
+inversions (suffix `_keys_inv`) a match site applies to its scrutinee. -/
+initialize keysLemmasExt : MapExt (Array Name) ← registerMapExt `Cleap.Meta.keysLemmasExt
+
+/-- The suffixes of the key-consistency declarations `connectKeys` adds under `T.L`. -/
+def keysSuffixes : List Name :=
+  [`instKeyShape, `instDemandBound, `toRef_keys, `ofRef_keys, `unify_keys, `hole_keys,
+   `narrow_keys]
+
+/-- The key-consistency lemmas of a connected type (step S5.2, Fable's design): the `KeyShape`
+instance by transport through `toRef` (posts are the reference's), `toRef`/`ofRef`, `=:=`, a
+hole, narrowing, and per constructor a lemma and (with an argument) its inversion: a
+constructor posts what its argument posts (numbers: `N.L.posts` follows `succ`). Only for the
+references with posts (numbers and Booleans). Returns the lemmas; empty if any failed, leaving
+the environment as it was (K11). -/
+def connectKeys (t L : Name) (r : RefShape) (lifted : List (Name × Nat)) :
+    CommandElabM (Array Name) := do
+  let env0 ← getEnv
+  if keysSuffixes.any (fun s => env0.contains (L ++ s)) then return #[]
+  unless env0.contains (r.ref ++ `unify_keys) && env0.contains (r.ref ++ `narrow_keys) do
+    return #[]
+  let msgs0 := (← get).messages
+  let errors0 := msgs0.toList.filter (·.severity == .error) |>.length
+  let n (s : Name) : Name := L ++ s
+  let id (s : Name) : Ident := mkCIdent (n s)
+  let LT := mkCIdent L
+  let RT := mkCIdent r.ref
+  withScope (fun sc => { sc with opts := Elab.async.set sc.opts false }) <| try
+    elabCommand (← `(command| instance $(mkIdent (n `instKeyShape)):ident : KicsLean.KeyShape $LT :=
+      KicsLean.KeyShape.ofRef $(id `toRef) (fun _ _ _ => rfl) (fun _ _ _ => rfl) rfl rfl
+        (fun _ => rfl)))
+    elabCommand (← `(command| theorem $(mkIdent (n `toRef_keys)):ident {σ : KicsLean.Valuation}
+        {K : KicsLean.ID → Option KicsLean.LinAtom} {U : KicsLean.Region} {t : $LT}
+        (h : KicsLean.KeyS σ K U t) : KicsLean.KeyS σ K U ($(id `toRef) t) :=
+      KicsLean.KeyS.ofPosts (r := t) rfl h))
+    elabCommand (← `(command| theorem $(mkIdent (n `ofRef_keys)):ident {σ : KicsLean.Valuation}
+        {K : KicsLean.ID → Option KicsLean.LinAtom} {U : KicsLean.Region} {t : $RT}
+        (h : KicsLean.KeyS σ K U t) : KicsLean.KeyS σ K U ($(id `ofRef) t) :=
+      KicsLean.KeyS.ofPosts (r := t) (show KicsLean.KeyShape.posts σ ($(id `toRef) ($(id `ofRef) t)) = _ by
+        rw [$(id `toRef_ofRef):ident]) h))
+    elabCommand (← `(command| theorem $(mkIdent (n `unify_keys)):ident (s : KicsLean.Supply)
+        {σ : KicsLean.Valuation} {K : KicsLean.ID → Option KicsLean.LinAtom}
+        {Ua Ub : KicsLean.Region} {a b : $LT} (ha : KicsLean.KeyS σ K Ua a)
+        (hb : KicsLean.KeyS σ K Ub b) (hd : KicsLean.Disj Ua Ub) :
+        KicsLean.KeyS σ K (KicsLean.Region.union Ua Ub) (KicsLean.unify s a b : KicsLean.Bool.L) :=
+      $(mkCIdent (r.ref ++ `unify_keys)) s ($(id `toRef_keys) ha) ($(id `toRef_keys) hb) hd))
+    elabCommand (← `(command| theorem $(mkIdent (n `hole_keys)):ident {σ : KicsLean.Valuation}
+        {K : KicsLean.ID → Option KicsLean.LinAtom} {U : KicsLean.Region} {i : KicsLean.ID} :
+        KicsLean.KeyS σ K U (KicsLean.NonDet.hole i : $LT) := KicsLean.KeyS.hole))
+    elabCommand (← `(command| theorem $(mkIdent (n `narrow_keys)):ident {β : Type}
+        [KicsLean.NonDet β] [KicsLean.KeyShape β] {σ : KicsLean.Valuation}
+        {K : KicsLean.ID → Option KicsLean.LinAtom} {U : KicsLean.Region} {i : KicsLean.ID}
+        {k : $LT → β}
+        (hk : ∀ x, KicsLean.KeyS σ K KicsLean.Region.bot x → KicsLean.KeyS σ K U (k x)) :
+        KicsLean.KeyS σ K U ($(id `narrow) i k) := by
+      rw [$(id `narrow_eq):ident]
+      exact $(mkCIdent (r.ref ++ `narrow_keys)) fun x hx => hk _ ($(id `ofRef_keys) hx)))
+    -- The derivation's demand bound, by transport (step S5.3, C5): posts are the reference's
+    -- (numbers and Booleans).
+    elabCommand (← `(command| instance $(mkIdent (n `instDemandBound)):ident :
+        KicsLean.DemandBound $LT (β := $(mkCIdent t)) :=
+      KicsLean.DemandBound.ofRef $(id `toRef) $(id `ofRef) (fun _ _ => rfl) id))
+    let mut lemmas : Array Name := #[n `toRef_keys, n `ofRef_keys, n `unify_keys, n `hole_keys,
+      n `narrow_keys]
+    for (lc, k) in lifted do
+      let short := Name.mkSimple (lc.getString!)
+      let nm := n (short.appendAfter "_keys")
+      if k == 0 then
+        elabCommand (← `(command| theorem $(mkIdent nm):ident {σ : KicsLean.Valuation}
+            {K : KicsLean.ID → Option KicsLean.LinAtom} {U : KicsLean.Region} :
+            KicsLean.KeyS σ K U $(mkCIdent lc) := KicsLean.KeyS.nil rfl))
+        lemmas := lemmas.push nm
+      else if k == 1 then
+        elabCommand (← `(command| theorem $(mkIdent nm):ident {σ : KicsLean.Valuation}
+            {K : KicsLean.ID → Option KicsLean.LinAtom} {U : KicsLean.Region} {a : $LT}
+            (h : KicsLean.KeyS σ K U a) : KicsLean.KeyS σ K U ($(mkCIdent lc) a) :=
+          KicsLean.KeyS.ofPosts (r := a) rfl h))
+        let inv := n (short.appendAfter "_keys_inv")
+        elabCommand (← `(command| theorem $(mkIdent inv):ident {σ : KicsLean.Valuation}
+            {K : KicsLean.ID → Option KicsLean.LinAtom} {U : KicsLean.Region} {a : $LT}
+            (h : KicsLean.KeyS σ K U ($(mkCIdent lc) a)) : KicsLean.KeyS σ K U a :=
+          KicsLean.KeyS.ofPosts (r := $(mkCIdent lc) a) rfl h))
+        lemmas := lemmas ++ #[nm, inv]
+      else throwError "key consistency: constructor `{lc}` has {k} arguments"
+    let errors := (← get).messages.toList.filter (·.severity == .error) |>.length
+    if errors > errors0 then throwError "the key-consistency lemmas did not elaborate"
+    recordGeneratedProofs (#[n `instKeyShape, n `instDemandBound] ++ lemmas)
+    return lemmas
+  catch _ =>
+    setEnv env0
+    modify fun st => { st with messages := msgs0 }
+    return #[]
+
 /-- Connects the lifted type of `t` to the reference `r` (see the module doc). -/
 def connectType (t : Name) (r : RefShape) (ctors : List (Name × Nat)) : CommandElabM Unit :=
   atRoot do
@@ -913,6 +1007,8 @@ def connectType (t : Name) (r : RefShape) (ctors : List (Name × Nat)) : Command
   modifyEnv fun env => altsLemmasExt.addEntry env (t, altsLemmas)
   let legalLemmas ← connectLegal t L r lifted
   modifyEnv fun env => legalLemmasExt.addEntry env (t, legalLemmas)
+  let keysLemmas ← connectKeys t L r lifted
+  modifyEnv fun env => keysLemmasExt.addEntry env (t, keysLemmas)
   recordGenerated (#[`toRef, `ofRef, `toVal, `ofVal, `refMaps, `instNormalize, `instSemantics,
     `instApproxOrder, `instUnify, `instKnown, `instEmbed, `instJointSem].map n)
   recordGeneratedProofs (#[`ofRef_toRef, `toRef_ofRef, `ofVal_toVal, `toVal_ofVal, `refIso,

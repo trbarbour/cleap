@@ -514,6 +514,186 @@ instance : DemandBound N.L where
   need_root hR hs h := N.L.need_root hR hs h
   assume_spec hR hs h := N.L.assume_spec hR hs h
 
+/-- The posts of a Boolean term on the σ-path (as `N.L.posts`). -/
+def Bool.L.posts (σ : Valuation) : Bool.L → List (ID × LinAtom)
+  | .choice i ars alts => match choose σ i ars with
+    | some k => posts σ (alts k)
+    | none => []
+  | .guard _ (.bind _) x => posts σ x
+  | .guard g (.atom a) x => (g, a) :: (if a.truth σ then posts σ x else [])
+  | _ => []
+
+namespace Bool.L
+
+/-- The roots a Boolean term can name in a choice or a binding, over every alternative. -/
+def roots : Bool.L → List Path
+  | .false => []
+  | .true => []
+  | .choice i ars alts => i.root :: (List.range ars.length).flatMap fun k => roots (alts k)
+  | .fail => []
+  | .hole _ => []
+  | .guard _ (.bind bs) x => bindsRoots bs ++ roots x
+  | .guard _ (.atom _) x => roots x
+  | .cut => []
+
+/-- **Posts are on the σ-path** (as `N.L.posts_mem`). -/
+theorem posts_mem {σ : Valuation} {b : Branch} (hm : Models σ b.map) (hA : b.log.AllTrue σ)
+    {Γ : Scope} {t : Bool.L} (ht : Bool.L.Scoped Γ t) : ScopeSat σ Γ → ∀ {g : ID} {a : LinAtom},
+    (Bool.L.bprobe b t = .post g a ∨ Bool.L.bprobe b t = .clash g a) →
+      (g, a) ∈ Bool.L.posts σ t := by
+  induction ht with
+  | false => intro _ _ _ h; simp [Bool.L.bprobe] at h
+  | true => intro _ _ _ h; simp [Bool.L.bprobe] at h
+  | @choice Γ i ars alts hi _ ih =>
+    intro hΓ g a h
+    have hdi := hi.defined hΓ
+    simp only [Bool.L.bprobe] at h
+    split at h
+    · simp at h
+    · rename_i d hl
+      split at h
+      · rename_i k hp
+        obtain ⟨hch, a', hars, har⟩ := choose_of_pick hm hdi hl hp
+        simp only [Bool.L.posts, hch]
+        refine ih k a' hars ?_ h
+        intro j c hjc
+        rcases List.mem_cons.mp hjc with he | hjc
+        · obtain ⟨rfl, rfl⟩ := Prod.mk.inj he; exact har
+        · exact hΓ _ _ hjc
+      · simp at h
+  | fail => intro _ _ _ h; simp [Bool.L.bprobe] at h
+  | hole _ =>
+    intro _ g a h
+    simp only [Bool.L.bprobe] at h
+    exact absurd h (by cases Bool.L.resolve _ _ <;> simp [BProbe.lift])
+  | @guard Γ g' c x _ _ ih =>
+    intro hΓ g a h
+    cases c with
+    | bind bs =>
+      simp only [Bool.L.bprobe] at h
+      split at h
+      · exact ih hΓ h
+      all_goals simp at h
+    | atom a₀ =>
+      simp only [Bool.L.bprobe] at h
+      split at h
+      · simp at h; obtain ⟨rfl, rfl⟩ := h; exact List.mem_cons_self
+      · rename_i a' hl
+        split at h
+        · rename_i he
+          subst he
+          have htr : a'.truth σ = Bool.true := hA (g', a') (AtomLog.mem_of_lookup hl)
+          simp only [Bool.L.posts, htr, if_true]
+          exact List.mem_cons_of_mem _ (ih hΓ h)
+        · simp at h; obtain ⟨rfl, rfl⟩ := h; exact List.mem_cons_self
+  | cut => intro _ _ _ h; simp [Bool.L.bprobe] at h
+
+/-- A `need` names a choice whose canonical ID has its root among the term's. -/
+theorem need_root {b : Branch} {R : List Path} (hR : RootsIn R b.map) :
+    ∀ {t : Bool.L}, (∀ p ∈ roots t, p ∈ R) → ∀ {c : ID} {ars : List Nat},
+      Bool.L.bprobe b t = .need c ars → c.root ∈ R := by
+  intro t
+  induction t with
+  | false => intro _ _ _ h; simp [Bool.L.bprobe] at h
+  | true => intro _ _ _ h; simp [Bool.L.bprobe] at h
+  | choice i ars alts ih =>
+    intro hs c ars' h
+    simp only [Bool.L.bprobe] at h
+    split at h
+    · cases h; exact canon_root hR (hs _ List.mem_cons_self)
+    · split at h
+      · rename_i d hl k hp
+        exact ih k (fun p hp' => hs p (List.mem_cons_of_mem _ (List.mem_flatMap.mpr
+          ⟨k, mem_range_of_lt (Decision.pick_lt hp), hp'⟩))) h
+      · cases h
+  | fail => intro _ _ _ h; simp [Bool.L.bprobe] at h
+  | hole i =>
+    intro _ _ _ h
+    simp only [Bool.L.bprobe] at h
+    exact absurd (BProbe.lift_eq_need h) (Bool.L.resolve_ne_need _)
+  | guard g c x ih =>
+    intro hs c' ars h
+    cases c with
+    | bind bs =>
+      simp only [Bool.L.bprobe] at h
+      split at h
+      · exact ih (fun p hp => hs p (List.mem_append_right _ hp)) h
+      all_goals cases h
+    | atom a =>
+      simp only [Bool.L.bprobe] at h
+      split at h
+      · cases h
+      · split at h
+        · exact ih hs h
+        · cases h
+  | cut => intro _ _ _ h; simp [Bool.L.bprobe] at h
+
+/-- An `assume` extends the map strictly, by bindings rooted among the term's. -/
+theorem assume_spec {b : Branch} {R : List Path} (hR : RootsIn R b.map) :
+    ∀ {t : Bool.L}, (∀ p ∈ roots t, p ∈ R) → ∀ {j : ID} {D' : DecisionMap},
+      Bool.L.bprobe b t = .assume j D' → RootsIn R D' ∧ b.map.length < D'.length := by
+  intro t
+  induction t with
+  | false => intro _ _ _ h; simp [Bool.L.bprobe] at h
+  | true => intro _ _ _ h; simp [Bool.L.bprobe] at h
+  | choice i ars alts ih =>
+    intro hs j D' h
+    simp only [Bool.L.bprobe] at h
+    split at h
+    · cases h
+    · split at h
+      · rename_i d hl k hp
+        exact ih k (fun p hp' => hs p (List.mem_cons_of_mem _ (List.mem_flatMap.mpr
+          ⟨k, mem_range_of_lt (Decision.pick_lt hp), hp'⟩))) h
+      · cases h
+  | fail => intro _ _ _ h; simp [Bool.L.bprobe] at h
+  | hole i =>
+    intro _ _ _ h
+    simp only [Bool.L.bprobe] at h
+    cases hr : Bool.L.resolve b.map i <;> rw [hr] at h <;> simp [BProbe.lift] at h
+    obtain ⟨rfl, rfl⟩ := h
+    exact absurd hr (Bool.L.resolve_ne_assume _)
+  | guard g c x ih =>
+    intro hs j D' h
+    cases c with
+    | bind bs =>
+      have hbs : BindsRootsIn R bs :=
+        bindsRoots_in fun p hp => hs p (List.mem_append_left _ hp)
+      cases hc : checkConstraint b.map (.bind bs) with
+      | ok =>
+        simp only [Bool.L.bprobe, hc] at h
+        exact ih (fun p hp => hs p (List.mem_append_right _ hp)) h
+      | bad => simp [Bool.L.bprobe, hc] at h
+      | atom => exact absurd hc (checkConstraint_bind_ne_atom _ _)
+      | missing j' D₁ =>
+        simp only [Bool.L.bprobe, hc] at h
+        cases h
+        obtain ⟨hadd, hne⟩ := checkConstraint_missing_spec hc
+        obtain ⟨hr, l, hl⟩ := addBinds_grows hR hbs hadd
+        refine ⟨hr, ?_⟩
+        have hlen : D'.length = l.length + b.map.length := by rw [hl, List.length_append]
+        omega
+    | atom a =>
+      simp only [Bool.L.bprobe] at h
+      split at h
+      · cases h
+      · split at h
+        · exact ih hs h
+        · cases h
+  | cut => intro _ _ _ h; simp [Bool.L.bprobe] at h
+
+end Bool.L
+
+/-- **The Boolean reference's demand bound** (step S5.3, C5). -/
+instance : DemandBound Bool.L where
+  posts := Bool.L.posts
+  roots := Bool.L.roots
+  posts_mem hG hV hH h :=
+    Bool.L.posts_mem (hV.ws.models hH.coherent hH.sat) hH.atoms (Bool.L.Good.scoped hG)
+      (fun _ _ h => nomatch h) h
+  need_root hR hs h := Bool.L.need_root hR hs h
+  assume_spec hR hs h := Bool.L.assume_spec hR hs h
+
 /-- **Transport** to a lifted type whose branch probe is the reference's, mapped. -/
 def DemandBound.ofRef {α ρ β β' : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β]
     [Completes α β] [TermTyping α β] [BranchTerm α β] [NonDet ρ] [Normalize ρ] [Semantics ρ β']
