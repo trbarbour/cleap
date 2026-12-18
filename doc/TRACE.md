@@ -1202,6 +1202,23 @@ Three were confirmed by reading `Cleap/Bridge/Statement.lean`: the combined coro
 | D32 scope | The proof's head names what is claimed | An opaque wrapper proves the same statement | **Revise:** from the checked type |
 | D41 alias-free derivation | Enough for the queries at hand | Every unifying query is declined | **Retain** as the special case; Q27 opened |
 
+## 62. Step V4 (TASK-V4.md): the pairing generated, completeness and soundness
+
+Complete (V4.0 to V4.4); `doc/reports/REPORT-V4.md`. `#logic_pairing q` emits `q.T`, `q.toRef_eq`, `q.cmpF`, `q.snd` and `q.natOnly`; the coverage of `call5`, `call6`, `call6U` and `predQ` is registered from generated arguments only. C6 met in substance (3 hand items, none query-specific), not in the letter.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| V4.0: the hand proofs' rule applications pinned; the dry run from generic lemmas | D34, Q26 | `Cleap/Bridge/PairGenPins.lean`, `PairGenDryRun.call5_cmpF'` |
+| Generic rules: equalities, `toRef` of guards, monotonicity of a generated recursion, guard supports, `IsRecP` | D34, D41, H4 | `CmpF.of_eq`, `Snd.of_eq`, `toRef_ensureL`, `recL_mono_all`, `recG_mono_all`, `BSupp`, `OpsSupp`, `Supp.ensureL_linAtom`, `ensureL_linAtom_mono`, `Supp.choice2`, `CmpF.letC`, `IsRecP.toRef` (`Cleap/Bridge/PairGenRules.lean`) |
+| The translation: one prediction with roots, one normal form, one unification; the differ | H1, H3, H5 | `tgt`, `emitTarget`, `#logic_target` (`Cleap/Meta/PairTarget.lean`); `f.toRef_rec`, `M.toRef_case` |
+| The emitters: completeness and soundness, goal-directed rules, side goals by the table | H2, H3, H6 | `emitCmpF`, `emitCmp`, `emitSnd`, `emitPairing`, `emitNatOnly`, `#logic_pairing` (`Cleap/Meta/PairGen.lean`) |
+| Failure: refusal by name, nothing emitted, `from` checks only (C2–C5, H5) | H5, H6, H7 | `PairGenTests.lean` C2–C5, G7 differ pins, census refusals, `C4H.T` absent |
+| G1–G3, H8: the four pairings, each of its hand statement | Q26, H8 | `call5.cmpF`/`.snd`, `call6.*`, `call6U.*`, `predQ.*`; `type_of%` examples |
+| G4, C6: coverage registered from generated arguments; the hand evidence guarded | Q26, D41, L22 | `call5_covered_gen`, `call6_covered_gen`, `call6U_covered_gen`, `predQ_covered_gen` (`Cleap/Bridge/PairGenReg.lean`); `#logic_record` pins; the C6 `run_meta` guard |
+| G5, G6: soundness of a run from `q.snd` | D34, Q26 | `sound_of_snd` (`PairGenRules`); `call5_run_sound`, `call6U_only_zero_gen` |
+| G7: mutants refused; the mutant's own pairing observes 2 | H7 | `call5M_obs_two` |
+| C7: axioms | L13 | `#print axioms` pins in `PairGenTests.lean` |
+
 ## 63. Step B4 (TASK-B4.md): what the registered claims let a user infer
 
 Complete; `doc/reports/REPORT-B4.md`.
