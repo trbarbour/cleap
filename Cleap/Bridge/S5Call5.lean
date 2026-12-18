@@ -74,7 +74,6 @@ hypothesis: at every fee slice there is a valuation under which every round of t
 schedule from some stage on has a witnessed candidate that holds and whose value has an instance
 encoding `v`; and, with stopping on, every run from some stage on shows such a candidate in its
 stream or ends at an exhaustive snapshot with one. -/
-@[logic_capability call5 covered]
 theorem call5_covered : Cleap.Bridge.Covered call5.ctx Cleap.Bridge.defaultSchedule
     (source% call5) Cleap.Bridge.scalarView call5.L := by
   intro v hv
@@ -83,10 +82,9 @@ theorem call5_covered : Cleap.Bridge.Covered call5.ctx Cleap.Bridge.defaultSched
     call5.good call5.typed (fun m _ => call5.bbranching m) hD hI
     (by
       show some _ = some v
-      rw [Cleap.Bridge.T6Run.enc_ofVal, ← encNat_eq, hv'])
+      rw [Cleap.Bridge.PairRoute.enc_ofVal, ← encNat_eq, hv'])
 
 /-- **Certified**, from the generated goodness and typing. -/
-@[logic_capability call5 certified]
 theorem call5_certified : Cleap.Bridge.Certified call5.ctx call5.L :=
   Cleap.Bridge.Certified.of_good_typed call5.good call5.typed
 
@@ -183,10 +181,6 @@ theorem call5M_unpaired : ¬ AtomPaired.SourceLevelA call5M.ctx (source% call5) 
 #print axioms call5M_unpaired
 /--
 info: Cleap.Bridge.LetFuelCall.call5: program Cleap.Bridge.LetFuelCall.call5.L; typing context: generated (Cleap.Bridge.LetFuelCall.call5.ctx); reading: binding
-  certified: Cleap.Bridge.S5Call5.call5_certified; scope: every witnessed entry, at every schedule, stopping mode, list of indices and fee slice; typed certification: the conjunction with typing (`Cleap.Bridge.LetFuelCall.call5.typed`, generated); evidence by hand: [Cleap.Bridge.S5Call5.call5_certified]; generated: [Cleap.Bridge.LetFuelCall.call5.good, Cleap.Bridge.LetFuelCall.call5.typed]; kind: an instance of the universal theorem `Cleap.Bridge.Certified.of_good_typed` at `Cleap.Bridge.LetFuelCall.call5.good`, `Cleap.Bridge.LetFuelCall.call5.typed`; counts: generated 2, reusable 0, by hand for the query 0, registration by hand 1; axioms: propext + Quot.sound; typed certification axioms (with `Cleap.Bridge.LetFuelCall.call5.typed`): propext + Quot.sound
-  covered: Cleap.Bridge.S5Call5.call5_covered; specification: the reader's term `source% Cleap.Bridge.LetFuelCall.call5` with the registered encoding; observations: every observation of the specification (a universal statement); schedule: Cleap.Bridge.defaultSchedule (closer: KicsLean.Linear.intervalCloser); threshold: per observation and fee slice; reading: binding; evidence by hand: [Cleap.Bridge.S5Call5.call5_covered, Cleap.Bridge.instFaithfulNNat, Cleap.Bridge.S5Call5.call5_derivation, Cleap.Bridge.T6Run.enc_ofVal, Cleap.Bridge.PairComplete.encNat_eq, Cleap.Bridge.LetFuelCall.call5_obs, Cleap.Bridge.LetFuelCall.call5_paired, Cleap.Bridge.S5Call5.call5_semA_lift, Cleap.Bridge.PairCompleteF.paired_ofF, Cleap.Bridge.LetFuelCall.call5_snd, Cleap.Bridge.LetFuelCall.call5_cmpF, Cleap.Bridge.LetFuelCall.call5_toRef, Cleap.Bridge.PairChecked.CmpF.let_, Cleap.Bridge.PairComplete.Cmp.free, Cleap.Bridge.PairLetF.CmpF.letF, Cleap.Bridge.LetFuelCall.addV_cmpF, Cleap.Bridge.PairRecGen.Supp.addR, Cleap.Bridge.LetFuelCall.letCmp_add₂, Cleap.Bridge.PairLetF.addR_refines, Cleap.Bridge.PairLetF.LetCmp.of_mono, Cleap.Bridge.PairLetF.addR_mono₂, Cleap.Bridge.PairRec.CmpF.recNat, Cleap.Bridge.PairComplete.Cmp.var, Cleap.Bridge.LetFuelCall.suppEnv_get, Cleap.Bridge.PairCompleteF.Cmp.toF, Cleap.Bridge.PairRecGen.CmpF.succ, Cleap.Bridge.PairRecGen.add_toRef, Cleap.Bridge.PairSound.Snd.let_, Cleap.Bridge.PairSound.Snd.free, Cleap.Bridge.LetFuelCall.addV_snd, Cleap.Bridge.PairRec.Snd.recNat, Cleap.Bridge.PairSound.Snd.var, Cleap.Bridge.PairSound.Snd.succ, Cleap.Bridge.LetFuelCall.ofNat_le_same]; generated: [Cleap.Bridge.LetFuelCall.call5.R, Cleap.Tests.N.L.instLawfulBProbe, Cleap.Bridge.LetFuelCall.call5.good, Cleap.Bridge.LetFuelCall.call5.typed, Cleap.Bridge.LetFuelCall.call5.bbranching, Cleap.Bridge.LetFuelCall.call5.keyCons, Cleap.Tests.N.L.instLegalProbe, Cleap.Bridge.LetFuelCall.call5.legal]; kind: a theorem about this query; counts: generated 8, reusable 10, by hand for the query 23, registration by hand 1; axioms: propext + Quot.sound
-  sound: not registered
-  certified and covered (the literal conjunction of the two, not correctness): derived (`Cleap.Bridge.certified_covered`), for every observation, not registered
 -/
 #guard_msgs in
 #logic_record call5

@@ -32,6 +32,11 @@ Modules (the split REPORT-3x section 5 recommends):
 * `Cleap.Std.ProdJoint`: what an instance of a pair is, on hand-built products (step P3.4).
 * `Cleap.Std.ProdStep`, `Cleap.Std.ProdModel`: a pair's obligations of `Completes`, as theorems
   beside the class: one step of simulation and the common model (step P4).
+* `Cleap.Std.ProdInst` (step P5) is **not** imported here: the product owner's instances on the
+  split interface (`Semantics`, `TermTyping`, `Simulates`, `Agrees`). With them in scope a
+  pair-valued `@[logic] def` gets typing, and the generator's attempt at its conservation
+  theorem, meant to fail quietly, escapes as an error because it elaborates asynchronously
+  (`REPORT-P5.md` F5); until that is fixed, a client imports the module.
 
 The tests are in `Cleap/Tests/`; `lake build` builds them through `CleapTests`.
 -/

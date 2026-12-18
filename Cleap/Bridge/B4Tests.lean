@@ -20,6 +20,8 @@ doc/TASK-B4.md. `t6`'s view laws (T6), its source soundness (T2) and the two bad
 
 namespace Cleap.Bridge.B4Tests
 
+open Cleap.Bridge.PairRoute (value_toRef sourceSound_of_snd)
+
 open Lean Meta Elab Cleap.Meta
 open KicsLean
 open Cleap.Tests (N)
@@ -32,14 +34,6 @@ macro "noData_tac" c:ident r:ident : tactic => `(tactic| (
   intro p s h
   simp only [$c:ident, $r:ident] at h
   repeat (first | (split at h) | cases h)))
-
-/-- A joint value of a lifted number run is the numeral of its reference run. -/
-theorem value_toRef {σ : Valuation} {t : Cleap.Tests.N.L} {w : N}
-    (h : BranchTerm.semA σ t = .value w) :
-    ∃ b, KicsLean.N.L.semA σ t.toRef = .value b ∧ w = Cleap.Tests.N.L.ofVal b := by
-  change (BranchTerm.semA σ t.toRef).map _ = _ at h
-  obtain ⟨b, hb, he⟩ := KicsLean.Transport.Sem.map_eq_value h
-  exact ⟨b, hb, he.symm⟩
 
 /-- The numeral `1`, as a source term. -/
 def oneS : Tm [] .nat := .succ .nzero
@@ -92,7 +86,7 @@ theorem oneTwo_coversObs {σ : Valuation} {b : Nat} (hσ : Coherent σ)
     (wellTyped_of_noData oneTwo_noData σ) h
   exact Cleap.Bridge.coversObs_of_derivation (β := N) (n := 0) oneTwo.ctx KicsLean.Linear.intervalCloser oneTwo.R
     oneTwo.good oneTwo.typed (fun m _ => oneTwo.bbranching m) hD hI
-    (congrArg some (Cleap.Bridge.T6Run.enc_ofVal b))
+    (congrArg some (Cleap.Bridge.PairRoute.enc_ofVal b))
 
 /-- **T1, certified.** -/
 theorem oneTwo_certified : Cleap.Bridge.Certified oneTwo.ctx oneTwo.L :=
@@ -120,7 +114,7 @@ theorem oneTwo_not_sound :
     (oneTwo.typed _) oneTwo_round2.1 oneTwo_round2.2 (Valuation.ofRoots_coherent _)
     (wellTyped_of_noData oneTwo_noData σ₂) (oneTwo_sem₂ _)
   have ho := h 0 Cleap.Bridge.defaultSchedule 2 c hc σ₂ _ _ hH hI
-    (congrArg some (Cleap.Bridge.T6Run.enc_ofVal 2))
+    (congrArg some (Cleap.Bridge.PairRoute.enc_ofVal 2))
   exact absurd (Cleap.Source.Val.ofNat_injective (obs_oneS ho)) (by decide)
 
 /-! ## R2, R6: named positives for `oneTwo`, its reader's term, and its source soundness -/
@@ -132,22 +126,10 @@ theorem oneTwo_snd (n : Nat) (σ : Valuation) :
     Cleap.Bridge.PairSound.Snd.nzero) (Cleap.Bridge.PairSound.Snd.succ
     (Cleap.Bridge.PairSound.Snd.succ Cleap.Bridge.PairSound.Snd.nzero))
 
-/-- Source soundness of a number query from the soundness direction of its pairing. -/
-theorem sound_of_snd {S : TypingCtx} {e : Tm [] .nat} {P : Program Cleap.Tests.N.L}
-    (hG : ∀ n, Completes.Good (P n Supply.root)) (ht : ∀ n, TermTyping.Typed S (P n Supply.root))
-    (hs : ∀ n σ, Coherent σ → Snd σ .nil e (P n Supply.root).toRef) :
-    Cleap.Bridge.SourceSound S e Cleap.Bridge.scalarView P :=
-  Cleap.Bridge.SourceSound.of_semA hG ht fun n σ w v hc hw h hv => by
-    obtain ⟨b, hb, rfl⟩ := value_toRef h
-    cases hv
-    rw [Cleap.Bridge.T6Run.enc_ofVal]
-    exact Cleap.Bridge.PairSound.answersA_sound (P := fun n s => (P n s).toRef)
-      (fun n σ hc => hs n σ hc) S ⟨n, σ, hc, hw, hb⟩
-
 @[logic_capability oneTwo sound]
 theorem oneTwo_sound : Cleap.Bridge.SourceSound oneTwo.ctx (source% oneTwo) Cleap.Bridge.scalarView
     oneTwo.L :=
-  sound_of_snd oneTwo.good oneTwo.typed fun n σ _ => oneTwo_snd n σ
+  sourceSound_of_snd oneTwo.good oneTwo.typed fun n σ _ => oneTwo_snd n σ
 
 theorem oneTwo_obs1 : Obs (source% oneTwo) (Val.ofNat 1) :=
   ⟨Total.ofNat 1, Derives.choice_iff.mpr (.inl (.succ .nzero))⟩
@@ -249,8 +231,8 @@ info: Cleap.Bridge.B4Tests.w5q: program Cleap.Bridge.B4Tests.w5q.L; typing conte
 /--
 info: Cleap.Bridge.B4Tests.oneTwo: program Cleap.Bridge.B4Tests.oneTwo.L; typing context: generated (Cleap.Bridge.B4Tests.oneTwo.ctx); reading: binding
   certified: Cleap.Bridge.B4Tests.oneTwo_cert_direct; scope: every witnessed entry, at every schedule, stopping mode, list of indices and fee slice; typed certification: the conjunction with typing (`Cleap.Bridge.B4Tests.oneTwo.typed`, generated); evidence by hand: [Cleap.Bridge.B4Tests.oneTwo_cert_direct]; generated: [Cleap.Bridge.B4Tests.oneTwo.good, Cleap.Bridge.B4Tests.oneTwo.typed]; kind: an instance of the universal theorem `Cleap.Bridge.Certified.of_good_typed` at `Cleap.Bridge.B4Tests.oneTwo.good`, `Cleap.Bridge.B4Tests.oneTwo.typed`; counts: generated 2, reusable 0, by hand for the query 0, registration by hand 1; axioms: propext + Quot.sound; typed certification axioms (with `Cleap.Bridge.B4Tests.oneTwo.typed`): propext + Quot.sound
-  covered: Cleap.Bridge.B4Tests.oneTwo_named; specification: the reader's term `source% Cleap.Bridge.B4Tests.oneTwo` with the registered encoding; observations: the listed observations [Val.ofNat 1, Val.ofNat 2], each shown to be one; schedule: Cleap.Bridge.defaultSchedule (closer: Linear.intervalCloser); threshold: per observation and fee slice; reading: binding; evidence by hand: [Cleap.Bridge.B4Tests.oneTwo_named, Cleap.Bridge.instFaithfulNNat, Cleap.Bridge.B4Tests.oneTwo_obs1, Cleap.Bridge.B4Tests.oneTwo_obs2, Cleap.Bridge.B4Tests.oneTwo_coversObs, Cleap.Bridge.B4Tests.oneTwo_sem₁, Cleap.Bridge.B4Tests.oneTwo_sem₂, Cleap.Bridge.B4Tests.oneTwo_L, Cleap.Bridge.B4Tests.oneTwo_noData, Cleap.Bridge.T6Run.enc_ofVal]; generated: [Cleap.Bridge.B4Tests.oneTwo.good, Cleap.Bridge.B4Tests.oneTwo.typed, Cleap.Bridge.B4Tests.oneTwo.keyCons, Cleap.Tests.N.L.instLegalProbe, Cleap.Bridge.B4Tests.oneTwo.legal, Cleap.Tests.N.L.instLawfulBProbe, Cleap.Bridge.B4Tests.oneTwo.R, Cleap.Bridge.B4Tests.oneTwo.bbranching]; kind: an instance of the universal theorem `And.intro`; counts: generated 8, reusable 2, by hand for the query 7, registration by hand 1; axioms: propext + Quot.sound
-  sound: Cleap.Bridge.B4Tests.oneTwo_sound; specification: the reader's term `source% Cleap.Bridge.B4Tests.oneTwo` with the registered encoding; candidates: every candidate of every round, at every schedule and fee slice, under every valuation and instance it represents; reading: binding; evidence by hand: [Cleap.Bridge.B4Tests.oneTwo_sound, Cleap.Bridge.B4Tests.sound_of_snd, Cleap.Bridge.B4Tests.oneTwo_snd, Cleap.Bridge.instFaithfulNNat, Cleap.Bridge.AtomPairedGen.toRef_choice2, Cleap.Bridge.PairSound.Snd.choice, Cleap.Bridge.PairSound.Snd.succ, Cleap.Bridge.PairSound.Snd.nzero, Cleap.Bridge.B4Tests.value_toRef, Cleap.Bridge.T6Run.enc_ofVal, Cleap.Bridge.PairSound.answersA_sound]; generated: [Cleap.Bridge.B4Tests.oneTwo.good, Cleap.Bridge.B4Tests.oneTwo.typed]; kind: a theorem about this query; counts: generated 2, reusable 8, by hand for the query 2, registration by hand 1; axioms: propext + Quot.sound
+  covered: Cleap.Bridge.B4Tests.oneTwo_named; specification: the reader's term `source% Cleap.Bridge.B4Tests.oneTwo` with the registered encoding; observations: the listed observations [Val.ofNat 1, Val.ofNat 2], each shown to be one; schedule: Cleap.Bridge.defaultSchedule (closer: Linear.intervalCloser); threshold: per observation and fee slice; reading: binding; evidence by hand: [Cleap.Bridge.B4Tests.oneTwo_named, Cleap.Bridge.instFaithfulNNat, Cleap.Bridge.B4Tests.oneTwo_obs1, Cleap.Bridge.B4Tests.oneTwo_obs2, Cleap.Bridge.B4Tests.oneTwo_coversObs, Cleap.Bridge.B4Tests.oneTwo_sem₁, Cleap.Bridge.B4Tests.oneTwo_sem₂, Cleap.Bridge.B4Tests.oneTwo_L, Cleap.Bridge.B4Tests.oneTwo_noData, Cleap.Bridge.PairRoute.enc_ofVal]; generated: [Cleap.Bridge.B4Tests.oneTwo.good, Cleap.Bridge.B4Tests.oneTwo.typed, Cleap.Bridge.B4Tests.oneTwo.keyCons, Cleap.Tests.N.L.instLegalProbe, Cleap.Bridge.B4Tests.oneTwo.legal, Cleap.Tests.N.L.instLawfulBProbe, Cleap.Bridge.B4Tests.oneTwo.R, Cleap.Bridge.B4Tests.oneTwo.bbranching]; kind: an instance of the universal theorem `And.intro`; counts: generated 8, reusable 2, by hand for the query 7, registration by hand 1; axioms: propext + Quot.sound
+  sound: Cleap.Bridge.B4Tests.oneTwo_sound; specification: the reader's term `source% Cleap.Bridge.B4Tests.oneTwo` with the registered encoding; candidates: every candidate of every round, at every schedule and fee slice, under every valuation and instance it represents; reading: binding; evidence by hand: [Cleap.Bridge.B4Tests.oneTwo_sound, Cleap.Bridge.PairRoute.sourceSound_of_snd, Cleap.Bridge.B4Tests.oneTwo_snd, Cleap.Bridge.instFaithfulNNat, Cleap.Bridge.AtomPairedGen.toRef_choice2, Cleap.Bridge.PairSound.Snd.choice, Cleap.Bridge.PairSound.Snd.succ, Cleap.Bridge.PairSound.Snd.nzero]; generated: [Cleap.Bridge.B4Tests.oneTwo.good, Cleap.Bridge.B4Tests.oneTwo.typed]; kind: a theorem about this query; counts: generated 2, reusable 6, by hand for the query 1, registration by hand 1; axioms: propext + Quot.sound
   certified and covered (the literal conjunction of the two, not correctness): derived (`Cleap.Bridge.certified_coveredNamed`), only for the listed observations [Val.ofNat 1, Val.ofNat 2], each shown to be one, not registered
   correct: not assembled (logic: correctness of `Cleap.Bridge.B4Tests.oneTwo` is not assembled: the coverage `Cleap.Bridge.B4Tests.oneTwo_named` is of named positives, the listed observations [Val.ofNat 1, Val.ofNat 2], each shown to be one, not of every observation)
 -/
@@ -335,14 +317,14 @@ theorem e12_snd (n : Nat) (σ : Valuation) : Snd σ .nil (source% e12) (e12.L n 
 /-- **T2, `e12` source-sound**: from its pairing's soundness direction. -/
 @[logic_capability Cleap.Tests.EmptyLog.e12 sound]
 theorem e12_sound : Cleap.Bridge.SourceSound e12.ctx (source% e12) Cleap.Bridge.scalarView e12.L :=
-  sound_of_snd e12.good e12.typed fun n σ _ => e12_snd n σ
+  sourceSound_of_snd e12.good e12.typed fun n σ _ => e12_snd n σ
 
 -- R5: `e12`'s three directions apart; its coverage is a named list, so no correctness row.
 /--
 info: Cleap.Tests.EmptyLog.e12: program Cleap.Tests.EmptyLog.e12.L; typing context: generated (Cleap.Tests.EmptyLog.e12.ctx); reading: joint (`Cleap.Tests.EmptyLog.e12.L` may post an atom)
   certified: Cleap.Bridge.ClaimsTests.e12_cert; scope: every witnessed entry, at every schedule, stopping mode, list of indices and fee slice; typed certification: the conjunction with typing (`Cleap.Tests.EmptyLog.e12.typed`, generated); evidence by hand: [Cleap.Bridge.ClaimsTests.e12_cert]; generated: [Cleap.Tests.EmptyLog.e12.good, Cleap.Tests.EmptyLog.e12.typed]; kind: an instance of the universal theorem `Cleap.Bridge.Certified.of_good_typed` at `Cleap.Tests.EmptyLog.e12.good`, `Cleap.Tests.EmptyLog.e12.typed`; counts: generated 2, reusable 0, by hand for the query 0, registration by hand 1; axioms: propext + Quot.sound; typed certification axioms (with `Cleap.Tests.EmptyLog.e12.typed`): propext + Quot.sound
-  covered: Cleap.Bridge.ClaimsTests.e12_named_covered; specification: the reader's term `source% Cleap.Tests.EmptyLog.e12` with the registered encoding; observations: the listed observations [Val.ofNat 1], each shown to be one; schedule: Cleap.Bridge.defaultSchedule (closer: Linear.intervalCloser); threshold: per observation and fee slice; reading: joint (`Cleap.Tests.EmptyLog.e12.L` may post an atom); evidence by hand: [Cleap.Bridge.ClaimsTests.e12_named_covered, Cleap.Bridge.instFaithfulNNat, Cleap.Bridge.ClaimsTests.e12_obs1, Cleap.Bridge.ClaimsTests.e12_plain_covered, Cleap.Bridge.ClaimsTests.σP_wellTyped, Cleap.Bridge.ClaimsTests.e12_sem1, Cleap.Bridge.T6Run.enc_ofVal, Cleap.Tests.EmptyLog.σP_holds]; generated: [Cleap.Tests.EmptyLog.e12.good, Cleap.Tests.EmptyLog.e12.typed, Cleap.Tests.EmptyLog.e12.keyCons, Cleap.Tests.N.L.instLegalProbe, Cleap.Tests.EmptyLog.e12.legal, Cleap.Tests.N.L.instLawfulBProbe, Cleap.Tests.EmptyLog.e12.R, Cleap.Tests.EmptyLog.e12.bbranching]; kind: an instance of the universal theorem `And.intro`; counts: generated 8, reusable 3, by hand for the query 4, registration by hand 1; axioms: propext + Quot.sound
-  sound: Cleap.Bridge.B4Tests.e12_sound; specification: the reader's term `source% Cleap.Tests.EmptyLog.e12` with the registered encoding; candidates: every candidate of every round, at every schedule and fee slice, under every valuation and instance it represents; reading: joint (`Cleap.Tests.EmptyLog.e12.L` may post an atom); evidence by hand: [Cleap.Bridge.B4Tests.e12_sound, Cleap.Bridge.B4Tests.sound_of_snd, Cleap.Bridge.B4Tests.e12_snd, Cleap.Bridge.instFaithfulNNat, Cleap.Bridge.AtomPairedGen.toRef_choice2, Cleap.Tests.Milestone.toRef_hom, Cleap.Bridge.PairSound.Snd.choice, Cleap.Bridge.PairSound.Snd.succ, Cleap.Bridge.PairSound.Snd.nzero, Cleap.Bridge.PairSound.Snd.let_, Cleap.Bridge.PairSound.Snd.free, Cleap.Bridge.PairSound.Snd.atom, Cleap.Bridge.AtomPairedGen.ops1, Cleap.Bridge.PairSound.Snd.var, Cleap.Bridge.B4Tests.value_toRef, Cleap.Bridge.T6Run.enc_ofVal, Cleap.Bridge.PairSound.answersA_sound]; generated: [Cleap.Tests.EmptyLog.e12.good, Cleap.Tests.EmptyLog.e12.typed, Bool.L.toRef_ofRef]; kind: a theorem about this query; counts: generated 3, reusable 11, by hand for the query 5, registration by hand 1; axioms: propext + Quot.sound
+  covered: Cleap.Bridge.ClaimsTests.e12_named_covered; specification: the reader's term `source% Cleap.Tests.EmptyLog.e12` with the registered encoding; observations: the listed observations [Val.ofNat 1], each shown to be one; schedule: Cleap.Bridge.defaultSchedule (closer: Linear.intervalCloser); threshold: per observation and fee slice; reading: joint (`Cleap.Tests.EmptyLog.e12.L` may post an atom); evidence by hand: [Cleap.Bridge.ClaimsTests.e12_named_covered, Cleap.Bridge.instFaithfulNNat, Cleap.Bridge.ClaimsTests.e12_obs1, Cleap.Bridge.ClaimsTests.e12_plain_covered, Cleap.Bridge.ClaimsTests.σP_wellTyped, Cleap.Bridge.ClaimsTests.e12_sem1, Cleap.Bridge.PairRoute.enc_ofVal, Cleap.Tests.EmptyLog.σP_holds]; generated: [Cleap.Tests.EmptyLog.e12.good, Cleap.Tests.EmptyLog.e12.typed, Cleap.Tests.EmptyLog.e12.keyCons, Cleap.Tests.N.L.instLegalProbe, Cleap.Tests.EmptyLog.e12.legal, Cleap.Tests.N.L.instLawfulBProbe, Cleap.Tests.EmptyLog.e12.R, Cleap.Tests.EmptyLog.e12.bbranching]; kind: an instance of the universal theorem `And.intro`; counts: generated 8, reusable 3, by hand for the query 4, registration by hand 1; axioms: propext + Quot.sound
+  sound: Cleap.Bridge.B4Tests.e12_sound; specification: the reader's term `source% Cleap.Tests.EmptyLog.e12` with the registered encoding; candidates: every candidate of every round, at every schedule and fee slice, under every valuation and instance it represents; reading: joint (`Cleap.Tests.EmptyLog.e12.L` may post an atom); evidence by hand: [Cleap.Bridge.B4Tests.e12_sound, Cleap.Bridge.PairRoute.sourceSound_of_snd, Cleap.Bridge.B4Tests.e12_snd, Cleap.Bridge.instFaithfulNNat, Cleap.Bridge.AtomPairedGen.toRef_choice2, Cleap.Tests.Milestone.toRef_hom, Cleap.Bridge.PairSound.Snd.choice, Cleap.Bridge.PairSound.Snd.succ, Cleap.Bridge.PairSound.Snd.nzero, Cleap.Bridge.PairSound.Snd.let_, Cleap.Bridge.PairSound.Snd.free, Cleap.Bridge.PairSound.Snd.atom, Cleap.Bridge.AtomPairedGen.ops1, Cleap.Bridge.PairSound.Snd.var]; generated: [Cleap.Tests.EmptyLog.e12.good, Cleap.Tests.EmptyLog.e12.typed, Bool.L.toRef_ofRef]; kind: a theorem about this query; counts: generated 3, reusable 8, by hand for the query 5, registration by hand 1; axioms: propext + Quot.sound
   certified and covered (the literal conjunction of the two, not correctness): derived (`Cleap.Bridge.certified_coveredNamed`), only for the listed observations [Val.ofNat 1], each shown to be one, not registered
   correct: not assembled (logic: correctness of `Cleap.Tests.EmptyLog.e12` is not assembled: the coverage `Cleap.Bridge.ClaimsTests.e12_named_covered` is of named positives, the listed observations [Val.ofNat 1], each shown to be one, not of every observation)
 -/

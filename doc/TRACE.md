@@ -1336,3 +1336,58 @@ A correction to `doc/reports/REPORT-V4.md` (G4): `predQ`'s coverage was first re
 | Q24 interface | One class with two untyped obligations | The untyped existence is false for a good, typed pair (step P4) | **Revise:** split; typed existence under a compatible map |
 | D36 public model | Columns of the log | Canonical columns can be fewer than raw ones (run) | **Retain** the raw statement; expand the model through a checked map |
 | Q27 | Open | Representatives and reachability exist already; the log stays raw | **Answer** recorded; the switch planned as one change |
+
+## 68. Step V5 (TASK-V5.md): from one declaration to a proof of its correctness claim
+
+Complete (V5.0–V5.5); `doc/reports/REPORT-V5.md`. A fresh client module gets `q.correct` with no query lemma and no registration by hand.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| V5.0: the records before the step | D41 | I1 (`/mnt/project-files/v5/i1-records.txt`; pins at PR 150's parent) |
+| V5.1: the route below the examples, with no aliases | D32, L22 | `Cleap/Bridge/PairRoute.lean` (`covered_of_cmpF`, `CmpF.choice`, `CmpF.atom`, `Cmp.letVar`, `suppEnv_get`, `enc_ofVal`, `value_toRef`); I2 and the debt ratchet in `PairRouteClient.lean` |
+| G1: source soundness from the soundness half | D41, L15 | `PairRoute.sourceSound_of_snd` |
+| V5.2: three requests and a diagnostic, each atomic; the shared target rechecked; `natOnly` only with coverage | D34 (J1, J2, J3, J8) | `#logic_pairing`, `#logic_pairing_snd`, `#logic_pairing_cmpF`, `#logic_pairing?` (`Cleap/Meta/PairGen.lean`); `PairTarget.emitTarget`; G4, G5, I3 (`V5Emission.lean`) |
+| V5.3: the three bridges and the joint pairing | D41, Q26 (J4, J5) | `covered_of_pairing`, `correct_of_claims`, `sourceLevelA_of_halves`; G3 `PairGenReg.call5_joint` |
+| V5.4: claims generated and registered; hand registrations removed | D41, L20 (J6, J7) | `#logic_claims`; G2 for `call5`, `call6`, `call6U`, `predQ`; I6 counts (`PairGenReg.counts`); I7 axiom pins (`PairGenTests.lean`) |
+| V5.5: the acceptance test in a fresh client | D41, D32 | G6, I4, I5 (`V5Client.lean`: `sixFree.correct`; counts (n, 1, 0, 0); soundness alone for `sixFreeS`) |
+| Axioms | L13 | `#print axioms` pins in `PairRoute.lean`, `PairGenTests.lean`, `V5Emission.lean`, `V5Client.lean` |
+
+## 70. Step V6 (TASK-V6.md): a case whose branches recur; a recursive scrutinee
+
+Complete (V6.1 to V6.4); `doc/reports/REPORT-V6.md`. Both stages of a case whose branches recur are proved as rules at the generator's one-fuel prediction; the hazard of a recursive scrutinee is a theorem, and it is a hazard for the proof, not the prediction.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| L2: the reference case is jointly monotone in fuel, branches and scrutinee | D38, Q26 (W3) | `caseG_mono_all`, `caseL_mono_all`, `caseL_refines` (`Cleap/Bridge/CaseRec.lean`) |
+| L1: stage one, scrutinee at one target, branches over refining families | Q26, D38 (W1, W2) | `CmpF.caseF`; soundness by `Snd.case` per fuel (`Snd.caseF`) |
+| Selection is stable along the term order | D38, Q26 (W5) | `csel_approx`, `csel_approx_zero`, `csel_approx_succ` |
+| L6: stage two, a refining scrutinee family and a branch monotone in fuel and predecessor | Q26 (W5, first route) | `CmpF.caseRec`; stage one as its instance, `CmpF.caseF_of_caseRec` |
+| L3: `caseRec` paired and covered by hand application of L1 | Q26, D41 | `caseRec_cmpF`, `caseRec_snd`, `caseRec_paired`, `caseRec_covered` (`Cleap/Bridge/CaseRecTests.lean`) |
+| L4: a failing zero branch; every observation from the successor branch | Q26 (W2) | `caseFail_paired`, `caseFail_obs_succ`, `caseFail_answers_zero` |
+| M1: `caseRec` refused before V6.4; generated after it | D34 | `PairGenTests.lean` (pinned) |
+| V6.4, L7: the emitter's dispatch, stage one; `caseRec`, `caseFail`, `caseNestRec` generated; `caseRec` correct | Q26, D34 (W6) | `emitCmpF` (`Cleap/Meta/PairGen.lean`), `caseL_mono_all` in the monotonicity solver; `CaseRecGen.lean`; `#logic_claims caseRec` |
+| M3: a recursive scrutinee refused, naming it | D34 (W6) | `#logic_pairing caseHaz` (`CaseRecGen.lean`); `V5Emission.caseScrut` |
+| M4: no hand lemma in the generated proofs; axioms | D32, L13 | `PairGenPins.report` pins and the `run_meta` check (`CaseRecGen.lean`) |
+| M2: a case on the predecessor nested in a recursive branch | Q26 | `caseNestRec_cmpF` (`CmpF.letF` over `Cmp.caseC`), `caseNestRec_paired` |
+| L5: the hazard of W4 at two fuels | D38 (W4) | `caseHaz_hazard` (by the kernel) |
+| L6's example: a recursive scrutinee paired | Q26 | `caseHaz_cmpF` (by `CmpF.caseRec`), `caseHaz_paired` |
+| Axioms | L13 | `#print axioms` pins in `CaseRec.lean` and `CaseRecTests.lean` |
+
+## 72. Step P5 (TASK-P5.md): a pair result, the owner's instances on a split interface
+
+Complete for P5.0 to P5.4 (P5.5 not attempted); `doc/reports/REPORT-P5.md`. The interface is split (Q24): `Simulates`, untyped and at a scope, and `TermTyping`, typed. The product owner has instances of both, written by hand, generic in the field types.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| P5.0: the theorems that use `has_instance`, and whether each survives typed (G1) | Q24, D28 | `REPORT-P5.md` §2, W4 table |
+| P5.1: the untyped half, `Simulates`, with three hole facts; instances for `N.L`, `Bool.L` (G2, W1) | Q24, L17 | `Simulates`, `N.L.hole_complete`, `Bool.L.hole_complete` (`KicsLean/SplitComplete.lean`) |
+| P5.1: the typed half, `TypedInstance` from `TermTyping`; agreement with the untyped form (G2, W2, W3) | Q24, D28, D39 | `TypedInstance`, `TypedInstance.ofTermTyping`, `TypedInstance.untyped`, `N.L.both_forms`, `Bool.L.both_forms` |
+| P5.1: the search over the split interface: well-scoped maps, agreement, typed soundness, completeness | L4, L17, D39 | `searchAt_wellScoped_sim`, `searchAt_probe`, `searchAt_agree`, `searchAt_typed_sound`, `searchAt_typed_answers`, `searchAt_complete_sim` |
+| P5.2: the owner's `Semantics`, `TermTyping`, `Simulates`, `Agrees` for `Prod.L α β` (G3, W5) | Q24, D41, D42 | `instSemantics`, `instTermTyping`, `instSimulates`, `instAgrees`, `hole_agree`, `agree`, `children_ws`, `simulate`, `typed_has_instance` (`Cleap/Std/ProdInst.lean`) |
+| P5.2: the counterexample kept: the untyped obligation fails, the typed one holds (G4) | Q24, D28 | `g4_untyped_fails`, `g4_typed_holds` (`Cleap/Tests/ProdP5.lean`) |
+| P5.2: the raw pair untyped under every context; a shaped default; the diagonal (I1 to I3) | Q24, D28 | `i1_raw`, `i2_shaped`, `i3_diagonal`, `i3_search` |
+| P5.2: the owner check with the new instances (I6) | D42, O3 | `ProdDiamond`, `ProdNoOwner` unchanged |
+| P5.3: soundness of the search on a typed pair program (G5); nested pairs (G6); guarded fields give no answer (I4) | Q24, D39, D41 | `pair_search_sound`, `g5_xySucc`, `g6_xp`, `i4_none`, `i4_no_joint` |
+| P5.4: from run to joint relation, against the source's observations (G7) | D41, L15 | `twoFree_run`, `twoFree_complete`, `twoFree_sound`, `twoFree_matches`, `shared_run`, `shared_matches`, `choiceTwice_run` (`Cleap/Bridge/PairResultRun.lean`) |
+| Not imported at the `Cleap` root: a generator attempt that escapes asynchronously (F5) | D42 | `Cleap.lean` note; `REPORT-P5.md` F5 |
+

@@ -71,15 +71,15 @@ run_meta report [`Cleap.Bridge.LetFuelCall.call5_snd]
 #guard_msgs in
 run_meta report [`Cleap.Bridge.S5Guard.body_cmpF]
 
-/-- info: S5Guard.call6_cmpF: 7 rule applications: PairChecked.CmpF.let_ ×1, PairComplete.Cmp.free ×1, PairComplete.Cmp.nzero ×1, PairComplete.Supp.hole ×1, PairCompleteF.Cmp.toF ×1, S5Guard.CmpF.atom ×1, S5Guard.CmpF.choice ×1; hand lemmas called: S5Guard.body_cmpF, S5Guard.call6_toRef -/
+/-- info: S5Guard.call6_cmpF: 7 rule applications: PairChecked.CmpF.let_ ×1, PairComplete.Cmp.free ×1, PairComplete.Cmp.nzero ×1, PairComplete.Supp.hole ×1, PairCompleteF.Cmp.toF ×1, PairRoute.CmpF.atom ×1, PairRoute.CmpF.choice ×1; hand lemmas called: S5Guard.body_cmpF, S5Guard.call6_toRef -/
 #guard_msgs in
 run_meta report [`Cleap.Bridge.S5Guard.call6_cmpF]
 
-/-- info: S5Guard.call6U_cmpF: 7 rule applications: PairChecked.CmpF.let_ ×1, PairComplete.Cmp.free ×1, PairComplete.Cmp.nzero ×1, PairComplete.Supp.hole ×1, PairCompleteF.Cmp.toF ×1, S5Guard.CmpF.atom ×1, S5Guard.CmpF.choice ×1; hand lemmas called: S5Guard.body_cmpF, S5Guard.call6U_toRef -/
+/-- info: S5Guard.call6U_cmpF: 7 rule applications: PairChecked.CmpF.let_ ×1, PairComplete.Cmp.free ×1, PairComplete.Cmp.nzero ×1, PairComplete.Supp.hole ×1, PairCompleteF.Cmp.toF ×1, PairRoute.CmpF.atom ×1, PairRoute.CmpF.choice ×1; hand lemmas called: S5Guard.body_cmpF, S5Guard.call6U_toRef -/
 #guard_msgs in
 run_meta report [`Cleap.Bridge.S5Guard.call6U_cmpF]
 
-/-- info: S5Guard.predQ_cmp: 10 rule applications: PairComplete.Cmp.atom ×1, PairComplete.Cmp.case ×1, PairComplete.Cmp.free ×1, PairComplete.Cmp.let_ ×1, PairComplete.Cmp.nzero ×1, PairComplete.Cmp.var ×2, PairComplete.Supp.hole ×2, S5Guard.Cmp.letVar ×1; hand lemmas called: AtomPairedGen.IsCaseL.toRef, S5Guard.predQ_case, S5Guard.predQ_caseL -/
+/-- info: S5Guard.predQ_cmp: 10 rule applications: PairComplete.Cmp.atom ×1, PairComplete.Cmp.case ×1, PairComplete.Cmp.free ×1, PairComplete.Cmp.let_ ×1, PairComplete.Cmp.nzero ×1, PairComplete.Cmp.var ×2, PairComplete.Supp.hole ×2, PairRoute.Cmp.letVar ×1; hand lemmas called: AtomPairedGen.IsCaseL.toRef, S5Guard.predQ_case, S5Guard.predQ_caseL -/
 #guard_msgs in
 run_meta report [`Cleap.Bridge.S5Guard.predQ_cmp]
 

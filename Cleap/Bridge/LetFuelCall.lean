@@ -1,4 +1,5 @@
 import Cleap.Bridge.PairLetF
+import Cleap.Bridge.PairRoute
 import Cleap.Bridge.CallReading
 
 /-!
@@ -43,15 +44,11 @@ open PVal PairSound PairComplete PairCompleteF PairRec PairRecGen PairLetF
 open Cleap.Bridge.AtomPairedGen (s₀ hl toRef_choice2 ops1)
 open Cleap.Bridge.CallReading (aT bT aT_supp bT_supp zeroOne twoThree)
 open Cleap.Source.Unknowns (var_self)
+open Cleap.Bridge.PairRoute (suppEnv_get)
 
 /-! ## `add` over two variables -/
 
 variable {Γ : Cleap.Source.Ctx} {S : KicsLean.TypingCtx} {R : List (List Nat)}
-
-theorem suppEnv_get : ∀ {Γ : Cleap.Source.Ctx} {τ : TEnv Γ}, SuppEnv R τ → ∀ x : Var Γ .nat,
-    Supp R (τ.get x)
-  | _, .cons _ _, h, .here => h.1
-  | _, .cons _ _, h, .there x => suppEnv_get h.2 x
 
 /-- `add x y` over two variables of the environment, complete against `addR`. -/
 theorem addV_cmpF {τ : TEnv Γ} (x y : Var Γ .nat) :
