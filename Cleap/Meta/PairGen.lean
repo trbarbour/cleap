@@ -309,7 +309,7 @@ def rootsUnder (gen : Gen) (src : Expr) (path : Path) : MetaM Expr := do
 def rootAt (gen : Gen) (path : Path) : MetaM Expr := do
   match gen.roots.get? path with
   | some r => instantiateMVars r
-  | none => refuse m!"internal: no root at {path}"
+  | none => refuse m!"internal: no root at {toString path}"
 
 /-- The freshness of the root at `path` (`p ∉ R`, `c ∉ R`): by `decide`; when it fails, the
 message names the two allocations that share the root. -/
@@ -322,10 +322,10 @@ def solveFresh (gen : Gen) (src : Expr) (path : Path) (g : MVarId) : MetaM Unit 
   for (p, v) in gen.roots.toList do
     if p != path && (← isDefEq (← instantiateMVars v) r) then
       if let some e ← subtermAt src p then
-        other := m!"the allocation at {p}:{indentExpr e}"
+        other := m!"the allocation at {toString p}:{indentExpr e}"
   let here : MessageData := match ← subtermAt src path with
-    | some e => m!"the allocation at {path}:{indentExpr e}"
-    | none => m!"the allocation at {path}"
+    | some e => m!"the allocation at {toString path}:{indentExpr e}"
+    | none => m!"the allocation at {toString path}"
   refuse m!"two allocations share one site (root{indentExpr r}): {here}\nand {other}\n\
     (the disjointness goal{indentExpr ty}\nfails)"
 
@@ -395,9 +395,9 @@ partial def emitCmp (gen : Gen) (path : Path) (m : Nat) (g : MVarId) : MetaM Uni
     let (_, hf) ← (← argGoal gs `hf).intro1
     emitCmp gen (2 :: path) m hf
   | ``Cleap.Source.Tm.recNat =>
-    refuse m!"a recursion at {path} where completeness is at one fuel (inside a case or as a \
+    refuse m!"a recursion at {toString path} where completeness is at one fuel (inside a case or as a \
       recursion's scrutinee): V4 has no `CmpF.case`"
-  | _ => refuse m!"the source construct `{c}` at {path} in `Cmp` position: not in V4's table"
+  | _ => refuse m!"the source construct `{c}` at {toString path} in `Cmp` position: not in V4's table"
 
 /-- **Completeness with fuel** (`CmpF S R τ e T`). -/
 partial def emitCmpF (gen : Gen) (path : Path) (g : MVarId) : MetaM Unit := g.withContext do
@@ -456,7 +456,7 @@ partial def emitCmpF (gen : Gen) (path : Path) (g : MVarId) : MetaM Unit := g.wi
   | ``Cleap.Source.Tm.recNat =>
     let s := eargs[2]!
     let some ts ← fuelFree gen (0 :: path) s τ |
-      refuse m!"a recursion at {path} whose scrutinee's target depends on the fuel"
+      refuse m!"a recursion at {toString path} whose scrutinee's target depends on the fuel"
     let (tz, st) ← withLocalDeclD `j (mkConst ``Nat) fun j => do
       let tz ← mkLambdaFVars #[j] (← tgt gen.roots none (1 :: path) eargs[3]! τ j)
       let st ← withLocalDeclD `p refTy fun p => withLocalDeclD `q refTy fun q => do
@@ -475,10 +475,10 @@ partial def emitCmpF (gen : Gen) (path : Path) (g : MVarId) : MetaM Unit := g.wi
     solveSide log (← argGoal gs `hfm)
   | ``Cleap.Source.Tm.caseNat =>
     if ← hasRec e then
-      refuse m!"a case at {path} whose branches or scrutinee recur: V4 has no `CmpF.case`"
+      refuse m!"a case at {toString path} whose branches or scrutinee recur: V4 has no `CmpF.case`"
     let gs ← applyRule log g ``Cleap.Bridge.PairCompleteF.Cmp.toF [(`n, mkNatLit 1)]
     emitCmp gen path 1 (← argGoal gs `h)
-  | _ => refuse m!"the source construct `{c}` at {path}: not in V4's table"
+  | _ => refuse m!"the source construct `{c}` at {toString path}: not in V4's table"
 
 end
 
@@ -539,7 +539,7 @@ partial def emitSnd (gen : Gen) (hσ : Expr) (path : Path) (τ : List Expr) (n :
     emitSnd gen hσ (1 :: path) τ n (← argGoal gs `hz)
     let (p, hf) ← (← argGoal gs `hf).intro1
     hf.withContext do emitSnd gen hσ (2 :: path) (mkFVar p :: τ) n hf
-  | _ => refuse m!"the source construct `{c}` at {path}: not in V4's table"
+  | _ => refuse m!"the source construct `{c}` at {toString path}: not in V4's table"
 
 /-! ## The command -/
 
@@ -558,8 +558,6 @@ def emitPairing (q : Name) (src : Expr) : MetaM Pairing := do
     refuse m!"the query's result is not a number (its source term has type{indentExpr ty}\n): a \
       Boolean result or a pair is outside V4's fragment"
   let target ← emitTarget q src
-  let L := mkConst (q ++ `L)
-  let root := mkConst ``KicsLean.Supply.root
   let nilCtx := mkApp (mkConst ``List.nil [0]) (mkConst ``Cleap.Source.Ty)
   let tnil := mkConst ``Cleap.Bridge.PairComplete.TEnv.nil
   let rnil := mkApp (mkConst ``List.nil [0]) (mkApp (mkConst ``List [0]) (mkConst ``Nat))
@@ -633,6 +631,31 @@ skipped). -/
 def emittedNames (q : Name) : List Name :=
   [`T, `toRef_eq, `cmpF, `snd, `natOnly].map (q ++ ·)
 
+/-- **`q.natOnly : NatOnly q.ctx`**, which coverage needs beside the pairing: by unfolding the
+context's tables (`.ctxR`, transitively) and splitting. A context with a root of another type is
+refused by name (H6). -/
+def emitNatOnly (q : Name) : Elab.TermElabM Unit := do
+  let tables ← ctxTables (q ++ `ctxR) #[]
+  let ids : Array Ident := (#[q ++ `ctx] ++ tables).map mkCIdent
+  let lemmas : Array (TSyntax ``Lean.Parser.Tactic.simpLemma) ←
+    ids.mapM fun i => `(Lean.Parser.Tactic.simpLemma| $i:ident)
+  let ty ← mkAppM ``Cleap.Bridge.PairComplete.NatOnly #[mkConst (q ++ `ctx)]
+  let stx ← `(by
+      intro p s h
+      simp only [$lemmas,*] at h
+      repeat' (first | (cases h; done) | (cases h; rfl) | split at h))
+  let pf ← try
+      Elab.Term.withoutErrToSorry do
+        let e ← Elab.Term.elabTermEnsuringType stx ty
+        Elab.Term.synthesizeSyntheticMVarsNoPostponing
+        instantiateMVars e
+    catch _ =>
+      refuse m!"the typing context `{q ++ `ctx}` is not number-only (or unfolding its tables \
+        does not show it): outside V4's fragment"
+  if pf.hasMVar || pf.hasSyntheticSorry then
+    refuse m!"the typing context `{q ++ `ctx}` is not number-only: outside V4's fragment"
+  addGenTheorem (q ++ `natOnly) ty pf
+
 @[command_elab logicPairing] def elabLogicPairing : Elab.Command.CommandElab := fun stx => do
   let checkOnly := stx[2].getNumArgs == 2
   let q ← Elab.Command.liftTermElabM (queryOf stx[1])
@@ -646,30 +669,12 @@ def emittedNames (q : Name) : List Name :=
   for n in emittedNames q do
     if env₀.contains n then
       throwError m!"#logic_pairing: `{n}` already exists; the generator does not overwrite or reuse it"
-  -- The context's number-only property (`NatOnly q.ctx`), which coverage needs beside the
-  -- pairing: by unfolding the context's tables and splitting. A context with a root of another
-  -- type is refused by name, before anything else is emitted (H6).
-  let tables ← Elab.Command.liftTermElabM (ctxTables (q ++ `ctxR) #[])
-  let nm := q ++ `natOnly
-  let ids : Array Ident := (#[q ++ `ctx] ++ tables).map mkCIdent
-  let thm := mkIdent (`_root_ ++ nm)
-  let lemmas : Array (TSyntax ``Lean.Parser.Tactic.simpLemma) ←
-    ids.mapM fun i => `(Lean.Parser.Tactic.simpLemma| $i:ident)
-  Elab.Command.elabCommand (← `(command|
-    theorem $thm : Cleap.Bridge.PairComplete.NatOnly $(mkCIdent (q ++ `ctx)) := by
-      intro p s h
-      simp only [$lemmas,*] at h
-      repeat' (first | (cases h; done) | (cases h; rfl) | split at h)))
-  if (!msgs₀.hasErrors && (← get).messages.hasErrors) || !(← getEnv).contains nm then
-    restore
-    throwError m!"#logic_pairing: the typing context `{q ++ `ctx}` is not number-only (or its \
-      number-only property is not shown by unfolding its tables): outside V4's fragment"
-  Cleap.Meta.recordGeneratedProofs #[nm]
   try
     let msg ← Elab.Command.liftTermElabM do
       let srcQ ← if checkOnly then queryOf stx[2][1] else pure q
       let (src, _) ← Cleap.Bridge.Extract.ofDeclWith srcQ
       let p ← emitPairing q src
+      emitNatOnly q
       return m!"{p.cmpF}: {p.cmpFRules.size} rule applications: {histogram p.cmpFRules}\n\
         {p.snd}: {p.sndRules.size} rule applications: {histogram p.sndRules}\n\
         reference forms: {p.target.callees}"

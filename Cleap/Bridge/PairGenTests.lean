@@ -4,47 +4,16 @@ import Cleap.Bridge.PairUnifyGen
 import Cleap.Bridge.CheckedPaired
 import Cleap.Bridge.CheckedOps
 import Cleap.Bridge.PairGenPins
+import Cleap.Bridge.PairGenReg
 
 open Cleap.Tests (N)
 
 namespace Cleap.Bridge.PairGenTests
 
-/-! ## G1–G3 -/
-
-/--
-info: Cleap.Bridge.LetFuelCall.call5.cmpF: 30 rule applications: Cleap.Bridge.PairGenRules.CmpF.letC ×1, Cleap.Bridge.PairCompleteF.Cmp.toF ×5, Cleap.Bridge.PairComplete.Cmp.free ×1, Cleap.Bridge.PairComplete.Supp.hole ×1, Cleap.Bridge.PairLetF.CmpF.letF ×1, Cleap.Bridge.PairRec.CmpF.recNat ×2, Cleap.Bridge.PairComplete.Cmp.var ×6, Cleap.Bridge.PairRecGen.CmpF.succ ×2, Cleap.Bridge.PairComplete.Supp.succ ×3, KicsLean.N.L.Approx.succ ×4, Cleap.Bridge.PairRec.Supp.recL ×1, Cleap.Bridge.PairLetF.LetCmp.of_mono ×1, Cleap.Bridge.PairGenRules.recL_mono_all ×2
-Cleap.Bridge.LetFuelCall.call5.snd: 13 rule applications: Cleap.Bridge.PairSound.Snd.let_ ×2, Cleap.Bridge.PairSound.Snd.free ×1, Cleap.Bridge.PairRec.Snd.recNat ×2, Cleap.Bridge.PairSound.Snd.var ×6, Cleap.Bridge.PairSound.Snd.succ ×2
-reference forms: [Cleap.Tests.Constraints.add.toRef_rec]
--/
-#guard_msgs in
-#logic_pairing Cleap.Bridge.LetFuelCall.call5
-/--
-info: Cleap.Bridge.S5Guard.call6.cmpF: 34 rule applications: Cleap.Bridge.S5Guard.CmpF.choice ×1, Cleap.Bridge.PairGenRules.CmpF.letC ×1, Cleap.Bridge.PairCompleteF.Cmp.toF ×6, Cleap.Bridge.PairComplete.Cmp.free ×1, Cleap.Bridge.PairComplete.Supp.hole ×1, Cleap.Bridge.S5Guard.CmpF.atom ×1, Cleap.Bridge.PairLetF.CmpF.letF ×1, Cleap.Bridge.PairRec.CmpF.recNat ×2, Cleap.Bridge.PairComplete.Cmp.var ×6, Cleap.Bridge.PairRecGen.CmpF.succ ×2, Cleap.Bridge.PairComplete.Supp.succ ×3, KicsLean.N.L.Approx.succ ×4, Cleap.Bridge.PairRec.Supp.recL ×1, Cleap.Bridge.PairLetF.LetCmp.of_mono ×1, Cleap.Bridge.PairGenRules.recL_mono_all ×2, Cleap.Bridge.PairComplete.Cmp.nzero ×1
-Cleap.Bridge.S5Guard.call6.snd: 18 rule applications: Cleap.Bridge.PairSound.Snd.choice ×1, Cleap.Bridge.PairSound.Snd.let_ ×2, Cleap.Bridge.PairSound.Snd.free ×1, Cleap.Bridge.PairSound.Snd.atom ×1, Cleap.Bridge.PairSound.OpsRel.cons ×1, Cleap.Bridge.PairSound.OpsRel.nil ×1, Cleap.Bridge.PairRec.Snd.recNat ×2, Cleap.Bridge.PairSound.Snd.var ×6, Cleap.Bridge.PairSound.Snd.succ ×2, Cleap.Bridge.PairSound.Snd.nzero ×1
-reference forms: [Cleap.Tests.Constraints.add.toRef_rec]
--/
-#guard_msgs in
-#logic_pairing Cleap.Bridge.S5Guard.call6
-/--
-info: Cleap.Bridge.S5Guard.call6U.cmpF: 34 rule applications: Cleap.Bridge.S5Guard.CmpF.choice ×1, Cleap.Bridge.PairGenRules.CmpF.letC ×1, Cleap.Bridge.PairCompleteF.Cmp.toF ×6, Cleap.Bridge.PairComplete.Cmp.free ×1, Cleap.Bridge.PairComplete.Supp.hole ×1, Cleap.Bridge.S5Guard.CmpF.atom ×1, Cleap.Bridge.PairLetF.CmpF.letF ×1, Cleap.Bridge.PairRec.CmpF.recNat ×2, Cleap.Bridge.PairComplete.Cmp.var ×6, Cleap.Bridge.PairRecGen.CmpF.succ ×2, Cleap.Bridge.PairComplete.Supp.succ ×3, KicsLean.N.L.Approx.succ ×4, Cleap.Bridge.PairRec.Supp.recL ×1, Cleap.Bridge.PairLetF.LetCmp.of_mono ×1, Cleap.Bridge.PairGenRules.recL_mono_all ×2, Cleap.Bridge.PairComplete.Cmp.nzero ×1
-Cleap.Bridge.S5Guard.call6U.snd: 18 rule applications: Cleap.Bridge.PairSound.Snd.choice ×1, Cleap.Bridge.PairSound.Snd.let_ ×2, Cleap.Bridge.PairSound.Snd.free ×1, Cleap.Bridge.PairSound.Snd.atom ×1, Cleap.Bridge.PairSound.OpsRel.cons ×1, Cleap.Bridge.PairSound.OpsRel.nil ×1, Cleap.Bridge.PairRec.Snd.recNat ×2, Cleap.Bridge.PairSound.Snd.var ×6, Cleap.Bridge.PairSound.Snd.succ ×2, Cleap.Bridge.PairSound.Snd.nzero ×1
-reference forms: [Cleap.Tests.Constraints.add.toRef_rec]
--/
-#guard_msgs in
-#logic_pairing Cleap.Bridge.S5Guard.call6U
-/--
-info: Cleap.Tests.S5Evidence.predQ.cmpF: 12 rule applications: Cleap.Bridge.PairGenRules.CmpF.letC ×1, Cleap.Bridge.PairCompleteF.Cmp.toF ×2, Cleap.Bridge.PairComplete.Cmp.free ×1, Cleap.Bridge.PairComplete.Supp.hole ×2, Cleap.Bridge.PairComplete.Cmp.case ×1, Cleap.Bridge.PairComplete.Cmp.var ×2, Cleap.Bridge.PairComplete.Cmp.nzero ×1, Cleap.Bridge.S5Guard.Cmp.letVar ×1, Cleap.Bridge.PairComplete.Cmp.atom ×1
-Cleap.Tests.S5Evidence.predQ.snd: 11 rule applications: Cleap.Bridge.PairSound.Snd.let_ ×2, Cleap.Bridge.PairSound.Snd.free ×1, Cleap.Bridge.PairSound.Snd.case ×1, Cleap.Bridge.PairSound.Snd.var ×3, Cleap.Bridge.PairSound.Snd.nzero ×1, Cleap.Bridge.PairSound.Snd.atom ×1, Cleap.Bridge.PairSound.OpsRel.cons ×1, Cleap.Bridge.PairSound.OpsRel.nil ×1
-reference forms: [Cleap.Tests.S5Evidence.predQ.M1.toRef_case]
--/
-#guard_msgs in
-#logic_pairing Cleap.Tests.S5Evidence.predQ
-
 /-! ## C2–C5 -/
 
 /--
-error: #logic_pairing: a guard on strict equality `=:=` (a unification) at [1,
- 1]: the generated pairing has no rule for unification (t6's route stays by hand)
+error: #logic_pairing: a guard on strict equality `=:=` (a unification) at [1, 1]: the generated pairing has no rule for unification (t6's route stays by hand)
 -/
 #guard_msgs in
 #logic_pairing Cleap.Bridge.PairUnifyGen.t6
@@ -112,6 +81,7 @@ but the program has
   (KicsLean.NonDet.hole (Supply.idAt 1 KicsLean.Supply.root)).toRef
 the prediction of the source subterm at [0, 0, 1]:
   Source.Tm.var Source.Var.here
+?m.1 is the root allocated at [0] (one unknown or choice of the source, shared by every use of its variable)
 -/
 #guard_msgs in
 #logic_pairing Cleap.Bridge.S5Call5.call5M from Cleap.Bridge.LetFuelCall.call5
@@ -122,6 +92,7 @@ but the program has
   Supply.idAt 1 KicsLean.Supply.root
 the prediction of the source subterm at [0, 0]:
   Source.Tm.nzero.succ.choice Source.Tm.nzero.succ.succ
+?m.1 is the root allocated at [0, 0] (one unknown or choice of the source, shared by every use of its variable)
 -/
 #guard_msgs in
 #logic_pairing Cleap.Bridge.LetFuelCall.call4M from Cleap.Bridge.LetFuelCall.call4
@@ -133,6 +104,125 @@ reference forms: [Cleap.Tests.Constraints.add.toRef_rec]
 #guard_msgs in
 #logic_pairing Cleap.Bridge.S5Call5.call5M
 
+/-! ## The census: the hand-paired number queries of `LetFuelCall` and `CallReading`, and the
+refusals at the table's edges -/
+
+/--
+info: Cleap.Bridge.LetFuelCall.call3.cmpF: 56 rule applications: Cleap.Bridge.PairGenRules.CmpF.letC ×2, Cleap.Bridge.S5Guard.CmpF.choice ×2, Cleap.Bridge.PairCompleteF.Cmp.toF ×8, Cleap.Bridge.PairComplete.Cmp.nzero ×4, Cleap.Bridge.PairRecGen.CmpF.succ ×8, Cleap.Bridge.PairGenRules.Supp.choice2 ×2, Cleap.Bridge.PairComplete.Supp.zero ×4, Cleap.Bridge.PairComplete.Supp.succ ×9, Cleap.Bridge.PairLetF.CmpF.letF ×1, Cleap.Bridge.PairRec.CmpF.recNat ×2, Cleap.Bridge.PairComplete.Cmp.var ×6, KicsLean.N.L.Approx.succ ×4, Cleap.Bridge.PairRec.Supp.recL ×1, Cleap.Bridge.PairLetF.LetCmp.of_mono ×1, Cleap.Bridge.PairGenRules.recL_mono_all ×2
+Cleap.Bridge.LetFuelCall.call3.snd: 25 rule applications: Cleap.Bridge.PairSound.Snd.let_ ×3, Cleap.Bridge.PairSound.Snd.choice ×2, Cleap.Bridge.PairSound.Snd.nzero ×4, Cleap.Bridge.PairSound.Snd.succ ×8, Cleap.Bridge.PairRec.Snd.recNat ×2, Cleap.Bridge.PairSound.Snd.var ×6
+reference forms: [Cleap.Tests.Constraints.add.toRef_rec]
+-/
+#guard_msgs in
+#logic_pairing Cleap.Bridge.LetFuelCall.call3
+/--
+info: Cleap.Bridge.LetFuelCall.call4.cmpF: 55 rule applications: Cleap.Bridge.PairLetF.CmpF.letF ×1, Cleap.Bridge.PairGenRules.CmpF.letC ×2, Cleap.Bridge.S5Guard.CmpF.choice ×1, Cleap.Bridge.PairRecGen.CmpF.succ ×6, Cleap.Bridge.PairCompleteF.Cmp.toF ×7, Cleap.Bridge.PairComplete.Cmp.nzero ×3, Cleap.Bridge.PairGenRules.Supp.choice2 ×2, Cleap.Bridge.PairComplete.Supp.succ ×11, Cleap.Bridge.PairComplete.Supp.zero ×6, Cleap.Bridge.PairRec.CmpF.recNat ×2, Cleap.Bridge.PairComplete.Cmp.var ×6, KicsLean.N.L.Approx.succ ×4, Cleap.Bridge.PairRec.Supp.recL ×1, Cleap.Bridge.PairLetF.LetCmp.of_mono ×1, Cleap.Bridge.PairGenRules.recL_mono_all ×2
+Cleap.Bridge.LetFuelCall.call4.snd: 21 rule applications: Cleap.Bridge.PairSound.Snd.let_ ×3, Cleap.Bridge.PairSound.Snd.choice ×1, Cleap.Bridge.PairSound.Snd.succ ×6, Cleap.Bridge.PairSound.Snd.nzero ×3, Cleap.Bridge.PairRec.Snd.recNat ×2, Cleap.Bridge.PairSound.Snd.var ×6
+reference forms: [Cleap.Tests.Constraints.add.toRef_rec]
+-/
+#guard_msgs in
+#logic_pairing Cleap.Bridge.LetFuelCall.call4
+/--
+info: Cleap.Bridge.LetFuelCall.loopArg.cmpF: 4 rule applications: Cleap.Bridge.PairLetF.CmpF.letDrop ×1, Cleap.Bridge.PairLetF.Demandless.nzero ×1, Cleap.Bridge.PairCompleteF.Cmp.toF ×1, Cleap.Bridge.PairComplete.Cmp.nzero ×1
+Cleap.Bridge.LetFuelCall.loopArg.snd: 2 rule applications: Cleap.Bridge.PairLetF.Snd.letDrop ×1, Cleap.Bridge.PairSound.Snd.nzero ×1
+reference forms: [Cleap.Tests.Constraints.add.toRef_rec]
+-/
+#guard_msgs in
+#logic_pairing Cleap.Bridge.LetFuelCall.loopArg
+/--
+info: Cleap.Bridge.LetFuelCall.atomArg.cmpF: 4 rule applications: Cleap.Bridge.PairLetF.CmpF.letDrop ×1, Cleap.Bridge.PairLetF.Demandless.nzero ×1, Cleap.Bridge.PairCompleteF.Cmp.toF ×1, Cleap.Bridge.PairComplete.Cmp.nzero ×1
+Cleap.Bridge.LetFuelCall.atomArg.snd: 2 rule applications: Cleap.Bridge.PairLetF.Snd.letDrop ×1, Cleap.Bridge.PairSound.Snd.nzero ×1
+reference forms: []
+-/
+#guard_msgs in
+#logic_pairing Cleap.Bridge.LetFuelCall.atomArg
+/--
+info: Cleap.Bridge.LetFuelCall.atomDbl.cmpF: 28 rule applications: Cleap.Bridge.PairLetF.CmpF.letF ×1, Cleap.Bridge.PairGenRules.CmpF.letC ×1, Cleap.Bridge.PairCompleteF.Cmp.toF ×4, Cleap.Bridge.PairComplete.Cmp.free ×1, Cleap.Bridge.PairComplete.Supp.hole ×3, Cleap.Bridge.S5Guard.CmpF.atom ×1, Cleap.Bridge.PairComplete.Cmp.var ×4, Cleap.Bridge.PairGenRules.Supp.ensureL_linAtom ×1, Cleap.Bridge.PairGenRules.OpsSupp.cons ×1, Cleap.Bridge.PairGenRules.OpsSupp.nil ×1, Cleap.Bridge.PairRec.CmpF.recNat ×1, Cleap.Bridge.PairRecGen.CmpF.succ ×1, Cleap.Bridge.PairComplete.Supp.succ ×1, KicsLean.N.L.Approx.succ ×2, Cleap.Bridge.PairLetF.LetCmp.of_mono ×1, Cleap.Bridge.PairGenRules.ensureL_linAtom_mono ×1, KicsLean.OpsLe.cons ×1, KicsLean.OpsLe.nil ×1, Cleap.Bridge.PairGenRules.recL_mono_all ×1
+Cleap.Bridge.LetFuelCall.atomDbl.snd: 12 rule applications: Cleap.Bridge.PairSound.Snd.let_ ×2, Cleap.Bridge.PairSound.Snd.free ×1, Cleap.Bridge.PairSound.Snd.atom ×1, Cleap.Bridge.PairSound.OpsRel.cons ×1, Cleap.Bridge.PairSound.OpsRel.nil ×1, Cleap.Bridge.PairSound.Snd.var ×4, Cleap.Bridge.PairRec.Snd.recNat ×1, Cleap.Bridge.PairSound.Snd.succ ×1
+reference forms: [Cleap.Tests.Constraints.add.toRef_rec]
+-/
+#guard_msgs in
+#logic_pairing Cleap.Bridge.LetFuelCall.atomDbl
+/--
+info: Cleap.Bridge.CallReading.call1.cmpF: 24 rule applications: Cleap.Bridge.PairGenRules.CmpF.letC ×1, Cleap.Bridge.S5Guard.CmpF.choice ×1, Cleap.Bridge.PairRecGen.CmpF.succ ×4, Cleap.Bridge.PairCompleteF.Cmp.toF ×4, Cleap.Bridge.PairComplete.Cmp.nzero ×2, Cleap.Bridge.PairGenRules.Supp.choice2 ×1, Cleap.Bridge.PairComplete.Supp.succ ×4, Cleap.Bridge.PairComplete.Supp.zero ×2, Cleap.Bridge.PairRec.CmpF.recNat ×1, Cleap.Bridge.PairComplete.Cmp.var ×3, KicsLean.N.L.Approx.succ ×1
+Cleap.Bridge.CallReading.call1.snd: 12 rule applications: Cleap.Bridge.PairSound.Snd.let_ ×1, Cleap.Bridge.PairSound.Snd.choice ×1, Cleap.Bridge.PairSound.Snd.succ ×4, Cleap.Bridge.PairSound.Snd.nzero ×2, Cleap.Bridge.PairRec.Snd.recNat ×1, Cleap.Bridge.PairSound.Snd.var ×3
+reference forms: [Cleap.Tests.Constraints.add.toRef_rec]
+-/
+#guard_msgs in
+#logic_pairing Cleap.Bridge.CallReading.call1
+/--
+info: Cleap.Bridge.CallReading.call2.cmpF: 42 rule applications: Cleap.Bridge.PairGenRules.CmpF.letC ×2, Cleap.Bridge.S5Guard.CmpF.choice ×2, Cleap.Bridge.PairCompleteF.Cmp.toF ×6, Cleap.Bridge.PairComplete.Cmp.nzero ×4, Cleap.Bridge.PairRecGen.CmpF.succ ×8, Cleap.Bridge.PairGenRules.Supp.choice2 ×2, Cleap.Bridge.PairComplete.Supp.zero ×4, Cleap.Bridge.PairComplete.Supp.succ ×8, Cleap.Bridge.PairRec.CmpF.recNat ×1, Cleap.Bridge.PairComplete.Cmp.var ×3, KicsLean.N.L.Approx.succ ×2
+Cleap.Bridge.CallReading.call2.snd: 20 rule applications: Cleap.Bridge.PairSound.Snd.let_ ×2, Cleap.Bridge.PairSound.Snd.choice ×2, Cleap.Bridge.PairSound.Snd.nzero ×4, Cleap.Bridge.PairSound.Snd.succ ×8, Cleap.Bridge.PairRec.Snd.recNat ×1, Cleap.Bridge.PairSound.Snd.var ×3
+reference forms: [Cleap.Bridge.CallReading.aff.toRef_rec]
+-/
+#guard_msgs in
+#logic_pairing Cleap.Bridge.CallReading.call2
+/--
+info: Cleap.Bridge.CallReading.callKonst.cmpF: 4 rule applications: Cleap.Bridge.PairLetF.CmpF.letDrop ×1, Cleap.Bridge.PairLetF.Demandless.nzero ×1, Cleap.Bridge.PairCompleteF.Cmp.toF ×1, Cleap.Bridge.PairComplete.Cmp.nzero ×1
+Cleap.Bridge.CallReading.callKonst.snd: 2 rule applications: Cleap.Bridge.PairLetF.Snd.letDrop ×1, Cleap.Bridge.PairSound.Snd.nzero ×1
+reference forms: []
+-/
+#guard_msgs in
+#logic_pairing Cleap.Bridge.CallReading.callKonst
+/--
+error: source%: the call of `Cleap.Bridge.PairRecGen.mixGM` is not in the fragment: the reader can't read `Cleap.Bridge.PairRecGen.mixGM` open: source%: only a `match` on one scrutinee is in the fragment
+  match x✝¹, x✝ with
+  | N.zero, x => N.zero
+  | p.succ, N.zero => p.succ
+  | p.succ, q.succ => (LogicSkel.Cleap.Tests.Constraints.add p (LogicSkel.Cleap.Bridge.V2Regressions.mixG q)).succ
+-/
+#guard_msgs in
+#logic_pairing Cleap.Bridge.PairRecGen.mixQM
+
+/-- A case whose successor branch recurs: no `CmpF.case`. -/
+@[logic] def caseRec : N :=
+  let x : N := free
+  match x with
+  | .zero => N.zero
+  | .succ p => Cleap.Tests.Constraints.add p p
+/--
+error: #logic_pairing: a case at [1] whose branches or scrutinee recur: V4 has no `CmpF.case`
+-/
+#guard_msgs in
+#logic_pairing caseRec
+
+/-- A guard on a unification inside a fuel-dependent bound term. -/
+@[logic] def eqDbl : N :=
+  Cleap.Bridge.LetFuelCall.dbl (let x : N := free; let y : N := free; (x =:= N.succ y) &> y)
+/--
+error: #logic_pairing: a guard on strict equality `=:=` (a unification) at [1, 1, 0]: the generated pairing has no rule for unification (t6's route stays by hand)
+-/
+#guard_msgs in
+#logic_pairing eqDbl
+
+/-- A recursion whose recursive call changes its parameter. -/
+@[logic] def shift : N → N → N
+  | .zero, y => y
+  | .succ x, y => shift x (N.succ y)
+@[logic] def shiftQ : N := let a : N := free; shift a a
+/--
+error: source%: the recursive call must be on the predecessor, with the other parameters unchanged
+  LogicSkel.Cleap.Bridge.PairGenTests.shift p a.succ
+-/
+#guard_msgs in
+#logic_pairing shiftQ
+
+/-- A recursion with two fixed parameters. -/
+@[logic] def add3 : N → N → N → N
+  | .zero, y, z => Cleap.Tests.Constraints.add y z
+  | .succ x, y, z => N.succ (add3 x y z)
+@[logic] def add3Q : N := let a : N := free; add3 a a a
+/--
+error: #logic_pairing: `Cleap.Bridge.PairGenTests.add3.L` is not a generated recursion with one fixed parameter (V4 covers exactly one)
+-/
+#guard_msgs in
+#logic_pairing add3Q
+
+/-- After the refused `C4H`, nothing of it was emitted (H5). -/
+example : (`Cleap.Bridge.PairGenTests.C4H.T).isAnonymous = false := rfl
+run_meta do
+  if (← Lean.getEnv).contains `Cleap.Bridge.PairGenTests.C4H.T then
+    throwError "C4H.T was emitted by a refused run"
+
 /-! ## H8: the generated and hand proofs prove the same statements -/
 
 example : type_of% @Cleap.Bridge.LetFuelCall.call5_cmpF := Cleap.Bridge.LetFuelCall.call5.cmpF
@@ -141,107 +231,6 @@ example : type_of% @Cleap.Bridge.S5Guard.call6U_cmpF := Cleap.Bridge.S5Guard.cal
 example : type_of% @Cleap.Bridge.LetFuelCall.call5_snd :=
   fun n σ hσ => Cleap.Bridge.LetFuelCall.call5.snd n σ hσ
 example : type_of% @Cleap.Bridge.S5Guard.predQ_natOnly := Cleap.Tests.S5Evidence.predQ.natOnly
-
-/-! ## G4: coverage from generated evidence only -/
-
-/-- **G4, `call5`.** One application of `covered_of_cmpF`, every argument generated. -/
-theorem call5_covered_gen : type_of% @Cleap.Bridge.S5Call5.call5_covered :=
-  Cleap.Bridge.S5Guard.covered_of_cmpF Cleap.Bridge.LetFuelCall.call5.R Cleap.Bridge.LetFuelCall.call5.cmpF
-    Cleap.Bridge.LetFuelCall.call5.natOnly Cleap.Bridge.LetFuelCall.call5.good
-    Cleap.Bridge.LetFuelCall.call5.typed Cleap.Bridge.LetFuelCall.call5.keyCons
-    Cleap.Bridge.LetFuelCall.call5.legal Cleap.Bridge.LetFuelCall.call5.bbranching
-
-/-- **G4, `call6`.** -/
-theorem call6_covered_gen : type_of% @Cleap.Bridge.S5Guard.call6_covered :=
-  Cleap.Bridge.S5Guard.covered_of_cmpF Cleap.Bridge.S5Guard.call6.R Cleap.Bridge.S5Guard.call6.cmpF
-    Cleap.Bridge.S5Guard.call6.natOnly Cleap.Bridge.S5Guard.call6.good
-    Cleap.Bridge.S5Guard.call6.typed Cleap.Bridge.S5Guard.call6.keyCons
-    Cleap.Bridge.S5Guard.call6.legal Cleap.Bridge.S5Guard.call6.bbranching
-
-/-- **G4, `call6U`.** -/
-theorem call6U_covered_gen : type_of% @Cleap.Bridge.S5Guard.call6U_covered :=
-  Cleap.Bridge.S5Guard.covered_of_cmpF Cleap.Bridge.S5Guard.call6U.R Cleap.Bridge.S5Guard.call6U.cmpF
-    Cleap.Bridge.S5Guard.call6U.natOnly Cleap.Bridge.S5Guard.call6U.good
-    Cleap.Bridge.S5Guard.call6U.typed Cleap.Bridge.S5Guard.call6U.keyCons
-    Cleap.Bridge.S5Guard.call6U.legal Cleap.Bridge.S5Guard.call6U.bbranching
-
-/-- **G4, `predQ`.** -/
-theorem predQ_covered_gen : type_of% @Cleap.Bridge.S5Guard.predQ_covered :=
-  Cleap.Bridge.S5Guard.covered_of_cmpF Cleap.Tests.S5Evidence.predQ.R Cleap.Tests.S5Evidence.predQ.cmpF
-    Cleap.Tests.S5Evidence.predQ.natOnly Cleap.Tests.S5Evidence.predQ.good
-    Cleap.Tests.S5Evidence.predQ.typed Cleap.Tests.S5Evidence.predQ.keyCons
-    Cleap.Tests.S5Evidence.predQ.legal Cleap.Tests.S5Evidence.predQ.bbranching
-
-/-! ## G5: source soundness of `call5`'s run -/
-
-open KicsLean (Valuation Coherent Instance roundI) in
-open Cleap.Source (Total Val) in
-/-- **G5.** Every candidate of every round, at every fee slice and schedule, that holds under a
-coherent valuation `σ` with an instance `w`, has `w = (m + m) + (m + m)`: the generated soundness
-`call5.snd` and the soundness of the search, with no table. -/
-theorem call5_run_sound (slice : Nat) (sch : KicsLean.ISchedule) (j : Nat) {σ : Valuation}
-    (hσ : Coherent σ) {c : KicsLean.Candidate N.L}
-    (hc : c ∈ (roundI Cleap.Bridge.LetFuelCall.call5.ctx slice sch
-      Cleap.Bridge.LetFuelCall.call5.R.run j).candidates)
-    (hH : c.answer.branch.Holds Cleap.Bridge.LetFuelCall.call5.ctx σ) {w : N}
-    (hI : Instance σ c.answer.value w) : ∃ m, w = N.L.ofVal ((m + m) + (m + m)) := by
-  have hs := KicsLean.searchP_sound (β := N) _ (Cleap.Bridge.LetFuelCall.call5.good _)
-    (Cleap.Bridge.LetFuelCall.call5.typed _) hc hH hI
-  change (KicsLean.BranchTerm.semA σ
-    (Cleap.Bridge.LetFuelCall.call5.L _ KicsLean.Supply.root).toRef).map _ = _ at hs
-  obtain ⟨w', hw, he⟩ := KicsLean.Transport.Sem.map_eq_value hs
-  have hp := (Cleap.Bridge.PVal.pval_iff σ _ w').mp hw
-  have hd := Cleap.Bridge.LetFuelCall.call5.snd (sch.stage j).fuel σ hσ
-  unfold Cleap.Bridge.PairSound.Snd at hd
-  rw [hp] at hd
-  obtain ⟨m, e⟩ := (Cleap.Bridge.LetFuelCall.call5_obs _).mp ⟨Total.ofNat w', hd⟩
-  obtain rfl := Val.ofNat_injective e
-  exact ⟨m, by rw [← he]; rfl⟩
-
-/-! ## G6: `call6U_only_zero` from the generated soundness -/
-
-open Cleap.Source (Derives Val Env) in
-/-- `call6U`'s term derives no number but `0`: its guard `b + 1 ≤ 0` holds of no number. -/
-theorem call6U_derives {w : Nat} (h : Derives Env.nil (source% Cleap.Bridge.S5Guard.call6U)
-    (Val.ofNat w)) : w = 0 := by
-  rcases Derives.choice_iff.mp h with h | h
-  · obtain ⟨u, -, h⟩ := Derives.let_iff.mp h
-    rcases Derives.guard_iff.mp h with e | ⟨hc, -⟩
-    · exact absurd e Cleap.Bridge.LetFuelCall.ofNat_ne_bot
-    rcases Derives.atom_iff.mp hc with hb | ⟨-, s, hs, ht⟩
-    · exact nomatch hb
-    simp only [Cleap.Source.linVal] at hs
-    split at hs
-    next _ _ _ _ _ h0 =>
-      injection hs with hs
-      subst hs
-      cases h0
-      simp only [Cleap.Source.Rel.test, decide_eq_true_eq, Int.ofNat_eq_coe] at ht
-      omega
-    · cases hs
-  · exact Val.ofNat_injective ((Cleap.Source.Total.ofNat w).le_eq (Derives.nzero_iff.mp h))
-
-open KicsLean (Valuation Coherent Instance roundI) in
-/-- **G6.** `call6U_only_zero`, from `call6U.snd` and the soundness of the search: at every index
-of every schedule and every fee slice, a candidate that holds under a coherent `σ` has only `0`
-as an instance. -/
-theorem call6U_only_zero_gen (slice : Nat) (sch : KicsLean.ISchedule) (j : Nat) {σ : Valuation}
-    (hσ : Coherent σ) {c : KicsLean.Candidate N.L}
-    (hc : c ∈ (roundI Cleap.Bridge.S5Guard.call6U.ctx slice sch
-      Cleap.Bridge.S5Guard.call6U.R.run j).candidates)
-    (hH : c.answer.branch.Holds Cleap.Bridge.S5Guard.call6U.ctx σ) {w : N}
-    (hI : Instance σ c.answer.value w) : w = N.L.ofVal 0 := by
-  have hs := KicsLean.searchP_sound (β := N) _ (Cleap.Bridge.S5Guard.call6U.good _)
-    (Cleap.Bridge.S5Guard.call6U.typed _) hc hH hI
-  change (KicsLean.BranchTerm.semA σ
-    (Cleap.Bridge.S5Guard.call6U.L _ KicsLean.Supply.root).toRef).map _ = _ at hs
-  obtain ⟨w', hw, he⟩ := KicsLean.Transport.Sem.map_eq_value hs
-  have hp := (Cleap.Bridge.PVal.pval_iff σ _ w').mp hw
-  have hd := Cleap.Bridge.S5Guard.call6U.snd (sch.stage j).fuel σ hσ
-  unfold Cleap.Bridge.PairSound.Snd at hd
-  rw [hp] at hd
-  obtain rfl := call6U_derives hd
-  rw [← he]; rfl
 
 /-! ## G7: the mutant's own pairing observes 2 -/
 
@@ -256,18 +245,18 @@ theorem call5M_obs_two : Cleap.Source.Obs (source% Cleap.Bridge.S5Call5.call5M)
 /-! ## C1 after V4.3: the route theorems apply no pairing rule -/
 
 /--
-info: PairGenTests.call5_covered_gen: 0 rule applications: ; hand lemmas called: LetFuelCall.call5.bbranching, LetFuelCall.call5.cmpF, LetFuelCall.call5.good, LetFuelCall.call5.keyCons, LetFuelCall.call5.legal, LetFuelCall.call5.natOnly, LetFuelCall.call5.typed, S5Guard.covered_of_cmpF
+info: PairGenReg.call5_covered_gen: 0 rule applications: ; hand lemmas called: LetFuelCall.call5.bbranching, LetFuelCall.call5.cmpF, LetFuelCall.call5.good, LetFuelCall.call5.keyCons, LetFuelCall.call5.legal, LetFuelCall.call5.natOnly, LetFuelCall.call5.typed, S5Guard.covered_of_cmpF
 ---
-info: PairGenTests.call6_covered_gen: 0 rule applications: ; hand lemmas called: S5Guard.call6.bbranching, S5Guard.call6.cmpF, S5Guard.call6.good, S5Guard.call6.keyCons, S5Guard.call6.legal, S5Guard.call6.natOnly, S5Guard.call6.typed, S5Guard.covered_of_cmpF
+info: PairGenReg.call6_covered_gen: 0 rule applications: ; hand lemmas called: S5Guard.call6.bbranching, S5Guard.call6.cmpF, S5Guard.call6.good, S5Guard.call6.keyCons, S5Guard.call6.legal, S5Guard.call6.natOnly, S5Guard.call6.typed, S5Guard.covered_of_cmpF
 ---
-info: PairGenTests.call6U_covered_gen: 0 rule applications: ; hand lemmas called: S5Guard.call6U.bbranching, S5Guard.call6U.cmpF, S5Guard.call6U.good, S5Guard.call6U.keyCons, S5Guard.call6U.legal, S5Guard.call6U.natOnly, S5Guard.call6U.typed, S5Guard.covered_of_cmpF
+info: PairGenReg.call6U_covered_gen: 0 rule applications: ; hand lemmas called: S5Guard.call6U.bbranching, S5Guard.call6U.cmpF, S5Guard.call6U.good, S5Guard.call6U.keyCons, S5Guard.call6U.legal, S5Guard.call6U.natOnly, S5Guard.call6U.typed, S5Guard.covered_of_cmpF
 ---
-info: PairGenTests.predQ_covered_gen: 0 rule applications: ; hand lemmas called: S5Guard.covered_of_cmpF
+info: PairGenReg.predQ_covered_gen: 0 rule applications: ; hand lemmas called: S5Guard.covered_of_cmpF
 -/
 #guard_msgs in
-run_meta Cleap.Bridge.PairGenPins.report [`Cleap.Bridge.PairGenTests.call5_covered_gen,
-  `Cleap.Bridge.PairGenTests.call6_covered_gen, `Cleap.Bridge.PairGenTests.call6U_covered_gen,
-  `Cleap.Bridge.PairGenTests.predQ_covered_gen]
+run_meta Cleap.Bridge.PairGenPins.report [`Cleap.Bridge.PairGenReg.call5_covered_gen,
+  `Cleap.Bridge.PairGenReg.call6_covered_gen, `Cleap.Bridge.PairGenReg.call6U_covered_gen,
+  `Cleap.Bridge.PairGenReg.predQ_covered_gen]
 
 /-! ## C7: axioms of the generated proofs -/
 
@@ -327,39 +316,53 @@ info: 'Cleap.Bridge.LetFuelCall.call5.natOnly' does not depend on any axioms
 #guard_msgs in
 #print axioms Cleap.Bridge.LetFuelCall.call5.natOnly
 /--
-info: 'Cleap.Bridge.PairGenTests.call5_covered_gen' depends on axioms: [propext, Quot.sound]
+info: 'Cleap.Bridge.PairGenReg.call5_covered_gen' depends on axioms: [propext, Quot.sound]
 -/
 #guard_msgs in
-#print axioms call5_covered_gen
+#print axioms Cleap.Bridge.PairGenReg.call5_covered_gen
 /--
-info: 'Cleap.Bridge.PairGenTests.call6_covered_gen' depends on axioms: [propext, Quot.sound]
+info: 'Cleap.Bridge.PairGenReg.call6_covered_gen' depends on axioms: [propext, Quot.sound]
 -/
 #guard_msgs in
-#print axioms call6_covered_gen
+#print axioms Cleap.Bridge.PairGenReg.call6_covered_gen
 /--
-info: 'Cleap.Bridge.PairGenTests.call6U_covered_gen' depends on axioms: [propext, Quot.sound]
+info: 'Cleap.Bridge.PairGenReg.call6U_covered_gen' depends on axioms: [propext, Quot.sound]
 -/
 #guard_msgs in
-#print axioms call6U_covered_gen
+#print axioms Cleap.Bridge.PairGenReg.call6U_covered_gen
 /--
-info: 'Cleap.Bridge.PairGenTests.predQ_covered_gen' depends on axioms: [propext, Quot.sound]
+info: 'Cleap.Bridge.PairGenReg.predQ_covered_gen' depends on axioms: [propext, Quot.sound]
 -/
 #guard_msgs in
-#print axioms predQ_covered_gen
+#print axioms Cleap.Bridge.PairGenReg.predQ_covered_gen
 /--
-info: 'Cleap.Bridge.PairGenTests.call5_run_sound' depends on axioms: [propext, Quot.sound]
+info: 'Cleap.Bridge.PairGenReg.call5_run_sound' depends on axioms: [propext, Quot.sound]
 -/
 #guard_msgs in
-#print axioms call5_run_sound
+#print axioms Cleap.Bridge.PairGenReg.call5_run_sound
 /--
-info: 'Cleap.Bridge.PairGenTests.call6U_only_zero_gen' depends on axioms: [propext, Quot.sound]
+info: 'Cleap.Bridge.PairGenReg.call6U_only_zero_gen' depends on axioms: [propext, Quot.sound]
 -/
 #guard_msgs in
-#print axioms call6U_only_zero_gen
+#print axioms Cleap.Bridge.PairGenReg.call6U_only_zero_gen
 /--
 info: 'Cleap.Bridge.PairGenTests.call5M_obs_two' depends on axioms: [propext, Quot.sound]
 -/
 #guard_msgs in
 #print axioms call5M_obs_two
+
+
+/-! ## atomDbl: a guard inside a fuel-dependent bound term (Fable's atomDbl ruling) -/
+
+/--
+info: 'Cleap.Bridge.LetFuelCall.atomDbl.cmpF' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Cleap.Bridge.LetFuelCall.atomDbl.cmpF
+/--
+info: 'Cleap.Bridge.LetFuelCall.atomDbl.snd' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Cleap.Bridge.LetFuelCall.atomDbl.snd
 
 end Cleap.Bridge.PairGenTests

@@ -151,7 +151,7 @@ partial def tgt (roots : Roots) (trace : Option Trace) (path : Path) (e : Expr) 
   let (c, args) ← viewTm e
   let root : MetaM Expr := match roots.get? path with
     | some m => pure m
-    | none => refuse m!"internal: no root allocated at {path}"
+    | none => refuse m!"internal: no root allocated at {toString path}"
   let t ← match c with
     | ``Cleap.Source.Tm.var => do
       let i ← varIdx args[2]!
@@ -169,10 +169,10 @@ partial def tgt (roots : Roots) (trace : Option Trace) (path : Path) (e : Expr) 
     | ``Cleap.Source.Tm.guard => do
       let (cc, cargs) ← viewTm args[2]!
       if cc == ``Cleap.Source.Tm.eq then
-        refuse m!"a guard on strict equality `=:=` (a unification) at {path}: the generated \
+        refuse m!"a guard on strict equality `=:=` (a unification) at {toString path}: the generated \
           pairing has no rule for unification (t6's route stays by hand)"
       unless cc == ``Cleap.Source.Tm.atom do
-        refuse m!"a guard whose condition is not an atom (`{cc}`) at {path}: not in V4's table"
+        refuse m!"a guard whose condition is not an atom (`{cc}`) at {toString path}: not in V4's table"
       let ops ← (← atomOps cargs[2]!).mapM fun (k, i) => do
         match τ[i]? with
         | some t => mkAppM ``Prod.mk #[k, t]
@@ -201,11 +201,11 @@ partial def tgt (roots : Roots) (trace : Option Trace) (path : Path) (e : Expr) 
         mkLambdaFVars #[p] (← tgt roots trace (2 :: path) args[4]! (p :: τ) n)
       pure (mkAppN (mkConst ``Cleap.Bridge.PVal.caseL) #[n, tz, tf, ts])
     | ``Cleap.Source.Tm.eq =>
-      refuse m!"strict equality `=:=` (a unification) at {path}: the generated pairing has no \
+      refuse m!"strict equality `=:=` (a unification) at {toString path}: the generated pairing has no \
         rule for it (t6's route stays by hand)"
     | ``Cleap.Source.Tm.checked =>
-      refuse m!"a checked conditional at {path}: the generated pairing has no rule for it"
-    | _ => refuse m!"the source construct `{c}` at {path}: not a number construct of V4's table"
+      refuse m!"a checked conditional at {toString path}: the generated pairing has no rule for it"
+    | _ => refuse m!"the source construct `{c}` at {toString path}: not a number construct of V4's table"
   if let some tr := trace then tr.modify (·.push (t, path, e))
   return t
 
@@ -477,12 +477,12 @@ def emitTarget (q : Name) (src : Expr) : MetaM Target := do
         | some (p, a) =>
           let src? ← sourceOf tr p
           let mut at_ : MessageData := match src? with
-            | some (path, e) => m!"\nthe prediction of the source subterm at {path}:{indentExpr e}"
+            | some (path, e) => m!"\nthe prediction of the source subterm at {toString path}:{indentExpr e}"
             | none => m!""
           -- Name each root of the prediction by the source position that allocated it.
           for (path, r) in roots.toList do
             if (p.find? (· == r)).isSome then
-              at_ := at_ ++ m!"\n{r} is the root allocated at {path} (one unknown or choice of \
+              at_ := at_ ++ m!"\n{r} is the root allocated at {toString path} (one unknown or choice of \
                 the source, shared by every use of its variable)"
           pure m!"the generated program does not match its source term: predicted{indentExpr p}\
             \nbut the program has{indentExpr a}{at_}"

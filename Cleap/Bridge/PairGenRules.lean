@@ -271,6 +271,31 @@ theorem IsRecP.toRef {P : Type} {L : Nat → P → N.L → N.L}
     rw [hL.succ]
     exact hG.toRefG hz hst _ _ (n + 1) b (fun t => IsRecP.toRef hL hG hz hst n b t) x
 
+/-! ## Source soundness of a run from the generated soundness -/
+
+open Cleap.Tests (N) in
+open KicsLean (Instance roundI) in
+/-- **Source soundness of every round.** For a number query whose runs are `Snd`-related to `e`
+under every coherent valuation (the generated `q.snd`), with generated goodness and typing: every
+candidate of every round, at every fee slice and schedule, that holds under a coherent `σ` with
+an instance `w`, has `w = ofVal m` for an observation `m` of `e`. No table. -/
+theorem sound_of_snd {S : KicsLean.TypingCtx} {e : Tm [] .nat} (P : KicsLean.Refining N.L)
+    (hs : ∀ n σ, Coherent σ → Snd σ .nil e (P.run n KicsLean.Supply.root).toRef)
+    (hG : ∀ n, KicsLean.Completes.Good (P.run n KicsLean.Supply.root))
+    (ht : ∀ n, KicsLean.TermTyping.Typed S (P.run n KicsLean.Supply.root))
+    (slice : Nat) (sch : KicsLean.ISchedule) (j : Nat) {σ : Valuation} (hσ : Coherent σ)
+    {c : KicsLean.Candidate N.L} (hc : c ∈ (roundI S slice sch P.run j).candidates)
+    (hH : c.answer.branch.Holds S σ) {w : N} (hI : Instance σ c.answer.value w) :
+    ∃ m, Obs e (Val.ofNat m) ∧ w = N.L.ofVal m := by
+  have hsr := KicsLean.searchP_sound (β := N) _ (hG _) (ht _) hc hH hI
+  change (KicsLean.BranchTerm.semA σ (P.run _ KicsLean.Supply.root).toRef).map _ = _ at hsr
+  obtain ⟨w', hw, he⟩ := KicsLean.Transport.Sem.map_eq_value hsr
+  have hp := (PVal.pval_iff σ _ w').mp hw
+  have hd := hs (sch.stage j).fuel σ hσ
+  unfold Snd at hd
+  rw [hp] at hd
+  exact ⟨w', ⟨Total.ofNat w', hd⟩, by rw [← he]; rfl⟩
+
 /-! ## Pins -/
 
 /-- info: 'Cleap.Bridge.PairGenRules.recL_mono_all' does not depend on any axioms -/
@@ -281,6 +306,9 @@ theorem IsRecP.toRef {P : Type} {L : Nat → P → N.L → N.L}
 
 /-- info: 'Cleap.Bridge.PairGenRules.ensureL_linAtom_mono' does not depend on any axioms -/
 #guard_msgs in #print axioms ensureL_linAtom_mono
+
+/-- info: 'Cleap.Bridge.PairGenRules.sound_of_snd' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms sound_of_snd
 
 /-- info: 'Cleap.Bridge.PairGenRules.IsRecP.toRef' depends on axioms: [Quot.sound] -/
 #guard_msgs in #print axioms IsRecP.toRef
