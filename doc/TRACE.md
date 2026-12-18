@@ -1369,3 +1369,22 @@ V6.1 to V6.3 complete, V6.4 waits for step V5; `doc/reports/REPORT-V6.md`. Both 
 | L5: the hazard of W4 at two fuels | D38 (W4) | `caseHaz_hazard` (by the kernel) |
 | L6's example: a recursive scrutinee paired | Q26 | `caseHaz_cmpF` (by `CmpF.caseRec`), `caseHaz_paired` |
 | Axioms | L13 | `#print axioms` pins in `CaseRec.lean` and `CaseRecTests.lean` |
+
+## 72. Step P5 (TASK-P5.md): a pair result, the owner's instances on a split interface
+
+Complete for P5.0 to P5.4 (P5.5 not attempted); `doc/reports/REPORT-P5.md`. The interface is split (Q24): `Simulates`, untyped and at a scope, and `TermTyping`, typed. The product owner has instances of both, written by hand, generic in the field types.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| P5.0: the theorems that use `has_instance`, and whether each survives typed (G1) | Q24, D28 | `REPORT-P5.md` §2, W4 table |
+| P5.1: the untyped half, `Simulates`, with three hole facts; instances for `N.L`, `Bool.L` (G2, W1) | Q24, L17 | `Simulates`, `N.L.hole_complete`, `Bool.L.hole_complete` (`KicsLean/SplitComplete.lean`) |
+| P5.1: the typed half, `TypedInstance` from `TermTyping`; agreement with the untyped form (G2, W2, W3) | Q24, D28, D39 | `TypedInstance`, `TypedInstance.ofTermTyping`, `TypedInstance.untyped`, `N.L.both_forms`, `Bool.L.both_forms` |
+| P5.1: the search over the split interface: well-scoped maps, agreement, typed soundness, completeness | L4, L17, D39 | `searchAt_wellScoped_sim`, `searchAt_probe`, `searchAt_agree`, `searchAt_typed_sound`, `searchAt_typed_answers`, `searchAt_complete_sim` |
+| P5.2: the owner's `Semantics`, `TermTyping`, `Simulates`, `Agrees` for `Prod.L α β` (G3, W5) | Q24, D41, D42 | `instSemantics`, `instTermTyping`, `instSimulates`, `instAgrees`, `hole_agree`, `agree`, `children_ws`, `simulate`, `typed_has_instance` (`Cleap/Std/ProdInst.lean`) |
+| P5.2: the counterexample kept: the untyped obligation fails, the typed one holds (G4) | Q24, D28 | `g4_untyped_fails`, `g4_typed_holds` (`Cleap/Tests/ProdP5.lean`) |
+| P5.2: the raw pair untyped under every context; a shaped default; the diagonal (I1 to I3) | Q24, D28 | `i1_raw`, `i2_shaped`, `i3_diagonal`, `i3_search` |
+| P5.2: the owner check with the new instances (I6) | D42, O3 | `ProdDiamond`, `ProdNoOwner` unchanged |
+| P5.3: soundness of the search on a typed pair program (G5); nested pairs (G6); guarded fields give no answer (I4) | Q24, D39, D41 | `pair_search_sound`, `g5_xySucc`, `g6_xp`, `i4_none`, `i4_no_joint` |
+| P5.4: from run to joint relation, against the source's observations (G7) | D41, L15 | `twoFree_run`, `twoFree_complete`, `twoFree_sound`, `twoFree_matches`, `shared_run`, `shared_matches`, `choiceTwice_run` (`Cleap/Bridge/PairResultRun.lean`) |
+| Not imported at the `Cleap` root: a generator attempt that escapes asynchronously (F5) | D42 | `Cleap.lean` note; `REPORT-P5.md` F5 |
+
