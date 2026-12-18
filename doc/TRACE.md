@@ -1427,3 +1427,49 @@ Complete for P5.0 to P5.4 (P5.5 not attempted); `doc/reports/REPORT-P5.md`. The 
 | P5.4: from run to joint relation, against the source's observations (G7) | D41, L15 | `twoFree_run`, `twoFree_complete`, `twoFree_sound`, `twoFree_matches`, `shared_run`, `shared_matches`, `choiceTwice_run` (`Cleap/Bridge/PairResultRun.lean`) |
 | Not imported at the `Cleap` root: a generator attempt that escapes asynchronously (F5) | D42 | `Cleap.lean` note; `REPORT-P5.md` F5 |
 
+## 73. Design round after steps V5, B5, V6, S7 and P5 (`doc/REVIEW-V5-V6-B5-P5-S7.md`) → planned verification
+
+The acceptance test of the previous round passed: a fresh client gets a theorem of reader correctness with no proof about its query. This round keeps the architecture and sets the next priority as an interface that is stable under imports and incremental development (D41). It records the split interface as the target for every result type (Q24), the open question of products in atoms (Q27), two measurements of evidence and the library boundary (D32), both rules for a case (D34, D38), the raw-column prefix as the public guarantee (D36), the owner module (D42), and the retirement of the old schedule law as a condition (L19).
+
+Three claims of the review were run on Lean 4.25.0 at `e3636c4` before they entered the design.
+
+- **Two commands with one spelling.** With an inspecting command declared first and a generating one of the same spelling declared later, Lean runs only the second; a second use is an error, with no fallback to inspection (a scratch file of the same shape as `Capability.lean` and `PairGen.lean`; `doc/TASK-B6.md`).
+- **The old schedule law isn't necessary.** For any schedule, the same schedule with a solver that answers unknown on the empty store keeps `PathProgress` and fails `SchedProgress` (`path_wrap`, `not_sched_wrap`; `doc/TASK-B6.md`, H1).
+- **Completing the decisions alone violates a posted atom.** `smodel` gives an undecided number root zero, so `x ≥ 1` is false under it (`completion_misses`, no axioms). And a number field of an opened pair root is admitted today, of an unopened one refused, and a pair root itself refused (`doc/TASK-S8.md`).
+
+Confirmed by reading: the name check that stops a second claim request; the error flag used to detect a failed registration; `PairRoute.correct_of_claims` and `Correct.of_claims` as the same term; `defaultSchedule` literal in the generator; `BranchTerm` and `LawfulAlts` taking `Completes`; the emitter's refusal of a recursive scrutinee and of unary recursion. The library builds here; the generator's module does not (its closure holds `Cleap.Tests.ExactStore`, which runs out of memory), so nothing that imports `Cleap.Meta.PairGen` was run. Step E3 removes that dependency. Sections 74 to 79 are reserved for steps B6, V7, P6, P7, S8 and E3.
+
+| Decision or question | Requirements | Evidence today | Planned |
+| --- | --- | --- | --- |
+| D41 One assembling theorem | L22 | Two, the same term (read) | B6.1 |
+| D41 Inspection apart from generation | L20, L22 | One spelling; the later command wins (run here) | B6.1 (O1): two names; inspection changes nothing |
+| D41 Claims that grow | L20, L22 | A second request refused (read) | B6.2 (O2 to O4): reuse after checking origin, statement, registration; rollback of own additions |
+| D41 A theorem of a named type | L20 | The assembler returns the strongest available | B6.3 (O5, O6): explicit reader and supplied requests; a named theorem fixed under replacement |
+| D32 Origins | L22 | Two counts that disagree on registration | B6.4 (O7): origin of declaration and of registration recorded apart; two labelled measurements |
+| L19, D41 Coverage at a schedule | L19, L24 | `SchedProgress` as the gate; `defaultSchedule` literal (read); `path_wrap`, `not_sched_wrap` (run here) | B6.5 (H1, H3, H4): the schedule's own `ResourceProgress` and `LeafProgress`; the old law retired |
+| D34 The relation proved | L15, L20 | A record's header gives the reader's classification | B6.6 (O9): the proved relation on its own line |
+| Q26, D34 A recursive scrutinee | L15, L16 | The rule proved; the emitter refuses (read) | V7.1, V7.2: dispatch with generated premises; `caseHaz` and three shapes |
+| D34 Plain unary recursion | L16 | Refused; the client adds a parameter (read) | V7.3, V7.4: a fixed environment of zero or one parameters; a second client |
+| Q24 The search off unconditional instantiation | L14, L17 | `BranchTerm`, `LawfulAlts` and the statements take `Completes` (read) | P6.0 to P6.4: census, bound law, branch interface, statements and generator together, a generic client |
+| D42 One owner module | L16 | Instances in a second module, imported at the root | P6.5 |
+| Q24 A source theorem for a pair result | L14, L15, L17 | Three programs at one round (P5) | P7.1 to P7.4: a compositional encoding; `SourceLevel` against typed answers; a generated query |
+| Q27 A number field of a pair under a constraint | L14, L17 | `completion_misses` and the admission table (run here) | S8.1 to S8.3: one valuation from the checked model; alias; contradiction |
+| Q27 A projection of an unopened pair | L14, L17 | Refused (run here) | S8.4: admission by type with a live parent, beside the present one |
+| D32 A library with no example in scope | L13, L16, L22 | Fifteen modules, four registrations (pinned by V5) | E3, after B6, V7 and P6 |
+| Q25 Allocation in recursive steps | L8, L15 | Specified; refused by name in V7 | After V7 |
+| Q26 A theorem about a fragment | L15 | Per accepted query | After E3: the translation as a Lean function |
+
+### L23 applied to the decisions this round changes
+
+| Decision | Original assumption | What is known now | Outcome |
+| --- | --- | --- | --- |
+| D41 the claims commands | One command reports and, where the generator is imported, generates | The later declaration hides the earlier (run) | **Revise:** two names; inspection has no effect |
+| D41 generation | One request, all claims | Independent halves gave no independent upgrades | **Revise:** requests accumulate, with checked reuse |
+| D41 the returned theorem | The strongest available | Its type can change when evidence is imported | **Revise:** explicit requests; strongest for interactive use |
+| L19 `SchedProgress` | A necessary condition, kept as a diagnostic (REPORT-B5, proposal 2) | Not necessary either (run) | **Retire** as a condition |
+| D32 counts | Four counts by one rule | Two rules measure different things | **Revise:** two labelled measurements and two origins |
+| Q24 `Completes` | The class every search theorem assumes | False for a pair; needed only where the conclusion is untyped | **Revise:** scoped simulation and typing as the target; `Completes` derived for flat types |
+| Q24 `TypedInstance` | A class beside typing (step P5's brief) | One instance, from typing | **Retire** the class; keep the lemma |
+| Q27 products | A column per number leaf of a pair (REPORT-S7 F7) | A pair operand has no linear meaning; a projection is a number reference | **Revise:** projections only, on demand |
+| D36 the public vector | A vector over the raw columns | Expansion appends the solver's remaining vector | **Retain**, with the prefix as the guarantee |
+| D34 the scrutinee | Perhaps read as a `let` (step V6's brief, second route) | The rule needs none | **Retain** the case as a case |
