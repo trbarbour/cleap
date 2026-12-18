@@ -1202,6 +1202,22 @@ Three were confirmed by reading `Cleap/Bridge/Statement.lean`: the combined coro
 | D32 scope | The proof's head names what is claimed | An opaque wrapper proves the same statement | **Revise:** from the checked type |
 | D41 alias-free derivation | Enough for the queries at hand | Every unifying query is declined | **Retain** as the special case; Q27 opened |
 
+## 63. Step B4 (TASK-B4.md): what the registered claims let a user infer
+
+Complete; `doc/reports/REPORT-B4.md`.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| B4.1: certification and coverage hold while the target adds an answer (T1) | D41, L17 | `oneTwo_certified`, `oneTwo_covers_one`, `oneTwo_not_sound` (`Cleap/Bridge/B4Tests.lean`) |
+| B4.1: two starved schedules keep `SchedProgress`; without nodes no round has a candidate, with fuel frozen `call5`'s 4 is never covered (T3, T4) | D41, L19 | `ISchedule.noNodes`, `ISchedule.frozenFuel`, `SchedProgress.noNodes_iff`, `SchedProgress.frozenFuel_iff`, `roundI_noNodes`, `not_coversObs_noNodes` (`Cleap/Bridge/Statement.lean`); `call5_frozen_not_covered` |
+| B4.1, B4.3: a named list with an impossible entry registers with its qualification; the empty list is refused (R1) | D41, L22 | `isEmptyList`, `registerSpecClaim` (`Cleap/Meta/Capability.lean`); `w5q_on5`, `w5q_onNil` |
+| B4.2: source soundness, a third statement at every schedule; its evidence from the bridge's soundness direction and soundness of the search; registered as `sound` (T2) | D41, L15, L17, L22 | `SourceSound`, `SourceSound.of_semA`, `SourceSound.of_answersA`, `SourceSound.of_sourceLevelA`; `Capability.sound`; `t6_sound` (`Cleap/Bridge/T6Run.lean`), `e12_sound`, `oneTwo_sound`, `sound_of_snd` |
+| B4.3: correctness, a fourth claim derived from the three for one specification and view, never the badge (Z3) | D41, L22 | `Correct`, `Correct.spec`; `sameSpec`, `derivedText` |
+| B4.3: named positives, each entry shown to be an observation; the combined corollaries with coverage whole (R2, T5) | D41, L19 | `CoveredNamed`, `CoveredNamed.on`, `Covered.named`, `certified_covered`, `certified_coveredOn`, `certified_coveredNamed`; `oneTwo_named`, `oneTwo_named_three_false`, `call5_both` |
+| B4.4: the laws of a supplied view, stated about the program (projection, anchoring, correspondence) and the optional converse; registered with `@[logic_view]`, required by a supplied specification, their evidence the claim's (T6, T7, R7) | D41, L17, L20 | `ViewLaws`, `Lossless`, `ViewLaws.sourceSound`; `registerView`, `viewKey`, `losslessKey`; `t6_viewLaws`, `t6_lossless`, `constView_not_projection`, `spareView_not_anchored`; `zq_viewLaws`, `zq_covered` |
+| B4.5: the record and the summary: three directions apart, threshold per observation and fee slice, the kind of specification, Z4's qualification; scope from the checked type, a recognised specialisation named with its arguments; typed certification as the conjunction, bare `Certified` registered without typing (R3–R6) | D32, D39, D41, L20, L22 | `#logic_record`, `#logic_claims`, `typedCertText`, `claimSummary`, `evidenceKind`, `requireCtx`; `w5q_cert`, `oneTwo_cert_direct`, `hOff_cert` (`Cleap/Bridge/ClaimsTypingTests.lean`); records of `t6`, `e12`, `call5`, `call6`, `predQ` |
+| B4.6: progress along a path, the sufficient condition for derived coverage; the reference schedule has it, the two starved ones don't (T8) | D41, L19, L24 | `leafAllowance`, `PathProgress`, `PathProgress.ref`, `PathProgress.not_noNodes`, `PathProgress.not_frozenFuel` |
+
 ## 64. Step K4 (TASK-K4.md): the interval closer refines the box step; extrema; the default
 
 Complete (K4.1 to K4.4; optional K4.5 not done); `doc/reports/REPORT-K4.md`. The default schedule is `refSchedule intervalCloser`; the schedule with no closer is the named control.

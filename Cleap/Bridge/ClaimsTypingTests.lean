@@ -18,7 +18,9 @@ open Cleap.Bridge.TypingSourceTests
 theorem hPairRes_cert : True := trivial
 
 /--
-error: logic: `Cleap.Bridge.TypingSourceTests.hPairRes` has no typing evidence `Cleap.Bridge.TypingSourceTests.hPairRes.typed` (D39: `certified` needs evidence that the program uses its typing context; `#logic_typing Cleap.Bridge.TypingSourceTests.hPairRes`: a pair-valued result: pairs are typed as scrutinees and arguments only (Q24); a pair result needs a semantics and instances for `Prod.L`)
+error: logic: `certified` cannot be stated for `Cleap.Bridge.TypingSourceTests.hPairRes`: its program
+  fun n s => hPairRes.L n
+has no search instances for its result type (a semantics, goodness, typing and branch probes)
 -/
 #guard_msgs in
 attribute [logic_capability Cleap.Bridge.TypingSourceTests.hPairRes certified] hPairRes_cert
@@ -31,18 +33,63 @@ info: hOff: not typed: typing generation is off here (`set_option cleap.typing f
 #guard_msgs in
 #logic_typing hOff
 
-theorem hOff_cert : True := trivial
+theorem hOff_true : True := trivial
+
+/-! ## R4 of doc/TASK-B4.md: a proof of bare `Certified` with no typing evidence
+
+`hOff` is the constant `zero`. Its goodness and a typing proof are given here by hand, under names
+that are not `hOff.typed`, so the typing source still reports none: the claim registers as the bare
+statement, and the typed capability is absent with the typing source's reason (Z10). -/
+
+theorem hOff_L (n : Nat) : hOff.L n = Bit.L.zero := by cases n <;> rfl
+
+theorem hOff_good (n : Nat) : Completes.Good (hOff.L n) := by
+  rw [hOff_L]; constructor
+
+theorem hOff_typedLocal : ∀ n, TermTyping.Typed hOff.ctx (hOff.L n) := fun n => by
+  rw [hOff_L]; exact Bit.L.TY.typed Bit.L.TY.zero
+
+theorem hOff_cert : Certified hOff.ctx (ofConst hOff.L) :=
+  Certified.of_good_typed hOff_good hOff_typedLocal
 
 /--
-error: logic: `Cleap.Bridge.TypingSourceTests.hOff` has no typing evidence `Cleap.Bridge.TypingSourceTests.hOff.typed` (D39: `certified` needs evidence that the program uses its typing context; `#logic_typing Cleap.Bridge.TypingSourceTests.hOff`: typing generation is off here (`set_option cleap.typing false`), and there is no hand-written `Cleap.Bridge.TypingSourceTests.hOff.typed`)
+error: logic: `Cleap.Bridge.ClaimsTypingTests.hOff_true` does not state the capability `certified` of `Cleap.Bridge.TypingSourceTests.hOff`; expected
+  Certified hOff.ctx fun n s => hOff.L n
 -/
 #guard_msgs in
+attribute [logic_capability Cleap.Bridge.TypingSourceTests.hOff certified] hOff_true
+
+attribute [logic_capability Cleap.Bridge.TypingSourceTests.hOff good] hOff_good
+
+-- With goodness and no typing evidence, certification is not derived, for the typing source's
+-- reason, and is no internal error (Codex on PR 146).
+/--
+info: Cleap.Bridge.TypingSourceTests.hOff:
+  certified: unsupported: no derivation: no typing evidence (typing generation is off here (`set_option cleap.typing false`), and there is no hand-written `Cleap.Bridge.TypingSourceTests.hOff.typed`); register a proof of `Certified` by hand
+  covered: unsupported: no coverage theorem registered (a derivation for each observation gives one, `Cleap.Bridge.coversObs_of_derivation`)
+  sound: unsupported: no source soundness theorem registered (the soundness direction of the bridge with soundness of the search gives one, `Cleap.Bridge.SourceSound.of_semA`)
+  certified and covered: not derived: needs both claims
+-/
+#guard_msgs in
+#logic_claims hOff
+
 attribute [logic_capability Cleap.Bridge.TypingSourceTests.hOff certified] hOff_cert
 
 /--
+info: Cleap.Bridge.TypingSourceTests.hOff: program Cleap.Bridge.TypingSourceTests.hOff.L; typing context: generated (Cleap.Bridge.TypingSourceTests.hOff.ctx); reading: binding
+  good: Cleap.Bridge.ClaimsTypingTests.hOff_good; evidence: [Cleap.Bridge.ClaimsTypingTests.hOff_good]; axioms: propext + Quot.sound
+  certified: Cleap.Bridge.ClaimsTypingTests.hOff_cert; scope: every witnessed entry, at every schedule, stopping mode, list of indices and fee slice; typed certification: absent: typing generation is off here (`set_option cleap.typing false`), and there is no hand-written `Cleap.Bridge.TypingSourceTests.hOff.typed`; the registered claim is the bare statement (not typed); evidence by hand: [Cleap.Bridge.ClaimsTypingTests.hOff_cert, Cleap.Bridge.ClaimsTypingTests.hOff_good, Cleap.Bridge.ClaimsTypingTests.hOff_typedLocal, Cleap.Bridge.ClaimsTypingTests.hOff_L]; generated: [Cleap.Bridge.Bit.L.TY.typed]; kind: an instance of the universal theorem `Cleap.Bridge.Certified.of_good_typed` at `Cleap.Bridge.ClaimsTypingTests.hOff_good`, `Cleap.Bridge.ClaimsTypingTests.hOff_typedLocal`; axioms: propext + Quot.sound
+  covered: not registered
+  sound: not registered
+-/
+#guard_msgs in
+#logic_record hOff
+
+/--
 info: Cleap.Bridge.TypingSourceTests.hOff:
-  certified: unsupported: logic: `Cleap.Bridge.TypingSourceTests.hOff` has no typing evidence `Cleap.Bridge.TypingSourceTests.hOff.typed` (D39: `certified` needs evidence that the program uses its typing context; `#logic_typing Cleap.Bridge.TypingSourceTests.hOff`: typing generation is off here (`set_option cleap.typing false`), and there is no hand-written `Cleap.Bridge.TypingSourceTests.hOff.typed`)
+  certified: proved by Cleap.Bridge.ClaimsTypingTests.hOff_cert (registered); typed certification: absent: typing generation is off here (`set_option cleap.typing false`), and there is no hand-written `Cleap.Bridge.TypingSourceTests.hOff.typed`; the registered claim is the bare statement (not typed)
   covered: unsupported: no coverage theorem registered (a derivation for each observation gives one, `Cleap.Bridge.coversObs_of_derivation`)
+  sound: unsupported: no source soundness theorem registered (the soundness direction of the bridge with soundness of the search gives one, `Cleap.Bridge.SourceSound.of_semA`)
   certified and covered: not derived: needs both claims
 -/
 #guard_msgs in
@@ -66,14 +113,17 @@ attribute [logic_capability Cleap.Bridge.TypingSourceTests.hHand certified] hHan
 /--
 info: Cleap.Bridge.TypingSourceTests.hHand: program Cleap.Bridge.TypingSourceTests.hHand.L; typing context: generated (Cleap.Bridge.TypingSourceTests.hHand.ctx); reading: binding
   source: Cleap.Bridge.TypingSourceTests.hHand_source; evidence: [Cleap.Bridge.TypingSourceTests.hHand_source, Cleap.Bridge.instFaithfulBitBit, Cleap.Bridge.TypingSourceTests.hHand.typed, KicsLean.answers_iff_raw_of_noData, Cleap.Bridge.TypingSourceTests.hHand_noData]; axioms: propext + Quot.sound
-  certified: Cleap.Bridge.ClaimsTypingTests.hHand_cert; evidence by hand: [Cleap.Bridge.ClaimsTypingTests.hHand_cert, Cleap.Bridge.ClaimsTypingTests.hHand_good, Cleap.Bridge.TypingSourceTests.hHand.typed, Cleap.Bridge.TypingSourceTests.hHand_L]; generated: [Cleap.Bridge.Bit.L.TY.typed]; kind: an instance of the universal theorem `Cleap.Bridge.Certified.of_good_typed`; axioms: propext + Quot.sound
+  certified: Cleap.Bridge.ClaimsTypingTests.hHand_cert; scope: every witnessed entry, at every schedule, stopping mode, list of indices and fee slice; typed certification: the conjunction with typing (`Cleap.Bridge.TypingSourceTests.hHand.typed`, by hand); evidence by hand: [Cleap.Bridge.ClaimsTypingTests.hHand_cert, Cleap.Bridge.ClaimsTypingTests.hHand_good, Cleap.Bridge.TypingSourceTests.hHand.typed, Cleap.Bridge.TypingSourceTests.hHand_L]; generated: [Cleap.Bridge.Bit.L.TY.typed]; kind: an instance of the universal theorem `Cleap.Bridge.Certified.of_good_typed` at `Cleap.Bridge.ClaimsTypingTests.hHand_good`, `Cleap.Bridge.TypingSourceTests.hHand.typed`; axioms: propext + Quot.sound; typed certification axioms (with `Cleap.Bridge.TypingSourceTests.hHand.typed`): propext + Quot.sound
+  covered: not registered
+  sound: not registered
 -/
 #guard_msgs in
 #logic_record hHand
 /--
 info: Cleap.Bridge.TypingSourceTests.hHand:
-  certified: proved by Cleap.Bridge.ClaimsTypingTests.hHand_cert (registered)
+  certified: proved by Cleap.Bridge.ClaimsTypingTests.hHand_cert (registered); typed certification: the conjunction with typing (`Cleap.Bridge.TypingSourceTests.hHand.typed`, by hand)
   covered: unsupported: no coverage theorem registered (a derivation for each observation gives one, `Cleap.Bridge.coversObs_of_derivation`)
+  sound: unsupported: no source soundness theorem registered (the soundness direction of the bridge with soundness of the search gives one, `Cleap.Bridge.SourceSound.of_semA`)
   certified and covered: not derived: needs both claims
 -/
 #guard_msgs in
