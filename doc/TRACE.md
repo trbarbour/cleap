@@ -1336,3 +1336,21 @@ A correction to `doc/reports/REPORT-V4.md` (G4): `predQ`'s coverage was first re
 | Q24 interface | One class with two untyped obligations | The untyped existence is false for a good, typed pair (step P4) | **Revise:** split; typed existence under a compatible map |
 | D36 public model | Columns of the log | Canonical columns can be fewer than raw ones (run) | **Retain** the raw statement; expand the model through a checked map |
 | Q27 | Open | Representatives and reachability exist already; the log stays raw | **Answer** recorded; the switch planned as one change |
+
+## 70. Step V6 (TASK-V6.md): a case whose branches recur; a recursive scrutinee
+
+V6.1 to V6.3 complete, V6.4 waits for step V5; `doc/reports/REPORT-V6.md`. Both stages of a case whose branches recur are proved as rules at the generator's one-fuel prediction; the hazard of a recursive scrutinee is a theorem, and it is a hazard for the proof, not the prediction.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| L2: the reference case is jointly monotone in fuel, branches and scrutinee | D38, Q26 (W3) | `caseG_mono_all`, `caseL_mono_all`, `caseL_refines` (`Cleap/Bridge/CaseRec.lean`) |
+| L1: stage one, scrutinee at one target, branches over refining families | Q26, D38 (W1, W2) | `CmpF.caseF`; soundness by `Snd.case` per fuel (`Snd.caseF`) |
+| Selection is stable along the term order | D38, Q26 (W5) | `csel_approx`, `csel_approx_zero`, `csel_approx_succ` |
+| L6: stage two, a refining scrutinee family and a branch monotone in fuel and predecessor | Q26 (W5, first route) | `CmpF.caseRec`; stage one as its instance, `CmpF.caseF_of_caseRec` |
+| L3: `caseRec` paired and covered by hand application of L1 | Q26, D41 | `caseRec_cmpF`, `caseRec_snd`, `caseRec_paired`, `caseRec_covered` (`Cleap/Bridge/CaseRecTests.lean`) |
+| L4: a failing zero branch; every observation from the successor branch | Q26 (W2) | `caseFail_paired`, `caseFail_obs_succ`, `caseFail_answers_zero` |
+| M1: `caseRec` still refused before V6.4 | D34 | `PairGenTests.lean` (pinned message) |
+| M2: a case on the predecessor nested in a recursive branch | Q26 | `caseNestRec_cmpF` (`CmpF.letF` over `Cmp.caseC`), `caseNestRec_paired` |
+| L5: the hazard of W4 at two fuels | D38 (W4) | `caseHaz_hazard` (by the kernel) |
+| L6's example: a recursive scrutinee paired | Q26 | `caseHaz_cmpF` (by `CmpF.caseRec`), `caseHaz_paired` |
+| Axioms | L13 | `#print axioms` pins in `CaseRec.lean` and `CaseRecTests.lean` |
