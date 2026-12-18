@@ -1156,3 +1156,48 @@ Complete (K3.1, K3.2); `doc/reports/REPORT-K3.md`. K7's two claims proved for ev
 | K3.2: D5, the rows of C3b and Y2 with the interval closer | D40, L3 | `d5_same`, `d5_b1_closed`, `d5_open`, `d5_open_comb`, `d5_open_pair`, `d5_open_none` |
 | REPORT-S4 F7 qualified: tables, then theorems | G6 | `doc/reports/REPORT-S4.md` F7 |
 | The new module on the migration list | L13, A1 V6 | `scripts/check-classical.sh` |
+
+## 61. Design round after steps S5, B3, P3 and K3 (`doc/REVIEW-B3-K3-P3-S5.md`) → planned verification
+
+This round keeps the architecture. It records a third direction beside certification and coverage (source soundness, D41), the two laws a supplied view owes, what a named list and the combined corollaries do and don't promise, the plan for the interval closer as the default (D40), the changed plan for a pair result (Q24), the owner registry (D42), the scope of a record's claims (D32), the typed certification capability (D39), and a new question, Q27 (posting through an alias). L19 and Q26 gain the status of step S5. The evidence kinds stay apart: universal theorems, per-query theorems, finite tables, and runs made here.
+
+Two claims of the review were run on Lean 4.25.0 at `0b0d0fe` before they entered the design.
+
+- **The interval closer refines one solver invocation.** Over 1,885 stores of up to three atoms on two columns, radii 0 to 3, and depths and budgets from 0 to 6 taken independently (188,500 runs), `solveW` with `refSolverC intervalCloser r` and with no closer return equal credit and leaf lists equal position by position, except unresolved becoming closed. They differ in 37,760 runs; no exception. Evidence, not a proof (`doc/TASK-K4.md`).
+- **A raw pair can lack a common model.** `Prod.L.mk (.hole i) (.hole i) : Prod.L N.L (Prod.L N.L N.L)` is returned by the probe as a value under the empty map, and no tree decodes as both a number and a pair (proved, axiom `propext`) (`doc/TASK-P4.md`).
+
+Three were confirmed by reading `Cleap/Bridge/Statement.lean`: the combined corollaries return `RoundsCover` and drop the stopping form; `CoveredOn` promises nothing for an entry that isn't an observation; `SchedProgress` reads a stage's credit and solver and nothing else. A full build did not complete here for lack of memory, so the test tree was not run. Sections 62 to 66 are reserved for steps V4, B4, K4, P4 and S6.
+
+| Decision or question | Requirements | Evidence today | Planned |
+| --- | --- | --- | --- |
+| Q26, D34 The correspondence generated | L15, L16, L19 | `CmpF` by hand for `call5`, `call6`, `predQ`; five discovery families generated (S5) | V4.1 to V4.3: completeness and soundness emitted by a walk; route theorems with no pairing rule named |
+| D41 Source soundness | L15, L17 | The soundness half of `SourceLevelA` for `t6`; not a registered statement | B4.2: a third statement; V4 (G5): for `call5` from generated evidence; the sharing mutant refused |
+| D41 Certification and coverage aren't correctness | L17, L22 | Argued from the definitions | B4.1 (T1): a query `one ? two` against the specification `one` |
+| D41 A supplied view | L17, L20 | `t6View` accepted without laws | B4.4: projection and correspondence; a constant view and a spare-root view refused |
+| D41 Named positives | L22 | `CoveredOn` holds for an impossible entry and the empty list (read) | B4.3: a form with a proof per entry; the empty list refused |
+| D41 The full conjunction | L19 | Corollaries drop `StopCovers` (read) | B4.3 (T5) |
+| D41 Progress for derived coverage | L19, L24 | `SchedProgress` ignores nodes and fuel (read) | B4.1 (T3, T4): two starved schedules; B4.6: `PathProgress`, defined and tested, not yet a route |
+| D32 Scope of a claim | L20, L22 | Taken from the head of the proof | B4.5: from the checked type; a wrapper test |
+| D39 Typed certification | L20 | `Certified` alone is registered | B4.5: typing and certification together as the public capability |
+| D40 Local refinement of the closer | L3, L19 | 188,500 runs here | K4.1: the theorem |
+| D40 Extremal closer | L24 | Pairwise, quadratic | K4.2: per-column extrema, equal existence of a checked closure |
+| D40 Refutation progress | L19 | K7 as tables; D4 as the limit | K4.3: relative to a class, closed under adding atoms |
+| D40 The default | L19, L22 | `defaultSchedule` has no closer | K4.4: migration with every registered statement rechecked; a named control |
+| Q24 A pair result | L14, L17 | The joint relation specified (P3); the raw pair has no common model (run) | P4.1, P4.2: one step at the same map; a constructed common valuation; shaped defaults |
+| Q27 Posting through an alias | L14, L17, L19 | Declined: alias-free maps only (S5); refused at run time (S4) | S6: representatives with three laws, admission, a stable store, seven cases |
+| D42 The owner registry | L16 | Tables in the owner; no registry | Not planned yet: after P4, with `ApproxTrans` and an owner for `Bool` |
+| Q25 Allocation in recursive steps | L8, L15 | Specified in Q25 | After V4 |
+| D36 Projection for a capsule | L17, L18 | `searchIStages_cert` for log columns | After B4 |
+
+### L23 applied to the decisions this round changes
+
+| Decision | Original assumption | What is known now | Outcome |
+| --- | --- | --- | --- |
+| D41 directions | Two claims, and their conjunction is the strong one | A faithful target can certify and cover with a spurious answer | **Revise:** three independent directions; correctness is a fourth, derived name |
+| D41 supplied view | A view is a way of reading a candidate | A degenerate view satisfies the statement with unrelated content | **Revise:** two laws, shown as evidence of the claim |
+| D41 derived coverage | Progress of the solver per stage suffices | Unchanged when nodes are zero or fuel is frozen (read) | **Revise:** a condition per path at the allowance that reaches the leaf |
+| D40 default | The closer needs monotonicity in the budget (REPORT-K3 F4) | A local refinement holds on every run tried, and is stronger | **Revise:** prove the local theorem; monotonicity is not a prerequisite |
+| Q24 pair instances | Unite the maps of the two fields (REPORT-P3 F6) | `simulate` needs one step at one map; two existence proofs don't combine; the raw pair is a counterexample (run) | **Revise:** prototype first; typing enters `has_instance` |
+| D42 owner | The owner holds the lift | Order and bound tables have one identity too | **Retain**, extended: tables with the owner, and one registry |
+| D32 scope | The proof's head names what is claimed | An opaque wrapper proves the same statement | **Revise:** from the checked type |
+| D41 alias-free derivation | Enough for the queries at hand | Every unifying query is declined | **Retain** as the special case; Q27 opened |
