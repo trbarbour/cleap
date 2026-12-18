@@ -3,8 +3,9 @@ import Cleap.Bridge.Capability
 /-!
 # Cleap.Bridge.PairTypingTests: typing of pair scrutinees (step P1.3)
 
-doc/TASK-P1.md X6, C4. The product table (`Cleap.Meta.ensureProdTable`) is elaborated where
-`Prod.L` is lifted; the generator types a match on a pair of typed fields with it, so `e1p` and
+doc/TASK-P1.md X6, C4. The product table is declared with the lift by its owner,
+`Cleap.Std.Prod` (step P2.1; until then it was text elaborated where a user module lifted
+`Prod`); the generator types a match on a pair of typed fields with it, so `e1p` and
 `e5` are typed and registered as `source` again (`Cleap/Bridge/Capability.lean`, C4 pins there).
 
 * **Negative control.** A pair whose field is itself a pair is not in the table; the reason

@@ -29,6 +29,9 @@ migrated=(
   # Step R1's two runtime modules, which predate this list's last update.
   'KicsLean/SortCounterexample.lean' 'KicsLean/OpenAnswer.lean'
   'Cleap/Prelude.lean' 'Cleap/PreludeProofs.lean' 'Cleap/PreludeTyping.lean' 'Cleap/PreludeAlts.lean'
+  # Step P2 (doc/TASK-P2.md): the owner of the product lift and its tests.
+  'Cleap/Std/Prod.lean' 'Cleap/Bridge/ProdLegA.lean' 'Cleap/Bridge/ProdLegB.lean'
+  'Cleap/Bridge/ProdDiamond.lean' 'Cleap/Bridge/ProdNoOwner.lean'
   # The source semantics of step S1 (library CleapSource, doc/TASK-S1.md).
   'Cleap/Source/Axioms.lean' 'Cleap/Source/Controls.lean' 'Cleap/Source/Examples.lean'
   'Cleap/Source/Renaming.lean' 'Cleap/Source/Semantics.lean' 'Cleap/Source/Syntax.lean'

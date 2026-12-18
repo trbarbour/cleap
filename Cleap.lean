@@ -2,6 +2,7 @@ import Cleap.Meta.Surface
 import Cleap.Meta.Audit
 import Cleap.Meta.Capability
 import Cleap.Meta.CountGate
+import Cleap.Std.Prod
 
 /-!
 # Cleap: the generator, first version (doc/TASK-3y.md)
@@ -22,7 +23,8 @@ Modules (the split REPORT-3x section 5 recommends):
 * `Cleap.Meta.Names`: name resolution through stubs;
 * `Cleap.Meta.Surface`: `@[logic] def`, the tiers;
 * `Cleap.Meta.Audit`: generated code is structural and axiom-free;
-* `Cleap.Meta.CountGate`: the count gate on the source (`count_gate`, `#count_gate`, step C2c).
+* `Cleap.Meta.CountGate`: the count gate on the source (`count_gate`, `#count_gate`, step C2c);
+* `Cleap.Std.Prod`: the one owner of the product lift `Prod.L` and its typing table (step P2.1).
 
 The tests are in `Cleap/Tests/`; `lake build` builds them through `CleapTests`.
 -/

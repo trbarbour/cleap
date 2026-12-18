@@ -34,8 +34,6 @@ inductive Bit where
   | one
   deriving DecidableEq, Repr, Inhabited, Lifted
 
-deriving instance Lifted for Prod
-
 /-! ## The meaning of generated values, per constructor -/
 
 section Sem

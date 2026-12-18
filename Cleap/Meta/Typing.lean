@@ -19,9 +19,9 @@ a generated context `q.ctx`, the generator proves
 **Stage 2.** Match sites: each group of matcher units gets `u.G.typed` and `u.L.typed`
 (`typedGroup`, by induction on the scrutinee's `T.L.TY`, then on the fuel), which the query's
 proof uses. **Scope.** Result and scrutinee types with typing lemmas, and pairs of such types
-as scrutinees and arguments (step P1.3), through the product table that `deriving Lifted`
-gives `Prod.L` (`Cleap.Meta.ensureProdTable`: `Prod.L.TY`, typed when built from typed fields,
-and `Prod.L.narrow_typed`). Products as results or free roots are not generated (P1.5). A failure is recorded (`noTypedExt`) and leaves everything else in
+as scrutinees and arguments (step P1.3), through the product table of the lift's owner
+(`Cleap.Std.Prod`, step P2.1: `Prod.L.TY`, typed when built from typed fields, and
+`Prod.L.narrow_typed`). Products as results or free roots are not generated (P1.5). A failure is recorded (`noTypedExt`) and leaves everything else in
 place (K11); `#logic_typing q` shows the evidence or the reason.
 -/
 
