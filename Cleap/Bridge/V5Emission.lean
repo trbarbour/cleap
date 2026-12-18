@@ -39,9 +39,7 @@ whose successor branch recurs, which is now paired. -/
 /--
 info: #logic_pairing? Cleap.Bridge.V5Emission.caseScrut:
   soundness (snd): available
-  completeness (cmpF): refused: #logic_pairing: a case at [1] whose scrutinee recurs:
-  (Source.Tm.var Source.Var.here).recNat (Source.Tm.var Source.Var.here) (Source.Tm.var Source.Var.here).succ
-its target depends on the fuel; the emitter has stage one only (`CmpF.caseF`), and a recursive scrutinee is refused by name (step V6, W6)
+  completeness (cmpF): available
 -/
 #guard_msgs in
 #logic_pairing? caseScrut
@@ -67,9 +65,7 @@ run_meta do
 
 /--
 info: #logic_claims Cleap.Bridge.V5Emission.caseScrut:
-  covered: absent (missing [Cleap.Bridge.V5Emission.caseScrut.cmpF]; the completeness half is refused: #logic_pairing: a case at [1] whose scrutinee recurs:
-  (Source.Tm.var Source.Var.here).recNat (Source.Tm.var Source.Var.here) (Source.Tm.var Source.Var.here).succ
-its target depends on the fuel; the emitter has stage one only (`CmpF.caseF`), and a recursive scrutinee is refused by name (step V6, W6))
+  covered: absent (missing [Cleap.Bridge.V5Emission.caseScrut.cmpF]; the completeness half is available but not requested)
   correct: absent (needs all three claims)
   certified: Cleap.Bridge.V5Emission.caseScrut.certified, registered
   sound: Cleap.Bridge.V5Emission.caseScrut.sound, registered

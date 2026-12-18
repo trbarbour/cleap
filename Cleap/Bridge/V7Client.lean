@@ -1,0 +1,164 @@
+import Cleap.Meta.PairGen
+
+/-!
+# Step V7.3, V7.4: plain unary recursion, and a second fresh client (doc/TASK-V7.md)
+
+A module that imports what step V5's client imports (`Cleap.Meta.PairGen`, nothing else). It
+defines `six : N → N` by plain recursion, with no fixed parameter, and the query `six free`; the
+generator pairs it and the claims generator gives `sixQ.correct` (L5, M5). No dummy argument
+appears in the source term the reader shows or in the target (M6). The source observations are the
+multiples of six (L6). Two or more fixed parameters and a parameter that changes in the recursive
+call stay outside the table, each refused by name (M4, W8).
+-/
+
+open Cleap.Source (Tm Val Obs Derives Total Iter Le)
+open Cleap.Tests (N)
+open Cleap.Tests.N
+
+namespace Cleap.Bridge.V7Client
+
+/-! ## L5: a unary recursion and its query -/
+
+/-- Six times a number, by recursion with no fixed parameter. -/
+@[logic] def six : N → N
+  | .zero => .zero
+  | .succ n => N.succ (N.succ (N.succ (N.succ (N.succ (N.succ (six n))))))
+
+/-- The query: `6 * free`. -/
+@[logic] def sixQ : N := let x : N := free; six x
+
+/--
+info: Cleap.Bridge.V7Client.sixQ.cmpF: 29 rule applications: Cleap.Bridge.PairGenRules.CmpF.letC ×1, Cleap.Bridge.PairCompleteF.Cmp.toF ×3, Cleap.Bridge.PairComplete.Cmp.free ×1, Cleap.Bridge.PairComplete.Supp.hole ×1, Cleap.Bridge.PairRec.CmpF.recNat ×1, Cleap.Bridge.PairComplete.Cmp.var ×2, Cleap.Bridge.PairComplete.Cmp.nzero ×1, Cleap.Bridge.PairComplete.Supp.zero ×1, Cleap.Bridge.PairRecGen.CmpF.succ ×6, Cleap.Bridge.PairComplete.Supp.succ ×6, KicsLean.N.L.Approx.succ ×6
+Cleap.Bridge.V7Client.sixQ.snd: 12 rule applications: Cleap.Bridge.PairSound.Snd.let_ ×1, Cleap.Bridge.PairSound.Snd.free ×1, Cleap.Bridge.PairRec.Snd.recNat ×1, Cleap.Bridge.PairSound.Snd.var ×2, Cleap.Bridge.PairSound.Snd.nzero ×1, Cleap.Bridge.PairSound.Snd.succ ×6
+reference forms: [Cleap.Bridge.V7Client.six.toRef_rec]
+-/
+#guard_msgs in
+#logic_pairing sixQ
+
+/--
+info: #logic_claims Cleap.Bridge.V7Client.sixQ:
+  correct: Cleap.Bridge.V7Client.sixQ.correct
+  certified: Cleap.Bridge.V7Client.sixQ.certified, registered
+  sound: Cleap.Bridge.V7Client.sixQ.sound, registered
+  covered: Cleap.Bridge.V7Client.sixQ.covered, registered
+-/
+#guard_msgs in
+#logic_claims sixQ
+
+/-- **L5.** The generated correctness claim, at its type. -/
+example : Cleap.Bridge.Correct sixQ.ctx Cleap.Bridge.defaultSchedule (source% sixQ)
+    Cleap.Bridge.scalarView sixQ.L := sixQ.correct
+
+/-! ## M6: no extra argument -/
+
+/-- The step of the source recursion: six successors of its result. -/
+abbrev step6 {Γ : Cleap.Source.Ctx} : Tm (.nat :: .nat :: Γ) .nat :=
+  .succ (.succ (.succ (.succ (.succ (.succ (.var .here))))))
+
+/-- The term the reader shows: one unknown, one recursion on it, no fixed parameter. -/
+abbrev sixTerm : Tm [] .nat := .let_ .free (.recNat (.var .here) .nzero step6)
+
+/-- **M6, source.** -/
+theorem sixQ_reads : source% sixQ = sixTerm := rfl
+
+/-- **M6, target.** The reference form of `six` takes the fuel and the scrutinee only. -/
+example : ∀ (n : Nat) (x : N.L), (six.L n x).toRef =
+    Cleap.Bridge.PairRec.recL (fun _ => KicsLean.N.L.zero)
+      (fun _ _ q => q.succ.succ.succ.succ.succ.succ) n x.toRef := six.toRef_rec
+
+/-! ## L6: the observations are the multiples of six -/
+
+/-- The recursor with `six`'s step and a total result: the argument is the numeral `a`, the zero
+branch derives the numeral `b`, and the result is `b + 6 * a`. -/
+theorem iter_six_total {Γ : Cleap.Source.Ctx} {ρ : Cleap.Source.Env Γ} {z : Tm Γ .nat}
+    {n v : Val .nat} (h : Iter ρ z step6 n v) (ht : Total v) :
+    ∃ a b, n = Val.ofNat a ∧ Derives ρ z (Val.ofNat b) ∧ v = Val.ofNat (b + 6 * a) := by
+  induction h with
+  | bot => exact absurd rfl ht.ne_bot
+  | zero hz =>
+    obtain ⟨b, rfl⟩ := ht.exists_ofNat
+    exact ⟨0, b, rfl, hz, rfl⟩
+  | succ _ hf ih =>
+    obtain ⟨w₁, rfl, t₁, h₁⟩ := Cleap.Source.Unknowns.succ_total ht hf
+    obtain ⟨w₂, rfl, t₂, h₂⟩ := Cleap.Source.Unknowns.succ_total t₁ h₁
+    obtain ⟨w₃, rfl, t₃, h₃⟩ := Cleap.Source.Unknowns.succ_total t₂ h₂
+    obtain ⟨w₄, rfl, t₄, h₄⟩ := Cleap.Source.Unknowns.succ_total t₃ h₃
+    obtain ⟨w₅, rfl, t₅, h₅⟩ := Cleap.Source.Unknowns.succ_total t₄ h₄
+    obtain ⟨w₆, rfl, t₆, h₆⟩ := Cleap.Source.Unknowns.succ_total t₅ h₅
+    obtain rfl := Cleap.Source.Unknowns.v0_total t₆ h₆
+    obtain ⟨a, b, rfl, hb, rfl⟩ := ih t₆
+    exact ⟨a + 1, b, rfl, hb, by rw [Nat.mul_succ, ← Nat.add_assoc]; rfl⟩
+
+/-- The recursor with `six`'s step at a numeral. -/
+theorem iter_six_of {Γ : Cleap.Source.Ctx} {ρ : Cleap.Source.Env Γ} {z : Tm Γ .nat} {b : Nat}
+    (hb : Derives ρ z (Val.ofNat b)) : ∀ a, Iter ρ z step6 (Val.ofNat a) (Val.ofNat (b + 6 * a))
+  | 0 => .zero hb
+  | a + 1 => by
+    rw [Nat.mul_succ, ← Nat.add_assoc]
+    exact .succ (iter_six_of hb a)
+      (.succ (.succ (.succ (.succ (.succ (.succ (Cleap.Source.Unknowns.var_self _)))))))
+
+/-- **L6.** The reader's term observes exactly the multiples of six. -/
+theorem sixTerm_obs (v : Val .nat) : Obs sixTerm v ↔ ∃ m, v = Val.ofNat (6 * m) := by
+  constructor
+  · rintro ⟨ht, h⟩
+    obtain ⟨u, -, h⟩ := Derives.let_iff.mp h
+    obtain ⟨n, -, hi⟩ := Derives.recNat_iff.mp h
+    obtain ⟨a, b, -, hb, rfl⟩ := iter_six_total hi ht
+    obtain rfl : b = 0 := Cleap.Source.Val.ofNat_injective
+      ((Total.ofNat b).le_eq (Derives.nzero_iff.mp hb))
+    exact ⟨a, by rw [Nat.zero_add]⟩
+  · rintro ⟨m, rfl⟩
+    refine ⟨Total.ofNat _, .let_ (u := Val.ofNat m) .free
+      (Derives.recNat_iff.mpr ⟨_, Cleap.Source.Unknowns.var_self _, ?_⟩)⟩
+    have := iter_six_of (ρ := .cons (Val.ofNat m) .nil) (z := .nzero) (b := 0) .nzero m
+    rwa [Nat.zero_add] at this
+
+/-- **L6 for the query.** -/
+theorem sixQ_obs (v : Val .nat) : Obs (source% sixQ) v ↔ ∃ m, v = Val.ofNat (6 * m) :=
+  sixTerm_obs v
+
+/-! ## M4: what stays outside the table -/
+
+/-- Two fixed parameters. -/
+@[logic] def add3 : N → N → N → N
+  | .zero, y, _ => y
+  | .succ x, y, z => N.succ (add3 x y z)
+
+@[logic] def add3Q : N := let x : N := free; add3 x N.zero N.zero
+
+/--
+error: #logic_pairing: `Cleap.Bridge.V7Client.add3.L` is not a generated recursion with at most one fixed parameter (two or more are outside the table, step V7 W8), nor a case on one number whose branches are `Unit → N.L` and `N.L → N.L` (a match Lean compiles into more alternatives, or a successor branch that ignores its predecessor, is outside V4's case table)
+-/
+#guard_msgs in
+#logic_pairing add3Q
+
+/-- A parameter that changes in the recursive call. -/
+@[logic] def shift : N → N → N
+  | .zero, y => y
+  | .succ x, y => shift x (N.succ y)
+
+@[logic] def shiftQ : N := let x : N := free; shift x N.zero
+
+/--
+error: source%: the recursive call must be on the predecessor, with the other parameters unchanged
+  LogicSkel.Cleap.Bridge.V7Client.shift p a.succ
+-/
+#guard_msgs in
+#logic_pairing shiftQ
+
+/-! ## M7: axioms -/
+
+/--
+info: 'Cleap.Bridge.V7Client.sixQ.correct' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms sixQ.correct
+
+/--
+info: 'Cleap.Bridge.V7Client.sixTerm_obs' depends on axioms: [propext]
+-/
+#guard_msgs in
+#print axioms sixTerm_obs
+
+end Cleap.Bridge.V7Client
