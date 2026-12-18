@@ -1,4 +1,4 @@
-import Cleap.Bridge.CaseRecTests
+import Cleap.Bridge.CaseRecGen
 
 /-!
 # Step V7.1, V7.2: the emitter for a recursive scrutinee (doc/TASK-V7.md)
@@ -34,13 +34,7 @@ namespace Cleap.Bridge.V7Tests
 
 /-! ## L1, M1: `caseHaz` generated -/
 
-/--
-info: Cleap.Bridge.CaseRecTests.caseHaz.cmpF: 22 rule applications: Cleap.Bridge.PairGenRules.CmpF.letC ×1, Cleap.Bridge.PairCompleteF.Cmp.toF ×5, Cleap.Bridge.PairComplete.Cmp.free ×1, Cleap.Bridge.PairComplete.Supp.hole ×1, Cleap.Bridge.CaseRec.CmpF.caseRec ×1, Cleap.Bridge.PairRec.CmpF.recNat ×1, Cleap.Bridge.PairComplete.Cmp.var ×4, Cleap.Bridge.PairRecGen.CmpF.succ ×1, Cleap.Bridge.PairComplete.Supp.succ ×2, KicsLean.N.L.Approx.succ ×2, Cleap.Bridge.PairGenRules.recL_mono_all ×1, Cleap.Bridge.PairRec.Supp.recL ×1, Cleap.Bridge.PairComplete.Cmp.nzero ×1
-Cleap.Bridge.CaseRecTests.caseHaz.snd: 10 rule applications: Cleap.Bridge.PairSound.Snd.let_ ×1, Cleap.Bridge.PairSound.Snd.free ×1, Cleap.Bridge.PairSound.Snd.case ×1, Cleap.Bridge.PairRec.Snd.recNat ×1, Cleap.Bridge.PairSound.Snd.var ×4, Cleap.Bridge.PairSound.Snd.succ ×1, Cleap.Bridge.PairSound.Snd.nzero ×1
-reference forms: [Cleap.Tests.Constraints.add.toRef_rec, Cleap.Bridge.CaseRecTests.caseHaz.M1.toRef_case]
--/
-#guard_msgs in
-#logic_pairing Cleap.Bridge.CaseRecTests.caseHaz
+-- `caseHaz` is paired in `Cleap.Bridge.CaseRecGen` (step V6's M3, refused there until this step).
 
 /--
 info: #logic_claims Cleap.Bridge.CaseRecTests.caseHaz:
