@@ -1,4 +1,5 @@
 import Cleap.Meta.Surface
+import Cleap.Std.Prod
 
 /-!
 # Cleap.Tests.Basic: test types and the enumerator of answers (TASK-3y, "Observing answers")
@@ -28,7 +29,8 @@ def n : Nat → N
 
 end Cleap.Tests
 
-deriving instance Lifted for Bool, Prod, List, Option
+-- `Prod` is lifted by its owner, `Cleap.Std.Prod` (step P2.1).
+deriving instance Lifted for Bool, List, Option
 
 namespace Cleap.Tests
 
