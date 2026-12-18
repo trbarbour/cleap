@@ -1,4 +1,5 @@
 import Cleap.Tests.Basic
+import Cleap.Std.Add
 
 /-!
 # Cleap.Tests.Constraints: `=:=`, `&>` and queries (TASK-3i I2)
@@ -21,9 +22,7 @@ namespace Cleap.Tests.Constraints
 
 open Cleap.Tests
 
-@[logic] def add : N → N → N
-  | .zero, y => y
-  | .succ x, y => .succ (add x y)
+-- `add`: `Cleap.Std.Add` (step E3.1).
 
 /-! ## Q1: the milestone query -/
 

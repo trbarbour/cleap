@@ -1214,7 +1214,10 @@ structure LiftOwner where
 def liftOwners : List LiftOwner :=
   [{ type := ``Prod, publicModule := `Cleap.Std.Prod, derivingModule := `Cleap.Std.ProdCore,
      modules := [`Cleap.Std.Prod, `Cleap.Std.ProdCore, `Cleap.Std.ProdJoint, `Cleap.Std.ProdStep,
-       `Cleap.Std.ProdModel, `Cleap.Std.ProdInst] }]
+       `Cleap.Std.ProdModel, `Cleap.Std.ProdInst] },
+   -- Step E3 (doc/TASK-E3.md H8): the lifted bits have one owner.
+   { type := ``Bool, publicModule := `Cleap.Std.Bool, derivingModule := `Cleap.Std.Bool,
+     modules := [`Cleap.Std.Bool] }]
 
 /-- The module of the environment that declares `n`, if imported. -/
 def moduleOf? (env : Environment) (n : Name) : Option Name :=

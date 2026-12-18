@@ -71,6 +71,12 @@ migrated=(
   'Cleap/Bridge/ClaimsTests.lean' 'Cleap/Bridge/ClaimsTypingTests.lean'
   # Step B4 (doc/TASK-B4.md): source soundness, view laws, named positives.
   'Cleap/Bridge/B4Tests.lean'
+  # Step E3 (doc/TASK-E3.md): the foundations and rules moved out of the examples, and the clients'
+  # census in isolation and in company.
+  'Cleap/Std/Peano.lean' 'Cleap/Std/Bool.lean' 'Cleap/Std/Add.lean' 'Cleap/Std/Ground.lean'
+  'Cleap/Bridge/Encoding.lean' 'Cleap/Bridge/PairCase.lean' 'Cleap/Bridge/PairRecRules.lean'
+  'Cleap/Bridge/PairCheckedEx.lean' 'Cleap/Bridge/E3Census.lean' 'Cleap/Bridge/E3Isolation.lean'
+  'Cleap/Bridge/E3CompanyV5.lean' 'Cleap/Bridge/E3CompanyV7.lean'
 )
 
 pattern='(\bopen\s+Classical\b|(^|[^.[:alnum:]_])classical\b|\bClassical\.(byCases|em|choice)\b)'

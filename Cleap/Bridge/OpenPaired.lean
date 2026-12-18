@@ -3,6 +3,7 @@ import Cleap.Bridge.Statement
 import Cleap.Bridge.Extract
 import Cleap.Source.Unknowns
 import Cleap.Meta.Capability
+import Cleap.Bridge.Encoding
 
 /-!
 # Cleap.Bridge.OpenPaired: open answers paired with the source (step S3, S3.3)
@@ -32,39 +33,9 @@ open Cleap.Source (Obs Val Ty Tm Total)
 /-! ## Peano numbers as `nat` (G2) -/
 
 
+-- `encN`, its lemmas and the instance `Faithful N .nat`: `Cleap.Bridge.Encoding` (step E3.1).
+
 open Cleap.Tests (N)
-
-/-- The source value of a number. -/
-def encN : N → Val .nat
-  | .zero => .nzero
-  | .succ n => .succ (encN n)
-
-theorem encN_injective : ∀ {x y : N}, encN x = encN y → x = y
-  | .zero, .zero, _ => rfl
-  | .succ _, .succ _, h => congrArg N.succ (encN_injective (Val.succ.inj h))
-  | .zero, .succ _, h => nomatch h
-  | .succ _, .zero, h => nomatch h
-
-theorem encN_total : ∀ n : N, Total (encN n)
-  | .zero => .nzero
-  | .succ n => .succ (encN_total n)
-
-theorem encN_onto : ∀ {v : Val .nat}, Total v → ∃ n, encN n = v
-  | .nzero, _ => ⟨.zero, rfl⟩
-  | .succ _, h =>
-    let ⟨n, hn⟩ := encN_onto (Total.succ_iff.mp h)
-    ⟨.succ n, congrArg Val.succ hn⟩
-
-instance : Faithful N .nat where
-  enc := encN
-  injective := encN_injective
-  onto := encN_onto
-  total := encN_total
-  ctors := (N.zero, N.succ)
-  preserves := ⟨rfl, fun _ => rfl⟩
-
-theorem faithful_N_enc : (Faithful.enc : N → Val .nat) = encN := rfl
-
 
 /-! ## The queries -/
 

@@ -36,9 +36,7 @@ open Cleap.Tests
   let y : N := free
   (Constraints.add x y =:= two) &> x
 
-/-- The generated `toRef` commutes with the `NonDet` constructors. -/
-theorem toRef_hom : KicsLean.NonDetHom N.L.toRef :=
-  ⟨fun _ _ _ => rfl, rfl, fun _ _ _ => rfl, rfl⟩
+-- `toRef_hom`: `Cleap.Std.Peano` (step E3.1).
 
 /-- The generated `Unify` is the reference's, through `toRef` (J1). -/
 theorem unify_eq (s : KicsLean.Supply) (a b : N.L) :

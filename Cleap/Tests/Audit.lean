@@ -36,22 +36,22 @@ import Cleap.Tests.AtomSurface
 /-!
 # The audit of every generated declaration (TASK-3y, TASK-3i J7, TASK-A1)
 
-Imports every test module that generates declarations, and runs the three checks of
-`Cleap.Meta.Audit` on all of them (D29, TASK-A1 V1): structural; no axiom in generated
-definitions, up to the callees of their tier 2 calls; and the transitive dependency report,
-whose profiles are counted. The counts are pinned, so that a generator that stops recording its
-output, or a new dependency, is noticed.
+Imports every test module that generates declarations. The three checks of `Cleap.Meta.Audit`
+(D29, TASK-A1 V1: structural; no axiom in generated definitions, up to the callees of their tier 2
+calls; and the transitive dependency report, whose profiles are counted) run on all of them, with
+the source bridge's tests and the two fresh clients, once, in `Cleap.Bridge.AuditAll`, which
+imports this module's imports (step E3, C7). The counts are pinned there, so that a generator that
+stops recording its output, or a new dependency, is noticed. The cycle and count-gate audits
+stay here.
 
 The profiles of the headline theorems are pinned below (TASK-A1, A1.2). They are computed, with
 the roots through which a theorem needs `Classical.choice`; `lake exe audit` (rule R9) checks
 every theorem against the exception list.
 -/
 
-/--
-info: audit: 1061 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 1060 none, 1 propext + Quot.sound; 2429 generated proofs, structural, executable, profiles: 754 none, 1675 propext + Quot.sound
--/
-#guard_msgs in
-#audit_generated
+-- The audit of generated declarations over these modules, the source bridge's tests and the two
+-- fresh clients runs once, in `Cleap.Bridge.AuditAll` (step E3, C7); here it was pinned at 1061
+-- declarations and 2429 proofs.
 
 -- Q1 of doc/TASK-B1.md: over every inductive group of the generated declarations, one memo
 -- shared in either order gives each constant the axioms of a fresh walk.

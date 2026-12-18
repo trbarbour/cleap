@@ -1554,6 +1554,22 @@ Complete (S8.0 to S8.5); `doc/reports/REPORT-S8.md`. Beside the search: two new 
 | S8.5 (X7): a pair-valued operand refused, with its message | Q27 | `S8.refusalT`, `S8.s85` |
 | The new modules on the migration list; axioms pinned | L13, A1 V6 | `scripts/check-classical.sh`; `#print axioms` pins in both modules |
 
+## 79. Step E3 (TASK-E3.md): a library a client can import with no example in scope
+
+Complete (E3.0 to E3.4); `doc/reports/REPORT-E3.md`. Declarations moved verbatim under their old names (H3); no statement changed. The generator's closure holds no module of the test tree, no closed query and no registration.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| E3.0: the closure pinned (150 modules, 13 of the test tree, at the start) | H6, D32 | `closure`, `testTree` (`Cleap/Bridge/PairRouteClient.lean`) |
+| E3.1: the lifted number type, `Bool`'s lift, the shared addition, ground numbers and root valuations, the registered encoding, below the examples | H1, H4, H5, D42 | `Cleap/Std/Peano.lean`, `Cleap/Std/Bool.lean`, `Cleap/Std/Add.lean`, `Cleap/Std/Ground.lean`, `Cleap/Bridge/Encoding.lean` |
+| E3.2: the pairing theory on the foundations; the three edges of REPORT-V5 F1 removed; examples import the library | H2, H7, L16 | `Cleap/Bridge/PairCase.lean`, `Cleap/Bridge/PairRecRules.lean`, `Cleap/Bridge/PairCheckedEx.lean`; imports of `PairComplete`, `PairLetF`, `PairChecked`, `PairRoute` |
+| E3.3: the ratchet at zero (C1); no module under `Cleap/Tests/` in the closure (C2; `KicsLean.Tests` stays, REPORT-E3 F8) | H6 | `debt` = `([], 0)` and `testTree`, pinned and asserted; the I2 list (`PairRouteClient.lean`) |
+| E3.4: the clients in isolation (C3) and in company (C4) | D32, L22 | `Cleap/Bridge/E3Census.lean` (`#e3_record`, `#e3_check`), `E3Isolation.lean`, `E3CompanyV5.lean`, `E3CompanyV7.lean` (`scripts/gen-e3-company.py`, `--check` in `scripts/test-checks.sh`); C3 compared with the census on `main` before the step (REPORT-E3) |
+| H8, C8: one owner of the lifted bits; a second derivation refused | D42 | `liftOwners` (`Cleap/Meta/Connect.lean`), `Cleap/Std/Bool.lean`, `Cleap/Bridge/ExtractTests.lean`; `BoolOwnerTests.lean`, `BoolOwnerNoImport.lean` |
+| C7: both families of tests and both clients in one module, one audit of generated code | D29, L13, L3 | `Cleap/Bridge/AuditAll.lean`; `Val.num?_le`, `PairComplete.le_totN`, `encN_onto`, `PairSound.eq_ofNat_of_num?` proved by induction on a number (REPORT-E3 F11) |
+| H9: status note corrected | D32 | `Cleap/Bridge/PairSourceGen.lean` |
+| C5: pins changed, each with its cause; C6: migration list | L13, A1 V6 | `B4Tests.lean` (`e12.sound`'s record), `Cleap/Tests/Audit.lean` and `Cleap/Bridge/Axioms.lean` (half-pins retired), `doc/CHECKS.md` C5; `scripts/check-classical.sh` |
+
 ## 80. Design round after steps B6, V7, P6, P7 and S8 (`doc/REVIEW-P7-S8-V7-P6.md`) → planned verification
 
 The parts now agree on what a successful answer means; the remaining risk is in how they compose. This round keeps the architecture and sets the next integration target as a constrained pair returned by the running search. It records two obligations that come before extending the generators: field laws under a non-empty scope (Q24), and a discovery proof that survives opening a pair at a post (Q27). It also records the plan for allocation in recursive steps (Q25), the product encoding's fourth law and the decoder by binder name (D32), one valuation for every typed value at a witnessed leaf (D36), schedule evidence and its transfer (L19), names at a schedule (D41), and ownership where instances are selected (D42). Step E3 is not done yet; its brief is revised and it starts now.

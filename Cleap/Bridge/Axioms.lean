@@ -76,8 +76,7 @@ namespace Cleap.Bridge
 
 -- Step P5 follow-up: with the owner's pair instances at the root, the pair-valued queries of
 -- the bridge gain generated typing proofs (628 → 632 proofs; 635 with the bind-guard legality of step S7).
-/-- info: audit: 119 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 119 none; 637 generated proofs, structural, executable, profiles: 242 none, 395 propext + Quot.sound -/
-#guard_msgs in
-#audit_generated
+-- The audit of generated declarations over this module's imports runs with the test tree's, once,
+-- in `Cleap.Bridge.AuditAll` (step E3, C7); here it was pinned at 119 declarations and 637 proofs.
 
 end Cleap.Bridge

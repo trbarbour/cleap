@@ -6,8 +6,9 @@ import Cleap.Tests.Basic
 Every type that step 3x's X3 accepted is generated again through the new surface, with the
 same checks: signatures, the arities on `narrow`'s choice, the argument holes it builds (now
 `ID.arg t i`, as `KicsLean.Core`'s hand-written `narrow`), and `embed` on ground values, which
-is now structural and computable (`#guard` evaluates it). Bool, Peano `N`, `List`, `Prod` and
-`Option` are derived in `Cleap.Tests.Basic`.
+is now structural and computable (`#guard` evaluates it). Peano `N` is derived in `Cleap.Std.Peano`,
+`Bool` in `Cleap.Std.Bool`, `Prod` in `Cleap.Std.ProdCore`, and `List` and `Option` in
+`Cleap.Tests.Basic`.
 -/
 
 namespace Cleap.Tests.RegressTypes

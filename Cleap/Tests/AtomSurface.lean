@@ -2,6 +2,7 @@ import Cleap.Tests.OpenAnswer
 import Cleap.Tests.ExactStore
 import KicsLean.BranchPar
 import KicsLean.BranchRounds
+import Cleap.Std.Ground
 
 /-!
 # Tests of the `atom!` surface (step C3d, part 1)
@@ -44,15 +45,7 @@ open Cleap.Tests.ExactStore (natCtx combSolver)
 
 /-! ## Reading results -/
 
-/-- The ground term of a number. -/
-def gn : Nat → GTerm
-  | 0 => .app 0 []
-  | n + 1 => .app 1 [gn n]
-
-/-- A coherent valuation from its values at the roots. -/
-def val (r : List Nat → GTerm) : ID → GTerm
-  | .prog p => r p
-  | .arg t i => ((val r i).args[t]?).getD (gn 0)
+-- `gn`, `val`: `Cleap.Std.Ground` (step E3.1).
 
 /-- `x` (path `[0]`) is `n`, `y` (path `[1]`) is `m`. -/
 def σ2 (n m : Nat) : Valuation :=
