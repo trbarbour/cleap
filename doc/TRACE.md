@@ -1491,3 +1491,20 @@ Complete for P7.1 to P7.4 (P7.5, the raw route, not attempted and not recommende
 | P7.4: `SourceLevel` for a pair from its fields and their sharing (G5) | Q24, D34 | `SourceLevel.pair_of_joint`, `SourceLevel.pair_indep`, `Glue`, `SourceLevel.pair_share` (`Cleap/Bridge/PairSourceLemma.lean`); `twoFree_source'`, `shared_source'`, `choiceTwice_source'` |
 | P7.4: a number and a pair of numbers: the encoding composes, and a generated query's `SourceLevel` (G6) | L14, D32 | `nest_instance`, `enc_nest`, `nestQ_source` (`Cleap/Bridge/PairSourceNest.lean`) |
 | Axioms and the generated-code audit (C4) | L13, D29 | `propext` only, pinned; `#audit_generated` pinned in `PairSourceGen.lean` and `PairSourceNest.lean` (F8) |
+
+## 78. Step S8 (TASK-S8.md): a number field of a pair under a constraint, the prototype
+
+Complete (S8.0 to S8.5); `doc/reports/REPORT-S8.md`. Beside the search: two new modules, no definition of the search, the store, admission, validity or a class changed. The valuation X1 asks for is the one the scalar search already builds (the map pinned to the model's numbers, completed by type); the pinning lemmas carry over unchanged.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| S8.0 (Z1): the completion misses `x ≥ 1`; today's admission table for `p.0` and `p` | Q27, L17 | `S8.completion_misses`, `S8.table` (`KicsLean/S8Matrix.lean`) |
+| S8.2 (Z3, X1, X2): the pinned model completed by type holds for the branch, meets `ModelCert` at the raw columns, reads every store column as the model, and gives any typed value an instance | Q27, D36, L14, L17, Q24 | `pinnedMap`, `pinnedModel`, `pinnedModel_spec`, `pinnedModel_instance`, `joint_valuation`, `leaf_model`, `joint_of_leaf` (`KicsLean/PairField.lean`) |
+| S8.1 (Z2, I1, I2): the joint test; posted through both fields; a model of three | Q27, D36 | `S8.z2`, `S8.i1`, `S8.i1_joint`, `S8.i2`, `S8.i2_instance` |
+| S8.2 (I3): through a nested pair | Q27, L14 | `S8.i3`, `S8.i3_joint` |
+| S8.3 (Z4, Z5): through an alias in both orientations; the contradiction | Q27, D36, D37 | `S8.z4`, `S8.z4_represented`, `S8.z4_joint`, `S8.z4_leaves`, `S8.z5` |
+| S8.4 (Z6, X5): admission by type with a live parent; agreement where the path is opened; the reading laws | Q27, D37, L17 | `LiveT`, `liveTB_iff`, `LinAtom.refsOKT`, `reach_liveT`, `liveT_reach_of_opened`, `LinAtom.refsOKT_of_refsOK`, `LinAtom.refsOK_of_refsOKT`, `liveT_decodes`, `liveT_canon_value`; `S8.z6` |
+| S8.4 (Z7): a projection of an unopened pair; the store through X5 by opening | Q27, D36 | `holds_open_iff`, `open_one`; `S8.z7` |
+| S8.4 (Z8, X8): a dead parent has no live field; X8 vacuous without sums | Q27, Q21 | `LiveT.parent`, `typeCodeOf_prod_parent`; `S8.z8` |
+| S8.5 (X7): a pair-valued operand refused, with its message | Q27 | `S8.refusalT`, `S8.s85` |
+| The new modules on the migration list; axioms pinned | L13, A1 V6 | `scripts/check-classical.sh`; `#print axioms` pins in both modules |
