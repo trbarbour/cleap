@@ -54,19 +54,19 @@ def Γ7 : List Atom := [.le ⟨[-1], 0⟩, .eq ⟨[1], 1⟩]
 
 /-! ## The probes of the four nodes -/
 
-theorem p_root : BranchTerm.bprobe Branch.root t7 = .need (.prog [2]) [0, 0] := rfl
+theorem p_root : BranchProbe.bprobe Branch.root t7 = .need (.prog [2]) [0, 0] := rfl
 
 theorem kids_root :
     bchildren k7.ctx Branch.root (.need (.prog [2]) [0, 0] : BProbe Cleap.Tests.N.L) =
       [plainB, b2] := rfl
 
-theorem p_b2_isPost : (match BranchTerm.bprobe b2 t7 with
+theorem p_b2_isPost : (match BranchProbe.bprobe b2 t7 with
     | .post g a => decide (g = .prog [1] ∧ a = g7) | _ => false) = true := by
   decide +kernel
 
-theorem p_b2 : BranchTerm.bprobe b2 t7 = .post (.prog [1]) g7 := by
+theorem p_b2 : BranchProbe.bprobe b2 t7 = .post (.prog [1]) g7 := by
   have h := p_b2_isPost; revert h
-  cases BranchTerm.bprobe b2 t7 with
+  cases BranchProbe.bprobe b2 t7 with
   | post g a => simp only [decide_eq_true_eq]; rintro ⟨rfl, rfl⟩; rfl
   | _ => intro h; cases h
 
@@ -75,19 +75,19 @@ theorem kids_b2 : bchildren k7.ctx b2 (.post (.prog [1]) g7 : BProbe Cleap.Tests
 theorem refusal_b2 : refusalOf k7.ctx b2 (.post (.prog [1]) g7 : BProbe Cleap.Tests.N.L) = none :=
   rfl
 
-theorem p_plain_isValue : (match BranchTerm.bprobe plainB t7 with
+theorem p_plain_isValue : (match BranchProbe.bprobe plainB t7 with
     | .value _ => true | _ => false) = true := by
   decide +kernel
 
-theorem p_plain : ∃ a, BranchTerm.bprobe plainB t7 = .value a := by
-  have h := p_plain_isValue; revert h; cases BranchTerm.bprobe plainB t7 <;> simp
+theorem p_plain : ∃ a, BranchProbe.bprobe plainB t7 = .value a := by
+  have h := p_plain_isValue; revert h; cases BranchProbe.bprobe plainB t7 <;> simp
 
-theorem p_b3_isValue : (match BranchTerm.bprobe b3 t7 with
+theorem p_b3_isValue : (match BranchProbe.bprobe b3 t7 with
     | .value _ => true | _ => false) = true := by
   decide +kernel
 
-theorem p_b3 : ∃ a, BranchTerm.bprobe b3 t7 = .value a := by
-  have h := p_b3_isValue; revert h; cases BranchTerm.bprobe b3 t7 <;> simp
+theorem p_b3 : ∃ a, BranchProbe.bprobe b3 t7 = .value a := by
+  have h := p_b3_isValue; revert h; cases BranchProbe.bprobe b3 t7 <;> simp
 
 theorem store_b3 : (exactStore k7.ctx b3.map b3.clog.cols).map (fun E => E.atoms ++ b3.clog.toAtoms) =
     some Γ7 := by
@@ -122,14 +122,14 @@ theorem v_root (s : List Atom → Verdict) (c : Nat) (r : R7) :
   rfl
 
 theorem v_plain (s : List Atom → Verdict) (x : Nat) (r : R7) {a : Cleap.Tests.N.L}
-    (ha : BranchTerm.bprobe plainB t7 = .value a) :
+    (ha : BranchProbe.bprobe plainB t7 = .value a) :
     pvisit k7.ctx s 5 t7 (plainB, x) r =
       ([], { r with answers := (⟨a, plainB⟩, x) :: r.answers, nodes := r.nodes + 1 }) := by
   simp only [pvisit, ha, bchildren, precord, refusalOf, prune]
   rfl
 
 theorem v_b3 (s : List Atom → Verdict) (x : Nat) (r : R7) {a : Cleap.Tests.N.L}
-    (ha : BranchTerm.bprobe b3 t7 = .value a) :
+    (ha : BranchProbe.bprobe b3 t7 = .value a) :
     pvisit k7.ctx s 5 t7 (b3, x) r =
       ([], { r with answers := (⟨a, b3⟩, x) :: r.answers, nodes := r.nodes + 1 }) := by
   simp only [pvisit, ha, bchildren, precord, refusalOf, prune]
@@ -150,7 +150,7 @@ theorem v_b2 (s : List Atom → Verdict) (x : Nat) (hx : 0 < x) (r : R7) :
 
 
 theorem pbfs7 (s : List Atom → Verdict) (c k : Nat) (hc : 2 ≤ c) {a a' : Cleap.Tests.N.L}
-    (ha : BranchTerm.bprobe plainB t7 = .value a) (ha' : BranchTerm.bprobe b3 t7 = .value a') :
+    (ha : BranchProbe.bprobe plainB t7 = .value a) (ha' : BranchProbe.bprobe b3 t7 = .value a') :
     pbfs k7.ctx s 5 t7 c (k + 4) =
       if refute k7.ctx s (min 5 (c / 2)) b3 then
         ⟨[(⟨a, plainB⟩, c - c / 2)], Flags.none, [], 3, min 5 (c / 2), 1⟩

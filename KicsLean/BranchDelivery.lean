@@ -101,14 +101,13 @@ theorem sub_div_ge (x y A : Nat) : x / A - y ≤ (x - y) / A := by
 
 section Path
 
-variable {α : Type} [NonDet α] [Normalize α] {β : Type} [Semantics α β] [Agrees α β]
-  [Completes α β] [TermTyping α β] [BranchTerm α β]
+variable {α : Type} [NonDet α] [Normalize α] {β : Type} [Semantics α β] [Simulates α β] [TermTyping α β] [BranchTerm α β]
   (S : TypingCtx) (solver : List Atom → Verdict) (slice : Nat) (t : α)
 
 /-- The kept children of a node, with their shares: what `pvisit` queues, whatever the result so
 far. -/
 def kept (n : Branch × Nat) : List (Branch × Nat) :=
-  let kids := bchildren S n.1 (BranchTerm.bprobe n.1 t)
+  let kids := bchildren S n.1 (BranchProbe.bprobe n.1 t)
   (prune S solver slice kids (split n.2 kids.length)).1
 
 theorem pvisit_fst (n : Branch × Nat) (r : PResult α) :
@@ -119,7 +118,7 @@ which `m` charge a fee. -/
 inductive CreditPath (A : Nat) : Branch × Nat → Branch × Nat → Nat → Nat → Prop
   | nil {n : Branch × Nat} : CreditPath A n n 0 0
   | step {n n₁ n' : Branch × Nat} {d m : Nat} :
-      (bchildren S n.1 (BranchTerm.bprobe n.1 t)).length ≤ A → n₁ ∈ kept S solver slice t n →
+      (bchildren S n.1 (BranchProbe.bprobe n.1 t)).length ≤ A → n₁ ∈ kept S solver slice t n →
       CreditPath A n₁ n' d m → CreditPath A n n' (d + 1) (m + if n₁.1.log.isEmpty then 0 else 1)
 
 /-- **K2, the delivery bound.** The share at the end of a path of depth `d` with `m` charges is at
@@ -152,7 +151,7 @@ root with at most `A` children per step and `m` charges ends with at least
 `cbase * 2 ^ j / A ^ d - m * slice`; for `j` with `(L + m * slice) * A ^ d ≤ cbase * 2 ^ j` that
 is at least `L`. -/
 theorem delivery_stage {α : Type} [NonDet α] [Normalize α] {β : Type} [Semantics α β]
-    [Agrees α β] [Completes α β] [TermTyping α β] [BranchTerm α β]
+    [Simulates α β] [TermTyping α β] [BranchTerm α β]
     (S : TypingCtx) (solver : List Atom → Verdict) (slice : Nat) (t : α) {A d m cbase j L : Nat}
     {n' : Branch × Nat} (h : CreditPath S solver slice t A (Branch.root, cbase * 2 ^ j) n' d m)
     (hj : (L + m * slice) * A ^ d ≤ cbase * 2 ^ j) : L ≤ n'.2 := by
@@ -168,7 +167,7 @@ theorem delivery_stage {α : Type} [NonDet α] [Normalize α] {β : Type} [Seman
         · exact absurd h0 (Nat.ne_of_gt (Nat.pow_pos e))
       rw [hA0] at hA
       have e : (bchildren S (Branch.root, cbase * 2 ^ j).1
-          (BranchTerm.bprobe (Branch.root, cbase * 2 ^ j).1 t)).length = 0 := Nat.le_zero.mp hA
+          (BranchProbe.bprobe (Branch.root, cbase * 2 ^ j).1 t)).length = 0 := Nat.le_zero.mp hA
       simp [kept, e, split, prune] at h₁
   · have : L + m * slice ≤ cbase * 2 ^ j / A ^ d :=
       (Nat.le_div_iff_mul_le hpos).mpr hj
@@ -217,11 +216,10 @@ theorem prune_calls_le : ∀ (kids : List Branch) (ss : List Nat),
     · rw [if_pos hr]; have := Nat.add_le_add ih hf; show _ + _ ≤ _; omega
     · rw [if_neg hr]; have := Nat.add_le_add ih hf; show _ + _ ≤ _; omega
 
-variable {α : Type} [NonDet α] [Normalize α] {β : Type} [Semantics α β] [Agrees α β]
-  [Completes α β] [TermTyping α β] [BranchTerm α β] (t : α)
+variable {α : Type} [NonDet α] [Normalize α] {β : Type} [Semantics α β] [Simulates α β] [TermTyping α β] [BranchTerm α β] (t : α)
 
 /-- The children `pvisit` passes to `prune` that have a non-empty log. -/
-def chargedAt (n : Branch × Nat) : Nat := charged (bchildren S n.1 (BranchTerm.bprobe n.1 t))
+def chargedAt (n : Branch × Nat) : Nat := charged (bchildren S n.1 (BranchProbe.bprobe n.1 t))
 
 /-- `pvisit` with a ghost counter of charged children. -/
 def pvisitC (n : Branch × Nat) (r : PResult α × Nat) : List (Branch × Nat) × (PResult α × Nat) :=
@@ -245,10 +243,10 @@ theorem gbfs_calls (k : Nat) (F B : List (Branch × Nat)) (r : PResult α × Nat
     (fun r : PResult α × Nat => r.1.calls ≤ r.2)
     (fun n r _ hr => by
       refine ⟨?_, fun _ _ => trivial⟩
-      have hp := prune_calls_le S solver slice (bchildren S n.1 (BranchTerm.bprobe n.1 t))
-        (split n.2 (bchildren S n.1 (BranchTerm.bprobe n.1 t)).length)
-      have hpc : (precord S n r.1 (BranchTerm.bprobe n.1 t)).calls = r.1.calls := by
-        unfold precord; cases BranchTerm.bprobe n.1 t <;> rfl
+      have hp := prune_calls_le S solver slice (bchildren S n.1 (BranchProbe.bprobe n.1 t))
+        (split n.2 (bchildren S n.1 (BranchProbe.bprobe n.1 t)).length)
+      have hpc : (precord S n r.1 (BranchProbe.bprobe n.1 t)).calls = r.1.calls := by
+        unfold precord; cases BranchProbe.bprobe n.1 t <;> rfl
       show (precord S n r.1 _).calls + _ ≤ r.2 + chargedAt S t n
       rw [hpc]; unfold chargedAt; omega)
     (fun r hr => hr) k F B r (fun _ _ => trivial) h

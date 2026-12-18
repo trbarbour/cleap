@@ -434,7 +434,7 @@ def Transport.jointSem {α ρ β β' : Type} [JointSem ρ β'] (toRef : α → �
 /-- **The search agrees with the joint meaning** (R6): the executable `BranchTerm.semA` is the
 joint meaning. -/
 class LawfulJoint (α : Type) (β : outParam Type) [NonDet α] [Normalize α] [Semantics α β]
-    [Agrees α β] [Completes α β] [TermTyping α β] [BranchTerm α β] [JointSem α β] : Prop where
+    [Simulates α β] [TermTyping α β] [BranchTerm α β] [JointSem α β] : Prop where
   semA_eq : ∀ (σ : Valuation) (t : α), BranchTerm.semA σ t = JointSem.semA σ t
 
 instance : LawfulJoint N.L Nat := ⟨fun _ _ => rfl⟩
@@ -442,14 +442,14 @@ instance : LawfulJoint Bool.L Bool := ⟨fun _ _ => rfl⟩
 
 /-- Agreement by transport. -/
 theorem Transport.lawfulJoint {α ρ β β' : Type} [NonDet α] [NonDet ρ] [Normalize ρ]
-    [Semantics ρ β'] [Agrees ρ β'] [Completes ρ β'] [TermTyping ρ β'] [BranchTerm ρ β']
+    [Semantics ρ β'] [Simulates ρ β'] [TermTyping ρ β'] [BranchTerm ρ β']
     [JointSem ρ β'] [LawfulJoint ρ β']
     (I : RefIso α ρ) (V : ValIso β β') (H : RefHom α ρ I.toRefMaps) :
     @LawfulJoint α β _ (Transport.normalize I.toRefMaps) (Transport.semantics I.toRefMaps V.fwd)
-      (Transport.agrees I V) (Transport.completes I V) (Transport.termTyping I V H)
+      (Transport.simulates I V H) (Transport.termTyping I V H)
       (Transport.branchTerm I V H) (Transport.jointSem I.toRef V.fwd) :=
   @LawfulJoint.mk α β _ (Transport.normalize I.toRefMaps) (Transport.semantics I.toRefMaps V.fwd)
-    (Transport.agrees I V) (Transport.completes I V) (Transport.termTyping I V H)
+    (Transport.simulates I V H) (Transport.termTyping I V H)
     (Transport.branchTerm I V H) (Transport.jointSem I.toRef V.fwd)
     (fun σ t => congrArg (Sem.map V.fwd) (LawfulJoint.semA_eq σ (I.toRef t)))
 

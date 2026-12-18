@@ -35,7 +35,7 @@ theorem tri_bbranching : ∀ m, BBranching tri.ctx (tri.L m Supply.root) 2 := tr
 
 /-- The outer `<|>` (site `[1]`) at the root: two children, as the bound says. -/
 theorem tri_root_kids : RunGenerated.bview (bchildren tri.ctx Branch.root
-    (BranchTerm.bprobe Branch.root (tri.L 0 Supply.root))) =
+    (BranchProbe.bprobe Branch.root (tri.L 0 Supply.root))) =
     [([(.prog [1], .ctor 0 0)], []), ([(.prog [1], .ctor 1 0)], [])] := by
   decide +kernel
 

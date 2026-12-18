@@ -64,7 +64,7 @@ end Fees
 
 section K7
 
-variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β] [Completes α β]
+variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Simulates α β]
   [TermTyping α β] [BranchTerm α β] {S : TypingCtx} {solver : List Atom → Verdict}
   {credit sl r : Nat}
 
@@ -74,7 +74,7 @@ theorem searchP_reserve_spent_le (t : α) (budget : Nat) :
   searchP_spent_le t budget
 
 /-- **K7, soundness** under the reserve policy. -/
-theorem searchP_reserve_sound {t : α} (budget : Nat) (hG : Completes.Good t)
+theorem searchP_reserve_sound {t : α} (budget : Nat) (hG : Simulates.Good [] t)
     (ht : TermTyping.Typed S t) {c : Candidate α}
     (hc : c ∈ (searchP S solver credit (FeePolicy.reserve sl r) t budget).candidates)
     {σ : Valuation} {v : β} (hH : c.answer.branch.Holds S σ) (hI : Instance σ c.answer.value v) :
@@ -82,7 +82,7 @@ theorem searchP_reserve_sound {t : α} (budget : Nat) (hG : Completes.Good t)
   searchP_sound budget hG ht hc hH hI
 
 /-- **K7, coverage** under the reserve policy. -/
-theorem searchP_reserve_covers {t : α} (budget : Nat) (hG : Completes.Good t)
+theorem searchP_reserve_covers {t : α} (budget : Nat) (hG : Simulates.Good [] t)
     (ht : TermTyping.Typed S t)
     (hcut : (searchP S solver credit (FeePolicy.reserve sl r) t budget).flags.budgetCut = false)
     (href : (searchP S solver credit (FeePolicy.reserve sl r) t budget).refused = [])
@@ -93,7 +93,7 @@ theorem searchP_reserve_covers {t : α} (budget : Nat) (hG : Completes.Good t)
   searchP_covers budget hG ht hcut href hσ hs hv
 
 /-- **K7, witnesses** under the reserve policy: a witnessed candidate has a satisfying valuation. -/
-theorem searchP_reserve_witnessed {t : α} (budget : Nat) (hG : Completes.Good t)
+theorem searchP_reserve_witnessed {t : α} (budget : Nat) (hG : Simulates.Good [] t)
     (ht : TermTyping.Typed S t) {c : Candidate α}
     (hc : c ∈ (searchP S solver credit (FeePolicy.reserve sl r) t budget).candidates)
     {m : List Int} (hl : c.label = .witnessed m) :

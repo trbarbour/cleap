@@ -72,15 +72,15 @@ def leafB : Branch := ⟨[(.prog [3], .ctor 1 0)], [(.prog [2], ⟨[(.prog [1], 
 
 def bview (ls : List Branch) : List (DecisionMap × AtomLog) := ls.map fun b => (b.map, b.log)
 
-theorem root_kids : bview (bchildren z7.ctx Branch.root (BranchTerm.bprobe Branch.root
+theorem root_kids : bview (bchildren z7.ctx Branch.root (BranchProbe.bprobe Branch.root
     (z7.L 0 Supply.root))) = [([(.prog [3], .ctor 0 0)], []), (midB.map, midB.log)] := by
   decide +kernel
 
-theorem mid_kids : bview (bchildren z7.ctx midB (BranchTerm.bprobe midB (z7.L 0 Supply.root))) =
+theorem mid_kids : bview (bchildren z7.ctx midB (BranchProbe.bprobe midB (z7.L 0 Supply.root))) =
     [(leafB.map, leafB.log)] := by
   decide +kernel
 
-theorem leaf_value : (match BranchTerm.bprobe leafB (z7.L 0 Supply.root) with
+theorem leaf_value : (match BranchProbe.bprobe leafB (z7.L 0 Supply.root) with
     | .value .zero => true | _ => false) = true := by
   decide +kernel
 
@@ -125,10 +125,10 @@ theorem mem_of_bview {ls : List Branch} {b : Branch} {p : DecisionMap × AtomLog
 theorem z7_derivation {σ : Valuation} (hH : leafB.Holds z7.ctx σ) :
     JDerivation z7.ctx (z7.R.run 0 Supply.root) σ 2 leafB N.L.zero := by
   have hv0 := Branch.valid_root z7.ctx
-  have hm₁ : midB ∈ bchildren z7.ctx Branch.root (BranchTerm.bprobe Branch.root (z7.L 0 Supply.root)) :=
+  have hm₁ : midB ∈ bchildren z7.ctx Branch.root (BranchProbe.bprobe Branch.root (z7.L 0 Supply.root)) :=
     mem_of_bview (by rw [root_kids]; exact List.mem_cons_of_mem _ (List.mem_singleton_self _)) rfl
   have hv₁ := bchildren_valid (β := N) (z7.good 0) (z7.typed 0) hv0 midB hm₁
-  have hm₂ : leafB ∈ bchildren z7.ctx midB (BranchTerm.bprobe midB (z7.L 0 Supply.root)) :=
+  have hm₂ : leafB ∈ bchildren z7.ctx midB (BranchProbe.bprobe midB (z7.L 0 Supply.root)) :=
     mem_of_bview (by rw [mid_kids]; exact List.mem_singleton_self _) rfl
   have hv₂ := bchildren_valid (β := N) (z7.good 0) (z7.typed 0) hv₁ leafB hm₂
   have h₀ : Branch.root.Holds z7.ctx σ :=

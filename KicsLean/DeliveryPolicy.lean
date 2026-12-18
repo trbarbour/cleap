@@ -94,13 +94,12 @@ end Prune
 
 section Path
 
-variable {α : Type} [NonDet α] [Normalize α] {β : Type} [Semantics α β] [Agrees α β]
-  [Completes α β] [TermTyping α β] [BranchTerm α β]
+variable {α : Type} [NonDet α] [Normalize α] {β : Type} [Semantics α β] [Simulates α β] [TermTyping α β] [BranchTerm α β]
   (S : TypingCtx) (solver : List Atom → Verdict) (pol : FeePolicy) (t : α)
 
 /-- The kept children of a node under a policy. -/
 def keptP (n : Branch × Nat) : List (Branch × Nat) :=
-  let kids := bchildren S n.1 (BranchTerm.bprobe n.1 t)
+  let kids := bchildren S n.1 (BranchProbe.bprobe n.1 t)
   (prune S solver pol kids (split n.2 kids.length)).1
 
 theorem pvisit_fstP (n : Branch × Nat) (r : PResult α) :
@@ -110,7 +109,7 @@ theorem pvisit_fstP (n : Branch × Nat) (r : PResult α) :
 inductive CreditPathP (A : Nat) : Branch × Nat → Branch × Nat → Nat → Nat → Prop
   | nil {n : Branch × Nat} : CreditPathP A n n 0 0
   | step {n n₁ n' : Branch × Nat} {d m : Nat} :
-      (bchildren S n.1 (BranchTerm.bprobe n.1 t)).length ≤ A → n₁ ∈ keptP S solver pol t n →
+      (bchildren S n.1 (BranchProbe.bprobe n.1 t)).length ≤ A → n₁ ∈ keptP S solver pol t n →
       CreditPathP A n₁ n' d m → CreditPathP A n n' (d + 1) (m + if n₁.1.log.isEmpty then 0 else 1)
 
 /-- **H7, delivery for a capped policy** (W7). -/
@@ -151,7 +150,7 @@ bound on what the policy may take from the child kept. -/
 inductive EdgePath : Branch × Nat → Branch × Nat → List (Nat × Nat) → Prop
   | nil {n : Branch × Nat} : EdgePath n n []
   | step {n n₁ n' : Branch × Nat} {k c : Nat} {es : List (Nat × Nat)} :
-      (bchildren S n.1 (BranchTerm.bprobe n.1 t)).length ≤ k → n₁ ∈ keptP S solver pol t n →
+      (bchildren S n.1 (BranchProbe.bprobe n.1 t)).length ≤ k → n₁ ∈ keptP S solver pol t n →
       (∀ s, fee pol n₁.1 s ≤ c) → EdgePath n₁ n' es → EdgePath n n' ((k, c) :: es)
 
 /-- **The requirement computed backwards** from a leaf target `L`: `r ↦ k * (r + c)` per edge. -/
@@ -168,8 +167,8 @@ theorem backward_sufficient {n n' : Branch × Nat} {es : List (Nat × Nat)}
     apply ih
     simp only [reqBack] at hL
     obtain ⟨s, hs, he⟩ := prune_shareP S solver pol _ _ n₁ h₁
-    have hne : 0 < (bchildren S n.1 (BranchTerm.bprobe n.1 t)).length := by
-      cases hkids : bchildren S n.1 (BranchTerm.bprobe n.1 t) with
+    have hne : 0 < (bchildren S n.1 (BranchProbe.bprobe n.1 t)).length := by
+      cases hkids : bchildren S n.1 (BranchProbe.bprobe n.1 t) with
       | nil => simp [keptP, hkids, prune] at h₁
       | cons _ _ => exact Nat.succ_pos _
     have hk0 : 0 < k := Nat.lt_of_lt_of_le hne hk

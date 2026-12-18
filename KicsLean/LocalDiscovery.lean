@@ -147,7 +147,7 @@ end Levels
 
 section Joint
 
-variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β] [Completes α β]
+variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Simulates α β]
   [TermTyping α β] [BranchTerm α β] (S : TypingCtx) (t : α) (σ : Valuation)
 
 /-- **A path of a joint derivation**: from `b` to `b'` in `d` steps of the unpruned branch tree,
@@ -155,15 +155,15 @@ each branch valid and holding under `σ`. -/
 inductive JPath : Branch → Nat → Branch → Prop
   | nil {b : Branch} : b.Valid S → b.Holds S σ → JPath b 0 b
   | step {b b₁ b' : Branch} {d : Nat} : b.Valid S → b.Holds S σ →
-      b₁ ∈ bchildren S b (BranchTerm.bprobe b t) → JPath b₁ d b' → JPath b (d + 1) b'
+      b₁ ∈ bchildren S b (BranchProbe.bprobe b t) → JPath b₁ d b' → JPath b (d + 1) b'
 
 /-- **A finite successful joint derivation** of depth `d`: a path from the root to a branch whose
 probe is the value `v`. -/
 def JDerivation (d : Nat) (b : Branch) (v : α) : Prop :=
-  JPath S t σ Branch.root d b ∧ BranchTerm.bprobe b t = .value v
+  JPath S t σ Branch.root d b ∧ BranchProbe.bprobe b t = .value v
 
 /-- Bounded branching of the branch tree (Q20): every branch has at most `A` children. -/
-def BBranching (A : Nat) : Prop := ∀ b : Branch, (bchildren S b (BranchTerm.bprobe b t)).length ≤ A
+def BBranching (A : Nat) : Prop := ∀ b : Branch, (bchildren S b (BranchProbe.bprobe b t)).length ≤ A
 
 theorem JPath.holds_end {b b' : Branch} {d : Nat} (h : JPath S t σ b d b') : b'.Holds S σ := by
   induction h with
@@ -175,8 +175,7 @@ end Joint
 /-- **Persistence** (W4): a joint derivation at fuel `n` is one at every fuel `m ≥ n`, for a program
 whose branch probes refine with fuel. A step leaves a branch with children, so its probe is not a
 cut, and the leaf's probe is a value. -/
-theorem JPath.mono {α β : Type} [NonDet α] [Normalize α] [ApproxOrder α] [Semantics α β] [Agrees α β]
-    [Completes α β] [TermTyping α β] [BranchTerm α β] [LawfulBProbe α] {S : TypingCtx} {σ : Valuation}
+theorem JPath.mono {α β : Type} [NonDet α] [Normalize α] [ApproxOrder α] [Semantics α β] [Simulates α β] [TermTyping α β] [BranchTerm α β] [LawfulBProbe α] {S : TypingCtx} {σ : Valuation}
     {t t' : α} (hle : ApproxOrder.le t t') {b b' : Branch} {d : Nat} (h : JPath S t σ b d b') :
     JPath S t' σ b d b' := by
   induction h with
@@ -188,7 +187,7 @@ theorem JPath.mono {α β : Type} [NonDet α] [Normalize α] [ApproxOrder α] [S
     · rw [heq]; exact hc
 
 theorem JDerivation.mono {α β : Type} [NonDet α] [Normalize α] [ApproxOrder α] [Semantics α β]
-    [Agrees α β] [Completes α β] [TermTyping α β] [BranchTerm α β] [LawfulBProbe α] {S : TypingCtx}
+    [Simulates α β] [TermTyping α β] [BranchTerm α β] [LawfulBProbe α] {S : TypingCtx}
     {σ : Valuation} {t t' : α} (hle : ApproxOrder.le t t') {d : Nat} {b : Branch} {v : α}
     (h : JDerivation S t σ d b v) : JDerivation S t' σ d b v := by
   refine ⟨h.1.mono hle, ?_⟩
@@ -200,7 +199,7 @@ theorem JDerivation.mono {α β : Type} [NonDet α] [Normalize α] [ApproxOrder 
 
 section Discovery
 
-variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β] [Completes α β]
+variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Simulates α β]
   [TermTyping α β] [BranchTerm α β] (S : TypingCtx) (solver : List Atom → Verdict) (slice : Nat)
   (t : α) {σ : Valuation}
 
@@ -230,7 +229,7 @@ theorem refute_false_of_holds {b : Branch} (hV : b.Valid S) (h : b.Holds S σ) :
 
 /-- The kept child that a holding child becomes. -/
 theorem kept_of_holds {n : Branch × Nat} {b₁ : Branch}
-    (hc : b₁ ∈ bchildren S n.1 (BranchTerm.bprobe n.1 t)) (hV : b₁.Valid S) (hh : b₁.Holds S σ) :
+    (hc : b₁ ∈ bchildren S n.1 (BranchProbe.bprobe n.1 t)) (hV : b₁.Valid S) (hh : b₁.Holds S σ) :
     ∃ c, (b₁, c) ∈ kept S solver slice t n :=
   prune_keep S solver slice _ _ (by rw [split_length]; exact Nat.le_refl _) b₁ hc
     (refute_false_of_holds S solver hV hh)
@@ -275,7 +274,7 @@ theorem grecAll_answers_mono : ∀ (L : List (Branch × Nat)) (r : PResult α)
   | n :: L, r, _, hx => grecAll_answers_mono L _ (pvisit_answers_mono S solver slice t n r hx)
 
 theorem grecAll_answers : ∀ (L : List (Branch × Nat)) (r : PResult α) {n : Branch × Nat} {v : α},
-    n ∈ L → BranchTerm.bprobe n.1 t = .value v →
+    n ∈ L → BranchProbe.bprobe n.1 t = .value v →
     (⟨v, n.1⟩, n.2) ∈ (grecAll (pvisit S solver slice t) L r).answers
   | [], _, _, _, h, _ => by cases h
   | m :: L, r, n, v, hn, hv => by
@@ -312,7 +311,7 @@ end Discovery
 
 section Combined
 
-variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β] [Completes α β]
+variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Simulates α β]
   [TermTyping α β] [BranchTerm α β] (S : TypingCtx)
 
 /-- **H5** (W6), for one round. A joint derivation of depth `d` under bounded branching by `A`,
@@ -344,7 +343,7 @@ theorem witnessed_of_derivation (closer : List Atom → Option Comb) (slice : Na
           · exact e
           · exact absurd h0 (Nat.ne_of_gt (Nat.pow_pos e))
         rw [hA0] at hA'
-        have e : (bchildren S Branch.root (BranchTerm.bprobe Branch.root t)).length = 0 :=
+        have e : (bchildren S Branch.root (BranchProbe.bprobe Branch.root t)).length = 0 :=
           Nat.le_zero.mp hA'
         simp [kept, e, split, prune] at h₁
     · have h1 : (refFuel r (E.atoms ++ b.clog.toAtoms) + mc * slice) * A ^ d ≤ credit :=
@@ -367,13 +366,13 @@ end Combined
 
 section Cut
 
-variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β] [Completes α β]
+variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Simulates α β]
   [TermTyping α β] [BranchTerm α β] (S : TypingCtx) (t : α)
 
 /-- **A path to a cut** through children with empty logs (which no check refutes). -/
 inductive CutPath : Branch → Prop
-  | here {b : Branch} : BranchTerm.bprobe b t = .cut → CutPath b
-  | step {b b₁ : Branch} : b₁ ∈ bchildren S b (BranchTerm.bprobe b t) → b₁.log = [] →
+  | here {b : Branch} : BranchProbe.bprobe b t = .cut → CutPath b
+  | step {b b₁ : Branch} : b₁ ∈ bchildren S b (BranchProbe.bprobe b t) → b₁.log = [] →
       CutPath b₁ → CutPath b
 
 /-- **No exhaustive round** (H6, first half). If a cut is reachable from the root, every pruned
@@ -401,7 +400,7 @@ theorem not_exhaustive_of_cutPath (h : CutPath S t Branch.root) (solver : List A
       | step hc hl hp =>
         refine .inr (.inl ?_)
         obtain ⟨c, hc'⟩ := prune_keep S solver slice _
-          (split n.2 (bchildren S n.1 (BranchTerm.bprobe n.1 t)).length)
+          (split n.2 (bchildren S n.1 (BranchProbe.bprobe n.1 t)).length)
           (by rw [split_length]; exact Nat.le_refl _) _ hc (fun f => by unfold refute; rw [hl]; rfl)
         exact ⟨(_, c), hc', hp⟩)
   simp only [PSearchResult.exhaustive, searchP, Flags.exhaustive, Bool.and_eq_false_iff,

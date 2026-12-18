@@ -30,9 +30,9 @@ open Linear
 /-- **Monotone branch probes**: refining a term changes its branch probe only where the probe of
 the coarser term cuts. -/
 class LawfulBProbe (α : Type) [NonDet α] [Normalize α] [ApproxOrder α] {β : Type} [Semantics α β]
-    [Agrees α β] [Completes α β] [TermTyping α β] [BranchTerm α β] : Prop where
+    [Simulates α β] [TermTyping α β] [BranchTerm α β] : Prop where
   bprobe_approx : ∀ (b : Branch) {t t' : α}, ApproxOrder.le t t' →
-    BranchTerm.bprobe b t = .cut ∨ BranchTerm.bprobe b t' = BranchTerm.bprobe b t
+    BranchProbe.bprobe b t = .cut ∨ BranchProbe.bprobe b t' = BranchProbe.bprobe b t
 
 theorem N.L.bprobe_approx (b : Branch) {t t' : N.L} (h : N.L.Approx t t') :
     N.L.bprobe b t = .cut ∨ N.L.bprobe b t' = N.L.bprobe b t := by
@@ -148,19 +148,18 @@ end Stable
 
 section PStable
 
-variable {α β : Type} [NonDet α] [Normalize α] [ApproxOrder α] [Semantics α β] [Agrees α β]
-  [Completes α β] [TermTyping α β] [BranchTerm α β] (S : TypingCtx) (solver : List Atom → Verdict)
+variable {α β : Type} [NonDet α] [Normalize α] [ApproxOrder α] [Semantics α β] [Simulates α β] [TermTyping α β] [BranchTerm α β] (S : TypingCtx) (solver : List Atom → Verdict)
   (slice : Nat)
 
 omit [ApproxOrder α] in
 theorem pvisit_narrowingCut (t : α) (n : Branch × Nat) (r : PResult α)
     (h : r.flags.narrowingCut = true) : (pvisit S solver slice t n r).2.flags.narrowingCut = true := by
   show (precord S n r _).flags.narrowingCut = true
-  cases BranchTerm.bprobe n.1 t <;> simp [precord, h]
+  cases BranchProbe.bprobe n.1 t <;> simp [precord, h]
 
 omit [ApproxOrder α] in
 theorem pvisit_cut (t : α) (n : Branch × Nat) (r : PResult α)
-    (h : BranchTerm.bprobe n.1 t = .cut) : (pvisit S solver slice t n r).2.flags.narrowingCut = true := by
+    (h : BranchProbe.bprobe n.1 t = .cut) : (pvisit S solver slice t n r).2.flags.narrowingCut = true := by
   show (precord S n r _).flags.narrowingCut = true
   rw [h]; rfl
 
@@ -205,7 +204,7 @@ theorem searchP_stable (P : Refining α) {n m : Nat} (h : n ≤ m) (credit budge
 /-- **Coverage of later fuel.** A pruned round at fuel `n` with no cut and nothing refused covers
 every solution of the program at any fuel `m ≥ n`. -/
 theorem searchP_covers_later (P : Refining α) {n m : Nat} (h : n ≤ m) (credit budget : Nat)
-    (hG : Completes.Good (P.run m Supply.root)) (ht : TermTyping.Typed S (P.run m Supply.root))
+    (hG : Simulates.Good [] (P.run m Supply.root)) (ht : TermTyping.Typed S (P.run m Supply.root))
     (hnc : (searchP S solver credit slice (P.run n Supply.root) budget).flags.narrowingCut = false)
     (hcut : (searchP S solver credit slice (P.run n Supply.root) budget).flags.budgetCut = false)
     (href : (searchP S solver credit slice (P.run n Supply.root) budget).refused = [])
@@ -253,7 +252,7 @@ def witnessedAt {α : Type} (n : Nat) (cs : List (Candidate α)) : List (Nat × 
 
 section Rounds
 
-variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β] [Completes α β]
+variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Simulates α β]
   [TermTyping α β] [BranchTerm α β] (S : TypingCtx) (solver : List Atom → Verdict) (slice : Nat)
 
 /-- One round at a stage. -/
@@ -351,7 +350,7 @@ theorem searchPStages_witness (stop : Bool) (P : Program α) :
 at its fuel: one valuation holds for its branch, gives its value an instance, and gives that
 instance as a value of the joint semantics. -/
 theorem searchPStages_present (stop : Bool) (P : Program α)
-    (hG : ∀ n, Completes.Good (P n Supply.root)) (ht : ∀ n, TermTyping.Typed S (P n Supply.root))
+    (hG : ∀ n, Simulates.Good [] (P n Supply.root)) (ht : ∀ n, TermTyping.Typed S (P n Supply.root))
     (sts : List PStage) {n : Nat} {c : Candidate α}
     (h : (n, c) ∈ (searchPStages S solver slice stop P sts PRounds.start).witnesses) :
     ∃ (σ : Valuation) (v : β), c.answer.branch.Holds S σ ∧ Instance σ c.answer.value v ∧
@@ -393,7 +392,7 @@ fuel, if a run ends with an exhaustive snapshot, the snapshot is the round of so
 solution of the program at that stage's fuel or any later fuel is covered by one of its
 candidates. -/
 theorem searchPStages_complete [ApproxOrder α] [LawfulBProbe α] (stop : Bool) (P : Refining α)
-    (hG : ∀ n, Completes.Good (P.run n Supply.root))
+    (hG : ∀ n, Simulates.Good [] (P.run n Supply.root))
     (ht : ∀ n, TermTyping.Typed S (P.run n Supply.root))
     (sts : List PStage) (acc : PRounds α)
     (hex : (searchPStages S solver slice stop P.run sts acc).last.exhaustive = true)

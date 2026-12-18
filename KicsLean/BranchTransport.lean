@@ -7,7 +7,10 @@ import KicsLean.Transport
 Fable's plan after step C3d (`doc/reports/REPORT-N1.md`). A generated lifted type (the `N.L`
 that `deriving Lifted` makes for a user's Peano type) gets `Normalize`, `Semantics`, `Agrees`
 and `Completes` by transport across its isomorphism with a reference type (step 3i, J1;
-`KicsLean.Transport`). This module adds the two classes the well-typed and branch searches need:
+`KicsLean.Transport`). This module adds the classes the well-typed and branch searches need:
+
+* `Transport.simulates`: `Simulates` (step P5's scoped simulation, which the branch search assumes
+  since step P6), goodness at a scope the goodness of the image;
 
 * `Transport.termTyping`: `TermTyping` (Z11), with the reference's type code, typed terms the terms
   whose image is typed;
@@ -74,19 +77,64 @@ def termTyping : @TermTyping α β _ (normalize I.toRefMaps) (semantics I.toRefM
 
 end Typed
 
+section Sim
+
+variable [NonDet α] [NonDet ρ] [Normalize ρ] [Semantics ρ β'] [Simulates ρ β']
+  (I : RefIso α ρ) (V : ValIso β β') (H : RefHom α ρ I.toRefMaps)
+
+theorem Sem.ofOption_map {γ δ : Type} (f : γ → δ) (o : Option γ) :
+    (Sem.ofOption o).map f = Sem.ofOption (o.map f) := by
+  cases o <;> rfl
+
+/-- **`Simulates` by transport (step P6).** Goodness and scoping at a scope are those of the
+image; every law is the reference's, read through `toRef`. -/
+def simulates : @Simulates α β _ (normalize I.toRefMaps) (semantics I.toRefMaps V.fwd) :=
+  @Simulates.mk α β _ (normalize I.toRefMaps) (semantics I.toRefMaps V.fwd)
+    (fun Γ t => Simulates.Good Γ (I.toRef t))
+    (fun Γ t => Simulates.Scoped Γ (I.toRef t))
+    (fun h => Simulates.good_scoped (α := ρ) h)
+    (fun {Γ i} h => by
+      show Simulates.Good Γ (I.toRef (NonDet.hole i))
+      rw [H.hole]; exact Simulates.hole_good h)
+    (fun σ i => by
+      show (Semantics.sem σ (I.toRef (NonDet.hole i))).map V.fwd =
+        Sem.ofOption ((Semantics.decode ρ (σ i)).map V.fwd)
+      rw [H.hole, Simulates.sem_hole, Sem.ofOption_map])
+    (fun {σ D Γ t a} hm ht hΓ hp => by
+      show (Semantics.sem σ (I.toRef t)).map V.fwd = (Semantics.sem σ (I.toRef a)).map V.fwd
+      rw [Simulates.agree hm ht hΓ (probe_value I hp)])
+    (fun {D Γ t} hD ht hΓ D' hD' => by
+      rw [probe_eq, children_map] at hD'
+      exact Simulates.children_ws hD ht hΓ D' hD')
+    (fun {D σ Γ t v} hD hc hs ht hΓ hΓσ hv => by
+      rw [sem_eq] at hv
+      obtain ⟨v', hv', _⟩ := Sem.map_eq_value hv
+      rcases Simulates.simulate hD hc hs ht hΓ hΓσ hv' with ⟨a, ha⟩ | ⟨D', h1, h2, h3⟩
+      · exact .inl ⟨I.ofRef a, by rw [probe_eq, ha]; rfl⟩
+      · exact .inr ⟨D', by rw [probe_eq, children_map]; exact h1, h2, h3⟩)
+    (fun {D σ j v} hD hc hs hj hv => by
+      change (Semantics.decode ρ (σ j)).map V.fwd = some v at hv
+      cases hd : Semantics.decode ρ (σ j) with
+      | none => rw [hd] at hv; cases hv
+      | some v' =>
+        obtain ⟨a, ha⟩ := Simulates.hole_complete (α := ρ) hD hc hs hj hd
+        exact ⟨I.ofRef a, by rw [probe_eq, H.hole, ha]; rfl⟩)
+
+end Sim
+
 section Branch
 
-variable [NonDet α] [NonDet ρ] [Normalize ρ] [Semantics ρ β'] [Agrees ρ β'] [Completes ρ β']
+variable [NonDet α] [NonDet ρ] [Normalize ρ] [Semantics ρ β'] [Simulates ρ β']
   [TermTyping ρ β'] [BranchTerm ρ β']
   (I : RefIso α ρ) (V : ValIso β β') (H : RefHom α ρ I.toRefMaps)
 
 /-- **`BranchTerm` by transport.** Probe, erase, realise and read the image. -/
 def branchTerm :
-    @BranchTerm α β _ (normalize I.toRefMaps) (semantics I.toRefMaps V.fwd) (agrees I V)
-      (completes I V) (termTyping I V H) :=
-  @BranchTerm.mk α β _ (normalize I.toRefMaps) (semantics I.toRefMaps V.fwd) (agrees I V)
-    (completes I V) (termTyping I V H)
-    (fun b t => (BranchTerm.bprobe b (I.toRef t)).map I.ofRef)
+    @BranchTerm α β _ (normalize I.toRefMaps) (semantics I.toRefMaps V.fwd) (simulates I V H)
+      (termTyping I V H) :=
+  @BranchTerm.mk α β _ (normalize I.toRefMaps) (semantics I.toRefMaps V.fwd) (simulates I V H)
+    (termTyping I V H)
+    ⟨fun b t => (BranchProbe.bprobe b (I.toRef t)).map I.ofRef⟩
     (fun t => I.ofRef (BranchTerm.erase (I.toRef t)))
     (fun σ t => I.ofRef (BranchTerm.realize σ (I.toRef t)))
     (fun σ t => (BranchTerm.semA σ (I.toRef t)).map V.fwd)
@@ -103,7 +151,7 @@ def branchTerm :
       · exact .inl ⟨g, a, by rw [h]; rfl, hl⟩
       · exact .inr (.inl ⟨g, a, a', by rw [h]; rfl, hl, hne⟩)
       · refine .inr (.inr ?_)
-        show (BranchTerm.bprobe b (I.toRef t)).map I.ofRef =
+        show (BranchProbe.bprobe b (I.toRef t)).map I.ofRef =
           BProbe.lift ((Normalize.probe b.map (I.toRef (I.ofRef _))).map I.ofRef)
         rw [h, I.to_of, BProbe.lift_map])
     -- bprobe_realize
@@ -114,7 +162,7 @@ def branchTerm :
       · obtain ⟨p', hp', rfl⟩ := BProbe.map_eq_lift hp
         show (Normalize.probe b.map (I.toRef (I.ofRef _))).map I.ofRef = _
         rw [I.to_of, h1 p' hp']
-      · have hp' : BranchTerm.bprobe b (I.toRef t) = .post g a := BProbe.map_eq_post hp
+      · have hp' : BranchProbe.bprobe b (I.toRef t) = .post g a := BProbe.map_eq_post hp
         rcases h2 g a hp' with h | h
         · exact .inl h
         · refine .inr ?_
@@ -123,12 +171,12 @@ def branchTerm :
     -- erase_good
     (fun {t} h => by
       try dsimp only
-      show Completes.Good (I.toRef (I.ofRef _))
+      show Simulates.Good [] (I.toRef (I.ofRef _))
       rw [I.to_of]; exact BranchTerm.erase_good h)
     -- realize_good
     (fun σ {t} h => by
       try dsimp only
-      show Completes.Good (I.toRef (I.ofRef _))
+      show Simulates.Good [] (I.toRef (I.ofRef _))
       rw [I.to_of]; exact BranchTerm.realize_good σ h)
     -- erase_typed
     (fun {S t} h => by
@@ -138,7 +186,7 @@ def branchTerm :
     -- noAtom_bprobe
     (fun b {t} h => by
       try dsimp only
-      show (BranchTerm.bprobe b (I.toRef t)).map I.ofRef = BProbe.lift ((Normalize.probe b.map
+      show (BranchProbe.bprobe b (I.toRef t)).map I.ofRef = BProbe.lift ((Normalize.probe b.map
         (I.toRef t)).map I.ofRef)
       rw [BranchTerm.noAtom_bprobe b h, BProbe.lift_map])
     -- noAtom_semA
@@ -149,18 +197,18 @@ def branchTerm :
     -- assume_extends
     (fun b {j D' t} h => by
       try dsimp only
-      have h' : BranchTerm.bprobe b (I.toRef t) = .assume j D' := BProbe.map_eq_assume h
+      have h' : BranchProbe.bprobe b (I.toRef t) = .assume j D' := BProbe.map_eq_assume h
       exact BranchTerm.assume_extends b h')
     -- guard_logged
     (fun b {g a} x h => by
       try dsimp only
-      show (BranchTerm.bprobe b (I.toRef (NonDet.guard g (.atom a) x))).map I.ofRef =
-        (BranchTerm.bprobe b (I.toRef x)).map I.ofRef
+      show (BranchProbe.bprobe b (I.toRef (NonDet.guard g (.atom a) x))).map I.ofRef =
+        (BranchProbe.bprobe b (I.toRef x)).map I.ofRef
       rw [H.guard, BranchTerm.guard_logged b _ h])
     -- guard_fresh
     (fun b {g a} x h => by
       try dsimp only
-      show (BranchTerm.bprobe b (I.toRef (NonDet.guard g (.atom a) x))).map I.ofRef = _
+      show (BranchProbe.bprobe b (I.toRef (NonDet.guard g (.atom a) x))).map I.ofRef = _
       rw [H.guard, BranchTerm.guard_fresh b _ h]; rfl)
     -- semA_guard
     (fun σ g a x => by
@@ -176,6 +224,8 @@ end Branch
 
 /-- info: 'KicsLean.Transport.termTyping' depends on axioms: [propext] -/
 #guard_msgs in #print axioms termTyping
+/-- info: 'KicsLean.Transport.simulates' depends on axioms: [propext] -/
+#guard_msgs in #print axioms simulates
 /-- info: 'KicsLean.Transport.branchTerm' depends on axioms: [propext] -/
 #guard_msgs in #print axioms branchTerm
 

@@ -1,4 +1,4 @@
-import Cleap.Std.Prod
+import Cleap.Std.ProdCore
 
 /-!
 # Cleap.Std.ProdJoint: what an instance of a pair is (step P3.4)

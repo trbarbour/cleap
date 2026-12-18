@@ -30,7 +30,7 @@ migrated=(
   'KicsLean/SortCounterexample.lean' 'KicsLean/OpenAnswer.lean'
   'Cleap/Prelude.lean' 'Cleap/PreludeProofs.lean' 'Cleap/PreludeTyping.lean' 'Cleap/PreludeAlts.lean'
   # Step P2 (doc/TASK-P2.md): the owner of the product lift and its tests.
-  'Cleap/Std/Prod.lean' 'Cleap/Bridge/ProdLegA.lean' 'Cleap/Bridge/ProdLegB.lean'
+  'Cleap/Std/Prod.lean' 'Cleap/Std/ProdCore.lean' 'Cleap/Bridge/ProdLegA.lean' 'Cleap/Bridge/ProdLegB.lean'
   'Cleap/Bridge/ProdDiamond.lean' 'Cleap/Bridge/ProdNoOwner.lean' 'Cleap/Std/HoleSW.lean'
   'Cleap/Bridge/TypingSourceTests.lean'
   # Step P3 (doc/TASK-P3.md): the product owner's order and bound, the meaning of a pair result.
@@ -40,6 +40,8 @@ migrated=(
   # Step P5 (doc/TASK-P5.md): the split interface and the product owner's instances.
   'KicsLean/SplitComplete.lean' 'Cleap/Std/ProdInst.lean' 'Cleap/Tests/ProdP5.lean'
   'Cleap/Bridge/PairResultRun.lean'
+  # Step P6 (doc/TASK-P6.md): the generic client, the owner's public and internal modules.
+  'Cleap/Bridge/P6Client.lean' 'Cleap/Bridge/ProdOwnerOnly.lean' 'Cleap/Bridge/ProdCoreOnly.lean'
   # The source semantics of step S1 (library CleapSource, doc/TASK-S1.md).
   'Cleap/Source/Axioms.lean' 'Cleap/Source/Controls.lean' 'Cleap/Source/Examples.lean'
   'Cleap/Source/Renaming.lean' 'Cleap/Source/Semantics.lean' 'Cleap/Source/Syntax.lean'

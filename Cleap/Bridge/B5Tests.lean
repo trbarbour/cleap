@@ -31,8 +31,8 @@ def filtView {β : Type} {c : Cleap.Source.Ty} (p : β → Bool) (v0 : Val c) :
   fun _ b => if p b then some v0 else none
 
 /-- **Its laws hold whatever the program computes outside `p`**: no premise mentions `P`. -/
-theorem filtView_laws {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β]
-    [Completes α β] [TermTyping α β] [BranchTerm α β] {a c : Cleap.Source.Ty}
+theorem filtView_laws {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Simulates α β]
+    [TermTyping α β] [BranchTerm α β] {a c : Cleap.Source.Ty}
     [Cleap.Bridge.Faithful β a] (S : TypingCtx) (P : Program α) (p : β → Bool) (v0 : Val c)
     (eSup : Tm [] c) (eRd : Tm [] a) (out : Val c → Val a) (h0 : Obs eSup v0)
     (hp : ∀ b, p b = true → out v0 = Cleap.Bridge.Faithful.enc b)

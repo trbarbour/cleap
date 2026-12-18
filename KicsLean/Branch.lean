@@ -1,5 +1,6 @@
 import KicsLean.Canonize
 import KicsLean.SortedSearch
+import KicsLean.SplitComplete
 
 /-!
 # KicsLean.Branch: the branch record, its meaning, and the branch-aware probe (step C3a)
@@ -35,8 +36,14 @@ proposal to merge the two). Two transformations connect the levels:
   true under `σ`, `bprobe` agrees with the binding-only probe of `realize σ t`
   (`BranchTerm.bprobe_realize`).
 
-Both keep good and typed terms good and typed, so the binding-only theorems (`Completes`,
-`Agrees`, `TermTyping`) apply to them. Instances: `N.L`, `Bool.L`.
+Both keep good and typed terms good and typed, so the binding-only theorems (`Simulates` at the
+empty scope, `TermTyping`) apply to them. Instances: `N.L`, `Bool.L`.
+
+**The interface (step P6, doc/TASK-P6.md J1, J3).** The probe is its own class, `BranchProbe`,
+with no semantic class as a parameter, so that a law about the probe alone (`LawfulAlts`) can be
+stated over it. `BranchTerm` extends it with the laws, over scoped simulation (`Simulates`) and
+typing (`TermTyping`): goodness is `Simulates.Good []`. `Completes` is no longer assumed; for the
+flat types the two goodness predicates are the same by definition.
 -/
 
 namespace KicsLean
@@ -959,11 +966,17 @@ end Bool.L
 
 /-! ## Types with a branch probe -/
 
-/-- What the branch search needs of a lifted type. Instances: `N.L`, `Bool.L`. -/
-class BranchTerm (α : Type) (β : outParam Type) [NonDet α] [Normalize α] [Semantics α β]
-    [Agrees α β] [Completes α β] [TermTyping α β] where
+/-- The branch probe of a lifted type (K7), with no semantic class as a parameter (step P6, J3):
+the operation that the bound law `LawfulAlts` reads. -/
+class BranchProbe (α : Type) where
   /-- K7. -/
   bprobe : Branch → α → BProbe α
+
+/-- What the branch search needs of a lifted type: the probe and its laws, over scoped simulation
+(`Simulates`, goodness at the empty scope) and typing (`TermTyping`) (step P6, J1). Instances:
+`N.L`, `Bool.L`, and by transport every generated flat type. -/
+class BranchTerm (α : Type) (β : outParam Type) [NonDet α] [Normalize α] [Semantics α β]
+    [Simulates α β] [TermTyping α β] extends BranchProbe α where
   /-- Drop every atom guard. -/
   erase : α → α
   /-- Interpret every atom guard under a valuation. -/
@@ -981,8 +994,9 @@ class BranchTerm (α : Type) (β : outParam Type) [NonDet α] [Normalize α] [Se
     (∀ p, bprobe b t = .lift p → Normalize.probe b.map (realize σ t) = p) ∧
     (∀ g a, bprobe b t = .post g a → a.truth σ = true ∨
       Normalize.probe b.map (realize σ t) = .fail)
-  erase_good : ∀ {t : α}, Completes.Good t → Completes.Good (erase t)
-  realize_good : ∀ (σ : Valuation) {t : α}, Completes.Good t → Completes.Good (realize σ t)
+  erase_good : ∀ {t : α}, Simulates.Good [] t → Simulates.Good [] (erase t)
+  realize_good : ∀ (σ : Valuation) {t : α}, Simulates.Good [] t →
+    Simulates.Good [] (realize σ t)
   erase_typed : ∀ {S : TypingCtx} {t : α}, TermTyping.Typed S t → TermTyping.Typed S (erase t)
   noAtom_bprobe : ∀ (b : Branch) {t : α}, NoAtom t → bprobe b t = .lift (Normalize.probe b.map t)
   noAtom_semA : ∀ (σ : Valuation) {t : α}, NoAtom t → semA σ t = Semantics.sem σ t
@@ -1041,7 +1055,7 @@ instance : BranchTerm Bool.L Bool where
 
 section Posting
 
-variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β] [Completes α β]
+variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Simulates α β]
   [TermTyping α β] [BranchTerm α β]
 
 /-- **V3, idempotence.** A key already logged with the same payload changes nothing: the probe
@@ -1058,14 +1072,14 @@ theorem N.L.post_clash (b : Branch) {g : ID} {a a' : LinAtom} (h : b.log.lookup 
 /-- **V3, progress.** A probe posts only a key that is not logged; after posting it, the key is
 logged, so no replay posts it again. -/
 theorem post_fresh (b : Branch) (t : α) {g : ID} {a : LinAtom}
-    (h : BranchTerm.bprobe b t = .post g a) : b.log.lookup g = none := by
+    (h : BranchProbe.bprobe b t = .post g a) : b.log.lookup g = none := by
   rcases BranchTerm.bprobe_cases b t with ⟨g', a', h', hl⟩ | ⟨g', a', _, h', _, _⟩ | h'
   · rw [h] at h'; cases h'; exact hl
   · rw [h] at h'; cases h'
   · rw [h] at h'; exact absurd h'.symm BProbe.lift_ne_post
 
 theorem post_not_again (b : Branch) (t : α) {g : ID} {a : LinAtom}
-    (h : BranchTerm.bprobe ⟨b.map, (g, a) :: b.log⟩ t = .post g a) : False := by
+    (h : BranchProbe.bprobe ⟨b.map, (g, a) :: b.log⟩ t = .post g a) : False := by
   have := post_fresh _ t h
   simp [List.lookup] at this
 

@@ -160,7 +160,7 @@ theorem exists_holding : ∃ σ, leafB.Holds ctxZ σ := by
 theorem z_derivation {σ : Valuation} (hH : leafB.Holds ctxZ σ) :
     JDerivation ctxZ (zR.run 0 Supply.root) σ 2 leafB .zero := by
   have hv0 := Branch.valid_root ctxZ
-  have hm₁ : midB ∈ bchildren ctxZ Branch.root (BranchTerm.bprobe Branch.root (zP 0)) := by
+  have hm₁ : midB ∈ bchildren ctxZ Branch.root (BranchProbe.bprobe Branch.root (zP 0)) := by
     have := root_kids
     show midB ∈ bchildren ctxZ Branch.root (KicsLean.N.L.bprobe Branch.root (zP 0))
     generalize bchildren ctxZ Branch.root (KicsLean.N.L.bprobe Branch.root (zP 0)) = ls at this
@@ -172,7 +172,7 @@ theorem z_derivation {σ : Valuation} (hH : leafB.Holds ctxZ σ) :
     | [_], h => simp at h
     | _ :: _ :: _ :: _, h => simp at h
   have hv₁ := bchildren_valid (β := Nat) z_good z_typed hv0 midB hm₁
-  have hm₂ : leafB ∈ bchildren ctxZ midB (BranchTerm.bprobe midB (zP 0)) := mem_of_view mid_kids
+  have hm₂ : leafB ∈ bchildren ctxZ midB (BranchProbe.bprobe midB (zP 0)) := mem_of_view mid_kids
   have hv₂ := bchildren_valid (β := Nat) z_good z_typed hv₁ leafB hm₂
   have h₀ : Branch.root.Holds ctxZ σ :=
     { coherent := hH.coherent, wellTyped := hH.wellTyped, sat := (fun _ h => nomatch h),
