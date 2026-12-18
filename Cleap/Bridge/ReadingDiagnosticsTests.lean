@@ -35,7 +35,7 @@ set_option cleap.typing false in
 @[logic] def jq1 : N := let x : N := free; atom!(x + 1 ≤ 0) &> x
 
 /--
-error: logic: `Cleap.Bridge.ReadingDiagnosticsTests.jq1` has no typing evidence `Cleap.Bridge.ReadingDiagnosticsTests.jq1.typed` (D39: `source` needs evidence that the program uses its typing context; `#logic_typing Cleap.Bridge.ReadingDiagnosticsTests.jq1`: typing generation is off here (`set_option cleap.typing false`)); the reading is joint (`Cleap.Bridge.ReadingDiagnosticsTests.jq1.L` may post an atom), and the binding reading cuts at atoms, so there is no raw fallback: `source` is stated jointly (`Cleap.Bridge.SourceLevelA`) once the evidence exists
+error: logic: `Cleap.Bridge.ReadingDiagnosticsTests.jq1` has no typing evidence `Cleap.Bridge.ReadingDiagnosticsTests.jq1.typed` (D39: `source` needs evidence that the program uses its typing context; `#logic_typing Cleap.Bridge.ReadingDiagnosticsTests.jq1`: typing generation is off here (`set_option cleap.typing false`), and there is no hand-written `Cleap.Bridge.ReadingDiagnosticsTests.jq1.typed`); the reading is joint (`Cleap.Bridge.ReadingDiagnosticsTests.jq1.L` may post an atom), and the binding reading cuts at atoms, so there is no raw fallback: `source` is stated jointly (`Cleap.Bridge.SourceLevelA`) once the evidence exists
 -/
 #guard_msgs in
 @[logic_capability jq1 source] theorem jq1_source : True := trivial
@@ -66,7 +66,7 @@ set_option cleap.typing false in
 @[logic] def bq1 : N := let x : N := free; x
 
 /--
-error: logic: `Cleap.Bridge.ReadingDiagnosticsTests.bq1` has no typing evidence `Cleap.Bridge.ReadingDiagnosticsTests.bq1.typed` (D39: `source` needs evidence that the program uses its typing context; `#logic_typing Cleap.Bridge.ReadingDiagnosticsTests.bq1`: typing generation is off here (`set_option cleap.typing false`)); the raw claim is `sourceRaw`
+error: logic: `Cleap.Bridge.ReadingDiagnosticsTests.bq1` has no typing evidence `Cleap.Bridge.ReadingDiagnosticsTests.bq1.typed` (D39: `source` needs evidence that the program uses its typing context; `#logic_typing Cleap.Bridge.ReadingDiagnosticsTests.bq1`: typing generation is off here (`set_option cleap.typing false`), and there is no hand-written `Cleap.Bridge.ReadingDiagnosticsTests.bq1.typed`); the raw claim is `sourceRaw`
 -/
 #guard_msgs in
 @[logic_capability bq1 source] theorem bq1_source : True := trivial

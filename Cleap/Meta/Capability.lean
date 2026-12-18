@@ -282,7 +282,10 @@ def statementOf (c : Capability) (q : Name) (P : Expr) : MetaM (Expr × Array Na
       -- D39 (step N2d; Tim's decision of 17 December): the program needs typedness evidence,
       -- `q.typed` with the fixed statement, whoever proved it.
       let typed := q ++ `typed
-      let why := ((noTypedExt.getState (← getEnv)).find? (q ++ `L)).getD "no typing proof"
+      let why ← match ← typingSource (q ++ `L) with
+        | .absent why => pure why
+        | .wrongStatement t => pure s!"`{t}` is not the fixed statement"
+        | _ => pure "no typing proof"
       let refuse : MetaM Unit := throwError "logic: `{q}` has no typing evidence `{typed}` (D39: `source` needs evidence that the program uses its typing context; `#logic_typing {q}`: {why}){fallback}"
       match (← getEnv).find? typed with
       | none => refuse

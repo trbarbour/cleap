@@ -12,9 +12,9 @@ doc/TASK-P1.md X6, C4. The product table is declared with the lift by its owner,
   names the type.
 * **D39 refusal.** With the generator turned off, a query has no `q.typed`, and registering
   `source` is refused with the recorded reason (the pin was on `e5` until this step).
-* **A free pair root** (beyond P1.3: products as free roots are P1.5). Typed (the table's
-  `Prod.L.hole_TY`), but its context is not flat, so the flat conservation is not emitted; the
-  scoped one (`answers_iff_raw_scoped`) would need generated scope evidence (P1.5).
+* **A free pair root** (step P2.2). Typed (the table's `Prod.L.hole_TY`); its context is not
+  flat, so the flat conservation does not apply, and the scoped one is emitted with scope from
+  goodness (`firstFree`, and `linkedFree` whose fields a constraint links).
 -/
 
 namespace Cleap.Bridge.PairTypingTests
@@ -58,25 +58,52 @@ set_option cleap.typing false in
 @[logic] def e5r : Bit := match (Bit.zero, (failed : Bit)) with | (a, _) => a
 
 /--
-info: e5r: not typed: typing generation is off here (`set_option cleap.typing false`); not conserving: not typed
+info: e5r: not typed: typing generation is off here (`set_option cleap.typing false`), and there is no hand-written `Cleap.Bridge.PairTypingTests.e5r.typed`; not conserving: not typed
 -/
 #guard_msgs in #logic_typing e5r
 
 /--
-error: logic: `Cleap.Bridge.PairTypingTests.e5r` has no typing evidence `Cleap.Bridge.PairTypingTests.e5r.typed` (D39: `source` needs evidence that the program uses its typing context; `#logic_typing Cleap.Bridge.PairTypingTests.e5r`: typing generation is off here (`set_option cleap.typing false`)); the raw claim is `sourceRaw`
+error: logic: `Cleap.Bridge.PairTypingTests.e5r` has no typing evidence `Cleap.Bridge.PairTypingTests.e5r.typed` (D39: `source` needs evidence that the program uses its typing context; `#logic_typing Cleap.Bridge.PairTypingTests.e5r`: typing generation is off here (`set_option cleap.typing false`), and there is no hand-written `Cleap.Bridge.PairTypingTests.e5r.typed`); the raw claim is `sourceRaw`
 -/
 #guard_msgs in
 @[logic_capability e5r source]
 theorem e5r_true : True := trivial
 
-/-! ## A free pair root -/
+/-! ## A free pair root (step P2.2: L2, L3, H4)
+
+A free pair whose fields the query reads. Its typing context has a data root of product type
+code, so the flat conservation does not apply; the scoped one does (`answers_iff_raw_scoped`).
+Its scope comes from goodness (O4): the match site on the pair is proved good with the product
+table's scope predicate (`Prod.L.SW`, `Prod.L.narrow_good`), the query gets `q.good`, and
+`Completes.good_scoped` turns that into the scope. No direct scope proof was needed. -/
 
 /-- A free pair of bits, and its first field. -/
 @[logic] def firstFree : Bit := let p : Bit × Bit := free; match p with | (a, _) => a
 
 /--
-info: firstFree: typed: firstFree.typed; not conserving: the typing context is not flat (a data root of product type code)
+info: firstFree: typed: firstFree.typed; conserving: firstFree.wellTyped_iff_raw
 -/
 #guard_msgs in #logic_typing firstFree
+
+/-- **L2.** Typed, scoped (from goodness), and so conserving. -/
+example : (∀ n, KicsLean.TermTyping.Typed firstFree.ctx (firstFree.L n Supply.root)) ∧
+    KicsLean.Capability.GoodAtEveryFuel firstFree.L ∧
+    ∀ v, KicsLean.answers firstFree.ctx firstFree.L v ↔ KicsLean.answersRaw firstFree.L v :=
+  ⟨firstFree.typed, firstFree.good, firstFree.wellTyped_iff_raw⟩
+
+/-- info: 'Cleap.Bridge.PairTypingTests.firstFree.wellTyped_iff_raw' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms firstFree.wellTyped_iff_raw
+
+/-- **L3.** A free pair whose two fields a constraint links, with a scalar result: the first
+field, when it equals the second. -/
+@[logic] def linkedFree : Bit := let p : Bit × Bit := free; match p with | (a, b) => (a =:= b) &> a
+
+/--
+info: linkedFree: typed: linkedFree.typed; conserving: linkedFree.wellTyped_iff_raw
+-/
+#guard_msgs in #logic_typing linkedFree
+
+/-- info: 'Cleap.Bridge.PairTypingTests.linkedFree.wellTyped_iff_raw' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms linkedFree.wellTyped_iff_raw
 
 end Cleap.Bridge.PairTypingTests

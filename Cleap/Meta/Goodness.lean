@@ -50,6 +50,26 @@ def goodConnection? (env : Environment) (ty : Expr) : Option Connection :=
   | some c => if c.goodLemmas.isEmpty then none else some c
   | none => none
 
+/-- `ty` is a pair of types with goodness lemmas, and the product table's scope predicate exists
+(step P2.2, `Cleap.Std.Prod`). -/
+def isGoodPair (env : Environment) (ty : Expr) : Bool :=
+  ty.isAppOfArity `Prod.L 2 && env.contains `Prod.L.SW &&
+    (goodConnection? env ty.appFn!.appArg!).isSome && (goodConnection? env ty.appArg!).isSome
+
+/-- A type whose values get a goodness hypothesis `GoodS Γ x`: a connected type, or a pair of
+them. -/
+def isGoodType (env : Environment) (ty : Expr) : Bool :=
+  (goodConnection? env ty).isSome || isGoodPair env ty
+
+/-- The scope predicate of a scrutinee `x : ty` with `GuardOK` guards: `T.L.SW GuardOK Γ x` for a
+connected type, `Prod.L.SW GuardOK Γ x` for a pair (step P2.2). -/
+def scrutSW (env : Environment) (ty Γ x : Expr) : MetaM Expr := do
+  if isGoodPair env ty then
+    return ← mkAppM `Prod.L.SW #[mkConst ``KicsLean.GuardOK, Γ, x]
+  let some c := goodConnection? env ty
+    | throwError "goodness: scrutinee type `{ty}` has no goodness lemmas"
+  return mkApp3 (mkConst (c.toRef.getPrefix ++ `SW)) (mkConst ``KicsLean.GuardOK) Γ x
+
 /-- `GoodS Γ t`. -/
 def goodSExpr (Γ t : Expr) : MetaM Expr := do
   mkAppOptM ``KicsLean.GoodS #[none, none, none, Γ, t]
@@ -72,7 +92,7 @@ a message for a type outside the scope. -/
 def argGood (env : Environment) (Γ x : Expr) : MetaM (Option Expr) := do
   let ty ← normArgTy (← inferType x)
   if isPlainArg ty then return none
-  if (goodConnection? env ty).isSome then return some (← goodSExpr Γ x)
+  if isGoodType env ty then return some (← goodSExpr Γ x)
   unless ty.isForall do throwError "goodness: type `{ty}` has no goodness lemmas"
   forallTelescopeReducing ty fun as r => do
     let r ← whnf r
@@ -85,7 +105,7 @@ def argGood (env : Environment) (Γ x : Expr) : MetaM (Option Expr) := do
             let a := as[i]
             let aty ← normArgTy (← inferType a)
             if isPlainArg aty then go (i + 1) bs
-            else if (goodConnection? env aty).isSome then
+            else if isGoodType env aty then
               withLocalDeclD (Name.mkSimple s!"ha{i}") (← goodSExpr Γ' a) fun ha =>
                 go (i + 1) (bs.push ha)
             else throwError "goodness: continuation argument type `{aty}` has no goodness lemmas"
@@ -150,6 +170,9 @@ def goodLemmaIdents (env : Environment) (callees : Array Name) : Array Ident := 
     mkCIdent ``KicsLean.OpsGoodS.cons]
   for (_, c) in (connectionExt.getState env).toList do
     out := out ++ c.goodLemmas.map mkCIdent
+  -- The product table's (step P2.2).
+  for n in [`Prod.L.mk_good, `Prod.L.hole_good, `Prod.L.narrow_good] do
+    if env.contains n then out := out.push (mkCIdent n)
   return out ++ callees.map mkCIdent
 
 /-- Distinct identifiers `b0 b1 …` for the first `max` binders of `stmt`: the binders' own
@@ -235,11 +258,8 @@ def goodGroup (units : Array Name) : CommandElabM Unit := do
       unless nCommon < xs.size do throwError "unexpected unit shape"
       let common := xs[:nCommon].toArray
       let scrTy ← whnf (← inferType xs.back!)
-      let some c := goodConnection? env scrTy
-        | throwError "goodness: scrutinee type `{scrTy}` has no goodness lemmas"
-      let swName := c.toRef.getPrefix ++ `SW
       withLocalDeclD `Γ (mkConst ``KicsLean.Scope) fun Γ => withLocalDeclD `x scrTy fun x => do
-        withLocalDeclD `hx (mkApp3 (mkConst swName) (mkConst ``KicsLean.GuardOK) Γ x) fun hx => do
+        withLocalDeclD `hx (← scrutSW env scrTy Γ x) fun hx => do
           withGoodHyps (pre := "hc") env Γ common fun chs => do
             let conj ← gNames.mapM fun g => do
               let gc ← mkConstWithLevelParams g
@@ -267,11 +287,9 @@ def goodGroup (units : Array Name) : CommandElabM Unit := do
         let common := xs[:nCommon].toArray
         let params := xs[nCommon:xs.size - 1].toArray
         let x := xs.back!
-        let some c := goodConnection? env (← whnf (← inferType x))
-          | throwError "goodness: no scope predicate"
-        let swName := c.toRef.getPrefix ++ `SW
+        let scrTy ← whnf (← inferType x)
         withLocalDeclD `Γ (mkConst ``KicsLean.Scope) fun Γ => do
-          withLocalDeclD `hx (mkApp3 (mkConst swName) (mkConst ``KicsLean.GuardOK) Γ x) fun hx => do
+          withLocalDeclD `hx (← scrutSW env scrTy Γ x) fun hx => do
             withGoodHyps (pre := "hc") env Γ common fun chs =>
               withGoodHyps (pre := "hp") env Γ params fun phs => do
               mkForallFVars (common ++ #[Γ, x, hx] ++ chs ++ params ++ phs)
