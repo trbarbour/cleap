@@ -105,15 +105,18 @@ end Rules
 
 /-- **Coverage from completeness.** For a generated number query `P` whose runs are
 `CmpF`-related to `e`: goodness, typing, key consistency and legality at every fuel, and a
-branching bound, give coverage of every observation of `e` at the default schedule. -/
-theorem covered_of_cmpF {S : KicsLean.TypingCtx} {e : Tm [] .nat} (P : KicsLean.Refining N.L)
+branching bound, give coverage of every observation of `e` at the reference schedule with **any**
+closer (step K4, L8): so at the default schedule (`refSchedule intervalCloser`) and at the named
+control `noCloserSchedule`. -/
+theorem covered_of_cmpF {S : KicsLean.TypingCtx} {e : Tm [] .nat}
+    {closer : List KicsLean.Linear.Atom → Option KicsLean.Linear.Comb} (P : KicsLean.Refining N.L)
     (hc : CmpF S [] .nil e fun n => (P.run n KicsLean.Supply.root).toRef) (hS : NatOnly S)
     (hG : ∀ n, KicsLean.Completes.Good (P.run n KicsLean.Supply.root))
     (ht : ∀ n, KicsLean.TermTyping.Typed S (P.run n KicsLean.Supply.root))
     (hK : ∀ n σ, KicsLean.KeyCons (β := N) σ (P.run n KicsLean.Supply.root))
     (hL : ∀ n, KicsLean.LegalS S [] (P.run n KicsLean.Supply.root)) {A : Nat}
     (hA : ∀ n, KicsLean.BBranching S (P.run n KicsLean.Supply.root) A) :
-    Cleap.Bridge.Covered S Cleap.Bridge.defaultSchedule e Cleap.Bridge.scalarView P.run := by
+    Cleap.Bridge.Covered S (KicsLean.refSchedule closer) e Cleap.Bridge.scalarView P.run := by
   intro v hv
   obtain ⟨b, rfl⟩ := Cleap.Source.Total.exists_ofNat hv.1
   obtain ⟨n, σ, hσ, hw, hs⟩ := answersA_completeF (P := fun n s => (P.run n s).toRef) hc hS hv
@@ -125,7 +128,7 @@ theorem covered_of_cmpF {S : KicsLean.TypingCtx} {e : Tm [] .nat} (P : KicsLean.
     rfl
   obtain ⟨d, br, t, hD, hI⟩ := KicsLean.derivation_of_semA_legal (hG n) (ht n) (hK n σ)
     (KicsLean.LegalS.refsLegal (hL n)) hσ hw hs'
-  exact Cleap.Bridge.coversObs_of_derivation (β := N) S (fun _ => none) P hG ht
+  exact Cleap.Bridge.coversObs_of_derivation (β := N) S closer P hG ht
     (fun m _ => hA m) hD hI (by show some _ = some _; rw [Cleap.Bridge.T6Run.enc_ofVal])
 
 /-- `call5`'s body over the hole `[0]`: the bound recursion `b + b`, added to itself. -/
