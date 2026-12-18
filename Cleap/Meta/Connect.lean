@@ -628,8 +628,9 @@ initialize legalLemmasExt : MapExt (Array Name) ← registerMapExt `Cleap.Meta.l
 
 /-- The legality predicate of a connected lifted type `L` (step S5.1, C2): `L.Legal S Γ t`, with
 the reference's rules (`KicsLean/Legal.lean`): choices and holes in scope, a hole with the type
-code of the reference, atom guards with legal references, no binding guard. An inductive of its
-own, so that the generated legality proofs of match sites go by induction on it. -/
+code of the reference, atom guards with legal references, and binding guards in the same scope
+(step S7, X6). An inductive of its own, so that the generated legality proofs of match sites go by
+induction on it. -/
 def legalCommand (L R : Name) (ctors : List (Name × Nat)) : CommandElabM (TSyntax `command) := do
   let P := mkIdent (L ++ `Legal)
   let LT := mkCIdent L
@@ -662,6 +663,9 @@ def legalCommand (L R : Name) (ctors : List (Name × Nat)) : CommandElabM (TSynt
     ← `(Parser.Command.ctor| | $(mkIdent `guard):ident {Γ : KicsLean.Scope} {g : KicsLean.ID}
           {a : KicsLean.LinAtom} {x : $LT} (ha : KicsLean.AtomRefs $S Γ a) (h : $P $S Γ x) :
           $P $S Γ ($(c `guard) g (.atom a) x)),
+    ← `(Parser.Command.ctor| | $(mkIdent `bind):ident {Γ : KicsLean.Scope} {g : KicsLean.ID}
+          {bs : KicsLean.Binds} {x : $LT} (h : $P $S Γ x) :
+          $P $S Γ ($(c `guard) g (.bind bs) x)),
     ← `(Parser.Command.ctor| | $(mkIdent `cut):ident {Γ : KicsLean.Scope} : $P $S Γ $(c `cut))]
   `(command| inductive $P:ident ($S : KicsLean.TypingCtx) : KicsLean.Scope → $LT → Prop where
       $cs:ctor*)
@@ -670,7 +674,7 @@ def legalCommand (L R : Name) (ctors : List (Name × Nat)) : CommandElabM (TSynt
 the type its legality only (K11). -/
 def legalSuffixes : List Name :=
   [`Legal, `instLegalShape, `toRef_legal, `ofRef_legal, `toRef_lg, `ofRef_lg, `hole_lg,
-   `narrow_lg, `instLegalProbe]
+   `narrow_lg, `unify_lg, `instLegalProbe]
 
 /-- The legality lemmas of a connected type (step S5.1, C2, Fable's design): its predicate,
 `LegalShape` instance, `toRef`/`ofRef` both ways, a hole, narrowing, one lemma per constructor in
@@ -700,11 +704,12 @@ def connectLegal (t L : Name) (r : RefShape) (lifted : List (Name × Nat)) :
       | choice hi _ ih => exact .choice (KicsLean.InScope.mono hs hi) fun k a h => ih k a h (hs.cons _)
       | hole hi hc => exact .hole (KicsLean.InScope.mono hs hi) hc
       | guard ha _ ih => exact .guard (ha.mono hs) (ih hs)
+      | bind _ ih => exact .bind (ih hs)
       | _ => constructor <;> (first | assumption | (apply_assumption; assumption))))
     elabCommand (← `(command| instance $(mkIdent (n `instLegalShape)):ident :
         KicsLean.LegalShape $LT :=
       ⟨$(id `Legal), $(id `Legal.weaken), $(mkCIdent (n `Legal.choice)), $(mkCIdent (n `Legal.fail)),
-        $(mkCIdent (n `Legal.cut)), $(mkCIdent (n `Legal.guard))⟩))
+        $(mkCIdent (n `Legal.cut)), $(mkCIdent (n `Legal.guard)), $(mkCIdent (n `Legal.bind))⟩))
     elabCommand (← `(command| theorem $(mkIdent (n `toRef_legal)):ident {S : KicsLean.TypingCtx}
         {Γ : KicsLean.Scope} {t : $LT} (h : $(id `Legal) S Γ t) : $refLegal S Γ ($(id `toRef) t) := by
       induction h <;> simp only [$(id `toRef):ident] <;> constructor <;> assumption))
@@ -742,7 +747,13 @@ def connectLegal (t L : Name) (r : RefShape) (lifted : List (Name × Nat)) :
     elabCommand (← `(command| instance $(mkIdent (n `instLegalProbe)):ident :
         KicsLean.LegalProbe $LT (β := $(mkCIdent t)) :=
       KicsLean.LegalProbe.ofRef $(id `toRef) $(id `ofRef) (fun _ _ => rfl) $(id `toRef_legal)))
-    let mut lemmas : Array Name := #[n `toRef_lg, n `ofRef_lg, n `hole_lg, n `narrow_lg]
+    -- `=:=` (step S7, X6): through the reference's, on the images of the operands.
+    elabCommand (← `(command| theorem $(mkIdent (n `unify_lg)):ident (s : KicsLean.Supply)
+        {S : KicsLean.TypingCtx} {Γ : KicsLean.Scope} {a b : $LT} (ha : KicsLean.LegalS S Γ a)
+        (hb : KicsLean.LegalS S Γ b) :
+        KicsLean.LegalS S Γ (KicsLean.unify s a b : KicsLean.Bool.L) :=
+      $(mkCIdent (r.ref ++ `unify_lg)) s ($(id `toRef_legal) ha) ($(id `toRef_legal) hb)))
+    let mut lemmas : Array Name := #[n `toRef_lg, n `ofRef_lg, n `hole_lg, n `narrow_lg, n `unify_lg]
     for (lc, k) in lifted do
       let short := Name.mkSimple (lc.getString!)
       let as := (List.range k).toArray.map fun j => mkIdent (Name.mkSimple s!"a{j}")

@@ -383,7 +383,7 @@ theorem t11_product : ¬ Compatible SortCounterexample.Γx SortCounterexample.D 
 
 /-! ## Axioms -/
 
-/-- info: audit: 206 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 205 none, 1 propext + Quot.sound; 593 generated proofs, structural, executable, profiles: 201 none, 392 propext + Quot.sound -/
+/-- info: audit: 206 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 205 none, 1 propext + Quot.sound; 604 generated proofs, structural, executable, profiles: 201 none, 403 propext + Quot.sound -/
 #guard_msgs in
 #audit_generated
 /-- info: 'Cleap.Tests.SortedAnswers.t1' does not depend on any axioms -/
