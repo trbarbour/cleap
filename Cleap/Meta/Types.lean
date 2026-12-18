@@ -41,9 +41,12 @@ namespace with no open declarations (`atRoot`), so the plain name is absolute: `
 can't be used, since Lean doesn't resolve it to the type being declared (REPORT-3x). -/
 def rootIdent (n : Name) : Ident := mkIdent n
 
-/-- Runs `x` at the root namespace with no open declarations. -/
+/-- Runs `x` at the root namespace with no open declarations and no section variables: a
+generated declaration named like a user's section variable (`q.R` under `variable {R : …}`)
+would otherwise be rejected (step S5). -/
 def atRoot {α : Type} (x : CommandElabM α) : CommandElabM α :=
-  withScope (fun sc => { sc with currNamespace := .anonymous, openDecls := [] }) x
+  withScope (fun sc =>
+    { sc with currNamespace := .anonymous, openDecls := [], varDecls := #[], varUIds := #[] }) x
 
 /-- A user-facing binder name: macro scopes erased, inaccessible names replaced. -/
 def cleanName (n : Name) (fallback : String) (k : Nat) : Name :=
