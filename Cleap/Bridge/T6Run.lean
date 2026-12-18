@@ -263,7 +263,7 @@ theorem t6_not_covered_20 (slice : Nat) (sch : KicsLean.ISchedule) (j : Nat) {σ
 info: Cleap.Bridge.PairUnifyGen.t6: program Cleap.Bridge.PairUnifyGen.t6.L; typing context: generated (Cleap.Bridge.PairUnifyGen.t6.ctx); reading: joint (`Cleap.Bridge.PairUnifyGen.t6.L` may post an atom)
   certified: Cleap.Bridge.T6Run.t6_certified; evidence by hand: [Cleap.Bridge.T6Run.t6_certified]; generated: [Cleap.Bridge.PairUnifyGen.t6.good, Cleap.Bridge.PairUnifyGen.t6.typed]; kind: an instance of the universal theorem `Cleap.Bridge.Certified.of_good_typed`; axioms: propext + Quot.sound
   covered: Cleap.Bridge.T6Run.t6_covered; specification: supplied: t6pS, viewed by t6View; the reader's term beside it: Source.Tm.free.let_ (Source.Tm.free.let_ (((Source.Tm.var Source.Var.here.there).eq (Source.Tm.var Source.Var.here).succ).guard ((Source.Tm.atom Source.Rel.le [(Int.ofNat 1, Source.Var.here.there)] (Int.negSucc 1)).guard (Source.Tm.var Source.Var.here)))); observations: every observation of the specification (a universal statement); schedule: Cleap.Bridge.defaultSchedule; reading: joint (`Cleap.Bridge.PairUnifyGen.t6.L` may post an atom); evidence by hand: [Cleap.Bridge.T6Run.t6_covered, Cleap.Bridge.T6Joint.t6p_obs, Cleap.Bridge.T6Run.t6_derivation, Cleap.Bridge.instFaithfulNNat, Cleap.Bridge.T6Run.enc_ofVal, Cleap.Bridge.T6Joint.t6_joint_paired, Cleap.Bridge.T6Joint.t6_semA, Cleap.Bridge.T6Run.instDemandBound, Cleap.Bridge.T6Run.t6_keyCons, Cleap.Bridge.T6Run.t6_rootRefs, Cleap.Bridge.T6Run.t6_rootOK, Cleap.Bridge.T6Run.t6_keysOK]; generated: [Cleap.Bridge.PairUnifyGen.t6.R, Cleap.Tests.N.L.instLawfulBProbe, Cleap.Bridge.PairUnifyGen.t6.good, Cleap.Bridge.PairUnifyGen.t6.typed, Cleap.Bridge.PairUnifyGen.t6.bbranching]; kind: a theorem about this query; axioms: propext + Quot.sound
-  certified and covered: derived (`Cleap.Bridge.certified_covered`), not registered
+  certified and covered: derived (`Cleap.Bridge.certified_covered`), for every observation, not registered
 -/
 #guard_msgs in
 #logic_record t6
@@ -271,7 +271,7 @@ info: Cleap.Bridge.PairUnifyGen.t6: program Cleap.Bridge.PairUnifyGen.t6.L; typi
 info: Cleap.Bridge.PairUnifyGen.t6:
   certified: proved by Cleap.Bridge.T6Run.t6_certified (registered)
   covered: proved by Cleap.Bridge.T6Run.t6_covered (registered)
-  certified and covered: derived from both (`Cleap.Bridge.certified_covered`)
+  certified and covered: derived from both (`Cleap.Bridge.certified_covered`), for every observation
 -/
 #guard_msgs in
 #logic_claims t6

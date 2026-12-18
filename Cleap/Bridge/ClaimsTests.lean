@@ -56,7 +56,7 @@ attribute [logic_capability Cleap.Tests.EmptyLog.e12 covered] e12_plain_covered
 info: Cleap.Tests.EmptyLog.e12: program Cleap.Tests.EmptyLog.e12.L; typing context: generated (Cleap.Tests.EmptyLog.e12.ctx); reading: joint (`Cleap.Tests.EmptyLog.e12.L` may post an atom)
   certified: Cleap.Bridge.ClaimsTests.e12_cert; evidence by hand: [Cleap.Bridge.ClaimsTests.e12_cert]; generated: [Cleap.Tests.EmptyLog.e12.good, Cleap.Tests.EmptyLog.e12.typed]; kind: an instance of the universal theorem `Cleap.Bridge.Certified.of_good_typed`; axioms: propext + Quot.sound
   covered: Cleap.Bridge.ClaimsTests.e12_plain_covered; specification: the reader's term `source% Cleap.Tests.EmptyLog.e12` with the registered encoding; observations: the named observations [Val.ofNat 1]; schedule: Cleap.Bridge.defaultSchedule; reading: joint (`Cleap.Tests.EmptyLog.e12.L` may post an atom); evidence by hand: [Cleap.Bridge.ClaimsTests.e12_plain_covered, Cleap.Bridge.instFaithfulNNat, Cleap.Tests.EmptyLog.instDemandBound, Cleap.Tests.EmptyLog.e12_keysOK, Cleap.Tests.EmptyLog.e12_rootOK, Cleap.Bridge.ClaimsTests.σP_wellTyped, Cleap.Bridge.ClaimsTests.e12_sem1, Cleap.Bridge.T6Run.enc_ofVal, Cleap.Tests.EmptyLog.σP_holds]; generated: [Cleap.Tests.EmptyLog.e12.good, Cleap.Tests.EmptyLog.e12.typed, Cleap.Tests.N.L.instLawfulBProbe, Cleap.Tests.EmptyLog.e12.R, Cleap.Tests.EmptyLog.e12.bbranching]; kind: a theorem about this query; axioms: propext + Quot.sound
-  certified and covered: derived (`Cleap.Bridge.certified_covered`), not registered
+  certified and covered: derived (`Cleap.Bridge.certified_coveredOn`), for the named observations [Val.ofNat 1] only, not registered
 -/
 #guard_msgs in
 #logic_record e12
@@ -64,7 +64,7 @@ info: Cleap.Tests.EmptyLog.e12: program Cleap.Tests.EmptyLog.e12.L; typing conte
 info: Cleap.Tests.EmptyLog.e12:
   certified: proved by Cleap.Bridge.ClaimsTests.e12_cert (registered)
   covered: proved by Cleap.Bridge.ClaimsTests.e12_plain_covered (registered)
-  certified and covered: derived from both (`Cleap.Bridge.certified_covered`)
+  certified and covered: derived from both (`Cleap.Bridge.certified_coveredOn`), for the named observations [Val.ofNat 1] only
 -/
 #guard_msgs in
 #logic_claims e12

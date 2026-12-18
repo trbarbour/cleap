@@ -223,6 +223,15 @@ theorem certified_covered {a : Ty} {S : TypingCtx} {sch : ISchedule} {e : Tm [] 
   let ⟨σ, h, _⟩ := hv v ho slice
   ⟨⟨σ, h⟩, hc⟩
 
+/-- **The combined claim for a named list** (N6, N3): only for the listed observations. -/
+theorem certified_coveredOn {a : Ty} {S : TypingCtx} {sch : ISchedule} {e : Tm [] a}
+    {view : Valuation → β → Option (Val a)} {P : Program α} {L : List (Val a)}
+    (hc : Certified S P) (hv : CoveredOn S sch e view P L) {v : Val a} (hm : v ∈ L)
+    (ho : Obs e v) (slice : Nat) :
+    (∃ σ, RoundsCover S slice sch P σ (fun b => view σ b = some v)) ∧ Certified S P :=
+  let ⟨σ, h, _⟩ := hv v hm ho slice
+  ⟨⟨σ, h⟩, hc⟩
+
 end Claims
 
 section Discharge

@@ -428,6 +428,8 @@ structure ClaimInfo where
   schedule : Name := .anonymous
   /-- For coverage: whether the specification was supplied (N4). -/
   supplied : Bool := false
+  /-- For coverage: every observation (`Covered`), not a named list (`CoveredOn`). -/
+  universal : Bool := true
   deriving Inhabited
 
 /-- The record of each registered claim (`q ++ cap ↦ info`). -/
@@ -539,18 +541,33 @@ def registerCoverage (thm q : Name) : MetaM Unit := do
   let sched ← statedSchedule q
   unless ← isDefEq sch (mkConst sched) do
     throwError "logic: `{thm}` states coverage at the schedule{indentExpr sch}\nbut `{q}`'s stated schedule is `{sched}` (N2: the default `Cleap.Bridge.defaultSchedule`, or one declared with `@[logic_schedule {q}]`)"
+  -- The whole statement, rebuilt with the query's own instances (Codex on PR 134): only the
+  -- specification, its view and the list of observations come from the theorem.
+  let expected ← match scopeList? with
+    | none => mkAppM `Cleap.Bridge.Covered #[mkConst ctx, mkConst sched, e, view, P]
+    | some L => mkAppM `Cleap.Bridge.CoveredOn #[mkConst ctx, mkConst sched, e, view, P, L]
+  unless ← isDefEq ty expected do
+    throwError "logic: `{thm}` states coverage with other instances than `{q}`'s program uses; expected{indentExpr expected}"
   -- The specification (N4): the reader's term and the registered encoding, else supplied for an
   -- observation of several values.
   let reader ← readerTerm? q
-  let scalarOk ← match reader with
-    | .ok (er, _) =>
+  -- The checked encoding's instance and the reader's instances are evidence too (R4 of
+  -- doc/TASK-B1.md; Codex on PR 134): the view may unfold to the encoding without naming them.
+  let scalar? : Option (Array Name) ← match reader with
+    | .ok (er, choices) =>
       (do
         let β := args[1]!
         let (inst, a') ← faithfulOf β
-        pure ((← isDefEq a a') && (← isDefEq e er) &&
-          (← isDefEq view (← mkAppOptM `Cleap.Bridge.scalarView #[β, a', inst]))))
-      <|> pure false
-    | .error _ => pure false
+        if (← isDefEq a a') && (← isDefEq e er) &&
+            (← isDefEq view (← mkAppOptM `Cleap.Bridge.scalarView #[β, a', inst])) then
+          let mut ev ← instanceConsts "faithful encoding's instance" inst
+          for n in choices do
+            unless ev.contains n do ev := ev.push n
+          pure (some ev)
+        else pure none)
+      <|> pure none
+    | .error _ => pure none
+  let scalarOk := scalar?.isSome
   let several ← isSeveral a
   let readerText : String ← match reader with
     | .ok (er, _) => pure ((← ppExpr er).pretty 100000)
@@ -566,12 +583,16 @@ def registerCoverage (thm q : Name) : MetaM Unit := do
     | none => pure "every observation of the specification (a universal statement)"
     | some L => pure s!"the named observations {(← ppExpr L).pretty 100000}"
   let (hand, gen) ← claimEvidence thm q
+  let mut hand := hand
+  for n in scalar?.getD #[] do
+    unless hand.contains n || gen.contains n do hand := hand.push n
   let kind ← evidenceKind thm
   let key := Capability.covered.key q
   modifyEnv fun env => capabilityExt.addEntry env (key, thm)
   modifyEnv fun env => registrationExt.addEntry env (key, { statement := ty, evidence := hand ++ gen })
   modifyEnv fun env => claimExt.addEntry env (key,
-    { generated := gen, byHand := hand, kind, spec, scope, schedule := sched, supplied })
+    { generated := gen, byHand := hand, kind, spec, scope, schedule := sched, supplied,
+      universal := scopeList?.isNone })
 
 /-- Checks that `thm` proves the capability `c` of `q`, and registers it (K2). -/
 def registerCapability (thm q : Name) (c : Capability) : MetaM Unit := do
@@ -862,7 +883,13 @@ elab "#logic_record " id:ident : command => do
   let both := (findIn capabilityExt env (Capability.certified.key q)).isSome &&
     (findIn capabilityExt env (Capability.covered.key q)).isSome
   let combined := if both then
-      "\n  certified and covered: derived (`Cleap.Bridge.certified_covered`), not registered"
+      match findIn claimExt env (Capability.covered.key q) with
+      | some ci =>
+        if ci.universal then
+          "\n  certified and covered: derived (`Cleap.Bridge.certified_covered`), for every observation, not registered"
+        else
+          s!"\n  certified and covered: derived (`Cleap.Bridge.certified_coveredOn`), for {ci.scope} only, not registered"
+      | none => ""
     else ""
   logInfo m!"{q}: program {l}; typing context: {origin}; reading: {readingText env q}{String.join lines}{combined}"
 
@@ -912,8 +939,13 @@ elab "#logic_claims " id:ident : command => do
   let l ← liftTermElabM <| realizeGlobalConstNoOverloadWithInfo (mkIdentFrom id (id.getId ++ `L))
   let q := l.getPrefix
   let (cert, cov) ← liftTermElabM do pure (← certifiedOutcome q, ← coveredOutcome q)
+  let env ← getEnv
   let comb := if cert.isProved && cov.isProved then
-      "derived from both (`Cleap.Bridge.certified_covered`)"
+      match findIn claimExt env (Capability.covered.key q) with
+      | some ci =>
+        if ci.universal then "derived from both (`Cleap.Bridge.certified_covered`), for every observation"
+        else s!"derived from both (`Cleap.Bridge.certified_coveredOn`), for {ci.scope} only"
+      | none => "derived from both (`Cleap.Bridge.certified_covered`)"
     else "not derived: needs both claims"
   logInfo m!"{q}:\n  certified: {cert.render}\n  covered: {cov.render}\n  certified and covered: {comb}"
 

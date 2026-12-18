@@ -51,6 +51,8 @@
 **F5. What the evidence walk lists (N5, D32).** The walk starts at the registered theorem and descends through the hand theorems of its own module and of the query's module. It stops at the library (`KicsLean`, `Cleap.Source`, `Cleap.Meta`, `Cleap.Std`, `Cleap.Prelude*`, the bridge's statements) and at generated declarations.
 - It lists theorems and instances by hand, and generated theorems and the bundle `q.R`.
 - It leaves out definitions, such as `t6pS` and `t6View`: they are part of the statement.
+- For the reader's specification it adds the whole checked `Faithful` instance and the reader's instances, as `source` does, since the view may unfold to the encoding without naming them.
+- Registration rebuilds the whole coverage statement with the query's own instances and compares it with the theorem's. Only the specification, its view and the list of observations are read off the theorem.
 - The axiom profile covers the whole proof regardless.
 - The cut at "own module" is a presentation choice. A hand theorem from another module (`t6_joint_paired`) is listed but not walked.
 - **Open:** whether the record should list the full closure. For `t6` it would be several dozen bridge lemmas.
@@ -59,7 +61,7 @@
 
 **F7. One statement, both modes of stopping (N2).** N2 says "or, with stopping". `CoversObs` is the conjunction of the rounds form (stopping off: every late round) and the stopping form, under one valuation. `coversObs_of_derivation` gives both from one derivation. The rounds form implies the stream form with stopping off (`searchIStages_of_round`). The stopping form needs goodness and typing at every fuel (REPORT-U1 F4), which the route has anyway.
 
-**F8. The combined claim is a conjunction, and its two valuations differ (N6, D41).** `certified_covered` is the conjunction, for one observation, of a covering valuation and certification of every displayed witness. Each displayed witness has its own certifying valuation, and for `t6` it differs from the covering one: the candidate's model is `[1, 0, 0]` while it covers `(2, 1)`. The record shows the combined claim as derived when both claims are registered, and `#logic_claims` derives it from the outcomes.
+**F8. The combined claim is a conjunction, and its two valuations differ (N6, D41).** `certified_covered` is the conjunction, for one observation, of a covering valuation and certification of every displayed witness. For a named list (`CoveredOn`) it is `certified_coveredOn`, and the record says that it holds for the listed observations only (`e12`: `[1]`). Each displayed witness has its own certifying valuation, and for `t6` it differs from the covering one: the candidate's model is `[1, 0, 0]` while it covers `(2, 1)`. The record shows the combined claim as derived when both claims are registered, and `#logic_claims` derives it from the outcomes.
 
 **F9. B3.4: there was a latent defect in the old constructor (N8).** `fixedTypedStmt` chose its arity by counting binders. For a declaration with parameters it built `q.L n` with arguments missing. Registration built its own statement from the program, which a parameterised declaration doesn't have. Now:
 - `fixedTypedStmt` reads fuel and supply, or fuel alone, as `programOf` does, and refuses anything else.
