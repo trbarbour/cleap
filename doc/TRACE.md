@@ -1452,7 +1452,7 @@ Confirmed by reading: the name check that stops a second claim request; the erro
 | D34 Plain unary recursion | L16 | Refused; the client adds a parameter (read) | V7.3, V7.4: a fixed environment of zero or one parameters; a second client |
 | Q24 The search off unconditional instantiation | L14, L17 | `BranchTerm`, `LawfulAlts` and the statements take `Completes` (read) | P6.0 to P6.4: census, bound law, branch interface, statements and generator together, a generic client |
 | D42 One owner module | L16 | Instances in a second module, imported at the root | P6.5 |
-| Q24 A source theorem for a pair result | L14, L15, L17 | Three programs at one round (P5) | P7.1 to P7.4: a compositional encoding; `SourceLevel` against typed answers; a generated query |
+| Q24 A source theorem for a pair result | L14, L15, L17 | Three programs at one round (P5); `Ctors` has no pair case, so no encoding instance for a pair can exist (read, after Codex's review of this round) | P7.1 to P7.4: `Ctors` and `Preserves` extended; a compositional encoding; `SourceLevel` against typed answers; a generated query |
 | Q27 A number field of a pair under a constraint | L14, L17 | `completion_misses` and the admission table (run here) | S8.1 to S8.3: one valuation from the checked model; alias; contradiction |
 | Q27 A projection of an unopened pair | L14, L17 | Refused (run here) | S8.4: admission by type with a live parent, beside the present one |
 | D32 A library with no example in scope | L13, L16, L22 | Fifteen modules, four registrations (pinned by V5) | E3, after B6, V7 and P6 |
