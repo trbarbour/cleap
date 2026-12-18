@@ -76,12 +76,11 @@ theorem pruneInv_le : ∀ (kids : List Branch) (ss : List Nat),
     simp only [pruneInv, prune]
     split <;> (simp only; omega)
 
-variable {α : Type} [NonDet α] [Normalize α] {β : Type} [Semantics α β] [Agrees α β]
-  [Completes α β] [TermTyping α β] [BranchTerm α β] (t : α)
+variable {α : Type} [NonDet α] [Normalize α] {β : Type} [Semantics α β] [Simulates α β] [TermTyping α β] [BranchTerm α β] (t : α)
 
 /-- `pvisit` with a ghost counter of invocations. -/
 def pvisitI (n : Branch × Nat) (r : PResult α × Nat) : List (Branch × Nat) × (PResult α × Nat) :=
-  let kids := bchildren S n.1 (BranchTerm.bprobe n.1 t)
+  let kids := bchildren S n.1 (BranchProbe.bprobe n.1 t)
   let q := pvisit S solver slice t n r.1
   (q.1, (q.2, r.2 + pruneInv S slice kids (split n.2 kids.length)))
 
@@ -101,10 +100,10 @@ theorem gbfs_inv_le (k : Nat) (F B : List (Branch × Nat)) (r : PResult α × Na
     (fun r : PResult α × Nat => r.2 ≤ r.1.calls)
     (fun n r _ hr => by
       refine ⟨?_, fun _ _ => trivial⟩
-      have hp := pruneInv_le S solver slice (bchildren S n.1 (BranchTerm.bprobe n.1 t))
-        (split n.2 (bchildren S n.1 (BranchTerm.bprobe n.1 t)).length)
-      have hpc : (precord S n r.1 (BranchTerm.bprobe n.1 t)).calls = r.1.calls := by
-        unfold precord; cases BranchTerm.bprobe n.1 t <;> rfl
+      have hp := pruneInv_le S solver slice (bchildren S n.1 (BranchProbe.bprobe n.1 t))
+        (split n.2 (bchildren S n.1 (BranchProbe.bprobe n.1 t)).length)
+      have hpc : (precord S n r.1 (BranchProbe.bprobe n.1 t)).calls = r.1.calls := by
+        unfold precord; cases BranchProbe.bprobe n.1 t <;> rfl
       show r.2 + _ ≤ (precord S n r.1 _).calls + _
       rw [hpc]; omega)
     (fun r hr => hr) k F B r (fun _ _ => trivial) h

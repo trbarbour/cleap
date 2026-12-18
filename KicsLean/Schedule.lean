@@ -112,7 +112,7 @@ theorem schedule_threshold (A d slice n₀ : Nat) (Γ : List Atom) (ρ : Nat →
 
 section Schedule
 
-variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β] [Completes α β]
+variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Simulates α β]
   [TermTyping α β] [BranchTerm α β] (S : TypingCtx)
 
 /-- **W1, the schedule eventually witnesses.** For a joint derivation of depth `d` under

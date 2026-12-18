@@ -170,7 +170,7 @@ run_meta do
   let some cov := recordIn registrationExt env (coveredKey q false 0 `Cleap.Bridge.defaultSchedule) | throwError "no covered"
   let s := src.statement.consumeMData
   let c := cov.statement.consumeMData
-  let same ← isDefEq s.getAppArgs[5]! c.getAppArgs[12]!
+  let same ← isDefEq s.getAppArgs[5]! c.getAppArgs[claimArg 3]!
   logInfo m!"source: {s.getAppFn}; covered: {c.getAppFn}; same specification: {same}"
 
 end W6

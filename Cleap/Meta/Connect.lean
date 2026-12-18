@@ -568,7 +568,7 @@ def connectAlts (L : Name) (r : RefShape) (lifted : List (Name × Nat)) :
       induction h <;> simp only [$(id `ofRef):ident] <;> constructor <;> assumption))
     elabCommand (← `(command| instance $(mkIdent (n `instLawfulAlts)):ident :
         KicsLean.LawfulAlts $LT :=
-      ⟨@fun _ b _ _ _ h hp => KicsLean.LawfulAlts.need_le_map (β := $VT) b ($(id `toRef_aw) h)
+      ⟨@fun _ b _ _ _ h hp => KicsLean.LawfulAlts.need_le_map b ($(id `toRef_aw) h)
         $(id `ofRef) hp⟩))
     elabCommand (← `(command| theorem $(mkIdent (n `unify_aw)):ident (s : KicsLean.Supply)
         {A : Nat} {a b : $LT} (ha : KicsLean.AltShape.AW A a) (hb : KicsLean.AltShape.AW A b) :
@@ -587,10 +587,10 @@ def connectAlts (L : Name) (r : RefShape) (lifted : List (Name × Nat)) :
         KicsLean.LawfulBProbe $LT := ⟨fun b {t t'} h => by
       rcases KicsLean.LawfulBProbe.bprobe_approx (α := $RT) (β := $VT) b ($(id `toRef_mono) h)
         with hc | he
-      · left; show (KicsLean.BranchTerm.bprobe b ($(id `toRef) t)).map _ = _; rw [hc]; rfl
+      · left; show (KicsLean.BranchProbe.bprobe b ($(id `toRef) t)).map _ = _; rw [hc]; rfl
       · right
-        show (KicsLean.BranchTerm.bprobe b ($(id `toRef) t')).map _ =
-          (KicsLean.BranchTerm.bprobe b ($(id `toRef) t)).map _
+        show (KicsLean.BranchProbe.bprobe b ($(id `toRef) t')).map _ =
+          (KicsLean.BranchProbe.bprobe b ($(id `toRef) t)).map _
         rw [he]⟩))
     let mut lemmas : Array Name := #[n `toRef_aw, n `ofRef_aw, n `unify_aw, n `hole_aw,
       n `narrow_aw]
@@ -928,6 +928,10 @@ def connectType (t : Name) (r : RefShape) (ctors : List (Name × Nat)) : Command
   elabCommand (← `(command| instance $(mkIdent (n `instTermTyping)):ident :
       KicsLean.TermTyping $LT $TT :=
     KicsLean.Transport.termTyping $(id `refIso) $(id `valIso) $(id `refHom)))
+  -- Scoped simulation (step P6, J1): the branch search's assumption, by transport.
+  elabCommand (← `(command| instance $(mkIdent (n `instSimulates)):ident :
+      KicsLean.Simulates $LT $TT :=
+    KicsLean.Transport.simulates $(id `refIso) $(id `valIso) $(id `refHom)))
   elabCommand (← `(command| instance $(mkIdent (n `instBranchTerm)):ident :
       KicsLean.BranchTerm $LT $TT :=
     KicsLean.Transport.branchTerm $(id `refIso) $(id `valIso) $(id `refHom)))
@@ -1025,7 +1029,7 @@ def connectType (t : Name) (r : RefShape) (ctors : List (Name × Nat)) : Command
   recordGeneratedProofs (#[`ofRef_toRef, `toRef_ofRef, `ofVal_toVal, `toVal_ofVal, `refIso,
     `valIso, `instAgrees, `instCompletes, `instLawfulProbe, `narrow_eq, `toRef_narrow,
     `instMonoTarget, `embed_toRef, `instApproxRefl, `instKnownMono, `instMonoSem, `refHom,
-    `instTermTyping, `instBranchTerm, `instLawfulJoint].map n ++ monoLemmas)
+    `instTermTyping, `instSimulates, `instBranchTerm, `instLawfulJoint].map n ++ monoLemmas)
   modifyEnv fun env => connectionExt.addEntry env (t, {
     ref := r.ref, val := r.val, toRef := n `toRef, ofRef := n `ofRef, refIso := n `refIso,
     valIso := n `valIso, approx := n `Approx, monoLemmas, goodLemmas, typedLemmas })
@@ -1037,7 +1041,7 @@ def connectionSuffixes : List Name :=
    `instAgrees, `instCompletes, `instLawfulProbe, `narrow_eq, `toRef_narrow, `Approx,
    `approx_refl, `toRef_mono, `ofRef_mono, `instMonoTarget, `narrow_mono, `unify_mono,
    `instKnown, `instEmbed, `embed_toRef, `instApproxRefl, `instKnownMono, `instMonoSem, `refHom,
-   `instTermTyping, `instBranchTerm, `instJointSem, `instLawfulJoint]
+   `instTermTyping, `instSimulates, `instBranchTerm, `instJointSem, `instLawfulJoint]
 
 
 /-! ## Search without proofs: a generated `Normalize` for unconnected types (TASK-3i I6)
@@ -1188,16 +1192,29 @@ def connectGroup (t : Name) : CommandElabM Unit := do
         !probeSuffixes.any (fun s => env.contains (L ++ s)) then
       probeType g
 
-/-! ## The owner of the product lift (step P2.1)
+/-! ## The owner of the product lift (step P2.1, step P6.5)
 
 `Prod` is defined in Lean's core, so its lift has no natural home beside its definition. One
-module owns it, `Cleap.Std.Prod`, with its typing table as ordinary source (doc/TASK-P2.md O1).
-`deriving Lifted` for `Prod` anywhere else is refused, naming the owner (O2): two independent
+owner has it: the public module `Cleap.Std.Prod`, which exports the lift with its typing table
+(`Cleap.Std.ProdCore`, internal, where it is derived) and the owner's instances
+(`Cleap.Std.ProdInst`) together (doc/TASK-P2.md O1; doc/TASK-P6.md J8). `deriving Lifted` for
+`Prod` anywhere but the deriving module is refused, naming the public module (O2): two independent
 derivations could not then meet at an import, where Lean reports only a bare clash of
 declarations ("environment already contains 'Prod.L.ctorElimType'", pinned in P2.0). -/
 
-/-- Types whose lift one library module owns: the type and its owner. -/
-def liftOwners : List (Name × Name) := [(``Prod, `Cleap.Std.Prod)]
+/-- The owner of a type's lift: the public module clients import, the module that derives the
+lift, and every module of the owner (the lift, its table and its instances). -/
+structure LiftOwner where
+  type : Name
+  publicModule : Name
+  derivingModule : Name
+  modules : List Name
+
+/-- Types whose lift one library owner has (step P2.1; public and internal modules, step P6.5). -/
+def liftOwners : List LiftOwner :=
+  [{ type := ``Prod, publicModule := `Cleap.Std.Prod, derivingModule := `Cleap.Std.ProdCore,
+     modules := [`Cleap.Std.Prod, `Cleap.Std.ProdCore, `Cleap.Std.ProdJoint, `Cleap.Std.ProdStep,
+       `Cleap.Std.ProdModel, `Cleap.Std.ProdInst] }]
 
 /-- The module of the environment that declares `n`, if imported. -/
 def moduleOf? (env : Environment) (n : Name) : Option Name :=
@@ -1205,16 +1222,16 @@ def moduleOf? (env : Environment) (n : Name) : Option Name :=
 
 /-- Refuses `deriving Lifted` for an owned type outside its owner (O2). -/
 def checkLiftOwner (t : Name) : CommandElabM Unit := do
-  let some (_, owner) := liftOwners.find? (·.1 == t) | return
+  let some o := liftOwners.find? (·.type == t) | return
   let env ← getEnv
   let L := liftedTypeName t
   if env.contains L then
     let whence := match moduleOf? env L with
       | some m => m!"module `{m}`"
       | none => m!"this module"
-    throwError "logic: `{t}` is already lifted: `{L}` comes from {whence}; its lift has one owner, `{owner}`, which every client imports instead of deriving it again (doc/TASK-P2.md O2)"
-  unless env.mainModule == owner do
-    throwError "logic: `{t}` is lifted only by its owner `{owner}`: import it instead of deriving `{L}` here; two modules that each derived it could not be imported together (doc/TASK-P2.md O2)"
+    throwError "logic: `{t}` is already lifted: `{L}` comes from {whence}; its lift has one owner, `{o.publicModule}`, which every client imports instead of deriving it again (doc/TASK-P2.md O2)"
+  unless env.mainModule == o.derivingModule do
+    throwError "logic: `{t}` is lifted only by its owner `{o.publicModule}`: import it instead of deriving `{L}` here; two modules that each derived it could not be imported together (doc/TASK-P2.md O2)"
 
 /-- The names the product table declares that the walker uses (`Cleap.Std.Prod`). -/
 def prodTableLemmas : List Name :=

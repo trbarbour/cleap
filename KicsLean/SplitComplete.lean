@@ -18,12 +18,13 @@ So the interface is split by what each half needs.
   (`hole_good`), (b) what a hole means (`sem_hole`, the decoder at the hole's term) and (c) that
   a hole whose term decodes probes to a value (`hole_complete`, P4's `HoleComplete`). Nothing
   here mentions a context or a type code.
-* **W2, `TypedInstance`: the typed half.** For a context `Γ`, a compatible well-scoped map and a
-  typed term whose probe is a value: an instance under the specified model `smodel Γ D`.
-* **W3: one interface for every type.** `TypedInstance` has one instance, from `TermTyping`
-  (step R2's Z12): the typed half asks nothing a type with `TermTyping` doesn't already give.
-  Scalars keep `Completes` and its untyped `has_instance`; where the premises of both hold, the
-  typed instance has the untyped conclusion's shape (`TypedInstance.untyped`).
+* **W2, the typed half.** For a context `Γ`, a compatible well-scoped map and a typed term whose
+  probe is a value: an instance under the specified model `smodel Γ D` (`wellTyped_instance`).
+* **W3: one interface for every type.** The typed half asks nothing a type with `TermTyping`
+  doesn't already give (step R2's Z12), so since step P6 it is a lemma, not a class (step P5's
+  `TypedInstance` and its one instance are retired, doc/TASK-P6.md J7). Scalars keep `Completes`
+  and its untyped `has_instance`; where the premises of both hold, the typed existence has the
+  untyped conclusion's shape (`wellTyped_instance_untyped`).
 
 **The search (W4).** `searchAt_wellScoped_sim` (W3 of step 2c from `Simulates`),
 `searchAt_typed_sound` (S3 with S2 for a typed program: every answer's instance under the joint
@@ -128,32 +129,30 @@ instance : Simulates Bool.L Bool where
 
 /-! ## W2: the typed half -/
 
-/-- **W2.** The typed obligation: a typed term whose probe under a compatible well-scoped map is
-a value has an instance under the joint model `smodel Γ D` (which is coherent, satisfies the map
-and is well-typed, `smodel_spec`). -/
-class TypedInstance (α : Type) (β : outParam Type) [NonDet α] [Normalize α] [Semantics α β]
-    [TermTyping α β] : Prop where
-  has_instance : ∀ {Γ : TypingCtx} {D : DecisionMap} {t a : α}, D.WellScoped → Compatible Γ D →
-    TermTyping.Typed Γ t → Normalize.probe D t = .value a → ∃ v, Instance (smodel Γ D) a v
+/-- **W2, the typed existence of an instance (a lemma since step P6, J7).** A typed term whose
+probe under a compatible well-scoped map is a value has an instance under the joint model
+`smodel Γ D` (which is coherent, satisfies the map and is well-typed, `smodel_spec`). It holds
+for every type with `TermTyping` (step R2's Z12, `wellTyped_has_instance`): the scalars, the
+reference `Pair.L`, the owner's pair, and any type whose typing is given. Step P5 stated it as
+a class, `TypedInstance`, with this one instance; the class asked nothing that `TermTyping`
+doesn't give, so step P6 retired it (doc/TASK-P6.md J7). -/
+theorem wellTyped_instance {α β : Type} [NonDet α] [Normalize α] [Semantics α β]
+    [TermTyping α β] {Γ : TypingCtx} {D : DecisionMap} {t a : α} (hD : D.WellScoped)
+    (hC : Compatible Γ D) (ht : TermTyping.Typed Γ t) (h : Normalize.probe D t = .value a) :
+    ∃ v, Instance (smodel Γ D) a v :=
+  let ⟨v, _, _, hv⟩ := wellTyped_has_instance hD hC ht h
+  ⟨v, hv⟩
 
-/-- **W3.** Every type with `TermTyping` meets the typed obligation (step R2's Z12): the scalars,
-the reference `Pair.L`, and any type whose typing is given. -/
-instance TypedInstance.ofTermTyping {α β : Type} [NonDet α] [Normalize α] [Semantics α β]
-    [TermTyping α β] : TypedInstance α β :=
-  ⟨fun hD hC ht h =>
-    let ⟨v, _, _, hv⟩ := wellTyped_has_instance hD hC ht h
-    ⟨v, hv⟩⟩
-
-/-- **G2, agreement with the untyped form.** Where the typed premises hold, the typed obligation
+/-- **G2, agreement with the untyped form.** Where the typed premises hold, the typed existence
 gives the conclusion of `Completes.has_instance`: a coherent valuation that satisfies the map, and
-an instance under it, here a well-typed one. -/
-theorem TypedInstance.untyped {α β : Type} [NonDet α] [Normalize α] [Semantics α β]
-    [TermTyping α β] [TypedInstance α β] {Γ : TypingCtx} {D : DecisionMap} {t a : α}
+an instance under it, here a well-typed one. (Step P5's `TypedInstance.untyped`.) -/
+theorem wellTyped_instance_untyped {α β : Type} [NonDet α] [Normalize α] [Semantics α β]
+    [TermTyping α β] {Γ : TypingCtx} {D : DecisionMap} {t a : α}
     (hD : D.WellScoped) (hC : Compatible Γ D) (ht : TermTyping.Typed Γ t)
     (h : Normalize.probe D t = .value a) :
     ∃ (σ : Valuation) (v : β), Coherent σ ∧ (σ ⊨ D) ∧ WellTypedValuation Γ σ ∧ Instance σ a v :=
   let ⟨hc, hs, hσ⟩ := smodel_spec hD hC
-  let ⟨v, hv⟩ := TypedInstance.has_instance hD hC ht h
+  let ⟨v, hv⟩ := wellTyped_instance hD hC ht h
   ⟨smodel Γ D, v, hc, hs, hσ, hv⟩
 
 /-- **G2, scalars: both forms.** For a typed, good number term under a compatible well-scoped map,
@@ -164,7 +163,7 @@ theorem N.L.both_forms {Γ : TypingCtx} {D : DecisionMap} {t a : N.L} (hD : D.We
     (h : Normalize.probe D t = .value a) :
     (∃ (σ : Valuation) (v : Nat), Coherent σ ∧ (σ ⊨ D) ∧ Instance σ a v) ∧
     ∃ v, Instance (smodel Γ D) a v :=
-  ⟨Completes.has_instance hg hD h, TypedInstance.has_instance hD hC ht h⟩
+  ⟨Completes.has_instance hg hD h, wellTyped_instance hD hC ht h⟩
 
 /-- **G2, scalars: both forms**, for bits. -/
 theorem Bool.L.both_forms {Γ : TypingCtx} {D : DecisionMap} {t a : Bool.L} (hD : D.WellScoped)
@@ -172,7 +171,7 @@ theorem Bool.L.both_forms {Γ : TypingCtx} {D : DecisionMap} {t a : Bool.L} (hD 
     (h : Normalize.probe D t = .value a) :
     (∃ (σ : Valuation) (v : Bool), Coherent σ ∧ (σ ⊨ D) ∧ Instance σ a v) ∧
     ∃ v, Instance (smodel Γ D) a v :=
-  ⟨Completes.has_instance hg hD h, TypedInstance.has_instance hD hC ht h⟩
+  ⟨Completes.has_instance hg hD h, wellTyped_instance hD hC ht h⟩
 
 /-! ## The search over the split interface (W4) -/
 
@@ -266,7 +265,7 @@ theorem searchAt_typed_sound {Γ : TypingCtx} (P : Program α) (n budget : Nat)
   have hws := searchAt_wellScoped_sim P n budget hG a ha
   have hC := searchAt_compatible P n budget ht a ha
   obtain ⟨hc, hs, hσ⟩ := smodel_spec hws hC
-  obtain ⟨v, hv⟩ := TypedInstance.has_instance hws hC ht (searchAt_probe P n budget a ha)
+  obtain ⟨v, hv⟩ := wellTyped_instance hws hC ht (searchAt_probe P n budget a ha)
   have hP := searchAt_agree P n budget hG a ha _ v hc hs hv
   exact ⟨hws, hC, v, hc, hσ, hs, hv, hP, n, _, hc, hσ, hP⟩
 
@@ -276,8 +275,8 @@ end KicsLean
 
 /-! ## Axiom pins -/
 
-/-- info: 'KicsLean.TypedInstance.untyped' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms KicsLean.TypedInstance.untyped
+/-- info: 'KicsLean.wellTyped_instance_untyped' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms KicsLean.wellTyped_instance_untyped
 /-- info: 'KicsLean.N.L.both_forms' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms KicsLean.N.L.both_forms
 /-- info: 'KicsLean.searchAt_wellScoped_sim' depends on axioms: [propext, Quot.sound] -/

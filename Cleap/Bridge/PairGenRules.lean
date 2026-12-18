@@ -317,7 +317,7 @@ candidate of every round, at every fee slice and schedule, that holds under a co
 an instance `w`, has `w = ofVal m` for an observation `m` of `e`. No table. -/
 theorem sound_of_snd {S : KicsLean.TypingCtx} {e : Tm [] .nat} (P : KicsLean.Refining N.L)
     (hs : ∀ n σ, Coherent σ → Snd σ .nil e (P.run n KicsLean.Supply.root).toRef)
-    (hG : ∀ n, KicsLean.Completes.Good (P.run n KicsLean.Supply.root))
+    (hG : ∀ n, KicsLean.Simulates.Good [] (P.run n KicsLean.Supply.root))
     (ht : ∀ n, KicsLean.TermTyping.Typed S (P.run n KicsLean.Supply.root))
     (slice : Nat) (sch : KicsLean.ISchedule) (j : Nat) {σ : Valuation} (hσ : Coherent σ)
     {c : KicsLean.Candidate N.L} (hc : c ∈ (roundI S slice sch P.run j).candidates)

@@ -71,7 +71,7 @@ def witnessedAtI {α : Type} (j n : Nat) (cs : List (Candidate α)) : List (Nat 
 
 section Indexed
 
-variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β] [Completes α β]
+variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Simulates α β]
   [TermTyping α β] [BranchTerm α β] (S : TypingCtx) (slice : Nat)
 
 /-- The round of index `j`. -/
@@ -211,7 +211,7 @@ theorem searchIStages_witness (sch : ISchedule) (stop : Bool) (P : Program α) :
 /-- **Presence**, indexed: every witness of a run from the start is an answer of the program at
 its round's fuel. -/
 theorem searchIStages_present (sch : ISchedule) (stop : Bool) (P : Program α)
-    (hG : ∀ n, Completes.Good (P n Supply.root)) (ht : ∀ n, TermTyping.Typed S (P n Supply.root))
+    (hG : ∀ n, Simulates.Good [] (P n Supply.root)) (ht : ∀ n, TermTyping.Typed S (P n Supply.root))
     (js : List Nat) {j n : Nat} {c : Candidate α}
     (h : (j, n, c) ∈ (searchIStages S slice sch stop P js IRounds.start).witnesses) :
     ∃ (σ : Valuation) (v : β), c.answer.branch.Holds S σ ∧ Instance σ c.answer.value v ∧
@@ -297,8 +297,7 @@ theorem leafLabel_unbuilt (S : TypingCtx) (solver : List Atom → Verdict) (cred
 
 section Run
 
-variable {α β : Type} [NonDet α] [Normalize α] [ApproxOrder α] [Semantics α β] [Agrees α β]
-  [Completes α β] [TermTyping α β] [BranchTerm α β] [LawfulBProbe α] (S : TypingCtx)
+variable {α β : Type} [NonDet α] [Normalize α] [ApproxOrder α] [Semantics α β] [Simulates α β] [TermTyping α β] [BranchTerm α β] [LawfulBProbe α] (S : TypingCtx)
 
 omit [ApproxOrder α] [LawfulBProbe α] in
 theorem JPath.valid_end {t : α} {σ : Valuation} {b b' : Branch} {d : Nat}
@@ -354,7 +353,7 @@ some round from `J` on, or ended at an exhaustive round whose candidates, all wi
 derivation's solution: every instance `w` of its value under its valuation. Neither the same
 model nor a round that never ran is promised. -/
 theorem run_stream_stop (closer : List Atom → Option Comb) (slice : Nat) (P : Refining α)
-    (hG : ∀ n, Completes.Good (P.run n Supply.root))
+    (hG : ∀ n, Simulates.Good [] (P.run n Supply.root))
     (ht : ∀ n, TermTyping.Typed S (P.run n Supply.root)) {n : Nat}
     {σ : Valuation} {A d : Nat} (hA : ∀ m, n ≤ m → BBranching S (P.run m Supply.root) A)
     {b : Branch} {v : α} (hD : JDerivation S (P.run n Supply.root) σ d b v)
@@ -400,7 +399,7 @@ end Run
 
 section Model
 
-variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β] [Completes α β]
+variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Simulates α β]
   [TermTyping α β] [BranchTerm α β] {S : TypingCtx}
 
 /-- **The certificate** a client checks before showing numbers as bindings (I8): the valuation
@@ -416,7 +415,7 @@ the canonized log's, and `m` is the solver's model expanded to the raw columns (
 Z2 (`AtomLog.expand_cert`) is the step from one to the other. -/
 theorem branch_witnessed_model {solver : List Atom → Verdict} {credit : Nat} {t : α}
     (ht : TermTyping.Typed S t) {b : Branch} {a : α} (hV : b.Valid S)
-    (hp : BranchTerm.bprobe b t = .value a) {m : List Int}
+    (hp : BranchProbe.bprobe b t = .value a) {m : List Int}
     (hlab : leafLabel S solver credit b = some (.witnessed m)) (hne : b.log.isEmpty = false) :
     ∃ (σ : Valuation) (v : β), b.Holds S σ ∧ Instance σ a v ∧ ModelCert σ b.log.cols m := by
   have hpe : Normalize.probe b.map (BranchTerm.erase t) = .value a := by
@@ -459,7 +458,7 @@ theorem branch_witnessed_model {solver : List Atom → Verdict} {credit : Nat} {
 term: one valuation holds for its branch, gives its value an instance, and agrees with the returned
 model on the listed columns. `searchP_witnessed` is its projection. -/
 theorem searchP_witnessed_model {solver : List Atom → Verdict} {credit : Nat} {slice : FeePolicy}
-    {t : α} (budget : Nat) (hG : Completes.Good t) (ht : TermTyping.Typed S t) {c : Candidate α}
+    {t : α} (budget : Nat) (hG : Simulates.Good [] t) (ht : TermTyping.Typed S t) {c : Candidate α}
     (hc : c ∈ (searchP S solver credit slice t budget).candidates) {m : List Int}
     (hl : c.label = .witnessed m) (hne : c.answer.branch.log.isEmpty = false) :
     ∃ (σ : Valuation) (v : β), c.answer.branch.Holds S σ ∧ Instance σ c.answer.value v ∧

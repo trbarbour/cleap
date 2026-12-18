@@ -126,15 +126,15 @@ def pairB : Branch := ⟨[(.prog [0], .ctor 0 2)], []⟩
 def leafB : Branch :=
   ⟨[(.arg 0 (.prog [0]), .alias (.arg 1 (.prog [0]))), (.prog [0], .ctor 0 2)], []⟩
 
-theorem root_kids : bview (bchildren linkedFree.ctx Branch.root (BranchTerm.bprobe Branch.root
+theorem root_kids : bview (bchildren linkedFree.ctx Branch.root (BranchProbe.bprobe Branch.root
     (linkedFree.L 1 Supply.root))) = [(pairB.map, pairB.log)] := by
   decide +kernel
 
-theorem pair_kids : bview (bchildren linkedFree.ctx pairB (BranchTerm.bprobe pairB
+theorem pair_kids : bview (bchildren linkedFree.ctx pairB (BranchProbe.bprobe pairB
     (linkedFree.L 1 Supply.root))) = [(leafB.map, leafB.log)] := by
   decide +kernel
 
-theorem leaf_value : (match BranchTerm.bprobe leafB (linkedFree.L 1 Supply.root) with
+theorem leaf_value : (match BranchProbe.bprobe leafB (linkedFree.L 1 Supply.root) with
     | .value (.hole _) => true | _ => false) = true := by
   decide +kernel
 
@@ -165,11 +165,11 @@ theorem linkedFree_derivation {σ : Valuation} (hH : leafB.Holds linkedFree.ctx 
     ∃ v, JDerivation linkedFree.ctx (linkedFree.R.run 1 Supply.root) σ 2 leafB v := by
   have hv0 := Branch.valid_root linkedFree.ctx
   have hm₁ : pairB ∈ bchildren linkedFree.ctx Branch.root
-      (BranchTerm.bprobe Branch.root (linkedFree.L 1 Supply.root)) :=
+      (BranchProbe.bprobe Branch.root (linkedFree.L 1 Supply.root)) :=
     mem_of_bview (by rw [root_kids]; exact List.mem_singleton_self _) rfl
   have hv₁ := bchildren_valid (β := Bit) (linkedFree.good 1) (linkedFree.typed 1) hv0 pairB hm₁
   have hm₂ : leafB ∈ bchildren linkedFree.ctx pairB
-      (BranchTerm.bprobe pairB (linkedFree.L 1 Supply.root)) :=
+      (BranchProbe.bprobe pairB (linkedFree.L 1 Supply.root)) :=
     mem_of_bview (by rw [pair_kids]; exact List.mem_singleton_self _) rfl
   have hv₂ := bchildren_valid (β := Bit) (linkedFree.good 1) (linkedFree.typed 1) hv₁ leafB hm₂
   have h₀ : Branch.root.Holds linkedFree.ctx σ :=

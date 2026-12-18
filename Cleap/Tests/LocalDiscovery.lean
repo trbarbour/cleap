@@ -148,11 +148,11 @@ theorem exists_holding : ∃ σ, leafB.Holds ctx6 σ := by
 theorem sib_derivation {σ : Valuation} (hH : leafB.Holds ctx6 σ) :
     JDerivation ctx6 sib σ 2 leafB .zero := by
   have hv0 := Branch.valid_root ctx6
-  have hm₁ : midB ∈ bchildren ctx6 Branch.root (BranchTerm.bprobe Branch.root sib) := by
+  have hm₁ : midB ∈ bchildren ctx6 Branch.root (BranchProbe.bprobe Branch.root sib) := by
     show midB ∈ bchildren ctx6 Branch.root (KicsLean.N.L.bprobe Branch.root sib)
     rw [root_kids]; simp
   have hv₁ := bchildren_valid (β := Nat) sib_good sib_typed hv0 midB hm₁
-  have hm₂ : leafB ∈ bchildren ctx6 midB (BranchTerm.bprobe midB sib) := by
+  have hm₂ : leafB ∈ bchildren ctx6 midB (BranchProbe.bprobe midB sib) := by
     exact mem_of_view mid_kids
   have hv₂ := bchildren_valid (β := Nat) sib_good sib_typed hv₁ leafB hm₂
   have h₀ : Branch.root.Holds ctx6 σ :=

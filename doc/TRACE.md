@@ -1505,6 +1505,20 @@ Complete (V7.1–V7.4); `doc/reports/REPORT-V7.md`. Two tests have no instance a
 | V7.4: a second fresh client; the source observations of both clients | D41, D32 | L6 `sixTerm_obs`, `sixQ_obs`, `sixFree_obs` (`V7Controls.lean`); M5 counts |
 | Axioms | L13 | M7 pins in `V7Tests.lean`, `V7Client.lean`, `V7Controls.lean` |
 
+## 76. Step P6 (TASK-P6.md): the branch search and the claims off unconditional instantiation
+
+Complete for P6.0 to P6.5; the optional `BranchTerm` for `Prod.L` (J9) not attempted; `doc/reports/REPORT-P6.md`. The branch search, its bound law, the claim statements and the generator assume scoped simulation (`Simulates`) and typing (`TermTyping`); `Completes` stays as the stronger untyped result of the binding-only search.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| P6.0: the census of `Completes` and `Agrees` below the claims (G1, J2) | Q24, D39 | `REPORT-P6.md` §2 |
+| P6.1: the bound law over the probe alone (G2, J3) | L16, D39 | `BranchProbe` (`KicsLean/Branch.lean`), `LawfulAlts`, `LawfulAlts.need_le_map` (`KicsLean/AltBound.lean`); generated `T.L.instLawfulAlts` |
+| P6.2: the branch interface on `Simulates` and `TermTyping` (G3, J1, J4) | Q24, L14, L17 | `BranchTerm`, `branch_sound`, `branch_instance`, `bchildren_valid`, `covers_step`, `searchP_*`, `searchIStages_cert`; `Transport.simulates` (`KicsLean/BranchTransport.lean`) |
+| P6.3: statements and generator, in the same change (G4, I1, I2) | D41, L20 | `Cleap/Bridge/Statement.lean` binders; `T.L.instSimulates` (`Cleap/Meta/Connect.lean`); `claimArg`, `mkAppLate` (`Cleap/Meta/Capability.lean`); audit pins |
+| P6.4: a generic client with no `Completes` (G5); the counterexample kept (G6); remaining assumptions (I6) | Q24, J1, J9 | `P6Client.certified`, `sourceSound`, `covered_of_derivation`, `correct`, `g6`, `#reaches` pins, `completesUsers` (`Cleap/Bridge/P6Client.lean`) |
+| P6.5: the typed existence as a lemma (J7) | Q24, D28 | `wellTyped_instance`, `wellTyped_instance_untyped` (`KicsLean/SplitComplete.lean`) |
+| P6.5: one owner module (J8; I3, I4, I5) | D42 | `Cleap.Std.Prod` (public), `Cleap.Std.ProdCore` (internal), `LiftOwner`; `Cleap/Bridge/ProdOwnerOnly.lean`, `ProdCoreOnly.lean`, `ProdDiamond` |
+
 ## 77. Step P7 (TASK-P7.md): a source theorem for a typed pair result
 
 Complete for P7.1 to P7.4 (P7.5, the raw route, not attempted and not recommended); `doc/reports/REPORT-P7.md`. A pair result is paired with its source by the fixed statement over typed answers, with an encoding built from its fields'. No search theorem, raw-answer theorem or conservation is used.

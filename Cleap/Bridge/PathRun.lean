@@ -103,8 +103,8 @@ theorem LeafProgress.ref (closer : List Atom → Option Comb) :
 
 section Run
 
-variable {α β : Type} [NonDet α] [Normalize α] [ApproxOrder α] [Semantics α β] [Agrees α β]
-  [Completes α β] [TermTyping α β] [BranchTerm α β] [LawfulBProbe α] (S : TypingCtx)
+variable {α β : Type} [NonDet α] [Normalize α] [ApproxOrder α] [Semantics α β] [Simulates α β]
+  [TermTyping α β] [BranchTerm α β] [LawfulBProbe α] (S : TypingCtx)
 
 omit [ApproxOrder α] [LawfulBProbe α] in
 /-- **One round, any solver** (H5 of step K2 generalised): a joint derivation of depth `d` under
@@ -178,7 +178,7 @@ exhaustive snapshot that covers every instance of the derivation's value. The ex
 the separate argument for early stopping (completeness of an exhaustive round, `searchP_covers_later`),
 which needs no progress. -/
 theorem run_stream_stop_path (sch : ISchedule) (hR : ResourceProgress sch) (slice : Nat) (P : Refining α)
-    (hG : ∀ n, Completes.Good (P.run n Supply.root))
+    (hG : ∀ n, Simulates.Good [] (P.run n Supply.root))
     (ht : ∀ n, TermTyping.Typed S (P.run n Supply.root)) {n : Nat}
     {σ : Valuation} {A d : Nat} (hA : ∀ m, n ≤ m → BBranching S (P.run m Supply.root) A)
     {b : Branch} {v : α} (hD : JDerivation S (P.run n Supply.root) σ d b v)
@@ -219,7 +219,7 @@ theorem run_stream_stop_path (sch : ISchedule) (hR : ResourceProgress sch) (slic
 with progress of the solver only where the leaf's log is non-empty (Y9: an empty log needs
 `ResourceProgress` alone, whatever the solver). -/
 theorem coversObs_of_run {a : Ty} (sch : ISchedule) (hR : ResourceProgress sch) (P : Refining α)
-    (hG : ∀ n, Completes.Good (P.run n Supply.root))
+    (hG : ∀ n, Simulates.Good [] (P.run n Supply.root))
     (ht : ∀ n, TermTyping.Typed S (P.run n Supply.root)) {view : Valuation → β → Option (Val a)}
     {v : Val a} {n : Nat} {σ : Valuation} {A d : Nat}
     (hA : ∀ m, n ≤ m → BBranching S (P.run m Supply.root) A) {br : Branch} {t : α}
@@ -242,7 +242,7 @@ theorem coversObs_of_run {a : Ty} (sch : ISchedule) (hR : ResourceProgress sch) 
 /-- **Coverage of one observation from a derivation, at any schedule with path progress**: the
 route of `coversObs_of_derivation`, with `PathProgress` for the reference schedule. -/
 theorem coversObs_of_path {a : Ty} (sch : ISchedule) (hp : PathProgress sch) (P : Refining α)
-    (hG : ∀ n, Completes.Good (P.run n Supply.root))
+    (hG : ∀ n, Simulates.Good [] (P.run n Supply.root))
     (ht : ∀ n, TermTyping.Typed S (P.run n Supply.root)) {view : Valuation → β → Option (Val a)}
     {v : Val a} {n : Nat} {σ : Valuation} {A d : Nat}
     (hA : ∀ m, n ≤ m → BBranching S (P.run m Supply.root) A) {br : Branch} {t : α}
@@ -254,7 +254,7 @@ theorem coversObs_of_path {a : Ty} (sch : ISchedule) (hp : PathProgress sch) (P 
 /-- **The empty log at any solver**: a derivation whose leaf posted nothing covers its observation
 at every schedule with resource growth, including one whose solver never finds a model. -/
 theorem coversObs_of_empty_log {a : Ty} (sch : ISchedule) (hR : ResourceProgress sch)
-    (P : Refining α) (hG : ∀ n, Completes.Good (P.run n Supply.root))
+    (P : Refining α) (hG : ∀ n, Simulates.Good [] (P.run n Supply.root))
     (ht : ∀ n, TermTyping.Typed S (P.run n Supply.root)) {view : Valuation → β → Option (Val a)}
     {v : Val a} {n : Nat} {σ : Valuation} {A d : Nat}
     (hA : ∀ m, n ≤ m → BBranching S (P.run m Supply.root) A) {br : Branch} {t : α}
@@ -265,7 +265,7 @@ theorem coversObs_of_empty_log {a : Ty} (sch : ISchedule) (hR : ResourceProgress
 /-- **The reference schedule as an instance** (H7): `coversObs_of_derivation` again, through the
 general route. -/
 theorem coversObs_of_derivation' {a : Ty} (closer : List Atom → Option Comb) (P : Refining α)
-    (hG : ∀ n, Completes.Good (P.run n Supply.root))
+    (hG : ∀ n, Simulates.Good [] (P.run n Supply.root))
     (ht : ∀ n, TermTyping.Typed S (P.run n Supply.root)) {view : Valuation → β → Option (Val a)}
     {v : Val a} {n : Nat} {σ : Valuation} {A d : Nat}
     (hA : ∀ m, n ≤ m → BBranching S (P.run m Supply.root) A) {br : Branch} {t : α}
@@ -341,12 +341,12 @@ needs `ResourceProgress` alone. -/
 
 section NoAtom
 
-variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β] [Completes α β]
+variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Simulates α β]
   [TermTyping α β] [BranchTerm α β] (S : TypingCtx)
 
 /-- On a term without atoms, every child of a branch keeps its log. -/
 theorem bchildren_log_noAtom {t : α} (hN : BranchTerm.NoAtom t) {b b₁ : Branch}
-    (h : b₁ ∈ bchildren S b (BranchTerm.bprobe b t)) : b₁.log = b.log := by
+    (h : b₁ ∈ bchildren S b (BranchProbe.bprobe b t)) : b₁.log = b.log := by
   rw [BranchTerm.noAtom_bprobe b hN] at h
   cases hp : Normalize.probe b.map t <;> rw [hp] at h <;>
     simp only [BProbe.lift, bchildren, List.not_mem_nil, List.mem_singleton, List.mem_map] at h

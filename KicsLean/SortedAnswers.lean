@@ -33,8 +33,7 @@ namespace KicsLean
 /-- The joint relation is the well-typed existential at the search's joint meaning, where the
 search agrees with the joint meaning (`LawfulJoint`; `answersA_iff_with` gives it at
 `JointSem.semA` by definition, step B1). -/
-theorem answersA_iff_branch {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β]
-    [Completes α β] [TermTyping α β] [BranchTerm α β] [JointSem α β] [LawfulJoint α β]
+theorem answersA_iff_branch {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Simulates α β] [TermTyping α β] [BranchTerm α β] [JointSem α β] [LawfulJoint α β]
     (S : TypingCtx) (P : Program α) (v : β) :
     answersA S P v ↔ answersWith BranchTerm.semA S P v :=
   answersWith_congr fun _ σ => (LawfulJoint.semA_eq σ _).symm
@@ -42,7 +41,7 @@ theorem answersA_iff_branch {α β : Type} [NonDet α] [Normalize α] [Semantics
 /-- **Q3 for every lifted type**: without atom guards the binding and joint readings give the
 same answers (step B1, R5). -/
 theorem answers_iff_answersA_of_noAtom {α β : Type} [NonDet α] [Normalize α] [Semantics α β]
-    [Agrees α β] [Completes α β] [TermTyping α β] [BranchTerm α β] [JointSem α β]
+    [Simulates α β] [TermTyping α β] [BranchTerm α β] [JointSem α β]
     [LawfulJoint α β] {S : TypingCtx} {P : Program α}
     (h : ∀ n, BranchTerm.NoAtom (P n Supply.root)) (v : β) : answers S P v ↔ answersA S P v :=
   answers_iff_answersA_of fun n σ =>

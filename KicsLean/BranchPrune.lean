@@ -341,13 +341,13 @@ def precord (n : Branch × Nat) (r : PResult α) (p : BProbe α) : PResult α :=
 /-- Mark a budget cut. -/
 def pcut (r : PResult α) : PResult α := { r with flags := { r.flags with budgetCut := true } }
 
-variable [NonDet α] [Normalize α] {β : Type} [Semantics α β] [Agrees α β] [Completes α β]
+variable [NonDet α] [Normalize α] {β : Type} [Semantics α β] [Simulates α β]
   [TermTyping α β] [BranchTerm α β]
 
 /-- Visit one node: its credit is split among the children of its probe, and the children are
 pruned. -/
 def pvisit (t : α) (n : Branch × Nat) (r : PResult α) : List (Branch × Nat) × PResult α :=
-  let p := BranchTerm.bprobe n.1 t
+  let p := BranchProbe.bprobe n.1 t
   let kids := bchildren S n.1 p
   let q := prune S solver slice kids (split n.2 kids.length)
   let r' := precord S n r p
@@ -382,8 +382,7 @@ def leafCall {α : Type} (x : BAnswer α × Nat) : Nat := if x.1.branch.log.isEm
 
 section Round
 
-variable {α : Type} [NonDet α] [Normalize α] {β : Type} [Semantics α β] [Agrees α β]
-  [Completes α β] [TermTyping α β] [BranchTerm α β]
+variable {α : Type} [NonDet α] [Normalize α] {β : Type} [Semantics α β] [Simulates α β] [TermTyping α β] [BranchTerm α β]
 
 /-- **One pruned round with the leaf check** (step C3b). `credit` is the round's solver credit,
 `slice` the most a guard check may take of a branch's share. -/
@@ -492,12 +491,12 @@ end PruneLaws
 
 section VisitLaws
 
-variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β] [Completes α β]
+variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Simulates α β]
   [TermTyping α β] [BranchTerm α β] (S : TypingCtx) (solver : List Atom → Verdict) (slice : FeePolicy)
   (t : α)
 
 theorem pvisit_kids (n : Branch × Nat) (r : PResult α) :
-    ∀ c ∈ (pvisit S solver slice t n r).1, c.1 ∈ bchildren S n.1 (BranchTerm.bprobe n.1 t) :=
+    ∀ c ∈ (pvisit S solver slice t n r).1, c.1 ∈ bchildren S n.1 (BranchProbe.bprobe n.1 t) :=
   fun c hc => prune_sub S solver slice _ _ c hc
 
 omit [NonDet α] [Normalize α] in
@@ -514,30 +513,30 @@ theorem precord_answers (n : Branch × Nat) (r : PResult α) (p : BProbe α) {x 
 theorem pvisit_answers (n : Branch × Nat) (r : PResult α) {x : BAnswer α × Nat}
     (h : x ∈ (pvisit S solver slice t n r).2.answers) :
     x ∈ r.answers ∨ (x.1.branch = n.1 ∧ x.2 = n.2 ∧
-      BranchTerm.bprobe n.1 t = .value x.1.value) :=
+      BranchProbe.bprobe n.1 t = .value x.1.value) :=
   precord_answers S n r _ h
 
 theorem pvisit_answers_mono (n : Branch × Nat) (r : PResult α) {x : BAnswer α × Nat}
     (h : x ∈ r.answers) : x ∈ (pvisit S solver slice t n r).2.answers := by
   show x ∈ (precord S n r _).answers
-  cases BranchTerm.bprobe n.1 t <;> simp [precord, h]
+  cases BranchProbe.bprobe n.1 t <;> simp [precord, h]
 
 theorem pvisit_refused_mono (n : Branch × Nat) (r : PResult α) {g : Refusal}
     (h : g ∈ r.refused) : g ∈ (pvisit S solver slice t n r).2.refused := by
   show g ∈ (precord S n r _).refused
-  cases BranchTerm.bprobe n.1 t <;> simp [precord, h]
+  cases BranchProbe.bprobe n.1 t <;> simp [precord, h]
 
 /-- **Q4 of doc/TASK-B1.md, pruned**: a new entry of `refused` is the node's key with the reason
 `refusalOf` decided for its probe. -/
 theorem pvisit_refused_reason (n : Branch × Nat) (r : PResult α) {x : Refusal}
     (h : x ∈ (pvisit S solver slice t n r).2.refused) :
-    x ∈ r.refused ∨ (x.key = keyOf (BranchTerm.bprobe n.1 t) ∧
-      refusalOf S n.1 (BranchTerm.bprobe n.1 t) = some x.reason) := by
+    x ∈ r.refused ∨ (x.key = keyOf (BranchProbe.bprobe n.1 t) ∧
+      refusalOf S n.1 (BranchProbe.bprobe n.1 t) = some x.reason) := by
   have key : ∀ p : BProbe α, (precord S n r p).refused =
       (refusalOf S n.1 p).toList.map (⟨keyOf p, ·⟩) ++ r.refused := by
     intro p; cases p <;> rfl
-  have : x ∈ (refusalOf S n.1 (BranchTerm.bprobe n.1 t)).toList.map
-      (⟨keyOf (BranchTerm.bprobe n.1 t), ·⟩) ++ r.refused := by
+  have : x ∈ (refusalOf S n.1 (BranchProbe.bprobe n.1 t)).toList.map
+      (⟨keyOf (BranchProbe.bprobe n.1 t), ·⟩) ++ r.refused := by
     change x ∈ (precord S n r _).refused at h
     rwa [key] at h
   rcases List.mem_append.mp this with h | h
@@ -549,15 +548,15 @@ theorem pvisit_refused_reason (n : Branch × Nat) (r : PResult α) {x : Refusal}
 theorem pvisit_budgetCut (n : Branch × Nat) (r : PResult α) :
     (pvisit S solver slice t n r).2.flags.budgetCut = r.flags.budgetCut := by
   show (precord S n r _).flags.budgetCut = _
-  cases BranchTerm.bprobe n.1 t <;> rfl
+  cases BranchProbe.bprobe n.1 t <;> rfl
 
 theorem pvisit_refused (n : Branch × Nat) (r : PResult α)
-    (h : refusedP S n.1 (BranchTerm.bprobe n.1 t) = true) :
+    (h : refusedP S n.1 (BranchProbe.bprobe n.1 t) = true) :
     (pvisit S solver slice t n r).2.refused ≠ [] := by
   show (precord S n r _).refused ≠ []
   rw [← refusalOf_isSome] at h
   obtain ⟨w, hw⟩ := Option.isSome_iff_exists.mp h
-  cases hp : BranchTerm.bprobe n.1 t <;> rw [hp] at hw <;> simp [precord, hw]
+  cases hp : BranchProbe.bprobe n.1 t <;> rw [hp] at hw <;> simp [precord, hw]
 
 /-- The credit account of one visit. -/
 theorem pvisit_weight (n : Branch × Nat) (r : PResult α) :
@@ -565,13 +564,13 @@ theorem pvisit_weight (n : Branch × Nat) (r : PResult α) :
         natSum ((pvisit S solver slice t n r).2.answers.map Prod.snd) +
       natSum ((pvisit S solver slice t n r).1.map Prod.snd) ≤
       r.spent + natSum (r.answers.map Prod.snd) + n.2 := by
-  have hw := prune_weight S solver slice (bchildren S n.1 (BranchTerm.bprobe n.1 t))
-    (split n.2 (bchildren S n.1 (BranchTerm.bprobe n.1 t)).length)
-  have hs := natSum_split_le n.2 (bchildren S n.1 (BranchTerm.bprobe n.1 t)).length
+  have hw := prune_weight S solver slice (bchildren S n.1 (BranchProbe.bprobe n.1 t))
+    (split n.2 (bchildren S n.1 (BranchProbe.bprobe n.1 t)).length)
+  have hs := natSum_split_le n.2 (bchildren S n.1 (BranchProbe.bprobe n.1 t)).length
   simp only [pvisit]
-  generalize hq : prune S solver slice (bchildren S n.1 (BranchTerm.bprobe n.1 t))
-    (split n.2 (bchildren S n.1 (BranchTerm.bprobe n.1 t)).length) = q at hw
-  cases hp : BranchTerm.bprobe n.1 t with
+  generalize hq : prune S solver slice (bchildren S n.1 (BranchProbe.bprobe n.1 t))
+    (split n.2 (bchildren S n.1 (BranchProbe.bprobe n.1 t)).length) = q at hw
+  cases hp : BranchProbe.bprobe n.1 t with
   | value v =>
     rw [hp] at hq
     simp only [bchildren, List.length_nil, prune] at hq
@@ -588,17 +587,17 @@ end VisitLaws
 
 section Theorems
 
-variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β] [Completes α β]
+variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Simulates α β]
   [TermTyping α β] [BranchTerm α β] {S : TypingCtx} {solver : List Atom → Verdict}
   {credit : Nat} {slice : FeePolicy}
 
 /-- Every answer of a pruned round of a good, typed term has a valid branch and is the value of
 its branch's probe. -/
-theorem pbfs_valid {t : α} (hG : Completes.Good t) (ht : TermTyping.Typed S t) (budget : Nat) :
+theorem pbfs_valid {t : α} (hG : Simulates.Good [] t) (ht : TermTyping.Typed S t) (budget : Nat) :
     ∀ x ∈ (pbfs S solver slice t credit budget).answers,
-      x.1.branch.Valid S ∧ BranchTerm.bprobe x.1.branch t = .value x.1.value := by
+      x.1.branch.Valid S ∧ BranchProbe.bprobe x.1.branch t = .value x.1.value := by
   refine gbfs_inv (pvisit S solver slice t) pcut (fun n : Branch × Nat => n.1.Valid S)
-    (fun r : PResult α => ∀ x ∈ r.answers, x.1.branch.Valid S ∧ BranchTerm.bprobe x.1.branch t =
+    (fun r : PResult α => ∀ x ∈ r.answers, x.1.branch.Valid S ∧ BranchProbe.bprobe x.1.branch t =
       .value x.1.value) ?_ (fun r h => h) budget _ _ _ ?_ (fun _ h => by cases h)
   · intro n r hn hr
     refine ⟨fun x hx => ?_, fun c hc => bchildren_valid hG ht hn c.1
@@ -618,7 +617,7 @@ theorem mem_searchP {t : α} {budget : Nat} {c : Candidate α}
   exact ⟨x.2, hx, hl⟩
 
 /-- **P1, soundness of instances** (S1 for `searchP`). -/
-theorem searchP_sound {t : α} (budget : Nat) (hG : Completes.Good t) (ht : TermTyping.Typed S t)
+theorem searchP_sound {t : α} (budget : Nat) (hG : Simulates.Good [] t) (ht : TermTyping.Typed S t)
     {c : Candidate α} (hc : c ∈ (searchP S solver credit slice t budget).candidates)
     {σ : Valuation} {v : β} (hH : c.answer.branch.Holds S σ) (hI : Instance σ c.answer.value v) :
     BranchTerm.semA σ t = .value v := by
@@ -628,7 +627,7 @@ theorem searchP_sound {t : α} (budget : Nat) (hG : Completes.Good t) (ht : Term
 
 /-- **P2, coverage of candidates** (S2 for `searchP`). Pruning drops only refuted children, and
 a refuted child holds under no valuation, so the child that a valuation follows is kept. -/
-theorem searchP_covers {t : α} (budget : Nat) (hG : Completes.Good t) (ht : TermTyping.Typed S t)
+theorem searchP_covers {t : α} (budget : Nat) (hG : Simulates.Good [] t) (ht : TermTyping.Typed S t)
     (hcut : (searchP S solver credit slice t budget).flags.budgetCut = false)
     (href : (searchP S solver credit slice t budget).refused = [])
     {σ : Valuation} {v : β} (hσ : Coherent σ) (hs : WellTypedValuation S σ)
@@ -637,7 +636,7 @@ theorem searchP_covers {t : α} (budget : Nat) (hG : Completes.Good t) (ht : Ter
       Instance σ c.answer.value v := by
   let I : Branch × Nat → Prop := fun n => n.1.Valid S ∧ n.1.Holds S σ
   let M : PResult α → Prop := fun r => ∃ x ∈ r.answers, I (x.1.branch, x.2) ∧
-    BranchTerm.bprobe x.1.branch t = .value x.1.value
+    BranchProbe.bprobe x.1.branch t = .value x.1.value
   let Bad : PResult α → Prop := fun r => r.flags.budgetCut = true ∨ r.refused ≠ []
   have hstep := covers_step (S := S) hG ht hv
   have hcov := gbfs_covers (pvisit S solver slice t) pcut I M Bad
@@ -661,8 +660,8 @@ theorem searchP_covers {t : α} (budget : Nat) (hG : Completes.Good t) (ht : Ter
           cases h : refute S solver f b'
           · rfl
           · exact absurd hI'.2.atoms (refute_sound S solver h hI'.1 hI'.2.coherent hI'.2.sat)
-        obtain ⟨c, hc⟩ := prune_keep S solver slice (bchildren S n.1 (BranchTerm.bprobe n.1 t))
-          (split n.2 (bchildren S n.1 (BranchTerm.bprobe n.1 t)).length)
+        obtain ⟨c, hc⟩ := prune_keep S solver slice (bchildren S n.1 (BranchProbe.bprobe n.1 t))
+          (split n.2 (bchildren S n.1 (BranchProbe.bprobe n.1 t)).length)
           (by rw [split_length]; exact Nat.le_refl _) b' hb' hkeep
         exact ⟨(b', c), hc, hI'⟩
       · exact .inr (.inr (.inr (pvisit_refused S solver slice t n r hr))))
@@ -680,7 +679,7 @@ theorem searchP_covers {t : α} (budget : Nat) (hG : Completes.Good t) (ht : Ter
   exact ⟨x, hx, by simp [hl]⟩
 
 /-- **P3, presence** (S3 for `searchP`). -/
-theorem searchP_witnessed {t : α} (budget : Nat) (hG : Completes.Good t)
+theorem searchP_witnessed {t : α} (budget : Nat) (hG : Simulates.Good [] t)
     (ht : TermTyping.Typed S t) {c : Candidate α}
     (hc : c ∈ (searchP S solver credit slice t budget).candidates) {m : List Int}
     (hl : c.label = .witnessed m) :
@@ -733,7 +732,7 @@ end Theorems
 
 section Agreement
 
-variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β] [Completes α β]
+variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Simulates α β]
   [TermTyping α β] [BranchTerm α β] (S : TypingCtx) (solver : List Atom → Verdict) (slice : FeePolicy)
 
 /-- A pruned result as a binding-only result. -/
@@ -752,21 +751,21 @@ theorem pvisit_noAtom {t : α} (hN : BranchTerm.NoAtom t) (n : Branch × Nat) (r
       (pvisit S solver slice t n r).2.calls = r.calls ∧
       (∀ x ∈ (pvisit S solver slice t n r).2.answers, x ∈ r.answers ∨ x.1.branch.log = []) := by
   have hp := BranchTerm.noAtom_bprobe n.1 hN
-  have hkl : ∀ b ∈ bchildren S n.1 (BranchTerm.bprobe n.1 t), b.log = [] := by
+  have hkl : ∀ b ∈ bchildren S n.1 (BranchProbe.bprobe n.1 t), b.log = [] := by
     intro b hb
     rw [hp] at hb
     cases hq : Normalize.probe n.1.map t <;> rw [hq] at hb <;>
       simp only [BProbe.lift, bchildren, List.mem_map, List.mem_singleton, List.not_mem_nil] at hb
     · obtain ⟨_, _, rfl⟩ := hb; exact hn
     · subst hb; exact hn
-  obtain ⟨h1, h2, h3⟩ := prune_empty S solver slice (bchildren S n.1 (BranchTerm.bprobe n.1 t))
-    (split n.2 (bchildren S n.1 (BranchTerm.bprobe n.1 t)).length) hkl
+  obtain ⟨h1, h2, h3⟩ := prune_empty S solver slice (bchildren S n.1 (BranchProbe.bprobe n.1 t))
+    (split n.2 (bchildren S n.1 (BranchProbe.bprobe n.1 t)).length) hkl
     (by rw [split_length]; exact Nat.le_refl _)
   have hfst : (pvisit S solver slice t n r).1.map (·.1.map) =
-      (bchildren S n.1 (BranchTerm.bprobe n.1 t)).map Branch.map := by
+      (bchildren S n.1 (BranchProbe.bprobe n.1 t)).map Branch.map := by
     show (prune S solver slice _ _).1.map (·.1.map) = _
-    calc _ = ((prune S solver slice (bchildren S n.1 (BranchTerm.bprobe n.1 t))
-            (split n.2 (bchildren S n.1 (BranchTerm.bprobe n.1 t)).length)).1.map Prod.fst).map
+    calc _ = ((prune S solver slice (bchildren S n.1 (BranchProbe.bprobe n.1 t))
+            (split n.2 (bchildren S n.1 (BranchProbe.bprobe n.1 t)).length)).1.map Prod.fst).map
               Branch.map := by rw [List.map_map]; rfl
       _ = _ := by rw [h1]
   refine ⟨?_, fun c hc => hkl c.1 (pvisit_kids S solver slice t n r c hc), ?_, ?_, ?_, ?_⟩
@@ -778,9 +777,9 @@ theorem pvisit_noAtom {t : α} (hN : BranchTerm.NoAtom t) (n : Branch × Nat) (r
   · show (precord S n r _).refused = _
     rw [hp]; cases Normalize.probe n.1.map t <;> simp [precord, refusalOf, BProbe.lift]
   · show (precord S n r _).spent + _ = _
-    rw [h2]; cases BranchTerm.bprobe n.1 t <;> rfl
+    rw [h2]; cases BranchProbe.bprobe n.1 t <;> rfl
   · show (precord S n r _).calls + _ = _
-    rw [h3]; cases BranchTerm.bprobe n.1 t <;> rfl
+    rw [h3]; cases BranchProbe.bprobe n.1 t <;> rfl
   · intro x hx
     rcases pvisit_answers S solver slice t n r hx with h | ⟨h, _, _⟩
     · exact .inl h
@@ -896,8 +895,7 @@ theorem prune_slice_zero (S : TypingCtx) (solver : List Atom → Verdict) :
     split <;> simp [ih.1, ih.2]
 
 /-- With a zero slice no guard is checked: the round's solver work is its leaf checks only. -/
-theorem searchP_slice_zero {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β]
-    [Completes α β] [TermTyping α β] [BranchTerm α β] (S : TypingCtx) (solver : List Atom → Verdict)
+theorem searchP_slice_zero {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Simulates α β] [TermTyping α β] [BranchTerm α β] (S : TypingCtx) (solver : List Atom → Verdict)
     (credit : Nat) (t : α) (budget : Nat) :
     (searchP S solver credit 0 t budget).spent =
         natSum ((pbfs S solver 0 t credit budget).answers.map leafFuel) ∧
@@ -906,13 +904,13 @@ theorem searchP_slice_zero {α β : Type} [NonDet α] [Normalize α] [Semantics 
   have h := gbfs_inv (pvisit S solver 0 t) pcut (fun _ => True)
     (fun r : PResult α => r.spent = 0 ∧ r.calls = 0)
     (fun n r _ ⟨h1, h2⟩ => by
-      have hz := prune_slice_zero S solver (bchildren S n.1 (BranchTerm.bprobe n.1 t))
-        (split n.2 (bchildren S n.1 (BranchTerm.bprobe n.1 t)).length)
+      have hz := prune_slice_zero S solver (bchildren S n.1 (BranchProbe.bprobe n.1 t))
+        (split n.2 (bchildren S n.1 (BranchProbe.bprobe n.1 t)).length)
       refine ⟨⟨?_, ?_⟩, fun _ _ => trivial⟩
       · show (precord S n r _).spent + _ = 0
-        rw [hz.1]; cases BranchTerm.bprobe n.1 t <;> exact h1
+        rw [hz.1]; cases BranchProbe.bprobe n.1 t <;> exact h1
       · show (precord S n r _).calls + _ = 0
-        rw [hz.2]; cases BranchTerm.bprobe n.1 t <;> exact h2)
+        rw [hz.2]; cases BranchProbe.bprobe n.1 t <;> exact h2)
     (fun r h => h) budget [(Branch.root, credit)] [] ⟨[], Flags.none, [], 0, 0, 0⟩
     (fun _ _ => trivial) ⟨rfl, rfl⟩
   have h1 : (pbfs S solver 0 t credit budget).spent = 0 := h.1

@@ -369,8 +369,7 @@ end Linear
 
 section Run
 
-variable {α β : Type} [NonDet α] [Normalize α] [ApproxOrder α] [Semantics α β] [Agrees α β]
-  [Completes α β] [TermTyping α β] [BranchTerm α β] [LawfulBProbe α] (S : TypingCtx)
+variable {α β : Type} [NonDet α] [Normalize α] [ApproxOrder α] [Semantics α β] [Simulates α β] [TermTyping α β] [BranchTerm α β] [LawfulBProbe α] (S : TypingCtx)
 
 /-- **E1 for N3**: the store's model premise dropped (the valuation of the derivation gives it). -/
 theorem run_witnessed_noModel (closer : List Atom → Option Comb) (slice : Nat) (P : Refining α)
@@ -414,7 +413,7 @@ theorem run_stream_valid (closer : List Atom → Option Comb) (slice : Nat) (P :
 
 /-- **E4 for N5.** -/
 theorem run_stream_stop_valid (closer : List Atom → Option Comb) (slice : Nat) (P : Refining α)
-    (hG : ∀ n, Completes.Good (P.run n Supply.root))
+    (hG : ∀ n, Simulates.Good [] (P.run n Supply.root))
     (ht : ∀ n, TermTyping.Typed S (P.run n Supply.root)) {n : Nat}
     {σ : Valuation} {A d : Nat} (hA : ∀ m, n ≤ m → BBranching S (P.run m Supply.root) A)
     {b : Branch} {v : α} (hD : JDerivation S (P.run n Supply.root) σ d b v)
@@ -492,7 +491,7 @@ theorem run_stream_any (closer : List Atom → Option Comb) (slice : Nat) (P : R
 /-- **N5 with no premise on the log** (E11's run step): as `run_stream_stop_valid`, the leaf's log
 empty or not. -/
 theorem run_stream_stop_any (closer : List Atom → Option Comb) (slice : Nat) (P : Refining α)
-    (hG : ∀ n, Completes.Good (P.run n Supply.root))
+    (hG : ∀ n, Simulates.Good [] (P.run n Supply.root))
     (ht : ∀ n, TermTyping.Typed S (P.run n Supply.root)) {n : Nat}
     {σ : Valuation} {A d : Nat} (hA : ∀ m, n ≤ m → BBranching S (P.run m Supply.root) A)
     {b : Branch} {v : α} (hD : JDerivation S (P.run n Supply.root) σ d b v) :
@@ -535,7 +534,7 @@ end Run
 
 section Cert
 
-variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β] [Completes α β]
+variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Simulates α β]
   [TermTyping α β] [BranchTerm α β] (S : TypingCtx)
 
 /-- A witnessed leaf with an empty log carries the empty model. -/
@@ -552,7 +551,7 @@ theorem witnessed_empty_model {solver : List Atom → Verdict} {credit : Nat} {b
 (`ModelCert`). The non-empty log through `searchP_witnessed_model`; the empty log directly, with
 `m = []` and no column to certify. -/
 theorem searchIStages_cert (slice : Nat) (sch : ISchedule) (stop : Bool) (P : Program α)
-    (hG : ∀ n, Completes.Good (P n Supply.root)) (ht : ∀ n, TermTyping.Typed S (P n Supply.root))
+    (hG : ∀ n, Simulates.Good [] (P n Supply.root)) (ht : ∀ n, TermTyping.Typed S (P n Supply.root))
     (js : List Nat) {j n : Nat} {c : Candidate α} {m : List Int}
     (h : (j, n, c) ∈ (searchIStages S slice sch stop P js IRounds.start).witnesses)
     (hl : c.label = .witnessed m) :
