@@ -1,0 +1,523 @@
+import Lean
+import Cleap.Bridge.PairGenRules
+import Cleap.Bridge.Extract
+
+/-!
+# Cleap.Meta.PairTarget: the target side of a generated pairing (step V4)
+
+Metaprogram module (exempt from the text check by name). doc/TASK-V4.md; Fable's architecture
+ruling for V4 (option (a)).
+
+The generator relates a number query `q`'s source term `e` (the reader's `source% q`) to its runs
+`fun n => (q.L n root).toRef`. This module computes the runs' *form*; `Cleap.Meta.PairGen` builds
+the proofs.
+
+* **The translation** `tgt` (one pass over the source term): the reference family each source
+  construct is predicted to produce, with a metavariable for every root (an unknown's, a
+  choice's) and every atom's supply. A `let` substitutes its bound term's target into its body's
+  environment (`B k (A k)`, beta-reduced); a recursion is `recL`, a case `caseL`, a guard over an
+  atom `ensure.L (linAtom …)`, an unknown `.hole (.prog ?p)`, a choice `choice2 (.prog ?c) …`.
+* **The normal form**: one `simp only` over `(q.L n root).toRef`, unfolding `q.L` and its
+  non-recursive callees and rewriting with a generated reference form per recursive callee
+  (`f.toRef_rec`, by `IsRecP.toRef` with every field `rfl`) and per matcher (`M.toRef_case`, by
+  `IsCaseL.toRef`).
+* **One unification** of the prediction against the normal form assigns the roots. The predicted
+  family, instantiated, is emitted as `q.T`, and `q.toRef_eq : ∀ n, (q.L n root).toRef = q.T n`
+  is the simp proof (its right side is `q.T n` up to definitional unfolding).
+* **The differ**: when the unification fails, the first structural mismatch is reported with the
+  source subterm whose prediction it is.
+
+The roots are allocated before the translation, outside every binder, so the prediction under a
+binder never needs a metavariable that depends on it; the same table serves the proof emitters,
+which recompute targets under the environments the rules give them.
+-/
+
+namespace Cleap.Meta.PairGen
+
+open Lean Meta
+
+/-- A refusal of the generator, naming what it does not cover. -/
+def refuse {α : Type} (msg : MessageData) : MetaM α :=
+  throwError m!"#logic_pairing: {msg}"
+
+/-! ## Source terms -/
+
+/-- The head constructor of a source term and its arguments (implicits included). The term is
+put in weak head normal form first, so an abbreviation such as `Tm.add` is read through. -/
+def viewTm (e : Expr) : MetaM (Name × Array Expr) := do
+  let e ← whnf e
+  match e.getAppFn.constName? with
+  | some c =>
+    if c.getPrefix == ``Cleap.Source.Tm then return (c, e.getAppArgs)
+    else refuse m!"a source term that is not a constructor application:{indentExpr e}"
+  | none => refuse m!"a source term that is not a constructor application:{indentExpr e}"
+
+/-- The de Bruijn index of a source variable. -/
+partial def varIdx (x : Expr) : MetaM Nat := do
+  let x ← whnf x
+  match x.getAppFn.constName? with
+  | some ``Cleap.Source.Var.here => return 0
+  | some ``Cleap.Source.Var.there => return (← varIdx x.appArg!) + 1
+  | _ => refuse m!"a variable that is not a de Bruijn index:{indentExpr x}"
+
+/-- The elements of a list literal. -/
+partial def listElems (l : Expr) : MetaM (List Expr) := do
+  let l ← whnf l
+  match l.getAppFn.constName? with
+  | some ``List.nil => return []
+  | some ``List.cons => return l.appFn!.appArg! :: (← listElems l.appArg!)
+  | _ => refuse m!"an atom whose operand list is not a literal:{indentExpr l}"
+
+/-- The operands of a source atom: coefficient and variable index. -/
+def atomOps (ts : Expr) : MetaM (List (Expr × Nat)) := do
+  (← listElems ts).mapM fun p => do
+    let p ← whnf p
+    unless p.isAppOfArity ``Prod.mk 4 do
+      refuse m!"an atom operand that is not a pair:{indentExpr p}"
+    return (p.appFn!.appArg!, ← varIdx p.appArg!)
+
+/-- A path in a source term: child positions, innermost first. -/
+abbrev Path := List Nat
+
+/-- The metavariables of the roots and supplies the translation predicts, by source position. -/
+abbrev Roots := Std.HashMap Path Expr
+
+/-- Allocates the metavariables of `e`'s unknowns and choices (`List Nat`) and atoms (`Supply`),
+outside every binder. -/
+partial def allocRoots (path : Path) (e : Expr) (acc : Roots) : MetaM Roots := do
+  let (c, args) ← viewTm e
+  let kids : List (Nat × Expr) ← match c with
+    | ``Cleap.Source.Tm.let_ => pure [(0, args[3]!), (1, args[4]!)]
+    | ``Cleap.Source.Tm.choice => pure [(0, args[2]!), (1, args[3]!)]
+    | ``Cleap.Source.Tm.succ => pure [(0, args[1]!)]
+    | ``Cleap.Source.Tm.guard => pure [(1, args[3]!)]
+    | ``Cleap.Source.Tm.recNat => pure [(0, args[2]!), (1, args[3]!), (2, args[4]!)]
+    | ``Cleap.Source.Tm.caseNat => pure [(0, args[2]!), (1, args[3]!), (2, args[4]!)]
+    | _ => pure []
+  let mut acc := acc
+  match c with
+  | ``Cleap.Source.Tm.free | ``Cleap.Source.Tm.choice =>
+    acc := acc.insert path (← mkFreshExprMVar (some (mkApp (mkConst ``List [0]) (mkConst ``Nat))))
+  | ``Cleap.Source.Tm.guard =>
+    acc := acc.insert path (← mkFreshExprMVar (some (mkConst ``KicsLean.Supply)))
+  | _ => pure ()
+  for (i, k) in kids do
+    acc ← allocRoots (i :: path) k acc
+  return acc
+
+/-- Whether a source term uses a recursion. -/
+partial def hasRec (e : Expr) : MetaM Bool := do
+  let (c, args) ← viewTm e
+  if c == ``Cleap.Source.Tm.recNat then return true
+  for a in args do
+    if (← inferType a).isAppOf ``Cleap.Source.Tm then
+      if ← hasRec a then return true
+  return false
+
+/-- Whether a source term is `nzero` (the one body `Demandless` is proved for). -/
+def isNZero (e : Expr) : MetaM Bool := do
+  return (← viewTm e).1 == ``Cleap.Source.Tm.nzero
+
+/-! ## Reference terms -/
+
+/-- `KicsLean.N.L`. -/
+def refTy : Expr := mkConst ``KicsLean.N.L
+
+/-- `.hole (.prog p)`. -/
+def mkHoleProg (p : Expr) : Expr :=
+  mkApp (mkConst ``KicsLean.N.L.hole) (mkApp (mkConst ``KicsLean.ID.prog) p)
+
+/-- `choice2 (.prog c) (fun _ => a) (fun _ => b)` at the reference type. -/
+def mkChoice2 (c a b : Expr) : MetaM Expr := do
+  let ka := mkLambda `_u .default (mkConst ``Unit) a
+  let kb := mkLambda `_u .default (mkConst ``Unit) b
+  mkAppOptM ``Cleap.choice2 #[some refTy, none, some (mkApp (mkConst ``KicsLean.ID.prog) c),
+    some ka, some kb]
+
+/-- The runtime relation of a source relation. -/
+def relOfExpr (rel : Expr) : MetaM Expr := do
+  match (← whnf rel).constName? with
+  | some ``Cleap.Source.Rel.le => return mkConst ``KicsLean.LinRel.le
+  | some ``Cleap.Source.Rel.eq => return mkConst ``KicsLean.LinRel.eq
+  | _ => refuse m!"an atom relation that is not a constructor:{indentExpr rel}"
+
+/-- A record of the translation: the predicted term of each source position, for the differ. -/
+abbrev Trace := IO.Ref (Array (Expr × Path × Expr))
+
+/-- **The translation.** The predicted reference term of the source term `e` at fuel `n`, under
+the environment `τ` (the bound terms, innermost first). -/
+partial def tgt (roots : Roots) (trace : Option Trace) (path : Path) (e : Expr) (τ : List Expr)
+    (n : Expr) : MetaM Expr := do
+  let (c, args) ← viewTm e
+  let root : MetaM Expr := match roots.get? path with
+    | some m => pure m
+    | none => refuse m!"internal: no root allocated at {toString path}"
+  let t ← match c with
+    | ``Cleap.Source.Tm.var => do
+      let i ← varIdx args[2]!
+      match τ[i]? with
+      | some t => pure t
+      | none => refuse m!"a variable outside the environment: #{i}"
+    | ``Cleap.Source.Tm.nzero => pure (mkConst ``KicsLean.N.L.zero)
+    | ``Cleap.Source.Tm.failed => pure (mkConst ``KicsLean.N.L.fail)
+    | ``Cleap.Source.Tm.succ =>
+      return mkApp (mkConst ``KicsLean.N.L.succ) (← tgt roots trace (0 :: path) args[1]! τ n)
+    | ``Cleap.Source.Tm.free => return mkHoleProg (← root)
+    | ``Cleap.Source.Tm.choice =>
+      mkChoice2 (← root) (← tgt roots trace (0 :: path) args[2]! τ n)
+        (← tgt roots trace (1 :: path) args[3]! τ n)
+    | ``Cleap.Source.Tm.guard => do
+      let (cc, cargs) ← viewTm args[2]!
+      if cc == ``Cleap.Source.Tm.eq then
+        refuse m!"a guard on strict equality `=:=` (a unification) at {toString path}: the generated \
+          pairing has no rule for unification (t6's route stays by hand)"
+      unless cc == ``Cleap.Source.Tm.atom do
+        refuse m!"a guard whose condition is not an atom (`{cc}`) at {toString path}: not in V4's table"
+      let ops ← (← atomOps cargs[2]!).mapM fun (k, i) => do
+        match τ[i]? with
+        | some t => mkAppM ``Prod.mk #[k, t]
+        | none => refuse m!"an atom operand outside the environment: #{i}"
+      let opsE ← mkListLit (← mkAppM ``Prod #[mkConst ``Int, refTy]) ops
+      let b ← mkAppM ``KicsLean.linAtom #[← root, ← relOfExpr cargs[1]!, opsE, cargs[3]!]
+      mkAppM ``KicsLean.ensure.L #[n, b, ← tgt roots trace (1 :: path) args[3]! τ n]
+    | ``Cleap.Source.Tm.let_ => do
+      -- A body that never demands its variable (`Demandless.nzero`): the bound term is not
+      -- translated, so it imposes nothing (`CmpF.letDrop`, `Snd.letDrop`).
+      if ← isNZero args[4]! then return mkConst ``KicsLean.N.L.zero
+      let t₁ ← tgt roots trace (0 :: path) args[3]! τ n
+      tgt roots trace (1 :: path) args[4]! (t₁ :: τ) n
+    | ``Cleap.Source.Tm.recNat => do
+      let ts ← tgt roots trace (0 :: path) args[2]! τ n
+      let tz ← withLocalDeclD `j (mkConst ``Nat) fun j => do
+        mkLambdaFVars #[j] (← tgt roots trace (1 :: path) args[3]! τ j)
+      let st ← withLocalDeclD `j (mkConst ``Nat) fun j =>
+        withLocalDeclD `p refTy fun p => withLocalDeclD `q refTy fun q => do
+          mkLambdaFVars #[j, p, q] (← tgt roots trace (2 :: path) args[4]! (q :: p :: τ) j)
+      pure (mkAppN (mkConst ``Cleap.Bridge.PairRec.recL) #[tz, st, n, ts])
+    | ``Cleap.Source.Tm.caseNat => do
+      let ts ← tgt roots trace (0 :: path) args[2]! τ n
+      let tz ← tgt roots trace (1 :: path) args[3]! τ n
+      let tf ← withLocalDeclD `p refTy fun p => do
+        mkLambdaFVars #[p] (← tgt roots trace (2 :: path) args[4]! (p :: τ) n)
+      pure (mkAppN (mkConst ``Cleap.Bridge.PVal.caseL) #[n, tz, tf, ts])
+    | ``Cleap.Source.Tm.eq =>
+      refuse m!"strict equality `=:=` (a unification) at {toString path}: the generated pairing has no \
+        rule for it (t6's route stays by hand)"
+    | ``Cleap.Source.Tm.checked =>
+      refuse m!"a checked conditional at {toString path}: the generated pairing has no rule for it"
+    | _ => refuse m!"the source construct `{c}` at {toString path}: not a number construct of V4's table"
+  if let some tr := trace then tr.modify (·.push (t, path, e))
+  return t
+
+/-! ## Generated reference forms of callees -/
+
+/-- `Cleap.Tests.N.L`, the lifted numbers. -/
+def liftedTy : Expr := mkConst ``Cleap.Tests.N.L
+
+/-- Proves a structure of equations whose every field is `rfl`: `ctor` applied to its
+parameters; each field is checked by `isDefEq` first. -/
+def rflFields (ctor : Expr) (what : MessageData) : MetaM Expr := do
+  let ty ← inferType ctor
+  forallTelescopeReducing ty fun fs _ => do
+    let mut args : Array Expr := #[]
+    for f in fs do
+      let fty ← instantiateForall (← inferType f) #[]
+      let pf ← forallTelescopeReducing fty fun xs eq => do
+        let some (_, l, r) := eq.eq? | refuse m!"{what}: a field that is not an equation"
+        unless ← isDefEq l r do
+          refuse m!"{what}: the field{indentExpr eq}\nis not `rfl`"
+        mkLambdaFVars xs (← mkEqRefl l)
+      args := args.push pf
+    return mkAppN ctor args
+
+/-- Adds a generated theorem and records it for the audit (rule P). -/
+def addGenTheorem (n : Name) (ty val : Expr) : MetaM Unit := do
+  let ty ← instantiateMVars ty
+  let val ← instantiateMVars val
+  if ty.hasMVar || val.hasMVar then
+    refuse m!"internal: `{n}` is not fully determined"
+  Meta.check val
+  unless ← isDefEq (← inferType val) ty do
+    refuse m!"internal: `{n}`'s proof does not have its statement"
+  addDecl (.thmDecl { name := n, levelParams := [], type := ty, value := val })
+  Cleap.Meta.recordGeneratedProofs #[n]
+
+/-- `toRef` of a lifted term whose free variables are lifted numbers, pushed through the number
+constructors; `sub` gives the reference variable of each substituted variable. Anything else is
+kept under `toRef` when it mentions no substituted variable. -/
+partial def pushRef (sub : Array (Expr × Expr)) (e : Expr) : MetaM Expr := do
+  if let some (_, r) := sub.find? (·.1 == e) then return r
+  let e ← whnfR e
+  match e.getAppFn.constName? with
+  | some ``Cleap.Tests.N.L.succ => return mkApp (mkConst ``KicsLean.N.L.succ) (← pushRef sub e.appArg!)
+  | some ``Cleap.Tests.N.L.zero => return mkConst ``KicsLean.N.L.zero
+  | _ =>
+    if sub.any (fun (v, _) => e.containsFVar v.fvarId!) then
+      refuse m!"a recursion step that is not built from number constructors:{indentExpr e}"
+    mkAppM ``Cleap.Tests.N.L.toRef #[e]
+
+/-- The equation of `G` (one level of a generated recursion) at the constructor `ctor`. -/
+def eqnAt (G : Name) (ctor : Name) : MetaM Name := do
+  let some eqs ← getEqnsFor? G | refuse m!"`{G}` has no equation lemmas"
+  for eq in eqs do
+    let ty ← inferType (mkConst eq)
+    let hit ← forallTelescopeReducing ty fun _ b => do
+      let some (_, l, _) := b.eq? | return false
+      return l.getAppNumArgs > 0 && l.appArg!.getAppFn.constName? == some ctor
+    if hit then return eq
+  refuse m!"`{G}` has no equation at `{ctor}`"
+
+/-- **`f.toRef_rec`**: the reference form of a generated recursion `f.L` with one fixed
+parameter, `(f.L n args).toRef = recL z' st' n x.toRef`, by `IsRecP.toRef` with every field `rfl`.
+Generated once per function. -/
+def recToRef (L : Name) : MetaM Name := do
+  let f := L.getPrefix
+  let thm := f ++ `toRef_rec
+  if (← getEnv).contains thm then return thm
+  let G := f ++ `G
+  -- The successor level of `f.L` fixes the argument order of `f.G` (parameters, then scrutinee).
+  let some eqsL ← getEqnsFor? L | refuse m!"`{L}` has no equation lemmas"
+  let some eqL := eqsL[1]? | refuse m!"`{L}` is not a fuel recursion"
+  let perm ← forallTelescopeReducing (← inferType (mkConst eqL)) fun _ b => do
+    let some (_, _, r) := b.eq? | refuse m!"`{eqL}` is not an equation"
+    lambdaTelescope r fun xs body => do
+      unless body.isAppOf G && xs.size == 2 do
+        refuse m!"`{L}` is not a generated recursion with one fixed parameter (V4 covers \
+          exactly one), nor a case on one number whose branches are `Unit → N.L` and \
+          `N.L → N.L` (a match Lean compiles into more alternatives, or a successor branch that \
+          ignores its predecessor, is outside V4's case table)"
+      let gargs := body.getAppArgs
+      unless gargs.size == 4 do refuse m!"`{G}` does not take one parameter and a scrutinee"
+      let some ip := xs.idxOf? gargs[2]! | refuse m!"`{L}` changes its parameter"
+      let some ix := xs.idxOf? gargs[3]! | refuse m!"`{L}` does not recur on an argument"
+      return (ip, ix)
+  let (ip, ix) := perm
+  -- The adaptor `fun n b x => f.L n …` puts the parameter before the scrutinee.
+  let Lad ← withLocalDeclD `n (mkConst ``Nat) fun n => withLocalDeclD `b liftedTy fun b =>
+    withLocalDeclD `x liftedTy fun x => do
+      let args := if ip < ix then #[b, x] else #[x, b]
+      mkLambdaFVars #[n, b, x] (mkAppN (mkConst L) (#[n] ++ args))
+  let Gc := mkConst G
+  -- The zero branch and the step, from `f.G`'s equations.
+  let eqZ ← eqnAt G ``Cleap.Tests.N.L.zero
+  let eqS ← eqnAt G ``Cleap.Tests.N.L.succ
+  let z ← forallTelescopeReducing (← inferType (mkConst eqZ)) fun xs b => do
+    let some (_, _, r) := b.eq? | refuse m!"`{eqZ}` is not an equation"
+    if r.containsFVar xs[0]!.fvarId! then refuse m!"`{G}`'s zero branch uses its continuation"
+    mkLambdaFVars #[xs[1]!, xs[2]!] r
+  let st ← forallTelescopeReducing (← inferType (mkConst eqS)) fun xs b => do
+    let some (_, l, r) := b.eq? | refuse m!"`{eqS}` is not an equation"
+    let rec_ := mkAppN Gc #[xs[0]!, xs[1]!, xs[2]!, xs[3]!]
+    let r' ← kabstract r rec_
+    withLocalDeclD `r liftedTy fun rv => do
+      let r'' := r'.instantiate1 rv
+      if r''.containsFVar xs[0]!.fvarId! then
+        refuse m!"`{G}`'s step uses its continuation beyond the recursive call:{indentExpr l}"
+      mkLambdaFVars #[xs[1]!, xs[2]!, xs[3]!, rv] r''
+  -- The reference zero branch and step.
+  let z' ← withLocalDeclD `n (mkConst ``Nat) fun n => withLocalDeclD `b liftedTy fun b => do
+    mkLambdaFVars #[n, b] (← pushRef #[] (← whnfCore (mkAppN z #[n, b])))
+  let st' ← withLocalDeclD `n (mkConst ``Nat) fun n => withLocalDeclD `b liftedTy fun b =>
+    withLocalDeclD `p liftedTy fun p => withLocalDeclD `r liftedTy fun r =>
+    withLocalDeclD `p' refTy fun p' => withLocalDeclD `q' refTy fun q' => do
+      let body ← pushRef #[(p, p'), (r, q')] (← whnfCore (mkAppN st #[n, b, p, r]))
+      mkLambdaFVars #[n, b, p', q'] body
+  let hL ← rflFields (← mkAppOptM ``Cleap.Bridge.PairGenRules.IsRecLP.mk
+    #[some liftedTy, some Lad, some Gc]) m!"`{L}` (fuel levels)"
+  let hG ← rflFields (← mkAppOptM ``Cleap.Bridge.PairGenRules.IsRecP.mk
+    #[some liftedTy, some Gc, some z, some st]) m!"`{G}` (one level)"
+  let hz ← withLocalDeclD `n (mkConst ``Nat) fun n => withLocalDeclD `b liftedTy fun b => do
+    let l ← mkAppM ``Cleap.Tests.N.L.toRef #[mkAppN z #[n, b]]
+    unless ← isDefEq l (mkAppN z' #[n, b]) do refuse m!"`{G}`'s zero branch is not `rfl` in toRef"
+    mkLambdaFVars #[n, b] (← mkEqRefl l)
+  let hst ← withLocalDeclD `n (mkConst ``Nat) fun n => withLocalDeclD `b liftedTy fun b =>
+    withLocalDeclD `p liftedTy fun p => withLocalDeclD `r liftedTy fun r => do
+      let l ← mkAppM ``Cleap.Tests.N.L.toRef #[mkAppN st #[n, b, p, r]]
+      let rr := mkAppN st' #[n, b, ← mkAppM ``Cleap.Tests.N.L.toRef #[p],
+        ← mkAppM ``Cleap.Tests.N.L.toRef #[r]]
+      unless ← isDefEq l rr do refuse m!"`{G}`'s step is not `rfl` in toRef"
+      mkLambdaFVars #[n, b, p, r] (← mkEqRefl l)
+  let core ← mkAppOptM ``Cleap.Bridge.PairGenRules.IsRecP.toRef
+    #[some liftedTy, some Lad, some Gc, some z, some st, some hL, some hG, some z', some st',
+      some hz, some hst]
+  -- The statement in `f.L`'s own argument order, beta-reduced.
+  let (ty, val) ← withLocalDeclD `n (mkConst ``Nat) fun n => withLocalDeclD `a liftedTy fun a =>
+    withLocalDeclD `b liftedTy fun b => do
+      let xs := #[a, b]
+      let pv := xs[ip]!
+      let xv := xs[ix]!
+      let pf := mkAppN core #[n, pv, xv]
+      let ty ← Core.betaReduce (← instantiateMVars (← inferType pf))
+      return (← mkForallFVars #[n, a, b] ty, ← mkLambdaFVars #[n, a, b] pf)
+  addGenTheorem thm ty val
+  return thm
+
+/-- **`M.toRef_case`**: the reference form of a generated matcher `M.L` on a number, by
+`IsCaseL.toRef` with every field `rfl`. -/
+def caseToRef (L : Name) : MetaM Name := do
+  let m := L.getPrefix
+  let thm := m ++ `toRef_case
+  if (← getEnv).contains thm then return thm
+  let G := m ++ `G
+  let hL ← rflFields (← mkAppOptM ``Cleap.Bridge.AtomPairedGen.IsCaseL.mk
+    #[some (mkConst L), some (mkConst G)]) m!"`{L}` (fuel levels)"
+  let hG ← rflFields (← mkAppOptM ``Cleap.Bridge.AtomPairedGen.IsCaseG.mk #[some (mkConst G)])
+    m!"`{G}` (one level)"
+  let val ← mkAppOptM ``Cleap.Bridge.AtomPairedGen.IsCaseL.toRef
+    #[none, none, some hL, some hG]
+  let ty ← inferType val
+  addGenTheorem thm ty val
+  return thm
+
+/-- Whether `L : Nat → (Unit → N.L) → (N.L → N.L) → N.L → N.L`, a matcher's shape. -/
+def isCaseShape (L : Name) : MetaM Bool := do
+  let ci ← getConstInfo L
+  let want ← mkArrow (mkConst ``Nat) (← mkArrow (← mkArrow (mkConst ``Unit) liftedTy)
+    (← mkArrow (← mkArrow liftedTy liftedTy) (← mkArrow liftedTy liftedTy)))
+  isDefEq ci.type want
+
+/-- The simp set of a query's normal form: `q.L`, its non-recursive callees unfolded, a reference
+form per recursive callee and matcher, and the lifted maps through choices, guards and atoms. -/
+partial def collectSimp (L : Name) (seen : NameSet) (unfold : Array Name) (lemmas : Array Name) :
+    MetaM (NameSet × Array Name × Array Name) := do
+  let gen := (Cleap.Meta.generatedExt.getState (← getEnv))
+  let ci ← getConstInfo L
+  let some v := ci.value? | refuse m!"`{L}` has no value"
+  let mut seen := seen.insert L
+  let mut unfold := unfold.push L
+  let mut lemmas := lemmas
+  for c in v.getUsedConstants do
+    if seen.contains c || !(c.getString! == "L") || !gen.contains c then continue
+    seen := seen.insert c
+    if (← getEnv).contains (c.getPrefix ++ `G) then
+      if ← isCaseShape c then
+        lemmas := lemmas.push (← caseToRef c)
+      else
+        lemmas := lemmas.push (← recToRef c)
+    else
+      let (s, u, l) ← collectSimp c seen unfold lemmas
+      seen := s; unfold := u; lemmas := l
+  return (seen, unfold, lemmas)
+
+/-- The fixed lemmas of the normal form: `toRef` through a choice and a guard, the round trips. -/
+def fixedLemmas : Array Name :=
+  #[``Cleap.Bridge.AtomPairedGen.toRef_choice2, ``Cleap.Bridge.PairGenRules.toRef_ensureL,
+    ``Cleap.Bridge.PairGenRules.toRef_succ, ``Cleap.Bridge.PairGenRules.toRef_zero,
+    ``Bool.L.toRef_ofRef, ``Cleap.Tests.N.L.toRef_ofRef]
+
+/-- The run `q.L n root`, or `q.L n` for a query that takes no supply (it allocates nothing). -/
+def runAt (L : Name) (n : Expr) : MetaM Expr := do
+  let ty ← whnf (← inferType (mkApp (mkConst L) n))
+  if ty.isForall && ty.bindingDomain!.isConstOf ``KicsLean.Supply then
+    return mkApp2 (mkConst L) n (mkConst ``KicsLean.Supply.root)
+  return mkApp (mkConst L) n
+
+/-- The normal form of `(q.L n root).toRef` at the fuel variable `n`, and its proof. -/
+def normalForm (q : Name) (n : Expr) : MetaM (Expr × Expr × Expr) := do
+  let L := q ++ `L
+  let (_, unfold, lemmas) ← collectSimp L {} #[] #[]
+  let mut thms : SimpTheorems := {}
+  for u in unfold do thms ← thms.addDeclToUnfold u
+  for l in lemmas ++ fixedLemmas do thms ← thms.addConst l
+  let ctx ← Simp.mkContext {} (simpTheorems := #[thms])
+  let lhs ← mkAppM ``Cleap.Tests.N.L.toRef #[← runAt L n]
+  let (r, _) ← simp lhs ctx
+  let pf ← match r.proof? with
+    | some p => pure p
+    | none => mkEqRefl lhs
+  return (lhs, r.expr, pf)
+
+/-! ## The differ -/
+
+/-- The first structural mismatch between a prediction and the normal form: the two subterms. -/
+partial def firstMismatch (p a : Expr) : MetaM (Option (Expr × Expr)) := do
+  if ← withNewMCtxDepth (isDefEq p a) then return none
+  let p' ← whnfR p
+  let a' ← whnfR a
+  if p'.getAppFn.isConst && p'.getAppFn == a'.getAppFn &&
+      p'.getAppNumArgs == a'.getAppNumArgs then
+    for (x, y) in p'.getAppArgs.zip a'.getAppArgs do
+      if let some m ← firstMismatch x y then return some m
+    return some (p, a)
+  if p'.isLambda && a'.isLambda then
+    return ← lambdaTelescope p' fun xs b =>
+      firstMismatch b (a'.beta xs)
+  return some (p, a)
+
+/-- Names the source subterm whose prediction contains `t`, the innermost. -/
+def sourceOf (tr : Array (Expr × Path × Expr)) (t : Expr) : MetaM (Option (Path × Expr)) := do
+  let t ← instantiateMVars t
+  for (u, path, e) in tr do
+    let u ← instantiateMVars u
+    if u == t || (u.find? (· == t)).isSome then return some (path, e)
+  return none
+
+/-! ## `q.T` and `q.toRef_eq` -/
+
+/-- The translation's result for a query: `q.T` and `q.toRef_eq` emitted, and the root table
+(assigned). -/
+structure Target where
+  /-- The source term. -/
+  src : Expr
+  /-- The roots and supplies, assigned by the unification. -/
+  roots : Roots
+  /-- `q.T`, `q.toRef_eq`. -/
+  T : Name
+  toRefEq : Name
+  /-- The generated reference forms of callees. -/
+  callees : Array Name
+
+/-- **The target of a query**: translate, normalize, unify once, emit `q.T` and `q.toRef_eq`. -/
+def emitTarget (q : Name) (src : Expr) : MetaM Target := do
+  let roots ← allocRoots [] src {}
+  let trace : Trace ← IO.mkRef #[]
+  let (Tval, eqTy, eqVal, lemmas) ← withLocalDeclD `n (mkConst ``Nat) fun n => do
+    let pred ← tgt roots (some trace) [] src [] n
+    let (lhs, nf, pf) ← normalForm q n
+    unless ← isDefEq pred nf do
+      let tr ← trace.get
+      let msg ← match ← firstMismatch pred nf with
+        | some (p, a) =>
+          let src? ← sourceOf tr p
+          let mut at_ : MessageData := match src? with
+            | some (path, e) => m!"\nthe prediction of the source subterm at {toString path}:{indentExpr e}"
+            | none => m!""
+          -- Name each root of the prediction by the source position that allocated it.
+          for (path, r) in roots.toList do
+            if (p.find? (· == r)).isSome then
+              at_ := at_ ++ m!"\n{r} is the root allocated at {toString path} (one unknown or choice of \
+                the source, shared by every use of its variable)"
+          pure m!"the generated program does not match its source term: predicted{indentExpr p}\
+            \nbut the program has{indentExpr a}{at_}"
+        | none => pure m!"the generated program does not match its source term"
+      refuse msg
+    let pred ← instantiateMVars pred
+    if pred.hasMVar then
+      refuse m!"a root of the source term is not fixed by the generated program:{indentExpr pred}"
+    let Tval ← mkLambdaFVars #[n] pred
+    let eqTy ← mkForallFVars #[n] (← mkEq lhs (mkApp (mkConst (q ++ `T)) n))
+    let eqVal ← mkLambdaFVars #[n] pf
+    let (_, _, lemmas) ← collectSimp (q ++ `L) {} #[] #[]
+    return (Tval, eqTy, eqVal, lemmas)
+  let Tname := q ++ `T
+  do
+    let Tty ← mkArrow (mkConst ``Nat) refTy
+    addDecl (Declaration.defnDecl (← mkDefinitionValInferringUnsafe Tname [] Tty Tval
+      (.regular 0)))
+    Cleap.Meta.recordGenerated #[Tname]
+  let eqName := q ++ `toRef_eq
+  do
+    addGenTheorem eqName eqTy eqVal
+  let mut roots' : Roots := {}
+  for (k, v) in roots.toList do roots' := roots'.insert k (← instantiateMVars v)
+  return { src, roots := roots', T := Tname, toRefEq := eqName, callees := lemmas }
+
+/-- `#logic_target q`: emits `q.T` and `q.toRef_eq` alone (the translation's check). -/
+elab "#logic_target " id:ident : command => Elab.Command.liftTermElabM do
+  let L ← Elab.realizeGlobalConstNoOverloadWithInfo (mkIdentFrom id (id.getId ++ `L))
+  let q := L.getPrefix
+  let (src, _) ← Cleap.Bridge.Extract.ofDeclWith q
+  let t ← emitTarget q src
+  logInfo m!"{t.T}, {t.toRefEq}; callees: {t.callees}"
+
+end Cleap.Meta.PairGen
