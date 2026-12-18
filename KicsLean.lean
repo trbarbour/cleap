@@ -63,6 +63,7 @@ import KicsLean.BranchReserve
 import KicsLean.BranchParTasks
 import KicsLean.SolverProgress
 import KicsLean.RefSolver
+import KicsLean.IntervalCloser
 import KicsLean.LocalDiscovery
 import KicsLean.DeliveryPolicy
 import KicsLean.Counters

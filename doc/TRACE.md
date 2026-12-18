@@ -1103,3 +1103,21 @@ Complete; `doc/reports/REPORT-P3.md`.
 | P3.4: the observation of a pair result at the source (I5) | F5, F6, D41, L17 | `Cleap/Source/PairObs.lean` |
 | P3.4: the joint instance lemma, fields realisable apart, exposure order (I6, I7, X6) | F5, F7, F8, D41 | `Cleap/Std/ProdJoint.lean` |
 | The new modules on the migration list | L13, A1 V6 | `scripts/check-classical.sh` |
+
+## 60. Step K3 (TASK-K3.md): a checked interval closer for the reference solver
+
+Complete (K3.1, K3.2); `doc/reports/REPORT-K3.md`. K7's two claims proved for every stage, not only tabled (G6).
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| K3.1: unit bounds read from atoms, with their multipliers and meaning (G1, G4) | D40, L3 | `upperB`, `lowerB`, `upperB_spec`, `lowerB_spec`, `upperB_holds`, `lowerB_holds` (`KicsLean/IntervalCloser.lean`) |
+| K3.1: the two-atom combination accepted by the checker; the closer as a proposer (G1, G2, G3) | D14, D40, L3 | `pair_checkClose`, `pairOf`, `pairOf_checkClose`, `intervalCands`, `intervalCloser`, `intervalCloser_checkClose` |
+| K3.1: J1, closure at every radius | D40, L19 | `intervalCloser_closes`; D2, D3 (`d2_closed`, `d3_closed`, `Cleap/Tests/IntervalCloser.lean`) |
+| K3.1: J2 for every closer; enumeration unchanged on stores with a model (G5) | D40, L3 | `refSolverC_ne_close`, `refSolverC_interval_ne_close`, `intervalCloser_none_of_models`, `refSolverC_interval_of_models`; D1 (`d1_*`) |
+| K3.1: what two unit bounds cannot close (D4) | D40 | `d4_no_model_cert`, `d4_no_proposal`, `d4_split`, `d4_leaves`, `d4_pair_closes` |
+| K3.2: J3, K7 exhaustive from stage 2 at every stage, the plain answer its one candidate, covered | D40, L19, Q26 | `k7_interval_exhaustive`, `k7_interval_covered`, `k7_stages_interval` (`Cleap/Tests/K7Rounds.lean`) |
+| K3.2: J4, no round of K7 exhaustive with no closer, at any stage | D40, L19 | `k7_noCloser_never`, `k7_noCloser_not_exhaustive_ge2`, `refSolver_Γ7` |
+| K3.2: the round evaluated symbolically in credit and budget | L19, L24 | `k7_L_succ`, `pbfs7`, `search7_closed`, `search7_unknown`, `round7` |
+| K3.2: D5, the rows of C3b and Y2 with the interval closer | D40, L3 | `d5_same`, `d5_b1_closed`, `d5_open`, `d5_open_comb`, `d5_open_pair`, `d5_open_none` |
+| REPORT-S4 F7 qualified: tables, then theorems | G6 | `doc/reports/REPORT-S4.md` F7 |
+| The new module on the migration list | L13, A1 V6 | `scripts/check-classical.sh` |

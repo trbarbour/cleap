@@ -16,10 +16,14 @@ run for it, and `run_witnessed_any` drops the log premise from the run theorem a
   through E9 (`derivation_of_semA`) from its joint meaning under a valuation given by hand
   (`σC`, no search used to obtain it), then `run_witnessed_any`.
 * **K7** (`k7`, the constrained alternative unsatisfiable: `x + 1 = 0`): the plain answer is still
-  covered and witnessed at every round from stage 1 (`k7_plain`, `k7_stages`). The run is
-  exhaustive from stage 2 **only with a closer** (`pairCloser`, two-atom combinations): the box
-  enumeration alone reports the empty interval as unknown and never closes it (K2 of A2), so with
-  no closer the constrained leaf stays unresolved and no round is exhaustive (`k7_stages_noCloser`).
+  covered and witnessed at every round from some stage, whatever the closer (`k7_plain`); the
+  table `k7_stages` (stages `0..5`, `pairCloser`) shows it from stage 1. The run is exhaustive from
+  stage 2 in that table **only with a closer**: the box enumeration alone reports the empty interval
+  as unknown and never closes it (K2 of A2), so with no closer the constrained leaf stays
+  unresolved (`k7_stages_noCloser`, stages `0..7`). Both tables are only tables (G6 of
+  doc/TASK-K3.md); `Cleap.Tests.K7Rounds` proves the claims for every stage: with the interval
+  closer every round from stage 2 is exhaustive with the plain answer as its one candidate
+  (`k7_interval_covered`), and with no closer no round is exhaustive (`k7_noCloser_never`).
 -/
 
 namespace Cleap.Tests.EmptyLog
@@ -202,8 +206,9 @@ theorem k7_plain (closer : List Atom → Option Comb) : ∃ a J, ∀ j, J ≤ j 
   exact ⟨a, run_witnessed_empty (β := N) k7.ctx closer 5 k7.R (n := 0) (fun m _ => k7.bbranching m)
     (d := 1) ⟨.step hv0 h₀ hm (.nil hv σP_holds7), ha⟩ rfl⟩
 
-/-- **K7, the rounds with a closer**: the plain answer witnessed from stage 1, the unsatisfiable
-leaf closed, and every round exhaustive from stage 2. -/
+/-- **K7, the rounds with a closer**, stages `0..5`: the plain answer witnessed from stage 1, the
+unsatisfiable leaf closed, and every round listed exhaustive from stage 2. For every stage, with the
+interval closer: `Cleap.Tests.K7Rounds.k7_interval_covered`. -/
 theorem k7_stages : (List.range 6).map (fun j =>
     let r := roundI k7.ctx 5 (refSchedule pairCloser) k7.R.run j
     (r.exhaustive, r.candidates.map fun c =>
@@ -212,8 +217,9 @@ theorem k7_stages : (List.range 6).map (fun j =>
      (true, [(0, some [])]), (true, [(0, some [])])] := by
   decide +kernel
 
-/-- **K7 with no closer** (a finding): the box enumeration never closes the empty interval, so the
-unsatisfiable leaf stays an unresolved candidate and no round is exhaustive. -/
+/-- **K7 with no closer** (a finding), stages `0..7`: the box enumeration never closes the empty
+interval, so the unsatisfiable leaf stays an unresolved candidate and no round listed is exhaustive.
+For every stage: `Cleap.Tests.K7Rounds.k7_noCloser_never`. -/
 theorem k7_stages_noCloser : (List.range 8).map (fun j =>
     let r := roundI k7.ctx 5 (refSchedule fun _ => none) k7.R.run j
     (r.exhaustive, r.candidates.map fun c =>
