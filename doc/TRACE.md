@@ -1474,6 +1474,23 @@ Confirmed by reading: the name check that stops a second claim request; the erro
 | D36 the public vector | A vector over the raw columns | Expansion appends the solver's remaining vector | **Retain**, with the prefix as the guarantee |
 | D34 the scrutinee | Perhaps read as a `let` (step V6's brief, second route) | The rule needs none | **Retain** the case as a case |
 
+## 74. Step B6 (TASK-B6.md): one interface for claims, stable under imports and later evidence
+
+Complete (B6.1–B6.6); `doc/reports/REPORT-B6.md`. Inspection has no effects; derivation adds what is newly available; a theorem is asked for by the relation wanted; coverage is derived at any schedule from that schedule's registered facts.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| B6.1: one assembling theorem | D41 (Y1, Y3, H2) | `Correct.of_claims` (`PairRoute.correct_of_claims` removed); `B6Tests` §H2 |
+| B6.1: inspection apart from generation | D41, L22 (Y2, O1) | `#logic_claims` (`Capability.lean`), `#logic_derive_claims` (`PairGen.lean`); `B6Tests` §O1 (`#pure_check`) |
+| B6.2: claims that grow; reuse checked; rollback | D41, L20, L22 (Y4, Y5, O2–O4) | `checkReuse`, `declOriginExt`, rollback of env and messages (`PairGen.lean`); `B6Tests` §O2, §O3, §O4 |
+| B6.3: a theorem of a named type | L20 (Y6, O5, O6) | `CorrectRequest`, `assembleCorrect`, `logic_correct_reader%`, `logic_correct_for%`, `logic_correct%`; `B6View`, `B6ViewFacts`, `B6ViewAfter`; `B6Tests` §O6 |
+| B6.3: slots keyed by specification, view, schedule and scope | D32 (Y7, O10) | `soundKey`, `coveredKey`, `keysUnder`, `coverageAt`, `slotLabel`; `SlotA`, `SlotB`, `SlotAB`, `SlotBA`, `LawsDiamond`, `SlotSurvivor` unchanged |
+| B6.4: origins of declarations and registrations; two measurements | D32, L22 (Y8, O7) | `declOriginExt`, `regOriginExt`, `claimMeasure`, `directPremises?`, `countsText`, `@[logic_evidence]`; `B6Tests` §O7; count tests in `PairGenReg`, `V5Client` |
+| B6.5: coverage at a schedule from its evidence; the old law retired | L19, D41 (Y9, H1, H3, H4, O8) | `wrapS`, `path_wrap`, `not_sched_wrap`, `default_wrap`, `JDerivation.log_noAtom`, `defaultSchedule_resource`, `defaultSchedule_leaf` (`PathRun.lean`); `covered_of_pairing_at`, `covered_of_pairing_noAtom` (`PairRouteAt.lean`); `@[logic_schedule_fact]`, `scheduleFacts`, `coveredOutcome`; `B6Tests` §O8, §H3, §H4 |
+| B6.6: the relation proved apart from the classification | D34 (Y10, O9) | `relationLines`; records in `PairGenReg`, `V5Client` |
+| The pair case of the constructor check (P7's F5) | D32 G2 | `checkFaithfulCtorsAt`; `PairSourceGen` (`twoFreeQ` registers `source`); `B6PairEnc` (swapped reads refused) |
+| Axioms | L13 | `#print axioms` pins in `PathRun.lean`, `PairRouteAt.lean`, `B6Tests.lean` |
+
 ## 75. Step V7 (TASK-V7.md): the emitter for a recursive scrutinee; plain unary recursion
 
 Complete (V7.1–V7.4); `doc/reports/REPORT-V7.md`. Two tests have no instance as written (M3, W6/M2); Fable ruled on both, and the forms tested are recorded in the report.

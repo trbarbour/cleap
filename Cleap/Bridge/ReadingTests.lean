@@ -84,8 +84,10 @@ error: logic: `Cleap.Bridge.ReadingTests.gq`'s reading is joint (`Cleap.Bridge.R
     SourceLevelA gq.ctx (source% gq) Faithful.enc gq.L := gq_joint
 
 /--
-info: Cleap.Bridge.ReadingTests.gq: program Cleap.Bridge.ReadingTests.gq.L; typing context: generated (Cleap.Bridge.ReadingTests.gq.ctx); reading: joint (`Cleap.Bridge.ReadingTests.gq.L` may post an atom)
-  source: Cleap.Bridge.ReadingTests.gq_joint_reg; evidence: [Cleap.Bridge.ReadingTests.gq_joint_reg, Cleap.Bridge.instFaithfulNNat, Cleap.Bridge.ReadingTests.gq.typed]; axioms: propext + Quot.sound
+info: Cleap.Bridge.ReadingTests.gq: program Cleap.Bridge.ReadingTests.gq.L; typing context: generated (Cleap.Bridge.ReadingTests.gq.ctx)
+  relation proved: joint (source)
+  classification (the reader's, of the query): joint (`Cleap.Bridge.ReadingTests.gq.L` may post an atom)
+  source: Cleap.Bridge.ReadingTests.gq_joint_reg; declaration: by hand; registration: by hand (an attribute); evidence: [Cleap.Bridge.ReadingTests.gq_joint_reg, Cleap.Bridge.instFaithfulNNat, Cleap.Bridge.ReadingTests.gq.typed]; axioms: propext + Quot.sound
 -/
 #guard_msgs in #logic_record gq
 /--

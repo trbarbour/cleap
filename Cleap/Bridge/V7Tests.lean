@@ -37,14 +37,14 @@ namespace Cleap.Bridge.V7Tests
 -- `caseHaz` is paired in `Cleap.Bridge.CaseRecGen` (step V6's M3, refused there until this step).
 
 /--
-info: #logic_claims Cleap.Bridge.CaseRecTests.caseHaz:
-  correct: Cleap.Bridge.CaseRecTests.caseHaz.correct
-  certified: Cleap.Bridge.CaseRecTests.caseHaz.certified, registered
-  sound: Cleap.Bridge.CaseRecTests.caseHaz.sound, registered
-  covered: Cleap.Bridge.CaseRecTests.caseHaz.covered, registered
+info: #logic_derive_claims Cleap.Bridge.CaseRecTests.caseHaz at Cleap.Bridge.defaultSchedule:
+  Cleap.Bridge.CaseRecTests.caseHaz.certified: added, registered as `certified`
+  Cleap.Bridge.CaseRecTests.caseHaz.sound: added, registered as `sound`
+  Cleap.Bridge.CaseRecTests.caseHaz.covered: added, registered as `covered`
+  Cleap.Bridge.CaseRecTests.caseHaz.correct: added
 -/
 #guard_msgs in
-#logic_claims Cleap.Bridge.CaseRecTests.caseHaz
+#logic_derive_claims Cleap.Bridge.CaseRecTests.caseHaz
 
 /-- **L1.** The generated correctness claim of `caseHaz`. -/
 example : Cleap.Bridge.Correct Cleap.Bridge.CaseRecTests.caseHaz.ctx Cleap.Bridge.defaultSchedule
@@ -76,14 +76,14 @@ reference forms: [Cleap.Tests.Constraints.add.toRef_rec, Cleap.Bridge.V7Tests.sh
 #logic_pairing shareHaz
 
 /--
-info: #logic_claims Cleap.Bridge.V7Tests.shareHaz:
-  correct: Cleap.Bridge.V7Tests.shareHaz.correct
-  certified: Cleap.Bridge.V7Tests.shareHaz.certified, registered
-  sound: Cleap.Bridge.V7Tests.shareHaz.sound, registered
-  covered: Cleap.Bridge.V7Tests.shareHaz.covered, registered
+info: #logic_derive_claims Cleap.Bridge.V7Tests.shareHaz at Cleap.Bridge.defaultSchedule:
+  Cleap.Bridge.V7Tests.shareHaz.certified: added, registered as `certified`
+  Cleap.Bridge.V7Tests.shareHaz.sound: added, registered as `sound`
+  Cleap.Bridge.V7Tests.shareHaz.covered: added, registered as `covered`
+  Cleap.Bridge.V7Tests.shareHaz.correct: added
 -/
 #guard_msgs in
-#logic_claims shareHaz
+#logic_derive_claims shareHaz
 
 /-- **L2.** Every joint answer is read under one coherent assignment `σ`: either the scrutinee
 `x + x` reads zero and the answer is `0`, or the scrutinee is the successor of some `p` and the
@@ -139,14 +139,14 @@ reference forms: [Cleap.Tests.Constraints.add.toRef_rec, Cleap.Bridge.V7Tests.fa
 #logic_pairing failHaz
 
 /--
-info: #logic_claims Cleap.Bridge.V7Tests.failHaz:
-  correct: Cleap.Bridge.V7Tests.failHaz.correct
-  certified: Cleap.Bridge.V7Tests.failHaz.certified, registered
-  sound: Cleap.Bridge.V7Tests.failHaz.sound, registered
-  covered: Cleap.Bridge.V7Tests.failHaz.covered, registered
+info: #logic_derive_claims Cleap.Bridge.V7Tests.failHaz at Cleap.Bridge.defaultSchedule:
+  Cleap.Bridge.V7Tests.failHaz.certified: added, registered as `certified`
+  Cleap.Bridge.V7Tests.failHaz.sound: added, registered as `sound`
+  Cleap.Bridge.V7Tests.failHaz.covered: added, registered as `covered`
+  Cleap.Bridge.V7Tests.failHaz.correct: added
 -/
 #guard_msgs in
-#logic_claims failHaz
+#logic_derive_claims failHaz
 
 /-- **L3.** Every joint answer comes from the successor branch: under one coherent assignment the
 scrutinee `x + x` is the successor of some `p`, and the answer is `p`'s value. -/
@@ -183,14 +183,14 @@ reference forms: [Cleap.Tests.Constraints.add.toRef_rec, Cleap.Bridge.V7Tests.ne
 #logic_pairing nestArg
 
 /--
-info: #logic_claims Cleap.Bridge.V7Tests.nestArg:
-  correct: Cleap.Bridge.V7Tests.nestArg.correct
-  certified: Cleap.Bridge.V7Tests.nestArg.certified, registered
-  sound: Cleap.Bridge.V7Tests.nestArg.sound, registered
-  covered: Cleap.Bridge.V7Tests.nestArg.covered, registered
+info: #logic_derive_claims Cleap.Bridge.V7Tests.nestArg at Cleap.Bridge.defaultSchedule:
+  Cleap.Bridge.V7Tests.nestArg.certified: added, registered as `certified`
+  Cleap.Bridge.V7Tests.nestArg.sound: added, registered as `sound`
+  Cleap.Bridge.V7Tests.nestArg.covered: added, registered as `covered`
+  Cleap.Bridge.V7Tests.nestArg.correct: added
 -/
 #guard_msgs in
-#logic_claims nestArg
+#logic_derive_claims nestArg
 
 /-! ## M2: soundness alone, completeness refused for its own reason (W6) -/
 

@@ -36,14 +36,14 @@ reference forms: [Cleap.Bridge.V7Client.six.toRef_rec]
 #logic_pairing sixQ
 
 /--
-info: #logic_claims Cleap.Bridge.V7Client.sixQ:
-  correct: Cleap.Bridge.V7Client.sixQ.correct
-  certified: Cleap.Bridge.V7Client.sixQ.certified, registered
-  sound: Cleap.Bridge.V7Client.sixQ.sound, registered
-  covered: Cleap.Bridge.V7Client.sixQ.covered, registered
+info: #logic_derive_claims Cleap.Bridge.V7Client.sixQ at Cleap.Bridge.defaultSchedule:
+  Cleap.Bridge.V7Client.sixQ.certified: added, registered as `certified`
+  Cleap.Bridge.V7Client.sixQ.sound: added, registered as `sound`
+  Cleap.Bridge.V7Client.sixQ.covered: added, registered as `covered`
+  Cleap.Bridge.V7Client.sixQ.correct: added
 -/
 #guard_msgs in
-#logic_claims sixQ
+#logic_derive_claims sixQ
 
 /-- **L5.** The generated correctness claim, at its type. -/
 example : Cleap.Bridge.Correct sixQ.ctx Cleap.Bridge.defaultSchedule (source% sixQ)

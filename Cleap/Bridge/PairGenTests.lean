@@ -248,13 +248,13 @@ theorem call5M_obs_two : Cleap.Source.Obs (source% Cleap.Bridge.S5Call5.call5M)
 /-! ## C1 after V5.4: the generated claims apply no pairing rule -/
 
 /--
-info: LetFuelCall.call5.covered: 0 rule applications: ; hand lemmas called: LetFuelCall.call5.bbranching, LetFuelCall.call5.cmpF, LetFuelCall.call5.good, LetFuelCall.call5.keyCons, LetFuelCall.call5.legal, LetFuelCall.call5.natOnly, LetFuelCall.call5.typed, PairRoute.covered_of_pairing
+info: LetFuelCall.call5.covered: 0 rule applications: ; hand lemmas called: LetFuelCall.call5.bbranching, LetFuelCall.call5.cmpF, LetFuelCall.call5.good, LetFuelCall.call5.keyCons, LetFuelCall.call5.legal, LetFuelCall.call5.natOnly, LetFuelCall.call5.typed, PairRoute.covered_of_pairing_at, defaultSchedule_leaf, defaultSchedule_resource
 ---
-info: S5Guard.call6.covered: 0 rule applications: ; hand lemmas called: PairRoute.covered_of_pairing, S5Guard.call6.bbranching, S5Guard.call6.cmpF, S5Guard.call6.good, S5Guard.call6.keyCons, S5Guard.call6.legal, S5Guard.call6.natOnly, S5Guard.call6.typed
+info: S5Guard.call6.covered: 0 rule applications: ; hand lemmas called: PairRoute.covered_of_pairing_at, S5Guard.call6.bbranching, S5Guard.call6.cmpF, S5Guard.call6.good, S5Guard.call6.keyCons, S5Guard.call6.legal, S5Guard.call6.natOnly, S5Guard.call6.typed, defaultSchedule_leaf, defaultSchedule_resource
 ---
-info: S5Guard.call6U.covered: 0 rule applications: ; hand lemmas called: PairRoute.covered_of_pairing, S5Guard.call6U.bbranching, S5Guard.call6U.cmpF, S5Guard.call6U.good, S5Guard.call6U.keyCons, S5Guard.call6U.legal, S5Guard.call6U.natOnly, S5Guard.call6U.typed
+info: S5Guard.call6U.covered: 0 rule applications: ; hand lemmas called: PairRoute.covered_of_pairing_at, S5Guard.call6U.bbranching, S5Guard.call6U.cmpF, S5Guard.call6U.good, S5Guard.call6U.keyCons, S5Guard.call6U.legal, S5Guard.call6U.natOnly, S5Guard.call6U.typed, defaultSchedule_leaf, defaultSchedule_resource
 ---
-info: Cleap.Tests.S5Evidence.predQ.covered: 0 rule applications: ; hand lemmas called: PairRoute.covered_of_pairing
+info: Cleap.Tests.S5Evidence.predQ.covered: 0 rule applications: ; hand lemmas called: PairRoute.covered_of_pairing_at, defaultSchedule_leaf, defaultSchedule_resource
 -/
 #guard_msgs in
 run_meta Cleap.Bridge.PairGenPins.report [`Cleap.Bridge.LetFuelCall.call5.covered,

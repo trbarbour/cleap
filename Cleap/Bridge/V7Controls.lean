@@ -39,23 +39,23 @@ theorem sixFree_obs (v : Val .nat) :
     have := Cleap.Bridge.V7Client.iter_six_of hz m
     rwa [Nat.zero_add] at this
 
--- **M5.** The counts of both clients' claims: generated premises, the bridge, query lemmas by
--- hand, registrations by hand.
+-- **M5.** The counts of both clients' claims (step B6's rule, `claimMeasure`): generated premises,
+-- schedule evidence, hand premises, whether the registration is by hand.
 /--
-info: Cleap.Bridge.V5Client.sixFree: [(certified, (2, (1, (0, 0)))),
- (sound, (3, (1, (0, 0)))),
- (covered, (7, (1, (0, 0)))),
- (correct, (3, (1, (0, 0))))]
+info: Cleap.Bridge.V5Client.sixFree: [(certified, (2, (0, (0, false)))),
+ (sound, (3, (0, (0, false)))),
+ (covered, (7, (2, (0, false)))),
+ (correct, (3, (0, (0, false))))]
 ---
-info: Cleap.Bridge.V7Client.sixQ: [(certified, (2, (1, (0, 0)))),
- (sound, (3, (1, (0, 0)))),
- (covered, (7, (1, (0, 0)))),
- (correct, (3, (1, (0, 0))))]
+info: Cleap.Bridge.V7Client.sixQ: [(certified, (2, (0, (0, false)))),
+ (sound, (3, (0, (0, false)))),
+ (covered, (7, (2, (0, false)))),
+ (correct, (3, (0, (0, false))))]
 -/
 #guard_msgs in
 run_meta do
   for q in [`Cleap.Bridge.V5Client.sixFree, `Cleap.Bridge.V7Client.sixQ] do
-    let mut out : List (Lean.Name × Nat × Nat × Nat × Nat) := []
+    let mut out : List (Lean.Name × Nat × Nat × Nat × Bool) := []
     for c in [`certified, `sound, `covered, `correct] do
       out := out ++ [(c, ← Cleap.Bridge.V5Client.counts q c)]
     Lean.logInfo m!"{q}: {out}"

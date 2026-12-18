@@ -83,8 +83,10 @@ theorem hHand_source : SourceLevel hHand.ctx (source% hHand) Faithful.enc (ofCon
   SourceLevel.of_raw (KicsLean.answers_iff_raw_of_noData hHand_noData _) (x1_hHand ▸ hHand_raw)
 
 /--
-info: Cleap.Bridge.TypingSourceTests.hHand: program Cleap.Bridge.TypingSourceTests.hHand.L; typing context: generated (Cleap.Bridge.TypingSourceTests.hHand.ctx); reading: binding
-  source: Cleap.Bridge.TypingSourceTests.hHand_source; evidence: [Cleap.Bridge.TypingSourceTests.hHand_source, Cleap.Bridge.instFaithfulBitBit, Cleap.Bridge.TypingSourceTests.hHand.typed, KicsLean.answers_iff_raw_of_noData, Cleap.Bridge.TypingSourceTests.hHand_noData]; axioms: propext + Quot.sound
+info: Cleap.Bridge.TypingSourceTests.hHand: program Cleap.Bridge.TypingSourceTests.hHand.L; typing context: generated (Cleap.Bridge.TypingSourceTests.hHand.ctx)
+  relation proved: binding (source)
+  classification (the reader's, of the query): binding
+  source: Cleap.Bridge.TypingSourceTests.hHand_source; declaration: by hand; registration: by hand (an attribute); evidence: [Cleap.Bridge.TypingSourceTests.hHand_source, Cleap.Bridge.instFaithfulBitBit, Cleap.Bridge.TypingSourceTests.hHand.typed, KicsLean.answers_iff_raw_of_noData, Cleap.Bridge.TypingSourceTests.hHand_noData]; axioms: propext + Quot.sound
 -/
 #guard_msgs in #logic_record hHand
 

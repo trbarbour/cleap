@@ -53,18 +53,18 @@ reference forms: [Cleap.Bridge.CaseRecTests.caseNestRec.M1.toRef_case,
 example : CmpF caseNestRec.ctx [] .nil (source% caseNestRec)
     fun n => (caseNestRec.L n KicsLean.Supply.root).toRef := caseNestRec.cmpF
 
-/-! The claims of `caseRec` from its generated halves (step V5's `#logic_claims`): coverage is
+/-! The claims of `caseRec` from its generated halves (`#logic_derive_claims`, step B6): coverage is
 no longer absent. -/
 
 /--
-info: #logic_claims Cleap.Bridge.PairGenTests.caseRec:
-  correct: Cleap.Bridge.PairGenTests.caseRec.correct
-  certified: Cleap.Bridge.PairGenTests.caseRec.certified, registered
-  sound: Cleap.Bridge.PairGenTests.caseRec.sound, registered
-  covered: Cleap.Bridge.PairGenTests.caseRec.covered, registered
+info: #logic_derive_claims Cleap.Bridge.PairGenTests.caseRec at Cleap.Bridge.defaultSchedule:
+  Cleap.Bridge.PairGenTests.caseRec.certified: added, registered as `certified`
+  Cleap.Bridge.PairGenTests.caseRec.sound: added, registered as `sound`
+  Cleap.Bridge.PairGenTests.caseRec.covered: added, registered as `covered`
+  Cleap.Bridge.PairGenTests.caseRec.correct: added
 -/
 #guard_msgs in
-#logic_claims caseRec
+#logic_derive_claims caseRec
 
 /-! ## M3: a recursive scrutinee, refused by name until step V7; generated since (`CmpF.caseRec`) -/
 

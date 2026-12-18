@@ -180,7 +180,9 @@ theorem call5M_unpaired : ¬ AtomPaired.SourceLevelA call5M.ctx (source% call5) 
 #guard_msgs in
 #print axioms call5M_unpaired
 /--
-info: Cleap.Bridge.LetFuelCall.call5: program Cleap.Bridge.LetFuelCall.call5.L; typing context: generated (Cleap.Bridge.LetFuelCall.call5.ctx); reading: binding
+info: Cleap.Bridge.LetFuelCall.call5: program Cleap.Bridge.LetFuelCall.call5.L; typing context: generated (Cleap.Bridge.LetFuelCall.call5.ctx)
+  relation proved: none registered
+  classification (the reader's, of the query): binding
 -/
 #guard_msgs in
 #logic_record call5

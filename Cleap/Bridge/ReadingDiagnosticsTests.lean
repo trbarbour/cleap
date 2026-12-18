@@ -96,7 +96,9 @@ run_cmd do
   modifyEnv fun env => readingExt.addEntry env (`Cleap.Bridge.ReadingDiagnosticsTests.uq, r)
 
 /--
-info: Cleap.Bridge.ReadingDiagnosticsTests.uq: program Cleap.Bridge.ReadingDiagnosticsTests.uq.L; typing context: none recorded; reading: joint (`Cleap.Bridge.ReadingDiagnosticsTests.hc.L` may post an atom: it is a callee with no recorded reading)
+info: Cleap.Bridge.ReadingDiagnosticsTests.uq: program Cleap.Bridge.ReadingDiagnosticsTests.uq.L; typing context: none recorded
+  relation proved: none registered
+  classification (the reader's, of the query): joint (`Cleap.Bridge.ReadingDiagnosticsTests.hc.L` may post an atom: it is a callee with no recorded reading)
 -/
 #guard_msgs in #logic_record uq
 
@@ -120,7 +122,9 @@ error: logic: `Cleap.Bridge.ReadingDiagnosticsTests.uq`'s reading is joint (`Cle
   | .succ _ => atom!(x + 1 ≤ 0) &> x
 
 /--
-info: Cleap.Bridge.ReadingDiagnosticsTests.unreach: program Cleap.Bridge.ReadingDiagnosticsTests.unreach.L; typing context: generated (Cleap.Bridge.ReadingDiagnosticsTests.unreach.ctx); reading: joint (`Cleap.Bridge.ReadingDiagnosticsTests.unreach.L` may post an atom)
+info: Cleap.Bridge.ReadingDiagnosticsTests.unreach: program Cleap.Bridge.ReadingDiagnosticsTests.unreach.L; typing context: generated (Cleap.Bridge.ReadingDiagnosticsTests.unreach.ctx)
+  relation proved: none registered
+  classification (the reader's, of the query): joint (`Cleap.Bridge.ReadingDiagnosticsTests.unreach.L` may post an atom)
 -/
 #guard_msgs in #logic_record unreach
 

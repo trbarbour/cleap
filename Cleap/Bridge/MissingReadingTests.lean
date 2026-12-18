@@ -55,8 +55,10 @@ error: logic: `Cleap.Bridge.MissingReadingTests.hq` has no recorded reading (the
     SourceLevelRaw (source% hq) Faithful.enc hq.L := hq_raw
 
 /--
-info: Cleap.Bridge.MissingReadingTests.hq: program Cleap.Bridge.MissingReadingTests.hq.L; typing context: none recorded; reading: none recorded
-  paired (a supplied specification, not the query's reading): Cleap.Bridge.MissingReadingTests.hq_paired; evidence: [Cleap.Bridge.MissingReadingTests.hq_paired]; axioms: propext + Quot.sound
+info: Cleap.Bridge.MissingReadingTests.hq: program Cleap.Bridge.MissingReadingTests.hq.L; typing context: none recorded
+  relation proved: raw (paired)
+  classification (the reader's, of the query): none recorded
+  paired (a supplied specification, not the query's reading): Cleap.Bridge.MissingReadingTests.hq_paired; declaration: by hand; registration: by hand (an attribute); evidence: [Cleap.Bridge.MissingReadingTests.hq_paired]; axioms: propext + Quot.sound
 -/
 #guard_msgs in #logic_record hq
 

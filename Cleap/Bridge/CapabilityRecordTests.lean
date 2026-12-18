@@ -95,8 +95,10 @@ theorem e5o_source : SourceLevel e5o.ctx (source% e5o) Faithful.enc (ofConst e5o
   SourceLevel.of_raw (KicsLean.answers_iff_raw_of_noData e5o_noData _) (x1_e5o ▸ e5o_raw)
 
 /--
-info: Cleap.Bridge.CapabilityRecordTests.e5o: program Cleap.Bridge.CapabilityRecordTests.e5o.L; typing context: generated (Cleap.Bridge.CapabilityRecordTests.e5o.ctx); reading: binding
-  source: Cleap.Bridge.CapabilityRecordTests.e5o_source; evidence: [Cleap.Bridge.CapabilityRecordTests.e5o_source, Cleap.Bridge.instFaithfulBitBit, Cleap.Bridge.CapabilityRecordTests.e5o.typed, KicsLean.answers_iff_raw_of_noData, Cleap.Bridge.CapabilityRecordTests.e5o_noData]; axioms: propext + Quot.sound
+info: Cleap.Bridge.CapabilityRecordTests.e5o: program Cleap.Bridge.CapabilityRecordTests.e5o.L; typing context: generated (Cleap.Bridge.CapabilityRecordTests.e5o.ctx)
+  relation proved: binding (source)
+  classification (the reader's, of the query): binding
+  source: Cleap.Bridge.CapabilityRecordTests.e5o_source; declaration: by hand; registration: by hand (an attribute); evidence: [Cleap.Bridge.CapabilityRecordTests.e5o_source, Cleap.Bridge.instFaithfulBitBit, Cleap.Bridge.CapabilityRecordTests.e5o.typed, KicsLean.answers_iff_raw_of_noData, Cleap.Bridge.CapabilityRecordTests.e5o_noData]; axioms: propext + Quot.sound
 -/
 #guard_msgs in #logic_record e5o
 
@@ -155,8 +157,10 @@ theorem e5c_source : SourceLevel e5c.ctx (source% e5c) Faithful.enc (ofConst e5c
 
 -- The capability's profile is the union over its evidence: classical, through `e5c.typed`.
 /--
-info: Cleap.Bridge.CapabilityRecordTests.e5c: program Cleap.Bridge.CapabilityRecordTests.e5c.L; typing context: generated (Cleap.Bridge.CapabilityRecordTests.e5c.ctx); reading: binding
-  source: Cleap.Bridge.CapabilityRecordTests.e5c_source; evidence: [Cleap.Bridge.CapabilityRecordTests.e5c_source, Cleap.Bridge.instFaithfulBitBit, Cleap.Bridge.CapabilityRecordTests.e5c.typed, KicsLean.answers_iff_raw_of_noData, Cleap.Bridge.CapabilityRecordTests.e5c_noData]; axioms: propext + Quot.sound + Classical.choice
+info: Cleap.Bridge.CapabilityRecordTests.e5c: program Cleap.Bridge.CapabilityRecordTests.e5c.L; typing context: generated (Cleap.Bridge.CapabilityRecordTests.e5c.ctx)
+  relation proved: binding (source)
+  classification (the reader's, of the query): binding
+  source: Cleap.Bridge.CapabilityRecordTests.e5c_source; declaration: by hand; registration: by hand (an attribute); evidence: [Cleap.Bridge.CapabilityRecordTests.e5c_source, Cleap.Bridge.instFaithfulBitBit, Cleap.Bridge.CapabilityRecordTests.e5c.typed, KicsLean.answers_iff_raw_of_noData, Cleap.Bridge.CapabilityRecordTests.e5c_noData]; axioms: propext + Quot.sound + Classical.choice
 -/
 #guard_msgs in #logic_record e5c
 
@@ -232,9 +236,11 @@ end E3
 
 -- The builder alone is constructive; the profile is classical through `chosenLaws`.
 /--
-info: Cleap.Bridge.CapabilityRecordTests.e5f: program Cleap.Bridge.CapabilityRecordTests.e5f.L; typing context: generated (Cleap.Bridge.CapabilityRecordTests.e5f.ctx); reading: binding
-  source: Cleap.Bridge.CapabilityRecordTests.e5f_source; evidence: [Cleap.Bridge.CapabilityRecordTests.e5f_source, Cleap.Bridge.CapabilityRecordTests.mkFaithful, Cleap.Bridge.CapabilityRecordTests.chosenLaws, Cleap.Bridge.CapabilityRecordTests.e5f.typed]; axioms: propext + Quot.sound + Classical.choice
-  sourceRaw: Cleap.Bridge.CapabilityRecordTests.e5f_sourceRaw; evidence: [Cleap.Bridge.CapabilityRecordTests.e5f_sourceRaw, Cleap.Bridge.CapabilityRecordTests.mkFaithful, Cleap.Bridge.CapabilityRecordTests.chosenLaws]; axioms: propext + Quot.sound + Classical.choice
+info: Cleap.Bridge.CapabilityRecordTests.e5f: program Cleap.Bridge.CapabilityRecordTests.e5f.L; typing context: generated (Cleap.Bridge.CapabilityRecordTests.e5f.ctx)
+  relation proved: binding (source), raw (sourceRaw)
+  classification (the reader's, of the query): binding
+  source: Cleap.Bridge.CapabilityRecordTests.e5f_source; declaration: by hand; registration: by hand (an attribute); evidence: [Cleap.Bridge.CapabilityRecordTests.e5f_source, Cleap.Bridge.CapabilityRecordTests.mkFaithful, Cleap.Bridge.CapabilityRecordTests.chosenLaws, Cleap.Bridge.CapabilityRecordTests.e5f.typed]; axioms: propext + Quot.sound + Classical.choice
+  sourceRaw: Cleap.Bridge.CapabilityRecordTests.e5f_sourceRaw; declaration: by hand; registration: by hand (an attribute); evidence: [Cleap.Bridge.CapabilityRecordTests.e5f_sourceRaw, Cleap.Bridge.CapabilityRecordTests.mkFaithful, Cleap.Bridge.CapabilityRecordTests.chosenLaws]; axioms: propext + Quot.sound + Classical.choice
 -/
 #guard_msgs in #logic_record e5f
 

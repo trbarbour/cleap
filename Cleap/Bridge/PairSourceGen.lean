@@ -98,21 +98,28 @@ theorem twoFreeQ_source : SourceLevel twoFreeQ.ctx (source% twoFreeQ) Faithful.e
   exact ⟨fun _ => ⟨0, σof u v, (σof_ok u v).1, (σof_ok u v).2, hole0 u v, hole1 u v⟩,
     fun _ => ⟨Faithful.total u, Faithful.total v⟩⟩
 
-/-! ## C3 and M6: what the generator and registration say today -/
+/-! ## C3 and M6: what the generator and registration say
+
+Registration of `source` for the pair result is accepted since step B6, which added the pair case
+of the constructor check (F5 of `doc/reports/REPORT-P7.md`): the field reads are the fields'
+registered encodings after the projections. No conservation theorem is asked for. -/
 
 /--
 info: twoFreeQ: typed: twoFreeQ.typed; not conserving: the result type has no `Conserves` instance
 -/
 #guard_msgs in #logic_typing twoFreeQ
 
-/--
-error: logic: Bit × Bit does not have the constructors of the source type
-  Ty.bit.pair Ty.bit
--/
-#guard_msgs in
 @[logic_capability twoFreeQ source]
 theorem twoFreeQ_source_reg : SourceLevel twoFreeQ.ctx (source% twoFreeQ) Faithful.enc twoFreeQ.L :=
   twoFreeQ_source
+
+/--
+info: Cleap.Bridge.PairSourceGen.twoFreeQ: program Cleap.Bridge.PairSourceGen.twoFreeQ.L; typing context: generated (Cleap.Bridge.PairSourceGen.twoFreeQ.ctx)
+  relation proved: binding (source)
+  classification (the reader's, of the query): binding
+  source: Cleap.Bridge.PairSourceGen.twoFreeQ_source_reg; declaration: by hand; registration: by hand (an attribute); evidence: [Cleap.Bridge.PairSourceGen.twoFreeQ_source_reg, Cleap.Bridge.instFaithfulProd, Cleap.Bridge.Bit, Cleap.Source.Ty.bit, Cleap.Bridge.instFaithfulBitBit, Cleap.Bridge.PairSourceGen.twoFreeQ.typed]; axioms: propext + Quot.sound
+-/
+#guard_msgs in #logic_record twoFreeQ
 
 end Cleap.Bridge.PairSourceGen
 
@@ -128,14 +135,15 @@ every generated declaration in this module's environment, `twoFreeQ`'s included.
 #guard_msgs in
 #audit_generated
 
-/-! ## C3: `#logic_encoding` for the result type, as it is today
+/-! ## C3: `#logic_encoding` for the result type
 
-The pair encoding is found (`instFaithfulProd`) and refused by the constructor check, which has no
-case for a pair: it takes `Prod` for a type that should have two constructors (F5 of `doc/reports/REPORT-P7.md`). The fields' encodings are unchanged (C5). -/
+The pair encoding is found (`instFaithfulProd`) and passes the pair case of the constructor check
+(step B6; F5 of `doc/reports/REPORT-P7.md`). The fields' encodings are unchanged (C5). -/
 
 /--
-error: logic: Cleap.Bridge.Bit × Cleap.Bridge.Bit does not have the constructors of the source type
-  Cleap.Source.Ty.bit.pair Cleap.Source.Ty.bit
+info: Cleap.Bridge.Bit ×
+  Cleap.Bridge.Bit: faithful encoding Cleap.Bridge.instFaithfulProd as Cleap.Source.Ty.bit.pair
+  Cleap.Source.Ty.bit; field reads: the fields' registered encodings after `Prod.fst` and `Prod.snd`, read by the reader as the source pair
 -/
 #guard_msgs in #logic_encoding Cleap.Bridge.Bit × Cleap.Bridge.Bit
 
