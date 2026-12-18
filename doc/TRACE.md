@@ -998,3 +998,18 @@ This round restates Q26 as coverage of a solution, retires the superseded open s
 | D28 product lift | Each user module derives `Prod.L` | Two such modules clash at an import | **Revise:** one owner |
 | D28 scope rule | A field is in scope under a decision on its own parent | Sufficient, not necessary (the consistent alias example) | **Retain** the stricter rule |
 
+
+## 54. Step V3 (TASK-V3.md): a `let` rule for a bound term that depends on fuel; observing a choice
+
+Complete; `doc/reports/REPORT-V3.md`.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| V3.0: the reading of `add a (add b b)` as a `let`; over an unknown no single fuel serves the bound recursion, so the cheaper rule can't pair it | D34, D38, L15 | `call3_reads`, `addR_hole_total`, `bound_not_cmp` (`Cleap/Bridge/LetFuelCall.lean`) |
+| V3.1: the refining `let` rule (Y1–Y3), its comparison and sufficient condition, the constant case equal to `CmpF.let_` (G1); soundness per fuel (G2) | D34, L15, L16, L24 | `CmpF.letF`, `LetCmp`, `LetCmp.of_mono`, `BodyMono`, `CmpF.let_ofF`, `CmpF.let_ofF_eq`, `Snd.letF` (`Cleap/Bridge/PairLetF.lean`) |
+| V3.1: a body that never demands its variable, with no premise on the argument (Y4, Y5) | D34, L15 | `Demandless`, `CmpF.letDrop`, `Snd.letDrop` |
+| V3.1: monotonicity of the reference recursion in its scrutinee, which the comparison needs when the bound term is the scrutinee | D38, L24 | `recG_mono_arg`, `recL_mono_arg`, `addR_mono₂`, `addR_refines` |
+| V3.2: `add a (add b b)` paired (G3); the bound recursion evaluated twice with a choice inside is not (G4); a later approximation exposes more, one shared value (R1); an unforced argument that fails or never ends (R2) | D34, L4, L15 | `call3_paired`; `call4_paired`, `call4_not_obs_odd`, `call4M_unpaired`; `call5_bound_exposes`, `call5_paired`, `call5_obs`, `call5_no_two`; `loop_bound_unfinished`, `loopArg_paired`, `callKonst_paired` |
+| V3.3: an argument carrying an atom, ignored and demanded twice (G5) | D34, L15 | `atomArg_paired`, `atomT_fuel`, `atomDbl_paired` |
+| V3.4: `kx` observed through the shared target for `k` and the call's result under one valuation (G6); unchanged by exchanging the alternatives (G7); a branch-number reading changes (R5) | D34, L15, L17 | `Joint`, `joint_iff`, `kx_joint`, `kxSw_joint`, `kx_joint_swap`, `BranchJoint`, `branch_reading_changes` (`Cleap/Bridge/KxChoice.lean`) |
+| The new modules on the migration list | L13, A1 V6 | `scripts/check-classical.sh` |
