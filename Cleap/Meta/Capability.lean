@@ -194,6 +194,12 @@ def claimSlot (q : Name) (slot : String) (key thm : Name) (replaces? : Option Na
   | some old, some r =>
     unless old == r do
       throwError "logic: `{thm}` says it replaces `{r}`, but the slot `{slot}` of `{q}` is filled by `{old}`"
+    if thm == old then
+      throwError "logic: `{thm}` is already the registration in the slot `{slot}` of `{q}`; it can't replace itself"
+    -- A replaced theorem doesn't return (Codex on PR 158): with replacement entries for both, the
+    -- active registration would be hidden from the conflict check.
+    if (findIn replacedExt (← getEnv) (replacedKey key thm)).isSome then
+      throwError "logic: `{thm}` was replaced in the slot `{slot}` of `{q}`, so it can't return to it; register an equal theorem under another name (Y6 of doc/TASK-B5.md)"
     modifyEnv fun env => replacedExt.addEntry env (replacedKey key old, thm)
 
 /-- The lift `q.L` of a logic definition `q`. -/
@@ -890,6 +896,43 @@ def registerSpecClaim (thm q : Name) (c : Capability) (replaces? : Option Name :
       schedule := if c == .covered then sched else .anonymous, supplied,
       universal := form == 0, positives := form == 2, viewLaws := laws, lossless })
 
+/-- A registration checked against other laws of a supplied view than the ones the query has. -/
+def staleFact {γ : Type} (t laws q : Name) : MetaM γ :=
+  throwError "logic: `{t}` was checked against other laws of a supplied view than `{laws}`, the registered laws of `{q}` (imported modules disagree; Y6 of doc/TASK-B5.md); register it again against `{laws}`, or keep the laws it was checked against"
+
+/-- **The registrations that depend on a view's laws agree with them** (Y6; Codex on PR 158): the
+converse, the facts of the view and the claims of the supplied specification, read in the merged
+environment, so a replacement of the laws in one imported module and a fact registered against the
+old laws in another can't be shown together. -/
+def checkViewDeps (q : Name) : MetaM Unit := do
+  let env ← getEnv
+  let some laws := findIn capabilityExt env (viewKey q) | return
+  let some P ← programOf q | return
+  let some (_, _, view, eSup, eRd, out) := viewLawsArgs? (← thmType laws)
+    | throwError "logic: internal error, `{laws}` does not state `ViewLaws`"
+  if let some t := findIn capabilityExt env (losslessKey q) then
+    let some (e1, e2, o) := losslessArgs? (← thmType t) | staleFact t laws q
+    unless (← isDefEq e1 eSup) && (← isDefEq e2 eRd) && (← isDefEq o out) do staleFact t laws q
+  for key in [domainKey q, specFactKey q, lossKey q] do
+    if let some t := findIn capabilityExt env key then
+      let ty ← thmType t
+      let some (_, _, expected) ← viewFactStatement? t q P ty | staleFact t laws q
+      unless ← isDefEq ty expected do staleFact t laws q
+  for c in [Capability.covered, .sound] do
+    if let some t := findIn capabilityExt env (c.key q) then
+      let args := (← thmType t).getAppArgs
+      unless args.size < 14 do
+        let (e, v) := if c == .covered then (args[12]!, args[13]!) else (args[11]!, args[12]!)
+        -- A claim of the reader's term doesn't depend on the laws.
+        unless ← isDefEq e eRd do
+          unless (← isDefEq e eSup) && (← isDefEq v view) do staleFact t laws q
+
+/-- What every reader of `q`'s registrations checks first (Y6): no slot in conflict, and the
+registrations that depend on the view's laws agree with them. -/
+def checkReadable (q : Name) : MetaM Unit := do
+  checkSlots q
+  checkViewDeps q
+
 /-- Checks that `thm` proves the capability `c` of `q`, and registers it (K2). -/
 def registerCapability (thm q : Name) (c : Capability) (replaces? : Option Name := none) :
     MetaM Unit := do
@@ -1023,7 +1066,7 @@ def paramBundle (q l : Name) : MetaM (Bool × Bool) := do
 /-- The outcome of each capability of `q`. -/
 def capabilities (q : Name) : MetaM (List (Capability × Outcome)) := do
   -- Every report reads the slots through here, so each enforces the slot rule (Y6; Codex on PR 158).
-  checkSlots q
+  checkReadable q
   let env ← getEnv
   let l ← liftOf q
   let prog ← programOf q
@@ -1304,7 +1347,7 @@ def goodThm? (q : Name) : MetaM (Option Name) := do
 
 /-- **Assembles correctness** of `q` at its stated schedule, or at `sch?` (Y7). -/
 def assembleCorrect (q : Name) (sch? : Option Name := none) : MetaM Assembled := do
-  checkSlots q
+  checkReadable q
   let env ← getEnv
   let fail {γ : Type} (why : MessageData) : MetaM γ :=
     throwError m!"logic: correctness of `{q}` is not assembled: {why}"
@@ -1522,7 +1565,7 @@ correctness (N6, Z3). -/
 elab "#logic_claims " id:ident : command => do
   let l ← liftTermElabM <| realizeGlobalConstNoOverloadWithInfo (mkIdentFrom id (id.getId ++ `L))
   let q := l.getPrefix
-  liftTermElabM <| checkSlots q
+  liftTermElabM <| checkReadable q
   let (cert, cov, snd, typed) ← liftTermElabM do
     pure (← certifiedOutcome q, ← coveredOutcome q, ← soundOutcome q, ← typedCertText q)
   let env ← getEnv
@@ -1550,7 +1593,7 @@ of them is registered, an absent one is shown as not registered. -/
 elab "#logic_record " id:ident : command => do
   let l ← liftTermElabM <| realizeGlobalConstNoOverloadWithInfo (mkIdentFrom id (id.getId ++ `L))
   let q := l.getPrefix
-  liftTermElabM <| checkSlots q
+  liftTermElabM <| checkReadable q
   let env ← getEnv
   let origin := match findIn ctxOriginExt env q with
     | some .generated => s!"generated ({q ++ `ctx})"

@@ -305,6 +305,15 @@ attribute [logic_capability w5d certified replaces oneTwoB_sound] w5d_certified
 -- Saying what it replaces, it is accepted.
 attribute [logic_capability oneTwoB certified replaces oneTwoB_certified] oneTwoB_certified'
 
+-- A theorem can't replace itself, and a replaced theorem can't return (Codex on PR 158).
+/-- error: logic: `Cleap.Bridge.B5Tests.oneTwoB_certified'` is already the registration in the slot `certified` of `Cleap.Bridge.B5Tests.oneTwoB`; it can't replace itself -/
+#guard_msgs in
+attribute [logic_capability oneTwoB certified replaces oneTwoB_certified'] oneTwoB_certified'
+
+/-- error: logic: `Cleap.Bridge.B5Tests.oneTwoB_certified` was replaced in the slot `certified` of `Cleap.Bridge.B5Tests.oneTwoB`, so it can't return to it; register an equal theorem under another name (Y6 of doc/TASK-B5.md) -/
+#guard_msgs in
+attribute [logic_capability oneTwoB certified replaces oneTwoB_certified'] oneTwoB_certified
+
 /-! ## O3: assembly refuses a mismatch, naming it -/
 
 /-- A view of the other specification: `oneTwoC` registers soundness at the reader's term and
