@@ -160,8 +160,8 @@ info: Cleap.Bridge.ReadingTests.gq: program Cleap.Bridge.ReadingTests.gq.L; typi
 run_meta do
   let env ← getEnv
   let q := `Cleap.Bridge.ReadingTests.gq
-  let some src := findIn registrationExt env (Capability.source.key q) | throwError "no source"
-  let some cov := findIn registrationExt env (Capability.covered.key q) | throwError "no covered"
+  let some src := recordIn registrationExt env (Capability.source.key q) | throwError "no source"
+  let some cov := recordIn registrationExt env (Capability.covered.key q) | throwError "no covered"
   let s := src.statement.consumeMData
   let c := cov.statement.consumeMData
   let same ← isDefEq s.getAppArgs[5]! c.getAppArgs[12]!
