@@ -6,7 +6,7 @@ import Cleap.Bridge.S5Call5
 
 Tests of the three requests and the diagnostic, each on a query of its own:
 
-* **G4 / I5.** A case whose successor branch recurs has a soundness half and no completeness half:
+* **G4 / I5.** A case whose scrutinee recurs has a soundness half and no completeness half:
   `#logic_pairing_snd` emits `q.T`, `q.toRef_eq` and `q.snd`; `#logic_claims` then registers
   `certified` and `sound`, and names the refusal that leaves `covered` absent.
 * **G5.** `call5M` against `call5`'s term emits no half in any mode, and leaves nothing behind.
@@ -27,65 +27,70 @@ def present (ns : List Lean.Name) : Lean.MetaM (List (Lean.Name × Bool)) := do
 
 /-! ## G4, I5: soundness alone -/
 
-/-- A case whose successor branch recurs: the soundness half exists, the completeness half
-doesn't (no `CmpF.case` for recurring branches). -/
-@[logic] def caseRec : N :=
+/-- A case whose scrutinee recurs: the soundness half exists, the completeness half doesn't (the
+emitter has stage one of `CmpF.case` only; step V6.4, W6). Until step V6.4 this test used a case
+whose successor branch recurs, which is now paired. -/
+@[logic] def caseScrut : N :=
   let x : N := free
-  match x with
+  match Cleap.Tests.Constraints.add x x with
   | .zero => N.zero
-  | .succ p => Cleap.Tests.Constraints.add p p
+  | .succ p => p
 
 /--
-info: #logic_pairing? Cleap.Bridge.V5Emission.caseRec:
+info: #logic_pairing? Cleap.Bridge.V5Emission.caseScrut:
   soundness (snd): available
-  completeness (cmpF): refused: #logic_pairing: a case at [1] whose branches or scrutinee recur: V4 has no `CmpF.case`
+  completeness (cmpF): refused: #logic_pairing: a case at [1] whose scrutinee recurs:
+  (Source.Tm.var Source.Var.here).recNat (Source.Tm.var Source.Var.here) (Source.Tm.var Source.Var.here).succ
+its target depends on the fuel; the emitter has stage one only (`CmpF.caseF`), and a recursive scrutinee is refused by name (step V6, W6)
 -/
 #guard_msgs in
-#logic_pairing? caseRec
+#logic_pairing? caseScrut
 
 /--
-info: Cleap.Bridge.V5Emission.caseRec.snd: 10 rule applications: Cleap.Bridge.PairSound.Snd.let_ ×1, Cleap.Bridge.PairSound.Snd.free ×1, Cleap.Bridge.PairSound.Snd.case ×1, Cleap.Bridge.PairSound.Snd.var ×4, Cleap.Bridge.PairSound.Snd.nzero ×1, Cleap.Bridge.PairRec.Snd.recNat ×1, Cleap.Bridge.PairSound.Snd.succ ×1
-reference forms: [Cleap.Bridge.V5Emission.caseRec.M1.toRef_case, Cleap.Tests.Constraints.add.toRef_rec]
+info: Cleap.Bridge.V5Emission.caseScrut.snd: 10 rule applications: Cleap.Bridge.PairSound.Snd.let_ ×1, Cleap.Bridge.PairSound.Snd.free ×1, Cleap.Bridge.PairSound.Snd.case ×1, Cleap.Bridge.PairRec.Snd.recNat ×1, Cleap.Bridge.PairSound.Snd.var ×4, Cleap.Bridge.PairSound.Snd.succ ×1, Cleap.Bridge.PairSound.Snd.nzero ×1
+reference forms: [Cleap.Tests.Constraints.add.toRef_rec, Cleap.Bridge.V5Emission.caseScrut.M1.toRef_case]
 -/
 #guard_msgs in
-#logic_pairing_snd caseRec
+#logic_pairing_snd caseScrut
 
 /--
-info: [(Cleap.Bridge.V5Emission.caseRec.T, true),
- (Cleap.Bridge.V5Emission.caseRec.toRef_eq, true),
- (Cleap.Bridge.V5Emission.caseRec.snd, true),
- (Cleap.Bridge.V5Emission.caseRec.cmpF, false)]
+info: [(Cleap.Bridge.V5Emission.caseScrut.T, true),
+ (Cleap.Bridge.V5Emission.caseScrut.toRef_eq, true),
+ (Cleap.Bridge.V5Emission.caseScrut.snd, true),
+ (Cleap.Bridge.V5Emission.caseScrut.cmpF, false)]
 -/
 #guard_msgs in
 run_meta do
-  Lean.logInfo m!"{← present [`Cleap.Bridge.V5Emission.caseRec.T,
-    `Cleap.Bridge.V5Emission.caseRec.toRef_eq, `Cleap.Bridge.V5Emission.caseRec.snd,
-    `Cleap.Bridge.V5Emission.caseRec.cmpF]}"
+  Lean.logInfo m!"{← present [`Cleap.Bridge.V5Emission.caseScrut.T,
+    `Cleap.Bridge.V5Emission.caseScrut.toRef_eq, `Cleap.Bridge.V5Emission.caseScrut.snd,
+    `Cleap.Bridge.V5Emission.caseScrut.cmpF]}"
 
 /--
-info: #logic_claims Cleap.Bridge.V5Emission.caseRec:
-  covered: absent (missing [Cleap.Bridge.V5Emission.caseRec.cmpF]; the completeness half is refused: #logic_pairing: a case at [1] whose branches or scrutinee recur: V4 has no `CmpF.case`)
+info: #logic_claims Cleap.Bridge.V5Emission.caseScrut:
+  covered: absent (missing [Cleap.Bridge.V5Emission.caseScrut.cmpF]; the completeness half is refused: #logic_pairing: a case at [1] whose scrutinee recurs:
+  (Source.Tm.var Source.Var.here).recNat (Source.Tm.var Source.Var.here) (Source.Tm.var Source.Var.here).succ
+its target depends on the fuel; the emitter has stage one only (`CmpF.caseF`), and a recursive scrutinee is refused by name (step V6, W6))
   correct: absent (needs all three claims)
-  certified: Cleap.Bridge.V5Emission.caseRec.certified, registered
-  sound: Cleap.Bridge.V5Emission.caseRec.sound, registered
+  certified: Cleap.Bridge.V5Emission.caseScrut.certified, registered
+  sound: Cleap.Bridge.V5Emission.caseScrut.sound, registered
 -/
 #guard_msgs in
-#logic_claims caseRec
+#logic_claims caseScrut
 
 /--
-info: Cleap.Bridge.V5Emission.caseRec: program Cleap.Bridge.V5Emission.caseRec.L; typing context: generated (Cleap.Bridge.V5Emission.caseRec.ctx); reading: binding
-  certified: Cleap.Bridge.V5Emission.caseRec.certified; scope: every witnessed entry, at every schedule, stopping mode, list of indices and fee slice; typed certification: the conjunction with typing (`Cleap.Bridge.V5Emission.caseRec.typed`, generated); evidence by hand: [Cleap.Bridge.V5Emission.caseRec.certified]; generated: [Cleap.Bridge.V5Emission.caseRec.good, Cleap.Bridge.V5Emission.caseRec.typed]; kind: an instance of the universal theorem `Cleap.Bridge.Certified.of_good_typed` at `Cleap.Bridge.V5Emission.caseRec.good`, `Cleap.Bridge.V5Emission.caseRec.typed`; axioms: propext + Quot.sound; typed certification axioms (with `Cleap.Bridge.V5Emission.caseRec.typed`): propext + Quot.sound
+info: Cleap.Bridge.V5Emission.caseScrut: program Cleap.Bridge.V5Emission.caseScrut.L; typing context: generated (Cleap.Bridge.V5Emission.caseScrut.ctx); reading: binding
+  certified: Cleap.Bridge.V5Emission.caseScrut.certified; scope: every witnessed entry, at every schedule, stopping mode, list of indices and fee slice; typed certification: the conjunction with typing (`Cleap.Bridge.V5Emission.caseScrut.typed`, generated); evidence by hand: [Cleap.Bridge.V5Emission.caseScrut.certified]; generated: [Cleap.Bridge.V5Emission.caseScrut.good, Cleap.Bridge.V5Emission.caseScrut.typed]; kind: an instance of the universal theorem `Cleap.Bridge.Certified.of_good_typed` at `Cleap.Bridge.V5Emission.caseScrut.good`, `Cleap.Bridge.V5Emission.caseScrut.typed`; axioms: propext + Quot.sound; typed certification axioms (with `Cleap.Bridge.V5Emission.caseScrut.typed`): propext + Quot.sound
   covered: not registered
-  sound: Cleap.Bridge.V5Emission.caseRec.sound; specification: the reader's term `source% Cleap.Bridge.V5Emission.caseRec` with the registered encoding; candidates: every candidate of every round, at every schedule and fee slice, under every valuation and instance it represents; reading: binding; evidence by hand: [Cleap.Bridge.V5Emission.caseRec.sound, Cleap.Bridge.PairRoute.sourceSound_of_snd, Cleap.Bridge.instFaithfulNNat]; generated: [Cleap.Bridge.V5Emission.caseRec.good, Cleap.Bridge.V5Emission.caseRec.typed, Cleap.Bridge.V5Emission.caseRec.snd]; kind: a theorem about this query; axioms: propext + Quot.sound
+  sound: Cleap.Bridge.V5Emission.caseScrut.sound; specification: the reader's term `source% Cleap.Bridge.V5Emission.caseScrut` with the registered encoding; candidates: every candidate of every round, at every schedule and fee slice, under every valuation and instance it represents; reading: binding; evidence by hand: [Cleap.Bridge.V5Emission.caseScrut.sound, Cleap.Bridge.PairRoute.sourceSound_of_snd, Cleap.Bridge.instFaithfulNNat]; generated: [Cleap.Bridge.V5Emission.caseScrut.good, Cleap.Bridge.V5Emission.caseScrut.typed, Cleap.Bridge.V5Emission.caseScrut.snd]; kind: a theorem about this query; axioms: propext + Quot.sound
 -/
 #guard_msgs in
-#logic_record caseRec
+#logic_record caseScrut
 
 /--
-info: 'Cleap.Bridge.V5Emission.caseRec.sound' depends on axioms: [propext, Quot.sound]
+info: 'Cleap.Bridge.V5Emission.caseScrut.sound' depends on axioms: [propext, Quot.sound]
 -/
 #guard_msgs in
-#print axioms caseRec.sound
+#print axioms caseScrut.sound
 
 /-! ## G5: `call5M` against `call5`'s term, in every mode -/
 

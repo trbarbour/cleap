@@ -173,14 +173,17 @@ error: source%: the call of `Cleap.Bridge.PairRecGen.mixGM` is not in the fragme
 #guard_msgs in
 #logic_pairing Cleap.Bridge.PairRecGen.mixQM
 
-/-- A case whose successor branch recurs: no `CmpF.case`. -/
+/-- A case whose successor branch recurs: generated since step V6.4, by `CaseRec.CmpF.caseF`
+(M1 pinned the refusal before it). -/
 @[logic] def caseRec : N :=
   let x : N := free
   match x with
   | .zero => N.zero
   | .succ p => Cleap.Tests.Constraints.add p p
 /--
-error: #logic_pairing: a case at [1] whose branches or scrutinee recur: V4 has no `CmpF.case`
+info: Cleap.Bridge.PairGenTests.caseRec.cmpF: 19 rule applications: Cleap.Bridge.PairGenRules.CmpF.letC ×1, Cleap.Bridge.PairCompleteF.Cmp.toF ×4, Cleap.Bridge.PairComplete.Cmp.free ×1, Cleap.Bridge.PairComplete.Supp.hole ×1, Cleap.Bridge.CaseRec.CmpF.caseF ×1, Cleap.Bridge.PairComplete.Cmp.var ×4, Cleap.Bridge.PairComplete.Cmp.nzero ×1, Cleap.Bridge.PairRec.CmpF.recNat ×1, Cleap.Bridge.PairRecGen.CmpF.succ ×1, Cleap.Bridge.PairComplete.Supp.succ ×1, KicsLean.N.L.Approx.succ ×2, Cleap.Bridge.PairGenRules.recL_mono_all ×1
+Cleap.Bridge.PairGenTests.caseRec.snd: 10 rule applications: Cleap.Bridge.PairSound.Snd.let_ ×1, Cleap.Bridge.PairSound.Snd.free ×1, Cleap.Bridge.PairSound.Snd.case ×1, Cleap.Bridge.PairSound.Snd.var ×4, Cleap.Bridge.PairSound.Snd.nzero ×1, Cleap.Bridge.PairRec.Snd.recNat ×1, Cleap.Bridge.PairSound.Snd.succ ×1
+reference forms: [Cleap.Bridge.PairGenTests.caseRec.M1.toRef_case, Cleap.Tests.Constraints.add.toRef_rec]
 -/
 #guard_msgs in
 #logic_pairing caseRec

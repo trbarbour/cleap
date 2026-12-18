@@ -1,4 +1,5 @@
 import Cleap.Meta.PairTarget
+import Cleap.Bridge.CaseRec
 
 /-!
 # Cleap.Meta.PairGen: the generated pairing of a number query (step V4)
@@ -29,6 +30,7 @@ is unified with the goal, and its premises become the next goals.
 | `let_ e₁ e₂` | `PairLetF.CmpF.letF`, `LetCmp.of_mono` | `Snd.let_` |
 | `recNat s z f` | `PairRec.CmpF.recNat` (`s` complete at one fuel) | `Snd.recNat` |
 | `caseNat s z f`, no recursion inside | `Cmp.toF` at fuel 1 of `Cmp.case` | `Snd.case` |
+| `caseNat s z f`, recursion in a branch, `s`'s target fuel-free | `CaseRec.CmpF.caseF` (step V6.4) | `Snd.case` |
 
 Inside `Cmp` (a scrutinee, a case): `Cmp.var`, `nzero`, `failed`, `succ`, `free`, `choice`,
 `atom`, `PairRoute.Cmp.letVar`, `PairGenRules.Cmp.letC`, `PairGenRules.Cmp.letDrop`, `PairGenRules.Cmp.caseC`.
@@ -37,12 +39,11 @@ Inside `Cmp` (a scrutinee, a case): `Cmp.var`, `nzero`, `failed`, `succ`, `free`
 on literal root lists by `decide`; supports built structurally (`Supp` constructors,
 `Supp.recL`, `Supp.caseL`, `PairGenRules.Supp.choice2`, the environment's support,
 `Supp.mono_append`); monotonicity at the reference level (`Approx.refl`, hypotheses,
-`Approx.succ`, `PairGenRules.recL_mono_all`, `choice2_mono`); an atom's operands by `rfl`. A goal
+`Approx.succ`, `PairGenRules.recL_mono_all`, `CaseRec.caseL_mono_all`, `choice2_mono`); an atom's operands by `rfl`. A goal
 outside the table is a refusal naming it.
 
 Refused (each with a message): strict equality `=:=`, a checked conditional, a guard whose
-condition is not an atom, a recursion inside a case or in `Cmp` position, a case whose subtree
-recurs, a root that the program does not fix, and a program that does not match its source
+condition is not an atom, a recursion in `Cmp` position, a case whose scrutinee recurs (named), a root that the program does not fix, and a program that does not match its source
 (the differ's report).
 -/
 
@@ -209,6 +210,7 @@ partial def solveApprox (log : RuleLog) (g : MVarId) : MetaM Unit := g.withConte
   let rule ← match a'.getAppFn.constName? with
     | some ``KicsLean.N.L.succ => pure ``KicsLean.N.L.Approx.succ
     | some ``Cleap.Bridge.PairRec.recL => pure ``Cleap.Bridge.PairGenRules.recL_mono_all
+    | some ``Cleap.Bridge.PVal.caseL => pure ``Cleap.Bridge.CaseRec.caseL_mono_all
     | some ``Cleap.choice2 => pure ``Cleap.choice2_mono
     | some ``KicsLean.ensure.L =>
       if (← whnfR a'.getAppArgs[a'.getAppNumArgs - 2]!).isAppOf ``KicsLean.linAtom then
@@ -503,7 +505,29 @@ partial def emitCmpF (gen : Gen) (path : Path) (g : MVarId) : MetaM Unit := g.wi
     solveSide log (← argGoal gs `hfm)
   | ``Cleap.Source.Tm.caseNat =>
     if ← hasRec e then
-      refuse m!"a case at {toString path} whose branches or scrutinee recur: V4 has no `CmpF.case`"
+      -- Step V6.4 (W6): stage one only. The scrutinee's target must not depend on the fuel; the
+      -- branches are paired over families (`CaseRec.CmpF.caseF`). A recursive scrutinee stays
+      -- refused by name, though its rule exists (`CaseRec.CmpF.caseRec`, REPORT-V6 P3).
+      let s := eargs[2]!
+      let some ts ← fuelFree gen (0 :: path) s τ |
+        refuse m!"a case at {toString path} whose scrutinee recurs:{indentExpr s}\nits target \
+          depends on the fuel; the emitter has stage one only (`CmpF.caseF`), and a recursive \
+          scrutinee is refused by name (step V6, W6)"
+      let (tz, tf) ← withLocalDeclD `j (mkConst ``Nat) fun j => do
+        let tz ← mkLambdaFVars #[j] (← tgt gen.roots none (1 :: path) eargs[3]! τ j)
+        let tf ← withLocalDeclD `p refTy fun p => do
+          mkLambdaFVars #[j, p] (← tgt gen.roots none (2 :: path) eargs[4]! (p :: τ) j)
+        pure (tz, tf)
+      let gs ← applyRule log g ``Cleap.Bridge.CaseRec.CmpF.caseF
+        [(`X, ← rootsUnder gen s (0 :: path)), (`ts, ts), (`TZ, tz), (`TF, tf)]
+      emitCmp gen (0 :: path) 0 (← argGoal gs `hs)
+      solveSide log (← argGoal gs `hts)
+      emitCmpF gen (1 :: path) (← argGoal gs `hz)
+      solveSide log (← argGoal gs `hzm)
+      let (_, hf) ← (← argGoal gs `hf).intro1
+      emitCmpF gen (2 :: path) hf
+      solveSide log (← argGoal gs `hfm)
+      return
     let gs ← applyRule log g ``Cleap.Bridge.PairCompleteF.Cmp.toF [(`n, mkNatLit 1)]
     emitCmp gen path 1 (← argGoal gs `h)
   | _ => refuse m!"the source construct `{c}` at {toString path}: not in V4's table"
