@@ -107,4 +107,45 @@ run_meta do
     `Cleap.Bridge.CallReading, `Cleap.Bridge.PairGenReg]
   Lean.logInfo m!"{examples.filter mods.contains}"
 
+/-! ## I5: the same query with soundness alone requested -/
+
+/-- `6 * free` again, under another name, for the soundness half alone. -/
+@[logic] def sixFreeS : N := let x : N := free; sixPlus x N.zero
+
+/--
+info: Cleap.Bridge.V5Client.sixFreeS.snd: 14 rule applications: Cleap.Bridge.PairSound.Snd.let_ ×2, Cleap.Bridge.PairSound.Snd.free ×1, Cleap.Bridge.PairSound.Snd.nzero ×1, Cleap.Bridge.PairRec.Snd.recNat ×1, Cleap.Bridge.PairSound.Snd.var ×3, Cleap.Bridge.PairSound.Snd.succ ×6
+reference forms: [Cleap.Bridge.V5Client.sixPlus.toRef_rec]
+-/
+#guard_msgs in
+#logic_pairing_snd sixFreeS
+
+/--
+info: #logic_claims Cleap.Bridge.V5Client.sixFreeS:
+  covered: absent (missing [Cleap.Bridge.V5Client.sixFreeS.cmpF]; the completeness half is available but not requested)
+  correct: absent (needs all three claims)
+  certified: Cleap.Bridge.V5Client.sixFreeS.certified, registered
+  sound: Cleap.Bridge.V5Client.sixFreeS.sound, registered
+-/
+#guard_msgs in
+#logic_claims sixFreeS
+
+/--
+info: [(snd, true), (cmpF, false), (natOnly, false), (sound, true), (covered, false), (correct, false)]
+-/
+#guard_msgs in
+run_meta do
+  let env ← Lean.getEnv
+  let q := `Cleap.Bridge.V5Client.sixFreeS
+  Lean.logInfo m!"{[`snd, `cmpF, `natOnly, `sound, `covered, `correct].map fun c =>
+    (c, env.contains (q ++ c))}"
+
+/--
+info: Cleap.Bridge.V5Client.sixFreeS: program Cleap.Bridge.V5Client.sixFreeS.L; typing context: generated (Cleap.Bridge.V5Client.sixFreeS.ctx); reading: binding
+  certified: Cleap.Bridge.V5Client.sixFreeS.certified; scope: every witnessed entry, at every schedule, stopping mode, list of indices and fee slice; typed certification: the conjunction with typing (`Cleap.Bridge.V5Client.sixFreeS.typed`, generated); evidence by hand: [Cleap.Bridge.V5Client.sixFreeS.certified]; generated: [Cleap.Bridge.V5Client.sixFreeS.good, Cleap.Bridge.V5Client.sixFreeS.typed]; kind: an instance of the universal theorem `Cleap.Bridge.Certified.of_good_typed` at `Cleap.Bridge.V5Client.sixFreeS.good`, `Cleap.Bridge.V5Client.sixFreeS.typed`; axioms: propext + Quot.sound; typed certification axioms (with `Cleap.Bridge.V5Client.sixFreeS.typed`): propext + Quot.sound
+  covered: not registered
+  sound: Cleap.Bridge.V5Client.sixFreeS.sound; specification: the reader's term `source% Cleap.Bridge.V5Client.sixFreeS` with the registered encoding; candidates: every candidate of every round, at every schedule and fee slice, under every valuation and instance it represents; reading: binding; evidence by hand: [Cleap.Bridge.V5Client.sixFreeS.sound, Cleap.Bridge.PairRoute.sourceSound_of_snd, Cleap.Bridge.instFaithfulNNat]; generated: [Cleap.Bridge.V5Client.sixFreeS.good, Cleap.Bridge.V5Client.sixFreeS.typed, Cleap.Bridge.V5Client.sixFreeS.snd]; kind: a theorem about this query; axioms: propext + Quot.sound
+-/
+#guard_msgs in
+#logic_record sixFreeS
+
 end Cleap.Bridge.V5Client
