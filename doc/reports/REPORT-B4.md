@@ -1,0 +1,63 @@
+# Report: step B4 (what the registered claims let a user infer)
+
+18 December 2026 · brief: `doc/TASK-B4.md` · design: `doc/DESIGN.md` D32, D39, D41, L15, L17, L20, L22 · code: `Cleap/Bridge/Statement.lean` (the statements), `Cleap/Meta/Capability.lean` (registration, `@[logic_view]`, `#logic_record`, `#logic_claims`) · tests: `Cleap/Bridge/B4Tests.lean`, `Cleap/Bridge/T6Run.lean`, `Cleap/Bridge/ClaimsTests.lean`, `Cleap/Bridge/ClaimsTypingTests.lean`, `Cleap/Bridge/S5Guard.lean`, `Cleap/Bridge/S5Call5.lean` · trace: `doc/TRACE.md` §63
+
+**Status: complete, B4.1 to B4.6.** Every check of `doc/CHECKS.md` passes on Lean 4.25.0: strict build, audit (R9: 0 declarations need `Classical.choice`), text checks, the classical check with `B4Tests.lean` added, and their self-test. Every new theorem depends on at most `propext` and `Quot.sound`, and its axioms are pinned. No audit count moved. Every claim registered before this step keeps its status; records gained text (scope, typed certification, threshold, Z4's qualification, absent directions), and no claim was dropped.
+
+> **A run now has three directions, reported apart, and a fourth derived name.**
+>
+> - **Certified**: what is shown is sound under one valuation (unchanged statement).
+> - **Covered**: every specified observation is eventually represented (unchanged statement; two named forms now told apart).
+> - **Source-sound** (new, `SourceSound`): every candidate of every round of every schedule, under every valuation that satisfies its branch and every instance it represents, read by the view, is an observation of the specification.
+> - **Correct** (`Correct`) is derived, never registered: all three for one specification and view, with universal coverage. The badge "certified and covered" stays the literal conjunction and says so.
+>
+> `one ? two` against the specification `one` is certified and covered, and not source-sound, with 2 as the witness (T1).
+
+## 1. Criteria and theorems
+
+| Item | Status | Evidence |
+| --- | --- | --- |
+| T1 | Done. `oneTwo := 1 ? 2` with `oneS := succ nzero`: certified, covered, and not source-sound. The witness: the round of stage 2 of the default schedule is cut neither by budget nor by refusal (evaluated), so `searchP_covers` gives a candidate that holds under `σ₂` and represents 2 | `oneTwo_certified`, `oneTwo_covers_one`, `oneTwo_round2`, `oneTwo_not_sound` |
+| T2 | Done for `t6` (supplied `t6pS`, viewed by `t6View`) from its view's laws, which rest on `t6_joint_paired`. Done for `e12` (the reader's term) from its pairing's soundness direction, `Snd` assembled from the former rules (`e12_snd`). `oneTwo` too. All three registered as `sound` | `t6_sound`, `e12_sound`, `oneTwo_sound`, `sound_of_snd`, `SourceSound.of_semA`, `of_answersA`, `of_sourceLevelA` |
+| T3 | Done. `SchedProgress (noNodes sch) ↔ SchedProgress sch` is `Iff.rfl`; no round of the schedule without nodes has a candidate (`rfl`), so nothing is covered | `SchedProgress.noNodes_iff`, `roundI_noNodes`, `not_coversObs_noNodes`, `call5_noNodes_not_covered` |
+| T4 | Done. `SchedProgress (frozenFuel sch) ↔ SchedProgress sch` is `Iff.rfl`; `call5`'s observation 4 is covered at no fee slice of any schedule with frozen fuel: a value at fuel 0 would be `4m` with `m < 0` (`call5_fuel_gt`) | `SchedProgress.frozenFuel_iff`, `call5_frozen_not_covered` |
+| T5 | Done. The corollaries return `CoversObs` whole (every fee slice, rounds and stopping under one valuation) beside `Certified`; a third for named positives returns the observation too | `certified_covered`, `certified_coveredOn`, `certified_coveredNamed`, `call5_both` |
+| T6 | Done. Projection, anchoring and correspondence for `t6View` against `t6pS` and `source% t6`; `t6pS` is a lossless enrichment. Registered with `@[logic_view t6]` before `t6_covered` | `t6_viewLaws`, `t6_lossless` |
+| T7 | Done. The constant view `(1, 0)` fails projection; a view that reads `x`'s coordinate off a root `t6` never allocates fails anchoring at `x = 1, y = 0` (it reads `(0, 0)`) | `constView_not_projection`, `spareView_not_anchored` |
+| T8 | Done. `PathProgress` holds for the reference schedule with any closer; it fails for the schedule without nodes (the nodes conjunct) and with frozen fuel (the fuel conjunct) | `PathProgress.ref`, `PathProgress.not_noNodes`, `PathProgress.not_frozenFuel`, `path_progress_default` |
+| R1 | Done. `CoveredOn [5]` for `w5q` (whose only observation is 1) registers, and the record says "an entry that isn't an observation is promised nothing (no proof that each is one)"; the empty list is refused | `w5q_on5`, `w5q_onNil` |
+| R2 | Done. `CoveredNamed [1, 2]` for `oneTwo` registers, "each shown to be one"; `[3]` can't be stated true | `oneTwo_named`, `oneTwo_named_three_false` |
+| R3 | Done. A wrapper (`w5q_cert := w5q_cert_inner`) and a direct proof (`oneTwo_cert_direct`) record the same scope; the direct one's kind names the theorem and its arguments, the wrapper's is "a theorem about this query", and the audit closure reaches the wrapped proof (`w5q_cert_inner` is in its evidence) | `#logic_record w5q`, `#logic_record oneTwo` |
+| R4 | Done. `hOff` (generation off) has a proof of bare `Certified` from a hand typing lemma under another name: it registers, and typed certification is absent with the typing source's reason | `hOff_cert`, `#logic_record hOff` (`ClaimsTypingTests.lean`) |
+| R5 | Done. `#logic_record` for `t6` (all three, and correct), `e12` (all three; coverage a bare named list, so no correctness row), `call6` and `predQ` (covered; certified and sound shown as not registered). `predQ_covered` is now registered | `T6Run.lean`, `B4Tests.lean`, `S5Guard.lean` |
+| R6 | Done. `#logic_claims` shows the schedule, the kind of specification (the reader's, supplied lossless, supplied restricting), Z4's qualification and "threshold: per observation and fee slice" | `#logic_claims t6`, `oneTwo`, `w5q` |
+| R7 | Done. `zq := zero ? zero` with the supplied `(zero, failed)` and the first projection: registered as restricting ("no converse registered"), no converse asked | `zq_viewLaws`, `zq_covered`, `#logic_record zq` |
+| TRACE §63, this report | Done | |
+
+## 2. Design findings
+
+**F1. Source soundness is stated for every schedule, and should stay so.** Its evidence never mentions a schedule: `searchP_sound` holds for any solver, credit, slice and budget, so `of_semA` proves it at every schedule at no extra cost. Stating it at the stated schedule only would be weaker, would make it depend on `@[logic_schedule]`, and would let a starved schedule hold it vacuously by producing nothing. A statement over all schedules holds vacuously for a starved schedule too (T3: no candidates), which is right: soundness says nothing is wrong, not that anything is shown.
+
+**F2. The correspondence law costs exactly the soundness direction of the supplied specification** (Fable's ruling, Q1). Z7 asks that the other coordinate be tied to the declared binding and its shared target root. A syntactic check of the root would make the claim depend on the lifter's private allocation (D41 rejects that), and a tie field of the form "the coordinate is the decode of some root" is met by a spare-root view at its own root. So the tie is stated semantically: `anchored`, every joint value of a run under a coherent well-typed valuation, read by the view, is an observation of the supplied specification. That is `SourceSound.of_semA`'s premise, so `ViewLaws.sourceSound` gives source soundness of the supplied specification for free. For `t6` it is one line from `t6_joint_paired`. For a specification the reader can't produce, two costs: `project` names the reader's term, so a query the reader can't read can't register a supplied specification at all (as before, N4); and `anchored` needs a pairing of the program with the supplied term, which today is written by hand (V4 generates it for the reader's term only). **Disagreement with Z7's wording, recorded:** the root and the declared binding appear nowhere in the law; a spare-root view fails a theorem (T7), not a check.
+
+**F3. "Restricting" needs more structure than a label.** R7 shows why. `(zero, failed)` has no observation, so anchoring forces its view to read nothing, and then coverage and source soundness of it both hold vacuously and register. The record says "restricting: no converse registered", which is true and tells a client nothing about how much is lost. Two proposals: (a) record a restricting specification's relation to the reader's term as a statement, `∀ v, Obs eSup v → Obs eRd (out v)` (already `project`) plus a named positive (at least one observation, `∃ v, Obs eSup v`, or a `CoveredNamed` list), so that an empty specification can't pass as a restriction; (b) report a supplied specification proved empty as such. I lean to (a), with the positive optional but shown.
+
+**F4. What a client needs to turn the three claims into one sentence.** `Correct.spec` is that sentence as a statement: every witness shown is certified; every candidate of every round of every schedule represents only observations; each observation is represented at every fee slice from some stage on, in every late round and in the stopping run. To show it to a user a client needs, beyond the three registrations: (1) the same specification and view for `sound` and `covered` (checked at display, `sameSpec`; registration doesn't yet require it); (2) universal coverage, since a named list leaves the rest unpromised; (3) typed certification, for "well-typed" to be part of the sentence; (4) for a supplied specification, the projection `out` to say which coordinate is the answer; and (5) an honest "eventually": the threshold is in `Prop`, per observation and fee slice, and gives no stopping rule, so no sentence can say "by stage J".
+
+**F5. Certification no longer requires typing to register (Z10).** B3's W4 and W7 refusals changed. A proof of bare `Certified` now registers, and typed certification is shown as the conjunction when the typing source reports a generated or hand proof, and absent with its reason otherwise. `hPairRes`, whose result type has no search instances, is refused with a message saying so (before, the typing refusal came first). The typing statement is not part of the stored claim; it is read from the typing source when shown.
+
+**F6. A supplied specification now needs registered view laws.** The only earlier one, `t6_covered`, got them (T6). Registration checks by `isDefEq` that the laws are about the query's context, program and reader's term, and that the claim's specification and view are the laws'; the laws, the converse and their dependencies join the claim's evidence.
+
+**F7. `PathProgress` needed `0 < A`, and the solver law needs every fuel from the threshold.** With `A = 0`, `A ^ d = 0` for `d > 0` and Lean's division by zero makes the allowance 0; no path exists there, so the premise loses nothing. `delivery` gives only a lower bound on a leaf's credit, so the solver must succeed at every fuel from the allowance; for the reference solver that is `refSolverC_staged`, which succeeds at every fuel from `refFuel`. The starved schedules fail on the fuel and nodes conjuncts alone, before any solver is consulted.
+
+**F8. The record's kind names a recognised specialisation with its arguments** (Z9), e.g. "an instance of the universal theorem `Certified.of_good_typed` at `t6.good`, `t6.typed`", and `ViewLaws.sourceSound` at the laws, goodness and typing. This moved the kind text of every certified record.
+
+**F9. `e12`'s coverage stays a bare named list.** It kept its status and gained the qualification. Migrating it to `CoveredNamed` is one line (`Obs (source% e12) 1` by the choice rule) and would let its record say "each shown to be one".
+
+## 3. Proposals for `doc/DESIGN.md`
+
+1. D41: record the three directions and `Correct` as built; the view laws as stated here (projection, anchoring, correspondence, and the optional converse), with F2's consequence that a supplied view's laws contain soundness's evidence.
+2. D41: give "restricting" the structure of F3 (a), or report an empty supplied specification as such.
+3. D41/D32: require at registration that `sound` and `covered` share their specification and view when both are registered, so correctness never depends on a display-time check.
+4. D32: migrate bare named lists with known observations to `CoveredNamed` (F9), and consider retiring `CoveredOn` from registration, keeping it as a derived form.
+5. L19: state the general run theorem from `PathProgress` as the next step for derived coverage; it now has its hypothesis and two controls.
