@@ -965,3 +965,36 @@ Complete; `doc/reports/REPORT-B2.md`.
 | B2.3: the open pairing of `sumTo` on the migration list | L13, A1 V6 | `scripts/check-classical.sh` (J6) |
 | B2.4: a call of a non-recursive `@[logic]` declaration read as its arguments bound once, in context order (M4); higher-order arguments, unsaturated applications and unreadable callees refused (M5) | D34, L15, L16 | `callOf` (`Cleap/Bridge/Extract.lean`); D1 `call1_reads`, `call2_reads`; J7 `sumToCall_reads`; J8 `callHof`, `unsatApp`, `callLamBody` (`Cleap/Bridge/CallReading.lean`); `callsOther` (`ExtractTests`) |
 | B2.4: a call's pairing from the callee's open pairing; distinguishable arguments; one choice used twice; two independent mutants | D34, L4, L15 | D2 `f2_open_snd`, `f2_open_cmpF`, `call2_paired`, `call2_obs`; D3 `call1_obs`; D4 `call2Rev_caught`, `call1Dup_caught`, `mutants_independent`; `callKonst_obs` |
+
+## 52. Design round after steps B2, P1.3–P1.4 and U1 (`doc/REVIEW-B2-P1-U1.md`) → planned verification
+
+This round restates Q26 as coverage of a solution, retires the superseded open statements of L19, D32, D34, D36 and D40, and extends L15, D28, D34, D36, D39, D40, Q20 and Q24. One of the review's claims was tested in Lean 4.25.0 at `468329d`: over two number roots and their fields to depth two, with zero, successor and alias decisions, 219 maps are scoped and compatible, and with every list of scoped number IDs as columns `exactOK` holds in all 3,896 cases; no acyclicity was asked, so alias cycles are included. That is evidence for the conjecture that a valid branch admits its exact store, not a proof. Two claims were confirmed by reading: `closed_no_truth` already builds the model that the run theorem takes as a premise, and `CmpF.let_` takes the bound term's completeness at one target with no fuel. Sections 53, 54 and 55 are reserved for steps S4, V3 and P2.
+
+| Decision or question | Requirements | Evidence today | Planned |
+| --- | --- | --- | --- |
+| Q26 Coverage of a source solution | L15, L19 | The run theorem starts from a derivation; `z7` takes its valuation from a search that succeeded. Goodness and typing don't exclude a key clash: two different true atoms under one key give a value under `semA` and no candidate (run; found by Codex on PR 125) | S4 Q1, Q2: derivation from semantic success for key-consistent terms (no refusal, a measure that ends the path), then `t6` at `(1, 0)` and `(2, 1)` from the source |
+| D40 The model premise | L19, L24 | A premise of `run_witnessed`; built inside `closed_no_truth` | S4 A1: a positive lemma and corollaries without the premise |
+| D36 The store for a valid branch | L14, L19 | A premise; 3,896 cases, none fails (run) | S4 A2: `Valid → exactStore ≠ none`; an unsatisfiable control and a non-valid control |
+| Q20 Generated bound on alternatives | L19 | `z7_run` takes `BBranching … 2` as a hypothesis | S4 A3: a bound from the generator's walk, one generic lemma to `BBranching` |
+| D39 Generator emissions | L14, L16 | `LawfulBProbe` and atom typing by hand | S4 A4 |
+| Q26 The empty log | L19 | N3 to N5 need a non-empty log | S4 Q3: a plain alternative beside a constrained one |
+| D36 Certificate for a stream entry | L17, L18 | `ModelCert` for one round | S4 Q4: one valuation for certificate and instance |
+| D36 Projection for a capsule | L17, L18 | None | After S4: both directions of existential projection; explicit output order through `envOf` |
+| D34 `let` over a refining bound term | L15, L16 | `CmpF.let_` takes `Cmp` for the bound term | V3.1, V3.2: the rule, `add a (add b b)`, an exposed choice, an unforced argument |
+| D34 Observing a choice | L15, L17 | `kxT` checked by search rows; a choice ID is not a number | V3.4: the shared target and the result under one valuation; alternatives exchanged |
+| D28 One owner for the product lift | L16 | Two modules that derive `Prod.L` can't be imported together | P2.1: a canonical module, the diamond test |
+| Q24 A free pair root with a scalar result | L14, L17 | Typed, not conserving | P2.2: scope from goodness, or a direct proof |
+| D39 `cleap.typing` | L20 | A generation switch | P2.3: three diagnostics |
+| D32 Missing reading | L20 | Refused; unreachable for lifted queries (B2) | None |
+
+### L23 applied to the decisions this round changes
+
+| Decision | Original assumption | What is known now | Outcome |
+| --- | --- | --- | --- |
+| Q26 | Discovery means a witness for every source answer | A witnessed candidate can cover a solution it never prints; enumeration is another property | **Revise:** coverage under one valuation, with a certificate for what is shown; enumeration left to its own specification |
+| D40 model premise | A model of the leaf's store is separate evidence | The derivation's valuation already is one | **Revise:** drop it in a corollary; keep the parameterised form |
+| D36 unbuilt store | A leaf may lack a store, and is then unresolved | No valid branch is known to lack one (run, 3,896 cases) | **Revise** once proved: an invariant violation with a defensive reason, not a normal outcome |
+| D34 `let` | The bound term has one target | A recursion's result depends on fuel; taking the larger fuel doesn't compose | **Revise:** a second rule over a refining family, beside the cheaper one |
+| D28 product lift | Each user module derives `Prod.L` | Two such modules clash at an import | **Revise:** one owner |
+| D28 scope rule | A field is in scope under a decision on its own parent | Sufficient, not necessary (the consistent alias example) | **Retain** the stricter rule |
+
