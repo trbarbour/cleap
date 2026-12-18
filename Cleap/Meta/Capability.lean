@@ -857,7 +857,7 @@ applies `{fam.head}` to {args.size} arguments, not {bs.size}"
   let mut out : Roles := {}
   for r in fam.roles do
     let some i := bs.findIdx? (·.1 == r.name)
-      | throwError "logic: `{fam.head}` has no binder named `{r.name}`, a role of the statement interface (version {statementInterfaceVersion}, roles {fam.roles.map (·.name)}): the role was renamed or removed, so the statement is not read (Y6 of doc/TASK-B7.md)"
+      | throwError "logic: `{fam.head}` has no binder named `{r.name}`, a role of the statement interface (version {statementInterfaceVersion}, roles {", ".intercalate (fam.roles.toList.map (·.name.toString))}): the role was renamed or removed, so the statement is not read (Y6 of doc/TASK-B7.md)"
     if let some h := r.typeHead? then
       let bty ← instantiateForall headTy (args.extract 0 i) >>= fun t => do
         match (← whnf t) with
