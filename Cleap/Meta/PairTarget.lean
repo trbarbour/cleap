@@ -267,6 +267,59 @@ def eqnAt (G : Name) (ctor : Name) : MetaM Name := do
     if hit then return eq
   refuse m!"`{G}` has no equation at `{ctor}`"
 
+/-- **`f.toRef_rec` for a plain unary recursion** (step V7.3, W7): `(f.L n x).toRef = recL z' st' n
+x.toRef`, by `PairRecGen.IsRecL.toRef` with every field `rfl`. The source term and the rules treat
+a recursion with no fixed parameter and one with one alike: the fixed parameter is a variable of
+the environment `τ`, and the reference form is `recL` in both. Only the recognition of the lifted
+recursion differs, by the arity of `f.G`. -/
+def recToRefUnary (L : Name) (thm : Name) : MetaM Name := do
+  let f := L.getPrefix
+  let G := f ++ `G
+  let Gc := mkConst G
+  let eqZ ← eqnAt G ``Cleap.Tests.N.L.zero
+  let eqS ← eqnAt G ``Cleap.Tests.N.L.succ
+  let z ← forallTelescopeReducing (← inferType (mkConst eqZ)) fun xs b => do
+    let some (_, _, r) := b.eq? | refuse m!"`{eqZ}` is not an equation"
+    if r.containsFVar xs[0]!.fvarId! then refuse m!"`{G}`'s zero branch uses its continuation"
+    mkLambdaFVars #[xs[1]!] r
+  let st ← forallTelescopeReducing (← inferType (mkConst eqS)) fun xs b => do
+    let some (_, l, r) := b.eq? | refuse m!"`{eqS}` is not an equation"
+    let rec_ := mkAppN Gc #[xs[0]!, xs[1]!, xs[2]!]
+    let r' ← kabstract r rec_
+    withLocalDeclD `r liftedTy fun rv => do
+      let r'' := r'.instantiate1 rv
+      if r''.containsFVar xs[0]!.fvarId! then
+        refuse m!"`{G}`'s step uses its continuation beyond the recursive call:{indentExpr l}"
+      mkLambdaFVars #[xs[1]!, xs[2]!, rv] r''
+  let z' ← withLocalDeclD `n (mkConst ``Nat) fun n => do
+    mkLambdaFVars #[n] (← pushRef #[] (← whnfCore (mkApp z n)))
+  let st' ← withLocalDeclD `n (mkConst ``Nat) fun n =>
+    withLocalDeclD `p liftedTy fun p => withLocalDeclD `r liftedTy fun r =>
+    withLocalDeclD `p' refTy fun p' => withLocalDeclD `q' refTy fun q' => do
+      let body ← pushRef #[(p, p'), (r, q')] (← whnfCore (mkAppN st #[n, p, r]))
+      mkLambdaFVars #[n, p', q'] body
+  let hL ← rflFields (← mkAppOptM ``Cleap.Bridge.PairRecGen.IsRecL.mk
+    #[some (mkConst L), some Gc]) m!"`{L}` (fuel levels)"
+  let hG ← rflFields (← mkAppOptM ``Cleap.Bridge.PairRecGen.IsRecG.mk
+    #[some Gc, some z, some st]) m!"`{G}` (one level)"
+  let hz ← withLocalDeclD `n (mkConst ``Nat) fun n => do
+    let l ← mkAppM ``Cleap.Tests.N.L.toRef #[mkApp z n]
+    unless ← isDefEq l (mkApp z' n) do refuse m!"`{G}`'s zero branch is not `rfl` in toRef"
+    mkLambdaFVars #[n] (← mkEqRefl l)
+  let hst ← withLocalDeclD `n (mkConst ``Nat) fun n =>
+    withLocalDeclD `p liftedTy fun p => withLocalDeclD `r liftedTy fun r => do
+      let l ← mkAppM ``Cleap.Tests.N.L.toRef #[mkAppN st #[n, p, r]]
+      let rr := mkAppN st' #[n, ← mkAppM ``Cleap.Tests.N.L.toRef #[p],
+        ← mkAppM ``Cleap.Tests.N.L.toRef #[r]]
+      unless ← isDefEq l rr do refuse m!"`{G}`'s step is not `rfl` in toRef"
+      mkLambdaFVars #[n, p, r] (← mkEqRefl l)
+  let val ← mkAppOptM ``Cleap.Bridge.PairRecGen.IsRecL.toRef
+    #[some (mkConst L), some Gc, some z, some st, some hL, some hG, some z', some st',
+      some hz, some hst]
+  let ty ← Core.betaReduce (← instantiateMVars (← inferType val))
+  addGenTheorem thm ty val
+  return thm
+
 /-- **`f.toRef_rec`**: the reference form of a generated recursion `f.L` with one fixed
 parameter, `(f.L n args).toRef = recL z' st' n x.toRef`, by `IsRecP.toRef` with every field `rfl`.
 Generated once per function. -/
@@ -275,6 +328,15 @@ def recToRef (L : Name) : MetaM Name := do
   let thm := f ++ `toRef_rec
   if (← getEnv).contains thm then return thm
   let G := f ++ `G
+  -- W4/W8 (Q25): a recursion whose step allocates takes a supply; the table doesn't read it, and
+  -- the refusal names the premise that has no generated proof for such a family.
+  if ((← inferType (mkConst L)).find? (·.isConstOf ``KicsLean.Supply)).isSome then
+    refuse m!"`{L}` takes a supply (its step allocates): the table doesn't read a recursion \
+      that allocates (step V7 W8, Q25). The premise such a family would need, its support at \
+      every fuel (`hts` of `CmpF.caseRec`, `hzs`/`hfs` of `CmpF.recNat`), isn't generated for it"
+  -- W7: plain unary recursion, `f.G : (N.L → N.L) → Nat → N.L → N.L`.
+  if (← inferType (mkConst G)).getForallArity == 3 then
+    return ← recToRefUnary L thm
   -- The successor level of `f.L` fixes the argument order of `f.G` (parameters, then scrutinee).
   let some eqsL ← getEqnsFor? L | refuse m!"`{L}` has no equation lemmas"
   let some eqL := eqsL[1]? | refuse m!"`{L}` is not a fuel recursion"
@@ -282,13 +344,14 @@ def recToRef (L : Name) : MetaM Name := do
     let some (_, _, r) := b.eq? | refuse m!"`{eqL}` is not an equation"
     lambdaTelescope r fun xs body => do
       unless body.isAppOf G && xs.size == 2 do
-        refuse m!"`{L}` is not a generated recursion with one fixed parameter (V4 covers \
-          exactly one), nor a case on one number whose branches are `Unit → N.L` and \
+        refuse m!"`{L}` is not a generated recursion with at most one fixed parameter (two or \
+          more are outside the table, step V7 W8), nor a case on one number whose branches are `Unit → N.L` and \
           `N.L → N.L` (a match Lean compiles into more alternatives, or a successor branch that \
           ignores its predecessor, is outside V4's case table)"
       let gargs := body.getAppArgs
       unless gargs.size == 4 do refuse m!"`{G}` does not take one parameter and a scrutinee"
-      let some ip := xs.idxOf? gargs[2]! | refuse m!"`{L}` changes its parameter"
+      let some ip := xs.idxOf? gargs[2]! |
+        refuse m!"`{L}` changes its parameter in the recursive call (outside the table, step V7 W8)"
       let some ix := xs.idxOf? gargs[3]! | refuse m!"`{L}` does not recur on an argument"
       return (ip, ix)
   let (ip, ix) := perm
