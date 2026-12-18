@@ -1087,6 +1087,25 @@ One claim was confirmed by reading: a scope entry records the parent and its ari
 | D34 `let` | One rule with a fixed target | A bound recursion over an unknown has no fixed fuel | **Revise:** two rules, nested (done in V3) |
 | D28 scope rule | A field is in scope under a decision on its own parent | Enough for products; a sum needs the constructor too | **Retain** for existence of fields; carry constructor evidence apart |
 
+## 57. Step S5 (TASK-S5.md): discovery evidence generated; Q26 for a recursive query
+
+Complete (S5.0 to S5.5); `doc/reports/REPORT-S5.md`. The three discovery statements are generated at every fuel, beside goodness and typing, and Q26 holds for `call5`, whose fuel grows with the observation.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| S5.0: the field post of a generated query, pinned (V1); a generated term that fails `KeysOK` (C4's term) | D41, L24 | `predQ_run`, `c4_guards`, `c4_not_keysOK` (`Cleap/Tests/S5Evidence.lean`) |
+| S5.0: generated declarations clear section variables; typing and the bound for plain definitions with parameters | L20, Q20 | `Types.atRoot`; `Cleap/Meta/ParamEvidence.lean` (`f.L.typed`, `f.L.aw`) |
+| S5.1: no refusal and derivation from success with the reference premise at the posting branch (C1); `RootRefs` a sufficient lemma | D41, Q26, L19 | `RefsLegal`, `no_refusal_legal`, `derivation_of_semA_legal`, `RootRefs.legal` (`KicsLean/Derive.lean`) |
+| S5.1: legality of references in scope, its bridge to the premise; the no-alias invariant | D41, L19, L24 | `KicsLean/Legal.lean` (`AtomRefs`, `N.L.Legal`, `Bool.L.Legal`, `LegalS`); `LegalS.refsLegal`, `NoAssume`, `DInv.noAlias` |
+| S5.1: legality generated (C2); typing of a match site calling an atom helper; a wrong-type post and an undecided parent refused (V3, V4) | D41, D39, L20 | `Cleap/Meta/Legal.lean` (`q.legal`, `#logic_legal`), `connectLegal`, `cleap_legal`; `Typing.typedGroup`; `Cleap/Tests/S5Legal.lean` |
+| S5.2: pathwise key consistency with a frame and regions; sequential composition, sharing, choice | D41, L19 | `KicsLean/KeyShape.lean` (`KeyS`, `Region`, `Disj`, `KeyS.seq`, `KeyS.bind`, `KeyS.choice`, `KeyS.keyCons`) |
+| S5.2: key consistency generated at every fuel (C3, C4); the clash refused with its key and payloads (V2) | D41, L19, L20 | `Cleap/Meta/Keys.lean` (`f.L.keys`, `q.keyCons`, `#logic_keys`, `keycons`), `connectKeys`, `MonoTac` mode `keys`; `Cleap/Tests/S5Keys.lean`; `t6_q26`, `e12_constrained` |
+| S5.3: the demand bound emitted per connection; a Boolean reference instance (C5) | D41, L19 | `T.L.instDemandBound` (`connectKeys`); `DemandBound KicsLean.Bool.L` (`Derive.lean`) |
+| S5.4: Q26 for `call5` at every observation, rounds and stopping (C6); the fuel grows with the observation (V5); the mutant that allocates in the duplicated argument unpaired (V7) | Q26, L15, L19, L22 | `call5_derivation`, `call5_covered`, `call5_fuel_gt`, `call5_v5`, `call5M_unpaired` (`Cleap/Bridge/S5Call5.lean`) |
+| S5.5: coverage from completeness and the generated evidence; completeness rules for a choice and an atom with fuel, and a let of a variable | Q26, L15 | `covered_of_cmpF`, `CmpF.choice`, `CmpF.atom`, `Cmp.letVar` (`Cleap/Bridge/S5Guard.lean`) |
+| S5.5: a demanded guard beside a plain alternative (C7); the guard unsatisfiable (V6); Q26 for `predQ` with its field post (C8) | Q26, L17, L19 | `call6_covered`, `call6U_covered`, `call6U_only_zero`, `predQ_covered` |
+| The new modules on the migration list | L13, A1 V6 | `scripts/check-classical.sh` |
+
 ## 58. Step B3 (TASK-B3.md): certification and coverage as registered statements
 
 Complete; `doc/reports/REPORT-B3.md`.
