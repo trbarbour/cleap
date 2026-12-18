@@ -20,10 +20,12 @@ import Cleap.Tests.EmptyLog
 * **D5** (`d5_*`): the rows of REPORT-C3b (`Cleap/Tests/Prune.lean`, as in K2's Y2) under the
   reference solver at radius 4 with the interval closer. Ten rows give the same view as the old
   solver (`combSolver`), including B1, which the reference solver without a closer leaves open
-  (`y2_b2_open`). Three rows (B4, B5, B4rev) need three atoms to close (an alias or a constructor
-  binding is a store atom beside the guard); the old solver closed them, the interval closer, like
-  `pairCloser` and no closer, leaves one unresolved candidate. No witnessed label changes, and
-  no row loses soundness (a theorem for every solver).
+  (`y2_b2_open`). Two rows (B4, B4rev) need three atoms to close (a constructor binding is a store
+  atom beside the guard); the old solver closed them, the interval closer, like `pairCloser` and no
+  closer, leaves one unresolved candidate. B5 needed three before step S7 (the alias was a store
+  atom); since S7 the store reads the log through representatives, both of B5's atoms are on one
+  column, and the interval closer closes it. No witnessed label changes, and no row loses soundness
+  (a theorem for every solver).
 -/
 
 namespace Cleap.Tests.IntervalCloser
@@ -143,9 +145,12 @@ def openRows (s : List Atom → Verdict) :=
   [pview (searchP natCtx s 10 5 b4 10), pview (searchP natCtx s 10 5 b5 10),
     pview (searchP natCtx s 40 5 b4rev 10)]
 
-/-- B4, B5 and B4rev need three atoms: the interval closer leaves one unresolved candidate. -/
+/-- B4 and B4rev need three atoms: the interval closer leaves one unresolved candidate. B5
+(`x ~ y`, then `x = 0` and `y = 1`) needed three before step S7 too; since the store reads the log
+through representatives (S7), both atoms are on `y`'s column, and the interval closer refutes them
+at the guard (the round is exhaustive, with one node less). -/
 theorem d5_open : openRows refInt =
-    [([(1, true, [])], true, false, [], 3, 10, 2), ([(2, true, [])], true, false, [], 4, 10, 3),
+    [([(1, true, [])], true, false, [], 3, 10, 2), ([], false, true, [], 3, 10, 2),
       ([(1, true, [])], true, false, [], 3, 40, 3)] := by
   decide +kernel
 
@@ -158,8 +163,11 @@ theorem d5_open_comb : openRows combSolver =
 theorem d5_open_pair : openRows (refSolverC pairCloser 4) = openRows refInt := by
   decide +kernel
 
-/-- Nor does any closer: the reference solver without one gives the same views. -/
-theorem d5_open_none : openRows (refSolver 4) = openRows refInt := by
+/-- Without a closer the reference solver leaves all three open (B5 too: two contradicting bounds
+on one column need a closer). -/
+theorem d5_open_none : openRows (refSolver 4) =
+    [([(1, true, [])], true, false, [], 3, 10, 2), ([(2, true, [])], true, false, [], 4, 10, 3),
+      ([(1, true, [])], true, false, [], 3, 40, 3)] := by
   decide +kernel
 
 /-! ## Axioms (pinned) -/

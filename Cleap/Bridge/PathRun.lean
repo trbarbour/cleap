@@ -113,10 +113,10 @@ at every fuel from the allowance `leafAllowance A d slice credit` (delivery's lo
 theorem witnessed_of_derivation_solver (solver : List Atom → Verdict) (slice : Nat) {t : α}
     {σ : Valuation} {A d : Nat} (hA : BBranching S t A) {b : Branch} {v : α}
     (hD : JDerivation S t σ d b v) (hne : b.log.isEmpty = false) {E : ExactStore}
-    (hE : exactStore S b.map b.log.cols = some E) (credit : Nat) {budget : Nat}
+    (hE : exactStore S b.map b.clog.cols = some E) (credit : Nat) {budget : Nat}
     (hb : width A d ≤ budget)
     (hs : ∀ f, leafAllowance A d slice credit ≤ f →
-      ∃ m, (solve solver f (E.atoms ++ b.log.toAtoms)).findSome? Leaf.modelOf = some m) :
+      ∃ m, (solve solver f (E.atoms ++ b.clog.toAtoms)).findSome? Leaf.modelOf = some m) :
     ∃ m, ⟨⟨v, b⟩, .witnessed m⟩ ∈ (searchP S solver credit slice t budget).candidates ∧
       b.Holds S σ := by
   obtain ⟨k, mc, hx, hp, hmd⟩ := local_discovery S solver slice t hA hD credit hb
@@ -127,7 +127,7 @@ theorem witnessed_of_derivation_solver (solver : List Atom → Verdict) (slice :
     simp only [leafAllowance]
     omega
   obtain ⟨m, hm⟩ := hs k hk
-  refine ⟨m, mem_searchP_of solver slice hx ?_, hD.1.holds_end⟩
+  refine ⟨b.log.expand b.map m, mem_searchP_of solver slice hx ?_, hD.1.holds_end⟩
   unfold leafLabel
   rw [if_neg (by rw [hne]; exact Bool.false_ne_true), hE]
   simp only
@@ -135,10 +135,10 @@ theorem witnessed_of_derivation_solver (solver : List Atom → Verdict) (slice :
 
 /-- A non-empty log gives a non-empty store. -/
 theorem store_ne_nil {b : Branch} (hne : b.log.isEmpty = false) (E : ExactStore) :
-    E.atoms ++ b.log.toAtoms ≠ [] := by
+    E.atoms ++ b.clog.toAtoms ≠ [] := by
   intro h
   have h2 := (List.append_eq_nil_iff.mp h).2
-  simp only [AtomLog.toAtoms, List.map_eq_nil_iff] at h2
+  simp only [AtomLog.toAtoms, Branch.clog, AtomLog.canonize, List.map_map, List.map_eq_nil_iff] at h2
   rw [h2] at hne
   cases hne
 
@@ -164,8 +164,8 @@ theorem run_witnessed_path (sch : ISchedule) (hR : ResourceProgress sch)
       (sch.stage j).credit hb
   | false =>
     obtain ⟨E, hE⟩ := Linear.exactStore_of_valid (JPath.valid_end S hD.1)
-    obtain ⟨J₂, h₂⟩ := hL he (max A 1) d slice (E.atoms ++ b.log.toAtoms) (by omega)
-      (store_ne_nil he E) ⟨_, hD.1.holds_end.storeModel hE⟩
+    obtain ⟨J₂, h₂⟩ := hL he (max A 1) d slice (E.atoms ++ b.clog.toAtoms) (by omega)
+      (store_ne_nil he E) ⟨_, hD.1.holds_end.storeModel (JPath.valid_end S hD.1) hE⟩
     refine ⟨max J₁ J₂, fun j hj => ?_⟩
     obtain ⟨hf, hb⟩ := h₁ j (by omega)
     exact witnessed_of_derivation_solver S (sch.solver j) slice (hA' _ hf)

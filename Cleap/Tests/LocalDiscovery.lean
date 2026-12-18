@@ -165,9 +165,9 @@ theorem sib_derivation {σ : Valuation} (hH : leafB.Holds ctx6 σ) :
 
 /-! ## Witnessed from an explicit stage -/
 
-theorem leaf_store : (exactStore ctx6 leafB.map leafB.log.cols).map
-    (fun E => (checkModel (E.atoms ++ leafB.log.toAtoms) [4],
-      storeWidth (E.atoms ++ leafB.log.toAtoms))) = some (true, 1) := by
+theorem leaf_store : (exactStore ctx6 leafB.map leafB.clog.cols).map
+    (fun E => (checkModel (E.atoms ++ leafB.clog.toAtoms) [4],
+      storeWidth (E.atoms ++ leafB.clog.toAtoms))) = some (true, 1) := by
   decide +kernel
 
 theorem pow_bound : ∀ j, 8 ≤ j → 16 * j + 64 ≤ 2 ^ j
@@ -184,7 +184,7 @@ theorem sib_witnessed : ∃ σ, ∀ j, 8 ≤ j →
   obtain ⟨σ, hH⟩ := exists_holding
   refine ⟨σ, fun j hj => ?_⟩
   have hs := leaf_store
-  cases hE : exactStore ctx6 leafB.map leafB.log.cols with
+  cases hE : exactStore ctx6 leafB.map leafB.clog.cols with
   | none => rw [hE] at hs; cases hs
   | some E =>
     rw [hE] at hs
@@ -206,7 +206,7 @@ theorem sib_schedule : ∃ σ J, ∀ j, J ≤ j →
       leafB.Holds ctx6 σ := by
   obtain ⟨σ, hH⟩ := exists_holding
   have hs := leaf_store
-  cases hE : exactStore ctx6 leafB.map leafB.log.cols with
+  cases hE : exactStore ctx6 leafB.map leafB.clog.cols with
   | none => rw [hE] at hs; cases hs
   | some E =>
     rw [hE] at hs

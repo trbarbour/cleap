@@ -74,7 +74,9 @@ namespace Cleap.Bridge
 /-- info: 'Cleap.Bridge.SourceLevel.of_raw' does not depend on any axioms -/
 #guard_msgs in #print axioms SourceLevel.of_raw
 
-/-- info: audit: 119 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 119 none; 628 generated proofs, structural, executable, profiles: 240 none, 388 propext + Quot.sound -/
+-- Step P5 follow-up: with the owner's pair instances at the root, the pair-valued queries of
+-- the bridge gain generated typing proofs (628 → 632 proofs; 635 with the bind-guard legality of step S7).
+/-- info: audit: 119 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 119 none; 635 generated proofs, structural, executable, profiles: 242 none, 393 propext + Quot.sound -/
 #guard_msgs in
 #audit_generated
 

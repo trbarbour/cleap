@@ -1390,6 +1390,25 @@ Complete (V6.1 to V6.4); `doc/reports/REPORT-V6.md`. Both stages of a case whose
 | L6's example: a recursive scrutinee paired | Q26 | `caseHaz_cmpF` (by `CmpF.caseRec`), `caseHaz_paired` |
 | Axioms | L13 | `#print axioms` pins in `CaseRec.lean` and `CaseRecTests.lean` |
 
+## 71. Step S7 (TASK-S7.md): the switch; the search reads references through representatives
+
+Complete (S7.0 to S7.4); `doc/reports/REPORT-S7.md`. Admission, refusal, validity, labels and certification switched together (X2). No statement of `Cleap/Bridge/Statement.lean` changed: the public model stays over the raw columns, by expansion (X1).
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| S7.0 (Z1, I1): the column mismatch; the matrix through the witness stream before the switch | Q27, D36 | `S7.z1`, `S7.z1_admitted`, `S7.runv`, `S7.beforeSwitch` (`KicsLean/S7Matrix.lean`) |
+| S7.1 (Z2): canonized log, column map, expansion; `ModelCert` at the raw columns | D36, X1 | `AtomLog.canonize`, `AtomLog.colMap`, `AtomLog.expand`, `colMap_lt`, `expand_cert` (`KicsLean/Canonize.lean`); `exactStoreA_expand` (`KicsLean/AliasBranch.lean`) |
+| S7.2 (X2): admission by reachability; validity through `Reach`; labels on the canonized store | D37, L17, Q27 | `LinAtom.refsOK` (`reachB`), `Branch.Valid`, `Branch.clog`, `leafLabel`, `refusalOf_deadField_iff` |
+| Z3: soundness; fewer refusals | D37, L19 | `branch_sound`, `LinAtom.refsOK_of_scoped`, `LinAtom.refsOK_extends` |
+| Z4, Z5: witnessed labels; certification with unchanged statements | D36, L14 | `branch_witnessed`, `leafLabel_some_of`, `exactStore_of_valid`, `searchIStages_cert`, `Certified.of_good_typed` |
+| Z6: run theorems and derivation without alias-freedom | D37, Q26 | `run_witnessed_any`, `run_stream_stop_any`, `derivation_of_semA`, `derivation_of_semA_legal` (`NoAssume`, `DInv.noAlias` deleted) |
+| X5: the alias-free special case | D37 | `refsOK_eq_scoped`, `reachB_eq_scopedInB`, `Branch.valid_iff_scoped`, `Branch.Valid.canonize`, `canonize_noAlias`, `expand_noAlias` |
+| I2: the matrix after the switch | Q27, L19 | `#guard`s and table in `KicsLean/S7Matrix.lean` |
+| S7.3 (Z7, X6): the bind-guard legality rule, sound and generated; `t6` without its fuel-0 check | L19, Q26 | `LegalS.bind`, `bind_rule_sound`, `N.L.unify_lg`, `Bool.L.unify_lg` (`KicsLean/Legal.lean`); generated `T.L.unify_lg` (`Cleap/Meta/Connect.lean`); walker (`Cleap/Meta/Legal.lean`); `t6.legal`, `t6_derivation` (`Cleap/Bridge/T6Run.lean`) |
+| S7.4 (I3, I4): raw order; a repeated column | D36, X1 | `AtomLog.expand_getElem`, `AtomLog.expand_repeat`; `S7.tI3`, `S7.i3_colMap`, `S7.tI4` |
+| I5, I6: records and benchmarks | L19 | `t6` record pin (`T6Run.lean`); `d5_open` row B5 (`Cleap/Tests/IntervalCloser.lean`) |
+| The new modules on the migration list | L13, A1 V6 | `scripts/check-classical.sh` |
+
 ## 72. Step P5 (TASK-P5.md): a pair result, the owner's instances on a split interface
 
 Complete for P5.0 to P5.4 (P5.5 not attempted); `doc/reports/REPORT-P5.md`. The interface is split (Q24): `Simulates`, untyped and at a scope, and `TermTyping`, typed. The product owner has instances of both, written by hand, generic in the field types.

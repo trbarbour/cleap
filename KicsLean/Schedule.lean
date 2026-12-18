@@ -122,11 +122,11 @@ any slice) witnesses the leaf, which holds under the derivation's valuation, fro
 theorem schedule_witnessed (closer : List Atom → Option Comb) (slice : Nat) {t : α}
     {σ : Valuation} {A d : Nat} (hA : BBranching S t A) {b : Branch} {v : α}
     (hD : JDerivation S t σ d b v) (hne : b.log.isEmpty = false) {E : ExactStore}
-    (hE : exactStore S b.map b.log.cols = some E) {ρ : Nat → Int}
-    (hρ : Linear.Models ρ (E.atoms ++ b.log.toAtoms)) :
+    (hE : exactStore S b.map b.clog.cols = some E) {ρ : Nat → Int}
+    (hρ : Linear.Models ρ (E.atoms ++ b.clog.toAtoms)) :
     ∃ J, ∀ j, J ≤ j → ∃ m, ⟨⟨v, b⟩, .witnessed m⟩ ∈
       (searchP S (refSolverC closer j) (2 ^ j) slice t (2 ^ j)).candidates ∧ b.Holds S σ := by
-  obtain ⟨J, hJ⟩ := schedule_threshold A d slice 0 (E.atoms ++ b.log.toAtoms) ρ
+  obtain ⟨J, hJ⟩ := schedule_threshold A d slice 0 (E.atoms ++ b.clog.toAtoms) ρ
   refine ⟨J, fun j hj => ?_⟩
   obtain ⟨-, hb, hr, hc⟩ := hJ j hj
   exact witnessed_of_derivation S closer slice hA hD hne hE hρ hr hb hc

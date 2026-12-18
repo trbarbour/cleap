@@ -9,9 +9,9 @@ Two number roots `x` and `y` (`S6ctx`), each possibly opened as a successor, and
 `i ≤ 2` (`at2 i`) on a root or a field. Maps are the ones `addBinds` builds from the root
 (`D_M1 = addBinds [] [x ↦ succ, x ~ y]`, …; each is checked by `rfl`).
 
-* **S6.0** pins what the present search does on each case (`#guard`, and the `today_*` theorems):
-  the present admission `refsOK`, the present store `exactStore`, and one round of the present
-  search `bbfs` on the terms `tM1`, `tM5`, `tM7`.
+* **S6.0** pinned what the search did before step S7 on each case; since S7 the `today_*` theorems
+  pin what the switched search does: admission `refsOK` (through representatives), the raw-column
+  store `exactStore`, and one round of `bbfs` on the terms `tM1`, `tM2`, `tM5`, `tM7`.
 * **S6.4 (R6)** states each case as a statement about **represented assignments** (X6): the
   valuations that hold for the branch, projected to the public roots `[x, y]` (`Represented`), or as
   a refusal. The internal columns of the store are not compared (X6): `exactStoreA_law` relates the
@@ -23,7 +23,7 @@ the brief is therefore the alias made **before** `x` is opened: `x ↦ y` is rec
 constructor lands on `y` (`D_M2`); the post goes through the aliased side, `x.0`.
 
 **M7's finding.** In `t6`'s shape, `x =:= succ y` records `x ↦ succ` and `x.0 ~ y`: `x.0` is in the
-raw scope, so the present search admits both atoms (`today_M7`). The refusal of REPORT-S4 F1 is the
+raw scope, so the search admitted both atoms already before step S7 (`today_M7`). The refusal of REPORT-S4 F1 is the
 shape of M1 and M2 (the field of an aliased **parent**), not `t6`'s.
 -/
 
@@ -89,35 +89,39 @@ def tM5 : N.L := .guard g0 (.bind [(x, .alias y)]) (.guard g1 (.atom (at2 y0)) .
 def tM7 : N.L := .guard g0 (.bind [(x, .ctor 1 1), (x0, .alias y)])
   (.guard g1 (.atom (at2 x)) (.guard g2 (.atom (at2 x0)) .zero))
 
-/-- One round of the present search. -/
+/-- One round of the search (through representatives since step S7). -/
 def today (t : N.L) : BResult N.L := bbfs S6ctx t 50 [Branch.root] [] ⟨[], Flags.none, [], 0⟩
-/-- One round of the prototype search. -/
-def proto (t : N.L) : BResult N.L := bbfsA S6ctx t 50 [Branch.root] [] ⟨[], Flags.none, [], 0⟩
 
 def logs (r : BResult N.L) : List AtomLog := r.answers.map (·.branch.log)
 
-/-! ## S6.0: today's behaviour -/
+/-! ## S6.0, after the switch of step S7
 
-/-- M1 today: the field of the aliased parent is refused as a dead field. -/
-theorem today_M1 : (at2 y0).refsOK S6ctx D_M1 = false ∧ (today tM1).answers.length = 0 ∧
-    (today tM1).refused = [⟨g1, .deadField⟩] := by decide
-/-- M2 today: the same, through the other side. -/
-theorem today_M2 : (at2 x0).refsOK S6ctx D_M2 = false ∧ (today tM2).answers.length = 0 ∧
-    (today tM2).refused = [⟨g1, .deadField⟩] := by decide
-/-- M3/M4 today: the post on the opened side is admitted, before and after the alias. -/
+Step S6 pinned here what the search did before S7 (M1, M2 and M5 refused as dead fields; M3, M6, M7
+admitted; no store for `y.0` in raw scope). Since S7 the search admits through representatives
+(`refsOK` checks `Reach`); the earlier pins are recorded in doc/reports/REPORT-S7.md (I1) and in
+`KicsLean.S7Matrix`. -/
+
+/-- M1 since S7: the field of the aliased parent is admitted, and the round answers with it logged. -/
+theorem today_M1 : (at2 y0).refsOK S6ctx D_M1 = true ∧ (today tM1).answers.length = 1 ∧
+    (today tM1).refused = [] := by decide
+/-- M2 since S7: the same, through the other side. -/
+theorem today_M2 : (at2 x0).refsOK S6ctx D_M2 = true ∧ (today tM2).answers.length = 1 ∧
+    (today tM2).refused = [] := by decide
+/-- M3/M4: the post on the opened side is admitted, before and after the alias. -/
 theorem today_M3 : (at2 x0).refsOK S6ctx D_x = true ∧ (at2 x0).refsOK S6ctx D_M1 = true := by decide
-/-- M5 today: refused. -/
+/-- M5: refused, as before. -/
 theorem today_M5 : (at2 y0).refsOK S6ctx D_M5 = false ∧ (today tM5).refused = [⟨g1, .deadField⟩] := by
   decide
-/-- M6 today: the post on `x.0` before the alias is admitted, stays in raw scope after it, and the
-guard probed again under the alias goes on (raw payloads compared). -/
+/-- M6: the post on `x.0` before the alias is admitted, stays admitted after it, and the guard probed
+again under the alias goes on (raw payloads compared). -/
 theorem today_M6 : (at2 x0).refsOK S6ctx D_xy = true ∧ (at2 x0).refsOK S6ctx D_M6 = true ∧
     N.L.bprobe ⟨D_M6, [(g1, at2 x0)]⟩ (.guard g1 (.atom (at2 x0)) .zero) = .value .zero :=
   ⟨by decide, by decide, rfl⟩
-/-- M7 today: both atoms admitted, one answer whose log holds both. -/
+/-- M7: both atoms admitted, one answer whose log holds both. -/
 theorem today_M7 : (at2 x).refsOK S6ctx D_M7 = true ∧ (at2 x0).refsOK S6ctx D_M7 = true ∧
     logs (today tM7) = [[(g2, at2 x0), (g1, at2 x)]] ∧ (today tM7).refused = [] := by decide
-/-- The present store of M1's log column `y.0` is not built (it is out of raw scope). -/
+/-- The raw-column store of M1's log column `y.0` is still not built (it is out of raw scope); the
+store the search builds reads it as `x.0` (`M1`). -/
 theorem today_store_M1 : (exactStore S6ctx D_M1 [y0]).isNone = true := by decide
 
 /-! ## S6.4: the matrix (R6) -/
@@ -154,23 +158,23 @@ def bM1 : Branch := ⟨D_M1, [(g1, at2 y0)]⟩
 /-- The branch of M2. -/
 def bM2 : Branch := ⟨D_M2, [(g1, at2 x0)]⟩
 
-/-- **M1, admitted.** The atom on `y.0` is admitted through `x`'s decision, the prototype search
+/-- **M1, admitted.** The atom on `y.0` is admitted through `x`'s decision, the search
 answers with it logged, and the store reads the column as `x.0` (its representative). -/
-theorem M1 : (at2 y0).refsOKA S6ctx D_M1 = true ∧ logs (proto tM1) = [bM1.log] ∧
-    (proto tM1).refused = [] ∧ bM1.log.canonize D_M1 = [(g1, at2 x0)] ∧
+theorem M1 : (at2 y0).refsOK S6ctx D_M1 = true ∧ logs (today tM1) = [bM1.log] ∧
+    (today tM1).refused = [] ∧ bM1.log.canonize D_M1 = [(g1, at2 x0)] ∧
     (exactStoreA S6ctx D_M1 bM1.log).map (·.cols) = some [x0] := by decide
 
-theorem M1_valid : bM1.ValidA S6ctx :=
+theorem M1_valid : bM1.Valid S6ctx :=
   ⟨wellScoped_sound (by decide), (compatibleB_iff _ _).mp (by decide),
-    fun e he z hz => (LinAtom.refsOKA_spec (a := at2 y0) (by decide) z (by
+    fun e he z hz => (LinAtom.refsOK_spec (a := at2 y0) (by decide) z (by
       simp only [bM1, List.mem_singleton] at he; subst he; exact hz)), by decide⟩
 
 /-- M1's store relates the column to `x.0`: a model of it gives a valuation that satisfies the map
 and makes the atom on `y.0` true (R4), and every valuation that holds gives a model (R4). -/
 theorem M1_store : ∃ E, exactStoreA S6ctx D_M1 bM1.log = some E ∧ E.cols = [x0] ∧
-    ((∃ ρ, Linear.Models ρ (E.atoms ++ (bM1.log.canonize D_M1).toAtoms)) ↔
+    ((∃ ρ, Linear.Models ρ (E.atoms ++ bM1.clog.toAtoms)) ↔
       ∃ σ, Coherent σ ∧ (σ ⊨ D_M1) ∧ bM1.log.AllTrue σ) := by
-  obtain ⟨E, hE⟩ := exactStoreA_of_validA M1_valid
+  obtain ⟨E, hE⟩ := exactStoreA_of_valid M1_valid
   change exactStoreA S6ctx D_M1 bM1.log = some E at hE
   have hc : E.cols = [x0] := by
     have := congrArg (Option.map (·.cols)) hE
@@ -180,8 +184,8 @@ theorem M1_store : ∃ E, exactStoreA S6ctx D_M1 bM1.log = some E ∧ E.cols = [
 
 /-- **M2, admitted**, and **the same represented assignments** as M1: under every valuation, M1's
 branch holds exactly when M2's does. -/
-theorem M2_admitted : (at2 x0).refsOKA S6ctx D_M2 = true ∧ logs (proto tM2) = [bM2.log] ∧
-    (proto tM2).refused = [] := by decide
+theorem M2_admitted : (at2 x0).refsOK S6ctx D_M2 = true ∧ logs (today tM2) = [bM2.log] ∧
+    (today tM2).refused = [] := by decide
 
 theorem M2_holds_iff (σ : Valuation) : bM1.Holds S6ctx σ ↔ bM2.Holds S6ctx σ := by
   have key : ∀ (hc : Coherent σ), (σ ⊨ D_M1) ∨ (σ ⊨ D_M2) →
@@ -212,16 +216,16 @@ def bM3old : Branch := ⟨D_x, [(g1, at2 x0)]⟩
 /-- M3's branch after the alias. -/
 def bM3 : Branch := ⟨D_M1, [(g1, at2 x0)]⟩
 
-theorem M3_old_valid : bM3old.ValidA S6ctx :=
+theorem M3_old_valid : bM3old.Valid S6ctx :=
   ⟨wellScoped_sound (by decide), (compatibleB_iff _ _).mp (by decide),
-    fun e he z hz => (LinAtom.refsOKA_spec (a := at2 x0) (by decide) z (by
+    fun e he z hz => (LinAtom.refsOK_spec (a := at2 x0) (by decide) z (by
       simp only [bM3old, List.mem_singleton] at he; subst he; exact hz)), by decide⟩
 
 /-- **M3.** Post on `x.0`, then alias `x` and `y`: the post stays admitted, its reading through the
 representatives is unchanged (`x.0` is its own representative before and after), and every
 valuation that holds for the new branch holds for the old one (a model of the new store restricts to
 one of the old, by R4 at both maps). -/
-theorem M3 : bM3.ValidA S6ctx ∧ bM3.log.canonize D_M1 = bM3old.log.canonize D_x ∧
+theorem M3 : bM3.Valid S6ctx ∧ bM3.log.canonize D_M1 = bM3old.log.canonize D_x ∧
     ∀ σ, bM3.Holds S6ctx σ → bM3old.Holds S6ctx σ := by
   have hsub : ∀ e ∈ D_x, e ∈ D_M1 := by decide
   have hs := fun σ => M3_old_valid.stable (S := S6ctx) (wellScoped_sound (by decide))
@@ -231,13 +235,13 @@ theorem M3 : bM3.ValidA S6ctx ∧ bM3.log.canonize D_M1 = bM3old.log.canonize D_
 /-- **M4.** Alias first, then the same post: admitted, and the same branch as M3, hence the same
 represented assignments. -/
 theorem M4 : addBinds [] [(x, .ctor 1 1), (x, .alias y)] = some bM3.map ∧
-    (at2 x0).refsOKA S6ctx D_M1 = true ∧ ∀ v, Represented S6ctx bM3 roots v ↔ Represented S6ctx bM3 roots v :=
+    (at2 x0).refsOK S6ctx D_M1 = true ∧ ∀ v, Represented S6ctx bM3 roots v ↔ Represented S6ctx bM3 roots v :=
   ⟨rfl, by decide, fun _ => Iff.rfl⟩
 
 /-- **M5.** Neither opened, aliased, post on `y.0` (or on `x.0`): refused, there is no decision to
-locate; the prototype search refuses it as a dead field. -/
-theorem M5 : (at2 y0).refsOKA S6ctx D_M5 = false ∧ (at2 x0).refsOKA S6ctx D_M5 = false ∧
-    (proto tM5).refused = [⟨g1, .deadField⟩] ∧ (proto tM5).answers.length = 0 := by decide
+locate; the search refuses it as a dead field. -/
+theorem M5 : (at2 y0).refsOK S6ctx D_M5 = false ∧ (at2 x0).refsOK S6ctx D_M5 = false ∧
+    (today tM5).refused = [⟨g1, .deadField⟩] ∧ (today tM5).answers.length = 0 := by decide
 
 /-- **M6.** A guard on `x.0` posted with both roots opened, then `x ~ y` (the fields are aliased,
 and `x.0`'s representative becomes `y.0`), then the same guard probed again: no clash and one log
@@ -251,8 +255,8 @@ theorem M6 : D_M6.canon x0 = y0 ∧ D_xy.canon x0 = x0 ∧
 
 /-- **M7.** `t6`'s shape: both atoms admitted, by the present admission and the alias-aware one; the
 store reads `x.0` through its representative `y`. -/
-theorem M7 : (at2 x).refsOKA S6ctx D_M7 = true ∧ (at2 x0).refsOKA S6ctx D_M7 = true ∧
-    logs (proto tM7) = logs (today tM7) ∧ (proto tM7).refused = [] ∧
+theorem M7 : (at2 x).refsOK S6ctx D_M7 = true ∧ (at2 x0).refsOK S6ctx D_M7 = true ∧
+    logs (today tM7) = [[(g2, at2 x0), (g1, at2 x)]] ∧ (today tM7).refused = [] ∧
     AtomLog.canonize D_M7 [(g2, at2 x0), (g1, at2 x)] = [(g2, at2 y), (g1, at2 x)] := by decide
 
 /-! ## Axioms (pinned) -/

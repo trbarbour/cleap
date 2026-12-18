@@ -433,7 +433,7 @@ theorem parP_covers {t : α} (hG : Completes.Good t) (ht : TermTyping.Typed S t)
       have hkeep : ∀ f, refute S solver f b' = false := fun f => by
         cases h : refute S solver f b'
         · rfl
-        · exact absurd hI'.2.atoms (refute_sound S solver h hI'.2.coherent hI'.2.sat)
+        · exact absurd hI'.2.atoms (refute_sound S solver h hI'.1 hI'.2.coherent hI'.2.sat)
       obtain ⟨c, hc⟩ := prune_keep S solver slice (bchildren S n.1 (BranchTerm.bprobe n.1 t))
         (split n.2 (bchildren S n.1 (BranchTerm.bprobe n.1 t)).length)
         (by rw [split_length]; exact Nat.le_refl _) b' hb' hkeep
@@ -475,7 +475,7 @@ theorem parP_covers {t : α} (hG : Completes.Good t) (ht : TermTyping.Typed S t)
       exact ⟨x, List.mem_append_right _ (List.mem_flatMap.mpr ⟨_, hw, hx⟩), hxI⟩
     · exact absurd h hpreB
   obtain ⟨x, hx, ⟨hV, hH⟩, hpx⟩ := hM
-  obtain ⟨l, hl⟩ := leafLabel_some (S := S) (solver := solver) (credit := x.2) hH.coherent hH.sat
+  obtain ⟨l, hl⟩ := leafLabel_some (S := S) (solver := solver) (credit := x.2) hV hH.coherent hH.sat
     hH.atoms
   refine ⟨⟨x.1, l⟩, ?_, hH, branch_instance hG hV hpx hH hv⟩
   show _ ∈ (finishP S solver (parPRaw S solver slice t credit d budget sched)).candidates
