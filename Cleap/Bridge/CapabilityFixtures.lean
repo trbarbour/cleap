@@ -80,7 +80,7 @@ theorem coin_equiv (v : Val .bit) : Obs (Tm.coin : Tm [] .bit) v ↔ Obs (source
   rw [ExtractTests.x1_e2b, coin_obs, Source.Examples.e2b_obs]
 
 /-- **C3, accepted with the equivalence (G3).** -/
-@[logic_capability e2b source]
+@[logic_capability e2b source replaces Cleap.Bridge.e2b_source]
 theorem c3_source : SourceLevel e2b.ctx (source% e2b) Faithful.enc e2b.L :=
   SourceLevel.of_obs_iff coin_equiv
     (SourceLevel.of_raw (KicsLean.answers_iff_raw_of_noData e2b_noData _) c3_true)
