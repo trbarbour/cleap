@@ -67,6 +67,7 @@ import KicsLean.LocalDiscovery
 import KicsLean.DeliveryPolicy
 import KicsLean.Counters
 import KicsLean.Schedule
+import KicsLean.IndexedRounds
 import KicsLean.Prediction
 import KicsLean.AtomGuard
 import KicsLean.Answers

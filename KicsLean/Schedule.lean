@@ -15,6 +15,8 @@ some stage on:
 
 * `pow_dominates`: `K (2 j + 3) ^ w ≤ 2 ^ j` from some stage on, for all `K` and `w`, by induction
   on `w`, halving the stage;
+* `schedule_threshold` (step U1, N2): the stage from which nodes, radius and credit suffice, with
+  no term mentioned;
 * `schedule_witnessed`: from some stage on, the round witnesses the derivation's leaf.
 
 The stage is an existence: no client computes it yet (L24, L13). The exact store stays a
@@ -79,6 +81,33 @@ theorem le_radiusOf (ρ : Nat → Int) : ∀ (w i : Nat), i < w → (ρ i).natAb
     · exact Nat.le_trans (le_radiusOf ρ w i h) (Nat.le_max_right _ _)
     · exact Nat.le_max_left _ _
 
+/-! ## The threshold, independent of the term (step U1, N2) -/
+
+/-- **N2, the threshold.** For a branching bound `A`, a depth `d`, a slice, a store `Γ` with a model
+`ρ`, and a least stage `n₀`, there is a stage from which the nodes `width A d`, a radius reaching
+`ρ`, and the credit of `witnessed_of_derivation` are all within `2 ^ j`. No term is mentioned. -/
+theorem schedule_threshold (A d slice n₀ : Nat) (Γ : List Atom) (ρ : Nat → Int) :
+    ∃ J, ∀ j, J ≤ j → n₀ ≤ j ∧ width A d ≤ 2 ^ j ∧
+      (∀ i < storeWidth Γ, (ρ i).natAbs ≤ j) ∧ (refFuel j Γ + d * slice) * A ^ d ≤ 2 ^ j := by
+  let K := A ^ d * (2 + d * slice)
+  obtain ⟨Jc, hJc⟩ := pow_dominates (storeWidth Γ) K
+  refine ⟨Jc + radiusOf ρ (storeWidth Γ) + width A d + n₀, fun j hj => ⟨by omega, ?_, ?_, ?_⟩⟩
+  · exact Nat.le_of_lt (Nat.lt_of_le_of_lt (by omega) (lt_two_pow_self' j))
+  · exact fun i hi => Nat.le_trans (le_radiusOf ρ _ i hi) (by omega)
+  · have hk := hJc j (by omega)
+    have h1 : 1 ≤ (2 * j + 3) ^ storeWidth Γ := Nat.pow_pos (by omega)
+    have h2 : d * slice ≤ d * slice * (2 * j + 3) ^ storeWidth Γ := by
+      have := Nat.mul_le_mul_left (d * slice) h1
+      rwa [Nat.mul_one] at this
+    calc (refFuel j Γ + d * slice) * A ^ d
+        = (2 * (2 * j + 3) ^ storeWidth Γ + d * slice) * A ^ d := rfl
+      _ ≤ (2 * (2 * j + 3) ^ storeWidth Γ + d * slice * (2 * j + 3) ^ storeWidth Γ) * A ^ d :=
+          Nat.mul_le_mul_right _ (Nat.add_le_add_left h2 _)
+      _ = K * (2 * j + 3) ^ storeWidth Γ := by
+          show _ = A ^ d * (2 + d * slice) * _
+          rw [← Nat.add_mul, Nat.mul_comm ((2 + d * slice) * _) (A ^ d), ← Nat.mul_assoc]
+      _ ≤ 2 ^ j := hk
+
 /-! ## The schedule -/
 
 section Schedule
@@ -97,28 +126,9 @@ theorem schedule_witnessed (closer : List Atom → Option Comb) (slice : Nat) {t
     (hρ : Linear.Models ρ (E.atoms ++ b.log.toAtoms)) :
     ∃ J, ∀ j, J ≤ j → ∃ m, ⟨⟨v, b⟩, .witnessed m⟩ ∈
       (searchP S (refSolverC closer j) (2 ^ j) slice t (2 ^ j)).candidates ∧ b.Holds S σ := by
-  let Γ := E.atoms ++ b.log.toAtoms
-  let K := A ^ d * (2 + d * slice)
-  obtain ⟨Jc, hJc⟩ := pow_dominates (storeWidth Γ) K
-  refine ⟨Jc + radiusOf ρ (storeWidth Γ) + width A d, fun j hj => ?_⟩
-  have hr : ∀ i < storeWidth Γ, (ρ i).natAbs ≤ j := fun i hi =>
-    Nat.le_trans (le_radiusOf ρ _ i hi) (by omega)
-  have hb : width A d ≤ 2 ^ j :=
-    Nat.le_of_lt (Nat.lt_of_le_of_lt (by omega) (lt_two_pow_self' j))
-  have hc : (refFuel j Γ + d * slice) * A ^ d ≤ 2 ^ j := by
-    have hk := hJc j (by omega)
-    have h1 : 1 ≤ (2 * j + 3) ^ storeWidth Γ := Nat.pow_pos (by omega)
-    have h2 : d * slice ≤ d * slice * (2 * j + 3) ^ storeWidth Γ := by
-      have := Nat.mul_le_mul_left (d * slice) h1
-      rwa [Nat.mul_one] at this
-    calc (refFuel j Γ + d * slice) * A ^ d
-        = (2 * (2 * j + 3) ^ storeWidth Γ + d * slice) * A ^ d := rfl
-      _ ≤ (2 * (2 * j + 3) ^ storeWidth Γ + d * slice * (2 * j + 3) ^ storeWidth Γ) * A ^ d :=
-          Nat.mul_le_mul_right _ (Nat.add_le_add_left h2 _)
-      _ = K * (2 * j + 3) ^ storeWidth Γ := by
-          show _ = A ^ d * (2 + d * slice) * _
-          rw [← Nat.add_mul, Nat.mul_comm ((2 + d * slice) * _) (A ^ d), ← Nat.mul_assoc]
-      _ ≤ 2 ^ j := hk
+  obtain ⟨J, hJ⟩ := schedule_threshold A d slice 0 (E.atoms ++ b.log.toAtoms) ρ
+  refine ⟨J, fun j hj => ?_⟩
+  obtain ⟨-, hb, hr, hc⟩ := hJ j hj
   exact witnessed_of_derivation S closer slice hA hD hne hE hρ hr hb hc
 
 end Schedule
@@ -127,6 +137,8 @@ end Schedule
 
 /-- info: 'KicsLean.pow_dominates' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms pow_dominates
+/-- info: 'KicsLean.schedule_threshold' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms schedule_threshold
 /-- info: 'KicsLean.schedule_witnessed' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms schedule_witnessed
 
