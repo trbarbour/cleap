@@ -1098,10 +1098,12 @@ def certifiedOutcome (q : Name) : MetaM Outcome := do
     let goodThm := (findIn capabilityExt env (Capability.good.key q)).getD (q ++ `good)
     unless env.contains goodThm do
       return .unsupported s!"no goodness evidence (`{q ++ `good}`)"
-    let some t ← (do
-        match ← typingSource (q ++ `L) with
-        | .generated t | .byHand t => pure (some t)
-        | _ => pure none) | return .internalError "typing evidence vanished"
+    -- Typing is optional since step B4 (Z10): its absence is a reason, not an internal error
+    -- (Codex on PR 146).
+    let t ← match ← typingSource (q ++ `L) with
+      | .generated t | .byHand t => pure t
+      | .wrongStatement t => return .unsupported s!"no derivation: `{t}` is not the fixed typing statement (register a proof of `Certified` by hand)"
+      | .absent why => return .unsupported s!"no derivation: no typing evidence ({why}); register a proof of `Certified` by hand"
     let pf ← mkAppM `Cleap.Bridge.Certified.of_good_typed #[mkConst goodThm, mkConst t]
     unless ← isDefEq (← inferType pf) stmt do
       return .unsupported "goodness and typing do not give the statement"

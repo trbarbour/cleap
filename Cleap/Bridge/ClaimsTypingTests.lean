@@ -59,10 +59,25 @@ error: logic: `Cleap.Bridge.ClaimsTypingTests.hOff_true` does not state the capa
 #guard_msgs in
 attribute [logic_capability Cleap.Bridge.TypingSourceTests.hOff certified] hOff_true
 
+attribute [logic_capability Cleap.Bridge.TypingSourceTests.hOff good] hOff_good
+
+-- With goodness and no typing evidence, certification is not derived, for the typing source's
+-- reason, and is no internal error (Codex on PR 146).
+/--
+info: Cleap.Bridge.TypingSourceTests.hOff:
+  certified: unsupported: no derivation: no typing evidence (typing generation is off here (`set_option cleap.typing false`), and there is no hand-written `Cleap.Bridge.TypingSourceTests.hOff.typed`); register a proof of `Certified` by hand
+  covered: unsupported: no coverage theorem registered (a derivation for each observation gives one, `Cleap.Bridge.coversObs_of_derivation`)
+  sound: unsupported: no source soundness theorem registered (the soundness direction of the bridge with soundness of the search gives one, `Cleap.Bridge.SourceSound.of_semA`)
+  certified and covered: not derived: needs both claims
+-/
+#guard_msgs in
+#logic_claims hOff
+
 attribute [logic_capability Cleap.Bridge.TypingSourceTests.hOff certified] hOff_cert
 
 /--
 info: Cleap.Bridge.TypingSourceTests.hOff: program Cleap.Bridge.TypingSourceTests.hOff.L; typing context: generated (Cleap.Bridge.TypingSourceTests.hOff.ctx); reading: binding
+  good: Cleap.Bridge.ClaimsTypingTests.hOff_good; evidence: [Cleap.Bridge.ClaimsTypingTests.hOff_good]; axioms: propext + Quot.sound
   certified: Cleap.Bridge.ClaimsTypingTests.hOff_cert; scope: every witnessed entry, at every schedule, stopping mode, list of indices and fee slice; typed certification: absent: typing generation is off here (`set_option cleap.typing false`), and there is no hand-written `Cleap.Bridge.TypingSourceTests.hOff.typed`; the registered claim is the bare statement (not typed); evidence by hand: [Cleap.Bridge.ClaimsTypingTests.hOff_cert, Cleap.Bridge.ClaimsTypingTests.hOff_good, Cleap.Bridge.ClaimsTypingTests.hOff_typedLocal, Cleap.Bridge.ClaimsTypingTests.hOff_L]; generated: [Cleap.Bridge.Bit.L.TY.typed]; kind: an instance of the universal theorem `Cleap.Bridge.Certified.of_good_typed` at `Cleap.Bridge.ClaimsTypingTests.hOff_good`, `Cleap.Bridge.ClaimsTypingTests.hOff_typedLocal`; axioms: propext + Quot.sound
   covered: not registered
   sound: not registered
