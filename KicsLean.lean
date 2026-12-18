@@ -88,3 +88,4 @@ import KicsLean.ParallelTasks
 import KicsLean.BoolUnifyMono
 import KicsLean.AliasBranch
 import KicsLean.AliasMatrix
+import KicsLean.S7Matrix
