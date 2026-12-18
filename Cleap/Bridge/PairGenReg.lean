@@ -1,5 +1,6 @@
 import Cleap.Meta.PairGen
 import Cleap.Bridge.S5Call5
+import Cleap.Bridge.S5Guard
 
 /-!
 # Cleap.Bridge.PairGenReg: the generated pairings and their registered routes (step V4)
@@ -29,21 +30,21 @@ reference forms: [Cleap.Tests.Constraints.add.toRef_rec]
 #guard_msgs in
 #logic_pairing Cleap.Bridge.LetFuelCall.call5
 /--
-info: Cleap.Bridge.S5Guard.call6.cmpF: 34 rule applications: Cleap.Bridge.S5Guard.CmpF.choice ×1, Cleap.Bridge.PairGenRules.CmpF.letC ×1, Cleap.Bridge.PairCompleteF.Cmp.toF ×6, Cleap.Bridge.PairComplete.Cmp.free ×1, Cleap.Bridge.PairComplete.Supp.hole ×1, Cleap.Bridge.S5Guard.CmpF.atom ×1, Cleap.Bridge.PairLetF.CmpF.letF ×1, Cleap.Bridge.PairRec.CmpF.recNat ×2, Cleap.Bridge.PairComplete.Cmp.var ×6, Cleap.Bridge.PairRecGen.CmpF.succ ×2, Cleap.Bridge.PairComplete.Supp.succ ×3, KicsLean.N.L.Approx.succ ×4, Cleap.Bridge.PairRec.Supp.recL ×1, Cleap.Bridge.PairLetF.LetCmp.of_mono ×1, Cleap.Bridge.PairGenRules.recL_mono_all ×2, Cleap.Bridge.PairComplete.Cmp.nzero ×1
+info: Cleap.Bridge.S5Guard.call6.cmpF: 34 rule applications: Cleap.Bridge.PairRoute.CmpF.choice ×1, Cleap.Bridge.PairGenRules.CmpF.letC ×1, Cleap.Bridge.PairCompleteF.Cmp.toF ×6, Cleap.Bridge.PairComplete.Cmp.free ×1, Cleap.Bridge.PairComplete.Supp.hole ×1, Cleap.Bridge.PairRoute.CmpF.atom ×1, Cleap.Bridge.PairLetF.CmpF.letF ×1, Cleap.Bridge.PairRec.CmpF.recNat ×2, Cleap.Bridge.PairComplete.Cmp.var ×6, Cleap.Bridge.PairRecGen.CmpF.succ ×2, Cleap.Bridge.PairComplete.Supp.succ ×3, KicsLean.N.L.Approx.succ ×4, Cleap.Bridge.PairRec.Supp.recL ×1, Cleap.Bridge.PairLetF.LetCmp.of_mono ×1, Cleap.Bridge.PairGenRules.recL_mono_all ×2, Cleap.Bridge.PairComplete.Cmp.nzero ×1
 Cleap.Bridge.S5Guard.call6.snd: 18 rule applications: Cleap.Bridge.PairSound.Snd.choice ×1, Cleap.Bridge.PairSound.Snd.let_ ×2, Cleap.Bridge.PairSound.Snd.free ×1, Cleap.Bridge.PairSound.Snd.atom ×1, Cleap.Bridge.PairSound.OpsRel.cons ×1, Cleap.Bridge.PairSound.OpsRel.nil ×1, Cleap.Bridge.PairRec.Snd.recNat ×2, Cleap.Bridge.PairSound.Snd.var ×6, Cleap.Bridge.PairSound.Snd.succ ×2, Cleap.Bridge.PairSound.Snd.nzero ×1
 reference forms: [Cleap.Tests.Constraints.add.toRef_rec]
 -/
 #guard_msgs in
 #logic_pairing Cleap.Bridge.S5Guard.call6
 /--
-info: Cleap.Bridge.S5Guard.call6U.cmpF: 34 rule applications: Cleap.Bridge.S5Guard.CmpF.choice ×1, Cleap.Bridge.PairGenRules.CmpF.letC ×1, Cleap.Bridge.PairCompleteF.Cmp.toF ×6, Cleap.Bridge.PairComplete.Cmp.free ×1, Cleap.Bridge.PairComplete.Supp.hole ×1, Cleap.Bridge.S5Guard.CmpF.atom ×1, Cleap.Bridge.PairLetF.CmpF.letF ×1, Cleap.Bridge.PairRec.CmpF.recNat ×2, Cleap.Bridge.PairComplete.Cmp.var ×6, Cleap.Bridge.PairRecGen.CmpF.succ ×2, Cleap.Bridge.PairComplete.Supp.succ ×3, KicsLean.N.L.Approx.succ ×4, Cleap.Bridge.PairRec.Supp.recL ×1, Cleap.Bridge.PairLetF.LetCmp.of_mono ×1, Cleap.Bridge.PairGenRules.recL_mono_all ×2, Cleap.Bridge.PairComplete.Cmp.nzero ×1
+info: Cleap.Bridge.S5Guard.call6U.cmpF: 34 rule applications: Cleap.Bridge.PairRoute.CmpF.choice ×1, Cleap.Bridge.PairGenRules.CmpF.letC ×1, Cleap.Bridge.PairCompleteF.Cmp.toF ×6, Cleap.Bridge.PairComplete.Cmp.free ×1, Cleap.Bridge.PairComplete.Supp.hole ×1, Cleap.Bridge.PairRoute.CmpF.atom ×1, Cleap.Bridge.PairLetF.CmpF.letF ×1, Cleap.Bridge.PairRec.CmpF.recNat ×2, Cleap.Bridge.PairComplete.Cmp.var ×6, Cleap.Bridge.PairRecGen.CmpF.succ ×2, Cleap.Bridge.PairComplete.Supp.succ ×3, KicsLean.N.L.Approx.succ ×4, Cleap.Bridge.PairRec.Supp.recL ×1, Cleap.Bridge.PairLetF.LetCmp.of_mono ×1, Cleap.Bridge.PairGenRules.recL_mono_all ×2, Cleap.Bridge.PairComplete.Cmp.nzero ×1
 Cleap.Bridge.S5Guard.call6U.snd: 18 rule applications: Cleap.Bridge.PairSound.Snd.choice ×1, Cleap.Bridge.PairSound.Snd.let_ ×2, Cleap.Bridge.PairSound.Snd.free ×1, Cleap.Bridge.PairSound.Snd.atom ×1, Cleap.Bridge.PairSound.OpsRel.cons ×1, Cleap.Bridge.PairSound.OpsRel.nil ×1, Cleap.Bridge.PairRec.Snd.recNat ×2, Cleap.Bridge.PairSound.Snd.var ×6, Cleap.Bridge.PairSound.Snd.succ ×2, Cleap.Bridge.PairSound.Snd.nzero ×1
 reference forms: [Cleap.Tests.Constraints.add.toRef_rec]
 -/
 #guard_msgs in
 #logic_pairing Cleap.Bridge.S5Guard.call6U
 /--
-info: Cleap.Tests.S5Evidence.predQ.cmpF: 11 rule applications: Cleap.Bridge.PairGenRules.CmpF.letC ×1, Cleap.Bridge.PairCompleteF.Cmp.toF ×2, Cleap.Bridge.PairComplete.Cmp.free ×1, Cleap.Bridge.PairComplete.Supp.hole ×1, Cleap.Bridge.PairGenRules.Cmp.caseC ×1, Cleap.Bridge.PairComplete.Cmp.var ×2, Cleap.Bridge.PairComplete.Cmp.nzero ×1, Cleap.Bridge.S5Guard.Cmp.letVar ×1, Cleap.Bridge.PairComplete.Cmp.atom ×1
+info: Cleap.Tests.S5Evidence.predQ.cmpF: 11 rule applications: Cleap.Bridge.PairGenRules.CmpF.letC ×1, Cleap.Bridge.PairCompleteF.Cmp.toF ×2, Cleap.Bridge.PairComplete.Cmp.free ×1, Cleap.Bridge.PairComplete.Supp.hole ×1, Cleap.Bridge.PairGenRules.Cmp.caseC ×1, Cleap.Bridge.PairComplete.Cmp.var ×2, Cleap.Bridge.PairComplete.Cmp.nzero ×1, Cleap.Bridge.PairRoute.Cmp.letVar ×1, Cleap.Bridge.PairComplete.Cmp.atom ×1
 Cleap.Tests.S5Evidence.predQ.snd: 11 rule applications: Cleap.Bridge.PairSound.Snd.let_ ×2, Cleap.Bridge.PairSound.Snd.free ×1, Cleap.Bridge.PairSound.Snd.case ×1, Cleap.Bridge.PairSound.Snd.var ×3, Cleap.Bridge.PairSound.Snd.nzero ×1, Cleap.Bridge.PairSound.Snd.atom ×1, Cleap.Bridge.PairSound.OpsRel.cons ×1, Cleap.Bridge.PairSound.OpsRel.nil ×1
 reference forms: [Cleap.Tests.S5Evidence.predQ.M1.toRef_case]
 -/
@@ -55,7 +56,7 @@ reference forms: [Cleap.Tests.S5Evidence.predQ.M1.toRef_case]
 /-- **G4, `call5`.** One application of `covered_of_cmpF`, every argument generated. -/
 @[logic_capability Cleap.Bridge.LetFuelCall.call5 covered]
 theorem call5_covered_gen : type_of% @Cleap.Bridge.S5Call5.call5_covered :=
-  Cleap.Bridge.S5Guard.covered_of_cmpF Cleap.Bridge.LetFuelCall.call5.R Cleap.Bridge.LetFuelCall.call5.cmpF
+  Cleap.Bridge.PairRoute.covered_of_cmpF Cleap.Bridge.LetFuelCall.call5.R Cleap.Bridge.LetFuelCall.call5.cmpF
     Cleap.Bridge.LetFuelCall.call5.natOnly Cleap.Bridge.LetFuelCall.call5.good
     Cleap.Bridge.LetFuelCall.call5.typed Cleap.Bridge.LetFuelCall.call5.keyCons
     Cleap.Bridge.LetFuelCall.call5.legal Cleap.Bridge.LetFuelCall.call5.bbranching
@@ -63,7 +64,7 @@ theorem call5_covered_gen : type_of% @Cleap.Bridge.S5Call5.call5_covered :=
 /-- **G4, `call6`.** -/
 @[logic_capability Cleap.Bridge.S5Guard.call6 covered]
 theorem call6_covered_gen : type_of% @Cleap.Bridge.S5Guard.call6_covered :=
-  Cleap.Bridge.S5Guard.covered_of_cmpF Cleap.Bridge.S5Guard.call6.R Cleap.Bridge.S5Guard.call6.cmpF
+  Cleap.Bridge.PairRoute.covered_of_cmpF Cleap.Bridge.S5Guard.call6.R Cleap.Bridge.S5Guard.call6.cmpF
     Cleap.Bridge.S5Guard.call6.natOnly Cleap.Bridge.S5Guard.call6.good
     Cleap.Bridge.S5Guard.call6.typed Cleap.Bridge.S5Guard.call6.keyCons
     Cleap.Bridge.S5Guard.call6.legal Cleap.Bridge.S5Guard.call6.bbranching
@@ -71,7 +72,7 @@ theorem call6_covered_gen : type_of% @Cleap.Bridge.S5Guard.call6_covered :=
 /-- **G4, `call6U`.** -/
 @[logic_capability Cleap.Bridge.S5Guard.call6U covered]
 theorem call6U_covered_gen : type_of% @Cleap.Bridge.S5Guard.call6U_covered :=
-  Cleap.Bridge.S5Guard.covered_of_cmpF Cleap.Bridge.S5Guard.call6U.R Cleap.Bridge.S5Guard.call6U.cmpF
+  Cleap.Bridge.PairRoute.covered_of_cmpF Cleap.Bridge.S5Guard.call6U.R Cleap.Bridge.S5Guard.call6U.cmpF
     Cleap.Bridge.S5Guard.call6U.natOnly Cleap.Bridge.S5Guard.call6U.good
     Cleap.Bridge.S5Guard.call6U.typed Cleap.Bridge.S5Guard.call6U.keyCons
     Cleap.Bridge.S5Guard.call6U.legal Cleap.Bridge.S5Guard.call6U.bbranching
@@ -79,7 +80,7 @@ theorem call6U_covered_gen : type_of% @Cleap.Bridge.S5Guard.call6U_covered :=
 /-- **G4, `predQ`.** -/
 @[logic_capability Cleap.Tests.S5Evidence.predQ covered]
 theorem predQ_covered_gen : type_of% @Cleap.Bridge.S5Guard.predQ_covered :=
-  Cleap.Bridge.S5Guard.covered_of_cmpF Cleap.Tests.S5Evidence.predQ.R Cleap.Tests.S5Evidence.predQ.cmpF
+  Cleap.Bridge.PairRoute.covered_of_cmpF Cleap.Tests.S5Evidence.predQ.R Cleap.Tests.S5Evidence.predQ.cmpF
     Cleap.Tests.S5Evidence.predQ.natOnly Cleap.Tests.S5Evidence.predQ.good
     Cleap.Tests.S5Evidence.predQ.typed Cleap.Tests.S5Evidence.predQ.keyCons
     Cleap.Tests.S5Evidence.predQ.legal Cleap.Tests.S5Evidence.predQ.bbranching
@@ -146,7 +147,7 @@ theorem call6U_only_zero_gen (slice : Nat) (sch : KicsLean.ISchedule) (j : Nat) 
 /--
 info: Cleap.Bridge.LetFuelCall.call5: program Cleap.Bridge.LetFuelCall.call5.L; typing context: generated (Cleap.Bridge.LetFuelCall.call5.ctx); reading: binding
   certified: Cleap.Bridge.S5Call5.call5_certified; scope: every witnessed entry, at every schedule, stopping mode, list of indices and fee slice; typed certification: the conjunction with typing (`Cleap.Bridge.LetFuelCall.call5.typed`, generated); evidence by hand: [Cleap.Bridge.S5Call5.call5_certified]; generated: [Cleap.Bridge.LetFuelCall.call5.good, Cleap.Bridge.LetFuelCall.call5.typed]; kind: an instance of the universal theorem `Cleap.Bridge.Certified.of_good_typed` at `Cleap.Bridge.LetFuelCall.call5.good`, `Cleap.Bridge.LetFuelCall.call5.typed`; axioms: propext + Quot.sound; typed certification axioms (with `Cleap.Bridge.LetFuelCall.call5.typed`): propext + Quot.sound
-  covered: Cleap.Bridge.PairGenReg.call5_covered_gen; specification: the reader's term `source% Cleap.Bridge.LetFuelCall.call5` with the registered encoding; observations: every observation of the specification (a universal statement); schedule: Cleap.Bridge.defaultSchedule; threshold: per observation and fee slice; reading: binding; evidence by hand: [Cleap.Bridge.PairGenReg.call5_covered_gen, Cleap.Bridge.S5Guard.covered_of_cmpF, Cleap.Bridge.instFaithfulNNat]; generated: [Cleap.Bridge.LetFuelCall.call5.R, Cleap.Bridge.LetFuelCall.call5.cmpF, Cleap.Bridge.LetFuelCall.call5.natOnly, Cleap.Bridge.LetFuelCall.call5.good, Cleap.Bridge.LetFuelCall.call5.typed, Cleap.Bridge.LetFuelCall.call5.keyCons, Cleap.Bridge.LetFuelCall.call5.legal, Cleap.Bridge.LetFuelCall.call5.bbranching]; kind: a theorem about this query; axioms: propext + Quot.sound
+  covered: Cleap.Bridge.PairGenReg.call5_covered_gen; specification: the reader's term `source% Cleap.Bridge.LetFuelCall.call5` with the registered encoding; observations: every observation of the specification (a universal statement); schedule: Cleap.Bridge.defaultSchedule; threshold: per observation and fee slice; reading: binding; evidence by hand: [Cleap.Bridge.PairGenReg.call5_covered_gen, Cleap.Bridge.PairRoute.covered_of_cmpF, Cleap.Bridge.instFaithfulNNat]; generated: [Cleap.Bridge.LetFuelCall.call5.R, Cleap.Bridge.LetFuelCall.call5.cmpF, Cleap.Bridge.LetFuelCall.call5.natOnly, Cleap.Bridge.LetFuelCall.call5.good, Cleap.Bridge.LetFuelCall.call5.typed, Cleap.Bridge.LetFuelCall.call5.keyCons, Cleap.Bridge.LetFuelCall.call5.legal, Cleap.Bridge.LetFuelCall.call5.bbranching]; kind: a theorem about this query; axioms: propext + Quot.sound
   sound: not registered
   certified and covered (the literal conjunction of the two, not correctness): derived (`Cleap.Bridge.certified_covered`), for every observation, not registered
 -/
@@ -155,7 +156,7 @@ info: Cleap.Bridge.LetFuelCall.call5: program Cleap.Bridge.LetFuelCall.call5.L; 
 /--
 info: Cleap.Tests.S5Evidence.predQ: program Cleap.Tests.S5Evidence.predQ.L; typing context: generated (Cleap.Tests.S5Evidence.predQ.ctx); reading: joint (`Cleap.Tests.S5Evidence.small.L` may post an atom)
   certified: not registered
-  covered: Cleap.Bridge.PairGenReg.predQ_covered_gen; specification: the reader's term `source% Cleap.Tests.S5Evidence.predQ` with the registered encoding; observations: every observation of the specification (a universal statement); schedule: Cleap.Bridge.defaultSchedule; threshold: per observation and fee slice; reading: joint (`Cleap.Tests.S5Evidence.small.L` may post an atom); evidence by hand: [Cleap.Bridge.PairGenReg.predQ_covered_gen, Cleap.Bridge.S5Guard.covered_of_cmpF, Cleap.Bridge.instFaithfulNNat]; generated: [Cleap.Tests.S5Evidence.predQ.R, Cleap.Tests.S5Evidence.predQ.cmpF, Cleap.Tests.S5Evidence.predQ.natOnly, Cleap.Tests.S5Evidence.predQ.good, Cleap.Tests.S5Evidence.predQ.typed, Cleap.Tests.S5Evidence.predQ.keyCons, Cleap.Tests.S5Evidence.predQ.legal, Cleap.Tests.S5Evidence.predQ.bbranching]; kind: a theorem about this query; axioms: propext + Quot.sound
+  covered: Cleap.Bridge.PairGenReg.predQ_covered_gen; specification: the reader's term `source% Cleap.Tests.S5Evidence.predQ` with the registered encoding; observations: every observation of the specification (a universal statement); schedule: Cleap.Bridge.defaultSchedule; threshold: per observation and fee slice; reading: joint (`Cleap.Tests.S5Evidence.small.L` may post an atom); evidence by hand: [Cleap.Bridge.PairGenReg.predQ_covered_gen, Cleap.Bridge.PairRoute.covered_of_cmpF, Cleap.Bridge.instFaithfulNNat]; generated: [Cleap.Tests.S5Evidence.predQ.R, Cleap.Tests.S5Evidence.predQ.cmpF, Cleap.Tests.S5Evidence.predQ.natOnly, Cleap.Tests.S5Evidence.predQ.good, Cleap.Tests.S5Evidence.predQ.typed, Cleap.Tests.S5Evidence.predQ.keyCons, Cleap.Tests.S5Evidence.predQ.legal, Cleap.Tests.S5Evidence.predQ.bbranching]; kind: a theorem about this query; axioms: propext + Quot.sound
   sound: not registered
   certified and covered (the literal conjunction of the two, not correctness): derived (`Cleap.Bridge.certified_covered`), for every observation, not registered
 -/
@@ -164,7 +165,7 @@ info: Cleap.Tests.S5Evidence.predQ: program Cleap.Tests.S5Evidence.predQ.L; typi
 /--
 info: Cleap.Bridge.S5Guard.call6: program Cleap.Bridge.S5Guard.call6.L; typing context: generated (Cleap.Bridge.S5Guard.call6.ctx); reading: joint (`Cleap.Bridge.S5Guard.call6.L` may post an atom)
   certified: not registered
-  covered: Cleap.Bridge.PairGenReg.call6_covered_gen; specification: the reader's term `source% Cleap.Bridge.S5Guard.call6` with the registered encoding; observations: every observation of the specification (a universal statement); schedule: Cleap.Bridge.defaultSchedule; threshold: per observation and fee slice; reading: joint (`Cleap.Bridge.S5Guard.call6.L` may post an atom); evidence by hand: [Cleap.Bridge.PairGenReg.call6_covered_gen, Cleap.Bridge.S5Guard.covered_of_cmpF, Cleap.Bridge.instFaithfulNNat, Cleap.Bridge.PairCompleteF.answersA_completeF, Cleap.Bridge.T6Run.enc_ofVal]; generated: [Cleap.Bridge.S5Guard.call6.R, Cleap.Bridge.S5Guard.call6.cmpF, Cleap.Bridge.S5Guard.call6.natOnly, Cleap.Bridge.S5Guard.call6.good, Cleap.Bridge.S5Guard.call6.typed, Cleap.Bridge.S5Guard.call6.keyCons, Cleap.Bridge.S5Guard.call6.legal, Cleap.Bridge.S5Guard.call6.bbranching, Cleap.Tests.N.L.instLegalProbe, Cleap.Tests.N.L.instLawfulBProbe]; kind: a theorem about this query; axioms: propext + Quot.sound
+  covered: Cleap.Bridge.PairGenReg.call6_covered_gen; specification: the reader's term `source% Cleap.Bridge.S5Guard.call6` with the registered encoding; observations: every observation of the specification (a universal statement); schedule: Cleap.Bridge.defaultSchedule; threshold: per observation and fee slice; reading: joint (`Cleap.Bridge.S5Guard.call6.L` may post an atom); evidence by hand: [Cleap.Bridge.PairGenReg.call6_covered_gen, Cleap.Bridge.PairRoute.covered_of_cmpF, Cleap.Bridge.instFaithfulNNat]; generated: [Cleap.Bridge.S5Guard.call6.R, Cleap.Bridge.S5Guard.call6.cmpF, Cleap.Bridge.S5Guard.call6.natOnly, Cleap.Bridge.S5Guard.call6.good, Cleap.Bridge.S5Guard.call6.typed, Cleap.Bridge.S5Guard.call6.keyCons, Cleap.Bridge.S5Guard.call6.legal, Cleap.Bridge.S5Guard.call6.bbranching]; kind: a theorem about this query; axioms: propext + Quot.sound
   sound: not registered
   certified and covered (the literal conjunction of the two, not correctness): derived (`Cleap.Bridge.certified_covered`), for every observation, not registered
 -/
@@ -173,7 +174,7 @@ info: Cleap.Bridge.S5Guard.call6: program Cleap.Bridge.S5Guard.call6.L; typing c
 /--
 info: Cleap.Bridge.S5Guard.call6U: program Cleap.Bridge.S5Guard.call6U.L; typing context: generated (Cleap.Bridge.S5Guard.call6U.ctx); reading: joint (`Cleap.Bridge.S5Guard.call6U.L` may post an atom)
   certified: not registered
-  covered: Cleap.Bridge.PairGenReg.call6U_covered_gen; specification: the reader's term `source% Cleap.Bridge.S5Guard.call6U` with the registered encoding; observations: every observation of the specification (a universal statement); schedule: Cleap.Bridge.defaultSchedule; threshold: per observation and fee slice; reading: joint (`Cleap.Bridge.S5Guard.call6U.L` may post an atom); evidence by hand: [Cleap.Bridge.PairGenReg.call6U_covered_gen, Cleap.Bridge.S5Guard.covered_of_cmpF, Cleap.Bridge.instFaithfulNNat, Cleap.Bridge.PairCompleteF.answersA_completeF, Cleap.Bridge.T6Run.enc_ofVal]; generated: [Cleap.Bridge.S5Guard.call6U.R, Cleap.Bridge.S5Guard.call6U.cmpF, Cleap.Bridge.S5Guard.call6U.natOnly, Cleap.Bridge.S5Guard.call6U.good, Cleap.Bridge.S5Guard.call6U.typed, Cleap.Bridge.S5Guard.call6U.keyCons, Cleap.Bridge.S5Guard.call6U.legal, Cleap.Bridge.S5Guard.call6U.bbranching, Cleap.Tests.N.L.instLegalProbe, Cleap.Tests.N.L.instLawfulBProbe]; kind: a theorem about this query; axioms: propext + Quot.sound
+  covered: Cleap.Bridge.PairGenReg.call6U_covered_gen; specification: the reader's term `source% Cleap.Bridge.S5Guard.call6U` with the registered encoding; observations: every observation of the specification (a universal statement); schedule: Cleap.Bridge.defaultSchedule; threshold: per observation and fee slice; reading: joint (`Cleap.Bridge.S5Guard.call6U.L` may post an atom); evidence by hand: [Cleap.Bridge.PairGenReg.call6U_covered_gen, Cleap.Bridge.PairRoute.covered_of_cmpF, Cleap.Bridge.instFaithfulNNat]; generated: [Cleap.Bridge.S5Guard.call6U.R, Cleap.Bridge.S5Guard.call6U.cmpF, Cleap.Bridge.S5Guard.call6U.natOnly, Cleap.Bridge.S5Guard.call6U.good, Cleap.Bridge.S5Guard.call6U.typed, Cleap.Bridge.S5Guard.call6U.keyCons, Cleap.Bridge.S5Guard.call6U.legal, Cleap.Bridge.S5Guard.call6U.bbranching]; kind: a theorem about this query; axioms: propext + Quot.sound
   sound: not registered
   certified and covered (the literal conjunction of the two, not correctness): derived (`Cleap.Bridge.certified_covered`), for every observation, not registered
 -/
@@ -189,9 +190,9 @@ through. The guard fails if a query-specific hand lemma comes back. -/
 
 run_meta do
   let env ← Lean.getEnv
-  let generic : List Lean.Name := [``Cleap.Bridge.S5Guard.covered_of_cmpF,
+  let generic : List Lean.Name := [``Cleap.Bridge.PairRoute.covered_of_cmpF,
     ``Cleap.Bridge.instFaithfulNNat, ``Cleap.Bridge.PairCompleteF.answersA_completeF,
-    ``Cleap.Bridge.T6Run.enc_ofVal]
+    ``Cleap.Bridge.PairRoute.enc_ofVal]
   for (q, route) in [(`Cleap.Bridge.LetFuelCall.call5, ``call5_covered_gen),
       (`Cleap.Tests.S5Evidence.predQ, ``predQ_covered_gen),
       (`Cleap.Bridge.S5Guard.call6, ``call6_covered_gen),
