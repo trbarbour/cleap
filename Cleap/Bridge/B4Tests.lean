@@ -90,7 +90,7 @@ theorem oneTwo_coversObs {σ : Valuation} {b : Nat} (hσ : Coherent σ)
   obtain ⟨d, br, t, hD, hI⟩ := derivation_of_semA_legal (oneTwo.good 0) (oneTwo.typed 0)
     (oneTwo.keyCons 0 σ) (LegalS.refsLegal (oneTwo.legal 0)) hσ
     (wellTyped_of_noData oneTwo_noData σ) h
-  exact Cleap.Bridge.coversObs_of_derivation (β := N) (n := 0) oneTwo.ctx (fun _ => none) oneTwo.R
+  exact Cleap.Bridge.coversObs_of_derivation (β := N) (n := 0) oneTwo.ctx KicsLean.Linear.intervalCloser oneTwo.R
     oneTwo.good oneTwo.typed (fun m _ => oneTwo.bbranching m) hD hI
     (congrArg some (Cleap.Bridge.T6Run.enc_ofVal b))
 
@@ -359,7 +359,7 @@ end Call5
 /-- The query `zero`, offered twice (so that the program takes a supply). -/
 @[logic] def zq : N := N.zero <|> N.zero
 
-/-- `(zero, failed)`: a total pair beside the partial one; it has no observation. -/
+/-- `(zero, failed)`: a total pair whose second field fails; it has no observation. -/
 def zfS : Tm [] (.pair .nat .nat) := .pair .nzero .failed
 
 theorem zfS_no_obs (v : Val (.pair .nat .nat)) : ¬ Obs zfS v := by

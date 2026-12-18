@@ -4,6 +4,7 @@ import KicsLean.Answers
 import KicsLean.StoreBuilt
 import KicsLean.SolverProgress
 import KicsLean.AtomGuard
+import KicsLean.IntervalCloser
 
 /-!
 # Cleap.Bridge.Statement: the statement of the capability `source` (steps E1 and S3)
@@ -162,8 +163,16 @@ theorem Certified.of_good_typed {S : TypingCtx} {P : Program α}
     Certified S P :=
   fun slice sch stop js _ _ _ _ h hl => searchIStages_cert S slice sch stop P hG ht js h hl
 
-/-- The registered default schedule (N2): the reference schedule without a closer. -/
-def defaultSchedule : ISchedule := refSchedule fun _ => none
+/-- The registered default schedule (N2; D40, step K4.4): the reference schedule with the checked
+interval closer (`KicsLean.Linear.intervalCloser`). Before step K4 it had no closer; that schedule
+is kept as the named control `noCloserSchedule`. -/
+def defaultSchedule : ISchedule := refSchedule Linear.intervalCloser
+
+/-- **The named control** (step K4, L8): the reference schedule without a closer, the default
+before step K4. Never exhaustive on K7 (`Cleap.Tests.K7Rounds`). -/
+def noCloserSchedule : ISchedule := refSchedule fun _ => none
+
+theorem defaultSchedule_eq : defaultSchedule = refSchedule Linear.intervalCloser := rfl
 
 /-- A candidate that is witnessed, holds under `σ`, and has an instance that satisfies `gives`. -/
 def CandCovers (S : TypingCtx) (σ : Valuation) (gives : β → Prop) (c : Candidate α) : Prop :=

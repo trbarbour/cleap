@@ -45,7 +45,7 @@ theorem e12_plain_covered : Cleap.Bridge.CoveredOn e12.ctx Cleap.Bridge.defaultS
   obtain ⟨d, b, t, hD, hI⟩ := derivation_of_semA_legal (e12.good 0) (e12.typed 0)
     (e12.keyCons 0 σP) (KicsLean.LegalS.refsLegal (e12.legal 0))
     (Valuation.ofRoots_coherent _) σP_wellTyped e12_sem1
-  exact Cleap.Bridge.coversObs_of_derivation (β := N) e12.ctx (fun _ => none) e12.R e12.good
+  exact Cleap.Bridge.coversObs_of_derivation (β := N) e12.ctx KicsLean.Linear.intervalCloser e12.R e12.good
     e12.typed (fun m _ => e12.bbranching m) hD hI
     (congrArg some (Cleap.Bridge.T6Run.enc_ofVal 1))
 

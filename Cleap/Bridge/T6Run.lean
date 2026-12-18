@@ -313,7 +313,7 @@ theorem t6_covered : Cleap.Bridge.Covered t6.ctx Cleap.Bridge.defaultSchedule t6
   have hv' := hv
   rcases (t6p_obs v).mp hv with rfl | rfl <;>
   · obtain ⟨σ, _, ha, d, br, t, hD, hI⟩ := t6_derivation hv'
-    exact Cleap.Bridge.coversObs_of_derivation (β := Cleap.Tests.N) t6.ctx (fun _ => none) t6.R
+    exact Cleap.Bridge.coversObs_of_derivation (β := Cleap.Tests.N) t6.ctx KicsLean.Linear.intervalCloser t6.R
       t6.good t6.typed (fun m _ => t6.bbranching m) hD hI
       (by simp only [t6View, ha, Option.map_some, enc_ofVal])
 

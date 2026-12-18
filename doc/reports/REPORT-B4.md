@@ -2,7 +2,7 @@
 
 18 December 2026 · brief: `doc/TASK-B4.md` · design: `doc/DESIGN.md` D32, D39, D41, L15, L17, L20, L22 · code: `Cleap/Bridge/Statement.lean` (the statements), `Cleap/Meta/Capability.lean` (registration, `@[logic_view]`, `#logic_record`, `#logic_claims`) · tests: `Cleap/Bridge/B4Tests.lean`, `Cleap/Bridge/T6Run.lean`, `Cleap/Bridge/ClaimsTests.lean`, `Cleap/Bridge/ClaimsTypingTests.lean`, `Cleap/Bridge/S5Guard.lean`, `Cleap/Bridge/S5Call5.lean` · trace: `doc/TRACE.md` §63
 
-**Status: complete, B4.1 to B4.6.** Every check of `doc/CHECKS.md` passes on Lean 4.25.0: strict build, audit (R9: 0 declarations need `Classical.choice`), text checks, the classical check with `B4Tests.lean` added, and their self-test. Every new theorem depends on at most `propext` and `Quot.sound`, and its axioms are pinned. No audit count moved. Every claim registered before this step keeps its status; records gained text (scope, typed certification, threshold, Z4's qualification, absent directions), and no claim was dropped.
+**Status: complete, B4.1 to B4.6.** Every check of `doc/CHECKS.md` passes on Lean 4.25.0, after merging steps K4 and P4: strict build, audit (R9: 0 declarations need `Classical.choice`), text checks, the classical check with `B4Tests.lean` added, and their self-test. Every new theorem depends on at most `propext` and `Quot.sound`, and its axioms are pinned. No audit count moved. Every claim registered before this step keeps its status; records gained text (scope, typed certification, threshold, Z4's qualification, absent directions), and no claim was dropped.
 
 > **A run now has three directions, reported apart, and a fourth derived name.**
 >
