@@ -472,7 +472,11 @@ def emitEvidence (units : Array Name) (plain : Option Name) (lifts : Array Name)
       | some l => evidencePlain l
       | none => evidenceGroup units
     if !hadErrors && (← MonadLog.hasErrors) then
-      throwError "the proof did not elaborate"
+      -- The first new error says why.
+      let new := (← get).messages.toList.drop msgs0.toList.length
+      match new.find? (·.severity == .error) with
+      | some m => throwError "the proof did not elaborate: {← m.data.toString}"
+      | none => throwError "the proof did not elaborate"
   catch e =>
     let msg ← (← addMessageContext e.toMessageData).toString
     setEnv env0
