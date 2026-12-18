@@ -42,6 +42,7 @@ import Cleap.Tests.S5Evidence
 import Cleap.Tests.S5Legal
 import Cleap.Tests.S5Keys
 import Cleap.Tests.IntervalCloser
+import Cleap.Tests.IntervalRefine
 import Cleap.Tests.K7Rounds
 import Cleap.Tests.AltBound
 import Cleap.Tests.DeliveryPolicy

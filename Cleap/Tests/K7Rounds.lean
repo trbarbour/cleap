@@ -1,5 +1,7 @@
 import Cleap.Tests.EmptyLog
 import KicsLean.IntervalCloser
+import KicsLean.ExtremalCloser
+import Cleap.Bridge.Statement
 
 /-!
 # K7's rounds at every stage (step K3, part K3.2: J3, J4)
@@ -306,11 +308,61 @@ theorem k7_stages_interval : (List.range 6).map (fun j =>
      (true, [(0, some [])]), (true, [(0, some [])])] := by
   decide +kernel
 
+/-! ## S5 of step K4: at the default schedule, and the named control -/
+
+/-- **K4 S5.** At the default schedule (the interval closer since step K4), every round of `k7`
+from stage 2 is exhaustive and its one candidate is the plain answer, witnessed and holding
+under `σP`. -/
+theorem k7_default_covered : ∀ j, 2 ≤ j →
+    ∃ a, (roundI k7.ctx 5 Cleap.Bridge.defaultSchedule k7.R.run j).candidates =
+        [⟨⟨a, plainB⟩, .witnessed []⟩] ∧
+      (roundI k7.ctx 5 Cleap.Bridge.defaultSchedule k7.R.run j).exhaustive = true ∧
+      plainB.Holds k7.ctx σP :=
+  k7_interval_covered
+
+/-- **K4 S5.** The named control (no closer, the default before step K4) is never exhaustive. -/
+theorem k7_control_never (j : Nat) :
+    (roundI k7.ctx 5 Cleap.Bridge.noCloserSchedule k7.R.run j).exhaustive = false :=
+  k7_noCloser_never j
+
+/-- The extremal closer gives the same round from stage 2: `Γ7` closes at every radius and fuel. -/
+theorem k7_extremal_exhaustive (j : Nat) (hj : 2 ≤ j) :
+    ∃ a, (roundI k7.ctx 5 (refSchedule extremalCloser) k7.R.run j).candidates =
+        [⟨⟨a, plainB⟩, .witnessed []⟩] ∧
+      (roundI k7.ctx 5 (refSchedule extremalCloser) k7.R.run j).exhaustive = true := by
+  have h4 := two_pow_ge j hj
+  rw [round7 _ j hj]
+  apply search7_closed _ _ _ (by omega)
+  unfold solve
+  rw [solveW_extremal_eq_interval]
+  show (solve (refSolverC intervalCloser j) _ Γ7).all _ = true
+  rw [solve_interval_Γ7 j _ (by omega)]; rfl
+
+/-- K4 S4: the default schedule is pinned, so a registered record that names it (`t6`, `e12`,
+`call5`, `call6`, `predQ`, `gq`) cannot change its meaning without a failing pin here. -/
+theorem default_is_interval : Cleap.Bridge.defaultSchedule = refSchedule intervalCloser := rfl
+
+/--
+info: def Cleap.Bridge.defaultSchedule : ISchedule :=
+refSchedule intervalCloser
+-/
+#guard_msgs in #print Cleap.Bridge.defaultSchedule
+
+/--
+info: def Cleap.Bridge.noCloserSchedule : ISchedule :=
+refSchedule fun x => none
+-/
+#guard_msgs in #print Cleap.Bridge.noCloserSchedule
+
 /-! ## Axioms (pinned) -/
 
 /-- info: 'Cleap.Tests.K7Rounds.k7_interval_covered' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms k7_interval_covered
 /-- info: 'Cleap.Tests.K7Rounds.k7_noCloser_never' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms k7_noCloser_never
+/-- info: 'Cleap.Tests.K7Rounds.k7_default_covered' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms k7_default_covered
+/-- info: 'Cleap.Tests.K7Rounds.k7_extremal_exhaustive' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms k7_extremal_exhaustive
 
 end Cleap.Tests.K7Rounds
