@@ -52,6 +52,14 @@ theorem toRef_ensureL (n : Nat) (b : KicsLean.Bool.L) (x : N.L) :
     (KicsLean.ensure.L n b x).toRef = KicsLean.ensure.L n b x.toRef :=
   Cleap.Tests.Milestone.toRef_hom.ensure_L n b x
 
+open Cleap.Tests (N) in
+/-- `toRef` through the number constructors, for the generator's simp set: a constructor applied
+to a case-bound variable (`N.L.ofRef p`) reaches the reference form. -/
+theorem toRef_succ (x : N.L) : (N.L.succ x).toRef = KicsLean.N.L.succ x.toRef := rfl
+
+open Cleap.Tests (N) in
+theorem toRef_zero : (N.L.zero).toRef = KicsLean.N.L.zero := rfl
+
 /-! ## Joint monotonicity of the reference recursion -/
 
 /-- One level of the reference recursion, monotone in its continuation, zero branch, step and
@@ -192,6 +200,15 @@ theorem CmpF.letC (X : List (List Nat)) {e₁ : Tm Γ .nat} {e₂ : Tm (.nat :: 
     CmpF S R τ (.let_ e₁ e₂) T :=
   CmpF.letF (A := fun _ => t₁) (B := fun j _ => T j) X h₁ (fun h _ => hs h) (fun _ => h₂)
     (LetCmp.const t₁ T)
+
+/-- **A `let` at one fuel**, its support read under the environment's support: `Cmp.let_` with
+the premise the definition of `Cmp` makes available. A bound term over a case-bound variable
+(`let y := N.succ p`) is supported only through the environment. -/
+theorem Cmp.letC (X : List (List Nat)) {e₁ : Tm Γ .nat} {e₂ : Tm (.nat :: Γ) .nat}
+    {t₁ t₂ : KicsLean.N.L} (h₁ : Cmp S R τ e₁ t₁) (hs : SuppEnv R τ → Supp (X ++ R) t₁)
+    (h₂ : Cmp S (X ++ R) (.cons t₁ τ) e₂ t₂) : Cmp S R τ (.let_ e₁ e₂) t₂ := by
+  intro hτ
+  exact Cmp.let_ X h₁ (hs hτ) h₂ hτ
 
 /-! ## A generated recursion with parameters is the reference recursion
 

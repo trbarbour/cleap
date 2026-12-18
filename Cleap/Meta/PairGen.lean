@@ -31,7 +31,7 @@ is unified with the goal, and its premises become the next goals.
 | `caseNat s z f`, no recursion inside | `Cmp.toF` at fuel 1 of `Cmp.case` | `Snd.case` |
 
 Inside `Cmp` (a scrutinee, a case): `Cmp.var`, `nzero`, `failed`, `succ`, `free`, `choice`,
-`atom`, `S5Guard.Cmp.letVar`, `Cmp.let_`, `Cmp.case`.
+`atom`, `S5Guard.Cmp.letVar`, `PairGenRules.Cmp.letC`, `Cmp.case`.
 
 **Side goals** (the table of Fable's ruling): a root's typing by `rfl`; freshness and membership
 on literal root lists by `decide`; supports built structurally (`Supp` constructors,
@@ -63,15 +63,30 @@ def applyRule (log : RuleLog) (g : MVarId) (c : Name) (named : List (Name × Exp
   let e ← mkConstWithFreshMVarLevels c
   let ty ← inferType e
   let names ← forallTelescope ty fun xs _ => xs.mapM fun x => x.fvarId!.getUserName
-  let (mvs, _, concl) ← forallMetaTelescope ty
+  let (mvs, bis, concl) ← forallMetaTelescope ty
   for (n, v) in named do
     let some i := names.idxOf? n | refuse m!"internal: `{c}` has no argument `{n}`"
     unless ← isDefEq mvs[i]! v do
       refuse m!"internal: `{v}` does not fit `{c}`'s argument `{n}` : {← inferType mvs[i]!}"
+  -- Instance arguments whose type is known are synthesized, before and after the conclusion is
+  -- unified (an instance that occurs only in a premise, such as `MonoTarget`, is otherwise
+  -- left undetermined).
+  let synthInsts : MetaM Unit := do
+    for i in [0:mvs.size] do
+      let m := mvs[i]!.mvarId!
+      if bis[i]!.isInstImplicit && !(← m.isAssigned) then
+        let t ← instantiateMVars (← m.getType)
+        unless t.hasExprMVar do
+          let some inst ← synthInstance? t
+            | refuse m!"internal: no instance{indentExpr t}\nfor `{c}`"
+          unless ← isDefEq mvs[i]! inst do
+            refuse m!"internal: the instance{indentExpr t}\ndoes not fit `{c}`"
+  synthInsts
   let goal ← instantiateMVars (← g.getType)
   unless ← isDefEq concl goal do
     refuse m!"internal: `{c}` does not conclude the goal{indentExpr goal}\nits conclusion is\
       {indentExpr (← instantiateMVars concl)}"
+  synthInsts
   g.assign (mkAppN e mvs)
   log.modify (·.push c)
   let mut out := #[]
@@ -200,7 +215,10 @@ partial def solveApprox (log : RuleLog) (g : MVarId) : MetaM Unit := g.withConte
         pure ``Cleap.Bridge.PairGenRules.ensureL_linAtom_mono
       else refuse m!"a monotonicity side goal outside V4's table (a guard that is not an atom):{indentExpr ty}"
     | _ => refuse m!"a monotonicity side goal outside V4's table:{indentExpr ty}"
-  for (_, sg) in ← applyRule log g rule [] do solveSide log sg
+  -- The value type is named so that `choice2_mono`'s instances can be synthesized.
+  let aTy ← inferType a
+  let named := if rule == ``Cleap.choice2_mono then [(`α, aTy)] else []
+  for (_, sg) in ← applyRule log g rule named do solveSide log sg
 
 /-- **A side goal**, by its form, after introducing its binders. -/
 partial def solveSide (log : RuleLog) (g : MVarId) : MetaM Unit := do
@@ -243,8 +261,10 @@ partial def solveSide (log : RuleLog) (g : MVarId) : MetaM Unit := do
       ``KicsLean.OpsLe.nil else ``KicsLean.OpsLe.cons
     for (_, sg) in ← applyRule log g rule [] do solveSide log sg
   | some ``KicsLean.ApproxOrder.le =>
-    let g ← g.replaceTargetDefEq (← whnfR ty)
-    solveSide log g
+    let ty' ← withReducibleAndInstances (whnf ty)
+    if ty'.isAppOf ``KicsLean.ApproxOrder.le then
+      refuse m!"an order side goal outside V4's table (not at the reference numbers):{indentExpr ty}"
+    solveSide log (← g.replaceTargetDefEq ty')
   | _ =>
     -- `ApproxOrder.le` at the reference numbers unfolds to `Approx`.
     let ty' ← whnfR ty
@@ -292,8 +312,11 @@ def rootsUnder (gen : Gen) (src : Expr) (path : Path) : MetaM Expr := do
       let mut acc := #[]
       if c == ``Cleap.Source.Tm.free || c == ``Cleap.Source.Tm.choice then
         if let some r := gen.roots.get? p then acc := acc.push (← instantiateMVars r)
+      -- A `let` whose body is `nzero` drops its bound term, as the translation does (`tgt`):
+      -- the roots there are never assigned and are not part of the target.
+      let dropped ← if c == ``Cleap.Source.Tm.let_ then isNZero args[4]! else pure false
       let kids : List (Nat × Expr) := match c with
-        | ``Cleap.Source.Tm.let_ => [(0, args[3]!), (1, args[4]!)]
+        | ``Cleap.Source.Tm.let_ => if dropped then [] else [(0, args[3]!), (1, args[4]!)]
         | ``Cleap.Source.Tm.choice => [(0, args[2]!), (1, args[3]!)]
         | ``Cleap.Source.Tm.succ => [(0, args[1]!)]
         | ``Cleap.Source.Tm.guard => [(1, args[3]!)]
@@ -380,7 +403,7 @@ partial def emitCmp (gen : Gen) (path : Path) (m : Nat) (g : MVarId) : MetaM Uni
       emitCmp gen (1 :: path) m (← argGoal gs `h₂)
     else
       let t₁ ← tgt gen.roots none (0 :: path) eargs[3]! τ (mkNatLit m)
-      let gs ← applyRule log g ``Cleap.Bridge.PairComplete.Cmp.let_
+      let gs ← applyRule log g ``Cleap.Bridge.PairGenRules.Cmp.letC
         [(`X, ← rootsUnder gen eargs[3]! (0 :: path)), (`t₁, t₁)]
       emitCmp gen (0 :: path) m (← argGoal gs `h₁)
       solveSide log (← argGoal gs `hs)

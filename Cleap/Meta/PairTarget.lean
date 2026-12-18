@@ -400,6 +400,7 @@ partial def collectSimp (L : Name) (seen : NameSet) (unfold : Array Name) (lemma
 /-- The fixed lemmas of the normal form: `toRef` through a choice and a guard, the round trips. -/
 def fixedLemmas : Array Name :=
   #[``Cleap.Bridge.AtomPairedGen.toRef_choice2, ``Cleap.Bridge.PairGenRules.toRef_ensureL,
+    ``Cleap.Bridge.PairGenRules.toRef_succ, ``Cleap.Bridge.PairGenRules.toRef_zero,
     ``Bool.L.toRef_ofRef, ``Cleap.Tests.N.L.toRef_ofRef]
 
 /-- The run `q.L n root`, or `q.L n` for a query that takes no supply (it allocates nothing). -/

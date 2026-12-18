@@ -35,7 +35,7 @@
 
 **F2. The soundness emitter has no side goals** beyond `rfl` for variables and an atom's operands (`OpsRel.cons`/`nil` with `rfl` fields). Completeness carries all of H3's obligations: root typing (`rfl`), freshness (`decide` on literal lists), supports (structural), and monotonicity (reference-level).
 
-**F3. Every side goal of the four targets is in Fable's table** (and only the rows the targets and the census exercise are tested; F2 and F3 say nothing about the others). Supports: `Supp` constructors, `Supp.recL`, `Supp.caseL`, `Supp.choice2`, the environment's support (`SuppEnv` projections), `Supp.mono_append`. Monotonicity: `Approx.refl`, hypotheses, `Approx.succ`, `recL_mono_all`; `choice2_mono` is in the table and not yet exercised. `ensure`/`linAtom` was not needed by the four targets; the census's `atomDbl` (a guard inside a fuel-dependent bound term) was the one side goal outside the table. Fable's ruling added `BSupp`, `OpsSupp`, `Supp.ensureL_linAtom` and `ensureL_linAtom_mono` (axiom-free, `PairGenRules`) and their solver rows; a non-linear-atom guard there is refused (`eqDbl`). The hand proof of `atomDbl` collapses the fuel; the generated one doesn't.
+**F3. Every side goal of the four targets is in Fable's table** (and only the rows the targets and the census exercise are tested; F2 and F3 say nothing about the others). Supports: `Supp` constructors, `Supp.recL`, `Supp.caseL`, `Supp.choice2`, the environment's support (`SuppEnv` projections), `Supp.mono_append`. Monotonicity: `Approx.refl`, hypotheses, `Approx.succ`, `recL_mono_all`; `choice2_mono` is exercised by `chMono` (Codex on PR 147: its `MonoTarget` instance must be synthesized, which the rule applier now does for every rule). `ensure`/`linAtom` was not needed by the four targets; the census's `atomDbl` (a guard inside a fuel-dependent bound term) was the one side goal outside the table. Fable's ruling added `BSupp`, `OpsSupp`, `Supp.ensureL_linAtom` and `ensureL_linAtom_mono` (axiom-free, `PairGenRules`) and their solver rows; a non-linear-atom guard there is refused (`eqDbl`). The hand proof of `atomDbl` collapses the fuel; the generated one doesn't.
 
 **F4. H4's wording.** Monotonicity in the argument comes from the generic `recL_mono_all` (jointly monotone in fuel, scrutinee, zero branch and step), not from transporting `f.L.mono`. The per-recursion lemmas `addR_mono₂`, `addR_refines`, `letCmp_add₂` are not used by any generated proof.
 
@@ -51,7 +51,7 @@
 
 **F10. `Demandless`: only `nzero`.** A body other than `nzero` that ignores its variable still translates the bound term; C5's ignored unification would be refused there.
 
-**F11. The `Cmp` mode is exercised only by `predQ`'s case** (fuel 1). A recursion inside a case, or a case whose subtree recurs, is refused (no `CmpF.case`).
+**F11. The `Cmp` mode is exercised by `predQ`'s case** (fuel 1) and by `caseLet` (a `let` at one fuel over a case-bound variable, through `Cmp.letC`, whose support premise is read under the environment's support as `CmpF.letC`'s is; Codex on PR 147). A dropped argument nested in another bound term (`dropIn`) needed the root collection to skip it as the translation does. A recursion inside a case, or a case whose subtree recurs, is refused (no `CmpF.case`).
 
 **F12. One walk or two.** One translation, two emitters. The soundness emitter covers a wider fragment (no supports, no freshness, no monotonicity), so a query outside completeness's table can still get `q.snd`; today both halves are emitted or neither (atomicity). See §3 P1.
 

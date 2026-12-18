@@ -365,4 +365,39 @@ info: 'Cleap.Bridge.LetFuelCall.atomDbl.snd' depends on axioms: [propext, Quot.s
 #guard_msgs in
 #print axioms Cleap.Bridge.LetFuelCall.atomDbl.snd
 
+/-! ## Regressions from Codex's review of PR 147 -/
+
+/-- A choice over a fuel-dependent bound variable: `choice2_mono`'s `MonoTarget` instance is
+synthesized. -/
+@[logic] def chMono : N := let b : N := free; let x := Cleap.Tests.Constraints.add b b; x <|> x
+/--
+info: Cleap.Bridge.PairGenTests.chMono.cmpF: 25 rule applications: Cleap.Bridge.PairGenRules.CmpF.letC ×1, Cleap.Bridge.PairCompleteF.Cmp.toF ×5, Cleap.Bridge.PairComplete.Cmp.free ×1, Cleap.Bridge.PairComplete.Supp.hole ×1, Cleap.Bridge.PairLetF.CmpF.letF ×1, Cleap.Bridge.PairRec.CmpF.recNat ×1, Cleap.Bridge.PairComplete.Cmp.var ×5, Cleap.Bridge.PairRecGen.CmpF.succ ×1, Cleap.Bridge.PairComplete.Supp.succ ×2, KicsLean.N.L.Approx.succ ×2, Cleap.Bridge.PairRec.Supp.recL ×1, Cleap.Bridge.S5Guard.CmpF.choice ×1, Cleap.Bridge.PairLetF.LetCmp.of_mono ×1, Cleap.Bridge.PairGenRules.recL_mono_all ×1, Cleap.choice2_mono ×1
+Cleap.Bridge.PairGenTests.chMono.snd: 11 rule applications: Cleap.Bridge.PairSound.Snd.let_ ×2, Cleap.Bridge.PairSound.Snd.free ×1, Cleap.Bridge.PairRec.Snd.recNat ×1, Cleap.Bridge.PairSound.Snd.var ×5, Cleap.Bridge.PairSound.Snd.succ ×1, Cleap.Bridge.PairSound.Snd.choice ×1
+reference forms: [Cleap.Tests.Constraints.add.toRef_rec]
+-/
+#guard_msgs in
+#logic_pairing chMono
+
+/-- A dropped argument inside another bound term: its root is not collected. -/
+@[logic] def dropIn : N := let x := ign (free : N); N.succ x
+/--
+info: Cleap.Bridge.PairGenTests.dropIn.cmpF: 9 rule applications: Cleap.Bridge.PairGenRules.CmpF.letC ×1, Cleap.Bridge.PairLetF.CmpF.letDrop ×1, Cleap.Bridge.PairLetF.Demandless.nzero ×1, Cleap.Bridge.PairCompleteF.Cmp.toF ×2, Cleap.Bridge.PairComplete.Cmp.nzero ×1, Cleap.Bridge.PairComplete.Supp.zero ×1, Cleap.Bridge.PairRecGen.CmpF.succ ×1, Cleap.Bridge.PairComplete.Cmp.var ×1
+Cleap.Bridge.PairGenTests.dropIn.snd: 5 rule applications: Cleap.Bridge.PairSound.Snd.let_ ×1, Cleap.Bridge.PairLetF.Snd.letDrop ×1, Cleap.Bridge.PairSound.Snd.nzero ×1, Cleap.Bridge.PairSound.Snd.succ ×1, Cleap.Bridge.PairSound.Snd.var ×1
+reference forms: []
+-/
+#guard_msgs in
+#logic_pairing dropIn
+
+/-- A constructor over a case-bound variable, bound by a `let` at one fuel (`Cmp.letC`). -/
+@[logic] def caseLet : N := let a : N := free; match a with
+  | .zero => N.zero
+  | .succ p => let y := N.succ p; y
+/--
+info: Cleap.Bridge.PairGenTests.caseLet.cmpF: 14 rule applications: Cleap.Bridge.PairGenRules.CmpF.letC ×1, Cleap.Bridge.PairCompleteF.Cmp.toF ×2, Cleap.Bridge.PairComplete.Cmp.free ×1, Cleap.Bridge.PairComplete.Supp.hole ×2, Cleap.Bridge.PairComplete.Cmp.case ×1, Cleap.Bridge.PairComplete.Cmp.var ×3, Cleap.Bridge.PairComplete.Cmp.nzero ×1, Cleap.Bridge.PairGenRules.Cmp.letC ×1, Cleap.Bridge.PairComplete.Cmp.succ ×1, Cleap.Bridge.PairComplete.Supp.succ ×1
+Cleap.Bridge.PairGenTests.caseLet.snd: 9 rule applications: Cleap.Bridge.PairSound.Snd.let_ ×2, Cleap.Bridge.PairSound.Snd.free ×1, Cleap.Bridge.PairSound.Snd.case ×1, Cleap.Bridge.PairSound.Snd.var ×3, Cleap.Bridge.PairSound.Snd.nzero ×1, Cleap.Bridge.PairSound.Snd.succ ×1
+reference forms: [Cleap.Bridge.PairGenTests.caseLet.M1.toRef_case]
+-/
+#guard_msgs in
+#logic_pairing caseLet
+
 end Cleap.Bridge.PairGenTests
