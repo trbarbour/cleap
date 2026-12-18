@@ -7,7 +7,7 @@ import Cleap.Bridge.S5Call5
 Tests of the three requests and the diagnostic, each on a query of its own:
 
 * **G4 / I5.** A case whose scrutinee recurs has a soundness half and no completeness half:
-  `#logic_pairing_snd` emits `q.T`, `q.toRef_eq` and `q.snd`; `#logic_claims` then registers
+  `#logic_pairing_snd` emits `q.T`, `q.toRef_eq` and `q.snd`; `#logic_derive_claims` then registers
   `certified` and `sound`, and names the refusal that leaves `covered` absent.
 * **G5.** `call5M` against `call5`'s term emits no half in any mode, and leaves nothing behind.
 * **I3.** A shared target that doesn't match the present declaration is refused, not reused.

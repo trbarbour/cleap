@@ -343,26 +343,67 @@ def declaredCtors (β : Expr) : MetaM (List Name) := do
 constructors as the reader `source%` reads them: for `bit`, the two constants in declaration
 order (the reader reads constructor 0 as `zero`); for `nat`, the constructor without fields,
 then the one with a field. Law 4 (`Preserves`, kernel-checked in the instance) is stated
-relative to that list, so together they say that `enc` preserves `β`'s own constructors. -/
-def checkFaithfulCtors (β a inst : Expr) : MetaM Unit := do
-  let cs ← whnf (mkApp3 (mkConst `Cleap.Bridge.Faithful.ctors) β a inst)
-  unless cs.isAppOfArity ``Prod.mk 4 do
-    throwError "logic: the faithful encoding{indentExpr inst}\nhas no constructor list of a connected source type"
-  let listed := #[cs.appFn!.appArg!, cs.appArg!]
-  let decl ← declaredCtors β
-  let ta ← whnf a
-  let expected : Array Name ← match decl with
-    | [c₀, c₁] =>
-      let n₀ := (← getConstInfoCtor c₀).numFields
-      let n₁ := (← getConstInfoCtor c₁).numFields
-      if ta.isConstOf `Cleap.Source.Ty.bit && n₀ == 0 && n₁ == 0 then pure #[c₀, c₁]
-      else if ta.isConstOf `Cleap.Source.Ty.nat && n₀ == 0 && n₁ == 1 then pure #[c₀, c₁]
-      else if ta.isConstOf `Cleap.Source.Ty.nat && n₁ == 0 && n₀ == 1 then pure #[c₁, c₀]
-      else throwError "logic: {β} does not have the constructors of the source type{indentExpr a}"
-    | _ => throwError "logic: {β} does not have the constructors of the source type{indentExpr a}"
-  for (e, c) in listed.zip expected do
-    unless ← isDefEq e (mkConst c ((← getConstInfo c).levelParams.map fun _ => levelZero)) do
-      throwError "logic: the faithful encoding{indentExpr inst}\nlists{indentExpr e}\nwhere the reader reads `{c}`: its constructors must be {", ".intercalate (expected.toList.map toString)} in this order (doc/TASK-S3.md, G2)"
+relative to that list, so together they say that `enc` preserves `β`'s own constructors.
+
+For a pair (F5 of doc/reports/REPORT-P7.md) the list is the two field reads, and law 4 says the
+encoding is the source pair of the reads. `β` must be a product `β₁ × β₂`; the reads must be, by
+`isDefEq`, the fields' **registered** encodings after the projections, `(enc ∘ Prod.fst,
+enc ∘ Prod.snd)`; and the fields' encodings are checked in turn (a nested pair, `bit`, `nat`).
+No conservation theorem is needed: registration of `source` asks for one only on the raw route. -/
+def checkFaithfulCtorsAt : Nat → Expr → Expr → Expr → MetaM Unit
+  | 0, β, _, _ => throwError "logic: the source type of {β} is nested too deeply to check"
+  | fuel + 1, β, a, inst => do
+      let ta ← whnf a
+      if ta.isAppOfArity `Cleap.Source.Ty.pair 2 then
+        let a₁ := ta.appFn!.appArg!
+        let a₂ := ta.appArg!
+        let tβ ← whnf β
+        unless tβ.isAppOfArity ``Prod 2 do
+          throwError "logic: {β} is read as the source pair{indentExpr ta}\nbut is not a product `β₁ × β₂`: its encoding has no field reads to check"
+        let β₁ := tβ.appFn!.appArg!
+        let β₂ := tβ.appArg!
+        let field (βi ai : Expr) : MetaM Expr := do
+          let some i ← synthInstance? (mkApp2 (mkConst `Cleap.Bridge.Faithful) βi ai)
+            | throwError "logic: the field type{indentExpr βi}\nof {β} has no faithful encoding as{indentExpr ai}\n(`Cleap.Bridge.Faithful`, doc/TASK-S3.md G2)"
+          checkFaithfulCtorsAt fuel βi ai i
+          return i
+        let i₁ ← field β₁ a₁
+        let i₂ ← field β₂ a₂
+        let cs ← whnf (mkApp3 (mkConst `Cleap.Bridge.Faithful.ctors) β ta inst)
+        unless cs.isAppOfArity ``Prod.mk 4 do
+          throwError "logic: the faithful encoding{indentExpr inst}\nhas no list of field reads"
+        let read (i βi ai : Expr) (proj : Name) : MetaM Expr :=
+          withLocalDeclD `p β fun p => do
+            mkLambdaFVars #[p] (mkApp4 (mkConst `Cleap.Bridge.Faithful.enc) βi ai i
+              (mkApp3 (mkConst proj [levelZero, levelZero]) β₁ β₂ p))
+        let expected := #[← read i₁ β₁ a₁ ``Prod.fst, ← read i₂ β₂ a₂ ``Prod.snd]
+        let listed := #[cs.appFn!.appArg!, cs.appArg!]
+        for (e, x, what) in listed.zip (expected.zip #["first", "second"]) do
+          unless ← isDefEq e x do
+            throwError "logic: the faithful encoding{indentExpr inst}\nlists the {what} field read{indentExpr e}\nwhere registration expects the field's registered encoding after the projection{indentExpr x}\n(F5 of doc/reports/REPORT-P7.md)"
+        return
+      let cs ← whnf (mkApp3 (mkConst `Cleap.Bridge.Faithful.ctors) β a inst)
+      unless cs.isAppOfArity ``Prod.mk 4 do
+        throwError "logic: the faithful encoding{indentExpr inst}\nhas no constructor list of a connected source type"
+      let listed := #[cs.appFn!.appArg!, cs.appArg!]
+      let decl ← declaredCtors β
+      let ta ← whnf a
+      let expected : Array Name ← match decl with
+        | [c₀, c₁] =>
+          let n₀ := (← getConstInfoCtor c₀).numFields
+          let n₁ := (← getConstInfoCtor c₁).numFields
+          if ta.isConstOf `Cleap.Source.Ty.bit && n₀ == 0 && n₁ == 0 then pure #[c₀, c₁]
+          else if ta.isConstOf `Cleap.Source.Ty.nat && n₀ == 0 && n₁ == 1 then pure #[c₀, c₁]
+          else if ta.isConstOf `Cleap.Source.Ty.nat && n₁ == 0 && n₀ == 1 then pure #[c₁, c₀]
+          else throwError "logic: {β} does not have the constructors of the source type{indentExpr a}"
+        | _ => throwError "logic: {β} does not have the constructors of the source type{indentExpr a}"
+      for (e, c) in listed.zip expected do
+        unless ← isDefEq e (mkConst c ((← getConstInfo c).levelParams.map fun _ => levelZero)) do
+          throwError "logic: the faithful encoding{indentExpr inst}\nlists{indentExpr e}\nwhere the reader reads `{c}`: its constructors must be {", ".intercalate (expected.toList.map toString)} in this order (doc/TASK-S3.md, G2)"
+
+/-- The constructor check at a source type, any depth (`checkFaithfulCtorsAt` with ample fuel: a
+source type's nesting is far below it). -/
+def checkFaithfulCtors (β a inst : Expr) : MetaM Unit := checkFaithfulCtorsAt 64 β a inst
 
 /-- The registered faithful encoding of `β`: the instance of `Cleap.Bridge.Faithful β a`, its
 source type `a`, and its constructors checked (G2). -/
@@ -1366,8 +1407,11 @@ constructor check (step S3, G2); an error if there is none or the check fails. -
 elab "#logic_encoding " t:term : command => liftTermElabM do
   let β ← Term.elabType t
   let (inst, a) ← faithfulOf β
-  let cs ← declaredCtors β
-  logInfo m!"{β}: faithful encoding {inst} as {a}; constructors {", ".intercalate (cs.map toString)} read by the reader as the source constructors"
+  if (← whnf a).isAppOfArity `Cleap.Source.Ty.pair 2 then
+    logInfo m!"{β}: faithful encoding {inst} as {a}; field reads: the fields' registered encodings after `Prod.fst` and `Prod.snd`, read by the reader as the source pair"
+  else
+    let cs ← declaredCtors β
+    logInfo m!"{β}: faithful encoding {inst} as {a}; constructors {", ".intercalate (cs.map toString)} read by the reader as the source constructors"
 
 /-- `#logic_outcomes q`: the kind of each capability's outcome, on one line, for pinning where
 the message can vary between runs, such as the point at which a heartbeat limit stops (K3). -/

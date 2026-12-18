@@ -53,7 +53,7 @@ reference forms: [Cleap.Bridge.CaseRecTests.caseNestRec.M1.toRef_case,
 example : CmpF caseNestRec.ctx [] .nil (source% caseNestRec)
     fun n => (caseNestRec.L n KicsLean.Supply.root).toRef := caseNestRec.cmpF
 
-/-! The claims of `caseRec` from its generated halves (step V5's `#logic_claims`): coverage is
+/-! The claims of `caseRec` from its generated halves (`#logic_derive_claims`, step B6): coverage is
 no longer absent. -/
 
 /--

@@ -53,7 +53,7 @@ reference forms: [Cleap.Tests.S5Evidence.predQ.M1.toRef_case]
 
 /-! ## V5.4, G2: the claims, generated and registered (J4, J6)
 
-`#logic_claims q` emits `q.certified`, `q.sound`, `q.natOnly`, `q.covered` and `q.correct`, each
+`#logic_derive_claims q` (step B6; `#logic_claims` only inspects) emits `q.certified`, `q.sound`, `q.natOnly`, `q.covered` and `q.correct`, each
 one application of its bridge theorem to generated arguments, and registers the three claims. The
 hand registrations these replaced are removed (`S5Call5`, `S5Guard`), so no record depends on the
 order of imports; the hand theorems stay as regressions. -/
