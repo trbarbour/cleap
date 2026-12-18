@@ -33,6 +33,8 @@ migrated=(
   'Cleap/Std/Prod.lean' 'Cleap/Bridge/ProdLegA.lean' 'Cleap/Bridge/ProdLegB.lean'
   'Cleap/Bridge/ProdDiamond.lean' 'Cleap/Bridge/ProdNoOwner.lean' 'Cleap/Std/HoleSW.lean'
   'Cleap/Bridge/TypingSourceTests.lean'
+  # Step P3 (doc/TASK-P3.md): the product owner's order and bound, the meaning of a pair result.
+  'Cleap/Std/ProdJoint.lean' 'Cleap/Source/PairObs.lean' 'Cleap/Bridge/PairIterates.lean'
   # The source semantics of step S1 (library CleapSource, doc/TASK-S1.md).
   'Cleap/Source/Axioms.lean' 'Cleap/Source/Controls.lean' 'Cleap/Source/Examples.lean'
   'Cleap/Source/Renaming.lean' 'Cleap/Source/Semantics.lean' 'Cleap/Source/Syntax.lean'
