@@ -31,7 +31,7 @@ is unified with the goal, and its premises become the next goals.
 | `caseNat s z f`, no recursion inside | `Cmp.toF` at fuel 1 of `Cmp.case` | `Snd.case` |
 
 Inside `Cmp` (a scrutinee, a case): `Cmp.var`, `nzero`, `failed`, `succ`, `free`, `choice`,
-`atom`, `S5Guard.Cmp.letVar`, `PairGenRules.Cmp.letC`, `Cmp.case`.
+`atom`, `S5Guard.Cmp.letVar`, `PairGenRules.Cmp.letC`, `PairGenRules.Cmp.letDrop`, `PairGenRules.Cmp.caseC`.
 
 **Side goals** (the table of Fable's ruling): a root's typing by `rfl`; freshness and membership
 on literal root lists by `decide`; supports built structurally (`Supp` constructors,
@@ -398,7 +398,12 @@ partial def emitCmp (gen : Gen) (path : Path) (m : Nat) (g : MVarId) : MetaM Uni
     emitCmp gen (1 :: path) m (← argGoal gs `he)
   | ``Cleap.Source.Tm.let_ =>
     let (c₁, a₁) ← viewTm eargs[3]!
-    if c₁ == ``Cleap.Source.Tm.var then
+    if ← isNZero eargs[4]! then
+      -- As `tgt`, `emitCmpF` and `emitSnd`: the bound term is never translated.
+      let gs ← applyRule log g ``Cleap.Bridge.PairGenRules.Cmp.letDrop []
+      let _ ← applyRule log (← argGoal gs `hd) ``Cleap.Bridge.PairLetF.Demandless.nzero []
+      emitCmp gen (1 :: path) m (← argGoal gs `h₂)
+    else if c₁ == ``Cleap.Source.Tm.var then
       let gs ← applyRule log g ``Cleap.Bridge.S5Guard.Cmp.letVar [(`x, a₁[2]!)]
       emitCmp gen (1 :: path) m (← argGoal gs `h₂)
     else
@@ -410,7 +415,7 @@ partial def emitCmp (gen : Gen) (path : Path) (m : Nat) (g : MVarId) : MetaM Uni
       emitCmp gen (1 :: path) m (← argGoal gs `h₂)
   | ``Cleap.Source.Tm.caseNat =>
     unless m ≥ 1 do refuse m!"internal: a case at fuel 0"
-    let gs ← applyRule log g ``Cleap.Bridge.PairComplete.Cmp.case
+    let gs ← applyRule log g ``Cleap.Bridge.PairGenRules.Cmp.caseC
       [(`X, ← rootsUnder gen eargs[2]! (0 :: path)), (`n, mkNatLit (m - 1))]
     emitCmp gen (0 :: path) m (← argGoal gs `hs)
     solveSide log (← argGoal gs `hts)

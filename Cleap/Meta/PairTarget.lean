@@ -283,7 +283,9 @@ def recToRef (L : Name) : MetaM Name := do
     lambdaTelescope r fun xs body => do
       unless body.isAppOf G && xs.size == 2 do
         refuse m!"`{L}` is not a generated recursion with one fixed parameter (V4 covers \
-          exactly one)"
+          exactly one), nor a case on one number whose branches are `Unit → N.L` and \
+          `N.L → N.L` (a match Lean compiles into more alternatives, or a successor branch that \
+          ignores its predecessor, is outside V4's case table)"
       let gargs := body.getAppArgs
       unless gargs.size == 4 do refuse m!"`{G}` does not take one parameter and a scrutinee"
       let some ip := xs.idxOf? gargs[2]! | refuse m!"`{L}` changes its parameter"

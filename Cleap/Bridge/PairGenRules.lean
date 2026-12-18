@@ -210,6 +210,25 @@ theorem Cmp.letC (X : List (List Nat)) {e₁ : Tm Γ .nat} {e₂ : Tm (.nat :: �
   intro hτ
   exact Cmp.let_ X h₁ (hs hτ) h₂ hτ
 
+/-- **A case at one fuel**, its scrutinee's support read under the environment's support:
+`Cmp.case` with the premise the definition of `Cmp` makes available. A nested case on an outer
+case's predecessor (`match p with …`) is supported only through the environment. -/
+theorem Cmp.caseC (X : List (List Nat)) {s z : Tm Γ .nat} {f : Tm (.nat :: Γ) .nat} {n : Nat}
+    {ts tz : KicsLean.N.L} {tf : KicsLean.N.L → KicsLean.N.L} (hs : Cmp S R τ s ts)
+    (hts : SuppEnv R τ → Supp (X ++ R) ts) (hz : Cmp S (X ++ R) τ z tz)
+    (hf : ∀ p, Cmp S (X ++ R) (.cons p τ) f (tf p)) :
+    Cmp S R τ (.caseNat s z f) (PVal.caseL (n + 1) tz tf ts) := by
+  intro hτ
+  exact Cmp.case X hs (hts hτ) hz hf hτ
+
+/-- **A `let` whose body does not demand its variable, at one fuel** (`CmpF.letDrop` at one
+fuel): the bound term imposes nothing. -/
+theorem Cmp.letDrop {e₁ : Tm Γ .nat} {e₂ : Tm (.nat :: Γ) .nat} {t₂ : KicsLean.N.L}
+    (hd : Demandless e₂) (h₂ : Cmp S R (.cons .cut τ) e₂ t₂) : Cmp S R τ (.let_ e₁ e₂) t₂ := by
+  intro hτ r ρ v hr hρ h
+  obtain ⟨u, -, hv⟩ := Derives.let_iff.mp h
+  exact h₂ ⟨.cut, hτ⟩ r _ v hr (Env.Le.cons .bot hρ) (hd ρ u v hv)
+
 /-! ## A generated recursion with parameters is the reference recursion
 
 `IsRecG`/`IsRecL` (`PairRecGen`) state a generated recursion's equations for a continuation that

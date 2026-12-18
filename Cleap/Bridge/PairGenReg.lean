@@ -43,7 +43,7 @@ reference forms: [Cleap.Tests.Constraints.add.toRef_rec]
 #guard_msgs in
 #logic_pairing Cleap.Bridge.S5Guard.call6U
 /--
-info: Cleap.Tests.S5Evidence.predQ.cmpF: 12 rule applications: Cleap.Bridge.PairGenRules.CmpF.letC ×1, Cleap.Bridge.PairCompleteF.Cmp.toF ×2, Cleap.Bridge.PairComplete.Cmp.free ×1, Cleap.Bridge.PairComplete.Supp.hole ×2, Cleap.Bridge.PairComplete.Cmp.case ×1, Cleap.Bridge.PairComplete.Cmp.var ×2, Cleap.Bridge.PairComplete.Cmp.nzero ×1, Cleap.Bridge.S5Guard.Cmp.letVar ×1, Cleap.Bridge.PairComplete.Cmp.atom ×1
+info: Cleap.Tests.S5Evidence.predQ.cmpF: 11 rule applications: Cleap.Bridge.PairGenRules.CmpF.letC ×1, Cleap.Bridge.PairCompleteF.Cmp.toF ×2, Cleap.Bridge.PairComplete.Cmp.free ×1, Cleap.Bridge.PairComplete.Supp.hole ×1, Cleap.Bridge.PairGenRules.Cmp.caseC ×1, Cleap.Bridge.PairComplete.Cmp.var ×2, Cleap.Bridge.PairComplete.Cmp.nzero ×1, Cleap.Bridge.S5Guard.Cmp.letVar ×1, Cleap.Bridge.PairComplete.Cmp.atom ×1
 Cleap.Tests.S5Evidence.predQ.snd: 11 rule applications: Cleap.Bridge.PairSound.Snd.let_ ×2, Cleap.Bridge.PairSound.Snd.free ×1, Cleap.Bridge.PairSound.Snd.case ×1, Cleap.Bridge.PairSound.Snd.var ×3, Cleap.Bridge.PairSound.Snd.nzero ×1, Cleap.Bridge.PairSound.Snd.atom ×1, Cleap.Bridge.PairSound.OpsRel.cons ×1, Cleap.Bridge.PairSound.OpsRel.nil ×1
 reference forms: [Cleap.Tests.S5Evidence.predQ.M1.toRef_case]
 -/

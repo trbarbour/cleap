@@ -212,7 +212,7 @@ error: source%: the recursive call must be on the predecessor, with the other pa
   | .succ x, y, z => N.succ (add3 x y z)
 @[logic] def add3Q : N := let a : N := free; add3 a a a
 /--
-error: #logic_pairing: `Cleap.Bridge.PairGenTests.add3.L` is not a generated recursion with one fixed parameter (V4 covers exactly one)
+error: #logic_pairing: `Cleap.Bridge.PairGenTests.add3.L` is not a generated recursion with one fixed parameter (V4 covers exactly one), nor a case on one number whose branches are `Unit → N.L` and `N.L → N.L` (a match Lean compiles into more alternatives, or a successor branch that ignores its predecessor, is outside V4's case table)
 -/
 #guard_msgs in
 #logic_pairing add3Q
@@ -393,11 +393,50 @@ reference forms: []
   | .zero => N.zero
   | .succ p => let y := N.succ p; y
 /--
-info: Cleap.Bridge.PairGenTests.caseLet.cmpF: 14 rule applications: Cleap.Bridge.PairGenRules.CmpF.letC ×1, Cleap.Bridge.PairCompleteF.Cmp.toF ×2, Cleap.Bridge.PairComplete.Cmp.free ×1, Cleap.Bridge.PairComplete.Supp.hole ×2, Cleap.Bridge.PairComplete.Cmp.case ×1, Cleap.Bridge.PairComplete.Cmp.var ×3, Cleap.Bridge.PairComplete.Cmp.nzero ×1, Cleap.Bridge.PairGenRules.Cmp.letC ×1, Cleap.Bridge.PairComplete.Cmp.succ ×1, Cleap.Bridge.PairComplete.Supp.succ ×1
+info: Cleap.Bridge.PairGenTests.caseLet.cmpF: 13 rule applications: Cleap.Bridge.PairGenRules.CmpF.letC ×1, Cleap.Bridge.PairCompleteF.Cmp.toF ×2, Cleap.Bridge.PairComplete.Cmp.free ×1, Cleap.Bridge.PairComplete.Supp.hole ×1, Cleap.Bridge.PairGenRules.Cmp.caseC ×1, Cleap.Bridge.PairComplete.Cmp.var ×3, Cleap.Bridge.PairComplete.Cmp.nzero ×1, Cleap.Bridge.PairGenRules.Cmp.letC ×1, Cleap.Bridge.PairComplete.Cmp.succ ×1, Cleap.Bridge.PairComplete.Supp.succ ×1
 Cleap.Bridge.PairGenTests.caseLet.snd: 9 rule applications: Cleap.Bridge.PairSound.Snd.let_ ×2, Cleap.Bridge.PairSound.Snd.free ×1, Cleap.Bridge.PairSound.Snd.case ×1, Cleap.Bridge.PairSound.Snd.var ×3, Cleap.Bridge.PairSound.Snd.nzero ×1, Cleap.Bridge.PairSound.Snd.succ ×1
 reference forms: [Cleap.Bridge.PairGenTests.caseLet.M1.toRef_case]
 -/
 #guard_msgs in
 #logic_pairing caseLet
+
+/-- An ignored argument inside a case branch, at one fuel (`Cmp.letDrop`). -/
+@[logic] def caseDrop : N := let a : N := free; match a with
+  | .zero => c5i
+  | .succ p => p
+/--
+info: Cleap.Bridge.PairGenTests.caseDrop.cmpF: 11 rule applications: Cleap.Bridge.PairGenRules.CmpF.letC ×1, Cleap.Bridge.PairCompleteF.Cmp.toF ×2, Cleap.Bridge.PairComplete.Cmp.free ×1, Cleap.Bridge.PairComplete.Supp.hole ×1, Cleap.Bridge.PairGenRules.Cmp.caseC ×1, Cleap.Bridge.PairComplete.Cmp.var ×2, Cleap.Bridge.PairGenRules.Cmp.letDrop ×1, Cleap.Bridge.PairLetF.Demandless.nzero ×1, Cleap.Bridge.PairComplete.Cmp.nzero ×1
+Cleap.Bridge.PairGenTests.caseDrop.snd: 7 rule applications: Cleap.Bridge.PairSound.Snd.let_ ×1, Cleap.Bridge.PairSound.Snd.free ×1, Cleap.Bridge.PairSound.Snd.case ×1, Cleap.Bridge.PairSound.Snd.var ×2, Cleap.Bridge.PairLetF.Snd.letDrop ×1, Cleap.Bridge.PairSound.Snd.nzero ×1
+reference forms: [Cleap.Bridge.PairGenTests.caseDrop.M1.toRef_case]
+-/
+#guard_msgs in
+#logic_pairing caseDrop
+
+/-- A nested case on the outer case's predecessor (`Cmp.caseC`). -/
+@[logic] def caseNest : N := let a : N := free; match a with
+  | .zero => N.zero
+  | .succ p => (match N.succ p with
+    | .zero => N.zero
+    | .succ q => q)
+/--
+info: Cleap.Bridge.PairGenTests.caseNest.cmpF: 14 rule applications: Cleap.Bridge.PairGenRules.CmpF.letC ×1, Cleap.Bridge.PairCompleteF.Cmp.toF ×2, Cleap.Bridge.PairComplete.Cmp.free ×1, Cleap.Bridge.PairComplete.Supp.hole ×1, Cleap.Bridge.PairGenRules.Cmp.caseC ×2, Cleap.Bridge.PairComplete.Cmp.var ×3, Cleap.Bridge.PairComplete.Cmp.nzero ×2, Cleap.Bridge.PairComplete.Cmp.succ ×1, Cleap.Bridge.PairComplete.Supp.succ ×1
+Cleap.Bridge.PairGenTests.caseNest.snd: 10 rule applications: Cleap.Bridge.PairSound.Snd.let_ ×1, Cleap.Bridge.PairSound.Snd.free ×1, Cleap.Bridge.PairSound.Snd.case ×2, Cleap.Bridge.PairSound.Snd.var ×3, Cleap.Bridge.PairSound.Snd.nzero ×2, Cleap.Bridge.PairSound.Snd.succ ×1
+reference forms: [Cleap.Bridge.PairGenTests.caseNest.M1.toRef_case, Cleap.Bridge.PairGenTests.caseNest.M2.toRef_case]
+-/
+#guard_msgs in
+#logic_pairing caseNest
+
+/-- A nested match that Lean compiles into one matcher with three alternatives, and a successor
+branch that ignores its predecessor: matcher shapes outside the case table (`IsCaseL`). -/
+@[logic] def caseFlat : N := let a : N := free; match a with
+  | .zero => N.zero
+  | .succ p => match p with
+    | .zero => N.zero
+    | .succ q => q
+/--
+error: #logic_pairing: `Cleap.Bridge.PairGenTests.caseFlat.M1.L` is not a generated recursion with one fixed parameter (V4 covers exactly one), nor a case on one number whose branches are `Unit → N.L` and `N.L → N.L` (a match Lean compiles into more alternatives, or a successor branch that ignores its predecessor, is outside V4's case table)
+-/
+#guard_msgs in
+#logic_pairing caseFlat
 
 end Cleap.Bridge.PairGenTests
