@@ -109,13 +109,18 @@ error: logic: `Cleap.Bridge.TypingSourceTests.hWrong` has no typing evidence `Cl
 @[logic_capability hWrong source]
 theorem hWrong_true : True := trivial
 
-/-! ## An unsupported shape: a pair-valued result (H6) -/
+/-! ## A pair-valued result (H6)
+
+Until step P5 a pair result was untyped (no `Semantics` or `TermTyping` for `Prod.L`). Since the
+owner's instances are imported at the root (`Cleap.Std.ProdInst`, after the generator fix of
+REPORT-P5 F5), it is typed through the owner's table. It still doesn't conserve: `Prod.L` has no
+`Conserves` instance, and the generator's attempt now fails quietly, as intended. -/
 
 /-- A pair of constants, as the result. -/
 @[logic] def hPairRes : Bit × Bit := (Bit.zero, Bit.one)
 
 /--
-info: hPairRes: not typed: a pair-valued result: pairs are typed as scrutinees and arguments only (Q24); a pair result needs a semantics and instances for `Prod.L`; not conserving: not typed
+info: hPairRes: typed: hPairRes.typed; not conserving: the result type has no `Conserves` instance
 -/
 #guard_msgs in #logic_typing hPairRes
 
