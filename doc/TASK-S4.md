@@ -38,6 +38,13 @@ Where the design and this brief disagree, follow this brief and record the disag
 - **The model premise is redundant** (read on `main` at `468329d`). `closed_no_truth` takes a coherent valuation that satisfies the map and makes the log true, and builds a model of `E.atoms ++ A.toAtoms` from it (`exactStore_sound`, `AtomLog.true_iff`, `models_congr`) before deriving its contradiction. A1 factors that out.
 - **The store conjecture survives a test** (run on Lean 4.25.0 at `468329d`). Over two number roots, their fields to depth two, and every map of zero, successor and alias decisions on those five IDs, 219 maps are scoped and compatible; with every list of scoped number IDs as the log's columns that is 3,896 cases, and `exactOK` holds in all of them. The test asks for no acyclicity, so alias cycles are included. This is evidence, not a proof.
 - **`CtorOK` at a number ID allows only zero and successor**, and `AliasOK` asks both ends for the same type code (`KicsLean/Sorts.lean`). Those are the two facts A2's induction along a chain needs.
+- **Goodness and typing don't exclude a key clash** (found by Codex on this brief's PR; run on Lean 4.25.0 at `468329d`). With `k` one guard key, the term
+
+  ```lean
+  def t : N.L := .guard k (.atom ⟨[], 0, .le⟩) (.guard k (.atom ⟨[], -1, .le⟩) .zero)
+  ```
+
+  posts two different true atoms under `k`. `semA σ t` is `value 0`, since the joint meaning ignores keys. `searchP` returns no candidate and one refusal, `clash` at `k`. `N.L.Good.guard` asks nothing about keys, and `ConstraintOK` accepts every atom. So a derivation doesn't follow from success for good, typed terms alone, and T8 below takes key consistency as a premise of its own.
 
 ## Decisions fixed for this step
 
@@ -50,7 +57,7 @@ Where the design and this brief disagree, follow this brief and record the disag
 | T5 | The bound | The generator proves, by the walk that proves goodness, a bound on the length of every list of alternatives a probe can request: narrowing, continuations and callees included, and carried through the induction on fuel for a recursive group. One generic lemma turns it into `BBranching`. The bound counts alternatives, not fields. Two first. |
 | T6 | Its quantifier | `BBranching` quantifies over all branches. Prove that form. If only reachable maps can be bounded, say so and state which consumer theorem would change; don't change it in this step. |
 | T7 | Emissions | The connection emits `LawfulBProbe` for a lifted type, under the assumptions of the hand proof in `RunGenerated.lean`. The typing walk gains the lifted wrapper rule for an atom: reduce `toRef (ofRef …)`, then `linAtom_typed`. One hand-proved typing fixture stays. A typed Boolean result is not a proof that no post is refused. |
-| T8 | The derivation | From `semA σ t = .value v` on a good, typed term, a finite `JDerivation` under the same `σ`. `covers_step` gives a value, a holding child, or a refusal. Exclude refusal: a demanded post has live number references under a branch that holds, and a reused key keeps its payload. Then prove the path ends, by a measure on the successful evaluation that each step lowers: the demands it makes, posts and binding decisions included. |
+| T8 | The derivation | From `semA σ t = .value v` on a good, typed term, a finite `JDerivation` under the same `σ`. `covers_step` gives a value, a holding child, or a refusal. Exclude refusal in two parts. A demanded post has live number references under a branch that holds. And a reused key keeps its payload: this is **key consistency**, an invariant of the term that goodness and typing don't give (see the clash example above). State it as a predicate on terms (every guard that can be demanded on one path under a key carries the payload first posted there; distinct keys at distinct guard sites is the simple sufficient form), take it as a premise of E8 and E9, and prove it for the supported fragment from the lifter's allocation of keys from the supply. Then prove the path ends, by a measure on the successful evaluation that each step lowers: the demands it makes, posts and binding decisions included. |
 | T9 | No shortcut | The valuation and the path come from the source side: completeness of the pairing (`CmpF`), then T8. No fact from a concrete successful search is used to obtain them. A search may only appear as the thing proved about. |
 | T10 | Coverage | The statement keeps the observed first coordinate explicit. One candidate may cover both observations of `t6`. The witness's model need not be the observation. |
 | T11 | The empty log | A leaf with an empty log is witnessed without the solver. It gets its own run statement, with no store and no model, so that a query classified joint keeps the guarantee for a plain alternative. |
@@ -66,8 +73,8 @@ Where the design and this brief disagree, follow this brief and record the disag
 | E5 | The generic lemma: a bound on alternatives gives `BBranching` | Required for A3 |
 | E6 | `z7_run` with no hypothesis, its bound generated | Required for A3 |
 | E7 | `LawfulBProbe` by transport, emitted; `z7`, `t6`, `twoGuards` and `gq` typed by the generator | Required for A4 |
-| E8 | No refusal along a holding path of a good, typed term (T8, first half) | Required for Q1 |
-| E9 | **Derivation from success** (T8): `semA σ t = .value v`, with `σ` coherent and well-typed, gives `d`, `b` and an instance of a `JDerivation S t σ d b a` whose value `a` has `v` as an instance under `σ` | Required for Q1 |
+| E8 | No refusal along a holding path of a good, typed, key-consistent term (T8, first half); key consistency proved for `t6` and the mixed query, generated or by hand, and the report says which | Required for Q1 |
+| E9 | **Derivation from success** (T8), for a good, typed, key-consistent term: `semA σ t = .value v`, with `σ` coherent and well-typed, gives `d`, `b` and an instance of a `JDerivation S t σ d b a` whose value `a` has `v` as an instance under `σ` | Required for Q1 |
 | E10 | **Q26 for `t6`.** For each of `(1, 0)` and `(2, 1)`: from the source observation, there is a stage from which every round of the reference schedule has a witnessed candidate whose branch holds under a valuation that decodes the first ID to the first coordinate and gives the second as the instance. Every premise discharged; no hypothesis left but the source observation | Required for Q2 |
 | E11 | With stopping on, E10 or an earlier exhaustive snapshot that covers the pair | Required for Q2 |
 | E12 | A query `one ? (constrained)`: both the plain answer and a constrained one are covered by a run, the plain one through T11 | Required for Q3 |
@@ -85,12 +92,13 @@ Where the design and this brief disagree, follow this brief and record the disag
 | K6 | For K5's candidate: the returned model certifies an instance consistent with one of the two pairs, and the numbers `(2, 0)` are rejected by the certificate | A test that looked only at the returned model would reject a correct residual answer; one that looked only at the projections would accept the mutant. Pin both observations |
 | K7 | E12's query with the constrained alternative unsatisfiable | The plain answer is still covered and witnessed; the run is exhaustive |
 | K8 | A query whose successful path passes a guard that reuses a key with the same payload | No refusal; E9 applies |
+| K9 | The clash example above, pinned: a value under `semA`, no candidate, one `clash` refusal | It is good and typed and not key-consistent, so E9's premise fails for it and nothing else does |
 
 ## Acceptance criteria
 
 - [ ] Every check of `doc/CHECKS.md` passes; axioms pinned; the audit re-pinned; new modules on the migration list.
 - [ ] A1: E1. A2: E2–E4, K1–K3. A3: E5, E6, K4. A4: E7.
-- [ ] Q1: E8, E9, K8. Q2: E10, E11, K5, K6. Q3: E12, K7. Q4: E13.
+- [ ] Q1: E8, E9, K8, K9. Q2: E10, E11, K5, K6. Q3: E12, K7. Q4: E13.
 - [ ] `exists_holding` in `RunGenerated.lean` is no longer used by `z7_run`, or the report says why it still is.
 - [ ] `doc/TRACE.md` gains section 53. `doc/reports/REPORT-S4.md` is added.
 
@@ -104,4 +112,4 @@ Where the design and this brief disagree, follow this brief and record the disag
 
 ## What to report back
 
-In `doc/reports/REPORT-S4.md`: the status of each criterion and theorem; **design findings** against Q26, D36, D40, Q20 and T1–T11, with evidence (this matters most). In particular: the measure that makes the path end, and whether it is general or special to this fragment; whether E3 needed anything of `WellScoped` beyond scope of keys and targets; whether the bound on alternatives can be generated for callees with a supplied bound; what E10 needed that a general theorem for the atom fragment would also need; and whether the two-part public guarantee should become a registered capability. Don't edit `doc/DESIGN.md`; propose changes in the report.
+In `doc/reports/REPORT-S4.md`: the status of each criterion and theorem; **design findings** against Q26, D36, D40, Q20 and T1–T11, with evidence (this matters most). In particular: the form of key consistency, whether the generator can emit it, and whether `Good` should carry it; the measure that makes the path end, and whether it is general or special to this fragment; whether E3 needed anything of `WellScoped` beyond scope of keys and targets; whether the bound on alternatives can be generated for callees with a supplied bound; what E10 needed that a general theorem for the atom fragment would also need; and whether the two-part public guarantee should become a registered capability. Don't edit `doc/DESIGN.md`; propose changes in the report.

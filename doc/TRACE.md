@@ -972,7 +972,7 @@ This round restates Q26 as coverage of a solution, retires the superseded open s
 
 | Decision or question | Requirements | Evidence today | Planned |
 | --- | --- | --- | --- |
-| Q26 Coverage of a source solution | L15, L19 | The run theorem starts from a derivation; `z7` takes its valuation from a search that succeeded | S4 Q1, Q2: derivation from semantic success (no refusal, a measure that ends the path), then `t6` at `(1, 0)` and `(2, 1)` from the source |
+| Q26 Coverage of a source solution | L15, L19 | The run theorem starts from a derivation; `z7` takes its valuation from a search that succeeded. Goodness and typing don't exclude a key clash: two different true atoms under one key give a value under `semA` and no candidate (run; found by Codex on PR 125) | S4 Q1, Q2: derivation from semantic success for key-consistent terms (no refusal, a measure that ends the path), then `t6` at `(1, 0)` and `(2, 1)` from the source |
 | D40 The model premise | L19, L24 | A premise of `run_witnessed`; built inside `closed_no_truth` | S4 A1: a positive lemma and corollaries without the premise |
 | D36 The store for a valid branch | L14, L19 | A premise; 3,896 cases, none fails (run) | S4 A2: `Valid → exactStore ≠ none`; an unsatisfiable control and a non-valid control |
 | Q20 Generated bound on alternatives | L19 | `z7_run` takes `BBranching … 2` as a hypothesis | S4 A3: a bound from the generator's walk, one generic lemma to `BBranching` |
