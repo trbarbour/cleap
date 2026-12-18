@@ -302,9 +302,11 @@ theorem t9 (v : N) : ¬ KicsLean.answers cyclic.ctx cyclic.R.run v := fun h =>
   let x : N := free
   (x, N.succ x)
 
--- **M3.** Products get no generated typing, and the reason is recorded.
+-- **M3.** Since step P6 the owner's public module `Cleap.Std.Prod` exports the pair's instances with
+-- the lift, so a pair result is typed here too (it was "not typed" while this module saw the lift
+-- alone); it is not conserving, and the reason is recorded.
 /--
-info: pairN: not typed: a pair-valued result: pairs are typed as scrutinees and arguments only (Q24); a pair result needs a semantics and instances for `Prod.L`; not conserving: not typed
+info: pairN: typed: pairN.typed; not conserving: the result type has no `Conserves` instance
 -/
 #guard_msgs in #logic_typing pairN
 
@@ -383,7 +385,7 @@ theorem t11_product : ¬ Compatible SortCounterexample.Γx SortCounterexample.D 
 
 /-! ## Axioms -/
 
-/-- info: audit: 206 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 205 none, 1 propext + Quot.sound; 607 generated proofs, structural, executable, profiles: 201 none, 406 propext + Quot.sound -/
+/-- info: audit: 206 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 205 none, 1 propext + Quot.sound; 609 generated proofs, structural, executable, profiles: 202 none, 407 propext + Quot.sound -/
 #guard_msgs in
 #audit_generated
 /-- info: 'Cleap.Tests.SortedAnswers.t1' does not depend on any axioms -/

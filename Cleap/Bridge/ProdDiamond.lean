@@ -44,7 +44,7 @@ def prodModules : CoreM (List Name × Nat) := do
 
 -- Every constant of the lift, its table and its probe comes from the owner (the count pins
 -- that none is added downstream).
-/-- info: ([`Cleap.Std.Prod], 171) -/
+/-- info: ([`Cleap.Std.ProdCore], 171) -/
 #guard_msgs in #eval prodModules
 
 /-- The leg's lemma, used in the join at a context of its own. -/
@@ -80,7 +80,7 @@ example : (∀ n, AltShape.AW 2 (ProdLegA.firstA.L n)) ∧ (∀ n, AltShape.AW 2
 /-! ## H3: a second derivation where the owner is visible -/
 
 /--
-error: logic: `Prod` is already lifted: `Prod.L` comes from module `Cleap.Std.Prod`; its lift has one owner, `Cleap.Std.Prod`, which every client imports instead of deriving it again (doc/TASK-P2.md O2)
+error: logic: `Prod` is already lifted: `Prod.L` comes from module `Cleap.Std.ProdCore`; its lift has one owner, `Cleap.Std.Prod`, which every client imports instead of deriving it again (doc/TASK-P2.md O2)
 -/
 #guard_msgs in
 deriving instance Lifted for Prod

@@ -30,7 +30,7 @@ migrated=(
   'KicsLean/SortCounterexample.lean' 'KicsLean/OpenAnswer.lean'
   'Cleap/Prelude.lean' 'Cleap/PreludeProofs.lean' 'Cleap/PreludeTyping.lean' 'Cleap/PreludeAlts.lean'
   # Step P2 (doc/TASK-P2.md): the owner of the product lift and its tests.
-  'Cleap/Std/Prod.lean' 'Cleap/Bridge/ProdLegA.lean' 'Cleap/Bridge/ProdLegB.lean'
+  'Cleap/Std/Prod.lean' 'Cleap/Std/ProdCore.lean' 'Cleap/Bridge/ProdLegA.lean' 'Cleap/Bridge/ProdLegB.lean'
   'Cleap/Bridge/ProdDiamond.lean' 'Cleap/Bridge/ProdNoOwner.lean' 'Cleap/Std/HoleSW.lean'
   'Cleap/Bridge/TypingSourceTests.lean'
   # Step P3 (doc/TASK-P3.md): the product owner's order and bound, the meaning of a pair result.

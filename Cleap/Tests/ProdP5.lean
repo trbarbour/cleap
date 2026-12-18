@@ -31,19 +31,15 @@ abbrev NNP := Prod.L N.L (Prod.L N.L N.L)
 
 example : Simulates N.L Nat := inferInstance
 example : Simulates KicsLean.Bool.L Bool := inferInstance
-example : TypedInstance N.L Nat := inferInstance
-example : TypedInstance KicsLean.Bool.L Bool := inferInstance
 
 /-! ## G3, G6: the pair's instances, nested ones included -/
 
 example : Semantics NP (Nat × Nat) := inferInstance
 example : Simulates NP (Nat × Nat) := inferInstance
 example : TermTyping NP (Nat × Nat) := inferInstance
-example : TypedInstance NP (Nat × Nat) := inferInstance
 example : Agrees NP (Nat × Nat) := inferInstance
 example : Simulates NNP (Nat × (Nat × Nat)) := inferInstance
 example : TermTyping NNP (Nat × (Nat × Nat)) := inferInstance
-example : TypedInstance NNP (Nat × (Nat × Nat)) := inferInstance
 example : Agrees NNP (Nat × (Nat × Nat)) := inferInstance
 example : Simulates (Prod.L KicsLean.Bool.L (Prod.L N.L KicsLean.Bool.L)) (Bool × (Nat × Bool)) :=
   inferInstance
@@ -83,7 +79,7 @@ theorem g4_typed_holds :
       ∃ v, Instance (smodel Γ D) a v) ∧
     TermTyping.Typed ProdP4.Γ4 ProdP4.xp ∧ ¬ Compatible ProdP4.Γ4 ProdP4.xpAlias ∧
     Instance (smodel ProdP4.Γ4 []) ProdP4.xp (0, (0, 0)) :=
-  ⟨TypedInstance.has_instance, .mk (N.L.Typed.hole rfl) (Prod.L.TY.hole rfl),
+  ⟨wellTyped_instance, .mk (N.L.Typed.hole rfl) (Prod.L.TY.hole rfl),
     ProdP4.e1_alias_incompatible, by unfold Instance; decide +kernel⟩
 
 /-! ## I1: the raw pair is rejected by typing -/

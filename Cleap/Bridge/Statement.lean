@@ -145,7 +145,8 @@ section Claims
 
 open KicsLean
 
-variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Simulates α β] [TermTyping α β] [BranchTerm α β]
+variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Simulates α β] [TermTyping α β]
+  [BranchTerm α β]
 
 /-- **Certification** (N1): one valuation for each witnessed stream entry, at every schedule. -/
 def Certified (S : TypingCtx) (P : Program α) : Prop :=
@@ -591,7 +592,8 @@ section Starved
 
 open KicsLean
 
-variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Simulates α β] [TermTyping α β] [BranchTerm α β]
+variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Simulates α β] [TermTyping α β]
+  [BranchTerm α β]
 
 /-- **T3, second half**: without nodes no round has a candidate, at any program, slice and index;
 so nothing is covered, though `SchedProgress` is unchanged. -/

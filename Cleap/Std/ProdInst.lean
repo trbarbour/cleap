@@ -13,7 +13,8 @@ owner's package (W5), generic in the field types, so that nested pairs compose (
   valuation) and the pair decoder (`ProdJoint.decodePair`).
 * `TermTyping (Prod.L α β) (α' × β')`: the owner's table `Prod.L.TY` and P4's five lemmas
   (`ProdModel.probe_ok`, `probe_value`, `sem_value`, `decodePair_wellTyped`, the field holes'
-  type codes). With it the typed half `TypedInstance` holds (W2, by its one instance).
+  type codes). With it the typed existence of an instance holds (W2, `typed_has_instance`, a
+  lemma since step P6).
 * `Simulates (Prod.L α β) (α' × β')`: the untyped half (W1). `Good` and `Scoped` are P4's rules
   over the fields' `Simulates`; `simulate` is P4's B3, `hole_complete` P4's `hole_value`; agreement
   and well-scoped children are new here. A field hole `arg t i` of a decided pair hole `i` is in
@@ -21,9 +22,9 @@ owner's package (W5), generic in the field types, so that nested pairs compose (
 * `Agrees (Prod.L α β) (α' × β')`: S1 at the top of a program, from `Simulates`.
 
 No `Completes` instance: its untyped `has_instance` is false for a good, typed pair (G4,
-`Cleap.Tests.ProdP5`). The `Cleap` root imports this module (after the generator fix of
-finding F5 of `doc/reports/REPORT-P5.md`); a module that imports only `Cleap.Std.Prod` doesn't see
-the instances. Names are in this namespace, not under
+`Cleap.Tests.ProdP5`). The owner's public module `Cleap.Std.Prod` exports this module with the
+lift (step P6.5, J8), so a client that sees the lift sees these instances. Names are in this
+namespace, not under
 `Prod.L`, so the count of the lift's constants stays the owner's (`Cleap.Bridge.ProdDiamond`).
 -/
 
@@ -392,12 +393,12 @@ instance instTermTyping : TermTyping (Prod.L α β) (α' × β') where
   sem_value hσ h := ProdModel.sem_value hσ h
   decode_wellTyped h := ProdModel.decodePair_wellTyped h
 
-/-- **G3, the typed existence of an instance** for pairs (W2): `TypedInstance` by its one
-instance, here stated at the pair. -/
+/-- **G3, the typed existence of an instance** for pairs (W2): the lemma `wellTyped_instance`
+(step P6; step P5's class `TypedInstance`), here stated at the pair. -/
 theorem typed_has_instance {Γ : TypingCtx} {D : DecisionMap} {t a : Prod.L α β}
     (hD : D.WellScoped) (hC : Compatible Γ D) (ht : Prod.L.TY Γ t)
     (h : Prod.L.probe D t = .value a) : ∃ p, JointInstance (smodel Γ D) a p :=
-  TypedInstance.has_instance (α := Prod.L α β) hD hC ht h
+  wellTyped_instance (α := Prod.L α β) hD hC ht h
 
 end Typed
 

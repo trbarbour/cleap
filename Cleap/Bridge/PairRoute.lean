@@ -134,7 +134,7 @@ control `noCloserSchedule`. -/
 theorem covered_of_cmpF {S : KicsLean.TypingCtx} {e : Tm [] .nat}
     {closer : List KicsLean.Linear.Atom → Option KicsLean.Linear.Comb} (P : KicsLean.Refining N.L)
     (hc : CmpF S [] .nil e fun n => (P.run n KicsLean.Supply.root).toRef) (hS : NatOnly S)
-    (hG : ∀ n, KicsLean.Completes.Good (P.run n KicsLean.Supply.root))
+    (hG : ∀ n, KicsLean.Simulates.Good [] (P.run n KicsLean.Supply.root))
     (ht : ∀ n, KicsLean.TermTyping.Typed S (P.run n KicsLean.Supply.root))
     (hK : ∀ n σ, KicsLean.KeyCons (β := N) σ (P.run n KicsLean.Supply.root))
     (hL : ∀ n, KicsLean.LegalS S [] (P.run n KicsLean.Supply.root)) {A : Nat}
@@ -158,7 +158,8 @@ theorem covered_of_cmpF {S : KicsLean.TypingCtx} {e : Tm [] .nat}
 
 /-- Source soundness of a number query from the soundness direction of its pairing. -/
 theorem sourceSound_of_snd {S : TypingCtx} {e : Tm [] .nat} {P : Program Cleap.Tests.N.L}
-    (hG : ∀ n, Completes.Good (P n Supply.root)) (ht : ∀ n, TermTyping.Typed S (P n Supply.root))
+    (hG : ∀ n, KicsLean.Simulates.Good [] (P n Supply.root))
+    (ht : ∀ n, TermTyping.Typed S (P n Supply.root))
     (hs : ∀ n σ, Coherent σ → Snd σ .nil e (P n Supply.root).toRef) :
     Cleap.Bridge.SourceSound S e Cleap.Bridge.scalarView P :=
   Cleap.Bridge.SourceSound.of_semA hG ht fun n σ w v hc hw h hv => by
@@ -180,7 +181,7 @@ three together. The pairing statement (J5) is the joint relation `SourceLevelA`,
 interval closer). -/
 theorem covered_of_pairing {S : KicsLean.TypingCtx} {e : Tm [] .nat} (P : KicsLean.Refining N.L)
     (hc : CmpF S [] .nil e fun n => (P.run n KicsLean.Supply.root).toRef) (hS : NatOnly S)
-    (hG : ∀ n, KicsLean.Completes.Good (P.run n KicsLean.Supply.root))
+    (hG : ∀ n, KicsLean.Simulates.Good [] (P.run n KicsLean.Supply.root))
     (ht : ∀ n, KicsLean.TermTyping.Typed S (P.run n KicsLean.Supply.root))
     (hK : ∀ n σ, KicsLean.KeyCons (β := N) σ (P.run n KicsLean.Supply.root))
     (hL : ∀ n, KicsLean.LegalS S [] (P.run n KicsLean.Supply.root)) {A : Nat}
