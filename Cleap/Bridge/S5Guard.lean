@@ -85,7 +85,6 @@ theorem call6_cmpF : CmpF call6.ctx [] .nil (source% call6)
 
 /-- **C7.** Every observation of `call6`'s term is covered at the default schedule: the guarded
 recursion's (`4m` for `m ≤ 3`) with the guard in the candidate's log, and the plain `0`. -/
-@[logic_capability call6 covered]
 theorem call6_covered : Cleap.Bridge.Covered call6.ctx Cleap.Bridge.defaultSchedule
     (source% call6) Cleap.Bridge.scalarView call6.L :=
   covered_of_cmpF call6.R call6_cmpF (by natOnly_tac call6.ctx call6.ctxR) call6.good call6.typed
@@ -207,7 +206,6 @@ theorem predQ_natOnly : NatOnly Cleap.Tests.S5Evidence.predQ.ctx := by
 /-- **C8, Q26 for `predQ`.** Every observation (`0`, from `x = 0`, and `0`, `1`, `2`, from
 `x = p + 1` with the field post `p ≤ 2`) is covered at the default schedule. The field post's
 legality on its path is the generated `Cleap.Tests.S5Evidence.predQ.legal`; nothing is evaluated at a fixed fuel. -/
-@[logic_capability Cleap.Tests.S5Evidence.predQ covered]
 theorem predQ_covered : Cleap.Bridge.Covered Cleap.Tests.S5Evidence.predQ.ctx Cleap.Bridge.defaultSchedule
     (source% Cleap.Tests.S5Evidence.predQ) Cleap.Bridge.scalarView Cleap.Tests.S5Evidence.predQ.L :=
   covered_of_cmpF Cleap.Tests.S5Evidence.predQ.R (PairCompleteF.Cmp.toF (n := 1) (predQ_cmp 0))
@@ -230,19 +228,11 @@ theorem predQ_covered : Cleap.Bridge.Covered Cleap.Tests.S5Evidence.predQ.ctx Cl
 #print axioms predQ_covered
 /--
 info: Cleap.Bridge.S5Guard.call6: program Cleap.Bridge.S5Guard.call6.L; typing context: generated (Cleap.Bridge.S5Guard.call6.ctx); reading: joint (`Cleap.Bridge.S5Guard.call6.L` may post an atom)
-  certified: not registered
-  covered: Cleap.Bridge.S5Guard.call6_covered; specification: the reader's term `source% Cleap.Bridge.S5Guard.call6` with the registered encoding; observations: every observation of the specification (a universal statement); schedule: Cleap.Bridge.defaultSchedule; threshold: per observation and fee slice; reading: joint (`Cleap.Bridge.S5Guard.call6.L` may post an atom); evidence by hand: [Cleap.Bridge.S5Guard.call6_covered, Cleap.Bridge.PairRoute.covered_of_cmpF, Cleap.Bridge.S5Guard.call6_cmpF, Cleap.Bridge.instFaithfulNNat, Cleap.Bridge.S5Guard.call6_toRef, Cleap.Bridge.PairRoute.CmpF.choice, Cleap.Bridge.PairChecked.CmpF.let_, Cleap.Bridge.PairComplete.Cmp.free, Cleap.Bridge.PairRoute.CmpF.atom, Cleap.Bridge.S5Guard.body_cmpF, Cleap.Bridge.PairCompleteF.Cmp.toF, Cleap.Bridge.PairComplete.Cmp.nzero, Cleap.Bridge.PairLetF.CmpF.letF, Cleap.Bridge.LetFuelCall.addV_cmpF, Cleap.Bridge.PairRecGen.Supp.addR, Cleap.Bridge.LetFuelCall.letCmp_add₂, Cleap.Bridge.PairLetF.addR_refines, Cleap.Bridge.AtomPairedGen.toRef_choice2, Cleap.Tests.Milestone.toRef_hom, Cleap.Bridge.PairRecGen.add_toRef]; generated: [Cleap.Bridge.S5Guard.call6.R, Cleap.Bridge.S5Guard.call6.good, Cleap.Bridge.S5Guard.call6.typed, Cleap.Bridge.S5Guard.call6.keyCons, Cleap.Bridge.S5Guard.call6.legal, Cleap.Bridge.S5Guard.call6.bbranching, Bool.L.toRef_ofRef]; kind: a theorem about this query; axioms: propext + Quot.sound
-  sound: not registered
-  certified and covered (the literal conjunction of the two, not correctness): derived (`Cleap.Bridge.certified_covered`), for every observation, not registered
 -/
 #guard_msgs in
 #logic_record call6
 /--
 info: Cleap.Tests.S5Evidence.predQ: program Cleap.Tests.S5Evidence.predQ.L; typing context: generated (Cleap.Tests.S5Evidence.predQ.ctx); reading: joint (`Cleap.Tests.S5Evidence.small.L` may post an atom)
-  certified: not registered
-  covered: Cleap.Bridge.S5Guard.predQ_covered; specification: the reader's term `source% Cleap.Tests.S5Evidence.predQ` with the registered encoding; observations: every observation of the specification (a universal statement); schedule: Cleap.Bridge.defaultSchedule; threshold: per observation and fee slice; reading: joint (`Cleap.Tests.S5Evidence.small.L` may post an atom); evidence by hand: [Cleap.Bridge.S5Guard.predQ_covered, Cleap.Bridge.PairRoute.covered_of_cmpF, Cleap.Bridge.PairCompleteF.Cmp.toF, Cleap.Bridge.S5Guard.predQ_cmp, Cleap.Bridge.S5Guard.predQ_natOnly, Cleap.Bridge.instFaithfulNNat, Cleap.Bridge.AtomPairedGen.IsCaseL.toRef, Cleap.Bridge.S5Guard.predQ_caseL, Cleap.Bridge.S5Guard.predQ_case, Cleap.Tests.Milestone.toRef_hom, Cleap.Bridge.PairComplete.Cmp.let_, Cleap.Bridge.PairComplete.Cmp.free, Cleap.Bridge.PairComplete.Cmp.case, Cleap.Bridge.PairComplete.Cmp.var, Cleap.Bridge.PairComplete.Cmp.nzero, Cleap.Bridge.PairRoute.Cmp.letVar, Cleap.Bridge.PairComplete.Cmp.atom]; generated: [Cleap.Tests.S5Evidence.predQ.R, Cleap.Tests.S5Evidence.predQ.good, Cleap.Tests.S5Evidence.predQ.typed, Cleap.Tests.S5Evidence.predQ.keyCons, Cleap.Tests.S5Evidence.predQ.legal, Cleap.Tests.S5Evidence.predQ.bbranching, Bool.L.toRef_ofRef, Cleap.Tests.N.L.toRef_ofRef]; kind: a theorem about this query; axioms: propext + Quot.sound
-  sound: not registered
-  certified and covered (the literal conjunction of the two, not correctness): derived (`Cleap.Bridge.certified_covered`), for every observation, not registered
 -/
 #guard_msgs in
 #logic_record Cleap.Tests.S5Evidence.predQ

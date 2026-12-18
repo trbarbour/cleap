@@ -1337,6 +1337,21 @@ A correction to `doc/reports/REPORT-V4.md` (G4): `predQ`'s coverage was first re
 | D36 public model | Columns of the log | Canonical columns can be fewer than raw ones (run) | **Retain** the raw statement; expand the model through a checked map |
 | Q27 | Open | Representatives and reachability exist already; the log stays raw | **Answer** recorded; the switch planned as one change |
 
+## 68. Step V5 (TASK-V5.md): from one declaration to a proof of its correctness claim
+
+Complete (V5.0–V5.5); `doc/reports/REPORT-V5.md`. A fresh client module gets `q.correct` with no query lemma and no registration by hand.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| V5.0: the records before the step | D41 | I1 (`/mnt/project-files/v5/i1-records.txt`; pins at PR 150's parent) |
+| V5.1: the route below the examples, with no aliases | D32, L22 | `Cleap/Bridge/PairRoute.lean` (`covered_of_cmpF`, `CmpF.choice`, `CmpF.atom`, `Cmp.letVar`, `suppEnv_get`, `enc_ofVal`, `value_toRef`); I2 and the debt ratchet in `PairRouteClient.lean` |
+| G1: source soundness from the soundness half | D41, L15 | `PairRoute.sourceSound_of_snd` |
+| V5.2: three requests and a diagnostic, each atomic; the shared target rechecked; `natOnly` only with coverage | D34 (J1, J2, J3, J8) | `#logic_pairing`, `#logic_pairing_snd`, `#logic_pairing_cmpF`, `#logic_pairing?` (`Cleap/Meta/PairGen.lean`); `PairTarget.emitTarget`; G4, G5, I3 (`V5Emission.lean`) |
+| V5.3: the three bridges and the joint pairing | D41, Q26 (J4, J5) | `covered_of_pairing`, `correct_of_claims`, `sourceLevelA_of_halves`; G3 `PairGenReg.call5_joint` |
+| V5.4: claims generated and registered; hand registrations removed | D41, L20 (J6, J7) | `#logic_claims`; G2 for `call5`, `call6`, `call6U`, `predQ`; I6 counts (`PairGenReg.counts`); I7 axiom pins (`PairGenTests.lean`) |
+| V5.5: the acceptance test in a fresh client | D41, D32 | G6, I4, I5 (`V5Client.lean`: `sixFree.correct`; counts (n, 1, 0, 0); soundness alone for `sixFreeS`) |
+| Axioms | L13 | `#print axioms` pins in `PairRoute.lean`, `PairGenTests.lean`, `V5Emission.lean`, `V5Client.lean` |
+
 ## 70. Step V6 (TASK-V6.md): a case whose branches recur; a recursive scrutinee
 
 V6.1 to V6.3 complete, V6.4 waits for step V5; `doc/reports/REPORT-V6.md`. Both stages of a case whose branches recur are proved as rules at the generator's one-fuel prediction; the hazard of a recursive scrutinee is a theorem, and it is a hazard for the proof, not the prediction.
