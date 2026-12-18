@@ -1239,4 +1239,19 @@ Complete (P4.0 to P4.3); `doc/reports/REPORT-P4.md`. The pair's obligations of `
 | P3's I6, I7 unchanged (E4) | D41 | `ProdP4.lean` §E4 |
 | P4.3: the recommendation, a typed variant of `has_instance`, untyped `simulate` at a scope | Q24, D41, D42 | `doc/reports/REPORT-P4.md` F2, F3, §3 |
 | The diamond's count leaves out equation lemmas Lean realizes downstream | D42, O3 | `realizedEqn` (`Cleap/Bridge/ProdDiamond.lean`) |
+
+## 66. Step S6 (TASK-S6.md): posting through an alias, the prototype
+
+Complete (S6.0–S6.4); `doc/reports/REPORT-S6.md`. Nothing of the search, the store or the legality walk changed in place; the alias-aware forms are beside them (X7).
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| S6.0: the seven cases as the present search behaves | Q27, L19 | `today_M1`, `today_M2`, `today_M3`, `today_M5`, `today_M6`, `today_M7`, `today_store_M1` (`KicsLean/AliasMatrix.lean`) |
+| S6.1 (X1, R1): the representative is `canon`; it ends, keeps the type code, and keeps the value of a reachable ID | Q27, L14 | `canon_ends`, `canon_typeCode`, `canon_value`; `canon_value_dead` (the premise is needed) (`KicsLean/AliasBranch.lean`) |
+| S6.2 (X2, R2): admission is G9's reachability, read through the parent's representative | Q27, D37, L17 | `LinAtom.refsOKA`, `refsOKA_spec`, `refsOKA_reads`, `Branch.ValidA.reads` |
+| S6.2 (R3): alias-aware validity and its preservation by the children | D37, L19 | `Branch.ValidA`, `ValidA.post`, `ValidA.extend`, `bchildrenA`, `bchildrenA_valid` |
+| X7: agreement with the present forms on alias-free maps | D37, D36 | `refsOKA_eq_refsOK`, `validA_iff_valid`, `bchildrenA_eq`, `refusedPA_eq`, `refusalOfA_eq`, `brecordA_eq`, `exactStoreA_noAlias`; `Valid.toA`, `refusedPA_le` |
+| S6.3 (X3, X4, R4): raw log, canonized at store construction; the store exists, is sound and complete | D36, L14 | `AtomLog.canonize`, `exactStoreA`, `Branch.ValidA.canonize`, `exactStoreA_of_validA`, `exactStoreA_sound`, `exactStoreA_complete`, `exactStoreA_law` |
+| S6.3 (R5): stability under later aliases; certificate replay | D36, L19 | `AtomLog.canonize_extends`, `allTrue_canonize_stable`, `Branch.ValidA.stable`, `leafLabelA`, `leafLabelA_none` |
+| S6.4 (X6, R6): the matrix as represented assignments or refusals, whole rounds of the present and the prototype search | Q27, L19 | `Represented`, `M1`, `M1_valid`, `M1_store`, `M2_admitted`, `M2_holds_iff`, `M2`, `M3`, `M4`, `M5`, `M6`, `M7`; `bbfsA` |
 | The new modules on the migration list | L13, A1 V6 | `scripts/check-classical.sh` |
