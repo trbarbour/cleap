@@ -54,6 +54,8 @@
 
 **F9. `e12`'s coverage stays a bare named list.** It kept its status and gained the qualification. Migrating it to `CoveredNamed` is one line (`Obs (source% e12) 1` by the choice rule) and would let its record say "each shown to be one".
 
+**F10. Codex on PR 146: four registration fixes.** (1) View laws are checked against the whole `ViewLaws` statement rebuilt with the query's instances and its checked encoding (`faithfulOf`), so projection is always about the registered encoding; the encoding's instance joins a supplied claim's evidence. (2) The badge takes the corollary and scope from the coverage claim whether certification is registered or derived (`w5d`: derived certification with a named list shows `certified_coveredOn` and its qualification). (3) Typed certification has its own axiom profile in the record: the certification's evidence with the typing proof. (4) A converse registered after a supplied claim is refused (`t6_lossless_late`): the claims record the converse they were registered with, as a stated schedule is fixed before coverage.
+
 ## 3. Proposals for `doc/DESIGN.md`
 
 1. D41: record the three directions and `Correct` as built; the view laws as stated here (projection, anchoring, correspondence, and the optional converse), with F2's consequence that a supplied view's laws contain soundness's evidence.

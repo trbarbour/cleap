@@ -237,7 +237,7 @@ theorem w5q_cert : Cleap.Bridge.Certified w5q.ctx w5q.L := w5q_cert_inner
 -- its kind is the conservative one).
 /--
 info: Cleap.Bridge.B4Tests.w5q: program Cleap.Bridge.B4Tests.w5q.L; typing context: generated (Cleap.Bridge.B4Tests.w5q.ctx); reading: binding
-  certified: Cleap.Bridge.B4Tests.w5q_cert; scope: every witnessed entry, at every schedule, stopping mode, list of indices and fee slice; typed certification: the conjunction with typing (`Cleap.Bridge.B4Tests.w5q.typed`, generated); evidence by hand: [Cleap.Bridge.B4Tests.w5q_cert, Cleap.Bridge.B4Tests.w5q_cert_inner]; generated: [Cleap.Bridge.B4Tests.w5q.good, Cleap.Bridge.B4Tests.w5q.typed]; kind: a theorem about this query; axioms: propext + Quot.sound
+  certified: Cleap.Bridge.B4Tests.w5q_cert; scope: every witnessed entry, at every schedule, stopping mode, list of indices and fee slice; typed certification: the conjunction with typing (`Cleap.Bridge.B4Tests.w5q.typed`, generated); evidence by hand: [Cleap.Bridge.B4Tests.w5q_cert, Cleap.Bridge.B4Tests.w5q_cert_inner]; generated: [Cleap.Bridge.B4Tests.w5q.good, Cleap.Bridge.B4Tests.w5q.typed]; kind: a theorem about this query; axioms: propext + Quot.sound; typed certification axioms (with `Cleap.Bridge.B4Tests.w5q.typed`): propext + Quot.sound
   covered: Cleap.Bridge.B4Tests.w5q_on5; specification: the reader's term `source% Cleap.Bridge.B4Tests.w5q` with the registered encoding; observations: the named observations [Val.ofNat 5]; an entry that isn't an observation is promised nothing (no proof that each is one); schedule: Cleap.Bridge.defaultSchedule; threshold: per observation and fee slice; reading: binding; evidence by hand: [Cleap.Bridge.B4Tests.w5q_on5, Cleap.Bridge.instFaithfulNNat, Cleap.Bridge.B4Tests.w5q_not5]; generated: []; kind: a theorem about this query; axioms: propext + Quot.sound
   sound: not registered
   certified and covered (the literal conjunction of the two, not correctness): derived (`Cleap.Bridge.certified_coveredOn`), only for the named observations [Val.ofNat 5]; an entry that isn't an observation is promised nothing (no proof that each is one), not registered
@@ -248,7 +248,7 @@ info: Cleap.Bridge.B4Tests.w5q: program Cleap.Bridge.B4Tests.w5q.L; typing conte
 -- R2, R3 and R5: three directions, named positives, no correctness row.
 /--
 info: Cleap.Bridge.B4Tests.oneTwo: program Cleap.Bridge.B4Tests.oneTwo.L; typing context: generated (Cleap.Bridge.B4Tests.oneTwo.ctx); reading: binding
-  certified: Cleap.Bridge.B4Tests.oneTwo_cert_direct; scope: every witnessed entry, at every schedule, stopping mode, list of indices and fee slice; typed certification: the conjunction with typing (`Cleap.Bridge.B4Tests.oneTwo.typed`, generated); evidence by hand: [Cleap.Bridge.B4Tests.oneTwo_cert_direct]; generated: [Cleap.Bridge.B4Tests.oneTwo.good, Cleap.Bridge.B4Tests.oneTwo.typed]; kind: an instance of the universal theorem `Cleap.Bridge.Certified.of_good_typed` at `Cleap.Bridge.B4Tests.oneTwo.good`, `Cleap.Bridge.B4Tests.oneTwo.typed`; axioms: propext + Quot.sound
+  certified: Cleap.Bridge.B4Tests.oneTwo_cert_direct; scope: every witnessed entry, at every schedule, stopping mode, list of indices and fee slice; typed certification: the conjunction with typing (`Cleap.Bridge.B4Tests.oneTwo.typed`, generated); evidence by hand: [Cleap.Bridge.B4Tests.oneTwo_cert_direct]; generated: [Cleap.Bridge.B4Tests.oneTwo.good, Cleap.Bridge.B4Tests.oneTwo.typed]; kind: an instance of the universal theorem `Cleap.Bridge.Certified.of_good_typed` at `Cleap.Bridge.B4Tests.oneTwo.good`, `Cleap.Bridge.B4Tests.oneTwo.typed`; axioms: propext + Quot.sound; typed certification axioms (with `Cleap.Bridge.B4Tests.oneTwo.typed`): propext + Quot.sound
   covered: Cleap.Bridge.B4Tests.oneTwo_named; specification: the reader's term `source% Cleap.Bridge.B4Tests.oneTwo` with the registered encoding; observations: the listed observations [Val.ofNat 1, Val.ofNat 2], each shown to be one; schedule: Cleap.Bridge.defaultSchedule; threshold: per observation and fee slice; reading: binding; evidence by hand: [Cleap.Bridge.B4Tests.oneTwo_named, Cleap.Bridge.instFaithfulNNat, Cleap.Bridge.B4Tests.oneTwo_obs1, Cleap.Bridge.B4Tests.oneTwo_obs2, Cleap.Bridge.B4Tests.oneTwo_coversObs, Cleap.Bridge.B4Tests.oneTwo_sem₁, Cleap.Bridge.B4Tests.oneTwo_sem₂, Cleap.Bridge.B4Tests.oneTwo_L, Cleap.Bridge.B4Tests.oneTwo_noData, Cleap.Bridge.T6Run.enc_ofVal]; generated: [Cleap.Bridge.B4Tests.oneTwo.good, Cleap.Bridge.B4Tests.oneTwo.typed, Cleap.Bridge.B4Tests.oneTwo.keyCons, Cleap.Tests.N.L.instLegalProbe, Cleap.Bridge.B4Tests.oneTwo.legal, Cleap.Tests.N.L.instLawfulBProbe, Cleap.Bridge.B4Tests.oneTwo.R, Cleap.Bridge.B4Tests.oneTwo.bbranching]; kind: an instance of the universal theorem `And.intro`; axioms: propext + Quot.sound
   sound: Cleap.Bridge.B4Tests.oneTwo_sound; specification: the reader's term `source% Cleap.Bridge.B4Tests.oneTwo` with the registered encoding; candidates: every candidate of every round, at every schedule and fee slice, under every valuation and instance it represents; reading: binding; evidence by hand: [Cleap.Bridge.B4Tests.oneTwo_sound, Cleap.Bridge.B4Tests.sound_of_snd, Cleap.Bridge.B4Tests.oneTwo_snd, Cleap.Bridge.instFaithfulNNat, Cleap.Bridge.AtomPairedGen.toRef_choice2, Cleap.Bridge.PairSound.Snd.choice, Cleap.Bridge.PairSound.Snd.succ, Cleap.Bridge.PairSound.Snd.nzero, Cleap.Bridge.B4Tests.value_toRef, Cleap.Bridge.T6Run.enc_ofVal, Cleap.Bridge.PairSound.answersA_sound]; generated: [Cleap.Bridge.B4Tests.oneTwo.good, Cleap.Bridge.B4Tests.oneTwo.typed]; kind: a theorem about this query; axioms: propext + Quot.sound
   certified and covered (the literal conjunction of the two, not correctness): derived (`Cleap.Bridge.certified_coveredNamed`), only for the listed observations [Val.ofNat 1, Val.ofNat 2], each shown to be one, not registered
@@ -277,6 +277,45 @@ info: Cleap.Bridge.B4Tests.w5q:
 #guard_msgs in
 #logic_claims w5q
 
+/-- `w5q` again, with certification left to derivation (Codex on PR 146): the badge still takes the
+named corollary and its qualification from the coverage claim. -/
+@[logic] def w5d : N := N.succ N.zero <|> N.succ N.zero
+
+theorem w5d_not5 : ¬ Obs (source% w5d) (Val.ofNat 5) := by
+  rintro ⟨_, hd⟩
+  rcases Derives.choice_iff.mp hd with d | d <;>
+  · rcases Derives.succ_iff.mp d with e | ⟨w, e, d⟩
+    · cases e
+    · cases e; rcases Cleap.Source.Le.nzero_iff.mp (Derives.nzero_iff.mp d) with e | e <;> cases e
+
+@[logic_capability w5d covered]
+theorem w5d_on5 : Cleap.Bridge.CoveredOn w5d.ctx Cleap.Bridge.defaultSchedule (source% w5d)
+    Cleap.Bridge.scalarView w5d.L [Val.ofNat 5] := by
+  intro v hv ho
+  rw [List.mem_singleton] at hv
+  subst hv
+  exact absurd ho w5d_not5
+
+/--
+info: Cleap.Bridge.B4Tests.w5d:
+  certified: proved by Cleap.Bridge.Certified.of_good_typed (Cleap.Bridge.B4Tests.w5d.good, Cleap.Bridge.B4Tests.w5d.typed), derived; typed certification: the conjunction with typing (`Cleap.Bridge.B4Tests.w5d.typed`, generated)
+  covered: proved by Cleap.Bridge.B4Tests.w5d_on5 (registered); schedule: Cleap.Bridge.defaultSchedule; specification: the reader's; a named list; an entry that isn't an observation is promised nothing; threshold: per observation and fee slice
+  sound: unsupported: no source soundness theorem registered (the soundness direction of the bridge with soundness of the search gives one, `Cleap.Bridge.SourceSound.of_semA`)
+  certified and covered (the literal conjunction of the two, not correctness): derived (`Cleap.Bridge.certified_coveredOn`), only for the named observations [Val.ofNat 5]; an entry that isn't an observation is promised nothing (no proof that each is one)
+-/
+#guard_msgs in
+#logic_claims w5d
+
+/--
+info: Cleap.Bridge.B4Tests.w5d: program Cleap.Bridge.B4Tests.w5d.L; typing context: generated (Cleap.Bridge.B4Tests.w5d.ctx); reading: binding
+  certified: not registered
+  covered: Cleap.Bridge.B4Tests.w5d_on5; specification: the reader's term `source% Cleap.Bridge.B4Tests.w5d` with the registered encoding; observations: the named observations [Val.ofNat 5]; an entry that isn't an observation is promised nothing (no proof that each is one); schedule: Cleap.Bridge.defaultSchedule; threshold: per observation and fee slice; reading: binding; evidence by hand: [Cleap.Bridge.B4Tests.w5d_on5, Cleap.Bridge.instFaithfulNNat, Cleap.Bridge.B4Tests.w5d_not5]; generated: []; kind: a theorem about this query; axioms: propext + Quot.sound
+  sound: not registered
+  certified and covered (the literal conjunction of the two, not correctness): derived (`Cleap.Bridge.certified_coveredOn`), only for the named observations [Val.ofNat 5]; an entry that isn't an observation is promised nothing (no proof that each is one), not registered
+-/
+#guard_msgs in
+#logic_record w5d
+
 /-! ## T2 for `e12` -/
 
 section E12
@@ -299,7 +338,7 @@ theorem e12_sound : Cleap.Bridge.SourceSound e12.ctx (source% e12) Cleap.Bridge.
 -- R5: `e12`'s three directions apart; its coverage is a named list, so no correctness row.
 /--
 info: Cleap.Tests.EmptyLog.e12: program Cleap.Tests.EmptyLog.e12.L; typing context: generated (Cleap.Tests.EmptyLog.e12.ctx); reading: joint (`Cleap.Tests.EmptyLog.e12.L` may post an atom)
-  certified: Cleap.Bridge.ClaimsTests.e12_cert; scope: every witnessed entry, at every schedule, stopping mode, list of indices and fee slice; typed certification: the conjunction with typing (`Cleap.Tests.EmptyLog.e12.typed`, generated); evidence by hand: [Cleap.Bridge.ClaimsTests.e12_cert]; generated: [Cleap.Tests.EmptyLog.e12.good, Cleap.Tests.EmptyLog.e12.typed]; kind: an instance of the universal theorem `Cleap.Bridge.Certified.of_good_typed` at `Cleap.Tests.EmptyLog.e12.good`, `Cleap.Tests.EmptyLog.e12.typed`; axioms: propext + Quot.sound
+  certified: Cleap.Bridge.ClaimsTests.e12_cert; scope: every witnessed entry, at every schedule, stopping mode, list of indices and fee slice; typed certification: the conjunction with typing (`Cleap.Tests.EmptyLog.e12.typed`, generated); evidence by hand: [Cleap.Bridge.ClaimsTests.e12_cert]; generated: [Cleap.Tests.EmptyLog.e12.good, Cleap.Tests.EmptyLog.e12.typed]; kind: an instance of the universal theorem `Cleap.Bridge.Certified.of_good_typed` at `Cleap.Tests.EmptyLog.e12.good`, `Cleap.Tests.EmptyLog.e12.typed`; axioms: propext + Quot.sound; typed certification axioms (with `Cleap.Tests.EmptyLog.e12.typed`): propext + Quot.sound
   covered: Cleap.Bridge.ClaimsTests.e12_plain_covered; specification: the reader's term `source% Cleap.Tests.EmptyLog.e12` with the registered encoding; observations: the named observations [Val.ofNat 1]; an entry that isn't an observation is promised nothing (no proof that each is one); schedule: Cleap.Bridge.defaultSchedule; threshold: per observation and fee slice; reading: joint (`Cleap.Tests.EmptyLog.e12.L` may post an atom); evidence by hand: [Cleap.Bridge.ClaimsTests.e12_plain_covered, Cleap.Bridge.instFaithfulNNat, Cleap.Bridge.ClaimsTests.σP_wellTyped, Cleap.Bridge.ClaimsTests.e12_sem1, Cleap.Bridge.T6Run.enc_ofVal, Cleap.Tests.EmptyLog.σP_holds]; generated: [Cleap.Tests.EmptyLog.e12.good, Cleap.Tests.EmptyLog.e12.typed, Cleap.Tests.EmptyLog.e12.keyCons, Cleap.Tests.N.L.instLegalProbe, Cleap.Tests.EmptyLog.e12.legal, Cleap.Tests.N.L.instLawfulBProbe, Cleap.Tests.EmptyLog.e12.R, Cleap.Tests.EmptyLog.e12.bbranching]; kind: a theorem about this query; axioms: propext + Quot.sound
   sound: Cleap.Bridge.B4Tests.e12_sound; specification: the reader's term `source% Cleap.Tests.EmptyLog.e12` with the registered encoding; candidates: every candidate of every round, at every schedule and fee slice, under every valuation and instance it represents; reading: joint (`Cleap.Tests.EmptyLog.e12.L` may post an atom); evidence by hand: [Cleap.Bridge.B4Tests.e12_sound, Cleap.Bridge.B4Tests.sound_of_snd, Cleap.Bridge.B4Tests.e12_snd, Cleap.Bridge.instFaithfulNNat, Cleap.Bridge.AtomPairedGen.toRef_choice2, Cleap.Tests.Milestone.toRef_hom, Cleap.Bridge.PairSound.Snd.choice, Cleap.Bridge.PairSound.Snd.succ, Cleap.Bridge.PairSound.Snd.nzero, Cleap.Bridge.PairSound.Snd.let_, Cleap.Bridge.PairSound.Snd.free, Cleap.Bridge.PairSound.Snd.atom, Cleap.Bridge.AtomPairedGen.ops1, Cleap.Bridge.PairSound.Snd.var, Cleap.Bridge.B4Tests.value_toRef, Cleap.Bridge.T6Run.enc_ofVal, Cleap.Bridge.PairSound.answersA_sound]; generated: [Cleap.Tests.EmptyLog.e12.good, Cleap.Tests.EmptyLog.e12.typed, Bool.L.toRef_ofRef]; kind: a theorem about this query; axioms: propext + Quot.sound
   certified and covered (the literal conjunction of the two, not correctness): derived (`Cleap.Bridge.certified_coveredOn`), only for the named observations [Val.ofNat 1]; an entry that isn't an observation is promised nothing (no proof that each is one), not registered
@@ -393,8 +432,9 @@ theorem zq_covered : Cleap.Bridge.Covered zq.ctx Cleap.Bridge.defaultSchedule zf
 /--
 info: Cleap.Bridge.B4Tests.zq: program Cleap.Bridge.B4Tests.zq.L; typing context: generated (Cleap.Bridge.B4Tests.zq.ctx); reading: binding
   certified: not registered
-  covered: Cleap.Bridge.B4Tests.zq_covered; specification: supplied: zfS, viewed by zfView; the reader's term beside it: Tm.nzero.choice Tm.nzero; view laws: Cleap.Bridge.B4Tests.zq_viewLaws (projection, anchoring, correspondence); restricting: no converse registered; observations: every observation of the specification (a universal statement); schedule: Cleap.Bridge.defaultSchedule; threshold: per observation and fee slice; reading: binding; evidence by hand: [Cleap.Bridge.B4Tests.zq_covered, Cleap.Bridge.B4Tests.zfS_no_obs, Cleap.Bridge.B4Tests.zq_viewLaws, Cleap.Bridge.instFaithfulNNat]; generated: []; kind: a theorem about this query; axioms: propext + Quot.sound
+  covered: Cleap.Bridge.B4Tests.zq_covered; specification: supplied: zfS, viewed by zfView; the reader's term beside it: Tm.nzero.choice Tm.nzero; view laws: Cleap.Bridge.B4Tests.zq_viewLaws (projection, anchoring, correspondence); restricting: no converse registered; observations: every observation of the specification (a universal statement); schedule: Cleap.Bridge.defaultSchedule; threshold: per observation and fee slice; reading: binding; evidence by hand: [Cleap.Bridge.B4Tests.zq_covered, Cleap.Bridge.B4Tests.zfS_no_obs, Cleap.Bridge.instFaithfulNNat, Cleap.Bridge.B4Tests.zq_viewLaws]; generated: []; kind: a theorem about this query; axioms: propext + Quot.sound
   sound: not registered
+  certified and covered (the literal conjunction of the two, not correctness): derived (`Cleap.Bridge.certified_covered`), for every observation, not registered
 -/
 #guard_msgs in
 #logic_record zq
