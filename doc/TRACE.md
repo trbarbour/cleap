@@ -1103,6 +1103,7 @@ Complete; `doc/reports/REPORT-B3.md`.
 | B3.3: no candidate of `t6` at `(2, 0)`, at any index of any schedule (M4) | Q26, L17 | `t6_not_covered_20` |
 | B3.4: one constructor of the typing statement, the independent check against the program, the diagnostic and registration agreeing (M5, W7) | D39, L20 | `fixedTypedStmt`, `typingSource` (`Cleap/Meta/Typing.lean`), `typedStmtOfProgram`, `requireTypedCtx`; `Cleap/Bridge/ClaimsTypingTests.lean` |
 | The new modules on the migration list | L13, A1 V6 | `scripts/check-classical.sh` |
+
 ## 60. Step K3 (TASK-K3.md): a checked interval closer for the reference solver
 
 Complete (K3.1, K3.2); `doc/reports/REPORT-K3.md`. K7's two claims proved for every stage, not only tabled (G6).
