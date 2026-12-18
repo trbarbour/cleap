@@ -6,6 +6,7 @@ import Cleap.Std.Prod
 import Cleap.Std.ProdJoint
 import Cleap.Std.ProdStep
 import Cleap.Std.ProdModel
+import Cleap.Std.ProdInst
 
 /-!
 # Cleap: the generator, first version (doc/TASK-3y.md)
@@ -32,11 +33,10 @@ Modules (the split REPORT-3x section 5 recommends):
 * `Cleap.Std.ProdJoint`: what an instance of a pair is, on hand-built products (step P3.4).
 * `Cleap.Std.ProdStep`, `Cleap.Std.ProdModel`: a pair's obligations of `Completes`, as theorems
   beside the class: one step of simulation and the common model (step P4).
-* `Cleap.Std.ProdInst` (step P5) is **not** imported here: the product owner's instances on the
-  split interface (`Semantics`, `TermTyping`, `Simulates`, `Agrees`). With them in scope a
-  pair-valued `@[logic] def` gets typing, and the generator's attempt at its conservation
-  theorem, meant to fail quietly, escapes as an error because it elaborates asynchronously
-  (`REPORT-P5.md` F5); until that is fixed, a client imports the module.
+* `Cleap.Std.ProdInst`: the product owner's instances on the split interface (`Semantics`,
+  `TermTyping`, `Simulates`, `Agrees`; step P5), imported here since the generator fix of
+  REPORT-P5 F5 (PR 156). A module that imports `Cleap.Std.Prod` without this root doesn't see
+  them.
 
 The tests are in `Cleap/Tests/`; `lake build` builds them through `CleapTests`.
 -/

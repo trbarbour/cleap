@@ -21,11 +21,9 @@ owner's package (W5), generic in the field types, so that nested pairs compose (
 * `Agrees (Prod.L α β) (α' × β')`: S1 at the top of a program, from `Simulates`.
 
 No `Completes` instance: its untyped `has_instance` is false for a good, typed pair (G4,
-`Cleap.Tests.ProdP5`). The instances are not imported by `Cleap`'s root: with them in scope a
-pair-valued `@[logic] def` gets typing, and the generator's attempt at its conservation theorem
-(`Cleap/Meta/Typing.lean`, meant to fail quietly) escapes as an error, because that attempt
-elaborates asynchronously (finding F5 of `doc/reports/REPORT-P5.md`). A client imports this
-module. Names are in this namespace, not under
+`Cleap.Tests.ProdP5`). The `Cleap` root imports this module (after the generator fix of
+finding F5 of `doc/reports/REPORT-P5.md`); a module that imports only `Cleap.Std.Prod` doesn't see
+the instances. Names are in this namespace, not under
 `Prod.L`, so the count of the lift's constants stays the owner's (`Cleap.Bridge.ProdDiamond`).
 -/
 
