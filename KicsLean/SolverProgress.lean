@@ -70,8 +70,7 @@ theorem leafLabel_witnessed {solver : List Atom → Verdict} (hP : Progress solv
 
 section Round
 
-variable {α : Type} [NonDet α] [Normalize α] {β : Type} [Semantics α β] [Agrees α β]
-  [Completes α β] [TermTyping α β] [BranchTerm α β] (solver : List Atom → Verdict)
+variable {α : Type} [NonDet α] [Normalize α] {β : Type} [Semantics α β] [Simulates α β] [TermTyping α β] [BranchTerm α β] (solver : List Atom → Verdict)
   (slice : Nat)
 
 /-- An answer of the pruned search with a label is a candidate of the round. -/
@@ -135,8 +134,7 @@ theorem leafLabel_unknown {k : Nat} {b : Branch} (hne : b.log.isEmpty = false) :
 
 section Unknown
 
-variable {α : Type} [NonDet α] [Normalize α] {β : Type} [Semantics α β] [Agrees α β]
-  [Completes α β] [TermTyping α β] [BranchTerm α β] (slice : Nat)
+variable {α : Type} [NonDet α] [Normalize α] {β : Type} [Semantics α β] [Simulates α β] [TermTyping α β] [BranchTerm α β] (slice : Nat)
 
 /-- **K5.** Under the unknown solver, every candidate whose branch has a non-empty log is
 unresolved, at every credit (so at every stage of a run). -/

@@ -192,21 +192,19 @@ theorem Bool.L.bprobe_need_le {A : Nat} (b : Branch) {t : Bool.L} (h : Bool.L.AW
 
 /-- **A lawful bound**: the branch probe of a term with the bound asks for at most `A`
 alternatives. -/
-class LawfulAlts (α : Type) [NonDet α] [Normalize α] {β : Type} [Semantics α β] [Agrees α β]
-    [Completes α β] [TermTyping α β] [BranchTerm α β] [AltShape α] : Prop where
+class LawfulAlts (α : Type) [NonDet α] [BranchProbe α] [AltShape α] : Prop where
   need_le : ∀ {A : Nat} (b : Branch) {t : α} {j : ID} {ars : List Nat}, AltShape.AW A t →
-    BranchTerm.bprobe b t = .need j ars → ars.length ≤ A
+    BranchProbe.bprobe b t = .need j ars → ars.length ≤ A
 
 instance : LawfulAlts N.L := ⟨@fun _ b _ _ _ h hp => N.L.bprobe_need_le b h hp⟩
 instance : LawfulAlts Bool.L := ⟨@fun _ b _ _ _ h hp => Bool.L.bprobe_need_le b h hp⟩
 
 /-- **Transport** of the law: a lifted type whose probe is the reference's, mapped, and whose
 bound gives the reference's bound of the image (the generated `T.L.toRef_aw`). -/
-theorem LawfulAlts.need_le_map {ρ γ : Type} [NonDet ρ] [Normalize ρ] {β : Type} [Semantics ρ β]
-    [Agrees ρ β] [Completes ρ β] [TermTyping ρ β] [BranchTerm ρ β] [AltShape ρ] [LawfulAlts ρ]
-    {A : Nat} (b : Branch) {r : ρ} (hr : AltShape.AW A r) (f : ρ → γ) {j : ID} {ars : List Nat}
-    (hp : (BranchTerm.bprobe b r).map f = .need j ars) : ars.length ≤ A :=
-  LawfulAlts.need_le (β := β) b hr (BProbe.map_eq_need hp)
+theorem LawfulAlts.need_le_map {ρ γ : Type} [NonDet ρ] [BranchProbe ρ] [AltShape ρ]
+    [LawfulAlts ρ] {A : Nat} (b : Branch) {r : ρ} (hr : AltShape.AW A r) (f : ρ → γ) {j : ID}
+    {ars : List Nat} (hp : (BranchProbe.bprobe b r).map f = .need j ars) : ars.length ≤ A :=
+  LawfulAlts.need_le b hr (BProbe.map_eq_need hp)
 
 /-! ## E5: the bound gives bounded branching -/
 
@@ -217,17 +215,17 @@ theorem branchMaps_length (i : ID) (D : DecisionMap) :
 
 section Branching
 
-variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β] [Completes α β]
+variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Simulates α β]
   [TermTyping α β] [BranchTerm α β] [AltShape α] [LawfulAlts α]
 
 /-- **E5.** A bound `A ≥ 1` on alternatives bounds the children of every branch. -/
 theorem bbranching_of_aw (S : TypingCtx) {A : Nat} (hA : 1 ≤ A) {t : α} (h : AltShape.AW A t) :
     BBranching S t A := by
   intro b
-  cases hp : BranchTerm.bprobe b t with
+  cases hp : BranchProbe.bprobe b t with
   | need j ars =>
     simp only [bchildren, List.length_map, branchMaps_length]
-    exact LawfulAlts.need_le (β := β) b h hp
+    exact LawfulAlts.need_le b h hp
   | assume j D' => exact hA
   | post g a =>
     simp only [bchildren]

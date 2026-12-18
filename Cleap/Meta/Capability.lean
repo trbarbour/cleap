@@ -654,6 +654,41 @@ def isSeveral (a : Expr) : MetaM Bool := do
 def notCoverageMsg (thm q : Name) : MessageData :=
   m!"logic: `{thm}` does not state coverage of `{q}`: coverage is universal over late stages, for every observation of a specification (`Cleap.Bridge.Covered`), for a named finite list of observations (`Cleap.Bridge.CoveredOn`), or for named positives (`Cleap.Bridge.CoveredNamed`), at the query's stated schedule (N2, N3 of doc/TASK-B3.md; Z4 of doc/TASK-B4.md); a finite table of rounds is not coverage"
 
+/-- `mkAppM` for the claim theorems, whose goodness hypothesis (`Simulates.Good []`, step P6)
+matches a query's `good` (`GoodAtEveryFuel`, stated with `Completes.Good`) only once the instances
+are known: the two goodness predicates agree by unfolding the instances. Explicit arguments that
+don't unify at once are retried after the instance arguments are synthesized. -/
+def mkAppLate (f : Name) (args : Array Expr) : MetaM Expr := do
+  let c ← mkConstWithFreshMVarLevels f
+  let (xs, bis, _) ← forallMetaTelescope (← inferType c)
+  let explicit := (xs.zip bis).filter (·.2.isExplicit) |>.map (·.1)
+  unless explicit.size == args.size do
+    throwError "logic: internal error, `{f}` takes {explicit.size} explicit arguments, not {args.size}"
+  let mut pending : Array (Expr × Expr) := #[]
+  for (x, a) in explicit.zip args do
+    if ← isDefEq (← inferType x) (← inferType a) then x.mvarId!.assign a
+    else pending := pending.push (x, a)
+  for (x, bi) in xs.zip bis do
+    if bi.isInstImplicit && !(← x.mvarId!.isAssigned) then
+      let some inst ← synthInstance? (← instantiateMVars (← inferType x))
+        | throwError "logic: internal error, no instance{indentExpr (← inferType x)}"
+      x.mvarId!.assign inst
+  for (x, a) in pending do
+    unless ← isDefEq (← inferType x) (← inferType a) do
+      throwError "logic: `{f}` doesn't apply: the argument{indentExpr a}\nhas type{indentExpr (← inferType a)}\nbut is expected to have type{indentExpr (← instantiateMVars (← inferType x))}"
+    x.mvarId!.assign a
+  instantiateMVars (mkAppN c xs)
+
+/-- The number of instance arguments of the claim statements of `Cleap.Bridge` (section
+`Claims`: `NonDet`, `Normalize`, `Semantics`, `Simulates`, `TermTyping`, `BranchTerm`), after the
+two types `α β`. Seven until step P6, which replaced `Agrees` and `Completes` by `Simulates`
+(doc/TASK-P6.md J1). -/
+def claimInsts : Nat := 6
+
+/-- The position of the `k`-th explicit argument of a claim statement (after `α β` and the
+instances). -/
+def claimArg (k : Nat) : Nat := 2 + claimInsts + k
+
 /-- The key of the registered laws of a supplied view of `q` (step B4, Z7). -/
 def viewKey (q : Name) : Name := q ++ `viewLaws
 
@@ -663,9 +698,11 @@ def losslessKey (q : Name) : Name := q ++ `viewLossless
 /-- The arguments `(S, P, view, eSup, eRd, out)` of a `Cleap.Bridge.ViewLaws` statement. -/
 def viewLawsArgs? (ty : Expr) : Option (Expr × Expr × Expr × Expr × Expr × Expr) :=
   let ty := ty.consumeMData
-  if ty.isAppOfArity `Cleap.Bridge.ViewLaws 18 then
+  -- α β [instances] a c [Faithful β a] S P view eSup eRd out
+  if ty.isAppOfArity `Cleap.Bridge.ViewLaws (claimArg 9) then
     let a := ty.getAppArgs
-    some (a[12]!, a[13]!, a[14]!, a[15]!, a[16]!, a[17]!)
+    some (a[claimArg 3]!, a[claimArg 4]!, a[claimArg 5]!, a[claimArg 6]!, a[claimArg 7]!,
+      a[claimArg 8]!)
   else none
 
 /-- The arguments `(eSup, eRd, out)` of a `Cleap.Bridge.Lossless` statement. -/
@@ -738,7 +775,7 @@ def checkLawsReplacement (thm q : Name) (view eSup out : Expr) : MetaM Unit := d
   for c in [Capability.covered, .sound] do
     if let some t := slotFind env (c.key q) then
       let args := (← thmType t).getAppArgs
-      let e := if c == .covered then args[12]! else args[11]!
+      let e := if c == .covered then args[claimArg 3]! else args[claimArg 2]!
       if ← isDefEq e eSup' then deps := deps.push t
   unless deps.isEmpty do
     throwError "logic: `{thm}` replaces the laws `{old}` with another view, supplied specification or projection, but {", ".intercalate (deps.toList.map fun t => s!"`{t}`")} were checked against `{old}` and would no longer be about the registered laws; a replacement keeps the view, the supplied specification and the projection while these are registered (Y6 of doc/TASK-B5.md)"
@@ -767,7 +804,7 @@ def registerView (thm q : Name) (replaces? : Option Name := none) : MetaM Unit :
     let β ← instantiateMVars (ty.getAppArgs[1]!)
     let (inst, a) ← faithfulOf β
     let args : Array (Option Expr) :=
-      #[none, none, none, none, none, none, none, none, none, some a, none, some inst,
+      Array.replicate (claimArg 0) none ++ #[some a, none, some inst,
         some (mkConst ctx), some P, some view, some eSup, some er, some out]
     let expected ← try mkAppOptM `Cleap.Bridge.ViewLaws args catch e =>
       throwError "logic: the laws of a view cannot be stated for `{q}` with its own instances: {e.toMessageData}"
@@ -819,26 +856,27 @@ def registerSpecClaim (thm q : Name) (c : Capability) (replaces? : Option Name :
   let ty ← thmType thm
   -- form: 0 every observation, 1 a named list, 2 named positives; sound: 0.
   let (form, scopeList?, args) ← if c == .covered then
-      if ty.isAppOfArity `Cleap.Bridge.Covered 15 then pure (0, none, ty.getAppArgs)
-      else if ty.isAppOfArity `Cleap.Bridge.CoveredOn 16 then
-        pure (1, some ty.getAppArgs[15]!, ty.getAppArgs.pop)
-      else if ty.isAppOfArity `Cleap.Bridge.CoveredNamed 16 then
-        pure (2, some ty.getAppArgs[15]!, ty.getAppArgs.pop)
+      if ty.isAppOfArity `Cleap.Bridge.Covered (claimArg 6) then pure (0, none, ty.getAppArgs)
+      else if ty.isAppOfArity `Cleap.Bridge.CoveredOn (claimArg 7) then
+        pure (1, some ty.getAppArgs[claimArg 6]!, ty.getAppArgs.pop)
+      else if ty.isAppOfArity `Cleap.Bridge.CoveredNamed (claimArg 7) then
+        pure (2, some ty.getAppArgs[claimArg 6]!, ty.getAppArgs.pop)
       else throwError (notCoverageMsg thm q)
-    else if ty.isAppOfArity `Cleap.Bridge.SourceSound 14 then pure (0, none, ty.getAppArgs)
+    else if ty.isAppOfArity `Cleap.Bridge.SourceSound (claimArg 5) then pure (0, none, ty.getAppArgs)
     else throwError "logic: `{thm}` does not state source soundness of `{q}` (`Cleap.Bridge.SourceSound`: every candidate of every round of every schedule represents only observations of the specification, Z2 of doc/TASK-B4.md)"
-  -- covered args: α β [7 instances] a S sch e view P; sound: α β [7 instances] a S e view P.
-  let a := args[9]!
+  -- covered args: α β [instances] a S sch e view P; sound: α β [instances] a S e view P.
+  let a := args[claimArg 0]!
   let o := if c == .covered then 1 else 0
-  let (S, e, view, P') := (args[10]!, args[11 + o]!, args[12 + o]!, args[13 + o]!)
+  let (S, e, view, P') :=
+    (args[claimArg 1]!, args[claimArg 2 + o]!, args[claimArg 3 + o]!, args[claimArg 4 + o]!)
   unless ← isDefEq S (mkConst ctx) do
     throwError "logic: `{thm}` states `{c.name}` in another typing context than `{ctx}`"
   unless ← isDefEq P' P do
     throwError "logic: `{thm}` states `{c.name}` of another program than `{q}`'s{indentExpr P}"
   let sched ← statedSchedule q
   if c == .covered then
-    unless ← isDefEq args[11]! (mkConst sched) do
-      throwError "logic: `{thm}` states coverage at the schedule{indentExpr args[11]!}\nbut `{q}`'s stated schedule is `{sched}` (N2: the default `Cleap.Bridge.defaultSchedule`, or one declared with `@[logic_schedule {q}]`)"
+    unless ← isDefEq args[claimArg 2]! (mkConst sched) do
+      throwError "logic: `{thm}` states coverage at the schedule{indentExpr args[claimArg 2]!}\nbut `{q}`'s stated schedule is `{sched}` (N2: the default `Cleap.Bridge.defaultSchedule`, or one declared with `@[logic_schedule {q}]`)"
   -- Z4: an empty list promises nothing, and is refused.
   if let some L := scopeList? then
     if ← isEmptyListE L then
@@ -951,8 +989,9 @@ def checkViewDeps (q : Name) : MetaM Unit := do
   for c in [Capability.covered, .sound] do
     if let some t := slotFind env (c.key q) then
       let args := (← thmType t).getAppArgs
-      unless args.size < 14 do
-        let (e, v) := if c == .covered then (args[12]!, args[13]!) else (args[11]!, args[12]!)
+      unless args.size < claimArg 5 do
+        let (e, v) := if c == .covered then (args[claimArg 3]!, args[claimArg 4]!)
+          else (args[claimArg 2]!, args[claimArg 3]!)
         -- A claim of the reader's term doesn't depend on the laws.
         unless ← isDefEq e eRd do
           unless (← isDefEq e eSup) && (← isDefEq v view) do staleFact t laws q
@@ -1306,7 +1345,7 @@ def certifiedOutcome (q : Name) : MetaM Outcome := do
       | .generated t | .byHand t => pure t
       | .wrongStatement t => return .unsupported s!"no derivation: `{t}` is not the fixed typing statement (register a proof of `Certified` by hand)"
       | .absent why => return .unsupported s!"no derivation: no typing evidence ({why}); register a proof of `Certified` by hand"
-    let pf ← mkAppM `Cleap.Bridge.Certified.of_good_typed #[mkConst goodThm, mkConst t]
+    let pf ← mkAppLate `Cleap.Bridge.Certified.of_good_typed #[mkConst goodThm, mkConst t]
     unless ← isDefEq (← inferType pf) stmt do
       return .unsupported "goodness and typing do not give the statement"
     return .proved s!"Cleap.Bridge.Certified.of_good_typed ({goodThm}, {t}), derived" #[goodThm, t]
@@ -1385,7 +1424,7 @@ def assembleCorrect (q : Name) (sch? : Option Name := none) : MetaM Assembled :=
   let ctx ← requireCtx "correctness" q
   let hc ← match slotFind env (Capability.certified.key q), ← certifiedOutcome q with
     | some thm, _ => pure (Lean.mkConst thm)
-    | none, .proved _ #[g, t] => mkAppM `Cleap.Bridge.Certified.of_good_typed #[Lean.mkConst g, Lean.mkConst t]
+    | none, .proved _ #[g, t] => mkAppLate `Cleap.Bridge.Certified.of_good_typed #[Lean.mkConst g, Lean.mkConst t]
     | none, o => fail m!"certification is {o.render}"
   let some sThm := slotFind env (Capability.sound.key q) | fail "no source soundness is registered"
   let some cThm := slotFind env (Capability.covered.key q) | fail "no coverage is registered"
@@ -1403,14 +1442,15 @@ def assembleCorrect (q : Name) (sch? : Option Name := none) : MetaM Assembled :=
   let some cr := recordIn registrationExt env (Capability.covered.key q) | fail m!"internal error, `{cThm}` has no record"
   let sa := sr.statement.consumeMData.getAppArgs
   let ca := cr.statement.consumeMData.getAppArgs
-  unless sa.size == 14 && ca.size == 15 do fail "internal error, the stored statements are not `SourceSound` and `Covered`"
-  unless (← isDefEq sa[9]! ca[9]!) && (← isDefEq sa[11]! ca[12]!) do
-    fail m!"the soundness `{sThm}` is of the specification{indentExpr sa[11]!}\nand the coverage `{cThm}` of{indentExpr ca[12]!}"
-  unless ← isDefEq sa[12]! ca[13]! do
-    fail m!"the soundness `{sThm}` reads by the view{indentExpr sa[12]!}\nand the coverage `{cThm}` by{indentExpr ca[13]!}"
+  unless sa.size == claimArg 5 && ca.size == claimArg 6 do fail "internal error, the stored statements are not `SourceSound` and `Covered`"
+  unless (← isDefEq sa[claimArg 0]! ca[claimArg 0]!) && (← isDefEq sa[claimArg 2]! ca[claimArg 3]!) do
+    fail m!"the soundness `{sThm}` is of the specification{indentExpr sa[claimArg 2]!}\nand the coverage `{cThm}` of{indentExpr ca[claimArg 3]!}"
+  unless ← isDefEq sa[claimArg 3]! ca[claimArg 4]! do
+    fail m!"the soundness `{sThm}` reads by the view{indentExpr sa[claimArg 3]!}\nand the coverage `{cThm}` by{indentExpr ca[claimArg 4]!}"
   let pf ← try mkAppM `Cleap.Bridge.Correct.of_claims #[hc, Lean.mkConst sThm, Lean.mkConst cThm]
     catch e => fail m!"internal error, the three claims don't apply: {e.toMessageData}"
-  let expected ← mkAppM `Cleap.Bridge.Correct #[Lean.mkConst ctx, Lean.mkConst sched, ca[12]!, ca[13]!, P]
+  let expected ← mkAppM `Cleap.Bridge.Correct #[Lean.mkConst ctx, Lean.mkConst sched, ca[claimArg 3]!,
+    ca[claimArg 4]!, P]
   unless ← isDefEq (← inferType pf) expected do
     fail m!"internal error, the assembled proof doesn't state{indentExpr expected}"
   let typed? ← typedCertThm? q
@@ -1443,7 +1483,7 @@ def assembleCorrect (q : Name) (sch? : Option Name := none) : MetaM Assembled :=
   | some hL, some hd, some g, some t =>
     let args := #[pf, Lean.mkConst laws, Lean.mkConst hL, Lean.mkConst hd, Lean.mkConst g,
       Lean.mkConst t]
-    let pfR ← try mkAppM `Cleap.Bridge.Correct.toReader args
+    let pfR ← try mkAppLate `Cleap.Bridge.Correct.toReader args
       catch e => fail m!"internal error, the transfers don't apply: {e.toMessageData}"
     let (er, _) ← readSourceOf q
     let β := ca[1]!

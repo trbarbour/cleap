@@ -568,7 +568,7 @@ def connectAlts (L : Name) (r : RefShape) (lifted : List (Name × Nat)) :
       induction h <;> simp only [$(id `ofRef):ident] <;> constructor <;> assumption))
     elabCommand (← `(command| instance $(mkIdent (n `instLawfulAlts)):ident :
         KicsLean.LawfulAlts $LT :=
-      ⟨@fun _ b _ _ _ h hp => KicsLean.LawfulAlts.need_le_map (β := $VT) b ($(id `toRef_aw) h)
+      ⟨@fun _ b _ _ _ h hp => KicsLean.LawfulAlts.need_le_map b ($(id `toRef_aw) h)
         $(id `ofRef) hp⟩))
     elabCommand (← `(command| theorem $(mkIdent (n `unify_aw)):ident (s : KicsLean.Supply)
         {A : Nat} {a b : $LT} (ha : KicsLean.AltShape.AW A a) (hb : KicsLean.AltShape.AW A b) :
@@ -587,10 +587,10 @@ def connectAlts (L : Name) (r : RefShape) (lifted : List (Name × Nat)) :
         KicsLean.LawfulBProbe $LT := ⟨fun b {t t'} h => by
       rcases KicsLean.LawfulBProbe.bprobe_approx (α := $RT) (β := $VT) b ($(id `toRef_mono) h)
         with hc | he
-      · left; show (KicsLean.BranchTerm.bprobe b ($(id `toRef) t)).map _ = _; rw [hc]; rfl
+      · left; show (KicsLean.BranchProbe.bprobe b ($(id `toRef) t)).map _ = _; rw [hc]; rfl
       · right
-        show (KicsLean.BranchTerm.bprobe b ($(id `toRef) t')).map _ =
-          (KicsLean.BranchTerm.bprobe b ($(id `toRef) t)).map _
+        show (KicsLean.BranchProbe.bprobe b ($(id `toRef) t')).map _ =
+          (KicsLean.BranchProbe.bprobe b ($(id `toRef) t)).map _
         rw [he]⟩))
     let mut lemmas : Array Name := #[n `toRef_aw, n `ofRef_aw, n `unify_aw, n `hole_aw,
       n `narrow_aw]
@@ -928,6 +928,10 @@ def connectType (t : Name) (r : RefShape) (ctors : List (Name × Nat)) : Command
   elabCommand (← `(command| instance $(mkIdent (n `instTermTyping)):ident :
       KicsLean.TermTyping $LT $TT :=
     KicsLean.Transport.termTyping $(id `refIso) $(id `valIso) $(id `refHom)))
+  -- Scoped simulation (step P6, J1): the branch search's assumption, by transport.
+  elabCommand (← `(command| instance $(mkIdent (n `instSimulates)):ident :
+      KicsLean.Simulates $LT $TT :=
+    KicsLean.Transport.simulates $(id `refIso) $(id `valIso) $(id `refHom)))
   elabCommand (← `(command| instance $(mkIdent (n `instBranchTerm)):ident :
       KicsLean.BranchTerm $LT $TT :=
     KicsLean.Transport.branchTerm $(id `refIso) $(id `valIso) $(id `refHom)))
@@ -1025,7 +1029,7 @@ def connectType (t : Name) (r : RefShape) (ctors : List (Name × Nat)) : Command
   recordGeneratedProofs (#[`ofRef_toRef, `toRef_ofRef, `ofVal_toVal, `toVal_ofVal, `refIso,
     `valIso, `instAgrees, `instCompletes, `instLawfulProbe, `narrow_eq, `toRef_narrow,
     `instMonoTarget, `embed_toRef, `instApproxRefl, `instKnownMono, `instMonoSem, `refHom,
-    `instTermTyping, `instBranchTerm, `instLawfulJoint].map n ++ monoLemmas)
+    `instTermTyping, `instSimulates, `instBranchTerm, `instLawfulJoint].map n ++ monoLemmas)
   modifyEnv fun env => connectionExt.addEntry env (t, {
     ref := r.ref, val := r.val, toRef := n `toRef, ofRef := n `ofRef, refIso := n `refIso,
     valIso := n `valIso, approx := n `Approx, monoLemmas, goodLemmas, typedLemmas })
@@ -1037,7 +1041,7 @@ def connectionSuffixes : List Name :=
    `instAgrees, `instCompletes, `instLawfulProbe, `narrow_eq, `toRef_narrow, `Approx,
    `approx_refl, `toRef_mono, `ofRef_mono, `instMonoTarget, `narrow_mono, `unify_mono,
    `instKnown, `instEmbed, `embed_toRef, `instApproxRefl, `instKnownMono, `instMonoSem, `refHom,
-   `instTermTyping, `instBranchTerm, `instJointSem, `instLawfulJoint]
+   `instTermTyping, `instSimulates, `instBranchTerm, `instJointSem, `instLawfulJoint]
 
 
 /-! ## Search without proofs: a generated `Normalize` for unconnected types (TASK-3i I6)

@@ -145,8 +145,7 @@ section Claims
 
 open KicsLean
 
-variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β] [Completes α β]
-  [TermTyping α β] [BranchTerm α β]
+variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Simulates α β] [TermTyping α β] [BranchTerm α β]
 
 /-- **Certification** (N1): one valuation for each witnessed stream entry, at every schedule. -/
 def Certified (S : TypingCtx) (P : Program α) : Prop :=
@@ -159,7 +158,7 @@ def Certified (S : TypingCtx) (P : Program α) : Prop :=
 
 /-- **The evidence of certification** (N1): goodness and typing at every fuel. -/
 theorem Certified.of_good_typed {S : TypingCtx} {P : Program α}
-    (hG : ∀ n, Completes.Good (P n Supply.root)) (ht : ∀ n, TermTyping.Typed S (P n Supply.root)) :
+    (hG : ∀ n, Simulates.Good [] (P n Supply.root)) (ht : ∀ n, TermTyping.Typed S (P n Supply.root)) :
     Certified S P :=
   fun slice sch stop js _ _ _ _ h hl => searchIStages_cert S slice sch stop P hG ht js h hl
 
@@ -290,7 +289,7 @@ search, `searchP_sound`), and the soundness direction of the bridge: every joint
 under a coherent well-typed valuation, read by the view, is an observation. -/
 theorem SourceSound.of_semA {a : Ty} {S : TypingCtx} {e : Tm [] a}
     {view : Valuation → β → Option (Val a)} {P : Program α}
-    (hG : ∀ n, Completes.Good (P n Supply.root)) (ht : ∀ n, TermTyping.Typed S (P n Supply.root))
+    (hG : ∀ n, Simulates.Good [] (P n Supply.root)) (ht : ∀ n, TermTyping.Typed S (P n Supply.root))
     (hs : ∀ n σ b v, Coherent σ → WellTypedValuation S σ →
       BranchTerm.semA σ (P n Supply.root) = .value b → view σ b = some v → Obs e v) :
     SourceSound S e view P := by
@@ -301,7 +300,7 @@ theorem SourceSound.of_semA {a : Ty} {S : TypingCtx} {e : Tm [] a}
 answer encodes an observation. -/
 theorem SourceSound.of_answersA [JointSem α β] [LawfulJoint α β] {a : Ty} [Faithful β a]
     {S : TypingCtx} {e : Tm [] a} {P : Program α}
-    (hG : ∀ n, Completes.Good (P n Supply.root)) (ht : ∀ n, TermTyping.Typed S (P n Supply.root))
+    (hG : ∀ n, Simulates.Good [] (P n Supply.root)) (ht : ∀ n, TermTyping.Typed S (P n Supply.root))
     (hs : ∀ b, answersA S P b → Obs e (Faithful.enc b)) : SourceSound S e scalarView P :=
   SourceSound.of_semA hG ht fun n σ b v hc hw h hv => by
     cases hv
@@ -310,7 +309,7 @@ theorem SourceSound.of_answersA [JointSem α β] [LawfulJoint α β] {a : Ty} [F
 /-- `SourceLevelA`'s soundness half gives source soundness. -/
 theorem SourceSound.of_sourceLevelA [JointSem α β] [LawfulJoint α β] {a : Ty} [Faithful β a]
     {S : TypingCtx} {e : Tm [] a} {P : Program α}
-    (hG : ∀ n, Completes.Good (P n Supply.root)) (ht : ∀ n, TermTyping.Typed S (P n Supply.root))
+    (hG : ∀ n, Simulates.Good [] (P n Supply.root)) (ht : ∀ n, TermTyping.Typed S (P n Supply.root))
     (h : SourceLevelA S e Faithful.enc P) : SourceSound S e scalarView P :=
   SourceSound.of_answersA hG ht fun b hb => (h b).mpr hb
 
@@ -362,7 +361,7 @@ def Lossless {a c : Ty} (eSup : Tm [] c) (eRd : Tm [] a) (out : Val c → Val a)
 /-- A supplied view's laws already contain the evidence of source soundness (Fable's finding). -/
 theorem ViewLaws.sourceSound {a c : Ty} [Faithful β a] {S : TypingCtx} {P : Program α}
     {view : Valuation → β → Option (Val c)} {eSup : Tm [] c} {eRd : Tm [] a} {out : Val c → Val a}
-    (h : ViewLaws S P view eSup eRd out) (hG : ∀ n, Completes.Good (P n Supply.root))
+    (h : ViewLaws S P view eSup eRd out) (hG : ∀ n, Simulates.Good [] (P n Supply.root))
     (ht : ∀ n, TermTyping.Typed S (P n Supply.root)) : SourceSound S eSup view P :=
   SourceSound.of_semA hG ht h.anchored
 
@@ -409,13 +408,13 @@ theorem ViewDefined.scalar {a : Ty} [Faithful β a] (S : TypingCtx) (P : Program
 of every round, under a valuation that satisfies its branch, has a reading. -/
 theorem ViewDefined.candidate {c : Ty} {S : TypingCtx} {P : Program α}
     {view : Valuation → β → Option (Val c)} (h : ViewDefined S P view)
-    (hG : ∀ n, Completes.Good (P n Supply.root)) (ht : ∀ n, TermTyping.Typed S (P n Supply.root))
+    (hG : ∀ n, Simulates.Good [] (P n Supply.root)) (ht : ∀ n, TermTyping.Typed S (P n Supply.root))
     {slice : Nat} {sch : ISchedule} {j : Nat} {cd : Candidate α}
     (hc : cd ∈ (roundI S slice sch P j).candidates) {σ : Valuation} {b : β}
     (hH : cd.answer.branch.Holds S σ) (hI : Instance σ cd.answer.value b) : ∃ v, view σ b = some v :=
   h _ σ b hH.coherent hH.wellTyped (searchP_sound _ (hG _) (ht _) hc hH hI)
 
-omit [NonDet α] [Normalize α] [Agrees α β] [Completes α β] [TermTyping α β] [BranchTerm α β] in
+omit [NonDet α] [Normalize α] [Simulates α β] [TermTyping α β] [BranchTerm α β] in
 /-- What a covering candidate gives is monotone in `gives`. -/
 theorem CandCovers.mono {S : TypingCtx} {σ : Valuation} {g g' : β → Prop} (hg : ∀ b, g b → g' b)
     {c : Candidate α} (h : CandCovers S σ g c) : CandCovers S σ g' c :=
@@ -456,7 +455,7 @@ then `project` and `projection`. -/
 theorem SourceSound.toReader {a c : Ty} [Faithful β a] {S : TypingCtx} {P : Program α}
     {view : Valuation → β → Option (Val c)} {eSup : Tm [] c} {eRd : Tm [] a} {out : Val c → Val a}
     (hs : SourceSound S eSup view P) (hl : ViewLaws S P view eSup eRd out)
-    (hd : ViewDefined S P view) (hG : ∀ n, Completes.Good (P n Supply.root))
+    (hd : ViewDefined S P view) (hG : ∀ n, Simulates.Good [] (P n Supply.root))
     (ht : ∀ n, TermTyping.Typed S (P n Supply.root)) : SourceSound S eRd scalarView P := by
   intro slice sch j cd hc σ b w hH hI hw
   obtain ⟨v, hv⟩ := hd.candidate hG ht hc hH hI
@@ -478,7 +477,7 @@ theorem Correct.toReader {a c : Ty} [Faithful β a] {S : TypingCtx} {sch : ISche
     {P : Program α} {view : Valuation → β → Option (Val c)} {eSup : Tm [] c} {eRd : Tm [] a}
     {out : Val c → Val a} (h : Correct S sch eSup view P) (hl : ViewLaws S P view eSup eRd out)
     (hL : Lossless eSup eRd out) (hd : ViewDefined S P view)
-    (hG : ∀ n, Completes.Good (P n Supply.root)) (ht : ∀ n, TermTyping.Typed S (P n Supply.root)) :
+    (hG : ∀ n, Simulates.Good [] (P n Supply.root)) (ht : ∀ n, TermTyping.Typed S (P n Supply.root)) :
     Correct S sch eRd scalarView P :=
   ⟨h.1, h.2.1.toReader hl hd hG ht, h.2.2.toReader hl hL⟩
 
@@ -520,15 +519,15 @@ section Discharge
 
 open KicsLean
 
-variable {α β : Type} [NonDet α] [Normalize α] [ApproxOrder α] [Semantics α β] [Agrees α β]
-  [Completes α β] [TermTyping α β] [BranchTerm α β] [LawfulBProbe α]
+variable {α β : Type} [NonDet α] [Normalize α] [ApproxOrder α] [Semantics α β] [Simulates α β]
+  [TermTyping α β] [BranchTerm α β] [LawfulBProbe α]
 
 /-- **Coverage of one observation from a derivation** (the route of S4, for the reference
 schedule with any closer): goodness, typing, a branching bound common to the later terms, and a
 joint derivation at some fuel under `σ` whose value has an instance that `σ` reads as `v`. What a
 generator must supply for each observation (step S5). -/
 theorem coversObs_of_derivation {a : Ty} (S : TypingCtx) (closer : List Linear.Atom → Option Linear.Comb)
-    (P : Refining α) (hG : ∀ n, Completes.Good (P.run n Supply.root))
+    (P : Refining α) (hG : ∀ n, Simulates.Good [] (P.run n Supply.root))
     (ht : ∀ n, TermTyping.Typed S (P.run n Supply.root)) {view : Valuation → β → Option (Val a)}
     {v : Val a} {n : Nat} {σ : Valuation} {A d : Nat}
     (hA : ∀ m, n ≤ m → BBranching S (P.run m Supply.root) A) {br : Branch} {t : α}
@@ -592,8 +591,7 @@ section Starved
 
 open KicsLean
 
-variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β] [Completes α β]
-  [TermTyping α β] [BranchTerm α β]
+variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Simulates α β] [TermTyping α β] [BranchTerm α β]
 
 /-- **T3, second half**: without nodes no round has a candidate, at any program, slice and index;
 so nothing is covered, though `SchedProgress` is unchanged. -/

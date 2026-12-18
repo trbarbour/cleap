@@ -1069,8 +1069,7 @@ end Unify
 
 /-- **The bridge** to the derivation's premise: a term whose posts are those of its
 `DemandBound`, key-consistent in the empty frame, is key-consistent on the σ-path. -/
-theorem KeyS.keyCons {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β]
-    [Completes α β] [TermTyping α β] [BranchTerm α β] [DemandBound α (β := β)] [KeyShape α]
+theorem KeyS.keyCons {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Simulates α β] [TermTyping α β] [BranchTerm α β] [DemandBound α (β := β)] [KeyShape α]
     (hp : ∀ σ (t : α), DemandBound.posts (β := β) σ t = KeyShape.posts σ t)
     {σ : Valuation} {U : Region} {t : α} (h : KeyS σ (fun _ => none) U t) :
     KeyCons (β := β) σ t := by

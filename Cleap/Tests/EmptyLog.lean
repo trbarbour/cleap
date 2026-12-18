@@ -50,18 +50,18 @@ theorem mem_of_bview {ls : List Branch} {b : Branch} {p : DecisionMap × AtomLog
 /-- The plain leaf: the branch site `[2]` takes its first alternative; nothing logged. -/
 def plainB : Branch := ⟨[(.prog [2], .ctor 0 0)], []⟩
 
-theorem e12_root_kids : bview (bchildren e12.ctx Branch.root (BranchTerm.bprobe Branch.root
+theorem e12_root_kids : bview (bchildren e12.ctx Branch.root (BranchProbe.bprobe Branch.root
     (e12.L 0 Supply.root))) = [(plainB.map, plainB.log), ([(.prog [2], .ctor 1 0)], [])] := by
   decide +kernel
 
-theorem e12_plain_isValue : (match BranchTerm.bprobe plainB (e12.L 0 Supply.root) with
+theorem e12_plain_isValue : (match BranchProbe.bprobe plainB (e12.L 0 Supply.root) with
     | .value _ => true | _ => false) = true := by
   decide +kernel
 
-theorem e12_plain_value : ∃ a, BranchTerm.bprobe plainB (e12.L 0 Supply.root) = .value a := by
+theorem e12_plain_value : ∃ a, BranchProbe.bprobe plainB (e12.L 0 Supply.root) = .value a := by
   have h := e12_plain_isValue
   revert h
-  cases BranchTerm.bprobe plainB (e12.L 0 Supply.root) <;> simp
+  cases BranchProbe.bprobe plainB (e12.L 0 Supply.root) <;> simp
 
 /-- Every root zero (the branch site takes its first alternative). -/
 def σP : Valuation := Valuation.ofRoots fun _ => .app 0 []
@@ -82,7 +82,7 @@ theorem e12_plain_derivation {σ : Valuation} (hH : plainB.Holds e12.ctx σ) :
     ∃ a, JDerivation e12.ctx (e12.R.run 0 Supply.root) σ 1 plainB a := by
   obtain ⟨a, ha⟩ := e12_plain_value
   have hv0 := Branch.valid_root e12.ctx
-  have hm : plainB ∈ bchildren e12.ctx Branch.root (BranchTerm.bprobe Branch.root (e12.L 0 Supply.root)) :=
+  have hm : plainB ∈ bchildren e12.ctx Branch.root (BranchProbe.bprobe Branch.root (e12.L 0 Supply.root)) :=
     mem_of_bview (by rw [e12_root_kids]; exact List.mem_cons_self) rfl
   have hv := bchildren_valid (β := N) (e12.good 0) (e12.typed 0) hv0 plainB hm
   have h₀ : Branch.root.Holds e12.ctx σ :=
@@ -163,18 +163,18 @@ def pairCloser (Γ : List Atom) : Option Comb :=
   ((List.range Γ.length).flatMap fun i => (List.range Γ.length).flatMap fun j =>
     [[(i, 1), (j, 1)], [(i, 1), (j, -1)]]).find? (checkClose Γ)
 
-theorem k7_root_kids : bview (bchildren k7.ctx Branch.root (BranchTerm.bprobe Branch.root
+theorem k7_root_kids : bview (bchildren k7.ctx Branch.root (BranchProbe.bprobe Branch.root
     (k7.L 0 Supply.root))) = [(plainB.map, plainB.log), ([(.prog [2], .ctor 1 0)], [])] := by
   decide +kernel
 
-theorem k7_plain_isValue : (match BranchTerm.bprobe plainB (k7.L 0 Supply.root) with
+theorem k7_plain_isValue : (match BranchProbe.bprobe plainB (k7.L 0 Supply.root) with
     | .value _ => true | _ => false) = true := by
   decide +kernel
 
-theorem k7_plain_value : ∃ a, BranchTerm.bprobe plainB (k7.L 0 Supply.root) = .value a := by
+theorem k7_plain_value : ∃ a, BranchProbe.bprobe plainB (k7.L 0 Supply.root) = .value a := by
   have h := k7_plain_isValue
   revert h
-  cases BranchTerm.bprobe plainB (k7.L 0 Supply.root) <;> simp
+  cases BranchProbe.bprobe plainB (k7.L 0 Supply.root) <;> simp
 
 theorem σP_holds7 : plainB.Holds k7.ctx σP where
   coherent := Valuation.ofRoots_coherent _
@@ -193,7 +193,7 @@ theorem k7_plain (closer : List Atom → Option Comb) : ∃ a J, ∀ j, J ≤ j 
     ⟨⟨a, plainB⟩, .witnessed []⟩ ∈
       (roundI k7.ctx 5 (refSchedule closer) k7.R.run j).candidates ∧ plainB.Holds k7.ctx σP := by
   have hv0 := Branch.valid_root k7.ctx
-  have hm : plainB ∈ bchildren k7.ctx Branch.root (BranchTerm.bprobe Branch.root (k7.L 0 Supply.root)) :=
+  have hm : plainB ∈ bchildren k7.ctx Branch.root (BranchProbe.bprobe Branch.root (k7.L 0 Supply.root)) :=
     mem_of_bview (by rw [k7_root_kids]; exact List.mem_cons_self) rfl
   have hv := bchildren_valid (β := N) (k7.good 0) (k7.typed 0) hv0 plainB hm
   have h₀ : Branch.root.Holds k7.ctx σP :=

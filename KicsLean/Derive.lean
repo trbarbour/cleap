@@ -492,17 +492,16 @@ end N.L
 
 /-- **The demands of a term** (Fable's design for T8): the atoms posted along the σ-path, and the
 roots a term can name in a choice or a binding, with the three facts the derivation needs. -/
-class DemandBound (α : Type) {β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β]
-    [Completes α β] [TermTyping α β] [BranchTerm α β] where
+class DemandBound (α : Type) {β : Type} [NonDet α] [Normalize α] [Semantics α β] [Simulates α β] [TermTyping α β] [BranchTerm α β] where
   posts : Valuation → α → List (ID × LinAtom)
   roots : α → List Path
   posts_mem : ∀ {S : TypingCtx} {σ : Valuation} {b : Branch} {t : α} {g : ID} {a : LinAtom},
-    Completes.Good t → b.Valid S → b.Holds S σ →
-    (BranchTerm.bprobe b t = .post g a ∨ BranchTerm.bprobe b t = .clash g a) → (g, a) ∈ posts σ t
+    Simulates.Good [] t → b.Valid S → b.Holds S σ →
+    (BranchProbe.bprobe b t = .post g a ∨ BranchProbe.bprobe b t = .clash g a) → (g, a) ∈ posts σ t
   need_root : ∀ {b : Branch} {R : List Path} {t : α} {c : ID} {ars : List Nat},
-    RootsIn R b.map → (∀ p ∈ roots t, p ∈ R) → BranchTerm.bprobe b t = .need c ars → c.root ∈ R
+    RootsIn R b.map → (∀ p ∈ roots t, p ∈ R) → BranchProbe.bprobe b t = .need c ars → c.root ∈ R
   assume_spec : ∀ {b : Branch} {R : List Path} {t : α} {j : ID} {D' : DecisionMap},
-    RootsIn R b.map → (∀ p ∈ roots t, p ∈ R) → BranchTerm.bprobe b t = .assume j D' →
+    RootsIn R b.map → (∀ p ∈ roots t, p ∈ R) → BranchProbe.bprobe b t = .assume j D' →
     RootsIn R D' ∧ b.map.length < D'.length
 
 instance : DemandBound N.L where
@@ -695,12 +694,11 @@ instance : DemandBound Bool.L where
   assume_spec hR hs h := Bool.L.assume_spec hR hs h
 
 /-- **Transport** to a lifted type whose branch probe is the reference's, mapped. -/
-def DemandBound.ofRef {α ρ β β' : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β]
-    [Completes α β] [TermTyping α β] [BranchTerm α β] [NonDet ρ] [Normalize ρ] [Semantics ρ β']
-    [Agrees ρ β'] [Completes ρ β'] [TermTyping ρ β'] [BranchTerm ρ β'] [DemandBound ρ (β := β')]
+def DemandBound.ofRef {α ρ β β' : Type} [NonDet α] [Normalize α] [Semantics α β] [Simulates α β] [TermTyping α β] [BranchTerm α β] [NonDet ρ] [Normalize ρ] [Semantics ρ β']
+    [Simulates ρ β'] [TermTyping ρ β'] [BranchTerm ρ β'] [DemandBound ρ (β := β')]
     (toRef : α → ρ) (ofRef : ρ → α)
-    (hb : ∀ (b : Branch) (t : α), BranchTerm.bprobe b t = (BranchTerm.bprobe b (toRef t)).map ofRef)
-    (hG : ∀ {t : α}, Completes.Good t → Completes.Good (toRef t)) : DemandBound α (β := β) where
+    (hb : ∀ (b : Branch) (t : α), BranchProbe.bprobe b t = (BranchProbe.bprobe b (toRef t)).map ofRef)
+    (hG : ∀ {t : α}, Simulates.Good [] t → Simulates.Good [] (toRef t)) : DemandBound α (β := β) where
   posts σ t := DemandBound.posts (β := β') σ (toRef t)
   roots t := DemandBound.roots (β := β') (toRef t)
   posts_mem hg hV hH h := by
@@ -731,7 +729,7 @@ theorem LinAtom.rootOK_refsOK {S : TypingCtx} {a : LinAtom} (h : a.rootOK S = tr
 
 section Derive
 
-variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β] [Completes α β]
+variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Simulates α β]
   [TermTyping α β] [BranchTerm α β] [DemandBound α (β := β)]
 
 /-- **Key consistency** on the σ-path (T8): a key is posted with one payload. -/
@@ -761,17 +759,17 @@ that keeps the derivation's invariant passes `refsOK` at that branch. `RootRefs`
 (`RootRefs.legal`); unlike it, a field reference is legal where the path has decided its parent. -/
 def RefsLegal : Prop :=
   ∀ b : Branch, DInv (β := β) S t σ b → ∀ g a,
-    (BranchTerm.bprobe b t = .post g a ∨ BranchTerm.bprobe b t = .clash g a) →
+    (BranchProbe.bprobe b t = .post g a ∨ BranchProbe.bprobe b t = .clash g a) →
       LinAtom.refsOK S b.map a = true
 
 variable {S t σ}
 
 /-- **E8. No refusal** at a holding branch whose log is on the σ-path, for a good, key-consistent
 term with root references. -/
-theorem no_refusal (hG : Completes.Good t) (hK : KeyCons (β := β) σ t) (hR : RootRefs (β := β) S σ t)
+theorem no_refusal (hG : Simulates.Good [] t) (hK : KeyCons (β := β) σ t) (hR : RootRefs (β := β) S σ t)
     {b : Branch} (hV : b.Valid S) (hH : b.Holds S σ)
     (hL : ∀ e ∈ b.log, e ∈ DemandBound.posts (β := β) σ t) :
-    refusedP S b (BranchTerm.bprobe b t) = false := by
+    refusedP S b (BranchProbe.bprobe b t) = false := by
   rcases BranchTerm.bprobe_cases b t with ⟨g, a, h, _⟩ | ⟨g, a, a', h, hl, hne⟩ | h
   · have hm := DemandBound.posts_mem (β := β) hG hV hH (.inl h)
     simp [h, refusedP, LinAtom.rootOK_refsOK (hR _ hm)]
@@ -782,9 +780,9 @@ theorem no_refusal (hG : Completes.Good t) (hK : KeyCons (β := β) σ t) (hR : 
 
 /-- **C1, E8 with legality** (step S5): no refusal at a branch that keeps the invariant, for a
 good, key-consistent term whose posts are legal where they are posted. -/
-theorem no_refusal_legal (hG : Completes.Good t) (hK : KeyCons (β := β) σ t)
+theorem no_refusal_legal (hG : Simulates.Good [] t) (hK : KeyCons (β := β) σ t)
     (hR : RefsLegal (β := β) S t σ) {b : Branch} (hI : DInv (β := β) S t σ b) :
-    refusedP S b (BranchTerm.bprobe b t) = false := by
+    refusedP S b (BranchProbe.bprobe b t) = false := by
   rcases BranchTerm.bprobe_cases b t with ⟨g, a, h, _⟩ | ⟨g, a, a', h, hl, hne⟩ | h
   · simp [h, refusedP, hR b hI g a (.inl h)]
   · have hm := DemandBound.posts_mem (β := β) hG hI.valid hI.holds (.inr h)
@@ -793,7 +791,7 @@ theorem no_refusal_legal (hG : Completes.Good t) (hK : KeyCons (β := β) σ t)
   · rw [h]; cases Normalize.probe b.map (BranchTerm.erase t) <;> rfl
 
 /-- Root references are legal at every branch (S4's premise is a special case of A2). -/
-theorem RootRefs.legal (hG : Completes.Good t) (hR : RootRefs (β := β) S σ t) :
+theorem RootRefs.legal (hG : Simulates.Good [] t) (hR : RootRefs (β := β) S σ t) :
     RefsLegal (β := β) S t σ := fun b hI _ _ h =>
   LinAtom.rootOK_refsOK (hR _ (DemandBound.posts_mem (β := β) hG hI.valid hI.holds h)) b.map
 
@@ -817,17 +815,17 @@ theorem mem_branchMaps' {i : ID} {D : DecisionMap} : ∀ {k : Nat} {ars : List N
     · exact mem_branchMaps' h
 
 /-- One step: a value, or a child that keeps the invariant and grows the map or the log. -/
-theorem dstep (hG : Completes.Good t) (ht : TermTyping.Typed S t) (hK : KeyCons (β := β) σ t)
+theorem dstep (hG : Simulates.Good [] t) (ht : TermTyping.Typed S t) (hK : KeyCons (β := β) σ t)
     (hR : RefsLegal (β := β) S t σ) {v : β} (hv : BranchTerm.semA σ t = .value v) {b : Branch}
     (hI : DInv (β := β) S t σ b) :
-    (∃ a, BranchTerm.bprobe b t = .value a) ∨
-      ∃ b' ∈ bchildren S b (BranchTerm.bprobe b t), DInv (β := β) S t σ b' ∧
+    (∃ a, BranchProbe.bprobe b t = .value a) ∨
+      ∃ b' ∈ bchildren S b (BranchProbe.bprobe b t), DInv (β := β) S t σ b' ∧
         b.map.length + b.log.length < b'.map.length + b'.log.length := by
   rcases covers_step hG ht hv b ⟨hI.valid, hI.holds⟩ with h | ⟨b', hb', hV', hH'⟩ | h
   · exact .inl h
   · refine .inr ⟨b', hb', ?_⟩
     have hR0 : ∀ p ∈ DemandBound.roots (β := β) t, p ∈ DemandBound.roots (β := β) t := fun _ h => h
-    cases hp : BranchTerm.bprobe b t with
+    cases hp : BranchProbe.bprobe b t with
     | need c ars =>
       rw [hp] at hb'
       simp only [bchildren, List.mem_map] at hb'
@@ -876,12 +874,12 @@ theorem size_le (hc : Coherent σ) {b : Branch} (hI : DInv (β := β) S t σ b) 
     (nodup_of_map_nodup Prod.fst hI.valid.keys) hI.log
   omega
 
-theorem derive_aux (hG : Completes.Good t) (ht : TermTyping.Typed S t) (hK : KeyCons (β := β) σ t)
+theorem derive_aux (hG : Simulates.Good [] t) (ht : TermTyping.Typed S t) (hK : KeyCons (β := β) σ t)
     (hR : RefsLegal (β := β) S t σ) (hc : Coherent σ) {v : β} (hv : BranchTerm.semA σ t = .value v) :
     ∀ (n : Nat) (b : Branch), DInv (β := β) S t σ b →
       (univ σ (fun r => sizeOf (σ (.prog r))) (DemandBound.roots (β := β) t)).length +
         (DemandBound.posts (β := β) σ t).length ≤ b.map.length + b.log.length + n →
-      ∃ d b' a, JPath S t σ b d b' ∧ BranchTerm.bprobe b' t = .value a
+      ∃ d b' a, JPath S t σ b d b' ∧ BranchProbe.bprobe b' t = .value a
   := by
   intro n
   induction n with
@@ -902,7 +900,7 @@ theorem derive_aux (hG : Completes.Good t) (ht : TermTyping.Typed S t) (hK : Key
 
 /-- **C1, E9 with legality** (step S5): as `derivation_of_semA`, with the reference premise
 weakened to legality at the posting branch (A2). -/
-theorem derivation_of_semA_legal (hG : Completes.Good t) (ht : TermTyping.Typed S t)
+theorem derivation_of_semA_legal (hG : Simulates.Good [] t) (ht : TermTyping.Typed S t)
     (hK : KeyCons (β := β) σ t) (hR : RefsLegal (β := β) S t σ) (hc : Coherent σ)
     (hw : WellTypedValuation S σ) {v : β} (hv : BranchTerm.semA σ t = .value v) :
     ∃ d b a, JDerivation S t σ d b a ∧ Instance σ a v := by
@@ -917,7 +915,7 @@ theorem derivation_of_semA_legal (hG : Completes.Good t) (ht : TermTyping.Typed 
 whose joint meaning under a coherent, well-typed `σ` is `v`, key-consistent and with root
 references on its σ-path, has a finite joint derivation under `σ` whose value has `v` as an
 instance. The valuation and the path come from the source side: no search is used (T9). -/
-theorem derivation_of_semA (hG : Completes.Good t) (ht : TermTyping.Typed S t)
+theorem derivation_of_semA (hG : Simulates.Good [] t) (ht : TermTyping.Typed S t)
     (hK : KeyCons (β := β) σ t) (hR : RootRefs (β := β) S σ t) (hc : Coherent σ)
     (hw : WellTypedValuation S σ) {v : β} (hv : BranchTerm.semA σ t = .value v) :
     ∃ d b a, JDerivation S t σ d b a ∧ Instance σ a v :=

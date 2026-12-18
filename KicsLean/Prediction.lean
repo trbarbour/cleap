@@ -28,7 +28,7 @@ open Linear
 
 section Edges
 
-variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β] [Completes α β]
+variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Simulates α β]
   [TermTyping α β] [BranchTerm α β] (S : TypingCtx) (t : α) (σ : Valuation) (pol : FeePolicy)
 
 /-- **A joint path with its edges**: as `JPath`, and each step records `k`, a bound on the node's
@@ -36,8 +36,8 @@ children, and `c`, a bound on what the policy may take from the child. -/
 inductive JEdges : Branch → List (Nat × Nat) → Branch → Prop
   | nil {b : Branch} : b.Valid S → b.Holds S σ → JEdges b [] b
   | step {b b₁ b' : Branch} {k c : Nat} {es : List (Nat × Nat)} : b.Valid S → b.Holds S σ →
-      b₁ ∈ bchildren S b (BranchTerm.bprobe b t) →
-      (bchildren S b (BranchTerm.bprobe b t)).length ≤ k → (∀ s, fee pol b₁ s ≤ c) →
+      b₁ ∈ bchildren S b (BranchProbe.bprobe b t) →
+      (bchildren S b (BranchProbe.bprobe b t)).length ≤ k → (∀ s, fee pol b₁ s ≤ c) →
       JEdges b₁ es b' → JEdges b ((k, c) :: es) b'
 
 variable {S t σ pol}
@@ -83,7 +83,7 @@ end Edges
 
 section Keep
 
-variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β] [Completes α β]
+variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Simulates α β]
   [TermTyping α β] [BranchTerm α β] (S : TypingCtx) (solver : List Atom → Verdict) (pol : FeePolicy)
   (t : α) {σ : Valuation}
 
@@ -115,7 +115,7 @@ theorem JEdges.toEdgePath {root : Branch × Nat} :
   | nil _ _ => exact fun i c hm => ⟨c, hm, .nil⟩
   | @step b b₁ b' k c es _ _ hc hk hf hj ih =>
     intro i c₀ hm
-    obtain ⟨c₁, hc₁⟩ := prune_keep S solver pol _ (split c₀ (bchildren S b (BranchTerm.bprobe b t)).length)
+    obtain ⟨c₁, hc₁⟩ := prune_keep S solver pol _ (split c₀ (bchildren S b (BranchProbe.bprobe b t)).length)
       (by rw [split_length]; exact Nat.le_refl _) b₁ hc
       (refute_false_of_holds S solver hj.valid_start hj.holds_start)
     have hm₁ : (b₁, c₁) ∈ glevels (keptP S solver pol t) root (i + 1) :=
@@ -132,7 +132,7 @@ theorem grecAll_answers_monoP : ∀ (L : List (Branch × Nat)) (r : PResult α)
   | n :: L, r, _, hx => grecAll_answers_monoP L _ (pvisit_answers_mono S solver pol t n r hx)
 
 theorem grecAll_answersP : ∀ (L : List (Branch × Nat)) (r : PResult α) {n : Branch × Nat} {v : α},
-    n ∈ L → BranchTerm.bprobe n.1 t = .value v →
+    n ∈ L → BranchProbe.bprobe n.1 t = .value v →
     (⟨v, n.1⟩, n.2) ∈ (grecAll (pvisit S solver pol t) L r).answers
   | [], _, _, _, h, _ => by cases h
   | m :: L, r, n, v, hn, hv => by
@@ -155,7 +155,7 @@ theorem gbfs_answers_monoP (k : Nat) (F B : List (Branch × Nat)) (r : PResult �
 `reqBack es L` and node budget at least `width A es.length`, with leaf credit at least `L`, for
 any fee policy and any solver. The hypotheses mention the derivation only, not the pruned tree. -/
 theorem predicted_delivery {A : Nat} (hA : BBranching S t A) {es : List (Nat × Nat)} {b : Branch}
-    {v : α} (hJ : JEdges S t σ pol Branch.root es b) (hv : BranchTerm.bprobe b t = .value v)
+    {v : α} (hJ : JEdges S t σ pol Branch.root es b) (hv : BranchProbe.bprobe b t = .value v)
     {L credit budget : Nat} (hL : reqBack es L ≤ credit) (hb : width A es.length ≤ budget) :
     ∃ k, (⟨v, b⟩, k) ∈ (pbfs S solver pol t credit budget).answers ∧ L ≤ k := by
   have hch : ∀ n r, (pvisit S solver pol t n r).1 = keptP S solver pol t n := fun _ _ => rfl

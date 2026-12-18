@@ -32,21 +32,21 @@ open Cleap.Tests.ExactStore (combSolver)
 theorem sib_edges {σ : Valuation} (hH : leafB.Holds ctx6 σ) :
     JEdges ctx6 sib σ (5 : FeePolicy) Branch.root [(2, 0), (1, 5)] leafB := by
   have hv0 := Branch.valid_root ctx6
-  have hm₁ : midB ∈ bchildren ctx6 Branch.root (BranchTerm.bprobe Branch.root sib) := by
+  have hm₁ : midB ∈ bchildren ctx6 Branch.root (BranchProbe.bprobe Branch.root sib) := by
     show midB ∈ bchildren ctx6 Branch.root (KicsLean.N.L.bprobe Branch.root sib)
     rw [root_kids]; simp
   have hv₁ := bchildren_valid (β := Nat) sib_good sib_typed hv0 midB hm₁
-  have hm₂ : leafB ∈ bchildren ctx6 midB (BranchTerm.bprobe midB sib) := mem_of_view mid_kids
+  have hm₂ : leafB ∈ bchildren ctx6 midB (BranchProbe.bprobe midB sib) := mem_of_view mid_kids
   have hv₂ := bchildren_valid (β := Nat) sib_good sib_typed hv₁ leafB hm₂
   have h₀ : Branch.root.Holds ctx6 σ :=
     { coherent := hH.coherent, wellTyped := hH.wellTyped, sat := (fun _ h => nomatch h),
       atoms := AtomLog.true_nil σ }
   have h₁ : midB.Holds ctx6 σ :=
     { coherent := hH.coherent, wellTyped := hH.wellTyped, sat := hH.sat, atoms := AtomLog.true_nil σ }
-  have hk₀ : (bchildren ctx6 Branch.root (BranchTerm.bprobe Branch.root sib)).length ≤ 2 := by
+  have hk₀ : (bchildren ctx6 Branch.root (BranchProbe.bprobe Branch.root sib)).length ≤ 2 := by
     show (bchildren ctx6 Branch.root (KicsLean.N.L.bprobe Branch.root sib)).length ≤ 2
     rw [root_kids]; decide
-  have hk₁ : (bchildren ctx6 midB (BranchTerm.bprobe midB sib)).length ≤ 1 := by
+  have hk₁ : (bchildren ctx6 midB (BranchProbe.bprobe midB sib)).length ≤ 1 := by
     have := congrArg List.length mid_kids
     simp only [List.length_map, List.length_cons, List.length_nil] at this
     show (bchildren ctx6 midB (KicsLean.N.L.bprobe midB sib)).length ≤ 1

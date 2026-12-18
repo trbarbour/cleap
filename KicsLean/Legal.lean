@@ -649,11 +649,10 @@ theorem bind_rule_sound {D D' : DecisionMap} (hD : D.WellScoped) (hD' : D'.WellS
 /-- **The probe of a legal term** (step S5.1, C2; S7): the per-type part of the bridge from
 legality to `RefsLegal`. At a branch whose map decides the scope, every post or clash passes
 `refsOK`. -/
-class LegalProbe (α : Type) {β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β]
-    [Completes α β] [TermTyping α β] [BranchTerm α β] [LegalShape α] : Prop where
+class LegalProbe (α : Type) {β : Type} [NonDet α] [Normalize α] [Semantics α β] [Simulates α β] [TermTyping α β] [BranchTerm α β] [LegalShape α] : Prop where
   probe : ∀ {S : TypingCtx} {Γ : Scope} {t : α} {b : Branch}, LegalS S Γ t →
     ScopeIn b.map Γ → ∀ {g : ID} {a : LinAtom},
-      (BranchTerm.bprobe b t = .post g a ∨ BranchTerm.bprobe b t = .clash g a) →
+      (BranchProbe.bprobe b t = .post g a ∨ BranchProbe.bprobe b t = .clash g a) →
         a.refsOK S b.map = true
 
 instance : LegalProbe N.L (β := Nat) := ⟨fun hL hΓ _ _ h => N.L.Legal.probe hL hΓ h⟩
@@ -662,11 +661,10 @@ instance : LegalProbe Bool.L (β := Bool) := ⟨fun hL hΓ _ _ h => Bool.L.Legal
 
 /-- **Transport** to a lifted type whose branch probe is the reference's, mapped, and whose
 legality gives the reference's of the image. -/
-theorem LegalProbe.ofRef {α ρ β β' : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β]
-    [Completes α β] [TermTyping α β] [BranchTerm α β] [LegalShape α] [NonDet ρ] [Normalize ρ]
-    [Semantics ρ β'] [Agrees ρ β'] [Completes ρ β'] [TermTyping ρ β'] [BranchTerm ρ β']
+theorem LegalProbe.ofRef {α ρ β β' : Type} [NonDet α] [Normalize α] [Semantics α β] [Simulates α β] [TermTyping α β] [BranchTerm α β] [LegalShape α] [NonDet ρ] [Normalize ρ]
+    [Semantics ρ β'] [Simulates ρ β'] [TermTyping ρ β'] [BranchTerm ρ β']
     [LegalShape ρ] [LegalProbe ρ (β := β')] (toRef : α → ρ) (ofRef : ρ → α)
-    (hb : ∀ (b : Branch) (t : α), BranchTerm.bprobe b t = (BranchTerm.bprobe b (toRef t)).map ofRef)
+    (hb : ∀ (b : Branch) (t : α), BranchProbe.bprobe b t = (BranchProbe.bprobe b (toRef t)).map ofRef)
     (hlg : ∀ {S : TypingCtx} {Γ : Scope} {t : α}, LegalS S Γ t → LegalS S Γ (toRef t)) :
     LegalProbe α (β := β) where
   probe hL hΓ _ _ h := by
