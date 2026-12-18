@@ -4,9 +4,11 @@
 
 ## Goal and scope
 
-**Start this step when steps B6, V7 and P6 have merged.** It moves modules they edit. The repair in PR 153 is the reason: two parallel moves left `main` not building for a short time.
+**Steps B6, V7 and P6 have merged, so this step starts now** (revised on 18 December after `doc/REVIEW-P7-S8-V7-P6.md`). It moves modules, and the repair in PR 153 shows what parallel moves cost. The steps that run beside it are written to stay clear: `doc/TASK-S9.md` and `doc/TASK-P8.md` work under `KicsLean/` and `Cleap/Std/`, and `doc/TASK-P9.md` and `doc/TASK-V8.md` add new modules only. **Don't move or split anything under `KicsLean/` or `Cleap/Std/` in this step.** `doc/TASK-B7.md` starts when this step has merged.
 
 Step V5's fresh client imports `Cleap.Meta.PairGen` and nothing else, and with it come fifteen modules that define closed queries, and four registrations (`Cleap/Bridge/PairRouteClient.lean` pins the list). The edges responsible, from REPORT-V5 F1: `PairComplete → AtomPaired → Tests.AtomSurface`, `PairRecGen → V2Regressions`, and `PairLetF → PairChecked → CheckedPaired`. The generator's closure also holds twelve modules of the test tree.
+
+Two more things belong to the same boundary, from steps P7 and B6. The lifted bits are derived twice, so the two families of tests can't be imported together ("environment already contains `Bool.L.recOn`", REPORT-P7 F8), and the audit of generated code is pinned in two halves. And step V5's and step V7's clients have never been checked in one environment.
 
 The cost is more than build time. A client can benefit by accident from an instance or a registration that an example brought into scope, and a claim's evidence then depends on what happened to be imported.
 
@@ -32,6 +34,8 @@ Where the design and this brief disagree, follow this brief and record the disag
 | H4 | A lemma an example proved that the library needs | Moves to the library if its statement mentions no query. If it mentions one, the library's use of it is the fault: restate it without the query, or report it. |
 | H5 | Functions the rules mention | A library function a rule's statement names (the addition the tests share, for one) moves with its lift and reference form. A function only examples call stays with them. |
 | H6 | The measure | The ratchet of `PairRouteClient.lean`: modules in the generator's closure that define a closed query, and registrations in scope. Target: none and none. And no module of the test tree in the closure. |
+| H8 | One derivation of the lifted bits | The second derivation goes: one owner, as for products (D42). Every module that had its own imports the owner's. Declarations of the removed derivation that tests name keep working through the owner's, or the tests are re-pointed; list which. |
+| H9 | Status notes | Where a module's introduction or a report's pinned text says a registration is refused and it is now accepted (`Cleap/Bridge/PairSourceGen.lean` for the pair encoding), correct the note in the module. Reports aren't edited. |
 | H7 | Order of the moves | From the bottom of the import graph up, one edge of F1 at a time, with the whole tree built after each. |
 
 ## Tests
@@ -42,6 +46,8 @@ Where the design and this brief disagree, follow this brief and record the disag
 | C2 | The generator's closure | No module under `Cleap/Tests/`, and none that defines a closed query |
 | C3 | Step V5's client and step V7's client, each in a module that imports the library only | The same generated theorems, with the same types as before the step |
 | C4 | The same clients with unrelated examples imported beside them | Claim types, the instances selected and the axiom profiles equal to C3's |
+| C7 | One module that imports both families of tests and both clients | Builds; one audit of generated code over all of it, pinned once |
+| C8 | A second `deriving Lifted` for the bits anywhere | Refused by the owner check, naming the owner |
 | C5 | Every pinned record, audit count and axiom list in the tree | Unchanged, or each change listed with its cause |
 | C6 | The owner check and the migration list | Updated for the moved modules |
 
@@ -49,7 +55,7 @@ Where the design and this brief disagree, follow this brief and record the disag
 
 - [ ] Every check of `doc/CHECKS.md` passes; axioms pinned; the audit re-pinned.
 - [ ] E3.0: the closure pinned. E3.1 and E3.2: the three edges of F1 removed. E3.3: C1, C2.
-- [ ] E3.4: C3 to C6.
+- [ ] E3.4: C3 to C8.
 - [ ] No statement changed; no declaration renamed.
 - [ ] `doc/TRACE.md` gains section 79. `doc/reports/REPORT-E3.md` is added.
 

@@ -1553,3 +1553,46 @@ Complete (S8.0 to S8.5); `doc/reports/REPORT-S8.md`. Beside the search: two new 
 | S8.4 (Z8, X8): a dead parent has no live field; X8 vacuous without sums | Q27, Q21 | `LiveT.parent`, `typeCodeOf_prod_parent`; `S8.z8` |
 | S8.5 (X7): a pair-valued operand refused, with its message | Q27 | `S8.refusalT`, `S8.s85` |
 | The new modules on the migration list; axioms pinned | L13, A1 V6 | `scripts/check-classical.sh`; `#print axioms` pins in both modules |
+
+## 80. Design round after steps B6, V7, P6, P7 and S8 (`doc/REVIEW-P7-S8-V7-P6.md`) → planned verification
+
+The parts now agree on what a successful answer means; the remaining risk is in how they compose. This round keeps the architecture and sets the next integration target as a constrained pair returned by the running search. It records two obligations that come before extending the generators: field laws under a non-empty scope (Q24), and a discovery proof that survives opening a pair at a post (Q27). It also records the plan for allocation in recursive steps (Q25), the product encoding's fourth law and the decoder by binder name (D32), one valuation for every typed value at a witnessed leaf (D36), schedule evidence and its transfer (L19), names at a schedule (D41), and ownership where instances are selected (D42). Step E3 is not done yet; its brief is revised and it starts now.
+
+Two claims of the review were run on Lean 4.25.0 at `e82cb18` before they entered the design.
+
+- **Opening a pair at a post breaks the derivation's invariant.** For a number term that posts `p.0 ≥ 1` on an unused pair root and returns zero, `N.L.roots` is empty, and `RootsIn` fails for the map after the opening (`roots_nil`, `not_rootsIn`; `doc/TASK-S9.md`, Z1).
+- **Gluing doesn't detect sharing.** `Glue` holds between a field and itself whenever its value is determined, whatever it reads (`glue_const`, no axioms; `doc/TASK-P9.md`, G1).
+
+Confirmed by reading: `erase_good` and `realize_good` are stated at the empty scope only; a claim at another schedule is named by the schedule's last component; `GoodAtEveryFuel` is stated with the untyped goodness; the note in `Cleap/Bridge/PairSourceGen.lean` still says the pair encoding is refused, and it registers. Not run: the argument about keeping one valuation when fuel is raised (step P9, J1), the reordered proof of the rule for a recursive scrutinee (step V8, L1), and the counterexample to transfer of leaf progress by credit alone (step B7, H3; `unknownSched_no_leaf` on `main` is the same solver). The library builds here; the generator's module does not, until step E3. Sections 81 to 85 are reserved for steps S9, P8, P9, V8 and B7; 79 stays reserved for E3.
+
+| Decision or question | Requirements | Evidence today | Planned |
+| --- | --- | --- | --- |
+| D32, D42 The library boundary | L13, L16, L22 | Fifteen modules and four registrations in a client's closure; the lifted bits derived twice | E3 (revised): one derivation; both client families in one environment; one audit |
+| Q27 The transition at a post | L17, L19 | `open_one` beside the search; the invariant fails after an opening (run here) | S9.1: one operation that prepares a post; S9.2: the enlarged universe; S9.3: the switch; S9.4: a scalar term with projections, nested and aliased |
+| Q24 Field laws at every scope | L14, L16 | Stated at the empty scope (read) | P8.1, P8.3: the stronger laws; a pair built below a choice |
+| Q24, Q27 A constrained pair through the search | L14, L17 | A valuation at a checked leaf (S8); typed source theorems (P7); neither through the stream | P8.2, P8.4, P8.5: the product's branch operations; `(x, x)` under `x ≥ 1`; alias; contradiction |
+| D41 Three statements for a pair | L15, L17 | One model at a leaf | P8.6: source soundness and coverage each on its own |
+| Q24 A source rule with shared and private parts | L15, L17 | Two lemmas and one direct proof (P7); `glue_const` (run here) | P9.1 to P9.3: locality over read sets, merging by roots, the environment rule |
+| Q24 Rules above a pair | L15 | The target assumed to be a pair at every fuel | P9.4: a choice between pairs, a guarded pair, a pair cut by fuel |
+| Q25 Support indexed by fuel, stable identity | L8, L15 | Refused by name (V7); an argument, not run | V8.1: the reordered proof of the present rule; V8.2 to V8.4: the indexed rule, a swap counterexample, one allocating recursion by hand |
+| D34 A telescope of fixed parameters | L16 | At most one | V8.5, optional |
+| D41 Names at a schedule | L22 | The last component (read) | B7.1 |
+| L19 A proof that a program posts no atom; transfer of schedule evidence | L19, L24 | One hand line; two facts per schedule | B7.2, B7.3 |
+| Q24 Goodness on the split interface | L16 | Stated with the untyped goodness; delayed application (read) | B7.4 |
+| D32 A statement read by binder name | L22 | By position, through one function | B7.5 |
+| D42 Ownership where instances are selected | L16 | A second derivation refused | B7.6 |
+| Q24 The binding search | L14 | 48 theorems still take the untyped class | B7 lists the facts each uses; the migration is later |
+
+### L23 applied to the decisions this round changes
+
+| Decision | Original assumption | What is known now | Outcome |
+| --- | --- | --- | --- |
+| Q27 the switch for projections | Change admission, carry openings in the child, reuse `open_one` (REPORT-S8 §3) | The derivation's invariant on roots fails after one opening (run) | **Revise:** enlarge the fixed universe; one operation prepares a post; scalar result first |
+| Q24 field laws | Goodness kept at the empty scope suffices | A pair below a choice has fields good at an extended scope | **Revise:** laws at every scope for composable fields |
+| Q24 gluing | "The fields don't share" (REPORT-P7 F3) | A property of the answer relation; holds for a field with itself (run) | **Revise:** proved from disjoint read sets as one sufficient condition; the general rule has shared and private parts |
+| Q25 support | One finite set of roots at every fuel | Believed false for an allocating step (REPORT-V7 F4) | **Revise:** indexed by fuel, with identity by source location and invocation path |
+| D34 the halves | Perhaps internal, since no surface query separates them (REPORT-V7 P1) | They answer different client questions | **Retain** both as public requests |
+| D41 names at a schedule | Full name only when the short one is ambiguous (REPORT-B6, proposal 4) | Names would depend on unrelated imports | **Revise:** always the full name, except at the stated schedule |
+| L19 transfer | Evidence transfers along stage-wise domination (REPORT-B6 F4) | True for resources; false for leaf progress with another solver | **Revise:** two transfer rules |
+| D32 reading a statement | Positions kept in one place (step P6) | A change of binders still shifts them | **Revise:** a checked decoder by name |
+| D36 the witnessed leaf | A pair's witness and the store's model are combined | The search already builds one valuation for any typed value | **Retain** the certificate; record the one valuation and its quantifiers |
