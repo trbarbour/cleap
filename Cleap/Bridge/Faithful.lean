@@ -23,8 +23,17 @@ against `β`'s declared constructors), and `#logic_encoding β` reports it.
 Instances: `Bit` (step S2's two-constant type) as `bit`, in `Cleap.Bridge.Capability`, and the
 Peano numbers of the tests, `Cleap.Tests.N`, as `nat`, in `Cleap.Bridge.OpenPaired`. (The two
 cannot share a module: both `Cleap.Bridge.Target` and `Cleap.Tests.Basic` derive `Lifted` for
-`Prod`.) This module imports only the source layer. Pairs are not query results in this slice, so `Ctors β (pair a b)`
-is empty and no instance for a pair type exists.
+`Prod`.) This module imports only the source layer.
+
+**Pairs** (step P7, M1; Fable's ruling, `doc/reports/REPORT-P7.md` F1). A pair type has one
+encoding, the generic instance `instFaithfulProd` of `Cleap.Bridge.FaithfulProd`, built from its
+fields' instances. `Ctors β a : Type` names only `β`, so its pair case can't name the pair
+constructor over the field types (a Σ over types would move the class to `Type 1`). It lists the
+**field reads** instead, `f : β → Val a` and `g : β → Val b`, and `Preserves` says the encoding
+of a pair is the source pair of its reads. As for `bit` and `nat`, the law is checked relative
+to `ctors`, and has content only with registration checking `ctors`: for a pair, that the reads
+are the fields' registered encodings after the projections. Before step P7 the pair case was
+`Empty`, so no instance for a pair type could exist.
 -/
 
 namespace Cleap.Bridge
@@ -36,14 +45,14 @@ constants of a `bit` type in declaration order; the zero and the successor of a 
 def Ctors (β : Type) : Ty → Type
   | .bit => β × β
   | .nat => β × (β → β)
-  | .pair _ _ => Empty
+  | .pair a b => (β → Val a) × (β → Val b)
 
 /-- Law 4: `enc` sends each listed constructor to the source constructor of the same
 meaning. -/
 def Preserves {β : Type} : (a : Ty) → Ctors β a → (β → Val a) → Prop
   | .bit, (c₀, c₁), enc => enc c₀ = .zero ∧ enc c₁ = .one
   | .nat, (z, s), enc => enc z = .nzero ∧ ∀ n, enc (s n) = .succ (enc n)
-  | .pair _ _, e, _ => nomatch e
+  | .pair _ _, (f, g), enc => ∀ p, enc p = .pair (f p) (g p)
 
 /-- **G2.** A faithful encoding of the result type `β` as the source type `a`. -/
 class Faithful (β : Type) (a : outParam Ty) where
