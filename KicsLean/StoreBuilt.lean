@@ -428,7 +428,159 @@ theorem run_stream_stop_valid (closer : List Atom → Option Comb) (slice : Nat)
   obtain ⟨E, hE⟩ := Linear.exactStore_of_valid (JPath.valid_end S hD.1)
   exact run_stream_stop S closer slice P hG ht hA hD hne hE (hD.1.holds_end.storeModel hE)
 
+/-! ## T11: the empty log (S4 Q3)
+
+A leaf whose log is empty is labelled `witnessed []` without the solver, the store or a model
+(`leafLabel`'s first case). So a derivation ending at such a leaf is covered in every round whose
+node budget reaches `width A d`, at any credit and with any solver; with the non-empty case
+(`run_witnessed_valid`) that drops the log premise (`run_witnessed_any`). -/
+
+omit [ApproxOrder α] [LawfulBProbe α] in
+/-- **T11, one round.** -/
+theorem witnessed_of_derivation_empty (solver : List Atom → Verdict) (slice : Nat) {t : α}
+    {σ : Valuation} {A d : Nat} (hA : BBranching S t A) {b : Branch} {v : α}
+    (hD : JDerivation S t σ d b v) (he : b.log.isEmpty = true) (credit : Nat) {budget : Nat}
+    (hb : width A d ≤ budget) :
+    ⟨⟨v, b⟩, .witnessed []⟩ ∈ (searchP S solver credit slice t budget).candidates ∧ b.Holds S σ := by
+  obtain ⟨k, _, hx, _, _⟩ := local_discovery S solver slice t hA hD credit hb
+  refine ⟨mem_searchP_of solver slice hx ?_, hD.1.holds_end⟩
+  unfold leafLabel
+  rw [if_pos he]
+
+/-- **T11, the run** (E12's statement for a plain alternative): from the stage where the fuel
+reaches the derivation's and the node budget its width, every round has the leaf witnessed by the
+empty model. -/
+theorem run_witnessed_empty (closer : List Atom → Option Comb) (slice : Nat) (P : Refining α)
+    {n : Nat} {σ : Valuation} {A d : Nat} (hA : ∀ m, n ≤ m → BBranching S (P.run m Supply.root) A)
+    {b : Branch} {v : α} (hD : JDerivation S (P.run n Supply.root) σ d b v)
+    (he : b.log.isEmpty = true) :
+    ∃ J, ∀ j, J ≤ j → ⟨⟨v, b⟩, .witnessed []⟩ ∈
+      (roundI S slice (refSchedule closer) P.run j).candidates ∧ b.Holds S σ := by
+  refine ⟨n + width A d, fun j hj => ?_⟩
+  have hlt := lt_two_pow_self' j
+  have hle : n ≤ 2 ^ j := by omega
+  exact witnessed_of_derivation_empty S (refSolverC closer j) slice (hA _ hle) (hD.refine S P hle)
+    he (2 ^ j) (show width A d ≤ 2 ^ j by omega)
+
+/-- **E10's run step**, with no premise on the log: a derivation is covered by a witnessed
+candidate in every round from some stage on, whether its leaf's log is empty (T11) or not (E4). -/
+theorem run_witnessed_any (closer : List Atom → Option Comb) (slice : Nat) (P : Refining α)
+    {n : Nat} {σ : Valuation} {A d : Nat} (hA : ∀ m, n ≤ m → BBranching S (P.run m Supply.root) A)
+    {b : Branch} {v : α} (hD : JDerivation S (P.run n Supply.root) σ d b v) :
+    ∃ J, ∀ j, J ≤ j → ∃ m, ⟨⟨v, b⟩, .witnessed m⟩ ∈
+      (roundI S slice (refSchedule closer) P.run j).candidates ∧ b.Holds S σ := by
+  cases he : b.log.isEmpty with
+  | false => exact run_witnessed_valid S closer slice P hA hD he
+  | true =>
+    obtain ⟨J, hJ⟩ := run_witnessed_empty S closer slice P hA hD he
+    exact ⟨J, fun j hj => ⟨[], hJ j hj⟩⟩
+
+/-- **N4 with no premise on the log.** -/
+theorem run_stream_any (closer : List Atom → Option Comb) (slice : Nat) (P : Refining α)
+    {n : Nat} {σ : Valuation} {A d : Nat} (hA : ∀ m, n ≤ m → BBranching S (P.run m Supply.root) A)
+    {b : Branch} {v : α} (hD : JDerivation S (P.run n Supply.root) σ d b v) :
+    ∃ J, ∀ k j, J ≤ j → j ≤ k → ∃ m, (j, 2 ^ j, ⟨⟨v, b⟩, .witnessed m⟩) ∈
+      (searchIStages S slice (refSchedule closer) false P.run (List.range (k + 1))
+        IRounds.start).witnesses ∧ b.Holds S σ := by
+  obtain ⟨J, hJ⟩ := run_witnessed_any S closer slice P hA hD
+  refine ⟨J, fun k j hj hk => ?_⟩
+  obtain ⟨m, hm, hH⟩ := hJ j hj
+  exact ⟨m, searchIStages_of_round S slice (refSchedule closer) P.run _ _
+    (List.mem_range.mpr (Nat.lt_succ_of_le hk)) hm rfl, hH⟩
+
+/-- **N5 with no premise on the log** (E11's run step): as `run_stream_stop_valid`, the leaf's log
+empty or not. -/
+theorem run_stream_stop_any (closer : List Atom → Option Comb) (slice : Nat) (P : Refining α)
+    (hG : ∀ n, Completes.Good (P.run n Supply.root))
+    (ht : ∀ n, TermTyping.Typed S (P.run n Supply.root)) {n : Nat}
+    {σ : Valuation} {A d : Nat} (hA : ∀ m, n ≤ m → BBranching S (P.run m Supply.root) A)
+    {b : Branch} {v : α} (hD : JDerivation S (P.run n Supply.root) σ d b v) :
+    ∃ J, ∀ k, J ≤ k →
+      let R := searchIStages S slice (refSchedule closer) true P.run (List.range (k + 1))
+        IRounds.start
+      (∃ j m, J ≤ j ∧ j ≤ k ∧ (j, 2 ^ j, ⟨⟨v, b⟩, .witnessed m⟩) ∈ R.witnesses) ∨
+      (R.last.exhaustive = true ∧ ∀ w : β, Instance σ v w →
+        ∃ c ∈ R.last.candidates, c.answer.branch.Holds S σ ∧ Instance σ c.answer.value w ∧
+          ∃ m, c.label = .witnessed m) := by
+  obtain ⟨J, hJ⟩ := run_witnessed_any S closer slice P hA hD
+  refine ⟨J, fun k hk => ?_⟩
+  obtain ⟨m, hm, -⟩ := hJ J (Nat.le_refl _)
+  rcases searchIStages_of_round_stop S slice (refSchedule closer) P.run (List.range (k + 1))
+      IRounds.start (List.mem_range.mpr (Nat.lt_succ_of_le hk)) hm rfl with h | hx
+  · exact .inl ⟨J, m, Nat.le_refl _, hk, h⟩
+  · refine .inr ⟨hx, fun w hI => ?_⟩
+    obtain ⟨j₀, -, hl⟩ := searchIStages_last S slice (refSchedule closer) true P.run
+      (List.range (k + 1)) IRounds.start (List.ne_nil_of_mem (List.mem_range.mpr (Nat.zero_lt_succ k)))
+    have hx' := hx
+    rw [hl] at hx' ⊢
+    let M := max n (2 ^ j₀)
+    have hD' := hD.refine S P (Nat.le_max_left n (2 ^ j₀))
+    have hH := hD'.1.holds_end
+    have hV := JPath.valid_end S hD'.1
+    have hsol : BranchTerm.semA σ (P.run M Supply.root) = .value w :=
+      branch_sound (hG M) hV hD'.2 hH hI
+    have hxe := hx'
+    simp only [roundI, refSchedule, PSearchResult.exhaustive, Flags.exhaustive, Bool.and_eq_true,
+      Bool.not_eq_true', List.isEmpty_iff] at hxe
+    obtain ⟨⟨⟨hnc, hbc⟩, _⟩, href⟩ := hxe
+    obtain ⟨c, hc, hcH, hcI⟩ := searchP_covers_later S (refSolverC closer j₀) slice P
+      (Nat.le_max_right n (2 ^ j₀)) (2 ^ j₀) (2 ^ j₀) (hG M) (ht M) hnc hbc href hH.coherent
+      hH.wellTyped hsol
+    exact ⟨c, hc, hcH, hcI, searchP_exhaustive hx' c hc⟩
+
 end Run
+
+/-! ## E13: the certificate for a stream entry (S4 Q4) -/
+
+section Cert
+
+variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β] [Completes α β]
+  [TermTyping α β] [BranchTerm α β] (S : TypingCtx)
+
+/-- A witnessed leaf with an empty log carries the empty model. -/
+theorem witnessed_empty_model {solver : List Atom → Verdict} {credit : Nat} {b : Branch}
+    {m : List Int} (hlab : leafLabel S solver credit b = some (.witnessed m))
+    (he : b.log.isEmpty = true) : m = [] := by
+  unfold leafLabel at hlab
+  rw [if_pos he] at hlab
+  cases hlab; rfl
+
+/-- **E13.** Every entry `(j, n, c)` of the witness stream of a good, typed program, labelled
+`witnessed m`: **one** valuation holds for the candidate's branch, gives its value an instance
+`v` that is the program's joint meaning at fuel `n`, and certifies `m` on the log's columns
+(`ModelCert`). The non-empty log through `searchP_witnessed_model`; the empty log directly, with
+`m = []` and no column to certify. -/
+theorem searchIStages_cert (slice : Nat) (sch : ISchedule) (stop : Bool) (P : Program α)
+    (hG : ∀ n, Completes.Good (P n Supply.root)) (ht : ∀ n, TermTyping.Typed S (P n Supply.root))
+    (js : List Nat) {j n : Nat} {c : Candidate α} {m : List Int}
+    (h : (j, n, c) ∈ (searchIStages S slice sch stop P js IRounds.start).witnesses)
+    (hl : c.label = .witnessed m) :
+    ∃ (σ : Valuation) (v : β), c.answer.branch.Holds S σ ∧ Instance σ c.answer.value v ∧
+      BranchTerm.semA σ (P n Supply.root) = .value v ∧ ModelCert σ c.answer.branch.log.cols m ∧
+      (c.answer.branch.log.isEmpty = true → m = []) := by
+  rcases searchIStages_witness S slice sch stop P js IRounds.start h with h | ⟨_, hf, hc, _⟩
+  · cases h
+  · subst hf
+    obtain ⟨k, _, hlab⟩ := mem_searchP hc
+    rw [hl] at hlab
+    cases he : c.answer.branch.log.isEmpty with
+    | false =>
+      obtain ⟨σ, v, hH, hI, hM⟩ := searchP_witnessed_model _ (hG _) (ht _) hc hl he
+      exact ⟨σ, v, hH, hI, searchP_sound _ (hG _) (ht _) hc hH hI, hM, fun h => nomatch h⟩
+    | true =>
+      have hm := witnessed_empty_model S hlab he
+      subst hm
+      obtain ⟨σ, v, hH, hI⟩ := searchP_witnessed _ (hG _) (ht _) hc hl
+      have hnil : c.answer.branch.log.cols = [] := by
+        cases hc' : c.answer.branch.log with
+        | nil => rfl
+        | cons _ _ => rw [hc'] at he; cases he
+      refine ⟨σ, v, hH, hI, searchP_sound _ (hG _) (ht _) hc hH hI, ?_, fun _ => rfl⟩
+      rw [hnil]
+      unfold ModelCert NatAt
+      exact And.intro (fun _ h => nomatch h) (fun _ h => absurd h (Nat.not_lt_zero _))
+
+end Cert
 
 /-! ## Axioms (pinned) -/
 
@@ -442,5 +594,13 @@ end Run
 #guard_msgs in #print axioms run_stream_valid
 /-- info: 'KicsLean.run_stream_stop_valid' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms run_stream_stop_valid
+/-- info: 'KicsLean.run_witnessed_any' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms run_witnessed_any
+/-- info: 'KicsLean.run_stream_any' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms run_stream_any
+/-- info: 'KicsLean.run_stream_stop_any' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms run_stream_stop_any
+/-- info: 'KicsLean.searchIStages_cert' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms searchIStages_cert
 
 end KicsLean
