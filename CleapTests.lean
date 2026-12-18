@@ -35,6 +35,8 @@ import Cleap.Tests.LocalDiscovery
 import Cleap.Tests.IndexedRounds
 import Cleap.Tests.RunTheorem
 import Cleap.Tests.RunGenerated
+import Cleap.Tests.StoreBuilt
+import Cleap.Tests.AltBound
 import Cleap.Tests.DeliveryPolicy
 import Cleap.Tests.Prediction
 import Cleap.Tests.Counters

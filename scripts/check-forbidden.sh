@@ -22,6 +22,7 @@ exempt=(
   'Experiments/Meta/LiftType.lean'
   'Experiments/Meta/Audit.lean'
   'Cleap/Meta/Admissible.lean'
+  'Cleap/Meta/Alts.lean'
   'Cleap/Meta/Audit.lean'
   'Cleap/Meta/CaseTree.lean'
   'Cleap/Meta/Connect.lean'

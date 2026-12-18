@@ -1,5 +1,7 @@
 import Cleap.Tests.Fairness
 import KicsLean.IndexedRounds
+import KicsLean.StoreBuilt
+import KicsLean.ScopedRepair
 
 /-!
 # The run theorem on a generated query (step U1, Z7)
@@ -8,17 +10,18 @@ doc/TASK-U1.md Z7. `z7` is a `@[logic]` query: a recursive sibling that narrows 
 forever (`never x`, from step F1) beside the shallow joint solution `2y = 8`, whose model `y = 4`
 lies outside the first boxes.
 
-What N3 (`run_witnessed`) asks, and where it comes from here:
+What N3 (`run_witnessed`) asks, and where it comes from here (step S4 discharged the rest):
 
 | Hypothesis | Source |
 | --- | --- |
 | `Refining` | generated: `z7.R` |
 | goodness at fuel 0 (for the derivation's validity) | generated: `z7.good` |
-| typing at fuel 0 (likewise) | **by hand**: `z7_typed`. `cleap_typed` stops at the atom: its lemma list lacks `linAtom_typed` behind `Bool.L.ofRef`/`toRef` (REPORT-P1 F10) |
-| `LawfulBProbe` of the lifted type (to carry the derivation) | **by hand**: `instLawfulBProbeN`, by transport through `N.L.toRef_mono`; the connection does not emit it |
+| typing at fuel 0 (likewise) | generated: `z7.typed` (S4 A4: `linAtom_typed'` behind the lifted wrapper). `z7_typed` stays as the hand-proved fixture |
+| `LawfulBProbe` of the lifted type (to carry the derivation) | generated: `N.L.instLawfulBProbe`, by transport (S4 A4) |
 | the joint derivation at fuel 0 | by evaluation (`decide +kernel`) and `bchildren_valid` |
-| the exact store and a model | by evaluation |
-| a branching bound common to every fuel | **not discharged**: a hypothesis of `z7_run`. Typing does not bound the arity of a branch site (`CtorOK` allows any arity-0 constructor there), so it needs a syntactic arity invariant of the generated code at every fuel |
+| a holding valuation | by hand: `σ7` (no search is used to obtain it; `exists_holding` is gone) |
+| the exact store and a model | by evaluation (`z7_run`), or from the derivation (`z7_run_valid`, S4 E1–E4) |
+| a branching bound common to every fuel | generated: `z7.bbranching`, from the bound on alternatives `z7.alts` (S4 A3, E5) |
 
 The rounds (`z7_stages`): never exhaustive, the nodes grow with the stage, the witness `[4]` from
 stage 5 on.
@@ -56,11 +59,11 @@ theorem z7_typed : ∀ n, TermTyping.Typed z7.ctx (z7.L n Supply.root) := fun n 
       exact TermTyping.hole_typed (α := Cleap.Tests.N.L) rfl
     · exact KicsLean.N.L.Typed.zero
 
-/-- **Monotone branch probes of the lifted type, by transport** (not emitted by the connection). -/
-instance instLawfulBProbeN : LawfulBProbe Cleap.Tests.N.L := ⟨fun b {t t'} h => by
-  rcases LawfulBProbe.bprobe_approx (α := KicsLean.N.L) (β := Nat) b (N.L.toRef_mono h) with hc | he
-  · left; show (BranchTerm.bprobe b t.toRef).map _ = _; rw [hc]; rfl
-  · right; show (BranchTerm.bprobe b t'.toRef).map _ = (BranchTerm.bprobe b t.toRef).map _; rw [he]⟩
+/-- **E7.** The generator now types `z7` (`z7.typed`, through `linAtom_typed'` behind the lifted
+wrapper) and emits `LawfulBProbe` for the lifted type (`N.L.instLawfulBProbe`, by transport);
+`z7_typed` above stays as the one hand-proved typing fixture. -/
+example : ∀ n, TermTyping.Typed z7.ctx (z7.L n Supply.root) := z7.typed
+example : LawfulBProbe Cleap.Tests.N.L := N.L.instLawfulBProbe
 
 /-! ## The derivation at fuel 0 -/
 
@@ -87,24 +90,30 @@ theorem z7_round : ((searchP z7.ctx (refSolver 4) 100 5 (z7.L 0 Supply.root) 10)
     [(leafB.map, leafB.log, some [4])] := by
   decide +kernel
 
-theorem exists_holding : ∃ σ, leafB.Holds z7.ctx σ := by
-  cases h : (searchP z7.ctx (refSolver 4) 100 5 (z7.L 0 Supply.root) 10).candidates with
-  | nil => have := z7_round; rw [h] at this; cases this
-  | cons c cs =>
-    have hm : c ∈ (searchP z7.ctx (refSolver 4) 100 5 (z7.L 0 Supply.root) 10).candidates := by
-      rw [h]; exact List.mem_cons_self ..
-    have := z7_round
-    rw [h] at this
-    simp only [List.map_cons, List.cons.injEq, Prod.mk.injEq] at this
-    obtain ⟨⟨hmap, hlog, hl⟩, -⟩ := this
-    have hb : c.answer.branch = leafB := by
-      cases hc : c.answer.branch; rw [hc] at hmap hlog; simp only [leafB] at hmap hlog ⊢
-      rw [hmap, hlog]
-    cases hlab : c.label with
-    | unresolved => rw [hlab] at hl; cases hl
-    | witnessed m =>
-      obtain ⟨σ, v, hH, -⟩ := searchP_witnessed (β := N) 10 (z7.good 0) (z7_typed 0) hm hlab
-      exact ⟨σ, hb ▸ hH⟩
+/-- **The witness's valuation, by hand** (T9: no fact of a search is used to obtain it): the
+branch site `[3]` takes its second alternative, `y` (the root `[1]`) is `4`, every other root
+`0`. -/
+def σ7 : Valuation := Valuation.ofRoots fun p =>
+  if p = [1] then .app 1 [.app 1 [.app 1 [.app 1 [.app 0 []]]]]
+  else if p = [3] then .app 1 []
+  else .app 0 []
+
+theorem σ7_wellTyped : WellTypedValuation z7.ctx σ7 :=
+  wellTyped_ofRootsT fun p s h => by
+    simp only [z7.ctx, z7.ctxR] at h
+    repeat (first | (split at h) | cases h)
+    all_goals first
+      | (cases h; done)
+      | (rename_i hr; have hp := congrArg List.reverse hr; rw [List.reverse_reverse] at hp; subst hp
+         first | decide | (cases h; decide) | cases h)
+
+theorem σ7_holds : leafB.Holds z7.ctx σ7 where
+  coherent := Valuation.ofRoots_coherent _
+  wellTyped := σ7_wellTyped
+  sat := (satB_iff _ _).1 (by decide)
+  atoms := fun e he => by
+    simp only [leafB, List.mem_singleton] at he
+    subst he; decide
 
 theorem mem_of_bview {ls : List Branch} {b : Branch} {p : DecisionMap × AtomLog}
     (h : p ∈ bview ls) (hp : p = (b.map, b.log)) : b ∈ ls := by
@@ -118,10 +127,10 @@ theorem z7_derivation {σ : Valuation} (hH : leafB.Holds z7.ctx σ) :
   have hv0 := Branch.valid_root z7.ctx
   have hm₁ : midB ∈ bchildren z7.ctx Branch.root (BranchTerm.bprobe Branch.root (z7.L 0 Supply.root)) :=
     mem_of_bview (by rw [root_kids]; exact List.mem_cons_of_mem _ (List.mem_singleton_self _)) rfl
-  have hv₁ := bchildren_valid (β := N) (z7.good 0) (z7_typed 0) hv0 midB hm₁
+  have hv₁ := bchildren_valid (β := N) (z7.good 0) (z7.typed 0) hv0 midB hm₁
   have hm₂ : leafB ∈ bchildren z7.ctx midB (BranchTerm.bprobe midB (z7.L 0 Supply.root)) :=
     mem_of_bview (by rw [mid_kids]; exact List.mem_singleton_self _) rfl
-  have hv₂ := bchildren_valid (β := N) (z7.good 0) (z7_typed 0) hv₁ leafB hm₂
+  have hv₂ := bchildren_valid (β := N) (z7.good 0) (z7.typed 0) hv₁ leafB hm₂
   have h₀ : Branch.root.Holds z7.ctx σ :=
     { coherent := hH.coherent, wellTyped := hH.wellTyped, sat := (fun _ h => nomatch h),
       atoms := AtomLog.true_nil σ }
@@ -146,15 +155,23 @@ theorem leaf_store : ∃ E, exactStore z7.ctx leafB.map leafB.log.cols = some E 
 
 /-! ## Z7 -/
 
-/-- **Z7.** N3 on the generated query, with every hypothesis discharged except the common branching
-bound, which stays a hypothesis. -/
-theorem z7_run (hA : ∀ m, BBranching z7.ctx (z7.R.run m Supply.root) 2) :
+/-- **Z7, E6.** N3 on the generated query, every hypothesis discharged: the common branching bound
+is generated (`z7.bbranching`, step S4 A3), the valuation given by hand (`σ7`). -/
+theorem z7_run :
     ∃ σ J, ∀ j, J ≤ j → ∃ m, ⟨⟨N.L.zero, leafB⟩, .witnessed m⟩ ∈
       (roundI z7.ctx 5 (refSchedule fun _ => none) z7.R.run j).candidates ∧ leafB.Holds z7.ctx σ := by
-  obtain ⟨σ, hH⟩ := exists_holding
   obtain ⟨E, hE, hm⟩ := leaf_store
-  exact ⟨σ, run_witnessed (β := N) z7.ctx (fun _ => none) 5 z7.R (n := 0)
-    (fun m _ => hA m) (z7_derivation hH) rfl hE (checkModel_sound hm)⟩
+  exact ⟨σ7, run_witnessed (β := N) z7.ctx (fun _ => none) 5 z7.R (n := 0)
+    (fun m _ => z7.bbranching m) (z7_derivation σ7_holds) rfl hE (checkModel_sound hm)⟩
+
+/-- **E6 with S4's corollaries**: no model and no store premise either (`run_witnessed_valid`):
+the store and the model come from the derivation (E1, E3). -/
+theorem z7_run_valid :
+    ∃ J, ∀ j, J ≤ j → ∃ m, ⟨⟨N.L.zero, leafB⟩, .witnessed m⟩ ∈
+      (roundI z7.ctx 5 (refSchedule fun _ => none) z7.R.run j).candidates ∧
+        leafB.Holds z7.ctx σ7 :=
+  run_witnessed_valid (β := N) z7.ctx (fun _ => none) 5 z7.R (n := 0)
+    (fun m _ => z7.bbranching m) (z7_derivation σ7_holds) rfl
 
 /-- **Z7, the rounds** of the reference schedule, stages 0 to 7. -/
 theorem z7_stages : (List.range 8).map (fun j =>

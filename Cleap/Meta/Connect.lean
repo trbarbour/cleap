@@ -9,6 +9,7 @@ import KicsLean.BranchTransport
 import KicsLean.MonoSem
 import KicsLean.SortedGeneric
 import KicsLean.SortedAnswers
+import KicsLean.AltBound
 
 /-!
 # Cleap.Meta.Connect: generated types on the verified runtime (TASK-3i I1, decision J1)
@@ -467,6 +468,140 @@ def connectTyping (t L : Name) (r : RefShape) (lifted : List (Name × Nat)) :
     modify fun st => { st with messages := msgs0 }
     return #[]
 
+/-- Alternatives-bound lemmas of connected types (step S4, A3): original type ↦ the lemmas
+the `cleap_alts` walker may use. Empty or absent: the type has none. -/
+initialize altsLemmasExt : MapExt (Array Name) ← registerMapExt `Cleap.Meta.altsLemmasExt
+
+/-- The bound on alternatives of a connected lifted type `L` (step S4, A3): `L.AW A t` with the
+same rules as the reference's (`KicsLean/AltBound.lean`), an inductive of its own so that the
+bound of a match site goes by induction on it (as `L.SW` for goodness). -/
+def awCommand (L : Name) (ctors : List (Name × Nat)) : CommandElabM (TSyntax `command) := do
+  let S := mkIdent (L ++ `AW)
+  let LT := mkCIdent L
+  let c (s : Name) : Ident := mkCIdent (L ++ s)
+  let A := mkIdent `A
+  let mut cs : Array (TSyntax ``Parser.Command.ctor) := #[]
+  for (lc, k) in ctors do
+    let short := mkIdent (Name.mkSimple (lc.getString!))
+    let as := (List.range k).toArray.map fun j => mkIdent (Name.mkSimple s!"a{j}")
+    let hs := (List.range k).toArray.map fun j => mkIdent (Name.mkSimple s!"h{j}")
+    let mut binders : Array (TSyntax ``Parser.Term.bracketedBinder) := #[]
+    for j in [:k] do
+      binders := binders.push (← `(Parser.Term.bracketedBinderF| {$(as[j]!) : $LT}))
+    for j in [:k] do
+      binders := binders.push (← `(Parser.Term.bracketedBinderF| ($(hs[j]!) : $S $A $(as[j]!))))
+    let t ← appOrConst (mkCIdent lc) (as.map (⟨·.raw⟩))
+    cs := cs.push (← `(Parser.Command.ctor| | $short:ident $binders:bracketedBinder* : $S $A $t))
+  cs := cs ++ #[
+    ← `(Parser.Command.ctor| | $(mkIdent `choice):ident {i : KicsLean.ID} {ars : List Nat}
+          {alts : Nat → $LT} (hl : ars.length ≤ $A) (h : ∀ k, k < ars.length → $S $A (alts k)) :
+          $S $A ($(c `choice) i ars alts)),
+    ← `(Parser.Command.ctor| | $(mkIdent `fail):ident : $S $A $(c `fail)),
+    ← `(Parser.Command.ctor| | $(mkIdent `hole):ident {i : KicsLean.ID} : $S $A ($(c `hole) i)),
+    ← `(Parser.Command.ctor| | $(mkIdent `guard):ident {g : KicsLean.ID} {c : KicsLean.Constraint}
+          {x : $LT} (h : $S $A x) : $S $A ($(c `guard) g c x)),
+    ← `(Parser.Command.ctor| | $(mkIdent `cut):ident : $S $A $(c `cut))]
+  `(command| inductive $S:ident ($A : Nat) : $LT → Prop where $cs:ctor*)
+
+/-- The suffixes of the declarations `connectAlts` adds under `T.L`. -/
+def altsSuffixes : List Name :=
+  [`AW, `AW.mono, `instAltShape, `toRef_aw, `ofRef_aw, `instLawfulAlts, `unify_aw, `hole_aw,
+   `narrow_aw, `instLawfulBProbe]
+
+/-- The alternatives-bound lemmas of a connected type (step S4, A3 and A4): its bound `AW`, the
+`AltShape` and `LawfulAlts` instances (the latter by transport through `toRef_aw`), `toRef` and
+`ofRef`, `=:=`, narrowing, one lemma per constructor, and `LawfulBProbe` by transport through
+`toRef_mono` (A4, E7). Returns the walker's lemmas; empty if anything failed, in which case the
+environment is left as it was (K11). -/
+def connectAlts (L : Name) (r : RefShape) (lifted : List (Name × Nat)) :
+    CommandElabM (Array Name) := do
+  let env0 ← getEnv
+  if altsSuffixes.any (fun s => env0.contains (L ++ s)) then return #[]
+  unless env0.contains (r.ref ++ `AW) do return #[]
+  let msgs0 := (← get).messages
+  let errors0 := msgs0.toList.filter (·.severity == .error) |>.length
+  let n (s : Name) : Name := L ++ s
+  let id (s : Name) : Ident := mkCIdent (n s)
+  let LT := mkCIdent L
+  let RT := mkCIdent r.ref
+  let VT := mkCIdent r.val
+  withScope (fun sc => { sc with opts := Elab.async.set sc.opts false }) <| try
+    elabCommand (← awCommand L lifted)
+    elabCommand (← `(command| theorem $(mkIdent (n `AW.mono)):ident {A A' : Nat} (hA : A ≤ A')
+        {t : $LT} (h : $(id `AW) A t) : $(id `AW) A' t := by
+      induction h with
+      | choice hl _ ih => exact .choice (Nat.le_trans hl hA) fun k hk => ih k hk
+      | _ => constructor <;> assumption))
+    elabCommand (← `(command| instance $(mkIdent (n `instAltShape)):ident : KicsLean.AltShape $LT :=
+      ⟨$(id `AW), fun h t => $(id `AW.mono) h t, fun hl h => $(mkCIdent (n `AW.choice)) hl h,
+        $(mkCIdent (n `AW.fail)), $(mkCIdent (n `AW.cut)), $(mkCIdent (n `AW.hole)),
+        fun h => $(mkCIdent (n `AW.guard)) h⟩))
+    elabCommand (← `(command| theorem $(mkIdent (n `toRef_aw)):ident {A : Nat} {t : $LT}
+        (h : KicsLean.AltShape.AW A t) : KicsLean.AltShape.AW A ($(id `toRef) t) := by
+      change $(id `AW) A t at h
+      change $(mkCIdent (r.ref ++ `AW)) A ($(id `toRef) t)
+      induction h <;> simp only [$(id `toRef):ident] <;> constructor <;> assumption))
+    elabCommand (← `(command| theorem $(mkIdent (n `ofRef_aw)):ident {A : Nat} {t : $RT}
+        (h : KicsLean.AltShape.AW A t) : KicsLean.AltShape.AW A ($(id `ofRef) t) := by
+      change $(mkCIdent (r.ref ++ `AW)) A t at h
+      change $(id `AW) A ($(id `ofRef) t)
+      induction h <;> simp only [$(id `ofRef):ident] <;> constructor <;> assumption))
+    elabCommand (← `(command| instance $(mkIdent (n `instLawfulAlts)):ident :
+        KicsLean.LawfulAlts $LT :=
+      ⟨@fun _ b _ _ _ h hp => KicsLean.LawfulAlts.need_le_map (β := $VT) b ($(id `toRef_aw) h)
+        $(id `ofRef) hp⟩))
+    elabCommand (← `(command| theorem $(mkIdent (n `unify_aw)):ident (s : KicsLean.Supply)
+        {A : Nat} {a b : $LT} (ha : KicsLean.AltShape.AW A a) (hb : KicsLean.AltShape.AW A b) :
+        KicsLean.AltShape.AW A (KicsLean.unify s a b : KicsLean.Bool.L) :=
+      $(mkCIdent (r.ref ++ `unify_aw)) s ($(id `toRef_aw) ha) ($(id `toRef_aw) hb)))
+    elabCommand (← `(command| theorem $(mkIdent (n `hole_aw)):ident {A : Nat} {i : KicsLean.ID} :
+        KicsLean.AltShape.AW A (KicsLean.NonDet.hole i : $LT) := $(mkCIdent (n `AW.hole))))
+    elabCommand (← `(command| theorem $(mkIdent (n `narrow_aw)):ident {β : Type}
+        [KicsLean.NonDet β] [KicsLean.AltShape β] {A : Nat} (hA : 2 ≤ A) {i : KicsLean.ID}
+        {k : $LT → β} (hk : ∀ t, KicsLean.AltShape.AW A t → KicsLean.AltShape.AW A (k t)) :
+        KicsLean.AltShape.AW A ($(id `narrow) i k) :=
+      $(mkCIdent (r.ref ++ `narrow_aw)) (k := fun r => k ($(id `ofRef) r)) hA
+        fun _ ht => hk _ ($(id `ofRef_aw) ht)))
+    -- A4 (E7): monotone branch probes, by transport through `toRef_mono`.
+    elabCommand (← `(command| instance $(mkIdent (n `instLawfulBProbe)):ident :
+        KicsLean.LawfulBProbe $LT := ⟨fun b {t t'} h => by
+      rcases KicsLean.LawfulBProbe.bprobe_approx (α := $RT) (β := $VT) b ($(id `toRef_mono) h)
+        with hc | he
+      · left; show (KicsLean.BranchTerm.bprobe b ($(id `toRef) t)).map _ = _; rw [hc]; rfl
+      · right
+        show (KicsLean.BranchTerm.bprobe b ($(id `toRef) t')).map _ =
+          (KicsLean.BranchTerm.bprobe b ($(id `toRef) t)).map _
+        rw [he]⟩))
+    let mut lemmas : Array Name := #[n `toRef_aw, n `ofRef_aw, n `unify_aw, n `hole_aw,
+      n `narrow_aw]
+    for (lc, k) in lifted do
+      let short := Name.mkSimple (lc.getString!)
+      let as := (List.range k).toArray.map fun j => mkIdent (Name.mkSimple s!"a{j}")
+      let hs := (List.range k).toArray.map fun j => mkIdent (Name.mkSimple s!"h{j}")
+      let mut binders : Array (TSyntax ``Parser.Term.bracketedBinder) := #[]
+      binders := binders.push (← `(Parser.Term.bracketedBinderF| {A : Nat}))
+      for j in [:k] do
+        binders := binders.push (← `(Parser.Term.bracketedBinderF| {$(as[j]!) : $LT}))
+      for j in [:k] do
+        binders := binders.push
+          (← `(Parser.Term.bracketedBinderF| ($(hs[j]!) : KicsLean.AltShape.AW A $(as[j]!))))
+      let tm ← appOrConst (mkCIdent lc) (as.map (⟨·.raw⟩))
+      let holes ← (List.range (k + 1)).toArray.mapM fun _ => `(_)
+      let pf ← appOrConst (mkCIdent (n (`AW ++ short))) (holes ++ hs.map (⟨·.raw⟩))
+      let nm := n (short.appendAfter "_aw")
+      elabCommand (← `(command| theorem $(mkIdent nm):ident $binders:bracketedBinder* :
+          KicsLean.AltShape.AW A $tm := $pf))
+      lemmas := lemmas.push nm
+    let errors := (← get).messages.toList.filter (·.severity == .error) |>.length
+    if errors > errors0 then throwError "the alternatives-bound lemmas did not elaborate"
+    recordGeneratedProofs (#[`AW.mono, `instAltShape, `instLawfulAlts, `instLawfulBProbe].map n ++
+      lemmas)
+    return lemmas
+  catch _ =>
+    setEnv env0
+    modify fun st => { st with messages := msgs0 }
+    return #[]
+
 /-- Connects the lifted type of `t` to the reference `r` (see the module doc). -/
 def connectType (t : Name) (r : RefShape) (ctors : List (Name × Nat)) : CommandElabM Unit :=
   atRoot do
@@ -605,6 +740,8 @@ def connectType (t : Name) (r : RefShape) (ctors : List (Name × Nat)) : Command
   if (← MonadLog.hasErrors) then return
   let goodLemmas ← connectGoodness t L r lifted
   let typedLemmas ← connectTyping t L r lifted
+  let altsLemmas ← connectAlts L r lifted
+  modifyEnv fun env => altsLemmasExt.addEntry env (t, altsLemmas)
   recordGenerated (#[`toRef, `ofRef, `toVal, `ofVal, `refMaps, `instNormalize, `instSemantics,
     `instApproxOrder, `instUnify, `instKnown, `instEmbed, `instJointSem].map n)
   recordGeneratedProofs (#[`ofRef_toRef, `toRef_ofRef, `ofVal_toVal, `toVal_ofVal, `refIso,
