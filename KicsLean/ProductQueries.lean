@@ -1,6 +1,5 @@
 import KicsLean.Products
 import KicsLean.OpenAnswer
-import KicsLean.ReferenceMilestone
 
 /-!
 # KicsLean.ProductQueries: joint answers (step R2, Z16–Z18)

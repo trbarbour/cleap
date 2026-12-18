@@ -12,10 +12,11 @@ is the fixed statement of `source` for it: the term `source% twoFreeQ` (the read
 `let x := free; let y := free; (x, y)`), the generic pair encoding of `Bit × Bit` (G1), typed
 answers. Proved by hand, against typed answers (M3).
 
-**Registration (M6)** is not done. `@[logic_capability twoFreeQ source]` is refused before the
-statement is compared, at the encoding: `checkFaithfulCtors` reads the listed pair of field reads
-as a constructor list, compares it with `Prod`'s one declared constructor, and refuses (pinned below; `doc/reports/REPORT-P7.md` §3 says what
-registration needs). The typing source's report is pinned as it is today (C3).
+**Registration (M6)** is done (`twoFreeQ_source_reg`, pinned below). Step P7 found it refused at
+the encoding: `checkFaithfulCtors` read the listed pair of field reads as a constructor list and
+compared it with `Prod`'s one declared constructor (`doc/reports/REPORT-P7.md` F5). Step B6 added
+the pair case of the constructor check, and the registration is accepted since (status note
+corrected in step E3, H9). The typing source's report is pinned as it is today (C3).
 -/
 
 namespace Cleap.Bridge.PairSourceGen

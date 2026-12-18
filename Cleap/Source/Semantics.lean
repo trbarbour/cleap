@@ -483,13 +483,27 @@ theorem Env.Le.cons {Γ : Ctx} {a : Ty} {ρ ρ' : Env Γ} {u u' : Val a} (hu : u
   | here => exact hu
   | there x => exact h b x
 
-theorem Val.num?_le : ∀ {u u' : Val .nat} {n : Nat}, u.num? = some n → u ⊑ u' → u'.num? = some n
-  | .nzero, _, _, h, .nzero => h
-  | .succ u, _, n, h, .succ (w := w) hl => by
-    simp only [Val.num?] at h ⊢
-    cases hu : u.num? with
-    | none => rw [hu] at h; cases h
-    | some m => rw [hu] at h; rw [Val.num?_le hu hl]; exact h
+-- By induction on the number, not by recursion on the value: recursion on `Val .nat` compiles
+-- through well-founded recursion, which the audit of generated proofs rejects (step E3, C7).
+theorem Val.num?_le : ∀ {u u' : Val .nat} {n : Nat}, u.num? = some n → u ⊑ u' → u'.num? = some n := by
+  intro u u' n h hl
+  induction n generalizing u u' with
+  | zero =>
+    cases hl with
+    | bot => cases h
+    | nzero => exact h
+    | @succ v w hl' => simp only [Val.num?] at h; cases hv : v.num? <;> rw [hv] at h <;> cases h
+  | succ m ih =>
+    cases hl with
+    | bot => cases h
+    | nzero => cases h
+    | @succ v w hl' =>
+      simp only [Val.num?] at h ⊢
+      cases hv : v.num? with
+      | none => rw [hv] at h; cases h
+      | some k =>
+        rw [hv] at h; cases h
+        rw [ih hv hl']; rfl
 
 theorem linVal_le {Γ : Ctx} {ρ ρ' : Env Γ} (h : Env.Le ρ ρ') :
     ∀ {ts : List (Int × Var Γ .nat)} {s : Int}, linVal ρ ts = some s → linVal ρ' ts = some s

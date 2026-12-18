@@ -19,7 +19,7 @@ migrated=(
   'KicsLean/GoodPrograms.lean' 'KicsLean/Goodness.lean' 'KicsLean/Grounding.lean' 'KicsLean/Invariants.lean'
   'KicsLean/Lifted.lean' 'KicsLean/Meaning.lean' 'KicsLean/MonoGeneric.lean'
   'KicsLean/Order.lean' 'KicsLean/Proofs.lean' 'KicsLean/Reference.lean'
-  'KicsLean/Numerals.lean' 'KicsLean/ReferenceMilestone.lean' 'KicsLean/Rigid.lean' 'KicsLean/RigidCond.lean' 'KicsLean/RigidProofs.lean'
+  'KicsLean/ReferenceMilestone.lean' 'KicsLean/Rigid.lean' 'KicsLean/RigidCond.lean' 'KicsLean/RigidProofs.lean'
   'KicsLean/RigidTests.lean' 'KicsLean/Search.lean' 'KicsLean/SearchSound.lean'
   'KicsLean/SemLemmas.lean' 'KicsLean/Tests.lean' 'KicsLean/Transport.lean'
   'KicsLean/Unification.lean' 'KicsLean/WellScoped.lean'

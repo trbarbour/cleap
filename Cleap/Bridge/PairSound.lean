@@ -99,16 +99,29 @@ theorem num?_ofNat : ∀ n : Nat, (Val.ofNat n).num? = some n
   | n + 1 => by show Option.map (· + 1) _ = _; rw [num?_ofNat n]; rfl
 
 /-- A number that reads as `n` is the numeral of `n`. -/
-theorem eq_ofNat_of_num? : ∀ {u : Val .nat} {n : Nat}, u.num? = some n → u = Val.ofNat n
-  | .bot, _, h => nomatch h
-  | .nzero, n, h => by cases h; rfl
-  | .succ u, n, h => by
-    cases hu : u.num? with
-    | none => have h' : Option.map (· + 1) u.num? = some n := h; rw [hu] at h'; cases h'
-    | some m =>
-      have h' : Option.map (· + 1) u.num? = some n := h
-      rw [hu] at h'; cases h'
-      rw [eq_ofNat_of_num? hu]; rfl
+-- By induction on the number, not by recursion on the value: recursion on `Val .nat` compiles
+-- through well-founded recursion, which the audit of generated proofs rejects (step E3, C7).
+theorem eq_ofNat_of_num? : ∀ {u : Val .nat} {n : Nat}, u.num? = some n → u = Val.ofNat n := by
+  intro u n h
+  induction n generalizing u with
+  | zero =>
+    cases u with
+    | bot => cases h
+    | nzero => rfl
+    | succ v =>
+      have h' : Option.map (· + 1) v.num? = some 0 := h
+      cases hv : v.num? <;> rw [hv] at h' <;> cases h'
+  | succ m ih =>
+    cases u with
+    | bot => cases h
+    | nzero => cases h
+    | succ v =>
+      have h' : Option.map (· + 1) v.num? = some (m + 1) := h
+      cases hv : v.num? with
+      | none => rw [hv] at h'; cases h'
+      | some k =>
+        rw [hv] at h'; cases h'
+        rw [ih hv]; rfl
 
 /-- The source reading of a approximate value is the joint semantics of its term. -/
 theorem num?_pval (σ : Valuation) (t : KicsLean.N.L) :

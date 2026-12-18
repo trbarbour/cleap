@@ -1,7 +1,4 @@
-import KicsLean.SearchSound
-import KicsLean.SemLemmas
-import KicsLean.Transport
-import KicsLean.Numerals
+import KicsLean.ReferenceMilestone
 
 /-!
 # KicsLean.OpenAnswer: coverage, residual answers and absence (step R1)

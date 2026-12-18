@@ -1,5 +1,6 @@
 import Cleap.Bridge.Extract
 import Cleap.Bridge.Mutants
+import Cleap.Std.Bool
 
 /-!
 # Cleap.Bridge.ExtractTests: the extraction reader against S1's trees (doc/TASK-S2.md, X1–X3)
@@ -117,7 +118,7 @@ example : Unit := (fun _ => ()) (source% applyTo)
 
 theorem x1_usesFree : source% usesFree = (.let_ .free v0 : Tm [] .bit) := rfl
 
-deriving instance Lifted for Bool
+-- `Bool`'s lift: its owner `Cleap.Std.Bool` (step E3, H8), imported above.
 
 /-- `=:=` and `&>` at `Bit` (step S3): `let x := free; (x =:= one) &> x`. -/
 @[logic] def guardedBit : Bit :=

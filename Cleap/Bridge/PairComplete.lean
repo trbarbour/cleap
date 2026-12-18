@@ -684,10 +684,20 @@ def totN : {a : Cleap.Source.Ty} → Val a → Nat
   | _, .succ u => totN u + 1
   | _, _ => 0
 
-theorem le_totN : ∀ (v : Val .nat), v ⊑ gval (gn (totN v))
-  | .bot => .bot
-  | .nzero => .nzero
-  | .succ u => .succ (le_totN u)
+-- By induction on `totN v`: recursion on `Val .nat` compiles through well-founded recursion,
+-- which the audit of generated proofs rejects (step E3, C7).
+theorem le_totN : ∀ (v : Val .nat), v ⊑ gval (gn (totN v)) := by
+  suffices ∀ k (v : Val .nat), totN v = k → v ⊑ gval (gn k) from fun v => this _ v rfl
+  intro k
+  induction k with
+  | zero => intro v hv; cases v with
+    | bot => exact .bot
+    | nzero => exact .nzero
+    | succ u => exact absurd hv (Nat.succ_ne_zero _)
+  | succ k ih => intro v hv; cases v with
+    | bot => exact .bot
+    | nzero => exact absurd hv.symm (Nat.succ_ne_zero _)
+    | succ u => exact .succ (ih u (Nat.succ.inj hv))
 
 /-- **Free**: the unknown's root takes a numeral above the derived value. -/
 theorem Cmp.free {p : List Nat} (hS : S p = some (.data .nat)) (hp : p ∉ R) :

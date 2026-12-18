@@ -39,11 +39,26 @@ theorem encN_total : ∀ n : N, Total (encN n)
   | .zero => .nzero
   | .succ n => .succ (encN_total n)
 
-theorem encN_onto : ∀ {v : Val .nat}, Total v → ∃ n, encN n = v
-  | .nzero, _ => ⟨.zero, rfl⟩
-  | .succ _, h =>
-    let ⟨n, hn⟩ := encN_onto (Total.succ_iff.mp h)
-    ⟨.succ n, congrArg Val.succ hn⟩
+/-- The number of successors on top of a value (structural: generic in the type). -/
+private def sdepth : {a : Ty} → Val a → Nat
+  | _, .succ u => sdepth u + 1
+  | _, _ => 0
+
+-- By induction on `sdepth v`: recursion on `Val .nat` compiles through well-founded recursion,
+-- which the audit of generated proofs rejects (step E3, C7).
+theorem encN_onto : ∀ {v : Val .nat}, Total v → ∃ n, encN n = v := by
+  suffices ∀ k (v : Val .nat), sdepth v = k → Total v → ∃ n, encN n = v by
+    intro v h; exact this _ v rfl h
+  intro k
+  induction k with
+  | zero => intro v hv h; cases h with
+    | nzero => exact ⟨.zero, rfl⟩
+    | succ _ => exact absurd hv (Nat.succ_ne_zero _)
+  | succ k ih => intro v hv h; cases h with
+    | nzero => exact absurd hv.symm (Nat.succ_ne_zero _)
+    | succ h' =>
+      let ⟨n, hn⟩ := ih _ (Nat.succ.inj hv) h'
+      exact ⟨.succ n, congrArg Val.succ hn⟩
 
 instance : Faithful N .nat where
   enc := encN

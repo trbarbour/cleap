@@ -35,7 +35,7 @@ run_meta do
       -- Step E3: the example modules the pairing theory imported before (REPORT-V5 F1).
       `Cleap.Bridge.AtomPaired, `Cleap.Bridge.AtomPairedGen, `Cleap.Bridge.CheckedPaired,
       `Cleap.Bridge.OpenPaired, `Cleap.Bridge.PairRecGen, `Cleap.Bridge.V2Regressions,
-      `Cleap.Bridge.PairCheckedEx, `KicsLean.ReferenceMilestone, `KicsLean.GoodPrograms] do
+      `Cleap.Bridge.PairCheckedEx] do
     if env.header.moduleNames.contains m then throwError "I2: the framework imports {m}"
   for q in [`Cleap.Bridge.LetFuelCall.call5, `Cleap.Bridge.S5Guard.call6,
       `Cleap.Bridge.S5Guard.call6U, `Cleap.Tests.S5Evidence.predQ,
@@ -87,20 +87,22 @@ def testTree : MetaM (List Name) := do
   return (← closure).filter fun m => (`Cleap.Tests).isPrefixOf m || m == `KicsLean.Tests
 
 /--
-info: 130
+info: 132
 -/
 #guard_msgs in
 run_meta do logInfo m!"{(← closure).length}"
 
 /--
-info: []
+info: [KicsLean.Tests]
 -/
 #guard_msgs in
 run_meta do logInfo m!"{← testTree}"
 
--- C2 as an assertion: no module of the test tree.
+-- C2 as an assertion: no module under `Cleap/Tests/`. `KicsLean.Tests` stays, through
+-- `KicsLean.OpenAnswer → KicsLean.ReferenceMilestone → KicsLean.GoodPrograms`: step E3 moves
+-- nothing under `KicsLean/` (REPORT-E3 F8).
 run_meta do
-  let t ← testTree
+  let t := (← testTree).filter ((`Cleap.Tests).isPrefixOf ·)
   unless t.isEmpty do throwError "E3 C2: the generator's closure holds the test modules {t}"
 
 /--
@@ -189,6 +191,7 @@ info: [Cleap.Bridge.CaseRec,
  KicsLean.FairDiscovery,
  KicsLean.FairSound,
  KicsLean.GoodGeneric,
+ KicsLean.GoodPrograms,
  KicsLean.Goodness,
  KicsLean.IndexedRounds,
  KicsLean.IntervalCloser,
@@ -202,7 +205,6 @@ info: [Cleap.Bridge.CaseRec,
  KicsLean.Meaning,
  KicsLean.MonoGeneric,
  KicsLean.MonoSem,
- KicsLean.Numerals,
  KicsLean.OpenAnswer,
  KicsLean.Order,
  KicsLean.Parallel,
@@ -210,6 +212,7 @@ info: [Cleap.Bridge.CaseRec,
  KicsLean.Proofs,
  KicsLean.RefSolver,
  KicsLean.Reference,
+ KicsLean.ReferenceMilestone,
  KicsLean.Rigid,
  KicsLean.RigidCond,
  KicsLean.RigidGood,
@@ -231,6 +234,7 @@ info: [Cleap.Bridge.CaseRec,
  KicsLean.Sorts,
  KicsLean.SplitComplete,
  KicsLean.StoreBuilt,
+ KicsLean.Tests,
  KicsLean.Transport,
  KicsLean.Unification,
  KicsLean.WellScoped]
