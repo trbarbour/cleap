@@ -47,7 +47,7 @@ info: Cleap.Tests.SumTo.sumTo:
 (E1.4, T4). -/
 example (k : N) (rounds budget : Nat)
     (hex : ((SumTo.sumTo.R k).search rounds budget).flags.exhaustive = true) :=
-  KicsLean.Capability.exact_of (SumTo.sumTo.R k).refines (SumTo.sumTo.R.good k) rounds budget hex
+  KicsLean.Capability.exact_of (SumTo.sumTo.R k).refines (SumTo.sumTo.R.good k) (fun t => (N.L.good_untyped t).1) rounds budget hex
 
 -- A declaration that merely has the name `f.R` of a definition with parameters is no
 -- evidence: the generated bundle is then not emitted, and the impostor is reported.
@@ -186,7 +186,7 @@ info: Cleap.Tests.OpenAnswer.positive:
 example (k budget : Nat)
     (hex : (KicsLean.Capability.Iterates.refining (P := OpenAnswer.positive.L)
       OpenAnswer.positive.R.refines |>.search k budget).flags.exhaustive = true) :=
-  KicsLean.Capability.exact_of OpenAnswer.positive.R.refines positive_good k budget hex
+  KicsLean.Capability.exact_of OpenAnswer.positive.R.refines positive_good (fun t => (N.L.good_untyped t).1) k budget hex
 
 -- A theorem about another query is rejected.
 /--
@@ -237,7 +237,7 @@ example : (Milestone.sumTwo.good : KicsLean.Capability.GoodAtEveryFuel Milestone
 example (k budget : Nat)
     (hex : (KicsLean.Capability.Iterates.refining (P := Milestone.sumTwo.L)
       Milestone.sumTwo.R.refines |>.search k budget).flags.exhaustive = true) :=
-  KicsLean.Capability.exact_of Milestone.sumTwo.R.refines Milestone.sumTwo.good k budget hex
+  KicsLean.Capability.exact_of Milestone.sumTwo.R.refines Milestone.sumTwo.good (fun t => (N.L.good_untyped t).1) k budget hex
 
 /-- info: 'Cleap.Tests.Milestone.sumTwo.good' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Milestone.sumTwo.good

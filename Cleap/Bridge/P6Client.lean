@@ -168,7 +168,7 @@ def completesUsers : MetaM (List (Name × Nat)) := do
   return m.toList.mergeSort (fun a b => a.1.toString ≤ b.1.toString)
 
 /--
-info: [(`KicsLean.Accumulated, 3), (`KicsLean.Capability, 1), (`KicsLean.Capsule, 4), (`KicsLean.Completeness, 9),
+info: [(`KicsLean.Accumulated, 3), (`KicsLean.Capability, 2), (`KicsLean.Capsule, 4), (`KicsLean.Completeness, 9),
   (`KicsLean.Constrained, 4), (`KicsLean.ExactStore, 3), (`KicsLean.FairDiscovery, 6), (`KicsLean.FairSound, 7),
   (`KicsLean.GoodPrograms, 3), (`KicsLean.MonoSem, 1), (`KicsLean.OpenAnswer, 3), (`KicsLean.SearchSound, 4)]
 -/

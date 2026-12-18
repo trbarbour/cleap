@@ -1,4 +1,5 @@
 import Cleap.Meta.Types
+import KicsLean.Capability
 import Cleap.Std.HoleSW
 import KicsLean.ScopedRepair
 import KicsLean.MonoGeneric
@@ -932,6 +933,12 @@ def connectType (t : Name) (r : RefShape) (ctors : List (Name × Nat)) : Command
   elabCommand (← `(command| instance $(mkIdent (n `instSimulates)):ident :
       KicsLean.Simulates $LT $TT :=
     KicsLean.Transport.simulates $(id `refIso) $(id `valIso) $(id `refHom)))
+  -- The bridge to the untyped goodness (step B7, Y4, H5): a stated lemma through the reference's,
+  -- so that no claim relies on the two transported goodness instances unfolding alike.
+  let gt : Ident ← `(t)
+  elabCommand (← `(command| theorem $(mkIdent (n `good_untyped)):ident ($gt : $LT) :
+      KicsLean.Simulates.Good [] $gt ↔ KicsLean.Completes.Good $gt :=
+    $(mkCIdent (r.ref ++ `good_untyped)) ($(id `toRef) $gt)))
   elabCommand (← `(command| instance $(mkIdent (n `instBranchTerm)):ident :
       KicsLean.BranchTerm $LT $TT :=
     KicsLean.Transport.branchTerm $(id `refIso) $(id `valIso) $(id `refHom)))
@@ -1029,7 +1036,7 @@ def connectType (t : Name) (r : RefShape) (ctors : List (Name × Nat)) : Command
   recordGeneratedProofs (#[`ofRef_toRef, `toRef_ofRef, `ofVal_toVal, `toVal_ofVal, `refIso,
     `valIso, `instAgrees, `instCompletes, `instLawfulProbe, `narrow_eq, `toRef_narrow,
     `instMonoTarget, `embed_toRef, `instApproxRefl, `instKnownMono, `instMonoSem, `refHom,
-    `instTermTyping, `instSimulates, `instBranchTerm, `instLawfulJoint].map n ++ monoLemmas)
+    `instTermTyping, `instSimulates, `good_untyped, `instBranchTerm, `instLawfulJoint].map n ++ monoLemmas)
   modifyEnv fun env => connectionExt.addEntry env (t, {
     ref := r.ref, val := r.val, toRef := n `toRef, ofRef := n `ofRef, refIso := n `refIso,
     valIso := n `valIso, approx := n `Approx, monoLemmas, goodLemmas, typedLemmas })
@@ -1041,7 +1048,7 @@ def connectionSuffixes : List Name :=
    `instAgrees, `instCompletes, `instLawfulProbe, `narrow_eq, `toRef_narrow, `Approx,
    `approx_refl, `toRef_mono, `ofRef_mono, `instMonoTarget, `narrow_mono, `unify_mono,
    `instKnown, `instEmbed, `embed_toRef, `instApproxRefl, `instKnownMono, `instMonoSem, `refHom,
-   `instTermTyping, `instSimulates, `instBranchTerm, `instJointSem, `instLawfulJoint]
+   `instTermTyping, `instSimulates, `good_untyped, `instBranchTerm, `instJointSem, `instLawfulJoint]
 
 
 /-! ## Search without proofs: a generated `Normalize` for unconnected types (TASK-3i I6)
