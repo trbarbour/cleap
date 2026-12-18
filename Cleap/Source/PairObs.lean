@@ -17,8 +17,8 @@ observations from the pair's, not back.
 
 **Demand** (F6). Internal observation is demand-sensitive: `fst (zero, failed)` observes `zero`
 (`Examples.e5_obs`), but `(zero, failed)` has no total pair (`zeroFailed_obs`), although it
-derives the partial pair `(zero, ⊥)`. The source therefore needs no notion of a partial pair
-beyond the approximate values it already has: a partial pair is a derivation, never an
+derives the half-defined pair `(zero, ⊥)`. The source therefore needs no notion of a half-defined pair
+beyond the approximate values it already has: a half-defined pair is a derivation, never an
 observation.
 
 I5's four cases:
@@ -90,7 +90,7 @@ theorem zeroFailed_obs (v : Val (.pair .bit .bit)) : ¬ Obs zeroFailed v := by
   · obtain ⟨_, t₂⟩ := Total.pair_iff.mp ht
     exact t₂.ne_bot (Derives.failed_iff.mp h₂)
 
-/-- **F6.** It still derives the partial pair `(zero, ⊥)`: a derivation, not an observation. -/
+/-- **F6.** It still derives the half-defined pair `(zero, ⊥)`: a derivation, not an observation. -/
 theorem zeroFailed_partial : Derives .nil zeroFailed (.pair .zero .bot) := .pair .zero .bot
 
 /-- **I5, F6.** `fst (zero, failed)` observes `zero`: the projection demands its field only. -/
