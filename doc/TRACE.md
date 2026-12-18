@@ -1045,3 +1045,45 @@ Complete; `doc/reports/REPORT-P2.md`.
 | P2.2: scoped conservation emitted when the context is not flat and the query is good; `ConservesScoped` by transport for connected types (L2, L3, H4) | O4, D28, L14, L16 | `emitTyping` (`Cleap/Meta/Typing.lean`), `T.L.instConservesScoped` (`connectTyping`); `firstFree`, `linkedFree` (`Cleap/Bridge/PairTypingTests.lean`) |
 | P2.3: the source of typing evidence: generated, by hand (fixed statement checked), another statement, absent with a reason; `#logic_typing` and the refusal of `source` read it (H5, H6) | O6, D39 | `fixedTypedStmt`, `TypingSource`, `typingSource`, `elabLogicTyping` (`Typing.lean`); `statementOf` (`Cleap/Meta/Capability.lean`); `Cleap/Bridge/TypingSourceTests.lean` |
 | The new modules on the migration list | L13, A1 V6 | `scripts/check-classical.sh` |
+
+## 56. Design round after steps V3, S4 and P2 (`doc/REVIEW-V3-S4-P2.md`) → planned verification
+
+This round marks Q26 proved for one query and keeps the general fragment open, adds D41 (certification and coverage as two claims; the observation of several values) and D42 (one owner per lifted type), retires the superseded statements of L19, D28, D34, D36, D39 and Q24, and extends D38, D40, Q20, Q25 and Q26. Evidence is now sorted into three kinds, which the tables below keep apart: universal theorems, theorems about one query, and finite tables of rounds.
+
+Two claims were run on Lean 4.25.0 at `4cdb4e6` before they entered the design.
+
+- **Crossed bounds don't show a contradiction.** At radius 3 the store `x = 5` has `lo = 5`, `hi = 4` and the model `[5]`; `x ≥ 0` with `x + 1 = 0` has `lo = 0`, `hi = -1` and none (`doc/TASK-K3.md`).
+- **Generated code posts on fields.** For `predQ` (match a free number, pass the predecessor to a helper with `atom!(n ≤ 2)`), `searchP` returns two candidates and no refusal, exhaustive; the constrained one logs the column `arg 0 (prog [0])`, which fails `rootOK`, and is witnessed with `[0]`. `#logic_typing predQ` declines it at the match site (`doc/TASK-S5.md`). The review had not established such a query; REPORT-S4 F1 says the lifter emits atoms only over root holes.
+
+One claim was confirmed by reading: a scope entry records the parent and its arity and not the constructor index. A full build did not complete here for lack of memory (`Cleap.Tests.ExactStore`), so nothing else was run. Sections 57 to 60 are reserved for steps S5, B3, P3 and K3.
+
+| Decision or question | Requirements | Evidence today | Planned |
+| --- | --- | --- | --- |
+| Q26 for a query whose fuel depends on the observation | L15, L19 | `t6` and `e12` (per-query theorems), with key and reference checks evaluated at fuel 0 | S5.4, S5.5: `call5` for every observation, a guarded variant beside a plain alternative, `predQ` |
+| D41 Reference premise | L19, L24 | `RootRefs`, roots only; `predQ` posts on a field and is searched (run) | S5.1: `refsOK` at the posting branch, generated; `RootRefs` kept as a lemma |
+| D41 Pathwise key consistency | L19 | `KeyCons` as a premise; `KeysOK` evaluated at one fuel | S5.2: generated at every fuel; a term that fails `KeysOK` and has the pathwise proof |
+| D41 Demand bound | L19 | Two hand instances; none for Booleans | S5.3: emitted per connection |
+| D38 Monotonicity in the scrutinee | L8, L16 | `recL_mono_arg`, by hand | S5 (A8): generated with `StepMono` |
+| D41 Two registered claims | L15, L20, L22 | Theorems for `t6`; no statement in the record | B3.1, B3.2: fixed statements, hand evidence accepted, the combined claim derived |
+| Q26 Direct exclusion for `t6` | L17 | A certificate check on two completions of `(2, 0)` | B3.3: no candidate at any stage holds at `(2, 0)` |
+| D39 One typing statement | L20 | Diagnostic and registration build it separately | B3.4 |
+| Q24 Free pair root iterates and is bounded | L14, L16 | Typed, good, conserving (P2); no order, no bound lemmas | P3.1 to P3.3 |
+| D41 The observation of a pair | L17, L18 | `JointOn` for one scalar program; no semantics for a pair result | P3.4: source tests (diagonal, four pairs, partial pair) and the joint instance lemma on a hand-built product |
+| D40 Interval closer | L3, L19 | Unsatisfiable leaf closed only with a supplied closer; K7 as finite tables | K3: two-atom combinations through `checkClose`; `x = 5` as the control |
+| D42 Owners beyond `Prod` | L16 | `Prod` only | Not planned yet; `Bool` first |
+| D28, Q21 Constructor evidence for sums | L14 | A scope entry has parent and arity only (read) | Not planned yet; needed for field atoms on sums |
+| Q25 Allocation in recursive steps | L8, L15 | Outside the rules; specified in Q25 | After S5 |
+| D36 Projection for a capsule | L17, L18 | `searchIStages_cert` for log columns | After S5 and B3 |
+
+### L23 applied to the decisions this round changes
+
+| Decision | Original assumption | What is known now | Outcome |
+| --- | --- | --- | --- |
+| D41 (was: Q26, D32) | One guarantee for a run, registered once its evidence is generated | A solver without progress still certifies; hand evidence is evidence (L22) | **Revise:** two statements, registered apart; preferred from scratch |
+| D41 references | Atoms refer to roots, as the lifter emits them (REPORT-S4 F1) | A generated query posts on a matched predecessor and is searched without refusal (run) | **Revise:** legality at the posting branch is the premise; roots are the first sufficient case |
+| D41 key consistency | A property of the term | False per term for generated code; true per path | **Revise:** pathwise, generated at every fuel |
+| D42 (was: D28) | A lift belongs to whichever module derives it | Two derivations clash at an import | **Revise:** one owner, refusal at the declaration |
+| D40 closer | Close an empty interval in the solver (REPORT-S4 F7) | Crossed bounds occur with a model, from the radius's sentinels (run) | **Revise:** a proposer of two-atom combinations, decided by the checker |
+| D34 `let` | One rule with a fixed target | A bound recursion over an unknown has no fixed fuel | **Revise:** two rules, nested (done in V3) |
+| D28 scope rule | A field is in scope under a decision on its own parent | Enough for products; a sum needs the constructor too | **Retain** for existence of fields; carry constructor evidence apart |
+
