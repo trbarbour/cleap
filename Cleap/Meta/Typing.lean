@@ -367,7 +367,11 @@ def emitTyping (lift : Name) : CommandElabM Unit := do
     Core.setMessageLog msgs0
     return ok
   unless sorted do
-    record "the result type has no `TermTyping` instance (typing of products is not generated)"
+    let pairRes ← liftTermElabM <| forallTelescopeReducing ty fun _ b => do
+      return (← whnf b).isAppOf `Prod.L
+    if pairRes then
+      record "a pair-valued result: pairs are typed as scrutinees and arguments only (Q24); a pair result needs a semantics and instances for `Prod.L`"
+    else record "the result type has no `TermTyping` instance (typing of products is not generated)"
     return
   -- A callee without typing (a match site on a pair, say) is the reason, named.
   if let some v := env.find? lift |>.bind (·.value?) then
@@ -397,8 +401,27 @@ def emitTyping (lift : Name) : CommandElabM Unit := do
   let iff := base ++ `wellTyped_iff_raw
   let recordIff (why : String) : CommandElabM Unit :=
     modifyEnv fun env => noTypedExt.addEntry env (iff, why)
+  let progT : Term ←
+    if !withSupply then `(fun n _ => $(mkCIdent lift) n)
+    else if env.contains (base ++ `R) then `($(mkCIdent (base ++ `R)).run)
+    else `($(mkCIdent lift))
   unless flatOk do
-    recordIff "the typing context is not flat (a data root of product type code)"
+    -- Step P2.2 (O4): a context with a data root of product type code needs scope; the scope
+    -- comes from goodness (`Completes.good_scoped`), when the query has it.
+    let good := base ++ `good
+    if !(← getEnv).contains good then
+      let why := ((noGoodExt.getState (← getEnv)).find? lift).getD "no goodness proof"
+      recordIff s!"the typing context is not flat (a data root of product type code), and the scoped theorem needs scope from goodness, which is missing: {why}"
+    else
+      let v := mkIdent `v
+      match ← attempt (atRoot <| elabCommand (← `(command|
+          theorem $(mkIdent iff):ident : ∀ $v:ident,
+              KicsLean.answers $(mkCIdent ctx) $progT $v ↔ KicsLean.answersRaw $progT $v :=
+            fun $v => KicsLean.answers_iff_raw_scoped
+              (fun n => ⟨$(mkCIdent typed) n, KicsLean.Completes.good_scoped ($(mkCIdent good) n)⟩)
+              $v))) with
+      | none => proofs := proofs.push iff
+      | some why => recordIff s!"the scoped theorem did not elaborate (no `ConservesScoped` instance for the result type?): {why}"
   if flatOk then
     proofs := proofs.push flat
     let prog : Term ←
@@ -414,8 +437,47 @@ def emitTyping (lift : Name) : CommandElabM Unit := do
     | some _ => recordIff "the result type has no `Conserves` instance"
   recordGeneratedProofs proofs
 
-/-- `#logic_typing q`: the typing evidence generated for the query `q` (step N2d), or why
-there is none: `q.typed`, and `q.wellTyped_iff_raw` (conservation). -/
+/-- The fixed statement of `q.typed` for the query lifted as `lift` (D39): every run is typed in
+the generated context `q.ctx`, `∀ n, TermTyping.Typed q.ctx (q.L n Supply.root)` (no supply
+argument for a query of fuel alone). -/
+def fixedTypedStmt (lift ctx : Name) : MetaM Expr := do
+  let lc ← mkConstWithLevelParams lift
+  let arity ← forallTelescopeReducing (← inferType lc) fun xs _ => pure xs.size
+  withLocalDeclD `n (mkConst ``Nat) fun n => do
+    let run := if arity == 2 then mkApp2 lc n (mkConst ``KicsLean.Supply.root) else mkApp lc n
+    mkForallFVars #[n] (← typedExpr (mkConst ctx) run)
+
+/-- Where a query's typing evidence comes from (O6 of doc/TASK-P2.md): the generator, a hand proof
+of the fixed statement (with the generator off), a declaration `q.typed` of another statement,
+or none, with the generator's reason. -/
+inductive TypingSource where
+  | generated (typed : Name)
+  | byHand (typed : Name)
+  | wrongStatement (typed : Name)
+  | absent (why : String)
+
+/-- The typing evidence of the query lifted as `lift`. A hand proof counts only with its fixed
+statement, which is checked here and again where a capability is registered. -/
+def typingSource (lift : Name) : MetaM TypingSource := do
+  let env ← getEnv
+  if let some t := typedExt.getState env |>.find? lift then return .generated t
+  let q := lift.getPrefix
+  let typed := q ++ `typed
+  let why := (noTypedExt.getState env).find? lift |>.getD "not a lifted query"
+  match env.find? typed with
+  | none =>
+    if why == typingOffReason then
+      return .absent s!"{why}, and there is no hand-written `{typed}`"
+    return .absent why
+  | some ci =>
+    unless env.contains (q ++ `ctx) do return .wrongStatement typed
+    if ← isDefEq ci.type (← fixedTypedStmt lift (q ++ `ctx)) then return .byHand typed
+    return .wrongStatement typed
+
+/-- `#logic_typing q`: the typing evidence for the query `q` (step N2d), or why there is none:
+`q.typed`, generated or proved by hand (step P2.3), and `q.wellTyped_iff_raw` (conservation).
+Three cases without generated evidence stay apart: generation turned off, a shape the generator
+does not support, and a hand proof. -/
 syntax (name := logicTyping) "#logic_typing " ident : command
 
 @[command_elab logicTyping] def elabLogicTyping : CommandElab := fun stx => do
@@ -424,15 +486,19 @@ syntax (name := logicTyping) "#logic_typing " ident : command
   let shown := stx[1].getId
   let rel (t : Name) : Name := t.replacePrefix q shown
   let env ← getEnv
-  let typed := match typedExt.getState env |>.find? lift with
-    | some t => s!"typed: {rel t}"
-    | none => s!"not typed: {(noTypedExt.getState env).find? lift |>.getD "not a lifted query"}"
+  let src ← liftTermElabM <| typingSource lift
+  let typed := match src with
+    | .generated t => s!"typed: {rel t}"
+    | .byHand t => s!"typed by hand: {rel t} (the fixed statement, checked; generation is off here)"
+    | .wrongStatement t => s!"not typed: `{rel t}` is not the fixed statement `∀ n, TermTyping.Typed {rel (q ++ `ctx)} (run at fuel n)`"
+    | .absent why => s!"not typed: {why}"
   let iff := q ++ `wellTyped_iff_raw
   let cons := if env.contains iff then s!"conserving: {rel iff}"
-    else match (noTypedExt.getState env).find? iff with
-      | some why => s!"not conserving: {why}"
-      | none => if (typedExt.getState env).contains lift then "not conserving: not a query"
-          else "not conserving: not typed"
+    else match (noTypedExt.getState env).find? iff, src with
+      | some why, _ => s!"not conserving: {why}"
+      | none, .generated _ => "not conserving: not a query"
+      | none, .byHand _ => "not conserving: not generated for a hand-written typing proof"
+      | none, _ => "not conserving: not typed"
   logInfo m!"{shown}: {typed}; {cons}"
 
 end Cleap.Meta

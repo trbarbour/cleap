@@ -1029,3 +1029,19 @@ Complete; `doc/reports/REPORT-V3.md`.
 | V3.3: an argument carrying an atom, ignored and demanded twice (G5) | D34, L15 | `atomArg_paired`, `atomT_fuel`, `atomDbl_paired` |
 | V3.4: `kx` observed through the shared target for `k` and the call's result under one valuation (G6); unchanged by exchanging the alternatives (G7); a branch-number reading changes (R5) | D34, L15, L17 | `Joint`, `joint_iff`, `kx_joint`, `kxSw_joint`, `kx_joint_swap`, `BranchJoint`, `branch_reading_changes` (`Cleap/Bridge/KxChoice.lean`) |
 | The new modules on the migration list | L13, A1 V6 | `scripts/check-classical.sh` |
+
+## 55. Step P2 (TASK-P2.md): one owner for the product lift; conservation for a free pair root
+
+Complete; `doc/reports/REPORT-P2.md`.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| P2.0: the import clash of two modules that each derived `Prod.L`, pinned | O3, separate compilation | REPORT-P2 §1 (the error text at `7b9bcd6`) |
+| P2.1: one owner of the product lift and its typing table, as ordinary source; `Cleap` imports it (L1) | O1, Q24, D39 | `Cleap/Std/Prod.lean` (`Prod.L.TY`, `Prod.L.narrow_typed`, `Prod.L.hole_TY`) |
+| P2.1: `deriving Lifted` for `Prod` outside the owner refused, naming the owner (H3) | O2 | `liftOwners`, `moduleOf?`, `checkLiftOwner` (`Cleap/Meta/Connect.lean`); `Cleap/Bridge/ProdDiamond.lean`, `ProdNoOwner.lean` |
+| P2.1: the diamond: two legs over `Bit` and `N` pairs, a join importing both, one set of declarations, a leg's lemma used in the join (H1, H2) | O3 | `ProdLegA.lean`, `ProdLegB.lean`, `prodModules`, `pairTY_here` (`ProdDiamond.lean`) |
+| P2.2: the scope table of pairs and the walker's lemmas; holes scoped generically, with an instance per connected type | O4, O5, G10 | `Prod.L.SW`, `Prod.L.SW.weaken`, `Prod.L.instScopeShape`, `Prod.L.mk_good`, `Prod.L.hole_good`, `Prod.L.narrow_good` (`Cleap/Std/Prod.lean`); `Cleap.HoleSW` (`Cleap/Std/HoleSW.lean`); `T.L.instHoleSW` (`connectGoodness`) |
+| P2.2: goodness of match sites on pairs | O4, G9, G10 | `isGoodPair`, `isGoodType`, `scrutSW` (`Cleap/Meta/Goodness.lean`) |
+| P2.2: scoped conservation emitted when the context is not flat and the query is good; `ConservesScoped` by transport for connected types (L2, L3, H4) | O4, D28, L14, L16 | `emitTyping` (`Cleap/Meta/Typing.lean`), `T.L.instConservesScoped` (`connectTyping`); `firstFree`, `linkedFree` (`Cleap/Bridge/PairTypingTests.lean`) |
+| P2.3: the source of typing evidence: generated, by hand (fixed statement checked), another statement, absent with a reason; `#logic_typing` and the refusal of `source` read it (H5, H6) | O6, D39 | `fixedTypedStmt`, `TypingSource`, `typingSource`, `elabLogicTyping` (`Typing.lean`); `statementOf` (`Cleap/Meta/Capability.lean`); `Cleap/Bridge/TypingSourceTests.lean` |
+| The new modules on the migration list | L13, A1 V6 | `scripts/check-classical.sh` |

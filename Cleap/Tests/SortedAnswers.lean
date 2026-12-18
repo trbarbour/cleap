@@ -304,7 +304,7 @@ theorem t9 (v : N) : ¬ KicsLean.answers cyclic.ctx cyclic.R.run v := fun h =>
 
 -- **M3.** Products get no generated typing, and the reason is recorded.
 /--
-info: pairN: not typed: the result type has no `TermTyping` instance (typing of products is not generated); not conserving: not typed
+info: pairN: not typed: a pair-valued result: pairs are typed as scrutinees and arguments only (Q24); a pair result needs a semantics and instances for `Prod.L`; not conserving: not typed
 -/
 #guard_msgs in #logic_typing pairN
 
@@ -383,7 +383,7 @@ theorem t11_product : ¬ Compatible SortCounterexample.Γx SortCounterexample.D 
 
 /-! ## Axioms -/
 
-/-- info: audit: 206 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 205 none, 1 propext + Quot.sound; 446 generated proofs, structural, executable, profiles: 196 none, 250 propext + Quot.sound -/
+/-- info: audit: 206 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 205 none, 1 propext + Quot.sound; 452 generated proofs, structural, executable, profiles: 199 none, 253 propext + Quot.sound -/
 #guard_msgs in
 #audit_generated
 /-- info: 'Cleap.Tests.SortedAnswers.t1' does not depend on any axioms -/

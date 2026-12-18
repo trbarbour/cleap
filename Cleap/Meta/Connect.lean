@@ -1,4 +1,6 @@
 import Cleap.Meta.Types
+import Cleap.Std.HoleSW
+import KicsLean.ScopedRepair
 import KicsLean.MonoGeneric
 import KicsLean.RigidMono
 import KicsLean.GoodGeneric
@@ -219,7 +221,7 @@ part of `connectionSuffixes`: a collision with one of them (a constructor named 
 the type its goodness only, never its runtime connection. -/
 def goodnessSuffixes : List Name :=
   [`SW, `instScopeShape, `toRef_sw, `ofRef_sw, `toRef_good, `ofRef_good, `unify_good,
-   `hole_good, `narrow_good, `instKnownSW, `embed_sw, `instEmbedSW]
+   `hole_good, `narrow_good, `instKnownSW, `embed_sw, `instEmbedSW, `instHoleSW]
 
 /-- The goodness lemmas of a connected type (TASK-E1, E1.3): its scope predicate, `ScopeShape`
 instance, `toRef`/`ofRef` in both directions, `=:=`, and one lemma per constructor in the
@@ -292,6 +294,9 @@ def connectGoodness (t L : Name) (r : RefShape) (lifted : List (Name × Nat)) :
       induction b <;> simp only [$(id `embed):ident] <;> constructor <;> assumption))
     elabCommand (← `(command| instance $(mkIdent (n `instEmbedSW)):ident :
         KicsLean.EmbedSW $(mkCIdent t) $LT := ⟨$(id `embed_sw)⟩))
+    -- Step P2.2: a hole is scoped, for the product table's narrowing of a pair of these.
+    elabCommand (← `(command| instance $(mkIdent (n `instHoleSW)):ident : Cleap.HoleSW $LT :=
+      ⟨fun hi => $(mkCIdent (n `SW.hole)) hi⟩))
     let mut lemmas : Array Name := #[n `toRef_good, n `ofRef_good, n `unify_good, n `hole_good,
       n `narrow_good]
     for (lc, k) in lifted do
@@ -313,7 +318,7 @@ def connectGoodness (t L : Name) (r : RefShape) (lifted : List (Name × Nat)) :
     let errors := (← get).messages.toList.filter (·.severity == .error) |>.length
     if errors > errors0 then throwError "the goodness lemmas did not elaborate"
     recordGeneratedProofs (#[`SW.weaken, `instScopeShape, `toRef_sw, `ofRef_sw, `instKnownSW,
-      `embed_sw, `instEmbedSW].map n ++ lemmas)
+      `embed_sw, `instEmbedSW, `instHoleSW].map n ++ lemmas)
     return lemmas
   catch _ =>
     setEnv env0
@@ -356,7 +361,8 @@ def tyCommand (L R : Name) (ctors : List (Name × Nat)) : CommandElabM (TSyntax 
 
 /-- The suffixes of the typing declarations `connectTyping` adds under `T.L` (step N2d). -/
 def typingSuffixes : List Name :=
-  [`refHomC, `instTypedShape, `toRef_typed, `ofRef_typed, `unify_typed, `instConserves, `TY,
+  [`refHomC, `instTypedShape, `toRef_typed, `ofRef_typed, `unify_typed, `instConserves,
+   `instConservesScoped, `TY,
    `TY.toRef, `TY.typed, `ofRef_TY, `TY_of_typed, `narrow_typed]
 
 /-- The typing lemmas of a connected type (step N2d): a typing shape by transport, `toRef` and
@@ -459,6 +465,17 @@ def connectTyping (t L : Name) (r : RefShape) (lifted : List (Name × Nat)) :
       setEnv env1
       modify fun st => { st with messages := msgs1 }
     else extra := extra.push (n `instConserves)
+    -- Scoped conservation (step P2.2, O4), likewise by transport where the reference has it.
+    let env2 ← getEnv
+    let msgs2 := (← get).messages
+    elabCommand (← `(command| instance $(mkIdent (n `instConservesScoped)):ident :
+        KicsLean.ConservesScoped $LT $TT :=
+      KicsLean.Transport.conservesScoped $(id `refIso) $(id `valIso) $(id `refHom)))
+    let errors2 := (← get).messages.toList.filter (·.severity == .error) |>.length
+    if errors2 > errors0 then
+      setEnv env2
+      modify fun st => { st with messages := msgs2 }
+    else extra := extra.push (n `instConservesScoped)
     let errors := (← get).messages.toList.filter (·.severity == .error) |>.length
     if errors > errors0 then throwError "the typing lemmas did not elaborate"
     recordGeneratedProofs (extra ++ lemmas)

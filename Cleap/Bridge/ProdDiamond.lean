@@ -35,7 +35,7 @@ def prodModules : CoreM (List Name × Nat) := do
 
 -- Every constant of the lift, its table and its probe comes from the owner (the count pins
 -- that none is added downstream).
-/-- info: ([`Cleap.Std.Prod], 88) -/
+/-- info: ([`Cleap.Std.Prod], 115) -/
 #guard_msgs in #eval prodModules
 
 /-- The leg's lemma, used in the join at a context of its own. -/
