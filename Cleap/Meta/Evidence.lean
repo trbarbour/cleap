@@ -129,13 +129,18 @@ partial def withMonoArgs {α : Type} [Inhabited α] (env : Environment) (tys : L
         withLocalDeclD h (← leExpr x x') fun hx =>
           withMonoArgs env rest (idx + 1) fun ls rs bs =>
             k (#[x] ++ ls) (#[x'] ++ rs) (#[x, x', hx] ++ bs)
+    else if ty.isAppOf `Prod.L then
+      throwError "type `{ty}` is a pair whose fields are not both connected: the product owner's order covers pairs of connected types (doc/TASK-P3.md P3.1)"
     else
       throwError "type `{ty}` is not connected to the runtime"
 
 /-- The monotonicity statement of the pair `f`, `f'` of type `ty`. -/
 partial def monoStmt (env : Environment) (f f' : Expr) (ty : Expr) : MetaM Expr := do
   forallTelescopeReducing ty fun xs res => do
-    unless (connectionOfLifted env (← whnf res)).isSome do
+    let res ← whnf res
+    if res.isAppOf `Prod.L then
+      throwError "a pair-valued result: refinement is generated for results with a meaning; a pair result has its observation specified (doc/TASK-P3.md P3.4) but no instances for `Prod.L`"
+    unless (connectionOfLifted env res).isSome do
       throwError "result type `{res}` is not connected to the runtime"
     let tys ← xs.mapM inferType
     withMonoArgs env tys.toList (1000 * (xs.size + 1)) fun ls rs bs => do

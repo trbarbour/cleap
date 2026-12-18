@@ -106,4 +106,36 @@ info: linkedFree: typed: linkedFree.typed; conserving: linkedFree.wellTyped_iff_
 /-- info: 'Cleap.Bridge.PairTypingTests.linkedFree.wellTyped_iff_raw' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms linkedFree.wellTyped_iff_raw
 
+/-! ## X4 (step P3): what stays refused
+
+The product owner's order and bound (step P3) cover a pair of connected types as a scrutinee, an
+argument or a continuation argument. A nested pair is still refused by each walk, naming the
+type; a pair-valued result is refused, naming the specification of its observation
+(`Cleap.Source.PairObs`, P3.4) as the semantics it still lacks. -/
+
+/--
+info: e5n: not bounded: it calls `M1.L`, which has no bound: alternatives: continuation argument type `Prod.L (Prod.L Cleap.Bridge.Bit.L Cleap.Bridge.Bit.L)
+  Cleap.Bridge.Bit.L` has no bound lemmas
+-/
+#guard_msgs in #logic_alts e5n
+
+/--
+info: Cleap.Bridge.PairTypingTests.e5n.M1.L has no evidence: type `Prod.L (Prod.L Cleap.Bridge.Bit.L Cleap.Bridge.Bit.L)
+  Cleap.Bridge.Bit.L` is a pair whose fields are not both connected: the product owner's order covers pairs of connected types (doc/TASK-P3.md P3.1)
+-/
+#guard_msgs in #logic_evidence e5n.M1.L
+
+/-- A free pair as the result. -/
+@[logic] def pairOut : Bit × Bit := let p : Bit × Bit := free; p
+
+/--
+info: pairOut: not bounded: a pair-valued result: the bound is generated for results with a meaning; a pair result has its observation specified (doc/TASK-P3.md P3.4) but no instances for `Prod.L`
+-/
+#guard_msgs in #logic_alts pairOut
+
+/--
+info: Cleap.Bridge.PairTypingTests.pairOut.L has no evidence: a pair-valued result: refinement is generated for results with a meaning; a pair result has its observation specified (doc/TASK-P3.md P3.4) but no instances for `Prod.L`
+-/
+#guard_msgs in #logic_evidence pairOut.L
+
 end Cleap.Bridge.PairTypingTests

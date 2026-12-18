@@ -47,6 +47,27 @@ example : (∀ n, TermTyping.Typed ProdLegA.firstA.ctx (ProdLegA.firstA.L n)) �
     (∀ n, TermTyping.Typed ProdLegB.secondB.ctx (ProdLegB.secondB.L n)) :=
   ⟨ProdLegA.firstA.typed, ProdLegB.secondB.typed⟩
 
+/-! ## X3 (step P3): the owner's order and bound across the diamond
+
+The leg's order and bound lemmas, used here; the join's own instance of the tables at `N.L` (the
+other leg's field type) beside them, and both legs' queries with their generated refinement
+evidence and bounds: one set of declarations (the count above includes the new tables). -/
+
+example : ApproxOrder.le (Prod.L.mk Bit.L.one Bit.L.zero) (Prod.L.mk Bit.L.one Bit.L.zero) ∧
+    AltShape.AW 2 (Prod.L.mk Bit.L.one Bit.L.zero) := ⟨ProdLegA.pairLe, ProdLegA.pairAW⟩
+
+theorem pairLe_N : ApproxOrder.le (Prod.L.mk Cleap.Tests.N.L.zero Cleap.Tests.N.L.cut)
+    (Prod.L.mk Cleap.Tests.N.L.zero (Cleap.Tests.N.L.succ Cleap.Tests.N.L.zero)) :=
+  Prod.L.mk_le (Cleap.Tests.N.L.approx_refl _) (Cleap.Tests.N.L.Approx.cut _)
+
+/-- info: Cleap.Bridge.ProdLegA.firstA.L is monotone: Cleap.Bridge.ProdLegA.firstA.L.mono -/
+#guard_msgs in #logic_evidence ProdLegA.firstA.L
+/-- info: Cleap.Bridge.ProdLegB.secondB.L is monotone: Cleap.Bridge.ProdLegB.secondB.L.mono -/
+#guard_msgs in #logic_evidence ProdLegB.secondB.L
+
+example : (∀ n, AltShape.AW 2 (ProdLegA.firstA.L n)) ∧ (∀ n, AltShape.AW 2 (ProdLegB.secondB.L n)) :=
+  ⟨ProdLegA.firstA.alts, ProdLegB.secondB.alts⟩
+
 /-! ## H3: a second derivation where the owner is visible -/
 
 /--
