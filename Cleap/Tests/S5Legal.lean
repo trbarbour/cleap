@@ -49,13 +49,13 @@ theorem predQ_refsLegal (n : Nat) (σ : Valuation) :
 /-- info: 'Cleap.Tests.S5Legal.predQ_refsLegal' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms predQ_refsLegal
 
-/-! ## Declined -/
+/-! ## `=:=` (declined before step S7) -/
 
-/-- A unification: legality is declined. -/
+/-- A unification: legal since step S7 (the bind-guard rule, X6); declined before. -/
 @[logic] def u1 : N := let x : N := free; (x =:= N.zero) &> x
 
 /--
-info: u1: not legal: `=:=` is declined: a binding guard can alias a parent, and legality is stated for terms without aliases (A4)
+info: u1: legal: u1.legal
 -/
 #guard_msgs in #logic_legal u1
 

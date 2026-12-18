@@ -221,18 +221,19 @@ theorem kept_length_le {A : Nat} (hA : BBranching S t A) (n : Branch × Nat) :
   exact Nat.le_trans (h _ _) (hA n.1)
 
 /-- A branch that holds under `σ` is never refuted, at any fuel. -/
-theorem refute_false_of_holds {b : Branch} (h : b.Holds S σ) : ∀ f, refute S solver f b = false :=
+theorem refute_false_of_holds {b : Branch} (hV : b.Valid S) (h : b.Holds S σ) :
+    ∀ f, refute S solver f b = false :=
   fun f => by
     cases hr : refute S solver f b
     · rfl
-    · exact absurd h.atoms (refute_sound S solver hr h.coherent h.sat)
+    · exact absurd h.atoms (refute_sound S solver hr hV h.coherent h.sat)
 
 /-- The kept child that a holding child becomes. -/
 theorem kept_of_holds {n : Branch × Nat} {b₁ : Branch}
-    (hc : b₁ ∈ bchildren S n.1 (BranchTerm.bprobe n.1 t)) (hh : b₁.Holds S σ) :
+    (hc : b₁ ∈ bchildren S n.1 (BranchTerm.bprobe n.1 t)) (hV : b₁.Valid S) (hh : b₁.Holds S σ) :
     ∃ c, (b₁, c) ∈ kept S solver slice t n :=
   prune_keep S solver slice _ _ (by rw [split_length]; exact Nat.le_refl _) b₁ hc
-    (refute_false_of_holds S solver hh)
+    (refute_false_of_holds S solver hV hh)
 
 /-- Along a joint path, the pruned tree keeps every branch, at the matching depth, with a credit
 path to it. -/
@@ -246,9 +247,13 @@ theorem JPath.toKept {A : Nat} (hA : BBranching S t A) {root : Branch × Nat} :
   | nil _ _ => exact fun i c hm => ⟨c, 0, hm, .nil, Nat.le_refl _⟩
   | @step b b₁ b' d _ _ hc hj ih =>
     intro i c hm
-    obtain ⟨c₁, hc₁⟩ := kept_of_holds S solver slice t (n := (b, c)) hc (match hj with
-      | .nil _ hh => hh
-      | .step _ hh _ _ => hh)
+    obtain ⟨c₁, hc₁⟩ := kept_of_holds S solver slice t (n := (b, c)) hc
+      (match hj with
+        | .nil hv _ => hv
+        | .step hv _ _ _ => hv)
+      (match hj with
+        | .nil _ hh => hh
+        | .step _ hh _ _ => hh)
     have hm₁ : (b₁, c₁) ∈ glevels (KicsLean.kept S solver slice t) root (i + 1) :=
       List.mem_flatMap.mpr ⟨(b, c), hm, hc₁⟩
     obtain ⟨k, m, hk, hp, hmd⟩ := ih (i + 1) c₁ hm₁
@@ -319,15 +324,15 @@ of the reference solver, with any closer, whose node budget is at least `width A
 theorem witnessed_of_derivation (closer : List Atom → Option Comb) (slice : Nat) {t : α}
     {σ : Valuation} {A d : Nat} (hA : BBranching S t A) {b : Branch} {v : α}
     (hD : JDerivation S t σ d b v) (hne : b.log.isEmpty = false) {E : ExactStore}
-    (hE : exactStore S b.map b.log.cols = some E) {ρ : Nat → Int}
-    (hρ : Linear.Models ρ (E.atoms ++ b.log.toAtoms)) {r : Nat}
-    (hr : ∀ i < storeWidth (E.atoms ++ b.log.toAtoms), (ρ i).natAbs ≤ r) {credit budget : Nat}
+    (hE : exactStore S b.map b.clog.cols = some E) {ρ : Nat → Int}
+    (hρ : Linear.Models ρ (E.atoms ++ b.clog.toAtoms)) {r : Nat}
+    (hr : ∀ i < storeWidth (E.atoms ++ b.clog.toAtoms), (ρ i).natAbs ≤ r) {credit budget : Nat}
     (hb : width A d ≤ budget)
-    (hc : (refFuel r (E.atoms ++ b.log.toAtoms) + d * slice) * A ^ d ≤ credit) :
+    (hc : (refFuel r (E.atoms ++ b.clog.toAtoms) + d * slice) * A ^ d ≤ credit) :
     ∃ m, ⟨⟨v, b⟩, .witnessed m⟩ ∈ (searchP S (refSolverC closer r) credit slice t budget).candidates ∧
       b.Holds S σ := by
   obtain ⟨k, mc, hx, hp, hmd⟩ := local_discovery S (refSolverC closer r) slice t hA hD credit hb
-  have hk : refFuel r (E.atoms ++ b.log.toAtoms) ≤ k := by
+  have hk : refFuel r (E.atoms ++ b.clog.toAtoms) ≤ k := by
     have hd := delivery S (refSolverC closer r) slice t hp
     simp only at hd
     rcases Nat.eq_zero_or_pos (A ^ d) with h0 | hpos
@@ -342,14 +347,14 @@ theorem witnessed_of_derivation (closer : List Atom → Option Comb) (slice : Na
         have e : (bchildren S Branch.root (BranchTerm.bprobe Branch.root t)).length = 0 :=
           Nat.le_zero.mp hA'
         simp [kept, e, split, prune] at h₁
-    · have h1 : (refFuel r (E.atoms ++ b.log.toAtoms) + mc * slice) * A ^ d ≤ credit :=
+    · have h1 : (refFuel r (E.atoms ++ b.clog.toAtoms) + mc * slice) * A ^ d ≤ credit :=
         Nat.le_trans (Nat.mul_le_mul_right _ (Nat.add_le_add_left
           (Nat.mul_le_mul_right _ hmd) _)) hc
-      have : refFuel r (E.atoms ++ b.log.toAtoms) + mc * slice ≤ credit / A ^ d :=
+      have : refFuel r (E.atoms ++ b.clog.toAtoms) + mc * slice ≤ credit / A ^ d :=
         (Nat.le_div_iff_mul_le hpos).mpr h1
       omega
   obtain ⟨m, hm⟩ := refSolverC_staged closer hρ hr k hk
-  refine ⟨m, mem_searchP_of (refSolverC closer r) slice hx ?_, hD.1.holds_end⟩
+  refine ⟨b.log.expand b.map m, mem_searchP_of (refSolverC closer r) slice hx ?_, hD.1.holds_end⟩
   unfold leafLabel
   rw [if_neg (by rw [hne]; exact Bool.false_ne_true), hE]
   simp only

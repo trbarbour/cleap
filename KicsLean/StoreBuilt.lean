@@ -36,11 +36,11 @@ theorem holds_store_model {D : DecisionMap} {A : AtomLog} {E : ExactStore}
   obtain ⟨hm, hagree⟩ := exactStore_sound hσ hD hN hE
   exact models_append.mpr ⟨hm, (models_congr A.atomsWithin hagree).mpr hM⟩
 
-/-- E1 for a branch that holds. -/
-theorem Branch.Holds.storeModel {b : Branch} {σ : Valuation} (hH : b.Holds S σ) {E : ExactStore}
-    (hE : exactStore S b.map b.log.cols = some E) :
-    Linear.Models (envAt σ E.cols) (E.atoms ++ b.log.toAtoms) :=
-  holds_store_model hE hH.coherent hH.sat hH.atoms
+/-- E1 for a valid branch that holds: the store of its canonized log (step S7). -/
+theorem Branch.Holds.storeModel {b : Branch} {σ : Valuation} (hH : b.Holds S σ) (hV : b.Valid S)
+    {E : ExactStore} (hE : exactStore S b.map b.clog.cols = some E) :
+    Linear.Models (envAt σ E.cols) (E.atoms ++ b.clog.toAtoms) :=
+  holds_store_model hE hH.coherent hH.sat ((hV.allTrue_clog hH.coherent hH.sat).mpr hH.atoms)
 
 end Model
 
@@ -325,15 +325,9 @@ theorem mem_interned {D : DecisionMap} {vars : List ID} {u : ID} :
     · exact List.mem_append_left _ h
     · exact List.mem_append_right _ h
 
-theorem scopedInB_complete (D : DecisionMap) : ∀ i, D.ScopedIn i → D.scopedInB i = true
-  | .prog _, _ => rfl
-  | .arg t p, ⟨hp, k, a, hm, ht⟩ => by
-    simp only [DecisionMap.scopedInB, Bool.and_eq_true, List.any_eq_true, beq_iff_eq]
-    exact ⟨scopedInB_complete D p hp, (p, .ctor k a), hm, rfl, by simpa using ht⟩
-
-/-- **E3, the store theorem** (T2). For a valid branch, the exact store of its log's columns is
-built. It is about construction: it holds for an unsatisfiable branch too. -/
-theorem exactStore_of_valid {b : Branch} (hV : b.Valid S) :
+/-- **E3 for a log in raw scope.** For a branch whose references are in the raw scope of its map,
+the exact store of its log's columns is built. -/
+theorem exactStore_of_scoped {b : Branch} (hV : b.ScopedValid S) :
     ∃ E, exactStore S b.map b.log.cols = some E := by
   have hcols : ∀ x ∈ b.log.cols, b.map.ScopedIn x ∧ typeCodeOf S x = some .nat := fun x hx => by
     have hx' : x ∈ b.log.refs := mem_nubID.mp hx
@@ -362,6 +356,13 @@ theorem exactStore_of_valid {b : Branch} (hV : b.Valid S) :
       · exact hnext _ (by simp [nextOf, hl])
   exact ⟨_, by unfold exactStore; rw [if_pos hok]⟩
 
+/-- **E3, the store theorem** (T2). For a valid branch, the exact store of its canonized log's
+columns is built (step S7: the canonized log is in raw scope, `Branch.Valid.canonize`). It is about
+construction: it holds for an unsatisfiable branch too. -/
+theorem exactStore_of_valid {b : Branch} (hV : b.Valid S) :
+    ∃ E, exactStore S b.map b.clog.cols = some E :=
+  exactStore_of_scoped hV.canonize
+
 end Linear
 
 /-! ## E1, E4: the run without the model and store premises -/
@@ -375,20 +376,20 @@ variable {α β : Type} [NonDet α] [Normalize α] [ApproxOrder α] [Semantics �
 theorem run_witnessed_noModel (closer : List Atom → Option Comb) (slice : Nat) (P : Refining α)
     {n : Nat} {σ : Valuation} {A d : Nat} (hA : ∀ m, n ≤ m → BBranching S (P.run m Supply.root) A)
     {b : Branch} {v : α} (hD : JDerivation S (P.run n Supply.root) σ d b v)
-    (hne : b.log.isEmpty = false) {E : ExactStore} (hE : exactStore S b.map b.log.cols = some E) :
+    (hne : b.log.isEmpty = false) {E : ExactStore} (hE : exactStore S b.map b.clog.cols = some E) :
     ∃ J, ∀ j, J ≤ j → ∃ m, ⟨⟨v, b⟩, .witnessed m⟩ ∈
       (roundI S slice (refSchedule closer) P.run j).candidates ∧ b.Holds S σ :=
-  run_witnessed S closer slice P hA hD hne hE (hD.1.holds_end.storeModel hE)
+  run_witnessed S closer slice P hA hD hne hE (hD.1.holds_end.storeModel (JPath.valid_end S hD.1) hE)
 
 /-- **E1 for N4.** -/
 theorem run_stream_noModel (closer : List Atom → Option Comb) (slice : Nat) (P : Refining α)
     {n : Nat} {σ : Valuation} {A d : Nat} (hA : ∀ m, n ≤ m → BBranching S (P.run m Supply.root) A)
     {b : Branch} {v : α} (hD : JDerivation S (P.run n Supply.root) σ d b v)
-    (hne : b.log.isEmpty = false) {E : ExactStore} (hE : exactStore S b.map b.log.cols = some E) :
+    (hne : b.log.isEmpty = false) {E : ExactStore} (hE : exactStore S b.map b.clog.cols = some E) :
     ∃ J, ∀ k j, J ≤ j → j ≤ k → ∃ m, (j, 2 ^ j, ⟨⟨v, b⟩, .witnessed m⟩) ∈
       (searchIStages S slice (refSchedule closer) false P.run (List.range (k + 1))
         IRounds.start).witnesses ∧ b.Holds S σ :=
-  run_stream S closer slice P hA hD hne hE (hD.1.holds_end.storeModel hE)
+  run_stream S closer slice P hA hD hne hE (hD.1.holds_end.storeModel (JPath.valid_end S hD.1) hE)
 
 /-- **E4 for N3**: neither the model nor the store premise; the leaf of a derivation is valid. -/
 theorem run_witnessed_valid (closer : List Atom → Option Comb) (slice : Nat) (P : Refining α)
@@ -426,7 +427,7 @@ theorem run_stream_stop_valid (closer : List Atom → Option Comb) (slice : Nat)
         ∃ c ∈ R.last.candidates, c.answer.branch.Holds S σ ∧ Instance σ c.answer.value w ∧
           ∃ m, c.label = .witnessed m) := by
   obtain ⟨E, hE⟩ := Linear.exactStore_of_valid (JPath.valid_end S hD.1)
-  exact run_stream_stop S closer slice P hG ht hA hD hne hE (hD.1.holds_end.storeModel hE)
+  exact run_stream_stop S closer slice P hG ht hA hD hne hE (hD.1.holds_end.storeModel (JPath.valid_end S hD.1) hE)
 
 /-! ## T11: the empty log (S4 Q3)
 

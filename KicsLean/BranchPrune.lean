@@ -303,14 +303,14 @@ instance {n : Nat} : OfNat FeePolicy n := ⟨FeePolicy.slice n⟩
 variable (S : TypingCtx) (solver : List Atom → Verdict) (slice : FeePolicy)
 
 /-- **A certified refutation** with fuel `f`: the exact store of the branch's map and the columns
-of its log, with the log's atoms, has every leaf closed. False for an empty log, for no fuel, and
-where the exact store is not built. -/
+of its canonized log (`Branch.clog`, step S7), with the canonized log's atoms, has every leaf
+closed. False for an empty log, for no fuel, and where the exact store is not built. -/
 def refute (f : Nat) (b : Branch) : Bool :=
   if b.log.isEmpty then false
   else if f = 0 then false
-  else match exactStore S b.map b.log.cols with
+  else match exactStore S b.map b.clog.cols with
     | none => false
-    | some E => (solve solver f (E.atoms ++ b.log.toAtoms)).all Leaf.isClosed
+    | some E => (solve solver f (E.atoms ++ b.clog.toAtoms)).all Leaf.isClosed
 
 /-- What a child with share `s` may spend on its refutation: nothing with an empty log, else
 what the policy allows, and never more than the share. -/
@@ -411,8 +411,9 @@ theorem fee_le (b : Branch) (s : Nat) : fee slice b s ≤ s := by
 
 /-- **A refutation is sound** (from `closed_no_truth`): a refuted branch has no valuation that
 satisfies its map and makes its log true. -/
-theorem refute_sound {f : Nat} {b : Branch} (h : refute S solver f b = true) {σ : Valuation}
-    (hσ : Coherent σ) (hD : σ ⊨ b.map) : ¬ b.log.AllTrue σ := by
+theorem refute_sound {f : Nat} {b : Branch} (h : refute S solver f b = true) (hV : b.Valid S)
+    {σ : Valuation} (hσ : Coherent σ) (hD : σ ⊨ b.map) : ¬ b.log.AllTrue σ := by
+  rw [← hV.allTrue_clog hσ hD]
   unfold refute at h
   split at h
   · cases h
@@ -659,7 +660,7 @@ theorem searchP_covers {t : α} (budget : Nat) (hG : Completes.Good t) (ht : Ter
         have hkeep : ∀ f, refute S solver f b' = false := fun f => by
           cases h : refute S solver f b'
           · rfl
-          · exact absurd hI'.2.atoms (refute_sound S solver h hI'.2.coherent hI'.2.sat)
+          · exact absurd hI'.2.atoms (refute_sound S solver h hI'.1 hI'.2.coherent hI'.2.sat)
         obtain ⟨c, hc⟩ := prune_keep S solver slice (bchildren S n.1 (BranchTerm.bprobe n.1 t))
           (split n.2 (bchildren S n.1 (BranchTerm.bprobe n.1 t)).length)
           (by rw [split_length]; exact Nat.le_refl _) b' hb' hkeep
@@ -672,7 +673,7 @@ theorem searchP_covers {t : α} (budget : Nat) (hG : Completes.Good t) (ht : Ter
     · exact h href
   obtain ⟨x, hx, ⟨hV, hH⟩, hpx⟩ := hcov budget _ _ _ hnb (Branch.root, credit) (by simp)
     ⟨Branch.valid_root S, hσ, hs, (fun _ h => by cases h), AtomLog.true_nil σ⟩
-  obtain ⟨l, hl⟩ := leafLabel_some (S := S) (solver := solver) (credit := x.2) hH.coherent hH.sat
+  obtain ⟨l, hl⟩ := leafLabel_some (S := S) (solver := solver) (credit := x.2) hV hH.coherent hH.sat
     hH.atoms
   refine ⟨⟨x.1, l⟩, ?_, hH, branch_instance hG hV hpx hH hv⟩
   simp only [searchP, List.mem_filterMap, List.mem_reverse]

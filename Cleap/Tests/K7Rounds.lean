@@ -89,7 +89,7 @@ theorem p_b3_isValue : (match BranchTerm.bprobe b3 t7 with
 theorem p_b3 : ∃ a, BranchTerm.bprobe b3 t7 = .value a := by
   have h := p_b3_isValue; revert h; cases BranchTerm.bprobe b3 t7 <;> simp
 
-theorem store_b3 : (exactStore k7.ctx b3.map b3.log.cols).map (fun E => E.atoms ++ b3.log.toAtoms) =
+theorem store_b3 : (exactStore k7.ctx b3.map b3.clog.cols).map (fun E => E.atoms ++ b3.clog.toAtoms) =
     some Γ7 := by
   decide +kernel
 
@@ -106,7 +106,7 @@ theorem refute_b3 (s : List Atom → Verdict) (f : Nat) (hf : 0 < f) :
   have hs := store_b3
   unfold refute
   rw [if_neg (by decide), if_neg (by omega)]
-  cases h : exactStore k7.ctx b3.map b3.log.cols with
+  cases h : exactStore k7.ctx b3.map b3.clog.cols with
   | none => rw [h] at hs; cases hs
   | some E => rw [h] at hs; simp only [Option.map_some, Option.some.injEq] at hs; simp only [hs]
 
@@ -173,12 +173,12 @@ theorem label_plain (s : List Atom → Verdict) (x : Nat) :
 theorem label_b3 (s : List Atom → Verdict) (x : Nat) :
     leafLabel k7.ctx s x b3 = if (solve s x Γ7).all Leaf.isClosed then none
       else match (solve s x Γ7).findSome? Leaf.modelOf with
-        | some m => some (.witnessed m)
+        | some m => some (.witnessed (b3.log.expand b3.map m))
         | none => some .unresolved := by
   have hs := store_b3
   unfold leafLabel
   rw [if_neg (by decide)]
-  cases h : exactStore k7.ctx b3.map b3.log.cols with
+  cases h : exactStore k7.ctx b3.map b3.clog.cols with
   | none => rw [h] at hs; cases hs
   | some E => rw [h] at hs; simp only [Option.map_some, Option.some.injEq] at hs; simp only [hs]; rfl
 

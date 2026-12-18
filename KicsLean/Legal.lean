@@ -11,17 +11,19 @@ its own, shaped like goodness (`ScopeShape.SW`):
 
 * `AtomRefs S Γ a`: every ID the atom refers to is in scope `Γ` and has the type code of numbers;
 * `N.L.Legal S Γ t`, `Bool.L.Legal S Γ t`: every choice ID is in scope (the choice extends the
-  scope for its alternatives), every hole is in scope with its type's code, every guard is an
-  atom guard with `AtomRefs`. There is **no rule for a binding guard** (`=:=`): a legal term never
-  asks the search for an assumption, so the branch's map has no alias (A4; Fable's ruling, see
-  `Legal.noAssume` and `DInv.noAlias`). No `ChoiceOK` and no `GuardOK`: those are typing's and
-  goodness's;
+  scope for its alternatives), every hole is in scope with its type's code, an atom
+  guard carries `AtomRefs`, and a **binding guard** (`=:=`, `.guard g (.bind bs) x`) is legal when
+  its body is (step S7.3, X6, Z7). Since the switch (S7.2) the search admits references by
+  reachability (`Reach`), and an assumption keeps every reachable ID reachable
+  (`DecisionMap.Reach.extends`, `bind_rule_sound`), so a binding guard needs no premise and the
+  old alias-freedom (`Legal.noAssume`, `DInv.noAlias`) is gone. No `ChoiceOK` and no `GuardOK`:
+  those are typing's and goodness's;
 * `LegalShape`: the class the generated proofs are stated over (`LegalS S Γ t`), with weakening
   and the extra constructors; `KLG` continuations; the per-construct lemmas the walker composes:
-  `N.L.narrow_lg`, `Bool.L.narrow_lg`, `ensure.L_lg`, `linAtom_lg`;
-* `N.L.Legal.probe`, `Bool.L.Legal.probe`: at a branch whose map has no alias and decides the
-  scope (`ScopeIn`), every post or clash the probe reaches passes `refsOK`; and the probe never
-  asks for an assumption (`noAssume`).
+  `N.L.narrow_lg`, `Bool.L.narrow_lg`, `ensure.L_lg`, `linAtom_lg`, and for `=:=`
+  `N.L.unify_lg`, `Bool.L.unify_lg` (generated as `T.L.unify_lg`);
+* `N.L.Legal.probe`, `Bool.L.Legal.probe`: at a branch whose map decides the scope (`ScopeIn`),
+  every post or clash the probe reaches passes `refsOK` (references reachable from the roots).
 -/
 
 namespace KicsLean
@@ -50,6 +52,11 @@ inductive N.L.Legal (S : TypingCtx) : Scope → N.L → Prop
   | hole {Γ : Scope} {i : ID} : InScope Γ i → typeCodeOf S i = some .nat → N.L.Legal S Γ (.hole i)
   | guard {Γ : Scope} {g : ID} {a : LinAtom} {x : N.L} : AtomRefs S Γ a → N.L.Legal S Γ x →
       N.L.Legal S Γ (.guard g (.atom a) x)
+  /-- **The bind-guard rule (step S7, X6).** A guard on a unification keeps the scope: an ID in
+  scope before the assumption is reachable after it (`Reach.extends`), so the body's references are
+  checked in the same scope. -/
+  | bind {Γ : Scope} {g : ID} {bs : Binds} {x : N.L} : N.L.Legal S Γ x →
+      N.L.Legal S Γ (.guard g (.bind bs) x)
   | cut {Γ : Scope} : N.L.Legal S Γ .cut
 
 theorem N.L.Legal.weaken {S : TypingCtx} {Γ Γ' : Scope} {t : N.L} (hs : Scope.Sub Γ Γ')
@@ -61,6 +68,7 @@ theorem N.L.Legal.weaken {S : TypingCtx} {Γ Γ' : Scope} {t : N.L} (hs : Scope.
   | fail => exact .fail
   | hole hi hc => exact .hole (InScope.mono hs hi) hc
   | guard ha _ ih => exact .guard (ha.mono hs) (ih hs)
+  | bind _ ih => exact .bind (ih hs)
   | cut => exact .cut
 
 /-- Legal `Bool.L` terms. -/
@@ -75,6 +83,9 @@ inductive Bool.L.Legal (S : TypingCtx) : Scope → Bool.L → Prop
       Bool.L.Legal S Γ (.hole i)
   | guard {Γ : Scope} {g : ID} {a : LinAtom} {x : Bool.L} : AtomRefs S Γ a → Bool.L.Legal S Γ x →
       Bool.L.Legal S Γ (.guard g (.atom a) x)
+  /-- The bind-guard rule (as `N.L.Legal.bind`). -/
+  | bind {Γ : Scope} {g : ID} {bs : Binds} {x : Bool.L} : Bool.L.Legal S Γ x →
+      Bool.L.Legal S Γ (.guard g (.bind bs) x)
   | cut {Γ : Scope} : Bool.L.Legal S Γ .cut
 
 theorem Bool.L.Legal.weaken {S : TypingCtx} {Γ Γ' : Scope} {t : Bool.L} (hs : Scope.Sub Γ Γ')
@@ -86,6 +97,7 @@ theorem Bool.L.Legal.weaken {S : TypingCtx} {Γ Γ' : Scope} {t : Bool.L} (hs : 
   | fail => exact .fail
   | hole hi hc => exact .hole (InScope.mono hs hi) hc
   | guard ha _ ih => exact .guard (ha.mono hs) (ih hs)
+  | bind _ ih => exact .bind (ih hs)
   | cut => exact .cut
 
 /-! ## The class -/
@@ -102,10 +114,14 @@ class LegalShape (L : Type) [NonDet L] where
   cut : ∀ {S : TypingCtx} {Γ : Scope}, LG S Γ (NonDet.cut : L)
   guard : ∀ {S : TypingCtx} {Γ : Scope} {g : ID} {a : LinAtom} {x : L}, AtomRefs S Γ a →
     LG S Γ x → LG S Γ (NonDet.guard g (.atom a) x)
+  /-- The bind-guard rule (step S7, X6). -/
+  bind : ∀ {S : TypingCtx} {Γ : Scope} {g : ID} {bs : Binds} {x : L},
+    LG S Γ x → LG S Γ (NonDet.guard g (.bind bs) x)
 
-instance : LegalShape N.L := ⟨N.L.Legal, N.L.Legal.weaken, .choice, .fail, .cut, .guard⟩
+instance : LegalShape N.L := ⟨N.L.Legal, N.L.Legal.weaken, .choice, .fail, .cut, .guard, .bind⟩
 
-instance : LegalShape Bool.L := ⟨Bool.L.Legal, Bool.L.Legal.weaken, .choice, .fail, .cut, .guard⟩
+instance : LegalShape Bool.L :=
+  ⟨Bool.L.Legal, Bool.L.Legal.weaken, .choice, .fail, .cut, .guard, .bind⟩
 
 section Generic
 
@@ -130,6 +146,10 @@ theorem LegalS.choice {S : TypingCtx} {Γ : Scope} {i : ID} {ars : List Nat} {al
 theorem LegalS.guard {S : TypingCtx} {Γ : Scope} {g : ID} {a : LinAtom} {x : R}
     (ha : AtomRefs S Γ a) (hx : LegalS S Γ x) : LegalS S Γ (NonDet.guard g (.atom a) x) :=
   LegalShape.guard ha hx
+
+theorem LegalS.bind {S : TypingCtx} {Γ : Scope} {g : ID} {bs : Binds} {x : R}
+    (hx : LegalS S Γ x) : LegalS S Γ (NonDet.guard g (.bind bs) x) :=
+  LegalShape.bind hx
 
 /-- A continuation legal in every scope containing `Γ`, on arguments legal there (`G`). -/
 def KLG (G : Scope → A → Prop) (S : TypingCtx) (Γ : Scope) (k : A → R) : Prop :=
@@ -187,6 +207,7 @@ theorem ensure.G_lg {S : TypingCtx} {x : R} {k : Bool.L → R} {Γ : Scope} {b :
     intro _ hk
     exact Bool.L.narrow_lg hi fun _ t ht => hk _ (Scope.Sub.choice _ _) t ht
   | guard ha _ ih => intro hx hk; exact LegalShape.guard ha (ih hx hk)
+  | bind _ ih => intro hx hk; exact LegalShape.bind (ih hx hk)
   | cut => intro _ _; exact LegalShape.cut
 
 theorem ensure.L_lg' : ∀ (n : Nat) {S : TypingCtx} {Γ : Scope} {b : Bool.L} {x : R},
@@ -241,6 +262,7 @@ theorem linK_lg (c : Int) {S : TypingCtx} {Γ : Scope} {a : N.L} (ha : N.L.Legal
   | fail => intro _ _ _ _ _; exact .fail
   | hole hi hc => intro _ _ _ hts hk; exact hk _ (.refl _) _ _ (hts.snoc hi hc)
   | guard ha _ ih => intro _ _ _ hts hk; exact .guard ha (ih hts hk)
+  | bind _ ih => intro _ _ _ hts hk; exact .bind (ih hts hk)
   | cut => intro _ _ _ _ _; exact .cut
 
 /-- Each operand of an `atom!` is legal (the walker's form, as `OpsGoodS`). -/
@@ -272,11 +294,194 @@ theorem linAtom_lg (s : Supply) (rel : LinRel) {S : TypingCtx} {Γ : Scope}
       obtain ⟨e, he, rfl⟩ := List.mem_map.mp hx
       exact hts e he⟩ .true
 
-/-! ## The probe of a legal term (the bridge's per-type part) -/
+/-! ## `=:=` (step S7, X6) -/
 
-/-- Without aliases, `canon` is the identity. -/
-theorem canon_noAlias {D : DecisionMap} (h : D.hasAlias = false) (i : ID) : D.canon i = i := by
-  simp [DecisionMap.canon, h]
+/-- A unification continuation is legal: given any collected bindings, it returns a legal term in
+every larger scope. The bindings carry no legality obligation: the bind-guard rule keeps the scope. -/
+def KLU (S : TypingCtx) (Γ : Scope) (k : UnifyK) : Prop :=
+  ∀ Γ' bs, Scope.Sub Γ Γ' → Bool.L.Legal S Γ' (k bs)
+
+theorem KLU.mono {S : TypingCtx} {Γ Γ' : Scope} {k : UnifyK} (hk : KLU S Γ k)
+    (h : Scope.Sub Γ Γ') : KLU S Γ' k :=
+  fun Γ'' bs h' => hk Γ'' bs (h.trans h')
+
+theorem unify.done_lg (g : ID) (S : TypingCtx) (Γ : Scope) : KLU S Γ (unify.done g) := by
+  intro Γ' bs _
+  unfold unify.done
+  split
+  · exact .true
+  · exact .bind .true
+
+namespace N.L
+
+theorem bindK_lg {S : TypingCtx} {Γ : Scope} {b : N.L} (hb : N.L.Legal S Γ b) :
+    ∀ {i : ID} {bs : Binds} {k : UnifyK}, KLU S Γ k → Bool.L.Legal S Γ (N.L.bindK i b bs k) := by
+  induction hb with
+  | zero => intro _ _ _ hk; exact hk _ _ (.refl _)
+  | succ _ ih => intro _ _ _ hk; exact ih hk
+  | choice hj _ ih =>
+    intro _ _ _ hk
+    exact .choice hj fun q a hq => ih q a hq (hk.mono (Scope.Sub.choice _ _))
+  | fail => intro _ _ _ _; exact .fail
+  | hole =>
+    intro i bs k hk
+    simp only [N.L.bindK]
+    split
+    · exact hk _ _ (.refl _)
+    · exact hk _ _ (.refl _)
+  | guard ha _ ih => intro _ _ _ hk; exact .guard ha (ih hk)
+  | bind _ ih => intro _ _ _ hk; exact .bind (ih hk)
+  | cut => intro _ _ _ _; exact .cut
+
+theorem unifyZero_lg {S : TypingCtx} {Γ : Scope} {b : N.L} (hb : N.L.Legal S Γ b) :
+    ∀ {bs : Binds} {k : UnifyK}, KLU S Γ k → Bool.L.Legal S Γ (N.L.unifyZero b bs k) := by
+  induction hb with
+  | zero => intro _ _ hk; exact hk _ _ (.refl _)
+  | succ _ _ => intro _ _ _; exact .fail
+  | choice hj _ ih =>
+    intro _ _ hk
+    exact .choice hj fun q a hq => ih q a hq (hk.mono (Scope.Sub.choice _ _))
+  | fail => intro _ _ _; exact .fail
+  | hole => intro _ _ hk; exact hk _ _ (.refl _)
+  | guard ha _ ih => intro _ _ hk; exact .guard ha (ih hk)
+  | bind _ ih => intro _ _ hk; exact .bind (ih hk)
+  | cut => intro _ _ _; exact .cut
+
+theorem unifySucc_lg {S : TypingCtx} {rec : N.L → Binds → UnifyK → Bool.L} {a : N.L} {Γ : Scope}
+    {b : N.L} (hb : N.L.Legal S Γ b) :
+    (∀ Γ' b bs k, Scope.Sub Γ Γ' → N.L.Legal S Γ' b → KLU S Γ' k →
+      Bool.L.Legal S Γ' (rec b bs k)) → N.L.Legal S Γ a →
+    ∀ {bs : Binds} {k : UnifyK}, KLU S Γ k → Bool.L.Legal S Γ (N.L.unifySucc rec a b bs k) := by
+  induction hb with
+  | zero => intro _ _ _ _ _; exact .fail
+  | succ hx _ =>
+    intro hrec _ bs k hk
+    exact hrec _ _ bs k (.refl _) hx hk
+  | choice hj _ ih =>
+    intro hrec ha bs k hk
+    exact .choice hj fun q c hq => ih q c hq
+      (fun Γ' b bs k h => hrec Γ' b bs k ((Scope.Sub.choice _ _).trans h))
+      (ha.weaken (Scope.Sub.choice _ _)) (hk.mono (Scope.Sub.choice _ _))
+  | fail => intro _ _ _ _ _; exact .fail
+  | hole =>
+    intro _ ha _ _ hk
+    exact bindK_lg (.succ ha) hk
+  | guard hc _ ih =>
+    intro hrec ha bs k hk
+    exact .guard hc (ih hrec ha hk)
+  | bind _ ih =>
+    intro hrec ha bs k hk
+    exact .bind (ih hrec ha hk)
+  | cut => intro _ _ _ _ _; exact .cut
+
+theorem unifyK_lg {S : TypingCtx} {Γ : Scope} {a : N.L} (ha : N.L.Legal S Γ a) :
+    ∀ {Γ' : Scope}, Scope.Sub Γ Γ' → ∀ {b : N.L} {bs : Binds} {k : UnifyK},
+      N.L.Legal S Γ' b → KLU S Γ' k → Bool.L.Legal S Γ' (N.L.unifyK a b bs k) := by
+  induction ha with
+  | zero => intro _ _ _ _ _ hb hk; exact unifyZero_lg hb hk
+  | succ hx ih =>
+    intro Γ' h b bs k hb hk
+    exact unifySucc_lg hb (fun Γ'' b bs k h' hb' hk' => ih (h.trans h') hb' hk')
+      (hx.weaken h) hk
+  | choice hi _ ih =>
+    intro Γ' h b bs k hb hk
+    exact .choice (InScope.mono h hi) fun q c hq => ih q c hq (h.cons _)
+      (hb.weaken (Scope.Sub.choice _ _)) (hk.mono (Scope.Sub.choice _ _))
+  | fail => intro _ _ _ _ _ _ _; exact .fail
+  | hole =>
+    intro Γ' h b bs k hb hk
+    exact bindK_lg hb hk
+  | guard hc _ ih =>
+    intro Γ' h b bs k hb hk
+    exact .guard (hc.mono h) (ih h hb hk)
+  | bind _ ih =>
+    intro Γ' h b bs k hb hk
+    exact .bind (ih h hb hk)
+  | cut => intro _ _ _ _ _ _ _; exact .cut
+
+/-- **`=:=` on `N.L` is legal** when its operands are (step S7, X6): every guard it emits is a bind
+guard, which keeps the scope, or a guard of an operand. -/
+theorem unify_lg (s : Supply) {S : TypingCtx} {Γ : Scope} {a b : N.L} (ha : N.L.Legal S Γ a)
+    (hb : N.L.Legal S Γ b) : Bool.L.Legal S Γ (unify s a b) :=
+  unifyK_lg ha (.refl _) hb (unify.done_lg _ S Γ)
+
+end N.L
+
+namespace Bool.L
+
+theorem bindK_lg {S : TypingCtx} {Γ : Scope} {b : Bool.L} (hb : Bool.L.Legal S Γ b) :
+    ∀ {i : ID} {bs : Binds} {k : UnifyK}, KLU S Γ k → Bool.L.Legal S Γ (Bool.L.bindK i b bs k) := by
+  induction hb with
+  | false => intro _ _ _ hk; exact hk _ _ (.refl _)
+  | true => intro _ _ _ hk; exact hk _ _ (.refl _)
+  | choice hj _ ih =>
+    intro _ _ _ hk
+    exact .choice hj fun q a hq => ih q a hq (hk.mono (Scope.Sub.choice _ _))
+  | fail => intro _ _ _ _; exact .fail
+  | hole =>
+    intro i bs k hk
+    simp only [Bool.L.bindK]
+    split
+    · exact hk _ _ (.refl _)
+    · exact hk _ _ (.refl _)
+  | guard ha _ ih => intro _ _ _ hk; exact .guard ha (ih hk)
+  | bind _ ih => intro _ _ _ hk; exact .bind (ih hk)
+  | cut => intro _ _ _ _; exact .cut
+
+theorem unifyConst_lg (c : Nat) {S : TypingCtx} {Γ : Scope} {b : Bool.L} (hb : Bool.L.Legal S Γ b) :
+    ∀ {bs : Binds} {k : UnifyK}, KLU S Γ k → Bool.L.Legal S Γ (Bool.L.unifyConst c b bs k) := by
+  induction hb with
+  | false =>
+    intro _ _ hk
+    simp only [Bool.L.unifyConst]
+    split
+    · exact hk _ _ (.refl _)
+    · exact .fail
+  | true =>
+    intro _ _ hk
+    simp only [Bool.L.unifyConst]
+    split
+    · exact hk _ _ (.refl _)
+    · exact .fail
+  | choice hj _ ih =>
+    intro _ _ hk
+    exact .choice hj fun q a hq => ih q a hq (hk.mono (Scope.Sub.choice _ _))
+  | fail => intro _ _ _; exact .fail
+  | hole => intro _ _ hk; exact hk _ _ (.refl _)
+  | guard ha _ ih => intro _ _ hk; exact .guard ha (ih hk)
+  | bind _ ih => intro _ _ hk; exact .bind (ih hk)
+  | cut => intro _ _ _; exact .cut
+
+theorem unifyK_lg {S : TypingCtx} {Γ : Scope} {a : Bool.L} (ha : Bool.L.Legal S Γ a) :
+    ∀ {Γ' : Scope}, Scope.Sub Γ Γ' → ∀ {b : Bool.L} {bs : Binds} {k : UnifyK},
+      Bool.L.Legal S Γ' b → KLU S Γ' k → Bool.L.Legal S Γ' (Bool.L.unifyK a b bs k) := by
+  induction ha with
+  | false => intro _ _ _ _ _ hb hk; exact unifyConst_lg 0 hb hk
+  | true => intro _ _ _ _ _ hb hk; exact unifyConst_lg 1 hb hk
+  | choice hi _ ih =>
+    intro Γ' h b bs k hb hk
+    exact .choice (InScope.mono h hi) fun q c hq => ih q c hq (h.cons _)
+      (hb.weaken (Scope.Sub.choice _ _)) (hk.mono (Scope.Sub.choice _ _))
+  | fail => intro _ _ _ _ _ _ _; exact .fail
+  | hole =>
+    intro Γ' h b bs k hb hk
+    exact bindK_lg hb hk
+  | guard hc _ ih =>
+    intro Γ' h b bs k hb hk
+    exact .guard (hc.mono h) (ih h hb hk)
+  | bind _ ih =>
+    intro Γ' h b bs k hb hk
+    exact .bind (ih h hb hk)
+  | cut => intro _ _ _ _ _ _ _; exact .cut
+
+/-- **`=:=` on `Bool.L` is legal** when its operands are. -/
+theorem unify_lg (s : Supply) {S : TypingCtx} {Γ : Scope} {a b : Bool.L} (ha : Bool.L.Legal S Γ a)
+    (hb : Bool.L.Legal S Γ b) : Bool.L.Legal S Γ (unify s a b) :=
+  unifyK_lg ha (.refl _) hb (unify.done_lg _ S Γ)
+
+end Bool.L
+
+/-! ## The probe of a legal term (the bridge's per-type part) -/
 
 /-- An ID in scope of a map without aliases that decides the scope is live (`scopedInB`). -/
 theorem scopedInB_of_scope {D : DecisionMap} {Γ : Scope} (hA : D.hasAlias = false)
@@ -289,16 +494,16 @@ theorem scopedInB_of_scope {D : DecisionMap} {Γ : Scope} (hA : D.hasAlias = fal
     simp only [DecisionMap.scopedInB, scopedInB_of_scope hA hΓ hp, Bool.true_and, List.any_eq_true]
     exact ⟨_, hmem, by simp [ht]⟩
 
-/-- The references of an atom legal in a scope decided by an alias-free map pass `refsOK`. -/
+/-- The references of an atom legal in a scope that the map decides pass `refsOK`: an ID in scope
+is reachable (`InScope.reach`), aliases or not (step S7, X5: the alias-free premise of step S5 is
+dropped for admission). -/
 theorem AtomRefs.refsOK {S : TypingCtx} {Γ : Scope} {a : LinAtom} (h : AtomRefs S Γ a)
-    {D : DecisionMap} (hA : D.hasAlias = false) (hΓ : ScopeIn D Γ) : a.refsOK S D = true := by
-  simp only [LinAtom.refsOK, List.all_eq_true]
-  intro x hx
-  simp [scopedInB_of_scope hA hΓ (h.refs x hx).1, (h.refs x hx).2]
+    {D : DecisionMap} (hΓ : ScopeIn D Γ) : a.refsOK S D = true :=
+  LinAtom.refsOK_of fun x hx => ⟨InScope.reach hΓ (h.refs x hx).1, (h.refs x hx).2⟩
 
 /-- A decided choice: the branch the map picks extends the scope with the decision's arity. -/
-theorem ScopeIn.pick {D : DecisionMap} {Γ : Scope} (hΓ : ScopeIn D Γ) (hA : D.hasAlias = false)
-    {i : ID} {d : Decision} (hd : D.lookup i = some d) {ars : List Nat} {k : Nat}
+theorem ScopeIn.pick {D : DecisionMap} {Γ : Scope} (hΓ : ScopeIn D Γ)
+    {i : ID} {d : Decision} (hd : D.lookup (D.canon i) = some d) {ars : List Nat} {k : Nat}
     (hk : d.pick ars = some k) : ∃ a, ars[k]? = some a ∧ ScopeIn D ((i, a) :: Γ) := by
   match d, hk with
   | .ctor k' a, hk =>
@@ -308,7 +513,7 @@ theorem ScopeIn.pick {D : DecisionMap} {Γ : Scope} (hΓ : ScopeIn D Γ) (hA : D
       refine ⟨a, ‹_›, fun p a' hm => ?_⟩
       rcases List.mem_cons.mp hm with he | hm
       · cases he
-        exact ⟨k, by rw [DecisionMap.decision, canon_noAlias hA, hd]⟩
+        exact ⟨k, by rw [DecisionMap.decision, hd]⟩
       · exact hΓ p a' hm
     · cases hk
 
@@ -337,10 +542,13 @@ theorem BProbe.map_eq_postOrClash {γ δ : Type} {f : γ → δ} {q : BProbe γ}
     (h : q.map f = .post g a ∨ q.map f = .clash g a) : q = .post g a ∨ q = .clash g a := by
   cases q <;> simp_all [BProbe.map]
 
-/-- **The probe of a legal number term**: at a branch whose map has no alias and decides the
-scope, every post or clash it reaches passes `refsOK`. -/
+/-- **The probe of a legal number term**: at a branch whose map decides the scope, every post or
+clash it reaches passes `refsOK`. Since step S7 there is no alias-free premise: a choice reads its
+ID's decision through the representative (`D.decision`), which is what `ScopeIn` speaks of, and
+admission is reachability, which an ID in scope has (`InScope.reach`). At a bind guard the probe
+either asks for the assumption (no post) or goes on with the body at the same branch. -/
 theorem N.L.Legal.probe {S : TypingCtx} {Γ : Scope} {t : N.L} (hL : N.L.Legal S Γ t)
-    {b : Branch} (hA : b.map.hasAlias = false) :
+    {b : Branch} :
     ScopeIn b.map Γ → ∀ {g : ID} {a : LinAtom},
       (N.L.bprobe b t = .post g a ∨ N.L.bprobe b t = .clash g a) → a.refsOK S b.map = true := by
   induction hL with
@@ -349,13 +557,13 @@ theorem N.L.Legal.probe {S : TypingCtx} {Γ : Scope} {t : N.L} (hL : N.L.Legal S
   | choice _ _ ih =>
     rename_i i ars alts _ _
     intro hΓ _ _ h
-    simp only [N.L.bprobe, canon_noAlias hA] at h
+    simp only [N.L.bprobe] at h
     split at h
     · simp at h
     · rename_i d hd
       split at h
       · rename_i k hk
-        obtain ⟨a, ha, hΓ'⟩ := hΓ.pick hA hd hk
+        obtain ⟨a, ha, hΓ'⟩ := hΓ.pick hd hk
         exact ih k a ha hΓ' h
       · simp at h
   | fail => intro _ _ _ h; simp [N.L.bprobe] at h
@@ -370,49 +578,21 @@ theorem N.L.Legal.probe {S : TypingCtx} {Γ : Scope} {t : N.L} (hL : N.L.Legal S
     intro hΓ _ _ h
     simp only [N.L.bprobe] at h
     split at h
-    · rcases h with h | h <;> cases h; exact ha.refsOK hA hΓ
+    · rcases h with h | h <;> cases h; exact ha.refsOK hΓ
     · split at h
       · exact ih hΓ h
-      · rcases h with h | h <;> cases h; exact ha.refsOK hA hΓ
+      · rcases h with h | h <;> cases h; exact ha.refsOK hΓ
+  | bind _ ih =>
+    intro hΓ _ _ h
+    simp only [N.L.bprobe] at h
+    split at h
+    · exact ih hΓ h
+    all_goals simp at h
   | cut => intro _ _ _ h; simp [N.L.bprobe] at h
-
-/-- **A legal number term never asks for an assumption.** -/
-theorem N.L.Legal.noAssume {S : TypingCtx} {Γ : Scope} {t : N.L} (hL : N.L.Legal S Γ t)
-    (b : Branch) (j : ID) (D' : DecisionMap) : N.L.bprobe b t ≠ .assume j D' := by
-  induction hL with
-  | zero => simp [N.L.bprobe]
-  | succ _ ih =>
-    intro h
-    exact ih (Transport.BProbe.map_eq_assume h)
-  | choice _ _ ih =>
-    rename_i i ars alts _ _
-    simp only [N.L.bprobe]
-    split
-    · simp
-    · split
-      · rename_i d _ k hk
-        obtain ⟨a, ha⟩ := Decision.pick_some hk
-        exact ih k a ha
-      · simp
-  | fail => simp [N.L.bprobe]
-  | hole =>
-    rename_i i _ _
-    simp only [N.L.bprobe]
-    cases hr : N.L.resolve b.map (b.map.length + 1) i with
-    | assume j' D'' => exact absurd hr (N.L.resolve_ne_assume' _ _ _ _ _)
-    | _ => simp [BProbe.lift]
-  | guard _ _ ih =>
-    simp only [N.L.bprobe]
-    split
-    · simp
-    · split
-      · exact ih
-      · simp
-  | cut => simp [N.L.bprobe]
 
 /-- **The probe of a legal Boolean term** (as `N.L.Legal.probe`). -/
 theorem Bool.L.Legal.probe {S : TypingCtx} {Γ : Scope} {t : Bool.L} (hL : Bool.L.Legal S Γ t)
-    {b : Branch} (hA : b.map.hasAlias = Bool.false) :
+    {b : Branch} :
     ScopeIn b.map Γ → ∀ {g : ID} {a : LinAtom},
       (Bool.L.bprobe b t = .post g a ∨ Bool.L.bprobe b t = .clash g a) →
         a.refsOK S b.map = Bool.true := by
@@ -422,13 +602,13 @@ theorem Bool.L.Legal.probe {S : TypingCtx} {Γ : Scope} {t : Bool.L} (hL : Bool.
   | choice _ _ ih =>
     rename_i i ars alts _ _
     intro hΓ _ _ h
-    simp only [Bool.L.bprobe, canon_noAlias hA] at h
+    simp only [Bool.L.bprobe] at h
     split at h
     · simp at h
     · rename_i d hd
       split at h
       · rename_i k hk
-        obtain ⟨a, ha, hΓ'⟩ := hΓ.pick hA hd hk
+        obtain ⟨a, ha, hΓ'⟩ := hΓ.pick hd hk
         exact ih k a ha hΓ' h
       · simp at h
   | fail => intro _ _ _ h; simp [Bool.L.bprobe] at h
@@ -442,66 +622,43 @@ theorem Bool.L.Legal.probe {S : TypingCtx} {Γ : Scope} {t : Bool.L} (hL : Bool.
     intro hΓ _ _ h
     simp only [Bool.L.bprobe] at h
     split at h
-    · rcases h with h | h <;> cases h; exact ha.refsOK hA hΓ
+    · rcases h with h | h <;> cases h; exact ha.refsOK hΓ
     · split at h
       · exact ih hΓ h
-      · rcases h with h | h <;> cases h; exact ha.refsOK hA hΓ
+      · rcases h with h | h <;> cases h; exact ha.refsOK hΓ
+  | bind _ ih =>
+    intro hΓ _ _ h
+    simp only [Bool.L.bprobe] at h
+    split at h
+    · exact ih hΓ h
+    all_goals simp at h
   | cut => intro _ _ _ h; simp [Bool.L.bprobe] at h
-
-/-- **A legal Boolean term never asks for an assumption.** -/
-theorem Bool.L.Legal.noAssume {S : TypingCtx} {Γ : Scope} {t : Bool.L} (hL : Bool.L.Legal S Γ t)
-    (b : Branch) (j : ID) (D' : DecisionMap) : Bool.L.bprobe b t ≠ .assume j D' := by
-  induction hL with
-  | false => simp [Bool.L.bprobe]
-  | true => simp [Bool.L.bprobe]
-  | choice _ _ ih =>
-    rename_i i ars alts _ _
-    simp only [Bool.L.bprobe]
-    split
-    · simp
-    · split
-      · rename_i d _ k hk
-        obtain ⟨a, ha⟩ := Decision.pick_some hk
-        exact ih k a ha
-      · simp
-  | fail => simp [Bool.L.bprobe]
-  | hole =>
-    rename_i i _ _
-    simp only [Bool.L.bprobe]
-    cases hr : Bool.L.resolve b.map i with
-    | assume j' D'' => exact absurd hr (Bool.L.resolve_ne_assume _)
-    | _ => simp [BProbe.lift]
-  | guard _ _ ih =>
-    simp only [Bool.L.bprobe]
-    split
-    · simp
-    · split
-      · exact ih
-      · simp
-  | cut => simp [Bool.L.bprobe]
 
 /-- info: 'KicsLean.N.L.Legal.probe' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms N.L.Legal.probe
 
+/-- **Z7, the semantic content of the bind-guard rule.** A reference reachable at a branch's map is
+reachable at every well-scoped extension of it, in particular after the assumption a bind guard asks
+for (`bchildren`'s `assume` child, aliases included). -/
+theorem bind_rule_sound {D D' : DecisionMap} (hD : D.WellScoped) (hD' : D'.WellScoped)
+    (hsub : ∀ e ∈ D, e ∈ D') {x : ID} (h : D.Reach [] x) : D'.Reach [] x :=
+  DecisionMap.Reach.extends hD hD' hsub h
+
 /-! ## The class of the bridge -/
 
-/-- **The probe of a legal term** (step S5.1, C2): the per-type part of the bridge from legality
-to `RefsLegal`. At a branch whose map has no alias and decides the scope, every post or clash
-passes `refsOK`; and a legal term never asks for an assumption. -/
+/-- **The probe of a legal term** (step S5.1, C2; S7): the per-type part of the bridge from
+legality to `RefsLegal`. At a branch whose map decides the scope, every post or clash passes
+`refsOK`. -/
 class LegalProbe (α : Type) {β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β]
     [Completes α β] [TermTyping α β] [BranchTerm α β] [LegalShape α] : Prop where
   probe : ∀ {S : TypingCtx} {Γ : Scope} {t : α} {b : Branch}, LegalS S Γ t →
-    b.map.hasAlias = false → ScopeIn b.map Γ → ∀ {g : ID} {a : LinAtom},
+    ScopeIn b.map Γ → ∀ {g : ID} {a : LinAtom},
       (BranchTerm.bprobe b t = .post g a ∨ BranchTerm.bprobe b t = .clash g a) →
         a.refsOK S b.map = true
-  noAssume : ∀ {S : TypingCtx} {Γ : Scope} {t : α}, LegalS S Γ t →
-    ∀ (b : Branch) (j : ID) (D' : DecisionMap), BranchTerm.bprobe b t ≠ .assume j D'
 
-instance : LegalProbe N.L (β := Nat) := ⟨fun hL hA hΓ _ _ h => N.L.Legal.probe hL hA hΓ h,
-  fun hL => N.L.Legal.noAssume hL⟩
+instance : LegalProbe N.L (β := Nat) := ⟨fun hL hΓ _ _ h => N.L.Legal.probe hL hΓ h⟩
 
-instance : LegalProbe Bool.L (β := Bool) := ⟨fun hL hA hΓ _ _ h => Bool.L.Legal.probe hL hA hΓ h,
-  fun hL => Bool.L.Legal.noAssume hL⟩
+instance : LegalProbe Bool.L (β := Bool) := ⟨fun hL hΓ _ _ h => Bool.L.Legal.probe hL hΓ h⟩
 
 /-- **Transport** to a lifted type whose branch probe is the reference's, mapped, and whose
 legality gives the reference's of the image. -/
@@ -512,11 +669,8 @@ theorem LegalProbe.ofRef {α ρ β β' : Type} [NonDet α] [Normalize α] [Seman
     (hb : ∀ (b : Branch) (t : α), BranchTerm.bprobe b t = (BranchTerm.bprobe b (toRef t)).map ofRef)
     (hlg : ∀ {S : TypingCtx} {Γ : Scope} {t : α}, LegalS S Γ t → LegalS S Γ (toRef t)) :
     LegalProbe α (β := β) where
-  probe hL hA hΓ _ _ h := by
+  probe hL hΓ _ _ h := by
     rw [hb] at h
-    exact LegalProbe.probe (β := β') (hlg hL) hA hΓ (BProbe.map_eq_postOrClash h)
-  noAssume hL b j D' h := by
-    rw [hb] at h
-    exact LegalProbe.noAssume (β := β') (hlg hL) b j D' (Transport.BProbe.map_eq_assume h)
+    exact LegalProbe.probe (β := β') (hlg hL) hΓ (BProbe.map_eq_postOrClash h)
 
 end KicsLean

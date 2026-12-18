@@ -17,9 +17,10 @@ of the reference schedule, with every premise discharged and nothing taken from 
    same `σ` gives `b` at fuel 0.
 2. **The path, by T8** (`derivation_of_semA`, E9): goodness and typing generated (`t6.good`,
    `t6.typed`); pathwise key consistency generated at every fuel (`t6.keyCons`, step S5.2, C3;
-   `t6_keysOK` stays as a sufficient check, unused); root references from the syntactic form
-   (`N.L.rootRefs_of_guards`), checked by evaluation on the generated term at fuel 0
-   (`t6_rootOK`: legality declines `=:=`, step S5.1). `DemandBound` for the lifted type emitted
+   `t6_keysOK` stays as a sufficient check, unused); references from the generated legality
+   `t6.legal` (`derivation_of_semA_legal`, `LegalS.refsLegal`), which covers `=:=` by the
+   bind-guard rule since step S7.3 (Z7); the fuel-0 check `t6_rootOK` of step S4 is gone.
+   `DemandBound` for the lifted type emitted
    by transport (`Cleap.Tests.N.L.instDemandBound`, step S5.3).
 3. **The run**: `run_witnessed_any` with the generated bound `t6.bbranching` (E10), and
    `run_stream_stop_any` for stopping on (E11). The log premise is gone (T11 covers the empty log).
@@ -34,7 +35,7 @@ namespace Cleap.Bridge.T6Run
 open Cleap.Bridge.PairRoute (enc_ofVal)
 
 open KicsLean (Valuation Coherent ID Branch JDerivation Instance roundI refSchedule DemandBound
-  KeyCons RootRefs KeysOK)
+  KeyCons KeysOK)
 open Cleap.Bridge.PairUnifyGen
 open Cleap.Bridge.T6Joint
 open Cleap.Bridge.AtomPairedGen (s₀)
@@ -44,16 +45,8 @@ theorems use the generated `t6.keyCons`). -/
 theorem t6_keysOK : KeysOK (KicsLean.N.L.guards (t6.L 0 s₀).toRef) = true := by
   decide +kernel
 
-/-- `t6`'s guards at fuel 0 refer only to number roots. -/
-theorem t6_rootOK :
-    (KicsLean.N.L.guards (t6.L 0 s₀).toRef).all (fun e => e.2.rootOK t6.ctx) = true := by
-  decide +kernel
-
 theorem t6_keyCons (σ : Valuation) : KeyCons (β := Cleap.Tests.N) σ (t6.L 0 s₀) :=
   t6.keyCons 0 σ
-
-theorem t6_rootRefs (σ : Valuation) : RootRefs (β := Cleap.Tests.N) t6.ctx σ (t6.L 0 s₀) :=
-  KicsLean.N.L.rootRefs_of_guards (σ := σ) t6_rootOK
 
 /-- **From the source to a derivation** (Q2, steps 1 and 2): an observation `(a, b)` of the
 pair-valued source gives a coherent well-typed `σ` with `x ↦ a` and a joint derivation of `t6` at
@@ -70,8 +63,8 @@ theorem t6_derivation {a b : Nat} (h : Cleap.Source.Obs t6pS (P a b)) :
     have h0' : KicsLean.BranchTerm.semA σ (t6.L 0 s₀).toRef = .value b := h0
     rw [h0']
     rfl
-  obtain ⟨d, br, v, hD, hI⟩ := KicsLean.derivation_of_semA (t6.good 0) (t6.typed 0)
-    (t6_keyCons σ) (t6_rootRefs σ) hc hw hv
+  obtain ⟨d, br, v, hD, hI⟩ := KicsLean.derivation_of_semA_legal (t6.good 0)
+    (t6.typed 0) (t6_keyCons σ) (KicsLean.LegalS.refsLegal (t6.legal 0)) hc hw hv
   exact ⟨σ, hc, ha, d, br, v, hD, hI⟩
 
 /-- **E10, Q26 for `t6`.** For each observation `(a, b)` of the pair-valued source (exactly
@@ -161,8 +154,8 @@ open KicsLean.Linear in
 /-- The store of K5's candidate, on the columns `x`, `x.0`, `y`, with its log. -/
 def t6Leaf : List (List Atom) :=
   ((roundI t6.ctx 5 (refSchedule fun _ => none) t6.R.run 8).candidates.filterMap fun c =>
-    (KicsLean.Linear.exactStore t6.ctx c.answer.branch.map c.answer.branch.log.cols).map fun E =>
-      E.atoms ++ c.answer.branch.log.toAtoms)
+    (KicsLean.Linear.exactStore t6.ctx c.answer.branch.map c.answer.branch.clog.cols).map fun E =>
+      E.atoms ++ c.answer.branch.clog.toAtoms)
 
 open KicsLean.Linear in
 /-- **K6.** The returned model `[1, 0, 0]` certifies the pair `(1, 0)`; the same candidate's store
@@ -361,7 +354,7 @@ theorem t6_not_covered_20 (slice : Nat) (sch : KicsLean.ISchedule) (j : Nat) {σ
 /--
 info: Cleap.Bridge.PairUnifyGen.t6: program Cleap.Bridge.PairUnifyGen.t6.L; typing context: generated (Cleap.Bridge.PairUnifyGen.t6.ctx); reading: joint (`Cleap.Bridge.PairUnifyGen.t6.L` may post an atom)
   certified: Cleap.Bridge.T6Run.t6_certified; scope: every witnessed entry, at every schedule, stopping mode, list of indices and fee slice; typed certification: the conjunction with typing (`Cleap.Bridge.PairUnifyGen.t6.typed`, generated); evidence by hand: [Cleap.Bridge.T6Run.t6_certified]; generated: [Cleap.Bridge.PairUnifyGen.t6.good, Cleap.Bridge.PairUnifyGen.t6.typed]; kind: an instance of the universal theorem `Cleap.Bridge.Certified.of_good_typed` at `Cleap.Bridge.PairUnifyGen.t6.good`, `Cleap.Bridge.PairUnifyGen.t6.typed`; axioms: propext + Quot.sound; typed certification axioms (with `Cleap.Bridge.PairUnifyGen.t6.typed`): propext + Quot.sound
-  covered: Cleap.Bridge.T6Run.t6_covered; specification: supplied: t6pS, viewed by t6View; the reader's term beside it: Source.Tm.free.let_ (Source.Tm.free.let_ (((Source.Tm.var Source.Var.here.there).eq (Source.Tm.var Source.Var.here).succ).guard ((Source.Tm.atom Source.Rel.le [(Int.ofNat 1, Source.Var.here.there)] (Int.negSucc 1)).guard (Source.Tm.var Source.Var.here)))); view laws: Cleap.Bridge.T6Run.t6_viewLaws (projection, anchoring, correspondence); converse: Cleap.Bridge.T6Run.t6_lossless (a lossless enrichment); observations: every observation of the specification (a universal statement); schedule: Cleap.Bridge.defaultSchedule; threshold: per observation and fee slice; reading: joint (`Cleap.Bridge.PairUnifyGen.t6.L` may post an atom); evidence by hand: [Cleap.Bridge.T6Run.t6_covered, Cleap.Bridge.T6Joint.t6p_obs, Cleap.Bridge.T6Run.t6_derivation, Cleap.Bridge.instFaithfulNNat, Cleap.Bridge.PairRoute.enc_ofVal, Cleap.Bridge.T6Joint.t6_joint_paired, Cleap.Bridge.T6Joint.t6_semA, Cleap.Bridge.T6Run.t6_keyCons, Cleap.Bridge.T6Run.t6_rootRefs, Cleap.Bridge.T6Run.t6_rootOK, Cleap.Bridge.T6Run.t6_viewLaws, Cleap.Bridge.T6Run.t6_value, Cleap.Bridge.PairUnifyGen.t6_obs, Cleap.Bridge.PairSound.num?_ofNat, Cleap.Bridge.T6Run.t6_lossless, Cleap.Bridge.PairUnifyGen.t6_obs_le]; generated: [Cleap.Bridge.PairUnifyGen.t6.R, Cleap.Tests.N.L.instLawfulBProbe, Cleap.Bridge.PairUnifyGen.t6.good, Cleap.Bridge.PairUnifyGen.t6.typed, Cleap.Bridge.PairUnifyGen.t6.bbranching, Cleap.Bridge.PairUnifyGen.t6.keyCons]; kind: a theorem about this query; axioms: propext + Quot.sound
+  covered: Cleap.Bridge.T6Run.t6_covered; specification: supplied: t6pS, viewed by t6View; the reader's term beside it: Source.Tm.free.let_ (Source.Tm.free.let_ (((Source.Tm.var Source.Var.here.there).eq (Source.Tm.var Source.Var.here).succ).guard ((Source.Tm.atom Source.Rel.le [(Int.ofNat 1, Source.Var.here.there)] (Int.negSucc 1)).guard (Source.Tm.var Source.Var.here)))); view laws: Cleap.Bridge.T6Run.t6_viewLaws (projection, anchoring, correspondence); converse: Cleap.Bridge.T6Run.t6_lossless (a lossless enrichment); observations: every observation of the specification (a universal statement); schedule: Cleap.Bridge.defaultSchedule; threshold: per observation and fee slice; reading: joint (`Cleap.Bridge.PairUnifyGen.t6.L` may post an atom); evidence by hand: [Cleap.Bridge.T6Run.t6_covered, Cleap.Bridge.T6Joint.t6p_obs, Cleap.Bridge.T6Run.t6_derivation, Cleap.Bridge.instFaithfulNNat, Cleap.Bridge.PairRoute.enc_ofVal, Cleap.Bridge.T6Joint.t6_joint_paired, Cleap.Bridge.T6Joint.t6_semA, Cleap.Bridge.T6Run.t6_keyCons, Cleap.Bridge.T6Run.t6_viewLaws, Cleap.Bridge.T6Run.t6_value, Cleap.Bridge.PairUnifyGen.t6_obs, Cleap.Bridge.PairSound.num?_ofNat, Cleap.Bridge.T6Run.t6_lossless, Cleap.Bridge.PairUnifyGen.t6_obs_le]; generated: [Cleap.Bridge.PairUnifyGen.t6.R, Cleap.Tests.N.L.instLawfulBProbe, Cleap.Bridge.PairUnifyGen.t6.good, Cleap.Bridge.PairUnifyGen.t6.typed, Cleap.Bridge.PairUnifyGen.t6.bbranching, Cleap.Tests.N.L.instLegalProbe, Cleap.Bridge.PairUnifyGen.t6.legal, Cleap.Bridge.PairUnifyGen.t6.keyCons]; kind: a theorem about this query; axioms: propext + Quot.sound
   sound: Cleap.Bridge.T6Run.t6_sound; specification: supplied: t6pS, viewed by t6View; the reader's term beside it: Source.Tm.free.let_ (Source.Tm.free.let_ (((Source.Tm.var Source.Var.here.there).eq (Source.Tm.var Source.Var.here).succ).guard ((Source.Tm.atom Source.Rel.le [(Int.ofNat 1, Source.Var.here.there)] (Int.negSucc 1)).guard (Source.Tm.var Source.Var.here)))); view laws: Cleap.Bridge.T6Run.t6_viewLaws (projection, anchoring, correspondence); converse: Cleap.Bridge.T6Run.t6_lossless (a lossless enrichment); candidates: every candidate of every round, at every schedule and fee slice, under every valuation and instance it represents; reading: joint (`Cleap.Bridge.PairUnifyGen.t6.L` may post an atom); evidence by hand: [Cleap.Bridge.T6Run.t6_sound, Cleap.Bridge.instFaithfulNNat, Cleap.Bridge.T6Run.t6_viewLaws, Cleap.Bridge.T6Run.t6_value, Cleap.Bridge.PairRoute.enc_ofVal, Cleap.Bridge.T6Joint.t6_joint_paired, Cleap.Bridge.T6Joint.t6p_obs, Cleap.Bridge.PairUnifyGen.t6_obs, Cleap.Bridge.PairSound.num?_ofNat, Cleap.Bridge.T6Run.t6_lossless, Cleap.Bridge.PairUnifyGen.t6_obs_le]; generated: [Cleap.Bridge.PairUnifyGen.t6.good, Cleap.Bridge.PairUnifyGen.t6.typed]; kind: an instance of the universal theorem `Cleap.Bridge.ViewLaws.sourceSound` at `Cleap.Bridge.T6Run.t6_viewLaws`, `Cleap.Bridge.PairUnifyGen.t6.good`, `Cleap.Bridge.PairUnifyGen.t6.typed`; axioms: propext + Quot.sound
   certified and covered (the literal conjunction of the two, not correctness): derived (`Cleap.Bridge.certified_covered`), for every observation, not registered
   correct: derived (`Cleap.Bridge.Correct`: certified, source-sound and covered for one specification and view), not registered

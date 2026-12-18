@@ -73,13 +73,33 @@ def toAtom (cols : List ID) (a : LinAtom) : Atom :=
 /-- The table is checked for `a`: every referenced ID has a column. -/
 def colsOK (cols : List ID) (a : LinAtom) : Bool := a.refs.all cols.contains
 
-/-- **Validity of the references (K5)**: every referenced ID is live under the map (in its scope)
-and has the type code of numbers. A field of a root decided to zero is not live; a pair-typed ID has
-the wrong type code. -/
+/-- **Validity of the references (K5), through representatives (step S7, X2)**: every referenced ID
+is reachable under the map (G9's `Reach`: a field's parent's **representative** carries a constructor
+decision with that field) and has the type code of numbers. A field of a root decided to zero is not
+reachable; a field of an aliased parent is reachable when the alias locates a decision; a pair-typed
+ID has the wrong type code. -/
 def refsOK (S : TypingCtx) (D : DecisionMap) (a : LinAtom) : Bool :=
+  a.refs.all fun x => D.reachB [] x && typeCodeOf S x == some .nat
+
+/-- **The raw-scope check** of steps C3a to S5: every referenced ID is in the raw scope of the map
+(`ScopedIn`: a field needs a constructor decision at its parent itself). It is the precondition of
+the exact store on a column list, and, on a map without aliases, the same as `refsOK`
+(`LinAtom.refsOK_eq_scoped`). -/
+def refsScoped (S : TypingCtx) (D : DecisionMap) (a : LinAtom) : Bool :=
   a.refs.all fun x => D.scopedInB x && typeCodeOf S x == some .nat
 
 /-! ## Laws -/
+
+/-- On a list without duplicates, `idxIn` finds the position of each element. -/
+theorem idxIn_getElem : ∀ {U : List ID}, U.Nodup → ∀ (k : Nat) (hk : k < U.length), idxIn U U[k] = k
+  | v :: vs, hn, k, hk => by
+    obtain ⟨hv, hn'⟩ := List.nodup_cons.mp hn
+    cases k with
+    | zero => simp [idxIn]
+    | succ k =>
+      have hk' : k < vs.length := by simpa using hk
+      have hne : v ≠ vs[k] := fun h => hv (h ▸ List.getElem_mem hk')
+      simp only [idxIn, List.getElem_cons_succ, if_neg hne, idxIn_getElem hn' k hk']
 
 theorem idxIn_lt : ∀ {U : List ID} {u : ID}, u ∈ U → idxIn U u < U.length
   | v :: vs, u, h => by

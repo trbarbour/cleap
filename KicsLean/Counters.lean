@@ -40,7 +40,7 @@ built store. -/
 def invokes (f : Nat) (b : Branch) : Nat :=
   if b.log.isEmpty then 0
   else if f = 0 then 0
-  else match exactStore S b.map b.log.cols with
+  else match exactStore S b.map b.clog.cols with
     | none => 0
     | some _ => 1
 

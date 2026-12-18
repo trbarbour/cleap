@@ -18,9 +18,11 @@ predicate and lemmas:
   `q.legal : ∀ n, KicsLean.LegalS q.ctx [] (q.L n Supply.root)` (the type code of each free
   variable closes by computation, as in typing).
 
-Declined, with the reason recorded (Fable's ruling): `=:=` (a binding guard can alias a parent:
-A4), rigid calls and embedded values (`Known`, `Embed`: no legality laws), products (no `Prod.L`
-legality). A failure is recorded and leaves everything else in place (K11).
+`=:=` is legal since step S7 (X6): a binding guard keeps the scope, since a reference reachable
+before the assumption stays reachable after it (`KicsLean.bind_rule_sound`); each connected type
+has `T.L.unify_lg`. Declined, with the reason recorded (Fable's ruling): rigid calls and embedded
+values (`Known`, `Embed`: no legality laws), products (no `Prod.L` legality). A failure is
+recorded and leaves everything else in place (K11).
 -/
 
 open Lean Elab Command Meta Term
@@ -65,7 +67,7 @@ def legalLemmaIdents (env : Environment) : Array Ident := Id.run do
     mkCIdent ``KicsLean.ensure.L_lg, mkCIdent ``Cleap.choice2_lg, mkCIdent ``Cleap.idAt_inScope,
     mkCIdent ``KicsLean.supply_inScope, mkCIdent ``KicsLean.LegalS.fail,
     mkCIdent ``KicsLean.LegalS.cut, mkCIdent ``KicsLean.LegalS.choice,
-    mkCIdent ``KicsLean.LegalS.guard,
+    mkCIdent ``KicsLean.LegalS.guard, mkCIdent ``KicsLean.LegalS.bind,
     -- `atom!`: the atom, then its literal operand list.
     mkCIdent ``KicsLean.linAtom_lg, mkCIdent ``KicsLean.OpsLegal.nil,
     mkCIdent ``KicsLean.OpsLegal.cons]
@@ -98,8 +100,6 @@ def legalWalk : ScopeWalk where
 def legalDeclined? (env : Environment) (n : Name) : Option String := Id.run do
   let some v := env.find? n |>.bind (·.value?) | return none
   let used := v.getUsedConstants
-  if used.any (· == ``KicsLean.unify) then
-    return some "`=:=` is declined: a binding guard can alias a parent, and legality is stated for terms without aliases (A4)"
   if used.any fun c => c == ``KicsLean.Known.known || c.getPrefix == `KicsLean &&
       (c.toString.startsWith "KicsLean.rigid") then
     return some "rigid calls are declined: `Known` has no legality law"

@@ -1,4 +1,4 @@
-import KicsLean.AtomTheory
+import KicsLean.Canonize
 import KicsLean.SortedSearch
 
 /-!
@@ -51,15 +51,24 @@ structure Branch where
 /-- The root branch. -/
 def Branch.root : Branch := ⟨[], []⟩
 
-/-- **K5. Validity.** -/
+/-- **K5. Validity**, through representatives (step S7, X2). -/
 structure Branch.Valid (S : TypingCtx) (b : Branch) : Prop where
   /-- The bindings are well-scoped (G8). -/
   ws : b.map.WellScoped
   /-- The bindings are compatible with the typing context (D28). -/
   compat : Compatible S b.map
-  /-- Every atom refers to live IDs of the number type code. -/
-  refs : ∀ e ∈ b.log, ∀ x ∈ e.2.refs, b.map.ScopedIn x ∧ typeCodeOf S x = some .nat
+  /-- Every atom refers to reachable IDs (G9's `Reach`) of the number type code. -/
+  refs : ∀ e ∈ b.log, ∀ x ∈ e.2.refs, b.map.Reach [] x ∧ typeCodeOf S x = some .nat
   /-- No key has two payloads: each key is logged once. -/
+  keys : (b.log.map Prod.fst).Nodup
+
+/-- **The raw-scope validity** of steps C3a to S5: references in the raw scope of the map
+(`ScopedIn`). It is what the exact store of a log's columns needs; a valid branch's **canonized**
+log has it (`Branch.Valid.canonize`), and without aliases it is validity (`Branch.valid_iff_scoped`). -/
+structure Branch.ScopedValid (S : TypingCtx) (b : Branch) : Prop where
+  ws : b.map.WellScoped
+  compat : Compatible S b.map
+  refs : ∀ e ∈ b.log, ∀ x ∈ e.2.refs, b.map.ScopedIn x ∧ typeCodeOf S x = some .nat
   keys : (b.log.map Prod.fst).Nodup
 
 /-- **K6. The joint meaning of a branch.** -/
@@ -69,13 +78,45 @@ structure Branch.Holds (S : TypingCtx) (σ : Valuation) (b : Branch) : Prop wher
   sat : σ ⊨ b.map
   atoms : b.log.AllTrue σ
 
-/-- The references of a valid branch are checked by `refsOK`. -/
-theorem LinAtom.refsOK_spec {S : TypingCtx} {D : DecisionMap} {a : LinAtom}
-    (h : a.refsOK S D = true) : ∀ x ∈ a.refs, D.ScopedIn x ∧ typeCodeOf S x = some .nat := by
-  intro x hx
-  have := List.all_eq_true.mp h x hx
-  simp only [Bool.and_eq_true, beq_iff_eq] at this
-  exact ⟨DecisionMap.scopedInB_sound D x this.1, this.2⟩
+/-- **The canonized log of a branch (X4)**: its log read through the representatives of its map.
+The store of the branch is built from its columns. -/
+def Branch.clog (b : Branch) : AtomLog := b.log.canonize b.map
+
+/-- A valid branch's log is true exactly when its canonized log is. -/
+theorem Branch.Valid.allTrue_clog {S : TypingCtx} {b : Branch} (hV : b.Valid S) {σ : Valuation}
+    (hc : Coherent σ) (hs : σ ⊨ b.map) : b.clog.AllTrue σ ↔ b.log.AllTrue σ :=
+  allTrue_canonize_iff hV.ws (fun e he x hx => (hV.refs e he x hx).1) hc hs
+
+/-- A valid branch whose log is read through representatives has every reference in raw scope. -/
+theorem Branch.Valid.canonize {S : TypingCtx} {b : Branch} (hV : b.Valid S) :
+    Branch.ScopedValid S ⟨b.map, b.clog⟩ where
+  ws := hV.ws
+  compat := hV.compat
+  refs := by
+    intro e he x hx
+    simp only [Branch.clog, AtomLog.canonize, List.mem_map] at he
+    obtain ⟨e₀, he₀, rfl⟩ := he
+    rw [LinAtom.refs_rename] at hx
+    obtain ⟨x₀, hx₀, rfl⟩ := List.mem_map.mp hx
+    obtain ⟨hre, hty⟩ := hV.refs e₀ he₀ x₀ hx₀
+    exact ⟨canon_scopedIn hV.ws hre, by rw [typeCodeOf_canon hV.compat]; exact hty⟩
+  keys := by rw [Branch.clog, AtomLog.keys_canonize]; exact hV.keys
+
+/-- A raw-scope valid branch is valid. -/
+theorem Branch.ScopedValid.valid {S : TypingCtx} {b : Branch} (h : b.ScopedValid S) : b.Valid S :=
+  ⟨h.ws, h.compat, fun e he x hx => ⟨DecisionMap.ScopedIn.reach h.ws (h.refs e he x hx).1,
+    (h.refs e he x hx).2⟩, h.keys⟩
+
+/-- **X5 for validity.** Without aliases, validity is raw-scope validity. -/
+theorem Branch.valid_iff_scoped {S : TypingCtx} {b : Branch} (h : b.map.hasAlias = false) :
+    b.Valid S ↔ b.ScopedValid S :=
+  ⟨fun hV => ⟨hV.ws, hV.compat, fun e he x hx =>
+      ⟨(reach_iff_scopedIn hV.ws h x).mp (hV.refs e he x hx).1, (hV.refs e he x hx).2⟩, hV.keys⟩,
+    Branch.ScopedValid.valid⟩
+
+/-- Without aliases the canonized log is the log. -/
+theorem Branch.clog_noAlias {b : Branch} (h : b.map.hasAlias = false) : b.clog = b.log :=
+  AtomLog.canonize_noAlias h b.log
 
 theorem Branch.valid_root (S : TypingCtx) : Branch.root.Valid S where
   ws := DecisionMap.wellScoped_nil
@@ -1054,14 +1095,15 @@ theorem Branch.Valid.post {S : TypingCtx} {b : Branch} (hb : b.Valid S) {g : ID}
   keys := List.nodup_cons.mpr ⟨lookup_none_not_mem hl, hb.keys⟩
 
 /-- **V1, binding.** Moving to a well-scoped compatible map that extends the old one keeps a
-branch valid: references stay live (`ScopedIn` is monotone) and type codes do not depend on the map. -/
+branch valid: references stay reachable (`Reach.extends`, aliases included), though their
+representatives may change, and type codes do not depend on the map. -/
 theorem Branch.Valid.extend {S : TypingCtx} {b : Branch} (hb : b.Valid S) {D' : DecisionMap}
     (hws : D'.WellScoped) (hC : Compatible S D') (hsub : ∀ e ∈ b.map, e ∈ D') :
     Branch.Valid S ⟨D', b.log⟩ where
   ws := hws
   compat := hC
   refs := fun e he x hx =>
-    ⟨DecisionMap.ScopedIn.mono hsub (hb.refs e he x hx).1, (hb.refs e he x hx).2⟩
+    ⟨DecisionMap.Reach.extends hb.ws hws hsub (hb.refs e he x hx).1, (hb.refs e he x hx).2⟩
   keys := hb.keys
 
 /-! ## Axioms (pinned) -/

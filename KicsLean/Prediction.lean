@@ -48,6 +48,12 @@ theorem JEdges.holds_start {b b' : Branch} {es : List (Nat × Nat)}
   | nil _ hh => exact hh
   | step _ hh _ _ _ _ => exact hh
 
+theorem JEdges.valid_start {b b' : Branch} {es : List (Nat × Nat)}
+    (h : JEdges S t σ pol b es b') : b.Valid S := by
+  cases h with
+  | nil hv _ => exact hv
+  | step hv _ _ _ _ _ => exact hv
+
 /-- Forgetting the edges gives the joint path. -/
 theorem JEdges.toJPath {b b' : Branch} {es : List (Nat × Nat)}
     (h : JEdges S t σ pol b es b') : JPath S t σ b es.length b' := by
@@ -111,7 +117,7 @@ theorem JEdges.toEdgePath {root : Branch × Nat} :
     intro i c₀ hm
     obtain ⟨c₁, hc₁⟩ := prune_keep S solver pol _ (split c₀ (bchildren S b (BranchTerm.bprobe b t)).length)
       (by rw [split_length]; exact Nat.le_refl _) b₁ hc
-      (refute_false_of_holds S solver hj.holds_start)
+      (refute_false_of_holds S solver hj.valid_start hj.holds_start)
     have hm₁ : (b₁, c₁) ∈ glevels (keptP S solver pol t) root (i + 1) :=
       List.mem_flatMap.mpr ⟨(b, c₀), hm, hc₁⟩
     obtain ⟨k', hk', hp⟩ := ih (i + 1) c₁ hm₁

@@ -42,10 +42,10 @@ def sview (r : IRounds KicsLean.N.L) : List (Nat × Nat × Nat × List Int) :=
 
 /-! ## Z6: `sib` through the run theorem -/
 
-theorem leaf_store_some : ∃ E, exactStore ctx6 leafB.map leafB.log.cols = some E ∧
-    checkModel (E.atoms ++ leafB.log.toAtoms) [4] = true := by
+theorem leaf_store_some : ∃ E, exactStore ctx6 leafB.map leafB.clog.cols = some E ∧
+    checkModel (E.atoms ++ leafB.clog.toAtoms) [4] = true := by
   have hs := leaf_store
-  cases hE : exactStore ctx6 leafB.map leafB.log.cols with
+  cases hE : exactStore ctx6 leafB.map leafB.clog.cols with
   | none => rw [hE] at hs; cases hs
   | some E =>
     rw [hE] at hs
@@ -84,8 +84,8 @@ theorem sib_stream_8 :
 /-- The fixed-radius run: the reference stages, one solver of radius 3, no closer. -/
 def fixed3 : ISchedule := ISchedule.const (refSolver 3) refStage
 
-theorem leaf_store_eq : (exactStore ctx6 leafB.map leafB.log.cols).map
-    (fun E => E.atoms ++ leafB.log.toAtoms) = some [.le ⟨[-1], 0⟩, .eq ⟨[2], -8⟩] := by
+theorem leaf_store_eq : (exactStore ctx6 leafB.map leafB.clog.cols).map
+    (fun E => E.atoms ++ leafB.clog.toAtoms) = some [.le ⟨[-1], 0⟩, .eq ⟨[2], -8⟩] := by
   decide +kernel
 
 /-- Every model of the leaf's store gives its column `4`. -/
@@ -103,7 +103,7 @@ theorem z2_label (credit : Nat) (m : List Int) :
     leafLabel ctx6 (refSolver 3) credit leafB ≠ some (.witnessed m) := by
   intro hl
   have hs := leaf_store_eq
-  cases hE : exactStore ctx6 leafB.map leafB.log.cols with
+  cases hE : exactStore ctx6 leafB.map leafB.clog.cols with
   | none => rw [hE] at hs; cases hs
   | some E =>
     rw [hE] at hs
@@ -120,7 +120,7 @@ theorem z2_label (credit : Nat) (m : List Int) :
         have h4 := leaf_models_four hs (solve_model_sound _ _ _ _ Δ hΔ)
         have hle := refSolverC_model_le (fun _ => none) 3 credit _ hΔ
         simp only [envOf] at h4
-        cases m with
+        cases m' with
         | nil => simp at h4
         | cons x xs =>
           simp only [List.getD_cons_zero] at h4
@@ -192,8 +192,8 @@ is a model of the same store. -/
 theorem two_round : (searchP ctx6 (refSolver 2) 100 5 two 10).candidates.map
     (fun c => (c.answer.branch.log.isEmpty, c.answer.branch.log.cols,
       match c.label with | .witnessed m => some m | .unresolved => none,
-      (exactStore ctx6 c.answer.branch.map c.answer.branch.log.cols).map
-        (fun E => checkModel (E.atoms ++ c.answer.branch.log.toAtoms) [1]))) =
+      (exactStore ctx6 c.answer.branch.map c.answer.branch.clog.cols).map
+        (fun E => checkModel (E.atoms ++ c.answer.branch.clog.toAtoms) [1]))) =
     [(false, [Cleap.Tests.Constrained.xId], some [0], some true)] := by
   decide +kernel
 
