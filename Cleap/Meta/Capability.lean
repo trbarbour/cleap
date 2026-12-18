@@ -140,8 +140,13 @@ fill one slot, neither replacing the other, are diagnosed at the first command t
 import itself). The diagnostic lists the registrations sorted by name, so it doesn't depend on the
 order of the imports. -/
 
-/-- Theorems replaced in their slot (Y6): `old ↦ new`. -/
+/-- Theorems replaced in their slot (Y6): `key ++ old ↦ new`, keyed by the slot and the theorem
+together (Codex on PR 158), so that a theorem replaced in one slot still counts in every other slot
+it fills. -/
 initialize replacedExt : MapExt Name ← registerMapExt `Cleap.Meta.replacedExt
+
+/-- The key of a replacement: the slot and the replaced theorem. -/
+def replacedKey (key old : Name) : Name := key ++ old
 
 /-- Every registration in the slot `key`, from the imported modules and this one, with its module,
 without repeats, sorted by the theorem's name. -/
@@ -165,7 +170,7 @@ def slotKeys (q : Name) : List (String × Name) :=
 /-- **The conflict in a slot** (Y6): more than one registration that no other replaced. -/
 def slotConflict? (q : Name) (slot : String) (key : Name) : MetaM (Option MessageData) := do
   let env ← getEnv
-  let live := (← slotEntries key).filter fun (t, _) => (findIn replacedExt env t).isNone
+  let live := (← slotEntries key).filter fun (t, _) => (findIn replacedExt env (replacedKey key t)).isNone
   if live.size ≤ 1 then return none
   let items := ", ".intercalate (live.toList.map fun (t, m) => s!"`{t}` (module `{m}`)")
   return some m!"logic: the slot `{slot}` of `{q}` is filled by {live.size} registrations, none of which replaces the others: {items}; imported modules that fill one slot are diagnosed at the first command that reads it (Y6 of doc/TASK-B5.md)"
@@ -189,7 +194,7 @@ def claimSlot (q : Name) (slot : String) (key thm : Name) (replaces? : Option Na
   | some old, some r =>
     unless old == r do
       throwError "logic: `{thm}` says it replaces `{r}`, but the slot `{slot}` of `{q}` is filled by `{old}`"
-    modifyEnv fun env => replacedExt.addEntry env (old, thm)
+    modifyEnv fun env => replacedExt.addEntry env (replacedKey key old, thm)
 
 /-- The lift `q.L` of a logic definition `q`. -/
 def liftOf (q : Name) : MetaM Name := do
@@ -681,6 +686,27 @@ def viewFactStatement? (thm q : Name) (P ty : Expr) : MetaM (Option (Name × Str
   | _ =>
     return some (lossKey q, "strict loss", ← mk h #[eSup, eRd, out, args.back!])
 
+/-- **A replacement of the laws of a supplied view** (Y6; Codex on PR 158): the converse, the facts
+of the view and the claims of the supplied specification were checked against the laws they were
+registered with, so a replacement that changes the view, the supplied specification or the
+projection is refused while any of them is registered. -/
+def checkLawsReplacement (thm q : Name) (view eSup out : Expr) : MetaM Unit := do
+  let env ← getEnv
+  let some old := findIn capabilityExt env (viewKey q) | return
+  let some (_, _, view', eSup', _, out') := viewLawsArgs? (← thmType old)
+    | throwError "logic: internal error, `{old}` does not state `ViewLaws`"
+  if (← isDefEq view view') && (← isDefEq eSup eSup') && (← isDefEq out out') then return
+  let mut deps : Array Name := #[]
+  for key in [losslessKey q, domainKey q, specFactKey q, lossKey q] do
+    if let some t := findIn capabilityExt env key then deps := deps.push t
+  for c in [Capability.covered, .sound] do
+    if let some t := findIn capabilityExt env (c.key q) then
+      let args := (← thmType t).getAppArgs
+      let e := if c == .covered then args[12]! else args[11]!
+      if ← isDefEq e eSup' then deps := deps.push t
+  unless deps.isEmpty do
+    throwError "logic: `{thm}` replaces the laws `{old}` with another view, supplied specification or projection, but {", ".intercalate (deps.toList.map fun t => s!"`{t}`")} were checked against `{old}` and would no longer be about the registered laws; a replacement keeps the view, the supplied specification and the projection while these are registered (Y6 of doc/TASK-B5.md)"
+
 /-- **Registers the laws of a supplied view** (step B4, Z6, Z7; `@[logic_view q]`): a theorem
 `ViewLaws q.ctx P view eSup (source% q) out` about `q`'s program and its reader's term, or, once
 those are registered, the converse `Lossless eSup (source% q) out` for the same specification and
@@ -711,6 +737,7 @@ def registerView (thm q : Name) (replaces? : Option Name := none) : MetaM Unit :
       throwError "logic: the laws of a view cannot be stated for `{q}` with its own instances: {e.toMessageData}"
     unless ← isDefEq ty expected do
       throwError "logic: `{thm}` states the laws of a view with other instances or another encoding than `{q}`'s program and its registered encoding; expected{indentExpr expected}"
+    if replaces?.isSome then checkLawsReplacement thm q view eSup out
     claimSlot q "view laws" (viewKey q) thm replaces?
     modifyEnv fun env => capabilityExt.addEntry env (viewKey q, thm)
     return
@@ -995,6 +1022,8 @@ def paramBundle (q l : Name) : MetaM (Bool × Bool) := do
 
 /-- The outcome of each capability of `q`. -/
 def capabilities (q : Name) : MetaM (List (Capability × Outcome)) := do
+  -- Every report reads the slots through here, so each enforces the slot rule (Y6; Codex on PR 158).
+  checkSlots q
   let env ← getEnv
   let l ← liftOf q
   let prog ← programOf q

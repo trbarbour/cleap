@@ -452,6 +452,51 @@ info: Cleap.Bridge.PairUnifyGen.t6: program Cleap.Bridge.PairUnifyGen.t6.L; typi
 
 /-! ## Pins -/
 
+/-! ## Replacements (Codex on PR 158)
+
+A replacement of the laws of a supplied view keeps the view, the specification and the projection
+while facts and claims checked against the old laws are registered; and a theorem replaced in one
+slot still counts in every other slot it fills. -/
+
+/-- Laws of another view of `oneTwoB`: one that returns nothing. -/
+theorem oneTwoB_lawsNone : Cleap.Bridge.ViewLaws oneTwoB.ctx oneTwoB.L
+    (filtView (fun _ : N => false) v10) oneZeroS (source% oneTwoB) fstOut :=
+  filtView_laws _ _ _ _ _ _ _ oneZero_obs (fun _ h => absurd h (by decide)) fun v hv => by
+    rw [obs_oneZero hv]; exact oneTwoB_obs1
+
+-- Another view, while the facts and claims of `oneTwoB_laws` are registered: refused.
+/-- error: logic: `Cleap.Bridge.B5Tests.oneTwoB_lawsNone` replaces the laws `Cleap.Bridge.B5Tests.oneTwoB_laws` with another view, supplied specification or projection, but `Cleap.Bridge.B5Tests.oneTwoB_partial`, `Cleap.Bridge.B5Tests.oneTwoB_spec`, `Cleap.Bridge.B5Tests.oneTwoB_loss`, `Cleap.Bridge.B5Tests.oneTwoB_covered`, `Cleap.Bridge.B5Tests.oneTwoB_sound` were checked against `Cleap.Bridge.B5Tests.oneTwoB_laws` and would no longer be about the registered laws; a replacement keeps the view, the supplied specification and the projection while these are registered (Y6 of doc/TASK-B5.md) -/
+#guard_msgs in
+attribute [logic_view oneTwoB replaces oneTwoB_laws] oneTwoB_lawsNone
+
+/-- The same laws again. -/
+theorem oneTwoB_laws' :
+    Cleap.Bridge.ViewLaws oneTwoB.ctx oneTwoB.L oneView oneZeroS (source% oneTwoB) fstOut :=
+  oneTwoB_laws
+
+-- The same view, specification and projection: accepted.
+attribute [logic_view oneTwoB replaces oneTwoB_laws] oneTwoB_laws'
+
+theorem oneQ_certA : Cleap.Bridge.Certified oneQ.ctx oneQ.L :=
+  Cleap.Bridge.Certified.of_good_typed oneQ.good oneQ.typed
+
+theorem oneQ_certB : Cleap.Bridge.Certified oneQ.ctx oneQ.L :=
+  Cleap.Bridge.Certified.of_good_typed oneQ.good oneQ.typed
+
+attribute [logic_capability oneQ certified] oneQ_certA
+attribute [logic_capability oneQ certified replaces oneQ_certA] oneQ_certB
+
+-- Two imported modules that both fill a slot `probe`, one with `oneQ_certA` (entries added directly,
+-- as an import adds them): `oneQ_certA` is replaced in `oneQ`'s slot, not in this one.
+run_meta Lean.modifyEnv (fun env => Cleap.Meta.capabilityExt.addEntry
+  (Cleap.Meta.capabilityExt.addEntry env (`probe.certified, ``oneQ_certA)) (`probe.certified, ``oneQ_certB))
+
+/-- info: logic: the slot `certified` of `probe` is filled by 2 registrations, none of which replaces the others: `Cleap.Bridge.B5Tests.oneQ_certA` (module `Cleap.Bridge.B5Tests`), `Cleap.Bridge.B5Tests.oneQ_certB` (module `Cleap.Bridge.B5Tests`); imported modules that fill one slot are diagnosed at the first command that reads it (Y6 of doc/TASK-B5.md) -/
+#guard_msgs in
+run_meta do
+  let m? ← Cleap.Meta.slotConflict? `probe "certified" `probe.certified
+  Lean.logInfo (m?.getD m!"no conflict")
+
 /-- info: 'Cleap.Bridge.B5Tests.filtView_laws' does not depend on any axioms -/
 #guard_msgs in #print axioms filtView_laws
 
