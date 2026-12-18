@@ -306,12 +306,32 @@ theorem expand_noAlias {D : DecisionMap} (h : D.hasAlias = false) (A : AtomLog) 
   rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem (by omega)]
   rfl
 
+/-- **I3, the raw order.** Entry `k` of the expansion is the canonical model's entry at the
+representative of raw column `k`, wherever that representative sits among the canonical columns:
+the expanded vector is in the raw order, whatever the canonical order. -/
+theorem expand_getElem (D : DecisionMap) (A : AtomLog) (m : List Int) (k : Nat)
+    (hk : k < A.cols.length) :
+    (A.expand D m)[k]? = some (envOf m (idxIn (A.canonize D).cols (D.canon A.cols[k]))) := by
+  have hk' : k < ((A.colMap D).map (envOf m)).length := by
+    rw [List.length_map, length_colMap]; exact hk
+  rw [expand, List.getElem?_append_left hk']
+  simp [colMap, hk]
+
+/-- **I4, a repeated column.** Two raw columns with one representative read one canonical entry:
+their expanded entries are equal. -/
+theorem expand_repeat (D : DecisionMap) (A : AtomLog) (m : List Int) {i j : Nat}
+    (hi : i < A.cols.length) (hj : j < A.cols.length) (h : D.canon A.cols[i] = D.canon A.cols[j]) :
+    (A.expand D m)[i]? = (A.expand D m)[j]? := by
+  rw [expand_getElem D A m i hi, expand_getElem D A m j hj, h]
+
 end AtomLog
 
 /-! ## Axioms (pinned) -/
 
 /-- info: 'KicsLean.AtomLog.expand_cert' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms AtomLog.expand_cert
+/-- info: 'KicsLean.AtomLog.expand_repeat' depends on axioms: [propext] -/
+#guard_msgs in #print axioms AtomLog.expand_repeat
 /-- info: 'KicsLean.allTrue_canonize_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms allTrue_canonize_iff
 

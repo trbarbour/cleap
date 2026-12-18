@@ -4,7 +4,8 @@ import KicsLean.IntervalCloser
 /-!
 # KicsLean.S7Matrix: the column mismatch and the matrix through the witness stream (step S7)
 
-doc/TASK-S7.md S7.0 (Z1, I1), S7.2 (I2) and S7.4 (I3, I4).
+doc/TASK-S7.md S7.0 (Z1, I1), S7.2 (I2) and S7.4 (I3, I4; general statements in
+`KicsLean.Canonize`: `AtomLog.expand_getElem`, `AtomLog.expand_repeat`).
 
 * **Z1, the mismatch.** With M1's map (`x` opened, `y` aliased to `x`), a log with one post on
   `x.0` and one on `y.0` has two raw columns and one canonical column: both references have the
@@ -104,5 +105,57 @@ def beforeSwitch : List (List (Nat × Nat × Nat × List Int) × List (ID × Ref
 -- The rows that changed: M1, M2, M6 and Z1.
 #guard (([tM1, tM2, tM3, tM4, tM5, tM6, tM7, tZ].map runv).zip beforeSwitch).map
   (fun p => p.1 == p.2) == [false, false, true, true, true, false, true, false]
+
+/-! ## I3 and I4: the raw order and repeated columns (S7.4)
+
+The canonical columns are the representatives of the raw ones, in the order `nubID` gives them,
+which need not be the raw order: in `tI3` the raw columns are `[x.0, z, y]` and the canonical
+ones `[z, x.0]` (`y`'s representative is `x.0`). The witness is the expansion (`AtomLog.expand`):
+the raw vector `[0, 1, 0]`, in the raw order, where the canonical model is `[1, 0]`. The general
+statements are `AtomLog.expand_getElem` (I3) and `AtomLog.expand_repeat` (I4). -/
+
+/-- A third number root `z`, beside `x` and `y`. -/
+def z : ID := .prog [5]
+def g3 : ID := .prog [6]
+def ctx3 : TypingCtx := fun p => if p = [0] ∨ p = [1] ∨ p = [5] then some (.data .nat) else none
+/-- The atom `i ≥ 1`. -/
+def ge1 (i : ID) : LinAtom := ⟨[(i, -1)], 1, .le⟩
+/-- The atom `i ≤ 0`. -/
+def le0 (i : ID) : LinAtom := ⟨[(i, 1)], 0, .le⟩
+
+/-- I3: `x =:= succ _`, `y =:= x.0`, then `y ≤ 0`, `z ≥ 1`, `x.0 ≤ 0`. -/
+def tI3 : N.L := .guard g0 (.bind [(x, .ctor 1 1), (y, .alias x0)])
+  (.guard g1 (.atom (le0 y)) (.guard g2 (.atom (ge1 z)) (.guard g3 (.atom (le0 x0)) .zero)))
+/-- I4: M1's map, then `x.0 ≥ 1` and `y.0 ≤ 2`: the raw columns `y.0` and `x.0` share the
+representative `x.0`. -/
+def tI4 : N.L := .guard g0 (.bind [(x, .ctor 1 1), (x, .alias y)])
+  (.guard g1 (.atom (ge1 x0)) (.guard g2 (.atom (at2 y0)) .zero))
+
+/-- A witness row with the raw and canonical columns: (index, raw columns, canonical columns,
+witnessed vector), and the last round's refusals. -/
+def runc (S : TypingCtx) (t : N.L) : List (Nat × List ID × List ID × List Int) ×
+    List (ID × RefusalReason) :=
+  let r := searchIStages S 5 (refSchedule intervalCloser) false (fun _ _ => t) [0, 1, 2, 3, 4, 5]
+    IRounds.start
+  (r.witnesses.map (fun w => (w.1, w.2.2.answer.branch.log.cols, w.2.2.answer.branch.clog.cols,
+      match w.2.2.label with
+      | .witnessed m => m
+      | .unresolved => [])),
+    r.last.refused.map (fun q => (q.key, q.reason)))
+
+-- I3. Canonical columns `[z, x.0]` against raw `[x.0, z, y]`; the witness `[0, 1, 0]` is in
+-- the raw order (`x.0 = 0`, `z = 1`, `y = 0`).
+#guard runc ctx3 tI3 == ([(5, [x0, z, y], [z, x0], [0, 1, 0])], [])
+
+/-- **I3, by the column map**: raw column `k` reads canonical column `colMap[k]`. -/
+theorem i3_colMap :
+    AtomLog.colMap [(y, .alias x0), (x, .ctor 1 1)] [(g3, le0 x0), (g2, ge1 z), (g1, le0 y)] =
+      [1, 0, 1] ∧
+    AtomLog.expand [(y, .alias x0), (x, .ctor 1 1)] [(g3, le0 x0), (g2, ge1 z), (g1, le0 y)]
+      [1, 0] = [0, 1, 0] := by decide
+
+-- I4. Two raw columns, one canonical column; both raw entries equal (`1`).
+#guard runc S6ctx tI4 ==
+  ([(4, [y0, x0], [x0], [1, 1]), (5, [y0, x0], [x0], [1, 1])], [])
 
 end KicsLean.S7
