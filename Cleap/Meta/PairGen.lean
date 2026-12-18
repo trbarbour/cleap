@@ -23,15 +23,15 @@ is unified with the goal, and its premises become the next goals.
 | --- | --- | --- |
 | `var`, `nzero`, `free`, `failed` | `Cmp.toF` of `Cmp.var`/`nzero`/`free`/`failed` | `Snd.var`/`nzero`/`free`/`failed` |
 | `succ e` | `PairRecGen.CmpF.succ` | `Snd.succ` |
-| `choice a b` | `S5Guard.CmpF.choice` | `Snd.choice` |
-| `guard (atom …) e` | `S5Guard.CmpF.atom` | `Snd.atom` |
+| `choice a b` | `PairRoute.CmpF.choice` | `Snd.choice` |
+| `guard (atom …) e` | `PairRoute.CmpF.atom` | `Snd.atom` |
 | `let_ e₁ e₂`, `e₁`'s target fuel-free | `PairGenRules.CmpF.letC` | `Snd.let_` |
 | `let_ e₁ e₂` | `PairLetF.CmpF.letF`, `LetCmp.of_mono` | `Snd.let_` |
 | `recNat s z f` | `PairRec.CmpF.recNat` (`s` complete at one fuel) | `Snd.recNat` |
 | `caseNat s z f`, no recursion inside | `Cmp.toF` at fuel 1 of `Cmp.case` | `Snd.case` |
 
 Inside `Cmp` (a scrutinee, a case): `Cmp.var`, `nzero`, `failed`, `succ`, `free`, `choice`,
-`atom`, `S5Guard.Cmp.letVar`, `PairGenRules.Cmp.letC`, `PairGenRules.Cmp.letDrop`, `PairGenRules.Cmp.caseC`.
+`atom`, `PairRoute.Cmp.letVar`, `PairGenRules.Cmp.letC`, `PairGenRules.Cmp.letDrop`, `PairGenRules.Cmp.caseC`.
 
 **Side goals** (the table of Fable's ruling): a root's typing by `rfl`; freshness and membership
 on literal root lists by `decide`; supports built structurally (`Supp` constructors,
@@ -404,7 +404,7 @@ partial def emitCmp (gen : Gen) (path : Path) (m : Nat) (g : MVarId) : MetaM Uni
       let _ ← applyRule log (← argGoal gs `hd) ``Cleap.Bridge.PairLetF.Demandless.nzero []
       emitCmp gen (1 :: path) m (← argGoal gs `h₂)
     else if c₁ == ``Cleap.Source.Tm.var then
-      let gs ← applyRule log g ``Cleap.Bridge.S5Guard.Cmp.letVar [(`x, a₁[2]!)]
+      let gs ← applyRule log g ``Cleap.Bridge.PairRoute.Cmp.letVar [(`x, a₁[2]!)]
       emitCmp gen (1 :: path) m (← argGoal gs `h₂)
     else
       let t₁ ← tgt gen.roots none (0 :: path) eargs[3]! τ (mkNatLit m)
@@ -447,13 +447,13 @@ partial def emitCmpF (gen : Gen) (path : Path) (g : MVarId) : MetaM Unit := g.wi
       let a ← mkLambdaFVars #[n] (← tgt gen.roots none (0 :: path) eargs[2]! τ n)
       let b ← mkLambdaFVars #[n] (← tgt gen.roots none (1 :: path) eargs[3]! τ n)
       pure (a, b)
-    let gs ← applyRule log g ``Cleap.Bridge.S5Guard.CmpF.choice
+    let gs ← applyRule log g ``Cleap.Bridge.PairRoute.CmpF.choice
       [(`c, ← rootAt gen path), (`A, gs.1), (`B, gs.2)]
     solveSide log (← argGoal gs `hS); solveFresh gen gen.src path (← argGoal gs `hc)
     emitCmpF gen (0 :: path) (← argGoal gs `h₁)
     emitCmpF gen (1 :: path) (← argGoal gs `h₂)
   | ``Cleap.Source.Tm.guard =>
-    let gs ← applyRule log g ``Cleap.Bridge.S5Guard.CmpF.atom [(`s, ← rootAt gen path)]
+    let gs ← applyRule log g ``Cleap.Bridge.PairRoute.CmpF.atom [(`s, ← rootAt gen path)]
     emitCmpF gen (1 :: path) (← argGoal gs `he)
   | ``Cleap.Source.Tm.let_ =>
     let e₁ := eargs[3]!
