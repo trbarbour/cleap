@@ -129,6 +129,109 @@ def Outcome.isProved : Outcome → Bool
 /-- Registered proofs of capabilities: `q ++ cap ↦ theorem` (K2). -/
 initialize capabilityExt : MapExt Name ← registerMapExt `Cleap.Meta.capabilityExt
 
+/-! ### Claim slots (step B5, Y6)
+
+Each key of `capabilityExt` is a **slot**: one capability of one query, or one fact of its supplied
+view. Until several slots per capability exist (a reader claim beside joint claims, each indexed by
+a named specification and view), the single default slot follows the rules of Y6: a second
+registration is refused unless it says which theorem it replaces, and two imported modules that
+fill one slot, neither replacing the other, are diagnosed at the first command that reads the slot
+(Lean merges imported entries without a hook that could report, so the diagnosis can't be at the
+import itself). The diagnostic lists the registrations sorted by name, so it doesn't depend on the
+order of the imports. -/
+
+/-- Theorems replaced in their slot (Y6): `key ++ old ↦ new`, keyed by the slot and the theorem
+together (Codex on PR 158), so that a theorem replaced in one slot still counts in every other slot
+it fills. -/
+initialize replacedExt : MapExt Name ← registerMapExt `Cleap.Meta.replacedExt
+
+/-- The key of a replacement: the slot and the replaced theorem. -/
+def replacedKey (key old : Name) : Name := key ++ old
+
+/-- The key of a registration's records (its statement and evidence, its claim record): the slot
+and the theorem, so that the record read is the one of the registration that survives. -/
+def recordKey (key thm : Name) : Name := key ++ thm
+
+/-- **The registration in the slot `key`** (Y6; Codex on PR 158): the one no other replaced, read
+off every module's own entries. Lean's merge of imported entries keeps the last one in import
+order, which can be a replaced theorem; this can't. With more than one survivor the slot is in
+conflict, which every reader refuses first (`checkSlots`); the merged entry is returned then. -/
+def slotFind (env : Environment) (key : Name) : Option Name := Id.run do
+  let mut live : Array Name := #[]
+  for h : i in [:env.header.moduleNames.size] do
+    for (k, t) in capabilityExt.getModuleEntries env i do
+      if k == key && !(live.contains t) && (findIn replacedExt env (replacedKey key t)).isNone then
+        live := live.push t
+  for (k, t) in capabilityExt.getEntries env do
+    if k == key && !(live.contains t) && (findIn replacedExt env (replacedKey key t)).isNone then
+      live := live.push t
+  if h : live.size = 1 then some live[0] else findIn capabilityExt env key
+
+/-- The record of the registration in the slot `key`. -/
+def recordIn {α : Type} [Inhabited α] (ext : MapExt α) (env : Environment) (key : Name) :
+    Option α :=
+  (slotFind env key).bind fun t => findIn ext env (recordKey key t)
+
+/-- Every registration in the slot `key`, from the imported modules and this one, with its module,
+without repeats, sorted by the theorem's name. -/
+def slotEntries (key : Name) : MetaM (Array (Name × Name)) := do
+  let env ← getEnv
+  let mut out : Array (Name × Name) := #[]
+  for h : i in [:env.header.moduleNames.size] do
+    for (k, t) in capabilityExt.getModuleEntries env i do
+      if k == key && !(out.any (·.1 == t)) then out := out.push (t, env.header.moduleNames[i])
+  for (k, t) in capabilityExt.getEntries env do
+    if k == key && !(out.any (·.1 == t)) then out := out.push (t, env.mainModule)
+  return out.qsort fun a b => a.1.toString < b.1.toString
+
+/-- The slots of a query: its capabilities, and the laws and facts of its supplied view. -/
+def slotKeys (q : Name) : List (String × Name) :=
+  (Capability.all.map fun c => (c.name, c.key q)) ++
+    [("view laws", q ++ `viewLaws), ("converse", q ++ `viewLossless),
+     ("view domain", q ++ `viewDomain), ("specification fact", q ++ `specFact),
+     ("strict loss", q ++ `viewLoss)]
+
+/-- **The conflict in a slot** (Y6): more than one registration that no other replaced. -/
+def slotConflict? (q : Name) (slot : String) (key : Name) : MetaM (Option MessageData) := do
+  let env ← getEnv
+  let entries ← slotEntries key
+  let live := entries.filter fun (t, _) => (findIn replacedExt env (replacedKey key t)).isNone
+  -- Every registration replaced: a cycle, which only independent imports can form (Codex on
+  -- PR 158), since a module can't bring back a theorem it replaced.
+  if live.isEmpty && !entries.isEmpty then
+    let items := ", ".intercalate (entries.toList.map fun (t, m) => s!"`{t}` (module `{m}`)")
+    return some m!"logic: every registration in the slot `{slot}` of `{q}` was replaced by another, so none is current: {items}; imported modules replaced each other's registrations (Y6 of doc/TASK-B5.md)"
+  if live.size ≤ 1 then return none
+  let items := ", ".intercalate (live.toList.map fun (t, m) => s!"`{t}` (module `{m}`)")
+  return some m!"logic: the slot `{slot}` of `{q}` is filled by {live.size} registrations, none of which replaces the others: {items}; imported modules that fill one slot are diagnosed at the first command that reads it (Y6 of doc/TASK-B5.md)"
+
+/-- Refuses to read the slots of `q` while any of them is in conflict (Y6). -/
+def checkSlots (q : Name) : MetaM Unit := do
+  for (slot, key) in slotKeys q do
+    if let some msg ← slotConflict? q slot key then throwError msg
+
+/-- **Claims the slot `key` for `thm`** (Y6): refused if the slot is in conflict, if it is filled
+and `thm` doesn't say what it replaces, or if it names another theorem than the one there. -/
+def claimSlot (q : Name) (slot : String) (key thm : Name) (replaces? : Option Name) :
+    MetaM Unit := do
+  if let some msg ← slotConflict? q slot key then throwError msg
+  match slotFind (← getEnv) key, replaces? with
+  | none, none => pure ()
+  | none, some r =>
+    throwError "logic: `{thm}` says it replaces `{r}`, but the slot `{slot}` of `{q}` is empty"
+  | some old, none =>
+    throwError "logic: the slot `{slot}` of `{q}` is already filled by `{old}`; a second registration must say which it replaces (`replaces {old}`, Y6 of doc/TASK-B5.md)"
+  | some old, some r =>
+    unless old == r do
+      throwError "logic: `{thm}` says it replaces `{r}`, but the slot `{slot}` of `{q}` is filled by `{old}`"
+    if thm == old then
+      throwError "logic: `{thm}` is already the registration in the slot `{slot}` of `{q}`; it can't replace itself"
+    -- A replaced theorem doesn't return (Codex on PR 158): with replacement entries for both, the
+    -- active registration would be hidden from the conflict check.
+    if (findIn replacedExt (← getEnv) (replacedKey key thm)).isSome then
+      throwError "logic: `{thm}` was replaced in the slot `{slot}` of `{q}`, so it can't return to it; register an equal theorem under another name (Y6 of doc/TASK-B5.md)"
+    modifyEnv fun env => replacedExt.addEntry env (replacedKey key old, thm)
+
 /-- The lift `q.L` of a logic definition `q`. -/
 def liftOf (q : Name) : MetaM Name := do
   let l := q ++ `L
@@ -573,15 +676,78 @@ def losslessArgs? (ty : Expr) : Option (Expr × Expr × Expr) :=
     some (a[2]!, a[3]!, a[4]!)
   else none
 
+/-- Whether a list expression is empty, as far as `whnf` can tell. -/
+def isEmptyListE (L : Expr) : MetaM Bool := do
+  return (← whnfR L).isAppOf ``List.nil || (← whnf L).isAppOf ``List.nil
+
 /-- The type of a theorem, its universe parameters as parameters. -/
 def thmType (thm : Name) : MetaM Expr := do
   return (← instantiateMVars (← inferType (mkConst thm ((← getConstInfo thm).levelParams.map Level.param)))).consumeMData
+
+/-- The keys of the facts of a supplied view (step B5, Y2, Y4). -/
+def domainKey (q : Name) : Name := q ++ `viewDomain
+def specFactKey (q : Name) : Name := q ++ `specFact
+def lossKey (q : Name) : Name := q ++ `viewLoss
+
+/-- **The statement of a fact of a supplied view** (Y2, Y4): for a theorem whose type is one of
+`ViewDefined`, `ViewPartialAt`, `SpecInhabited`, `SpecPositives`, `SpecEmpty` or `LossAt`, its slot
+and the statement rebuilt from the registered laws of `q`'s view (the context, the program, the view,
+the supplied specification, the reader's term and the projection), so that only an example or a
+list comes from the theorem. `none` for any other type. -/
+def viewFactStatement? (thm q : Name) (P ty : Expr) : MetaM (Option (Name × String × Expr)) := do
+  let ty := ty.consumeMData
+  let heads := [`Cleap.Bridge.ViewDefined, `Cleap.Bridge.ViewPartialAt, `Cleap.Bridge.SpecInhabited,
+    `Cleap.Bridge.SpecPositives, `Cleap.Bridge.SpecEmpty, `Cleap.Bridge.LossAt]
+  let some h := heads.find? ty.isAppOf | return none
+  let some laws := slotFind (← getEnv) (viewKey q)
+    | throwError "logic: `{thm}` is a fact of a supplied view, but `{q}` has no registered laws of a supplied view (register `ViewLaws` first, `@[logic_view {q}]`)"
+  let some (_, _, view, eSup, eRd, out) := viewLawsArgs? (← thmType laws)
+    | throwError "logic: internal error, `{laws}` does not state `ViewLaws`"
+  let ctx := Lean.mkConst (q ++ `ctx)
+  let args := ty.getAppArgs
+  let mk (n : Name) (xs : Array Expr) : MetaM Expr := do
+    try mkAppM n xs catch e =>
+      throwError "logic: the fact `{thm}` cannot be stated for `{q}` with its own instances: {e.toMessageData}"
+  match h with
+  | `Cleap.Bridge.ViewDefined =>
+    return some (domainKey q, "view domain", ← mk h #[ctx, P, view])
+  | `Cleap.Bridge.ViewPartialAt =>
+    return some (domainKey q, "view domain", ← mk h #[ctx, P, view, args.back!])
+  | `Cleap.Bridge.SpecInhabited | `Cleap.Bridge.SpecEmpty =>
+    return some (specFactKey q, "specification fact", ← mk h #[eSup])
+  | `Cleap.Bridge.SpecPositives =>
+    if ← isEmptyListE args.back! then
+      throwError "logic: `{thm}` names no observation: an empty list is no evidence that the specification is inhabited"
+    return some (specFactKey q, "specification fact", ← mk h #[eSup, args.back!])
+  | _ =>
+    return some (lossKey q, "strict loss", ← mk h #[eSup, eRd, out, args.back!])
+
+/-- **A replacement of the laws of a supplied view** (Y6; Codex on PR 158): the converse, the facts
+of the view and the claims of the supplied specification were checked against the laws they were
+registered with, so a replacement that changes the view, the supplied specification or the
+projection is refused while any of them is registered. -/
+def checkLawsReplacement (thm q : Name) (view eSup out : Expr) : MetaM Unit := do
+  let env ← getEnv
+  let some old := slotFind env (viewKey q) | return
+  let some (_, _, view', eSup', _, out') := viewLawsArgs? (← thmType old)
+    | throwError "logic: internal error, `{old}` does not state `ViewLaws`"
+  if (← isDefEq view view') && (← isDefEq eSup eSup') && (← isDefEq out out') then return
+  let mut deps : Array Name := #[]
+  for key in [losslessKey q, domainKey q, specFactKey q, lossKey q] do
+    if let some t := slotFind env key then deps := deps.push t
+  for c in [Capability.covered, .sound] do
+    if let some t := slotFind env (c.key q) then
+      let args := (← thmType t).getAppArgs
+      let e := if c == .covered then args[12]! else args[11]!
+      if ← isDefEq e eSup' then deps := deps.push t
+  unless deps.isEmpty do
+    throwError "logic: `{thm}` replaces the laws `{old}` with another view, supplied specification or projection, but {", ".intercalate (deps.toList.map fun t => s!"`{t}`")} were checked against `{old}` and would no longer be about the registered laws; a replacement keeps the view, the supplied specification and the projection while these are registered (Y6 of doc/TASK-B5.md)"
 
 /-- **Registers the laws of a supplied view** (step B4, Z6, Z7; `@[logic_view q]`): a theorem
 `ViewLaws q.ctx P view eSup (source% q) out` about `q`'s program and its reader's term, or, once
 those are registered, the converse `Lossless eSup (source% q) out` for the same specification and
 projection. -/
-def registerView (thm q : Name) : MetaM Unit := do
+def registerView (thm q : Name) (replaces? : Option Name := none) : MetaM Unit := do
   let ty ← thmType thm
   let some P ← programOf q
     | throwError "logic: `{q}` has parameters, so it has no program to state the laws of a view of"
@@ -607,12 +773,12 @@ def registerView (thm q : Name) : MetaM Unit := do
       throwError "logic: the laws of a view cannot be stated for `{q}` with its own instances: {e.toMessageData}"
     unless ← isDefEq ty expected do
       throwError "logic: `{thm}` states the laws of a view with other instances or another encoding than `{q}`'s program and its registered encoding; expected{indentExpr expected}"
-    if (findIn capabilityExt (← getEnv) (viewKey q)).isSome then
-      throwError "logic: `{q}` already has the laws of a supplied view registered"
+    if replaces?.isSome then checkLawsReplacement thm q view eSup out
+    claimSlot q "view laws" (viewKey q) thm replaces?
     modifyEnv fun env => capabilityExt.addEntry env (viewKey q, thm)
     return
   if let some (eSup, eRd, out) := losslessArgs? ty then
-    let some laws := findIn capabilityExt (← getEnv) (viewKey q)
+    let some laws := slotFind (← getEnv) (viewKey q)
       | throwError "logic: `{thm}` is a converse, but `{q}` has no registered laws of a supplied view to be the converse of (register `ViewLaws` first)"
     let some (_, _, _, eSup', eRd', out') := viewLawsArgs? (← thmType laws)
       | throwError "logic: internal error, `{laws}` does not state `ViewLaws`"
@@ -621,23 +787,27 @@ def registerView (thm q : Name) : MetaM Unit := do
     -- The claims record the converse they were registered with (Codex on PR 146): a converse
     -- added later would leave them saying restricting, so it is refused.
     for c in [Capability.covered, .sound] do
-      if (findIn capabilityExt (← getEnv) (c.key q)).isSome then
+      if (slotFind (← getEnv) (c.key q)).isSome then
         throwError "logic: `{q}` already has `{c.name}` registered of its supplied specification; register the converse `{thm}` before the claims, which record it"
-    if (findIn capabilityExt (← getEnv) (losslessKey q)).isSome then
-      throwError "logic: `{q}` already has a converse registered"
+    claimSlot q "converse" (losslessKey q) thm replaces?
     modifyEnv fun env => capabilityExt.addEntry env (losslessKey q, thm)
     return
-  throwError "logic: `{thm}` states neither the laws of a view (`Cleap.Bridge.ViewLaws`) nor a converse (`Cleap.Bridge.Lossless`) (Z6, Z7 of doc/TASK-B4.md)"
-
-/-- Whether a list expression is empty, as far as `whnf` can tell. -/
-def isEmptyList (L : Expr) : MetaM Bool := do
-  return (← whnfR L).isAppOf ``List.nil || (← whnf L).isAppOf ``List.nil
+  -- Step B5 (Y2, Y4): the facts of a supplied view, each checked against the registered laws and
+  -- rebuilt with the query's own instances.
+  if let some (key, slot, expected) ← viewFactStatement? thm q P ty then
+    unless ← isDefEq ty expected do
+      throwError "logic: `{thm}` states the {slot} with other instances than `{q}`'s program uses; expected{indentExpr expected}"
+    claimSlot q slot key thm replaces?
+    modifyEnv fun env => capabilityExt.addEntry env (key, thm)
+    return
+  throwError "logic: `{thm}` states neither the laws of a view (`Cleap.Bridge.ViewLaws`) nor a converse (`Cleap.Bridge.Lossless`) (Z6, Z7 of doc/TASK-B4.md), nor a fact of a supplied view (`Cleap.Bridge.ViewDefined`, `ViewPartialAt`, `SpecInhabited`, `SpecPositives`, `SpecEmpty`, `LossAt`; Y2, Y4 of doc/TASK-B5.md)"
 
 /-- **Registers coverage or source soundness** (N2–N4 of doc/TASK-B3.md; Z2, Z4, Z7 of
 doc/TASK-B4.md): checks `thm` against the statement of `q`, reads its specification and scope, and
 records them with the evidence. A supplied specification needs the registered laws of its view,
 whose evidence joins the claim's. -/
-def registerSpecClaim (thm q : Name) (c : Capability) : MetaM Unit := do
+def registerSpecClaim (thm q : Name) (c : Capability) (replaces? : Option Name := none) :
+    MetaM Unit := do
   let env ← getEnv
   let some P ← programOf q
     | throwError "logic: `{q}` has parameters, so it has no program to state `{c.name}` of"
@@ -671,7 +841,7 @@ def registerSpecClaim (thm q : Name) (c : Capability) : MetaM Unit := do
       throwError "logic: `{thm}` states coverage at the schedule{indentExpr args[11]!}\nbut `{q}`'s stated schedule is `{sched}` (N2: the default `Cleap.Bridge.defaultSchedule`, or one declared with `@[logic_schedule {q}]`)"
   -- Z4: an empty list promises nothing, and is refused.
   if let some L := scopeList? then
-    if ← isEmptyList L then
+    if ← isEmptyListE L then
       throwError "logic: `{thm}` names no observation: an empty list promises nothing, so it is refused (Z4 of doc/TASK-B4.md)"
   -- The whole statement, rebuilt with the query's own instances (Codex on PR 134): only the
   -- specification, its view and the list of observations come from the theorem.
@@ -719,20 +889,20 @@ def registerSpecClaim (thm q : Name) (c : Capability) : MetaM Unit := do
   let mut lossless := Name.anonymous
   let mut lawsEv : Array Name := #[]
   if supplied then
-    let some l := findIn capabilityExt env (viewKey q)
+    let some l := slotFind env (viewKey q)
       | throwError "logic: `{thm}` states `{c.name}` of a supplied specification, and `{q}` has no registered laws of its view (`@[logic_view {q}]` on a `Cleap.Bridge.ViewLaws` theorem: projection, anchoring and correspondence, Z6 and Z7 of doc/TASK-B4.md)"
     let some (_, _, view', eSup', _, _) := viewLawsArgs? (← thmType l)
       | throwError "logic: internal error, `{l}` does not state `ViewLaws`"
     unless (← isDefEq view view') && (← isDefEq e eSup') do
       throwError "logic: `{thm}` states `{c.name}` of another specification or view than the registered laws `{l}` are about"
     laws := l
-    lossless := (findIn capabilityExt env (losslessKey q)).getD .anonymous
+    lossless := (slotFind env (losslessKey q)).getD .anonymous
     -- The checked encoding the laws' projection is about is evidence too (R4; Codex on PR 146).
     let (inst, _) ← faithfulOf args[1]!
     for n in ← instanceConsts "faithful encoding's instance" inst do
       unless lawsEv.contains n do lawsEv := lawsEv.push n
   let scope ← match form, scopeList? with
-    | 1, some L => pure s!"the named observations {(← ppExpr L).pretty 100000}; an entry that isn't an observation is promised nothing (no proof that each is one)"
+    | 1, some L => pure s!"the named observations {(← ppExpr L).pretty 100000}, conditional: an entry that isn't an observation is promised nothing (no proof that each is one), and the list is never positive evidence or universal coverage (Y8 of doc/TASK-B5.md)"
     | 2, some L => pure s!"the listed observations {(← ppExpr L).pretty 100000}, each shown to be one"
     | _, _ => pure "every observation of the specification (a universal statement)"
   let (hand, gen) ← claimEvidence thm q
@@ -748,16 +918,55 @@ def registerSpecClaim (thm q : Name) (c : Capability) : MetaM Unit := do
       for n in g' do unless hand.contains n || gen.contains n do gen := gen.push n
   let kind ← evidenceKind thm
   let key := c.key q
+  claimSlot q c.name key thm replaces?
   modifyEnv fun env => capabilityExt.addEntry env (key, thm)
-  modifyEnv fun env => registrationExt.addEntry env (key, { statement := ty, evidence := hand ++ gen })
-  modifyEnv fun env => claimExt.addEntry env (key,
+  modifyEnv fun env => registrationExt.addEntry env (recordKey key thm, { statement := ty, evidence := hand ++ gen })
+  modifyEnv fun env => claimExt.addEntry env (recordKey key thm,
     { generated := gen, byHand := hand, kind, spec, scope,
       schedule := if c == .covered then sched else .anonymous, supplied,
       universal := form == 0, positives := form == 2, viewLaws := laws, lossless })
 
+/-- A registration checked against other laws of a supplied view than the ones the query has. -/
+def staleFact {γ : Type} (t laws q : Name) : MetaM γ :=
+  throwError "logic: `{t}` was checked against other laws of a supplied view than `{laws}`, the registered laws of `{q}` (imported modules disagree; Y6 of doc/TASK-B5.md); register it again against `{laws}`, or keep the laws it was checked against"
+
+/-- **The registrations that depend on a view's laws agree with them** (Y6; Codex on PR 158): the
+converse, the facts of the view and the claims of the supplied specification, read in the merged
+environment, so a replacement of the laws in one imported module and a fact registered against the
+old laws in another can't be shown together. -/
+def checkViewDeps (q : Name) : MetaM Unit := do
+  let env ← getEnv
+  let some laws := slotFind env (viewKey q) | return
+  let some P ← programOf q | return
+  let some (_, _, view, eSup, eRd, out) := viewLawsArgs? (← thmType laws)
+    | throwError "logic: internal error, `{laws}` does not state `ViewLaws`"
+  if let some t := slotFind env (losslessKey q) then
+    let some (e1, e2, o) := losslessArgs? (← thmType t) | staleFact t laws q
+    unless (← isDefEq e1 eSup) && (← isDefEq e2 eRd) && (← isDefEq o out) do staleFact t laws q
+  for key in [domainKey q, specFactKey q, lossKey q] do
+    if let some t := slotFind env key then
+      let ty ← thmType t
+      let some (_, _, expected) ← viewFactStatement? t q P ty | staleFact t laws q
+      unless ← isDefEq ty expected do staleFact t laws q
+  for c in [Capability.covered, .sound] do
+    if let some t := slotFind env (c.key q) then
+      let args := (← thmType t).getAppArgs
+      unless args.size < 14 do
+        let (e, v) := if c == .covered then (args[12]!, args[13]!) else (args[11]!, args[12]!)
+        -- A claim of the reader's term doesn't depend on the laws.
+        unless ← isDefEq e eRd do
+          unless (← isDefEq e eSup) && (← isDefEq v view) do staleFact t laws q
+
+/-- What every reader of `q`'s registrations checks first (Y6): no slot in conflict, and the
+registrations that depend on the view's laws agree with them. -/
+def checkReadable (q : Name) : MetaM Unit := do
+  checkSlots q
+  checkViewDeps q
+
 /-- Checks that `thm` proves the capability `c` of `q`, and registers it (K2). -/
-def registerCapability (thm q : Name) (c : Capability) : MetaM Unit := do
-  if c == .covered || c == .sound then return ← registerSpecClaim thm q c
+def registerCapability (thm q : Name) (c : Capability) (replaces? : Option Name := none) :
+    MetaM Unit := do
+  if c == .covered || c == .sound then return ← registerSpecClaim thm q c replaces?
   let some P ← programOf q
     | throwError "logic: `{q}` has parameters, so it has no program to state `{c.name}` of"
   let (stmt, fromStatement) ← statementOf c q P
@@ -780,16 +989,24 @@ def registerCapability (thm q : Name) (c : Capability) : MetaM Unit := do
       unless hand.contains n || gen.contains n do
         if isGeneratedDecl (← getEnv) n then gen := gen.push n else hand := hand.push n
     let kind ← evidenceKind thm
+    claimSlot q c.name (c.key q) thm replaces?
     modifyEnv fun env => capabilityExt.addEntry env (c.key q, thm)
-    modifyEnv fun env => registrationExt.addEntry env (c.key q, { statement := stmt, evidence := hand ++ gen })
+    modifyEnv fun env => registrationExt.addEntry env (recordKey (c.key q) thm, { statement := stmt, evidence := hand ++ gen })
     -- Z9: the scope is read off the checked statement, which registration fixed in full; a
     -- wrapper of the universal theorem gets the same scope as a direct proof.
     let scope := "every witnessed entry, at every schedule, stopping mode, list of indices and fee slice"
-    modifyEnv fun env => claimExt.addEntry env (c.key q, { generated := gen, byHand := hand, kind, scope })
+    modifyEnv fun env => claimExt.addEntry env (recordKey (c.key q) thm, { generated := gen, byHand := hand, kind, scope })
     return
   let ev ← evidenceOf thm q c fromStatement
+  claimSlot q c.name (c.key q) thm replaces?
   modifyEnv fun env => capabilityExt.addEntry env (c.key q, thm)
-  modifyEnv fun env => registrationExt.addEntry env (c.key q, { statement := stmt, evidence := ev })
+  modifyEnv fun env => registrationExt.addEntry env (recordKey (c.key q) thm, { statement := stmt, evidence := ev })
+
+/-- The theorem an optional ` replaces t` clause names, resolved (Y6). -/
+def replacesOf (stx : Syntax) : AttrM (Option Name) := do
+  if stx.isNone then return none
+  let tId : Ident := ⟨stx[1]⟩
+  return some (← realizeGlobalConstNoOverloadWithInfo tId)
 
 syntax (name := logic_schedule) "logic_schedule " ident : attr
 
@@ -805,11 +1022,11 @@ initialize registerBuiltinAttribute {
     discard <| (do
       unless ← isDefEq (← inferType (mkConst decl)) (mkConst `KicsLean.ISchedule) do
         throwError "logic: `{decl}` is not an `ISchedule`"
-      if (findIn capabilityExt (← getEnv) (Capability.covered.key q)).isSome then
+      if (slotFind (← getEnv) (Capability.covered.key q)).isSome then
         throwError "logic: `{q}` already has coverage registered at its stated schedule"
       modifyEnv fun env => scheduleExt.addEntry env (q, decl)).run' }
 
-syntax (name := logic_view) "logic_view " ident : attr
+syntax (name := logic_view) "logic_view " ident (" replaces " ident)? : attr
 
 initialize registerBuiltinAttribute {
   name := `logic_view
@@ -819,9 +1036,10 @@ initialize registerBuiltinAttribute {
     unless kind == .global do throwError "logic: `logic_view` must be global"
     let qId : Ident := ⟨stx[1]⟩
     let l ← realizeGlobalConstNoOverloadWithInfo (mkIdentFrom qId (qId.getId ++ `L))
-    discard <| (registerView decl l.getPrefix).run' }
+    let replaces? ← replacesOf stx[2]
+    discard <| (registerView decl l.getPrefix replaces?).run' }
 
-syntax (name := logic_capability) "logic_capability " ident ident : attr
+syntax (name := logic_capability) "logic_capability " ident ident (" replaces " ident)? : attr
 
 initialize registerBuiltinAttribute {
   name := `logic_capability
@@ -834,7 +1052,8 @@ initialize registerBuiltinAttribute {
     let some c := Capability.ofName? cId.getId.toString
       | throwError "logic: unknown capability `{cId.getId}` (iterates, good, source, sourceRaw, paired, certified, covered or sound)"
     let l ← realizeGlobalConstNoOverloadWithInfo (mkIdentFrom qId (qId.getId ++ `L))
-    discard <| (registerCapability decl l.getPrefix c).run' }
+    let replaces? ← replacesOf stx[3]
+    discard <| (registerCapability decl l.getPrefix c replaces?).run' }
 
 /-- Classifies a reason that the generator recorded for missing evidence (K3). -/
 def classifyReason (why : String) : Outcome :=
@@ -876,14 +1095,16 @@ def paramBundle (q l : Name) : MetaM (Bool × Bool) := do
 
 /-- The outcome of each capability of `q`. -/
 def capabilities (q : Name) : MetaM (List (Capability × Outcome)) := do
+  -- Every report reads the slots through here, so each enforces the slot rule (Y6; Codex on PR 158).
+  checkReadable q
   let env ← getEnv
   let l ← liftOf q
   let prog ← programOf q
   let (paramOk, paramGood) ← if prog.isNone then paramBundle q l else pure (false, false)
   -- A registration without its stored record is an internal error, never the theorem alone.
   let registered (c : Capability) : Option Outcome :=
-    (findIn capabilityExt env (c.key q)).map fun t =>
-      match findIn registrationExt env (c.key q) with
+    (slotFind env (c.key q)).map fun t =>
+      match recordIn registrationExt env (c.key q) with
       | some r => .proved s!"{t} (registered)" r.evidence
       | none => .internalError s!"{t} is registered, but its evidence record is missing"
   -- A bundle counts only if it is a `Refining` program whose run is this query's program: a
@@ -969,7 +1190,7 @@ def capabilities (q : Name) : MetaM (List (Capability × Outcome)) := do
 /-- The pairing of `q` with a supplied specification (step S3, G3), if one is registered: the
 theorem, and the term and encoding it is about. -/
 def pairedOf (q : Name) : MetaM (Option (Name × Expr × Expr)) := do
-  let some thm := findIn capabilityExt (← getEnv) (Capability.paired.key q) | return none
+  let some thm := slotFind (← getEnv) (Capability.paired.key q) | return none
   let ty ← whnfR (← instantiateMVars (← inferType (mkConst thm)))
   let ty := ty.consumeMData
   unless ty.isAppOfArity `Cleap.Bridge.SourceLevelRaw 7 do return some (thm, ty, ty)
@@ -1045,57 +1266,38 @@ def typedCertThm? (q : Name) : MetaM (Option Name) := do
   | .generated t | .byHand t => return some t
   | _ => return none
 
-/-- The view laws of a supplied specification, as the record prints them (step B4, Z7). -/
+/-- The view laws of a supplied specification, as the record prints them (step B4, Z7). The converse
+and the other facts of the view are shown once, on their own line (`factsText`, step B5, Y4). -/
 def viewLawsText (ci : ClaimInfo) : String :=
   if !ci.supplied then "" else
-  let conv := if ci.lossless.isAnonymous then "restricting: no converse registered"
-    else s!"converse: {ci.lossless} (a lossless enrichment)"
-  s!"; view laws: {ci.viewLaws} (projection, anchoring, correspondence); {conv}"
+  s!"; view laws: {ci.viewLaws} (projection, anchoring, correspondence)"
 
-/-- Whether the registered `covered` and `sound` of `q` are about one specification and one view
-(Z3): the arguments of their stored statements are definitionally equal. -/
-def sameSpec (q : Name) : MetaM Bool := do
-  let env ← getEnv
-  let some cov := findIn registrationExt env (Capability.covered.key q) | return false
-  let some snd := findIn registrationExt env (Capability.sound.key q) | return false
-  let c := cov.statement.consumeMData
-  let s := snd.statement.consumeMData
-  unless c.isAppOf `Cleap.Bridge.Covered && s.isAppOf `Cleap.Bridge.SourceSound do return false
-  let ca := c.getAppArgs
-  let sa := s.getAppArgs
-  unless ca.size == 15 && sa.size == 14 do return false
-  return (← isDefEq ca[12]! sa[11]!) && (← isDefEq ca[13]! sa[12]!)
-
-/-- The derived claims of `q` (N6 of doc/TASK-B3.md; Z1, Z3 of doc/TASK-B4.md): the badge, the
-literal conjunction of certification and coverage, and correctness, when all three directions hold
-for one specification and coverage is universal. Neither is registered. -/
+/-- The badge of `q` (N6 of doc/TASK-B3.md; Z1 of doc/TASK-B4.md): the literal conjunction of
+certification and coverage, derived and never registered. Correctness is assembled apart
+(`assembleCorrect`, step B5, Y7). -/
 def derivedText (q : Name) (certOk : Bool) (registered : String) : MetaM String := do
   let env ← getEnv
-  let has (c : Capability) := (findIn capabilityExt env (c.key q)).isSome
+  let has (c : Capability) := (slotFind env (c.key q)).isSome
   let stated := (findIn scheduleExt env q).getD `Cleap.Bridge.defaultSchedule
-  let some ci := findIn claimExt env (Capability.covered.key q) | return ""
+  let some ci := recordIn claimExt env (Capability.covered.key q) | return ""
   -- Certification registered or derived (Codex on PR 146): the corollary and its scope come
   -- from the coverage claim either way.
   if !(certOk && has .covered) || ci.schedule != stated then return ""
   let thm := if ci.universal then "certified_covered" else if ci.positives then "certified_coveredNamed" else "certified_coveredOn"
   let scope := if ci.universal then "for every observation" else s!"only for {ci.scope}"
-  let badge := s!"\n  certified and covered (the literal conjunction of the two, not correctness): derived (`Cleap.Bridge.{thm}`), {scope}{registered}"
-  let correct ← if has .sound && ci.universal && (← sameSpec q) then
-      pure s!"\n  correct: derived (`Cleap.Bridge.Correct`: certified, source-sound and covered for one specification and view){registered}"
-    else pure ""
-  return badge ++ correct
+  return s!"\n  certified and covered (the literal conjunction of the two, not correctness): derived (`Cleap.Bridge.{thm}`), {scope}{registered}"
 
 /-- The outcome of certification for `q` (step B3): registered, else derived from goodness and
 typing (`Cleap.Bridge.Certified.of_good_typed`, elaborated and checked against the statement), else
 why not. -/
 def certifiedOutcome (q : Name) : MetaM Outcome := do
   let env ← getEnv
-  if let some thm := findIn capabilityExt env (Capability.certified.key q) then
+  if let some thm := slotFind env (Capability.certified.key q) then
     return .proved s!"{thm} (registered)" #[thm]
   let some P ← programOf q | return .unsupported "a definition with parameters has no program"
   try
     let (stmt, _) ← statementOf .certified q P
-    let goodThm := (findIn capabilityExt env (Capability.good.key q)).getD (q ++ `good)
+    let goodThm := (slotFind env (Capability.good.key q)).getD (q ++ `good)
     unless env.contains goodThm do
       return .unsupported s!"no goodness evidence (`{q ++ `good}`)"
     -- Typing is optional since step B4 (Z10): its absence is a reason, not an internal error
@@ -1114,9 +1316,9 @@ def certifiedOutcome (q : Name) : MetaM Outcome := do
 def coveredOutcome (q : Name) : MetaM Outcome := do
   let env ← getEnv
   let sched ← statedSchedule q
-  if let some thm := findIn capabilityExt env (Capability.covered.key q) then
+  if let some thm := slotFind env (Capability.covered.key q) then
     -- Records merged at an import are checked again (Codex on PR 134).
-    if let some ci := findIn claimExt env (Capability.covered.key q) then
+    if let some ci := recordIn claimExt env (Capability.covered.key q) then
       if ci.schedule != sched then
         return .internalError s!"{thm} is registered at the schedule `{ci.schedule}`, but `{q}`'s stated schedule is `{sched}`"
     return .proved s!"{thm} (registered)" #[thm]
@@ -1134,21 +1336,256 @@ def coveredOutcome (q : Name) : MetaM Outcome := do
 /-- The outcome of source soundness for `q` (step B4): registered, else why not. -/
 def soundOutcome (q : Name) : MetaM Outcome := do
   let env ← getEnv
-  if let some thm := findIn capabilityExt env (Capability.sound.key q) then
+  if let some thm := slotFind env (Capability.sound.key q) then
     return .proved s!"{thm} (registered)" #[thm]
   match ← readerTerm? q with
   | .error why => return .unsupported s!"no specification: the reader cannot read `{q}` ({why}), and a supplied specification is allowed only for an observation of several values"
   | .ok _ => return .unsupported "no source soundness theorem registered (the soundness direction of the bridge with soundness of the search gives one, `Cleap.Bridge.SourceSound.of_semA`)"
 
+/-! ## Correctness, assembled (step B5, Y1, Y7)
+
+One elaborator builds the proof of correctness from the three checked claims: the registered (or
+derived) certification, the registered source soundness and the registered coverage, applied to
+`Cleap.Bridge.Correct.of_claims`. It fails with the mismatch named: a missing claim, coverage of a
+named list, another schedule, another specification or another view. For a supplied view it then
+tries the two transfers of Y3 (`Cleap.Bridge.Correct.toReader`): with the converse, definedness,
+goodness and typing registered, the proof is of the reader's relation; otherwise it stays correct for
+this view, and says what the reader's relation lacks. `#logic_record`, `#logic_claims` and the
+client's `logic_correct% q` use this one result. -/
+
+/-- An assembled proof of correctness. -/
+structure Assembled where
+  /-- The proof, of `Cleap.Bridge.Correct ctx sch e view P`. -/
+  proof : Expr
+  /-- Its statement, checked. -/
+  type : Expr
+  /-- At the reader's term with the registered encoding (Y1). -/
+  reader : Bool
+  /-- What the transfer to the reader's relation lacks; empty when `reader`. -/
+  lacks : Array String
+  /-- The schedule of the coverage it uses. -/
+  schedule : Name
+  /-- The declarations the proof applies, and the typing proof when typed certification is
+  advertised: the axiom report covers all of them (Y7). -/
+  consts : Array Name
+
+/-- The goodness proof of `q`: registered, else the generated `q.good`. -/
+def goodThm? (q : Name) : MetaM (Option Name) := do
+  let env ← getEnv
+  let g := (slotFind env (Capability.good.key q)).getD (q ++ `good)
+  return if env.contains g then some g else none
+
+/-- **Assembles correctness** of `q` at its stated schedule, or at `sch?` (Y7). -/
+def assembleCorrect (q : Name) (sch? : Option Name := none) : MetaM Assembled := do
+  checkReadable q
+  let env ← getEnv
+  let fail {γ : Type} (why : MessageData) : MetaM γ :=
+    throwError m!"logic: correctness of `{q}` is not assembled: {why}"
+  let some P ← programOf q | fail "it has parameters, so it has no program"
+  let ctx ← requireCtx "correctness" q
+  let hc ← match slotFind env (Capability.certified.key q), ← certifiedOutcome q with
+    | some thm, _ => pure (Lean.mkConst thm)
+    | none, .proved _ #[g, t] => mkAppM `Cleap.Bridge.Certified.of_good_typed #[Lean.mkConst g, Lean.mkConst t]
+    | none, o => fail m!"certification is {o.render}"
+  let some sThm := slotFind env (Capability.sound.key q) | fail "no source soundness is registered"
+  let some cThm := slotFind env (Capability.covered.key q) | fail "no coverage is registered"
+  let some ci := recordIn claimExt env (Capability.covered.key q) | fail m!"internal error, `{cThm}` has no record"
+  unless ci.universal do
+    if ci.positives then
+      fail m!"the coverage `{cThm}` is of named positives, {ci.scope}, not of every observation"
+    else fail m!"the coverage `{cThm}` is of {ci.scope}, not of every observation"
+  let sched ← match sch? with
+    | some s => pure s
+    | none => statedSchedule q
+  unless ci.schedule == sched do
+    fail m!"the coverage `{cThm}` is at the schedule `{ci.schedule}`, not at `{sched}`"
+  let some sr := recordIn registrationExt env (Capability.sound.key q) | fail m!"internal error, `{sThm}` has no record"
+  let some cr := recordIn registrationExt env (Capability.covered.key q) | fail m!"internal error, `{cThm}` has no record"
+  let sa := sr.statement.consumeMData.getAppArgs
+  let ca := cr.statement.consumeMData.getAppArgs
+  unless sa.size == 14 && ca.size == 15 do fail "internal error, the stored statements are not `SourceSound` and `Covered`"
+  unless (← isDefEq sa[9]! ca[9]!) && (← isDefEq sa[11]! ca[12]!) do
+    fail m!"the soundness `{sThm}` is of the specification{indentExpr sa[11]!}\nand the coverage `{cThm}` of{indentExpr ca[12]!}"
+  unless ← isDefEq sa[12]! ca[13]! do
+    fail m!"the soundness `{sThm}` reads by the view{indentExpr sa[12]!}\nand the coverage `{cThm}` by{indentExpr ca[13]!}"
+  let pf ← try mkAppM `Cleap.Bridge.Correct.of_claims #[hc, Lean.mkConst sThm, Lean.mkConst cThm]
+    catch e => fail m!"internal error, the three claims don't apply: {e.toMessageData}"
+  let expected ← mkAppM `Cleap.Bridge.Correct #[Lean.mkConst ctx, Lean.mkConst sched, ca[12]!, ca[13]!, P]
+  unless ← isDefEq (← inferType pf) expected do
+    fail m!"internal error, the assembled proof doesn't state{indentExpr expected}"
+  let typed? ← typedCertThm? q
+  let consts (pf : Expr) : Array Name :=
+    let cs := pf.getUsedConstants
+    match typed? with
+    | some t => if cs.contains t then cs else cs.push t
+    | none => cs
+  if !ci.supplied then
+    return { proof := pf, type := expected, reader := true, lacks := #[], schedule := sched,
+             consts := consts pf }
+  -- The two transfers (Y3), each with its own evidence.
+  let mut lacks : Array String := #[]
+  let laws := ci.viewLaws
+  let lossless? := slotFind env (losslessKey q)
+  if lossless?.isNone then
+    match slotFind env (lossKey q) with
+    | some l => lacks := lacks.push s!"the converse, and a strict loss is proved (`{l}`), so there is none"
+    | none => lacks := lacks.push "the converse (`Cleap.Bridge.Lossless`, for reader coverage)"
+  let mut defined? : Option Name := none
+  match slotFind env (domainKey q) with
+  | some d =>
+    if (← thmType d).isAppOf `Cleap.Bridge.ViewDefined then defined? := some d
+    else lacks := lacks.push s!"definedness, and the view is proved undefined at an example (`{d}`)"
+  | none => lacks := lacks.push "definedness (`Cleap.Bridge.ViewDefined`, for reader soundness)"
+  let good? ← goodThm? q
+  if good?.isNone then lacks := lacks.push "goodness at every fuel"
+  if typed?.isNone then lacks := lacks.push "typing"
+  match lossless?, defined?, good?, typed? with
+  | some hL, some hd, some g, some t =>
+    let args := #[pf, Lean.mkConst laws, Lean.mkConst hL, Lean.mkConst hd, Lean.mkConst g,
+      Lean.mkConst t]
+    let pfR ← try mkAppM `Cleap.Bridge.Correct.toReader args
+      catch e => fail m!"internal error, the transfers don't apply: {e.toMessageData}"
+    let (er, _) ← readSourceOf q
+    let β := ca[1]!
+    let (inst, a) ← faithfulOf β
+    let expectedR ← mkAppM `Cleap.Bridge.Correct #[Lean.mkConst ctx, Lean.mkConst sched, er,
+      ← mkAppOptM `Cleap.Bridge.scalarView #[β, a, inst], P]
+    unless ← isDefEq (← inferType pfR) expectedR do
+      fail m!"internal error, the transferred proof doesn't state{indentExpr expectedR}"
+    return { proof := pfR, type := expectedR, reader := true, lacks := #[], schedule := sched,
+             consts := consts pfR }
+  | _, _, _, _ =>
+    return { proof := pf, type := expected, reader := false, lacks, schedule := sched,
+             consts := consts pf }
+
+/-- **The client's proof of correctness** (Y7, O6): `logic_correct% q` is the assembled proof, of
+`Cleap.Bridge.Correct …` at the reader's relation when the transfers are registered, else for the
+supplied view; `logic_correct% q at sch` asks for the schedule `sch`. -/
+syntax (name := logicCorrect) "logic_correct% " ident (" at " ident)? : term
+
+@[term_elab logicCorrect] def elabLogicCorrect : TermElab := fun stx _ => do
+  let qId : Ident := ⟨stx[1]⟩
+  let l ← realizeGlobalConstNoOverloadWithInfo (mkIdentFrom qId (qId.getId ++ `L))
+  let sch? ← if stx[2].isNone then pure none
+    else some <$> realizeGlobalConstNoOverloadWithInfo (TSyntax.mk (ks := `ident) stx[2][1])
+  return (← assembleCorrect l.getPrefix sch?).proof
+
+/-- A value or term as the record prints it. -/
+def ppText (e : Expr) : MetaM String := return (← ppExpr e).pretty 100000
+
+/-- **The three facts of a supplied specification** (Y4), as the record prints them, beside the
+output projection; empty for a query without a supplied view. -/
+def factsText (q : Name) : MetaM String := do
+  let env ← getEnv
+  let some laws := slotFind env (viewKey q) | return ""
+  let some (_, _, view, eSup, _, out) := viewLawsArgs? (← thmType laws) | return ""
+  let spec ← match slotFind env (specFactKey q) with
+    | none => pure "unknown"
+    | some t => do
+      let ty ← thmType t
+      if ty.isAppOf `Cleap.Bridge.SpecEmpty then pure s!"proved empty (`{t}`)"
+      else if ty.isAppOf `Cleap.Bridge.SpecPositives then
+        pure s!"inhabited: the observations {← ppText ty.getAppArgs.back!} (`{t}`)"
+      else pure s!"inhabited (`{t}`)"
+  let proj ← match slotFind env (losslessKey q), slotFind env (lossKey q) with
+    | some t, _ => pure s!"lossless: the converse (`{t}`)"
+    | none, some t => pure s!"a strict loss at {← ppText (← thmType t).getAppArgs.back!}: a reader observation that no supplied observation projects to (`{t}`)"
+    | none, none => pure "unknown (no converse proved, which is not a loss)"
+  let dom ← match slotFind env (domainKey q) with
+    | none => pure "unknown"
+    | some t => do
+      let ty ← thmType t
+      if ty.isAppOf `Cleap.Bridge.ViewDefined then pure s!"total on represented instances (`{t}`)"
+      else pure s!"not total: undefined at the example {← ppText ty.getAppArgs.back!} (`{t}`)"
+  return s!"\n  supplied specification: {← ppText eSup}, viewed by {← ppText view}; output projection: {← ppText out}; specification: {spec}; projection: {proj}; domain: {dom}"
+
+/-- **The correctness line** (Y1, Y7): from the assembled proof, when all three claims exist;
+nothing otherwise. With `full`, the proof term and its axioms. -/
+def correctText (q : Name) (full : Bool) : CommandElabM String := do
+  let env ← getEnv
+  let certOk ← liftTermElabM do return (← certifiedOutcome q).isProved
+  let has (c : Capability) := (slotFind env (c.key q)).isSome
+  unless certOk && has .sound && has .covered do return ""
+  let r ← liftTermElabM do
+    try
+      let a ← assembleCorrect q
+      pure (Except.ok (a, (← withOptions (pp.fullNames.set · true) (ppExpr a.proof)).pretty 100000))
+    catch e => pure (Except.error ((← e.toMessageData.toString).replace "\n" " "))
+  match r with
+  | .error why => return s!"\n  correct: not assembled ({why})"
+  | .ok (a, pf) =>
+    let what := if a.reader then
+        s!"correct for the reader's relation (`source% {q}` with the registered encoding)"
+      else s!"correct for this view (the supplied specification read by its view); the reader's relation needs {"; ".intercalate a.lacks.toList}"
+    if !full then return s!"\n  correct: {what}; schedule: {a.schedule}"
+    let mut axs : Array Name := #[]
+    for c in a.consts do axs := unionNames axs (← runAudit (runAxioms (axiomsOf env c)))
+    return s!"\n  correct: {what}; schedule: {a.schedule}; assembled: {pf}; axioms: {(Profile.ofAxioms axs).name}"
+
+/-- **The closer of a schedule** (step B5, O7; REPORT-K4 F6): a record names the schedule and what
+closes its leaves, so that a change of default is visible. Read off the definition, through
+definitions that are another schedule's name, down to `KicsLean.refSchedule c`. -/
+def closerText (sched : Name) : MetaM String :=
+  go 8 sched
+where
+  /-- At most `fuel` names unfolded. -/
+  go : Nat → Name → MetaM String
+  | 0, n => return s!"not stated: `{n}` is too many names away from a reference schedule"
+  | fuel + 1, n => do
+    let some ci := (← getEnv).find? n | return "unknown (no definition)"
+    let some v := ci.value? | return "unknown (no definition)"
+    let v := v.consumeMData
+    if v.isAppOfArity ``KicsLean.refSchedule 1 then
+      let c := v.appArg!.consumeMData
+      match c with
+      | .lam _ _ b _ => if b.consumeMData.isAppOf ``Option.none then return "none" else pure ()
+      | _ => pure ()
+      return (← ppExpr c).pretty 100000
+    if let some m := v.constName? then return ← go fuel m
+    return s!"not stated: `{n}` is not a reference schedule `KicsLean.refSchedule c`"
+
+/-- **The four counts of a claim's evidence** (step B5, O8; REVIEW-B4-V4 P3): generated premises,
+reusable proved dependencies, hand lemmas for the query, and hand registration. The registered
+theorem is the registration. Another hand item is **for the query** when its statement mentions a
+declaration of the query (`q.…`) or a hand definition of data (a definition that is neither
+generated nor in the library nor a predicate, such as a supplied specification or view), or when it
+is declared in the query's own module and has no parameter for a program or a source term; otherwise it is **reusable** (a universal lemma, an encoding's instance). A heuristic, stated
+so that the counts can be checked by hand. -/
+def countsText (q thm : Name) (ci : ClaimInfo) : MetaM String := do
+  let env ← getEnv
+  -- A hand definition of data (not a predicate, which is reusable vocabulary such as `NatOnly`).
+  let liftedTypes := (liftedTypeExt.getState env).toList.map (·.1 ++ `L)
+  let handDef (c : Name) : Bool :=
+    !c.isInternal && !isLibrary env c && !isGeneratedDecl env c && !isInstanceCore env c &&
+      -- The support of a lifted type (`N.L.ofVal`) comes with the type, not with a query.
+      !liftedTypes.contains c.getPrefix &&
+      match env.find? c with
+      | some (.defnInfo d) => !d.type.getForallBody.isProp
+      | _ => false
+  let home := moduleOf env (q ++ `L)
+  -- A lemma with a parameter for the program or the source term is universal, wherever it is.
+  let rec universal : Expr → Bool
+    | .forallE _ d b _ =>
+      (d.getUsedConstants.any fun c => c == ``KicsLean.Refining || c == ``KicsLean.Program ||
+        c == `Cleap.Source.Tm) || universal b
+    | _ => false
+  let forQuery (n : Name) : Bool := match env.find? n with
+    | some cinfo =>
+      cinfo.type.getUsedConstants.any (fun c => q.isPrefixOf c || handDef c) ||
+        (moduleOf env n == home && !universal cinfo.type)
+    | none => false
+  let others := ci.byHand.filter (· != thm)
+  let reg := ci.byHand.size - others.size
+  let hq := others.filter forQuery
+  return s!"; counts: generated {ci.generated.size}, reusable {others.size - hq.size}, by hand for the query {hq.size}, registration by hand {reg}"
+
 /-- The short summary of a specification claim (Z8): the schedule, the kind of specification and
 the scope's qualification. -/
 def claimSummary (ci : ClaimInfo) (cov : Bool) : String :=
-  let kind := if ci.supplied then
-      (if ci.lossless.isAnonymous then "supplied (restricting)" else "supplied (a lossless enrichment)")
-    else "the reader's"
+  let kind := if ci.supplied then "supplied" else "the reader's"
   let scope := if ci.universal then "every observation"
     else if ci.positives then "the listed observations, each shown to be one"
-    else "a named list; an entry that isn't an observation is promised nothing"
+    else "conditional: a named list; an entry that isn't an observation is promised nothing"
   if cov then s!"; schedule: {ci.schedule}; specification: {kind}; {scope}; threshold: per observation and fee slice"
   else s!"; every schedule; specification: {kind}"
 
@@ -1158,13 +1595,14 @@ correctness (N6, Z3). -/
 elab "#logic_claims " id:ident : command => do
   let l ← liftTermElabM <| realizeGlobalConstNoOverloadWithInfo (mkIdentFrom id (id.getId ++ `L))
   let q := l.getPrefix
+  liftTermElabM <| checkReadable q
   let (cert, cov, snd, typed) ← liftTermElabM do
     pure (← certifiedOutcome q, ← coveredOutcome q, ← soundOutcome q, ← typedCertText q)
   let env ← getEnv
-  let covSum := match cov.isProved, findIn claimExt env (Capability.covered.key q) with
+  let covSum := match cov.isProved, recordIn claimExt env (Capability.covered.key q) with
     | true, some ci => claimSummary ci true
     | _, _ => ""
-  let sndSum := match snd.isProved, findIn claimExt env (Capability.sound.key q) with
+  let sndSum := match snd.isProved, recordIn claimExt env (Capability.sound.key q) with
     | true, some ci => claimSummary ci false
     | _, _ => ""
   let typedLine := if cert.isProved then s!"; typed certification: {typed}" else ""
@@ -1172,7 +1610,9 @@ elab "#logic_claims " id:ident : command => do
   let comb := if cert.isProved && cov.isProved then
       (if derived.isEmpty then "\n  certified and covered: derived from both (`Cleap.Bridge.certified_covered`)" else derived)
     else "\n  certified and covered: not derived: needs both claims"
-  logInfo m!"{q}:\n  certified: {cert.render}{typedLine}\n  covered: {cov.render}{covSum}\n  sound: {snd.render}{sndSum}{comb}"
+  let facts ← liftTermElabM <| factsText q
+  let correct ← correctText q false
+  logInfo m!"{q}:\n  certified: {cert.render}{typedLine}\n  covered: {cov.render}{covSum}\n  sound: {snd.render}{sndSum}{facts}{comb}{correct}"
 
 /-- `#logic_record q`: the record of the query `q` (R1 of doc/TASK-B1.md): its program, the origin
 of its typing context, and for each registered capability its theorem, its evidence and the
@@ -1183,20 +1623,21 @@ of them is registered, an absent one is shown as not registered. -/
 elab "#logic_record " id:ident : command => do
   let l ← liftTermElabM <| realizeGlobalConstNoOverloadWithInfo (mkIdentFrom id (id.getId ++ `L))
   let q := l.getPrefix
+  liftTermElabM <| checkReadable q
   let env ← getEnv
   let origin := match findIn ctxOriginExt env q with
     | some .generated => s!"generated ({q ++ `ctx})"
     | some (.declined why) => s!"none: the lifter declined ({why})"
     | none => "none recorded"
   let directions := [Capability.certified, .covered, .sound]
-  let anyDirection := directions.any fun c => (findIn capabilityExt env (c.key q)).isSome
+  let anyDirection := directions.any fun c => (slotFind env (c.key q)).isSome
   let typed ← liftTermElabM <| typedCertText q
   let typedThm ← liftTermElabM <| typedCertThm? q
   let caps := [Capability.iterates, .good, .source, .sourceRaw, .paired, .certified, .covered, .sound]
   let lines ← runAudit <| caps.filterMapM fun c => do
-    let some thm := findIn capabilityExt env (c.key q)
+    let some thm := slotFind env (c.key q)
       | return if anyDirection && directions.contains c then some s!"\n  {c.name}: not registered" else none
-    let some r := findIn registrationExt env (c.key q)
+    let some r := recordIn registrationExt env (c.key q)
       | return some s!"\n  {c.name}: {thm}; evidence: missing (incomplete record); no profile"
     let ev := r.evidence
     let mut axs : Array Name := #[]
@@ -1204,11 +1645,13 @@ elab "#logic_record " id:ident : command => do
     -- The claims of steps B3 and B4: evidence by hand and generated apart (N5), its kind (N7),
     -- the scope read off the checked statement (Z9), and for coverage and source soundness the
     -- specification, its view laws, the scope and the schedule (N2–N4, Z4, Z7, Z8).
-    if let some ci := findIn claimExt env (c.key q) then
+    if let some ci := recordIn claimExt env (c.key q) then
       if c == .covered && ci.schedule != (findIn scheduleExt env q).getD `Cleap.Bridge.defaultSchedule then
         return some s!"\n  {c.name}: {thm}; registered at the schedule {ci.schedule}, not the stated one (incomplete record); no profile"
+      let closer ← closerText ci.schedule
+      let counts ← countsText q thm ci
       let detail := match c with
-        | .covered => s!"; specification: {ci.spec}{viewLawsText ci}; observations: {ci.scope}; schedule: {ci.schedule}; threshold: per observation and fee slice; reading: {readingText env q}"
+        | .covered => s!"; specification: {ci.spec}{viewLawsText ci}; observations: {ci.scope}; schedule: {ci.schedule} (closer: {closer}); threshold: per observation and fee slice; reading: {readingText env q}"
         | .sound => s!"; specification: {ci.spec}{viewLawsText ci}; candidates: every candidate of every round, at every schedule and fee slice, under every valuation and instance it represents; reading: {readingText env q}"
         | .certified => s!"; scope: {ci.scope}; typed certification: {typed}"
         | _ => ""
@@ -1221,12 +1664,14 @@ elab "#logic_record " id:ident : command => do
             pure s!"; typed certification axioms (with `{t}`): {(Profile.ofAxioms axsT).name}"
           | none => pure ""
         else pure ""
-      return some s!"\n  {c.name}: {thm}{detail}; evidence by hand: {ci.byHand.toList}; generated: {ci.generated.toList}; kind: {ci.kind}; axioms: {(Profile.ofAxioms axs).name}{typedProfile}"
+      return some s!"\n  {c.name}: {thm}{detail}; evidence by hand: {ci.byHand.toList}; generated: {ci.generated.toList}; kind: {ci.kind}{counts}; axioms: {(Profile.ofAxioms axs).name}{typedProfile}"
     -- A pairing with a supplied specification is labelled as such (M3 of doc/TASK-B2.md).
     let label := if c == .paired then "paired (a supplied specification, not the query's reading)" else c.name
     return some s!"\n  {label}: {thm}; evidence: {ev.toList}; axioms: {(Profile.ofAxioms axs).name}"
   let certOk ← liftTermElabM do return (← certifiedOutcome q).isProved
   let derived ← liftTermElabM <| derivedText q certOk ", not registered"
-  logInfo m!"{q}: program {l}; typing context: {origin}; reading: {readingText env q}{String.join lines}{derived}"
+  let facts ← liftTermElabM <| factsText q
+  let correct ← correctText q true
+  logInfo m!"{q}: program {l}; typing context: {origin}; reading: {readingText env q}{String.join lines}{facts}{derived}{correct}"
 
 end Cleap.Meta

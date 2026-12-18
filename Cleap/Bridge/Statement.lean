@@ -366,6 +366,154 @@ theorem ViewLaws.sourceSound {a c : Ty} [Faithful β a] {S : TypingCtx} {P : Pro
     (ht : ∀ n, TermTyping.Typed S (P n Supply.root)) : SourceSound S eSup view P :=
   SourceSound.of_semA hG ht h.anchored
 
+/-! ## When a view returns nothing (step B5, Y1–Y4)
+
+`SourceSound` and `Correct.spec` speak of an instance **where the view returns a value**. A branch can
+hold and have an instance while the view gives nothing, and `Certified` asks nothing of the view; so
+`Correct` with a supplied view is correctness of the relation after the view (Y1). Two transfers
+reach the reader's relation, each with its own evidence (Y3): coverage with the converse
+(`Lossless`), soundness with **definedness** (Y2). A view undefined somewhere stays registrable: a client
+may filter on purpose, and is then told that its claim is for this view. -/
+
+/-- **Definedness** (Y2): for every fuel and every coherent, well-typed valuation with a successful
+joint value, the view returns something. Stated on the program, as the view's laws are; transported
+to candidates by soundness of the search (`ViewDefined.candidate`). -/
+def ViewDefined {c : Ty} (S : TypingCtx) (P : Program α) (view : Valuation → β → Option (Val c)) :
+    Prop :=
+  ∀ n σ b, Coherent σ → WellTypedValuation S σ → BranchTerm.semA σ (P n Supply.root) = .value b →
+    ∃ v, view σ b = some v
+
+/-- **A view undefined at an example** (Y4): the instance `b` is a joint value of a run under a
+coherent, well-typed valuation, and the view reads nothing of it. The record prints `b`. -/
+def ViewPartialAt {c : Ty} (S : TypingCtx) (P : Program α) (view : Valuation → β → Option (Val c))
+    (b : β) : Prop :=
+  ∃ n σ, Coherent σ ∧ WellTypedValuation S σ ∧ BranchTerm.semA σ (P n Supply.root) = .value b ∧
+    view σ b = none
+
+/-- A view undefined at an example is not defined. -/
+theorem ViewPartialAt.not_defined {c : Ty} {S : TypingCtx} {P : Program α}
+    {view : Valuation → β → Option (Val c)} {b : β} (h : ViewPartialAt S P view b) :
+    ¬ ViewDefined S P view := by
+  intro hd
+  obtain ⟨n, σ, hc, hw, hs, hn⟩ := h
+  obtain ⟨v, hv⟩ := hd n σ b hc hw hs
+  rw [hn] at hv
+  cases hv
+
+/-- **Y2, immediate for the scalar view.** -/
+theorem ViewDefined.scalar {a : Ty} [Faithful β a] (S : TypingCtx) (P : Program α) :
+    ViewDefined S P (scalarView (β := β) (a := a)) :=
+  fun _ _ b _ _ _ => ⟨Faithful.enc b, rfl⟩
+
+/-- **Definedness on candidates** (Y2): with goodness and typing, every instance of every candidate
+of every round, under a valuation that satisfies its branch, has a reading. -/
+theorem ViewDefined.candidate {c : Ty} {S : TypingCtx} {P : Program α}
+    {view : Valuation → β → Option (Val c)} (h : ViewDefined S P view)
+    (hG : ∀ n, Completes.Good (P n Supply.root)) (ht : ∀ n, TermTyping.Typed S (P n Supply.root))
+    {slice : Nat} {sch : ISchedule} {j : Nat} {cd : Candidate α}
+    (hc : cd ∈ (roundI S slice sch P j).candidates) {σ : Valuation} {b : β}
+    (hH : cd.answer.branch.Holds S σ) (hI : Instance σ cd.answer.value b) : ∃ v, view σ b = some v :=
+  h _ σ b hH.coherent hH.wellTyped (searchP_sound _ (hG _) (ht _) hc hH hI)
+
+omit [NonDet α] [Normalize α] [Agrees α β] [Completes α β] [TermTyping α β] [BranchTerm α β] in
+/-- What a covering candidate gives is monotone in `gives`. -/
+theorem CandCovers.mono {S : TypingCtx} {σ : Valuation} {g g' : β → Prop} (hg : ∀ b, g b → g' b)
+    {c : Candidate α} (h : CandCovers S σ g c) : CandCovers S σ g' c :=
+  ⟨h.1, h.2.1, let ⟨b, hI, hb⟩ := h.2.2; ⟨b, hI, hg b hb⟩⟩
+
+theorem RoundsCover.mono {S : TypingCtx} {slice : Nat} {sch : ISchedule} {P : Program α}
+    {σ : Valuation} {g g' : β → Prop} (hg : ∀ b, g b → g' b) (h : RoundsCover S slice sch P σ g) :
+    RoundsCover S slice sch P σ g' :=
+  let ⟨J, hJ⟩ := h
+  ⟨J, fun j hj => let ⟨c, hc, hv⟩ := hJ j hj; ⟨c, hc, hv.mono hg⟩⟩
+
+theorem StopCovers.mono {S : TypingCtx} {slice : Nat} {sch : ISchedule} {P : Program α}
+    {σ : Valuation} {g g' : β → Prop} (hg : ∀ b, g b → g' b) (h : StopCovers S slice sch P σ g) :
+    StopCovers S slice sch P σ g' := by
+  obtain ⟨J, hJ⟩ := h
+  refine ⟨J, fun k hk => ?_⟩
+  rcases hJ k hk with ⟨j, c, h1, h2, h3, h4⟩ | ⟨hx, c, hc, h4⟩
+  · exact .inl ⟨j, c, h1, h2, h3, h4.mono hg⟩
+  · exact .inr ⟨hx, c, hc, h4.mono hg⟩
+
+/-- **H2, reader coverage** (Y3): from supplied coverage, the view's laws and the converse. Lift a
+reader observation by `Lossless`, apply coverage, and project each witness back under the same
+valuation (`projection`), in the rounds and in the stopping run. -/
+theorem Covered.toReader {a c : Ty} [Faithful β a] {S : TypingCtx} {sch : ISchedule} {P : Program α}
+    {view : Valuation → β → Option (Val c)} {eSup : Tm [] c} {eRd : Tm [] a} {out : Val c → Val a}
+    (hv : Covered S sch eSup view P) (hl : ViewLaws S P view eSup eRd out)
+    (hL : Lossless eSup eRd out) : Covered S sch eRd scalarView P := by
+  intro w hw slice
+  obtain ⟨v, hv', rfl⟩ := hL w hw
+  obtain ⟨σ, hr, hs⟩ := hv v hv' slice
+  have hg : ∀ b, view σ b = some v → scalarView σ b = some (out v) := fun b hb =>
+    congrArg some (hl.projection σ b v hb).symm
+  exact ⟨σ, hr.mono hg, hs.mono hg⟩
+
+/-- **H3, reader soundness** (Y3): from supplied soundness, the view's laws and definedness, with
+goodness and typing to carry definedness to candidates. Obtain the view's result, apply soundness,
+then `project` and `projection`. -/
+theorem SourceSound.toReader {a c : Ty} [Faithful β a] {S : TypingCtx} {P : Program α}
+    {view : Valuation → β → Option (Val c)} {eSup : Tm [] c} {eRd : Tm [] a} {out : Val c → Val a}
+    (hs : SourceSound S eSup view P) (hl : ViewLaws S P view eSup eRd out)
+    (hd : ViewDefined S P view) (hG : ∀ n, Completes.Good (P n Supply.root))
+    (ht : ∀ n, TermTyping.Typed S (P n Supply.root)) : SourceSound S eRd scalarView P := by
+  intro slice sch j cd hc σ b w hH hI hw
+  obtain ⟨v, hv⟩ := hd.candidate hG ht hc hH hI
+  have ho := hl.project v (hs slice sch j cd hc σ b v hH hI hv)
+  cases hw
+  rw [hl.projection σ b v hv] at ho
+  exact ho
+
+/-- **Assembly** (Y7): the three checked directions for one specification, one view and one
+schedule give `Correct`. The one constructor that the record and `logic_correct%` apply. -/
+theorem Correct.of_claims {a : Ty} {S : TypingCtx} {sch : ISchedule} {e : Tm [] a}
+    {view : Valuation → β → Option (Val a)} {P : Program α} (hc : Certified S P)
+    (hs : SourceSound S e view P) (hv : Covered S sch e view P) : Correct S sch e view P :=
+  ⟨hc, hs, hv⟩
+
+/-- **Correct for the reader's relation** (Y1, Y3): correctness for a supplied view, with both
+transfers, is correctness of the reader's term under the registered encoding. -/
+theorem Correct.toReader {a c : Ty} [Faithful β a] {S : TypingCtx} {sch : ISchedule}
+    {P : Program α} {view : Valuation → β → Option (Val c)} {eSup : Tm [] c} {eRd : Tm [] a}
+    {out : Val c → Val a} (h : Correct S sch eSup view P) (hl : ViewLaws S P view eSup eRd out)
+    (hL : Lossless eSup eRd out) (hd : ViewDefined S P view)
+    (hG : ∀ n, Completes.Good (P n Supply.root)) (ht : ∀ n, TermTyping.Typed S (P n Supply.root)) :
+    Correct S sch eRd scalarView P :=
+  ⟨h.1, h.2.1.toReader hl hd hG ht, h.2.2.toReader hl hL⟩
+
+/-! ### Three facts of a supplied specification (Y4)
+
+Each is proved or unknown, and recorded apart. The absence of a converse is not a loss. -/
+
+/-- **Specification inhabited**, by a constructive existential. -/
+def SpecInhabited {c : Ty} (e : Tm [] c) : Prop := ∃ v, Obs e v
+
+/-- **Specification inhabited**, by a checked positive list: non-empty, each entry an observation. -/
+def SpecPositives {c : Ty} (e : Tm [] c) (L : List (Val c)) : Prop := L ≠ [] ∧ ∀ v ∈ L, Obs e v
+
+/-- **Specification proved empty**: a proof that the query has no solution is worth having. -/
+def SpecEmpty {c : Ty} (e : Tm [] c) : Prop := ∀ v, ¬ Obs e v
+
+theorem SpecPositives.inhabited {c : Ty} {e : Tm [] c} {L : List (Val c)} (h : SpecPositives e L) :
+    SpecInhabited e := by
+  obtain ⟨hne, hL⟩ := h
+  match L, hne with
+  | v :: _, _ => exact ⟨v, hL v (List.mem_cons_self ..)⟩
+
+theorem SpecEmpty.not_inhabited {c : Ty} {e : Tm [] c} (h : SpecEmpty e) : ¬ SpecInhabited e :=
+  fun ⟨v, hv⟩ => h v hv
+
+/-- **A strict loss at `w`** (Y4): a reader observation that no supplied observation projects to.
+The record prints `w`. -/
+def LossAt {a c : Ty} (eSup : Tm [] c) (eRd : Tm [] a) (out : Val c → Val a) (w : Val a) : Prop :=
+  Obs eRd w ∧ ∀ v, Obs eSup v → out v ≠ w
+
+theorem LossAt.not_lossless {a c : Ty} {eSup : Tm [] c} {eRd : Tm [] a} {out : Val c → Val a}
+    {w : Val a} (h : LossAt eSup eRd out w) : ¬ Lossless eSup eRd out := fun hL =>
+  let ⟨v, hv, he⟩ := hL w h.1
+  h.2 v hv he
+
 end Claims
 
 section Discharge
