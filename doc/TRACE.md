@@ -1553,3 +1553,16 @@ Complete (S8.0 to S8.5); `doc/reports/REPORT-S8.md`. Beside the search: two new 
 | S8.4 (Z8, X8): a dead parent has no live field; X8 vacuous without sums | Q27, Q21 | `LiveT.parent`, `typeCodeOf_prod_parent`; `S8.z8` |
 | S8.5 (X7): a pair-valued operand refused, with its message | Q27 | `S8.refusalT`, `S8.s85` |
 | The new modules on the migration list; axioms pinned | L13, A1 V6 | `scripts/check-classical.sh`; `#print axioms` pins in both modules |
+
+## 79. Step E3 (TASK-E3.md): a library a client can import with no example in scope
+
+Complete (E3.0 to E3.4); `doc/reports/REPORT-E3.md`. Declarations moved verbatim under their old names (H3); no statement changed. The generator's closure holds no module of the test tree, no closed query and no registration.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| E3.0: the closure pinned (150 modules, 13 of the test tree, at the start) | H6, D32 | `closure`, `testTree` (`Cleap/Bridge/PairRouteClient.lean`) |
+| E3.1: the lifted number type, `Bool`'s lift, the shared addition, ground numbers and root valuations, the registered encoding, the runtime's numeral, below the examples | H1, H4, H5, D42 | `Cleap/Std/Peano.lean`, `Cleap/Std/Bool.lean`, `Cleap/Std/Add.lean`, `Cleap/Std/Ground.lean`, `Cleap/Bridge/Encoding.lean`, `KicsLean/Numerals.lean` |
+| E3.2: the pairing theory on the foundations; the three edges of REPORT-V5 F1 removed; examples import the library | H2, H7, L16 | `Cleap/Bridge/PairCase.lean`, `Cleap/Bridge/PairRecRules.lean`, `Cleap/Bridge/PairCheckedEx.lean`; imports of `PairComplete`, `PairLetF`, `PairChecked`, `PairRoute` |
+| E3.3: the ratchet at zero (C1); no test module in the closure (C2) | H6 | `debt` = `([], 0)` and `testTree` = `[]`, pinned and asserted; the I2 list (`PairRouteClient.lean`) |
+| E3.4: the clients in isolation (C3) and in company (C4) | D32, L22 | `Cleap/Bridge/E3Census.lean` (`#e3_record`, `#e3_check`), `E3Isolation.lean`, `E3CompanyV5.lean`, `E3CompanyV7.lean` (`scripts/gen-e3-company.py`, `--check` in `scripts/test-checks.sh`); C3 compared with the census on `main` before the step (REPORT-E3) |
+| C5: pins changed, each with its cause; C6: migration list | L13, A1 V6 | `B4Tests.lean` (`e12.sound`'s record), `P6Client.lean` (I6); `scripts/check-classical.sh`, `KicsLean.lean` |
