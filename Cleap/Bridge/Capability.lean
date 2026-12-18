@@ -91,12 +91,12 @@ theorem e5_source : SourceLevel e5.ctx (source% e5) Faithful.enc (ofConst e5.L) 
 -- T2: the bundle of S2's sharing query exists, and the search exhausts.
 #guard (e1b.R.search 4).flags.exhaustive
 
--- `e1p` shares through a pair, and `Prod.L` is not connected to the runtime (type-safe
--- products are R2's; their monotonicity is not in E1's scope), so its match site has no
--- evidence, and the reason now reaches the caller.
-/-- info: Cleap.Bridge.e1p.L has no evidence: it calls `Cleap.Bridge.e1p.M1.L`, which has no evidence -/
+-- `e1p` shares through a pair. Until step P3.1 `Prod.L` had no approximation order, so its match
+-- site had no evidence; the product owner's order (`Prod.L.Approx`) now gives both, the pair
+-- match proved before the match on its field (units of two scrutinee types, in call order).
+/-- info: Cleap.Bridge.e1p.L is monotone: Cleap.Bridge.e1p.L.mono -/
 #guard_msgs in #logic_evidence e1p.L
-/-- info: Cleap.Bridge.e1p.M1.L has no evidence: type `Prod.L Cleap.Bridge.Bit.L Cleap.Bridge.Bit.L` is not connected to the runtime -/
+/-- info: Cleap.Bridge.e1p.M1.L is monotone: Cleap.Bridge.e1p.M1.L.mono -/
 #guard_msgs in #logic_evidence e1p.M1.L
 
 /-- info: Cleap.Bridge.e3: iterates unsupported, good unsupported, exact unsupported, source proved -/
