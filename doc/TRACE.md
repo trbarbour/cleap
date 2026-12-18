@@ -1087,3 +1087,19 @@ One claim was confirmed by reading: a scope entry records the parent and its ari
 | D34 `let` | One rule with a fixed target | A bound recursion over an unknown has no fixed fuel | **Revise:** two rules, nested (done in V3) |
 | D28 scope rule | A field is in scope under a decision on its own parent | Enough for products; a sum needs the constructor too | **Retain** for existence of fields; carry constructor evidence apart |
 
+## 58. Step B3 (TASK-B3.md): certification and coverage as registered statements
+
+Complete; `doc/reports/REPORT-B3.md`.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| B3.1: certification, a fixed statement at every schedule; its evidence, goodness and typing (N1) | D41, L19, L22 | `Certified`, `Certified.of_good_typed` (`Cleap/Bridge/Statement.lean`) |
+| B3.1: coverage per observation, every late round and the stopping run under one valuation; for all observations or a named list; the scalar view; the default schedule; progress of a schedule (N2–N4) | D41, Q26, L19, L22 | `CandCovers`, `RoundsCover`, `StopCovers`, `CoversObs`, `Covered`, `CoveredOn`, `scalarView`, `defaultSchedule`, `SchedProgress` |
+| B3.1: coverage of one observation from a derivation, the route S5 will generate | D41, Q26 | `coversObs_of_derivation` |
+| B3.1: a finite table refused as coverage (W3); certification of an untyped query refused with the typing reason (W4) | N3, N7, D39 | `notCoverageMsg`, `requireTypedCtx` (`Cleap/Meta/Capability.lean`); `ClaimsTests.lean`, `ClaimsTypingTests.lean` |
+| B3.2: registration of both claims; specification, scope and schedule read off the coverage theorem; a stated schedule per query; the evidence split by hand and generated and its kind (N5, N7) | D32, D41, L20, L22 | `Capability.certified`, `Capability.covered`, `registerCoverage`, `ClaimInfo`, `claimExt`, `claimEvidence`, `evidenceKind`, `scheduleExt`, `@[logic_schedule]` |
+| B3.2: the record and the claims report; the combined claim derived (N6; W1, W2, W5, W6) | D41, L20 | `#logic_record`, `#logic_claims`, `certifiedOutcome`, `coveredOutcome`, `certified_covered` |
+| B3.2: `t6` certified and covered (M1, M2); `e12` certified and its plain answer covered (M3) | D41, Q26 | `t6_certified`, `t6_covered`, `t6View`, `enc_ofVal` (`Cleap/Bridge/T6Run.lean`); `e12_cert`, `e12_plain_covered` (`Cleap/Bridge/ClaimsTests.lean`) |
+| B3.3: no candidate of `t6` at `(2, 0)`, at any index of any schedule (M4) | Q26, L17 | `t6_not_covered_20` |
+| B3.4: one constructor of the typing statement, the independent check against the program, the diagnostic and registration agreeing (M5, W7) | D39, L20 | `fixedTypedStmt`, `typingSource` (`Cleap/Meta/Typing.lean`), `typedStmtOfProgram`, `requireTypedCtx`; `Cleap/Bridge/ClaimsTypingTests.lean` |
+| The new modules on the migration list | L13, A1 V6 | `scripts/check-classical.sh` |

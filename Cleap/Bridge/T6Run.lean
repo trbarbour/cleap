@@ -1,6 +1,8 @@
 import Cleap.Bridge.T6Joint
 import KicsLean.Derive
 import KicsLean.StoreBuilt
+import Cleap.Bridge.OpenPaired
+import Cleap.Meta.Capability
 
 /-!
 # Cleap.Bridge.T6Run: Q26 for `t6` (step S4, Q2: E10, E11)
@@ -183,6 +185,65 @@ theorem t6_streamCert (k : Nat) {j n : Nat} {c : KicsLean.Candidate Cleap.Tests.
       KicsLean.ModelCert σ c.answer.branch.log.cols m ∧ (c.answer.branch.log.isEmpty = true → m = []) :=
   KicsLean.searchIStages_cert t6.ctx 5 _ false t6.R.run t6.good t6.typed _ h hl
 
+/-! ## Step B3: the two claims of `t6`, registered (M1, M2), and the direct exclusion (M4)
+
+doc/TASK-B3.md. **M1**: certification, from the generated goodness and typing, through the
+universal theorem `Cleap.Bridge.Certified.of_good_typed`. **M2**: coverage of every observation of
+the supplied specification `t6pS` (a pair: `x` and the answer, N4), viewed by `t6View`, which reads
+`x` off the valuation and the answer off the instance. Its evidence is S4's hand evidence
+(`t6_derivation`, the joint pairing, the key and root checks, `DemandBound` by transport) beside
+the generated goodness, typing and branching bound. **M4**: the pair `(2, 0)` is shown by no
+candidate at any stage of any schedule. -/
+
+/-- The registered encoding of numbers reads `ofVal b` as the numeral `b`. -/
+theorem enc_ofVal : ∀ b : Nat,
+    (Cleap.Bridge.Faithful.enc (Cleap.Tests.N.L.ofVal b) : Cleap.Source.Val .nat) =
+      Cleap.Source.Val.ofNat b
+  | 0 => rfl
+  | b + 1 => congrArg Cleap.Source.Val.succ (enc_ofVal b)
+
+/-- **The view of `t6pS`** (N4): an instance `w` of the answer, under `σ`, is the observation
+`(σ x, w)`. -/
+def t6View (σ : Valuation) (w : Cleap.Tests.N) : Option (Cleap.Source.Val (.pair .nat .nat)) :=
+  (KicsLean.N.L.decode (σ xId)).map fun a => .pair (Cleap.Source.Val.ofNat a) (Cleap.Bridge.Faithful.enc w)
+
+/-- **M1, `t6` certified**: from the generated `t6.good` and `t6.typed`. -/
+@[logic_capability t6 certified]
+theorem t6_certified : Cleap.Bridge.Certified t6.ctx t6.L :=
+  Cleap.Bridge.Certified.of_good_typed t6.good t6.typed
+
+/-- **M2, `t6` covered for every observation of `t6pS`**, at the default schedule: S4's route
+(`t6_derivation`) through `Cleap.Bridge.coversObs_of_derivation`. -/
+@[logic_capability t6 covered]
+theorem t6_covered : Cleap.Bridge.Covered t6.ctx Cleap.Bridge.defaultSchedule t6pS t6View t6.L := by
+  intro v hv
+  have hv' := hv
+  rcases (t6p_obs v).mp hv with rfl | rfl <;>
+  · obtain ⟨σ, _, ha, d, br, t, hD, hI⟩ := t6_derivation hv'
+    exact Cleap.Bridge.coversObs_of_derivation (β := Cleap.Tests.N) t6.ctx (fun _ => none) t6.R
+      t6.good t6.typed (fun m _ => t6.bbranching m) hD hI
+      (by simp only [t6View, ha, Option.map_some, enc_ofVal])
+
+/-- **M4, the direct exclusion**: no candidate of `t6`, at any index of any schedule and any fee
+slice, holds under a valuation that decodes `x` to `2` and has `0` as an instance (soundness of
+the search and `t6_joint`: `t6`'s joint relation is `(1, 0)` and `(2, 1)`). -/
+theorem t6_not_covered_20 (slice : Nat) (sch : KicsLean.ISchedule) (j : Nat) {σ : Valuation}
+    (hx : KicsLean.N.L.decode (σ xId) = some 2) {c : KicsLean.Candidate Cleap.Tests.N.L}
+    (hc : c ∈ (roundI t6.ctx slice sch t6.R.run j).candidates)
+    (hH : c.answer.branch.Holds t6.ctx σ) :
+    ¬ Instance σ c.answer.value (Cleap.Tests.N.L.ofVal 0) := by
+  intro hI
+  have hs := KicsLean.searchP_sound (β := Cleap.Tests.N) _ (t6.good _) (t6.typed _) hc hH hI
+  change (KicsLean.BranchTerm.semA σ (t6.L _ s₀).toRef).map _ = _ at hs
+  obtain ⟨w, hw, he⟩ := KicsLean.Transport.Sem.map_eq_value hs
+  have h0 : w = 0 := by
+    have := congrArg Cleap.Tests.N.L.valIso.bwd he
+    rw [Cleap.Tests.N.L.valIso.bwd_fwd] at this
+    rw [this]; rfl
+  subst h0
+  rcases (t6_joint 2 0).mp ⟨_, σ, hH.coherent, hH.wellTyped, hw, hx⟩ with ⟨h, _⟩ | ⟨_, h⟩ <;>
+    cases h
+
 /-! ## Axioms (pinned) -/
 
 /-- info: 'Cleap.Bridge.T6Run.t6_q26' depends on axioms: [propext, Quot.sound] -/
@@ -191,5 +252,28 @@ theorem t6_streamCert (k : Nat) {j n : Nat} {c : KicsLean.Candidate Cleap.Tests.
 #guard_msgs in #print axioms t6_q26_stop
 /-- info: 'Cleap.Bridge.T6Run.t6M2_not_covered' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms t6M2_not_covered
+/-- info: 'Cleap.Bridge.T6Run.t6_certified' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms t6_certified
+/-- info: 'Cleap.Bridge.T6Run.t6_covered' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms t6_covered
+/-- info: 'Cleap.Bridge.T6Run.t6_not_covered_20' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms t6_not_covered_20
+
+/--
+info: Cleap.Bridge.PairUnifyGen.t6: program Cleap.Bridge.PairUnifyGen.t6.L; typing context: generated (Cleap.Bridge.PairUnifyGen.t6.ctx); reading: joint (`Cleap.Bridge.PairUnifyGen.t6.L` may post an atom)
+  certified: Cleap.Bridge.T6Run.t6_certified; evidence by hand: [Cleap.Bridge.T6Run.t6_certified]; generated: [Cleap.Bridge.PairUnifyGen.t6.good, Cleap.Bridge.PairUnifyGen.t6.typed]; kind: an instance of the universal theorem `Cleap.Bridge.Certified.of_good_typed`; axioms: propext + Quot.sound
+  covered: Cleap.Bridge.T6Run.t6_covered; specification: supplied: t6pS, viewed by t6View; the reader's term beside it: Source.Tm.free.let_ (Source.Tm.free.let_ (((Source.Tm.var Source.Var.here.there).eq (Source.Tm.var Source.Var.here).succ).guard ((Source.Tm.atom Source.Rel.le [(Int.ofNat 1, Source.Var.here.there)] (Int.negSucc 1)).guard (Source.Tm.var Source.Var.here)))); observations: every observation of the specification (a universal statement); schedule: Cleap.Bridge.defaultSchedule; reading: joint (`Cleap.Bridge.PairUnifyGen.t6.L` may post an atom); evidence by hand: [Cleap.Bridge.T6Run.t6_covered, Cleap.Bridge.T6Joint.t6p_obs, Cleap.Bridge.T6Run.t6_derivation, Cleap.Bridge.instFaithfulNNat, Cleap.Bridge.T6Run.enc_ofVal, Cleap.Bridge.T6Joint.t6_joint_paired, Cleap.Bridge.T6Joint.t6_semA, Cleap.Bridge.T6Run.instDemandBound, Cleap.Bridge.T6Run.t6_keyCons, Cleap.Bridge.T6Run.t6_rootRefs, Cleap.Bridge.T6Run.t6_rootOK, Cleap.Bridge.T6Run.t6_keysOK]; generated: [Cleap.Bridge.PairUnifyGen.t6.R, Cleap.Tests.N.L.instLawfulBProbe, Cleap.Bridge.PairUnifyGen.t6.good, Cleap.Bridge.PairUnifyGen.t6.typed, Cleap.Bridge.PairUnifyGen.t6.bbranching]; kind: a theorem about this query; axioms: propext + Quot.sound
+  certified and covered: derived (`Cleap.Bridge.certified_covered`), not registered
+-/
+#guard_msgs in
+#logic_record t6
+/--
+info: Cleap.Bridge.PairUnifyGen.t6:
+  certified: proved by Cleap.Bridge.T6Run.t6_certified (registered)
+  covered: proved by Cleap.Bridge.T6Run.t6_covered (registered)
+  certified and covered: derived from both (`Cleap.Bridge.certified_covered`)
+-/
+#guard_msgs in
+#logic_claims t6
 
 end Cleap.Bridge.T6Run

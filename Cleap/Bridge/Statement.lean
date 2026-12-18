@@ -1,6 +1,8 @@
 import Cleap.Bridge.Faithful
 import Cleap.Source.Semantics
 import KicsLean.Answers
+import KicsLean.StoreBuilt
+import KicsLean.SolverProgress
 
 /-!
 # Cleap.Bridge.Statement: the statement of the capability `source` (steps E1 and S3)
@@ -112,9 +114,170 @@ theorem SourceLevelRaw.obs_iff {α β : Type} [KicsLean.Semantics α β] {a : Ty
   · rintro ⟨b, rfl, hb⟩
     exact (h b).mpr hb
 
+/-! ## Certification and coverage (step B3, D41)
+
+doc/TASK-B3.md B3.1. A run makes two public claims, each a fixed statement about the program `P`
+of a query under its typing context `S`.
+
+* **Certification** (`Certified`, N1): every entry of the witness stream with a witnessed label,
+  for **every** indexed schedule, every list of indices, either stopping mode and every fee slice,
+  has one valuation under which its branch holds, its value has an instance that is the program's
+  joint meaning at the entry's fuel, and that certifies the returned model on the log's columns.
+  The conclusion of `KicsLean.searchIStages_cert`; its evidence is goodness and typing at every
+  fuel (`Certified.of_good_typed`). No solver law is needed, so a solver without `Progress` keeps it.
+* **Coverage** (`Covered`, `CoveredOn`, N2, N3): for every observation `v` of a specification
+  `e` (all of them, or those of a named finite list), one valuation `σ` such that from some index on
+  every round of the stated schedule has a witnessed candidate whose branch holds under `σ` and
+  whose value has an instance `b` that `σ` reads as `v` (`view σ b = some v`); and, with stopping
+  on, every run from that index on has such an entry in its stream or ended at an exhaustive
+  snapshot that has such a candidate. The threshold depends on the observation. The schedule is a
+  parameter; the registered default is `defaultSchedule`.
+* **The view** reads an instance and a valuation as an observation of the specification. For a
+  scalar query it is the registered encoding, `fun _ b => some (Faithful.enc b)` (`scalarView`);
+  for an observation of several values it is supplied with the specification (N4), and reported.
+
+The statements quantify over late stages. A finite table of rounds proves neither (W3).
+-/
+
+section Claims
+
+open KicsLean
+
+variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β] [Completes α β]
+  [TermTyping α β] [BranchTerm α β]
+
+/-- **Certification** (N1): one valuation for each witnessed stream entry, at every schedule. -/
+def Certified (S : TypingCtx) (P : Program α) : Prop :=
+  ∀ (slice : Nat) (sch : ISchedule) (stop : Bool) (js : List Nat) (j n : Nat) (c : Candidate α)
+    (m : List Int), (j, n, c) ∈ (searchIStages S slice sch stop P js IRounds.start).witnesses →
+    c.label = .witnessed m →
+    ∃ (σ : Valuation) (v : β), c.answer.branch.Holds S σ ∧ Instance σ c.answer.value v ∧
+      BranchTerm.semA σ (P n Supply.root) = .value v ∧ ModelCert σ c.answer.branch.log.cols m ∧
+      (c.answer.branch.log.isEmpty = true → m = [])
+
+/-- **The evidence of certification** (N1): goodness and typing at every fuel. -/
+theorem Certified.of_good_typed {S : TypingCtx} {P : Program α}
+    (hG : ∀ n, Completes.Good (P n Supply.root)) (ht : ∀ n, TermTyping.Typed S (P n Supply.root)) :
+    Certified S P :=
+  fun slice sch stop js _ _ _ _ h hl => searchIStages_cert S slice sch stop P hG ht js h hl
+
+/-- The registered default schedule (N2): the reference schedule without a closer. -/
+def defaultSchedule : ISchedule := refSchedule fun _ => none
+
+/-- A candidate that is witnessed, holds under `σ`, and has an instance that satisfies `gives`. -/
+def CandCovers (S : TypingCtx) (σ : Valuation) (gives : β → Prop) (c : Candidate α) : Prop :=
+  (∃ m, c.label = .witnessed m) ∧ c.answer.branch.Holds S σ ∧
+    ∃ b, Instance σ c.answer.value b ∧ gives b
+
+/-- Every round from some index on has a covering candidate. -/
+def RoundsCover (S : TypingCtx) (slice : Nat) (sch : ISchedule) (P : Program α) (σ : Valuation)
+    (gives : β → Prop) : Prop :=
+  ∃ J, ∀ j, J ≤ j → ∃ c ∈ (roundI S slice sch P j).candidates, CandCovers S σ gives c
+
+/-- With stopping on: every run of indices `0 … k` from some `k` on has a covering entry in its
+stream at an index from the threshold on, or ended at an exhaustive snapshot with a covering
+candidate. -/
+def StopCovers (S : TypingCtx) (slice : Nat) (sch : ISchedule) (P : Program α) (σ : Valuation)
+    (gives : β → Prop) : Prop :=
+  ∃ J, ∀ k, J ≤ k →
+    (∃ j c, J ≤ j ∧ j ≤ k ∧ (j, (sch.stage j).fuel, c) ∈
+        (searchIStages S slice sch true P (List.range (k + 1)) IRounds.start).witnesses ∧
+        CandCovers S σ gives c) ∨
+      ((searchIStages S slice sch true P (List.range (k + 1)) IRounds.start).last.exhaustive = true ∧
+        ∃ c ∈ (searchIStages S slice sch true P (List.range (k + 1)) IRounds.start).last.candidates,
+          CandCovers S σ gives c)
+
+/-- One observation `v` is covered: one valuation, every late round, and the stopping run. -/
+def CoversObs {a : Ty} (S : TypingCtx) (sch : ISchedule) (P : Program α)
+    (view : Valuation → β → Option (Val a)) (v : Val a) : Prop :=
+  ∀ slice, ∃ σ, RoundsCover S slice sch P σ (fun b => view σ b = some v) ∧
+    StopCovers S slice sch P σ (fun b => view σ b = some v)
+
+/-- **Coverage for all observations** (N2, N3): a universally quantified statement. -/
+def Covered {a : Ty} (S : TypingCtx) (sch : ISchedule) (e : Tm [] a)
+    (view : Valuation → β → Option (Val a)) (P : Program α) : Prop :=
+  ∀ v, Obs e v → CoversObs S sch P view v
+
+/-- **Coverage for a named finite list of observations** (N3). Not a table of rounds: each listed
+observation is covered at every late stage. -/
+def CoveredOn {a : Ty} (S : TypingCtx) (sch : ISchedule) (e : Tm [] a)
+    (view : Valuation → β → Option (Val a)) (P : Program α) (L : List (Val a)) : Prop :=
+  ∀ v ∈ L, Obs e v → CoversObs S sch P view v
+
+/-- The view of a scalar query (N4): the registered encoding of the instance. -/
+def scalarView {a : Ty} [Faithful β a] : Valuation → β → Option (Val a) :=
+  fun _ b => some (Faithful.enc b)
+
+theorem Covered.on {a : Ty} {S : TypingCtx} {sch : ISchedule} {e : Tm [] a}
+    {view : Valuation → β → Option (Val a)} {P : Program α} (h : Covered S sch e view P)
+    (L : List (Val a)) : CoveredOn S sch e view P L :=
+  fun v _ hv => h v hv
+
+/-- **The combined claim** (N6), derived and never registered: what certification and coverage
+give together for one observation. Every late round shows a witness that covers it, and every
+witness shown is certified. -/
+theorem certified_covered {a : Ty} {S : TypingCtx} {sch : ISchedule} {e : Tm [] a}
+    {view : Valuation → β → Option (Val a)} {P : Program α} (hc : Certified S P)
+    (hv : Covered S sch e view P) {v : Val a} (ho : Obs e v) (slice : Nat) :
+    (∃ σ, RoundsCover S slice sch P σ (fun b => view σ b = some v)) ∧ Certified S P :=
+  let ⟨σ, h, _⟩ := hv v ho slice
+  ⟨⟨σ, h⟩, hc⟩
+
+end Claims
+
+section Discharge
+
+open KicsLean
+
+variable {α β : Type} [NonDet α] [Normalize α] [ApproxOrder α] [Semantics α β] [Agrees α β]
+  [Completes α β] [TermTyping α β] [BranchTerm α β] [LawfulBProbe α]
+
+/-- **Coverage of one observation from a derivation** (the route of S4, for the reference
+schedule with any closer): goodness, typing, a branching bound common to the later terms, and a
+joint derivation at some fuel under `σ` whose value has an instance that `σ` reads as `v`. What a
+generator must supply for each observation (step S5). -/
+theorem coversObs_of_derivation {a : Ty} (S : TypingCtx) (closer : List Linear.Atom → Option Linear.Comb)
+    (P : Refining α) (hG : ∀ n, Completes.Good (P.run n Supply.root))
+    (ht : ∀ n, TermTyping.Typed S (P.run n Supply.root)) {view : Valuation → β → Option (Val a)}
+    {v : Val a} {n : Nat} {σ : Valuation} {A d : Nat}
+    (hA : ∀ m, n ≤ m → BBranching S (P.run m Supply.root) A) {br : Branch} {t : α}
+    (hD : JDerivation S (P.run n Supply.root) σ d br t) {w : β} (hI : Instance σ t w)
+    (hw : view σ w = some v) : CoversObs S (refSchedule closer) P.run view v := by
+  intro slice
+  refine ⟨σ, ?_, ?_⟩
+  · obtain ⟨J, hJ⟩ := run_witnessed_any S closer slice P hA hD
+    refine ⟨J, fun j hj => ?_⟩
+    obtain ⟨m, hm, hH⟩ := hJ j hj
+    exact ⟨_, hm, ⟨m, rfl⟩, hH, w, hI, hw⟩
+  · obtain ⟨J, hJ⟩ := run_stream_stop_any S closer slice P hG ht hA hD
+    refine ⟨J, fun k hk => ?_⟩
+    rcases hJ k hk with ⟨j, m, hj, hjk, hm⟩ | ⟨hx, hc⟩
+    · exact .inl ⟨j, _, hj, hjk, hm, ⟨m, rfl⟩, hD.1.holds_end, w, hI, hw⟩
+    · obtain ⟨c, hc, hH, hI', m, hl⟩ := hc w hI
+      exact .inr ⟨hx, c, hc, ⟨m, hl⟩, hH, w, hI', hw⟩
+
+end Discharge
+
+/-! ## Progress evidence for a stated schedule (W1)
+
+A query may state another schedule than the default (`Cleap.Meta`'s `logic_schedule`). Coverage
+needs the schedule's solver to make progress: `SchedProgress sch` says that every satisfiable list
+of atoms gets a checked model at every late index. Certification needs nothing of the kind. -/
+
+open KicsLean Linear in
+/-- **Progress of an indexed schedule**: every satisfiable list of atoms gets a checked model at
+every index from some index on, at that index's credit. -/
+def SchedProgress (sch : KicsLean.ISchedule) : Prop :=
+  ∀ Γ : List Atom, (∃ ρ, Models ρ Γ) →
+    ∃ J, ∀ j, J ≤ j → ∃ m, (solve (sch.solver j) (sch.stage j).credit Γ).findSome? Leaf.modelOf = some m
+
 /-- info: 'Cleap.Bridge.SourceLevel.iff_joint' does not depend on any axioms -/
 #guard_msgs in #print axioms SourceLevel.iff_joint
 /-- info: 'Cleap.Bridge.SourceLevelA.of_obs_iff' does not depend on any axioms -/
 #guard_msgs in #print axioms SourceLevelA.of_obs_iff
+/-- info: 'Cleap.Bridge.Certified.of_good_typed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Certified.of_good_typed
+/-- info: 'Cleap.Bridge.coversObs_of_derivation' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms coversObs_of_derivation
 
 end Cleap.Bridge
