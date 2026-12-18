@@ -1352,6 +1352,23 @@ Complete (V5.0–V5.5); `doc/reports/REPORT-V5.md`. A fresh client module gets `
 | V5.5: the acceptance test in a fresh client | D41, D32 | G6, I4, I5 (`V5Client.lean`: `sixFree.correct`; counts (n, 1, 0, 0); soundness alone for `sixFreeS`) |
 | Axioms | L13 | `#print axioms` pins in `PairRoute.lean`, `PairGenTests.lean`, `V5Emission.lean`, `V5Client.lean` |
 
+## 69. Step B5 (TASK-B5.md): correctness when a view can return nothing; one assembled claim; the run theorem
+
+Complete (B5.0–B5.6); `doc/reports/REPORT-B5.md`. A record says which relation is correct (the view's, or the reader's with the converse and definedness), from one proof term that `logic_correct%` returns.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| B5.0: Astra's countermodel, in general form | D41 (H1) | `B5Tests.filtView_laws` (no axioms), `h1_laws`, `h1_lossless`, `h1_sound`, `h1_covered`, `h1_correct_view`, `h1_not_reader_sound` |
+| B5.1: definedness of a view, or an example where it is undefined | D41 (Y2, H4) | `ViewDefined`, `ViewPartialAt`, `ViewDefined.scalar`, `ViewDefined.candidate` (`Statement.lean`); `T6Run.t6_defined`; `B5Tests.h1_partial`, `h1_not_defined` |
+| B5.1: the two transfers to the reader's relation | D41 (Y3, H2, H3, H5) | `Covered.toReader`, `SourceSound.toReader`, `Correct.toReader`, `Correct.of_claims`; `T6Run.t6_correct_reader` |
+| B5.2: three facts of a supplied view | D41, L22 (Y4, H6) | `SpecInhabited`, `SpecPositives`, `SpecEmpty`, `LossAt`; `@[logic_view q]` registration (`viewFactStatement?`); `zq_loss`, `zq_empty`, `t6_spec_positives`; `factsText` |
+| B5.3: one slot per claim; `replaces`; conflicts between imports diagnosed, order-independent | D32 (Y6, O4, O5) | `claimSlot`, `checkSlots`, `slotConflict?`, `checkLawsReplacement` (`Capability.lean`); `SlotA`, `SlotB`, `SlotAB`, `SlotBA`; `B5Tests` §O5 and §Replacements |
+| B5.3: correctness assembled once, by the record and by the client | D41, L20 (Y5, O3, O6) | `assembleCorrect`, `logic_correct%`, `correctText`; `B5Tests` §O3, `t6_correct_client`, `oneTwoB_correct_view` |
+| B5.4: coverage of a list is named positives or conditional | D32 (Y8) | `ClaimsTests.e12_named_covered`, `e12_obs1`; the `CoveredOn` badge |
+| B5.5: the run theorem from path progress | L17, L19 (Y9, H7) | `PathRun.lean`: `PathProgress.iff`, `witnessed_of_derivation_solver`, `run_witnessed_path`, `run_stream_stop_path`, `coversObs_of_path`, `coversObs_of_derivation'`, `ResourceProgress.ref`, `LeafProgress.ref`, `ResourceProgress.not_noNodes`, `ResourceProgress.not_frozenFuel` |
+| B5.6: the record's closer and counts | D32 (O7, O8) | `closerText`, `countsText`; `#logic_record oneQ`, `#logic_record t6`, `PairGenReg` records |
+| Axioms | L13 | `#print axioms` pins in `B5Tests.lean`, `T6Run.lean`, `PathRun.lean` |
+
 ## 70. Step V6 (TASK-V6.md): a case whose branches recur; a recursive scrutinee
 
 Complete (V6.1 to V6.4); `doc/reports/REPORT-V6.md`. Both stages of a case whose branches recur are proved as rules at the generator's one-fuel prediction; the hazard of a recursive scrutinee is a theorem, and it is a hazard for the proof, not the prediction.
