@@ -194,7 +194,13 @@ def slotKeys (q : Name) : List (String × Name) :=
 /-- **The conflict in a slot** (Y6): more than one registration that no other replaced. -/
 def slotConflict? (q : Name) (slot : String) (key : Name) : MetaM (Option MessageData) := do
   let env ← getEnv
-  let live := (← slotEntries key).filter fun (t, _) => (findIn replacedExt env (replacedKey key t)).isNone
+  let entries ← slotEntries key
+  let live := entries.filter fun (t, _) => (findIn replacedExt env (replacedKey key t)).isNone
+  -- Every registration replaced: a cycle, which only independent imports can form (Codex on
+  -- PR 158), since a module can't bring back a theorem it replaced.
+  if live.isEmpty && !entries.isEmpty then
+    let items := ", ".intercalate (entries.toList.map fun (t, m) => s!"`{t}` (module `{m}`)")
+    return some m!"logic: every registration in the slot `{slot}` of `{q}` was replaced by another, so none is current: {items}; imported modules replaced each other's registrations (Y6 of doc/TASK-B5.md)"
   if live.size ≤ 1 then return none
   let items := ", ".intercalate (live.toList.map fun (t, m) => s!"`{t}` (module `{m}`)")
   return some m!"logic: the slot `{slot}` of `{q}` is filled by {live.size} registrations, none of which replaces the others: {items}; imported modules that fill one slot are diagnosed at the first command that reads it (Y6 of doc/TASK-B5.md)"

@@ -506,6 +506,21 @@ run_meta do
   let m? ← Cleap.Meta.slotConflict? `probe "certified" `probe.certified
   Lean.logInfo (m?.getD m!"no conflict")
 
+-- Two imported modules that replaced each other's registration in a slot `cycle`: none is current
+-- (Codex on PR 158). Entries added as the imports add them.
+run_meta Lean.modifyEnv (fun env =>
+  let ce := Cleap.Meta.capabilityExt
+  let re := Cleap.Meta.replacedExt
+  let env := ce.addEntry (ce.addEntry env (`cycle.certified, ``oneQ_certA)) (`cycle.certified, ``oneQ_certB)
+  re.addEntry (re.addEntry env (Cleap.Meta.replacedKey `cycle.certified ``oneQ_certA, ``oneQ_certB))
+    (Cleap.Meta.replacedKey `cycle.certified ``oneQ_certB, ``oneQ_certA))
+
+/-- info: logic: every registration in the slot `certified` of `cycle` was replaced by another, so none is current: `Cleap.Bridge.B5Tests.oneQ_certA` (module `Cleap.Bridge.B5Tests`), `Cleap.Bridge.B5Tests.oneQ_certB` (module `Cleap.Bridge.B5Tests`); imported modules replaced each other's registrations (Y6 of doc/TASK-B5.md) -/
+#guard_msgs in
+run_meta do
+  let m? ← Cleap.Meta.slotConflict? `cycle "certified" `cycle.certified
+  Lean.logInfo (m?.getD m!"no conflict")
+
 /-- info: 'Cleap.Bridge.B5Tests.filtView_laws' does not depend on any axioms -/
 #guard_msgs in #print axioms filtView_laws
 

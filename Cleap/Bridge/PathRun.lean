@@ -145,10 +145,11 @@ theorem store_ne_nil {b : Branch} (hne : b.log.isEmpty = false) (E : ExactStore)
 /-- **H7, late rounds**: at any schedule with resource growth and progress of the solver, a joint
 derivation is witnessed in every round from some stage on, its leaf's log empty or not. The empty
 log needs `ResourceProgress` only. The derivation and its store are fixed before the stage. -/
-theorem run_witnessed_path (sch : ISchedule) (hR : ResourceProgress sch) (hL : LeafProgress sch)
+theorem run_witnessed_path (sch : ISchedule) (hR : ResourceProgress sch)
     (slice : Nat) (P : Refining α) {n : Nat} {σ : Valuation} {A d : Nat}
     (hA : ∀ m, n ≤ m → BBranching S (P.run m Supply.root) A)
-    {b : Branch} {v : α} (hD : JDerivation S (P.run n Supply.root) σ d b v) :
+    {b : Branch} {v : α} (hD : JDerivation S (P.run n Supply.root) σ d b v)
+    (hL : b.log.isEmpty = false → LeafProgress sch) :
     ∃ J, ∀ j, J ≤ j → ∃ m, ⟨⟨v, b⟩, .witnessed m⟩ ∈
       (roundI S slice sch P.run j).candidates ∧ b.Holds S σ := by
   -- A positive branching bound: `max A 1` bounds whatever `A` bounds.
@@ -163,7 +164,7 @@ theorem run_witnessed_path (sch : ISchedule) (hR : ResourceProgress sch) (hL : L
       (sch.stage j).credit hb
   | false =>
     obtain ⟨E, hE⟩ := Linear.exactStore_of_valid (JPath.valid_end S hD.1)
-    obtain ⟨J₂, h₂⟩ := hL (max A 1) d slice (E.atoms ++ b.log.toAtoms) (by omega)
+    obtain ⟨J₂, h₂⟩ := hL he (max A 1) d slice (E.atoms ++ b.log.toAtoms) (by omega)
       (store_ne_nil he E) ⟨_, hD.1.holds_end.storeModel hE⟩
     refine ⟨max J₁ J₂, fun j hj => ?_⟩
     obtain ⟨hf, hb⟩ := h₁ j (by omega)
@@ -175,19 +176,19 @@ the derivation's leaf witnessed in its stream at an index from the threshold on,
 exhaustive snapshot that covers every instance of the derivation's value. The exhaustive case is
 the separate argument for early stopping (completeness of an exhaustive round, `searchP_covers_later`),
 which needs no progress. -/
-theorem run_stream_stop_path (sch : ISchedule) (hR : ResourceProgress sch)
-    (hL : LeafProgress sch) (slice : Nat) (P : Refining α)
+theorem run_stream_stop_path (sch : ISchedule) (hR : ResourceProgress sch) (slice : Nat) (P : Refining α)
     (hG : ∀ n, Completes.Good (P.run n Supply.root))
     (ht : ∀ n, TermTyping.Typed S (P.run n Supply.root)) {n : Nat}
     {σ : Valuation} {A d : Nat} (hA : ∀ m, n ≤ m → BBranching S (P.run m Supply.root) A)
-    {b : Branch} {v : α} (hD : JDerivation S (P.run n Supply.root) σ d b v) :
+    {b : Branch} {v : α} (hD : JDerivation S (P.run n Supply.root) σ d b v)
+    (hL : b.log.isEmpty = false → LeafProgress sch) :
     ∃ J, ∀ k, J ≤ k →
       let R := searchIStages S slice sch true P.run (List.range (k + 1)) IRounds.start
       (∃ j m, J ≤ j ∧ j ≤ k ∧ (j, (sch.stage j).fuel, ⟨⟨v, b⟩, .witnessed m⟩) ∈ R.witnesses) ∨
       (R.last.exhaustive = true ∧ ∀ w : β, Instance σ v w →
         ∃ c ∈ R.last.candidates, c.answer.branch.Holds S σ ∧ Instance σ c.answer.value w ∧
           ∃ m, c.label = .witnessed m) := by
-  obtain ⟨J, hJ⟩ := run_witnessed_path S sch hR hL slice P hA hD
+  obtain ⟨J, hJ⟩ := run_witnessed_path S sch hR slice P hA hD hL
   refine ⟨J, fun k hk => ?_⟩
   obtain ⟨m, hm, -⟩ := hJ J (Nat.le_refl _)
   rcases searchIStages_of_round_stop S slice sch P.run (List.range (k + 1))
@@ -213,6 +214,30 @@ theorem run_stream_stop_path (sch : ISchedule) (hR : ResourceProgress sch)
       (hG M) (ht M) hnc hbc href hH.coherent hH.wellTyped hsol
     exact ⟨c, hc, hcH, hcI, searchP_exhaustive hx' c hc⟩
 
+/-- **Coverage of one observation from a derivation, at any schedule with resource growth**, and
+with progress of the solver only where the leaf's log is non-empty (Y9: an empty log needs
+`ResourceProgress` alone, whatever the solver). -/
+theorem coversObs_of_run {a : Ty} (sch : ISchedule) (hR : ResourceProgress sch) (P : Refining α)
+    (hG : ∀ n, Completes.Good (P.run n Supply.root))
+    (ht : ∀ n, TermTyping.Typed S (P.run n Supply.root)) {view : Valuation → β → Option (Val a)}
+    {v : Val a} {n : Nat} {σ : Valuation} {A d : Nat}
+    (hA : ∀ m, n ≤ m → BBranching S (P.run m Supply.root) A) {br : Branch} {t : α}
+    (hD : JDerivation S (P.run n Supply.root) σ d br t)
+    (hL : br.log.isEmpty = false → LeafProgress sch) {w : β} (hI : Instance σ t w)
+    (hw : view σ w = some v) : CoversObs S sch P.run view v := by
+  intro slice
+  refine ⟨σ, ?_, ?_⟩
+  · obtain ⟨J, hJ⟩ := run_witnessed_path S sch hR slice P hA hD hL
+    refine ⟨J, fun j hj => ?_⟩
+    obtain ⟨m, hm, hH⟩ := hJ j hj
+    exact ⟨_, hm, ⟨m, rfl⟩, hH, w, hI, hw⟩
+  · obtain ⟨J, hJ⟩ := run_stream_stop_path S sch hR slice P hG ht hA hD hL
+    refine ⟨J, fun k hk => ?_⟩
+    rcases hJ k hk with ⟨j, m, hj, hjk, hm⟩ | ⟨hx, hc⟩
+    · exact .inl ⟨j, _, hj, hjk, hm, ⟨m, rfl⟩, hD.1.holds_end, w, hI, hw⟩
+    · obtain ⟨c, hc, hH, hI', m, hl⟩ := hc w hI
+      exact .inr ⟨hx, c, hc, ⟨m, hl⟩, hH, w, hI', hw⟩
+
 /-- **Coverage of one observation from a derivation, at any schedule with path progress**: the
 route of `coversObs_of_derivation`, with `PathProgress` for the reference schedule. -/
 theorem coversObs_of_path {a : Ty} (sch : ISchedule) (hp : PathProgress sch) (P : Refining α)
@@ -221,20 +246,20 @@ theorem coversObs_of_path {a : Ty} (sch : ISchedule) (hp : PathProgress sch) (P 
     {v : Val a} {n : Nat} {σ : Valuation} {A d : Nat}
     (hA : ∀ m, n ≤ m → BBranching S (P.run m Supply.root) A) {br : Branch} {t : α}
     (hD : JDerivation S (P.run n Supply.root) σ d br t) {w : β} (hI : Instance σ t w)
-    (hw : view σ w = some v) : CoversObs S sch P.run view v := by
-  obtain ⟨hR, hL⟩ := (PathProgress.iff sch).mp hp
-  intro slice
-  refine ⟨σ, ?_, ?_⟩
-  · obtain ⟨J, hJ⟩ := run_witnessed_path S sch hR hL slice P hA hD
-    refine ⟨J, fun j hj => ?_⟩
-    obtain ⟨m, hm, hH⟩ := hJ j hj
-    exact ⟨_, hm, ⟨m, rfl⟩, hH, w, hI, hw⟩
-  · obtain ⟨J, hJ⟩ := run_stream_stop_path S sch hR hL slice P hG ht hA hD
-    refine ⟨J, fun k hk => ?_⟩
-    rcases hJ k hk with ⟨j, m, hj, hjk, hm⟩ | ⟨hx, hc⟩
-    · exact .inl ⟨j, _, hj, hjk, hm, ⟨m, rfl⟩, hD.1.holds_end, w, hI, hw⟩
-    · obtain ⟨c, hc, hH, hI', m, hl⟩ := hc w hI
-      exact .inr ⟨hx, c, hc, ⟨m, hl⟩, hH, w, hI', hw⟩
+    (hw : view σ w = some v) : CoversObs S sch P.run view v :=
+  let h := (PathProgress.iff sch).mp hp
+  coversObs_of_run S sch h.1 P hG ht hA hD (fun _ => h.2) hI hw
+
+/-- **The empty log at any solver**: a derivation whose leaf posted nothing covers its observation
+at every schedule with resource growth, including one whose solver never finds a model. -/
+theorem coversObs_of_empty_log {a : Ty} (sch : ISchedule) (hR : ResourceProgress sch)
+    (P : Refining α) (hG : ∀ n, Completes.Good (P.run n Supply.root))
+    (ht : ∀ n, TermTyping.Typed S (P.run n Supply.root)) {view : Valuation → β → Option (Val a)}
+    {v : Val a} {n : Nat} {σ : Valuation} {A d : Nat}
+    (hA : ∀ m, n ≤ m → BBranching S (P.run m Supply.root) A) {br : Branch} {t : α}
+    (hD : JDerivation S (P.run n Supply.root) σ d br t) (he : br.log.isEmpty = true) {w : β}
+    (hI : Instance σ t w) (hw : view σ w = some v) : CoversObs S sch P.run view v :=
+  coversObs_of_run S sch hR P hG ht hA hD (fun h => absurd (he.symm.trans h) Bool.noConfusion) hI hw
 
 /-- **The reference schedule as an instance** (H7): `coversObs_of_derivation` again, through the
 general route. -/
@@ -259,5 +284,9 @@ end Run
 #guard_msgs in #print axioms run_stream_stop_path
 /-- info: 'Cleap.Bridge.coversObs_of_path' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms coversObs_of_path
+/-- info: 'Cleap.Bridge.coversObs_of_run' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms coversObs_of_run
+/-- info: 'Cleap.Bridge.coversObs_of_empty_log' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms coversObs_of_empty_log
 
 end Cleap.Bridge
