@@ -1,5 +1,6 @@
 import KicsLean.StoreBuilt
 import KicsLean.AltBound
+import KicsLean.Legal
 
 /-!
 # From semantic success to a finite joint derivation (step S4, Q1: E8, E9)
@@ -548,6 +549,40 @@ theorem LinAtom.rootOK_refsOK {S : TypingCtx} {a : LinAtom} (h : a.rootOK S = tr
   | prog p => simpa [DecisionMap.scopedInB] using this
   | arg _ _ => simp at this
 
+/-- **The probe of a legal term** (step S5.1, C2): the per-type part of the bridge from legality
+to `RefsLegal`. At a branch whose map has no alias and decides the scope, every post or clash
+passes `refsOK`; and a legal term never asks for an assumption. -/
+class LegalProbe (α : Type) {β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β]
+    [Completes α β] [TermTyping α β] [BranchTerm α β] [LegalShape α] : Prop where
+  probe : ∀ {S : TypingCtx} {Γ : Scope} {t : α} {b : Branch}, LegalS S Γ t →
+    b.map.hasAlias = false → ScopeIn b.map Γ → ∀ {g : ID} {a : LinAtom},
+      (BranchTerm.bprobe b t = .post g a ∨ BranchTerm.bprobe b t = .clash g a) →
+        a.refsOK S b.map = true
+  noAssume : ∀ {S : TypingCtx} {Γ : Scope} {t : α}, LegalS S Γ t →
+    ∀ (b : Branch) (j : ID) (D' : DecisionMap), BranchTerm.bprobe b t ≠ .assume j D'
+
+instance : LegalProbe N.L (β := Nat) := ⟨fun hL hA hΓ _ _ h => N.L.Legal.probe hL hA hΓ h,
+  fun hL => N.L.Legal.noAssume hL⟩
+
+instance : LegalProbe Bool.L (β := Bool) := ⟨fun hL hA hΓ _ _ h => Bool.L.Legal.probe hL hA hΓ h,
+  fun hL => Bool.L.Legal.noAssume hL⟩
+
+/-- **Transport** to a lifted type whose branch probe is the reference's, mapped, and whose
+legality gives the reference's of the image. -/
+theorem LegalProbe.ofRef {α ρ β β' : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β]
+    [Completes α β] [TermTyping α β] [BranchTerm α β] [LegalShape α] [NonDet ρ] [Normalize ρ]
+    [Semantics ρ β'] [Agrees ρ β'] [Completes ρ β'] [TermTyping ρ β'] [BranchTerm ρ β']
+    [LegalShape ρ] [LegalProbe ρ (β := β')] (toRef : α → ρ) (ofRef : ρ → α)
+    (hb : ∀ (b : Branch) (t : α), BranchTerm.bprobe b t = (BranchTerm.bprobe b (toRef t)).map ofRef)
+    (hlg : ∀ {S : TypingCtx} {Γ : Scope} {t : α}, LegalS S Γ t → LegalS S Γ (toRef t)) :
+    LegalProbe α (β := β) where
+  probe hL hA hΓ _ _ h := by
+    rw [hb] at h
+    exact LegalProbe.probe (β := β') (hlg hL) hA hΓ (BProbe.map_eq_postOrClash h)
+  noAssume hL b j D' h := by
+    rw [hb] at h
+    exact LegalProbe.noAssume (β := β') (hlg hL) b j D' (Transport.BProbe.map_eq_assume h)
+
 section Derive
 
 variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β] [Completes α β]
@@ -563,14 +598,22 @@ refers only to roots of number type. -/
 def RootRefs (S : TypingCtx) (σ : Valuation) (t : α) : Prop :=
   ∀ e ∈ DemandBound.posts (β := β) σ t, e.2.rootOK S = true
 
+/-- The probe of `t` never asks for an assumption: no binding guard is reached (step S5.1,
+Fable's ruling on A4). A legal term has this property (`LegalProbe.noAssume`). -/
+def NoAssume (t : α) : Prop :=
+  ∀ (b : Branch) (j : ID) (D' : DecisionMap), BranchTerm.bprobe b t ≠ .assume j D'
+
 variable (S : TypingCtx) (t : α) (σ : Valuation)
 
-/-- The invariant along the derivation. -/
+/-- The invariant along the derivation. `noAlias` (step S5.1): a term that never asks for an
+assumption only decides constructors, so the map has no alias; for a term with binding guards
+the field is vacuous. -/
 structure DInv (b : Branch) : Prop where
   valid : b.Valid S
   holds : b.Holds S σ
   log : ∀ e ∈ b.log, e ∈ DemandBound.posts (β := β) σ t
   roots : RootsIn (DemandBound.roots (β := β) t) b.map
+  noAlias : NoAssume (β := β) t → b.map.hasAlias = false
 
 /-- **A2, legality at the posting branch** (step S5): every post reached by the probe at a branch
 that keeps the derivation's invariant passes `refsOK` at that branch. `RootRefs` implies it
@@ -613,6 +656,17 @@ theorem RootRefs.legal (hG : Completes.Good t) (hR : RootRefs (β := β) S σ t)
     RefsLegal (β := β) S t σ := fun b hI _ _ h =>
   LinAtom.rootOK_refsOK (hR _ (DemandBound.posts_mem (β := β) hG hI.valid hI.holds h)) b.map
 
+/-- **C2, the bridge** (step S5.1): a term legal in the empty scope has legal references at every
+branch that keeps the derivation's invariant. Legality forbids binding guards, so the invariant's
+map has no alias (`DInv.noAlias`); the empty scope is decided by any map. -/
+theorem LegalS.refsLegal [LegalShape α] [LegalProbe α (β := β)] (hL : LegalS S [] t) :
+    RefsLegal (β := β) S t σ := fun _ hI _ _ h =>
+  LegalProbe.probe (β := β) hL (hI.noAlias (LegalProbe.noAssume (β := β) hL))
+    (fun _ _ hm => nomatch hm) h
+
+/-- info: 'KicsLean.LegalS.refsLegal' does not depend on any axioms -/
+#guard_msgs in #print axioms LegalS.refsLegal
+
 theorem mem_branchMaps' {i : ID} {D : DecisionMap} : ∀ {k : Nat} {ars : List Nat} {D' : DecisionMap},
     D' ∈ branchMaps i D k ars → ∃ k' a, D' = (i, .ctor k' a) :: D
   | _, [], _, h => by simp [branchMaps] at h
@@ -640,14 +694,15 @@ theorem dstep (hG : Completes.Good t) (ht : TermTyping.Typed S t) (hK : KeyCons 
       obtain ⟨D, hD, rfl⟩ := hb'
       obtain ⟨k, a, rfl⟩ := mem_branchMaps' hD
       have hc := DemandBound.need_root (β := β) hI.roots hR0 hp
-      refine ⟨⟨hV', hH', hI.log, hI.roots.cons hc (fun _ h => by cases h)⟩, ?_⟩
+      refine ⟨⟨hV', hH', hI.log, hI.roots.cons hc (fun _ h => by cases h),
+        fun hN => by simpa [DecisionMap.hasAlias] using hI.noAlias hN⟩, ?_⟩
       simp
     | assume j D' =>
       rw [hp] at hb'
       simp only [bchildren, List.mem_singleton] at hb'
       subst hb'
       obtain ⟨hr, hlt⟩ := DemandBound.assume_spec (β := β) hI.roots hR0 hp
-      exact ⟨⟨hV', hH', hI.log, hr⟩, by simp only; omega⟩
+      exact ⟨⟨hV', hH', hI.log, hr, fun hN => absurd hp (hN b j D')⟩, by simp only; omega⟩
     | post g a =>
       rw [hp] at hb'
       simp only [bchildren] at hb'
@@ -655,7 +710,7 @@ theorem dstep (hG : Completes.Good t) (ht : TermTyping.Typed S t) (hK : KeyCons 
       · simp only [List.mem_singleton] at hb'
         subst hb'
         have hm := DemandBound.posts_mem (β := β) hG hI.valid hI.holds (.inl hp)
-        refine ⟨⟨hV', hH', fun e he => ?_, hI.roots⟩, by simp⟩
+        refine ⟨⟨hV', hH', fun e he => ?_, hI.roots, hI.noAlias⟩, by simp⟩
         rcases List.mem_cons.mp he with rfl | he
         · exact hm
         · exact hI.log e he
@@ -714,7 +769,7 @@ theorem derivation_of_semA_legal (hG : Completes.Good t) (ht : TermTyping.Typed 
     ∃ d b a, JDerivation S t σ d b a ∧ Instance σ a v := by
   have hI0 : DInv (β := β) S t σ Branch.root :=
     ⟨Branch.valid_root S, ⟨hc, hw, (fun _ h => nomatch h), AtomLog.true_nil σ⟩,
-      (fun _ h => nomatch h), (fun _ h => nomatch h)⟩
+      (fun _ h => nomatch h), (fun _ h => nomatch h), fun _ => rfl⟩
   obtain ⟨d, b, a, hp, ha⟩ := derive_aux hG ht hK hR hc hv _ Branch.root hI0
     (Nat.le_add_left _ _)
   exact ⟨d, b, a, ⟨hp, ha⟩, branch_instance hG (hp.valid_end) ha hp.holds_end hv⟩
