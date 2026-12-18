@@ -402,6 +402,13 @@ def fixedLemmas : Array Name :=
   #[``Cleap.Bridge.AtomPairedGen.toRef_choice2, ``Cleap.Bridge.PairGenRules.toRef_ensureL,
     ``Bool.L.toRef_ofRef, ``Cleap.Tests.N.L.toRef_ofRef]
 
+/-- The run `q.L n root`, or `q.L n` for a query that takes no supply (it allocates nothing). -/
+def runAt (L : Name) (n : Expr) : MetaM Expr := do
+  let ty ← whnf (← inferType (mkApp (mkConst L) n))
+  if ty.isForall && ty.bindingDomain!.isConstOf ``KicsLean.Supply then
+    return mkApp2 (mkConst L) n (mkConst ``KicsLean.Supply.root)
+  return mkApp (mkConst L) n
+
 /-- The normal form of `(q.L n root).toRef` at the fuel variable `n`, and its proof. -/
 def normalForm (q : Name) (n : Expr) : MetaM (Expr × Expr × Expr) := do
   let L := q ++ `L
@@ -410,7 +417,7 @@ def normalForm (q : Name) (n : Expr) : MetaM (Expr × Expr × Expr) := do
   for u in unfold do thms ← thms.addDeclToUnfold u
   for l in lemmas ++ fixedLemmas do thms ← thms.addConst l
   let ctx ← Simp.mkContext {} (simpTheorems := #[thms])
-  let lhs ← mkAppM ``Cleap.Tests.N.L.toRef #[mkAppN (mkConst L) #[n, mkConst ``KicsLean.Supply.root]]
+  let lhs ← mkAppM ``Cleap.Tests.N.L.toRef #[← runAt L n]
   let (r, _) ← simp lhs ctx
   let pf ← match r.proof? with
     | some p => pure p
@@ -469,9 +476,14 @@ def emitTarget (q : Name) (src : Expr) : MetaM Target := do
       let msg ← match ← firstMismatch pred nf with
         | some (p, a) =>
           let src? ← sourceOf tr p
-          let at_ : MessageData := match src? with
+          let mut at_ : MessageData := match src? with
             | some (path, e) => m!"\nthe prediction of the source subterm at {path}:{indentExpr e}"
             | none => m!""
+          -- Name each root of the prediction by the source position that allocated it.
+          for (path, r) in roots.toList do
+            if (p.find? (· == r)).isSome then
+              at_ := at_ ++ m!"\n{r} is the root allocated at {path} (one unknown or choice of \
+                the source, shared by every use of its variable)"
           pure m!"the generated program does not match its source term: predicted{indentExpr p}\
             \nbut the program has{indentExpr a}{at_}"
         | none => pure m!"the generated program does not match its source term"
@@ -485,13 +497,13 @@ def emitTarget (q : Name) (src : Expr) : MetaM Target := do
     let (_, _, lemmas) ← collectSimp (q ++ `L) {} #[] #[]
     return (Tval, eqTy, eqVal, lemmas)
   let Tname := q ++ `T
-  unless (← getEnv).contains Tname do
+  do
     let Tty ← mkArrow (mkConst ``Nat) refTy
     addDecl (Declaration.defnDecl (← mkDefinitionValInferringUnsafe Tname [] Tty Tval
       (.regular 0)))
     Cleap.Meta.recordGenerated #[Tname]
   let eqName := q ++ `toRef_eq
-  unless (← getEnv).contains eqName do
+  do
     addGenTheorem eqName eqTy eqVal
   let mut roots' : Roots := {}
   for (k, v) in roots.toList do roots' := roots'.insert k (← instantiateMVars v)

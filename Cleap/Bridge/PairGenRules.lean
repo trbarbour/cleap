@@ -97,6 +97,91 @@ theorem Supp.choice2 {c : ID} {a b : Unit → KicsLean.N.L} (hc : rootOf c ∈ R
     | 1 => hb
     | _ + 2 => .fail
 
+/-! ## A guard over an atom: support and monotonicity at every fuel -/
+
+section Guard
+open KicsLean (ID)
+open PairComplete
+
+variable {R : List (List Nat)}
+
+/-- A hole-free Boolean term reads only the roots in `R`. -/
+inductive BSupp (R : List (List Nat)) : KicsLean.Bool.L → Prop
+  | false : BSupp R .false
+  | true : BSupp R .true
+  | choice {i : ID} {ars : List Nat} {alts : Nat → KicsLean.Bool.L} :
+      rootOf i ∈ R → (∀ k, BSupp R (alts k)) → BSupp R (.choice i ars alts)
+  | fail : BSupp R .fail
+  | guard {g : ID} {c : KicsLean.Constraint} {b : KicsLean.Bool.L} :
+      csupp R c → BSupp R b → BSupp R (.guard g c b)
+  | cut : BSupp R .cut
+
+inductive OpsSupp (R : List (List Nat)) : List (Int × KicsLean.N.L) → Prop
+  | nil : OpsSupp R []
+  | cons {c : Int} {a : KicsLean.N.L} {ops : List (Int × KicsLean.N.L)} :
+      Supp R a → OpsSupp R ops → OpsSupp R ((c, a) :: ops)
+
+theorem tsupp_snoc : ∀ {ts : List (ID × Int)} {i : ID} {c : Int}, tsupp R ts → rootOf i ∈ R →
+    tsupp R (ts ++ [(i, c)])
+  | [], _, _, _, hi => ⟨hi, trivial⟩
+  | (_, _) :: _, _, _, ⟨h1, h2⟩, hi => ⟨h1, tsupp_snoc h2 hi⟩
+
+theorem BSupp.linK (c : Int) {a : KicsLean.N.L} (ha : Supp R a) :
+    ∀ (ts : List (ID × Int)) (k0 : Int) {k : KicsLean.LinK}, tsupp R ts →
+      (∀ ts' k0', tsupp R ts' → BSupp R (k ts' k0')) → BSupp R (KicsLean.N.L.linK c a ts k0 k) := by
+  induction ha with
+  | zero => intro _ _ _ ht hk; exact hk _ _ ht
+  | succ _ ih => intro _ _ _ ht hk; exact ih _ _ ht hk
+  | choice hi _ ih => intro _ _ _ ht hk; exact .choice hi fun q => ih q _ _ ht hk
+  | fail => intro _ _ _ _ _; exact .fail
+  | hole hi => intro _ _ _ ht hk; exact hk _ _ (tsupp_snoc ht hi)
+  | guard hc _ ih => intro _ _ _ ht hk; exact .guard hc (ih _ _ ht hk)
+  | cut => intro _ _ _ _ _; exact .cut
+
+theorem BSupp.linAtom (s : KicsLean.Supply) (rel : KicsLean.LinRel)
+    {ops : List (Int × KicsLean.N.L)} (h : OpsSupp R ops) (k : Int) :
+    BSupp R (KicsLean.linAtom s rel ops k) := by
+  have : ∀ {ops : List (Int × KicsLean.N.L)}, OpsSupp R ops → ∀ ts k0 {kk : KicsLean.LinK},
+      tsupp R ts → (∀ ts' k0', tsupp R ts' → BSupp R (kk ts' k0')) →
+      BSupp R (KicsLean.linOps ops ts k0 kk) := by
+    intro ops h
+    induction h with
+    | nil => intro _ _ _ ht hk; exact hk _ _ ht
+    | cons ha _ ih => intro _ _ _ ht hk; exact BSupp.linK _ ha _ _ ht fun _ _ ht' => ih _ _ ht' hk
+  exact this h [] k trivial fun _ _ ht => .guard ht .true
+
+theorem Supp.ensureG {b : KicsLean.Bool.L} {x : KicsLean.N.L} {k : KicsLean.Bool.L → KicsLean.N.L}
+    (hb : BSupp R b) (hx : Supp R x) : Supp R (KicsLean.ensure.G x k b) := by
+  induction hb with
+  | false => exact .fail
+  | true => exact hx
+  | choice hi _ ih => exact .choice hi ih
+  | fail => exact .fail
+  | guard hc _ ih => exact .guard hc ih
+  | cut => exact .cut
+
+/-- The support of a guarded term, at every fuel. -/
+theorem Supp.ensureL (n : Nat) {b : KicsLean.Bool.L} {x : KicsLean.N.L}
+    (hb : BSupp R b) (hx : Supp R x) : Supp R (KicsLean.ensure.L n b x) := by
+  cases n <;> exact Supp.ensureG hb hx
+
+theorem Supp.ensureL_linAtom (n : Nat) (s : KicsLean.Supply) (rel : KicsLean.LinRel)
+    {ops : List (Int × KicsLean.N.L)} (k : Int) {x : KicsLean.N.L}
+    (hops : OpsSupp R ops) (hx : Supp R x) :
+    Supp R (KicsLean.ensure.L n (KicsLean.linAtom s rel ops k) x) :=
+  Supp.ensureL n (BSupp.linAtom s rel hops k) hx
+
+
+
+theorem ensureL_linAtom_mono {n m : Nat} (h : n ≤ m) (s : KicsLean.Supply) (rel : KicsLean.LinRel)
+    {ops ops' : List (Int × KicsLean.N.L)} (k : Int) {x x' : KicsLean.N.L}
+    (hops : KicsLean.OpsLe ops ops') (hx : KicsLean.N.L.Approx x x') :
+    KicsLean.N.L.Approx (KicsLean.ensure.L n (KicsLean.linAtom s rel ops k) x)
+      (KicsLean.ensure.L m (KicsLean.linAtom s rel ops' k) x') :=
+  KicsLean.ensure_mono h (KicsLean.linAtom_mono s rel hops k) hx
+
+end Guard
+
 /-! ## A `let` whose bound term has one target -/
 
 /-- **A `let` over a bound term with one target at every fuel**, its support read under the
@@ -190,6 +275,12 @@ theorem IsRecP.toRef {P : Type} {L : Nat → P → N.L → N.L}
 
 /-- info: 'Cleap.Bridge.PairGenRules.recL_mono_all' does not depend on any axioms -/
 #guard_msgs in #print axioms recL_mono_all
+
+/-- info: 'Cleap.Bridge.PairGenRules.Supp.ensureL_linAtom' does not depend on any axioms -/
+#guard_msgs in #print axioms Supp.ensureL_linAtom
+
+/-- info: 'Cleap.Bridge.PairGenRules.ensureL_linAtom_mono' does not depend on any axioms -/
+#guard_msgs in #print axioms ensureL_linAtom_mono
 
 /-- info: 'Cleap.Bridge.PairGenRules.IsRecP.toRef' depends on axioms: [Quot.sound] -/
 #guard_msgs in #print axioms IsRecP.toRef

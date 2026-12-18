@@ -169,6 +169,10 @@ partial def solveSupp (log : RuleLog) (g : MVarId) : MetaM Unit := g.withContext
     | some ``Cleap.choice2 => pure ``Cleap.Bridge.PairGenRules.Supp.choice2
     | some ``Cleap.Bridge.PairRec.recL => pure ``Cleap.Bridge.PairRec.Supp.recL
     | some ``Cleap.Bridge.PVal.caseL => pure ``Cleap.Bridge.PairComplete.Supp.caseL
+    | some ``KicsLean.ensure.L =>
+      if (← whnfR t'.getAppArgs[t'.getAppNumArgs - 2]!).isAppOf ``KicsLean.linAtom then
+        pure ``Cleap.Bridge.PairGenRules.Supp.ensureL_linAtom
+      else refuse m!"a support side goal outside V4's table (a guard that is not an atom):{indentExpr ty}"
     | _ => refuse m!"a support side goal outside V4's table:{indentExpr ty}"
   let g' ← g.replaceTargetDefEq (mkAppN ty.appFn!.appFn! #[R, t'])
   for (_, sg) in ← applyRule log g' rule [] do solveSide log sg
@@ -191,6 +195,10 @@ partial def solveApprox (log : RuleLog) (g : MVarId) : MetaM Unit := g.withConte
     | some ``KicsLean.N.L.succ => pure ``KicsLean.N.L.Approx.succ
     | some ``Cleap.Bridge.PairRec.recL => pure ``Cleap.Bridge.PairGenRules.recL_mono_all
     | some ``Cleap.choice2 => pure ``Cleap.choice2_mono
+    | some ``KicsLean.ensure.L =>
+      if (← whnfR a'.getAppArgs[a'.getAppNumArgs - 2]!).isAppOf ``KicsLean.linAtom then
+        pure ``Cleap.Bridge.PairGenRules.ensureL_linAtom_mono
+      else refuse m!"a monotonicity side goal outside V4's table (a guard that is not an atom):{indentExpr ty}"
     | _ => refuse m!"a monotonicity side goal outside V4's table:{indentExpr ty}"
   for (_, sg) in ← applyRule log g rule [] do solveSide log sg
 
@@ -225,6 +233,14 @@ partial def solveSide (log : RuleLog) (g : MVarId) : MetaM Unit := do
   | some ``Cleap.Bridge.PairSound.OpsRel =>
     let rule := if (← whnf ty.appFn!.appArg!).isAppOf ``List.nil then
       ``Cleap.Bridge.PairSound.OpsRel.nil else ``Cleap.Bridge.PairSound.OpsRel.cons
+    for (_, sg) in ← applyRule log g rule [] do solveSide log sg
+  | some ``Cleap.Bridge.PairGenRules.OpsSupp =>
+    let rule := if (← whnf ty.appArg!).isAppOf ``List.nil then
+      ``Cleap.Bridge.PairGenRules.OpsSupp.nil else ``Cleap.Bridge.PairGenRules.OpsSupp.cons
+    for (_, sg) in ← applyRule log g rule [] do solveSide log sg
+  | some ``KicsLean.OpsLe =>
+    let rule := if (← whnf ty.appFn!.appArg!).isAppOf ``List.nil then
+      ``KicsLean.OpsLe.nil else ``KicsLean.OpsLe.cons
     for (_, sg) in ← applyRule log g rule [] do solveSide log sg
   | some ``KicsLean.ApproxOrder.le =>
     let g ← g.replaceTargetDefEq (← whnfR ty)
@@ -552,7 +568,7 @@ def emitPairing (q : Name) (src : Expr) : MetaM Pairing := do
   let logC : RuleLog ← IO.mkRef #[]
   let gen : Gen := { src, roots := target.roots, log := logC }
   let cmpTy ← withLocalDeclD `n (mkConst ``Nat) fun n => do
-    let run ← mkAppM ``Cleap.Tests.N.L.toRef #[mkAppN L #[n, root]]
+    let run ← mkAppM ``Cleap.Tests.N.L.toRef #[← runAt (q ++ `L) n]
     mkAppOptM ``Cleap.Bridge.PairCompleteF.CmpF
       #[some nilCtx, some S, some rnil, some tnil, some src, some (← mkLambdaFVars #[n] run)]
   let core ← mkFreshExprMVar (some (← mkAppOptM ``Cleap.Bridge.PairCompleteF.CmpF
@@ -568,7 +584,7 @@ def emitPairing (q : Name) (src : Expr) : MetaM Pairing := do
   let (sndTy, sndVal) ← withLocalDeclD `n (mkConst ``Nat) fun n =>
     withLocalDeclD `σ (mkConst ``KicsLean.Valuation) fun σ => do
     withLocalDeclD `hσ (← mkAppM ``KicsLean.Coherent #[σ]) fun hσ => do
-      let run ← mkAppM ``Cleap.Tests.N.L.toRef #[mkAppN L #[n, root]]
+      let run ← mkAppM ``Cleap.Tests.N.L.toRef #[← runAt (q ++ `L) n]
       let envNil ← mkAppOptM ``Cleap.Source.Env.nil #[]
       let goalTy ← mkAppOptM ``Cleap.Bridge.PairSound.Snd
         #[some nilCtx, some σ, some envNil, some src, some (mkApp (mkConst target.T) n)]
@@ -612,29 +628,58 @@ partial def ctxTables (c : Name) (acc : Array Name) : MetaM (Array Name) := do
     if d.getString! == "ctxR" then acc ← ctxTables d acc
   return acc
 
+/-- The names `#logic_pairing q` emits; each must be new (a name that exists is refused, not
+skipped). -/
+def emittedNames (q : Name) : List Name :=
+  [`T, `toRef_eq, `cmpF, `snd, `natOnly].map (q ++ ·)
+
 @[command_elab logicPairing] def elabLogicPairing : Elab.Command.CommandElab := fun stx => do
-  let (q, tables) ← Elab.Command.liftTermElabM do
-    let q ← queryOf stx[1]
-    let srcQ ← if stx[2].getNumArgs == 2 then queryOf stx[2][1] else pure q
-    let (src, _) ← Cleap.Bridge.Extract.ofDeclWith srcQ
-    let p ← emitPairing q src
-    logInfo m!"{p.cmpF}: {p.cmpFRules.size} rule applications: {histogram p.cmpFRules}\n\
-      {p.snd}: {p.sndRules.size} rule applications: {histogram p.sndRules}\n\
-      reference forms: {p.target.callees}"
-    return (q, ← ctxTables (q ++ `ctxR) #[])
+  let checkOnly := stx[2].getNumArgs == 2
+  let q ← Elab.Command.liftTermElabM (queryOf stx[1])
+  -- Emission is atomic (H5): on a refusal, or when only checking (`from`), the environment and
+  -- the messages are restored and nothing is added.
+  let env₀ ← getEnv
+  let msgs₀ := (← get).messages
+  let restore : Elab.Command.CommandElabM Unit := do
+    setEnv env₀
+    modify fun st => { st with messages := msgs₀ }
+  for n in emittedNames q do
+    if env₀.contains n then
+      throwError m!"#logic_pairing: `{n}` already exists; the generator does not overwrite or reuse it"
   -- The context's number-only property (`NatOnly q.ctx`), which coverage needs beside the
-  -- pairing: by unfolding the context's tables and splitting.
+  -- pairing: by unfolding the context's tables and splitting. A context with a root of another
+  -- type is refused by name, before anything else is emitted (H6).
+  let tables ← Elab.Command.liftTermElabM (ctxTables (q ++ `ctxR) #[])
   let nm := q ++ `natOnly
-  unless (← getEnv).contains nm do
-    let ids : Array Ident := (#[q ++ `ctx] ++ tables).map mkCIdent
-    let thm := mkIdent (`_root_ ++ nm)
-    let lemmas : Array (TSyntax ``Lean.Parser.Tactic.simpLemma) ←
-      ids.mapM fun i => `(Lean.Parser.Tactic.simpLemma| $i:ident)
-    Elab.Command.elabCommand (← `(command|
-      theorem $thm : Cleap.Bridge.PairComplete.NatOnly $(mkCIdent (q ++ `ctx)) := by
-        intro p s h
-        simp only [$lemmas,*] at h
-        repeat' (first | (cases h; done) | (cases h; rfl) | split at h)))
-    Cleap.Meta.recordGeneratedProofs #[nm]
+  let ids : Array Ident := (#[q ++ `ctx] ++ tables).map mkCIdent
+  let thm := mkIdent (`_root_ ++ nm)
+  let lemmas : Array (TSyntax ``Lean.Parser.Tactic.simpLemma) ←
+    ids.mapM fun i => `(Lean.Parser.Tactic.simpLemma| $i:ident)
+  Elab.Command.elabCommand (← `(command|
+    theorem $thm : Cleap.Bridge.PairComplete.NatOnly $(mkCIdent (q ++ `ctx)) := by
+      intro p s h
+      simp only [$lemmas,*] at h
+      repeat' (first | (cases h; done) | (cases h; rfl) | split at h)))
+  if (!msgs₀.hasErrors && (← get).messages.hasErrors) || !(← getEnv).contains nm then
+    restore
+    throwError m!"#logic_pairing: the typing context `{q ++ `ctx}` is not number-only (or its \
+      number-only property is not shown by unfolding its tables): outside V4's fragment"
+  Cleap.Meta.recordGeneratedProofs #[nm]
+  try
+    let msg ← Elab.Command.liftTermElabM do
+      let srcQ ← if checkOnly then queryOf stx[2][1] else pure q
+      let (src, _) ← Cleap.Bridge.Extract.ofDeclWith srcQ
+      let p ← emitPairing q src
+      return m!"{p.cmpF}: {p.cmpFRules.size} rule applications: {histogram p.cmpFRules}\n\
+        {p.snd}: {p.sndRules.size} rule applications: {histogram p.sndRules}\n\
+        reference forms: {p.target.callees}"
+    if checkOnly then
+      restore
+      logInfo m!"#logic_pairing (check only, nothing emitted): `{q ++ `L}` pairs with the source \
+        term of `{stx[2][1].getId}`"
+    else logInfo msg
+  catch e =>
+    restore
+    throw e
 
 end Cleap.Meta.PairGen
