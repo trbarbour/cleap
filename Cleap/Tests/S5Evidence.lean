@@ -52,6 +52,8 @@ end RClash
 #guard_msgs in #logic_typing small
 /-- info: small: bounded: small.L.aw -/
 #guard_msgs in #logic_alts small
+/-- info: predQ: typed: predQ.typed; conserving: predQ.wellTyped_iff_raw -/
+#guard_msgs in #logic_typing predQ
 /-- info: predQ: bounded: predQ.alts -/
 #guard_msgs in #logic_alts predQ
 

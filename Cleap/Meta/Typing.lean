@@ -167,6 +167,14 @@ def typedGroup (units : Array Name) : CommandElabM Unit := do
     forallTelescopeReducing (← inferType (← mkConstWithLevelParams g)) fun xs _ => do
       unless m + 1 < xs.size do throwError "unexpected unit shape"
       whnf (← inferType xs.back!)
+  -- A pattern variable of a match site has the scrutinee type's typing predicate `T.L.TY` (from
+  -- the induction), while a continuation or a call with parameters (`small p`, step S5.1) wants
+  -- `Typed`: `T.L.TY.typed` bridges, tried as a fallback.
+  let mut lemmas := lemmas
+  for scrTy in scrTys do
+    if let some c := typedConnection? env scrTy then
+      let n := c.toRef.getPrefix ++ `TY.typed
+      if env.contains n && !lemmas.any (·.getId == n) then lemmas := lemmas.push (mkCIdent n)
   let oneType := scrTys.all (· == scrTys[0]!)
   let batches : Array (Array Nat) ← if oneType then pure #[(List.range m).toArray] else do
     let callsOf (j : Nat) : Array Nat :=
