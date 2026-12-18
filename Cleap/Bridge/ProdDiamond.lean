@@ -21,13 +21,22 @@ open Lean KicsLean Cleap.Bridge
 
 /-! ## H2: one set of declarations -/
 
-/-- The modules that declare a constant under `Prod.L`, and how many constants there are. -/
+/-- An equation lemma that Lean realizes on demand (`f.eq_1`, `f.eq_def`): it lands in the first
+module that unfolds `f`, so a downstream proof about the probe (step P4's `Cleap.Std.ProdStep`)
+creates some. It adds no declaration of the lift, so the count leaves it out. -/
+def realizedEqn (n : Name) : Bool :=
+  match n with
+  | .str _ s => s.startsWith "eq_"
+  | _ => false
+
+/-- The modules that declare a constant under `Prod.L`, and how many constants there are
+(equation lemmas realized on demand left out). -/
 def prodModules : CoreM (List Name × Nat) := do
   let env ← getEnv
   let mut mods : List Name := []
   let mut count := 0
   for (n, _) in env.constants.toList do
-    if (`Prod.L).isPrefixOf n then
+    if (`Prod.L).isPrefixOf n && !realizedEqn n then
       count := count + 1
       let m := (Cleap.Meta.moduleOf? env n).getD `this
       unless mods.contains m do mods := m :: mods

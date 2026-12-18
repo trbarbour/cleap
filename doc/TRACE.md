@@ -1220,4 +1220,23 @@ Complete (K4.1 to K4.4; optional K4.5 not done); `doc/reports/REPORT-K4.md`. The
 | K4.4: S4, records name their schedule; the default pinned | L22 | unchanged record pins; `default_is_interval`, `#print` pins (`Cleap/Tests/K7Rounds.lean`) |
 | K4.4: S5, K7 at the default and the control | D40, L19 | `k7_default_covered`, `k7_control_never`, `k7_extremal_exhaustive` |
 | K4.4: S6, no witnessed label lost on the rows of C3b | D40, L3 | `s6_radius4`, `s6_radius2` |
+
+## 65. Step P4 (TASK-P4.md): a pair result, one step of simulation and a common model
+
+Complete (P4.0 to P4.3); `doc/reports/REPORT-P4.md`. The pair's obligations of `Completes` as theorems beside the class; no instance for `Prod.L`.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| P4.0: the hazard, a number hole and a pair hole at one root, a value of the probe with no joint instance (B1) | Q24, D28, L14 | `no_common`, `raw_probe`, `raw_fields`, `raw_no_joint` (`Cleap/Tests/ProdP4.lean`) |
+| P4.0: fields guarded by `x = 0` and `x = 1`: no probe value under any well-scoped map, no step to a value (B6) | Q24, D41 | `apart_never_value`, `apart_no_step` |
+| P4.1: the probe and children equations of a pair, five outcomes of the left field (B2) | Q24, L24 | `probe_mk`, `probe_mk_value`, `probe_mk_fail`, `probe_mk_cut`, `probe_mk_need`, `probe_mk_assume`, `children_mk`, `children_mk_value`, `children_mk_left` (`Cleap/Std/ProdStep.lean`); `b2_*` |
+| P4.1: one step of simulation at one map, the meaning unchanged (B3); W2 at an argument hole | Q24, L17, L24 | `Good`, `HoleComplete`, `holeComplete_N`, `holeComplete_Bool`, `hole_value`, `simulate`, `one_step`; `b3_N`, `twoCoins_step`, `twoCoins_second` |
+| P4.1: `(zero, failed)`: no total instance; the selected left field gives `zero` (E3) | D41, D20, Q24 | `e3_no_instance`, `e3_probe`, `e3_first` |
+| P4.2: the common model `smodel Γ D` for a typed pair under a compatible map (B4) | Q24, D28, L14, L17 | `ValTY`, `probe_ok`, `probe_value`, `decodePair_wellTyped`, `sem_value`, `common_model`, `common_model_mk` (`Cleap/Std/ProdModel.lean`); `b4_xy`, `b4_Dx` |
+| P4.2: a shaped default for a fresh pair hole, and sharing on the diagonal (B5) | Q24, D28 | `b5_shaped`, `b5_untyped_fails`, `b5_diagonal`, `b5_shared` |
+| P4.2: the hazard rejected by typing in both contexts, and through an alias by compatibility (E1) | Q24, D28, D39 | `e1_untyped`, `e1_num`, `e1_pair`, `e1_alias_ws`, `e1_alias_probe`, `e1_alias_typed`, `e1_alias_incompatible`, `e1_alias_no_joint` |
+| P4.2: a binary constructor for a number hole fails compatibility (E2) | D28, Q24 | `e2` |
+| P3's I6, I7 unchanged (E4) | D41 | `ProdP4.lean` §E4 |
+| P4.3: the recommendation, a typed variant of `has_instance`, untyped `simulate` at a scope | Q24, D41, D42 | `doc/reports/REPORT-P4.md` F2, F3, §3 |
+| The diamond's count leaves out equation lemmas Lean realizes downstream | D42, O3 | `realizedEqn` (`Cleap/Bridge/ProdDiamond.lean`) |
 | The new modules on the migration list | L13, A1 V6 | `scripts/check-classical.sh` |
