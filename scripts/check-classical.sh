@@ -64,6 +64,8 @@ migrated=(
   'Cleap/Bridge/GeneratedEvidenceTests.lean' 'Cleap/Bridge/T6Run.lean'
   # Step B3 (doc/TASK-B3.md): certification and coverage as registered statements.
   'Cleap/Bridge/ClaimsTests.lean' 'Cleap/Bridge/ClaimsTypingTests.lean'
+  # Step B4 (doc/TASK-B4.md): source soundness, view laws, named positives.
+  'Cleap/Bridge/B4Tests.lean'
 )
 
 pattern='(\bopen\s+Classical\b|(^|[^.[:alnum:]_])classical\b|\bClassical\.(byCases|em|choice)\b)'

@@ -3,6 +3,7 @@ import Cleap.Source.Semantics
 import KicsLean.Answers
 import KicsLean.StoreBuilt
 import KicsLean.SolverProgress
+import KicsLean.AtomGuard
 import KicsLean.IntervalCloser
 
 /-!
@@ -222,24 +223,148 @@ theorem Covered.on {a : Ty} {S : TypingCtx} {sch : ISchedule} {e : Tm [] a}
     (L : List (Val a)) : CoveredOn S sch e view P L :=
   fun v _ hv => h v hv
 
-/-- **The combined claim** (N6), derived and never registered: what certification and coverage
-give together for one observation. Every late round shows a witness that covers it, and every
-witness shown is certified. -/
+/-- **Coverage of named positives** (step B4, Z4): the list with a proof that each entry is an
+observation, and each entry covered. Beside `CoveredOn`, which promises nothing for an entry that
+isn't an observation (an impossible entry and the empty list pass it). -/
+def CoveredNamed {a : Ty} (S : TypingCtx) (sch : ISchedule) (e : Tm [] a)
+    (view : Valuation → β → Option (Val a)) (P : Program α) (L : List (Val a)) : Prop :=
+  (∀ v ∈ L, Obs e v) ∧ ∀ v ∈ L, CoversObs S sch P view v
+
+/-- Named positives give the bare named form. -/
+theorem CoveredNamed.on {a : Ty} {S : TypingCtx} {sch : ISchedule} {e : Tm [] a}
+    {view : Valuation → β → Option (Val a)} {P : Program α} {L : List (Val a)}
+    (h : CoveredNamed S sch e view P L) : CoveredOn S sch e view P L :=
+  fun v hv _ => h.2 v hv
+
+/-- Coverage of every observation gives named positives for any list of observations. -/
+theorem Covered.named {a : Ty} {S : TypingCtx} {sch : ISchedule} {e : Tm [] a}
+    {view : Valuation → β → Option (Val a)} {P : Program α} (h : Covered S sch e view P)
+    {L : List (Val a)} (hL : ∀ v ∈ L, Obs e v) : CoveredNamed S sch e view P L :=
+  ⟨hL, fun v hv => h v (hL v hv)⟩
+
+/-- **The combined claim** (N6; step B4, Z5), derived and never registered: what certification and
+coverage give together for one observation. Coverage whole (every fee slice, rounds and stopping,
+under one valuation per slice), and every witness shown is certified. -/
 theorem certified_covered {a : Ty} {S : TypingCtx} {sch : ISchedule} {e : Tm [] a}
     {view : Valuation → β → Option (Val a)} {P : Program α} (hc : Certified S P)
-    (hv : Covered S sch e view P) {v : Val a} (ho : Obs e v) (slice : Nat) :
-    (∃ σ, RoundsCover S slice sch P σ (fun b => view σ b = some v)) ∧ Certified S P :=
-  let ⟨σ, h, _⟩ := hv v ho slice
-  ⟨⟨σ, h⟩, hc⟩
+    (hv : Covered S sch e view P) {v : Val a} (ho : Obs e v) :
+    CoversObs S sch P view v ∧ Certified S P :=
+  ⟨hv v ho, hc⟩
 
-/-- **The combined claim for a named list** (N6, N3): only for the listed observations. -/
+/-- **The combined claim for a named list** (N6, N3; Z5): only for the listed observations, and
+only for an entry shown to be an observation. -/
 theorem certified_coveredOn {a : Ty} {S : TypingCtx} {sch : ISchedule} {e : Tm [] a}
     {view : Valuation → β → Option (Val a)} {P : Program α} {L : List (Val a)}
     (hc : Certified S P) (hv : CoveredOn S sch e view P L) {v : Val a} (hm : v ∈ L)
-    (ho : Obs e v) (slice : Nat) :
-    (∃ σ, RoundsCover S slice sch P σ (fun b => view σ b = some v)) ∧ Certified S P :=
-  let ⟨σ, h, _⟩ := hv v hm ho slice
-  ⟨⟨σ, h⟩, hc⟩
+    (ho : Obs e v) : CoversObs S sch P view v ∧ Certified S P :=
+  ⟨hv v hm ho, hc⟩
+
+/-- **The combined claim for named positives** (Z4, Z5): every listed entry, with no premise. -/
+theorem certified_coveredNamed {a : Ty} {S : TypingCtx} {sch : ISchedule} {e : Tm [] a}
+    {view : Valuation → β → Option (Val a)} {P : Program α} {L : List (Val a)}
+    (hc : Certified S P) (hv : CoveredNamed S sch e view P L) {v : Val a} (hm : v ∈ L) :
+    Obs e v ∧ CoversObs S sch P view v ∧ Certified S P :=
+  ⟨hv.1 v hm, hv.2 v hm, hc⟩
+
+/-! ## Source soundness (step B4, Z1–Z3)
+
+Certification bounds what a witness says about the program; coverage, what the program eventually
+shows of the specification. Neither bounds what the target adds: a target that faithfully runs a
+choice of 1 and 2 certifies both and covers a source that returns only 1. **Source soundness** is
+the third, independent direction: every candidate of every round of every schedule, under every
+valuation that satisfies its branch and every instance it represents, read by the view, is an
+observation of the specification. It quantifies over all of them, not over the returned model. -/
+
+/-- **Source soundness** (Z2): for every schedule, fee slice and index, every candidate, every
+valuation under which its branch holds (coherent and well-typed in `S`, by `Branch.Holds`), and
+every instance that the view reads as `v`: `Obs e v`. -/
+def SourceSound {a : Ty} (S : TypingCtx) (e : Tm [] a) (view : Valuation → β → Option (Val a))
+    (P : Program α) : Prop :=
+  ∀ (slice : Nat) (sch : ISchedule) (j : Nat) (c : Candidate α),
+    c ∈ (roundI S slice sch P j).candidates →
+    ∀ (σ : Valuation) (b : β) (v : Val a), c.answer.branch.Holds S σ →
+      Instance σ c.answer.value b → view σ b = some v → Obs e v
+
+/-- **The evidence of source soundness** (Z2): goodness and typing at every fuel (soundness of the
+search, `searchP_sound`), and the soundness direction of the bridge: every joint value of a run
+under a coherent well-typed valuation, read by the view, is an observation. -/
+theorem SourceSound.of_semA {a : Ty} {S : TypingCtx} {e : Tm [] a}
+    {view : Valuation → β → Option (Val a)} {P : Program α}
+    (hG : ∀ n, Completes.Good (P n Supply.root)) (ht : ∀ n, TermTyping.Typed S (P n Supply.root))
+    (hs : ∀ n σ b v, Coherent σ → WellTypedValuation S σ →
+      BranchTerm.semA σ (P n Supply.root) = .value b → view σ b = some v → Obs e v) :
+    SourceSound S e view P := by
+  intro slice sch j c hc σ b v hH hI hv
+  exact hs _ σ b v hH.coherent hH.wellTyped (searchP_sound _ (hG _) (ht _) hc hH hI) hv
+
+/-- **Source soundness of a scalar query from the joint pairing's soundness half** (Z2): every joint
+answer encodes an observation. -/
+theorem SourceSound.of_answersA [JointSem α β] [LawfulJoint α β] {a : Ty} [Faithful β a]
+    {S : TypingCtx} {e : Tm [] a} {P : Program α}
+    (hG : ∀ n, Completes.Good (P n Supply.root)) (ht : ∀ n, TermTyping.Typed S (P n Supply.root))
+    (hs : ∀ b, answersA S P b → Obs e (Faithful.enc b)) : SourceSound S e scalarView P :=
+  SourceSound.of_semA hG ht fun n σ b v hc hw h hv => by
+    cases hv
+    exact hs b ⟨n, σ, hc, hw, (LawfulJoint.semA_eq σ _).symm.trans h⟩
+
+/-- `SourceLevelA`'s soundness half gives source soundness. -/
+theorem SourceSound.of_sourceLevelA [JointSem α β] [LawfulJoint α β] {a : Ty} [Faithful β a]
+    {S : TypingCtx} {e : Tm [] a} {P : Program α}
+    (hG : ∀ n, Completes.Good (P n Supply.root)) (ht : ∀ n, TermTyping.Typed S (P n Supply.root))
+    (h : SourceLevelA S e Faithful.enc P) : SourceSound S e scalarView P :=
+  SourceSound.of_answersA hG ht fun b hb => (h b).mpr hb
+
+/-- **Correctness** (Z3): a fourth, derived claim, never the badge `certified and covered`. All three
+directions for one query and one specification read by one view: what is shown is certified, what
+is represented is in the source relation, and every source observation is eventually represented. -/
+def Correct {a : Ty} (S : TypingCtx) (sch : ISchedule) (e : Tm [] a)
+    (view : Valuation → β → Option (Val a)) (P : Program α) : Prop :=
+  Certified S P ∧ SourceSound S e view P ∧ Covered S sch e view P
+
+/-- **What correctness lets a client say**, in one statement (Z3): for every observation `v`,
+coverage whole; and every candidate of every round of every schedule represents only observations. -/
+theorem Correct.spec {a : Ty} {S : TypingCtx} {sch : ISchedule} {e : Tm [] a}
+    {view : Valuation → β → Option (Val a)} {P : Program α} (h : Correct S sch e view P) :
+    Certified S P ∧
+    (∀ slice sch' j c, c ∈ (roundI S slice sch' P j).candidates → ∀ σ b v,
+      c.answer.branch.Holds S σ → Instance σ c.answer.value b → view σ b = some v → Obs e v) ∧
+    (∀ v, Obs e v → CoversObs S sch P view v) :=
+  ⟨h.1, h.2.1, h.2.2⟩
+
+/-! ## The laws of a supplied view (step B4, Z6, Z7; Fable's ruling)
+
+A specification supplied for an observation of several values comes with a view that reads an
+instance and a valuation as one of its observations. Its laws are stated semantically, about the
+program, so that a view reading a spare root fails a theorem rather than a check of the lifter's
+private allocation. `out` projects an observation of the supplied specification `eSup` on the
+coordinate that is the query's own answer; `eRd` is the reader's term. -/
+
+/-- **The laws of a supplied view.** -/
+structure ViewLaws {a c : Ty} [Faithful β a] (S : TypingCtx) (P : Program α)
+    (view : Valuation → β → Option (Val c)) (eSup : Tm [] c) (eRd : Tm [] a)
+    (out : Val c → Val a) : Prop where
+  /-- **Projection** (Z6): where the view returns a value, its output coordinate is the registered
+  encoding of the actual instance. -/
+  projection : ∀ σ b v, view σ b = some v → out v = Faithful.enc b
+  /-- **Anchored** (Z7): every joint value of a run under a coherent well-typed valuation, read by
+  the view, is an observation of the supplied specification. The other coordinates are so tied to
+  what the program means: a spare root could supply arbitrary data. -/
+  anchored : ∀ n σ b v, Coherent σ → WellTypedValuation S σ →
+    BranchTerm.semA σ (P n Supply.root) = .value b → view σ b = some v → Obs eSup v
+  /-- **Correspondence** (Z7): projecting the supplied observations gives the reader's. -/
+  project : ∀ v, Obs eSup v → Obs eRd (out v)
+
+/-- **The converse** (Z7), owed only by a lossless enrichment; a specification that restricts the
+query (a total pair beside one whose field may fail) owes none. -/
+def Lossless {a c : Ty} (eSup : Tm [] c) (eRd : Tm [] a) (out : Val c → Val a) : Prop :=
+  ∀ w, Obs eRd w → ∃ v, Obs eSup v ∧ out v = w
+
+/-- A supplied view's laws already contain the evidence of source soundness (Fable's finding). -/
+theorem ViewLaws.sourceSound {a c : Ty} [Faithful β a] {S : TypingCtx} {P : Program α}
+    {view : Valuation → β → Option (Val c)} {eSup : Tm [] c} {eRd : Tm [] a} {out : Val c → Val a}
+    (h : ViewLaws S P view eSup eRd out) (hG : ∀ n, Completes.Good (P n Supply.root))
+    (ht : ∀ n, TermTyping.Typed S (P n Supply.root)) : SourceSound S eSup view P :=
+  SourceSound.of_semA hG ht h.anchored
 
 end Claims
 
@@ -288,6 +413,108 @@ every index from some index on, at that index's credit. -/
 def SchedProgress (sch : KicsLean.ISchedule) : Prop :=
   ∀ Γ : List Atom, (∃ ρ, Models ρ Γ) →
     ∃ J, ∀ j, J ≤ j → ∃ m, (solve (sch.solver j) (sch.stage j).credit Γ).findSome? Leaf.modelOf = some m
+
+/-! ## What `SchedProgress` doesn't see, and a sufficient condition per path (step B4, B4.6)
+
+`SchedProgress` reads each stage's credit and solver and nothing else. Two starved schedules keep
+it: the node allowance set to zero, and program fuel frozen at 0 (T3, T4). The sufficient condition
+for deriving coverage is per path (Z11, D41): for a fixed path shape (its least fuel, branching
+bound, depth), fee slice and satisfiable non-empty leaf store, from some stage the fuel and nodes
+suffice and the solver finds a model at every fuel from the allowance that reaches that leaf. Every
+demand is fixed before the stage is chosen. Using it as the hypothesis of a general run theorem is
+a later step. -/
+
+/-- The schedule with every node allowance set to zero (T3). -/
+def ISchedule.noNodes (sch : KicsLean.ISchedule) : KicsLean.ISchedule :=
+  ⟨fun j => { sch.stage j with nodes := 0 }, sch.solver⟩
+
+/-- The schedule with program fuel frozen at 0 (T4). -/
+def ISchedule.frozenFuel (sch : KicsLean.ISchedule) : KicsLean.ISchedule :=
+  ⟨fun j => { sch.stage j with fuel := 0 }, sch.solver⟩
+
+/-- **T3, first half**: `SchedProgress` does not change when the nodes go. -/
+theorem SchedProgress.noNodes_iff (sch : KicsLean.ISchedule) :
+    SchedProgress (ISchedule.noNodes sch) ↔ SchedProgress sch := Iff.rfl
+
+/-- **T4, first half**: `SchedProgress` does not change when program fuel is frozen. -/
+theorem SchedProgress.frozenFuel_iff (sch : KicsLean.ISchedule) :
+    SchedProgress (ISchedule.frozenFuel sch) ↔ SchedProgress sch := Iff.rfl
+
+section Starved
+
+open KicsLean
+
+variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β] [Completes α β]
+  [TermTyping α β] [BranchTerm α β]
+
+/-- **T3, second half**: without nodes no round has a candidate, at any program, slice and index;
+so nothing is covered, though `SchedProgress` is unchanged. -/
+theorem roundI_noNodes (S : KicsLean.TypingCtx) (slice : Nat) (sch : KicsLean.ISchedule)
+    (P : KicsLean.Program α) (j : Nat) :
+    (KicsLean.roundI S slice (ISchedule.noNodes sch) P j).candidates = [] := rfl
+
+/-- Under the schedule without nodes no observation is covered. -/
+theorem not_coversObs_noNodes {a : Ty} (S : KicsLean.TypingCtx) (sch : KicsLean.ISchedule)
+    (P : KicsLean.Program α) (view : KicsLean.Valuation → β → Option (Val a)) (v : Val a) :
+    ¬ CoversObs S (ISchedule.noNodes sch) P view v := by
+  intro h
+  obtain ⟨_, ⟨J, hJ⟩, _⟩ := h 0
+  obtain ⟨c, hc, _⟩ := hJ J (Nat.le_refl _)
+  rw [roundI_noNodes] at hc
+  cases hc
+
+end Starved
+
+/-- The allowance that reaches a leaf at depth `d` under branching bound `A` from the stage credit
+`credit`, at most `d` charges of `slice` on the way (`delivery`: a lower bound only). -/
+def leafAllowance (A d slice credit : Nat) : Nat := credit / A ^ d - d * slice
+
+open KicsLean Linear in
+/-- **Progress along a path** (Z11). -/
+def PathProgress (sch : KicsLean.ISchedule) : Prop :=
+  ∀ (n₀ A d slice : Nat) (Γ : List Atom), 0 < A → Γ ≠ [] → (∃ ρ, Models ρ Γ) →
+    ∃ J, ∀ j, J ≤ j → n₀ ≤ (sch.stage j).fuel ∧ width A d ≤ (sch.stage j).nodes ∧
+      ∀ f, leafAllowance A d slice (sch.stage j).credit ≤ f →
+        ∃ m, (solve (sch.solver j) f Γ).findSome? Leaf.modelOf = some m
+
+open KicsLean Linear in
+/-- **T8, the reference schedule makes progress along every path**, with any closer: the ingredients
+of `run_witnessed_any` (`schedule_threshold` for the stage, `refSolverC_staged` for the solver,
+which succeeds at every fuel from `refFuel`). -/
+theorem PathProgress.ref (closer : List Atom → Option Comb) :
+    PathProgress (refSchedule closer) := by
+  intro n₀ A d slice Γ hA _ ⟨ρ, hρ⟩
+  obtain ⟨J, hJ⟩ := schedule_threshold A d slice n₀ Γ ρ
+  refine ⟨J, fun j hj => ?_⟩
+  obtain ⟨hn, hb, hr, hc⟩ := hJ j hj
+  refine ⟨Nat.le_trans hn (Nat.le_of_lt (lt_two_pow_self' j)), hb, fun f hf => ?_⟩
+  have hpos : 0 < A ^ d := Nat.pow_pos hA
+  have h1 : refFuel j Γ + d * slice ≤ 2 ^ j / A ^ d := (Nat.le_div_iff_mul_le hpos).mpr hc
+  have hcr : ((refSchedule closer).stage j).credit = 2 ^ j := rfl
+  have h2 : refFuel j Γ ≤ f := by
+    rw [hcr] at hf
+    simp only [leafAllowance] at hf
+    clear hJ hr hc
+    omega
+  exact refSolverC_staged closer hρ hr f h2
+
+open KicsLean Linear in
+/-- **T8, the schedule without nodes fails**: its nodes never reach the width of a path. -/
+theorem PathProgress.not_noNodes (sch : KicsLean.ISchedule) :
+    ¬ PathProgress (ISchedule.noNodes sch) := by
+  intro h
+  obtain ⟨J, hJ⟩ := h 0 1 0 0 [.le ⟨[], 0⟩] (by decide) (by simp) ⟨fun _ => 0, Models.singleton.mpr (by decide)⟩
+  have := (hJ J (Nat.le_refl _)).2.1
+  simp [ISchedule.noNodes, width] at this
+
+open KicsLean Linear in
+/-- **T8, the schedule with frozen fuel fails**: its fuel never reaches a path that needs fuel 1. -/
+theorem PathProgress.not_frozenFuel (sch : KicsLean.ISchedule) :
+    ¬ PathProgress (ISchedule.frozenFuel sch) := by
+  intro h
+  obtain ⟨J, hJ⟩ := h 1 1 0 0 [.le ⟨[], 0⟩] (by decide) (by simp) ⟨fun _ => 0, Models.singleton.mpr (by decide)⟩
+  have := (hJ J (Nat.le_refl _)).1
+  simp [ISchedule.frozenFuel] at this
 
 /-- info: 'Cleap.Bridge.SourceLevel.iff_joint' does not depend on any axioms -/
 #guard_msgs in #print axioms SourceLevel.iff_joint
