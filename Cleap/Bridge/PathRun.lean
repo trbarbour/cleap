@@ -382,6 +382,69 @@ theorem defaultSchedule_leaf : LeafProgress Cleap.Bridge.defaultSchedule :=
 
 attribute [logic_schedule_fact] defaultSchedule_resource defaultSchedule_leaf
 
+/-! ## Transfer of schedule evidence (step B7, B7.3, Y3)
+
+Evidence registered for one schedule carries to another only along the comparisons below. Growth of
+resources needs nothing but the stages: a schedule whose fuel and nodes eventually dominate, stage
+by stage, those of a schedule that grows grows too (H1). Progress of the solver along a leaf needs
+more than credit: the second schedule's solver must succeed wherever the first one's does, at
+corresponding stages (`SolverCarries`; the same solver is the instance `SolverCarries.refl`), with at
+least the credit, hence at least the leaf allowance (H2). Credit alone is not enough: the
+always-unknown solver with twice the default's credit is the pinned counterexample
+(`Cleap.Bridge.B7Tests.unknownDoubled`, H3). -/
+
+/-- **Eventual domination in fuel and nodes**: from some index on, each stage of `sch'` has at least
+the fuel and the nodes of the same stage of `sch`. -/
+def EventuallyDominates (sch sch' : ISchedule) : Prop :=
+  ∃ J₀, ∀ j, J₀ ≤ j → (sch.stage j).fuel ≤ (sch'.stage j).fuel ∧
+    (sch.stage j).nodes ≤ (sch'.stage j).nodes
+
+/-- **H1. Growth of resources transfers** to a schedule that eventually dominates one that has it. -/
+theorem ResourceProgress.mono {sch sch' : ISchedule} (h : ResourceProgress sch)
+    (hd : EventuallyDominates sch sch') : ResourceProgress sch' := by
+  intro n₀ w
+  obtain ⟨J, hJ⟩ := h n₀ w
+  obtain ⟨J₀, hJ₀⟩ := hd
+  refine ⟨max J J₀, fun j hj => ?_⟩
+  obtain ⟨h1, h2⟩ := hJ j (by omega)
+  obtain ⟨d1, d2⟩ := hJ₀ j (by omega)
+  exact ⟨Nat.le_trans h1 d1, Nat.le_trans h2 d2⟩
+
+/-- **A solver carries success to another**: at every fuel and store where the first driver finds a
+model, so does the second (possibly another model). -/
+def SolverCarries (s s' : List Atom → Verdict) : Prop :=
+  ∀ (f : Nat) (Γ : List Atom) (m : List Int), (solve s f Γ).findSome? Leaf.modelOf = some m →
+    ∃ m', (solve s' f Γ).findSome? Leaf.modelOf = some m'
+
+/-- The same solver carries its own success. -/
+theorem SolverCarries.refl (s : List Atom → Verdict) : SolverCarries s s :=
+  fun _ _ m h => ⟨m, h⟩
+
+/-- The leaf allowance grows with the credit. -/
+theorem leafAllowance_mono (A d slice : Nat) {c c' : Nat} (h : c ≤ c') :
+    leafAllowance A d slice c ≤ leafAllowance A d slice c' :=
+  Nat.sub_le_sub_right (Nat.div_le_div_right h) _
+
+/-- **H2, the general form.** Leaf progress transfers to a schedule that, from some index on, has at
+each stage at least the credit of `sch` (so at least its leaf allowance) and a solver that carries
+the success of `sch`'s solver at that stage. -/
+theorem LeafProgress.transfer {sch sch' : ISchedule} (h : LeafProgress sch) (J₀ : Nat)
+    (hc : ∀ j, J₀ ≤ j → (sch.stage j).credit ≤ (sch'.stage j).credit)
+    (hs : ∀ j, J₀ ≤ j → SolverCarries (sch.solver j) (sch'.solver j)) : LeafProgress sch' := by
+  intro A d slice Γ hA hΓ hm
+  obtain ⟨J, hJ⟩ := h A d slice Γ hA hΓ hm
+  refine ⟨max J J₀, fun j hj f hf => ?_⟩
+  obtain ⟨m, hm'⟩ := hJ j (by omega) f
+    (Nat.le_trans (leafAllowance_mono A d slice (hc j (by omega))) hf)
+  exact hs j (by omega) f Γ m hm'
+
+/-- **H2.** Leaf progress transfers to a schedule with the same solver at corresponding stages and
+at least the credit, from some index on. -/
+theorem LeafProgress.mono_sameSolver {sch sch' : ISchedule} (h : LeafProgress sch) (J₀ : Nat)
+    (hc : ∀ j, J₀ ≤ j → (sch.stage j).credit ≤ (sch'.stage j).credit)
+    (hs : ∀ j, J₀ ≤ j → sch'.solver j = sch.solver j) : LeafProgress sch' :=
+  h.transfer J₀ hc fun j hj => by rw [hs j hj]; exact SolverCarries.refl _
+
 /-! ## Pins -/
 
 /-- info: 'Cleap.Bridge.PathProgress.iff' depends on axioms: [propext, Quot.sound] -/
@@ -404,5 +467,11 @@ attribute [logic_schedule_fact] defaultSchedule_resource defaultSchedule_leaf
 #guard_msgs in #print axioms default_wrap
 /-- info: 'Cleap.Bridge.JDerivation.log_noAtom' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms JDerivation.log_noAtom
+/-- info: 'Cleap.Bridge.ResourceProgress.mono' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ResourceProgress.mono
+/-- info: 'Cleap.Bridge.LeafProgress.transfer' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LeafProgress.transfer
+/-- info: 'Cleap.Bridge.LeafProgress.mono_sameSolver' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms LeafProgress.mono_sameSolver
 
 end Cleap.Bridge
