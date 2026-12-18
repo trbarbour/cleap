@@ -38,6 +38,7 @@ import Cleap.Tests.RunGenerated
 import Cleap.Tests.StoreBuilt
 import Cleap.Tests.Derive
 import Cleap.Tests.EmptyLog
+import Cleap.Tests.S5Evidence
 import Cleap.Tests.AltBound
 import Cleap.Tests.DeliveryPolicy
 import Cleap.Tests.Prediction
