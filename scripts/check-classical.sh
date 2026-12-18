@@ -35,6 +35,8 @@ migrated=(
   'Cleap/Bridge/TypingSourceTests.lean'
   # Step P3 (doc/TASK-P3.md): the product owner's order and bound, the meaning of a pair result.
   'Cleap/Std/ProdJoint.lean' 'Cleap/Source/PairObs.lean' 'Cleap/Bridge/PairIterates.lean'
+  # Step P4 (doc/TASK-P4.md): one step of simulation and the common model of a pair.
+  'Cleap/Std/ProdStep.lean' 'Cleap/Std/ProdModel.lean' 'Cleap/Tests/ProdP4.lean'
   # The source semantics of step S1 (library CleapSource, doc/TASK-S1.md).
   'Cleap/Source/Axioms.lean' 'Cleap/Source/Controls.lean' 'Cleap/Source/Examples.lean'
   'Cleap/Source/Renaming.lean' 'Cleap/Source/Semantics.lean' 'Cleap/Source/Syntax.lean'
