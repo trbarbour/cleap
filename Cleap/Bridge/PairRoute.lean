@@ -188,14 +188,6 @@ theorem covered_of_pairing {S : KicsLean.TypingCtx} {e : Tm [] .nat} (P : KicsLe
     Cleap.Bridge.Covered S Cleap.Bridge.defaultSchedule e Cleap.Bridge.scalarView P.run :=
   covered_of_cmpF P hc hS hG ht hK hL hA
 
-/-- **Correctness from the three claims** (Z3): the conjunction, built directly (step B5's
-assembler had not landed when step V5 was built). -/
-theorem correct_of_claims {S : KicsLean.TypingCtx} {e : Tm [] .nat} {P : Program N.L}
-    (hc : Cleap.Bridge.Certified S P) (hs : Cleap.Bridge.SourceSound S e Cleap.Bridge.scalarView P)
-    (hv : Cleap.Bridge.Covered S Cleap.Bridge.defaultSchedule e Cleap.Bridge.scalarView P) :
-    Cleap.Bridge.Correct S Cleap.Bridge.defaultSchedule e Cleap.Bridge.scalarView P :=
-  ⟨hc, hs, hv⟩
-
 /-- **The joint pairing at the lifted type** (J5, G3): from the two halves (`paired_ofF`, over the
 reference run `toRef ∘ P`), transported through the lift and the registered encoding. It is the
 joint relation `answersA`; the binding reading is not reached here. -/

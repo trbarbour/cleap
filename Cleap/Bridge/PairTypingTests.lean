@@ -29,14 +29,18 @@ open KicsLean Cleap.Bridge
 /-! ## The registry: `e1p` and `e5` hold `source` again, with their typing as evidence -/
 
 /--
-info: Cleap.Bridge.e1p: program Cleap.Bridge.e1p.L; typing context: generated (Cleap.Bridge.e1p.ctx); reading: binding
-  source: Cleap.Bridge.e1p_source; evidence: [Cleap.Bridge.e1p_source, Cleap.Bridge.instFaithfulBitBit, Cleap.Bridge.e1p.typed, KicsLean.answers_iff_raw_of_noData, Cleap.Bridge.e1p_noData]; axioms: propext + Quot.sound
+info: Cleap.Bridge.e1p: program Cleap.Bridge.e1p.L; typing context: generated (Cleap.Bridge.e1p.ctx)
+  relation proved: binding (source)
+  classification (the reader's, of the query): binding
+  source: Cleap.Bridge.e1p_source; declaration: by hand; registration: by hand (an attribute); evidence: [Cleap.Bridge.e1p_source, Cleap.Bridge.instFaithfulBitBit, Cleap.Bridge.e1p.typed, KicsLean.answers_iff_raw_of_noData, Cleap.Bridge.e1p_noData]; axioms: propext + Quot.sound
 -/
 #guard_msgs in #logic_record e1p
 
 /--
-info: Cleap.Bridge.e5: program Cleap.Bridge.e5.L; typing context: generated (Cleap.Bridge.e5.ctx); reading: binding
-  source: Cleap.Bridge.e5_source; evidence: [Cleap.Bridge.e5_source, Cleap.Bridge.instFaithfulBitBit, Cleap.Bridge.e5.typed, KicsLean.answers_iff_raw_of_noData, Cleap.Bridge.e5_noData]; axioms: propext + Quot.sound
+info: Cleap.Bridge.e5: program Cleap.Bridge.e5.L; typing context: generated (Cleap.Bridge.e5.ctx)
+  relation proved: binding (source)
+  classification (the reader's, of the query): binding
+  source: Cleap.Bridge.e5_source; declaration: by hand; registration: by hand (an attribute); evidence: [Cleap.Bridge.e5_source, Cleap.Bridge.instFaithfulBitBit, Cleap.Bridge.e5.typed, KicsLean.answers_iff_raw_of_noData, Cleap.Bridge.e5_noData]; axioms: propext + Quot.sound
 -/
 #guard_msgs in #logic_record e5
 

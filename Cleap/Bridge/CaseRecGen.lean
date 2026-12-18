@@ -57,14 +57,14 @@ example : CmpF caseNestRec.ctx [] .nil (source% caseNestRec)
 no longer absent. -/
 
 /--
-info: #logic_claims Cleap.Bridge.PairGenTests.caseRec:
-  correct: Cleap.Bridge.PairGenTests.caseRec.correct
-  certified: Cleap.Bridge.PairGenTests.caseRec.certified, registered
-  sound: Cleap.Bridge.PairGenTests.caseRec.sound, registered
-  covered: Cleap.Bridge.PairGenTests.caseRec.covered, registered
+info: #logic_derive_claims Cleap.Bridge.PairGenTests.caseRec at Cleap.Bridge.defaultSchedule:
+  Cleap.Bridge.PairGenTests.caseRec.certified: added, registered as `certified`
+  Cleap.Bridge.PairGenTests.caseRec.sound: added, registered as `sound`
+  Cleap.Bridge.PairGenTests.caseRec.covered: added, registered as `covered`
+  Cleap.Bridge.PairGenTests.caseRec.correct: added
 -/
 #guard_msgs in
-#logic_claims caseRec
+#logic_derive_claims caseRec
 
 /-! ## M3: a recursive scrutinee is refused by name -/
 

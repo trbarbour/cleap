@@ -1,4 +1,5 @@
 import Cleap.Bridge.Statement
+import Cleap.Meta.Capability
 
 /-!
 # Cleap.Bridge.PathRun: the run theorem from path progress (step B5, B5.5)
@@ -274,6 +275,113 @@ theorem coversObs_of_derivation' {a : Ty} (closer : List Atom → Option Comb) (
 
 end Run
 
+/-! ## The old schedule law is neither sufficient nor necessary (step B6, H1)
+
+`wrapS sch` keeps `sch`'s stages and answers unknown on the empty store, `sch`'s solver elsewhere.
+Every recursive call of `solveW` is on a non-empty store, so on a non-empty store the wrapped solver
+behaves as `sch`'s: path progress is kept. `SchedProgress` quantifies over the empty store, which is
+satisfiable and never witnessed by the wrapped solver: it fails. With step B4's starved schedules
+(`ISchedule.noNodes`, `ISchedule.frozenFuel`), which keep `SchedProgress` and fail path progress,
+the old law is neither sufficient nor necessary for derived coverage, and it is retired as a
+condition (Y9 of doc/TASK-B6.md). -/
+
+/-- The schedule `sch` with a solver that answers unknown on the empty store (H1). -/
+def wrapS (sch : ISchedule) : ISchedule :=
+  ⟨sch.stage, fun j Γ => if Γ.isEmpty then .unknown else sch.solver j Γ⟩
+
+/-- On a non-empty store, the driver of the wrapped solver is the driver of `sch`'s. -/
+theorem solveW_wrap (sch : ISchedule) (j : Nat) :
+    ∀ (d b : Nat) (Γ : List Atom), Γ ≠ [] →
+      solveW ((wrapS sch).solver j) d b Γ = solveW (sch.solver j) d b Γ
+  | 0, _, _, _ => rfl
+  | _ + 1, 0, _, _ => rfl
+  | d + 1, b + 1, Γ, hΓ => by
+    have hs : (wrapS sch).solver j Γ = sch.solver j Γ := by
+      simp only [wrapS]
+      rw [if_neg (by cases Γ with | nil => exact absurd rfl hΓ | cons => simp)]
+    simp only [solveW, hs]
+    split
+    · rw [solveW_wrap sch j d b _ (List.cons_ne_nil _ _)]
+    · rw [solveW_wrap sch j d b _ (List.cons_ne_nil _ _),
+        solveW_wrap sch j d _ _ (List.cons_ne_nil _ _)]
+    all_goals rfl
+
+/-- **H1, first half**: path progress survives the wrapping. -/
+theorem path_wrap {sch : ISchedule} (h : PathProgress sch) : PathProgress (wrapS sch) := by
+  intro n₀ A d slice Γ hA hΓ hm
+  obtain ⟨J, hJ⟩ := h n₀ A d slice Γ hA hΓ hm
+  refine ⟨J, fun j hj => ?_⟩
+  obtain ⟨h1, h2, h3⟩ := hJ j hj
+  refine ⟨h1, h2, fun f hf => ?_⟩
+  obtain ⟨m, hm⟩ := h3 f hf
+  exact ⟨m, by simp only [solve] at hm ⊢; rw [solveW_wrap sch j f f Γ hΓ]; exact hm⟩
+
+/-- **H1, second half**: the old law fails for every wrapped schedule. -/
+theorem not_sched_wrap (sch : ISchedule) : ¬ SchedProgress (wrapS sch) := by
+  intro h
+  obtain ⟨J, hJ⟩ := h [] ⟨fun _ => 0, by simp [Linear.Models]⟩
+  obtain ⟨m, hm⟩ := hJ J (Nat.le_refl _)
+  revert hm
+  generalize ((wrapS sch).stage J).credit = f
+  cases f with
+  | zero => simp [solve, solveW, List.findSome?, Leaf.modelOf]
+  | succ f => simp [solve, solveW, wrapS, List.findSome?, Leaf.modelOf]
+
+/-- **H1, the pinned instance**: the default schedule, wrapped, has path progress and fails the
+old law. -/
+theorem default_wrap :
+    PathProgress (wrapS Cleap.Bridge.defaultSchedule) ∧
+      ¬ SchedProgress (wrapS Cleap.Bridge.defaultSchedule) :=
+  ⟨path_wrap (PathProgress.ref _), not_sched_wrap _⟩
+
+/-! ## A term without atoms has empty logs (step B6, Y9, H4)
+
+A query whose program never posts an atom has an empty log on every path, so its derived coverage
+needs `ResourceProgress` alone. -/
+
+section NoAtom
+
+variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Agrees α β] [Completes α β]
+  [TermTyping α β] [BranchTerm α β] (S : TypingCtx)
+
+/-- On a term without atoms, every child of a branch keeps its log. -/
+theorem bchildren_log_noAtom {t : α} (hN : BranchTerm.NoAtom t) {b b₁ : Branch}
+    (h : b₁ ∈ bchildren S b (BranchTerm.bprobe b t)) : b₁.log = b.log := by
+  rw [BranchTerm.noAtom_bprobe b hN] at h
+  cases hp : Normalize.probe b.map t <;> rw [hp] at h <;>
+    simp only [BProbe.lift, bchildren, List.not_mem_nil, List.mem_singleton, List.mem_map] at h
+  · obtain ⟨D, -, rfl⟩ := h; rfl
+  · subst h; rfl
+
+/-- **Every path of a term without atoms keeps the log of its start.** -/
+theorem JPath.log_noAtom {t : α} (hN : BranchTerm.NoAtom t) {σ : Valuation} {b b' : Branch}
+    {d : Nat} (h : JPath S t σ b d b') : b'.log = b.log := by
+  induction h with
+  | nil => rfl
+  | step _ _ hc _ ih => exact ih.trans (bchildren_log_noAtom S hN hc)
+
+/-- A derivation of a term without atoms ends at an empty log. -/
+theorem JDerivation.log_noAtom {t : α} (hN : BranchTerm.NoAtom t) {σ : Valuation} {d : Nat}
+    {b : Branch} {v : α} (h : JDerivation S t σ d b v) : b.log.isEmpty = true := by
+  rw [JPath.log_noAtom S hN h.1]; rfl
+
+end NoAtom
+
+/-! ## Schedule evidence of the default schedule (step B6, Y9)
+
+Registered with the schedule (`@[logic_schedule_fact]`), so that derived coverage at the default
+finds it as it finds a custom schedule's. -/
+
+/-- Resource growth of the default schedule. -/
+theorem defaultSchedule_resource : ResourceProgress Cleap.Bridge.defaultSchedule :=
+  ResourceProgress.ref _
+
+/-- Progress of the default schedule's solver along a leaf. -/
+theorem defaultSchedule_leaf : LeafProgress Cleap.Bridge.defaultSchedule :=
+  LeafProgress.ref _
+
+attribute [logic_schedule_fact] defaultSchedule_resource defaultSchedule_leaf
+
 /-! ## Pins -/
 
 /-- info: 'Cleap.Bridge.PathProgress.iff' depends on axioms: [propext, Quot.sound] -/
@@ -288,5 +396,13 @@ end Run
 #guard_msgs in #print axioms coversObs_of_run
 /-- info: 'Cleap.Bridge.coversObs_of_empty_log' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms coversObs_of_empty_log
+/-- info: 'Cleap.Bridge.path_wrap' depends on axioms: [propext] -/
+#guard_msgs in #print axioms path_wrap
+/-- info: 'Cleap.Bridge.not_sched_wrap' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms not_sched_wrap
+/-- info: 'Cleap.Bridge.default_wrap' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms default_wrap
+/-- info: 'Cleap.Bridge.JDerivation.log_noAtom' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms JDerivation.log_noAtom
 
 end Cleap.Bridge

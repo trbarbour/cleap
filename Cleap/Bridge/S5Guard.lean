@@ -227,12 +227,16 @@ theorem predQ_covered : Cleap.Bridge.Covered Cleap.Tests.S5Evidence.predQ.ctx Cl
 #guard_msgs in
 #print axioms predQ_covered
 /--
-info: Cleap.Bridge.S5Guard.call6: program Cleap.Bridge.S5Guard.call6.L; typing context: generated (Cleap.Bridge.S5Guard.call6.ctx); reading: joint (`Cleap.Bridge.S5Guard.call6.L` may post an atom)
+info: Cleap.Bridge.S5Guard.call6: program Cleap.Bridge.S5Guard.call6.L; typing context: generated (Cleap.Bridge.S5Guard.call6.ctx)
+  relation proved: none registered
+  classification (the reader's, of the query): joint (`Cleap.Bridge.S5Guard.call6.L` may post an atom)
 -/
 #guard_msgs in
 #logic_record call6
 /--
-info: Cleap.Tests.S5Evidence.predQ: program Cleap.Tests.S5Evidence.predQ.L; typing context: generated (Cleap.Tests.S5Evidence.predQ.ctx); reading: joint (`Cleap.Tests.S5Evidence.small.L` may post an atom)
+info: Cleap.Tests.S5Evidence.predQ: program Cleap.Tests.S5Evidence.predQ.L; typing context: generated (Cleap.Tests.S5Evidence.predQ.ctx)
+  relation proved: none registered
+  classification (the reader's, of the query): joint (`Cleap.Tests.S5Evidence.small.L` may post an atom)
 -/
 #guard_msgs in
 #logic_record Cleap.Tests.S5Evidence.predQ

@@ -63,9 +63,11 @@ theorem e12_named_covered : Cleap.Bridge.CoveredNamed e12.ctx Cleap.Bridge.defau
    fun v hv => e12_plain_covered v hv (by rw [List.mem_singleton.mp hv]; exact e12_obs1)⟩
 
 /--
-info: Cleap.Tests.EmptyLog.e12: program Cleap.Tests.EmptyLog.e12.L; typing context: generated (Cleap.Tests.EmptyLog.e12.ctx); reading: joint (`Cleap.Tests.EmptyLog.e12.L` may post an atom)
-  certified: Cleap.Bridge.ClaimsTests.e12_cert; scope: every witnessed entry, at every schedule, stopping mode, list of indices and fee slice; typed certification: the conjunction with typing (`Cleap.Tests.EmptyLog.e12.typed`, generated); evidence by hand: [Cleap.Bridge.ClaimsTests.e12_cert]; generated: [Cleap.Tests.EmptyLog.e12.good, Cleap.Tests.EmptyLog.e12.typed]; kind: an instance of the universal theorem `Cleap.Bridge.Certified.of_good_typed` at `Cleap.Tests.EmptyLog.e12.good`, `Cleap.Tests.EmptyLog.e12.typed`; counts: generated 2, reusable 0, by hand for the query 0, registration by hand 1; axioms: propext + Quot.sound; typed certification axioms (with `Cleap.Tests.EmptyLog.e12.typed`): propext + Quot.sound
-  covered: Cleap.Bridge.ClaimsTests.e12_named_covered; specification: the reader's term `source% Cleap.Tests.EmptyLog.e12` with the registered encoding; observations: the listed observations [Val.ofNat 1], each shown to be one; schedule: Cleap.Bridge.defaultSchedule (closer: Linear.intervalCloser); threshold: per observation and fee slice; reading: joint (`Cleap.Tests.EmptyLog.e12.L` may post an atom); evidence by hand: [Cleap.Bridge.ClaimsTests.e12_named_covered, Cleap.Bridge.instFaithfulNNat, Cleap.Bridge.ClaimsTests.e12_obs1, Cleap.Bridge.ClaimsTests.e12_plain_covered, Cleap.Bridge.ClaimsTests.σP_wellTyped, Cleap.Bridge.ClaimsTests.e12_sem1, Cleap.Bridge.PairRoute.enc_ofVal, Cleap.Tests.EmptyLog.σP_holds]; generated: [Cleap.Tests.EmptyLog.e12.good, Cleap.Tests.EmptyLog.e12.typed, Cleap.Tests.EmptyLog.e12.keyCons, Cleap.Tests.N.L.instLegalProbe, Cleap.Tests.EmptyLog.e12.legal, Cleap.Tests.N.L.instLawfulBProbe, Cleap.Tests.EmptyLog.e12.R, Cleap.Tests.EmptyLog.e12.bbranching]; kind: an instance of the universal theorem `And.intro`; counts: generated 8, reusable 3, by hand for the query 4, registration by hand 1; axioms: propext + Quot.sound
+info: Cleap.Tests.EmptyLog.e12: program Cleap.Tests.EmptyLog.e12.L; typing context: generated (Cleap.Tests.EmptyLog.e12.ctx)
+  relation proved: joint (certified, covered)
+  classification (the reader's, of the query): joint (`Cleap.Tests.EmptyLog.e12.L` may post an atom)
+  certified: Cleap.Bridge.ClaimsTests.e12_cert; scope: every witnessed entry, at every schedule, stopping mode, list of indices and fee slice; typed certification: the conjunction with typing (`Cleap.Tests.EmptyLog.e12.typed`, generated); declaration: by hand; registration: by hand (an attribute); evidence by hand: [Cleap.Bridge.ClaimsTests.e12_cert]; generated: [Cleap.Tests.EmptyLog.e12.good, Cleap.Tests.EmptyLog.e12.typed]; kind: an instance of the universal theorem `Cleap.Bridge.Certified.of_good_typed` at `Cleap.Tests.EmptyLog.e12.good`, `Cleap.Tests.EmptyLog.e12.typed`; direct premises (one application of `Cleap.Bridge.Certified.of_good_typed`): generated 2, schedule evidence 0, by hand 0; transitive: generated 2, reusable 0, by hand for the query 0; axioms: propext + Quot.sound; typed certification axioms (with `Cleap.Tests.EmptyLog.e12.typed`): propext + Quot.sound
+  covered: Cleap.Bridge.ClaimsTests.e12_named_covered; specification: the reader's term `source% Cleap.Tests.EmptyLog.e12` with the registered encoding; observations: the listed observations [Val.ofNat 1], each shown to be one; schedule: Cleap.Bridge.defaultSchedule (closer: Linear.intervalCloser); threshold: per observation and fee slice; declaration: by hand; registration: by hand (an attribute); evidence by hand: [Cleap.Bridge.ClaimsTests.e12_named_covered, Cleap.Bridge.instFaithfulNNat, Cleap.Bridge.ClaimsTests.e12_obs1, Cleap.Bridge.ClaimsTests.e12_plain_covered, Cleap.Bridge.ClaimsTests.σP_wellTyped, Cleap.Bridge.ClaimsTests.e12_sem1, Cleap.Bridge.PairRoute.enc_ofVal, Cleap.Tests.EmptyLog.σP_holds]; generated: [Cleap.Tests.EmptyLog.e12.good, Cleap.Tests.EmptyLog.e12.typed, Cleap.Tests.EmptyLog.e12.keyCons, Cleap.Tests.N.L.instLegalProbe, Cleap.Tests.EmptyLog.e12.legal, Cleap.Tests.N.L.instLawfulBProbe, Cleap.Tests.EmptyLog.e12.R, Cleap.Tests.EmptyLog.e12.bbranching]; kind: an instance of the universal theorem `And.intro`; direct premises (one application of `And.intro`): generated 0, schedule evidence 0, by hand 0; transitive: generated 8, reusable 3, by hand for the query 4 (estimated where no `@[logic_evidence]` states it); axioms: propext + Quot.sound
   sound: not registered
   certified and covered (the literal conjunction of the two, not correctness): derived (`Cleap.Bridge.certified_coveredNamed`), only for the listed observations [Val.ofNat 1], each shown to be one, not registered
 -/
@@ -102,7 +104,7 @@ theorem unknownSched_no_progress : ¬ Cleap.Bridge.SchedProgress unknownSched :=
 /--
 info: Cleap.Bridge.ClaimsTests.w1q:
   certified: proved by Cleap.Bridge.Certified.of_good_typed (Cleap.Bridge.ClaimsTests.w1q.good, Cleap.Bridge.ClaimsTests.w1q.typed), derived; typed certification: the conjunction with typing (`Cleap.Bridge.ClaimsTests.w1q.typed`, generated)
-  covered: unsupported: the stated schedule `Cleap.Bridge.ClaimsTests.unknownSched` has no progress evidence (`Cleap.Bridge.ClaimsTests.unknownSched.progress : Cleap.Bridge.SchedProgress Cleap.Bridge.ClaimsTests.unknownSched`): its solver may never witness a satisfiable log, so no observation is shown to be covered; certification does not need it
+  covered: unsupported: no coverage registered at `Cleap.Bridge.ClaimsTests.unknownSched`, and the schedule has no registered resource growth (`Cleap.Bridge.ResourceProgress`) and no progress of its solver along a leaf (`Cleap.Bridge.LeafProgress`) (`@[logic_schedule_fact]`), which derived coverage needs: both facts, or resource growth alone for a query whose successful paths all have empty logs (Y9 of doc/TASK-B6.md); a coverage theorem registered directly needs neither, and certification needs neither
   sound: unsupported: no source soundness theorem registered (the soundness direction of the bridge with soundness of the search gives one, `Cleap.Bridge.SourceSound.of_semA`)
   certified and covered: not derived: needs both claims
 -/
@@ -116,7 +118,7 @@ info: Cleap.Bridge.ClaimsTests.w1q:
 /--
 info: Cleap.Bridge.ClaimsTests.w2q:
   certified: proved by Cleap.Bridge.Certified.of_good_typed (Cleap.Bridge.ClaimsTests.w2q.good, Cleap.Bridge.ClaimsTests.w2q.typed), derived; typed certification: the conjunction with typing (`Cleap.Bridge.ClaimsTests.w2q.typed`, generated)
-  covered: unsupported: no specification: the reader cannot read `Cleap.Bridge.ClaimsTests.w2q` (source%: an `atom!` operand must be a variable (bind it with `let`)   Cleap.Tests.N.zero.succ), and a supplied specification is allowed only for an observation of several values
+  covered: unsupported: no coverage registered at `Cleap.Bridge.defaultSchedule`, and the schedule has no registered resource growth (`Cleap.Bridge.ResourceProgress`) and no progress of its solver along a leaf (`Cleap.Bridge.LeafProgress`) (`@[logic_schedule_fact]`), which derived coverage needs: both facts, or resource growth alone for a query whose successful paths all have empty logs (Y9 of doc/TASK-B6.md); a coverage theorem registered directly needs neither, and certification needs neither
   sound: unsupported: no specification: the reader cannot read `Cleap.Bridge.ClaimsTests.w2q` (source%: an `atom!` operand must be a variable (bind it with `let`)   Cleap.Tests.N.zero.succ), and a supplied specification is allowed only for an observation of several values
   certified and covered: not derived: needs both claims
 -/
@@ -125,7 +127,9 @@ info: Cleap.Bridge.ClaimsTests.w2q:
 
 /-! ## W3: a finite table of rounds offered as coverage -/
 
-/-- error: logic: `Cleap.Bridge.T6Run.t6_stages` does not state coverage of `Cleap.Bridge.PairUnifyGen.t6`: coverage is universal over late stages, for every observation of a specification (`Cleap.Bridge.Covered`), for a named finite list of observations (`Cleap.Bridge.CoveredOn`), or for named positives (`Cleap.Bridge.CoveredNamed`), at the query's stated schedule (N2, N3 of doc/TASK-B3.md; Z4 of doc/TASK-B4.md); a finite table of rounds is not coverage -/
+/--
+error: logic: `Cleap.Bridge.T6Run.t6_stages` does not state coverage of `Cleap.Bridge.PairUnifyGen.t6`: coverage is universal over late stages, for every observation of a specification (`Cleap.Bridge.Covered`), for a named finite list of observations (`Cleap.Bridge.CoveredOn`), or for named positives (`Cleap.Bridge.CoveredNamed`), at a named schedule (N2, N3 of doc/TASK-B3.md; Z4 of doc/TASK-B4.md; Y7 of doc/TASK-B6.md); a finite table of rounds is not coverage
+-/
 #guard_msgs in
 attribute [logic_capability Cleap.Bridge.PairUnifyGen.t6 covered] Cleap.Bridge.T6Run.t6_stages
 
@@ -143,10 +147,12 @@ theorem gq_covered : Cleap.Bridge.Covered gq.ctx Cleap.Bridge.defaultSchedule (s
 attribute [logic_capability Cleap.Bridge.ReadingTests.gq covered] gq_covered
 
 /--
-info: Cleap.Bridge.ReadingTests.gq: program Cleap.Bridge.ReadingTests.gq.L; typing context: generated (Cleap.Bridge.ReadingTests.gq.ctx); reading: joint (`Cleap.Bridge.ReadingTests.gq.L` may post an atom)
-  source: Cleap.Bridge.ReadingTests.gq_joint_reg; evidence: [Cleap.Bridge.ReadingTests.gq_joint_reg, Cleap.Bridge.instFaithfulNNat, Cleap.Bridge.ReadingTests.gq.typed]; axioms: propext + Quot.sound
+info: Cleap.Bridge.ReadingTests.gq: program Cleap.Bridge.ReadingTests.gq.L; typing context: generated (Cleap.Bridge.ReadingTests.gq.ctx)
+  relation proved: joint (source, covered)
+  classification (the reader's, of the query): joint (`Cleap.Bridge.ReadingTests.gq.L` may post an atom)
+  source: Cleap.Bridge.ReadingTests.gq_joint_reg; declaration: by hand; registration: by hand (an attribute); evidence: [Cleap.Bridge.ReadingTests.gq_joint_reg, Cleap.Bridge.instFaithfulNNat, Cleap.Bridge.ReadingTests.gq.typed]; axioms: propext + Quot.sound
   certified: not registered
-  covered: Cleap.Bridge.ClaimsTests.gq_covered; specification: the reader's term `source% Cleap.Bridge.ReadingTests.gq` with the registered encoding; observations: every observation of the specification (a universal statement); schedule: Cleap.Bridge.defaultSchedule (closer: Linear.intervalCloser); threshold: per observation and fee slice; reading: joint (`Cleap.Bridge.ReadingTests.gq.L` may post an atom); evidence by hand: [Cleap.Bridge.ClaimsTests.gq_covered, Cleap.Bridge.instFaithfulNNat, Cleap.Bridge.ReadingTests.gq_no_obs, Cleap.Bridge.AtomPaired.lin1]; generated: []; kind: a theorem about this query; counts: generated 0, reusable 2, by hand for the query 1, registration by hand 1; axioms: propext + Quot.sound
+  covered: Cleap.Bridge.ClaimsTests.gq_covered; specification: the reader's term `source% Cleap.Bridge.ReadingTests.gq` with the registered encoding; observations: every observation of the specification (a universal statement); schedule: Cleap.Bridge.defaultSchedule (closer: Linear.intervalCloser); threshold: per observation and fee slice; declaration: by hand; registration: by hand (an attribute); evidence by hand: [Cleap.Bridge.ClaimsTests.gq_covered, Cleap.Bridge.instFaithfulNNat, Cleap.Bridge.ReadingTests.gq_no_obs, Cleap.Bridge.AtomPaired.lin1]; generated: []; kind: a theorem about this query; direct premises: none (not one application of a theorem); transitive: generated 0, reusable 2, by hand for the query 1 (estimated where no `@[logic_evidence]` states it); axioms: propext + Quot.sound
   sound: not registered
   certified and covered (the literal conjunction of the two, not correctness): derived (`Cleap.Bridge.certified_covered`), for every observation, not registered
 -/
@@ -161,7 +167,7 @@ run_meta do
   let env ← getEnv
   let q := `Cleap.Bridge.ReadingTests.gq
   let some src := recordIn registrationExt env (Capability.source.key q) | throwError "no source"
-  let some cov := recordIn registrationExt env (Capability.covered.key q) | throwError "no covered"
+  let some cov := recordIn registrationExt env (coveredKey q false 0 `Cleap.Bridge.defaultSchedule) | throwError "no covered"
   let s := src.statement.consumeMData
   let c := cov.statement.consumeMData
   let same ← isDefEq s.getAppArgs[5]! c.getAppArgs[12]!
