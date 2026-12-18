@@ -90,3 +90,4 @@ import KicsLean.Canonize
 import KicsLean.AliasBranch
 import KicsLean.AliasMatrix
 import KicsLean.S7Matrix
+import KicsLean.SplitComplete

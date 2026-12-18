@@ -422,7 +422,8 @@ def emitTyping (lift : Name) : CommandElabM Unit := do
       recordIff s!"the typing context is not flat (a data root of product type code), and the scoped theorem needs scope from goodness, which is missing: {why}"
     else
       let v := mkIdent `v
-      match ← attempt (atRoot <| elabCommand (← `(command|
+      match ← attempt (atRoot <| withScope
+          (fun sc => { sc with opts := Elab.async.set sc.opts false }) <| elabCommand (← `(command|
           theorem $(mkIdent iff):ident : ∀ $v:ident,
               KicsLean.answers $(mkCIdent ctx) $progT $v ↔ KicsLean.answersRaw $progT $v :=
             fun $v => KicsLean.answers_iff_raw_scoped
@@ -437,7 +438,8 @@ def emitTyping (lift : Name) : CommandElabM Unit := do
       else if env.contains (base ++ `R) then `($(mkCIdent (base ++ `R)).run)
       else `($(mkCIdent lift))
     let v := mkIdent `v
-    match ← attempt (atRoot <| elabCommand (← `(command|
+    match ← attempt (atRoot <| withScope
+        (fun sc => { sc with opts := Elab.async.set sc.opts false }) <| elabCommand (← `(command|
         theorem $(mkIdent iff):ident : ∀ $v:ident,
             KicsLean.answers $(mkCIdent ctx) $prog $v ↔ KicsLean.answersRaw $prog $v :=
           fun $v => KicsLean.answers_iff_raw $(mkCIdent flat) $(mkCIdent typed) $v))) with

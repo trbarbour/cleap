@@ -1,4 +1,5 @@
 import Cleap.Bridge.PairGenRules
+import Cleap.Bridge.S5Call5
 
 /-!
 # Cleap.Bridge.PairGenDryRun: `call5`'s completeness from generic lemmas only (step V4)
@@ -26,16 +27,16 @@ theorem call5_cmpF' : CmpF Cleap.Bridge.LetFuelCall.call5.ctx [] .nil (source% C
       (fun _ => .hole (by decide))
       (CmpF.letF [] (A := fun n => recL (fun _ => hl 0) stS n (hl 0))
         (B := fun j x => recL (fun _ => x) stS j x)
-        (CmpF.recNat [] (Cmp.var .here) (fun h => LetFuelCall.suppEnv_get h .here)
+        (CmpF.recNat [] (Cmp.var .here) (fun h => PairRoute.suppEnv_get h .here)
           (Cmp.toF (n := 0) (Cmp.var .here)) (fun _ => Approx.refl _)
-          (fun h _ => LetFuelCall.suppEnv_get h .here)
+          (fun h _ => PairRoute.suppEnv_get h .here)
           (fun _ _ => PairRecGen.CmpF.succ (Cmp.toF (n := 0) (Cmp.var .here)))
           (fun _ _ _ _ _ hq => .succ hq) (fun {_ _} _ {_ _} _ hq => .succ hq))
-        (fun h i => Supp.recL (fun _ => LetFuelCall.suppEnv_get h .here) (fun _ _ _ _ hq => .succ hq) i
-          (LetFuelCall.suppEnv_get h .here))
-        (fun _ => CmpF.recNat [] (Cmp.var .here) (fun h => LetFuelCall.suppEnv_get h .here)
+        (fun h i => Supp.recL (fun _ => PairRoute.suppEnv_get h .here) (fun _ _ _ _ hq => .succ hq) i
+          (PairRoute.suppEnv_get h .here))
+        (fun _ => CmpF.recNat [] (Cmp.var .here) (fun h => PairRoute.suppEnv_get h .here)
           (Cmp.toF (n := 0) (Cmp.var .here)) (fun _ => Approx.refl _)
-          (fun h _ => LetFuelCall.suppEnv_get h .here)
+          (fun h _ => PairRoute.suppEnv_get h .here)
           (fun _ _ => PairRecGen.CmpF.succ (Cmp.toF (n := 0) (Cmp.var .here)))
           (fun _ _ _ _ _ hq => .succ hq) (fun {_ _} _ {_ _} _ hq => .succ hq))
         (LetCmp.of_mono

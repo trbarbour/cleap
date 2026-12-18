@@ -37,6 +37,9 @@ migrated=(
   'Cleap/Std/ProdJoint.lean' 'Cleap/Source/PairObs.lean' 'Cleap/Bridge/PairIterates.lean'
   # Step P4 (doc/TASK-P4.md): one step of simulation and the common model of a pair.
   'Cleap/Std/ProdStep.lean' 'Cleap/Std/ProdModel.lean' 'Cleap/Tests/ProdP4.lean'
+  # Step P5 (doc/TASK-P5.md): the split interface and the product owner's instances.
+  'KicsLean/SplitComplete.lean' 'Cleap/Std/ProdInst.lean' 'Cleap/Tests/ProdP5.lean'
+  'Cleap/Bridge/PairResultRun.lean'
   # The source semantics of step S1 (library CleapSource, doc/TASK-S1.md).
   'Cleap/Source/Axioms.lean' 'Cleap/Source/Controls.lean' 'Cleap/Source/Examples.lean'
   'Cleap/Source/Renaming.lean' 'Cleap/Source/Semantics.lean' 'Cleap/Source/Syntax.lean'

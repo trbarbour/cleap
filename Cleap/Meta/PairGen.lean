@@ -1,4 +1,5 @@
 import Cleap.Meta.PairTarget
+import Cleap.Bridge.CaseRec
 
 /-!
 # Cleap.Meta.PairGen: the generated pairing of a number query (step V4)
@@ -23,26 +24,26 @@ is unified with the goal, and its premises become the next goals.
 | --- | --- | --- |
 | `var`, `nzero`, `free`, `failed` | `Cmp.toF` of `Cmp.var`/`nzero`/`free`/`failed` | `Snd.var`/`nzero`/`free`/`failed` |
 | `succ e` | `PairRecGen.CmpF.succ` | `Snd.succ` |
-| `choice a b` | `S5Guard.CmpF.choice` | `Snd.choice` |
-| `guard (atom …) e` | `S5Guard.CmpF.atom` | `Snd.atom` |
+| `choice a b` | `PairRoute.CmpF.choice` | `Snd.choice` |
+| `guard (atom …) e` | `PairRoute.CmpF.atom` | `Snd.atom` |
 | `let_ e₁ e₂`, `e₁`'s target fuel-free | `PairGenRules.CmpF.letC` | `Snd.let_` |
 | `let_ e₁ e₂` | `PairLetF.CmpF.letF`, `LetCmp.of_mono` | `Snd.let_` |
 | `recNat s z f` | `PairRec.CmpF.recNat` (`s` complete at one fuel) | `Snd.recNat` |
 | `caseNat s z f`, no recursion inside | `Cmp.toF` at fuel 1 of `Cmp.case` | `Snd.case` |
+| `caseNat s z f`, recursion in a branch, `s`'s target fuel-free | `CaseRec.CmpF.caseF` (step V6.4) | `Snd.case` |
 
 Inside `Cmp` (a scrutinee, a case): `Cmp.var`, `nzero`, `failed`, `succ`, `free`, `choice`,
-`atom`, `S5Guard.Cmp.letVar`, `PairGenRules.Cmp.letC`, `PairGenRules.Cmp.letDrop`, `PairGenRules.Cmp.caseC`.
+`atom`, `PairRoute.Cmp.letVar`, `PairGenRules.Cmp.letC`, `PairGenRules.Cmp.letDrop`, `PairGenRules.Cmp.caseC`.
 
 **Side goals** (the table of Fable's ruling): a root's typing by `rfl`; freshness and membership
 on literal root lists by `decide`; supports built structurally (`Supp` constructors,
 `Supp.recL`, `Supp.caseL`, `PairGenRules.Supp.choice2`, the environment's support,
 `Supp.mono_append`); monotonicity at the reference level (`Approx.refl`, hypotheses,
-`Approx.succ`, `PairGenRules.recL_mono_all`, `choice2_mono`); an atom's operands by `rfl`. A goal
+`Approx.succ`, `PairGenRules.recL_mono_all`, `CaseRec.caseL_mono_all`, `choice2_mono`); an atom's operands by `rfl`. A goal
 outside the table is a refusal naming it.
 
 Refused (each with a message): strict equality `=:=`, a checked conditional, a guard whose
-condition is not an atom, a recursion inside a case or in `Cmp` position, a case whose subtree
-recurs, a root that the program does not fix, and a program that does not match its source
+condition is not an atom, a recursion in `Cmp` position, a case whose scrutinee recurs (named), a root that the program does not fix, and a program that does not match its source
 (the differ's report).
 -/
 
@@ -209,6 +210,7 @@ partial def solveApprox (log : RuleLog) (g : MVarId) : MetaM Unit := g.withConte
   let rule ← match a'.getAppFn.constName? with
     | some ``KicsLean.N.L.succ => pure ``KicsLean.N.L.Approx.succ
     | some ``Cleap.Bridge.PairRec.recL => pure ``Cleap.Bridge.PairGenRules.recL_mono_all
+    | some ``Cleap.Bridge.PVal.caseL => pure ``Cleap.Bridge.CaseRec.caseL_mono_all
     | some ``Cleap.choice2 => pure ``Cleap.choice2_mono
     | some ``KicsLean.ensure.L =>
       if (← whnfR a'.getAppArgs[a'.getAppNumArgs - 2]!).isAppOf ``KicsLean.linAtom then
@@ -404,7 +406,7 @@ partial def emitCmp (gen : Gen) (path : Path) (m : Nat) (g : MVarId) : MetaM Uni
       let _ ← applyRule log (← argGoal gs `hd) ``Cleap.Bridge.PairLetF.Demandless.nzero []
       emitCmp gen (1 :: path) m (← argGoal gs `h₂)
     else if c₁ == ``Cleap.Source.Tm.var then
-      let gs ← applyRule log g ``Cleap.Bridge.S5Guard.Cmp.letVar [(`x, a₁[2]!)]
+      let gs ← applyRule log g ``Cleap.Bridge.PairRoute.Cmp.letVar [(`x, a₁[2]!)]
       emitCmp gen (1 :: path) m (← argGoal gs `h₂)
     else
       let t₁ ← tgt gen.roots none (0 :: path) eargs[3]! τ (mkNatLit m)
@@ -447,13 +449,13 @@ partial def emitCmpF (gen : Gen) (path : Path) (g : MVarId) : MetaM Unit := g.wi
       let a ← mkLambdaFVars #[n] (← tgt gen.roots none (0 :: path) eargs[2]! τ n)
       let b ← mkLambdaFVars #[n] (← tgt gen.roots none (1 :: path) eargs[3]! τ n)
       pure (a, b)
-    let gs ← applyRule log g ``Cleap.Bridge.S5Guard.CmpF.choice
+    let gs ← applyRule log g ``Cleap.Bridge.PairRoute.CmpF.choice
       [(`c, ← rootAt gen path), (`A, gs.1), (`B, gs.2)]
     solveSide log (← argGoal gs `hS); solveFresh gen gen.src path (← argGoal gs `hc)
     emitCmpF gen (0 :: path) (← argGoal gs `h₁)
     emitCmpF gen (1 :: path) (← argGoal gs `h₂)
   | ``Cleap.Source.Tm.guard =>
-    let gs ← applyRule log g ``Cleap.Bridge.S5Guard.CmpF.atom [(`s, ← rootAt gen path)]
+    let gs ← applyRule log g ``Cleap.Bridge.PairRoute.CmpF.atom [(`s, ← rootAt gen path)]
     emitCmpF gen (1 :: path) (← argGoal gs `he)
   | ``Cleap.Source.Tm.let_ =>
     let e₁ := eargs[3]!
@@ -503,7 +505,29 @@ partial def emitCmpF (gen : Gen) (path : Path) (g : MVarId) : MetaM Unit := g.wi
     solveSide log (← argGoal gs `hfm)
   | ``Cleap.Source.Tm.caseNat =>
     if ← hasRec e then
-      refuse m!"a case at {toString path} whose branches or scrutinee recur: V4 has no `CmpF.case`"
+      -- Step V6.4 (W6): stage one only. The scrutinee's target must not depend on the fuel; the
+      -- branches are paired over families (`CaseRec.CmpF.caseF`). A recursive scrutinee stays
+      -- refused by name, though its rule exists (`CaseRec.CmpF.caseRec`, REPORT-V6 P3).
+      let s := eargs[2]!
+      let some ts ← fuelFree gen (0 :: path) s τ |
+        refuse m!"a case at {toString path} whose scrutinee recurs:{indentExpr s}\nits target \
+          depends on the fuel; the emitter has stage one only (`CmpF.caseF`), and a recursive \
+          scrutinee is refused by name (step V6, W6)"
+      let (tz, tf) ← withLocalDeclD `j (mkConst ``Nat) fun j => do
+        let tz ← mkLambdaFVars #[j] (← tgt gen.roots none (1 :: path) eargs[3]! τ j)
+        let tf ← withLocalDeclD `p refTy fun p => do
+          mkLambdaFVars #[j, p] (← tgt gen.roots none (2 :: path) eargs[4]! (p :: τ) j)
+        pure (tz, tf)
+      let gs ← applyRule log g ``Cleap.Bridge.CaseRec.CmpF.caseF
+        [(`X, ← rootsUnder gen s (0 :: path)), (`ts, ts), (`TZ, tz), (`TF, tf)]
+      emitCmp gen (0 :: path) 0 (← argGoal gs `hs)
+      solveSide log (← argGoal gs `hts)
+      emitCmpF gen (1 :: path) (← argGoal gs `hz)
+      solveSide log (← argGoal gs `hzm)
+      let (_, hf) ← (← argGoal gs `hf).intro1
+      emitCmpF gen (2 :: path) hf
+      solveSide log (← argGoal gs `hfm)
+      return
     let gs ← applyRule log g ``Cleap.Bridge.PairCompleteF.Cmp.toF [(`n, mkNatLit 1)]
     emitCmp gen path 1 (← argGoal gs `h)
   | _ => refuse m!"the source construct `{c}` at {toString path}: not in V4's table"
@@ -571,26 +595,26 @@ partial def emitSnd (gen : Gen) (hσ : Expr) (path : Path) (τ : List Expr) (n :
 
 /-! ## The command -/
 
-/-- The emitted declarations of a pairing and the rules each proof applies. -/
-structure Pairing where
-  target : Target
-  cmpF : Name
-  snd : Name
-  cmpFRules : Array Name
-  sndRules : Array Name
+/-- Which halves a request emits (J1). -/
+inductive Half where
+  | both | snd | cmpF
+  deriving BEq, Inhabited
 
-/-- **The pairing of a query**: `q.T`, `q.toRef_eq`, `q.cmpF`, `q.snd`. -/
-def emitPairing (q : Name) (src : Expr) : MetaM Pairing := do
+/-- The number check and the shared target (J2): emitted by the first request, rechecked against
+the present declaration by a later one. A failure here blocks both halves (J8). -/
+def prepare (q : Name) (src : Expr) : MetaM Target := do
   let ty ← whnf (← inferType src)
   unless ty.isAppOfArity ``Cleap.Source.Tm 2 && (← whnf ty.appArg!).isConstOf ``Cleap.Source.Ty.nat do
     refuse m!"the query's result is not a number (its source term has type{indentExpr ty}\n): a \
       Boolean result or a pair is outside V4's fragment"
-  let target ← emitTarget q src
+  emitTarget q src
+
+/-- **Completeness**, `q.cmpF : CmpF q.ctx [] .nil (source% q) fun n => (q.L n root).toRef`. -/
+def emitCmpFHalf (q : Name) (src : Expr) (target : Target) : MetaM (Name × Array Name) := do
   let nilCtx := mkApp (mkConst ``List.nil [0]) (mkConst ``Cleap.Source.Ty)
   let tnil := mkConst ``Cleap.Bridge.PairComplete.TEnv.nil
   let rnil := mkApp (mkConst ``List.nil [0]) (mkApp (mkConst ``List [0]) (mkConst ``Nat))
   let S := mkConst (q ++ `ctx)
-  -- Completeness.
   let logC : RuleLog ← IO.mkRef #[]
   let gen : Gen := { src, roots := target.roots, log := logC }
   let cmpTy ← withLocalDeclD `n (mkConst ``Nat) fun n => do
@@ -604,7 +628,11 @@ def emitPairing (q : Name) (src : Expr) : MetaM Pairing := do
     #[none, none, none, none, none, none, none, some (mkConst target.toRefEq), some core]
   let cmpName := q ++ `cmpF
   addGenTheorem cmpName cmpTy cmpVal
-  -- Soundness.
+  return (cmpName, ← logC.get)
+
+/-- **Soundness**, `q.snd : ∀ n σ, Coherent σ → Snd σ .nil (source% q) (q.L n root).toRef`. -/
+def emitSndHalf (q : Name) (src : Expr) (target : Target) : MetaM (Name × Array Name) := do
+  let nilCtx := mkApp (mkConst ``List.nil [0]) (mkConst ``Cleap.Source.Ty)
   let logS : RuleLog ← IO.mkRef #[]
   let genS : Gen := { src, roots := target.roots, log := logS }
   let (sndTy, sndVal) ← withLocalDeclD `n (mkConst ``Nat) fun n =>
@@ -623,13 +651,18 @@ def emitPairing (q : Name) (src : Expr) : MetaM Pairing := do
       return (← mkForallFVars #[n, σ, hσ] stmt, ← mkLambdaFVars #[n, σ, hσ] val)
   let sndName := q ++ `snd
   addGenTheorem sndName sndTy sndVal
-  return { target, cmpF := cmpName, snd := sndName, cmpFRules := ← logC.get,
-           sndRules := ← logS.get }
+  return (sndName, ← logS.get)
 
-/-- `#logic_pairing q`: emits `q.T`, `q.toRef_eq`, `q.cmpF` and `q.snd`, and reports the rules
-each proof applies. Off by default: nothing is emitted for a query unless asked (V4.4 decides
-the default). -/
+/-- `#logic_pairing q`: both halves (all or nothing). `#logic_pairing_snd q`, `#logic_pairing_cmpF
+q`: one half (J1). Each is atomic, and `from src` only checks. `#logic_pairing? q`: the
+diagnostic, which emits nothing and reports which halves are available. -/
 syntax (name := logicPairing) "#logic_pairing " ident (" from " ident)? : command
+@[inherit_doc logicPairing]
+syntax (name := logicPairingSnd) "#logic_pairing_snd " ident (" from " ident)? : command
+@[inherit_doc logicPairing]
+syntax (name := logicPairingCmpF) "#logic_pairing_cmpF " ident (" from " ident)? : command
+@[inherit_doc logicPairing]
+syntax (name := logicPairingQ) "#logic_pairing? " ident : command
 
 /-- The query named by `id` (through its lift `id.L`). -/
 def queryOf (id : Syntax) : MetaM Name := do
@@ -653,11 +686,6 @@ partial def ctxTables (c : Name) (acc : Array Name) : MetaM (Array Name) := do
   for d in v.getUsedConstants do
     if d.getString! == "ctxR" then acc ← ctxTables d acc
   return acc
-
-/-- The names `#logic_pairing q` emits; each must be new (a name that exists is refused, not
-skipped). -/
-def emittedNames (q : Name) : List Name :=
-  [`T, `toRef_eq, `cmpF, `snd, `natOnly].map (q ++ ·)
 
 /-- **`q.natOnly : NatOnly q.ctx`**, which coverage needs beside the pairing: by unfolding the
 context's tables (`.ctxR`, transitively) and splitting. A context with a root of another type is
@@ -684,35 +712,207 @@ def emitNatOnly (q : Name) : Elab.TermElabM Unit := do
     refuse m!"the typing context `{q ++ `ctx}` is not number-only: outside V4's fragment"
   addGenTheorem (q ++ `natOnly) ty pf
 
-@[command_elab logicPairing] def elabLogicPairing : Elab.Command.CommandElab := fun stx => do
-  let checkOnly := stx[2].getNumArgs == 2
-  let q ← Elab.Command.liftTermElabM (queryOf stx[1])
-  -- Emission is atomic (H5): on a refusal, or when only checking (`from`), the environment and
-  -- the messages are restored and nothing is added.
+/-- The names a request emits; each must be new, except the shared target (J2). -/
+def emittedNames (q : Name) : Half → List Name
+  | .both => [q ++ `cmpF, q ++ `snd]
+  | .snd => [q ++ `snd]
+  | .cmpF => [q ++ `cmpF]
+
+/-- Runs `act` and restores the environment and the messages afterwards, whatever happens. -/
+def withRestore {α : Type} (act : Elab.Command.CommandElabM α) : Elab.Command.CommandElabM α := do
   let env₀ ← getEnv
   let msgs₀ := (← get).messages
-  let restore : Elab.Command.CommandElabM Unit := do
+  try act finally
     setEnv env₀
     modify fun st => { st with messages := msgs₀ }
-  for n in emittedNames q do
-    if env₀.contains n then
+
+/-- One request (J1): the shared target, then the requested halves. -/
+def runRequest (half : Half) (q : Name) (srcQ : Name) : Elab.TermElabM MessageData := do
+  let (src, _) ← Cleap.Bridge.Extract.ofDeclWith srcQ
+  let target ← prepare q src
+  let mut msg : MessageData := m!""
+  if half != .snd then
+    let (c, rs) ← emitCmpFHalf q src target
+    msg := msg ++ m!"{c}: {rs.size} rule applications: {histogram rs}\n"
+  if half != .cmpF then
+    let (c, rs) ← emitSndHalf q src target
+    msg := msg ++ m!"{c}: {rs.size} rule applications: {histogram rs}\n"
+  return msg ++ m!"reference forms: {target.callees}"
+
+/-- `#logic_pairing`, `#logic_pairing_snd`, `#logic_pairing_cmpF`. -/
+def elabRequest (half : Half) : Elab.Command.CommandElab := fun stx => do
+  let checkOnly := stx[2].getNumArgs == 2
+  let q ← Elab.Command.liftTermElabM (queryOf stx[1])
+  for n in emittedNames q half do
+    if (← getEnv).contains n then
       throwError m!"#logic_pairing: `{n}` already exists; the generator does not overwrite or reuse it"
+  let srcQ ← if checkOnly then Elab.Command.liftTermElabM (queryOf stx[2][1]) else pure q
+  if checkOnly then
+    -- `from` only checks: nothing it emits survives (J2).
+    withRestore (discard <| Elab.Command.liftTermElabM (runRequest half q srcQ))
+    logInfo m!"#logic_pairing (check only, nothing emitted): `{q ++ `L}` pairs with the source \
+      term of `{srcQ}`"
+  else
+    -- Atomic (H5): a refusal restores the environment and the messages.
+    let env₀ ← getEnv
+    let msgs₀ := (← get).messages
+    try
+      let msg ← Elab.Command.liftTermElabM (runRequest half q srcQ)
+      logInfo msg
+    catch e =>
+      setEnv env₀
+      modify fun st => { st with messages := msgs₀ }
+      throw e
+
+@[command_elab logicPairing] def elabLogicPairing : Elab.Command.CommandElab := elabRequest .both
+@[command_elab logicPairingSnd] def elabLogicPairingSnd : Elab.Command.CommandElab := elabRequest .snd
+@[command_elab logicPairingCmpF] def elabLogicPairingCmpF : Elab.Command.CommandElab :=
+  elabRequest .cmpF
+
+/-- The first error of a run, as a message, or `none` if it succeeds. -/
+def tryRun (act : Elab.Command.CommandElabM Unit) : Elab.Command.CommandElabM (Option MessageData) :=
+  withRestore do
+    try act; return none catch e => return some e.toMessageData
+
+/-- Whether a source term contains strict equality (a unification) anywhere, kept or dropped. -/
+def hasUnify (src : Expr) : Bool :=
+  (src.find? fun e => e.isConstOf ``Cleap.Source.Tm.eq).isSome
+
+/-- **The diagnostic** (J1, J8): emits nothing. A refusal of the shared translation is reported
+once, as blocking both halves; otherwise each half's availability, with its first refusal. -/
+@[command_elab logicPairingQ] def elabLogicPairingQ : Elab.Command.CommandElab := fun stx => do
+  let q ← Elab.Command.liftTermElabM (queryOf stx[1])
+  let tgtErr ← tryRun <| Elab.Command.liftTermElabM do
+    let (src, _) ← Cleap.Bridge.Extract.ofDeclWith q
+    discard <| prepare q src
+  if let some e := tgtErr then
+    logInfo m!"#logic_pairing? {q}: the shared translation is refused, which blocks both halves:\n{e}"
+    return
+  -- A half already emitted is reported as such, not requested again.
+  let probe (h : Half) (n : Name) : Elab.Command.CommandElabM (Option (Option MessageData)) := do
+    if (← getEnv).contains (q ++ n) then return none
+    return some (← tryRun <| Elab.Command.liftTermElabM (discard <| runRequest h q q))
+  let sndErr ← probe .snd `snd
+  let cmpErr ← probe .cmpF `cmpF
+  let line (h : String) : Option (Option MessageData) → MessageData
+    | none => m!"\n  {h}: emitted"
+    | some none => m!"\n  {h}: available"
+    | some (some e) => m!"\n  {h}: refused: {e}"
+  let src ← Elab.Command.liftTermElabM do pure (← Cleap.Bridge.Extract.ofDeclWith q).1
+  let note := if hasUnify src then
+      m!"\n  note: the source contains a unification that the pairing does not translate (an \
+        ignored argument under the zero-body rule): an available half shows nothing about \
+        support for unification"
+    else m!""
+  logInfo (m!"#logic_pairing? {q}:" ++ line "soundness (snd)" sndErr ++
+    line "completeness (cmpF)" cmpErr ++ note)
+
+/-! ## V5.4: the claims, generated and registered (J3, J4, J6)
+
+`#logic_claims q` builds each claim the present evidence supports as one application of its
+bridge theorem to generated arguments, emits it under the query's namespace, and registers it with
+`@[logic_capability]`. Certification needs `q.good` and `q.typed`; source soundness also
+`q.snd`; coverage `q.cmpF` and the five discovery families, and it emits the `NatOnly` premise it
+consumes (J3). `q.correct` is the three together. A claim whose evidence is missing is absent,
+with the reason named; nothing is written by hand. -/
+
+/-- The claims `#logic_claims` emits, with their bridge. -/
+def claimNames (q : Name) : List Name :=
+  [`certified, `sound, `natOnly, `covered, `correct].map (q ++ ·)
+
+/-- Elaborates `stmt` and `val` (syntax over the query's names), checks the value against the
+statement and adds it as a generated theorem. -/
+def addClaim (name : Name) (stmt val : Term) : Elab.TermElabM Unit := do
+  let ty ← Elab.Term.withoutErrToSorry do
+    let t ← Elab.Term.elabType stmt
+    Elab.Term.synthesizeSyntheticMVarsNoPostponing
+    instantiateMVars t
+  let v ← Elab.Term.withoutErrToSorry do
+    let v ← Elab.Term.elabTermEnsuringType val ty
+    Elab.Term.synthesizeSyntheticMVarsNoPostponing
+    instantiateMVars v
+  if ty.hasMVar || v.hasMVar || ty.hasSyntheticSorry || v.hasSyntheticSorry then
+    refuse m!"internal: the claim `{name}` is not fully determined"
+  addGenTheorem name ty v
+
+syntax (name := logicClaims) "#logic_claims " ident : command
+
+@[command_elab logicClaims] def elabLogicClaims : Elab.Command.CommandElab := fun stx => do
+  let q ← Elab.Command.liftTermElabM (queryOf stx[1])
+  for n in claimNames q do
+    if (← getEnv).contains n then
+      throwError m!"#logic_claims: `{n}` already exists; the generator does not overwrite or reuse it"
+  let env₀ ← getEnv
+  let msgs₀ := (← get).messages
   try
-    let msg ← Elab.Command.liftTermElabM do
-      let srcQ ← if checkOnly then queryOf stx[2][1] else pure q
-      let (src, _) ← Cleap.Bridge.Extract.ofDeclWith srcQ
-      let p ← emitPairing q src
-      emitNatOnly q
-      return m!"{p.cmpF}: {p.cmpFRules.size} rule applications: {histogram p.cmpFRules}\n\
-        {p.snd}: {p.sndRules.size} rule applications: {histogram p.sndRules}\n\
-        reference forms: {p.target.callees}"
-    if checkOnly then
-      restore
-      logInfo m!"#logic_pairing (check only, nothing emitted): `{q ++ `L}` pairs with the source \
-        term of `{stx[2][1].getId}`"
-    else logInfo msg
+    let has (n : Name) : Elab.Command.CommandElabM Bool := return (← getEnv).contains (q ++ n)
+    let id (n : Name) : Ident := mkCIdent (q ++ n)
+    let qi : Ident := mkIdent q
+    let mut lines : Array MessageData := #[]
+    let mut made : Array (Name × Name) := #[]
+    -- Certification (J4): goodness and typing.
+    let cert ← if (← has `good) && (← has `typed) then
+        Elab.Command.liftTermElabM <| addClaim (q ++ `certified)
+          (← `(Cleap.Bridge.Certified $(id `ctx) $(id `L)))
+          (← `(Cleap.Bridge.Certified.of_good_typed $(id `good) $(id `typed)))
+        pure true
+      else pure false
+    if cert then made := made.push (`certified, q ++ `certified)
+    else lines := lines.push m!"certified: absent (no generated goodness and typing)"
+    -- Source soundness (J4): the soundness half, goodness and typing.
+    let sound ← if cert && (← has `snd) then
+        Elab.Command.liftTermElabM <| addClaim (q ++ `sound)
+          (← `(Cleap.Bridge.SourceSound $(id `ctx) (source% $qi) Cleap.Bridge.scalarView $(id `L)))
+          (← `(Cleap.Bridge.PairRoute.sourceSound_of_snd $(id `good) $(id `typed) $(id `snd)))
+        pure true
+      else pure false
+    if sound then made := made.push (`sound, q ++ `sound)
+    else lines := lines.push m!"sound: absent (no `{q ++ `snd}`: request the soundness half)"
+    -- Coverage (J3, J4): the completeness half, `NatOnly`, and the discovery families.
+    let fams := [`R, `good, `typed, `keyCons, `legal, `bbranching]
+    let mut missing : List Name := []
+    for n in `cmpF :: fams do
+      unless ← has n do missing := missing ++ [q ++ n]
+    let covered ← if missing.isEmpty then
+        Elab.Command.liftTermElabM do
+          emitNatOnly q
+          addClaim (q ++ `covered)
+            (← `(Cleap.Bridge.Covered $(id `ctx) Cleap.Bridge.defaultSchedule (source% $qi)
+              Cleap.Bridge.scalarView $(id `L)))
+            (← `(Cleap.Bridge.PairRoute.covered_of_pairing $(id `R) $(id `cmpF) $(id `natOnly)
+              $(id `good) $(id `typed) $(id `keyCons) $(id `legal) $(id `bbranching)))
+        pure true
+      else pure false
+    if covered then made := made.push (`covered, q ++ `covered)
+    else
+      -- G4: name the completeness half's refusal when it is the missing piece.
+      let why ← if missing.contains (q ++ `cmpF) then
+          match ← tryRun (Elab.Command.liftTermElabM (discard <| runRequest .cmpF q q)) with
+          | some e => pure m!"; the completeness half is refused: {e}"
+          | none => pure m!"; the completeness half is available but not requested"
+        else pure m!""
+      lines := lines.push m!"covered: absent (missing {missing}{why})"
+    -- Correctness: the three together.
+    if cert && sound && covered then
+      Elab.Command.liftTermElabM <| addClaim (q ++ `correct)
+        (← `(Cleap.Bridge.Correct $(id `ctx) Cleap.Bridge.defaultSchedule (source% $qi)
+          Cleap.Bridge.scalarView $(id `L)))
+        (← `(Cleap.Bridge.PairRoute.correct_of_claims $(id `certified) $(id `sound) $(id `covered)))
+      lines := lines.push m!"correct: {q ++ `correct}"
+    else lines := lines.push m!"correct: absent (needs all three claims)"
+    -- Registration (J6), by the generator. The attribute reports a failure as a message, so a
+    -- new error is turned into a refusal (atomicity).
+    for (cap, thm) in made do
+      let capId := mkIdent cap
+      let before := (← get).messages.hasErrors
+      Elab.Command.elabCommand (← `(attribute [logic_capability $qi $capId] $(mkCIdent thm)))
+      if !before && (← get).messages.hasErrors then
+        throwError m!"#logic_claims: registering `{thm}` as `{cap}` of `{q}` failed"
+      lines := lines.push m!"{cap}: {thm}, registered"
+    logInfo (m!"#logic_claims {q}:" ++ MessageData.joinSep (lines.toList.map (m!"\n  " ++ ·)) m!"")
   catch e =>
-    restore
+    setEnv env₀
+    modify fun st => { st with messages := msgs₀ }
     throw e
 
 end Cleap.Meta.PairGen
