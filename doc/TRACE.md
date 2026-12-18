@@ -1288,3 +1288,51 @@ Complete (S6.0–S6.4); `doc/reports/REPORT-S6.md`. Nothing of the search, the s
 | S6.3 (R5): stability under later aliases; certificate replay | D36, L19 | `AtomLog.canonize_extends`, `allTrue_canonize_stable`, `Branch.ValidA.stable`, `leafLabelA`, `leafLabelA_none` |
 | S6.4 (X6, R6): the matrix as represented assignments or refusals, whole rounds of the present and the prototype search | Q27, L19 | `Represented`, `M1`, `M1_valid`, `M1_store`, `M2_admitted`, `M2_holds_iff`, `M2`, `M3`, `M4`, `M5`, `M6`, `M7`; `bbfsA` |
 | The new modules on the migration list | L13, A1 V6 | `scripts/check-classical.sh` |
+
+## 67. Design round after steps V4, B4, K4, P4 and S6 (`doc/REVIEW-B4-V4.md`) → planned verification
+
+This round keeps the architecture and sets the next milestone: from one declaration, a Lean proof of exactly the correctness claim its record shows. It records what correctness means when a view can return nothing (D41), the status of generation and the three questions it leaves apart (Q26, D34), the admission rule for a closer (D40), the split interface for a pair result (Q24), the answer to Q27 with the public model kept over raw columns (D36), and four counts in a record (D32). L19, D42 gain status lines.
+
+Two claims of the review were run on Lean 4.25.0 at `f5a2459` before they entered the design.
+
+- **A partial view hides a spurious answer.** For any program, the laws of a view that shows one tuple on chosen instances and nothing elsewhere hold with no premise about what the program computes outside them (`filt_laws`, no axioms); supplied source soundness follows for every good, typed program. The concrete instance on `oneTwo` was not run (`doc/TASK-B5.md`, H1).
+- **Two raw columns collapse into one canonical column.** Under the map of case M1, a log with posts on `x.0` and `y.0` has two raw columns and one after canonizing, and both posts are admitted through representatives (`doc/TASK-S7.md`, Z1).
+
+Three points were confirmed by reading: the four records of `Cleap/Bridge/PairGenReg.lean` say `sound: not registered`, and three have no certification; `Certified` names the raw log's columns where `exactStoreA_complete` reads canonical ones; correctness in a record rests on a comparison by position at display (`sameSpec`). Astra's argument about a recursive scrutinee was not run; step V6 tests it first (L5). The library builds here; the test tree does not (memory, at `Cleap.Tests.ExactStore`), so no module under `Cleap/Bridge/` that depends on it was rebuilt.
+
+A correction to `doc/reports/REPORT-V4.md` (G4): `predQ`'s coverage was first registered by step B4 (`predQ_covered`, `Cleap/Bridge/S5Guard.lean`); step V4 replaced its evidence. Sections 68 to 72 are reserved for steps V5, B5, V6, S7 and P5.
+
+| Decision or question | Requirements | Evidence today | Planned |
+| --- | --- | --- | --- |
+| Q26 A proof of the shown claim from one declaration | L15, L20, L22 | Both halves generated for four queries; soundness and three certifications unregistered; route theorems by hand (read) | V5.3, V5.4: three independent bridges, generated registration, `q.correct`; V5.5: a fresh client module |
+| D34 Independent emission | L16, L22 | Both halves or neither; `natOnly` with completeness | V5.2: three requests and a diagnostic; `caseRec` sound alone |
+| D32 Four counts | L22 | An allowlist that exempts the route | V5 (I4, I6): zero query lemmas and zero wiring by hand; B5.6: the record's display |
+| D41 Correct for a view | L17, L20 | `filt_laws` (run here); T1 of step B4 | B5.0: the countermodel on `oneTwo`; B5.1: definedness and two transfers; `t6` at the reader's term |
+| D41 Three facts of a supplied specification | L20, L22 | A label, "restricting" | B5.2: inhabited or empty; converse or strict loss; total or partial |
+| D41 One assembled claim | L20, L22 | Comparison by position at display (read) | B5.3: an elaborator that returns `Correct`; slots; conflicts at import |
+| D41 Lists | L22 | `e12` on a bare list | B5.4: `CoveredNamed` for `e12`; `CoveredOn` conditional |
+| L19 The run theorem from path progress | L19, L24 | `PathProgress` with one positive and two negatives | B5.5: both uses; resource facts apart from the solver clause |
+| D32, D40 The closer in a record | L22 | A record names a schedule | B5.6 |
+| Q26 A case whose branches recur | L15, L16 | Refused (`caseRec`) | V6.1, V6.2: the rule; V6.4: the dispatch, after V5 |
+| Q26 A recursive scrutinee | L15, L16 | An argument, not run | V6.3: the hazard as a theorem, then a rule or the blocking obligation |
+| Q27, D36 The switch to representatives | L14, L17, L19 | A prototype beside the search (S6); the column mismatch (run here) | S7.1: the column map and expansion; S7.2: one change; S7.4: the witness stream |
+| Q27 A bind guard in legality | L19 | `t6` checked at fuel 0 | S7.3 |
+| Q24 The split interface | L14, L17 | Two theorems beside the classes (P4) | P5.0 to P5.2: the typed obligation, scalars, the owner's instances |
+| Q24 The search on a pair program | L14, L17 | `searchAt_compatible` needs an instance the pair lacks | P5.3, P5.4: answers compatible and sound; nested pairs; one query to its joint relation |
+| D40 Extremal table, a statement about rounds | L24 | Equal runs; about 1.5 times faster | Not planned: waits for a client |
+| Q25 Allocation in recursive steps | L8, L15 | Specified in Q25 | After V5 and V6 |
+| Q26 A theorem about a fragment | L15 | A partial metaprogram, checked per query | After V5: the translation as a Lean function |
+
+### L23 applied to the decisions this round changes
+
+| Decision | Original assumption | What is known now | Outcome |
+| --- | --- | --- | --- |
+| D41 `Correct` | Three directions for one specification and view are correctness | A view may return nothing, and its laws hold for every program on what it declines (run) | **Revise:** correct for the view; two transfers reach the reader's relation |
+| D41 restricting | A label for a specification that owes no converse | An empty specification passes; no converse proof isn't a loss | **Revise:** three facts, each proved or unknown |
+| D41 the correctness line | Decided when the record is shown | It rests on positions of arguments, not on a term | **Revise:** one elaborator builds the term; record and client share it |
+| D34 emission | Both halves together (atomicity) | Soundness covers a wider fragment and needs no number-only premise | **Revise:** independent requests, each atomic |
+| D32 by hand | One count | A route with no mathematics is still wiring; a library theorem isn't generated | **Revise:** four counts |
+| D40 default form | Move to extrema (step K4's brief) | Equal runs; the table is a stack of closures | **Retain** pairwise until the table is indexed and a gain is measured |
+| Q24 interface | One class with two untyped obligations | The untyped existence is false for a good, typed pair (step P4) | **Revise:** split; typed existence under a compatible map |
+| D36 public model | Columns of the log | Canonical columns can be fewer than raw ones (run) | **Retain** the raw statement; expand the model through a checked map |
+| Q27 | Open | Representatives and reachability exist already; the log stays raw | **Answer** recorded; the switch planned as one change |
