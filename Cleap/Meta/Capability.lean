@@ -772,30 +772,6 @@ def isSeveral (a : Expr) : MetaM Bool := do
 def notCoverageMsg (thm q : Name) : MessageData :=
   m!"logic: `{thm}` does not state coverage of `{q}`: coverage is universal over late stages, for every observation of a specification (`Cleap.Bridge.Covered`), for a named finite list of observations (`Cleap.Bridge.CoveredOn`), or for named positives (`Cleap.Bridge.CoveredNamed`), at a named schedule (N2, N3 of doc/TASK-B3.md; Z4 of doc/TASK-B4.md; Y7 of doc/TASK-B6.md); a finite table of rounds is not coverage"
 
-/-- `mkAppM` for the claim theorems, whose goodness hypothesis (`Simulates.Good []`, step P6)
-matches a query's `good` (`GoodAtEveryFuel`, stated with `Completes.Good`) only once the instances
-are known: the two goodness predicates agree by unfolding the instances. Explicit arguments that
-don't unify at once are retried after the instance arguments are synthesized. -/
-def mkAppLate (f : Name) (args : Array Expr) : MetaM Expr := do
-  let c ← mkConstWithFreshMVarLevels f
-  let (xs, bis, _) ← forallMetaTelescope (← inferType c)
-  let explicit := (xs.zip bis).filter (·.2.isExplicit) |>.map (·.1)
-  unless explicit.size == args.size do
-    throwError "logic: internal error, `{f}` takes {explicit.size} explicit arguments, not {args.size}"
-  let mut pending : Array (Expr × Expr) := #[]
-  for (x, a) in explicit.zip args do
-    if ← isDefEq (← inferType x) (← inferType a) then x.mvarId!.assign a
-    else pending := pending.push (x, a)
-  for (x, bi) in xs.zip bis do
-    if bi.isInstImplicit && !(← x.mvarId!.isAssigned) then
-      let some inst ← synthInstance? (← instantiateMVars (← inferType x))
-        | throwError "logic: internal error, no instance{indentExpr (← inferType x)}"
-      x.mvarId!.assign inst
-  for (x, a) in pending do
-    unless ← isDefEq (← inferType x) (← inferType a) do
-      throwError "logic: `{f}` doesn't apply: the argument{indentExpr a}\nhas type{indentExpr (← inferType a)}\nbut is expected to have type{indentExpr (← instantiateMVars (← inferType x))}"
-    x.mvarId!.assign a
-  instantiateMVars (mkAppN c xs)
 
 /-- The number of instance arguments of the claim statements of `Cleap.Bridge` (section
 `Claims`: `NonDet`, `Normalize`, `Semantics`, `Simulates`, `TermTyping`, `BranchTerm`), after the
@@ -1542,7 +1518,7 @@ def certifiedOutcome (q : Name) : MetaM Outcome := do
       | .generated t | .byHand t => pure t
       | .wrongStatement t => return .unsupported s!"no derivation: `{t}` is not the fixed typing statement (register a proof of `Certified` by hand)"
       | .absent why => return .unsupported s!"no derivation: no typing evidence ({why}); register a proof of `Certified` by hand"
-    let pf ← mkAppLate `Cleap.Bridge.Certified.of_good_typed #[mkConst goodThm, mkConst t]
+    let pf ← mkAppM `Cleap.Bridge.Certified.of_good_typed #[mkConst goodThm, mkConst t]
     unless ← isDefEq (← inferType pf) stmt do
       return .unsupported "goodness and typing do not give the statement"
     return .proved s!"Cleap.Bridge.Certified.of_good_typed ({goodThm}, {t}), derived" #[goodThm, t]
@@ -1673,7 +1649,7 @@ def assembleCorrect (q : Name) (sch? : Option Name := none)
   let ctx ← requireCtx "correctness" q
   let hc ← match slotFind env (Capability.certified.key q), ← certifiedOutcome q with
     | some thm, _ => pure (Lean.mkConst thm)
-    | none, .proved _ #[g, t] => mkAppLate `Cleap.Bridge.Certified.of_good_typed #[Lean.mkConst g, Lean.mkConst t]
+    | none, .proved _ #[g, t] => mkAppM `Cleap.Bridge.Certified.of_good_typed #[Lean.mkConst g, Lean.mkConst t]
     | none, o => fail m!"certification is {o.render}"
   let sched ← match sch? with
     | some s => pure s
@@ -1717,7 +1693,7 @@ def assembleCorrect (q : Name) (sch? : Option Name := none)
     | some hL, some hd, some g, some t =>
       let args := #[pf, Lean.mkConst ci.viewLaws, Lean.mkConst hL, Lean.mkConst hd, Lean.mkConst g,
         Lean.mkConst t]
-      let pfR ← try mkAppLate `Cleap.Bridge.Correct.toReader args
+      let pfR ← try mkAppM `Cleap.Bridge.Correct.toReader args
         catch e => fail m!"internal error, the transfers don't apply: {e.toMessageData}"
       return .ok pfR
     | _, _, _, _ => return .error lacks

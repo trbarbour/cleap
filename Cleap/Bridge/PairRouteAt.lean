@@ -29,7 +29,7 @@ open Cleap.Bridge.PairComplete (NatOnly)
 theorem covered_of_cmpF_run {S : KicsLean.TypingCtx} {e : Tm [] .nat} (sch : KicsLean.ISchedule)
     (hR : Cleap.Bridge.ResourceProgress sch) (P : KicsLean.Refining N.L)
     (hc : CmpF S [] .nil e fun n => (P.run n Supply.root).toRef) (hS : NatOnly S)
-    (hG : ∀ n, KicsLean.Completes.Good (P.run n Supply.root))
+    (hG : ∀ n, KicsLean.Simulates.Good [] (P.run n Supply.root))
     (ht : ∀ n, KicsLean.TermTyping.Typed S (P.run n Supply.root))
     (hK : ∀ n σ, KicsLean.KeyCons (β := N) σ (P.run n Supply.root))
     (hL : ∀ n, KicsLean.LegalS S [] (P.run n Supply.root)) {A : Nat}
@@ -55,7 +55,7 @@ theorem covered_of_pairing_at {S : KicsLean.TypingCtx} {e : Tm [] .nat} {sch : K
     (hR : Cleap.Bridge.ResourceProgress sch) (hP : Cleap.Bridge.LeafProgress sch)
     (P : KicsLean.Refining N.L)
     (hc : CmpF S [] .nil e fun n => (P.run n Supply.root).toRef) (hS : NatOnly S)
-    (hG : ∀ n, KicsLean.Completes.Good (P.run n Supply.root))
+    (hG : ∀ n, KicsLean.Simulates.Good [] (P.run n Supply.root))
     (ht : ∀ n, KicsLean.TermTyping.Typed S (P.run n Supply.root))
     (hK : ∀ n σ, KicsLean.KeyCons (β := N) σ (P.run n Supply.root))
     (hL : ∀ n, KicsLean.LegalS S [] (P.run n Supply.root)) {A : Nat}
@@ -69,7 +69,7 @@ theorem covered_of_pairing_noAtom {S : KicsLean.TypingCtx} {e : Tm [] .nat}
     {sch : KicsLean.ISchedule} (hR : Cleap.Bridge.ResourceProgress sch) (P : KicsLean.Refining N.L)
     (hN : ∀ n, KicsLean.BranchTerm.NoAtom (P.run n Supply.root))
     (hc : CmpF S [] .nil e fun n => (P.run n Supply.root).toRef) (hS : NatOnly S)
-    (hG : ∀ n, KicsLean.Completes.Good (P.run n Supply.root))
+    (hG : ∀ n, KicsLean.Simulates.Good [] (P.run n Supply.root))
     (ht : ∀ n, KicsLean.TermTyping.Typed S (P.run n Supply.root))
     (hK : ∀ n σ, KicsLean.KeyCons (β := N) σ (P.run n Supply.root))
     (hL : ∀ n, KicsLean.LegalS S [] (P.run n Supply.root)) {A : Nat}
