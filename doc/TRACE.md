@@ -1935,6 +1935,18 @@ Follows `doc/REVIEW-NEG2-S10-V9-V10-E5-P10-P11.md`. Design text only; seven brie
 | Gate coverage as expected against checked pairs; generated types recorded; the owner's capability contract | D29, D42, L13 | `doc/TASK-E6.md` |
 | A table of rounds 0 to 4 isn't a statement about every round | D41, D40 | `gEq8_rounds` read: `List.range 5` |
 
+## 101. Step S11 (TASK-S11.md): one preparation per visited post
+
+Complete (S11.1 to S11.4); `doc/reports/REPORT-S11.md`. No statement, pin or audit entry changed; the reference visit is gone.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| S11.1, S11.3: the visit prepares a post once and takes child and refusal from that one result; the round runs it | D36 | `bvisit` (`KicsLean/BranchSearch.lean`); `bbfs` unchanged in text |
+| S11.2: W1, equality of the whole pair with the visit before step S11 (U2) | D36, L10 | `bvisit_eq` (proved first against `bvisitRef`, then with the reference unfolded); `S11Tests.t1_refused`, `t1_opens`, `t1_dead`, `t1_decided`, `t1_value` |
+| W2: one round and the searches built from rounds, by rewriting | D36 | `bbfs_succ_cons`, `bbfs_succ_nil`; `searchB` and the staged runs over `bbfs` need no edit |
+| W3: every theorem that mentioned `bvisit` keeps its statement; T2: the tables of rounds unchanged | D36, L10 | `bbfs_mono`, `bbfs_refused_reason`, `bbfs_covers`, `bbfs_answers_inv`, `bvisit_sim`, `searchB_root_iff` re-proved, statements unchanged; S9, S10 and P11 tables built with no edit |
+| S11.4: the reference retired | D36 | `bvisitRef` removed |
+
 ## 103. Step V12 (TASK-V12.md): reachable support as the general rule; a region check that looks at parents
 
 V12.1 to V12.5 complete; `doc/reports/REPORT-V12.md`. No statement of step V10 or V8 weakened: `iterS_cmp` and `CmpF.recNatS` derived with their statements unchanged; `typed_every_fuel` strengthened, its V10 form kept as `typed_every_fuel_isSome`.
