@@ -35,7 +35,7 @@ A parent that doesn't exist passes, and so does an entry that is its own parent.
 | --- | --- | --- |
 | Z1 | Parents | `check` requires: a declared parent is an owner in the table; it isn't the entry itself, and the parent relation has no cycle; the parent's region strictly contains the child's. Each failure has its own message. |
 | Z2 | Delegation is a call | For generated tables, each parent edge corresponds to a call in the lifted term: the generator emits the edge from the call site, and a test compares the table's edges with the call sites found by walking the term. |
-| Z3 | The general rule | `SuppR`. `Supp` stays as a derived form with `supp_iff_suppR` under `TailFail`'s negation, for callers whose tails are all reachable. |
+| Z3 | The general rule | `SuppR`. `Supp` stays as a derived form through `supp_iff_suppR`, whose premise is `TailFail t` (every out-of-range alternative is `.fail`). Without that premise there is no conversion from `SuppR` to `Supp`: `tailT_no_read_set` has reachable support and no full support. |
 | Z4 | Direction | Where a support hypothesis sits to the left of an arrow, the conversion goes the other way. So the order is fixed: V12.2, then V12.3, then V12.4. No theorem is migrated by rewriting with `Supp.toR` under a higher-order premise. |
 | Z5 | Shape restrictions | `IsRecLS` is generated for one syntactic recursive call. Two calls are refused with a pinned message until modelled. The restriction is written in the generator's doc comment and tested. |
 | Z6 | Sort and owner | `typed_every_fuel` states the sort of each allocated site and the owner whose region holds it, not only that some typing exists. |
@@ -58,7 +58,7 @@ A parent that doesn't exist passes, and so does an entry that is its own parent.
 | T2 | V10's layout still passes. |
 | T3 | Z2: a table with one edge removed, and one with an edge to a non-caller, both refused. |
 | T4 | Z5's refusal. |
-| T5 | A recursion with a failing tail (`TailFail`): A4 applies, the `Supp` form doesn't; pin both. |
+| T5 | The separating case is a tail that does **not** fail: out-of-range alternatives that are numerals of every size (`tailT`). A4 applies on `SuppR`; the `Supp` form has no finite read set (`tailT_no_read_set`). Pin both. And a term with `TailFail`: both forms apply and agree. |
 
 ## Acceptance criteria
 
