@@ -26,6 +26,7 @@ open Lean Cleap.Meta.Inventory
 
 /-- The examples: tests, clients, examples, tools. -/
 def exampleModules : List Entry := [
+    (`Audit.Contract, "tooling: the owners' contract check of step E6.3"),
     (`Audit.Coverage, ""),
     (`Audit.ExceptionData, "tooling leaf"),
     (`Audit.Exceptions, "tooling leaf"),
@@ -88,6 +89,7 @@ def exampleModules : List Entry := [
     (`Cleap.Bridge.E5OwnerScan, "the owner scan on a local instance (step E5.2, C5)"),
     (`Cleap.Bridge.E5Registration, "the registration fixtures of step E5.1"),
     (`Cleap.Bridge.E5Roles, "the role table tests of step E5.4 (C9)"),
+    (`Cleap.Bridge.E6Tests, "the owners' contracts and the scoped memo (step E6, T4, T5)"),
     (`Cleap.Bridge.ExtractRecTests, ""),
     (`Cleap.Bridge.ExtractTests, ""),
     (`Cleap.Bridge.GeneratedEvidenceTests, ""),

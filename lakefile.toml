@@ -44,10 +44,11 @@ roots = ["Audit.Inventory", "Audit.InventoryTests"]
 name = "AuditRegistration"
 roots = ["Audit.Registration"]
 
-# Step E6.2 (doc/TASK-E6.md Q3): the audit of generated inductive types.
+# Step E6.2 (doc/TASK-E6.md Q3): the audit of generated inductive types; step E6.3: the owners'
+# contract check.
 [[lean_lib]]
 name = "AuditTypes"
-roots = ["Audit.Types"]
+roots = ["Audit.Types", "Audit.Contract"]
 
 # E4.2: the import check on the inventory. Builds from the two inventory modules alone.
 [[lean_exe]]
