@@ -22,8 +22,15 @@ instance (priority := low) rogueNonDet {α β : Type} : KicsLean.NonDet (Prod.L 
 scoped instance (priority := low) rogueScoped {α β : Type} : KicsLean.NonDet (Prod.L α β) :=
   Prod.L.instNonDet
 
+/-- A reducible alias of an owned lift: an instance on it is an instance on `Prod.L`. -/
+abbrev PairAlias := Prod.L Nat Nat
+
+/-- Flagged through the alias (the scan normalises the class's arguments). -/
+instance (priority := low) rogueAlias : KicsLean.NonDet PairAlias := Prod.L.instNonDet
+
 /--
-error: owner scan: 19 instances of runtime classes on owned lifts, 2 outside their owner (J4 of doc/TASK-E5.md)
+error: owner scan: 21 instances of runtime classes on owned lifts, 3 outside their owner (J4 of doc/TASK-E5.md)
+OUTSIDE THE OWNER: `Cleap.Tests.E5RogueInstance.rogueAlias`, a global instance of `KicsLean.NonDet` for the owned lift `Prod.L`, from the module `Cleap.Tests.E5RogueInstance`
 OUTSIDE THE OWNER: `Cleap.Tests.E5RogueInstance.rogueNonDet`, a global instance of `KicsLean.NonDet` for the owned lift `Prod.L`, from the module `Cleap.Tests.E5RogueInstance`
 OUTSIDE THE OWNER: `Cleap.Tests.E5RogueInstance.rogueScoped`, a scoped (namespace `Cleap.Tests.E5RogueInstance`) instance of `KicsLean.NonDet` for the owned lift `Prod.L`, from the module `Cleap.Tests.E5RogueInstance`
 -/

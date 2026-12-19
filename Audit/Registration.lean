@@ -472,27 +472,41 @@ and every known gap was met (J3, C3). -/
 elab "#registration_complete" : command => do
   let es ← liftCoreM entryPoints
   let env ← getEnv
-  let errs := missingChecks es (checkedExt.getState env) knownUnrecorded (knownSeenExt.getState env).toList
+  -- The enumeration sees only the modules this environment imports: each generator module must be
+  -- among them, or a generator added in a module the fixtures don't import would go unseen (J3).
+  let absent := (generatorModuleSet.toList.filter (!env.header.moduleNames.contains ·)).mergeSort
+    (fun a b => a.toString ≤ b.toString)
+  let errs := absent.map (fun m =>
+      s!"J3: the generator module `{m}` is not imported here, so its entry points are not enumerated: import it in the registration fixtures") ++
+    missingChecks es (checkedExt.getState env) knownUnrecorded (knownSeenExt.getState env).toList
   unless errs.isEmpty do throwError "registration: {errs.length} fault(s)\n{"\n".intercalate errs}"
   logInfo m!"registration: all {es.size} entry points of the generator have a passing registration fixture; {knownUnrecorded.length} known unrecorded declarations, all met"
 
-/-- `#registration_same_source skel plain`: the skeleton and the plain definition have equal types
-and equal values, up to their own names (Fable's ruling, 4): every constant under `plain` in the
-plain definition is read under `skel`. -/
-elab "#registration_same_source " s:ident p:ident : command => liftTermElabM do
-  let skel ← realizeGlobalConstNoOverloadWithInfo s
-  let plain ← realizeGlobalConstNoOverloadWithInfo p
+/-- `#registration_same_source skel plain, skel' plain', …`: each skeleton and its plain definition have
+equal types and equal values, up to their own names (Fable's ruling, 4): every constant under a plain
+name in a plain definition is read under the paired skeleton's name, so mutual definitions are
+compared together, their references to each other included. -/
+syntax (name := registrationSameSource)
+  "#registration_same_source " sepBy1(ident ident, ", ") : command
+
+elab_rules : command
+  | `(#registration_same_source $[$ss $ps],*) => liftTermElabM do
+  let pairs ← (ss.zip ps).mapM fun (s, p) => do
+    return (← realizeGlobalConstNoOverloadWithInfo s, ← realizeGlobalConstNoOverloadWithInfo p)
   let env ← getEnv
-  let some sc := env.find? skel | throwError "no {skel}"
-  let some pc := env.find? plain | throwError "no {plain}"
+  -- The longest plain name first, so that one plain name that prefixes another can't capture it.
+  let sorted := pairs.qsort fun a b => a.2.toString.length > b.2.toString.length
   let rn (e : Expr) : Expr := e.replace fun
-    | .const n us => if plain.isPrefixOf n then
-        some (.const (n.replacePrefix plain skel) us) else none
+    | .const n us => (sorted.find? (·.2.isPrefixOf n)).map fun (skel, plain) =>
+        .const (n.replacePrefix plain skel) us
     | _ => none
-  unless rn pc.type == sc.type do
-    throwError "registration: the skeleton `{skel}` has type{indentExpr sc.type}\nbut the plain definition `{plain}` has{indentExpr pc.type}"
-  unless (pc.value?.map rn) == sc.value? do
-    throwError "registration: the skeleton `{skel}` and the plain definition `{plain}` have different values"
-  logInfo m!"registration: the skeleton `{skel}` equals `{plain}` (type and value)"
+  for (skel, plain) in pairs do
+    let some sc := env.find? skel | throwError "no {skel}"
+    let some pc := env.find? plain | throwError "no {plain}"
+    unless rn pc.type == sc.type do
+      throwError "registration: the skeleton `{skel}` has type{indentExpr sc.type}\nbut the plain definition `{plain}` has{indentExpr pc.type}"
+    unless (pc.value?.map rn) == sc.value? do
+      throwError "registration: the skeleton `{skel}` and the plain definition `{plain}` have different values"
+    logInfo m!"registration: the skeleton `{skel}` equals `{plain}` (type and value)"
 
 end Audit.Registration

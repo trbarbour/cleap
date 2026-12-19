@@ -165,6 +165,15 @@ set -e
 [ "$rc" -ne 0 ] || fail "#registration_complete accepted an entry point with no fixture (C3)"
 grep -qF "J3: the generator command \`Cleap.Meta.elabLogicTier\` has no registration fixture" <<<"$out" \
   || fail "#registration_complete did not name the entry point with no fixture (C3)"
+# C3b: a copy of the fixtures that doesn't import one generator module fails, naming the module.
+grep -v '^import Cleap.Bridge.Regions$' Cleap/Bridge/E5Registration.lean > "$tmp/E5C3b.lean"
+set +e
+out=$(lake env lean "$tmp/E5C3b.lean" 2>&1)
+rc=$?
+set -e
+[ "$rc" -ne 0 ] || fail "#registration_complete accepted fixtures that miss a generator module (C3)"
+grep -qF "J3: the generator module \`Cleap.Bridge.Regions\` is not imported here" <<<"$out" \
+  || fail "#registration_complete did not name the generator module it doesn't see (C3)"
 rm -rf "$tmp"
 # C4: the rogue instance's module, scanned on its own, fails, naming the instance.
 set +e

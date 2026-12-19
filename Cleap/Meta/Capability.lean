@@ -1294,7 +1294,10 @@ def ownerScan : MetaM (Array OwnerFinding) := do
     let some ci := env.find? n | continue
     let (cls?, heads) ← forallTelescopeReducing ci.type fun _ b => do
       let b ← whnfR b
-      return (b.getAppFn.constName?, b.getAppArgs.filterMap (·.getAppFn.constName?))
+      -- Each argument is normalised too: an instance on a reducible alias of an owned lift
+      -- (`abbrev BB := Prod.L Bool.L Bool.L`) is an instance on the lift.
+      let args ← b.getAppArgs.mapM fun a => return (← whnfR a).getAppFn.constName?
+      return (b.getAppFn.constName?, args.filterMap id)
     let some cls := cls? | continue
     unless isRuntimeClass cls do continue
     for o in liftOwners do

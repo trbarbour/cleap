@@ -5,6 +5,16 @@ import Cleap.Tests.CapsuleCount
 import Audit.Registration
 import Cleap.Meta.PairTarget
 import Cleap.Bridge.RecSupply
+-- Every generator module, so that `#registration_complete` enumerates all entry points (J3).
+import Cleap.Bridge.CaseRecIndexed
+import Cleap.Bridge.FaithfulProd
+import Cleap.Bridge.PairResultRun
+import Cleap.Bridge.PairSource
+import Cleap.Bridge.PairSourceLemma
+import Cleap.Bridge.ReachSupp
+import Cleap.Bridge.Regions
+import Cleap.Bridge.SourceTrees
+import Cleap.Bridge.StableIdentity
 
 open Cleap.Tests (N)
 open Cleap.Tests.N
@@ -855,6 +865,20 @@ mutual
 @[logic] def e5odd : N → Bool | .zero => false | .succ m => e5even m
 end
 
+-- Both skeletons are the user's bodies, compared with the plain mutual definitions together.
+mutual
+def e5evenPlain : N → Bool | .zero => true | .succ m => e5oddPlain m
+def e5oddPlain : N → Bool | .zero => false | .succ m => e5evenPlain m
+end
+/--
+info: registration: the skeleton `LogicSkel.Cleap.Bridge.E5Registration.e5even` equals `Cleap.Bridge.E5Registration.e5evenPlain` (type and value)
+---
+info: registration: the skeleton `LogicSkel.Cleap.Bridge.E5Registration.e5odd` equals `Cleap.Bridge.E5Registration.e5oddPlain` (type and value)
+-/
+#guard_msgs in
+#registration_same_source LogicSkel.Cleap.Bridge.E5Registration.e5even e5evenPlain,
+  LogicSkel.Cleap.Bridge.E5Registration.e5odd e5oddPlain
+
 def e5addR : N → N → N
   | .zero, y => y
   | .succ x, y => .succ (e5addR x y)
@@ -1212,7 +1236,7 @@ info: registration: command `Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules
 
 -- The owner scan (step E5.2) reports and adds nothing.
 /--
-info: owner scan: 51 instances of runtime classes on owned lifts, 0 outside their owner
+info: owner scan: 52 instances of runtime classes on owned lifts, 0 outside their owner
 ---
 info: registration: command `Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules_Cleap_Meta_command#logic_owner_scanAll_1»`: recorded 0, types 0, source 0, auxiliaries 0, known 0, remainder 0
 -/
