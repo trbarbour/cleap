@@ -20,7 +20,8 @@ frame or in the region, and keys in the region carry one payload. With the empty
 
 The per-construct lemmas are stated by membership of posts, never by list equality:
 `KeyS.sub`, `KeyS.choice` (each alternative under its selecting decision: the pathwise step),
-`KeyS.seq` (sequential composition with disjoint regions), `KeyS.bind` (sharing), the guard
+`KeyS.seq` (sequential composition with disjoint regions), `KeyS.bind` (sharing; `KeyS.share` at a
+binding, step P14), the guard
 rules (`guard_fresh`, `guard_known`, inversion), and the `&>` and `atom!` lemmas.
 -/
 
@@ -471,6 +472,96 @@ theorem KeyS.bind {Ua U : Region} {a : L₁} {t : L₂} (ha : KeyS σ K Ua a)
     · exact ht.2 g c c' hc hc' hu
 
 end Bind
+
+/-! ## Sharing at a binding (step P14) -/
+
+section Share
+
+variable {σ : Valuation}
+
+/-- **The frame grows**: a value in the frame `K` is in every frame that extends `K`. -/
+theorem KeyS.frame_mono {L : Type} [NonDet L] [KeyShape L] {K K' : ID → Option LinAtom}
+    (hext : ∀ g p, K g = some p → K' g = some p) {x : L} (h : KeyS σ K Region.bot x) :
+    KeyS σ K' Region.bot x :=
+  ⟨fun _ => ⟨fun e he => .inl (hext _ _ (((h.run fun _ h => h.elim).1 e he).resolve_right id)),
+    fun _ _ _ _ _ h => h.elim⟩⟩
+
+variable {L₁ L₂ : Type} [NonDet L₁] [KeyShape L₁] [NonDet L₂] [KeyShape L₂]
+  {K : ID → Option LinAtom}
+
+/-- **Sharing, with the frame's growth** (step P14, Y1): `KeyS.bind`, where the consumer also
+learns that its frame `K'` extends `K`, so the values already in `K`'s frame (a function's
+arguments) stay in the frame after the producer's posts are added. -/
+theorem KeyS.bind_ext {Ua U : Region} {a : L₁} {t : L₂} (ha : KeyS σ K Ua a)
+    (hf : ∀ K', (∀ g p, K g = some p → K' g = some p) → KeyS σ K' Region.bot a → KeyS σ K' U t)
+    (hd : Disj Ua U) : KeyS σ K (Region.union Ua U) t := by
+  refine ⟨fun hK => ?_⟩
+  have ha' := ha.run fun g hu => hK g (.inl hu)
+  let K' : ID → Option LinAtom := fun g => match postLookup (KeyShape.posts σ a) g with
+    | some p => some p
+    | none => K g
+  -- `K'` extends `K`: a post of `a` at a key of `K` carries `K`'s payload (`a`'s region is free).
+  have hext : ∀ g p, K g = some p → K' g = some p := by
+    intro g p hg
+    show (match postLookup (KeyShape.posts σ a) g with | some p => some p | none => K g) = _
+    cases hl : postLookup (KeyShape.posts σ a) g with
+    | none => exact hg
+    | some q =>
+      rcases ha'.1 _ (postLookup_mem hl) with hk | hu
+      · simp only at hk; rw [hk] at hg; exact hg
+      · rw [hK g (.inl hu)] at hg; cases hg
+  have haK' : KeyS σ K' Region.bot a := by
+    refine ⟨fun _ => ?_⟩
+    refine ⟨fun e he => .inl ?_, fun _ _ _ _ _ h => h.elim⟩
+    show (match postLookup (KeyShape.posts σ a) e.1 with | some p => some p | none => K e.1) = _
+    cases hl : postLookup (KeyShape.posts σ a) e.1 with
+    | none => exact absurd he (postLookup_none hl e.2)
+    | some p =>
+      have hp := postLookup_mem hl
+      exact congrArg some (KeyS.eq ha (fun g hu => hK g (.inl hu)) hp he)
+  have hU : ∀ g, U g → K' g = none := by
+    intro g hu
+    show (match postLookup (KeyShape.posts σ a) g with | some p => some p | none => K g) = none
+    cases hl : postLookup (KeyShape.posts σ a) g with
+    | none => exact hK g (.inr hu)
+    | some p =>
+      rcases ha'.1 _ (postLookup_mem hl) with hk | hu'
+      · simp only at hk; rw [hK g (.inr hu)] at hk; cases hk
+      · exact absurd hu (hd.run g hu')
+  have ht := (hf K' hext haK').run hU
+  refine ⟨fun e he => ?_, fun g c c' hc hc' hu => ?_⟩
+  · rcases ht.1 e he with hk | hu
+    · simp only [K'] at hk
+      split at hk
+      · rename_i p hl
+        cases hk
+        exact (ha'.1 _ (postLookup_mem hl)).imp id .inl
+      · exact .inl hk
+    · exact .inr (.inr hu)
+  · rcases hu with hu | hu
+    · have hnu : ¬ U g := fun h => hd.run g hu h
+      rcases ht.1 _ hc with hk | h
+      · rcases ht.1 _ hc' with hk' | h'
+        · simp only at hk hk'
+          rw [hk] at hk'
+          exact Option.some.inj hk'
+        · exact absurd h' hnu
+      · exact absurd h hnu
+    · exact ht.2 g c c' hc hc' hu
+
+/-- **Y1's rule, at the binding** (step P14, F2): a producer `a`, bound once and read by `t` any
+number of times, is proved key-consistent once in its own allocation region `Ua`; its posts
+extend the frame (`K'` ⊇ `K`, `a` in `K'`), and the consumer `t` is checked under that frame in a
+region `U` for its own new work. Disjointness (Y2) is between the producer's region and the
+consumer's **new** region only, not between whole footprints: the consumer's reads of `a` are
+the frame's. The argument `a` is explicit: it is the origin the walk names (`Cleap.Meta.Keys`). -/
+theorem KeyS.share {R Ua U : Region} {t : L₂} (a : L₁)
+    (hf : ∀ K', (∀ g p, K g = some p → K' g = some p) → KeyS σ K' Region.bot a → KeyS σ K' U t)
+    (ha : KeyS σ K Ua a) (hd : Disj Ua U) (hs : Region.Sub (Region.union Ua U) R) :
+    KeyS σ K R t :=
+  KeyS.sub hs (KeyS.bind_ext ha hf hd)
+
+end Share
 
 /-! ## `&>` -/
 
@@ -1085,6 +1176,9 @@ theorem KeyS.keyCons {α β : Type} [NonDet α] [Normalize α] [Semantics α β]
 
 /-- info: 'KicsLean.KeyS.bind' depends on axioms: [propext] -/
 #guard_msgs in #print axioms KeyS.bind
+
+/-- info: 'KicsLean.KeyS.share' depends on axioms: [propext] -/
+#guard_msgs in #print axioms KeyS.share
 
 /-- info: 'KicsLean.N.L.unify_keys' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms N.L.unify_keys

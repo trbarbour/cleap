@@ -2198,3 +2198,15 @@ V15.1 to V15.5 complete; `doc/reports/REPORT-V15.md`. No statement of step V12 o
 | V15.5: production check and walker agree on function-valued arguments | Q25 (T4) | `recCallFault` (`Cleap/Meta/PairTarget.lean`, by type since PR 207); `mutHelper`, `mutWrap`, `mutConst` refused by `#logic_rec_supply` and `summaryOf`; REPORT-V15 F6 |
 | One level of composition without unfolding the callee | Q25, D38 (W7, E3) | `callC`, `covers_suffix`, `callC_summary` (from `addC_summary`) |
 | Axioms | L13 | Pins in `V10Tests.lean`: at most `[propext, Quot.sound]` |
+
+## 118. Step P14 (TASK-P14.md): keys for a guarded value passed into a call
+
+Report: `doc/reports/REPORT-P14.md`. No statement of P12 or P13 changed; nothing renamed.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| P14.1: sharing at a binding: producer once in its region, frame extended, consumer in its new region (Y1, Y2) | Q24, L19 (F2) | `KeyS.share`, `KeyS.bind_ext`, `KeyS.frame_mono` (`KicsLean/KeyShape.lean`); `f2_share` (`Cleap/Bridge/P12Tests.lean`) |
+| P14.1: the walk names origins from the term and applies the rule where the plain walk fails; Y3 in its doc comment (Y4) | Q24, L19 | `origins`, `shareGoal`, `cleap_keys_shared` (`Cleap/Meta/Keys.lean`) |
+| P14.2: a guarded value passed into a call has generated keys, scalar and pair | Q24, L19 (F1, T1) | `l3c.keyCons`, `l3b.keyCons`; the P13 pin flipped |
+| P14.3: controls: a parameter read twice, two independent producers, a raw conflict refused, left field first | L19 (T2-T5) | `p14t2`, `p14t2b`, `p14t3`, `p14t3f`, `p14t3_sites`, `t4_not_keyCons` and the refusal, the `l3b` probe guard |
+| The lifter invariant stays open; programs still without keys listed | L19 (K4, Y5) | REPORT-P14 F3, F4 |
