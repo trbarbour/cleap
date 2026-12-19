@@ -393,10 +393,13 @@ def goodPlain (lift : Name) : CommandElabM Unit := do
     let base := lift.getPrefix
     let toRefSW := mkCIdent (c.toRef.getPrefix ++ `toRef_sw)
     let goodIff := mkCIdent (c.ref ++ `good_iff)
+    -- Step B7 (Y4): `GoodAtEveryFuel` is stated at `Simulates.Good []`; the type's stated bridge
+    -- (`T.L.good_untyped`, `Cleap.Meta.Connect`) carries the untyped goodness proved here.
+    let bridge := mkCIdent (c.toRef.getPrefix ++ `good_untyped)
     atRoot <| elabCommand (← `(command|
       theorem $(mkIdent (base ++ `good)):ident :
           KicsLean.Capability.GoodAtEveryFuel $(mkCIdent lift) :=
-        fun n => ($goodIff).2 ($toRefSW ($(mkCIdent (lift ++ `good)) n KicsLean.Supply.root []))))
+        fun n => ($bridge _).2 (($goodIff).2 ($toRefSW ($(mkCIdent (lift ++ `good)) n KicsLean.Supply.root [])))))
     recordGeneratedProofs #[base ++ `good]
 
 /-- Goodness of the bundle `f.R` of a definition with parameters (TASK-E1, E1.4), when
@@ -415,14 +418,15 @@ def goodParamBundle (lift : Name) : CommandElabM Unit := do
   let some c := goodConnection? env res | return
   let toRefSW := mkCIdent (c.toRef.getPrefix ++ `toRef_sw)
   let goodIff := mkCIdent (c.ref ++ `good_iff)
+  let bridge := mkCIdent (c.toRef.getPrefix ++ `good_untyped)
   let as := (List.range arity).toArray.map fun i => mkIdent (Name.mkSimple s!"a{i}")
   let embs ← as.mapM fun a => `(KicsLean.embed $a)
   let hyps ← as.mapM fun a => `(KicsLean.embed_good' $a)
   atRoot <| elabCommand (← `(command|
     theorem $(mkIdent (base ++ `R ++ `good)):ident :
         ∀ $as*, KicsLean.Capability.GoodAtEveryFuel ($(mkCIdent (base ++ `R)) $as*).run :=
-      fun $as* n => ($goodIff).2 ($toRefSW
-        ($(mkCIdent (lift ++ `good)) n KicsLean.Supply.root $embs* [] $hyps*))))
+      fun $as* n => ($bridge _).2 (($goodIff).2 ($toRefSW
+        ($(mkCIdent (lift ++ `good)) n KicsLean.Supply.root $embs* [] $hyps*)))))
   recordGeneratedProofs #[base ++ `R ++ `good]
 
 /-- Goodness of a group of match-site units (see `predGroup`). -/

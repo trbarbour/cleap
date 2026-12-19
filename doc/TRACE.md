@@ -1613,6 +1613,22 @@ Confirmed by reading: `erase_good` and `realize_good` are stated at the empty sc
 | D32 reading a statement | Positions kept in one place (step P6) | A change of binders still shifts them | **Revise:** a checked decoder by name |
 | D36 the witnessed leaf | A pair's witness and the store's model are combined | The search already builds one valuation for any typed value | **Retain** the certificate; record the one valuation and its quantifiers |
 
+## 85. Step B7 (TASK-B7.md): finishing the claims interface
+
+Complete (B7.1 to B7.6); `doc/reports/REPORT-B7.md`. No claim registered before the step was dropped or changed its statement; the pins that moved are listed in the report under O9.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| B7.1: a claim at another schedule named by the schedule's full name (`q.covered_at.<schedule>`, `q.correct_at.<schedule>`) | D41, L22 (Y1) | `claimNamesAt` (`Cleap/Meta/PairGen.lean`); O1 `Cleap/Bridge/B7Names.lean`, O2 `B7NamesOne.lean` (schedules in `B7FastA.lean`, `B7FastB.lean`) |
+| B7.2: `q.noAtom` generated when a resources-only route needs it, by structural rules; an atom refuses with a reason | L19, L24 (Y2) | `solveNoAtom`, `emitNoAtom` (`PairGen.lean`), `Cleap/Bridge/NoAtomRules.lean`; H4 `B6Tests.lean`, O3 `B7Base.lean` |
+| B7.3: transfer of schedule evidence: resources by eventual domination, leaf progress by a solver that carries success | L19 (Y3) | `ResourceProgress.mono`, `SolverCarries`, `LeafProgress.transfer`, `LeafProgress.mono_sameSolver` (`Cleap/Bridge/PathRun.lean`); H3 `credit_alone_fails` (`B7Base.lean`) |
+| B7.4: goodness at every fuel at `Simulates.Good []`; stated bridges `T.L.good_untyped`; delayed application removed | Q24, L16 (Y4) | `KicsLean/Capability.lean`, `Cleap/Meta/Connect.lean`, `Cleap/Meta/Goodness.lean`, `Cleap/Meta/Typing.lean`, `Cleap/Bridge/PairRouteAt.lean`; H5, O9 `B7Goodness.lean` |
+| B7.4: what the binding search uses of `Completes`, per theorem | Q24, L14 (Y5) | `Cleap/Bridge/B7BindingSearch.lean` (45 theorems, pinned) |
+| B7.5: claim statements read by binder name, one checked decoder per family (interface version 1) | D32, L22 (Y6) | `decodeStatement`, `rebuildStatement`, `claimFamilies` (`Cleap/Meta/Capability.lean`); O4 to O6 `B7Decode.lean` |
+| B7.6: selected claim instances recorded; owner and probe checked; internal product core imported only by its owner | D42, L16 (Y7) | `checkSelectedInstances`, `#logic_instances` (`Capability.lean`); O7 `B7Owners.lean`; O8 `scripts/check-owner-imports.sh` (CO1, `doc/CHECKS.md`) |
+| B7.6: reusable evidence by annotation, counted once | D32 (Y8) | `@[logic_evidence reusable]`, `#logic_evidence_census` (`Capability.lean`); `B7Evidence.lean` |
+| B7.6: wording for a pair result and for the depth of the constructor check; one encoder for pairs | D39, D32 (Y9, Y10) | `Typing.lean`, `faithfulCheckDepth` (`Capability.lean`); O10 `PairSourceGen.lean`; `PairResultRun.lean`, `PairSource.lean` (migration equalities) |
+
 ## 88. Design round after step E3, its review and `doc/NEGATION.md` (D43) → planned verification
 
 Step E3 is done; step B7 is under way; steps S9, P8, P9 and V8 are open and unchanged, each with a dated note about what E3 moved. This round keeps the architecture and the priority of the constrained-pair work. It brings D43 and the rewording of the third remark on negation, which PR 172 made in `doc/DESIGN.md`, into the design doc, so the two are identical again; D43 gains its rejected alternatives and requirements. It records step E3's boundary and its limits (D32), the audit's reach and the inventory that is planned for it (D29), and one owner for the lifted bits (D42). Sections 81 to 85 stay reserved for steps S9, P8, P9, V8 and B7; 86 and 87 are reserved for steps E4 and NEG1.

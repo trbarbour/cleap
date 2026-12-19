@@ -16,7 +16,9 @@ answers. Proved by hand, against typed answers (M3).
 the encoding: `checkFaithfulCtors` read the listed pair of field reads as a constructor list and
 compared it with `Prod`'s one declared constructor (`doc/reports/REPORT-P7.md` F5). Step B6 added
 the pair case of the constructor check, and the registration is accepted since (status note
-corrected in step E3, H9). The typing source's report is pinned as it is today (C3).
+corrected in step E3, H9). The typing source's report is pinned as it is today (C3); since step
+B7 (Y9, O10) it says that typed source correspondence is available directly and that the
+conversion from raw answers lacks conservation.
 -/
 
 namespace Cleap.Bridge.PairSourceGen
@@ -106,7 +108,7 @@ of the constructor check (F5 of `doc/reports/REPORT-P7.md`): the field reads are
 registered encodings after the projections. No conservation theorem is asked for. -/
 
 /--
-info: twoFreeQ: typed: twoFreeQ.typed; not conserving: the result type has no `Conserves` instance
+info: twoFreeQ: typed: twoFreeQ.typed; not conserving: pair result: typed source correspondence is available directly (`SourceLevel` against typed answers); the conversion from raw answers lacks conservation (no `Conserves` instance for a pair)
 -/
 #guard_msgs in #logic_typing twoFreeQ
 
@@ -132,7 +134,9 @@ end Cleap.Bridge.PairSourceGen
 /-! The generated code of this module's environment passes the generated-code audit (D29):
 every generated declaration in this module's environment, `twoFreeQ`'s included. Pinned here, not in
 `Axioms.lean` or `AxiomsOpen.lean`, so those pins don't move. -/
-/-- info: audit: 122 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 122 none; 639 generated proofs, structural, executable, profiles: 243 none, 396 propext + Quot.sound -/
+/--
+info: audit: 122 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 122 none; 641 generated proofs, structural, executable, profiles: 243 none, 398 propext + Quot.sound
+-/
 #guard_msgs in
 #audit_generated
 

@@ -236,7 +236,9 @@ theorem o4 :
 `Cleap/Tests/Audit.lean` pins the count for the whole test library and is edited by step A1, so
 step R1 audits its own modules here (doc/TASK-R1.md). -/
 
-/-- info: audit: 176 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 175 none, 1 propext + Quot.sound; 466 generated proofs, structural, executable, profiles: 149 none, 317 propext + Quot.sound -/
+/--
+info: audit: 176 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 175 none, 1 propext + Quot.sound; 468 generated proofs, structural, executable, profiles: 149 none, 319 propext + Quot.sound
+-/
 #guard_msgs in
 #audit_generated
 

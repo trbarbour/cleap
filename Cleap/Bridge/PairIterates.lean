@@ -97,7 +97,7 @@ theorem linkedFree_exact : ∃ n₀, ∀ v : Bit,
     ((∃ m σ, n₀ ≤ m ∧ Coherent σ ∧ Semantics.sem σ (linkedFree.L m Supply.root) = .value v) →
       ∃ a ∈ (linkedFree.R.search 4).answers, ∃ σ, Coherent σ ∧ (σ ⊨ a.map) ∧
         Instance σ a.value v) :=
-  KicsLean.Capability.exact_of linkedFree.R.refines linkedFree.good 4 defaultBudget
+  KicsLean.Capability.exact_of linkedFree.R.refines linkedFree.good (fun t => (Bit.L.good_untyped t).1) 4 defaultBudget
     linkedFree_exhaustive
 
 /-- The valuation that gives the pair root `[0]` the pair `(b, b)`. -/

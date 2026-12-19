@@ -1,4 +1,5 @@
 import Cleap.Std.ProdInst
+import Cleap.Bridge.FaithfulProd
 import Cleap.Source.PairObs
 
 /-!
@@ -19,6 +20,12 @@ well-typed relation of the program (`searchAt_typed_answers`, G5).
 -/
 
 namespace Cleap.Bridge.PairResultRun
+
+/-- Closes `a = b₁ ∨ … ∨ a = b₄` by `rfl` on the right disjunct (up to four). -/
+local macro "pick_disjunct" : tactic => `(tactic|
+  first
+  | exact Or.inl rfl | exact Or.inr rfl | exact Or.inr (Or.inl rfl)
+  | exact Or.inr (Or.inr (Or.inl rfl)) | exact Or.inr (Or.inr (Or.inr rfl)))
 
 open KicsLean DecisionMap Cleap.Std.ProdJoint Cleap.Std.ProdInst
 
@@ -53,9 +60,12 @@ theorem σof_ok (b₁ b₂ : Bool) : Coherent (σof b₁ b₂) ∧ WellTypedValu
     split <;> cases b₁ <;> cases b₂ <;> rfl
   · cases h
 
-/-- The source value of a pair of bits. -/
+/-- Step P5's test encoding of a bit. Since step B7 (Y10) the theorems below use the registered
+encoding `Faithful.enc`; this one and `encP` stay only for the migration tests
+`Cleap.Bridge.PairSource.enc_eq` and `encP_eq`, which say the two agree. -/
 def enc (b : Bool) : Cleap.Source.Val .bit := if b then .one else .zero
 
+/-- Step P5's test encoding of a pair of bits (migration test only, see `enc`). -/
 def encP (p : Bool × Bool) : Cleap.Source.Val (.pair .bit .bit) := .pair (enc p.1) (enc p.2)
 
 /-! ## `(free, free)`: the four pairs -/
@@ -75,10 +85,11 @@ theorem twoFree_run (p : Bool × Bool) : RunJoint Γ2 twoFreeP 0 10 p := by
   unfold Instance
   cases b₁ <;> cases b₂ <;> decide +kernel
 
-/-- **G7, against the source.** The run's joint instances, encoded, are exactly the source's
-observations of `(free, free)`. -/
+/-- **G7, against the source.** The run's joint instances, encoded by the registered encoding
+`Faithful.enc` (step B7, Y10), are exactly the source's observations of `(free, free)`. -/
 theorem twoFree_matches (v : Cleap.Source.Val (.pair .bit .bit)) :
-    Cleap.Source.Obs Cleap.Source.PairObs.twoFree v ↔ ∃ p, v = encP p ∧ RunJoint Γ2 twoFreeP 0 10 p := by
+    Cleap.Source.Obs Cleap.Source.PairObs.twoFree v ↔
+      ∃ p : Bool × Bool, v = Faithful.enc p ∧ RunJoint Γ2 twoFreeP 0 10 p := by
   rw [Cleap.Source.PairObs.twoFree_obs]
   constructor
   · rintro (rfl | rfl | rfl | rfl)
@@ -87,7 +98,7 @@ theorem twoFree_matches (v : Cleap.Source.Val (.pair .bit .bit)) :
     · exact ⟨(true, false), rfl, twoFree_run _⟩
     · exact ⟨(true, true), rfl, twoFree_run _⟩
   · rintro ⟨⟨b₁, b₂⟩, rfl, _⟩
-    cases b₁ <;> cases b₂ <;> simp [encP, enc]
+    cases b₁ <;> cases b₂ <;> pick_disjunct
 
 /-- **G7 by completeness** (C1 over the split interface, `searchAt_complete_sim`): the round is
 exhaustive, so every value of the program under a coherent, well-typed valuation is a joint
@@ -136,7 +147,8 @@ theorem shared_run (p : Bool × Bool) : RunJoint Γ2 sharedP 0 10 p ↔ p.1 = p.
 
 /-- **G7, against the source.** -/
 theorem shared_matches (v : Cleap.Source.Val (.pair .bit .bit)) :
-    Cleap.Source.Obs Cleap.Source.PairObs.sharedFree v ↔ ∃ p, v = encP p ∧ RunJoint Γ2 sharedP 0 10 p := by
+    Cleap.Source.Obs Cleap.Source.PairObs.sharedFree v ↔
+      ∃ p : Bool × Bool, v = Faithful.enc p ∧ RunJoint Γ2 sharedP 0 10 p := by
   rw [Cleap.Source.PairObs.sharedFree_obs]
   constructor
   · rintro (rfl | rfl)
@@ -146,7 +158,7 @@ theorem shared_matches (v : Cleap.Source.Val (.pair .bit .bit)) :
     have he := (shared_run _).1 h
     simp only at he
     subst he
-    cases b₁ <;> simp [encP, enc]
+    cases b₁ <;> pick_disjunct
 
 /-! ## One choice used twice: the diagonal -/
 

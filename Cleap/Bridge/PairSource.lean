@@ -31,7 +31,10 @@ open Cleap.Source (Obs Val Ty Tm Total Derives)
 open Cleap.Bridge.PairResultRun
 open Cleap.Bridge.PairSourceLemma
 
-/-! ## C1: step P5's encodings are G1's -/
+/-! ## C1: step P5's encodings are G1's
+
+Since step B7 (Y10) step P5's theorems use the registered encodings; these equalities stay as
+migration tests. -/
 
 /-- **C1.** P5's bit encoding is the registered encoding of `Bool`. -/
 theorem enc_eq : PairResultRun.enc = (Faithful.enc : Bool → Val .bit) := by

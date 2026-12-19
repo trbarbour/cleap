@@ -339,6 +339,10 @@ def declaredCtors (β : Expr) : MetaM (List Name) := do
   let some (.inductInfo info) := (← getEnv).find? n | throwError "logic: {β} is not an inductive type"
   return info.ctors
 
+/-- The depth the constructor check walks (fuel: the check is structurally recursive): an implementation
+limit, not a restriction on products (step B7, Y9). -/
+def faithfulCheckDepth : Nat := 64
+
 /-- **G2, the constructor check.** The faithful encoding `inst : Faithful β a` lists `β`'s
 constructors as the reader `source%` reads them: for `bit`, the two constants in declaration
 order (the reader reads constructor 0 as `zero`); for `nat`, the constructor without fields,
@@ -351,7 +355,7 @@ encoding is the source pair of the reads. `β` must be a product `β₁ × β₂
 enc ∘ Prod.snd)`; and the fields' encodings are checked in turn (a nested pair, `bit`, `nat`).
 No conservation theorem is needed: registration of `source` asks for one only on the raw route. -/
 def checkFaithfulCtorsAt : Nat → Expr → Expr → Expr → MetaM Unit
-  | 0, β, _, _ => throwError "logic: the source type of {β} is nested too deeply to check"
+  | 0, β, _, _ => throwError "logic: implementation limit: the constructor check walks at most {faithfulCheckDepth} levels of nested source types, and the source type of {β} is deeper (a limit of this check, not a restriction on products)"
   | fuel + 1, β, a, inst => do
       let ta ← whnf a
       if ta.isAppOfArity `Cleap.Source.Ty.pair 2 then
@@ -403,7 +407,8 @@ def checkFaithfulCtorsAt : Nat → Expr → Expr → Expr → MetaM Unit
 
 /-- The constructor check at a source type, any depth (`checkFaithfulCtorsAt` with ample fuel: a
 source type's nesting is far below it). -/
-def checkFaithfulCtors (β a inst : Expr) : MetaM Unit := checkFaithfulCtorsAt 64 β a inst
+def checkFaithfulCtors (β a inst : Expr) : MetaM Unit :=
+  checkFaithfulCtorsAt faithfulCheckDepth β a inst
 
 /-- The registered faithful encoding of `β`: the instance of `Cleap.Bridge.Faithful β a`, its
 source type `a`, and its constructors checked (G2). -/
@@ -772,40 +777,143 @@ def isSeveral (a : Expr) : MetaM Bool := do
 def notCoverageMsg (thm q : Name) : MessageData :=
   m!"logic: `{thm}` does not state coverage of `{q}`: coverage is universal over late stages, for every observation of a specification (`Cleap.Bridge.Covered`), for a named finite list of observations (`Cleap.Bridge.CoveredOn`), or for named positives (`Cleap.Bridge.CoveredNamed`), at a named schedule (N2, N3 of doc/TASK-B3.md; Z4 of doc/TASK-B4.md; Y7 of doc/TASK-B6.md); a finite table of rounds is not coverage"
 
-/-- `mkAppM` for the claim theorems, whose goodness hypothesis (`Simulates.Good []`, step P6)
-matches a query's `good` (`GoodAtEveryFuel`, stated with `Completes.Good`) only once the instances
-are known: the two goodness predicates agree by unfolding the instances. Explicit arguments that
-don't unify at once are retried after the instance arguments are synthesized. -/
-def mkAppLate (f : Name) (args : Array Expr) : MetaM Expr := do
-  let c ← mkConstWithFreshMVarLevels f
-  let (xs, bis, _) ← forallMetaTelescope (← inferType c)
-  let explicit := (xs.zip bis).filter (·.2.isExplicit) |>.map (·.1)
-  unless explicit.size == args.size do
-    throwError "logic: internal error, `{f}` takes {explicit.size} explicit arguments, not {args.size}"
-  let mut pending : Array (Expr × Expr) := #[]
-  for (x, a) in explicit.zip args do
-    if ← isDefEq (← inferType x) (← inferType a) then x.mvarId!.assign a
-    else pending := pending.push (x, a)
-  for (x, bi) in xs.zip bis do
-    if bi.isInstImplicit && !(← x.mvarId!.isAssigned) then
-      let some inst ← synthInstance? (← instantiateMVars (← inferType x))
-        | throwError "logic: internal error, no instance{indentExpr (← inferType x)}"
-      x.mvarId!.assign inst
-  for (x, a) in pending do
-    unless ← isDefEq (← inferType x) (← inferType a) do
-      throwError "logic: `{f}` doesn't apply: the argument{indentExpr a}\nhas type{indentExpr (← inferType a)}\nbut is expected to have type{indentExpr (← instantiateMVars (← inferType x))}"
-    x.mvarId!.assign a
-  instantiateMVars (mkAppN c xs)
 
-/-- The number of instance arguments of the claim statements of `Cleap.Bridge` (section
-`Claims`: `NonDet`, `Normalize`, `Semantics`, `Simulates`, `TermTyping`, `BranchTerm`), after the
-two types `α β`. Seven until step P6, which replaced `Agrees` and `Completes` by `Simulates`
-(doc/TASK-P6.md J1). -/
-def claimInsts : Nat := 6
+/-! ## Statements read by binder name (step B7, B7.5, Y6)
 
-/-- The position of the `k`-th explicit argument of a claim statement (after `α β` and the
-instances). -/
-def claimArg (k : Nat) : Nat := 2 + claimInsts + k
+A registered statement is read through **one checked decoder per family of statements**, by the
+binder names of the family's head, not by position. The expected names are a small versioned
+interface (`StatementFamily`, version `statementInterfaceVersion`): for each family its head and its
+roles, each role with the head constant of its expected type. The decoder checks the head (a family
+of the table, else refused: a name alone authorises no registration), finds each role among the
+head's binders by name (an inserted implicit argument moves positions and is harmless; a missing or
+renamed role is refused, naming it), checks each role's type, and returns the roles by name. A
+statement is then **rebuilt** from its roles (`rebuildStatement`) with the query's own instances and
+compared definitionally with the registered one. -/
+
+/-- The version of the interface of role names below. A change of a role's name or meaning bumps
+it, and the families' heads and the table change together. -/
+def statementInterfaceVersion : Nat := 1
+
+/-- A role of a statement: the binder name, and the head constant of its expected type (`none`:
+any type, e.g. a function). -/
+structure StatementRole where
+  name : Name
+  typeHead? : Option Name := none
+  deriving Inhabited
+
+/-- **A family of statements** (Y6): its head and the roles read from it, by binder name. -/
+structure StatementFamily where
+  head : Name
+  roles : Array StatementRole
+  deriving Inhabited
+
+/-- The claim families of `Cleap.Bridge` and their roles (interface version 1). -/
+def claimFamilies : List StatementFamily :=
+  let enc : StatementRole := ⟨`a, some `Cleap.Source.Ty⟩
+  let ctx : StatementRole := ⟨`S, some `KicsLean.TypingCtx⟩
+  let sch : StatementRole := ⟨`sch, some `KicsLean.ISchedule⟩
+  let e : StatementRole := ⟨`e, some `Cleap.Source.Tm⟩
+  let view : StatementRole := ⟨`view, none⟩
+  let prog : StatementRole := ⟨`P, none⟩
+  let list : StatementRole := ⟨`L, some `List⟩
+  -- The result type of the program, read for its registered encoding.
+  let res : StatementRole := ⟨`β, none⟩
+  [ ⟨`Cleap.Bridge.Covered, #[res, enc, ctx, sch, e, view, prog]⟩,
+    ⟨`Cleap.Bridge.CoveredOn, #[res, enc, ctx, sch, e, view, prog, list]⟩,
+    ⟨`Cleap.Bridge.CoveredNamed, #[res, enc, ctx, sch, e, view, prog, list]⟩,
+    ⟨`Cleap.Bridge.SourceSound, #[res, enc, ctx, e, view, prog]⟩,
+    ⟨`Cleap.Bridge.Correct, #[res, enc, ctx, sch, e, view, prog]⟩,
+    ⟨`Cleap.Bridge.ViewLaws, #[res, enc, ⟨`c, some `Cleap.Source.Ty⟩, ctx, prog, view,
+      ⟨`eSup, some `Cleap.Source.Tm⟩, ⟨`eRd, some `Cleap.Source.Tm⟩, ⟨`out, none⟩]⟩,
+    ⟨`Cleap.Bridge.Lossless, #[enc, ⟨`c, some `Cleap.Source.Ty⟩, ⟨`eSup, some `Cleap.Source.Tm⟩,
+      ⟨`eRd, some `Cleap.Source.Tm⟩, ⟨`out, none⟩]⟩,
+    ⟨`Cleap.Bridge.SourceLevelRaw, #[res, enc, e, ⟨`enc, none⟩, prog]⟩ ]
+
+/-- The family of a head, if it is one of the table's. -/
+def familyOf? (fams : List StatementFamily) (head : Name) : Option StatementFamily :=
+  fams.find? (·.head == head)
+
+/-- The roles of a decoded statement, by name. -/
+abbrev Roles := Std.HashMap Name Expr
+
+/-- The role `r` of a decoded statement. -/
+def Roles.get! (rs : Roles) (r : Name) : Expr := (Std.HashMap.get? rs r).getD default
+
+/-- The binder names (macro scopes erased) and infos of a head's type. -/
+def headBinders (head : Name) : MetaM (Array (Name × BinderInfo)) := do
+  let ci ← getConstInfo head
+  forallTelescopeReducing ci.type fun xs _ => xs.mapM fun x => do
+    return ((← x.fvarId!.getUserName).eraseMacroScopes, ← x.fvarId!.getBinderInfo)
+
+/-- **The decoder** (Y6): reads `ty` as a statement of the family `fam`. Refuses another head, an
+application with missing arguments, a role that is not a binder of the head (renamed or removed:
+named in the message), and a role of an unexpected type. -/
+def decodeStatement (fam : StatementFamily) (ty : Expr) : MetaM Roles := do
+  let ty := ty.consumeMData
+  unless ty.getAppFn.isConstOf fam.head do
+    throwError "logic: the statement{indentExpr ty}
+is not of the family `{fam.head}` (statement interface version {statementInterfaceVersion}); a statement is read only by its head, never by its binder names alone (Y6 of doc/TASK-B7.md)"
+  let bs ← headBinders fam.head
+  let args := ty.getAppArgs
+  unless args.size == bs.size do
+    throwError "logic: the statement{indentExpr ty}
+applies `{fam.head}` to {args.size} arguments, not {bs.size}"
+  let headTy ← inferType ty.getAppFn
+  let mut out : Roles := {}
+  for r in fam.roles do
+    let some i := bs.findIdx? (·.1 == r.name)
+      | throwError "logic: `{fam.head}` has no binder named `{r.name}`, a role of the statement interface (version {statementInterfaceVersion}, roles {", ".intercalate (fam.roles.toList.map (·.name.toString))}): the role was renamed or removed, so the statement is not read (Y6 of doc/TASK-B7.md)"
+    if let some h := r.typeHead? then
+      let bty ← instantiateForall headTy (args.extract 0 i) >>= fun t => do
+        match (← whnf t) with
+        | .forallE _ d _ _ => pure d
+        | _ => throwError "logic: internal error, `{fam.head}`'s binder `{r.name}` is not a binder"
+      unless bty.getAppFn.isConstOf h || (← whnfR bty).getAppFn.isConstOf h do
+        throwError "logic: the role `{r.name}` of `{fam.head}` has type{indentExpr bty}
+not a `{h}` (statement interface version {statementInterfaceVersion})"
+    out := out.insert r.name args[i]!
+  return out
+
+/-- Decodes `ty` by whichever family of `fams` its head names, or `none` if it names none. -/
+def decodeAny? (fams : List StatementFamily) (ty : Expr) : MetaM (Option (StatementFamily × Roles)) := do
+  let ty := ty.consumeMData
+  let some h := ty.getAppFn.constName? | return none
+  let some fam := familyOf? fams h | return none
+  return some (fam, ← decodeStatement fam ty)
+
+/-- **Rebuilds a statement** of the family `fam` from its roles, by binder name (Y6): every role is
+placed at its binder; implicit arguments are determined by unification, instance arguments by
+`insts` (checked instances, matched by type) or synthesis. -/
+def rebuildStatement (fam : StatementFamily) (roles : List (Name × Expr))
+    (insts : Array Expr := #[]) : MetaM Expr := do
+  let c ← mkConstWithFreshMVarLevels fam.head
+  let bs ← headBinders fam.head
+  let (xs, bis, _) ← forallMetaTelescopeReducing (← inferType c)
+  for (n, v) in roles do
+    let some i := bs.findIdx? (·.1 == n)
+      | throwError "logic: `{fam.head}` has no binder named `{n}` (statement interface version {statementInterfaceVersion})"
+    unless ← isDefEq (← inferType xs[i]!) (← inferType v) do
+      throwError "logic: the role `{n}` of `{fam.head}` doesn't take{indentExpr v}"
+    xs[i]!.mvarId!.assign v
+  for i in [0:xs.size] do
+    let m := xs[i]!.mvarId!
+    if bis[i]!.isInstImplicit && !(← m.isAssigned) then
+      let t ← instantiateMVars (← m.getType)
+      let mut done := false
+      for inst in insts do
+        if !done && (← isDefEq (← inferType inst) t) then m.assign inst; done := true
+      unless done do
+        let some inst ← synthInstance? t
+          | throwError "logic: no instance{indentExpr t}
+to rebuild a statement of `{fam.head}`"
+        m.assign inst
+  let e ← instantiateMVars (mkAppN c xs)
+  if e.hasExprMVar then
+    throwError "logic: a statement of `{fam.head}` is not determined by its roles{indentExpr e}"
+  return e
+
+/-- The family of a head of the claim table. -/
+def claimFamily (head : Name) : StatementFamily := (familyOf? claimFamilies head).get!
 
 /-- The key of the registered laws of a supplied view of `q` (step B4, Z7). -/
 def viewKey (q : Name) : Name := q ++ `viewLaws
@@ -813,23 +921,17 @@ def viewKey (q : Name) : Name := q ++ `viewLaws
 /-- The key of the registered converse of a supplied view of `q` (step B4, Z7). -/
 def losslessKey (q : Name) : Name := q ++ `viewLossless
 
-/-- The arguments `(S, P, view, eSup, eRd, out)` of a `Cleap.Bridge.ViewLaws` statement. -/
-def viewLawsArgs? (ty : Expr) : Option (Expr × Expr × Expr × Expr × Expr × Expr) :=
-  let ty := ty.consumeMData
-  -- α β [instances] a c [Faithful β a] S P view eSup eRd out
-  if ty.isAppOfArity `Cleap.Bridge.ViewLaws (claimArg 9) then
-    let a := ty.getAppArgs
-    some (a[claimArg 3]!, a[claimArg 4]!, a[claimArg 5]!, a[claimArg 6]!, a[claimArg 7]!,
-      a[claimArg 8]!)
-  else none
+/-- The roles `(S, P, view, eSup, eRd, out)` of a `Cleap.Bridge.ViewLaws` statement, by name. -/
+def viewLawsArgs? (ty : Expr) : MetaM (Option (Expr × Expr × Expr × Expr × Expr × Expr)) := do
+  unless ty.consumeMData.isAppOf `Cleap.Bridge.ViewLaws do return none
+  let r ← decodeStatement (claimFamily `Cleap.Bridge.ViewLaws) ty
+  return some (r.get! `S, r.get! `P, r.get! `view, r.get! `eSup, r.get! `eRd, r.get! `out)
 
-/-- The arguments `(eSup, eRd, out)` of a `Cleap.Bridge.Lossless` statement. -/
-def losslessArgs? (ty : Expr) : Option (Expr × Expr × Expr) :=
-  let ty := ty.consumeMData
-  if ty.isAppOfArity `Cleap.Bridge.Lossless 5 then
-    let a := ty.getAppArgs
-    some (a[2]!, a[3]!, a[4]!)
-  else none
+/-- The roles `(eSup, eRd, out)` of a `Cleap.Bridge.Lossless` statement, by name. -/
+def losslessArgs? (ty : Expr) : MetaM (Option (Expr × Expr × Expr)) := do
+  unless ty.consumeMData.isAppOf `Cleap.Bridge.Lossless do return none
+  let r ← decodeStatement (claimFamily `Cleap.Bridge.Lossless) ty
+  return some (r.get! `eSup, r.get! `eRd, r.get! `out)
 
 /-- Whether a list expression is empty, as far as `whnf` can tell. -/
 def isEmptyListE (L : Expr) : MetaM Bool := do
@@ -856,7 +958,7 @@ def viewFactStatement? (thm q : Name) (P ty : Expr) : MetaM (Option (Name × Str
   let some h := heads.find? ty.isAppOf | return none
   let some laws := slotFind (← getEnv) (viewKey q)
     | throwError "logic: `{thm}` is a fact of a supplied view, but `{q}` has no registered laws of a supplied view (register `ViewLaws` first, `@[logic_view {q}]`)"
-  let some (_, _, view, eSup, eRd, out) := viewLawsArgs? (← thmType laws)
+  let some (_, _, view, eSup, eRd, out) ← viewLawsArgs? (← thmType laws)
     | throwError "logic: internal error, `{laws}` does not state `ViewLaws`"
   let ctx := Lean.mkConst (q ++ `ctx)
   let args := ty.getAppArgs
@@ -884,7 +986,7 @@ projection is refused while any of them is registered. -/
 def checkLawsReplacement (thm q : Name) (view eSup out : Expr) : MetaM Unit := do
   let env ← getEnv
   let some old := slotFind env (viewKey q) | return
-  let some (_, _, view', eSup', _, out') := viewLawsArgs? (← thmType old)
+  let some (_, _, view', eSup', _, out') ← viewLawsArgs? (← thmType old)
     | throwError "logic: internal error, `{old}` does not state `ViewLaws`"
   if (← isDefEq view view') && (← isDefEq eSup eSup') && (← isDefEq out out') then return
   let mut deps : Array Name := #[]
@@ -892,9 +994,8 @@ def checkLawsReplacement (thm q : Name) (view eSup out : Expr) : MetaM Unit := d
     if let some t := slotFind env key then deps := deps.push t
   for k in coveredKeys env q ++ soundKeys env q do
     if let some t := slotFind env k then
-      let args := (← thmType t).getAppArgs
-      let e := if (q ++ `covered).isPrefixOf k then args[claimArg 3]! else args[claimArg 2]!
-      if ← isDefEq e eSup' then deps := deps.push t
+      let some (_, r) ← decodeAny? claimFamilies (← thmType t) | continue
+      if ← isDefEq (r.get! `e) eSup' then deps := deps.push t
   unless deps.isEmpty do
     throwError "logic: `{thm}` replaces the laws `{old}` with another view, supplied specification or projection, but {", ".intercalate (deps.toList.map fun t => s!"`{t}`")} were checked against `{old}` and would no longer be about the registered laws; a replacement keeps the view, the supplied specification and the projection while these are registered (Y6 of doc/TASK-B5.md)"
 
@@ -906,7 +1007,7 @@ def registerView (thm q : Name) (replaces? : Option Name := none) : MetaM Unit :
   let ty ← thmType thm
   let some P ← programOf q
     | throwError "logic: `{q}` has parameters, so it has no program to state the laws of a view of"
-  if let some (S, P', _, _, eRd, _) := viewLawsArgs? ty then
+  if let some (S, P', _, _, eRd, _) ← viewLawsArgs? ty then
     let ctx ← requireCtx "the laws of a view" q
     unless ← isDefEq S (mkConst ctx) do
       throwError "logic: `{thm}` states the laws of a view in another typing context than `{ctx}`"
@@ -918,13 +1019,14 @@ def registerView (thm q : Name) (replaces? : Option Name := none) : MetaM Unit :
     -- The whole statement, rebuilt with the query's own instances and its checked encoding
     -- (Codex on PR 146): only the view, the supplied specification and the projection come from
     -- the theorem, so projection is about the registered encoding.
-    let some (_, _, view, eSup, _, out) := viewLawsArgs? ty | unreachable!
-    let β ← instantiateMVars (ty.getAppArgs[1]!)
+    let some (_, _, view, eSup, _, out) ← viewLawsArgs? ty | unreachable!
+    let β ← instantiateMVars ((← decodeStatement (claimFamily `Cleap.Bridge.ViewLaws) ty).get! `β)
     let (inst, a) ← faithfulOf β
-    let args : Array (Option Expr) :=
-      Array.replicate (claimArg 0) none ++ #[some a, none, some inst,
-        some (mkConst ctx), some P, some view, some eSup, some er, some out]
-    let expected ← try mkAppOptM `Cleap.Bridge.ViewLaws args catch e =>
+    let expected ← try
+        rebuildStatement (claimFamily `Cleap.Bridge.ViewLaws)
+          [(`a, a), (`S, mkConst ctx), (`P, P), (`view, view), (`eSup, eSup), (`eRd, er),
+            (`out, out)] #[inst]
+      catch e =>
       throwError "logic: the laws of a view cannot be stated for `{q}` with its own instances: {e.toMessageData}"
     unless ← isDefEq ty expected do
       throwError "logic: `{thm}` states the laws of a view with other instances or another encoding than `{q}`'s program and its registered encoding; expected{indentExpr expected}"
@@ -932,10 +1034,10 @@ def registerView (thm q : Name) (replaces? : Option Name := none) : MetaM Unit :
     claimSlot q "view laws" (viewKey q) thm replaces?
     modifyEnv fun env => capabilityExt.addEntry env (viewKey q, thm)
     return
-  if let some (eSup, eRd, out) := losslessArgs? ty then
+  if let some (eSup, eRd, out) ← losslessArgs? ty then
     let some laws := slotFind (← getEnv) (viewKey q)
       | throwError "logic: `{thm}` is a converse, but `{q}` has no registered laws of a supplied view to be the converse of (register `ViewLaws` first)"
-    let some (_, _, _, eSup', eRd', out') := viewLawsArgs? (← thmType laws)
+    let some (_, _, _, eSup', eRd', out') ← viewLawsArgs? (← thmType laws)
       | throwError "logic: internal error, `{laws}` does not state `ViewLaws`"
     unless (← isDefEq eSup eSup') && (← isDefEq eRd eRd') && (← isDefEq out out') do
       throwError "logic: `{thm}` is the converse for another specification, reader's term or projection than `{laws}`'s"
@@ -954,6 +1056,109 @@ def registerView (thm q : Name) (replaces? : Option Name := none) : MetaM Unit :
     return
   throwError "logic: `{thm}` states neither the laws of a view (`Cleap.Bridge.ViewLaws`) nor a converse (`Cleap.Bridge.Lossless`) (Z6, Z7 of doc/TASK-B4.md), nor a fact of a supplied view (`Cleap.Bridge.ViewDefined`, `ViewPartialAt`, `SpecInhabited`, `SpecPositives`, `SpecEmpty`, `LossAt`; Y2, Y4 of doc/TASK-B5.md)"
 
+/-! ## Ownership where a query selects its runtime instances (step B7, B7.6, Y7)
+
+When a claim about `q` is generated or registered, the instances its statements select for `q`'s
+result type (the six claim instances: `NonDet`, `Normalize`, `Semantics`, `Simulates`, `TermTyping`,
+`BranchTerm`) are **recorded** (`selectedInstExt`), with every constant they are built from, so
+transported instances are looked through. Two checks follow:
+
+* **the probe**: the bound proof `q.bbranching`, which the coverage route consumes, must state its
+  bound for the same probe, the `BranchTerm` instance the search uses (the same declarations);
+* **the owner**: a constant of an owned lift (`T.L.…` for a type of `liftOwners`) among the selected
+  declarations must come from one of the owner's modules.
+
+A local experiment (an instance declared in a test, a bound proved under another probe) is allowed
+until it enters a public claim: only generation and registration of a claim check. -/
+
+/-- The declarations each query's claim instances were built from (Y7), as last selected. -/
+initialize selectedInstExt : MapExt (Array Name) ← registerMapExt `Cleap.Meta.selectedInstExt
+
+/-- The six claim instances for the result type `α` of `q`'s program, with the value type. -/
+def claimInstances (α : Expr) : MetaM (Array (Name × Expr)) := do
+  let β ← mkFreshExprMVar (mkSort levelOne)
+  let get (c : Name) (args : Array Expr) : MetaM (Name × Expr) := do
+    -- The class applied to its explicit arguments, its own instance parameters synthesized.
+    let arity ← forallTelescopeReducing (← inferType (← mkConstWithFreshMVarLevels c))
+      fun xs _ => pure xs.size
+    let t ← mkAppOptM c (args.map some ++ Array.replicate (arity - args.size) none)
+    let some i ← synthInstance? t
+      | throwError "logic: no instance{indentExpr (← instantiateMVars t)}\nfor the claims of a query whose result type is{indentExpr α}"
+    return (c, ← instantiateMVars i)
+  let sem ← get ``KicsLean.Semantics #[α, β]
+  let β ← instantiateMVars β
+  return #[← get ``KicsLean.NonDet #[α], ← get ``KicsLean.Normalize #[α], sem,
+    ← get ``KicsLean.Simulates #[α, β], ← get ``KicsLean.TermTyping #[α, β],
+    ← get ``KicsLean.BranchTerm #[α, β]]
+
+/-- **Y7's check** for `q`: records the selected declarations and checks the bound proof's probe and
+the owner of the head lift. Returns the selected declarations. A query with parameters is skipped
+(it has no single program). -/
+def checkSelectedInstances (q : Name) : MetaM (Array Name) := do
+  let some P ← programOf q | return #[]
+  let α ← forallTelescopeReducing (← inferType P) fun _ r => whnfR r
+  let insts ← claimInstances α
+  let mut selected : Array Name := #[]
+  for (c, i) in insts do
+    for n in ← instanceConsts s!"`{c}` instance" i do
+      unless selected.contains n do selected := selected.push n
+  -- Through transported instances: the declarations of the head lift that the selected ones are
+  -- built from (an instance by `Transport.simulates T.L.refIso …` brings `T.L.refIso`, …).
+  let env ← getEnv
+  if let some head := α.getAppFn.constName? then
+    let mut work := selected.filter (head.isPrefixOf ·)
+    while !work.isEmpty do
+      let n := work.back!
+      work := work.pop
+      if let some v := (env.find? n).bind (·.value?) then
+        for c in v.getUsedConstants do
+          if head.isPrefixOf c && !selected.contains c then
+            selected := selected.push c
+            work := work.push c
+  -- The probe of the bound proof (O7): the `BranchTerm` instance of `q.bbranching`'s statement.
+  if let some ci := env.find? (q ++ `bbranching) then
+    -- Not reducing: `BBranching` itself unfolds to a universal statement.
+    let body ← forallTelescope ci.type fun _ b => instantiateMVars b
+    unless body.consumeMData.isAppOf ``KicsLean.BBranching do
+      throwError "logic: `{q ++ `bbranching}` does not state a branching bound (`KicsLean.BBranching`) of every run of `{q}`{indentExpr body}"
+    let body := body.consumeMData
+    do
+      let some (_, searchProbe) := insts.find? (·.1 == ``KicsLean.BranchTerm) | unreachable!
+      let mut boundProbe? : Option Expr := none
+      for a in body.getAppArgs do
+        if (← instantiateMVars (← inferType a)).isAppOf ``KicsLean.BranchTerm then boundProbe? := some a
+      if let some boundProbe := boundProbe? then
+        let sc ← instanceConsts "search's probe" searchProbe
+        let bc ← instanceConsts "bound proof's probe" boundProbe
+        unless bc.all sc.contains && sc.all bc.contains do
+          throwError "logic: the bound proof `{q ++ `bbranching}` is stated for the probe{indentExpr boundProbe}\nbut the search of `{q}`'s claims uses the probe{indentExpr searchProbe}\nso the bound is not about the search (Y7 of doc/TASK-B7.md)"
+  -- The owner of the head lift, through transported instances: each selected instance of an owned
+  -- lift is the owner's, and so is every declaration of the lift it is built from.
+  for o in liftOwners do
+    let L := liftedTypeName o.type
+    if α.getAppFn.isConstOf L then
+      for (c, i) in insts do
+        if let some h := i.getAppFn.constName? then
+          let m? := moduleOf? env h
+          unless m?.any o.modules.contains do
+            throwError "logic: the claims of `{q}` select the `{c}` instance `{h}` of the owned lift `{L}` from {match m? with | some m => m!"the module `{m}`" | none => m!"this module"}, outside its owner's modules ({o.modules}); a local experiment may declare it, a claim may not use it (Y7 of doc/TASK-B7.md)"
+    for n in selected do
+      if L.isPrefixOf n && n != L then
+        match moduleOf? env n with
+        | some m =>
+          unless o.modules.contains m do
+            throwError "logic: the claims of `{q}` select `{n}`, a declaration of the owned lift `{L}`, from the module `{m}`, outside its owner's modules ({o.modules}); import the owner `{o.publicModule}` instead (Y7 of doc/TASK-B7.md)"
+        | none =>
+          throwError "logic: the claims of `{q}` select `{n}`, a declaration of the owned lift `{L}`, declared in this module, outside its owner's modules ({o.modules}); a local experiment may use it, a claim may not (Y7 of doc/TASK-B7.md)"
+  modifyEnv fun env => selectedInstExt.addEntry env (q, selected)
+  return selected
+
+/-- `#logic_instances q`: Y7's check, run alone; prints the selected declarations. -/
+elab "#logic_instances " id:ident : command => liftTermElabM do
+  let q := (← realizeGlobalConstNoOverloadWithInfo (mkIdentFrom id (id.getId ++ `L))).getPrefix
+  let sel ← checkSelectedInstances q
+  logInfo m!"{q}: the claim instances select {sel.size} declarations; the bound proof's probe is the search's; no owned lift outside its owner"
+
 /-- **Registers coverage or source soundness** (N2–N4 of doc/TASK-B3.md; Z2, Z4, Z7 of
 doc/TASK-B4.md): checks `thm` against the statement of `q`, reads its specification and scope, and
 records them with the evidence. A supplied specification needs the registered laws of its view,
@@ -968,22 +1173,22 @@ def registerSpecClaim (thm q : Name) (c : Capability) (replaces? : Option Name :
     throwError "logic: the capability `{c.name}` needs `{needed}` (import the bridge)"
   -- The context is the generated one; neither claim needs a typing proof of its own.
   let ctx ← requireCtx s!"`{c.name}`" q
+  -- Step B7 (Y7): the instances the claim selects, recorded and checked.
+  discard <| checkSelectedInstances q
   let ty ← thmType thm
-  -- form: 0 every observation, 1 a named list, 2 named positives; sound: 0.
-  let (form, scopeList?, args) ← if c == .covered then
-      if ty.isAppOfArity `Cleap.Bridge.Covered (claimArg 6) then pure (0, none, ty.getAppArgs)
-      else if ty.isAppOfArity `Cleap.Bridge.CoveredOn (claimArg 7) then
-        pure (1, some ty.getAppArgs[claimArg 6]!, ty.getAppArgs.pop)
-      else if ty.isAppOfArity `Cleap.Bridge.CoveredNamed (claimArg 7) then
-        pure (2, some ty.getAppArgs[claimArg 6]!, ty.getAppArgs.pop)
-      else throwError (notCoverageMsg thm q)
-    else if ty.isAppOfArity `Cleap.Bridge.SourceSound (claimArg 5) then pure (0, none, ty.getAppArgs)
-    else throwError "logic: `{thm}` does not state source soundness of `{q}` (`Cleap.Bridge.SourceSound`: every candidate of every round of every schedule represents only observations of the specification, Z2 of doc/TASK-B4.md)"
-  -- covered args: α β [instances] a S sch e view P; sound: α β [instances] a S e view P.
-  let a := args[claimArg 0]!
-  let o := if c == .covered then 1 else 0
-  let (S, e, view, P') :=
-    (args[claimArg 1]!, args[claimArg 2 + o]!, args[claimArg 3 + o]!, args[claimArg 4 + o]!)
+  -- form: 0 every observation, 1 a named list, 2 named positives; sound: 0. Read by binder name
+  -- (step B7, Y6): only a family of the table is read; a statement with the expected names and
+  -- another head is not.
+  let heads := if c == .covered then
+      [(`Cleap.Bridge.Covered, 0), (`Cleap.Bridge.CoveredOn, 1), (`Cleap.Bridge.CoveredNamed, 2)]
+    else [(`Cleap.Bridge.SourceSound, 0)]
+  let some (head, form) := heads.find? (ty.getAppFn.isConstOf ·.1)
+    | if c == .covered then throwError (notCoverageMsg thm q)
+      else throwError "logic: `{thm}` does not state source soundness of `{q}` (`Cleap.Bridge.SourceSound`: every candidate of every round of every schedule represents only observations of the specification, Z2 of doc/TASK-B4.md)"
+  let roles ← decodeStatement (claimFamily head) ty
+  let scopeList? : Option Expr := if form == 0 then none else some (roles.get! `L)
+  let (a, β, S, e, view, P') :=
+    (roles.get! `a, roles.get! `β, roles.get! `S, roles.get! `e, roles.get! `view, roles.get! `P)
   unless ← isDefEq S (mkConst ctx) do
     throwError "logic: `{thm}` states `{c.name}` in another typing context than `{ctx}`"
   unless ← isDefEq P' P do
@@ -991,9 +1196,9 @@ def registerSpecClaim (thm q : Name) (c : Capability) (replaces? : Option Name :
   -- Step B6 (Y7): coverage at any named schedule, each schedule its own slot; the stated schedule is
   -- the one readers use when no schedule is asked for.
   let sched ← if c == .covered then
-      match args[claimArg 2]!.consumeMData.constName? with
+      match (roles.get! `sch).consumeMData.constName? with
       | some n => pure n
-      | none => throwError "logic: `{thm}` states coverage at an unnamed schedule{indentExpr args[claimArg 2]!}\ncoverage is registered at a schedule declared by name, which keys its slot (Y7 of doc/TASK-B6.md)"
+      | none => throwError "logic: `{thm}` states coverage at an unnamed schedule{indentExpr (roles.get! `sch)}\ncoverage is registered at a schedule declared by name, which keys its slot (Y7 of doc/TASK-B6.md)"
     else pure .anonymous
   -- Z4: an empty list promises nothing, and is refused.
   if let some L := scopeList? then
@@ -1001,11 +1206,11 @@ def registerSpecClaim (thm q : Name) (c : Capability) (replaces? : Option Name :
       throwError "logic: `{thm}` names no observation: an empty list promises nothing, so it is refused (Z4 of doc/TASK-B4.md)"
   -- The whole statement, rebuilt with the query's own instances (Codex on PR 134): only the
   -- specification, its view and the list of observations come from the theorem.
-  let expected ← match c, form, scopeList? with
-    | .covered, 0, _ => mkAppM `Cleap.Bridge.Covered #[mkConst ctx, mkConst sched, e, view, P]
-    | .covered, 1, some L => mkAppM `Cleap.Bridge.CoveredOn #[mkConst ctx, mkConst sched, e, view, P, L]
-    | .covered, _, some L => mkAppM `Cleap.Bridge.CoveredNamed #[mkConst ctx, mkConst sched, e, view, P, L]
-    | _, _, _ => mkAppM `Cleap.Bridge.SourceSound #[mkConst ctx, e, view, P]
+  -- Rebuilt by binder name from the roles (Y6), the rest by unification and synthesis.
+  let expected ← rebuildStatement (claimFamily head)
+    ([(`S, Lean.mkConst ctx), (`e, e), (`view, view), (`P, P)] ++
+      (if c == .covered then [(`sch, Lean.mkConst sched)] else []) ++
+      (match scopeList? with | some L => [(`L, L)] | none => []))
   unless ← isDefEq ty expected do
     throwError "logic: `{thm}` states `{c.name}` with other instances than `{q}`'s program uses; expected{indentExpr expected}"
   -- The specification (N4): the reader's term and the registered encoding, else supplied for an
@@ -1016,7 +1221,6 @@ def registerSpecClaim (thm q : Name) (c : Capability) (replaces? : Option Name :
   let scalar? : Option (Array Name) ← match reader with
     | .ok (er, choices) =>
       (do
-        let β := args[1]!
         let (inst, a') ← faithfulOf β
         if (← isDefEq a a') && (← isDefEq e er) &&
             (← isDefEq view (← mkAppOptM `Cleap.Bridge.scalarView #[β, a', inst])) then
@@ -1047,13 +1251,13 @@ def registerSpecClaim (thm q : Name) (c : Capability) (replaces? : Option Name :
   if supplied then
     let some l := slotFind env (viewKey q)
       | throwError "logic: `{thm}` states `{c.name}` of a supplied specification, and `{q}` has no registered laws of its view (`@[logic_view {q}]` on a `Cleap.Bridge.ViewLaws` theorem: projection, anchoring and correspondence, Z6 and Z7 of doc/TASK-B4.md)"
-    let some (_, _, view', eSup', _, _) := viewLawsArgs? (← thmType l)
+    let some (_, _, view', eSup', _, _) ← viewLawsArgs? (← thmType l)
       | throwError "logic: internal error, `{l}` does not state `ViewLaws`"
     unless (← isDefEq view view') && (← isDefEq e eSup') do
       throwError "logic: `{thm}` states `{c.name}` of another specification or view than the registered laws `{l}` are about"
     laws := l
     -- The checked encoding the laws' projection is about is evidence too (R4; Codex on PR 146).
-    let (inst, _) ← faithfulOf args[1]!
+    let (inst, _) ← faithfulOf β
     for n in ← instanceConsts "faithful encoding's instance" inst do
       unless lawsEv.contains n do lawsEv := lawsEv.push n
   let scope ← match form, scopeList? with
@@ -1093,10 +1297,10 @@ def checkViewDeps (q : Name) : MetaM Unit := do
   let env ← getEnv
   let some laws := slotFind env (viewKey q) | return
   let some P ← programOf q | return
-  let some (_, _, view, eSup, eRd, out) := viewLawsArgs? (← thmType laws)
+  let some (_, _, view, eSup, eRd, out) ← viewLawsArgs? (← thmType laws)
     | throwError "logic: internal error, `{laws}` does not state `ViewLaws`"
   if let some t := slotFind env (losslessKey q) then
-    let some (e1, e2, o) := losslessArgs? (← thmType t) | staleFact t laws q
+    let some (e1, e2, o) ← losslessArgs? (← thmType t) | staleFact t laws q
     unless (← isDefEq e1 eSup) && (← isDefEq e2 eRd) && (← isDefEq o out) do staleFact t laws q
   for key in [domainKey q, specFactKey q, lossKey q] do
     if let some t := slotFind env key then
@@ -1105,10 +1309,8 @@ def checkViewDeps (q : Name) : MetaM Unit := do
       unless ← isDefEq ty expected do staleFact t laws q
   for k in coveredKeys env q ++ soundKeys env q do
     if let some t := slotFind env k then
-      let args := (← thmType t).getAppArgs
-      unless args.size < claimArg 5 do
-        let (e, v) := if (q ++ `covered).isPrefixOf k then (args[claimArg 3]!, args[claimArg 4]!)
-          else (args[claimArg 2]!, args[claimArg 3]!)
+      if let some (_, r) ← decodeAny? claimFamilies (← thmType t) then
+        let (e, v) := (r.get! `e, r.get! `view)
         -- A claim of the reader's term doesn't depend on the laws.
         unless ← isDefEq e eRd do
           unless (← isDefEq e eSup) && (← isDefEq v view) do staleFact t laws q
@@ -1400,9 +1602,9 @@ def pairedOf (q : Name) : MetaM (Option (Name × Expr × Expr)) := do
   let some thm := slotFind (← getEnv) (Capability.paired.key q) | return none
   let ty ← whnfR (← instantiateMVars (← inferType (mkConst thm)))
   let ty := ty.consumeMData
-  unless ty.isAppOfArity `Cleap.Bridge.SourceLevelRaw 7 do return some (thm, ty, ty)
-  let args := ty.getAppArgs
-  return some (thm, args[4]!, args[5]!)
+  unless ty.isAppOf `Cleap.Bridge.SourceLevelRaw do return some (thm, ty, ty)
+  let r ← decodeStatement (claimFamily `Cleap.Bridge.SourceLevelRaw) ty
+  return some (thm, r.get! `e, r.get! `enc)
 
 /-- The reading of `q` as the reports print it (R5 of doc/TASK-B1.md). -/
 def readingText (env : Environment) (q : Name) : String :=
@@ -1542,7 +1744,7 @@ def certifiedOutcome (q : Name) : MetaM Outcome := do
       | .generated t | .byHand t => pure t
       | .wrongStatement t => return .unsupported s!"no derivation: `{t}` is not the fixed typing statement (register a proof of `Certified` by hand)"
       | .absent why => return .unsupported s!"no derivation: no typing evidence ({why}); register a proof of `Certified` by hand"
-    let pf ← mkAppLate `Cleap.Bridge.Certified.of_good_typed #[mkConst goodThm, mkConst t]
+    let pf ← mkAppM `Cleap.Bridge.Certified.of_good_typed #[mkConst goodThm, mkConst t]
     unless ← isDefEq (← inferType pf) stmt do
       return .unsupported "goodness and typing do not give the statement"
     return .proved s!"Cleap.Bridge.Certified.of_good_typed ({goodThm}, {t}), derived" #[goodThm, t]
@@ -1648,19 +1850,24 @@ def assembleSpec (q ctx sched : Name) (P hc : Expr) (supplied : Bool) :
   let some ci := recordIn claimExt env cKey | return .error m!"internal error, `{cThm}` has no record"
   let some sr := recordIn registrationExt env (soundKey q supplied) | return .error m!"internal error, `{sThm}` has no record"
   let some cr := recordIn registrationExt env cKey | return .error m!"internal error, `{cThm}` has no record"
-  let sa := sr.statement.consumeMData.getAppArgs
-  let ca := cr.statement.consumeMData.getAppArgs
-  unless sa.size == claimArg 5 && ca.size == claimArg 6 do return .error "internal error, the stored statements are not `SourceSound` and `Covered`"
-  unless (← isDefEq sa[claimArg 0]! ca[claimArg 0]!) && (← isDefEq sa[claimArg 2]! ca[claimArg 3]!) do
-    return .error m!"the soundness `{sThm}` is of the specification{indentExpr sa[claimArg 2]!}\nand the coverage `{cThm}` of{indentExpr ca[claimArg 3]!}"
-  unless ← isDefEq sa[claimArg 3]! ca[claimArg 4]! do
-    return .error m!"the soundness `{sThm}` reads by the view{indentExpr sa[claimArg 3]!}\nand the coverage `{cThm}` by{indentExpr ca[claimArg 4]!}"
+  -- Step B7 (Y6): both stored statements read by binder name.
+  let some (sf, sa) ← decodeAny? claimFamilies sr.statement
+    | return .error "internal error, the stored statement of soundness is not of a claim family"
+  let some (cf, ca) ← decodeAny? claimFamilies cr.statement
+    | return .error "internal error, the stored statement of coverage is not of a claim family"
+  unless sf.head == `Cleap.Bridge.SourceSound && cf.head == `Cleap.Bridge.Covered do
+    return .error "internal error, the stored statements are not `SourceSound` and `Covered`"
+  unless (← isDefEq (sa.get! `a) (ca.get! `a)) && (← isDefEq (sa.get! `e) (ca.get! `e)) do
+    return .error m!"the soundness `{sThm}` is of the specification{indentExpr (sa.get! `e)}\nand the coverage `{cThm}` of{indentExpr (ca.get! `e)}"
+  unless ← isDefEq (sa.get! `view) (ca.get! `view) do
+    return .error m!"the soundness `{sThm}` reads by the view{indentExpr (sa.get! `view)}\nand the coverage `{cThm}` by{indentExpr (ca.get! `view)}"
   let pf ← try mkAppM `Cleap.Bridge.Correct.of_claims #[hc, Lean.mkConst sThm, Lean.mkConst cThm]
     catch e => return .error m!"internal error, the three claims don't apply: {e.toMessageData}"
-  let expected ← mkAppM `Cleap.Bridge.Correct #[Lean.mkConst ctx, Lean.mkConst sched, ca[claimArg 3]!, ca[claimArg 4]!, P]
+  let expected ← rebuildStatement (claimFamily `Cleap.Bridge.Correct)
+    [(`S, Lean.mkConst ctx), (`sch, Lean.mkConst sched), (`e, ca.get! `e), (`view, ca.get! `view), (`P, P)]
   unless ← isDefEq (← inferType pf) expected do
     return .error m!"internal error, the assembled proof doesn't state{indentExpr expected}"
-  return .ok (pf, expected, ci, ca[1]!)
+  return .ok (pf, expected, ci, ca.get! `β)
 
 /-- **Assembles correctness** of `q` at its stated schedule, or at `sch?`, as requested (Y6, Y7). -/
 def assembleCorrect (q : Name) (sch? : Option Name := none)
@@ -1673,7 +1880,7 @@ def assembleCorrect (q : Name) (sch? : Option Name := none)
   let ctx ← requireCtx "correctness" q
   let hc ← match slotFind env (Capability.certified.key q), ← certifiedOutcome q with
     | some thm, _ => pure (Lean.mkConst thm)
-    | none, .proved _ #[g, t] => mkAppLate `Cleap.Bridge.Certified.of_good_typed #[Lean.mkConst g, Lean.mkConst t]
+    | none, .proved _ #[g, t] => mkAppM `Cleap.Bridge.Certified.of_good_typed #[Lean.mkConst g, Lean.mkConst t]
     | none, o => fail m!"certification is {o.render}"
   let sched ← match sch? with
     | some s => pure s
@@ -1717,7 +1924,7 @@ def assembleCorrect (q : Name) (sch? : Option Name := none)
     | some hL, some hd, some g, some t =>
       let args := #[pf, Lean.mkConst ci.viewLaws, Lean.mkConst hL, Lean.mkConst hd, Lean.mkConst g,
         Lean.mkConst t]
-      let pfR ← try mkAppLate `Cleap.Bridge.Correct.toReader args
+      let pfR ← try mkAppM `Cleap.Bridge.Correct.toReader args
         catch e => fail m!"internal error, the transfers don't apply: {e.toMessageData}"
       return .ok pfR
     | _, _, _, _ => return .error lacks
@@ -1826,7 +2033,7 @@ output projection; empty for a query without a supplied view. -/
 def factsText (q : Name) : MetaM String := do
   let env ← getEnv
   let some laws := slotFind env (viewKey q) | return ""
-  let some (_, _, view, eSup, _, out) := viewLawsArgs? (← thmType laws) | return ""
+  let some (_, _, view, eSup, _, out) ← viewLawsArgs? (← thmType laws) | return ""
   let spec ← match slotFind env (specFactKey q) with
     | none => pure "unknown"
     | some t => do
@@ -1980,15 +2187,11 @@ where
     if let some m := v.constName? then return ← go fuel m
     return s!"not stated: `{n}` is not a reference schedule `KicsLean.refSchedule c`"
 
-/-- **The transitive counts of a claim's evidence** (step B5, O8; REVIEW-B4-V4 P3; step B6, Y8):
-generated dependencies, reusable proved dependencies and hand lemmas for the query. The registered
-theorem itself is the claim, not a dependency. A hand item is **for the query** or **reusable** as
-`@[logic_evidence]` states; otherwise estimated: for the query when its statement mentions a
-declaration of the query (`q.…`) or a hand definition of data (a definition that is neither
-generated nor in the library nor a predicate, such as a supplied specification or view), or when it
-is declared in the query's own module and has no parameter for a program or a source term;
-otherwise reusable (a universal lemma, an encoding's instance). -/
-def countsText (q thm : Name) (ci : ClaimInfo) : MetaM String := do
+/-- The hand items of a claim's record (the theorem itself excepted), split into those **for the
+query** and those **reusable**, by `@[logic_evidence]` where stated and otherwise by the estimate
+below; and whether every one is stated. A function-valued parameter does not make an item reusable
+(step B7, Y8): a view builder and its laws are reusable only when annotated so. -/
+def classifyHand (q thm : Name) (ci : ClaimInfo) : MetaM (Array Name × Array Name × Bool) := do
   let env ← getEnv
   -- A hand definition of data (not a predicate, which is reusable vocabulary such as `NatOnly`).
   let liftedTypes := (liftedTypeExt.getState env).toList.map (·.1 ++ `L)
@@ -2014,8 +2217,46 @@ def countsText (q thm : Name) (ci : ClaimInfo) : MetaM String := do
   let others := ci.byHand.filter (· != thm)
   let stated := others.filter fun n => (findIn evidenceScopeExt env n).isSome
   let hq := others.filter fun n => (findIn evidenceScopeExt env n).getD (estimate n)
-  let est := if stated.size == others.size then "" else " (estimated where no `@[logic_evidence]` states it)"
-  return s!"transitive: generated {ci.generated.size}, reusable {others.size - hq.size}, by hand for the query {hq.size}{est}"
+  return (hq, others.filter (!hq.contains ·), stated.size == others.size)
+
+/-- **The transitive counts of a claim's evidence** (step B5, O8; REVIEW-B4-V4 P3; step B6, Y8):
+generated dependencies, reusable proved dependencies and hand lemmas for the query. The registered
+theorem itself is the claim, not a dependency. A hand item is **for the query** or **reusable** as
+`@[logic_evidence]` states; otherwise estimated: for the query when its statement mentions a
+declaration of the query (`q.…`) or a hand definition of data (a definition that is neither
+generated nor in the library nor a predicate, such as a supplied specification or view), or when it
+is declared in the query's own module and has no parameter for a program or a source term;
+otherwise reusable (a universal lemma, an encoding's instance). -/
+def countsText (q thm : Name) (ci : ClaimInfo) : MetaM String := do
+  let (hq, reusable, allStated) ← classifyHand q thm ci
+  let est := if allStated then "" else " (estimated where no `@[logic_evidence]` states it)"
+  return s!"transitive: generated {ci.generated.size}, reusable {reusable.size}, by hand for the query {hq.size}{est}"
+
+/-- **Uses per query apart from unique library declarations** (step B7, Y8): for each query, its
+claims' hand items for the query and its uses of reusable ones; then the reusable declarations
+across all the queries, each counted once. -/
+elab "#logic_evidence_census " ids:ident* : command => liftTermElabM do
+  let env ← getEnv
+  let mut lines : Array String := #[]
+  let mut unique : Array Name := #[]
+  let mut estimated := false
+  for id in ids do
+    let q := (← realizeGlobalConstNoOverloadWithInfo (mkIdentFrom id (id.getId ++ `L))).getPrefix
+    let keys := #[Capability.certified.key q] ++ coveredKeys env q ++ soundKeys env q
+    let mut forQ : Array Name := #[]
+    let mut uses : Array Name := #[]
+    for k in keys do
+      let some t := slotFind env k | continue
+      let some ci := findIn claimExt env (recordKey k t) | continue
+      let (hq, ru, st) ← classifyHand q t ci
+      unless st do estimated := true
+      for n in hq do unless forQ.contains n do forQ := forQ.push n
+      for n in ru do unless uses.contains n do uses := uses.push n
+    for n in uses do unless unique.contains n do unique := unique.push n
+    lines := lines.push s!"{q}: by hand for the query {forQ.size}, uses of reusable items {uses.size}"
+  let est := if estimated then " (estimated where no `@[logic_evidence]` states it)" else ""
+  logInfo (("\n".intercalate lines.toList) ++
+    s!"\nreusable declarations, each counted once: {unique.size} {unique.toList}{est}")
 
 /-- The short summary of a specification claim (Z8): the schedule, the kind of specification and
 the scope's qualification. -/

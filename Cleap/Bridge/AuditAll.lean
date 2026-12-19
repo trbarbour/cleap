@@ -53,7 +53,7 @@ compiles through well-founded recursion, and are now proved by induction on a nu
 -/
 
 /--
-info: audit: 1189 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 1188 none, 1 propext + Quot.sound; 3157 generated proofs, structural, executable, profiles: 1018 none, 2139 propext + Quot.sound
+info: audit: 1189 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 1188 none, 1 propext + Quot.sound; 3164 generated proofs, structural, executable, profiles: 1018 none, 2146 propext + Quot.sound
 -/
 #guard_msgs in
 #audit_generated

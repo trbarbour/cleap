@@ -306,7 +306,7 @@ theorem t9 (v : N) : ¬ KicsLean.answers cyclic.ctx cyclic.R.run v := fun h =>
 -- the lift, so a pair result is typed here too (it was "not typed" while this module saw the lift
 -- alone); it is not conserving, and the reason is recorded.
 /--
-info: pairN: typed: pairN.typed; not conserving: the result type has no `Conserves` instance
+info: pairN: typed: pairN.typed; not conserving: pair result: typed source correspondence is available directly (`SourceLevel` against typed answers); the conversion from raw answers lacks conservation (no `Conserves` instance for a pair)
 -/
 #guard_msgs in #logic_typing pairN
 
@@ -385,7 +385,9 @@ theorem t11_product : ¬ Compatible SortCounterexample.Γx SortCounterexample.D 
 
 /-! ## Axioms -/
 
-/-- info: audit: 206 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 205 none, 1 propext + Quot.sound; 609 generated proofs, structural, executable, profiles: 202 none, 407 propext + Quot.sound -/
+/--
+info: audit: 206 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 205 none, 1 propext + Quot.sound; 612 generated proofs, structural, executable, profiles: 202 none, 410 propext + Quot.sound
+-/
 #guard_msgs in
 #audit_generated
 /-- info: 'Cleap.Tests.SortedAnswers.t1' does not depend on any axioms -/

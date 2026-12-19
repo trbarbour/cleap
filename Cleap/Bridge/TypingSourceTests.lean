@@ -122,7 +122,7 @@ REPORT-P5 F5), it is typed through the owner's table. It still doesn't conserve:
 @[logic] def hPairRes : Bit × Bit := (Bit.zero, Bit.one)
 
 /--
-info: hPairRes: typed: hPairRes.typed; not conserving: the result type has no `Conserves` instance
+info: hPairRes: typed: hPairRes.typed; not conserving: pair result: typed source correspondence is available directly (`SourceLevel` against typed answers); the conversion from raw answers lacks conservation (no `Conserves` instance for a pair)
 -/
 #guard_msgs in #logic_typing hPairRes
 
