@@ -2,6 +2,8 @@
 
 18 December 2026 · Drafted by Claude for Timothy Barbour · Follows `doc/REVIEW-P7-S8-V7-P6.md` (V7, P2 and P3, and item 4 of its order), `doc/reports/REPORT-V7.md` (F3, F4, F6, P2, P3), and `doc/DESIGN.md` D34, D38, L8, L15, Q25
 
+**Note of 18 December, after step E3 merged.** E3 has merged, so the modules this step imports are where they will stay: `Cleap/Bridge/CaseRec.lean`, and the recursion rules now in `Cleap/Bridge/PairRecRules.lean`. `doc/TASK-E4.md` and `doc/TASK-NEG1.md` now run beside this one; E4 classifies the modules this step adds.
+
 ## Goal and scope
 
 A recursion whose step allocates a choice or a variable is refused by name (step V7). Its lift takes a supply, each fuel level draws from its own position, and so no one finite set of roots supports the family at every fuel; REPORT-V7 F4 believes uniform support is false for it, by inspection. REPORT-V7 P2 proposes support indexed by fuel.

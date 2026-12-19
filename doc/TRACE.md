@@ -1628,3 +1628,37 @@ Complete (B7.1 to B7.6); `doc/reports/REPORT-B7.md`. No claim registered before 
 | B7.6: selected claim instances recorded; owner and probe checked; internal product core imported only by its owner | D42, L16 (Y7) | `checkSelectedInstances`, `#logic_instances` (`Capability.lean`); O7 `B7Owners.lean`; O8 `scripts/check-owner-imports.sh` (CO1, `doc/CHECKS.md`) |
 | B7.6: reusable evidence by annotation, counted once | D32 (Y8) | `@[logic_evidence reusable]`, `#logic_evidence_census` (`Capability.lean`); `B7Evidence.lean` |
 | B7.6: wording for a pair result and for the depth of the constructor check; one encoder for pairs | D39, D32 (Y9, Y10) | `Typing.lean`, `faithfulCheckDepth` (`Capability.lean`); O10 `PairSourceGen.lean`; `PairResultRun.lean`, `PairSource.lean` (migration equalities) |
+
+## 88. Design round after step E3, its review and `doc/NEGATION.md` (D43) → planned verification
+
+Step E3 is done; step B7 is under way; steps S9, P8, P9 and V8 are open and unchanged, each with a dated note about what E3 moved. This round keeps the architecture and the priority of the constrained-pair work. It brings D43 and the rewording of the third remark on negation, which PR 172 made in `doc/DESIGN.md`, into the design doc, so the two are identical again; D43 gains its rejected alternatives and requirements. It records step E3's boundary and its limits (D32), the audit's reach and the inventory that is planned for it (D29), and one owner for the lifted bits (D42). Sections 81 to 85 stay reserved for steps S9, P8, P9, V8 and B7; 86 and 87 are reserved for steps E4 and NEG1.
+
+Claims of the two documents that were run on Lean 4.25.0 before they entered the design:
+
+- **The laws of evidence pairs** (`doc/NEGATION.md`). With evidence at one valuation as two propositions that exclude each other: disjointness is preserved by conjunction, disjunction and strong negation; negation is an involution and both dualities hold by `rfl`; an undetermined goal leaves its excluded middle and its contradiction undetermined; soundness against a source proposition is preserved. No axiom. A refuted conjunction splits with a decision of one side. `¬ ∃ y, x = y + 1` is `x = 0`, and `∃ y, x ≠ y + 1` holds for every `x`.
+- **The rejected reading of a strong negation.** If the positive meaning of a negation were any proof of the refutation, negating twice gives positive evidence to an open predicate that has no rule (`swap_fails`, no axiom; `doc/TASK-NEG1.md`, L7).
+
+Confirmed by reading at `942cfbc`: the audit's import list is written by hand (`Cleap/Bridge/AuditAll.lean`); the record's notion of library is a list of path prefixes (`libraryRoots`), and the structural check's is another prefix (`Cleap/Meta/Audit.lean`); `KicsLean/OpenAnswer.lean` imports `KicsLean/ReferenceMilestone.lean`. Since step E3 the generator's module and step V5's client build in the drafting environment (134 jobs), which they did not before; the bridge's test tree still does not.
+
+| Decision or question | Requirements | Evidence today | Planned |
+| --- | --- | --- | --- |
+| D29 Omission from the audit | L13, L22 | One audit over a hand-written import list; 24 claims had never been audited (E3) | E4.3: an inventory by name from the build targets; fixtures apart |
+| D32 One inventory of modules | L15, L16, L22 | A ratchet for the generator's closure; a source-dependency script; two prefixes | E4.1, E4.2: categories and an import table; unclassified refused; the source's stronger rule kept |
+| D32 Two policies | L22 | One path list for the record; one prefix for the structural walk | E4.4: each reads the inventory with its own rule; the difference in visited declarations reported first |
+| D32 The runtime's numeral | L16 | `KicsLean.Tests` still in the closure (REPORT-E3 F8) | E4.5, after S9 and P8 |
+| D32 Names that match modules | L16 | Listed in REPORT-E3 F2 | Not planned yet: a change of its own, after the checks |
+| D43 The laws | L4, L15, L22 | A scratch file at one valuation (run here) | NEG1.1 to NEG1.3: over a typing context; soundness; three statements apart |
+| D43 Open and exact predicates | L4, L15 | The document's examples | NEG1.4: Fred undetermined, then refuted; `Even 3` by inversion |
+| D43 An empty search | L17, L22 | The reworded remark in the design | NEG1.5: emptiness shows a gap; it refutes with two stated premises |
+| D43 Units NEG2 to NEG6 | L12, L17 | Specified in `doc/NEGATION.md` | After the constrained-pair work |
+| Q27, Q24, Q25 | as section 80 | as section 80 | S9, P8, P9, V8, unchanged; B7 under way |
+
+### L23 applied to the decisions this round changes
+
+| Decision | Original assumption | What is known now | Outcome |
+| --- | --- | --- | --- |
+| The third remark on negation | "No answer" is knowable for finite search spaces; negation as failure is sound in the exhaustive case | An exhaustive search of an open predicate's rules can leave both polarities without evidence | **Revise** (PR 172): emptiness refutes only with a proved implication to a covered success; D43 added |
+| D29 the audit | One audit over the modules that have generated code | The list is by hand, and 24 generated claims were outside it until E3 | **Revise:** an inventory makes omission a failure |
+| D32 library | A list of path prefixes | A record changes when a lemma is refiled; two checks use two prefixes | **Revise:** one inventory, read by each policy with its own rule |
+| D32 the client boundary | A property to reach (step E3's brief) | Reached for two clients, as a comparison | **Retain**, with explicit expected types; no claim of independence from imports in general |
+| D42 the bits | Derived where needed | Two derivations couldn't be imported together | **Revise** (E3): one owner |
