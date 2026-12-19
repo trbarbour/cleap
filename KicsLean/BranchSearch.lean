@@ -14,7 +14,11 @@ already reachable, the map is unchanged, `preparePost_of_refsOK`). A post that `
 refuses, and a clash, are **refused**: the key goes in `refused` with its reason (`RefusalReason`: a clash, a dead field,
 or a wrong type, decided where the probe is refused; R9 of doc/TASK-B1.md), the node has no
 child, and the round can't be exhaustive.
-One self-contained round; no accumulation and no deduplication (D23).
+One self-contained round; no accumulation and no deduplication (D23). **One preparation per
+visited post** (step S11): `bvisit` evaluates `preparePost` once at a post and takes the child and
+the refusal from that one result; as a whole pair it is the children and the record of the probe
+(`bvisit_eq`, W1), so no theorem about the round changed its statement (`bbfs_succ_cons`,
+`bbfs_succ_nil`, W2).
 
 **The leaf check (K8).** At a value, the candidate's log is checked once: the exact store of
 step C1b is built afresh from the map and the references of the **canonized** log (`Branch.clog`,
@@ -207,17 +211,13 @@ def bvisit (t : α) (b : Branch) (r : BResult α) : List Branch × BResult α :=
     | .refused why => ([], ⟨r.answers, r.flags, ⟨g, why⟩ :: r.refused, r.nodes + 1⟩)
   | p => (bchildren S b p, brecord S b r p)
 
-/-- The visit before step S11 (U1): the children and the record of the probe, each preparing a
-post on its own. Kept until `bvisit_eq_ref` (W1) is proved. -/
-def bvisitRef (t : α) (b : Branch) (r : BResult α) : List Branch × BResult α :=
-  let p := BranchProbe.bprobe b t
-  (bchildren S b p, brecord S b r p)
-
-/-- **W1.** The visit that prepares a post once equals the reference visit, as a whole pair: the
-children in order, and the result with its answers, flags, refusals (each with its reason, in
-order) and node count. -/
-theorem bvisit_eq_ref (t : α) (b : Branch) (r : BResult α) : bvisit S t b r = bvisitRef S t b r := by
-  unfold bvisit bvisitRef
+/-- **W1** (step S11). The visit that prepares a post once is the visit before step S11, the
+children and the record of the probe, as a whole pair: the children in order, and the result with
+its answers, flags, refusals (each with its reason, in order) and node count. -/
+theorem bvisit_eq (t : α) (b : Branch) (r : BResult α) :
+    bvisit S t b r =
+      (bchildren S b (BranchProbe.bprobe b t), brecord S b r (BranchProbe.bprobe b t)) := by
+  unfold bvisit
   split
   · rename_i g a hp
     rw [hp]
@@ -225,11 +225,6 @@ theorem bvisit_eq_ref (t : α) (b : Branch) (r : BResult α) : bvisit S t b r = 
       simp only [bchildren, brecord, refusalOf, keyOf, h, Prep.reason?, Option.toList,
         List.map_nil, List.map_cons, List.nil_append, List.singleton_append]
   · rfl
-
-/-- **W1**, as used by the proofs: the visit is the children and the record of the probe. -/
-theorem bvisit_eq (t : α) (b : Branch) (r : BResult α) :
-    bvisit S t b r = (bchildren S b (BranchProbe.bprobe b t), brecord S b r (BranchProbe.bprobe b t)) :=
-  bvisit_eq_ref S t b r
 
 /-- **The search over branches**: `bfs`, node for node, over branches. -/
 def bbfs (t : α) : Nat → List Branch → List Branch → BResult α → BResult α
@@ -244,6 +239,25 @@ def bbfs (t : α) : Nat → List Branch → List Branch → BResult α → BResu
     | B :: front =>
       let (cs, r') := bvisit S t B r
       bbfs t b front cs.reverse r'
+
+/-- **W2** (step S11), one step of the round with a front: by `bvisit_eq`, the step the round took
+before step S11, the children of the probe queued behind and its record. Every round (`searchB`)
+and every search built from rounds (the staged and refining searches) is `bbfs` over these steps,
+so each is unchanged by rewriting with this and `bbfs_succ_nil`. -/
+theorem bbfs_succ_cons (t : α) (k : Nat) (b : Branch) (F B : List Branch) (r : BResult α) :
+    bbfs S t (k + 1) (b :: F) B r =
+      bbfs S t k F ((bchildren S b (BranchProbe.bprobe b t)).reverse ++ B)
+        (brecord S b r (BranchProbe.bprobe b t)) := by
+  simp only [bbfs, bvisit_eq]
+
+/-- **W2** (step S11), one step of the round with an empty front. -/
+theorem bbfs_succ_nil (t : α) (k : Nat) (B : List Branch) (r : BResult α) :
+    bbfs S t (k + 1) [] B r =
+      match B.reverse with
+      | [] => r
+      | b :: F => bbfs S t k F (bchildren S b (BranchProbe.bprobe b t)).reverse
+          (brecord S b r (BranchProbe.bprobe b t)) := by
+  simp only [bbfs, bvisit_eq]
 
 end Search
 
