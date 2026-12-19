@@ -53,13 +53,10 @@ def addStubs (exclude : NameSet) (only? : Option NameSet := none) : CoreM (Array
 environment. `stx` is the command, used when only mentioned names are stubbed. -/
 def withStubs {α : Type} (exclude : NameSet) (stx : Syntax) (x : CommandElabM α) :
     CommandElabM α := do
-  let env0 ← getEnv
   let only? := if cleap.stubOnlyMentioned.get (← getOptions) then some (identTails stx) else none
-  try
+  Atomic.restoringEnv do
     let _ ← liftCoreM (addStubs exclude only?)
     x
-  finally
-    setEnv env0
 
 /-- Resolves an identifier as logic code sees it: a logic definition's public name resolves to
 its skeleton (through a stub), any other name to its constant. -/

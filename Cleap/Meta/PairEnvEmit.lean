@@ -877,15 +877,10 @@ syntax (name := logicPairSource) "#logic_pair_source " ident : command
   for n in [q ++ `source, q ++ `sourceA] do
     if (← getEnv).contains n then
       throwError m!"#logic_pair_source: `{n}` already exists; nothing is added"
-  let env₀ ← getEnv
-  let msgs₀ := (← get).messages
-  try
+  -- All or none (doc/TASK-E8.md H1).
+  Cleap.Meta.Atomic.atomically do
     let msg ← Command.liftTermElabM (emit q)
     logInfo msg
-  catch e =>
-    setEnv env₀
-    modify fun st => { st with messages := msgs₀ }
-    throw e
 
 syntax (name := logicPairShape) "#logic_pair_shape " term : command
 

@@ -306,44 +306,19 @@ def emitTypedGroup (units : Array Name) : CommandElabM Unit := do
     for u in units do
       modifyEnv fun env => noTypedExt.addEntry env (u ++ `L, typingOffReason)
     return
-  let env0 ← getEnv
-  let msgs0 := (← get).messages
-  let hadErrors ← MonadLog.hasErrors
-  try
-    typedGroup units
-    if !hadErrors && (← MonadLog.hasErrors) then
-      throwError "the typing proof did not elaborate"
-  catch e =>
-    let msg ← (← addMessageContext e.toMessageData).toString
-    setEnv env0
-    modify fun st => { st with messages := msgs0 }
+  -- One unit of partial work (doc/TASK-E8.md H3): a failure is undone and recorded.
+  if let .error e ← Atomic.attempt .anonymous (typedGroup units)
+      (onError := fun _ => m!"the typing proof did not elaborate") then
+    let msg ← (← addMessageContext e).toString
     for u in units do
       modifyEnv fun env => noTypedExt.addEntry env (u ++ `L, msg)
 
 /-- Runs `x` as one all-or-nothing attempt: on an exception or a new error, the environment and
-messages are restored and the reason returned. -/
+messages are restored and the reason returned (`Cleap.Meta.Atomic.attempt`, doc/TASK-E8.md H3). -/
 def attempt (x : CommandElabM Unit) : CommandElabM (Option String) := do
-  let env0 ← getEnv
-  let msgs0 := (← get).messages
-  let errors0 := msgs0.toList.filter (·.severity == .error) |>.length
-  let restore : CommandElabM Unit := do
-    setEnv env0
-    modify fun st => { st with messages := msgs0 }
-  try
-    x
-    let new := (← get).messages.toList.drop msgs0.toList.length
-    let errors := (← get).messages.toList.filter (·.severity == .error) |>.length
-    if errors > errors0 then
-      let why ← match new.find? (·.severity == .error) with
-        | some m => m.data.toString
-        | none => pure "did not elaborate"
-      restore
-      return some why
-    return none
-  catch e =>
-    let why ← (← addMessageContext e.toMessageData).toString
-    restore
-    return some why
+  match ← Atomic.attempt .anonymous x (onError := fun m => m.data) with
+  | .ok () => return none
+  | .error e => return some (← (← addMessageContext e).toString)
 
 /-- Typing of the query lifted as `lift` (stage 1), with its flatness and conservation. -/
 def emitTyping (lift : Name) : CommandElabM Unit := do

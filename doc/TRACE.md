@@ -2227,6 +2227,19 @@ Report: `doc/reports/REPORT-P14.md`. No statement of P12 or P13 changed; nothing
 | P14.3: controls: a parameter read twice, two independent producers, a raw conflict refused, left field first | L19 (T2-T5) | `p14t2`, `p14t2b`, `p14t3`, `p14t3f`, `p14t3_sites`, `t4_not_keyCons` and the refusal, the `l3b` probe guard |
 | The lifter invariant stays open; programs still without keys listed | L19 (K4, Y5) | REPORT-P14 F3, F4 |
 
+## 119. Step E8 (TASK-E8.md): a failed generator leaves nothing; the claims command in three phases; exceptions with evidence
+
+Complete; `doc/reports/REPORT-E8.md`. No statement changed; nothing renamed; no pin of generated code moved.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| E8.1: the 13 generators that emit several declarations, listed by entry point | D29, D41 (H1) | `multiDeclarationGenerators` (`Cleap/Bridge/E8Rollback.lean`); `#e8_rollback_complete` in `Cleap/Bridge/E8Tests.lean` |
+| E8.2: one shared wrapper restores the environment and every extension on failure; no generator rolls back by hand | D29, D41 (H1, H2) | `Cleap/Meta/Atomic.lean` (`atomically`, `attempt`, `dryRun`, `restoringEnv`); every entry point in `Cleap/Meta/` and `GraphGen`; `scripts/test-checks.sh` §9 (`setEnv` only in `Atomic`); T1 in `Cleap/Bridge/E5Registration.lean` and `E8Tests.lean` |
+| E8.3: `#logic_derive_claims` in resolution, validation, emission; claim-by-claim commit; raised heartbeat limit removed | D41 (H3, H4) | `ClaimPlan`, `resolveClaim`, `validateEmit`, `resolveCoverage`, `deriveClaims` (`Cleap/Meta/PairGen.lean`); T2, T3 in `E8Tests.lean` |
+| E8.4: mismatch messages show the registered theorem's arguments beside the rebuilt ones, by role; transport named, not done | D41 (H6, H7) | `statementDiff`, `statementDiffLines` (`Cleap/Meta/Capability.lean`); T4 in `Cleap/Bridge/B8Diamond.lean`; pins in `B8Refusals`, `B8Bypass`, `V11Tests`, `V14Tests` |
+| E8.5: a declared specialisation carries providers, reason, minimal client, combined test, and an agreement where operations differ | D42 (H8) | `Specialisation` (`Cleap/Std/Contract.lean`); C9, `specialisationEvidence` (`Audit/Contract.lean`); T5 in `Cleap/Bridge/E8SpecTests.lean` |
+| E8.6: `kept` is `keptP` at the slice policy | H9 | `keptP`, `kept` (`KicsLean/BranchDelivery.lean`) |
+| The axiom scan stays and still finds a recovery axiom | D29 (H5) | T6: `AuditFixtures/Recovered.lean`, `AuditFixtures/expected-audit.txt` |
 ## 114. Step NEG4 (TASK-NEG4.md): what a certified negative answer is; runs in claims; absence
 
 Complete (NEG4.1 to NEG4.5); `doc/reports/REPORT-NEG4.md`. NEG3's statements unchanged but N6's rename (`IsComplement.decides` → `IsComplement.graph_or_answer_of_decidable`).

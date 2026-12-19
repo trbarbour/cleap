@@ -192,6 +192,11 @@ example (k budget : Nat)
 /--
 error: logic: `Cleap.Tests.Capability.wrong` does not state the capability `good` of `Cleap.Tests.OpenAnswer.positive`; expected
   KicsLean.Capability.GoodAtEveryFuel OpenAnswer.positive.L
+differs in: `P`
+`P`, in the theorem's type:
+  OpenAnswer.cyclic.L
+and rebuilt here:
+  OpenAnswer.positive.L
 -/
 #guard_msgs in
 @[logic_capability OpenAnswer.positive good]

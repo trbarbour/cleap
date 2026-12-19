@@ -135,7 +135,7 @@ initialize registerBuiltinAttribute {
   name := `logic_neg_claim
   descr := "registers a theorem as a claim of a negative request of a specification (TASK-NEG3, D3)"
   applicationTime := .afterTypeChecking
-  add := fun decl stx kind => do
+  add := fun decl stx kind => Atomic.atomically do
     unless kind == .global do throwError "logic: `logic_neg_claim` must be global"
     let cId : Ident := ⟨stx[1]⟩
     let sId : Ident := ⟨stx[2]⟩

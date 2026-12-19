@@ -458,40 +458,24 @@ def goodGroup (units : Array Name) : CommandElabM Unit := predGroup goodWalk uni
 is recorded for every unit and changes nothing else (K11). -/
 def emitGoodness (units : Array Name) (plain : Option Name) (lifts : Array Name) :
     CommandElabM Unit := do
-  let env0 ← getEnv
-  let msgs0 := (← get).messages
-  let hadErrors ← MonadLog.hasErrors
   let record (msg : String) : CommandElabM Unit :=
     for p in lifts ++ units.map (· ++ `L) do
       modifyEnv fun env => noGoodExt.addEntry env (p, msg)
-  try
-    match plain with
-    | some l => goodPlain l
-    | none => goodGroup units
-    if !hadErrors && (← MonadLog.hasErrors) then
-      throwError "the goodness proof did not elaborate"
-  catch e =>
-    let msg ← (← addMessageContext e.toMessageData).toString
-    setEnv env0
-    modify fun st => { st with messages := msgs0 }
-    record msg
+  -- One unit of partial work (doc/TASK-E8.md H3): a failure is undone and its reason recorded.
+  let r ← Atomic.attempt .anonymous
+    (match plain with
+      | some l => goodPlain l
+      | none => goodGroup units)
+    (onError := fun _ => m!"the goodness proof did not elaborate")
+  if let .error e := r then record (← (← addMessageContext e).toString)
   -- Bundles of definitions with parameters (E1.4); a failure leaves the rest in place.
   for l in lifts do
-    let env1 ← getEnv
-    let msgs1 := (← get).messages
-    try
-      goodParamBundle l
-      if !hadErrors && (← MonadLog.hasErrors) then
-        -- The first new error says why.
-        let new := (← get).messages.toList.drop msgs1.toList.length
-        match new.find? (·.severity == .error) with
-        | some m => throwError "the bundle did not elaborate: {← m.data.toString}"
-        | none => throwError "the bundle did not elaborate"
-    catch e =>
+    let r ← Atomic.attempt .anonymous (goodParamBundle l)
+      -- The first new error says why.
+      (onError := fun m => m!"the bundle did not elaborate: {m.data}")
+    if let .error e := r then
       -- Keep the reason, under the bundle's name, for `#logic_capabilities` (Codex on PR 50).
-      let msg ← (← addMessageContext e.toMessageData).toString
-      setEnv env1
-      modify fun st => { st with messages := msgs1 }
+      let msg ← (← addMessageContext e).toString
       modifyEnv fun env => noGoodExt.addEntry env (l.getPrefix ++ `R, msg)
 
 end Cleap.Meta

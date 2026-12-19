@@ -99,16 +99,28 @@ theorem sub_div_ge (x y A : Nat) : x / A - y ≤ (x - y) / A := by
         _ = (x - y) / A + y := Nat.add_mul_div_right _ _ hA
     exact Nat.sub_le_iff_le_add.mpr h2
 
+section KeptP
+
+variable {α : Type} [NonDet α] [Normalize α] {β : Type} [Semantics α β] [Simulates α β] [TermTyping α β] [BranchTerm α β]
+  (S : TypingCtx) (solver : List Atom → Verdict) (pol : FeePolicy) (t : α)
+
+/-- The kept children of a node under a policy, with their shares: what `pvisit` queues, whatever the
+result so far. (Here since step E8.6, doc/TASK-E8.md H9, so that `kept` is this at the slice policy;
+used by `KicsLean.DeliveryPolicy`.) -/
+def keptP (n : Branch × Nat) : List (Branch × Nat) :=
+  let kids := bchildren S n.1 (BranchProbe.bprobe n.1 t)
+  (prune S solver pol kids (split n.2 kids.length)).1
+
+end KeptP
+
 section Path
 
 variable {α : Type} [NonDet α] [Normalize α] {β : Type} [Semantics α β] [Simulates α β] [TermTyping α β] [BranchTerm α β]
   (S : TypingCtx) (solver : List Atom → Verdict) (slice : Nat) (t : α)
 
-/-- The kept children of a node, with their shares: what `pvisit` queues, whatever the result so
-far. -/
-def kept (n : Branch × Nat) : List (Branch × Nat) :=
-  let kids := bchildren S n.1 (BranchProbe.bprobe n.1 t)
-  (prune S solver slice kids (split n.2 kids.length)).1
+/-- The kept children of a node at the slice policy (`keptP`; one definition since step E8.6). -/
+abbrev kept (n : Branch × Nat) : List (Branch × Nat) :=
+  keptP S solver (FeePolicy.slice slice) t n
 
 theorem pvisit_fst (n : Branch × Nat) (r : PResult α) :
     (pvisit S solver slice t n r).1 = kept S solver slice t n := by
@@ -169,7 +181,7 @@ theorem delivery_stage {α : Type} [NonDet α] [Normalize α] {β : Type} [Seman
       rw [hA0] at hA
       have e : (bchildren S (Branch.root, cbase * 2 ^ j).1
           (BranchProbe.bprobe (Branch.root, cbase * 2 ^ j).1 t)).length = 0 := Nat.le_zero.mp hA
-      simp [kept, e, split, prune] at h₁
+      simp [kept, keptP, e, split, prune] at h₁
   · have : L + m * slice ≤ cbase * 2 ^ j / A ^ d :=
       (Nat.le_div_iff_mul_le hpos).mpr hj
     simp only at hd

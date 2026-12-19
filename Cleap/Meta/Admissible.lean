@@ -235,7 +235,7 @@ open Elab Command in
 ground value the admissibility recipes give (J6), checked by the kernel, and shows it. The
 proof-side use (a type-directed model for `DecisionMap.build`) is later work; until then
 `free` keeps its conservative rejection. -/
-elab "#logic_witness " id:ident : command => do
+elab "#logic_witness " id:ident : command => Atomic.atomically do
   let t ← liftTermElabM <| realizeGlobalConstNoOverloadWithInfo id
   let name := t ++ `groundWitness
   liftTermElabM do
