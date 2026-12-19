@@ -1899,3 +1899,19 @@ Complete (E5.1 to E5.5 in PR 191; C2 for the lifter in follow-up E5.1b, which re
 | E5.3: the library's uses of `Cleap.Source.Examples` in a source module of their own | D32, L15 (J8) | `Cleap/Source/Witnesses.lean`; `PairRouteClient` closure pin; C8 `E3Census`, `E3Isolation` |
 | E5.4: view facts and the raw route's typing proof read by role name, version 1; unknown versions refused | D32, L22 (J10) | `viewFactFamilies`, `rawRouteFamily`, `familyAt`, `evidenceOf`; C9 `Cleap/Bridge/E5Roles.lean`; CF1 |
 | E5.5: one audit job fits its budget; no split | D29 (J11, J12) | `Cleap/Bridge/AuditAll.lean` (34 s in CI after PR 188; heartbeat limit as budget) |
+
+## 96. Step P11 (TASK-P11.md): the milestone: a generated query with a constrained pair result
+
+P11.0 to P11.5 complete; P11.6 not met (stopped in the brief's order); `doc/reports/REPORT-P11.md`. No claim statement changed; nothing renamed.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| P11.0: the owner's projections of an unopened pair; the lifter maps `Prod.fst` / `snd` in an atom operand only (`LiftOwner.projections`); `OpsGoodS.hole` (and `OpsGoodS.good` removed); walks rewrite projection holes; G1 pins | M1, D41, L22, Q24 (G1) | `Cleap/Std/ProdProj.lean`; `Connect`, `Lift`, `KicsLean/AtomGuard.lean`; `Cleap/Bridge/P11Surface.lean` |
+| P11.1: legality for pair programs: `Prod.L.LG`, `LegalShape`, the probe through non-refusal; generator legality for pair results | M2, L19 (G2) | `Cleap/Std/ProdLegal.lean`; `Cleap/Meta/Legal.lean`; `qa.legal` |
+| The reader reads a projection atom operand (a local `let_ (fst …)`) and a pair `match` headed by an atom on a field (Fable's ruling 2b) | D41, L15 (G1, M5) | `Cleap/Bridge/Extract.lean`; `qa_reads`, `m6_reads`, `m7_reads`, `m8_reads` |
+| P11.2: the query certified from generated goodness and typing; one valuation for the pair hole and its fields at every witnessed entry | M3, Q26, L17 (G3, I1) | `qa_certified`, `qa_witnessed`, `i1_round`, `i1_three_zero`, `i1_first` (`P11Query.lean`); `hole_fields` (`Cleap/Std/ProdProjSem.lean`) |
+| P11.3: coverage of every observation from the joint source theorem, the generated evidence and schedule progress | M4, Q27, L17 (G4) | `Covered.of_sourceLevelA` (`Cleap/Bridge/CoverJoint.lean`); `qa_covered`, `qa_covers`, `qa_excludes`; the owner's `JointSem`, `LawfulJoint` (`ProdBranch`) |
+| P11.4: the alias (diagonal), the second post (one canonical column), the contradiction (three statements; cut against exhaustive) | D10, D40, Q26 (G5, G6, G7, I4) | `P11Alias.lean`: `m6_covers_diag`, `m6_excludes`, `m7_columns`, `m7_witness`, `m8_empty`, `m8_sound`, `m8_none_witnessed`, `m8_rounds`, `i4_starved` |
+| P11.4: two mutants measured against the query's term; the claims interface refuses them | Q27, D41 (I2, I3) | `i2_unsound`, `i3_covers_qa`, `i3_unsound` and the refusal pin (`P11Mutants.lean`) |
+| P11.5: a fresh client; the audit's inventory; the record | D29, D42 (I5, I6, I7) | `P11Client.lean`; `Audit/Inventory.lean`, `Cleap/Bridge/AuditAll.lean`; `#logic_record qa` pinned |
+| Gaps: the joint source theorems and characterisations by hand (`#logic_pair_source` refuses the query); keys and legality at a pair `match` site by hand; P11.6 | M1, M10 (G8) | REPORT-P11 F6 to F8 |
