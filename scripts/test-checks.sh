@@ -74,6 +74,64 @@ rc=$?
 set -e
 [ "$rc" -eq 2 ] || fail "audit exited with $rc on a bad option, expected 2"
 
+# 4. Step E4 (doc/TASK-E4.md C11): the import check on the inventory, end to end, on a scratch copy
+#    of the tree (only headers are read, so nothing is built there). Each case must fail, naming
+#    what it names.
+expect_inventory() {  # $1: case, $2: text the failure must contain
+  set +e
+  out=$(lake exe inventory "$scratch" 2>&1)
+  rc=$?
+  set -e
+  [ "$rc" -eq 1 ] || fail "inventory $1: exited with $rc, expected 1"
+  grep -qF "$2" <<<"$out" || fail "inventory $1: the failure does not name $2: $out"
+}
+fresh_scratch() {
+  rm -rf "$scratch"; mkdir -p "$scratch"
+  tar --exclude=./.lake --exclude=./.git --exclude=./scripts -cf - . | tar -xf - -C "$scratch"
+}
+scratch=$(mktemp -d)
+fresh_scratch
+lake exe inventory "$scratch" >/dev/null || fail "inventory rejected an unchanged copy of the tree"
+# C1: a new module in no category.
+printf 'import Cleap.Bridge.Encoding\n' > "$scratch/Cleap/Bridge/E4Unlisted.lean"
+expect_inventory C1 "H2: Cleap.Bridge.E4Unlisted is in no category"
+fresh_scratch
+# C2: a reusable-bridge module made to import an example.
+sed -i '1i import Cleap.Bridge.B4Tests' "$scratch/Cleap/Bridge/PairCase.lean"
+expect_inventory C2 "H3: Cleap.Bridge.PairCase (reusable bridge) imports Cleap.Bridge.B4Tests (example)"
+fresh_scratch
+# C3: a source module made to import a runtime module: refused by the table and by CS1.
+sed -i '1i import KicsLean.Core' "$scratch/Cleap/Source/Syntax.lean"
+expect_inventory C3 "H3: Cleap.Source.Syntax (source) imports KicsLean.Core (runtime)"
+if ./scripts/check-source-deps.sh "$scratch" >/dev/null 2>&1; then
+  fail "check-source-deps.sh accepted a source module importing KicsLean.Core (C3)"
+fi
+fresh_scratch
+# C12: a second runtime module importing the excepted edge's example, then the edge removed.
+sed -i '1i import KicsLean.ReferenceMilestone' "$scratch/KicsLean/Sorts.lean"
+expect_inventory C12a "H3: KicsLean.Sorts (runtime) imports KicsLean.ReferenceMilestone (example)"
+fresh_scratch
+sed -i '/^import KicsLean.ReferenceMilestone$/d' "$scratch/KicsLean/OpenAnswer.lean"
+expect_inventory C12b "H13: the excepted edge KicsLean.OpenAnswer → KicsLean.ReferenceMilestone no longer exists"
+rm -rf "$scratch"
+
+# 5. The audit's inventory (E4.3, C4, C6), against the built environment: a job that misses modules
+#    fails, naming a generated name and its module; a job that imports a fixture fails.
+set +e
+out=$(lake exe coverage --job Cleap.Bridge.V5Client 2>&1)
+rc=$?
+set -e
+[ "$rc" -eq 1 ] || fail "coverage accepted a job that misses modules (C4)"
+grep -qF "(generated in Cleap.Bridge.V7Client) is visited by no audit job" <<<"$out" \
+  || fail "coverage did not name a missing generated name of Cleap.Bridge.V7Client (C4)"
+set +e
+out=$(lake exe coverage --job CleapTests 2>&1)
+rc=$?
+set -e
+[ "$rc" -eq 1 ] || fail "coverage accepted a job that imports a fixture (C6)"
+grep -qF "C6: the audit job CleapTests imports the fixture Cleap.Tests.AuditSelfTest" <<<"$out" \
+  || fail "coverage did not name the fixture in the job (C6)"
+
 echo "test-checks: all checks reject their fixtures"
 ./scripts/check-source-deps.sh --self-test  # D1, D2 of doc/TASK-S1.md (CS1)
 ./scripts/check-owner-imports.sh --self-test  # O8 of doc/TASK-B7.md (CO1)

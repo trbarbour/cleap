@@ -53,6 +53,7 @@ def main (args : List String) : IO UInt32 := do
       IO.eprintln s!"inventory: cannot read the header of {p}: {e}"
       return 2
   let errs := Audit.Inventory.check Audit.Inventory.inventory Audit.Inventory.exceptedEdges mods.toList
+    Audit.Inventory.separateModules
   for e in errs do IO.eprintln s!"inventory: {e}"
   if errs.isEmpty then
     IO.println s!"inventory: {mods.size} modules, each in one category; imports follow the table \

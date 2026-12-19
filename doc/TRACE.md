@@ -1680,6 +1680,21 @@ Complete (B7.1 to B7.6); `doc/reports/REPORT-B7.md`. No claim registered before 
 | B7.6: reusable evidence by annotation, counted once | D32 (Y8) | `@[logic_evidence reusable]`, `#logic_evidence_census` (`Capability.lean`); `B7Evidence.lean` |
 | B7.6: wording for a pair result and for the depth of the constructor check; one encoder for pairs | D39, D32 (Y9, Y10) | `Typing.lean`, `faithfulCheckDepth` (`Capability.lean`); O10 `PairSourceGen.lean`; `PairResultRun.lean`, `PairSource.lean` (migration equalities) |
 
+## 86. Step E4 (TASK-E4.md): one inventory of modules; an audit that notices what it wasn't shown
+
+E4.1 to E4.4 complete; E4.5 (the runtime's numeral) waits for step S9. `doc/reports/REPORT-E4.md`. No statement changed; nothing renamed.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| E4.1: one category per module (runtime, source, generator, reusable bridge, example, fixture); library lists apart from the rest | D29, D32 (H1, H2, H5) | `Cleap/Meta/Inventory.lean`, `Audit/Inventory.lean`; `Audit/InventoryTests.lean` (H2, H5, sorted lists) |
+| E4.2: import table per pair of categories; one excepted edge until E4.5 | D32, L13 (H3, H13) | `mayImport`, `exceptedEdges`, `check`; `lake exe inventory` (`Audit/InventoryMain.lean`, CI1); C1–C3, C12 in `InventoryTests` and `scripts/test-checks.sh` §4 |
+| E4.3: the audit's coverage compared by name with every production module's generated names; fixtures in no production environment | D29 (H6, H7, H8) | `lake exe coverage` (`Audit/Coverage.lean`, CI2), `coverageGaps`; `Cleap/Bridge/AuditAll.lean` (one job, 1904 declarations, 6172 proofs); C4, C6 in `test-checks.sh` §5, C5 in `InventoryTests` |
+| E4.3b: R9 on the main environment, with permanent test subjects; R1–R8 on the library list, metaprograms' R2/R6 waived; declared fixture axioms checked | D29, L15 | `Audit/Main.lean` (`loadInventory`, `exactRoots`, `applyWaiver`, `checkFixtureAxioms`, R10); `Audit/ExceptionData.lean` (`deliberate`, `fixtureAxioms`) |
+| E4.4: structural walk = generated names plus the library list; evidence = not library list and not toolchain | D32, L16 (H9, H10) | `inGeneratedScope` (`Cleap/Meta/Audit.lean`), `isLibrary`, `libraryRoots` (`Cleap/Meta/Capability.lean`); C8 `Cleap/Bridge/E4Boundary.lean`, C7 `Cleap/Bridge/E4Tests.lean` |
+| E4.4: four library proofs re-proved structurally for the new walk | L16 (H10) | `scopedInB_sound` (`KicsLean/WellScoped.lean`), `eq_ofNat_of_num` (`Cleap/Bridge/PairChecked.lean`), `num_encNat` (`Cleap/Bridge/Encoding.lean`), `Val.succ_ne_self` (`Cleap/Source/Value.lean`) |
+| C10, H12: explicit expected types of both clients' public claims | D32, L22 | `#e4_expect` (`E4Tests`); `E3Census` kept |
+| Ratchet of the generator's closure on the library list | D32 (H1, H11) | `PairRouteClient.notLibrary` (3 modules until E4.5) |
+
 ## 87. Step NEG1 (TASK-NEG1.md): evidence for two polarities, the laws in Lean
 
 Complete (NEG1.1 to NEG1.5); `doc/reports/REPORT-NEG1.md`. No search, solver, attribute, command or syntax; every theorem of the definitions module depends on no axiom.

@@ -14,14 +14,21 @@ Usage: `lake exe audit [--axiom-free MODULE]... [--profile-root MODULE]...
 [--exclude MODULE]... [--emit-exceptions] [--report] [--self-test-exceptions] [ROOT ...]`
 (default roots: `KicsLean Bench Cleap.Prelude`; default axiom-free modules:
 `KicsLean.Core KicsLean.Lifted KicsLean.Rigid Cleap.Prelude`). Every module whose name is a
-root or starts with a root is audited by R1–R8.
+root or starts with a root is audited by R1–R8. Without explicit roots, R1–R8 also cover every
+library module of the inventory (`Cleap.Meta.Inventory.libraryEntries`, step E4), exactly: a library
+module the run did not reach is a violation. For the generator's metaprograms
+(`Cleap.Meta.Inventory.metaprograms`) only R2 and R6 findings are waived, and listed.
 
 Rule R9 (TASK-A1, check 3 and the exception list) covers every theorem in the modules under
 the profile roots (default `KicsLean Bench Cleap CleapTests`, or the roots when roots are given
-and no profile root is), and every declaration a generator recorded there, except in the
+and no profile root is; without explicit roots the environment loaded is the inventory's
+`Audit.Inventory.mainEnvironment`, step E4), and every declaration a generator recorded there,
+except in the
 excluded modules and their submodules (default `Cleap.Tests.AuditSelfTest`, the self-test's
 deliberately bad fixtures, and `Cleap.Meta`, the generator's metaprograms, whose structures'
-automatic theorems are not verified claims). `--emit-exceptions` prints the current inventory as the Lean source of
+automatic theorems are not verified claims). R9 accepts a use listed in `exceptions` or in
+`deliberate` (permanent test subjects). Rule R10 checks that the declared axioms of the main
+environment are exactly `fixtureAxioms`. `--emit-exceptions` prints the current inventory as the Lean source of
 `Audit/ExceptionData.lean` (reasons and next steps kept from the list for roots already in it)
 and exits 0; `--report` prints the inventory grouped by root; `--self-test-exceptions` checks
 against the self-test's list instead of the real one.
@@ -45,8 +52,9 @@ def defaultAxiomFree : List Name :=
   [`KicsLean.Core, `KicsLean.Lifted, `KicsLean.Rigid, `Cleap.Prelude]
 
 /-- Default roots: the library, the bench executable, and the runtime part of the Cleap
-generator that generated code refers to (doc/TASK-3y.md). The generator's metaprograms are not
-audited here (they may use `partial def`); the code they generate is (`#audit_generated`). -/
+generator that generated code refers to (doc/TASK-3y.md). Without explicit roots the run adds
+every library module of the inventory (step E4); the metaprograms among them get the R2/R6
+waiver, and the code they generate is audited by `#audit_generated`. -/
 def defaultRoots : List Name := [`KicsLean, `Bench, `Cleap.Prelude]
 
 /-- Default modules of rule R9: the runtime, the generator, and its tests with every generated

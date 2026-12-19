@@ -31,6 +31,7 @@ def exampleModules : List Entry := [
     (`Audit.Exceptions, "tooling leaf"),
     (`Audit.Inventory, ""),
     (`Audit.InventoryMain, ""),
+    (`Audit.InventoryTests, "tooling leaf"),
     (`Audit.Main, "tooling leaf"),
     (`Bench, ""),
     (`BenchY4, ""),
@@ -78,6 +79,8 @@ def exampleModules : List Entry := [
     (`Cleap.Bridge.E3CompanyV5, ""),
     (`Cleap.Bridge.E3CompanyV7, ""),
     (`Cleap.Bridge.E3Isolation, ""),
+    (`Cleap.Bridge.E4Boundary, ""),
+    (`Cleap.Bridge.E4Tests, ""),
     (`Cleap.Bridge.ExtractRecTests, ""),
     (`Cleap.Bridge.ExtractTests, ""),
     (`Cleap.Bridge.GeneratedEvidenceTests, ""),
@@ -337,7 +340,7 @@ def soundsLikeExample (m : Name) : Bool :=
 /-- **The import check (E4.2)** over the tree's modules and their direct imports. Returns the
 violations, each naming its module or edge; empty when the tree conforms. -/
 def check (inv : List (Name × Category × String)) (excepted : List ExceptedEdge)
-    (tree : List (Name × List Name)) : List String := Id.run do
+    (tree : List (Name × List Name)) (separate : List Entry := []) : List String := Id.run do
   let mut out : Array String := #[]
   let mut cat : NameMap Category := {}
   -- H2: no duplicates.
@@ -351,7 +354,7 @@ def check (inv : List (Name × Category × String)) (excepted : List ExceptedEdg
   for (m, _, _) in inv do
     unless treeSet.contains m do out := out.push s!"H2: {m} is listed but no such module exists"
   -- Loaded separately: each an inventory module that isn't a fixture.
-  for (m, _) in separateModules do
+  for (m, _) in separate do
     match cat.find? m with
     | some .fixture => out := out.push s!"H6: the fixture {m} is listed as loaded separately"
     | some _ => pure ()

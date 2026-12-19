@@ -4,8 +4,9 @@ import Cleap.Bridge.Paired
 /-!
 # The capability record (step B1: O1, O2, E1, E2)
 
-Fixtures outside the audited tree: one declared axiom (O1) and one proof that uses
-`Classical.choice` on purpose (E1).
+Fixtures inside the main environment: one declared axiom (O1, listed in `fixtureAxioms` and
+checked by rule R10) and two proofs that use `Classical.choice` on purpose (E1, E3, listed in
+`deliberate` and accepted by rule R9 as permanent test subjects).
 
 * **O1.** Before step B1, `source` asked only that a declaration named `q.ctx` exist. For
   `lamQ2`, where the lifter declines a context (a logic variable inside a lambda), a hand
