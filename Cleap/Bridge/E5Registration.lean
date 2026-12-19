@@ -1267,7 +1267,7 @@ info: registration: command `Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules
 
 -- The owner scan (step E5.2) reports and adds nothing.
 /--
-info: owner scan: 61 instances of runtime classes on owned lifts, 0 outside their owner
+info: owner scan: 60 instances of runtime classes on owned lifts, 0 outside their owner
 ---
 info: registration: command `Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules_Cleap_Meta_command#logic_owner_scanAll_1»`: recorded 0, types 0, source 0, auxiliaries 0, known 0, remainder 0
 -/
@@ -1321,7 +1321,7 @@ info: registration: command `Cleap.Meta.elabCountGateReport`: recorded 0, types 
 #count_gate e5h
 
 /--
-info: count gate audit: 6 gates declared by `count_gate`; made without it: [Cleap.Tests.CapsuleCount.bypassFixture, Cleap.Tests.CapsuleCount.consumeFixture, Cleap.Tests.CapsuleCount.transportFixture]
+info: count gate audit: 6 gates declared by `count_gate`; made without it: []
 ---
 info: registration: command `Cleap.Meta.elabCountGateAudit`: recorded 0, types 0, source 0, auxiliaries 0, known 0, remainder 0
 -/

@@ -466,14 +466,20 @@ def namesHash (s : NameSet) : UInt64 :=
 
 /-- **The key of a scope** (step E6, doc/TASK-E6.md Q4): the hash of the generated names and of the
 library modules of the inventory that check 1's scope test reads. A result relative to a scope is
-stored under this key and is never read under another. -/
+stored under this key and is not read under another key. The key is a 64-bit hash, so two different
+scopes could share one; it guards against reuse by mistake, and doesn't by itself keep scopes apart
+(step E7.6, doc/TASK-E7.md M7). What does is that every run allocates a fresh `ScopeMemo` for its one
+scope (`auditNames`, `structMismatches`). -/
 def scopeKey (generated lib : NameSet) : UInt64 :=
   mixHash (namesHash generated) (namesHash lib)
 
 /-- Check 1's scope test, memoised for one scope: `inGeneratedScope env generated c lib` per constant
 `c`, under the scope's key (Q4). A fact about a constant alone (`StructMemo`, its used constants) is
-cached across roots and scopes; a result relative to a scope is kept only while the key is the same,
-so it is never reused after the inventory or the generated set changes. -/
+cached across roots and scopes. A result relative to a scope is valid for one environment, one
+generated set and one library inventory (step E7.6, doc/TASK-E7.md M7): each audit run allocates a
+fresh memo for its fixed scope and drops it at the end, and that, not the key, is why results are not
+shared between scopes. Nothing is shared across runs. The key (a hash) only resets a memo handed a
+different scope by mistake; a hash collision would defeat that reset, so it is not relied on. -/
 structure ScopeMemo where
   /-- The key of the scope the results belong to (`scopeKey`). -/
   key : UInt64 := 0
@@ -509,7 +515,8 @@ it. The walk and its result are those of `structuralViolations` (the reference, 
 `#audit_struct_equal`). Without these memos check 1 took about 97% of `Cleap.Bridge.AuditAll`'s
 time (989 s in CI): every generated proof walks into library lemmas, and each visit re-read a
 large proof term and tested the scope of every constant it uses. `key` must be
-`scopeKey generated lib`; the scope memo is reset when it holds another scope's results (Q4). -/
+`scopeKey generated lib`, and the caller's scope memo must be fresh for this scope (M7 of
+doc/TASK-E7.md); the memo is also reset when its key differs (Q4). -/
 def structuralViolationsM (env : Environment) (generated : NameSet) (n : Name)
     (lib : NameSet := Cleap.Meta.Inventory.librarySet) (key : UInt64 := scopeKey generated lib) :
     StateM (StructMemo × ScopeMemo) (Array Name) := do

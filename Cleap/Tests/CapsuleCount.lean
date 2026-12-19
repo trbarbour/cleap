@@ -438,17 +438,9 @@ end Provenance
 
 /-! ## The gate audit
 
-A private constructor does not stop the `constructor` tactic. The audit finds a gate made that
-way; the fixture below is the one it must find. -/
-
-/-- A gate obtained by definitional equality: `unusedFree` (refused, R4) and `unused` compile
-to the same program, so `unused`'s gate type-checks as `unusedFree`'s. The kernel sees only the
-program; M3 is a property of the source. The audit must report it. -/
-theorem transportFixture : KicsLean.CountGate unusedFree.R := unused.countGate
-
-/-- A gate consumed at another program by definitional equality, with no `CountGate` in sight
-(Codex on PR 66): what the audit must report. -/
-def consumeFixture : CountedCapsule N := capsuleCounted unusedFree.R unused.countGate 4
+The deliberate bypasses the audit must find (`bypassFixture`, `transportFixture`, `consumeFixture`)
+live in the fixture module `Cleap.Tests.E7GateBypass` since step E7 (doc/TASK-E7.md M2), which no
+production module imports; here the audit finds none. -/
 
 /-- A query whose lift takes no supply has no generated bundle; a user declaration named
 `zeroD.R` is not trusted as one (Codex on PR 66). Checked with the environment restored. -/
@@ -465,13 +457,7 @@ run_cmd do
   Lean.Elab.Command.elabCommand (← `(count_gate zeroD := unusedFree_holeFree))
   Lean.setEnv env
 
-/-- A gate made by hand, bypassing the source check: what the audit must report. -/
-theorem bypassFixture (P : KicsLean.Refining N.L) (h : HoleFreeRuns P) : KicsLean.CountGate P := by
-  constructor; exact h
-
-/--
-info: count gate audit: 5 gates declared by `count_gate`; made without it: [Cleap.Tests.CapsuleCount.bypassFixture, Cleap.Tests.CapsuleCount.consumeFixture, Cleap.Tests.CapsuleCount.transportFixture]
--/
+/-- info: count gate audit: 5 gates declared by `count_gate`; made without it: [] -/
 #guard_msgs in #count_gate_audit
 
 /-! ## Axioms (pinned) -/

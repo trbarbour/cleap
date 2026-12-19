@@ -11,7 +11,9 @@ a scalar result. Facts of the product it can't get from the table of step P2
 (`Cleap.Std.ProdCore`):
 
 * **`TypedShape (Prod.L α β)`**: the `NonDet` constructors keep the owner's typing, so the generic
-  `ensure.L_typed` types `b &> p` for a pair `p` (an atom guard above the pair).
+  `ensure.L_typed` types `b &> p` for a pair `p` (an atom guard above the pair). The instance is
+  `Cleap.Std.ProdInst.instTypedShape`, beside `TermTyping`; this module declared an identical second
+  one until step E7 (doc/TASK-E7.md M1), which removed it.
 * **`good_of_sw`**: the walk proves the scope predicate `Prod.L.SW GuardOK Γ t`; claims are stated at
   the owner's goodness (`Simulates.Good`, B7 Y4). Field by field: the generator passes each field
   type's `GoodS → Simulates.Good` (its `toRef_sw` and its reference type's `good_iff`).
@@ -25,17 +27,6 @@ a scalar result. Facts of the product it can't get from the table of step P2
 namespace Cleap.Std.ProdGen
 
 open KicsLean Cleap.Std.ProdInst
-
-section Typing
-
-variable {α β α' β' : Type} [NonDet α] [Normalize α] [Semantics α α'] [TermTyping α α']
-  [NonDet β] [Normalize β] [Semantics β β'] [TermTyping β β']
-
-/-- **The constructors keep a pair's typing** (P10.3). -/
-instance instTypedShape : TypedShape (Prod.L α β) (α' × β') :=
-  ⟨.fail, .cut, .choice, .guard⟩
-
-end Typing
 
 section Goodness
 

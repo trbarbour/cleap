@@ -60,10 +60,11 @@ every theorem against the exception list.
 #audit_cycles
 
 /-! The count gate (TASK-C2c, M4): every `KicsLean.CountGate` in the tested package is declared by
-`count_gate` after the source check, except the one fixture that the audit must find. -/
+`count_gate` after the source check. The fixtures the audit must find live in the fixture module
+`Cleap.Tests.E7GateBypass` (step E7.2), which this module doesn't import. -/
 
 /--
-info: count gate audit: 5 gates declared by `count_gate`; made without it: [Cleap.Tests.CapsuleCount.bypassFixture, Cleap.Tests.CapsuleCount.consumeFixture, Cleap.Tests.CapsuleCount.transportFixture]
+info: count gate audit: 5 gates declared by `count_gate`; made without it: []
 -/
 #guard_msgs in
 #count_gate_audit
