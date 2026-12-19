@@ -1,0 +1,549 @@
+import Cleap.Meta.PairGen
+import Cleap.Bridge.PairEnvKit
+
+/-!
+# Cleap.Meta.PairEnvEmit: the generated source theorem of a pair query (steps V9.3–V9.5)
+
+Metaprogram module (exempt from the text check by name). doc/TASK-V9.md W4, W6–W9; Fable's ruling
+during step V9 (`doc/reports/REPORT-V9.md`, F2).
+
+`#logic_pair_source q` emits `q.source`, the fixed statement of the capability `source` of a pair
+query `q` (`SourceLevel q.ctx (source% q) Faithful.enc q.L`), as **one application** of
+`SourceLevel.env_rule` (no guard) or `SourceLevel.env_guard_rule` (a guard `x =:= c` in front of
+the pair), and registers it through the registration check (`registerCapability`, W9).
+
+**The first shape (W6).** The reader's term is `let x₁ := b₁; …; let xₖ := bₖ; body`, each `bᵢ`
+`free` or `failed`, and `body` is `(e₁, e₂)` or `(xᵢ =:= c) &> (e₁, e₂)`. The lifted program at the
+root is `mk A B` (or `guard g (bind [(p, ctor j 0)]) (mk A B)`) at **every** fuel, by a proved
+equation (`cases n <;> rfl`); anything else is refused, naming the shape: a choice above the pair,
+a pair cut at fuel 0, a pair that changes with fuel.
+
+**The closed rule set** (`Cleap.Bridge.PairEnvKit`): a field is a shared variable (rule `var`,
+against a hole), a pair of fields (`pair`, against `mk`), a nullary constant of the table (`const`),
+or, at the top of a field only, a private `let z := free; body` (`priv`, against a hole on a root of
+its own). Any other construct, in the source or the target, is refused by name.
+
+**What the emitter supplies (W7)**, each a separate argument of the rule:
+* the realisation `Real` (each `free` binding by the hole the fields use for it, each `failed` one
+  by `⊥`), `hbs` (`hbs_of`) and `hbc` (`hbc_of`, root typing and distinctness by `decide`);
+* per field, soundness (`sA_of` of an `FS` proof) and completeness (`cSame_of` of `FC`, or
+  `cAgree_of` of `FCA`);
+* for a guard, `gS_of` and `gAgree_of`;
+* read sets by `decide` on literal root lists (`reads_hole`, `reads_mk`, `Const.reads`,
+  `readsG_bind`), `Mono.const`/`MonoG.const` (every field is constant in fuel), and the merge.
+
+**Which extension (W4).** `extSame` when no field has a private root and there is no guard
+(merge `merge_same`); otherwise `extAgree X`, `X` the shared roots, merged by `MergeOn.of_reads`
+or, with a guard, `MergeExt3.of_reads` (the guard's own ID is its private root). Never `extAny`.
+The report says which, per field (M2).
+
+The emitter distributes no choice (W8).
+-/
+
+namespace Cleap.Meta.PairEnvEmit
+
+open Lean Meta Elab Term
+open Cleap.Meta.PairGen (refuse queryOf histogram addGenTheorem)
+
+/-- The command's name, recorded as the origin of what it generates and registers. -/
+def cmdName : Name := .mkSimple "#logic_pair_source"
+
+/-- A refusal of this emitter, naming what it does not cover. -/
+def refuseP {α : Type} (msg : MessageData) : MetaM α :=
+  throwError m!"#logic_pair_source: {msg}"
+
+/-! ## Reading terms -/
+
+/-- The head constant and arguments of `e` after `whnf`. -/
+def view (e : Expr) : MetaM (Name × Array Expr) := do
+  let e ← whnf e
+  match e.getAppFn.constName? with
+  | some c => return (c, e.getAppArgs)
+  | none => return (.anonymous, #[])
+
+/-- A literal natural number. -/
+def natLit (e : Expr) : MetaM Nat := do
+  let e ← whnf e
+  if let some n := e.rawNatLit? then return n
+  if let some n := e.nat? then return n
+  match ← evalNat e with
+  | some n => return n
+  | none => refuseP m!"internal: not a literal number{indentExpr e}"
+
+/-- A literal list of natural numbers. -/
+partial def natList (e : Expr) : MetaM (List Nat) := do
+  let (c, args) ← view e
+  if c == ``List.nil then return []
+  if c == ``List.cons then return (← natLit args[1]!) :: (← natList args[2]!)
+  refuseP m!"internal: not a literal root path{indentExpr e}"
+
+/-- The root path of `ID.prog p`. -/
+def progRoot (e : Expr) : MetaM (Option (List Nat)) := do
+  let (c, args) ← view e
+  if c == ``KicsLean.ID.prog then return some (← natList args[0]!)
+  return none
+
+/-- A de Bruijn index of a source variable. -/
+partial def varIdx (e : Expr) : MetaM Nat := do
+  let (c, args) ← view e
+  if c == ``Cleap.Source.Var.here then return 0
+  if c == ``Cleap.Source.Var.there then return (← varIdx args.back!) + 1
+  refuseP m!"internal: not a variable{indentExpr e}"
+
+/-! ## The tables -/
+
+/-- **Scalar lifted types** with a `HoleScalar` instance: the hole constructor and the type. -/
+def holeTable : List (Name × Name) :=
+  [(``Cleap.Bridge.Bit.L.hole, ``Cleap.Bridge.Bit.L), (``Cleap.Tests.N.L.hole, ``Cleap.Tests.N.L)]
+
+/-- **Nullary constants** (rule `const`): source constructor, target constructor, the `Const`
+lemma, the decision index, and the lifted type. -/
+def constTable : List (Name × Name × Name × Nat × Name) :=
+  [(``Cleap.Source.Tm.zero, ``Cleap.Bridge.Bit.L.zero, ``Cleap.Bridge.PairEnvKit.const_bit_zero, 0,
+      ``Cleap.Bridge.Bit.L),
+   (``Cleap.Source.Tm.one, ``Cleap.Bridge.Bit.L.one, ``Cleap.Bridge.PairEnvKit.const_bit_one, 1,
+      ``Cleap.Bridge.Bit.L),
+   (``Cleap.Source.Tm.nzero, ``Cleap.Tests.N.L.zero, ``Cleap.Bridge.PairEnvKit.const_n_zero, 0,
+      ``Cleap.Tests.N.L)]
+
+/-- The source constructor's name, for refusals. -/
+def tmName (c : Name) : String :=
+  match c with
+  | .str _ s => s
+  | _ => toString c
+
+/-! ## Matching a field -/
+
+/-- How a variable of a field's context is realised: a shared binding (by its index among the
+bindings, outermost first) or the field's private unknown. -/
+inductive Slot where
+  | shared (i : Nat)
+  | priv
+
+/-- **A field, matched against its target** (the closed rule set). -/
+inductive FMatch where
+  /-- `var`: a variable realised by the hole on `root`. -/
+  | var (root : List Nat)
+  /-- `pair`. -/
+  | pair (l r : FMatch)
+  /-- `const`: the `Const` lemma. -/
+  | const (lemma : Name)
+  /-- `priv`: a private unknown of lifted type `α` on `root`, then the body. -/
+  | priv (α : Name) (root : List Nat) (body : FMatch)
+  deriving Inhabited
+
+/-- What the walk has learned of the shared bindings: each one's root and lifted type, once a field
+uses it. -/
+structure Shared where
+  roots : Array (Option (List Nat × Name))
+  failed : Array Bool
+
+/-- The rule names a match applies, for the report. -/
+def FMatch.rules : FMatch → Array Name
+  | .var _ => #[`var]
+  | .pair l r => #[`pair] ++ l.rules ++ r.rules
+  | .const _ => #[`const]
+  | .priv _ _ b => #[`priv] ++ b.rules
+
+/-- The roots a field's target reads. -/
+def FMatch.reads : FMatch → List (List Nat)
+  | .var p => [p]
+  | .pair l r => l.reads ++ r.reads
+  | .const _ => []
+  | .priv _ _ b => b.reads
+
+/-- The private root of a field, if any. -/
+def FMatch.privRoot : FMatch → Option (List Nat)
+  | .priv _ p _ => some p
+  | _ => none
+
+/-- Matches a source field against its target, under a context of slots (innermost first).
+`top` allows a private unknown. -/
+partial def matchField (sh : IO.Ref Shared) (ctx : List Slot) (top : Bool) (src tgt : Expr) :
+    MetaM FMatch := do
+  let (c, args) ← view src
+  if c == ``Cleap.Source.Tm.var then
+    let i ← varIdx args.back!
+    let some slot := ctx[i]? | refuseP m!"internal: an unbound variable"
+    let (h, hargs) ← view tgt
+    let some (_, α) := holeTable.find? (·.1 == h)
+      | refuseP m!"a variable whose target is not the hole of a scalar of the table \
+          ({holeTable.map (·.2)}):{indentExpr tgt}"
+    let some p ← progRoot hargs.back! | refuseP m!"a hole that is not on a root:{indentExpr tgt}"
+    match slot with
+    | .priv => return .var p
+    | .shared k =>
+      let s ← sh.get
+      if s.failed[k]! then
+        refuseP m!"a field that reads the shared binding {k + 1}, which is `failed`"
+      match s.roots[k]! with
+      | none => sh.set { s with roots := s.roots.set! k (some (p, α)) }
+      | some (p', α') =>
+        unless p == p' && α == α' do
+          refuseP m!"the shared binding {k + 1} is realised by two holes ({p'} and {p})"
+      return .var p
+  if c == ``Cleap.Source.Tm.pair then
+    let (h, targs) ← view tgt
+    unless h == ``Prod.L.mk do
+      refuseP m!"a source pair whose target is not `mk`:{indentExpr tgt}"
+    let l ← matchField sh ctx false args[args.size - 2]! targs[targs.size - 2]!
+    let r ← matchField sh ctx false args.back! targs.back!
+    return .pair l r
+  if let some (_, tc, lem, _, _) := constTable.find? (·.1 == c) then
+    let (h, _) ← view tgt
+    unless h == tc do
+      refuseP m!"the constant `{tmName c}` against the target{indentExpr tgt}"
+    return .const lem
+  if c == ``Cleap.Source.Tm.let_ then
+    let (b, _) ← view args[args.size - 2]!
+    unless b == ``Cleap.Source.Tm.free do
+      refuseP m!"a `let` inside a field whose bound term is not `free` (rule set: var, pair, \
+        const, priv, guard)"
+    unless top do
+      refuseP m!"a private unknown below a pair (rule `priv` is for a whole field)"
+    -- The private unknown's hole: the body's target is the target, the variable's root is read off.
+    let body := args.back!
+    let m ← matchField sh (.priv :: ctx) false body tgt
+    let some (p, α) ← findPriv body tgt
+      | refuseP m!"a private unknown the field does not use"
+    let s ← sh.get
+    if s.roots.any (fun r => r.map (·.1) == some p) then
+      refuseP m!"the private unknown's root {p} is a shared root"
+    return .priv α p m
+  if c == ``Cleap.Source.Tm.recNat || c == ``Cleap.Source.Tm.caseNat then
+    refuseP m!"a recursive field (`{tmName c}`), outside the first shape"
+  refuseP m!"the construct `{tmName c}` in a field, outside the closed rule set (var, pair, \
+    const, priv, guard)"
+where
+  /-- The root and type of the hole that realises the innermost variable in `body`. -/
+  findPriv (body tgt : Expr) : MetaM (Option (List Nat × Name)) := do
+    let (c, args) ← view body
+    if c == ``Cleap.Source.Tm.var then
+      if (← varIdx args.back!) == 0 then
+        let (h, hargs) ← view tgt
+        let some (_, α) := holeTable.find? (·.1 == h) | return none
+        let some p ← progRoot hargs.back! | return none
+        return some (p, α)
+      return none
+    if c == ``Cleap.Source.Tm.pair then
+      let (_, targs) ← view tgt
+      if let some r ← findPriv args[args.size - 2]! targs[targs.size - 2]! then return some r
+      return ← findPriv args.back! targs.back!
+    return none
+
+/-! ## Building the proof -/
+
+/-- A literal root list as syntax. -/
+def rootsStx (rs : List (List Nat)) : MetaM Term := do
+  let elems ← rs.mapM fun p => do
+    let ns : Array Term := (p.map fun k => (Syntax.mkNumLit (toString k) : Term)).toArray
+    `([$ns,*])
+  let arr := elems.toArray
+  `(([$arr,*] : Cleap.Bridge.PairFrame.Roots))
+
+/-- A decided list inclusion fact `∀ p, p ∈ L → p ∉ M` for `fun _ p h => …`. -/
+def disjStx (L M : List (List Nat)) : MetaM Term := do
+  let l ← rootsStx L
+  let m ← rootsStx M
+  `(fun _ p h => (by decide : ∀ p, p ∈ $l → p ∉ $m) p h)
+
+/-- Soundness `FS` of a match. -/
+partial def fsStx : FMatch → MetaM Term
+  | .var _ => `(Cleap.Bridge.PairEnvKit.FS.var fun _ => rfl)
+  | .pair l r => do `(Cleap.Bridge.PairEnvKit.FS.pair $(← fsStx l) $(← fsStx r))
+  | .const lem => `(Cleap.Bridge.PairEnvKit.FS.const $(mkCIdent lem))
+  | .priv α p b => do
+    let pl := (p.map fun k => (Syntax.mkNumLit (toString k) : Term)).toArray
+    `(Cleap.Bridge.PairEnvKit.FS.priv (α' := $(mkCIdent α)) [$pl,*] $(← fsStx b))
+
+/-- Completeness `FC` of a match without a private unknown. -/
+partial def fcStx : FMatch → MetaM Term
+  | .var _ => `(Cleap.Bridge.PairEnvKit.FC.var fun _ => rfl)
+  | .pair l r => do `(Cleap.Bridge.PairEnvKit.FC.pair $(← fcStx l) $(← fcStx r))
+  | .const lem => `(Cleap.Bridge.PairEnvKit.FC.const $(mkCIdent lem))
+  | .priv .. => refuseP m!"internal: `FC` of a private unknown"
+
+/-- Completeness `FCA X` of a match. -/
+def fcaStx (R : Term) (X : List (List Nat)) : FMatch → MetaM Term
+  | .priv α p b => do
+    let pl := (p.map fun k => (Syntax.mkNumLit (toString k) : Term)).toArray
+    let xs ← rootsStx X
+    `(Cleap.Bridge.PairEnvKit.FCA.priv (X := $xs) (α' := $(mkCIdent α)) [$pl,*]
+        (Cleap.Bridge.PairEnvKit.env_reads $R (by decide)) (by decide) (by decide) $(← fcStx b))
+  | m => do `(Cleap.Bridge.PairEnvKit.FC.agree $(← fcStx m))
+
+/-- A read set proof `Reads S K t` of a match's target, `K` given. -/
+partial def readsStx (K : Term) : FMatch → MetaM Term
+  | .var _ => `(Cleap.Bridge.PairEnvKit.reads_hole (K := $K) (by decide))
+  | .pair l r => do `(Cleap.Bridge.PairFrame.reads_mk $(← readsStx K l) $(← readsStx K r))
+  | .const lem => `(Cleap.Bridge.PairEnvKit.Const.reads $(mkCIdent lem) $K)
+  | .priv _ _ b => readsStx K b
+
+/-- The extension report of a field (M2). -/
+def extText (m : FMatch) (agree : Bool) : String :=
+  match m.privRoot with
+  | some p => s!"private root {p}: extends the realisation outside the shared roots (extAgree)"
+  | none => if agree then "no private root: keeps the realisation (extSame), stated as extAgree for the merge"
+    else "no private root: keeps the realisation (extSame)"
+
+/-! ## The command -/
+
+/-- **The shape check (W6)** on the program at the root, at fuel 0 and 1: a pair, or a binding
+guard in front of a pair, the same at both; else a refusal naming the shape. Returns the guard's ID
+and constraint, if any, and the pair term. -/
+def checkShape (P : Expr) : MetaM (Option (Expr × Expr) × Expr) := do
+  -- The program at the root, at fuel 0 and 1 (W6).
+  let root := Lean.mkConst ``KicsLean.Supply.root
+  let t0 ← whnf (mkApp2 P (mkNatLit 0) root)
+  let t1 ← whnf (mkApp2 P (mkNatLit 1) root)
+  let (h0, a0) ← view t0
+  let (h1, _) ← view t1
+  if h0 == ``Prod.L.choice then refuseP m!"a pair below a choice (the program chooses \
+    before the pair)"
+  if h0 == ``Prod.L.cut then
+    refuseP m!"a pair cut by fuel: the program is `cut` at fuel 0{if h1 == ``Prod.L.mk then " and a pair from fuel 1" else ""}"
+  let (gC?, mkT) ← match h0 with
+    | ``Prod.L.mk => pure (none, t0)
+    | ``Prod.L.guard => pure (some (a0[a0.size - 3]!, a0[a0.size - 2]!), a0.back!)
+    | c => refuseP m!"the program at the root is `{c}`, not a pair or a guarded pair"
+  unless ← isDefEq t0 t1 do
+    -- Name the field that changes. In a generated lift fuel is spent only by a recursive call, so a
+    -- field that changes with fuel is a recursive field (a hand-written program can also cut a
+    -- field by fuel; the message says which field, and both readings).
+    let (h1', a1) ← view t1
+    let mk1 ← if h1' == ``Prod.L.guard then pure a1.back! else pure t1
+    let (_, f0) ← view mkT
+    let (_, f1) ← view mk1
+    let mut which : Array Nat := #[]
+    if f0.size ≥ 2 && f1.size ≥ 2 then
+      for k in [0, 1] do
+        unless ← isDefEq f0[f0.size - 2 + k]! f1[f1.size - 2 + k]! do which := which.push (k + 1)
+    if which.isEmpty then
+      refuseP m!"a pair that changes with fuel (fuel 0 and fuel 1 differ)"
+    else
+      refuseP m!"a pair with a recursive field: field {which.toList} changes with fuel (fuel 0 and \
+        fuel 1 differ)"
+  return (gC?, mkT)
+
+/-- The emitted proof and the lines of the report. -/
+def emit (q : Name) : TermElabM MessageData := do
+  let some P ← Cleap.Meta.programOf q
+    | refuseP m!"`{q}` has parameters, so it has no program"
+  let (gC?, mkT) ← checkShape P
+  let src ← Cleap.Bridge.Extract.ofDecl q
+  -- The shared bindings, outermost first.
+  let mut body := src
+  let mut binds : Array Expr := #[]
+  let mut failedB : Array Bool := #[]
+  repeat
+    let (c, args) ← view body
+    if c != ``Cleap.Source.Tm.let_ then break
+    let b := args[args.size - 2]!
+    let (bc, _) ← view b
+    if bc == ``Cleap.Source.Tm.free then failedB := failedB.push false
+    else if bc == ``Cleap.Source.Tm.failed then failedB := failedB.push true
+    else refuseP m!"a shared binding whose term is `{tmName bc}`, not `free` or `failed`"
+    binds := binds.push b
+    body := args.back!
+  -- The body: a pair, or a guard in front of a pair.
+  let (bc, bargs) ← view body
+  let (guard?, pairSrc) ← match bc with
+    | ``Cleap.Source.Tm.pair => pure (none, body)
+    | ``Cleap.Source.Tm.guard => pure (some bargs[bargs.size - 2]!, bargs.back!)
+    | ``Cleap.Source.Tm.choice => refuseP m!"a choice above the pair (a pair below a choice)"
+    | c => refuseP m!"the body `{tmName c}` is not a pair or a guarded pair"
+  let (pc, pargs) ← view pairSrc
+  unless pc == ``Cleap.Source.Tm.pair do
+    refuseP m!"a guard whose body `{tmName pc}` is not a pair"
+  let e₁ := pargs[pargs.size - 2]!
+  let e₂ := pargs.back!
+  if guard?.isSome != gC?.isSome then
+    refuseP m!"the source and the program disagree on the guard"
+  let (mh, margs) ← view mkT
+  unless mh == ``Prod.L.mk do
+    refuseP m!"a guard in front of `{mh}`, not a pair"
+  -- The fixed statement (after the shape check, so a refusal names the shape first).
+  let (stmt, _) ← Cleap.Meta.statementOf .source q P
+  let tA ← Meta.reduce margs[margs.size - 2]!
+  let tB ← Meta.reduce margs.back!
+  -- Match the fields.
+  let sh ← IO.mkRef ({ roots := binds.map fun _ => none, failed := failedB } : Shared)
+  let ctx₀ : List Slot := (List.range binds.size).reverse.map Slot.shared
+  let mA ← matchField sh ctx₀ true e₁ tA
+  let mB ← matchField sh ctx₀ true e₂ tB
+  -- The guard: `x =:= c` against `bind [(p, ctor j 0)]`.
+  let mut guardInfo : Option (Name × List Nat × Expr × Expr × Expr) := none
+  if let (some ec, some (g, C)) := (guard?, gC?) then
+    let (ecc, ecargs) ← view ec
+    unless ecc == ``Cleap.Source.Tm.eq do
+      refuseP m!"a guard whose condition is `{tmName ecc}`, not `x =:= c` (rule `guard`)"
+    let (xc, xargs) ← view ecargs[ecargs.size - 2]!
+    unless xc == ``Cleap.Source.Tm.var do
+      refuseP m!"a guard whose left side is `{tmName xc}`, not a shared variable (rule `guard`)"
+    let k ← varIdx xargs.back!
+    let (kc, _) ← view ecargs.back!
+    let some (_, _, lem, j, α) := constTable.find? (·.1 == kc)
+      | refuseP m!"a guard whose right side is `{tmName kc}`, not a constant of the table"
+    let some site ← progRoot g | refuseP m!"a guard whose ID is not a root"
+    -- The constraint must bind exactly the variable's hole to the constant.
+    let (cc, cargs) ← view C
+    unless cc == ``KicsLean.Constraint.bind do refuseP m!"a guard over an atom"
+    let entries ← whnf cargs.back!
+    let (lc, largs) ← view entries
+    unless lc == ``List.cons do refuseP m!"a guard binding nothing"
+    unless (← whnf largs[2]!).isAppOf ``List.nil do
+      refuseP m!"a guard binding more than one ID"
+    let (_, pr) ← view largs[1]!
+    let some p ← progRoot pr[pr.size - 2]! | refuseP m!"a guard binding an ID that is not a root"
+    let (dc, dargs) ← view pr.back!
+    unless dc == ``KicsLean.Decision.ctor && (← natLit dargs[0]!) == j && (← natLit dargs[1]!) == 0 do
+      refuseP m!"a guard whose decision is not the constant's constructor"
+    let s ← sh.get
+    let ki := binds.size - 1 - k
+    if s.failed[ki]! then refuseP m!"a guard on a `failed` binding"
+    match s.roots[ki]! with
+    | none => sh.set { s with roots := s.roots.set! ki (some (p, α)) }
+    | some (p', α') =>
+      unless p == p' && α == α' do
+        refuseP m!"the guard binds the root {p}, but the variable is realised by the hole on {p'}"
+    guardInfo := some (lem, site, ec, g, C)
+  let s ← sh.get
+  -- Every `free` binding is realised by a hole a reader uses.
+  for i in [0:binds.size] do
+    if !s.failed[i]! && s.roots[i]!.isNone then
+      refuseP m!"the shared binding {i + 1} is `free` and unused: no hole realises it"
+  let X : List (List Nat) := (s.roots.toList.filterMap id).map (·.1)
+  -- The realisation and the bindings.
+  let mut bsE := Lean.mkConst ``Cleap.Bridge.PairEnv.Binds.nil
+  let mut R ← `(Cleap.Bridge.PairEnvKit.Real.nil)
+  for i in [0:binds.size] do
+    bsE ← mkAppM ``Cleap.Bridge.PairEnv.Binds.snoc #[bsE, binds[i]!]
+    match s.roots[i]! with
+    | some (p, α) =>
+      let pl := (p.map fun k => (Syntax.mkNumLit (toString k) : Term)).toArray
+      R ← `(Cleap.Bridge.PairEnvKit.Real.free (α := $(mkCIdent α)) $R [$pl,*])
+    | none => R ← `(Cleap.Bridge.PairEnvKit.Real.failed $R)
+  let bsS ← exprToSyntax bsE
+  R ← `(($R : Cleap.Bridge.PairEnvKit.Real $bsS))
+  let e₁S ← exprToSyntax e₁
+  let e₂S ← exprToSyntax e₂
+  let tAS ← exprToSyntax tA
+  let tBS ← exprToSyntax tB
+  let Xs ← rootsStx X
+  let hP ← `(by first | (intro n; rfl) | (intro n; cases n <;> rfl))
+  let hbc ← `(Cleap.Bridge.PairEnvKit.hbc_of $R (by decide) (by decide))
+  let anyPriv := mA.privRoot.isSome || mB.privRoot.isSome
+  let KA := mA.privRoot.toList
+  let KB := mB.privRoot.toList
+  let mut lines : Array MessageData := #[]
+  let (val, ruleName, mergeName, agree) ← match guardInfo with
+    | none =>
+      if !anyPriv then
+        let v ← `(Cleap.Bridge.PairEnv.SourceLevel.env_rule (A := fun _ => $tAS) (B := fun _ => $tBS)
+          $hP $bsS $e₁S $e₂S (fun _ => Cleap.Bridge.PairEnvKit.Real.env $R) Cleap.Bridge.PairEnv.extSame
+          (Cleap.Bridge.PairEnvKit.hbs_of $R) (fun ρ _ _ hb _ _ => $hbc ρ hb)
+          (Cleap.Bridge.PairEnvKit.sA_of $(← fsStx mA)) (Cleap.Bridge.PairEnvKit.sA_of $(← fsStx mB))
+          (Cleap.Bridge.PairEnvKit.cSame_of $(← fcStx mA)) (Cleap.Bridge.PairEnvKit.cSame_of $(← fcStx mB))
+          Cleap.Bridge.PairEnv.merge_same)
+        pure (v, ``Cleap.Bridge.PairEnv.SourceLevel.env_rule, ``Cleap.Bridge.PairEnv.merge_same, false)
+      else
+        let KAX ← rootsStx (X ++ KA)
+        let KBX ← rootsStx (X ++ KB)
+        let ov ← `(fun _ p ha hb => (by decide : ∀ p, p ∈ $KAX → p ∈ $KBX → p ∈ $Xs) p ha hb)
+        let v ← `(Cleap.Bridge.PairEnv.SourceLevel.env_rule (A := fun _ => $tAS) (B := fun _ => $tBS)
+          $hP $bsS $e₁S $e₂S (fun _ => Cleap.Bridge.PairEnvKit.Real.env $R)
+          (Cleap.Bridge.PairEnv.extAgree $Xs)
+          (Cleap.Bridge.PairEnvKit.hbs_of $R) (fun ρ _ _ hb _ _ => $hbc ρ hb)
+          (Cleap.Bridge.PairEnvKit.sA_of $(← fsStx mA)) (Cleap.Bridge.PairEnvKit.sA_of $(← fsStx mB))
+          (Cleap.Bridge.PairEnvKit.cAgree_of $(← fcaStx R X mA))
+          (Cleap.Bridge.PairEnvKit.cAgree_of $(← fcaStx R X mB))
+          (Cleap.Bridge.PairEnv.merge_of_mergeOn (Cleap.Bridge.PairFrame.MergeOn.of_reads
+            (fun _ => $KAX) (fun _ => $KBX) (fun _ => $(← readsStx KAX mA))
+            (fun _ => $(← readsStx KBX mB)) $ov (Cleap.Bridge.PairFrame.Mono.const _ _)
+            (Cleap.Bridge.PairFrame.Mono.const _ _))))
+        pure (v, ``Cleap.Bridge.PairEnv.SourceLevel.env_rule, ``Cleap.Bridge.PairFrame.MergeOn.of_reads, true)
+    | some (lem, site, ecE, gE, CE) =>
+      let ecS ← exprToSyntax ecE
+      let gS ← exprToSyntax gE
+      let CS ← exprToSyntax CE
+      let KG := [site]
+      let KGX ← rootsStx (X ++ KG)
+      let KAX ← rootsStx (X ++ KA)
+      let KBX ← rootsStx (X ++ KB)
+      let L := mkCIdent lem
+      let v ← `(Cleap.Bridge.PairEnvGuard.SourceLevel.env_guard_rule (A := fun _ => $tAS)
+          (B := fun _ => $tBS) (g := fun _ => $gS) (C := fun _ => $CS)
+          $hP $bsS $ecS $e₁S $e₂S (fun _ => Cleap.Bridge.PairEnvKit.Real.env $R)
+          (Cleap.Bridge.PairEnv.extAgree $Xs) (Cleap.Bridge.PairEnv.extAgree $Xs)
+          (Cleap.Bridge.PairEnvKit.hbs_of $R) (fun ρ _ _ hb _ _ _ => $hbc ρ hb)
+          (Cleap.Bridge.PairEnvKit.gS_of (Cleap.Bridge.PairEnvKit.GS.var_const $L fun _ => rfl))
+          (Cleap.Bridge.PairEnvKit.sA_of $(← fsStx mA)) (Cleap.Bridge.PairEnvKit.sA_of $(← fsStx mB))
+          (Cleap.Bridge.PairEnvKit.gAgree_of (Cleap.Bridge.PairEnvKit.GC.var_const $L fun _ => rfl))
+          (Cleap.Bridge.PairEnvKit.cAgree_of $(← fcaStx R X mA))
+          (Cleap.Bridge.PairEnvKit.cAgree_of $(← fcaStx R X mB))
+          (Cleap.Bridge.PairEnvGuard.MergeExt3.of_reads (fun _ => $(← rootsStx KG))
+            (fun _ => $(← rootsStx KA)) (fun _ => $(← rootsStx KB))
+            (fun _ => Cleap.Bridge.PairEnvGuard.readsG_bind (K := $KGX) ⟨by decide, trivial, trivial⟩)
+            (fun _ => $(← readsStx KAX mA)) (fun _ => $(← readsStx KBX mB))
+            $(← disjStx KG X) $(← disjStx KA X) $(← disjStx KG KA) $(← disjStx KG KB)
+            $(← disjStx KA KB)
+            (Cleap.Bridge.PairEnvGuard.MonoG.const _ _) (Cleap.Bridge.PairFrame.Mono.const _ _)
+            (Cleap.Bridge.PairFrame.Mono.const _ _)))
+      lines := lines.push m!"guard: rule guard ({lem}), the constraint's own ID {site} is its private root; keeps the realisation (extSame), stated as extAgree for the merge"
+      pure (v, ``Cleap.Bridge.PairEnvGuard.SourceLevel.env_guard_rule,
+        ``Cleap.Bridge.PairEnvGuard.MergeExt3.of_reads, true)
+  let pf ← try
+      withoutErrToSorry do
+        let e ← elabTermEnsuringType val stmt
+        synthesizeSyntheticMVarsNoPostponing
+        instantiateMVars e
+    catch ex =>
+      let em : MessageData := ex.toMessageData
+      refuseP m!"the obligations do not check (a root not typed in `{q}.ctx`, or roots that are \
+        not distinct): {em}"
+  if pf.hasMVar || pf.hasSyntheticSorry then refuseP m!"internal: the proof is not determined"
+  let name := q ++ `source
+  addGenTheorem name stmt pf
+  Cleap.Meta.recordDeclOrigin name cmdName
+  Cleap.Meta.registerCapability name q .source none (origin := some cmdName)
+  let realText := String.intercalate ", " <| (List.range binds.size).map fun i =>
+    match s.roots[i]! with
+    | some (p, _) => s!"binding {i + 1}: free, the hole on {p}"
+    | none => s!"binding {i + 1}: failed, ⊥ (not demanded)"
+  let rules := #[`hbs_of, `hbc_of] ++ (if guardInfo.isSome then #[`guard] else #[]) ++
+    mA.rules ++ mB.rules
+  return m!"{name}: one application of `{ruleName}`; realisation: {realText}; shared roots {X}\n\
+    field 1: {extText mA agree}\nfield 2: {extText mB agree}\n" ++
+    MessageData.joinSep lines.toList "\n" ++ (if lines.isEmpty then m!"" else m!"\n") ++
+    m!"merge: {mergeName}; rules: {histogram rules}\nregistered as `source`"
+
+syntax (name := logicPairSource) "#logic_pair_source " ident : command
+
+/-- `#logic_pair_source q`: emits and registers `q.source` (atomic: a refusal adds nothing). -/
+@[command_elab logicPairSource] def elabLogicPairSource : Command.CommandElab := fun stx => do
+  let q ← Command.liftTermElabM (queryOf stx[1])
+  if (← getEnv).contains (q ++ `source) then
+    throwError m!"#logic_pair_source: `{q ++ `source}` already exists; nothing is added"
+  let env₀ ← getEnv
+  let msgs₀ := (← get).messages
+  try
+    let msg ← Command.liftTermElabM (emit q)
+    logInfo msg
+  catch e =>
+    setEnv env₀
+    modify fun st => { st with messages := msgs₀ }
+    throw e
+
+syntax (name := logicPairShape) "#logic_pair_shape " term : command
+
+/-- `#logic_pair_shape P`: the shape check alone, on a program `P` (M1: hand programs such as a
+pair cut at fuel 0). -/
+@[command_elab logicPairShape] def elabLogicPairShape : Command.CommandElab := fun stx =>
+  Command.liftTermElabM do
+    let P ← elabTerm stx[1] none
+    synthesizeSyntheticMVarsNoPostponing
+    let P ← instantiateMVars P
+    let (g?, _) ← checkShape P
+    logInfo m!"#logic_pair_shape: {if g?.isSome then "a guarded pair" else "a pair"} at every fuel checked (fuel 0 and 1 agree)"
+
+end Cleap.Meta.PairEnvEmit
