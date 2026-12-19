@@ -29,7 +29,7 @@ namespace Cleap.Bridge.E5Registration
 inductive Col where | r | g
 
 /--
-info: registration: deriving handler `Cleap.Lifted`: recorded 106, types 6, source 0, auxiliaries 216, known 1, remainder 0
+info: registration: deriving handler `Cleap.Lifted`: recorded 106, types 6, source 0, auxiliaries 216, known 0, remainder 0
   recorded Cleap.Bridge.E5Registration.Col.L.TY_of_typed (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.E5Registration.Col.L.approx_refl (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.E5Registration.Col.L.branch (Cleap.Meta.generatedExt)
@@ -71,6 +71,7 @@ info: registration: deriving handler `Cleap.Lifted`: recorded 106, types 6, sour
   recorded Cleap.Bridge.E5Registration.Col.L.instLawfulProbe (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.E5Registration.Col.L.instLegalProbe (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.E5Registration.Col.L.instLegalShape (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.E5Registration.Col.L.instLifted (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.E5Registration.Col.L.instMonoSem (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.E5Registration.Col.L.instMonoTarget (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.E5Registration.Col.L.instNonDet (Cleap.Meta.generatedExt)
@@ -358,7 +359,6 @@ info: registration: deriving handler `Cleap.Lifted`: recorded 106, types 6, sour
   auxiliary _private.Cleap.Bridge.E5Registration.0.Cleap.Bridge.E5Registration.Col.L.toRef.match_1.eq_6 (matcher of Cleap.Bridge.E5Registration.Col.L.toRef.match_1)
   auxiliary _private.Cleap.Bridge.E5Registration.0.Cleap.Bridge.E5Registration.Col.L.toRef.match_1.eq_7 (matcher of Cleap.Bridge.E5Registration.Col.L.toRef.match_1)
   auxiliary _private.Cleap.Bridge.E5Registration.0.Cleap.Bridge.E5Registration.Col.L.toRef.match_1.splitter (matcher of Cleap.Bridge.E5Registration.Col.L.toRef.match_1)
-  known unrecorded Cleap.Bridge.E5Registration.Col.L.instLifted (step E5.1b)
 -/
 #guard_msgs in
 #registration_check deriving Cleap.Lifted in
@@ -368,10 +368,11 @@ deriving instance Cleap.Lifted for Col
 inductive Tree where | leaf | node (l r : Tree)
 
 /--
-info: registration: deriving handler `Cleap.Lifted`: recorded 8, types 1, source 0, auxiliaries 61, known 1, remainder 0
+info: registration: deriving handler `Cleap.Lifted`: recorded 9, types 1, source 0, auxiliaries 61, known 0, remainder 0
   recorded Cleap.Bridge.E5Registration.Tree.L.branch (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.E5Registration.Tree.L.choice? (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.E5Registration.Tree.L.embed (Cleap.Meta.generatedExt)
+  recorded Cleap.Bridge.E5Registration.Tree.L.instLifted (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.E5Registration.Tree.L.instNonDet (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.E5Registration.Tree.L.instNormalize (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.E5Registration.Tree.L.narrow (Cleap.Meta.generatedExt)
@@ -439,7 +440,6 @@ info: registration: deriving handler `Cleap.Lifted`: recorded 8, types 1, source
   auxiliary Cleap.Bridge.E5Registration.Tree.L.resolve._unsafe_rec (compilation of Cleap.Bridge.E5Registration.Tree.L.resolve)
   auxiliary Cleap.Bridge.E5Registration.Tree.L.resolve.match_1 (matcher of Cleap.Bridge.E5Registration.Tree.L.resolve)
   auxiliary Cleap.Bridge.E5Registration.Tree.L.resolve.match_2 (matcher of Cleap.Bridge.E5Registration.Tree.L.resolve)
-  known unrecorded Cleap.Bridge.E5Registration.Tree.L.instLifted (step E5.1b)
 -/
 #guard_msgs in
 #registration_check deriving Cleap.Lifted in
@@ -448,10 +448,11 @@ deriving instance Cleap.Lifted for Tree
 inductive Box (α : Type) where | mk (a : α)
 
 /--
-info: registration: deriving handler `Cleap.Lifted`: recorded 8, types 1, source 0, auxiliaries 51, known 1, remainder 0
+info: registration: deriving handler `Cleap.Lifted`: recorded 9, types 1, source 0, auxiliaries 51, known 0, remainder 0
   recorded Cleap.Bridge.E5Registration.Box.L.branch (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.E5Registration.Box.L.choice? (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.E5Registration.Box.L.embed (Cleap.Meta.generatedExt)
+  recorded Cleap.Bridge.E5Registration.Box.L.instLifted (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.E5Registration.Box.L.instNonDet (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.E5Registration.Box.L.instNormalize (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.E5Registration.Box.L.narrow (Cleap.Meta.generatedExt)
@@ -509,7 +510,6 @@ info: registration: deriving handler `Cleap.Lifted`: recorded 8, types 1, source
   auxiliary Cleap.Bridge.E5Registration.Box.L.probe._unsafe_rec (compilation of Cleap.Bridge.E5Registration.Box.L.probe)
   auxiliary Cleap.Bridge.E5Registration.Box.L.probe.match_1 (matcher of Cleap.Bridge.E5Registration.Box.L.probe)
   auxiliary Cleap.Bridge.E5Registration.Box.L.resolve.match_1 (matcher of Cleap.Bridge.E5Registration.Box.L.resolve)
-  known unrecorded Cleap.Bridge.E5Registration.Box.L.instLifted (step E5.1b)
 -/
 #guard_msgs in
 #registration_check deriving Cleap.Lifted in
@@ -521,15 +521,17 @@ inductive Od where | s (e : Ev)
 end
 
 /--
-info: registration: deriving handler `Cleap.Lifted`: recorded 10, types 2, source 0, auxiliaries 99, known 2, remainder 0
+info: registration: deriving handler `Cleap.Lifted`: recorded 12, types 2, source 0, auxiliaries 99, known 0, remainder 0
   recorded Cleap.Bridge.E5Registration.Ev.L.branch (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.E5Registration.Ev.L.choice? (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.E5Registration.Ev.L.embed (Cleap.Meta.generatedExt)
+  recorded Cleap.Bridge.E5Registration.Ev.L.instLifted (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.E5Registration.Ev.L.instNonDet (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.E5Registration.Ev.L.narrow (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.E5Registration.Od.L.branch (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.E5Registration.Od.L.choice? (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.E5Registration.Od.L.embed (Cleap.Meta.generatedExt)
+  recorded Cleap.Bridge.E5Registration.Od.L.instLifted (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.E5Registration.Od.L.instNonDet (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.E5Registration.Od.L.narrow (Cleap.Meta.generatedExt)
   type Cleap.Bridge.E5Registration.Ev.L
@@ -633,8 +635,6 @@ info: registration: deriving handler `Cleap.Lifted`: recorded 10, types 2, sourc
   auxiliary Cleap.Bridge.E5Registration.Od.L.s.injEq (constructor fact of Cleap.Bridge.E5Registration.Od.L.s)
   auxiliary Cleap.Bridge.E5Registration.Od.L.s.noConfusion (noConfusion of Cleap.Bridge.E5Registration.Od.L.s)
   auxiliary Cleap.Bridge.E5Registration.Od.L.s.sizeOf_spec (constructor fact of Cleap.Bridge.E5Registration.Od.L.s)
-  known unrecorded Cleap.Bridge.E5Registration.Ev.L.instLifted (step E5.1b)
-  known unrecorded Cleap.Bridge.E5Registration.Od.L.instLifted (step E5.1b)
 -/
 #guard_msgs in
 #registration_check deriving Cleap.Lifted in
@@ -1400,7 +1400,7 @@ info: 36 entry points:
 #registration_entry_points
 
 /--
-info: registration: all 36 entry points of the generator have a passing registration fixture; 5 known unrecorded declarations, all met
+info: registration: all 36 entry points of the generator have a passing registration fixture; 0 known unrecorded declarations, all met
 -/
 #guard_msgs in
 #registration_complete
