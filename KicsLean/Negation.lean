@@ -227,7 +227,7 @@ theorem neg_and_of_refuted {P Q : Evidence Γ} {G H : Valuation → Prop} {σ : 
   hdec.elim (fun hg => .inr (hQ σ ha (fun hh => h ⟨hg, hh⟩))) (fun hg => .inl (hP σ ha hg))
 
 /-- W10: a certified joint refutation of a conjunction, kept as a proof of `¬ (G ∧ H)` at every
-admissible valuation. It is not negative evidence, and the strong dual is not changed to admit
+admissible valuation. It is not negative evidence, and the strong dual is not changed to accept
 it (`refutation_not_neg` in the tests). -/
 def JointRefutation (Γ : TypingCtx) (G H : Valuation → Prop) : Prop :=
   ∀ σ, Admissible Γ σ → ¬ (G σ ∧ H σ)
