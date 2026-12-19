@@ -16,7 +16,8 @@ allocated below it), and a quantified `U` otherwise (a match site's unit, a func
 atoms of its own). Hypotheses: a connected argument is in the frame (`KeyS σ K ⊥ a`: every post
 is the frame's, the posts of a shared value); a continuation maps frame values into its own
 region (`under s'` for one with a supply `s'`, else `R`). The frame `K` is quantified, so a call
-can share a value by `KeyS.bind`.
+can share a value by `KeyS.bind`: where the plain walk fails, a guarded value passed into a call
+is shared at its binding (`KeyS.share`, step P14; `shareGoal`, `cleap_keys_shared`).
 
 Proofs are syntax-directed by `cleap_keys` (the walker of `Cleap.Meta.MonoTac`): the composition
 lemmas keep sites' regions apart (`Disj`, closed by the generated site literals), a lemma's
@@ -136,6 +137,151 @@ elab "cleap_keys_inv " "[" ls:ident,* "]" : tactic => Tactic.withMainContext do
       catch _ => s.restore
   Tactic.replaceMainGoal [g]
 
+/-! ## Sharing at a binding (step P14) -/
+
+/-- Whether `e` may post: it contains an atom (`&>`, `atom!`) or a call of a function with keys
+(`heads`). A value without posts needs no sharing: it is in every frame. -/
+def mayPost (heads : Array Name) (e : Expr) : Bool :=
+  (e.find? fun s => match s.getAppFn.constName? with
+    | some c => c == ``KicsLean.ensure.L || c == ``KicsLean.linAtom || heads.contains c
+    | none => false).isSome
+
+/-- The arguments of calls in `e` (a call: a function with keys, `heads`, or a local function),
+outermost first, that are closed (no loose bound variable), not locals, and not already in the
+frame (`frame`); the walk doesn't descend into a frame value. -/
+partial def callArgs (heads : Array Name) (frame : Array Expr) (e : Expr) (acc : Array Expr) :
+    Array Expr :=
+  if frame.contains e then acc else
+  match e with
+  | .app .. =>
+    let f := e.getAppFn
+    let args := e.getAppArgs
+    let isCall := match f with
+      | .const c _ => heads.contains c
+      | .fvar _ => true
+      | _ => false
+    let acc := if isCall then
+        args.foldl (init := acc) fun acc a =>
+          if a.hasLooseBVars || a.isFVar || frame.contains a || acc.contains a then acc
+          else acc.push a
+      else acc
+    args.foldl (init := acc) fun acc a => callArgs heads frame a acc
+  | .lam _ _ b _ => callArgs heads frame b acc
+  | .letE _ _ v b _ => callArgs heads frame b (callArgs heads frame v acc)
+  | .mdata _ b => callArgs heads frame b acc
+  | _ => acc
+
+/-- **The origins of a goal `KeyS σ K R t`**: the guarded values `t` passes into calls that are
+not in the frame. An origin is read off the term: the lift inlines a `let`, so a value bound
+once appears as one closed subterm, the same term (with the same supply sites) at each of its
+reads (Y3, see `shareGoal`). -/
+def origins (env : Environment) (heads : Array Name) (g : MVarId) : MetaM (Array Expr) :=
+  g.withContext do
+    let ty ← whnfR (← instantiateMVars (← g.getType))
+    unless ty.isAppOfArity ``KicsLean.KeyS 7 do return #[]
+    let t := ty.appArg!
+    let mut frame : Array Expr := #[]
+    for d in ← getLCtx do
+      if d.isImplementationDetail then continue
+      let dty ← instantiateMVars d.type
+      if dty.isAppOfArity ``KicsLean.KeyS 7 && dty.getAppArgs[5]!.isConstOf ``KicsLean.Region.bot then
+        frame := frame.push dty.appArg!
+    let cands := callArgs heads frame t #[]
+    cands.filterM fun a => do
+      unless mayPost heads a do return false
+      let aty ← whnf (← inferType a)
+      return (keysConnection? env aty).isSome || isKeysPair env aty
+
+/-- **Y1's rule in the walk** (step P14): shares the first origin `a` of the goal (outermost) by
+`KicsLean.KeyS.share`, then the next ones in the consumer, and the producer's own inside it.
+Returns the goals left for `cleap_keys`, in the order it must close them (the consumer fixes its
+region, the producer its own, then their disjointness and the inclusion).
+
+The consumer's frame `K'` extends `K`, so each frame value of the context (`KeyS σ K ⊥ x`) is
+carried into `K'` (`KeyS.frame_mono`). A continuation's hypothesis is stated at `K` and is not
+carried: a body that needs it after a sharing step gets no keys (recorded by `#logic_keys`).
+
+**Why the rule is sound for the walk's origins (Y3).** `KeyS.share` is a theorem for any term
+`a`; what the walk must get right is which reads are reads of *one* value. An origin is a
+closed subterm of the lifted body: the lift inlines a `let`, so a value bound once and read
+twice is one term, with one set of supply sites, and at a fixed valuation its posts and payloads
+are one (`KeyS.eq`). Two evaluations of the same producer syntax are two terms (the lift gives
+each its own supply sites), hence two origins, shared separately with disjoint regions (`Disj`
+from the site literals). The same guard syntax inside two invocations with different
+environments is two terms as well (different supplies or arguments), so it is never taken for
+one origin. The origin comes from the binding, as the inlined term; step V13's sharing identity
+(`G.eq_def`) would name it before inlining, when available. -/
+partial def shareGoal (env : Environment) (heads : Array Name) (fuel : Nat) (g : MVarId) :
+    MetaM (List MVarId) := do
+  if fuel == 0 then return [g]
+  let (_, g) ← g.intros
+  let os ← origins env heads g
+  let some a := os[0]? | return [g]
+  g.withContext do
+    let ty ← whnfR (← instantiateMVars (← g.getType))
+    let args := ty.getAppArgs
+    let K := args[4]!
+    -- `KeyS.share`'s binders: σ, the two types, their instances, K, R, Ua, U, t, a.
+    let La ← inferType a
+    let nd ← synthInstance (mkApp (mkConst ``KicsLean.NonDet) La)
+    let ks ← synthInstance (mkApp2 (mkConst ``KicsLean.KeyShape) La nd)
+    let Ua ← mkFreshExprMVar (mkConst ``KicsLean.Region)
+    let U ← mkFreshExprMVar (mkConst ``KicsLean.Region)
+    let e := mkAppN (mkConst ``KicsLean.KeyS.share) #[args[3]!, La, args[0]!, nd, ks, args[1]!,
+      args[2]!, K, args[5]!, Ua, U, args[6]!, a]
+    let gs ← g.apply e
+    let gs ← gs.filterM fun m => do
+      return !(← instantiateMVars (← m.getType)).isConstOf ``KicsLean.Region
+    let [hf, ha, hd, hs] := gs | throwError "keys sharing: unexpected goals {gs}"
+    -- The consumer: `K'`, its growth, the producer in it; the context's frame values carried.
+    let (fvs, hf) ← hf.introN 3
+    let hf ← hf.withContext do
+      let hext := mkFVar fvs[1]!
+      let mut hf := hf
+      for d in ← getLCtx do
+        if d.isImplementationDetail then continue
+        let dty ← instantiateMVars d.type
+        unless dty.isAppOfArity ``KicsLean.KeyS 7 do continue
+        let dargs := dty.getAppArgs
+        unless dargs[5]!.isConstOf ``KicsLean.Region.bot && dargs[4]! == K do continue
+        let pr ← mkAppM ``KicsLean.KeyS.frame_mono #[hext, d.toExpr]
+        let pty ← inferType pr
+        let (_, hf') ← (← hf.assert (← mkFreshUserName `hfr) pty pr).intro1
+        hf := hf'
+      pure hf
+    let hfs ← shareGoal env heads (fuel - 1) hf
+    let has ← shareGoal env heads (fuel - 1) ha
+    return hfs ++ has ++ [hd, hs]
+
+/-- The functions with keys among the walk's lemmas: `f.keys ↦ f`. -/
+def keysHeads (ls : Array Name) : Array Name :=
+  ls.filterMap fun l => match l with
+    | .str p "keys" => some p
+    | _ => none
+
+/-- `cleap_keys_shared [l₁, …]`: `cleap_keys [l₁, …]`; where it fails, the goal's origins are
+shared first (`shareGoal`, step P14) and `cleap_keys` closes what is left. On failure the error
+is the first attempt's. -/
+elab "cleap_keys_shared " "[" ls:ident,* "]" : tactic => do
+  let s ← saveState
+  try
+    Tactic.evalTactic (← `(tactic| cleap_keys [$ls,*]))
+  catch ex =>
+    s.restore
+    let names ← ls.getElems.mapM fun l => realizeGlobalConstNoOverloadWithInfo l
+    let heads := keysHeads names
+    let (_, g) ← (← Tactic.getMainGoal).intros
+    -- No origin: nothing to share; the first attempt's error stands.
+    if (← origins (← getEnv) heads g).isEmpty then s.restore; throw ex
+    try
+      let gs ← shareGoal (← getEnv) heads 8 g
+      for sg in gs do
+        if ← sg.isAssigned then continue
+        Tactic.setGoals [sg]
+        Tactic.evalTactic (← `(tactic| cleap_keys [$ls,*]))
+      Tactic.setGoals []
+    catch _ => s.restore; throw ex
+
 /-- `KeyS σ K R t`. -/
 def keysExpr (σ K R t : Expr) : MetaM Expr :=
   mkAppOptM ``KicsLean.KeyS #[none, none, none, σ, K, R, t]
@@ -241,7 +387,7 @@ def keysPlain (lift : Name) : CommandElabM Unit := do
     (← `(Parser.Tactic.tacticSeq|
       intro $names*
       simp only [$unf,*]
-      cleap_keys [$lemmas,*]))
+      cleap_keys_shared [$lemmas,*]))
   modifyEnv fun env => keysExt.addEntry env (lift, lift ++ `keys)
   recordGeneratedProofs #[lift ++ `keys]
 
@@ -291,7 +437,7 @@ def keysGroup (units : Array Name) : CommandElabM Unit := do
   let groupName := units[0]! ++ `G_keys_all
   let names := freshIdents groupStmt (nCommon + 4)
   let xId := names.back!
-  let close ← `(tactic| cleap_keys [$lemmas,*])
+  let close ← `(tactic| cleap_keys_shared [$lemmas,*])
   let inv ← `(tactic| cleap_keys_inv [$invs,*])
   liftTermElabM <| addTheorem groupName groupStmt (← `(Parser.Tactic.tacticSeq|
     intro $names*
@@ -324,7 +470,7 @@ def keysGroup (units : Array Name) : CommandElabM Unit := do
     proofs := proofs.push (gNames[j]! ++ `keys)
   -- 3. The fuel wrappers, by induction on the fuel.
   let gProofs := gNames.map fun g => mkCIdent (g ++ `keys)
-  let closeL ← `(tactic| cleap_keys [$(lemmas ++ gProofs),*])
+  let closeL ← `(tactic| cleap_keys_shared [$(lemmas ++ gProofs),*])
   let lIds := lNames.map mkCIdent
   let lStmt ← liftTermElabM do
     withLocalDeclD `n (mkConst ``Nat) fun n => do
