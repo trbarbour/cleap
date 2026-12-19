@@ -33,6 +33,7 @@ exempt=(
   'Cleap/Meta/MonoTac.lean'
   'Cleap/Meta/Names.lean'
   'Cleap/Meta/Plan.lean'
+  'Cleap/Meta/PairEnvEmit.lean'
   'Cleap/Meta/PairGen.lean'
   'Cleap/Meta/PairTarget.lean'
   'Cleap/Meta/Surface.lean'
