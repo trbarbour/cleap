@@ -3,6 +3,8 @@ import Cleap.Bridge.B5Tests
 import Cleap.Meta.CountGate
 import Cleap.Tests.CapsuleCount
 import Audit.Registration
+import Cleap.Meta.PairTarget
+import Cleap.Bridge.RecSupply
 
 open Cleap.Tests (N)
 open Cleap.Tests.N
@@ -1035,6 +1037,25 @@ info: registration: command `Cleap.Meta.PairGen.«_aux_Cleap_Meta_PairTarget___e
 #registration_check command Cleap.Meta.PairGen.«_aux_Cleap_Meta_PairTarget___elabRules_Cleap_Meta_PairGen_command#logic_target__1» in
 #logic_target e5q
 
+/-- An allocating recursion (step V10's `addTwo`, renamed): both branches read one recursive
+result. -/
+@[logic] def e5addTwo : N → N → N
+  | .zero, y => y
+  | .succ x, y =>
+    let r := e5addTwo x y
+    N.succ r <|> N.succ (N.succ r)
+
+-- `#logic_rec_supply` (step V10): its equation with the model is a recorded generated proof.
+/--
+info: Cleap.Bridge.E5Registration.e5addTwo.toRef_recS
+---
+info: registration: command `Cleap.Meta.PairGen.«_aux_Cleap_Meta_PairTarget___elabRules_Cleap_Meta_PairGen_command#logic_rec_supply__1»`: recorded 1, types 0, source 0, auxiliaries 0, known 0, remainder 0
+  recorded Cleap.Bridge.E5Registration.e5addTwo.toRef_recS (Cleap.Meta.generatedProofExt)
+-/
+#guard_msgs in
+#registration_check command Cleap.Meta.PairGen.«_aux_Cleap_Meta_PairTarget___elabRules_Cleap_Meta_PairGen_command#logic_rec_supply__1» in
+#logic_rec_supply e5addTwo
+
 /--
 info: #logic_derive_claims Cleap.Bridge.E5Registration.e5q at Cleap.Bridge.defaultSchedule:
   Cleap.Bridge.E5Registration.e5q.certified: added, registered as `certified`
@@ -1312,7 +1333,7 @@ open Audit.Registration in
 #guard missingChecks #[(.command, `a)] #[(.command, `a)] [`k] [`k] == []
 
 /--
-info: 35 entry points:
+info: 36 entry points:
   attribute logic_capability
   attribute logic_evidence
   attribute logic_narrowing
@@ -1342,6 +1363,7 @@ info: 35 entry points:
   command Cleap.Meta.elabLogicMutual
   command Cleap.Meta.elabLogicTier
   command Cleap.Meta.elabLogicTyping
+  command Cleap.Meta.PairGen.«_aux_Cleap_Meta_PairTarget___elabRules_Cleap_Meta_PairGen_command#logic_rec_supply__1»
   command Cleap.Meta.PairGen.«_aux_Cleap_Meta_PairTarget___elabRules_Cleap_Meta_PairGen_command#logic_target__1»
   command Cleap.Meta.PairGen.elabLogicDeriveClaims
   command Cleap.Meta.PairGen.elabLogicPairing
@@ -1353,7 +1375,7 @@ info: 35 entry points:
 #registration_entry_points
 
 /--
-info: registration: all 35 entry points of the generator have a passing registration fixture; 5 known unrecorded declarations, all met
+info: registration: all 36 entry points of the generator have a passing registration fixture; 5 known unrecorded declarations, all met
 -/
 #guard_msgs in
 #registration_complete

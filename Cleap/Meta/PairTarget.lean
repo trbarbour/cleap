@@ -1,6 +1,7 @@
 import Lean
 import Cleap.Bridge.PairGenRules
 import Cleap.Bridge.Extract
+import Cleap.Bridge.RecLSLift
 
 /-!
 # Cleap.Meta.PairTarget: the target side of a generated pairing (step V4)
@@ -415,6 +416,124 @@ def recToRef (L : Name) : MetaM Name := do
   addGenTheorem thm ty val
   return thm
 
+/-- `toRef` of a step body over the lifted predecessor `p` and recursive result `q`, normalised by
+`simp only` with `toRef` through a binary choice and the number constructors, and the two lifted
+variables replaced by their reference counterparts `p'`, `q'`. Refuses a body whose `toRef` keeps
+`p` or `q` under anything else. Returns the reference body and the simp proof of
+`(body).toRef = result[p.toRef / p', q.toRef / q']`. -/
+def stepRefS (G : Name) (body p q p' q' : Expr) : MetaM (Expr × Expr) := do
+  let mut thms : SimpTheorems := {}
+  for l in #[``Cleap.Bridge.AtomPairedGen.toRef_choice2, ``Cleap.Bridge.PairGenRules.toRef_succ,
+      ``Cleap.Bridge.PairGenRules.toRef_zero] do
+    thms ← thms.addConst l
+  let ctx ← Simp.mkContext {} (simpTheorems := #[thms])
+  let lhs ← mkAppM ``Cleap.Tests.N.L.toRef #[body]
+  let (r, _) ← simp lhs ctx
+  let pf ← match r.proof? with
+    | some pr => pure pr
+    | none => mkEqRefl lhs
+  let pr ← mkAppM ``Cleap.Tests.N.L.toRef #[p]
+  let qr ← mkAppM ``Cleap.Tests.N.L.toRef #[q]
+  let e₁ := (← kabstract r.expr qr).instantiate1 q'
+  let e := (← kabstract e₁ pr).instantiate1 p'
+  if e.containsFVar p.fvarId! || e.containsFVar q.fvarId! then
+    refuse m!"`{G}`'s step is not built from number constructors and binary choices over its \
+      recursive result:{indentExpr body}"
+  return (e, pf)
+
+/-- **`f.toRef_recS`, step V10.1 (H1, L1)**: the equation between the generated lift of a
+recursion **with a supply** and the model, `(f.L n s … x …).toRef = recLS z' st' n s x.toRef` for
+every fuel, supply and argument, by `PairRecGen.IsRecLS.toRef` with every field of `IsRecLS` and
+`IsRecGS` `rfl` and the step's `toRef` by `simp only`. One fixed parameter (the shape the
+generator lifts `addC` to). Refuses, naming the limit: a base case that allocates (it reads the
+supply, H8); a recursive call that changes the parameter or the supply layout; a step not built
+from number constructors and binary choices over the recursive result. The emitter does not call
+this: `recToRef` still refuses an allocating recursion (the step after V10). -/
+def recToRefS (L : Name) : MetaM Name := do
+  let f := L.getPrefix
+  let thm := f ++ `toRef_recS
+  if (← getEnv).contains thm then return thm
+  let G := f ++ `G
+  let Gc := mkConst G
+  let supTy := mkConst ``KicsLean.Supply
+  unless ((← inferType (mkConst L)).find? (·.isConstOf ``KicsLean.Supply)).isSome do
+    refuse m!"`{L}` takes no supply: use the table's `recToRef` (step V10.1 reads a recursion \
+      that allocates)"
+  unless (← inferType Gc).getForallArity == 5 do
+    refuse m!"`{G}` is not one level of a recursion with a supply and one fixed parameter \
+      (no fixed parameter, or two or more, are outside step V10.1)"
+  -- The successor level of `f.L` fixes the argument order of `f.G` (supply, parameter, scrutinee).
+  let some eqsL ← getEqnsFor? L | refuse m!"`{L}` has no equation lemmas"
+  let some eqL := eqsL[1]? | refuse m!"`{L}` is not a fuel recursion"
+  let (ip, ix) ← forallTelescopeReducing (← inferType (mkConst eqL)) fun _ b => do
+    let some (_, _, r) := b.eq? | refuse m!"`{eqL}` is not an equation"
+    lambdaTelescope r fun xs body => do
+      unless body.isAppOf G && xs.size == 3 && body.getAppNumArgs == 5 do
+        refuse m!"`{L}` is not a generated recursion with a supply and one fixed parameter"
+      let gargs := body.getAppArgs
+      unless gargs[2]! == xs[0]! do refuse m!"`{L}` does not pass its supply to `{G}`"
+      let some ip := xs.idxOf? gargs[3]! |
+        refuse m!"`{L}` changes its parameter in the recursive call (outside step V10.1)"
+      let some ix := xs.idxOf? gargs[4]! | refuse m!"`{L}` does not recur on an argument"
+      unless ip ≥ 1 && ix ≥ 1 do refuse m!"`{L}` passes its supply as an argument of `{G}`"
+      -- positions among `f.L`'s two arguments after the supply
+      return (ip - 1, ix - 1)
+  let Lad ← withLocalDeclD `n (mkConst ``Nat) fun n => withLocalDeclD `s supTy fun s =>
+    withLocalDeclD `b liftedTy fun b => withLocalDeclD `x liftedTy fun x => do
+      let args := if ip < ix then #[b, x] else #[x, b]
+      mkLambdaFVars #[n, s, b, x] (mkAppN (mkConst L) (#[n, s] ++ args))
+  let eqZ ← eqnAt G ``Cleap.Tests.N.L.zero
+  let eqS ← eqnAt G ``Cleap.Tests.N.L.succ
+  -- The zero branch: neither the continuation nor the supply (H8: a base case that allocates).
+  let z ← forallTelescopeReducing (← inferType (mkConst eqZ)) fun xs b => do
+    let some (_, _, r) := b.eq? | refuse m!"`{eqZ}` is not an equation"
+    if r.containsFVar xs[0]!.fvarId! then refuse m!"`{G}`'s zero branch uses its continuation"
+    if r.containsFVar xs[2]!.fvarId! then
+      refuse m!"`{G}`'s zero branch reads the supply: a base case that allocates is outside \
+        step V10's rule (H8; `recLS`'s zero branch takes no supply)"
+    mkLambdaFVars #[xs[1]!, xs[3]!] r
+  -- The step: the recursive call at `site 0 s`, abstracted.
+  let st ← forallTelescopeReducing (← inferType (mkConst eqS)) fun xs b => do
+    let some (_, l, r) := b.eq? | refuse m!"`{eqS}` is not an equation"
+    let s0 ← mkAppM ``Cleap.Supply.site #[toExpr (0 : Nat), xs[2]!]
+    let rec_ := mkAppN Gc #[xs[0]!, xs[1]!, s0, xs[3]!, xs[4]!]
+    let r' ← kabstract r rec_
+    withLocalDeclD `r liftedTy fun rv => do
+      let r'' := r'.instantiate1 rv
+      if r''.containsFVar xs[0]!.fvarId! then
+        refuse m!"`{G}`'s step uses its continuation beyond one recursive call at `site 0 s` \
+          (outside step V10.1's layout):{indentExpr l}"
+      mkLambdaFVars #[xs[1]!, xs[2]!, xs[3]!, xs[4]!, rv] r''
+  let hL ← rflFields (← mkAppOptM ``Cleap.Bridge.PairRecGen.IsRecLS.mk
+    #[some liftedTy, some Lad, some Gc]) m!"`{L}` (fuel levels with a supply)"
+  let hG ← rflFields (← mkAppOptM ``Cleap.Bridge.PairRecGen.IsRecGS.mk
+    #[some liftedTy, some Gc, some z, some st]) m!"`{G}` (one level with a supply)"
+  -- The reference zero branch: `toRef` of the generated one (definitional).
+  let z' ← withLocalDeclD `n (mkConst ``Nat) fun n => withLocalDeclD `b liftedTy fun b => do
+    mkLambdaFVars #[n, b] (← mkAppM ``Cleap.Tests.N.L.toRef #[← whnfCore (mkAppN z #[n, b])])
+  let hz ← withLocalDeclD `n (mkConst ``Nat) fun n => withLocalDeclD `b liftedTy fun b => do
+    let l ← mkAppM ``Cleap.Tests.N.L.toRef #[mkAppN z #[n, b]]
+    mkLambdaFVars #[n, b] (← mkEqRefl l)
+  -- The reference step and its proof, by `stepRefS`.
+  let (st', hst) ← withLocalDeclD `n (mkConst ``Nat) fun n => withLocalDeclD `s supTy fun s =>
+    withLocalDeclD `b liftedTy fun b =>
+    withLocalDeclD `p liftedTy fun p => withLocalDeclD `q liftedTy fun q =>
+    withLocalDeclD `p' refTy fun p' => withLocalDeclD `q' refTy fun q' => do
+      let body ← whnfCore (mkAppN st #[n, s, b, p, q])
+      let (e, pf) ← stepRefS G body p q p' q'
+      return (← mkLambdaFVars #[n, s, b, p', q'] e, ← mkLambdaFVars #[n, s, b, p, q] pf)
+  let core ← mkAppOptM ``Cleap.Bridge.PairRecGen.IsRecLS.toRef
+    #[some liftedTy, some Lad, some Gc, some z, some st, some hL, some hG, some z', some st',
+      some hz, some hst]
+  let (ty, val) ← withLocalDeclD `n (mkConst ``Nat) fun n => withLocalDeclD `s supTy fun s =>
+    withLocalDeclD `a liftedTy fun a => withLocalDeclD `b liftedTy fun b => do
+      let xs := #[a, b]
+      let pf := mkAppN core #[n, s, xs[ip]!, xs[ix]!]
+      let ty ← Core.betaReduce (← instantiateMVars (← inferType pf))
+      return (← mkForallFVars #[n, s, a, b] ty, ← mkLambdaFVars #[n, s, a, b] pf)
+  addGenTheorem thm ty val
+  return thm
+
 /-- **`M.toRef_case`**: the reference form of a generated matcher `M.L` on a number, by
 `IsCaseL.toRef` with every field `rfl`. -/
 def caseToRef (L : Name) : MetaM Name := do
@@ -596,5 +715,13 @@ elab "#logic_target " id:ident : command => Elab.Command.liftTermElabM do
   let (src, _) ← Cleap.Bridge.Extract.ofDeclWith q
   let t ← emitTarget q src
   logInfo m!"{t.T}, {t.toRefEq}; callees: {t.callees}"
+
+/-- `#logic_rec_supply f`: emits `f.toRef_recS`, the equation between the generated lift of the
+allocating recursion `f` and the model `recLS` (step V10.1). The pairing emitter does not use it
+yet. -/
+elab "#logic_rec_supply " id:ident : command => Elab.Command.liftTermElabM do
+  let L ← Elab.realizeGlobalConstNoOverloadWithInfo (mkIdentFrom id (id.getId ++ `L))
+  let thm ← recToRefS L
+  logInfo m!"{thm}"
 
 end Cleap.Meta.PairGen
