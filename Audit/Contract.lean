@@ -309,8 +309,8 @@ def specialisationEvidence (lift : Name) (capability : String) (cls : Name) (sp 
         -- theorem states something about both providers. Anything else is no evidence.
         let tyUses := ci.type.getUsedConstants
         let valUses := (ci.value? (allowOpaque := true)).map (·.getUsedConstants) |>.getD #[]
-        let choice := !ci.isTheorem && valUses.contains sp.special
-        let preservation := ci.isTheorem && tyUses.contains sp.general && tyUses.contains sp.special
+        let choice := !(ci matches .thmInfo _) && valUses.contains sp.special
+        let preservation := (ci matches .thmInfo _) && tyUses.contains sp.general && tyUses.contains sp.special
         unless choice || preservation do
           out := out.push s!"{pre}: its agreement `{a}` is neither an explicit choice (a definition whose value uses `{sp.special}`) nor a preservation theorem (whose statement names both `{sp.general}` and `{sp.special}`)"
   return out.toList
