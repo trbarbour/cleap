@@ -101,8 +101,7 @@ section Eq
 variable {α β α' β' : Type} [NonDet α] [Normalize α] [Semantics α α'] [Simulates α α']
   [TermTyping α α'] [BranchTerm α α'] [NonDet β] [Normalize β]
   [Semantics β β'] [Simulates β β'] [TermTyping β β'] [BranchTerm β β']
-  [DemandBound α (β := α')] [DemandBound β (β := β')] [DemandBound.Scoped α (β := α')]
-  [DemandBound.Scoped β (β := β')] [KeyShape α] [KeyShape β]
+  [DemandBound α (β := α')] [DemandBound β (β := β')] [KeyShape α] [KeyShape β]
 
 /-- **The demand bound's posts are the key shape's** (P10.4), when the fields' are. -/
 theorem posts_eq (ha : ∀ σ (t : α), DemandBound.posts (β := α') σ t = KeyShape.posts σ t)

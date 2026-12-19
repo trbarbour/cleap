@@ -30,7 +30,7 @@ namespace Cleap.Bridge.E5Registration
 inductive Col where | r | g
 
 /--
-info: registration: deriving handler `Cleap.Lifted`: recorded 107, types 6, source 0, auxiliaries 216, known 0, remainder 0
+info: registration: deriving handler `Cleap.Lifted`: recorded 106, types 6, source 0, auxiliaries 216, known 0, remainder 0
   recorded Cleap.Bridge.E5Registration.Col.L.TY_of_typed (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.E5Registration.Col.L.approx_refl (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.E5Registration.Col.L.branch (Cleap.Meta.generatedExt)
@@ -57,7 +57,6 @@ info: registration: deriving handler `Cleap.Lifted`: recorded 107, types 6, sour
   recorded Cleap.Bridge.E5Registration.Col.L.instConserves (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.E5Registration.Col.L.instConservesScoped (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.E5Registration.Col.L.instDemandBound (Cleap.Meta.generatedProofExt)
-  recorded Cleap.Bridge.E5Registration.Col.L.instDemandScoped (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.E5Registration.Col.L.instEmbed (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.E5Registration.Col.L.instEmbedSW (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.E5Registration.Col.L.instHoleSW (Cleap.Meta.generatedProofExt)
@@ -1238,7 +1237,7 @@ info: registration: command `Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules
 
 -- The owner scan (step E5.2) reports and adds nothing.
 /--
-info: owner scan: 61 instances of runtime classes on owned lifts, 0 outside their owner
+info: owner scan: 59 instances of runtime classes on owned lifts, 0 outside their owner
 ---
 info: registration: command `Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules_Cleap_Meta_command#logic_owner_scanAll_1»`: recorded 0, types 0, source 0, auxiliaries 0, known 0, remainder 0
 -/

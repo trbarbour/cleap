@@ -1,5 +1,5 @@
 import Cleap.Std.ProdBranch
-import KicsLean.DemandScoped
+import KicsLean.Derive
 
 /-!
 # Cleap.Std.ProdDemand: the product owner's demand bound (step P10.1)
@@ -8,8 +8,9 @@ doc/TASK-P10.md P10.1, J1–J3, J5, G1, I3; Fable's ruling 1 on P10. The derivat
 meaning (`derivation_of_semA`, `KicsLean.Derive`) asks of a result type a `DemandBound`: which
 roots a term can name in a choice or a binding (`roots`), and which atoms a branch can post on the
 path a valuation takes (`posts`). This module gives the product both, **by hand in the owner's
-package and generic in the field types** (D42), from the fields' `DemandBound` and
-`DemandBound.Scoped`, and gives the pair `DemandBound.Scoped` too, so that pairs nest.
+package and generic in the field types** (D42), from the fields' `DemandBound`, whose `posts_mem`
+holds at every scope (step P12.2: the former mixin `DemandBound.Scoped` is folded into the class),
+so that pairs nest.
 
 * **`roots` (J1)**: a conservative universe of possible map keys. The union of the fields' roots,
   the pair's own choices' roots over every alternative, and the roots its binding guards name; for a
@@ -154,8 +155,6 @@ def posts (σ : Valuation) : Prod.L α β → List (ID × LinAtom)
 
 /-! ## The three facts (G1) -/
 
-variable [DemandBound.Scoped α (β := α')] [DemandBound.Scoped β (β := β')]
-
 /-- **G1, `posts_mem` at every scope.** A post or a clash of a pair at a holding branch names an
 atom of `posts`, by the probe's cases in J3's order. -/
 theorem posts_mem {S : TypingCtx} {σ : Valuation} {b : Branch} (hV : b.Valid S) (hH : b.Holds S σ)
@@ -167,8 +166,8 @@ theorem posts_mem {S : TypingCtx} {σ : Valuation} {b : Branch} (hV : b.Valid S)
     intro hΓ g a h
     simp only [posts]
     rcases bprobe_mk_post b x y h with hl | ⟨_, hr⟩
-    · exact List.mem_append_left _ (DemandBound.Scoped.posts_mem hx hΓ hV hH hl)
-    · exact List.mem_append_right _ (DemandBound.Scoped.posts_mem hy hΓ hV hH hr)
+    · exact List.mem_append_left _ (DemandBound.posts_mem hx hΓ hV hH hl)
+    · exact List.mem_append_right _ (DemandBound.posts_mem hy hΓ hV hH hr)
   | @choice Γ i ars alts hi _ ih =>
     intro hΓ g a h
     have hdi := hi.defined hΓ
@@ -210,7 +209,6 @@ theorem posts_mem {S : TypingCtx} {σ : Valuation} {b : Branch} (hV : b.Valid S)
         · simp at h; obtain ⟨rfl, rfl⟩ := h; exact List.mem_cons_self
   | cut => intro _ _ _ h; simp [bprobe] at h
 
-omit [DemandBound.Scoped α (β := α')] [DemandBound.Scoped β (β := β')] in
 /-- **G1, `need_root`.** A demand names a choice whose canonical ID has its root among the pair's. -/
 theorem need_root {b : Branch} {R : List Path} (hR : RootsIn R b.map) :
     ∀ {t : Prod.L α β}, (∀ p ∈ roots t, p ∈ R) → ∀ {c : ID} {ars : List Nat},
@@ -256,7 +254,6 @@ theorem need_root {b : Branch} {R : List Path} (hR : RootsIn R b.map) :
         · cases h
   | cut => intro _ _ _ h; simp [bprobe] at h
 
-omit [DemandBound.Scoped α (β := α')] [DemandBound.Scoped β (β := β')] in
 /-- **G1, `assume_spec`.** An assumption extends the map strictly, by bindings rooted among the
 pair's. -/
 theorem assume_spec {b : Branch} {R : List Path} (hR : RootsIn R b.map) :
@@ -321,13 +318,9 @@ theorem assume_spec {b : Branch} {R : List Path} (hR : RootsIn R b.map) :
 instance instDemandBound : DemandBound (Prod.L α β) (β := α' × β') where
   posts := posts
   roots := roots
-  posts_mem hG hV hH h := posts_mem hV hH hG (fun _ _ h => nomatch h) h
+  posts_mem hG hΓ hV hH h := posts_mem hV hH hG hΓ h
   need_root hR hs h := need_root hR hs h
   assume_spec hR hs h := assume_spec hR hs h
-
-/-- **The product's posts at every scope**, so that pairs nest. -/
-instance instDemandScoped : DemandBound.Scoped (Prod.L α β) (β := α' × β') where
-  posts_mem hG hΓ hV hH h := posts_mem hV hH hG hΓ h
 
 end Cleap.Std.ProdDemand
 
@@ -335,5 +328,3 @@ end Cleap.Std.ProdDemand
 
 /-- info: 'Cleap.Std.ProdDemand.instDemandBound' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Cleap.Std.ProdDemand.instDemandBound
-/-- info: 'Cleap.Std.ProdDemand.instDemandScoped' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms Cleap.Std.ProdDemand.instDemandScoped

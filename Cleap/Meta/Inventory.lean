@@ -108,7 +108,6 @@ def runtimeModules : List Entry := [
     (`KicsLean.Cost, ""),
     (`KicsLean.Counters, ""),
     (`KicsLean.DeliveryPolicy, ""),
-    (`KicsLean.DemandScoped, ""),
     (`KicsLean.DepthFirst, ""),
     (`KicsLean.Derive, ""),
     (`KicsLean.Equality, ""),
