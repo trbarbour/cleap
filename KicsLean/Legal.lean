@@ -1,31 +1,39 @@
 import KicsLean.AtomGuard
+import KicsLean.PairField
 
 /-!
 # KicsLean.Legal: legality of atom references, generic over the shape (step S5.1, C2)
 
-doc/TASK-S5.md, A2/A3, with Fable's design (REPORT-S5). The reference premise of the derivation
-(`RefsLegal`, in `KicsLean.Derive`) asks that every atom posted at a branch is prepared there
-(`preparePost`, step S9); this module gives the stronger `refsOK` (each referenced ID is reachable
-under the branch's map and has the type code of numbers), and `RefsLegal.of_refsOK` turns it into
-legality. The walk below accepts no projection of an unopened pair (step S9, X9: see REPORT-S9). Goodness and
-typing say nothing about atom references (A1: they stay unchanged), so legality is a predicate of
-its own, shaped like goodness (`ScopeShape.SW`):
+doc/TASK-S5.md, A2/A3, with Fable's design (REPORT-S5); restated per reference in step S10
+(doc/TASK-S10.md, X1–X9). The reference premise of the derivation (`RefsLegal`, in
+`KicsLean.Derive`) asks that every atom posted at a branch is prepared there, not refused
+(`preparePost`, step S9). Goodness and typing say nothing about atom references (A1: they stay
+unchanged), so legality is a predicate of its own, shaped like goodness (`ScopeShape.SW`):
 
-* `AtomRefs S Γ a`: every ID the atom refers to is in scope `Γ` and has the type code of numbers;
+* `AtomLegal S Γ a` (**X1**, step S10): each reference has the type code of numbers and is
+  justified on its own (`RefJust`): in scope `Γ`, or along a path of single-constructor parents
+  (`SolePath`), which the preparation opens. `AtomRefs S Γ a` (every reference in scope, step S5)
+  is the special case (`AtomRefs.legal`). `atomCheck` decides X1 with the diagnostics of X4 (a dead
+  field before a wrong type, naming the reference); `AtomLegal.of_check` (X5);
 * `N.L.Legal S Γ t`, `Bool.L.Legal S Γ t`: every choice ID is in scope (the choice extends the
   scope for its alternatives), every hole is in scope with its type's code, an atom
-  guard carries `AtomRefs`, and a **binding guard** (`=:=`, `.guard g (.bind bs) x`) is legal when
+  guard carries `AtomLegal`, and a **binding guard** (`=:=`, `.guard g (.bind bs) x`) is legal when
   its body is (step S7.3, X6, Z7). Since the switch (S7.2) the search admits references by
   reachability (`Reach`), and an assumption keeps every reachable ID reachable
-  (`DecisionMap.Reach.extends`, `bind_rule_sound`), so a binding guard needs no premise and the
-  old alias-freedom (`Legal.noAssume`, `DInv.noAlias`) is gone. No `ChoiceOK` and no `GuardOK`:
-  those are typing's and goodness's;
+  (`DecisionMap.Reach.extends`, `bind_rule_sound`), so a binding guard needs no premise. A hole
+  stays in scope: a projection of an unopened pair is legal as an operand of `atom!` only
+  (`OpsLegal.proj`), since a match on it would choose at an ID the search can't reach;
 * `LegalShape`: the class the generated proofs are stated over (`LegalS S Γ t`), with weakening
   and the extra constructors; `KLG` continuations; the per-construct lemmas the walker composes:
   `N.L.narrow_lg`, `Bool.L.narrow_lg`, `ensure.L_lg`, `linAtom_lg`, and for `=:=`
   `N.L.unify_lg`, `Bool.L.unify_lg` (generated as `T.L.unify_lg`);
 * `N.L.Legal.probe`, `Bool.L.Legal.probe`: at a branch whose map decides the scope (`ScopeIn`),
-  every post or clash the probe reaches passes `refsOK` (references reachable from the roots).
+  every post or clash the probe reaches has an atom legal in a scope the map decides;
+* **X2, Z2** `AtomLegal.prepare`: the fold over the references; at a valid branch whose map decides
+  the scope, the preparation does not refuse, and every reference is reachable in its result;
+* **X3, Z3** `LegalProbe`: the class of the bridge, restated through non-refusal; agreement with
+  the statement before step S10 where every reference is in scope (`AtomRefs.prepare`,
+  `prepared_eq_of_refsOK`).
 -/
 
 namespace KicsLean
@@ -41,6 +49,80 @@ theorem AtomRefs.mono {S : TypingCtx} {Γ Γ' : Scope} {a : LinAtom} (hs : Scope
     (h : AtomRefs S Γ a) : AtomRefs S Γ' a :=
   ⟨fun x hx => ⟨InScope.mono hs (h.refs x hx).1, (h.refs x hx).2⟩⟩
 
+/-! ## The rule per reference (step S10.1, X1) -/
+
+/-- **One reference is justified** (X1): it is in scope (the map decides its parent, as before
+step S10), or it runs along a path of single-constructor parents (`SolePath`), which the
+preparation of a post opens (`prepareID_ok_of_solePath`). -/
+def RefJust (S : TypingCtx) (Γ : Scope) (x : ID) : Prop := InScope Γ x ∨ SolePath S x
+
+theorem RefJust.mono {S : TypingCtx} {Γ Γ' : Scope} {x : ID} (hs : Scope.Sub Γ Γ')
+    (h : RefJust S Γ x) : RefJust S Γ' x :=
+  h.imp_left (InScope.mono hs)
+
+/-- **X1. An atom is legal at a scope** when each reference has the type code of numbers and is
+justified on its own (`RefJust`): by the scope, or by a path of single-constructor parents.
+Different references of one atom may be justified in different ways (Astra's point against two
+whole-atom rules: `n.0 − p.0 ≤ 0` with `n` decided and `p` an unopened pair). A structure, not a
+definition, as `AtomRefs`. -/
+structure AtomLegal (S : TypingCtx) (Γ : Scope) (a : LinAtom) : Prop where
+  refs : ∀ x ∈ a.refs, RefJust S Γ x ∧ typeCodeOf S x = some .nat
+
+theorem AtomLegal.mono {S : TypingCtx} {Γ Γ' : Scope} {a : LinAtom} (hs : Scope.Sub Γ Γ')
+    (h : AtomLegal S Γ a) : AtomLegal S Γ' a :=
+  ⟨fun x hx => ⟨(h.refs x hx).1.mono hs, (h.refs x hx).2⟩⟩
+
+/-- Every reference in scope is the special case (step S5's rule). -/
+theorem AtomRefs.legal {S : TypingCtx} {Γ : Scope} {a : LinAtom} (h : AtomRefs S Γ a) :
+    AtomLegal S Γ a :=
+  ⟨fun x hx => ⟨.inl (h.refs x hx).1, (h.refs x hx).2⟩⟩
+
+/-- `InScope`, as a function. -/
+def inScopeB (Γ : Scope) : ID → Bool
+  | .prog _ => true
+  | .arg t p => inScopeB Γ p && Γ.any fun e => e.1 == p && decide (t < e.2)
+
+theorem inScopeB_sound (Γ : Scope) : ∀ x, inScopeB Γ x = true → InScope Γ x
+  | .prog _, _ => trivial
+  | .arg t p, h => by
+    simp only [inScopeB, Bool.and_eq_true, List.any_eq_true, beq_iff_eq, decide_eq_true_eq] at h
+    obtain ⟨hp, ⟨q, a⟩, hm, hq, ht⟩ := h
+    cases hq
+    exact ⟨inScopeB_sound Γ _ hp, a, hm, ht⟩
+
+/-- **X4, the walk's diagnostics.** The first reference that no scope justifies and no opening can
+supply (a dead field), otherwise the first reference that is not a number (a wrong type);
+`none` when the atom is legal. Two passes, dead fields first, as the search's reason
+(`refusalOf`: a dead field if any reference's walk fails, otherwise a wrong type), so the walk and
+the search name the same reason (Fable's ruling on S10). -/
+def atomCheck (S : TypingCtx) (Γ : Scope) (a : LinAtom) : Option (RefusalReason × ID) :=
+  match a.refs.find? (fun x => !(inScopeB Γ x || solePathB S x)) with
+  | some x => some (.deadField, x)
+  | none => match a.refs.find? (fun x => !(typeCodeOf S x == some .nat)) with
+    | some x => some (.wrongType, x)
+    | none => none
+
+/-- **X5. The check decides X1** (soundness, the direction the walk uses). -/
+theorem AtomLegal.of_check {S : TypingCtx} {Γ : Scope} {a : LinAtom}
+    (h : atomCheck S Γ a = none) : AtomLegal S Γ a := by
+  unfold atomCheck at h
+  split at h
+  · cases h
+  · rename_i h1
+    split at h
+    · cases h
+    · rename_i h2
+      refine ⟨fun x hx => ⟨?_, ?_⟩⟩
+      · have := List.find?_eq_none.mp h1 x hx
+        simp only [Bool.not_eq_eq_eq_not, Bool.not_true, Bool.or_eq_false_iff] at this
+        cases hb : inScopeB Γ x
+        · cases hs : solePathB S x
+          · simp_all
+          · exact .inr (solePathB_sound S x hs)
+        · exact .inl (inScopeB_sound Γ x hb)
+      · have := List.find?_eq_none.mp h2 x hx
+        simpa using this
+
 /-! ## The reference types -/
 
 /-- Legal `N.L` terms. -/
@@ -52,7 +134,7 @@ inductive N.L.Legal (S : TypingCtx) : Scope → N.L → Prop
       N.L.Legal S Γ (.choice i ars alts)
   | fail {Γ : Scope} : N.L.Legal S Γ .fail
   | hole {Γ : Scope} {i : ID} : InScope Γ i → typeCodeOf S i = some .nat → N.L.Legal S Γ (.hole i)
-  | guard {Γ : Scope} {g : ID} {a : LinAtom} {x : N.L} : AtomRefs S Γ a → N.L.Legal S Γ x →
+  | guard {Γ : Scope} {g : ID} {a : LinAtom} {x : N.L} : AtomLegal S Γ a → N.L.Legal S Γ x →
       N.L.Legal S Γ (.guard g (.atom a) x)
   /-- **The bind-guard rule (step S7, X6).** A guard on a unification keeps the scope: an ID in
   scope before the assumption is reachable after it (`Reach.extends`), so the body's references are
@@ -83,7 +165,7 @@ inductive Bool.L.Legal (S : TypingCtx) : Scope → Bool.L → Prop
   | fail {Γ : Scope} : Bool.L.Legal S Γ .fail
   | hole {Γ : Scope} {i : ID} : InScope Γ i → typeCodeOf S i = some .bool →
       Bool.L.Legal S Γ (.hole i)
-  | guard {Γ : Scope} {g : ID} {a : LinAtom} {x : Bool.L} : AtomRefs S Γ a → Bool.L.Legal S Γ x →
+  | guard {Γ : Scope} {g : ID} {a : LinAtom} {x : Bool.L} : AtomLegal S Γ a → Bool.L.Legal S Γ x →
       Bool.L.Legal S Γ (.guard g (.atom a) x)
   /-- The bind-guard rule (as `N.L.Legal.bind`). -/
   | bind {Γ : Scope} {g : ID} {bs : Binds} {x : Bool.L} : Bool.L.Legal S Γ x →
@@ -114,7 +196,7 @@ class LegalShape (L : Type) [NonDet L] where
     (∀ k a, ars[k]? = some a → LG S ((i, a) :: Γ) (alts k)) → LG S Γ (NonDet.choice i ars alts)
   fail : ∀ {S : TypingCtx} {Γ : Scope}, LG S Γ (NonDet.fail : L)
   cut : ∀ {S : TypingCtx} {Γ : Scope}, LG S Γ (NonDet.cut : L)
-  guard : ∀ {S : TypingCtx} {Γ : Scope} {g : ID} {a : LinAtom} {x : L}, AtomRefs S Γ a →
+  guard : ∀ {S : TypingCtx} {Γ : Scope} {g : ID} {a : LinAtom} {x : L}, AtomLegal S Γ a →
     LG S Γ x → LG S Γ (NonDet.guard g (.atom a) x)
   /-- The bind-guard rule (step S7, X6). -/
   bind : ∀ {S : TypingCtx} {Γ : Scope} {g : ID} {bs : Binds} {x : L},
@@ -146,7 +228,7 @@ theorem LegalS.choice {S : TypingCtx} {Γ : Scope} {i : ID} {ars : List Nat} {al
     LegalS S Γ (NonDet.choice i ars alts) := LegalShape.choice hi h
 
 theorem LegalS.guard {S : TypingCtx} {Γ : Scope} {g : ID} {a : LinAtom} {x : R}
-    (ha : AtomRefs S Γ a) (hx : LegalS S Γ x) : LegalS S Γ (NonDet.guard g (.atom a) x) :=
+    (ha : AtomLegal S Γ a) (hx : LegalS S Γ x) : LegalS S Γ (NonDet.guard g (.atom a) x) :=
   LegalShape.guard ha hx
 
 theorem LegalS.bind {S : TypingCtx} {Γ : Scope} {g : ID} {bs : Binds} {x : R}
@@ -227,16 +309,17 @@ end Generic
 
 /-! ## `atom!` -/
 
-/-- The terms collected so far are legal references: in scope, of number type. -/
+/-- The terms collected so far are legal references: justified (in scope, or along a path of
+single-constructor parents, X1), of number type. -/
 def TermsLegal (S : TypingCtx) (Γ : Scope) (ts : List (ID × Int)) : Prop :=
-  ∀ e ∈ ts, InScope Γ e.1 ∧ typeCodeOf S e.1 = some .nat
+  ∀ e ∈ ts, RefJust S Γ e.1 ∧ typeCodeOf S e.1 = some .nat
 
 theorem TermsLegal.mono {S : TypingCtx} {Γ Γ' : Scope} {ts : List (ID × Int)}
     (hs : Scope.Sub Γ Γ') (h : TermsLegal S Γ ts) : TermsLegal S Γ' ts :=
-  fun e he => ⟨InScope.mono hs (h e he).1, (h e he).2⟩
+  fun e he => ⟨(h e he).1.mono hs, (h e he).2⟩
 
 theorem TermsLegal.snoc {S : TypingCtx} {Γ : Scope} {ts : List (ID × Int)} {i : ID} {c : Int}
-    (h : TermsLegal S Γ ts) (hi : InScope Γ i) (hc : typeCodeOf S i = some .nat) :
+    (h : TermsLegal S Γ ts) (hi : RefJust S Γ i) (hc : typeCodeOf S i = some .nat) :
     TermsLegal S Γ (ts ++ [(i, c)]) := by
   intro e he
   rcases List.mem_append.mp he with he | he
@@ -262,21 +345,28 @@ theorem linK_lg (c : Int) {S : TypingCtx} {Γ : Scope} {a : N.L} (ha : N.L.Legal
     exact .choice hi fun q a hq =>
       ih q a hq (hts.mono (Scope.Sub.choice _ _)) (hk.mono (Scope.Sub.choice _ _))
   | fail => intro _ _ _ _ _; exact .fail
-  | hole hi hc => intro _ _ _ hts hk; exact hk _ (.refl _) _ _ (hts.snoc hi hc)
+  | hole hi hc => intro _ _ _ hts hk; exact hk _ (.refl _) _ _ (hts.snoc (.inl hi) hc)
   | guard ha _ ih => intro _ _ _ hts hk; exact .guard ha (ih hts hk)
   | bind _ ih => intro _ _ _ hts hk; exact .bind (ih hts hk)
   | cut => intro _ _ _ _ _; exact .cut
 
-/-- Each operand of an `atom!` is legal (the walker's form, as `OpsGoodS`). -/
+/-- Each operand of an `atom!` is legal (the walker's form, as `OpsGoodS`). Since step S10 an
+operand may also be a **projection**: a hole whose path runs through single-constructor parents
+(`proj`, X1), which no scope need contain; the walk closes its two premises by evaluation (X5).
+A projection is an operand only: it is not a legal number term (`N.L.Legal.hole` keeps the scope),
+since a match on it would choose at an ID that the search can't reach (Fable's ruling on S10). -/
 inductive OpsLegal (S : TypingCtx) (Γ : Scope) : List (Int × N.L) → Prop
   | nil : OpsLegal S Γ []
   | cons {c : Int} {a : N.L} {ops : List (Int × N.L)} :
       LegalS S Γ a → OpsLegal S Γ ops → OpsLegal S Γ ((c, a) :: ops)
+  | proj {c : Int} {x : ID} {ops : List (Int × N.L)} : solePathB S x = true →
+      typeCodeOf S x = some .nat → OpsLegal S Γ ops → OpsLegal S Γ ((c, .hole x) :: ops)
 
 theorem OpsLegal.mono {S : TypingCtx} {Γ Γ' : Scope} (hs : Scope.Sub Γ Γ') :
     ∀ {ops : List (Int × N.L)}, OpsLegal S Γ ops → OpsLegal S Γ' ops
   | _, .nil => .nil
   | _, .cons ha hops => .cons (N.L.Legal.weaken hs ha) (hops.mono hs)
+  | _, .proj hx hc hops => .proj hx hc (hops.mono hs)
 
 theorem linOps_lg {S : TypingCtx} : ∀ {ops : List (Int × N.L)} {Γ : Scope}, OpsLegal S Γ ops →
     ∀ {ts : List (ID × Int)} {k0 : Int} {k : LinK}, TermsLegal S Γ ts → LKLG S Γ k →
@@ -285,6 +375,9 @@ theorem linOps_lg {S : TypingCtx} : ∀ {ops : List (Int × N.L)} {Γ : Scope}, 
   | (c, _) :: _, _, .cons ha hops, _, _, _, hts, hk => by
     simp only [linOps]
     exact linK_lg c ha hts fun Γ' h ts' k0' hts' => linOps_lg (hops.mono h) hts' (hk.mono h)
+  | (c, .hole x) :: _, _, .proj hx hc hops, _, _, _, hts, hk => by
+    simp only [linOps, N.L.linK]
+    exact linOps_lg hops (hts.snoc (.inr (solePathB_sound S x hx)) hc) hk
 
 /-- **`atom!` is legal** when its operands are: the one atom guard it emits refers only to the
 operands' holes. -/
@@ -552,7 +645,8 @@ either asks for the assumption (no post) or goes on with the body at the same br
 theorem N.L.Legal.probe {S : TypingCtx} {Γ : Scope} {t : N.L} (hL : N.L.Legal S Γ t)
     {b : Branch} :
     ScopeIn b.map Γ → ∀ {g : ID} {a : LinAtom},
-      (N.L.bprobe b t = .post g a ∨ N.L.bprobe b t = .clash g a) → a.refsOK S b.map = true := by
+      (N.L.bprobe b t = .post g a ∨ N.L.bprobe b t = .clash g a) →
+        ∃ Γ', ScopeIn b.map Γ' ∧ AtomLegal S Γ' a := by
   induction hL with
   | zero => intro _ _ _ h; simp [N.L.bprobe] at h
   | succ _ ih => intro hΓ _ _ h; exact ih hΓ (BProbe.map_eq_postOrClash (f := N.L.succ) (by simpa only [N.L.bprobe] using h))
@@ -580,10 +674,10 @@ theorem N.L.Legal.probe {S : TypingCtx} {Γ : Scope} {t : N.L} (hL : N.L.Legal S
     intro hΓ _ _ h
     simp only [N.L.bprobe] at h
     split at h
-    · rcases h with h | h <;> cases h; exact ha.refsOK hΓ
+    · rcases h with h | h <;> cases h; exact ⟨_, hΓ, ha⟩
     · split at h
       · exact ih hΓ h
-      · rcases h with h | h <;> cases h; exact ha.refsOK hΓ
+      · rcases h with h | h <;> cases h; exact ⟨_, hΓ, ha⟩
   | bind _ ih =>
     intro hΓ _ _ h
     simp only [N.L.bprobe] at h
@@ -597,7 +691,7 @@ theorem Bool.L.Legal.probe {S : TypingCtx} {Γ : Scope} {t : Bool.L} (hL : Bool.
     {b : Branch} :
     ScopeIn b.map Γ → ∀ {g : ID} {a : LinAtom},
       (Bool.L.bprobe b t = .post g a ∨ Bool.L.bprobe b t = .clash g a) →
-        a.refsOK S b.map = Bool.true := by
+        ∃ Γ', ScopeIn b.map Γ' ∧ AtomLegal S Γ' a := by
   induction hL with
   | false => intro _ _ _ h; simp [Bool.L.bprobe] at h
   | true => intro _ _ _ h; simp [Bool.L.bprobe] at h
@@ -624,10 +718,10 @@ theorem Bool.L.Legal.probe {S : TypingCtx} {Γ : Scope} {t : Bool.L} (hL : Bool.
     intro hΓ _ _ h
     simp only [Bool.L.bprobe] at h
     split at h
-    · rcases h with h | h <;> cases h; exact ha.refsOK hΓ
+    · rcases h with h | h <;> cases h; exact ⟨_, hΓ, ha⟩
     · split at h
       · exact ih hΓ h
-      · rcases h with h | h <;> cases h; exact ha.refsOK hΓ
+      · rcases h with h | h <;> cases h; exact ⟨_, hΓ, ha⟩
   | bind _ ih =>
     intro hΓ _ _ h
     simp only [Bool.L.bprobe] at h
@@ -636,7 +730,7 @@ theorem Bool.L.Legal.probe {S : TypingCtx} {Γ : Scope} {t : Bool.L} (hL : Bool.
     all_goals simp at h
   | cut => intro _ _ _ h; simp [Bool.L.bprobe] at h
 
-/-- info: 'KicsLean.N.L.Legal.probe' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'KicsLean.N.L.Legal.probe' depends on axioms: [propext] -/
 #guard_msgs in #print axioms N.L.Legal.probe
 
 /-- **Z7, the semantic content of the bind-guard rule.** A reference reachable at a branch's map is
@@ -646,20 +740,85 @@ theorem bind_rule_sound {D D' : DecisionMap} (hD : D.WellScoped) (hD' : D'.WellS
     (hsub : ∀ e ∈ D, e ∈ D') {x : ID} (h : D.Reach [] x) : D'.Reach [] x :=
   DecisionMap.Reach.extends hD hD' hsub h
 
+/-! ## The fold (step S10.1, X2, Z2) -/
+
+section Fold
+
+open DecisionMap
+
+variable {S : TypingCtx}
+
+/-- **X2, the fold.** Walking references in order from a valid map `D` that extends a well-scoped
+`D₀`: a reference reachable in `D₀` stays reachable in every valid extension (`Reach.extends`), so
+its walk leaves the map unchanged (`prepareID_of_reach`); a reference on a path of
+single-constructor parents opens its ancestors (`prepareID_ok_of_solePath`), and the result is
+valid and extends `D` again (`prepareID_spec`). **The invariant** carried through the fold: the
+current map is valid and contains `D₀`, so every reference justified by `D₀` (and every one
+handled so far, `prepareRefs_spec`) is reachable under it. -/
+theorem prepareRefs_ok_of_just {L : AtomLog} {D₀ : DecisionMap} (hW₀ : D₀.WellScoped) :
+    ∀ (xs : List ID), (∀ x ∈ xs, D₀.Reach [] x ∨ SolePath S x) → ∀ {D : DecisionMap},
+      Branch.Valid S ⟨D, L⟩ → (∀ e ∈ D₀, e ∈ D) → ∃ D', prepareRefs S xs D = .ok D'
+  | [], _, D, _, _ => ⟨D, rfl⟩
+  | x :: xs, h, D, hV, hsub => by
+    have hxs : ∀ y ∈ xs, D₀.Reach [] y ∨ SolePath S y := fun y hy => h y (List.mem_cons_of_mem _ hy)
+    rcases h x List.mem_cons_self with hr | hs
+    · simp only [prepareRefs, prepareID_of_reach (Reach.extends hW₀ hV.ws hsub hr)]
+      exact prepareRefs_ok_of_just hW₀ xs hxs hV hsub
+    · obtain ⟨D₁, h₁⟩ := prepareID_ok_of_solePath x hs hV
+      obtain ⟨hV₁, -, ⟨l, hl⟩, -, -⟩ := prepareID_spec x hV h₁
+      simp only [prepareRefs, h₁]
+      exact prepareRefs_ok_of_just hW₀ xs hxs hV₁ fun e he => by
+        rw [hl]; exact List.mem_append_right _ (hsub e he)
+
+/-- **Z2.** On a valid branch whose map decides the scope, an atom legal by X1 is prepared, not
+refused, and every reference is reachable in the result (`refsOK`, today's admission there). -/
+theorem AtomLegal.prepare {b : Branch} (hV : b.Valid S) {Γ : Scope} (hΓ : ScopeIn b.map Γ)
+    {a : LinAtom} (h : AtomLegal S Γ a) :
+    ∃ D', preparePost S b.map a = .ok D' ∧ a.refsOK S D' = true := by
+  have hV0 : Branch.Valid S ⟨b.map, []⟩ :=
+    ⟨hV.ws, hV.compat, (fun _ h => nomatch h), List.nodup_nil⟩
+  obtain ⟨D', hD'⟩ := prepareRefs_ok_of_just (L := []) hV.ws a.refs
+    (fun x hx => (h.refs x hx).1.imp_left (InScope.reach hΓ)) hV0 (fun _ he => he)
+  have hall : a.refs.all (fun x => typeCodeOf S x == some .nat) = true :=
+    List.all_eq_true.mpr fun x hx => by simp [(h.refs x hx).2]
+  have hp : preparePost S b.map a = .ok D' := by simp only [preparePost, hD', hall, if_true]
+  exact ⟨D', hp, (preparePost_spec (b := ⟨b.map, []⟩) (g := .prog []) hV0 rfl hp).2.1⟩
+
+/-- **Z3, agreement (X3).** An atom whose references are all in a scope the map decides is
+prepared with no opening, and passes today's admission at the map itself. -/
+theorem AtomRefs.prepare {b : Branch} {Γ : Scope} (hΓ : ScopeIn b.map Γ) {a : LinAtom}
+    (h : AtomRefs S Γ a) : preparePost S b.map a = .ok b.map ∧ a.refsOK S b.map = true :=
+  ⟨preparePost_of_refsOK (h.refsOK hΓ), h.refsOK hΓ⟩
+
+/-- **Z3, agreement the other way.** Where today's admission holds at the map, the prepared map is
+the map: the restated conclusion and the present one say the same. -/
+theorem prepared_eq_of_refsOK {D D' : DecisionMap} {a : LinAtom} (hp : preparePost S D a = .ok D')
+    (h : a.refsOK S D = true) : D' = D := by
+  rw [preparePost_of_refsOK h] at hp
+  exact (Prep.ok.inj hp).symm
+
+end Fold
+
 /-! ## The class of the bridge -/
 
-/-- **The probe of a legal term** (step S5.1, C2; S7): the per-type part of the bridge from
-legality to `RefsLegal`. At a branch whose map decides the scope, every post or clash passes
-`refsOK`. -/
+/-- **The probe of a legal term** (step S5.1, C2; S7; **restated in step S10.2**, X3): the
+per-type part of the bridge from legality to `RefsLegal`. At a valid branch whose map decides the
+scope, every post or clash the probe reaches is prepared, not refused, and every reference of its
+atom is reachable in the result. The premise `b.Valid S` is new (the walk of a path of
+single-constructor parents needs compatibility and well-scopedness); every caller has it
+(`DInv.valid`). Where every reference is in scope the result is the map and `refsOK` holds there
+(`AtomRefs.prepare`, `prepared_eq_of_refsOK`): the statement before step S10. -/
 class LegalProbe (α : Type) {β : Type} [NonDet α] [Normalize α] [Semantics α β] [Simulates α β] [TermTyping α β] [BranchTerm α β] [LegalShape α] : Prop where
-  probe : ∀ {S : TypingCtx} {Γ : Scope} {t : α} {b : Branch}, LegalS S Γ t →
+  probe : ∀ {S : TypingCtx} {Γ : Scope} {t : α} {b : Branch}, LegalS S Γ t → b.Valid S →
     ScopeIn b.map Γ → ∀ {g : ID} {a : LinAtom},
       (BranchProbe.bprobe b t = .post g a ∨ BranchProbe.bprobe b t = .clash g a) →
-        a.refsOK S b.map = true
+        ∃ D', preparePost S b.map a = .ok D' ∧ a.refsOK S D' = true
 
-instance : LegalProbe N.L (β := Nat) := ⟨fun hL hΓ _ _ h => N.L.Legal.probe hL hΓ h⟩
+instance : LegalProbe N.L (β := Nat) :=
+  ⟨fun hL hV hΓ _ _ h => let ⟨_, hΓ', ha⟩ := N.L.Legal.probe hL hΓ h; ha.prepare hV hΓ'⟩
 
-instance : LegalProbe Bool.L (β := Bool) := ⟨fun hL hΓ _ _ h => Bool.L.Legal.probe hL hΓ h⟩
+instance : LegalProbe Bool.L (β := Bool) :=
+  ⟨fun hL hV hΓ _ _ h => let ⟨_, hΓ', ha⟩ := Bool.L.Legal.probe hL hΓ h; ha.prepare hV hΓ'⟩
 
 /-- **Transport** to a lifted type whose branch probe is the reference's, mapped, and whose
 legality gives the reference's of the image. -/
@@ -669,8 +828,15 @@ theorem LegalProbe.ofRef {α ρ β β' : Type} [NonDet α] [Normalize α] [Seman
     (hb : ∀ (b : Branch) (t : α), BranchProbe.bprobe b t = (BranchProbe.bprobe b (toRef t)).map ofRef)
     (hlg : ∀ {S : TypingCtx} {Γ : Scope} {t : α}, LegalS S Γ t → LegalS S Γ (toRef t)) :
     LegalProbe α (β := β) where
-  probe hL hΓ _ _ h := by
+  probe hL hV hΓ _ _ h := by
     rw [hb] at h
-    exact LegalProbe.probe (β := β') (hlg hL) hΓ (BProbe.map_eq_postOrClash h)
+    exact LegalProbe.probe (β := β') (hlg hL) hV hΓ (BProbe.map_eq_postOrClash h)
+
+/-! ## Axioms (pinned) -/
+
+/-- info: 'KicsLean.AtomLegal.prepare' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms AtomLegal.prepare
+/-- info: 'KicsLean.AtomLegal.of_check' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms AtomLegal.of_check
 
 end KicsLean

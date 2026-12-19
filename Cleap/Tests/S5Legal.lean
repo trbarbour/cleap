@@ -90,8 +90,11 @@ theorem v4_not_legal : ¬ N.L.Legal ctxV [] (.guard (.prog [2]) (.atom atomF) .z
   intro h
   cases h with
   | guard ha _ =>
-    have := (ha.refs (.arg 0 (.prog [0])) (by simp [atomF, LinAtom.refs])).1
-    simp [InScope] at this
+    -- Not in scope, and not on a path of single-constructor parents (step S10, X1): a number
+    -- has two constructors.
+    rcases (ha.refs (.arg 0 (.prog [0])) (by simp [atomF, LinAtom.refs])).1 with h | h
+    · simp [InScope] at h
+    · simp [SolePath, ctxV, typeCodeOf, TypeCode.sole] at h
 
 /-- **V4**: and the search's reference check rejects it at the root branch. -/
 theorem v4_refused : atomF.refsOK ctxV Branch.root.map = false := by decide
@@ -103,6 +106,6 @@ theorem v4_legal_in_scope :
   .guard ⟨fun x hx => by
     simp [atomF, LinAtom.refs] at hx
     subst hx
-    exact ⟨⟨trivial, 1, List.mem_cons_self, Nat.zero_lt_one⟩, rfl⟩⟩ .zero
+    exact ⟨.inl ⟨trivial, 1, List.mem_cons_self, Nat.zero_lt_one⟩, rfl⟩⟩ .zero
 
 end Cleap.Tests.S5Legal

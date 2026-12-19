@@ -18,6 +18,11 @@ predicate and lemmas:
   `q.legal : ∀ n, KicsLean.LegalS q.ctx [] (q.L n Supply.root)` (the type code of each free
   variable closes by computation, as in typing).
 
+Since step S10 (X1) an atom is legal when each reference is a number and is in scope or on a path
+of single-constructor parents (`KicsLean.AtomLegal`); an operand of `atom!` may be such a projection
+(`KicsLean.OpsLegal.proj`), and an atom premise closes by evaluation (`KicsLean.AtomLegal.of_check`,
+X5). The surface reads no projection of an unopened pair today (REPORT-S10).
+
 `=:=` is legal since step S7 (X6): a binding guard keeps the scope, since a reference reachable
 before the assumption stays reachable after it (`KicsLean.bind_rule_sound`); each connected type
 has `T.L.unify_lg`. Declined, with the reason recorded (Fable's ruling): rigid calls and embedded
@@ -70,7 +75,9 @@ def legalLemmaIdents (env : Environment) : Array Ident := Id.run do
     mkCIdent ``KicsLean.LegalS.guard, mkCIdent ``KicsLean.LegalS.bind,
     -- `atom!`: the atom, then its literal operand list.
     mkCIdent ``KicsLean.linAtom_lg, mkCIdent ``KicsLean.OpsLegal.nil,
-    mkCIdent ``KicsLean.OpsLegal.cons]
+    mkCIdent ``KicsLean.OpsLegal.cons,
+    -- Step S10 (X1, X5): a projection operand, and an atom premise, closed by evaluation.
+    mkCIdent ``KicsLean.OpsLegal.proj, mkCIdent ``KicsLean.AtomLegal.of_check]
   for (_, ls) in (legalLemmasExt.getState env).toList do
     out := out ++ ls.map mkCIdent
   return out
