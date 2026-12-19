@@ -83,12 +83,12 @@ Measured on the same machine (4 cores), each command on its own, after `lake bui
 
 | What | Before (`main`, 9db7e29) | After |
 | --- | --- | --- |
-| `Cleap.Bridge.AuditAll` (`#audit_generated`; after: also `#audit_types`) | BASE_AUDITALL | 67.3 s, 1,418 MB |
+| `Cleap.Bridge.AuditAll` (`#audit_generated`; after: also `#audit_types`) | 58.9 s, 1,412 MB | 67.3 s, 1,418 MB |
 | `Cleap.Bridge.AuditGates` (new) | — | 6.2 s, 1,437 MB (mostly loading `AuditAll`'s environment) |
-| `lake exe coverage` | BASE_COVERAGE | 43.4 s, 1,422 MB |
-| `lake exe audit` (`lake test`) | BASE_AUDIT | 6.8 s, 1,427 MB |
+| `lake exe coverage` | 23.8 s, 1,413 MB | 43.4 s, 1,422 MB |
+| `lake exe audit` (`lake test`) | 6.1 s, 1,427 MB | 6.8 s, 1,427 MB |
 
-The type audit adds about one second to `AuditAll`, inside the same heartbeat budget. The coverage check now loads each job's environment as before, and also runs the bypass scan in each environment.
+`AuditAll` takes about 8 s more: the type audit itself, and loading `Audit.Types` and the registration rule it uses, inside the same heartbeat budget. The coverage check takes about 20 s more: it now runs the count gate's bypass scan (a walk over every constant) in each of the 33 environments it loads, the main one, 30 loaded on their own and the two jobs. Memory is unchanged, at about 1.4 GB for every process. The whole audit in CI goes from about 89 s to about 123 s on this machine, against the 5-minute budget for the job.
 
 ## 4. Proposals for `doc/DESIGN.md`
 
