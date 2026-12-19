@@ -694,19 +694,24 @@ initialize claimExt : MapExt ClaimInfo ← registerMapExt `Cleap.Meta.claimExt
 def statedSchedule (q : Name) : MetaM Name := do
   return (findIn scheduleExt (← getEnv) q).getD `Cleap.Bridge.defaultSchedule
 
-/-- Library modules: their declarations are neither listed nor walked as evidence. -/
-def libraryRoots : List Name :=
-  [`Init, `Std, `Lean, `KicsLean, `Cleap.Source, `Cleap.Prelude, `Cleap.PreludeProofs,
-   `Cleap.Std, `Cleap.Meta, `Cleap.Bridge.Statement, `Cleap.Bridge.Faithful]
+/-- Library modules by prefix: since step E4 (H9, E4.4) only Lean's toolchain. The project's library
+modules are those of the inventory's library list (`Cleap.Meta.Inventory.librarySet`), not a path
+prefix: before, moving a lemma to `Cleap/Std/` dropped it from a record while a lemma of the same kind
+in a bridge module was listed (REPORT-E4, C7). Their declarations are neither listed nor walked as
+evidence. -/
+def libraryRoots : List Name := Cleap.Meta.Inventory.toolchainRoots
 
 def moduleOf (env : Environment) (n : Name) : Name :=
   match env.getModuleIdxFor? n with
   | some i => env.header.moduleNames[i.toNat]!
   | none => env.mainModule
 
+/-- Whether `n` is declared in a library module (E4.4, the evidence policy): in the inventory's
+library list, or in Lean's toolchain. A module absent from the list (an example, a fixture, or a
+client's own module, including the current one) is not library, so its declarations are evidence. -/
 def isLibrary (env : Environment) (n : Name) : Bool :=
   let m := moduleOf env n
-  libraryRoots.any (·.isPrefixOf m)
+  Cleap.Meta.Inventory.librarySet.contains m || libraryRoots.any (·.isPrefixOf m)
 
 def isGeneratedDecl (env : Environment) (n : Name) : Bool :=
   (generatedProofExt.getState env).contains n || (generatedExt.getState env).contains n

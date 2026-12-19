@@ -86,7 +86,9 @@ def closure : MetaM (List Name) := do
 def testTree : MetaM (List Name) := do
   return (← closure).filter fun m => (`Cleap.Tests).isPrefixOf m || m == `KicsLean.Tests
 
-/-- info: 133 -/
+/--
+info: 134
+-/
 #guard_msgs in
 run_meta do logInfo m!"{(← closure).length}"
 
@@ -102,6 +104,27 @@ run_meta do logInfo m!"{← testTree}"
 run_meta do
   let t := (← testTree).filter ((`Cleap.Tests).isPrefixOf ·)
   unless t.isEmpty do throwError "E3 C2: the generator's closure holds the test modules {t}"
+
+/-! ## The ratchet on the inventory (step E4, Fable's ruling 1)
+
+Every module of the package in the generator's closure is in the inventory's library list
+(`Cleap.Meta.Inventory`), except those reached through the one excepted edge of H13
+(`KicsLean.OpenAnswer → KicsLean.ReferenceMilestone`), which step E4.5 removes. -/
+
+/-- The modules of the closure that are not library modules of the inventory. -/
+def notLibrary : MetaM (List Name) := do
+  let lib := Cleap.Meta.Inventory.librarySet
+  return (← closure).filter (!lib.contains ·)
+
+/-- info: [KicsLean.GoodPrograms, KicsLean.ReferenceMilestone, KicsLean.Tests] -/
+#guard_msgs in
+run_meta do logInfo m!"{← notLibrary}"
+
+run_meta do
+  let extra := (← notLibrary).filter fun m =>
+    !([`KicsLean.GoodPrograms, `KicsLean.ReferenceMilestone, `KicsLean.Tests].contains m)
+  unless extra.isEmpty do
+    throwError "E4: the generator's closure holds modules outside the library list: {extra}"
 
 /--
 info: [Cleap.Bridge.CaseRec,
@@ -133,6 +156,7 @@ info: [Cleap.Bridge.CaseRec,
  Cleap.Meta.Evidence,
  Cleap.Meta.Ext,
  Cleap.Meta.Goodness,
+ Cleap.Meta.Inventory,
  Cleap.Meta.Keys,
  Cleap.Meta.Legal,
  Cleap.Meta.Lift,
