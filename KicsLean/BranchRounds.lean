@@ -154,12 +154,14 @@ variable {α β : Type} [NonDet α] [Normalize α] [ApproxOrder α] [Semantics �
 omit [ApproxOrder α] in
 theorem pvisit_narrowingCut (t : α) (n : Branch × Nat) (r : PResult α)
     (h : r.flags.narrowingCut = true) : (pvisit S solver slice t n r).2.flags.narrowingCut = true := by
+  rw [pvisit_eq]
   show (precord S n r _).flags.narrowingCut = true
   cases BranchProbe.bprobe n.1 t <;> simp [precord, h]
 
 omit [ApproxOrder α] in
 theorem pvisit_cut (t : α) (n : Branch × Nat) (r : PResult α)
     (h : BranchProbe.bprobe n.1 t = .cut) : (pvisit S solver slice t n r).2.flags.narrowingCut = true := by
+  rw [pvisit_eq]
   show (precord S n r _).flags.narrowingCut = true
   rw [h]; rfl
 
@@ -193,7 +195,7 @@ theorem searchP_stable (P : Refining α) {n m : Nat} (h : n ≤ m) (credit budge
       rcases LawfulBProbe.bprobe_approx (β := β) nd.1 hle with hcut | heq
       · exact .inr (pvisit_cut S solver slice _ nd r hcut)
       · left
-        simp only [pvisit, heq]
+        simp only [pvisit_eq, heq]
     · intro hn
       have : (searchP S solver credit slice (P.run n Supply.root) budget).flags.narrowingCut =
           true := hn
