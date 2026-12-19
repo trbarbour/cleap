@@ -480,24 +480,62 @@ partial def zetaSupplies : Expr → Expr
   | .proj s i e => .proj s i (zetaSupplies e)
   | e => e
 
-/-- Whether `e` binds (by `let`/`have` or a beta-redex) a value that contains a recursive call of
-`G` without being one fully applied call (`arity` arguments). Only a bound call *result* is shared
-by the binding; a bound closure, a partial application or a compound value containing a call can
-be invoked or copied more than once after inlining, so one occurrence in `G.eq_def` would stand for
-several calls. -/
-partial def boundRecClosure (G : Name) (arity : Nat) : Expr → Bool
-  | .letE _ t v b _ => badValue v || boundRecClosure G arity t || boundRecClosure G arity v ||
-      boundRecClosure G arity b
-  | .app (.lam _ t b _) v => badValue v || boundRecClosure G arity t || boundRecClosure G arity v ||
-      boundRecClosure G arity b
-  | .app f a => boundRecClosure G arity f || boundRecClosure G arity a
-  | .lam _ t b _ | .forallE _ t b _ => boundRecClosure G arity t || boundRecClosure G arity b
-  | .mdata _ e | .proj _ _ e => boundRecClosure G arity e
-  | _ => false
+/-- Whether a callee calls a function argument at most once per path: a binary choice, a
+`NonDet.choice`, a matcher (one arm), or a lifted type's registered narrowing. -/
+def modelledConsumer (head : Expr) : MetaM Bool := do
+  let .const n _ := head | return false
+  if n == ``Cleap.choice2 || n == ``KicsLean.NonDet.choice then return true
+  if ← isMatcher n then return true
+  match Cleap.Meta.findIn Cleap.Meta.liftedTypeExt (← getEnv) n.getPrefix.getPrefix with
+  | some info => return info.narrow == n
+  | none => return false
+
+/-- **Positions of the recursive calls (allowlist, step V13 G3).** `some` reason when a recursive
+call of `G` occurs where one occurrence in `G.eq_def` may stand for several calls after inlining.
+A call may occur (1) in a data position (an argument that is neither a function nor a call missing
+arguments), (2) inside a function handed to a modelled consumer (`modelledConsumer`: at most one
+call of it per path), or (3) as the whole value of a `let`/`have` or beta-redex binding (a bound
+*result*, shared). Anything else (a bound or passed closure, a call missing arguments, a compound
+bound value containing a call) is refused. -/
+partial def recCallFault (G : Name) (arity : Nat) (e : Expr) : MetaM (Option MessageData) :=
+  go e
 where
-  badValue (v : Expr) : Bool :=
-    (v.find? (·.isConstOf G)).isSome && !(v.isAppOf G && v.getAppNumArgs == arity &&
-      v.getAppArgs.all fun a => (a.find? (·.isConstOf G)).isNone)
+  hasG (v : Expr) : Bool := (v.find? (·.isConstOf G)).isSome
+  oneCall (v : Expr) : Bool :=
+    v.isAppOf G && v.getAppNumArgs == arity && v.getAppArgs.all (!hasG ·)
+  boundBad (v : Expr) : Option MessageData :=
+    if hasG v && !oneCall v then
+      some m!"a binding whose value contains a recursive call without being one call's result"
+    else none
+  go (e : Expr) : MetaM (Option MessageData) := do
+    match e with
+    | .letE _ t v b _ =>
+      if let some m := boundBad v then return some m
+      for x in [t, v, b] do
+        if let some m ← go x then return some m
+      return none
+    | .app .. =>
+      let head := e.getAppFn
+      let args := e.getAppArgs
+      if let .lam .. := head then
+        if let some v := args[0]? then
+          if let some m := boundBad v then return some m
+      if head.isConstOf G && args.size < arity then
+        return some m!"a recursive call missing arguments (a function value)"
+      for a in args do
+        let a' := a.consumeMData
+        if hasG a' && a'.isLambda && !(← modelledConsumer head) then
+          return some m!"a function containing a recursive call handed to `{head}`, whose calls of \
+            it are not modelled"
+      if let some m ← go head then return some m
+      for a in args do
+        if let some m ← go a then return some m
+      return none
+    | .lam _ t b _ | .forallE _ t b _ =>
+      if let some m ← go t then return some m
+      go b
+    | .mdata _ x | .proj _ _ x => go x
+    | _ => return none
 
 /-- **Step V13 G3: identity before inlining.** The supply of the first two recursive calls `G … (site
 j s) …` that are two occurrences in `G`'s unfolding equation `G.eq_def`, the body before the
@@ -507,17 +545,16 @@ identities share a supply; else the shared supply, printed. Supply aliases are s
 (`zetaSupplies`). Calls at the level's own supply (the `choice` and `guard` arms) are the same
 invocation and are not counted. A call whose digit or base is bound inside the body (a digit
 alias such as `let j := 0`) is refused: the comparison needs every site's position as a literal.
-So is a binding whose value contains a recursive call without being one call's result
-(`boundRecClosure`): only a bound result is shared. -/
+So is a recursive call outside the positions `recCallFault` allows (a data position, a function
+handed to a modelled consumer, or the whole value of a binding). -/
 def sharedRecSupply (G : Name) : MetaM (Option MessageData) := do
   let some eqDef ← getUnfoldEqnFor? G (nonRec := true) | refuse m!"`{G}` has no unfolding equation"
   forallTelescopeReducing (← inferType (mkConst eqDef)) fun _ b => do
     let some (_, _, r) := b.eq? | refuse m!"`{eqDef}` is not an equation"
     let arity := (← getConstInfo G).type.getForallBinderNames.length
-    if boundRecClosure G arity (zetaSupplies r) then
-      refuse m!"`{G}` binds a value containing a recursive call that is not one call's result (a \
-        closure, a call missing arguments or a compound value): inlining may copy it, so one \
-        occurrence in `{G}.eq_def` would stand for several calls; refused (step V13 G3)"
+    if let some why ← recCallFault G arity (zetaSupplies r) then
+      refuse m!"`{G}` has {why}: inlining may copy it, so one occurrence in `{G}.eq_def` would \
+        stand for several calls; refused (step V13 G3)"
     let sups := (recCallSupplies G (zetaSupplies r) #[]).filter (·.isAppOfArity ``Cleap.Supply.site 2)
     let mut seen : Array (Nat × Expr) := #[]
     for e in sups do
