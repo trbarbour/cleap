@@ -492,8 +492,8 @@ def modelledConsumer (head : Expr) : MetaM Bool := do
 
 /-- **Positions of the recursive calls (allowlist, step V13 G3).** `some` reason when a recursive
 call of `G` occurs where one occurrence in `G.eq_def` may stand for several calls after inlining.
-A call may occur (1) in a data position (an argument that is neither a function nor a call missing
-arguments), (2) inside a function handed to a modelled consumer (`modelledConsumer`: at most one
+A call may occur (1) in a data position (an argument whose type, normalised, is not a function, and
+not a call missing arguments), (2) inside a function handed to a modelled consumer (`modelledConsumer`: at most one
 call of it per path), or (3) as the whole value of a `let`/`have` or beta-redex binding (a bound
 *result*, shared). Anything else (a bound or passed closure, a call missing arguments, a compound
 bound value containing a call) is refused. -/
@@ -509,11 +509,11 @@ where
     else none
   go (e : Expr) : MetaM (Option MessageData) := do
     match e with
-    | .letE _ t v b _ =>
+    | .letE n t v b _ =>
       if let some m := boundBad v then return some m
-      for x in [t, v, b] do
-        if let some m ← go x then return some m
-      return none
+      if let some m ← go t then return some m
+      if let some m ← go v then return some m
+      withLetDecl n t v fun x => go (b.instantiate1 x)
     | .app .. =>
       let head := e.getAppFn
       let args := e.getAppArgs
@@ -522,18 +522,20 @@ where
           if let some m := boundBad v then return some m
       if head.isConstOf G && args.size < arity then
         return some m!"a recursive call missing arguments (a function value)"
+      -- by type, not syntax: any function-valued argument containing a call (a lambda, or an
+      -- application returning a closure) is a closure its callee may invoke more than once
       for a in args do
-        let a' := a.consumeMData
-        if hasG a' && a'.isLambda && !(← modelledConsumer head) then
-          return some m!"a function containing a recursive call handed to `{head}`, whose calls of \
-            it are not modelled"
+        if hasG a && (← whnf (← inferType a)).isForall then
+          unless a.consumeMData.isLambda && (← modelledConsumer head) do
+            return some m!"a function containing a recursive call handed to `{head}`, whose calls \
+              of it are not modelled"
       if let some m ← go head then return some m
       for a in args do
         if let some m ← go a then return some m
       return none
-    | .lam _ t b _ | .forallE _ t b _ =>
+    | .lam n t b bi | .forallE n t b bi =>
       if let some m ← go t then return some m
-      go b
+      withLocalDecl n bi t fun x => go (b.instantiate1 x)
     | .mdata _ x | .proj _ _ x => go x
     | _ => return none
 

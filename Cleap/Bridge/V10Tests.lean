@@ -935,6 +935,37 @@ error: a callback that uses the supply is passed to `dup`, whose calls of it are
 -/
 #guard_msgs in #eval summaryOf ``mutHelper.G
 
+open KicsLean.NonDet in
+/-- **T2, through a helper and a closure-returning application** (Codex finding): the callback
+handed to `dup` is an application returning the closure, not a lambda. The check is by type, so the
+generator refuses it as well. -/
+def mutHelperApp.G (k : Supply → N.L → N.L → N.L) (lvl : Nat) (s : Supply) (y : N.L) (x : N.L) : N.L :=
+  match x with
+  | .zero => y
+  | .succ x' => dup (Cleap.Supply.idAt 1 s)
+      ((fun (_ : Unit) => fun (_ : Unit) => mutHelperApp.G k lvl (Cleap.Supply.site 0 s) y x') ())
+  | .choice i ars alts => choice i ars fun j => mutHelperApp.G k lvl s y (alts j)
+  | .fail => fail
+  | .hole i => N.L.narrow i (k s y)
+  | .guard g c x' => guard g c (mutHelperApp.G k lvl s y x')
+  | .cut => cut
+
+/-- The fuel recursion of the second helper mutant, in the generated shape. -/
+def mutHelperApp.L : Nat → Supply → N.L → N.L → N.L
+  | 0 => fun s x y => mutHelperApp.G (fun _ _ _ => KicsLean.NonDet.cut) 0 s y x
+  | m + 1 => fun s x y => mutHelperApp.G (fun s p x => mutHelperApp.L m s x p) (m + 1) s y x
+
+/--
+error: #logic_pairing: `Cleap.Bridge.V10Tests.mutHelperApp.G` has a function containing a recursive call handed to `dup`, whose calls of it are not modelled: inlining may copy it, so one occurrence in `Cleap.Bridge.V10Tests.mutHelperApp.G.eq_def` would stand for several calls; refused (step V13 G3)
+-/
+#guard_msgs in
+#logic_rec_supply mutHelperApp
+
+/--
+error: a callback that uses the supply is passed to `dup`, whose calls of it are not modelled: refused
+-/
+#guard_msgs in #eval summaryOf ``mutHelperApp.G
+
 /--
 error: a site whose digit is not a literal: its path cannot be determined, refused
 -/
