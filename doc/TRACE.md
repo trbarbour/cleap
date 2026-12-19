@@ -2199,3 +2199,15 @@ Follows `doc/TASK-V14.md`; report `doc/reports/REPORT-V14.md`.
 | `HoleScalar` says what it is | R5 | `PairEnvKit.lean` doc comment |
 | The first page: query, commands, statements; library imports only; in the audit | R6 | `Cleap/Bridge/FirstPage.lean`; inventory; `AuditAll` |
 | Still refused, pinned | R7 | `V14Tests` (`k1`, `k2`, `k3`), `V11Tests` (`m6` to `m8`) |
+
+## 118. Step P14 (TASK-P14.md): keys for a guarded value passed into a call
+
+Report: `doc/reports/REPORT-P14.md`. No statement of P12 or P13 changed; nothing renamed.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| P14.1: sharing at a binding: producer once in its region, frame extended, consumer in its new region (Y1, Y2) | Q24, L19 (F2) | `KeyS.share`, `KeyS.bind_ext`, `KeyS.frame_mono` (`KicsLean/KeyShape.lean`); `f2_share` (`Cleap/Bridge/P12Tests.lean`) |
+| P14.1: the walk names origins from the term and applies the rule where the plain walk fails; Y3 in its doc comment (Y4) | Q24, L19 | `origins`, `shareGoal`, `cleap_keys_shared` (`Cleap/Meta/Keys.lean`) |
+| P14.2: a guarded value passed into a call has generated keys, scalar and pair | Q24, L19 (F1, T1) | `l3c.keyCons`, `l3b.keyCons`; the P13 pin flipped |
+| P14.3: controls: a parameter read twice, two independent producers, a raw conflict refused, left field first | L19 (T2-T5) | `p14t2`, `p14t2b`, `p14t3`, `p14t3f`, `p14t3_sites`, `t4_not_keyCons` and the refusal, the `l3b` probe guard |
+| The lifter invariant stays open; programs still without keys listed | L19 (K4, Y5) | REPORT-P14 F3, F4 |

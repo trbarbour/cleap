@@ -240,11 +240,12 @@ theorem t3_disagree : ¬ PostsAgree [(k, aL)] [(k, aR)] :=
 
 example : ¬ ∀ σ, KeyCons (β := N × N) σ t2 := t2_not_keyCons
 
-/-! ### Beyond K3: a guarded value passed into a call has no generated keys (finding)
+/-! ### Beyond K3: a guarded value passed into a call
 
-The keys walk keeps a call's argument in the frame (`KeyS σ K Region.bot x`) and never applies
-`KicsLean.KeyS.bind`, so a guarded value passed to a call gets no generated key consistency, for a
-scalar result too. This is an unproved capability, not a rejection (K4); pinned so a fix shows up.
+Step P13 found that the keys walk kept a call's argument in the frame (`KeyS σ K Region.bot x`)
+and never applied `KicsLean.KeyS.bind`, so a guarded value passed to a call got no generated key
+consistency, and pinned both cases as "no keys". Step P14 gives the walk the rule (`KeyS.share`
+at the binding, `Cleap.Meta.Keys.shareGoal`); the pins below now expect keys (P14 T1).
 -/
 
 /-- The guarded value passed into a call. -/
@@ -259,13 +260,171 @@ scalar result too. This is an unproved capability, not a rejection (K4); pinned 
   let g : N := atom!(1 ≤ x) &> x
   (g, post1 g)
 
--- Pins: `l3c` and `l3b` have no generated keys; `l3` has.
+-- Pins (P14 T1): `l3c`, `l3b` and `l3` have generated keys.
 open Lean Elab Command in
 run_cmd do
   let env ← getEnv
-  for (n, want) in [(``l3c.L, false), (``l3b.L, false), (``l3.L, true)] do
+  for (n, want) in [(``l3c.L, true), (``l3b.L, true), (``l3.L, true)] do
     let has := ((Cleap.Meta.keysExt.getState env).find? n).isSome
     unless has == want do throwError "P13 keys pin: {n} has keys = {has}, expected {want}"
+
+/-! ## Step P14: keys for a guarded value passed into a call (doc/TASK-P14.md)
+
+Y1: `KicsLean.KeyS.share` at the binding that introduces a guarded argument. The producer is
+proved consistent once, in its own region; its posts extend the frame; the consumer is checked
+under that frame, in a region for its own new work, disjoint from the producer's (Y2). The walk
+names the origin by reading the term (`Cleap.Meta.Keys.origins`). -/
+
+/-! ### F1 and T1: the two pins of step P13, positive -/
+
+/-- info: l3c: keys: l3c.L.keys; key consistency: l3c.keyCons -/
+#guard_msgs in #logic_keys l3c
+
+/-- info: l3b: keys: l3b.L.keys; key consistency: l3b.keyCons -/
+#guard_msgs in #logic_keys l3b
+
+/-- **F1, scalar**: generated key consistency of a guarded value passed into a call. -/
+example : ∀ n σ, KeyCons (β := N) σ (l3c.L n Supply.root) := l3c.keyCons
+
+/-- **F1, pair**: the guarded value in one field, passed into a call in the other. -/
+example : ∀ n σ, KeyCons (β := N × N) σ (l3b.L n Supply.root) := l3b.keyCons
+
+/-! ### F2: Y1's rule on the raw term, without the tactic -/
+
+/-- **F2**: the raw term of `l3c` (a producer allocated at site 1, passed to `post1` at site 2),
+for any producer that is key-consistent in its own region: key-consistent below the supply, by
+`KeyS.share` with `post1.L.keys` as the consumer under the extended frame, disjointness of the
+producer's region and the callee's new sites from the site literals (Y2), and the inclusion of
+both in the supply's region. No tactic. -/
+theorem f2_share (n : Nat) (s : Supply) (σ : Valuation) (K : ID → Option LinAtom)
+    (a : Cleap.Tests.N.L) (ha : KeyS σ K (Region.under (1 :: s)) a) :
+    KeyS σ K (Region.under s) (post1.L n (2 :: s) a) :=
+  KeyS.share a (fun K' _ h => post1.L.keys n (2 :: s) a σ K' h) ha (Disj.sites' rfl s)
+    (Region.Sub.union_left (Region.under_site 1 s) (Region.under_site 2 s))
+
+/-! ### T2: a callee that reads its one parameter twice -/
+
+/-- A callee reading its parameter in two atoms and in its result. -/
+@[logic] def post2 (y : N) : N := atom!(1 ≤ y) &> atom!(y ≤ 5) &> y
+
+/-- **T2**: the guarded value passed to `post2`: one origin, read three times in the callee. -/
+@[logic] def p14t2 : N :=
+  let x : N := free
+  let g : N := atom!(1 ≤ x) &> x
+  post2 g
+
+/-- **T2, pair**: the guarded value in one field and passed to `post2` in the other. -/
+@[logic] def p14t2b : N × N :=
+  let x : N := free
+  let g : N := atom!(1 ≤ x) &> x
+  (g, post2 g)
+
+/-- info: p14t2: keys: p14t2.L.keys; key consistency: p14t2.keyCons -/
+#guard_msgs in #logic_keys p14t2
+
+/-- info: p14t2b: keys: p14t2b.L.keys; key consistency: p14t2b.keyCons -/
+#guard_msgs in #logic_keys p14t2b
+
+/-! ### T3: two independent evaluations of the producer -/
+
+/-- **T3**: the producer's syntax evaluated twice, each passed to a call: two origins (Y3). -/
+@[logic] def p14t3 : N × N :=
+  let x : N := free
+  (post1 (atom!(1 ≤ x) &> x), post1 (atom!(1 ≤ x) &> x))
+
+/-- **T3, by a local function**: the producer as a function, applied twice. -/
+@[logic] def p14t3f : N × N :=
+  let x : N := free
+  let mk : N → N := fun y => atom!(1 ≤ y) &> y
+  (post1 (mk x), post1 (mk x))
+
+/-- info: p14t3: keys: p14t3.L.keys; key consistency: p14t3.keyCons -/
+#guard_msgs in #logic_keys p14t3
+
+/-- info: p14t3f: keys: p14t3f.L.keys; key consistency: p14t3f.keyCons -/
+#guard_msgs in #logic_keys p14t3f
+
+/-- The two producers of `p14t3` allocate under the distinct sites 1 and 3 of the root supply (the
+calls under 2 and 4): two terms, so two origins, with disjoint regions. -/
+theorem p14t3_sites (n : Nat) : p14t3.L n Supply.root = Prod.L.mk
+    (post1.L n (Cleap.Supply.site 2 Supply.root)
+      (ensure.L n (Bool.L.ofRef (linAtom (Cleap.Supply.site 1 Supply.root) .le
+        [(-1, (NonDet.hole (Cleap.Supply.idAt 0 Supply.root) : Cleap.Tests.N.L).toRef)] 1)).toRef
+        (NonDet.hole (Cleap.Supply.idAt 0 Supply.root))))
+    (post1.L n (Cleap.Supply.site 4 Supply.root)
+      (ensure.L n (Bool.L.ofRef (linAtom (Cleap.Supply.site 3 Supply.root) .le
+        [(-1, (NonDet.hole (Cleap.Supply.idAt 0 Supply.root) : Cleap.Tests.N.L).toRef)] 1)).toRef
+        (NonDet.hole (Cleap.Supply.idAt 0 Supply.root)))) := rfl
+
+/-! ### T4: one key, two payloads, still refused -/
+
+/-- A producer under site 1 of the root (atom `-x + 1 ≤ 0`). -/
+def a4 : Cleap.Tests.N.L :=
+  ensure.L 1 (Bool.L.ofRef (linAtom (Cleap.Supply.site 1 Supply.root) .le
+    [(-1, (NonDet.hole (Cleap.Supply.idAt 0 Supply.root) : Cleap.Tests.N.L).toRef)] 1)).toRef
+    (NonDet.hole (Cleap.Supply.idAt 0 Supply.root))
+
+/-- **T4's term**, in the sharing shape: `a4` passed into a call in the left field, and the right
+field posting under the producer's key (site 1) with another atom (`-x + 2 ≤ 0`). -/
+def t4 : Prod.L Cleap.Tests.N.L Cleap.Tests.N.L :=
+  Prod.L.mk (post1.L 1 (Cleap.Supply.site 2 Supply.root) a4)
+    (ensure.L 1 (Bool.L.ofRef (linAtom (Cleap.Supply.site 1 Supply.root) .le
+      [(-1, (NonDet.hole (Cleap.Supply.idAt 0 Supply.root) : Cleap.Tests.N.L).toRef)] 2)).toRef
+      (NonDet.hole (Cleap.Supply.idAt 0 Supply.root)))
+
+/-- A valuation with `x = 5`: both atoms hold. -/
+def σ4 : Valuation := fun _ => .app 5 []
+
+/-- **T4**: key consistency of the term is false (two payloads under the producer's key). -/
+theorem t4_not_keyCons : ¬ KeyCons (β := N × N) σ4 t4 := by
+  intro h
+  have h1 : ((Cleap.Supply.site 1 Supply.root).id,
+      (⟨[(Cleap.Supply.idAt 0 Supply.root, -1)], 1, .le⟩ : LinAtom)) ∈
+      DemandBound.posts (β := N × N) σ4 t4 := by decide
+  have h2 : ((Cleap.Supply.site 1 Supply.root).id,
+      (⟨[(Cleap.Supply.idAt 0 Supply.root, -1)], 2, .le⟩ : LinAtom)) ∈
+      DemandBound.posts (β := N × N) σ4 t4 := by decide
+  exact absurd (h _ _ _ h1 h2) (by decide)
+
+-- **T4, the walk**: the sharing step names `a4` as the origin, but the right field's fresh key is
+-- the producer's (`Disj` fails), so the walk refuses; the error is the first attempt's.
+/--
+error: cleap_keys: no congruence lemma closes the goal
+  KeyS σ (fun x => none) (Region.under Supply.root)
+    (Prod.L.mk
+      (post1.L 1 (Supply.site 2 Supply.root)
+        (ensure.L 1
+          (Bool.L.ofRef
+              (linAtom (Supply.site 1 Supply.root) LinRel.le [(-1, (NonDet.hole (Supply.idAt 0 Supply.root)).toRef)]
+                1)).toRef
+          (NonDet.hole (Supply.idAt 0 Supply.root))))
+      (ensure.L 1
+        (Bool.L.ofRef
+            (linAtom (Supply.site 1 Supply.root) LinRel.le [(-1, (NonDet.hole (Supply.idAt 0 Supply.root)).toRef)]
+              2)).toRef
+        (NonDet.hole (Supply.idAt 0 Supply.root))))
+-/
+#guard_msgs in
+example (σ : Valuation) : KeyS σ (fun _ => none) (Region.under Supply.root) t4 := by
+  unfold t4 a4
+  cleap_keys_shared [post1.L.keys, KicsLean.ensure.L_keys, KicsLean.linAtom_keys,
+    KicsLean.OpsKeys.nil, KicsLean.OpsKeys.cons, Cleap.Tests.N.L.toRef_keys,
+    Cleap.Tests.N.L.hole_keys, Bool.L.ofRef_keys, Bool.L.toRef_keys,
+    Cleap.Std.ProdGen.mk_keys, Cleap.Std.ProdGen.mk_keys_self]
+
+/-- P12's raw term (one key, two payloads, no call) is still refused: unchanged. -/
+example : ¬ ∀ σ, KeyCons (β := N × N) σ t2 := t2_not_keyCons
+
+/-! ### T5: the left field fails before the right is probed -/
+
+-- At `σ3` (`x = 0`) the guard's atom is false: `l3b`'s left field ends at its guard, and the probe
+-- posts the left atom on the root branch without reaching the right (as `l3` in step P13).
+#guard match BranchProbe.bprobe Branch.root (l3b.L 1 Supply.root) with
+  | .post g _ => g == g3
+  | _ => false
+
+/-- **T5**: key consistency still holds there, now from the generated theorem. -/
+example : KeyCons (β := N × N) σ3 (l3b.L 1 Supply.root) := l3b.keyCons 1 σ3
 
 /-! ### T4: a literal continuation in the legality walk (K7) -/
 
@@ -325,6 +484,15 @@ end Cleap.Bridge.P12Tests
 
 /-- info: 'Cleap.Bridge.P12Tests.l3.keyCons' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Cleap.Bridge.P12Tests.l3.keyCons
+
+/-- info: 'Cleap.Bridge.P12Tests.l3c.keyCons' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Cleap.Bridge.P12Tests.l3c.keyCons
+
+/-- info: 'Cleap.Bridge.P12Tests.l3b.keyCons' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Cleap.Bridge.P12Tests.l3b.keyCons
+
+/-- info: 'Cleap.Bridge.P12Tests.f2_share' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Cleap.Bridge.P12Tests.f2_share
 
 /-- info: 'Cleap.Bridge.P12Tests.t2_sites' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Cleap.Bridge.P12Tests.t2_sites
