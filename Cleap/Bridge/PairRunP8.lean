@@ -351,4 +351,181 @@ theorem i4_three : ∃ σ : Valuation, cpLeaf.Holds ctxP σ ∧ ModelCert σ cpL
     rw [hx] at hk; cases hk; rfl
   exact ⟨σ, hH, hM, hv ▸ hI⟩
 
+/-! ## G6: through an alias -/
+
+def gU : ID := .prog [12]
+
+/-- The pair of the holes `x` and `y`. -/
+def xyPair : NP := .mk (.hole xI) (.hole yI)
+
+/-- **G6.** `x =:= y`, then `x ≥ 1`, then the pair of `x` and `y`. -/
+def unifyX : NP := .guard gU (.bind [(xI, .alias yI)]) (.guard gA (.atom (ge1 xI)) xyPair)
+/-- **G6.** The same with the atom on `y`. -/
+def unifyY : NP := .guard gU (.bind [(xI, .alias yI)]) (.guard gA (.atom (ge1 yI)) xyPair)
+
+def unifyXP : Program NP := fun _ _ => unifyX
+def unifyYP : Program NP := fun _ _ => unifyY
+
+theorem alias_guardOK : GuardOK [] (.bind [(xI, .alias yI)]) :=
+  ⟨⟨trivial, fun _ hj => by cases hj; trivial, trivial⟩, fun bs h _ _ _ => by
+    cases h
+    exact ⟨⟨trivial, fun j hj => by cases hj; trivial⟩, fun _ _ => trivial⟩⟩
+
+theorem xyPair_good : Simulates.Good [] xyPair :=
+  Good.mk (Simulates.hole_good trivial) (Simulates.hole_good trivial)
+
+theorem xyPair_typed : Prod.L.TY ctxP xyPair :=
+  .mk (TermTyping.hole_typed tc_x) (TermTyping.hole_typed tc_y)
+
+theorem unify_good (z : ID) :
+    Simulates.Good [] (Prod.L.guard gU (.bind [(xI, .alias yI)])
+      (.guard gA (.atom (ge1 z)) xyPair) : NP) :=
+  Good.guard alias_guardOK (Good.guard ⟨trivial, fun _ h => nomatch h⟩ xyPair_good)
+
+theorem unify_typed (z : ID) :
+    Prod.L.TY ctxP (Prod.L.guard gU (.bind [(xI, .alias yI)]) (.guard gA (.atom (ge1 z)) xyPair) : NP) :=
+  .guard (cons_ok (aliasOK_of tc_x tc_y) (fun _ h => nomatch h))
+    (.guard trivial xyPair_typed)
+
+theorem unifyX_certified : Certified ctxP unifyXP :=
+  Certified.of_good_typed (fun _ => unify_good xI) (fun _ => unify_typed xI)
+theorem unifyY_certified : Certified ctxP unifyYP :=
+  Certified.of_good_typed (fun _ => unify_good yI) (fun _ => unify_typed yI)
+
+/-- The joint meaning of the pair of `x` and `y`. -/
+theorem xy_semA (σ : Valuation) (v : Cleap.Tests.N × Cleap.Tests.N) :
+    BranchTerm.semA σ xyPair = .value v ↔ ∃ a b, KicsLean.N.L.decode (σ xI) = some a ∧
+      KicsLean.N.L.decode (σ yI) = some b ∧ v = (Cleap.Tests.N.L.ofVal a, Cleap.Tests.N.L.ofVal b) := by
+  show Sem.seq2 Prod.mk (BranchTerm.semA σ (NonDet.hole xI : Cleap.Tests.N.L))
+    (BranchTerm.semA σ (NonDet.hole yI : Cleap.Tests.N.L)) = _ ↔ _
+  rw [semA_hole, semA_hole]
+  cases KicsLean.N.L.decode (σ xI) <;> cases KicsLean.N.L.decode (σ yI) <;>
+    simp [Sem.seq2, Sem.ofOption, Sem.map, eq_comm]
+
+/-- **G6, the meaning through the alias, atom on `z`** (`x` or `y`): the pairs `(k, k)` with
+`x = y` decoding to `k ≥ 1`, the meaning of `constrainedPair`. -/
+theorem unify_semA {z : ID} (hz : z = xI ∨ z = yI) (σ : Valuation) (v : Cleap.Tests.N × Cleap.Tests.N) :
+    BranchTerm.semA σ (Prod.L.guard gU (.bind [(xI, .alias yI)])
+      (.guard gA (.atom (ge1 z)) xyPair) : NP) = .value v ↔
+      σ xI = σ yI ∧ ∃ k, KicsLean.N.L.decode (σ xI) = some k ∧ 1 ≤ k ∧
+        v = (Cleap.Tests.N.L.ofVal k, Cleap.Tests.N.L.ofVal k) := by
+  show Cleap.Std.ProdBranch.semA σ _ = _ ↔ _
+  simp only [Cleap.Std.ProdBranch.semA, Constraint.holds, satB, List.all_cons, List.all_nil,
+    Decision.holds, Bool.and_true, decide_eq_true_eq]
+  by_cases he : σ xI = σ yI
+  · rw [if_pos he]
+    have hz' : KicsLean.N.L.decode (σ z) = KicsLean.N.L.decode (σ xI) := by
+      rcases hz with rfl | rfl
+      · rfl
+      · rw [he]
+    constructor
+    · intro h
+      split at h
+      · rename_i ht
+        obtain ⟨a, b, ha, hb, rfl⟩ := (xy_semA σ v).mp h
+        obtain ⟨k, hk, h1⟩ := ge1_truth ht
+        rw [hz', ha] at hk; cases hk
+        rw [← he, ha] at hb; cases hb
+        exact ⟨he, a, ha, h1, rfl⟩
+      · cases h
+    · rintro ⟨-, k, hk, h1, rfl⟩
+      rw [if_pos (ge1_truth_of (hz'.trans hk) h1)]
+      exact (xy_semA σ _).mpr ⟨k, k, hk, by rw [← he]; exact hk, rfl⟩
+  · rw [if_neg he]
+    constructor
+    · intro h; cases h
+    · intro h; exact absurd h.1 he
+
+
+/-- **G6.** At every witnessed entry of every stream of either program, the valuation of
+certification represents the pair `(k, k)` with `k ≥ 1`: the represented pairs of
+`constrainedPair`. -/
+theorem unify_witnessed {z : ID} (hz : z = xI ∨ z = yI) {slice : Nat} {sch : ISchedule}
+    {stop : Bool} {js : List Nat} {j n : Nat} {c : Candidate NP} {m : List Int}
+    (h : (j, n, c) ∈ (searchIStages ctxP slice sch stop
+      (fun _ _ => Prod.L.guard gU (.bind [(xI, .alias yI)]) (.guard gA (.atom (ge1 z)) xyPair))
+      js IRounds.start).witnesses)
+    (hl : c.label = .witnessed m) :
+    ∃ (σ : Valuation) (k : Nat), c.answer.branch.Holds ctxP σ ∧
+      Instance σ c.answer.value (Cleap.Tests.N.L.ofVal k, Cleap.Tests.N.L.ofVal k) ∧
+      ModelCert σ c.answer.branch.log.cols m ∧ KicsLean.N.L.decode (σ xI) = some k ∧ 1 ≤ k := by
+  obtain ⟨σ, v, hH, hI, hs, hM, -⟩ := Certified.of_good_typed (fun _ => unify_good z)
+    (fun _ => unify_typed z) slice sch stop js j n c m h hl
+  obtain ⟨-, k, hk, h1, rfl⟩ := (unify_semA hz σ v).mp hs
+  exact ⟨σ, k, hH, hI, hM, hk, h1⟩
+
+/-- **G6, the same represented pairs**: under every valuation, the three programs have the same
+joint values, once `x = y` (which the alias asks). -/
+theorem unify_same (σ : Valuation) (he : σ xI = σ yI) (v : Cleap.Tests.N × Cleap.Tests.N) :
+    (BranchTerm.semA σ unifyX = .value v ↔ BranchTerm.semA σ cpT = .value v) ∧
+    (BranchTerm.semA σ unifyY = .value v ↔ BranchTerm.semA σ cpT = .value v) := by
+  unfold unifyX unifyY
+  constructor
+  · rw [unify_semA (.inl rfl), cp_semA]; exact ⟨fun h => h.2, fun h => ⟨he, h⟩⟩
+  · rw [unify_semA (.inr rfl), cp_semA]; exact ⟨fun h => h.2, fun h => ⟨he, h⟩⟩
+
+/-! ## G7: against a contradiction -/
+
+/-- **G7.** `x ≥ 1` and `x ≤ 0`, then the pair of the hole `x` twice. -/
+def contraT : NP := .guard gA (.atom (ge1 xI)) (.guard gB (.atom (le0 xI)) diagX)
+
+def contraP : Program NP := fun _ _ => contraT
+
+theorem contra_good : Simulates.Good [] contraT :=
+  Good.guard ⟨trivial, fun _ h => nomatch h⟩ (Good.guard ⟨trivial, fun _ h => nomatch h⟩
+    (Good.mk (Simulates.hole_good trivial) (Simulates.hole_good trivial)))
+
+theorem contra_typed : Prod.L.TY ctxP contraT := .guard trivial (.guard trivial diagX_typed)
+
+/-- **G7, no valuation gives the program a value** (coherent and well-typed or not). -/
+theorem contra_semA (σ : Valuation) (v : Cleap.Tests.N × Cleap.Tests.N) :
+    BranchTerm.semA σ contraT ≠ .value v := by
+  intro h
+  have hg : BranchTerm.semA σ contraT =
+      if (ge1 xI).truth σ then BranchTerm.semA σ
+        (Prod.L.guard gB (.atom (le0 xI)) diagX : NP) else .fail :=
+    BranchTerm.semA_guard σ gA (ge1 xI) _
+  have hg' : BranchTerm.semA σ (Prod.L.guard gB (.atom (le0 xI)) diagX : NP) =
+      if (le0 xI).truth σ then BranchTerm.semA σ diagX else .fail :=
+    BranchTerm.semA_guard σ gB (le0 xI) _
+  rw [hg, hg'] at h
+  split at h
+  · split at h
+    · rename_i h1 h2
+      obtain ⟨k, hk, hk1⟩ := ge1_truth h1
+      rw [le0_truth h2] at hk; cases hk
+      exact absurd hk1 (by decide)
+    · cases h
+  · cases h
+
+/-- **G7, no candidate is witnessed at any round**: no entry of any stream, at any schedule, fee
+slice, stopping mode or list of indices (certification would give it a joint value). -/
+theorem contra_no_witness (slice : Nat) (sch : ISchedule) (stop : Bool) (js : List Nat)
+    (j n : Nat) (c : Candidate NP) (m : List Int) :
+    (j, n, c) ∈ (searchIStages ctxP slice sch stop contraP js IRounds.start).witnesses →
+      c.label ≠ .witnessed m := by
+  intro h hl
+  obtain ⟨σ, v, -, -, hs, -⟩ := Certified.of_good_typed (P := contraP) (fun _ => contra_good)
+    (fun _ => contra_typed) slice sch stop js j n c m h hl
+  exact contra_semA σ v hs
+
+/-- **G6, the run, atom on `x`**: round 2 has the alias decided and `x ≥ 1` posted, witnessed. -/
+theorem unifyX_round2 :
+    bview (roundI ctxP 0 defaultSchedule unifyXP 2).candidates =
+      [([(xI, .alias yI)], [(gA, ge1 xI)], some [1])] := by
+  decide +kernel
+
+/-- **G6, the run, atom on `y`.** -/
+theorem unifyY_round2 :
+    bview (roundI ctxP 0 defaultSchedule unifyYP 2).candidates =
+      [([(xI, .alias yI)], [(gA, ge1 yI)], some [1])] := by
+  decide +kernel
+
+/-- **G7, the run**: from round 2 the default schedule's closer refutes the store, and the round is
+exhaustive with no candidate. -/
+theorem contra_round2 :
+    bview (roundI ctxP 0 defaultSchedule contraP 2).candidates = [] ∧
+      (roundI ctxP 0 defaultSchedule contraP 2).exhaustive = true := by
+  decide +kernel
+
 end Cleap.Bridge.PairRunP8
