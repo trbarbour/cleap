@@ -1,5 +1,5 @@
 import Cleap.Std.ProdBranch
-import KicsLean.DemandScoped
+import KicsLean.Derive
 
 /-!
 # Cleap.Std.ProdDemand: the product owner's demand bound (step P10.1)
@@ -8,8 +8,9 @@ doc/TASK-P10.md P10.1, J1–J3, J5, G1, I3; Fable's ruling 1 on P10. The derivat
 meaning (`derivation_of_semA`, `KicsLean.Derive`) asks of a result type a `DemandBound`: which
 roots a term can name in a choice or a binding (`roots`), and which atoms a branch can post on the
 path a valuation takes (`posts`). This module gives the product both, **by hand in the owner's
-package and generic in the field types** (D42), from the fields' `DemandBound` and
-`DemandBound.Scoped`, and gives the pair `DemandBound.Scoped` too, so that pairs nest.
+package and generic in the field types** (D42), from the fields' `DemandBound`, whose `posts_mem`
+holds at every scope (step P12.2: the former mixin `DemandBound.Scoped` is folded into the class),
+so that pairs nest.
 
 * **`roots` (J1)**: a conservative universe of possible map keys. The union of the fields' roots,
   the pair's own choices' roots over every alternative, and the roots its binding guards name; for a
@@ -24,6 +25,22 @@ package and generic in the field types** (D42), from the fields' `DemandBound` a
   the same path, not a union over exclusive alternatives, so J2 holds. `posts_mem` follows the probe
   in that order: a post of the pair's is the left field's, or the right field's once the left is a
   value (I3: `bprobe_mk_post`).
+
+**The contract on the direction of `posts` (step P12.1, N1, N2).** A pair's posts are its fields'
+selected posts, concatenated: **a superset** of what the probe reaches, never a subset. Two
+consequences, both intended:
+
+* *Agreement (N2, R1)*: every post or clash the probe reaches at a valid, holding branch is in the
+  list (`posts_mem`, at every scope; for the key walk's list, `Cleap.Std.ProdGen.probe_mem_kposts`).
+  The converse is **not** promised.
+* *Key consistency over the list is the stronger check* and can reject a term on which the search
+  never clashes. `t1` at the end of this module: the left field posts `x ≤ 0` under key `k` and
+  fails; the right field posts `-x ≤ -1` under the same `k`. The list holds both, so `KeysOK` is
+  `false`; the probe posts the left atom on the root branch and, with it logged, fails: it never
+  reaches the right field. This rejection is accepted as conservative (DESIGN Q24, settled after
+  P10). Generated programs allocate guard keys from disjoint supply sites, so two fields of one
+  generated pair don't share a key; the example is a raw term. No probe simulation is added to the
+  static bound.
 -/
 
 namespace Cleap.Std.ProdDemand
@@ -154,8 +171,6 @@ def posts (σ : Valuation) : Prod.L α β → List (ID × LinAtom)
 
 /-! ## The three facts (G1) -/
 
-variable [DemandBound.Scoped α (β := α')] [DemandBound.Scoped β (β := β')]
-
 /-- **G1, `posts_mem` at every scope.** A post or a clash of a pair at a holding branch names an
 atom of `posts`, by the probe's cases in J3's order. -/
 theorem posts_mem {S : TypingCtx} {σ : Valuation} {b : Branch} (hV : b.Valid S) (hH : b.Holds S σ)
@@ -167,8 +182,8 @@ theorem posts_mem {S : TypingCtx} {σ : Valuation} {b : Branch} (hV : b.Valid S)
     intro hΓ g a h
     simp only [posts]
     rcases bprobe_mk_post b x y h with hl | ⟨_, hr⟩
-    · exact List.mem_append_left _ (DemandBound.Scoped.posts_mem hx hΓ hV hH hl)
-    · exact List.mem_append_right _ (DemandBound.Scoped.posts_mem hy hΓ hV hH hr)
+    · exact List.mem_append_left _ (DemandBound.posts_mem hx hΓ hV hH hl)
+    · exact List.mem_append_right _ (DemandBound.posts_mem hy hΓ hV hH hr)
   | @choice Γ i ars alts hi _ ih =>
     intro hΓ g a h
     have hdi := hi.defined hΓ
@@ -210,7 +225,6 @@ theorem posts_mem {S : TypingCtx} {σ : Valuation} {b : Branch} (hV : b.Valid S)
         · simp at h; obtain ⟨rfl, rfl⟩ := h; exact List.mem_cons_self
   | cut => intro _ _ _ h; simp [bprobe] at h
 
-omit [DemandBound.Scoped α (β := α')] [DemandBound.Scoped β (β := β')] in
 /-- **G1, `need_root`.** A demand names a choice whose canonical ID has its root among the pair's. -/
 theorem need_root {b : Branch} {R : List Path} (hR : RootsIn R b.map) :
     ∀ {t : Prod.L α β}, (∀ p ∈ roots t, p ∈ R) → ∀ {c : ID} {ars : List Nat},
@@ -256,7 +270,6 @@ theorem need_root {b : Branch} {R : List Path} (hR : RootsIn R b.map) :
         · cases h
   | cut => intro _ _ _ h; simp [bprobe] at h
 
-omit [DemandBound.Scoped α (β := α')] [DemandBound.Scoped β (β := β')] in
 /-- **G1, `assume_spec`.** An assumption extends the map strictly, by bindings rooted among the
 pair's. -/
 theorem assume_spec {b : Branch} {R : List Path} (hR : RootsIn R b.map) :
@@ -321,19 +334,55 @@ theorem assume_spec {b : Branch} {R : List Path} (hR : RootsIn R b.map) :
 instance instDemandBound : DemandBound (Prod.L α β) (β := α' × β') where
   posts := posts
   roots := roots
-  posts_mem hG hV hH h := posts_mem hV hH hG (fun _ _ h => nomatch h) h
+  posts_mem hG hΓ hV hH h := posts_mem hV hH hG hΓ h
   need_root hR hs h := need_root hR hs h
   assume_spec hR hs h := assume_spec hR hs h
 
-/-- **The product's posts at every scope**, so that pairs nest. -/
-instance instDemandScoped : DemandBound.Scoped (Prod.L α β) (β := α' × β') where
-  posts_mem hG hΓ hV hH h := posts_mem hV hH hG hΓ h
-
 end Cleap.Std.ProdDemand
+
+/-! ## The contract's test (step P12.1, N1, T1) -/
+
+namespace Cleap.Std.ProdDemand.Contract
+
+open KicsLean
+
+/-- A guard key shared by the two fields. -/
+def k : ID := .prog [5]
+/-- The number root both atoms read. -/
+def x : ID := .prog [0]
+/-- `x ≤ 0`: the left field's atom. -/
+def aL : LinAtom := ⟨[(x, 1)], 0, .le⟩
+/-- `-x + 1 ≤ 0`: the right field's atom, under the same key. -/
+def aR : LinAtom := ⟨[(x, -1)], 1, .le⟩
+/-- **N1's term**: a left field that posts and fails, a right field that posts another atom under
+the same key. -/
+def t1 : Prod.L N.L N.L := .mk (.guard k (.atom aL) .fail) (.guard k (.atom aR) .zero)
+/-- Any valuation: the list doesn't depend on it here (both atoms head their fields). -/
+def σ0 : Valuation := fun _ => .app 0 []
+
+/-- The probe's outcome, as a Boolean (`BProbe` has no decidable equality). -/
+def isPost {α : Type} (g : ID) (a : LinAtom) : BProbe α → Bool
+  | .post g' a' => g' == g && a' == a
+  | _ => false
+
+/-- A failed probe, as a Boolean. -/
+def isFail {α : Type} : BProbe α → Bool
+  | .fail => true
+  | _ => false
+
+-- The list holds both atoms under one key, so the check over it rejects the term.
+#guard DemandBound.posts (β := Nat × Nat) σ0 t1 = [(k, aL), (k, aR)]
+#guard KeysOK (DemandBound.posts (β := Nat × Nat) σ0 t1) = false
+-- The probe: the left atom on the root branch, then, with it logged, a failure. No clash.
+#guard isPost k aL (BranchProbe.bprobe Branch.root t1)
+#guard isFail (BranchProbe.bprobe ⟨[], [(k, aL)]⟩ t1)
+
+theorem t1_root : BranchProbe.bprobe Branch.root t1 = .post k aL := rfl
+theorem t1_logged : BranchProbe.bprobe ⟨[], [(k, aL)]⟩ t1 = .fail := rfl
+
+end Cleap.Std.ProdDemand.Contract
 
 /-! ## Axioms -/
 
 /-- info: 'Cleap.Std.ProdDemand.instDemandBound' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Cleap.Std.ProdDemand.instDemandBound
-/-- info: 'Cleap.Std.ProdDemand.instDemandScoped' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms Cleap.Std.ProdDemand.instDemandScoped

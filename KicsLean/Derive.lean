@@ -436,8 +436,13 @@ roots a term can name in a choice or a binding, with the three facts the derivat
 class DemandBound (α : Type) {β : Type} [NonDet α] [Normalize α] [Semantics α β] [Simulates α β] [TermTyping α β] [BranchTerm α β] where
   posts : Valuation → α → List (ID × LinAtom)
   roots : α → List Path
-  posts_mem : ∀ {S : TypingCtx} {σ : Valuation} {b : Branch} {t : α} {g : ID} {a : LinAtom},
-    Simulates.Good [] t → b.Valid S → b.Holds S σ →
+  /-- **Posts on the σ-path, at every scope** (step P12.2, N3: the former mixin
+  `DemandBound.Scoped` of step P10.1, folded in). A term good at a scope `Γ` that the valuation
+  satisfies (`ScopeSat σ Γ`: every choice of `Γ` is decided by `σ` as `Γ` says) posts, at a holding
+  branch, only atoms of `posts σ t`. A field below a choice of a pair is good only at a non-empty
+  scope, so the scope is part of the law; the closed form is `DemandBound.posts_mem_nil`. -/
+  posts_mem : ∀ {S : TypingCtx} {Γ : Scope} {σ : Valuation} {b : Branch} {t : α} {g : ID}
+    {a : LinAtom}, Simulates.Good Γ t → ScopeSat σ Γ → b.Valid S → b.Holds S σ →
     (BranchProbe.bprobe b t = .post g a ∨ BranchProbe.bprobe b t = .clash g a) → (g, a) ∈ posts σ t
   need_root : ∀ {b : Branch} {R : List Path} {t : α} {c : ID} {ars : List Nat},
     RootsIn R b.map → (∀ p ∈ roots t, p ∈ R) → BranchProbe.bprobe b t = .need c ars → c.root ∈ R
@@ -448,11 +453,20 @@ class DemandBound (α : Type) {β : Type} [NonDet α] [Normalize α] [Semantics 
 instance : DemandBound N.L where
   posts := N.L.posts
   roots := N.L.roots
-  posts_mem hG hV hH h :=
-    N.L.posts_mem (hV.ws.models hH.coherent hH.sat) hH.atoms (N.L.Good.scoped hG)
-      (fun _ _ h => nomatch h) h
+  posts_mem hG hΓ hV hH h :=
+    N.L.posts_mem (hV.ws.models hH.coherent hH.sat) hH.atoms (N.L.Good.scoped hG) hΓ h
   need_root hR hs h := N.L.need_root hR hs h
   assume_spec hR hs h := N.L.assume_spec hR hs h
+
+/-- **The closed form** of `DemandBound.posts_mem`: a term good at the empty scope (which every
+valuation satisfies). -/
+theorem DemandBound.posts_mem_nil {α β : Type} [NonDet α] [Normalize α] [Semantics α β]
+    [Simulates α β] [TermTyping α β] [BranchTerm α β] [DemandBound α (β := β)] {S : TypingCtx}
+    {σ : Valuation} {b : Branch} {t : α} {g : ID} {a : LinAtom} (hG : Simulates.Good [] t)
+    (hV : b.Valid S) (hH : b.Holds S σ)
+    (h : BranchProbe.bprobe b t = .post g a ∨ BranchProbe.bprobe b t = .clash g a) :
+    (g, a) ∈ DemandBound.posts (β := β) σ t :=
+  DemandBound.posts_mem hG (fun _ _ h => nomatch h) hV hH h
 
 /-- The posts of a Boolean term on the σ-path (as `N.L.posts`). -/
 def Bool.L.posts (σ : Valuation) : Bool.L → List (ID × LinAtom)
@@ -628,23 +642,24 @@ end Bool.L
 instance : DemandBound Bool.L where
   posts := Bool.L.posts
   roots := Bool.L.roots
-  posts_mem hG hV hH h :=
-    Bool.L.posts_mem (hV.ws.models hH.coherent hH.sat) hH.atoms (Bool.L.Good.scoped hG)
-      (fun _ _ h => nomatch h) h
+  posts_mem hG hΓ hV hH h :=
+    Bool.L.posts_mem (hV.ws.models hH.coherent hH.sat) hH.atoms (Bool.L.Good.scoped hG) hΓ h
   need_root hR hs h := Bool.L.need_root hR hs h
   assume_spec hR hs h := Bool.L.assume_spec hR hs h
 
-/-- **Transport** to a lifted type whose branch probe is the reference's, mapped. -/
+/-- **Transport** to a lifted type whose branch probe is the reference's, mapped, and whose goodness
+at every scope is the reference's. -/
 def DemandBound.ofRef {α ρ β β' : Type} [NonDet α] [Normalize α] [Semantics α β] [Simulates α β] [TermTyping α β] [BranchTerm α β] [NonDet ρ] [Normalize ρ] [Semantics ρ β']
     [Simulates ρ β'] [TermTyping ρ β'] [BranchTerm ρ β'] [DemandBound ρ (β := β')]
     (toRef : α → ρ) (ofRef : ρ → α)
     (hb : ∀ (b : Branch) (t : α), BranchProbe.bprobe b t = (BranchProbe.bprobe b (toRef t)).map ofRef)
-    (hG : ∀ {t : α}, Simulates.Good [] t → Simulates.Good [] (toRef t)) : DemandBound α (β := β) where
+    (hG : ∀ {Γ : Scope} {t : α}, Simulates.Good Γ t → Simulates.Good Γ (toRef t)) :
+    DemandBound α (β := β) where
   posts σ t := DemandBound.posts (β := β') σ (toRef t)
   roots t := DemandBound.roots (β := β') (toRef t)
-  posts_mem hg hV hH h := by
+  posts_mem hg hΓ hV hH h := by
     rw [hb] at h
-    exact DemandBound.posts_mem (β := β') (hG hg) hV hH (N.L.map_eq_post' h)
+    exact DemandBound.posts_mem (β := β') (hG hg) hΓ hV hH (N.L.map_eq_post' h)
   need_root hR hs h := by
     rw [hb] at h
     exact DemandBound.need_root (β := β') hR hs (BProbe.map_eq_need h)
@@ -733,10 +748,10 @@ theorem no_refusal (hG : Simulates.Good [] t) (hK : KeyCons (β := β) σ t) (hR
     (hL : ∀ e ∈ b.log, e ∈ DemandBound.posts (β := β) σ t) :
     refusedP S b (BranchProbe.bprobe b t) = false := by
   rcases BranchTerm.bprobe_cases b t with ⟨g, a, h, _⟩ | ⟨g, a, a', h, hl, hne⟩ | h
-  · have hm := DemandBound.posts_mem (β := β) hG hV hH (.inl h)
+  · have hm := DemandBound.posts_mem_nil (β := β) hG hV hH (.inl h)
     simp [h, refusedP, preparePost_of_refsOK (LinAtom.rootOK_refsOK (hR _ hm) b.map),
       Prep.isRefused]
-  · have hm := DemandBound.posts_mem (β := β) hG hV hH (.inr h)
+  · have hm := DemandBound.posts_mem_nil (β := β) hG hV hH (.inr h)
     have hm' := hL _ (AtomLog.mem_of_lookup hl)
     exact absurd (hK g a' a hm' hm) hne
   · rw [h]; cases Normalize.probe b.map (BranchTerm.erase t) <;> rfl
@@ -748,7 +763,7 @@ theorem no_refusal_legal (hG : Simulates.Good [] t) (hK : KeyCons (β := β) σ 
     refusedP S b (BranchProbe.bprobe b t) = false := by
   rcases BranchTerm.bprobe_cases b t with ⟨g, a, h, _⟩ | ⟨g, a, a', h, hl, hne⟩ | h
   · simp [h, refusedP, hR b hI g a (.inl h)]
-  · have hm := DemandBound.posts_mem (β := β) hG hI.valid hI.holds (.inr h)
+  · have hm := DemandBound.posts_mem_nil (β := β) hG hI.valid hI.holds (.inr h)
     have hm' := hI.log _ (AtomLog.mem_of_lookup hl)
     exact absurd (hK g a' a hm' hm) hne
   · rw [h]; cases Normalize.probe b.map (BranchTerm.erase t) <;> rfl
@@ -764,7 +779,7 @@ theorem RefsLegal.of_refsOK
 /-- Root references are legal at every branch (S4's premise is a special case of A2). -/
 theorem RootRefs.legal (hG : Simulates.Good [] t) (hR : RootRefs (β := β) S σ t) :
     RefsLegal (β := β) S t σ := RefsLegal.of_refsOK fun b hI _ _ h =>
-  LinAtom.rootOK_refsOK (hR _ (DemandBound.posts_mem (β := β) hG hI.valid hI.holds h)) b.map
+  LinAtom.rootOK_refsOK (hR _ (DemandBound.posts_mem_nil (β := β) hG hI.valid hI.holds h)) b.map
 
 /-- **C2, the bridge** (steps S5.1, S7): a term legal in the empty scope has legal references at
 every branch that keeps the derivation's invariant: the empty scope is decided by any map, and
@@ -822,7 +837,7 @@ theorem dstep (hG : Simulates.Good [] t) (ht : TermTyping.Typed S t) (hK : KeyCo
       · rename_i D' hprep
         simp only [List.mem_singleton] at hb'
         subst hb'
-        have hm := DemandBound.posts_mem (β := β) hG hI.valid hI.holds (.inl hp)
+        have hm := DemandBound.posts_mem_nil (β := β) hG hI.valid hI.holds (.inl hp)
         -- the openings: the map extends at the front, inside the universe (X5); no fact that a
         -- post leaves the map unchanged is used
         have hV0 : Branch.Valid S ⟨b.map, []⟩ :=

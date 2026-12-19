@@ -1,5 +1,5 @@
 import Cleap.Std.ProdBranch
-import KicsLean.Legal
+import KicsLean.LegalHole
 
 /-!
 # Cleap.Std.ProdLegal: legality of a pair, and its probe (step P11.1)
@@ -11,23 +11,38 @@ clash of a legal pair is prepared without refusal (`preparePost`), in the probe'
 (REPORT-P8 F3): a guard above the pair first, then the left field, then the right field once the
 left is a value, each field by its own `LegalProbe`.
 
-A pair hole's legality asks only that the hole be in scope: its probe is the binding probe, which
-never posts (`bprobe` at `.hole`), so nothing about its fields is needed here.
+A pair hole is legal when it is in scope **and has the pair's type code** (step P12.5, Fable's
+ruling 1 on P12, option A), as a number hole is (`N.L.Legal.hole`). Its probe is the binding probe,
+which never posts, so the probe needs nothing of it; the type code is for narrowing.
+
+**A matched pair (step P12.4, N5, N7).** `match p with | (a, b) => …` lifts to a match-site unit
+whose legality the generator proves by induction on the scrutinee's `LG` (`Cleap.Meta.Legal`),
+with the owner's lemmas and without unfolding the lift:
+
+* **an opened pair** (`.mk a b`): `LG.mk` gives the fields' legality directly;
+* **an unopened pair** (a hole): `narrow_lg`, which takes **the scrutinee's type evidence** (its
+  type code, which `LG.hole` carries) and types the two field holes `.arg 0 i`, `.arg 1 i` from it;
+  each is legal by its type's `LegalHole` (`KicsLean.LegalHole`). No untyped form is kept: no caller
+  wanted one (REPORT-P12).
 -/
 
 namespace Prod.L
 
 open KicsLean
 
-variable {α β : Type} [NonDet α] [NonDet β] [LegalShape α] [LegalShape β]
+variable {α β α' β' : Type} [NonDet α] [Normalize α] [Semantics α α'] [TermTyping α α']
+  [NonDet β] [Normalize β] [Semantics β β'] [TermTyping β β'] [LegalShape α] [LegalShape β]
 
-/-- **A legal pair** (G2): the fields' legality, and the scalar rules for the pair's own nodes. -/
+/-- **A legal pair** (G2): the fields' legality, and the scalar rules for the pair's own nodes; a
+pair hole in scope with the pair's type code (P12.5). -/
 inductive LG (S : TypingCtx) : Scope → Prod.L α β → Prop
   | mk {Γ : Scope} {x : α} {y : β} : LegalS S Γ x → LegalS S Γ y → LG S Γ (.mk x y)
   | choice {Γ : Scope} {i : ID} {ars : List Nat} {alts : Nat → Prod.L α β} : InScope Γ i →
       (∀ k a, ars[k]? = some a → LG S ((i, a) :: Γ) (alts k)) → LG S Γ (.choice i ars alts)
   | fail {Γ : Scope} : LG S Γ .fail
-  | hole {Γ : Scope} {i : ID} : InScope Γ i → LG S Γ (.hole i)
+  | hole {Γ : Scope} {i : ID} : InScope Γ i →
+      typeCodeOf S i = some (.prod (TermTyping.typeCode α) (TermTyping.typeCode β)) →
+      LG S Γ (.hole i)
   | guard {Γ : Scope} {g : ID} {a : LinAtom} {x : Prod.L α β} : AtomLegal S Γ a → LG S Γ x →
       LG S Γ (.guard g (.atom a) x)
   | bind {Γ : Scope} {g : ID} {bs : Binds} {x : Prod.L α β} : LG S Γ x →
@@ -40,7 +55,7 @@ theorem LG.weaken {S : TypingCtx} {Γ Γ' : Scope} {t : Prod.L α β} (hs : Scop
   | mk hx hy => exact .mk (LegalShape.weaken hs hx) (LegalShape.weaken hs hy)
   | choice hi _ ih => exact .choice (InScope.mono hs hi) fun k a h => ih k a h (hs.cons _)
   | fail => exact .fail
-  | hole hi => exact .hole (InScope.mono hs hi)
+  | hole hi hc => exact .hole (InScope.mono hs hi) hc
   | guard ha _ ih => exact .guard (AtomLegal.mono hs ha) (ih hs)
   | bind _ ih => exact .bind (ih hs)
   | cut => exact .cut
@@ -54,10 +69,47 @@ theorem mk_lg {S : TypingCtx} {Γ : Scope} {x : α} {y : β} (hx : LegalS S Γ x
     LegalS S Γ (Prod.L.mk x y : Prod.L α β) :=
   LG.mk hx hy
 
-/-- A pair hole in scope is legal (the walker's hole rule). -/
-theorem hole_lg {S : TypingCtx} {Γ : Scope} {i : ID} (hi : InScope Γ i) :
+/-- A pair hole in scope with the pair's type code is legal (the walker's hole rule). -/
+theorem hole_lg {S : TypingCtx} {Γ : Scope} {i : ID} (hi : InScope Γ i)
+    (hc : typeCodeOf S i = some (.prod (TermTyping.typeCode α) (TermTyping.typeCode β))) :
     LegalS S Γ (NonDet.hole i : Prod.L α β) :=
-  LG.hole hi
+  LG.hole hi hc
+
+/-- **The pair's `LegalHole`** (P12.4), so pairs nest as fields of a matched pair. -/
+instance instLegalHole : LegalHole (Prod.L α β) (β := α' × β') := ⟨fun hi hc => LG.hole hi hc⟩
+
+omit [LegalShape α] [LegalShape β] in
+/-- A field of a hole of the pair's type code has the field's type code. -/
+theorem typeCodeOf_fst {S : TypingCtx} {i : ID}
+    (hc : typeCodeOf S i = some (.prod (TermTyping.typeCode α) (TermTyping.typeCode β))) :
+    typeCodeOf S (.arg 0 i) = some (TermTyping.typeCode α) := by
+  rw [typeCodeOf_arg, hc]; rfl
+
+omit [LegalShape α] [LegalShape β] in
+/-- The right field of a hole of the pair's type code. -/
+theorem typeCodeOf_snd {S : TypingCtx} {i : ID}
+    (hc : typeCodeOf S i = some (.prod (TermTyping.typeCode α) (TermTyping.typeCode β))) :
+    typeCodeOf S (.arg 1 i) = some (TermTyping.typeCode β) := by
+  rw [typeCodeOf_arg, hc]; rfl
+
+/-- **Narrowing a pair hole** (P12.4 and P12.5, N5 and N7; R3, R5): legal when the hole is in
+scope with **the pair's type code** (the scrutinee's type evidence) and the continuation is legal on
+legal pairs in the scope extended by the narrowing's one alternative, of arity 2 (so the two
+fields are in scope there). The two field holes are typed from the
+pair's type code and are legal by their types' `LegalHole`. -/
+theorem narrow_lg [LegalHole α (β := α')] [LegalHole β (β := β')] {R : Type} [NonDet R]
+    [LegalShape R] {S : TypingCtx} {Γ : Scope} {i : ID} (hi : InScope Γ i)
+    (hc : typeCodeOf S i = some (.prod (TermTyping.typeCode α) (TermTyping.typeCode β)))
+    {k : Prod.L α β → R} (hk : ∀ x, LG S ((i, 2) :: Γ) x → LegalS S ((i, 2) :: Γ) (k x)) :
+    LegalS S Γ (Prod.L.narrow i k) := by
+  refine LegalShape.choice hi fun q a h => ?_
+  match q, h with
+  | 0, h =>
+    cases h
+    have hin : ∀ t, t < 2 → InScope ((i, 2) :: Γ) (.arg t i) :=
+      fun t ht => ⟨InScope.cons _ hi, 2, List.mem_cons_self, ht⟩
+    exact hk _ (.mk (LegalHole.hole (β := α') (hin 0 (by decide)) (typeCodeOf_fst hc))
+      (LegalHole.hole (β := β') (hin 1 (by decide)) (typeCodeOf_snd hc)))
 
 end Prod.L
 
@@ -109,7 +161,7 @@ theorem probe {S : TypingCtx} {b : Branch} (hV : b.Valid S) {Γ : Scope} {t : Pr
         exact ih k a ha hΓ' h
       · simp at h
   | fail => intro _ _ _ h; simp [bprobe] at h
-  | hole =>
+  | hole _ _ =>
     intro _ _ _ h
     simp only [bprobe] at h
     rcases h with h | h

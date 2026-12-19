@@ -194,7 +194,7 @@ theorem derivation_of_guards {S : TypingCtx} {u : N.L} (hG : Simulates.Good (β 
     ∃ d b a, JDerivation S u σ d b a ∧ Instance σ a v := by
   refine derivation_of_semA_legal hG ht (N.L.keyCons_of_guards hK) ?_ hc hw hv
   intro b hI k a h
-  have hm := N.L.posts_sub_guards σ u (DemandBound.posts_mem (β := Nat) hG hI.valid hI.holds h)
+  have hm := N.L.posts_sub_guards σ u (DemandBound.posts_mem_nil (β := Nat) hG hI.valid hI.holds h)
   have ha := List.all_eq_true.mp hP _ hm
   obtain ⟨D', hD'⟩ := preparePost_ok_of_solePath hI.valid fun z hz => by
     have := List.all_eq_true.mp ha z hz

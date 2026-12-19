@@ -354,74 +354,19 @@ theorem m6_sourceA : SourceLevelA m6.ctx (source% m6) Faithful.enc m6.L := by
   · rintro ⟨h1, he⟩
     exact ⟨_, h1, by rw [he]⟩
 
-/-! ## M6, key consistency and legality (by hand: the generator's match-site walks for keys and
-legality have no pair scrutinee; listed as a gap) -/
+/-! ## M6, key consistency and legality (generated since step P12.3, P12.4)
 
-/-- Every atom M6 posts on any σ-path is `p.0 ≥ 1`. -/
-theorem m6_posts (σ : Valuation) (n : Nat) :
-    ∀ e ∈ DemandBound.posts (β := N × N) σ (m6.L n Supply.root), e.2 = qaAtom := by
-  intro e he
-  cases n with
-  | zero =>
-    rw [m6_L0] at he
-    change e ∈ Cleap.Std.ProdDemand.posts σ (Prod.L.choice p0 [2] _) at he
-    simp only [Cleap.Std.ProdDemand.posts] at he
-    split at he
-    · rename_i k _
-      match k, he with
-      | 0, he => simp [Cleap.Std.ProdDemand.posts] at he
-      | _ + 1, he => simp [Cleap.Std.ProdDemand.posts] at he
-    · simp at he
-  | succ n =>
-    rw [m6_L] at he
-    change e ∈ Cleap.Std.ProdDemand.posts σ (Prod.L.choice p0 [2] _) at he
-    simp only [Cleap.Std.ProdDemand.posts] at he
-    split at he
-    · rename_i k _
-      match k, he with
-      | 0, he =>
-        change e ∈ (Prod.L.guard (.prog [1]) (.atom qaAtom) _ |> Cleap.Std.ProdDemand.posts σ) at he
-        simp only [Cleap.Std.ProdDemand.posts, List.mem_cons] at he
-        rcases he with rfl | he
-        · rfl
-        · split at he
-          · change e ∈ DemandBound.posts (β := N) σ (NonDet.hole (.arg 0 p0) : Cleap.Tests.N.L) ++
-              DemandBound.posts (β := N) σ (NonDet.hole (.arg 1 p0) : Cleap.Tests.N.L) at he
-            rw [show DemandBound.posts (β := N) σ (NonDet.hole (.arg 0 p0) : Cleap.Tests.N.L) = []
-              from rfl, show DemandBound.posts (β := N) σ (NonDet.hole (.arg 1 p0) :
-                Cleap.Tests.N.L) = [] from rfl] at he
-            cases he
-          · cases he
-      | _ + 1, he => simp [Cleap.Std.ProdDemand.posts] at he
-    · simp at he
+The generator proves both at the pair `match` site from the product owner's lemmas for a matched
+pair (`Cleap.Std.ProdGen.narrow_keys`, `mk_fst_keys_inv`, `mk_snd_keys_inv`;
+`Prod.L.narrow_lg`, typed by the scrutinee's type code). Until P12 they were proved here by hand
+(REPORT-P11 F6). R4 of doc/TASK-P12.md: the generated lemmas have the hand lemmas' statements,
+kept here verbatim as references. -/
 
-/-- **M6's key consistency**, at every fuel and valuation. -/
-theorem m6_keyCons (n : Nat) (σ : Valuation) : KeyCons (β := N × N) σ (m6.L n Supply.root) :=
-  fun _ _ _ h h' => (m6_posts σ n _ h).trans (m6_posts σ n _ h').symm
+/-- **R4, M6's key consistency**: the hand statement, by the generated lemma. -/
+example : ∀ (n : Nat) (σ : Valuation), KeyCons (β := N × N) σ (m6.L n Supply.root) := m6.keyCons
 
-theorem inScope_field (t : Nat) (ht : t < 2) : InScope [(p0, 2)] (.arg t p0) :=
-  ⟨trivial, 2, List.mem_cons_self, ht⟩
-
-/-- **M6's legality**, at every fuel. -/
-theorem m6_legal (n : Nat) : LegalS m6.ctx [] (m6.L n Supply.root) := by
-  cases n with
-  | zero =>
-    rw [m6_L0]
-    refine Prod.L.LG.choice trivial fun k a h => ?_
-    match k, h with
-    | 0, h => cases h; exact Prod.L.LG.cut
-  | succ n =>
-    rw [m6_L]
-    refine Prod.L.LG.choice trivial fun k a h => ?_
-    match k, h with
-    | 0, h =>
-      cases h
-      refine Prod.L.LG.guard ⟨fun x hx => ?_⟩ (Prod.L.LG.bind (Prod.L.LG.mk ?_ ?_))
-      · simp only [qaAtom, LinAtom.refs, List.map, List.mem_singleton] at hx
-        subst hx
-        exact ⟨.inl (inScope_field 0 (by decide)), rfl⟩
-      · exact Cleap.Tests.N.L.hole_lg (inScope_field 0 (by decide)) rfl
-      · exact Cleap.Tests.N.L.hole_lg (inScope_field 1 (by decide)) rfl
+/-- **R4, M6's legality**: the hand statement, by the generated lemma. -/
+example : ∀ (n : Nat), LegalS m6.ctx [] (m6.L n Supply.root) := m6.legal
 
 /-! ## M6, the claims (G5) -/
 
@@ -437,7 +382,7 @@ theorem m6_sound : SourceSound m6.ctx (source% m6) scalarView m6.L :=
 @[logic_capability m6 covered]
 theorem m6_covered : Covered m6.ctx defaultSchedule (source% m6) scalarView m6.L :=
   Covered.of_sourceLevelA defaultSchedule defaultSchedule_resource defaultSchedule_leaf m6.R
-    m6.good m6.typed m6_keyCons m6_legal m6.bbranching m6_sourceA
+    m6.good m6.typed m6.keyCons m6.legal m6.bbranching m6_sourceA
 
 /-- **G5, M6's coverage of the diagonal**: every `(k, k)` with `k ≥ 1` is covered at the default
 schedule. -/

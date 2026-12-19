@@ -96,6 +96,9 @@ def keysLemmaIdents (env : Environment) : Array Ident := Id.run do
     out := out.push (mkCIdent `Cleap.Std.ProdGen.mk_keys)
   if env.contains `Cleap.Std.ProdGen.hole_keys then
     out := out.push (mkCIdent `Cleap.Std.ProdGen.hole_keys)
+  -- A matched pair (step P12.3, N5): narrowing an unopened pair, by the owner's lemma.
+  if env.contains `Cleap.Std.ProdGen.narrow_keys then
+    out := out.push (mkCIdent `Cleap.Std.ProdGen.narrow_keys)
   return out
 
 /-- The constructor inversions of every connected type. -/
@@ -103,6 +106,9 @@ def keysInvIdents (env : Environment) : Array Ident := Id.run do
   let mut out : Array Ident := #[]
   for (_, ls) in (keysLemmasExt.getState env).toList do
     out := out ++ (ls.filter isKeysInv).map mkCIdent
+  -- An opened pair (step P12.3, N5): its fields are in the frame, by the owner's inversions.
+  for l in [`Cleap.Std.ProdGen.mk_fst_keys_inv, `Cleap.Std.ProdGen.mk_snd_keys_inv] do
+    if env.contains l then out := out.push (mkCIdent l)
   return out
 
 /-- `cleap_keys_inv [l₁, …]`: for each hypothesis and each inversion `lᵢ` that applies to it,
@@ -262,7 +268,8 @@ def keysGroup (units : Array Name) : CommandElabM Unit := do
       unless nCommon < xs.size do throwError "unexpected unit shape"
       let common := xs[:nCommon].toArray
       let scrTy ← whnf (← inferType xs.back!)
-      unless (keysConnection? env scrTy).isSome do
+      -- A pair scrutinee (step P12.3): the owner's lemmas for a matched pair (N5).
+      unless (keysConnection? env scrTy).isSome || isKeysPair env scrTy do
         throwError "key consistency: scrutinee type `{scrTy}` has no key lemmas"
       withSigmaK fun σ K => withLocalDeclD `U (mkConst ``KicsLean.Region) fun U =>
       withLocalDeclD `x scrTy fun x => do
