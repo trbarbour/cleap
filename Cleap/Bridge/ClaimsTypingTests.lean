@@ -13,16 +13,19 @@ namespace Cleap.Bridge.ClaimsTypingTests
 open Lean Meta Elab Cleap.Meta KicsLean Cleap.Bridge
 open Cleap.Bridge.TypingSourceTests
 
-/-! ## W4: certification offered for a query that isn't typed -/
+/-! ## W4: certification of a pair-valued query (changed by step P8)
 
-theorem hPairRes_cert : True := trivial
+Until step P8 the claim was refused: a pair result had no branch probes ("has no search instances
+for its result type"). The product owner's `BranchTerm` (`Cleap.Std.ProdBranch`) gives it one, so
+the claim is now stated and proved from goodness (by hand: the generator emits no `good` for a pair
+result) and the generated typing. Listed in `doc/reports/REPORT-P8.md` (I5). -/
 
-/--
-error: logic: `certified` cannot be stated for `Cleap.Bridge.TypingSourceTests.hPairRes`: its program
-  fun n s => hPairRes.L n
-has no search instances for its result type (a semantics, goodness, typing and branch probes)
--/
-#guard_msgs in
+theorem hPairRes_good : ∀ n, Simulates.Good [] (hPairRes.L n) :=
+  fun _ => Cleap.Std.ProdInst.Good.mk (by constructor) (by constructor)
+
+theorem hPairRes_cert : Certified hPairRes.ctx (fun n _ => hPairRes.L n) :=
+  Certified.of_good_typed hPairRes_good hPairRes.typed
+
 attribute [logic_capability Cleap.Bridge.TypingSourceTests.hPairRes certified] hPairRes_cert
 
 /-! ## W7: generation off, without and with a hand proof -/

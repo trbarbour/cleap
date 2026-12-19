@@ -169,14 +169,14 @@ def branchTerm :
           show (Normalize.probe b.map (I.toRef (I.ofRef _))).map I.ofRef = _
           rw [I.to_of, h]; rfl)
     -- erase_good
-    (fun {t} h => by
+    (fun {Γ t} h => by
       try dsimp only
-      show Simulates.Good [] (I.toRef (I.ofRef _))
+      show Simulates.Good Γ (I.toRef (I.ofRef _))
       rw [I.to_of]; exact BranchTerm.erase_good h)
     -- realize_good
-    (fun σ {t} h => by
+    (fun σ {Γ t} h => by
       try dsimp only
-      show Simulates.Good [] (I.toRef (I.ofRef _))
+      show Simulates.Good Γ (I.toRef (I.ofRef _))
       rw [I.to_of]; exact BranchTerm.realize_good σ h)
     -- erase_typed
     (fun {S t} h => by
@@ -194,6 +194,11 @@ def branchTerm :
       try dsimp only
       show _ = (Semantics.sem σ (I.toRef t)).map V.fwd
       rw [BranchTerm.noAtom_semA σ h])
+    -- noAtom_hole
+    (fun i => by
+      try dsimp only
+      show BranchTerm.NoAtom (I.toRef (NonDet.hole i))
+      rw [H.hole]; exact BranchTerm.noAtom_hole i)
     -- assume_extends
     (fun b {j D' t} h => by
       try dsimp only

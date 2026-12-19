@@ -994,12 +994,18 @@ class BranchTerm (α : Type) (β : outParam Type) [NonDet α] [Normalize α] [Se
     (∀ p, bprobe b t = .lift p → Normalize.probe b.map (realize σ t) = p) ∧
     (∀ g a, bprobe b t = .post g a → a.truth σ = true ∨
       Normalize.probe b.map (realize σ t) = .fail)
-  erase_good : ∀ {t : α}, Simulates.Good [] t → Simulates.Good [] (erase t)
-  realize_good : ∀ (σ : Valuation) {t : α}, Simulates.Good [] t →
-    Simulates.Good [] (realize σ t)
+  /-- Erasure keeps goodness at **every** scope (step P8, M1): a field of a pair below a choice
+  is good at the scope the choice extends, not at the empty one. -/
+  erase_good : ∀ {Γ : Scope} {t : α}, Simulates.Good Γ t → Simulates.Good Γ (erase t)
+  /-- Realisation keeps goodness at every scope (step P8, M1). -/
+  realize_good : ∀ (σ : Valuation) {Γ : Scope} {t : α}, Simulates.Good Γ t →
+    Simulates.Good Γ (realize σ t)
   erase_typed : ∀ {S : TypingCtx} {t : α}, TermTyping.Typed S t → TermTyping.Typed S (erase t)
   noAtom_bprobe : ∀ (b : Branch) {t : α}, NoAtom t → bprobe b t = .lift (Normalize.probe b.map t)
   noAtom_semA : ∀ (σ : Valuation) {t : α}, NoAtom t → semA σ t = Semantics.sem σ t
+  /-- A hole has no atom guard (step P8): what a pair's hole case needs of its field types, whose
+  holes it probes. -/
+  noAtom_hole : ∀ i : ID, NoAtom (NonDet.hole i : α)
   /-- The only map an `assume` asks for extends the branch's map. -/
   assume_extends : ∀ (b : Branch) {j : ID} {D' : DecisionMap} {t : α},
     bprobe b t = .assume j D' → Extends D' b.map
@@ -1023,10 +1029,11 @@ instance : BranchTerm N.L Nat where
   bprobe_cases := N.L.bprobe_cases
   bprobe_realize hA := N.L.bprobe_realize hA
   erase_good h := N.L.erase_good h
-  realize_good σ _ h := N.L.realize_good σ h
+  realize_good σ _ _ h := N.L.realize_good σ h
   erase_typed h := N.L.erase_typed h
   noAtom_bprobe b _ h := N.L.noAtom_bprobe b h
   noAtom_semA σ _ h := N.L.noAtom_semA σ h
+  noAtom_hole _ := .hole
   assume_extends b _ _ _ h := N.L.assume_extends b h
   guard_logged b _ _ x h := by simp [N.L.bprobe, h]
   guard_fresh b _ _ x h := by simp [N.L.bprobe, h]
@@ -1042,14 +1049,36 @@ instance : BranchTerm Bool.L Bool where
   bprobe_cases := Bool.L.bprobe_cases
   bprobe_realize hA := Bool.L.bprobe_realize hA
   erase_good h := Bool.L.erase_good h
-  realize_good σ _ h := Bool.L.realize_good σ h
+  realize_good σ _ _ h := Bool.L.realize_good σ h
   erase_typed h := Bool.L.erase_typed h
   noAtom_bprobe b _ h := Bool.L.noAtom_bprobe b h
   noAtom_semA σ _ h := Bool.L.noAtom_semA σ h
+  noAtom_hole _ := .hole
   assume_extends b _ _ _ h := Bool.L.assume_extends b h
   guard_logged b _ _ x h := by simp [Bool.L.bprobe, h]
   guard_fresh b _ _ x h := by simp [Bool.L.bprobe, h]
   semA_guard _ _ _ _ := rfl
+
+/-! ## The closed laws (step P8, G1)
+
+The laws at the empty scope, as before step P8: the specialisations of the laws at every scope. -/
+
+section Closed
+
+variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Simulates α β]
+  [TermTyping α β] [BranchTerm α β]
+
+/-- **G1, the closed erasure law.** -/
+theorem BranchTerm.erase_good_nil {t : α} (h : Simulates.Good [] t) :
+    Simulates.Good [] (BranchTerm.erase t) :=
+  BranchTerm.erase_good h
+
+/-- **G1, the closed realisation law.** -/
+theorem BranchTerm.realize_good_nil (σ : Valuation) {t : α} (h : Simulates.Good [] t) :
+    Simulates.Good [] (BranchTerm.realize σ t) :=
+  BranchTerm.realize_good σ h
+
+end Closed
 
 /-! ## Posting (K7, V3) -/
 
