@@ -20,7 +20,7 @@ local instance (priority := low) localNonDet {α β : Type} : KicsLean.NonDet (P
   Prod.L.instNonDet
 
 /--
-info: owner scan: 58 instances of runtime classes on owned lifts, 0 outside their owner
+info: owner scan: 60 instances of runtime classes on owned lifts, 0 outside their owner
 local, not flagged: `Cleap.Bridge.E5OwnerScan.localNonDet`, a local instance of `KicsLean.NonDet` for the owned lift `Prod.L`, from the module `Cleap.Bridge.E5OwnerScan`
 -/
 #guard_msgs in
@@ -29,7 +29,7 @@ end
 
 -- After the section the declaration is no instance: nothing local, nothing outside the owners.
 /--
-info: owner scan: 57 instances of runtime classes on owned lifts, 0 outside their owner
+info: owner scan: 59 instances of runtime classes on owned lifts, 0 outside their owner
 -/
 #guard_msgs in
 #logic_owner_scan

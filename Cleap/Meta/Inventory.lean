@@ -226,6 +226,7 @@ def generatorModules : List Entry := [
     (`Cleap.Std.ProdLegal, "the product owner's legality and its probe (P11.1)"),
     (`Cleap.Std.ProdModel, "owned lift shipped with the generator (the product)"),
     (`Cleap.Std.ProdProj, "the product owner's projections of an unopened pair, read as atom operands (P11.0)"),
+    (`Cleap.Std.ProdProjSem, "the meaning of a pair hole and its projections (P11)"),
     (`Cleap.Std.ProdStep, "owned lift shipped with the generator (the product)")
   ]
 
@@ -234,6 +235,7 @@ def bridgeModules : List Entry := [
     (`Cleap.Bridge.CaseRec, ""),
     (`Cleap.Bridge.CaseRecIndexed, ""),
     (`Cleap.Bridge.CheckedOp, ""),
+    (`Cleap.Bridge.CoverJoint, ""),
     (`Cleap.Bridge.Encoding, ""),
     (`Cleap.Bridge.Extract, ""),
     (`Cleap.Bridge.Faithful, ""),

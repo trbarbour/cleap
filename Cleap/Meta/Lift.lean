@@ -708,6 +708,10 @@ partial def liftRigid (ctx : BodyCtx) (c : Name) (ci : ConstantInfo) (args : Arr
   if findIn tierExt env c == some .narrowing then noLiftError c
   if c == ``OfNat.ofNat then
     throwError "logic: numeric literals are not supported yet (they need native numbers, D9)"
+  -- Step P11 (Fable's rulings 1 and 2): an owner's projection lifts only as an `atom!` operand of
+  -- a variable (`liftAtomOperand`); anywhere else it is refused by name.
+  if liftOwners.any (fun o => o.projections.any (·.1 == c)) then
+    throwError m!"logic: `{c}` is lifted only as an `atom!` operand applied to a variable: projection is an atom operand only (step P11); open the pair with `match` to use its fields elsewhere"
   let fail {α : Type} (why : MessageData) : LiftM α :=
     throwError m!"logic: `{c}` is called rigidly (tier 2), but {why}"
   let shape : Except MessageData (Nat × Array Nat × Array Nat × Option Nat) ←

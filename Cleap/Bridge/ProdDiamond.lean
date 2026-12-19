@@ -42,9 +42,12 @@ def prodModules : CoreM (List Name × Nat) := do
       unless mods.contains m do mods := m :: mods
   return (mods, count)
 
--- Every constant of the lift, its table and its probe comes from the owner (the count pins
+-- Every constant of the lift, its table and its probe comes from the owner's modules (since step P11
+-- also its projections `ProdProj` and its legality `ProdLegal`; the count pins
 -- that none is added downstream).
-/-- info: ([`Cleap.Std.ProdCore], 171) -/
+/--
+info: ([`Cleap.Std.ProdProj, `Cleap.Std.ProdLegal, `Cleap.Std.ProdCore], 208)
+-/
 #guard_msgs in #eval prodModules
 
 /-- The leg's lemma, used in the join at a context of its own. -/

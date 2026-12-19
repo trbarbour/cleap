@@ -179,16 +179,34 @@ def altFor (m : MatcherApp) (c : Name) : MetaM Nat := do
       | throwError "source%: cannot tell which alternative handles {c}"
     return k
 
+/-- The operands of a literal linear expression `Logic.Lin` (step P11). -/
+def linOperands : Nat → Expr → MetaM (Array Expr)
+  | 0, _ => return #[]
+  | fuel + 1, l => do
+    let l ← instantiateMVars l
+    if l.isAppOfArity ``Logic.Lin.cons 4 then
+      return #[← instantiateMVars (l.getArg! 2)] ++ (← linOperands fuel (l.getArg! 3))
+    return #[]
+
 /-- Whether `e` is strict in one of the variables `vs`: before anything else it is one of
 them, or it is a `match` whose scrutinee is. Then every non-bottom observation of `e`
 demands that variable, so reading a pair `match` as a lazy `let` loses no demand: in the
-source, `fst p` derives a non-bottom value only if `p` derives a pair (Codex on PR 44). -/
+source, `fst p` derives a non-bottom value only if `p` derives a pair (Codex on PR 44).
+
+Since step P11 (Fable's ruling 2b) also a guard `atom!(…) &> t` whose atom has one of them as an
+operand: the guard derives a non-bottom value only if its atom holds, the atom holds only if each
+operand derives a number, and `fst p` derives a number only if `p` derives a pair. -/
 def headDemands (vs : Array FVarId) : Nat → Expr → MetaM Bool
   | 0, _ => return false
   | fuel + 1, e => do
     match (← instantiateMVars e).headBeta with
     | .fvar f => return vs.contains f
     | e' =>
+      if e'.isAppOfArity ``Logic.ensure 3 then
+        let c ← instantiateMVars e'.appFn!.appArg!
+        if c.isAppOfArity ``Logic.atom 3 then
+          return (← linOperands fuel c.appArg!).any fun x => x.isFVar && vs.contains x.fvarId!
+        return false
       let some m ← matchMatcherApp? e' | return false
       unless m.discrs.size == 1 do return false
       headDemands vs fuel m.discrs[0]!
@@ -248,6 +266,28 @@ def isBoundVar (s : Scope) (x : Expr) : Bool :=
     | some (.binder ..) => true
     | _ => false
   else false
+
+/-- An operand of an `atom!` as the reader binds it (step P11): a binder, or a field of a pair
+binder. -/
+inductive AtomOperand where
+  | var (fv : FVarId)
+  | field (pairFv : FVarId) (first : Bool)
+
+/-- What an `atom!` operand `x` is in `s`: a binder; a pattern variable of a pair `match` (a
+field of the binder that holds the scrutinee); or `Prod.fst p`, `Prod.snd p` of a pair binder
+`p` (step P11, Fable's ruling 2b). Anything else, a nested projection or a projection of a
+non-variable, is none. -/
+def atomOperand? (s : Scope) (x : Expr) : Option AtomOperand :=
+  if x.isFVar then
+    match s.find? (·.fvarId == x.fvarId!) with
+    | some (.binder ..) => some (.var x.fvarId!)
+    | some (.proj _ first p) => some (.field p first)
+    | none => none
+  else if (x.isAppOfArity ``Prod.fst 3 || x.isAppOfArity ``Prod.snd 3) && x.appArg!.isFVar then
+    match s.find? (·.fvarId == x.appArg!.fvarId!) with
+    | some (.binder ..) => some (.field x.appArg!.fvarId! (x.isAppOfArity ``Prod.fst 3))
+    | _ => none
+  else none
 
 /-- The occurrences of the constant `c` as an application head in `e` (each with its arguments). -/
 def callsOf (c : Name) (e : Expr) : Array Expr :=
@@ -500,15 +540,19 @@ def tmOfAux : Nat → Scope → Expr → ReadM Expr
       mkAppM ``Cleap.Source.Tm.eq #[← rec' s args[1]!, ← rec' s args[2]!]
     | .const ``Logic.atom _ =>
       -- `atom!` (step C3d): a source atom ranges over variables, so each operand must be a
-      -- variable bound by `let` (or a `match`), of number type.
+      -- variable bound by `let` (or a `match`), of number type. Since step P11 (Fable's ruling
+      -- 2b) an operand may also be a field of a pair: `Prod.fst p` or `Prod.snd p` of a pair
+      -- binder `p`, or a pattern variable of a pair `match`. Such an operand is read by wrapping
+      -- the atom alone in `let_ (fst (var p))` (one `let_` per distinct field, in order of first
+      -- occurrence), so no constructor is added and the binding telescope is untouched.
       unless args.size == 3 do throwError "source%: `atom!` applied to {args.size} arguments"
       let rel ← match (← whnf args[1]!).constName? with
         | some ``Logic.Rel.le => pure (Lean.mkConst ``Cleap.Source.Rel.le)
         | some ``Logic.Rel.eq => pure (Lean.mkConst ``Cleap.Source.Rel.eq)
         | _ => throwError "source%: `atom!` needs a literal relation"
-      let varTy ← mkAppM ``Cleap.Source.Var #[ctx, mkConst ``Cleap.Source.Ty.nat]
-      let pairTy ← mkAppM ``Prod #[mkConst ``Int, varTy]
-      let mut ts : Array Expr := #[]
+      -- First pass: the operands, each a binder or a field of a pair binder.
+      let mut ops : Array (Expr × AtomOperand) := #[]
+      let mut fields : Array (FVarId × Bool × FVarId) := #[]
       let mut l := args[2]!
       let mut k? : Option Expr := none
       for _ in [:l.approxDepth.toNat + 1] do
@@ -518,16 +562,44 @@ def tmOfAux : Nat → Scope → Expr → ReadM Expr
           break
         else if l'.isAppOfArity ``Logic.Lin.cons 4 then
           let x ← instantiateMVars (l'.getArg! 2)
-          unless isBoundVar s x do
-            throwError "source%: an `atom!` operand must be a variable (bind it with `let`){indentExpr x}"
+          let some o := atomOperand? s x
+            | throwError "source%: an `atom!` operand must be a variable (bind it with `let`){indentExpr x}"
           unless (← natCtors? (← inferType x)).isSome do
             throwError "source%: an `atom!` operand must be a number{indentExpr x}"
-          let v ← varOf x.fvarId! s
-          ts := ts.push (← mkAppOptM ``Prod.mk #[some (mkConst ``Int), some varTy, some (l'.getArg! 1), some v])
+          let o ← match o with
+            | .var fv => pure (AtomOperand.var fv)
+            | .field pfv first =>
+              match fields.find? (fun (p, f, _) => p == pfv && f == first) with
+              | some (_, _, fv) => pure (AtomOperand.var fv)
+              | none =>
+                let fv ← mkFreshFVarId
+                fields := fields.push (pfv, first, fv)
+                pure (AtomOperand.var fv)
+          ops := ops.push (l'.getArg! 1, o)
           l := l'.getArg! 3
         else throwError "source%: `atom!` needs a literal linear expression"
       let some k := k? | throwError "source%: `atom!` needs a literal linear expression"
-      mkAppOptM ``Cleap.Source.Tm.atom #[some ctx, some rel, some (← mkListLit pairTy ts.toList), some k]
+      -- The scope of the atom: one number binder per field, the first outermost.
+      let natTy := Lean.mkConst ``Cleap.Source.Ty.nat
+      let sAtom : Scope := fields.foldl (fun sc (_, _, fv) => .binder fv natTy :: sc) s
+      let ctxA ← ctxExpr sAtom
+      let varTy ← mkAppM ``Cleap.Source.Var #[ctxA, natTy]
+      let pairTy ← mkAppM ``Prod #[Lean.mkConst ``Int, varTy]
+      let mut ts : Array Expr := #[]
+      for (c, o) in ops do
+        let .var fv := o | throwError "source%: internal error, an unbound field operand"
+        let v ← varOf fv sAtom
+        ts := ts.push (← mkAppOptM ``Prod.mk #[some (Lean.mkConst ``Int), some varTy, some c, some v])
+      let mut body ← mkAppOptM ``Cleap.Source.Tm.atom
+        #[some ctxA, some rel, some (← mkListLit pairTy ts.toList), some k]
+      -- Wrap, innermost field first.
+      let mut sc := sAtom
+      for (pfv, first, _) in fields.reverse do
+        sc := sc.drop 1
+        let pv ← mkAppM ``Cleap.Source.Tm.var #[← varOf pfv sc]
+        let ev ← mkAppM (if first then ``Cleap.Source.Tm.fst else ``Cleap.Source.Tm.snd) #[pv]
+        body ← mkAppM ``Cleap.Source.Tm.let_ #[ev, body]
+      return body
     | .const ``dite _ => checkedOf s e args
     | .const ``Logic.ensure _ =>
       unless args.size == 3 do throwError "source%: `&>` applied to {args.size} arguments"

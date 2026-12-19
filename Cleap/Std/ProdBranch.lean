@@ -499,6 +499,13 @@ instance instBranchTerm : BranchTerm (Prod.L α β) (α' × β') where
 
 /-- The search's semantic classes see the pair's own operations. -/
 theorem semA_eq (σ : Valuation) (t : Prod.L α β) : BranchTerm.semA σ t = semA σ t := rfl
+
+/-- **The joint meaning of a pair** (step P11, Fable's ruling 2b): the search's own, so that a
+query with a pair result states its source theorem jointly (`Cleap.Bridge.SourceLevelA`). -/
+instance instJointSem : JointSem (Prod.L α β) (α' × β') := ⟨semA⟩
+
+/-- The search agrees with the joint meaning of a pair, by definition. -/
+instance instLawfulJoint : LawfulJoint (Prod.L α β) (α' × β') := ⟨fun _ _ => rfl⟩
 theorem erase_eq (t : Prod.L α β) : BranchTerm.erase t = erase t := rfl
 
 end Ops
