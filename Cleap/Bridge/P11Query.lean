@@ -203,4 +203,126 @@ theorem qa_covered : Covered qa.ctx defaultSchedule (source% qa) scalarView qa.L
 
 
 
+/-! ## M3: one valuation at every witness (G3) -/
+
+/-- **G3, M3.** At every witnessed entry of every stream (every schedule, fee slice, stopping mode
+and list of indices): one valuation satisfies the branch's decisions and raw log, meets the
+certificate for the returned model, gives the probe's own value the joint instance `v`, and reads
+the pair hole and both its opened fields as `v`; the first field is at least one. From the
+registered certification and the pair hole's meaning (`Cleap.Std.ProdProjSem.hole_fields`). -/
+theorem qa_witnessed {slice : Nat} {sch : ISchedule} {stop : Bool} {js : List Nat} {j n : Nat}
+    {c : Candidate (Prod.L Cleap.Tests.N.L Cleap.Tests.N.L)} {m : List Int}
+    (h : (j, n, c) ∈ (searchIStages qa.ctx slice sch stop qa.L js IRounds.start).witnesses)
+    (hl : c.label = .witnessed m) :
+    ∃ (σ : Valuation) (v : N × N), c.answer.branch.Holds qa.ctx σ ∧
+      Instance σ c.answer.value v ∧ ModelCert σ c.answer.branch.log.cols m ∧
+      BranchTerm.semA σ (NonDet.hole (.prog [0]) : Prod.L Cleap.Tests.N.L Cleap.Tests.N.L) =
+        .value v ∧
+      KicsLean.N.L.decode (σ (.arg 0 (.prog [0]))) = some (Cleap.Tests.N.L.toVal v.1) ∧
+      KicsLean.N.L.decode (σ (.arg 1 (.prog [0]))) = some (Cleap.Tests.N.L.toVal v.2) ∧
+      1 ≤ Cleap.Tests.N.L.toVal v.1 := by
+  obtain ⟨σ, v, hH, hI, hs, hM, -⟩ := qa_certified slice sch stop js j n c m h hl
+  obtain ⟨ht, hh⟩ := (qa_semA σ n v).mp hs
+  obtain ⟨k, hk, h1⟩ := (qaAtom_truth σ).mp ht
+  obtain ⟨f₀, f₁⟩ := Cleap.Std.ProdProjSem.hole_fields hH.coherent hh
+  rw [nhole_semA] at f₀ f₁
+  have d₀ : KicsLean.N.L.decode (σ (.arg 0 (.prog [0]))) = some (Cleap.Tests.N.L.toVal v.1) := by
+    rw [hk] at f₀ ⊢
+    simp only [Option.map_some, Sem.ofOption, Sem.value.injEq] at f₀
+    rw [← f₀, Cleap.Tests.N.L.toVal_ofVal]
+  have d₁ : KicsLean.N.L.decode (σ (.arg 1 (.prog [0]))) = some (Cleap.Tests.N.L.toVal v.2) := by
+    cases hd : KicsLean.N.L.decode (σ (.arg 1 (.prog [0]))) with
+    | none => rw [hd] at f₁; cases f₁
+    | some k' =>
+      rw [hd] at f₁
+      simp only [Option.map_some, Sem.ofOption, Sem.value.injEq] at f₁
+      rw [← f₁, Cleap.Tests.N.L.toVal_ofVal]
+  rw [hk, Option.some.injEq] at d₀
+  exact ⟨σ, v, hH, hI, hM, hh, by rw [hk, d₀], d₁, d₀ ▸ h1⟩
+
+/-! ## M4 in the user's terms -/
+
+/-- **G4, M4 in the user's terms**: for every `k ≥ 1` and every `j`, the pair `(k, j)` is covered at
+the default schedule. From the registered coverage and the characterisation of the reader's term. -/
+theorem qa_covers (k j : Nat) (hk : 1 ≤ k) :
+    CoversObs qa.ctx defaultSchedule qa.L scalarView (.pair (Val.ofNat k) (Val.ofNat j)) :=
+  qa_covered _ (qa_reads ▸ (qaS_obs _).mpr ⟨k, j, hk, rfl⟩)
+
+/-- The source excludes every pair whose first field is zero. -/
+theorem qa_excludes (j : Nat) : ¬ Obs (source% qa) (.pair (Val.ofNat 0) (Val.ofNat j)) := by
+  rw [qa_reads, qaS_obs]
+  rintro ⟨k, j', hk, h⟩
+  simp only [Val.pair.injEq] at h
+  have := Cleap.Source.Val.ofNat_injective h.1
+  omega
+
+
+/-! ## I1: a solver model with `p.0 = 3` -/
+
+/-- The leaf of the query's round (`i1_round`): the pair opened at the post (step S9), `p.0 ≥ 1`
+posted on its first field. -/
+def qaLeaf : Branch := ⟨[(.prog [0], .ctor 0 2)], [(.prog [1], qaAtom)]⟩
+
+/-- Round 1 of the default schedule has one candidate, at `qaLeaf`, witnessed with `p.0 = 1`. -/
+theorem i1_round : (roundI qa.ctx 0 defaultSchedule qa.L 1).candidates.map
+    (fun c => (c.answer.branch.map, c.answer.branch.log,
+      match c.label with | .witnessed m => some m | .unresolved => none)) =
+    [(qaLeaf.map, qaLeaf.log, some [1])] := by
+  decide +kernel
+
+/-- A solver that proposes `p.0 = 3`. -/
+def solver3 : List Linear.Atom → Linear.Verdict := fun _ => .model [3]
+
+theorem i1_leaf : leafLabel qa.ctx solver3 4 qaLeaf = some (.witnessed [3]) := by
+  decide +kernel
+
+/-- **I1, the one valuation**: the valuation with `p = (3, 0)` holds for the leaf, meets the
+certificate for the model `[3]`, and gives the pair hole the instance `(3, 0)`: both fields are
+read from it. -/
+theorem i1_three_zero : qaLeaf.Holds qa.ctx (σkj 3 0) ∧ ModelCert (σkj 3 0) qaLeaf.log.cols [3] ∧
+    Instance (σkj 3 0) (NonDet.hole (.prog [0]) : Prod.L Cleap.Tests.N.L Cleap.Tests.N.L)
+      (Cleap.Tests.N.L.ofVal 3, Cleap.Tests.N.L.ofVal 0) := by
+  refine ⟨⟨(σkj_ok 3 0).1, (σkj_ok 3 0).2, (satB_iff _ _).mp (by decide +kernel), ?_⟩, ?_, ?_⟩
+  · intro e he
+    simp only [qaLeaf, List.mem_singleton] at he
+    subst he
+    exact (qaAtom_truth _).mpr ⟨3, decode_gn 3, by decide⟩
+  · refine ⟨fun i hi => ?_, fun k hk => ?_⟩
+    · have hc : qaLeaf.log.cols = [.arg 0 (.prog [0])] := by decide +kernel
+      rw [hc, List.mem_singleton] at hi
+      subst hi
+      decide +kernel
+    · have hc : qaLeaf.log.cols = [.arg 0 (.prog [0])] := by decide +kernel
+      rw [hc] at hk ⊢
+      match k, hk with
+      | 0, _ => decide +kernel
+  · show BranchTerm.semA (σkj 3 0) (NonDet.hole (.prog [0]) : Prod.L Cleap.Tests.N.L Cleap.Tests.N.L) = _
+    exact (Cleap.Std.ProdProjSem.hole_semA_iff _ _ _).mpr ⟨_, _, rfl, rfl, rfl⟩
+
+/-- **I1, every valuation of the witness**: any valuation that holds for the leaf, meets the
+certificate for `[3]` and gives the pair hole an instance gives it one whose first field is three. -/
+theorem i1_first (σ : Valuation) (v : N × N) (hH : qaLeaf.Holds qa.ctx σ)
+    (hM : ModelCert σ qaLeaf.log.cols [3])
+    (hI : Instance σ (NonDet.hole (.prog [0]) : Prod.L Cleap.Tests.N.L Cleap.Tests.N.L) v) :
+    v.1 = Cleap.Tests.N.L.ofVal 3 := by
+  have hs : BranchTerm.semA σ (NonDet.hole (.prog [0]) : Prod.L Cleap.Tests.N.L Cleap.Tests.N.L) =
+      .value v := hI
+  have f₀ := (Cleap.Std.ProdProjSem.hole_fields hH.coherent hs).1
+  rw [nhole_semA] at f₀
+  have hc : qaLeaf.log.cols = [.arg 0 (.prog [0])] := by decide +kernel
+  obtain ⟨hN, he⟩ := hM
+  rw [hc] at hN he
+  have h0 := he 0 (by decide)
+  have hn := hN (.arg 0 (.prog [0])) (by decide)
+  simp only [Linear.envAt, Linear.envOf] at h0
+  cases hd : KicsLean.N.L.decode (σ (.arg 0 (.prog [0]))) with
+  | none => rw [hd] at hn; cases hn
+  | some k =>
+    have : ([.arg 0 (.prog [0])] : List ID)[0]? = some (.arg 0 (.prog [0])) := rfl
+    rw [this, Option.bind_some, hd] at h0
+    simp at h0
+    rw [hd] at f₀
+    simp only [Option.map_some, Sem.ofOption, Sem.value.injEq] at f₀
+    rw [← f₀, show k = 3 by omega]
+
 end Cleap.Bridge.P11Query

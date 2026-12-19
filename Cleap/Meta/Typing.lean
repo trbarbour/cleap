@@ -102,7 +102,8 @@ def argTyped (env : Environment) (Γ x : Expr) : MetaM (Option Expr) := do
   unless ty.isForall do throwError "typing: type `{ty}` has no typing lemmas"
   forallTelescopeReducing ty fun as r => do
     let r ← whnf r
-    unless (typedConnection? env r).isSome do
+    -- A pair result (step P11): `TermTyping.Typed` of the owner's instance, its table `Prod.L.TY`.
+    unless (typedConnection? env r).isSome || isProdTable env r do
       throwError "typing: continuation result type `{r}` has no typing lemmas"
     let rec go (i : Nat) (bs : Array Expr) : MetaM Expr := do
       if h : i < as.size then
@@ -132,7 +133,7 @@ def withTypedHyps {α : Type} (env : Environment) (Γ : Expr) (xs : Array Expr)
 def typedStmt (env : Environment) (f ty : Expr) : MetaM Expr :=
   forallTelescopeReducing ty fun xs res => do
     let res ← whnf res
-    unless (typedConnection? env res).isSome do
+    unless (typedConnection? env res).isSome || isProdTable env res do
       throwError "typing: result type `{res}` has no typing lemmas"
     withLocalDeclD `Γ (mkConst ``KicsLean.TypingCtx) fun Γ =>
       withTypedHyps env Γ xs fun hs => do

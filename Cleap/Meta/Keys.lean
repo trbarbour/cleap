@@ -144,11 +144,13 @@ def regionOf (xs : Array Expr) (R : Expr) : MetaM Expr := do
 def argKeys (env : Environment) (σ K R x : Expr) : MetaM (Option Expr) := do
   let ty ← normArgTy (← inferType x)
   if isPlainArg ty then return none
-  if (keysConnection? env ty).isSome then return some (← keysExpr σ K regionBot x)
+  -- A pair argument (the scrutinee of a pair match, step P11): the owner's `KeyS` for pairs.
+  if (keysConnection? env ty).isSome || isKeysPair env ty then
+    return some (← keysExpr σ K regionBot x)
   unless ty.isForall do throwError "key consistency: type `{ty}` has no key lemmas"
   forallTelescopeReducing ty fun as r => do
     let r ← whnf r
-    unless (keysConnection? env r).isSome do
+    unless (keysConnection? env r).isSome || isKeysPair env r do
       throwError "key consistency: continuation result type `{r}` has no key lemmas"
     let R' ← regionOf as R
     let mut hs : Array Expr := #[]
@@ -157,7 +159,7 @@ def argKeys (env : Environment) (σ K R x : Expr) : MetaM (Option Expr) := do
         let a := as[i]
         let aty ← normArgTy (← inferType a)
         if isPlainArg aty then go (i + 1) hs
-        else if (keysConnection? env aty).isSome then
+        else if (keysConnection? env aty).isSome || isKeysPair env aty then
           withLocalDeclD (Name.mkSimple s!"ha{i}") (← keysExpr σ K regionBot a) fun ha =>
             go (i + 1) (hs.push ha)
         else throwError "key consistency: continuation argument type `{aty}` has no key lemmas"
