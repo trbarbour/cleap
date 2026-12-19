@@ -77,6 +77,8 @@ migrated=(
   'Cleap/Bridge/Encoding.lean' 'Cleap/Bridge/PairCase.lean' 'Cleap/Bridge/PairRecRules.lean'
   'Cleap/Bridge/PairCheckedEx.lean' 'Cleap/Bridge/E3Census.lean' 'Cleap/Bridge/E3Isolation.lean'
   'Cleap/Bridge/E3CompanyV5.lean' 'Cleap/Bridge/E3CompanyV7.lean'
+  # Step NEG1 (doc/TASK-NEG1.md): evidence for two polarities, and its examples.
+  'KicsLean/Negation.lean' 'Cleap/Tests/Negation.lean'
 )
 
 pattern='(\bopen\s+Classical\b|(^|[^.[:alnum:]_])classical\b|\bClassical\.(byCases|em|choice)\b)'

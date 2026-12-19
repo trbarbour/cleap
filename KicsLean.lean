@@ -95,3 +95,4 @@ import KicsLean.PairField
 import KicsLean.S8Matrix
 import KicsLean.S9Matrix
 import KicsLean.SplitComplete
+import KicsLean.Negation
