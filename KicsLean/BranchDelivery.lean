@@ -111,7 +111,8 @@ def kept (n : Branch × Nat) : List (Branch × Nat) :=
   (prune S solver slice kids (split n.2 kids.length)).1
 
 theorem pvisit_fst (n : Branch × Nat) (r : PResult α) :
-    (pvisit S solver slice t n r).1 = kept S solver slice t n := rfl
+    (pvisit S solver slice t n r).1 = kept S solver slice t n := by
+  rw [pvisit_eq]; rfl
 
 /-- **A path** from `n` to `n'` of `d` steps, each through a node with at most `A` children, of
 which `m` charge a fee. -/
@@ -221,10 +222,22 @@ variable {α : Type} [NonDet α] [Normalize α] {β : Type} [Semantics α β] [S
 /-- The children `pvisit` passes to `prune` that have a non-empty log. -/
 def chargedAt (n : Branch × Nat) : Nat := charged (bchildren S n.1 (BranchProbe.bprobe n.1 t))
 
-/-- `pvisit` with a ghost counter of charged children. -/
+/-- `pvisit` with a ghost counter of charged children. Since step S12 the visit and the counter
+take the children from one decision (`bdecide`), so the counter does not decide the node again
+(F4); `pvisitC_eq` is the definition before. -/
 def pvisitC (n : Branch × Nat) (r : PResult α × Nat) : List (Branch × Nat) × (PResult α × Nat) :=
-  let q := pvisit S solver slice t n r.1
-  (q.1, (q.2, r.2 + chargedAt S t n))
+  let p := BranchProbe.bprobe n.1 t
+  let d := bdecide S n.1 p
+  let q := pvisitWith S solver slice n r.1 p d
+  (q.1, (q.2, r.2 + charged d.1))
+
+/-- **H3** (step S12), the charged-children counter: on the shared decision it is the counter
+before, the visit beside a count of the probe's charged children. -/
+theorem pvisitC_eq (n : Branch × Nat) (r : PResult α × Nat) :
+    pvisitC S solver slice t n r =
+      let q := pvisit S solver slice t n r.1
+      (q.1, (q.2, r.2 + chargedAt S t n)) := by
+  simp only [pvisitC, pvisit, chargedAt, bdecide_eq]
 
 /-- The ghost counter's search, projected, is `pbfs`. -/
 theorem gbfs_ghost (k : Nat) (F B : List (Branch × Nat)) (r : PResult α × Nat) :
@@ -232,7 +245,7 @@ theorem gbfs_ghost (k : Nat) (F B : List (Branch × Nat)) (r : PResult α × Nat
       (gbfs (pvisitC S solver slice t) (fun r => (pcut r.1, r.2)) k F B r).1 := by
   have := gbfs_sim (pvisit S solver slice t) pcut (visit := pvisitC S solver slice t)
     (cutF := fun r : PResult α × Nat => (pcut r.1, r.2)) id Prod.fst (fun _ => True)
-    (fun n r _ => ⟨by simp [pvisitC], fun _ _ => trivial⟩) (fun _ => rfl) k F B r (fun _ _ => trivial)
+    (fun n r _ => ⟨by simp [pvisitC_eq], fun _ _ => trivial⟩) (fun _ => rfl) k F B r (fun _ _ => trivial)
   simpa using this
 
 /-- The ghost counter bounds the calls at guards. -/
@@ -247,6 +260,8 @@ theorem gbfs_calls (k : Nat) (F B : List (Branch × Nat)) (r : PResult α × Nat
         (split n.2 (bchildren S n.1 (BranchProbe.bprobe n.1 t)).length)
       have hpc : (precord S n r.1 (BranchProbe.bprobe n.1 t)).calls = r.1.calls := by
         unfold precord; cases BranchProbe.bprobe n.1 t <;> rfl
+      show (pvisitC S solver slice t n r).2.1.calls ≤ (pvisitC S solver slice t n r).2.2
+      rw [pvisitC_eq, pvisit_eq]
       show (precord S n r.1 _).calls + _ ≤ r.2 + chargedAt S t n
       rw [hpc]; unfold chargedAt; omega)
     (fun r hr => hr) k F B r (fun _ _ => trivial) h
