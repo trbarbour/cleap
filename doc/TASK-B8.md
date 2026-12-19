@@ -29,7 +29,7 @@ By reading the code at `b87b655`: the command refers to `snd`, `cmpF` and `natOn
 | # | Question | Decision |
 | --- | --- | --- |
 | C1 | What the command asks for | The active registration of a joint source theorem for the query (`source` capability). No theorem name is assumed. |
-| C2 | What it checks before emitting | That the registered theorem's statement is `SourceLevelA` at the query's own context, reading, encoding and program, with the instances the query's evidence selected. A mismatch in any of the five is a refusal that names which. |
+| C2 | What it checks before emitting | That the registered theorem's statement is `SourceLevelA` at the query's own context, reading, encoding and program, with the instances the query's evidence selected. A mismatch in any of the five is a refusal that names which. **Amended after `doc/REVIEW-S11-V12-G1-P12-E6.md`:** the registration is a lookup. The command reconstructs the proposition it expects from the query and compares the registered theorem's statement with it by definitional equality; the five named checks are kept for the diagnostics. The provenance check covers the selected implementation. No second copy of the proposition is stored. |
 | C3 | Routes kept | The scalar routes (`q.snd`; `q.cmpF` with `q.natOnly`) stay, for partial evidence. Where both a joint theorem and scalar capabilities are registered, the joint route is used and the record says so. A pair root owes no numbers-only premise. |
 | C4 | Emitted names | As the scalar routes emit them: `q.sound`, `q.covered_at.<full schedule name>`, `q.correct_at.<full schedule name>`. Certification through `Certified.of_good_typed`. |
 | C5 | Repetition | Running the command twice for one schedule is a no-op with a message; for a second schedule it emits that schedule's declarations and leaves the first's alone. |
@@ -42,6 +42,7 @@ By reading the code at `b87b655`: the command refers to `snd`, `cmpF` and `natOn
 | --- | --- | --- |
 | H1 | B8.0's messages, pinned | Required for B8.0 |
 | H2 | For `qa` in the fresh client: `sound`, `covered_at`, `correct_at` at the default schedule, emitted by the command; their statements equal P11's hand declarations (`example : … := rfl` or `Iff.rfl`) | Required for B8.2 |
+| H5 | That the emitted declarations don't depend on P11's hand declarations: by their dependencies (`collectAxioms`-style closure over constants, or the evidence record), not by `rfl` between proofs, which holds for any two proofs of one proposition | Required for B8.2 |
 | H3 | The same at a second schedule, with the first schedule's declarations untouched | Required for B8.2 |
 | H4 | Axioms of every emitted declaration: at most `propext`, `Quot.sound` | Required |
 
@@ -52,7 +53,7 @@ By reading the code at `b87b655`: the command refers to `snd`, `cmpF` and `natOn
 | T1 | The fresh client imports the query and registers `qa_sourceA` only; it contains no claim declaration written by hand. |
 | T2 | The command run twice; then for a second schedule (C5). |
 | T3 | Leaf progress removed from the schedule's facts: coverage refuses and names the missing fact; soundness and certification still emit. |
-| T4 | A joint theorem registered for another program, another context, another reading and another encoding: four refusals, each before anything is emitted (check that no declaration was added). |
+| T4 | A joint theorem registered for another program, another context, another reading, another encoding and other instances: five refusals, each before anything is emitted (check that no declaration was added). |
 | T5 | Two conflicting registrations for one query: refusal that names both. |
 | T6 | P11's mutants (`P11Mutants.lean`) through the new route: each is refused by the claim that refused it before. |
 | T7 | A scalar query from step B7, unchanged output (C3). |
