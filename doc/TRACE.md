@@ -2132,3 +2132,25 @@ Report: `doc/reports/REPORT-V11.md`. Fable's ruling 1 (no escalation). P11.6 clo
 | The emitter's joint route | Q26 (K4) | `emitJoint` (`Cleap/Meta/PairEnvEmit.lean`); `type_of% @qa.sourceA = type_of% @qa_sourceA` (`B8Client`) |
 | The milestone's fresh client: query, emitter, claims command | Q26 (K5) | `Cleap/Bridge/B8Client.lean` |
 | Mutants, the root read twice, demand kept, alias refusals | J1, J7 (T1–T5, K6) | `Cleap/Bridge/V11Tests.lean` |
+
+## 112. Design round after steps B8, V11, G2, NEG3, P13, S12 and E7, with V13 in review (19 December)
+
+Follows `doc/REVIEW-B8-V11-G2-NEG3-P13-S12-E7-V13.md`. Design text only; seven briefs. Section 109 stays reserved for V13 (pull request 207). Sections 113 to 119 are reserved for G3, NEG4, G4, V14, V15, P14 and E8, in that order.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| The product milestone closed for its fragment; the next is a public product with both requests | D41, Q26, L17 | Review, judgement and last section; `doc/TASK-G4.md` |
+| Graph validity apart from evidence validity; "certified" names its object | D43 | Lean 4.25.0, no axioms: on the open specification a graph-valid display whose run isn't `NegSound`; `doc/TASK-NEG4.md` N1 to N4 |
+| Run-specific claims carry their run; the strong implication only for one run | D43 | `doc/TASK-NEG4.md` N5 |
+| An exact decision is the split with both soundnesses, in `Prop`; no decider claimed | D43 | `doc/TASK-NEG4.md` N6 |
+| Absence as a request; a semantic obligation, licensed by a rule; no snapshot required | D43 | `doc/TASK-NEG4.md` N7 to N9 |
+| The bounds procedure reaches runtime atoms through a meaning-preservation lemma | D43, D9 | `doc/TASK-NEG4.md` N10 |
+| The selection of public binders as data; a named environment; proved permutations | D43, L15 | `doc/TASK-G3.md` S1 to S7 |
+| The environment rule is one theorem; public agreement for a graph | D34, D38 | REPORT-V11 F3, F6; `doc/TASK-G4.md` M1 |
+| Atoms of several terms by induction on operands; demand kept under cancellation; a permanent independent-pair mutant; a first page | D34, Q26 | `doc/TASK-V14.md` |
+| A registration's statement rebuilt at use; diagnostics from the theorem's type; transport across encodings | D41, D32 | REPORT-B8 F2; `doc/TASK-E8.md` H6, H7 |
+| A failed generator leaves nothing; the claims command in three phases | D29, D41 | REPORT-E7 F2; `doc/TASK-E8.md` H1 to H4 |
+| Exceptions to the two-provider check carry a minimal client and a combined test | D42 | `doc/TASK-E8.md` H8 |
+| One decision for both visits and both counters | D36 | REPORT-S12 |
+| Keys for a guarded value passed into a call, by a rule at the binding | Q24, L19 | REPORT-P13 F1; `doc/TASK-P14.md` |
+| An instantiated summary is checked as a table; a callee at its delegated root is a use on that owner | Q25 | Run on `3064c76`: instantiation, identity and root checks pass, `check` fails; `doc/TASK-V15.md` |
