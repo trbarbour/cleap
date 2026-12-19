@@ -26,7 +26,7 @@ No claim statement changed. Nothing renamed. `doc/DESIGN.md` not edited.
 | T4 (J7) | Done. `atom!(0 * a ≤ 1)` on a `match`-opened pair: the reader keeps the zero term, so `headDemands` sees the demand and accepts the `match`; the pinned source term has `(0, x)`. Simplifying the term away would make the reader refuse and the pin fail | `V11Tests.lean` |
 | T5 | Done. V9's queries keep their pins (`PairEnvGenTests`, `PairEnvGuardTests`) with `env_guard_rule` derived from the core | build |
 | Acceptance 1 | `qa_sourceA` kept in `P11Query` as the reference for K4 and as the hand fixture of step B8's refusal tests, registered nowhere (F5) | `P11Query.lean` |
-| Acceptance 2–4 | Done: the client; axioms of generated declarations `propext`, `Quot.sound`; the audit job loads the client and `V11Tests` (the pin moves), the registration fixture covers the emitter | `AuditAll.lean`, `B8Client.lean` |
+| Acceptance 2–4 | Done: the client; axioms of generated declarations `propext`, `Quot.sound`; the audit job loads the client and `V11Tests` (pin: 2214 declarations, 7646 proofs, from 2206 and 7602), the registration fixture covers the emitter | `AuditAll.lean`, `B8Client.lean` |
 
 ## 2. Findings
 
