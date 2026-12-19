@@ -478,20 +478,27 @@ equation lemmas inline a `let`/`have`: there a call bound once is one occurrence
 result is read, and two occurrences are two independent calls (two identities). `none` when no two
 identities share a supply; else the shared supply, printed. Supply aliases are substituted first
 (`zetaSupplies`). Calls at the level's own supply (the `choice` and `guard` arms) are the same
-invocation and are not counted. -/
+invocation and are not counted. A call whose digit or base is bound inside the body (a digit
+alias such as `let j := 0`) is refused: the comparison needs every site's position as a literal. -/
 def sharedRecSupply (G : Name) : MetaM (Option MessageData) := do
   let some eqDef ← getUnfoldEqnFor? G (nonRec := true) | refuse m!"`{G}` has no unfolding equation"
   forallTelescopeReducing (← inferType (mkConst eqDef)) fun _ b => do
     let some (_, _, r) := b.eq? | refuse m!"`{eqDef}` is not an equation"
     let sups := (recCallSupplies G (zetaSupplies r) #[]).filter (·.isAppOfArity ``Cleap.Supply.site 2)
-    let mut seen : Array Expr := #[]
+    let mut seen : Array (Nat × Expr) := #[]
     for e in sups do
-      if seen.contains e then
-        let j := e.appFn!.appArg!
-        let d ← if j.hasLooseBVars then pure none else do pure (← whnf j).rawNatLit?
-        let pe ← ppExpr e
-        return some (match d with | some d => m!"site {d} s" | none => m!"{pe}")
-      seen := seen.push e
+      let j := e.appFn!.appArg!
+      let base := e.appArg!
+      -- a digit or base supply bound inside the body (`let j := 0; … site j s`) would be inlined by
+      -- the equation lemmas: its position is not determined here, so the call is refused
+      let d? ← if j.hasLooseBVars || base.hasLooseBVars then pure none
+        else do pure (← whnf j).rawNatLit?
+      let some d := d? | refuse m!"`{G}` makes a recursive call at a supply whose digit or base is \
+        not a literal site of the level's supply in `{G}.eq_def`: its identity cannot be determined \
+        before inlining, so the call is refused (step V13 G3)"
+      if seen.contains (d, base) then
+        return some m!"site {d} s"
+      seen := seen.push (d, base)
     return none
 
 /-- **`f.toRef_recS`, step V10.1 (H1, L1)**: the equation between the generated lift of a

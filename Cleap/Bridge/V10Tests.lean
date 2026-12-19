@@ -463,7 +463,7 @@ open Lean Meta in
 /-- A site digit that is a closed literal (a term with a bound variable, such as a `let`-bound
 digit, is not one). -/
 def litDigit (j : Expr) : MetaM (Option Nat) := do
-  if j.hasLooseBVars then return none
+  if j.hasLooseBVars || j.hasFVar then return none
   return (← whnf j).rawNatLit?
 
 open Lean Meta in
@@ -496,13 +496,15 @@ path is not searched again. A sub-supply handed to anything else is refused, not
 Supply aliases (`have t := site 0 s`) are substituted first (`zetaSupplies`). A bound function
 that captures the supply or a sub-supply (`let g := k (site 0 s)`, `let g := k s`) is refused:
 binding a function, unlike binding a call's result, does not share its later calls; so is a
-callback that uses the supply or a sub-supply passed to
+callback (any function-typed argument, a lambda or a callee applied to some arguments) that uses the supply or a
+sub-supply passed to
 anything but a choice or a match, which may call it more than once. Each occurrence is
 its own identity: the walker reads the body before inlining (`G.eq_def`), where a call bound by
 `let`/`have` occurs once. -/
 def summaryGo (G : Name) (s : Expr) (params : Array (Expr × Option String)) :
-    Expr → Array Use → MetaM (Array Use)
-  | e@(.app f a), acc => do
+    Nat → Expr → Array Use → MetaM (Array Use)
+  | 0, _, _ => throwError "the body is nested deeper than the walker's bound: refused"
+  | fuel + 1, e@(.app f a), acc => do
     if let .lam _ t _ _ := f then
       if t.isForall && usesSupply s a then
         throwError "a function capturing the supply or a sub-supply is bound: its later calls would \
@@ -510,8 +512,15 @@ def summaryGo (G : Name) (s : Expr) (params : Array (Expr × Option String)) :
     let mut acc := acc
     let head := e.getAppFn
     -- a callback that uses the supply or a sub-supply may be called any number of times by its callee: only a
-    -- choice (one alternative per path) and a match (one arm) are modelled
-    if a.isLambda && usesSupply s a then
+    -- choice (one alternative per path) and a match (one arm) are modelled. The level itself or its
+    -- continuation partially applied to the level's own supply (`narrow i (k s y)` in a hole arm) is
+    -- the same invocation, as for a direct call, and is not a new use.
+    let sameInvocation : Bool :=
+      (match a.getAppFn with
+        | .const n _ => n == G
+        | h@(.fvar _) => (params.find? (·.1 == h)).any (·.2.isNone)
+        | _ => false) && a.getAppArgs.all fun x => x == s || !usesSupply s x
+    if !sameInvocation && usesSupply s a && (← whnfR (← inferType a)).isForall then
       let ok ← match head with
         | .const n _ => pure (n == ``Cleap.choice2 || n == ``KicsLean.NonDet.choice || (← isMatcher n))
         | _ => pure false
@@ -538,19 +547,24 @@ def summaryGo (G : Name) (s : Expr) (params : Array (Expr × Option String)) :
         throwError "an allocation whose digit is not a literal: its path cannot be determined, refused"
       let some p := ap | throwError "an allocation at a supply not built from the level's: refused"
       acc := acc.push { ident := [acc.size], path := d :: p, kind := .alloc }
-    let acc' ← summaryGo G s params f acc
+    let acc' ← summaryGo G s params fuel f acc
     -- a recognised supply path is not searched again for delegations
-    if ap.isSome then return acc' else summaryGo G s params a acc'
-  | .lam _ t b _, acc => do summaryGo G s params b (← summaryGo G s params t acc)
-  | .forallE _ t b _, acc => do summaryGo G s params b (← summaryGo G s params t acc)
-  | .letE _ t v b _, acc => do
+    if ap.isSome then return acc' else summaryGo G s params fuel a acc'
+  | fuel + 1, .lam n t b bi, acc => do
+    let acc ← summaryGo G s params fuel t acc
+    withLocalDecl n bi t fun x => summaryGo G s params fuel (b.instantiate1 x) acc
+  | fuel + 1, .forallE n t b bi, acc => do
+    let acc ← summaryGo G s params fuel t acc
+    withLocalDecl n bi t fun x => summaryGo G s params fuel (b.instantiate1 x) acc
+  | fuel + 1, .letE n t v b _, acc => do
     if t.isForall && usesSupply s v then
       throwError "a function capturing the supply or a sub-supply is bound by `let`: its later calls \
         would not share results, so the shape is refused"
-    summaryGo G s params b (← summaryGo G s params v (← summaryGo G s params t acc))
-  | .mdata _ e, acc => summaryGo G s params e acc
-  | .proj _ _ e, acc => summaryGo G s params e acc
-  | _, acc => return acc
+    let acc ← summaryGo G s params fuel v (← summaryGo G s params fuel t acc)
+    withLetDecl n t v fun x => summaryGo G s params fuel (b.instantiate1 x) acc
+  | fuel + 1, .mdata _ e, acc => summaryGo G s params fuel e acc
+  | fuel + 1, .proj _ _ e, acc => summaryGo G s params fuel e acc
+  | _ + 1, _, acc => return acc
 
 open Lean Meta in
 /-- **The walker (G3, G4).** The summary of a level `G` whose supply is its argument number `sup`,
@@ -566,7 +580,7 @@ def summaryOf (G : Name) (sup : Nat := 2) (cont : Option Nat := some 0) : MetaM 
     let params ← xs.mapIdxM fun i x => do
       let name := (← x.fvarId!.getDecl).userName.toString
       return (x, if cont == some i then none else some name)
-    return (← summaryGo G xs[sup]! params (Cleap.Meta.PairGen.zetaSupplies r) #[]).toList
+    return (← summaryGo G xs[sup]! params 100000 (Cleap.Meta.PairGen.zetaSupplies r) #[]).toList
 
 open Lean Meta in
 /-- **The walker (Z2)**, step V12's interface: one level's call sites, derived from its summary
@@ -823,6 +837,40 @@ error: #logic_pairing: `Cleap.Bridge.V10Tests.mutAlias.G` makes two independent 
 #guard_msgs in
 #logic_rec_supply mutAlias
 
+open KicsLean.NonDet in
+/-- **T2, through a digit alias** (Codex finding): the mutant with one call's digit bound first,
+`let j := 0`, and that call at `site j s`. The equation lemmas inline `j`, so comparing calls there
+would merge the two; in `G.eq_def` the digit is bound, its position is undetermined, and the
+generator refuses the call. -/
+def mutDigit.G (k : Supply → N.L → N.L → N.L) (lvl : Nat) (s : Supply) (y : N.L) (x : N.L) : N.L :=
+  match x with
+  | .zero => y
+  | .succ x' =>
+    let j := 0
+    Cleap.choice2 (Cleap.Supply.idAt 1 s) (fun _ => (mutDigit.G k lvl (Cleap.Supply.site j s) y x').succ)
+      fun _ => (mutDigit.G k lvl (Cleap.Supply.site 0 s) y x').succ.succ
+  | .choice i ars alts => choice i ars fun j => mutDigit.G k lvl s y (alts j)
+  | .fail => fail
+  | .hole i => N.L.narrow i (k s y)
+  | .guard g c x' => guard g c (mutDigit.G k lvl s y x')
+  | .cut => cut
+
+/-- The fuel recursion of the digit-aliased mutant, in the generated shape. -/
+def mutDigit.L : Nat → Supply → N.L → N.L → N.L
+  | 0 => fun s x y => mutDigit.G (fun _ _ _ => KicsLean.NonDet.cut) 0 s y x
+  | m + 1 => fun s x y => mutDigit.G (fun s p x => mutDigit.L m s x p) (m + 1) s y x
+
+/--
+error: #logic_pairing: `Cleap.Bridge.V10Tests.mutDigit.G` makes a recursive call at a supply whose digit or base is not a literal site of the level's supply in `Cleap.Bridge.V10Tests.mutDigit.G.eq_def`: its identity cannot be determined before inlining, so the call is refused (step V13 G3)
+-/
+#guard_msgs in
+#logic_rec_supply mutDigit
+
+/--
+error: a site whose digit is not a literal: its path cannot be determined, refused
+-/
+#guard_msgs in #eval summaryOf ``mutDigit.G
+
 /-- **T2.** The mutant is refused (by the identity check and by I2's converse), though its summary
 after removing duplicates by supply is `addTwo`'s: the old walker returned `addTwo`'s call sites
 for it (REPORT-V13, pinned once). -/
@@ -1066,6 +1114,18 @@ def hoCallbackWhole (k : Supply → N.L → N.L) (s : Supply) (x : N.L) : N.L :=
 error: a callback that uses the supply is passed to `twice`, whose calls of it are not modelled: refused
 -/
 #guard_msgs in #eval summaryOf ``hoCallbackWhole (sup := 1) (cont := none)
+
+/-- A partially applied callee passed as the callback, `twice (k s) x` (Codex finding): not a
+lambda, but a function that captures the supply; refused the same way (the check is by type). -/
+def hoCallbackPartial (k : Supply → N.L → N.L) (s : Supply) (x : N.L) : N.L :=
+  match x with
+  | .succ x' => twice (k s) x'
+  | x' => x'
+
+/--
+error: a callback that uses the supply is passed to `twice`, whose calls of it are not modelled: refused
+-/
+#guard_msgs in #eval summaryOf ``hoCallbackPartial (sup := 1) (cont := none)
 
 /-- An allocation whose digit is bound by `let`: refused, not silently omitted. -/
 def letDigit (s : Supply) (x : N.L) : N.L :=
