@@ -1,4 +1,5 @@
 import Cleap.Meta.Ext
+import Cleap.Meta.Inventory
 
 /-!
 # Cleap.Meta.Audit: the audit in three parts (D29, TASK-A1)
@@ -12,7 +13,8 @@ has three checks, which replace the single walk of steps 3y and 3i (TASK-A1, V1)
 1. **Structural** (G2 of TASK-3x): no generated declaration reachable from it uses
    `WellFounded.fix`, `WellFounded.fixF` or `Lean.Order.fix`, so its recursion is structural
    (L3, D3). The walk has no boundary, but it follows generated code only: declarations a
-   generator recorded, Lean's auxiliaries of them, and the Cleap library (`inGeneratedScope`).
+   generator recorded, Lean's auxiliaries of them, and the library modules of the inventory
+   (`inGeneratedScope`, step E4).
    So the recursion form of a function called rigidly, such as `Nat.gcd` or a user's own
    well-founded function, is not the generated code's (TASK-A1, F2).
 2. **Computation** (L13, first sentence; G3 of TASK-3x): a generated *definition* depends on
@@ -398,12 +400,16 @@ def check2Axioms (env : Environment) (n : Name) : Array (Name × List Name) := I
     return p
   return (found.qsort Name.lt).map fun a => (a, path a)
 
-/-- Whether check 1 follows `c`: generated code, never user code. That is a declaration a
-generator recorded (or one being audited), one of Lean's auxiliaries of such a declaration
-(named below it: `f.L.match_1`, `f.L._sunfold`, `T.L.brecOn`), or a declaration of the Cleap
-library outside its tests (`Cleap.Prelude`). The scope comes from the generator's record of
-its own output, so registering a rigid call anywhere cannot change it (V2). -/
-def inGeneratedScope (env : Environment) (generated : NameSet) (c : Name) : Bool :=
+/-- Whether check 1 follows `c`: generated code and the library, never user code. That is a
+declaration a generator recorded (or one being audited), one of Lean's auxiliaries of such a
+declaration (named below it: `f.L.match_1`, `f.L._sunfold`, `T.L.brecOn`), or a declaration of a
+**library module of the inventory** (`Cleap.Meta.Inventory.librarySet`: runtime, source, generator,
+reusable bridge). Step E4 (H9, H10) replaced the rule "a module under `Cleap` outside `Cleap.Tests`",
+which followed the bridge's examples and stopped at the runtime: an example's hand lemma is user code,
+and the runtime is verified code that generated code runs on (REPORT-E4 gives the two differences).
+The scope comes from the generator's record of its own output and the inventory, so registering a
+rigid call anywhere, or importing a module, cannot change it (V2). -/
+def inGeneratedScope (env : Environment) (generated : NameSet) (c : Name) (lib : NameSet := Cleap.Meta.Inventory.librarySet) : Bool :=
   owned c || libraryModule
 where
   owned : Name → Bool
@@ -414,7 +420,7 @@ where
     match env.getModuleIdxFor? c with
     | none => false
     | some idx => match env.header.moduleNames[idx.toNat]? with
-      | some m => (`Cleap).isPrefixOf m && !(`Cleap.Tests).isPrefixOf m
+      | some m => lib.contains m
       | none => false
 
 /-- Check 1: the generated declarations reachable from `n` that use well-founded recursion
@@ -422,6 +428,7 @@ where
 rigidly, such as one by well-founded recursion, is not part of it; check 3 still reports that
 function's axioms. -/
 def structuralViolations (env : Environment) (generated : NameSet) (n : Name) : Array Name := Id.run do
+  let lib := Cleap.Meta.Inventory.librarySet
   let mut seen : NameSet := {}
   let mut todo := [n]
   let mut bad : Array Name := #[]
@@ -433,7 +440,7 @@ def structuralViolations (env : Environment) (generated : NameSet) (n : Name) : 
     let some mi := env.find? m | continue
     for c in mi.getUsedConstantsAsSet.toList do
       if nonStructural.contains c && !bad.contains m then bad := bad.push m
-      if inGeneratedScope env generated c && !seen.contains c then todo := c :: todo
+      if inGeneratedScope env generated c lib && !seen.contains c then todo := c :: todo
   return bad.qsort Name.lt
 
 /-- The violations of one recorded declaration, and its profile. `proof` selects the rules of

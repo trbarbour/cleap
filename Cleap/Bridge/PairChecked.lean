@@ -200,16 +200,23 @@ theorem num_ofNat : ∀ a : Nat, (Val.ofNat a).num? = some a
   | 0 => rfl
   | a + 1 => by show Option.map (· + 1) _ = _; rw [num_ofNat a]; rfl
 
-theorem eq_ofNat_of_num : ∀ {w : Val .nat} {a : Nat}, w.num? = some a → w = Val.ofNat a
-  | .nzero, _, h => by cases h; rfl
-  | .succ w, a, h => by
-    simp only [Val.num?] at h
-    cases hw : w.num? with
-    | none => rw [hw] at h; cases h
-    | some b =>
-      rw [hw] at h; cases h
-      show Val.succ w = Val.succ _; rw [eq_ofNat_of_num hw]
-  | .bot, _, h => nomatch h
+theorem eq_ofNat_of_num : ∀ {w : Val .nat} {a : Nat}, w.num? = some a → w = Val.ofNat a := by
+  -- By induction on the number (step E4, REPORT-E4): recursion on `Val .nat` compiles through
+  -- well-founded recursion, which the structural check of generated proofs rejects.
+  intro w a h
+  induction a generalizing w with
+  | zero => cases w with
+    | bot => cases h
+    | nzero => rfl
+    | succ v => simp only [Val.num?] at h; cases hv : v.num? <;> rw [hv] at h <;> cases h
+  | succ m ih => cases w with
+    | bot => cases h
+    | nzero => cases h
+    | succ v =>
+      simp only [Val.num?] at h
+      cases hv : v.num? with
+      | none => rw [hv] at h; cases h
+      | some b => rw [hv] at h; cases h; show Val.succ v = Val.succ _; rw [ih hv]
 
 variable {Γ : Ctx}
 

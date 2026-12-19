@@ -1,0 +1,299 @@
+import Lean
+
+/-!
+# Cleap.Meta.Inventory: the library part of the module inventory (step E4, H1–H3)
+
+doc/TASK-E4.md H1. Every module of the project has exactly one *category*. This module holds the
+categories, the import rule between them (H3), and the modules of the four **library** categories,
+one entry per line, sorted. The example and fixture entries, the excepted edges and the audit's jobs
+are in `Audit/Inventory.lean`, which imports this module; together the two lists are the inventory
+(Fable's ruling on E4, 1). The split keeps the generator's closure small: adding a test or an example
+edits only `Audit/Inventory.lean`, which nothing in the library imports.
+
+The library list is read by the checks and by two policies (E4.4, H9): which dependencies a claim's
+record lists as evidence, and where the audit's structural walk goes. A module that is not in the
+library list (an example, a fixture, or a client's own module) is treated the same by both policies,
+so no import can change a verdict (V2).
+
+Imports nothing from the project: `lake exe inventory` builds it, and the import check runs, without
+building the rest (Fable's ruling, 4).
+-/
+
+namespace Cleap.Meta.Inventory
+
+open Lean
+
+/-- The categories of H1. -/
+inductive Category where
+  /-- The verified runtime: `KicsLean` without its tests, `Cleap.Prelude*`, and runtime helpers. -/
+  | runtime
+  /-- The source semantics (L15, D34): judges the implementation, so it imports none of it. -/
+  | source
+  /-- The generator's metaprograms, and the owned lifts shipped with it (`Cleap.Std`'s lifts). -/
+  | generator
+  /-- The reusable bridge between the source semantics and the generated code. -/
+  | bridge
+  /-- Tests, examples, clients, tools: everything a library module must not import. -/
+  | «example»
+  /-- Negative fixtures, which the checks expect to fail (H7). -/
+  | fixture
+  deriving DecidableEq, Repr, Inhabited
+
+/-- The four library categories. -/
+def Category.isLibrary : Category → Bool
+  | .runtime | .source | .generator | .bridge => true
+  | .«example» | .fixture => false
+
+/-- How a category is written in messages. -/
+def Category.describe : Category → String
+  | .runtime => "runtime"
+  | .source => "source"
+  | .generator => "generator"
+  | .bridge => "reusable bridge"
+  | .«example» => "example"
+  | .fixture => "fixture"
+
+/-- **The import rule (H3)**: whether a module of the first category may import one of the second.
+Examples and fixtures import anything; nothing but examples and fixtures imports them. The source
+semantics imports only itself, the runtime only itself, and the generator neither the source nor the
+bridge (the lakefile's comment on `CleapBridge`, checked here for the first time). Lean's toolchain
+(`Init`, `Std`, `Lean`, `Lake`) is outside the table; `scripts/check-source-deps.sh` keeps the source
+semantics' stricter allowlist of it. -/
+def mayImport : Category → Category → Bool
+  | .«example», _ | .fixture, _ => true
+  | .source, .source => true
+  | .runtime, .runtime => true
+  | .generator, .runtime | .generator, .generator => true
+  | .bridge, .runtime | .bridge, .source | .bridge, .generator | .bridge, .bridge => true
+  | _, _ => false
+
+/-- An entry of the inventory: a module, and the reason for its category where it is not obvious
+(H5: required for a library module whose name says Example, Test or Milestone). -/
+abbrev Entry := Name × String
+
+/-- The runtime's modules. -/
+def runtimeModules : List Entry := [
+    (`Cleap.Placeholders, ""),
+    (`Cleap.Prelude, ""),
+    (`Cleap.PreludeAlts, ""),
+    (`Cleap.PreludeProofs, ""),
+    (`Cleap.PreludeTyping, ""),
+    (`Cleap.Std.Ground, "imports only the runtime"),
+    (`Cleap.Std.HoleSW, "imports only the runtime; imported by `Cleap.Meta.Connect`"),
+    (`KicsLean.Accumulated, ""),
+    (`KicsLean.Agreement, ""),
+    (`KicsLean.AliasBranch, ""),
+    (`KicsLean.AliasMatrix, ""),
+    (`KicsLean.AltBound, ""),
+    (`KicsLean.Answers, ""),
+    (`KicsLean.AtomGuard, ""),
+    (`KicsLean.AtomTheory, ""),
+    (`KicsLean.BoolUnifyMono, ""),
+    (`KicsLean.Branch, ""),
+    (`KicsLean.BranchDelivery, ""),
+    (`KicsLean.BranchPar, ""),
+    (`KicsLean.BranchParTasks, ""),
+    (`KicsLean.BranchPrune, ""),
+    (`KicsLean.BranchReserve, ""),
+    (`KicsLean.BranchRounds, ""),
+    (`KicsLean.BranchSearch, ""),
+    (`KicsLean.BranchTransport, ""),
+    (`KicsLean.Canonize, ""),
+    (`KicsLean.Capability, ""),
+    (`KicsLean.Capsule, ""),
+    (`KicsLean.CapsuleCount, ""),
+    (`KicsLean.Completeness, ""),
+    (`KicsLean.Constrained, ""),
+    (`KicsLean.Core, ""),
+    (`KicsLean.Cost, ""),
+    (`KicsLean.Counters, ""),
+    (`KicsLean.DeliveryPolicy, ""),
+    (`KicsLean.DepthFirst, ""),
+    (`KicsLean.Derive, ""),
+    (`KicsLean.Equality, ""),
+    (`KicsLean.ExactStore, ""),
+    (`KicsLean.ExtremalCloser, ""),
+    (`KicsLean.Fair, ""),
+    (`KicsLean.FairDiscovery, ""),
+    (`KicsLean.FairSound, ""),
+    (`KicsLean.GoodGeneric, ""),
+    (`KicsLean.Goodness, ""),
+    (`KicsLean.Grounding, ""),
+    (`KicsLean.IndexedRounds, ""),
+    (`KicsLean.IntervalCloser, ""),
+    (`KicsLean.IntervalRefine, ""),
+    (`KicsLean.Invariants, ""),
+    (`KicsLean.KeyShape, ""),
+    (`KicsLean.Legal, ""),
+    (`KicsLean.Levels, ""),
+    (`KicsLean.Lifted, ""),
+    (`KicsLean.Linear, ""),
+    (`KicsLean.LocalDiscovery, ""),
+    (`KicsLean.Meaning, ""),
+    (`KicsLean.MonoGeneric, ""),
+    (`KicsLean.MonoSem, ""),
+    (`KicsLean.Negation, ""),
+    (`KicsLean.Numerals, "the runtime's numeral (E4.5), moved out of the milestone"),
+    (`KicsLean.OpenAnswer, ""),
+    (`KicsLean.Order, ""),
+    (`KicsLean.PairField, ""),
+    (`KicsLean.Parallel, ""),
+    (`KicsLean.ParallelTasks, ""),
+    (`KicsLean.Prediction, ""),
+    (`KicsLean.Prepare, ""),
+    (`KicsLean.Products, ""),
+    (`KicsLean.Proofs, ""),
+    (`KicsLean.RefSolver, ""),
+    (`KicsLean.Reference, ""),
+    (`KicsLean.Rigid, ""),
+    (`KicsLean.RigidCond, ""),
+    (`KicsLean.RigidGood, ""),
+    (`KicsLean.RigidMono, ""),
+    (`KicsLean.RigidProofs, ""),
+    (`KicsLean.S7Matrix, ""),
+    (`KicsLean.S8Matrix, ""),
+    (`KicsLean.Schedule, ""),
+    (`KicsLean.ScopedRepair, ""),
+    (`KicsLean.Search, ""),
+    (`KicsLean.SearchSound, ""),
+    (`KicsLean.SemLemmas, ""),
+    (`KicsLean.Solver, ""),
+    (`KicsLean.SolverProgress, ""),
+    (`KicsLean.SortCounterexample, ""),
+    (`KicsLean.SortedAnswers, ""),
+    (`KicsLean.SortedGeneric, ""),
+    (`KicsLean.SortedModel, ""),
+    (`KicsLean.SortedSearch, ""),
+    (`KicsLean.SortedUnify, ""),
+    (`KicsLean.Sorts, ""),
+    (`KicsLean.SplitComplete, ""),
+    (`KicsLean.StoreBuilt, ""),
+    (`KicsLean.Transport, ""),
+    (`KicsLean.Unification, ""),
+    (`KicsLean.WellScoped, "")
+  ]
+
+/-- The source semantics' modules. -/
+def sourceModules : List Entry := [
+    (`Cleap.Source.Checked, ""),
+    (`Cleap.Source.Examples, "step S1's distinguishing examples: no @[logic], no registration; library source modules use `v0` and `e5_obs` (H5)"),
+    (`Cleap.Source.PairObs, ""),
+    (`Cleap.Source.Recursion, ""),
+    (`Cleap.Source.Renaming, ""),
+    (`Cleap.Source.Semantics, ""),
+    (`Cleap.Source.Syntax, ""),
+    (`Cleap.Source.Unknowns, ""),
+    (`Cleap.Source.Value, "")
+  ]
+
+/-- The generator's modules, and the owned lifts shipped with it. -/
+def generatorModules : List Entry := [
+    (`Cleap, ""),
+    (`Cleap.Meta.Admissible, ""),
+    (`Cleap.Meta.Alts, ""),
+    (`Cleap.Meta.Audit, ""),
+    (`Cleap.Meta.Capability, ""),
+    (`Cleap.Meta.CaseTree, ""),
+    (`Cleap.Meta.Connect, ""),
+    (`Cleap.Meta.CountGate, ""),
+    (`Cleap.Meta.Evidence, ""),
+    (`Cleap.Meta.Ext, ""),
+    (`Cleap.Meta.Goodness, ""),
+    (`Cleap.Meta.Inventory, ""),
+    (`Cleap.Meta.Keys, ""),
+    (`Cleap.Meta.Legal, ""),
+    (`Cleap.Meta.Lift, ""),
+    (`Cleap.Meta.MonoTac, ""),
+    (`Cleap.Meta.Names, ""),
+    (`Cleap.Meta.ParamEvidence, ""),
+    (`Cleap.Meta.Plan, ""),
+    (`Cleap.Meta.Shape, ""),
+    (`Cleap.Meta.Surface, ""),
+    (`Cleap.Meta.Types, ""),
+    (`Cleap.Meta.Typing, ""),
+    (`Cleap.Std.Add, "a @[logic] library function over the owned lift `Cleap.Std.Peano`"),
+    (`Cleap.Std.Bool, "owned lift shipped with the generator; derived with it"),
+    (`Cleap.Std.Peano, "owned lift shipped with the generator; derived with it"),
+    (`Cleap.Std.Prod, "owned lift shipped with the generator (the product)"),
+    (`Cleap.Std.ProdBranch, "owned lift shipped with the generator (the product)"),
+    (`Cleap.Std.ProdCore, "owned lift shipped with the generator (the product)"),
+    (`Cleap.Std.ProdInst, "owned lift shipped with the generator (the product)"),
+    (`Cleap.Std.ProdJoint, "owned lift shipped with the generator (the product)"),
+    (`Cleap.Std.ProdModel, "owned lift shipped with the generator (the product)"),
+    (`Cleap.Std.ProdStep, "owned lift shipped with the generator (the product)")
+  ]
+
+/-- The reusable bridge's modules. -/
+def bridgeModules : List Entry := [
+    (`Cleap.Bridge.CaseRec, ""),
+    (`Cleap.Bridge.CaseRecIndexed, ""),
+    (`Cleap.Bridge.CheckedOp, ""),
+    (`Cleap.Bridge.Encoding, ""),
+    (`Cleap.Bridge.Extract, ""),
+    (`Cleap.Bridge.Faithful, ""),
+    (`Cleap.Bridge.FaithfulProd, ""),
+    (`Cleap.Bridge.NoAtomRules, ""),
+    (`Cleap.Bridge.PVal, ""),
+    (`Cleap.Bridge.PairCase, ""),
+    (`Cleap.Bridge.PairChecked, ""),
+    (`Cleap.Bridge.PairComplete, ""),
+    (`Cleap.Bridge.PairCompleteF, ""),
+    (`Cleap.Bridge.PairGenRules, ""),
+    (`Cleap.Bridge.PairLetF, ""),
+    (`Cleap.Bridge.PairRec, ""),
+    (`Cleap.Bridge.PairRecRules, ""),
+    (`Cleap.Bridge.PairResultRun, ""),
+    (`Cleap.Bridge.PairRoute, ""),
+    (`Cleap.Bridge.PairRouteAt, ""),
+    (`Cleap.Bridge.PairSound, ""),
+    (`Cleap.Bridge.PairSource, ""),
+    (`Cleap.Bridge.PairSourceLemma, ""),
+    (`Cleap.Bridge.PathRun, ""),
+    (`Cleap.Bridge.SourceTrees, ""),
+    (`Cleap.Bridge.StableIdentity, ""),
+    (`Cleap.Bridge.Statement, ""),
+    (`Cleap.Meta.PairGen, "imports the bridge; not reachable from the root `Cleap`"),
+    (`Cleap.Meta.PairTarget, "imports the bridge; not reachable from the root `Cleap`")
+  ]
+
+/-- The library entries with their categories. -/
+def libraryEntries : List (Name × Category × String) :=
+  runtimeModules.map (fun (m, r) => (m, .runtime, r)) ++
+  sourceModules.map (fun (m, r) => (m, .source, r)) ++
+  generatorModules.map (fun (m, r) => (m, .generator, r)) ++
+  bridgeModules.map (fun (m, r) => (m, .bridge, r))
+
+/-- The library modules, as a set (build it once per walk). -/
+def librarySet : NameSet :=
+  libraryEntries.foldl (fun s (m, _, _) => s.insert m) {}
+
+/-- **The metaprograms** (Fable's ruling 3 on E4): library modules of the generator or the bridge
+whose findings under R2 (non-total declarations) and R6 (non-structural) are waived by `lake exe audit`, since
+metaprograms run at elaboration and are not verified code; every other rule applies to them. Exactly
+the modules with such a finding; a listed module without one is a violation (stale). Sorted. -/
+def metaprograms : List Name := [
+  `Cleap.Meta.Alts,
+  `Cleap.Meta.Audit,
+  `Cleap.Meta.CaseTree,
+  `Cleap.Meta.Evidence,
+  `Cleap.Meta.Goodness,
+  `Cleap.Meta.Keys,
+  `Cleap.Meta.Lift,
+  `Cleap.Meta.MonoTac,
+  `Cleap.Meta.Names,
+  `Cleap.Meta.PairGen,
+  `Cleap.Meta.PairTarget,
+  `Cleap.Meta.Plan,
+  `Cleap.Meta.Surface,
+  `Cleap.Meta.Types,
+  `Cleap.Meta.Typing]
+
+/-- Lean's toolchain: library for both policies, by prefix (the only prefix rule). -/
+def toolchainRoots : List Name := [`Init, `Std, `Lean, `Lake]
+
+/-- Whether a module is library for the two policies of E4.4: in the library list, or the
+toolchain's. A module absent from the list (example, fixture, or a client's own) is not. -/
+def isLibraryModule (lib : NameSet) (m : Name) : Bool :=
+  lib.contains m || toolchainRoots.any (·.isPrefixOf m)
+
+end Cleap.Meta.Inventory

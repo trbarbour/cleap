@@ -87,22 +87,43 @@ def closure : MetaM (List Name) := do
 def testTree : MetaM (List Name) := do
   return (← closure).filter fun m => (`Cleap.Tests).isPrefixOf m || m == `KicsLean.Tests
 
-/-- info: 134 -/
+/--
+info: 133
+-/
 #guard_msgs in
 run_meta do logInfo m!"{(← closure).length}"
 
-/--
-info: [KicsLean.Tests]
--/
+/-- info: [] -/
 #guard_msgs in
 run_meta do logInfo m!"{← testTree}"
 
--- C2 as an assertion: no module under `Cleap/Tests/`. `KicsLean.Tests` stays, through
--- `KicsLean.OpenAnswer → KicsLean.ReferenceMilestone → KicsLean.GoodPrograms`: step E3 moves
--- nothing under `KicsLean/` (REPORT-E3 F8).
+-- C2 and, since step E4.5, C9 as an assertion: no module under `Cleap/Tests/` and not
+-- `KicsLean.Tests`. Until E4.5 `KicsLean.Tests` stayed, through
+-- `KicsLean.OpenAnswer → KicsLean.ReferenceMilestone → KicsLean.GoodPrograms` (REPORT-E3 F8);
+-- the numeral now lives in the runtime module `KicsLean.Numerals`.
 run_meta do
-  let t := (← testTree).filter ((`Cleap.Tests).isPrefixOf ·)
-  unless t.isEmpty do throwError "E3 C2: the generator's closure holds the test modules {t}"
+  let t ← testTree
+  unless t.isEmpty do throwError "E4 C9: the generator's closure holds the test modules {t}"
+
+/-! ## The ratchet on the inventory (step E4, Fable's ruling 1)
+
+Every module of the package in the generator's closure is in the inventory's library list
+(`Cleap.Meta.Inventory`), with no exception since step E4.5 removed the one excepted edge of H13
+(`KicsLean.OpenAnswer → KicsLean.ReferenceMilestone`). -/
+
+/-- The modules of the closure that are not library modules of the inventory. -/
+def notLibrary : MetaM (List Name) := do
+  let lib := Cleap.Meta.Inventory.librarySet
+  return (← closure).filter (!lib.contains ·)
+
+/-- info: [] -/
+#guard_msgs in
+run_meta do logInfo m!"{← notLibrary}"
+
+run_meta do
+  let extra ← notLibrary
+  unless extra.isEmpty do
+    throwError "E4: the generator's closure holds modules outside the library list: {extra}"
 
 /--
 info: [Cleap.Bridge.CaseRec,
@@ -134,6 +155,7 @@ info: [Cleap.Bridge.CaseRec,
  Cleap.Meta.Evidence,
  Cleap.Meta.Ext,
  Cleap.Meta.Goodness,
+ Cleap.Meta.Inventory,
  Cleap.Meta.Keys,
  Cleap.Meta.Legal,
  Cleap.Meta.Lift,
@@ -191,7 +213,6 @@ info: [Cleap.Bridge.CaseRec,
  KicsLean.FairDiscovery,
  KicsLean.FairSound,
  KicsLean.GoodGeneric,
- KicsLean.GoodPrograms,
  KicsLean.Goodness,
  KicsLean.IndexedRounds,
  KicsLean.IntervalCloser,
@@ -205,6 +226,7 @@ info: [Cleap.Bridge.CaseRec,
  KicsLean.Meaning,
  KicsLean.MonoGeneric,
  KicsLean.MonoSem,
+ KicsLean.Numerals,
  KicsLean.OpenAnswer,
  KicsLean.Order,
  KicsLean.Parallel,
@@ -213,7 +235,6 @@ info: [Cleap.Bridge.CaseRec,
  KicsLean.Proofs,
  KicsLean.RefSolver,
  KicsLean.Reference,
- KicsLean.ReferenceMilestone,
  KicsLean.Rigid,
  KicsLean.RigidCond,
  KicsLean.RigidGood,
@@ -235,7 +256,6 @@ info: [Cleap.Bridge.CaseRec,
  KicsLean.Sorts,
  KicsLean.SplitComplete,
  KicsLean.StoreBuilt,
- KicsLean.Tests,
  KicsLean.Transport,
  KicsLean.Unification,
  KicsLean.WellScoped]

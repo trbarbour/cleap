@@ -36,6 +36,62 @@ import Cleap.Bridge.ExtractTests
 import Cleap.Bridge.Capability
 import Cleap.Bridge.V5Client
 import Cleap.Bridge.V7Client
+-- Step E4 (doc/TASK-E4.md E4.3): the modules with generated names that the job had missed,
+-- found by `lake exe coverage` (REPORT-E4, first finding).
+import Cleap.Bridge.AtomPaired
+import Cleap.Bridge.AtomPairedGen
+import Cleap.Bridge.B4Tests
+import Cleap.Bridge.B5Tests
+import Cleap.Bridge.B6ConflictA
+import Cleap.Bridge.B6ConflictBase
+import Cleap.Bridge.B6Tests
+import Cleap.Bridge.B6View
+import Cleap.Bridge.B7Base
+import Cleap.Bridge.B7Names
+import Cleap.Bridge.B7NamesOne
+import Cleap.Bridge.CallReading
+import Cleap.Bridge.CapabilityRecordTests
+import Cleap.Bridge.CaseRecGen
+import Cleap.Bridge.CaseRecTests
+import Cleap.Bridge.CheckedPaired
+import Cleap.Bridge.ClaimsTests
+import Cleap.Bridge.ClaimsTypingTests
+import Cleap.Bridge.E3CompanyV5
+import Cleap.Bridge.E3CompanyV7
+import Cleap.Bridge.ExtractRecTests
+import Cleap.Bridge.GuardSupp
+import Cleap.Bridge.KxChoice
+import Cleap.Bridge.LetFuelCall
+import Cleap.Bridge.OpenPaired
+import Cleap.Bridge.PairGenReg
+import Cleap.Bridge.PairGenTests
+import Cleap.Bridge.PairIterates
+import Cleap.Bridge.PairRecGen
+import Cleap.Bridge.PairSourceGen
+import Cleap.Bridge.PairSourceNest
+import Cleap.Bridge.PairTypingTests
+import Cleap.Bridge.PairUnifyGen
+import Cleap.Bridge.ProdLegA
+import Cleap.Bridge.ProdLegB
+import Cleap.Bridge.ReadingDiagnosticsTests
+import Cleap.Bridge.ReadingTests
+import Cleap.Bridge.S5Call5
+import Cleap.Bridge.S5Guard
+import Cleap.Bridge.SumChoice
+import Cleap.Bridge.SumToOpen
+import Cleap.Bridge.T6Joint
+import Cleap.Bridge.TypingSourceTests
+import Cleap.Bridge.V2Regressions
+import Cleap.Bridge.V5Emission
+import Cleap.Bridge.V7Tests
+import Cleap.Tests.AltBound
+import Cleap.Tests.EmptyLog
+import Cleap.Tests.Operators
+import Cleap.Tests.RunGenerated
+import Cleap.Tests.S5Evidence
+import Cleap.Tests.S5Keys
+import Cleap.Tests.S5Legal
+import Cleap.Tests.SortedAnswers
 
 /-!
 # Cleap.Bridge.AuditAll: one audit of generated code over both families of tests (step E3, C7)
@@ -50,10 +106,21 @@ of it. The two half-pins are retired (REPORT-E3, C5): `Cleap.Tests.Audit` pinned
 2429 proofs, `Cleap.Bridge.Axioms` 119 and 637. The clients' generated claims are audited here for
 the first time; three library lemmas they reach were proved by recursion on `Val .nat`, which Lean
 compiles through well-founded recursion, and are now proved by induction on a number (REPORT-E3).
+
+Step E4 (doc/TASK-E4.md H6, H8). The import list is still written by hand, but an omission is now
+detected: `lake exe coverage` loads every module of the inventory that is not a fixture, collects the
+generated names each contributes, and fails, naming each, on any this job doesn't visit. When E4
+started it found 681 generated declarations and 2830 generated proofs, in 55 modules, that no audit had
+ever visited; all pass. This module contributes no generated name of its own, and the audit is its
+last command, so what it audits is exactly what it loads. The pin is global: a change that adds
+generated code re-pins it, on a base that has every other such change (REPORT-E4).
 -/
 
 /--
-info: audit: 1189 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 1188 none, 1 propext + Quot.sound; 3164 generated proofs, structural, executable, profiles: 1018 none, 2146 propext + Quot.sound
+info: audit: 1904 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 1903 none, 1 propext + Quot.sound; 6172 generated proofs, structural, executable, profiles: 2096 none, 4076 propext + Quot.sound
 -/
 #guard_msgs in
+-- The budget (H8): one job, at most 5 minutes of CI time; the heartbeat limit is the walk's, not
+-- a time limit, and is set for the whole set of generated names.
+set_option maxHeartbeats 20000000 in
 #audit_generated

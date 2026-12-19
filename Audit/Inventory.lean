@@ -1,0 +1,395 @@
+import Cleap.Meta.Inventory
+
+/-!
+# Audit.Inventory: the rest of the module inventory, and the import check (step E4.1, E4.2)
+
+doc/TASK-E4.md H1–H5, H13. With `Cleap.Meta.Inventory` (the library categories) this module is the
+inventory: it lists the example and fixture modules, the excepted import edges, and the audit's job
+modules (H6). Every module of the project is in exactly one of the six lists (H2). One entry per
+line, sorted by name.
+
+`check` is the import check of E4.2, a pure function of the tree's modules and their imports, so the
+executable `lake exe inventory` (`Audit/InventoryMain.lean`) only reads the tree. It reports:
+
+* H2: a module of the tree in no list (unclassified), an entry with no module in the tree, and a
+  module listed twice;
+* H3: an import that `mayImport` forbids and that is not an excepted edge;
+* H13: an excepted edge that the tree no longer has, or that the table now allows;
+* H5: a library module whose name says Example, Test or Milestone and that has no reason.
+
+A tooling module, an example or a fixture added under any directory is unclassified until listed.
+-/
+
+namespace Audit.Inventory
+
+open Lean Cleap.Meta.Inventory
+
+/-- The examples: tests, clients, examples, tools. -/
+def exampleModules : List Entry := [
+    (`Audit.Coverage, ""),
+    (`Audit.ExceptionData, "tooling leaf"),
+    (`Audit.Exceptions, "tooling leaf"),
+    (`Audit.Inventory, ""),
+    (`Audit.InventoryMain, ""),
+    (`Audit.InventoryTests, "tooling leaf"),
+    (`Audit.Main, "tooling leaf"),
+    (`Audit.TestSubjects, "tooling leaf"),
+    (`Bench, ""),
+    (`BenchY4, ""),
+    (`Cleap.Bridge.AllocRec, "registers a claim for one allocating recursion"),
+    (`Cleap.Bridge.AtomPaired, ""),
+    (`Cleap.Bridge.AtomPairedGen, ""),
+    (`Cleap.Bridge.AtomPairedGenF, "imports the example `Cleap.Bridge.AtomPairedGen` (H3)"),
+    (`Cleap.Bridge.AuditAll, ""),
+    (`Cleap.Bridge.Axioms, "imports the example `Cleap.Bridge.ExtractTests` (H3)"),
+    (`Cleap.Bridge.AxiomsOpen, "imports the example `Cleap.Bridge.OpenPaired` (H3)"),
+    (`Cleap.Bridge.B4Tests, ""),
+    (`Cleap.Bridge.B5Tests, ""),
+    (`Cleap.Bridge.B6ConflictA, ""),
+    (`Cleap.Bridge.B6ConflictAB, "imports the example `Cleap.Bridge.B6ConflictA` (H3)"),
+    (`Cleap.Bridge.B6ConflictB, ""),
+    (`Cleap.Bridge.B6ConflictBase, ""),
+    (`Cleap.Bridge.B6PairEnc, "a test: a swapped encoding the check refuses"),
+    (`Cleap.Bridge.B6Tests, ""),
+    (`Cleap.Bridge.B6View, ""),
+    (`Cleap.Bridge.B6ViewAfter, "imports the example `Cleap.Bridge.B6ViewFacts` (H3)"),
+    (`Cleap.Bridge.B6ViewFacts, "imports the example `Cleap.Bridge.B6View` (H3)"),
+    (`Cleap.Bridge.B7Base, ""),
+    (`Cleap.Bridge.B7BindingSearch, "imports the example `Cleap.Bridge.P6Client` (H3)"),
+    (`Cleap.Bridge.B7Decode, "imports the example `Cleap.Bridge.B7Names` (H3)"),
+    (`Cleap.Bridge.B7Evidence, "imports the example `Cleap.Bridge.B6ViewAfter` (H3)"),
+    (`Cleap.Bridge.B7FastA, "a test of step B7"),
+    (`Cleap.Bridge.B7FastB, "a test of step B7"),
+    (`Cleap.Bridge.B7Goodness, "imports the example `Cleap.Bridge.B7Names` (H3)"),
+    (`Cleap.Bridge.B7Names, ""),
+    (`Cleap.Bridge.B7NamesOne, ""),
+    (`Cleap.Bridge.B7Owners, "imports the example `Cleap.Bridge.B7Names` (H3)"),
+    (`Cleap.Bridge.BoolOwnerNoImport, "a test of step E3 (C8)"),
+    (`Cleap.Bridge.BoolOwnerTests, ""),
+    (`Cleap.Bridge.CallReading, ""),
+    (`Cleap.Bridge.Capability, ""),
+    (`Cleap.Bridge.CapabilityFixtures, ""),
+    (`Cleap.Bridge.CapabilityRecordTests, ""),
+    (`Cleap.Bridge.CaseRecGen, ""),
+    (`Cleap.Bridge.CaseRecTests, ""),
+    (`Cleap.Bridge.CheckedOps, "imports the example `Cleap.Bridge.CheckedPaired` (H3)"),
+    (`Cleap.Bridge.CheckedPaired, ""),
+    (`Cleap.Bridge.ClaimsTests, ""),
+    (`Cleap.Bridge.ClaimsTypingTests, ""),
+    (`Cleap.Bridge.E3Census, ""),
+    (`Cleap.Bridge.E3CompanyV5, ""),
+    (`Cleap.Bridge.E3CompanyV7, ""),
+    (`Cleap.Bridge.E3Isolation, ""),
+    (`Cleap.Bridge.E4Boundary, ""),
+    (`Cleap.Bridge.E4Tests, ""),
+    (`Cleap.Bridge.ExtractRecTests, ""),
+    (`Cleap.Bridge.ExtractTests, ""),
+    (`Cleap.Bridge.GeneratedEvidenceTests, ""),
+    (`Cleap.Bridge.GuardSupp, ""),
+    (`Cleap.Bridge.KxChoice, ""),
+    (`Cleap.Bridge.LawsDiamond, "imports the example `Cleap.Bridge.B5Tests` (H3)"),
+    (`Cleap.Bridge.LetFuelCall, ""),
+    (`Cleap.Bridge.MissingReadingTests, ""),
+    (`Cleap.Bridge.Mutants, "imports the example `Cleap.Bridge.Paired` (H3)"),
+    (`Cleap.Bridge.OpenPaired, ""),
+    (`Cleap.Bridge.P6Client, ""),
+    (`Cleap.Bridge.PairCheckedEx, ""),
+    (`Cleap.Bridge.PairEnv, "imports the example `Cleap.Bridge.PairFrame` (H3)"),
+    (`Cleap.Bridge.PairEnvTests, ""),
+    (`Cleap.Bridge.PairFrame, "imports the example `Cleap.Tests.OpenAnswer` (H3)"),
+    (`Cleap.Bridge.PairFrameTests, ""),
+    (`Cleap.Bridge.PairGenDryRun, "imports the example `Cleap.Bridge.S5Call5` (H3)"),
+    (`Cleap.Bridge.PairGenPins, "imports the example `Cleap.Bridge.S5Guard` (H3)"),
+    (`Cleap.Bridge.PairGenReg, ""),
+    (`Cleap.Bridge.PairGenTests, ""),
+    (`Cleap.Bridge.PairIterates, ""),
+    (`Cleap.Bridge.PairOutside, "imports the example `Cleap.Bridge.PairFrameTests` (H3)"),
+    (`Cleap.Bridge.PairRecGen, ""),
+    (`Cleap.Bridge.PairRouteClient, ""),
+    (`Cleap.Bridge.PairRunP8, "step P8's one constrained pair through the running search"),
+    (`Cleap.Bridge.PairRunP8Source, "imports the example `Cleap.Bridge.PairRunP8` (H3)"),
+    (`Cleap.Bridge.PairSourceGen, ""),
+    (`Cleap.Bridge.PairSourceNest, ""),
+    (`Cleap.Bridge.PairTypingTests, ""),
+    (`Cleap.Bridge.PairUnify, "imports the example `Cleap.Bridge.AtomPairedGen` (H3)"),
+    (`Cleap.Bridge.PairUnifyGen, ""),
+    (`Cleap.Bridge.Paired, "imports the example `Cleap.Bridge.Target` (H3)"),
+    (`Cleap.Bridge.ProdCoreOnly, "a test of step P6 (I4)"),
+    (`Cleap.Bridge.ProdDiamond, "imports the example `Cleap.Bridge.ProdLegA` (H3)"),
+    (`Cleap.Bridge.ProdLegA, ""),
+    (`Cleap.Bridge.ProdLegB, ""),
+    (`Cleap.Bridge.ProdNoOwner, "a test of the product owner"),
+    (`Cleap.Bridge.ProdOwnerOnly, "a test of the product owner"),
+    (`Cleap.Bridge.ReadingDiagnosticsTests, ""),
+    (`Cleap.Bridge.ReadingTests, ""),
+    (`Cleap.Bridge.RecPaired, ""),
+    (`Cleap.Bridge.S5Call5, ""),
+    (`Cleap.Bridge.S5Guard, ""),
+    (`Cleap.Bridge.SlotA, ""),
+    (`Cleap.Bridge.SlotAB, "imports the example `Cleap.Bridge.SlotA` (H3)"),
+    (`Cleap.Bridge.SlotB, ""),
+    (`Cleap.Bridge.SlotBA, "imports the example `Cleap.Bridge.SlotB` (H3)"),
+    (`Cleap.Bridge.SlotSurvivor, "imports the example `Cleap.Bridge.B5Tests` (H3)"),
+    (`Cleap.Bridge.SumChoice, ""),
+    (`Cleap.Bridge.SumToOpen, ""),
+    (`Cleap.Bridge.T6Joint, ""),
+    (`Cleap.Bridge.T6Run, ""),
+    (`Cleap.Bridge.Target, ""),
+    (`Cleap.Bridge.TypingSourceTests, ""),
+    (`Cleap.Bridge.V2Regressions, ""),
+    (`Cleap.Bridge.V5Client, ""),
+    (`Cleap.Bridge.V5Emission, ""),
+    (`Cleap.Bridge.V7Client, ""),
+    (`Cleap.Bridge.V7Controls, "imports the example `Cleap.Bridge.V5Client` (H3)"),
+    (`Cleap.Bridge.V7Tests, ""),
+    (`Cleap.Bridge.V8Tests, ""),
+    (`Cleap.Source.Axioms, "axiom pins of the source semantics' tests"),
+    (`Cleap.Source.Controls, "tests of the source semantics"),
+    (`Cleap.Source.UnknownControls, "tests of the source semantics"),
+    (`Cleap.Tests.Admissible, ""),
+    (`Cleap.Tests.AltBound, ""),
+    (`Cleap.Tests.AtomSurface, ""),
+    (`Cleap.Tests.Audit, ""),
+    (`Cleap.Tests.AuditCycle, ""),
+    (`Cleap.Tests.Basic, ""),
+    (`Cleap.Tests.Boundaries, ""),
+    (`Cleap.Tests.Branch, ""),
+    (`Cleap.Tests.Capability, ""),
+    (`Cleap.Tests.CapabilityRecordChecked, ""),
+    (`Cleap.Tests.Capsule, ""),
+    (`Cleap.Tests.CapsuleCount, ""),
+    (`Cleap.Tests.Combinations, ""),
+    (`Cleap.Tests.Connect, ""),
+    (`Cleap.Tests.Constrained, ""),
+    (`Cleap.Tests.Constraints, ""),
+    (`Cleap.Tests.Correspondence, ""),
+    (`Cleap.Tests.Cost, ""),
+    (`Cleap.Tests.Counters, ""),
+    (`Cleap.Tests.DeliveryPolicy, ""),
+    (`Cleap.Tests.Derive, ""),
+    (`Cleap.Tests.EmptyLog, ""),
+    (`Cleap.Tests.Evidence, ""),
+    (`Cleap.Tests.ExactStore, ""),
+    (`Cleap.Tests.Exhibits, ""),
+    (`Cleap.Tests.Fairness, ""),
+    (`Cleap.Tests.Grounding, ""),
+    (`Cleap.Tests.IndexedRounds, ""),
+    (`Cleap.Tests.IntervalCloser, ""),
+    (`Cleap.Tests.IntervalRefine, ""),
+    (`Cleap.Tests.K7Rounds, ""),
+    (`Cleap.Tests.LocalDiscovery, ""),
+    (`Cleap.Tests.Milestone, ""),
+    (`Cleap.Tests.Names, ""),
+    (`Cleap.Tests.NamesDefs, ""),
+    (`Cleap.Tests.Negation, ""),
+    (`Cleap.Tests.OpenAnswer, ""),
+    (`Cleap.Tests.Operators, ""),
+    (`Cleap.Tests.ParPrune, ""),
+    (`Cleap.Tests.Parallel, ""),
+    (`Cleap.Tests.ParallelTasks, ""),
+    (`Cleap.Tests.Precondition, ""),
+    (`Cleap.Tests.Prediction, ""),
+    (`Cleap.Tests.ProdP4, ""),
+    (`Cleap.Tests.ProdP5, ""),
+    (`Cleap.Tests.Prune, ""),
+    (`Cleap.Tests.Q16, ""),
+    (`Cleap.Tests.RegressCore, ""),
+    (`Cleap.Tests.RegressFuns, ""),
+    (`Cleap.Tests.RegressTypes, ""),
+    (`Cleap.Tests.ReservePolicy, ""),
+    (`Cleap.Tests.ResourceContracts, ""),
+    (`Cleap.Tests.Review, ""),
+    (`Cleap.Tests.Rigid, ""),
+    (`Cleap.Tests.RigidInstances, ""),
+    (`Cleap.Tests.Rounds, ""),
+    (`Cleap.Tests.RunGenerated, ""),
+    (`Cleap.Tests.RunTheorem, ""),
+    (`Cleap.Tests.S5Evidence, ""),
+    (`Cleap.Tests.S5Keys, ""),
+    (`Cleap.Tests.S5Legal, ""),
+    (`Cleap.Tests.ScopedConservation, ""),
+    (`Cleap.Tests.ScopedProducts, ""),
+    (`Cleap.Tests.SearchDiff, ""),
+    (`Cleap.Tests.Shapes, ""),
+    (`Cleap.Tests.Sharing, ""),
+    (`Cleap.Tests.Solver, ""),
+    (`Cleap.Tests.SolverProgress, ""),
+    (`Cleap.Tests.SortedAnswers, ""),
+    (`Cleap.Tests.StoreBuilt, ""),
+    (`Cleap.Tests.SumTo, ""),
+    (`Cleap.Tests.Surface, ""),
+    (`Cleap.Tests.Witness, ""),
+    (`CleapCompat.With, ""),
+    (`CleapCompat.Without, ""),
+    (`CleapTests, ""),
+    (`Experiments, ""),
+    (`Experiments.Audit, ""),
+    (`Experiments.AuditSelfTest, ""),
+    (`Experiments.Meta.Audit, ""),
+    (`Experiments.Meta.Ext, ""),
+    (`Experiments.Meta.LiftFun, ""),
+    (`Experiments.Meta.LiftType, ""),
+    (`Experiments.Meta.LogicDef, ""),
+    (`Experiments.Meta.Shape, ""),
+    (`Experiments.Meta.Testing, ""),
+    (`Experiments.Meta.Tier, ""),
+    (`Experiments.Placeholders, ""),
+    (`Experiments.Prelude, ""),
+    (`Experiments.X1.Choice, ""),
+    (`Experiments.X1.Surface, ""),
+    (`Experiments.X2.Defs, ""),
+    (`Experiments.X2.Names, ""),
+    (`Experiments.X3.Types, ""),
+    (`Experiments.X4.Core, ""),
+    (`Experiments.X4.IR, ""),
+    (`Experiments.X4.Skeletons, ""),
+    (`Experiments.X5.Tiers, ""),
+    (`KicsLean, "the library root, an aggregator that imports the runtime's tests"),
+    (`KicsLean.EqualityTests, ""),
+    (`KicsLean.GoodPrograms, "imports the example `KicsLean.Tests` (H3)"),
+    (`KicsLean.ProductQueries, "closed reference programs pairSucc, pairFresh, pairDiag over N.L with theorems (step R2); was runtime until E4.5 (H5)"),
+    (`KicsLean.ReferenceMilestone, ""),
+    (`KicsLean.RigidTests, ""),
+    (`KicsLean.S9Matrix, "step S9's tests at the pair post"),
+    (`KicsLean.SortedTests, ""),
+    (`KicsLean.Tests, "")
+  ]
+
+/-- The negative fixtures (H7): excluded from the production audit by name, never by pattern. -/
+def fixtureModules : List Entry := [
+    (`AuditFixtures, ""),
+    (`AuditFixtures.AxiomFree, ""),
+    (`AuditFixtures.Bad, ""),
+    (`AuditFixtures.Classical, ""),
+    (`AuditFixtures.ClassicalComments, ""),
+    (`AuditFixtures.ClassicalText, ""),
+    (`Cleap.Tests.AuditSelfTest, "")
+  ]
+
+/-- An import that the table forbids, kept until the part that removes it (H13). -/
+structure ExceptedEdge where
+  importer : Name
+  imported : Name
+  reason : String
+  /-- The part of a brief that removes the edge, and with it this entry. -/
+  removedBy : String
+
+/-- **The excepted edges (H13).** Empty since E4.5 moved the runtime's numeral out of
+`KicsLean.ReferenceMilestone` (its one entry was `KicsLean.OpenAnswer → KicsLean.ReferenceMilestone`).
+Fable's ruling on E4 (3): ask before adding an entry. -/
+def exceptedEdges : List ExceptedEdge := []
+
+/-- **The audit's jobs (H6, H8)**: the modules that run `#audit_generated` for production code.
+Their union must visit every generated name of every non-fixture module (`lake exe coverage`). -/
+def auditJobs : List Name := [`Cleap.Bridge.AuditAll]
+
+/-- **Modules loaded on their own** by the coverage check (H6): each cannot share one environment
+with the rest, for the reason given. Each must contribute no generated name of its own (checked). -/
+def separateModules : List Entry := [
+    (`Audit.Coverage, "defines `main`"),
+    (`Audit.InventoryMain, "defines `main`"),
+    (`Audit.Main, "defines `main`"),
+    (`Bench, "defines `main`"),
+    (`BenchY4, "defines `main`"),
+    (`CleapCompat.With, "declares the same names as `CleapCompat.Without` (TASK-3y S3)"),
+    (`CleapCompat.Without, "declares the same names as `CleapCompat.With` (TASK-3y S3)"),
+    (`CleapTests, "imports the fixture `Cleap.Tests.AuditSelfTest`"),
+    (`Experiments, "the experiments' own placeholders clash with `Cleap.Placeholders` (`Logic.choice`)"),
+    (`Experiments.Audit, "the experiments' own placeholders clash with `Cleap.Placeholders` (`Logic.choice`)"),
+    (`Experiments.AuditSelfTest, "the experiments' own placeholders clash with `Cleap.Placeholders` (`Logic.choice`)"),
+    (`Experiments.Meta.Audit, "the experiments' own placeholders clash with `Cleap.Placeholders` (`Logic.choice`)"),
+    (`Experiments.Meta.Ext, "the experiments' own placeholders clash with `Cleap.Placeholders` (`Logic.choice`)"),
+    (`Experiments.Meta.LiftFun, "the experiments' own placeholders clash with `Cleap.Placeholders` (`Logic.choice`)"),
+    (`Experiments.Meta.LiftType, "the experiments' own placeholders clash with `Cleap.Placeholders` (`Logic.choice`)"),
+    (`Experiments.Meta.LogicDef, "the experiments' own placeholders clash with `Cleap.Placeholders` (`Logic.choice`)"),
+    (`Experiments.Meta.Shape, "the experiments' own placeholders clash with `Cleap.Placeholders` (`Logic.choice`)"),
+    (`Experiments.Meta.Testing, "the experiments' own placeholders clash with `Cleap.Placeholders` (`Logic.choice`)"),
+    (`Experiments.Meta.Tier, "the experiments' own placeholders clash with `Cleap.Placeholders` (`Logic.choice`)"),
+    (`Experiments.Placeholders, "the experiments' own placeholders clash with `Cleap.Placeholders` (`Logic.choice`)"),
+    (`Experiments.Prelude, "the experiments' own placeholders clash with `Cleap.Placeholders` (`Logic.choice`)"),
+    (`Experiments.X1.Choice, "the experiments' own placeholders clash with `Cleap.Placeholders` (`Logic.choice`)"),
+    (`Experiments.X1.Surface, "the experiments' own placeholders clash with `Cleap.Placeholders` (`Logic.choice`)"),
+    (`Experiments.X2.Defs, "the experiments' own placeholders clash with `Cleap.Placeholders` (`Logic.choice`)"),
+    (`Experiments.X2.Names, "the experiments' own placeholders clash with `Cleap.Placeholders` (`Logic.choice`)"),
+    (`Experiments.X3.Types, "the experiments' own placeholders clash with `Cleap.Placeholders` (`Logic.choice`)"),
+    (`Experiments.X4.Core, "the experiments' own placeholders clash with `Cleap.Placeholders` (`Logic.choice`)"),
+    (`Experiments.X4.IR, "the experiments' own placeholders clash with `Cleap.Placeholders` (`Logic.choice`)"),
+    (`Experiments.X4.Skeletons, "the experiments' own placeholders clash with `Cleap.Placeholders` (`Logic.choice`)"),
+    (`Experiments.X5.Tiers, "the experiments' own placeholders clash with `Cleap.Placeholders` (`Logic.choice`)")
+  ]
+
+/-- The whole inventory: every module with its category and reason. -/
+def inventory : List (Name × Category × String) :=
+  libraryEntries ++
+  exampleModules.map (fun (m, r) => (m, .«example», r)) ++
+  fixtureModules.map (fun (m, r) => (m, .fixture, r))
+
+/-- **The main environment**: every module of the inventory except the fixtures and the modules
+loaded on their own. All of them load together; the coverage check (H6) and rule R9 of
+`lake exe audit` read it (E4.3b). -/
+def mainEnvironment : List Name :=
+  let skip : NameSet := (fixtureModules ++ separateModules).foldl (fun s (m, _) => s.insert m) {}
+  (inventory.map (·.1)).filter (!skip.contains ·)
+
+/-- Whether a name has a component that says Example, Test or Milestone (H5). -/
+def soundsLikeExample (m : Name) : Bool :=
+  m.components.any fun c =>
+    let s := c.toString
+    (s.splitOn "Example").length > 1 || (s.splitOn "Test").length > 1 ||
+      (s.splitOn "Milestone").length > 1
+
+/-- **The import check (E4.2)** over the tree's modules and their direct imports. Returns the
+violations, each naming its module or edge; empty when the tree conforms. -/
+def check (inv : List (Name × Category × String)) (excepted : List ExceptedEdge)
+    (tree : List (Name × List Name)) (separate : List Entry := []) : List String := Id.run do
+  let mut out : Array String := #[]
+  let mut cat : NameMap Category := {}
+  -- H2: no duplicates.
+  for (m, c, _) in inv do
+    if cat.contains m then out := out.push s!"H2: {m} is listed twice"
+    cat := cat.insert m c
+  let treeSet : NameSet := tree.foldl (fun s (m, _) => s.insert m) {}
+  -- H2: every module of the tree is listed, and every entry is a module of the tree.
+  for (m, _) in tree do
+    unless cat.contains m do out := out.push s!"H2: {m} is in no category (add it to the inventory)"
+  for (m, _, _) in inv do
+    unless treeSet.contains m do out := out.push s!"H2: {m} is listed but no such module exists"
+  -- Loaded separately: each an inventory module that isn't a fixture.
+  for (m, _) in separate do
+    match cat.find? m with
+    | some .fixture => out := out.push s!"H6: the fixture {m} is listed as loaded separately"
+    | some _ => pure ()
+    | none => out := out.push s!"H6: {m} is loaded separately but is in no category"
+  -- H5: a library module named like an example says why.
+  for (m, c, r) in inv do
+    if c.isLibrary && soundsLikeExample m && r.isEmpty then
+      out := out.push s!"H5: library module {m} is named like an example and gives no reason"
+  -- H3 and H13.
+  let isExcepted (a b : Name) := excepted.any fun e => e.importer == a && e.imported == b
+  for (m, imps) in tree do
+    let some cm := cat.find? m | continue
+    for i in imps do
+      let some ci := cat.find? i | continue
+      unless mayImport cm ci || isExcepted m i do
+        out := out.push s!"H3: {m} ({cm.describe}) imports {i} ({ci.describe}), which the table forbids"
+  for e in excepted do
+    let present := tree.any fun (m, imps) => m == e.importer && imps.contains e.imported
+    if !present then
+      out := out.push s!"H13: the excepted edge {e.importer} → {e.imported} no longer exists; remove its entry"
+    else
+      match cat.find? e.importer, cat.find? e.imported with
+      | some a, some b =>
+        if mayImport a b then
+          out := out.push s!"H13: the excepted edge {e.importer} → {e.imported} is allowed by the table; remove its entry"
+      | _, _ => pure ()
+  return out.toList
+
+/-- **The coverage comparison (H6)**, by name: the generated names each module contributes
+(`expected`: name and module) that no audit job visited. A missing name fails even when the totals
+agree (C5). -/
+def coverageGaps (expected : List (Name × Name)) (visited : NameSet) : List String :=
+  expected.filterMap fun (n, m) =>
+    if visited.contains n then none
+    else some s!"H6: {n} (generated in {m}) is visited by no audit job"
+
+end Audit.Inventory

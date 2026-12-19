@@ -79,7 +79,7 @@ def tally : MetaM (List (String × Nat)) := do
 
 -- **Y5.** The list, and how many reach each fact.
 /--
-info: 45 theorems
+info: 42 theorems
 KicsLean.Capability.GoodAtEveryFuel.untyped: Good only
 KicsLean.Capability.exact_of: good_scoped, children_ws, simulate
 KicsLean.Linear.Refining.bridgeX_complete: good_scoped, children_ws, simulate
@@ -108,9 +108,6 @@ KicsLean.Refining.search_complete: good_scoped, children_ws, simulate
 KicsLean.Refining.search_exact: good_scoped, children_ws, simulate
 KicsLean.Refining.search_has_instance: good_scoped, children_ws, has_instance
 KicsLean.Refining.search_wellScoped: children_ws
-KicsLean.Tests.GoodProgram.complete: good_scoped, simulate
-KicsLean.Tests.GoodProgram.has_instance: good_scoped, children_ws, has_instance
-KicsLean.Tests.GoodProgram.wellScoped: children_ws
 KicsLean.capsule_decided_agree: good_scoped, children_ws, simulate
 KicsLean.capsule_decided_eq: good_scoped, children_ws, simulate
 KicsLean.capsule_isEmpty_iff: good_scoped, children_ws, simulate
@@ -131,7 +128,7 @@ KicsLean.theoremE: good_scoped, simulate
   let ls ← census
   logInfo m!"{ls.length} theorems\n{"\n".intercalate ls}"
 /--
-info: [("good_scoped", 41), ("children_ws", 38), ("simulate", 24), ("has_instance", 9)]
+info: [("good_scoped", 39), ("children_ws", 36), ("simulate", 23), ("has_instance", 8)]
 -/
 #guard_msgs in #eval tally
 
