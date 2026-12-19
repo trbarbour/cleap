@@ -1,0 +1,73 @@
+                  CLeaP GENERATED CODE EXCEPTION
+                           Version 1.0
+
+  Copyright (C) 2026 Timothy R. Barbour
+
+  DRAFT. This text has not been reviewed by a lawyer.
+
+  This Exception is an additional permission under section 7 of the
+GNU General Public License, version 3 ("GPLv3"). It applies to CLeaP,
+which is licensed under the GNU Lesser General Public License,
+version 3 only ("LGPLv3"), and it supplements the terms of that
+license.
+
+  0. Definitions.
+
+  "CLeaP" means the work to which this Exception is attached: its
+runtime and library modules, its metaprograms, its tools and its
+documentation.
+
+  "Metaprogram" means any part of CLeaP that runs while another work
+is being elaborated or compiled and that adds to that work, including
+attributes, commands, deriving handlers, elaborators, macros and
+tactics.
+
+  A "Client Work" is a work that is not CLeaP and is not a modified
+version of CLeaP, and that uses CLeaP by invoking its Metaprograms or
+by referring to its declarations.
+
+  "Generated Code" means the declarations that a Metaprogram adds to a
+Client Work in the normal course of its operation, in any form,
+including definitions, instances, theorems and proofs, and the same
+declarations as stored in compiled files, intermediate code and
+object code. Generated Code includes any text, templates or terms
+that the Metaprogram copies from CLeaP into those declarations.
+
+  1. Grant of additional permission.
+
+  You may copy, modify, propagate and convey Generated Code under
+terms of your choice. Generated Code is not, by reason of having been
+produced by CLeaP, or of containing material that a Metaprogram
+copied into it from CLeaP, a work based on CLeaP, and neither the
+LGPLv3 nor the GPLv3 applies to it for that reason.
+
+  A Client Work does not become subject to the LGPLv3 or the GPLv3 by
+reason of containing Generated Code.
+
+  2. What this Exception does not change.
+
+  a) This Exception does not apply to CLeaP itself or to a modified
+version of CLeaP. Those remain under the LGPLv3.
+
+  b) Generated Code usually refers to declarations of CLeaP's runtime
+and library. If you convey a work that includes CLeaP's runtime or
+library, or portions of them, in source, compiled or linked form,
+the LGPLv3 continues to govern your conveying of those parts,
+including its terms for a Combined Work.
+
+  c) This Exception does not apply to output that is produced in
+order to reproduce CLeaP, or a substantial part of CLeaP, other than
+as Generated Code within a Client Work.
+
+  3. Modified versions.
+
+  If you convey a modified version of CLeaP, you may extend this
+Exception to your version, and you are not obliged to. As section 7
+of the GPLv3 provides, you may remove this Exception from a copy that
+you convey; if you do, state plainly that you have removed it.
+
+  4. No other change.
+
+  Except as stated above, the LGPLv3 applies to CLeaP unchanged. This
+Exception grants no permission under any patent or trademark beyond
+what the LGPLv3 grants.

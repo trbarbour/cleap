@@ -322,10 +322,18 @@ partial def compAxioms (n : Name) : StateRefT CompMemo MetaM CompResult := do
 
 /-! ## The three checks on one declaration -/
 
+/-- Per constant: its used constants (in `getUsedConstantsAsSet` order) and whether one of them is
+in `nonStructural`; `none` for a name that is not declared. -/
+abbrev StructMemo := Std.HashMap Name (Option (Array Name × Bool))
+
 /-- The state shared by the audit of many declarations. -/
 structure AuditState where
   axioms : AxiomMemo := {}
   comp : CompMemo := {}
+  /-- Check 1's memo: per constant, the constants it uses and whether one of them is in
+  `nonStructural`. Both are facts about the constant alone, not about the scope, so one memo
+  serves every root and every scope (`structuralViolationsM`). -/
+  structural : StructMemo := {}
 
 abbrev AuditM := StateRefT AuditState MetaM
 
@@ -443,10 +451,56 @@ def structuralViolations (env : Environment) (generated : NameSet) (n : Name) : 
       if inGeneratedScope env generated c lib && !seen.contains c then todo := c :: todo
   return bad.qsort Name.lt
 
+/-- The used constants of `m` and whether one of them is in `nonStructural`, from the memo. -/
+def structUsed (env : Environment) (m : Name) : StateM StructMemo (Option (Array Name × Bool)) := do
+  if let some r := (← get)[m]? then return r
+  let r := (env.find? m).map fun mi =>
+    let cs := mi.getUsedConstantsAsSet.toList.toArray
+    (cs, cs.any nonStructural.contains)
+  modify (·.insert m r)
+  return r
+
+/-- Check 1's scope test, memoised for one fixed scope: `inGeneratedScope env generated c lib` per
+constant `c`. Only `auditNames` creates one, for the `generated` set it holds fixed over its loop. -/
+abbrev ScopeMemo := Std.HashMap Name Bool
+
+/-- `structuralViolations` with each constant's used constants read once per audit run, and the
+scope test computed once per constant for the run's fixed scope, not once per root that reaches
+it. The walk and its result are those of `structuralViolations` (the reference, kept for
+`#audit_struct_equal`). Without these memos check 1 took about 97% of `Cleap.Bridge.AuditAll`'s
+time (989 s in CI): every generated proof walks into library lemmas, and each visit re-read a
+large proof term and tested the scope of every constant it uses. The caller must pass the
+`ScopeMemo` of the same `generated` and `lib` every time. -/
+def structuralViolationsM (env : Environment) (generated : NameSet) (n : Name)
+    (lib : NameSet := Cleap.Meta.Inventory.librarySet) :
+    StateM (StructMemo × ScopeMemo) (Array Name) := do
+  let mut seen : NameSet := {}
+  let mut todo := [n]
+  let mut bad : Array Name := #[]
+  while !todo.isEmpty do
+    let m := todo.head!
+    todo := todo.tail!
+    if seen.contains m then continue
+    seen := seen.insert m
+    let (sm, sc) ← get
+    let (some (cs, direct), sm) := (structUsed env m).run sm | set (sm, sc); continue
+    set (sm, sc)
+    if direct && !bad.contains m then bad := bad.push m
+    for c in cs do
+      let inScope ← match (← get).2[c]? with
+        | some b => pure b
+        | none => do
+          let b := inGeneratedScope env generated c lib
+          modify fun (sm, sc) => (sm, sc.insert c b)
+          pure b
+      if inScope && !seen.contains c then todo := c :: todo
+  return bad.qsort Name.lt
+
 /-- The violations of one recorded declaration, and its profile. `proof` selects the rules of
 `generatedProofExt` (a theorem is allowed, and profile `classical` at most). -/
-def auditDecl (n : Name) (proof : Bool := false) (generated : NameSet := {}) :
-    AuditM (List String × Profile) := do
+def auditDecl (n : Name) (proof : Bool := false) (generated : NameSet := {})
+    (lib : NameSet := Cleap.Meta.Inventory.librarySet) :
+    StateT ScopeMemo AuditM (List String × Profile) := do
   let env ← getEnv
   let some ci := env.find? n | return ([s!"{n}: not declared"], .beyond)
   let mut out : Array String := #[]
@@ -460,7 +514,15 @@ def auditDecl (n : Name) (proof : Bool := false) (generated : NameSet := {}) :
   if (Compiler.getImplementedBy? env n).isSome then out := out.push s!"G1 {n}: implemented_by"
   if isExtern env n then out := out.push s!"G1 {n}: extern"
   -- Check 1.
-  let bad := structuralViolations env (generated.insert n) n
+  -- Check 1. The scope memo is `auditNames`'s, for its fixed `generated`, which holds `n`; for a
+  -- root outside it the scope differs, and the reference walk runs instead.
+  let bad ← if generated.contains n then do
+      let ((r, (sm, sc)) : Array Name × _) :=
+        (structuralViolationsM env generated n lib).run ((← getThe AuditState).structural, ← get)
+      modifyThe AuditState fun st => { st with structural := sm }
+      set sc
+      pure r
+    else pure (structuralViolations env (generated.insert n) n)
   unless bad.isEmpty do out := out.push s!"structural {n}: well-founded recursion in {bad.toList}"
   -- Check 2, for definitions (generated or bundles): no axiom at all, up to tier 2 callees.
   -- Each axiom found is classified: computational if the compiled code needs it (it fails the
@@ -496,10 +558,14 @@ def auditNames (names : Array Name) (proof : Bool := false) :
   let env ← getEnv
   let generated : NameSet := (generatedExt.getState env ++ generatedProofExt.getState env ++
     names).foldl (·.insert ·) {}
+  let lib := Cleap.Meta.Inventory.librarySet
   let mut count := 0
   let mut tally : Array (Profile × Nat) := #[(.none, 0), (.proof, 0), (.classical, 0), (.beyond, 0)]
+  -- One scope memo for this loop: `generated` and `lib` are fixed over it.
+  let mut scope : ScopeMemo := {}
   for n in names do
-    let (vs, p) ← auditDecl n proof generated
+    let ((vs, p), sc) ← (auditDecl n proof generated lib).run scope
+    scope := sc
     tally := tally.map fun (q, k) => if q == p then (q, k + 1) else (q, k)
     for v in vs do
       logError v
@@ -536,6 +602,36 @@ elab "#audit_decls " ids:ident* : command => do
 elab "#audit_proofs " ids:ident* : command => do
   let names ← ids.mapM fun id => liftTermElabM <| realizeGlobalConstNoOverloadWithInfo id
   let _ ← runAudit (auditNames names (proof := true))
+
+/-- The roots whose check 1 through one shared memo differs from the reference
+`structuralViolations`, the roots walked in the given order and then reversed. -/
+def structMismatches (env : Environment) (generated : NameSet) (names : Array Name) : Array Name :=
+  Id.run do
+  let lib := Cleap.Meta.Inventory.librarySet
+  -- As in `auditNames`: the roots are in `generated`, so one scope serves them all.
+  let shared (ns : Array Name) : Array (Array Name) :=
+    ((ns.mapM fun n => structuralViolationsM env generated n lib).run ({}, {})).1
+  let fwd := shared names
+  let bwd := (shared names.reverse).reverse
+  let mut bad : Array Name := #[]
+  for i in [0:names.size] do
+    let ref := structuralViolations env (generated.insert names[i]!) names[i]!
+    if fwd[i]! != ref || bwd[i]! != ref then bad := bad.push names[i]!
+  return bad
+
+/-- `#audit_struct_equal f g …`: check 1 through the shared memo equals the reference on the
+named roots, in both orders (the scope is the generated names plus the named roots, as in
+`#audit_decls`). With no names: on every recorded generated declaration and proof. -/
+elab "#audit_struct_equal" ids:(ppSpace ident)* : command => do
+  let env ← getEnv
+  let mut ns : Array Name := #[]
+  for id in ids do ns := ns.push (← liftTermElabM <| realizeGlobalConstNoOverloadWithInfo id)
+  if ns.isEmpty then ns := generatedExt.getState env ++ generatedProofExt.getState env
+  let generated : NameSet := (generatedExt.getState env ++ generatedProofExt.getState env ++ ns).foldl
+    (·.insert ·) {}
+  let bad := structMismatches env generated ns
+  if bad.isEmpty then logInfo s!"audit check 1: the shared memo equals the reference on {ns.size} roots in both orders"
+  else logError s!"audit check 1: the shared memo differs from the reference for {bad.toList}"
 
 /-- Whether a module belongs to the verified runtime or the generator's output: `KicsLean`,
 `Cleap`, or the current module. -/
