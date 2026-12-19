@@ -612,13 +612,18 @@ theorem rootCheck_ok {permitted : List (List Nat)} {es : List Entry}
     have := h₂ r hr
     simpa using this
 
-/-- **The exact check (G2)**: the edge check, then the root check with the generated roots and
-the declared `extra` roots. -/
+/-- **The exact check (G2; step V15 W1)**: the table check (`check`: unique owners, sound
+parents, no clash), then the edge check, then the root check with the generated roots and the
+declared `extra` roots. Since step V15 the name is earned: a table that passes it is well formed
+(`exactCheck_check`), not only exact in its edges and roots. -/
 def exactCheck (cs : CallSites) (s : List Nat) (d : Nat) (extra : List (List Nat))
     (es : List Entry) : Except String Unit :=
-  match edgeCheck cs s d es with
+  match check es with
   | .error m => .error m
-  | .ok () => rootCheck (genRoots s d ++ extra) es
+  | .ok () =>
+    match edgeCheck cs s d es with
+    | .error m => .error m
+    | .ok () => rootCheck (genRoots s d ++ extra) es
 
 /-- **I1.** A table that passes the exact check has exactly the call sites' edges, and its
 parentless entries are exactly the permitted roots. -/
@@ -629,8 +634,18 @@ theorem exactCheck_ok {cs : CallSites} {s : List Nat} {d : Nat} {extra : List (L
   unfold exactCheck at h
   split at h
   · cases h
-  · rename_i he
-    exact ⟨edgeCheck_ok he, rootCheck_ok h⟩
+  · split at h
+    · cases h
+    · rename_i he
+      exact ⟨edgeCheck_ok he, rootCheck_ok h⟩
+
+/-- **W1.** A table that passes the exact check passes the table check. -/
+theorem exactCheck_check {cs : CallSites} {s : List Nat} {d : Nat} {extra : List (List Nat)}
+    {es : List Entry} (h : exactCheck cs s d extra es = .ok ()) : check es = .ok () := by
+  unfold exactCheck at h
+  split at h
+  · cases h
+  · assumption
 
 theorem rootsOf_append (a b : List Entry) : rootsOf (a ++ b) = rootsOf a ++ rootsOf b := by
   simp [rootsOf, List.filter_append]
@@ -1160,6 +1175,1088 @@ def Fits : Site → List Nat → Prop
 arities fit. -/
 def SortGoal (T : Nat → KicsLean.N.L) (es : List Entry) : Prop :=
   ∀ m {j : ID} {bs : List Nat}, Exposes (T m) j bs → ∃ st, regionCtx es (rootOf j) = some st ∧ Fits st bs
+
+/-! ## Step V15: an instantiated summary is checked as a table -/
+
+/-! ### Facts the identity check gives, in either order -/
+
+/-- Two uses pass the pair check in one order or the other. -/
+def PairOK (u v : Use) : Prop := pairFault u v = none ∨ pairFault v u = none
+
+theorem pairFault_self (u : Use) : pairFault u u = none := by
+  unfold pairFault; simp
+
+theorem inside_len {u v : Use} (h : inside u v = true) : v.ident.length < u.ident.length := by
+  unfold inside at h
+  simp only [Bool.and_eq_true, decide_eq_true_eq] at h
+  exact h.1.2
+
+theorem inside_prefix {u v : Use} (h : inside u v = true) : v.ident <+: u.ident := by
+  unfold inside at h
+  simp only [Bool.and_eq_true] at h
+  exact List.isPrefixOf_iff_prefix.mp h.2
+
+theorem inside_kind {u v : Use} (h : inside u v = true) : v.kind ≠ .alloc := by
+  unfold inside at h
+  simp only [Bool.and_eq_true, bne_iff_ne] at h
+  exact h.1.1
+
+theorem inside_iff {u v : Use} : inside u v = true ↔
+    v.kind ≠ .alloc ∧ v.ident.length < u.ident.length ∧ v.ident <+: u.ident := by
+  unfold inside
+  simp only [Bool.and_eq_true, bne_iff_ne, decide_eq_true_eq, List.isPrefixOf_iff_prefix]
+  exact ⟨fun ⟨⟨a, b⟩, c⟩ => ⟨a, b, c⟩, fun ⟨a, b, c⟩ => ⟨⟨a, b⟩, c⟩⟩
+
+theorem inside_irrefl (u : Use) : inside u u = false := by
+  cases h : inside u u
+  · rfl
+  · exact absurd (inside_len h) (Nat.lt_irrefl _)
+
+theorem inside_trans {u v w : Use} (h₁ : inside u v = true) (h₂ : inside v w = true) :
+    inside u w = true :=
+  inside_iff.mpr ⟨inside_kind h₂, Nat.lt_trans (inside_len h₂) (inside_len h₁),
+    (inside_prefix h₂).trans (inside_prefix h₁)⟩
+
+theorem pairOK_ident {u v : Use} (h : PairOK u v) (he : u.ident = v.ident) : u = v := by
+  have key : ∀ {a b : Use}, pairFault a b = none → a.ident = b.ident → a = b := by
+    intro a b hf hab
+    unfold pairFault at hf
+    rw [if_pos hab] at hf
+    split at hf
+    · rename_i hpk
+      cases a; cases b
+      simp only [Use.mk.injEq] at hab hpk ⊢
+      exact ⟨hab, hpk.1, hpk.2⟩
+    · cases hf
+  rcases h with h | h
+  · exact key h he
+  · exact (key h he.symm).symm
+
+theorem pairOK_nest {u v : Use} (h : PairOK u v) (hi : inside u v = true) : v.path <:+ u.path := by
+  have hne : u.ident ≠ v.ident := fun he => by
+    have := inside_len hi; rw [he] at this; exact Nat.lt_irrefl _ this
+  have hvu : inside v u = false := by
+    cases h' : inside v u
+    · rfl
+    · exact absurd (Nat.lt_trans (inside_len hi) (inside_len h')) (Nat.lt_irrefl _)
+  rcases h with h | h
+  · unfold pairFault at h
+    rw [if_neg hne, if_pos hi] at h
+    split at h
+    · rename_i hs; exact of_decide_eq_true hs
+    · cases h
+  · unfold pairFault at h
+    rw [if_neg (Ne.symm hne), hvu, if_pos hi] at h
+    simp only [Bool.false_eq_true, if_false] at h
+    split at h
+    · rename_i hs; exact of_decide_eq_true hs
+    · cases h
+
+theorem pairOK_apart {u v : Use} (h : PairOK u v) (hne : u.ident ≠ v.ident)
+    (hi : inside u v = false) (hi' : inside v u = false) : meets u.path v.path = false := by
+  rcases h with h | h
+  · exact apart_of_pairFault h hne hi hi'
+  · have := apart_of_pairFault h (Ne.symm hne) hi' hi
+    unfold meets at this ⊢
+    rw [Bool.or_comm]; exact this
+
+/-- All pairs of a summary pass, in some order. -/
+def AllOK (sum : Summary) : Prop := ∀ u ∈ sum, ∀ v ∈ sum, PairOK u v
+
+theorem identFault_pairwise_none : ∀ {sum : Summary}, identFault sum = none →
+    sum.Pairwise fun a b => pairFault a b = none
+  | [], _ => .nil
+  | u :: rest, hn => by
+    unfold identFault at hn
+    split at hn
+    · cases hn
+    · rename_i hf
+      exact .cons (fun v hv => List.findSome?_eq_none_iff.mp hf v hv) (identFault_pairwise_none hn)
+
+theorem allOK_of_identCheck {sum : Summary} (h : identCheck sum = .ok ()) : AllOK sum := by
+  have hn : identFault sum = none := by
+    unfold identCheck at h; split at h
+    · cases h
+    · assumption
+  have hp' := identFault_pairwise_none hn
+  intro u hu v hv
+  exact List.Pairwise.forall_of_forall_of_flip (R := PairOK) (fun a _ => .inl (pairFault_self a))
+    (hp'.imp .inl) (hp'.imp fun h => .inr h) hu hv
+
+/-- Containers of one use are nested: two delegations holding `u` are one use, or one holds
+the other. -/
+theorem nested_containers {u v w : Use} (hok : PairOK v w) (hv : inside u v = true)
+    (hw : inside u w = true) : v = w ∨ inside v w = true ∨ inside w v = true := by
+  rcases List.prefix_or_prefix_of_prefix (inside_prefix hv) (inside_prefix hw) with h | h
+  · by_cases hl : v.ident.length = w.ident.length
+    · exact .inl (pairOK_ident hok (h.eq_of_length hl))
+    · exact .inr (.inr (inside_iff.mpr ⟨inside_kind hv, Nat.lt_of_le_of_ne h.length_le hl, h⟩))
+  · by_cases hl : w.ident.length = v.ident.length
+    · exact .inl (pairOK_ident hok (h.eq_of_length hl).symm)
+    · exact .inr (.inl (inside_iff.mpr ⟨inside_kind hw, Nat.lt_of_le_of_ne h.length_le hl, h⟩))
+
+/-! ### Canonical uses (W5) -/
+
+/-- Repeated identical uses merged: each use once. -/
+def canon : Summary → Summary
+  | [] => []
+  | u :: r => if (canon r).contains u then canon r else u :: canon r
+
+theorem mem_canon {v : Use} : ∀ {l : Summary}, v ∈ canon l ↔ v ∈ l
+  | [] => by simp [canon]
+  | u :: r => by
+    unfold canon
+    split
+    · rename_i hc
+      rw [mem_canon, List.mem_cons]
+      constructor
+      · exact .inr
+      · rintro (rfl | h)
+        · exact mem_canon.mp (List.contains_iff_mem.mp hc)
+        · exact h
+    · rw [List.mem_cons, List.mem_cons, mem_canon]
+
+theorem nodup_canon : ∀ (l : Summary), (canon l).Nodup
+  | [] => by simp [canon]
+  | u :: r => by
+    unfold canon
+    split
+    · exact nodup_canon r
+    · rename_i hc
+      refine List.nodup_cons.mpr ⟨fun h => hc (List.contains_iff_mem.mpr h), nodup_canon r⟩
+
+theorem allOK_canon {l : Summary} (h : AllOK l) : AllOK (canon l) :=
+  fun u hu v hv => h u (mem_canon.mp hu) v (mem_canon.mp hv)
+
+
+/-! ### Who holds a use: the innermost delegation (W3) -/
+
+/-- The use of greatest identity length in a list, the last such when there are several. -/
+def innerOf : List Use → Option Use
+  | [] => none
+  | v :: r => match innerOf r with
+    | none => some v
+    | some w => if v.ident.length ≤ w.ident.length then some w else some v
+
+theorem innerOf_none : ∀ {l : List Use}, innerOf l = none → l = []
+  | [], _ => rfl
+  | _ :: r, h => by
+    unfold innerOf at h
+    split at h
+    · cases h
+    · split at h <;> cases h
+
+theorem innerOf_some : ∀ {l : List Use} {v : Use}, innerOf l = some v →
+    v ∈ l ∧ ∀ w ∈ l, w.ident.length ≤ v.ident.length
+  | [], _, h => by cases h
+  | x :: r, v, h => by
+    unfold innerOf at h
+    split at h
+    · rename_i hr
+      cases h
+      have : r = [] := innerOf_none hr
+      subst this
+      exact ⟨List.mem_singleton_self _, fun w hw => by rw [List.mem_singleton.mp hw]; exact Nat.le_refl _⟩
+    · rename_i w hr
+      obtain ⟨hw, hmax⟩ := innerOf_some hr
+      split at h
+      · rename_i hle
+        cases h
+        refine ⟨List.mem_cons_of_mem _ hw, fun w' hw' => ?_⟩
+        rcases List.mem_cons.mp hw' with rfl | hw'
+        · exact hle
+        · exact hmax w' hw'
+      · rename_i hle
+        cases h
+        refine ⟨List.mem_cons_self, fun w' hw' => ?_⟩
+        rcases List.mem_cons.mp hw' with rfl | hw'
+        · exact Nat.le_refl _
+        · exact Nat.le_trans (hmax w' hw') (Nat.le_of_lt (Nat.lt_of_not_le hle))
+
+/-- The innermost delegation of `sum` holding `u` (by identity), if any. -/
+def anchor (sum : Summary) (u : Use) : Option Use := innerOf (sum.filter (inside u ·))
+
+theorem anchor_some {sum : Summary} {u v : Use} (h : anchor sum u = some v) :
+    v ∈ sum ∧ inside u v = true ∧ ∀ w ∈ sum, inside u w = true → w.ident.length ≤ v.ident.length := by
+  obtain ⟨hv, hmax⟩ := innerOf_some h
+  rw [List.mem_filter] at hv
+  exact ⟨hv.1, hv.2, fun w hw hi => hmax w (List.mem_filter.mpr ⟨hw, hi⟩)⟩
+
+theorem anchor_none {sum : Summary} {u : Use} (h : anchor sum u = none) :
+    ∀ w ∈ sum, inside u w = false := by
+  have := innerOf_none h
+  intro w hw
+  cases hi : inside u w
+  · rfl
+  · have : w ∈ sum.filter (inside u ·) := List.mem_filter.mpr ⟨hw, hi⟩
+    rw [‹sum.filter _ = []›] at this; cases this
+
+/-- The region a use's holder received: its innermost delegation's path, or the caller's root. -/
+def anchorPath (sum : Summary) (u : Use) : List Nat :=
+  match anchor sum u with
+  | none => []
+  | some v => v.path
+
+/-- A use owns a region of its own unless it is at the very root its holder received (W3): then
+it is recorded as a use of that root by the holder's owner, and no second owner is created. -/
+def owns (sum : Summary) (u : Use) : Bool := u.path != anchorPath sum u
+
+theorem anchorPath_suffix {sum : Summary} (hok : AllOK sum) {u : Use} (hu : u ∈ sum) :
+    anchorPath sum u <:+ u.path := by
+  unfold anchorPath
+  split
+  · exact List.nil_suffix
+  · rename_i v hv
+    obtain ⟨hvm, hi, -⟩ := anchor_some hv
+    exact pairOK_nest (hok u hu v hvm) hi
+
+theorem owns_ne_nil {sum : Summary} (hok : AllOK sum) {u : Use} (hu : u ∈ sum)
+    (ho : owns sum u = true) : u.path ≠ [] := by
+  intro hn
+  have h := anchorPath_suffix hok hu
+  rw [hn] at h
+  have := List.eq_nil_of_suffix_nil h
+  unfold owns at ho
+  rw [hn, this] at ho
+  simp at ho
+
+/-- Position of a use in a list (its length when absent). -/
+def pos : List Use → Use → Nat
+  | [], _ => 0
+  | x :: r, a => if x = a then 0 else pos r a + 1
+
+theorem pos_inj : ∀ {l : List Use} {a b : Use}, a ∈ l → b ∈ l → pos l a = pos l b → a = b
+  | [], _, _, ha, _, _ => by cases ha
+  | x :: r, a, b, ha, hb, h => by
+    unfold pos at h
+    by_cases hxa : x = a
+    · by_cases hxb : x = b
+      · exact hxa.symm.trans hxb
+      · rw [if_pos hxa, if_neg hxb] at h; cases h
+    · by_cases hxb : x = b
+      · rw [if_neg hxa, if_pos hxb] at h; cases h
+      · rw [if_neg hxa, if_neg hxb] at h
+        have ha' : a ∈ r := (List.mem_cons.mp ha).resolve_left (Ne.symm hxa)
+        have hb' : b ∈ r := (List.mem_cons.mp hb).resolve_left (Ne.symm hxb)
+        exact pos_inj ha' hb' (Nat.succ.inj h)
+
+/-- `pOwner` with explicit fuel, structural so that the kernel evaluates it (`decide`). -/
+def pOwnerAux (sum : Summary) : Nat → Use → Nat
+  | 0, _ => 0
+  | k + 1, u =>
+    match anchor sum u with
+    | none => 0
+    | some v => if owns sum v then pos sum v + 1 else pOwnerAux sum k v
+
+/-- The owner of the region a use's holder received: the innermost delegation that owns a region
+of its own, or the caller (owner `0`). The holder's identity is strictly shorter, so the use's
+identity length is enough fuel (`pOwner_eq`). -/
+def pOwner (sum : Summary) (u : Use) : Nat := pOwnerAux sum u.ident.length u
+
+theorem anchor_len_zero {sum : Summary} {u : Use} (h : u.ident.length = 0) : anchor sum u = none := by
+  cases ha : anchor sum u with
+  | none => rfl
+  | some v => have := inside_len (anchor_some ha).2.1; omega
+
+theorem pOwnerAux_zero_len {sum : Summary} {u : Use} (h : u.ident.length = 0) :
+    ∀ k, pOwnerAux sum k u = 0
+  | 0 => rfl
+  | _ + 1 => by unfold pOwnerAux; rw [anchor_len_zero h]
+
+theorem pOwnerAux_fuel {sum : Summary} : ∀ (k k' : Nat) (u : Use), u.ident.length ≤ k →
+    u.ident.length ≤ k' → pOwnerAux sum k u = pOwnerAux sum k' u := by
+  intro k
+  induction k with
+  | zero =>
+    intro k' u hu _
+    have h0 : u.ident.length = 0 := by omega
+    rw [pOwnerAux_zero_len h0, pOwnerAux_zero_len h0]
+  | succ k ih =>
+    intro k' u hu hu'
+    cases k' with
+    | zero =>
+      have h0 : u.ident.length = 0 := by omega
+      rw [pOwnerAux_zero_len h0, pOwnerAux_zero_len h0]
+    | succ m =>
+      unfold pOwnerAux
+      split
+      · rfl
+      · rename_i v hv
+        have := inside_len (anchor_some hv).2.1
+        split
+        · rfl
+        · exact ih m v (by omega) (by omega)
+
+/-- **The unfolding of `pOwner`.** -/
+theorem pOwner_eq (sum : Summary) (u : Use) : pOwner sum u =
+    match anchor sum u with
+    | none => 0
+    | some v => if owns sum v then pos sum v + 1 else pOwner sum v := by
+  unfold pOwner
+  cases hL : u.ident.length with
+  | zero => rw [pOwnerAux_zero_len hL, anchor_len_zero hL]
+  | succ m =>
+    rw [pOwnerAux.eq_2]
+    split
+    · rfl
+    · rename_i v hv
+      have := inside_len (anchor_some hv).2.1
+      split
+      · rfl
+      · exact pOwnerAux_fuel m _ v (by omega) (Nat.le_refl _)
+
+/-- **The holder of a use**: either the caller, with no owning delegation holding the use, or the
+innermost owning delegation `v`, whose region is the one the holder received. -/
+def HolderSpec (sum : Summary) (u : Use) : Prop :=
+  (pOwner sum u = 0 ∧ anchorPath sum u = [] ∧ ∀ w ∈ sum, owns sum w = true → inside u w = false) ∨
+  (∃ v ∈ sum, owns sum v = true ∧ inside u v = true ∧ pOwner sum u = pos sum v + 1 ∧
+    v.path = anchorPath sum u ∧
+    ∀ w ∈ sum, owns sum w = true → inside u w = true → w = v ∨ inside v w = true)
+
+theorem holderSpec {sum : Summary} (hok : AllOK sum) : ∀ (n : Nat) (u : Use), u.ident.length ≤ n →
+    HolderSpec sum u := by
+  intro n
+  induction n with
+  | zero =>
+    intro u hu
+    left
+    have hnone : anchor sum u = none := by
+      cases h : anchor sum u with
+      | none => rfl
+      | some v => have := inside_len (anchor_some h).2.1; omega
+    refine ⟨?_, ?_, fun w _ _ => anchor_none hnone w ‹_›⟩
+    · rw [pOwner_eq, hnone]
+    · unfold anchorPath; rw [hnone]
+  | succ n ih =>
+    intro u hu
+    cases ha : anchor sum u with
+    | none =>
+      left
+      refine ⟨?_, ?_, fun w hw _ => anchor_none ha w hw⟩
+      · rw [pOwner_eq, ha]
+      · unfold anchorPath; rw [ha]
+    | some v =>
+      obtain ⟨hvm, hiv, hmax⟩ := anchor_some ha
+      have hpo : pOwner sum u = if owns sum v then pos sum v + 1 else pOwner sum v := by
+        rw [pOwner_eq, ha]
+      have hap : anchorPath sum u = v.path := by unfold anchorPath; rw [ha]
+      -- a container of `u` other than `v` is outside `v` (by maximality)
+      have notOut : ∀ w ∈ sum, inside w v = true → inside u w = true → False := by
+        intro w hw hwv huw
+        have := hmax w hw huw; have := inside_len hwv; omega
+      by_cases hov : owns sum v = true
+      · right
+        refine ⟨v, hvm, hov, hiv, by rw [hpo, if_pos hov], hap.symm, fun w hw _ huw => ?_⟩
+        rcases nested_containers (hok v hvm w hw) hiv huw with h | h | h
+        · exact .inl h.symm
+        · exact .inr h
+        · exact (notOut w hw h huw).elim
+      · have hpo' : pOwner sum u = pOwner sum v := by rw [hpo, if_neg hov]
+        have hvp : v.path = anchorPath sum v := by
+          unfold owns at hov; simpa using hov
+        have hlen : v.ident.length ≤ n := by have := inside_len hiv; omega
+        rcases ih v hlen with ⟨h0, hp0, hno⟩ | ⟨v', hv'm, hov', hiv', hpo'', hp', hinn⟩
+        · left
+          refine ⟨hpo'.trans h0, hap.trans (hvp.trans hp0), fun w hw how => ?_⟩
+          cases huw : inside u w
+          · rfl
+          · exfalso
+            rcases nested_containers (hok v hvm w hw) hiv huw with h | h | h
+            · subst h; exact hov how
+            · rw [hno w hw how] at h; cases h
+            · exact notOut w hw h huw
+        · right
+          refine ⟨v', hv'm, hov', inside_trans hiv hiv', hpo'.trans hpo'',
+            hp'.trans (hvp.symm.trans hap.symm), fun w hw how huw => ?_⟩
+          rcases nested_containers (hok v hvm w hw) hiv huw with h | h | h
+          · subst h; exact (hov how).elim
+          · exact hinn w hw how h
+          · exact (notOut w hw h huw).elim
+
+theorem holderSpec' {sum : Summary} (hok : AllOK sum) (u : Use) : HolderSpec sum u :=
+  holderSpec hok _ u (Nat.le_refl _)
+
+/-! ### The table of an instantiated summary (W3) -/
+
+/-- The caller's entry: it owns the whole supply `s`. -/
+def callerEntry (s : List Nat) : Entry := { owner := 0, suffix := s, site := .branch }
+
+/-- The entry of a use that owns a region of its own. -/
+def ownEntry (sum : Summary) (s : List Nat) (v : Use) : Entry :=
+  { owner := pos sum v + 1, suffix := v.path ++ s, site := .branch, parent := some (pOwner sum v) }
+
+/-- **The table (W3)**: the caller, and one owner per use that owns a region of its own; a use at
+the very root its holder received is not an owner (it is in `rootUses`). -/
+def ownTable (sum : Summary) (s : List Nat) : List Entry :=
+  callerEntry s :: (sum.filter (owns sum)).map (ownEntry sum s)
+
+/-- **The uses of a received root (W3)**: each use at the very root its holder received, with
+the owner of that root. -/
+def rootUses (sum : Summary) : List (Nat × Use) :=
+  (sum.filter fun v => !owns sum v).map fun v => (pOwner sum v, v)
+
+theorem mem_ownTable {sum : Summary} {s : List Nat} {e : Entry} :
+    e ∈ ownTable sum s ↔ e = callerEntry s ∨ ∃ v ∈ sum, owns sum v = true ∧ e = ownEntry sum s v := by
+  unfold ownTable
+  simp only [List.mem_cons, List.mem_map, List.mem_filter]
+  constructor
+  · rintro (h | ⟨v, ⟨hv, ho⟩, rfl⟩)
+    · exact .inl h
+    · exact .inr ⟨v, hv, ho, rfl⟩
+  · rintro (h | ⟨v, hv, ho, rfl⟩)
+    · exact .inl h
+    · exact .inr ⟨v, ⟨hv, ho⟩, rfl⟩
+
+theorem suffix_append_cancel {p q s : List Nat} : p ++ s <:+ q ++ s ↔ p <:+ q := by
+  constructor
+  · rintro ⟨t, ht⟩
+    exact ⟨t, List.append_cancel_right (by rw [List.append_assoc]; exact ht)⟩
+  · rintro ⟨t, rfl⟩
+    exact ⟨t, by rw [List.append_assoc]⟩
+
+theorem suffix_lt {a b : List Nat} (h : a <:+ b) (hne : a ≠ b) : a.length < b.length :=
+  Nat.lt_of_le_of_ne h.length_le fun he => hne (h.eq_of_length he)
+
+theorem owner_unique {sum : Summary} {s : List Nat} {e e' : Entry}
+    (he : e ∈ ownTable sum s) (he' : e' ∈ ownTable sum s) (ho : e.owner = e'.owner) : e = e' := by
+  rcases mem_ownTable.mp he with rfl | ⟨v, hv, -, rfl⟩ <;>
+    rcases mem_ownTable.mp he' with rfl | ⟨w, hw, -, rfl⟩
+  · rfl
+  · change 0 = pos sum w + 1 at ho; omega
+  · change pos sum v + 1 = 0 at ho; omega
+  · change pos sum v + 1 = pos sum w + 1 at ho
+    have : v = w := pos_inj hv hw (Nat.succ.inj ho)
+    rw [this]
+
+/-- The parent of an owning use's entry: present, distinct, and its region strictly contains the
+entry's. -/
+theorem parent_facts {sum : Summary} (hok : AllOK sum) {s : List Nat} {v : Use}
+    (hv : v ∈ sum) (ho : owns sum v = true) :
+    (∃ e' ∈ ownTable sum s, e'.owner = pOwner sum v) ∧ pOwner sum v ≠ pos sum v + 1 ∧
+    ∀ e' ∈ ownTable sum s, e'.owner = pOwner sum v →
+      e'.suffix <:+ v.path ++ s ∧ e'.suffix.length < (v.path ++ s).length := by
+  have hne : v.path ≠ anchorPath sum v := by unfold owns at ho; simpa using ho
+  rcases holderSpec' hok v with ⟨h0, hp0, -⟩ | ⟨v', hv'm, hov', hiv', hpo, hp', -⟩
+  · refine ⟨⟨callerEntry s, mem_ownTable.mpr (.inl rfl), h0.symm⟩, by rw [h0]; omega, ?_⟩
+    intro e' he' ho'
+    rw [h0] at ho'
+    have : e' = callerEntry s := owner_unique he' (mem_ownTable.mpr (.inl rfl)) ho'
+    subst this
+    have hnil : v.path ≠ [] := owns_ne_nil hok hv ho
+    refine ⟨List.suffix_append _ _, ?_⟩
+    simp only [callerEntry, List.length_append]
+    have : v.path.length ≠ 0 := fun h => hnil (List.eq_nil_of_length_eq_zero h)
+    omega
+  · refine ⟨⟨ownEntry sum s v', mem_ownTable.mpr (.inr ⟨v', hv'm, hov', rfl⟩), hpo.symm⟩, ?_, ?_⟩
+    · rw [hpo]; intro h
+      have := pos_inj hv'm hv (Nat.succ.inj h)
+      subst this; rw [inside_irrefl] at hiv'; cases hiv'
+    · intro e' he' ho'
+      rw [hpo] at ho'
+      have : e' = ownEntry sum s v' :=
+        owner_unique he' (mem_ownTable.mpr (.inr ⟨v', hv'm, hov', rfl⟩)) ho'
+      subst this
+      have hsuf : v'.path <:+ v.path := pairOK_nest (hok v hv v' hv'm) hiv'
+      refine ⟨suffix_append_cancel.mpr hsuf, ?_⟩
+      simp only [ownEntry, List.length_append]
+      have := suffix_lt hsuf (by rw [hp']; exact Ne.symm hne)
+      omega
+
+/-- Following parent links strictly shrinks the region: a chain from `e` reaching owner `o`
+reaches an entry of owner `o` with a strictly shorter region. -/
+theorem chain_shrinks {es : List Entry}
+    (hs : ∀ e ∈ es, ∀ p, e.parent = some p → (∃ e' ∈ es, e'.owner = p) ∧
+      ∀ e' ∈ es, e'.owner = p → e'.suffix.length < e.suffix.length) {o : Nat} :
+    ∀ (k : Nat) (e : Entry), e ∈ es → parentChainHits es o k e = true →
+      ∃ e' ∈ es, e'.owner = o ∧ e'.suffix.length < e.suffix.length
+  | 0, _, _, h => by cases h
+  | k + 1, e, he, h => by
+    unfold parentChainHits at h
+    split at h
+    · cases h
+    · rename_i p hp
+      obtain ⟨⟨e₀, he₀, ho₀⟩, hlt⟩ := hs e he p hp
+      simp only [Bool.or_eq_true, beq_iff_eq] at h
+      rcases h with h | h
+      · subst h; exact ⟨e₀, he₀, ho₀, hlt e₀ he₀ ho₀⟩
+      · split at h
+        · rename_i e' hf
+          have he' := List.mem_of_find?_eq_some hf
+          have ho' : e'.owner = p := by simpa using List.find?_some hf
+          obtain ⟨e'', he'', ho'', hl''⟩ := chain_shrinks hs k e' he' h
+          exact ⟨e'', he'', ho'', Nat.lt_trans hl'' (hlt e' he' ho')⟩
+        · cases h
+
+theorem nodup_map_of_inj {α β : Type} {f : α → β} : ∀ {l : List α}, l.Nodup →
+    (∀ a ∈ l, ∀ b ∈ l, f a = f b → a = b) → (l.map f).Nodup
+  | [], _, _ => List.nodup_nil
+  | x :: r, hn, hi => by
+    rw [List.map_cons, List.nodup_cons]
+    have ⟨hx, hr⟩ := List.nodup_cons.mp hn
+    refine ⟨fun hm => ?_, nodup_map_of_inj hr fun a ha b hb => hi a (.tail _ ha) b (.tail _ hb)⟩
+    obtain ⟨y, hy, he⟩ := List.mem_map.mp hm
+    exact hx (hi y (.tail _ hy) x List.mem_cons_self he ▸ hy)
+
+theorem owners_nodup {sum : Summary} (hn : sum.Nodup) (s : List Nat) :
+    ((ownTable sum s).map (·.owner)).Nodup := by
+  unfold ownTable
+  rw [List.map_cons, List.nodup_cons, List.map_map]
+  refine ⟨fun h => ?_, nodup_map_of_inj (hn.sublist List.filter_sublist) fun a ha b hb he => ?_⟩
+  · obtain ⟨v, -, hv⟩ := List.mem_map.mp h
+    change pos sum v + 1 = 0 at hv; omega
+  · change pos sum a + 1 = pos sum b + 1 at he
+    exact pos_inj (List.mem_filter.mp ha).1 (List.mem_filter.mp hb).1 (Nat.succ.inj he)
+
+theorem parentFault_ownTable {sum : Summary} (hok : AllOK sum) (s : List Nat) :
+    parentFault (ownTable sum s) = none := by
+  have hs : ∀ e ∈ ownTable sum s, ∀ p, e.parent = some p →
+      (∃ e' ∈ ownTable sum s, e'.owner = p) ∧
+      ∀ e' ∈ ownTable sum s, e'.owner = p → e'.suffix.length < e.suffix.length := by
+    intro e he p hp
+    rcases mem_ownTable.mp he with rfl | ⟨v, hv, ho, rfl⟩
+    · cases hp
+    · simp only [ownEntry, Option.some.injEq] at hp
+      subst hp
+      obtain ⟨h1, -, h3⟩ := parent_facts (s := s) hok hv ho
+      exact ⟨h1, fun e' he' ho' => (h3 e' he' ho').2⟩
+  unfold parentFault
+  rw [List.head?_eq_none_iff, List.filterMap_eq_nil_iff]
+  intro e he
+  rcases mem_ownTable.mp he with rfl | ⟨v, hv, ho, rfl⟩
+  · rfl
+  · obtain ⟨⟨e₀, he₀, ho₀⟩, hne, h3⟩ := parent_facts (s := s) hok hv ho
+    have hany : (ownTable sum s).any (·.owner == pOwner sum v) = true :=
+      List.any_eq_true.mpr ⟨e₀, he₀, by simpa using ho₀⟩
+    have hchain : parentChainHits (ownTable sum s) (ownEntry sum s v).owner
+        (ownTable sum s).length (ownEntry sum s v) = false := by
+      cases hc : parentChainHits (ownTable sum s) (ownEntry sum s v).owner
+          (ownTable sum s).length (ownEntry sum s v)
+      · rfl
+      · obtain ⟨e', he', ho', hl⟩ := chain_shrinks hs _ _ he hc
+        have := owner_unique he' he ho'
+        subst this; exact absurd hl (Nat.lt_irrefl _)
+    have hstrict : strictlyContains (ownTable sum s) (pOwner sum v) (v.path ++ s) = true := by
+      unfold strictlyContains
+      rw [List.all_eq_true]
+      intro e' he'
+      by_cases ho' : e'.owner = pOwner sum v
+      · obtain ⟨h1, h2⟩ := h3 e' he' ho'
+        simp only [List.length_append] at h2
+        simp [h1, h2]
+      · simp [ho']
+    unfold parentFaultOf
+    simp only [ownEntry] at hchain ⊢
+    rw [hany]
+    simp only [Bool.not_true, Bool.false_eq_true, if_false]
+    rw [if_neg (by simpa using hne), hchain, hstrict]
+    simp
+
+theorem reaches_succ {es : List Entry} {o : Entry} : ∀ {k : Nat} {e : Entry},
+    reaches es o k e = true → reaches es o (k + 1) e = true
+  | 0, _, h => by cases h
+  | k + 1, e, h => by
+    unfold reaches at h ⊢
+    split at h
+    · cases h
+    · simp only [List.any_eq_true, Bool.and_eq_true, Bool.or_eq_true] at h ⊢
+      obtain ⟨e', he', ⟨ho, hs⟩, hr⟩ := h
+      exact ⟨e', he', ⟨ho, hs⟩, hr.imp_right reaches_succ⟩
+
+theorem reaches_mono {es : List Entry} {o e : Entry} {k : Nat} (h : reaches es o k e = true) :
+    ∀ {k'}, k ≤ k' → reaches es o k' e = true
+  | k', hk => by
+    induction k' with
+    | zero => have : k = 0 := by omega
+              subst this; exact h
+    | succ k' ih =>
+      rcases Nat.lt_or_eq_of_le hk with hk | hk
+      · exact reaches_succ (ih (by omega))
+      · rw [← hk]; exact h
+
+theorem filter_length_le {α : Type} {p q : α → Bool} : ∀ {l : List α},
+    (∀ x ∈ l, p x = true → q x = true) → (l.filter p).length ≤ (l.filter q).length
+  | [], _ => Nat.le_refl _
+  | x :: r, h => by
+    have ih := filter_length_le (l := r) fun y hy => h y (.tail _ hy)
+    simp only [List.filter_cons]
+    by_cases hp : p x = true
+    · rw [if_pos hp, if_pos (h x List.mem_cons_self hp)]; simp only [List.length_cons]; omega
+    · rw [if_neg hp]
+      split <;> (try simp only [List.length_cons]) <;> omega
+
+theorem filter_length_lt {α : Type} {p q : α → Bool} : ∀ {l : List α},
+    (∀ x ∈ l, p x = true → q x = true) → (∃ x ∈ l, q x = true ∧ p x = false) →
+      (l.filter p).length < (l.filter q).length
+  | [], _, ⟨_, hx, _⟩ => by cases hx
+  | x :: r, h, ⟨y, hy, hq, hp⟩ => by
+    have hle := filter_length_le (l := r) fun z hz => h z (.tail _ hz)
+    simp only [List.filter_cons]
+    rcases List.mem_cons.mp hy with rfl | hy
+    · rw [if_neg (by simp [hp]), if_pos hq]; simp only [List.length_cons]; omega
+    · have ih := filter_length_lt (l := r) (fun z hz => h z (.tail _ hz)) ⟨y, hy, hq, hp⟩
+      by_cases hpx : p x = true
+      · rw [if_pos hpx, if_pos (h x List.mem_cons_self hpx)]; simp only [List.length_cons]; omega
+      · rw [if_neg hpx]
+        split <;> (try simp only [List.length_cons]) <;> omega
+
+/-- The owning delegations holding `u`. -/
+def holders (sum : Summary) (u : Use) : Nat := (sum.filter fun w => owns sum w && inside u w).length
+
+/-- **The chain to the caller (W3).** From an owning use's entry, parent links reach the caller
+and every owning delegation holding the use. -/
+theorem reaches_holder {sum : Summary} (hok : AllOK sum) (s : List Nat) :
+    ∀ (n : Nat) (u : Use), u ∈ sum → owns sum u = true → holders sum u ≤ n →
+      ∀ outer, (outer = callerEntry s ∨
+        ∃ w ∈ sum, owns sum w = true ∧ inside u w = true ∧ outer = ownEntry sum s w) →
+      reaches (ownTable sum s) outer (n + 1) (ownEntry sum s u) = true := by
+  intro n
+  induction n with
+  | zero =>
+    intro u hu hou hn outer hout
+    rcases holderSpec' hok u with ⟨h0, -, hno⟩ | ⟨v', hv'm, hov', hiv', -, -, -⟩
+    · have hc : outer = callerEntry s := by
+        rcases hout with h | ⟨w, hw, how, hiw, -⟩
+        · exact h
+        · rw [hno w hw how] at hiw; cases hiw
+      subst hc
+      unfold reaches
+      simp only [ownEntry, List.any_eq_true, Bool.and_eq_true, Bool.or_eq_true, beq_iff_eq,
+        decide_eq_true_eq]
+      exact ⟨callerEntry s, mem_ownTable.mpr (.inl rfl), ⟨h0.symm, List.suffix_append _ _⟩,
+        .inl rfl⟩
+    · exfalso
+      have : 0 < holders sum u := by
+        unfold holders
+        exact List.length_pos_of_mem (List.mem_filter.mpr ⟨hv'm, by simp [hov', hiv']⟩)
+      omega
+  | succ n ih =>
+    intro u hu hou hn outer hout
+    unfold reaches
+    simp only [ownEntry, List.any_eq_true, Bool.and_eq_true, Bool.or_eq_true, beq_iff_eq,
+      decide_eq_true_eq]
+    rcases holderSpec' hok u with ⟨h0, -, hno⟩ | ⟨v', hv'm, hov', hiv', hpo, -, hinn⟩
+    · have hc : outer = callerEntry s := by
+        rcases hout with h | ⟨w, hw, how, hiw, -⟩
+        · exact h
+        · rw [hno w hw how] at hiw; cases hiw
+      subst hc
+      exact ⟨callerEntry s, mem_ownTable.mpr (.inl rfl), ⟨h0.symm, List.suffix_append _ _⟩,
+        .inl rfl⟩
+    · refine ⟨ownEntry sum s v', mem_ownTable.mpr (.inr ⟨v', hv'm, hov', rfl⟩),
+        ⟨hpo.symm, suffix_append_cancel.mpr (pairOK_nest (hok u hu v' hv'm) hiv')⟩, ?_⟩
+      by_cases heq : ownEntry sum s v' = outer
+      · exact .inl heq
+      · right
+        have hlt : holders sum v' < holders sum u := by
+          unfold holders
+          refine filter_length_lt (fun x _ hx => ?_) ⟨v', hv'm, by simp [hov', hiv'], ?_⟩
+          · simp only [Bool.and_eq_true] at hx ⊢
+            exact ⟨hx.1, inside_trans hiv' hx.2⟩
+          · simp [inside_irrefl]
+        refine ih v' hv'm hov' (by omega) outer ?_
+        rcases hout with h | ⟨w, hw, how, hiw, rfl⟩
+        · exact .inl h
+        · rcases hinn w hw how hiw with rfl | h
+          · exact absurd rfl heq
+          · exact .inr ⟨w, hw, how, h, rfl⟩
+
+theorem holders_lt {sum : Summary} (s : List Nat) (u : Use) :
+    holders sum u + 1 ≤ (ownTable sum s).length := by
+  unfold holders ownTable
+  simp only [List.length_cons, List.length_map]
+  have := filter_length_le (l := sum) (p := fun w => owns sum w && inside u w) (q := owns sum)
+    fun x _ hx => by simp only [Bool.and_eq_true] at hx; exact hx.1
+  omega
+
+/-- An owning delegation holding an owning use has a strictly shorter region. -/
+theorem holder_strict {sum : Summary} (hok : AllOK sum) {u w : Use} (hu : u ∈ sum) (hw : w ∈ sum)
+    (hou : owns sum u = true) (hiw : inside u w = true) : w.path <:+ u.path ∧ w.path ≠ u.path := by
+  refine ⟨pairOK_nest (hok u hu w hw) hiw, fun heq => ?_⟩
+  have hne : u.path ≠ anchorPath sum u := by unfold owns at hou; simpa using hou
+  cases ha : anchor sum u with
+  | none => rw [anchor_none ha w hw] at hiw; cases hiw
+  | some v =>
+    obtain ⟨hvm, hiv, hmax⟩ := anchor_some ha
+    have hap : anchorPath sum u = v.path := by unfold anchorPath; rw [ha]
+    rcases nested_containers (hok v hvm w hw) hiv hiw with h | h | h
+    · subst h; exact hne (hap.trans heq).symm
+    · -- w holds v holds u: w.path <:+ v.path <:+ u.path = w.path
+      have h1 : w.path <:+ v.path := pairOK_nest (hok v hvm w hw) h
+      have h2 : v.path <:+ u.path := pairOK_nest (hok u hu v hvm) hiv
+      have : v.path = u.path := h2.eq_of_length (Nat.le_antisymm h2.length_le
+        (by rw [← heq]; exact h1.length_le))
+      exact hne (hap.trans this).symm
+    · have := hmax w hw hiw; have := inside_len h; omega
+
+theorem delegated_holder {sum : Summary} (hok : AllOK sum) (s : List Nat) {u : Use} (hu : u ∈ sum)
+    (hou : owns sum u = true) {outer : Entry}
+    (hout : outer = callerEntry s ∨
+      ∃ w ∈ sum, owns sum w = true ∧ inside u w = true ∧ outer = ownEntry sum s w) :
+    Delegated (ownTable sum s) outer (ownEntry sum s u) = true := by
+  unfold Delegated
+  simp only [Bool.and_eq_true, decide_eq_true_eq]
+  refine ⟨?_, reaches_mono (reaches_holder hok s _ u hu hou (Nat.le_refl _) outer hout)
+    (holders_lt s u)⟩
+  rcases hout with rfl | ⟨w, hw, how, hiw, rfl⟩
+  · have hnil := owns_ne_nil hok hu hou
+    refine ⟨List.suffix_append _ _, ?_⟩
+    simp only [callerEntry, ownEntry, List.length_append]
+    have : u.path.length ≠ 0 := fun h => hnil (List.eq_nil_of_length_eq_zero h)
+    omega
+  · obtain ⟨h1, h2⟩ := holder_strict hok hu hw hou hiw
+    refine ⟨suffix_append_cancel.mpr h1, ?_⟩
+    simp only [ownEntry, List.length_append]
+    have := suffix_lt h1 h2
+    omega
+
+theorem compatible_ownTable {sum : Summary} (hok : AllOK sum) (s : List Nat) {a b : Entry}
+    (ha : a ∈ ownTable sum s) (hb : b ∈ ownTable sum s) (hab : a ≠ b) :
+    compatible (ownTable sum s) a b = true := by
+  unfold compatible
+  simp only [Bool.or_eq_true]
+  rcases mem_ownTable.mp ha with rfl | ⟨u, hu, hou, rfl⟩ <;>
+    rcases mem_ownTable.mp hb with rfl | ⟨w, hw, how, rfl⟩
+  · exact absurd rfl hab
+  · exact .inl (.inr (delegated_holder hok s hw how (.inl rfl)))
+  · exact .inr (delegated_holder hok s hu hou (.inl rfl))
+  · have huw : u ≠ w := fun h => hab (h ▸ rfl)
+    have hid : u.ident ≠ w.ident := fun h => huw (pairOK_ident (hok u hu w hw) h)
+    cases hi : inside u w
+    · cases hi' : inside w u
+      · left; left
+        have hm := pairOK_apart (hok u hu w hw) hid hi hi'
+        unfold meets at hm
+        simp only [Bool.or_eq_false_iff, decide_eq_false_iff_not] at hm
+        simp only [ownEntry, Bool.not_eq_true', Bool.or_eq_false_iff, decide_eq_false_iff_not,
+          suffix_append_cancel]
+        exact hm
+      · exact .inl (.inr (delegated_holder hok s hw how (.inr ⟨u, hu, hou, hi', rfl⟩)))
+    · exact .inr (delegated_holder hok s hu hou (.inr ⟨w, hw, how, hi, rfl⟩))
+
+theorem firstClash_of_compatible {es : List Entry} (hn : es.Nodup)
+    (hc : ∀ a ∈ es, ∀ b ∈ es, a ≠ b → compatible es a b = true) : firstClash es = none := by
+  have : ∀ l : List Entry, l.Nodup → (∀ x ∈ l, x ∈ es) → firstClashAux es l = none := by
+    intro l
+    induction l with
+    | nil => intro _ _; rfl
+    | cons e rest ih =>
+      intro hnl hsub
+      unfold firstClashAux
+      have ⟨he, hr⟩ := List.nodup_cons.mp hnl
+      rw [List.find?_eq_none.mpr fun x hx => by
+        have hne : e ≠ x := fun h => he (h ▸ hx)
+        simp [hc e (hsub e List.mem_cons_self) x (hsub x (.tail _ hx)) hne]]
+      exact ih hr fun x hx => hsub x (.tail _ hx)
+  exact this es hn fun _ h => h
+
+theorem nodup_of_map {α β : Type} {f : α → β} : ∀ {l : List α}, (l.map f).Nodup → l.Nodup
+  | [], _ => List.nodup_nil
+  | x :: r, h => by
+    rw [List.map_cons, List.nodup_cons] at h
+    exact List.nodup_cons.mpr ⟨fun hx => h.1 (List.mem_map_of_mem hx), nodup_of_map h.2⟩
+
+/-- **The table of a canonical summary that passes the identity check is well formed (W3, W4).**
+Unique owners, sound parent links, and no two owners claiming one site undelegated. -/
+theorem ownTable_check {sum : Summary} (hok : AllOK sum) (hn : sum.Nodup) (s : List Nat) :
+    check (ownTable sum s) = .ok () := by
+  unfold check
+  rw [if_pos (owners_nodup hn s), parentFault_ownTable hok s]
+  simp only
+  rw [firstClash_of_compatible (nodup_of_map (owners_nodup hn s))
+    fun a ha b hb hab => compatible_ownTable hok s ha hb hab]
+
+/-- The canonical table of an instantiated summary. -/
+def instTableOf (flat : Summary) (s : List Nat) : List Entry := ownTable (canon flat) s
+
+/-- **E1 (W4).** A successful instantiation, with identities checked, yields a table that passes
+`check`, at every supply: merged repeated uses (W5), one owner per region, a use at the very root
+its holder received recorded as a use of that root (W3). -/
+theorem instantiate_check {env : SumEnv} {sum flat : Summary} (h : instantiate env sum = .ok flat)
+    (s : List Nat) : check (instTableOf flat s) = .ok () :=
+  ownTable_check (allOK_canon (allOK_of_identCheck (instantiate_identCheck h))) (nodup_canon _) s
+
+theorem rootsOf_ownTable (sum : Summary) (s : List Nat) : rootsOf (ownTable sum s) = [s] := by
+  unfold rootsOf ownTable
+  rw [List.filter_cons, filter_parent_map _ _ (fun _ => rfl)]
+  rfl
+
+/-- **I4, with the table check (W1).** -/
+theorem instantiate_table {env : SumEnv} {sum flat : Summary} (h : instantiate env sum = .ok flat)
+    (s : List Nat) : check (instTableOf flat s) = .ok () ∧ rootCheck [s] (instTableOf flat s) = .ok () ∧
+      identCheck flat = .ok () :=
+  ⟨instantiate_check h s, by unfold instTableOf; rw [← rootsOf_ownTable _ s]; exact rootCheck_self _,
+    instantiate_identCheck h⟩
+
+
+/-- **W1, the consumer of an instantiated table**: instantiate, merge repeated uses (W5), build
+the table (W3), and run `check` on it before it is returned. By E1 the check never fails here;
+it stays, so that no consumer ever takes a table on trust. -/
+def instTable (env : SumEnv) (sum : Summary) (s : List Nat) : Except String (List Entry) := do
+  let flat ← instantiate env sum
+  let es := instTableOf flat s
+  check es
+  return es
+
+/-- A table `instTable` returns passes the table check and the root check. -/
+theorem instTable_ok {env : SumEnv} {sum : Summary} {s : List Nat} {es : List Entry}
+    (h : instTable env sum s = .ok es) : check es = .ok () ∧ rootCheck [s] es = .ok () := by
+  unfold instTable at h
+  simp only [bind, Except.bind] at h
+  split at h
+  · cases h
+  · rename_i flat hf
+    split at h
+    · cases h
+    · cases h
+      exact ⟨(instantiate_table hf s).1, (instantiate_table hf s).2.1⟩
+
+/-- **E1 for the consumer**: whenever instantiation succeeds, `instTable` returns its table. -/
+theorem instTable_of_instantiate {env : SumEnv} {sum flat : Summary}
+    (h : instantiate env sum = .ok flat) (s : List Nat) :
+    instTable env sum s = .ok (instTableOf flat s) := by
+  unfold instTable
+  simp only [bind, Except.bind, h, instantiate_check h s]
+  rfl
+
+/-- **W2, the shape by name**: the first use at the very root its holder received (a callee that
+allocates, or delegates, at the root delegated to it; or the caller's whole supply). V13's
+`flatTable` gives such a use a second owner of one region, and its table fails `check`; step V15
+records it as a use of that root by the holder's owner (`rootUses`), so the table no longer
+refuses it. The name stays, for a consumer that wants the stricter shape. -/
+def descentFault (sum : Summary) : Option String :=
+  match sum.find? (fun u => !owns sum u) with
+  | none => none
+  | some u =>
+    match anchor sum u with
+    | some v => some s!"identity {u.ident} uses the region {u.path} delegated to identity \
+        {v.ident} at its very root"
+    | none => some s!"identity {u.ident} uses the caller's whole supply, at its root"
+
+/-! ### A summary tied to its closure (step V15.4, W6, E2) -/
+
+/-- The `resolved` tag: only an instantiation produces it. -/
+def isResolved (u : Use) : Bool :=
+  match u.kind with
+  | .delegate (.resolved _) => true
+  | _ => false
+
+/-- A summary as written: no `resolved` tag. -/
+def isRaw (sum : Summary) : Bool := sum.all fun u => !isResolved u
+
+/-- The plain environment a list of named summaries and closures gives `instantiate`. -/
+def envOf (fns : List (String × Summary)) (params : List (String × (List Nat × Summary))) : SumEnv :=
+  fns.map (fun (f, s) => (.fn f, s)) ++
+    params.map fun (k, (cap, body)) => (.param k, body.map fun v => { v with path := v.path ++ cap })
+
+/-- **Validated summaries (W6).** A summary as written, or the result of an instantiation of a
+summary as written, under validated named summaries and closures whose bodies are validated. A
+`resolved` tag enters a validated summary only through `instantiate`. -/
+inductive Valid : Summary → Prop
+  | raw {sum : Summary} : isRaw sum = true → Valid sum
+  | inst {fns : List (String × Summary)} {params : List (String × (List Nat × Summary))}
+      {raw out : Summary} : isRaw raw = true → (∀ e ∈ fns, Valid e.2) →
+      (∀ e ∈ params, Valid e.2.2) → instantiate (envOf fns params) raw = .ok out → Valid out
+
+/-- A validated summary: the proof travels with it, so a list cannot pass for one. -/
+abbrev VSum := { sum : Summary // Valid sum }
+
+/-- A closure handed to a higher-order parameter: the sub-supply it captures, in the caller's
+coordinates, and its body's validated summary, relative to that capture. -/
+structure Closure where
+  capture : List Nat
+  body : VSum
+
+/-- What a closure contributes, in the caller's coordinates: its body under its capture. -/
+def Closure.summary (c : Closure) : Summary :=
+  c.body.val.map fun v => { v with path := v.path ++ c.capture }
+
+/-- **Bindings (W6)**: each named callee to a validated summary, each higher-order parameter to
+the closure it receives. -/
+structure Bindings where
+  fns : List (String × VSum)
+  params : List (String × Closure)
+
+def Bindings.env (b : Bindings) : SumEnv :=
+  envOf (b.fns.map fun (f, s) => (f, s.val)) (b.params.map fun (k, c) => (k, (c.capture, c.body.val)))
+
+/-- **The validated instantiation (W6)**: each callee bound once; the summary as written (a raw
+`resolved` tag is refused, T3); closures' summaries computed from the closures, not looked up as
+data; then V13's instantiation. -/
+def instantiateV (b : Bindings) (sum : Summary) : Except String Summary := do
+  unless (b.fns.map (·.1)).Nodup do throw "a named callee is bound twice"
+  unless (b.params.map (·.1)).Nodup do throw "a higher-order parameter is bound twice"
+  if let some u := sum.find? isResolved then
+    throw s!"identity {u.ident} carries a `resolved` tag that no validated instantiation produced"
+  instantiate b.env sum
+
+theorem instantiateV_ok {b : Bindings} {sum out : Summary} (h : instantiateV b sum = .ok out) :
+    (b.fns.map (·.1)).Nodup ∧ (b.params.map (·.1)).Nodup ∧ isRaw sum = true ∧
+      instantiate b.env sum = .ok out := by
+  unfold instantiateV at h
+  simp only [bind, Except.bind, pure, Except.pure] at h
+  by_cases h1 : (b.fns.map (·.1)).Nodup
+  · by_cases h2 : (b.params.map (·.1)).Nodup
+    · simp only [h1, h2, ↓reduceIte] at h
+      split at h
+      · cases h
+      · rename_i hf
+        refine ⟨h1, h2, ?_, h⟩
+        unfold isRaw
+        rw [List.all_eq_true]
+        intro u hu
+        have hfe : sum.find? isResolved = none := by
+          cases hx : sum.find? isResolved with
+          | none => rfl
+          | some w => exact (hf w hx).elim
+        have := List.find?_eq_none.mp hfe u hu
+        simpa using this
+    · simp [h1, h2] at h
+  · simp [h1] at h
+
+/-- **W6: the result is validated.** -/
+theorem instantiateV_valid {b : Bindings} {sum out : Summary} (h : instantiateV b sum = .ok out) :
+    Valid out := by
+  obtain ⟨-, -, hraw, hi⟩ := instantiateV_ok h
+  have hi' : instantiate (envOf (b.fns.map fun (f, s) => (f, s.val))
+      (b.params.map fun (k, c) => (k, (c.capture, c.body.val)))) sum = .ok out := hi
+  refine Valid.inst hraw ?_ ?_ hi'
+  · intro e he
+    obtain ⟨⟨f, s⟩, -, rfl⟩ := List.mem_map.mp he
+    exact s.property
+  · intro e he
+    obtain ⟨⟨k, c⟩, -, rfl⟩ := List.mem_map.mp he
+    exact c.body.property
+
+theorem mapM_mem {α β : Type} {f : α → Except String β} : ∀ {l : List α} {out : List β},
+    l.mapM f = .ok out → ∀ a ∈ l, ∃ b ∈ out, f a = .ok b
+  | [], _, _, a, ha => by cases ha
+  | x :: r, out, h, a, ha => by
+    rw [List.mapM_cons] at h
+    simp only [bind, Except.bind, pure, Except.pure] at h
+    split at h
+    · cases h
+    · rename_i bx hx
+      split at h
+      · cases h
+      · rename_i br hr
+        cases h
+        rcases List.mem_cons.mp ha with rfl | ha
+        · exact ⟨bx, List.mem_cons_self, hx⟩
+        · obtain ⟨b', hb', hf⟩ := mapM_mem hr a ha
+          exact ⟨b', List.mem_cons_of_mem _ hb', hf⟩
+
+/-- Every entry of the instantiated parts is in the instantiation. -/
+theorem instantiate_parts {env : SumEnv} {sum flat : Summary} (h : instantiate env sum = .ok flat) :
+    ∀ u ∈ sum, ∃ part, instUse env u = .ok part ∧ ∀ v ∈ part, v ∈ flat := by
+  unfold instantiate at h
+  simp only [bind, Except.bind] at h
+  split at h
+  · cases h
+  · rename_i parts hp
+    split at h
+    · cases h
+    · cases h
+      intro u hu
+      obtain ⟨part, hpart, hf⟩ := mapM_mem hp u hu
+      exact ⟨part, hf, fun v hv => List.mem_flatten.mpr ⟨part, hpart, hv⟩⟩
+
+theorem find_env_param {b : Bindings} {k : String} {c : Closure} (hn : (b.params.map (·.1)).Nodup)
+    (hc : (k, c) ∈ b.params) :
+    b.env.find? (·.1 == .param k) = some (.param k, c.summary) := by
+  unfold Bindings.env envOf
+  rw [List.find?_append]
+  have hnone : List.find? (fun x => x.1 == Callee.param k)
+      (List.map (fun x => (Callee.fn x.1, x.2)) (List.map (fun x => (x.1, x.2.val)) b.fns)) = none := by
+    rw [List.find?_eq_none]
+    intro x hx
+    obtain ⟨y, -, rfl⟩ := List.mem_map.mp hx
+    simp
+  rw [hnone, Option.none_or, List.map_map, List.find?_map]
+  -- the first parameter named `k` is `c`, since names are unique
+  have key : ∀ (l : List (String × Closure)), (l.map (·.1)).Nodup → (k, c) ∈ l →
+      List.find? ((fun x => x.1 == Callee.param k) ∘
+        ((fun x => (Callee.param x.1, x.2.2.map fun v => { v with path := v.path ++ x.2.1 })) ∘
+          fun x => (x.1, (x.2.capture, x.2.body.val)))) l = some (k, c) := by
+    intro l
+    induction l with
+    | nil => intro _ h; cases h
+    | cons y r ih =>
+      intro hn' hm
+      rw [List.map_cons, List.nodup_cons] at hn'
+      rw [List.find?_cons]
+      rcases List.mem_cons.mp hm with rfl | hm
+      · simp
+      · have hy : y.1 ≠ k := fun he => hn'.1 (he ▸ List.mem_map_of_mem (f := (·.1)) hm)
+        have : ((fun x => x.1 == Callee.param k) ∘
+            ((fun x => (Callee.param x.1, x.2.2.map fun v => { v with path := v.path ++ x.2.1 })) ∘
+              fun x => (x.1, (x.2.capture, x.2.body.val)))) y = false := by
+          simp [hy]
+        rw [this]
+        exact ih hn'.2 hm
+  rw [key b.params hn hc]
+  rfl
+
+/-- Unique names: two bindings of one name are one binding. -/
+theorem unique_binding {α : Type} {k : String} {a a' : α} : ∀ {l : List (String × α)},
+    (l.map (·.1)).Nodup → (k, a) ∈ l → (k, a') ∈ l → a = a'
+  | [], _, h, _ => by cases h
+  | y :: r, hn, hm, hm' => by
+    rw [List.map_cons, List.nodup_cons] at hn
+    rcases List.mem_cons.mp hm with h1 | h1 <;> rcases List.mem_cons.mp hm' with h2 | h2
+    · rw [← h1] at h2; simp only [Prod.mk.injEq, true_and] at h2; exact h2.symm
+    · exact (hn.1 (by rw [← h1]; exact List.mem_map.mpr ⟨_, h2, rfl⟩)).elim
+    · exact (hn.1 (by rw [← h2]; exact List.mem_map.mpr ⟨_, h1, rfl⟩)).elim
+    · exact unique_binding hn.2 h1 h2
+
+/-- **E2: a validated instantiation is sound for the closure it names.** Each higher-order
+parameter the summary delegates to has exactly one binding; the instantiation marks the delegation
+`resolved` and contains every entry of that closure's summary, under the delegation's identity,
+inside the region delegated to it. -/
+theorem instantiateV_sound {b : Bindings} {sum out : Summary} (h : instantiateV b sum = .ok out)
+    {u : Use} (hu : u ∈ sum) {k : String} (hk : u.kind = .delegate (.param k)) :
+    ∃ c, (k, c) ∈ b.params ∧ (∀ c', (k, c') ∈ b.params → c' = c) ∧
+      { u with kind := .delegate (.resolved k) } ∈ out ∧
+      ∀ v ∈ c.summary, { v with ident := u.ident ++ v.ident } ∈ out ∧ u.path <:+ v.path := by
+  obtain ⟨-, hn, -, hi⟩ := instantiateV_ok h
+  obtain ⟨part, hpart, hsub⟩ := instantiate_parts hi u hu
+  unfold instUse at hpart
+  rw [hk] at hpart
+  simp only at hpart
+  split at hpart
+  · cases hpart
+  · rename_i bnd cs hf
+    have hmem := List.mem_of_find?_eq_some hf
+    have hkey : bnd = Callee.param k := by simpa using List.find?_some hf
+    -- the binding found is one of the parameters
+    unfold Bindings.env envOf at hmem
+    rcases List.mem_append.mp hmem with hm | hm
+    · obtain ⟨x, -, hx⟩ := List.mem_map.mp hm
+      rw [← hx] at hmem
+      have := List.find?_some hf
+      rw [← hx] at this
+      simp at this
+    · obtain ⟨⟨k', cap, body⟩, hx, hbe⟩ := List.mem_map.mp hm
+      obtain ⟨⟨k'', c⟩, hc, hce⟩ := List.mem_map.mp hx
+      simp only [Prod.mk.injEq] at hce
+      obtain ⟨rfl, rfl, rfl⟩ := hce
+      simp only [Prod.mk.injEq] at hbe
+      obtain ⟨hb1, hb2⟩ := hbe
+      subst hb1 hb2
+      simp only [Callee.param.injEq] at hkey
+      subst hkey
+      have huniq : ∀ c', (k'', c') ∈ b.params → c' = c := fun c' hc' =>
+        (unique_binding hn hc hc').symm
+      refine ⟨c, hc, huniq, ?_⟩
+      split at hpart
+      · cases hpart
+      · rename_i hreach
+        split at hpart
+        · cases hpart
+        · cases hpart
+          refine ⟨hsub _ List.mem_cons_self, fun v hv => ⟨hsub _ (List.mem_cons_of_mem _
+            (List.mem_map_of_mem hv)), ?_⟩⟩
+          have := List.find?_eq_none.mp hreach v hv
+          simpa using this
 
 end Regions
 
