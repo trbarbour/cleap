@@ -1108,20 +1108,31 @@ are derived from the open ones and recorded by the graph requests. -/
 @[logic] def e5g : N := let x : N := free; N.succ x
 
 /--
-info: #logic_graph Cleap.Bridge.E5Registration.e5g public x: leading unknown 0, public root [0]
-added: [Cleap.Bridge.E5Registration.e5g.body,
+info: #logic_graph Cleap.Bridge.E5Registration.e5g: 1 public binder(s), in source order (the order of the public environment):
+x: leading unknown 0, root [0]
+private leading unknowns: []
+names: read off the binders of `LogicSkel.Cleap.Bridge.E5Registration.e5g`, as the elaborator recorded them; positions and roots are checked by the kernel (`Cleap.Bridge.E5Registration.e5g.opened`, `Cleap.Bridge.E5Registration.e5g.pubsTyped`)
+added: [Cleap.Bridge.E5Registration.e5g.pubs,
+ Cleap.Bridge.E5Registration.e5g.sel,
+ Cleap.Bridge.E5Registration.e5g.body,
  Cleap.Bridge.E5Registration.e5g.opened,
- Cleap.Bridge.E5Registration.e5g.pub,
  Cleap.Bridge.E5Registration.e5g.graph,
+ Cleap.Bridge.E5Registration.e5g.pubsTyped,
+ Cleap.Bridge.E5Registration.e5g.pubsNodup,
+ Cleap.Bridge.E5Registration.e5g.pub,
  Cleap.Bridge.E5Registration.e5g.pubTyped]
 ---
-info: registration: command `Cleap.Bridge.GraphGen.elabLogicGraph`: recorded 7, types 0, source 0, auxiliaries 0, known 0, remainder 0
+info: registration: command `Cleap.Bridge.GraphGen.elabLogicGraph`: recorded 11, types 0, source 0, auxiliaries 0, known 0, remainder 0
   recorded Cleap.Bridge.E5Registration.e5g.T (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.E5Registration.e5g.body (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.E5Registration.e5g.graph (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.E5Registration.e5g.opened (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.E5Registration.e5g.pub (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.E5Registration.e5g.pubTyped (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.E5Registration.e5g.pubs (Cleap.Meta.generatedExt)
+  recorded Cleap.Bridge.E5Registration.e5g.pubsNodup (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.E5Registration.e5g.pubsTyped (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.E5Registration.e5g.sel (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.E5Registration.e5g.toRef_eq (Cleap.Meta.generatedProofExt)
 -/
 #guard_msgs in
@@ -1129,9 +1140,9 @@ info: registration: command `Cleap.Bridge.GraphGen.elabLogicGraph`: recorded 7, 
 #logic_graph e5g public x
 
 /--
-info: #logic_graph_sound Cleap.Bridge.E5Registration.e5g: public root [0]
+info: #logic_graph_sound Cleap.Bridge.E5Registration.e5g: public roots [[0]]
 Cleap.Bridge.E5Registration.e5g.sndAt: 2 rule applications: Cleap.Bridge.PairSound.Snd.succ ×1, Cleap.Bridge.PairSound.Snd.var ×1
-Cleap.Bridge.E5Registration.e5g.snd: derived from Cleap.Bridge.E5Registration.e5g.sndAt by the `let` rule (snd_of_open)
+Cleap.Bridge.E5Registration.e5g.snd: derived from Cleap.Bridge.E5Registration.e5g.sndAt by the `let` rule (snd_of_openN)
 added: [Cleap.Bridge.E5Registration.e5g.sndAt,
  Cleap.Bridge.E5Registration.e5g.graphSound,
  Cleap.Bridge.E5Registration.e5g.soundAt,
@@ -1148,9 +1159,10 @@ info: registration: command `Cleap.Bridge.GraphGen.elabLogicGraphSound`: recorde
 #logic_graph_sound e5g
 
 /--
-info: #logic_graph_covers Cleap.Bridge.E5Registration.e5g at Cleap.Bridge.defaultSchedule: public root [0]
+info: #logic_graph_covers Cleap.Bridge.E5Registration.e5g at Cleap.Bridge.defaultSchedule: public roots [[0]]
+route: resource growth and the solver's progress along a leaf
 Cleap.Bridge.E5Registration.e5g.cmpAt: 3 rule applications: Cleap.Bridge.PairRecGen.CmpF.succ ×1, Cleap.Bridge.PairCompleteF.Cmp.toF ×1, Cleap.Bridge.PairComplete.Cmp.var ×1
-Cleap.Bridge.E5Registration.e5g.cmpF: derived from Cleap.Bridge.E5Registration.e5g.cmpAt by the `let` rule (cmpF_of_open, realisation premise realizes_nat)
+Cleap.Bridge.E5Registration.e5g.cmpF: derived from Cleap.Bridge.E5Registration.e5g.cmpAt by the `let` rule (cmpF_of_openN; each public value completed at its own root)
 added: [Cleap.Bridge.E5Registration.e5g.cmpAt,
  Cleap.Bridge.E5Registration.e5g.cmpF,
  Cleap.Bridge.E5Registration.e5g.graphCovers,

@@ -387,15 +387,21 @@ theorem posCovers_of_graphCovers {a : Cleap.Source.Ty} {S : TypingCtx}
 
 end Generic
 
-/-! ## G2.2: the open term of a named public binder (A4, A5; B2)
+/-! ## G2.2, G3.1: the open term of a selection of public binders (S1, S2; A1)
 
-Step G2 names the public binder instead of taking the first unknown. The named binder is one of
-the leading unknowns `let x := free` of the query; the graph is read from the **open term**, the
-query with that binder removed and its variable read from the one outer position (`OpenAt`). For
-the first unknown the open term is the body, as in G1; for a later one, each private unknown in
-front of it is kept, in order, and the body is renamed so that the public variable is outermost.
-The source term of the query is never changed: `OpenAt` relates it to its open term, with
-`OpenAt.derives_iff` as the semantic content. -/
+Step G2 named one public binder; step G3 makes the choice data. A **selection** (`Sel`) lists the
+public binders among the query's leading unknowns `let x := free`, in source order, each with its
+type; every other leading unknown is a private witness. The graph is read from the **open term**:
+the query with the public binders removed and their variables read from the outer positions of
+its context, in source order (the last public binder innermost). Each private unknown in front of
+a public one is kept, in order, with the body renamed (`Sel.pull`) so that the public variables
+stay outermost. `OpenAt s e Q` takes the selection as an index, so the proposition records which
+binders are public (S1); nothing reads a binder's position off a proof (S2).
+
+The source term of the query is never changed. Two semantic facts carry everything: the open term
+at a public environment derives exactly what the query derives with its public binders fixed to
+that environment (`OpenAt.fixed_iff`, with `Fixed` read from the source term alone), and the open
+term is a function of the selection (`OpenAt.unique`). -/
 
 open Cleap.Source (Ctx Ty Ren Var Obs)
 
@@ -415,70 +421,234 @@ theorem agree_swap {a b : Ty} {Γ : Ctx} (u : Val a) (w : Val b) (ρ : Env Γ) :
   | .there .here => rfl
   | .there (.there _) => rfl
 
-/-- **The open term of a public binder** (G2.2). `OpenAt e Q`: the public unknown is one of the
-leading unknowns of `e`, and `Q` is `e` without that binder, the public variable read from the
-outermost position of `Q`'s context. -/
-inductive OpenAt : {Γ : Ctx} → {a : Ty} → Tm Γ a → Tm (.nat :: Γ) a → Prop
-  /-- The public unknown is the first one: the open term is the body. -/
-  | here {Γ : Ctx} {a : Ty} (b : Tm (.nat :: Γ) a) : OpenAt (.let_ .free b) b
-  /-- A private unknown in front of the public one: kept, in front, with the body renamed so that
-  the public variable stays outermost. -/
-  | there {Γ : Ctx} {a : Ty} {b : Tm (.nat :: Γ) a} {Q : Tm (.nat :: .nat :: Γ) a} :
-      OpenAt b Q → OpenAt (.let_ .free b) (.let_ .free (Q.rename swapRen))
+/-- Agreement along two renamings in turn is agreement along their composite. -/
+theorem agree_comp {Γ Δ Ε : Ctx} {r₁ : Ren Γ Δ} {r₂ : Ren Δ Ε} {ρ₁ : Env Γ} {ρ₂ : Env Δ}
+    {ρ₃ : Env Ε} (h₁ : Cleap.Source.Env.Agree r₁ ρ₁ ρ₂) (h₂ : Cleap.Source.Env.Agree r₂ ρ₂ ρ₃) :
+    Cleap.Source.Env.Agree (fun a x => r₂ a (r₁ a x)) ρ₁ ρ₃ :=
+  fun a x => (h₂ a (r₁ a x)).trans (h₁ a x)
 
-/-- A derivation of the open term at any value of the public variable is one of the query. -/
-theorem OpenAt.derives_of {Γ : Ctx} {a : Ty} {e : Tm Γ a} {Q : Tm (.nat :: Γ) a}
-    (h : OpenAt e Q) : ∀ {ρ : Env Γ} {u : Val .nat} {v : Val a},
-      Derives (.cons u ρ) Q v → Derives ρ e v := by
+/-- **One public binder of a selection** (S1): the number of private leading unknowns between it
+and the previous public binder (or the start of the query), and its type. -/
+structure Pick where
+  gap : Nat
+  ty : Ty
+  deriving DecidableEq, Repr
+
+/-- **The selection** (S1): the public binders among the leading unknowns, in source order. The
+gap encoding makes every list a valid selection: positions increase by construction. -/
+abbrev Sel := List Pick
+
+/-- The positions of the public binders, counting leading unknowns from `k`. -/
+def Sel.positionsFrom : Nat → Sel → List Nat
+  | _, [] => []
+  | k, p :: s => (k + p.gap) :: Sel.positionsFrom (k + p.gap + 1) s
+
+/-- The positions of the public binders among the leading unknowns (the outermost is `0`). -/
+def Sel.positions (s : Sel) : List Nat := Sel.positionsFrom 0 s
+
+/-- The context of the open term over `Γ`: the public binders' types pushed in source order. -/
+def Sel.ctx : Sel → Ctx → Ctx
+  | [], Γ => Γ
+  | p :: s, Γ => Sel.ctx s (p.ty :: Γ)
+
+/-- **The public environment** (S5): one value per public binder, in source order. -/
+def Sel.PEnv : Sel → Type
+  | [] => Unit
+  | p :: s => Val p.ty × Sel.PEnv s
+
+/-- The environment of the open term: the public values pushed in source order over `ρ`. -/
+def Sel.extend : (s : Sel) → {Γ : Ctx} → Sel.PEnv s → Env Γ → Env (Sel.ctx s Γ)
+  | [], _, _, ρ => ρ
+  | _ :: s, _, (u, us), ρ => Sel.extend s us (.cons u ρ)
+
+/-- A renaming of the context below the public variables, lifted past them. -/
+def Sel.liftRen : (s : Sel) → {Γ Δ : Ctx} → Ren Γ Δ → Ren (Sel.ctx s Γ) (Sel.ctx s Δ)
+  | [], _, _, r => r
+  | _ :: s, _, _, r => Sel.liftRen s r.lift
+
+/-- Moves a private variable from below the public variables to the innermost position. -/
+def Sel.pull : (s : Sel) → {Γ : Ctx} → {c : Ty} → Ren (Sel.ctx s (c :: Γ)) (c :: Sel.ctx s Γ)
+  | [], _, _ => fun _ x => x
+  | p :: s, Γ, _ => fun a x => Sel.pull s (Γ := p.ty :: Γ) a (Sel.liftRen s swapRen a x)
+
+theorem Sel.agree_liftRen : ∀ (s : Sel) {Γ Δ : Ctx} {r : Ren Γ Δ} {ρ : Env Γ} {ρ' : Env Δ}
+    (_ : Cleap.Source.Env.Agree r ρ ρ') (us : Sel.PEnv s),
+    Cleap.Source.Env.Agree (Sel.liftRen s r) (Sel.extend s us ρ) (Sel.extend s us ρ')
+  | [], _, _, _, _, _, h, _ => h
+  | _ :: s, _, _, _, _, _, h, (u, us) => Sel.agree_liftRen s (h.lift u) us
+
+/-- `Sel.pull` relates the environment with a private value below the public ones to the one
+with that value innermost. -/
+theorem Sel.agree_pull : ∀ (s : Sel) {Γ : Ctx} {c : Ty} (us : Sel.PEnv s) (w : Val c) (ρ : Env Γ),
+    Cleap.Source.Env.Agree (Sel.pull s) (Sel.extend s us (.cons w ρ)) (.cons w (Sel.extend s us ρ))
+  | [], _, _, _, _, _ => fun _ _ => rfl
+  | p :: s, Γ, _, (u, us), w, ρ => by
+    show Cleap.Source.Env.Agree
+      (fun a x => Sel.pull s (Γ := p.ty :: Γ) a (Sel.liftRen s swapRen a x)) _ _
+    exact agree_comp (Sel.agree_liftRen s (agree_swap u w ρ) us) (Sel.agree_pull s us w (.cons u ρ))
+
+/-- **The open term of a selection** (S1; A1). `OpenAt s e Q`: the leading unknowns of `e` that
+`s` selects are removed, their variables read from the outer positions of `Q`'s context in
+source order; each private unknown in front of a public one is kept, in order. The private
+unknowns after the last public one stay in the remainder. -/
+inductive OpenAt : (s : Sel) → {Γ : Ctx} → {a : Ty} → Tm Γ a → Tm (Sel.ctx s Γ) a → Prop
+  /-- No public binder left: the rest of the query is the open term. -/
+  | done {Γ : Ctx} {a : Ty} (e : Tm Γ a) : OpenAt [] e e
+  /-- The next leading unknown is public: removed, its variable pushed. -/
+  | pub {Γ : Ctx} {a t : Ty} {s : Sel} {b : Tm (t :: Γ) a} {Q : Tm (Sel.ctx s (t :: Γ)) a} :
+      OpenAt s b Q → OpenAt (⟨0, t⟩ :: s) (.let_ .free b) Q
+  /-- The next leading unknown is private, in front of a public one: kept, with the body renamed
+  so that the public variables stay outermost. -/
+  | priv {Γ : Ctx} {a c t : Ty} {k : Nat} {s : Sel} {b : Tm (c :: Γ) a}
+      {Q : Tm (Sel.ctx (⟨k, t⟩ :: s) (c :: Γ)) a} :
+      OpenAt (⟨k, t⟩ :: s) b Q →
+        OpenAt (⟨k + 1, t⟩ :: s) (.let_ .free b) (.let_ .free (Q.rename (Sel.pull (⟨k, t⟩ :: s))))
+
+/-- **The query with its public binders fixed** (S5, S6, S7), read from the source term alone:
+the selected leading unknowns take the values of the public environment, in source order; each
+private one takes any value. -/
+inductive Fixed : (s : Sel) → {Γ : Ctx} → {a : Ty} → Sel.PEnv s → Env Γ → Tm Γ a → Val a → Prop
+  /-- No public binder left: an ordinary derivation. -/
+  | done {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {v : Val a} :
+      Derives ρ e v → Fixed [] () ρ e v
+  /-- A public binder takes the next public value. -/
+  | pub {Γ : Ctx} {a t : Ty} {s : Sel} {u : Val t} {us : Sel.PEnv s} {ρ : Env Γ}
+      {b : Tm (t :: Γ) a} {v : Val a} :
+      Fixed s us (.cons u ρ) b v → Fixed (⟨0, t⟩ :: s) (u, us) ρ (.let_ .free b) v
+  /-- A private binder in front of a public one takes any value. -/
+  | priv {Γ : Ctx} {a c t : Ty} {k : Nat} {s : Sel} {us : Val t × Sel.PEnv s} {w : Val c}
+      {ρ : Env Γ} {b : Tm (c :: Γ) a} {v : Val a} :
+      Fixed (⟨k, t⟩ :: s) us (.cons w ρ) b v → Fixed (⟨k + 1, t⟩ :: s) us ρ (.let_ .free b) v
+
+theorem Fixed.done_iff {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {v : Val a} {u : Sel.PEnv []} :
+    Fixed [] u ρ e v ↔ Derives ρ e v :=
+  ⟨fun h => by cases h; assumption, fun h => .done h⟩
+
+theorem Fixed.pub_iff {Γ : Ctx} {a t : Ty} {s : Sel} {u : Val t} {us : Sel.PEnv s} {ρ : Env Γ}
+    {b : Tm (t :: Γ) a} {v : Val a} :
+    Fixed (⟨0, t⟩ :: s) (u, us) ρ (.let_ .free b) v ↔ Fixed s us (.cons u ρ) b v :=
+  ⟨fun h => by cases h; assumption, fun h => .pub h⟩
+
+theorem Fixed.priv_iff {Γ : Ctx} {a c t : Ty} {k : Nat} {s : Sel} {us : Val t × Sel.PEnv s}
+    {ρ : Env Γ} {b : Tm (c :: Γ) a} {v : Val a} :
+    Fixed (⟨k + 1, t⟩ :: s) us ρ (.let_ .free b) v ↔
+      ∃ w : Val c, Fixed (⟨k, t⟩ :: s) us (.cons w ρ) b v :=
+  ⟨fun h => by cases h; exact ⟨_, ‹_›⟩, fun ⟨_, h⟩ => .priv h⟩
+
+/-- **The semantic content of `OpenAt`** (A1): the open term at a public environment derives
+exactly what the query derives with its public binders fixed to that environment. -/
+theorem OpenAt.fixed_iff {s : Sel} {Γ : Ctx} {a : Ty} {e : Tm Γ a} {Q : Tm (Sel.ctx s Γ) a}
+    (h : OpenAt s e Q) : ∀ {us : Sel.PEnv s} {ρ : Env Γ} {v : Val a},
+      Derives (Sel.extend s us ρ) Q v ↔ Fixed s us ρ e v := by
   induction h with
-  | here b => intro ρ u v hd; exact Derives.let_ Derives.free hd
-  | there _ ih =>
-    intro ρ u v hd
-    obtain ⟨w, -, hw⟩ := Cleap.Source.Derives.let_iff.mp hd
-    exact Derives.let_ Derives.free
-      (ih ((Cleap.Source.Derives.rename_iff _ (agree_swap u w ρ)).mp hw))
+  | done e => intro us ρ v; exact Fixed.done_iff.symm
+  | pub _ ih =>
+    intro us ρ v
+    obtain ⟨u, us⟩ := us
+    exact (ih (us := us) (ρ := .cons u ρ)).trans Fixed.pub_iff.symm
+  | @priv Γ a c t k s b Q _ ih =>
+    intro us ρ v
+    rw [Fixed.priv_iff, Cleap.Source.Derives.let_iff]
+    refine exists_congr fun w => ?_
+    have hr := Cleap.Source.Derives.rename_iff Q (v := v) (Sel.agree_pull (⟨k, t⟩ :: s) us w ρ)
+    rw [← ih]
+    exact ⟨fun h => hr.mp h.2, fun h => ⟨Derives.free, hr.mpr h⟩⟩
 
-/-- A derivation of the query is one of the open term at some value of the public variable. -/
-theorem OpenAt.exists_of {Γ : Ctx} {a : Ty} {e : Tm Γ a} {Q : Tm (.nat :: Γ) a}
-    (h : OpenAt e Q) : ∀ {ρ : Env Γ} {v : Val a},
-      Derives ρ e v → ∃ u : Val .nat, Derives (.cons u ρ) Q v := by
+/-- Every derivation of the query is one with its public binders fixed to some environment. -/
+theorem OpenAt.exists_fixed_iff {s : Sel} {Γ : Ctx} {a : Ty} {e : Tm Γ a}
+    {Q : Tm (Sel.ctx s Γ) a} (h : OpenAt s e Q) : ∀ {ρ : Env Γ} {v : Val a},
+      Derives ρ e v ↔ ∃ us : Sel.PEnv s, Fixed s us ρ e v := by
   induction h with
-  | here b =>
-    intro ρ v hd
-    obtain ⟨u, -, hu⟩ := Cleap.Source.Derives.let_iff.mp hd
-    exact ⟨u, hu⟩
-  | there _ ih =>
-    intro ρ v hd
-    obtain ⟨w, -, hw⟩ := Cleap.Source.Derives.let_iff.mp hd
-    obtain ⟨u, hu⟩ := ih hw
-    exact ⟨u, Derives.let_ Derives.free
-      ((Cleap.Source.Derives.rename_iff _ (agree_swap u w ρ)).mpr hu)⟩
+  | done e => intro ρ v; exact ⟨fun h => ⟨(), .done h⟩, fun ⟨_, h⟩ => Fixed.done_iff.mp h⟩
+  | pub _ ih =>
+    intro ρ v
+    rw [Cleap.Source.Derives.let_iff]
+    constructor
+    · rintro ⟨u, -, hb⟩
+      obtain ⟨us, hus⟩ := ih.mp hb
+      exact ⟨(u, us), .pub hus⟩
+    · rintro ⟨⟨u, us⟩, hf⟩
+      exact ⟨u, Derives.free, ih.mpr ⟨us, Fixed.pub_iff.mp hf⟩⟩
+  | priv _ ih =>
+    intro ρ v
+    rw [Cleap.Source.Derives.let_iff]
+    constructor
+    · rintro ⟨w, -, hb⟩
+      obtain ⟨us, hus⟩ := ih.mp hb
+      exact ⟨us, .priv hus⟩
+    · rintro ⟨us, hf⟩
+      obtain ⟨w, hw⟩ := Fixed.priv_iff.mp hf
+      exact ⟨w, Derives.free, ih.mpr ⟨us, hw⟩⟩
 
-/-- **The semantic content of `OpenAt`**: the query derives exactly what its open term derives at
-some value of the public variable. -/
-theorem OpenAt.derives_iff {Γ : Ctx} {a : Ty} {e : Tm Γ a} {Q : Tm (.nat :: Γ) a}
-    (h : OpenAt e Q) {ρ : Env Γ} {v : Val a} :
-    Derives ρ e v ↔ ∃ u : Val .nat, Derives (.cons u ρ) Q v :=
-  ⟨h.exists_of, fun ⟨_, hu⟩ => h.derives_of hu⟩
+/-- The query derives exactly what its open term derives at some public environment. -/
+theorem OpenAt.derives_iff {s : Sel} {Γ : Ctx} {a : Ty} {e : Tm Γ a} {Q : Tm (Sel.ctx s Γ) a}
+    (h : OpenAt s e Q) {ρ : Env Γ} {v : Val a} :
+    Derives ρ e v ↔ ∃ us : Sel.PEnv s, Derives (Sel.extend s us ρ) Q v := by
+  rw [h.exists_fixed_iff]
+  exact exists_congr fun _ => h.fixed_iff.symm
 
-/-- The observations of a query are those of its open term with the public binder put first. -/
-theorem OpenAt.obs_iff {e : Tm [] .nat} {Q : Tm [.nat] .nat} (h : OpenAt e Q) (v : Val .nat) :
-    Obs e v ↔ Obs (.let_ .free Q) v := by
+/-- **The open term is a function of the selection** (S1). -/
+theorem OpenAt.unique {s : Sel} {Γ : Ctx} {a : Ty} {e : Tm Γ a} {Q : Tm (Sel.ctx s Γ) a}
+    (h : OpenAt s e Q) : ∀ {Q' : Tm (Sel.ctx s Γ) a}, OpenAt s e Q' → Q = Q' := by
+  induction h with
+  | done e => intro Q' h'; cases h'; rfl
+  | pub _ ih => intro Q' h'; cases h'; exact ih ‹_›
+  | priv _ ih => intro Q' h'; cases h'; rw [ih ‹_›]
+
+/-- The open term of one public number binder (G2): the public variable is the only one. -/
+theorem OpenAt.here {Γ : Ctx} {a : Ty} (b : Tm (.nat :: Γ) a) :
+    OpenAt [⟨0, .nat⟩] (.let_ .free b) b :=
+  .pub (.done b)
+
+/-- The observations of a query with one public number binder are those of its open term with
+the public binder put first (G2's form, derived). -/
+theorem OpenAt.obs_iff {k : Nat} {e : Tm [] .nat} {Q : Tm [.nat] .nat}
+    (h : OpenAt [⟨k, .nat⟩] e Q) (v : Val .nat) : Obs e v ↔ Obs (.let_ .free Q) v := by
   refine and_congr_right fun _ => ?_
   rw [h.derives_iff, (OpenAt.here Q).derives_iff]
+  exact ⟨fun ⟨us, hu⟩ => ⟨us, hu⟩, fun ⟨us, hu⟩ => ⟨us, hu⟩⟩
 
-/-! ### B2: the graph does not depend on the names or the order of the private unknowns
+/-! ### B2, S6, S7: reordering the leading unknowns
 
 A source term has no binder names (de Bruijn indices; `Cleap/Source/Syntax.lean`), so renaming a
 binder changes nothing. Every reordering of the leading unknowns is a sequence of exchanges of two
-adjacent ones; each exchange preserves the open term's derivations, whether both unknowns are
-private (`derives_swap_iff`, under the public variable) or one is the public one
-(`open_public_swap_iff`: putting the public binder first or second gives open terms with the
-same derivations). The graph reads the open term only through its derivations
-(`srcGraph_congr`). -/
+adjacent ones. An exchange of the first two is `Fixed.exch_iff`: at the exchanged selection
+(`Sel.exch`) and environment (`Sel.exchEnv`) the derivations are the same; the environment is
+permuted exactly when both unknowns are public (S7), and is otherwise the same (S6). An exchange
+further in lifts through the binders in front of it (`Fixed.pub_congr`, `Fixed.priv_congr`), and
+the open terms follow by `OpenAt.fixed_iff`. -/
 
-/-- **Exchange of two adjacent unknowns** preserves derivations, in any environment. -/
-theorem derives_swap_iff {Γ : Ctx} {a : Ty} {b : Tm (.nat :: .nat :: Γ) a} {ρ : Env Γ}
+/-- **A renaming below the binders**, against agreeing environments, preserves the query with its
+public binders fixed. -/
+theorem Fixed.rename_iff : ∀ (s : Sel) {Γ Δ : Ctx} {a : Ty} (e : Tm Γ a) {r : Ren Γ Δ}
+    {ρ : Env Γ} {ρ' : Env Δ} {us : Sel.PEnv s} {v : Val a}, Cleap.Source.Env.Agree r ρ ρ' →
+    (Fixed s us ρ' (e.rename r) v ↔ Fixed s us ρ e v)
+  | [], _, _, _, e, _, _, _, _, _, h => by
+    rw [Fixed.done_iff, Fixed.done_iff]; exact Cleap.Source.Derives.rename_iff e h
+  | ⟨g, t⟩ :: s, _, _, _, e, r, ρ, ρ', us, v, h => by
+    cases e with
+    | let_ e₁ b =>
+      cases e₁ with
+      | free =>
+        cases g with
+        | zero =>
+          obtain ⟨u, us⟩ := us
+          constructor
+          · intro hf; cases hf with
+            | pub hb => exact .pub ((Fixed.rename_iff s _ (h.lift u)).mp hb)
+          · intro hf; cases hf with
+            | pub hb => exact .pub ((Fixed.rename_iff s _ (h.lift u)).mpr hb)
+        | succ k =>
+          constructor
+          · intro hf; cases hf with
+            | priv hb => exact .priv ((Fixed.rename_iff _ b (h.lift _)).mp hb)
+          · intro hf; cases hf with
+            | priv hb => exact .priv ((Fixed.rename_iff _ _ (h.lift _)).mpr hb)
+      | _ => constructor <;> intro hf <;> cases hf
+    | _ => constructor <;> intro hf <;> cases hf
+
+/-- Exchange of two adjacent unknowns of any types preserves derivations. -/
+theorem derives_exch_iff {Γ : Ctx} {a c₁ c₂ : Ty} {b : Tm (c₂ :: c₁ :: Γ) a} {ρ : Env Γ}
     {v : Val a} :
     Derives ρ (.let_ .free (.let_ .free (b.rename swapRen))) v ↔
       Derives ρ (.let_ .free (.let_ .free b)) v := by
@@ -491,9 +661,17 @@ theorem derives_swap_iff {Γ : Ctx} {a : Ty} {b : Tm (.nat :: .nat :: Γ) a} {ρ
     exact ⟨w, Derives.free, u, Derives.free,
       (Cleap.Source.Derives.rename_iff _ (agree_swap w u ρ)).mpr h⟩
 
-/-- **The public binder first or second.** For `let x := free; let y := free; b` with `x` public
-the open term is `let y := free; b`; for the same program written `let y := free; let x := free;
-b'` (`b'` the exchange of `b`) it is `let y := free; b'` renamed back. Both derive the same. -/
+/-- **Exchange of two adjacent unknowns** (G2's B2, at numbers) preserves derivations. -/
+theorem derives_swap_iff {Γ : Ctx} {a : Ty} {b : Tm (.nat :: .nat :: Γ) a} {ρ : Env Γ}
+    {v : Val a} :
+    Derives ρ (.let_ .free (.let_ .free (b.rename swapRen))) v ↔
+      Derives ρ (.let_ .free (.let_ .free b)) v :=
+  derives_exch_iff
+
+/-- **The public binder first or second** (G2's B2). For `let x := free; let y := free; b` with
+`x` public the open term is `let y := free; b`; for the same program written `let y := free; let
+x := free; b'` (`b'` the exchange of `b`) it is `let y := free; b'` renamed back. Both derive the
+same. -/
 theorem open_public_swap_iff {Γ : Ctx} {a : Ty} {b : Tm (.nat :: .nat :: Γ) a} {ρ : Env Γ}
     {u : Val .nat} {v : Val a} :
     Derives (.cons u ρ) (.let_ .free ((b.rename swapRen).rename swapRen)) v ↔
@@ -502,6 +680,147 @@ theorem open_public_swap_iff {Γ : Ctx} {a : Ty} {b : Tm (.nat :: .nat :: Γ) a}
   refine exists_congr fun w => and_congr_right fun _ => ?_
   rw [Cleap.Source.Derives.rename_iff _ (agree_swap u w ρ),
     Cleap.Source.Derives.rename_iff _ (agree_swap w u ρ)]
+
+/-- One more private unknown in front of a selection's first public binder. -/
+def Sel.bump : Sel → Sel
+  | [] => []
+  | ⟨g, t⟩ :: s => ⟨g + 1, t⟩ :: s
+
+/-- The public environment is unchanged by `Sel.bump`. -/
+def Sel.bumpEnv : (s : Sel) → Sel.PEnv s → Sel.PEnv (Sel.bump s)
+  | [], u => u
+  | _ :: _, u => u
+
+/-- **The selection after exchanging the first two leading unknowns.** -/
+def Sel.exch : Sel → Sel
+  | [] => []
+  | [⟨0, t⟩] => [⟨1, t⟩]
+  | ⟨0, t⟩ :: ⟨0, t'⟩ :: s => ⟨0, t'⟩ :: ⟨0, t⟩ :: s
+  | ⟨0, t⟩ :: ⟨g + 1, t'⟩ :: s => ⟨1, t⟩ :: ⟨g, t'⟩ :: s
+  | ⟨1, t⟩ :: s => ⟨0, t⟩ :: Sel.bump s
+  | ⟨k + 2, t⟩ :: s => ⟨k + 2, t⟩ :: s
+
+/-- **The public environment after the exchange**: the two values swapped when both unknowns are
+public (S7), unchanged otherwise (S6). -/
+def Sel.exchEnv : (s : Sel) → Sel.PEnv s → Sel.PEnv (Sel.exch s)
+  | [], u => u
+  | [⟨0, _⟩], u => u
+  | ⟨0, _⟩ :: ⟨0, _⟩ :: _, (u, u', us) => (u', u, us)
+  | ⟨0, _⟩ :: ⟨_ + 1, _⟩ :: _, u => u
+  | ⟨1, _⟩ :: s, (u, us) => (u, Sel.bumpEnv s us)
+  | ⟨_ + 2, _⟩ :: _, u => u
+
+theorem Fixed.bump_iff : ∀ {s : Sel} {Γ : Ctx} {a c : Ty} {us : Sel.PEnv s} {ρ : Env Γ}
+    {b : Tm (c :: Γ) a} {v : Val a},
+    Fixed (Sel.bump s) (Sel.bumpEnv s us) ρ (.let_ .free b) v ↔
+      ∃ w : Val c, Fixed s us (.cons w ρ) b v
+  | [], _, _, _, us, ρ, b, v => by
+    show Fixed [] us ρ _ v ↔ _
+    rw [Fixed.done_iff, Cleap.Source.Derives.let_iff]
+    exact ⟨fun ⟨w, _, h⟩ => ⟨w, .done h⟩, fun ⟨w, h⟩ => ⟨w, Derives.free, Fixed.done_iff.mp h⟩⟩
+  | ⟨_, _⟩ :: _, _, _, _, _, _, _, _ => Fixed.priv_iff
+
+/-- **S6 and S7: exchanging the first two leading unknowns.** The query with its first two
+unknowns exchanged (its body renamed by `swapRen`) has, at the exchanged selection and public
+environment, exactly the derivations of the original. When both unknowns are public the
+environment's two values are swapped (S7: a proved permutation, never a silent swap of
+coordinates); otherwise it is the same environment (S6). -/
+theorem Fixed.exch_iff : ∀ (s : Sel) {Γ : Ctx} {a c₁ c₂ : Ty} (us : Sel.PEnv s) (ρ : Env Γ)
+    (b : Tm (c₂ :: c₁ :: Γ) a) (v : Val a),
+    Fixed (Sel.exch s) (Sel.exchEnv s us) ρ (.let_ .free (.let_ .free (b.rename swapRen))) v ↔
+      Fixed s us ρ (.let_ .free (.let_ .free b)) v
+  | [], _, _, _, _, us, ρ, b, v => by
+    show Fixed [] us ρ _ v ↔ _
+    rw [Fixed.done_iff, Fixed.done_iff]; exact derives_exch_iff
+  | [⟨0, t⟩], _, _, _, _, u, ρ, b, v => by
+    obtain ⟨u, ⟨⟩⟩ := u
+    show Fixed [⟨1, t⟩] (u, ()) ρ _ v ↔ Fixed [⟨0, t⟩] (u, ()) ρ _ v
+    constructor
+    · intro h
+      cases h with
+      | priv h =>
+        cases h with
+        | pub h =>
+          rw [Fixed.done_iff] at h
+          refine .pub (.done ?_)
+          rw [Cleap.Source.Derives.let_iff]
+          exact ⟨_, Derives.free, (Cleap.Source.Derives.rename_iff b (agree_swap _ _ ρ)).mp h⟩
+    · intro h
+      cases h with
+      | pub h =>
+        rw [Fixed.done_iff, Cleap.Source.Derives.let_iff] at h
+        obtain ⟨w, -, hw⟩ := h
+        exact .priv (.pub (.done ((Cleap.Source.Derives.rename_iff b (agree_swap _ _ ρ)).mpr hw)))
+  | ⟨0, t⟩ :: ⟨0, t'⟩ :: s, _, _, _, _, us, ρ, b, v => by
+    obtain ⟨u, u', us⟩ := us
+    show Fixed (⟨0, t'⟩ :: ⟨0, t⟩ :: s) (u', u, us) ρ _ v ↔
+      Fixed (⟨0, t⟩ :: ⟨0, t'⟩ :: s) (u, u', us) ρ _ v
+    constructor
+    · intro h
+      cases h with
+      | pub h => cases h with
+        | pub h => exact .pub (.pub ((Fixed.rename_iff s b (agree_swap u' u ρ)).mp h))
+    · intro h
+      cases h with
+      | pub h => cases h with
+        | pub h => exact .pub (.pub ((Fixed.rename_iff s _ (agree_swap u' u ρ)).mpr h))
+  | ⟨0, t⟩ :: ⟨g + 1, t'⟩ :: s, _, _, _, _, us, ρ, b, v => by
+    obtain ⟨u, us⟩ := us
+    show Fixed (⟨1, t⟩ :: ⟨g, t'⟩ :: s) (u, us) ρ _ v ↔
+      Fixed (⟨0, t⟩ :: ⟨g + 1, t'⟩ :: s) (u, us) ρ _ v
+    constructor
+    · intro h
+      cases h with
+      | priv h => cases h with
+        | pub h => exact .pub (.priv ((Fixed.rename_iff _ b (agree_swap _ _ ρ)).mp h))
+    · intro h
+      cases h with
+      | pub h => cases h with
+        | priv h => exact .priv (.pub ((Fixed.rename_iff _ _ (agree_swap _ _ ρ)).mpr h))
+  | ⟨1, t⟩ :: s, _, _, _, _, us, ρ, b, v => by
+    obtain ⟨u, us⟩ := us
+    show Fixed (⟨0, t⟩ :: Sel.bump s) (u, Sel.bumpEnv s us) ρ _ v ↔
+      Fixed (⟨1, t⟩ :: s) (u, us) ρ _ v
+    constructor
+    · intro h
+      cases h with
+      | pub h =>
+        obtain ⟨w, hw⟩ := Fixed.bump_iff.mp h
+        exact .priv (.pub ((Fixed.rename_iff s b (agree_swap _ _ ρ)).mp hw))
+    · intro h
+      cases h with
+      | priv h => cases h with
+        | pub h =>
+          exact .pub (Fixed.bump_iff.mpr ⟨_, (Fixed.rename_iff s _ (agree_swap _ _ ρ)).mpr h⟩)
+  | ⟨k + 2, t⟩ :: s, _, _, _, _, us, ρ, b, v => by
+    show Fixed (⟨k + 2, t⟩ :: s) us ρ _ v ↔ Fixed (⟨k + 2, t⟩ :: s) us ρ _ v
+    constructor
+    · intro h
+      cases h with
+      | priv h => cases h with
+        | priv h => exact .priv (.priv ((Fixed.rename_iff _ b (agree_swap _ _ ρ)).mp h))
+    · intro h
+      cases h with
+      | priv h => cases h with
+        | priv h => exact .priv (.priv ((Fixed.rename_iff _ _ (agree_swap _ _ ρ)).mpr h))
+
+/-- **An exchange under a public binder.** -/
+theorem Fixed.pub_congr {s s' : Sel} {Γ : Ctx} {a t : Ty} {us : Sel.PEnv s} {us' : Sel.PEnv s'}
+    {b b' : Tm (t :: Γ) a} {u : Val t} {ρ : Env Γ} {v : Val a}
+    (h : Fixed s' us' (.cons u ρ) b' v ↔ Fixed s us (.cons u ρ) b v) :
+    Fixed (⟨0, t⟩ :: s') (u, us') ρ (.let_ .free b') v ↔
+      Fixed (⟨0, t⟩ :: s) (u, us) ρ (.let_ .free b) v := by
+  rw [Fixed.pub_iff, Fixed.pub_iff]; exact h
+
+/-- **An exchange under a private binder.** -/
+theorem Fixed.priv_congr {k k' : Nat} {t t' : Ty} {s s' : Sel} {Γ : Ctx} {a c : Ty}
+    {us : Val t × Sel.PEnv s} {us' : Val t' × Sel.PEnv s'} {b b' : Tm (c :: Γ) a} {ρ : Env Γ}
+    {v : Val a}
+    (h : ∀ w : Val c,
+      Fixed (⟨k', t'⟩ :: s') us' (.cons w ρ) b' v ↔ Fixed (⟨k, t⟩ :: s) us (.cons w ρ) b v) :
+    Fixed (⟨k' + 1, t'⟩ :: s') us' ρ (.let_ .free b') v ↔
+      Fixed (⟨k + 1, t⟩ :: s) us ρ (.let_ .free b) v := by
+  rw [Fixed.priv_iff, Fixed.priv_iff]; exact exists_congr h
 
 /-- **The graph reads the open term only through its derivations.** -/
 theorem srcGraph_congr {body body' : Tm [.nat] .nat} {p : List Nat}
@@ -589,6 +908,464 @@ theorem coversAt_of_graphCovers {S : TypingCtx} {body : Tm [.nat] .nat} {p : Lis
 
 end User
 
+/-! ## G3.2: several public number inputs (A2; S5)
+
+A **number selection** (`NumSel`) is a selection whose public binders are numbers, each with the
+root the translation allocated to it (`NumPub`). Its projection `NumSel.sel` is the selection
+`OpenAt` is indexed by; its roots form the interface (`ifaceN`). The public environment of the open
+term is read off a valuation at those roots (`NumSel.decode`), and the user's graph (`selGraph`)
+takes the public environment in source order (S5). Every theorem of G1 and G2 for one input has its
+form here for several (`graphSound_of_sndAtN`, `graphCovers_of_cmpAtN`, the closed halves, the
+user's `soundAtN` and `coversAtN`); G2's statements are these at one input. -/
+
+/-- One public number binder: its gap (as in `Pick`), its root, and its source name (S3). The name
+is not part of any proposition about the graph: it is what the evidence requests check against the
+skeleton (a selection whose index moved while its name stayed is refused there, T2). -/
+structure NumPub where
+  gap : Nat
+  root : List Nat
+  name : String
+  deriving DecidableEq, Repr
+
+/-- **A number selection**: the public binders, numbers, in source order, with their roots. -/
+abbrev NumSel := List NumPub
+
+/-- The selection of a number selection (S1): positions and types. -/
+def NumSel.sel (ns : NumSel) : Sel := ns.map fun n => ⟨n.gap, .nat⟩
+
+/-- The public roots, in source order. -/
+def NumSel.roots (ns : NumSel) : List (List Nat) := ns.map NumPub.root
+
+/-- The bound terms of the public variables: the holes at their roots, pushed in source order. -/
+def NumSel.holes : (ns : NumSel) → {Γ : Ctx} → TEnv Γ → TEnv (Sel.ctx (NumSel.sel ns) Γ)
+  | [], _, τ => τ
+  | n :: ns, _, τ => NumSel.holes ns (.cons (.hole (.prog n.root)) τ)
+
+/-- The public environment a valuation gives: the value of each public root. -/
+def NumSel.decode : (ns : NumSel) → Valuation → Sel.PEnv (NumSel.sel ns)
+  | [], _ => ()
+  | n :: ns, σ => (pval σ (.hole (.prog n.root)), NumSel.decode ns σ)
+
+theorem NumSel.envOf_holes (σ : Valuation) : ∀ (ns : NumSel) {Γ : Ctx} (τ : TEnv Γ),
+    envOf σ (NumSel.holes ns τ) = Sel.extend (NumSel.sel ns) (NumSel.decode ns σ) (envOf σ τ)
+  | [], _, _ => rfl
+  | n :: ns, _, τ => NumSel.envOf_holes σ ns (.cons (.hole (.prog n.root)) τ)
+
+theorem NumSel.envOf_holes_congr {σ τ : Valuation} : ∀ (ns : NumSel) {Γ : Ctx} (T : TEnv Γ),
+    (∀ p ∈ NumSel.roots ns, σ (.prog p) = τ (.prog p)) → envOf σ T = envOf τ T →
+    envOf σ (NumSel.holes ns T) = envOf τ (NumSel.holes ns T)
+  | [], _, _, _, h => h
+  | n :: ns, _, T, hr, h => by
+    apply NumSel.envOf_holes_congr ns _ (fun p hp => hr p (List.mem_cons_of_mem _ hp))
+    show Env.cons (gval (σ (.prog n.root))) (envOf σ T) = Env.cons (gval (τ (.prog n.root))) (envOf τ T)
+    rw [hr n.root (List.mem_cons_self ..), h]
+
+theorem NumSel.suppEnv_holes {R : List (List Nat)} : ∀ (ns : NumSel) {Γ : Ctx} {T : TEnv Γ},
+    (∀ p ∈ NumSel.roots ns, p ∈ R) → SuppEnv R T → SuppEnv R (NumSel.holes ns T)
+  | [], _, _, _, h => h
+  | n :: ns, _, _, hr, h =>
+    NumSel.suppEnv_holes ns (fun p hp => hr p (List.mem_cons_of_mem _ hp))
+      ⟨Supp.hole (by rw [PairComplete.rootOf]; exact hr n.root (List.mem_cons_self ..)), h⟩
+
+/-- **The interface of a number selection**: its roots. -/
+def ifaceN (ns : NumSel) : Interface := ⟨NumSel.roots ns⟩
+
+theorem mem_ifaceN {ns : NumSel} {p : List Nat} (h : p ∈ NumSel.roots ns) :
+    KicsLean.NegProjection.rootOf (.prog p) ∈ (ifaceN ns).roots := h
+
+/-- **The source graph of a number selection** (X2): `v` is total, and the open term derives it
+with the public variables bound to the values of the public roots. -/
+def srcGraphN (ns : NumSel) (Q : Tm (Sel.ctx (NumSel.sel ns) []) .nat) (ρ : Valuation)
+    (v : Val .nat) : Prop :=
+  Total v ∧ Derives (envOf ρ (NumSel.holes ns .nil)) Q v
+
+/-- The source graph of a number selection reads only the public roots (X4). -/
+theorem srcGraphN_invariant (ns : NumSel) (Q : Tm (Sel.ctx (NumSel.sel ns) []) .nat)
+    (v : Val .nat) : (ifaceN ns).Invariant (srcGraphN ns Q · v) := by
+  intro σ τ hag ⟨ht, hd⟩
+  refine ⟨ht, ?_⟩
+  rw [← NumSel.envOf_holes_congr ns .nil (fun p hp => hag _ (mem_ifaceN hp)) rfl]
+  exact hd
+
+/-- **The query of a number selection**: positive polarity, its roots, its source graph. At one
+input it is `query` (`queryN_one`). -/
+def queryN (ns : NumSel) (Q : Tm (Sel.ctx (NumSel.sel ns) []) .nat) : Query (Val .nat) where
+  sign := true
+  iface := ifaceN ns
+  graph := srcGraphN ns Q
+  invariant := srcGraphN_invariant ns Q
+
+theorem queryN_one (k : Nat) (p : List Nat) (n : String) (Q : Tm [.nat] .nat) :
+    queryN [⟨k, p, n⟩] Q = query Q p := rfl
+
+/-- **The user's graph at a public environment** (A2, S5): `v` is total, and the open term
+derives it with the public variables bound to `u`, in source order. No valuation, root or ID
+occurs in it. At one input it is `numGraph`. -/
+def selGraph (s : Sel) (Q : Tm (Sel.ctx s []) .nat) (u : Sel.PEnv s) (v : Val .nat) : Prop :=
+  Total v ∧ Derives (Sel.extend s u .nil) Q v
+
+/-- The user's graph is the query with its public binders fixed (`Fixed`), read from the source
+term. -/
+theorem selGraph_iff_fixed {s : Sel} {e : Tm [] .nat} {Q : Tm (Sel.ctx s []) .nat}
+    (ho : OpenAt s e Q) (u : Sel.PEnv s) (v : Val .nat) :
+    selGraph s Q u v ↔ Total v ∧ Fixed s u .nil e v :=
+  and_congr_right fun _ => ho.fixed_iff
+
+theorem srcGraphN_iff (ns : NumSel) (Q : Tm (Sel.ctx (NumSel.sel ns) []) .nat) (ρ : Valuation)
+    (v : Val .nat) : srcGraphN ns Q ρ v ↔ selGraph (NumSel.sel ns) Q (NumSel.decode ns ρ) v := by
+  unfold srcGraphN selGraph
+  rw [NumSel.envOf_holes]
+  rfl
+
+/-- **A2, soundness for the search**, at several inputs: from the soundness half at the public
+environment. -/
+theorem graphSound_of_sndAtN {S : TypingCtx} {ns : NumSel}
+    {Q : Tm (Sel.ctx (NumSel.sel ns) []) .nat} {P : Program N.L}
+    (hG : ∀ n, KicsLean.Simulates.Good [] (P n Supply.root))
+    (ht : ∀ n, TermTyping.Typed S (P n Supply.root))
+    (hs : ∀ n σ, Coherent σ → Snd σ (envOf σ (NumSel.holes ns .nil)) Q (P n Supply.root).toRef) :
+    GraphSound (queryN ns Q) (CandRep S P scalarView) := by
+  apply KicsLean.Graph.graphSound_of_self
+  rintro σ v ⟨slice, sch, j, c, w, hc, hH, hI, hv⟩
+  have hsem := KicsLean.searchP_sound _ (hG _) (ht _) hc hH hI
+  obtain ⟨b, hb, rfl⟩ := PairRoute.value_toRef hsem
+  cases hv
+  rw [PairRoute.enc_ofVal]
+  refine ⟨Cleap.Source.Total.ofNat b, ?_⟩
+  have h := hs (sch.stage j).fuel σ hH.coherent
+  unfold Snd at h
+  rw [(PVal.pval_iff σ _ b).mp hb] at h
+  exact h
+
+/-! ### Setting the public roots -/
+
+/-- Each public root set to the completion of its value in `us` (A9 for several numbers). -/
+def NumSel.updAll (r : List Nat → GTerm) : (ns : NumSel) → Sel.PEnv (NumSel.sel ns) →
+    List Nat → GTerm
+  | [], _ => r
+  | n :: ns, (u, us) => upd (NumSel.updAll r ns us) n.root (gn (PairComplete.totN u))
+
+/-- Each value of `us` is below what `r` gives its root. -/
+def NumSel.AllLe : (ns : NumSel) → Sel.PEnv (NumSel.sel ns) → (List Nat → GTerm) → Prop
+  | [], _, _ => True
+  | n :: ns, (u, us), r => u ⊑ gval (r n.root) ∧ NumSel.AllLe ns us r
+
+theorem NumSel.AllLe.congr {r r' : List Nat → GTerm} : ∀ {ns : NumSel}
+    {us : Sel.PEnv (NumSel.sel ns)},
+    NumSel.AllLe ns us r → (∀ p ∈ NumSel.roots ns, r p = r' p) → NumSel.AllLe ns us r'
+  | [], _, _, _ => trivial
+  | n :: _, (_, _), ⟨h, hs⟩, hr => by
+    refine ⟨?_, NumSel.AllLe.congr hs (fun p hp => hr p (List.mem_cons_of_mem _ hp))⟩
+    rw [← hr n.root (List.mem_cons_self ..)]; exact h
+
+theorem NumSel.rootsOK_updAll {S : TypingCtx} {r : List Nat → GTerm} (hr : RootsOK S r) :
+    ∀ {ns : NumSel} (us : Sel.PEnv (NumSel.sel ns)),
+      (∀ p ∈ NumSel.roots ns, S p = some (.data .nat)) → RootsOK S (NumSel.updAll r ns us)
+  | [], _, _ => hr
+  | n :: _, (_, us), hp =>
+    (NumSel.rootsOK_updAll hr us (fun p hq => hp p (List.mem_cons_of_mem _ hq))).upd_data
+      (hp n.root (List.mem_cons_self ..)) _
+
+theorem NumSel.allLe_updAll (r : List Nat → GTerm) : ∀ {ns : NumSel}
+    (us : Sel.PEnv (NumSel.sel ns)), (NumSel.roots ns).Nodup →
+      NumSel.AllLe ns us (NumSel.updAll r ns us)
+  | [], _, _ => trivial
+  | n :: _, (u, us), hnd => by
+    have hnd' := List.nodup_cons.mp hnd
+    refine ⟨?_, NumSel.AllLe.congr (NumSel.allLe_updAll r us hnd'.2) fun p hp => ?_⟩
+    · show u ⊑ gval (upd _ n.root _ n.root)
+      rw [PairComplete.upd_self]; exact PairComplete.le_totN u
+    · exact PairComplete.upd_agree hnd'.1 _ _ p hp
+
+theorem NumSel.le_holes {r : List Nat → GTerm} : ∀ (ns : NumSel) {Γ : Ctx}
+    (us : Sel.PEnv (NumSel.sel ns)) {ρ : Env Γ} {τ : TEnv Γ}, NumSel.AllLe ns us r →
+    Env.Le ρ (envOf (val r) τ) →
+    Env.Le (Sel.extend (NumSel.sel ns) us ρ) (envOf (val r) (NumSel.holes ns τ))
+  | [], _, _, _, _, _, h => h
+  | _ :: ns, _, (_, us), _, _, ⟨hu, hs⟩, h => NumSel.le_holes ns us hs (Env.Le.cons hu h)
+
+/-! ### Coverage at several inputs (A2, S9) -/
+
+/-- **A2, coverage for the search**, at several inputs, with the solver's progress asked only
+along a leaf whose log is non-empty (S9: the open completeness half `hc` is used apart from the
+schedule step `hP`). -/
+theorem graphCovers_of_cmpAtN_run {S : TypingCtx} {ns : NumSel}
+    {Q : Tm (Sel.ctx (NumSel.sel ns) []) .nat} {sch : KicsLean.ISchedule}
+    (hR : ResourceProgress sch) (P : KicsLean.Refining N.L)
+    (hc : CmpF S (NumSel.roots ns) (NumSel.holes ns .nil) Q fun n => (P.run n Supply.root).toRef)
+    (hS : NatOnly S) (hp : ∀ p ∈ NumSel.roots ns, S p = some (.data .nat))
+    (hG : ∀ n, KicsLean.Simulates.Good [] (P.run n Supply.root))
+    (ht : ∀ n, TermTyping.Typed S (P.run n Supply.root))
+    (hK : ∀ n σ, KicsLean.KeyCons (β := N) σ (P.run n Supply.root))
+    (hL : ∀ n, KicsLean.LegalS S [] (P.run n Supply.root)) {A : Nat}
+    (hA : ∀ n, KicsLean.BBranching S (P.run n Supply.root) A)
+    (hP : ∀ n σ d br t, KicsLean.JDerivation S (P.run n Supply.root) σ d br t →
+      br.log.isEmpty = false → LeafProgress sch) :
+    GraphCovers (Dom S (ifaceN ns)) (queryN ns Q) (LateRep S sch P.run scalarView) := by
+  rintro ρ ⟨σ₀, ⟨hadm, hcan⟩, hag₀⟩ v ⟨hv, hd⟩
+  let r : List Nat → GTerm := fun c => if c ∈ NumSel.roots ns then ρ (.prog c) else gn 0
+  have hr : RootsOK S r := by
+    intro c s hc'
+    refine ⟨hS c s hc', ?_⟩
+    by_cases hm : c ∈ NumSel.roots ns
+    · obtain ⟨m, hm'⟩ := numeral_of_admissible (hp c hm) hadm
+      refine ⟨m, ?_⟩
+      show (if c ∈ NumSel.roots ns then ρ (.prog c) else gn 0) = gn m
+      rw [if_pos hm, hag₀ _ (mem_ifaceN hm), hm']
+    · exact ⟨0, by show (if c ∈ NumSel.roots ns then ρ (.prog c) else gn 0) = gn 0; rw [if_neg hm]⟩
+  have hτ : SuppEnv (NumSel.roots ns) (NumSel.holes ns .nil) :=
+    NumSel.suppEnv_holes ns (fun _ h => h) trivial
+  have hle : Env.Le (envOf ρ (NumSel.holes ns .nil)) (envOf (val r) (NumSel.holes ns .nil)) := by
+    have heq := NumSel.envOf_holes_congr (σ := ρ) (τ := val r) ns .nil (fun p hp => by
+      show ρ (.prog p) = if p ∈ NumSel.roots ns then ρ (.prog p) else gn 0
+      rw [if_pos hp]) rfl
+    rw [heq]
+    exact fun _ _ => Le.refl _
+  obtain ⟨n, r', hr', hag', hle'⟩ := hc hτ r _ v hr hle hd
+  obtain ⟨b, rfl⟩ := Cleap.Source.Total.exists_ofNat hv
+  have hpv : pval (val r') (P.run n Supply.root).toRef = Val.ofNat b :=
+    (hv.le_eq hle').symm
+  have hs' : BranchTerm.semA (val r') (P.run n Supply.root) = .value (N.L.ofVal b) := by
+    show (BranchTerm.semA (val r') (P.run n Supply.root).toRef).map _ = _
+    have h' : BranchTerm.semA (val r') (P.run n Supply.root).toRef = .value b :=
+      (PVal.pval_iff _ _ b).mpr hpv
+    rw [h']
+    rfl
+  obtain ⟨d, br, t, hD, hI⟩ := KicsLean.derivation_of_semA_legal (hG n) (ht n) (hK n (val r'))
+    (KicsLean.LegalS.refsLegal (hL n)) (AtomPaired.coherent_val r') (PairComplete.wellTyped_val hr')
+    hs'
+  have hw : scalarView (val r') (N.L.ofVal b) = some (Val.ofNat b) := by
+    show some _ = some _; rw [PairRoute.enc_ofVal]
+  refine ⟨val r', ⟨⟨AtomPaired.coherent_val r', PairComplete.wellTyped_val hr'⟩, canonOn_val _ r'⟩,
+    ?_, fun slice => ⟨?_, ?_⟩⟩
+  · -- Agreement on the public subtrees: `ρ` is canonical there, and `r'` keeps the public roots.
+    intro i hi
+    have hm : PairComplete.rootOf i ∈ NumSel.roots ns := by
+      rw [← rootOf_eq]; exact hi
+    rw [hag₀ i hi, hcan i hi]
+    apply PairComplete.val_agree
+    show σ₀ (.prog _) = r' _
+    rw [← hag' _ hm]
+    show σ₀ (.prog _) = if _ ∈ NumSel.roots ns then ρ (.prog _) else gn 0
+    rw [if_pos hm, hag₀ _ (mem_ifaceN hm)]
+  · obtain ⟨J, hJ⟩ := run_witnessed_path S sch hR slice P (fun m _ => hA m) hD
+      (hP n (val r') d br t hD)
+    refine ⟨J, fun j hj => ?_⟩
+    obtain ⟨k, hk, hH⟩ := hJ j hj
+    exact ⟨_, hk, ⟨k, rfl⟩, hH, _, hI, hw⟩
+  · obtain ⟨J, hJ⟩ := run_stream_stop_path S sch hR slice P hG ht (fun m _ => hA m) hD
+      (hP n (val r') d br t hD)
+    refine ⟨J, fun k hk => ?_⟩
+    rcases hJ k hk with ⟨j, m', hj, hjk, hm'⟩ | ⟨hx, hc'⟩
+    · exact .inl ⟨j, _, hj, hjk, hm', ⟨m', rfl⟩, hD.1.holds_end, _, hI, hw⟩
+    · obtain ⟨c, hc'', hH, hI', m', hl⟩ := hc' _ hI
+      exact .inr ⟨hx, c, hc'', ⟨m', hl⟩, hH, _, hI', hw⟩
+
+/-- **A2, coverage**, at a schedule with both facts. -/
+theorem graphCovers_of_cmpAtN {S : TypingCtx} {ns : NumSel}
+    {Q : Tm (Sel.ctx (NumSel.sel ns) []) .nat} {sch : KicsLean.ISchedule}
+    (hR : ResourceProgress sch) (hP : LeafProgress sch) (P : KicsLean.Refining N.L)
+    (hc : CmpF S (NumSel.roots ns) (NumSel.holes ns .nil) Q fun n => (P.run n Supply.root).toRef)
+    (hS : NatOnly S) (hp : ∀ p ∈ NumSel.roots ns, S p = some (.data .nat))
+    (hG : ∀ n, KicsLean.Simulates.Good [] (P.run n Supply.root))
+    (ht : ∀ n, TermTyping.Typed S (P.run n Supply.root))
+    (hK : ∀ n σ, KicsLean.KeyCons (β := N) σ (P.run n Supply.root))
+    (hL : ∀ n, KicsLean.LegalS S [] (P.run n Supply.root)) {A : Nat}
+    (hA : ∀ n, KicsLean.BBranching S (P.run n Supply.root) A) :
+    GraphCovers (Dom S (ifaceN ns)) (queryN ns Q) (LateRep S sch P.run scalarView) :=
+  graphCovers_of_cmpAtN_run hR P hc hS hp hG ht hK hL hA fun _ _ _ _ _ _ _ => hP
+
+/-- **A5, S9: coverage with no solver premise** for a program without atoms at every fuel: every
+successful path has an empty log, so the schedule's progress of its solver is never asked. -/
+theorem graphCovers_of_cmpAtN_noAtom {S : TypingCtx} {ns : NumSel}
+    {Q : Tm (Sel.ctx (NumSel.sel ns) []) .nat} {sch : KicsLean.ISchedule}
+    (hR : ResourceProgress sch) (P : KicsLean.Refining N.L)
+    (hN : ∀ n, BranchTerm.NoAtom (P.run n Supply.root))
+    (hc : CmpF S (NumSel.roots ns) (NumSel.holes ns .nil) Q fun n => (P.run n Supply.root).toRef)
+    (hS : NatOnly S) (hp : ∀ p ∈ NumSel.roots ns, S p = some (.data .nat))
+    (hG : ∀ n, KicsLean.Simulates.Good [] (P.run n Supply.root))
+    (ht : ∀ n, TermTyping.Typed S (P.run n Supply.root))
+    (hK : ∀ n σ, KicsLean.KeyCons (β := N) σ (P.run n Supply.root))
+    (hL : ∀ n, KicsLean.LegalS S [] (P.run n Supply.root)) {A : Nat}
+    (hA : ∀ n, KicsLean.BBranching S (P.run n Supply.root) A) :
+    GraphCovers (Dom S (ifaceN ns)) (queryN ns Q) (LateRep S sch P.run scalarView) :=
+  graphCovers_of_cmpAtN_run hR P hc hS hp hG ht hK hL hA fun n _ _ _ _ hD he =>
+    absurd ((JDerivation.log_noAtom S (hN n) hD).symm.trans he) Bool.noConfusion
+
+/-! ### The closed halves and claims from the open ones (A7, A9 at several inputs) -/
+
+/-- **The closed soundness half from the open one.** -/
+theorem snd_of_openN {e : Tm [] .nat} {ns : NumSel} {Q : Tm (Sel.ctx (NumSel.sel ns) []) .nat}
+    (ho : OpenAt (NumSel.sel ns) e Q) {T : Nat → KicsLean.N.L}
+    (h : ∀ n σ, Coherent σ → Snd σ (envOf σ (NumSel.holes ns .nil)) Q (T n)) :
+    ∀ n σ, Coherent σ → Snd σ .nil e (T n) := by
+  intro n σ hσ
+  have h' := h n σ hσ
+  unfold Snd at h' ⊢
+  rw [NumSel.envOf_holes] at h'
+  exact ho.derives_iff.mpr ⟨_, h'⟩
+
+/-- **The closed completeness half from the open one**: each public value, which the closed
+derivation may leave approximate, is completed by `totN` at its own root; the roots must be
+distinct and typed as numbers. -/
+theorem cmpF_of_openN {S : TypingCtx} {e : Tm [] .nat} {ns : NumSel}
+    {Q : Tm (Sel.ctx (NumSel.sel ns) []) .nat} (ho : OpenAt (NumSel.sel ns) e Q)
+    (hnd : (NumSel.roots ns).Nodup) (hp : ∀ p ∈ NumSel.roots ns, S p = some (.data .nat))
+    {T : Nat → KicsLean.N.L} (h : CmpF S (NumSel.roots ns) (NumSel.holes ns .nil) Q T) :
+    CmpF S [] .nil e T := by
+  intro _ r ρ v hr _ hd
+  cases ρ
+  obtain ⟨us, hu⟩ := ho.derives_iff.mp hd
+  have hle := NumSel.le_holes (r := NumSel.updAll r ns us) ns us (ρ := .nil) (τ := .nil)
+    (NumSel.allLe_updAll r us hnd) (fun _ x => nomatch x)
+  obtain ⟨n, r', hr', -, hv⟩ := h (NumSel.suppEnv_holes ns (fun _ h => h) trivial)
+    (NumSel.updAll r ns us) _ v (NumSel.rootsOK_updAll hr us hp) hle hu
+  exact ⟨n, r', hr', (show AgreeOn [] r r' from fun _ hq => by cases hq), hv⟩
+
+/-- **Y2 at several inputs**: the closed relation of the graph over the domain is the query's
+observations. -/
+theorem closed_iff_obs_openN {S : TypingCtx} {e : Tm [] .nat} {ns : NumSel}
+    {Q : Tm (Sel.ctx (NumSel.sel ns) []) .nat} (ho : OpenAt (NumSel.sel ns) e Q) (hS : NatOnly S)
+    (hnd : (NumSel.roots ns).Nodup) (hp : ∀ p ∈ NumSel.roots ns, S p = some (.data .nat))
+    (v : Val .nat) : closed (Dom S (ifaceN ns)) (queryN ns Q) v ↔ Obs e v := by
+  constructor
+  · rintro ⟨ρ, -, hv, hd⟩
+    rw [NumSel.envOf_holes] at hd
+    exact ⟨hv, ho.derives_iff.mpr ⟨_, hd⟩⟩
+  · rintro ⟨hv, hd⟩
+    obtain ⟨us, hu⟩ := ho.derives_iff.mp hd
+    let r := NumSel.updAll (fun _ => gn 0) ns us
+    have hr : RootsOK S r := NumSel.rootsOK_updAll (PairComplete.rootsOK_zero hS) us hp
+    refine ⟨val r, ⟨⟨AtomPaired.coherent_val r, PairComplete.wellTyped_val hr⟩, canonOn_val _ r⟩,
+      hv, hu.env_mono ?_⟩
+    exact NumSel.le_holes ns us (NumSel.allLe_updAll _ us hnd) (fun _ x => nomatch x)
+
+/-- **Y2, soundness, at several inputs.** -/
+theorem sourceSound_of_graphSound_openN {S : TypingCtx} {e : Tm [] .nat} {ns : NumSel}
+    {Q : Tm (Sel.ctx (NumSel.sel ns) []) .nat} (ho : OpenAt (NumSel.sel ns) e Q)
+    {P : Program N.L} (h : GraphSound (queryN ns Q) (CandRep S P scalarView)) :
+    SourceSound S e scalarView P := by
+  intro slice sch j c hc σ b v hH hI hv
+  obtain ⟨ht, hd⟩ := h σ σ v (Interface.Agree.refl _ σ) ⟨slice, sch, j, c, b, hc, hH, hI, hv⟩
+  rw [NumSel.envOf_holes] at hd
+  exact ⟨ht, ho.derives_iff.mpr ⟨_, hd⟩⟩
+
+/-- **Y2, coverage, at several inputs.** -/
+theorem covered_of_graphCovers_openN {S : TypingCtx} {e : Tm [] .nat} {ns : NumSel}
+    {Q : Tm (Sel.ctx (NumSel.sel ns) []) .nat} (ho : OpenAt (NumSel.sel ns) e Q)
+    {sch : KicsLean.ISchedule} {P : Program N.L} (hS : NatOnly S)
+    (hnd : (NumSel.roots ns).Nodup) (hp : ∀ p ∈ NumSel.roots ns, S p = some (.data .nat))
+    (h : GraphCovers (Dom S (ifaceN ns)) (queryN ns Q) (LateRep S sch P scalarView)) :
+    Covered S sch e scalarView P := by
+  intro v hv
+  obtain ⟨σ, -, hr⟩ := KicsLean.Graph.GraphCovers.closed h
+    ((closed_iff_obs_openN ho hS hnd hp v).mpr hv)
+  exact hr.coversObs
+
+/-! ### The user's statements over input numerals (A2, S5) -/
+
+/-- The input numerals of a number selection, in source order. -/
+def NumSel.Nats : NumSel → Type
+  | [] => Unit
+  | _ :: ns => Nat × NumSel.Nats ns
+
+/-- The public environment of input numerals. -/
+def NumSel.vals : (ns : NumSel) → NumSel.Nats ns → Sel.PEnv (NumSel.sel ns)
+  | [], _ => ()
+  | _ :: ns, (x, xs) => (Val.ofNat x, NumSel.vals ns xs)
+
+/-- Each public root of `σ` decodes to its input numeral. -/
+def NumSel.DecodesTo : (ns : NumSel) → Valuation → NumSel.Nats ns → Prop
+  | [], _, _ => True
+  | n :: ns, σ, (x, xs) => gval (σ (.prog n.root)) = Val.ofNat x ∧ NumSel.DecodesTo ns σ xs
+
+/-- Each public root of `σ` is its input numeral. -/
+def NumSel.RootsAre : (ns : NumSel) → Valuation → NumSel.Nats ns → Prop
+  | [], _, _ => True
+  | n :: ns, σ, (x, xs) => σ (.prog n.root) = gn x ∧ NumSel.RootsAre ns σ xs
+
+/-- `r` with each public root set to its input numeral. -/
+def NumSel.setNats (r : List Nat → GTerm) : (ns : NumSel) → NumSel.Nats ns → List Nat → GTerm
+  | [], _ => r
+  | n :: ns, (x, xs) => upd (NumSel.setNats r ns xs) n.root (gn x)
+
+theorem NumSel.decode_eq : ∀ {ns : NumSel} {σ : Valuation} {xs : NumSel.Nats ns},
+    NumSel.DecodesTo ns σ xs → NumSel.decode ns σ = NumSel.vals ns xs
+  | [], _, _, _ => rfl
+  | _ :: _, _, (_, _), ⟨h, hs⟩ => by
+    show (_, _) = (_, _)
+    rw [NumSel.decode_eq hs]
+    exact congrArg (·, _) h
+
+theorem NumSel.decodesTo_of_rootsAre : ∀ {ns : NumSel} {σ : Valuation} {xs : NumSel.Nats ns},
+    NumSel.RootsAre ns σ xs → NumSel.DecodesTo ns σ xs
+  | [], _, _, _ => trivial
+  | _ :: _, _, (x, _), ⟨h, hs⟩ =>
+    ⟨by rw [h]; exact gval_numeral x, NumSel.decodesTo_of_rootsAre hs⟩
+
+theorem NumSel.RootsAre.congr {σ τ : Valuation} : ∀ {ns : NumSel} {xs : NumSel.Nats ns},
+    NumSel.RootsAre ns σ xs → (∀ p ∈ NumSel.roots ns, σ (.prog p) = τ (.prog p)) →
+      NumSel.RootsAre ns τ xs
+  | [], _, _, _ => trivial
+  | n :: _, (_, _), ⟨h, hs⟩, hr =>
+    ⟨(hr n.root (List.mem_cons_self ..)).symm.trans h,
+      NumSel.RootsAre.congr hs fun p hp => hr p (List.mem_cons_of_mem _ hp)⟩
+
+theorem NumSel.rootsOK_setNats {S : TypingCtx} {r : List Nat → GTerm} (hr : RootsOK S r) :
+    ∀ {ns : NumSel} (xs : NumSel.Nats ns), (∀ p ∈ NumSel.roots ns, S p = some (.data .nat)) →
+      RootsOK S (NumSel.setNats r ns xs)
+  | [], _, _ => hr
+  | n :: _, (_, xs), hp =>
+    (NumSel.rootsOK_setNats hr xs (fun p hq => hp p (List.mem_cons_of_mem _ hq))).upd_data
+      (hp n.root (List.mem_cons_self ..)) _
+
+theorem NumSel.rootsAre_setNats (r : List Nat → GTerm) : ∀ {ns : NumSel} (xs : NumSel.Nats ns),
+    (NumSel.roots ns).Nodup → NumSel.RootsAre ns (val (NumSel.setNats r ns xs)) xs
+  | [], _, _ => trivial
+  | n :: _, (_, xs), hnd => by
+    have hnd' := List.nodup_cons.mp hnd
+    refine ⟨PairComplete.upd_self _ _ _, NumSel.RootsAre.congr
+      (NumSel.rootsAre_setNats r xs hnd'.2) fun p hp => ?_⟩
+    exact PairComplete.upd_agree hnd'.1 _ _ p hp
+
+section UserN
+
+variable {α β : Type} [KicsLean.NonDet α] [KicsLean.Normalize α] [KicsLean.Semantics α β]
+  [KicsLean.Simulates α β] [TermTyping α β] [KicsLean.BranchTerm α β]
+
+/-- **A2, the user's soundness at several inputs**: every value a candidate represents at a
+valuation whose public roots decode to the input numerals `xs` is in the user's graph there. -/
+theorem soundAtN {S : TypingCtx} {ns : NumSel} {Q : Tm (Sel.ctx (NumSel.sel ns) []) .nat}
+    {P : Program α} {view : Valuation → β → Option (Val .nat)}
+    (h : GraphSound (queryN ns Q) (CandRep S P view)) {xs : NumSel.Nats ns} {σ : Valuation}
+    {v : Val .nat} (hx : NumSel.DecodesTo ns σ xs) (hr : CandRep S P view σ v) :
+    selGraph (NumSel.sel ns) Q (NumSel.vals ns xs) v := by
+  rw [← NumSel.decode_eq hx, ← srcGraphN_iff]
+  exact h σ σ v (Interface.Agree.refl _ σ) hr
+
+/-- **A2, the user's coverage at several inputs**: every value of the user's graph at the input
+numerals `xs` is represented late (`LateRep`, kept whole) at a valuation of the domain whose public
+roots are those numerals. -/
+theorem coversAtN {S : TypingCtx} {ns : NumSel} {Q : Tm (Sel.ctx (NumSel.sel ns) []) .nat}
+    {sch : KicsLean.ISchedule} {P : Program α} {view : Valuation → β → Option (Val .nat)}
+    (hS : NatOnly S) (hnd : (NumSel.roots ns).Nodup)
+    (hp : ∀ p ∈ NumSel.roots ns, S p = some (.data .nat))
+    (h : GraphCovers (Dom S (ifaceN ns)) (queryN ns Q) (LateRep S sch P view))
+    (xs : NumSel.Nats ns) {v : Val .nat} (hg : selGraph (NumSel.sel ns) Q (NumSel.vals ns xs) v) :
+    ∃ σ, Dom S (ifaceN ns) σ ∧ NumSel.RootsAre ns σ xs ∧ LateRep S sch P view σ v := by
+  let r := NumSel.setNats (fun _ => gn 0) ns xs
+  have hr : RootsOK S r := NumSel.rootsOK_setNats (PairComplete.rootsOK_zero hS) xs hp
+  have hD : Dom S (ifaceN ns) (val r) :=
+    ⟨⟨AtomPaired.coherent_val r, PairComplete.wellTyped_val hr⟩, canonOn_val _ r⟩
+  have hR := NumSel.rootsAre_setNats (fun _ => gn 0) xs hnd
+  have hgr : srcGraphN ns Q (val r) v := by
+    rw [srcGraphN_iff, NumSel.decode_eq (NumSel.decodesTo_of_rootsAre hR)]
+    exact hg
+  obtain ⟨σ, hA, hag, hrep⟩ := h _ ⟨_, hD, Interface.Agree.refl _ _⟩ v hgr
+  exact ⟨σ, hA, hR.congr fun p hp => hag _ (mem_ifaceN hp), hrep⟩
+
+end UserN
+
 /-! ## G2.4: the closed capabilities from the open ones (A7, A8, A9; B3)
 
 For a query with a named public binder the pairing is generated once, at the public environment
@@ -612,19 +1389,19 @@ theorem realizes_nat {S : TypingCtx} {p : List Nat} (hp : S p = some (.data .nat
   fun _ u hr => ⟨gn (PairComplete.totN u), hr.upd_data hp _, PairComplete.le_totN u⟩
 
 /-- **The closed soundness half from the open one** (A7). -/
-theorem snd_of_open {e : Tm [] .nat} {Q : Tm [.nat] .nat} (ho : OpenAt e Q) {p : List Nat}
-    {T : Nat → KicsLean.N.L}
+theorem snd_of_open {k : Nat} {e : Tm [] .nat} {Q : Tm [.nat] .nat} (ho : OpenAt [⟨k, .nat⟩] e Q)
+    {p : List Nat} {T : Nat → KicsLean.N.L}
     (h : ∀ n σ, Coherent σ → Snd σ (.cons (pval σ (.hole (.prog p))) .nil) Q (T n)) :
     ∀ n σ, Coherent σ → Snd σ .nil e (T n) :=
-  fun n σ hσ => ho.derives_of (h n σ hσ)
+  snd_of_openN (ns := [⟨k, p, ""⟩]) ho h
 
 /-- **The closed completeness half from the open one** (A7, A9). -/
-theorem cmpF_of_open {S : TypingCtx} {e : Tm [] .nat} {Q : Tm [.nat] .nat} (ho : OpenAt e Q)
-    {p : List Nat} {T : Nat → KicsLean.N.L} (hR : Realizes S p)
+theorem cmpF_of_open {S : TypingCtx} {k : Nat} {e : Tm [] .nat} {Q : Tm [.nat] .nat}
+    (ho : OpenAt [⟨k, .nat⟩] e Q) {p : List Nat} {T : Nat → KicsLean.N.L} (hR : Realizes S p)
     (h : CmpF S [p] (.cons (.hole (.prog p)) .nil) Q T) : CmpF S [] .nil e T := by
   intro _ r ρ v hr _ hd
   cases ρ
-  obtain ⟨u, hu⟩ := ho.exists_of hd
+  obtain ⟨⟨u, ⟨⟩⟩, hu⟩ := ho.derives_iff.mp hd
   obtain ⟨g, hg, hle⟩ := hR r u hr
   have hτ : SuppEnv [p] (TEnv.cons (.hole (.prog p)) .nil) :=
     ⟨Supp.hole (List.Mem.head _), trivial⟩
@@ -639,21 +1416,21 @@ theorem cmpF_of_open {S : TypingCtx} {e : Tm [] .nat} {Q : Tm [.nat] .nat} (ho :
 
 /-- **Y2 for an open query**: the closed relation of the graph over the domain is the query's
 observations. -/
-theorem closed_iff_obs_open {S : TypingCtx} {e : Tm [] .nat} {Q : Tm [.nat] .nat}
-    (ho : OpenAt e Q) {p : List Nat} (hS : NatOnly S) (hp : S p = some (.data .nat))
+theorem closed_iff_obs_open {S : TypingCtx} {k : Nat} {e : Tm [] .nat} {Q : Tm [.nat] .nat}
+    (ho : OpenAt [⟨k, .nat⟩] e Q) {p : List Nat} (hS : NatOnly S) (hp : S p = some (.data .nat))
     (v : Val .nat) : closed (Dom S (iface p)) (query Q p) v ↔ Obs e v :=
   (closed_iff_obs hS hp v).trans (ho.obs_iff v).symm
 
 /-- **Y2, soundness, for an open query**: graph soundness gives source soundness of the query. -/
-theorem sourceSound_of_graphSound_open {S : TypingCtx} {e : Tm [] .nat} {Q : Tm [.nat] .nat}
-    (ho : OpenAt e Q) {p : List Nat} {P : Program N.L}
+theorem sourceSound_of_graphSound_open {S : TypingCtx} {k : Nat} {e : Tm [] .nat}
+    {Q : Tm [.nat] .nat} (ho : OpenAt [⟨k, .nat⟩] e Q) {p : List Nat} {P : Program N.L}
     (h : GraphSound (query Q p) (CandRep S P scalarView)) : SourceSound S e scalarView P := by
   intro slice sch j c hc σ b v hH hI hv
   exact (ho.obs_iff v).mpr (sourceSound_of_graphSound h slice sch j c hc σ b v hH hI hv)
 
 /-- **Y2, coverage, for an open query**: graph coverage gives coverage of the query. -/
-theorem covered_of_graphCovers_open {S : TypingCtx} {e : Tm [] .nat} {Q : Tm [.nat] .nat}
-    (ho : OpenAt e Q) {p : List Nat} {sch : KicsLean.ISchedule} {P : Program N.L}
+theorem covered_of_graphCovers_open {S : TypingCtx} {k : Nat} {e : Tm [] .nat}
+    {Q : Tm [.nat] .nat} (ho : OpenAt [⟨k, .nat⟩] e Q) {p : List Nat} {sch : KicsLean.ISchedule} {P : Program N.L}
     (hS : NatOnly S) (hp : S p = some (.data .nat))
     (h : GraphCovers (Dom S (iface p)) (query Q p) (LateRep S sch P scalarView)) :
     Covered S sch e scalarView P :=
@@ -758,5 +1535,47 @@ end Report
 #guard_msgs in #print axioms resultsSound_of_graphSound
 /-- info: 'Cleap.Bridge.Graph.posCovers_of_graphCovers' does not depend on any axioms -/
 #guard_msgs in #print axioms posCovers_of_graphCovers
+
+-- Step G3 (doc/TASK-G3.md, acceptance criterion 1).
+/-- info: -/
+#guard_msgs in #print axioms OpenAt.fixed_iff
+/-- info: -/
+#guard_msgs in #print axioms OpenAt.unique
+/-- info: -/
+#guard_msgs in #print axioms OpenAt.derives_iff
+/-- info: -/
+#guard_msgs in #print axioms Fixed.rename_iff
+/-- info: -/
+#guard_msgs in #print axioms Fixed.exch_iff
+/-- info: -/
+#guard_msgs in #print axioms Fixed.bump_iff
+/-- info: -/
+#guard_msgs in #print axioms selGraph_iff_fixed
+/-- info: -/
+#guard_msgs in #print axioms srcGraphN_invariant
+/-- info: -/
+#guard_msgs in #print axioms graphSound_of_sndAtN
+/-- info: -/
+#guard_msgs in #print axioms graphCovers_of_cmpAtN
+/-- info: -/
+#guard_msgs in #print axioms graphCovers_of_cmpAtN_noAtom
+/-- info: -/
+#guard_msgs in #print axioms snd_of_openN
+/-- info: -/
+#guard_msgs in #print axioms cmpF_of_openN
+/-- info: -/
+#guard_msgs in #print axioms closed_iff_obs_openN
+/-- info: -/
+#guard_msgs in #print axioms sourceSound_of_graphSound_openN
+/-- info: -/
+#guard_msgs in #print axioms covered_of_graphCovers_openN
+/-- info: -/
+#guard_msgs in #print axioms soundAtN
+/-- info: -/
+#guard_msgs in #print axioms coversAtN
+/-- info: -/
+#guard_msgs in #print axioms snd_of_open
+/-- info: -/
+#guard_msgs in #print axioms cmpF_of_open
 
 end Cleap.Bridge.Graph
