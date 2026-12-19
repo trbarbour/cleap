@@ -15,12 +15,13 @@ requires every bypass found in the main environment to be one this job's pin lis
 Omitting this job from `Audit.Inventory.auditJobs` while keeping `AuditAll`, which imports the same
 gated modules, fails coverage, naming each unchecked gate (T1, `scripts/test-checks.sh` §7).
 
-The three gates made without `count_gate` are the deliberate fixtures of `Cleap.Tests.CapsuleCount`
-(step C2c), which that module pins too.
+**No bypass (step E7.2, doc/TASK-E7.md M2).** The list of gates made without `count_gate` is empty,
+and the coverage check requires it to be: with the ordinary jobs, any bypass in the main environment,
+or in this job's report, fails coverage, pinned or not. The deliberate bypasses of step C2c live in
+the fixture `Cleap.Tests.E7GateBypass`, which no production module imports and whose own run of the
+audit still reports them.
 -/
 
-/--
-info: count gate audit: 6 gates declared by `count_gate`; made without it: [Cleap.Tests.CapsuleCount.bypassFixture, Cleap.Tests.CapsuleCount.consumeFixture, Cleap.Tests.CapsuleCount.transportFixture]
--/
+/-- info: count gate audit: 6 gates declared by `count_gate`; made without it: [] -/
 #guard_msgs in
 #count_gate_audit

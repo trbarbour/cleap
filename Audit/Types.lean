@@ -20,7 +20,10 @@ directly. For the mutual group of each recorded type (`InductiveVal.all`):
 4. **safety**: nothing in the group, its constructors, recursors or auxiliaries is `unsafe`, partial,
    `@[implemented_by]` or `@[extern]`;
 5. **axioms** (check 3 of the audit, D29): the types, constructors, recursors and auxiliary definitions
-   use no axiom (profile `none`); an auxiliary theorem at most `propext` and `Quot.sound`.
+   use no axiom (profile `none`); an auxiliary theorem at most `propext` and `Quot.sound`. In the group
+   of an inductive predicate (one classification per group, step E7.4), a constant may have the proof
+   profile; those that can compute data (neither a proof nor a predicate family, `proofLike`) are listed
+   with their profiles in a second line, which the job pins (doc/TASK-E7.md M5).
 
 On success `#audit_types` records each recorded type as checked (`auditRunExt`, kind `type`), for the
 coverage check (step E6.1). The registration check keeps its own types' clause and compares it with
@@ -56,11 +59,55 @@ def hasRootPrefix (roots : NameSet) : Name → Bool
   | .anonymous => false
   | .str p _ | .num p _ => roots.contains p || hasRootPrefix roots p
 
-/-- The members, constructors and recursors of the group of `t`. -/
+/-- **One classification per group** (step E7.4, doc/TASK-E7.md M4): every member of a mutual group
+has the classification (inductive predicate or not) of the first; the group's classification, or the
+first member that differs. -/
+def uniformClass : List (Name × Bool) → Except String Bool
+  | [] => .error "T6: an empty mutual group"
+  | (m₀, c₀) :: rest =>
+    match rest.find? (·.2 != c₀) with
+    | none => .ok c₀
+    | some (m, c) =>
+      let k (b : Bool) := if b then "an inductive predicate" else "a type"
+      .error s!"T6 {m}: {k c}, in a mutual group whose first member {m₀} is {k c₀}; a group has one classification"
+
+-- T4 of doc/TASK-E7.md on the check itself: a group with one member in `Prop` and one in `Type`
+-- fails, naming the second; uniform groups pass with their classification.
+#guard (match uniformClass [(`P, true), (`Q, false)] with | .error e => e | .ok _ => "") ==
+  "T6 Q: a type, in a mutual group whose first member P is an inductive predicate; a group has one classification"
+#guard (uniformClass [(`P, true), (`P', true)]).toOption == some true
+#guard (uniformClass [(`T, false)]).toOption == some false
+
+/- Why the check never fires on a group Lean accepted: the kernel requires every type of one mutual
+declaration to live in the same universe, so the members' types all end in `Prop` or none does (the
+lifter's emissions in `Cleap/Meta/Types.lean` and `Cleap/Meta/Connect.lean` rely on nothing more).
+T4's fixture, a group with one member in `Prop` and one in `Type`, is refused before any audit: -/
+/-- error: (kernel) mutually inductive types must live in the same universe -/
+#guard_msgs in
+run_cmd liftCoreM do
+  let p : InductiveType :=
+    { name := `Audit.Types.E7P, type := mkSort levelZero,
+      ctors := [{ name := `Audit.Types.E7P.mk, type := mkConst `Audit.Types.E7P }] }
+  let q : InductiveType :=
+    { name := `Audit.Types.E7Q, type := mkSort levelOne,
+      ctors := [{ name := `Audit.Types.E7Q.mk, type := mkConst `Audit.Types.E7Q }] }
+  -- The environment is restored: on a kernel error Lean may keep the names as axioms, for recovery.
+  let env ← getEnv
+  try addDecl (.inductDecl [] 0 [p, q] false)
+  finally setEnv env
+
+/-- The members, constructors and recursors of the group of `t`; every member classified as the
+first (M4). -/
 def groupOf (t : Name) : CoreM (Except String GroupFacts) := do
   let env ← getEnv
   let some (.inductInfo v) := env.find? t | return .error s!"T1 {t}: recorded as a generated type but not an inductive type"
-  let isPred ← (Meta.isPropFormerType v.type).run'
+  let mut classes : Array (Name × Bool) := #[]
+  for m in v.all do
+    let some (.inductInfo mv) := env.find? m | return .error s!"T1 {m}: in the group of {t} but not an inductive type"
+    classes := classes.push (m, ← (Meta.isPropFormerType mv.type).run')
+  let isPred ← match uniformClass classes.toList with
+    | .ok b => pure b
+    | .error e => return .error e
   let mut g : GroupFacts := { predicate := isPred }
   for m in v.all do
     let some (.inductInfo mv) := env.find? m | return .error s!"T1 {m}: in the group of {t} but not an inductive type"
@@ -80,8 +127,18 @@ def safety (env : Environment) (n : Name) : Array String := Id.run do
   if isExtern env n then out := out.push s!"T4 {n}: extern"
   return out
 
-/-- The audit of the given types: violations, the groups' facts, and the profile tally. -/
-def auditTypes (types : Array Name) : CoreM (Array String × Array GroupFacts × Array (Profile × Nat)) := do
+/-- **Whether a constant is a proof or a predicate family** (step E7.4, doc/TASK-E7.md M5): its type
+is a proposition (a theorem, a constructor of a predicate, a recursor or `casesOn` into `Prop`), or its
+applications are propositions (a predicate, `below`). Such a constant may have the proof profile in
+the group of an inductive predicate; anything else there can compute data (a recursor with large
+elimination, say) and has its profile pinned in the audit's output. -/
+def proofLike (ty : Expr) : CoreM Bool :=
+  (do return (← Meta.isProp ty) || (← Meta.isPropFormerType ty)).run'
+
+/-- The audit of the given types: violations, the groups' facts, the profile tally, and the constants
+of predicate groups that can compute data, with their profiles (M5, pinned by the caller). -/
+def auditTypes (types : Array Name) :
+    CoreM (Array String × Array GroupFacts × Array (Profile × Nat) × Array (Name × Profile)) := do
   let env ← getEnv
   let recorded : NameSet := (generatedTypeExt.getState env).foldl (·.insert ·) {}
   let mut out : Array String := #[]
@@ -118,6 +175,7 @@ def auditTypes (types : Array Name) : CoreM (Array String × Array GroupFacts ×
   -- Safety and axioms.
   let mut tally : Array (Profile × Nat) := #[(.none, 0), (.proof, 0), (.classical, 0), (.beyond, 0)]
   let mut memo : AxiomMemo := {}
+  let mut dataInPred : Array (Name × Profile) := #[]
   for g in groups do
     let core := g.members ++ g.ctors ++ g.recursors
     for n in core ++ g.auxiliaries.map (·.1) do
@@ -126,15 +184,19 @@ def auditTypes (types : Array Name) : CoreM (Array String × Array GroupFacts ×
       memo := memo'
       let prof := Profile.ofAxioms (rep.map (·.1))
       tally := tally.map fun (q, k) => if q == prof then (q, k + 1) else (q, k)
-      -- A theorem, or anything in the group of an inductive predicate, may use the proof axioms:
-      -- a predicate's indices mention proofs and instances (REPORT-E6, F-types).
+      -- A theorem may use the proof axioms. So may, in the group of an inductive predicate, a proof
+      -- or a predicate family: a predicate's indices mention proofs and instances (REPORT-E6 F4,
+      -- M5). In a group of types in `Type`, nothing else may.
       let isThm := (env.find? n) matches some (.thmInfo _)
+      let proofish ← if g.predicate then proofLike ((env.find? n).map (·.type) |>.getD default) else pure false
+      -- A constant of a predicate group that can compute data: its profile is pinned (M5).
+      if g.predicate && !isThm && !proofish then dataInPred := dataInPred.push (n, prof)
       let ceiling : Profile := if isThm || g.predicate then .proof else .none
       unless prof.le ceiling do
         for (ax, p) in rep do
           unless (isThm || g.predicate) && proofAxioms.contains ax do
             out := out.push s!"T5 {n}: uses {ax}, outside profile {ceiling.name}: {renderPath p}"
-  return (out, groups, tally)
+  return (out, groups, tally, dataInPred.qsort (fun a b => a.1.lt b.1))
 
 /-- The summary line of a passing type audit. -/
 def summary (types : Array Name) (groups : Array GroupFacts) (tally : Array (Profile × Nat)) : String :=
@@ -144,24 +206,55 @@ def summary (types : Array Name) (groups : Array GroupFacts) (tally : Array (Pro
   s!"type audit: {types.size} generated types in {groups.size} groups; {ctors} constructors, \
     {recs} recursors, {auxs} auxiliaries; every constant safe and total; profiles: {renderTally tally}"
 
+/-- The pinned line of M5: the constants of predicate groups that can compute data, with their
+profiles. The ones at profile `none` are counted; the others are named, so that a change of profile
+moves the pin. -/
+def pinnedData (groups : Array GroupFacts) (ds : Array (Name × Profile)) : String :=
+  let other := ds.filter (·.2 != .none)
+  let named := other.toList.map fun (n, p) => s!"{n} ({p.name})"
+  s!"type audit: {(groups.filter (·.predicate)).size} groups of inductive predicates; {ds.size} of their constants can compute data, {ds.size - other.size} at profile none; others: {named}"
+
 /-- `#audit_types`: the type audit of every recorded generated type; an error fails the build. It
 fails when nothing was recorded, so a broken record cannot pass vacuously. On success it records
 the types as checked (kind `type`) for the coverage check. -/
 elab "#audit_types" : command => do
   let types := generatedTypeExt.getState (← getEnv)
   if types.isEmpty then throwError "type audit: no generated types recorded"
-  let (bad, groups, tally) ← liftCoreM (auditTypes types)
+  let (bad, groups, tally, dataInPred) ← liftCoreM (auditTypes types)
   for e in bad do logError e
   if bad.isEmpty then
     recordChecked .type types
     logInfo (summary types groups tally)
+    logInfo (pinnedData groups dataInPred)
 
 /-- `#audit_type_decls T …`: the type audit of named types, as if recorded (for fixtures); records
 nothing. -/
 elab "#audit_type_decls " ids:ident* : command => do
   let names ← ids.mapM fun id => liftTermElabM <| realizeGlobalConstNoOverloadWithInfo id
-  let (bad, groups, tally) ← liftCoreM (auditTypes names)
+  let (bad, groups, tally, dataInPred) ← liftCoreM (auditTypes names)
   for e in bad do logError e
-  if bad.isEmpty then logInfo (summary names groups tally)
+  if bad.isEmpty then
+    logInfo (summary names groups tally)
+    logInfo (pinnedData groups dataInPred)
+
+-- M5 on a fixture: a predicate with large elimination (one constructor, no fields) has a recursor
+-- `casesOn` and `recOn` into any sort, which can compute data; the audit counts them (and would name
+-- any of them not at profile `none`).
+/-- A proposition whose recursor eliminates into every sort. -/
+inductive E7Large : Prop where
+  | mk
+
+/--
+info: type audit: 1 generated types in 1 groups; 1 constructors, 1 recursors, 2 auxiliaries; every constant safe and total; profiles: 5 none
+---
+info: type audit: 1 groups of inductive predicates; 3 of their constants can compute data, 3 at profile none; others: []
+-/
+#guard_msgs in
+run_cmd do
+  -- Recorded only for the audit's run; the environment is restored, so this module records nothing.
+  let env ← getEnv
+  recordGeneratedTypes #[`Audit.Types.E7Large]
+  elabCommand (← `(#audit_type_decls Audit.Types.E7Large))
+  setEnv env
 
 end Audit.Types

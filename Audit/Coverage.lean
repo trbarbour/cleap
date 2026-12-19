@@ -22,17 +22,19 @@ declaration name** (doc/TASK-E6.md Q1): kinds `decl` (`generatedExt`), `proof` (
    nothing to audit, and takes the pairs **the audit commands run in the job's own module** report
    having checked (`auditRunExt`): **checked**. A job that imports a module and doesn't run the
    audit on it contributes nothing for it (Q2), whatever that module's own audit commands recorded;
-5. requires every count-gate bypass (`Cleap.Meta.gateBypasses`) found in the main environment, or in
-   a module loaded on its own, to be among the bypasses a run of `#count_gate_audit` in a job's own
-   module reported when it ran (`auditBypassExt`), which its pinned output lists: the gate audit then
-   covers the main environment, not only a job's imports, and a bypass declared after the audit
-   command is not counted;
+5. with the ordinary jobs, requires that there is **no** count-gate bypass (`Cleap.Meta.gateBypasses`)
+   in the main environment or in a module loaded on its own, and that no job's gate audit reported one
+   (step E7.2): the deliberate bypasses are a fixture's. With jobs named by `--job` (a test
+   configuration), requires each such bypass to be among those a run of `#count_gate_audit` in a job's
+   own module reported when it ran (`auditBypassExt`), which its pinned output lists; a bypass declared
+   after the audit command is not counted (step E6.1);
 6. runs **the owner scan** (step E5.2, `Cleap.Meta.ownerScan`) in the main environment and in each
    module loaded separately, and reports the union (J6): an instance of a runtime class on an owned
    lift, exported from a module outside its owner's, fails, named with its module;
 7. compares expected and checked **by pair**, both ways (`coverageDiff`): an expected pair no job
    checked fails, naming it and its module, even when the totals agree (C4, C5); so does a checked
-   pair nothing expects. It prints the expected and checked counts per kind.
+   pair nothing expects. It prints, per kind, the three states (step E7.6): expected, examined and
+   verdict met (`countsLine`).
 
 `--expect M...` is a test configuration (T2): the expected pairs come from the environment of `M...`
 instead of the main environment, steps 1, 3 and the fixture rules for `M...` are skipped.
@@ -203,10 +205,22 @@ def parseRecord (l : Loaded) (line : String) : Except String Loaded := do
 #guard ((parseRecord {} "[\"chk\",\"gate\",[\"M\"],[\"q\",\"countGate\"]]").toOption.map (·.chks)) ==
   some #[(.gate, `q.countGate, `M)]
 
-/-- Expected and checked counts per audit kind, as printed (acceptance criterion 1). -/
+/-- **The three states** per audit kind (step E7.6, doc/TASK-E7.md M8): a pair is *expected* (a
+production module recorded it), *examined* (an audit command run in a job's own module reports having
+checked it), and its *verdict met* policy. For `decl`, `proof` and `type` the audit commands record a
+pair only after every check on it passed, so a recorded examination is a met verdict, and the third
+count is the second. For `gate`, `#count_gate_audit` records every declared gate whatever it finds;
+its verdict is its output, which the job pins (`#guard_msgs`), so the third count rests on that pin
+and is marked so. -/
 def countsLine (expected : Array (AuditKind × Name × Name)) (checked : Array (AuditKind × Name)) : String :=
   ", ".intercalate <| AuditKind.all.map fun k =>
-    s!"{k.name} {(expected.filter (·.1 == k)).size} expected / {(checked.filter (·.1 == k)).size} checked"
+    let x := (checked.filter (·.1 == k)).size
+    let met := if k == .gate then s!"{x} met (by the job's pinned output)" else s!"{x} met"
+    s!"{k.name} {(expected.filter (·.1 == k)).size} expected / {x} examined / {met}"
+
+#guard countsLine #[(.decl, `a, `M), (.gate, `g, `M)] #[(.decl, `a), (.gate, `g)] =
+  "decl 1 expected / 1 examined / 1 met, proof 0 expected / 0 examined / 0 met, \
+   gate 1 expected / 1 examined / 1 met (by the job's pinned output), type 0 expected / 0 examined / 0 met"
 
 /-- Runs one load in a child process (this executable with `--load`). -/
 def loadInChild (mods : List Name) : IO Loaded := do
@@ -300,9 +314,19 @@ def main (args : List String) : IO UInt32 := do
   -- A fixture's bypass is expected to fail (`Cleap.Tests.E6GateJobLate`); fixtures are kept out of
   -- the main environment (H7), but a module loaded separately may import one (`CleapTests`).
   bypasses := bypasses.filter fun (_, m) => !fixtures.contains m || allowed.contains m
-  for (b, _) in bypasses do
-    unless gateJobBypasses.contains b do
+  -- With the ordinary jobs no bypass is allowed at all, pinned or not (step E7.2, doc/TASK-E7.md
+  -- M2): the deliberate ones live in a fixture (`Cleap.Tests.E7GateBypass`). A run naming its jobs
+  -- (`--job`) is a test configuration and keeps E6's rule: a bypass must be one a gate job reported.
+  let ordinary := a.jobs.isEmpty
+  for (b, m) in bypasses do
+    if ordinary then
+      errs := errs.push s!"E7: `{b}` (in {m}) uses the count gate without `count_gate`; the ordinary audit jobs allow no bypass"
+    else unless gateJobBypasses.contains b do
       errs := errs.push s!"E6: `{b}` uses the count gate without `count_gate` and no job's `#count_gate_audit` reported it when it ran"
+  if ordinary then
+    for b in gateJobBypasses.toList do
+      unless bypasses.any (·.1 == b) do
+        errs := errs.push s!"E7: a gate job reported the bypass `{b}`; the ordinary audit jobs allow no bypass"
   -- 6. The owner scan's union.
   -- A fixture's instance is expected to fail (C4's fixture); fixtures are kept out of the main
   -- environment (H7) but a module loaded separately may import one (`CleapTests`).
@@ -315,7 +339,7 @@ def main (args : List String) : IO UInt32 := do
   for e in errs.toList ++ gaps do IO.eprintln s!"coverage: {e}"
   if errs.isEmpty && gaps.isEmpty then
     IO.println s!"coverage: {expected.size} pairs to audit in {main.length} modules (and {if testConfig then 0 else separateModules.length} \
-      loaded separately, recording none), each checked by the audit jobs {jobs}; {bypasses.size} count-gate bypasses, each pinned by a gate job; \
+      loaded separately, recording none), each checked by the audit jobs {jobs}; {if ordinary then "no count-gate bypass (the ordinary jobs allow none)" else s!"{bypasses.size} count-gate bypasses, each reported by a gate job"}; \
       owner scan: {owners.size} instances on owned lifts, none outside its owner"
     return 0
   IO.eprintln s!"coverage: {gaps.length} differences between expected and checked pairs, {errs.size} other violations"

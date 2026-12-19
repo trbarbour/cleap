@@ -103,7 +103,8 @@ def keptP (n : Branch × Nat) : List (Branch × Nat) :=
   (prune S solver pol kids (split n.2 kids.length)).1
 
 theorem pvisit_fstP (n : Branch × Nat) (r : PResult α) :
-    (pvisit S solver pol t n r).1 = keptP S solver pol t n := rfl
+    (pvisit S solver pol t n r).1 = keptP S solver pol t n := by
+  rw [pvisit_eq]; rfl
 
 /-- A path under a policy, as `CreditPath`. -/
 inductive CreditPathP (A : Nat) : Branch × Nat → Branch × Nat → Nat → Nat → Prop

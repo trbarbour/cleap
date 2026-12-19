@@ -280,7 +280,7 @@ theorem grecAll_answers : ∀ (L : List (Branch × Nat)) (r : PResult α) {n : B
   | m :: L, r, n, v, hn, hv => by
     rcases List.mem_cons.mp hn with rfl | hn
     · exact grecAll_answers_mono S solver slice t L _
-        (by show _ ∈ (precord S n r _).answers; rw [hv]; simp [precord])
+        (by rw [pvisit_eq]; show _ ∈ (precord S n r _).answers; rw [hv]; simp [precord])
     · exact grecAll_answers L _ hn hv
 
 /-- **H4, local discovery** (W4). Under bounded branching by `A`, a joint derivation of depth `d`
@@ -291,7 +291,8 @@ theorem local_discovery {A : Nat} (hA : BBranching S t A) {d : Nat} {b : Branch}
     (hD : JDerivation S t σ d b v) (credit : Nat) {budget : Nat} (hb : width A d ≤ budget) :
     ∃ k m, (⟨v, b⟩, k) ∈ (pbfs S solver slice t credit budget).answers ∧
       CreditPath S solver slice t A (Branch.root, credit) (b, k) d m ∧ m ≤ d := by
-  have hch : ∀ n r, (pvisit S solver slice t n r).1 = kept S solver slice t n := fun _ _ => rfl
+  have hch : ∀ n r, (pvisit S solver slice t n r).1 = kept S solver slice t n :=
+    pvisit_fst S solver slice t
   obtain ⟨k, m, hk, hp, hmd⟩ := hD.1.toKept S solver slice t hA (root := (Branch.root, credit)) 0 credit
     (by simp [glevels])
   have hc := gcount_le_width (kept_length_le S solver slice t hA) (Branch.root, credit) d
@@ -402,7 +403,7 @@ theorem not_exhaustive_of_cutPath (h : CutPath S t Branch.root) (solver : List A
         obtain ⟨c, hc'⟩ := prune_keep S solver slice _
           (split n.2 (bchildren S n.1 (BranchProbe.bprobe n.1 t)).length)
           (by rw [split_length]; exact Nat.le_refl _) _ hc (fun f => by unfold refute; rw [hl]; rfl)
-        exact ⟨(_, c), hc', hp⟩)
+        exact ⟨(_, c), by rw [pvisit_eq]; exact hc', hp⟩)
   simp only [PSearchResult.exhaustive, searchP, Flags.exhaustive, Bool.and_eq_false_iff,
     Bool.not_eq_false', List.isEmpty_eq_false_iff]
   by_cases hb : Bad (pbfs S solver slice t credit budget)

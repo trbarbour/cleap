@@ -203,9 +203,7 @@ set -e
 [ "$rc" -eq 1 ] || fail "coverage accepted the jobs without the gate job (T1)"
 grep -qF "E6: gate Cleap.Tests.Exhibits.zero2.countGate (recorded in Cleap.Tests.CapsuleCount) is checked by no audit job" <<<"$out" \
   || fail "coverage did not name an unchecked gate (T1): $out"
-grep -qF "gate 6 expected / 0 checked" <<<"$out" || fail "coverage did not count the gates (T1): $out"
-grep -qF "E6: \`Cleap.Tests.CapsuleCount.bypassFixture\` uses the count gate without \`count_gate\`" <<<"$out" \
-  || fail "coverage did not name a bypass outside every gate job (T1): $out"
+grep -qF "gate 6 expected / 0 examined" <<<"$out" || fail "coverage did not count the gates (T1): $out"
 # T2: a fixture with a recorded gate, imported by a job that doesn't run the gate audit: fails (Q2);
 #     the same job with the gate audit passes.
 set +e
@@ -263,6 +261,19 @@ set -e
 [ "$rc" -ne 0 ] || fail "the type audit accepted a recorded type whose constructor is not safe (T3)"
 grep -qF "T4 E6T3b.mk: unsafe" <<<"$out" || fail "the type audit did not name the constructor (T3): $out"
 rm -rf "$tmp"
+
+# 8. Step E7 (doc/TASK-E7.md T2): the ordinary jobs allow no count-gate bypass. The fixture with the
+#    three deliberate bypasses, put where the ordinary jobs are held to it: coverage fails, naming each
+#    (whatever any pin says). Its own run of the gate audit reports them (pinned in the fixture).
+set +e
+out=$(lake exe coverage --expect Cleap.Tests.E7GateBypass 2>&1)
+rc=$?
+set -e
+[ "$rc" -eq 1 ] || fail "coverage with the ordinary jobs accepted a count-gate bypass (E7 T2)"
+for b in bypassFixture consumeFixture transportFixture; do
+  grep -qF "E7: \`Cleap.Tests.E7GateBypass.$b\` (in Cleap.Tests.E7GateBypass) uses the count gate without \`count_gate\`; the ordinary audit jobs allow no bypass" <<<"$out" \
+    || fail "coverage did not name the bypass $b under the ordinary jobs (E7 T2): $out"
+done
 
 echo "test-checks: all checks reject their fixtures"
 ./scripts/check-source-deps.sh --self-test  # D1, D2 of doc/TASK-S1.md (CS1)

@@ -95,6 +95,7 @@ def exampleModules : List Entry := [
     (`Cleap.Bridge.G1Mutant, "the mutant test of step G1.4 (T1, Y5)"),
     (`Cleap.Bridge.G1Query, "the query tests of step G1.3 (T2, T4)"),
     (`Cleap.Bridge.G1Scratch, "the scratch test of step G1 (T3)"),
+    (`Cleap.Bridge.G2Query, "the query tests of step G2 (T1-T7, B1-B4)"),
     (`Cleap.Bridge.GeneratedEvidenceTests, ""),
     (`Cleap.Bridge.GuardSupp, ""),
     (`Cleap.Bridge.KxChoice, ""),
@@ -148,6 +149,7 @@ def exampleModules : List Entry := [
     (`Cleap.Bridge.S10Surface, "step S10's surface pins (I7)"),
     (`Cleap.Bridge.S10Tests, "step S10's tests: legality per reference"),
     (`Cleap.Bridge.S11Tests, "step S11's tests: one preparation per visited post"),
+    (`Cleap.Bridge.S12Tests, "step S12's tests: one decision in the pruned visit"),
     (`Cleap.Bridge.S5Call5, ""),
     (`Cleap.Bridge.S5Guard, ""),
     (`Cleap.Bridge.SlotA, ""),
@@ -195,6 +197,9 @@ def exampleModules : List Entry := [
     (`Cleap.Tests.Counters, ""),
     (`Cleap.Tests.DeliveryPolicy, ""),
     (`Cleap.Tests.Derive, ""),
+    (`Cleap.Tests.E7Shape, "one product TypedShape with both owner modules; no record of selections (step E7)"),
+    (`Cleap.Tests.E7ShapeGen, "the product's TypedShape with only Cleap.Std.ProdGen imported (step E7.1)"),
+    (`Cleap.Tests.E7ShapeInst, "the product's TypedShape with only Cleap.Std.ProdInst imported (step E7.1)"),
     (`Cleap.Tests.EmptyLog, ""),
     (`Cleap.Tests.Evidence, ""),
     (`Cleap.Tests.ExactStore, ""),
@@ -297,7 +302,8 @@ def fixtureModules : List Entry := [
     (`Cleap.Tests.E6GateFixture, "a declared count gate, audited by no production job (step E6.1, T2)"),
     (`Cleap.Tests.E6GateJob, "a job that imports a gate and doesn't audit it (step E6.1, T2)"),
     (`Cleap.Tests.E6GateJobGated, "T2's control: the same job with the gate audit (step E6.1)"),
-    (`Cleap.Tests.E6GateJobLate, "a bypass declared after the gate audit, which must not count as audited (step E6.1)")
+    (`Cleap.Tests.E6GateJobLate, "a bypass declared after the gate audit, which must not count as audited (step E6.1)"),
+    (`Cleap.Tests.E7GateBypass, "the count gate's three deliberate bypasses, out of every production module (step E7.2)")
   ]
 
 /-- An import that the table forbids, kept until the part that removes it (H13). -/
