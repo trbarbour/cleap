@@ -480,7 +480,8 @@ equation's variables); every `idAt j t` with `t` built from `s` is a local alloc
 path is not searched again. A sub-supply handed to anything else is refused, not classified.
 Supply aliases (`have t := site 0 s`) are substituted first (`zetaSupplies`). A bound function
 that captures a sub-supply (`let g := k (site 0 s)`) is refused: binding a function, unlike binding
-a call's result, does not share its later calls. Each occurrence is
+a call's result, does not share its later calls; so is a callback that uses a sub-supply passed to
+anything but a choice or a match, which may call it more than once. Each occurrence is
 its own identity: the walker reads the body before inlining (`G.eq_def`), where a call bound by
 `let`/`have` occurs once. -/
 def summaryGo (G : Name) (s : Expr) (params : Array (Expr × Option String)) :
@@ -492,6 +493,16 @@ def summaryGo (G : Name) (s : Expr) (params : Array (Expr × Option String)) :
           results, so the shape is refused"
     let mut acc := acc
     let head := e.getAppFn
+    -- a callback that uses a sub-supply may be called any number of times by its callee: only a
+    -- choice (one alternative per path) and a match (one arm) are modelled
+    if a.isLambda && (a.find? fun x => x.isAppOfArity ``Cleap.Supply.site 2 ||
+        x.isAppOfArity ``Cleap.Supply.idAt 2).isSome then
+      let ok ← match head with
+        | .const n _ => pure (n == ``Cleap.choice2 || n == ``KicsLean.NonDet.choice || (← isMatcher n))
+        | _ => pure false
+      unless ok do
+        throwError "a callback that uses a sub-supply is passed to `{head}`, whose calls of it are \
+          not modelled: refused"
     let prim := head.isConstOf ``Cleap.Supply.site || head.isConstOf ``Cleap.Supply.idAt
     let ap ← sitePath s a
     if let some p := ap then
@@ -930,6 +941,21 @@ error: a function capturing a sub-supply is bound by `let`: its later calls woul
 -/
 #guard_msgs in #eval summaryOf ``hoPartial (sup := 1) (cont := none)
 
+/-- A combinator that calls its callback twice. -/
+def twice (f : N.L → N.L) (x : N.L) : N.L := Cleap.choice2 (Cleap.Supply.idAt 9 []) (fun _ => f x) fun _ => f (f x)
+
+/-- A level that passes a callback using `site 0 s` to `twice`: refused, since `twice` may call it
+twice at one supply. -/
+def hoCallback (k : Supply → N.L → N.L) (s : Supply) (x : N.L) : N.L :=
+  match x with
+  | .succ x' => twice (fun y => k (Cleap.Supply.site 0 s) y) x'
+  | x' => x'
+
+/--
+error: a callback that uses a sub-supply is passed to `twice`, whose calls of it are not modelled: refused
+-/
+#guard_msgs in #eval summaryOf ``hoCallback (sup := 1) (cont := none)
+
 /-- A named callee whose summary delegates to an unknown function: refused, so wrapping an unknown
 callee in a known one does not bypass the refusal. -/
 def wrapMissing : SumEnv := [(.fn "f", [{ ident := [0], path := [0], kind := .delegate (.fn "missing") }])]
@@ -960,7 +986,9 @@ info: Except.error "the summary supplied for `k` delegates [0, 0] to a callee wi
 
 /--
 info: [Except.ok [{ ident := [0], path := [1], kind := Cleap.Bridge.Regions.UseKind.alloc },
-  { ident := [1], path := [0], kind := Cleap.Bridge.Regions.UseKind.delegate (Cleap.Bridge.Regions.Callee.param "k") },
+  { ident := [1],
+    path := [0],
+    kind := Cleap.Bridge.Regions.UseKind.delegate (Cleap.Bridge.Regions.Callee.resolved "k") },
   { ident := [1, 0], path := [0, 0], kind := Cleap.Bridge.Regions.UseKind.alloc }],
  Except.error "the summary supplied for `k` reaches the region [], outside the region [0] delegated to it",
  Except.error "no summary is supplied for the higher-order callee `k`"]
@@ -998,6 +1026,15 @@ info: [Except.error "the callee `addC` has no summary: an unknown callee is refu
   { ident := [1], path := [1], kind := Cleap.Bridge.Regions.UseKind.alloc }]]
 -/
 #guard_msgs in #eval [instantiate [] namedSum, instantiate [(.fn "addC", addCSum)] namedSum]
+
+/-- An instantiated higher-order summary composes into another caller: its delegation to `k` is
+marked resolved. -/
+def hoComposed : Except String Summary := do
+  let flat ← instantiate hoGood hoSum
+  instantiate [(.fn "f", flat)] [{ ident := [0], path := [0], kind := .delegate (.fn "f") }]
+
+/-- info: true -/
+#guard_msgs in #eval hoComposed.toBool
 
 /-- **I4 on T5.** The accepted instantiation's table passes the root check with the caller's
 region alone, and the table check. -/

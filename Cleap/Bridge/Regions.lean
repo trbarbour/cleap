@@ -705,6 +705,8 @@ inductive Callee where
   | self
   | fn (name : String)
   | param (name : String)
+  /-- A higher-order argument already instantiated: its supplied summary follows in the summary. -/
+  | resolved (name : String)
   deriving DecidableEq, Repr
 
 /-- Delegation or local allocation (G5). -/
@@ -850,6 +852,8 @@ def Summary.callSites (sum : Summary) : Except String CallSites := do
         summary of its own is composed by `instantiate`, not a call site of the level"
     | .delegate (.param k), _ => throw s!"identity {u.ident} delegates {u.path} to the higher-order \
         callee `{k}`: its summary is supplied at instantiation"
+    | .delegate (.resolved k), _ => throw s!"identity {u.ident} delegates {u.path} to the instantiated \
+        callee `{k}`: an instantiated summary is composed, not a call site of the level"
     | _, p => throw s!"identity {u.ident} uses the subregion {p}, deeper than one site"
   return { recs := recs.eraseDups, allocs := allocs.eraseDups }
 
@@ -886,7 +890,7 @@ abbrev SumEnv := List (Callee × Summary)
 needs nothing; a named function needs its summary in `env`; a higher-order argument inside a
 supplied summary must already have been instantiated, so it is never known here. -/
 def calleeKnown (env : SumEnv) : UseKind → Bool
-  | .alloc | .delegate .self => true
+  | .alloc | .delegate .self | .delegate (.resolved _) => true
   | .delegate (.fn g) => env.any (·.1 == .fn g)
   | .delegate (.param _) => false
 
@@ -900,7 +904,7 @@ delegates to a callee with no summary here (`calleeKnown`) is refused. A supplie
 summaries cover every supply, so they are not expanded again. -/
 def instUse (env : SumEnv) (u : Use) : Except String Summary :=
   match u.kind with
-  | .alloc | .delegate .self => .ok [u]
+  | .alloc | .delegate .self | .delegate (.resolved _) => .ok [u]
   | .delegate (.fn f) =>
     match env.find? (·.1 == .fn f) with
     | none => .error s!"the callee `{f}` has no summary: an unknown callee is refused"
@@ -923,7 +927,8 @@ def instUse (env : SumEnv) (u : Use) : Except String Summary :=
         match cs.find? (fun v => !calleeKnown env v.kind) with
         | some v => .error s!"the summary supplied for `{k}` delegates {v.path} to a callee with no \
             summary here ({repr v.kind})"
-        | none => .ok (u :: cs.map fun v => { v with ident := u.ident ++ v.ident })
+        | none => .ok ({ u with kind := .delegate (.resolved k) } ::
+            cs.map fun v => { v with ident := u.ident ++ v.ident })
 
 /-- **G7. Instantiation**: each entry instantiated, then the identity check on the result. -/
 def instantiate (env : SumEnv) (sum : Summary) : Except String Summary := do
