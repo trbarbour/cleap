@@ -18,7 +18,10 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # A near-full rebuild (a PR that changes a low-level module and starts before main's
+    # newest Lake cache is saved) took 21 minutes on 19 December and grows with each brief;
+    # 30 cut such runs off. 60 still stops a build that hangs.
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
 
