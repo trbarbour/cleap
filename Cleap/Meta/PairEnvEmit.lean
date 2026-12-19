@@ -1,5 +1,6 @@
 import Cleap.Meta.PairGen
 import Cleap.Bridge.PairEnvKit
+import Cleap.Bridge.PairEnvAtom
 
 /-!
 # Cleap.Meta.PairEnvEmit: the generated source theorem of a pair query (steps V9.3–V9.5)
@@ -325,11 +326,244 @@ def checkShape (P : Expr) : MetaM (Option (Expr × Expr) × Expr) := do
         fuel 1 differ)"
   return (gC?, mkT)
 
+/-! ## The joint route (step V11.4): an atom guard on a projection of a free pair
+
+doc/TASK-V11.md K4; Fable's ruling 1 on V11 (item 5). The reader's term is `let x₁ := free; …;
+(let y := xᵢ.k; atom r [(c, y)] d) &> e`, the program `guard g (.atom a) T` at every fuel, `a` the
+single-term atom on `.arg k (.prog p)`. Emitted: `q.guard_shape` (the key equation, J3) and
+`q.sourceA`, the fixed joint statement, as one application of `SourceLevelA.env_rule2` with the
+guard reader `GSA`/`GCA` and the result reader built from `var` (a scalar hole or a pair hole on
+one root, J1), `pair`, and `proj` (a projection of a pair variable). Refused by name: an atom of two
+or more terms, an atom on a variable that is not a projection, a `failed` binding, a private
+unknown, a second guard, a pair of pairs on one root. -/
+
+/-- A shared binding's realisation on the joint route: its root, the lifted type (syntax), and
+whether it is a pair of numbers. -/
+structure JRoot where
+  root : List Nat
+  ty : Term
+  isPair : Bool
+
+/-- The lifted type of a pair of numbers. -/
+def pairNTy : MetaM Term := `(Prod.L Cleap.Tests.N.L Cleap.Tests.N.L)
+
+/-- Records binding `k`'s realisation, refusing two different ones. -/
+def jset (sh : IO.Ref (Array (Option JRoot))) (k : Nat) (r : JRoot) : MetaM Unit := do
+  let s ← sh.get
+  match s[k]! with
+  | none => sh.set (s.set! k (some r))
+  | some r' =>
+    unless r'.root == r.root && r'.isPair == r.isPair do
+      refuseP m!"the shared binding {k + 1} is realised on two roots ({r'.root} and {r.root})"
+
+/-- The result reader: soundness, completeness and no-atom syntax for a source result against its
+target. -/
+partial def jmatch (sh : IO.Ref (Array (Option JRoot))) (nb : Nat) (hq : List Nat → MetaM Term)
+    (src tgt : Expr) : MetaM (Term × Term × Term) := do
+  let (c, args) ← view src
+  let (h, hargs) ← view tgt
+  if c == ``Cleap.Source.Tm.var then
+    let k := nb - 1 - (← varIdx args.back!)
+    if h == ``Prod.L.hole then
+      let some p ← progRoot hargs.back! | refuseP m!"a pair hole that is not on a root:{indentExpr tgt}"
+      unless ← isDefEq (← inferType src) (← mkAppM ``Cleap.Source.Tm #[args[0]!,
+          ← mkAppM ``Cleap.Source.Ty.pair #[mkConst ``Cleap.Source.Ty.nat, mkConst ``Cleap.Source.Ty.nat]]) do
+        refuseP m!"a pair variable that is not a pair of numbers (the joint route reads `nat × nat`)"
+      jset sh k ⟨p, ← pairNTy, true⟩
+    else
+      let some (_, α) := holeTable.find? (·.1 == h)
+        | refuseP m!"a variable whose target is not a hole of the table or a pair hole:{indentExpr tgt}"
+      let some p ← progRoot hargs.back! | refuseP m!"a hole that is not on a root:{indentExpr tgt}"
+      jset sh k ⟨p, mkCIdent α, false⟩
+    return (← `(Cleap.Bridge.PairEnvKit.FS.var fun _ => rfl),
+      ← `(Cleap.Bridge.PairEnvKit.FC.var fun _ => rfl), ← `(KicsLean.BranchTerm.noAtom_hole _))
+  if c == ``Cleap.Source.Tm.pair then
+    unless h == ``Prod.L.mk do refuseP m!"a source pair whose target is not `mk`:{indentExpr tgt}"
+    let (s₁, c₁, n₁) ← jmatch sh nb hq args[args.size - 2]! hargs[hargs.size - 2]!
+    let (s₂, c₂, n₂) ← jmatch sh nb hq args.back! hargs.back!
+    return (← `(Cleap.Bridge.PairEnvKit.FS.pair $s₁ $s₂), ← `(Cleap.Bridge.PairEnvKit.FC.pair $c₁ $c₂),
+      ← `(Cleap.Std.ProdBranch.NoAtom.mk $n₁ $n₂))
+  if c == ``Cleap.Source.Tm.fst || c == ``Cleap.Source.Tm.snd then
+    let (vc, vargs) ← view args.back!
+    unless vc == ``Cleap.Source.Tm.var do
+      refuseP m!"a projection of `{tmName vc}`, not of a pair variable"
+    let k := nb - 1 - (← varIdx vargs.back!)
+    unless h == ``Cleap.Tests.N.L.hole do
+      refuseP m!"a projection whose target is not a number hole:{indentExpr tgt}"
+    let (ac, aargs) ← view hargs.back!
+    unless ac == ``KicsLean.ID.arg do refuseP m!"a projection whose target is not a field ID"
+    let idx ← natLit aargs[0]!
+    let want := if c == ``Cleap.Source.Tm.fst then 0 else 1
+    unless idx == want do refuseP m!"a projection against the other field's ID"
+    let some p ← progRoot aargs[1]! | refuseP m!"a field of a pair that is not on a root"
+    jset sh k ⟨p, ← pairNTy, true⟩
+    let pj ← if c == ``Cleap.Source.Tm.fst then `(Cleap.Bridge.PairEnvAtom.Proj.fst)
+      else `(Cleap.Bridge.PairEnvAtom.Proj.snd)
+    let hqS ← hq p
+    return (← `(Cleap.Bridge.PairEnvAtom.FS.proj $hqS (fun _ => rfl) $pj),
+      ← `(Cleap.Bridge.PairEnvAtom.FC.proj $hqS (fun _ => rfl) $pj), ← `(KicsLean.BranchTerm.noAtom_hole _))
+  if c == ``Cleap.Source.Tm.let_ then
+    refuseP m!"a private unknown in the result beside an atom guard (the joint route covers \
+      shared roots only)"
+  if c == ``Cleap.Source.Tm.guard then refuseP m!"a second guard (the joint route reads one)"
+  refuseP m!"the construct `{tmName c}` in the result, outside the joint route (var, pair, proj)"
+
+/-- **The joint route.** -/
+def emitJoint (q : Name) (P gE CE T : Expr) : TermElabM MessageData := do
+  let src ← Cleap.Bridge.Extract.ofDecl q
+  let (stmt, _) ← Cleap.Meta.statementOf .source q P
+  unless stmt.isAppOf ``Cleap.Bridge.SourceLevelA do
+    refuseP m!"an atom guard, but `{q}`'s fixed `source` statement is not joint"
+  -- The shared bindings: all `free`.
+  let mut body := src
+  let mut binds : Array Expr := #[]
+  repeat
+    let (c, args) ← view body
+    if c != ``Cleap.Source.Tm.let_ then break
+    let b := args[args.size - 2]!
+    let (bc, _) ← view b
+    unless bc == ``Cleap.Source.Tm.free do
+      refuseP m!"a shared binding whose term is `{tmName bc}` beside an atom guard (the joint route \
+        reads `free` bindings only)"
+    binds := binds.push b
+    body := args.back!
+  let nb := binds.size
+  let (bc, bargs) ← view body
+  unless bc == ``Cleap.Source.Tm.guard do
+    refuseP m!"the source and the program disagree on the guard"
+  let ec := bargs[bargs.size - 2]!
+  let res := bargs.back!
+  -- The source guard: `let y := x.k; atom r [(c, y)] d`.
+  let (lc, largs) ← view ec
+  unless lc == ``Cleap.Source.Tm.let_ do
+    refuseP m!"an atom guard whose condition is `{tmName lc}`, not an atom on a projection"
+  let (pc, pargs) ← view largs[largs.size - 2]!
+  unless pc == ``Cleap.Source.Tm.fst || pc == ``Cleap.Source.Tm.snd do
+    refuseP m!"an atom on `{tmName pc}`, not on a projection of a pair variable"
+  let (xc, xargs) ← view pargs.back!
+  unless xc == ``Cleap.Source.Tm.var do
+    refuseP m!"an atom on a projection of `{tmName xc}`, not of a pair variable"
+  let xE := xargs.back!
+  let kx := nb - 1 - (← varIdx xE)
+  let (ac, aargs) ← view largs.back!
+  unless ac == ``Cleap.Source.Tm.atom do
+    refuseP m!"an atom guard whose body is `{tmName ac}`"
+  let ts ← whnf aargs[aargs.size - 2]!
+  let (tc, targs) ← view ts
+  unless tc == ``List.cons && (← whnf targs.back!).isAppOf ``List.nil do
+    refuseP m!"an atom of two or more terms (the joint route reads one term)"
+  let (_, cargs) ← view targs[1]!
+  unless (← varIdx cargs.back!) == 0 do
+    refuseP m!"an atom whose term is not the projected value"
+  let relE := aargs[aargs.size - 3]!
+  let coefE := cargs[cargs.size - 2]!
+  let constE := aargs.back!
+  -- The posted atom: one term, on `.arg k (.prog p)`.
+  let (cc, ccargs) ← view CE
+  unless cc == ``KicsLean.Constraint.atom do refuseP m!"internal: not an atom guard"
+  let (_, laargs) ← view ccargs.back!
+  let (ltc, ltargs) ← view laargs[0]!
+  unless ltc == ``List.cons && (← whnf ltargs.back!).isAppOf ``List.nil do
+    refuseP m!"a posted atom of two or more terms"
+  let (_, prargs) ← view ltargs[1]!
+  let (ic, iargs) ← view prargs[prargs.size - 2]!
+  unless ic == ``KicsLean.ID.arg do refuseP m!"a posted atom on an ID that is not a field of a root"
+  let idx ← natLit iargs[0]!
+  let want := if pc == ``Cleap.Source.Tm.fst then 0 else 1
+  unless idx == want do refuseP m!"the posted atom reads the other field"
+  let some p ← progRoot iargs[1]! | refuseP m!"a posted atom on a field of a pair that is not a root"
+  -- The realisation.
+  let sh ← IO.mkRef (Array.replicate nb (none : Option JRoot))
+  jset sh kx ⟨p, ← pairNTy, true⟩
+  let ctxS ← exprToSyntax (mkConst (q ++ `ctx))
+  let hq : List Nat → MetaM Term := fun r => do
+    let rl := (r.map fun k => (Syntax.mkNumLit (toString k) : Term)).toArray
+    `((by decide : $ctxS [$rl,*] = some (.data (.prod .nat .nat))))
+  let TR ← Meta.reduce T
+  let (fsR, fcR, naR) ← jmatch sh nb hq res TR
+  let s ← sh.get
+  for i in [0:nb] do
+    if s[i]!.isNone then refuseP m!"the shared binding {i + 1} is `free` and unused: no hole realises it"
+  let mut bsE := Lean.mkConst ``Cleap.Bridge.PairEnv.Binds.nil
+  let mut R ← `(Cleap.Bridge.PairEnvKit.Real.nil)
+  for i in [0:nb] do
+    bsE ← mkAppM ``Cleap.Bridge.PairEnv.Binds.snoc #[bsE, binds[i]!]
+    let some jr := s[i]! | refuseP m!"internal: an unrealised binding"
+    let pl := (jr.root.map fun k => (Syntax.mkNumLit (toString k) : Term)).toArray
+    R ← `(Cleap.Bridge.PairEnvKit.Real.free (α := $(jr.ty)) $R [$pl,*])
+  let bsS ← exprToSyntax bsE
+  R ← `(($R : Cleap.Bridge.PairEnvKit.Real $bsS))
+  -- The key equation (J3): emitted per query.
+  let root := Lean.mkConst ``KicsLean.Supply.root
+  let t0 ← whnf (mkApp2 P (mkNatLit 0) root)
+  let shapeTy ← withLocalDeclD `n (mkConst ``Nat) fun n => do
+    mkForallFVars #[n] (← mkEq (mkApp2 P n root) t0)
+  let shapePf ← try
+      withoutErrToSorry do
+        let e ← elabTermEnsuringType (← `(by intro n; cases n <;> rfl)) shapeTy
+        synthesizeSyntheticMVarsNoPostponing
+        instantiateMVars e
+    catch ex => refuseP m!"the program is not the same guard at every fuel: {ex.toMessageData}"
+  let shapeName := q ++ `guard_shape
+  addGenTheorem shapeName shapeTy shapePf
+  Cleap.Meta.recordDeclOrigin shapeName cmdName
+  let pjS ← if pc == ``Cleap.Source.Tm.fst then `(Cleap.Bridge.PairEnvAtom.Proj.fst)
+    else `(Cleap.Bridge.PairEnvAtom.Proj.snd)
+  let ecS ← exprToSyntax ec
+  let resS ← exprToSyntax res
+  let xS ← exprToSyntax xE
+  let relS ← exprToSyntax relE
+  let coefS ← exprToSyntax coefE
+  let constS ← exprToSyntax constE
+  let TS ← exprToSyntax TR
+  let CS ← exprToSyntax CE
+  let gS ← exprToSyntax gE
+  let hqS ← hq p
+  let shapeId := mkCIdent shapeName
+  let hbc ← `(Cleap.Bridge.PairEnvKit.hbc_of $R (by decide) (by decide))
+  let val ← `(Cleap.Bridge.PairEnvJoint.SourceLevelA.env_rule2 $bsS $ecS $resS
+      (fun _ => Cleap.Bridge.PairEnvKit.Real.env $R)
+      (fun _ σ => KicsLean.LinAtom.truth σ (Cleap.Bridge.PairEnvAtom.postedAtom [$((p.map fun k => (Syntax.mkNumLit (toString k) : Term)).toArray),*] $pjS $coefS $constS $relS) = true)
+      (fun _ σ w => KicsLean.Instance σ $TS w)
+      (fun n σ w _ => by
+        rw [$shapeId:ident n]
+        exact Cleap.Bridge.PairEnvAtom.guard_atom_value σ $gS _ $naR w)
+      (Cleap.Bridge.PairEnvKit.hbs_of $R) (fun ρ _ hb _ _ => $hbc ρ hb)
+      (fun _ σ hσ ht => Cleap.Bridge.PairEnvAtom.GSA (x := $xS) hσ $hqS rfl $pjS $coefS $constS $relS ht)
+      (fun _ σ w hσ i => $fsR σ w hσ i)
+      (Cleap.Bridge.PairEnvJoint.Completes.of_keep
+        (fun _ σ hσ d => Cleap.Bridge.PairEnvAtom.GCA (x := $xS) hσ $hqS rfl $pjS $coefS $constS $relS d)
+        (fun _ σ w hσ d => $fcR σ w hσ d)))
+  let _ := CS
+  let pf ← try
+      withoutErrToSorry do
+        let e ← elabTermEnsuringType val stmt
+        synthesizeSyntheticMVarsNoPostponing
+        instantiateMVars e
+    catch ex =>
+      refuseP m!"the joint obligations do not check: {ex.toMessageData}"
+  if pf.hasMVar || pf.hasSyntheticSorry then refuseP m!"internal: the proof is not determined"
+  let name := q ++ `sourceA
+  addGenTheorem name stmt pf
+  Cleap.Meta.recordDeclOrigin name cmdName
+  Cleap.Meta.registerCapability name q .source none (origin := some cmdName)
+  let realText := String.intercalate ", " <| (List.range nb).map fun i =>
+    match s[i]! with
+    | some jr => s!"binding {i + 1}: free, the {if jr.isPair then "pair " else ""}hole on {jr.root}"
+    | none => ""
+  return m!"{name}: one application of `Cleap.Bridge.PairEnvJoint.SourceLevelA.env_rule2` (joint); \
+    key: {shapeName}; realisation: {realText}\n\
+    guard: an atom on field {idx} of the pair on {p} (GSA, GCA; keeps the realisation)\n\
+    result: keeps the realisation\nregistered as `source`"
+
 /-- The emitted proof and the lines of the report. -/
 def emit (q : Name) : TermElabM MessageData := do
   let some P ← Cleap.Meta.programOf q
     | refuseP m!"`{q}` has parameters, so it has no program"
   let (gC?, mkT) ← checkShape P
+  if let some (g, C) := gC? then
+    if (← whnf C).isAppOf ``KicsLean.Constraint.atom then
+      return ← emitJoint q P g (← whnf C) mkT
   let src ← Cleap.Bridge.Extract.ofDecl q
   -- The shared bindings, outermost first.
   let mut body := src
@@ -522,8 +756,9 @@ syntax (name := logicPairSource) "#logic_pair_source " ident : command
 /-- `#logic_pair_source q`: emits and registers `q.source` (atomic: a refusal adds nothing). -/
 @[command_elab logicPairSource] def elabLogicPairSource : Command.CommandElab := fun stx => do
   let q ← Command.liftTermElabM (queryOf stx[1])
-  if (← getEnv).contains (q ++ `source) then
-    throwError m!"#logic_pair_source: `{q ++ `source}` already exists; nothing is added"
+  for n in [q ++ `source, q ++ `sourceA] do
+    if (← getEnv).contains n then
+      throwError m!"#logic_pair_source: `{n}` already exists; nothing is added"
   let env₀ ← getEnv
   let msgs₀ := (← get).messages
   try

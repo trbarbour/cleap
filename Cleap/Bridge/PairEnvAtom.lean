@@ -214,6 +214,48 @@ theorem GCA {σ : Valuation} (hσ : OK S σ) (hq : S q = some (.data (.prod .nat
     · rw [pick_id k e₀ e₁, decode_num']
     · rw [← hs, Int.add_zero] at hr; exact hr
 
+/-! ## A projection of the pair in the result (T3) -/
+
+/-- **Rule `proj`**, soundness: `p.k` against the field hole `.arg k (.prog q)`. -/
+theorem FS.proj (hq : S q = some (.data (.prod .nat .nat)))
+    (he : ∀ σ, (E σ).get x = valOf (a := .pair .nat .nat) σ
+      (Prod.L.hole (.prog q) : Prod.L Cleap.Tests.N.L Cleap.Tests.N.L)) (k : Proj) :
+    FS (β := N) S E (k.tm (.var x)) (Cleap.Tests.N.L.hole (.arg k.idx (.prog q))) := by
+  intro σ u hσ i
+  obtain ⟨m₁, m₂, e₀, e₁, hv⟩ := pair_root hσ hq
+  have hx := he σ
+  rw [hv] at hx
+  have hu : u = Cleap.Tests.N.L.ofVal (pick k m₁ m₂) := by
+    have i' := HoleScalar.inst_hole (α := Cleap.Tests.N.L) σ (.arg k.idx (.prog q))
+      (Cleap.Tests.N.L.ofVal (pick k m₁ m₂))
+      (by rw [pick_id k e₀ e₁]; show _ = KicsLean.Tests.Milestone.num (Cleap.Tests.N.L.toVal _)
+          rw [Cleap.Tests.N.L.toVal_ofVal])
+    unfold Instance at i i'
+    have := i.symm.trans i'
+    cases this; rfl
+  subst hu
+  rw [proj_derives_iff hx, pick_val, PairRoute.enc_ofVal]
+  exact Cleap.Source.Le.refl _
+
+/-- **Rule `proj`**, completeness, keeping the valuation. -/
+theorem FC.proj (hq : S q = some (.data (.prod .nat .nat)))
+    (he : ∀ σ, (E σ).get x = valOf (a := .pair .nat .nat) σ
+      (Prod.L.hole (.prog q) : Prod.L Cleap.Tests.N.L Cleap.Tests.N.L)) (k : Proj) :
+    FC (β := N) S E (k.tm (.var x)) (Cleap.Tests.N.L.hole (.arg k.idx (.prog q))) := by
+  intro σ u hσ d
+  obtain ⟨m₁, m₂, e₀, e₁, hv⟩ := pair_root hσ hq
+  have hx := he σ
+  rw [hv] at hx
+  rw [proj_derives_iff hx, pick_val] at d
+  have hu : Faithful.enc u = Val.ofNat (pick k m₁ m₂) := (Faithful.total u).le_eq d
+  have hu' : u = Cleap.Tests.N.L.ofVal (pick k m₁ m₂) := by
+    apply Faithful.injective
+    rw [hu, PairRoute.enc_ofVal]
+  subst hu'
+  exact HoleScalar.inst_hole (α := Cleap.Tests.N.L) σ _ _
+    (by rw [pick_id k e₀ e₁]; show _ = KicsLean.Tests.Milestone.num (Cleap.Tests.N.L.toVal _)
+        rw [Cleap.Tests.N.L.toVal_ofVal])
+
 end Reader
 
 /-! ## The program side: a guard of an atom, per owner (J3, beside the key equation) -/
