@@ -55,8 +55,9 @@ def emitTypingParam (lift : Name) : CommandElabM Unit := do
     let fc ← mkConstWithLevelParams lift
     let stmt ← typedStmt env fc (← inferType fc)
     let ns := freshIdents stmt
+    let unf ← liftUnfold env lift
     addTheorem name stmt (← `(Parser.Tactic.tacticSeq|
-      intro $ns*; simp only [$(mkCIdent lift):ident]; cleap_typed [$lemmas,*]))
+      intro $ns*; simp only [$unf,*]; cleap_typed [$lemmas,*]))
   if let some why := why? then record why; return
   recordGeneratedProofs #[name]
   modifyEnv fun env => typedExt.addEntry env (lift, name)
@@ -78,8 +79,9 @@ def emitAltsParam (lift : Name) : CommandElabM Unit := do
     let fc ← mkConstWithLevelParams lift
     let stmt ← awStmt env fc (← inferType fc)
     let ns := freshIdents stmt
+    let unf ← liftUnfold env lift
     addTheorem name stmt (← `(Parser.Tactic.tacticSeq|
-      intro $ns*; simp only [$(mkCIdent lift):ident]; cleap_alts [$lemmas,*]))
+      intro $ns*; simp only [$unf,*]; cleap_alts [$lemmas,*]))
   if let some why := why? then record why; return
   recordGeneratedProofs #[name]
   modifyEnv fun env => altsExt.addEntry env (lift, name)

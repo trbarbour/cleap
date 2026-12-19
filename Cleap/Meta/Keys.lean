@@ -94,6 +94,8 @@ def keysLemmaIdents (env : Environment) : Array Ident := Id.run do
   -- The product owner's constructor (step P10.4): both fields' regions kept apart.
   if env.contains `Cleap.Std.ProdGen.mk_keys then
     out := out.push (mkCIdent `Cleap.Std.ProdGen.mk_keys)
+  if env.contains `Cleap.Std.ProdGen.hole_keys then
+    out := out.push (mkCIdent `Cleap.Std.ProdGen.hole_keys)
   return out
 
 /-- The constructor inversions of every connected type. -/
@@ -142,11 +144,13 @@ def regionOf (xs : Array Expr) (R : Expr) : MetaM Expr := do
 def argKeys (env : Environment) (σ K R x : Expr) : MetaM (Option Expr) := do
   let ty ← normArgTy (← inferType x)
   if isPlainArg ty then return none
-  if (keysConnection? env ty).isSome then return some (← keysExpr σ K regionBot x)
+  -- A pair argument (the scrutinee of a pair match, step P11): the owner's `KeyS` for pairs.
+  if (keysConnection? env ty).isSome || isKeysPair env ty then
+    return some (← keysExpr σ K regionBot x)
   unless ty.isForall do throwError "key consistency: type `{ty}` has no key lemmas"
   forallTelescopeReducing ty fun as r => do
     let r ← whnf r
-    unless (keysConnection? env r).isSome do
+    unless (keysConnection? env r).isSome || isKeysPair env r do
       throwError "key consistency: continuation result type `{r}` has no key lemmas"
     let R' ← regionOf as R
     let mut hs : Array Expr := #[]
@@ -155,7 +159,7 @@ def argKeys (env : Environment) (σ K R x : Expr) : MetaM (Option Expr) := do
         let a := as[i]
         let aty ← normArgTy (← inferType a)
         if isPlainArg aty then go (i + 1) hs
-        else if (keysConnection? env aty).isSome then
+        else if (keysConnection? env aty).isSome || isKeysPair env aty then
           withLocalDeclD (Name.mkSimple s!"ha{i}") (← keysExpr σ K regionBot a) fun ha =>
             go (i + 1) (hs.push ha)
         else throwError "key consistency: continuation argument type `{aty}` has no key lemmas"
@@ -221,10 +225,11 @@ def keysPlain (lift : Name) : CommandElabM Unit := do
   let fc ← liftTermElabM <| mkConstWithLevelParams lift
   let stmt ← liftTermElabM do keysStmt env fc (← inferType fc)
   let names := freshIdents stmt
+  let unf ← liftUnfold env lift
   liftTermElabM <| addTheorem (lift ++ `keys) stmt
     (← `(Parser.Tactic.tacticSeq|
       intro $names*
-      simp only [$(mkCIdent lift):ident]
+      simp only [$unf,*]
       cleap_keys [$lemmas,*]))
   modifyEnv fun env => keysExt.addEntry env (lift, lift ++ `keys)
   recordGeneratedProofs #[lift ++ `keys]

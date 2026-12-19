@@ -1222,16 +1222,42 @@ structure LiftOwner where
   publicModule : Name
   derivingModule : Name
   modules : List Name
+  /-- Projections the lift reads in an `atom!` operand as the owner's structural projections of
+  an unopened value (step P11.0, Fable's ruling 1): `(Prod.fst, Prod.L.fstP)`. -/
+  projections : List (Name × Name) := []
 
 /-- Types whose lift one library owner has (step P2.1; public and internal modules, step P6.5). -/
 def liftOwners : List LiftOwner :=
   [{ type := ``Prod, publicModule := `Cleap.Std.Prod, derivingModule := `Cleap.Std.ProdCore,
      modules := [`Cleap.Std.Prod, `Cleap.Std.ProdCore, `Cleap.Std.ProdJoint, `Cleap.Std.ProdStep,
        `Cleap.Std.ProdModel, `Cleap.Std.ProdInst, `Cleap.Std.ProdBranch,
-       `Cleap.Std.ProdDemand, `Cleap.Std.ProdGen] },
+       `Cleap.Std.ProdDemand, `Cleap.Std.ProdGen, `Cleap.Std.ProdProj,
+       `Cleap.Std.ProdLegal, `Cleap.Std.ProdProjSem],
+     projections := [(``Prod.fst, `Prod.L.fstP), (``Prod.snd, `Prod.L.sndP)] },
    -- Step E3 (doc/TASK-E3.md H8): the lifted bits have one owner.
    { type := ``Bool, publicModule := `Cleap.Std.Bool, derivingModule := `Cleap.Std.Bool,
      modules := [`Cleap.Std.Bool] }]
+
+/-- The rewrite of an owner's projection of a hole (`Prod.L.fstP_hole`: the field hole at
+`.arg k i`), for every projection of `liftOwners` whose lemma is in the environment (step P11.0).
+The generator's walks rewrite with these before they take a lifted body apart, so a projection
+operand of `atom!` meets the field type's hole lemmas. -/
+def projectionLemmas (env : Environment) : Array Ident := Id.run do
+  let mut out : Array Ident := #[]
+  for o in liftOwners do
+    for (_, proj) in o.projections do
+      let l := proj.appendAfter "_hole"
+      if env.contains l then out := out.push (mkCIdent l)
+  return out
+
+/-- The lemmas a walk unfolds a lifted body with: the lift's own equation, then the owners'
+projection rewrites (`projectionLemmas`, step P11.0). -/
+def liftUnfold {m : Type → Type} [Monad m] [MonadQuotation m] (env : Environment) (lift : Name) :
+    m (Array (TSyntax ``Parser.Tactic.simpLemma)) := do
+  let mut out := #[← `(Parser.Tactic.simpLemma| $(mkCIdent lift):ident)]
+  for i in projectionLemmas env do
+    out := out.push (← `(Parser.Tactic.simpLemma| $i:ident))
+  return out
 
 /-- The module of the environment that declares `n`, if imported. -/
 def moduleOf? (env : Environment) (n : Name) : Option Name :=

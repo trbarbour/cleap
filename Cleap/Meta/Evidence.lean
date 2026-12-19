@@ -247,8 +247,9 @@ def evidencePlain (lift : Name) : CommandElabM Unit := do
   let ty ← liftTermElabM <| inferType fc
   let stmt ← liftTermElabM <| monoStmt env fc fc ty
   let names := binderIdents stmt
+  let unf ← liftUnfold env lift
   liftTermElabM <| addTheorem (lift ++ `mono) stmt
-    (← `(Parser.Tactic.tacticSeq| intro $names*; simp only [$(mkCIdent lift):ident]; $close:tactic))
+    (← `(Parser.Tactic.tacticSeq| intro $names*; simp only [$unf,*]; $close:tactic))
   let mut proofs := #[lift ++ `mono]
   -- A query: `lvl`, a supply, nothing else.
   let (isQuery, res) ← liftTermElabM <| forallTelescopeReducing ty fun xs res => do

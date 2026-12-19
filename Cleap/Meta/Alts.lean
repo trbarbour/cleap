@@ -70,7 +70,8 @@ def argAW (env : Environment) (x : Expr) : MetaM (Option Expr) := do
   unless ty.isForall do throwError "alternatives: type `{ty}` has no bound lemmas"
   forallTelescopeReducing ty fun as r => do
     let r ← whnf r
-    unless (altsLemmasOf? env r).isSome do
+    -- A pair result (step P11): the owner's bound `Prod.L.AW`.
+    unless hasAlts env r do
       throwError "alternatives: continuation result type `{r}` has no bound lemmas"
     let rec go (i : Nat) (bs : Array Expr) : MetaM Expr := do
       if h : i < as.size then
@@ -100,7 +101,7 @@ def withAWHyps {α : Type} (env : Environment) (xs : Array Expr) (k : Array Expr
 def awStmt (env : Environment) (f ty : Expr) : MetaM Expr :=
   forallTelescopeReducing ty fun xs res => do
     let res ← whnf res
-    unless (altsLemmasOf? env res).isSome do
+    unless hasAlts env res do
       throwError "alternatives: result type `{res}` has no bound lemmas"
     withAWHyps env xs fun hs => do
       mkForallFVars (xs ++ hs) (← awExpr (mkAppN f xs))
@@ -309,10 +310,11 @@ def emitAlts (lift : Name) : CommandElabM Unit := do
   let lemmas := altsLemmaIdents env ++ altsCallees env lift
   let alts := base ++ `alts
   let app ← if withSupply then `($(mkCIdent lift) n KicsLean.Supply.root) else `($(mkCIdent lift) n)
+  let unf ← liftUnfold env lift
   if let some why ← attempt (atRoot <| withScope
       (fun sc => { sc with opts := Elab.async.set sc.opts false }) <| elabCommand (← `(command|
       theorem $(mkIdent alts):ident : ∀ n, KicsLean.AltShape.AW $(quote altsBound) $app := by
-        intro n; simp only [$(mkCIdent lift):ident]; cleap_alts [$lemmas,*]))) then
+        intro n; simp only [$unf,*]; cleap_alts [$lemmas,*]))) then
     record why; return
   modifyEnv fun env => altsExt.addEntry env (lift, alts)
   let mut proofs := #[alts]

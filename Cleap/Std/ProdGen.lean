@@ -90,6 +90,11 @@ theorem mk_keys {σ : Valuation} {K : ID → Option LinAtom} {Ux Uy : Region} {x
     KeyS σ K (Region.union Ux Uy) (Prod.L.mk x y : Prod.L α β) :=
   KeyS.seq (fun _ he => List.mem_append.mp he) hd hx hy
 
+/-- **A pair hole** posts nothing (step P11.0: the query's result is the free pair itself). -/
+theorem hole_keys {σ : Valuation} {K : ID → Option LinAtom} {U : Region} {i : ID} :
+    KeyS σ K U (NonDet.hole i : Prod.L α β) :=
+  KeyS.hole
+
 end Keys
 
 section Eq

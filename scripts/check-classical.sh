@@ -42,6 +42,10 @@ migrated=(
   'Cleap/Bridge/PairResultRun.lean'
   # Step P10 (doc/TASK-P10.md): the product owner's demand bound and generator facts.
   'Cleap/Std/ProdDemand.lean' 'Cleap/Std/ProdGen.lean' 'Cleap/Bridge/P10Tests.lean'
+  # Step P11 (doc/TASK-P11.md): projections, pair legality, the query, the alias, the mutants.
+  'Cleap/Std/ProdProj.lean' 'Cleap/Std/ProdLegal.lean' 'Cleap/Std/ProdProjSem.lean'
+  'Cleap/Bridge/CoverJoint.lean' 'Cleap/Bridge/P11Query.lean' 'Cleap/Bridge/P11Alias.lean'
+  'Cleap/Bridge/P11Mutants.lean' 'Cleap/Bridge/P11Surface.lean' 'Cleap/Bridge/P11Client.lean'
   # Step P6 (doc/TASK-P6.md): the generic client, the owner's public and internal modules.
   'Cleap/Bridge/P6Client.lean' 'Cleap/Bridge/ProdOwnerOnly.lean' 'Cleap/Bridge/ProdCoreOnly.lean'
   # The source semantics of step S1 (library CleapSource, doc/TASK-S1.md).

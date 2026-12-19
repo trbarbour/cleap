@@ -59,10 +59,11 @@ end RClash
 
 example : ∀ n, BBranching predQ.ctx (predQ.L n Supply.root) 2 := predQ.bbranching
 
-/-- A pair-valued result: no typing, with the reason. -/
+/-- A pair-valued result: typed since step P11 (the typing walk accepts a pair result of a
+function; before, "result type `Prod.L …` has no typing lemmas"). -/
 @[logic] def dup (a : N) : N × N := (a, a)
 
-/-- info: dup: not typed: typing: result type `Prod.L Cleap.Tests.N.L Cleap.Tests.N.L` has no typing lemmas; not conserving: not typed -/
+/-- info: dup: typed: dup.L.typed; not conserving: not a query -/
 #guard_msgs in #logic_typing dup
 
 /-! ## V1: a field post, accepted by the search, not root-only -/

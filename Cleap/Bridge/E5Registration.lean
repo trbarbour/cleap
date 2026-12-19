@@ -8,6 +8,7 @@ import Cleap.Bridge.RecSupply
 -- Every generator module, so that `#registration_complete` enumerates all entry points (J3).
 import Cleap.Bridge.CaseRecIndexed
 import Cleap.Bridge.FaithfulProd
+import Cleap.Bridge.CoverJoint
 import Cleap.Bridge.PairResultRun
 import Cleap.Bridge.PairSource
 import Cleap.Bridge.PairSourceLemma
@@ -1237,7 +1238,7 @@ info: registration: command `Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules
 
 -- The owner scan (step E5.2) reports and adds nothing.
 /--
-info: owner scan: 57 instances of runtime classes on owned lifts, 0 outside their owner
+info: owner scan: 61 instances of runtime classes on owned lifts, 0 outside their owner
 ---
 info: registration: command `Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules_Cleap_Meta_command#logic_owner_scanAll_1»`: recorded 0, types 0, source 0, auxiliaries 0, known 0, remainder 0
 -/

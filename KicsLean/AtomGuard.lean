@@ -393,21 +393,40 @@ and need a congruence lemma per head. The lifted `atom!` is `linAtom s rel [(c�
 a literal list, so the operand premises are stated as inductive predicates over that list
 (`OpsLe`, `OpsGoodS`), which the walker takes apart constructor by constructor. -/
 
-/-- Each operand of the list is good (the walker's form of `∀ p ∈ ops, N.L.Good Γ p.2`). -/
+/-- Each operand of the list is good (the walker's form of `∀ p ∈ ops, N.L.Good Γ p.2`), or is a
+hole in no scope at all (step P11.0, Fable's ruling 1): the projection of an unopened pair
+(`Prod.L.fstP`), whose field hole is not in any scope. An atom over it is still good, because a
+guard's goodness doesn't read the atom's references (`linAtom.done`), as legality reads a
+projection as an operand only (`OpsLegal.proj`). -/
 inductive OpsGoodS (Γ : Scope) : List (Int × N.L) → Prop
   | nil : OpsGoodS Γ []
   | cons {c : Int} {a : N.L} {ops : List (Int × N.L)} :
       GoodS Γ a → OpsGoodS Γ ops → OpsGoodS Γ ((c, a) :: ops)
+  | hole {c : Int} {x : ID} {ops : List (Int × N.L)} :
+      OpsGoodS Γ ops → OpsGoodS Γ ((c, .hole x) :: ops)
 
-theorem OpsGoodS.good {Γ : Scope} : ∀ {ops : List (Int × N.L)}, OpsGoodS Γ ops →
-    ∀ p ∈ ops, N.L.Good Γ p.2
-  | _, .cons ha _, _, .head _ => N.L.good_iff.2 ha
-  | _, .cons _ hs, p, .tail _ hp => hs.good p hp
+theorem OpsGoodS.mono {Γ Γ' : Scope} (h : Scope.Incl Γ Γ') :
+    ∀ {ops : List (Int × N.L)}, OpsGoodS Γ ops → OpsGoodS Γ' ops
+  | _, .nil => .nil
+  | _, .cons ha hs => .cons (N.L.good_iff.1 ((N.L.good_iff.2 ha).mono h)) (hs.mono h)
+  | _, .hole hs => .hole (hs.mono h)
+
+theorem linOps_goodS {Γ : Scope} : ∀ {ops : List (Int × N.L)}, OpsGoodS Γ ops →
+    ∀ {ts : List (ID × Int)} {k0 : Int} {k : LinK}, LKOK Γ k → Bool.L.Good Γ (linOps ops ts k0 k)
+  | _, .nil, _, _, _, hk => hk _ (.refl _) _ _
+  | (c, _) :: _, .cons ha hs, _, _, _, hk => by
+    simp only [linOps]
+    refine linK_good c (N.L.good_iff.2 ha) ?_
+    intro Γ' h ts' k0'
+    exact linOps_goodS (hs.mono h) (hk.mono h)
+  | _, .hole hs, _, _, _, hk => by
+    simp only [linOps, N.L.linK]
+    exact linOps_goodS hs hk
 
 /-- **`atom!` is good**, in the walker's form. -/
 theorem linAtom_sw (s : Supply) (rel : LinRel) {Γ : Scope} {ops : List (Int × N.L)}
     (hops : OpsGoodS Γ ops) (k : Int) : GoodS Γ (linAtom s rel ops k) :=
-  Bool.L.good_iff.1 (linAtom_good s rel hops.good k)
+  Bool.L.good_iff.1 (linOps_goodS hops fun _ _ _ _ => .guard ⟨trivial, fun _ h => nomatch h⟩ .true)
 
 /-- **`atom!` is monotone**, in the walker's form. -/
 theorem linAtom_le (s : Supply) (rel : LinRel) {ops ops' : List (Int × N.L)} (h : OpsLe ops ops')

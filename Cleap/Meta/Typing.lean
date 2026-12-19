@@ -102,7 +102,8 @@ def argTyped (env : Environment) (Γ x : Expr) : MetaM (Option Expr) := do
   unless ty.isForall do throwError "typing: type `{ty}` has no typing lemmas"
   forallTelescopeReducing ty fun as r => do
     let r ← whnf r
-    unless (typedConnection? env r).isSome do
+    -- A pair result (step P11): `TermTyping.Typed` of the owner's instance, its table `Prod.L.TY`.
+    unless (typedConnection? env r).isSome || isProdTable env r do
       throwError "typing: continuation result type `{r}` has no typing lemmas"
     let rec go (i : Nat) (bs : Array Expr) : MetaM Expr := do
       if h : i < as.size then
@@ -132,7 +133,7 @@ def withTypedHyps {α : Type} (env : Environment) (Γ : Expr) (xs : Array Expr)
 def typedStmt (env : Environment) (f ty : Expr) : MetaM Expr :=
   forallTelescopeReducing ty fun xs res => do
     let res ← whnf res
-    unless (typedConnection? env res).isSome do
+    unless (typedConnection? env res).isSome || isProdTable env res do
       throwError "typing: result type `{res}` has no typing lemmas"
     withLocalDeclD `Γ (mkConst ``KicsLean.TypingCtx) fun Γ =>
       withTypedHyps env Γ xs fun hs => do
@@ -389,12 +390,13 @@ def emitTyping (lift : Name) : CommandElabM Unit := do
         record s!"it calls `{c.replacePrefix base .anonymous}`, which is not typed: {why}"; return
   let lemmas := typedLemmaIdents env ++ typedCallees env lift
   let typed := base ++ `typed
+  let unf ← liftUnfold env lift
   if let some why ← attempt (atRoot <| withScope
       (fun sc => { sc with opts := Elab.async.set sc.opts false }) <| elabCommand (← `(command|
       theorem $(mkIdent typed):ident : ∀ n,
           KicsLean.TermTyping.Typed $(mkCIdent ctx) $(← if withSupply
             then `($(mkCIdent lift) n KicsLean.Supply.root) else `($(mkCIdent lift) n)) := by
-        intro n; simp only [$(mkCIdent lift):ident]; cleap_typed [$lemmas,*]))) then
+        intro n; simp only [$unf,*]; cleap_typed [$lemmas,*]))) then
     record why; return
   modifyEnv fun env => typedExt.addEntry env (lift, typed)
   let mut proofs := #[typed]

@@ -66,6 +66,12 @@ def legalConnection? (env : Environment) (ty : Expr) : Option Connection :=
     | _ => none
   | none => none
 
+/-- A pair of types with legality lemmas, and the product owner's legality exists (step P11.1,
+`Cleap.Std.ProdLegal`). -/
+def isLegalPair (env : Environment) (ty : Expr) : Bool :=
+  ty.isAppOfArity `Prod.L 2 && env.contains `Prod.L.LG &&
+    (legalConnection? env ty.appFn!.appArg!).isSome && (legalConnection? env ty.appArg!).isSome
+
 /-- The lemmas `cleap_legal` may use: the generic ones and every connected type's. -/
 def legalLemmaIdents (env : Environment) : Array Ident := Id.run do
   let mut out : Array Ident := #[
@@ -80,6 +86,9 @@ def legalLemmaIdents (env : Environment) : Array Ident := Id.run do
     mkCIdent ``KicsLean.OpsLegal.proj, mkCIdent ``KicsLean.AtomLegal.of_check]
   for (_, ls) in (legalLemmasExt.getState env).toList do
     out := out ++ ls.map mkCIdent
+  -- The product owner's rules (step P11.1): a pair of legal fields, a pair hole in scope.
+  for l in [`Prod.L.mk_lg, `Prod.L.hole_lg] do
+    if env.contains l then out := out.push (mkCIdent l)
   return out
 
 /-- Legality as a walk. -/
@@ -90,10 +99,12 @@ def legalWalk : ScopeWalk where
   pred S? Γ t := do
     let some S := S? | throwError "legality: no typing context"
     mkAppOptM ``KicsLean.LegalS #[none, none, none, S, Γ, t]
-  isType env ty := (legalConnection? env ty).isSome
-  isResult env ty := (legalConnection? env ty).isSome
+  isType env ty := (legalConnection? env ty).isSome || isLegalPair env ty
+  isResult env ty := (legalConnection? env ty).isSome || isLegalPair env ty
   scrut env S? ty Γ x := do
     let some S := S? | throwError "legality: no typing context"
+    if isLegalPair env ty then
+      return ← mkAppOptM `Prod.L.LG #[none, none, none, none, none, none, S, Γ, x]
     let some c := legalConnection? env ty
       | throwError "legality: scrutinee type `{ty}` has no legality lemmas (products are declined)"
     return mkApp3 (mkConst (c.toRef.getPrefix ++ `Legal)) S Γ x
@@ -112,8 +123,8 @@ def legalDeclined? (env : Environment) (n : Name) : Option String := Id.run do
     return some "rigid calls are declined: `Known` has no legality law"
   if used.any (· == ``KicsLean.Embed.embed) then
     return some "embedded values are declined: `Embed` has no legality law"
-  if used.any fun c => c.getPrefix == `Prod.L then
-    return some "products are declined: `Prod.L` has no legality predicate"
+  if !env.contains `Prod.L.LG && used.any fun c => c.getPrefix == `Prod.L then
+    return some "products are declined: `Prod.L` has no legality predicate (import the product owner, `Cleap.Std.Prod`)"
   return none
 
 /-- `q.legal` for a query: legality in the empty scope at the generated typing context, at every
@@ -128,12 +139,13 @@ def legalQuery (lift : Name) : CommandElabM Unit := do
   let callees ← liftTermElabM <| predCallees legalWalk env lift
   let lemmas := legalLemmaIdents env ++ callees.map mkCIdent
   let legal := base ++ `legal
+  let unf ← liftUnfold env lift
   atRoot <| withScope (fun sc => { sc with opts := Elab.async.set sc.opts false }) <|
     elabCommand (← `(command|
       theorem $(mkIdent legal):ident : ∀ n,
           KicsLean.LegalS $(mkCIdent ctx) [] $(← if withSupply
             then `($(mkCIdent lift) n KicsLean.Supply.root) else `($(mkCIdent lift) n)) := by
-        intro n; simp only [$(mkCIdent lift):ident]; cleap_legal [$lemmas,*]))
+        intro n; simp only [$unf,*]; cleap_legal [$lemmas,*]))
   modifyEnv fun env => legalExt.addEntry env (lift, legal)
   recordGeneratedProofs #[legal]
 

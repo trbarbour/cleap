@@ -3,6 +3,9 @@ import Cleap.Std.ProdInst
 import Cleap.Std.ProdBranch
 import Cleap.Std.ProdDemand
 import Cleap.Std.ProdGen
+import Cleap.Std.ProdProj
+import Cleap.Std.ProdLegal
+import Cleap.Std.ProdProjSem
 
 /-!
 # Cleap.Std.Prod: the one owner of the product lift, with its instances (steps P2.1, P6.5)
