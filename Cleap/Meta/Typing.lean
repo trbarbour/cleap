@@ -413,21 +413,30 @@ def emitTyping (lift : Name) : CommandElabM Unit := do
     if !withSupply then `(fun n _ => $(mkCIdent lift) n)
     else if env.contains (base ++ `R) then `($(mkCIdent (base ++ `R)).run)
     else `($(mkCIdent lift))
+  let liftTy ← liftTermElabM <| do inferType (← mkConstWithLevelParams lift)
+  let res ← liftTermElabM <| forallTelescopeReducing liftTy fun _ res => whnf res
   unless flatOk do
     -- Step P2.2 (O4): a context with a data root of product type code needs scope; the scope
-    -- comes from goodness (`Completes.good_scoped`), when the query has it.
+    -- comes from goodness (`Completes.good_scoped`, through the bridge), when the query has it.
     let good := base ++ `good
     if !(← getEnv).contains good then
       let why := ((noGoodExt.getState (← getEnv)).find? lift).getD "no goodness proof"
       recordIff s!"the typing context is not flat (a data root of product type code), and the scoped theorem needs scope from goodness, which is missing: {why}"
     else
+      -- Step B7 (Y4): `q.good` is stated at `Simulates.Good []`; the result type's stated bridge
+      -- `T.L.good_untyped` gives the untyped goodness `Completes.good_scoped` reads.
+      match goodConnection? (← getEnv) res with
+      | none => recordIff s!"the typing context is not flat (a data root of product type code), and the result type `{res}` has no stated goodness bridge (`T.L.good_untyped`)"
+      | some c =>
+      let bridge := mkCIdent (c.toRef.getPrefix ++ `good_untyped)
       let v := mkIdent `v
       match ← attempt (atRoot <| withScope
           (fun sc => { sc with opts := Elab.async.set sc.opts false }) <| elabCommand (← `(command|
           theorem $(mkIdent iff):ident : ∀ $v:ident,
               KicsLean.answers $(mkCIdent ctx) $progT $v ↔ KicsLean.answersRaw $progT $v :=
             fun $v => KicsLean.answers_iff_raw_scoped
-              (fun n => ⟨$(mkCIdent typed) n, KicsLean.Completes.good_scoped ($(mkCIdent good) n)⟩)
+              (fun n => ⟨$(mkCIdent typed) n,
+                KicsLean.Completes.good_scoped (($bridge _).1 ($(mkCIdent good) n))⟩)
               $v))) with
       | none => proofs := proofs.push iff
       | some why => recordIff s!"the scoped theorem did not elaborate (no `ConservesScoped` instance for the result type?): {why}"
@@ -444,7 +453,11 @@ def emitTyping (lift : Name) : CommandElabM Unit := do
             KicsLean.answers $(mkCIdent ctx) $prog $v ↔ KicsLean.answersRaw $prog $v :=
           fun $v => KicsLean.answers_iff_raw $(mkCIdent flat) $(mkCIdent typed) $v))) with
     | none => proofs := proofs.push iff
-    | some _ => recordIff "the result type has no `Conserves` instance"
+    | some _ =>
+      -- Step B7 (Y9): for a pair result, say what is available and what is missing.
+      if res.isAppOfArity `Prod.L 2 then
+        recordIff "pair result: typed source correspondence is available directly (`SourceLevel` against typed answers); the conversion from raw answers lacks conservation (no `Conserves` instance for a pair)"
+      else recordIff "the result type has no `Conserves` instance"
   recordGeneratedProofs proofs
 
 /-- The fixed statement of `q.typed` for the query lifted as `lift` (D39): every run is typed in

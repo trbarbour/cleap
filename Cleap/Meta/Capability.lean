@@ -339,6 +339,10 @@ def declaredCtors (β : Expr) : MetaM (List Name) := do
   let some (.inductInfo info) := (← getEnv).find? n | throwError "logic: {β} is not an inductive type"
   return info.ctors
 
+/-- The depth the constructor check walks (fuel, since `partial` is forbidden): an implementation
+limit, not a restriction on products (step B7, Y9). -/
+def faithfulCheckDepth : Nat := 64
+
 /-- **G2, the constructor check.** The faithful encoding `inst : Faithful β a` lists `β`'s
 constructors as the reader `source%` reads them: for `bit`, the two constants in declaration
 order (the reader reads constructor 0 as `zero`); for `nat`, the constructor without fields,
@@ -351,7 +355,7 @@ encoding is the source pair of the reads. `β` must be a product `β₁ × β₂
 enc ∘ Prod.snd)`; and the fields' encodings are checked in turn (a nested pair, `bit`, `nat`).
 No conservation theorem is needed: registration of `source` asks for one only on the raw route. -/
 def checkFaithfulCtorsAt : Nat → Expr → Expr → Expr → MetaM Unit
-  | 0, β, _, _ => throwError "logic: the source type of {β} is nested too deeply to check"
+  | 0, β, _, _ => throwError "logic: implementation limit: the constructor check walks at most {faithfulCheckDepth} levels of nested source types, and the source type of {β} is deeper (a limit of this check, not a restriction on products)"
   | fuel + 1, β, a, inst => do
       let ta ← whnf a
       if ta.isAppOfArity `Cleap.Source.Ty.pair 2 then
@@ -403,7 +407,8 @@ def checkFaithfulCtorsAt : Nat → Expr → Expr → Expr → MetaM Unit
 
 /-- The constructor check at a source type, any depth (`checkFaithfulCtorsAt` with ample fuel: a
 source type's nesting is far below it). -/
-def checkFaithfulCtors (β a inst : Expr) : MetaM Unit := checkFaithfulCtorsAt 64 β a inst
+def checkFaithfulCtors (β a inst : Expr) : MetaM Unit :=
+  checkFaithfulCtorsAt faithfulCheckDepth β a inst
 
 /-- The registered faithful encoding of `β`: the instance of `Cleap.Bridge.Faithful β a`, its
 source type `a`, and its constructors checked (G2). -/

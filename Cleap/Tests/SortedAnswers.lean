@@ -306,7 +306,7 @@ theorem t9 (v : N) : ¬ KicsLean.answers cyclic.ctx cyclic.R.run v := fun h =>
 -- the lift, so a pair result is typed here too (it was "not typed" while this module saw the lift
 -- alone); it is not conserving, and the reason is recorded.
 /--
-info: pairN: typed: pairN.typed; not conserving: the result type has no `Conserves` instance
+info: pairN: typed: pairN.typed; not conserving: pair result: typed source correspondence is available directly (`SourceLevel` against typed answers); the conversion from raw answers lacks conservation (no `Conserves` instance for a pair)
 -/
 #guard_msgs in #logic_typing pairN
 
