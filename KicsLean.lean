@@ -76,6 +76,7 @@ import KicsLean.IndexedRounds
 import KicsLean.StoreBuilt
 import KicsLean.AltBound
 import KicsLean.Derive
+import KicsLean.DemandScoped
 import KicsLean.Legal
 import KicsLean.KeyShape
 import KicsLean.Prediction
