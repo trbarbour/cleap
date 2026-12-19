@@ -2,6 +2,8 @@
 
 18 December 2026 · Drafted by Claude for Timothy Barbour · Follows `doc/REVIEW-P7-S8-V7-P6.md` (P7, proposals 3 and 4, and item 4 of its order), `doc/reports/REPORT-P7.md` (F3, F4, proposals 3 to 5), and `doc/DESIGN.md` D34, D41, L15, L17, Q24
 
+**Note of 18 December, after step E3 merged.** E3 has merged, so the modules this step imports are where they will stay: `Cleap/Bridge/PairSourceLemma.lean`, `PairComplete.lean`, and the encoding in `Cleap/Bridge/Encoding.lean`. `doc/TASK-E4.md` and `doc/TASK-NEG1.md` now run beside this one; E4 classifies the modules this step adds.
+
 ## Goal and scope
 
 Step P7 proved `SourceLevel` for pair results by hand, with two convenient lemmas: independent fields under a hypothesis `Glue`, and one value used twice (`Cleap/Bridge/PairSourceLemma.lean`). The nested example `(x, (x, y))` fits neither and was proved directly. REPORT-P7 proposes a frame lemma that would give `Glue` from disjoint roots and monotonicity in fuel, and one lemma for a vector of let-bound unknowns.

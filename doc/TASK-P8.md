@@ -2,6 +2,8 @@
 
 18 December 2026 · Drafted by Claude for Timothy Barbour · Follows `doc/REVIEW-P7-S8-V7-P6.md` (its first paragraph, P6, and item 3 of its order), `doc/reports/REPORT-P6.md` (F7, proposals 1 to 3), `doc/reports/REPORT-S8.md` (F1, F2), and `doc/DESIGN.md` D36, D41, D42, L14, L17, Q24, Q27
 
+**Note of 18 December, after step E3 merged.** The product's instances no longer arrive through the test tree: a module that uses pairs imports the owner, `Cleap.Std.Prod`, itself (REPORT-E3 F7). Two more briefs now run beside this one, `doc/TASK-E4.md` (a module inventory and the audit; a module this step adds with generated claims must be in the audit's inventory) and `doc/TASK-NEG1.md`. When this step and S9 have both merged, E4's last part moves the runtime's numeral helper; don't move it here.
+
 ## Goal and scope
 
 Three results agree on what a successful pair answer means, and none of them is about the running search. Step P7 relates source pairs to typed program meanings. Step S8 builds the right valuation at a checked leaf. Step P6 removed the assumption that kept a pair out of the search's interface. This step makes a pair program run: it returns `(x, x)` under `x ≥ 1` through the actual witness stream.
