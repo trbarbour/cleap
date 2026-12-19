@@ -1826,6 +1826,20 @@ Complete (P10.1 to P10.5); `doc/reports/REPORT-P10.md`. No statement changed; no
 | P10.5: keys and posts apart in meaning: selection at the valuation keeps key consistency, the union over alternatives breaks it | Q24, L19, L22 (G4, G5) | `g4_posts`, `g4_keyCons`, `g5_clash` (`P10Tests`) |
 | I4, I5: changed pins listed; the new instances are the owner's; the new generated names audited | D29, D42 | REPORT-P10 F6; `scripts/check-owner-imports.sh`; inventory; `Cleap/Bridge/AuditAll.lean` |
 
+## 91. Step S10 (TASK-S10.md): legality per reference, stated through the preparation of a post
+
+Complete (S10.1 to S10.4; Z5 in the fallback form of I7); `doc/reports/REPORT-S10.md`. `preparePost`, the search, `RefsLegal` and every statement of `Cleap/Bridge/Statement.lean` unchanged.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| S10.1: the rule per reference (X1): each reference a number, in scope or on a path of single-constructor parents; decided with diagnostics (X4, X5) | Q27, L17, L19 | `RefJust`, `AtomLegal`, `AtomRefs.legal`, `atomCheck`, `AtomLegal.of_check` (`KicsLean/Legal.lean`); the walk's report of refused atoms (`atomDiagRef`, `Cleap/Meta/MonoTac.lean`); `S10Tests.z1`, `i1`–`i4`, `i4_order`, the walk on `tX`, `tP` |
+| S10.1: the fold (X2, Z2): non-refusal and reachability at a valid branch whose map decides the scope | D41, Q27 | `prepareRefs_ok_of_just`, `AtomLegal.prepare`; `S10Tests.z1_prepare` |
+| S10.2: `LegalProbe` through non-refusal (X3, Z3), validity premise; instances; agreement with the old statement | D41, L19 | `LegalProbe`, its `N.L`/`Bool.L` instances, `LegalProbe.ofRef`, `AtomRefs.prepare`, `prepared_eq_of_refsOK`; emitted `T.L.Legal.guard` (`Cleap/Meta/Connect.lean`) |
+| S10.2: the bridge re-proved (Z4, I5) | D41, L17 | `LegalS.refsLegal` (`KicsLean/Derive.lean`); every generated legality proof rebuilt unchanged |
+| S10.3: a projection as an operand of `atom!`; the walk closes it by evaluation | Q27, L19 | `OpsLegal.proj`, `TermsLegal`, `linOps_lg`; `legalLemmaIdents` (`Cleap/Meta/Legal.lean`) |
+| S10.3: S9's terms legal by the walk (Z6); the Z5 term through the lift by hand (I7) | Q27, L17 | `S10Tests.z6_legal`, `tN_legal`, `tAl_legal`, `tAr_legal`, `z6_*` derivations, `z5`, `z5_legal`, `z5_derivation`; surface refusals pinned in `Cleap/Bridge/S10Surface.lean` |
+| S10.4: visits and openings apart (X7, I6); one prepared value per post, by agreement (X8) | D36, L10 | `S10Tests.i6`, `i6_search`, `x8` (REPORT-S10 F4: the search evaluates it twice) |
+
 ## 92. Step NEG2 (TASK-NEG2.md): signed answers, the projection theorem first; the splitting lemma
 
 Complete (NEG2.1 to NEG2.6); `doc/reports/REPORT-NEG2.md`. No search, solver, attribute, command or syntax; every theorem of both definitions modules depends on no axiom.

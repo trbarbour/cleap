@@ -166,6 +166,21 @@ def disjRules : Array Name :=
     ``KicsLean.Disj.only_only, ``KicsLean.Disj.union_left, ``KicsLean.Disj.union_right,
     ``KicsLean.Disj.under_left, ``KicsLean.Disj.under_right]
 
+/-- **The legality walk's diagnostics** (step S10, X4): each atom premise `atomCheck S Γ a = none`
+that failed, with the refusal `atomCheck` computes (a dead field or a wrong type, and the
+reference). The walk backtracks over failed attempts, so they are collected here and reported
+when no lemma closes the goal (`runWalk`). -/
+initialize atomDiagRef : IO.Ref (Array MessageData) ← IO.mkRef #[]
+
+/-- Records why an atom premise `atomCheck S Γ a = none` failed: the computed refusal. -/
+def recordAtomRefusal (ty : Expr) : MetaM Unit := do
+  let some (_, lhs, _) := ty.eq? | return
+  unless lhs.isAppOfArity ``KicsLean.atomCheck 3 do return
+  let r ← withTransparency .all <| reduce lhs (skipTypes := true)
+  let msg := m!"legality: atom {lhs.appArg!} refused: {r}"
+  let ds ← atomDiagRef.get
+  atomDiagRef.set (ds.push msg)
+
 /-- One step of the walk on `g`, within the depth bound `fuel`. Returns `true` if `g` closed. -/
 partial def walk (m : Mode) (lemmas : Array Cand) (fuel : Nat) (g : MVarId) : MetaM Bool := do
   if fuel == 0 then return false
@@ -195,7 +210,9 @@ partial def walk (m : Mode) (lemmas : Array Cand) (fuel : Nat) (g : MVarId) : Me
   if (m == .typed || m == .legal || m == .keys) && ty.isAppOfArity ``Eq 3 then
     let s ← saveState
     try g.refl; return true
-    catch _ => s.restore
+    catch _ =>
+      s.restore
+      if m == .legal then recordAtomRefusal (← instantiateMVars ty)
     -- Or a hypothesis: the type code of a typed hole, in a match site's narrowing.
     try g.assumption; return true
     catch _ => s.restore; return false
@@ -282,8 +299,18 @@ def runWalk (m : Mode) (tac : String) (ls : Array Ident) : TacticM Unit := do
     let e ← mkConstWithFreshMVarLevels c
     candOf m e (← inferType e)
   let g ← getMainGoal
+  atomDiagRef.set #[]
   unless ← walk m lemmas 400 g do
-    throwError "{tac}: no congruence lemma closes the goal{indentExpr (← g.getType)}"
+    -- Step S10 (X4): name the refused atoms and why, deduplicated, before the goal.
+    let ds ← atomDiagRef.get
+    let mut seen : Array String := #[]
+    let mut out : MessageData := m!""
+    for d in ds do
+      let str ← d.toString
+      unless seen.contains str do
+        seen := seen.push str
+        out := out ++ m!"\n{d}"
+    throwError "{tac}: no congruence lemma closes the goal{indentExpr (← g.getType)}{out}"
   replaceMainGoal []
 
 /-- `cleap_mono [l₁, …]`: see the module doc. -/

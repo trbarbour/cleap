@@ -132,6 +132,8 @@ def exampleModules : List Entry := [
     (`Cleap.Bridge.ReadingDiagnosticsTests, ""),
     (`Cleap.Bridge.ReadingTests, ""),
     (`Cleap.Bridge.RecPaired, ""),
+    (`Cleap.Bridge.S10Surface, "step S10's surface pins (I7)"),
+    (`Cleap.Bridge.S10Tests, "step S10's tests: legality per reference"),
     (`Cleap.Bridge.S5Call5, ""),
     (`Cleap.Bridge.S5Guard, ""),
     (`Cleap.Bridge.SlotA, ""),

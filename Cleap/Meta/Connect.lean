@@ -663,7 +663,7 @@ def legalCommand (L R : Name) (ctors : List (Name × Nat)) : CommandElabM (TSynt
           (hc : KicsLean.typeCodeOf $S i = some (KicsLean.TermTyping.typeCode $RT)) :
           $P $S Γ ($(c `hole) i)),
     ← `(Parser.Command.ctor| | $(mkIdent `guard):ident {Γ : KicsLean.Scope} {g : KicsLean.ID}
-          {a : KicsLean.LinAtom} {x : $LT} (ha : KicsLean.AtomRefs $S Γ a) (h : $P $S Γ x) :
+          {a : KicsLean.LinAtom} {x : $LT} (ha : KicsLean.AtomLegal $S Γ a) (h : $P $S Γ x) :
           $P $S Γ ($(c `guard) g (.atom a) x)),
     ← `(Parser.Command.ctor| | $(mkIdent `bind):ident {Γ : KicsLean.Scope} {g : KicsLean.ID}
           {bs : KicsLean.Binds} {x : $LT} (h : $P $S Γ x) :

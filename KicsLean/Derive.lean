@@ -768,12 +768,15 @@ theorem RootRefs.legal (hG : Simulates.Good [] t) (hR : RootRefs (β := β) S σ
 
 /-- **C2, the bridge** (steps S5.1, S7): a term legal in the empty scope has legal references at
 every branch that keeps the derivation's invariant: the empty scope is decided by any map, and
-admission through representatives needs no alias-free premise (X5, X6: binding guards are legal). -/
+admission through representatives needs no alias-free premise (X5, X6: binding guards are legal).
+Since step S10 the class concludes that the post is prepared (`LegalProbe`, X3), at a valid branch
+(`DInv.valid`), so an atom may refer to a number field of an unopened pair (X1). -/
 theorem LegalS.refsLegal [LegalShape α] [LegalProbe α (β := β)] (hL : LegalS S [] t) :
-    RefsLegal (β := β) S t σ := RefsLegal.of_refsOK fun _ _ _ _ h =>
-  LegalProbe.probe (β := β) hL (fun _ _ hm => nomatch hm) h
+    RefsLegal (β := β) S t σ := fun _ hI _ _ h => by
+  obtain ⟨D', hD', -⟩ := LegalProbe.probe (β := β) hL hI.valid (fun _ _ hm => nomatch hm) h
+  rw [hD']; rfl
 
-/-- info: 'KicsLean.LegalS.refsLegal' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'KicsLean.LegalS.refsLegal' does not depend on any axioms -/
 #guard_msgs in #print axioms LegalS.refsLegal
 
 theorem mem_branchMaps' {i : ID} {D : DecisionMap} : ∀ {k : Nat} {ars : List Nat} {D' : DecisionMap},
