@@ -2090,6 +2090,20 @@ Complete (S12.1 to S12.4); `doc/reports/REPORT-S12.md`. No statement, pin or aud
 | S12.3, F4, H3: the counters on the same decision | D36, L10 | `pvisitI`, `pvisitI_eq` (`KicsLean/Counters.lean`); `pvisitC`, `pvisitC_eq` (`KicsLean/BranchDelivery.lean`); `S12Tests.h3_counters` |
 | S12.4: the reference retired | D36 | `pvisitRef`, `pvisit_eq_ref` removed |
 
+## 109. Step V13 (TASK-V13.md): region tables: exact roots, a sharing identity, call summaries
+
+V13.1 to V13.5 complete; `doc/reports/REPORT-V13.md`. No statement of step V10 or V12 weakened (T6); Z5 stays. The roots are checked by a new `exactCheck` beside V12's `edgeCheck` (REPORT-V13 F6).
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| V13.1: a generated table is exact; a hand table declares its extra roots | Q25 (G2, I1, T1) | `rootsOf`, `genRoots`, `rootCheck`, `rootCheck_ok`, `exactCheck`, `exactCheck_ok`, `rootsOf_layoutOfAux`, `layoutOf_exact` (`Cleap/Bridge/Regions.lean`); `v13_extraRoot_gap`, `v13_t1`, `v13_layout_roots` (`Cleap/Bridge/V10Tests.lean`) |
+| V13.2: a sharing identity fixed before inlining; two identities never share a supply | Q25 (G3, G4, I2, T2, T3) | `Use`, `Summary`, `pairFault`, `identCheck`, `identCheck_disj`, `identCheck_shared`, `disj_paths`; walker `summaryOf` on `G.eq_def`, `callSitesOf` derived; `sharedRecSupply` in `recToRefS` (`Cleap/Meta/PairTarget.lean`); mutant `mutTwo`, `v13_t2`, `v13_t3`, `v13_addTwo_disj` |
+| V13.3: delegation against local allocation; V12's call sites derived | Q25 (G5, T4) | `Callee`, `UseKind`, `Summary.callSites`, `conform`; `v13_t4` |
+| V13.4: the summary proved from the model for one recursive call | Q25, D38 (G6, I3) | `Mentions`, `StepLocal`, `recLS_summary`, `recLS_covers`, `Covers`; `stC_local`, `addC_summary` |
+| V13.5: a higher-order callee's summary supplied and checked at instantiation; an unknown callee refused by name | Q25 (G7, I4, T5) | `SumEnv`, `instUse`, `instantiate`, `instantiate_identCheck`, `flatTable`, `instantiate_exact`; `hoLevel`, `v13_t5`, `namedSum`, `v13_i4` |
+| The sort a site needs: a named goal per instance | Q25, L8 (G8) | `Fits`, `SortGoal`; `allocHaz_sortGoal` |
+| Axioms | L13 | Pins in `V10Tests.lean`: at most `[propext, Quot.sound]` |
+
 ## 110. Step P13 (TASK-P13.md): key consistency by its sufficient condition; a shared guard
 
 Report: `doc/reports/REPORT-P13.md`. Fable's ruling 1 (no escalation): a guarded value passed into a call is recorded and pinned, not fixed here.
