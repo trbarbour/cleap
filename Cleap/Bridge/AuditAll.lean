@@ -64,6 +64,7 @@ import Cleap.Bridge.ExtractRecTests
 import Cleap.Bridge.G1Mutant
 import Cleap.Bridge.G1Query
 import Cleap.Bridge.G2Query
+import Cleap.Bridge.NEG3Complement
 import Cleap.Bridge.GuardSupp
 import Cleap.Bridge.KxChoice
 import Cleap.Bridge.LetFuelCall

@@ -108,6 +108,7 @@ def exampleModules : List Entry := [
     (`Cleap.Bridge.LetFuelCall, ""),
     (`Cleap.Bridge.MissingReadingTests, ""),
     (`Cleap.Bridge.Mutants, "imports the example `Cleap.Bridge.Paired` (H3)"),
+    (`Cleap.Bridge.NEG3Complement, "the tests of step NEG3 (T1-T7, E2-E5)"),
     (`Cleap.Bridge.OpenPaired, ""),
     (`Cleap.Bridge.P10Tests, ""),
     (`Cleap.Bridge.P11Alias, ""),

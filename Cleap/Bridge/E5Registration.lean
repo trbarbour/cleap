@@ -18,6 +18,7 @@ import Cleap.Bridge.SourceTrees
 import Cleap.Bridge.StableIdentity
 import Cleap.Std.Contract
 import Cleap.Bridge.GraphGen
+import Cleap.Bridge.NEG3Complement
 
 open Cleap.Tests (N)
 open Cleap.Tests.N
@@ -1216,6 +1217,29 @@ info: registration: attribute `logic_view`: recorded 0, types 0, source 0, auxil
 #registration_check attribute logic_view in
 attribute [logic_view Cleap.Bridge.B5Tests.oneTwoB replaces Cleap.Bridge.B5Tests.oneTwoB_laws'] e5laws
 
+/-! ### The registry of negative claims (step NEG3) -/
+
+/--
+info: registration: attribute `logic_neg_claim`: recorded 0, types 0, source 0, auxiliaries 0, known 0, remainder 0
+-/
+#guard_msgs in
+#registration_check attribute logic_neg_claim in
+attribute [logic_neg_claim negSound Cleap.Bridge.NEG3Complement.le3] Cleap.Bridge.NEG3Complement.le3_negSound
+
+/--
+info: negative claims of Cleap.Bridge.NEG3Complement.le3:
+  negSound (R⁻ → E⁻): registered Cleap.Bridge.NEG3Complement.le3_negSound
+  coversRules (E⁻ → R⁻): registered Cleap.Bridge.NEG3Complement.le3_coversRules
+  refComplete (¬G → E⁻): registered Cleap.Bridge.NEG3Complement.le3_refComplete
+  complement (all three, one run): registered Cleap.Bridge.NEG3Complement.le3_complement
+  refutesAll (¬G → R⁻): derived by KicsLean.Complement.refutesAll_of
+---
+info: registration: command `Cleap.Meta.«_aux_Cleap_Meta_NegClaim___elabRules_Cleap_Meta_command#logic_neg_claims__1»`: recorded 0, types 0, source 0, auxiliaries 0, known 0, remainder 0
+-/
+#guard_msgs in
+#registration_check command Cleap.Meta.«_aux_Cleap_Meta_NegClaim___elabRules_Cleap_Meta_command#logic_neg_claims__1» in
+#logic_neg_claims Cleap.Bridge.NEG3Complement.le3
+
 /-! ## Reports: commands that read the environment -/
 
 /--
@@ -1424,10 +1448,11 @@ open Audit.Registration in
 #guard missingChecks #[(.command, `a)] #[(.command, `a)] [`k] [`k] == []
 
 /--
-info: 39 entry points:
+info: 41 entry points:
   attribute logic_capability
   attribute logic_evidence
   attribute logic_narrowing
+  attribute logic_neg_claim
   attribute logic_rigid
   attribute logic_schedule
   attribute logic_schedule_fact
@@ -1444,6 +1469,7 @@ info: 39 entry points:
   command Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules_Cleap_Meta_command#logic_record__1»
   command Cleap.Meta.«_aux_Cleap_Meta_Connect___elabRules_Cleap_Meta_command#logic_connection__1»
   command Cleap.Meta.«_aux_Cleap_Meta_Evidence___elabRules_Cleap_Meta_command#logic_evidence__1»
+  command Cleap.Meta.«_aux_Cleap_Meta_NegClaim___elabRules_Cleap_Meta_command#logic_neg_claims__1»
   command Cleap.Meta.elabCountGate
   command Cleap.Meta.elabCountGateAudit
   command Cleap.Meta.elabCountGateReport
@@ -1469,7 +1495,7 @@ info: 39 entry points:
 #registration_entry_points
 
 /--
-info: registration: all 39 entry points of the generator have a passing registration fixture; 0 known unrecorded declarations, all met
+info: registration: all 41 entry points of the generator have a passing registration fixture; 0 known unrecorded declarations, all met
 -/
 #guard_msgs in
 #registration_complete

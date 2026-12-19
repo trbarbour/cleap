@@ -2060,6 +2060,24 @@ Complete (G2.1 to G2.5); `doc/reports/REPORT-G2.md`. No statement of `KicsLean/N
 | G2.5 (A11, B4): a cut is an event beside the results; a cut round establishes no absence | D36, D43 | `CutCause`, `CutEvent`, `RoundReport`, `RoundReport.noNeg` (`KicsLean/Graph.lean`); `roundCuts`, `roundReport`, `fuel_mem_roundCuts`, `budget_mem_roundCuts`, `not_exhaustive_of_cut`, `roundReport_witness`; T5 `t5`, T6 `t6`, T7 `t7_fuel`, `t7_budget` |
 | Criterion 3: the new generated names audited | L13 | `Cleap.Bridge.AuditAll` imports `G2Query`; global pin re-pinned; `lake exe coverage` |
 
+## 107. Step NEG3 (TASK-NEG3.md): what a complement is
+
+Complete (NEG3.1 to NEG3.6); `doc/reports/REPORT-NEG3.md`. No statement of NEG1, NEG2, G1 or G2 changed; `KicsLean/Graph.lean` was not edited. Nothing is generated: the registry records theorem names only.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| NEG3.1 (D1, T2): an observation domain in the specification; claims of either sign quantify over it; a run's full results carry their value's proof | D43 | `Spec.obs`, `Run.obs_full`, `Run.obs_of_rel` (`KicsLean/Complement.lean`); `t2_partial` (`Cleap/Bridge/NEG3Complement.lean`) |
+| NEG3.2 (D2, T6): one specification holds interface, graph, observations and declared negative evidence with E⁻ → ¬G; runs indexed by it | D43, L15 | `Spec`, `Spec.query`, `Spec.evidence`, `Run S s`; T6 pinned type error, `(sf.query true).graph = (sf.query false).graph` |
+| D5: `graphEvidence` is the evidence of the specification whose rules are complete | D43 | `Spec.ofComplete`, `evidence_ofComplete` (`rfl`), `refComplete_ofComplete` |
+| D6 (T3): "no result at ρ" is another specification; a negative answer about `(ρ, v)` refutes no existence | D43 | `Spec.noResult`; `t3_sound`, `t3_hiding_refused`, `t3_not_absence`, pinned type error |
+| NEG3.3 (D3, D4, E1): three claims, three registrations; the strong claim a theorem | D43, D41 | `NegSound`, `NegCoversRules`, `RefComplete`, `RefutesAll`, `refutesAll_of`, `refComplete_of_refutesAll`, `IsComplement`; `@[logic_neg_claim]`, `#logic_neg_claims` (`Cleap/Meta/NegClaim.lean`) |
+| D7 (T4): a complement of a union excludes every branch; a complement of one branch is refused | D43 | `NegSound.excl_branch`; `low_as_band` refusal pinned, `lowAsBand_not_sound` |
+| NEG3.4 (E2, T1): the open predicate | D43, L24 | `openSpec`, `open_predicate`, `open_no_strong`; listing pinned (strong claim not derived) |
+| NEG3.5 (E3, E4): a linear atom over one public number root, complemented by a checked procedure; exact split apart from an incomplete procedure | D43, L13 | `Lin.compl`, `Lin.compl_some`, `atomSpec`, `negRun_complement`, `atom_exactSplit`, `ExactSplit`, `probeRun_sound`, `probeRun_not_exact`, `probeRun_not_covers` |
+| NEG3.6 (D9, E5, T5): validity of one residual against coverage of the family | D43, D41 | `Valid`, `Display`, `Display.rel_answers`, `Display.resultsSound`; `valid_iff`, `t5`, `t5_bogus`, `t5_answer`, `t5_open`, `t5_no_coverage` |
+| D10 (T7): a cut beside a witness establishes no absence | D36, D43 | `Run.ofReport`; `t7_cut` |
+| Criterion 1: no classical axiom in E1–E5 | L13 | `#print axioms` pins (at most `propext`, `Quot.sound`) |
+
 ## 108. Step S12 (TASK-S12.md): one decision in the pruned visit
 
 Complete (S12.1 to S12.4); `doc/reports/REPORT-S12.md`. No statement, pin or audit entry changed; the reference definition is gone. The counters take their children from the visit's own decision, so F4 lists no path as still computing twice.

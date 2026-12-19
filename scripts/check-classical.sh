@@ -101,6 +101,8 @@ migrated=(
   'Cleap/Bridge/G1Query.lean' 'Cleap/Bridge/G1Mutant.lean' 'Cleap/Bridge/G1Scratch.lean'
   # Step G2 (doc/TASK-G2.md): the user's theorem, named public binders, cuts as events.
   'Cleap/Bridge/G2Query.lean'
+  # Step NEG3 (doc/TASK-NEG3.md): what a complement is.
+  'KicsLean/Complement.lean' 'Cleap/Meta/NegClaim.lean' 'Cleap/Bridge/NEG3Complement.lean'
 )
 
 pattern='(\bopen\s+Classical\b|(^|[^.[:alnum:]_])classical\b|\bClassical\.(byCases|em|choice)\b)'

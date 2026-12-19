@@ -2,6 +2,7 @@ import Cleap.Meta.Surface
 import Cleap.Meta.Audit
 import Cleap.Meta.Capability
 import Cleap.Meta.CountGate
+import Cleap.Meta.NegClaim
 import Cleap.Std.Prod
 import Cleap.Std.ProdJoint
 import Cleap.Std.ProdStep
