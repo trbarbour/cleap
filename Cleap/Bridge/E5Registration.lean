@@ -1178,7 +1178,7 @@ are derived from the open ones and recorded by the graph requests. -/
 @[logic] def e5g : N := let x : N := free; N.succ x
 
 /--
-info: rollback: command `Cleap.Bridge.GraphGen.elabLogicGraph`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 7 declarations
+info: rollback: command `Cleap.Bridge.GraphGen.elabLogicGraph`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 11 declarations
 -/
 #guard_msgs in
 #e8_rollback command Cleap.Bridge.GraphGen.elabLogicGraph in

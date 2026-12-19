@@ -4,10 +4,10 @@
 
 **Status: complete.** All six parts are done, with every test of the brief. No statement changed and nothing was renamed. No generator emits anything new on success, so the pins of generated code did not move (`Cleap/Bridge/AuditAll.lean` unchanged). The only pins that moved are messages (the new "differs in" detail, the claims command's new absence lines) and one count (`E4Boundary`: one more declaration visited, `keptP`).
 
-**Counts**, at this branch's head (`main` at `1d36604` plus this step), from `lake exe coverage`:
+**Counts**, at this branch's head (`main` at `c1859ae` plus this step), from `lake exe coverage`:
 
 ```
-decl 2267 expected / 2267 examined / 2267 met, proof 7906 expected / 7906 examined / 7906 met,
+decl 2356 expected / 2356 examined / 2356 met, proof 8111 expected / 8111 examined / 8111 met,
 gate 6 expected / 6 examined / 6 met (by the job's pinned output), type 72 expected / 72 examined / 72 met
 ```
 
