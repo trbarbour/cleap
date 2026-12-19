@@ -1630,6 +1630,40 @@ Complete (P8.1 to P8.6); `doc/reports/REPORT-P8.md`. `(x, x)` under `x ≥ 1` ru
 | P8.6: source soundness, coverage and correctness of `constrainedPair` against `(n, n)`, `n ≥ 1`, through the registered pair encoding (G8, M6, M7) | D41, D32, L15 | `cpS_obs`, `cp_sourceSound`, `cp_covered`, `cp_correct` (`Cleap/Bridge/PairRunP8Source.lean`) |
 | Axioms | L13 | `propext` and `Quot.sound` at most, pinned in `ProdBranch.lean` and `PairRunP8Source.lean` |
 
+## 83. Step P9 (TASK-P9.md): the source rule for a pair with shared and private bindings, by hand
+
+Complete (P9.1 to P9.5); `doc/reports/REPORT-P9.md`. New modules only; no statement of step P7 changed. The rule fixes one realisation of the shared bindings, lets each field extend it, merges the extensions by roots, and hides the bindings after pairing.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| P9.1 (G1): `Glue` holds between a determined field and itself; an instance reading one shared bit | Q24, D34 | `glue_const` (`Cleap/Bridge/PairFrame.lean`); `glue_bit`, `bc_reads_root` (`Cleap/Bridge/PairFrameTests.lean`) |
+| P9.1 (G2, J2): read sets of roots with their subtrees; locality of numbers, bits, generated numbers and pair terms | L17, D41 | `AgreeRoots`, `Reads`, `reads_N`, `reads_B`, `BSupp`, `reads_TN`, `reads_mk`, `agreeRoots_val` |
+| P9.1 (G2, J3): the merge by roots, coherent and well-typed; on valuations from roots, the merged root assignment | L17, D41 | `merge`, `merge_ok`, `merge_left`, `merge_right`, `merge_val` |
+| P9.2 (G3, J1, J4): two monotone fields whose read sets overlap only on agreed roots merge; disjoint read sets give `Glue` | Q24, D34 | `Mono`, `MergeOn`, `MergeOn.of_reads`, `MergeOn.glue`, `glue_of_disjoint` |
+| P9.2 (C5): projections of one pair root refused by G3, paired by G4 | Q24, D41 | `c5_refused`, `c5_source` |
+| P9.3 (G4, J5, J6): the environment rule over a telescope of shared bindings and an extension relation | D34, D41, Q24 | `Binds`, `lets`, `DerivesB`, `obs_lets_pair_iff`, `SourceLevel.env_rule`, `MergeExt`, `extSame`, `extAgree`, `extAny`, `merge_of_mergeOn`, `merge_same`, `merge_of_glue` (`Cleap/Bridge/PairEnv.lean`) |
+| P9.3 (G5, J8): the old lemmas and `nestQ` from the rule, statements unchanged | D34 | `pair_indep_env`, `pair_share_env`, `nest_rule`, `nestQ_source_env` |
+| P9.3 (C1 to C3): four observations; eight with a private unknown in one field; a failing unused binding | D41, Q24 | `c1_four`, `c1_not_indep`, `c1_not_conflated`, `c2_eight`, `c3_source`, `c3_no_total` (`Cleap/Bridge/PairEnvTests.lean`) |
+| P9.4 (G6, J7): a choice between two pairs, a guarded pair, a pair cut at small fuel | D34, Q24 | `SourceLevel.choice_rule`, `SourceLevel.guard_rule`, `answers_shift`, `SourceLevel.of_shift`, `cutP_source` (`Cleap/Bridge/PairOutside.lean`) |
+| P9.4 (C4): two observations; the distributed target refused, `(0, 1)` named; one shared choice root pairs | D41 | `c4_two`, `c4_distributed_refused`, `c4_shared_source` |
+| P9.5: raising fuel by a new valuation claims a false joint answer (J1) | L17, Q24 | `j1_counterexample` |
+| Axioms (C6) | L13 | pinned in each module; `propext`, at most with `Quot.sound` |
+
+## 84. Step V8 (TASK-V8.md): support indexed by fuel and stable identity, from a reordered proof
+
+V8.1 to V8.4 complete, V8.5 (optional) not done; `doc/reports/REPORT-V8.md`. No existing rule's statement changed; the generator is untouched and still refuses an allocating step. One deviation, recorded: L2 has no monotonicity or region premise on the family, because the reordered proof needs none (REPORT-V8 F2).
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| V8.1: `CmpF.caseRec`'s statement by the reordering H1; H2's three facts as lemmas | D38, L8 (H1–H3) | L1 `CmpF.caseRec_reordered`, `sel_move`, `sel_pred_supp`, `case_raise_zero`, `case_raise_succ` (`Cleap/Bridge/CaseRecIndexed.lean`); M4 `reproveByL1`, `caseHaz_paired_L1`, `caseHaz_correct_L1` (`Cleap/Bridge/V8Tests.lean`) |
+| V8.2: a recursive scrutinee with support indexed by fuel; `CmpF.caseRec` as the constant case | Q25, D38 (H4) | L2 `CmpF.caseRecX`, `CmpF.caseRec_of_caseRecX` |
+| V8.3: stable identity, site by site: exposed sites, stable IDs and types, kept meaning; the term order gives both | Q25, L8 (H5, H6) | `Exposes`, `Exposes.approx`, `StableIds`, `KeepsMeaning`, `stableIds_of_refines`, `keepsMeaning_of_refines` (`Cleap/Bridge/StableIdentity.lean`) |
+| V8.3: inclusion is not identity: a swap with equal exposed sites fails pairing | Q25 (H5) | L3 `swapT_exposes`, `swapT_not_keepsMeaning`, `swap_premises`, `swap_case_not_cmpF` |
+| V8.3: stability of an allocating family; every exposed site typed | Q25 (H5, H6) | L4 `allocT_stable`, `allocT_exposes_typed` (`Cleap/Bridge/AllocRec.lean`); M3 `m3_sites`, `m3_table`, `m3_kept`, `m3_sibling` |
+| V8.4: a recursion over a supply: reference form, regions by path suffix, the rule with a read set indexed by fuel and supply | Q25, D38, L15 (H4, H6) | `recGS`, `recLS`, `recLS_mono`, `Fresh`, `suffix_disjoint`, `CmpF.recNatS`, `Snd.recNatS` |
+| V8.4: one allocating recursion paired by hand; uniform support fails | Q25, D34, L15 | L5 `allocHazV8_paired`, `addCxx_cmpF`, `allocBody_cmpF`; L6 `allocT_not_uniform`, `allocT_no_uniform_X`; M1 `m1_histories`, `m1_each_observed`; M2 `m2_diagonal`, `m2_both`; M6 the pinned refusal of `allocHaz` |
+| Axioms | L13 | Pins in each new module: L1, L2, `CmpF.recNatS` `[propext]`; L3, L4, L5, L6, `caseHaz_correct_L1` `[propext, Quot.sound]` |
+
 ## 85. Step B7 (TASK-B7.md): finishing the claims interface
 
 Complete (B7.1 to B7.6); `doc/reports/REPORT-B7.md`. No claim registered before the step was dropped or changed its statement; the pins that moved are listed in the report under O9.
@@ -1645,6 +1679,19 @@ Complete (B7.1 to B7.6); `doc/reports/REPORT-B7.md`. No claim registered before 
 | B7.6: selected claim instances recorded; owner and probe checked; internal product core imported only by its owner | D42, L16 (Y7) | `checkSelectedInstances`, `#logic_instances` (`Capability.lean`); O7 `B7Owners.lean`; O8 `scripts/check-owner-imports.sh` (CO1, `doc/CHECKS.md`) |
 | B7.6: reusable evidence by annotation, counted once | D32 (Y8) | `@[logic_evidence reusable]`, `#logic_evidence_census` (`Capability.lean`); `B7Evidence.lean` |
 | B7.6: wording for a pair result and for the depth of the constructor check; one encoder for pairs | D39, D32 (Y9, Y10) | `Typing.lean`, `faithfulCheckDepth` (`Capability.lean`); O10 `PairSourceGen.lean`; `PairResultRun.lean`, `PairSource.lean` (migration equalities) |
+
+## 87. Step NEG1 (TASK-NEG1.md): evidence for two polarities, the laws in Lean
+
+Complete (NEG1.1 to NEG1.5); `doc/reports/REPORT-NEG1.md`. No search, solver, attribute, command or syntax; every theorem of the definitions module depends on no axiom.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| NEG1.1: `Evidence Γ` (positive and negative propositions on valuations, disjoint at every admissible valuation: coherent and well-typed in `Γ`); `and`, `or`, `~` | D43, D39 (W1, W2; L1) | `KicsLean/Negation.lean` (`Admissible`, `Evidence`, `and_disjoint`, `or_disjoint`, `not_disjoint`) |
+| NEG1.2: involution and both dualities as equalities of evidence; an undetermined goal leaves `P ∨ ~P` and `P ∧ ~P` undetermined | D43, L22 (W3, W4; L2, L3) | `not_not`, `not_and`, `not_or` (`rfl`), `undet_em`, `undet_contra`, `contra_pos_false`; at Fred: `fred_em_contra` (`Cleap/Tests/Negation.lean`) |
+| NEG1.3: soundness against a source proposition, preserved; exactness; the two completeness halves apart; completeness under `~` with stability as a hypothesis; the split of a refuted conjunction; the rejected reading of `~` | L15, D41, D43 (W5–W8, W10, W11; L4–L7) | `Sound.and/or/not`, `Exact.and/or/not_neg`, `PosComplete`, `NegComplete`, `posComplete_not_iff`, `negComplete_not_iff`, `PosComplete.not_neg`, `ofPos_not_negComplete_iff`, `neg_and_of_refuted`, `NegComplete.and`, `weakNot_swap_fails`, `weakNot_involution_fails`; instances `split_needs_completeness`, `refutation_not_neg`, `ofPos_negComplete_all_iff`, `swap_fails` |
+| NEG1.4: an open predicate with neither polarity, then refuted after growth; `Even` exact, `Even 3` refuted by inversion | D43, L4, L15 (W8, W9; L8–L10) | `extend`, `extend_keeps`, `Sound.extend`, `consistent_of_sound`; `bird_fred_undet`, `bird_sound_all`, `bird_sound_tweety`, `bird2_fred_neg`, `bird2_sound`, `bird2_tweety_pos`, `evenEv_exact`, `even3_neg`, `not_even3` |
+| NEG1.5: emptiness is a gap; it refutes with two stated premises | L17, L22, D41 (L11, L12) | `empty_is_gap`; `refute_of_empty`, `PosComplete.refute`, `even3_refuted_by_emptiness`, `emptiness_without_completeness` |
+| C1 to C4: axioms pinned per declaration; the scope pair; the coin; no statement about fuel, search, probes or solvers | D24, D43 | `axiomReport`, `scope_pair`, `coin`, `vocabularyReport` (`Cleap/Tests/Negation.lean`); both modules listed in `scripts/check-classical.sh` |
 
 ## 88. Design round after step E3, its review and `doc/NEGATION.md` (D43) → planned verification
 
