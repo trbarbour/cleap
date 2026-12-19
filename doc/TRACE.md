@@ -1811,3 +1811,20 @@ Confirmed by reading: `LegalProbe.probe` still concludes `refsOK`; `cp_derivatio
 | Q24 the demand bound | One overestimate serves both uses | A union over exclusive paths is too coarse for key consistency | **Revise:** keys and posts apart |
 | D29 coverage | Coverage by name closes the audit's gap | It can't see what a generator never recorded | **Retain**, and add a test of registration |
 | D42 the owner check | The instances a claim selects | An unselected global instance can change another client | **Retain**, and add a scan |
+
+## 94. Step V10 (TASK-V10.md): an allocating recursion: the lift's equation with its model, regions, reachable support
+
+V10.1 to V10.5 complete; `doc/reports/REPORT-V10.md`. No existing rule's statement changed; the lift allocates as before and `#logic_pairing` still refuses an allocating recursion. One recorded move: `recGS`/`recLS`, `Fresh`, `suffix_disjoint`, `deep` moved unchanged from the example `AllocRec` to the bridge module `Cleap/Bridge/RecSupply.lean`, so library modules can name them (REPORT-V10 F7).
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| V10.1: the generated lift of a recursion with a supply equals `recLS` at its step, by a generated proof | Q25, L16 (H1) | `IsRecGS`, `IsRecLS` (`Cleap/Bridge/PairRecRules.lean`); `IsRecLS.toRef` (`Cleap/Bridge/RecLSLift.lean`); `recToRefS`, `#logic_rec_supply` (`Cleap/Meta/PairTarget.lean`); L1 `addC.toRef_recS`, `addTwo.toRef_recS`, `addC_is_model`, `addTwo_is_model` (`Cleap/Bridge/V10Tests.lean`) |
+| V10.1: V8's pairing at the actual lift, no model in the statement | Q25, D34, L15 (H1) | L2 `allocHaz_toRef`, `allocHaz_source`, `allocHaz_paired_actual` |
+| V10.2: regions by suffix typed by a context fixed across fuels | Q25, L8 (H2, H3) | `Regions.Entry`, `regionCtx`, `regionCtx_covers`, `typed_every_fuel` (`Cleap/Bridge/Regions.lean`); L3 `allocT_region_typed`, `listCtx_misses`, `allocCtx_le_regionCtx` |
+| V10.2: the overlap check, nested suffixes, delegation apart from a clash | D34, Q25 (H2, H4) | L4 `meet_iff`, `firstClash`, `firstClash_none`, `firstClash_some`, `firstClash_two_owners`, `check`, `layout_ok`; `delegated_ok`, `clashing_named`, `equal_suffix_refused`, `check_dup_owner`; M2 `m2_regions_ok`, M3 `m3_one_region` |
+| V10.3: support over reachable alternatives beside `Supp` | L8, D34 (H5, H6) | L5 `SuppR`, `Supp.toR`, `TailFail`, `SuppR.toSupp`, `supp_iff_suppR` (`Cleap/Bridge/ReachSupp.lean`) |
+| V10.3: each consumer selects in range | D38, Q25 (H6) | L6 `choose_lt`, `pval_agreeR`, `csel_agreeR`; `sel_moveR`, `SuppR.csel`; `pval_recLS_choice`, `SuppR.recLS_choice` |
+| V10.4: a read set by term, fuel and supply; none under `Supp` | D34, Q25 (H7) | L7 `wT`, `wT_reg`, `suppR_wT`, `tailT_read_set` (`Cleap/Bridge/ReadSetTerm.lean`); L8 `tailT_no_read_set`, `tailT_no_W`; M4 `m4_tail` |
+| V10.5: tests apart | Q25, L15 (H8) | M1 `m1_swap_fails`, `m1_swap_private_pairs`; M2 `m2_four_histories`; M3 `m3_shared`; M5 the pinned refusal of `twoHaz`; M6 the pinned refusals of `addZ` (H8) and `addD`, `m6_private_scrutinee`, `m6_hPR_refused` |
+| No cost claim | L10 (H9) | None made |
+| Axioms | L13 | M7 pins in `V10Tests.lean`: at most `[propext, Quot.sound]`; the audit re-pinned |
