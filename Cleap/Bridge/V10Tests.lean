@@ -13,6 +13,8 @@ doc/TASK-V10.md.
   recursion) and `addTwo` (the recursion of step V8's two-branch step `stTwo`).
 * **L2**: step V8's pairing of `allocHaz`, restated at the **actual** lift `allocHaz.L`, through L1.
 * **M1**–**M7** as the brief lists them; each checks decisions one by one, at named sites.
+* Step V12 (doc/TASK-V12.md): T1–T3 (parents and calls, with the walker `callSitesOf`), T4 (M6's
+  refusal of `addD`), T5 (`t5_separating`, `t5_tail_fails`), A2 and A5 on instances, axiom pins.
 -/
 
 namespace Cleap.Bridge.V10Tests
@@ -343,14 +345,14 @@ error: #logic_pairing: `Cleap.Bridge.V10Tests.addZ.G`'s zero branch reads the su
 
 /-- A step that calls the recursion twice: the two calls get `site 0 s` and `site 1 s`, the
 choice `site 2 s`, a layout `recLS` doesn't model (REPORT-V10 F1). Binding the call once
-(`addTwo`) gives step V8's layout. -/
+(`addTwo`) gives step V8's layout. **T4 (step V12 Z5)**: the refusal names the restriction to one
+syntactic recursive call. -/
 @[logic] def addD : N → N → N
   | .zero, y => y
   | .succ x, y => N.succ (addD x y) <|> N.succ (N.succ (addD x y))
 
 /--
-error: #logic_pairing: `Cleap.Bridge.V10Tests.addD.G`'s step uses its continuation beyond one recursive call at `site 0 s` (outside step V10.1's layout):
-  addD.G k✝ lvl✝ s✝ x_1 n_1.succ
+error: #logic_pairing: `Cleap.Bridge.V10Tests.addD.G`'s step makes recursive calls at 2 supplies: `IsRecLS` is generated for one syntactic recursive call (step V12 Z5); a step with two or more calls is refused until its layout is modelled
 -/
 #guard_msgs in
 #logic_rec_supply addD
@@ -402,5 +404,192 @@ theorem m6_hPR_refused : ¬ ∀ x, x = allocT 1 [] → Supp [[0]] x :=
 
 /-- info: 'Cleap.Bridge.ReadSetTerm.tailT_read_set' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms tailT_read_set
+
+
+/-! ## Step V12.2–V12.5: reachable support, the recursion rule, sort and owner (T4, T5, A2–A5) -/
+
+section V12Reach
+
+/-- **T5, the separating case.** On reachable support the recursion rule applies to `addC x x`
+over `tailT` (A4); under full support no read set exists for it, at any fuel, so step V8's form
+has no instance (L8). -/
+theorem t5_separating :
+    CmpFR allocCtx tailR (.cons tailT .nil) addCxx
+        (fun n => recLS (fun _ => tailT) stC n [1] tailT) ∧
+      ¬ ∃ W : Nat → Supply → List (List Nat), ∀ n s x, x = tailT →
+        Supp (W n s ++ tailR) (recLS (fun _ => tailT) stC n s x) :=
+  ⟨t5_tailT_reach, t5_full_refused _⟩
+
+/-- **T5, a tail that fails.** On `tailF` (`TailFail`) both forms apply, the reachable form gives
+the full one, and supports and read sets coincide. -/
+theorem t5_tail_fails :
+    CmpFR allocCtx tailR (.cons tailF .nil) addCxx
+        (fun n => recLS (fun _ => tailF) stC n [1] tailF) ∧
+      CmpF allocCtx tailR (.cons tailF .nil) addCxx
+        (fun n => recLS (fun _ => tailF) stC n [1] tailF) ∧
+      (Supp tailR tailF ↔ SuppR tailR tailF) ∧ ∀ n s, wT n s tailF = AllocRec.allocs n s :=
+  ⟨t5_tailF_reach, t5_tailF_full, t5_tailF_agree.2⟩
+
+/-- **A2 on an instance.** The environment binding `tailT` is reachably supported by `tailR`, so
+agreeing assignments read it alike. -/
+theorem a2_tailT {r r' : List Nat → GTerm} (h : AgreeOn tailR r r') :
+    envOf (val r) (.cons tailT .nil) = envOf (val r') (.cons tailT .nil) :=
+  envOf_agreeR h ⟨tailT_scrut.suppR, trivial⟩
+
+/-- **A5 (Z6) on `allocHaz`.** Every site its lift exposes at any fuel has an owner in
+`allocRegions`, the innermost region holding it, whose sort the context gives it: the unknown
+(owner 0, a number) or the recursion (owner 1, branch sites). -/
+theorem a5_allocT_owner (m : Nat) {j : ID} {bs : List Nat} (h : Exposes (allocT m []) j bs) :
+    ∃ e ∈ allocRegions, e.suffix <:+ rootOf j ∧
+      Regions.regionCtx allocRegions (rootOf j) = some e.site ∧
+      ((e.owner = 0 ∧ e.site = .data .nat) ∨ (e.owner = 1 ∧ e.site = .branch)) := by
+  obtain ⟨e, he, hs, hc, -⟩ := Regions.typed_every_fuel (fun m => allocT m [])
+    (fun m j bs h => allocT_regions m j bs h) h
+  refine ⟨e, he, hs, hc, ?_⟩
+  simp only [allocRegions, List.mem_cons, List.not_mem_nil,
+    or_false] at he
+  rcases he with rfl | rfl
+  · exact .inl ⟨rfl, rfl⟩
+  · exact .inr ⟨rfl, rfl⟩
+
+end V12Reach
+
+/-! ## Step V12.1: parents and calls (doc/TASK-V12.md Z1, Z2, T1–T3) -/
+
+section V12Regions
+
+open Regions
+open Lean Meta in
+/-- The site digit of `e` when `e` is `site j s` for the level's supply `s`. -/
+def siteDigit (s e : Expr) : MetaM (Option Nat) := do
+  if e.isAppOfArity ``Cleap.Supply.site 2 && e.appArg! == s then
+    return (← whnf e.appFn!.appArg!).rawNatLit?
+  return none
+
+open Lean Meta in
+/-- One pass of the walker, by structural recursion on the term: every application node `f a`
+whose head is the level `G` and whose argument `a` is `site j s` records a recursive call at `j`;
+every `idAt j s` records an allocation at `j`; a `site j s` handed to any other head is refused. -/
+def callSitesGo (G : Name) (s : Expr) : Expr → Array Nat × Array Nat →
+    MetaM (Array Nat × Array Nat)
+  | e@(.app f a), acc => do
+    let mut (recs, allocs) := acc
+    if let some j ← siteDigit s a then
+      if e.getAppFn.isConstOf G then recs := recs.push j
+      else throwError "site {j} is handed to `{e.getAppFn}`, not a recursive call: unclassified"
+    if e.isAppOfArity ``Cleap.Supply.idAt 2 && a == s then
+      if let some j := (← whnf f.appArg!).rawNatLit? then allocs := allocs.push j
+    let acc ← callSitesGo G s f (recs, allocs)
+    if (← siteDigit s a).isSome then return acc else callSitesGo G s a acc
+  | .lam _ t b _, acc => do callSitesGo G s b (← callSitesGo G s t acc)
+  | .forallE _ t b _, acc => do callSitesGo G s b (← callSitesGo G s t acc)
+  | .letE _ t v b _, acc => do
+    callSitesGo G s b (← callSitesGo G s v (← callSitesGo G s t acc))
+  | .mdata _ e, acc => callSitesGo G s e acc
+  | .proj _ _ e, acc => callSitesGo G s e acc
+  | _, acc => return acc
+
+open Lean Meta in
+/-- **The walker (Z2).** The call sites of one level of a generated recursion with a supply, found
+by walking the right side of its successor equation (`callSitesGo`). A digit handed to anything
+else, a higher-order callee included, is refused, not classified. A call repeated with one supply
+is one call site: the equation lemma inlines `addTwo`'s `let r := …`, and two occurrences at
+`site 0 s` are one identity (step V8's stable identity). -/
+def callSitesOf (G : Name) : MetaM CallSites := do
+  let eqS ← Cleap.Meta.PairGen.eqnAt G ``Cleap.Tests.N.L.succ
+  forallTelescopeReducing (← inferType (mkConst eqS)) fun xs b => do
+    let some (_, _, r) := b.eq? | throwError "`{eqS}` is not an equation"
+    let (recs, allocs) ← callSitesGo G xs[2]! r (#[], #[])
+    return { recs := recs.toList.eraseDups, allocs := allocs.toList.eraseDups }
+
+/-- info: { recs := [0], allocs := [1] } -/
+#guard_msgs in #eval callSitesOf ``V7Tests.addC.G
+
+/-- info: { recs := [0], allocs := [1] } -/
+#guard_msgs in #eval callSitesOf ``addTwo.G
+
+/-- info: { recs := [0, 1], allocs := [2] } -/
+#guard_msgs in #eval callSitesOf ``addD.G
+
+/-- `addC`'s call sites, as the walker finds them. -/
+def addCSites : CallSites := ⟨[0], [1]⟩
+
+/-- **T2.** The generator's table for `addC`'s call sites is step V10's layout, which still
+passes the check, now with its parents examined. -/
+theorem t2_layout :
+    layoutOf addCSites [1] 3 = .ok (layout [1] 3) ∧ (check (layout [1] 3)).toBool = true ∧
+      (edgeCheck addCSites [1] 3 (layout [1] 3)).toBool = true :=
+  ⟨by simp only [layoutOf, addCSites, if_pos, layoutOfAux_eq_layout], by decide, by decide⟩
+
+/-- **T1.** Four refusals, each with its own message: a parent that isn't in the table; an entry
+that is its own parent; a two-cycle; a parent whose region equals the child's. -/
+def t1Tables : List (List Entry) :=
+  [[{ owner := 0, suffix := [1], site := .branch, parent := some 99 }],
+   [{ owner := 0, suffix := [1], site := .branch, parent := some 0 }],
+   [{ owner := 0, suffix := [1], site := .branch, parent := some 1 },
+    { owner := 1, suffix := [1, 0], site := .branch, parent := some 0 }],
+   [{ owner := 0, suffix := [1], site := .branch },
+    { owner := 1, suffix := [1], site := .branch, parent := some 0 }]]
+
+/--
+info: [Except.error "the parent 99 of owner 0 is not an owner in the table",
+ Except.error "owner 0 is its own parent",
+ Except.error "owner 0 is on a cycle of parent links",
+ Except.error "the region of owner 0 does not strictly contain the region [1] of its child, owner 1"]
+-/
+#guard_msgs in #eval t1Tables.map check
+
+theorem t1_refused : t1Tables.all (fun es => !(check es).toBool) = true := by decide
+
+/-- **T3 (a).** The layout with one edge removed: the step of the first invocation loses its
+parent. -/
+def t3Removed : List Entry :=
+  (layout [1] 3).map fun e => if e.owner = 1 then { e with parent := none } else e
+
+/-- **T3 (b).** The layout with an edge to a non-caller: the second step's parent is the first
+step, which hands nothing out. -/
+def t3NonCaller : List Entry :=
+  (layout [1] 3).map fun e => if e.owner = 3 then { e with parent := some 1 } else e
+
+/--
+info: [Except.error "the call site handing region [1, 1] out of region [1] has no parent edge",
+ Except.error "the parent edge from region [1, 1] to region [1, 0, 1] has no call site"]
+-/
+#guard_msgs in #eval [t3Removed, t3NonCaller].map (edgeCheck addCSites [1] 3)
+
+theorem t3_refused :
+    (edgeCheck addCSites [1] 3 t3Removed).toBool = false ∧
+      (edgeCheck addCSites [1] 3 t3NonCaller).toBool = false := by decide
+
+/--
+info: Except.error "a level with recursive calls at sites [0, 1]: the table is generated for one syntactic recursive call, at site 0 (step V12 Z5)"
+-/
+#guard_msgs in #eval layoutOf ⟨[0, 1], [2]⟩ [1] 3 -- Z5: `addD`'s two calls, refused
+
+/-- info: 'Cleap.Bridge.Regions.check_ok' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms check_ok
+
+/-- info: 'Cleap.Bridge.Regions.edgeCheck_ok' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms edgeCheck_ok
+
+/-- info: 'Cleap.Bridge.ReachSupp.envOf_agreeR' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ReachSupp.envOf_agreeR
+
+/-- info: 'Cleap.Bridge.AllocRec.stepS_cmpG' depends on axioms: [propext] -/
+#guard_msgs in #print axioms AllocRec.stepS_cmpG
+
+/-- info: 'Cleap.Bridge.AllocRec.CmpFR.recNatS' depends on axioms: [propext] -/
+#guard_msgs in #print axioms AllocRec.CmpFR.recNatS
+
+/-- info: 'Cleap.Bridge.ReadSetTerm.t5_tailT_reach' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReadSetTerm.t5_tailT_reach
+
+/-- info: 'Cleap.Bridge.ReadSetTerm.t5_tailF_full' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReadSetTerm.t5_tailF_full
+
+/-- info: 'Cleap.Bridge.V10Tests.a5_allocT_owner' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms a5_allocT_owner
+
+end V12Regions
 
 end Cleap.Bridge.V10Tests

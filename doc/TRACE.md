@@ -1948,3 +1948,30 @@ Report: `doc/reports/REPORT-P12.md`. Fable's ruling 1 (no escalation): option A,
 | P12.5: typed narrowing: `narrow_lg` takes the scrutinee's type code, carried by `Prod.L.LG.hole`; no untyped form | Q24, Q27 (N7, R5) | `Prod.L.LG.hole`, `Prod.L.narrow_lg`, `typeCodeOf_fst`, `typeCodeOf_snd` |
 | A shared key on both fields of a matched pair is not key-consistent; generated programs can't build it (one supply site per call) | L19, D36 (T2) | `t2_not_keyCons`, `t2Local_sites` (`Cleap/Bridge/P12Tests.lean`) |
 | M6's coverage, diagonal and exclusion on the generated lemmas; hand lemmas removed | D41, Q26 (T4, acceptance 1) | `m6_covered`, R4 `example`s (`Cleap/Bridge/P11Alias.lean`) |
+
+## 101. Step S11 (TASK-S11.md): one preparation per visited post
+
+Complete (S11.1 to S11.4); `doc/reports/REPORT-S11.md`. No statement, pin or audit entry changed; the reference visit is gone.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| S11.1, S11.3: the visit prepares a post once and takes child and refusal from that one result; the round runs it | D36 | `bvisit` (`KicsLean/BranchSearch.lean`); `bbfs` unchanged in text |
+| S11.2: W1, equality of the whole pair with the visit before step S11 (U2) | D36, L10 | `bvisit_eq` (proved first against `bvisitRef`, then with the reference unfolded); `S11Tests.t1_refused`, `t1_opens`, `t1_dead`, `t1_decided`, `t1_value` |
+| W2: one round and the searches built from rounds, by rewriting | D36 | `bbfs_succ_cons`, `bbfs_succ_nil`; `searchB` and the staged runs over `bbfs` need no edit |
+| W3: every theorem that mentioned `bvisit` keeps its statement; T2: the tables of rounds unchanged | D36, L10 | `bbfs_mono`, `bbfs_refused_reason`, `bbfs_covers`, `bbfs_answers_inv`, `bvisit_sim`, `searchB_root_iff` re-proved, statements unchanged; S9, S10 and P11 tables built with no edit |
+| S11.4: the reference retired | D36 | `bvisitRef` removed |
+
+## 103. Step V12 (TASK-V12.md): reachable support as the general rule; a region check that looks at parents
+
+V12.1 to V12.5 complete; `doc/reports/REPORT-V12.md`. No statement of step V10 or V8 weakened: `iterS_cmp` and `CmpF.recNatS` derived with their statements unchanged; `typed_every_fuel` strengthened, its V10 form kept as `typed_every_fuel_isSome`.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| V12.1: the check looks at parents: an owner of the table, not itself, no cycle, a strictly containing region | Q25, D34 (Z1, A1) | `parentFaultOf`, `parentFault`, `ParentsOK`, `check`, `check_ok` (`Cleap/Bridge/Regions.lean`); T1 `t1Tables`, `t1_refused` (`Cleap/Bridge/V10Tests.lean`) |
+| V12.1: delegation is a call: a generated table's edges come from the call sites | Q25 (Z2) | `CallSites`, `layoutOf`, `layoutOfAux_eq_layout`, `callEdges`, `tableEdges`, `edgeCheck`, `edgeCheck_ok`; walker `callSitesOf`; T2 `t2_layout`; T3 `t3Removed`, `t3NonCaller`, `t3_refused` |
+| V12.2: reachable environments and their agreement | D38 (Z3, Z4, A2) | `SuppNotion` (`full`, `reach`), `SuppEnvG`, `SuppEnvR`, `suppEnvG_full`, `SuppEnv.toR`, `envOf_agreeR`, `envOf_agreeG`; `CmpG`, `CmpFG`, `CmpR`, `CmpFR`, `cmpG_full`, `cmpFG_full`, `CmpR.toCmp`, `CmpFR.toF`; `CmpG.var`, `.nzero`, `.succ`, `.choice` (`Cleap/Bridge/ReachSupp.lean`); `a2_tailT` |
+| V12.3: the step consumer on reachable support | D38, Q25 (A3) | `stepS_cmpG` (`Cleap/Bridge/AllocRec.lean`) |
+| V12.4: the recursion rule on reachable support, V8's derived | D38, Q25 (A4, T5) | `iterS_cmpG`, `CmpFG.recNatS`, `CmpFR.recNatS`; `iterS_cmp`, `CmpF.recNatS` derived; `addCxx_cmpFR`, `t5_tailT_reach`, `t5_full_refused`, `t5_tailF_reach`, `t5_tailF_full`, `t5_tailF_agree` (`Cleap/Bridge/ReadSetTerm.lean`); `t5_separating`, `t5_tail_fails` |
+| V12.5: one syntactic recursive call, refused by name otherwise | Q25 (Z5, T4) | `recCallSupplies`, `recToRefS`'s doc comment and refusal (`Cleap/Meta/PairTarget.lean`); M6's pin for `addD` |
+| V12.5: sort and owner of each allocated site | Q25, L8 (Z6, A5) | `innermost_spec`, `typed_every_fuel`, `typed_every_fuel_isSome`; `a5_allocT_owner` |
+| Axioms | L13 | Pins in `V10Tests.lean`: at most `[propext, Quot.sound]` |

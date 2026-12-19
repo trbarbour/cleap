@@ -278,9 +278,10 @@ theorem i6_search : view p0Twice =
 
 /-- **X8, one evaluation, by the code's shape.** At a post, the children and the recorded reason
 are functions of the one value `preparePost S b.map a`: equal prepared results give equal
-children and equal reasons. (The search computes that value twice, once in `bchildren` and once
-in `refusalOf`: see REPORT-S10, F4. Nothing here is a claim about cost or about what the compiler
-shares.) -/
+children and equal reasons. (Until step S11 the search computed that value twice, once in
+`bchildren` and once in `refusalOf`: REPORT-S10, F4. Since step S11, `bvisit` computes it once and
+equals the old pair, `bvisit_eq`; `Cleap/Bridge/S11Tests.lean`. Nothing here is a claim about cost or
+about what the compiler shares.) -/
 theorem x8 {α : Type} (S : TypingCtx) (b : Branch) (g : ID) (a : LinAtom) (P : Prep)
     (hP : preparePost S b.map a = P) :
     bchildren (α := α) S b (.post g a) =
