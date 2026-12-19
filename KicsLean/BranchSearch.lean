@@ -194,22 +194,56 @@ def brecord (b : Branch) (r : BResult α) (p : BProbe α) : BResult α :=
   | .cut => ⟨r.answers, { r.flags with narrowingCut := true }, refused, r.nodes + 1⟩
   | _ => ⟨r.answers, r.flags, refused, r.nodes + 1⟩
 
+/-- **The decision at a node** (step S12, F1): the children of a probe and the refusal it records,
+if any, from one function shared by the reference visit `bvisit` and the pruned visit `pvisit`. At a
+post, `preparePost S b.map a` is evaluated once, and its one result gives both the child (an
+admitted post) and the refusal with its key (a refused one). Every other probe is decided by
+`bchildren` and `refusalOf`. It knows nothing of credit, pruning or accounting (F2). As a pair it is
+the children and the keyed refusal of the probe (`bdecide_eq`). Nothing here is a claim about what
+the compiler shares or how often anything is evaluated (F5). -/
+def bdecide (b : Branch) : BProbe α → List Branch × Option Refusal
+  | .post g a =>
+    match preparePost S b.map a with
+    | .ok D' => ([⟨D', (g, a) :: b.log⟩], none)
+    | .refused why => ([], some ⟨g, why⟩)
+  | p => (bchildren S b p, (refusalOf S b p).map (⟨keyOf p, ·⟩))
+
+/-- The decision is the children and the keyed refusal of the probe. -/
+theorem bdecide_eq (b : Branch) (p : BProbe α) :
+    bdecide S b p = (bchildren S b p, (refusalOf S b p).map (⟨keyOf p, ·⟩)) := by
+  cases p with
+  | post g a =>
+    simp only [bdecide, bchildren, refusalOf, keyOf]
+    cases preparePost S b.map a <;> rfl
+  | _ => rfl
+
+/-- Record a node's probe with a decided refusal: `brecord` with the refusal given. -/
+def bnote (b : Branch) (r : BResult α) (p : BProbe α) (x : Option Refusal) : BResult α :=
+  let refused := x.toList ++ r.refused
+  match p with
+  | .value v => ⟨⟨v, b⟩ :: r.answers, r.flags, refused, r.nodes + 1⟩
+  | .cut => ⟨r.answers, { r.flags with narrowingCut := true }, refused, r.nodes + 1⟩
+  | _ => ⟨r.answers, r.flags, refused, r.nodes + 1⟩
+
+/-- `brecord` is `bnote` with the probe's keyed refusal. -/
+theorem brecord_eq_bnote (b : Branch) (r : BResult α) (p : BProbe α) :
+    brecord S b r p = bnote b r p ((refusalOf S b p).map (⟨keyOf p, ·⟩)) := by
+  unfold brecord bnote
+  generalize refusalOf S b p = o
+  cases o <;> rfl
+
 variable [NonDet α] [Normalize α] {β : Type} [Semantics α β] [Simulates α β]
   [TermTyping α β] [BranchTerm α β]
 
-/-- **Visit one node, preparing a post once** (step S11). At a post, `preparePost S b.map a` is
-evaluated once, and its one result gives both the child (an admitted post) and the recorded refusal
-(a refused one). Every other probe is visited by `bchildren` and `brecord`. As a whole pair, the
-visit is the children and the record of the probe (`bvisit_eq`, W1), so every theorem about the
-search keeps its statement. Nothing here is a claim about what the compiler shares or how often
-anything is evaluated (U3). -/
+/-- **Visit one node, preparing a post once** (step S11; on the shared decision since step S12).
+The children and the recorded refusal come from one `bdecide`, so at a post `preparePost` is
+evaluated once. As a whole pair, the visit is the children and the record of the probe
+(`bvisit_eq`, W1), so every theorem about the search keeps its statement. Nothing here is a claim
+about what the compiler shares or how often anything is evaluated (U3). -/
 def bvisit (t : α) (b : Branch) (r : BResult α) : List Branch × BResult α :=
-  match BranchProbe.bprobe b t with
-  | .post g a =>
-    match preparePost S b.map a with
-    | .ok D' => ([⟨D', (g, a) :: b.log⟩], ⟨r.answers, r.flags, r.refused, r.nodes + 1⟩)
-    | .refused why => ([], ⟨r.answers, r.flags, ⟨g, why⟩ :: r.refused, r.nodes + 1⟩)
-  | p => (bchildren S b p, brecord S b r p)
+  let p := BranchProbe.bprobe b t
+  let d := bdecide S b p
+  (d.1, bnote b r p d.2)
 
 /-- **W1** (step S11). The visit that prepares a post once is the visit before step S11, the
 children and the record of the probe, as a whole pair: the children in order, and the result with
@@ -217,14 +251,7 @@ its answers, flags, refusals (each with its reason, in order) and node count. -/
 theorem bvisit_eq (t : α) (b : Branch) (r : BResult α) :
     bvisit S t b r =
       (bchildren S b (BranchProbe.bprobe b t), brecord S b r (BranchProbe.bprobe b t)) := by
-  unfold bvisit
-  split
-  · rename_i g a hp
-    rw [hp]
-    cases h : preparePost S b.map a <;>
-      simp only [bchildren, brecord, refusalOf, keyOf, h, Prep.reason?, Option.toList,
-        List.map_nil, List.map_cons, List.nil_append, List.singleton_append]
-  · rfl
+  simp only [bvisit, bdecide_eq, brecord_eq_bnote]
 
 /-- **The search over branches**: `bfs`, node for node, over branches. -/
 def bbfs (t : α) : Nat → List Branch → List Branch → BResult α → BResult α

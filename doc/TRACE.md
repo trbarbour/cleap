@@ -2031,6 +2031,18 @@ Follows `doc/REVIEW-S11-V12-G1-P12-E6.md`. Design text only; two briefs amended 
 | Expected, examined, verdict met; bypasses in a fixture; one typing-shape instance; two providers; uniform groups | D29, D42, L13 | Both `instTypedShape` declarations and `groupOf` read; `doc/TASK-E7.md` |
 | B8: the expected proposition reconstructed; an instance mismatch tested. V11: compositional realisation; K6's queries named correctly (`m7` is satisfiable, `m8` the contradiction) | Q26, D34 | `P11Alias.lean` read; the two briefs' amendments |
 
+## 108. Step S12 (TASK-S12.md): one decision in the pruned visit
+
+Complete (S12.1 to S12.4); `doc/reports/REPORT-S12.md`. No statement, pin or audit entry changed; the reference definition is gone. The counters take their children from the visit's own decision, so F4 lists no path as still computing twice.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| S12.1, F1, F2: one decision of a node (children, keyed refusal), shared by both visits; no credit in it | D36 | `bdecide`, `bdecide_eq`, `bnote`, `brecord_eq_bnote` (`KicsLean/BranchSearch.lean`); `bvisit` on it, `bvisit_eq` unchanged in statement |
+| S12.2, H1, F3: the pruned visit on the decision, equal to the old definition in its whole output | D36, L10 | `pvisitWith`, `pnote`, `precord_eq_pnote`, `pvisit_eq` (`KicsLean/BranchPrune.lean`; proved first against `pvisitRef`); `S12Tests.t1_pruned`, `t1_kept`, `t2_refused`, `t3_zero`, `t3_zero_refutable` |
+| H2: every theorem that mentioned `pvisit` or `precord` keeps its statement; T4: tables and counter pins unchanged | D36, L10 | Proofs re-routed through `pvisit_eq` in `BranchPrune`, `BranchPar`, `BranchRounds`, `BranchDelivery`, `Counters`, `DeliveryPolicy`, `Prediction`, `LocalDiscovery`, `K7Rounds`; no statement or pin moved |
+| S12.3, F4, H3: the counters on the same decision | D36, L10 | `pvisitI`, `pvisitI_eq` (`KicsLean/Counters.lean`); `pvisitC`, `pvisitC_eq` (`KicsLean/BranchDelivery.lean`); `S12Tests.h3_counters` |
+| S12.4: the reference retired | D36 | `pvisitRef`, `pvisit_eq_ref` removed |
+
 ## 110. Step P13 (TASK-P13.md): key consistency by its sufficient condition; a shared guard
 
 Report: `doc/reports/REPORT-P13.md`. Fable's ruling 1 (no escalation): a guarded value passed into a call is recorded and pinned, not fixed here.

@@ -38,7 +38,7 @@ No P12 statement changed. Nothing renamed. `doc/DESIGN.md` not edited.
 
 **F5. `mk_keys_self` applies only to syntactically identical fields** (after the lift's inlining), tried by the walk after `mk_keys`. It costs nothing on passing proofs (`mk_keys` is tried first and wins when regions are disjoint).
 
-**F6. Changed pins.** Generated declarations for `l3`, `l3b`, `l3c`: `AuditAll` 2158 → 2167 declarations, 7440 → 7472 proofs (2530 none, 4942 propext + Quot.sound). Five per-module audit summaries (`SumTo`, `SortedAnswers`, `AxiomsOpen`, `AtomPairedGen`, `PairSourceNest`) gain two generated proofs each (+2 propext + Quot.sound), declarations unchanged. `E4Boundary`: old 12166, new 15026 visited (was 12119, 14982), dropped 606. Coverage: 2167/2167 declarations, 7472/7472 proofs.
+**F6. Changed pins.** Generated declarations for `l3`, `l3b`, `l3c`: `AuditAll` 2158 → 2167 declarations, 7440 → 7472 proofs (2530 none, 4942 propext + Quot.sound). Five per-module audit summaries (`SumTo`, `SortedAnswers`, `AxiomsOpen`, `AtomPairedGen`, `PairSourceNest`) gain two generated proofs each (+2 propext + Quot.sound), declarations unchanged. `E4Boundary` (after merging S12): old 12166, new 15034 visited (main: 12119, 14990), dropped 606 (603). Coverage: 2167/2167 declarations, 7472/7472 proofs.
 
 ## 3. Proposals for the design
 
