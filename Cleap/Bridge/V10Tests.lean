@@ -916,7 +916,7 @@ info: Except.error "the regions [1] and [] of identities [0] and [1] meet"
 #guard_msgs in #eval return identCheck (← summaryOf ``hoWhole (sup := 1) (cont := none))
 
 open KicsLean.NonDet in
-/-- A level that binds a partial application capturing `site 0 s` and calls it twice: the two
+/-- A level that binds `k` applied to `site 0 s` and calls it twice: the two
 calls are independent and would allocate at one supply, so the walker refuses the shape. -/
 def hoPartial (k : Supply → N.L → N.L) (s : Supply) (x : N.L) : N.L :=
   match x with
