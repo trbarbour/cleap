@@ -2169,6 +2169,21 @@ Follows `doc/REVIEW-B8-V11-G2-NEG3-P13-S12-E7-V13.md`. Design text only; seven b
 | Keys for a guarded value passed into a call, by a rule at the binding | Q24, L19 | REPORT-P13 F1; `doc/TASK-P14.md` |
 | An instantiated summary is checked as a table; a callee at its delegated root is a use on that owner | Q25 | Run on `3064c76`: instantiation, identity and root checks pass, `check` fails; `doc/TASK-V15.md` |
 
+## 116. Step V14 (TASK-V14.md): the joint reader for atoms of several terms; the independent-pair mutant; a first page
+
+Follows `doc/TASK-V14.md`; report `doc/reports/REPORT-V14.md`.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| The independent-pair mutant, unsound against the diagonal query from a computed round | R1, D1 | `V14Tests.ip_candidate`, `ip_unsound`, `t3_obs_diag` |
+| The reader for an operand list, by induction, at one valuation; V11's single-term pair derived | R2, D2 | `PairEnvAtom.atom_reader`, `letProj_iff`, `linVal_eq_sumRead`, `GSAs`, `GCAs`, `GSA`, `GCA` |
+| Generated joint source theorems and claims for a repeated field, two fields, opposite and zero coefficients | D3, T2 | `V14Tests` (`r2` to `r5`) |
+| The source demand kept: by construction in the lift and the reader, by a check in the emitter; the mutant option refused | R3, T3 | `r4_L`, `r5_L`; `postedTerms`; `logic.pairSource.mutantDropCancelled` pins |
+| Field decoding through the owner's laws; a field type without them refused by name | R4, T4 | `AtomField`, `pair_rootF`, `requireAtomField` |
+| `HoleScalar` says what it is | R5 | `PairEnvKit.lean` doc comment |
+| The first page: query, commands, statements; library imports only; in the audit | R6 | `Cleap/Bridge/FirstPage.lean`; inventory; `AuditAll` |
+| Still refused, pinned | R7 | `V14Tests` (`k1`, `k2`, `k3`), `V11Tests` (`m6` to `m8`) |
+
 ## 117. Step V15 (TASK-V15.md): an instantiated summary is checked as a table; a callee at its delegated root
 
 V15.1 to V15.5 complete; `doc/reports/REPORT-V15.md`. No statement of step V12 or V13 weakened (T5). A callee allocating at the root it receives is a use of that root by its owner; `Entry` is unchanged (REPORT-V15 F3).
