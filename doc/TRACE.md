@@ -2060,6 +2060,20 @@ Complete (S12.1 to S12.4); `doc/reports/REPORT-S12.md`. No statement, pin or aud
 | S12.3, F4, H3: the counters on the same decision | D36, L10 | `pvisitI`, `pvisitI_eq` (`KicsLean/Counters.lean`); `pvisitC`, `pvisitC_eq` (`KicsLean/BranchDelivery.lean`); `S12Tests.h3_counters` |
 | S12.4: the reference retired | D36 | `pvisitRef`, `pvisit_eq_ref` removed |
 
+## 110. Step P13 (TASK-P13.md): key consistency by its sufficient condition; a shared guard
+
+Report: `doc/reports/REPORT-P13.md`. Fable's ruling 1 (no escalation): a guarded value passed into a call is recorded and pinned, not fixed here.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| P13.1: at a fixed valuation a pair is key-consistent iff each field is and common keys carry one atom | Q24, L19 (K1, L1) | `keyCons_mk_iff`, `keyCons_mk`, `PostsAgree` (`Cleap/Std/ProdDemand.lean`); `mk_keys_agree` (`Cleap/Std/ProdGen.lean`) |
+| P13.1: independent calls under distinct sites share no key | Q24, L19 (K2, L2, T2) | `noCommonKey_sites`; `t2_sites` (`Cleap/Bridge/P12Tests.lean`) |
+| P13.1: one guarded value in both fields; the key walk's rule for identical fields | Q24, L19 (K3, L3, T1) | `mk_keys_self`, `keyCons_mk_self`; `Cleap/Meta/Keys.lean`; `l3.keyCons`, `t1_shared` |
+| The lifter invariant ("never rejected") unclaimed; a guarded value passed into a call has no generated keys (pinned) | L19 (K4) | owner module doc; REPORT-P13 F1, F2; the `run_cmd` pin in `P12Tests` |
+| P13.2: premises of the scoped demand law recorded | Q24 (K5) | doc comments of `posts_mem` (`ProdDemand`) and `probe_mem_kposts` (`ProdGen`) |
+| P13.3: a literal continuation closes in `cleap_legal`; a constant one is not unfolded | L19 (K7, T4) | `t4_tactic`, `t4_hand`, the `k3c` pin |
+| P12's raw term still refused | L19 (T3) | `t2_not_keyCons`, `t3_disagree` |
+
 ## 111. Step E7 (TASK-E7.md): fixtures, one instance, two providers, uniform groups
 
 Complete; `doc/reports/REPORT-E7.md`. No statement changed; nothing renamed; no pin of generated code moved.
