@@ -246,11 +246,18 @@ example : le3.graph (vAt 5) () ∨ (negRun (fun _ => True) [0] (.le 3)).rel () (
 @[logic] def guarded : N := let x : N := free; atom!(1 ≤ x) &> (let y : N := free; y)
 
 /--
-info: #logic_graph Cleap.Bridge.NEG4Tests.guarded public x: leading unknown 0, public root [0]
-added: [Cleap.Bridge.NEG4Tests.guarded.body,
+info: #logic_graph Cleap.Bridge.NEG4Tests.guarded: 1 public binder(s), in source order (the order of the public environment):
+  x: leading unknown 0, root [0]
+private leading unknowns: []
+names: read off the binders of `LogicSkel.Cleap.Bridge.NEG4Tests.guarded`, as the elaborator recorded them; positions and roots are checked by the kernel (`Cleap.Bridge.NEG4Tests.guarded.opened`, `Cleap.Bridge.NEG4Tests.guarded.pubsTyped`)
+added: [Cleap.Bridge.NEG4Tests.guarded.pubs,
+ Cleap.Bridge.NEG4Tests.guarded.sel,
+ Cleap.Bridge.NEG4Tests.guarded.body,
  Cleap.Bridge.NEG4Tests.guarded.opened,
- Cleap.Bridge.NEG4Tests.guarded.pub,
  Cleap.Bridge.NEG4Tests.guarded.graph,
+ Cleap.Bridge.NEG4Tests.guarded.pubsTyped,
+ Cleap.Bridge.NEG4Tests.guarded.pubsNodup,
+ Cleap.Bridge.NEG4Tests.guarded.pub,
  Cleap.Bridge.NEG4Tests.guarded.pubTyped]
 -/
 #guard_msgs in
