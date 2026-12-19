@@ -7,6 +7,7 @@ import Cleap.Std.ProdJoint
 import Cleap.Std.ProdStep
 import Cleap.Std.ProdModel
 import Cleap.Std.ProdInst
+import Cleap.Std.ProdBranch
 
 /-!
 # Cleap: the generator, first version (doc/TASK-3y.md)
