@@ -1,5 +1,54 @@
 import Cleap.Bridge.E3Isolation
-import CleapTests
+import Cleap.Tests.Audit
+import Cleap.Tests.CapabilityRecordChecked
+import Cleap.Tests.AuditCycle
+import Cleap.Tests.Operators
+import Cleap.Tests.OpenAnswer
+import Cleap.Tests.SortedAnswers
+import Cleap.Tests.ScopedProducts
+import Cleap.Tests.ScopedConservation
+import Cleap.Tests.SumTo
+import Cleap.Tests.Fairness
+import Cleap.Tests.Cost
+import Cleap.Tests.Solver
+import Cleap.Tests.Exhibits
+import Cleap.Tests.Constrained
+import Cleap.Tests.ExactStore
+import Cleap.Tests.Capsule
+import Cleap.Tests.CapsuleCount
+import Cleap.Tests.Parallel
+import Cleap.Tests.Capability
+import Cleap.Tests.Precondition
+import Cleap.Tests.RigidInstances
+import Cleap.Tests.Grounding
+import Cleap.Tests.Branch
+import Cleap.Tests.Prune
+import Cleap.Tests.Rounds
+import Cleap.Tests.ParPrune
+import Cleap.Tests.AtomSurface
+import Cleap.Tests.ParallelTasks
+import Cleap.Tests.ResourceContracts
+import Cleap.Tests.ReservePolicy
+import Cleap.Tests.SolverProgress
+import Cleap.Tests.LocalDiscovery
+import Cleap.Tests.IndexedRounds
+import Cleap.Tests.RunTheorem
+import Cleap.Tests.RunGenerated
+import Cleap.Tests.StoreBuilt
+import Cleap.Tests.Derive
+import Cleap.Tests.EmptyLog
+import Cleap.Tests.S5Evidence
+import Cleap.Tests.S5Legal
+import Cleap.Tests.S5Keys
+import Cleap.Tests.IntervalCloser
+import Cleap.Tests.IntervalRefine
+import Cleap.Tests.K7Rounds
+import Cleap.Tests.AltBound
+import Cleap.Tests.DeliveryPolicy
+import Cleap.Tests.Prediction
+import Cleap.Tests.Counters
+import Cleap.Tests.ProdP4
+import Cleap.Tests.ProdP5
 import Cleap.Bridge.AtomPairedGen
 import Cleap.Bridge.OpenPaired
 import Cleap.Bridge.CheckedPaired
@@ -18,7 +67,7 @@ import Cleap.Bridge.P6Client
 doc/TASK-E3.md C4. Written by `scripts/gen-e3-company.py`; don't edit by hand. The source of
 `Cleap.Bridge.V5Client`, with its namespace renamed under `Cleap.Bridge.E3Company`, is elaborated again
 here, where the examples and regressions listed in the imports are in scope (every module of the
-test tree through `CleapTests`, the pairing examples, and modules that register claims). After the
+test tree as `CleapTests` lists it, without the fixtures, the pairing examples, and modules that register claims). After the
 copy, `#e3_check` compares its census (`Cleap.Bridge.E3Census`: the hash of each type, the
 instances named, the axioms) with the original's, recorded in `Cleap.Bridge.E3Isolation`. The
 copy's pinned messages are the original's with the names renamed.

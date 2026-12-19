@@ -33,6 +33,23 @@ name = "AuditFixtures"
 name = "AuditData"
 roots = ["Audit.Exceptions", "Audit.ExceptionData"]
 
+# Step E4 (doc/TASK-E4.md H1): the rest of the module inventory; `Cleap.Meta.Inventory` holds the
+# library part. A leaf of tooling: nothing in the library imports it.
+[[lean_lib]]
+name = "AuditInventory"
+roots = ["Audit.Inventory"]
+
+# E4.2: the import check on the inventory. Builds from the two inventory modules alone.
+[[lean_exe]]
+name = "inventory"
+root = "Audit.InventoryMain"
+
+# E4.3: the audit's inventory, by name (H6). Run after `lake build`.
+[[lean_exe]]
+name = "coverage"
+root = "Audit.Coverage"
+supportInterpreter = true
+
 [[lean_exe]]
 name = "audit"
 root = "Audit.Main"

@@ -10,10 +10,25 @@ The client's own check that it imports no example module is left out of the copy
 it by construction). Run this script after a change to either client; with `--check` it fails if a
 module is not what it writes (run by scripts/test-checks.sh).
 """
-import os, sys
+import os, re, sys
 root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-EXAMPLES = [
-    'CleapTests',
+
+# Step E4 (Fable's ruling on E4, 5): the test tree is imported module by module, as the root
+# `CleapTests` lists it, without the inventory's fixtures (`fixtureModules`, Audit/Inventory.lean),
+# so that the audit's job can import the company modules without the fixtures' deliberately bad
+# declarations. Derived here, so `--check` fails when either list changes.
+def fixtures():
+    src = open(os.path.join(root, 'Audit', 'Inventory.lean')).read()
+    block = src.split('def fixtureModules : List Entry := [', 1)[1].split('\n  ]', 1)[0]
+    return set(re.findall(r'\(`([\w.]+),', block))
+
+def test_tree():
+    src = open(os.path.join(root, 'CleapTests.lean')).read()
+    fx = fixtures()
+    assert fx, 'no fixtures found in Audit/Inventory.lean'
+    return [m for m in re.findall(r'^import\s+([\w.]+)', src, re.M) if m not in fx]
+
+EXAMPLES = test_tree() + [
     'Cleap.Bridge.AtomPairedGen',
     'Cleap.Bridge.OpenPaired',
     'Cleap.Bridge.CheckedPaired',
@@ -53,7 +68,7 @@ for name, rec in CLIENTS:
 doc/TASK-E3.md C4. Written by `scripts/gen-e3-company.py`; don't edit by hand. The source of
 `Cleap.Bridge.%s`, with its namespace renamed under `Cleap.Bridge.E3Company`, is elaborated again
 here, where the examples and regressions listed in the imports are in scope (every module of the
-test tree through `CleapTests`, the pairing examples, and modules that register claims). After the
+test tree as `CleapTests` lists it, without the fixtures, the pairing examples, and modules that register claims). After the
 copy, `#e3_check` compares its census (`Cleap.Bridge.E3Census`: the hash of each type, the
 instances named, the axioms) with the original's, recorded in `Cleap.Bridge.E3Isolation`. The
 copy's pinned messages are the original's with the names renamed.
