@@ -338,20 +338,71 @@ def precord (n : Branch × Nat) (r : PResult α) (p : BProbe α) : PResult α :=
       r.calls⟩
   | _ => ⟨r.answers, r.flags, refused, r.nodes + 1, r.spent, r.calls⟩
 
+/-- Record a node's probe with a decided refusal: `precord` with the refusal given (step S12). -/
+def pnote (n : Branch × Nat) (r : PResult α) (p : BProbe α) (x : Option Refusal) : PResult α :=
+  let refused := x.toList ++ r.refused
+  match p with
+  | .value v => ⟨(⟨v, n.1⟩, n.2) :: r.answers, r.flags, refused, r.nodes + 1, r.spent, r.calls⟩
+  | .cut => ⟨r.answers, { r.flags with narrowingCut := true }, refused, r.nodes + 1, r.spent,
+      r.calls⟩
+  | _ => ⟨r.answers, r.flags, refused, r.nodes + 1, r.spent, r.calls⟩
+
+/-- `precord` is `pnote` with the probe's keyed refusal. -/
+theorem precord_eq_pnote (n : Branch × Nat) (r : PResult α) (p : BProbe α) :
+    precord S n r p = pnote n r p ((refusalOf S n.1 p).map (⟨keyOf p, ·⟩)) := by
+  unfold precord pnote
+  generalize refusalOf S n.1 p = o
+  cases o <;> rfl
+
+/-- **The pruned visit at a decided node** (step S12): the node's credit is split among the decided
+children, the children are pruned, and the probe is recorded with the decided refusal. Pruning, the
+split of credit and all accounting are here, not in the decision (F2). -/
+def pvisitWith (n : Branch × Nat) (r : PResult α) (p : BProbe α) (d : List Branch × Option Refusal) :
+    List (Branch × Nat) × PResult α :=
+  let q := prune S solver slice d.1 (split n.2 d.1.length)
+  let r' := pnote n r p d.2
+  (q.1, ⟨r'.answers, r'.flags, r'.refused, r'.nodes, r'.spent + q.2.1, r'.calls + q.2.2⟩)
+
 /-- Mark a budget cut. -/
 def pcut (r : PResult α) : PResult α := { r with flags := { r.flags with budgetCut := true } }
 
 variable [NonDet α] [Normalize α] {β : Type} [Semantics α β] [Simulates α β]
   [TermTyping α β] [BranchTerm α β]
 
-/-- Visit one node: its credit is split among the children of its probe, and the children are
-pruned. -/
+/-- **Visit one node** (on the shared decision since step S12): the probe is decided once by
+`bdecide`, the same function the reference visit `bvisit` calls, so at a post `preparePost` is
+evaluated once; its credit is split among the decided children, and the children are pruned. As a
+whole pair it is the visit before step S12 (`pvisit_eq`, H1). Nothing here is a claim about what the
+compiler shares or how often anything is evaluated (F5). -/
 def pvisit (t : α) (n : Branch × Nat) (r : PResult α) : List (Branch × Nat) × PResult α :=
+  let p := BranchProbe.bprobe n.1 t
+  pvisitWith S solver slice n r p (bdecide S n.1 p)
+
+/-- The pruned visit before step S12, kept as a reference until H1 is proved (F3). -/
+def pvisitRef (t : α) (n : Branch × Nat) (r : PResult α) : List (Branch × Nat) × PResult α :=
   let p := BranchProbe.bprobe n.1 t
   let kids := bchildren S n.1 p
   let q := prune S solver slice kids (split n.2 kids.length)
   let r' := precord S n r p
   (q.1, ⟨r'.answers, r'.flags, r'.refused, r'.nodes, r'.spent + q.2.1, r'.calls + q.2.2⟩)
+
+/-- **H1** (step S12). The pruned visit on the shared decision is the visit before step S12, as a
+whole pair: the kept children with their shares, and the result with its answers, flags, refusals
+(in order, with reasons), node count, spent fuel and calls. -/
+theorem pvisit_eq_ref (t : α) (n : Branch × Nat) (r : PResult α) :
+    pvisit S solver slice t n r = pvisitRef S solver slice t n r := by
+  simp only [pvisit, pvisitWith, pvisitRef, bdecide_eq, precord_eq_pnote]
+
+/-- **H1, unfolded**: the pruned visit is the body of the visit before step S12. Proofs that used to
+see through `pvisit` by unfolding rewrite with this first. -/
+theorem pvisit_eq (t : α) (n : Branch × Nat) (r : PResult α) :
+    pvisit S solver slice t n r =
+      let p := BranchProbe.bprobe n.1 t
+      let kids := bchildren S n.1 p
+      let q := prune S solver slice kids (split n.2 kids.length)
+      let r' := precord S n r p
+      (q.1, ⟨r'.answers, r'.flags, r'.refused, r'.nodes, r'.spent + q.2.1, r'.calls + q.2.2⟩) :=
+  pvisit_eq_ref S solver slice t n r
 
 /-- **The pruned search**: the engine from the root with the whole credit. -/
 def pbfs (t : α) (credit budget : Nat) : PResult α :=
@@ -497,7 +548,7 @@ variable {α β : Type} [NonDet α] [Normalize α] [Semantics α β] [Simulates 
 
 theorem pvisit_kids (n : Branch × Nat) (r : PResult α) :
     ∀ c ∈ (pvisit S solver slice t n r).1, c.1 ∈ bchildren S n.1 (BranchProbe.bprobe n.1 t) :=
-  fun c hc => prune_sub S solver slice _ _ c hc
+  fun c hc => prune_sub S solver slice _ _ c (by rw [pvisit_eq] at hc; exact hc)
 
 omit [NonDet α] [Normalize α] in
 theorem precord_answers (n : Branch × Nat) (r : PResult α) (p : BProbe α) {x : BAnswer α × Nat}
@@ -514,15 +565,17 @@ theorem pvisit_answers (n : Branch × Nat) (r : PResult α) {x : BAnswer α × N
     (h : x ∈ (pvisit S solver slice t n r).2.answers) :
     x ∈ r.answers ∨ (x.1.branch = n.1 ∧ x.2 = n.2 ∧
       BranchProbe.bprobe n.1 t = .value x.1.value) :=
-  precord_answers S n r _ h
+  precord_answers S n r _ (by rw [pvisit_eq] at h; exact h)
 
 theorem pvisit_answers_mono (n : Branch × Nat) (r : PResult α) {x : BAnswer α × Nat}
     (h : x ∈ r.answers) : x ∈ (pvisit S solver slice t n r).2.answers := by
+  rw [pvisit_eq]
   show x ∈ (precord S n r _).answers
   cases BranchProbe.bprobe n.1 t <;> simp [precord, h]
 
 theorem pvisit_refused_mono (n : Branch × Nat) (r : PResult α) {g : Refusal}
     (h : g ∈ r.refused) : g ∈ (pvisit S solver slice t n r).2.refused := by
+  rw [pvisit_eq]
   show g ∈ (precord S n r _).refused
   cases BranchProbe.bprobe n.1 t <;> simp [precord, h]
 
@@ -537,6 +590,7 @@ theorem pvisit_refused_reason (n : Branch × Nat) (r : PResult α) {x : Refusal}
     intro p; cases p <;> rfl
   have : x ∈ (refusalOf S n.1 (BranchProbe.bprobe n.1 t)).toList.map
       (⟨keyOf (BranchProbe.bprobe n.1 t), ·⟩) ++ r.refused := by
+    rw [pvisit_eq] at h
     change x ∈ (precord S n r _).refused at h
     rwa [key] at h
   rcases List.mem_append.mp this with h | h
@@ -547,12 +601,14 @@ theorem pvisit_refused_reason (n : Branch × Nat) (r : PResult α) {x : Refusal}
 
 theorem pvisit_budgetCut (n : Branch × Nat) (r : PResult α) :
     (pvisit S solver slice t n r).2.flags.budgetCut = r.flags.budgetCut := by
+  rw [pvisit_eq]
   show (precord S n r _).flags.budgetCut = _
   cases BranchProbe.bprobe n.1 t <;> rfl
 
 theorem pvisit_refused (n : Branch × Nat) (r : PResult α)
     (h : refusedP S n.1 (BranchProbe.bprobe n.1 t) = true) :
     (pvisit S solver slice t n r).2.refused ≠ [] := by
+  rw [pvisit_eq]
   show (precord S n r _).refused ≠ []
   rw [← refusalOf_isSome] at h
   obtain ⟨w, hw⟩ := Option.isSome_iff_exists.mp h
@@ -567,7 +623,7 @@ theorem pvisit_weight (n : Branch × Nat) (r : PResult α) :
   have hw := prune_weight S solver slice (bchildren S n.1 (BranchProbe.bprobe n.1 t))
     (split n.2 (bchildren S n.1 (BranchProbe.bprobe n.1 t)).length)
   have hs := natSum_split_le n.2 (bchildren S n.1 (BranchProbe.bprobe n.1 t)).length
-  simp only [pvisit]
+  simp only [pvisit_eq]
   generalize hq : prune S solver slice (bchildren S n.1 (BranchProbe.bprobe n.1 t))
     (split n.2 (bchildren S n.1 (BranchProbe.bprobe n.1 t)).length) = q at hw
   cases hp : BranchProbe.bprobe n.1 t with
@@ -653,6 +709,7 @@ theorem searchP_covers {t : α} (budget : Nat) (hG : Simulates.Good [] t) (ht : 
     (fun n r hn => by
       rcases hstep n.1 hn with ⟨a, ha⟩ | ⟨b', hb', hI'⟩ | hr
       · refine .inl ⟨(⟨a, n.1⟩, n.2), ?_, hn, ha⟩
+        rw [pvisit_eq]
         show _ ∈ (precord S n r _).answers
         rw [ha]; simp [precord]
       · refine .inr (.inl ?_)
@@ -663,7 +720,7 @@ theorem searchP_covers {t : α} (budget : Nat) (hG : Simulates.Good [] t) (ht : 
         obtain ⟨c, hc⟩ := prune_keep S solver slice (bchildren S n.1 (BranchProbe.bprobe n.1 t))
           (split n.2 (bchildren S n.1 (BranchProbe.bprobe n.1 t)).length)
           (by rw [split_length]; exact Nat.le_refl _) b' hb' hkeep
-        exact ⟨(b', c), hc, hI'⟩
+        exact ⟨(b', c), by rw [pvisit_eq]; exact hc, hI'⟩
       · exact .inr (.inr (.inr (pvisit_refused S solver slice t n r hr))))
   have hnb : ¬ Bad (pbfs S solver slice t credit budget) := by
     rintro (h | h)
@@ -763,6 +820,7 @@ theorem pvisit_noAtom {t : α} (hN : BranchTerm.NoAtom t) (n : Branch × Nat) (r
     (by rw [split_length]; exact Nat.le_refl _)
   have hfst : (pvisit S solver slice t n r).1.map (·.1.map) =
       (bchildren S n.1 (BranchProbe.bprobe n.1 t)).map Branch.map := by
+    rw [pvisit_eq]
     show (prune S solver slice _ _).1.map (·.1.map) = _
     calc _ = ((prune S solver slice (bchildren S n.1 (BranchProbe.bprobe n.1 t))
             (split n.2 (bchildren S n.1 (BranchProbe.bprobe n.1 t)).length)).1.map Prod.fst).map
@@ -770,15 +828,18 @@ theorem pvisit_noAtom {t : α} (hN : BranchTerm.NoAtom t) (n : Branch × Nat) (r
       _ = _ := by rw [h1]
   refine ⟨?_, fun c hc => hkl c.1 (pvisit_kids S solver slice t n r c hc), ?_, ?_, ?_, ?_⟩
   · rw [hfst]
-    simp only [visit, pvisit, hp]
+    simp only [visit, pvisit_eq, hp]
     cases hq : Normalize.probe n.1.map t <;>
       simp [BProbe.lift, bchildren, children, precord, record, forgetP, List.map_map,
         Function.comp_def]
-  · show (precord S n r _).refused = _
+  · rw [pvisit_eq]
+    show (precord S n r _).refused = _
     rw [hp]; cases Normalize.probe n.1.map t <;> simp [precord, refusalOf, BProbe.lift]
-  · show (precord S n r _).spent + _ = _
+  · rw [pvisit_eq]
+    show (precord S n r _).spent + _ = _
     rw [h2]; cases BranchProbe.bprobe n.1 t <;> rfl
-  · show (precord S n r _).calls + _ = _
+  · rw [pvisit_eq]
+    show (precord S n r _).calls + _ = _
     rw [h3]; cases BranchProbe.bprobe n.1 t <;> rfl
   · intro x hx
     rcases pvisit_answers S solver slice t n r hx with h | ⟨h, _, _⟩
@@ -907,9 +968,11 @@ theorem searchP_slice_zero {α β : Type} [NonDet α] [Normalize α] [Semantics 
       have hz := prune_slice_zero S solver (bchildren S n.1 (BranchProbe.bprobe n.1 t))
         (split n.2 (bchildren S n.1 (BranchProbe.bprobe n.1 t)).length)
       refine ⟨⟨?_, ?_⟩, fun _ _ => trivial⟩
-      · show (precord S n r _).spent + _ = 0
+      · rw [pvisit_eq]
+        show (precord S n r _).spent + _ = 0
         rw [hz.1]; cases BranchProbe.bprobe n.1 t <;> exact h1
-      · show (precord S n r _).calls + _ = 0
+      · rw [pvisit_eq]
+        show (precord S n r _).calls + _ = 0
         rw [hz.2]; cases BranchProbe.bprobe n.1 t <;> exact h2)
     (fun r h => h) budget [(Branch.root, credit)] [] ⟨[], Flags.none, [], 0, 0, 0⟩
     (fun _ _ => trivial) ⟨rfl, rfl⟩

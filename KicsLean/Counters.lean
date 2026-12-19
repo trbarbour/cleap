@@ -78,11 +78,23 @@ theorem pruneInv_le : ∀ (kids : List Branch) (ss : List Nat),
 
 variable {α : Type} [NonDet α] [Normalize α] {β : Type} [Semantics α β] [Simulates α β] [TermTyping α β] [BranchTerm α β] (t : α)
 
-/-- `pvisit` with a ghost counter of invocations. -/
+/-- `pvisit` with a ghost counter of invocations. Since step S12 the visit and the counter take
+the children from one decision (`bdecide`), so the counter does not decide the node again (F4);
+`pvisitI_eq` is the definition before. -/
 def pvisitI (n : Branch × Nat) (r : PResult α × Nat) : List (Branch × Nat) × (PResult α × Nat) :=
-  let kids := bchildren S n.1 (BranchProbe.bprobe n.1 t)
-  let q := pvisit S solver slice t n r.1
-  (q.1, (q.2, r.2 + pruneInv S slice kids (split n.2 kids.length)))
+  let p := BranchProbe.bprobe n.1 t
+  let d := bdecide S n.1 p
+  let q := pvisitWith S solver slice n r.1 p d
+  (q.1, (q.2, r.2 + pruneInv S slice d.1 (split n.2 d.1.length)))
+
+/-- **H3** (step S12), the invocation counter: on the shared decision it is the counter before,
+the visit beside the invocations of pruning the probe's children. -/
+theorem pvisitI_eq (n : Branch × Nat) (r : PResult α × Nat) :
+    pvisitI S solver slice t n r =
+      let kids := bchildren S n.1 (BranchProbe.bprobe n.1 t)
+      let q := pvisit S solver slice t n r.1
+      (q.1, (q.2, r.2 + pruneInv S slice kids (split n.2 kids.length))) := by
+  simp only [pvisitI, pvisit, bdecide_eq]
 
 /-- The ghost counter's search, projected, is `pbfs`. -/
 theorem gbfs_ghostI (k : Nat) (F B : List (Branch × Nat)) (r : PResult α × Nat) :
@@ -90,7 +102,7 @@ theorem gbfs_ghostI (k : Nat) (F B : List (Branch × Nat)) (r : PResult α × Na
       (gbfs (pvisitI S solver slice t) (fun r => (pcut r.1, r.2)) k F B r).1 := by
   have := gbfs_sim (pvisit S solver slice t) pcut (visit := pvisitI S solver slice t)
     (cutF := fun r : PResult α × Nat => (pcut r.1, r.2)) id Prod.fst (fun _ => True)
-    (fun n r _ => ⟨by simp [pvisitI], fun _ _ => trivial⟩) (fun _ => rfl) k F B r (fun _ _ => trivial)
+    (fun n r _ => ⟨by simp [pvisitI_eq], fun _ _ => trivial⟩) (fun _ => rfl) k F B r (fun _ _ => trivial)
   simpa using this
 
 theorem gbfs_inv_le (k : Nat) (F B : List (Branch × Nat)) (r : PResult α × Nat) (h : r.2 ≤ r.1.calls) :
@@ -104,6 +116,8 @@ theorem gbfs_inv_le (k : Nat) (F B : List (Branch × Nat)) (r : PResult α × Na
         (split n.2 (bchildren S n.1 (BranchProbe.bprobe n.1 t)).length)
       have hpc : (precord S n r.1 (BranchProbe.bprobe n.1 t)).calls = r.1.calls := by
         unfold precord; cases BranchProbe.bprobe n.1 t <;> rfl
+      show (pvisitI S solver slice t n r).2.2 ≤ (pvisitI S solver slice t n r).2.1.calls
+      rw [pvisitI_eq, pvisit_eq]
       show r.2 + _ ≤ (precord S n r.1 _).calls + _
       rw [hpc]; omega)
     (fun r hr => hr) k F B r (fun _ _ => trivial) h
