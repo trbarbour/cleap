@@ -481,23 +481,26 @@ path is not searched again. A sub-supply handed to anything else is refused, not
 Supply aliases (`have t := site 0 s`) are substituted first (`zetaSupplies`). Each occurrence is
 its own identity: the walker reads the body before inlining (`G.eq_def`), where a call bound by
 `let`/`have` occurs once. -/
-def summaryGo (G : Name) (s : Expr) (params : Array (Expr × String)) :
+def summaryGo (G : Name) (s : Expr) (params : Array (Expr × Option String)) :
     Expr → Array Use → MetaM (Array Use)
   | e@(.app f a), acc => do
     let mut acc := acc
     let head := e.getAppFn
     let prim := head.isConstOf ``Cleap.Supply.site || head.isConstOf ``Cleap.Supply.idAt
     let ap ← sitePath s a
-    if let some p@(_ :: _) := ap then
+    if let some p := ap then
       if !prim then
-        let kind ← match head with
+        -- the level itself (or its continuation) at its own supply is the same invocation
+        let kind? : Option UseKind ← match head with
           | .const n _ =>
-            pure (if n == G then UseKind.delegate .self else .delegate (.fn n.toString))
+            pure (if n == G then (if p.isEmpty then none else some (.delegate .self))
+              else some (.delegate (.fn n.toString)))
           | h@(.fvar _) => match params.find? (·.1 == h) with
-            | some (_, k) => pure (.delegate (.param k))
-            | none => throwError "site {p} is handed to `{h}`: unclassified"
-          | h => throwError "site {p} is handed to `{h}`: unclassified"
-        acc := acc.push { ident := [acc.size], path := p, kind }
+            | some (_, some k) => pure (some (.delegate (.param k)))
+            | some (_, none) => pure (if p.isEmpty then none else some (.delegate .self))
+            | none => throwError "the supply {p} is handed to `{h}`: unclassified"
+          | h => throwError "the supply {p} is handed to `{h}`: unclassified"
+        if let some kind := kind? then acc := acc.push { ident := [acc.size], path := p, kind }
     if e.isAppOfArity ``Cleap.Supply.idAt 2 then
       if let some d := (← whnf f.appArg!).rawNatLit? then
         if let some p ← sitePath s a then acc := acc.push { ident := [acc.size], path := d :: p, kind := .alloc }
@@ -515,12 +518,17 @@ def summaryGo (G : Name) (s : Expr) (params : Array (Expr × String)) :
 open Lean Meta in
 /-- **The walker (G3, G4).** The summary of a level `G` whose supply is its argument number `sup`,
 read from its unfolding equation `G.eq_def`: the body Lean records before compiling the recursion,
-where a `let`/`have` still binds a shared call once (the equation lemmas inline it). -/
-def summaryOf (G : Name) (sup : Nat := 2) : MetaM Summary := do
+where a `let`/`have` still binds a shared call once (the equation lemmas inline it). The argument
+number `cont` is the level's continuation (the next fuel level of the same recursion, `none` for a
+level that has none). A callee handed the whole supply is a delegation of `[]`, which meets every
+other use; the level itself or its continuation at its own supply is the same invocation. -/
+def summaryOf (G : Name) (sup : Nat := 2) (cont : Option Nat := some 0) : MetaM Summary := do
   let some eqDef ← getUnfoldEqnFor? G (nonRec := true) | throwError "`{G}` has no unfolding equation"
   forallTelescopeReducing (← inferType (mkConst eqDef)) fun xs b => do
     let some (_, _, r) := b.eq? | throwError "`{eqDef}` is not an equation"
-    let params ← xs.mapM fun x => return (x, (← x.fvarId!.getDecl).userName.toString)
+    let params ← xs.mapIdxM fun i x => do
+      let name := (← x.fvarId!.getDecl).userName.toString
+      return (x, if cont == some i then none else some name)
     return (← summaryGo G xs[sup]! params (Cleap.Meta.PairGen.zetaSupplies r) #[]).toList
 
 open Lean Meta in
@@ -865,7 +873,7 @@ def hoLevel (k : Supply → N.L → N.L) (s : Supply) (x : N.L) : N.L :=
 info: [{ ident := [0], path := [1], kind := Cleap.Bridge.Regions.UseKind.alloc },
  { ident := [1], path := [0], kind := Cleap.Bridge.Regions.UseKind.delegate (Cleap.Bridge.Regions.Callee.param "k") }]
 -/
-#guard_msgs in #eval summaryOf ``hoLevel (sup := 1)
+#guard_msgs in #eval summaryOf ``hoLevel (sup := 1) (cont := none)
 
 open KicsLean.NonDet in
 /-- A level that allocates and delegates below a site of its supply: `idAt 1 (site 0 s)` is one
@@ -883,7 +891,20 @@ info: [{ ident := [0], path := [1, 0], kind := Cleap.Bridge.Regions.UseKind.allo
    path := [0, 0],
    kind := Cleap.Bridge.Regions.UseKind.delegate (Cleap.Bridge.Regions.Callee.param "k") }]
 -/
-#guard_msgs in #eval summaryOf ``nestLevel (sup := 1)
+#guard_msgs in #eval summaryOf ``nestLevel (sup := 1) (cont := none)
+
+open KicsLean.NonDet in
+/-- A level that hands its whole supply to `k` and also allocates: the delegation of `[]` meets
+the allocation, and the summary is refused. -/
+def hoWhole (k : Supply → N.L → N.L) (s : Supply) (x : N.L) : N.L :=
+  match x with
+  | .succ x' => Cleap.choice2 (Cleap.Supply.idAt 1 s) (fun _ => k s x') fun _ => .zero
+  | x' => x'
+
+/--
+info: Except.error "the regions [1] and [] of identities [0] and [1] meet"
+-/
+#guard_msgs in #eval return identCheck (← summaryOf ``hoWhole (sup := 1) (cont := none))
 
 /-- `hoLevel`'s summary, as the walker reads it. -/
 def hoSum : Summary :=
