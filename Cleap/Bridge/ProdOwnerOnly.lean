@@ -17,6 +17,12 @@ example : TermTyping (Prod.L N.L N.L) (Nat × Nat) := inferInstance
 example : Simulates (Prod.L N.L N.L) (Nat × Nat) := inferInstance
 example : Agrees (Prod.L N.L N.L) (Nat × Nat) := inferInstance
 example : Simulates (Prod.L N.L (Prod.L KicsLean.Bool.L N.L)) (Nat × (Bool × Nat)) := inferInstance
+-- Step P8 (I6): the branch operations come with the public module too.
+example : BranchProbe (Prod.L N.L N.L) := inferInstance
+example : BranchTerm (Prod.L N.L N.L) (Nat × Nat) := inferInstance
+example : LawfulAlts (Prod.L N.L N.L) := inferInstance
+example : LawfulBProbe (Prod.L N.L N.L) := inferInstance
+example : BranchTerm (Prod.L N.L (Prod.L KicsLean.Bool.L N.L)) (Nat × (Bool × Nat)) := inferInstance
 
 /--
 error: logic: `Prod` is already lifted: `Prod.L` comes from module `Cleap.Std.ProdCore`; its lift has one owner, `Cleap.Std.Prod`, which every client imports instead of deriving it again (doc/TASK-P2.md O2)
