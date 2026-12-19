@@ -17,11 +17,19 @@ open Cleap.Bridge.TypingSourceTests
 
 Until step P8 the claim was refused: a pair result had no branch probes ("has no search instances
 for its result type"). The product owner's `BranchTerm` (`Cleap.Std.ProdBranch`) gives it one, so
-the claim is now stated and proved from goodness (by hand: the generator emits no `good` for a pair
-result) and the generated typing. Listed in `doc/reports/REPORT-P8.md` (I5). -/
+the claim is now stated and proved from goodness and the generated typing. Listed in
+`doc/reports/REPORT-P8.md` (I5).
 
-theorem hPairRes_good : ∀ n, Simulates.Good [] (hPairRes.L n) :=
-  fun _ => Cleap.Std.ProdInst.Good.mk (by constructor) (by constructor)
+Step P10 (I2): the goodness is no longer by hand. The generator's walk proves `hPairRes.L.good`
+(the scope predicate `Prod.L.SW GuardOK`, now that a pair is a result type of the walk), and the
+product owner's `Cleap.Std.ProdGen.good_of_sw` turns it into the owner's goodness, through each
+field type's generated `toRef_sw` and its reference type's `good_iff`. `hPairRes` takes no supply,
+so it has no `good` capability of its own (as for a scalar query without a supply); the claim is
+unchanged. -/
+
+theorem hPairRes_good : ∀ n, Simulates.Good [] (hPairRes.L n) := fun n =>
+  Cleap.Std.ProdGen.good_of_sw (fun h => KicsLean.Bool.L.good_iff.2 (Cleap.Bridge.Bit.L.toRef_sw h))
+    (fun h => KicsLean.Bool.L.good_iff.2 (Cleap.Bridge.Bit.L.toRef_sw h)) (hPairRes.L.good n [])
 
 theorem hPairRes_cert : Certified hPairRes.ctx (fun n _ => hPairRes.L n) :=
   Certified.of_good_typed hPairRes_good hPairRes.typed

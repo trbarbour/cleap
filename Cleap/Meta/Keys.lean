@@ -67,6 +67,12 @@ def keysConnection? (env : Environment) (ty : Expr) : Option Connection :=
     | _ => none
   | none => none
 
+/-- A pair of types with key lemmas whose owner's key facts are imported (step P10.4,
+`Cleap.Std.ProdGen`): a query may return it. -/
+def isKeysPair (env : Environment) (ty : Expr) : Bool :=
+  ty.isAppOfArity `Prod.L 2 && env.contains `Cleap.Std.ProdGen.mk_keys &&
+    (keysConnection? env ty.appFn!.appArg!).isSome && (keysConnection? env ty.appArg!).isSome
+
 /-- Whether a lemma name is an inversion (`T.L.C_keys_inv`). -/
 def isKeysInv (n : Name) : Bool :=
   match n with
@@ -85,6 +91,9 @@ def keysLemmaIdents (env : Environment) : Array Ident := Id.run do
     mkCIdent ``KicsLean.OpsKeys.cons]
   for (_, ls) in (keysLemmasExt.getState env).toList do
     out := out ++ (ls.filter (!isKeysInv ·)).map mkCIdent
+  -- The product owner's constructor (step P10.4): both fields' regions kept apart.
+  if env.contains `Cleap.Std.ProdGen.mk_keys then
+    out := out.push (mkCIdent `Cleap.Std.ProdGen.mk_keys)
   return out
 
 /-- The constructor inversions of every connected type. -/
@@ -178,7 +187,7 @@ for a function without a supply. -/
 def keysStmt (env : Environment) (f ty : Expr) : MetaM Expr :=
   forallTelescopeReducing ty fun xs res => do
     let res ← whnf res
-    unless (keysConnection? env res).isSome do
+    unless (keysConnection? env res).isSome || isKeysPair env res do
       throwError "key consistency: result type `{res}` has no key lemmas"
     withSigmaK fun σ K => do
       let hasSupply ← xs.anyM fun x => do
@@ -341,15 +350,23 @@ def keysQuery (lift : Name) : CommandElabM Unit := do
   let (res, withSupply) ← liftTermElabM do
     let ty ← inferType (← mkConstWithLevelParams lift)
     forallTelescopeReducing ty fun xs r => return (← whnf r, xs.size == 2)
-  let some c := keysConnection? env res | throwError "key consistency: no connection for `{res}`"
   unless withSupply do throwError "key consistency: a query without a supply has no root region"
-  let T := mkCIdent (c.toRef.getPrefix.getPrefix)
+  -- The value type, and why the demand bound's posts are the key shape's: by definition for a
+  -- connected type; for a pair (step P10.4), the owner's `posts_eq` from the fields'.
+  let valueOf (ty : Expr) : CommandElabM Term := do
+    let some c := keysConnection? env ty | throwError "key consistency: no connection for `{ty}`"
+    pure (mkCIdent (c.toRef.getPrefix.getPrefix))
+  let (T, hp) ← if isKeysPair env res then do
+      let A ← valueOf res.appFn!.appArg!
+      let B ← valueOf res.appArg!
+      pure (← `($A × $B), ← `($(mkCIdent `Cleap.Std.ProdGen.posts_eq) (fun _ _ => rfl) (fun _ _ => rfl)))
+    else pure (← valueOf res, ← `(fun _ _ => rfl))
   let keyCons := base ++ `keyCons
   atRoot <| withScope (fun sc => { sc with opts := Elab.async.set sc.opts false }) <|
     elabCommand (← `(command|
     theorem $(mkIdent keyCons):ident : ∀ (n : Nat) (σ : KicsLean.Valuation),
         KicsLean.KeyCons (β := $T) σ ($(mkCIdent lift) n KicsLean.Supply.root) :=
-      fun n σ => KicsLean.KeyS.keyCons (fun _ _ => rfl)
+      fun n σ => KicsLean.KeyS.keyCons $hp
         ($(mkCIdent (lift ++ `keys)) n KicsLean.Supply.root σ (fun _ => none))))
   modifyEnv fun env => keysExt.addEntry env (base ++ `keyCons, keyCons)
   recordGeneratedProofs #[keyCons]

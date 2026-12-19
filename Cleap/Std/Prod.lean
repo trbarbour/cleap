@@ -2,6 +2,7 @@ import Cleap.Std.ProdCore
 import Cleap.Std.ProdInst
 import Cleap.Std.ProdBranch
 import Cleap.Std.ProdDemand
+import Cleap.Std.ProdGen
 
 /-!
 # Cleap.Std.Prod: the one owner of the product lift, with its instances (steps P2.1, P6.5)
@@ -13,7 +14,8 @@ client sees the instances wherever it sees the lift (I3, pinned in `Cleap.Bridge
 Since step P8 it also exports the branch operations (`Cleap.Std.ProdBranch`: `BranchProbe`,
 `BranchTerm`, `LawfulAlts`), so a pair program runs through the witness stream, and since step
 P10 the demand bound (`Cleap.Std.ProdDemand`: `DemandBound`, `DemandBound.Scoped`), so the
-derivation from a joint meaning applies to a pair result.
+derivation from a joint meaning applies to a pair result, and what the generator's walks need for a
+pair result (`Cleap.Std.ProdGen`: `TypedShape`, goodness from the scope predicate).
 Until step P6 a module that imported the lift without the `Cleap` root (`Cleap.Tests.Basic`, for
 instance) saw no instances (REPORT-P5 proposal 7).
 

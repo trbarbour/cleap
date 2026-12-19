@@ -83,8 +83,8 @@ def connectionOfLifted (env : Environment) (ty : Expr) : Option Connection :=
   | _ => none
 
 /-- `ty` is a pair of connected types, and the product owner's order exists (step P3.1,
-`Cleap.Std.Prod`): a pair is ordered as a scrutinee, an argument or a continuation argument,
-never as a result (Q24). -/
+`Cleap.Std.Prod`): a pair is ordered as a scrutinee, an argument, a continuation argument and, since step P10.3,
+a query's result (J6). -/
 def isOrderedPair (env : Environment) (ty : Expr) : Bool :=
   ty.isAppOfArity `Prod.L 2 && env.contains `Prod.L.Approx &&
     (connectionOfLifted env ty.appFn!.appArg!).isSome && (connectionOfLifted env ty.appArg!).isSome
@@ -138,9 +138,10 @@ partial def withMonoArgs {α : Type} [Inhabited α] (env : Environment) (tys : L
 partial def monoStmt (env : Environment) (f f' : Expr) (ty : Expr) : MetaM Expr := do
   forallTelescopeReducing ty fun xs res => do
     let res ← whnf res
-    if res.isAppOf `Prod.L then
-      throwError "a pair-valued result: refinement is generated for results with a meaning; a pair result has its observation specified (doc/TASK-P3.md P3.4) but no instances for `Prod.L`"
-    unless (connectionOfLifted env res).isSome do
+    -- A pair-valued result (step P10.3, J6): ordered by the product owner's order, as an argument.
+    if res.isAppOf `Prod.L && !isOrderedPair env res then
+      throwError "a pair-valued result whose fields are not both connected: the product owner's order covers pairs of connected types (doc/TASK-P3.md P3.1)"
+    unless (connectionOfLifted env res).isSome || isOrderedPair env res do
       throwError "result type `{res}` is not connected to the runtime"
     let tys ← xs.mapM inferType
     withMonoArgs env tys.toList (1000 * (xs.size + 1)) fun ls rs bs => do

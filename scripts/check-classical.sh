@@ -40,6 +40,8 @@ migrated=(
   # Step P5 (doc/TASK-P5.md): the split interface and the product owner's instances.
   'KicsLean/SplitComplete.lean' 'Cleap/Std/ProdInst.lean' 'Cleap/Tests/ProdP5.lean'
   'Cleap/Bridge/PairResultRun.lean'
+  # Step P10 (doc/TASK-P10.md): the product owner's demand bound and generator facts.
+  'Cleap/Std/ProdDemand.lean' 'Cleap/Std/ProdGen.lean' 'Cleap/Bridge/P10Tests.lean'
   # Step P6 (doc/TASK-P6.md): the generic client, the owner's public and internal modules.
   'Cleap/Bridge/P6Client.lean' 'Cleap/Bridge/ProdOwnerOnly.lean' 'Cleap/Bridge/ProdCoreOnly.lean'
   # The source semantics of step S1 (library CleapSource, doc/TASK-S1.md).

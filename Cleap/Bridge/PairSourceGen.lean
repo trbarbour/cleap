@@ -135,7 +135,7 @@ end Cleap.Bridge.PairSourceGen
 every generated declaration in this module's environment, `twoFreeQ`'s included. Pinned here, not in
 `Axioms.lean` or `AxiomsOpen.lean`, so those pins don't move. -/
 /--
-info: audit: 122 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 122 none; 641 generated proofs, structural, executable, profiles: 243 none, 398 propext + Quot.sound
+info: audit: 122 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 122 none; 661 generated proofs, structural, executable, profiles: 253 none, 408 propext + Quot.sound
 -/
 #guard_msgs in
 #audit_generated

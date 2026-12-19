@@ -1,0 +1,127 @@
+import Cleap.Std.ProdDemand
+import KicsLean.KeyShape
+import KicsLean.SortedGeneric
+
+/-!
+# Cleap.Std.ProdGen: what the generator's walks need of the owner for a pair result (step P10.3)
+
+doc/TASK-P10.md P10.3, P10.4, J5, J6. For a `@[logic]` declaration whose result is a pair, the
+generator proves typing, goodness, the bound, the order and key consistency by the same walks as for
+a scalar result. Facts of the product it can't get from the table of step P2
+(`Cleap.Std.ProdCore`):
+
+* **`TypedShape (Prod.L α β)`**: the `NonDet` constructors keep the owner's typing, so the generic
+  `ensure.L_typed` types `b &> p` for a pair `p` (an atom guard above the pair).
+* **`good_of_sw`**: the walk proves the scope predicate `Prod.L.SW GuardOK Γ t`; claims are stated at
+  the owner's goodness (`Simulates.Good`, B7 Y4). Field by field: the generator passes each field
+  type's `GoodS → Simulates.Good` (its `toRef_sw` and its reference type's `good_iff`).
+* **`KeyShape (Prod.L α β)` and `mk_keys`** (P10.4): the posts on the σ-path from the fields' key
+  shapes, and the constructor's composition with the two fields' regions kept apart (as `&>`'s,
+  `ensure.L_keys`). The walk `cleap_keys` proves `KeyS` of a pair-valued query with them.
+* **`posts_eq`**: the pair's `DemandBound.posts` (`Cleap.Std.ProdDemand`, J2) is its key shape's
+  posts when the fields' are, so `KeyS.keyCons` gives the derivation's `KeyCons` (G3).
+-/
+
+namespace Cleap.Std.ProdGen
+
+open KicsLean Cleap.Std.ProdInst
+
+section Typing
+
+variable {α β α' β' : Type} [NonDet α] [Normalize α] [Semantics α α'] [TermTyping α α']
+  [NonDet β] [Normalize β] [Semantics β β'] [TermTyping β β']
+
+/-- **The constructors keep a pair's typing** (P10.3). -/
+instance instTypedShape : TypedShape (Prod.L α β) (α' × β') :=
+  ⟨.fail, .cut, .choice, .guard⟩
+
+end Typing
+
+section Goodness
+
+variable {α β α' β' : Type} [NonDet α] [Normalize α] [Semantics α α'] [Simulates α α']
+  [ScopeShape α] [NonDet β] [Normalize β] [Semantics β β'] [Simulates β β'] [ScopeShape β]
+
+/-- **The walk's scope predicate gives the owner's goodness** (P10.3), from the field types'. -/
+theorem good_of_sw (ha : ∀ {Γ : Scope} {a : α}, GoodS Γ a → Simulates.Good Γ a)
+    (hb : ∀ {Γ : Scope} {b : β}, GoodS Γ b → Simulates.Good Γ b) {Γ : Scope} {t : Prod.L α β}
+    (h : GoodS Γ t) : Simulates.Good Γ t := by
+  show Good Γ t
+  change Prod.L.SW GuardOK Γ t at h
+  induction h with
+  | mk hx hy => exact .mk (ha hx) (hb hy)
+  | choice hi _ ih => exact .choice hi ih
+  | fail => exact .fail
+  | hole hi => exact .hole hi
+  | guard hc _ ih => exact .guard hc ih
+  | cut => exact .cut
+
+end Goodness
+
+section Keys
+
+variable {α β : Type} [NonDet α] [NonDet β] [KeyShape α] [KeyShape β]
+
+/-- The posts of a pair on the σ-path, from the fields' `KeyShape.posts`. -/
+def kposts (σ : Valuation) : Prod.L α β → List (ID × LinAtom)
+  | .mk x y => KeyShape.posts σ x ++ KeyShape.posts σ y
+  | .choice i ars alts => match choose σ i ars with
+    | some k => kposts σ (alts k)
+    | none => []
+  | .guard _ (.bind _) x => kposts σ x
+  | .guard g (.atom a) x => (g, a) :: (if a.truth σ then kposts σ x else [])
+  | _ => []
+
+/-- **The key shape of a pair** (P10.4). -/
+instance instKeyShape : KeyShape (Prod.L α β) where
+  posts := kposts
+  posts_choice σ i ars alts := by
+    show kposts σ (.choice i ars alts) = _
+    cases h : choose σ i ars <;> simp [kposts, h]
+  posts_atom _ _ _ _ := rfl
+  posts_bind _ _ _ _ := rfl
+  posts_fail _ := rfl
+  posts_cut _ := rfl
+  posts_hole _ _ := rfl
+
+/-- **The constructor** (P10.4): the posts of `mk x y` are `x`'s then `y`'s, in disjoint regions. -/
+theorem mk_keys {σ : Valuation} {K : ID → Option LinAtom} {Ux Uy : Region} {x : α} {y : β}
+    (hx : KeyS σ K Ux x) (hy : KeyS σ K Uy y) (hd : Disj Ux Uy) :
+    KeyS σ K (Region.union Ux Uy) (Prod.L.mk x y : Prod.L α β) :=
+  KeyS.seq (fun _ he => List.mem_append.mp he) hd hx hy
+
+end Keys
+
+section Eq
+variable {α β α' β' : Type} [NonDet α] [Normalize α] [Semantics α α'] [Simulates α α']
+  [TermTyping α α'] [BranchTerm α α'] [NonDet β] [Normalize β]
+  [Semantics β β'] [Simulates β β'] [TermTyping β β'] [BranchTerm β β']
+  [DemandBound α (β := α')] [DemandBound β (β := β')] [DemandBound.Scoped α (β := α')]
+  [DemandBound.Scoped β (β := β')] [KeyShape α] [KeyShape β]
+
+/-- **The demand bound's posts are the key shape's** (P10.4), when the fields' are. -/
+theorem posts_eq (ha : ∀ σ (t : α), DemandBound.posts (β := α') σ t = KeyShape.posts σ t)
+    (hb : ∀ σ (t : β), DemandBound.posts (β := β') σ t = KeyShape.posts σ t) :
+    ∀ σ (t : Prod.L α β), DemandBound.posts (β := α' × β') σ t = KeyShape.posts σ t := by
+  intro σ t
+  show Cleap.Std.ProdDemand.posts σ t = kposts σ t
+  induction t with
+  | mk x y => simp only [Cleap.Std.ProdDemand.posts, kposts, ha, hb]
+  | choice i ars alts ih =>
+    simp only [Cleap.Std.ProdDemand.posts, kposts]
+    cases choose σ i ars <;> simp [ih]
+  | guard g c x ih =>
+    cases c <;> simp [Cleap.Std.ProdDemand.posts, kposts, ih]
+  | _ => rfl
+end Eq
+
+end Cleap.Std.ProdGen
+
+/-- info: 'Cleap.Std.ProdGen.good_of_sw' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Cleap.Std.ProdGen.good_of_sw
+
+/-- info: 'Cleap.Std.ProdGen.mk_keys' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Cleap.Std.ProdGen.mk_keys
+
+/-- info: 'Cleap.Std.ProdGen.posts_eq' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Cleap.Std.ProdGen.posts_eq

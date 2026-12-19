@@ -1811,3 +1811,17 @@ Confirmed by reading: `LegalProbe.probe` still concludes `refsOK`; `cp_derivatio
 | Q24 the demand bound | One overestimate serves both uses | A union over exclusive paths is too coarse for key consistency | **Revise:** keys and posts apart |
 | D29 coverage | Coverage by name closes the audit's gap | It can't see what a generator never recorded | **Retain**, and add a test of registration |
 | D42 the owner check | The instances a claim selects | An unselected global instance can change another client | **Retain**, and add a scan |
+
+## 90. Step P10 (TASK-P10.md): a demand bound for pairs; generated evidence for a pair result
+
+Complete (P10.1 to P10.5); `doc/reports/REPORT-P10.md`. No statement changed; nothing renamed.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| P10.1: `posts_mem` at every scope, as a Prop mixin beside `DemandBound` (Fable's ruling); instances for numbers, Booleans and generated lifts | Q24, L17 (G1) | `KicsLean/DemandScoped.lean` (`DemandBound.Scoped`, `ofRef`); `Connect` emits `instDemandScoped` |
+| P10.1: the product's `DemandBound` and `DemandBound.Scoped` in the owner, from the fields'; `roots` (J1), `posts` following selection (J2), `posts_mem` in the probe's order (J3) | Q24, D42, L17, L19 (G1, I3) | `Cleap/Std/ProdDemand.lean` (`instDemandBound`, `instDemandScoped`, `bprobe_mk_post`) |
+| P10.2: step P8's derivation from `derivation_of_semA`; the hand derivation kept and equal in conclusion | L17, L19 (G2) | `cp_derivation_semA`, `cp_covered_semA`, `cp_correct_semA`, `cp_derivations_agree` (`Cleap/Bridge/PairRunP8Source.lean`) |
+| P10.3: goodness, bound, order and typing generated for a pair result; `Certified` assembled from generated goodness and typing | Q24, L16, L22 (G3, I1, I2) | `Cleap/Std/ProdGen.lean` (`TypedShape`, `good_of_sw`); `Goodness`, `Alts`, `Evidence` accept a pair result; `pairG3` (`Cleap/Bridge/P10Tests.lean`); `hPairRes_good` (`ClaimsTypingTests`) |
+| P10.4: key consistency generated for a pair result | Q24, L19 (G3) | `KeyShape (Prod.L α β)`, `mk_keys`, `posts_eq` (`ProdGen`); `Keys` accepts a pair result; `pairG3.keyCons` |
+| P10.5: keys and posts apart in meaning: selection at the valuation keeps key consistency, the union over alternatives breaks it | Q24, L19, L22 (G4, G5) | `g4_posts`, `g4_keyCons`, `g5_clash` (`P10Tests`) |
+| I4, I5: changed pins listed; the new instances are the owner's; the new generated names audited | D29, D42 | REPORT-P10 F6; `scripts/check-owner-imports.sh`; inventory; `Cleap/Bridge/AuditAll.lean` |

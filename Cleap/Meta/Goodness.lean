@@ -356,7 +356,8 @@ def goodWalk : ScopeWalk where
   hasCtx := false
   pred _ Γ t := goodSExpr Γ t
   isType := isGoodType
-  isResult env ty := (goodConnection? env ty).isSome
+  -- A pair result (step P10.3, J6): `Prod.L.SW GuardOK Γ`, by the same walk with `Prod.L.mk_good`.
+  isResult env ty := (goodConnection? env ty).isSome || isGoodPair env ty
   scrut env _ ty Γ x := scrutSW env ty Γ x
   lemmas := goodLemmaIdents0
   close ls := `(tactic| cleap_good [$ls,*])
@@ -388,7 +389,27 @@ def goodPlain (lift : Name) : CommandElabM Unit := do
     let tys : Array Expr ← xs.mapM fun x => inferType x
     return (tys.size == 2 && tys[0]!.isConstOf ``Nat && tys[1]!.isConstOf ``KicsLean.Supply,
       ← whnf res)
-  if isQuery then
+  if isQuery && isGoodPair env res && !env.contains `Cleap.Std.ProdGen.good_of_sw then
+    -- The product owner's generator facts (`Cleap.Std.ProdGen`) are not imported: the walk's
+    -- lemma stands alone, as before step P10.
+    return
+  if isQuery && isGoodPair env res then
+    -- A pair result (step P10.3, J6): the owner's goodness at the empty scope from the walk's
+    -- `Prod.L.SW GuardOK []`, through each field type's `toRef_sw` and `good_iff`.
+    let some ca := goodConnection? env res.appFn!.appArg! | throwError "goodness: no connection for the left field of `{res}`"
+    let some cb := goodConnection? env res.appArg! | throwError "goodness: no connection for the right field of `{res}`"
+    let base := lift.getPrefix
+    -- Each field: `GoodS Γ x → Simulates.Good Γ x` from the type's `toRef_sw` and its reference
+    -- type's `good_iff`, the two lemmas the scalar case composes at the empty scope.
+    let field (c : Connection) : CommandElabM Term :=
+      `(fun h => $(mkCIdent (c.ref ++ `good_iff)).2 ($(mkCIdent (c.toRef.getPrefix ++ `toRef_sw)) h))
+    atRoot <| elabCommand (← `(command|
+      theorem $(mkIdent (base ++ `good)):ident :
+          KicsLean.Capability.GoodAtEveryFuel $(mkCIdent lift) :=
+        fun n => $(mkCIdent `Cleap.Std.ProdGen.good_of_sw) $(← field ca) $(← field cb)
+          ($(mkCIdent (lift ++ `good)) n KicsLean.Supply.root [])))
+    recordGeneratedProofs #[base ++ `good]
+  else if isQuery then
     let some c := goodConnection? env res | throwError "goodness: no connection for `{res}`"
     let base := lift.getPrefix
     let toRefSW := mkCIdent (c.toRef.getPrefix ++ `toRef_sw)
