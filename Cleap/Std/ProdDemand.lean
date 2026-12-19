@@ -25,6 +25,22 @@ so that pairs nest.
   the same path, not a union over exclusive alternatives, so J2 holds. `posts_mem` follows the probe
   in that order: a post of the pair's is the left field's, or the right field's once the left is a
   value (I3: `bprobe_mk_post`).
+
+**The contract on the direction of `posts` (step P12.1, N1, N2).** A pair's posts are its fields'
+selected posts, concatenated: **a superset** of what the probe reaches, never a subset. Two
+consequences, both intended:
+
+* *Agreement (N2, R1)*: every post or clash the probe reaches at a valid, holding branch is in the
+  list (`posts_mem`, at every scope; for the key walk's list, `Cleap.Std.ProdGen.probe_mem_kposts`).
+  The converse is **not** promised.
+* *Key consistency over the list is the stronger check* and can reject a term on which the search
+  never clashes. `t1` at the end of this module: the left field posts `x ≤ 0` under key `k` and
+  fails; the right field posts `-x ≤ -1` under the same `k`. The list holds both, so `KeysOK` is
+  `false`; the probe posts the left atom on the root branch and, with it logged, fails: it never
+  reaches the right field. This rejection is accepted as conservative (DESIGN Q24, settled after
+  P10). Generated programs allocate guard keys from disjoint supply sites, so two fields of one
+  generated pair don't share a key; the example is a raw term. No probe simulation is added to the
+  static bound.
 -/
 
 namespace Cleap.Std.ProdDemand
@@ -323,6 +339,48 @@ instance instDemandBound : DemandBound (Prod.L α β) (β := α' × β') where
   assume_spec hR hs h := assume_spec hR hs h
 
 end Cleap.Std.ProdDemand
+
+/-! ## The contract's test (step P12.1, N1, T1) -/
+
+namespace Cleap.Std.ProdDemand.Contract
+
+open KicsLean
+
+/-- A guard key shared by the two fields. -/
+def k : ID := .prog [5]
+/-- The number root both atoms read. -/
+def x : ID := .prog [0]
+/-- `x ≤ 0`: the left field's atom. -/
+def aL : LinAtom := ⟨[(x, 1)], 0, .le⟩
+/-- `-x + 1 ≤ 0`: the right field's atom, under the same key. -/
+def aR : LinAtom := ⟨[(x, -1)], 1, .le⟩
+/-- **N1's term**: a left field that posts and fails, a right field that posts another atom under
+the same key. -/
+def t1 : Prod.L N.L N.L := .mk (.guard k (.atom aL) .fail) (.guard k (.atom aR) .zero)
+/-- Any valuation: the list doesn't depend on it here (both atoms head their fields). -/
+def σ0 : Valuation := fun _ => .app 0 []
+
+/-- The probe's outcome, as a Boolean (`BProbe` has no decidable equality). -/
+def isPost {α : Type} (g : ID) (a : LinAtom) : BProbe α → Bool
+  | .post g' a' => g' == g && a' == a
+  | _ => false
+
+/-- A failed probe, as a Boolean. -/
+def isFail {α : Type} : BProbe α → Bool
+  | .fail => true
+  | _ => false
+
+-- The list holds both atoms under one key, so the check over it rejects the term.
+#guard DemandBound.posts (β := Nat × Nat) σ0 t1 = [(k, aL), (k, aR)]
+#guard KeysOK (DemandBound.posts (β := Nat × Nat) σ0 t1) = false
+-- The probe: the left atom on the root branch, then, with it logged, a failure. No clash.
+#guard isPost k aL (BranchProbe.bprobe Branch.root t1)
+#guard isFail (BranchProbe.bprobe ⟨[], [(k, aL)]⟩ t1)
+
+theorem t1_root : BranchProbe.bprobe Branch.root t1 = .post k aL := rfl
+theorem t1_logged : BranchProbe.bprobe ⟨[], [(k, aL)]⟩ t1 = .fail := rfl
+
+end Cleap.Std.ProdDemand.Contract
 
 /-! ## Axioms -/
 

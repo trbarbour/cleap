@@ -117,6 +117,18 @@ theorem posts_eq (ha : ∀ σ (t : α), DemandBound.posts (β := α') σ t = Key
   | guard g c x ih =>
     cases c <;> simp [Cleap.Std.ProdDemand.posts, kposts, ih]
   | _ => rfl
+
+/-- **Agreement (step P12.1, N2, R1)**: every post or clash the probe reaches on a valid, holding
+branch is in the key walk's list, for a pair good at a scope the valuation satisfies. Not the
+converse: the list is a superset (`Cleap.Std.ProdDemand`, the contract on its direction). -/
+theorem probe_mem_kposts (ha : ∀ σ (t : α), DemandBound.posts (β := α') σ t = KeyShape.posts σ t)
+    (hb : ∀ σ (t : β), DemandBound.posts (β := β') σ t = KeyShape.posts σ t) {S : TypingCtx}
+    {Γ : Scope} {σ : Valuation} {b : Branch} {t : Prod.L α β} {g : ID} {a : LinAtom}
+    (hG : Simulates.Good Γ t) (hΓ : ScopeSat σ Γ) (hV : b.Valid S) (hH : b.Holds S σ)
+    (h : BranchProbe.bprobe b t = .post g a ∨ BranchProbe.bprobe b t = .clash g a) :
+    (g, a) ∈ KeyShape.posts σ t := by
+  rw [← posts_eq ha hb]
+  exact DemandBound.posts_mem hG hΓ hV hH h
 end Eq
 
 end Cleap.Std.ProdGen
@@ -129,3 +141,6 @@ end Cleap.Std.ProdGen
 
 /-- info: 'Cleap.Std.ProdGen.posts_eq' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Cleap.Std.ProdGen.posts_eq
+
+/-- info: 'Cleap.Std.ProdGen.probe_mem_kposts' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Cleap.Std.ProdGen.probe_mem_kposts
