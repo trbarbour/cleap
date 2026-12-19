@@ -79,6 +79,8 @@ migrated=(
   'Cleap/Bridge/E3CompanyV5.lean' 'Cleap/Bridge/E3CompanyV7.lean'
   # Step NEG1 (doc/TASK-NEG1.md): evidence for two polarities, and its examples.
   'KicsLean/Negation.lean' 'Cleap/Tests/Negation.lean'
+  # Step NEG2 (doc/TASK-NEG2.md): signed answers and the projection theorem.
+  'KicsLean/NegProjection.lean' 'Cleap/Tests/NegProjection.lean'
 )
 
 pattern='(\bopen\s+Classical\b|(^|[^.[:alnum:]_])classical\b|\bClassical\.(byCases|em|choice)\b)'
