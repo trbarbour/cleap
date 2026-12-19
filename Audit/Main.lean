@@ -330,7 +330,7 @@ def classicalNeeds (env : Environment) (scope : Array Name) : StateM AxiomMemo (
 
 /-- The violations and warnings of R9. -/
 def checkExceptions (env : Environment) (needs : Array Need) (groups : List ExceptionGroup)
-    (wholeList : Bool) (deliberate : List ExceptionGroup := []) :
+    (wholeList : Bool) (deliberate : List ExceptionGroup := []) (scope : NameSet := {}) :
     StateM AxiomMemo (List Violation × List String) := do
   let mut vs : List Violation := []
   let mut warns : List String := []
@@ -338,8 +338,9 @@ def checkExceptions (env : Environment) (needs : Array Need) (groups : List Exce
   -- listed name must exist (a fixture run loads other modules).
   let groupsChecked := if wholeList then groups else []
   let deliberateChecked := if wholeList then deliberate else []
-  -- Deliberate uses (E4.3b): every name exists, every entry is still needed (else the test has lost
-  -- its subject: a violation, not a warning), and no root is in a library module.
+  -- Deliberate uses (E4.3b): every name exists, every entry in R9's scope (`scope`; a declaration
+  -- removed by `--exclude` is not judged) is still needed (else the test has lost its subject: a
+  -- violation, not a warning), and no root is in a library module.
   let lib := Cleap.Meta.Inventory.librarySet
   for g in deliberateChecked do
     unless env.contains g.root do
@@ -350,7 +351,7 @@ def checkExceptions (env : Environment) (needs : Array Need) (groups : List Exce
     for d in g.decls do
       if !env.contains d then
         vs := ⟨d, "R9 deliberate", s!"listed under {g.root} but not declared"⟩ :: vs
-      else unless needs.any (fun nd => nd.decl == d && nd.roots.any (·.1 == g.root)) do
+      else if scope.contains d && !needs.any (fun nd => nd.decl == d && nd.roots.any (·.1 == g.root)) then
         vs := ⟨d, "R9 deliberate", s!"no longer needs Classical.choice through {g.root}: \
           the test has lost its subject"⟩ :: vs
   let groups := groups ++ deliberate
@@ -471,7 +472,8 @@ def main (args : List String) : IO UInt32 := do
   let list := if cfg.selfTestList then Audit.selfTestExceptions else Audit.exceptions
   let ((r9, warns), memo) := (Audit.checkExceptions env needs list
     (cfg.selfTestList || cfg.profileRoots == Audit.defaultProfileRoots)
-    (if cfg.selfTestList then [] else Audit.deliberate)).run memo
+    (if cfg.selfTestList then [] else Audit.deliberate)
+    (scope.foldl (·.insert ·) {})).run memo
   let ((count, vs0), _) ← (Audit.auditEnv cfg env memo).toIO ctx { env }
   let (vs, waived) := Audit.applyWaiver env vs0 cfg.loadInventory
   let fx := if cfg.loadInventory then Audit.checkFixtureAxioms env Audit.fixtureAxioms else []

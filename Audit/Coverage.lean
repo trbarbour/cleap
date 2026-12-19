@@ -43,9 +43,35 @@ def jobsOf : List String → Except String (List Name)
   | "--job" :: m :: rest => return m.toName :: (← jobsOf rest)
   | a :: _ => .error s!"unknown argument {a}"
 
-/-- **One load, in its own process** (`--load M...`): prints a line `module M` for each module of
-the environment loaded from `M...`, and `gen M N` for each generated name `N` that module `M`
-contributes. Each environment is loaded in a child process, so memory is returned to the system
+/-- A name as JSON, one element per component (a string, or a number for a numeric component),
+so that any component, `«two words»` included, survives the child process exactly. -/
+def nameToJson (n : Name) : Json :=
+  .arr (n.componentsRev.reverse.toArray.map fun
+    | .str _ s => Json.str s
+    | .num _ k => Json.num (JsonNumber.fromNat k)
+    | .anonymous => Json.null)
+
+/-- The inverse of `nameToJson`; anything else is an error. -/
+def nameOfJson : Json → Except String Name
+  | .arr cs => cs.foldlM (init := Name.anonymous) fun n c => match c with
+    | .str s => pure (.str n s)
+    | .num ⟨k, 0⟩ => if k ≥ 0 then pure (.num n k.toNat) else throw s!"bad name component {c}"
+    | _ => throw s!"bad name component {c}"
+  | j => throw s!"bad name {j}"
+
+-- The encoding round-trips names a space-separated format would split or merge (Codex, PR 181).
+#guard (nameOfJson (nameToJson `«two words».L)).toOption == some `«two words».L
+#guard (nameOfJson (nameToJson (.num `x 1))).toOption == some (.num `x 1)
+#guard (nameOfJson (nameToJson `x.«1»)).toOption == some `x.«1»
+#guard (nameOfJson (nameToJson `x.«1»)).toOption != some (.num `x 1)
+
+/-- A module name as a command-line argument of the child process: module names are plain
+dotted identifiers (the inventory's, and file names), so `toString` and `String.toName` agree. -/
+def nameArg (m : Name) : String := m.toString (escape := false)
+
+/-- **One load, in its own process** (`--load M...`): prints a JSON record `["module", M]` for each
+module of the environment loaded from `M...`, and `["gen", M, N]` for each generated name `N`
+that module `M` contributes (names as component arrays, `nameToJson`). Each environment is loaded in a child process, so memory is returned to the system
 between loads (an environment's memory-mapped files are released only when its process ends). -/
 def dumpLoad (mods : List Name) : IO Unit := do
   initSearchPath (← findSysroot)
@@ -53,26 +79,37 @@ def dumpLoad (mods : List Name) : IO Unit := do
   let out ← IO.getStdout
   for h : i in [:env.header.moduleNames.size] do
     let m := env.header.moduleNames[i]
-    out.putStrLn s!"module {m}"
-    for n in contributed env i do out.putStrLn s!"gen {m} {n}"
+    out.putStrLn (Json.compress (.arr #[.str "module", nameToJson m]))
+    for n in contributed env i do
+      out.putStrLn (Json.compress (.arr #[.str "gen", nameToJson m, nameToJson n]))
 
 /-- What one load reported: its modules, and the generated names by module. -/
 structure Loaded where
   modules : Array Name := #[]
   gens : Array (Name × Name) := #[]
 
+/-- Reads one record of `dumpLoad`'s output; a malformed record is an error, never dropped. -/
+def parseRecord (l : Loaded) (line : String) : Except String Loaded := do
+  match Json.parse line with
+  | .ok (.arr #[.str "module", m]) => return { l with modules := l.modules.push (← nameOfJson m) }
+  | .ok (.arr #[.str "gen", m, n]) => return { l with gens := l.gens.push (← nameOfJson n, ← nameOfJson m) }
+  | _ => throw s!"malformed record from a child load: {line.take 200}"
+
+-- A record in the old space-separated format is refused, not dropped.
+#guard (parseRecord {} "gen a b").toOption.isNone
+
 /-- Runs one load in a child process (this executable with `--load`). -/
 def loadInChild (mods : List Name) : IO Loaded := do
   let self ← IO.appPath
-  let r ← IO.Process.output { cmd := self.toString, args := #["--load"] ++ (mods.map toString).toArray }
+  let r ← IO.Process.output { cmd := self.toString, args := #["--load"] ++ (mods.map nameArg).toArray }
   if r.exitCode != 0 then
     throw <| .userError s!"loading {mods.take 3}… failed: {r.stderr.take 2000}"
   let mut l : Loaded := {}
   for line in r.stdout.splitOn "\n" do
-    match line.splitOn " " with
-    | ["module", m] => l := { l with modules := l.modules.push m.toName }
-    | ["gen", m, n] => l := { l with gens := l.gens.push (n.toName, m.toName) }
-    | _ => pure ()
+    unless line.isEmpty do
+      match parseRecord l line with
+      | .ok l' => l := l'
+      | .error e => throw <| .userError e
   return l
 
 end Audit.Coverage
