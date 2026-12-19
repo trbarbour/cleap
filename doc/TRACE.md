@@ -2047,3 +2047,15 @@ Complete (G2.1 to G2.5); `doc/reports/REPORT-G2.md`. No statement of `KicsLean/N
 | A10: what positive coverage drops | D43 | doc comment of `posCovers_of_graphCovers` |
 | G2.5 (A11, B4): a cut is an event beside the results; a cut round establishes no absence | D36, D43 | `CutCause`, `CutEvent`, `RoundReport`, `RoundReport.noNeg` (`KicsLean/Graph.lean`); `roundCuts`, `roundReport`, `fuel_mem_roundCuts`, `budget_mem_roundCuts`, `not_exhaustive_of_cut`, `roundReport_witness`; T5 `t5`, T6 `t6`, T7 `t7_fuel`, `t7_budget` |
 | Criterion 3: the new generated names audited | L13 | `Cleap.Bridge.AuditAll` imports `G2Query`; global pin re-pinned; `lake exe coverage` |
+
+## 108. Step S12 (TASK-S12.md): one decision in the pruned visit
+
+Complete (S12.1 to S12.4); `doc/reports/REPORT-S12.md`. No statement, pin or audit entry changed; the reference definition is gone. The counters take their children from the visit's own decision, so F4 lists no path as still computing twice.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| S12.1, F1, F2: one decision of a node (children, keyed refusal), shared by both visits; no credit in it | D36 | `bdecide`, `bdecide_eq`, `bnote`, `brecord_eq_bnote` (`KicsLean/BranchSearch.lean`); `bvisit` on it, `bvisit_eq` unchanged in statement |
+| S12.2, H1, F3: the pruned visit on the decision, equal to the old definition in its whole output | D36, L10 | `pvisitWith`, `pnote`, `precord_eq_pnote`, `pvisit_eq` (`KicsLean/BranchPrune.lean`; proved first against `pvisitRef`); `S12Tests.t1_pruned`, `t1_kept`, `t2_refused`, `t3_zero`, `t3_zero_refutable` |
+| H2: every theorem that mentioned `pvisit` or `precord` keeps its statement; T4: tables and counter pins unchanged | D36, L10 | Proofs re-routed through `pvisit_eq` in `BranchPrune`, `BranchPar`, `BranchRounds`, `BranchDelivery`, `Counters`, `DeliveryPolicy`, `Prediction`, `LocalDiscovery`, `K7Rounds`; no statement or pin moved |
+| S12.3, F4, H3: the counters on the same decision | D36, L10 | `pvisitI`, `pvisitI_eq` (`KicsLean/Counters.lean`); `pvisitC`, `pvisitC_eq` (`KicsLean/BranchDelivery.lean`); `S12Tests.h3_counters` |
+| S12.4: the reference retired | D36 | `pvisitRef`, `pvisit_eq_ref` removed |

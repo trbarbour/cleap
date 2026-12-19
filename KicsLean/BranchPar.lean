@@ -425,6 +425,7 @@ theorem parP_covers {t : α} (hG : Simulates.Good [] t) (ht : TermTyping.Typed S
     intro n r hn
     rcases hstep n.1 hn with ⟨a, ha⟩ | ⟨b', hb', hI'⟩ | hr
     · refine .inl ⟨(⟨a, n.1⟩, n.2), ?_, hn, ha⟩
+      rw [pvisit_eq]
       show _ ∈ (precord S n r _).answers
       rw [ha]; simp [precord]
     · refine .inr (.inl ?_)
@@ -435,7 +436,7 @@ theorem parP_covers {t : α} (hG : Simulates.Good [] t) (ht : TermTyping.Typed S
       obtain ⟨c, hc⟩ := prune_keep S solver slice (bchildren S n.1 (BranchProbe.bprobe n.1 t))
         (split n.2 (bchildren S n.1 (BranchProbe.bprobe n.1 t)).length)
         (by rw [split_length]; exact Nat.le_refl _) b' hb' hkeep
-      exact ⟨(b', c), hc, hI'⟩
+      exact ⟨(b', c), by rw [pvisit_eq]; exact hc, hI'⟩
     · exact .inr (.inr (.inr (pvisit_refused S solver slice t n r hr)))
   -- the merged result is not `Bad`
   let pre := pprefix S solver slice t credit d budget
