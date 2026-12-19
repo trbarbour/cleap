@@ -1934,3 +1934,18 @@ Follows `doc/REVIEW-NEG2-S10-V9-V10-E5-P10-P11.md`. Design text only; seven brie
 | Reachable support as the general rule; the region check looks at parents | Q25, D38 | Evaluated: a ghost parent and a self-parent pass `Regions.check`; `doc/TASK-V12.md` |
 | Gate coverage as expected against checked pairs; generated types recorded; the owner's capability contract | D29, D42, L13 | `doc/TASK-E6.md` |
 | A table of rounds 0 to 4 isn't a statement about every round | D41, D40 | `gEq8_rounds` read: `List.range 5` |
+
+## 104. Step E6 (TASK-E6.md): what the gate actually checked; generated types; the owner's capability contract
+
+Complete; `doc/reports/REPORT-E6.md`. No statement changed; nothing renamed; no pin of generated code moved.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| E6.1: coverage as expected against checked pairs of audit kind and declaration name, both differences printed, counts per kind | D29 (Q1) | `AuditKind`, `auditRunExt` (`Cleap/Meta/Ext.lean`); `coverageDiff` (`Audit/Inventory.lean`, tests in `Audit/InventoryTests.lean`); `Audit/Coverage.lean`; CI2 |
+| E6.1: a job's own record only; importing isn't checking | D29 (Q2) | `checkedBy` (`Audit/Coverage.lean`); T2 fixtures `Cleap/Tests/E6GateFixture.lean`, `E6GateJob.lean`, `E6GateJobGated.lean`; `scripts/test-checks.sh` §7 |
+| E6.1: the gate audit as a job; bypasses over the main environment pinned by a gate job | D29, D33 | `Cleap/Bridge/AuditGates.lean`; `bypassesOf` and step 5 of `Audit/Coverage.lean`; T1 in `scripts/test-checks.sh` §7 |
+| E6.1: only the audit's modules write the record | D29 | `auditRunModules`, `auditRunViolations` (`Audit/Inventory.lean`), run by `lake exe inventory`; scratch test in `scripts/test-checks.sh` §4 |
+| E6.2: generated inductive types recorded and audited: group, constructors, recursors, auxiliaries by E5's rule, safety, axioms | D29, L13 (Q3) | `generatedTypeExt`; `recordGeneratedTypes` in `Cleap/Meta/Types.lean`, `Cleap/Meta/Connect.lean`; `#audit_types` (`Audit/Types.lean`), pinned in `Cleap/Bridge/AuditAll.lean`; CT1 |
+| E6.2: the registration rule's types' clause compared with the record | D29 | `typesUnrecorded` (`Audit/Registration.lean`); T3 in `scripts/test-checks.sh` §7 |
+| E6.1: a scoped result keyed by the scope's hash, never reused under another scope | D29 (Q4) | `scopeKey`, `ScopeMemo` (`Cleap/Meta/Audit.lean`, `#guard`s); T4 in `Cleap/Bridge/E6Tests.lean` |
+| E6.3: per owned lift a contract of capabilities, operations and hypotheses on fields; a capability with no instance and an instance with no row fail | D42 (Q5–Q7) | `Cleap/Std/Contract.lean` (product: 13 rows; bits: 14); `Audit/Contract.lean` (C1–C6, `#owner_contract`, `#owner_contract_reference`); T5 in `Cleap/Bridge/E6Tests.lean`; CK1 |
