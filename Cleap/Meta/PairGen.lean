@@ -1005,8 +1005,28 @@ def emitNoAtom (q : Name) : Elab.TermElabM Unit := do
   addGenTheorem (q ++ `noAtom) ty val
   Cleap.Meta.recordDeclOrigin (q ++ `noAtom) deriveCmd
 
+/-- **The registered joint source theorem of `q`** (B8.1; C1, C2 of doc/TASK-B8.md), if any. The
+registration is a lookup: the statement it must have is rebuilt from the query and compared with
+the registered theorem's by definitional equality; a mismatch is a refusal naming the parts that
+differ (`Cleap.Meta.sourceDiffLine`). A binding `source` (`SourceLevel`) is not this route. -/
+def jointSource? (q : Name) : Elab.TermElabM (Option Name) := do
+  let key := Cleap.Meta.Capability.source.key q
+  let some thm := Cleap.Meta.slotFind (← getEnv) key | return none
+  try Cleap.Meta.checkSlots q
+  catch e => throwError m!"#logic_derive_claims: the slots of `{q}` are not read while one is in conflict: {e.toMessageData}"
+  let ty := (← getConstInfo thm).type
+  unless ty.consumeMData.isAppOf `Cleap.Bridge.SourceLevelA do return none
+  let some P ← Cleap.Meta.programOf q
+    | throwError m!"#logic_derive_claims: `{q}` has parameters, so its registered source theorem `{thm}` can't be checked against a program"
+  let (want, _) ← Cleap.Meta.statementOf .source q P
+  unless ← isDefEq ty want do
+    throwError m!"#logic_derive_claims: the registered joint source theorem `{thm}` of `{q}` does not have the statement the query fixes{indentExpr want}\nIt states{indentExpr ty}{← Cleap.Meta.sourceDiffLine ty want}\nNothing is added (C2 of doc/TASK-B8.md)."
+  return some thm
+
 syntax (name := logicDeriveClaims) "#logic_derive_claims " ident (" at " ident)? : command
 
+-- One long `do` block; step B8's joint route took its elaboration past the default limit.
+set_option maxHeartbeats 400000 in
 @[command_elab logicDeriveClaims] def elabLogicDeriveClaims : Elab.Command.CommandElab := fun stx => do
   let q ← Elab.Command.liftTermElabM (queryOf stx[1])
   let stated ← Elab.Command.liftTermElabM (Cleap.Meta.statedSchedule q)
@@ -1030,6 +1050,14 @@ syntax (name := logicDeriveClaims) "#logic_derive_claims " ident (" at " ident)?
     let push (lines : Array MessageData) : Option MessageData → Array MessageData
       | some l => lines.push l
       | none => lines
+    -- B8.1 (C1, C2): the registered joint source theorem of `q`, if any. The registration is a
+    -- lookup: the statement it must have is rebuilt from the query and compared with the
+    -- registered theorem's by definitional equality; a mismatch is a refusal naming the parts that
+    -- differ, before anything is added. A binding `source` (`SourceLevel`) is not this route.
+    let joint? ← Elab.Command.liftTermElabM (jointSource? q)
+    if let some thm := joint? then
+      let scalar := (← has `snd) || (← has `cmpF)
+      lines := lines.push m!"route: the registered joint source theorem `{thm}` (`SourceLevelA`){if scalar then m!"; the scalar capabilities are present and not used (C3 of doc/TASK-B8.md)" else m!""}"
     -- Certification (J4): goodness and typing.
     let (cert, l) ← Elab.Command.liftTermElabM <| claimStep q nm.certified
       (some (.certified, Cleap.Meta.Capability.certified.key q)) ((← has `good) && (← has `typed))
@@ -1039,16 +1067,18 @@ syntax (name := logicDeriveClaims) "#logic_derive_claims " ident (" at " ident)?
     unless cert do lines := lines.push m!"certified: absent (no generated goodness and typing)"
     -- Source soundness (J4): the soundness half, goodness and typing.
     let (sound, l) ← Elab.Command.liftTermElabM <| claimStep q nm.sound
-      (some (.sound, Cleap.Meta.soundKey q false)) (cert && (← has `snd))
+      (some (.sound, Cleap.Meta.soundKey q false)) (cert && (joint?.isSome || (← has `snd)))
       (← `(Cleap.Bridge.SourceSound $(id `ctx) (source% $qi) Cleap.Bridge.scalarView $(id `L)))
-      (← `(Cleap.Bridge.PairRoute.sourceSound_of_snd $(id `good) $(id `typed) $(id `snd)))
+      (← match joint? with
+        | some thm => `($(mkCIdent `Cleap.Bridge.SourceSound.of_sourceLevelA) $(id `good) $(id `typed) $(mkCIdent thm))
+        | none => `(Cleap.Bridge.PairRoute.sourceSound_of_snd $(id `good) $(id `typed) $(id `snd)))
     lines := push lines l
-    unless sound do lines := lines.push m!"sound: absent (no `{q ++ `snd}`: request the soundness half)"
+    unless sound do lines := lines.push m!"sound: absent (no `{q ++ `snd}`: request the soundness half; or register a joint source theorem as `source`)"
     -- Coverage (J3, J4, Y9): the completeness half, `NatOnly`, the discovery families, and the
     -- schedule's evidence.
     let fams := [`R, `good, `typed, `keyCons, `legal, `bbranching]
     let mut missing : List Name := []
-    for n in `cmpF :: fams do
+    for n in (if joint?.isSome then fams else `cmpF :: fams) do
       unless ← has n do missing := missing ++ [q ++ n]
     let (res?, leaf?) ← Elab.Command.liftTermElabM (Cleap.Meta.scheduleFacts sched)
     -- Without leaf progress, a program without atoms at every fuel (`q.noAtom`) needs none.
@@ -1075,16 +1105,20 @@ syntax (name := logicDeriveClaims) "#logic_derive_claims " ident (" at " ident)?
           let ty ← Elab.Term.elabType (← `(∀ n, KicsLean.BranchTerm.NoAtom ($(id `R).run n KicsLean.Supply.root)))
           isDefEq (← getConstInfo (q ++ `noAtom)).type ty
       else pure false
-    let route : Option Term ← match res?, leaf? with
-      | some hR, some hP =>
+    let route : Option Term ← match joint?, res?, leaf? with
+      | some thm, some hR, some hP =>
+        some <$> `($(mkCIdent `Cleap.Bridge.Covered.of_sourceLevelA) $si $(mkCIdent hR) $(mkCIdent hP) $(id `R)
+          $(id `good) $(id `typed) $(id `keyCons) $(id `legal) $(id `bbranching) $(mkCIdent thm))
+      | some _, _, _ => pure none
+      | none, some hR, some hP =>
         some <$> `(Cleap.Bridge.PairRoute.covered_of_pairing_at $(mkCIdent hR) $(mkCIdent hP) $(id `R)
           $(id `cmpF) $(id `natOnly) $(id `good) $(id `typed) $(id `keyCons) $(id `legal) $(id `bbranching))
-      | some hR, none =>
+      | none, some hR, none =>
         if noAtomOk then
           some <$> `(Cleap.Bridge.PairRoute.covered_of_pairing_noAtom $(mkCIdent hR) $(id `R) $(id `noAtom)
             $(id `cmpF) $(id `natOnly) $(id `good) $(id `typed) $(id `keyCons) $(id `legal) $(id `bbranching))
         else pure none
-      | none, _ => pure none
+      | none, none, _ => pure none
     let covStmt ← `(Cleap.Bridge.Covered $(id `ctx) $si (source% $qi) Cleap.Bridge.scalarView $(id `L))
     let covKey := Cleap.Meta.coveredKey q false 0 sched
     let covered ← if (← getEnv).contains nm.covered then
@@ -1093,8 +1127,9 @@ syntax (name := logicDeriveClaims) "#logic_derive_claims " ident (" at " ident)?
         lines := push lines l
         pure c
       else if missing.isEmpty && route.isSome then
-        -- `NatOnly`, shared across schedules: reused, or emitted.
-        if (← getEnv).contains nm.natOnly then
+        -- `NatOnly`, shared across schedules: reused, or emitted; the joint route owes none (C3).
+        if joint?.isSome then pure ()
+        else if (← getEnv).contains nm.natOnly then
           Elab.Command.liftTermElabM <| checkReuse q nm.natOnly
             (← `(Cleap.Bridge.PairComplete.NatOnly $(id `ctx))) none
         else
@@ -1106,7 +1141,17 @@ syntax (name := logicDeriveClaims) "#logic_derive_claims " ident (" at " ident)?
         lines := push lines l
         pure c
       else pure false
-    unless covered do
+    if covered then
+      if let (some _, some hR, some hP) := (joint?, res?, leaf?) then
+        let closer ← Elab.Command.liftTermElabM (Cleap.Meta.closerText sched)
+        lines := lines.push m!"{nm.covered}: at `{sched}` (closer: {closer}), from the schedule facts `{hR}` and `{hP}`; it gives each observation a witnessed label and a representing valuation, not a displayed model (C7 of doc/TASK-B8.md)"
+    else if joint?.isSome then
+      let parts : List MessageData :=
+        (if missing.isEmpty then [] else [m!"missing {missing}"]) ++
+          (if res?.isNone then [m!"the schedule `{sched}` has no registered resource growth (`Cleap.Bridge.ResourceProgress`)"] else []) ++
+          (if leaf?.isNone then [m!"the schedule `{sched}` has no registered progress of its solver along a leaf (`Cleap.Bridge.LeafProgress`), which the joint route (`Cleap.Bridge.Covered.of_sourceLevelA`) needs: a joint program may post atoms (`@[logic_schedule_fact]`)"] else [])
+      lines := lines.push m!"{nm.covered}: absent ({MessageData.joinSep parts "; "})"
+    else
       -- G4: name the completeness half's refusal when it is the missing piece.
       let why ← if missing.contains (q ++ `cmpF) then
           match ← tryRun (Elab.Command.liftTermElabM (discard <| runRequest .cmpF q q)) with

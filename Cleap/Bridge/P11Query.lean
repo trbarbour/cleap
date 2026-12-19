@@ -178,24 +178,23 @@ theorem qa_sourceA : SourceLevelA qa.ctx (source% qa) Faithful.enc qa.L := by
   · intro hb
     exact ⟨_, _, hb, rfl⟩
 
-attribute [logic_capability qa source] qa_sourceA
+/-! ## The claims (P11.2, P11.3): references, not registered
 
-/-! ## The claims (P11.2, P11.3) -/
+Since step B8 the joint source theorem is registered, and the claims derived from it, in the fresh
+client `Cleap.Bridge.B8Client` by `#logic_derive_claims`. The three declarations below are kept
+only as the reference that B8's H2 compares the emitted statements against; none is registered. -/
 
 /-- **G3, certification**: an instance of the universal theorem at the generated goodness and
 typing, at the pair type. -/
-@[logic_capability qa certified]
 theorem qa_certified : Certified qa.ctx qa.L := Certified.of_good_typed qa.good qa.typed
 
 /-- **Source soundness**: an instance of the universal theorem at the joint source theorem. -/
-@[logic_capability qa sound]
 theorem qa_sound : SourceSound qa.ctx (source% qa) scalarView qa.L :=
   SourceSound.of_sourceLevelA qa.good qa.typed qa_sourceA
 
 /-- **G4, coverage** at the default schedule: an instance of the universal theorem
 (`Covered.of_sourceLevelA`) at the generated evidence, the schedule's two facts and the joint
 source theorem. -/
-@[logic_capability qa covered]
 theorem qa_covered : Covered qa.ctx defaultSchedule (source% qa) scalarView qa.L :=
   Covered.of_sourceLevelA defaultSchedule defaultSchedule_resource defaultSchedule_leaf qa.R
     qa.good qa.typed qa.keyCons qa.legal qa.bbranching qa_sourceA
@@ -356,21 +355,7 @@ theorem i1_first (σ : Valuation) (v : N × N) (hH : qaLeaf.Holds qa.ctx σ)
 
 /-! ## I7: the record of the query
 
-The three directions apart; the schedule, the closer and the facts named. The joint source theorem
-and what it rests on are listed as evidence by hand: I7's "no hand evidence for the query" is not
-met before P11.6 (doc/reports/REPORT-P11.md). -/
-
-/--
-info: Cleap.Bridge.P11Query.qa: program Cleap.Bridge.P11Query.qa.L; typing context: generated (Cleap.Bridge.P11Query.qa.ctx)
-  relation proved: joint (source, certified, covered, sound)
-  classification (the reader's, of the query): joint (`Cleap.Bridge.P11Query.qa.L` may post an atom)
-  source: Cleap.Bridge.P11Query.qa_sourceA; declaration: by hand; registration: by hand (an attribute); evidence: [Cleap.Bridge.P11Query.qa_sourceA, Cleap.Bridge.instFaithfulProd, Cleap.Tests.N, Cleap.Source.Ty.nat, Cleap.Bridge.instFaithfulNNat, Cleap.Bridge.P11Query.qa.typed]; axioms: propext + Quot.sound
-  certified: Cleap.Bridge.P11Query.qa_certified; scope: every witnessed entry, at every schedule, stopping mode, list of indices and fee slice; typed certification: the conjunction with typing (`Cleap.Bridge.P11Query.qa.typed`, generated); declaration: by hand; registration: by hand (an attribute); evidence by hand: [Cleap.Bridge.P11Query.qa_certified]; generated: [Cleap.Bridge.P11Query.qa.good, Cleap.Bridge.P11Query.qa.typed]; kind: an instance of the universal theorem `Cleap.Bridge.Certified.of_good_typed` at `Cleap.Bridge.P11Query.qa.good`, `Cleap.Bridge.P11Query.qa.typed`; direct premises (one application of `Cleap.Bridge.Certified.of_good_typed`): generated 2, schedule evidence 0, by hand 0; transitive: generated 2, reusable 0, by hand for the query 0; axioms: propext + Quot.sound; typed certification axioms (with `Cleap.Bridge.P11Query.qa.typed`): propext + Quot.sound
-  covered: Cleap.Bridge.P11Query.qa_covered; specification: the reader's term `source% Cleap.Bridge.P11Query.qa` with the registered encoding; observations: every observation of the specification (a universal statement); schedule: Cleap.Bridge.defaultSchedule (closer: Linear.intervalCloser); threshold: per observation and fee slice; declaration: by hand; registration: by hand (an attribute); evidence by hand: [Cleap.Bridge.P11Query.qa_covered, Cleap.Bridge.P11Query.qa_sourceA, Cleap.Bridge.P11Query.qa_reads, Cleap.Bridge.P11Query.qaS_obs, Cleap.Bridge.P11Query.qa_answersA, Cleap.Bridge.P11Query.enc_N, Cleap.Bridge.P11Query.qa_semA, Cleap.Bridge.P11Query.qaAtom_truth, Cleap.Bridge.P11Query.nhole_semA, Cleap.Bridge.P11Query.σkj_ok, Cleap.Bridge.P11Query.decode_gn, Cleap.Bridge.P11Query.qa_ctx_data, Cleap.Bridge.P11Query.qa_L, Cleap.Bridge.instFaithfulProd, Cleap.Tests.N, Cleap.Source.Ty.nat, Cleap.Bridge.instFaithfulNNat]; generated: [Cleap.Tests.N.L.instLawfulBProbe, Cleap.Tests.N.L.instLegalProbe, Cleap.Bridge.P11Query.qa.R, Cleap.Bridge.P11Query.qa.good, Cleap.Bridge.P11Query.qa.typed, Cleap.Bridge.P11Query.qa.keyCons, Cleap.Bridge.P11Query.qa.legal, Cleap.Bridge.P11Query.qa.bbranching, Cleap.Tests.N.L.ofVal_toVal, Cleap.Tests.N.L.toVal_ofVal]; kind: an instance of the universal theorem `Cleap.Bridge.Covered.of_sourceLevelA` at `Cleap.Bridge.defaultSchedule`, `Cleap.Bridge.defaultSchedule_resource`, `Cleap.Bridge.defaultSchedule_leaf`, `Cleap.Bridge.P11Query.qa.R`, `Cleap.Bridge.P11Query.qa.good`, `Cleap.Bridge.P11Query.qa.typed`, `Cleap.Bridge.P11Query.qa.keyCons`, `Cleap.Bridge.P11Query.qa.legal`, `Cleap.Bridge.P11Query.qa.bbranching`, `Cleap.Bridge.P11Query.qa_sourceA`; direct premises (one application of `Cleap.Bridge.Covered.of_sourceLevelA`): generated 5, schedule evidence 2, by hand 4; transitive: generated 10, reusable 4, by hand for the query 12 (estimated where no `@[logic_evidence]` states it); axioms: propext + Quot.sound
-  sound: Cleap.Bridge.P11Query.qa_sound; specification: the reader's term `source% Cleap.Bridge.P11Query.qa` with the registered encoding; candidates: every candidate of every round, at every schedule and fee slice, under every valuation and instance it represents; declaration: by hand; registration: by hand (an attribute); evidence by hand: [Cleap.Bridge.P11Query.qa_sound, Cleap.Bridge.P11Query.qa_sourceA, Cleap.Bridge.P11Query.qa_reads, Cleap.Bridge.P11Query.qaS_obs, Cleap.Bridge.P11Query.qa_answersA, Cleap.Bridge.P11Query.enc_N, Cleap.Bridge.P11Query.qa_semA, Cleap.Bridge.P11Query.qaAtom_truth, Cleap.Bridge.P11Query.nhole_semA, Cleap.Bridge.P11Query.σkj_ok, Cleap.Bridge.P11Query.decode_gn, Cleap.Bridge.P11Query.qa_ctx_data, Cleap.Bridge.P11Query.qa_L, Cleap.Bridge.instFaithfulProd, Cleap.Tests.N, Cleap.Source.Ty.nat, Cleap.Bridge.instFaithfulNNat]; generated: [Cleap.Bridge.P11Query.qa.good, Cleap.Bridge.P11Query.qa.typed, Cleap.Tests.N.L.ofVal_toVal, Cleap.Tests.N.L.toVal_ofVal]; kind: an instance of the universal theorem `Cleap.Bridge.SourceSound.of_sourceLevelA` at `Cleap.Bridge.P11Query.qa.good`, `Cleap.Bridge.P11Query.qa.typed`, `Cleap.Bridge.P11Query.qa_sourceA`; direct premises (one application of `Cleap.Bridge.SourceSound.of_sourceLevelA`): generated 2, schedule evidence 0, by hand 2; transitive: generated 4, reusable 4, by hand for the query 12 (estimated where no `@[logic_evidence]` states it); axioms: propext + Quot.sound
-  certified and covered (the literal conjunction of the two, not correctness): derived (`Cleap.Bridge.certified_covered`), for every observation, not registered
-  correct: correct for the reader's relation (`source% Cleap.Bridge.P11Query.qa` with the registered encoding); schedule: Cleap.Bridge.defaultSchedule; assembled: Cleap.Bridge.Correct.of_claims Cleap.Bridge.P11Query.qa_certified Cleap.Bridge.P11Query.qa_sound Cleap.Bridge.P11Query.qa_covered; axioms: propext + Quot.sound
--/
-#guard_msgs in #logic_record qa
+Pinned in `Cleap.Bridge.B8Client`, where the joint source theorem is registered and the claims are
+derived (step B8). -/
 
 end Cleap.Bridge.P11Query

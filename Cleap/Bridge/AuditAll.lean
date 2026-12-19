@@ -68,6 +68,8 @@ import Cleap.Bridge.KxChoice
 import Cleap.Bridge.LetFuelCall
 import Cleap.Bridge.OpenPaired
 import Cleap.Bridge.P10Tests
+import Cleap.Bridge.B8Client
+import Cleap.Bridge.B8Refusals
 import Cleap.Bridge.P11Alias
 import Cleap.Bridge.P12Tests
 import Cleap.Bridge.P11Client
