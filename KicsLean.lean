@@ -100,3 +100,4 @@ import KicsLean.SplitComplete
 import KicsLean.Negation
 import KicsLean.NegProjection
 import KicsLean.Graph
+import KicsLean.Complement
