@@ -136,7 +136,7 @@ end Cleap.Bridge.PairSourceNest
 every generated declaration in this module's environment, `nestQ`'s included. Pinned here, not in
 `Axioms.lean` or `AxiomsOpen.lean`, so those pins don't move. -/
 /--
-info: audit: 193 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 192 none, 1 propext + Quot.sound; 574 generated proofs, structural, executable, profiles: 196 none, 378 propext + Quot.sound
+info: audit: 193 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 192 none, 1 propext + Quot.sound; 593 generated proofs, structural, executable, profiles: 196 none, 397 propext + Quot.sound
 -/
 #guard_msgs in
 #audit_generated
