@@ -89,7 +89,7 @@ def main (args : List String) : IO UInt32 := do
   initSearchPath (← findSysroot)
   let fixtures : NameSet := fixtureModules.foldl (fun s (m, _) => s.insert m) {}
   let separate : NameSet := separateModules.foldl (fun s (m, _) => s.insert m) {}
-  let production := (inventory.filter fun (m, c, _) => c != .fixture).map (·.1)
+  let production := (inventory.filter fun (_, c, _) => c != .fixture).map (·.1)
   let mut errs : Array String := #[]
   -- 1. Every production module is built.
   for m in production do
