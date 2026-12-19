@@ -2090,6 +2090,20 @@ Complete (S12.1 to S12.4); `doc/reports/REPORT-S12.md`. No statement, pin or aud
 | S12.3, F4, H3: the counters on the same decision | D36, L10 | `pvisitI`, `pvisitI_eq` (`KicsLean/Counters.lean`); `pvisitC`, `pvisitC_eq` (`KicsLean/BranchDelivery.lean`); `S12Tests.h3_counters` |
 | S12.4: the reference retired | D36 | `pvisitRef`, `pvisit_eq_ref` removed |
 
+## 109. Step V13 (TASK-V13.md): region tables: exact roots, a sharing identity, call summaries
+
+V13.1 to V13.5 complete; `doc/reports/REPORT-V13.md`. No statement of step V10 or V12 weakened (T6); Z5 stays. The roots are checked by a new `exactCheck` beside V12's `edgeCheck` (REPORT-V13 F6).
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| V13.1: a generated table is exact; a hand table declares its extra roots | Q25 (G2, I1, T1) | `rootsOf`, `genRoots`, `rootCheck`, `rootCheck_ok`, `exactCheck`, `exactCheck_ok`, `rootsOf_layoutOfAux`, `layoutOf_exact` (`Cleap/Bridge/Regions.lean`); `v13_extraRoot_gap`, `v13_t1`, `v13_layout_roots` (`Cleap/Bridge/V10Tests.lean`) |
+| V13.2: a sharing identity fixed before inlining; two identities never share a supply | Q25 (G3, G4, I2, T2, T3) | `Use`, `Summary`, `pairFault`, `identCheck`, `identCheck_disj`, `identCheck_shared`, `disj_paths`; walker `summaryOf` on `G.eq_def`, `callSitesOf` derived; `sharedRecSupply` in `recToRefS` (`Cleap/Meta/PairTarget.lean`); mutant `mutTwo`, `v13_t2`, `v13_t3`, `v13_addTwo_disj` |
+| V13.3: delegation against local allocation; V12's call sites derived | Q25 (G5, T4) | `Callee`, `UseKind`, `Summary.callSites`, `conform`; `v13_t4` |
+| V13.4: the summary proved from the model for one recursive call | Q25, D38 (G6, I3) | `Mentions`, `StepLocal`, `recLS_summary`, `recLS_covers`, `Covers`; `stC_local`, `addC_summary` |
+| V13.5: a higher-order callee's summary supplied and checked at instantiation; an unknown callee refused by name | Q25 (G7, I4, T5) | `SumEnv`, `instUse`, `instantiate`, `instantiate_identCheck`, `flatTable`, `instantiate_exact`; `hoLevel`, `v13_t5`, `namedSum`, `v13_i4` |
+| The sort a site needs: a named goal per instance | Q25, L8 (G8) | `Fits`, `SortGoal`; `allocHaz_sortGoal` |
+| Axioms | L13 | Pins in `V10Tests.lean`: at most `[propext, Quot.sound]` |
+
 ## 110. Step P13 (TASK-P13.md): key consistency by its sufficient condition; a shared guard
 
 Report: `doc/reports/REPORT-P13.md`. Fable's ruling 1 (no escalation): a guarded value passed into a call is recorded and pinned, not fixed here.
@@ -2154,3 +2168,30 @@ Follows `doc/REVIEW-B8-V11-G2-NEG3-P13-S12-E7-V13.md`. Design text only; seven b
 | One decision for both visits and both counters | D36 | REPORT-S12 |
 | Keys for a guarded value passed into a call, by a rule at the binding | Q24, L19 | REPORT-P13 F1; `doc/TASK-P14.md` |
 | An instantiated summary is checked as a table; a callee at its delegated root is a use on that owner | Q25 | Run on `3064c76`: instantiation, identity and root checks pass, `check` fails; `doc/TASK-V15.md` |
+
+## 116. Step V14 (TASK-V14.md): the joint reader for atoms of several terms; the independent-pair mutant; a first page
+
+Follows `doc/TASK-V14.md`; report `doc/reports/REPORT-V14.md`.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| The independent-pair mutant, unsound against the diagonal query from a computed round | R1, D1 | `V14Tests.ip_candidate`, `ip_unsound`, `t3_obs_diag` |
+| The reader for an operand list, by induction, at one valuation; V11's single-term pair derived | R2, D2 | `PairEnvAtom.atom_reader`, `letProj_iff`, `linVal_eq_sumRead`, `GSAs`, `GCAs`, `GSA`, `GCA` |
+| Generated joint source theorems and claims for a repeated field, two fields, opposite and zero coefficients | D3, T2 | `V14Tests` (`r2` to `r5`) |
+| The source demand kept: by construction in the lift and the reader, by a check in the emitter; the mutant option refused | R3, T3 | `r4_L`, `r5_L`; `postedTerms`; `logic.pairSource.mutantDropCancelled` pins |
+| Field decoding through the owner's laws; a field type without them refused by name | R4, T4 | `AtomField`, `pair_rootF`, `requireAtomField` |
+| `HoleScalar` says what it is | R5 | `PairEnvKit.lean` doc comment |
+| The first page: query, commands, statements; library imports only; in the audit | R6 | `Cleap/Bridge/FirstPage.lean`; inventory; `AuditAll` |
+| Still refused, pinned | R7 | `V14Tests` (`k1`, `k2`, `k3`), `V11Tests` (`m6` to `m8`) |
+
+## 118. Step P14 (TASK-P14.md): keys for a guarded value passed into a call
+
+Report: `doc/reports/REPORT-P14.md`. No statement of P12 or P13 changed; nothing renamed.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| P14.1: sharing at a binding: producer once in its region, frame extended, consumer in its new region (Y1, Y2) | Q24, L19 (F2) | `KeyS.share`, `KeyS.bind_ext`, `KeyS.frame_mono` (`KicsLean/KeyShape.lean`); `f2_share` (`Cleap/Bridge/P12Tests.lean`) |
+| P14.1: the walk names origins from the term and applies the rule where the plain walk fails; Y3 in its doc comment (Y4) | Q24, L19 | `origins`, `shareGoal`, `cleap_keys_shared` (`Cleap/Meta/Keys.lean`) |
+| P14.2: a guarded value passed into a call has generated keys, scalar and pair | Q24, L19 (F1, T1) | `l3c.keyCons`, `l3b.keyCons`; the P13 pin flipped |
+| P14.3: controls: a parameter read twice, two independent producers, a raw conflict refused, left field first | L19 (T2-T5) | `p14t2`, `p14t2b`, `p14t3`, `p14t3f`, `p14t3_sites`, `t4_not_keyCons` and the refusal, the `l3b` probe guard |
+| The lifter invariant stays open; programs still without keys listed | L19 (K4, Y5) | REPORT-P14 F3, F4 |

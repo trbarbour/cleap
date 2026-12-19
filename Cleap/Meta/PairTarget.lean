@@ -453,6 +453,127 @@ partial def recCallSupplies (G : Name) (e : Expr) (acc : Array Expr) : Array Exp
   | .mdata _ b | .proj _ _ b => recCallSupplies G b acc
   | _ => acc
 
+/-- Whether a binding of type `t` and value `v` is substituted by `zetaSupplies`: its type is
+`Supply` or its unfolding `List Nat`, its value is a `site` application, or its value is a
+variable (an alias, whose substitution duplicates nothing). -/
+def isSupplyAlias (t v : Expr) : Bool :=
+  t.isConstOf ``KicsLean.Supply || t == mkApp (mkConst ``List [0]) (mkConst ``Nat) ||
+    v.isAppOf ``Cleap.Supply.site || v.isFVar
+
+/-- Substitutes each `let`/`have`-bound supply (`isSupplyAlias`: a binding of type `Supply` or
+`List Nat`, whose value is a `site` application, or a variable alias) into its body, keeping every
+other binding: a supply alias must not hide that two calls receive one supply, and substituting a
+supply duplicates no call. -/
+partial def zetaSupplies : Expr → Expr
+  | .letE n t v b nd =>
+    let v := zetaSupplies v
+    if isSupplyAlias t v then zetaSupplies (b.instantiate1 v)
+    else .letE n (zetaSupplies t) v (zetaSupplies b) nd
+  | .app (.lam n t b bi) v =>
+    let v := zetaSupplies v
+    if isSupplyAlias t v then zetaSupplies (b.instantiate1 v)
+    else .app (.lam n (zetaSupplies t) (zetaSupplies b) bi) v
+  | .app f a => .app (zetaSupplies f) (zetaSupplies a)
+  | .lam n t b bi => .lam n (zetaSupplies t) (zetaSupplies b) bi
+  | .forallE n t b bi => .forallE n (zetaSupplies t) (zetaSupplies b) bi
+  | .mdata d e => .mdata d (zetaSupplies e)
+  | .proj s i e => .proj s i (zetaSupplies e)
+  | e => e
+
+/-- Whether a callee calls a function argument at most once per path: a binary choice, a
+`NonDet.choice`, a matcher (one arm), or a lifted type's registered narrowing. -/
+def modelledConsumer (head : Expr) : MetaM Bool := do
+  let .const n _ := head | return false
+  if n == ``Cleap.choice2 || n == ``KicsLean.NonDet.choice then return true
+  if ← isMatcher n then return true
+  match Cleap.Meta.findIn Cleap.Meta.liftedTypeExt (← getEnv) n.getPrefix.getPrefix with
+  | some info => return info.narrow == n
+  | none => return false
+
+/-- **Positions of the recursive calls (allowlist, step V13 G3).** `some` reason when a recursive
+call of `G` occurs where one occurrence in `G.eq_def` may stand for several calls after inlining.
+A call may occur (1) in a data position (an argument whose type, normalised, is not a function, and
+not a call missing arguments), (2) inside a function handed to a modelled consumer (`modelledConsumer`: at most one
+call of it per path), or (3) as the whole value of a `let`/`have` or beta-redex binding (a bound
+*result*, shared). Anything else (a bound or passed closure, a call missing arguments, a compound
+bound value containing a call) is refused. -/
+partial def recCallFault (G : Name) (arity : Nat) (e : Expr) : MetaM (Option MessageData) :=
+  go e
+where
+  hasG (v : Expr) : Bool := (v.find? (·.isConstOf G)).isSome
+  oneCall (v : Expr) : Bool :=
+    v.isAppOf G && v.getAppNumArgs == arity && v.getAppArgs.all (!hasG ·)
+  boundBad (v : Expr) : Option MessageData :=
+    if hasG v && !oneCall v then
+      some m!"a binding whose value contains a recursive call without being one call's result"
+    else none
+  go (e : Expr) : MetaM (Option MessageData) := do
+    match e with
+    | .letE n t v b _ =>
+      if let some m := boundBad v then return some m
+      if let some m ← go t then return some m
+      if let some m ← go v then return some m
+      withLetDecl n t v fun x => go (b.instantiate1 x)
+    | .app .. =>
+      let head := e.getAppFn
+      let args := e.getAppArgs
+      if let .lam .. := head then
+        if let some v := args[0]? then
+          if let some m := boundBad v then return some m
+      if head.isConstOf G && args.size < arity then
+        return some m!"a recursive call missing arguments (a function value)"
+      -- by type, not syntax: any function-valued argument containing a call (a lambda, or an
+      -- application returning a closure) is a closure its callee may invoke more than once
+      for a in args do
+        if hasG a && (← whnf (← inferType a)).isForall then
+          unless a.consumeMData.isLambda && (← modelledConsumer head) do
+            return some m!"a function containing a recursive call handed to `{head}`, whose calls \
+              of it are not modelled"
+      if let some m ← go head then return some m
+      for a in args do
+        if let some m ← go a then return some m
+      return none
+    | .lam n t b bi | .forallE n t b bi =>
+      if let some m ← go t then return some m
+      withLocalDecl n bi t fun x => go (b.instantiate1 x)
+    | .mdata _ x | .proj _ _ x => go x
+    | _ => return none
+
+/-- **Step V13 G3: identity before inlining.** The supply of the first two recursive calls `G … (site
+j s) …` that are two occurrences in `G`'s unfolding equation `G.eq_def`, the body before the
+equation lemmas inline a `let`/`have`: there a call bound once is one occurrence however often its
+result is read, and two occurrences are two independent calls (two identities). `none` when no two
+identities share a supply; else the shared supply, printed. Supply aliases are substituted first
+(`zetaSupplies`). Calls at the level's own supply (the `choice` and `guard` arms) are the same
+invocation and are not counted. A call whose digit or base is bound inside the body (a digit
+alias such as `let j := 0`) is refused: the comparison needs every site's position as a literal.
+So is a recursive call outside the positions `recCallFault` allows (a data position, a function
+handed to a modelled consumer, or the whole value of a binding). -/
+def sharedRecSupply (G : Name) : MetaM (Option MessageData) := do
+  let some eqDef ← getUnfoldEqnFor? G (nonRec := true) | refuse m!"`{G}` has no unfolding equation"
+  forallTelescopeReducing (← inferType (mkConst eqDef)) fun _ b => do
+    let some (_, _, r) := b.eq? | refuse m!"`{eqDef}` is not an equation"
+    let arity := (← getConstInfo G).type.getForallBinderNames.length
+    if let some why ← recCallFault G arity (zetaSupplies r) then
+      refuse m!"`{G}` has {why}: inlining may copy it, so one occurrence in `{G}.eq_def` would \
+        stand for several calls; refused (step V13 G3)"
+    let sups := (recCallSupplies G (zetaSupplies r) #[]).filter (·.isAppOfArity ``Cleap.Supply.site 2)
+    let mut seen : Array (Nat × Expr) := #[]
+    for e in sups do
+      let j := e.appFn!.appArg!
+      let base := e.appArg!
+      -- a digit or base supply bound inside the body (`let j := 0; … site j s`) would be inlined by
+      -- the equation lemmas: its position is not determined here, so the call is refused
+      let d? ← if j.hasLooseBVars || base.hasLooseBVars then pure none
+        else do pure (← whnf j).rawNatLit?
+      let some d := d? | refuse m!"`{G}` makes a recursive call at a supply whose digit or base is \
+        not a literal site of the level's supply in `{G}.eq_def`: its identity cannot be determined \
+        before inlining, so the call is refused (step V13 G3)"
+      if seen.contains (d, base) then
+        return some m!"site {d} s"
+      seen := seen.push (d, base)
+    return none
+
 /-- **`f.toRef_recS`, step V10.1 (H1, L1)**: the equation between the generated lift of a
 recursion **with a supply** and the model, `(f.L n s … x …).toRef = recLS z' st' n s x.toRef` for
 every fuel, supply and argument, by `PairRecGen.IsRecLS.toRef` with every field of `IsRecLS` and
@@ -466,7 +587,10 @@ at `site 0 s`: the layout `recLS` models (the step at `s` draws from `site 1 s`,
 `site 0 s`). Occurrences of the call with one supply are one call (the equation lemma inlines
 `addTwo`'s `let r := …`). A step with calls at two or more supplies (`addD`: `site 0 s` and
 `site 1 s`, its choice at `site 2 s`) is refused with a message naming the restriction, until
-that layout is modelled (`V10Tests` M6, T4). The emitter does not call
+that layout is modelled (`V10Tests` M6, T4). **Identity (step V13 G3):** removing duplicates by
+supply is only sound for occurrences of one call; two occurrences in `G.eq_def` (before inlining)
+at one supply are two independent calls given one supply, and are refused (`sharedRecSupply`,
+`V10Tests` T2). The emitter does not call
 this: `recToRef` still refuses an allocating recursion (the step after V10). -/
 def recToRefS (L : Name) : MetaM Name := do
   let f := L.getPrefix
@@ -521,6 +645,12 @@ def recToRefS (L : Name) : MetaM Name := do
       refuse m!"`{G}`'s step makes recursive calls at {sups.size} supplies: \
         `IsRecLS` is generated for one syntactic recursive call (step V12 Z5); a step with two or \
         more calls is refused until its layout is modelled"
+    -- G3 (step V13): two occurrences before inlining are two identities; they may not share a
+    -- supply, though the inlined equation reads the same after duplicates are removed.
+    if let some sup ← sharedRecSupply G then
+      refuse m!"`{G}` makes two independent recursive calls at one supply `{sup}` (two \
+        occurrences in `{G}.eq_def`, before inlining): a shared call is bound once, independent \
+        calls need their own supplies (step V13 G3)"
     let s0 ← mkAppM ``Cleap.Supply.site #[toExpr (0 : Nat), xs[2]!]
     let rec_ := mkAppN Gc #[xs[0]!, xs[1]!, s0, xs[3]!, xs[4]!]
     let r' ← kabstract r rec_
