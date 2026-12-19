@@ -2184,6 +2184,21 @@ Follows `doc/TASK-V14.md`; report `doc/reports/REPORT-V14.md`.
 | The first page: query, commands, statements; library imports only; in the audit | R6 | `Cleap/Bridge/FirstPage.lean`; inventory; `AuditAll` |
 | Still refused, pinned | R7 | `V14Tests` (`k1`, `k2`, `k3`), `V11Tests` (`m6` to `m8`) |
 
+## 117. Step V15 (TASK-V15.md): an instantiated summary is checked as a table; a callee at its delegated root
+
+V15.1 to V15.5 complete; `doc/reports/REPORT-V15.md`. No statement of step V12 or V13 weakened (T5). A callee allocating at the root it receives is a use of that root by its owner; `Entry` is unchanged (REPORT-V15 F3).
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| V15.1: the counterexample; every consumer of a table runs `check` | Q25 (W1, T1) | `exactCheck` (now runs `check`), `exactCheck_check` (`Cleap/Bridge/Regions.lean`); `hoRoot`, `v15_counterexample`, `v15DupOwner` (`Cleap/Bridge/V10Tests.lean`) |
+| V15.1: the shape named | Q25 (W2) | `descentFault`; its message pinned on `hoRoot` |
+| V15.2: one owner per region; a successful instantiation gives a table that passes `check` | Q25 (W3, W4, E1, T1) | `anchor`, `owns`, `pOwner`, `ownTable`, `rootUses`, `ownTable_check`, `instTableOf`, `instantiate_check`, `instantiate_table`, `instTable`, `instTable_ok`; `v15_t1`, `v15_e1_hoRoot`, `deepRoot` |
+| V15.3: repeated identical uses merged | Q25 (W5, T2) | `canon`, `nodup_canon`, `allOK_canon`; `twiceListed`, `v15_t2` |
+| V15.4: a summary tied to its closure; `resolved` only from a validated instantiation | Q25 (W6, E2, T3) | `Valid`, `VSum`, `Closure`, `Bindings`, `instantiateV`, `instantiateV_ok`, `instantiateV_valid`, `unique_binding`, `instantiateV_sound`; `kClosure`, `bGood`, `forged`, `v15_t3`, `v15_e2_hoLevel`, `v15_valid` |
+| V15.5: production check and walker agree on function-valued arguments | Q25 (T4) | `recCallFault` (`Cleap/Meta/PairTarget.lean`, by type since PR 207); `mutHelper`, `mutWrap`, `mutConst` refused by `#logic_rec_supply` and `summaryOf`; REPORT-V15 F6 |
+| One level of composition without unfolding the callee | Q25, D38 (W7, E3) | `callC`, `covers_suffix`, `callC_summary` (from `addC_summary`) |
+| Axioms | L13 | Pins in `V10Tests.lean`: at most `[propext, Quot.sound]` |
+
 ## 118. Step P14 (TASK-P14.md): keys for a guarded value passed into a call
 
 Report: `doc/reports/REPORT-P14.md`. No statement of P12 or P13 changed; nothing renamed.
