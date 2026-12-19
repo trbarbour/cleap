@@ -117,7 +117,7 @@ abbrev R7 := PResult Cleap.Tests.N.L
 theorem v_root (s : List Atom → Verdict) (c : Nat) (r : R7) :
     pvisit k7.ctx s 5 t7 (Branch.root, c) r =
       ([(plainB, c - c / 2), (b2, c / 2)], { r with nodes := r.nodes + 1 }) := by
-  simp only [pvisit, p_root, kids_root, List.length_cons, List.length_nil, Nat.zero_add,
+  simp only [pvisit_eq, p_root, kids_root, List.length_cons, List.length_nil, Nat.zero_add,
     Nat.reduceAdd, split_two, prune, fee, refute, precord]
   rfl
 
@@ -125,21 +125,21 @@ theorem v_plain (s : List Atom → Verdict) (x : Nat) (r : R7) {a : Cleap.Tests.
     (ha : BranchProbe.bprobe plainB t7 = .value a) :
     pvisit k7.ctx s 5 t7 (plainB, x) r =
       ([], { r with answers := (⟨a, plainB⟩, x) :: r.answers, nodes := r.nodes + 1 }) := by
-  simp only [pvisit, ha, bchildren, precord, refusalOf, prune]
+  simp only [pvisit_eq, ha, bchildren, precord, refusalOf, prune]
   rfl
 
 theorem v_b3 (s : List Atom → Verdict) (x : Nat) (r : R7) {a : Cleap.Tests.N.L}
     (ha : BranchProbe.bprobe b3 t7 = .value a) :
     pvisit k7.ctx s 5 t7 (b3, x) r =
       ([], { r with answers := (⟨a, b3⟩, x) :: r.answers, nodes := r.nodes + 1 }) := by
-  simp only [pvisit, ha, bchildren, precord, refusalOf, prune]
+  simp only [pvisit_eq, ha, bchildren, precord, refusalOf, prune]
   rfl
 
 theorem v_b2 (s : List Atom → Verdict) (x : Nat) (hx : 0 < x) (r : R7) :
     pvisit k7.ctx s 5 t7 (b2, x) r =
       (if refute k7.ctx s (min 5 x) b3 then [] else [(b3, x - min 5 x)],
         { r with nodes := r.nodes + 1, spent := r.spent + min 5 x, calls := r.calls + 1 }) := by
-  simp only [pvisit, p_b2, kids_b2, List.length_cons, List.length_nil, Nat.zero_add, split_one,
+  simp only [pvisit_eq, p_b2, kids_b2, List.length_cons, List.length_nil, Nat.zero_add, split_one,
     prune, precord, refusal_b2]
   have hf : fee 5 b3 x = min 5 x := rfl
   have h0 : ¬ (min 5 x = 0) := by omega
