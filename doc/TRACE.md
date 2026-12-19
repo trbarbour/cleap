@@ -1613,6 +1613,23 @@ Confirmed by reading: `erase_good` and `realize_good` are stated at the empty sc
 | D32 reading a statement | Positions kept in one place (step P6) | A change of binders still shifts them | **Revise:** a checked decoder by name |
 | D36 the witnessed leaf | A pair's witness and the store's model are combined | The search already builds one valuation for any typed value | **Retain** the certificate; record the one valuation and its quantifiers |
 
+## 82. Step P8 (TASK-P8.md): a constrained pair through the running search
+
+Complete (P8.1 to P8.6); `doc/reports/REPORT-P8.md`. `(x, x)` under `x ≥ 1` runs through the witness stream and is certified, source-sound and covered at the default schedule, each from the general theorems at the product type. One pinned test changed (I5: a pair-valued query is now certified, `ClaimsTypingTests` W4).
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| P8.1: `erase_good` and `realize_good` at every scope; the closed laws as corollaries (G1, M1) | Q24, L14 | `BranchTerm` (`KicsLean/Branch.lean`), `BranchTerm.erase_good_nil`, `BranchTerm.realize_good_nil`; transport `Transport.branchTerm` (`KicsLean/BranchTransport.lean`); I1 `i1_erase`, I2 `i2_not_closed` (`Cleap/Bridge/PairRunP8.lean`) |
+| P8.1: a hole has no atom guard, a law of `BranchTerm` (beyond the brief; Fable's ruling, REPORT-P8 F2) | Q24, D36 | `BranchTerm.noAtom_hole`; instances for `N.L`, `Bool.L`, by transport |
+| P8.2: the product's branch probe (left then right), erasure, realisation, joint meaning, and every law of `BranchTerm` (G2, M2, M4) | D42, D36, Q24 | `bprobe`, `bseq2`, `erase`, `realize`, `semA`, `instBranchTerm` (`Cleap/Std/ProdBranch.lean`, exported by `Cleap.Std.Prod`) |
+| P8.2: `LawfulAlts` for pairs from step P3's bound (M3); `LawfulBProbe` for pairs (the run theorems' premise) | L19, Q20 | `instLawfulAlts`, `instLawfulBProbe` (`ProdBranch.lean`) |
+| P8.2: the owner's modules include the branch module; instances seen with the public module (I6) | D42 | `liftOwners` (`Cleap/Meta/Connect.lean`), `scripts/check-owner-imports.sh`; `Cleap/Bridge/ProdOwnerOnly.lean` |
+| P8.3: the scope test: a child-field hole beside a guarded field below a choice; good after erasure and realisation; certified; its run (G3) | Q24, D41 | `scopeT`, `scope_erase_good`, `scope_realize_good`, `scope_certified`, `scope_round`, `scope_answers` |
+| P8.4: `constrainedPair` certified (G4); a witnessed round; one valuation at every witnessed entry with both fields `k ≥ 1` (G5, M5); the raw vector (I3); a model `x = 3` (I4) | D41, D36, L17 | `cp_certified`, `cp_round1`, `cp_witnessed_model`, `i3_raw`, `i4_three` (`joint_of_leaf`) |
+| P8.5: through the alias, atom on either side (G6); against a contradiction (G7) | Q27, D37, D41 | `unify_semA`, `unify_witnessed`, `unify_same`, `unifyX_round2`, `unifyY_round2`; `contra_semA`, `contra_no_witness`, `contra_round2` |
+| P8.6: source soundness, coverage and correctness of `constrainedPair` against `(n, n)`, `n ≥ 1`, through the registered pair encoding (G8, M6, M7) | D41, D32, L15 | `cpS_obs`, `cp_sourceSound`, `cp_covered`, `cp_correct` (`Cleap/Bridge/PairRunP8Source.lean`) |
+| Axioms | L13 | `propext` and `Quot.sound` at most, pinned in `ProdBranch.lean` and `PairRunP8Source.lean` |
+
 ## 83. Step P9 (TASK-P9.md): the source rule for a pair with shared and private bindings, by hand
 
 Complete (P9.1 to P9.5); `doc/reports/REPORT-P9.md`. New modules only; no statement of step P7 changed. The rule fixes one realisation of the shared bindings, lets each field extend it, merges the extensions by roots, and hides the bindings after pairing.
