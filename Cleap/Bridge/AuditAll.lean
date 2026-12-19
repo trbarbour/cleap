@@ -121,7 +121,7 @@ generated code re-pins it, on a base that has every other such change (REPORT-E4
 -/
 
 /--
-info: audit: 1936 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 1935 none, 1 propext + Quot.sound; 6244 generated proofs, structural, executable, profiles: 2126 none, 4118 propext + Quot.sound
+info: audit: 1939 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 1938 none, 1 propext + Quot.sound; 6451 generated proofs, structural, executable, profiles: 2240 none, 4211 propext + Quot.sound
 -/
 #guard_msgs in
 -- The budget (H8): one job, at most 5 minutes of CI time. The heartbeat limit enforces it

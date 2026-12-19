@@ -21,7 +21,7 @@
 | G4 (P10.5) | Done. `g4T`: a choice on `bI` above a pair whose two alternatives post `ge1 x` and `ge2 x` under the one key `gA`. `g4_posts`: at a valuation, the posts are the selected alternative's atom only; `g4_keyCons` at every valuation | `P10Tests.lean` |
 | G5 | Done, pinned. `unionPosts` (the union over both alternatives, a definition beside): `g5_clash` names the two payloads under `gA` and refutes key consistency | `P10Tests.lean` |
 | I4 | Step P8's tests unchanged. Changed pins, each listed in F6 | build |
-| I5 | Done. The new instances are in the owner's modules (`ProdDemand`, `ProdGen` added to CO1's owner set and the inventory as generator modules; `DemandScoped` as runtime). `pairG3`'s claims pass the owner check of the selected instances. `AuditAll` imports `P10Tests`; its pin is re-taken (F6) | `check-owner-imports.sh`, inventory, `AuditAll.lean` |
+| I5 | Done. The new instances are in the owner's modules (`ProdDemand`, `ProdGen` added to the product's `liftOwners` entry, CO1's owner set and the inventory as generator modules; `DemandScoped` as runtime). `pairG3`'s claims pass the owner check of the selected instances. `AuditAll` imports `P10Tests`; its pin is re-taken (F6) | `check-owner-imports.sh`, inventory, `AuditAll.lean` |
 | Checks | `lake build --wfail`, `lake test`, `lake exe inventory`, `lake exe coverage`, `check-forbidden`, `check-classical`, `check-compat`, `check-source-deps`, `check-owner-imports`, `test-checks` | CI |
 
 ## 2. Design findings
@@ -37,8 +37,9 @@
 **F5. A query without a supply still has no `good` capability.** `hPairRes` takes fuel only. As for a scalar query without a supply (`hOff`), no `good` capability is emitted; the walk lemma `hPairRes.L.good` is. I2 composes it with `good_of_sw` in the test (three lines, no case analysis). Generating `good` for fuel-only queries is a scalar question too, left as a proposal.
 
 **F6. Changed pins (I4).** Every change comes from the new generated evidence for pair-valued declarations (walk lemmas for pair results now emitted wherever the owner's facts are imported) and from the new runtime module:
-- Audit summaries, generated proofs only (declarations unchanged): `Cleap/Tests/SumTo.lean` 468 → 506, `Cleap/Tests/SortedAnswers.lean` 612 → 658, `Cleap/Bridge/AxiomsOpen.lean` 529 → 567, `Cleap/Bridge/PairSourceNest.lean` 531 → 569, `Cleap/Bridge/PairSourceGen.lean` 641 → 661, `Cleap/Bridge/AtomPairedGen.lean` 793 → 837, and the global `Cleap/Bridge/AuditAll.lean` (with `P10Tests` added to its imports).
-- `Cleap/Bridge/PairRouteClient.lean`: the route closure's module count 133 → 134 and its list gain `KicsLean.DemandScoped` (imported by `Connect`).
+- Audit summaries, generated proofs only (declarations unchanged): `Cleap/Tests/SumTo.lean` 468 → 506, `Cleap/Tests/SortedAnswers.lean` 612 → 658, `Cleap/Bridge/AxiomsOpen.lean` 529 → 567, `Cleap/Bridge/PairSourceNest.lean` 531 → 569, `Cleap/Bridge/PairSourceGen.lean` 641 → 661, `Cleap/Bridge/AtomPairedGen.lean` 793 → 837, and the global `Cleap/Bridge/AuditAll.lean` (with `P10Tests` added to its imports; on the base with V9 and V10 merged, 6244 → 6451 proofs and 1936 → 1939 declarations, the three new declarations being `P10Tests`'s lifted `pairG3`). `lake exe coverage`: every generated name visited.
+- `Cleap/Bridge/E4Boundary.lean` (C8, the walk before and after E4): visited counts grow with the new names (old 10272 → 10632, new 13241 → 13606); still no well-founded recursion.
+- `Cleap/Bridge/PairRouteClient.lean`: the route closure's module count (135 → 136 on the merged base) and its list gain `KicsLean.DemandScoped` (imported by `Connect`).
 - `Cleap/Bridge/PairTypingTests.lean`: `pairOut` (a free pair as result) was refused the bound and the order; it is now `bounded: pairOut.alts` and monotone.
 - `Cleap/Bridge/ClaimsTypingTests.lean`: `hPairRes_good` (I2).
 No scalar record other than these audit counts changed.
