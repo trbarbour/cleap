@@ -87,8 +87,11 @@ theorem scopedInB_sound (D : DecisionMap) : ∀ i, D.scopedInB i = true → D.Sc
   | .prog _, _ => trivial
   | .arg t p, h => by
     simp only [scopedInB, Bool.and_eq_true, List.any_eq_true, beq_iff_eq] at h
-    obtain ⟨hp, ⟨q, d⟩, hm, rfl, hd⟩ := h
-    refine ⟨scopedInB_sound D q hp, ?_⟩
+    -- The recursive call is on the pattern variable `p`, before `obtain` substitutes it away, so
+    -- the recursion stays structural (step E4, REPORT-E4: it was compiled by well-founded recursion).
+    have ih := scopedInB_sound D p h.1
+    obtain ⟨_, ⟨q, d⟩, hm, rfl, hd⟩ := h
+    refine ⟨ih, ?_⟩
     cases d with
     | ctor k a => exact ⟨k, a, hm, by simpa using hd⟩
     | alias _ => cases hd

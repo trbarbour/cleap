@@ -97,16 +97,23 @@ theorem encNat_injective : ∀ {m n : Nat}, encNat m = encNat n → m = n
   | 0, _ + 1, h => nomatch h
   | _ + 1, 0, h => nomatch h
 
-theorem num_encNat : ∀ {u : Val .nat} {n : Nat}, u.num? = some n → u = encNat n
-  | .bot, _, h => nomatch h
-  | .nzero, n, h => by cases h; rfl
-  | .succ u, n, h => by
-    simp only [Val.num?] at h
-    cases hu : u.num? with
-    | none => rw [hu] at h; cases h
-    | some m =>
-      rw [hu] at h; cases h
-      rw [num_encNat hu]; rfl
+theorem num_encNat : ∀ {u : Val .nat} {n : Nat}, u.num? = some n → u = encNat n := by
+  -- By induction on the number (step E4, REPORT-E4): recursion on `Val .nat` compiles through
+  -- well-founded recursion, which the structural check of generated proofs rejects.
+  intro u n h
+  induction n generalizing u with
+  | zero => cases u with
+    | bot => cases h
+    | nzero => rfl
+    | succ v => simp only [Val.num?] at h; cases hv : v.num? <;> rw [hv] at h <;> cases h
+  | succ m ih => cases u with
+    | bot => cases h
+    | nzero => cases h
+    | succ v =>
+      simp only [Val.num?] at h
+      cases hv : v.num? with
+      | none => rw [hv] at h; cases h
+      | some b => rw [hv] at h; cases h; rw [ih hv]; rfl
 
 theorem encNat_num : ∀ n, (encNat n).num? = some n
   | 0 => rfl

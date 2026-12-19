@@ -148,10 +148,12 @@ theorem succ_iff {v : Val .nat} : Total (.succ v) ↔ Total v :=
 end Total
 
 /-- No number is its own successor, approximately or not (used for the occurs check, U5). -/
-theorem Val.succ_ne_self : (v : Val .nat) → Val.succ v ≠ v
-  | .bot => nofun
-  | .nzero => nofun
-  | .succ v => fun h => Val.succ_ne_self v (Val.succ.inj h)
+theorem Val.succ_ne_self : (v : Val .nat) → Val.succ v ≠ v :=
+  -- By the size of the value (step E4, REPORT-E4): recursion on `Val .nat` compiles through
+  -- well-founded recursion, which the structural check of generated proofs rejects.
+  fun v h => by
+    have := congrArg sizeOf h; simp only [Val.succ.sizeOf_spec] at this
+    exact Nat.succ_ne_self _ ((Nat.add_comm _ _).trans this)
 
 /-- The numeral `n` as a total source value. -/
 def Val.ofNat : Nat → Val .nat
