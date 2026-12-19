@@ -51,3 +51,4 @@ import Cleap.Tests.Counters
 import Cleap.Tests.ProdP4
 import Cleap.Tests.ProdP5
 import Cleap.Tests.Negation
+import Cleap.Tests.NegProjection
