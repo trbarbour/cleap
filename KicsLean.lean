@@ -99,3 +99,4 @@ import KicsLean.S9Matrix
 import KicsLean.SplitComplete
 import KicsLean.Negation
 import KicsLean.NegProjection
+import KicsLean.Graph
