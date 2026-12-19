@@ -69,13 +69,32 @@ info: [C9 E8.L, row `fixture`: the specialisation `Cleap.Bridge.E8Spec.special` 
 #guard_msgs in
 run_meta logInfo m!"{← c9 { complete with agreement := none }}"
 
--- A test "under the combined imports" in the client's own module doesn't import the client's
--- module; a minimal client in this module imports more than the providers.
+-- A minimal client in this module imports more than the providers, and the combined test then sits
+-- in the client's own module.
 /--
-info: [C9 E8.L, row `fixture`: the specialisation `Cleap.Bridge.E8Spec.special` of `Cleap.Bridge.E8Spec.general`: its minimal client's module `Cleap.Bridge.E8SpecTests` imports more of the project than the providers' modules: [Audit.Contract, Cleap.Bridge.E8SpecClient]]
+info: [C9 E8.L, row `fixture`: the specialisation `Cleap.Bridge.E8Spec.special` of `Cleap.Bridge.E8Spec.general`: its minimal client's module `Cleap.Bridge.E8SpecTests` imports more of the project than the providers' modules: [Audit.Contract, Cleap.Bridge.E8SpecClient],
+ C9 E8.L, row `fixture`: the specialisation `Cleap.Bridge.E8Spec.special` of `Cleap.Bridge.E8Spec.general`: its test under the combined imports is in the minimal client's own module `Cleap.Bridge.E8SpecTests`; it needs a module that imports it]
 -/
 #guard_msgs in
 run_meta logInfo m!"{← c9 { complete with client := some (n "combined") }}"
+
+-- The combined test in the minimal client's own module tests nothing under the combined imports.
+/--
+info: [C9 E8.L, row `fixture`: the specialisation `Cleap.Bridge.E8Spec.special` of `Cleap.Bridge.E8Spec.general`: its test under the combined imports is in the minimal client's own module `Cleap.Bridge.E8SpecClient`; it needs a module that imports it]
+-/
+#guard_msgs in
+run_meta logInfo m!"{← c9 { complete with combined := some (n "clientRight") }}"
+
+-- An agreement that is no evidence (unrelated to the providers) fails; a preservation theorem passes.
+/--
+info: [C9 E8.L, row `fixture`: the specialisation `Cleap.Bridge.E8Spec.special` of `Cleap.Bridge.E8Spec.general`: its agreement `True.intro` is neither an explicit choice (a definition whose value uses `Cleap.Bridge.E8Spec.special`) nor a preservation theorem (whose statement names both `Cleap.Bridge.E8Spec.general` and `Cleap.Bridge.E8Spec.special`)]
+-/
+#guard_msgs in
+run_meta logInfo m!"{← c9 { complete with agreement := some `True.intro }}"
+
+/-- info: [] -/
+#guard_msgs in
+run_meta logInfo m!"{← c9 { complete with agreement := some (n "special_op_ge") }}"
 
 -- Two providers that agree on every data field need no agreement.
 /-- info: [] -/

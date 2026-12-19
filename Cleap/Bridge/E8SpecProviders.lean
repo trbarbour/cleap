@@ -22,6 +22,9 @@ instance special : E8C (List Nat) := ⟨1⟩
 /-- The explicit choice at the use: which provider a client means, stated. -/
 def chooseSpecial : E8C (List Nat) := special
 
+/-- A preservation statement about both providers: the special `op` is above the general one. -/
+theorem special_op_ge : (general (α := Nat)).op ≤ special.op := by decide
+
 /-- A class whose two providers agree on every data field. -/
 class E8D (α : Type) where
   op : Nat

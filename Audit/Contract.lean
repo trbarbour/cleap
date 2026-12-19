@@ -261,8 +261,9 @@ def differingFields (cls general special : Name) : MetaM (Option (List Name)) :=
 
 /-- **C9 against the environment**: each client exists and selects the intended provider; the
 minimal client's module imports nothing of the project but the providers' modules; the combined test's
-module imports the client's; where the providers' data fields differ at the special head, the
-agreement is named and declared. `cls` is the specialisation's class. -/
+test is in a module of its own that imports the client's; where the providers' data fields differ at
+the special head, the agreement is named, and it is an explicit choice (a definition whose value uses
+the special provider) or a preservation theorem (whose statement names both providers). `cls` is the specialisation's class. -/
 def specialisationEvidence (lift : Name) (capability : String) (cls : Name) (sp : Specialisation) :
     MetaM (List String) := do
   let env ← getEnv
@@ -287,7 +288,10 @@ def specialisationEvidence (lift : Name) (capability : String) (cls : Name) (sp 
       if let some co := sp.combined then
         if env.contains co then
           let mc := declModule env co
-          unless mc == m || (importClosure env mc).contains m do
+          -- The combined test elaborates in a module of its own, which imports the client's.
+          if mc == m then
+            out := out.push s!"{pre}: its test under the combined imports is in the minimal client's own module `{m}`; it needs a module that imports it"
+          else unless (importClosure env mc).contains m do
             out := out.push s!"{pre}: its test under the combined imports, in `{mc}`, doesn't import the minimal client's module `{m}`"
   match ← differingFields cls sp.general sp.special with
   | some [] => pure ()
@@ -297,7 +301,18 @@ def specialisationEvidence (lift : Name) (capability : String) (cls : Name) (sp 
       | none => "the general instance doesn't apply at the special head, so its operations can't be compared"
     match sp.agreement with
     | none => out := out.push s!"{pre}: {what}; name the explicit choice at the use or the preservation theorem (`agreement`)"
-    | some a => unless env.contains a do out := out.push s!"{pre}: its agreement `{a}` is not declared"
+    | some a =>
+      match env.find? a with
+      | none => out := out.push s!"{pre}: its agreement `{a}` is not declared"
+      | some ci =>
+        -- An explicit choice is a definition whose value is the intended provider; a preservation
+        -- theorem states something about both providers. Anything else is no evidence.
+        let tyUses := ci.type.getUsedConstants
+        let valUses := (ci.value? (allowOpaque := true)).map (·.getUsedConstants) |>.getD #[]
+        let choice := !ci.isTheorem && valUses.contains sp.special
+        let preservation := ci.isTheorem && tyUses.contains sp.general && tyUses.contains sp.special
+        unless choice || preservation do
+          out := out.push s!"{pre}: its agreement `{a}` is neither an explicit choice (a definition whose value uses `{sp.special}`) nor a preservation theorem (whose statement names both `{sp.general}` and `{sp.special}`)"
   return out.toList
 
 /-- The classes of the instance arguments of a declaration's type. -/
