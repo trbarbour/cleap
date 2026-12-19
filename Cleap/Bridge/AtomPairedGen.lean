@@ -481,7 +481,7 @@ theorem letChoiceM_unpaired : ¬ AtomPaired.SourceLevelA letChoiceM.ctx (source%
 #guard_msgs in #print axioms letChoiceM_unpaired
 
 /--
-info: audit: 253 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 252 none, 1 propext + Quot.sound; 793 generated proofs, structural, executable, profiles: 245 none, 548 propext + Quot.sound
+info: audit: 258 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 257 none, 1 propext + Quot.sound; 793 generated proofs, structural, executable, profiles: 245 none, 548 propext + Quot.sound
 -/
 #guard_msgs in
 #audit_generated

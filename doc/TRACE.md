@@ -1860,7 +1860,7 @@ V10.1 to V10.5 complete; `doc/reports/REPORT-V10.md`. No existing rule's stateme
 
 ## 95. Step E5 (TASK-E5.md): what a generator records; instances on owned lifts; classification by purpose; the role table
 
-Complete but for C2 on the lifter (Fable's ruling: one known gap, `T.L.instLifted`, pinned; the fix is follow-up E5.1b); `doc/reports/REPORT-E5.md`. No statement changed; nothing renamed.
+Complete (E5.1 to E5.5 in PR 191; C2 for the lifter in follow-up E5.1b, which records `T.L.instLifted` and empties the known gaps); `doc/reports/REPORT-E5.md`. No statement changed; nothing renamed.
 
 | Facility | Requirement | Evidence |
 | --- | --- | --- |

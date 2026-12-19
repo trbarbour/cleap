@@ -354,6 +354,8 @@ def liftTypeGroup (t : Name) : CommandElabM Unit := atRoot do
     let body : Term ← if embs.isEmpty then `($(mkCIdent (lifted ++ `embed))) else `($(mkCIdent (lifted ++ `embed)) $embs*)
     elabCommand (← `(command| instance $(rootIdent (lifted ++ `instLifted)):ident $implicits:bracketedBinder*
       $insts:bracketedBinder* : Cleap.Lifted $origT $liftT := ⟨$body⟩))
+    -- A definition that computes: recorded, so the audit checks it directly (step E5.1b).
+    generated := generated.push (lifted ++ `instLifted)
   recordGenerated generated
 
 -- The deriving handler is registered in `Cleap.Meta.Connect`, which also connects the types.
