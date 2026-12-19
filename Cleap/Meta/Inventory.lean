@@ -262,6 +262,27 @@ def libraryEntries : List (Name × Category × String) :=
 def librarySet : NameSet :=
   libraryEntries.foldl (fun s (m, _, _) => s.insert m) {}
 
+/-- **The metaprograms** (Fable's ruling 3 on E4): library modules of the generator or the bridge
+whose findings under R2 (`partial`) and R6 (non-structural) are waived by `lake exe audit`, since
+metaprograms run at elaboration and are not verified code; every other rule applies to them. Exactly
+the modules with such a finding; a listed module without one is a violation (stale). Sorted. -/
+def metaprograms : List Name := [
+  `Cleap.Meta.Alts,
+  `Cleap.Meta.Audit,
+  `Cleap.Meta.CaseTree,
+  `Cleap.Meta.Evidence,
+  `Cleap.Meta.Goodness,
+  `Cleap.Meta.Keys,
+  `Cleap.Meta.Lift,
+  `Cleap.Meta.MonoTac,
+  `Cleap.Meta.Names,
+  `Cleap.Meta.PairGen,
+  `Cleap.Meta.PairTarget,
+  `Cleap.Meta.Plan,
+  `Cleap.Meta.Surface,
+  `Cleap.Meta.Types,
+  `Cleap.Meta.Typing]
+
 /-- Lean's toolchain: library for both policies, by prefix (the only prefix rule). -/
 def toolchainRoots : List Name := [`Init, `Std, `Lean, `Lake]
 

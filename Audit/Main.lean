@@ -30,6 +30,7 @@ Exit code 0 when no rule is violated, 1 on a violation, 2 on bad arguments.
 import Lean
 import Cleap.Meta.Audit
 import Audit.ExceptionData
+import Audit.Inventory
 
 open Lean
 
@@ -69,6 +70,12 @@ structure Config where
   profileRoots : List Name
   excluded : List Name
   mode : Mode
+  /-- Load the inventory's main environment too (step E4.3b): the default run, with no roots and no
+  profile roots given. The rules' scopes are unchanged; only what is loaded widens. -/
+  loadInventory : Bool
+  /-- Modules audited by R1–R8 by exact name (step E4, Fable's ruling 3): the inventory's library
+  list on the default run, beside the prefix roots. -/
+  exactRoots : NameSet := {}
   /-- Check R9 against `selfTestExceptions` instead of the real list (`scripts/test-checks.sh`). -/
   selfTestList : Bool
 
@@ -121,6 +128,8 @@ def Config.ofArgs (args : List String) : Except String Config := do
            excluded := if !r.excluded.isEmpty then r.excluded
              else if r.roots.isEmpty then defaultExcluded else []
            mode := r.mode
+           loadInventory := r.roots.isEmpty && r.profileRoots.isEmpty
+           exactRoots := if r.roots.isEmpty then Cleap.Meta.Inventory.librarySet else {}
            selfTestList := r.selfTestList }
 
 /-- Constants whose direct use marks a definition as non-structural
@@ -153,8 +162,8 @@ def isTheorem : ConstantInfo → Bool
   | _ => false
 
 /-- Checks one constant `n` declared in module `mod`. -/
-def checkConst (cfg : Config) (env : Environment) (mod n : Name) (ci : ConstantInfo) :
-    CoreM (List Violation) := do
+def checkConst (cfg : Config) (env : Environment) (mod n : Name) (ci : ConstantInfo)
+    (axs : Array Name) : CoreM (List Violation) := do
   let mut vs : List Violation := []
   -- R1 (L9): nothing unsafe.
   if ci.isUnsafe then
@@ -183,8 +192,8 @@ def checkConst (cfg : Config) (env : Environment) (mod n : Name) (ci : ConstantI
     for m in nonStructuralMarkers do
       if used.contains m then
         vs := ⟨n, "R6 non-structural", s!"uses {m}"⟩ :: vs
-  -- R7 (TASK acceptance) and R8 (lifted code is axiom-free).
-  let axs ← collectAxioms n
+  -- R7 (TASK acceptance) and R8 (lifted code is axiom-free). `axs` is check 3's transitive walk,
+  -- memoized across constants (step E4: the library list made a fresh walk per constant too slow).
   let bad := axs.filter (fun a => !allowedAxioms.contains a)
   unless bad.isEmpty do
     vs := ⟨n, "R7 axioms", s!"depends on {bad.toList}"⟩ :: vs
@@ -193,17 +202,79 @@ def checkConst (cfg : Config) (env : Environment) (mod n : Name) (ci : ConstantI
   return vs
 
 /-- Audits every constant declared in an audited module. -/
-def auditEnv (cfg : Config) (env : Environment) :
+def auditEnv (cfg : Config) (env : Environment) (memo : Cleap.Meta.AxiomMemo) :
     CoreM (Nat × List Violation) := do
   let mut count := 0
+  let mut memo := memo
   let mut vs : List Violation := []
   for (n, ci) in env.constants.map₁.toList do
     let some idx := env.getModuleIdxFor? n | continue
     let some mod := env.header.moduleNames[idx.toNat]? | continue
-    unless isAudited cfg.roots mod do continue
+    unless isAudited cfg.roots mod || cfg.exactRoots.contains mod do continue
     count := count + 1
-    vs := (← checkConst cfg env mod n ci) ++ vs
+    let (axs, memo') := (Cleap.Meta.axiomsOf env n).run memo
+    memo := memo'
+    vs := (← checkConst cfg env mod n ci axs) ++ vs
   return (count, vs)
+
+/-! ## The metaprograms' waiver and the fixture axioms (step E4, Fable's ruling 3) -/
+
+/-- Whether a violation is waived for a metaprogram: R2 (partial) or R6 (non-structural) only. -/
+def isWaivable (v : Violation) : Bool :=
+  v.rule.startsWith "R2 " || v.rule.startsWith "R6 "
+
+/-- The module that declares `n`, if it is imported. -/
+def moduleOfDecl (env : Environment) (n : Name) : Option Name := do
+  let idx ← env.getModuleIdxFor? n
+  env.header.moduleNames[idx.toNat]?
+
+/-- Splits R1–R8's violations into those kept and those waived for the metaprograms
+(`Cleap.Meta.Inventory.metaprograms`), and checks the list: each entry a library module of the
+generator or the bridge, listed once, and with at least one waived finding (else stale). The list is
+checked only on a run over the inventory (`check`). -/
+def applyWaiver (env : Environment) (vs : List Violation) (check : Bool) :
+    List Violation × List Violation := Id.run do
+  let metas : NameSet := Cleap.Meta.Inventory.metaprograms.foldl (·.insert ·) {}
+  let mut kept : List Violation := []
+  let mut waived : List Violation := []
+  for v in vs do
+    match moduleOfDecl env v.decl with
+    | some m => if metas.contains m && isWaivable v then waived := v :: waived else kept := v :: kept
+    | none => kept := v :: kept
+  if check then
+    let cats : NameMap Cleap.Meta.Inventory.Category := Cleap.Meta.Inventory.libraryEntries.foldl (fun c (m, k, _) => c.insert m k) {}
+    let mut seen : NameSet := {}
+    for m in Cleap.Meta.Inventory.metaprograms do
+      if seen.contains m then kept := ⟨m, "R2/R6 waiver", "module listed twice"⟩ :: kept
+      seen := seen.insert m
+      match cats.find? m with
+      | some .generator | some .bridge => pure ()
+      | some c => kept := ⟨m, "R2/R6 waiver", s!"a {c.describe} module cannot be waived"⟩ :: kept
+      | none => kept := ⟨m, "R2/R6 waiver", "not a library module"⟩ :: kept
+      unless waived.any (fun v => moduleOfDecl env v.decl == some m) do
+        kept := ⟨m, "R2/R6 waiver", "no R2 or R6 finding: remove the module from the list"⟩ :: kept
+  return (kept, waived)
+
+/-- **Fixture axioms** (ruling 3): every axiom declared by a project module of the main environment
+is listed in `fixtureAxioms`; an entry that is not declared, or that is declared in a library
+module, is a violation. -/
+def checkFixtureAxioms (env : Environment) (fixtureAxioms : List Name) : List Violation := Id.run do
+  let lib := Cleap.Meta.Inventory.librarySet
+  let project : NameSet := Audit.Inventory.mainEnvironment.foldl (·.insert ·) {}
+  let mut vs : List Violation := []
+  for (n, ci) in env.constants.map₁.toList do
+    if ci matches .axiomInfo _ then
+      if let some m := moduleOfDecl env n then
+        if project.contains m && !fixtureAxioms.contains n then
+          vs := ⟨n, "fixture axioms", s!"axiom declared in {m}, not on the list of fixture axioms"⟩ :: vs
+  for a in fixtureAxioms do
+    match env.find? a with
+    | some (.axiomInfo _) =>
+      if let some m := moduleOfDecl env a then
+        if Cleap.Meta.Inventory.isLibraryModule lib m then
+          vs := ⟨a, "fixture axioms", s!"a fixture axiom in the library module {m}"⟩ :: vs
+    | _ => vs := ⟨a, "fixture axioms", "listed but no such axiom is declared"⟩ :: vs
+  return vs
 
 /-! ## Rule R9: check 3 and the exception list (TASK-A1, A1.2) -/
 
@@ -251,12 +322,30 @@ def classicalNeeds (env : Environment) (scope : Array Name) : StateM AxiomMemo (
 
 /-- The violations and warnings of R9. -/
 def checkExceptions (env : Environment) (needs : Array Need) (groups : List ExceptionGroup)
-    (wholeList : Bool) : StateM AxiomMemo (List Violation × List String) := do
+    (wholeList : Bool) (deliberate : List ExceptionGroup := []) :
+    StateM AxiomMemo (List Violation × List String) := do
   let mut vs : List Violation := []
   let mut warns : List String := []
   -- The list itself is checked only on a run over the default profile modules, where every
   -- listed name must exist (a fixture run loads other modules).
   let groupsChecked := if wholeList then groups else []
+  let deliberateChecked := if wholeList then deliberate else []
+  -- Deliberate uses (E4.3b): every name exists, every entry is still needed (else the test has lost
+  -- its subject: a violation, not a warning), and no root is in a library module.
+  let lib := Cleap.Meta.Inventory.librarySet
+  for g in deliberateChecked do
+    unless env.contains g.root do
+      vs := ⟨g.root, "R9 deliberate", "root on the list of deliberate uses is not declared"⟩ :: vs
+    if let some m := moduleOf env g.root then
+      if Cleap.Meta.Inventory.isLibraryModule lib m then
+        vs := ⟨g.root, "R9 deliberate", s!"a deliberate use in the library module {m}"⟩ :: vs
+    for d in g.decls do
+      if !env.contains d then
+        vs := ⟨d, "R9 deliberate", s!"listed under {g.root} but not declared"⟩ :: vs
+      else unless needs.any (fun nd => nd.decl == d && nd.roots.any (·.1 == g.root)) do
+        vs := ⟨d, "R9 deliberate", s!"no longer needs Classical.choice through {g.root}: \
+          the test has lost its subject"⟩ :: vs
+  let groups := groups ++ deliberate
   -- Every name on the list exists.
   for g in groupsChecked do
     unless env.contains g.root do
@@ -345,7 +434,10 @@ def main (args : List String) : IO UInt32 := do
     | .error e => IO.eprintln s!"audit: {e}"; return 2
   let roots := cfg.roots
   initSearchPath (← findSysroot)
-  let mods := (roots ++ cfg.profileRoots).eraseDups
+  -- E4.3b: the default run loads the inventory's main environment as well, so R9 sees every
+  -- module of the build targets, not only those the roots import (REPORT-E4).
+  let mods := (roots ++ cfg.profileRoots ++
+    (if cfg.loadInventory then Audit.Inventory.mainEnvironment else [])).eraseDups
   -- The generators' records (`generatedExt`, `generatedProofExt`) are environment extensions
   -- registered by `initialize` in `Cleap.Meta.Ext`, which this executable imports, so their
   -- imported entries are loaded with `loadExts`.
@@ -356,7 +448,9 @@ def main (args : List String) : IO UInt32 := do
   let (needs, memo) := (Audit.classicalNeeds env scope).run {}
   match cfg.mode with
   | .emitExceptions =>
-    IO.print (Audit.emitExceptions needs Audit.exceptions)
+    -- Deliberate uses are not debt: they are never emitted into the exception list.
+    let isDeliberate (nd : Audit.Need) := Audit.deliberate.any (·.decls.contains nd.decl)
+    IO.print (Audit.emitExceptions (needs.filter (!isDeliberate ·)) Audit.exceptions)
     return 0
   | .report =>
     let recorded := Cleap.Meta.generatedExt.getState env ++ Cleap.Meta.generatedProofExt.getState env
@@ -367,14 +461,24 @@ def main (args : List String) : IO UInt32 := do
     return 0
   | .audit => pure ()
   let list := if cfg.selfTestList then Audit.selfTestExceptions else Audit.exceptions
-  let ((r9, warns), _) := (Audit.checkExceptions env needs list
-    (cfg.selfTestList || cfg.profileRoots == Audit.defaultProfileRoots)).run memo
-  let ((count, vs), _) ← (Audit.auditEnv cfg env).toIO ctx { env }
-  let sorted := (vs ++ r9).toArray.qsort (fun a b => a.render < b.render)
+  let ((r9, warns), memo) := (Audit.checkExceptions env needs list
+    (cfg.selfTestList || cfg.profileRoots == Audit.defaultProfileRoots)
+    (if cfg.selfTestList then [] else Audit.deliberate)).run memo
+  let ((count, vs0), _) ← (Audit.auditEnv cfg env memo).toIO ctx { env }
+  let (vs, waived) := Audit.applyWaiver env vs0 cfg.loadInventory
+  let fx := if cfg.loadInventory then Audit.checkFixtureAxioms env Audit.fixtureAxioms else []
+  let sorted := (vs ++ r9 ++ fx).toArray.qsort (fun a b => a.render < b.render)
+  if cfg.loadInventory then
+    let r2 := (waived.filter (·.rule.startsWith "R2 ")).length
+    IO.println s!"metaprograms: {Cleap.Meta.Inventory.metaprograms.length} modules, {waived.length} \
+      findings waived ({r2} R2, {waived.length - r2} R6); fixture axioms: \
+      {Audit.fixtureAxioms.length}, each declared in an example module"
   for w in warns do
     IO.println w
+  let deliberateNote := if cfg.selfTestList then "" else
+    s!"; deliberate uses, tests of a classical profile: {Audit.deliberate.length} roots"
   IO.println s!"R9: {scope.size} declarations checked, {needs.size} need Classical.choice, \
-    all on the exception list ({list.length} roots)" |> fun act =>
+    all on the exception list ({list.length} roots){deliberateNote}" |> fun act =>
     if r9.isEmpty then act else pure ()
   for v in sorted do
     IO.eprintln v.render
@@ -383,7 +487,8 @@ def main (args : List String) : IO UInt32 := do
     IO.eprintln s!"audit: no declarations found under {roots}"
     return 1
   if sorted.isEmpty then
-    IO.println s!"audit: {count} declarations under {roots}, no violations"
+    let lib := if cfg.exactRoots.isEmpty then "" else s!" and the {cfg.exactRoots.size} library modules of the inventory"
+    IO.println s!"audit: {count} declarations under {roots}{lib}, no violations"
     return 0
   IO.eprintln s!"audit: {sorted.size} violation(s) in {count} declarations"
   return 1

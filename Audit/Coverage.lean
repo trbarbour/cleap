@@ -88,7 +88,6 @@ def main (args : List String) : IO UInt32 := do
     | .error e => IO.eprintln s!"coverage: {e}"; return 2
   initSearchPath (← findSysroot)
   let fixtures : NameSet := fixtureModules.foldl (fun s (m, _) => s.insert m) {}
-  let separate : NameSet := separateModules.foldl (fun s (m, _) => s.insert m) {}
   let production := (inventory.filter fun (_, c, _) => c != .fixture).map (·.1)
   let mut errs : Array String := #[]
   -- 1. Every production module is built.
@@ -102,7 +101,7 @@ def main (args : List String) : IO UInt32 := do
     for e in errs do IO.eprintln s!"coverage: {e}"
     return 1
   -- 2. The main environment and the expected names.
-  let main := production.filter (!separate.contains ·)
+  let main := mainEnvironment
   let l ← loadInChild main
   for m in l.modules do
     if fixtures.contains m then

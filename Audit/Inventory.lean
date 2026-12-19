@@ -310,6 +310,13 @@ def inventory : List (Name × Category × String) :=
   exampleModules.map (fun (m, r) => (m, .«example», r)) ++
   fixtureModules.map (fun (m, r) => (m, .fixture, r))
 
+/-- **The main environment**: every module of the inventory except the fixtures and the modules
+loaded on their own. All of them load together; the coverage check (H6) and rule R9 of
+`lake exe audit` read it (E4.3b). -/
+def mainEnvironment : List Name :=
+  let skip : NameSet := (fixtureModules ++ separateModules).foldl (fun s (m, _) => s.insert m) {}
+  (inventory.map (·.1)).filter (!skip.contains ·)
+
 /-- Whether a name has a component that says Example, Test or Milestone (H5). -/
 def soundsLikeExample (m : Name) : Bool :=
   m.components.any fun c =>
