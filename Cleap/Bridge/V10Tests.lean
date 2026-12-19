@@ -506,23 +506,21 @@ def summaryGo (G : Name) (s : Expr) (params : Array (Expr × Option String)) :
   | 0, _, _ => throwError "the body is nested deeper than the walker's bound: refused"
   | fuel + 1, e@(.app f a), acc => do
     if let .lam _ t _ _ := f then
-      if t.isForall && usesSupply s a then
+      if usesSupply s a && (← whnf t).isForall then
         throwError "a function capturing the supply or a sub-supply is bound: its later calls would \
           not share results, so the shape is refused"
     let mut acc := acc
     let head := e.getAppFn
     -- a callback that uses the supply or a sub-supply may be called any number of times by its callee: only a
-    -- choice (one alternative per path) and a match (one arm) are modelled. The level itself or its
-    -- continuation partially applied to the level's own supply (`narrow i (k s y)` in a hole arm) is
-    -- the same invocation, as for a direct call, and is not a new use.
-    let sameInvocation : Bool :=
-      (match a.getAppFn with
-        | .const n _ => n == G
-        | h@(.fvar _) => (params.find? (·.1 == h)).any (·.2.isNone)
-        | _ => false) && a.getAppArgs.all fun x => x == s || !usesSupply s x
-    if !sameInvocation && usesSupply s a && (← whnfR (← inferType a)).isForall then
+    -- choice (one alternative per path), a match (one arm) and a lifted type's registered narrowing
+    -- (one alternative per path; `narrow i (k s y)` in a hole arm) are modelled
+    if usesSupply s a && (← whnf (← inferType a)).isForall then
       let ok ← match head with
-        | .const n _ => pure (n == ``Cleap.choice2 || n == ``KicsLean.NonDet.choice || (← isMatcher n))
+        | .const n _ => do
+          let narrowing := match Cleap.Meta.findIn Cleap.Meta.liftedTypeExt (← getEnv) n.getPrefix.getPrefix with
+            | some info => info.narrow == n
+            | none => false
+          pure (n == ``Cleap.choice2 || n == ``KicsLean.NonDet.choice || narrowing || (← isMatcher n))
         | _ => pure false
       unless ok do
         throwError "a callback that uses the supply is passed to `{head}`, whose calls of it are \
@@ -557,9 +555,12 @@ def summaryGo (G : Name) (s : Expr) (params : Array (Expr × Option String)) :
     let acc ← summaryGo G s params fuel t acc
     withLocalDecl n bi t fun x => summaryGo G s params fuel (b.instantiate1 x) acc
   | fuel + 1, .letE n t v b _, acc => do
-    if t.isForall && usesSupply s v then
+    if usesSupply s v && (← whnf t).isForall then
       throwError "a function capturing the supply or a sub-supply is bound by `let`: its later calls \
         would not share results, so the shape is refused"
+    if ← isDefEq t (mkConst ``KicsLean.Supply) then
+      throwError "a supply bound by `let` survives alias substitution, so its uses are not \
+        modelled: refused"
     let acc ← summaryGo G s params fuel v (← summaryGo G s params fuel t acc)
     withLetDecl n t v fun x => summaryGo G s params fuel (b.instantiate1 x) acc
   | fuel + 1, .mdata _ e, acc => summaryGo G s params fuel e acc
@@ -1126,6 +1127,42 @@ def hoCallbackPartial (k : Supply → N.L → N.L) (s : Supply) (x : N.L) : N.L 
 error: a callback that uses the supply is passed to `twice`, whose calls of it are not modelled: refused
 -/
 #guard_msgs in #eval summaryOf ``hoCallbackPartial (sup := 1) (cont := none)
+
+/-- A function type behind an abbreviation. -/
+abbrev Callback := N.L → N.L
+
+/-- A bound function whose annotated type is an abbreviation of an arrow (Codex finding): the
+binder type is normalised before the check, so the shape is refused like `hoWholeLet`. -/
+def hoTypeAlias (k : Supply → N.L → N.L) (s : Supply) (x : N.L) : N.L :=
+  let g : Callback := k s
+  g (g x)
+
+/--
+error: a function capturing the supply or a sub-supply is bound by `let`: its later calls would not share results, so the shape is refused
+-/
+#guard_msgs in #eval summaryOf ``hoTypeAlias (sup := 1) (cont := none)
+
+/-- A supply alias annotated with the unfolding `List Nat` (Codex finding): substituted like a
+`Supply` alias, so the delegation to `k` at `[]` is recorded, not omitted. -/
+def supplyListAlias (k : Supply → N.L → N.L) (s : Supply) (x : N.L) : N.L :=
+  let t : List Nat := s
+  k t x
+
+/--
+info: [{ ident := [0], path := [], kind := Cleap.Bridge.Regions.UseKind.delegate (Cleap.Bridge.Regions.Callee.param "k") }]
+-/
+#guard_msgs in #eval summaryOf ``supplyListAlias (sup := 1) (cont := none)
+
+/-- The continuation applied to the level's own supply, passed as a callback to `twice` (Codex
+finding): `twice` is not a modelled consumer, so the shape is refused; only a choice, a match and a
+registered narrowing are. -/
+def hoContTwice (k : Supply → N.L → N.L → N.L) (_lvl : Nat) (s : Supply) (y : N.L) (x : N.L) : N.L :=
+  twice (k s y) x
+
+/--
+error: a callback that uses the supply is passed to `twice`, whose calls of it are not modelled: refused
+-/
+#guard_msgs in #eval summaryOf ``hoContTwice
 
 /-- An allocation whose digit is bound by `let`: refused, not silently omitted. -/
 def letDigit (s : Supply) (x : N.L) : N.L :=

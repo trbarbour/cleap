@@ -453,17 +453,25 @@ partial def recCallSupplies (G : Name) (e : Expr) (acc : Array Expr) : Array Exp
   | .mdata _ b | .proj _ _ b => recCallSupplies G b acc
   | _ => acc
 
-/-- Substitutes each `let`/`have`-bound supply (a binding of type `Supply`, or whose value is a
-`site` application) into its body, keeping every other binding: a supply alias must not hide that
-two calls receive one supply, and substituting a supply duplicates no call. -/
+/-- Whether a binding of type `t` and value `v` is substituted by `zetaSupplies`: its type is
+`Supply` or its unfolding `List Nat`, its value is a `site` application, or its value is a
+variable (an alias, whose substitution duplicates nothing). -/
+def isSupplyAlias (t v : Expr) : Bool :=
+  t.isConstOf ``KicsLean.Supply || t == mkApp (mkConst ``List [0]) (mkConst ``Nat) ||
+    v.isAppOf ``Cleap.Supply.site || v.isFVar
+
+/-- Substitutes each `let`/`have`-bound supply (`isSupplyAlias`: a binding of type `Supply` or
+`List Nat`, whose value is a `site` application, or a variable alias) into its body, keeping every
+other binding: a supply alias must not hide that two calls receive one supply, and substituting a
+supply duplicates no call. -/
 partial def zetaSupplies : Expr → Expr
   | .letE n t v b nd =>
     let v := zetaSupplies v
-    if t.isConstOf ``KicsLean.Supply || v.isAppOf ``Cleap.Supply.site then zetaSupplies (b.instantiate1 v)
+    if isSupplyAlias t v then zetaSupplies (b.instantiate1 v)
     else .letE n (zetaSupplies t) v (zetaSupplies b) nd
   | .app (.lam n t b bi) v =>
     let v := zetaSupplies v
-    if t.isConstOf ``KicsLean.Supply || v.isAppOf ``Cleap.Supply.site then zetaSupplies (b.instantiate1 v)
+    if isSupplyAlias t v then zetaSupplies (b.instantiate1 v)
     else .app (.lam n (zetaSupplies t) (zetaSupplies b) bi) v
   | .app f a => .app (zetaSupplies f) (zetaSupplies a)
   | .lam n t b bi => .lam n (zetaSupplies t) (zetaSupplies b) bi
