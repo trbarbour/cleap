@@ -1,5 +1,6 @@
 import Cleap.Bridge.StableIdentity
 import Cleap.Bridge.RecSupply
+import Cleap.Bridge.ReachSupp
 
 /-!
 # Cleap.Bridge.AllocRec: one allocating recursion, paired by hand (step V8.4, with L4 of V8.3)
@@ -22,6 +23,10 @@ reference form by hand, over `KicsLean.N.L`:
   region fresh**. The proof is `iter_cmp`'s, reordered as H1: the recursive result at `n₁` is
   protected (its finite support `W n₁ (0 :: s)`) while the step is built, the selection is moved
   at the scrutinee's own support, and only then is the fuel raised.
+* **Step V12.3, V12.4** (doc/TASK-V12.md A3, A4): the iteration is proved once over a support
+  notion (`iterS_cmpG`, its step consumer `stepS_cmpG`, `CmpFG.recNatS`), with a read set indexed
+  by the term too. `CmpFR.recNatS` is its instance on reachable support; `iterS_cmp` and
+  `CmpF.recNatS`, with step V8's statements, are its instance on full support.
 * `Snd.recNatS`: soundness, per fuel, as `Snd.recNat`.
 
 The instance, `addC x x` over an unknown:
@@ -45,6 +50,8 @@ open KicsLean.N.L (Approx)
 open Cleap.Tests.AtomSurface (val)
 open PVal PairSound PairComplete PairCompleteF PairLetF PairRec CaseRec
 open StableIdentity (Exposes)
+open ReachSupp (SuppNotion SuppEnvG CmpG CmpFG CmpR CmpFR SuppR SuppEnvR sel_moveR pval_agreeR
+  envOf_agreeG suppEnvG_full cmpG_full cmpFG_full)
 
 /-! ## Monotonicity in fuel -/
 
@@ -247,11 +254,131 @@ section Complete
 variable {S : KicsLean.TypingCtx} {R : List (List Nat)} {τ : TEnv Γ}
   {tz : Nat → KicsLean.N.L} {st : StepS}
 
-/-- **The iteration, complete, over a supply.** `P` is a class of scrutinee terms closed under
-selection and supported by `R`; `W n s` is a finite read set, at fuel `n`, of the recursion over a
-`P`-term at supply `s`, inside `s`'s region. The step at `s` is complete for every protected set
-that leaves `1 :: s`'s region fresh. From a root assignment under which `x` covers the iterated
-value, the recursion at some fuel covers the result, changing only roots outside `R`. -/
+/-! ### Over a support notion (step V12.3, V12.4)
+
+doc/TASK-V12.md Z3, Z4, A3, A4. The iteration is proved once, over a support notion `K`
+(`ReachSupp.SuppNotion`): the scrutinees, the recursion's read set, the environment and the step's
+protected set are supported in the sense of `K`. Its two instances are step V8's rule (`full`,
+`iterS_cmp`, `CmpF.recNatS`, derived below with their statements unchanged) and the rule on
+reachable support (`reach`, `CmpFR.recNatS`). The step's completeness premise has its support to
+the left of an arrow, so neither instance is obtained from the other by converting supports (Z4):
+both come from the one proof. The read set is indexed by the term as well as fuel and supply
+(`W n s x`, as `ReadSetTerm.wT`), so the class of scrutinees need not be bounded at one fuel. -/
+
+/-- **A3, the consumer of one step.** The recursive result `q` at the recursive call's supply
+`0 :: s` is supported by its read set `Wq` (inside `0 :: s`'s region) and the inherited roots;
+the step at `s` is complete for every protected set that leaves `1 :: s`'s region fresh. Then
+from an assignment under which the step's environment covers the source's, the step covers the
+step's value at some fuel, changing no root of `Wq ++ R`. Supports are in the sense of `K`; at
+`reach`, this is the step consumer on `SuppR`. -/
+theorem stepS_cmpG (K : SuppNotion) {s₀ s : Supply} (hs : s₀ <:+ s) (hR : Fresh s₀ R)
+    {p q : KicsLean.N.L} {Wq : List (List Nat)} (hWq : ∀ c ∈ Wq, (0 :: s) <:+ c)
+    (hq : K.holds (Wq ++ R) q) (hsp : K.holds R p) (hτ : SuppEnvG K R τ)
+    {f : Tm (.nat :: .nat :: Γ) .nat}
+    (hf : ∀ Z : List (List Nat), Fresh (1 :: s) (Z ++ R) →
+      CmpFG K S (Z ++ R) (.cons q (.cons p τ)) f fun n => st n s p q)
+    {r₁ : List Nat → GTerm} (hr₁ : RootsOK S r₁) {ρ' : Env (.nat :: .nat :: Γ)} {v : Val .nat}
+    (hρ₁ : Env.Le ρ' (envOf (val r₁) (.cons q (.cons p τ)))) (hfd : Derives ρ' f v) :
+    ∃ n r₂, RootsOK S r₂ ∧ AgreeOn (Wq ++ R) r₁ r₂ ∧ v ⊑ pval (val r₂) (st n s p q) := by
+  have hfresh : Fresh (1 :: s) (Wq ++ R) := by
+    intro c hc h₁
+    rcases List.mem_append.mp hc with hc | hc
+    · exact suffix_disjoint (hWq _ hc) h₁
+    · exact hR c hc ((hs.trans (List.suffix_cons 1 s)).trans h₁)
+  exact hf Wq hfresh ⟨hq, K.mono_append Wq hsp, hτ.mono_append Wq⟩ r₁ ρ' v hr₁ hρ₁ hfd
+
+/-- **The iteration, complete, over a supply and a support notion.** `P` is a class of scrutinee
+terms closed under selection and supported by `R`; `W n s x` is a finite read set of the recursion
+over the `P`-term `x` at fuel `n` and supply `s`, inside `s`'s region. The step at `s` is complete
+for every protected set that leaves `1 :: s`'s region fresh. From a root assignment under which
+`x` covers the iterated value, the recursion at some fuel covers the result, changing only roots
+outside `R`. -/
+theorem iterS_cmpG (K : SuppNotion) (s₀ : Supply) (hR : Fresh s₀ R) (P : KicsLean.N.L → Prop)
+    (hPsel : ∀ (σ : Valuation) x p, P x → csel σ x = some (some p) → P p)
+    (hPR : ∀ x, P x → K.holds R x) (W : Nat → Supply → KicsLean.N.L → List (List Nat))
+    (hW : ∀ n s x, P x → K.holds (W n s x ++ R) (recLS tz st n s x))
+    (hWreg : ∀ n s x c, c ∈ W n s x → s <:+ c)
+    {ρ : Env Γ} {z : Tm Γ .nat} {f : Tm (.nat :: .nat :: Γ) .nat} (hτ : SuppEnvG K R τ)
+    (hz : CmpFG K S R τ z tz) (hzm : Refines tz)
+    (hf : ∀ s, s₀ <:+ s → ∀ p q (Z : List (List Nat)), Fresh (1 :: s) (Z ++ R) →
+      CmpFG K S (Z ++ R) (.cons q (.cons p τ)) f fun n => st n s p q)
+    (hfm : StepMonoS st) {u v : Val .nat} (hi : Iter ρ z f u v) :
+    ∀ (s : Supply) (r : List Nat → GTerm) (x : KicsLean.N.L), s₀ <:+ s → RootsOK S r →
+      Env.Le ρ (envOf (val r) τ) → P x → u ⊑ pval (val r) x →
+        ∃ n r', RootsOK S r' ∧ AgreeOn R r r' ∧ v ⊑ pval (val r') (recLS tz st n s x) := by
+  induction hi with
+  | bot => intro _ r _ _ hr _ _ _; exact ⟨0, r, hr, AgreeOn.refl _ r, .bot⟩
+  | zero hzd =>
+    intro s r x _ hr hρ hx hux
+    have hsel := csel_of_pval_zero _ (le_nzero_eq hux)
+    obtain ⟨n, r', hr', ha, hle⟩ := hz hτ r ρ _ hr hρ hzd
+    exact ⟨n + 1, r', hr', ha,
+      hle.trans (selS_zero _ hzm n s (sel_moveR ha (K.toR (hPR x hx)) hsel))⟩
+  | @succ u' rs v' _ hfd ih =>
+    intro s r x hs hr hρ hx hux
+    obtain ⟨w, hw, hu'⟩ := le_succ_eq hux
+    obtain ⟨p, hsel, hp⟩ := csel_of_pval_succ (AtomPaired.coherent_val r) hw
+    have hpP : P p := hPsel _ x p hx hsel
+    have hsp : K.holds R p := hPR p hpP
+    -- (1) the recursive result at `n₁`, at the recursive call's supply
+    obtain ⟨n₁, r₁, hr₁, ha₁, hle₁⟩ :=
+      ih (0 :: s) r p (hs.trans (List.suffix_cons 0 s)) hr hρ hpP (by rw [hp]; exact hu')
+    have hρ₁ : Env.Le (.cons rs (.cons u' ρ))
+        (envOf (val r₁) (.cons (recLS tz st n₁ (0 :: s) p) (.cons p τ))) :=
+      Env.Le.cons hle₁ (Env.Le.cons (by rw [← pval_agreeR ha₁ (K.toR hsp), hp]; exact hu')
+        (by rw [← envOf_agreeG ha₁ hτ]; exact hρ))
+    -- the step, consuming the recursive result with its finite support protected (A3)
+    obtain ⟨n₂, r₂, hr₂, ha₂, hle₂⟩ := stepS_cmpG K hs hR (hWreg n₁ (0 :: s) p)
+      (hW n₁ (0 :: s) p hpP) hsp hτ (hf s hs p _) hr₁ hρ₁ hfd
+    -- (2) the selection moves at the scrutinee's own support
+    have ha : AgreeOn R r r₂ := ha₁.trans ha₂.append_right
+    have hsel₂ : csel (val r₂) x = some (some p) := sel_moveR ha (K.toR (hPR x hx)) hsel
+    -- (3) the fuel rises at the fixed assignment
+    refine ⟨max n₁ n₂ + 1, r₂, hr₂, ha, hle₂.trans (Le.trans ?_ (selS_succ _ hzm hfm _ s hsel₂))⟩
+    rw [recLS_succ]
+    exact pval_mono _ (hfm s p (Nat.le_max_right _ _)
+      (recLS_mono hzm hfm (Nat.le_max_left _ _) (0 :: s) p))
+
+/-- **The recursion rule over a support notion.** The recursion over a supply `s₀` whose region
+holds no inherited root is complete, given the scrutinee at one target of class `P`, the zero
+branch, the step complete for every protected set leaving its own region fresh, and the support
+indexed by fuel, supply and term. -/
+theorem CmpFG.recNatS (K : SuppNotion) (s₀ : Supply) (hR : Fresh s₀ R) (P : KicsLean.N.L → Prop)
+    (hPsel : ∀ (σ : Valuation) x p, P x → csel σ x = some (some p) → P p)
+    (hPR : ∀ x, P x → K.holds R x) (W : Nat → Supply → KicsLean.N.L → List (List Nat))
+    (hW : ∀ n s x, P x → K.holds (W n s x ++ R) (recLS tz st n s x))
+    (hWreg : ∀ n s x c, c ∈ W n s x → s <:+ c)
+    {e z : Tm Γ .nat} {f : Tm (.nat :: .nat :: Γ) .nat} {ts : KicsLean.N.L}
+    (hs : CmpG K S R τ e ts) (hts : SuppEnvG K R τ → P ts)
+    (hz : CmpFG K S R τ z tz) (hzm : Refines tz)
+    (hf : ∀ s, s₀ <:+ s → ∀ p q (Z : List (List Nat)), Fresh (1 :: s) (Z ++ R) →
+      CmpFG K S (Z ++ R) (.cons q (.cons p τ)) f fun n => st n s p q)
+    (hfm : StepMonoS st) : CmpFG K S R τ (.recNat e z f) fun n => recLS tz st n s₀ ts := by
+  intro hτ r ρ v hr hρ h
+  obtain ⟨u, hu, hit⟩ := Derives.recNat_iff.mp h
+  obtain ⟨r₁, hr₁, ha₁, hle₁⟩ := hs hτ r ρ u hr hρ hu
+  have hρ₁ : Env.Le ρ (envOf (val r₁) τ) := by rw [← envOf_agreeG ha₁ hτ]; exact hρ
+  obtain ⟨n, r₂, hr₂, ha₂, hle₂⟩ := iterS_cmpG K s₀ hR P hPsel hPR W hW hWreg hτ hz hzm hf hfm
+    hit s₀ r₁ ts (List.suffix_refl s₀) hr₁ hρ₁ (hts hτ) hle₁
+  exact ⟨n, r₂, hr₂, ha₁.trans ha₂, hle₂⟩
+
+/-- **A4. The recursion rule on reachable support.** `CmpFG.recNatS` at `reach`: scrutinees, read
+sets and environments need only reachable support, and the read set may depend on the term. -/
+theorem CmpFR.recNatS (s₀ : Supply) (hR : Fresh s₀ R) (P : KicsLean.N.L → Prop)
+    (hPsel : ∀ (σ : Valuation) x p, P x → csel σ x = some (some p) → P p)
+    (hPR : ∀ x, P x → SuppR R x) (W : Nat → Supply → KicsLean.N.L → List (List Nat))
+    (hW : ∀ n s x, P x → SuppR (W n s x ++ R) (recLS tz st n s x))
+    (hWreg : ∀ n s x c, c ∈ W n s x → s <:+ c)
+    {e z : Tm Γ .nat} {f : Tm (.nat :: .nat :: Γ) .nat} {ts : KicsLean.N.L}
+    (hs : CmpR S R τ e ts) (hts : SuppEnvR R τ → P ts)
+    (hz : CmpFR S R τ z tz) (hzm : Refines tz)
+    (hf : ∀ s, s₀ <:+ s → ∀ p q (Z : List (List Nat)), Fresh (1 :: s) (Z ++ R) →
+      CmpFR S (Z ++ R) (.cons q (.cons p τ)) f fun n => st n s p q)
+    (hfm : StepMonoS st) : CmpFR S R τ (.recNat e z f) fun n => recLS tz st n s₀ ts :=
+  CmpFG.recNatS .reach s₀ hR P hPsel hPR W hW hWreg hs hts hz hzm hf hfm
+
+/-- **The iteration, complete, over a supply** (step V8, unchanged): `iterS_cmpG` at full
+support, with a read set that ignores the term. -/
 theorem iterS_cmp (s₀ : Supply) (hR : Fresh s₀ R) (P : KicsLean.N.L → Prop)
     (hPsel : ∀ (σ : Valuation) x p, P x → csel σ x = some (some p) → P p)
     (hPR : ∀ x, P x → Supp R x) (W : Nat → Supply → List (List Nat))
@@ -264,51 +391,15 @@ theorem iterS_cmp (s₀ : Supply) (hR : Fresh s₀ R) (P : KicsLean.N.L → Prop
     (hfm : StepMonoS st) {u v : Val .nat} (hi : Iter ρ z f u v) :
     ∀ (s : Supply) (r : List Nat → GTerm) (x : KicsLean.N.L), s₀ <:+ s → RootsOK S r →
       Env.Le ρ (envOf (val r) τ) → P x → u ⊑ pval (val r) x →
-        ∃ n r', RootsOK S r' ∧ AgreeOn R r r' ∧ v ⊑ pval (val r') (recLS tz st n s x) := by
-  induction hi with
-  | bot => intro _ r _ _ hr _ _ _; exact ⟨0, r, hr, AgreeOn.refl _ r, .bot⟩
-  | zero hzd =>
-    intro s r x _ hr hρ hx hux
-    have hsel := csel_of_pval_zero _ (le_nzero_eq hux)
-    obtain ⟨n, r', hr', ha, hle⟩ := hz hτ r ρ _ hr hρ hzd
-    exact ⟨n + 1, r', hr', ha,
-      hle.trans (selS_zero _ hzm n s (CaseRecIndexed.sel_move ha (hPR x hx) hsel))⟩
-  | @succ u' rs v' _ hfd ih =>
-    intro s r x hs hr hρ hx hux
-    obtain ⟨w, hw, hu'⟩ := le_succ_eq hux
-    obtain ⟨p, hsel, hp⟩ := csel_of_pval_succ (AtomPaired.coherent_val r) hw
-    have hpP : P p := hPsel _ x p hx hsel
-    have hsp : Supp R p := hPR p hpP
-    -- (1) the recursive result at `n₁`, at the recursive call's supply
-    obtain ⟨n₁, r₁, hr₁, ha₁, hle₁⟩ :=
-      ih (0 :: s) r p (hs.trans (List.suffix_cons 0 s)) hr hρ hpP (by rw [hp]; exact hu')
-    -- its finite support, protected while the step is built
-    have hq : Supp (W n₁ (0 :: s) ++ R) (recLS tz st n₁ (0 :: s) p) := hW n₁ (0 :: s) p hpP
-    have hρ₁ : Env.Le (.cons rs (.cons u' ρ))
-        (envOf (val r₁) (.cons (recLS tz st n₁ (0 :: s) p) (.cons p τ))) :=
-      Env.Le.cons hle₁ (Env.Le.cons (by rw [← pval_agree ha₁ hsp, hp]; exact hu')
-        (by rw [← envOf_agree ha₁ hτ]; exact hρ))
-    have hfresh : Fresh (1 :: s) (W n₁ (0 :: s) ++ R) := by
-      intro c hc h₁
-      rcases List.mem_append.mp hc with hc | hc
-      · exact suffix_disjoint (hWreg _ _ _ hc) h₁
-      · exact hR c hc ((hs.trans (List.suffix_cons 1 s)).trans h₁)
-    obtain ⟨n₂, r₂, hr₂, ha₂, hle₂⟩ := hf s hs p (recLS tz st n₁ (0 :: s) p) _ hfresh
-      ⟨hq, hsp.mono_append _, hτ.mono_append _⟩ r₁ _ _ hr₁ hρ₁ hfd
-    -- (2) the selection moves at the scrutinee's own support
-    have ha : AgreeOn R r r₂ := ha₁.trans ha₂.append_right
-    have hsel₂ : csel (val r₂) x = some (some p) :=
-      CaseRecIndexed.sel_move ha (hPR x hx) hsel
-    -- (3) the fuel rises at the fixed assignment
-    refine ⟨max n₁ n₂ + 1, r₂, hr₂, ha, hle₂.trans (Le.trans ?_ (selS_succ _ hzm hfm _ s hsel₂))⟩
-    rw [recLS_succ]
-    exact pval_mono _ (hfm s p (Nat.le_max_right _ _)
-      (recLS_mono hzm hfm (Nat.le_max_left _ _) (0 :: s) p))
+        ∃ n r', RootsOK S r' ∧ AgreeOn R r r' ∧ v ⊑ pval (val r') (recLS tz st n s x) :=
+  iterS_cmpG .full s₀ hR P hPsel hPR (fun n s _ => W n s) hW (fun n s _ => hWreg n s)
+    (suppEnvG_full.mpr hτ) (cmpFG_full.mpr hz) hzm
+    (fun s hs p q Z hZ => cmpFG_full.mpr (hf s hs p q Z hZ)) hfm hi
 
-/-- **L5's recursion companion, `CmpF.recNatS`.** The recursion over a supply `s₀` whose region
-holds no inherited root is complete, given the scrutinee at one target of class `P`, the zero
-branch, the step complete for every protected set leaving its own region fresh, and the support
-indexed by fuel and supply. -/
+/-- **L5's recursion companion, `CmpF.recNatS`** (step V8, unchanged). The recursion over a
+supply `s₀` whose region holds no inherited root is complete, given the scrutinee at one target of
+class `P`, the zero branch, the step complete for every protected set leaving its own region
+fresh, and the support indexed by fuel and supply. `CmpFG.recNatS` at full support. -/
 theorem CmpF.recNatS (s₀ : Supply) (hR : Fresh s₀ R) (P : KicsLean.N.L → Prop)
     (hPsel : ∀ (σ : Valuation) x p, P x → csel σ x = some (some p) → P p)
     (hPR : ∀ x, P x → Supp R x) (W : Nat → Supply → List (List Nat))
@@ -319,14 +410,10 @@ theorem CmpF.recNatS (s₀ : Supply) (hR : Fresh s₀ R) (P : KicsLean.N.L → P
     (hz : CmpF S R τ z tz) (hzm : Refines tz)
     (hf : ∀ s, s₀ <:+ s → ∀ p q (Z : List (List Nat)), Fresh (1 :: s) (Z ++ R) →
       CmpF S (Z ++ R) (.cons q (.cons p τ)) f fun n => st n s p q)
-    (hfm : StepMonoS st) : CmpF S R τ (.recNat e z f) fun n => recLS tz st n s₀ ts := by
-  intro hτ r ρ v hr hρ h
-  obtain ⟨u, hu, hit⟩ := Derives.recNat_iff.mp h
-  obtain ⟨r₁, hr₁, ha₁, hle₁⟩ := hs hτ r ρ u hr hρ hu
-  have hρ₁ : Env.Le ρ (envOf (val r₁) τ) := by rw [← envOf_agree ha₁ hτ]; exact hρ
-  obtain ⟨n, r₂, hr₂, ha₂, hle₂⟩ := iterS_cmp s₀ hR P hPsel hPR W hW hWreg hτ hz hzm hf hfm hit
-    s₀ r₁ ts (List.suffix_refl s₀) hr₁ hρ₁ (hts hτ) hle₁
-  exact ⟨n, r₂, hr₂, ha₁.trans ha₂, hle₂⟩
+    (hfm : StepMonoS st) : CmpF S R τ (.recNat e z f) fun n => recLS tz st n s₀ ts :=
+  cmpFG_full.mp (CmpFG.recNatS .full s₀ hR P hPsel hPR (fun n s _ => W n s) hW
+    (fun n s _ => hWreg n s) (cmpG_full.mpr hs) (fun hτ => hts (suppEnvG_full.mp hτ))
+    (cmpFG_full.mpr hz) hzm (fun s hs p q Z hZ => cmpFG_full.mpr (hf s hs p q Z hZ)) hfm)
 
 end Complete
 

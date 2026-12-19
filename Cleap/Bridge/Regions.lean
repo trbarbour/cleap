@@ -22,6 +22,13 @@ Two obligations, kept apart (H2); no lemma here passes from one to the other.
   are a fault, and the check names a site both claim (L4: `firstClash_none`,
   `firstClash_some`; instances in `Cleap.Bridge.V10Tests`).
 
+**Step V12.1** (doc/TASK-V12.md Z1, Z2, A1): `check` also looks at the parent each entry names
+(`parentFault`: an owner of the table, not the entry itself, no cycle, a strictly containing
+region; `check_ok`), and `edgeCheck` compares a generated table's parent edges with the call sites
+of the lifted term (`CallSites`, the generator `layoutOf`, `edgeCheck_ok`). **Step V12.5** (Z6,
+A5): `typed_every_fuel` states the owner of each exposed site (the innermost entry holding it) and
+the sort the context gives it.
+
 Vocabulary (H5): `AllocRec.Fresh` for "no path of a list lies in a region"; `Supp`/`AgreeOn` for
 support on root assignments. Nothing here is a new name for either.
 -/
@@ -115,15 +122,65 @@ theorem regionCtx_covers {es : List Entry} {e : Entry} (he : e ∈ es) {c : List
     (hc : e.suffix <:+ c) : (regionCtx es c).isSome :=
   regionCtx_isSome.mpr ⟨e, he, hc⟩
 
-/-- **L3, in general.** The region context is a function of the path alone, so it is the same
-context at every fuel (by construction). A site that a family `T` exposes at **any** fuel `m`
-inside a region is typed by it, in particular a site first exposed at a larger fuel. The evidence
-that the site gets the **right** sort is per instance (`V10Tests.allocT_region_typed`). -/
+/-- The innermost entry is an entry of the list whose region holds the path, and no entry whose
+region holds the path has a longer suffix. -/
+theorem innermost_spec {c : List Nat} :
+    ∀ {es : List Entry} {e : Entry}, innermost es c = some e →
+      e ∈ es ∧ e.suffix <:+ c ∧ ∀ e' ∈ es, e'.suffix <:+ c → e'.suffix.length ≤ e.suffix.length
+  | [], _, h => nomatch h
+  | e₀ :: es, e, h => by
+    unfold innermost at h
+    by_cases h₀ : e₀.suffix <:+ c
+    · rw [if_pos h₀] at h
+      rcases hi : innermost es c with _ | e₁
+      · rw [hi] at h; cases h
+        refine ⟨List.mem_cons_self, h₀, fun e' he' hc => ?_⟩
+        rcases List.mem_cons.mp he' with rfl | he'
+        · exact Nat.le_refl _
+        · exact absurd (innermost_isSome.mpr ⟨e', he', hc⟩) (by rw [hi]; simp)
+      · rw [hi] at h
+        obtain ⟨h₁, h₂, h₃⟩ := innermost_spec hi
+        simp only at h
+        split at h
+        · rename_i hl; cases h
+          refine ⟨List.mem_cons_of_mem _ h₁, h₂, fun e' he' hc => ?_⟩
+          rcases List.mem_cons.mp he' with rfl | he'
+          · exact Nat.le_of_lt hl
+          · exact h₃ e' he' hc
+        · rename_i hl; cases h
+          refine ⟨List.mem_cons_self, h₀, fun e' he' hc => ?_⟩
+          rcases List.mem_cons.mp he' with rfl | he'
+          · exact Nat.le_refl _
+          · exact Nat.le_trans (h₃ e' he' hc) (Nat.le_of_not_lt hl)
+    · rw [if_neg h₀] at h
+      obtain ⟨h₁, h₂, h₃⟩ := innermost_spec h
+      refine ⟨List.mem_cons_of_mem _ h₁, h₂, fun e' he' hc => ?_⟩
+      rcases List.mem_cons.mp he' with rfl | he'
+      · exact absurd hc h₀
+      · exact h₃ e' he' hc
+
+/-- **L3, Z6: sort and owner at every fuel.** The region context is a function of the path
+alone, so it is the same context at every fuel (by construction). A site that a family `T`
+exposes at **any** fuel `m` inside a region, in particular a site first exposed at a larger fuel,
+has an owner: the innermost entry `e` of the table whose region holds it (no entry holding it
+has a longer suffix). The context gives the site that entry's sort, `e.site`. Whether `e.site`
+is the sort the site **needs** is per instance (`V10Tests.allocT_region_typed`). -/
 theorem typed_every_fuel {es : List Entry} (T : Nat → KicsLean.N.L)
     (hreg : ∀ m j bs, Exposes (T m) j bs → ∃ e ∈ es, e.suffix <:+ rootOf j)
     {m : Nat} {j : ID} {bs : List Nat} (h : Exposes (T m) j bs) :
-    (regionCtx es (rootOf j)).isSome :=
-  regionCtx_isSome.mpr (hreg m j bs h)
+    ∃ e ∈ es, e.suffix <:+ rootOf j ∧ regionCtx es (rootOf j) = some e.site ∧
+      ∀ e' ∈ es, e'.suffix <:+ rootOf j → e'.suffix.length ≤ e.suffix.length := by
+  obtain ⟨e, he⟩ := Option.isSome_iff_exists.mp (innermost_isSome.mpr (hreg m j bs h))
+  obtain ⟨h₁, h₂, h₃⟩ := innermost_spec he
+  exact ⟨e, h₁, h₂, by unfold regionCtx; rw [he]; rfl, h₃⟩
+
+/-- Step V10's form of L3, derived: the site is typed. -/
+theorem typed_every_fuel_isSome {es : List Entry} (T : Nat → KicsLean.N.L)
+    (hreg : ∀ m j bs, Exposes (T m) j bs → ∃ e ∈ es, e.suffix <:+ rootOf j)
+    {m : Nat} {j : ID} {bs : List Nat} (h : Exposes (T m) j bs) :
+    (regionCtx es (rootOf j)).isSome := by
+  obtain ⟨e, -, -, he, -⟩ := typed_every_fuel T hreg h
+  rw [he]; rfl
 
 /-- The context listing a finite list of roots (what a context per fuel would give). -/
 def listCtx (L : List (List Nat)) (st : Site) : TypingCtx := fun c => if c ∈ L then some st else none
@@ -271,14 +328,140 @@ theorem firstClash_two_owners {es : List Entry} (hu : (es.map (·.owner)).Nodup)
   intro e
   exact hn (e ▸ List.mem_map_of_mem hm)
 
-/-- The check with owner uniqueness: `none` when owners are unique and every pair is compatible.
-A duplicated owner id is reported as such (`.error`), since `reaches` resolves a parent by id. -/
+/-! ## Parents (step V12.1, doc/TASK-V12.md Z1, A1)
+
+`firstClash` compares regions pairwise, and a parent link only matters there when it excuses a
+nesting. Step V10's check therefore passed a parent that is not in the table and an entry that is
+its own parent (doc/TASK-V12.md, "What was checked before this brief"). The check below looks at
+the parent it is given: it is an owner of the table, it is not the entry itself, following parent
+links never comes back to the entry, and the parent's region strictly contains the child's. -/
+
+/-- Following parent links from `e`, for at most `k` steps, reaches owner `o`. -/
+def parentChainHits (es : List Entry) (o : Nat) : Nat → Entry → Bool
+  | 0, _ => false
+  | k + 1, e =>
+    match e.parent with
+    | none => false
+    | some p => p == o ||
+      match es.find? (·.owner == p) with
+      | some e' => parentChainHits es o k e'
+      | none => false
+
+/-- Every entry of owner `p` has a region that strictly contains `c`'s. -/
+def strictlyContains (es : List Entry) (p : Nat) (c : List Nat) : Bool :=
+  es.all fun e' => e'.owner != p ||
+    (decide (e'.suffix <:+ c) && decide (e'.suffix.length < c.length))
+
+/-- The fault of `e`'s parent link, with its own message for each of Z1's failures; `none` when
+`e` has no parent or the link is sound. -/
+def parentFaultOf (es : List Entry) (e : Entry) : Option String :=
+  match e.parent with
+  | none => none
+  | some p =>
+    if !(es.any (·.owner == p)) then
+      some s!"the parent {p} of owner {e.owner} is not an owner in the table"
+    else if p == e.owner then
+      some s!"owner {e.owner} is its own parent"
+    else if parentChainHits es e.owner es.length e then
+      some s!"owner {e.owner} is on a cycle of parent links"
+    else if !(strictlyContains es p e.suffix) then
+      some s!"the region of owner {p} does not strictly contain the region {e.suffix} of its \
+        child, owner {e.owner}"
+    else none
+
+/-- The first parent fault of the table, in list order. -/
+def parentFault (es : List Entry) : Option String := (es.filterMap (parentFaultOf es)).head?
+
+/-- `a` is `b`'s parent in the table. -/
+def ParentOf (es : List Entry) (a b : Entry) : Prop := a ∈ es ∧ b ∈ es ∧ b.parent = some a.owner
+
+/-- **Z1's three properties.** A declared parent is an owner of the table; it isn't the entry
+itself, and parent links have no cycle; the parent's region strictly contains the child's. -/
+structure ParentsOK (es : List Entry) : Prop where
+  mem : ∀ e ∈ es, ∀ p, e.parent = some p → ∃ e' ∈ es, e'.owner = p
+  irrefl : ∀ e ∈ es, e.parent ≠ some e.owner
+  acyclic : ∀ e ∈ es, ¬ Relation.TransGen (ParentOf es) e e
+  strict : ∀ e ∈ es, ∀ p, e.parent = some p → ∀ e' ∈ es, e'.owner = p →
+    e'.suffix <:+ e.suffix ∧ e'.suffix.length < e.suffix.length
+
+theorem parentFaultOf_none {es : List Entry} {e : Entry} (h : parentFaultOf es e = none) :
+    ∀ p, e.parent = some p → (∃ e' ∈ es, e'.owner = p) ∧ p ≠ e.owner ∧
+      ∀ e' ∈ es, e'.owner = p → e'.suffix <:+ e.suffix ∧ e'.suffix.length < e.suffix.length := by
+  intro p hp
+  unfold parentFaultOf at h
+  rw [hp] at h
+  simp only at h
+  split at h
+  · cases h
+  rename_i h₁
+  split at h
+  · cases h
+  rename_i h₂
+  split at h
+  · cases h
+  split at h
+  · cases h
+  rename_i h₄
+  simp only [Bool.not_eq_true', Bool.not_eq_false, List.any_eq_true, beq_iff_eq] at h₁
+  simp only [beq_iff_eq] at h₂
+  simp only [Bool.not_eq_true', Bool.not_eq_false, strictlyContains, List.all_eq_true,
+    Bool.or_eq_true, bne_iff_ne, ne_eq, Bool.and_eq_true, decide_eq_true_eq] at h₄
+  refine ⟨h₁, h₂, fun e' he' ho => ?_⟩
+  rcases h₄ e' he' with h | h
+  · exact absurd ho h
+  · exact h
+
+/-- Along parent links the region strictly shrinks. -/
+theorem ParentOf.length_lt {es : List Entry} (hs : ∀ e ∈ es, parentFaultOf es e = none)
+    {a b : Entry} (h : Relation.TransGen (ParentOf es) a b) : a.suffix.length < b.suffix.length := by
+  induction h with
+  | single h =>
+    obtain ⟨ha, hb, hp⟩ := h
+    exact ((parentFaultOf_none (hs _ hb) _ hp).2.2 _ ha rfl).2
+  | tail _ h ih =>
+    obtain ⟨ha, hb, hp⟩ := h
+    exact Nat.lt_trans ih ((parentFaultOf_none (hs _ hb) _ hp).2.2 _ ha rfl).2
+
+theorem parentFault_none {es : List Entry} (h : parentFault es = none) :
+    ∀ e ∈ es, parentFaultOf es e = none := by
+  intro e he
+  unfold parentFault at h
+  rw [List.head?_eq_none_iff, List.filterMap_eq_nil_iff] at h
+  exact h e he
+
+/-- **A1 for parents.** When no entry has a parent fault, Z1's three properties hold. -/
+theorem parentsOK_of_parentFault {es : List Entry} (h : parentFault es = none) : ParentsOK es where
+  mem e he p hp := (parentFaultOf_none (parentFault_none h e he) p hp).1
+  irrefl e he hp := (parentFaultOf_none (parentFault_none h e he) _ hp).2.1 rfl
+  acyclic _ _ hc := Nat.lt_irrefl _ (ParentOf.length_lt (parentFault_none h) hc)
+  strict e he p hp := (parentFaultOf_none (parentFault_none h e he) p hp).2.2
+
+/-- **The check (V12.1)**: owner ids are unique; every parent link is sound (Z1, each failure with
+its own message); and every two entries whose regions meet are delegated (`firstClash`). -/
 def check (es : List Entry) : Except String Unit :=
   if (es.map (·.owner)).Nodup then
-    match firstClash es with
-    | none => .ok ()
-    | some (_, _, c) => .error s!"two owners claim the site {c}"
+    match parentFault es with
+    | some msg => .error msg
+    | none =>
+      match firstClash es with
+      | none => .ok ()
+      | some (_, _, c) => .error s!"two owners claim the site {c}"
   else .error "an owner id is used twice"
+
+/-- **A1.** A table that passes the check has unique owners, sound parents (Z1's three
+properties) and no two owners claiming one site undelegated. -/
+theorem check_ok {es : List Entry} (h : check es = .ok ()) :
+    (es.map (·.owner)).Nodup ∧ ParentsOK es ∧ firstClash es = none := by
+  unfold check at h
+  split at h
+  · rename_i hn
+    split at h
+    · cases h
+    · rename_i hp
+      split at h
+      · rename_i hc; exact ⟨hn, parentsOK_of_parentFault hp, hc⟩
+      · cases h
+  · cases h
 
 /-! ### The allocation layout, checked -/
 
@@ -291,6 +474,88 @@ def layout (s : List Nat) : Nat → List Entry
       [{ owner := 2 * k, suffix := deep k s, site := .branch,
          parent := if k = 0 then none else some (2 * (k - 1)) },
        { owner := 2 * k + 1, suffix := 1 :: deep k s, site := .branch, parent := some (2 * k) }]
+
+/-! ## Delegation is a call (step V12.1, doc/TASK-V12.md Z2)
+
+For a generated table, each parent edge corresponds to a call in the lifted term. `CallSites` is
+what one level of a recursion with a supply hands out, read off the generated level by walking
+its successor equation (the walker is a test, `V10Tests.callSitesOf`): the site digits of its
+recursive calls (`G … (site j s) …`) and the digits its own choices draw (`idAt j s`). The
+generator `layoutOf` emits each entry's parent edge from the call site that hands its region out;
+`edgeCheck` compares a table's edges with the call sites. -/
+
+/-- The sub-supplies one level hands out: recursive calls and its own allocations, by site digit. -/
+structure CallSites where
+  recs : List Nat
+  allocs : List Nat
+  deriving DecidableEq, Repr
+
+/-- The entries of invocation `k`: the invocation's region, delegated by invocation `k - 1`
+through its recursive call, and one region per allocation, delegated by invocation `k`. Owners:
+`k * (1 + m)` for the invocation and `k * (1 + m) + 1 + i` for allocation `i`, `m` allocations. -/
+def levelEntries (allocs : List Nat) (s : List Nat) (k : Nat) : List Entry :=
+  let w := 1 + allocs.length
+  { owner := k * w, suffix := deep k s, site := .branch,
+    parent := if k = 0 then none else some ((k - 1) * w) } ::
+    (allocs.zipIdx.map fun (j, i) =>
+      { owner := k * w + 1 + i, suffix := j :: deep k s, site := .branch, parent := some (k * w) })
+
+/-- The table of `d` invocations, one level after another. -/
+def layoutOfAux (allocs : List Nat) (s : List Nat) : Nat → List Entry
+  | 0 => []
+  | k + 1 => layoutOfAux allocs s k ++ levelEntries allocs s k
+
+/-- **The generator (Z2, Z5).** The table of a recursion with one syntactic recursive call at
+digit `0` (the layout `recLS` models); any other shape is refused, naming the limit. -/
+def layoutOf (cs : CallSites) (s : List Nat) (d : Nat) : Except String (List Entry) :=
+  if cs.recs = [0] then .ok (layoutOfAux cs.allocs s d)
+  else .error s!"a level with recursive calls at sites {cs.recs}: the table is generated for one \
+    syntactic recursive call, at site 0 (step V12 Z5)"
+
+/-- The generator's table for `addC`'s call sites is step V10's layout. -/
+theorem layoutOfAux_eq_layout (s : List Nat) : ∀ d, layoutOfAux [1] s d = layout s d
+  | 0 => rfl
+  | d + 1 => by
+    rw [layoutOfAux, layout, layoutOfAux_eq_layout s d]
+    simp only [levelEntries, List.zipIdx, List.length_cons, List.length_nil,
+      List.map_cons, List.map_nil, Nat.zero_add, Nat.add_zero, Nat.mul_comm _ 2]
+
+/-- The call sites' edges, as (parent region, child region): at invocation `k` (`k < d`), one
+edge per allocation and, below the last invocation, one per recursive call. -/
+def callEdges (cs : CallSites) (s : List Nat) (d : Nat) : List (List Nat × List Nat) :=
+  (List.range d).flatMap fun k =>
+    cs.allocs.map (fun j => (deep k s, j :: deep k s)) ++
+      if k + 1 < d then cs.recs.map fun j => (deep k s, j :: deep k s) else []
+
+/-- A table's parent edges, as (parent region, child region). -/
+def tableEdges (es : List Entry) : List (List Nat × List Nat) :=
+  es.filterMap fun e => e.parent.bind fun p => (es.find? (·.owner == p)).map fun e' => (e'.suffix, e.suffix)
+
+/-- **The edge check (Z2).** Every parent edge has a call site handing the region out, and every
+call site has its edge. -/
+def edgeCheck (cs : CallSites) (s : List Nat) (d : Nat) (es : List Entry) : Except String Unit :=
+  match (tableEdges es).find? (fun ed => !(callEdges cs s d).contains ed) with
+  | some (a, b) => .error s!"the parent edge from region {a} to region {b} has no call site"
+  | none =>
+    match (callEdges cs s d).find? (fun ed => !(tableEdges es).contains ed) with
+    | some (a, b) => .error s!"the call site handing region {b} out of region {a} has no parent edge"
+    | none => .ok ()
+
+/-- **Z2, as a theorem.** A table that passes the edge check has exactly the call sites' edges. -/
+theorem edgeCheck_ok {cs : CallSites} {s : List Nat} {d : Nat} {es : List Entry}
+    (h : edgeCheck cs s d es = .ok ()) :
+    (∀ ed ∈ tableEdges es, ed ∈ callEdges cs s d) ∧ ∀ ed ∈ callEdges cs s d, ed ∈ tableEdges es := by
+  unfold edgeCheck at h
+  split at h
+  · cases h
+  rename_i h₁
+  split at h
+  · cases h
+  rename_i h₂
+  rw [List.find?_eq_none] at h₁ h₂
+  refine ⟨fun ed hed => ?_, fun ed hed => ?_⟩
+  · have := h₁ ed hed; simpa using this
+  · have := h₂ ed hed; simpa using this
 
 /-- **L4, delegation accepted**: three levels of the generated layout below `[1]`, nested
 regions all delegated (the outermost invocation's region holds every other one, through a

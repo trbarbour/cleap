@@ -441,13 +441,32 @@ def stepRefS (G : Name) (body p q p' q' : Expr) : MetaM (Expr × Expr) := do
       recursive result:{indentExpr body}"
   return (e, pf)
 
+/-- The supply arguments of the recursive calls `G k lvl s' …` in `e`, one per occurrence. -/
+partial def recCallSupplies (G : Name) (e : Expr) (acc : Array Expr) : Array Expr :=
+  match e with
+  | .app .. =>
+    let args := e.getAppArgs
+    let acc := if e.getAppFn.isConstOf G && args.size ≥ 3 then acc.push args[2]! else acc
+    args.foldl (fun acc a => recCallSupplies G a acc) (recCallSupplies G e.getAppFn acc)
+  | .lam _ t b _ | .forallE _ t b _ => recCallSupplies G b (recCallSupplies G t acc)
+  | .letE _ t v b _ => recCallSupplies G b (recCallSupplies G v (recCallSupplies G t acc))
+  | .mdata _ b | .proj _ _ b => recCallSupplies G b acc
+  | _ => acc
+
 /-- **`f.toRef_recS`, step V10.1 (H1, L1)**: the equation between the generated lift of a
 recursion **with a supply** and the model, `(f.L n s … x …).toRef = recLS z' st' n s x.toRef` for
 every fuel, supply and argument, by `PairRecGen.IsRecLS.toRef` with every field of `IsRecLS` and
 `IsRecGS` `rfl` and the step's `toRef` by `simp only`. One fixed parameter (the shape the
 generator lifts `addC` to). Refuses, naming the limit: a base case that allocates (it reads the
 supply, H8); a recursive call that changes the parameter or the supply layout; a step not built
-from number constructors and binary choices over the recursive result. The emitter does not call
+from number constructors and binary choices over the recursive result.
+
+**Shape restriction (step V12 Z5).** `IsRecLS` is generated for **one syntactic recursive call**,
+at `site 0 s`: the layout `recLS` models (the step at `s` draws from `site 1 s`, the call gets
+`site 0 s`). Occurrences of the call with one supply are one call (the equation lemma inlines
+`addTwo`'s `let r := …`). A step with calls at two or more supplies (`addD`: `site 0 s` and
+`site 1 s`, its choice at `site 2 s`) is refused with a message naming the restriction, until
+that layout is modelled (`V10Tests` M6, T4). The emitter does not call
 this: `recToRef` still refuses an allocating recursion (the step after V10). -/
 def recToRefS (L : Name) : MetaM Name := do
   let f := L.getPrefix
@@ -495,6 +514,13 @@ def recToRefS (L : Name) : MetaM Name := do
   -- The step: the recursive call at `site 0 s`, abstracted.
   let st ← forallTelescopeReducing (← inferType (mkConst eqS)) fun xs b => do
     let some (_, l, r) := b.eq? | refuse m!"`{eqS}` is not an equation"
+    -- Z5 (step V12): one syntactic recursive call. Occurrences with one supply are one call (the
+    -- equation lemma inlines a `let`); calls at two supplies are refused, naming the limit.
+    let sups := (recCallSupplies G r #[]).foldl (fun acc e => if acc.contains e then acc else acc.push e) #[]
+    if sups.size ≥ 2 then
+      refuse m!"`{G}`'s step makes recursive calls at {sups.size} supplies: \
+        `IsRecLS` is generated for one syntactic recursive call (step V12 Z5); a step with two or \
+        more calls is refused until its layout is modelled"
     let s0 ← mkAppM ``Cleap.Supply.site #[toExpr (0 : Nat), xs[2]!]
     let rec_ := mkAppN Gc #[xs[0]!, xs[1]!, s0, xs[3]!, xs[4]!]
     let r' ← kabstract r rec_
