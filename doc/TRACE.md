@@ -1762,3 +1762,52 @@ Confirmed by reading at `942cfbc`: the audit's import list is written by hand (`
 | D32 library | A list of path prefixes | A record changes when a lemma is refiled; two checks use two prefixes | **Revise:** one inventory, read by each policy with its own rule |
 | D32 the client boundary | A property to reach (step E3's brief) | Reached for two clients, as a comparison | **Retain**, with explicit expected types; no claim of independence from imports in general |
 | D42 the bits | Derived where needed | Two derivations couldn't be imported together | **Revise** (E3): one owner |
+
+## 89. Design round after steps NEG1, B7, P8, P9, V8, S9 and E4 (`doc/REVIEW-NEG1-B7-P8-P9-V8-S9-E4.md`) → planned verification
+
+All seven open steps are merged. This round keeps the direction and sets the next milestone: one generated query with a constrained pair result whose source meaning, search and displayed answer agree (D41, Q26). It records the status of each step in the decision or question it serves, and the qualifications of the review: what strong negation commits the design to, and the projection theorem that comes before complements (D43); one environment for a pair's source, the guard included (D34); a demand bound for pairs with keys and posts kept apart (Q24); legality per reference (Q27); two obligations for an allocating recursion (Q25); what the audit shows and doesn't (D29, D32); and a scan for instances on owned lifts (D42).
+
+Claims of the review that were run on Lean 4.25.0 at `98c5ab6` before they entered the design:
+
+- **The splitting law.** With sound and negatively complete operands, negative completeness of a strong conjunction is equivalent to the local splitting law (`negComplete_and_iff`); a local weak excluded middle for one side gives the split (`split_of_wem`); negative completeness of a negation against the refutation gives stability (`stable_of_negComplete_not`). No axiom (`doc/TASK-NEG2.md`).
+- **Projection can destroy disjointness.** A hidden bit: disjoint at every full valuation, both true at the empty interface (`hidden_bit`). A local hidden in each conjunct: `x = 0` and `x = 1` both satisfiable (`shared_local`).
+- **Three readers.** Three Boolean requirements, pairwise feasible and jointly impossible (`three_readers`; `doc/TASK-V9.md`).
+- **A mixed atom.** With a number root decided as a successor and a pair root undecided, `n.0 − p.0 ≤ 0` is refused by "all in scope" and by "all through sole constructors", and admitted by `preparePost` with the references in either order; with the number undecided it is refused (`doc/TASK-S10.md`, Z1).
+
+Confirmed by reading: `LegalProbe.probe` still concludes `refsOK`; `cp_derivation` is written by hand and pairs have no `DemandBound` instance; `Supp`'s choice case ranges over every index; the owner check runs on selected instances only. Not run: the review's remarks on a guard that allocates private choices, on bounded support under case and recursion, and on registration omitted by a generator; each is a first test of its brief. Sections 90 to 96 are reserved for steps P10, S10, NEG2, V9, V10, E5 and P11.
+
+| Decision or question | Requirements | Evidence today | Planned |
+| --- | --- | --- | --- |
+| Q24 A demand bound for pairs | L17, L19 | A hand derivation for one pair program (P8) | P10.1, P10.2: the instance in the owner, by the probe's cases; the derivation from `derivation_of_semA` |
+| Q24 Keys and posts apart | L19, L22 | One class with two fields | P10.5: a program where the union over alternatives breaks key consistency and selection at the valuation keeps it |
+| Q24 Generated evidence for a pair result | L16, L22 | Typing only; goodness by hand (P8) | P10.3, P10.4: goodness, bound, order, key consistency |
+| Q27 Legality per reference | L17, L19 | Every reference in scope; the mixed atom refused by both whole-atom rules (run here) | S10.1 to S10.3: the rule, `LegalProbe` through non-refusal, the generated walk |
+| D36 Cost of the walk | L10 | Two counts beside the search (S9) | S10.4: visits and openings apart; no credit policy |
+| D41, Q26 The milestone | L15, L17, L19, L22 | `cp_correct` on number roots; `z6_run` for a scalar result | P11: a generated query over a free pair with `p.0 ≥ 1`; universal coverage; the diagonal; the contradiction in three statements; a fresh client; the join with the source |
+| D34 A guard as a third reader | L15, L17 | A guard on disjoint roots only (P9); `three_readers` (run here) | V9.1, V9.2: the rule with one final valuation; three negatives |
+| D34 The source rule generated | L16 | Applied by hand | V9.3 to V9.5: an emitter for two scalar fields over shared bindings; the guard; registration |
+| D43 Splitting; polarity | L4, L22 | Run here at one valuation | NEG2.1, NEG2.2: over a predicate; the equivalence; a registry keyed by source and sign |
+| D43 The projection theorem | L15, L17 | `hidden_bit`, `shared_local` (run here) | NEG2.3 to NEG2.5: interface, agreement, the answer relation; three binders |
+| D43 Coverage against a specification | L22 | A statement of intent | NEG2.6: vacuity of a self-defined specification; growth of rules |
+| Q25 The lift is the model | L15, L16 | By inspection (V8) | V10.1: `IsRecLS`, generated; the pairing at the actual lift |
+| Q25 Regions; reachable support | L8, L16 | One region typed by hand; `Supp` over every index (read) | V10.2 to V10.4: suffix regions with an overlap check; a predicate beside `Supp`; read sets by term, fuel and supply |
+| D29 What a generator records | L13, L22 | Coverage of registered names (E4) | E5.1: environment additions against records, per generator |
+| D42 Instances on owned lifts | L16 | A check on selected instances (B7) | E5.2: a scan independent of claims |
+| D32 Classification by purpose; the role table | L22 | By imports; eight families by name, two more by position | E5.3, E5.4 |
+| Q24 The binding search | L14 | A census of 42 theorems | Not planned yet: in the census's order |
+| D32 Names that match modules | L16 | Listed (REPORT-E3 F2) | Not planned yet: after E5, alone |
+
+### L23 applied to the decisions this round changes
+
+| Decision | Original assumption | What is known now | Outcome |
+| --- | --- | --- | --- |
+| D43 splitting | A decision of one side is the route (REPORT-NEG1 F4) | It is sufficient; the law itself is equivalent to compound completeness, and weaker routes exist (run) | **Revise:** the equivalence as a lemma; the decision as one route |
+| D43 the order of units | Residual disequality is the second unit (`doc/NEGATION.md`) | Projecting each sign can make both true (run) | **Revise:** the projection theorem first |
+| D43 the index | A typing context (step NEG1's brief) | Every law uses only the admissible set | **Revise:** a predicate inside, the context as the public form |
+| Q27 legality | A second rule for a whole atom (REPORT-S9 F7) | A mixed atom is admitted by the search and refused by both rules (run) | **Revise:** a rule per reference |
+| D34 the guard | A rule above the pair, on disjoint roots (step P9) | A guard on the pair's own unknowns is a reader; pairwise merging is unsound for three (run) | **Revise:** the guard gets a field's protection |
+| D34 merging | Merge by roots and rebuild descendants (step P9's brief, J3) | Coherence fixes children within arity only | **Revise:** whole subtrees; rebuilding as the special case |
+| Q25 support families | Monotone and inside a region (step V8's brief) | The reordered rule asks nothing of the family | **Revise:** no monotonicity; the conditions sit with the producers of the premises |
+| Q24 the demand bound | One overestimate serves both uses | A union over exclusive paths is too coarse for key consistency | **Revise:** keys and posts apart |
+| D29 coverage | Coverage by name closes the audit's gap | It can't see what a generator never recorded | **Retain**, and add a test of registration |
+| D42 the owner check | The instances a claim selects | An unselected global instance can change another client | **Retain**, and add a scan |
