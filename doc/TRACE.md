@@ -1629,6 +1629,19 @@ Complete (B7.1 to B7.6); `doc/reports/REPORT-B7.md`. No claim registered before 
 | B7.6: reusable evidence by annotation, counted once | D32 (Y8) | `@[logic_evidence reusable]`, `#logic_evidence_census` (`Capability.lean`); `B7Evidence.lean` |
 | B7.6: wording for a pair result and for the depth of the constructor check; one encoder for pairs | D39, D32 (Y9, Y10) | `Typing.lean`, `faithfulCheckDepth` (`Capability.lean`); O10 `PairSourceGen.lean`; `PairResultRun.lean`, `PairSource.lean` (migration equalities) |
 
+## 87. Step NEG1 (TASK-NEG1.md): evidence for two polarities, the laws in Lean
+
+Complete (NEG1.1 to NEG1.5); `doc/reports/REPORT-NEG1.md`. No search, solver, attribute, command or syntax; every theorem of the definitions module depends on no axiom.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| NEG1.1: `Evidence Γ` (positive and negative propositions on valuations, disjoint at every admissible valuation: coherent and well-typed in `Γ`); `and`, `or`, `~` | D43, D39 (W1, W2; L1) | `KicsLean/Negation.lean` (`Admissible`, `Evidence`, `and_disjoint`, `or_disjoint`, `not_disjoint`) |
+| NEG1.2: involution and both dualities as equalities of evidence; an undetermined goal leaves `P ∨ ~P` and `P ∧ ~P` undetermined | D43, L22 (W3, W4; L2, L3) | `not_not`, `not_and`, `not_or` (`rfl`), `undet_em`, `undet_contra`, `contra_pos_false`; at Fred: `fred_em_contra` (`Cleap/Tests/Negation.lean`) |
+| NEG1.3: soundness against a source proposition, preserved; exactness; the two completeness halves apart; completeness under `~` with stability as a hypothesis; the split of a refuted conjunction; the rejected reading of `~` | L15, D41, D43 (W5–W8, W10, W11; L4–L7) | `Sound.and/or/not`, `Exact.and/or/not_neg`, `PosComplete`, `NegComplete`, `posComplete_not_iff`, `negComplete_not_iff`, `PosComplete.not_neg`, `ofPos_not_negComplete_iff`, `neg_and_of_refuted`, `NegComplete.and`, `weakNot_swap_fails`, `weakNot_involution_fails`; instances `split_needs_completeness`, `refutation_not_neg`, `ofPos_negComplete_all_iff`, `swap_fails` |
+| NEG1.4: an open predicate with neither polarity, then refuted after growth; `Even` exact, `Even 3` refuted by inversion | D43, L4, L15 (W8, W9; L8–L10) | `extend`, `extend_keeps`, `Sound.extend`, `consistent_of_sound`; `bird_fred_undet`, `bird_sound_all`, `bird_sound_tweety`, `bird2_fred_neg`, `bird2_sound`, `bird2_tweety_pos`, `evenEv_exact`, `even3_neg`, `not_even3` |
+| NEG1.5: emptiness is a gap; it refutes with two stated premises | L17, L22, D41 (L11, L12) | `empty_is_gap`; `refute_of_empty`, `PosComplete.refute`, `even3_refuted_by_emptiness`, `emptiness_without_completeness` |
+| C1 to C4: axioms pinned per declaration; the scope pair; the coin; no statement about fuel, search, probes or solvers | D24, D43 | `axiomReport`, `scope_pair`, `coin`, `vocabularyReport` (`Cleap/Tests/Negation.lean`); both modules listed in `scripts/check-classical.sh` |
+
 ## 88. Design round after step E3, its review and `doc/NEGATION.md` (D43) → planned verification
 
 Step E3 is done; step B7 is under way; steps S9, P8, P9 and V8 are open and unchanged, each with a dated note about what E3 moved. This round keeps the architecture and the priority of the constrained-pair work. It brings D43 and the rewording of the third remark on negation, which PR 172 made in `doc/DESIGN.md`, into the design doc, so the two are identical again; D43 gains its rejected alternatives and requirements. It records step E3's boundary and its limits (D32), the audit's reach and the inventory that is planned for it (D29), and one owner for the lifted bits (D42). Sections 81 to 85 stay reserved for steps S9, P8, P9, V8 and B7; 86 and 87 are reserved for steps E4 and NEG1.
