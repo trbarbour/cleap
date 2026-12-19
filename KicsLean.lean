@@ -54,6 +54,7 @@ import KicsLean.Grounding
 import KicsLean.RigidCond
 import KicsLean.AtomTheory
 import KicsLean.Branch
+import KicsLean.Prepare
 import KicsLean.BranchSearch
 import KicsLean.BranchPrune
 import KicsLean.BranchRounds
@@ -92,5 +93,6 @@ import KicsLean.AliasMatrix
 import KicsLean.S7Matrix
 import KicsLean.PairField
 import KicsLean.S8Matrix
+import KicsLean.S9Matrix
 import KicsLean.SplitComplete
 import KicsLean.Negation

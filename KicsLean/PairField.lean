@@ -29,9 +29,13 @@ a class is changed.
 * **The store through X5.** Opening a single-constructor ID with its one constructor loses no
   valuation that holds: a well-typed coherent valuation satisfies the opening
   (`holds_open_iff`). On a valid branch, opening one reachable, undecided single-constructor ID
-  keeps the branch valid and makes its fields reachable (`open_one`): the projection is then S7's
-  case. The search would open each unopened single-constructor ancestor of a projection, top-down,
-  then build the S7 store on the opened branch; the chain is `open_one` repeated (P6).
+  keeps the branch valid and makes its fields reachable (`open_one`, now in `KicsLean.Prepare`): the
+  projection is then S7's case. Since step S9 the search does this at a post (`preparePost`); the
+  chain is `open_one` repeated (`prepareID_spec`).
+* **S9.** `SolePath`: a path of single-constructor parents. On every valid branch the walk
+  succeeds on such a path (`prepareID_ok_of_solePath`): a parent is undecided or decided with its
+  one constructor (`decision_sole`). So a post on number fields of pairs is never refused
+  (`preparePost_ok_of_solePath`), which gives the legality of the derivation (`KicsLean.S9Matrix`).
 -/
 
 namespace KicsLean
@@ -146,23 +150,6 @@ theorem joint_of_leaf {solver : List Atom → Verdict} {credit : Nat} {b : Branc
 end Pinned
 
 /-! ## X5: admission of a projection by type -/
-
-/-- The arity of the one constructor of a single-constructor type code: a pair has one, with two
-fields; numbers and booleans have two constructors. -/
-def TypeCode.sole : TypeCode → Option Nat
-  | .prod _ _ => some 2
-  | _ => none
-
-/-- A term of a single-constructor type code has that constructor's arity. -/
-theorem TypeCode.arity_of_sole {s : TypeCode} {a : Nat} (hs : s.sole = some a) {g : GTerm}
-    (hg : matchesTypeCode s g = true) : g.ctorIs 0 a = true := by
-  cases s with
-  | nat => cases hs
-  | bool => cases hs
-  | prod c d =>
-    cases hs
-    match g, hg with
-    | .app 0 [_, _], _ => rfl
 
 /-- **X5. Live by type.** A root; or a field of a live parent that is decided with a constructor
 having that field (`Reach`'s step); or a field of a live parent that is **undecided** (read through
@@ -357,62 +344,106 @@ theorem holds_open_iff {σ : Valuation} {b : Branch} {p : ID} {s : TypeCode} {a 
   · intro h
     exact ⟨h.coherent, h.wellTyped, ((sat_cons σ _ _).mp h.sat).2, h.atoms⟩
 
-/-- The one constructor of a single-constructor type code fits an ID of that type code. -/
-theorem ctorOK_sole {p : ID} {s : TypeCode} {a : Nat} (hty : typeCodeOf S p = some s)
-    (ha : s.sole = some a) : CtorOK S p 0 a := by
-  unfold CtorOK
-  rw [hty]
+end Live
+
+/-! ## S9: the walk succeeds on a path of single-constructor parents -/
+
+/-- **A path of single-constructor parents**, the map aside: every parent on the path has a
+single-constructor type code with that field. A number field of a pair (`p.0`), of a nested pair
+(`q.1.0`), and a root are such paths; a field of a number is not. -/
+def SolePath (S : TypingCtx) : ID → Prop
+  | .prog _ => True
+  | .arg t p => SolePath S p ∧ ∃ s a, typeCodeOf S p = some s ∧ s.sole = some a ∧ t < a
+
+/-- `SolePath`, as a function. -/
+def solePathB (S : TypingCtx) : ID → Bool
+  | .prog _ => true
+  | .arg t p => solePathB S p && match (typeCodeOf S p).bind TypeCode.sole with
+    | some a => decide (t < a)
+    | none => false
+
+theorem solePathB_sound (S : TypingCtx) : ∀ i, solePathB S i = true → SolePath S i
+  | .prog _, _ => trivial
+  | .arg t p, h => by
+    simp only [solePathB, Bool.and_eq_true] at h
+    refine ⟨solePathB_sound S p h.1, ?_⟩
+    have h2 := h.2
+    split at h2
+    · rename_i a hs
+      cases ht : typeCodeOf S p with
+      | none => rw [ht] at hs; cases hs
+      | some s => rw [ht] at hs; exact ⟨s, a, rfl, hs, of_decide_eq_true h2⟩
+    · cases h2
+
+section Sole
+
+variable {S : TypingCtx}
+
+/-- On a compatible map, a decided ID of a single-constructor type code carries that constructor:
+its arity is the sole arity. -/
+theorem decision_sole {D : DecisionMap} (hC : Compatible S D) {p : ID} {k a' : Nat}
+    (hd : D.decision p = some (.ctor k a')) {s : TypeCode} {a : Nat} (hty : typeCodeOf S p = some s)
+    (ha : s.sole = some a) : a' = a := by
+  have hm : (D.canon p, Decision.ctor k a') ∈ D := lookup_mem hd
+  have hok : CtorOK S (D.canon p) k a' := hC _ hm
+  unfold CtorOK at hok
+  rw [typeCodeOf_canon hC, hty] at hok
+  obtain ⟨fs, hfs, hlen⟩ := hok
   cases s with
   | nat => cases ha
   | bool => cases ha
-  | prod c d => cases ha; exact ⟨[c, d], rfl, rfl⟩
+  | prod c d =>
+    cases ha
+    match k, hfs with
+    | 0, hfs =>
+      simp only [TypeCode.ctors, List.getElem?_cons_zero, Option.some.injEq] at hfs
+      subst hfs
+      simpa using hlen.symm
 
-/-- **Opening one ID (the store through X5, one step).** On a valid branch, opening a reachable,
-undecided ID of a single-constructor type code with its one constructor adds the binding at the
-representative, keeps the branch valid (well-scoped, compatible, every reference still reachable),
-makes each of the ID's fields reachable, and changes no valuation that holds. A projection of an
-unopened pair whose own parent path is opened is thereby reduced to S7's case. Opening a chain of
-unopened ancestors is this step repeated top-down (not proved here: P6). -/
-theorem open_one {b : Branch} (hV : b.Valid S) {p : ID} (hp : b.map.Reach [] p)
-    (hd : b.map.decision p = none) {s : TypeCode} {a : Nat} (hty : typeCodeOf S p = some s)
-    (ha : s.sole = some a) :
-    ∃ D', b.map.addBinds [(p, .ctor 0 a)] = some D' ∧ (Branch.mk D' b.log).Valid S ∧
-      (∀ t, t < a → D'.Reach [] (.arg t p)) ∧
-      ∀ σ, b.Holds S σ ↔ (Branch.mk D' b.log).Holds S σ := by
-  have hl : b.map.lookup (b.map.canon p) = none := hd
-  have hadd : b.map.addBinds [(p, .ctor 0 a)] = some ((b.map.canon p, .ctor 0 a) :: b.map) := by
-    simp only [addBinds, addBind, hl]
-  have hbs : BindsWS' b.map [(p, .ctor 0 a)] := ⟨⟨hp, fun _ h => nomatch h⟩, fun _ _ => trivial⟩
-  have hws' := addBinds_wellScoped hV.ws hbs hadd
-  have hsub : ∀ e ∈ b.map, e ∈ (b.map.canon p, Decision.ctor 0 a) :: b.map :=
-    fun e he => List.mem_cons_of_mem _ he
-  have hC' : Compatible S ((b.map.canon p, .ctor 0 a) :: b.map) :=
-    addBinds_compatible hV.compat (fun e he => by
-      simp only [List.mem_singleton] at he; subst he; exact ctorOK_sole hty ha) hadd
-  refine ⟨_, hadd, ⟨hws', hC', fun e he x hx => ?_, hV.keys⟩, fun t ht => ?_, fun σ => ?_⟩
-  · obtain ⟨hr, hty'⟩ := hV.refs e he x hx
-    exact ⟨Reach.extends hV.ws hws' hsub hr, hty'⟩
-  · refine ⟨Reach.extends hV.ws hws' hsub hp, .inl ⟨0, a, ?_, ht⟩⟩
-    -- the representative of `p` is unchanged, and now carries the constructor
-    let D' : DecisionMap := (b.map.canon p, .ctor 0 a) :: b.map
-    have hkey : D'.ScopedIn (b.map.canon p) := hws'.keys _ List.mem_cons_self
-    have hlook : D'.lookup (b.map.canon p) = some (.ctor 0 a) := by
-      simp [D', DecisionMap.lookup, List.lookup]
-    have hfix : D'.canon (b.map.canon p) = b.map.canon p :=
-      canon_fix hws' hkey (fun j h => by rw [hlook] at h; cases h)
-    have hc : D'.canon p = b.map.canon p := by rw [← canon_extends hws' hsub p, hfix]
-    show D'.lookup (D'.canon p) = some (.ctor 0 a)
-    rw [hc, hlook]
-  · constructor
-    · intro h
-      refine ⟨h.coherent, h.wellTyped, (addBinds_sat_iff hV.ws hbs hadd h.coherent).mpr
-        ⟨h.sat, (sat_cons σ _ _).mpr ⟨?_, fun _ h => by cases h⟩⟩, h.atoms⟩
-      exact TypeCode.arity_of_sole ha (h.wellTyped _ _ hty)
-    · intro h
-      exact ⟨h.coherent, h.wellTyped,
-        ((addBinds_sat_iff hV.ws hbs hadd h.coherent).mp h.sat).1, h.atoms⟩
+/-- **The walk of one reference succeeds** on every valid branch, when the reference's parents all
+have single-constructor type codes: each parent is undecided (and opened) or decided with its one
+constructor (`decision_sole`); a representative is never an alias. -/
+theorem prepareID_ok_of_solePath {L : AtomLog} : ∀ (x : ID), SolePath S x → ∀ {D : DecisionMap},
+    Branch.Valid S ⟨D, L⟩ → ∃ D', prepareID S x D = .ok D'
+  | .prog _, _, D, _ => ⟨D, rfl⟩
+  | .arg t p, ⟨hp, s, a, hty, ha, ht⟩, D, hV => by
+    obtain ⟨D₁, h₁⟩ := prepareID_ok_of_solePath p hp hV
+    have hV₁ := (prepareID_spec p hV h₁).1
+    simp only [prepareID, h₁]
+    cases hd : D₁.decision p with
+    | none =>
+      simp only [hty, Option.bind_some, ha, ht, if_true]
+      exact ⟨_, rfl⟩
+    | some d =>
+      cases d with
+      | ctor k a' =>
+        have := decision_sole hV₁.compat hd hty ha
+        subst this
+        simp only [ht, if_true]
+        exact ⟨_, rfl⟩
+      | alias j => exact absurd hd (lookup_canon_ne_alias hV₁.ws p j)
 
-end Live
+theorem prepareRefs_ok_of_solePath {L : AtomLog} : ∀ (xs : List ID), (∀ x ∈ xs, SolePath S x) →
+    ∀ {D : DecisionMap}, Branch.Valid S ⟨D, L⟩ → ∃ D', prepareRefs S xs D = .ok D'
+  | [], _, D, _ => ⟨D, rfl⟩
+  | x :: xs, h, D, hV => by
+    obtain ⟨D₁, h₁⟩ := prepareID_ok_of_solePath x (h x List.mem_cons_self) hV
+    have hV₁ := (prepareID_spec x hV h₁).1
+    simp only [prepareRefs, h₁]
+    exact prepareRefs_ok_of_solePath xs (fun y hy => h y (List.mem_cons_of_mem _ hy)) hV₁
+
+/-- **A post on number fields of pairs is never refused** on a valid branch: the walk opens what
+it must, and each reference is a number. -/
+theorem preparePost_ok_of_solePath {b : Branch} (hV : b.Valid S) {a : LinAtom}
+    (h : ∀ x ∈ a.refs, SolePath S x ∧ typeCodeOf S x = some .nat) :
+    ∃ D', preparePost S b.map a = .ok D' := by
+  have hV0 : Branch.Valid S ⟨b.map, []⟩ := ⟨hV.ws, hV.compat, (fun _ h => nomatch h), List.nodup_nil⟩
+  obtain ⟨D', hD'⟩ := prepareRefs_ok_of_solePath a.refs (fun x hx => (h x hx).1) hV0
+  have hall : a.refs.all (fun x => typeCodeOf S x == some .nat) = true :=
+    List.all_eq_true.mpr fun x hx => by simp [(h x hx).2]
+  exact ⟨D', by simp only [preparePost, hD', hall, if_true]⟩
+
+end Sole
 
 /-! ## Axioms (pinned) -/
 
@@ -428,7 +459,7 @@ end Live
 #guard_msgs in #print axioms KicsLean.LinAtom.refsOK_of_refsOKT
 /-- info: 'KicsLean.holds_open_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms KicsLean.holds_open_iff
-/-- info: 'KicsLean.open_one' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms KicsLean.open_one
+/-- info: 'KicsLean.preparePost_ok_of_solePath' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms KicsLean.preparePost_ok_of_solePath
 
 end KicsLean

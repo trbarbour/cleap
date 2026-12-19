@@ -1613,6 +1613,27 @@ Confirmed by reading: `erase_good` and `realize_good` are stated at the empty sc
 | D32 reading a statement | Positions kept in one place (step P6) | A change of binders still shifts them | **Revise:** a checked decoder by name |
 | D36 the witnessed leaf | A pair's witness and the store's model are combined | The search already builds one valuation for any typed value | **Retain** the certificate; record the one valuation and its quantifiers |
 
+## 81. Step S9 (TASK-S9.md): the transition at a post, opening a pair without losing the discovery proof
+
+Complete (S9.0 to S9.4); `doc/reports/REPORT-S9.md`. One operation prepares a post; the search, the refusal report and the derivation use it; the derivation's universe holds the roots of the posted atoms' references. `Certified`, `ModelCert` and every statement of `Cleap/Bridge/Statement.lean` are unchanged.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| S9.0 (Z1, I1): the term's roots are empty; the opened map is outside them; the old size bound fails; today's refusal pinned | Q27, D36 | `S9.roots_nil`, `S9.not_rootsIn`, `S9.old_bound_fails`, `S9.i1_old` (`KicsLean/S9Matrix.lean`) |
+| S9.1 (X1, X2): one operation that prepares a post, top-down, through representatives | Q27, D36, D41 | `prepareID`, `prepareRefs`, `preparePost`, `Prep` (`KicsLean/Prepare.lean`) |
+| S9.1 (X3, Z2): valid result, valuations kept both ways, references reachable, extension, idempotence; agreement with today's admission | Q27, L17, D37 | `prepareID_spec`, `prepareRefs_spec`, `preparePost_spec`, `preparePost_idem`, `preparePost_of_refsOK`, `preparePost_refused`; `S9.z2_cases` |
+| S9.1 (X4, I6): no branching; the walk's cost and the openings, apart from nodes | Q27, Q20 | `prepareCost`, `Prep.openings`, `S9.t_branching`; `S9.i6` |
+| S9.2 (X5, X6, Z3): the enlarged universe, the invariant and the size bound under opening; `N.L.roots` unchanged | Q27, D36, Q20 | `univRoots`, `roots_sub_univRoots`, `refs_sub_univRoots`, `DInv.roots`, `dstep`, `size_le`, `derive_aux` (`KicsLean/Derive.lean`) |
+| S9.3 (Z4): the switch, in one change: the child of a post, refusal and its reasons read `preparePost`; S1–S4, witnessed labels, `searchIStages_cert`, `Certified.of_good_typed` unchanged in statement | Q27, D36, D37, L19 | `bchildren`, `refusedP`, `refusalOf`, `refusalOf_deadField_iff`, `refusalOf_wrongType_iff`, `bchildren_valid`, `covers_step` (`KicsLean/BranchSearch.lean`) |
+| S9.3 (Z5): the derivation from success and the run theorems, with legality stated through `preparePost` | Q27, D36, Q20 | `RefsLegal`, `RefsLegal.of_refsOK`, `RootRefs.legal`, `LegalS.refsLegal`, `derivation_of_semA_legal` |
+| S9.3 (X8): the walk succeeds on a path of single-constructor parents; a number's field stays dead; a pair operand stays a wrong type | Q27, Q21 | `SolePath`, `decision_sole`, `prepareID_ok_of_solePath`, `preparePost_ok_of_solePath` (`KicsLean/PairField.lean`); `S9.i4` |
+| S9.4 (Z6, I2): the brief's term: derivation at every valuation, the run, the witness's reading | Q27, L14 | `S9.derivation_of_guards`, `S9.z6_derivation`, `S9.z6_run`, `S9.z6_witness`, `S9.i2` |
+| S9.4 (I3): the leaf refuted | Q27 | `S9.i3` |
+| S9.4 (Z7): nested, and through an alias in both orientations | Q27, D37 | `S9.z7_nested`, `S9.z7_alias`, `S9.z7_alias'`, `S9.z7_derivation` |
+| S9.4 (Z8): two projections in one atom, and in two atoms | Q27 | `S9.z8_one`, `S9.z8_two`, `S9.z8_second`, `S9.z8_derivation` |
+| I5: records, K7 and the benchmarks of REPORT-C3b | L19 | Unchanged: every pin builds; one module-closure pin gains `KicsLean.Prepare` (`Cleap/Bridge/PairRouteClient.lean`) |
+| The new modules on the migration list; axioms pinned | L13, A1 V6 | `scripts/check-classical.sh`; `#print axioms` pins |
+
 ## 82. Step P8 (TASK-P8.md): a constrained pair through the running search
 
 Complete (P8.1 to P8.6); `doc/reports/REPORT-P8.md`. `(x, x)` under `x ≥ 1` runs through the witness stream and is certified, source-sound and covered at the default schedule, each from the general theorems at the product type. One pinned test changed (I5: a pair-valued query is now certified, `ClaimsTypingTests` W4).

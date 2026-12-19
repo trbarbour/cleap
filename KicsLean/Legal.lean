@@ -4,8 +4,10 @@ import KicsLean.AtomGuard
 # KicsLean.Legal: legality of atom references, generic over the shape (step S5.1, C2)
 
 doc/TASK-S5.md, A2/A3, with Fable's design (REPORT-S5). The reference premise of the derivation
-(`RefsLegal`, in `KicsLean.Derive`) asks that every atom posted at a branch passes `refsOK` there:
-each referenced ID is live under the branch's map and has the type code of numbers. Goodness and
+(`RefsLegal`, in `KicsLean.Derive`) asks that every atom posted at a branch is prepared there
+(`preparePost`, step S9); this module gives the stronger `refsOK` (each referenced ID is reachable
+under the branch's map and has the type code of numbers), and `RefsLegal.of_refsOK` turns it into
+legality. The walk below accepts no projection of an unopened pair (step S9, X9: see REPORT-S9). Goodness and
 typing say nothing about atom references (A1: they stay unchanged), so legality is a predicate of
 its own, shaped like goodness (`ScopeShape.SW`):
 

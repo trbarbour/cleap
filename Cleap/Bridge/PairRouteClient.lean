@@ -72,7 +72,8 @@ run_meta do
 /-! ## The closure (step E3.0)
 
 doc/TASK-E3.md E3.0, C2. The modules of the package that the generator's closure holds, pinned
-(150 when step E3 started, with 13 of the test tree; REPORT-E3 lists them). Any new entry is a
+(150 when step E3 started, with 13 of the test tree; REPORT-E3 lists them; 134 since step S9 added
+`KicsLean.Prepare`). Any new entry is a
 change this pin shows. -/
 
 /-- The modules of the package (`Cleap`, `KicsLean`) imported, sorted. -/
@@ -86,7 +87,7 @@ def closure : MetaM (List Name) := do
 def testTree : MetaM (List Name) := do
   return (← closure).filter fun m => (`Cleap.Tests).isPrefixOf m || m == `KicsLean.Tests
 
-/-- info: 133 -/
+/-- info: 134 -/
 #guard_msgs in
 run_meta do logInfo m!"{(← closure).length}"
 
@@ -207,6 +208,7 @@ info: [Cleap.Bridge.CaseRec,
  KicsLean.OpenAnswer,
  KicsLean.Order,
  KicsLean.Parallel,
+ KicsLean.Prepare,
  KicsLean.Products,
  KicsLean.Proofs,
  KicsLean.RefSolver,
