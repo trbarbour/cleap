@@ -56,6 +56,11 @@ class HoleScalar (α : Type) (β : outParam Type) [Semantics α β] (a : outPara
   /-- A total value above an approximate one. -/
   top : Val a → β
   le_top : ∀ w, w ⊑ Faithful.enc (top w)
+  /-- **Totality** (step V11, Fable's ruling 1 item 2): every ground term of the type code is the
+  ground term of a value, so a well-typed root always holds one. -/
+  gr_onto : ∀ g, matchesTypeCode code g = true → ∃ u, g = gr u
+  /-- The decoder reads a value's ground term back (what a pair's decoder asks of its fields). -/
+  decode_gr : ∀ u, Semantics.decode (α := α) (gr u) = some u
 
 export HoleScalar (code hole gr)
 
@@ -88,6 +93,10 @@ instance : HoleScalar Bit.L Bit .bit where
     | .bot => .bot
     | .zero => .zero
     | .one => .one
+  gr_onto
+    | .app 0 [], _ => ⟨.zero, rfl⟩
+    | .app 1 [], _ => ⟨.one, rfl⟩
+  decode_gr u := by cases u <;> rfl
 
 open Cleap.Tests (N)
 open KicsLean.Tests.Milestone (num)
@@ -112,6 +121,13 @@ theorem le_encN : ∀ (v : Val .nat), v ⊑ encN (peN (PairComplete.totN v)) := 
     | nzero => exact absurd hv.symm (Nat.succ_ne_zero _)
     | succ u => exact .succ (ih u (Nat.succ.inj hv))
 
+/-- Every ground term of type code `nat` is a numeral. -/
+theorem num_onto : ∀ g, matchesTypeCode .nat g = true → ∃ k, g = num k
+  | .app 0 [], _ => ⟨0, rfl⟩
+  | .app 1 [g], h => by
+    obtain ⟨k, rfl⟩ := num_onto g h
+    exact ⟨k + 1, rfl⟩
+
 instance : HoleScalar Cleap.Tests.N.L N .nat where
   code := .nat
   hole := Cleap.Tests.N.L.hole
@@ -128,6 +144,59 @@ instance : HoleScalar Cleap.Tests.N.L N .nat where
     rw [Cleap.Tests.N.L.ofVal_toVal]
   top w := peN (PairComplete.totN w)
   le_top := le_encN
+  gr_onto g h := by
+    obtain ⟨k, rfl⟩ := num_onto g h
+    exact ⟨Cleap.Tests.N.L.ofVal k, by rw [Cleap.Tests.N.L.toVal_ofVal]⟩
+  decode_gr u := by
+    show (KicsLean.N.L.decode (num (Cleap.Tests.N.L.toVal u))).map Cleap.Tests.N.L.ofVal = some u
+    rw [KicsLean.N.L.decode_num, Option.map_some, Cleap.Tests.N.L.ofVal_toVal]
+
+/-! ### A pair of such types, as one root (step V11, J1; Fable's ruling 1)
+
+A free pair is realised by **one** hole on its root, not by two fresh scalar holes: the pair's
+code is the product of its fields' codes, its ground terms are the pair constructor over its
+fields'. Its meaning is the joint one (`ProdJoint.sem`): what the root holds, decoded. The class
+name `HoleScalar` is now a misnomer for this instance (recorded in REPORT-V11; nothing renamed). -/
+
+section PairHole
+
+variable {α₁ α₂ β₁ β₂ : Type} [Semantics α₁ β₁] [Semantics α₂ β₂] {a b : Ty}
+  [Faithful β₁ a] [Faithful β₂ b] [h₁ : HoleScalar α₁ β₁ a] [h₂ : HoleScalar α₂ β₂ b]
+
+/-- The pair above an approximate pair, fieldwise. -/
+def pairTop : Val (.pair a b) → β₁ × β₂
+  | .pair w₁ w₂ => (HoleScalar.top (α := α₁) w₁, HoleScalar.top (α := α₂) w₂)
+  | .bot => (HoleScalar.top (α := α₁) .bot, HoleScalar.top (α := α₂) .bot)
+
+instance instHolePair : HoleScalar (Prod.L α₁ α₂) (β₁ × β₂) (.pair a b) where
+  code := .prod (HoleScalar.code α₁) (HoleScalar.code α₂)
+  hole := Prod.L.hole
+  gr u := .app 0 [HoleScalar.gr (α := α₁) u.1, HoleScalar.gr (α := α₂) u.2]
+  gr_matches u := by
+    simp only [matchesTypeCode, HoleScalar.gr_matches, Bool.and_self]
+  sem_hole σ₁ σ₂ i h := by
+    show Sem.ofOption (Cleap.Std.ProdJoint.decodePair α₁ α₂ (σ₁ i)) =
+      Sem.ofOption (Cleap.Std.ProdJoint.decodePair α₁ α₂ (σ₂ i))
+    rw [h]
+  inst_hole σ i u h := by
+    show Sem.ofOption (Cleap.Std.ProdJoint.decodePair α₁ α₂ (σ i)) = _
+    rw [h]
+    simp only [Cleap.Std.ProdJoint.decodePair, HoleScalar.decode_gr, Sem.ofOption]
+  top := pairTop
+  le_top
+    | .pair w₁ w₂ => .pair (HoleScalar.le_top (α := α₁) w₁) (HoleScalar.le_top (α := α₂) w₂)
+    | .bot => .bot
+  gr_onto
+    | .app 0 [g₁, g₂], h => by
+      simp only [matchesTypeCode, Bool.and_eq_true] at h
+      obtain ⟨u₁, rfl⟩ := HoleScalar.gr_onto (α := α₁) g₁ h.1
+      obtain ⟨u₂, rfl⟩ := HoleScalar.gr_onto (α := α₂) g₂ h.2
+      exact ⟨(u₁, u₂), rfl⟩
+  decode_gr u := by
+    show Cleap.Std.ProdJoint.decodePair α₁ α₂ (.app 0 [_, _]) = _
+    simp only [Cleap.Std.ProdJoint.decodePair, HoleScalar.decode_gr]
+
+end PairHole
 
 end Scalars
 

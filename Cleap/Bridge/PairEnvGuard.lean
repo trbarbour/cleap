@@ -1,4 +1,5 @@
 import Cleap.Bridge.PairEnv
+import Cleap.Bridge.PairEnvJoint
 
 /-!
 # Cleap.Bridge.PairEnvGuard: the environment rule with a guard as a third reader (step V9.1)
@@ -249,21 +250,29 @@ theorem SourceLevel.env_guard_rule {S : TypingCtx} {P : Program (Prod.L α₁ α
       ∃ n σ, OK S σ ∧ Ext n₀ σ₀ n σ ∧ Instance σ (B n) v)
     (hm : MergeExt3 (β₁ := β₁) (β₂ := β₂) S ExtG Ext C A B) :
     SourceLevel S (lets bs (.guard ec (.pair e₁ e₂))) Faithful.enc P := by
+  -- Since step V11: the meaning-free core (`PairEnvJoint.env_core`) with the guard reader the
+  -- constraint's truth and the result reader both fields' instances.
+  let G : Nat → Valuation → Prop := fun n σ => (C n).holds σ = true
+  let R : Nat → Valuation → β₁ × β₂ → Prop := fun n σ w => Instance σ (A n) w.1 ∧ Instance σ (B n) w.2
+  have core := PairEnvJoint.env_core (β := β₁ × β₂) bs ec (.pair e₁ e₂) env G R hbs
+    (fun ρ w hb dc de => by
+      rw [enc_pair] at de
+      obtain ⟨d₁, d₂⟩ := Derives.pair_pair_iff.mp de
+      exact hbc ρ w.1 w.2 hb dc d₁ d₂)
+    sG
+    (fun n σ w hσ ⟨ia, ib⟩ => by
+      rw [enc_pair]; exact Derives.pair_pair_iff.mpr ⟨sA n σ w.1 hσ ia, sB n σ w.2 hσ ib⟩)
+    (fun n₀ σ₀ w h₀ dc de => by
+      rw [enc_pair] at de
+      obtain ⟨d₁, d₂⟩ := Derives.pair_pair_iff.mp de
+      -- Each reader extends the realisation; one merge of all three.
+      obtain ⟨n₃, σ₃, h₃, x₃, hc⟩ := cG n₀ σ₀ h₀ dc
+      obtain ⟨n₁, σ₁, h₁, x₁, i₁⟩ := cA n₀ σ₀ w.1 h₀ d₁
+      obtain ⟨n₂, σ₂, h₂, x₂, i₂⟩ := cB n₀ σ₀ w.2 h₀ d₂
+      obtain ⟨n, σ, hσ, hh, ia, ib⟩ := hm n₀ σ₀ n₃ σ₃ n₁ σ₁ w.1 n₂ σ₂ w.2 h₀ h₃ h₁ h₂ x₃ x₁ x₂ hc i₁ i₂
+      exact ⟨n, σ, hσ, hh, ia, ib⟩)
   rintro ⟨u, v⟩
-  rw [enc_pair, answers_guard_mk_iff hP, obs_lets_guard_pair_iff]
-  constructor
-  · rintro ⟨-, -, ρ, hb, dc, d₁, d₂⟩
-    -- 1. One realisation of the shared bindings, for an environment all three readers use.
-    obtain ⟨n₀, σ₀, h₀, hle⟩ := hbc ρ u v hb dc d₁ d₂
-    -- 2. Each reader extends it.
-    obtain ⟨n₃, σ₃, h₃, x₃, hc⟩ := cG n₀ σ₀ h₀ (dc.env_mono hle)
-    obtain ⟨n₁, σ₁, h₁, x₁, i₁⟩ := cA n₀ σ₀ u h₀ (d₁.env_mono hle)
-    obtain ⟨n₂, σ₂, h₂, x₂, i₂⟩ := cB n₀ σ₀ v h₀ (d₂.env_mono hle)
-    -- 3. One merge of all three.
-    exact hm n₀ σ₀ n₃ σ₃ n₁ σ₁ u n₂ σ₂ v h₀ h₃ h₁ h₂ x₃ x₁ x₂ hc i₁ i₂
-  · rintro ⟨n, σ, hσ, hc, ia, ib⟩
-    exact ⟨Faithful.total u, Faithful.total v, env n σ, hbs n σ hσ, sG n σ hσ hc,
-      sA n σ u hσ ia, sB n σ v hσ ib⟩
+  rw [core (u, v), answers_guard_mk_iff hP]
 
 /-! ### `env_rule` as the case of a guard that always succeeds -/
 
