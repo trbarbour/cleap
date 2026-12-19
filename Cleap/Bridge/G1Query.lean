@@ -13,11 +13,14 @@ the graph theorems. The queries:
 
 What is checked here:
 
-* **G1.3, Y1.** `#logic_graph` emits the two halves at the public environment and the two statements
-  of X3, each one application of its universal theorem to generated arguments.
+* **G1.3, Y1.** The graph requests (since step G2: `#logic_graph q public x`, then
+  `#logic_graph_sound q` and `#logic_graph_covers q`) emit the two halves at the public environment
+  and the two statements of X3, each one application of its universal theorem to generated
+  arguments. Since step G2 the closed halves `q.snd`, `q.cmpF` are derived from the open ones, so
+  `#logic_pairing` is not run (A7 of doc/TASK-G2.md).
 * **Y2.** The existing closed claims, `SourceSound` and `Covered` of the query's source term, follow
-  from the graph by hiding the public assignment, and are the generated `q.sound` and `q.covered`
-  statements.
+  from the graph by hiding the public assignment; they have the statements of the generated
+  `q.sound` and `q.covered`.
 * **T2.** The graph of `succFree` mentions the public root only: it is `v = x + 1` at the public
   root's value `x` (`succFree_graph`, a check of the reading, not used by any claim), and changing
   the private root, or any choice identifier, changes no statement (`succFree_private`).
@@ -43,12 +46,39 @@ namespace Cleap.Bridge.G1Query
 @[logic] def dblFree : N := let x : N := free; dbl x
 
 /--
-info: Cleap.Bridge.G1Query.dblFree.cmpF: 17 rule applications: Cleap.Bridge.PairGenRules.CmpF.letC ×1, Cleap.Bridge.PairCompleteF.Cmp.toF ×3, Cleap.Bridge.PairComplete.Cmp.free ×1, Cleap.Bridge.PairComplete.Supp.hole ×1, Cleap.Bridge.PairRec.CmpF.recNat ×1, Cleap.Bridge.PairComplete.Cmp.var ×2, Cleap.Bridge.PairComplete.Cmp.nzero ×1, Cleap.Bridge.PairComplete.Supp.zero ×1, Cleap.Bridge.PairRecGen.CmpF.succ ×2, Cleap.Bridge.PairComplete.Supp.succ ×2, KicsLean.N.L.Approx.succ ×2
-Cleap.Bridge.G1Query.dblFree.snd: 8 rule applications: Cleap.Bridge.PairSound.Snd.let_ ×1, Cleap.Bridge.PairSound.Snd.free ×1, Cleap.Bridge.PairRec.Snd.recNat ×1, Cleap.Bridge.PairSound.Snd.var ×2, Cleap.Bridge.PairSound.Snd.nzero ×1, Cleap.Bridge.PairSound.Snd.succ ×2
-reference forms: [Cleap.Bridge.G1Query.dbl.toRef_rec]
+info: #logic_graph Cleap.Bridge.G1Query.dblFree public x: leading unknown 0, public root [0]
+added: [Cleap.Bridge.G1Query.dblFree.body,
+ Cleap.Bridge.G1Query.dblFree.opened,
+ Cleap.Bridge.G1Query.dblFree.pub,
+ Cleap.Bridge.G1Query.dblFree.graph,
+ Cleap.Bridge.G1Query.dblFree.pubTyped]
 -/
 #guard_msgs in
-#logic_pairing dblFree
+#logic_graph dblFree public x
+
+/--
+info: #logic_graph_sound Cleap.Bridge.G1Query.dblFree: public root [0]
+Cleap.Bridge.G1Query.dblFree.sndAt: 6 rule applications: Cleap.Bridge.PairRec.Snd.recNat ×1, Cleap.Bridge.PairSound.Snd.var ×2, Cleap.Bridge.PairSound.Snd.nzero ×1, Cleap.Bridge.PairSound.Snd.succ ×2
+Cleap.Bridge.G1Query.dblFree.snd: derived from Cleap.Bridge.G1Query.dblFree.sndAt by the `let` rule (snd_of_open)
+added: [Cleap.Bridge.G1Query.dblFree.sndAt,
+ Cleap.Bridge.G1Query.dblFree.graphSound,
+ Cleap.Bridge.G1Query.dblFree.soundAt,
+ Cleap.Bridge.G1Query.dblFree.snd]
+-/
+#guard_msgs in
+#logic_graph_sound dblFree
+
+/--
+info: #logic_graph_covers Cleap.Bridge.G1Query.dblFree at Cleap.Bridge.defaultSchedule: public root [0]
+Cleap.Bridge.G1Query.dblFree.cmpAt: 13 rule applications: Cleap.Bridge.PairRec.CmpF.recNat ×1, Cleap.Bridge.PairComplete.Cmp.var ×2, Cleap.Bridge.PairCompleteF.Cmp.toF ×2, Cleap.Bridge.PairComplete.Cmp.nzero ×1, Cleap.Bridge.PairComplete.Supp.zero ×1, Cleap.Bridge.PairRecGen.CmpF.succ ×2, Cleap.Bridge.PairComplete.Supp.succ ×2, KicsLean.N.L.Approx.succ ×2
+Cleap.Bridge.G1Query.dblFree.cmpF: derived from Cleap.Bridge.G1Query.dblFree.cmpAt by the `let` rule (cmpF_of_open, realisation premise realizes_nat)
+added: [Cleap.Bridge.G1Query.dblFree.cmpAt,
+ Cleap.Bridge.G1Query.dblFree.cmpF,
+ Cleap.Bridge.G1Query.dblFree.graphCovers,
+ Cleap.Bridge.G1Query.dblFree.coversAt]
+-/
+#guard_msgs in
+#logic_graph_covers dblFree
 
 /--
 info: #logic_derive_claims Cleap.Bridge.G1Query.dblFree at Cleap.Bridge.defaultSchedule:
@@ -59,22 +89,6 @@ info: #logic_derive_claims Cleap.Bridge.G1Query.dblFree at Cleap.Bridge.defaultS
 -/
 #guard_msgs in
 #logic_derive_claims dblFree
-
-/--
-info: #logic_graph Cleap.Bridge.G1Query.dblFree at Cleap.Bridge.defaultSchedule: public root [0]
-Cleap.Bridge.G1Query.dblFree.sndAt: 6 rule applications: Cleap.Bridge.PairRec.Snd.recNat ×1, Cleap.Bridge.PairSound.Snd.var ×2, Cleap.Bridge.PairSound.Snd.nzero ×1, Cleap.Bridge.PairSound.Snd.succ ×2
-Cleap.Bridge.G1Query.dblFree.cmpAt: 13 rule applications: Cleap.Bridge.PairRec.CmpF.recNat ×1, Cleap.Bridge.PairComplete.Cmp.var ×2, Cleap.Bridge.PairCompleteF.Cmp.toF ×2, Cleap.Bridge.PairComplete.Cmp.nzero ×1, Cleap.Bridge.PairComplete.Supp.zero ×1, Cleap.Bridge.PairRecGen.CmpF.succ ×2, Cleap.Bridge.PairComplete.Supp.succ ×2, KicsLean.N.L.Approx.succ ×2
-added: [Cleap.Bridge.G1Query.dblFree.body,
- Cleap.Bridge.G1Query.dblFree.pub,
- Cleap.Bridge.G1Query.dblFree.graph,
- Cleap.Bridge.G1Query.dblFree.sndAt,
- Cleap.Bridge.G1Query.dblFree.cmpAt,
- Cleap.Bridge.G1Query.dblFree.pubTyped,
- Cleap.Bridge.G1Query.dblFree.graphSound,
- Cleap.Bridge.G1Query.dblFree.graphCovers]
--/
-#guard_msgs in
-#logic_graph dblFree
 
 /-! ## G1.3, Y1: the two statements at their types -/
 
@@ -109,8 +123,11 @@ theorem dblFree_covered_of_graph :
       Cleap.Bridge.scalarView dblFree.L :=
   Cleap.Bridge.Graph.covered_of_graphCovers dblFree.natOnly dblFree.pubTyped dblFree.graphCovers
 
-example : dblFree_sound_of_graph = dblFree.sound := rfl
-example : dblFree_covered_of_graph = dblFree.covered := rfl
+-- The generated `dblFree.sound` and `dblFree.covered` have these statements. Which derivation
+-- they use is checked by their dependencies, not by `rfl` between proofs (A8 of doc/TASK-G2.md):
+-- `Cleap/Bridge/G2Query.lean`, B3.
+example : Cleap.Bridge.SourceSound dblFree.ctx (source% dblFree) Cleap.Bridge.scalarView dblFree.L :=
+  dblFree.sound
 
 /-! ## T2: one public and one private root -/
 
@@ -118,12 +135,39 @@ example : dblFree_covered_of_graph = dblFree.covered := rfl
 @[logic] def succFree : N := let x : N := free; let y : N := free; atom!(y = x + 1) &> y
 
 /--
-info: Cleap.Bridge.G1Query.succFree.cmpF: 11 rule applications: Cleap.Bridge.PairGenRules.CmpF.letC ×2, Cleap.Bridge.PairCompleteF.Cmp.toF ×3, Cleap.Bridge.PairComplete.Cmp.free ×2, Cleap.Bridge.PairComplete.Supp.hole ×2, Cleap.Bridge.PairRoute.CmpF.atom ×1, Cleap.Bridge.PairComplete.Cmp.var ×1
-Cleap.Bridge.G1Query.succFree.snd: 9 rule applications: Cleap.Bridge.PairSound.Snd.let_ ×2, Cleap.Bridge.PairSound.Snd.free ×2, Cleap.Bridge.PairSound.Snd.atom ×1, Cleap.Bridge.PairSound.OpsRel.cons ×2, Cleap.Bridge.PairSound.OpsRel.nil ×1, Cleap.Bridge.PairSound.Snd.var ×1
-reference forms: []
+info: #logic_graph Cleap.Bridge.G1Query.succFree public x: leading unknown 0, public root [0]
+added: [Cleap.Bridge.G1Query.succFree.body,
+ Cleap.Bridge.G1Query.succFree.opened,
+ Cleap.Bridge.G1Query.succFree.pub,
+ Cleap.Bridge.G1Query.succFree.graph,
+ Cleap.Bridge.G1Query.succFree.pubTyped]
 -/
 #guard_msgs in
-#logic_pairing succFree
+#logic_graph succFree public x
+
+/--
+info: #logic_graph_sound Cleap.Bridge.G1Query.succFree: public root [0]
+Cleap.Bridge.G1Query.succFree.sndAt: 7 rule applications: Cleap.Bridge.PairSound.Snd.let_ ×1, Cleap.Bridge.PairSound.Snd.free ×1, Cleap.Bridge.PairSound.Snd.atom ×1, Cleap.Bridge.PairSound.OpsRel.cons ×2, Cleap.Bridge.PairSound.OpsRel.nil ×1, Cleap.Bridge.PairSound.Snd.var ×1
+Cleap.Bridge.G1Query.succFree.snd: derived from Cleap.Bridge.G1Query.succFree.sndAt by the `let` rule (snd_of_open)
+added: [Cleap.Bridge.G1Query.succFree.sndAt,
+ Cleap.Bridge.G1Query.succFree.graphSound,
+ Cleap.Bridge.G1Query.succFree.soundAt,
+ Cleap.Bridge.G1Query.succFree.snd]
+-/
+#guard_msgs in
+#logic_graph_sound succFree
+
+/--
+info: #logic_graph_covers Cleap.Bridge.G1Query.succFree at Cleap.Bridge.defaultSchedule: public root [0]
+Cleap.Bridge.G1Query.succFree.cmpAt: 7 rule applications: Cleap.Bridge.PairGenRules.CmpF.letC ×1, Cleap.Bridge.PairCompleteF.Cmp.toF ×2, Cleap.Bridge.PairComplete.Cmp.free ×1, Cleap.Bridge.PairComplete.Supp.hole ×1, Cleap.Bridge.PairRoute.CmpF.atom ×1, Cleap.Bridge.PairComplete.Cmp.var ×1
+Cleap.Bridge.G1Query.succFree.cmpF: derived from Cleap.Bridge.G1Query.succFree.cmpAt by the `let` rule (cmpF_of_open, realisation premise realizes_nat)
+added: [Cleap.Bridge.G1Query.succFree.cmpAt,
+ Cleap.Bridge.G1Query.succFree.cmpF,
+ Cleap.Bridge.G1Query.succFree.graphCovers,
+ Cleap.Bridge.G1Query.succFree.coversAt]
+-/
+#guard_msgs in
+#logic_graph_covers succFree
 
 /--
 info: #logic_derive_claims Cleap.Bridge.G1Query.succFree at Cleap.Bridge.defaultSchedule:
@@ -134,22 +178,6 @@ info: #logic_derive_claims Cleap.Bridge.G1Query.succFree at Cleap.Bridge.default
 -/
 #guard_msgs in
 #logic_derive_claims succFree
-
-/--
-info: #logic_graph Cleap.Bridge.G1Query.succFree at Cleap.Bridge.defaultSchedule: public root [0]
-Cleap.Bridge.G1Query.succFree.sndAt: 7 rule applications: Cleap.Bridge.PairSound.Snd.let_ ×1, Cleap.Bridge.PairSound.Snd.free ×1, Cleap.Bridge.PairSound.Snd.atom ×1, Cleap.Bridge.PairSound.OpsRel.cons ×2, Cleap.Bridge.PairSound.OpsRel.nil ×1, Cleap.Bridge.PairSound.Snd.var ×1
-Cleap.Bridge.G1Query.succFree.cmpAt: 7 rule applications: Cleap.Bridge.PairGenRules.CmpF.letC ×1, Cleap.Bridge.PairCompleteF.Cmp.toF ×2, Cleap.Bridge.PairComplete.Cmp.free ×1, Cleap.Bridge.PairComplete.Supp.hole ×1, Cleap.Bridge.PairRoute.CmpF.atom ×1, Cleap.Bridge.PairComplete.Cmp.var ×1
-added: [Cleap.Bridge.G1Query.succFree.body,
- Cleap.Bridge.G1Query.succFree.pub,
- Cleap.Bridge.G1Query.succFree.graph,
- Cleap.Bridge.G1Query.succFree.sndAt,
- Cleap.Bridge.G1Query.succFree.cmpAt,
- Cleap.Bridge.G1Query.succFree.pubTyped,
- Cleap.Bridge.G1Query.succFree.graphSound,
- Cleap.Bridge.G1Query.succFree.graphCovers]
--/
-#guard_msgs in
-#logic_graph succFree
 
 /-- The public root is `[0]`; the private root `y` is `[1]`, and the context types both. -/
 example : succFree.pub = [0] := rfl
@@ -277,17 +305,33 @@ theorem succFree_evidence_sound (v : Val .nat) :
 @[logic] def g1bare : N := let x : N := free; N.succ x
 
 /--
-error: #logic_graph: missing [Cleap.Bridge.G1Query.g1bare.natOnly]: run `#logic_pairing Cleap.Bridge.G1Query.g1bare` and `#logic_derive_claims Cleap.Bridge.G1Query.g1bare` first
+error: #logic_graph: name the public binder: `#logic_graph Cleap.Bridge.G1Query.g1bare public x`, `x` one of the leading unknowns [x] (A4 of doc/TASK-G2.md: position decides nothing)
 -/
 #guard_msgs in
 #logic_graph g1bare
+
+/--
+error: #logic_graph: `y` is not a leading unknown of `Cleap.Bridge.G1Query.g1bare` (a binder `let y := free` before anything else); its leading unknowns are [x]
+-/
+#guard_msgs in
+#logic_graph g1bare public y
+
+/--
+error: #logic_graph_sound: missing [Cleap.Bridge.G1Query.g1bare.body,
+ Cleap.Bridge.G1Query.g1bare.opened,
+ Cleap.Bridge.G1Query.g1bare.pub,
+ Cleap.Bridge.G1Query.g1bare.graph,
+ Cleap.Bridge.G1Query.g1bare.pubTyped]: run `#logic_graph Cleap.Bridge.G1Query.g1bare public x` first
+-/
+#guard_msgs in
+#logic_graph_sound g1bare
 
 -- A second request for the same query: nothing is overwritten.
 /--
 error: #logic_graph: `Cleap.Bridge.G1Query.dblFree.body` already exists; the generator does not overwrite or reuse it
 -/
 #guard_msgs in
-#logic_graph dblFree
+#logic_graph dblFree public x
 
 /-! ## Axioms (acceptance criterion 2) -/
 

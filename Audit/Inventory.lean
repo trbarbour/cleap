@@ -95,6 +95,7 @@ def exampleModules : List Entry := [
     (`Cleap.Bridge.G1Mutant, "the mutant test of step G1.4 (T1, Y5)"),
     (`Cleap.Bridge.G1Query, "the query tests of step G1.3 (T2, T4)"),
     (`Cleap.Bridge.G1Scratch, "the scratch test of step G1 (T3)"),
+    (`Cleap.Bridge.G2Query, "the query tests of step G2 (T1-T7, B1-B4)"),
     (`Cleap.Bridge.GeneratedEvidenceTests, ""),
     (`Cleap.Bridge.GuardSupp, ""),
     (`Cleap.Bridge.KxChoice, ""),

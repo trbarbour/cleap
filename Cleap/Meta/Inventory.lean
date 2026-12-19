@@ -243,7 +243,7 @@ def bridgeModules : List Entry := [
     (`Cleap.Bridge.Faithful, ""),
     (`Cleap.Bridge.FaithfulProd, ""),
     (`Cleap.Bridge.Graph, ""),
-    (`Cleap.Bridge.GraphGen, "the generator command `#logic_graph` (step G1.3); imports the bridge"),
+    (`Cleap.Bridge.GraphGen, "the generator commands `#logic_graph`, `#logic_graph_sound`, `#logic_graph_covers` (steps G1.3, G2); imports the bridge"),
     (`Cleap.Bridge.NoAtomRules, ""),
     (`Cleap.Bridge.PVal, ""),
     (`Cleap.Bridge.PairCase, ""),
