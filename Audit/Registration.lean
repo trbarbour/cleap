@@ -388,15 +388,10 @@ initialize knownSeenExt : SimplePersistentEnvExtension Name (Array Name) ←
     addImportedFn := fun arrs => arrs.foldl (· ++ ·) #[] }
 
 /-- **Known gaps** (Fable's ruling, 6): exact names, in the real fixtures, of declarations a generator
-emits and records nowhere, pinned until the fix (step E5.1b: the lifter records `T.L.instLifted` in
-`generatedExt`). An entry no check meets is stale and fails `#registration_complete`; a name not here
+emits and records nowhere, pinned until their fix. Empty since step E5.1b, when the lifter began to
+record `T.L.instLifted` in `generatedExt`, its one entry until then. An entry no check meets is stale and fails `#registration_complete`; a name not here
 fails its check. Synthetic fixtures (C1) get no entry. -/
-def knownUnrecorded : List Name :=
-  [`Cleap.Bridge.E5Registration.Col.L.instLifted,
-   `Cleap.Bridge.E5Registration.Tree.L.instLifted,
-   `Cleap.Bridge.E5Registration.Box.L.instLifted,
-   `Cleap.Bridge.E5Registration.Ev.L.instLifted,
-   `Cleap.Bridge.E5Registration.Od.L.instLifted]
+def knownUnrecorded : List Name := []
 
 /-- **C3**: the entry points with no check, the checks of no entry point, and stale known gaps. -/
 def missingChecks (entries checked : Array EntryPoint) (known seen : List Name) : List String :=
