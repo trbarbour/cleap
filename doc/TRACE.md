@@ -2154,3 +2154,22 @@ Follows `doc/REVIEW-B8-V11-G2-NEG3-P13-S12-E7-V13.md`. Design text only; seven b
 | One decision for both visits and both counters | D36 | REPORT-S12 |
 | Keys for a guarded value passed into a call, by a rule at the binding | Q24, L19 | REPORT-P13 F1; `doc/TASK-P14.md` |
 | An instantiated summary is checked as a table; a callee at its delegated root is a use on that owner | Q25 | Run on `3064c76`: instantiation, identity and root checks pass, `check` fails; `doc/TASK-V15.md` |
+
+## 114. Step NEG4 (TASK-NEG4.md): what a certified negative answer is; runs in claims; absence
+
+Complete (NEG4.1 to NEG4.5); `doc/reports/REPORT-NEG4.md`. NEG3's statements unchanged but N6's rename (`IsComplement.decides` → `IsComplement.graph_or_answer_of_decidable`).
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| NEG4.1 (N1): graph validity and evidence validity | D43 | `Valid` (graph), `Spec.ev`, `EvValid`, `EvValid.valid`, `evValid_true_iff` (`KicsLean/NegCertified.lean`); T1 `t1_valid`, `t1_not_evValid` (`Cleap/Bridge/NEG4Tests.lean`) |
+| NEG4.1 (N2, B1): an evidence display yields `NegSound`, then the graph guarantee; a display of graph refutations yields none | D43, D41 | `EvDisplay`, `EvDisplay.negSound`, `EvDisplay.resultsSound`, `RefutationDisplay`, `EvDisplay.toDisplay`; `t1_not_negSound` |
+| NEG4.1 (N3, B2): the upgrade under refutation completeness | D43 | `Valid.evValid_of_refComplete`, `Display.upgrade`; T2 `t2_upgrade` |
+| NEG4.1 (N4): satisfiability apart from validity; a claimed witness is carried | D43 | `Witness`, `Witness.not_of_unsat`, `evValid_of_unsat`, `EvDisplay.Witnessed`, `Witnessed.rel`; T3 `t3_false`, `t3w` |
+| NEG4.2 (N5): each run-specific row prints its run; the strong claim only for one run; conflicting registrations refused | D43 | `claimRun?`, `negClaimEntries`, `negClaimFind`, `#logic_neg_claims` (`Cleap/Meta/NegClaim.lean`); T4 (`mixed`, `single`) and T5 (`Cleap/Bridge/NEG4ConflictA.lean`, `NEG4ConflictB.lean`) pinned |
+| NEG4.3 (N6, B3): an exact decision is the split with both soundnesses; the graph or its negation in `Prop`; no decider | D43 | `PosSound`, `ExactDecision`, `ExactDecision.signed`, `graph_or_not`, `not_both`; `atom_exactDecision`; rename in `KicsLean/Complement.lean` |
+| NEG4.4 (N7): absence as the request of `Spec.noResult`; a semantic obligation, no snapshot | D43 | `Absent`, `absent_iff_not_noResult`, `absent_of_answer`, `Run.ofEvidence`, `negSound_ofEvidence`, `coversRules_ofEvidence` |
+| NEG4.4 (N8, B4): absence licensed by a rule: a false guard atom in front of any body, by inversion | D43 | `AbsRule`, `AbsRule.excl`, `absCheck`, `absCheck_sound`, `absSpec`, `absRun`, `absent_of_check`, `absent_numGraph` (`Cleap/Bridge/NEG4Absence.lean`); `b4`, `b4_check`, `b4_request`, `b4_one` |
+| NEG4.4 (N9, B5): an empty search of the positive rules refutes nothing | D43, L24 | `NegSound.no_answer_of_noRules`; `b5` on the open predicate |
+| NEG4.4 (T6): the successor query: `(2, 4)` excluded, absence at `2` refused | D43 | `t6` |
+| NEG4.5 (N10, B6, T7): the runtime atom reaches the bounds procedure with meaning and the natural-number domain kept; refusals by name | D43, D9, D37 | `toLin`, `Refusal`, `toLin_truth`, `toLin_truth_xAt`, `emptyOnNat_false`, `ofLin`, `toLin_ofLin` (`Cleap/Bridge/NEG4Atom.lean`); `t7_negX`, `t7_xLeNeg1` |
+| Criterion 1: no classical axiom in B1–B6 | L13 | `#print axioms` pins (at most `propext`) |

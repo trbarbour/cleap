@@ -103,6 +103,9 @@ migrated=(
   'Cleap/Bridge/G2Query.lean'
   # Step NEG3 (doc/TASK-NEG3.md): what a complement is.
   'KicsLean/Complement.lean' 'Cleap/Meta/NegClaim.lean' 'Cleap/Bridge/NEG3Complement.lean'
+  # Step NEG4 (doc/TASK-NEG4.md): certified negative answers, absence, the runtime atom.
+  'KicsLean/NegCertified.lean' 'Cleap/Bridge/NEG4Absence.lean' 'Cleap/Bridge/NEG4Atom.lean'
+  'Cleap/Bridge/NEG4ConflictA.lean' 'Cleap/Bridge/NEG4ConflictB.lean' 'Cleap/Bridge/NEG4Tests.lean'
 )
 
 pattern='(\bopen\s+Classical\b|(^|[^.[:alnum:]_])classical\b|\bClassical\.(byCases|em|choice)\b)'
