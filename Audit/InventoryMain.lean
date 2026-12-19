@@ -7,7 +7,8 @@ Usage: `lake exe inventory [TREE]` (default: the repository). Reads every `.lean
 except the excluded directories (`.lake`, `.git`, `scripts`: the other checks' fixture trees), parses
 each header with Lean's own header parser (`Lean.parseImports'`, as Lake does), and runs
 `Audit.Inventory.check` against the inventory compiled into this program. Exit code 0 when the tree
-conforms, 1 on a violation (each printed), 2 on an unreadable tree.
+conforms, 1 on a violation (each printed), 2 on an unreadable tree. Since step E6.1 it also checks that
+only the modules of `Audit.Inventory.auditRunModules` name the audit's record of what it checked.
 
 It depends only on the two inventory modules, so it builds and runs without the rest of the project
 (Fable's ruling on E4, 4). A new top-level directory is scanned too: its modules are unclassified
@@ -45,15 +46,20 @@ def main (args : List String) : IO UInt32 := do
     return 2
   let files ← scan 32 tree .anonymous
   let mut mods : Array (Name × List Name) := #[]
+  let mut texts : Array (Name × String) := #[]
   for (m, p) in files do
     try
-      let h ← parseImports' (← IO.FS.readFile p) p.toString
+      let text ← IO.FS.readFile p
+      let h ← parseImports' text p.toString
       mods := mods.push (m, (h.imports.map (·.module)).toList)
+      texts := texts.push (m, text)
     catch e =>
       IO.eprintln s!"inventory: cannot read the header of {p}: {e}"
-      return 2
+      return (2 : UInt32)
   let errs := Audit.Inventory.check Audit.Inventory.inventory Audit.Inventory.exceptedEdges mods.toList
     Audit.Inventory.separateModules
+  -- Step E6.1: only the audit commands write what the audit checked.
+  let errs := errs ++ Audit.Inventory.auditRunViolations texts.toList
   for e in errs do IO.eprintln s!"inventory: {e}"
   if errs.isEmpty then
     IO.println s!"inventory: {mods.size} modules, each in one category; imports follow the table \

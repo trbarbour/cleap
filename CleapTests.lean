@@ -4,6 +4,9 @@ import Cleap.Tests.CapabilityRecordChecked
 import Cleap.Tests.AuditCycle
 import Cleap.Tests.AuditSelfTest
 import Cleap.Tests.E5RogueInstance
+import Cleap.Tests.E6GateFixture
+import Cleap.Tests.E6GateJob
+import Cleap.Tests.E6GateJobGated
 import Cleap.Tests.Operators
 import Cleap.Tests.OpenAnswer
 import Cleap.Tests.SortedAnswers

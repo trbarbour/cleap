@@ -35,6 +35,7 @@ def exampleModules : List Entry := [
     (`Audit.Main, "tooling leaf"),
     (`Audit.Registration, "tooling: the registration check of step E5.1"),
     (`Audit.TestSubjects, "tooling leaf"),
+    (`Audit.Types, "tooling: the type audit of step E6.2"),
     (`Bench, ""),
     (`BenchY4, ""),
     (`Cleap.Bridge.AllocRec, "registers a claim for one allocating recursion"),
@@ -42,6 +43,7 @@ def exampleModules : List Entry := [
     (`Cleap.Bridge.AtomPairedGen, ""),
     (`Cleap.Bridge.AtomPairedGenF, "imports the example `Cleap.Bridge.AtomPairedGen` (H3)"),
     (`Cleap.Bridge.AuditAll, ""),
+    (`Cleap.Bridge.AuditGates, "the count gate's audit job (step E6.1)"),
     (`Cleap.Bridge.Axioms, "a pin of axioms (step E5.3: example import dropped; a pin is a leaf, J7)"),
     (`Cleap.Bridge.AxiomsOpen, "pins axioms of `Cleap.Bridge.OpenPaired`'s theorems (`#print axioms OpenPaired.b1`, …): the import is used by its commands (step E5.3)"),
     (`Cleap.Bridge.B4Tests, ""),
@@ -284,7 +286,10 @@ def fixtureModules : List Entry := [
     (`AuditFixtures.ClassicalComments, ""),
     (`AuditFixtures.ClassicalText, ""),
     (`Cleap.Tests.AuditSelfTest, ""),
-    (`Cleap.Tests.E5RogueInstance, "an instance on an owned lift outside its owner (step E5.2, C4)")
+    (`Cleap.Tests.E5RogueInstance, "an instance on an owned lift outside its owner (step E5.2, C4)"),
+    (`Cleap.Tests.E6GateFixture, "a declared count gate, audited by no production job (step E6.1, T2)"),
+    (`Cleap.Tests.E6GateJob, "a job that imports a gate and doesn't audit it (step E6.1, T2)"),
+    (`Cleap.Tests.E6GateJobGated, "T2's control: the same job with the gate audit (step E6.1)")
   ]
 
 /-- An import that the table forbids, kept until the part that removes it (H13). -/
@@ -300,9 +305,10 @@ structure ExceptedEdge where
 Fable's ruling on E4 (3): ask before adding an entry. -/
 def exceptedEdges : List ExceptedEdge := []
 
-/-- **The audit's jobs (H6, H8)**: the modules that run `#audit_generated` for production code.
-Their union must visit every generated name of every non-fixture module (`lake exe coverage`). -/
-def auditJobs : List Name := [`Cleap.Bridge.AuditAll]
+/-- **The audit's jobs (H6, H8; step E6.1)**: the modules that run the audit commands for production
+code: `AuditAll` (`#audit_generated`, `#audit_types`) and `AuditGates` (`#count_gate_audit`). What their
+own commands report having checked must equal the pairs recorded in the inventory (`lake exe coverage`). -/
+def auditJobs : List Name := [`Cleap.Bridge.AuditAll, `Cleap.Bridge.AuditGates]
 
 /-- **Modules loaded on their own** by the coverage check (H6): each cannot share one environment
 with the rest, for the reason given. Each must contribute no generated name of its own (checked). -/
@@ -405,12 +411,41 @@ def check (inv : List (Name × Category × String)) (excepted : List ExceptedEdg
       | _, _ => pure ()
   return out.toList
 
-/-- **The coverage comparison (H6)**, by name: the generated names each module contributes
-(`expected`: name and module) that no audit job visited. A missing name fails even when the totals
-agree (C5). -/
-def coverageGaps (expected : List (Name × Name)) (visited : NameSet) : List String :=
-  expected.filterMap fun (n, m) =>
-    if visited.contains n then none
-    else some s!"H6: {n} (generated in {m}) is visited by no audit job"
+/-- **The coverage comparison** (step E4 H6, step E6.1 Q1): pairs of audit kind and declaration name.
+`expected` holds what the recording extensions hold (kind, name, recording module), `checked` what the
+audit jobs report having run (kind, name). A missing pair fails even when the totals agree (C5 of E4);
+a checked pair nothing expects fails too, so the two sets must be equal. Both differences are printed. -/
+def coverageDiff (expected : List (String × Name × Name)) (checked : List (String × Name)) :
+    List String := Id.run do
+  let key (k : String) (n : Name) : Name := Name.str n k
+  let chk : NameSet := checked.foldl (fun s (k, n) => s.insert (key k n)) {}
+  let exp : NameSet := expected.foldl (fun s (k, n, _) => s.insert (key k n)) {}
+  let mut out : Array String := #[]
+  for (k, n, m) in expected do
+    unless chk.contains (key k n) do
+      out := out.push s!"E6: {k} {n} (recorded in {m}) is checked by no audit job"
+  let mut seen : NameSet := {}
+  for (k, n) in checked do
+    unless exp.contains (key k n) || seen.contains (key k n) do
+      seen := seen.insert (key k n)
+      out := out.push s!"E6: {k} {n} is reported checked by an audit job, but no module of the inventory records it"
+  return out.toList
+
+/-- **The modules that may name the audit's record of what it checked** (step E6.1): the extension
+in `Cleap.Meta.Ext` that holds it and its writer, `auditRunTokens`. A job's record is trusted as the audit command's own
+report (REPORT-E6), so no other module may write it; `lake exe inventory` checks the sources. -/
+def auditRunModules : List Name :=
+  [`Audit.Coverage, `Audit.Types, `Cleap.Meta.Audit, `Cleap.Meta.CountGate, `Cleap.Meta.Ext]
+
+/-- The tokens that name the record (built here so that this module doesn't contain them). -/
+def auditRunTokens : List String := ["auditRun" ++ "Ext", "record" ++ "Checked"]
+
+/-- The modules outside `auditRunModules` whose source names the record (`files`: module, text). -/
+def auditRunViolations (files : List (Name × String)) : List String :=
+  files.filterMap fun (m, text) =>
+    if auditRunModules.contains m then none
+    else match auditRunTokens.find? (fun t => (text.splitOn t).length > 1) with
+      | some t => some s!"E6: {m} names `{t}`; only the audit commands may write what the audit checked ({auditRunModules})"
+      | none => none
 
 end Audit.Inventory

@@ -27,7 +27,7 @@ is private to `KicsLean/CapsuleCount.lean`. This module is the only other place 
   only when `P.run` is definitionally the program of `q` (`Cleap.Meta.programOf`).
 * **`#count_gate q`** reports the gate as a capability row: *checked by the generator*, not
   proved (M4). `#logic_capabilities` (`Cleap/Meta/Capability.lean`) is outside this step's files.
-* **`#count_gate_audit`** lists every declaration of the package whose value or type mentions
+* **`#count_gate_audit`** records the gates it checked (`auditRunExt`, step E6.1) and lists every declaration of the package whose value or type mentions
   `KicsLean.CountGate` or one of its constants and is neither in `KicsLean/CapsuleCount.lean`
   nor declared by `count_gate`. A private constructor does not stop the `constructor` tactic,
   and a gate of one program is a gate of every program definitionally equal to it (both
@@ -343,6 +343,9 @@ syntax (name := countGateAudit) "#count_gate_audit" : command
 def elabCountGateAudit : CommandElab := fun _ => do
   let bypasses ← liftTermElabM gateBypasses
   let n := (gateDeclExt.getState (← getEnv)).size
+  -- What this run checked, for the coverage check (step E6.1, doc/TASK-E6.md Q1): every declared
+  -- gate in this environment, whose uses the walk above has read. Pass or fail is the caller's pin.
+  recordChecked .gate ((gateDeclExt.getState (← getEnv)).toList.map (·.2)).toArray
   logInfo m!"count gate audit: {n} gates declared by `count_gate`; made without it: [{", ".intercalate (bypasses.toList.map toString)}]"
 
 end Cleap.Meta

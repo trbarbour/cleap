@@ -44,7 +44,11 @@ An added inductive type is accounted for when all of these hold:
 2. it is not `unsafe`;
 3. a declaration this invocation recorded uses it in its type or value (computed), so the audit's
    dependency walk (check 3) reaches it.
-No other name is admitted by prefix.
+No other name is admitted by prefix. Since step E6.2 (doc/TASK-E6.md Q3) a generator also records each
+inductive type it emits in `generatedTypeExt`, which the type audit (`Audit/Types.lean`) reads. The
+clause above stays the fixtures' own account, independent of that record: a type the clause admits and
+`generatedTypeExt` did not gain fails the check (`TYPE NOT RECORDED`). `generatedTypeExt` is not a row of
+the recording table, so a recorded type the clause doesn't admit stays in the remainder.
 
 ## Source (Fable's ruling, 4)
 
@@ -238,6 +242,8 @@ structure Outcome where
   remainder : Array Name := #[]
   /-- Names a recording row gained that the invocation did not add (reported, not a fault). -/
   recordedElsewhere : Array Name := #[]
+  /-- Types the types' clause admits that `generatedTypeExt` did not gain (step E6.2): a fault. -/
+  typesUnrecorded : Array Name := #[]
   deriving Inhabited
 
 /-- What an invocation did, as captured. -/
@@ -251,6 +257,8 @@ structure Capture where
   skeletons : Array Name := #[]
   /-- `@[logic]` definitions in the command. -/
   logicDefs : Nat := 0
+  /-- Types `generatedTypeExt` gained (step E6.2). -/
+  typesRecorded : Array Name := #[]
 
 /-- **Sorts the added names** (J1, J2): recorded; types; source; auxiliaries, whose parent chain must
 end at one of those (computed to a fixed point); known gaps; remainder. -/
@@ -301,7 +309,8 @@ def classify (cap : Capture) (known : List Name) : CoreM Outcome := do
       fun c => let (k, p) := (admitted.find? c).get!; (c, k, p)
     known := rest.filter known.contains
     remainder := rest.filter (!known.contains ·)
-    recordedElsewhere := sortN ((cap.recorded.filter (!addedSet.contains ·.1)).map (·.1)) }
+    recordedElsewhere := sortN ((cap.recorded.filter (!addedSet.contains ·.1)).map (·.1))
+    typesUnrecorded := sortN (types.filter (!cap.typesRecorded.contains ·)) }
 
 /-- A tactic lemma as reported: `_simp_<n>` (the module's counter elided). -/
 def tacticLemmaShape (c : Name) : String :=
@@ -322,6 +331,7 @@ def Outcome.report (o : Outcome) : MessageData := Id.run do
   for n in o.known do lines := lines.push m!"  known unrecorded {n} (step E5.1b)"
   for n in o.remainder do lines := lines.push m!"  REMAINDER {n}"
   for n in o.recordedElsewhere do lines := lines.push m!"  recorded, not added here: {n}"
+  for n in o.typesUnrecorded do lines := lines.push m!"  TYPE NOT RECORDED {n} (generatedTypeExt)"
   return MessageData.joinSep lines.toList "\n"
 
 /-! ## Entry points (J3) -/
@@ -434,7 +444,8 @@ def runCaptured (cmd : Syntax) : CommandElabM Capture := do
   let lifted := (Cleap.Meta.liftedTypeExt.getState after).foldl (init := #[]) fun acc k v =>
     if liftedOld.contains k then acc else acc.push v.lifted
   return { added, recorded, lifted, skeletons := gainedValues Cleap.Meta.skeletonExt before after,
-           logicDefs := countLogicAttrs cmd }
+           logicDefs := countLogicAttrs cmd,
+           typesRecorded := gainedArray Cleap.Meta.generatedTypeExt before after }
 
 /-- The first atom of a syntax tree. -/
 partial def firstAtom? (stx : Syntax) : Option String :=
@@ -453,6 +464,8 @@ partial def firstAtom? (stx : Syntax) : Option String :=
   let o ← liftCoreM <| classify cap knownUnrecorded
   unless o.remainder.isEmpty do
     throwError "registration: the {kind.describe} `{e}` emitted {o.remainder.size} declaration(s) that no recording extension holds and no clause accounts for: {o.remainder.toList} (J1 of doc/TASK-E5.md)\n{o.report}"
+  unless o.typesUnrecorded.isEmpty do
+    throwError "registration: the {kind.describe} `{e}` emitted the inductive type(s) {o.typesUnrecorded.toList} and did not record them in `generatedTypeExt` (Q3 of doc/TASK-E6.md)\n{o.report}"
   unless kw == some "excluded" do modifyEnv fun env => checkedExt.addEntry env (kind, e)
   for n in o.known do modifyEnv fun env => knownSeenExt.addEntry env n
   logInfo m!"registration: {kind.describe} `{e}`: {o.report}"

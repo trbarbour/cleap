@@ -1,4 +1,5 @@
 import Cleap.Meta.Audit
+import Audit.Types
 import Cleap.Tests.Sharing
 import Cleap.Tests.Surface
 import Cleap.Tests.Q16
@@ -138,3 +139,15 @@ info: audit: 2115 generated declarations, structural, axiom-free up to tier 2 ca
 -- it should look for the cost (or split the job, E5.5), not raise the limit.
 set_option maxHeartbeats 1500000 in
 #audit_generated
+
+/-! ## Generated types (step E6.2, doc/TASK-E6.md Q3)
+
+Every inductive type a generator recorded in `generatedTypeExt`: its mutual group, constructors,
+recursors and Lean's auxiliaries (by the rule of step E5), none unsafe or partial, with their axioms
+(`Audit/Types.lean`). The count is pinned with the declarations above. -/
+
+/--
+info: type audit: 72 generated types in 70 groups; 507 constructors, 72 recursors, 1634 auxiliaries; none unsafe or partial; profiles: 1770 none, 515 propext + Quot.sound
+-/
+#guard_msgs in
+#audit_types
