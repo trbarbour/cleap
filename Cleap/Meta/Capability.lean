@@ -2182,15 +2182,11 @@ where
     if let some m := v.constName? then return ← go fuel m
     return s!"not stated: `{n}` is not a reference schedule `KicsLean.refSchedule c`"
 
-/-- **The transitive counts of a claim's evidence** (step B5, O8; REVIEW-B4-V4 P3; step B6, Y8):
-generated dependencies, reusable proved dependencies and hand lemmas for the query. The registered
-theorem itself is the claim, not a dependency. A hand item is **for the query** or **reusable** as
-`@[logic_evidence]` states; otherwise estimated: for the query when its statement mentions a
-declaration of the query (`q.…`) or a hand definition of data (a definition that is neither
-generated nor in the library nor a predicate, such as a supplied specification or view), or when it
-is declared in the query's own module and has no parameter for a program or a source term;
-otherwise reusable (a universal lemma, an encoding's instance). -/
-def countsText (q thm : Name) (ci : ClaimInfo) : MetaM String := do
+/-- The hand items of a claim's record (the theorem itself excepted), split into those **for the
+query** and those **reusable**, by `@[logic_evidence]` where stated and otherwise by the estimate
+below; and whether every one is stated. A function-valued parameter does not make an item reusable
+(step B7, Y8): a view builder and its laws are reusable only when annotated so. -/
+def classifyHand (q thm : Name) (ci : ClaimInfo) : MetaM (Array Name × Array Name × Bool) := do
   let env ← getEnv
   -- A hand definition of data (not a predicate, which is reusable vocabulary such as `NatOnly`).
   let liftedTypes := (liftedTypeExt.getState env).toList.map (·.1 ++ `L)
@@ -2216,8 +2212,46 @@ def countsText (q thm : Name) (ci : ClaimInfo) : MetaM String := do
   let others := ci.byHand.filter (· != thm)
   let stated := others.filter fun n => (findIn evidenceScopeExt env n).isSome
   let hq := others.filter fun n => (findIn evidenceScopeExt env n).getD (estimate n)
-  let est := if stated.size == others.size then "" else " (estimated where no `@[logic_evidence]` states it)"
-  return s!"transitive: generated {ci.generated.size}, reusable {others.size - hq.size}, by hand for the query {hq.size}{est}"
+  return (hq, others.filter (!hq.contains ·), stated.size == others.size)
+
+/-- **The transitive counts of a claim's evidence** (step B5, O8; REVIEW-B4-V4 P3; step B6, Y8):
+generated dependencies, reusable proved dependencies and hand lemmas for the query. The registered
+theorem itself is the claim, not a dependency. A hand item is **for the query** or **reusable** as
+`@[logic_evidence]` states; otherwise estimated: for the query when its statement mentions a
+declaration of the query (`q.…`) or a hand definition of data (a definition that is neither
+generated nor in the library nor a predicate, such as a supplied specification or view), or when it
+is declared in the query's own module and has no parameter for a program or a source term;
+otherwise reusable (a universal lemma, an encoding's instance). -/
+def countsText (q thm : Name) (ci : ClaimInfo) : MetaM String := do
+  let (hq, reusable, allStated) ← classifyHand q thm ci
+  let est := if allStated then "" else " (estimated where no `@[logic_evidence]` states it)"
+  return s!"transitive: generated {ci.generated.size}, reusable {reusable.size}, by hand for the query {hq.size}{est}"
+
+/-- **Uses per query apart from unique library declarations** (step B7, Y8): for each query, its
+claims' hand items for the query and its uses of reusable ones; then the reusable declarations
+across all the queries, each counted once. -/
+elab "#logic_evidence_census " ids:ident* : command => liftTermElabM do
+  let env ← getEnv
+  let mut lines : Array String := #[]
+  let mut unique : Array Name := #[]
+  let mut estimated := false
+  for id in ids do
+    let q := (← realizeGlobalConstNoOverloadWithInfo (mkIdentFrom id (id.getId ++ `L))).getPrefix
+    let keys := #[Capability.certified.key q] ++ coveredKeys env q ++ soundKeys env q
+    let mut forQ : Array Name := #[]
+    let mut uses : Array Name := #[]
+    for k in keys do
+      let some t := slotFind env k | continue
+      let some ci := findIn claimExt env (recordKey k t) | continue
+      let (hq, ru, st) ← classifyHand q t ci
+      unless st do estimated := true
+      for n in hq do unless forQ.contains n do forQ := forQ.push n
+      for n in ru do unless uses.contains n do uses := uses.push n
+    for n in uses do unless unique.contains n do unique := unique.push n
+    lines := lines.push s!"{q}: by hand for the query {forQ.size}, uses of reusable items {uses.size}"
+  let est := if estimated then " (estimated where no `@[logic_evidence]` states it)" else ""
+  logInfo (("\n".intercalate lines.toList) ++
+    s!"\nreusable declarations, each counted once: {unique.size} {unique.toList}{est}")
 
 /-- The short summary of a specification claim (Z8): the schedule, the kind of specification and
 the scope's qualification. -/
