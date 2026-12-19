@@ -1,4 +1,4 @@
-import Cleap.Source.Examples
+import Cleap.Source.Witnesses
 
 /-!
 # Unknowns, equality and guards in the source layer alone (step S3, U1–U8)

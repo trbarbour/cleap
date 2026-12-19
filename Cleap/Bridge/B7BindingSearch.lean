@@ -1,4 +1,7 @@
-import Cleap.Bridge.P6Client
+import Cleap.Bridge.Statement
+import Cleap.Std.ProdInst
+import Cleap.Std.ProdModel
+import Cleap.Std.ProdStep
 
 /-!
 # Cleap.Bridge.B7BindingSearch: what the binding search still uses of `Completes` (step B7, Y5)

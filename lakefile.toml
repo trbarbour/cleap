@@ -2,7 +2,7 @@
 # Lean core only: no dependencies (TASK.md, "Inputs and environment").
 name = "KicsLean"
 version = "0.1.0"
-defaultTargets = ["KicsLean", "bench", "bench-y4", "Experiments", "Cleap", "CleapTests", "CleapCompat", "CleapSource", "CleapBridge", "AuditInventory", "audit", "inventory", "coverage"]
+defaultTargets = ["KicsLean", "bench", "bench-y4", "Experiments", "Cleap", "CleapTests", "CleapCompat", "CleapSource", "CleapBridge", "AuditInventory", "AuditRegistration", "audit", "inventory", "coverage"]
 testDriver = "audit"
 
 # Strict elaboration: no implicit binders introduced by typos.
@@ -38,6 +38,11 @@ roots = ["Audit.Exceptions", "Audit.ExceptionData", "Audit.TestSubjects"]
 [[lean_lib]]
 name = "AuditInventory"
 roots = ["Audit.Inventory", "Audit.InventoryTests"]
+
+# Step E5.1 (doc/TASK-E5.md J1-J3): what a generator emits against what it records.
+[[lean_lib]]
+name = "AuditRegistration"
+roots = ["Audit.Registration"]
 
 # E4.2: the import check on the inventory. Builds from the two inventory modules alone.
 [[lean_exe]]

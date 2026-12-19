@@ -1,5 +1,5 @@
 import Cleap.Bridge.PairCompleteF
-import Cleap.Bridge.AtomPairedGen
+import Cleap.Std.Ground
 import Cleap.Source.Recursion
 
 /-!
