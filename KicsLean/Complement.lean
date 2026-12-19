@@ -14,7 +14,7 @@ statement a negative request meets.
 * **NEG3.1, observations (D1).** A specification carries an observation domain `obs`. Every claim of
   either sign quantifies over it, and every full result of a run carries a proof that its value is
   an observation (`Run.obs_full`): a negative search is never asked to produce, and never returns, a
-  value outside it (for number results, a partial value).
+  value outside it (for number results, an undefined value (⊥ inside)).
 * **NEG3.2, one specification (D2, D5, D6).** `Spec` holds the domain, the public interface, the
   graph, the observations and the declared negative evidence `negEv` (E⁻), with E⁻ → ¬G on the
   observations as a field. A request is a sign; a run of a request is indexed by the specification
@@ -85,15 +85,16 @@ def evidence (S : Spec γ) (v : γ) (hv : S.obs v) : EvidenceOn (Public S.dom S.
   neg ρ := S.negEv ρ v
   disj ρ _ hn hp := S.negEv_excl ρ v hv hn hp
 
-/-- **D5.** The specification whose rules are complete: every value is an observation and the
-declared negative evidence is the graph's refutation. G1's `graphEvidence` is its evidence
-(`evidence_ofComplete`). -/
-def ofComplete (A : Valuation → Prop) (q : Query γ) : Spec γ where
+/-- **D5.** The specification whose rules are complete: the declared negative evidence is the
+graph's refutation, on the observations `obs` (by default every value). With the default, G1's
+`graphEvidence` is its evidence (`evidence_ofComplete`). The query's sign is not read: both requests
+of the result are made from it. -/
+def ofComplete (A : Valuation → Prop) (q : Query γ) (obs : γ → Prop := fun _ => True) : Spec γ where
   dom := A
   iface := q.iface
   graph := q.graph
   invariant := q.invariant
-  obs _ := True
+  obs := obs
   negEv ρ v := ¬ q.graph ρ v
   negEv_invariant v _ _ hag hn hg := hn ((q.invariant v).iff hag |>.mpr hg)
   negEv_excl _ _ _ hn hg := hn hg
@@ -142,6 +143,19 @@ def rel (r : Run S s) (v : γ) (ρ : Valuation) : Prop :=
 theorem rel_invariant (r : Run S s) (v : γ) : S.iface.Invariant (r.rel v) :=
   NegProjection.rel_invariant _ s
 
+/-- A full result satisfied at an extension of `ρ` in the domain answers at `ρ`. -/
+theorem rel_of_mem (r : Run S s) {res : Graph.Result γ} (hr : r.results res)
+    (hg : res.gap = Option.none) {ρ σ : Valuation} (hA : S.dom σ) (hag : S.iface.Agree ρ σ)
+    (hs : res.sat σ) : r.rel res.value ρ :=
+  ⟨_, ⟨res, hr, hg, rfl, rfl⟩, rfl, σ, hA, hag, hs⟩
+
+/-- An answer at `ρ` comes from a full result satisfied at an extension of `ρ` in the domain. -/
+theorem rel_elim (r : Run S s) {v : γ} {ρ : Valuation} (h : r.rel v ρ) :
+    ∃ res, r.results res ∧ res.gap = Option.none ∧ res.value = v ∧
+      ∃ σ, S.dom σ ∧ S.iface.Agree ρ σ ∧ res.sat σ := by
+  obtain ⟨_, ⟨res, hr, hg, hv, rfl⟩, _, σ, hA, hag, hs⟩ := h
+  exact ⟨res, hr, hg, hv, σ, hA, hag, hs⟩
+
 /-- The relation holds only at observations (D1): a full answer carries its value's proof. -/
 theorem obs_of_rel (r : Run S s) {v : γ} {ρ : Valuation} (h : r.rel v ρ) : S.obs v := by
   obtain ⟨_, ⟨res, hr, hg, rfl, rfl⟩, _, _⟩ := h
@@ -155,6 +169,14 @@ def empty (S : Spec γ) (s : Bool) : Run S s where
 theorem rel_empty (v : γ) (ρ : Valuation) : ¬ (empty S s).rel v ρ := by
   rintro ⟨_, ⟨_, h, _⟩, _⟩
   exact h
+
+/-- The run of a round's report (G2's `RoundReport`): its results, given that every full one is
+about an observation. The report's cuts stay beside it as events (D10): they are not results, so
+they enter no answer relation of either sign. -/
+def ofReport (rep : RoundReport γ) (h : ∀ r, rep.results r → r.gap = Option.none → S.obs r.value) :
+    Run S s where
+  results := rep.results
+  obs_full := h
 
 end Run
 
@@ -219,8 +241,8 @@ theorem refComplete_of_refutesAll {r : Run S false} (hs : NegSound r) (ha : Refu
   fun v hv ρ hρ hng => hs.negEv (ha v hv ρ hρ hng)
 
 /-- The specification whose rules are complete (D5) is refutation complete. -/
-theorem refComplete_ofComplete (A : Valuation → Prop) (q : Query γ) :
-    RefComplete (Spec.ofComplete A q) :=
+theorem refComplete_ofComplete (A : Valuation → Prop) (q : Query γ) (obs : γ → Prop) :
+    RefComplete (Spec.ofComplete A q obs) :=
   fun _ _ _ _ hng => hng
 
 /-- The empty negative run is negatively sound, for every specification. -/
@@ -235,13 +257,42 @@ theorem NegSound.excl_branch {ι : Type} {B : ι → Valuation → γ → Prop}
     {ρ : Valuation} (h : r.rel v ρ) (i : ι) : ¬ B i ρ v :=
   fun hb => hs.not_graph h ((hu ρ v).mpr ⟨i, hb⟩)
 
+/-- **An exact split** (E4): a positive and a negative run of one specification such that every
+observation at every public valuation gets an answer of one sign. A property of the pair of runs,
+stated apart from either run's soundness; a negatively sound run alone is an incomplete refutation
+procedure, which may leave valuations with no answer of either sign. -/
+def ExactSplit (p : Run S true) (n : Run S false) : Prop :=
+  ∀ v, S.obs v → ∀ ρ, Public S.dom S.iface ρ → p.rel v ρ ∨ n.rel v ρ
+
+/-- **A complement of `S`** (D3, D7): a negative run of `S` that is negatively sound and covers the
+rules, of a specification whose rules are refutation complete. By `NegSound.excl_branch` it excludes
+every branch of a union; a run of a specification of one branch is a run of another specification,
+and is no complement of the union. -/
+structure IsComplement (r : Run S false) : Prop where
+  sound : NegSound r
+  covers : NegCoversRules r
+  complete : RefComplete S
+
+/-- A complement meets the strong claim (E1). -/
+theorem IsComplement.refutesAll {r : Run S false} (h : IsComplement r) : RefutesAll r :=
+  refutesAll_of h.covers h.complete
+
+/-- A complement decides every observation at every public valuation: the graph holds, or the
+complement answers. -/
+theorem IsComplement.decides {r : Run S false} (h : IsComplement r) (v : γ) (hv : S.obs v)
+    (ρ : Valuation) (hρ : Public S.dom S.iface ρ) (hdec : Decidable (S.graph ρ v)) :
+    S.graph ρ v ∨ r.rel v ρ :=
+  match hdec with
+  | .isTrue hg => .inl hg
+  | .isFalse hng => .inr (h.refutesAll v hv ρ hρ hng)
+
 end Claims
 
 /-! ## NEG3.6: one residual's validity against the family's coverage (D9, E5) -/
 
 section Residual
 
-variable {S : Spec γ}
+variable {S : Spec γ} {s : Bool}
 
 /-- **Validity of one result** (D9): it is full, about an observation, and its `sat` implies its
 sign of the graph at every valuation of the domain. A property of the result alone: it says nothing
@@ -311,6 +362,8 @@ end Residual
 #guard_msgs in #print axioms refutesAll_of
 /-- info: 'KicsLean.Complement.refComplete_of_refutesAll' does not depend on any axioms -/
 #guard_msgs in #print axioms refComplete_of_refutesAll
+/-- info: 'KicsLean.Complement.IsComplement.refutesAll' does not depend on any axioms -/
+#guard_msgs in #print axioms IsComplement.refutesAll
 /-- info: 'KicsLean.Complement.NegSound.excl_branch' does not depend on any axioms -/
 #guard_msgs in #print axioms NegSound.excl_branch
 /-- info: 'KicsLean.Complement.Display.rel_answers' does not depend on any axioms -/
