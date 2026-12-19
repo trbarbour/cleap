@@ -2,6 +2,7 @@ import Cleap.Meta.PairTarget
 import Cleap.Bridge.CaseRec
 import Cleap.Bridge.PairRouteAt
 import Cleap.Bridge.NoAtomRules
+import Cleap.Bridge.CoverJoint
 
 /-!
 # Cleap.Meta.PairGen: the generated pairing of a number query (step V4)
@@ -1015,12 +1016,14 @@ def jointSource? (q : Name) : Elab.TermElabM (Option Name) := do
   try Cleap.Meta.checkSlots q
   catch e => throwError m!"#logic_derive_claims: the slots of `{q}` are not read while one is in conflict: {e.toMessageData}"
   let ty := (← getConstInfo thm).type
-  unless ty.consumeMData.isAppOf `Cleap.Bridge.SourceLevelA do return none
+  -- Through reducible wrappers (a proposition `abbrev`), as registration's `isDefEq` sees it.
+  let tyR ← whnfR ty
+  unless tyR.consumeMData.isAppOf `Cleap.Bridge.SourceLevelA do return none
   let some P ← Cleap.Meta.programOf q
     | throwError m!"#logic_derive_claims: `{q}` has parameters, so its registered source theorem `{thm}` can't be checked against a program"
   let (want, _) ← Cleap.Meta.statementOf .source q P
   unless ← isDefEq ty want do
-    throwError m!"#logic_derive_claims: the registered joint source theorem `{thm}` of `{q}` does not have the statement the query fixes{indentExpr want}\nIt states{indentExpr ty}{← Cleap.Meta.sourceDiffLine ty want}\nNothing is added (C2 of doc/TASK-B8.md)."
+    throwError m!"#logic_derive_claims: the registered joint source theorem `{thm}` of `{q}` does not have the statement the query fixes{indentExpr want}\nIt states{indentExpr ty}{← Cleap.Meta.sourceDiffLine tyR want}\nNothing is added (C2 of doc/TASK-B8.md)."
   return some thm
 
 syntax (name := logicDeriveClaims) "#logic_derive_claims " ident (" at " ident)? : command

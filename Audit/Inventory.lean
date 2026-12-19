@@ -68,6 +68,7 @@ def exampleModules : List Entry := [
     (`Cleap.Bridge.B7Names, ""),
     (`Cleap.Bridge.B7NamesOne, ""),
     (`Cleap.Bridge.B7Owners, "imports the example `Cleap.Bridge.B7Names` (H3)"),
+    (`Cleap.Bridge.B8Abbrev, "a second registration of `qa`'s source, through an abbreviation; the route's lookup only (step B8, Codex review)"),
     (`Cleap.Bridge.B8Bypass, "test only: writes the registry directly, loaded apart from the audit job (step B8, T4/T5)"),
     (`Cleap.Bridge.B8Client, ""),
     (`Cleap.Bridge.B8Diamond, "a local instance changes the fixed statement after registration (step B8)"),

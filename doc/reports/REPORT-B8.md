@@ -49,6 +49,8 @@ No claim statement changed. Nothing renamed. `doc/DESIGN.md` not edited.
 
 **F8. Nothing in the join depends on a name now.** `Correct.of_claims` is applied to the three claims the same request has just checked or reused. The joint route reads the slot, not a name. What remains name-based is the naming of the emitted claims (C4), by design.
 
+**F9. Two fixes from review (Codex, PR 206).** The route recognised a joint theorem by the syntactic head `SourceLevelA` of its type, while registration accepts any definitionally equal type; a theorem stated through a proposition `abbrev` registered but then left soundness and coverage absent. The lookup now looks through reducible wrappers (`whnfR`) and compares and diagnoses the unfolded form (`B8Abbrev`). And `Cleap.Meta.PairGen` now imports `Cleap.Bridge.CoverJoint`, where the coverage theorem the route applies lives; before, a client had to import it separately (the tests did through `P11Query`). The closure pin of `PairRouteClient` grows by that module (137 to 138).
+
 ## 3. Proposals (for the next design round; `doc/DESIGN.md` not edited)
 
 1. **D41:** state that a registration's fixed statement is rebuilt at each use, including instance selection, so a local instance can invalidate it in one module (F2); keep the command's re-check.
