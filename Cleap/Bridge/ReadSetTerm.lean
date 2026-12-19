@@ -23,6 +23,10 @@ step V8's `allocs n s`; of a choice, the union over its **in-range** alternative
 The witness, `tailT`, is outside step V8's class: a choice whose one reachable alternative is a hole
 over an inherited root, and whose unreachable alternatives are the numerals `1, 2, …`.
 
+Step V12 (doc/TASK-V12.md T5): the recursion rule on reachable support (`AllocRec.CmpFR.recNatS`)
+applied to `addC x x` over a scrutinee of the class (`addCxx_cmpFR`), for `tailT` (where step V8's
+form has no instance, `t5_full_refused`) and for `tailF`, whose tail fails (both forms apply).
+
 Nothing here bounds running time by fuel (H9).
 -/
 

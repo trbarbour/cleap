@@ -13,6 +13,8 @@ doc/TASK-V10.md.
   recursion) and `addTwo` (the recursion of step V8's two-branch step `stTwo`).
 * **L2**: step V8's pairing of `allocHaz`, restated at the **actual** lift `allocHaz.L`, through L1.
 * **M1**–**M7** as the brief lists them; each checks decisions one by one, at named sites.
+* Step V12 (doc/TASK-V12.md): T1–T3 (parents and calls, with the walker `callSitesOf`), T4 (M6's
+  refusal of `addD`), T5 (`t5_separating`, `t5_tail_fails`), A2 and A5 on instances, axiom pins.
 -/
 
 namespace Cleap.Bridge.V10Tests
@@ -458,49 +460,46 @@ section V12Regions
 
 open Regions
 open Lean Meta in
+/-- The site digit of `e` when `e` is `site j s` for the level's supply `s`. -/
+def siteDigit (s e : Expr) : MetaM (Option Nat) := do
+  if e.isAppOfArity ``Cleap.Supply.site 2 && e.appArg! == s then
+    return (← whnf e.appFn!.appArg!).rawNatLit?
+  return none
+
+open Lean Meta in
+/-- One pass of the walker, by structural recursion on the term: every application node `f a`
+whose head is the level `G` and whose argument `a` is `site j s` records a recursive call at `j`;
+every `idAt j s` records an allocation at `j`; a `site j s` handed to any other head is refused. -/
+def callSitesGo (G : Name) (s : Expr) : Expr → Array Nat × Array Nat →
+    MetaM (Array Nat × Array Nat)
+  | e@(.app f a), acc => do
+    let mut (recs, allocs) := acc
+    if let some j ← siteDigit s a then
+      if e.getAppFn.isConstOf G then recs := recs.push j
+      else throwError "site {j} is handed to `{e.getAppFn}`, not a recursive call: unclassified"
+    if e.isAppOfArity ``Cleap.Supply.idAt 2 && a == s then
+      if let some j := (← whnf f.appArg!).rawNatLit? then allocs := allocs.push j
+    let acc ← callSitesGo G s f (recs, allocs)
+    if (← siteDigit s a).isSome then return acc else callSitesGo G s a acc
+  | .lam _ t b _, acc => do callSitesGo G s b (← callSitesGo G s t acc)
+  | .forallE _ t b _, acc => do callSitesGo G s b (← callSitesGo G s t acc)
+  | .letE _ t v b _, acc => do
+    callSitesGo G s b (← callSitesGo G s v (← callSitesGo G s t acc))
+  | .mdata _ e, acc => callSitesGo G s e acc
+  | .proj _ _ e, acc => callSitesGo G s e acc
+  | _, acc => return acc
+
+open Lean Meta in
 /-- **The walker (Z2).** The call sites of one level of a generated recursion with a supply, found
-by walking the right side of its successor equation: the digit `j` of every `site j s` passed to
-the level itself (a recursive call) and of every `idAt j s` (a choice the level draws). A digit
-handed to anything else, a higher-order callee included, is reported, not classified. A call
-repeated with one supply is one call site: the equation lemma inlines `addTwo`'s `let r := …`, and
-two occurrences at `site 0 s` are one identity (step V8's stable identity). -/
-partial def callSitesOf (G : Name) : MetaM CallSites := do
+by walking the right side of its successor equation (`callSitesGo`). A digit handed to anything
+else, a higher-order callee included, is refused, not classified. A call repeated with one supply
+is one call site: the equation lemma inlines `addTwo`'s `let r := …`, and two occurrences at
+`site 0 s` are one identity (step V8's stable identity). -/
+def callSitesOf (G : Name) : MetaM CallSites := do
   let eqS ← Cleap.Meta.PairGen.eqnAt G ``Cleap.Tests.N.L.succ
   forallTelescopeReducing (← inferType (mkConst eqS)) fun xs b => do
     let some (_, _, r) := b.eq? | throwError "`{eqS}` is not an equation"
-    let s := xs[2]!
-    let digit (e : Expr) : MetaM (Option Nat) := do
-      let e ← instantiateMVars e
-      if e.isAppOfArity ``Cleap.Supply.site 2 && e.appArg! == s then
-        return (← whnf e.appFn!.appArg!).rawNatLit?
-      return none
-    let rec go (e : Expr) (recs allocs : Array Nat) : MetaM (Array Nat × Array Nat) := do
-      match e with
-      | .app .. =>
-        let fn := e.getAppFn
-        let args := e.getAppArgs
-        let mut recs := recs
-        let mut allocs := allocs
-        if fn.isConstOf G then
-          for a in args do
-            if let some j ← digit a then recs := recs.push j
-        if e.isAppOfArity ``Cleap.Supply.idAt 2 && e.appArg! == s then
-          if let some j := (← whnf e.appFn!.appArg!).rawNatLit? then allocs := allocs.push j
-        for a in args do
-          if !(fn.isConstOf G && (← digit a).isSome) then
-            if let some j ← digit a then
-              throwError "site {j} is handed to `{fn}`, not a recursive call: unclassified"
-            (recs, allocs) ← go a recs allocs
-        return (recs, allocs)
-      | .lam _ t bd _ | .forallE _ t bd _ => do
-        let (r₁, a₁) ← go t recs allocs; go bd r₁ a₁
-      | .letE _ t v bd _ => do
-        let (r₁, a₁) ← go t recs allocs
-        let (r₂, a₂) ← go v r₁ a₁
-        go bd r₂ a₂
-      | .mdata _ e | .proj _ _ e => go e recs allocs
-      | _ => return (recs, allocs)
-    let (recs, allocs) ← go r #[] #[]
+    let (recs, allocs) ← callSitesGo G xs[2]! r (#[], #[])
     return { recs := recs.toList.eraseDups, allocs := allocs.toList.eraseDups }
 
 /-- info: { recs := [0], allocs := [1] } -/

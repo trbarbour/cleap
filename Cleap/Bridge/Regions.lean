@@ -22,6 +22,13 @@ Two obligations, kept apart (H2); no lemma here passes from one to the other.
   are a fault, and the check names a site both claim (L4: `firstClash_none`,
   `firstClash_some`; instances in `Cleap.Bridge.V10Tests`).
 
+**Step V12.1** (doc/TASK-V12.md Z1, Z2, A1): `check` also looks at the parent each entry names
+(`parentFault`: an owner of the table, not the entry itself, no cycle, a strictly containing
+region; `check_ok`), and `edgeCheck` compares a generated table's parent edges with the call sites
+of the lifted term (`CallSites`, the generator `layoutOf`, `edgeCheck_ok`). **Step V12.5** (Z6,
+A5): `typed_every_fuel` states the owner of each exposed site (the innermost entry holding it) and
+the sort the context gives it.
+
 Vocabulary (H5): `AllocRec.Fresh` for "no path of a list lies in a region"; `Supp`/`AgreeOn` for
 support on root assignments. Nothing here is a new name for either.
 -/

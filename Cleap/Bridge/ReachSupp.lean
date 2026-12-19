@@ -18,7 +18,13 @@ selects (`choose` returns an index below `ars.length`, `choose_lt`). This module
      alternative (`pval_recLS_choice`), and keeps reachable support alternative by alternative
      (`SuppR.recLS_choice`).
 
-No rule moves to `SuppR` in this step (H6: a rule moves only with these proofs, in the step after).
+No rule moved to `SuppR` in step V10 (H6: a rule moves only with these proofs, in the step after).
+
+**Step V12.2** (doc/TASK-V12.md Z3, Z4, A2) adds support notions (`SuppNotion`, instances
+`full` and `reach`), environments supported in the sense of a notion (`SuppEnvG`, `SuppEnvR`),
+their agreement (`envOf_agreeR`, A2), and completeness over a notion (`CmpG`, `CmpFG`; `CmpR`,
+`CmpFR`) with the rules of `addC`'s step. Because the environment's support sits to the left of
+an arrow, conversions run from the reachable form to the full one (`CmpR.toCmp`, `CmpFR.toF`).
 -/
 
 namespace Cleap.Bridge

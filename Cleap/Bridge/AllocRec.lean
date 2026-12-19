@@ -23,6 +23,10 @@ reference form by hand, over `KicsLean.N.L`:
   region fresh**. The proof is `iter_cmp`'s, reordered as H1: the recursive result at `n₁` is
   protected (its finite support `W n₁ (0 :: s)`) while the step is built, the selection is moved
   at the scrutinee's own support, and only then is the fuel raised.
+* **Step V12.3, V12.4** (doc/TASK-V12.md A3, A4): the iteration is proved once over a support
+  notion (`iterS_cmpG`, its step consumer `stepS_cmpG`, `CmpFG.recNatS`), with a read set indexed
+  by the term too. `CmpFR.recNatS` is its instance on reachable support; `iterS_cmp` and
+  `CmpF.recNatS`, with step V8's statements, are its instance on full support.
 * `Snd.recNatS`: soundness, per fuel, as `Snd.recNat`.
 
 The instance, `addC x x` over an unknown:

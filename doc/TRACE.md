@@ -1934,3 +1934,18 @@ Follows `doc/REVIEW-NEG2-S10-V9-V10-E5-P10-P11.md`. Design text only; seven brie
 | Reachable support as the general rule; the region check looks at parents | Q25, D38 | Evaluated: a ghost parent and a self-parent pass `Regions.check`; `doc/TASK-V12.md` |
 | Gate coverage as expected against checked pairs; generated types recorded; the owner's capability contract | D29, D42, L13 | `doc/TASK-E6.md` |
 | A table of rounds 0 to 4 isn't a statement about every round | D41, D40 | `gEq8_rounds` read: `List.range 5` |
+
+## 103. Step V12 (TASK-V12.md): reachable support as the general rule; a region check that looks at parents
+
+V12.1 to V12.5 complete; `doc/reports/REPORT-V12.md`. No statement of step V10 or V8 weakened: `iterS_cmp` and `CmpF.recNatS` derived with their statements unchanged; `typed_every_fuel` strengthened, its V10 form kept as `typed_every_fuel_isSome`.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| V12.1: the check looks at parents: an owner of the table, not itself, no cycle, a strictly containing region | Q25, D34 (Z1, A1) | `parentFaultOf`, `parentFault`, `ParentsOK`, `check`, `check_ok` (`Cleap/Bridge/Regions.lean`); T1 `t1Tables`, `t1_refused` (`Cleap/Bridge/V10Tests.lean`) |
+| V12.1: delegation is a call: a generated table's edges come from the call sites | Q25 (Z2) | `CallSites`, `layoutOf`, `layoutOfAux_eq_layout`, `callEdges`, `tableEdges`, `edgeCheck`, `edgeCheck_ok`; walker `callSitesOf`; T2 `t2_layout`; T3 `t3Removed`, `t3NonCaller`, `t3_refused` |
+| V12.2: reachable environments and their agreement | D38 (Z3, Z4, A2) | `SuppNotion` (`full`, `reach`), `SuppEnvG`, `SuppEnvR`, `suppEnvG_full`, `SuppEnv.toR`, `envOf_agreeR`, `envOf_agreeG`; `CmpG`, `CmpFG`, `CmpR`, `CmpFR`, `cmpG_full`, `cmpFG_full`, `CmpR.toCmp`, `CmpFR.toF`; `CmpG.var`, `.nzero`, `.succ`, `.choice` (`Cleap/Bridge/ReachSupp.lean`); `a2_tailT` |
+| V12.3: the step consumer on reachable support | D38, Q25 (A3) | `stepS_cmpG` (`Cleap/Bridge/AllocRec.lean`) |
+| V12.4: the recursion rule on reachable support, V8's derived | D38, Q25 (A4, T5) | `iterS_cmpG`, `CmpFG.recNatS`, `CmpFR.recNatS`; `iterS_cmp`, `CmpF.recNatS` derived; `addCxx_cmpFR`, `t5_tailT_reach`, `t5_full_refused`, `t5_tailF_reach`, `t5_tailF_full`, `t5_tailF_agree` (`Cleap/Bridge/ReadSetTerm.lean`); `t5_separating`, `t5_tail_fails` |
+| V12.5: one syntactic recursive call, refused by name otherwise | Q25 (Z5, T4) | `recCallSupplies`, `recToRefS`'s doc comment and refusal (`Cleap/Meta/PairTarget.lean`); M6's pin for `addD` |
+| V12.5: sort and owner of each allocated site | Q25, L8 (Z6, A5) | `innermost_spec`, `typed_every_fuel`, `typed_every_fuel_isSome`; `a5_allocT_owner` |
+| Axioms | L13 | Pins in `V10Tests.lean`: at most `[propext, Quot.sound]` |
