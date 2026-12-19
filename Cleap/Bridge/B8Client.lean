@@ -66,7 +66,7 @@ query). Two proofs of one proposition are equal by `rfl` whatever derived them, 
 checked here, not by comparing proofs. -/
 
 /-- The constants of `Cleap.Bridge.P11Query` that the value of `n` reaches. -/
-partial def reachIn (env : Lean.Environment) (n : Lean.Name) : Array Lean.Name := Id.run do
+def reachIn (env : Lean.Environment) (n : Lean.Name) : Array Lean.Name := Id.run do
   let pre := `Cleap.Bridge.P11Query
   let mut seen : Array Lean.Name := #[]
   let mut todo : Array Lean.Name := #[n]

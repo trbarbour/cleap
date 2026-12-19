@@ -39,7 +39,7 @@ def oldLibrary (env : Environment) (c : Name) : Bool :=
   | none => false
 
 /--
-info: old 12119, new 14982 visited; dropped 603 (573 out of scope, 30 unreachable), added 3466; using well-founded recursion: old [], new []
+info: old 12172, new 15002 visited; dropped 636 (594 out of scope, 42 unreachable), added 3466; using well-founded recursion: old [], new []
 -/
 #guard_msgs in
 run_meta do

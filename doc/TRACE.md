@@ -2030,3 +2030,15 @@ Follows `doc/REVIEW-S11-V12-G1-P12-E6.md`. Design text only; two briefs amended 
 | `LegalHole` stays a separate class | Q24, D42 | Review, P12 item 2 |
 | Expected, examined, verdict met; bypasses in a fixture; one typing-shape instance; two providers; uniform groups | D29, D42, L13 | Both `instTypedShape` declarations and `groupOf` read; `doc/TASK-E7.md` |
 | B8: the expected proposition reconstructed; an instance mismatch tested. V11: compositional realisation; K6's queries named correctly (`m7` is satisfiable, `m8` the contradiction) | Q26, D34 | `P11Alias.lean` read; the two briefs' amendments |
+
+## 98. Step B8 (TASK-B8.md): the claims command consumes a registered joint source theorem
+
+Complete (B8.0 to B8.4); `doc/reports/REPORT-B8.md`. No claim statement changed; nothing renamed.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| B8.1: the claims command reads the active `source` registration and, for a joint theorem, derives soundness and coverage from it (`SourceSound.of_sourceLevelA`, `Covered.of_sourceLevelA`); no theorem name assumed; scalar routes kept | D41, Q26 (C1, C3, C4) | `jointSource?` and the joint route of `#logic_derive_claims` (`Cleap/Meta/PairGen.lean`) |
+| The fixed statement rebuilt and compared by definitional equality, at registration and at use; a refusal names every component that differs | D41 (C2, T4, T5) | `sourceLevelADiff`, `sourceDiffLine` (`Cleap/Meta/Capability.lean`); `Cleap/Bridge/B8Refusals.lean`, `B8Bypass.lean`, `B8Diamond.lean` |
+| A fresh client registers only the hand joint source theorem; the emitted claims have P11's statements and don't use its hand claims; a second schedule; a schedule without leaf progress | D41, L19, L22 (H2 to H5, T1 to T3) | `Cleap/Bridge/B8Client.lean` |
+| Coverage's record says what it gives: a witnessed label and a representing valuation, not a displayed model | D41 (C7) | `Capability.lean` (record and summary); the command's coverage line |
+| The route's emissions recorded (E5's registration check) | D29, D32 (B8.4) | `#registration_check` in `B8Client.lean` |
