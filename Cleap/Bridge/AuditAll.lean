@@ -82,6 +82,8 @@ import Cleap.Bridge.SumChoice
 import Cleap.Bridge.SumToOpen
 import Cleap.Bridge.T6Joint
 import Cleap.Bridge.TypingSourceTests
+import Cleap.Bridge.PairEnvGenTests
+import Cleap.Bridge.PairEnvGuardTests
 import Cleap.Bridge.V10Tests
 import Cleap.Bridge.V2Regressions
 import Cleap.Bridge.V5Emission
