@@ -1934,3 +1934,21 @@ Follows `doc/REVIEW-NEG2-S10-V9-V10-E5-P10-P11.md`. Design text only; seven brie
 | Reachable support as the general rule; the region check looks at parents | Q25, D38 | Evaluated: a ghost parent and a self-parent pass `Regions.check`; `doc/TASK-V12.md` |
 | Gate coverage as expected against checked pairs; generated types recorded; the owner's capability contract | D29, D42, L13 | `doc/TASK-E6.md` |
 | A table of rounds 0 to 4 isn't a statement about every round | D41, D40 | `gEq8_rounds` read: `List.range 5` |
+
+## 102. Step G1 (TASK-G1.md): the public graph of a query
+
+Complete (G1.1 to G1.5); `doc/reports/REPORT-G1.md`. New modules only; no statement of `KicsLean/Negation.lean` or `KicsLean/NegProjection.lean` changed. The graph is stated on valuations through NEG2's interface and defined from the source reading of the public root; coverage is proved on the domain of valuations canonical on public subtrees (REPORT-G1 F1).
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| G1.1 (X1, X2): a query with polarity, public roots and a graph indexed by a public valuation and an observed value | D43 | `KicsLean.Graph.Query`, `Query.graph_agree` (`KicsLean/Graph.lean`) |
+| X3: graph soundness and graph coverage, two statements over a representation shared by every reader | D43, D41 | `GraphSound`, `GraphCovers`, `graphSound_of_self`, `.mono` |
+| Y2 (X5): the closed relation from the graph; not the converse | D43, Q26 | `closed`, `GraphSound.closed`, `GraphCovers.closed`, `closed_not_determines`; `closed_iff_obs`, `sourceSound_of_graphSound`, `covered_of_graphCovers` (`Cleap/Bridge/Graph.lean`) |
+| Y3 (X4): the source graph reads the public root only | D43 | `srcGraph_invariant`; T2 `succFree_private` (`Cleap/Bridge/G1Query.lean`) |
+| X6: merging only under a closure proof; the coverage domain is closed | D43 | `ClosedUnderGlue`, `glue_mem`, `closedUnderGlue_admissible`, `ClosedUnderGlue.inter`, `CanonOn`, `Dom`, `closedUnderGlue_dom`; T3 `not_closed`, pinned failure (`Cleap/Bridge/G1Scratch.lean`) |
+| Y1 (G1.3): the graph theorem for the search, from the pairing at the public environment | D34, D41, L15 | `graphSound_of_sndAt`, `graphCovers_of_cmpAt`, `CandRep`, `LateRep` |
+| Y1, generated: `#logic_graph q` | L13, L22 | `Cleap/Bridge/GraphGen.lean`; `dblFree.graphSound`, `dblFree.graphCovers`, `succFree.*`; refusals pinned; registration fixture in `Cleap/Bridge/E5Registration.lean` |
+| G1.5 (X7, X8): results with a stage, a joint model and an explicit gap; gapped results are never evidence | D36, D41, D43 | `Gap`, `Result`, `answersAt`, `rel_false_of_noNeg`, `rel_of_gapped`; T4 `succFree_cut_empty`, `succFree_cut_noEvidence`, `succFree_noNeg` |
+| Y4 (X9): evidence at the public domain with positive part the graph; answers sound against the graph; coverage against the graph | D43, D24 | `graphEvidence`, `graphEvidence_sound`, `ResultsSound`, `projectGraph`, `projectGraph_sound`, `PosCovers`; `candResults`, `resultsSound_of_graphSound`, `posCovers_of_graphCovers`; `succFree_resultsSound`, `succFree_posCovers` |
+| T1, Y5: the free bit and its complement: closed claims equal, graphs differ, each graph theorem refuses the other program | D43, Q26 | `closed_same`, `closed_claims_equal`, `closed_accepts_mutant`, `graph_differs`, `idB_refuses`, `notB_refuses`, `idB_refused`, `notB_refused`, `idB_graphSound`, `notB_graphSound`, `idB_resultsSound` (`Cleap/Bridge/G1Mutant.lean`) |
+| Criterion 3: the new generated names audited | L13 | `Cleap.Bridge.AuditAll` imports `G1Query`, `G1Mutant`; global pin re-pinned; `lake exe coverage` |
