@@ -133,12 +133,12 @@ info: Cleap.Bridge.PairTypingTests.e5n.M1.L has no evidence: type `Prod.L (Prod.
 @[logic] def pairOut : Bit × Bit := let p : Bit × Bit := free; p
 
 /--
-info: pairOut: not bounded: a pair-valued result: the bound is generated for results with a meaning; a pair result has its observation specified (doc/TASK-P3.md P3.4) but no instances for `Prod.L`
+info: pairOut: bounded: pairOut.alts
 -/
 #guard_msgs in #logic_alts pairOut
 
 /--
-info: Cleap.Bridge.PairTypingTests.pairOut.L has no evidence: a pair-valued result: refinement is generated for results with a meaning; a pair result has its observation specified (doc/TASK-P3.md P3.4) but no instances for `Prod.L`
+info: Cleap.Bridge.PairTypingTests.pairOut.L is monotone: Cleap.Bridge.PairTypingTests.pairOut.L.mono
 -/
 #guard_msgs in #logic_evidence pairOut.L
 

@@ -45,8 +45,8 @@ def altsLemmasOf? (env : Environment) (ty : Expr) : Option (Array Name) :=
   | _ => none
 
 /-- `ty` is a pair of types with bound lemmas, and the product owner's bound exists (step P3.2,
-`Cleap.Std.Prod`). A pair is bounded as a scrutinee, an argument or a continuation argument,
-never as a result (Q24). -/
+`Cleap.Std.Prod`). A pair is bounded as a scrutinee, an argument, a continuation argument and,
+since step P10.3, a query's result (J6). -/
 def isBoundedPair (env : Environment) (ty : Expr) : Bool :=
   ty.isAppOfArity `Prod.L 2 && env.contains `Prod.L.AW &&
     (altsLemmasOf? env ty.appFn!.appArg!).isSome && (altsLemmasOf? env ty.appArg!).isSome
@@ -292,12 +292,12 @@ def emitAlts (lift : Name) : CommandElabM Unit := do
       tys.size == 1 && tys[0]!.isConstOf ``Nat, xs.size == 2)
   unless isQuery do
     record "the bound is generated for queries (fuel and supply only)"; return
-  -- A pair-valued result (step P3.2): a pair is bounded as a scrutinee or an argument only; the
-  -- run theorems need a meaning of the result that pairs don't have yet (P3.4, F8).
+  -- A pair-valued result (step P10.3, J6): bounded by the owner's bound (`Prod.L.AW`), whose
+  -- branching bound is the owner's `LawfulAlts` (step P8.2).
   let res ← liftTermElabM <| forallTelescopeReducing ty fun _ r => whnf r
-  unless (altsLemmasOf? env res).isSome do
+  unless (altsLemmasOf? env res).isSome || isBoundedPair env res do
     if res.isAppOf `Prod.L then
-      record "a pair-valued result: the bound is generated for results with a meaning; a pair result has its observation specified (doc/TASK-P3.md P3.4) but no instances for `Prod.L`"
+      record "a pair-valued result whose fields are not both bounded: the owner's bound covers pairs of types with bound lemmas (doc/TASK-P3.md P3.2)"
     else
       record s!"result type `{res}` has no bound lemmas"
     return

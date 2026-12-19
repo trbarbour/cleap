@@ -64,6 +64,7 @@ import Cleap.Bridge.GuardSupp
 import Cleap.Bridge.KxChoice
 import Cleap.Bridge.LetFuelCall
 import Cleap.Bridge.OpenPaired
+import Cleap.Bridge.P10Tests
 import Cleap.Bridge.PairGenReg
 import Cleap.Bridge.PairGenTests
 import Cleap.Bridge.PairIterates
@@ -122,7 +123,7 @@ generated code re-pins it, on a base that has every other such change (REPORT-E4
 -/
 
 /--
-info: audit: 2053 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 2052 none, 1 propext + Quot.sound; 6525 generated proofs, structural, executable, profiles: 2221 none, 4304 propext + Quot.sound
+info: audit: 2056 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 2055 none, 1 propext + Quot.sound; 6741 generated proofs, structural, executable, profiles: 2335 none, 4406 propext + Quot.sound
 -/
 #guard_msgs in
 -- The budget (H8): one job, at most 5 minutes of CI time. The heartbeat limit enforces it
