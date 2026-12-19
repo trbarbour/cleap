@@ -115,15 +115,65 @@ theorem regionCtx_covers {es : List Entry} {e : Entry} (he : e ∈ es) {c : List
     (hc : e.suffix <:+ c) : (regionCtx es c).isSome :=
   regionCtx_isSome.mpr ⟨e, he, hc⟩
 
-/-- **L3, in general.** The region context is a function of the path alone, so it is the same
-context at every fuel (by construction). A site that a family `T` exposes at **any** fuel `m`
-inside a region is typed by it, in particular a site first exposed at a larger fuel. The evidence
-that the site gets the **right** sort is per instance (`V10Tests.allocT_region_typed`). -/
+/-- The innermost entry is an entry of the list whose region holds the path, and no entry whose
+region holds the path has a longer suffix. -/
+theorem innermost_spec {c : List Nat} :
+    ∀ {es : List Entry} {e : Entry}, innermost es c = some e →
+      e ∈ es ∧ e.suffix <:+ c ∧ ∀ e' ∈ es, e'.suffix <:+ c → e'.suffix.length ≤ e.suffix.length
+  | [], _, h => nomatch h
+  | e₀ :: es, e, h => by
+    unfold innermost at h
+    by_cases h₀ : e₀.suffix <:+ c
+    · rw [if_pos h₀] at h
+      rcases hi : innermost es c with _ | e₁
+      · rw [hi] at h; cases h
+        refine ⟨List.mem_cons_self, h₀, fun e' he' hc => ?_⟩
+        rcases List.mem_cons.mp he' with rfl | he'
+        · exact Nat.le_refl _
+        · exact absurd (innermost_isSome.mpr ⟨e', he', hc⟩) (by rw [hi]; simp)
+      · rw [hi] at h
+        obtain ⟨h₁, h₂, h₃⟩ := innermost_spec hi
+        simp only at h
+        split at h
+        · rename_i hl; cases h
+          refine ⟨List.mem_cons_of_mem _ h₁, h₂, fun e' he' hc => ?_⟩
+          rcases List.mem_cons.mp he' with rfl | he'
+          · exact Nat.le_of_lt hl
+          · exact h₃ e' he' hc
+        · rename_i hl; cases h
+          refine ⟨List.mem_cons_self, h₀, fun e' he' hc => ?_⟩
+          rcases List.mem_cons.mp he' with rfl | he'
+          · exact Nat.le_refl _
+          · exact Nat.le_trans (h₃ e' he' hc) (Nat.le_of_not_lt hl)
+    · rw [if_neg h₀] at h
+      obtain ⟨h₁, h₂, h₃⟩ := innermost_spec h
+      refine ⟨List.mem_cons_of_mem _ h₁, h₂, fun e' he' hc => ?_⟩
+      rcases List.mem_cons.mp he' with rfl | he'
+      · exact absurd hc h₀
+      · exact h₃ e' he' hc
+
+/-- **L3, Z6: sort and owner at every fuel.** The region context is a function of the path
+alone, so it is the same context at every fuel (by construction). A site that a family `T`
+exposes at **any** fuel `m` inside a region, in particular a site first exposed at a larger fuel,
+has an owner: the innermost entry `e` of the table whose region holds it (no entry holding it
+has a longer suffix). The context gives the site that entry's sort, `e.site`. Whether `e.site`
+is the sort the site **needs** is per instance (`V10Tests.allocT_region_typed`). -/
 theorem typed_every_fuel {es : List Entry} (T : Nat → KicsLean.N.L)
     (hreg : ∀ m j bs, Exposes (T m) j bs → ∃ e ∈ es, e.suffix <:+ rootOf j)
     {m : Nat} {j : ID} {bs : List Nat} (h : Exposes (T m) j bs) :
-    (regionCtx es (rootOf j)).isSome :=
-  regionCtx_isSome.mpr (hreg m j bs h)
+    ∃ e ∈ es, e.suffix <:+ rootOf j ∧ regionCtx es (rootOf j) = some e.site ∧
+      ∀ e' ∈ es, e'.suffix <:+ rootOf j → e'.suffix.length ≤ e.suffix.length := by
+  obtain ⟨e, he⟩ := Option.isSome_iff_exists.mp (innermost_isSome.mpr (hreg m j bs h))
+  obtain ⟨h₁, h₂, h₃⟩ := innermost_spec he
+  exact ⟨e, h₁, h₂, by unfold regionCtx; rw [he]; rfl, h₃⟩
+
+/-- Step V10's form of L3, derived: the site is typed. -/
+theorem typed_every_fuel_isSome {es : List Entry} (T : Nat → KicsLean.N.L)
+    (hreg : ∀ m j bs, Exposes (T m) j bs → ∃ e ∈ es, e.suffix <:+ rootOf j)
+    {m : Nat} {j : ID} {bs : List Nat} (h : Exposes (T m) j bs) :
+    (regionCtx es (rootOf j)).isSome := by
+  obtain ⟨e, -, -, he, -⟩ := typed_every_fuel T hreg h
+  rw [he]; rfl
 
 /-- The context listing a finite list of roots (what a context per fuel would give). -/
 def listCtx (L : List (List Nat)) (st : Site) : TypingCtx := fun c => if c ∈ L then some st else none

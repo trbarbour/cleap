@@ -343,14 +343,14 @@ error: #logic_pairing: `Cleap.Bridge.V10Tests.addZ.G`'s zero branch reads the su
 
 /-- A step that calls the recursion twice: the two calls get `site 0 s` and `site 1 s`, the
 choice `site 2 s`, a layout `recLS` doesn't model (REPORT-V10 F1). Binding the call once
-(`addTwo`) gives step V8's layout. -/
+(`addTwo`) gives step V8's layout. **T4 (step V12 Z5)**: the refusal names the restriction to one
+syntactic recursive call. -/
 @[logic] def addD : N → N → N
   | .zero, y => y
   | .succ x, y => N.succ (addD x y) <|> N.succ (N.succ (addD x y))
 
 /--
-error: #logic_pairing: `Cleap.Bridge.V10Tests.addD.G`'s step uses its continuation beyond one recursive call at `site 0 s` (outside step V10.1's layout):
-  addD.G k✝ lvl✝ s✝ x_1 n_1.succ
+error: #logic_pairing: `Cleap.Bridge.V10Tests.addD.G`'s step makes recursive calls at 2 supplies: `IsRecLS` is generated for one syntactic recursive call (step V12 Z5); a step with two or more calls is refused until its layout is modelled
 -/
 #guard_msgs in
 #logic_rec_supply addD
@@ -402,6 +402,55 @@ theorem m6_hPR_refused : ¬ ∀ x, x = allocT 1 [] → Supp [[0]] x :=
 
 /-- info: 'Cleap.Bridge.ReadSetTerm.tailT_read_set' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms tailT_read_set
+
+
+/-! ## Step V12.2–V12.5: reachable support, the recursion rule, sort and owner (T4, T5, A2–A5) -/
+
+section V12Reach
+
+/-- **T5, the separating case.** On reachable support the recursion rule applies to `addC x x`
+over `tailT` (A4); under full support no read set exists for it, at any fuel, so step V8's form
+has no instance (L8). -/
+theorem t5_separating :
+    CmpFR allocCtx tailR (.cons tailT .nil) addCxx
+        (fun n => recLS (fun _ => tailT) stC n [1] tailT) ∧
+      ¬ ∃ W : Nat → Supply → List (List Nat), ∀ n s x, x = tailT →
+        Supp (W n s ++ tailR) (recLS (fun _ => tailT) stC n s x) :=
+  ⟨t5_tailT_reach, t5_full_refused _⟩
+
+/-- **T5, a tail that fails.** On `tailF` (`TailFail`) both forms apply, the reachable form gives
+the full one, and supports and read sets coincide. -/
+theorem t5_tail_fails :
+    CmpFR allocCtx tailR (.cons tailF .nil) addCxx
+        (fun n => recLS (fun _ => tailF) stC n [1] tailF) ∧
+      CmpF allocCtx tailR (.cons tailF .nil) addCxx
+        (fun n => recLS (fun _ => tailF) stC n [1] tailF) ∧
+      (Supp tailR tailF ↔ SuppR tailR tailF) ∧ ∀ n s, wT n s tailF = AllocRec.allocs n s :=
+  ⟨t5_tailF_reach, t5_tailF_full, t5_tailF_agree.2⟩
+
+/-- **A2 on an instance.** The environment binding `tailT` is reachably supported by `tailR`, so
+agreeing assignments read it alike. -/
+theorem a2_tailT {r r' : List Nat → GTerm} (h : AgreeOn tailR r r') :
+    envOf (val r) (.cons tailT .nil) = envOf (val r') (.cons tailT .nil) :=
+  envOf_agreeR h ⟨tailT_scrut.suppR, trivial⟩
+
+/-- **A5 (Z6) on `allocHaz`.** Every site its lift exposes at any fuel has an owner in
+`allocRegions`, the innermost region holding it, whose sort the context gives it: the unknown
+(owner 0, a number) or the recursion (owner 1, branch sites). -/
+theorem a5_allocT_owner (m : Nat) {j : ID} {bs : List Nat} (h : Exposes (allocT m []) j bs) :
+    ∃ e ∈ allocRegions, e.suffix <:+ rootOf j ∧
+      Regions.regionCtx allocRegions (rootOf j) = some e.site ∧
+      ((e.owner = 0 ∧ e.site = .data .nat) ∨ (e.owner = 1 ∧ e.site = .branch)) := by
+  obtain ⟨e, he, hs, hc, -⟩ := Regions.typed_every_fuel (fun m => allocT m [])
+    (fun m j bs h => allocT_regions m j bs h) h
+  refine ⟨e, he, hs, hc, ?_⟩
+  simp only [allocRegions, List.mem_cons, List.not_mem_nil,
+    or_false] at he
+  rcases he with rfl | rfl
+  · exact .inl ⟨rfl, rfl⟩
+  · exact .inr ⟨rfl, rfl⟩
+
+end V12Reach
 
 /-! ## Step V12.1: parents and calls (doc/TASK-V12.md Z1, Z2, T1–T3) -/
 
@@ -523,6 +572,24 @@ info: Except.error "a level with recursive calls at sites [0, 1]: the table is g
 
 /-- info: 'Cleap.Bridge.Regions.edgeCheck_ok' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms edgeCheck_ok
+
+/-- info: 'Cleap.Bridge.ReachSupp.envOf_agreeR' depends on axioms: [propext] -/
+#guard_msgs in #print axioms ReachSupp.envOf_agreeR
+
+/-- info: 'Cleap.Bridge.AllocRec.stepS_cmpG' depends on axioms: [propext] -/
+#guard_msgs in #print axioms AllocRec.stepS_cmpG
+
+/-- info: 'Cleap.Bridge.AllocRec.CmpFR.recNatS' depends on axioms: [propext] -/
+#guard_msgs in #print axioms AllocRec.CmpFR.recNatS
+
+/-- info: 'Cleap.Bridge.ReadSetTerm.t5_tailT_reach' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReadSetTerm.t5_tailT_reach
+
+/-- info: 'Cleap.Bridge.ReadSetTerm.t5_tailF_full' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ReadSetTerm.t5_tailF_full
+
+/-- info: 'Cleap.Bridge.V10Tests.a5_allocT_owner' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms a5_allocT_owner
 
 end V12Regions
 

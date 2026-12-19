@@ -32,6 +32,7 @@ namespace ReadSetTerm
 
 open KicsLean (Valuation ID Supply)
 open PVal PairComplete PairRec AllocRec ReachSupp
+open KicsLean.N.L (Approx)
 
 /-- The scrutinee class: guard-free terms whose in-range alternatives and holes read `R`. -/
 inductive ScrutR (R : List (List Nat)) : KicsLean.N.L → Prop
@@ -182,6 +183,161 @@ theorem tailT_no_read_set (tz : Nat → KicsLean.N.L) (n : Nat) (s : Supply)
 theorem tailT_no_W (tz : Nat → KicsLean.N.L) (s : Supply) :
     ¬ ∃ W : List (List Nat), Supp (W ++ tailR) (recLS tz stC 0 s tailT) :=
   fun ⟨W, h⟩ => tailT_no_read_set tz 0 s (W ++ tailR) h
+
+
+/-! ## V12.4 on instances: the separating case and a tail that fails (doc/TASK-V12.md T5)
+
+`addC x x` (`AllocRec.addCxx`) with `x` bound to a scrutinee `t` of the class `ScrutR R`. On
+reachable support the recursion rule applies with the read set `wT n s x` (A4,
+`addCxx_cmpFR`). For `tailT`, whose out-of-range alternatives are numerals of every size, no read
+set gives full support (`tailT_no_read_set`), so step V8's form has no instance (`t5_full_refused`).
+For `tailF`, whose out-of-range alternatives fail, both forms apply and agree (`t5_tailF_*`). -/
+
+section V12
+
+open Cleap.Source (Tm Var)
+open PairCompleteF
+
+/-- The class is closed under selection. -/
+theorem ScrutR.csel {R : List (List Nat)} {σ : Valuation} :
+    ∀ {t p : KicsLean.N.L}, ScrutR R t → csel σ t = some (some p) → ScrutR R p
+  | _, _, .zero, h => nomatch h
+  | _, _, .succ hx, h => by cases h; exact hx
+  | .choice i ars alts, _, .choice _ ha, h => by
+    rw [csel.eq_3] at h
+    cases hc : KicsLean.choose σ i ars with
+    | none => rw [hc] at h; cases h
+    | some k => rw [hc] at h; exact ScrutR.csel (ha k (choose_lt hc)) h
+  | _, _, .fail, h => nomatch h
+  | .hole i, _, .hole hi, h => by
+    obtain ⟨_, _, rfl⟩ := csel_hole_succ h
+    exact .hole hi
+  | _, _, .cut, h => nomatch h
+
+/-- A scrutinee of the class has reachable support. -/
+theorem ScrutR.suppR {R : List (List Nat)} : ∀ {t : KicsLean.N.L}, ScrutR R t → SuppR R t
+  | _, .zero => .zero
+  | _, .succ h => .succ h.suppR
+  | _, .choice hi ha => .choice hi fun k hk => (ha k hk).suppR
+  | _, .fail => .fail
+  | _, .hole hi => .hole hi
+  | _, .cut => .cut
+
+/-- **A4 on `addC x x`.** For every scrutinee `t` of the class whose zero-branch reading is
+supported, `addC x x` with `x := t` is complete for its lift on **reachable** environments, by
+`CmpFR.recNatS` with the term-indexed read set `wT`. -/
+theorem addCxx_cmpFR {R : List (List Nat)} {t : KicsLean.N.L} (hR : Fresh [1] R) (ht : ScrutR R t)
+    (hzs : Supp R t) :
+    CmpFR allocCtx R (.cons t .nil) addCxx fun n => recLS (fun _ => t) stC n [1] t :=
+  CmpFR.recNatS (P := ScrutR R) (W := wT) [1] hR (fun _ _ _ hx h => hx.csel h)
+    (fun _ hx => hx.suppR) (fun n s _ hx => suppR_wT_append (fun _ => hzs) n s hx) wT_reg
+    (CmpG.var .here) (fun _ => ht) (CmpG.toF (n := 0) (CmpG.var .here)) (fun _ => Approx.refl _)
+    (fun _ hs _ _ _ hZ => CmpG.toF (n := 0) (CmpG.choice (allocCtx_branch hs)
+      (fun hc => hZ _ hc (List.suffix_refl _)) (CmpG.succ (CmpG.var .here)) CmpG.nzero))
+    stC_mono
+
+theorem fresh_tailR : Fresh [1] tailR := by
+  intro c hc h
+  simp only [tailR, List.mem_cons, List.not_mem_nil, or_false] at hc
+  rcases hc with rfl | rfl <;> exact absurd h (by decide)
+
+theorem lit_supp {R : List (List Nat)} : ∀ k, Supp R (lit k)
+  | 0 => .zero
+  | k + 1 => .succ (lit_supp k)
+
+theorem tailT_supp : Supp tailR tailT :=
+  .choice (by decide) fun
+    | 0 => .hole (by decide)
+    | k + 1 => lit_supp (k + 1)
+
+/-- **T5, the separating case, on reachable support.** A4 applies to `addC x x` over `tailT`. -/
+theorem t5_tailT_reach :
+    CmpFR allocCtx tailR (.cons tailT .nil) addCxx fun n => recLS (fun _ => tailT) stC n [1] tailT :=
+  addCxx_cmpFR fresh_tailR tailT_scrut tailT_supp
+
+/-- **T5, the separating case, under full support.** Step V8's form asks a read set `W n s`
+with full support of the recursion over every scrutinee of its class; for a class holding `tailT`
+there is none, at any fuel (L8). -/
+theorem t5_full_refused (tz : Nat → KicsLean.N.L) :
+    ¬ ∃ W : Nat → Supply → List (List Nat), ∀ n s x, x = tailT →
+      Supp (W n s ++ tailR) (recLS tz stC n s x) :=
+  fun ⟨_, h⟩ => tailT_no_read_set tz 0 [1] _ (h 0 [1] tailT rfl)
+
+/-- A choice like `tailT` whose out-of-range alternatives **fail**: `TailFail` holds. -/
+def tailF : KicsLean.N.L :=
+  .choice (.prog [2]) [0] fun
+    | 0 => .hole (.prog [0])
+    | _ + 1 => .fail
+
+theorem tailF_tailFail : TailFail tailF :=
+  .choice (fun k hk => match k, hk with | 0, _ => .hole) fun
+    | 0, h => absurd h (by decide)
+    | _ + 1, _ => rfl
+
+theorem tailF_scrut : ScrutR tailR tailF :=
+  .choice (by decide) fun k hk => match k, hk with | 0, _ => .hole (by decide)
+
+theorem tailF_supp : Supp tailR tailF :=
+  .choice (by decide) fun
+    | 0 => .hole (by decide)
+    | _ + 1 => .fail
+
+/-- `tailF`'s term-indexed read set is the hole's, `allocs n s`. -/
+theorem wT_tailF (n : Nat) (s : Supply) : wT n s tailF = allocs n s := by
+  simp [wT, tailF]
+
+/-- **T5, a tail that fails, on reachable support.** -/
+theorem t5_tailF_reach :
+    CmpFR allocCtx tailR (.cons tailF .nil) addCxx fun n => recLS (fun _ => tailF) stC n [1] tailF :=
+  addCxx_cmpFR fresh_tailR tailF_scrut tailF_supp
+
+/-- The class of step V8's form for `tailF`: `tailF` itself and the holes over `[0]`. -/
+def TailFClass (x : KicsLean.N.L) : Prop := x = tailF ∨ HoleIn [[0]] x
+
+theorem supp_recLS_tailF (n : Nat) (s : Supply) :
+    Supp (allocs n s ++ tailR) (recLS (fun _ => tailF) stC n s tailF) := by
+  have hzs : ∀ n : Nat, Supp tailR ((fun (_ : Nat) => tailF) n) := fun _ => tailF_supp
+  rw [tailF, recLS_choice]
+  refine .choice (List.mem_append_right _ (by decide)) fun
+    | 0 => supp_allocs hzs n s (.prog [0]) (by decide)
+    | _ + 1 => by rw [recLS_fail]; exact .fail
+
+/-- **T5, a tail that fails, under full support.** Step V8's form applies to `tailF`, with the
+read set `allocs n s` that ignores the term. -/
+theorem t5_tailF_full :
+    CmpF allocCtx tailR (.cons tailF .nil) addCxx fun n => recLS (fun _ => tailF) stC n [1] tailF := by
+  refine CmpF.recNatS (P := TailFClass) (W := allocs) [1] fresh_tailR ?_ ?_ ?_ allocs_reg
+    (Cmp.var .here) (fun _ => .inl rfl) (Cmp.toF (n := 0) (Cmp.var .here)) (fun _ => Approx.refl _)
+    (fun s hs _ _ _ hZ => Cmp.toF (n := 0) (Cmp.choice (allocCtx_branch hs)
+      (fun hc => hZ _ hc (List.suffix_refl _)) (Cmp.succ (Cmp.var .here)) Cmp.nzero)) stC_mono
+  · rintro σ x p (rfl | hx) h
+    · exact .inr (holeIn_sel σ _ p ⟨_, rfl, List.mem_singleton_self _⟩ (by
+        rw [tailF, csel.eq_3] at h
+        cases hc : KicsLean.choose σ (.prog [2]) [0] with
+        | none => rw [hc] at h; cases h
+        | some k =>
+          rw [hc] at h
+          have := choose_lt hc
+          match k, this with
+          | 0, _ => exact h))
+    · exact .inr (holeIn_sel σ x p hx h)
+  · rintro x (rfl | ⟨i, rfl, hi⟩)
+    · exact tailF_supp
+    · exact .hole (by simp only [tailR, List.mem_cons]; simp at hi; exact .inr (.inl hi))
+  · rintro n s x (rfl | ⟨i, rfl, hi⟩)
+    · exact supp_recLS_tailF n s
+    · exact supp_allocs (fun _ => tailF_supp) n s i
+        (by simp only [tailR, List.mem_cons]; simp at hi; exact .inr (.inl hi))
+
+/-- **T5, the two forms agree on `tailF`.** The reachable form gives the full one (Z4), which is
+the statement `t5_tailF_full` proves directly; on `tailF` the two supports coincide
+(`supp_iff_suppR`, by `TailFail`) and so do the two read sets. -/
+theorem t5_tailF_agree :
+    CmpFR.toF t5_tailF_reach = t5_tailF_full ∧ (Supp tailR tailF ↔ SuppR tailR tailF) ∧
+      ∀ n s, wT n s tailF = allocs n s :=
+  ⟨rfl, supp_iff_suppR tailF_tailFail, wT_tailF⟩
+
+end V12
 
 end ReadSetTerm
 
