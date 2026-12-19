@@ -895,8 +895,8 @@ followed by the callee's entries, their identities extending the delegation's (a
 delegation to itself becomes a delegation to it by name: its summary covers every supply, so
 composing does not unfold its recursion). An unknown callee
 is refused by name; a higher-order callee with no summary here is refused by name; a supplied
-summary that reaches outside the delegated region, or delegates to a callee with no summary here
-(`calleeKnown`), is refused. A supplied summary is checked one level deep: its named callees'
+summary that reaches outside the delegated region is refused; a named or supplied summary that
+delegates to a callee with no summary here (`calleeKnown`) is refused. A supplied summary is checked one level deep: its named callees'
 summaries cover every supply, so they are not expanded again. -/
 def instUse (env : SumEnv) (u : Use) : Except String Summary :=
   match u.kind with
@@ -905,9 +905,13 @@ def instUse (env : SumEnv) (u : Use) : Except String Summary :=
     match env.find? (·.1 == .fn f) with
     | none => .error s!"the callee `{f}` has no summary: an unknown callee is refused"
     | some (_, cs) =>
-      let rename (k : UseKind) : UseKind := if k = .delegate .self then .delegate (.fn f) else k
-      .ok (u :: cs.map fun v =>
-        { ident := u.ident ++ v.ident, path := v.path ++ u.path, kind := rename v.kind })
+      match cs.find? (fun v => !calleeKnown env v.kind) with
+      | some v => .error s!"the summary of `{f}` delegates {v.path} to a callee with no summary here \
+          ({repr v.kind})"
+      | none =>
+        let rename (k : UseKind) : UseKind := if k = .delegate .self then .delegate (.fn f) else k
+        .ok (u :: cs.map fun v =>
+          { ident := u.ident ++ v.ident, path := v.path ++ u.path, kind := rename v.kind })
   | .delegate (.param k) =>
     match env.find? (·.1 == .param k) with
     | none => .error s!"no summary is supplied for the higher-order callee `{k}`"

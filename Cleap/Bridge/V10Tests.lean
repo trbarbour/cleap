@@ -478,12 +478,18 @@ when the head is another constant, to a higher-order parameter when the head is 
 equation's variables); every `idAt j t` with `t` built from `s` is a local allocation at
 `j :: path t`. The supply primitives `site` and `idAt` are not callees, and a recognised supply
 path is not searched again. A sub-supply handed to anything else is refused, not classified.
-Supply aliases (`have t := site 0 s`) are substituted first (`zetaSupplies`). Each occurrence is
+Supply aliases (`have t := site 0 s`) are substituted first (`zetaSupplies`). A bound function
+that captures a sub-supply (`let g := k (site 0 s)`) is refused: binding a function, unlike binding
+a call's result, does not share its later calls. Each occurrence is
 its own identity: the walker reads the body before inlining (`G.eq_def`), where a call bound by
 `let`/`have` occurs once. -/
 def summaryGo (G : Name) (s : Expr) (params : Array (Expr × Option String)) :
     Expr → Array Use → MetaM (Array Use)
   | e@(.app f a), acc => do
+    if let .lam _ t _ _ := f then
+      if t.isForall && (a.find? (·.isAppOfArity ``Cleap.Supply.site 2)).isSome then
+        throwError "a function capturing a sub-supply is bound: its later calls would not share \
+          results, so the shape is refused"
     let mut acc := acc
     let head := e.getAppFn
     let prim := head.isConstOf ``Cleap.Supply.site || head.isConstOf ``Cleap.Supply.idAt
@@ -510,6 +516,9 @@ def summaryGo (G : Name) (s : Expr) (params : Array (Expr × Option String)) :
   | .lam _ t b _, acc => do summaryGo G s params b (← summaryGo G s params t acc)
   | .forallE _ t b _, acc => do summaryGo G s params b (← summaryGo G s params t acc)
   | .letE _ t v b _, acc => do
+    if t.isForall && (v.find? (·.isAppOfArity ``Cleap.Supply.site 2)).isSome then
+      throwError "a function capturing a sub-supply is bound by `let`: its later calls would not \
+        share results, so the shape is refused"
     summaryGo G s params b (← summaryGo G s params v (← summaryGo G s params t acc))
   | .mdata _ e, acc => summaryGo G s params e acc
   | .proj _ _ e, acc => summaryGo G s params e acc
@@ -905,6 +914,30 @@ def hoWhole (k : Supply → N.L → N.L) (s : Supply) (x : N.L) : N.L :=
 info: Except.error "the regions [1] and [] of identities [0] and [1] meet"
 -/
 #guard_msgs in #eval return identCheck (← summaryOf ``hoWhole (sup := 1) (cont := none))
+
+open KicsLean.NonDet in
+/-- A level that binds a partial application capturing `site 0 s` and calls it twice: the two
+calls are independent and would allocate at one supply, so the walker refuses the shape. -/
+def hoPartial (k : Supply → N.L → N.L) (s : Supply) (x : N.L) : N.L :=
+  match x with
+  | .succ x' =>
+    let g := k (Cleap.Supply.site 0 s)
+    Cleap.choice2 (Cleap.Supply.idAt 1 s) (fun _ => g x') fun _ => g x'.succ
+  | x' => x'
+
+/--
+error: a function capturing a sub-supply is bound by `let`: its later calls would not share results, so the shape is refused
+-/
+#guard_msgs in #eval summaryOf ``hoPartial (sup := 1) (cont := none)
+
+/-- A named callee whose summary delegates to an unknown function: refused, so wrapping an unknown
+callee in a known one does not bypass the refusal. -/
+def wrapMissing : SumEnv := [(.fn "f", [{ ident := [0], path := [0], kind := .delegate (.fn "missing") }])]
+
+/--
+info: Except.error "the summary of `f` delegates [0] to a callee with no summary here (Cleap.Bridge.Regions.UseKind.delegate (Cleap.Bridge.Regions.Callee.fn \"missing\"))"
+-/
+#guard_msgs in #eval instantiate wrapMissing [{ ident := [0], path := [0], kind := .delegate (.fn "f") }]
 
 /-- `hoLevel`'s summary, as the walker reads it. -/
 def hoSum : Summary :=
