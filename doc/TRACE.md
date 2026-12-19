@@ -1812,6 +1812,20 @@ Confirmed by reading: `LegalProbe.probe` still concludes `refsOK`; `cp_derivatio
 | D29 coverage | Coverage by name closes the audit's gap | It can't see what a generator never recorded | **Retain**, and add a test of registration |
 | D42 the owner check | The instances a claim selects | An unselected global instance can change another client | **Retain**, and add a scan |
 
+## 93. Step V9 (TASK-V9.md): the source rule for a pair result, generated; a guard as a third reader
+
+Complete (V9.1 to V9.5); `doc/reports/REPORT-V9.md`. New modules, plus one owner instance (Fable's ruling, REPORT-V9 F3); no statement of step P9 changed; `PairGen.lean` and `PairTarget.lean` untouched. The guard is a reader of the realisation, merged jointly with both fields; the emitter applies `env_rule` or the guard rule once, from a closed per-field rule set, and registers the result as `source`.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| V9.1 (L1, W2, W3): the environment rule with a guard reader; one final valuation for three readers; `env_rule` as the case of a guard that always succeeds | D34, D41, L15, L17 | `SourceLevel.env_guard_rule`, `MergeExt3`, `merge3_same`, `MergeExt3.of_reads`, `ReadsG`, `readsG_bind`, `MonoG`, `env_rule_of_guard` (`Cleap/Bridge/PairEnvGuard.lean`) |
+| V9.1 (L2): `x =:= 0 &> (x, y)` observes the pairs `(0, j)` | D34, Q24 | `guardQ_root`, `guardQ_source`, `guardQ_answers` (`Cleap/Bridge/PairEnvGuardTests.lean`) |
+| V9.2 (L3 to L5): three readers pairwise feasible, jointly not, and the joint premise refuses; an independent guard witness; a reversed table gives the anti-diagonal | D34, D41 | `three_readers`, `l3_pairwise`, `l3_none`, `l3_no_merge`, `l4_independent`, `l4_guard_rule_refused`, `l5_antidiagonal`, `l5_refused` |
+| V9.3 (W4, W6, W7): per-field rules for every OK valuation (`var`, `pair`, `const`, `priv`, `guard`), scalars whose holes realise every value, the realisation of `free`/`failed` bindings | D34, L16 | `HoleScalar`, `Real`, `FS`, `FC`, `FCA`, `Const`, `GS`, `GC`, `hbs_of`, `hbc_of` (`Cleap/Bridge/PairEnvKit.lean`) |
+| V9.3 to V9.5 (L6, L7, W9): `#logic_pair_source q`, one application of the rule, registered as `source`; the shape checked by name | L16, L22 | `Cleap/Meta/PairEnvEmit.lean`; `l6_same`, `shareQ_answers`, `l7_same` (`Cleap/Bridge/PairEnvGenTests.lean`) |
+| M1 to M5: refusals naming the shape; the extension per field reported; a failing unused binding; records and axioms; registration on the typed route | L13, L16, L22 | pinned outputs in `Cleap/Bridge/PairEnvGenTests.lean` |
+| Owner capability (D42): `TypedShape` for `Prod.L`, so a guarded or chosen pair types | D42, Q24 | `Cleap.Std.ProdInst.instTypedShape`; `#logic_typing choiceQ` |
+| M6: the new generated names audited | L13 | `Cleap.Bridge.AuditAll` imports both test modules; global pin re-pinned; `lake exe coverage` |
 ## 94. Step V10 (TASK-V10.md): an allocating recursion: the lift's equation with its model, regions, reachable support
 
 V10.1 to V10.5 complete; `doc/reports/REPORT-V10.md`. No existing rule's statement changed; the lift allocates as before and `#logic_pairing` still refuses an allocating recursion. One recorded move: `recGS`/`recLS`, `Fresh`, `suffix_disjoint`, `deep` moved unchanged from the example `AllocRec` to the bridge module `Cleap/Bridge/RecSupply.lean`, so library modules can name them (REPORT-V10 F7).
