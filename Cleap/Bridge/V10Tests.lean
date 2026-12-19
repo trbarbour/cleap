@@ -530,6 +530,12 @@ def summaryGo (G : Name) (s : Expr) (params : Array (Expr × Option String)) :
           not modelled: refused"
     let prim := head.isConstOf ``Cleap.Supply.site || head.isConstOf ``Cleap.Supply.idAt
     let ap ← sitePath s a
+    -- every supply built from the level's and handed to anything must have a determined path: a
+    -- supply computed some other way (`k (supplyId s) x`) would hide which region its consumer
+    -- reaches (`Supply` is `List Nat`, so the test needs the use of `s`, not the type alone)
+    if ap.isNone && usesSupply s a && (← isDefEq (← inferType a) (mkConst ``KicsLean.Supply)) then
+      throwError "a supply whose path below the level's cannot be determined is handed to `{head}`: \
+        refused"
     if let some p := ap then
       if !prim then
         -- the level itself (or its continuation) at its own supply is the same invocation
@@ -1278,6 +1284,16 @@ def betaSupplyAlias (k : Supply → N.L → N.L) (s : Supply) (x : N.L) : N.L :=
 error: a supply bound by a beta-redex survives alias substitution, so its uses are not modelled: refused
 -/
 #guard_msgs in #eval summaryOf ``betaSupplyAlias (sup := 1) (cont := none)
+
+/-- A supply computed by a call, handed to `k` (Codex finding): its path is not determined, so the
+walker refuses rather than omit the delegation. -/
+def computedSupply (k : Supply → N.L → N.L) (s : Supply) (x : N.L) : N.L :=
+  k (supplyId s) x
+
+/--
+error: a supply whose path below the level's cannot be determined is handed to `k`: refused
+-/
+#guard_msgs in #eval summaryOf ``computedSupply (sup := 1) (cont := none)
 
 /-- An allocation whose digit is bound by `let`: refused, not silently omitted. -/
 def letDigit (s : Supply) (x : N.L) : N.L :=
