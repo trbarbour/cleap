@@ -177,6 +177,196 @@ theorem csel_agreeR {R : List (List Nat)} {r r' : List Nat → GTerm} (hR : Agre
     rw [csel.eq_7, csel.eq_7, truth_agree hR hc, csel_agreeR hR hx]
   | _, .cut => rfl
 
+
+/-! ## V12.2: support notions, reachable environments and their agreement
+
+doc/TASK-V12.md Z3, Z4, A2. Reachable support is the general rule (Z3). A completeness statement
+takes the support of its environment to the **left** of an arrow (`Cmp`, `CmpF`: `SuppEnv R τ →
+…`), so there the conversion goes the other way (Z4): a statement on reachable environments gives
+the statement on full ones (`CmpFG.toF`), never the reverse. The rules below are therefore stated
+once, over a **support notion** `K`, a predicate that gives reachable support and grows with the
+read set: full support (`SuppNotion.full`) and reachable support (`SuppNotion.reach`) are its two
+instances, and step V10's statements are the instances at `full`. -/
+
+/-- A support notion: it gives reachable support (what agreement and selection need) and grows
+with the read set (what protecting a set needs). -/
+structure SuppNotion where
+  holds : List (List Nat) → KicsLean.N.L → Prop
+  toR : ∀ {R : List (List Nat)} {t : KicsLean.N.L}, holds R t → SuppR R t
+  sub : ∀ {R L : List (List Nat)} {t : KicsLean.N.L}, (∀ c ∈ R, c ∈ L) → holds R t → holds L t
+
+/-- Full support, `PairComplete.Supp`. -/
+abbrev SuppNotion.full : SuppNotion := ⟨Supp, Supp.toR, fun h hs => Supp.sub h hs⟩
+
+/-- Reachable support, `SuppR`: the general rule (Z3). -/
+abbrev SuppNotion.reach : SuppNotion := ⟨SuppR, id, fun h hs => SuppR.sub h hs⟩
+
+theorem SuppNotion.mono_append (K : SuppNotion) {R : List (List Nat)} (X : List (List Nat))
+    {t : KicsLean.N.L} (h : K.holds R t) : K.holds (X ++ R) t :=
+  K.sub (fun _ hc => List.mem_append_right X hc) h
+
+theorem SuppNotion.mono_cons (K : SuppNotion) {R : List (List Nat)} (c : List Nat)
+    {t : KicsLean.N.L} (h : K.holds R t) : K.holds (c :: R) t :=
+  K.mono_append [c] h
+
+section Env
+
+variable {Γ : Cleap.Source.Ctx}
+
+/-- Every bound term is supported by `R`, in the sense of `K`. -/
+def SuppEnvG (K : SuppNotion) (R : List (List Nat)) : {Γ : Cleap.Source.Ctx} → TEnv Γ → Prop
+  | _, .nil => True
+  | _, .cons t τ => K.holds R t ∧ SuppEnvG K R τ
+
+/-- **Reachable environments**: every bound term has reachable support. -/
+abbrev SuppEnvR (R : List (List Nat)) {Γ : Cleap.Source.Ctx} (τ : TEnv Γ) : Prop :=
+  SuppEnvG .reach R τ
+
+/-- At full support, `SuppEnvG` is `SuppEnv`. -/
+theorem suppEnvG_full {R : List (List Nat)} :
+    ∀ {Γ : Cleap.Source.Ctx} {τ : TEnv Γ}, SuppEnvG .full R τ ↔ SuppEnv R τ
+  | _, .nil => Iff.rfl
+  | _, .cons _ _ => and_congr Iff.rfl suppEnvG_full
+
+theorem SuppEnvG.toR {K : SuppNotion} {R : List (List Nat)} :
+    ∀ {Γ : Cleap.Source.Ctx} {τ : TEnv Γ}, SuppEnvG K R τ → SuppEnvR R τ
+  | _, .nil, _ => trivial
+  | _, .cons _ _, h => ⟨K.toR h.1, SuppEnvG.toR h.2⟩
+
+/-- A supported environment is reachably supported. -/
+theorem _root_.Cleap.Bridge.PairComplete.SuppEnv.toR {R : List (List Nat)} {τ : TEnv Γ} (h : SuppEnv R τ) : SuppEnvR R τ :=
+  SuppEnvG.toR (K := .full) (suppEnvG_full.mpr h)
+
+theorem SuppEnvG.sub {K : SuppNotion} {R L : List (List Nat)} (hRL : ∀ c ∈ R, c ∈ L) :
+    ∀ {Γ : Cleap.Source.Ctx} {τ : TEnv Γ}, SuppEnvG K R τ → SuppEnvG K L τ
+  | _, .nil, _ => trivial
+  | _, .cons _ _, h => ⟨K.sub hRL h.1, SuppEnvG.sub hRL h.2⟩
+
+theorem SuppEnvG.mono_append {K : SuppNotion} {R : List (List Nat)} (X : List (List Nat))
+    {τ : TEnv Γ} (h : SuppEnvG K R τ) : SuppEnvG K (X ++ R) τ :=
+  SuppEnvG.sub (fun _ hc => List.mem_append_right X hc) h
+
+/-- **A2.** Two root assignments that agree on `R` give equal readings of an environment whose
+bound terms have reachable support in `R`. -/
+theorem envOf_agreeR {R : List (List Nat)} {r r' : List Nat → GTerm} (hR : AgreeOn R r r') :
+    ∀ {Γ : Cleap.Source.Ctx} {τ : TEnv Γ}, SuppEnvR R τ → envOf (val r) τ = envOf (val r') τ
+  | _, .nil, _ => rfl
+  | _, .cons _ _, h => by
+    show Cleap.Source.Env.cons _ _ = Cleap.Source.Env.cons _ _
+    rw [pval_agreeR hR h.1, envOf_agreeR hR h.2]
+
+/-- A2 over any support notion. -/
+theorem envOf_agreeG {K : SuppNotion} {R : List (List Nat)} {r r' : List Nat → GTerm}
+    (hR : AgreeOn R r r') {τ : TEnv Γ} (h : SuppEnvG K R τ) : envOf (val r) τ = envOf (val r') τ :=
+  envOf_agreeR hR h.toR
+
+end Env
+
+
+/-! ### Completeness over a support notion
+
+`CmpG K` and `CmpFG K` are `Cmp` and `CmpF` with the environment's support in the sense of `K`.
+At `full` they are `Cmp` and `CmpF` (`cmpG_full`, `cmpFG_full`); at `reach` they are the
+statements on reachable environments, `CmpR` and `CmpFR`, which give `Cmp` and `CmpF` (Z4). -/
+
+section Complete
+
+open Cleap.Source (Val Tm Derives Env Var Ctx Le)
+open PairCompleteF
+
+variable {Γ : Ctx}
+
+/-- `Cmp` with the environment supported in the sense of `K`. -/
+def CmpG (K : SuppNotion) (S : KicsLean.TypingCtx) (R : List (List Nat)) (τ : TEnv Γ)
+    (e : Tm Γ .nat) (t : KicsLean.N.L) : Prop :=
+  SuppEnvG K R τ → ∀ (r : List Nat → GTerm) (ρ : Env Γ) (v : Val .nat), RootsOK S r →
+    Env.Le ρ (envOf (val r) τ) → Derives ρ e v →
+      ∃ r', RootsOK S r' ∧ AgreeOn R r r' ∧ v ⊑ pval (val r') t
+
+/-- `CmpF` with the environment supported in the sense of `K`. -/
+def CmpFG (K : SuppNotion) (S : KicsLean.TypingCtx) (R : List (List Nat)) (τ : TEnv Γ)
+    (e : Tm Γ .nat) (T : Nat → KicsLean.N.L) : Prop :=
+  SuppEnvG K R τ → ∀ (r : List Nat → GTerm) (ρ : Env Γ) (v : Val .nat), RootsOK S r →
+    Env.Le ρ (envOf (val r) τ) → Derives ρ e v →
+      ∃ n r', RootsOK S r' ∧ AgreeOn R r r' ∧ v ⊑ pval (val r') (T n)
+
+/-- Completeness on reachable environments. -/
+abbrev CmpR := @CmpG Γ .reach
+
+/-- Completeness, fuel after the derivation, on reachable environments. -/
+abbrev CmpFR := @CmpFG Γ .reach
+
+variable {S : KicsLean.TypingCtx} {R : List (List Nat)} {τ : TEnv Γ}
+
+theorem cmpG_full {e : Tm Γ .nat} {t : KicsLean.N.L} : CmpG .full S R τ e t ↔ Cmp S R τ e t :=
+  ⟨fun h hτ => h (suppEnvG_full.mpr hτ), fun h hτ => h (suppEnvG_full.mp hτ)⟩
+
+theorem cmpFG_full {e : Tm Γ .nat} {T : Nat → KicsLean.N.L} :
+    CmpFG .full S R τ e T ↔ CmpF S R τ e T :=
+  ⟨fun h hτ => h (suppEnvG_full.mpr hτ), fun h hτ => h (suppEnvG_full.mp hτ)⟩
+
+/-- **Z4.** A statement on reachable environments gives the statement on supported ones: the
+support sits to the left of the arrow, so the conversion runs from `CmpR` to `Cmp`. -/
+theorem CmpR.toCmp {e : Tm Γ .nat} {t : KicsLean.N.L} (h : CmpR S R τ e t) : Cmp S R τ e t :=
+  fun hτ => h hτ.toR
+
+/-- **Z4**, with fuel after the derivation. -/
+theorem CmpFR.toF {e : Tm Γ .nat} {T : Nat → KicsLean.N.L} (h : CmpFR S R τ e T) :
+    CmpF S R τ e T :=
+  fun hτ => h hτ.toR
+
+/-- At one fuel, `CmpG` gives `CmpFG` (`Cmp.toF`). -/
+theorem CmpG.toF {K : SuppNotion} {e : Tm Γ .nat} {T : Nat → KicsLean.N.L} {n : Nat}
+    (h : CmpG K S R τ e (T n)) : CmpFG K S R τ e T := fun hτ r ρ v hr hρ hd => by
+  obtain ⟨r', hr', ha, hle⟩ := h hτ r ρ v hr hρ hd
+  exact ⟨n, r', hr', ha, hle⟩
+
+/-! The rules of the instance's step (`AllocRec.addCxx`), over any support notion: `Cmp.var`,
+`Cmp.nzero`, `Cmp.succ`, `Cmp.choice` with `envOf_agreeG` in place of `envOf_agree`. -/
+
+theorem CmpG.var {K : SuppNotion} (x : Var Γ .nat) : CmpG K S R τ (.var x) (τ.get x) := by
+  intro _ r ρ v hr hρ h
+  refine ⟨r, hr, AgreeOn.refl R r, ?_⟩
+  rw [← envOf_get]
+  exact (Derives.var_iff.mp h).trans (hρ _ x)
+
+theorem CmpG.nzero {K : SuppNotion} : CmpG K S R τ .nzero .zero := by
+  intro _ r ρ v hr _ h
+  exact ⟨r, hr, AgreeOn.refl R r, Derives.nzero_iff.mp h⟩
+
+theorem CmpG.succ {K : SuppNotion} {e : Tm Γ .nat} {t : KicsLean.N.L} (he : CmpG K S R τ e t) :
+    CmpG K S R τ (.succ e) (.succ t) := by
+  intro hτ r ρ v hr hρ h
+  rcases Derives.succ_iff.mp h with rfl | ⟨u, rfl, hu⟩
+  · exact ⟨r, hr, AgreeOn.refl R r, .bot⟩
+  · obtain ⟨r', hr', ha, hle⟩ := he hτ r ρ u hr hρ hu
+    exact ⟨r', hr', ha, .succ hle⟩
+
+theorem CmpG.choice {K : SuppNotion} {c : List Nat} (hS : S c = some .branch) (hc : c ∉ R)
+    {e₁ e₂ : Tm Γ .nat} {a b : Unit → KicsLean.N.L} (h₁ : CmpG K S (c :: R) τ e₁ (a ()))
+    (h₂ : CmpG K S (c :: R) τ e₂ (b ())) :
+    CmpG K S R τ (.choice e₁ e₂) (Cleap.choice2 (.prog c) a b) := by
+  intro hτ r ρ v hr hρ h
+  have side : ∀ (k : Nat), k < 2 → ∀ (e' : Tm Γ .nat) (t' : KicsLean.N.L),
+      (∀ σ, choose σ (.prog c) [0, 0] = some k →
+        pval σ (Cleap.choice2 (.prog c) a b) = pval σ t') →
+      CmpG K S (c :: R) τ e' t' → Derives ρ e' v →
+      ∃ r', RootsOK S r' ∧ AgreeOn R r r' ∧ v ⊑ pval (val r') (Cleap.choice2 (.prog c) a b) := by
+    intro k hk2 e' t' hsel hk hd
+    let r₀ := upd r c (.app k [])
+    have ha₀ : AgreeOn R r r₀ := upd_agree hc r _
+    have hρ₀ : Env.Le ρ (envOf (val r₀) τ) := by rw [← envOf_agreeG ha₀ hτ]; exact hρ
+    obtain ⟨r₁, hr₁, ha₁, hle⟩ := hk (hτ.mono_append [c]) r₀ ρ v (hr.upd_branch hS _) hρ₀ hd
+    refine ⟨r₁, hr₁, ha₀.trans ha₁.cons_right, ?_⟩
+    have hcr : val r₁ (.prog c) = .app k [] :=
+      (ha₁ c (List.mem_cons_self ..)).symm.trans (upd_self r c _)
+    rw [hsel _ (choose_app hk2 hcr)]; exact hle
+  rcases Derives.choice_iff.mp h with h | h
+  · exact side 0 (by decide) e₁ (a ()) (fun σ hch => pval_choice_some σ _ hch) h₁ h
+  · exact side 1 (by decide) e₂ (b ()) (fun σ hch => pval_choice_some σ _ hch) h₂ h
+
+end Complete
+
 /-! ## L6 (2): the case rule -/
 
 /-- **L6 (2a).** The case rule's move of the selection (`CaseRecIndexed.sel_move`) from reachable
