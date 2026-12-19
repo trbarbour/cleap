@@ -12,7 +12,7 @@ doc/TASK-C1b.md X1–X4, T2–T5, T7, T9.
 * **T3**: with a solver that combines atoms, the exact bridge drops the answer: exhaustive and empty.
 * **T2**: the alias `x =:= y` with `x = 0, y = 1`: closed on the exact store.
 * **T4**: `positive` with `x = 2`: witnessed with `x = 2, y = 1`, exhaustive (the relaxed store's
-  `[2, 0]` stays a store model, `positive_x2_relaxed`); with `x = 50`, at search fuel 1, still
+  `[2, 0]` stays a store model, `positive_x2_relaxed`); with `x = 20`, at search fuel 1, still
   witnessed (the value check does not cut a large model here).
 * **T5**: `positive` with `x ≥ 1`: witnessed for one model; the result keeps its atoms.
 * **T7**: a context that gives `x` a pair type code: the exact store is not built and the relaxed path
@@ -123,12 +123,15 @@ theorem t4_covers : ∃ v : N, CoversC [xId, yId] [xTwo] (runP natCtx boxSolver 
       simp only [List.map_cons, hl, labelTag, List.cons.injEq, Prod.mk.injEq] at this
       exact absurd this.1.2 (by intro h; cases h)
 
-/-- **T4, a large model.** With `x = 50` and the model `[50, 49, 49]` the answer is witnessed
+/-- **T4, a large model.** With `x = 20` and the model `[20, 19, 19]` the answer is witnessed
 at search fuel 1: the value check on the program term does not cut here, since the answer's value
-is the hole `x` itself. -/
+is the hole `x` itself. 20 is twenty times the search fuel. The pins of a numeral `n` are a chain
+of `n` bindings whose IDs grow with depth, so the kernel's cost grows much faster than `n`: `x = 50`
+(until 19 December) made this file take 7.6 GB and 47 s to check locally, close to the 8 GB of a
+CI runner; with `x = 20` the file takes 1.7 GB (1.3 GB of it imports) and 4 s. -/
 theorem t4_large :
-    shown (runP natCtx (fixedSolver [50, 49, 49]) [.eq ⟨[1], -50⟩] 1) =
-      [(none, .witnessed [50, 49, 49])] := by
+    shown (runP natCtx (fixedSolver [20, 19, 19]) [.eq ⟨[1], -20⟩] 1) =
+      [(none, .witnessed [20, 19, 19])] := by
   decide +kernel
 
 /-- **T5.** `positive` with `x ≥ 1`: witnessed for one model; the result keeps its atoms and the
