@@ -153,6 +153,8 @@ recursors and Lean's auxiliaries (by the rule of step E5), every constant safe a
 
 /--
 info: type audit: 72 generated types in 70 groups; 507 constructors, 72 recursors, 1634 auxiliaries; every constant safe and total; profiles: 1770 none, 515 propext + Quot.sound
+---
+info: type audit: 44 groups of inductive predicates; 0 of their constants can compute data, 0 at profile none; others: []
 -/
 #guard_msgs in
 #audit_types

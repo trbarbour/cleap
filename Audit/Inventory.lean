@@ -201,6 +201,9 @@ def exampleModules : List Entry := [
     (`Cleap.Tests.Counters, ""),
     (`Cleap.Tests.DeliveryPolicy, ""),
     (`Cleap.Tests.Derive, ""),
+    (`Cleap.Tests.E7Shape, "one product TypedShape with both owner modules; no record of selections (step E7)"),
+    (`Cleap.Tests.E7ShapeGen, "the product's TypedShape with only Cleap.Std.ProdGen imported (step E7.1)"),
+    (`Cleap.Tests.E7ShapeInst, "the product's TypedShape with only Cleap.Std.ProdInst imported (step E7.1)"),
     (`Cleap.Tests.EmptyLog, ""),
     (`Cleap.Tests.Evidence, ""),
     (`Cleap.Tests.ExactStore, ""),
@@ -303,7 +306,8 @@ def fixtureModules : List Entry := [
     (`Cleap.Tests.E6GateFixture, "a declared count gate, audited by no production job (step E6.1, T2)"),
     (`Cleap.Tests.E6GateJob, "a job that imports a gate and doesn't audit it (step E6.1, T2)"),
     (`Cleap.Tests.E6GateJobGated, "T2's control: the same job with the gate audit (step E6.1)"),
-    (`Cleap.Tests.E6GateJobLate, "a bypass declared after the gate audit, which must not count as audited (step E6.1)")
+    (`Cleap.Tests.E6GateJobLate, "a bypass declared after the gate audit, which must not count as audited (step E6.1)"),
+    (`Cleap.Tests.E7GateBypass, "the count gate's three deliberate bypasses, out of every production module (step E7.2)")
   ]
 
 /-- An import that the table forbids, kept until the part that removes it (H13). -/

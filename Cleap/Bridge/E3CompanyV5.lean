@@ -2,6 +2,9 @@ import Cleap.Bridge.E3Isolation
 import Cleap.Tests.Audit
 import Cleap.Tests.CapabilityRecordChecked
 import Cleap.Tests.AuditCycle
+import Cleap.Tests.E7Shape
+import Cleap.Tests.E7ShapeInst
+import Cleap.Tests.E7ShapeGen
 import Cleap.Tests.Operators
 import Cleap.Tests.OpenAnswer
 import Cleap.Tests.SortedAnswers

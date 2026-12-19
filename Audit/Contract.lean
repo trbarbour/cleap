@@ -15,7 +15,13 @@ the owner scan (`Cleap.Meta.ownerScan`, step E5.2) finds and doesn't flag, globa
   the fields;
 * **C4** an operation of a row that is no field of the row's classes;
 * **C5** a fact of a row that is not declared;
-* **C6** a class in two rows (each instance has one row).
+* **C6** a class in two rows (each instance has one row);
+* **C7** two providers (step E7.3, doc/TASK-E7.md M3): two instances of one class of a row whose
+  normalised heads unify (`headsOverlap`), not declared as a specialisation in the row. Hypotheses
+  are taken to overlap always: an instance's instance arguments are positive requirements, and Lean
+  has no way to state that two of them exclude each other, so a context can supply both;
+* **C8** a declared specialisation that is stale: one of its instances is not the owner's, they are
+  of different classes or not of the row, or their heads don't overlap.
 
 Both owner checks stay (Q7): the owner scan says who supplied an instance, Y7's check (step B7) which
 instance a claim selected, and this check whether what the owner supplies is what it promises.
@@ -37,10 +43,11 @@ structure InstFact where
   hyps : List Name
   deriving Repr, Inhabited, BEq
 
-/-- **The check** (C1–C6). `isField cls op`: `op` is a field projection of the class `cls`;
-`declared n`: `n` is a declaration. -/
+/-- **The check** (C1–C8). `isField cls op`: `op` is a field projection of the class `cls`;
+`declared n`: `n` is a declaration; `overlap i j`: the heads of the instances `i` and `j` unify
+(`headsOverlap`). -/
 def contractViolations (c : LiftContract) (insts : List InstFact) (isField : Name → Name → Bool)
-    (declared : Name → Bool) : List String := Id.run do
+    (declared : Name → Bool) (overlap : Name → Name → Bool := fun _ _ => false) : List String := Id.run do
   let mut out : Array String := #[]
   let rowOf (cls : Name) : Option Row := c.rows.find? (·.classes.contains cls)
   for r in c.rows do
@@ -55,6 +62,23 @@ def contractViolations (c : LiftContract) (insts : List InstFact) (isField : Nam
     for f in r.facts do
       unless declared f do
         out := out.push s!"C5 {c.lift}, row `{r.capability}`: the fact `{f}` is not declared"
+    -- C7: two providers of one class with overlapping heads, each pair once, in the order found.
+    let mine := insts.filter (r.classes.contains ·.cls)
+    let declaredPair (i j : Name) : Bool :=
+      r.specialisations.any fun s => (s.general == i && s.special == j) || (s.general == j && s.special == i)
+    for (i, k) in mine.zipIdx do
+      for j in mine.drop (k + 1) do
+        if i.cls == j.cls && overlap i.inst j.inst && !declaredPair i.inst j.inst then
+          out := out.push s!"C7 {c.lift}, row `{r.capability}`: `{i.inst}` and `{j.inst}` both provide `{i.cls}` for overlapping heads; remove one, or declare it a specialisation of the other, with its reason"
+    -- C8: a declared specialisation must name two of the owner's instances of one class of the row,
+    -- with overlapping heads.
+    for sp in r.specialisations do
+      match mine.find? (·.inst == sp.general), mine.find? (·.inst == sp.special) with
+      | some g, some t =>
+        unless g.cls == t.cls && overlap g.inst t.inst do
+          out := out.push s!"C8 {c.lift}, row `{r.capability}`: the specialisation `{sp.special}` of `{sp.general}` is stale: their heads don't overlap or their classes differ"
+      | _, _ =>
+        out := out.push s!"C8 {c.lift}, row `{r.capability}`: the specialisation `{sp.special}` of `{sp.general}` names an instance that is not the owner's in this row"
   for i in insts do
     match rowOf i.cls with
     | none => out := out.push s!"C2 {c.lift}: the instance `{i.inst}` of `{i.cls}` has no row"
@@ -77,6 +101,64 @@ private def tiny : LiftContract :=
    "C3 T.L, row `terms`: the instance `i` takes `E` of a field, not a hypothesis of the row"]
 #guard contractViolations tiny [] (fun _ _ => true) (fun _ => true) =
   ["C1 T.L, row `terms`: no instance of `C` on the lift"]
+
+-- C7 and C8 on a small contract (T3 of doc/TASK-E7.md, as a pure function; the heads' overlap is
+-- tested on real instances below): two providers for one head fail; the same pair declared as a
+-- specialisation passes; a declaration naming a missing instance is stale; a class in two rows
+-- still fails C6.
+private def twoProv (sp : List Specialisation) : LiftContract :=
+  { lift := `T.L, owner := `M,
+    rows := [{ capability := "terms", classes := [`C], specialisations := sp }] }
+private def ov (i j : Name) : Bool := (i == `a && j == `b) || (i == `b && j == `a)
+#guard contractViolations (twoProv []) [⟨`a, `C, []⟩, ⟨`b, `C, []⟩] (fun _ _ => true) (fun _ => true) ov =
+  ["C7 T.L, row `terms`: `a` and `b` both provide `C` for overlapping heads; remove one, or declare it a specialisation of the other, with its reason"]
+#guard contractViolations (twoProv [⟨`a, `b, "b is faster on T"⟩]) [⟨`a, `C, []⟩, ⟨`b, `C, []⟩]
+    (fun _ _ => true) (fun _ => true) ov = []
+#guard contractViolations (twoProv []) [⟨`a, `C, []⟩, ⟨`c, `C, []⟩] (fun _ _ => true) (fun _ => true) ov = []
+#guard contractViolations (twoProv [⟨`a, `z, "gone"⟩]) [⟨`a, `C, []⟩] (fun _ _ => true) (fun _ => true) ov =
+  ["C8 T.L, row `terms`: the specialisation `z` of `a` names an instance that is not the owner's in this row"]
+#guard contractViolations (twoProv [⟨`a, `c, "no overlap"⟩]) [⟨`a, `C, []⟩, ⟨`c, `C, []⟩]
+    (fun _ _ => true) (fun _ => true) ov =
+  ["C8 T.L, row `terms`: the specialisation `c` of `a` is stale: their heads don't overlap or their classes differ"]
+private def twoRows : LiftContract :=
+  { lift := `T.L, owner := `M,
+    rows := [{ capability := "x", classes := [`C] }, { capability := "y", classes := [`C] }] }
+#guard (contractViolations twoRows [⟨`a, `C, []⟩] (fun _ _ => true) (fun _ => true) ov).any
+  (·.startsWith "C6 ")
+
+/-- **Whether two instances' heads overlap** (C7): each instance's type, its binders opened as fresh
+metavariables and reduced to its conclusion (the normalised head), unify at instance transparency.
+Then some goal is solved by both. -/
+def headsOverlap (i j : Name) : MetaM Bool :=
+  withoutModifyingState <| withNewMCtxDepth do
+    let (_, _, hi) ← forallMetaTelescopeReducing (← inferType (← mkConstWithFreshMVarLevels i))
+    let (_, _, hj) ← forallMetaTelescopeReducing (← inferType (← mkConstWithFreshMVarLevels j))
+    withTransparency .instances (isDefEq hi hj)
+
+-- `headsOverlap` on real instances (T3): a general and a special head overlap, whatever their
+-- hypotheses; two different heads don't; a head overlaps itself under renamed variables.
+namespace OverlapTest
+class E7C (α : Type) where
+  x : Nat
+class E7H (α : Type) where
+instance general {α : Type} [E7H α] : E7C (List α) := ⟨0⟩
+instance special : E7C (List Nat) := ⟨1⟩
+instance other {α : Type} : E7C (Option α) := ⟨2⟩
+instance general' {β : Type} : E7C (List β) := ⟨3⟩
+/-- info: [true, false, true, false] -/
+#guard_msgs in
+run_meta do
+  let o (i j : Name) := headsOverlap (`Audit.Contract.OverlapTest ++ i) (`Audit.Contract.OverlapTest ++ j)
+  logInfo m!"{[← o `general `special, ← o `general `other, ← o `general `general', ← o `special `other]}"
+end OverlapTest
+
+/-- The overlap relation on a list of instances, computed once per pair of the same class. -/
+def overlapOf (insts : List InstFact) : MetaM (Name → Name → Bool) := do
+  let mut pairs : Array (Name × Name) := #[]
+  for (i, k) in insts.zipIdx do
+    for j in insts.drop (k + 1) do
+      if i.cls == j.cls && (← headsOverlap i.inst j.inst) then pairs := pairs.push (i.inst, j.inst)
+  return fun a b => pairs.contains (a, b) || pairs.contains (b, a)
 
 /-- The classes of the instance arguments of a declaration's type. -/
 def instHyps (n : Name) : MetaM (List Name) := do
@@ -108,7 +190,7 @@ a copy of the owner without them, T5). -/
 def violationsOf (c : LiftContract) (drop : List Name := []) : MetaM (List String × List InstFact) := do
   let env ← getEnv
   let insts := (← ownerInstances c.lift).filter (!drop.contains ·.inst)
-  return (contractViolations c insts (isFieldIn env) env.contains, insts)
+  return (contractViolations c insts (isFieldIn env) env.contains (← overlapOf insts), insts)
 
 /-- The report of a passing contract: one line per row with its instances. -/
 def report (c : LiftContract) (insts : List InstFact) : String := Id.run do

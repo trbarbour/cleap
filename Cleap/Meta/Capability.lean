@@ -1109,8 +1109,8 @@ def registerView (thm q : Name) (replaces? : Option Name := none) : MetaM Unit :
 
 When a claim about `q` is generated or registered, the instances its statements select for `q`'s
 result type (the six claim instances: `NonDet`, `Normalize`, `Semantics`, `Simulates`, `TermTyping`,
-`BranchTerm`) are **recorded** (`selectedInstExt`), with every constant they are built from, so
-transported instances are looked through. Two checks follow:
+`BranchTerm`) are **collected**, with every constant they are built from, so transported instances are
+looked through. Two checks follow:
 
 * **the probe**: the bound proof `q.bbranching`, which the coverage route consumes, must state its
   bound for the same probe, the `BranchTerm` instance the search uses (the same declarations);
@@ -1118,10 +1118,14 @@ transported instances are looked through. Two checks follow:
   declarations must come from one of the owner's modules.
 
 A local experiment (an instance declared in a test, a bound proved under another probe) is allowed
-until it enters a public claim: only generation and registration of a claim check. -/
+until it enters a public claim: only generation and registration of a claim check.
 
-/-- The declarations each query's claim instances were built from (Y7), as last selected. -/
-initialize selectedInstExt : MapExt (Array Name) ← registerMapExt `Cleap.Meta.selectedInstExt
+The selection is not kept (step E7.5, doc/TASK-E7.md M6). Step B7 recorded it in an extension that no
+check, reader or client read (REPORT-E6 F9). What an elaborated claim used is in its statement: the
+claim's type names the instances, and the kernel checked the proof against exactly those. A record of
+the constants they are built from, a flat list, could not say which instance filled which role, and a
+drift check would compare it with a re-synthesis that the check above already performs at every
+generation and registration. -/
 
 /-- The six claim instances for the result type `α` of `q`'s program, with the value type. -/
 def claimInstances (α : Expr) : MetaM (Array (Name × Expr)) := do
@@ -1140,7 +1144,7 @@ def claimInstances (α : Expr) : MetaM (Array (Name × Expr)) := do
     ← get ``KicsLean.Simulates #[α, β], ← get ``KicsLean.TermTyping #[α, β],
     ← get ``KicsLean.BranchTerm #[α, β]]
 
-/-- **Y7's check** for `q`: records the selected declarations and checks the bound proof's probe and
+/-- **Y7's check** for `q`: collects the selected declarations and checks the bound proof's probe and
 the owner of the head lift. Returns the selected declarations. A query with parameters is skipped
 (it has no single program). -/
 def checkSelectedInstances (q : Name) : MetaM (Array Name) := do
@@ -1199,7 +1203,6 @@ def checkSelectedInstances (q : Name) : MetaM (Array Name) := do
             throwError "logic: the claims of `{q}` select `{n}`, a declaration of the owned lift `{L}`, from the module `{m}`, outside its owner's modules ({o.modules}); import the owner `{o.publicModule}` instead (Y7 of doc/TASK-B7.md)"
         | none =>
           throwError "logic: the claims of `{q}` select `{n}`, a declaration of the owned lift `{L}`, declared in this module, outside its owner's modules ({o.modules}); a local experiment may use it, a claim may not (Y7 of doc/TASK-B7.md)"
-  modifyEnv fun env => selectedInstExt.addEntry env (q, selected)
   return selected
 
 /-- `#logic_instances q`: Y7's check, run alone; prints the selected declarations. -/
