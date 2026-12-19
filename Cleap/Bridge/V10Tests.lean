@@ -509,6 +509,9 @@ def summaryGo (G : Name) (s : Expr) (params : Array (Expr × Option String)) :
       if usesSupply s a && (← whnf t).isForall then
         throwError "a function capturing the supply or a sub-supply is bound: its later calls would \
           not share results, so the shape is refused"
+      if ← isDefEq t (mkConst ``KicsLean.Supply) then
+        throwError "a supply bound by a beta-redex survives alias substitution, so its uses are not \
+          modelled: refused"
     let mut acc := acc
     let head := e.getAppFn
     -- a callback that uses the supply or a sub-supply may be called any number of times by its callee: only a
@@ -867,6 +870,38 @@ error: #logic_pairing: `Cleap.Bridge.V10Tests.mutDigit.G` makes a recursive call
 #guard_msgs in
 #logic_rec_supply mutDigit
 
+open KicsLean.NonDet in
+/-- **T2, through a closure** (Codex finding): the mutant with its recursive call bound as a
+closure, `let g := fun _ => G … (site 0 s) …`, invoked in both alternatives. One occurrence in
+`G.eq_def`, two calls after inlining: the generator refuses the binding. -/
+def mutClosure.G (k : Supply → N.L → N.L → N.L) (lvl : Nat) (s : Supply) (y : N.L) (x : N.L) : N.L :=
+  match x with
+  | .zero => y
+  | .succ x' =>
+    let g := fun (_ : Unit) => mutClosure.G k lvl (Cleap.Supply.site 0 s) y x'
+    Cleap.choice2 (Cleap.Supply.idAt 1 s) (fun _ => (g ()).succ) fun _ => (g ()).succ.succ
+  | .choice i ars alts => choice i ars fun j => mutClosure.G k lvl s y (alts j)
+  | .fail => fail
+  | .hole i => N.L.narrow i (k s y)
+  | .guard g c x' => guard g c (mutClosure.G k lvl s y x')
+  | .cut => cut
+
+/-- The fuel recursion of the closure mutant, in the generated shape. -/
+def mutClosure.L : Nat → Supply → N.L → N.L → N.L
+  | 0 => fun s x y => mutClosure.G (fun _ _ _ => KicsLean.NonDet.cut) 0 s y x
+  | m + 1 => fun s x y => mutClosure.G (fun s p x => mutClosure.L m s x p) (m + 1) s y x
+
+/--
+error: #logic_pairing: `Cleap.Bridge.V10Tests.mutClosure.G` binds a value containing a recursive call that is not one call's result (a closure, a call missing arguments or a compound value): inlining may copy it, so one occurrence in `Cleap.Bridge.V10Tests.mutClosure.G.eq_def` would stand for several calls; refused (step V13 G3)
+-/
+#guard_msgs in
+#logic_rec_supply mutClosure
+
+/--
+error: a function capturing the supply or a sub-supply is bound by `let`: its later calls would not share results, so the shape is refused
+-/
+#guard_msgs in #eval summaryOf ``mutClosure.G
+
 /--
 error: a site whose digit is not a literal: its path cannot be determined, refused
 -/
@@ -1163,6 +1198,22 @@ def hoContTwice (k : Supply → N.L → N.L → N.L) (_lvl : Nat) (s : Supply) (
 error: a callback that uses the supply is passed to `twice`, whose calls of it are not modelled: refused
 -/
 #guard_msgs in #eval summaryOf ``hoContTwice
+
+/-- A supply type behind an abbreviation. -/
+abbrev SupplyAlias := Supply
+
+/-- The identity on supplies, opaque to alias substitution. -/
+def supplyId (s : Supply) : Supply := s
+
+/-- A beta-redex binding a supply of an abbreviated type to a call (Codex finding): not
+substituted, so the binder is refused rather than its uses lost. -/
+def betaSupplyAlias (k : Supply → N.L → N.L) (s : Supply) (x : N.L) : N.L :=
+  (fun (t : SupplyAlias) => k t (k t x)) (supplyId s)
+
+/--
+error: a supply bound by a beta-redex survives alias substitution, so its uses are not modelled: refused
+-/
+#guard_msgs in #eval summaryOf ``betaSupplyAlias (sup := 1) (cont := none)
 
 /-- An allocation whose digit is bound by `let`: refused, not silently omitted. -/
 def letDigit (s : Supply) (x : N.L) : N.L :=

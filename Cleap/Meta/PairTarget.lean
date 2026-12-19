@@ -480,6 +480,25 @@ partial def zetaSupplies : Expr → Expr
   | .proj s i e => .proj s i (zetaSupplies e)
   | e => e
 
+/-- Whether `e` binds (by `let`/`have` or a beta-redex) a value that contains a recursive call of
+`G` without being one fully applied call (`arity` arguments). Only a bound call *result* is shared
+by the binding; a bound closure, a partial application or a compound value containing a call can
+be invoked or copied more than once after inlining, so one occurrence in `G.eq_def` would stand for
+several calls. -/
+partial def boundRecClosure (G : Name) (arity : Nat) : Expr → Bool
+  | .letE _ t v b _ => badValue v || boundRecClosure G arity t || boundRecClosure G arity v ||
+      boundRecClosure G arity b
+  | .app (.lam _ t b _) v => badValue v || boundRecClosure G arity t || boundRecClosure G arity v ||
+      boundRecClosure G arity b
+  | .app f a => boundRecClosure G arity f || boundRecClosure G arity a
+  | .lam _ t b _ | .forallE _ t b _ => boundRecClosure G arity t || boundRecClosure G arity b
+  | .mdata _ e | .proj _ _ e => boundRecClosure G arity e
+  | _ => false
+where
+  badValue (v : Expr) : Bool :=
+    (v.find? (·.isConstOf G)).isSome && !(v.isAppOf G && v.getAppNumArgs == arity &&
+      v.getAppArgs.all fun a => (a.find? (·.isConstOf G)).isNone)
+
 /-- **Step V13 G3: identity before inlining.** The supply of the first two recursive calls `G … (site
 j s) …` that are two occurrences in `G`'s unfolding equation `G.eq_def`, the body before the
 equation lemmas inline a `let`/`have`: there a call bound once is one occurrence however often its
@@ -487,11 +506,18 @@ result is read, and two occurrences are two independent calls (two identities). 
 identities share a supply; else the shared supply, printed. Supply aliases are substituted first
 (`zetaSupplies`). Calls at the level's own supply (the `choice` and `guard` arms) are the same
 invocation and are not counted. A call whose digit or base is bound inside the body (a digit
-alias such as `let j := 0`) is refused: the comparison needs every site's position as a literal. -/
+alias such as `let j := 0`) is refused: the comparison needs every site's position as a literal.
+So is a binding whose value contains a recursive call without being one call's result
+(`boundRecClosure`): only a bound result is shared. -/
 def sharedRecSupply (G : Name) : MetaM (Option MessageData) := do
   let some eqDef ← getUnfoldEqnFor? G (nonRec := true) | refuse m!"`{G}` has no unfolding equation"
   forallTelescopeReducing (← inferType (mkConst eqDef)) fun _ b => do
     let some (_, _, r) := b.eq? | refuse m!"`{eqDef}` is not an equation"
+    let arity := (← getConstInfo G).type.getForallBinderNames.length
+    if boundRecClosure G arity (zetaSupplies r) then
+      refuse m!"`{G}` binds a value containing a recursive call that is not one call's result (a \
+        closure, a call missing arguments or a compound value): inlining may copy it, so one \
+        occurrence in `{G}.eq_def` would stand for several calls; refused (step V13 G3)"
     let sups := (recCallSupplies G (zetaSupplies r) #[]).filter (·.isAppOfArity ``Cleap.Supply.site 2)
     let mut seen : Array (Nat × Expr) := #[]
     for e in sups do
