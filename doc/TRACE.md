@@ -2030,3 +2030,17 @@ Follows `doc/REVIEW-S11-V12-G1-P12-E6.md`. Design text only; two briefs amended 
 | `LegalHole` stays a separate class | Q24, D42 | Review, P12 item 2 |
 | Expected, examined, verdict met; bypasses in a fixture; one typing-shape instance; two providers; uniform groups | D29, D42, L13 | Both `instTypedShape` declarations and `groupOf` read; `doc/TASK-E7.md` |
 | B8: the expected proposition reconstructed; an instance mismatch tested. V11: compositional realisation; K6's queries named correctly (`m7` is satisfiable, `m8` the contradiction) | Q26, D34 | `P11Alias.lean` read; the two briefs' amendments |
+
+## 109. Step V13 (TASK-V13.md): region tables: exact roots, a sharing identity, call summaries
+
+V13.1 to V13.5 complete; `doc/reports/REPORT-V13.md`. No statement of step V10 or V12 weakened (T6); Z5 stays. The roots are checked by a new `exactCheck` beside V12's `edgeCheck` (REPORT-V13 F6).
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| V13.1: a generated table is exact; a hand table declares its extra roots | Q25 (G2, I1, T1) | `rootsOf`, `genRoots`, `rootCheck`, `rootCheck_ok`, `exactCheck`, `exactCheck_ok`, `rootsOf_layoutOfAux`, `layoutOf_exact` (`Cleap/Bridge/Regions.lean`); `v13_extraRoot_gap`, `v13_t1`, `v13_layout_roots` (`Cleap/Bridge/V10Tests.lean`) |
+| V13.2: a sharing identity fixed before inlining; two identities never share a supply | Q25 (G3, G4, I2, T2, T3) | `Use`, `Summary`, `pairFault`, `identCheck`, `identCheck_disj`, `identCheck_shared`, `disj_paths`; walker `summaryOf` on `G.eq_def`, `callSitesOf` derived; `sharedRecSupply` in `recToRefS` (`Cleap/Meta/PairTarget.lean`); mutant `mutTwo`, `v13_t2`, `v13_t3`, `v13_addTwo_disj` |
+| V13.3: delegation against local allocation; V12's call sites derived | Q25 (G5, T4) | `Callee`, `UseKind`, `Summary.callSites`, `conform`; `v13_t4` |
+| V13.4: the summary proved from the model for one recursive call | Q25, D38 (G6, I3) | `Mentions`, `StepLocal`, `recLS_summary`, `recLS_covers`, `Covers`; `stC_local`, `addC_summary` |
+| V13.5: a higher-order callee's summary supplied and checked at instantiation; an unknown callee refused by name | Q25 (G7, I4, T5) | `SumEnv`, `instUse`, `instantiate`, `instantiate_identCheck`, `flatTable`, `instantiate_exact`; `hoLevel`, `v13_t5`, `namedSum`, `v13_i4` |
+| The sort a site needs: a named goal per instance | Q25, L8 (G8) | `Fits`, `SortGoal`; `allocHaz_sortGoal` |
+| Axioms | L13 | Pins in `V10Tests.lean`: at most `[propext, Quot.sound]` |

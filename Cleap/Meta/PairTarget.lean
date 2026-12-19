@@ -453,6 +453,26 @@ partial def recCallSupplies (G : Name) (e : Expr) (acc : Array Expr) : Array Exp
   | .mdata _ b | .proj _ _ b => recCallSupplies G b acc
   | _ => acc
 
+/-- **Step V13 G3: identity before inlining.** The supply of the first two recursive calls `G … (site
+j s) …` that are two occurrences in `G`'s unfolding equation `G.eq_def`, the body before the
+equation lemmas inline a `let`/`have`: there a call bound once is one occurrence however often its
+result is read, and two occurrences are two independent calls (two identities). `none` when no two
+identities share a supply; else the shared supply, printed. Calls at the level's own supply (the
+`choice` and `guard` arms) are the same invocation and are not counted. -/
+def sharedRecSupply (G : Name) : MetaM (Option MessageData) := do
+  let some eqDef ← getUnfoldEqnFor? G (nonRec := true) | refuse m!"`{G}` has no unfolding equation"
+  forallTelescopeReducing (← inferType (mkConst eqDef)) fun _ b => do
+    let some (_, _, r) := b.eq? | refuse m!"`{eqDef}` is not an equation"
+    let sups := (recCallSupplies G r #[]).filter (·.isAppOfArity ``Cleap.Supply.site 2)
+    let mut seen : Array Expr := #[]
+    for e in sups do
+      if seen.contains e then
+        let d := (← whnf e.appFn!.appArg!).rawNatLit?
+        let pe ← ppExpr e
+        return some (match d with | some d => m!"site {d} s" | none => m!"{pe}")
+      seen := seen.push e
+    return none
+
 /-- **`f.toRef_recS`, step V10.1 (H1, L1)**: the equation between the generated lift of a
 recursion **with a supply** and the model, `(f.L n s … x …).toRef = recLS z' st' n s x.toRef` for
 every fuel, supply and argument, by `PairRecGen.IsRecLS.toRef` with every field of `IsRecLS` and
@@ -466,7 +486,10 @@ at `site 0 s`: the layout `recLS` models (the step at `s` draws from `site 1 s`,
 `site 0 s`). Occurrences of the call with one supply are one call (the equation lemma inlines
 `addTwo`'s `let r := …`). A step with calls at two or more supplies (`addD`: `site 0 s` and
 `site 1 s`, its choice at `site 2 s`) is refused with a message naming the restriction, until
-that layout is modelled (`V10Tests` M6, T4). The emitter does not call
+that layout is modelled (`V10Tests` M6, T4). **Identity (step V13 G3):** removing duplicates by
+supply is only sound for occurrences of one call; two occurrences in `G.eq_def` (before inlining)
+at one supply are two independent calls given one supply, and are refused (`sharedRecSupply`,
+`V10Tests` T2). The emitter does not call
 this: `recToRef` still refuses an allocating recursion (the step after V10). -/
 def recToRefS (L : Name) : MetaM Name := do
   let f := L.getPrefix
@@ -521,6 +544,12 @@ def recToRefS (L : Name) : MetaM Name := do
       refuse m!"`{G}`'s step makes recursive calls at {sups.size} supplies: \
         `IsRecLS` is generated for one syntactic recursive call (step V12 Z5); a step with two or \
         more calls is refused until its layout is modelled"
+    -- G3 (step V13): two occurrences before inlining are two identities; they may not share a
+    -- supply, though the inlined equation reads the same after duplicates are removed.
+    if let some sup ← sharedRecSupply G then
+      refuse m!"`{G}` makes two independent recursive calls at one supply `{sup}` (two \
+        occurrences in `{G}.eq_def`, before inlining): a shared call is bound once, independent \
+        calls need their own supplies (step V13 G3)"
     let s0 ← mkAppM ``Cleap.Supply.site #[toExpr (0 : Nat), xs[2]!]
     let rec_ := mkAppN Gc #[xs[0]!, xs[1]!, s0, xs[3]!, xs[4]!]
     let r' ← kabstract r rec_

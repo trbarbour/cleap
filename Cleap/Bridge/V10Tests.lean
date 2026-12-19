@@ -460,47 +460,69 @@ section V12Regions
 
 open Regions
 open Lean Meta in
-/-- The site digit of `e` when `e` is `site j s` for the level's supply `s`. -/
-def siteDigit (s e : Expr) : MetaM (Option Nat) := do
-  if e.isAppOfArity ``Cleap.Supply.site 2 && e.appArg! == s then
-    return (← whnf e.appFn!.appArg!).rawNatLit?
-  return none
+/-- The path of `e` below the level's supply `s`: `s` is `[]`, `site j t` is `j ::` the path of
+`t`. `none` when `e` is not built from `s` by sites. -/
+def sitePath (s : Expr) : Expr → MetaM (Option (List Nat))
+  | e@(.app (.app (.const n _) j) t) => do
+    if e == s then return some []
+    if n != ``Cleap.Supply.site then return none
+    let some d := (← whnf j).rawNatLit? | return none
+    return (← sitePath s t).map (d :: ·)
+  | e => return if e == s then some [] else none
 
 open Lean Meta in
-/-- One pass of the walker, by structural recursion on the term: every application node `f a`
-whose head is the level `G` and whose argument `a` is `site j s` records a recursive call at `j`;
-every `idAt j s` records an allocation at `j`; a `site j s` handed to any other head is refused. -/
-def callSitesGo (G : Name) (s : Expr) : Expr → Array Nat × Array Nat →
-    MetaM (Array Nat × Array Nat)
+/-- One pass of the walker (step V13, G3–G5), by structural recursion on the term, numbering
+occurrences: every application node `f a` whose argument `a` is a sub-supply `site … s` of the
+level's supply is a delegation (to the level itself when the head is `G`, to the named function
+when the head is another constant, to a higher-order parameter when the head is one of the
+equation's variables); every `idAt j t` with `t` built from `s` is a local allocation at
+`j :: path t`. A sub-supply handed to anything else is refused, not classified. Each occurrence is
+its own identity: the walker reads the body before inlining (`G.eq_def`), where a call bound by
+`let`/`have` occurs once. -/
+def summaryGo (G : Name) (s : Expr) (params : Array (Expr × String)) :
+    Expr → Array Use → MetaM (Array Use)
   | e@(.app f a), acc => do
-    let mut (recs, allocs) := acc
-    if let some j ← siteDigit s a then
-      if e.getAppFn.isConstOf G then recs := recs.push j
-      else throwError "site {j} is handed to `{e.getAppFn}`, not a recursive call: unclassified"
-    if e.isAppOfArity ``Cleap.Supply.idAt 2 && a == s then
-      if let some j := (← whnf f.appArg!).rawNatLit? then allocs := allocs.push j
-    let acc ← callSitesGo G s f (recs, allocs)
-    if (← siteDigit s a).isSome then return acc else callSitesGo G s a acc
-  | .lam _ t b _, acc => do callSitesGo G s b (← callSitesGo G s t acc)
-  | .forallE _ t b _, acc => do callSitesGo G s b (← callSitesGo G s t acc)
+    let mut acc := acc
+    if let some p@(_ :: _) ← sitePath s a then
+      let kind ← match e.getAppFn with
+        | .const n _ =>
+          pure (if n == G then UseKind.delegate .self else .delegate (.fn n.toString))
+        | h@(.fvar _) => match params.find? (·.1 == h) with
+          | some (_, k) => pure (.delegate (.param k))
+          | none => throwError "site {p} is handed to `{h}`: unclassified"
+        | h => throwError "site {p} is handed to `{h}`: unclassified"
+      acc := acc.push { ident := [acc.size], path := p, kind }
+    if e.isAppOfArity ``Cleap.Supply.idAt 2 then
+      if let some d := (← whnf f.appArg!).rawNatLit? then
+        if let some p ← sitePath s a then acc := acc.push { ident := [acc.size], path := d :: p, kind := .alloc }
+    summaryGo G s params a (← summaryGo G s params f acc)
+  | .lam _ t b _, acc => do summaryGo G s params b (← summaryGo G s params t acc)
+  | .forallE _ t b _, acc => do summaryGo G s params b (← summaryGo G s params t acc)
   | .letE _ t v b _, acc => do
-    callSitesGo G s b (← callSitesGo G s v (← callSitesGo G s t acc))
-  | .mdata _ e, acc => callSitesGo G s e acc
-  | .proj _ _ e, acc => callSitesGo G s e acc
+    summaryGo G s params b (← summaryGo G s params v (← summaryGo G s params t acc))
+  | .mdata _ e, acc => summaryGo G s params e acc
+  | .proj _ _ e, acc => summaryGo G s params e acc
   | _, acc => return acc
 
 open Lean Meta in
-/-- **The walker (Z2).** The call sites of one level of a generated recursion with a supply, found
-by walking the right side of its successor equation (`callSitesGo`). A digit handed to anything
-else, a higher-order callee included, is refused, not classified. A call repeated with one supply
-is one call site: the equation lemma inlines `addTwo`'s `let r := …`, and two occurrences at
-`site 0 s` are one identity (step V8's stable identity). -/
+/-- **The walker (G3, G4).** The summary of a level `G` whose supply is its argument number `sup`,
+read from its unfolding equation `G.eq_def`: the body Lean records before compiling the recursion,
+where a `let`/`have` still binds a shared call once (the equation lemmas inline it). -/
+def summaryOf (G : Name) (sup : Nat := 2) : MetaM Summary := do
+  let some eqDef ← getUnfoldEqnFor? G (nonRec := true) | throwError "`{G}` has no unfolding equation"
+  forallTelescopeReducing (← inferType (mkConst eqDef)) fun xs b => do
+    let some (_, _, r) := b.eq? | throwError "`{eqDef}` is not an equation"
+    let params ← xs.mapM fun x => return (x, (← x.fvarId!.getDecl).userName.toString)
+    return (← summaryGo G xs[sup]! params r #[]).toList
+
+open Lean Meta in
+/-- **The walker (Z2)**, step V12's interface: one level's call sites, derived from its summary
+(`Summary.callSites`), which groups occurrences by identity and refuses a supply used under two
+identities (step V13 G4). A digit handed to a function other than the level is refused. -/
 def callSitesOf (G : Name) : MetaM CallSites := do
-  let eqS ← Cleap.Meta.PairGen.eqnAt G ``Cleap.Tests.N.L.succ
-  forallTelescopeReducing (← inferType (mkConst eqS)) fun xs b => do
-    let some (_, _, r) := b.eq? | throwError "`{eqS}` is not an equation"
-    let (recs, allocs) ← callSitesGo G xs[2]! r (#[], #[])
-    return { recs := recs.toList.eraseDups, allocs := allocs.toList.eraseDups }
+  match (← summaryOf G).callSites with
+  | .ok cs => return cs
+  | .error m => throwError m
 
 /-- info: { recs := [0], allocs := [1] } -/
 #guard_msgs in #eval callSitesOf ``V7Tests.addC.G
@@ -591,5 +613,316 @@ info: Except.error "a level with recursive calls at sites [0, 1]: the table is g
 #guard_msgs in #print axioms a5_allocT_owner
 
 end V12Regions
+
+/-! ## Step V13: exact roots, a sharing identity, call summaries (doc/TASK-V13.md T1–T6) -/
+
+section V13
+
+open Regions
+open Cleap.Tests (N)
+open KicsLean (Supply)
+
+/-! ### T1: exact roots (V13.1, G2, I1) -/
+
+/-- The brief's table: a fresh, parentless owner at `[2]` beside the three-level layout at `[1]`. -/
+def v13ExtraRoot : List Entry := layout [1] 3 ++ [{ owner := 99, suffix := [2], site := .branch }]
+
+/-- Step V12's two checks pass it (the gap the brief names). -/
+theorem v13_extraRoot_gap :
+    (check v13ExtraRoot).toBool = true ∧ (edgeCheck addCSites [1] 3 v13ExtraRoot).toBool = true := by
+  decide
+
+/--
+info: [Except.error "owner 99 at region [2] has no parent and is not a permitted root", Except.ok (), Except.ok ()]
+-/
+#guard_msgs in
+#eval [exactCheck addCSites [1] 3 [] v13ExtraRoot, exactCheck addCSites [1] 3 [[2]] v13ExtraRoot,
+  exactCheck addCSites [1] 3 [] (layout [1] 3)]
+
+/-- **T1.** The extra root is refused by the exact check; declared as an additional root of a hand
+table, it is accepted. The generated layout is exact (`layoutOf_exact`). -/
+theorem v13_t1 :
+    (exactCheck addCSites [1] 3 [] v13ExtraRoot).toBool = false ∧
+      (exactCheck addCSites [1] 3 [[2]] v13ExtraRoot).toBool = true ∧
+      (exactCheck addCSites [1] 3 [] (layout [1] 3)).toBool = true := by
+  decide
+
+/-- I1 on the generated table: its parentless entries are exactly `[1]`. -/
+theorem v13_layout_roots : ∀ r, r ∈ rootsOf (layout [1] 3) ↔ r ∈ genRoots [1] 3 ++ [] :=
+  (exactCheck_ok (cs := addCSites) (ok_of_toBool (by decide))).2
+
+/-! ### T2, T3: the sharing identity (V13.2, G3, G4) -/
+
+/-- `addC`'s summary, as the walker reads it from `addC.G.eq_def`: the step's choice at `site 1 s`
+(identity `[0]`), the recursive call at `site 0 s` (identity `[1]`). -/
+def addCSum : Summary :=
+  [{ ident := [0], path := [1], kind := .alloc }, { ident := [1], path := [0], kind := .delegate .self }]
+
+/-- `addTwo`'s summary: the call bound once by `let r` (identity `[0]`), the choice (`[1]`). -/
+def addTwoSum : Summary :=
+  [{ ident := [0], path := [0], kind := .delegate .self }, { ident := [1], path := [1], kind := .alloc }]
+
+/--
+info: [{ ident := [0], path := [1], kind := Cleap.Bridge.Regions.UseKind.alloc },
+ { ident := [1], path := [0], kind := Cleap.Bridge.Regions.UseKind.delegate (Cleap.Bridge.Regions.Callee.self) }]
+-/
+#guard_msgs in #eval summaryOf ``V7Tests.addC.G
+
+/--
+info: [{ ident := [0], path := [0], kind := Cleap.Bridge.Regions.UseKind.delegate (Cleap.Bridge.Regions.Callee.self) },
+ { ident := [1], path := [1], kind := Cleap.Bridge.Regions.UseKind.alloc }]
+-/
+#guard_msgs in #eval summaryOf ``addTwo.G
+
+/--
+info: [{ ident := [0], path := [2], kind := Cleap.Bridge.Regions.UseKind.alloc },
+ { ident := [1], path := [0], kind := Cleap.Bridge.Regions.UseKind.delegate (Cleap.Bridge.Regions.Callee.self) },
+ { ident := [2], path := [1], kind := Cleap.Bridge.Regions.UseKind.delegate (Cleap.Bridge.Regions.Callee.self) }]
+-/
+#guard_msgs in #eval summaryOf ``addD.G
+
+open KicsLean.NonDet in
+/-- **T2's mutant**: `addD`'s two independent calls given one supply, `site 0 s`, with the choice
+at `site 1 s`. Written in the generated shape (a level `G` and a fuel recursion `L`), so that
+`#logic_rec_supply` reads it. After inlining it is `addTwo`'s level exactly: the equation at the
+successor and the summary after removing duplicates by supply are the same. -/
+def mutTwo.G (k : Supply → N.L → N.L → N.L) (lvl : Nat) (s : Supply) (y : N.L) (x : N.L) : N.L :=
+  match x with
+  | .zero => y
+  | .succ x' => Cleap.choice2 (Cleap.Supply.idAt 1 s) (fun _ => (mutTwo.G k lvl (Cleap.Supply.site 0 s) y x').succ)
+      fun _ => (mutTwo.G k lvl (Cleap.Supply.site 0 s) y x').succ.succ
+  | .choice i ars alts => choice i ars fun j => mutTwo.G k lvl s y (alts j)
+  | .fail => fail
+  | .hole i => N.L.narrow i (k s y)
+  | .guard g c x' => guard g c (mutTwo.G k lvl s y x')
+  | .cut => cut
+
+/-- The fuel recursion of the mutant, in the generated shape. -/
+def mutTwo.L : Nat → Supply → N.L → N.L → N.L
+  | 0 => fun s x y => mutTwo.G (fun _ _ _ => KicsLean.NonDet.cut) 0 s y x
+  | m + 1 => fun s x y => mutTwo.G (fun s p x => mutTwo.L m s x p) (m + 1) s y x
+
+/-- After inlining, the mutant's successor equation is `addTwo`'s (up to the constant). -/
+example (k : Supply → N.L → N.L → N.L) (lvl : Nat) (s : Supply) (y x : N.L) :
+    mutTwo.G k lvl s y (.succ x) = Cleap.choice2 (Cleap.Supply.idAt 1 s)
+      (fun _ => (mutTwo.G k lvl (Cleap.Supply.site 0 s) y x).succ)
+      (fun _ => (mutTwo.G k lvl (Cleap.Supply.site 0 s) y x).succ.succ) := by
+  rw [mutTwo.G]
+
+/--
+info: [{ ident := [0], path := [1], kind := Cleap.Bridge.Regions.UseKind.alloc },
+ { ident := [1], path := [0], kind := Cleap.Bridge.Regions.UseKind.delegate (Cleap.Bridge.Regions.Callee.self) },
+ { ident := [2], path := [0], kind := Cleap.Bridge.Regions.UseKind.delegate (Cleap.Bridge.Regions.Callee.self) }]
+-/
+#guard_msgs in #eval summaryOf ``mutTwo.G
+
+/-- The mutant's summary, as the walker reads it: two identities at `site 0 s`. -/
+def mutTwoSum : Summary :=
+  [{ ident := [0], path := [1], kind := .alloc }, { ident := [1], path := [0], kind := .delegate .self },
+   { ident := [2], path := [0], kind := .delegate .self }]
+
+/-- info: Except.error "the supply [0] is used under two identities, [1] and [2]" -/
+#guard_msgs in #eval identCheck mutTwoSum
+
+/--
+error: the supply [0] is used under two identities, [1] and [2]
+-/
+#guard_msgs in #eval callSitesOf ``mutTwo.G
+
+/--
+error: #logic_pairing: `Cleap.Bridge.V10Tests.mutTwo.G` makes two independent recursive calls at one supply `site 0 s` (two occurrences in `Cleap.Bridge.V10Tests.mutTwo.G.eq_def`, before inlining): a shared call is bound once, independent calls need their own supplies (step V13 G3)
+-/
+#guard_msgs in
+#logic_rec_supply mutTwo
+
+/-- **T2.** The mutant is refused (by the identity check and by I2's converse), though its summary
+after removing duplicates by supply is `addTwo`'s: the old walker returned `addTwo`'s call sites
+for it (REPORT-V13, pinned once). -/
+theorem v13_t2 :
+    (identCheck mutTwoSum).toBool = false ∧ (mutTwoSum.map (·.path)).eraseDups = [[1], [0]] ∧
+      identCheck mutTwoSum ≠ .ok () :=
+  ⟨by decide, by decide,
+    identCheck_shared (sum := mutTwoSum) (u := mutTwoSum[1]) (v := mutTwoSum[2]) (by decide) (by decide) (by decide)
+      (by decide) (by decide) rfl⟩
+
+/-- **T3.** `addTwo`'s one call, read twice after inlining, is one identity: the summary passes,
+and its call sites are step V12's. `addC` and `addD` pass too (two identities at two supplies). -/
+theorem v13_t3 :
+    (identCheck addTwoSum).toBool = true ∧ addTwoSum.callSites.toOption = some ⟨[0], [1]⟩ ∧
+      (identCheck addCSum).toBool = true ∧ addCSum.callSites.toOption = some addCSites := by
+  decide
+
+/-- **I2 on `addTwo`.** The recursive call's supply and the choice's are disjoint, at every
+supply. -/
+theorem v13_addTwo_disj (s : Supply) :
+    KicsLean.Disj (KicsLean.Region.under ([0] ++ s)) (KicsLean.Region.under ([1] ++ s)) :=
+  identCheck_disj (sum := addTwoSum) (u := addTwoSum[0]) (v := addTwoSum[1])
+    (ok_of_toBool (by decide)) (by decide) (by decide) (by decide) (by decide) (by decide) s
+
+/-! ### T4: delegation against local allocation (V13.3, G5) -/
+
+/-- `addC`'s summary with the recursive call recorded as a local allocation. -/
+def addCDelegAsAlloc : Summary :=
+  [{ ident := [0], path := [1], kind := .alloc }, { ident := [1], path := [0], kind := .alloc }]
+
+/-- `addC`'s summary with the choice recorded as a delegation to the level. -/
+def addCAllocAsDeleg : Summary :=
+  [{ ident := [0], path := [1], kind := .delegate .self }, { ident := [1], path := [0], kind := .delegate .self }]
+
+/--
+info: [Except.ok (),
+ Except.error "identity [1] at [0] is a delegation in the program, recorded as a local allocation",
+ Except.error "identity [0] at [1] is a local allocation in the program, recorded as a delegation"]
+-/
+#guard_msgs in #eval [conform addCSum addCSum, conform addCSum addCDelegAsAlloc,
+  conform addCSum addCAllocAsDeleg]
+
+/-- **T4.** Against the program's summary, a delegation recorded as a local allocation and the
+reverse are two refusals; the program's own summary conforms. -/
+theorem v13_t4 :
+    (conform addCSum addCSum).toBool = true ∧ (conform addCSum addCDelegAsAlloc).toBool = false ∧
+      (conform addCSum addCAllocAsDeleg).toBool = false := by
+  decide
+
+/-! ### V13.4: the summary proved from the model (G6, I3) -/
+
+/-- `addC`'s step allocates locally at `site 1 s` only. -/
+theorem stC_local : StepLocal [1] AllocRec.stC := by
+  intro n s p q j bs h
+  rcases h.choice_inv with ⟨rfl, -⟩ | ⟨k, h⟩
+  · exact .inr (.inr ⟨1, List.mem_singleton_self _, rfl⟩)
+  · match k, h with
+    | 0, h => exact .inl h.succ_inv
+    | 1, h => exact absurd h Exposes.not_zero
+    | _ + 2, h => exact absurd h Exposes.not_fail
+
+/-- **I3 (G6) for `addC`.** Every site the generated lift of `addC` exposes, at any fuel, supply
+and arguments, is mentioned by an argument or accounted for by `addCSum` at that supply: the
+step's choice at `1 :: s`, or the region `0 :: s` delegated to the recursive call. A theorem
+about the lift (through L1 and `recLS`), not a table compared with a walk. -/
+theorem addC_summary (n : Nat) (s : Supply) (a b : N.L) {j : ID} {bs : List Nat}
+    (h : Exposes (V7Tests.addC.L n s a b).toRef j bs) :
+    Mentions a.toRef (rootOf j) ∨ Mentions b.toRef (rootOf j) ∨ Covers addCSum s (rootOf j) := by
+  rw [addC_is_model] at h
+  exact recLS_covers stC_local (fun _ _ _ h => mentions_of_exposes h)
+    ⟨addCSum[1], by decide, rfl, rfl⟩
+    (fun a ha => ⟨addCSum[0], by decide, rfl, by rw [List.mem_singleton.mp ha]; rfl⟩) n s _ h
+
+/-! ### T5: a higher-order callee, summarised at instantiation (V13.5, G7, I4) -/
+
+open KicsLean.NonDet in
+/-- A level with a higher-order callee `k`: it hands `site 0 s` to `k` and draws its own choice at
+`site 1 s`. -/
+def hoLevel (k : Supply → N.L → N.L) (s : Supply) (x : N.L) : N.L :=
+  match x with
+  | .succ x' => Cleap.choice2 (Cleap.Supply.idAt 1 s) (fun _ => k (Cleap.Supply.site 0 s) x') fun _ => .zero
+  | x' => x'
+
+/--
+info: [{ ident := [0], path := [1], kind := Cleap.Bridge.Regions.UseKind.alloc },
+ { ident := [1], path := [0], kind := Cleap.Bridge.Regions.UseKind.delegate (Cleap.Bridge.Regions.Callee.param "k") }]
+-/
+#guard_msgs in #eval summaryOf ``hoLevel (sup := 1)
+
+/-- `hoLevel`'s summary, as the walker reads it. -/
+def hoSum : Summary :=
+  [{ ident := [0], path := [1], kind := .alloc }, { ident := [1], path := [0], kind := .delegate (.param "k") }]
+
+/-- A correct summary for `k` (in the caller's coordinates): the closure draws one choice at
+`site 0 t`, `t = site 0 s`. -/
+def hoGood : SumEnv := [(.param "k", [{ ident := [0], path := [0, 0], kind := .alloc }])]
+
+/-- A summary for `k` that delegates too much: the closure hands the caller's whole supply on. -/
+def hoTooMuch : SumEnv := [(.param "k", [{ ident := [0], path := [], kind := .delegate (.fn "g") }])]
+
+/--
+info: [Except.ok [{ ident := [0], path := [1], kind := Cleap.Bridge.Regions.UseKind.alloc },
+  { ident := [1], path := [0], kind := Cleap.Bridge.Regions.UseKind.delegate (Cleap.Bridge.Regions.Callee.param "k") },
+  { ident := [1, 0], path := [0, 0], kind := Cleap.Bridge.Regions.UseKind.alloc }],
+ Except.error "the summary supplied for `k` reaches the region [], outside the region [0] delegated to it",
+ Except.error "no summary is supplied for the higher-order callee `k`"]
+-/
+#guard_msgs in #eval [instantiate hoGood hoSum, instantiate hoTooMuch hoSum, instantiate [] hoSum]
+
+/-- **T5.** With a correct summary, `hoLevel`'s instantiation is accepted; with one that
+delegates too much, refused; with none, refused by name. The step-V12 call sites refuse the
+higher-order callee by name too. -/
+theorem v13_t5 :
+    (instantiate hoGood hoSum).toBool = true ∧ (instantiate hoTooMuch hoSum).toBool = false ∧
+      (instantiate [] hoSum).toBool = false := by
+  decide
+
+/--
+info: Except.error "identity [1] delegates [0] to the higher-order callee `k`: its summary is supplied at instantiation"
+-/
+#guard_msgs in #eval hoSum.callSites
+
+/-- An unknown named callee is refused by name; with its summary, it composes (its delegation to
+itself becomes a delegation to the named function, whose summary covers every supply). -/
+def namedSum : Summary :=
+  [{ ident := [0], path := [0], kind := .delegate (.fn "addC") }, { ident := [1], path := [1], kind := .alloc }]
+
+/--
+info: [Except.error "the callee `addC` has no summary: an unknown callee is refused",
+ Except.ok [{ ident := [0],
+    path := [0],
+    kind := Cleap.Bridge.Regions.UseKind.delegate (Cleap.Bridge.Regions.Callee.fn "addC") },
+  { ident := [0, 0], path := [1, 0], kind := Cleap.Bridge.Regions.UseKind.alloc },
+  { ident := [0, 1],
+    path := [0, 0],
+    kind := Cleap.Bridge.Regions.UseKind.delegate (Cleap.Bridge.Regions.Callee.fn "addC") },
+  { ident := [1], path := [1], kind := Cleap.Bridge.Regions.UseKind.alloc }]]
+-/
+#guard_msgs in #eval [instantiate [] namedSum, instantiate [(.fn "addC", addCSum)] namedSum]
+
+/-- **I4 on T5.** The accepted instantiation's table passes the root check with the caller's
+region alone, and the table check. -/
+theorem v13_i4 :
+    (match instantiate hoGood hoSum with
+      | .ok flat => (rootCheck [[5]] (flatTable flat [5])).toBool && (check (flatTable flat [5])).toBool
+      | .error _ => false) = true := by
+  decide
+
+/-! ### G8: the sort obligation, discharged for `allocHaz` -/
+
+/-- **G8 for `allocHaz`.** The named goal holds for its table: every site its lift exposes, at any
+fuel, is typed by `allocRegions` with a sort its arities fit. -/
+theorem allocHaz_sortGoal : SortGoal (fun m => allocT m []) allocRegions := by
+  intro m j bs h
+  rcases allocT_region_typed m h with ⟨h1, rfl⟩ | ⟨h1, rfl⟩
+  · exact ⟨_, h1, rfl⟩
+  · exact ⟨_, h1, rfl⟩
+
+/-! ### Pins -/
+
+/-- info: 'Cleap.Bridge.Regions.exactCheck_ok' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms exactCheck_ok
+
+/-- info: 'Cleap.Bridge.Regions.layoutOf_exact' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms layoutOf_exact
+
+/-- info: 'Cleap.Bridge.Regions.identCheck_disj' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms identCheck_disj
+
+/-- info: 'Cleap.Bridge.Regions.identCheck_shared' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms identCheck_shared
+
+/-- info: 'Cleap.Bridge.Regions.recLS_summary' depends on axioms: [propext] -/
+#guard_msgs in #print axioms recLS_summary
+
+/-- info: 'Cleap.Bridge.V10Tests.addC_summary' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms addC_summary
+
+/-- info: 'Cleap.Bridge.Regions.instantiate_exact' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms instantiate_exact
+
+/-- info: 'Cleap.Bridge.V10Tests.allocHaz_sortGoal' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms allocHaz_sortGoal
+
+/-- info: 'Cleap.Bridge.V10Tests.v13_t2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms v13_t2
+
+
+end V13
 
 end Cleap.Bridge.V10Tests
