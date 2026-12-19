@@ -460,14 +460,24 @@ section V12Regions
 
 open Regions
 open Lean Meta in
+/-- A site digit that is a closed literal (a term with a bound variable, such as a `let`-bound
+digit, is not one). -/
+def litDigit (j : Expr) : MetaM (Option Nat) := do
+  if j.hasLooseBVars then return none
+  return (← whnf j).rawNatLit?
+
+open Lean Meta in
 /-- The path of `e` below the level's supply `s`: `s` is `[]`, `site j t` is `j ::` the path of
 `t`. `none` when `e` is not built from `s` by sites. -/
 def sitePath (s : Expr) : Expr → MetaM (Option (List Nat))
   | e@(.app (.app (.const n _) j) t) => do
     if e == s then return some []
     if n != ``Cleap.Supply.site then return none
-    let some d := (← whnf j).rawNatLit? | return none
-    return (← sitePath s t).map (d :: ·)
+    let some d ← litDigit j |
+      throwError "a site whose digit is not a literal: its path cannot be determined, refused"
+    let some p ← sitePath s t |
+      throwError "a site of a supply not built from the level's: refused"
+    return some (d :: p)
   | e => return if e == s then some [] else none
 
 open Lean Meta in
@@ -493,15 +503,15 @@ def summaryGo (G : Name) (s : Expr) (params : Array (Expr × Option String)) :
           results, so the shape is refused"
     let mut acc := acc
     let head := e.getAppFn
-    -- a callback that uses a sub-supply may be called any number of times by its callee: only a
+    -- a callback that uses the supply or a sub-supply may be called any number of times by its callee: only a
     -- choice (one alternative per path) and a match (one arm) are modelled
-    if a.isLambda && (a.find? fun x => x.isAppOfArity ``Cleap.Supply.site 2 ||
-        x.isAppOfArity ``Cleap.Supply.idAt 2).isSome then
+    if a.isLambda && (a.containsFVar s.fvarId! || (a.find? fun x => x.isAppOfArity ``Cleap.Supply.site 2 ||
+        x.isAppOfArity ``Cleap.Supply.idAt 2).isSome) then
       let ok ← match head with
         | .const n _ => pure (n == ``Cleap.choice2 || n == ``KicsLean.NonDet.choice || (← isMatcher n))
         | _ => pure false
       unless ok do
-        throwError "a callback that uses a sub-supply is passed to `{head}`, whose calls of it are \
+        throwError "a callback that uses the supply is passed to `{head}`, whose calls of it are \
           not modelled: refused"
     let prim := head.isConstOf ``Cleap.Supply.site || head.isConstOf ``Cleap.Supply.idAt
     let ap ← sitePath s a
@@ -519,8 +529,10 @@ def summaryGo (G : Name) (s : Expr) (params : Array (Expr × Option String)) :
           | h => throwError "the supply {p} is handed to `{h}`: unclassified"
         if let some kind := kind? then acc := acc.push { ident := [acc.size], path := p, kind }
     if e.isAppOfArity ``Cleap.Supply.idAt 2 then
-      if let some d := (← whnf f.appArg!).rawNatLit? then
-        if let some p ← sitePath s a then acc := acc.push { ident := [acc.size], path := d :: p, kind := .alloc }
+      let some d ← litDigit f.appArg! |
+        throwError "an allocation whose digit is not a literal: its path cannot be determined, refused"
+      let some p := ap | throwError "an allocation at a supply not built from the level's: refused"
+      acc := acc.push { ident := [acc.size], path := d :: p, kind := .alloc }
     let acc' ← summaryGo G s params f acc
     -- a recognised supply path is not searched again for delegations
     if ap.isSome then return acc' else summaryGo G s params a acc'
@@ -952,7 +964,7 @@ def hoCallback (k : Supply → N.L → N.L) (s : Supply) (x : N.L) : N.L :=
   | x' => x'
 
 /--
-error: a callback that uses a sub-supply is passed to `twice`, whose calls of it are not modelled: refused
+error: a callback that uses the supply is passed to `twice`, whose calls of it are not modelled: refused
 -/
 #guard_msgs in #eval summaryOf ``hoCallback (sup := 1) (cont := none)
 
@@ -1026,6 +1038,28 @@ info: [Except.error "the callee `addC` has no summary: an unknown callee is refu
   { ident := [1], path := [1], kind := Cleap.Bridge.Regions.UseKind.alloc }]]
 -/
 #guard_msgs in #eval [instantiate [] namedSum, instantiate [(.fn "addC", addCSum)] namedSum]
+
+/-- A callback that captures the whole supply, passed to `twice`: refused too. -/
+def hoCallbackWhole (k : Supply → N.L → N.L) (s : Supply) (x : N.L) : N.L :=
+  match x with
+  | .succ x' => twice (fun y => k s y) x'
+  | x' => x'
+
+/--
+error: a callback that uses the supply is passed to `twice`, whose calls of it are not modelled: refused
+-/
+#guard_msgs in #eval summaryOf ``hoCallbackWhole (sup := 1) (cont := none)
+
+/-- An allocation whose digit is bound by `let`: refused, not silently omitted. -/
+def letDigit (s : Supply) (x : N.L) : N.L :=
+  match x with
+  | .succ x' => let j := 1; Cleap.choice2 (Cleap.Supply.idAt j s) (fun _ => x') fun _ => .zero
+  | x' => x'
+
+/--
+error: an allocation whose digit is not a literal: its path cannot be determined, refused
+-/
+#guard_msgs in #eval summaryOf ``letDigit (sup := 0) (cont := none)
 
 /-- An instantiated higher-order summary composes into another caller: its delegation to `k` is
 marked resolved. -/

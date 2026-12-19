@@ -487,7 +487,8 @@ def sharedRecSupply (G : Name) : MetaM (Option MessageData) := do
     let mut seen : Array Expr := #[]
     for e in sups do
       if seen.contains e then
-        let d := (← whnf e.appFn!.appArg!).rawNatLit?
+        let j := e.appFn!.appArg!
+        let d := if j.hasLooseBVars then none else (← whnf j).rawNatLit?
         let pe ← ppExpr e
         return some (match d with | some d => m!"site {d} s" | none => m!"{pe}")
       seen := seen.push e
