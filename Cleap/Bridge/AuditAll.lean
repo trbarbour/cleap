@@ -75,6 +75,7 @@ import Cleap.Bridge.ProdLegA
 import Cleap.Bridge.ProdLegB
 import Cleap.Bridge.ReadingDiagnosticsTests
 import Cleap.Bridge.ReadingTests
+import Cleap.Bridge.S10Surface
 import Cleap.Bridge.S5Call5
 import Cleap.Bridge.S5Guard
 import Cleap.Bridge.SumChoice
@@ -117,7 +118,7 @@ generated code re-pins it, on a base that has every other such change (REPORT-E4
 -/
 
 /--
-info: audit: 1904 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 1903 none, 1 propext + Quot.sound; 6172 generated proofs, structural, executable, profiles: 2096 none, 4076 propext + Quot.sound
+info: audit: 1913 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 1912 none, 1 propext + Quot.sound; 6212 generated proofs, structural, executable, profiles: 2114 none, 4098 propext + Quot.sound
 -/
 #guard_msgs in
 -- The budget (H8): one job, at most 5 minutes of CI time; the heartbeat limit is the walk's, not
