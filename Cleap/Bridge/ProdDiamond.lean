@@ -46,7 +46,7 @@ def prodModules : CoreM (List Name × Nat) := do
 -- also its projections `ProdProj` and its legality `ProdLegal`; the count pins
 -- that none is added downstream).
 /--
-info: ([`Cleap.Std.ProdProj, `Cleap.Std.ProdLegal, `Cleap.Std.ProdCore], 208)
+info: ([`Cleap.Std.ProdProj, `Cleap.Std.ProdLegal, `Cleap.Std.ProdCore], 213)
 -/
 #guard_msgs in #eval prodModules
 

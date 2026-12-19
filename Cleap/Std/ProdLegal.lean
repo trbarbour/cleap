@@ -78,12 +78,14 @@ theorem hole_lg {S : TypingCtx} {Γ : Scope} {i : ID} (hi : InScope Γ i)
 /-- **The pair's `LegalHole`** (P12.4), so pairs nest as fields of a matched pair. -/
 instance instLegalHole : LegalHole (Prod.L α β) (β := α' × β') := ⟨fun hi hc => LG.hole hi hc⟩
 
+omit [LegalShape α] [LegalShape β] in
 /-- A field of a hole of the pair's type code has the field's type code. -/
 theorem typeCodeOf_fst {S : TypingCtx} {i : ID}
     (hc : typeCodeOf S i = some (.prod (TermTyping.typeCode α) (TermTyping.typeCode β))) :
     typeCodeOf S (.arg 0 i) = some (TermTyping.typeCode α) := by
   rw [typeCodeOf_arg, hc]; rfl
 
+omit [LegalShape α] [LegalShape β] in
 /-- The right field of a hole of the pair's type code. -/
 theorem typeCodeOf_snd {S : TypingCtx} {i : ID}
     (hc : typeCodeOf S i = some (.prod (TermTyping.typeCode α) (TermTyping.typeCode β))) :

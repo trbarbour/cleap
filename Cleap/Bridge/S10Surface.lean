@@ -11,8 +11,9 @@ so the term of Z5 is built through the lift by hand (`Cleap.Bridge.S10Tests.z5`)
   tier 2 call, `N × N` not connected to the runtime, J1). Since step P11 (P11.0) a projection of a
   pair variable in an atom operand lifts to the owner's projection `Prod.L.fstP`;
 * `i7_match`: a match on the pair reads its fields, but it narrows the pair (its fields are then in
-  scope: not a projection). Products have a legality predicate since step P11 (`Prod.L.LG`), but
-  the match site has none, so a query calling it has no generated legality.
+  scope: not a projection). Products have a legality predicate since step P11 (`Prod.L.LG`); since
+  step P12 (P12.4) the match site's legality is generated from the owner's lemmas for a matched
+  pair (`Prod.L.narrow_lg`), so a query calling it has generated legality too.
 -/
 
 open Cleap.Tests (N)
@@ -33,12 +34,12 @@ namespace Cleap.Bridge.S10Surface
   | .succ m => match p with
     | (a, _) => atom!(m ≤ a) &> m
 
-/-- info: i7_match: not legal: it calls `Cleap.Bridge.S10Surface.i7_match.M1.L`, which has no legality proof -/
+/-- info: i7_match: legal: i7_match.L.legal -/
 #guard_msgs in #logic_legal i7_match
 
 @[logic] def i7_matchQ : N := let n : N := free; let p : N × N := free; i7_match n p
 
-/-- info: i7_matchQ: not legal: it calls `Cleap.Bridge.S10Surface.i7_match.L`, which has no legality proof -/
+/-- info: i7_matchQ: legal: i7_matchQ.legal -/
 #guard_msgs in #logic_legal i7_matchQ
 
 end Cleap.Bridge.S10Surface

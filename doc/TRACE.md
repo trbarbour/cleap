@@ -1934,3 +1934,17 @@ Follows `doc/REVIEW-NEG2-S10-V9-V10-E5-P10-P11.md`. Design text only; seven brie
 | Reachable support as the general rule; the region check looks at parents | Q25, D38 | Evaluated: a ghost parent and a self-parent pass `Regions.check`; `doc/TASK-V12.md` |
 | Gate coverage as expected against checked pairs; generated types recorded; the owner's capability contract | D29, D42, L13 | `doc/TASK-E6.md` |
 | A table of rounds 0 to 4 isn't a statement about every round | D41, D40 | `gEq8_rounds` read: `List.range 5` |
+
+## 100. Step P12 (TASK-P12.md): pairs where they are matched; the demand bound as one class
+
+Report: `doc/reports/REPORT-P12.md`. Fable's ruling 1 (no escalation): option A, the pair hole carries its type code.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| P12.1: a pair's posts are a superset of what the probe reaches; the contract in the owner; agreement (every reached post is in the list), not the converse | Q24, L19 (N1, N2, R1, T1) | `Cleap/Std/ProdDemand.lean` (module doc, `Contract.t1`, `t1_root`, `t1_logged`); `probe_mem_kposts` (`Cleap/Std/ProdGen.lean`) |
+| P12.2: `DemandBound.posts_mem` at every scope; closed form `posts_mem_nil`; the mixin `DemandBound.Scoped` and its module removed; every instance migrated | Q24, L17 (N3, R2) | `KicsLean/Derive.lean`; `Cleap/Std/ProdDemand.lean`; `Connect` |
+| P12.3: key consistency at a matched pair from the owner's lemmas: narrowing an unopened pair, the opened pair's field inversions; the key walk accepts a pair scrutinee | Q27, D42 (N5, R3, R4) | `narrow_keys`, `mk_fst_keys_inv`, `mk_snd_keys_inv` (`ProdGen`); `Cleap/Meta/Keys.lean`; `m6.keyCons` |
+| P12.4: legality at a matched pair, generated; the hole rule as a class for field types | Q27, D42, L19 (N5, R3, R4, T3) | `Prod.L.narrow_lg` (`ProdLegal`); `KicsLean/LegalHole.lean`; `Cleap/Meta/Legal.lean`, `Connect` (`instLegalHole`); `m6.legal`, `t3_dead`, `t3_control` |
+| P12.5: typed narrowing: `narrow_lg` takes the scrutinee's type code, carried by `Prod.L.LG.hole`; no untyped form | Q24, Q27 (N7, R5) | `Prod.L.LG.hole`, `Prod.L.narrow_lg`, `typeCodeOf_fst`, `typeCodeOf_snd` |
+| A shared key on both fields of a matched pair is not key-consistent; generated programs can't build it (one supply site per call) | L19, D36 (T2) | `t2_not_keyCons`, `t2Local_sites` (`Cleap/Bridge/P12Tests.lean`) |
+| M6's coverage, diagonal and exclusion on the generated lemmas; hand lemmas removed | D41, Q26 (T4, acceptance 1) | `m6_covered`, R4 `example`s (`Cleap/Bridge/P11Alias.lean`) |
