@@ -80,6 +80,15 @@ theorem m1_each_observed : ∀ d e : Fin 2,
     obs (pval (val (hist2 0 e)) m1T) ≠ obs (pval (val (hist2 1 e)) m1T) ∧
     obs (pval (val (hist2 d 0)) m1T) ≠ obs (pval (val (hist2 d 1)) m1T) := by decide +kernel
 
+/-- With `addC`'s own step `(r + 1) <|> 0` over the numeral 2, the history whose first decision
+takes its second branch (the `0`) never reads the second decision: three observations. -/
+def m1C : KicsLean.N.L := recLS (fun _ => .zero) stC 0 [1] (.succ (.succ .zero))
+
+theorem m1_addC_step :
+    obs (pval (val (hist2 0 0)) m1C) = some 2 ∧ obs (pval (val (hist2 0 1)) m1C) = some 1 ∧
+    obs (pval (val (hist2 1 0)) m1C) = some 0 ∧ obs (pval (val (hist2 1 1)) m1C) = some 0 := by
+  decide +kernel
+
 /-! ## M2: one allocating result read twice -/
 
 /-- One allocating result: `addC 1 0` at supply `[1]`, one site `c₀`. -/

@@ -1613,6 +1613,21 @@ Confirmed by reading: `erase_good` and `realize_good` are stated at the empty sc
 | D32 reading a statement | Positions kept in one place (step P6) | A change of binders still shifts them | **Revise:** a checked decoder by name |
 | D36 the witnessed leaf | A pair's witness and the store's model are combined | The search already builds one valuation for any typed value | **Retain** the certificate; record the one valuation and its quantifiers |
 
+## 84. Step V8 (TASK-V8.md): support indexed by fuel and stable identity, from a reordered proof
+
+V8.1 to V8.4 complete, V8.5 (optional) not done; `doc/reports/REPORT-V8.md`. No existing rule's statement changed; the generator is untouched and still refuses an allocating step. One deviation, recorded: L2 has no monotonicity or region premise on the family, because the reordered proof needs none (REPORT-V8 F2).
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| V8.1: `CmpF.caseRec`'s statement by the reordering H1; H2's three facts as lemmas | D38, L8 (H1–H3) | L1 `CmpF.caseRec_reordered`, `sel_move`, `sel_pred_supp`, `case_raise_zero`, `case_raise_succ` (`Cleap/Bridge/CaseRecIndexed.lean`); M4 `reproveByL1`, `caseHaz_paired_L1`, `caseHaz_correct_L1` (`Cleap/Bridge/V8Tests.lean`) |
+| V8.2: a recursive scrutinee with support indexed by fuel; `CmpF.caseRec` as the constant case | Q25, D38 (H4) | L2 `CmpF.caseRecX`, `CmpF.caseRec_of_caseRecX` |
+| V8.3: stable identity, site by site: exposed sites, stable IDs and types, kept meaning; the term order gives both | Q25, L8 (H5, H6) | `Exposes`, `Exposes.approx`, `StableIds`, `KeepsMeaning`, `stableIds_of_refines`, `keepsMeaning_of_refines` (`Cleap/Bridge/StableIdentity.lean`) |
+| V8.3: inclusion is not identity: a swap with equal exposed sites fails pairing | Q25 (H5) | L3 `swapT_exposes`, `swapT_not_keepsMeaning`, `swap_premises`, `swap_case_not_cmpF` |
+| V8.3: stability of an allocating family; every exposed site typed | Q25 (H5, H6) | L4 `allocT_stable`, `allocT_exposes_typed` (`Cleap/Bridge/AllocRec.lean`); M3 `m3_sites`, `m3_table`, `m3_kept`, `m3_sibling` |
+| V8.4: a recursion over a supply: reference form, regions by path suffix, the rule with a read set indexed by fuel and supply | Q25, D38, L15 (H4, H6) | `recGS`, `recLS`, `recLS_mono`, `Fresh`, `suffix_disjoint`, `CmpF.recNatS`, `Snd.recNatS` |
+| V8.4: one allocating recursion paired by hand; uniform support fails | Q25, D34, L15 | L5 `allocHazV8_paired`, `addCxx_cmpF`, `allocBody_cmpF`; L6 `allocT_not_uniform`, `allocT_no_uniform_X`; M1 `m1_histories`, `m1_each_observed`; M2 `m2_diagonal`, `m2_both`; M6 the pinned refusal of `allocHaz` |
+| Axioms | L13 | Pins in each new module: L1, L2, `CmpF.recNatS` `[propext]`; L3, L4, L5, L6, `caseHaz_correct_L1` `[propext, Quot.sound]` |
+
 ## 85. Step B7 (TASK-B7.md): finishing the claims interface
 
 Complete (B7.1 to B7.6); `doc/reports/REPORT-B7.md`. No claim registered before the step was dropped or changed its statement; the pins that moved are listed in the report under O9.
