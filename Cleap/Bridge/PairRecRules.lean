@@ -88,6 +88,41 @@ theorem IsRecL.toRef {L : Nat → N.L → N.L} {G : (N.L → N.L) → Nat → N.
     rw [hL.succ]
     exact hG.toRef hz hst _ _ (fun t => IsRecL.toRef hL hG hz hst n t) (n + 1) x
 
+/-! ## A recursion with a supply (step V10.1)
+
+doc/TASK-V10.md H1. A recursion whose step allocates is lifted with a supply: one level `f.G`
+takes the continuation at a supply, the fuel, the supply, the fixed parameter and the scrutinee;
+the successor branch passes `site 0 s` to the recursive call and the step draws from `s` (its
+choice at `site 1 s`); a narrowed hole continues at the same supply. `IsRecGS`/`IsRecLS` state
+these equations, as `IsRecP`/`IsRecLP` do without a supply; `IsRecLS.toRef`
+(`Cleap.Bridge.RecLSLift`) turns them into the equation with the model `AllocRec.recLS`.
+
+The zero branch does not take the supply (`zero`): a base case that allocates has no `IsRecGS`
+proof, and the generated proof refuses it by name (H8). -/
+
+/-- The defining equations of one level of a generated recursion **with a supply** and one fixed
+parameter: zero branch `z n b` (no supply), step `st n s b p q` at supply `s`, recursive call at
+`site 0 s`. -/
+structure IsRecGS {P : Type}
+    (G : (KicsLean.Supply → P → N.L → N.L) → Nat → KicsLean.Supply → P → N.L → N.L)
+    (z : Nat → P → N.L) (st : Nat → KicsLean.Supply → P → N.L → N.L → N.L) : Prop where
+  zero : ∀ k n s b, G k n s b .zero = z n b
+  succ : ∀ k n s b x, G k n s b (.succ x) = st n s b x (G k n (Cleap.Supply.site 0 s) b x)
+  choice : ∀ k n s b i ars alts,
+    G k n s b (.choice i ars alts) = KicsLean.NonDet.choice i ars fun j => G k n s b (alts j)
+  fail : ∀ k n s b, G k n s b .fail = KicsLean.NonDet.fail
+  hole : ∀ k n s b i, G k n s b (.hole i) = N.L.narrow i (k s b)
+  guard : ∀ k n s b g c x, G k n s b (.guard g c x) = KicsLean.NonDet.guard g c (G k n s b x)
+  cut : ∀ k n s b, G k n s b .cut = KicsLean.NonDet.cut
+
+/-- **`IsRecLS`, beside `IsRecL`**: the fuel levels of a generated recursion with a supply. The
+recursive call keeps the parameter; the continuation is the previous level at the supply it is
+given. -/
+structure IsRecLS {P : Type} (L : Nat → KicsLean.Supply → P → N.L → N.L)
+    (G : (KicsLean.Supply → P → N.L → N.L) → Nat → KicsLean.Supply → P → N.L → N.L) : Prop where
+  zero : ∀ s b x, L 0 s b x = G (fun _ _ _ => KicsLean.NonDet.cut) 0 s b x
+  succ : ∀ n s b x, L (n + 1) s b x = G (fun s p t => L n s p t) (n + 1) s b x
+
 /-! ## `add` and `mixG` -/
 
 /-- The reference `add`: recursion on the first argument, the second as the zero branch. -/
