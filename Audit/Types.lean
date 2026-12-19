@@ -142,7 +142,7 @@ def summary (types : Array Name) (groups : Array GroupFacts) (tally : Array (Pro
   let recs := groups.foldl (· + ·.recursors.size) 0
   let auxs := groups.foldl (· + ·.auxiliaries.size) 0
   s!"type audit: {types.size} generated types in {groups.size} groups; {ctors} constructors, \
-    {recs} recursors, {auxs} auxiliaries; none unsafe or partial; profiles: {renderTally tally}"
+    {recs} recursors, {auxs} auxiliaries; every constant safe and total; profiles: {renderTally tally}"
 
 /-- `#audit_types`: the type audit of every recorded generated type; an error fails the build. It
 fails when nothing was recorded, so a broken record cannot pass vacuously. On success it records

@@ -143,11 +143,11 @@ set_option maxHeartbeats 1500000 in
 /-! ## Generated types (step E6.2, doc/TASK-E6.md Q3)
 
 Every inductive type a generator recorded in `generatedTypeExt`: its mutual group, constructors,
-recursors and Lean's auxiliaries (by the rule of step E5), none unsafe or partial, with their axioms
+recursors and Lean's auxiliaries (by the rule of step E5), every constant safe and total, with their axioms
 (`Audit/Types.lean`). The count is pinned with the declarations above. -/
 
 /--
-info: type audit: 72 generated types in 70 groups; 507 constructors, 72 recursors, 1634 auxiliaries; none unsafe or partial; profiles: 1770 none, 515 propext + Quot.sound
+info: type audit: 72 generated types in 70 groups; 507 constructors, 72 recursors, 1634 auxiliaries; every constant safe and total; profiles: 1770 none, 515 propext + Quot.sound
 -/
 #guard_msgs in
 #audit_types

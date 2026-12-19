@@ -1,7 +1,6 @@
 import Audit.Contract
 import Cleap.Meta.Audit
 import Cleap.Std.Prod
-import Cleap.Std.ProdCore
 import Cleap.Std.ProdJoint
 import Cleap.Std.ProdStep
 import Cleap.Std.ProdModel

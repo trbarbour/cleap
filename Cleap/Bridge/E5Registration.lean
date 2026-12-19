@@ -16,6 +16,7 @@ import Cleap.Bridge.ReachSupp
 import Cleap.Bridge.Regions
 import Cleap.Bridge.SourceTrees
 import Cleap.Bridge.StableIdentity
+import Cleap.Std.Contract
 
 open Cleap.Tests (N)
 open Cleap.Tests.N
