@@ -1,5 +1,7 @@
 # CLeaP: logic programming for Lean 4
 
+CLeaP is COPYRIGHT (c) Timothy R. Barbour 2026. It is free software under the GNU Lesser General Public License, version 3 only; see [Licence](#licence).
+
 CLeaP adds functional logic programming to Lean 4, in the way Curry adds it to Haskell. A definition marked `@[logic]` may leave part of its result unknown and may choose between alternatives. CLeaP translates it, by the KiCS2 transformation, into an ordinary total Lean definition, and generates Lean proofs about what a search of it finds.
 
 It is a conservative, definitional extension. Lean's syntax and semantics are kept, recursion stays total, and nothing is added to the kernel. Every claim CLeaP makes about a query is a Lean theorem that the kernel checks.
@@ -65,7 +67,7 @@ The full build is large. `lake build KicsLean Cleap` builds the runtime and the 
 
 ## Licence
 
-Copyright (C) 2026 Timothy R. Barbour
+CLeaP is COPYRIGHT (c) Timothy R. Barbour 2026.
 
 CLeaP is free software: you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License, version 3 only, as published by the Free Software Foundation.
 
@@ -79,4 +81,4 @@ SPDX identifier: `LGPL-3.0-only`.
 
 CLeaP's generators add declarations to your own modules: lifts, instances, theorems and proofs. As an additional permission under section 7 of the GNU General Public License, version 3, you may use and distribute that generated code under terms of your choice. The CLeaP Generated Code Exception, in [`COPYING.EXCEPTION`](COPYING.EXCEPTION), gives the terms. It does not cover CLeaP's own runtime and library, which generated code refers to and which stay under the LGPL.
 
-The exception is a draft and has not been reviewed by a lawyer.
+The exception has not had legal review.
