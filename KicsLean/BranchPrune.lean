@@ -378,31 +378,19 @@ def pvisit (t : α) (n : Branch × Nat) (r : PResult α) : List (Branch × Nat) 
   let p := BranchProbe.bprobe n.1 t
   pvisitWith S solver slice n r p (bdecide S n.1 p)
 
-/-- The pruned visit before step S12, kept as a reference until H1 is proved (F3). -/
-def pvisitRef (t : α) (n : Branch × Nat) (r : PResult α) : List (Branch × Nat) × PResult α :=
-  let p := BranchProbe.bprobe n.1 t
-  let kids := bchildren S n.1 p
-  let q := prune S solver slice kids (split n.2 kids.length)
-  let r' := precord S n r p
-  (q.1, ⟨r'.answers, r'.flags, r'.refused, r'.nodes, r'.spent + q.2.1, r'.calls + q.2.2⟩)
-
 /-- **H1** (step S12). The pruned visit on the shared decision is the visit before step S12, as a
 whole pair: the kept children with their shares, and the result with its answers, flags, refusals
-(in order, with reasons), node count, spent fuel and calls. -/
-theorem pvisit_eq_ref (t : α) (n : Branch × Nat) (r : PResult α) :
-    pvisit S solver slice t n r = pvisitRef S solver slice t n r := by
-  simp only [pvisit, pvisitWith, pvisitRef, bdecide_eq, precord_eq_pnote]
-
-/-- **H1, unfolded**: the pruned visit is the body of the visit before step S12. Proofs that used to
-see through `pvisit` by unfolding rewrite with this first. -/
+(in order, with reasons), node count, spent fuel and calls. The right side is the old body of
+`pvisit` verbatim, so this is H1 with the reference unfolded (the reference definition was retired
+in S12.4). Proofs that used to see through `pvisit` by unfolding rewrite with this first. -/
 theorem pvisit_eq (t : α) (n : Branch × Nat) (r : PResult α) :
     pvisit S solver slice t n r =
       let p := BranchProbe.bprobe n.1 t
       let kids := bchildren S n.1 p
       let q := prune S solver slice kids (split n.2 kids.length)
       let r' := precord S n r p
-      (q.1, ⟨r'.answers, r'.flags, r'.refused, r'.nodes, r'.spent + q.2.1, r'.calls + q.2.2⟩) :=
-  pvisit_eq_ref S solver slice t n r
+      (q.1, ⟨r'.answers, r'.flags, r'.refused, r'.nodes, r'.spent + q.2.1, r'.calls + q.2.2⟩) := by
+  simp only [pvisit, pvisitWith, bdecide_eq, precord_eq_pnote]
 
 /-- **The pruned search**: the engine from the root with the whole credit. -/
 def pbfs (t : α) (credit budget : Nat) : PResult α :=
