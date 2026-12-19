@@ -33,6 +33,7 @@ Where the design and this brief disagree, follow this brief and record the disag
 | H1 | One inventory | A versioned list, in the repository, that gives every module of the project one category: runtime, source, generator, reusable bridge, example, or fixture. Every check that needs to know reads it: the import check, the ratchet of `PairRouteClient.lean`, the audit, and (E4.4) the claims record. |
 | H2 | Unclassified is an error | A project module that is in no category fails the check. So does a category for a module that doesn't exist. |
 | H3 | Import rules | Stated per pair of categories, as a table in the inventory. Examples and fixtures import anything; nothing but examples and fixtures imports them. The source semantics keeps its stronger rule, as `scripts/check-source-deps.sh` enforces it today: it imports no implementation. A rule "library may import library" alone would let the source semantics import the implementation it is meant to judge; the table must not allow it. |
+| H13 | One pinned exception until E4.5 | Today `KicsLean/OpenAnswer.lean`, a runtime module, imports `KicsLean/ReferenceMilestone.lean`, an example, and the move that removes the edge is E4.5, which waits for steps S9 and P8. So E4.2 can't pass on the tree as it is. The inventory carries a list of excepted edges, each with its reason and the part that removes it; that edge is its only entry. The check fails on any forbidden edge that isn't listed and on any listed edge that no longer exists. E4.5 removes the entry with the edge. No module is reclassified to make the check pass. |
 | H4 | Build targets | Where a category boundary cuts a Lake library in two (the bridge's pairing theory and its examples are one glob today), split the target if that is cheap; otherwise leave it and say what the split would take. The inventory is the authority either way. |
 | H5 | Classification by content | A module is classified by what it declares. A closed `@[logic]` declaration, a registration, or a theorem about one makes it an example. Moving a dependency to a module with a less conspicuous name satisfies a prefix check and establishes nothing; the report lists every module with "Example", "Test" or "Milestone" in its name that is classified as library, with the reason. |
 | H6 | The audit's inventory | Enumerate production modules from the build targets. For each, collect the generated declarations and generated proofs it contributes. Compare that set, **by name**, with the union the audit actually visited. A missing name fails, even when the totals agree. |
@@ -50,6 +51,7 @@ Where the design and this brief disagree, follow this brief and record the disag
 | C1 | A new module added to no category | The check fails, naming it |
 | C2 | A reusable-bridge module made to import an example | Fails, naming the edge |
 | C3 | A source module made to import a runtime module | Fails, by the stronger rule |
+| C12 | The excepted edge of H13: present before E4.5; a second runtime module made to import the same example; the entry kept after the edge is gone | Passes; fails, naming the new edge; fails, naming the stale entry |
 | C4 | A module with one generated claim, omitted from the audit | The audit fails, naming the claim |
 | C5 | Two modules swapped so that the totals agree and one name is missing | Fails on the name |
 | C6 | The fixtures' job | Each fixture fails as expected; none is in the production audit |
@@ -62,7 +64,7 @@ Where the design and this brief disagree, follow this brief and record the disag
 ## Acceptance criteria
 
 - [ ] Every check of `doc/CHECKS.md` passes, with the new checks added to it; axioms pinned; the audit re-pinned.
-- [ ] E4.1 and E4.2: the inventory, the table, C1 to C3, C11. E4.3: C4 to C6, the budget stated.
+- [ ] E4.1 and E4.2: the inventory, the table, C1 to C3, C11, C12. E4.3: C4 to C6, the budget stated.
 - [ ] E4.4: C7, C8, C10; the `Capability.lean` part after B7. E4.5: C9, after S9 and P8.
 - [ ] No statement changed; no declaration renamed.
 - [ ] `doc/TRACE.md` gains section 86. `doc/reports/REPORT-E4.md` is added.
@@ -75,4 +77,4 @@ Where the design and this brief disagree, follow this brief and record the disag
 
 ## What to report back
 
-In `doc/reports/REPORT-E4.md`: the status of each criterion; **design findings** against D29, D32 and H1–H12, with evidence (this matters most). In particular: what the audit's inventory found that the hand list had missed, if anything; the modules whose category was not obvious, and why each went where it did; H10's list; whether the Lake targets could follow the inventory; and what the rename needs that this step now provides. Don't edit `doc/DESIGN.md`; propose changes in the report.
+In `doc/reports/REPORT-E4.md`: the status of each criterion; **design findings** against D29, D32 and H1–H13, with evidence (this matters most). In particular: what the audit's inventory found that the hand list had missed, if anything; the modules whose category was not obvious, and why each went where it did; H10's list; whether the Lake targets could follow the inventory; and what the rename needs that this step now provides. Don't edit `doc/DESIGN.md`; propose changes in the report.
