@@ -38,9 +38,18 @@ consequences, both intended:
   fails; the right field posts `-x ≤ -1` under the same `k`. The list holds both, so `KeysOK` is
   `false`; the probe posts the left atom on the root branch and, with it logged, fails: it never
   reaches the right field. This rejection is accepted as conservative (DESIGN Q24, settled after
-  P10). Generated programs allocate guard keys from disjoint supply sites, so two fields of one
-  generated pair don't share a key; the example is a raw term. No probe simulation is added to the
-  static bound.
+  P10). The example is a raw term. No probe simulation is added to the static bound.
+
+**When key consistency over the list holds (step P13.1, K1–K4).** The condition is stated, not
+assumed of the generator: at a fixed valuation, every key in both fields' selected post lists
+carries the same atom in both (`PostsAgree`). With each field's own key consistency this is the
+pair's, and conversely (`keyCons_mk_iff`, L1). Its two known sources: fields that are independent
+calls under distinct supply sites share no key (`Cleap.Std.ProdGen.noCommonKey_sites`, L2), and a
+guarded computation bound once and used in both fields shares its keys with one payload
+(`keyCons_mk_self`, `Cleap.Std.ProdGen.mk_keys_self`, L3). "A generated program is never rejected
+by key consistency" would be an invariant of the lifter, quantified over its output; it is **not**
+claimed (open, DESIGN L19). Where the generator can't prove key consistency, that is reported as
+unproved, never as "cannot be lifted".
 -/
 
 namespace Cleap.Std.ProdDemand
@@ -172,7 +181,13 @@ def posts (σ : Valuation) : Prod.L α β → List (ID × LinAtom)
 /-! ## The three facts (G1) -/
 
 /-- **G1, `posts_mem` at every scope.** A post or a clash of a pair at a holding branch names an
-atom of `posts`, by the probe's cases in J3's order. -/
+atom of `posts`, by the probe's cases in J3's order.
+
+The premises actually used (step P13.2, K5): a branch valid in `S` (`hV`), a valuation under which
+it holds (`hH`: its map is modelled, its logged atoms true), goodness at a scope `Γ` (`ht`) that the
+valuation satisfies (`ScopeSat σ Γ`). The conclusion is one direction only: a post the probe reaches
+is in the list. That every post in the list is reached by the probe (inclusion of the actual posts'
+converse) is **not** claimed and is false in general (`Contract.t1`). -/
 theorem posts_mem {S : TypingCtx} {σ : Valuation} {b : Branch} (hV : b.Valid S) (hH : b.Holds S σ)
     {Γ : Scope} {t : Prod.L α β} (ht : Good Γ t) : ScopeSat σ Γ → ∀ {g : ID} {a : LinAtom},
     (bprobe b t = .post g a ∨ bprobe b t = .clash g a) → (g, a) ∈ posts σ t := by
@@ -338,6 +353,61 @@ instance instDemandBound : DemandBound (Prod.L α β) (β := α' × β') where
   need_root hR hs h := need_root hR hs h
   assume_spec hR hs h := assume_spec hR hs h
 
+/-! ## Key consistency of a pair by its sufficient condition (step P13.1, K1, L1) -/
+
+/-- **K1's condition** on two post lists: a key in both carries one atom. -/
+def PostsAgree (l l' : List (ID × LinAtom)) : Prop :=
+  ∀ g a a', (g, a) ∈ l → (g, a') ∈ l' → a = a'
+
+/-- A list agrees with itself exactly when it is key-consistent. -/
+theorem PostsAgree.self {l : List (ID × LinAtom)} (h : ∀ g a a', (g, a) ∈ l → (g, a') ∈ l → a = a') :
+    PostsAgree l l := h
+
+theorem PostsAgree.symm {l l' : List (ID × LinAtom)} (h : PostsAgree l l') : PostsAgree l' l :=
+  fun g a a' ha ha' => (h g a' a ha' ha).symm
+
+/-- **L1 (K1).** At a fixed valuation, a pair of fields is key-consistent exactly when each field
+is and their selected post lists agree on common keys. -/
+theorem keyCons_mk_iff {σ : Valuation} {x : α} {y : β} :
+    KeyCons (β := α' × β') σ (Prod.L.mk x y : Prod.L α β) ↔
+      KeyCons (β := α') σ x ∧ KeyCons (β := β') σ y ∧
+        PostsAgree (DemandBound.posts (β := α') σ x) (DemandBound.posts (β := β') σ y) := by
+  have hp : DemandBound.posts (β := α' × β') σ (Prod.L.mk x y : Prod.L α β) =
+      DemandBound.posts (β := α') σ x ++ DemandBound.posts (β := β') σ y := rfl
+  constructor
+  · intro h
+    refine ⟨fun g a a' ha ha' => h g a a' ?_ ?_, fun g a a' ha ha' => h g a a' ?_ ?_,
+      fun g a a' ha ha' => h g a a' ?_ ?_⟩ <;> rw [hp] <;> simp_all
+  · rintro ⟨hx, hy, hxy⟩ g a a' ha ha'
+    rw [hp, List.mem_append] at ha ha'
+    rcases ha with ha | ha <;> rcases ha' with ha' | ha'
+    · exact hx g a a' ha ha'
+    · exact hxy g a a' ha ha'
+    · exact (hxy g a' a ha' ha).symm
+    · exact hy g a a' ha ha'
+
+/-- **L1, the direction a proof uses.** -/
+theorem keyCons_mk {σ : Valuation} {x : α} {y : β} (hx : KeyCons (β := α') σ x)
+    (hy : KeyCons (β := β') σ y)
+    (hxy : PostsAgree (DemandBound.posts (β := α') σ x) (DemandBound.posts (β := β') σ y)) :
+    KeyCons (β := α' × β') σ (Prod.L.mk x y : Prod.L α β) :=
+  keyCons_mk_iff.mpr ⟨hx, hy, hxy⟩
+
+end Cleap.Std.ProdDemand
+
+namespace Cleap.Std.ProdDemand
+
+open KicsLean
+
+variable {α α' : Type} [NonDet α] [Normalize α] [Semantics α α'] [Simulates α α']
+  [TermTyping α α'] [BranchTerm α α'] [DemandBound α (β := α')]
+
+/-- **L3 at the term (K3).** One computation in both fields: its keys are common, with one payload,
+so the pair is key-consistent when the field is (whatever the probe reaches first). -/
+theorem keyCons_mk_self {σ : Valuation} {x : α} (hx : KeyCons (β := α') σ x) :
+    KeyCons (β := α' × α') σ (Prod.L.mk x x : Prod.L α α) :=
+  keyCons_mk hx hx (PostsAgree.self hx)
+
 end Cleap.Std.ProdDemand
 
 /-! ## The contract's test (step P12.1, N1, T1) -/
@@ -386,3 +456,9 @@ end Cleap.Std.ProdDemand.Contract
 
 /-- info: 'Cleap.Std.ProdDemand.instDemandBound' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Cleap.Std.ProdDemand.instDemandBound
+
+/-- info: 'Cleap.Std.ProdDemand.keyCons_mk_iff' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Cleap.Std.ProdDemand.keyCons_mk_iff
+
+/-- info: 'Cleap.Std.ProdDemand.keyCons_mk_self' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Cleap.Std.ProdDemand.keyCons_mk_self

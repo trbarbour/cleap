@@ -386,7 +386,7 @@ theorem t11_product : ¬ Compatible SortCounterexample.Γx SortCounterexample.D 
 /-! ## Axioms -/
 
 /--
-info: audit: 212 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 211 none, 1 propext + Quot.sound; 662 generated proofs, structural, executable, profiles: 232 none, 430 propext + Quot.sound
+info: audit: 212 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 211 none, 1 propext + Quot.sound; 664 generated proofs, structural, executable, profiles: 232 none, 432 propext + Quot.sound
 -/
 #guard_msgs in
 #audit_generated

@@ -94,6 +94,11 @@ def keysLemmaIdents (env : Environment) : Array Ident := Id.run do
   -- The product owner's constructor (step P10.4): both fields' regions kept apart.
   if env.contains `Cleap.Std.ProdGen.mk_keys then
     out := out.push (mkCIdent `Cleap.Std.ProdGen.mk_keys)
+  -- One computation in both fields (step P13.1, K3): a `let`-bound guarded value used as both
+  -- fields shares its keys with one payload. Tried after `mk_keys`, which keeps regions apart;
+  -- it applies only when the two fields are the same term.
+  if env.contains `Cleap.Std.ProdGen.mk_keys_self then
+    out := out.push (mkCIdent `Cleap.Std.ProdGen.mk_keys_self)
   if env.contains `Cleap.Std.ProdGen.hole_keys then
     out := out.push (mkCIdent `Cleap.Std.ProdGen.hole_keys)
   -- A matched pair (step P12.3, N5): narrowing an unopened pair, by the owner's lemma.
