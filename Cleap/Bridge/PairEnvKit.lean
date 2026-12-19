@@ -40,7 +40,11 @@ open Cleap.Bridge.PairEnvGuard
 
 /-! ## Scalars whose holes realise every value -/
 
-/-- A scalar lifted type `α` with answers `β`, encoded as `a`, whose holes realise every value. -/
+/-- **A type whose holes realise every value**: a lifted type `α` with answers `β`, encoded as `a`,
+whose hole on a root means the value the root holds, and every value has a ground term. Scalars
+(`Bit.L`, `N.L`) and, since step V11, a pair of such types on one root. The name is historical: it
+says nothing of arithmetic (an atom reads a field only through `PairEnvAtom.AtomField`, step V14
+R4) and is to be renamed in a rename round (doc/TASK-V14.md R5). -/
 class HoleScalar (α : Type) (β : outParam Type) [Semantics α β] (a : outParam Ty) [Faithful β a]
     where
   /-- The type code of a root holding a value. -/
