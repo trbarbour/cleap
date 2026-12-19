@@ -138,7 +138,7 @@ theorem grecAll_answersP : ∀ (L : List (Branch × Nat)) (r : PResult α) {n : 
   | m :: L, r, n, v, hn, hv => by
     rcases List.mem_cons.mp hn with rfl | hn
     · exact grecAll_answers_monoP S solver pol t L _
-        (by show _ ∈ (precord S n r _).answers; rw [hv]; simp [precord])
+        (by rw [pvisit_eq]; show _ ∈ (precord S n r _).answers; rw [hv]; simp [precord])
     · exact grecAll_answersP L _ hn hv
 
 theorem gbfs_answers_monoP (k : Nat) (F B : List (Branch × Nat)) (r : PResult α)
@@ -158,7 +158,8 @@ theorem predicted_delivery {A : Nat} (hA : BBranching S t A) {es : List (Nat × 
     {v : α} (hJ : JEdges S t σ pol Branch.root es b) (hv : BranchProbe.bprobe b t = .value v)
     {L credit budget : Nat} (hL : reqBack es L ≤ credit) (hb : width A es.length ≤ budget) :
     ∃ k, (⟨v, b⟩, k) ∈ (pbfs S solver pol t credit budget).answers ∧ L ≤ k := by
-  have hch : ∀ n r, (pvisit S solver pol t n r).1 = keptP S solver pol t n := fun _ _ => rfl
+  have hch : ∀ n r, (pvisit S solver pol t n r).1 = keptP S solver pol t n :=
+    pvisit_fstP S solver pol t
   obtain ⟨k, hk, hp⟩ := hJ.toEdgePath S solver pol t (root := (Branch.root, credit)) 0 credit
     (by simp [glevels])
   have hc := gcount_le_width (keptP_length_le S solver pol t hA) (Branch.root, credit) es.length
