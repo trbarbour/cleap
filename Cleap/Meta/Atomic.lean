@@ -16,7 +16,7 @@ this module, and only this module calls `setEnv` (checked by `scripts/test-check
   what it was before `x`: every declaration, every recovery axiom, and the state of every environment
   extension (registrations, claim slots, origin records, audit records), all of which live in the
   `Environment` value. An exception is rethrown and says why; errors `x` logged stay and say why.
-* **`attempt label x`** (H3): one unit of deliberately partial work (a proof that may fail, one claim
+* **`attempt label x`** (H3): one unit of work that may fail alone (a proof that may fail, one claim
   of `#logic_derive_claims`). Like `atomically`, but a failure is a value: the environment and the
   messages are restored and the reason returned, and the caller records it and carries on.
 * **`dryRun x`**: runs `x` and restores the environment and the messages whatever happens (a check
@@ -140,7 +140,7 @@ def atomically {α : Type} (x : m α) : m α := do
     MonadAtomic.restore s (messages := true)
     throw e
 
-/-- **H3: one unit of partial work.** Runs `x`; on an exception, or a new error logged without one,
+/-- **H3: one unit that may fail alone.** Runs `x`; on an exception, or a new error logged without one,
 restores the environment and the messages and returns the reason: the exception's message, or
 `onError` of the first new error. With `cleap.test.injectFailureAt` equal to `label`, a kernel error
 is injected after `x` succeeded. An interrupt is rethrown. -/
