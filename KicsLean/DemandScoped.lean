@@ -45,6 +45,21 @@ instance instDemandScopedBool : DemandBound.Scoped Bool.L where
     Bool.L.posts_mem (hV.ws.models hH.coherent hH.sat) hH.atoms (Bool.L.Good.scoped hG) hΓ h
 
 
+/-- **Transport** of the mixin to a lifted type whose branch probe is the reference's, mapped, and
+whose goodness at every scope is the reference's (as `DemandBound.ofRef`, at every scope). -/
+theorem DemandBound.Scoped.ofRef {α ρ β β' : Type} [NonDet α] [Normalize α] [Semantics α β]
+    [Simulates α β] [TermTyping α β] [BranchTerm α β] [NonDet ρ] [Normalize ρ] [Semantics ρ β']
+    [Simulates ρ β'] [TermTyping ρ β'] [BranchTerm ρ β'] [DemandBound ρ (β := β')]
+    [DemandBound.Scoped ρ (β := β')] (toRef : α → ρ) (ofRef : ρ → α)
+    (hb : ∀ (b : Branch) (t : α), BranchProbe.bprobe b t = (BranchProbe.bprobe b (toRef t)).map ofRef)
+    (hG : ∀ {t : α}, Simulates.Good [] t → Simulates.Good [] (toRef t))
+    (hGΓ : ∀ {Γ : Scope} {t : α}, Simulates.Good Γ t → Simulates.Good Γ (toRef t)) :
+    @DemandBound.Scoped α β _ _ _ _ _ _ (DemandBound.ofRef toRef ofRef hb hG) :=
+  @DemandBound.Scoped.mk α β _ _ _ _ _ _ (DemandBound.ofRef toRef ofRef hb hG)
+    fun hg hΓ hV hH h => by
+      rw [hb] at h
+      exact DemandBound.Scoped.posts_mem (β := β') (hGΓ hg) hΓ hV hH (N.L.map_eq_post' h)
+
 end KicsLean
 
 /-- info: 'KicsLean.instDemandScopedN' depends on axioms: [propext, Quot.sound] -/

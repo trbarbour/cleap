@@ -15,10 +15,12 @@ view through the registered pair encoding (step P7, `instFaithfulProd` of the nu
 `instFaithfulNNat`); no encoding is written here (M7).
 
 * **Source soundness** from the meaning (`SourceSound.of_semA`, with `cp_semA`).
-* **Coverage** from a derivation (`coversObs_of_derivation'`): the derivation is written by hand
-  (root, post `x ≥ 1`, leaf), because the generic one (`derivation_of_semA`) needs
-  `DemandBound` for pairs, which no step has given (`doc/reports/REPORT-P8.md`). Its other premises
-  are the owner's: `LawfulBProbe` and `LawfulAlts` for pairs (step P8.2), the order of step P3.
+* **Coverage** from a derivation (`coversObs_of_derivation'`). Step P8 wrote the derivation by hand
+  (root, post `x ≥ 1`, leaf; `cp_derivation`, kept as a regression), because the generic one
+  (`derivation_of_semA`) needs `DemandBound` for pairs. Since step P10 the owner gives it
+  (`Cleap.Std.ProdDemand`), and `cp_covered_semA`, `cp_correct_semA` use the generic derivation.
+  The other premises are the owner's: `LawfulBProbe` and `LawfulAlts` for pairs (step P8.2), the
+  order of step P3.
 -/
 
 namespace Cleap.Bridge.PairRunP8
@@ -186,6 +188,66 @@ for `cpS` read through the registered pair encoding. -/
 theorem cp_correct : Correct ctxP defaultSchedule cpS scalarView constrainedPair :=
   ⟨cp_certified, cp_sourceSound, cp_covered⟩
 
+/-! ## The derivation from the joint meaning (step P10.2)
+
+doc/TASK-P10.md P10.2, G2. With the product owner's `DemandBound` (`Cleap.Std.ProdDemand`) the
+generic derivation (`derivation_of_semA`) applies to `cpT`: its two premises are about the σ-path's
+posts, which here are the one guard `x ≥ 1` (`cp_posts`). Coverage is re-proved from it
+(`cp_covered_semA`); the hand derivation (`cp_derivation`) stays as a regression, and both end at a
+value with the instance `(k, k)` (`cp_derivations_agree`). -/
+
+/-- The σ-path posts of `cpT`: the guard `x ≥ 1`, and nothing of the fields (holes post nothing). -/
+theorem cp_posts (σ : Valuation) :
+    DemandBound.posts (β := Cleap.Tests.N × Cleap.Tests.N) σ cpT = [(gA, ge1 xI)] := by
+  show (gA, ge1 xI) :: (if (ge1 xI).truth σ then _ else []) = _
+  split <;> rfl
+
+theorem cp_keyCons (σ : Valuation) : KeyCons (β := Cleap.Tests.N × Cleap.Tests.N) σ cpT := by
+  intro g a a' h h'
+  rw [cp_posts] at h h'
+  simp only [List.mem_singleton, Prod.mk.injEq] at h h'
+  rw [h.2, h'.2]
+
+theorem cp_rootRefs (σ : Valuation) : RootRefs (β := Cleap.Tests.N × Cleap.Tests.N) ctxP σ cpT := by
+  intro e he
+  rw [cp_posts, List.mem_singleton] at he
+  subst he
+  rfl
+
+/-- **G2, the generic derivation**: for `k ≥ 1`, `derivation_of_semA` gives a joint derivation of
+`cpT` under `σk k` whose value has `(k, k)` as an instance. -/
+theorem cp_derivation_semA {k : Nat} (hk : 1 ≤ k) :
+    ∃ d b a, JDerivation ctxP cpT (σk k) d b a ∧
+      Instance (σk k) a (Cleap.Tests.N.L.ofVal k, Cleap.Tests.N.L.ofVal k) :=
+  derivation_of_semA cp_good cp_typed (cp_keyCons _) (cp_rootRefs _) (AtomPaired.coherent_val _)
+    (σk_wellTyped k) ((cp_semA _ _).mpr ⟨k, σk_x k, hk, rfl⟩)
+
+/-- **G2, coverage from the generic derivation**: as `cp_covered`, with no derivation written. -/
+theorem cp_covered_semA : Covered ctxP defaultSchedule cpS scalarView constrainedPair := by
+  intro v hv
+  obtain ⟨k, hk, rfl⟩ := (cpS_obs v).mp hv
+  obtain ⟨d, b, a, hD, hI⟩ := cp_derivation_semA hk
+  exact coversObs_of_derivation' (n := 0) ctxP Linear.intervalCloser cpR (fun _ => cp_good)
+    (fun _ => cp_typed) (fun m _ => cp_bbranching m) hD hI (by simp only [scalarView, enc_diag])
+
+/-- **G2, correctness from the generic derivation.** -/
+theorem cp_correct_semA : Correct ctxP defaultSchedule cpS scalarView constrainedPair :=
+  ⟨cp_certified, cp_sourceSound, cp_covered_semA⟩
+
+/-- **G2, the two derivations agree in conclusion**: the hand derivation (`cp_derivation`, one
+step to `cpLeaf` and the value `diagX`) and the generic one both end at a value with the instance
+`(k, k)` under `σk k`. -/
+theorem cp_derivations_agree {k : Nat} (hk : 1 ≤ k) :
+    (JDerivation ctxP cpT (σk k) 1 cpLeaf diagX ∧
+      Instance (σk k) diagX (Cleap.Tests.N.L.ofVal k, Cleap.Tests.N.L.ofVal k)) ∧
+    ∃ d b a, JDerivation ctxP cpT (σk k) d b a ∧
+      Instance (σk k) a (Cleap.Tests.N.L.ofVal k, Cleap.Tests.N.L.ofVal k) := by
+  refine ⟨⟨cp_derivation hk, ?_⟩, cp_derivation_semA hk⟩
+  have h : BranchTerm.semA (σk k) diagX = .value (Cleap.Tests.N.L.ofVal k, Cleap.Tests.N.L.ofVal k) :=
+    (diag_semA _ _).mpr ⟨k, σk_x k, rfl⟩
+  rwa [BranchTerm.noAtom_semA _ (Cleap.Std.ProdBranch.NoAtom.mk (BranchTerm.noAtom_hole _)
+    (BranchTerm.noAtom_hole _))] at h
+
 end Cleap.Bridge.PairRunP8
 
 /-! ## Axiom pins -/
@@ -200,3 +262,5 @@ end Cleap.Bridge.PairRunP8
 #guard_msgs in #print axioms Cleap.Bridge.PairRunP8.unify_witnessed
 /-- info: 'Cleap.Bridge.PairRunP8.scope_certified' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Cleap.Bridge.PairRunP8.scope_certified
+/-- info: 'Cleap.Bridge.PairRunP8.cp_correct_semA' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Cleap.Bridge.PairRunP8.cp_correct_semA

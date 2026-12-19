@@ -16,6 +16,7 @@ import KicsLean.AltBound
 import KicsLean.Legal
 import KicsLean.BoolUnifyMono
 import KicsLean.KeyShape
+import KicsLean.DemandScoped
 
 /-!
 # Cleap.Meta.Connect: generated types on the verified runtime (TASK-3i I1, decision J1)
@@ -846,6 +847,11 @@ def connectKeys (t L : Name) (r : RefShape) (lifted : List (Name × Nat)) :
     elabCommand (← `(command| instance $(mkIdent (n `instDemandBound)):ident :
         KicsLean.DemandBound $LT (β := $(mkCIdent t)) :=
       KicsLean.DemandBound.ofRef $(id `toRef) $(id `ofRef) (fun _ _ => rfl) id))
+    -- Its posts at every scope (step P10.1, `KicsLean.DemandScoped`), so that a lifted type can be
+    -- a field of a pair below a choice.
+    elabCommand (← `(command| instance $(mkIdent (n `instDemandScoped)):ident :
+        KicsLean.DemandBound.Scoped $LT (β := $(mkCIdent t)) :=
+      KicsLean.DemandBound.Scoped.ofRef $(id `toRef) $(id `ofRef) (fun _ _ => rfl) id id))
     let mut lemmas : Array Name := #[n `toRef_keys, n `ofRef_keys, n `unify_keys, n `hole_keys,
       n `narrow_keys]
     for (lc, k) in lifted do
