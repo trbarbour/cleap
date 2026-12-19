@@ -485,6 +485,11 @@ def usesSupply (s e : Lean.Expr) : Bool :=
   e.containsFVar s.fvarId! || (e.find? fun x => x.isAppOfArity ``Cleap.Supply.site 2 ||
     x.isAppOfArity ``Cleap.Supply.idAt 2).isSome
 
+/-- `usesSupply` after replacing the local definitions in `e` by their values: a supply stored in a
+local binding (`let box := (s, ()); … box.1`) is still a use of `s`. -/
+def usesSupplyM (s e : Lean.Expr) : Lean.Meta.MetaM Bool := do
+  return usesSupply s (← Lean.Meta.zetaReduce e)
+
 open Lean Meta in
 /-- One pass of the walker (step V13, G3–G5), by structural recursion on the term, numbering
 occurrences: every application node `f a` whose argument `a` is a sub-supply `site … s` of the
@@ -506,18 +511,21 @@ def summaryGo (G : Name) (s : Expr) (params : Array (Expr × Option String)) :
   | 0, _, _ => throwError "the body is nested deeper than the walker's bound: refused"
   | fuel + 1, e@(.app f a), acc => do
     if let .lam _ t _ _ := f then
-      if usesSupply s a && (← whnf t).isForall then
+      if (← usesSupplyM s a) && (← whnf t).isForall then
         throwError "a function capturing the supply or a sub-supply is bound: its later calls would \
           not share results, so the shape is refused"
       if ← isDefEq t (mkConst ``KicsLean.Supply) then
         throwError "a supply bound by a beta-redex survives alias substitution, so its uses are not \
           modelled: refused"
+      -- otherwise walk the redex as the binding it is, so its body sees the bound value
+      if let .lam n _ b _ := f then
+        return ← summaryGo G s params fuel (.letE n t a b false) acc
     let mut acc := acc
     let head := e.getAppFn
     -- a callback that uses the supply or a sub-supply may be called any number of times by its callee: only a
     -- choice (one alternative per path), a match (one arm) and a lifted type's registered narrowing
     -- (one alternative per path; `narrow i (k s y)` in a hole arm) are modelled
-    if usesSupply s a && (← whnf (← inferType a)).isForall then
+    if (← usesSupplyM s a) && (← whnf (← inferType a)).isForall then
       let ok ← match head with
         | .const n _ => do
           let narrowing := match Cleap.Meta.findIn Cleap.Meta.liftedTypeExt (← getEnv) n.getPrefix.getPrefix with
@@ -533,7 +541,7 @@ def summaryGo (G : Name) (s : Expr) (params : Array (Expr × Option String)) :
     -- every supply built from the level's and handed to anything must have a determined path: a
     -- supply computed some other way (`k (supplyId s) x`) would hide which region its consumer
     -- reaches (`Supply` is `List Nat`, so the test needs the use of `s`, not the type alone)
-    if ap.isNone && usesSupply s a && (← isDefEq (← inferType a) (mkConst ``KicsLean.Supply)) then
+    if ap.isNone && (← usesSupplyM s a) && (← isDefEq (← inferType a) (mkConst ``KicsLean.Supply)) then
       throwError "a supply whose path below the level's cannot be determined is handed to `{head}`: \
         refused"
     if let some p := ap then
@@ -564,7 +572,7 @@ def summaryGo (G : Name) (s : Expr) (params : Array (Expr × Option String)) :
     let acc ← summaryGo G s params fuel t acc
     withLocalDecl n bi t fun x => summaryGo G s params fuel (b.instantiate1 x) acc
   | fuel + 1, .letE n t v b _, acc => do
-    if usesSupply s v && (← whnf t).isForall then
+    if (← usesSupplyM s v) && (← whnf t).isForall then
       throwError "a function capturing the supply or a sub-supply is bound by `let`: its later calls \
         would not share results, so the shape is refused"
     if ← isDefEq t (mkConst ``KicsLean.Supply) then
@@ -1294,6 +1302,18 @@ def computedSupply (k : Supply → N.L → N.L) (s : Supply) (x : N.L) : N.L :=
 error: a supply whose path below the level's cannot be determined is handed to `k`: refused
 -/
 #guard_msgs in #eval summaryOf ``computedSupply (sup := 1) (cont := none)
+
+/-- A supply stored in a local pair and read back by projection (Codex finding): the local
+definition is unfolded when looking for uses of the supply, so the projection, which has no
+determined path, is refused. -/
+def boxedSupply (k : Supply → N.L → N.L) (s : Supply) (x : N.L) : N.L :=
+  let box : Supply × Unit := (s, ())
+  k box.1 (k box.1 x)
+
+/--
+error: a supply whose path below the level's cannot be determined is handed to `k`: refused
+-/
+#guard_msgs in #eval summaryOf ``boxedSupply (sup := 1) (cont := none)
 
 /-- An allocation whose digit is bound by `let`: refused, not silently omitted. -/
 def letDigit (s : Supply) (x : N.L) : N.L :=
