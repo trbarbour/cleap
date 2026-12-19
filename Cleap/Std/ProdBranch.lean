@@ -1,5 +1,6 @@
 import Cleap.Std.ProdInst
 import KicsLean.AltBound
+import KicsLean.BranchRounds
 
 /-!
 # Cleap.Std.ProdBranch: the product owner's branch operations (step P8.2)
@@ -19,6 +20,7 @@ a pair program runs through the witness stream with no theorem special to pairs.
   (`Cleap.Std.ProdInst.Good`), which asks both fields to be good at the current scope; below a
   choice that scope is not empty, so `erase_good` and `realize_good` need the fields' laws at every
   scope (M1, `KicsLean.Branch`).
+* **Refinement.** `LawfulBProbe` for pairs (the run theorems' premise), from the fields'.
 * **M3, the bound.** `LawfulAlts` for pairs, from the bound of step P3 (`Prod.L.AW`) and the
   fields' `LawfulAlts`: a demand comes from a field or from the pair's own choice.
 
@@ -583,6 +585,66 @@ instance instLawfulAlts : LawfulAlts (Prod.L α β) :=
 
 end Alts
 
+/-! ## Refinement: the probe is monotone in the approximation order
+
+What the run theorems (`KicsLean.run_witnessed_any`) ask of a lifted type beyond `BranchTerm`: a
+refined term probes as its approximation, unless that one is cut. From the fields' laws, under the
+owner's order (step P3, `Prod.L.Approx`). -/
+
+section Refine
+
+variable {α β α' β' : Type} [NonDet α] [Normalize α] [ApproxOrder α] [Semantics α α']
+  [Simulates α α'] [TermTyping α α'] [BranchTerm α α'] [LawfulBProbe α] [NonDet β] [Normalize β]
+  [ApproxOrder β] [Semantics β β'] [Simulates β β'] [TermTyping β β'] [BranchTerm β β']
+  [LawfulBProbe β]
+
+theorem bprobe_approx (b : Branch) {t t' : Prod.L α β} (h : Prod.L.Approx t t') :
+    bprobe b t = .cut ∨ bprobe b t' = bprobe b t := by
+  induction h with
+  | cut => exact .inl rfl
+  | @mk x x' y y' hx hy =>
+    simp only [bprobe]
+    rcases LawfulBProbe.bprobe_approx (α := α) (β := α') b hx with h1 | h1
+    · exact .inl (by rw [h1]; rfl)
+    · rw [h1]
+      cases hpx : BranchProbe.bprobe b x with
+      | value a =>
+        rcases LawfulBProbe.bprobe_approx (α := β) (β := β') b hy with h2 | h2
+        · exact .inl (by simp only [bseq2, h2]; rfl)
+        · exact .inr (by rw [h2])
+      | _ => exact .inr rfl
+  | @choice i ars alts alts' _ ih =>
+    simp only [bprobe]
+    cases hl : b.map.lookup (b.map.canon i) with
+    | none => exact .inr rfl
+    | some d =>
+      cases hk : d.pick ars with
+      | none => exact .inr (by simp only [hk])
+      | some k => simpa only [hk] using ih k
+  | fail => exact .inr rfl
+  | hole => exact .inr rfl
+  | @guard g c x x' _ ih =>
+    cases c with
+    | bind bs =>
+      simp only [bprobe]
+      cases checkConstraint b.map (.bind bs) with
+      | ok => exact ih
+      | _ => exact .inr rfl
+    | atom a =>
+      simp only [bprobe]
+      cases hl : b.log.lookup g with
+      | none => exact .inr rfl
+      | some a' =>
+        by_cases he : a' = a
+        · simp only [if_pos he]; exact ih
+        · simp only [if_neg he]; exact .inr trivial
+
+/-- `LawfulBProbe` for pairs. -/
+instance instLawfulBProbe : LawfulBProbe (Prod.L α β) :=
+  ⟨fun b _ _ h => bprobe_approx b h⟩
+
+end Refine
+
 end Cleap.Std.ProdBranch
 
 /-! ## Axiom pins -/
@@ -591,3 +653,5 @@ end Cleap.Std.ProdBranch
 #guard_msgs in #print axioms Cleap.Std.ProdBranch.instBranchTerm
 /-- info: 'Cleap.Std.ProdBranch.instLawfulAlts' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Cleap.Std.ProdBranch.instLawfulAlts
+/-- info: 'Cleap.Std.ProdBranch.instLawfulBProbe' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Cleap.Std.ProdBranch.instLawfulBProbe
