@@ -1857,3 +1857,17 @@ V10.1 to V10.5 complete; `doc/reports/REPORT-V10.md`. No existing rule's stateme
 | V10.5: tests apart | Q25, L15 (H8) | M1 `m1_swap_fails`, `m1_swap_private_pairs`; M2 `m2_four_histories`; M3 `m3_shared`; M5 the pinned refusal of `twoHaz`; M6 the pinned refusals of `addZ` (H8) and `addD`, `m6_private_scrutinee`, `m6_hPR_refused` |
 | No cost claim | L10 (H9) | None made |
 | Axioms | L13 | M7 pins in `V10Tests.lean`: at most `[propext, Quot.sound]`; the audit re-pinned |
+
+## 95. Step E5 (TASK-E5.md): what a generator records; instances on owned lifts; classification by purpose; the role table
+
+Complete but for C2 on the lifter (Fable's ruling: one known gap, `T.L.instLifted`, pinned; the fix is follow-up E5.1b); `doc/reports/REPORT-E5.md`. No statement changed; nothing renamed.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| E5.1: every generator entry point run in a controlled invocation; every added constant recorded, a lifted type, a skeleton (source), an auxiliary by a written clause, or a pinned known gap | D29 (J1–J3) | `Audit/Registration.lean` (`#registration_check`, `recordingTable`, the clauses, `knownUnrecorded`); `Cleap/Bridge/E5Registration.lean` (36 entry points, C1–C3); CR1 in `doc/CHECKS.md`; `scripts/test-checks.sh` §6 |
+| E5.1: skeletons equal the plain definition | D29, L16 | `#registration_same_source` (`E5Registration`: `e5q`, `e5a`) |
+| E5.2: every instance of a runtime class on an owned lift, with module and scope; outside the owner's set flagged unless local; union over separately loaded environments | D42, L16 (J4–J6) | `#logic_owner_scan` (`Cleap/Meta/Capability.lean`); `lake exe coverage` (`Audit/Coverage.lean`, `--owner-scan`); C4 `Cleap/Tests/E5RogueInstance.lean`, C5 `Cleap/Bridge/E5OwnerScan.lean`; CO2 |
+| E5.3: category by purpose; dropped imports where unused; one module reusable | D32, L22 (J7) | `Cleap/Bridge/PairUnify.lean` (reusable bridge), `Axioms`, `B7BindingSearch` (import dropped, examples); reasons in `Audit/Inventory.lean` |
+| E5.3: the library's uses of `Cleap.Source.Examples` in a source module of their own | D32, L15 (J8) | `Cleap/Source/Witnesses.lean`; `PairRouteClient` closure pin; C8 `E3Census`, `E3Isolation` |
+| E5.4: view facts and the raw route's typing proof read by role name, version 1; unknown versions refused | D32, L22 (J10) | `viewFactFamilies`, `rawRouteFamily`, `familyAt`, `evidenceOf`; C9 `Cleap/Bridge/E5Roles.lean`; CF1 |
+| E5.5: one audit job fits its budget; no split | D29 (J11, J12) | `Cleap/Bridge/AuditAll.lean` (34 s in CI after PR 188; heartbeat limit as budget) |

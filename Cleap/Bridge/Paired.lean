@@ -1,5 +1,6 @@
 import Cleap.Bridge.Target
 import Cleap.Bridge.SourceTrees
+import Cleap.Source.Examples
 
 /-!
 # Cleap.Bridge.Paired: paired source/target theorems (doc/TASK-S2.md, P1–P4)

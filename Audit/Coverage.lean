@@ -1,5 +1,6 @@
 import Audit.Inventory
 import Cleap.Meta.Ext
+import Cleap.Meta.Capability
 
 /-!
 # `lake exe coverage`: the audit's inventory (step E4.3, doc/TASK-E4.md H6–H8)
@@ -18,7 +19,12 @@ Usage: `lake exe coverage [--job MODULE]...` (default jobs: `Audit.Inventory.aud
    contributes no generated name (so what it audits is what it loads), and takes the union of the
    names it visits;
 5. compares the two sets **by name** (`coverageGaps`): a generated name no job visits fails, naming
-   it and its module, even when the totals agree (C4, C5).
+   it and its module, even when the totals agree (C4, C5);
+6. runs **the owner scan** (step E5.2, `Cleap.Meta.ownerScan`) in the main environment and in each
+   module loaded separately, and reports the union (J6): an instance of a runtime class on an owned
+   lift, exported from a module outside its owner's, fails, named with its module.
+
+`lake exe coverage --owner-scan M...` runs only the owner scan, on the environment of `M...` (C10).
 
 Exit code 0 when every generated name is visited, 1 otherwise, 2 on bad arguments.
 -/
@@ -69,6 +75,16 @@ def nameOfJson : Json → Except String Name
 dotted identifiers (the inventory's, and file names), so `toString` and `String.toName` agree. -/
 def nameArg (m : Name) : String := m.toString (escape := false)
 
+/-- The owner scan of an environment (step E5.2). -/
+def ownerScanOf (env : Environment) : IO (Array OwnerFinding) := do
+  let (fs, _, _) ← (Cleap.Meta.ownerScan).toIO { fileName := "<coverage>", fileMap := default } { env }
+  return fs
+
+/-- A finding as a JSON record. -/
+def ownerRecord (f : OwnerFinding) : Json :=
+  .arr #[.str "owner", nameToJson f.inst, nameToJson f.cls, nameToJson f.lift,
+    nameToJson (f.module.getD .anonymous), .str f.scope.describe, .bool f.flagged]
+
 /-- **One load, in its own process** (`--load M...`): prints a JSON record `["module", M]` for each
 module of the environment loaded from `M...`, and `["gen", M, N]` for each generated name `N`
 that module `M` contributes (names as component arrays, `nameToJson`). Each environment is loaded in a child process, so memory is returned to the system
@@ -82,17 +98,23 @@ def dumpLoad (mods : List Name) : IO Unit := do
     out.putStrLn (Json.compress (.arr #[.str "module", nameToJson m]))
     for n in contributed env i do
       out.putStrLn (Json.compress (.arr #[.str "gen", nameToJson m, nameToJson n]))
+  for f in ← ownerScanOf env do
+    out.putStrLn (Json.compress (ownerRecord f))
 
 /-- What one load reported: its modules, and the generated names by module. -/
 structure Loaded where
   modules : Array Name := #[]
   gens : Array (Name × Name) := #[]
+  /-- Owner-scan findings, each as written (instance, module, scope, flagged). -/
+  owners : Array (Name × Name × String × Bool) := #[]
 
 /-- Reads one record of `dumpLoad`'s output; a malformed record is an error, never dropped. -/
 def parseRecord (l : Loaded) (line : String) : Except String Loaded := do
   match Json.parse line with
   | .ok (.arr #[.str "module", m]) => return { l with modules := l.modules.push (← nameOfJson m) }
   | .ok (.arr #[.str "gen", m, n]) => return { l with gens := l.gens.push (← nameOfJson n, ← nameOfJson m) }
+  | .ok (.arr #[.str "owner", i, _, _, m, .str sc, .bool fl]) =>
+    return { l with owners := l.owners.push (← nameOfJson i, ← nameOfJson m, sc, fl) }
   | _ => throw s!"malformed record from a child load: {line.take 200}"
 
 -- A record in the old space-separated format is refused, not dropped.
@@ -119,6 +141,15 @@ def main (args : List String) : IO UInt32 := do
   if args.head? == some "--load" then
     dumpLoad (args.drop 1 |>.map String.toName)
     return 0
+  if args.head? == some "--owner-scan" then
+    initSearchPath (← findSysroot)
+    let l ← loadInChild (args.drop 1 |>.map String.toName)
+    let bad := l.owners.filter (·.2.2.2)
+    for (i, m, sc, fl) in l.owners do
+      if fl then IO.eprintln s!"coverage: J4: `{i}`, a {sc} instance on an owned lift, is exported from `{m}`, outside its owner's modules"
+      else if sc == "local" then IO.println s!"coverage: local instance `{i}` on an owned lift (not flagged)"
+    IO.println s!"coverage: owner scan: {l.owners.size} instances on owned lifts, {bad.size} outside their owner"
+    return if bad.isEmpty then 0 else 1
   let jobs ← match jobsOf args with
     | .ok [] => pure auditJobs
     | .ok js => pure js
@@ -144,9 +175,12 @@ def main (args : List String) : IO UInt32 := do
     if fixtures.contains m then
       errs := errs.push s!"H7: the fixture {m} is in the main environment (imported by a module not loaded separately)"
   let expected := l.gens
+  -- 6 (gathered here, J6): the owner scan of each environment, as a union.
+  let mut owners : Array (Name × Name × String × Bool) := l.owners
   -- 3. Separate modules contribute nothing.
   for (m, _) in separateModules do
     let l ← loadInChild [m]
+    for o in l.owners do unless owners.contains o do owners := owners.push o
     let own := l.gens.filter (·.2 == m)
     unless own.isEmpty do
       errs := errs.push s!"H6: {m} is loaded separately but contributes {own.size} generated names (first: {own[0]!.1})"
@@ -159,12 +193,17 @@ def main (args : List String) : IO UInt32 := do
     let own := l.gens.filter (·.2 == j)
     unless own.isEmpty do errs := errs.push s!"H6: the audit job {j} itself contributes {own.size} generated names"
     visited := l.gens.foldl (fun s (n, _) => s.insert n) visited
+  -- 6. The owner scan's union.
+  -- A fixture's instance is expected to fail (C4's fixture); fixtures are kept out of the main
+  -- environment (H7) but a module loaded separately may import one (`CleapTests`).
+  for (i, m, sc, fl) in owners do
+    if fl && !fixtures.contains m then errs := errs.push s!"J4: `{i}`, a {sc} instance on an owned lift, is exported from `{m}`, outside its owner's modules"
   -- 5. By name.
   let gaps := coverageGaps expected.toList visited
   for e in errs.toList ++ gaps do IO.eprintln s!"coverage: {e}"
   if errs.isEmpty && gaps.isEmpty then
     IO.println s!"coverage: {expected.size} generated names in {main.length} modules (and {separateModules.length} \
-      loaded separately, contributing none), all visited by the audit jobs {jobs}"
+      loaded separately, contributing none), all visited by the audit jobs {jobs}; owner scan: {owners.size} instances on owned lifts, none outside its owner"
     return 0
   IO.eprintln s!"coverage: {gaps.length} generated names visited by no audit job, {errs.size} other violations"
   return 1

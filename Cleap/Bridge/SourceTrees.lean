@@ -1,4 +1,4 @@
-import Cleap.Source.Examples
+import Cleap.Source.Witnesses
 
 /-!
 # Cleap.Bridge.SourceTrees: source terms that step S2 adds (doc/TASK-S2.md, P1, P4)

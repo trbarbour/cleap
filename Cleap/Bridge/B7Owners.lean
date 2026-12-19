@@ -51,8 +51,9 @@ so the bound is not about the search (Y7 of doc/TASK-B7.md)
 /-! ## An instance of an owned lift, declared outside its owner -/
 
 /-- A local experiment: the owner's `Simulates` for the bits, redeclared here. Declaring it is
-allowed. -/
-instance (priority := high) localBits : KicsLean.Simulates Bool.L Bool :=
+allowed. Local to this module (step E5.2): exported, the owner scan would flag it (J4 of
+doc/TASK-E5.md), as a client importing this module could select it. -/
+local instance (priority := high) localBits : KicsLean.Simulates Bool.L Bool :=
   { (Bool.L.instSimulates : KicsLean.Simulates Bool.L Bool) with }
 
 /-- A query of the bits. -/
