@@ -3,6 +3,7 @@ import Cleap.Tests.Audit
 import Cleap.Tests.CapabilityRecordChecked
 import Cleap.Tests.AuditCycle
 import Cleap.Tests.AuditSelfTest
+import Cleap.Tests.E5RogueInstance
 import Cleap.Tests.Operators
 import Cleap.Tests.OpenAnswer
 import Cleap.Tests.SortedAnswers

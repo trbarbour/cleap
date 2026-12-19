@@ -1164,6 +1164,115 @@ elab "#logic_instances " id:ident : command => liftTermElabM do
   let sel ← checkSelectedInstances q
   logInfo m!"{q}: the claim instances select {sel.size} declarations; the bound proof's probe is the search's; no owned lift outside its owner"
 
+/-! ## Instances on owned lifts, independent of claims (step E5.2, J4–J6)
+
+Y7's check sees the instances today's claims select. A competing instance of a runtime class on an
+owned lift, declared outside the owner and selected by no present claim, can still be selected in
+another client (REPORT-P8 F8; J5). **The owner scan** lists, for each lift of `liftOwners`, every
+instance of a runtime class whose class arguments include an application of that lift (the head of
+an argument is the lift), with its module and its scope:
+
+* **global**: exported; flagged when its module is not one of the owner's modules;
+* **scoped** (to a namespace): exported, active wherever the namespace is opened; flagged the same
+  way, and told apart in the report;
+* **local** (`local instance`, `attribute [local instance]`): this module's section only, so it
+  cannot reach another client; reported, never flagged.
+
+A runtime class is a class declared in a library module of the inventory (not the toolchain). The
+scan reads the instance extension's entries module by module (so scoped instances of imported modules,
+inactive here, are seen), and this module's entries. Where two clients can't share one environment,
+the scan runs in each and the union is reported (`lake exe coverage`, J6). Both other checks stay:
+the import check of the owner's internal modules (CO1) and Y7's (J5). -/
+
+/-- The scope of an instance found by the owner scan. -/
+inductive InstScope where
+  | global
+  | «scoped» (ns : Name)
+  | «local»
+  deriving Inhabited, BEq, Repr
+
+/-- How a scope is written. -/
+def InstScope.describe : InstScope → String
+  | .global => "global"
+  | .scoped ns => s!"scoped (namespace `{ns}`)"
+  | .local => "local"
+
+/-- One instance the owner scan found. -/
+structure OwnerFinding where
+  inst : Name
+  cls : Name
+  lift : Name
+  /-- The declaring module; `none` for the current one. -/
+  module : Option Name
+  scope : InstScope
+  /-- Exported from a module outside the owner's: a violation. -/
+  flagged : Bool
+  deriving Inhabited, Repr
+
+/-- How a finding is written. -/
+def OwnerFinding.describe (f : OwnerFinding) (here : Name) : String :=
+  s!"{if f.flagged then "OUTSIDE THE OWNER" else if f.scope matches .local then "local, not flagged" else "owner's"}: `{f.inst}`, a {f.scope.describe} instance of `{f.cls}` for the owned lift `{f.lift}`, from the module `{f.module.getD here}`"
+
+/-- The instances of an environment: name, declaring module (`none`: this one), scope. -/
+def instancesWithScope (env : Environment) : Array (Name × Option Name × InstScope) := Id.run do
+  let ext := Meta.instanceExtension.ext
+  let mut out : Array (Name × Option Name × InstScope) := #[]
+  for h : i in [:env.header.moduleNames.size] do
+    let m := env.header.moduleNames[i]
+    for e in PersistentEnvExtension.getModuleEntries ext env i do
+      match e with
+      | .global ie => if let some n := ie.globalName? then out := out.push (n, some m, .global)
+      | .scoped ns ie => if let some n := ie.globalName? then out := out.push (n, some m, .scoped ns)
+  let st := ext.getState env
+  let mut seen : NameSet := {}
+  for e in st.newEntries do
+    match e with
+    | .global ie => if let some n := ie.globalName? then
+        out := out.push (n, none, .global); seen := seen.insert n
+    | .scoped ns ie => if let some n := ie.globalName? then
+        out := out.push (n, none, .scoped ns); seen := seen.insert n
+  -- Local instances: active in this scope, declared here, exported by no entry.
+  if let some top := st.stateStack.head? then
+    for (n, ie) in top.state.instanceNames.toList do
+      if ie.attrKind == .local && (env.getModuleIdxFor? n).isNone && !seen.contains n then
+        out := out.push (n, none, .local)
+  return out
+
+/-- **The owner scan** (J4): every instance of a runtime class on an owned lift, flagged when exported
+from a module outside its owner's. Sorted by instance name. -/
+def ownerScan : MetaM (Array OwnerFinding) := do
+  let env ← getEnv
+  let lib := Cleap.Meta.Inventory.librarySet
+  let isRuntimeClass (c : Name) : Bool :=
+    isClass env c && (moduleOf? env c).any lib.contains
+  let mut out : Array OwnerFinding := #[]
+  for (n, m?, scope) in instancesWithScope env do
+    let some ci := env.find? n | continue
+    let (cls?, heads) ← forallTelescopeReducing ci.type fun _ b => do
+      let b ← whnfR b
+      return (b.getAppFn.constName?, b.getAppArgs.filterMap (·.getAppFn.constName?))
+    let some cls := cls? | continue
+    unless isRuntimeClass cls do continue
+    for o in liftOwners do
+      let L := liftedTypeName o.type
+      if heads.contains L then
+        let home := m?.getD env.mainModule
+        let flagged := !(scope matches .local) && !o.modules.contains home
+        out := out.push { inst := n, cls, lift := L, module := m?, scope, flagged }
+  return out.qsort (·.inst.lt ·.inst)
+
+/-- `#logic_owner_scan`: the owner scan of this environment; fails on an instance outside its owner.
+`#logic_owner_scan all` also lists the owner's own instances. -/
+elab "#logic_owner_scan" all:(&" all")? : command => liftTermElabM do
+  let fs ← ownerScan
+  let here := (← getEnv).mainModule
+  let bad := fs.filter (·.flagged)
+  let shown := if all.isSome then fs else fs.filter fun f => f.flagged || f.scope matches .local
+  let lines := shown.toList.map (·.describe here)
+  let head := s!"owner scan: {fs.size} instances of runtime classes on owned lifts, {bad.size} outside their owner"
+  if bad.isEmpty then logInfo (String.intercalate "\n" (head :: lines))
+  else throwError (String.intercalate "\n" ((head ++ " (J4 of doc/TASK-E5.md)") :: lines))
+
 /-- **Registers coverage or source soundness** (N2–N4 of doc/TASK-B3.md; Z2, Z4, Z7 of
 doc/TASK-B4.md): checks `thm` against the statement of `q`, reads its specification and scope, and
 records them with the evidence. A supplied specification needs the registered laws of its view,

@@ -83,6 +83,7 @@ def exampleModules : List Entry := [
     (`Cleap.Bridge.E3Isolation, ""),
     (`Cleap.Bridge.E4Boundary, ""),
     (`Cleap.Bridge.E4Tests, ""),
+    (`Cleap.Bridge.E5OwnerScan, "the owner scan on a local instance (step E5.2, C5)"),
     (`Cleap.Bridge.E5Registration, "the registration fixtures of step E5.1"),
     (`Cleap.Bridge.ExtractRecTests, ""),
     (`Cleap.Bridge.ExtractTests, ""),
@@ -265,7 +266,8 @@ def fixtureModules : List Entry := [
     (`AuditFixtures.Classical, ""),
     (`AuditFixtures.ClassicalComments, ""),
     (`AuditFixtures.ClassicalText, ""),
-    (`Cleap.Tests.AuditSelfTest, "")
+    (`Cleap.Tests.AuditSelfTest, ""),
+    (`Cleap.Tests.E5RogueInstance, "an instance on an owned lift outside its owner (step E5.2, C4)")
   ]
 
 /-- An import that the table forbids, kept until the part that removes it (H13). -/
