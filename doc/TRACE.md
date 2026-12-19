@@ -2169,6 +2169,22 @@ Follows `doc/REVIEW-B8-V11-G2-NEG3-P13-S12-E7-V13.md`. Design text only; seven b
 | Keys for a guarded value passed into a call, by a rule at the binding | Q24, L19 | REPORT-P13 F1; `doc/TASK-P14.md` |
 | An instantiated summary is checked as a table; a callee at its delegated root is a use on that owner | Q25 | Run on `3064c76`: instantiation, identity and root checks pass, `check` fails; `doc/TASK-V15.md` |
 
+## 113. Step G3 (TASK-G3.md): which binders are public, as data; several named inputs
+
+Follows `doc/TASK-G3.md`; report `doc/reports/REPORT-G3.md`.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| The selection as data (`Sel`: gaps and types); `OpenAt` and `Fixed` indexed by it; the open term a function of it | S1, A1 | `Graph.OpenAt`, `Fixed`, `OpenAt.fixed_iff`, `OpenAt.unique`; G2's one-input theorems derived (`snd_of_open`, `cmpF_of_open`) |
+| No index recovered from a proof; the requests read `q.pubs` | S2, T3 | `GraphGen.readPubs`; `G3Query` §T3 (opening by a helper theorem accepted) |
+| Per binder: name, position, root printed; names checked against the skeleton by every request; the elaborator's part stated | S3, S4, T2 | `#logic_graph` report; `GraphGen.setup`; `G3Query.t2_kernel`, the refused mutant `relM` |
+| Several number inputs: graph, soundness, coverage over a named environment in source order; late rounds and stopping runs kept | S5, A2, T1 | `NumSel`, `selGraph`, `graphSound_of_sndAtN`, `graphCovers_of_cmpAtN`, `soundAtN`, `coversAtN`; `G3Query` §T1 |
+| Private reordering keeps the graph; public reordering is a proved permutation | S6, S7, A3, T4 | `Fixed.exch_iff`, `Fixed.pub_congr`, `Fixed.priv_congr`; `G3Query.s6_same_graph`, `t4_perm`, `t4_differ` |
+| The unread input's root from allocation; the 64-path bound removed | S8, A4 | `GraphGen.allocRoot`; `G2Query` constQ; `G3Query.const2`, `t5_indep` |
+| Coverage with no solver premise for an atom-free program | S9, A5, T5 | `graphCovers_of_cmpAtN_run`, `graphCovers_of_cmpAtN_noAtom`; `G3Query` §T5 with the negative control |
+| Unsupported openings stay closed-only | S10 | `GraphGen.openSel` refusal |
+| Registration fixtures for the changed commands | Criterion 2 | `E5Registration` (`e5g`, `e5g2`) |
+
 ## 116. Step V14 (TASK-V14.md): the joint reader for atoms of several terms; the independent-pair mutant; a first page
 
 Follows `doc/TASK-V14.md`; report `doc/reports/REPORT-V14.md`.

@@ -140,7 +140,7 @@ generated code re-pins it, on a base that has every other such change (REPORT-E4
 -/
 
 /--
-info: audit: 2247 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 2246 none, 1 propext + Quot.sound; 7772 generated proofs, structural, executable, profiles: 2615 none, 5157 propext + Quot.sound
+info: audit: 2334 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 2333 none, 1 propext + Quot.sound; 7975 generated proofs, structural, executable, profiles: 2691 none, 5284 propext + Quot.sound
 -/
 #guard_msgs in
 -- The budget (H8): one job, at most 5 minutes of CI time. The heartbeat limit enforces it

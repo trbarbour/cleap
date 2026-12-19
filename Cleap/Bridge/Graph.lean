@@ -1537,45 +1537,45 @@ end Report
 #guard_msgs in #print axioms posCovers_of_graphCovers
 
 -- Step G3 (doc/TASK-G3.md, acceptance criterion 1).
-/-- info: -/
+/-- info: 'Cleap.Bridge.Graph.OpenAt.fixed_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms OpenAt.fixed_iff
-/-- info: -/
+/-- info: 'Cleap.Bridge.Graph.OpenAt.unique' depends on axioms: [propext] -/
 #guard_msgs in #print axioms OpenAt.unique
-/-- info: -/
+/-- info: 'Cleap.Bridge.Graph.OpenAt.derives_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms OpenAt.derives_iff
-/-- info: -/
+/-- info: 'Cleap.Bridge.Graph.Fixed.rename_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Fixed.rename_iff
-/-- info: -/
+/-- info: 'Cleap.Bridge.Graph.Fixed.exch_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Fixed.exch_iff
-/-- info: -/
+/-- info: 'Cleap.Bridge.Graph.Fixed.bump_iff' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Fixed.bump_iff
-/-- info: -/
+/-- info: 'Cleap.Bridge.Graph.selGraph_iff_fixed' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms selGraph_iff_fixed
-/-- info: -/
+/-- info: 'Cleap.Bridge.Graph.srcGraphN_invariant' does not depend on any axioms -/
 #guard_msgs in #print axioms srcGraphN_invariant
-/-- info: -/
+/-- info: 'Cleap.Bridge.Graph.graphSound_of_sndAtN' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms graphSound_of_sndAtN
-/-- info: -/
+/-- info: 'Cleap.Bridge.Graph.graphCovers_of_cmpAtN' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms graphCovers_of_cmpAtN
-/-- info: -/
+/-- info: 'Cleap.Bridge.Graph.graphCovers_of_cmpAtN_noAtom' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms graphCovers_of_cmpAtN_noAtom
-/-- info: -/
+/-- info: 'Cleap.Bridge.Graph.snd_of_openN' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms snd_of_openN
-/-- info: -/
+/-- info: 'Cleap.Bridge.Graph.cmpF_of_openN' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms cmpF_of_openN
-/-- info: -/
+/-- info: 'Cleap.Bridge.Graph.closed_iff_obs_openN' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms closed_iff_obs_openN
-/-- info: -/
+/-- info: 'Cleap.Bridge.Graph.sourceSound_of_graphSound_openN' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms sourceSound_of_graphSound_openN
-/-- info: -/
+/-- info: 'Cleap.Bridge.Graph.covered_of_graphCovers_openN' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms covered_of_graphCovers_openN
-/-- info: -/
+/-- info: 'Cleap.Bridge.Graph.soundAtN' depends on axioms: [propext] -/
 #guard_msgs in #print axioms soundAtN
-/-- info: -/
+/-- info: 'Cleap.Bridge.Graph.coversAtN' depends on axioms: [propext] -/
 #guard_msgs in #print axioms coversAtN
-/-- info: -/
+/-- info: 'Cleap.Bridge.Graph.snd_of_open' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms snd_of_open
-/-- info: -/
+/-- info: 'Cleap.Bridge.Graph.cmpF_of_open' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms cmpF_of_open
 
 end Cleap.Bridge.Graph
