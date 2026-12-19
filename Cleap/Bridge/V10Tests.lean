@@ -476,26 +476,34 @@ occurrences: every application node `f a` whose argument `a` is a sub-supply `si
 level's supply is a delegation (to the level itself when the head is `G`, to the named function
 when the head is another constant, to a higher-order parameter when the head is one of the
 equation's variables); every `idAt j t` with `t` built from `s` is a local allocation at
-`j :: path t`. A sub-supply handed to anything else is refused, not classified. Each occurrence is
+`j :: path t`. The supply primitives `site` and `idAt` are not callees, and a recognised supply
+path is not searched again. A sub-supply handed to anything else is refused, not classified.
+Supply aliases (`have t := site 0 s`) are substituted first (`zetaSupplies`). Each occurrence is
 its own identity: the walker reads the body before inlining (`G.eq_def`), where a call bound by
 `let`/`have` occurs once. -/
 def summaryGo (G : Name) (s : Expr) (params : Array (Expr × String)) :
     Expr → Array Use → MetaM (Array Use)
   | e@(.app f a), acc => do
     let mut acc := acc
-    if let some p@(_ :: _) ← sitePath s a then
-      let kind ← match e.getAppFn with
-        | .const n _ =>
-          pure (if n == G then UseKind.delegate .self else .delegate (.fn n.toString))
-        | h@(.fvar _) => match params.find? (·.1 == h) with
-          | some (_, k) => pure (.delegate (.param k))
-          | none => throwError "site {p} is handed to `{h}`: unclassified"
-        | h => throwError "site {p} is handed to `{h}`: unclassified"
-      acc := acc.push { ident := [acc.size], path := p, kind }
+    let head := e.getAppFn
+    let prim := head.isConstOf ``Cleap.Supply.site || head.isConstOf ``Cleap.Supply.idAt
+    let ap ← sitePath s a
+    if let some p@(_ :: _) := ap then
+      if !prim then
+        let kind ← match head with
+          | .const n _ =>
+            pure (if n == G then UseKind.delegate .self else .delegate (.fn n.toString))
+          | h@(.fvar _) => match params.find? (·.1 == h) with
+            | some (_, k) => pure (.delegate (.param k))
+            | none => throwError "site {p} is handed to `{h}`: unclassified"
+          | h => throwError "site {p} is handed to `{h}`: unclassified"
+        acc := acc.push { ident := [acc.size], path := p, kind }
     if e.isAppOfArity ``Cleap.Supply.idAt 2 then
       if let some d := (← whnf f.appArg!).rawNatLit? then
         if let some p ← sitePath s a then acc := acc.push { ident := [acc.size], path := d :: p, kind := .alloc }
-    summaryGo G s params a (← summaryGo G s params f acc)
+    let acc' ← summaryGo G s params f acc
+    -- a recognised supply path is not searched again for delegations
+    if ap.isSome then return acc' else summaryGo G s params a acc'
   | .lam _ t b _, acc => do summaryGo G s params b (← summaryGo G s params t acc)
   | .forallE _ t b _, acc => do summaryGo G s params b (← summaryGo G s params t acc)
   | .letE _ t v b _, acc => do
@@ -513,7 +521,7 @@ def summaryOf (G : Name) (sup : Nat := 2) : MetaM Summary := do
   forallTelescopeReducing (← inferType (mkConst eqDef)) fun xs b => do
     let some (_, _, r) := b.eq? | throwError "`{eqDef}` is not an equation"
     let params ← xs.mapM fun x => return (x, (← x.fvarId!.getDecl).userName.toString)
-    return (← summaryGo G xs[sup]! params r #[]).toList
+    return (← summaryGo G xs[sup]! params (Cleap.Meta.PairGen.zetaSupplies r) #[]).toList
 
 open Lean Meta in
 /-- **The walker (Z2)**, step V12's interface: one level's call sites, derived from its summary
@@ -735,6 +743,41 @@ error: #logic_pairing: `Cleap.Bridge.V10Tests.mutTwo.G` makes two independent re
 #guard_msgs in
 #logic_rec_supply mutTwo
 
+open KicsLean.NonDet in
+/-- **T2, through an alias**: the mutant with its one supply bound first, `have t := site 0 s`,
+and `t` handed to both calls. The aliases are substituted before the identities are compared
+(`zetaSupplies`), so the two calls still meet at `site 0 s`. -/
+def mutAlias.G (k : Supply → N.L → N.L → N.L) (lvl : Nat) (s : Supply) (y : N.L) (x : N.L) : N.L :=
+  match x with
+  | .zero => y
+  | .succ x' =>
+    have t := Cleap.Supply.site 0 s
+    Cleap.choice2 (Cleap.Supply.idAt 1 s) (fun _ => (mutAlias.G k lvl t y x').succ)
+      fun _ => (mutAlias.G k lvl t y x').succ.succ
+  | .choice i ars alts => choice i ars fun j => mutAlias.G k lvl s y (alts j)
+  | .fail => fail
+  | .hole i => N.L.narrow i (k s y)
+  | .guard g c x' => guard g c (mutAlias.G k lvl s y x')
+  | .cut => cut
+
+/-- The fuel recursion of the aliased mutant, in the generated shape. -/
+def mutAlias.L : Nat → Supply → N.L → N.L → N.L
+  | 0 => fun s x y => mutAlias.G (fun _ _ _ => KicsLean.NonDet.cut) 0 s y x
+  | m + 1 => fun s x y => mutAlias.G (fun s p x => mutAlias.L m s x p) (m + 1) s y x
+
+/--
+info: [{ ident := [0], path := [1], kind := Cleap.Bridge.Regions.UseKind.alloc },
+ { ident := [1], path := [0], kind := Cleap.Bridge.Regions.UseKind.delegate (Cleap.Bridge.Regions.Callee.self) },
+ { ident := [2], path := [0], kind := Cleap.Bridge.Regions.UseKind.delegate (Cleap.Bridge.Regions.Callee.self) }]
+-/
+#guard_msgs in #eval summaryOf ``mutAlias.G
+
+/--
+error: #logic_pairing: `Cleap.Bridge.V10Tests.mutAlias.G` makes two independent recursive calls at one supply `site 0 s` (two occurrences in `Cleap.Bridge.V10Tests.mutAlias.G.eq_def`, before inlining): a shared call is bound once, independent calls need their own supplies (step V13 G3)
+-/
+#guard_msgs in
+#logic_rec_supply mutAlias
+
 /-- **T2.** The mutant is refused (by the identity check and by I2's converse), though its summary
 after removing duplicates by supply is `addTwo`'s: the old walker returned `addTwo`'s call sites
 for it (REPORT-V13, pinned once). -/
@@ -824,6 +867,24 @@ info: [{ ident := [0], path := [1], kind := Cleap.Bridge.Regions.UseKind.alloc }
 -/
 #guard_msgs in #eval summaryOf ``hoLevel (sup := 1)
 
+open KicsLean.NonDet in
+/-- A level that allocates and delegates below a site of its supply: `idAt 1 (site 0 s)` is one
+local allocation at `[1, 0]`, not a delegation to `idAt`, and `site 0 (site 0 s)` handed to `k` is
+one delegation at `[0, 0]`, not also a delegation to `site`. -/
+def nestLevel (k : Supply → N.L → N.L) (s : Supply) (x : N.L) : N.L :=
+  match x with
+  | .succ x' => Cleap.choice2 (Cleap.Supply.idAt 1 (Cleap.Supply.site 0 s))
+      (fun _ => k (Cleap.Supply.site 0 (Cleap.Supply.site 0 s)) x') fun _ => .zero
+  | x' => x'
+
+/--
+info: [{ ident := [0], path := [1, 0], kind := Cleap.Bridge.Regions.UseKind.alloc },
+ { ident := [1],
+   path := [0, 0],
+   kind := Cleap.Bridge.Regions.UseKind.delegate (Cleap.Bridge.Regions.Callee.param "k") }]
+-/
+#guard_msgs in #eval summaryOf ``nestLevel (sup := 1)
+
 /-- `hoLevel`'s summary, as the walker reads it. -/
 def hoSum : Summary :=
   [{ ident := [0], path := [1], kind := .alloc }, { ident := [1], path := [0], kind := .delegate (.param "k") }]
@@ -835,6 +896,14 @@ def hoGood : SumEnv := [(.param "k", [{ ident := [0], path := [0, 0], kind := .a
 /-- A summary for `k` that delegates too much: the closure hands the caller's whole supply on. -/
 def hoTooMuch : SumEnv := [(.param "k", [{ ident := [0], path := [], kind := .delegate (.fn "g") }])]
 
+/-- A summary for `k` whose closure delegates to a function with no summary here. -/
+def hoMissing : SumEnv := [(.param "k", [{ ident := [0], path := [0, 0], kind := .delegate (.fn "missing") }])]
+
+/--
+info: Except.error "the summary supplied for `k` delegates [0, 0] to a callee with no summary here (Cleap.Bridge.Regions.UseKind.delegate (Cleap.Bridge.Regions.Callee.fn \"missing\"))"
+-/
+#guard_msgs in #eval instantiate hoMissing hoSum
+
 /--
 info: [Except.ok [{ ident := [0], path := [1], kind := Cleap.Bridge.Regions.UseKind.alloc },
   { ident := [1], path := [0], kind := Cleap.Bridge.Regions.UseKind.delegate (Cleap.Bridge.Regions.Callee.param "k") },
@@ -845,11 +914,12 @@ info: [Except.ok [{ ident := [0], path := [1], kind := Cleap.Bridge.Regions.UseK
 #guard_msgs in #eval [instantiate hoGood hoSum, instantiate hoTooMuch hoSum, instantiate [] hoSum]
 
 /-- **T5.** With a correct summary, `hoLevel`'s instantiation is accepted; with one that
-delegates too much, refused; with none, refused by name. The step-V12 call sites refuse the
-higher-order callee by name too. -/
+delegates too much, refused; with none, refused by name; with one whose closure delegates to a
+function with no summary, refused. The step-V12 call sites refuse the higher-order callee by name
+too. -/
 theorem v13_t5 :
     (instantiate hoGood hoSum).toBool = true ∧ (instantiate hoTooMuch hoSum).toBool = false ∧
-      (instantiate [] hoSum).toBool = false := by
+      (instantiate [] hoSum).toBool = false ∧ (instantiate hoMissing hoSum).toBool = false := by
   decide
 
 /--

@@ -882,12 +882,22 @@ callee's coordinates) and higher-order arguments' (supplied here, in the caller'
 since a closure may capture the caller's supply). -/
 abbrev SumEnv := List (Callee × Summary)
 
+/-- A use's callee is accounted for in `env`: an allocation or a delegation to the level itself
+needs nothing; a named function needs its summary in `env`; a higher-order argument inside a
+supplied summary must already have been instantiated, so it is never known here. -/
+def calleeKnown (env : SumEnv) : UseKind → Bool
+  | .alloc | .delegate .self => true
+  | .delegate (.fn g) => env.any (·.1 == .fn g)
+  | .delegate (.param _) => false
+
 /-- One entry, instantiated: a delegation to a named function or a higher-order argument is
 followed by the callee's entries, their identities extending the delegation's (a named callee's
 delegation to itself becomes a delegation to it by name: its summary covers every supply, so
 composing does not unfold its recursion). An unknown callee
 is refused by name; a higher-order callee with no summary here is refused by name; a supplied
-summary that reaches outside the delegated region is refused. -/
+summary that reaches outside the delegated region, or delegates to a callee with no summary here
+(`calleeKnown`), is refused. A supplied summary is checked one level deep: its named callees'
+summaries cover every supply, so they are not expanded again. -/
 def instUse (env : SumEnv) (u : Use) : Except String Summary :=
   match u.kind with
   | .alloc | .delegate .self => .ok [u]
@@ -905,7 +915,11 @@ def instUse (env : SumEnv) (u : Use) : Except String Summary :=
       match cs.find? (fun v => !decide (u.path <:+ v.path)) with
       | some v => .error s!"the summary supplied for `{k}` reaches the region {v.path}, outside the \
           region {u.path} delegated to it"
-      | none => .ok (u :: cs.map fun v => { v with ident := u.ident ++ v.ident })
+      | none =>
+        match cs.find? (fun v => !calleeKnown env v.kind) with
+        | some v => .error s!"the summary supplied for `{k}` delegates {v.path} to a callee with no \
+            summary here ({repr v.kind})"
+        | none => .ok (u :: cs.map fun v => { v with ident := u.ident ++ v.ident })
 
 /-- **G7. Instantiation**: each entry instantiated, then the identity check on the result. -/
 def instantiate (env : SumEnv) (sum : Summary) : Except String Summary := do

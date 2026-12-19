@@ -453,17 +453,37 @@ partial def recCallSupplies (G : Name) (e : Expr) (acc : Array Expr) : Array Exp
   | .mdata _ b | .proj _ _ b => recCallSupplies G b acc
   | _ => acc
 
+/-- Substitutes each `let`/`have`-bound supply (a binding of type `Supply`, or whose value is a
+`site` application) into its body, keeping every other binding: a supply alias must not hide that
+two calls receive one supply, and substituting a supply duplicates no call. -/
+partial def zetaSupplies : Expr → Expr
+  | .letE n t v b nd =>
+    let v := zetaSupplies v
+    if t.isConstOf ``KicsLean.Supply || v.isAppOf ``Cleap.Supply.site then zetaSupplies (b.instantiate1 v)
+    else .letE n (zetaSupplies t) v (zetaSupplies b) nd
+  | .app (.lam n t b bi) v =>
+    let v := zetaSupplies v
+    if t.isConstOf ``KicsLean.Supply || v.isAppOf ``Cleap.Supply.site then zetaSupplies (b.instantiate1 v)
+    else .app (.lam n (zetaSupplies t) (zetaSupplies b) bi) v
+  | .app f a => .app (zetaSupplies f) (zetaSupplies a)
+  | .lam n t b bi => .lam n (zetaSupplies t) (zetaSupplies b) bi
+  | .forallE n t b bi => .forallE n (zetaSupplies t) (zetaSupplies b) bi
+  | .mdata d e => .mdata d (zetaSupplies e)
+  | .proj s i e => .proj s i (zetaSupplies e)
+  | e => e
+
 /-- **Step V13 G3: identity before inlining.** The supply of the first two recursive calls `G … (site
 j s) …` that are two occurrences in `G`'s unfolding equation `G.eq_def`, the body before the
 equation lemmas inline a `let`/`have`: there a call bound once is one occurrence however often its
 result is read, and two occurrences are two independent calls (two identities). `none` when no two
-identities share a supply; else the shared supply, printed. Calls at the level's own supply (the
-`choice` and `guard` arms) are the same invocation and are not counted. -/
+identities share a supply; else the shared supply, printed. Supply aliases are substituted first
+(`zetaSupplies`). Calls at the level's own supply (the `choice` and `guard` arms) are the same
+invocation and are not counted. -/
 def sharedRecSupply (G : Name) : MetaM (Option MessageData) := do
   let some eqDef ← getUnfoldEqnFor? G (nonRec := true) | refuse m!"`{G}` has no unfolding equation"
   forallTelescopeReducing (← inferType (mkConst eqDef)) fun _ b => do
     let some (_, _, r) := b.eq? | refuse m!"`{eqDef}` is not an equation"
-    let sups := (recCallSupplies G r #[]).filter (·.isAppOfArity ``Cleap.Supply.site 2)
+    let sups := (recCallSupplies G (zetaSupplies r) #[]).filter (·.isAppOfArity ``Cleap.Supply.site 2)
     let mut seen : Array Expr := #[]
     for e in sups do
       if seen.contains e then
