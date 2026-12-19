@@ -216,6 +216,7 @@ def generatorModules : List Entry := [
     (`Cleap.Meta.Typing, ""),
     (`Cleap.Std.Add, "a @[logic] library function over the owned lift `Cleap.Std.Peano`"),
     (`Cleap.Std.Bool, "owned lift shipped with the generator; derived with it"),
+    (`Cleap.Std.Contract, "the owners' capability contracts, as data (step E6.3)"),
     (`Cleap.Std.Peano, "owned lift shipped with the generator; derived with it"),
     (`Cleap.Std.Prod, "owned lift shipped with the generator (the product)"),
     (`Cleap.Std.ProdBranch, "owned lift shipped with the generator (the product)"),

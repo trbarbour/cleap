@@ -460,20 +460,60 @@ def structUsed (env : Environment) (m : Name) : StateM StructMemo (Option (Array
   modify (·.insert m r)
   return r
 
-/-- Check 1's scope test, memoised for one fixed scope: `inGeneratedScope env generated c lib` per
-constant `c`. Only `auditNames` creates one, for the `generated` set it holds fixed over its loop. -/
-abbrev ScopeMemo := Std.HashMap Name Bool
+/-- A hash of a set of names, independent of insertion order (the names sorted first). -/
+def namesHash (s : NameSet) : UInt64 :=
+  (s.toList.toArray.qsort Name.lt).foldl (fun h n => mixHash h (hash n)) 7
+
+/-- **The key of a scope** (step E6, doc/TASK-E6.md Q4): the hash of the generated names and of the
+library modules of the inventory that check 1's scope test reads. A result relative to a scope is
+stored under this key and is never read under another. -/
+def scopeKey (generated lib : NameSet) : UInt64 :=
+  mixHash (namesHash generated) (namesHash lib)
+
+/-- Check 1's scope test, memoised for one scope: `inGeneratedScope env generated c lib` per constant
+`c`, under the scope's key (Q4). A fact about a constant alone (`StructMemo`, its used constants) is
+cached across roots and scopes; a result relative to a scope is kept only while the key is the same,
+so it is never reused after the inventory or the generated set changes. -/
+structure ScopeMemo where
+  /-- The key of the scope the results belong to (`scopeKey`). -/
+  key : UInt64 := 0
+  /-- Constant ↦ whether it is in that scope. -/
+  results : Std.HashMap Name Bool := {}
+  deriving Inhabited
+
+/-- The memo for the scope `key`: the same memo when its key is `key`, otherwise an empty one. -/
+def ScopeMemo.forScope (m : ScopeMemo) (key : UInt64) : ScopeMemo :=
+  if m.key == key then m else { key }
+
+/-- A stored result, read only under the key it was stored with. -/
+def ScopeMemo.find? (m : ScopeMemo) (key : UInt64) (c : Name) : Option Bool :=
+  if m.key == key then m.results[c]? else none
+
+/-- Stores a result under `key`, dropping every result of another scope first. -/
+def ScopeMemo.insert (m : ScopeMemo) (key : UInt64) (c : Name) (b : Bool) : ScopeMemo :=
+  let m := m.forScope key
+  { m with results := m.results.insert c b }
+
+-- T4 of doc/TASK-E6.md, on the memo itself: a result stored under one scope is not read under
+-- another, and storing under a new scope drops the old results.
+#guard (({} : ScopeMemo).insert 1 `c true).find? 1 `c == some true
+#guard (({} : ScopeMemo).insert 1 `c true).find? 2 `c == none
+#guard ((({} : ScopeMemo).insert 1 `c true).insert 2 `d false).find? 1 `c == none
+#guard ((({} : ScopeMemo).insert 1 `c true).forScope 2).results.isEmpty
+#guard scopeKey ((({} : NameSet).insert `a).insert `b) {} == scopeKey ((({} : NameSet).insert `b).insert `a) {}
+#guard scopeKey (({} : NameSet).insert `a) {} != scopeKey (({} : NameSet).insert `b) {}
 
 /-- `structuralViolations` with each constant's used constants read once per audit run, and the
 scope test computed once per constant for the run's fixed scope, not once per root that reaches
 it. The walk and its result are those of `structuralViolations` (the reference, kept for
 `#audit_struct_equal`). Without these memos check 1 took about 97% of `Cleap.Bridge.AuditAll`'s
 time (989 s in CI): every generated proof walks into library lemmas, and each visit re-read a
-large proof term and tested the scope of every constant it uses. The caller must pass the
-`ScopeMemo` of the same `generated` and `lib` every time. -/
+large proof term and tested the scope of every constant it uses. `key` must be
+`scopeKey generated lib`; the scope memo is reset when it holds another scope's results (Q4). -/
 def structuralViolationsM (env : Environment) (generated : NameSet) (n : Name)
-    (lib : NameSet := Cleap.Meta.Inventory.librarySet) :
+    (lib : NameSet := Cleap.Meta.Inventory.librarySet) (key : UInt64 := scopeKey generated lib) :
     StateM (StructMemo × ScopeMemo) (Array Name) := do
+  modify fun (sm, sc) => (sm, sc.forScope key)
   let mut seen : NameSet := {}
   let mut todo := [n]
   let mut bad : Array Name := #[]
@@ -487,11 +527,11 @@ def structuralViolationsM (env : Environment) (generated : NameSet) (n : Name)
     set (sm, sc)
     if direct && !bad.contains m then bad := bad.push m
     for c in cs do
-      let inScope ← match (← get).2[c]? with
+      let inScope ← match (← get).2.find? key c with
         | some b => pure b
         | none => do
           let b := inGeneratedScope env generated c lib
-          modify fun (sm, sc) => (sm, sc.insert c b)
+          modify fun (sm, sc) => (sm, sc.insert key c b)
           pure b
       if inScope && !seen.contains c then todo := c :: todo
   return bad.qsort Name.lt
@@ -499,7 +539,7 @@ def structuralViolationsM (env : Environment) (generated : NameSet) (n : Name)
 /-- The violations of one recorded declaration, and its profile. `proof` selects the rules of
 `generatedProofExt` (a theorem is allowed, and profile `classical` at most). -/
 def auditDecl (n : Name) (proof : Bool := false) (generated : NameSet := {})
-    (lib : NameSet := Cleap.Meta.Inventory.librarySet) :
+    (lib : NameSet := Cleap.Meta.Inventory.librarySet) (key : UInt64 := scopeKey generated lib) :
     StateT ScopeMemo AuditM (List String × Profile) := do
   let env ← getEnv
   let some ci := env.find? n | return ([s!"{n}: not declared"], .beyond)
@@ -518,7 +558,7 @@ def auditDecl (n : Name) (proof : Bool := false) (generated : NameSet := {})
   -- root outside it the scope differs, and the reference walk runs instead.
   let bad ← if generated.contains n then do
       let ((r, (sm, sc)) : Array Name × _) :=
-        (structuralViolationsM env generated n lib).run ((← getThe AuditState).structural, ← get)
+        (structuralViolationsM env generated n lib key).run ((← getThe AuditState).structural, ← get)
       modifyThe AuditState fun st => { st with structural := sm }
       set sc
       pure r
@@ -561,10 +601,11 @@ def auditNames (names : Array Name) (proof : Bool := false) :
   let lib := Cleap.Meta.Inventory.librarySet
   let mut count := 0
   let mut tally : Array (Profile × Nat) := #[(.none, 0), (.proof, 0), (.classical, 0), (.beyond, 0)]
-  -- One scope memo for this loop: `generated` and `lib` are fixed over it.
-  let mut scope : ScopeMemo := {}
+  -- One scope memo for this loop: `generated` and `lib` are fixed over it, so one key (Q4).
+  let key := scopeKey generated lib
+  let mut scope : ScopeMemo := { key }
   for n in names do
-    let ((vs, p), sc) ← (auditDecl n proof generated lib).run scope
+    let ((vs, p), sc) ← (auditDecl n proof generated lib key).run scope
     scope := sc
     tally := tally.map fun (q, k) => if q == p then (q, k + 1) else (q, k)
     for v in vs do
@@ -588,6 +629,9 @@ elab "#audit_generated" : command => do
   let ((bad, t), (badP, tP)) ← runAudit do
     return (← auditNames names, ← auditNames proofs (proof := true))
   if bad + badP == 0 then
+    -- What this run checked, for the coverage check (step E6.1): only after every check passed.
+    recordChecked .decl names
+    recordChecked .proof proofs
     logInfo m!"audit: {names.size} generated declarations, structural, axiom-free up to tier 2 \
       callees, profiles: {renderTally t}; {proofs.size} generated proofs, structural, \
       executable, profiles: {renderTally tP}"
@@ -610,7 +654,8 @@ def structMismatches (env : Environment) (generated : NameSet) (names : Array Na
   let lib := Cleap.Meta.Inventory.librarySet
   -- As in `auditNames`: the roots are in `generated`, so one scope serves them all.
   let shared (ns : Array Name) : Array (Array Name) :=
-    ((ns.mapM fun n => structuralViolationsM env generated n lib).run ({}, {})).1
+    let key := scopeKey generated lib
+    ((ns.mapM fun n => structuralViolationsM env generated n lib key).run ({}, {})).1
   let fwd := shared names
   let bwd := (shared names.reverse).reverse
   let mut bad : Array Name := #[]

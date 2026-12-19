@@ -13,6 +13,9 @@ Metaprogram module (exempt from the text check by name, see `scripts/check-forbi
   are structural and axiom-free (TASK-3y, Rules).
 * `generatedProofExt` lists generated theorems and bundles, checked with the permitted axioms
   (TASK-3i J7).
+* `generatedTypeExt` lists generated inductive types, checked by the type audit (step E6.2).
+* `auditRunExt` holds what an audit command checked, as pairs of audit kind and declaration name,
+  so that the coverage check compares expected against checked (step E6.1).
 -/
 
 open Lean
@@ -189,6 +192,90 @@ initialize generatedProofExt : SimplePersistentEnvExtension Name (Array Name) �
 /-- Records generated theorems and bundles for the audit (rule P). -/
 def recordGeneratedProofs {m : Type → Type} [Monad m] [MonadEnv m] (ns : Array Name) : m Unit :=
   modifyEnv fun env => ns.foldl (fun env n => generatedProofExt.addEntry env n) env
+
+/-- Generated inductive types (step E6.2, doc/TASK-E6.md Q3): every inductive type a generator
+emits, each member of a mutual group. The type audit (`#audit_types`, `Audit/Types.lean`) checks
+the group, its constructors, recursors and Lean's auxiliaries, and their safety. -/
+initialize generatedTypeExt : SimplePersistentEnvExtension Name (Array Name) ←
+  registerSimplePersistentEnvExtension {
+    addEntryFn := Array.push
+    addImportedFn := fun arrs => arrs.foldl (· ++ ·) #[] }
+
+/-- Records generated inductive types for the type audit. -/
+def recordGeneratedTypes {m : Type → Type} [Monad m] [MonadEnv m] (ns : Array Name) : m Unit :=
+  modifyEnv fun env => ns.foldl (fun env n => generatedTypeExt.addEntry env n) env
+
+/-! ## What the audit checked (step E6.1, doc/TASK-E6.md Q1, Q2)
+
+The unit of coverage is a pair of audit kind and declaration name. *Expected* pairs come from the
+recording extensions (one per kind, `AuditKind.extension`); *checked* pairs are what an audit
+command reports having run, in `auditRunExt`, in the module that ran it. Importing a module whose
+audit ran elsewhere contributes nothing: the coverage check reads a job's own module entries only
+(Q2). Only the audit commands write this extension (`lake exe coverage` checks the sources). -/
+
+/-- The kinds of audit, one per recording extension. -/
+inductive AuditKind where
+  /-- A generated definition (`generatedExt`), checked by `#audit_generated`. -/
+  | decl
+  /-- A generated theorem or bundle (`generatedProofExt`), checked by `#audit_generated`. -/
+  | proof
+  /-- A declared count gate (`gateDeclExt`), checked by `#count_gate_audit`. -/
+  | gate
+  /-- A generated inductive type (`generatedTypeExt`), checked by `#audit_types`. -/
+  | type
+  deriving Inhabited, BEq, Hashable, Repr, DecidableEq, Ord
+
+/-- Every audit kind, in report order. -/
+def AuditKind.all : List AuditKind := [.decl, .proof, .gate, .type]
+
+/-- How a kind is written. -/
+def AuditKind.name : AuditKind → String
+  | .decl => "decl"
+  | .proof => "proof"
+  | .gate => "gate"
+  | .type => "type"
+
+/-- The inverse of `AuditKind.name`. -/
+def AuditKind.ofName? (s : String) : Option AuditKind := AuditKind.all.find? (·.name == s)
+
+/-- The recording extension each kind is expected from, as written in reports. -/
+def AuditKind.extension : AuditKind → Name
+  | .decl => `Cleap.Meta.generatedExt
+  | .proof => `Cleap.Meta.generatedProofExt
+  | .gate => `Cleap.Meta.gateDeclExt
+  | .type => `Cleap.Meta.generatedTypeExt
+
+/-- The command whose run checks a kind. -/
+def AuditKind.checkedBy : AuditKind → String
+  | .decl | .proof => "#audit_generated"
+  | .gate => "#count_gate_audit"
+  | .type => "#audit_types"
+
+theorem AuditKind.ofName?_name (k : AuditKind) : AuditKind.ofName? k.name = some k := by
+  cases k <;> rfl
+
+/-- Pairs checked by the audit commands run in a module. -/
+initialize auditRunExt : SimplePersistentEnvExtension (AuditKind × Name) (Array (AuditKind × Name)) ←
+  registerSimplePersistentEnvExtension {
+    addEntryFn := Array.push
+    addImportedFn := fun arrs => arrs.foldl (· ++ ·) #[] }
+
+/-- Records that an audit command checked `ns` with kind `k`. Called by the audit commands only. -/
+def recordChecked {m : Type → Type} [Monad m] [MonadEnv m] (k : AuditKind) (ns : Array Name) :
+    m Unit :=
+  modifyEnv fun env => ns.foldl (fun env n => auditRunExt.addEntry env (k, n)) env
+
+/-- The count gate's bypasses a run of `#count_gate_audit` reported (and its pin accepted), in the
+module that ran it. Recorded when the audit runs, so a bypass declared after the audit command in the
+same module is not reported, and the coverage check doesn't count it as audited (step E6.1). -/
+initialize auditBypassExt : SimplePersistentEnvExtension Name (Array Name) ←
+  registerSimplePersistentEnvExtension {
+    addEntryFn := Array.push
+    addImportedFn := fun arrs => arrs.foldl (· ++ ·) #[] }
+
+/-- Records the bypasses a run of the gate audit reported. Called by `#count_gate_audit` only. -/
+def recordCheckedBypasses {m : Type → Type} [Monad m] [MonadEnv m] (ns : Array Name) : m Unit :=
+  modifyEnv fun env => ns.foldl (fun env n => auditBypassExt.addEntry env n) env
 
 /-- The public name of a skeleton, or the name itself. -/
 def publicName (env : Environment) (src : Name) : Name :=

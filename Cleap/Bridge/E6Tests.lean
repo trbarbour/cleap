@@ -1,0 +1,126 @@
+import Audit.Contract
+import Cleap.Meta.Audit
+import Cleap.Std.Prod
+import Cleap.Std.ProdJoint
+import Cleap.Std.ProdStep
+import Cleap.Std.ProdModel
+import Cleap.Std.ProdInst
+import Cleap.Std.ProdBranch
+import Cleap.Std.ProdDemand
+import Cleap.Std.ProdGen
+import Cleap.Std.ProdProj
+import Cleap.Std.ProdLegal
+import Cleap.Std.ProdProjSem
+import Cleap.Std.Bool
+import Cleap.Tests.RegressTypes
+
+/-!
+# Cleap.Bridge.E6Tests: the owners' contracts and the scoped memo (step E6, T4, T5)
+
+doc/TASK-E6.md. `#owner_contract` checks each owned lift against its contract
+(`Cleap/Std/Contract.lean`, `Audit/Contract.lean`). T5: a row removed from the product's contract,
+and an instance removed from a copy of the owner, are two failures. The derived lift `Pt.L` (two
+fields, like a pair) is compared with the product's contract as a reference only (Q5). T4: a result
+of check 1 relative to one scope is not reused under another.
+-/
+
+namespace Cleap.Bridge.E6Tests
+
+open Lean Meta Cleap.Std.Contract Audit.Contract
+
+/-! ## The contracts (Q5, Q6) -/
+
+/--
+info: contract of Prod.L (owner Cleap.Std.Prod): 12 rows, 26 instances, each in its row; no violation
+  terms: 2 classes, 2 instances, 6 operations
+  lifting: 1 classes, 1 instances, 1 operations
+  meaning: 3 classes, 3 instances, 4 operations
+  typing: 2 classes, 3 instances, 3 operations
+  order: 3 classes, 3 instances, 3 operations
+  scope: 2 classes, 2 instances, 3 operations
+  branching: 5 classes, 5 instances, 8 operations
+  demand bound: 1 classes, 1 instances, 4 operations
+  generator facts: 1 classes, 1 instances, 1 operations; facts 5
+  projections: 0 classes, 0 instances, 0 operations; facts 5
+  legality: 3 classes, 3 instances, 4 operations
+  joint meaning: 2 classes, 2 instances, 2 operations; facts 4
+contract of Bool.L (owner Cleap.Std.Bool): 13 rows, 35 instances, each in its row; no violation
+  terms: 2 classes, 2 instances, 2 operations
+  lifting: 3 classes, 3 instances, 1 operations
+  meaning: 7 classes, 7 instances, 2 operations
+  conservation: 2 classes, 2 instances, 0 operations
+  typing: 2 classes, 2 instances, 1 operations
+  order: 3 classes, 3 instances, 1 operations
+  unification: 1 classes, 1 instances, 0 operations
+  scope: 4 classes, 4 instances, 0 operations
+  branching: 4 classes, 4 instances, 0 operations
+  demand bound: 1 classes, 1 instances, 0 operations
+  generator facts: 1 classes, 1 instances, 0 operations
+  legality: 3 classes, 3 instances, 0 operations
+  joint meaning: 2 classes, 2 instances, 0 operations
+-/
+#guard_msgs in
+#owner_contract
+
+/-! ## T5: two failures -/
+
+/-- The product's contract without its legality row. -/
+def prodNoLegality : LiftContract :=
+  { prod with rows := prod.rows.filter (·.capability != "legality") }
+
+/--
+info: [C2 Prod.L: the instance `Prod.L.instLegalHole` of `KicsLean.LegalHole` has no row,
+ C2 Prod.L: the instance `Prod.L.instLegalShape` of `KicsLean.LegalShape` has no row,
+ C2 Prod.L: the instance `Cleap.Std.ProdLegal.instLegalProbe` of `KicsLean.LegalProbe` has no row]
+-/
+#guard_msgs in
+run_meta do
+  let (vs, _) ← violationsOf prodNoLegality
+  logInfo m!"{vs}"
+
+-- The owner without its legality probe (a copy of `Cleap.Std.ProdLegal` that omits
+-- `instLegalProbe`): the capability is in the table and has no instance.
+/-- info: [C1 Prod.L, row `legality`: no instance of `KicsLean.LegalProbe` on the lift] -/
+#guard_msgs in
+run_meta do
+  let (vs, _) ← violationsOf prod (drop := [`Cleap.Std.ProdLegal.instLegalProbe])
+  logInfo m!"{vs}"
+
+/-! ## The reference: a derived lift of comparable shape (Q5) -/
+
+-- `Pt` (two numbers) is lifted but has no reference type, so it is not connected to the runtime:
+-- its lift has only the instances `deriving Lifted` emits before the connection. The comparison shows
+-- how far a derived lift is from the product's capabilities; it is not a requirement (Q5).
+/--
+info: reference Cleap.Tests.RegressTypes.Pt.L against the contract of Prod.L: 3 instances
+  rows supplied: [terms, lifting]
+  rows in part: []
+  rows not supplied: [meaning, typing, order, scope, branching, demand bound, generator facts, legality, joint meaning]
+  classes with no row: []
+-/
+#guard_msgs in
+#owner_contract_reference Cleap.Std.Contract.prod Cleap.Tests.RegressTypes.Pt.L
+
+/-! ## T4: a scoped result is not reused after the scope changes (Q4) -/
+
+/-- A root that reaches well-founded recursion only through `Nat.gcd`. -/
+def e6root : Nat := Nat.gcd 4 6
+
+-- Scope A holds `Nat.gcd`, so check 1 walks into it and finds its well-founded recursion; scope B
+-- doesn't. Run in that order with one shared memo, B's result is the reference walk's (empty): the memo
+-- did not carry A's scope results over (the second and third results agree).
+/-- info: [Nat.gcd._unary] [] [] -/
+#guard_msgs in
+run_meta do
+  let env ← getEnv
+  let root := `Cleap.Bridge.E6Tests.e6root
+  let a : NameSet := (({} : NameSet).insert root).insert ``Nat.gcd
+  let b : NameSet := ({} : NameSet).insert root
+  let run : StateM (Cleap.Meta.StructMemo × Cleap.Meta.ScopeMemo) _ := do
+    let ra ← Cleap.Meta.structuralViolationsM env a root {}
+    let rb ← Cleap.Meta.structuralViolationsM env b root {}
+    return (ra, rb)
+  let ((ra, rb), _) := run.run ({}, {})
+  logInfo m!"{ra} {rb} {Cleap.Meta.structuralViolations env b root}"
+
+end Cleap.Bridge.E6Tests

@@ -281,6 +281,8 @@ def liftTypeGroup (t : Name) : CommandElabM Unit := atRoot do
   elabCommand indCmd
   if (← MonadLog.hasErrors) then return
   -- Record the types before generating the functions that use them.
+  -- Step E6.2: each lifted inductive type, for the type audit (`generatedTypeExt`).
+  recordGeneratedTypes (infos.map fun (g, _, _) => liftedTypeName g)
   for (g, cinfo, pnames) in infos do
     let lifted := liftedTypeName g
     modifyEnv fun env => liftedTypeExt.addEntry env (g, {

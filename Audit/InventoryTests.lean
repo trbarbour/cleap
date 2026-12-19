@@ -4,7 +4,7 @@ import Audit.Inventory
 # Audit.InventoryTests: the import check and the coverage comparison on small trees (step E4)
 
 doc/TASK-E4.md C1–C3, C5, C12, as tests of the pure functions `Audit.Inventory.check` and
-`coverageGaps`. `scripts/test-checks.sh` runs C1–C4, C6 and C12 again end to end, on a scratch copy of
+`coverageDiff` (with step E6.1), and the check of who writes the audit's record. `scripts/test-checks.sh` runs C1–C4, C6 and C12 again end to end, on a scratch copy of
 the repository and against the built environment (C11).
 -/
 
@@ -57,10 +57,21 @@ def withEdge : List (Name × List Name) :=
   ["H5: library module Cleap.Source.Examples is named like an example and gives no reason"]
 #guard check [(`Cleap.Source.Examples, .source, "why")] [] [(`Cleap.Source.Examples, [])] = []
 
--- C5: two modules, the totals agree (two expected, two visited) and one name is missing.
-#guard coverageGaps [(`a, `M1), (`b, `M2)] (({} : NameSet).insert `a |>.insert `c) =
-  ["H6: b (generated in M2) is visited by no audit job"]
-#guard coverageGaps [(`a, `M1), (`b, `M2)] (({} : NameSet).insert `a |>.insert `b) = []
+-- C5: two modules, the totals agree (two expected, two checked) and one name is missing; the
+-- difference is printed both ways (step E6.1, Q1).
+#guard coverageDiff [("decl", `a, `M1), ("decl", `b, `M2)] [("decl", `a), ("decl", `c)] =
+  ["E6: decl b (recorded in M2) is checked by no audit job",
+   "E6: decl c is reported checked by an audit job, but no module of the inventory records it"]
+#guard coverageDiff [("decl", `a, `M1), ("decl", `b, `M2)] [("decl", `a), ("decl", `b)] = []
+-- The unit is the pair: the same name checked under another kind doesn't count (Q1).
+#guard coverageDiff [("gate", `g, `M1)] [("decl", `g)] =
+  ["E6: gate g (recorded in M1) is checked by no audit job",
+   "E6: decl g is reported checked by an audit job, but no module of the inventory records it"]
+
+-- Step E6.1: only the audit's own modules name its record of what it checked.
+#guard auditRunViolations [(`Cleap.Meta.Audit, "x " ++ "record" ++ "Checked .decl ns"), (`M, "nothing")] = []
+#guard auditRunViolations [(`M, "modifyEnv (" ++ "auditRun" ++ "Ext.addEntry · (.gate, `g))")] =
+  ["E6: M names `" ++ "auditRun" ++ "Ext`; only the audit commands may write what the audit checked ([Audit.Coverage, Audit.Types, Cleap.Meta.Audit, Cleap.Meta.CountGate, Cleap.Meta.Ext])"]
 
 -- The real inventory: each list is sorted, as the format requires.
 def sorted (l : List Entry) : Bool :=

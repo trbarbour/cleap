@@ -1,32 +1,44 @@
 import Audit.Inventory
 import Cleap.Meta.Ext
 import Cleap.Meta.Capability
+import Cleap.Meta.CountGate
 
 /-!
-# `lake exe coverage`: the audit's inventory (step E4.3, doc/TASK-E4.md H6–H8)
+# `lake exe coverage`: expected against checked (step E4.3, doc/TASK-E4.md H6–H8; step E6.1)
 
-Usage: `lake exe coverage [--job MODULE]...` (default jobs: `Audit.Inventory.auditJobs`). Run after
-`lake build`. It
+Usage: `lake exe coverage [--job MODULE]... [--expect MODULE]...` (default jobs:
+`Audit.Inventory.auditJobs`). Run after `lake build`. The unit is **a pair of audit kind and
+declaration name** (doc/TASK-E6.md Q1): kinds `decl` (`generatedExt`), `proof` (`generatedProofExt`),
+`gate` (`gateDeclExt`) and `type` (`generatedTypeExt`). It
 
 1. checks that every module of the inventory that is not a fixture has been built (its `.olean`
    exists): a module in no build target fails here, named, so the expected set below really is
    "every production module from the build targets";
 2. loads one environment from every such module except those in `separateModules`, and collects,
-   per module, the generated declarations and proofs it contributes (`generatedExt`,
-   `generatedProofExt`); a fixture in that environment fails;
-3. loads each module of `separateModules` on its own and checks it contributes no generated name;
-4. loads each audit job, checks that no fixture is in its imports (C6) and that the job itself
-   contributes no generated name (so what it audits is what it loads), and takes the union of the
-   names it visits;
-5. compares the two sets **by name** (`coverageGaps`): a generated name no job visits fails, naming
-   it and its module, even when the totals agree (C4, C5);
+   per module, the pairs its recording extensions hold: **expected**; a fixture in that environment
+   fails;
+3. loads each module of `separateModules` on its own and checks it records nothing, of any kind;
+4. loads each audit job, checks that no fixture is in its imports (C6) and that the job itself records
+   nothing to audit, and takes the pairs **the audit commands run in the job's own module** report
+   having checked (`auditRunExt`): **checked**. A job that imports a module and doesn't run the
+   audit on it contributes nothing for it (Q2), whatever that module's own audit commands recorded;
+5. requires every count-gate bypass (`Cleap.Meta.gateBypasses`) found in the main environment, or in
+   a module loaded on its own, to be among the bypasses a run of `#count_gate_audit` in a job's own
+   module reported when it ran (`auditBypassExt`), which its pinned output lists: the gate audit then
+   covers the main environment, not only a job's imports, and a bypass declared after the audit
+   command is not counted;
 6. runs **the owner scan** (step E5.2, `Cleap.Meta.ownerScan`) in the main environment and in each
    module loaded separately, and reports the union (J6): an instance of a runtime class on an owned
-   lift, exported from a module outside its owner's, fails, named with its module.
+   lift, exported from a module outside its owner's, fails, named with its module;
+7. compares expected and checked **by pair**, both ways (`coverageDiff`): an expected pair no job
+   checked fails, naming it and its module, even when the totals agree (C4, C5); so does a checked
+   pair nothing expects. It prints the expected and checked counts per kind.
 
+`--expect M...` is a test configuration (T2): the expected pairs come from the environment of `M...`
+instead of the main environment, steps 1, 3 and the fixture rules for `M...` are skipped.
 `lake exe coverage --owner-scan M...` runs only the owner scan, on the environment of `M...` (C10).
 
-Exit code 0 when every generated name is visited, 1 otherwise, 2 on bad arguments.
+Exit code 0 when the two sets are equal and nothing else failed, 1 otherwise, 2 on bad arguments.
 -/
 
 open Lean
@@ -35,19 +47,47 @@ namespace Audit.Coverage
 
 open Cleap.Meta Audit.Inventory Cleap.Meta.Inventory
 
-/-- The generated names a module contributes, by module index. -/
-def contributed (env : Environment) (i : Nat) : Array Name :=
-  Cleap.Meta.generatedExt.getModuleEntries env i ++ Cleap.Meta.generatedProofExt.getModuleEntries env i
+/-- The pairs of audit kind and declaration name a module's recording extensions hold, by module
+index (step E6.1: *expected*). -/
+def contributed (env : Environment) (i : Nat) : Array (AuditKind × Name) :=
+  (Cleap.Meta.generatedExt.getModuleEntries env i).map (.decl, ·) ++
+  (Cleap.Meta.generatedProofExt.getModuleEntries env i).map (.proof, ·) ++
+  (Cleap.Meta.gateDeclExt.getModuleEntries env i).map (fun (_, g) => (.gate, g)) ++
+  (Cleap.Meta.generatedTypeExt.getModuleEntries env i).map (.type, ·)
+
+/-- The pairs the audit commands run in a module report having checked, by module index (step
+E6.1: *checked*, Q2: a module's own entries only). -/
+def checkedBy (env : Environment) (i : Nat) : Array (AuditKind × Name) :=
+  Cleap.Meta.auditRunExt.getModuleEntries env i
+
+/-- The bypasses the gate audit run in a module reported, by module index (its own entries only). -/
+def bypassesCheckedBy (env : Environment) (i : Nat) : Array Name :=
+  Cleap.Meta.auditBypassExt.getModuleEntries env i
 
 /-- Loads an environment from modules. -/
 def load (mods : Array Name) : IO Environment :=
   importModules (mods.map ({ module := · })) {} (loadExts := true)
 
-/-- The jobs given on the command line, or the inventory's. -/
-def jobsOf : List String → Except String (List Name)
-  | [] => .ok []
-  | "--job" :: m :: rest => return m.toName :: (← jobsOf rest)
-  | a :: _ => .error s!"unknown argument {a}"
+/-- The command line: audit jobs (`--job M`) and, for a test configuration, the modules whose
+recording extensions give the expected pairs (`--expect M`, step E6 T2) instead of the main
+environment. -/
+structure Args where
+  jobs : List Name := []
+  expect : List Name := []
+
+/-- Reads the command line, in order. -/
+def argsOf (args : List String) : Except String Args :=
+  go args {}
+where
+  go : List String → Args → Except String Args
+    | [], a => .ok { jobs := a.jobs.reverse, expect := a.expect.reverse }
+    | "--job" :: m :: rest, a => go rest { a with jobs := m.toName :: a.jobs }
+    | "--expect" :: m :: rest, a => go rest { a with expect := m.toName :: a.expect }
+    | x :: _, _ => .error s!"unknown argument {x}"
+
+#guard (argsOf ["--expect", "A", "--job", "B", "--job", "C"]).toOption.map (fun a => (a.expect, a.jobs)) ==
+  some ([`A], [`B, `C])
+#guard (argsOf ["--bogus"]).toOption.isNone
 
 /-- A name as JSON, one element per component (a string, or a number for a numeric component),
 so that any component, `«two words»` included, survives the child process exactly. -/
@@ -85,10 +125,21 @@ def ownerRecord (f : OwnerFinding) : Json :=
   .arr #[.str "owner", nameToJson f.inst, nameToJson f.cls, nameToJson f.lift,
     nameToJson (f.module.getD .anonymous), .str f.scope.describe, .bool f.flagged]
 
+/-- The count gate's bypasses in an environment (`Cleap.Meta.gateBypasses`). -/
+def bypassesOf (env : Environment) : IO (Array Name) := do
+  -- Without the gate's home module no gate exists, and the audit has nothing to read.
+  if (env.getModuleIdx? `KicsLean.CapsuleCount).isNone then return #[]
+  let (bs, _) ← (Cleap.Meta.gateBypasses.run').toIO { fileName := "<coverage>", fileMap := default } { env }
+  return bs
+
 /-- **One load, in its own process** (`--load M...`): prints a JSON record `["module", M]` for each
-module of the environment loaded from `M...`, and `["gen", M, N]` for each generated name `N`
-that module `M` contributes (names as component arrays, `nameToJson`). Each environment is loaded in a child process, so memory is returned to the system
-between loads (an environment's memory-mapped files are released only when its process ends). -/
+module of the environment loaded from `M...`; `["exp", K, M, N]` for each pair of audit kind `K` and
+declaration `N` that module `M`'s recording extensions hold; `["chk", K, M, N]` for each pair the
+audit commands run in `M` report having checked; `["chkbypass", M, N]` for each count-gate bypass
+`N` the gate audit run in `M` reported; an owner-scan record per instance on an owned lift;
+and `["bypass", N, M]` per count-gate bypass `N` in the environment, declared in `M` (names as component arrays, `nameToJson`).
+Each environment is loaded in a child process, so memory is returned to the system between loads (an
+environment's memory-mapped files are released only when its process ends). -/
 def dumpLoad (mods : List Name) : IO Unit := do
   initSearchPath (← findSysroot)
   let env ← load mods.toArray
@@ -96,29 +147,66 @@ def dumpLoad (mods : List Name) : IO Unit := do
   for h : i in [:env.header.moduleNames.size] do
     let m := env.header.moduleNames[i]
     out.putStrLn (Json.compress (.arr #[.str "module", nameToJson m]))
-    for n in contributed env i do
-      out.putStrLn (Json.compress (.arr #[.str "gen", nameToJson m, nameToJson n]))
+    for (k, n) in contributed env i do
+      out.putStrLn (Json.compress (.arr #[.str "exp", .str k.name, nameToJson m, nameToJson n]))
+    for (k, n) in checkedBy env i do
+      out.putStrLn (Json.compress (.arr #[.str "chk", .str k.name, nameToJson m, nameToJson n]))
+    for n in bypassesCheckedBy env i do
+      out.putStrLn (Json.compress (.arr #[.str "chkbypass", nameToJson m, nameToJson n]))
   for f in ← ownerScanOf env do
     out.putStrLn (Json.compress (ownerRecord f))
+  for b in ← bypassesOf env do
+    let m := (env.getModuleIdxFor? b).bind (env.header.moduleNames[·.toNat]?) |>.getD .anonymous
+    out.putStrLn (Json.compress (.arr #[.str "bypass", nameToJson b, nameToJson m]))
 
-/-- What one load reported: its modules, and the generated names by module. -/
+/-- What one load reported: its modules, the expected and checked pairs by module, owner-scan
+findings and count-gate bypasses. -/
 structure Loaded where
   modules : Array Name := #[]
-  gens : Array (Name × Name) := #[]
+  /-- Expected pairs: kind, name, recording module. -/
+  exps : Array (AuditKind × Name × Name) := #[]
+  /-- Checked pairs: kind, name, the module whose audit command checked it. -/
+  chks : Array (AuditKind × Name × Name) := #[]
+  /-- Bypasses a gate audit reported when it ran: name, the module that ran it. -/
+  chkBypasses : Array (Name × Name) := #[]
   /-- Owner-scan findings, each as written (instance, module, scope, flagged). -/
   owners : Array (Name × Name × String × Bool) := #[]
+  /-- The count gate's bypasses in the environment, each with the module that declares it. -/
+  bypasses : Array (Name × Name) := #[]
+
+/-- An audit kind as written in a record. -/
+def kindOf (s : String) : Except String AuditKind :=
+  match AuditKind.ofName? s with
+  | some k => pure k
+  | none => throw s!"unknown audit kind {s}"
 
 /-- Reads one record of `dumpLoad`'s output; a malformed record is an error, never dropped. -/
 def parseRecord (l : Loaded) (line : String) : Except String Loaded := do
   match Json.parse line with
   | .ok (.arr #[.str "module", m]) => return { l with modules := l.modules.push (← nameOfJson m) }
-  | .ok (.arr #[.str "gen", m, n]) => return { l with gens := l.gens.push (← nameOfJson n, ← nameOfJson m) }
+  | .ok (.arr #[.str "exp", .str k, m, n]) =>
+    return { l with exps := l.exps.push (← kindOf k, ← nameOfJson n, ← nameOfJson m) }
+  | .ok (.arr #[.str "chk", .str k, m, n]) =>
+    return { l with chks := l.chks.push (← kindOf k, ← nameOfJson n, ← nameOfJson m) }
+  | .ok (.arr #[.str "chkbypass", m, n]) =>
+    return { l with chkBypasses := l.chkBypasses.push (← nameOfJson n, ← nameOfJson m) }
   | .ok (.arr #[.str "owner", i, _, _, m, .str sc, .bool fl]) =>
     return { l with owners := l.owners.push (← nameOfJson i, ← nameOfJson m, sc, fl) }
+  | .ok (.arr #[.str "bypass", n, m]) =>
+    return { l with bypasses := l.bypasses.push (← nameOfJson n, ← nameOfJson m) }
   | _ => throw s!"malformed record from a child load: {line.take 200}"
 
--- A record in the old space-separated format is refused, not dropped.
+-- A record in the old space-separated format is refused, not dropped; so is an unknown kind.
 #guard (parseRecord {} "gen a b").toOption.isNone
+#guard ((parseRecord {} "[\"chkbypass\",[\"J\"],[\"b\"]]").toOption.map (·.chkBypasses)) == some #[(`b, `J)]
+#guard (parseRecord {} "[\"exp\",\"bogus\",[\"M\"],[\"n\"]]").toOption.isNone
+#guard ((parseRecord {} "[\"chk\",\"gate\",[\"M\"],[\"q\",\"countGate\"]]").toOption.map (·.chks)) ==
+  some #[(.gate, `q.countGate, `M)]
+
+/-- Expected and checked counts per audit kind, as printed (acceptance criterion 1). -/
+def countsLine (expected : Array (AuditKind × Name × Name)) (checked : Array (AuditKind × Name)) : String :=
+  ", ".intercalate <| AuditKind.all.map fun k =>
+    s!"{k.name} {(expected.filter (·.1 == k)).size} expected / {(checked.filter (·.1 == k)).size} checked"
 
 /-- Runs one load in a child process (this executable with `--load`). -/
 def loadInChild (mods : List Name) : IO Loaded := do
@@ -136,7 +224,7 @@ def loadInChild (mods : List Name) : IO Loaded := do
 
 end Audit.Coverage
 
-open Audit.Coverage Audit.Inventory Cleap.Meta.Inventory in
+open Audit.Coverage Audit.Inventory Cleap.Meta Cleap.Meta.Inventory in
 def main (args : List String) : IO UInt32 := do
   if args.head? == some "--load" then
     dumpLoad (args.drop 1 |>.map String.toName)
@@ -150,60 +238,85 @@ def main (args : List String) : IO UInt32 := do
       else if sc == "local" then IO.println s!"coverage: local instance `{i}` on an owned lift (not flagged)"
     IO.println s!"coverage: owner scan: {l.owners.size} instances on owned lifts, {bad.size} outside their owner"
     return if bad.isEmpty then 0 else 1
-  let jobs ← match jobsOf args with
-    | .ok [] => pure auditJobs
-    | .ok js => pure js
+  let a ← match argsOf args with
+    | .ok a => pure a
     | .error e => IO.eprintln s!"coverage: {e}"; return 2
+  let jobs := if a.jobs.isEmpty then auditJobs else a.jobs
+  let testConfig := !a.expect.isEmpty
   initSearchPath (← findSysroot)
   let fixtures : NameSet := fixtureModules.foldl (fun s (m, _) => s.insert m) {}
+  -- In a test configuration the expected modules, and the jobs themselves, may be fixtures.
+  let allowed : NameSet := if testConfig then (a.expect ++ jobs).foldl (·.insert ·) {} else {}
   let production := (inventory.filter fun (_, c, _) => c != .fixture).map (·.1)
   let mut errs : Array String := #[]
   -- 1. Every production module is built.
-  for m in production do
-    let ok ← try
-        let p ← findOLean m
-        p.pathExists
-      catch _ => pure false
-    unless ok do errs := errs.push s!"H6: {m} has no .olean: it is in no build target (or `lake build` was not run)"
-  unless errs.isEmpty do
-    for e in errs do IO.eprintln s!"coverage: {e}"
-    return 1
-  -- 2. The main environment and the expected names.
-  let main := mainEnvironment
+  unless testConfig do
+    for m in production do
+      let ok ← try
+          let p ← findOLean m
+          p.pathExists
+        catch _ => pure false
+      unless ok do errs := errs.push s!"H6: {m} has no .olean: it is in no build target (or `lake build` was not run)"
+    unless errs.isEmpty do
+      for e in errs do IO.eprintln s!"coverage: {e}"
+      return 1
+  -- 2. The main environment (or the test configuration's) and the expected pairs.
+  let main := if testConfig then a.expect else mainEnvironment
   let l ← loadInChild main
-  for m in l.modules do
-    if fixtures.contains m then
-      errs := errs.push s!"H7: the fixture {m} is in the main environment (imported by a module not loaded separately)"
-  let expected := l.gens
-  -- 6 (gathered here, J6): the owner scan of each environment, as a union.
+  unless testConfig do
+    for m in l.modules do
+      if fixtures.contains m then
+        errs := errs.push s!"H7: the fixture {m} is in the main environment (imported by a module not loaded separately)"
+  let expected := l.exps
+  -- 6 (gathered here, J6): the owner scan of each environment, as a union; so are the bypasses.
   let mut owners : Array (Name × Name × String × Bool) := l.owners
-  -- 3. Separate modules contribute nothing.
-  for (m, _) in separateModules do
-    let l ← loadInChild [m]
-    for o in l.owners do unless owners.contains o do owners := owners.push o
-    let own := l.gens.filter (·.2 == m)
-    unless own.isEmpty do
-      errs := errs.push s!"H6: {m} is loaded separately but contributes {own.size} generated names (first: {own[0]!.1})"
-  -- 4. The jobs.
-  let mut visited : NameSet := {}
+  let mut bypasses : Array (Name × Name) := l.bypasses
+  -- 3. Separate modules contribute nothing, of any kind.
+  unless testConfig do
+    for (m, _) in separateModules do
+      let l ← loadInChild [m]
+      for o in l.owners do unless owners.contains o do owners := owners.push o
+      for b in l.bypasses do unless bypasses.contains b do bypasses := bypasses.push b
+      let own := l.exps.filter (·.2.2 == m)
+      unless own.isEmpty do
+        errs := errs.push s!"H6: {m} is loaded separately but records {own.size} names to audit (first: {own[0]!.1.name} {own[0]!.2.1})"
+  -- 4. The jobs: what each reports having checked, in its own module (Q2).
+  let mut checked : Array (AuditKind × Name) := #[]
+  let mut gateJobBypasses : NameSet := {}
   for j in jobs do
     let l ← loadInChild [j]
     for m in l.modules do
-      if fixtures.contains m then errs := errs.push s!"C6: the audit job {j} imports the fixture {m}"
-    let own := l.gens.filter (·.2 == j)
-    unless own.isEmpty do errs := errs.push s!"H6: the audit job {j} itself contributes {own.size} generated names"
-    visited := l.gens.foldl (fun s (n, _) => s.insert n) visited
+      if fixtures.contains m && !allowed.contains m then
+        errs := errs.push s!"C6: the audit job {j} imports the fixture {m}"
+    let own := l.exps.filter (·.2.2 == j)
+    unless own.isEmpty do errs := errs.push s!"H6: the audit job {j} itself records {own.size} names to audit"
+    let mine := l.chks.filter (·.2.2 == j)
+    checked := checked ++ mine.map fun (k, n, _) => (k, n)
+    -- The bypasses the gate audit run in the job's own module reported when it ran, which its pin
+    -- accepted; not the job's final environment, where a bypass declared after the audit would hide.
+    gateJobBypasses := (l.chkBypasses.filter (·.2 == j)).foldl (fun s (b, _) => s.insert b) gateJobBypasses
+  -- 5. The count gate's bypasses: every one in the main environment (and in each module loaded on its
+  --    own) was reported by a run of the gate audit in a job's own module, whose pin lists it (E6.1).
+  -- A fixture's bypass is expected to fail (`Cleap.Tests.E6GateJobLate`); fixtures are kept out of
+  -- the main environment (H7), but a module loaded separately may import one (`CleapTests`).
+  bypasses := bypasses.filter fun (_, m) => !fixtures.contains m || allowed.contains m
+  for (b, _) in bypasses do
+    unless gateJobBypasses.contains b do
+      errs := errs.push s!"E6: `{b}` uses the count gate without `count_gate` and no job's `#count_gate_audit` reported it when it ran"
   -- 6. The owner scan's union.
   -- A fixture's instance is expected to fail (C4's fixture); fixtures are kept out of the main
   -- environment (H7) but a module loaded separately may import one (`CleapTests`).
   for (i, m, sc, fl) in owners do
     if fl && !fixtures.contains m then errs := errs.push s!"J4: `{i}`, a {sc} instance on an owned lift, is exported from `{m}`, outside its owner's modules"
-  -- 5. By name.
-  let gaps := coverageGaps expected.toList visited
+  -- 7. Expected against checked, by pair, both ways (Q1).
+  let gaps := coverageDiff (expected.toList.map fun (k, n, m) => (k.name, n, m))
+    (checked.toList.map fun (k, n) => (k.name, n))
+  IO.println s!"coverage: {countsLine expected checked}"
   for e in errs.toList ++ gaps do IO.eprintln s!"coverage: {e}"
   if errs.isEmpty && gaps.isEmpty then
-    IO.println s!"coverage: {expected.size} generated names in {main.length} modules (and {separateModules.length} \
-      loaded separately, contributing none), all visited by the audit jobs {jobs}; owner scan: {owners.size} instances on owned lifts, none outside its owner"
+    IO.println s!"coverage: {expected.size} pairs to audit in {main.length} modules (and {if testConfig then 0 else separateModules.length} \
+      loaded separately, recording none), each checked by the audit jobs {jobs}; {bypasses.size} count-gate bypasses, each pinned by a gate job; \
+      owner scan: {owners.size} instances on owned lifts, none outside its owner"
     return 0
-  IO.eprintln s!"coverage: {gaps.length} generated names visited by no audit job, {errs.size} other violations"
+  IO.eprintln s!"coverage: {gaps.length} differences between expected and checked pairs, {errs.size} other violations"
   return 1

@@ -325,6 +325,7 @@ def connectGoodness (t L : Name) (r : RefShape) (lifted : List (Name × Nat)) :
     if errors > errors0 then throwError "the goodness lemmas did not elaborate"
     recordGeneratedProofs (#[`SW.weaken, `instScopeShape, `toRef_sw, `ofRef_sw, `instKnownSW,
       `embed_sw, `instEmbedSW, `instHoleSW].map n ++ lemmas)
+    recordGeneratedTypes #[n `SW]  -- step E6.2: the inductive predicate itself
     return lemmas
   catch _ =>
     setEnv env0
@@ -485,6 +486,7 @@ def connectTyping (t L : Name) (r : RefShape) (lifted : List (Name × Nat)) :
     let errors := (← get).messages.toList.filter (·.severity == .error) |>.length
     if errors > errors0 then throwError "the typing lemmas did not elaborate"
     recordGeneratedProofs (extra ++ lemmas)
+    recordGeneratedTypes #[n `TY]  -- step E6.2: the inductive predicate itself
     return lemmas
   catch _ =>
     setEnv env0
@@ -619,6 +621,7 @@ def connectAlts (L : Name) (r : RefShape) (lifted : List (Name × Nat)) :
     if errors > errors0 then throwError "the alternatives-bound lemmas did not elaborate"
     recordGeneratedProofs (#[`AW.mono, `instAltShape, `instLawfulAlts, `instLawfulBProbe].map n ++
       lemmas)
+    recordGeneratedTypes #[n `AW]  -- step E6.2: the inductive predicate itself
     return lemmas
   catch _ =>
     setEnv env0
@@ -784,6 +787,7 @@ def connectLegal (t L : Name) (r : RefShape) (lifted : List (Name × Nat)) :
     if errors > errors0 then throwError "the legality lemmas did not elaborate"
     recordGeneratedProofs (#[`Legal.weaken, `instLegalShape, `toRef_legal, `ofRef_legal,
       `instLegalProbe, `instLegalHole].map n ++ lemmas)
+    recordGeneratedTypes #[n `Legal]  -- step E6.2: the inductive predicate itself
     return lemmas
   catch _ =>
     setEnv env0
@@ -1039,6 +1043,7 @@ def connectType (t : Name) (r : RefShape) (ctors : List (Name × Nat)) : Command
   modifyEnv fun env => keysLemmasExt.addEntry env (t, keysLemmas)
   recordGenerated (#[`toRef, `ofRef, `toVal, `ofVal, `refMaps, `instNormalize, `instSemantics,
     `instApproxOrder, `instUnify, `instKnown, `instEmbed, `instJointSem].map n)
+  recordGeneratedTypes #[n `Approx]  -- step E6.2: the native order, an inductive predicate
   recordGeneratedProofs (#[`ofRef_toRef, `toRef_ofRef, `ofVal_toVal, `toVal_ofVal, `refIso,
     `valIso, `instAgrees, `instCompletes, `instLawfulProbe, `narrow_eq, `toRef_narrow,
     `instMonoTarget, `embed_toRef, `instApproxRefl, `instKnownMono, `instMonoSem, `refHom,

@@ -45,12 +45,14 @@ jobs:
           lint: false
 
       # CI1: every module in one category of the inventory; imports follow its table (doc/TASK-E4.md
-      #      E4.2). It builds only the two inventory modules, so it can also run without the build.
+      #      E4.2); only the audit's modules write what the audit checked (doc/TASK-E6.md E6.1). It
+      #      builds only the two inventory modules, so it can also run without the build.
       - name: Check the module inventory and its import rules
         run: lake exe inventory
 
-      # CI2: every generated name of every production module is visited by the audit's job
-      #      (doc/TASK-E4.md E4.3, H6), by name.
+      # CI2: every pair of audit kind and declaration name recorded by a production module is
+      #      reported checked by an audit job's own module, and nothing else is (doc/TASK-E4.md H6;
+      #      doc/TASK-E6.md Q1, Q2); count-gate bypasses lie in a gate job's environment.
       - name: Check the audit's coverage
         run: lake exe coverage
 
