@@ -97,6 +97,8 @@ migrated=(
   # Step G1 (doc/TASK-G1.md): the observation graph, its query, the mutant and the scratch test.
   'KicsLean/Graph.lean' 'Cleap/Bridge/Graph.lean' 'Cleap/Bridge/GraphGen.lean'
   'Cleap/Bridge/G1Query.lean' 'Cleap/Bridge/G1Mutant.lean' 'Cleap/Bridge/G1Scratch.lean'
+  # Step G2 (doc/TASK-G2.md): the user's theorem, named public binders, cuts as events.
+  'Cleap/Bridge/G2Query.lean'
 )
 
 pattern='(\bopen\s+Classical\b|(^|[^.[:alnum:]_])classical\b|\bClassical\.(byCases|em|choice)\b)'

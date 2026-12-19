@@ -2043,6 +2043,23 @@ Complete (B8.0 to B8.4); `doc/reports/REPORT-B8.md`. No claim statement changed;
 | Coverage's record says what it gives: a witnessed label and a representing valuation, not a displayed model | D41 (C7) | `Capability.lean` (record and summary); the command's coverage line |
 | The route's emissions recorded (E5's registration check) | D29, D32 (B8.4) | `#registration_check` in `B8Client.lean` |
 
+## 106. Step G2 (TASK-G2.md): the public claim as the one the user reads
+
+Complete (G2.1 to G2.5); `doc/reports/REPORT-G2.md`. No statement of `KicsLean/Negation.lean`, `KicsLean/NegProjection.lean` or G1's part of `KicsLean/Graph.lean` changed. The pairing of a query with a graph runs once, at the public environment, on the open term of the named public binder; the closed halves follow by the `let` rule.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| G2.1 (A2, B1): the user's theorem over the input numeral and the observed value, both directions, `LateRep` kept | D43, D41 | `numGraph`, `soundAt_of_graphSound`, `coversAt_of_graphCovers`, `canonAt` (`Cleap/Bridge/Graph.lean`); generated `q.soundAt`, `q.coversAt`; `succFree_two_three`, `succFree_only_succ` (`Cleap/Bridge/G2Query.lean`) |
+| A3, T1: IDs past the root's arity are not part of the question | D43 | `srcGraph_root`; `t1_same_answers` |
+| G2.2 (A4, B2): the public binder named; the open term checked by the kernel; reordering and renaming private unknowns change no graph | D43, L15 | `OpenAt`, `OpenAt.derives_iff`, `swapRen`, `derives_swap_iff`, `open_public_swap_iff`, `srcGraph_congr`; `#logic_graph q public x`, `q.opened`; T2 `t2_same_graph`, `succFreeRn.body = succFree.body`, `t2_other_binder_differs` |
+| A5, T3: an unread public binder is an unconstrained input | D43 | `constQ.*`, `t3_constant`, `t3_covers` |
+| G2.3 (A6, T4): graph, soundness and coverage as three requests; coverage alone needs the schedule's facts | D41, L13 | `#logic_graph`, `#logic_graph_sound`, `#logic_graph_covers` (`Cleap/Bridge/GraphGen.lean`); T4 refusal pinned; refusals in `G1Query.lean`; fixtures in `Cleap/Bridge/E5Registration.lean` |
+| G2.4 (A7, A9, B3): the closed halves from the open ones; the realisation premise named and discharged for numbers | D41, D34 | `snd_of_open`, `cmpF_of_open`, `Realizes`, `realizes_nat`, `closed_iff_obs_open`, `sourceSound_of_graphSound_open`, `covered_of_graphCovers_open` |
+| A8: which derivation, by dependencies | D41 | `directDeps` checks of `dblFree.snd`, `.cmpF`, `.sound`, `.covered`; recorded origins (`G2Query.lean` §B3) |
+| A10: what positive coverage drops | D43 | doc comment of `posCovers_of_graphCovers` |
+| G2.5 (A11, B4): a cut is an event beside the results; a cut round establishes no absence | D36, D43 | `CutCause`, `CutEvent`, `RoundReport`, `RoundReport.noNeg` (`KicsLean/Graph.lean`); `roundCuts`, `roundReport`, `fuel_mem_roundCuts`, `budget_mem_roundCuts`, `not_exhaustive_of_cut`, `roundReport_witness`; T5 `t5`, T6 `t6`, T7 `t7_fuel`, `t7_budget` |
+| Criterion 3: the new generated names audited | L13 | `Cleap.Bridge.AuditAll` imports `G2Query`; global pin re-pinned; `lake exe coverage` |
+
 ## 108. Step S12 (TASK-S12.md): one decision in the pruned visit
 
 Complete (S12.1 to S12.4); `doc/reports/REPORT-S12.md`. No statement, pin or audit entry changed; the reference definition is gone. The counters take their children from the visit's own decision, so F4 lists no path as still computing twice.

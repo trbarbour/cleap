@@ -1102,32 +1102,68 @@ info: registration: command `Cleap.Meta.PairGen.elabLogicDeriveClaims`: recorded
 #registration_check command Cleap.Meta.PairGen.elabLogicDeriveClaims in
 #logic_derive_claims e5q
 
+/-- The query of the graph requests' fixtures (step G2): no closed pairing, so the closed halves
+are derived from the open ones and recorded by the graph requests. -/
+@[logic] def e5g : N := let x : N := free; N.succ x
+
 /--
-info: #logic_graph Cleap.Bridge.E5Registration.e5q at Cleap.Bridge.defaultSchedule: public root [0]
-Cleap.Bridge.E5Registration.e5q.sndAt: 2 rule applications: Cleap.Bridge.PairSound.Snd.succ ×1, Cleap.Bridge.PairSound.Snd.var ×1
-Cleap.Bridge.E5Registration.e5q.cmpAt: 3 rule applications: Cleap.Bridge.PairRecGen.CmpF.succ ×1, Cleap.Bridge.PairCompleteF.Cmp.toF ×1, Cleap.Bridge.PairComplete.Cmp.var ×1
-added: [Cleap.Bridge.E5Registration.e5q.body,
- Cleap.Bridge.E5Registration.e5q.pub,
- Cleap.Bridge.E5Registration.e5q.graph,
- Cleap.Bridge.E5Registration.e5q.sndAt,
- Cleap.Bridge.E5Registration.e5q.cmpAt,
- Cleap.Bridge.E5Registration.e5q.pubTyped,
- Cleap.Bridge.E5Registration.e5q.graphSound,
- Cleap.Bridge.E5Registration.e5q.graphCovers]
+info: #logic_graph Cleap.Bridge.E5Registration.e5g public x: leading unknown 0, public root [0]
+added: [Cleap.Bridge.E5Registration.e5g.body,
+ Cleap.Bridge.E5Registration.e5g.opened,
+ Cleap.Bridge.E5Registration.e5g.pub,
+ Cleap.Bridge.E5Registration.e5g.graph,
+ Cleap.Bridge.E5Registration.e5g.pubTyped]
 ---
-info: registration: command `Cleap.Bridge.GraphGen.elabLogicGraph`: recorded 8, types 0, source 0, auxiliaries 0, known 0, remainder 0
-  recorded Cleap.Bridge.E5Registration.e5q.body (Cleap.Meta.generatedExt)
-  recorded Cleap.Bridge.E5Registration.e5q.cmpAt (Cleap.Meta.generatedProofExt)
-  recorded Cleap.Bridge.E5Registration.e5q.graph (Cleap.Meta.generatedExt)
-  recorded Cleap.Bridge.E5Registration.e5q.graphCovers (Cleap.Meta.generatedProofExt)
-  recorded Cleap.Bridge.E5Registration.e5q.graphSound (Cleap.Meta.generatedProofExt)
-  recorded Cleap.Bridge.E5Registration.e5q.pub (Cleap.Meta.generatedExt)
-  recorded Cleap.Bridge.E5Registration.e5q.pubTyped (Cleap.Meta.generatedProofExt)
-  recorded Cleap.Bridge.E5Registration.e5q.sndAt (Cleap.Meta.generatedProofExt)
+info: registration: command `Cleap.Bridge.GraphGen.elabLogicGraph`: recorded 7, types 0, source 0, auxiliaries 0, known 0, remainder 0
+  recorded Cleap.Bridge.E5Registration.e5g.T (Cleap.Meta.generatedExt)
+  recorded Cleap.Bridge.E5Registration.e5g.body (Cleap.Meta.generatedExt)
+  recorded Cleap.Bridge.E5Registration.e5g.graph (Cleap.Meta.generatedExt)
+  recorded Cleap.Bridge.E5Registration.e5g.opened (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.E5Registration.e5g.pub (Cleap.Meta.generatedExt)
+  recorded Cleap.Bridge.E5Registration.e5g.pubTyped (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.E5Registration.e5g.toRef_eq (Cleap.Meta.generatedProofExt)
 -/
 #guard_msgs in
 #registration_check command Cleap.Bridge.GraphGen.elabLogicGraph in
-#logic_graph e5q
+#logic_graph e5g public x
+
+/--
+info: #logic_graph_sound Cleap.Bridge.E5Registration.e5g: public root [0]
+Cleap.Bridge.E5Registration.e5g.sndAt: 2 rule applications: Cleap.Bridge.PairSound.Snd.succ ×1, Cleap.Bridge.PairSound.Snd.var ×1
+Cleap.Bridge.E5Registration.e5g.snd: derived from Cleap.Bridge.E5Registration.e5g.sndAt by the `let` rule (snd_of_open)
+added: [Cleap.Bridge.E5Registration.e5g.sndAt,
+ Cleap.Bridge.E5Registration.e5g.graphSound,
+ Cleap.Bridge.E5Registration.e5g.soundAt,
+ Cleap.Bridge.E5Registration.e5g.snd]
+---
+info: registration: command `Cleap.Bridge.GraphGen.elabLogicGraphSound`: recorded 4, types 0, source 0, auxiliaries 0, known 0, remainder 0
+  recorded Cleap.Bridge.E5Registration.e5g.graphSound (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.E5Registration.e5g.snd (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.E5Registration.e5g.sndAt (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.E5Registration.e5g.soundAt (Cleap.Meta.generatedProofExt)
+-/
+#guard_msgs in
+#registration_check command Cleap.Bridge.GraphGen.elabLogicGraphSound in
+#logic_graph_sound e5g
+
+/--
+info: #logic_graph_covers Cleap.Bridge.E5Registration.e5g at Cleap.Bridge.defaultSchedule: public root [0]
+Cleap.Bridge.E5Registration.e5g.cmpAt: 3 rule applications: Cleap.Bridge.PairRecGen.CmpF.succ ×1, Cleap.Bridge.PairCompleteF.Cmp.toF ×1, Cleap.Bridge.PairComplete.Cmp.var ×1
+Cleap.Bridge.E5Registration.e5g.cmpF: derived from Cleap.Bridge.E5Registration.e5g.cmpAt by the `let` rule (cmpF_of_open, realisation premise realizes_nat)
+added: [Cleap.Bridge.E5Registration.e5g.cmpAt,
+ Cleap.Bridge.E5Registration.e5g.cmpF,
+ Cleap.Bridge.E5Registration.e5g.graphCovers,
+ Cleap.Bridge.E5Registration.e5g.coversAt]
+---
+info: registration: command `Cleap.Bridge.GraphGen.elabLogicGraphCovers`: recorded 4, types 0, source 0, auxiliaries 0, known 0, remainder 0
+  recorded Cleap.Bridge.E5Registration.e5g.cmpAt (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.E5Registration.e5g.cmpF (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.E5Registration.e5g.coversAt (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.E5Registration.e5g.graphCovers (Cleap.Meta.generatedProofExt)
+-/
+#guard_msgs in
+#registration_check command Cleap.Bridge.GraphGen.elabLogicGraphCovers in
+#logic_graph_covers e5g
 
 /-! ## Registration of hand theorems: the attributes -/
 
@@ -1388,7 +1424,7 @@ open Audit.Registration in
 #guard missingChecks #[(.command, `a)] #[(.command, `a)] [`k] [`k] == []
 
 /--
-info: 37 entry points:
+info: 39 entry points:
   attribute logic_capability
   attribute logic_evidence
   attribute logic_narrowing
@@ -1419,6 +1455,8 @@ info: 37 entry points:
   command Cleap.Meta.elabLogicTier
   command Cleap.Meta.elabLogicTyping
   command Cleap.Bridge.GraphGen.elabLogicGraph
+  command Cleap.Bridge.GraphGen.elabLogicGraphCovers
+  command Cleap.Bridge.GraphGen.elabLogicGraphSound
   command Cleap.Meta.PairGen.«_aux_Cleap_Meta_PairTarget___elabRules_Cleap_Meta_PairGen_command#logic_rec_supply__1»
   command Cleap.Meta.PairGen.«_aux_Cleap_Meta_PairTarget___elabRules_Cleap_Meta_PairGen_command#logic_target__1»
   command Cleap.Meta.PairGen.elabLogicDeriveClaims
@@ -1431,7 +1469,7 @@ info: 37 entry points:
 #registration_entry_points
 
 /--
-info: registration: all 37 entry points of the generator have a passing registration fixture; 0 known unrecorded declarations, all met
+info: registration: all 39 entry points of the generator have a passing registration fixture; 0 known unrecorded declarations, all met
 -/
 #guard_msgs in
 #registration_complete
