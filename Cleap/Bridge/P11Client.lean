@@ -14,8 +14,9 @@ full, and certification is the same one application of `Certified.of_good_typed`
 
 What the client cannot have without writing it by hand is the joint source theorem, from which
 soundness and coverage follow by one application each (`SourceSound.of_sourceLevelA`,
-`Covered.of_sourceLevelA`): `#logic_pair_source` refuses the query (pinned in
-`Cleap.Bridge.P11Surface`), so `Cleap.Bridge.P11Query.qa_sourceA` is by hand (a gap, P11.6).
+`Covered.of_sourceLevelA`): `#logic_pair_source` refused the query until step V11 (pinned in
+`Cleap.Bridge.P11Surface`), so `Cleap.Bridge.P11Query.qa_sourceA` was by hand (a gap, P11.6, closed
+by step V11: the fresh client `Cleap.Bridge.B8Client` emits it).
 -/
 
 namespace Cleap.Bridge.P11Client

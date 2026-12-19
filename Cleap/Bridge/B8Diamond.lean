@@ -8,7 +8,7 @@ The statement a joint source theorem must have is rebuilt at each use, from the 
 reading (fixed by the declaring module) and from the encoding and joint semantics that instance
 resolution selects **here**. A module may change the last two: here a local instance of
 `Faithful (N × N) _` (lawful, equal to the registered one as a function, written behind an
-irreducible definition) takes priority over the one `qa_sourceA` was registered with. The registration
+irreducible definition) takes priority over the one `qa.sourceA` was registered with (generated since step V11). The registration
 in `Cleap.Bridge.B8Client` is then not this module's statement, and the command refuses, naming the
 encoding, before adding anything. Registration alone, checked in another module, would not see it.
 -/
@@ -39,7 +39,7 @@ def faithfulW : Faithful (N × N) (.pair .nat .nat) where
 attribute [local instance 2000] faithfulW
 
 /--
-error: #logic_derive_claims: the registered joint source theorem `Cleap.Bridge.P11Query.qa_sourceA` of `Cleap.Bridge.P11Query.qa` does not have the statement the query fixes
+error: #logic_derive_claims: the registered joint source theorem `Cleap.Bridge.P11Query.qa.sourceA` of `Cleap.Bridge.P11Query.qa` does not have the statement the query fixes
   SourceLevelA qa.ctx
     (Source.Tm.free.let_
       (((Source.Tm.var Source.Var.here).fst.let_
