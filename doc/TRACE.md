@@ -1825,3 +1825,49 @@ Complete (S10.1 to S10.4; Z5 in the fallback form of I7); `doc/reports/REPORT-S1
 | S10.3: a projection as an operand of `atom!`; the walk closes it by evaluation | Q27, L19 | `OpsLegal.proj`, `TermsLegal`, `linOps_lg`; `legalLemmaIdents` (`Cleap/Meta/Legal.lean`) |
 | S10.3: S9's terms legal by the walk (Z6); the Z5 term through the lift by hand (I7) | Q27, L17 | `S10Tests.z6_legal`, `tN_legal`, `tAl_legal`, `tAr_legal`, `z6_*` derivations, `z5`, `z5_legal`, `z5_derivation`; surface refusals pinned in `Cleap/Bridge/S10Surface.lean` |
 | S10.4: visits and openings apart (X7, I6); one prepared value per post, by agreement (X8) | D36, L10 | `S10Tests.i6`, `i6_search`, `x8` (REPORT-S10 F4: the search evaluates it twice) |
+
+## 92. Step NEG2 (TASK-NEG2.md): signed answers, the projection theorem first; the splitting lemma
+
+Complete (NEG2.1 to NEG2.6); `doc/reports/REPORT-NEG2.md`. No search, solver, attribute, command or syntax; every theorem of both definitions modules depends on no axiom.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| NEG2.1: evidence over a predicate on valuations; `Evidence Γ` the public form; restriction transports soundness, exactness, both completeness halves and stability along inclusion; the witness claim checks an inhabited domain | D43, D39 (Y1, Y3; H1, C2, C5) | `KicsLean/Negation.lean` (`EvidenceOn`, `Evidence`, `restrict`, `Sound/Exact/PosComplete/NegComplete/Stable.restrict`, `assume`, `HasValuation`, `Witnessed`, `not_witnessed_of_empty`, `sound_of_empty`); `c2_empty`, `c2_inhabited`, the C5 section (`Cleap/Tests/NegProjection.lean`) |
+| NEG2.2: negative completeness of a conjunction is the splitting law; the weak excluded middle as a second route; both directions of the reverse polarity | D43, L4, L22 (Y4, Y5; H2, H3) | `negComplete_and_iff`, `NegComplete.and_iff`, `split_of_wem`, `wem_of_decision`, `NegComplete.and_of_wem`, `stable_of_negComplete_not`, `negComplete_not_of_stable`, `negComplete_not_iff_stable`; `h3_split`, `h3_decision_is_em`, `h2_iff_instance`, `h2_reverse` |
+| NEG2.3: public roots with whole subtrees; agreement; invariant source meaning; gluing admissible valuations; the answer relation, one joint model per answer | D41, D43, D39 (Y6, Y7) | `KicsLean/NegProjection.lean` (`Interface`, `Agree`, `Invariant`, `glue`, `glue_admissible`, `Answer`, `Rel1`, `Rel`, `Public`, `rel_invariant`) |
+| NEG2.4: the projection theorem, as disjointness and as evidence over public valuations; its converse; the hidden bit; `x = 3` with `x` public | D43, L15, L17 (Y8; H4–H6) | `relSound_of_sound`, `projection`, `project`, `project_sound`, `projection_converse`, `projection_iff`; `h5_disjoint_full`, `h5_sound_public`, `h5_both`, `h5_no_invariant`; `h6_pos`, `h6_neg`, `h6_disjoint`, `h6_exhaustive` |
+| NEG2.5: three binders: a private witness, a source existential, a shared local | D24, D43 (Y9; H7, H8) | `Rel1`, `private_witness`; `EvidenceOn.ex`, `all`, `not_ex`, `ex_neg_iff`, `Sound.ex`, `NegComplete.ex`, `h8_neg_iff`, `h8_one_instance`; `Answer.conj`, `rel1_conj`, `h7_shared`, `h7_apart`, `h7_no_converse` |
+| NEG2.6: coverage of independently specified evidence, with domain and rules as parameters; vacuity of a self-defined specification; growth of rules | D41, D43, L22 (Y2, Y10, Y11; H9, H10) | `Covers`, `covers_self`, `project_covers_self`, `Covers.mono`, `AnswersSound.restrict`; `h9_vacuous`, `h9_independent`, `h10` |
+| C1, C3, C4: axioms pinned; a registry keyed by program loses a premise, keyed by source keeps it; no statement about fuel, search, probes or solvers | D43, L13 (Y5) | `axiomReport`, `Registry.c3`, `vocabularyReport` (`Cleap/Tests/NegProjection.lean`); both new modules listed in `scripts/check-classical.sh`, the inventory and the roots |
+
+## 93. Step V9 (TASK-V9.md): the source rule for a pair result, generated; a guard as a third reader
+
+Complete (V9.1 to V9.5); `doc/reports/REPORT-V9.md`. New modules, plus one owner instance (Fable's ruling, REPORT-V9 F3); no statement of step P9 changed; `PairGen.lean` and `PairTarget.lean` untouched. The guard is a reader of the realisation, merged jointly with both fields; the emitter applies `env_rule` or the guard rule once, from a closed per-field rule set, and registers the result as `source`.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| V9.1 (L1, W2, W3): the environment rule with a guard reader; one final valuation for three readers; `env_rule` as the case of a guard that always succeeds | D34, D41, L15, L17 | `SourceLevel.env_guard_rule`, `MergeExt3`, `merge3_same`, `MergeExt3.of_reads`, `ReadsG`, `readsG_bind`, `MonoG`, `env_rule_of_guard` (`Cleap/Bridge/PairEnvGuard.lean`) |
+| V9.1 (L2): `x =:= 0 &> (x, y)` observes the pairs `(0, j)` | D34, Q24 | `guardQ_root`, `guardQ_source`, `guardQ_answers` (`Cleap/Bridge/PairEnvGuardTests.lean`) |
+| V9.2 (L3 to L5): three readers pairwise feasible, jointly not, and the joint premise refuses; an independent guard witness; a reversed table gives the anti-diagonal | D34, D41 | `three_readers`, `l3_pairwise`, `l3_none`, `l3_no_merge`, `l4_independent`, `l4_guard_rule_refused`, `l5_antidiagonal`, `l5_refused` |
+| V9.3 (W4, W6, W7): per-field rules for every OK valuation (`var`, `pair`, `const`, `priv`, `guard`), scalars whose holes realise every value, the realisation of `free`/`failed` bindings | D34, L16 | `HoleScalar`, `Real`, `FS`, `FC`, `FCA`, `Const`, `GS`, `GC`, `hbs_of`, `hbc_of` (`Cleap/Bridge/PairEnvKit.lean`) |
+| V9.3 to V9.5 (L6, L7, W9): `#logic_pair_source q`, one application of the rule, registered as `source`; the shape checked by name | L16, L22 | `Cleap/Meta/PairEnvEmit.lean`; `l6_same`, `shareQ_answers`, `l7_same` (`Cleap/Bridge/PairEnvGenTests.lean`) |
+| M1 to M5: refusals naming the shape; the extension per field reported; a failing unused binding; records and axioms; registration on the typed route | L13, L16, L22 | pinned outputs in `Cleap/Bridge/PairEnvGenTests.lean` |
+| Owner capability (D42): `TypedShape` for `Prod.L`, so a guarded or chosen pair types | D42, Q24 | `Cleap.Std.ProdInst.instTypedShape`; `#logic_typing choiceQ` |
+| M6: the new generated names audited | L13 | `Cleap.Bridge.AuditAll` imports both test modules; global pin re-pinned; `lake exe coverage` |
+
+## 94. Step V10 (TASK-V10.md): an allocating recursion: the lift's equation with its model, regions, reachable support
+
+V10.1 to V10.5 complete; `doc/reports/REPORT-V10.md`. No existing rule's statement changed; the lift allocates as before and `#logic_pairing` still refuses an allocating recursion. One recorded move: `recGS`/`recLS`, `Fresh`, `suffix_disjoint`, `deep` moved unchanged from the example `AllocRec` to the bridge module `Cleap/Bridge/RecSupply.lean`, so library modules can name them (REPORT-V10 F7).
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| V10.1: the generated lift of a recursion with a supply equals `recLS` at its step, by a generated proof | Q25, L16 (H1) | `IsRecGS`, `IsRecLS` (`Cleap/Bridge/PairRecRules.lean`); `IsRecLS.toRef` (`Cleap/Bridge/RecLSLift.lean`); `recToRefS`, `#logic_rec_supply` (`Cleap/Meta/PairTarget.lean`); L1 `addC.toRef_recS`, `addTwo.toRef_recS`, `addC_is_model`, `addTwo_is_model` (`Cleap/Bridge/V10Tests.lean`) |
+| V10.1: V8's pairing at the actual lift, no model in the statement | Q25, D34, L15 (H1) | L2 `allocHaz_toRef`, `allocHaz_source`, `allocHaz_paired_actual` |
+| V10.2: regions by suffix typed by a context fixed across fuels | Q25, L8 (H2, H3) | `Regions.Entry`, `regionCtx`, `regionCtx_covers`, `typed_every_fuel` (`Cleap/Bridge/Regions.lean`); L3 `allocT_region_typed`, `listCtx_misses`, `allocCtx_le_regionCtx` |
+| V10.2: the overlap check, nested suffixes, delegation apart from a clash | D34, Q25 (H2, H4) | L4 `meet_iff`, `firstClash`, `firstClash_none`, `firstClash_some`, `firstClash_two_owners`, `check`, `layout_ok`; `delegated_ok`, `clashing_named`, `equal_suffix_refused`, `check_dup_owner`; M2 `m2_regions_ok`, M3 `m3_one_region` |
+| V10.3: support over reachable alternatives beside `Supp` | L8, D34 (H5, H6) | L5 `SuppR`, `Supp.toR`, `TailFail`, `SuppR.toSupp`, `supp_iff_suppR` (`Cleap/Bridge/ReachSupp.lean`) |
+| V10.3: each consumer selects in range | D38, Q25 (H6) | L6 `choose_lt`, `pval_agreeR`, `csel_agreeR`; `sel_moveR`, `SuppR.csel`; `pval_recLS_choice`, `SuppR.recLS_choice` |
+| V10.4: a read set by term, fuel and supply; none under `Supp` | D34, Q25 (H7) | L7 `wT`, `wT_reg`, `suppR_wT`, `tailT_read_set` (`Cleap/Bridge/ReadSetTerm.lean`); L8 `tailT_no_read_set`, `tailT_no_W`; M4 `m4_tail` |
+| V10.5: tests apart | Q25, L15 (H8) | M1 `m1_swap_fails`, `m1_swap_private_pairs`; M2 `m2_four_histories`; M3 `m3_shared`; M5 the pinned refusal of `twoHaz`; M6 the pinned refusals of `addZ` (H8) and `addD`, `m6_private_scrutinee`, `m6_hPR_refused` |
+| No cost claim | L10 (H9) | None made |
+| Axioms | L13 | M7 pins in `V10Tests.lean`: at most `[propext, Quot.sound]`; the audit re-pinned |

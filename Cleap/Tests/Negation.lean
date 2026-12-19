@@ -21,7 +21,7 @@ doc/TASK-NEG1.md: L8–L11 (NEG1.4, NEG1.5) and tests C1–C4, over the definiti
 
 namespace Cleap.Tests.Negation
 
-open KicsLean KicsLean.Evidence
+open KicsLean KicsLean.EvidenceOn
 
 /-! ## An admissible valuation for the examples -/
 
@@ -166,14 +166,14 @@ theorem not_even3 : ¬ Even 3 := fun | .add2 h => nomatch h
 negative evidence for the conjunction exists: two goals with no evidence at all, refuted by
 their sources. -/
 theorem split_needs_completeness :
-    (False ∨ ¬ False) ∧ ¬ (empty Γ0).NegComplete (fun _ => False) ∧
-      ¬ ((empty Γ0).and (empty Γ0)).neg σ0 ∧ ¬ (False ∧ False) :=
+    (False ∨ ¬ False) ∧ ¬ (empty (Admissible Γ0)).NegComplete (fun _ => False) ∧
+      ¬ ((empty (Admissible Γ0)).and (empty (Admissible Γ0))).neg σ0 ∧ ¬ (False ∧ False) :=
   ⟨.inr id, fun h => h σ0 σ0_admissible id, fun h => h.elim id id, fun h => h.1⟩
 
 /-- W10: a certified joint refutation of that conjunction exists; it isn't negative evidence. -/
 theorem refutation_not_neg :
-    JointRefutation Γ0 (fun _ => False) (fun _ => False) ∧
-      ¬ ((empty Γ0).and (empty Γ0)).neg σ0 :=
+    JointRefutation (Admissible Γ0) (fun _ => False) (fun _ => False) ∧
+      ¬ ((empty (Admissible Γ0)).and (empty (Admissible Γ0))).neg σ0 :=
   ⟨fun _ _ h => h.1, fun h => h.elim id id⟩
 
 /-- L6: with the decision and both completeness halves, the split gives negative evidence. -/
@@ -182,10 +182,10 @@ theorem split_even :
   neg_and_of_refuted σ0_admissible (.inr not_even3) (evenEv_negComplete _)
     (evenEv_negComplete _) (fun h => not_even3 h.1)
 
-/-- L5: the negative completeness of `~(ofPos Γ0 G)` against `¬ G`, for every constant `G`,
+/-- L5: the negative completeness of `~(ofPos (Admissible Γ0) G)` against `¬ G`, for every constant `G`,
 is double-negation elimination for every proposition. -/
 theorem ofPos_negComplete_all_iff :
-    (∀ p : Prop, (~(ofPos Γ0 fun _ => p)).NegComplete (fun _ => ¬ p)) ↔ ∀ p : Prop, ¬¬ p → p :=
+    (∀ p : Prop, (~(ofPos (Admissible Γ0) fun _ => p)).NegComplete (fun _ => ¬ p)) ↔ ∀ p : Prop, ¬¬ p → p :=
   ⟨fun h p => h p σ0 σ0_admissible, fun h p _ _ => h p⟩
 
 /-- L7 (W6) at Fred: in the world where only Tweety is a bird, the rejected reading gives
@@ -216,8 +216,8 @@ theorem fred_em_contra :
 whose only rule was tried and doesn't apply), each sound for a source that holds and for one that
 fails. Emptiness of both polarities is a gap; it refutes nothing. -/
 theorem empty_is_gap :
-    (∀ σ, (empty Γ0).Undet σ) ∧ (empty Γ0).Sound (fun _ => True) ∧
-      (empty Γ0).Sound (fun _ => False) ∧
+    (∀ σ, (empty (Admissible Γ0)).Undet σ) ∧ (empty (Admissible Γ0)).Sound (fun _ => True) ∧
+      (empty (Admissible Γ0)).Sound (fun _ => False) ∧
     (∀ σ, (bird .fred).Undet σ) ∧ (bird .fred).Sound (birdAll .fred) ∧
       (bird .fred).Sound (birdTweety .fred) ∧
     birdAll .fred σ0 ∧ ¬ birdTweety .fred σ0 :=
@@ -330,8 +330,8 @@ end Check
 open Check
 
 /--
-info: KicsLean.Negation: 73 declarations; axioms [propext]
-KicsLean.Evidence.mk.injEq: #[propext]
+info: KicsLean.Negation: 95 declarations; axioms [propext]
+KicsLean.EvidenceOn.mk.injEq: #[propext]
 -/
 #guard_msgs in #eval axiomReport `KicsLean.Negation
 

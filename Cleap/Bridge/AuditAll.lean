@@ -82,6 +82,9 @@ import Cleap.Bridge.SumChoice
 import Cleap.Bridge.SumToOpen
 import Cleap.Bridge.T6Joint
 import Cleap.Bridge.TypingSourceTests
+import Cleap.Bridge.PairEnvGenTests
+import Cleap.Bridge.PairEnvGuardTests
+import Cleap.Bridge.V10Tests
 import Cleap.Bridge.V2Regressions
 import Cleap.Bridge.V5Emission
 import Cleap.Bridge.V7Tests
@@ -118,10 +121,13 @@ generated code re-pins it, on a base that has every other such change (REPORT-E4
 -/
 
 /--
-info: audit: 1913 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 1912 none, 1 propext + Quot.sound; 6212 generated proofs, structural, executable, profiles: 2114 none, 4098 propext + Quot.sound
+info: audit: 1945 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 1944 none, 1 propext + Quot.sound; 6284 generated proofs, structural, executable, profiles: 2144 none, 4140 propext + Quot.sound
 -/
 #guard_msgs in
--- The budget (H8): one job, at most 5 minutes of CI time; the heartbeat limit is the walk's, not
--- a time limit, and is set for the whole set of generated names.
-set_option maxHeartbeats 20000000 in
+-- The budget (H8): one job, at most 5 minutes of CI time. The heartbeat limit enforces it
+-- deterministically: on 19 December the audit needed between 400000 and 600000 (47 s locally,
+-- after check 1's memo; 989 s in CI before it, under the old limit 20000000, which nothing
+-- noticed). 1500000 leaves room for growth and fails well before 5 minutes of CI; a PR that hits
+-- it should look for the cost (or split the job, E5.5), not raise the limit.
+set_option maxHeartbeats 1500000 in
 #audit_generated

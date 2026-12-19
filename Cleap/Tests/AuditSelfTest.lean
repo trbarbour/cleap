@@ -189,3 +189,18 @@ error: dependencies CleapAuditSelfTest.proofUse: Classical.choice is outside pro
 -/
 #guard_msgs in
 #audit_decls CleapAuditSelfTest.compUse CleapAuditSelfTest.proofUse
+
+/-! ## Check 1's shared memo equals the reference
+
+`auditDecl` reads each constant's used constants once per audit run (`structuralViolationsM`); the
+reference walk, `structuralViolations`, reads them again for every root. On the fixtures above,
+failing ones included (`wf` by well-founded recursion, `f3.L` through `badW` and `badW_spec`), both
+orders of one shared memo give the reference's violations. -/
+
+/-- info: audit check 1: the shared memo equals the reference on 11 roots in both orders -/
+#guard_msgs in
+#audit_struct_equal CleapAuditSelfTest.wf CleapAuditSelfTest.good CleapAuditSelfTest.okThm
+  CleapAuditSelfTest.badThm CleapAuditSelfTest.f2.L CleapAuditSelfTest.f2'.L CleapAuditSelfTest.f3.L
+  CleapAuditSelfTest.badW_spec CleapAuditSelfTest.f3'.L CleapAuditSelfTest.compUse
+  CleapAuditSelfTest.proofUse
+
