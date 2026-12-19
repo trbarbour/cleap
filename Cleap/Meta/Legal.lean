@@ -87,7 +87,8 @@ def legalLemmaIdents (env : Environment) : Array Ident := Id.run do
   for (_, ls) in (legalLemmasExt.getState env).toList do
     out := out ++ ls.map mkCIdent
   -- The product owner's rules (step P11.1): a pair of legal fields, a pair hole in scope.
-  for l in [`Prod.L.mk_lg, `Prod.L.hole_lg] do
+  -- A matched pair (step P12.4, N5): narrowing an unopened pair, with the scrutinee's type code.
+  for l in [`Prod.L.mk_lg, `Prod.L.hole_lg, `Prod.L.narrow_lg] do
     if env.contains l then out := out.push (mkCIdent l)
   return out
 
@@ -104,7 +105,9 @@ def legalWalk : ScopeWalk where
   scrut env S? ty Γ x := do
     let some S := S? | throwError "legality: no typing context"
     if isLegalPair env ty then
-      return ← mkAppOptM `Prod.L.LG #[none, none, none, none, none, none, S, Γ, x]
+      -- `LG`'s implicit arguments: four types, ten instances (step P12.5 added `Normalize`,
+      -- `Semantics`, `TermTyping` per field, for the hole's type code).
+      return ← mkAppOptM `Prod.L.LG ((Array.replicate 14 none) ++ #[some S, some Γ, some x])
     let some c := legalConnection? env ty
       | throwError "legality: scrutinee type `{ty}` has no legality lemmas (products are declined)"
     return mkApp3 (mkConst (c.toRef.getPrefix ++ `Legal)) S Γ x

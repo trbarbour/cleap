@@ -14,9 +14,10 @@ import KicsLean.SortedGeneric
 import KicsLean.SortedAnswers
 import KicsLean.AltBound
 import KicsLean.Legal
+import KicsLean.LegalHole
 import KicsLean.BoolUnifyMono
 import KicsLean.KeyShape
-import KicsLean.DemandScoped
+import KicsLean.Derive
 
 /-!
 # Cleap.Meta.Connect: generated types on the verified runtime (TASK-3i I1, decision J1)
@@ -679,7 +680,7 @@ def legalCommand (L R : Name) (ctors : List (Name × Nat)) : CommandElabM (TSynt
 the type its legality only (K11). -/
 def legalSuffixes : List Name :=
   [`Legal, `instLegalShape, `toRef_legal, `ofRef_legal, `toRef_lg, `ofRef_lg, `hole_lg,
-   `narrow_lg, `unify_lg, `instLegalProbe]
+   `narrow_lg, `unify_lg, `instLegalProbe, `instLegalHole]
 
 /-- The legality lemmas of a connected type (step S5.1, C2, Fable's design): its predicate,
 `LegalShape` instance, `toRef`/`ofRef` both ways, a hole, narrowing, one lemma per constructor in
@@ -731,6 +732,10 @@ def connectLegal (t L : Name) (r : RefShape) (lifted : List (Name × Nat)) :
         {Γ : KicsLean.Scope} {i : KicsLean.ID} (hi : KicsLean.InScope Γ i)
         (hc : KicsLean.typeCodeOf S i = some (KicsLean.TermTyping.typeCode $RT)) :
         KicsLean.LegalS S Γ (KicsLean.NonDet.hole i : $LT) := $(mkCIdent (n `Legal.hole)) hi hc))
+    -- The hole rule as a class (step P12.4, `KicsLean.LegalHole`), so the type can be a field of a
+    -- matched pair (`Prod.L.narrow_lg`).
+    elabCommand (← `(command| instance $(mkIdent (n `instLegalHole)):ident :
+        KicsLean.LegalHole $LT (β := $(mkCIdent t)) := ⟨fun hi hc => $(id `hole_lg) hi hc⟩))
     -- Narrowing: through the reference's, whose number form needs the hole's type code.
     if isNum then
       elabCommand (← `(command| theorem $(mkIdent (n `narrow_lg)):ident {β : Type}
@@ -781,7 +786,7 @@ def connectLegal (t L : Name) (r : RefShape) (lifted : List (Name × Nat)) :
     let errors := (← get).messages.toList.filter (·.severity == .error) |>.length
     if errors > errors0 then throwError "the legality lemmas did not elaborate"
     recordGeneratedProofs (#[`Legal.weaken, `instLegalShape, `toRef_legal, `ofRef_legal,
-      `instLegalProbe].map n ++ lemmas)
+      `instLegalProbe, `instLegalHole].map n ++ lemmas)
     recordGeneratedTypes #[n `Legal]  -- step E6.2: the inductive predicate itself
     return lemmas
   catch _ =>
@@ -795,7 +800,7 @@ initialize keysLemmasExt : MapExt (Array Name) ← registerMapExt `Cleap.Meta.ke
 
 /-- The suffixes of the key-consistency declarations `connectKeys` adds under `T.L`. -/
 def keysSuffixes : List Name :=
-  [`instKeyShape, `instDemandBound, `instDemandScoped, `toRef_keys, `ofRef_keys, `unify_keys,
+  [`instKeyShape, `instDemandBound, `toRef_keys, `ofRef_keys, `unify_keys,
    `hole_keys, `narrow_keys]
 
 /-- The key-consistency lemmas of a connected type (step S5.2, Fable's design): the `KeyShape`
@@ -851,11 +856,6 @@ def connectKeys (t L : Name) (r : RefShape) (lifted : List (Name × Nat)) :
     elabCommand (← `(command| instance $(mkIdent (n `instDemandBound)):ident :
         KicsLean.DemandBound $LT (β := $(mkCIdent t)) :=
       KicsLean.DemandBound.ofRef $(id `toRef) $(id `ofRef) (fun _ _ => rfl) id))
-    -- Its posts at every scope (step P10.1, `KicsLean.DemandScoped`), so that a lifted type can be
-    -- a field of a pair below a choice.
-    elabCommand (← `(command| instance $(mkIdent (n `instDemandScoped)):ident :
-        KicsLean.DemandBound.Scoped $LT (β := $(mkCIdent t)) :=
-      KicsLean.DemandBound.Scoped.ofRef $(id `toRef) $(id `ofRef) (fun _ _ => rfl) id id))
     let mut lemmas : Array Name := #[n `toRef_keys, n `ofRef_keys, n `unify_keys, n `hole_keys,
       n `narrow_keys]
     for (lc, k) in lifted do
@@ -880,7 +880,7 @@ def connectKeys (t L : Name) (r : RefShape) (lifted : List (Name × Nat)) :
       else throwError "key consistency: constructor `{lc}` has {k} arguments"
     let errors := (← get).messages.toList.filter (·.severity == .error) |>.length
     if errors > errors0 then throwError "the key-consistency lemmas did not elaborate"
-    recordGeneratedProofs (#[n `instKeyShape, n `instDemandBound, n `instDemandScoped] ++ lemmas)
+    recordGeneratedProofs (#[n `instKeyShape, n `instDemandBound] ++ lemmas)
     return lemmas
   catch _ =>
     setEnv env0

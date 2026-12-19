@@ -18,8 +18,7 @@ check, not the compiler, says whether each name exists.
 
 The product's rows follow Q6: branching, the demand bound, the generator's facts, projections,
 legality and joint meaning, after the rows every lift has (terms, lifting, meaning, typing, order,
-scope). Step P12 has not merged, so the demand bound is two rows, `demand bound` (`DemandBound`) and
-`demand bound, scoped` (`DemandBound.Scoped`); P12 folds the second into the first, and its row goes.
+scope). The demand bound is one row: step P12 folded `DemandBound.Scoped` into `DemandBound`.
 -/
 
 namespace Cleap.Std.Contract
@@ -95,12 +94,8 @@ def prod : LiftContract where
     { capability := "demand bound"
       classes := [`KicsLean.DemandBound]
       operations := [`KicsLean.DemandBound.posts, `KicsLean.DemandBound.roots,
-        `KicsLean.DemandBound.need_root]
-      fieldHyps := prodBase ++ [`KicsLean.DemandBound, `KicsLean.DemandBound.Scoped] },
-    { capability := "demand bound, scoped (until step P12 folds it into the demand bound)"
-      classes := [`KicsLean.DemandBound.Scoped]
-      operations := [`KicsLean.DemandBound.Scoped.posts_mem]
-      fieldHyps := prodBase ++ [`KicsLean.DemandBound, `KicsLean.DemandBound.Scoped] },
+        `KicsLean.DemandBound.need_root, `KicsLean.DemandBound.posts_mem]
+      fieldHyps := prodBase ++ [`KicsLean.DemandBound] },
     { capability := "generator facts"
       classes := [`KicsLean.KeyShape]
       operations := [`KicsLean.KeyShape.posts]
@@ -112,9 +107,10 @@ def prod : LiftContract where
       facts := [`Prod.L.fstP, `Prod.L.sndP, `Cleap.Std.ProdProjSem.fstP_hole_semA,
         `Cleap.Std.ProdProjSem.sndP_hole_semA, `Cleap.Std.ProdProjSem.hole_fields] },
     { capability := "legality"
-      classes := [`KicsLean.LegalShape, `KicsLean.LegalProbe]
-      operations := [`KicsLean.LegalShape.LG, `KicsLean.LegalShape.weaken, `KicsLean.LegalProbe.probe]
-      fieldHyps := prodBase ++ [`KicsLean.LegalShape, `KicsLean.LegalProbe] },
+      classes := [`KicsLean.LegalShape, `KicsLean.LegalProbe, `KicsLean.LegalHole]
+      operations := [`KicsLean.LegalShape.LG, `KicsLean.LegalShape.weaken, `KicsLean.LegalProbe.probe,
+        `KicsLean.LegalHole.hole]
+      fieldHyps := prodBase ++ [`KicsLean.LegalShape, `KicsLean.LegalProbe, `KicsLean.LegalHole] },
     { capability := "joint meaning"
       classes := [`KicsLean.JointSem, `KicsLean.LawfulJoint]
       operations := [`KicsLean.JointSem.semA, `KicsLean.LawfulJoint.semA_eq]
@@ -147,10 +143,9 @@ def bool : LiftContract where
     { capability := "branching", classes := [`KicsLean.BranchTerm, `KicsLean.AltShape,
         `KicsLean.LawfulAlts, `KicsLean.LawfulBProbe] },
     { capability := "demand bound", classes := [`KicsLean.DemandBound] },
-    { capability := "demand bound, scoped (until step P12 folds it into the demand bound)",
-      classes := [`KicsLean.DemandBound.Scoped] },
     { capability := "generator facts", classes := [`KicsLean.KeyShape] },
-    { capability := "legality", classes := [`KicsLean.LegalShape, `KicsLean.LegalProbe] },
+    { capability := "legality", classes := [`KicsLean.LegalShape, `KicsLean.LegalProbe,
+        `KicsLean.LegalHole] },
     { capability := "joint meaning", classes := [`KicsLean.JointSem, `KicsLean.LawfulJoint] }
   ]
 

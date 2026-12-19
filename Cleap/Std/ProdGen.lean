@@ -95,14 +95,47 @@ theorem hole_keys {σ : Valuation} {K : ID → Option LinAtom} {U : Region} {i :
     KeyS σ K U (NonDet.hole i : Prod.L α β) :=
   KeyS.hole
 
+/-! ### A matched pair (step P12.3, N5, R3)
+
+`match p with | (a, b) => …` over a pair lifts to a match-site unit whose cases are the pair's
+constructors. The generator proves its key consistency by induction on the scrutinee, in the frame
+(`Cleap.Meta.Keys`, `keysGroup`), with these lemmas and without unfolding the owner's lift:
+
+* **an unopened pair** (a hole): `narrow_keys`, the narrowing to the pair of two field holes, which
+  post nothing;
+* **an opened pair** (`.mk a b`): the constructor's inversions `mk_fst_keys_inv`, `mk_snd_keys_inv`:
+  a field of a pair in the frame is in the frame. -/
+
+/-- **Narrowing a pair hole** (N5, the unopened pair): the continuation receives the pair of two
+field holes, which is in the frame. -/
+theorem narrow_keys {R : Type} [NonDet R] [KeyShape R] {σ : Valuation} {K : ID → Option LinAtom}
+    {U : Region} {i : ID} {k : Prod.L α β → R}
+    (hk : ∀ x, KeyS σ K Region.bot x → KeyS σ K U (k x)) : KeyS σ K U (Prod.L.narrow i k) := by
+  refine KeyS.choice fun q _ => ?_
+  match q with
+  | 0 =>
+    refine hk _ (KeyS.nil ?_)
+    show KeyShape.posts σ _ ++ KeyShape.posts σ _ = []
+    rw [KeyShape.posts_hole, KeyShape.posts_hole]; rfl
+  | _ + 1 => exact KeyS.fail
+
+/-- **The left field of a pair in the frame is in the frame** (N5, the opened pair). -/
+theorem mk_fst_keys_inv {σ : Valuation} {K : ID → Option LinAtom} {x : α} {y : β}
+    (h : KeyS σ K Region.bot (Prod.L.mk x y : Prod.L α β)) : KeyS σ K Region.bot x :=
+  ⟨fun hK => ⟨fun e he => (h.run hK).1 e (List.mem_append_left _ he), fun _ _ _ _ _ hu => hu.elim⟩⟩
+
+/-- **The right field of a pair in the frame is in the frame** (N5, the opened pair). -/
+theorem mk_snd_keys_inv {σ : Valuation} {K : ID → Option LinAtom} {x : α} {y : β}
+    (h : KeyS σ K Region.bot (Prod.L.mk x y : Prod.L α β)) : KeyS σ K Region.bot y :=
+  ⟨fun hK => ⟨fun e he => (h.run hK).1 e (List.mem_append_right _ he), fun _ _ _ _ _ hu => hu.elim⟩⟩
+
 end Keys
 
 section Eq
 variable {α β α' β' : Type} [NonDet α] [Normalize α] [Semantics α α'] [Simulates α α']
   [TermTyping α α'] [BranchTerm α α'] [NonDet β] [Normalize β]
   [Semantics β β'] [Simulates β β'] [TermTyping β β'] [BranchTerm β β']
-  [DemandBound α (β := α')] [DemandBound β (β := β')] [DemandBound.Scoped α (β := α')]
-  [DemandBound.Scoped β (β := β')] [KeyShape α] [KeyShape β]
+  [DemandBound α (β := α')] [DemandBound β (β := β')] [KeyShape α] [KeyShape β]
 
 /-- **The demand bound's posts are the key shape's** (P10.4), when the fields' are. -/
 theorem posts_eq (ha : ∀ σ (t : α), DemandBound.posts (β := α') σ t = KeyShape.posts σ t)
@@ -118,6 +151,18 @@ theorem posts_eq (ha : ∀ σ (t : α), DemandBound.posts (β := α') σ t = Key
   | guard g c x ih =>
     cases c <;> simp [Cleap.Std.ProdDemand.posts, kposts, ih]
   | _ => rfl
+
+/-- **Agreement (step P12.1, N2, R1)**: every post or clash the probe reaches on a valid, holding
+branch is in the key walk's list, for a pair good at a scope the valuation satisfies. Not the
+converse: the list is a superset (`Cleap.Std.ProdDemand`, the contract on its direction). -/
+theorem probe_mem_kposts (ha : ∀ σ (t : α), DemandBound.posts (β := α') σ t = KeyShape.posts σ t)
+    (hb : ∀ σ (t : β), DemandBound.posts (β := β') σ t = KeyShape.posts σ t) {S : TypingCtx}
+    {Γ : Scope} {σ : Valuation} {b : Branch} {t : Prod.L α β} {g : ID} {a : LinAtom}
+    (hG : Simulates.Good Γ t) (hΓ : ScopeSat σ Γ) (hV : b.Valid S) (hH : b.Holds S σ)
+    (h : BranchProbe.bprobe b t = .post g a ∨ BranchProbe.bprobe b t = .clash g a) :
+    (g, a) ∈ KeyShape.posts σ t := by
+  rw [← posts_eq ha hb]
+  exact DemandBound.posts_mem hG hΓ hV hH h
 end Eq
 
 end Cleap.Std.ProdGen
@@ -130,3 +175,6 @@ end Cleap.Std.ProdGen
 
 /-- info: 'Cleap.Std.ProdGen.posts_eq' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Cleap.Std.ProdGen.posts_eq
+
+/-- info: 'Cleap.Std.ProdGen.probe_mem_kposts' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Cleap.Std.ProdGen.probe_mem_kposts
