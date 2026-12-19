@@ -277,9 +277,12 @@ structure IsComplement (r : Run S false) : Prop where
 theorem IsComplement.refutesAll {r : Run S false} (h : IsComplement r) : RefutesAll r :=
   refutesAll_of h.covers h.complete
 
-/-- A complement decides every observation at every public valuation: the graph holds, or the
-complement answers. -/
-theorem IsComplement.decides {r : Run S false} (h : IsComplement r) (v : γ) (hv : S.obs v)
+/-- A complement, **given a decision of the graph as a premise**, answers every observation the
+graph refutes: the graph holds, or the complement answers. Named for its premise (N6 of
+doc/TASK-NEG4.md, formerly `IsComplement.decides`): it extracts no decider; the decision is supplied
+by the caller. For bounds, the executable operation is the checked procedure (`Lin.compl`). -/
+theorem IsComplement.graph_or_answer_of_decidable {r : Run S false} (h : IsComplement r) (v : γ)
+    (hv : S.obs v)
     (ρ : Valuation) (hρ : Public S.dom S.iface ρ) (hdec : Decidable (S.graph ρ v)) :
     S.graph ρ v ∨ r.rel v ρ :=
   match hdec with
@@ -294,14 +297,18 @@ section Residual
 
 variable {S : Spec γ} {s : Bool}
 
-/-- **Validity of one result** (D9): it is full, about an observation, and its `sat` implies its
-sign of the graph at every valuation of the domain. A property of the result alone: it says nothing
-about the other results of the family. -/
+/-- **Graph validity of one result** (D9; named so by N1 of doc/TASK-NEG4.md): it is full, about an
+observation, and its `sat` implies its sign of the graph at every valuation of the domain. A
+property of the result alone: it says nothing about the other results of the family. For a negative
+request it is a direct refutation of the graph, not a success of the declared negative rules:
+evidence validity is `EvValid` (`KicsLean.NegCertified`). -/
 def Valid (S : Spec γ) (s : Bool) (res : Graph.Result γ) : Prop :=
   res.gap = Option.none ∧ S.obs res.value ∧
     ∀ σ, S.dom σ → res.sat σ → Signed s (S.graph σ res.value)
 
-/-- **A display** (D9): the answers shown as certified are valid full results; gapped results are
+/-- **A display** (D9): the answers shown as certified are graph-valid full results (direct
+refutations of the graph, for a negative request; it yields no `NegSound`, and an evidence display
+is `EvDisplay` in `KicsLean.NegCertified`); gapped results are
 shown as diagnostics only; the unexplored remainder is a mark on the family (`Gap.incomplete`), not
 on a certified alternative. -/
 structure Display (S : Spec γ) (s : Bool) where

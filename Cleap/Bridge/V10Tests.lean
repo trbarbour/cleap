@@ -988,6 +988,74 @@ error: a site whose digit is not a literal: its path cannot be determined, refus
 -/
 #guard_msgs in #eval summaryOf ``mutDigit.G
 
+/-! #### T4 (step V15.5): a function-valued argument behind a wrapper
+
+`mutHelper` passes the recursive call to `dup` as an explicit lambda; the two mutants below pass it
+through an identity wrapper and as an under-applied function. The production check (`#logic_rec_supply`,
+by the type of the argument) and the walker (`summaryOf`, by the type of the argument) refuse all
+three. -/
+
+/-- An identity wrapper on callbacks. -/
+def wrapK (g : Unit → N.L) : Unit → N.L := g
+
+/-- A constant callback, built by applying `constK` to one argument. -/
+def constK (r : N.L) (_ : Unit) : N.L := r
+
+open KicsLean.NonDet in
+/-- **T4, wrapper.** The recursive call reaches `dup` inside `wrapK`'s argument. -/
+def mutWrap.G (k : Supply → N.L → N.L → N.L) (lvl : Nat) (s : Supply) (y : N.L) (x : N.L) : N.L :=
+  match x with
+  | .zero => y
+  | .succ x' => dup (Cleap.Supply.idAt 1 s) (wrapK fun _ => mutWrap.G k lvl (Cleap.Supply.site 0 s) y x')
+  | .choice i ars alts => choice i ars fun j => mutWrap.G k lvl s y (alts j)
+  | .fail => fail
+  | .hole i => N.L.narrow i (k s y)
+  | .guard g c x' => guard g c (mutWrap.G k lvl s y x')
+  | .cut => cut
+
+def mutWrap.L : Nat → Supply → N.L → N.L → N.L
+  | 0 => fun s x y => mutWrap.G (fun _ _ _ => KicsLean.NonDet.cut) 0 s y x
+  | m + 1 => fun s x y => mutWrap.G (fun s p x => mutWrap.L m s x p) (m + 1) s y x
+
+/--
+error: #logic_pairing: `Cleap.Bridge.V10Tests.mutWrap.G` has a function containing a recursive call handed to `dup`, whose calls of it are not modelled: inlining may copy it, so one occurrence in `Cleap.Bridge.V10Tests.mutWrap.G.eq_def` would stand for several calls; refused (step V13 G3)
+-/
+#guard_msgs in
+#logic_rec_supply mutWrap
+
+/--
+error: a callback that uses the supply is passed to `dup`, whose calls of it are not modelled: refused
+-/
+#guard_msgs in #eval summaryOf ``mutWrap.G
+
+open KicsLean.NonDet in
+/-- **T4, an under-applied function.** The callback handed to `dup` is `constK` applied to the
+recursive call: no lambda is written. -/
+def mutConst.G (k : Supply → N.L → N.L → N.L) (lvl : Nat) (s : Supply) (y : N.L) (x : N.L) : N.L :=
+  match x with
+  | .zero => y
+  | .succ x' => dup (Cleap.Supply.idAt 1 s) (constK (mutConst.G k lvl (Cleap.Supply.site 0 s) y x'))
+  | .choice i ars alts => choice i ars fun j => mutConst.G k lvl s y (alts j)
+  | .fail => fail
+  | .hole i => N.L.narrow i (k s y)
+  | .guard g c x' => guard g c (mutConst.G k lvl s y x')
+  | .cut => cut
+
+def mutConst.L : Nat → Supply → N.L → N.L → N.L
+  | 0 => fun s x y => mutConst.G (fun _ _ _ => KicsLean.NonDet.cut) 0 s y x
+  | m + 1 => fun s x y => mutConst.G (fun s p x => mutConst.L m s x p) (m + 1) s y x
+
+/--
+error: #logic_pairing: `Cleap.Bridge.V10Tests.mutConst.G` has a function containing a recursive call handed to `dup`, whose calls of it are not modelled: inlining may copy it, so one occurrence in `Cleap.Bridge.V10Tests.mutConst.G.eq_def` would stand for several calls; refused (step V13 G3)
+-/
+#guard_msgs in
+#logic_rec_supply mutConst
+
+/--
+error: a callback that uses the supply is passed to `dup`, whose calls of it are not modelled: refused
+-/
+#guard_msgs in #eval summaryOf ``mutConst.G
+
 /-- **T2.** The mutant is refused (by the identity check and by I2's converse), though its summary
 after removing duplicates by supply is `addTwo`'s: the old walker returned `addTwo`'s call sites
 for it (REPORT-V13, pinned once). -/
@@ -1387,5 +1455,221 @@ theorem allocHaz_sortGoal : SortGoal (fun m => allocT m []) allocRegions := by
 
 
 end V13
+
+/-! ## Step V15: an instantiated summary is checked as a table -/
+
+section V15
+
+open Regions
+
+/-! ### T1: a callee at its delegated root (V15.1, V15.2; W1–W4) -/
+
+/-- The review's counterexample: `hoGood` with the callback's allocation at `[0]`, the very root
+delegated to `k`, instead of `[0, 0]`. -/
+def hoRoot : SumEnv := [(.param "k", [{ ident := [0], path := [0], kind := .alloc }])]
+
+/-- V13's table of it: the delegation and its callee's allocation are two owners of `[0, 5]`, and
+the table check refuses it, although the identity and root checks pass. -/
+theorem v15_counterexample :
+    (match instantiate hoRoot hoSum with
+      | .ok flat => (identCheck flat).toBool && (rootCheck [[5]] (flatTable flat [5])).toBool &&
+          !(check (flatTable flat [5])).toBool
+      | .error _ => false) = true := by
+  decide
+
+/--
+info: [Except.error "the region of owner 2 does not strictly contain the region [0, 5] of its child, owner 3"]
+-/
+#guard_msgs in
+#eval match instantiate hoRoot hoSum with
+  | .ok flat => [check (flatTable flat [5])]
+  | .error m => [.error m]
+
+-- W2: the shape, by name.
+/--
+info: some "identity [1, 0] uses the region [0] delegated to identity [1] at its very root"
+-/
+#guard_msgs in
+#eval match instantiate hoRoot hoSum with
+  | .ok flat => descentFault flat
+  | .error m => some m
+
+-- W3: the callee's allocation is a use of the delegated root by its owner (owner 2, the
+-- delegation); no second owner.
+/--
+info: Except.ok [{ owner := 0, suffix := [5], site := KicsLean.Site.branch, parent := none },
+ { owner := 1, suffix := [1, 5], site := KicsLean.Site.branch, parent := some 0 },
+ { owner := 2, suffix := [0, 5], site := KicsLean.Site.branch, parent := some 0 }]
+-/
+#guard_msgs in #eval instTable hoRoot hoSum [5]
+
+/-- info: Except.ok [(2, { ident := [1, 0], path := [0], kind := Cleap.Bridge.Regions.UseKind.alloc })] -/
+#guard_msgs in #eval (instantiate hoRoot hoSum).map fun flat => rootUses (canon flat)
+
+/-- **T1.** `hoRoot` is accepted with a well-formed table (W3, by E1); `hoGood` unchanged: its
+table has the callee's allocation as an owner of its own, and no root uses. -/
+theorem v15_t1 :
+    (instTable hoRoot hoSum [5]).toBool = true ∧
+    (match instantiate hoGood hoSum with
+      | .ok flat => (check (instTableOf flat [5])).toBool && (rootUses (canon flat)).isEmpty &&
+          (instTableOf flat [5]).length == 4
+      | .error _ => false) = true := by
+  decide
+
+/-- E1 on `hoRoot`, as a theorem rather than a computation. -/
+theorem v15_e1_hoRoot (flat : Summary) (h : instantiate hoRoot hoSum = .ok flat) (s : List Nat) :
+    check (instTableOf flat s) = .ok () :=
+  instantiate_check h s
+
+/-- A callee that delegates its whole received root on, and its own callee allocating below it:
+the middle use folds into the delegation's owner, and the allocation's parent is that owner. -/
+def deepRoot : SumEnv :=
+  [(.param "k", [{ ident := [0], path := [0], kind := .delegate (.fn "g") },
+    { ident := [0, 0], path := [0, 0], kind := .alloc }]),
+   (.fn "g", [])]
+
+/--
+info: Except.ok [{ owner := 0, suffix := [5], site := KicsLean.Site.branch, parent := none },
+ { owner := 1, suffix := [1, 5], site := KicsLean.Site.branch, parent := some 0 },
+ { owner := 2, suffix := [0, 5], site := KicsLean.Site.branch, parent := some 0 },
+ { owner := 4, suffix := [0, 0, 5], site := KicsLean.Site.branch, parent := some 2 }]
+-/
+#guard_msgs in #eval instTable deepRoot hoSum [5]
+
+/-! ### T2: repeated identical uses (V15.3, W5) -/
+
+/-- A summary listing one use twice: the identity check accepts it (one identity, one supply). -/
+def twiceListed : Summary :=
+  [{ ident := [0], path := [1], kind := .alloc }, { ident := [0], path := [1], kind := .alloc }]
+
+/-- **T2.** V13's table gives the repeated use two owners of one region, which the table check
+refuses; the canonical table has one owner for it and passes. -/
+theorem v15_t2 :
+    (identCheck twiceListed).toBool = true ∧ (check (flatTable twiceListed [5])).toBool = false ∧
+      canon twiceListed = [{ ident := [0], path := [1], kind := .alloc }] ∧
+      ((instTable [] twiceListed [5]).toOption.map List.length) = some 2 := by
+  decide
+
+/-! ### T3: a summary tied to its closure (V15.4, W6, E2) -/
+
+/-- `hoLevel`'s callback as a closure: it captures `site 0 s` (path `[0]` in the caller's
+coordinates) and draws one choice at the root of what it captures. -/
+def kClosure : Closure :=
+  { capture := [0], body := ⟨[{ ident := [0], path := [0], kind := .alloc }], .raw (by decide)⟩ }
+
+/-- The same callback capturing the caller's own sub-supply `[1]` instead. -/
+def kStolen : Closure := { kClosure with capture := [1] }
+
+def bGood : Bindings := { fns := [], params := [("k", kClosure)] }
+def bStolen : Bindings := { fns := [], params := [("k", kStolen)] }
+def bTwice : Bindings := { fns := [], params := [("k", kClosure), ("k", kStolen)] }
+
+/-- A summary as written that carries a `resolved` tag no instantiation produced. -/
+def forged : Summary := hoSum ++ [{ ident := [2], path := [2], kind := .delegate (.resolved "k") }]
+
+/--
+info: [Except.ok [{ ident := [0], path := [1], kind := Cleap.Bridge.Regions.UseKind.alloc },
+  { ident := [1],
+    path := [0],
+    kind := Cleap.Bridge.Regions.UseKind.delegate (Cleap.Bridge.Regions.Callee.resolved "k") },
+  { ident := [1, 0], path := [0, 0], kind := Cleap.Bridge.Regions.UseKind.alloc }],
+ Except.error "the summary supplied for `k` reaches the region [0, 1], outside the region [0] delegated to it",
+ Except.error "a higher-order parameter is bound twice",
+ Except.error "identity [2] carries a `resolved` tag that no validated instantiation produced"]
+-/
+#guard_msgs in
+#eval [instantiateV bGood hoSum, instantiateV bStolen hoSum, instantiateV bTwice hoSum,
+  instantiateV bGood forged]
+
+/-- **T3.** The closure's summary is computed from the closure (it agrees with V13's hand-supplied
+`hoGood`); a closure capturing the wrong sub-supply, a parameter bound twice and a raw `resolved`
+tag are each refused. -/
+theorem v15_t3 :
+    (instantiateV bGood hoSum).toOption = (instantiate hoGood hoSum).toOption ∧
+    (instantiateV bStolen hoSum).toBool = false ∧ (instantiateV bTwice hoSum).toBool = false ∧
+    (instantiateV bGood forged).toBool = false := by
+  decide
+
+/-- E2 on `hoLevel`: the delegation to `k` is resolved by the one closure bound to it, and that
+closure's allocation, under the delegation's identity, is in the result, inside `[0]`. -/
+theorem v15_e2_hoLevel (out : Summary) (h : instantiateV bGood hoSum = .ok out) :
+    ∃ c, ("k", c) ∈ bGood.params ∧ (∀ c', ("k", c') ∈ bGood.params → c' = c) ∧
+      { ident := [1], path := [0], kind := .delegate (.resolved "k") } ∈ out ∧
+      ∀ v ∈ c.summary, { v with ident := [1] ++ v.ident } ∈ out ∧ [0] <:+ v.path :=
+  instantiateV_sound h (u := { ident := [1], path := [0], kind := .delegate (.param "k") })
+    (by decide) rfl
+
+/-- W6: what `instantiateV` returns is a validated summary, so it can be a closure body. -/
+theorem v15_valid (out : Summary) (h : instantiateV bGood hoSum = .ok out) : Valid out :=
+  instantiateV_valid h
+
+/-! ### E3: one level of composition (W7) -/
+
+/-- A caller of `addC`: its own choice at `site 1 s`, and `addC` called on the sub-supply
+`site 0 s` in its first alternative. -/
+def callC (n : Nat) (s : Supply) (a b : N.L) : KicsLean.N.L :=
+  .choice (.prog (1 :: s)) [] fun
+    | 0 => (V7Tests.addC.L n (0 :: s) a b).toRef
+    | _ => .zero
+
+/-- `callC`'s summary: the allocation at `[1]`, and the delegation of `[0]` to `addC`. -/
+def callCSum : Summary :=
+  [{ ident := [0], path := [1], kind := .alloc }, { ident := [1], path := [0], kind := .delegate (.fn "addC") }]
+
+/-- Whatever a summary covers at the supply `p ++ s` lies in the region `p ++ s`. -/
+theorem covers_suffix {sum : Summary} {p s r : List Nat} (h : Covers sum (p ++ s) r) : p ++ s <:+ r := by
+  obtain ⟨u, -, ⟨-, rfl⟩ | ⟨-, hs⟩⟩ := h
+  · exact List.suffix_append _ _
+  · exact (List.suffix_append _ _).trans hs
+
+/-- **E3 (W7).** `callC`'s summary, proved from `addC_summary`, a theorem quantified over every
+supply, used at `0 :: s` as it stands: `addC`'s recursion is not unfolded, and `addC`'s summary
+enters only through the region it covers. -/
+theorem callC_summary (n : Nat) (s : Supply) (a b : N.L) {j : ID} {bs : List Nat}
+    (h : Exposes (callC n s a b) j bs) :
+    Mentions a.toRef (rootOf j) ∨ Mentions b.toRef (rootOf j) ∨ Covers callCSum s (rootOf j) := by
+  rcases h.choice_inv with ⟨rfl, -⟩ | ⟨k, h⟩
+  · exact .inr (.inr ⟨callCSum[0], by decide, .inl ⟨rfl, rfl⟩⟩)
+  · match k, h with
+    | 0, h =>
+      rcases addC_summary n (0 :: s) a b h with hm | hm | hc
+      · exact .inl hm
+      · exact .inr (.inl hm)
+      · exact .inr (.inr ⟨callCSum[1], by decide, .inr ⟨by decide, covers_suffix (p := [0]) hc⟩⟩)
+    | _ + 1, h => nomatch h
+
+/-! ### W1: the exact check runs the table check -/
+
+/-- A table whose edges and roots are the generated ones but whose owner ids repeat: V13's exact
+check would have passed it; it is refused now. -/
+def v15DupOwner : List Entry := (layout [1] 3).map fun e => { e with owner := 0 }
+
+/-- info: Except.error "an owner id is used twice" -/
+#guard_msgs in #eval exactCheck addCSites [1] 3 [] v15DupOwner
+
+/-! ### Pins -/
+
+/-- info: 'Cleap.Bridge.Regions.instantiate_check' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms instantiate_check
+
+/-- info: 'Cleap.Bridge.Regions.ownTable_check' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms ownTable_check
+
+/-- info: 'Cleap.Bridge.Regions.instTable_of_instantiate' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms instTable_of_instantiate
+
+/-- info: 'Cleap.Bridge.Regions.exactCheck_check' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms exactCheck_check
+
+/-- info: 'Cleap.Bridge.Regions.instantiateV_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms instantiateV_sound
+
+/-- info: 'Cleap.Bridge.Regions.instantiateV_valid' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms instantiateV_valid
+
+/-- info: 'Cleap.Bridge.V10Tests.callC_summary' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms callC_summary
+
+end V15
 
 end Cleap.Bridge.V10Tests

@@ -2184,6 +2184,21 @@ Follows `doc/TASK-V14.md`; report `doc/reports/REPORT-V14.md`.
 | The first page: query, commands, statements; library imports only; in the audit | R6 | `Cleap/Bridge/FirstPage.lean`; inventory; `AuditAll` |
 | Still refused, pinned | R7 | `V14Tests` (`k1`, `k2`, `k3`), `V11Tests` (`m6` to `m8`) |
 
+## 117. Step V15 (TASK-V15.md): an instantiated summary is checked as a table; a callee at its delegated root
+
+V15.1 to V15.5 complete; `doc/reports/REPORT-V15.md`. No statement of step V12 or V13 weakened (T5). A callee allocating at the root it receives is a use of that root by its owner; `Entry` is unchanged (REPORT-V15 F3).
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| V15.1: the counterexample; every consumer of a table runs `check` | Q25 (W1, T1) | `exactCheck` (now runs `check`), `exactCheck_check` (`Cleap/Bridge/Regions.lean`); `hoRoot`, `v15_counterexample`, `v15DupOwner` (`Cleap/Bridge/V10Tests.lean`) |
+| V15.1: the shape named | Q25 (W2) | `descentFault`; its message pinned on `hoRoot` |
+| V15.2: one owner per region; a successful instantiation gives a table that passes `check` | Q25 (W3, W4, E1, T1) | `anchor`, `owns`, `pOwner`, `ownTable`, `rootUses`, `ownTable_check`, `instTableOf`, `instantiate_check`, `instantiate_table`, `instTable`, `instTable_ok`; `v15_t1`, `v15_e1_hoRoot`, `deepRoot` |
+| V15.3: repeated identical uses merged | Q25 (W5, T2) | `canon`, `nodup_canon`, `allOK_canon`; `twiceListed`, `v15_t2` |
+| V15.4: a summary tied to its closure; `resolved` only from a validated instantiation | Q25 (W6, E2, T3) | `Valid`, `VSum`, `Closure`, `Bindings`, `instantiateV`, `instantiateV_ok`, `instantiateV_valid`, `unique_binding`, `instantiateV_sound`; `kClosure`, `bGood`, `forged`, `v15_t3`, `v15_e2_hoLevel`, `v15_valid` |
+| V15.5: production check and walker agree on function-valued arguments | Q25 (T4) | `recCallFault` (`Cleap/Meta/PairTarget.lean`, by type since PR 207); `mutHelper`, `mutWrap`, `mutConst` refused by `#logic_rec_supply` and `summaryOf`; REPORT-V15 F6 |
+| One level of composition without unfolding the callee | Q25, D38 (W7, E3) | `callC`, `covers_suffix`, `callC_summary` (from `addC_summary`) |
+| Axioms | L13 | Pins in `V10Tests.lean`: at most `[propext, Quot.sound]` |
+
 ## 118. Step P14 (TASK-P14.md): keys for a guarded value passed into a call
 
 Report: `doc/reports/REPORT-P14.md`. No statement of P12 or P13 changed; nothing renamed.
@@ -2209,3 +2224,21 @@ Complete; `doc/reports/REPORT-E8.md`. No statement changed; nothing renamed; no 
 | E8.5: a declared specialisation carries providers, reason, minimal client, combined test, and an agreement where operations differ | D42 (H8) | `Specialisation` (`Cleap/Std/Contract.lean`); C9, `specialisationEvidence` (`Audit/Contract.lean`); T5 in `Cleap/Bridge/E8SpecTests.lean` |
 | E8.6: `kept` is `keptP` at the slice policy | H9 | `keptP`, `kept` (`KicsLean/BranchDelivery.lean`) |
 | The axiom scan stays and still finds a recovery axiom | D29 (H5) | T6: `AuditFixtures/Recovered.lean`, `AuditFixtures/expected-audit.txt` |
+## 114. Step NEG4 (TASK-NEG4.md): what a certified negative answer is; runs in claims; absence
+
+Complete (NEG4.1 to NEG4.5); `doc/reports/REPORT-NEG4.md`. NEG3's statements unchanged but N6's rename (`IsComplement.decides` → `IsComplement.graph_or_answer_of_decidable`).
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| NEG4.1 (N1): graph validity and evidence validity | D43 | `Valid` (graph), `Spec.ev`, `EvValid`, `EvValid.valid`, `evValid_true_iff` (`KicsLean/NegCertified.lean`); T1 `t1_valid`, `t1_not_evValid` (`Cleap/Bridge/NEG4Tests.lean`) |
+| NEG4.1 (N2, B1): an evidence display yields `NegSound`, then the graph guarantee; a display of graph refutations yields none | D43, D41 | `EvDisplay`, `EvDisplay.negSound`, `EvDisplay.resultsSound`, `RefutationDisplay`, `EvDisplay.toDisplay`; `t1_not_negSound` |
+| NEG4.1 (N3, B2): the upgrade under refutation completeness | D43 | `Valid.evValid_of_refComplete`, `Display.upgrade`; T2 `t2_upgrade` |
+| NEG4.1 (N4): satisfiability apart from validity; a claimed witness is carried | D43 | `Witness`, `Witness.not_of_unsat`, `evValid_of_unsat`, `EvDisplay.Witnessed`, `Witnessed.rel`; T3 `t3_false`, `t3w` |
+| NEG4.2 (N5): each run-specific row prints its run; the strong claim only for one run; conflicting registrations refused | D43 | `claimRun?`, `negClaimEntries`, `negClaimFind`, `#logic_neg_claims` (`Cleap/Meta/NegClaim.lean`); T4 (`mixed`, `single`) and T5 (`Cleap/Bridge/NEG4ConflictA.lean`, `NEG4ConflictB.lean`) pinned |
+| NEG4.3 (N6, B3): an exact decision is the split with both soundnesses; the graph or its negation in `Prop`; no decider | D43 | `PosSound`, `ExactDecision`, `ExactDecision.signed`, `graph_or_not`, `not_both`; `atom_exactDecision`; rename in `KicsLean/Complement.lean` |
+| NEG4.4 (N7): absence as the request of `Spec.noResult`; a semantic obligation, no snapshot | D43 | `Absent`, `absent_iff_not_noResult`, `absent_of_answer`, `Run.ofEvidence`, `negSound_ofEvidence`, `coversRules_ofEvidence` |
+| NEG4.4 (N8, B4): absence licensed by a rule: a false guard atom in front of any body, by inversion | D43 | `AbsRule`, `AbsRule.excl`, `absCheck`, `absCheck_sound`, `absSpec`, `absRun`, `absent_of_check`, `absent_numGraph` (`Cleap/Bridge/NEG4Absence.lean`); `b4`, `b4_check`, `b4_request`, `b4_one` |
+| NEG4.4 (N9, B5): an empty search of the positive rules refutes nothing | D43, L24 | `NegSound.no_answer_of_noRules`; `b5` on the open predicate |
+| NEG4.4 (T6): the successor query: `(2, 4)` excluded, absence at `2` refused | D43 | `t6` |
+| NEG4.5 (N10, B6, T7): the runtime atom reaches the bounds procedure with meaning and the natural-number domain kept; refusals by name | D43, D9, D37 | `toLin`, `Refusal`, `toLin_truth`, `toLin_truth_xAt`, `emptyOnNat_false`, `ofLin`, `toLin_ofLin` (`Cleap/Bridge/NEG4Atom.lean`); `t7_negX`, `t7_xLeNeg1` |
+| Criterion 1: no classical axiom in B1–B6 | L13 | `#print axioms` pins (at most `propext`) |
