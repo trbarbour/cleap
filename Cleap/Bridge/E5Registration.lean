@@ -17,6 +17,7 @@ import Cleap.Bridge.Regions
 import Cleap.Bridge.SourceTrees
 import Cleap.Bridge.StableIdentity
 import Cleap.Std.Contract
+import Cleap.Bridge.GraphGen
 
 open Cleap.Tests (N)
 open Cleap.Tests.N
@@ -1101,6 +1102,33 @@ info: registration: command `Cleap.Meta.PairGen.elabLogicDeriveClaims`: recorded
 #registration_check command Cleap.Meta.PairGen.elabLogicDeriveClaims in
 #logic_derive_claims e5q
 
+/--
+info: #logic_graph Cleap.Bridge.E5Registration.e5q at Cleap.Bridge.defaultSchedule: public root [0]
+Cleap.Bridge.E5Registration.e5q.sndAt: 2 rule applications: Cleap.Bridge.PairSound.Snd.succ ×1, Cleap.Bridge.PairSound.Snd.var ×1
+Cleap.Bridge.E5Registration.e5q.cmpAt: 3 rule applications: Cleap.Bridge.PairRecGen.CmpF.succ ×1, Cleap.Bridge.PairCompleteF.Cmp.toF ×1, Cleap.Bridge.PairComplete.Cmp.var ×1
+added: [Cleap.Bridge.E5Registration.e5q.body,
+ Cleap.Bridge.E5Registration.e5q.pub,
+ Cleap.Bridge.E5Registration.e5q.graph,
+ Cleap.Bridge.E5Registration.e5q.sndAt,
+ Cleap.Bridge.E5Registration.e5q.cmpAt,
+ Cleap.Bridge.E5Registration.e5q.pubTyped,
+ Cleap.Bridge.E5Registration.e5q.graphSound,
+ Cleap.Bridge.E5Registration.e5q.graphCovers]
+---
+info: registration: command `Cleap.Bridge.GraphGen.elabLogicGraph`: recorded 8, types 0, source 0, auxiliaries 0, known 0, remainder 0
+  recorded Cleap.Bridge.E5Registration.e5q.body (Cleap.Meta.generatedExt)
+  recorded Cleap.Bridge.E5Registration.e5q.cmpAt (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.E5Registration.e5q.graph (Cleap.Meta.generatedExt)
+  recorded Cleap.Bridge.E5Registration.e5q.graphCovers (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.E5Registration.e5q.graphSound (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.E5Registration.e5q.pub (Cleap.Meta.generatedExt)
+  recorded Cleap.Bridge.E5Registration.e5q.pubTyped (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.E5Registration.e5q.sndAt (Cleap.Meta.generatedProofExt)
+-/
+#guard_msgs in
+#registration_check command Cleap.Bridge.GraphGen.elabLogicGraph in
+#logic_graph e5q
+
 /-! ## Registration of hand theorems: the attributes -/
 
 @[logic] def e5c : N := let x : N := free; N.succ (N.succ (N.succ x))
@@ -1360,7 +1388,7 @@ open Audit.Registration in
 #guard missingChecks #[(.command, `a)] #[(.command, `a)] [`k] [`k] == []
 
 /--
-info: 36 entry points:
+info: 37 entry points:
   attribute logic_capability
   attribute logic_evidence
   attribute logic_narrowing
@@ -1390,6 +1418,7 @@ info: 36 entry points:
   command Cleap.Meta.elabLogicMutual
   command Cleap.Meta.elabLogicTier
   command Cleap.Meta.elabLogicTyping
+  command Cleap.Bridge.GraphGen.elabLogicGraph
   command Cleap.Meta.PairGen.«_aux_Cleap_Meta_PairTarget___elabRules_Cleap_Meta_PairGen_command#logic_rec_supply__1»
   command Cleap.Meta.PairGen.«_aux_Cleap_Meta_PairTarget___elabRules_Cleap_Meta_PairGen_command#logic_target__1»
   command Cleap.Meta.PairGen.elabLogicDeriveClaims
@@ -1402,7 +1431,7 @@ info: 36 entry points:
 #registration_entry_points
 
 /--
-info: registration: all 36 entry points of the generator have a passing registration fixture; 0 known unrecorded declarations, all met
+info: registration: all 37 entry points of the generator have a passing registration fixture; 0 known unrecorded declarations, all met
 -/
 #guard_msgs in
 #registration_complete

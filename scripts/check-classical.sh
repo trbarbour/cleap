@@ -89,6 +89,9 @@ migrated=(
   'KicsLean/Negation.lean' 'Cleap/Tests/Negation.lean'
   # Step NEG2 (doc/TASK-NEG2.md): signed answers and the projection theorem.
   'KicsLean/NegProjection.lean' 'Cleap/Tests/NegProjection.lean'
+  # Step G1 (doc/TASK-G1.md): the observation graph, its query, the mutant and the scratch test.
+  'KicsLean/Graph.lean' 'Cleap/Bridge/Graph.lean' 'Cleap/Bridge/GraphGen.lean'
+  'Cleap/Bridge/G1Query.lean' 'Cleap/Bridge/G1Mutant.lean' 'Cleap/Bridge/G1Scratch.lean'
 )
 
 pattern='(\bopen\s+Classical\b|(^|[^.[:alnum:]_])classical\b|\bClassical\.(byCases|em|choice)\b)'
