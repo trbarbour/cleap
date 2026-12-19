@@ -1793,7 +1793,7 @@ Confirmed by reading: `LegalProbe.probe` still concludes `refsOK`; `cp_derivatio
 | Q25 Regions; reachable support | L8, L16 | One region typed by hand; `Supp` over every index (read) | V10.2 to V10.4: suffix regions with an overlap check; a predicate beside `Supp`; read sets by term, fuel and supply |
 | D29 What a generator records | L13, L22 | Coverage of registered names (E4) | E5.1: environment additions against records, per generator |
 | D42 Instances on owned lifts | L16 | A check on selected instances (B7) | E5.2: a scan independent of claims |
-| D32 Classification by purpose; the role table | L22 | By imports; six families by name | E5.3, E5.4 |
+| D32 Classification by purpose; the role table | L22 | By imports; eight families by name, two more by position | E5.3, E5.4 |
 | Q24 The binding search | L14 | A census of 42 theorems | Not planned yet: in the census's order |
 | D32 Names that match modules | L16 | Listed (REPORT-E3 F2) | Not planned yet: after E5, alone |
 
