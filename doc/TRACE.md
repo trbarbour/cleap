@@ -1613,6 +1613,25 @@ Confirmed by reading: `erase_good` and `realize_good` are stated at the empty sc
 | D32 reading a statement | Positions kept in one place (step P6) | A change of binders still shifts them | **Revise:** a checked decoder by name |
 | D36 the witnessed leaf | A pair's witness and the store's model are combined | The search already builds one valuation for any typed value | **Retain** the certificate; record the one valuation and its quantifiers |
 
+## 83. Step P9 (TASK-P9.md): the source rule for a pair with shared and private bindings, by hand
+
+Complete (P9.1 to P9.5); `doc/reports/REPORT-P9.md`. New modules only; no statement of step P7 changed. The rule fixes one realisation of the shared bindings, lets each field extend it, merges the extensions by roots, and hides the bindings after pairing.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| P9.1 (G1): `Glue` holds between a determined field and itself; an instance reading one shared bit | Q24, D34 | `glue_const` (`Cleap/Bridge/PairFrame.lean`); `glue_bit`, `bc_reads_root` (`Cleap/Bridge/PairFrameTests.lean`) |
+| P9.1 (G2, J2): read sets of roots with their subtrees; locality of numbers, bits, generated numbers and pair terms | L17, D41 | `AgreeRoots`, `Reads`, `reads_N`, `reads_B`, `BSupp`, `reads_TN`, `reads_mk`, `agreeRoots_val` |
+| P9.1 (G2, J3): the merge by roots, coherent and well-typed; on valuations from roots, the merged root assignment | L17, D41 | `merge`, `merge_ok`, `merge_left`, `merge_right`, `merge_val` |
+| P9.2 (G3, J1, J4): two monotone fields whose read sets overlap only on agreed roots merge; disjoint read sets give `Glue` | Q24, D34 | `Mono`, `MergeOn`, `MergeOn.of_reads`, `MergeOn.glue`, `glue_of_disjoint` |
+| P9.2 (C5): projections of one pair root refused by G3, paired by G4 | Q24, D41 | `c5_refused`, `c5_source` |
+| P9.3 (G4, J5, J6): the environment rule over a telescope of shared bindings and an extension relation | D34, D41, Q24 | `Binds`, `lets`, `DerivesB`, `obs_lets_pair_iff`, `SourceLevel.env_rule`, `MergeExt`, `extSame`, `extAgree`, `extAny`, `merge_of_mergeOn`, `merge_same`, `merge_of_glue` (`Cleap/Bridge/PairEnv.lean`) |
+| P9.3 (G5, J8): the old lemmas and `nestQ` from the rule, statements unchanged | D34 | `pair_indep_env`, `pair_share_env`, `nest_rule`, `nestQ_source_env` |
+| P9.3 (C1 to C3): four observations; eight with a private unknown in one field; a failing unused binding | D41, Q24 | `c1_four`, `c1_not_indep`, `c1_not_conflated`, `c2_eight`, `c3_source`, `c3_no_total` (`Cleap/Bridge/PairEnvTests.lean`) |
+| P9.4 (G6, J7): a choice between two pairs, a guarded pair, a pair cut at small fuel | D34, Q24 | `SourceLevel.choice_rule`, `SourceLevel.guard_rule`, `answers_shift`, `SourceLevel.of_shift`, `cutP_source` (`Cleap/Bridge/PairOutside.lean`) |
+| P9.4 (C4): two observations; the distributed target refused, `(0, 1)` named; one shared choice root pairs | D41 | `c4_two`, `c4_distributed_refused`, `c4_shared_source` |
+| P9.5: raising fuel by a new valuation claims a false joint answer (J1) | L17, Q24 | `j1_counterexample` |
+| Axioms (C6) | L13 | pinned in each module; `propext`, at most with `Quot.sound` |
+
 ## 85. Step B7 (TASK-B7.md): finishing the claims interface
 
 Complete (B7.1 to B7.6); `doc/reports/REPORT-B7.md`. No claim registered before the step was dropped or changed its statement; the pins that moved are listed in the report under O9.
