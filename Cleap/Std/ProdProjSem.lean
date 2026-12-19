@@ -89,9 +89,63 @@ theorem sndP_hole_semA {σ : Valuation} (hc : Coherent σ) {i : ID} {v : α' × 
     BranchTerm.semA σ (Prod.L.sndP (NonDet.hole i : Prod.L α β)) = .value v.2 := by
   rw [Prod.L.sndP_hole]; exact (hole_fields hc h).2
 
+/-! ## The realisation law (step V11, K1; doc/TASK-V11.md J1)
+
+One root realises the pair: under a coherent valuation in which the root holds a ground term of a
+product type code, the pair hole means `v` **exactly when** its two field holes mean `v.1` and
+`v.2`. The reverse direction takes the parent's constructor from the root's typing, and each
+child's term from coherence; two independently decoded children would not supply it. The law is
+compositional: `hole_real_typed` types the children, so it applies again at a field that is itself
+a pair (the nested example in `Cleap.Bridge.V11Tests`). -/
+
+/-- A ground term of a product type code is the pair constructor. -/
+theorem prod_shape {s t : TypeCode} {g : GTerm} (ht : matchesTypeCode (.prod s t) g = true) :
+    ∃ g₁ g₂, g = .app 0 [g₁, g₂] ∧ matchesTypeCode s g₁ = true ∧ matchesTypeCode t g₂ = true := by
+  match g, ht with
+  | .app 0 [g₁, g₂], ht =>
+    simp only [matchesTypeCode, Bool.and_eq_true] at ht
+    exact ⟨g₁, g₂, rfl, ht.1, ht.2⟩
+
+/-- Under a coherent valuation, the children of a pair root are its fields' IDs. -/
+theorem children_eq {σ : Valuation} (hc : Coherent σ) {i : ID} {g₁ g₂ : GTerm}
+    (hs : σ i = .app 0 [g₁, g₂]) : σ (.arg 0 i) = g₁ ∧ σ (.arg 1 i) = g₂ := by
+  have e₀ := hc i 0 (by rw [hs]; exact Nat.zero_lt_two)
+  have e₁ := hc i 1 (by rw [hs]; exact Nat.one_lt_two)
+  simp only [hs] at e₀ e₁
+  exact ⟨e₀.symm, e₁.symm⟩
+
+/-- **The children of a typed pair root are typed** (what carries K1 into a nested pair). -/
+theorem hole_real_typed {σ : Valuation} (hc : Coherent σ) {i : ID} {s t : TypeCode}
+    (ht : matchesTypeCode (.prod s t) (σ i) = true) :
+    matchesTypeCode s (σ (.arg 0 i)) = true ∧ matchesTypeCode t (σ (.arg 1 i)) = true := by
+  obtain ⟨g₁, g₂, hs, h₁, h₂⟩ := prod_shape ht
+  obtain ⟨e₀, e₁⟩ := children_eq hc hs
+  rw [e₀, e₁]; exact ⟨h₁, h₂⟩
+
+/-- **K1, the realisation law.** -/
+theorem hole_real {σ : Valuation} (hc : Coherent σ) {i : ID} {s t : TypeCode}
+    (ht : matchesTypeCode (.prod s t) (σ i) = true) (v : α' × β') :
+    BranchTerm.semA σ (NonDet.hole i : Prod.L α β) = .value v ↔
+      BranchTerm.semA σ (NonDet.hole (.arg 0 i) : α) = .value v.1 ∧
+        BranchTerm.semA σ (NonDet.hole (.arg 1 i) : β) = .value v.2 := by
+  refine ⟨hole_fields hc, fun ⟨h₁, h₂⟩ => ?_⟩
+  obtain ⟨g₁, g₂, hs, -, -⟩ := prod_shape ht
+  obtain ⟨e₀, e₁⟩ := children_eq hc hs
+  rw [field_hole_semA, e₀] at h₁
+  rw [field_hole_semA, e₁] at h₂
+  refine (hole_semA_iff σ i v).mpr ⟨g₁, g₂, hs, ?_, ?_⟩
+  · cases hd : Semantics.decode (α := α) g₁ with
+    | none => rw [hd] at h₁; cases h₁
+    | some x => rw [hd] at h₁; cases h₁; rfl
+  · cases hd : Semantics.decode (α := β) g₂ with
+    | none => rw [hd] at h₂; cases h₂
+    | some x => rw [hd] at h₂; cases h₂; rfl
+
 /-! ## Axioms (pinned) -/
 
 /-- info: 'Cleap.Std.ProdProjSem.hole_fields' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms hole_fields
+/-- info: 'Cleap.Std.ProdProjSem.hole_real' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms hole_real
 
 end Cleap.Std.ProdProjSem

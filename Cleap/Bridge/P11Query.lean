@@ -166,8 +166,10 @@ theorem enc_N (b : N × N) : (Faithful.enc b : Val (.pair .nat .nat)) =
   rw [enc_pair, ← PairRoute.enc_ofVal, ← PairRoute.enc_ofVal, Cleap.Tests.N.L.ofVal_toVal,
     Cleap.Tests.N.L.ofVal_toVal]
 
-/-- **The joint source theorem of `qa`** (by hand until step P11.6 generates it; Fable's ruling
-2b): the reader's term observes exactly the encoded joint answers of the program. -/
+/-- **The joint source theorem of `qa`**, by hand (Fable's ruling 2b): the reader's term observes
+exactly the encoded joint answers of the program. Since step V11 the emitter generates it
+(`qa.sourceA`, in the fresh client `Cleap.Bridge.B8Client`, K4 there); this proof is the
+reference for that statement and the hand fixture of step B8's refusal tests, registered nowhere. -/
 theorem qa_sourceA : SourceLevelA qa.ctx (source% qa) Faithful.enc qa.L := by
   intro b
   rw [qa_reads, qaS_obs, qa_answersA, enc_N]

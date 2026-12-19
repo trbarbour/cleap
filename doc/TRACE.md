@@ -2118,3 +2118,17 @@ Complete; `doc/reports/REPORT-E7.md`. No statement changed; nothing renamed; no 
 | E7.5: the record of selected instances retired | D42 (M6) | `Cleap/Meta/Capability.lean` (Y7's check keeps no record); T5 in `Cleap/Tests/E7Shape.lean` |
 | E7.6: the scope memo's guarantee is a fresh memo per run, not the hash | D29 (M7) | comments on `scopeKey`, `ScopeMemo`, `structuralViolationsM` (`Cleap/Meta/Audit.lean`) |
 | E7.6: expected, examined and verdict met per kind; gates marked as resting on the pin | D29 (M8) | `countsLine` (`Audit/Coverage.lean`, `#guard`); CI2 |
+
+## 99. Step V11 (TASK-V11.md): the joint source theorem, generated; the milestone closed
+
+Report: `doc/reports/REPORT-V11.md`. Fable's ruling 1 (no escalation). P11.6 closed.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| A free pair is one root: `HoleScalar (Prod.L α β)`, totality `gr_onto`, `decode_gr` | D34, J1 | `instHolePair` (`Cleap/Bridge/PairEnvKit.lean`) |
+| The realisation law, compositional | D38, J1 (K1) | `hole_real`, `hole_real_typed`, `prod_shape`, `children_eq` (`Cleap/Std/ProdProjSem.lean`); `nested_real` (`V11Tests`) |
+| Key and truth apart; the atom guard as a reader | D34, J2, J3 (K2) | `q.guard_shape` (emitted), `guard_atom_value`, `truth_congr`, `GSA`, `GCA`, `FS.proj`, `FC.proj` (`Cleap/Bridge/PairEnvAtom.lean`) |
+| The meaning-free rule with guard and result readers; V9's rule derived | D34, J4, J5 (K3) | `env_core`, `SourceLevelA.env_rule2`, `Completes.of_keep`, `Completes.and` (`Cleap/Bridge/PairEnvJoint.lean`); `SourceLevel.env_guard_rule` (`PairEnvGuard.lean`) |
+| The emitter's joint route | Q26 (K4) | `emitJoint` (`Cleap/Meta/PairEnvEmit.lean`); `type_of% @qa.sourceA = type_of% @qa_sourceA` (`B8Client`) |
+| The milestone's fresh client: query, emitter, claims command | Q26 (K5) | `Cleap/Bridge/B8Client.lean` |
+| Mutants, the root read twice, demand kept, alias refusals | J1, J7 (T1–T5, K6) | `Cleap/Bridge/V11Tests.lean` |

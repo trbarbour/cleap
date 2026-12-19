@@ -17,8 +17,9 @@ doc/reports/REPORT-P11.md F1.
 * **Forms B, C and D are different programs**: B and C open the pair with `match`, which narrows it
   (a choice at the pair's root); D builds the pair from two number unknowns.
 * **The reader** refuses a pair `match` whose body does not first inspect a field.
-* **`#logic_pair_source`** (step V9's emitter) refuses the query: its result is the pair variable,
-  not a pair built from fields. The joint source theorems of P11 are by hand (a gap; P11.6).
+* **`#logic_pair_source`** (step V9's emitter) refused the query until step V11: its result is the
+  pair variable, not a pair built from fields. Since step V11.4 its joint route emits `qa.sourceA`
+  (pinned in `Cleap.Bridge.B8Client`, the query's fresh client; P11.6 closed).
 * **The control** (atom equality instead of the alias): lifts with generated evidence; the store
   has two columns and an equation, no alias decision; with `p.1 ≤ 0` added, the default schedule
   leaves the leaf undecided at every round it runs, and proves no absence.
@@ -105,10 +106,12 @@ error: source%: a pair `match` whose body does not first inspect a field is not 
 -/
 #guard_msgs in #check source% gSwap
 
-/-! ## Step V9's emitter refuses the query -/
+/-! ## Step V9's emitter and the query (V11.0)
 
-/-- error: #logic_pair_source: a guard whose body `var` is not a pair -/
-#guard_msgs in #logic_pair_source Cleap.Bridge.P11Query.qa
+Until step V11 the pin here was `#logic_pair_source Cleap.Bridge.P11Query.qa` refused with
+"a guard whose body `var` is not a pair" (V9's rule read a result built with `.mk` and a binding
+guard). Since step V11.4 the emitter's joint route accepts the query; the command is run once, in
+`Cleap.Bridge.B8Client`, so that its declarations are emitted in one module. -/
 
 /-! ## The control: atom equality instead of the alias -/
 

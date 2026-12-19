@@ -49,6 +49,8 @@ migrated=(
   # Step B8 (doc/TASK-B8.md): the claims of the milestone query from its joint source theorem.
   'Cleap/Bridge/B8Client.lean' 'Cleap/Bridge/B8Refusals.lean' 'Cleap/Bridge/B8Bypass.lean'
   'Cleap/Bridge/B8Diamond.lean' 'Cleap/Bridge/B8Abbrev.lean'
+  # Step V11 (doc/TASK-V11.md): the joint source theorem, generated.
+  'Cleap/Bridge/PairEnvJoint.lean' 'Cleap/Bridge/PairEnvAtom.lean' 'Cleap/Bridge/V11Tests.lean'
   # Step P12 (doc/TASK-P12.md): matched pairs, keys and legality.
   'Cleap/Bridge/P12Tests.lean'
   # Step P6 (doc/TASK-P6.md): the generic client, the owner's public and internal modules.
