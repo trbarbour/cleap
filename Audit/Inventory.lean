@@ -33,6 +33,7 @@ def exampleModules : List Entry := [
     (`Audit.InventoryMain, ""),
     (`Audit.InventoryTests, "tooling leaf"),
     (`Audit.Main, "tooling leaf"),
+    (`Audit.TestSubjects, "tooling leaf"),
     (`Bench, ""),
     (`BenchY4, ""),
     (`Cleap.Bridge.AllocRec, "registers a claim for one allocating recursion"),

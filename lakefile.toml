@@ -31,7 +31,7 @@ name = "AuditFixtures"
 # The exception list for `Classical.choice` that the audit enforces (rule R9, doc/TASK-A1.md).
 [[lean_lib]]
 name = "AuditData"
-roots = ["Audit.Exceptions", "Audit.ExceptionData"]
+roots = ["Audit.Exceptions", "Audit.ExceptionData", "Audit.TestSubjects"]
 
 # Step E4 (doc/TASK-E4.md H1): the rest of the module inventory; `Cleap.Meta.Inventory` holds the
 # library part. A leaf of tooling: nothing in the library imports it.

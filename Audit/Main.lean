@@ -37,6 +37,7 @@ Exit code 0 when no rule is violated, 1 on a violation, 2 on bad arguments.
 import Lean
 import Cleap.Meta.Audit
 import Audit.ExceptionData
+import Audit.TestSubjects
 import Audit.Inventory
 
 open Lean
@@ -330,14 +331,17 @@ def classicalNeeds (env : Environment) (scope : Array Name) : StateM AxiomMemo (
 
 /-- The violations and warnings of R9. -/
 def checkExceptions (env : Environment) (needs : Array Need) (groups : List ExceptionGroup)
-    (wholeList : Bool) (deliberate : List ExceptionGroup := []) (scope : NameSet := {}) :
+    (wholeList : Bool) (deliberate : List ExceptionGroup := []) (scope : NameSet := {})
+    (deliberateWhole : Bool := wholeList) :
     StateM AxiomMemo (List Violation × List String) := do
   let mut vs : List Violation := []
   let mut warns : List String := []
   -- The list itself is checked only on a run over the default profile modules, where every
   -- listed name must exist (a fixture run loads other modules).
   let groupsChecked := if wholeList then groups else []
-  let deliberateChecked := if wholeList then deliberate else []
+  -- The deliberate uses live in an example module, so their names are checked only on a run that
+  -- loaded the whole main environment (`deliberateWhole`), not merely the default profile roots.
+  let deliberateChecked := if deliberateWhole then deliberate else []
   -- Deliberate uses (E4.3b): every name exists, every entry in R9's scope (`scope`; a declaration
   -- removed by `--exclude` is not judged) is still needed (else the test has lost its subject: a
   -- violation, not a warning), and no root is in a library module.
@@ -473,7 +477,7 @@ def main (args : List String) : IO UInt32 := do
   let ((r9, warns), memo) := (Audit.checkExceptions env needs list
     (cfg.selfTestList || cfg.profileRoots == Audit.defaultProfileRoots)
     (if cfg.selfTestList then [] else Audit.deliberate)
-    (scope.foldl (·.insert ·) {})).run memo
+    (scope.foldl (·.insert ·) {}) (!cfg.selfTestList && cfg.loadInventory)).run memo
   let ((count, vs0), _) ← (Audit.auditEnv cfg env memo).toIO ctx { env }
   let (vs, waived) := Audit.applyWaiver env vs0 cfg.loadInventory
   let fx := if cfg.loadInventory then Audit.checkFixtureAxioms env Audit.fixtureAxioms else []
