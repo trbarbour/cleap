@@ -105,6 +105,32 @@ theorem i4_order : atomCheck ctx [] deadAfterWrong = some (.deadField, .arg 0 x)
     preparePost ctx [] deadAfterWrong = .refused .deadField := by
   decide
 
+/-! ## I3, I4 through the walk: its diagnostics name the reason and the reference (X4) -/
+
+-- **I3 through the walk.** S9's `tX` posts on `x.0` with `x` undecided: `cleap_legal` fails and
+-- names the refused atom, the reason (a dead field) and the reference.
+/--
+error: cleap_legal: no congruence lemma closes the goal
+  LegalS ctx [] (N.L.guard g (Constraint.atom (ge1 (ID.arg 0 x))) N.L.zero)
+legality: atom ge1 (ID.arg 0 x) refused: some (RefusalReason.deadField, ID.arg 0 (ID.prog [0]))
+-/
+#guard_msgs in
+example : LegalS ctx [] tX := by
+  unfold tX
+  cleap_legal [N.L.Legal.guard, N.L.Legal.zero, N.L.Legal.bind, AtomLegal.of_check]
+
+-- **I4 through the walk.** S9's `tP` has the pair root `p` as an operand: a wrong type, naming
+-- `p`.
+/--
+error: cleap_legal: no congruence lemma closes the goal
+  LegalS ctx [] (N.L.guard g (Constraint.atom (ge1 p)) N.L.zero)
+legality: atom ge1 p refused: some (RefusalReason.wrongType, ID.prog [7])
+-/
+#guard_msgs in
+example : LegalS ctx [] tP := by
+  unfold tP
+  cleap_legal [N.L.Legal.guard, N.L.Legal.zero, N.L.Legal.bind, AtomLegal.of_check]
+
 /-! ## Z6: step S9's hand-built terms, legal by the walk -/
 
 /-- **Z6.** `p.0 ≥ 1`: legal by the walk, its atom premise closed by evaluation. -/

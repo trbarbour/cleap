@@ -1,6 +1,6 @@
 # Report: step S10 (legality per reference, stated through the preparation of a post)
 
-19 December 2026 · brief: `doc/TASK-S10.md` · design: `doc/DESIGN.md` D36, D41, L17, L19, Q27 · code: `KicsLean/Legal.lean` (the rule, the fold, the class), `KicsLean/Derive.lean` (the bridge's proof), `Cleap/Meta/Legal.lean` (the walk's lemmas), `Cleap/Meta/Connect.lean` (the emitted `T.L.Legal`) · tests: `Cleap/Bridge/S10Tests.lean`, `Cleap/Bridge/S10Surface.lean` (new), `Cleap/Tests/S5Legal.lean` (one proof) · trace: `doc/TRACE.md` §91
+19 December 2026 · brief: `doc/TASK-S10.md` · design: `doc/DESIGN.md` D36, D41, L17, L19, Q27 · code: `KicsLean/Legal.lean` (the rule, the fold, the class), `KicsLean/Derive.lean` (the bridge's proof), `Cleap/Meta/Legal.lean` (the walk's lemmas), `Cleap/Meta/Connect.lean` (the emitted `T.L.Legal`), `Cleap/Meta/MonoTac.lean` (the walk reports refused atoms) · tests: `Cleap/Bridge/S10Tests.lean`, `Cleap/Bridge/S10Surface.lean` (new), `Cleap/Tests/S5Legal.lean` (one proof) · trace: `doc/TRACE.md` §91
 
 **Status: complete, S10.1 to S10.4, with Z5 in the fallback form of I7.** Every theorem of the brief (Z1 to Z6) is proved or pinned and every test (I1 to I7) passes. `preparePost`, the search and every statement of `Cleap/Bridge/Statement.lean` are unchanged (no diff in `KicsLean/Prepare.lean`, `KicsLean/BranchSearch.lean` or `Statement.lean`). `RefsLegal` is unchanged too: since step S9 it already says "prepared, not refused".
 
@@ -22,8 +22,8 @@
 | Z6: S9's hand-built terms legal by the walk, by evaluation | Done | `z6_legal`, `tN_legal`, `tAl_legal`, `tAr_legal` (`cleap_legal`, atom premise by `AtomLegal.of_check` and `rfl`); derivations `z6_derivation`, `z6_nested`, `z6_alias`, `z6_alias'` through the bridge, with no hand proof at a branch (S9's `derivation_of_guards` did that by hand) |
 | I1 | Done | `i1`: both orders and one reference twice are legal, one opening each |
 | I2 | Done | `i2`, `tAl_legal`, `tAr_legal` |
-| I3 | Done | `i3`: `atomCheck` gives `(deadField, x.0)` |
-| I4 | Done | `i4`: `(wrongType, p)`; `i4_order`: a wrong first reference and a dead second one give `deadField`, as the search's reason does |
+| I3 | Done | `i3`: `atomCheck` gives `(deadField, x.0)`; through the walk, `cleap_legal` on S9's `tX` fails naming the atom, `deadField` and `x.0` (pinned with `#guard_msgs`; Codex's review: the walk collects the refusals of failed atom premises, `Cleap.Meta.MonoTac.atomDiagRef`, and reports them with its failure) |
+| I4 | Done | `i4`: `(wrongType, p)`, and through the walk on S9's `tP`; `i4_order`: a wrong first reference and a dead second one give `deadField`, as the search's reason does |
 | I6 | Done | `i6`, `i6_search` (section 2, F5) |
 | I7 | Pinned | `Cleap/Bridge/S10Surface.lean`: `atom!(m ≤ p.1)` is refused by `@[logic]` ("`Prod.fst` is called rigidly (tier 2), but an argument type is not connected to the runtime (J1)"); with `match p with | (a, _) => atom!(m ≤ a)` the match site has no legality ("it calls `….i7_match.M1.L`, which has no legality proof") and a query calling it is declined ("products are declined: `Prod.L` has no legality predicate") |
 | X8: one evaluation | **Not as stated** | `x8` shows agreement (the children and the reason are functions of one prepared value). The search does not share that value: section 2, F4 **[Tim]** |

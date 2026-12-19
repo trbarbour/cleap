@@ -1818,7 +1818,7 @@ Complete (S10.1 to S10.4; Z5 in the fallback form of I7); `doc/reports/REPORT-S1
 
 | Facility | Requirement | Evidence |
 | --- | --- | --- |
-| S10.1: the rule per reference (X1): each reference a number, in scope or on a path of single-constructor parents; decided with diagnostics (X4, X5) | Q27, L17, L19 | `RefJust`, `AtomLegal`, `AtomRefs.legal`, `atomCheck`, `AtomLegal.of_check` (`KicsLean/Legal.lean`); `S10Tests.z1`, `i1`–`i4`, `i4_order` |
+| S10.1: the rule per reference (X1): each reference a number, in scope or on a path of single-constructor parents; decided with diagnostics (X4, X5) | Q27, L17, L19 | `RefJust`, `AtomLegal`, `AtomRefs.legal`, `atomCheck`, `AtomLegal.of_check` (`KicsLean/Legal.lean`); the walk's report of refused atoms (`atomDiagRef`, `Cleap/Meta/MonoTac.lean`); `S10Tests.z1`, `i1`–`i4`, `i4_order`, the walk on `tX`, `tP` |
 | S10.1: the fold (X2, Z2): non-refusal and reachability at a valid branch whose map decides the scope | D41, Q27 | `prepareRefs_ok_of_just`, `AtomLegal.prepare`; `S10Tests.z1_prepare` |
 | S10.2: `LegalProbe` through non-refusal (X3, Z3), validity premise; instances; agreement with the old statement | D41, L19 | `LegalProbe`, its `N.L`/`Bool.L` instances, `LegalProbe.ofRef`, `AtomRefs.prepare`, `prepared_eq_of_refsOK`; emitted `T.L.Legal.guard` (`Cleap/Meta/Connect.lean`) |
 | S10.2: the bridge re-proved (Z4, I5) | D41, L17 | `LegalS.refsLegal` (`KicsLean/Derive.lean`); every generated legality proof rebuilt unchanged |
