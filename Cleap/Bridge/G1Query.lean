@@ -46,20 +46,27 @@ namespace Cleap.Bridge.G1Query
 @[logic] def dblFree : N := let x : N := free; dbl x
 
 /--
-info: #logic_graph Cleap.Bridge.G1Query.dblFree public x: leading unknown 0, public root [0]
-added: [Cleap.Bridge.G1Query.dblFree.body,
+info: #logic_graph Cleap.Bridge.G1Query.dblFree: 1 public binder(s), in source order (the order of the public environment):
+  x: leading unknown 0, root [0]
+private leading unknowns: []
+names: read off the binders of `LogicSkel.Cleap.Bridge.G1Query.dblFree`, as the elaborator recorded them; positions and roots are checked by the kernel (`Cleap.Bridge.G1Query.dblFree.opened`, `Cleap.Bridge.G1Query.dblFree.pubsTyped`)
+added: [Cleap.Bridge.G1Query.dblFree.pubs,
+ Cleap.Bridge.G1Query.dblFree.sel,
+ Cleap.Bridge.G1Query.dblFree.body,
  Cleap.Bridge.G1Query.dblFree.opened,
- Cleap.Bridge.G1Query.dblFree.pub,
  Cleap.Bridge.G1Query.dblFree.graph,
+ Cleap.Bridge.G1Query.dblFree.pubsTyped,
+ Cleap.Bridge.G1Query.dblFree.pubsNodup,
+ Cleap.Bridge.G1Query.dblFree.pub,
  Cleap.Bridge.G1Query.dblFree.pubTyped]
 -/
 #guard_msgs in
 #logic_graph dblFree public x
 
 /--
-info: #logic_graph_sound Cleap.Bridge.G1Query.dblFree: public root [0]
+info: #logic_graph_sound Cleap.Bridge.G1Query.dblFree: public roots [[0]]
 Cleap.Bridge.G1Query.dblFree.sndAt: 6 rule applications: Cleap.Bridge.PairRec.Snd.recNat ×1, Cleap.Bridge.PairSound.Snd.var ×2, Cleap.Bridge.PairSound.Snd.nzero ×1, Cleap.Bridge.PairSound.Snd.succ ×2
-Cleap.Bridge.G1Query.dblFree.snd: derived from Cleap.Bridge.G1Query.dblFree.sndAt by the `let` rule (snd_of_open)
+Cleap.Bridge.G1Query.dblFree.snd: derived from Cleap.Bridge.G1Query.dblFree.sndAt by the `let` rule (snd_of_openN)
 added: [Cleap.Bridge.G1Query.dblFree.sndAt,
  Cleap.Bridge.G1Query.dblFree.graphSound,
  Cleap.Bridge.G1Query.dblFree.soundAt,
@@ -69,9 +76,10 @@ added: [Cleap.Bridge.G1Query.dblFree.sndAt,
 #logic_graph_sound dblFree
 
 /--
-info: #logic_graph_covers Cleap.Bridge.G1Query.dblFree at Cleap.Bridge.defaultSchedule: public root [0]
+info: #logic_graph_covers Cleap.Bridge.G1Query.dblFree at Cleap.Bridge.defaultSchedule: public roots [[0]]
+route: resource growth and the solver's progress along a leaf
 Cleap.Bridge.G1Query.dblFree.cmpAt: 13 rule applications: Cleap.Bridge.PairRec.CmpF.recNat ×1, Cleap.Bridge.PairComplete.Cmp.var ×2, Cleap.Bridge.PairCompleteF.Cmp.toF ×2, Cleap.Bridge.PairComplete.Cmp.nzero ×1, Cleap.Bridge.PairComplete.Supp.zero ×1, Cleap.Bridge.PairRecGen.CmpF.succ ×2, Cleap.Bridge.PairComplete.Supp.succ ×2, KicsLean.N.L.Approx.succ ×2
-Cleap.Bridge.G1Query.dblFree.cmpF: derived from Cleap.Bridge.G1Query.dblFree.cmpAt by the `let` rule (cmpF_of_open, realisation premise realizes_nat)
+Cleap.Bridge.G1Query.dblFree.cmpF: derived from Cleap.Bridge.G1Query.dblFree.cmpAt by the `let` rule (cmpF_of_openN; each public value completed at its own root)
 added: [Cleap.Bridge.G1Query.dblFree.cmpAt,
  Cleap.Bridge.G1Query.dblFree.cmpF,
  Cleap.Bridge.G1Query.dblFree.graphCovers,
@@ -135,20 +143,27 @@ example : Cleap.Bridge.SourceSound dblFree.ctx (source% dblFree) Cleap.Bridge.sc
 @[logic] def succFree : N := let x : N := free; let y : N := free; atom!(y = x + 1) &> y
 
 /--
-info: #logic_graph Cleap.Bridge.G1Query.succFree public x: leading unknown 0, public root [0]
-added: [Cleap.Bridge.G1Query.succFree.body,
+info: #logic_graph Cleap.Bridge.G1Query.succFree: 1 public binder(s), in source order (the order of the public environment):
+  x: leading unknown 0, root [0]
+private leading unknowns: [y (1)]
+names: read off the binders of `LogicSkel.Cleap.Bridge.G1Query.succFree`, as the elaborator recorded them; positions and roots are checked by the kernel (`Cleap.Bridge.G1Query.succFree.opened`, `Cleap.Bridge.G1Query.succFree.pubsTyped`)
+added: [Cleap.Bridge.G1Query.succFree.pubs,
+ Cleap.Bridge.G1Query.succFree.sel,
+ Cleap.Bridge.G1Query.succFree.body,
  Cleap.Bridge.G1Query.succFree.opened,
- Cleap.Bridge.G1Query.succFree.pub,
  Cleap.Bridge.G1Query.succFree.graph,
+ Cleap.Bridge.G1Query.succFree.pubsTyped,
+ Cleap.Bridge.G1Query.succFree.pubsNodup,
+ Cleap.Bridge.G1Query.succFree.pub,
  Cleap.Bridge.G1Query.succFree.pubTyped]
 -/
 #guard_msgs in
 #logic_graph succFree public x
 
 /--
-info: #logic_graph_sound Cleap.Bridge.G1Query.succFree: public root [0]
+info: #logic_graph_sound Cleap.Bridge.G1Query.succFree: public roots [[0]]
 Cleap.Bridge.G1Query.succFree.sndAt: 7 rule applications: Cleap.Bridge.PairSound.Snd.let_ ×1, Cleap.Bridge.PairSound.Snd.free ×1, Cleap.Bridge.PairSound.Snd.atom ×1, Cleap.Bridge.PairSound.OpsRel.cons ×2, Cleap.Bridge.PairSound.OpsRel.nil ×1, Cleap.Bridge.PairSound.Snd.var ×1
-Cleap.Bridge.G1Query.succFree.snd: derived from Cleap.Bridge.G1Query.succFree.sndAt by the `let` rule (snd_of_open)
+Cleap.Bridge.G1Query.succFree.snd: derived from Cleap.Bridge.G1Query.succFree.sndAt by the `let` rule (snd_of_openN)
 added: [Cleap.Bridge.G1Query.succFree.sndAt,
  Cleap.Bridge.G1Query.succFree.graphSound,
  Cleap.Bridge.G1Query.succFree.soundAt,
@@ -158,9 +173,10 @@ added: [Cleap.Bridge.G1Query.succFree.sndAt,
 #logic_graph_sound succFree
 
 /--
-info: #logic_graph_covers Cleap.Bridge.G1Query.succFree at Cleap.Bridge.defaultSchedule: public root [0]
+info: #logic_graph_covers Cleap.Bridge.G1Query.succFree at Cleap.Bridge.defaultSchedule: public roots [[0]]
+route: resource growth and the solver's progress along a leaf
 Cleap.Bridge.G1Query.succFree.cmpAt: 7 rule applications: Cleap.Bridge.PairGenRules.CmpF.letC ×1, Cleap.Bridge.PairCompleteF.Cmp.toF ×2, Cleap.Bridge.PairComplete.Cmp.free ×1, Cleap.Bridge.PairComplete.Supp.hole ×1, Cleap.Bridge.PairRoute.CmpF.atom ×1, Cleap.Bridge.PairComplete.Cmp.var ×1
-Cleap.Bridge.G1Query.succFree.cmpF: derived from Cleap.Bridge.G1Query.succFree.cmpAt by the `let` rule (cmpF_of_open, realisation premise realizes_nat)
+Cleap.Bridge.G1Query.succFree.cmpF: derived from Cleap.Bridge.G1Query.succFree.cmpAt by the `let` rule (cmpF_of_openN; each public value completed at its own root)
 added: [Cleap.Bridge.G1Query.succFree.cmpAt,
  Cleap.Bridge.G1Query.succFree.cmpF,
  Cleap.Bridge.G1Query.succFree.graphCovers,
@@ -305,7 +321,7 @@ theorem succFree_evidence_sound (v : Val .nat) :
 @[logic] def g1bare : N := let x : N := free; N.succ x
 
 /--
-error: #logic_graph: name the public binder: `#logic_graph Cleap.Bridge.G1Query.g1bare public x`, `x` one of the leading unknowns [x] (A4 of doc/TASK-G2.md: position decides nothing)
+error: #logic_graph: name the public binders: `#logic_graph Cleap.Bridge.G1Query.g1bare public x …`, each one of the leading unknowns [x] (position decides nothing)
 -/
 #guard_msgs in
 #logic_graph g1bare
@@ -317,18 +333,20 @@ error: #logic_graph: `y` is not a leading unknown of `Cleap.Bridge.G1Query.g1bar
 #logic_graph g1bare public y
 
 /--
-error: #logic_graph_sound: missing [Cleap.Bridge.G1Query.g1bare.body,
+error: #logic_graph_sound: missing [Cleap.Bridge.G1Query.g1bare.pubs,
+ Cleap.Bridge.G1Query.g1bare.sel,
+ Cleap.Bridge.G1Query.g1bare.body,
  Cleap.Bridge.G1Query.g1bare.opened,
- Cleap.Bridge.G1Query.g1bare.pub,
  Cleap.Bridge.G1Query.g1bare.graph,
- Cleap.Bridge.G1Query.g1bare.pubTyped]: run `#logic_graph Cleap.Bridge.G1Query.g1bare public x` first
+ Cleap.Bridge.G1Query.g1bare.pubsTyped,
+ Cleap.Bridge.G1Query.g1bare.pubsNodup]: run `#logic_graph Cleap.Bridge.G1Query.g1bare public x` first
 -/
 #guard_msgs in
 #logic_graph_sound g1bare
 
 -- A second request for the same query: nothing is overwritten.
 /--
-error: #logic_graph: `Cleap.Bridge.G1Query.dblFree.body` already exists; the generator does not overwrite or reuse it
+error: #logic_graph: `Cleap.Bridge.G1Query.dblFree.pubs` already exists; the generator does not overwrite or reuse it
 -/
 #guard_msgs in
 #logic_graph dblFree public x

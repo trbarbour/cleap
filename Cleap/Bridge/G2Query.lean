@@ -15,7 +15,9 @@ about a query's program is proved by hand.
   renamed: same named public binder, the same open term (so the same user graph). With the other
   binder named public: a different graph, and a theorem that it differs.
 * **T3 (A5).** A body that never reads its public binder: graph, soundness and coverage.
-* **T4 (A6).** Without leaf progress, coverage is refused by name; the graph and soundness stand.
+* **T4 (A6).** Without leaf progress, coverage of a program that posts an atom is refused by name;
+  the graph and soundness stand. (Since step G3 a program with no atom is covered there, with no
+  solver premise: `Cleap/Bridge/G3Query.lean`, T5; this test's query therefore posts an atom.)
 * **B3, A8 (G2.4).** The closed halves and the closed claims depend on the open evidence: checked
   on the declarations' dependencies, not by `rfl` between proofs.
 * **T5–T7, B4 (G2.5).** Cuts reported as events beside the results: a witness beside a fuel cut,
@@ -132,20 +134,27 @@ theorem t1_same_answers :
 @[logic] def succFreeSw : N := let y : N := free; let x : N := free; atom!(y = x + 1) &> y
 
 /--
-info: #logic_graph Cleap.Bridge.G2Query.succFreeSw public x: leading unknown 1, public root [1]
-added: [Cleap.Bridge.G2Query.succFreeSw.body,
+info: #logic_graph Cleap.Bridge.G2Query.succFreeSw: 1 public binder(s), in source order (the order of the public environment):
+  x: leading unknown 1, root [1]
+private leading unknowns: [y (0)]
+names: read off the binders of `LogicSkel.Cleap.Bridge.G2Query.succFreeSw`, as the elaborator recorded them; positions and roots are checked by the kernel (`Cleap.Bridge.G2Query.succFreeSw.opened`, `Cleap.Bridge.G2Query.succFreeSw.pubsTyped`)
+added: [Cleap.Bridge.G2Query.succFreeSw.pubs,
+ Cleap.Bridge.G2Query.succFreeSw.sel,
+ Cleap.Bridge.G2Query.succFreeSw.body,
  Cleap.Bridge.G2Query.succFreeSw.opened,
- Cleap.Bridge.G2Query.succFreeSw.pub,
  Cleap.Bridge.G2Query.succFreeSw.graph,
+ Cleap.Bridge.G2Query.succFreeSw.pubsTyped,
+ Cleap.Bridge.G2Query.succFreeSw.pubsNodup,
+ Cleap.Bridge.G2Query.succFreeSw.pub,
  Cleap.Bridge.G2Query.succFreeSw.pubTyped]
 -/
 #guard_msgs in
 #logic_graph succFreeSw public x
 
 /--
-info: #logic_graph_sound Cleap.Bridge.G2Query.succFreeSw: public root [1]
+info: #logic_graph_sound Cleap.Bridge.G2Query.succFreeSw: public roots [[1]]
 Cleap.Bridge.G2Query.succFreeSw.sndAt: 7 rule applications: Cleap.Bridge.PairSound.Snd.let_ ×1, Cleap.Bridge.PairSound.Snd.free ×1, Cleap.Bridge.PairSound.Snd.atom ×1, Cleap.Bridge.PairSound.OpsRel.cons ×2, Cleap.Bridge.PairSound.OpsRel.nil ×1, Cleap.Bridge.PairSound.Snd.var ×1
-Cleap.Bridge.G2Query.succFreeSw.snd: derived from Cleap.Bridge.G2Query.succFreeSw.sndAt by the `let` rule (snd_of_open)
+Cleap.Bridge.G2Query.succFreeSw.snd: derived from Cleap.Bridge.G2Query.succFreeSw.sndAt by the `let` rule (snd_of_openN)
 added: [Cleap.Bridge.G2Query.succFreeSw.sndAt,
  Cleap.Bridge.G2Query.succFreeSw.graphSound,
  Cleap.Bridge.G2Query.succFreeSw.soundAt,
@@ -155,9 +164,10 @@ added: [Cleap.Bridge.G2Query.succFreeSw.sndAt,
 #logic_graph_sound succFreeSw
 
 /--
-info: #logic_graph_covers Cleap.Bridge.G2Query.succFreeSw at Cleap.Bridge.defaultSchedule: public root [1]
+info: #logic_graph_covers Cleap.Bridge.G2Query.succFreeSw at Cleap.Bridge.defaultSchedule: public roots [[1]]
+route: resource growth and the solver's progress along a leaf
 Cleap.Bridge.G2Query.succFreeSw.cmpAt: 7 rule applications: Cleap.Bridge.PairGenRules.CmpF.letC ×1, Cleap.Bridge.PairCompleteF.Cmp.toF ×2, Cleap.Bridge.PairComplete.Cmp.free ×1, Cleap.Bridge.PairComplete.Supp.hole ×1, Cleap.Bridge.PairRoute.CmpF.atom ×1, Cleap.Bridge.PairComplete.Cmp.var ×1
-Cleap.Bridge.G2Query.succFreeSw.cmpF: derived from Cleap.Bridge.G2Query.succFreeSw.cmpAt by the `let` rule (cmpF_of_open, realisation premise realizes_nat)
+Cleap.Bridge.G2Query.succFreeSw.cmpF: derived from Cleap.Bridge.G2Query.succFreeSw.cmpAt by the `let` rule (cmpF_of_openN; each public value completed at its own root)
 added: [Cleap.Bridge.G2Query.succFreeSw.cmpAt,
  Cleap.Bridge.G2Query.succFreeSw.cmpF,
  Cleap.Bridge.G2Query.succFreeSw.graphCovers,
@@ -178,11 +188,18 @@ theorem t2_same_graph (x : Nat) (v : Val .nat) :
 @[logic] def succFreeRn : N := let a : N := free; let b : N := free; atom!(b = a + 1) &> b
 
 /--
-info: #logic_graph Cleap.Bridge.G2Query.succFreeRn public a: leading unknown 0, public root [0]
-added: [Cleap.Bridge.G2Query.succFreeRn.body,
+info: #logic_graph Cleap.Bridge.G2Query.succFreeRn: 1 public binder(s), in source order (the order of the public environment):
+  a: leading unknown 0, root [0]
+private leading unknowns: [b (1)]
+names: read off the binders of `LogicSkel.Cleap.Bridge.G2Query.succFreeRn`, as the elaborator recorded them; positions and roots are checked by the kernel (`Cleap.Bridge.G2Query.succFreeRn.opened`, `Cleap.Bridge.G2Query.succFreeRn.pubsTyped`)
+added: [Cleap.Bridge.G2Query.succFreeRn.pubs,
+ Cleap.Bridge.G2Query.succFreeRn.sel,
+ Cleap.Bridge.G2Query.succFreeRn.body,
  Cleap.Bridge.G2Query.succFreeRn.opened,
- Cleap.Bridge.G2Query.succFreeRn.pub,
  Cleap.Bridge.G2Query.succFreeRn.graph,
+ Cleap.Bridge.G2Query.succFreeRn.pubsTyped,
+ Cleap.Bridge.G2Query.succFreeRn.pubsNodup,
+ Cleap.Bridge.G2Query.succFreeRn.pub,
  Cleap.Bridge.G2Query.succFreeRn.pubTyped]
 -/
 #guard_msgs in
@@ -195,11 +212,18 @@ example : succFreeRn.body = succFree.body := rfl
 @[logic] def succFreeY : N := let x : N := free; let y : N := free; atom!(y = x + 1) &> y
 
 /--
-info: #logic_graph Cleap.Bridge.G2Query.succFreeY public y: leading unknown 1, public root [1]
-added: [Cleap.Bridge.G2Query.succFreeY.body,
+info: #logic_graph Cleap.Bridge.G2Query.succFreeY: 1 public binder(s), in source order (the order of the public environment):
+  y: leading unknown 1, root [1]
+private leading unknowns: [x (0)]
+names: read off the binders of `LogicSkel.Cleap.Bridge.G2Query.succFreeY`, as the elaborator recorded them; positions and roots are checked by the kernel (`Cleap.Bridge.G2Query.succFreeY.opened`, `Cleap.Bridge.G2Query.succFreeY.pubsTyped`)
+added: [Cleap.Bridge.G2Query.succFreeY.pubs,
+ Cleap.Bridge.G2Query.succFreeY.sel,
+ Cleap.Bridge.G2Query.succFreeY.body,
  Cleap.Bridge.G2Query.succFreeY.opened,
- Cleap.Bridge.G2Query.succFreeY.pub,
  Cleap.Bridge.G2Query.succFreeY.graph,
+ Cleap.Bridge.G2Query.succFreeY.pubsTyped,
+ Cleap.Bridge.G2Query.succFreeY.pubsNodup,
+ Cleap.Bridge.G2Query.succFreeY.pub,
  Cleap.Bridge.G2Query.succFreeY.pubTyped]
 -/
 #guard_msgs in
@@ -233,20 +257,27 @@ set_option linter.unusedVariables false in
 @[logic] def constQ : N := let x : N := free; N.succ N.zero
 
 /--
-info: #logic_graph Cleap.Bridge.G2Query.constQ public x: leading unknown 0, public root [0] (not read by the program: an unconstrained input, A5)
-added: [Cleap.Bridge.G2Query.constQ.body,
+info: #logic_graph Cleap.Bridge.G2Query.constQ: 1 public binder(s), in source order (the order of the public environment):
+  x: leading unknown 0, root [0] (not read by the program: an unconstrained input; root from allocation)
+private leading unknowns: []
+names: read off the binders of `LogicSkel.Cleap.Bridge.G2Query.constQ`, as the elaborator recorded them; positions and roots are checked by the kernel (`Cleap.Bridge.G2Query.constQ.opened`, `Cleap.Bridge.G2Query.constQ.pubsTyped`)
+added: [Cleap.Bridge.G2Query.constQ.pubs,
+ Cleap.Bridge.G2Query.constQ.sel,
+ Cleap.Bridge.G2Query.constQ.body,
  Cleap.Bridge.G2Query.constQ.opened,
- Cleap.Bridge.G2Query.constQ.pub,
  Cleap.Bridge.G2Query.constQ.graph,
+ Cleap.Bridge.G2Query.constQ.pubsTyped,
+ Cleap.Bridge.G2Query.constQ.pubsNodup,
+ Cleap.Bridge.G2Query.constQ.pub,
  Cleap.Bridge.G2Query.constQ.pubTyped]
 -/
 #guard_msgs in
 #logic_graph constQ public x
 
 /--
-info: #logic_graph_sound Cleap.Bridge.G2Query.constQ: public root [0]
+info: #logic_graph_sound Cleap.Bridge.G2Query.constQ: public roots [[0]]
 Cleap.Bridge.G2Query.constQ.sndAt: 2 rule applications: Cleap.Bridge.PairSound.Snd.succ ×1, Cleap.Bridge.PairSound.Snd.nzero ×1
-Cleap.Bridge.G2Query.constQ.snd: derived from Cleap.Bridge.G2Query.constQ.sndAt by the `let` rule (snd_of_open)
+Cleap.Bridge.G2Query.constQ.snd: derived from Cleap.Bridge.G2Query.constQ.sndAt by the `let` rule (snd_of_openN)
 added: [Cleap.Bridge.G2Query.constQ.sndAt,
  Cleap.Bridge.G2Query.constQ.graphSound,
  Cleap.Bridge.G2Query.constQ.soundAt,
@@ -256,9 +287,10 @@ added: [Cleap.Bridge.G2Query.constQ.sndAt,
 #logic_graph_sound constQ
 
 /--
-info: #logic_graph_covers Cleap.Bridge.G2Query.constQ at Cleap.Bridge.defaultSchedule: public root [0]
+info: #logic_graph_covers Cleap.Bridge.G2Query.constQ at Cleap.Bridge.defaultSchedule: public roots [[0]]
+route: resource growth and the solver's progress along a leaf
 Cleap.Bridge.G2Query.constQ.cmpAt: 3 rule applications: Cleap.Bridge.PairRecGen.CmpF.succ ×1, Cleap.Bridge.PairCompleteF.Cmp.toF ×1, Cleap.Bridge.PairComplete.Cmp.nzero ×1
-Cleap.Bridge.G2Query.constQ.cmpF: derived from Cleap.Bridge.G2Query.constQ.cmpAt by the `let` rule (cmpF_of_open, realisation premise realizes_nat)
+Cleap.Bridge.G2Query.constQ.cmpF: derived from Cleap.Bridge.G2Query.constQ.cmpAt by the `let` rule (cmpF_of_openN; each public value completed at its own root)
 added: [Cleap.Bridge.G2Query.constQ.cmpAt,
  Cleap.Bridge.G2Query.constQ.cmpF,
  Cleap.Bridge.G2Query.constQ.graphCovers,
@@ -299,24 +331,31 @@ def noLeafSched : KicsLean.ISchedule :=
 theorem noLeafSched_resource : Cleap.Bridge.ResourceProgress noLeafSched :=
   Cleap.Bridge.defaultSchedule_resource
 
-/-- A query for T4. -/
-@[logic] def leafQ : N := let x : N := free; N.succ x
+/-- A query for T4: it posts an atom, so it needs the solver's progress. -/
+@[logic] def leafQ : N := let x : N := free; let y : N := free; atom!(y = x + 1) &> y
 
 /--
-info: #logic_graph Cleap.Bridge.G2Query.leafQ public x: leading unknown 0, public root [0]
-added: [Cleap.Bridge.G2Query.leafQ.body,
+info: #logic_graph Cleap.Bridge.G2Query.leafQ: 1 public binder(s), in source order (the order of the public environment):
+  x: leading unknown 0, root [0]
+private leading unknowns: [y (1)]
+names: read off the binders of `LogicSkel.Cleap.Bridge.G2Query.leafQ`, as the elaborator recorded them; positions and roots are checked by the kernel (`Cleap.Bridge.G2Query.leafQ.opened`, `Cleap.Bridge.G2Query.leafQ.pubsTyped`)
+added: [Cleap.Bridge.G2Query.leafQ.pubs,
+ Cleap.Bridge.G2Query.leafQ.sel,
+ Cleap.Bridge.G2Query.leafQ.body,
  Cleap.Bridge.G2Query.leafQ.opened,
- Cleap.Bridge.G2Query.leafQ.pub,
  Cleap.Bridge.G2Query.leafQ.graph,
+ Cleap.Bridge.G2Query.leafQ.pubsTyped,
+ Cleap.Bridge.G2Query.leafQ.pubsNodup,
+ Cleap.Bridge.G2Query.leafQ.pub,
  Cleap.Bridge.G2Query.leafQ.pubTyped]
 -/
 #guard_msgs in
 #logic_graph leafQ public x
 
 /--
-info: #logic_graph_sound Cleap.Bridge.G2Query.leafQ: public root [0]
-Cleap.Bridge.G2Query.leafQ.sndAt: 2 rule applications: Cleap.Bridge.PairSound.Snd.succ ×1, Cleap.Bridge.PairSound.Snd.var ×1
-Cleap.Bridge.G2Query.leafQ.snd: derived from Cleap.Bridge.G2Query.leafQ.sndAt by the `let` rule (snd_of_open)
+info: #logic_graph_sound Cleap.Bridge.G2Query.leafQ: public roots [[0]]
+Cleap.Bridge.G2Query.leafQ.sndAt: 7 rule applications: Cleap.Bridge.PairSound.Snd.let_ ×1, Cleap.Bridge.PairSound.Snd.free ×1, Cleap.Bridge.PairSound.Snd.atom ×1, Cleap.Bridge.PairSound.OpsRel.cons ×2, Cleap.Bridge.PairSound.OpsRel.nil ×1, Cleap.Bridge.PairSound.Snd.var ×1
+Cleap.Bridge.G2Query.leafQ.snd: derived from Cleap.Bridge.G2Query.leafQ.sndAt by the `let` rule (snd_of_openN)
 added: [Cleap.Bridge.G2Query.leafQ.sndAt,
  Cleap.Bridge.G2Query.leafQ.graphSound,
  Cleap.Bridge.G2Query.leafQ.soundAt,
@@ -326,7 +365,7 @@ added: [Cleap.Bridge.G2Query.leafQ.sndAt,
 #logic_graph_sound leafQ
 
 /--
-error: #logic_graph_covers: the schedule `Cleap.Bridge.G2Query.noLeafSched` has no registered progress of its solver along a leaf (`Cleap.Bridge.LeafProgress`) (`@[logic_schedule_fact]`): coverage is refused; the graph and its soundness do not need it
+error: #logic_graph_covers: the schedule `Cleap.Bridge.G2Query.noLeafSched` has no registered progress of its solver along a leaf (`@[logic_schedule_fact]`), and the program is not proved free of atoms: the reader classifies the program as joint (`Cleap.Bridge.G2Query.leafQ.L` may post an atom). Coverage is refused; the graph and its soundness do not need it
 -/
 #guard_msgs in
 #logic_graph_covers leafQ at noLeafSched
@@ -360,10 +399,12 @@ info: [`Cleap.Bridge.G1Query.dblFree.sndAt, `Cleap.Bridge.G1Query.dblFree.opened
 #eval directDeps ``dblFree.snd [``dblFree.sndAt, ``dblFree.opened]
 
 /--
-info: [`Cleap.Bridge.G1Query.dblFree.cmpAt, `Cleap.Bridge.G1Query.dblFree.opened, `Cleap.Bridge.G1Query.dblFree.pubTyped]
+info: [`Cleap.Bridge.G1Query.dblFree.cmpAt, `Cleap.Bridge.G1Query.dblFree.opened, `Cleap.Bridge.G1Query.dblFree.pubsNodup,
+  `Cleap.Bridge.G1Query.dblFree.pubsTyped]
 -/
 #guard_msgs in
-#eval directDeps ``dblFree.cmpF [``dblFree.cmpAt, ``dblFree.opened, ``dblFree.pubTyped]
+#eval directDeps ``dblFree.cmpF
+  [``dblFree.cmpAt, ``dblFree.opened, ``dblFree.pubsNodup, ``dblFree.pubsTyped]
 
 /--
 info: [`Cleap.Bridge.G1Query.dblFree.snd]
