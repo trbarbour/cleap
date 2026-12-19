@@ -8,8 +8,9 @@ types (the classes of its instance arguments), and the facts the owner proves be
 
 The check (`Audit/Contract.lean`, run by `Cleap/Bridge/E6Contract.lean`) reports a capability of the
 table with no instance, an instance of the owner's with no row, an instance whose hypotheses on the
-fields are not its row's, an operation that is no field of its row's classes, and a fact that is not
-declared. A lift derived by `deriving Lifted` with a comparable shape is a reference test only
+fields are not its row's, an operation that is no field of its row's classes, a fact that is not
+declared, and (step E7.3) two instances of one class whose heads overlap and that the row doesn't
+declare as a specialisation. A lift derived by `deriving Lifted` with a comparable shape is a reference test only
 (`#owner_contract_reference`): equality of instance lists would enshrine accidental instances and
 demand unsupported ones (D42).
 
@@ -23,6 +24,19 @@ scope). The demand bound is one row: step P12 folded `DemandBound.Scoped` into `
 
 namespace Cleap.Std.Contract
 
+/-- **An intentional specialisation** (step E7.3, doc/TASK-E7.md M3): two instances of one class in a
+row whose heads overlap, declared on purpose, with the reason. Undeclared, two providers for an
+overlapping head fail the contract check (C7): which one a client gets would depend on priority and
+order of declaration. -/
+structure Specialisation where
+  /-- The more general instance. -/
+  general : Lean.Name
+  /-- The instance that specialises it. -/
+  special : Lean.Name
+  /-- Why both are kept. -/
+  reason : String
+  deriving Repr, Inhabited
+
 /-- One capability of an owned lift. -/
 structure Row where
   /-- The capability, as D42 and the brief name it. -/
@@ -35,6 +49,8 @@ structure Row where
   fieldHyps : List Lean.Name := []
   /-- Facts the owner proves or defines beside the instances. -/
   facts : List Lean.Name := []
+  /-- Pairs of the row's instances with overlapping heads, kept on purpose (step E7.3, C7, C8). -/
+  specialisations : List Specialisation := []
   deriving Repr, Inhabited
 
 /-- The contract of one owned lift. -/

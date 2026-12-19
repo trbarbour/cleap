@@ -8,6 +8,10 @@ import Cleap.Tests.E6GateFixture
 import Cleap.Tests.E6GateJob
 import Cleap.Tests.E6GateJobGated
 import Cleap.Tests.E6GateJobLate
+import Cleap.Tests.E7GateBypass
+import Cleap.Tests.E7Shape
+import Cleap.Tests.E7ShapeInst
+import Cleap.Tests.E7ShapeGen
 import Cleap.Tests.Operators
 import Cleap.Tests.OpenAnswer
 import Cleap.Tests.SortedAnswers
