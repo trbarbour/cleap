@@ -2030,3 +2030,18 @@ Follows `doc/REVIEW-S11-V12-G1-P12-E6.md`. Design text only; two briefs amended 
 | `LegalHole` stays a separate class | Q24, D42 | Review, P12 item 2 |
 | Expected, examined, verdict met; bypasses in a fixture; one typing-shape instance; two providers; uniform groups | D29, D42, L13 | Both `instTypedShape` declarations and `groupOf` read; `doc/TASK-E7.md` |
 | B8: the expected proposition reconstructed; an instance mismatch tested. V11: compositional realisation; K6's queries named correctly (`m7` is satisfiable, `m8` the contradiction) | Q26, D34 | `P11Alias.lean` read; the two briefs' amendments |
+
+## 111. Step E7 (TASK-E7.md): fixtures, one instance, two providers, uniform groups
+
+Complete; `doc/reports/REPORT-E7.md`. No statement changed; nothing renamed; no pin of generated code moved.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| E7.1: one `TypedShape (Prod.L α β)` instance, `ProdInst`'s; synthesis in three import shapes | D42 (M1) | `Cleap/Std/ProdGen.lean` (removed); T1 in `Cleap/Tests/E7ShapeInst.lean`, `E7ShapeGen.lean`, `E7Shape.lean` |
+| E7.2: the gate audit's deliberate bypasses in a fixture; the ordinary jobs allow none | D29, D33 (M2) | `Cleap/Tests/E7GateBypass.lean` (fixture; its audit pinned); `Cleap/Bridge/AuditGates.lean` (pin `[]`); step 5 of `Audit/Coverage.lean`; T2 in `scripts/test-checks.sh` §8; CI2 |
+| E7.3: two providers for an overlapping head in one contract row fail unless declared a specialisation; stale declarations fail | D42 (M3) | `Specialisation` (`Cleap/Std/Contract.lean`); C7, C8, `headsOverlap` (`Audit/Contract.lean`); T3 `#guard`s there; CK1 |
+| E7.4: a mutual group has one classification | L13 (M4) | `uniformClass`, `groupOf` (`Audit/Types.lean`); T4 `#guard`s and the kernel's refusal pinned there; CT1 |
+| E7.4: proof profile for proofs and predicate families of a predicate group; the rest counted and pinned | L13 (M5) | `proofLike`, `pinnedData` (`Audit/Types.lean`), pinned in `Cleap/Bridge/AuditAll.lean`; fixture `Audit.Types.E7Large` |
+| E7.5: the record of selected instances retired | D42 (M6) | `Cleap/Meta/Capability.lean` (Y7's check keeps no record); T5 in `Cleap/Tests/E7Shape.lean` |
+| E7.6: the scope memo's guarantee is a fresh memo per run, not the hash | D29 (M7) | comments on `scopeKey`, `ScopeMemo`, `structuralViolationsM` (`Cleap/Meta/Audit.lean`) |
+| E7.6: expected, examined and verdict met per kind; gates marked as resting on the pin | D29 (M8) | `countsLine` (`Audit/Coverage.lean`, `#guard`); CI2 |
