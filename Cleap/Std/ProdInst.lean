@@ -1,6 +1,7 @@
 import Cleap.Std.ProdStep
 import Cleap.Std.ProdModel
 import KicsLean.SplitComplete
+import KicsLean.SortedGeneric
 
 /-!
 # Cleap.Std.ProdInst: the product owner's instances on the split interface (step P5.2)
@@ -392,6 +393,13 @@ instance instTermTyping : TermTyping (Prod.L α β) (α' × β') where
   probe_value hC ht h := ProdModel.probe_value hC ht h
   sem_value hσ h := ProdModel.sem_value hσ h
   decode_wellTyped h := ProdModel.decodePair_wellTyped h
+
+/-- **The constructors keep typing** (step V9, Fable's ruling): the owner's table `Prod.L.TY` has
+the four constructors `TypedShape` names, so `b &> x` and a choice over pairs type
+(`KicsLean.ensure.L_typed`). The generator emits this instance for every derived lift; the
+hand-written product owner lacked it. No premise on the fields. -/
+instance instTypedShape : TypedShape (Prod.L α β) (α' × β') :=
+  ⟨.fail, .cut, .choice, .guard⟩
 
 /-- **G3, the typed existence of an instance** for pairs (W2): the lemma `wellTyped_instance`
 (step P6; step P5's class `TypedInstance`), here stated at the pair. -/
