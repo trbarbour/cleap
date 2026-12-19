@@ -1485,6 +1485,37 @@ def checkReadable (q : Name) : MetaM Unit := do
   checkSlots q
   checkViewDeps q
 
+/-- **Which parts of a joint source statement differ** (step B8, C2; Fable's ruling 1): the
+components of `Cleap.Bridge.SourceLevelA` in the statement `got` that are not definitionally equal
+to those of the fixed statement `want`: the context, the reading (the term and its source type),
+the encoding, the program (and its type), the instances (the answer type and the joint semantics).
+Every component that differs is named. Diagnostic only: whether a statement is accepted is decided
+by comparing the whole statements, never by this. `none` when either is not a `SourceLevelA`
+application of eight arguments. -/
+def sourceLevelADiff (got want : Expr) : MetaM (Option (List String)) := do
+  let g := got.consumeMData
+  let w := want.consumeMData
+  unless g.isAppOfArity `Cleap.Bridge.SourceLevelA 8 && w.isAppOfArity `Cleap.Bridge.SourceLevelA 8 do
+    return none
+  let ga := g.getAppArgs
+  let wa := w.getAppArgs
+  let same (is : List Nat) : MetaM Bool :=
+    is.allM fun i => withNewMCtxDepth (isDefEq ga[i]! wa[i]!)
+  let parts : List (String × List Nat) :=
+    [("the context", [4]), ("the reading", [3, 5]), ("the encoding", [6]),
+     ("the program", [0, 7]), ("the instances", [1, 2])]
+  let mut out : List String := []
+  for (label, is) in parts do
+    unless ← same is do out := out ++ [label]
+  return some out
+
+/-- The line a refusal adds when a joint source statement differs from the fixed one (C2). -/
+def sourceDiffLine (got want : Expr) : MetaM MessageData := do
+  match ← sourceLevelADiff got want with
+  | some [] => return m!"\ndiffers in: no single component (the statements differ as a whole)"
+  | some ds => return m!"\ndiffers in: {", ".intercalate ds}"
+  | none => return m!""
+
 /-- Checks that `thm` proves the capability `c` of `q`, and registers it (K2). -/
 def registerCapability (thm q : Name) (c : Capability) (replaces? : Option Name := none)
     (origin : Option Name := none) : MetaM Unit := do
@@ -1501,7 +1532,7 @@ def registerCapability (thm q : Name) (c : Capability) (replaces? : Option Name 
     if c == .sourceRaw then
       throwError "logic: `{thm}` does not state the capability `sourceRaw` of `{q}`: the statement is fixed, with the term `source% {q}` and the registered encoding, over raw answers (step N2); expected{indentExpr stmt}"
     if c == .source then
-      throwError "logic: `{thm}` does not state the capability `source` of `{q}`: the statement is fixed, with the context `{q}.ctx`, the term `source% {q}` and the registered encoding (doc/TASK-S3.md, G1; step N2); expected{indentExpr stmt}\nA theorem about another term or encoding registers as `paired`; an equivalence with `source% {q}` gives the fixed statement (`Cleap.Bridge.SourceLevel.of_obs_iff`)."
+      throwError m!"logic: `{thm}` does not state the capability `source` of `{q}`: the statement is fixed, with the context `{q}.ctx`, the term `source% {q}` and the registered encoding (doc/TASK-S3.md, G1; step N2); expected{indentExpr stmt}\nA theorem about another term or encoding registers as `paired`; an equivalence with `source% {q}` gives the fixed statement (`Cleap.Bridge.SourceLevel.of_obs_iff`).{← sourceDiffLine ty stmt}"
     throwError "logic: `{thm}` does not state the capability `{c.name}` of `{q}`; expected{indentExpr stmt}"
   if c == .certified then
     let (hand, gen) ← claimEvidence thm q
@@ -2429,7 +2460,7 @@ def claimSummary (ci : ClaimInfo) (cov : Bool) : String :=
   let scope := if ci.universal then "every observation"
     else if ci.positives then "the listed observations, each shown to be one"
     else "conditional: a named list; an entry that isn't an observation is promised nothing"
-  if cov then s!"; schedule: {ci.schedule}; specification: {kind}; {scope}; threshold: per observation and fee slice"
+  if cov then s!"; schedule: {ci.schedule}; specification: {kind}; {scope}; threshold: per observation and fee slice; it gives a witnessed label and a representing valuation, not a displayed model"
   else s!"; every schedule; specification: {kind}"
 
 /-- **The relation a statement proves** (Y10): the head of the registered statement, joint,
@@ -2547,7 +2578,7 @@ elab "#logic_record " id:ident : command => do
       let counts ← countsText q thm ci
       let direct ← directText thm
       let detail := match c with
-        | .covered => s!"; specification: {ci.spec}{viewLawsText ci}; observations: {ci.scope}; schedule: {ci.schedule} (closer: {closer}); threshold: per observation and fee slice"
+        | .covered => s!"; specification: {ci.spec}{viewLawsText ci}; observations: {ci.scope}; schedule: {ci.schedule} (closer: {closer}); threshold: per observation and fee slice; it gives a witnessed label and a representing valuation, not a displayed model"
         | .sound => s!"; specification: {ci.spec}{viewLawsText ci}; candidates: every candidate of every round, at every schedule and fee slice, under every valuation and instance it represents"
         | .certified => s!"; scope: {ci.scope}; typed certification: {typed}"
         | _ => ""

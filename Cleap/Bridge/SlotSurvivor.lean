@@ -20,7 +20,7 @@ run_meta Lean.modifyEnv (fun env =>
 /--
 info: Cleap.Bridge.B5Tests.oneQ:
   certified: proved by Cleap.Bridge.B5Tests.oneQ_certB (registered); typed certification: the conjunction with typing (`Cleap.Bridge.B5Tests.oneQ.typed`, generated)
-  covered: proved by Cleap.Bridge.B5Tests.oneQ_covered (registered); schedule: Cleap.Bridge.B5Tests.ctlSched; specification: the reader's; every observation; threshold: per observation and fee slice
+  covered: proved by Cleap.Bridge.B5Tests.oneQ_covered (registered); schedule: Cleap.Bridge.B5Tests.ctlSched; specification: the reader's; every observation; threshold: per observation and fee slice; it gives a witnessed label and a representing valuation, not a displayed model
   sound: unsupported: no source soundness theorem registered (the soundness direction of the bridge with soundness of the search gives one, `Cleap.Bridge.SourceSound.of_semA`)
   certified and covered (the literal conjunction of the two, not correctness): derived (`Cleap.Bridge.certified_covered`), for every observation
 -/
