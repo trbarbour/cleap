@@ -1915,3 +1915,22 @@ P11.0 to P11.5 complete; P11.6 not met (stopped in the brief's order); `doc/repo
 | P11.4: two mutants measured against the query's term; the claims interface refuses them | Q27, D41 (I2, I3) | `i2_unsound`, `i3_covers_qa`, `i3_unsound` and the refusal pin (`P11Mutants.lean`) |
 | P11.5: a fresh client; the audit's inventory; the record | D29, D42 (I5, I6, I7) | `P11Client.lean`; `Audit/Inventory.lean`, `Cleap/Bridge/AuditAll.lean`; `#logic_record qa` pinned |
 | Gaps: the joint source theorems and characterisations by hand (`#logic_pair_source` refuses the query); keys and legality at a pair `match` site by hand; P11.6 | M1, M10 (G8) | REPORT-P11 F6 to F8 |
+
+## 97. Design round after steps NEG2, S10, V9, V10, E5, P10 and P11 (19 December)
+
+Follows `doc/REVIEW-NEG2-S10-V9-V10-E5-P10-P11.md`. Design text only; seven briefs. Sections 98 to 104 are reserved for B8, V11, P12, S11, G1, V12 and E6, in that order.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| The milestone's status: a proof of the design, not yet a facility; what certification, soundness and coverage each give on `qa` | D41, Q26, L17 | Review, first section; `CandCovers` read at `b87b655` |
+| An answer is displayed as its residual with an example instance labelled apart | D41, L17 | Review; planned with the display |
+| The claims command routes by capability, from a registered joint source theorem | D41, L15 | `doc/TASK-B8.md` |
+| The joint source theorem generated: a free pair as one root with a realisation law; a guard with the joint meaning; guard and result readers | D34, D38, Q26 | `doc/TASK-V11.md` |
+| A pair's post list is a superset of what the probe reaches; the key check over it can reject a term the search doesn't clash on | Q24, L19 | Run on Lean 4.25.0: `KeysOK` false, probe posts then fails; `doc/TASK-P12.md` N1 |
+| The demand bound as one class; keys and legality at a matched pair from the owner's lemmas; typed narrowing | Q24, Q27, D42 | `doc/TASK-P12.md` |
+| One preparation per visited post, with equality of the whole result | D36 | `doc/TASK-S11.md` |
+| The public graph at a fixed public assignment, before closed results are used for negation or capsules | D43, D36 | Lean, no axioms: `closed_same`, `graph_differs`; `doc/TASK-G1.md` |
+| A merge needs a typing context or a closed domain | D43 | Lean: the domain `x = y` isn't closed under merging |
+| Reachable support as the general rule; the region check looks at parents | Q25, D38 | Evaluated: a ghost parent and a self-parent pass `Regions.check`; `doc/TASK-V12.md` |
+| Gate coverage as expected against checked pairs; generated types recorded; the owner's capability contract | D29, D42, L13 | `doc/TASK-E6.md` |
+| A table of rounds 0 to 4 isn't a statement about every round | D41, D40 | `gEq8_rounds` read: `List.range 5` |
