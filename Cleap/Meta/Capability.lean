@@ -1051,6 +1051,98 @@ def registerView (thm q : Name) (replaces? : Option Name := none) : MetaM Unit :
     return
   throwError "logic: `{thm}` states neither the laws of a view (`Cleap.Bridge.ViewLaws`) nor a converse (`Cleap.Bridge.Lossless`) (Z6, Z7 of doc/TASK-B4.md), nor a fact of a supplied view (`Cleap.Bridge.ViewDefined`, `ViewPartialAt`, `SpecInhabited`, `SpecPositives`, `SpecEmpty`, `LossAt`; Y2, Y4 of doc/TASK-B5.md)"
 
+/-! ## Ownership where a query selects its runtime instances (step B7, B7.6, Y7)
+
+When a claim about `q` is generated or registered, the instances its statements select for `q`'s
+result type (the six claim instances: `NonDet`, `Normalize`, `Semantics`, `Simulates`, `TermTyping`,
+`BranchTerm`) are **recorded** (`selectedInstExt`), with every constant they are built from, so
+transported instances are looked through. Two checks follow:
+
+* **the probe**: the bound proof `q.bbranching`, which the coverage route consumes, must state its
+  bound for the same probe, the `BranchTerm` instance the search uses (the same declarations);
+* **the owner**: a constant of an owned lift (`T.L.…` for a type of `liftOwners`) among the selected
+  declarations must come from one of the owner's modules.
+
+A local experiment (an instance declared in a test, a bound proved under another probe) is allowed
+until it enters a public claim: only generation and registration of a claim check. -/
+
+/-- The declarations each query's claim instances were built from (Y7), as last selected. -/
+initialize selectedInstExt : MapExt (Array Name) ← registerMapExt `Cleap.Meta.selectedInstExt
+
+/-- The six claim instances for the result type `α` of `q`'s program, with the value type. -/
+def claimInstances (α : Expr) : MetaM (Array (Name × Expr)) := do
+  let β ← mkFreshExprMVar (mkSort levelOne)
+  let get (c : Name) (args : Array Expr) : MetaM (Name × Expr) := do
+    -- The class applied to its explicit arguments, its own instance parameters synthesized.
+    let arity ← forallTelescopeReducing (← inferType (← mkConstWithFreshMVarLevels c))
+      fun xs _ => pure xs.size
+    let t ← mkAppOptM c (args.map some ++ Array.replicate (arity - args.size) none)
+    let some i ← synthInstance? t
+      | throwError "logic: no instance{indentExpr (← instantiateMVars t)}\nfor the claims of a query whose result type is{indentExpr α}"
+    return (c, ← instantiateMVars i)
+  let sem ← get ``KicsLean.Semantics #[α, β]
+  let β ← instantiateMVars β
+  return #[← get ``KicsLean.NonDet #[α], ← get ``KicsLean.Normalize #[α], sem,
+    ← get ``KicsLean.Simulates #[α, β], ← get ``KicsLean.TermTyping #[α, β],
+    ← get ``KicsLean.BranchTerm #[α, β]]
+
+/-- **Y7's check** for `q`: records the selected declarations and checks the bound proof's probe and
+the owner of the head lift. Returns the selected declarations. A query with parameters is skipped
+(it has no single program). -/
+def checkSelectedInstances (q : Name) : MetaM (Array Name) := do
+  let some P ← programOf q | return #[]
+  let α ← forallTelescopeReducing (← inferType P) fun _ r => whnfR r
+  let insts ← claimInstances α
+  let mut selected : Array Name := #[]
+  for (c, i) in insts do
+    for n in ← instanceConsts s!"`{c}` instance" i do
+      unless selected.contains n do selected := selected.push n
+  -- Through transported instances: the declarations of the head lift that the selected ones are
+  -- built from (an instance by `Transport.simulates T.L.refIso …` brings `T.L.refIso`, …).
+  let env ← getEnv
+  if let some head := α.getAppFn.constName? then
+    let mut work := selected.filter (head.isPrefixOf ·)
+    while !work.isEmpty do
+      let n := work.back!
+      work := work.pop
+      if let some v := (env.find? n).bind (·.value?) then
+        for c in v.getUsedConstants do
+          if head.isPrefixOf c && !selected.contains c then
+            selected := selected.push c
+            work := work.push c
+  -- The probe of the bound proof (O7): the `BranchTerm` instance of `q.bbranching`'s statement.
+  if let some ci := env.find? (q ++ `bbranching) then
+    let body ← forallTelescopeReducing ci.type fun _ b => instantiateMVars b
+    if body.isAppOf ``KicsLean.BBranching then
+      let some (_, searchProbe) := insts.find? (·.1 == ``KicsLean.BranchTerm) | unreachable!
+      let mut boundProbe? : Option Expr := none
+      for a in body.getAppArgs do
+        if (← instantiateMVars (← inferType a)).isAppOf ``KicsLean.BranchTerm then boundProbe? := some a
+      if let some boundProbe := boundProbe? then
+        let sc ← instanceConsts "search's probe" searchProbe
+        let bc ← instanceConsts "bound proof's probe" boundProbe
+        unless bc.all sc.contains && sc.all bc.contains do
+          throwError "logic: the bound proof `{q ++ `bbranching}` is stated for the probe{indentExpr boundProbe}\nbut the search of `{q}`'s claims uses the probe{indentExpr searchProbe}\nso the bound is not about the search (Y7 of doc/TASK-B7.md)"
+  -- The owner of the head lift, through transported instances.
+  for o in liftOwners do
+    let L := liftedTypeName o.type
+    for n in selected do
+      if L.isPrefixOf n && n != L then
+        match moduleOf? env n with
+        | some m =>
+          unless o.modules.contains m do
+            throwError "logic: the claims of `{q}` select `{n}`, a declaration of the owned lift `{L}`, from the module `{m}`, outside its owner's modules ({o.modules}); import the owner `{o.publicModule}` instead (Y7 of doc/TASK-B7.md)"
+        | none =>
+          throwError "logic: the claims of `{q}` select `{n}`, a declaration of the owned lift `{L}`, declared in this module, outside its owner's modules ({o.modules}); a local experiment may use it, a claim may not (Y7 of doc/TASK-B7.md)"
+  modifyEnv fun env => selectedInstExt.addEntry env (q, selected)
+  return selected
+
+/-- `#logic_instances q`: Y7's check, run alone; prints the selected declarations. -/
+elab "#logic_instances " id:ident : command => liftTermElabM do
+  let q := (← realizeGlobalConstNoOverloadWithInfo (mkIdentFrom id (id.getId ++ `L))).getPrefix
+  let sel ← checkSelectedInstances q
+  logInfo m!"{q}: the claim instances select {sel.size} declarations; the bound proof's probe is the search's; no owned lift outside its owner"
+
 /-- **Registers coverage or source soundness** (N2–N4 of doc/TASK-B3.md; Z2, Z4, Z7 of
 doc/TASK-B4.md): checks `thm` against the statement of `q`, reads its specification and scope, and
 records them with the evidence. A supplied specification needs the registered laws of its view,
@@ -1065,6 +1157,8 @@ def registerSpecClaim (thm q : Name) (c : Capability) (replaces? : Option Name :
     throwError "logic: the capability `{c.name}` needs `{needed}` (import the bridge)"
   -- The context is the generated one; neither claim needs a typing proof of its own.
   let ctx ← requireCtx s!"`{c.name}`" q
+  -- Step B7 (Y7): the instances the claim selects, recorded and checked.
+  discard <| checkSelectedInstances q
   let ty ← thmType thm
   -- form: 0 every observation, 1 a named list, 2 named positives; sound: 0. Read by binder name
   -- (step B7, Y6): only a family of the table is read; a statement with the expected names and
