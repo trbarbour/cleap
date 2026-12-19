@@ -31,7 +31,7 @@ open Lean Meta Cleap.Std.Contract Audit.Contract
 /-! ## The contracts (Q5, Q6) -/
 
 /--
-info: contract of Prod.L (owner Cleap.Std.Prod): 13 rows, 26 instances, each in its row; no violation
+info: contract of Prod.L (owner Cleap.Std.Prod): 12 rows, 26 instances, each in its row; no violation
   terms: 2 classes, 2 instances, 6 operations
   lifting: 1 classes, 1 instances, 1 operations
   meaning: 3 classes, 3 instances, 4 operations
@@ -39,13 +39,12 @@ info: contract of Prod.L (owner Cleap.Std.Prod): 13 rows, 26 instances, each in 
   order: 3 classes, 3 instances, 3 operations
   scope: 2 classes, 2 instances, 3 operations
   branching: 5 classes, 5 instances, 8 operations
-  demand bound: 1 classes, 1 instances, 3 operations
-  demand bound, scoped (until step P12 folds it into the demand bound): 1 classes, 1 instances, 1 operations
+  demand bound: 1 classes, 1 instances, 4 operations
   generator facts: 1 classes, 1 instances, 1 operations; facts 5
   projections: 0 classes, 0 instances, 0 operations; facts 5
-  legality: 2 classes, 2 instances, 3 operations
+  legality: 3 classes, 3 instances, 4 operations
   joint meaning: 2 classes, 2 instances, 2 operations; facts 4
-contract of Bool.L (owner Cleap.Std.Bool): 14 rows, 35 instances, each in its row; no violation
+contract of Bool.L (owner Cleap.Std.Bool): 13 rows, 35 instances, each in its row; no violation
   terms: 2 classes, 2 instances, 2 operations
   lifting: 3 classes, 3 instances, 1 operations
   meaning: 7 classes, 7 instances, 2 operations
@@ -56,9 +55,8 @@ contract of Bool.L (owner Cleap.Std.Bool): 14 rows, 35 instances, each in its ro
   scope: 4 classes, 4 instances, 0 operations
   branching: 4 classes, 4 instances, 0 operations
   demand bound: 1 classes, 1 instances, 0 operations
-  demand bound, scoped (until step P12 folds it into the demand bound): 1 classes, 1 instances, 0 operations
   generator facts: 1 classes, 1 instances, 0 operations
-  legality: 2 classes, 2 instances, 0 operations
+  legality: 3 classes, 3 instances, 0 operations
   joint meaning: 2 classes, 2 instances, 0 operations
 -/
 #guard_msgs in
@@ -71,7 +69,8 @@ def prodNoLegality : LiftContract :=
   { prod with rows := prod.rows.filter (·.capability != "legality") }
 
 /--
-info: [C2 Prod.L: the instance `Prod.L.instLegalShape` of `KicsLean.LegalShape` has no row,
+info: [C2 Prod.L: the instance `Prod.L.instLegalHole` of `KicsLean.LegalHole` has no row,
+ C2 Prod.L: the instance `Prod.L.instLegalShape` of `KicsLean.LegalShape` has no row,
  C2 Prod.L: the instance `Cleap.Std.ProdLegal.instLegalProbe` of `KicsLean.LegalProbe` has no row]
 -/
 #guard_msgs in
@@ -96,7 +95,7 @@ run_meta do
 info: reference Cleap.Tests.RegressTypes.Pt.L against the contract of Prod.L: 3 instances
   rows supplied: [terms, lifting]
   rows in part: []
-  rows not supplied: [meaning, typing, order, scope, branching, demand bound, demand bound, scoped (until step P12 folds it into the demand bound), generator facts, legality, joint meaning]
+  rows not supplied: [meaning, typing, order, scope, branching, demand bound, generator facts, legality, joint meaning]
   classes with no row: []
 -/
 #guard_msgs in

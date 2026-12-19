@@ -8,7 +8,7 @@
 >
 > **Headline 2 (D29, L13).** Generated inductive types are recorded and checked directly: 72 types in 70 mutual groups, with 507 constructors, 72 recursors and 1,634 of Lean's auxiliaries. All are safe and total. An inductive *predicate* is not free of axioms: its constructors mention instances whose proofs use `propext` and `Quot.sound` (F4).
 >
-> **Headline 3 (D42).** The product's contract has 13 rows and the bits' contract has 14. Every one of the owners' instances has its row, and every row has its instances. The table shows that the product exports two `TypedShape` instances (F7).
+> **Headline 3 (D42).** The product's contract has 12 rows and the bits' contract has 13. Every one of the owners' instances has its row, and every row has its instances. The table shows that the product exports two `TypedShape` instances (F7).
 
 ## 1. Criteria, tests and checks
 
@@ -26,9 +26,9 @@
 | Q4 | Done | `ScopeMemo` is now keyed by `scopeKey generated lib`, a hash of the generated names and of the inventory's library modules. A stored result is read only under its own key, and storing under a new key drops the old results. Facts about a constant (`StructMemo`) are still cached across roots and scopes |
 | T4 | Done | `#guard` lines on the memo itself (`Cleap/Meta/Audit.lean`). In `E6Tests`, scope A (with `Nat.gcd`) and then scope B (without it) share one memo. B's result is `[]`, the same as the reference walk, while A's is `[Nat.gcd._unary]` |
 | E6.3, Q5 | Done | `Cleap/Std/Contract.lean` (data). Each row gives a capability, its classes, its operations (fields of those classes), the hypotheses an instance may place on the field types, and the owner's facts. `Audit/Contract.lean` checks C1 (a row class with no instance), C2 (an instance with no row), C3 (a hypothesis not in its row), C4 (an operation that is no field), C5 (an undeclared fact) and C6 (a class in two rows). `#owner_contract` requires every owner module to be imported and every owned lift to have a contract |
-| Q6 | Done, two demand rows | The product's rows: terms, lifting, meaning, typing, order, scope, branching, demand bound, *demand bound, scoped*, generator facts, projections, legality, joint meaning. P12 has not merged, so the demand bound is two rows, as the brief says. When P12 folds `DemandBound.Scoped` into `DemandBound`, C1 will fail on the second row until it is removed |
+| Q6 | Done | The product's rows: terms, lifting, meaning, typing, order, scope, branching, demand bound, generator facts, projections, legality, joint meaning. P12 merged before this PR, so the demand bound is one row (`DemandBound`, with `posts_mem` among its operations), and legality also lists P12's `LegalHole` |
 | Q7 | Done | The owner scan (E5.2) and the check on selected instances (B7) are unchanged. The contract check reads the owner scan's unflagged findings |
-| T5 | Done | `E6Tests`. Without the legality row: two C2 failures (`Prod.L.instLegalShape`, `ProdLegal.instLegalProbe`). With the owner's `instLegalProbe` dropped: one C1 failure (`LegalProbe`) |
+| T5 | Done | `E6Tests`. Without the legality row: three C2 failures (`Prod.L.instLegalHole`, `Prod.L.instLegalShape`, `ProdLegal.instLegalProbe`). With the owner's `instLegalProbe` dropped: one C1 failure (`LegalProbe`) |
 | Reference test (Q5) | Done | `#owner_contract_reference prod Pt.L`. The derived `Pt` (two numbers) supplies only the terms and lifting rows. A report, not a failure (F8) |
 | T6 | Done | §3 |
 | Acceptance 1 | Met | `coverage: decl 2115 expected / 2115 checked, proof 7006 expected / 7006 checked, gate 6 expected / 6 checked, type 72 expected / 72 checked` |
@@ -63,7 +63,7 @@ There are two ways to stop trusting the job. Coverage could run the checks itsel
 - **The bits have capabilities the product lacks:** `Unify`, `Known`, `Embed`, `KnownSW`, `EmbedSW`, `Completes`, `Conserves`, `ConservesScoped`, `MonoSem`, `KnownMono` and `LawfulProbe`, all from the connection to a reference type. The product isn't transported from a reference, so those rows are absent, not missing. Two of them have no row of Q6's: unification and conservation (rows of the bits' contract only).
 - **The hypotheses on fields show the two-class demand bound.** `instDemandBound` takes both `DemandBound` and `DemandBound.Scoped` of each field, and so does `instDemandScoped`. That is P12's subject.
 
-**F8. The reference lift is mostly a gap.** `Pt` (two `N` fields, `deriving Lifted`) has no reference type, so it is never connected. Its lift has only `NonDet`, `Normalize` and `Lifted`, so it supplies two of the product's 13 rows. A derived lift of a structure gets no runtime capabilities beyond terms. That is the case for an owner of structures, and for the transport (D42) that a later step generalises.
+**F8. The reference lift is mostly a gap.** `Pt` (two `N` fields, `deriving Lifted`) has no reference type, so it is never connected. Its lift has only `NonDet`, `Normalize` and `Lifted`, so it supplies two of the product's 12 rows. A derived lift of a structure gets no runtime capabilities beyond terms. That is the case for an owner of structures, and for the transport (D42) that a later step generalises.
 
 **F9. Recorded, and read by no check.** `selectedInstExt` (step B7: the declarations each query's claim instances were built from) is written and never read. The check on selected instances runs at registration and keeps no use for the record. Every other extension a generator writes is read by a check, a reader or the registration rule. `skeletonExt` and `liftedTypeExt` are read only by the registration rule and the generators, not by the audit.
 

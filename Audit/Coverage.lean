@@ -137,7 +137,7 @@ module of the environment loaded from `M...`; `["exp", K, M, N]` for each pair o
 declaration `N` that module `M`'s recording extensions hold; `["chk", K, M, N]` for each pair the
 audit commands run in `M` report having checked; `["chkbypass", M, N]` for each count-gate bypass
 `N` the gate audit run in `M` reported; an owner-scan record per instance on an owned lift;
-and `["bypass", N]` per count-gate bypass in the environment (names as component arrays, `nameToJson`).
+and `["bypass", N, M]` per count-gate bypass `N` in the environment, declared in `M` (names as component arrays, `nameToJson`).
 Each environment is loaded in a child process, so memory is returned to the system between loads (an
 environment's memory-mapped files are released only when its process ends). -/
 def dumpLoad (mods : List Name) : IO Unit := do
@@ -156,7 +156,8 @@ def dumpLoad (mods : List Name) : IO Unit := do
   for f in ← ownerScanOf env do
     out.putStrLn (Json.compress (ownerRecord f))
   for b in ← bypassesOf env do
-    out.putStrLn (Json.compress (.arr #[.str "bypass", nameToJson b]))
+    let m := (env.getModuleIdxFor? b).bind (env.header.moduleNames[·.toNat]?) |>.getD .anonymous
+    out.putStrLn (Json.compress (.arr #[.str "bypass", nameToJson b, nameToJson m]))
 
 /-- What one load reported: its modules, the expected and checked pairs by module, owner-scan
 findings and count-gate bypasses. -/
@@ -170,8 +171,8 @@ structure Loaded where
   chkBypasses : Array (Name × Name) := #[]
   /-- Owner-scan findings, each as written (instance, module, scope, flagged). -/
   owners : Array (Name × Name × String × Bool) := #[]
-  /-- The count gate's bypasses in the environment. -/
-  bypasses : Array Name := #[]
+  /-- The count gate's bypasses in the environment, each with the module that declares it. -/
+  bypasses : Array (Name × Name) := #[]
 
 /-- An audit kind as written in a record. -/
 def kindOf (s : String) : Except String AuditKind :=
@@ -191,7 +192,8 @@ def parseRecord (l : Loaded) (line : String) : Except String Loaded := do
     return { l with chkBypasses := l.chkBypasses.push (← nameOfJson n, ← nameOfJson m) }
   | .ok (.arr #[.str "owner", i, _, _, m, .str sc, .bool fl]) =>
     return { l with owners := l.owners.push (← nameOfJson i, ← nameOfJson m, sc, fl) }
-  | .ok (.arr #[.str "bypass", n]) => return { l with bypasses := l.bypasses.push (← nameOfJson n) }
+  | .ok (.arr #[.str "bypass", n, m]) =>
+    return { l with bypasses := l.bypasses.push (← nameOfJson n, ← nameOfJson m) }
   | _ => throw s!"malformed record from a child load: {line.take 200}"
 
 -- A record in the old space-separated format is refused, not dropped; so is an unknown kind.
@@ -268,7 +270,7 @@ def main (args : List String) : IO UInt32 := do
   let expected := l.exps
   -- 6 (gathered here, J6): the owner scan of each environment, as a union; so are the bypasses.
   let mut owners : Array (Name × Name × String × Bool) := l.owners
-  let mut bypasses : Array Name := l.bypasses
+  let mut bypasses : Array (Name × Name) := l.bypasses
   -- 3. Separate modules contribute nothing, of any kind.
   unless testConfig do
     for (m, _) in separateModules do
@@ -294,8 +296,11 @@ def main (args : List String) : IO UInt32 := do
     -- accepted; not the job's final environment, where a bypass declared after the audit would hide.
     gateJobBypasses := (l.chkBypasses.filter (·.2 == j)).foldl (fun s (b, _) => s.insert b) gateJobBypasses
   -- 5. The count gate's bypasses: every one in the main environment (and in each module loaded on its
-  --    own) is in the environment of a job that ran the gate audit, whose pin lists it (step E6.1).
-  for b in bypasses do
+  --    own) was reported by a run of the gate audit in a job's own module, whose pin lists it (E6.1).
+  -- A fixture's bypass is expected to fail (`Cleap.Tests.E6GateJobLate`); fixtures are kept out of
+  -- the main environment (H7), but a module loaded separately may import one (`CleapTests`).
+  bypasses := bypasses.filter fun (_, m) => !fixtures.contains m || allowed.contains m
+  for (b, _) in bypasses do
     unless gateJobBypasses.contains b do
       errs := errs.push s!"E6: `{b}` uses the count gate without `count_gate` and no job's `#count_gate_audit` reported it when it ran"
   -- 6. The owner scan's union.

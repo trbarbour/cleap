@@ -6,7 +6,7 @@ import Cleap.Tests.E6GateFixture
 A job that runs `#count_gate_audit` and then declares a gate by hand. The audit's pin lists no
 bypass, because the bypass doesn't exist yet when it runs. `lake exe coverage --expect
 Cleap.Tests.E6GateJobLate --job Cleap.Tests.E6GateJobLate` must name `lateBypass`: what counts as
-audited is what the audit reported when it ran (`auditBypassExt`), not the job's final environment
+audited is what the audit reported when it ran (the gate audit's own record), not the job's final environment
 (`scripts/test-checks.sh` §7).
 -/
 
