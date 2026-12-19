@@ -2,6 +2,8 @@
 
 18 December 2026 · Drafted by Claude for Timothy Barbour · Follows `doc/REVIEW-P7-S8-V7-P6.md` (S8, "A missing premise in the proposed switch", and item 2 of its order), `doc/reports/REPORT-S8.md` (F4, F5, F7, §3), and `doc/DESIGN.md` D36, D41, L17, L19, Q27
 
+**Note of 18 December, after step E3 merged.** E3 moved nothing under `KicsLean/`. Two more briefs now run beside this one, `doc/TASK-E4.md` (a module inventory and the audit; it classifies any module this step adds) and `doc/TASK-NEG1.md` (one new module under `KicsLean/`, which imports none of the files this step edits). When this step and P8 have both merged, E4's last part moves the runtime's numeral helper out of `KicsLean/ReferenceMilestone.lean`; don't move it here.
+
 ## Goal and scope
 
 Step S8 proved, beside the search, that a number projection of a live pair can be admitted by type, that opening one unopened pair keeps a branch valid and loses no valuation that holds (`open_one`, `KicsLean/PairField.lean`), and that a witnessed leaf has one valuation for decisions, log, certificate and value. It proposed the switch: admit by type at a post, and let the post's child carry the openings before the atom is logged.
