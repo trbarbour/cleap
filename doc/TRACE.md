@@ -2008,3 +2008,25 @@ Complete; `doc/reports/REPORT-E6.md`. No statement changed; nothing renamed; no 
 | E6.2: the registration rule's types' clause compared with the record | D29 | `typesUnrecorded` (`Audit/Registration.lean`); T3 in `scripts/test-checks.sh` §7 |
 | E6.1: a scoped result keyed by the scope's hash, never reused under another scope | D29 (Q4) | `scopeKey`, `ScopeMemo` (`Cleap/Meta/Audit.lean`, `#guard`s); T4 in `Cleap/Bridge/E6Tests.lean` |
 | E6.3: per owned lift a contract of capabilities, operations and hypotheses on fields; a capability with no instance and an instance with no row fail | D42 (Q5–Q7) | `Cleap/Std/Contract.lean` (product: 12 rows; bits: 13); `Audit/Contract.lean` (C1–C6, `#owner_contract`, `#owner_contract_reference`); T5 in `Cleap/Bridge/E6Tests.lean`; CK1 |
+
+## 105. Design round after steps S11, V12, G1, P12 and E6 (19 December)
+
+Follows `doc/REVIEW-S11-V12-G1-P12-E6.md`. Design text only; two briefs amended (B8, V11; sections 98 and 99 stay reserved for them) and six new ones. Sections 106 to 111 are reserved for G2, NEG3, S12, V13, P13 and E7, in that order.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| The public graph is the primary specification of an open query; the user's theorem is over decoded values, with whole-subtree agreement kept internal | D43, D41, L17 | Review, G1 item 1; `doc/TASK-G2.md` A1 to A3 |
+| Public binders named; an unused public variable is an unconstrained input | D43, L15 | `doc/TASK-G2.md` A4, A5 |
+| Graph formation, soundness and coverage as three requests; closed claims derived from open ones; the derivation shown by dependencies, not by `rfl` | D41 | `doc/TASK-G2.md` A6 to A8; `doc/TASK-B8.md` H5 |
+| A cut is an event of a run or branch, not a result | D43, D36 | `Result.value` read at `5b82050`; `doc/TASK-G2.md` A11 |
+| Negative coverage as three implications; the strong claim only where refutation completeness is proved | D43 | Lean, no axioms: the open predicate with everything false meets the first three and not `¬G → R⁻`; `doc/TASK-NEG3.md` D3, D4 |
+| The observation domain fixed before complementing | D43 | Lean, no axioms: `¬ Total v → ¬ srcGraph body p ρ v`; `doc/TASK-NEG3.md` D1 |
+| Refuting one result isn't refuting existence | D43 | Lean: the successor graph at 2; `doc/TASK-NEG3.md` D6 |
+| Validity of one residual apart from coverage of the family | D43, D36 | Lean, no axioms: an all-gapped family satisfies `ResultsSound`; `doc/TASK-NEG3.md` D9 |
+| One prepared value in the pruned visit, with a shared decision | D36 | `pvisit` read; `doc/TASK-S12.md` |
+| Completeness rules stated over a support notion | D38, Q25 | REPORT-V12 F1 |
+| A region table's three claims; exact roots; a sharing identity; call summaries | Q25 | Evaluated: a parentless owner at `[2]` passes `check` and `edgeCheck`; `doc/TASK-V13.md` |
+| Key consistency by its sufficient condition; the lifter invariant unclaimed | Q24, L19 | `doc/TASK-P13.md` K1 to K4 |
+| `LegalHole` stays a separate class | Q24, D42 | Review, P12 item 2 |
+| Expected, examined, verdict met; bypasses in a fixture; one typing-shape instance; two providers; uniform groups | D29, D42, L13 | Both `instTypedShape` declarations and `groupOf` read; `doc/TASK-E7.md` |
+| B8: the expected proposition reconstructed; an instance mismatch tested. V11: compositional realisation; K6's queries named correctly (`m7` is satisfiable, `m8` the contradiction) | Q26, D34 | `P11Alias.lean` read; the two briefs' amendments |

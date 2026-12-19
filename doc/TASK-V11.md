@@ -25,9 +25,9 @@ Where the design and this brief disagree, follow this brief and record the disag
 
 | # | Question | Decision |
 | --- | --- | --- |
-| J1 | The free pair | One root. Its meaning is given by a realisation law: a valuation realises the pair as `(a, b)` exactly when it realises its two projections as `a` and `b` (from `hole_semA_iff` and `hole_fields`). Two fresh scalar holes are **not** an implementation of it: they give the same closed answers and break sharing with any other reader of the root. |
+| J1 | The free pair | One root. Its meaning is given by a realisation law: a valuation realises the pair as `(a, b)` exactly when it realises its two projections as `a` and `b` (from `hole_semA_iff` and `hole_fields`). Two fresh scalar holes are **not** an implementation of it: they give the same closed answers and break sharing with any other reader of the root. **Amended after `doc/REVIEW-S11-V12-G1-P12-E6.md`:** the law is proved compositionally, so that it recurses into a nested pair. Its reverse direction recovers the parent's shape and both children's decodings from typing and coherence; equality of two independently decoded children doesn't supply the parent's constructor. |
 | J2 | The guard | Its truth is the atom's truth at the valuation, with the joint meaning. The subtrees the atom refers to are among the guard's reads. |
-| J3 | Key and truth apart | That a guard's key is the one the lift allocated, and which locations decide its truth, are two lemmas. Neither is derived from the other. |
+| J3 | Key and truth apart | That a guard's key is the one the lift allocated, and which locations decide its truth, are two lemmas. Neither is derived from the other. The first is a proof about the generator's key allocation; the second is a generic dependency lemma for the evaluation of an atom. |
 | J4 | Two readers | The rule takes a guard reader and a result reader. A result that is a variable discharges the result reader directly from the environment; it isn't rewritten as `.mk (fst p) (snd p)`. V9's rule for a built pair becomes an instance. |
 | J5 | More readers | A fold in which each step preserves every earlier reader's observation, with one final witness. No lemma indexed by the number of readers. |
 | J6 | What stays | `PairEnvKit` over every coherent, well-typed valuation, and the rules over valuations built from roots. No migration of `CmpF`. |
@@ -42,7 +42,7 @@ Where the design and this brief disagree, follow this brief and record the disag
 | K3 | J4: the factored rule; `env_guard_rule` derived from it | Required for V11.3 |
 | K4 | `qa.sourceA`, generated, with the statement of `qa_sourceA` (`Iff.rfl` or `rfl` against the hand statement before it is deleted) | Required for V11.4 |
 | K5 | `qa.correct_at.<schedule>` through step B8's command, in a client that contains no proof about `qa` | Required for V11.4. **This closes P11.6.** |
-| K6 | The same for the aliased query `m6` and the contradiction `m7` of P11, if their reads are in the fragment; otherwise a pinned refusal each | Wanted |
+| K6 | The same for P11's three alias queries, if their reads are in the fragment; otherwise a pinned refusal for each one: `m6` (sharing: exactly the diagonal), `m7` (a second post through the alias; it is satisfiable, with the witness `[2, 2]`) and `m8` (the contradiction: `m7` with the upper bound added; absence) | Wanted |
 
 ## Tests
 
@@ -63,7 +63,7 @@ Where the design and this brief disagree, follow this brief and record the disag
 
 ## Out of scope
 
-Direct unification of two fields (`p.1 =:= p.2`), a change to D10 of its own. Sums. Recursion over pairs. The display of answers.
+A graph test in which the input pair is fixed and returned under a guard: it follows this step and step G2 (`doc/TASK-G2.md`), and is the stronger test, since it checks more than correlations of the output. Direct unification of two fields (`p.1 =:= p.2`), a change to D10 of its own. Sums. Recursion over pairs. The display of answers.
 
 ## What to report back
 
