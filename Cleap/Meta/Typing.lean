@@ -389,12 +389,13 @@ def emitTyping (lift : Name) : CommandElabM Unit := do
         record s!"it calls `{c.replacePrefix base .anonymous}`, which is not typed: {why}"; return
   let lemmas := typedLemmaIdents env ++ typedCallees env lift
   let typed := base ++ `typed
+  let unf ← liftUnfold env lift
   if let some why ← attempt (atRoot <| withScope
       (fun sc => { sc with opts := Elab.async.set sc.opts false }) <| elabCommand (← `(command|
       theorem $(mkIdent typed):ident : ∀ n,
           KicsLean.TermTyping.Typed $(mkCIdent ctx) $(← if withSupply
             then `($(mkCIdent lift) n KicsLean.Supply.root) else `($(mkCIdent lift) n)) := by
-        intro n; simp only [$(mkCIdent lift):ident]; cleap_typed [$lemmas,*]))) then
+        intro n; simp only [$unf,*]; cleap_typed [$lemmas,*]))) then
     record why; return
   modifyEnv fun env => typedExt.addEntry env (lift, typed)
   let mut proofs := #[typed]

@@ -128,12 +128,13 @@ def legalQuery (lift : Name) : CommandElabM Unit := do
   let callees ← liftTermElabM <| predCallees legalWalk env lift
   let lemmas := legalLemmaIdents env ++ callees.map mkCIdent
   let legal := base ++ `legal
+  let unf ← liftUnfold env lift
   atRoot <| withScope (fun sc => { sc with opts := Elab.async.set sc.opts false }) <|
     elabCommand (← `(command|
       theorem $(mkIdent legal):ident : ∀ n,
           KicsLean.LegalS $(mkCIdent ctx) [] $(← if withSupply
             then `($(mkCIdent lift) n KicsLean.Supply.root) else `($(mkCIdent lift) n)) := by
-        intro n; simp only [$(mkCIdent lift):ident]; cleap_legal [$lemmas,*]))
+        intro n; simp only [$unf,*]; cleap_legal [$lemmas,*]))
   modifyEnv fun env => legalExt.addEntry env (lift, legal)
   recordGeneratedProofs #[legal]
 

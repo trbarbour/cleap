@@ -224,6 +224,7 @@ def generatorModules : List Entry := [
     (`Cleap.Std.ProdInst, "owned lift shipped with the generator (the product)"),
     (`Cleap.Std.ProdJoint, "owned lift shipped with the generator (the product)"),
     (`Cleap.Std.ProdModel, "owned lift shipped with the generator (the product)"),
+    (`Cleap.Std.ProdProj, "the product owner's projections of an unopened pair, read as atom operands (P11.0)"),
     (`Cleap.Std.ProdStep, "owned lift shipped with the generator (the product)")
   ]
 

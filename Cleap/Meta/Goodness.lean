@@ -209,8 +209,9 @@ def predPlain (W : ScopeWalk) (lift : Name) : CommandElabM Unit := do
   let ty ← liftTermElabM <| inferType fc
   let stmt ← liftTermElabM <| predStmt W env fc ty
   let names := freshIdents stmt
+  let unf ← liftUnfold env lift
   liftTermElabM <| addTheorem (lift ++ W.suffix) stmt
-    (← `(Parser.Tactic.tacticSeq| intro $names*; simp only [$(mkCIdent lift):ident]; $close:tactic))
+    (← `(Parser.Tactic.tacticSeq| intro $names*; simp only [$unf,*]; $close:tactic))
   modifyEnv fun env => W.ext.addEntry env (lift, lift ++ W.suffix)
   recordGeneratedProofs #[lift ++ W.suffix]
 
@@ -341,7 +342,7 @@ def goodLemmaIdents0 (env : Environment) : Array Ident := Id.run do
     mkCIdent ``KicsLean.rigidCond2b_good', mkCIdent ``KicsLean.embed_good',
     -- `atom!` (step C3d; Codex on PR 72): the atom, then its literal operand list.
     mkCIdent ``KicsLean.linAtom_sw, mkCIdent ``KicsLean.OpsGoodS.nil,
-    mkCIdent ``KicsLean.OpsGoodS.cons]
+    mkCIdent ``KicsLean.OpsGoodS.cons, mkCIdent ``KicsLean.OpsGoodS.hole]
   for (_, c) in (connectionExt.getState env).toList do
     out := out ++ c.goodLemmas.map mkCIdent
   -- The product table's (step P2.2).

@@ -94,6 +94,8 @@ def keysLemmaIdents (env : Environment) : Array Ident := Id.run do
   -- The product owner's constructor (step P10.4): both fields' regions kept apart.
   if env.contains `Cleap.Std.ProdGen.mk_keys then
     out := out.push (mkCIdent `Cleap.Std.ProdGen.mk_keys)
+  if env.contains `Cleap.Std.ProdGen.hole_keys then
+    out := out.push (mkCIdent `Cleap.Std.ProdGen.hole_keys)
   return out
 
 /-- The constructor inversions of every connected type. -/
@@ -221,10 +223,11 @@ def keysPlain (lift : Name) : CommandElabM Unit := do
   let fc ← liftTermElabM <| mkConstWithLevelParams lift
   let stmt ← liftTermElabM do keysStmt env fc (← inferType fc)
   let names := freshIdents stmt
+  let unf ← liftUnfold env lift
   liftTermElabM <| addTheorem (lift ++ `keys) stmt
     (← `(Parser.Tactic.tacticSeq|
       intro $names*
-      simp only [$(mkCIdent lift):ident]
+      simp only [$unf,*]
       cleap_keys [$lemmas,*]))
   modifyEnv fun env => keysExt.addEntry env (lift, lift ++ `keys)
   recordGeneratedProofs #[lift ++ `keys]

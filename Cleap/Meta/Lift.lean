@@ -445,6 +445,24 @@ partial def liftRedex (ctx : BodyCtx) (fn : Expr) (args : Array Expr) : LiftM Te
   let core ← liftExpr ctx (mkAppN f args[i:])
   mkLets binds core
 
+/-- An operand of `atom!` (step P11.0, Fable's ruling 1): a projection `Prod.fst x` or `Prod.snd x`
+of a local variable `x` of an owned type is read as the owner's structural projection of the
+unopened value (`LiftOwner.projections`, e.g. `Prod.L.fstP`), the field hole at `.arg k i` for a
+hole `i`, which the search opens at the post. Anywhere else a projection keeps today's refusal
+(a rigid call on a type not connected to the runtime). -/
+partial def liftAtomOperand (ctx : BodyCtx) (e : Expr) : LiftM Term := do
+  let e' := e.consumeMData
+  if let .const c _ := e'.getAppFn.consumeMData then
+    let args := e'.getAppArgs
+    if args.size == 3 && args[2]!.consumeMData.isFVar then
+      let owner? := liftOwners.find? fun o => o.projections.any (·.1 == c)
+      if let some o := owner? then
+        if let some (_, proj) := o.projections.find? (·.1 == c) then
+          if (← getEnv).contains proj then
+            let x' ← liftExpr ctx args[2]!
+            return ← `($(mkCIdent proj) $x')
+  liftExpr ctx e
+
 /-- Applies a lifted function value to arguments, one supply per arrow (D27). -/
 partial def liftValueApp (ctx : BodyCtx) (head : Term) (args : Array Expr) : LiftM Term := do
   let mut r := head
@@ -576,7 +594,7 @@ partial def liftConstApp (ctx : BodyCtx) (c : Name) (args : Array Expr) : LiftM 
         break
       else if l'.isAppOfArity ``Logic.Lin.cons 4 then
         let c ← inCtx (intTerm (l'.getArg! 1))
-        let x' ← liftExpr ctx (l'.getArg! 2)
+        let x' ← liftAtomOperand ctx (l'.getArg! 2)
         ops := ops.push (← `(($c, $(mkCIdent conn.toRef) $x')))
         l := l'.getArg! 3
       else throwError "logic: `atom!` needs a literal linear expression"

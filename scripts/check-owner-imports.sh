@@ -17,7 +17,7 @@ cd "$(dirname "$0")/.."
 
 # internal module | owner's modules (space-separated)
 owners=(
-  "Cleap.Std.ProdCore|Cleap.Std.Prod Cleap.Std.ProdCore Cleap.Std.ProdJoint Cleap.Std.ProdStep Cleap.Std.ProdModel Cleap.Std.ProdInst Cleap.Std.ProdBranch Cleap.Std.ProdDemand Cleap.Std.ProdGen"
+  "Cleap.Std.ProdCore|Cleap.Std.Prod Cleap.Std.ProdCore Cleap.Std.ProdJoint Cleap.Std.ProdStep Cleap.Std.ProdModel Cleap.Std.ProdInst Cleap.Std.ProdBranch Cleap.Std.ProdDemand Cleap.Std.ProdGen Cleap.Std.ProdProj"
 )
 # Documented importers outside the owner, each a test of the internal module itself.
 allowed=(

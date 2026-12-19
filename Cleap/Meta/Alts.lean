@@ -309,10 +309,11 @@ def emitAlts (lift : Name) : CommandElabM Unit := do
   let lemmas := altsLemmaIdents env ++ altsCallees env lift
   let alts := base ++ `alts
   let app ← if withSupply then `($(mkCIdent lift) n KicsLean.Supply.root) else `($(mkCIdent lift) n)
+  let unf ← liftUnfold env lift
   if let some why ← attempt (atRoot <| withScope
       (fun sc => { sc with opts := Elab.async.set sc.opts false }) <| elabCommand (← `(command|
       theorem $(mkIdent alts):ident : ∀ n, KicsLean.AltShape.AW $(quote altsBound) $app := by
-        intro n; simp only [$(mkCIdent lift):ident]; cleap_alts [$lemmas,*]))) then
+        intro n; simp only [$unf,*]; cleap_alts [$lemmas,*]))) then
     record why; return
   modifyEnv fun env => altsExt.addEntry env (lift, alts)
   let mut proofs := #[alts]
