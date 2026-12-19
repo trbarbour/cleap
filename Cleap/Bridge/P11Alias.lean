@@ -459,4 +459,167 @@ theorem m6_excludes (a b : Nat) (h : a ≠ b ∨ a = 0) {slice : Nat} {sch : ISc
   have e₂ := Cleap.Source.Val.ofNat_injective e.2
   omega
 
+/-! ## M7: a second post through the alias (G6) -/
+
+/-- **G6, M7's witness**: rounds 0 to 2 of the default schedule have no candidate and are not
+exhaustive; round 3 has one candidate. Its decisions are the alias of the two fields and the pair
+opened at the post (step S9); its two atoms have the keys `_3` and `_1`, distinct (no key clashes
+with itself); their raw columns are the two fields, but the canonical store has **one** column,
+the alias's representative `.arg 1 p0`; and the witness's model gives the two raw entries the
+same value, `[2, 2]`. -/
+theorem m7_rounds : (List.range 4).map (fun j =>
+    let r := roundI m7.ctx 0 defaultSchedule m7.L j
+    (r.candidates.length, r.exhaustive)) = [(0, false), (0, false), (0, false), (1, true)] := by
+  decide +kernel
+
+/-- The candidates of M7's round 3. -/
+abbrev m7c : List (Candidate (Prod.L Cleap.Tests.N.L Cleap.Tests.N.L)) :=
+  (roundI m7.ctx 0 defaultSchedule m7.L 3).candidates
+
+theorem m7_decisions : m7c.map (·.answer.branch.map) =
+    [[(.arg 0 p0, .alias (.arg 1 p0)), (p0, .ctor 0 2)]] := by
+  decide +kernel
+
+theorem m7_keys : m7c.map (fun c => c.answer.branch.log.map (·.1)) = [[.prog [3], .prog [1]]] := by
+  decide +kernel
+
+theorem m7_columns : m7c.map (fun c => (c.answer.branch.log.cols, c.answer.branch.clog.cols)) =
+    [([.arg 1 p0, .arg 0 p0], [.arg 1 p0])] := by
+  decide +kernel
+
+theorem m7_witness : m7c.map (fun c => match c.label with
+    | .witnessed m => some m | .unresolved => none) = [some [2, 2]] := by
+  decide +kernel
+
+/-! ## M8: the contradiction (G7, I4) -/
+
+/-- The atom `p.1 ≤ 0`, posted on the second field. -/
+def a8 : LinAtom := ⟨[(.arg 1 p0, 1)], 0, .le⟩
+
+/-- M8's continuation on the opened pair. -/
+def k8 : Prod.L Cleap.Tests.N.L Cleap.Tests.N.L → Prod.L Cleap.Tests.N.L Cleap.Tests.N.L
+  | .mk x y => .guard (.prog [1]) (.atom qaAtom)
+      (.guard (.prog [2]) (.bind bind6) (.guard (.prog [3]) (.atom a8) (.mk x y)))
+  | _ => .fail
+
+theorem m8_L (n : Nat) : m8.L (n + 1) Supply.root = Prod.L.narrow p0 k8 := by
+  cases n <;> rfl
+
+theorem m8_L0 : m8.L 0 Supply.root =
+    @Prod.L.narrow Cleap.Tests.N.L Cleap.Tests.N.L _ _ (Prod.L Cleap.Tests.N.L Cleap.Tests.N.L) _ p0
+      (fun _ => NonDet.cut) := rfl
+
+theorem a8_truth {σ : Valuation} (h : a8.truth σ = true) :
+    KicsLean.N.L.decode (σ (.arg 1 p0)) = some 0 := by
+  simp only [LinAtom.truth, LinAtom.truthR, a8, LinAtom.sumRead] at h
+  cases hd : KicsLean.N.L.decode (σ (.arg 1 p0)) with
+  | none => rw [hd] at h; simp at h
+  | some k =>
+    rw [hd] at h
+    simp only [LinAtom.relHolds, decide_eq_true_eq] at h
+    exact congrArg some (by omega)
+
+/-- **M8's joint meaning is empty**: under no valuation, at no fuel, does the program mean a
+value. -/
+theorem m8_noValue (σ : Valuation) (n : Nat) (b : N × N) :
+    BranchTerm.semA σ (m8.L n Supply.root) ≠ .value b := by
+  intro h
+  cases n with
+  | zero =>
+    rw [m8_L0, narrow_semA] at h
+    cases h.2
+  | succ n =>
+    rw [m8_L, narrow_semA] at h
+    have e : BranchTerm.semA σ (k8 (.mk (NonDet.hole (.arg 0 p0)) (NonDet.hole (.arg 1 p0)))) =
+        if qaAtom.truth σ = true then (if (Constraint.bind bind6).holds σ = true then
+          (if a8.truth σ = true then
+            BranchTerm.semA σ (Prod.L.mk (NonDet.hole (.arg 0 p0) : Cleap.Tests.N.L)
+              (NonDet.hole (.arg 1 p0) : Cleap.Tests.N.L)) else .fail) else .fail) else .fail := rfl
+    have h2 := h.2
+    rw [e] at h2
+    by_cases ht : qaAtom.truth σ = true
+    · by_cases ha : (Constraint.bind bind6).holds σ = true
+      · by_cases h8 : a8.truth σ = true
+        · obtain ⟨k, hk, h1⟩ := (qaAtom_truth σ).mp ht
+          have he := (bind6_holds σ).mp ha
+          have h0 := a8_truth h8
+          rw [← he, hk] at h0
+          cases Option.some.inj h0
+          exact absurd h1 (by decide)
+        · rw [if_pos ht, if_pos ha, if_neg h8] at h2; cases h2
+      · rw [if_pos ht, if_neg ha] at h2; cases h2
+    · rw [if_neg ht] at h2; cases h2
+
+/-- **G7, the second statement: M8's source soundness**, so nothing spurious is represented: no
+candidate of any round of any schedule represents anything. A plain theorem, not registered: no
+coverage is registered for M8 as evidence. -/
+theorem m8_sound : SourceSound m8.ctx (source% m8) scalarView m8.L :=
+  SourceSound.of_semA m8.good m8.typed fun n σ b _ _ _ h _ => absurd h (m8_noValue σ n b)
+
+/-- **G7, the third statement**: no candidate of any round is witnessed, at the default schedule
+(and at every other), at every fee slice. -/
+theorem m8_none_witnessed {slice : Nat} {sch : ISchedule} {j : Nat}
+    {c : Candidate (Prod.L Cleap.Tests.N.L Cleap.Tests.N.L)}
+    (hc : c ∈ (roundI m8.ctx slice sch m8.L j).candidates) (m : List Int) :
+    c.label ≠ .witnessed m := by
+  intro hl
+  obtain ⟨σ, v, hH, hI⟩ := searchP_witnessed _ (m8.good _) (m8.typed _) hc hl
+  exact m8_noValue σ _ v (searchP_sound _ (m8.good _) (m8.typed _) hc hH hI)
+
+/-- **G7, cut against exhaustive, at the default schedule**: rounds 0 to 2 have no candidate but
+are cut by the node budget, so they are not exhaustive and prove no absence; rounds 3 and 4 have
+no candidate and are exhaustive. -/
+theorem m8_rounds : (List.range 5).map (fun j =>
+    let r := roundI m8.ctx 0 defaultSchedule m8.L j
+    (r.candidates.length, r.flags.budgetCut, r.exhaustive)) =
+    [(0, true, false), (0, true, false), (0, true, false), (0, false, true), (0, false, true)] := by
+  decide +kernel
+
+/-- **I4, a schedule with too few nodes**: the default schedule without nodes. At the rounds where
+the default schedule is exhaustive, this one has no candidate either, but each round is reported
+cut by the node budget and is not exhaustive: no absence is claimed. -/
+theorem i4_starved : [3, 4].map (fun j =>
+    let r := roundI m8.ctx 0 (ISchedule.noNodes defaultSchedule) m8.L j
+    (r.candidates.length, r.flags.budgetCut, r.exhaustive)) =
+    [(0, true, false), (0, true, false)] := by
+  decide +kernel
+
+/-! Axioms of the main statements: only `propext` and `Quot.sound`. -/
+
+/-- info: 'Cleap.Bridge.P11Alias.m6_sourceA' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms m6_sourceA
+
+/-- info: 'Cleap.Bridge.P11Alias.m6_covered' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms m6_covered
+
+/-- info: 'Cleap.Bridge.P11Alias.m6_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms m6_sound
+
+/-- info: 'Cleap.Bridge.P11Alias.m6_covers_diag' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms m6_covers_diag
+
+/-- info: 'Cleap.Bridge.P11Alias.m6_excludes' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms m6_excludes
+
+/-- info: 'Cleap.Bridge.P11Alias.m7_columns' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms m7_columns
+
+/-- info: 'Cleap.Bridge.P11Alias.m7_witness' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms m7_witness
+
+/-- info: 'Cleap.Bridge.P11Alias.m8_empty' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms m8_empty
+
+/-- info: 'Cleap.Bridge.P11Alias.m8_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms m8_sound
+
+/-- info: 'Cleap.Bridge.P11Alias.m8_none_witnessed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms m8_none_witnessed
+
+/-- info: 'Cleap.Bridge.P11Alias.m8_rounds' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms m8_rounds
+
+/-- info: 'Cleap.Bridge.P11Alias.i4_starved' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms i4_starved
+
 end Cleap.Bridge.P11Alias

@@ -325,4 +325,33 @@ theorem i1_first (σ : Valuation) (v : N × N) (hH : qaLeaf.Holds qa.ctx σ)
     simp only [Option.map_some, Sem.ofOption, Sem.value.injEq] at f₀
     rw [← f₀, show k = 3 by omega]
 
+/-! Axioms of the main statements: only `propext` and `Quot.sound`. -/
+
+/-- info: 'Cleap.Bridge.P11Query.qa_sourceA' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms qa_sourceA
+
+/-- info: 'Cleap.Bridge.P11Query.qa_certified' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms qa_certified
+
+/-- info: 'Cleap.Bridge.P11Query.qa_sound' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms qa_sound
+
+/-- info: 'Cleap.Bridge.P11Query.qa_covered' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms qa_covered
+
+/-- info: 'Cleap.Bridge.P11Query.qa_witnessed' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms qa_witnessed
+
+/-- info: 'Cleap.Bridge.P11Query.qa_covers' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms qa_covers
+
+/-- info: 'Cleap.Bridge.P11Query.qa_excludes' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms qa_excludes
+
+/-- info: 'Cleap.Bridge.P11Query.i1_three_zero' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms i1_three_zero
+
+/-- info: 'Cleap.Bridge.P11Query.i1_first' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms i1_first
+
 end Cleap.Bridge.P11Query
