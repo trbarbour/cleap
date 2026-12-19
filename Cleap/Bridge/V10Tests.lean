@@ -501,11 +501,14 @@ path is not searched again. A sub-supply handed to anything else is refused, not
 Supply aliases (`have t := site 0 s`) are substituted first (`zetaSupplies`). A bound function
 that captures the supply or a sub-supply (`let g := k (site 0 s)`, `let g := k s`) is refused:
 binding a function, unlike binding a call's result, does not share its later calls; so is a
-callback (any function-typed argument, a lambda or a callee applied to some arguments) that uses the supply or a
-sub-supply passed to
-anything but a choice or a match, which may call it more than once. Each occurrence is
-its own identity: the walker reads the body before inlining (`G.eq_def`), where a call bound by
-`let`/`have` occurs once. -/
+callback (any function-typed argument, a lambda or a callee applied to some arguments) that uses
+the supply or a sub-supply passed to anything but a choice, a match or a registered narrowing, which
+may call it more than once. Each occurrence is its own identity: the walker reads the body before
+inlining (`G.eq_def`), where a call bound by `let`/`have` occurs once.
+
+**Scope.** This is a test oracle, not a decision procedure over arbitrary Lean: its domain is the
+bodies the lifter generates and the mutants named in this file's section V13. Its refusals are
+conservative limits of that domain (REPORT-V13 F1). -/
 def summaryGo (G : Name) (s : Expr) (params : Array (Expr × Option String)) :
     Nat → Expr → Array Use → MetaM (Array Use)
   | 0, _, _ => throwError "the body is nested deeper than the walker's bound: refused"
