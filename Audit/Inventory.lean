@@ -192,6 +192,7 @@ def exampleModules : List Entry := [
     (`Cleap.Tests.Milestone, ""),
     (`Cleap.Tests.Names, ""),
     (`Cleap.Tests.NamesDefs, ""),
+    (`Cleap.Tests.NegProjection, ""),
     (`Cleap.Tests.Negation, ""),
     (`Cleap.Tests.OpenAnswer, ""),
     (`Cleap.Tests.Operators, ""),
