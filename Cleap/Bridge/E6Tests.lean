@@ -31,11 +31,11 @@ open Lean Meta Cleap.Std.Contract Audit.Contract
 /-! ## The contracts (Q5, Q6) -/
 
 /--
-info: contract of Prod.L (owner Cleap.Std.Prod): 12 rows, 26 instances, each in its row; no violation
+info: contract of Prod.L (owner Cleap.Std.Prod): 12 rows, 25 instances, each in its row; no violation
   terms: 2 classes, 2 instances, 6 operations
   lifting: 1 classes, 1 instances, 1 operations
   meaning: 3 classes, 3 instances, 4 operations
-  typing: 2 classes, 3 instances, 3 operations
+  typing: 2 classes, 2 instances, 3 operations
   order: 3 classes, 3 instances, 3 operations
   scope: 2 classes, 2 instances, 3 operations
   branching: 5 classes, 5 instances, 8 operations
