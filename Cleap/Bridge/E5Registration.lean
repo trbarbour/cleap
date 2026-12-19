@@ -29,7 +29,7 @@ namespace Cleap.Bridge.E5Registration
 inductive Col where | r | g
 
 /--
-info: registration: deriving handler `Cleap.Lifted`: recorded 106, types 6, source 0, auxiliaries 216, known 0, remainder 0
+info: registration: deriving handler `Cleap.Lifted`: recorded 107, types 6, source 0, auxiliaries 216, known 0, remainder 0
   recorded Cleap.Bridge.E5Registration.Col.L.TY_of_typed (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.E5Registration.Col.L.approx_refl (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.E5Registration.Col.L.branch (Cleap.Meta.generatedExt)
