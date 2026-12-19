@@ -1,0 +1,113 @@
+# CLeaP design review through E4
+
+Reviewed [5adc5ec](https://github.com/trbarbour/cleap/tree/5adc5ec85fcdc084ded52f193650baed867810e5) on 19 December 2026, following [#171](https://github.com/trbarbour/cleap/pull/171). This covers #172–181 and revisits [E3](reports/REPORT-E3.md) in light of E4. This is a reading of the design, Lean statements, proofs and pinned examples. I have not independently rebuilt the tree. Recommendations below are proposals for the next design round.
+
+**Keep the design direction. Make the next milestone one generated constrained product query whose source meaning, search and displayed answer all agree.** P8 proves an important instance by hand. S9 proves a projection can drive search for a scalar result. P9 explains how fields share a source environment. These are three different achievements. In particular, P9's source correspondence for typed answers does not supply the constrained search theorem of P8.
+
+The common design question is **which observations must survive a change of representation?** Raising fuel must preserve a selection already made. Combining fields must preserve their common bindings. Hiding locals must preserve the distinction between positive and negative evidence. An existential statement that *some* valuation gives the right value is too weak at each of these intermediate steps. Keep the shared valuation visible until the last operation that can observe it. Allow private witnesses to differ where a frame or projection theorem justifies it.
+
+## NEG1 · What strong negation commits us to
+
+Adopt D43 and [NEG1](reports/REPORT-NEG1.md) proposals 1–5 with the qualifications below. [Negation.lean](../KicsLean/Negation.lean) gives a constructive evidence algebra. The [execution plan](NEGATION.md) is still a plan. A Boolean argument requests a polarity. It does not decide a proposition. Both searches may return constrained answers, and both may lack an answer. A proof of `Undet` at a valuation rules out both kinds of evidence there. A stalled search establishes neither exclusion.
+
+Keep `Admissible Γ` as the ordinary public interface. Internally parameterising the laws by a predicate on valuations makes restriction to additional assumptions straightforward. State contradiction freedom on that domain. A restriction transports theorems along inclusion when the predicates stay fixed. Adding sound rules can also enlarge the evidence predicates. Old successes survive monotone growth on the remaining worlds, but an old search need no longer cover the new evidence. Record the assumptions and rule set with a coverage claim. A new fact needs justification or an explicit change of assumptions. Check for an inhabited model separately when claiming a witness, since every implication over an empty domain holds.
+
+### Exactly how much constructive reasoning is needed?
+
+At one admissible valuation suppress the valuation argument. Assume both operands are sound and negatively complete for G and H. Then negative completeness of their strong conjunction is **equivalent** to the local splitting law
+
+```lean
+¬ (G ∧ H) → (¬ G ∨ ¬ H)
+```
+
+Given a joint refutation, compound completeness supplies one of the two negative evidences. Soundness of that operand gives the corresponding disjunct. Conversely split the refutation and apply the selected operand's negative completeness. This is an argument for a small Lean lemma to add alongside `NegComplete.and`.
+
+Thus the decision in F4 is sufficient. Requiring it as the only route would exclude legitimate constructive proofs. Even a local proof of `¬ G ∨ ¬¬ G` suffices. In the second case H would turn the joint refutation into ¬G, a contradiction, hence ¬H. Do **not** postulate that disjunction generally. A domain-specific split may be easier to prove directly. Keep `JointRefutation` available when no split is known. A proof of a disjunction in `Prop` also supplies no general executable branch selector in Lean. To choose a branch computationally provide data, for example `Decidable G`, or search both alternatives under a suitable coverage argument.
+
+Use `posComplete_not_iff` to reuse the operand's negative claim. In the reverse polarity, `¬¬ G → P.pos` implies stability by soundness and follows from stability given positive completeness. This is a genuine boundary. **Normalise polarity for execution, retain the source proposition for claims.** Swapping twice gives the original evidence definitionally. A request for positive completeness against ¬¬G still asks more than positive completeness against G in general. A registry keyed only by the normalised program could silently lose that premise. Display `Exact` as “positive exactness” since it gives no negative completeness. Keep logical completeness, coverage of the specified evidence, and the outcome of a particular run separately inspectable.
+
+### NEG2 · State the projection theorem first
+
+An admissibility predicate alone cannot say what two valuations share. Give each query a public interface X, an agreement or restriction map, and a source meaning invariant under that agreement. Use P9's whole subtrees for runtime roots. For sign s and public valuation ρ, define the answer relation schematically by
+
+```text
+Aₛ(ρ) ≔ ∃ answer a of sign s, ∃ admissible extension σ of ρ,
+          σ jointly satisfies a's bindings, aliases, choices, log,
+          residual condition and result observations.
+```
+
+Prove each answer establishes the independently specified evidence at ρ. With soundness against the **same** G(ρ), positive and negative answers are disjoint even when their private extensions differ. For coverage prove the converse inclusion from the specified evidence under the schedule's hypotheses. Defining the specification by the successes of the very search being certified would make coverage vacuous.
+
+A minimal negative test is a hidden bit b with positive evidence b = 0 and negative evidence b = 1. These are disjoint at every full valuation. Existentially projecting each to the empty interface makes **both true**. Even a perfectly coherent, well-typed implementation can make this mistake. Require a cross-extension proof or derive it from public soundness. Conversely, leave x public in x = 3 and the two signs can legitimately return x = 3 and x ≠ 3.
+
+There are two distinct binders here. Private *implementation witnesses* can be existential within each answer. A *source existential* demands negative evidence for every instance on its negative side. And a local shared by two conjuncts stays in scope across both. Hiding it separately would make x = 0 and x = 1 jointly satisfiable. Pin all three cases before implementing complement generation. This is also why a failed attempt to find one joint model cannot implement strong negation.
+
+## P9 · One environment, including the guard
+
+Adopt all five [P9 proposals](reports/REPORT-P9.md). Make [`SourceLevel.env_rule`](../Cleap/Bridge/PairEnv.lean) the general rule and retain the convenient corollaries. Two details matter more than the reduction in theorem count.
+
+* The realisation premise `hbc` is conditional on **both field derivations**. Requiring total realisations of all intermediate bindings would make an unused failed binding observable. Even allowing partial source values would not rescue a requirement to realise every partial approximation. Keep the premise tied to the observation when adding guards.
+* Choose the weakest extension the actual merge proof supports. With `extSame` the fields keep the original fuel and valuation. With `extAgree X` protect X and prove that the private changes can be combined. With `extAny` the work falls on `Glue`. Glue is a joint existence property. It cannot certify that two calls were independent. Two readers of one constant-valued choice may glue.
+
+I revise the earlier advice about rebuilding descendants. [PairFrame](../Cleap/Bridge/PairFrame.lean) gets the generality right. Coherence determines children within arity only. Two coherent valuations can agree on a nullary root but differ at its first out-of-range child. This matters for locality over arbitrary terms even if legal programs never observe that child. Merge whole subtrees and specialise to rebuilding for valuations constructed from roots. Keep `Mono` at a fixed valuation. The existential in answer membership would allow a change of witness precisely when the other field needs it preserved (`j1_counterexample`).
+
+**Give the guard the same protection as a field.** For `x =:= 0 &> (x,y)`, an independent witness for the guard could use x = 0 while the result uses x = 1. Require one final valuation and fuel realising all three observations. A guard confined to protected roots can be transported by agreement and refinement. A guard allocating private choices needs its own extension and merge proof. A pairwise existence proof for each two of three readers is inadequate. For example, three Boolean requirements x = 0, y = 0 and x ≠ y are pairwise feasible and jointly impossible. Test that example as well as the successful shared guard.
+
+Generate the let-bound scalar case first, checking the actual `.mk` shape required by the rule. If distributing a choice over fields, preserve the selector, arity, alternative ordering and correspondence of payloads. Sharing an ID while reversing one alternative table still changes a diagonal into an anti-diagonal. Prove preservation of observations before considering any claim about operational cost or search order.
+
+## P8 and S9 · Close the gap between a result and a projection
+
+[PairRunP8](../Cleap/Bridge/PairRunP8.lean) connects witnessed candidates to a joint model, exercises aliasing and excludes witnesses for contradictory bounds. [PairRunP8Source](../Cleap/Bridge/PairRunP8Source.lean) reaches `cp_correct` for the guarded diagonal (x,x), x ≥ 1. Its atoms mention scalar roots. The short `cp_derivation` is hand-built. [S9](reports/REPORT-S9.md) goes the other way. Its `z6_run` observes zero after posting p.0 ≥ 1 through an unopened product, with `z6_witness` checking a model. Neither example alone certifies a generated product result constrained through its own projection.
+
+One status correction to [P8 F6](reports/REPORT-P8.md). [`twoFreeQ_source_reg`](../Cleap/Bridge/PairSourceGen.lean) already registers a hand-proved typed pair source theorem. The old P7 constructor refusal has been removed. The missing raw conservation route, automatic production of a source proof and production of constrained `Correct` are separate issues. Do not make raw conservation a prerequisite for the direct typed route.
+
+**Adopt P8 proposals 1–5.** Keep `erase_good` and `realize_good` at every scope, since a field may be legal only under its enclosing branch. Keep `noAtom_hole` as the bridge to the binding probe on a decided pair's field holes. It makes no unwarranted promise that probing a hole cannot demand a decision. Put the probe, its laws and `DemandBound` with the [product owner](../Cleap/Std/ProdBranch.lean).
+
+For [`DemandBound`](../KicsLean/Derive.lean), distinguish a conservative universe of possible map keys from a list of posts used to prove key consistency. A union bound can be excellent for size and too coarse for consistency if it includes incompatible payloads from mutually exclusive paths. Follow selection at σ and prove the left-to-right probe cases, including guard before fields and right only after left yields a value. If overapproximation forces rejection of an otherwise legal term, first check whether an unreachable post caused it. Then generate `good`, `bbranching`, `R`, `keyCons` and legality, replacing the manual derivation via `derivation_of_semA`.
+
+**Adopt S9 proposals 1–3.** Record [`preparePost`](../KicsLean/Prepare.lean) and its specification and idempotence laws as the transition. An opening follows representatives and the child inherits the opened map. Re-reading decisions makes shared ancestors harmless. The larger `univRoots` includes roots of references in posts at the fixed valuation. With `canon_root` this closes the discovery argument without changing the old meaning of term roots. Close Q27 for the demonstrated scalar case and track generated legality separately.
+
+**Refine proposal 4 before changing the generator.** Two whole-atom rules, “all in scope” or “all through sole constructors”, miss mixed atoms. Compare the predecessor in a selected successor branch with p.0 of an unopened pair. The predecessor is in scope but its parent has multiple constructors. The projection has a [`SolePath`](../KicsLean/PairField.lean) but lacks a scope entry. Require numeric typing and **for each reference** either a scope justification or a sole path. Prove the walk by folding over references, preserving existing reachability under each valid map extension. Test both orders, repeated references, aliases and a genuinely inaccessible field. Preserve the distinction between dead and ill-typed references. State [`LegalProbe`](../KicsLean/Legal.lean) through non-refusal of preparation and derive the old cases by agreement.
+
+For proposal 5 measure path visits and actual openings separately. Multiple references may pay for traversing one ancestor yet open it once. Neither count bounds representative lookup time by itself. One pure definition used by `bchildren`, `refusedP` and `refusalOf` guarantees agreement, not single evaluation. Share the prepared result where several outputs are consumed together. Keep these metrics beside the node count until there is a cost model and a renewed progress proof for any changed credit policy.
+
+## V8 · Preserve identity where it is observable
+
+Adopt [V8 P1–P5](reports/REPORT-V8.md). [`CmpF.caseRecX`](../Cleap/Bridge/CaseRecIndexed.lean) is a particularly good change. Transport the selected observation using its support at the original fuel, then raise fuel by refinement. There is no reason to require monotone growth of the support family. Such a requirement would rule out implementations that cease reading a root after simplification.
+
+Keep two obligations separate. Across fuel use `Refines` with a fixed typing context. Within a run prove disjoint supply regions for independent invocations and preserve one identity for a shared call. [The swap example](../Cleap/Bridge/StableIdentity.lean) explains why even equal sets of sites can fail when the environment reads one of them. A private reassignment may be harmless where the same change to an inherited root breaks correspondence. A fixed context types sites when present. It does not itself prove allocation or freshness.
+
+[AllocRec](../Cleap/Bridge/AllocRec.lean) proves a restricted model. The generated step at site 1 and recursion at site 0 match it by inspection. Prioritise the `IsRecLS` equation connecting the actual lift to that model. Type regions by suffix since paths are prepended. Check overlaps including nested suffixes, and distinguish delegated subregions from two independent owners claiming the same site. Use `Fresh` for regions, `Supp` and `AgreeOn` for support on root assignments, and the proved bridge to `AgreeRoots` where valuations are built from those assignments.
+
+Introduce bounded support alongside the old predicate first. Prove that each consumer selects an in-range alternative before discarding out-of-range branches, including under case and recursion. Bound support by the **term, fuel and supply**. Even eliminating unreachable indices leaves arbitrarily deep concrete numerals at one fuel when successor traversal costs no fuel. Treat private scrutinee roots and an allocating base case as further extensions. Refuse unsupported shapes explicitly. Keep the swap, two independent calls, one shared call and a choice with an unbounded unreachable tail as separate tests. None of these arguments gives a running-time bound from fuel.
+
+## B7 · What a generated claim promises
+
+Accept [B7's five proposals](reports/REPORT-B7.md) with two status updates and a qualification on migration.
+
+1. Keep full schedule names under `covered_at` and `correct_at`. A short name refers only to the stated schedule. Two imported schedules with the same final component should coexist.
+2. Keep resource domination distinct from [`SolverCarries`](../Cleap/Bridge/PathRun.lean). A solver returning unknown forever defeats any amount of extra credit. Carrying success allows a different model on the same store and fuel. It preserves existence, not enumeration of assignments or a particular displayed witness. Record `q.noAtom` as **attempted on demand** over `q.T` for the resource-only route. An absent declaration says nothing about the presence of atoms.
+3. Follow the proposed order, using the [current dependency census](../Cleap/Bridge/B7BindingSearch.lean). After E4 it pins 42 theorems, 23 reaching `simulate` and 8 reaching `has_instance`. That leaves 11 outside both groups, including the goodness case. Recheck the census after each move. Migrate scope-only uses first, then the two `searchAt_complete` roots (including `_of_finite`). Add typed existence theorems with explicit typing hypotheses. Preserve existing untyped results where justified. A typed product does not supply unrestricted untyped existence.
+4. Finish the versioned role table for the view facts and raw typing argument. Retain reconstruction and definitional comparison of the proposition. Binder names here are protocol fields, so test a renamed role, interchanged same-typed roles and unknown versions. Keep the stronger provenance check for the selected probe as an ownership policy distinct from mathematical equality.
+5. Keep `Simulates.Good []` at every fuel and use the proved conversion for legacy clients. Contain `Completes` in the remaining binding search. Do not reintroduce it to make product generation uniform.
+
+Combine B7's selected-instance check with P8's independent scan for global instances on owned lifts. A competing instance with low priority may be selected by no current claim yet change another client's search. Check the defining module against the owner's explicit module set, including `Cleap.Std.ProdBranch`. Test an unused competing instance, distinguish local experiments from exported instances, and check separate client environments where imports clash. An import check alone cannot detect this.
+
+## E3 revisited after E4 · What is actually audited?
+
+[E4](reports/REPORT-E4.md) substantially delivers E3 P1, P2, P4 and P5. The inventory and import boundary, common library classification, numeral extraction and generated-name coverage address real defects. The old list missed 55 production modules containing 715 declarations and 3,008 proofs according to E4. That is strong evidence for keeping a check independent of the hand-maintained audit jobs.
+
+* **E4 P1 and P4 — record both policies.** [Coverage](../Audit/Coverage.lean) compares names from the two generation extensions with the union loaded by the audit jobs. Separately loaded modules must contribute no names of their own. Fixtures stay out of the main environment and jobs. The [structural walk](../Cleap/Meta/Audit.lean) follows generated names and library dependencies reached from claims. [Evidence attribution](../Cleap/Meta/Capability.lean) also recognises toolchain prefixes. Changing an evidence count after reclassification need not mean any theorem changed.
+* **State the limits.** R1–R8 cover the library in the default run, with R2/R6 waived for listed metaprograms. R9 on the main environment distinguishes the two deliberate classical tests from library exceptions. R10 pins the two declared test axioms. Keep stale-entry failures. A waiver for generator implementation must never exempt an emitted proof. Neither an inventory of axioms nor structural recursion alone proves that a runtime decision computes the intended relation.
+* **E4 P2 — yes.** Extract `v0` and `e5_obs` and move the remaining distinguishing examples outside the library. **P3 — remove the eleven unnecessary imports, then classify by purpose.** Lack of dependence on an example is necessary but insufficient for reuse. A conflict test, census command or pin can be a leaf even if it imports only library modules. Inspect instances, attributes and commands as well as constant references. Check clients in isolation and together after each move.
+* **E4 P5 — derive jobs at the first split.** Keep independently computed expected names and check the union, with per-job time and memory budgets. A shared blind spot remains if a generator emits a declaration without recording it in either extension. Test omission from a job and omission from registration separately. For the latter compare a controlled generator invocation's environment additions with the recorded outputs, explicitly accounting for Lean-generated auxiliaries. Do not infer completeness of registration from coverage of registered names.
+
+Proceed with **E3 P3** as a separate mechanical change after the ownership moves. Map old to new names, update generator literals and generated names together, and compare client types, selected instances, axiom dependencies and claims under that map. Allow one transition for aliases and test fully qualified old references explicitly. An export does not by itself migrate stored names. Leave the Lake glob split until it can consume the same inventory. A second hand-maintained classification would recreate the original problem. Avoid import exceptions that conceal transitive dependencies.
+
+## Recommended order and acceptance test
+
+1. Finish product demand bounds and mixed-reference legality. In parallel, specify NEG2 projection and prove the splitting lemma. Neither needs a new solver.
+2. Generate a query over a free pair p, post p.0 ≥ 1 and return p. Require every observable pair (k,j) with k ≥ 1 to be covered under the stated schedule, with j unconstrained. A single model proves existence only. Then alias the fields and require exactly the diagonal, post again through the alias, and add p.1 ≤ 0 to exclude every witness. Check the contradictory variant by a source argument as well as by search. A cut must remain distinguishable from a proof of absence.
+3. Connect source, certification and coverage for that same generated program, including the shared guard and the public answer relation. Require ordinary client imports, no query-specific hand derivation, explicit solver assumptions and inclusion in the audit. Keep V8's generated equation and the ownership checks moving independently.
+
+This milestone would exercise the central promise of CLeaP. A user can state a relation once, leave part of its result unknown, and inspect precisely which assignments a computed answer represents and which the search is proved to cover.
