@@ -339,7 +339,7 @@ def declaredCtors (β : Expr) : MetaM (List Name) := do
   let some (.inductInfo info) := (← getEnv).find? n | throwError "logic: {β} is not an inductive type"
   return info.ctors
 
-/-- The depth the constructor check walks (fuel, since `partial` is forbidden): an implementation
+/-- The depth the constructor check walks (fuel: the check is structurally recursive): an implementation
 limit, not a restriction on products (step B7, Y9). -/
 def faithfulCheckDepth : Nat := 64
 
@@ -845,9 +845,9 @@ def headBinders (head : Name) : MetaM (Array (Name × BinderInfo)) := do
   forallTelescopeReducing ci.type fun xs _ => xs.mapM fun x => do
     return ((← x.fvarId!.getUserName).eraseMacroScopes, ← x.fvarId!.getBinderInfo)
 
-/-- **The decoder** (Y6): reads `ty` as a statement of the family `fam`. Refuses another head, a
-partial application, a role that is not a binder of the head (renamed or removed: named in the
-message), and a role of an unexpected type. -/
+/-- **The decoder** (Y6): reads `ty` as a statement of the family `fam`. Refuses another head, an
+application with missing arguments, a role that is not a binder of the head (renamed or removed:
+named in the message), and a role of an unexpected type. -/
 def decodeStatement (fam : StatementFamily) (ty : Expr) : MetaM Roles := do
   let ty := ty.consumeMData
   unless ty.getAppFn.isConstOf fam.head do
