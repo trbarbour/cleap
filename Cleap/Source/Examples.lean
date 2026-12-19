@@ -1,4 +1,4 @@
-import Cleap.Source.Semantics
+import Cleap.Source.Witnesses
 
 /-!
 # The seven distinguishing examples (step S1, E1–E7)
@@ -7,6 +7,9 @@ Each theorem states the exact set of observations (S1e) of one closed expression
 `iff`, so both inclusions are proved. Together they tell two uses of one binding (E1, E6)
 from two evaluations of one expression (E2), and show that `let` demands nothing (E3, E5)
 but that a demanded failure fails (E4), and that shadowing cannot capture (E7).
+
+E1 and E5, with `v0` and `same`, are in `Cleap.Source.Witnesses`, a source module the library
+imports (step E5.3, J8): this module is an example, and no library module imports it.
 
 `coin` (`zero <|> one`) is written afresh at each occurrence. Variables are de Bruijn indices:
 `#0` (`Var.here`) is the innermost binding.
@@ -18,19 +21,12 @@ namespace Examples
 
 open Tm
 
-/-- `#0`, the innermost variable. -/
-abbrev v0 {Γ : Ctx} {a : Ty} : Tm (a :: Γ) a := .var .here
-
-/-- E1: `let x := coin; (x, x)`. -/
-def e1 : Tm [] (.pair .bit .bit) := .let_ coin (.pair v0 v0)
 /-- E2: `(coin, coin)`. -/
 def e2 : Tm [] (.pair .bit .bit) := .pair coin coin
 /-- E3: `let x := failed; zero`. -/
 def e3 : Tm [] .bit := .let_ (.failed : Tm [] .bit) .zero
 /-- E4: `let x := failed; x`. -/
 def e4 : Tm [] .bit := .let_ (.failed : Tm [] .bit) v0
-/-- E5: `fst (zero, failed)`. -/
-def e5 : Tm [] .bit := .fst (.pair .zero (.failed : Tm [] .bit))
 /-- E6: `let p := (coin, failed); (fst p, fst p)`. -/
 def e6 : Tm [] (.pair .bit .bit) :=
   .let_ (.pair coin (.failed : Tm [] .bit)) (.pair (.fst v0) (.fst v0))
@@ -52,25 +48,6 @@ private theorem coin_total {Γ : Ctx} {ρ : Env Γ} {v : Val .bit} (ht : Total v
   · rintro (rfl | rfl)
     · exact .inl (.refl _)
     · exact .inr (.refl _)
-
-/-- **E1.** `let x := coin; (x, x)` observes exactly `(0, 0)` and `(1, 1)`. -/
-theorem e1_obs (v : Val (.pair .bit .bit)) :
-    Obs e1 v ↔ v = .pair .zero .zero ∨ v = .pair .one .one := by
-  constructor
-  · rintro ⟨ht, h⟩
-    obtain ⟨u, hu, hb⟩ := Derives.let_iff.mp h
-    rcases Derives.pair_iff.mp hb with rfl | ⟨v₁, v₂, rfl, h₁, h₂⟩
-    · cases ht
-    · obtain ⟨t₁, t₂⟩ := Total.pair_iff.mp ht
-      have e₁ : v₁ = u := total_le t₁ (Derives.var_iff.mp h₁)
-      have e₂ : v₂ = u := total_le t₂ (Derives.var_iff.mp h₂)
-      subst e₁; subst e₂
-      rcases (coin_total t₁).mp hu with rfl | rfl
-      · exact .inl rfl
-      · exact .inr rfl
-  · rintro (rfl | rfl)
-    · exact ⟨.pair .zero .zero, .let_ (.choiceL .zero) (.pair (.var (.refl _)) (.var (.refl _)))⟩
-    · exact ⟨.pair .one .one, .let_ (.choiceR .one) (.pair (.var (.refl _)) (.var (.refl _)))⟩
 
 /-- **E2.** `(coin, coin)` observes all four pairs. -/
 theorem e2_obs (v : Val (.pair .bit .bit)) :
@@ -117,17 +94,6 @@ theorem e4_obs (v : Val .bit) : ¬ Obs e4 v := by
   have hu : u = .bot := Derives.failed_iff.mp hu
   subst hu
   exact ht.ne_bot (Le.bot_iff.mp (Derives.var_iff.mp hb))
-
-/-- **E5.** `fst (zero, failed)` observes exactly `zero`: a projection demands only its
-field. -/
-theorem e5_obs (v : Val .bit) : Obs e5 v ↔ v = .zero := by
-  constructor
-  · rintro ⟨ht, h⟩
-    rcases Derives.fst_iff.mp h with rfl | h
-    · cases ht
-    · exact total_le ht (Derives.zero_iff.mp (Derives.pair_pair_iff.mp h).1)
-  · rintro rfl
-    exact ⟨.zero, .fst (.pair .zero .bot)⟩
 
 /-- **E6.** `let p := (coin, failed); (fst p, fst p)` observes exactly the diagonal: the two
 projections read one shared approximation of the pair. -/
@@ -187,10 +153,6 @@ theorem e7_obs (v : Val .bit) : Obs e7 v ↔ v = .one := by
 Step 3i connects only Peano- and two-constant-shaped types to the runtime, not pairs, so a
 paired source/target theorem for E1 and E2 (step S2) is easiest at type `bit`. `same a b`
 tests two bits for equality by case analysis; it inspects each argument once. -/
-
-/-- `same a b`: `zero` if the bits are equal, `one` otherwise. -/
-def same {Γ : Ctx} (a b : Tm Γ .bit) : Tm Γ .bit :=
-  .caseBit a (.caseBit b .zero .one) (.caseBit b .one .zero)
 
 /-- E1b: `let x := coin; same x x`. -/
 def e1b : Tm [] .bit := .let_ coin (same v0 v0)

@@ -1189,6 +1189,16 @@ info: registration: command `Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules
 #registration_check command Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules_Cleap_Meta_command#logic_record__1» in
 #logic_record e5q
 
+-- The owner scan (step E5.2) reports and adds nothing.
+/--
+info: owner scan: 51 instances of runtime classes on owned lifts, 0 outside their owner
+---
+info: registration: command `Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules_Cleap_Meta_command#logic_owner_scanAll_1»`: recorded 0, types 0, source 0, auxiliaries 0, known 0, remainder 0
+-/
+#guard_msgs in
+#registration_check command Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules_Cleap_Meta_command#logic_owner_scanAll_1» in
+#logic_owner_scan
+
 -- The audit's own commands are outside the enumeration (Fable's ruling, 5); two of them add nothing.
 /--
 info: registration: command `Cleap.Meta.Audit`: recorded 0, types 0, source 0, auxiliaries 0, known 0, remainder 0
@@ -1302,7 +1312,7 @@ open Audit.Registration in
 #guard missingChecks #[(.command, `a)] #[(.command, `a)] [`k] [`k] == []
 
 /--
-info: 34 entry points:
+info: 35 entry points:
   attribute logic_capability
   attribute logic_evidence
   attribute logic_narrowing
@@ -1318,6 +1328,7 @@ info: 34 entry points:
   command Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules_Cleap_Meta_command#logic_evidence_census__1»
   command Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules_Cleap_Meta_command#logic_instances__1»
   command Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules_Cleap_Meta_command#logic_outcomes__1»
+  command Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules_Cleap_Meta_command#logic_owner_scanAll_1»
   command Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules_Cleap_Meta_command#logic_record__1»
   command Cleap.Meta.«_aux_Cleap_Meta_Connect___elabRules_Cleap_Meta_command#logic_connection__1»
   command Cleap.Meta.«_aux_Cleap_Meta_Evidence___elabRules_Cleap_Meta_command#logic_evidence__1»
@@ -1342,7 +1353,7 @@ info: 34 entry points:
 #registration_entry_points
 
 /--
-info: registration: all 34 entry points of the generator have a passing registration fixture; 5 known unrecorded declarations, all met
+info: registration: all 35 entry points of the generator have a passing registration fixture; 5 known unrecorded declarations, all met
 -/
 #guard_msgs in
 #registration_complete

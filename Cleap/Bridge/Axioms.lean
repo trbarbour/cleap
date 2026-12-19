@@ -1,4 +1,5 @@
-import Cleap.Bridge.ExtractTests
+import Cleap.Bridge.Extract
+import Cleap.Bridge.SourceTrees
 import Cleap.Bridge.Capability
 import Cleap.Meta.Audit
 

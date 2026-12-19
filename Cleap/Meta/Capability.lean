@@ -626,23 +626,6 @@ def conservationOf (hS : Expr) : MetaM (Array Name) := do
     ty := b.instantiate1 x
   return out
 
-/-- **The evidence of a registration** (R4 of doc/TASK-B1.md): the theorem, then what building
-the statement collected (`fromStatement`: the `Faithful` instance and the reader's instances),
-then for `source` the typing proof `q.typed` and, when the proof is `SourceLevel.of_raw hS h`,
-the conservation theorem. -/
-def evidenceOf (thm q : Name) (c : Capability) (fromStatement : Array Name) :
-    MetaM (Array Name) := do
-  let mut ev : Array Name := #[thm]
-  let push (ev : Array Name) (n : Name) : Array Name := if ev.contains n then ev else ev.push n
-  for n in fromStatement do ev := push ev n
-  if c == .source then
-    ev := push ev (q ++ `typed)
-    if let some v := ((← getEnv).find? thm).bind (·.value?) then
-      let v := v.consumeMData
-      if v.isAppOfArity `Cleap.Bridge.SourceLevel.of_raw 10 then
-        for n in ← conservationOf v.getAppArgs[8]! do ev := push ev n
-  return ev
-
 /-! ## Certification and coverage (step B3, D41)
 
 doc/TASK-B3.md B3.2. Both claims register with `@[logic_capability q certified]` and
@@ -806,10 +789,13 @@ structure StatementRole where
   typeHead? : Option Name := none
   deriving Inhabited
 
-/-- **A family of statements** (Y6): its head and the roles read from it, by binder name. -/
+/-- **A family of statements** (Y6): its head and the roles read from it, by binder name, at a version
+of the family's interface (step E5.4, J10: a renamed binder in the head is a new version, with a
+table of its own). -/
 structure StatementFamily where
   head : Name
   roles : Array StatementRole
+  version : Nat := 1
   deriving Inhabited
 
 /-- The claim families of `Cleap.Bridge` and their roles (interface version 1). -/
@@ -823,20 +809,55 @@ def claimFamilies : List StatementFamily :=
   let list : StatementRole := ⟨`L, some `List⟩
   -- The result type of the program, read for its registered encoding.
   let res : StatementRole := ⟨`β, none⟩
-  [ ⟨`Cleap.Bridge.Covered, #[res, enc, ctx, sch, e, view, prog]⟩,
-    ⟨`Cleap.Bridge.CoveredOn, #[res, enc, ctx, sch, e, view, prog, list]⟩,
-    ⟨`Cleap.Bridge.CoveredNamed, #[res, enc, ctx, sch, e, view, prog, list]⟩,
-    ⟨`Cleap.Bridge.SourceSound, #[res, enc, ctx, e, view, prog]⟩,
-    ⟨`Cleap.Bridge.Correct, #[res, enc, ctx, sch, e, view, prog]⟩,
+  [ ⟨`Cleap.Bridge.Covered, #[res, enc, ctx, sch, e, view, prog], 1⟩,
+    ⟨`Cleap.Bridge.CoveredOn, #[res, enc, ctx, sch, e, view, prog, list], 1⟩,
+    ⟨`Cleap.Bridge.CoveredNamed, #[res, enc, ctx, sch, e, view, prog, list], 1⟩,
+    ⟨`Cleap.Bridge.SourceSound, #[res, enc, ctx, e, view, prog], 1⟩,
+    ⟨`Cleap.Bridge.Correct, #[res, enc, ctx, sch, e, view, prog], 1⟩,
     ⟨`Cleap.Bridge.ViewLaws, #[res, enc, ⟨`c, some `Cleap.Source.Ty⟩, ctx, prog, view,
-      ⟨`eSup, some `Cleap.Source.Tm⟩, ⟨`eRd, some `Cleap.Source.Tm⟩, ⟨`out, none⟩]⟩,
+      ⟨`eSup, some `Cleap.Source.Tm⟩, ⟨`eRd, some `Cleap.Source.Tm⟩, ⟨`out, none⟩], 1⟩,
     ⟨`Cleap.Bridge.Lossless, #[enc, ⟨`c, some `Cleap.Source.Ty⟩, ⟨`eSup, some `Cleap.Source.Tm⟩,
-      ⟨`eRd, some `Cleap.Source.Tm⟩, ⟨`out, none⟩]⟩,
-    ⟨`Cleap.Bridge.SourceLevelRaw, #[res, enc, e, ⟨`enc, none⟩, prog]⟩ ]
+      ⟨`eRd, some `Cleap.Source.Tm⟩, ⟨`out, none⟩], 1⟩,
+    ⟨`Cleap.Bridge.SourceLevelRaw, #[res, enc, e, ⟨`enc, none⟩, prog], 1⟩ ]
 
-/-- The family of a head, if it is one of the table's. -/
+/-- The family of a head, if it is one of the table's (its newest version). -/
 def familyOf? (fams : List StatementFamily) (head : Name) : Option StatementFamily :=
-  fams.find? (·.head == head)
+  (fams.filter (·.head == head)).foldl (init := none) fun acc f =>
+    match acc with
+    | some g => if g.version ≥ f.version then some g else some f
+    | none => some f
+
+/-- **The family of a head at a version** (step E5.4, J10): an unknown version is refused, naming the
+family and the versions the table has; a reader never falls back to another version. -/
+def familyAt (fams : List StatementFamily) (head : Name) (version : Nat) : MetaM StatementFamily := do
+  let vs := (fams.filter (·.head == head)).map (·.version)
+  if vs.isEmpty then
+    throwError "logic: `{head}` is not a family of the statement interface"
+  let some f := fams.find? fun f => f.head == head && f.version == version
+    | throwError "logic: the family `{head}` has no version {version} of its roles (known: {vs}); a statement of an unknown version is not read (J10 of doc/TASK-E5.md)"
+  return f
+
+/-- **The facts of a supplied view** (step B5, Y2, Y4), read by binder name since step E5.4 (J10):
+version 1 of each family. Only the example (`b`, `w`) or the list (`L`) comes from the theorem; the
+rest is rebuilt from the registered laws and compared definitionally. -/
+def viewFactFamilies : List StatementFamily :=
+  let ctx : StatementRole := ⟨`S, some `KicsLean.TypingCtx⟩
+  let prog : StatementRole := ⟨`P, none⟩
+  let view : StatementRole := ⟨`view, none⟩
+  let e : StatementRole := ⟨`e, some `Cleap.Source.Tm⟩
+  [ ⟨`Cleap.Bridge.ViewDefined, #[ctx, prog, view], 1⟩,
+    ⟨`Cleap.Bridge.ViewPartialAt, #[ctx, prog, view, ⟨`b, none⟩], 1⟩,
+    ⟨`Cleap.Bridge.SpecInhabited, #[e], 1⟩,
+    ⟨`Cleap.Bridge.SpecPositives, #[e, ⟨`L, some `List⟩], 1⟩,
+    ⟨`Cleap.Bridge.SpecEmpty, #[e], 1⟩,
+    ⟨`Cleap.Bridge.LossAt, #[⟨`eSup, some `Cleap.Source.Tm⟩, ⟨`eRd, some `Cleap.Source.Tm⟩,
+      ⟨`out, none⟩, ⟨`w, some `Cleap.Source.Val⟩], 1⟩ ]
+
+/-- **The raw route** (step E5.4, J10): a source theorem proved as `SourceLevel.of_raw hS h` lists the
+conservation theorem its typing argument `hS` uses (R4 of doc/TASK-B1.md). Read by binder name,
+version 1. -/
+def rawRouteFamily : StatementFamily :=
+  ⟨`Cleap.Bridge.SourceLevel.of_raw, #[⟨`hS, none⟩, ⟨`h, none⟩], 1⟩
 
 /-- The roles of a decoded statement, by name. -/
 abbrev Roles := Std.HashMap Name Expr
@@ -844,10 +865,12 @@ abbrev Roles := Std.HashMap Name Expr
 /-- The role `r` of a decoded statement. -/
 def Roles.get! (rs : Roles) (r : Name) : Expr := (Std.HashMap.get? rs r).getD default
 
-/-- The binder names (macro scopes erased) and infos of a head's type. -/
+/-- The binder names (macro scopes erased) and infos of a head's declared type. The type is not
+reduced: a theorem whose conclusion unfolds to a `∀` (`SourceLevel.of_raw`) has only its written
+binders. -/
 def headBinders (head : Name) : MetaM (Array (Name × BinderInfo)) := do
   let ci ← getConstInfo head
-  forallTelescopeReducing ci.type fun xs _ => xs.mapM fun x => do
+  forallTelescope ci.type fun xs _ => xs.mapM fun x => do
     return ((← x.fvarId!.getUserName).eraseMacroScopes, ← x.fvarId!.getBinderInfo)
 
 /-- **The decoder** (Y6): reads `ty` as a statement of the family `fam`. Refuses another head, an
@@ -857,7 +880,7 @@ def decodeStatement (fam : StatementFamily) (ty : Expr) : MetaM Roles := do
   let ty := ty.consumeMData
   unless ty.getAppFn.isConstOf fam.head do
     throwError "logic: the statement{indentExpr ty}
-is not of the family `{fam.head}` (statement interface version {statementInterfaceVersion}); a statement is read only by its head, never by its binder names alone (Y6 of doc/TASK-B7.md)"
+is not of the family `{fam.head}` (statement interface version {fam.version}); a statement is read only by its head, never by its binder names alone (Y6 of doc/TASK-B7.md)"
   let bs ← headBinders fam.head
   let args := ty.getAppArgs
   unless args.size == bs.size do
@@ -867,7 +890,7 @@ applies `{fam.head}` to {args.size} arguments, not {bs.size}"
   let mut out : Roles := {}
   for r in fam.roles do
     let some i := bs.findIdx? (·.1 == r.name)
-      | throwError "logic: `{fam.head}` has no binder named `{r.name}`, a role of the statement interface (version {statementInterfaceVersion}, roles {", ".intercalate (fam.roles.toList.map (·.name.toString))}): the role was renamed or removed, so the statement is not read (Y6 of doc/TASK-B7.md)"
+      | throwError "logic: `{fam.head}` has no binder named `{r.name}`, a role of the statement interface (version {fam.version}, roles {", ".intercalate (fam.roles.toList.map (·.name.toString))}): the role was renamed or removed, so the statement is not read (Y6 of doc/TASK-B7.md)"
     if let some h := r.typeHead? then
       let bty ← instantiateForall headTy (args.extract 0 i) >>= fun t => do
         match (← whnf t) with
@@ -875,7 +898,7 @@ applies `{fam.head}` to {args.size} arguments, not {bs.size}"
         | _ => throwError "logic: internal error, `{fam.head}`'s binder `{r.name}` is not a binder"
       unless bty.getAppFn.isConstOf h || (← whnfR bty).getAppFn.isConstOf h do
         throwError "logic: the role `{r.name}` of `{fam.head}` has type{indentExpr bty}
-not a `{h}` (statement interface version {statementInterfaceVersion})"
+not a `{h}` (statement interface version {fam.version})"
     out := out.insert r.name args[i]!
   return out
 
@@ -896,7 +919,7 @@ def rebuildStatement (fam : StatementFamily) (roles : List (Name × Expr))
   let (xs, bis, _) ← forallMetaTelescopeReducing (← inferType c)
   for (n, v) in roles do
     let some i := bs.findIdx? (·.1 == n)
-      | throwError "logic: `{fam.head}` has no binder named `{n}` (statement interface version {statementInterfaceVersion})"
+      | throwError "logic: `{fam.head}` has no binder named `{n}` (statement interface version {fam.version})"
     unless ← isDefEq (← inferType xs[i]!) (← inferType v) do
       throwError "logic: the role `{n}` of `{fam.head}` doesn't take{indentExpr v}"
     xs[i]!.mvarId!.assign v
@@ -916,6 +939,26 @@ to rebuild a statement of `{fam.head}`"
   if e.hasExprMVar then
     throwError "logic: a statement of `{fam.head}` is not determined by its roles{indentExpr e}"
   return e
+
+/-- **The evidence of a registration** (R4 of doc/TASK-B1.md): the theorem, then what building
+the statement collected (`fromStatement`: the `Faithful` instance and the reader's instances),
+then for `source` the typing proof `q.typed` and, when the proof is `SourceLevel.of_raw hS h`,
+the conservation theorem. -/
+def evidenceOf (thm q : Name) (c : Capability) (fromStatement : Array Name) :
+    MetaM (Array Name) := do
+  let mut ev : Array Name := #[thm]
+  let push (ev : Array Name) (n : Name) : Array Name := if ev.contains n then ev else ev.push n
+  for n in fromStatement do ev := push ev n
+  if c == .source then
+    ev := push ev (q ++ `typed)
+    if let some v := ((← getEnv).find? thm).bind (·.value?) then
+      let v := v.consumeMData
+      -- The typing argument `hS`, read by binder name (step E5.4, J10).
+      -- A proof by the raw route that the decoder can't read is refused, not skipped.
+      if v.isAppOf rawRouteFamily.head then
+        let r ← decodeStatement rawRouteFamily v
+        for n in ← conservationOf (r.get! `hS) do ev := push ev n
+  return ev
 
 /-- The family of a head of the claim table. -/
 def claimFamily (head : Name) : StatementFamily := (familyOf? claimFamilies head).get!
@@ -966,7 +1009,8 @@ def viewFactStatement? (thm q : Name) (P ty : Expr) : MetaM (Option (Name × Str
   let some (_, _, view, eSup, eRd, out) ← viewLawsArgs? (← thmType laws)
     | throwError "logic: internal error, `{laws}` does not state `ViewLaws`"
   let ctx := Lean.mkConst (q ++ `ctx)
-  let args := ty.getAppArgs
+  -- The example or the list, by binder name (step E5.4, J10).
+  let r ← decodeStatement (← familyAt viewFactFamilies h 1) ty
   let mk (n : Name) (xs : Array Expr) : MetaM Expr := do
     try mkAppM n xs catch e =>
       throwError "logic: the fact `{thm}` cannot be stated for `{q}` with its own instances: {e.toMessageData}"
@@ -974,15 +1018,15 @@ def viewFactStatement? (thm q : Name) (P ty : Expr) : MetaM (Option (Name × Str
   | `Cleap.Bridge.ViewDefined =>
     return some (domainKey q, "view domain", ← mk h #[ctx, P, view])
   | `Cleap.Bridge.ViewPartialAt =>
-    return some (domainKey q, "view domain", ← mk h #[ctx, P, view, args.back!])
+    return some (domainKey q, "view domain", ← mk h #[ctx, P, view, r.get! `b])
   | `Cleap.Bridge.SpecInhabited | `Cleap.Bridge.SpecEmpty =>
     return some (specFactKey q, "specification fact", ← mk h #[eSup])
   | `Cleap.Bridge.SpecPositives =>
-    if ← isEmptyListE args.back! then
+    if ← isEmptyListE (r.get! `L) then
       throwError "logic: `{thm}` names no observation: an empty list is no evidence that the specification is inhabited"
-    return some (specFactKey q, "specification fact", ← mk h #[eSup, args.back!])
+    return some (specFactKey q, "specification fact", ← mk h #[eSup, r.get! `L])
   | _ =>
-    return some (lossKey q, "strict loss", ← mk h #[eSup, eRd, out, args.back!])
+    return some (lossKey q, "strict loss", ← mk h #[eSup, eRd, out, r.get! `w])
 
 /-- **A replacement of the laws of a supplied view** (Y6; Codex on PR 158): the converse, the facts
 of the view and the claims of the supplied specification were checked against the laws they were
@@ -2154,18 +2198,18 @@ def factsText (q : Name) : MetaM String := do
       let ty ← thmType t
       if ty.isAppOf `Cleap.Bridge.SpecEmpty then pure s!"proved empty (`{t}`)"
       else if ty.isAppOf `Cleap.Bridge.SpecPositives then
-        pure s!"inhabited: the observations {← ppText ty.getAppArgs.back!} (`{t}`)"
+        pure s!"inhabited: the observations {← ppText ((← decodeStatement (← familyAt viewFactFamilies `Cleap.Bridge.SpecPositives 1) ty).get! `L)} (`{t}`)"
       else pure s!"inhabited (`{t}`)"
   let proj ← match slotFind env (losslessKey q), slotFind env (lossKey q) with
     | some t, _ => pure s!"lossless: the converse (`{t}`)"
-    | none, some t => pure s!"a strict loss at {← ppText (← thmType t).getAppArgs.back!}: a reader observation that no supplied observation projects to (`{t}`)"
+    | none, some t => pure s!"a strict loss at {← ppText ((← decodeStatement (← familyAt viewFactFamilies `Cleap.Bridge.LossAt 1) (← thmType t)).get! `w)}: a reader observation that no supplied observation projects to (`{t}`)"
     | none, none => pure "unknown (no converse proved, which is not a loss)"
   let dom ← match slotFind env (domainKey q) with
     | none => pure "unknown"
     | some t => do
       let ty ← thmType t
       if ty.isAppOf `Cleap.Bridge.ViewDefined then pure s!"total on represented instances (`{t}`)"
-      else pure s!"not total: undefined at the example {← ppText ty.getAppArgs.back!} (`{t}`)"
+      else pure s!"not total: undefined at the example {← ppText ((← decodeStatement (← familyAt viewFactFamilies `Cleap.Bridge.ViewPartialAt 1) ty).get! `b)} (`{t}`)"
   return s!"\n  supplied specification: {← ppText eSup}, viewed by {← ppText view}; output projection: {← ppText out}; specification: {spec}; projection: {proj}; domain: {dom}"
 
 

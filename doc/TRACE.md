@@ -1811,3 +1811,17 @@ Confirmed by reading: `LegalProbe.probe` still concludes `refsOK`; `cp_derivatio
 | Q24 the demand bound | One overestimate serves both uses | A union over exclusive paths is too coarse for key consistency | **Revise:** keys and posts apart |
 | D29 coverage | Coverage by name closes the audit's gap | It can't see what a generator never recorded | **Retain**, and add a test of registration |
 | D42 the owner check | The instances a claim selects | An unselected global instance can change another client | **Retain**, and add a scan |
+
+## 95. Step E5 (TASK-E5.md): what a generator records; instances on owned lifts; classification by purpose; the role table
+
+Complete but for C2 on the lifter (Fable's ruling: one known gap, `T.L.instLifted`, pinned; the fix is follow-up E5.1b); `doc/reports/REPORT-E5.md`. No statement changed; nothing renamed.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| E5.1: every generator entry point run in a controlled invocation; every added constant recorded, a lifted type, a skeleton (source), an auxiliary by a written clause, or a pinned known gap | D29 (J1–J3) | `Audit/Registration.lean` (`#registration_check`, `recordingTable`, the clauses, `knownUnrecorded`); `Cleap/Bridge/E5Registration.lean` (35 entry points, C1–C3); CR1 in `doc/CHECKS.md`; `scripts/test-checks.sh` §6 |
+| E5.1: skeletons equal the plain definition | D29, L16 | `#registration_same_source` (`E5Registration`: `e5q`, `e5a`) |
+| E5.2: every instance of a runtime class on an owned lift, with module and scope; outside the owner's set flagged unless local; union over separately loaded environments | D42, L16 (J4–J6) | `#logic_owner_scan` (`Cleap/Meta/Capability.lean`); `lake exe coverage` (`Audit/Coverage.lean`, `--owner-scan`); C4 `Cleap/Tests/E5RogueInstance.lean`, C5 `Cleap/Bridge/E5OwnerScan.lean`; CO2 |
+| E5.3: category by purpose; dropped imports where unused; one module reusable | D32, L22 (J7) | `Cleap/Bridge/PairUnify.lean` (reusable bridge), `Axioms`, `B7BindingSearch` (import dropped, examples); reasons in `Audit/Inventory.lean` |
+| E5.3: the library's uses of `Cleap.Source.Examples` in a source module of their own | D32, L15 (J8) | `Cleap/Source/Witnesses.lean`; `PairRouteClient` closure pin; C8 `E3Census`, `E3Isolation` |
+| E5.4: view facts and the raw route's typing proof read by role name, version 1; unknown versions refused | D32, L22 (J10) | `viewFactFamilies`, `rawRouteFamily`, `familyAt`, `evidenceOf`; C9 `Cleap/Bridge/E5Roles.lean`; CF1 |
+| E5.5: one audit job fits its budget; no split | D29 (J11, J12) | `Cleap/Bridge/AuditAll.lean` (34 s in CI after PR 188; heartbeat limit as budget) |

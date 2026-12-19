@@ -134,6 +134,46 @@ set -e
 grep -qF "C6: the audit job CleapTests imports the fixture Cleap.Tests.AuditSelfTest" <<<"$out" \
   || fail "coverage did not name the fixture in the job (C6)"
 
+# 6. Step E5 (doc/TASK-E5.md C10): the registration check and the owner scan, from fixtures.
+tmp=$(mktemp -d)
+# C1: a synthetic generator that declares two names and records one fails, naming the other.
+cat > "$tmp/E5C1.lean" <<'LEAN'
+import Audit.Registration
+open Lean Elab Command
+elab "#e5c1_gen" : command => do
+  elabCommand (← `(def $(mkIdent `e5c1Kept) : Nat := 1))
+  elabCommand (← `(def $(mkIdent `e5c1Left) : Nat := 2))
+  Cleap.Meta.recordGenerated #[`e5c1Kept]
+#registration_check excluded e5c1Gen in
+#e5c1_gen
+LEAN
+set +e
+out=$(lake env lean "$tmp/E5C1.lean" 2>&1)
+rc=$?
+set -e
+[ "$rc" -ne 0 ] || fail "the registration check accepted a generator that leaves a declaration unrecorded (C1)"
+grep -qF "REMAINDER e5c1Left" <<<"$out" \
+  || fail "the registration check did not name the unrecorded declaration (C1): $out"
+# C3: a copy of the fixtures where one entry point's fixture records nothing fails, naming it.
+sed 's/^#registration_check command Cleap.Meta.elabLogicTier in$/#registration_check excluded Cleap.Meta.elabLogicTier in/' \
+  Cleap/Bridge/E5Registration.lean > "$tmp/E5C3.lean"
+grep -qF "excluded Cleap.Meta.elabLogicTier" "$tmp/E5C3.lean" || fail "C3: the fixture to remove was not found"
+set +e
+out=$(lake env lean "$tmp/E5C3.lean" 2>&1)
+rc=$?
+set -e
+[ "$rc" -ne 0 ] || fail "#registration_complete accepted an entry point with no fixture (C3)"
+grep -qF "J3: the generator command \`Cleap.Meta.elabLogicTier\` has no registration fixture" <<<"$out" \
+  || fail "#registration_complete did not name the entry point with no fixture (C3)"
+rm -rf "$tmp"
+# C4: the rogue instance's module, scanned on its own, fails, naming the instance.
+set +e
+out=$(lake exe coverage --owner-scan Cleap.Tests.E5RogueInstance 2>&1)
+rc=$?
+set -e
+[ "$rc" -eq 1 ] || fail "the owner scan accepted an instance on an owned lift outside its owner (C4)"
+grep -qF "rogueNonDet" <<<"$out" || fail "the owner scan did not name the rogue instance (C4): $out"
+
 echo "test-checks: all checks reject their fixtures"
 ./scripts/check-source-deps.sh --self-test  # D1, D2 of doc/TASK-S1.md (CS1)
 ./scripts/check-owner-imports.sh --self-test  # O8 of doc/TASK-B7.md (CO1)
