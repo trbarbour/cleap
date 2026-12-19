@@ -1,0 +1,166 @@
+import Cleap.Bridge.Graph
+import KicsLean.NegCertified
+
+/-!
+# Cleap.Bridge.NEG4Absence: absence, licensed by a rule (step NEG4, NEG4.4)
+
+doc/TASK-NEG4.md N7, N8, B4; doc/REVIEW-B8-V11-G2-NEG3-P13-S12-E7-V13.md ("What exactness and
+absence mean").
+
+"No result at the input" is the negative request of `Spec.noResult` (D6 of doc/TASK-NEG3.md, N7).
+Its obligation is semantic: every allowed result at the fixed input is excluded, private
+alternatives accounted for. A proof of absence counts as declared negative evidence only through a
+rule of the absence specification (N8). This module gives one rule, on the source reading:
+
+* **The rule** `AbsRule`: a guard whose atom is false in the environment, in front of any body
+  (`atom!(…) &> e`). Its exclusion (`AbsRule.excl`) is an inversion of the source derivation
+  (`Derives.guard_iff`, `Derives.atom_iff`): it enumerates nothing, and the body may contain a
+  generator with no bound.
+* **The check** `absCheck`: decides the rule's premise on the term; sound (`absCheck_sound`).
+* **The absence specification of a query** (`absSpec`): `Spec.noResult` of the source graph's
+  specification, whose declared negative evidence at `ρ` is the rule at the public root's value.
+  Its run of the declared evidence (`Run.ofEvidence`) is negatively sound and covers the rule, and a
+  negatively sound answer of it establishes absence (`absent_of_answer`).
+* **At an input numeral** (`absent_numGraph`): a passing check at `x` excludes every observed value
+  of the user's graph `numGraph body x`.
+-/
+
+open KicsLean (Valuation)
+open KicsLean.NegProjection (Interface Public)
+open KicsLean.Complement
+open Cleap.Source (Ctx Ty Tm Env Val Derives Total linVal)
+open Cleap.Bridge.PVal (gval)
+open Cleap.Bridge.Graph (srcGraph iface mem_iface_prog numGraph)
+
+namespace Cleap.Bridge.NEG4Absence
+
+/-! ## The rule (N8) -/
+
+/-- **The absence rule** (N8): in the environment `ρ`, a guard whose atom is false (its expression
+has no value satisfying the relation), in front of any body. -/
+inductive AbsRule : {Γ : Ctx} → {a : Ty} → Env Γ → Tm Γ a → Prop where
+  | guardAtom {Γ : Ctx} {a : Ty} {ρ : Env Γ} {rel : Cleap.Source.Rel}
+      {ts : List (Int × Cleap.Source.Var Γ .nat)} {k : Int} {e : Tm Γ a} :
+      (∀ s, linVal ρ ts = some s → rel.test (s + k) = false) →
+      AbsRule ρ (.guard (.atom rel ts k) e)
+
+/-- **The rule's exclusion**, by inversion: no total value is derived. Nothing is enumerated; the
+body `e` is never inspected. -/
+theorem AbsRule.excl {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} (h : AbsRule ρ e) {v : Val a}
+    (hv : Total v) : ¬ Derives ρ e v := by
+  cases h with
+  | guardAtom hf =>
+    intro hd
+    rcases Derives.guard_iff.mp hd with rfl | ⟨hc, _⟩
+    · exact nomatch hv
+    · rcases Derives.atom_iff.mp hc with h | ⟨_, s, hs, ht⟩
+      · cases h
+      · rw [hf s hs] at ht; cases ht
+
+/-- The test of an atom's falsity in an environment. -/
+def atomFalse {Γ : Ctx} (ρ : Env Γ) (rel : Cleap.Source.Rel)
+    (ts : List (Int × Cleap.Source.Var Γ .nat)) (k : Int) : Bool :=
+  match linVal ρ ts with
+  | some s => !rel.test (s + k)
+  | none => true
+
+theorem atomFalse_spec {Γ : Ctx} {ρ : Env Γ} {rel : Cleap.Source.Rel}
+    {ts : List (Int × Cleap.Source.Var Γ .nat)} {k : Int} (h : atomFalse ρ rel ts k = true) :
+    ∀ s, linVal ρ ts = some s → rel.test (s + k) = false := by
+  intro s hs
+  unfold atomFalse at h
+  rw [hs] at h
+  change (!rel.test (s + k)) = true at h
+  cases ht : rel.test (s + k) with
+  | false => rfl
+  | true => rw [ht] at h; cases h
+
+/-- The check of the guard condition of a term's head. -/
+def guardCheck {Γ : Ctx} (ρ : Env Γ) : Tm Γ .bit → Bool
+  | .atom rel ts k => atomFalse ρ rel ts k
+  | _ => false
+
+/-- **The check** of the rule (N8): the term is a guard whose condition is an atom false in `ρ`. -/
+def absCheck {Γ : Ctx} {a : Ty} (ρ : Env Γ) : Tm Γ a → Bool
+  | .guard c _ => guardCheck ρ c
+  | _ => false
+
+theorem guardCheck_sound {Γ : Ctx} {a : Ty} {ρ : Env Γ} :
+    ∀ {c : Tm Γ .bit} (e : Tm Γ a), guardCheck ρ c = true → AbsRule ρ (.guard c e)
+  | .atom _ _ _, _, h => .guardAtom (atomFalse_spec h)
+  | .var _, _, h | .let_ _ _, _, h | .choice _ _, _, h | .failed, _, h | .zero, _, h
+  | .one, _, h | .fst _, _, h | .snd _, _, h | .caseBit _ _ _, _, h | .caseNat _ _ _, _, h
+  | .free, _, h | .eq _ _, _, h | .guard _ _, _, h | .recNat _ _ _, _, h => by cases h
+
+/-- The check is sound: it accepts only terms the rule applies to. -/
+theorem absCheck_sound {Γ : Ctx} {a : Ty} {ρ : Env Γ} :
+    ∀ {e : Tm Γ a}, absCheck ρ e = true → AbsRule ρ e
+  | .guard _ e, h => guardCheck_sound e h
+  | .var _, h | .let_ _ _, h | .choice _ _, h | .failed, h | .zero, h | .one, h | .pair _ _, h
+  | .fst _, h | .snd _, h | .caseBit _ _ _, h | .nzero, h | .succ _, h | .caseNat _ _ _, h
+  | .free, h | .eq _ _, h | .atom _ _ _, h | .recNat _ _ _, h | .checked _ _ _, h => by cases h
+
+/-! ## The absence specification of a query (N7) -/
+
+/-- The specification of the source graph of a query (as NEG3's `sf`): its rules complete on the
+total values. -/
+noncomputable def srcSpec (A : Valuation → Prop) (body : Tm [.nat] .nat) (p : List Nat) :
+    Spec (Val .nat) :=
+  Spec.ofComplete A (Cleap.Bridge.Graph.query body p) Total
+
+/-- The environment of the public input at `ρ`. -/
+def envAt (p : List Nat) (ρ : Valuation) : Env [.nat] := .cons (gval (ρ (.prog p))) .nil
+
+/-- The rule at the public root's value: the declared negative evidence of absence. -/
+def absNeg (body : Tm [.nat] .nat) (p : List Nat) (ρ : Valuation) : Prop :=
+  AbsRule (envAt p ρ) body
+
+theorem absNeg_invariant (body : Tm [.nat] .nat) (p : List Nat) : (iface p).Invariant (absNeg body p) :=
+  fun _ τ hag h => show AbsRule (.cons (gval (τ (.prog p))) .nil) body from
+    (hag _ (mem_iface_prog p)) ▸ h
+
+/-- The rule excludes every observation of the source graph at `ρ`. -/
+theorem absNeg_excl (A : Valuation → Prop) (body : Tm [.nat] .nat) (p : List Nat) (ρ : Valuation)
+    (h : absNeg body p ρ) : ¬ ∃ v, (srcSpec A body p).obs v ∧ (srcSpec A body p).graph ρ v :=
+  fun ⟨_, hv, _, hd⟩ => h.excl hv hd
+
+/-- **The absence specification** of a query (N7, N8): `Spec.noResult` of the source graph's
+specification, whose only declared negative evidence is the rule. -/
+noncomputable def absSpec (A : Valuation → Prop) (body : Tm [.nat] .nat) (p : List Nat) : Spec Unit :=
+  (srcSpec A body p).noResult (absNeg body p) (absNeg_invariant body p) (absNeg_excl A body p)
+
+/-- **The absence request's run**: the rule itself, as the one residual. -/
+noncomputable def absRun (A : Valuation → Prop) (body : Tm [.nat] .nat) (p : List Nat) :
+    Run (absSpec A body p) false :=
+  Run.ofEvidence _ trivial
+
+theorem absRun_sound (A : Valuation → Prop) (body : Tm [.nat] .nat) (p : List Nat) :
+    NegSound (absRun A body p) :=
+  negSound_ofEvidence _ _
+
+theorem absRun_covers (A : Valuation → Prop) (body : Tm [.nat] .nat) (p : List Nat) :
+    NegCoversRules (absRun A body p) :=
+  coversRules_ofEvidence _ _
+
+/-- The absence run answers at every public valuation where the check passes at the root's value. -/
+theorem absRun_answers {A : Valuation → Prop} {body : Tm [.nat] .nat} {p : List Nat}
+    {ρ : Valuation} (hρ : Public A (iface p) ρ) (h : absCheck (envAt p ρ) body = true) :
+    (absRun A body p).rel () ρ :=
+  absRun_covers A body p () trivial ρ hρ (absCheck_sound h)
+
+/-- **Absence from the rule** (N7): where the check passes, every observation of the source graph
+is excluded, through the absence request's sound answer. -/
+theorem absent_of_check {A : Valuation → Prop} {body : Tm [.nat] .nat} {p : List Nat}
+    {ρ : Valuation} (hρ : Public A (iface p) ρ) (h : absCheck (envAt p ρ) body = true) :
+    Absent (srcSpec A body p) ρ :=
+  absent_of_answer (absRun_sound A body p) (absRun_answers hρ h)
+
+/-- **At an input numeral**: a passing check at `x` excludes every value of the user's graph. -/
+theorem absent_numGraph {body : Tm [.nat] .nat} {x : Nat}
+    (h : absCheck (.cons (Val.ofNat x) .nil) body = true) (v : Val .nat) : ¬ numGraph body x v :=
+  fun ⟨hv, hd⟩ => (absCheck_sound h).excl hv hd
+
+/-- info: 'Cleap.Bridge.NEG4Absence.absent_of_check' does not depend on any axioms -/
+#guard_msgs in #print axioms absent_of_check
+
+end Cleap.Bridge.NEG4Absence

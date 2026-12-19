@@ -242,10 +242,14 @@ theorem le3_complement : IsComplement (negRun (fun _ => True) [0] (.le 3)) := ne
 /--
 info: negative claims of Cleap.Bridge.NEG3Complement.le3:
   negSound (R⁻ → E⁻): registered Cleap.Bridge.NEG3Complement.le3_negSound
+    run: negRun (fun x => True) [0] (Lin.le 3)
   coversRules (E⁻ → R⁻): registered Cleap.Bridge.NEG3Complement.le3_coversRules
+    run: negRun (fun x => True) [0] (Lin.le 3)
   refComplete (¬G → E⁻): registered Cleap.Bridge.NEG3Complement.le3_refComplete
   complement (all three, one run): registered Cleap.Bridge.NEG3Complement.le3_complement
-  refutesAll (¬G → R⁻): derived by KicsLean.Complement.refutesAll_of
+    run: negRun (fun x => True) [0] (Lin.le 3)
+  refutesAll (¬G → R⁻): offered by KicsLean.Complement.IsComplement.refutesAll, for the registered complement
+    run: negRun (fun x => True) [0] (Lin.le 3)
 -/
 #guard_msgs in #logic_neg_claims le3
 
@@ -296,10 +300,12 @@ theorem open_coversRules : NegCoversRules (Run.empty openSpec false) := open_pre
 /--
 info: negative claims of Cleap.Bridge.NEG3Complement.openSpec:
   negSound (R⁻ → E⁻): registered Cleap.Bridge.NEG3Complement.open_negSound
+    run: Run.empty openSpec false
   coversRules (E⁻ → R⁻): registered Cleap.Bridge.NEG3Complement.open_coversRules
+    run: Run.empty openSpec false
   refComplete (¬G → E⁻): not registered
   complement (all three, one run): not registered
-  refutesAll (¬G → R⁻): not derived (needs coversRules and refComplete)
+  refutesAll (¬G → R⁻): not offered (needs refComplete)
 -/
 #guard_msgs in #logic_neg_claims openSpec
 

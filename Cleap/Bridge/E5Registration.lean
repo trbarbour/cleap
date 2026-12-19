@@ -19,6 +19,7 @@ import Cleap.Bridge.StableIdentity
 import Cleap.Std.Contract
 import Cleap.Bridge.GraphGen
 import Cleap.Bridge.NEG3Complement
+import Cleap.Bridge.NEG4Absence
 
 open Cleap.Tests (N)
 open Cleap.Tests.N
@@ -1314,20 +1315,29 @@ attribute [logic_view Cleap.Bridge.B5Tests.oneTwoB replaces Cleap.Bridge.B5Tests
 
 /-! ### The registry of negative claims (step NEG3) -/
 
+-- Since step NEG4 (N5) a claim registered twice is refused, so the fixture registers a claim not yet
+-- registered: the refutation completeness of NEG3's `low` (`x ≤ 1`).
+theorem e5negRefComplete : KicsLean.Complement.RefComplete Cleap.Bridge.NEG3Complement.low :=
+  Cleap.Bridge.NEG3Complement.atom_refComplete _ _ _
+
 /--
 info: registration: attribute `logic_neg_claim`: recorded 0, types 0, source 0, auxiliaries 0, known 0, remainder 0
 -/
 #guard_msgs in
 #registration_check attribute logic_neg_claim in
-attribute [logic_neg_claim negSound Cleap.Bridge.NEG3Complement.le3] Cleap.Bridge.NEG3Complement.le3_negSound
+attribute [logic_neg_claim refComplete Cleap.Bridge.NEG3Complement.low] e5negRefComplete
 
 /--
 info: negative claims of Cleap.Bridge.NEG3Complement.le3:
   negSound (R⁻ → E⁻): registered Cleap.Bridge.NEG3Complement.le3_negSound
+    run: NEG3Complement.negRun (fun x => True) [0] (NEG3Complement.Lin.le 3)
   coversRules (E⁻ → R⁻): registered Cleap.Bridge.NEG3Complement.le3_coversRules
+    run: NEG3Complement.negRun (fun x => True) [0] (NEG3Complement.Lin.le 3)
   refComplete (¬G → E⁻): registered Cleap.Bridge.NEG3Complement.le3_refComplete
   complement (all three, one run): registered Cleap.Bridge.NEG3Complement.le3_complement
-  refutesAll (¬G → R⁻): derived by KicsLean.Complement.refutesAll_of
+    run: NEG3Complement.negRun (fun x => True) [0] (NEG3Complement.Lin.le 3)
+  refutesAll (¬G → R⁻): offered by KicsLean.Complement.IsComplement.refutesAll, for the registered complement
+    run: NEG3Complement.negRun (fun x => True) [0] (NEG3Complement.Lin.le 3)
 ---
 info: registration: command `Cleap.Meta.«_aux_Cleap_Meta_NegClaim___elabRules_Cleap_Meta_command#logic_neg_claims__1»`: recorded 0, types 0, source 0, auxiliaries 0, known 0, remainder 0
 -/

@@ -101,3 +101,4 @@ import KicsLean.Negation
 import KicsLean.NegProjection
 import KicsLean.Graph
 import KicsLean.Complement
+import KicsLean.NegCertified
