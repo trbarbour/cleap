@@ -65,10 +65,18 @@ The full build is large. `lake build KicsLean Cleap` builds the runtime and the 
 
 ## Licence
 
-Copyright (C) 2026 Timothy Barbour
+Copyright (C) 2026 Timothy R. Barbour
 
-CLeaP is free software: you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version.
+CLeaP is free software: you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License, version 3 only, as published by the Free Software Foundation.
 
 CLeaP is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
 
 You should have received a copy of the GNU General Public License and of the GNU Lesser General Public License along with CLeaP, in the files [`COPYING`](COPYING) and [`COPYING.LESSER`](COPYING.LESSER). If not, see <https://www.gnu.org/licenses/>.
+
+SPDX identifier: `LGPL-3.0-only`.
+
+### Code that CLeaP generates
+
+CLeaP's generators add declarations to your own modules: lifts, instances, theorems and proofs. As an additional permission under section 7 of the GNU General Public License, version 3, you may use and distribute that generated code under terms of your choice. The CLeaP Generated Code Exception, in [`COPYING.EXCEPTION`](COPYING.EXCEPTION), gives the terms. It does not cover CLeaP's own runtime and library, which generated code refers to and which stay under the LGPL.
+
+The exception is a draft and has not been reviewed by a lawyer.
