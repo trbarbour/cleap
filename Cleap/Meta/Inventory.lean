@@ -132,6 +132,7 @@ def runtimeModules : List Entry := [
     (`KicsLean.Meaning, ""),
     (`KicsLean.MonoGeneric, ""),
     (`KicsLean.MonoSem, ""),
+    (`KicsLean.Negation, ""),
     (`KicsLean.OpenAnswer, ""),
     (`KicsLean.Order, ""),
     (`KicsLean.PairField, ""),
@@ -213,6 +214,7 @@ def generatorModules : List Entry := [
     (`Cleap.Std.Bool, "owned lift shipped with the generator; derived with it"),
     (`Cleap.Std.Peano, "owned lift shipped with the generator; derived with it"),
     (`Cleap.Std.Prod, "owned lift shipped with the generator (the product)"),
+    (`Cleap.Std.ProdBranch, "owned lift shipped with the generator (the product)"),
     (`Cleap.Std.ProdCore, "owned lift shipped with the generator (the product)"),
     (`Cleap.Std.ProdInst, "owned lift shipped with the generator (the product)"),
     (`Cleap.Std.ProdJoint, "owned lift shipped with the generator (the product)"),
@@ -223,6 +225,7 @@ def generatorModules : List Entry := [
 /-- The reusable bridge's modules. -/
 def bridgeModules : List Entry := [
     (`Cleap.Bridge.CaseRec, ""),
+    (`Cleap.Bridge.CaseRecIndexed, ""),
     (`Cleap.Bridge.CheckedOp, ""),
     (`Cleap.Bridge.Encoding, ""),
     (`Cleap.Bridge.Extract, ""),
@@ -246,6 +249,7 @@ def bridgeModules : List Entry := [
     (`Cleap.Bridge.PairSourceLemma, ""),
     (`Cleap.Bridge.PathRun, ""),
     (`Cleap.Bridge.SourceTrees, ""),
+    (`Cleap.Bridge.StableIdentity, ""),
     (`Cleap.Bridge.Statement, ""),
     (`Cleap.Meta.PairGen, "imports the bridge; not reachable from the root `Cleap`"),
     (`Cleap.Meta.PairTarget, "imports the bridge; not reachable from the root `Cleap`")
