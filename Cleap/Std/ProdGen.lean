@@ -95,6 +95,40 @@ theorem hole_keys {σ : Valuation} {K : ID → Option LinAtom} {U : Region} {i :
     KeyS σ K U (NonDet.hole i : Prod.L α β) :=
   KeyS.hole
 
+/-! ### A matched pair (step P12.3, N5, R3)
+
+`match p with | (a, b) => …` over a pair lifts to a match-site unit whose cases are the pair's
+constructors. The generator proves its key consistency by induction on the scrutinee, in the frame
+(`Cleap.Meta.Keys`, `keysGroup`), with these lemmas and without unfolding the owner's lift:
+
+* **an unopened pair** (a hole): `narrow_keys`, the narrowing to the pair of two field holes, which
+  post nothing;
+* **an opened pair** (`.mk a b`): the constructor's inversions `mk_fst_keys_inv`, `mk_snd_keys_inv`:
+  a field of a pair in the frame is in the frame. -/
+
+/-- **Narrowing a pair hole** (N5, the unopened pair): the continuation receives the pair of two
+field holes, which is in the frame. -/
+theorem narrow_keys {R : Type} [NonDet R] [KeyShape R] {σ : Valuation} {K : ID → Option LinAtom}
+    {U : Region} {i : ID} {k : Prod.L α β → R}
+    (hk : ∀ x, KeyS σ K Region.bot x → KeyS σ K U (k x)) : KeyS σ K U (Prod.L.narrow i k) := by
+  refine KeyS.choice fun q _ => ?_
+  match q with
+  | 0 =>
+    refine hk _ (KeyS.nil ?_)
+    show KeyShape.posts σ _ ++ KeyShape.posts σ _ = []
+    rw [KeyShape.posts_hole, KeyShape.posts_hole]; rfl
+  | _ + 1 => exact KeyS.fail
+
+/-- **The left field of a pair in the frame is in the frame** (N5, the opened pair). -/
+theorem mk_fst_keys_inv {σ : Valuation} {K : ID → Option LinAtom} {x : α} {y : β}
+    (h : KeyS σ K Region.bot (Prod.L.mk x y : Prod.L α β)) : KeyS σ K Region.bot x :=
+  ⟨fun hK => ⟨fun e he => (h.run hK).1 e (List.mem_append_left _ he), fun _ _ _ _ _ hu => hu.elim⟩⟩
+
+/-- **The right field of a pair in the frame is in the frame** (N5, the opened pair). -/
+theorem mk_snd_keys_inv {σ : Valuation} {K : ID → Option LinAtom} {x : α} {y : β}
+    (h : KeyS σ K Region.bot (Prod.L.mk x y : Prod.L α β)) : KeyS σ K Region.bot y :=
+  ⟨fun hK => ⟨fun e he => (h.run hK).1 e (List.mem_append_right _ he), fun _ _ _ _ _ hu => hu.elim⟩⟩
+
 end Keys
 
 section Eq

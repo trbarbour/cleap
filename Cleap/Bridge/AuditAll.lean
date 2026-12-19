@@ -66,6 +66,7 @@ import Cleap.Bridge.LetFuelCall
 import Cleap.Bridge.OpenPaired
 import Cleap.Bridge.P10Tests
 import Cleap.Bridge.P11Alias
+import Cleap.Bridge.P12Tests
 import Cleap.Bridge.P11Client
 import Cleap.Bridge.P11Mutants
 import Cleap.Bridge.P11Query

@@ -102,6 +102,7 @@ def exampleModules : List Entry := [
     (`Cleap.Bridge.P11Mutants, ""),
     (`Cleap.Bridge.P11Query, ""),
     (`Cleap.Bridge.P11Surface, ""),
+    (`Cleap.Bridge.P12Tests, ""),
     (`Cleap.Bridge.P6Client, ""),
     (`Cleap.Bridge.PairCheckedEx, ""),
     (`Cleap.Bridge.PairEnv, "imports the example `Cleap.Bridge.PairFrame` (H3)"),

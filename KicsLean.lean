@@ -77,6 +77,7 @@ import KicsLean.StoreBuilt
 import KicsLean.AltBound
 import KicsLean.Derive
 import KicsLean.Legal
+import KicsLean.LegalHole
 import KicsLean.KeyShape
 import KicsLean.Prediction
 import KicsLean.AtomGuard

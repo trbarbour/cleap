@@ -125,6 +125,7 @@ def runtimeModules : List Entry := [
     (`KicsLean.Invariants, ""),
     (`KicsLean.KeyShape, ""),
     (`KicsLean.Legal, ""),
+    (`KicsLean.LegalHole, ""),
     (`KicsLean.Levels, ""),
     (`KicsLean.Lifted, ""),
     (`KicsLean.Linear, ""),
