@@ -1826,6 +1826,20 @@ Complete (P10.1 to P10.5); `doc/reports/REPORT-P10.md`. No statement changed; no
 | P10.5: keys and posts apart in meaning: selection at the valuation keeps key consistency, the union over alternatives breaks it | Q24, L19, L22 (G4, G5) | `g4_posts`, `g4_keyCons`, `g5_clash` (`P10Tests`) |
 | I4, I5: changed pins listed; the new instances are the owner's; the new generated names audited | D29, D42 | REPORT-P10 F6; `scripts/check-owner-imports.sh`; inventory; `Cleap/Bridge/AuditAll.lean` |
 
+## 92. Step NEG2 (TASK-NEG2.md): signed answers, the projection theorem first; the splitting lemma
+
+Complete (NEG2.1 to NEG2.6); `doc/reports/REPORT-NEG2.md`. No search, solver, attribute, command or syntax; every theorem of both definitions modules depends on no axiom.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| NEG2.1: evidence over a predicate on valuations; `Evidence Γ` the public form; restriction transports soundness, exactness, both completeness halves and stability along inclusion; the witness claim checks an inhabited domain | D43, D39 (Y1, Y3; H1, C2, C5) | `KicsLean/Negation.lean` (`EvidenceOn`, `Evidence`, `restrict`, `Sound/Exact/PosComplete/NegComplete/Stable.restrict`, `assume`, `HasValuation`, `Witnessed`, `not_witnessed_of_empty`, `sound_of_empty`); `c2_empty`, `c2_inhabited`, the C5 section (`Cleap/Tests/NegProjection.lean`) |
+| NEG2.2: negative completeness of a conjunction is the splitting law; the weak excluded middle as a second route; both directions of the reverse polarity | D43, L4, L22 (Y4, Y5; H2, H3) | `negComplete_and_iff`, `NegComplete.and_iff`, `split_of_wem`, `wem_of_decision`, `NegComplete.and_of_wem`, `stable_of_negComplete_not`, `negComplete_not_of_stable`, `negComplete_not_iff_stable`; `h3_split`, `h3_decision_is_em`, `h2_iff_instance`, `h2_reverse` |
+| NEG2.3: public roots with whole subtrees; agreement; invariant source meaning; gluing admissible valuations; the answer relation, one joint model per answer | D41, D43, D39 (Y6, Y7) | `KicsLean/NegProjection.lean` (`Interface`, `Agree`, `Invariant`, `glue`, `glue_admissible`, `Answer`, `Rel1`, `Rel`, `Public`, `rel_invariant`) |
+| NEG2.4: the projection theorem, as disjointness and as evidence over public valuations; its converse; the hidden bit; `x = 3` with `x` public | D43, L15, L17 (Y8; H4–H6) | `relSound_of_sound`, `projection`, `project`, `project_sound`, `projection_converse`, `projection_iff`; `h5_disjoint_full`, `h5_sound_public`, `h5_both`, `h5_no_invariant`; `h6_pos`, `h6_neg`, `h6_disjoint`, `h6_exhaustive` |
+| NEG2.5: three binders: a private witness, a source existential, a shared local | D24, D43 (Y9; H7, H8) | `Rel1`, `private_witness`; `EvidenceOn.ex`, `all`, `not_ex`, `ex_neg_iff`, `Sound.ex`, `NegComplete.ex`, `h8_neg_iff`, `h8_one_instance`; `Answer.conj`, `rel1_conj`, `h7_shared`, `h7_apart`, `h7_no_converse` |
+| NEG2.6: coverage of independently specified evidence, with domain and rules as parameters; vacuity of a self-defined specification; growth of rules | D41, D43, L22 (Y2, Y10, Y11; H9, H10) | `Covers`, `covers_self`, `project_covers_self`, `Covers.mono`, `AnswersSound.restrict`; `h9_vacuous`, `h9_independent`, `h10` |
+| C1, C3, C4: axioms pinned; a registry keyed by program loses a premise, keyed by source keeps it; no statement about fuel, search, probes or solvers | D43, L13 (Y5) | `axiomReport`, `Registry.c3`, `vocabularyReport` (`Cleap/Tests/NegProjection.lean`); both new modules listed in `scripts/check-classical.sh`, the inventory and the roots |
+
 ## 93. Step V9 (TASK-V9.md): the source rule for a pair result, generated; a guard as a third reader
 
 Complete (V9.1 to V9.5); `doc/reports/REPORT-V9.md`. New modules, plus one owner instance (Fable's ruling, REPORT-V9 F3); no statement of step P9 changed; `PairGen.lean` and `PairTarget.lean` untouched. The guard is a reader of the realisation, merged jointly with both fields; the emitter applies `env_rule` or the guard rule once, from a closed per-field rule set, and registers the result as `source`.
@@ -1840,6 +1854,7 @@ Complete (V9.1 to V9.5); `doc/reports/REPORT-V9.md`. New modules, plus one owner
 | M1 to M5: refusals naming the shape; the extension per field reported; a failing unused binding; records and axioms; registration on the typed route | L13, L16, L22 | pinned outputs in `Cleap/Bridge/PairEnvGenTests.lean` |
 | Owner capability (D42): `TypedShape` for `Prod.L`, so a guarded or chosen pair types | D42, Q24 | `Cleap.Std.ProdInst.instTypedShape`; `#logic_typing choiceQ` |
 | M6: the new generated names audited | L13 | `Cleap.Bridge.AuditAll` imports both test modules; global pin re-pinned; `lake exe coverage` |
+
 ## 94. Step V10 (TASK-V10.md): an allocating recursion: the lift's equation with its model, regions, reachable support
 
 V10.1 to V10.5 complete; `doc/reports/REPORT-V10.md`. No existing rule's statement changed; the lift allocates as before and `#logic_pairing` still refuses an allocating recursion. One recorded move: `recGS`/`recLS`, `Fresh`, `suffix_disjoint`, `deep` moved unchanged from the example `AllocRec` to the bridge module `Cleap/Bridge/RecSupply.lean`, so library modules can name them (REPORT-V10 F7).

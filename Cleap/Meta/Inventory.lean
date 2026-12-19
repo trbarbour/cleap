@@ -133,6 +133,7 @@ def runtimeModules : List Entry := [
     (`KicsLean.Meaning, ""),
     (`KicsLean.MonoGeneric, ""),
     (`KicsLean.MonoSem, ""),
+    (`KicsLean.NegProjection, ""),
     (`KicsLean.Negation, ""),
     (`KicsLean.Numerals, "the runtime's numeral (E4.5), moved out of the milestone"),
     (`KicsLean.OpenAnswer, ""),
