@@ -45,9 +45,9 @@ No claim statement changed. Nothing renamed. `doc/DESIGN.md` not edited. `KicsLe
 - `PairRouteClient`: the route closure has `KicsLean.LegalHole` in place of `KicsLean.DemandScoped` (137 modules, unchanged).
 - `ProdDiamond`: the owner's closure 208 → 213 declarations.
 - `S10Surface`: `i7_match` and `i7_matchQ` are now legal (they were pinned as "no legality proof").
-- `E4Boundary` (C8): visited old 11587 → 11904, new 14436 → 14755, added 3444 → 3446; still no well-founded recursion.
+- `E4Boundary` (C8): visited counts grow (on the merged base: old 12119, new 14982); still no well-founded recursion.
 
-**F8. The global audit.** `AuditAll` imports `P12Tests`: 2115 → 2126 generated declarations, 7006 → 7300 generated proofs, all pass (profiles: 2125 none and 1 `propext` + `Quot.sound` for declarations; 2479 none and 4821 `propext` + `Quot.sound` for proofs). `lake exe coverage`: 9426 generated names, all visited; owner scan 64 instances, none outside its owner. `lake test`: no violations. `lake exe inventory`: 438 modules.
+**F8. The global audit.** `AuditAll` imports `P12Tests`. On the base with S11, V12 and G1 merged: 2158 generated declarations, 7440 generated proofs, all pass (on `b87b655`'s base before those merges, P12 alone took it from 2115 → 2126 declarations and 7006 → 7300 proofs). `lake exe coverage`: 9598 generated names, all visited; owner scan 64 instances, none outside its owner. `lake test`: no violations. `lake exe inventory`: 445 modules. `E4Boundary` on the merged base: old 12119, new 14982 visited.
 
 ## 3. Proposals for the design
 
