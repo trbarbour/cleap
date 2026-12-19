@@ -48,6 +48,8 @@ migrated=(
   'Cleap/Source/Axioms.lean' 'Cleap/Source/Controls.lean' 'Cleap/Source/Examples.lean'
   'Cleap/Source/Renaming.lean' 'Cleap/Source/Semantics.lean' 'Cleap/Source/Syntax.lean'
   'Cleap/Source/Value.lean'
+  # Step E5.3 (doc/TASK-E5.md J8): what the library uses of the examples.
+  'Cleap/Source/Witnesses.lean'
   # Step S3 (doc/TASK-S3.md): unknowns, equality and guards.
   'Cleap/Source/Unknowns.lean' 'Cleap/Source/UnknownControls.lean'
   # Step N3: structural recursion and the checked conditional.

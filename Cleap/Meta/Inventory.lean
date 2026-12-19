@@ -178,14 +178,14 @@ def runtimeModules : List Entry := [
 /-- The source semantics' modules. -/
 def sourceModules : List Entry := [
     (`Cleap.Source.Checked, ""),
-    (`Cleap.Source.Examples, "step S1's distinguishing examples: no @[logic], no registration; library source modules use `v0` and `e5_obs` (H5)"),
     (`Cleap.Source.PairObs, ""),
     (`Cleap.Source.Recursion, ""),
     (`Cleap.Source.Renaming, ""),
     (`Cleap.Source.Semantics, ""),
     (`Cleap.Source.Syntax, ""),
     (`Cleap.Source.Unknowns, ""),
-    (`Cleap.Source.Value, "")
+    (`Cleap.Source.Value, ""),
+    (`Cleap.Source.Witnesses, "terms the library states facts against: `v0`, `same`, E1, E5 (step E5.3, J8)")
   ]
 
 /-- The generator's modules, and the owned lifts shipped with it. -/
@@ -252,6 +252,7 @@ def bridgeModules : List Entry := [
     (`Cleap.Bridge.PairSound, ""),
     (`Cleap.Bridge.PairSource, ""),
     (`Cleap.Bridge.PairSourceLemma, ""),
+    (`Cleap.Bridge.PairUnify, "the bind guard's rules beside atoms; reusable since step E5.3 (example import dropped, nothing of it used; no instance, attribute or registration)"),
     (`Cleap.Bridge.PathRun, ""),
     (`Cleap.Bridge.ReachSupp, ""),
     (`Cleap.Bridge.RecLSLift, ""),

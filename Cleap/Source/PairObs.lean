@@ -1,4 +1,4 @@
-import Cleap.Source.Examples
+import Cleap.Source.Witnesses
 
 /-!
 # The observation of a pair result (step P3.4, I5)
