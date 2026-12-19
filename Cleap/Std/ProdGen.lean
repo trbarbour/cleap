@@ -81,6 +81,72 @@ theorem mk_keys {σ : Valuation} {K : ID → Option LinAtom} {Ux Uy : Region} {x
     KeyS σ K (Region.union Ux Uy) (Prod.L.mk x y : Prod.L α β) :=
   KeyS.seq (fun _ he => List.mem_append.mp he) hd hx hy
 
+/-- **A pair whose fields agree on common keys** (step P13.1, K1, in the frame): the constructor
+without disjoint regions. `mk_keys` is the case where the regions are disjoint; `mk_keys_self`
+the case of one computation in both fields. -/
+theorem mk_keys_agree {σ : Valuation} {K : ID → Option LinAtom} {Ux Uy : Region} {x : α} {y : β}
+    (hx : KeyS σ K Ux x) (hy : KeyS σ K Uy y)
+    (hxy : ∀ g a a', (g, a) ∈ KeyShape.posts σ x → (g, a') ∈ KeyShape.posts σ y → a = a') :
+    KeyS σ K (Region.union Ux Uy) (Prod.L.mk x y : Prod.L α β) := by
+  refine ⟨fun hK => ?_⟩
+  have hKx : ∀ g, Ux g → K g = none := fun g hu => hK g (.inl hu)
+  have hKy : ∀ g, Uy g → K g = none := fun g hu => hK g (.inr hu)
+  have hpx := (hx.run hKx).1
+  have hpy := (hy.run hKy).1
+  show (∀ e ∈ KeyShape.posts σ x ++ KeyShape.posts σ y, _) ∧
+    (∀ g a a', (g, a) ∈ KeyShape.posts σ x ++ KeyShape.posts σ y →
+      (g, a') ∈ KeyShape.posts σ x ++ KeyShape.posts σ y → _ → a = a')
+  refine ⟨fun e he => ?_, fun g a a' ha ha' _ => ?_⟩
+  · rcases List.mem_append.mp he with he | he
+    · exact (hpx e he).imp id .inl
+    · exact (hpy e he).imp id .inr
+  · rcases List.mem_append.mp ha with ha | ha <;> rcases List.mem_append.mp ha' with ha' | ha'
+    · exact KeyS.eq hx hKx ha ha'
+    · exact hxy g a a' ha ha'
+    · exact (hxy g a' a ha' ha).symm
+    · exact KeyS.eq hy hKy ha ha'
+
+/-- **No common key between two sites** (step P13.1, K2, L2): fields that are independent calls
+under distinct supply sites of one supply, each key-consistent in the empty frame in its call's
+region, post under no common key. So `PostsAgree` holds vacuously. -/
+theorem noCommonKey_sites {σ : Valuation} {n m : Nat} {s : Supply} {x : α} {y : β} (hnm : n ≠ m)
+    (hx : KeyS σ (fun _ => none) (Region.under (n :: s)) x)
+    (hy : KeyS σ (fun _ => none) (Region.under (m :: s)) y) :
+    ∀ g a a', (g, a) ∈ KeyShape.posts σ x → (g, a') ∈ KeyShape.posts σ y → False := by
+  intro g a a' ha ha'
+  have ux := ((hx.run fun _ _ => rfl).1 _ ha).resolve_left (by simp)
+  have uy := ((hy.run fun _ _ => rfl).1 _ ha').resolve_left (by simp)
+  exact (Disj.sites hnm s).run g ux uy
+
+end Keys
+
+section Shared
+
+variable {α : Type} [NonDet α] [KeyShape α]
+
+/-- **One computation in both fields** (step P13.1, K3, L3): a guarded value bound once by `let`
+and used as both fields of a pair. Its keys are common to the two fields, with one payload. This is
+the case `mk_keys` (disjoint regions) doesn't cover; the key walk applies it when the two fields
+are the same term. -/
+theorem mk_keys_self {σ : Valuation} {K : ID → Option LinAtom} {U : Region} {x : α}
+    (hx : KeyS σ K U x) : KeyS σ K U (Prod.L.mk x x : Prod.L α α) := by
+  refine ⟨fun hK => ?_⟩
+  have hp := (hx.run hK).1
+  show (∀ e ∈ KeyShape.posts σ x ++ KeyShape.posts σ x, _) ∧
+    (∀ g a a', (g, a) ∈ KeyShape.posts σ x ++ KeyShape.posts σ x →
+      (g, a') ∈ KeyShape.posts σ x ++ KeyShape.posts σ x → _ → a = a')
+  refine ⟨fun e he => ?_, fun g a a' ha ha' _ => ?_⟩
+  · rcases List.mem_append.mp he with he | he <;> exact hp e he
+  · have ha := (List.mem_append.mp ha).elim id id
+    have ha' := (List.mem_append.mp ha').elim id id
+    exact KeyS.eq hx hK ha ha'
+
+end Shared
+
+section Keys
+
+variable {α β : Type} [NonDet α] [NonDet β] [KeyShape α] [KeyShape β]
+
 /-- **A pair hole** posts nothing (step P11.0: the query's result is the free pair itself). -/
 theorem hole_keys {σ : Valuation} {K : ID → Option LinAtom} {U : Region} {i : ID} :
     KeyS σ K U (NonDet.hole i : Prod.L α β) :=
@@ -145,7 +211,12 @@ theorem posts_eq (ha : ∀ σ (t : α), DemandBound.posts (β := α') σ t = Key
 
 /-- **Agreement (step P12.1, N2, R1)**: every post or clash the probe reaches on a valid, holding
 branch is in the key walk's list, for a pair good at a scope the valuation satisfies. Not the
-converse: the list is a superset (`Cleap.Std.ProdDemand`, the contract on its direction). -/
+converse: the list is a superset (`Cleap.Std.ProdDemand`, the contract on its direction).
+
+The premises actually used (step P13.2, K5): goodness at a scope `Γ` (`hG`) with `ScopeSat σ Γ`
+(`hΓ`), a branch valid in `S` (`hV`), the valuation holding it (`hH`), and the fields' agreement of
+their demand bounds' posts with their key shapes' (`ha`, `hb`). Inclusion of the probe's actual
+posts in the list is what is proved; it is not the converse, and the converse isn't claimed. -/
 theorem probe_mem_kposts (ha : ∀ σ (t : α), DemandBound.posts (β := α') σ t = KeyShape.posts σ t)
     (hb : ∀ σ (t : β), DemandBound.posts (β := β') σ t = KeyShape.posts σ t) {S : TypingCtx}
     {Γ : Scope} {σ : Valuation} {b : Branch} {t : Prod.L α β} {g : ID} {a : LinAtom}
@@ -169,3 +240,12 @@ end Cleap.Std.ProdGen
 
 /-- info: 'Cleap.Std.ProdGen.probe_mem_kposts' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Cleap.Std.ProdGen.probe_mem_kposts
+
+/-- info: 'Cleap.Std.ProdGen.mk_keys_agree' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Cleap.Std.ProdGen.mk_keys_agree
+
+/-- info: 'Cleap.Std.ProdGen.mk_keys_self' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Cleap.Std.ProdGen.mk_keys_self
+
+/-- info: 'Cleap.Std.ProdGen.noCommonKey_sites' depends on axioms: [propext] -/
+#guard_msgs in #print axioms Cleap.Std.ProdGen.noCommonKey_sites

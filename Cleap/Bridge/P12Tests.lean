@@ -155,6 +155,155 @@ open Cleap.Bridge.P11Alias
 /-- info: m8: legal: m8.legal -/
 #guard_msgs in #logic_legal m8
 
+/-! ## Step P13: key consistency by its sufficient condition (doc/TASK-P13.md)
+
+K1: at a fixed valuation, a pair is key-consistent exactly when each field is and keys common to
+the two fields' selected post lists carry one atom (`Cleap.Std.ProdDemand.keyCons_mk_iff`). Two
+known sources of the condition: independent calls under distinct sites (K2) and one guarded value
+in both fields (K3). The lifter invariant ("never rejected") is not claimed (K4). -/
+
+open Cleap.Std.ProdDemand (PostsAgree keyCons_mk keyCons_mk_self keyCons_mk_iff)
+
+/-! ### L3 and T1: a shared guard -/
+
+/-- **L3's query** (K3): a guarded computation bound once by `let` and used as both fields. The lift
+inlines `g`, so both fields are one term under one supply site: `mk_keys` (disjoint regions)
+doesn't apply; `Cleap.Std.ProdGen.mk_keys_self` does. -/
+@[logic] def l3 : N × N :=
+  let x : N := free
+  let g : N := atom!(1 ≤ x) &> x
+  (g, g)
+
+/-- info: l3: keys: l3.L.keys; key consistency: l3.keyCons -/
+#guard_msgs in #logic_keys l3
+
+/-- L3: generated key consistency of the shared-guard query, at every fuel and valuation. -/
+example : ∀ n σ, KeyCons (β := N × N) σ (l3.L n Supply.root) := l3.keyCons
+
+/-- The guard's key and atom: `-x + 1 ≤ 0` under the root supply's site 1. -/
+def g3 : ID := (Cleap.Supply.site 1 Supply.root).id
+/-- The shared field, at fuel 1. -/
+def f3 : Cleap.Tests.N.L :=
+  ensure.L 1 (Bool.L.ofRef (linAtom (Cleap.Supply.site 1 Supply.root) .le
+    [(-1, (NonDet.hole (Cleap.Supply.idAt 0 Supply.root) : Cleap.Tests.N.L).toRef)] 1)).toRef
+    (NonDet.hole (Cleap.Supply.idAt 0 Supply.root))
+
+theorem l3_eq : l3.L 1 Supply.root = Prod.L.mk f3 f3 := rfl
+
+/-- A valuation with `x = 0`: the guard's atom is false, so the left field fails at its guard. -/
+def σ3 : Valuation := fun _ => .app 0 []
+
+-- At `σ3` the left field's σ-path ends at the false atom, so the left fails; the list still holds
+-- the right field's post (the overestimate of `posts`), under the same key with the same atom.
+#guard (DemandBound.posts (β := N × N) σ3 (l3.L 1 Supply.root)).length == 2
+#guard (DemandBound.posts (β := N × N) σ3 (l3.L 1 Supply.root)).all (·.1 == g3)
+#guard match DemandBound.posts (β := N × N) σ3 (l3.L 1 Supply.root) with
+  | [e, e'] => e == e'
+  | _ => false
+-- The probe posts the left field's atom first, on the root branch: the right isn't reached.
+#guard match BranchProbe.bprobe Branch.root (l3.L 1 Supply.root) with
+  | .post g _ => g == g3
+  | _ => false
+
+/-- **T1**: when the left field fails before the right is probed, key consistency still holds, by
+K1: the one field is key-consistent (its list has one post), and agrees with itself. -/
+theorem t1_shared : KeyCons (β := N × N) σ3 (l3.L 1 Supply.root) := by
+  rw [l3_eq]
+  refine keyCons_mk_self fun g a a' ha ha' => ?_
+  have e : DemandBound.posts (β := N) σ3 f3 =
+      [(g3, ⟨[(Cleap.Supply.idAt 0 Supply.root, -1)], 1, .le⟩)] := by decide
+  rw [e] at ha ha'
+  simp at ha ha'
+  rw [ha.2, ha'.2]
+
+/-! ### T2: two independent calls (K2) -/
+
+/-- **T2**: `post1` at both fields under the distinct sites 2 and 3: no common key (L2), so the
+condition holds vacuously and the pair is key-consistent by K1, at every fuel, supply and valuation,
+whatever holes the calls read. -/
+theorem t2_sites (n : Nat) (s : Supply) (σ : Valuation) (i j : ID) :
+    KeyCons (β := N × N) σ (Prod.L.mk (post1.L n (2 :: s) (NonDet.hole i))
+      (post1.L n (3 :: s) (NonDet.hole j)) : Prod.L Cleap.Tests.N.L Cleap.Tests.N.L) := by
+  have hx := post1.L.keys n (2 :: s) (NonDet.hole i) σ (fun _ => none) KeyS.hole
+  have hy := post1.L.keys n (3 :: s) (NonDet.hole j) σ (fun _ => none) KeyS.hole
+  refine keyCons_mk (KeyS.keyCons (fun _ _ => rfl) hx) (KeyS.keyCons (fun _ _ => rfl) hy) ?_
+  intro g a a' ha ha'
+  exact (Cleap.Std.ProdGen.noCommonKey_sites (by decide) hx hy g a a' ha ha').elim
+
+/-! ### T3: P12's raw term is still refused -/
+
+/-- **T3**: the opened pair of `t2` posts `aL` and `aR` under one key: K1's condition fails, so
+the pair isn't key-consistent (the converse of K1), as `t2_not_keyCons` states for the whole
+term. -/
+theorem t3_disagree : ¬ PostsAgree [(k, aL)] [(k, aR)] :=
+  fun h => absurd (h k aL aR (by simp) (by simp)) (by decide)
+
+example : ¬ ∀ σ, KeyCons (β := N × N) σ t2 := t2_not_keyCons
+
+/-! ### Beyond K3: a guarded value passed into a call has no generated keys (finding)
+
+The keys walk keeps a call's argument in the frame (`KeyS σ K Region.bot x`) and never applies
+`KicsLean.KeyS.bind`, so a guarded value passed to a call gets no generated key consistency, for a
+scalar result too. This is an unproved capability, not a rejection (K4); pinned so a fix shows up.
+-/
+
+/-- The guarded value passed into a call. -/
+@[logic] def l3c : N :=
+  let x : N := free
+  let g : N := atom!(1 ≤ x) &> x
+  post1 g
+
+/-- The guarded value in one field, passed into a call in the other. -/
+@[logic] def l3b : N × N :=
+  let x : N := free
+  let g : N := atom!(1 ≤ x) &> x
+  (g, post1 g)
+
+-- Pins: `l3c` and `l3b` have no generated keys; `l3` has.
+open Lean Elab Command in
+run_cmd do
+  let env ← getEnv
+  for (n, want) in [(``l3c.L, false), (``l3b.L, false), (``l3.L, true)] do
+    let has := ((Cleap.Meta.keysExt.getState env).find? n).isSome
+    unless has == want do throwError "P13 keys pin: {n} has keys = {has}, expected {want}"
+
+/-! ### T4: a literal continuation in the legality walk (K7) -/
+
+/-- **T4, by the tactic**: a matched pair whose continuation is a literal lambda. The walk applies
+`Prod.L.narrow_lg` (its continuation premise is the lambda applied, beta-reduced when the lemma's
+metavariable is instantiated) and walks the body; it unfolds nothing. -/
+theorem t4_tactic : LegalS Cleap.Bridge.P11Alias.m6.ctx [] (Prod.L.narrow p0
+    fun (q : Prod.L Cleap.Tests.N.L Cleap.Tests.N.L) => ensure.L 1
+      (Bool.L.ofRef (linAtom Supply.root .le [(1, NonDet.hole (.arg 0 p0))] 0)).toRef q) := by
+  cleap_legal [Prod.L.narrow_lg, Prod.L.mk_lg, Prod.L.hole_lg, ensure.L_lg, linAtom_lg,
+    OpsLegal.nil, OpsLegal.cons, OpsLegal.proj, AtomLegal.of_check, LegalS.fail, LegalS.cut,
+    Cleap.Tests.N.L.hole_lg, Cleap.Tests.N.L.toRef_lg, Cleap.Tests.N.L.ofRef_lg,
+    _root_.Bool.L.toRef_lg, _root_.Bool.L.ofRef_lg]
+
+/-- **T4, by hand**: the same theorem with the narrowing step taken explicitly (as P12's
+`t3_control`), so the theorem doesn't depend on the walk's handling of the continuation; the walk
+only closes the body, without `Prod.L.narrow_lg` in its lemmas. -/
+theorem t4_hand : LegalS Cleap.Bridge.P11Alias.m6.ctx [] (Prod.L.narrow p0
+    fun (q : Prod.L Cleap.Tests.N.L Cleap.Tests.N.L) => ensure.L 1
+      (Bool.L.ofRef (linAtom Supply.root .le [(1, NonDet.hole (.arg 0 p0))] 0)).toRef q) := by
+  refine Prod.L.narrow_lg (show InScope [] p0 from trivial) rfl fun x hx => ?_
+  cleap_legal [ensure.L_lg, linAtom_lg, OpsLegal.nil, OpsLegal.cons, OpsLegal.proj,
+    AtomLegal.of_check, LegalS.fail, LegalS.cut, Cleap.Tests.N.L.hole_lg,
+    Cleap.Tests.N.L.toRef_lg, Cleap.Tests.N.L.ofRef_lg, _root_.Bool.L.toRef_lg,
+    _root_.Bool.L.ofRef_lg]
+
+-- **T4, the bound**: a continuation that is a constant is not unfolded, so the walk refuses it.
+/--
+error: cleap_legal: no congruence lemma closes the goal
+  LegalS m6.ctx [] (Prod.L.narrow p0 k3c)
+-/
+#guard_msgs in
+example : LegalS Cleap.Bridge.P11Alias.m6.ctx [] (Prod.L.narrow p0 k3c) := by
+  cleap_legal [Prod.L.narrow_lg, Prod.L.mk_lg, Prod.L.hole_lg, ensure.L_lg, linAtom_lg,
+    OpsLegal.nil, OpsLegal.cons, OpsLegal.proj, AtomLegal.of_check, LegalS.fail, LegalS.cut,
+    Cleap.Tests.N.L.hole_lg, Cleap.Tests.N.L.toRef_lg, Cleap.Tests.N.L.ofRef_lg,
+    _root_.Bool.L.toRef_lg, _root_.Bool.L.ofRef_lg]
+
 end Cleap.Bridge.P12Tests
 
 /-! ## Axioms (pinned) -/
@@ -173,3 +322,9 @@ end Cleap.Bridge.P12Tests
 
 /-- info: 'Cleap.Bridge.P12Tests.t2_not_keyCons' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Cleap.Bridge.P12Tests.t2_not_keyCons
+
+/-- info: 'Cleap.Bridge.P12Tests.l3.keyCons' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Cleap.Bridge.P12Tests.l3.keyCons
+
+/-- info: 'Cleap.Bridge.P12Tests.t2_sites' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Cleap.Bridge.P12Tests.t2_sites
