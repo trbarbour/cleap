@@ -403,4 +403,127 @@ theorem m6_hPR_refused : ¬ ∀ x, x = allocT 1 [] → Supp [[0]] x :=
 /-- info: 'Cleap.Bridge.ReadSetTerm.tailT_read_set' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms tailT_read_set
 
+/-! ## Step V12.1: parents and calls (doc/TASK-V12.md Z1, Z2, T1–T3) -/
+
+section V12Regions
+
+open Regions
+open Lean Meta in
+/-- **The walker (Z2).** The call sites of one level of a generated recursion with a supply, found
+by walking the right side of its successor equation: the digit `j` of every `site j s` passed to
+the level itself (a recursive call) and of every `idAt j s` (a choice the level draws). A digit
+handed to anything else, a higher-order callee included, is reported, not classified. A call
+repeated with one supply is one call site: the equation lemma inlines `addTwo`'s `let r := …`, and
+two occurrences at `site 0 s` are one identity (step V8's stable identity). -/
+partial def callSitesOf (G : Name) : MetaM CallSites := do
+  let eqS ← Cleap.Meta.PairGen.eqnAt G ``Cleap.Tests.N.L.succ
+  forallTelescopeReducing (← inferType (mkConst eqS)) fun xs b => do
+    let some (_, _, r) := b.eq? | throwError "`{eqS}` is not an equation"
+    let s := xs[2]!
+    let digit (e : Expr) : MetaM (Option Nat) := do
+      let e ← instantiateMVars e
+      if e.isAppOfArity ``Cleap.Supply.site 2 && e.appArg! == s then
+        return (← whnf e.appFn!.appArg!).rawNatLit?
+      return none
+    let rec go (e : Expr) (recs allocs : Array Nat) : MetaM (Array Nat × Array Nat) := do
+      match e with
+      | .app .. =>
+        let fn := e.getAppFn
+        let args := e.getAppArgs
+        let mut recs := recs
+        let mut allocs := allocs
+        if fn.isConstOf G then
+          for a in args do
+            if let some j ← digit a then recs := recs.push j
+        if e.isAppOfArity ``Cleap.Supply.idAt 2 && e.appArg! == s then
+          if let some j := (← whnf e.appFn!.appArg!).rawNatLit? then allocs := allocs.push j
+        for a in args do
+          if !(fn.isConstOf G && (← digit a).isSome) then
+            if let some j ← digit a then
+              throwError "site {j} is handed to `{fn}`, not a recursive call: unclassified"
+            (recs, allocs) ← go a recs allocs
+        return (recs, allocs)
+      | .lam _ t bd _ | .forallE _ t bd _ => do
+        let (r₁, a₁) ← go t recs allocs; go bd r₁ a₁
+      | .letE _ t v bd _ => do
+        let (r₁, a₁) ← go t recs allocs
+        let (r₂, a₂) ← go v r₁ a₁
+        go bd r₂ a₂
+      | .mdata _ e | .proj _ _ e => go e recs allocs
+      | _ => return (recs, allocs)
+    let (recs, allocs) ← go r #[] #[]
+    return { recs := recs.toList.eraseDups, allocs := allocs.toList.eraseDups }
+
+/-- info: { recs := [0], allocs := [1] } -/
+#guard_msgs in #eval callSitesOf ``V7Tests.addC.G
+
+/-- info: { recs := [0], allocs := [1] } -/
+#guard_msgs in #eval callSitesOf ``addTwo.G
+
+/-- info: { recs := [0, 1], allocs := [2] } -/
+#guard_msgs in #eval callSitesOf ``addD.G
+
+/-- `addC`'s call sites, as the walker finds them. -/
+def addCSites : CallSites := ⟨[0], [1]⟩
+
+/-- **T2.** The generator's table for `addC`'s call sites is step V10's layout, which still
+passes the check, now with its parents examined. -/
+theorem t2_layout :
+    layoutOf addCSites [1] 3 = .ok (layout [1] 3) ∧ (check (layout [1] 3)).toBool = true ∧
+      (edgeCheck addCSites [1] 3 (layout [1] 3)).toBool = true :=
+  ⟨by simp only [layoutOf, addCSites, if_pos, layoutOfAux_eq_layout], by decide, by decide⟩
+
+/-- **T1.** Four refusals, each with its own message: a parent that isn't in the table; an entry
+that is its own parent; a two-cycle; a parent whose region equals the child's. -/
+def t1Tables : List (List Entry) :=
+  [[{ owner := 0, suffix := [1], site := .branch, parent := some 99 }],
+   [{ owner := 0, suffix := [1], site := .branch, parent := some 0 }],
+   [{ owner := 0, suffix := [1], site := .branch, parent := some 1 },
+    { owner := 1, suffix := [1, 0], site := .branch, parent := some 0 }],
+   [{ owner := 0, suffix := [1], site := .branch },
+    { owner := 1, suffix := [1], site := .branch, parent := some 0 }]]
+
+/--
+info: [Except.error "the parent 99 of owner 0 is not an owner in the table",
+ Except.error "owner 0 is its own parent",
+ Except.error "owner 0 is on a cycle of parent links",
+ Except.error "the region of owner 0 does not strictly contain the region [1] of its child, owner 1"]
+-/
+#guard_msgs in #eval t1Tables.map check
+
+theorem t1_refused : t1Tables.all (fun es => !(check es).toBool) = true := by decide
+
+/-- **T3 (a).** The layout with one edge removed: the step of the first invocation loses its
+parent. -/
+def t3Removed : List Entry :=
+  (layout [1] 3).map fun e => if e.owner = 1 then { e with parent := none } else e
+
+/-- **T3 (b).** The layout with an edge to a non-caller: the second step's parent is the first
+step, which hands nothing out. -/
+def t3NonCaller : List Entry :=
+  (layout [1] 3).map fun e => if e.owner = 3 then { e with parent := some 1 } else e
+
+/--
+info: [Except.error "the call site handing region [1, 1] out of region [1] has no parent edge",
+ Except.error "the parent edge from region [1, 1] to region [1, 0, 1] has no call site"]
+-/
+#guard_msgs in #eval [t3Removed, t3NonCaller].map (edgeCheck addCSites [1] 3)
+
+theorem t3_refused :
+    (edgeCheck addCSites [1] 3 t3Removed).toBool = false ∧
+      (edgeCheck addCSites [1] 3 t3NonCaller).toBool = false := by decide
+
+/--
+info: Except.error "a level with recursive calls at sites [0, 1]: the table is generated for one syntactic recursive call, at site 0 (step V12 Z5)"
+-/
+#guard_msgs in #eval layoutOf ⟨[0, 1], [2]⟩ [1] 3 -- Z5: `addD`'s two calls, refused
+
+/-- info: 'Cleap.Bridge.Regions.check_ok' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms check_ok
+
+/-- info: 'Cleap.Bridge.Regions.edgeCheck_ok' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms edgeCheck_ok
+
+end V12Regions
+
 end Cleap.Bridge.V10Tests
