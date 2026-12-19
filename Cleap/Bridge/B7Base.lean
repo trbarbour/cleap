@@ -93,6 +93,12 @@ missing proof. The classification proved nothing (Y2). -/
 
 @[logic] def b7atom : N := let b : N := free; atom!(b ≤ 3) &> b
 
+/--
+info: Cleap.Bridge.B7Base.b7atom.cmpF: 7 rule applications: Cleap.Bridge.PairGenRules.CmpF.letC ×1, Cleap.Bridge.PairCompleteF.Cmp.toF ×2, Cleap.Bridge.PairComplete.Cmp.free ×1, Cleap.Bridge.PairComplete.Supp.hole ×1, Cleap.Bridge.PairRoute.CmpF.atom ×1, Cleap.Bridge.PairComplete.Cmp.var ×1
+Cleap.Bridge.B7Base.b7atom.snd: 6 rule applications: Cleap.Bridge.PairSound.Snd.let_ ×1, Cleap.Bridge.PairSound.Snd.free ×1, Cleap.Bridge.PairSound.Snd.atom ×1, Cleap.Bridge.PairSound.OpsRel.cons ×1, Cleap.Bridge.PairSound.OpsRel.nil ×1, Cleap.Bridge.PairSound.Snd.var ×1
+reference forms: []
+-/
+#guard_msgs in
 #logic_pairing b7atom
 
 open Lean Elab Command in
