@@ -1112,8 +1112,12 @@ def checkSelectedInstances (q : Name) : MetaM (Array Name) := do
             work := work.push c
   -- The probe of the bound proof (O7): the `BranchTerm` instance of `q.bbranching`'s statement.
   if let some ci := env.find? (q ++ `bbranching) then
-    let body ← forallTelescopeReducing ci.type fun _ b => instantiateMVars b
-    if body.isAppOf ``KicsLean.BBranching then
+    -- Not reducing: `BBranching` itself unfolds to a universal statement.
+    let body ← forallTelescope ci.type fun _ b => instantiateMVars b
+    unless body.consumeMData.isAppOf ``KicsLean.BBranching do
+      throwError "logic: `{q ++ `bbranching}` does not state a branching bound (`KicsLean.BBranching`) of every run of `{q}`{indentExpr body}"
+    let body := body.consumeMData
+    do
       let some (_, searchProbe) := insts.find? (·.1 == ``KicsLean.BranchTerm) | unreachable!
       let mut boundProbe? : Option Expr := none
       for a in body.getAppArgs do
@@ -1123,9 +1127,16 @@ def checkSelectedInstances (q : Name) : MetaM (Array Name) := do
         let bc ← instanceConsts "bound proof's probe" boundProbe
         unless bc.all sc.contains && sc.all bc.contains do
           throwError "logic: the bound proof `{q ++ `bbranching}` is stated for the probe{indentExpr boundProbe}\nbut the search of `{q}`'s claims uses the probe{indentExpr searchProbe}\nso the bound is not about the search (Y7 of doc/TASK-B7.md)"
-  -- The owner of the head lift, through transported instances.
+  -- The owner of the head lift, through transported instances: each selected instance of an owned
+  -- lift is the owner's, and so is every declaration of the lift it is built from.
   for o in liftOwners do
     let L := liftedTypeName o.type
+    if α.getAppFn.isConstOf L then
+      for (c, i) in insts do
+        if let some h := i.getAppFn.constName? then
+          let m? := moduleOf? env h
+          unless m?.any o.modules.contains do
+            throwError "logic: the claims of `{q}` select the `{c}` instance `{h}` of the owned lift `{L}` from {match m? with | some m => m!"the module `{m}`" | none => m!"this module"}, outside its owner's modules ({o.modules}); a local experiment may declare it, a claim may not use it (Y7 of doc/TASK-B7.md)"
     for n in selected do
       if L.isPrefixOf n && n != L then
         match moduleOf? env n with
