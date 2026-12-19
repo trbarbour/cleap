@@ -66,6 +66,7 @@ import Cleap.Bridge.G1Query
 import Cleap.Bridge.G2Query
 import Cleap.Bridge.G3Query
 import Cleap.Bridge.NEG3Complement
+import Cleap.Bridge.NEG4Tests
 import Cleap.Bridge.GuardSupp
 import Cleap.Bridge.KxChoice
 import Cleap.Bridge.LetFuelCall
@@ -140,7 +141,7 @@ generated code re-pins it, on a base that has every other such change (REPORT-E4
 -/
 
 /--
-info: audit: 2347 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 2346 none, 1 propext + Quot.sound; 8094 generated proofs, structural, executable, profiles: 2701 none, 5393 propext + Quot.sound
+info: audit: 2356 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 2355 none, 1 propext + Quot.sound; 8111 generated proofs, structural, executable, profiles: 2708 none, 5403 propext + Quot.sound
 -/
 #guard_msgs in
 -- The budget (H8): one job, at most 5 minutes of CI time. The heartbeat limit enforces it
