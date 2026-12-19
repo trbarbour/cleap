@@ -1,4 +1,4 @@
-import KicsLean.Branch
+import KicsLean.Prepare
 
 /-!
 # KicsLean.BranchSearch: the reference search over branches, the leaf check, and S1–S4, A1, A2
@@ -7,10 +7,11 @@ doc/TASK-C3a.md C3a.2–C3a.4, K7–K12, S1–S4, A1, A2; doc/DESIGN.md D37, D12
 
 **The search (K7, K11).** `bbfs` is the breadth-first search of `KicsLean.Search` over branches
 instead of maps: a node is a branch, a visit is one `bprobe`. A `need` gives one child per branch
-of the choice, an `assume` the extended map, a `post` the branch with the atom logged, once its
-references pass `LinAtom.refsOK` (K5; through representatives since step S7: each reference is
-reachable, G9's `Reach`). A post whose references fail that check, and a clash, are
-**refused**: the key goes in `refused` with its reason (`RefusalReason`: a clash, a dead field,
+of the choice, an `assume` the extended map, a `post` the branch with the atom logged and the map
+**prepared** (step S9, X1: `preparePost` opens each undecided single-constructor parent on a
+reference's path, top-down, so a number field of an unopened pair is posted; with every reference
+already reachable, the map is unchanged, `preparePost_of_refsOK`). A post that `preparePost`
+refuses, and a clash, are **refused**: the key goes in `refused` with its reason (`RefusalReason`: a clash, a dead field,
 or a wrong type, decided where the probe is refused; R9 of doc/TASK-B1.md), the node has no
 child, and the round can't be exhaustive.
 One self-contained round; no accumulation and no deduplication (D23).
@@ -56,19 +57,6 @@ structure BAnswer (α : Type) where
   value : α
   branch : Branch
 
-/-- **Why a probe was refused** (R9 of doc/TASK-B1.md). The three reasons are exclusive; each
-refused probe has exactly one (`refusalOf`, `refusalOf_clash_iff`, `refusalOf_deadField_iff`,
-`refusalOf_wrongType_iff`: Q4). -/
-inductive RefusalReason where
-  /-- The key is already logged with another payload: two atoms under one key. -/
-  | clash
-  /-- A reference names a field the decision map does not have: an ID under a constructor
-  without that field, or under an undecided parent. -/
-  | deadField
-  /-- Every reference is in scope, but one is not a number: an operand of another type. -/
-  | wrongType
-  deriving DecidableEq, Repr, Inhabited
-
 /-- A refused guard key, with the reason it was refused. -/
 structure Refusal where
   key : ID
@@ -92,49 +80,31 @@ variable {α : Type} (S : TypingCtx)
 def bchildren (b : Branch) : BProbe α → List Branch
   | .need i ars => (branchMaps i b.map 0 ars).map fun D => ⟨D, b.log⟩
   | .assume _ D' => [⟨D', b.log⟩]
-  | .post g a => if a.refsOK S b.map then [⟨b.map, (g, a) :: b.log⟩] else []
+  | .post g a => match preparePost S b.map a with
+    | .ok D' => [⟨D', (g, a) :: b.log⟩]
+    | .refused _ => []
   | _ => []
 
 /-- Whether a probe is refused. -/
 def refusedP (b : Branch) : BProbe α → Bool
-  | .post _ a => !a.refsOK S b.map
+  | .post _ a => (preparePost S b.map a).isRefused
   | .clash _ _ => true
   | _ => false
 
-/-- **The reason a probe is refused**, if it is (R9): decided where the probe is refused. A post
-whose references fail `refsOK` is a dead field if one is not reachable, otherwise a wrong type. -/
+/-- **The reason a probe is refused**, if it is (R9): decided where the probe is refused, by the one
+operation that prepares a post (step S9, X1): a dead field if the walk of a reference's path
+fails, otherwise a wrong type. -/
 def refusalOf (b : Branch) : BProbe α → Option RefusalReason
-  | .post _ a =>
-    if a.refsOK S b.map then none
-    else if a.refs.all (b.map.reachB []) then some .wrongType else some .deadField
+  | .post _ a => (preparePost S b.map a).reason?
   | .clash _ _ => some .clash
   | _ => none
-
-/-- A list whose `all` is false has a member that fails (without `Classical.choice`, unlike
-`List.all_eq_false`). -/
-theorem exists_of_all_false {β : Type} {p : β → Bool} : ∀ {l : List β}, l.all p = false →
-    ∃ x ∈ l, p x = false
-  | [], h => by simp at h
-  | y :: l, h => by
-    cases hy : p y with
-    | false => exact ⟨y, by simp, hy⟩
-    | true =>
-      simp only [List.all_cons, hy, Bool.true_and] at h
-      obtain ⟨x, hx, hp⟩ := exists_of_all_false h
-      exact ⟨x, List.mem_cons_of_mem _ hx, hp⟩
-
-theorem all_false_of_mem {β : Type} {p : β → Bool} {l : List β} {x : β} (hx : x ∈ l)
-    (hp : p x = false) : l.all p = false := by
-  cases h : l.all p with
-  | false => rfl
-  | true => simp [List.all_eq_true.mp h x hx] at hp
 
 /-- A probe is refused exactly when it has a reason. -/
 theorem refusalOf_isSome (b : Branch) (p : BProbe α) : (refusalOf S b p).isSome = refusedP S b p := by
   cases p with
   | post g a =>
     simp only [refusalOf, refusedP]
-    cases a.refsOK S b.map <;> cases a.refs.all (b.map.reachB []) <;> rfl
+    cases preparePost S b.map a <;> rfl
   | _ => rfl
 
 /-- **Q4, clash.** -/
@@ -142,58 +112,69 @@ theorem refusalOf_clash_iff {b : Branch} {p : BProbe α} :
     refusalOf S b p = some .clash ↔ ∃ g a, p = .clash g a := by
   cases p with
   | post g a =>
-    simp only [refusalOf]
-    cases a.refsOK S b.map <;> cases a.refs.all (b.map.reachB []) <;> simp
-  | _ => simp [refusalOf]
+    refine iff_of_false (fun h => ?_) (fun ⟨_, _, h⟩ => BProbe.noConfusion h)
+    simp only [refusalOf] at h
+    cases hp : preparePost S b.map a with
+    | ok _ => rw [hp] at h; cases h
+    | refused r =>
+      rw [hp] at h
+      cases h
+      rcases preparePost_refused hp with ⟨h', _⟩ | ⟨h', _⟩ <;> cases h'
+  | clash g a => exact iff_of_true rfl ⟨g, a, rfl⟩
+  | _ =>
+    refine iff_of_false (fun h => ?_) (fun ⟨_, _, h⟩ => BProbe.noConfusion h)
+    cases h
 
-/-- **Q4, dead field**: a post with a reference out of scope. -/
+/-- **Q4, dead field**: a post whose walk of a reference's path fails (step S9: a field neither
+justified by a constructor nor openable as the field of an undecided single-constructor parent). -/
 theorem refusalOf_deadField_iff {b : Branch} {p : BProbe α} :
     refusalOf S b p = some .deadField ↔
-      ∃ g a, p = .post g a ∧ ∃ x ∈ a.refs, (b.map.reachB []) x = false := by
+      ∃ g a, p = .post g a ∧ (prepareRefs S a.refs b.map).isRefused = true := by
   cases p with
   | post g a =>
     simp only [refusalOf, BProbe.post.injEq]
-    cases h₂ : a.refs.all (b.map.reachB []) with
-    | true =>
-      have h₃ := List.all_eq_true.mp h₂
-      refine iff_of_false (by cases a.refsOK S b.map <;> simp) ?_
-      rintro ⟨_, _, ⟨rfl, rfl⟩, x, hx, hs⟩
-      simp [h₃ x hx] at hs
-    | false =>
-      obtain ⟨x, hx, hs⟩ := exists_of_all_false h₂
-      have h₁ : a.refsOK S b.map = false := all_false_of_mem hx (by simp [hs])
-      simp only [h₁, Bool.false_eq_true, if_false]
-      exact iff_of_true (by trivial) ⟨g, a, ⟨rfl, rfl⟩, x, hx, hs⟩
-  | _ => simp [refusalOf]
+    cases h : preparePost S b.map a with
+    | ok D' =>
+      refine iff_of_false (fun h' => by cases h') ?_
+      rintro ⟨_, _, ⟨rfl, rfl⟩, hr⟩
+      rw [preparePost_ok_refs h] at hr
+      cases hr
+    | refused r =>
+      rcases preparePost_refused h with ⟨rfl, hr⟩ | ⟨rfl, D', hD', _⟩
+      · exact iff_of_true rfl ⟨g, a, ⟨rfl, rfl⟩, hr⟩
+      · refine iff_of_false (fun h' => by cases h') ?_
+        rintro ⟨_, _, ⟨rfl, rfl⟩, hr⟩
+        rw [hD'] at hr
+        cases hr
+  | clash _ _ =>
+    refine iff_of_false (fun h => by cases h) (fun ⟨_, _, h, _⟩ => BProbe.noConfusion h)
+  | _ =>
+    refine iff_of_false (fun h => by cases h) (fun ⟨_, _, h, _⟩ => BProbe.noConfusion h)
 
-/-- **Q4, wrong type**: a post whose references are all in scope, one of them not a number. -/
+/-- **Q4, wrong type**: a post whose walk succeeds, one of whose references is not a number. -/
 theorem refusalOf_wrongType_iff {b : Branch} {p : BProbe α} :
     refusalOf S b p = some .wrongType ↔
-      ∃ g a, p = .post g a ∧ (∀ x ∈ a.refs, (b.map.reachB []) x = true) ∧
+      ∃ g a, p = .post g a ∧ (∃ D', prepareRefs S a.refs b.map = .ok D') ∧
         ∃ x ∈ a.refs, typeCodeOf S x ≠ some .nat := by
   cases p with
   | post g a =>
     simp only [refusalOf, BProbe.post.injEq]
-    cases h₂ : a.refs.all (b.map.reachB []) with
-    | true =>
-      have h₃ := List.all_eq_true.mp h₂
-      cases h₁ : a.refsOK S b.map with
-      | true =>
-        have h₄ := List.all_eq_true.mp h₁
-        refine iff_of_false (by simp) ?_
-        rintro ⟨_, _, ⟨rfl, rfl⟩, _, x, hx, hn⟩
-        have := h₄ x hx
-        simp only [Bool.and_eq_true, beq_iff_eq] at this
-        exact hn this.2
-      | false =>
-        obtain ⟨x, hx, hs⟩ := exists_of_all_false h₁
-        refine iff_of_true (by simp) ⟨g, a, ⟨rfl, rfl⟩, h₃, x, hx, fun hn => ?_⟩
-        simp [h₃ x hx, hn] at hs
-    | false =>
-      refine iff_of_false (by cases a.refsOK S b.map <;> simp) ?_
-      rintro ⟨_, _, ⟨rfl, rfl⟩, hall, -⟩
-      exact absurd (List.all_eq_true.mpr hall) (by simp [h₂])
-  | _ => simp [refusalOf]
+    cases h : preparePost S b.map a with
+    | ok D' =>
+      refine iff_of_false (fun h' => by cases h') ?_
+      rintro ⟨_, _, ⟨rfl, rfl⟩, -, x, hx, hn⟩
+      exact hn (preparePost_ok_types h x hx)
+    | refused r =>
+      rcases preparePost_refused h with ⟨rfl, hr⟩ | ⟨rfl, D', hD', hx⟩
+      · refine iff_of_false (fun h' => by cases h') ?_
+        rintro ⟨_, _, ⟨rfl, rfl⟩, ⟨D₁, hD₁⟩, _⟩
+        rw [hD₁] at hr
+        cases hr
+      · exact iff_of_true rfl ⟨g, a, ⟨rfl, rfl⟩, ⟨D', hD'⟩, hx⟩
+  | clash _ _ =>
+    refine iff_of_false (fun h => by cases h) (fun ⟨_, _, h, _⟩ => BProbe.noConfusion h)
+  | _ =>
+    refine iff_of_false (fun h => by cases h) (fun ⟨_, _, h, _⟩ => BProbe.noConfusion h)
 
 /-- The key of a probe that posts or clashes. -/
 def keyOf : BProbe α → ID
@@ -539,9 +520,9 @@ theorem bchildren_valid {t : α} (hG : Simulates.Good [] t) (ht : TermTyping.Typ
   · rw [h] at hb'
     simp only [bchildren] at hb'
     split at hb'
-    · rename_i hr
+    · rename_i D' hr
       rw [List.mem_singleton.mp hb']
-      exact hb.post hl hr
+      exact (preparePost_spec hb hl hr).1
     · cases hb'
   · rw [h] at hb'; cases hb'
   · rw [h] at hb'
@@ -667,10 +648,13 @@ theorem covers_step {t : α} (hG : Simulates.Good [] t) (ht : TermTyping.Typed S
         rcases hsim with ⟨_, h2⟩ | ⟨_, h2, _⟩
         · cases h2
         · simp [children] at h2
-    by_cases hr : a.refsOK S b.map = true
-    · refine .inr (.inl ⟨⟨b.map, (g, a) :: b.log⟩, by simp [h, bchildren, hr], hV.post hl hr,
-        ⟨hH.coherent, hH.wellTyped, hH.sat, AtomLog.true_cons.mpr ⟨htr, hH.atoms⟩⟩⟩)
-    · exact .inr (.inr (by simp [h, refusedP, hr]))
+    cases hr : preparePost S b.map a with
+    | ok D' =>
+      obtain ⟨hV', -, -, hHo, -⟩ := preparePost_spec hV hl hr
+      have hH' := (hHo σ).mp hH
+      refine .inr (.inl ⟨⟨D', (g, a) :: b.log⟩, by simp [h, bchildren, hr], hV',
+        ⟨hH'.coherent, hH'.wellTyped, hH'.sat, AtomLog.true_cons.mpr ⟨htr, hH.atoms⟩⟩⟩)
+    | refused _ => exact .inr (.inr (by simp [h, refusedP, hr, Prep.isRefused]))
   · exact .inr (.inr (by simp [h, refusedP]))
   · have hp := hreal.1 _ h
     rcases hsim with ⟨a, ha⟩ | ⟨D', hD', hws', hsD'⟩
@@ -977,7 +961,8 @@ theorem searchB_root_iff (solver : List Atom → Verdict) (credit fuel : Nat) {g
       ⟨[], Flags.none, [], 0⟩ = embR A (bfs u k [[]] [] ⟨[], Flags.none, 1⟩) := by
     have hpost : BranchProbe.bprobe (⟨[], []⟩ : Branch) (NonDet.guard g (.atom a) u) = .post g a :=
       BranchTerm.guard_fresh _ u (by simp)
-    simp only [bbfs, bvisit, Branch.root, hpost, bchildren, hr, if_true, brecord, refusalOf,
+    simp only [bbfs, bvisit, Branch.root, hpost, bchildren, preparePost_of_refsOK hr, brecord,
+      refusalOf, Prep.reason?,
       Option.toList, List.map_nil, List.nil_append, List.reverse_cons, List.reverse_nil]
     rw [← bfs_front_back]
     exact bbfs_sim S hsimP k [] [[]] ⟨[], Flags.none, 1⟩
@@ -1040,7 +1025,7 @@ end Agreement
 #guard_msgs in #print axioms refusalOf_deadField_iff
 /-- info: 'KicsLean.refusalOf_wrongType_iff' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms refusalOf_wrongType_iff
-/-- info: 'KicsLean.refusalOf_clash_iff' depends on axioms: [propext, Quot.sound] -/
+/-- info: 'KicsLean.refusalOf_clash_iff' depends on axioms: [propext] -/
 #guard_msgs in #print axioms refusalOf_clash_iff
 
 end KicsLean

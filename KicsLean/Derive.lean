@@ -19,11 +19,17 @@ typed term whose joint meaning under `σ` is a value has a finite joint derivati
 
 The path ends by a counting measure: every child of a step adds an entry to the map or the log,
 the log stays inside the finite list of posts of the σ-path, and the map's keys stay among the
-defined positions, under `σ`, of the finitely many roots the term can name (`roots`). No fact of a
-search is used (T9).
+defined positions, under `σ`, of the finitely many roots the term can name or its posted atoms refer
+to (`univRoots`, step S9). No fact of a search is used (T9).
 
 * `RootsIn R D`: every key and alias target of `D` has its root in `R`; kept by `canon` and by
-  `addBinds` on bindings rooted in `R`.
+  `addBinds` on bindings rooted in `R` (`ID.root`, `RootsIn`, `canon_root` are in
+  `KicsLean.Prepare` since step S9).
+* **The universe (step S9, X5).** `univRoots σ t`: the term's roots and the roots of every reference
+  of every atom posted on the σ-path. A post may open the parents of its references
+  (`preparePost`), so the map gains keys at representatives of their ancestors; the invariant
+  `DInv.roots` and the size bound are over this universe, and `RefsLegal` is stated through
+  `preparePost`.
 * `posF σ f i`: the positions below `i` to depth `f` that `σ` defines; every key of a well-scoped
   map that `σ` satisfies is among them (`map_length_le`).
 * `DemandBound`: the per-type laws (`posts`, `roots`), with the `N.L` instance and transport.
@@ -33,71 +39,6 @@ search is used (T9).
 namespace KicsLean
 
 open DecisionMap
-
-/-! ## Roots -/
-
-/-- The root path of an ID. -/
-def ID.root : ID → Path
-  | .prog p => p
-  | .arg _ i => i.root
-
-@[simp] theorem ID.root_child (t : Nat) (i : ID) : (i.child t).root = i.root := rfl
-
-/-- Every key and alias target of `D` has its root in `R`. -/
-def RootsIn (R : List Path) (D : DecisionMap) : Prop :=
-  ∀ e ∈ D, e.1.root ∈ R ∧ ∀ j, e.2 = .alias j → j.root ∈ R
-
-theorem RootsIn.cons {R : List Path} {D : DecisionMap} {i : ID} {d : Decision}
-    (hD : RootsIn R D) (hi : i.root ∈ R) (hd : ∀ j, d = .alias j → j.root ∈ R) :
-    RootsIn R ((i, d) :: D) := fun e he => by
-  rcases List.mem_cons.mp he with rfl | he
-  · exact ⟨hi, hd⟩
-  · exact hD e he
-
-theorem RootsIn.mono {R R' : List Path} (h : ∀ p ∈ R, p ∈ R') {D : DecisionMap}
-    (hD : RootsIn R D) : RootsIn R' D := fun e he =>
-  ⟨h _ (hD e he).1, fun j hj => h _ ((hD e he).2 j hj)⟩
-
-theorem lookup_alias_mem : ∀ {D : DecisionMap} {i j : ID}, D.lookup i = some (.alias j) →
-    (i, Decision.alias j) ∈ D
-  | [], _, _, h => by simp [DecisionMap.lookup, List.lookup] at h
-  | (k, d) :: D, i, j, h => by
-    simp only [DecisionMap.lookup, List.lookup] at h
-    split at h
-    · rename_i heq
-      have : i = k := by simpa using heq
-      subst this; cases h; exact List.mem_cons_self
-    · exact List.mem_cons_of_mem _ (lookup_alias_mem h)
-
-theorem canonLook_root {R : List Path} {D : DecisionMap} (hD : RootsIn R D) {rec : ID → ID}
-    (hrec : ∀ j, j.root ∈ R → (rec j).root ∈ R) {r : ID} (hr : r.root ∈ R) :
-    (D.canonLook rec r).root ∈ R := by
-  simp only [DecisionMap.canonLook]
-  split
-  · rename_i j hl
-    exact hrec j ((hD _ (lookup_alias_mem hl)).2 j rfl)
-  · exact hr
-
-theorem canonStep_root {R : List Path} {D : DecisionMap} (hD : RootsIn R D) {rec : ID → ID}
-    (hrec : ∀ j, j.root ∈ R → (rec j).root ∈ R) : ∀ (i : ID), i.root ∈ R →
-    (D.canonStep rec i).root ∈ R
-  | .prog _, h => canonLook_root hD hrec h
-  | .arg t i, h => by
-    simp only [DecisionMap.canonStep]
-    exact canonLook_root hD hrec (show (ID.arg t (D.canonStep rec i)).root ∈ R from
-      canonStep_root hD hrec i h)
-
-theorem canonF_root {R : List Path} {D : DecisionMap} (hD : RootsIn R D) :
-    ∀ (f : Nat) (i : ID), i.root ∈ R → (D.canonF f i).root ∈ R
-  | 0, _, h => h
-  | f + 1, i, h => canonStep_root hD (fun j hj => canonF_root hD f j hj) i h
-
-theorem canon_root {R : List Path} {D : DecisionMap} (hD : RootsIn R D) {i : ID}
-    (h : i.root ∈ R) : (D.canon i).root ∈ R := by
-  simp only [DecisionMap.canon]
-  split
-  · exact canonF_root hD _ i h
-  · exact h
 
 /-- What `addBinds` and its helpers do to a map: extend it at the front, keeping the roots. -/
 def GrowsIn (R : List Path) (D D' : DecisionMap) : Prop := RootsIn R D' ∧ ∃ l, D' = l ++ D
@@ -742,6 +683,24 @@ refers only to roots of number type. -/
 def RootRefs (S : TypingCtx) (σ : Valuation) (t : α) : Prop :=
   ∀ e ∈ DemandBound.posts (β := β) σ t, e.2.rootOK S = true
 
+/-- **X5. The universe of roots** of the derivation (step S9): the roots a term can name in a
+choice or a binding, and the root of every reference of every atom posted on the σ-path. An opening
+at a post adds a key at the representative of an ancestor of a reference (`preparePost`), whose
+root is the reference's (`canon_root` keeps the representatives inside). The list is fixed by `σ`
+and `t` before the induction; `DemandBound.posts_mem` gives membership. `DemandBound.roots` keeps
+its meaning, the roots a term names (X6). -/
+def univRoots (σ : Valuation) (t : α) : List Path :=
+  DemandBound.roots (β := β) t ++
+    (DemandBound.posts (β := β) σ t).flatMap fun e => e.2.refs.map ID.root
+
+theorem roots_sub_univRoots {σ : Valuation} {t : α} :
+    ∀ p ∈ DemandBound.roots (β := β) t, p ∈ univRoots (β := β) σ t :=
+  fun _ h => List.mem_append_left _ h
+
+theorem refs_sub_univRoots {σ : Valuation} {t : α} {e : ID × LinAtom}
+    (he : e ∈ DemandBound.posts (β := β) σ t) : ∀ x ∈ e.2.refs, x.root ∈ univRoots (β := β) σ t :=
+  fun _ hx => List.mem_append_right _ (List.mem_flatMap.mpr ⟨e, he, List.mem_map_of_mem hx⟩)
+
 variable (S : TypingCtx) (t : α) (σ : Valuation)
 
 /-- The invariant along the derivation. Step S5.1 also carried `noAlias` (a term that never asks
@@ -752,15 +711,18 @@ structure DInv (b : Branch) : Prop where
   valid : b.Valid S
   holds : b.Holds S σ
   log : ∀ e ∈ b.log, e ∈ DemandBound.posts (β := β) σ t
-  roots : RootsIn (DemandBound.roots (β := β) t) b.map
+  /-- The map's keys and alias targets are rooted in the universe of X5 (step S9: the roots of the
+  posted atoms' references too, for the openings of a post). -/
+  roots : RootsIn (univRoots (β := β) σ t) b.map
 
-/-- **A2, legality at the posting branch** (step S5): every post reached by the probe at a branch
-that keeps the derivation's invariant passes `refsOK` at that branch. `RootRefs` implies it
-(`RootRefs.legal`); unlike it, a field reference is legal where the path has decided its parent. -/
+/-- **A2, legality at the posting branch** (step S5), **stated through `preparePost`** (step S9,
+Z5): every post reached by the probe at a branch that keeps the derivation's invariant is prepared
+there, not refused. `RootRefs` implies it (`RootRefs.legal`); so does `refsOK` at the branch
+(`RefsLegal.of_refsOK`); unlike both, a number field of an unopened pair is legal (S9). -/
 def RefsLegal : Prop :=
   ∀ b : Branch, DInv (β := β) S t σ b → ∀ g a,
     (BranchProbe.bprobe b t = .post g a ∨ BranchProbe.bprobe b t = .clash g a) →
-      LinAtom.refsOK S b.map a = true
+      (preparePost S b.map a).isRefused = false
 
 variable {S t σ}
 
@@ -772,7 +734,8 @@ theorem no_refusal (hG : Simulates.Good [] t) (hK : KeyCons (β := β) σ t) (hR
     refusedP S b (BranchProbe.bprobe b t) = false := by
   rcases BranchTerm.bprobe_cases b t with ⟨g, a, h, _⟩ | ⟨g, a, a', h, hl, hne⟩ | h
   · have hm := DemandBound.posts_mem (β := β) hG hV hH (.inl h)
-    simp [h, refusedP, LinAtom.rootOK_refsOK (hR _ hm)]
+    simp [h, refusedP, preparePost_of_refsOK (LinAtom.rootOK_refsOK (hR _ hm) b.map),
+      Prep.isRefused]
   · have hm := DemandBound.posts_mem (β := β) hG hV hH (.inr h)
     have hm' := hL _ (AtomLog.mem_of_lookup hl)
     exact absurd (hK g a' a hm' hm) hne
@@ -790,19 +753,27 @@ theorem no_refusal_legal (hG : Simulates.Good [] t) (hK : KeyCons (β := β) σ 
     exact absurd (hK g a' a hm' hm) hne
   · rw [h]; cases Normalize.probe b.map (BranchTerm.erase t) <;> rfl
 
+/-- Legality from today's admission at every posting branch: an admitted atom is prepared with no
+opening (X8). -/
+theorem RefsLegal.of_refsOK
+    (h : ∀ b : Branch, DInv (β := β) S t σ b → ∀ g a,
+      (BranchProbe.bprobe b t = .post g a ∨ BranchProbe.bprobe b t = .clash g a) →
+        LinAtom.refsOK S b.map a = true) : RefsLegal (β := β) S t σ :=
+  fun b hI g a hp => by rw [preparePost_of_refsOK (h b hI g a hp)]; rfl
+
 /-- Root references are legal at every branch (S4's premise is a special case of A2). -/
 theorem RootRefs.legal (hG : Simulates.Good [] t) (hR : RootRefs (β := β) S σ t) :
-    RefsLegal (β := β) S t σ := fun b hI _ _ h =>
+    RefsLegal (β := β) S t σ := RefsLegal.of_refsOK fun b hI _ _ h =>
   LinAtom.rootOK_refsOK (hR _ (DemandBound.posts_mem (β := β) hG hI.valid hI.holds h)) b.map
 
 /-- **C2, the bridge** (steps S5.1, S7): a term legal in the empty scope has legal references at
 every branch that keeps the derivation's invariant: the empty scope is decided by any map, and
 admission through representatives needs no alias-free premise (X5, X6: binding guards are legal). -/
 theorem LegalS.refsLegal [LegalShape α] [LegalProbe α (β := β)] (hL : LegalS S [] t) :
-    RefsLegal (β := β) S t σ := fun _ _ _ _ h =>
+    RefsLegal (β := β) S t σ := RefsLegal.of_refsOK fun _ _ _ _ h =>
   LegalProbe.probe (β := β) hL (fun _ _ hm => nomatch hm) h
 
-/-- info: 'KicsLean.LegalS.refsLegal' does not depend on any axioms -/
+/-- info: 'KicsLean.LegalS.refsLegal' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms LegalS.refsLegal
 
 theorem mem_branchMaps' {i : ID} {D : DecisionMap} : ∀ {k : Nat} {ars : List Nat} {D' : DecisionMap},
@@ -824,7 +795,8 @@ theorem dstep (hG : Simulates.Good [] t) (ht : TermTyping.Typed S t) (hK : KeyCo
   rcases covers_step hG ht hv b ⟨hI.valid, hI.holds⟩ with h | ⟨b', hb', hV', hH'⟩ | h
   · exact .inl h
   · refine .inr ⟨b', hb', ?_⟩
-    have hR0 : ∀ p ∈ DemandBound.roots (β := β) t, p ∈ DemandBound.roots (β := β) t := fun _ h => h
+    have hR0 : ∀ p ∈ DemandBound.roots (β := β) t, p ∈ univRoots (β := β) σ t :=
+      roots_sub_univRoots
     cases hp : BranchProbe.bprobe b t with
     | need c ars =>
       rw [hp] at hb'
@@ -844,13 +816,23 @@ theorem dstep (hG : Simulates.Good [] t) (ht : TermTyping.Typed S t) (hK : KeyCo
       rw [hp] at hb'
       simp only [bchildren] at hb'
       split at hb'
-      · simp only [List.mem_singleton] at hb'
+      · rename_i D' hprep
+        simp only [List.mem_singleton] at hb'
         subst hb'
         have hm := DemandBound.posts_mem (β := β) hG hI.valid hI.holds (.inl hp)
-        refine ⟨⟨hV', hH', fun e he => ?_, hI.roots⟩, by simp⟩
-        rcases List.mem_cons.mp he with rfl | he
-        · exact hm
-        · exact hI.log e he
+        -- the openings: the map extends at the front, inside the universe (X5); no fact that a
+        -- post leaves the map unchanged is used
+        have hV0 : Branch.Valid S ⟨b.map, []⟩ :=
+          ⟨hI.valid.ws, hI.valid.compat, (fun _ h => nomatch h), List.nodup_nil⟩
+        obtain ⟨-, -, ⟨l, hl⟩, -, hroots⟩ :=
+          preparePost_spec (b := ⟨b.map, []⟩) (g := g) hV0 rfl hprep
+        refine ⟨⟨hV', hH', fun e he => ?_, hroots _ hI.roots (refs_sub_univRoots hm)⟩, ?_⟩
+        · rcases List.mem_cons.mp he with rfl | he
+          · exact hm
+          · exact hI.log e he
+        · -- X7: the fresh log entry gives the strict growth, with or without an opening
+          simp only [hl, List.length_append, List.length_cons]
+          omega
       · cases hb'
     | value _ => rw [hp] at hb'; cases hb'
     | fail => rw [hp] at hb'; cases hb'
@@ -867,7 +849,7 @@ theorem nodup_of_map_nodup {γ δ : Type} (f : γ → δ) : ∀ {l : List γ}, (
 /-- The size of a branch under the invariant is bounded by a number fixed by `σ` and `t`. -/
 theorem size_le (hc : Coherent σ) {b : Branch} (hI : DInv (β := β) S t σ b) :
     b.map.length + b.log.length ≤
-      (univ σ (fun r => sizeOf (σ (.prog r))) (DemandBound.roots (β := β) t)).length +
+      (univ σ (fun r => sizeOf (σ (.prog r))) (univRoots (β := β) σ t)).length +
         (DemandBound.posts (β := β) σ t).length := by
   have h1 := map_length_le hc hI.valid.ws hI.holds.sat hI.roots
   have h2 := nodup_length_le (DemandBound.posts (β := β) σ t)
@@ -877,7 +859,7 @@ theorem size_le (hc : Coherent σ) {b : Branch} (hI : DInv (β := β) S t σ b) 
 theorem derive_aux (hG : Simulates.Good [] t) (ht : TermTyping.Typed S t) (hK : KeyCons (β := β) σ t)
     (hR : RefsLegal (β := β) S t σ) (hc : Coherent σ) {v : β} (hv : BranchTerm.semA σ t = .value v) :
     ∀ (n : Nat) (b : Branch), DInv (β := β) S t σ b →
-      (univ σ (fun r => sizeOf (σ (.prog r))) (DemandBound.roots (β := β) t)).length +
+      (univ σ (fun r => sizeOf (σ (.prog r))) (univRoots (β := β) σ t)).length +
         (DemandBound.posts (β := β) σ t).length ≤ b.map.length + b.log.length + n →
       ∃ d b' a, JPath S t σ b d b' ∧ BranchProbe.bprobe b' t = .value a
   := by

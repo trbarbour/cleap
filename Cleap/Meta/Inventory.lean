@@ -139,6 +139,7 @@ def runtimeModules : List Entry := [
     (`KicsLean.Parallel, ""),
     (`KicsLean.ParallelTasks, ""),
     (`KicsLean.Prediction, ""),
+    (`KicsLean.Prepare, ""),
     (`KicsLean.ProductQueries, ""),
     (`KicsLean.Products, ""),
     (`KicsLean.Proofs, ""),

@@ -249,6 +249,7 @@ def exampleModules : List Entry := [
     (`KicsLean.GoodPrograms, "imports the example `KicsLean.Tests` (H3)"),
     (`KicsLean.ReferenceMilestone, ""),
     (`KicsLean.RigidTests, ""),
+    (`KicsLean.S9Matrix, "step S9's tests at the pair post"),
     (`KicsLean.SortedTests, ""),
     (`KicsLean.Tests, "")
   ]
