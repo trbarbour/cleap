@@ -279,6 +279,46 @@ theorem PosCovers.pos {A : Valuation → Prop} {q : Query γ} {rs : Result γ �
     (hρ : Public A q.iface ρ) (hg : q.graph ρ v) : (projectGraph A q rs hs v).pos ρ :=
   h ρ hρ hg
 
+/-! ## G2.5: a cut as an event of a round (A11; B4)
+
+A cut is not a result: a budget can run out before any value exists, and a value made up to carry
+`Gap.cut` would make the report depend on an arbitrary inhabitant of the result type. A round
+reports its cuts beside its results, each with its cause and stage, and a branch location where
+the search has one at hand. `Gap.cut` stays, for a value-bearing candidate cut later; nothing
+here produces it. -/
+
+/-- **Why a round was cut** (A11). -/
+inductive CutCause where
+  /-- The narrowing fuel ran out: the round met a `cut` node. -/
+  | fuel
+  /-- The node budget ran out with work left. -/
+  | budget
+  deriving DecidableEq, Repr
+
+/-- **A cut** (A11): an event of a round, with its cause, the round's stage, and the decision path
+of the branch where it happened, where the search reports one. -/
+structure CutEvent where
+  /-- Fuel or budget. -/
+  cause : CutCause
+  /-- The stage of the round (X7). -/
+  stage : Nat
+  /-- The branch, as a decision path, where one is at hand. -/
+  loc : Option (List Nat)
+  deriving DecidableEq, Repr
+
+/-- **The report of one round** (A11): its results and, beside them, its cuts. -/
+structure RoundReport (γ : Type) where
+  /-- The results of the round. -/
+  results : Result γ → Prop
+  /-- The cuts of the round, as events. -/
+  cuts : List CutEvent
+
+/-- **B4, nothing negative from a positive round, cut or not**: whatever its cuts, the results of a
+round of a positive request give no negative answer. -/
+theorem RoundReport.noNeg {A : Valuation → Prop} {X : Interface} (rep : RoundReport γ) (v : γ)
+    (ρ : Valuation) : ¬ Rel A X (answersAt true rep.results v) false ρ :=
+  rel_false_of_noNeg rep.results v ρ
+
 /-! ## Axioms (acceptance: at most `propext` and `Quot.sound`, no classical) -/
 
 /-- info: 'KicsLean.Graph.graphSound_of_self' does not depend on any axioms -/
@@ -303,6 +343,8 @@ theorem PosCovers.pos {A : Valuation → Prop} {q : Query γ} {rs : Result γ �
 #guard_msgs in #print axioms projectGraph_sound
 /-- info: 'KicsLean.Graph.PosCovers.pos' does not depend on any axioms -/
 #guard_msgs in #print axioms PosCovers.pos
+/-- info: 'KicsLean.Graph.RoundReport.noNeg' does not depend on any axioms -/
+#guard_msgs in #print axioms RoundReport.noNeg
 
 end Graph
 
