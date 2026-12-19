@@ -19,7 +19,7 @@ bindings, `env n σ`: the source environment their runtime terms denote at fuel 
 4. *Hide the shared bindings existentially only after pairing*: the environment is existential in
    the pair's observation (`obs_lets_pair_iff`), never in a field's.
 
-**J6.** The rule asks only that the shared bindings derive their realisation (`hbs`), a partial
+**J6.** The rule asks only that the shared bindings derive their realisation (`hbs`), an approximate
 value where a binding has none, and realises only environments a derivation of the pair uses
 (`hbc`); a successful pair of constants whose unused binding fails still pairs
 (`Cleap.Bridge.PairEnvTests.c3_source`).
@@ -47,7 +47,7 @@ def lets {c : Ty} : {Γ : Ctx} → Binds Γ → Tm Γ c → Tm [] c
   | _, .nil, e => e
   | _, .snoc bs e₀, e => lets bs (.let_ e₀ e)
 
-/-- The shared bindings derive the environment `ρ`, each binding under the earlier ones. Partial
+/-- The shared bindings derive the environment `ρ`, each binding under the earlier ones. Approximate
 values are allowed (J6): a binding that fails derives `⊥`. -/
 def DerivesB : {Γ : Ctx} → Binds Γ → Env Γ → Prop
   | _, .nil, .nil => True
@@ -206,7 +206,7 @@ theorem pair_indep_env {S : TypingCtx} {P : Program (Prod.L α₁ α₂)} {A : N
     exact ⟨n, σ, ⟨c, w⟩, trivial, i⟩
 
 /-- The source value a term denotes under `σ`: the encoding of its value, `⊥` where it has none
-(J6: a realisation may be partial). -/
+(J6: a realisation may be approximate). -/
 def valOf {α β : Type} [Semantics α β] {a : Ty} [Faithful β a] (σ : Valuation) (t : α) : Val a :=
   match Semantics.sem σ t with
   | .value u => Faithful.enc u

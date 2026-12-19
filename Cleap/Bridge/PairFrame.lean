@@ -250,6 +250,13 @@ theorem merge_val (K : Roots) (r₁ r₂ : List Nat → GTerm) :
   · rename_i hi
     exact PairComplete.val_agree _ (by simp only [if_neg hi])
 
+open Cleap.Tests.AtomSurface (val) in
+/-- Where the two vocabularies meet: root assignments that agree on `K` (`PairComplete.AgreeOn`,
+the vocabulary of `Cmp`, `CmpF` and step V8) give valuations that agree on `K`'s subtrees. -/
+theorem agreeRoots_val {K : Roots} {r r' : List Nat → GTerm} (h : PairComplete.AgreeOn K r r') :
+    AgreeRoots K (val r) (val r') :=
+  fun i hi => PairComplete.val_agree i (h _ hi)
+
 /-! ## J1: raising fuel at the original valuation -/
 
 /-- **J1.** A successful value of `A` at fuel `n` under `σ` stays one at every larger fuel, under

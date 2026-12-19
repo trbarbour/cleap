@@ -61,7 +61,7 @@ theorem var_complete {Γ : Ctx} {ρ : Env Γ} {x : Var Γ a} {σ : Valuation} {t
   instance_of_le_valOf (he ▸ Derives.var_iff.mp h)
 
 /-- **`(x, (x, y))` by the environment rule.** The fields `tx` and `mk tx ty` keep the
-realisation (no private choice); every pair of partial values of `x` and `y` is realised. -/
+realisation (no private choice); every pair of approximate values of `x` and `y` is realised. -/
 theorem nest_rule {S : TypingCtx} {P : Program (Prod.L α (Prod.L α α))} {tx ty : α}
     (hP : ∀ n, P n Supply.root = .mk tx (.mk tx ty))
     (hreal : ∀ wx wy : Val a, ∃ σ, OK S σ ∧ wx ⊑ valOf σ tx ∧ wy ⊑ valOf σ ty) :
@@ -115,7 +115,7 @@ def peN : Nat → N
   | 0 => .zero
   | k + 1 => .succ (peN k)
 
-/-- A partial number is below the numeral of its successor count. -/
+/-- An approximate number is below the numeral of its successor count. -/
 theorem le_encN : ∀ (v : Val .nat), v ⊑ encN (peN (PairComplete.totN v)) := by
   suffices ∀ k (v : Val .nat), PairComplete.totN v = k → v ⊑ encN (peN k) from
     fun v => this _ v rfl
@@ -148,7 +148,7 @@ def bitG : Bool → GTerm
   | false => .app 0 []
   | true => .app 1 []
 
-/-- The bit above a partial bit. -/
+/-- The bit above an approximate bit. -/
 def bitOf : Val .bit → Bool
   | .one => true
   | _ => false

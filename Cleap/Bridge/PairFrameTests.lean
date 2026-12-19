@@ -164,7 +164,7 @@ def c5P : Program (Prod.L KicsLean.Bool.L KicsLean.Bool.L) := fun _ _ => .mk pa 
 
 theorem c5_root (n : Nat) : c5P n Supply.root = .mk pa pb := rfl
 
-/-- The bits above a partial pair of bits. -/
+/-- The bits above an approximate pair of bits. -/
 def pbits : Val (.pair .bit .bit) → Bool × Bool
   | .pair w₁ w₂ => (bitOf w₁, bitOf w₂)
   | _ => (false, false)
