@@ -18,8 +18,17 @@ atom's truth depends only on the IDs of its terms. Neither is derived from the o
 **The reader pair** (`GSA`, `GCA` below): where `x` is realised by the pair hole on `q`, and `q` is a
 root of type `nat × nat`, the source guard derives success in the realisation **exactly** when the
 atom is true at the valuation. Stated for one term with any coefficient, constant and relation, on
-either field (`Proj.fst`, `Proj.snd`): that covers the milestone query and its mutants; an atom of
-two or more terms is refused by the emitter. One lemma per owner and projection, not per atom shape.
+either field (`Proj.fst`, `Proj.snd`).
+
+**Several terms** (step V14.2, doc/TASK-V14.md R2–R4): the reader's term binds each projection the
+atom reads once, in order (`letProj`), and the operands name them. `atom_reader` goes by induction:
+on the projections (`letProj_iff`, monotonicity in the environment) and on the operand list
+(`linVal_eq_sumRead`), at one shared valuation. The key side is a computed correspondence,
+`postedTerms`, the posted terms of the source operands, none merged or dropped (R3), checked by the
+emitter and used by the proof by `rfl`. The fields are decoded through the owner's laws: `gr_onto`
+(`pair_rootF`) and `AtomField.read_gr`, the law that the runtime's reading of a value's ground term
+is the source numeral of its encoding (R4). `GSAs`/`GCAs` are the reader pair; V11's `GSA`/`GCA`
+are their single-term case. No lemma per number of terms.
 
 **Projections in the result** (T3): `FS.proj` / `FC.proj`, a projection of the pair variable
 against the field hole `.arg k (.prog q)`.
@@ -93,6 +102,219 @@ theorem posted_truth (σ : Valuation) (q : List Nat) (k : Proj) (c d : Int) (r :
   cases hd : KicsLean.N.L.decode (σ (.arg k.idx (.prog q))) with
   | none => simp
   | some m => simp [relHolds_relOf]
+
+/-! ## Atoms of several terms (step V14.2) -/
+
+/-- The context after binding one number per projection of `ks`, innermost last. -/
+def extCtx : Ctx → List Proj → Ctx
+  | Γ, [] => Γ
+  | Γ, _ :: ks => extCtx (.nat :: Γ) ks
+
+/-- `let y₁ := x.k₁; …; let yₙ := x.kₙ; b`: the projections an atom reads, bound in order. -/
+def letProj : {Γ : Ctx} → (ks : List Proj) → Var Γ (.pair .nat .nat) → Tm (extCtx Γ ks) .bit →
+    Tm Γ .bit
+  | _, [], _, b => b
+  | _, k :: ks, x, b => .let_ (k.tm (.var x)) (letProj ks x.there b)
+
+/-- The field of a pair value. -/
+def Proj.val (k : Proj) (w₁ w₂ : Val .nat) : Val .nat := match k with | .fst => w₁ | .snd => w₂
+
+/-- The environment after the projections, the pair's fields being `w₁`, `w₂`. -/
+def extEnv (w₁ w₂ : Val .nat) : {Γ : Ctx} → (ks : List Proj) → Env Γ → Env (extCtx Γ ks)
+  | _, [], ρ => ρ
+  | _, k :: ks, ρ => extEnv w₁ w₂ ks (.cons (k.val w₁ w₂) ρ)
+
+/-- Which projection a variable of the extended context names, or the variable of the outer
+context. -/
+def fieldOf : {Γ : Ctx} → (ks : List Proj) → Var (extCtx Γ ks) .nat → Proj ⊕ Var Γ .nat
+  | _, [], v => .inr v
+  | _, k :: ks, v => match fieldOf ks v with
+    | .inl k' => .inl k'
+    | .inr .here => .inl k
+    | .inr (.there w) => .inr w
+
+/-- The value of a variable after the projections: its projection's field, or its outer value. -/
+theorem get_extEnv (w₁ w₂ : Val .nat) : ∀ {Γ : Ctx} (ks : List Proj) (ρ : Env Γ)
+    (v : Var (extCtx Γ ks) .nat), (extEnv w₁ w₂ ks ρ).get v =
+      match fieldOf ks v with
+      | .inl k => k.val w₁ w₂
+      | .inr u => ρ.get u
+  | _, [], _, _ => rfl
+  | _, k₀ :: ks, ρ, v => by
+    show (extEnv w₁ w₂ ks (.cons (k₀.val w₁ w₂) ρ)).get v = _
+    rw [get_extEnv w₁ w₂ ks _ v]
+    simp only [fieldOf]
+    rcases fieldOf ks v with k' | u
+    · rfl
+    · cases u <;> rfl
+
+theorem get_extEnv_field (w₁ w₂ : Val .nat) {Γ : Ctx} (ks : List Proj) (ρ : Env Γ)
+    {v : Var (extCtx Γ ks) .nat} {k : Proj} (h : fieldOf ks v = .inl k) :
+    (extEnv w₁ w₂ ks ρ).get v = k.val w₁ w₂ := by
+  rw [get_extEnv, h]
+
+/-- **The key side (J3)**: the terms the lift posts for the source operands `ops`, each operand a
+projection of the pair on root `q` with its coefficient, in order; `none` where an operand is not
+a projection. Kept whole: no operand is merged or dropped, also where coefficients cancel or are
+zero (R3). -/
+def postedTerms {Γ : Ctx} (q : List Nat) (ks : List Proj) :
+    List (Int × Var (extCtx Γ ks) .nat) → Option (List (ID × Int))
+  | [] => some []
+  | (c, v) :: ops => match fieldOf ks v, postedTerms q ks ops with
+    | .inl k, some ts => some ((.arg k.idx (.prog q), c) :: ts)
+    | _, _ => none
+
+/-- **The operand list, by induction** (R2): at one valuation, where each field's source value
+reads as the number its ID decodes to, the source sum of the operands is the runtime sum of the
+posted terms. -/
+theorem linVal_eq_sumRead {σ : Valuation} {q : List Nat} {w₁ w₂ : Val .nat}
+    (hk : ∀ k : Proj, (k.val w₁ w₂).num? = KicsLean.N.L.decode (σ (.arg k.idx (.prog q))))
+    {Γ : Ctx} (ks : List Proj) (ρ : Env Γ) :
+    ∀ (ops : List (Int × Var (extCtx Γ ks) .nat)) {ts : List (ID × Int)},
+      postedTerms q ks ops = some ts →
+        linVal (extEnv w₁ w₂ ks ρ) ops = LinAtom.sumRead (fun i => KicsLean.N.L.decode (σ i)) ts
+  | [], ts, h => by cases h; rfl
+  | (c, v) :: ops, ts, h => by
+    simp only [postedTerms] at h
+    split at h
+    · rename_i k ts' hf ht
+      cases h
+      simp only [linVal, LinAtom.sumRead, get_extEnv_field w₁ w₂ ks ρ hf, hk k,
+        linVal_eq_sumRead hk ks ρ ops ht]
+      rfl
+    · cases h
+
+/-- **The projections, by induction**: under a pair `x` with fields `w₁`, `w₂`, the bound
+projections derive a value exactly when the body derives it after binding the fields. -/
+theorem letProj_iff {w₁ w₂ : Val .nat} : ∀ {Γ : Ctx} (ks : List Proj) (x : Var Γ (.pair .nat .nat))
+    (ρ : Env Γ), ρ.get x = .pair w₁ w₂ → ∀ (b : Tm (extCtx Γ ks) .bit) (v : Val .bit),
+      Derives ρ (letProj ks x b) v ↔ Derives (extEnv w₁ w₂ ks ρ) b v
+  | _, [], _, _, _, _, _ => Iff.rfl
+  | _, k :: ks, x, ρ, hx, b, v => by
+    have hfield : ∀ u, Derives ρ (k.tm (.var x)) u ↔ u ⊑ k.val w₁ w₂ := by
+      intro u
+      cases k with
+      | fst =>
+        show Derives ρ (.fst (.var x)) u ↔ _
+        rw [Derives.fst_iff, Derives.var_iff, hx]
+        constructor
+        · rintro (rfl | h)
+          · exact .bot
+          · cases h with | pair h₁ _ => exact h₁
+        · intro h; exact .inr (.pair h .bot)
+      | snd =>
+        show Derives ρ (.snd (.var x)) u ↔ _
+        rw [Derives.snd_iff, Derives.var_iff, hx]
+        constructor
+        · rintro (rfl | h)
+          · exact .bot
+          · cases h with | pair _ h₂ => exact h₂
+        · intro h; exact .inr (.pair .bot h)
+    have ih := letProj_iff (w₁ := w₁) (w₂ := w₂) ks x.there (.cons (k.val w₁ w₂) ρ) hx b v
+    show Derives ρ (.let_ (k.tm (.var x)) (letProj ks x.there b)) v ↔ _
+    rw [Derives.let_iff]
+    constructor
+    · rintro ⟨u, hu, hb⟩
+      have hb' : Derives (.cons (k.val w₁ w₂) ρ) (letProj ks x.there b) v :=
+        hb.env_mono (Cleap.Source.Env.Le.cons ((hfield u).mp hu) (fun _ _ => Cleap.Source.Le.refl _))
+      exact ih.mp hb'
+    · intro hb
+      exact ⟨k.val w₁ w₂, (hfield _).mpr (Cleap.Source.Le.refl _), ih.mpr hb⟩
+
+/-- **The reader for an operand list** (D2): under a pair `x` whose fields read as the numbers
+the field IDs of root `q` decode to, the source guard of an atom of any number of terms derives
+success exactly when the posted atom is true. One valuation; the key equation stays apart. -/
+theorem atom_reader {σ : Valuation} {q : List Nat} {w₁ w₂ : Val .nat}
+    (hk : ∀ k : Proj, (k.val w₁ w₂).num? = KicsLean.N.L.decode (σ (.arg k.idx (.prog q))))
+    {Γ : Ctx} {ρ : Env Γ} {x : Var Γ (.pair .nat .nat)} (hx : ρ.get x = .pair w₁ w₂)
+    (ks : List Proj) (ops : List (Int × Var (extCtx Γ ks) .nat)) {ts : List (ID × Int)}
+    (hts : postedTerms q ks ops = some ts) (r : Rel) (d : Int) :
+    Derives ρ (letProj ks x (.atom r ops d)) .one ↔ (⟨ts, d, relOf r⟩ : LinAtom).truth σ = true := by
+  rw [letProj_iff ks x ρ hx, Derives.atom_one_iff, linVal_eq_sumRead hk ks ρ ops hts]
+  simp only [LinAtom.truth, LinAtom.truthR]
+  cases LinAtom.sumRead (fun i => KicsLean.N.L.decode (σ i)) ts with
+  | none => simp
+  | some s => simp [relHolds_relOf]
+
+/-! ## Field decoding through the owner's laws (step V14.3, R4) -/
+
+/-- **A field the atom can read**: the runtime's reading of a value's ground term is the source
+numeral of its encoding. A type whose holes realise every value (`HoleScalar`) is not assumed to
+have this; an atom on a field whose type has no instance is refused by name. -/
+class AtomField (α : Type) (β : outParam Type) [Semantics α β] [Faithful β .nat]
+    [HoleScalar α β .nat] : Prop where
+  read_gr : ∀ u : β, KicsLean.N.L.decode (HoleScalar.gr (α := α) u) = (Faithful.enc u).num?
+
+instance : AtomField Cleap.Tests.N.L N where
+  read_gr u := by
+    show KicsLean.N.L.decode (KicsLean.Tests.Milestone.num (Cleap.Tests.N.L.toVal u)) = _
+    rw [KicsLean.N.L.decode_num]
+    conv => rhs; rw [← Cleap.Tests.N.L.ofVal_toVal u]
+    rw [PairRoute.enc_ofVal, PairSound.num?_ofNat]
+
+section Owner2
+
+variable {S : TypingCtx} {α₁ α₂ β₁ β₂ : Type} [Semantics α₁ β₁] [Semantics α₂ β₂]
+  [Faithful β₁ .nat] [Faithful β₂ .nat] [HoleScalar α₁ β₁ .nat] [HoleScalar α₂ β₂ .nat]
+
+/-- Under an OK valuation, a pair root holds the ground terms of two values, the field IDs hold
+them, and the realisation of the pair hole is the pair of their encodings (the owners' laws
+`gr_onto`; no number-specific lemma). -/
+theorem pair_rootF {σ : Valuation} (hσ : OK S σ) {q : List Nat}
+    (hq : S q = some (.data (.prod (HoleScalar.code α₁) (HoleScalar.code α₂)))) :
+    ∃ (u₁ : β₁) (u₂ : β₂), σ (.arg 0 (.prog q)) = HoleScalar.gr (α := α₁) u₁ ∧
+      σ (.arg 1 (.prog q)) = HoleScalar.gr (α := α₂) u₂ ∧
+      valOf (a := .pair .nat .nat) σ (Prod.L.hole (.prog q) : Prod.L α₁ α₂) =
+        .pair (Faithful.enc u₁) (Faithful.enc u₂) := by
+  have ht : matchesTypeCode (.prod (HoleScalar.code α₁) (HoleScalar.code α₂)) (σ (.prog q)) = true :=
+    hσ.2 (.prog q) _ (by simp only [typeCodeOf, hq])
+  obtain ⟨g₁, g₂, hs, h₁, h₂⟩ := Cleap.Std.ProdProjSem.prod_shape ht
+  obtain ⟨e₀, e₁⟩ := Cleap.Std.ProdProjSem.children_eq hσ.1 hs
+  obtain ⟨u₁, rfl⟩ := HoleScalar.gr_onto (α := α₁) g₁ h₁
+  obtain ⟨u₂, rfl⟩ := HoleScalar.gr_onto (α := α₂) g₂ h₂
+  refine ⟨u₁, u₂, e₀, e₁, ?_⟩
+  have hv := valOf_hole (α := Prod.L α₁ α₂) (a := .pair .nat .nat) (u := (u₁, u₂)) hs
+  exact hv.trans (enc_pair u₁ u₂)
+
+variable [AtomField α₁ β₁] [AtomField α₂ β₂]
+
+theorem fields_read {σ : Valuation} {q : List Nat} {u₁ : β₁} {u₂ : β₂}
+    (e₀ : σ (.arg 0 (.prog q)) = HoleScalar.gr (α := α₁) u₁)
+    (e₁ : σ (.arg 1 (.prog q)) = HoleScalar.gr (α := α₂) u₂) (k : Proj) :
+    (k.val (Faithful.enc u₁) (Faithful.enc u₂)).num? = KicsLean.N.L.decode (σ (.arg k.idx (.prog q))) := by
+  cases k
+  · show _ = KicsLean.N.L.decode (σ (.arg 0 (.prog q)))
+    rw [e₀, AtomField.read_gr]; rfl
+  · show _ = KicsLean.N.L.decode (σ (.arg 1 (.prog q)))
+    rw [e₁, AtomField.read_gr]; rfl
+
+variable {Γ : Ctx} {E : Valuation → Env Γ} {x : Var Γ (.pair .nat .nat)} {q : List Nat}
+
+/-- **Guard soundness, several terms** (`sG` of `env_core`). -/
+theorem GSAs {σ : Valuation} (hσ : OK S σ)
+    (hq : S q = some (.data (.prod (HoleScalar.code α₁) (HoleScalar.code α₂))))
+    (he : (E σ).get x = valOf (a := .pair .nat .nat) σ (Prod.L.hole (.prog q) : Prod.L α₁ α₂))
+    (ks : List Proj) (ops : List (Int × Var (extCtx Γ ks) .nat)) {ts : List (ID × Int)}
+    (hts : postedTerms q ks ops = some ts) (r : Rel) (d : Int)
+    (ht : (⟨ts, d, relOf r⟩ : LinAtom).truth σ = true) :
+    Derives (E σ) (letProj ks x (.atom r ops d)) .one := by
+  obtain ⟨u₁, u₂, e₀, e₁, hv⟩ := pair_rootF (α₁ := α₁) (α₂ := α₂) hσ hq
+  rw [hv] at he
+  exact (atom_reader (fields_read (α₁ := α₁) (α₂ := α₂) e₀ e₁) he ks ops hts r d).mpr ht
+
+/-- **Guard completeness, several terms, keeping the valuation** (`Completes.of_keep`). -/
+theorem GCAs {σ : Valuation} (hσ : OK S σ)
+    (hq : S q = some (.data (.prod (HoleScalar.code α₁) (HoleScalar.code α₂))))
+    (he : (E σ).get x = valOf (a := .pair .nat .nat) σ (Prod.L.hole (.prog q) : Prod.L α₁ α₂))
+    (ks : List Proj) (ops : List (Int × Var (extCtx Γ ks) .nat)) {ts : List (ID × Int)}
+    (hts : postedTerms q ks ops = some ts) (r : Rel) (d : Int)
+    (hd : Derives (E σ) (letProj ks x (.atom r ops d)) .one) :
+    (⟨ts, d, relOf r⟩ : LinAtom).truth σ = true := by
+  obtain ⟨u₁, u₂, e₀, e₁, hv⟩ := pair_rootF (α₁ := α₁) (α₂ := α₂) hσ hq
+  rw [hv] at he
+  exact (atom_reader (fields_read (α₁ := α₁) (α₂ := α₂) e₀ e₁) he ks ops hts r d).mp hd
+
+end Owner2
 
 /-! ## A pair root of numbers under an OK valuation -/
 
@@ -170,49 +392,23 @@ theorem pick_id (k : Proj) {σ : Valuation} {m₁ m₂ : Nat}
   · exact e₁
 
 /-- **Guard soundness** (`sG` of `env_core`): where the posted atom is true, the source guard
-derives success in the realisation. -/
+derives success in the realisation. Since step V14 the single-term case of `GSAs`. -/
 theorem GSA {σ : Valuation} (hσ : OK S σ) (hq : S q = some (.data (.prod .nat .nat)))
     (he : (E σ).get x = valOf (a := .pair .nat .nat) σ
       (Prod.L.hole (.prog q) : Prod.L Cleap.Tests.N.L Cleap.Tests.N.L))
     (k : Proj) (c d : Int) (r : Rel) (ht : (postedAtom q k c d r).truth σ = true) :
-    Derives (E σ) (srcGuard x k c d r) .one := by
-  obtain ⟨m₁, m₂, e₀, e₁, hv⟩ := pair_root hσ hq
-  rw [hv] at he
-  obtain ⟨m, hm, hr⟩ := (posted_truth σ q k c d r).mp ht
-  rw [pick_id k e₀ e₁, decode_num'] at hm
-  cases hm
-  refine Derives.let_iff.mpr ⟨Val.ofNat (pick k m₁ m₂), ?_, ?_⟩
-  · rw [proj_derives_iff he, pick_val]; exact Cleap.Source.Le.refl _
-  · refine .atom (s := c * pick k m₁ m₂ + 0) ?_ ?_
-    · simp only [linVal, Env.get, PairSound.num?_ofNat]
-    · rw [Int.add_zero]; exact hr
+    Derives (E σ) (srcGuard x k c d r) .one :=
+  GSAs (α₁ := Cleap.Tests.N.L) (α₂ := Cleap.Tests.N.L) hσ hq he [k] [(c, .here)] rfl r d ht
 
 /-- **Guard completeness, keeping the valuation** (`Completes.of_keep`): where the source guard
-derives success in the realisation, the posted atom is true at the same valuation. -/
+derives success in the realisation, the posted atom is true at the same valuation. Since step V14
+the single-term case of `GCAs`. -/
 theorem GCA {σ : Valuation} (hσ : OK S σ) (hq : S q = some (.data (.prod .nat .nat)))
     (he : (E σ).get x = valOf (a := .pair .nat .nat) σ
       (Prod.L.hole (.prog q) : Prod.L Cleap.Tests.N.L Cleap.Tests.N.L))
     (k : Proj) (c d : Int) (r : Rel) (hd : Derives (E σ) (srcGuard x k c d r) .one) :
-    (postedAtom q k c d r).truth σ = true := by
-  obtain ⟨m₁, m₂, e₀, e₁, hv⟩ := pair_root hσ hq
-  rw [hv] at he
-  obtain ⟨w, hw, ha⟩ := Derives.let_iff.mp hd
-  obtain ⟨s, hs, hr⟩ := Derives.atom_one_iff.mp ha
-  simp only [linVal, Env.get] at hs
-  cases hn : w.num? with
-  | none => rw [hn] at hs; cases hs
-  | some n =>
-    rw [hn] at hs
-    simp only [Option.some.injEq] at hs
-    have hw' := PairSound.eq_ofNat_of_num? hn
-    subst hw'
-    rw [proj_derives_iff he, pick_val] at hw
-    have hnm : n = pick k m₁ m₂ :=
-      Cleap.Source.Val.ofNat_injective ((Total.ofNat n).le_eq hw)
-    subst hnm
-    refine (posted_truth σ q k c d r).mpr ⟨pick k m₁ m₂, ?_, ?_⟩
-    · rw [pick_id k e₀ e₁, decode_num']
-    · rw [← hs, Int.add_zero] at hr; exact hr
+    (postedAtom q k c d r).truth σ = true :=
+  GCAs (α₁ := Cleap.Tests.N.L) (α₂ := Cleap.Tests.N.L) hσ hq he [k] [(c, .here)] rfl r d hd
 
 /-! ## A projection of the pair in the result (T3) -/
 

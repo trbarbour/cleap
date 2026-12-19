@@ -25,7 +25,7 @@ No statement of P12 or P13 changed. Nothing renamed. `doc/DESIGN.md` not edited.
 | T4 | Done: `t4`, a raw term in the sharing shape (producer `a4` under site 1 passed into a call; the other field posts under site 1 with another atom) is not key-consistent (`t4_not_keyCons`, at `x = 5`); `cleap_keys_shared` names `a4` as the origin and refuses (the producer's region meets the right field's fresh key: `Disj` fails), with the first attempt's error. P12's `t2_not_keyCons` unchanged | `t4_not_keyCons`, the `#guard_msgs` refusal |
 | T5 | Done: at `σ3` (`x = 0`) `l3b`'s left field ends at its false guard and the probe posts the left atom on the root branch; key consistency there is now `l3b.keyCons 1 σ3` | the `#guard` and example in `P12Tests` |
 | Acceptance 1 | No statement of P12 or P13 changed (the P13 pin's expectation flips, as T1 asks) | — |
-| Acceptance 2 | `lake build --wfail` passes; `lake test`: no violations; `lake exe coverage`: decl 2227/2227/2227, proof 7765/7765/7765, all met; owner scan: 63 instances on owned lifts, none outside its owner | the build |
+| Acceptance 2 | `lake build --wfail` passes; `lake test`: no violations; `lake exe coverage` (after merging V13, V14): decl 2260/2260/2260, proof 7891/7891/7891, all met; `lake exe inventory` passes; owner scan: 63 instances on owned lifts, none outside its owner | the build |
 
 ## 2. Findings
 
@@ -37,7 +37,7 @@ No statement of P12 or P13 changed. Nothing renamed. `doc/DESIGN.md` not edited.
 
 **F4. Generated programs that still have no keys** (whole build, from `noKeysExt`; K4 open): 54 walk failures, 9 "proof incomplete" (groups), 45 that call one of those, 56 with a type that has no key lemmas (nested pairs, function lists, pair-of-pair scrutinees) and 76 queries without a supply (no root region, so no `keyCons` by design). The walk failures are mostly tier-2 rigid functions (`Cleap.Tests.Rigid`, `RigidInstances`, `Precondition`), plus `AtomSurface.sharedAtom` (one Boolean condition `c` used twice by `&>`: not a call argument; treating `&>`'s condition as a read was tried and gained nothing, so it was not kept), `Sharing.y9` (a choice between functions), and the `ExtractRecTests`/`CheckedPaired`/`e1p` cases. None of them is a guarded value passed into a call, the case this step targets. No generated program has a false key-consistency theorem.
 
-**F5. Changed pins.** `AuditAll`: 2214 → 2227 declarations, 7646 → 7765 proofs (new tests and F2). `E4Boundary`: old 12538 → 12672, new 15352 → 15499, added 3475 → 3488. The five summaries of F2.
+**F5. Changed pins.** `AuditAll`: +13 declarations, +119 proofs (new tests and F2): on the base before V13 and V14, 2214 → 2227 and 7646 → 7765; after merging them, 2247 → 2260 and 7772 → 7891. `E4Boundary`: +134 old, +147 new visited, +13 added (after the merge: old 12858, new 15664, added 3488). The five summaries of F2.
 
 ## 3. Proposals for the design
 
