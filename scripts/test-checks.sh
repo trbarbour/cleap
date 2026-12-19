@@ -217,6 +217,14 @@ grep -qF "E6: gate Cleap.Tests.E6GateFixture.e6g.countGate (recorded in Cleap.Te
   || fail "coverage did not name the gate the job imports and doesn't audit (T2): $out"
 lake exe coverage --expect Cleap.Tests.E6GateFixture --job Cleap.Tests.E6GateJobGated >/dev/null \
   || fail "coverage rejected the job that does audit the gate (T2's control)"
+# A bypass declared after the gate audit in the job: not covered by the audit's report (Codex, PR 202).
+set +e
+out=$(lake exe coverage --expect Cleap.Tests.E6GateJobLate --job Cleap.Tests.E6GateJobLate 2>&1)
+rc=$?
+set -e
+[ "$rc" -eq 1 ] || fail "coverage accepted a bypass declared after the gate audit"
+grep -qF "E6: \`Cleap.Tests.E6GateJobLate.lateBypass\` uses the count gate without \`count_gate\` and no job's \`#count_gate_audit\` reported it when it ran" <<<"$out" \
+  || fail "coverage did not name the bypass declared after the gate audit: $out"
 tmp=$(mktemp -d)
 # T3a: a generator that emits a lifted inductive type and doesn't record it in generatedTypeExt.
 cat > "$tmp/E6T3a.lean" <<'LEAN'

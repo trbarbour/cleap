@@ -265,6 +265,18 @@ def recordChecked {m : Type → Type} [Monad m] [MonadEnv m] (k : AuditKind) (ns
     m Unit :=
   modifyEnv fun env => ns.foldl (fun env n => auditRunExt.addEntry env (k, n)) env
 
+/-- The count gate's bypasses a run of `#count_gate_audit` reported (and its pin accepted), in the
+module that ran it. Recorded when the audit runs, so a bypass declared after the audit command in the
+same module is not reported, and the coverage check doesn't count it as audited (step E6.1). -/
+initialize auditBypassExt : SimplePersistentEnvExtension Name (Array Name) ←
+  registerSimplePersistentEnvExtension {
+    addEntryFn := Array.push
+    addImportedFn := fun arrs => arrs.foldl (· ++ ·) #[] }
+
+/-- Records the bypasses a run of the gate audit reported. Called by `#count_gate_audit` only. -/
+def recordCheckedBypasses {m : Type → Type} [Monad m] [MonadEnv m] (ns : Array Name) : m Unit :=
+  modifyEnv fun env => ns.foldl (fun env n => auditBypassExt.addEntry env n) env
+
 /-- The public name of a skeleton, or the name itself. -/
 def publicName (env : Environment) (src : Name) : Name :=
   ((skeletonExt.getState env).toList.find? (·.2 == src)).map (·.1) |>.getD src

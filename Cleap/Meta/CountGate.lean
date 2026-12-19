@@ -346,6 +346,8 @@ def elabCountGateAudit : CommandElab := fun _ => do
   -- What this run checked, for the coverage check (step E6.1, doc/TASK-E6.md Q1): every declared
   -- gate in this environment, whose uses the walk above has read. Pass or fail is the caller's pin.
   recordChecked .gate ((gateDeclExt.getState (← getEnv)).toList.map (·.2)).toArray
+  -- The bypasses this run reports, as a snapshot: one declared later is not covered by this run.
+  recordCheckedBypasses bypasses
   logInfo m!"count gate audit: {n} gates declared by `count_gate`; made without it: [{", ".intercalate (bypasses.toList.map toString)}]"
 
 end Cleap.Meta

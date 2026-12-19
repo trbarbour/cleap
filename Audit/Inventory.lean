@@ -295,7 +295,8 @@ def fixtureModules : List Entry := [
     (`Cleap.Tests.E5RogueInstance, "an instance on an owned lift outside its owner (step E5.2, C4)"),
     (`Cleap.Tests.E6GateFixture, "a declared count gate, audited by no production job (step E6.1, T2)"),
     (`Cleap.Tests.E6GateJob, "a job that imports a gate and doesn't audit it (step E6.1, T2)"),
-    (`Cleap.Tests.E6GateJobGated, "T2's control: the same job with the gate audit (step E6.1)")
+    (`Cleap.Tests.E6GateJobGated, "T2's control: the same job with the gate audit (step E6.1)"),
+    (`Cleap.Tests.E6GateJobLate, "a bypass declared after the gate audit, which must not count as audited (step E6.1)")
   ]
 
 /-- An import that the table forbids, kept until the part that removes it (H13). -/
@@ -444,7 +445,7 @@ def auditRunModules : List Name :=
   [`Audit.Coverage, `Audit.Types, `Cleap.Meta.Audit, `Cleap.Meta.CountGate, `Cleap.Meta.Ext]
 
 /-- The tokens that name the record (built here so that this module doesn't contain them). -/
-def auditRunTokens : List String := ["auditRun" ++ "Ext", "record" ++ "Checked"]
+def auditRunTokens : List String := ["auditRun" ++ "Ext", "auditBypass" ++ "Ext", "record" ++ "Checked"]
 
 /-- The modules outside `auditRunModules` whose source names the record (`files`: module, text). -/
 def auditRunViolations (files : List (Name × String)) : List String :=
