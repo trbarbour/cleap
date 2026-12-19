@@ -195,6 +195,7 @@ def generatorModules : List Entry := [
     (`Cleap, ""),
     (`Cleap.Meta.Admissible, ""),
     (`Cleap.Meta.Alts, ""),
+    (`Cleap.Meta.Atomic, ""),
     (`Cleap.Meta.Audit, ""),
     (`Cleap.Meta.Capability, ""),
     (`Cleap.Meta.CaseTree, ""),

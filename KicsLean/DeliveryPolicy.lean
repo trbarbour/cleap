@@ -97,10 +97,8 @@ section Path
 variable {α : Type} [NonDet α] [Normalize α] {β : Type} [Semantics α β] [Simulates α β] [TermTyping α β] [BranchTerm α β]
   (S : TypingCtx) (solver : List Atom → Verdict) (pol : FeePolicy) (t : α)
 
-/-- The kept children of a node under a policy. -/
-def keptP (n : Branch × Nat) : List (Branch × Nat) :=
-  let kids := bchildren S n.1 (BranchProbe.bprobe n.1 t)
-  (prune S solver pol kids (split n.2 kids.length)).1
+-- `keptP`, the kept children of a node under a policy, is in `KicsLean.BranchDelivery` (step E8.6),
+-- where `kept` is `keptP` at the slice policy.
 
 theorem pvisit_fstP (n : Branch × Nat) (r : PResult α) :
     (pvisit S solver pol t n r).1 = keptP S solver pol t n := by

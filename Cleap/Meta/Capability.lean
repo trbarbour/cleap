@@ -1048,6 +1048,99 @@ def checkLawsReplacement (thm q : Name) (view eSup out : Expr) : MetaM Unit := d
   unless deps.isEmpty do
     throwError "logic: `{thm}` replaces the laws `{old}` with another view, supplied specification or projection, but {", ".intercalate (deps.toList.map fun t => s!"`{t}`")} were checked against `{old}` and would no longer be about the registered laws; a replacement keeps the view, the supplied specification and the projection while these are registered (Y6 of doc/TASK-B5.md)"
 
+/-- The roles of the arguments of `Cleap.Bridge.SourceLevelA` (step B8, C2; Fable's ruling 1): the
+context, the reading (the term and its source type), the encoding, the program (and its type), the
+instances (the answer type and the joint semantics). -/
+def sourceLevelARoles : List (String × List Nat) :=
+  [("the context", [4]), ("the reading", [3, 5]), ("the encoding", [6]),
+   ("the program", [0, 7]), ("the instances", [1, 2])]
+
+/-- Two argument lists shown side by side: plainly, or, when their plain forms print alike, with
+explicit arguments and instances (`pp.explicit`), or failing that every detail (`pp.all`). -/
+def showArgs (g w : Array Expr) : MetaM (MessageData × MessageData) := do
+  let render (opts : Options → Options) (es : Array Expr) : MetaM Format :=
+    withOptions opts do
+      return Format.joinSep (← es.toList.mapM ppExpr) Format.line
+  for opts in [id, (Lean.pp.explicit.set · true), (Lean.pp.all.set · true)] do
+    let fg ← render opts g
+    let fw ← render opts w
+    if fg.pretty != fw.pretty then return (.ofFormat fg, .ofFormat fw)
+  return (.ofFormat (← render id g), .ofFormat (← render id w))
+
+/-- **Which parts of two statements differ, read from the theorem's own type** (E8.4, H6 of
+doc/TASK-E8.md; step B8, C2). `got` is the type of the theorem already checked (a registration, a
+derived claim), `want` the statement rebuilt here from the query and the instances selected here.
+When both apply one head to the same number of arguments, every role whose arguments are not
+definitionally equal is named, with those of its arguments that differ in `got` beside those in `want`. The roles are
+`roles` when given (groups of argument positions), else one per argument, named by the head's
+binder. Diagnostic only: whether a statement is accepted is decided by comparing the whole
+statements, never by this. `none` when the two are not applications of one head, the same number
+of times (the roles can't then be recovered from the type). -/
+def statementDiff (got want : Expr) (roles? : Option (List (String × List Nat)) := none) :
+    MetaM (Option (List (String × MessageData × MessageData))) := do
+  let g := got.consumeMData
+  let w := want.consumeMData
+  let some h := g.getAppFn.constName? | return none
+  unless w.isAppOf h && g.getAppNumArgs == w.getAppNumArgs do return none
+  let ga := g.getAppArgs
+  let wa := w.getAppArgs
+  let roles ← match roles? with
+    | some rs => pure rs
+    | none => do
+      let mut names : Array Name := #[]
+      let mut ty := (← getConstInfo h).type
+      while ty.isForall do
+        names := names.push ty.bindingName!
+        ty := ty.bindingBody!
+      pure <| (List.range ga.size).map fun i =>
+        (s!"`{(names[i]?.getD (.mkSimple s!"arg{i}")).eraseMacroScopes}`", [i])
+  let mut out : List (String × MessageData × MessageData) := []
+  for (label, is) in roles do
+    -- Only the arguments of the role that differ are shown.
+    let ds ← is.filterM fun i => return !(← withNewMCtxDepth (isDefEq ga[i]! wa[i]!))
+    unless ds.isEmpty do
+      let (sg, sw) ← showArgs (ds.toArray.map (ga[·]!)) (ds.toArray.map (wa[·]!))
+      out := out ++ [(label, sg, sw)]
+  return some out
+
+/-- The parts of a joint source statement that differ (`statementDiff` with the roles of
+`SourceLevelA`), by name only; `none` when either is not a `SourceLevelA` application of eight
+arguments. -/
+def sourceLevelADiff (got want : Expr) : MetaM (Option (List String)) := do
+  unless got.consumeMData.isAppOfArity `Cleap.Bridge.SourceLevelA 8 &&
+      want.consumeMData.isAppOfArity `Cleap.Bridge.SourceLevelA 8 do
+    return none
+  return (← statementDiff got want sourceLevelARoles).map (·.map (·.1))
+
+/-- **The lines a refusal adds when a statement differs from the one rebuilt here** (E8.4, H6, H7):
+which parts differ, each with its arguments in the theorem's type (`got`) beside the ones rebuilt
+here (`want`). Where an encoding or an instance differs, the line says that two that agree as
+functions still differ, and that a transport theorem is the way across: nothing is transported
+automatically. Empty when the parts can't be recovered from the type. -/
+def statementDiffLines (got want : Expr) (roles? : Option (List (String × List Nat)) := none) :
+    MetaM MessageData := do
+  match ← statementDiff got want roles? with
+  | none => return m!""
+  | some [] => return m!"\ndiffers in: no single component (the statements differ as a whole)"
+  | some ds =>
+    let mut msg := m!"\ndiffers in: {", ".intercalate (ds.map (·.1))}"
+    for (label, g, w) in ds do
+      msg := msg ++ m!"\n{label}, in the theorem's type:{indentD g}\nand rebuilt here:{indentD w}"
+    let instanceLike := ds.any fun (l, _, _) =>
+      l == "the encoding" || l == "the instances" || l.startsWith "`inst"
+    if instanceLike then
+      msg := msg ++ m!"\nTwo encodings or instances that agree as functions are still different \
+        statements: a transport theorem from the checked statement to this one is the way across; \
+        nothing is transported automatically (H7 of doc/TASK-E8.md)."
+    return msg
+
+/-- The line a refusal adds when a joint source statement differs from the fixed one (C2; E8.4). -/
+def sourceDiffLine (got want : Expr) : MetaM MessageData := do
+  if got.consumeMData.isAppOfArity `Cleap.Bridge.SourceLevelA 8 &&
+      want.consumeMData.isAppOfArity `Cleap.Bridge.SourceLevelA 8 then
+    statementDiffLines got want sourceLevelARoles
+  else statementDiffLines got want
+
 /-- **Registers the laws of a supplied view** (step B4, Z6, Z7; `@[logic_view q]`): a theorem
 `ViewLaws q.ctx P view eSup (source% q) out` about `q`'s program and its reader's term, or, once
 those are registered, the converse `Lossless eSup (source% q) out` for the same specification and
@@ -1078,7 +1171,7 @@ def registerView (thm q : Name) (replaces? : Option Name := none) : MetaM Unit :
       catch e =>
       throwError "logic: the laws of a view cannot be stated for `{q}` with its own instances: {e.toMessageData}"
     unless ← isDefEq ty expected do
-      throwError "logic: `{thm}` states the laws of a view with other instances or another encoding than `{q}`'s program and its registered encoding; expected{indentExpr expected}"
+      throwError m!"logic: `{thm}` states the laws of a view with other instances or another encoding than `{q}`'s program and its registered encoding; expected{indentExpr expected}{← statementDiffLines ty expected}"
     if replaces?.isSome then checkLawsReplacement thm q view eSup out
     claimSlot q "view laws" (viewKey q) thm replaces?
     modifyEnv fun env => capabilityExt.addEntry env (viewKey q, thm)
@@ -1376,7 +1469,7 @@ def registerSpecClaim (thm q : Name) (c : Capability) (replaces? : Option Name :
       (if c == .covered then [(`sch, Lean.mkConst sched)] else []) ++
       (match scopeList? with | some L => [(`L, L)] | none => []))
   unless ← isDefEq ty expected do
-    throwError "logic: `{thm}` states `{c.name}` with other instances than `{q}`'s program uses; expected{indentExpr expected}"
+    throwError m!"logic: `{thm}` states `{c.name}` with other instances than `{q}`'s program uses; expected{indentExpr expected}{← statementDiffLines ty expected}"
   -- The specification (N4): the reader's term and the registered encoding, else supplied for an
   -- observation of several values.
   let reader ← readerTerm? q
@@ -1485,37 +1578,6 @@ def checkReadable (q : Name) : MetaM Unit := do
   checkSlots q
   checkViewDeps q
 
-/-- **Which parts of a joint source statement differ** (step B8, C2; Fable's ruling 1): the
-components of `Cleap.Bridge.SourceLevelA` in the statement `got` that are not definitionally equal
-to those of the fixed statement `want`: the context, the reading (the term and its source type),
-the encoding, the program (and its type), the instances (the answer type and the joint semantics).
-Every component that differs is named. Diagnostic only: whether a statement is accepted is decided
-by comparing the whole statements, never by this. `none` when either is not a `SourceLevelA`
-application of eight arguments. -/
-def sourceLevelADiff (got want : Expr) : MetaM (Option (List String)) := do
-  let g := got.consumeMData
-  let w := want.consumeMData
-  unless g.isAppOfArity `Cleap.Bridge.SourceLevelA 8 && w.isAppOfArity `Cleap.Bridge.SourceLevelA 8 do
-    return none
-  let ga := g.getAppArgs
-  let wa := w.getAppArgs
-  let same (is : List Nat) : MetaM Bool :=
-    is.allM fun i => withNewMCtxDepth (isDefEq ga[i]! wa[i]!)
-  let parts : List (String × List Nat) :=
-    [("the context", [4]), ("the reading", [3, 5]), ("the encoding", [6]),
-     ("the program", [0, 7]), ("the instances", [1, 2])]
-  let mut out : List String := []
-  for (label, is) in parts do
-    unless ← same is do out := out ++ [label]
-  return some out
-
-/-- The line a refusal adds when a joint source statement differs from the fixed one (C2). -/
-def sourceDiffLine (got want : Expr) : MetaM MessageData := do
-  match ← sourceLevelADiff got want with
-  | some [] => return m!"\ndiffers in: no single component (the statements differ as a whole)"
-  | some ds => return m!"\ndiffers in: {", ".intercalate ds}"
-  | none => return m!""
-
 /-- Checks that `thm` proves the capability `c` of `q`, and registers it (K2). -/
 def registerCapability (thm q : Name) (c : Capability) (replaces? : Option Name := none)
     (origin : Option Name := none) : MetaM Unit := do
@@ -1533,7 +1595,7 @@ def registerCapability (thm q : Name) (c : Capability) (replaces? : Option Name 
       throwError "logic: `{thm}` does not state the capability `sourceRaw` of `{q}`: the statement is fixed, with the term `source% {q}` and the registered encoding, over raw answers (step N2); expected{indentExpr stmt}"
     if c == .source then
       throwError m!"logic: `{thm}` does not state the capability `source` of `{q}`: the statement is fixed, with the context `{q}.ctx`, the term `source% {q}` and the registered encoding (doc/TASK-S3.md, G1; step N2); expected{indentExpr stmt}\nA theorem about another term or encoding registers as `paired`; an equivalence with `source% {q}` gives the fixed statement (`Cleap.Bridge.SourceLevel.of_obs_iff`).{← sourceDiffLine ty stmt}"
-    throwError "logic: `{thm}` does not state the capability `{c.name}` of `{q}`; expected{indentExpr stmt}"
+    throwError m!"logic: `{thm}` does not state the capability `{c.name}` of `{q}`; expected{indentExpr stmt}{← statementDiffLines ty stmt}"
   if c == .certified then
     let (hand, gen) ← claimEvidence thm q
     let mut hand := hand
@@ -1569,7 +1631,7 @@ initialize registerBuiltinAttribute {
   name := `logic_schedule
   descr := "declares the stated schedule of a logic definition, at which its coverage is stated (TASK-B3, W1)"
   applicationTime := .afterTypeChecking
-  add := fun decl stx kind => do
+  add := fun decl stx kind => Atomic.atomically do
     unless kind == .global do throwError "logic: `logic_schedule` must be global"
     let qId : Ident := ⟨stx[1]⟩
     let l ← realizeGlobalConstNoOverloadWithInfo (mkIdentFrom qId (qId.getId ++ `L))
@@ -1626,7 +1688,7 @@ initialize registerBuiltinAttribute {
   name := `logic_schedule_fact
   descr := "registers resource growth or leaf progress of a schedule, the evidence derived coverage at that schedule needs (TASK-B6, Y9)"
   applicationTime := .afterTypeChecking
-  add := fun decl _ kind => do
+  add := fun decl _ kind => Atomic.atomically do
     unless kind == .global do throwError "logic: `logic_schedule_fact` must be global"
     discard <| (registerScheduleFact decl).run' }
 
@@ -1636,7 +1698,7 @@ initialize registerBuiltinAttribute {
   name := `logic_view
   descr := "registers the laws of a supplied view of a logic definition, or their converse (TASK-B4, Z6, Z7)"
   applicationTime := .afterTypeChecking
-  add := fun decl stx kind => do
+  add := fun decl stx kind => Atomic.atomically do
     unless kind == .global do throwError "logic: `logic_view` must be global"
     let qId : Ident := ⟨stx[1]⟩
     let l ← realizeGlobalConstNoOverloadWithInfo (mkIdentFrom qId (qId.getId ++ `L))
@@ -1649,7 +1711,7 @@ initialize registerBuiltinAttribute {
   name := `logic_capability
   descr := "registers a theorem as a proof of a fixed capability of a logic definition (TASK-E1, K2)"
   applicationTime := .afterTypeChecking
-  add := fun decl stx kind => do
+  add := fun decl stx kind => Atomic.atomically do
     unless kind == .global do throwError "logic: `logic_capability` must be global"
     let qId : Ident := ⟨stx[1]⟩
     let cId : Ident := ⟨stx[2]⟩
@@ -2293,7 +2355,7 @@ initialize registerBuiltinAttribute {
   name := `logic_evidence
   descr := "states whether a hand-written piece of evidence is specific to a query (`query`) or reusable (`reusable`) (TASK-B6, Y8)"
   applicationTime := .afterTypeChecking
-  add := fun decl stx kind => do
+  add := fun decl stx kind => Atomic.atomically do
     unless kind == .global do throwError "logic: `logic_evidence` must be global"
     let forQuery ← match (⟨stx[1]⟩ : Ident).getId with
       | `query => pure true

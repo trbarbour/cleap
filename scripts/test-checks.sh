@@ -275,6 +275,13 @@ for b in bypassFixture consumeFixture transportFixture; do
     || fail "coverage did not name the bypass $b under the ordinary jobs (E7 T2): $out"
 done
 
+# 9. Step E8 (doc/TASK-E8.md H1, acceptance 1): no generator rolls back by hand. Only the shared
+#    wrapper (Cleap/Meta/Atomic.lean) sets the environment back; a generator that catches a kernel
+#    error and carries on would keep Lean's recovery axiom. Code lines only (comments ignored).
+hand=$(grep -nE '\bsetEnv\b' Cleap/Meta/*.lean Cleap/Bridge/GraphGen.lean \
+  | grep -v '^Cleap/Meta/Atomic.lean:' | grep -vE '^[^:]+:[0-9]+:\s*--' || true)
+[ -z "$hand" ] || fail "a generator restores the environment by hand, outside Cleap/Meta/Atomic.lean (E8 H1): $hand"
+
 echo "test-checks: all checks reject their fixtures"
 ./scripts/check-source-deps.sh --self-test  # D1, D2 of doc/TASK-S1.md (CS1)
 ./scripts/check-owner-imports.sh --self-test  # O8 of doc/TASK-B7.md (CO1)

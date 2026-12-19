@@ -22,6 +22,13 @@ the owner scan (`Cleap.Meta.ownerScan`, step E5.2) finds and doesn't flag, globa
   has no way to state that two of them exclude each other, so a context can supply both;
 * **C8** a declared specialisation that is stale: one of its instances is not the owner's, they are
   of different classes or not of the row, or their heads don't overlap.
+* **C9** a declared specialisation without its evidence (step E8.5, doc/TASK-E8.md H8): two distinct
+  providers, a reason, a minimal client that selects the intended provider, a test under the combined
+  imports that selects it too, and, where the providers' executable operations differ at the special
+  head, the explicit choice or the preservation theorem (`Specialisation.agreement`). The pure part
+  (`contractViolations`) checks that each is given; `specialisationEvidence` checks each against the
+  environment: which instance each client's value is (elaboration chose it in the client's module),
+  the client's imports, and the data fields of the two instances at the special head.
 
 Both owner checks stay (Q7): the owner scan says who supplied an instance, Y7's check (step B7) which
 instance a claim selected, and this check whether what the owner supplies is what it promises.
@@ -79,6 +86,16 @@ def contractViolations (c : LiftContract) (insts : List InstFact) (isField : Nam
           out := out.push s!"C8 {c.lift}, row `{r.capability}`: the specialisation `{sp.special}` of `{sp.general}` is stale: their heads don't overlap or their classes differ"
       | _, _ =>
         out := out.push s!"C8 {c.lift}, row `{r.capability}`: the specialisation `{sp.special}` of `{sp.general}` names an instance that is not the owner's in this row"
+      -- C9 (E8.5, H8): the evidence an exception must carry, present.
+      let pre := s!"C9 {c.lift}, row `{r.capability}`: the specialisation `{sp.special}` of `{sp.general}`"
+      if sp.general == sp.special then
+        out := out.push s!"{pre} names one instance twice: an exception needs two distinct providers"
+      if sp.reason.trim.isEmpty then
+        out := out.push s!"{pre} gives no reason"
+      if sp.client.isNone then
+        out := out.push s!"{pre} has no minimal client (a definition, in a module importing only the providers, whose value instance resolution chose)"
+      if sp.combined.isNone then
+        out := out.push s!"{pre} has no test under the combined imports"
   for i in insts do
     match rowOf i.cls with
     | none => out := out.push s!"C2 {c.lift}: the instance `{i.inst}` of `{i.cls}` has no row"
@@ -112,14 +129,34 @@ private def twoProv (sp : List Specialisation) : LiftContract :=
 private def ov (i j : Name) : Bool := (i == `a && j == `b) || (i == `b && j == `a)
 #guard contractViolations (twoProv []) [⟨`a, `C, []⟩, ⟨`b, `C, []⟩] (fun _ _ => true) (fun _ => true) ov =
   ["C7 T.L, row `terms`: `a` and `b` both provide `C` for overlapping heads; remove one, or declare it a specialisation of the other, with its reason"]
-#guard contractViolations (twoProv [⟨`a, `b, "b is faster on T"⟩]) [⟨`a, `C, []⟩, ⟨`b, `C, []⟩]
+#guard contractViolations (twoProv [{
+      general := `a, special := `b, reason := "b is faster on T",
+      client := some `cl, combined := some `co }]) [⟨`a, `C, []⟩, ⟨`b, `C, []⟩]
     (fun _ _ => true) (fun _ => true) ov = []
 #guard contractViolations (twoProv []) [⟨`a, `C, []⟩, ⟨`c, `C, []⟩] (fun _ _ => true) (fun _ => true) ov = []
-#guard contractViolations (twoProv [⟨`a, `z, "gone"⟩]) [⟨`a, `C, []⟩] (fun _ _ => true) (fun _ => true) ov =
+#guard contractViolations (twoProv [{
+      general := `a, special := `z, reason := "gone",
+      client := some `cl, combined := some `co }]) [⟨`a, `C, []⟩] (fun _ _ => true) (fun _ => true) ov =
   ["C8 T.L, row `terms`: the specialisation `z` of `a` names an instance that is not the owner's in this row"]
-#guard contractViolations (twoProv [⟨`a, `c, "no overlap"⟩]) [⟨`a, `C, []⟩, ⟨`c, `C, []⟩]
+#guard contractViolations (twoProv [{
+      general := `a, special := `c, reason := "no overlap",
+      client := some `cl, combined := some `co }]) [⟨`a, `C, []⟩, ⟨`c, `C, []⟩]
     (fun _ _ => true) (fun _ => true) ov =
   ["C8 T.L, row `terms`: the specialisation `c` of `a` is stale: their heads don't overlap or their classes differ"]
+-- C9's pure part (T5 of doc/TASK-E8.md): an exception with no minimal client, no combined test, no
+-- reason, or one instance twice, fails, each named.
+#guard contractViolations (twoProv [{ general := `a, special := `b, reason := "b is faster on T" }])
+    [⟨`a, `C, []⟩, ⟨`b, `C, []⟩] (fun _ _ => true) (fun _ => true) ov =
+  ["C9 T.L, row `terms`: the specialisation `b` of `a` has no minimal client (a definition, in a module importing only the providers, whose value instance resolution chose)",
+   "C9 T.L, row `terms`: the specialisation `b` of `a` has no test under the combined imports"]
+#guard contractViolations (twoProv [{
+      general := `a, special := `a, reason := " ",
+      client := some `cl, combined := some `co }]) [⟨`a, `C, []⟩, ⟨`b, `C, []⟩]
+    (fun _ _ => true) (fun _ => true) ov =
+  ["C7 T.L, row `terms`: `a` and `b` both provide `C` for overlapping heads; remove one, or declare it a specialisation of the other, with its reason",
+   "C8 T.L, row `terms`: the specialisation `a` of `a` is stale: their heads don't overlap or their classes differ",
+   "C9 T.L, row `terms`: the specialisation `a` of `a` names one instance twice: an exception needs two distinct providers",
+   "C9 T.L, row `terms`: the specialisation `a` of `a` gives no reason"]
 private def twoRows : LiftContract :=
   { lift := `T.L, owner := `M,
     rows := [{ capability := "x", classes := [`C] }, { capability := "y", classes := [`C] }] }
@@ -160,6 +197,109 @@ def overlapOf (insts : List InstFact) : MetaM (Name → Name → Bool) := do
       if i.cls == j.cls && (← headsOverlap i.inst j.inst) then pairs := pairs.push (i.inst, j.inst)
   return fun a b => pairs.contains (a, b) || pairs.contains (b, a)
 
+/-! ### C9 against the environment (step E8.5, H8) -/
+
+/-- **The instance a client selects**: the head of its value, through `inferInstance`,
+`inferInstanceAs` and `id` (the instance is their last argument). -/
+partial def selectedInstance (e : Expr) : Option Name :=
+  let e := e.headBeta
+  match e.getAppFn.constName? with
+  | some n =>
+    if n == ``inferInstance || n == ``inferInstanceAs || n == ``id then
+      if e.getAppNumArgs == 0 then none else selectedInstance e.appArg!
+    else some n
+  | none => none
+
+/-- The modules `m` imports, directly. -/
+def directImports (env : Environment) (m : Name) : Array Name :=
+  match env.getModuleIdx? m with
+  | some i => (env.header.moduleData[i.toNat]?.map (·.imports.map (·.module))).getD #[]
+  | none => if env.mainModule == m then env.header.imports.map (·.module) else #[]
+
+/-- The modules `m` imports, transitively. -/
+partial def importClosure (env : Environment) (m : Name) : NameSet :=
+  go (directImports env m).toList {}
+where
+  go : List Name → NameSet → NameSet
+    | [], s => s
+    | n :: rest, s => if s.contains n then go rest s else go ((directImports env n).toList ++ rest) (s.insert n)
+
+/-- Whether a module is the project's (not Lean's own). -/
+def projectModule (m : Name) : Bool :=
+  [`Cleap, `KicsLean, `Audit, `AuditFixtures, `Experiments].any (·.isPrefixOf m)
+
+/-- The module that declares `n`, if imported (or this module). -/
+def declModule (env : Environment) (n : Name) : Name :=
+  match env.getModuleIdxFor? n with
+  | some i => env.header.moduleNames[i.toNat]!
+  | none => env.mainModule
+
+/-- **The data fields where two instances differ at the special head**: `general` applied where its
+head meets `special`'s (its instance arguments resolved there), then each field that is not a proof
+compared by definitional equality. `none` when `general` doesn't apply there. -/
+def differingFields (cls general special : Name) : MetaM (Option (List Name)) :=
+  withoutModifyingState <| withNewMCtxDepth do
+    let sC ← mkConstWithFreshMVarLevels special
+    forallTelescopeReducing (← inferType sC) fun xs sHead => do
+      let sInst := mkAppN sC xs
+      let gC ← mkConstWithFreshMVarLevels general
+      let (ms, bis, gHead) ← forallMetaTelescopeReducing (← inferType gC)
+      unless ← isDefEq gHead sHead do return none
+      for (m, bi) in ms.zip bis do
+        if bi.isInstImplicit && !(← m.mvarId!.isAssigned) then
+          match ← synthInstance? (← inferType m) with
+          | some i => m.mvarId!.assign i
+          | none => return none
+      let gInst ← instantiateMVars (mkAppN gC ms)
+      let mut out : List Name := []
+      for f in getStructureFieldsFlattened (← getEnv) cls (includeSubobjectFields := false) do
+        let pg ← mkProjection gInst f
+        let ps ← mkProjection sInst f
+        if ← isProp (← inferType pg) then continue
+        unless ← isDefEq pg ps do out := out ++ [f]
+      return some out
+
+/-- **C9 against the environment**: each client exists and selects the intended provider; the
+minimal client's module imports nothing of the project but the providers' modules; the combined test's
+module imports the client's; where the providers' data fields differ at the special head, the
+agreement is named and declared. `cls` is the specialisation's class. -/
+def specialisationEvidence (lift : Name) (capability : String) (cls : Name) (sp : Specialisation) :
+    MetaM (List String) := do
+  let env ← getEnv
+  let pre := s!"C9 {lift}, row `{capability}`: the specialisation `{sp.special}` of `{sp.general}`"
+  let mut out : Array String := #[]
+  let providers := [declModule env sp.general, declModule env sp.special]
+  for (role, n?) in [("minimal client", sp.client), ("test under the combined imports", sp.combined)] do
+    let some n := n? | continue
+    let some ci := env.find? n
+      | out := out.push s!"{pre}: its {role} `{n}` is not declared"; continue
+    match ci.value?.bind selectedInstance with
+    | some i =>
+      unless i == sp.special do
+        out := out.push s!"{pre}: its {role} `{n}` selects `{i}`, not the intended provider `{sp.special}`"
+    | none => out := out.push s!"{pre}: its {role} `{n}` is not an instance chosen by resolution"
+  if let some cl := sp.client then
+    if env.contains cl then
+      let m := declModule env cl
+      let extra := (directImports env m).toList.filter fun i => projectModule i && !providers.contains i
+      unless extra.isEmpty do
+        out := out.push s!"{pre}: its minimal client's module `{m}` imports more of the project than the providers' modules: {extra}"
+      if let some co := sp.combined then
+        if env.contains co then
+          let mc := declModule env co
+          unless mc == m || (importClosure env mc).contains m do
+            out := out.push s!"{pre}: its test under the combined imports, in `{mc}`, doesn't import the minimal client's module `{m}`"
+  match ← differingFields cls sp.general sp.special with
+  | some [] => pure ()
+  | r =>
+    let what := match r with
+      | some fs => s!"the data fields {fs} differ at the special head"
+      | none => "the general instance doesn't apply at the special head, so its operations can't be compared"
+    match sp.agreement with
+    | none => out := out.push s!"{pre}: {what}; name the explicit choice at the use or the preservation theorem (`agreement`)"
+    | some a => unless env.contains a do out := out.push s!"{pre}: its agreement `{a}` is not declared"
+  return out.toList
+
 /-- The classes of the instance arguments of a declaration's type. -/
 def instHyps (n : Name) : MetaM (List Name) := do
   let ci ← getConstInfo n
@@ -190,7 +330,12 @@ a copy of the owner without them, T5). -/
 def violationsOf (c : LiftContract) (drop : List Name := []) : MetaM (List String × List InstFact) := do
   let env ← getEnv
   let insts := (← ownerInstances c.lift).filter (!drop.contains ·.inst)
-  return (contractViolations c insts (isFieldIn env) env.contains (← overlapOf insts), insts)
+  let mut evidence : List String := []
+  for r in c.rows do
+    for sp in r.specialisations do
+      if let some i := insts.find? (·.inst == sp.special) then
+        evidence := evidence ++ (← specialisationEvidence c.lift r.capability i.cls sp)
+  return (contractViolations c insts (isFieldIn env) env.contains (← overlapOf insts) ++ evidence, insts)
 
 /-- The report of a passing contract: one line per row with its instances. -/
 def report (c : LiftContract) (insts : List InstFact) : String := Id.run do

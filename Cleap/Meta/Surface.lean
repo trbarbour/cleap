@@ -241,7 +241,7 @@ initialize registerBuiltinAttribute {
   applicationTime := .afterCompilation
   add := fun decl _ kind => do
     unless kind == .global do throwError "logic: `logic_narrowing` must be global"
-    deriveNarrowing decl }
+    Atomic.atomically (deriveNarrowing decl) }
 
 initialize registerBuiltinAttribute {
   name := `logic_rigid
@@ -251,7 +251,7 @@ initialize registerBuiltinAttribute {
     unless kind == .global do throwError "logic: `logic_rigid` must be global"
     if (← getEnv).find? decl matches some (.inductInfo _) then
       throwError "logic: `logic_rigid` applies to functions, not types"
-    declareTier decl .rigid }
+    Atomic.atomically (declareTier decl .rigid) }
 
 syntax (name := logicTierCmd) "#logic_tier " ident : command
 
@@ -353,9 +353,9 @@ def renameConsts (ren : NameMap Name) (e : Expr) : Expr :=
 
 /-- Elaborates a logic group (see the module doc). `cmd` is the declaration or `mutual` block
 to elaborate in step 1. -/
-def elabLogicGroup (cmd : Syntax) (members : Array LogicMember) : CommandElabM Unit := do
+def elabLogicGroupCore (cmd : Syntax) (members : Array LogicMember) : CommandElabM Unit := do
   let env0 ← getEnv
-  let hadErrors ← MonadLog.hasErrors
+  let errors0 := Atomic.errorCount (← get).messages
   let pubs : NameSet := members.foldl (fun s m => s.insert m.pub) {}
   -- Step 1: elaborate at the public names, with stubs for every other logic definition.
   let wrapped ← `(command| open Logic.Surface in $(⟨cmd⟩):command)
@@ -363,7 +363,7 @@ def elabLogicGroup (cmd : Syntax) (members : Array LogicMember) : CommandElabM U
   let result? ← withStubs pubs cmd do
     let stubs := (← getEnv)
     withScope (fun sc => { sc with openDecls := surface ++ sc.openDecls }) (elabCommand wrapped)
-    if !hadErrors && (← MonadLog.hasErrors) then return none
+    if Atomic.errorCount (← get).messages > errors0 then return none
     let env1 ← getEnv
     let mut infos : Array (LogicMember × ConstantInfo × Expr) := #[]
     for m in members do
@@ -387,7 +387,7 @@ def elabLogicGroup (cmd : Syntax) (members : Array LogicMember) : CommandElabM U
       let some ci := env1.find? n | throwError "logic: `{n}` vanished"
       return (n, ci, Match.Extension.getMatcherInfo? env1 n, getReducibilityStatusCore env1 n)
     return some (infos, auxInfos, stubNames)
-  let some (infos, auxInfos, stubNames) := result? | setEnv env0; return
+  let some (infos, auxInfos, stubNames) := result? | return
   -- Step 2: rename, re-add the auxiliary declarations, declare the skeletons. Only the public
   -- names that were stubbed are renamed: a plain declaration that now owns a logic definition's
   -- public name keeps its meaning.
@@ -401,7 +401,7 @@ def elabLogicGroup (cmd : Syntax) (members : Array LogicMember) : CommandElabM U
       | some m => n.replacePrefix m.pub m.skel
       | none => skelRoot ++ n
     ren := ren.insert n n'
-  try
+  do
     for (n, ci, mi?, red) in auxInfos do
       let some n' := ren.find? n | unreachable!
       if mi?.isNone && (Structural.eqnInfoExt.find? (← getEnv) n).isSome then
@@ -424,10 +424,7 @@ def elabLogicGroup (cmd : Syntax) (members : Array LogicMember) : CommandElabM U
          termination := .none } : PreDefinition)
     liftTermElabM do
       addPreDefinitions (← getLCtx, ← getLocalInstances) preDefs
-  catch e =>
-    setEnv env0
-    throw e
-  if !hadErrors && (← MonadLog.hasErrors) then setEnv env0; return
+  if Atomic.errorCount (← get).messages > errors0 then return
   -- Step 3: record, declare tier 1, lift, apply the other attributes to the lifted declaration.
   for m in members do
     modifyEnv fun env => skeletonExt.addEntry env (m.pub, m.skel)
@@ -461,10 +458,7 @@ def elabLogicGroup (cmd : Syntax) (members : Array LogicMember) : CommandElabM U
           unless started.contains c.skel do stack := stack.push (c, false)
   unless order.size == skels.size do throwError "logic: internal error ordering the mutual block"
   for m in order do
-    let ok ← try liftGroup m.skel catch e => setEnv env0; throw e
-    unless ok do
-      setEnv env0
-      return
+    unless ← liftGroup m.skel do return
   for m in members do
     let lifted := m.pub ++ `L
     if let some doc := m.doc? then
@@ -473,6 +467,11 @@ def elabLogicGroup (cmd : Syntax) (members : Array LogicMember) : CommandElabM U
       liftTermElabM do
         let attrs ← elabAttrs m.attrs
         Term.applyAttributes lifted attrs
+
+/-- `elabLogicGroupCore`, all or none (doc/TASK-E8.md H1): any failure, an exception or a logged
+error, leaves the environment as it was; the messages stay. -/
+def elabLogicGroup (cmd : Syntax) (members : Array LogicMember) : CommandElabM Unit :=
+  Atomic.atomically (elabLogicGroupCore cmd members)
 
 /-- `@[logic] def f … := body`: intercepted before Lean's declaration elaborator, so no plain
 `f` is declared (D6). Declarations without `@[logic]` fall through unchanged. -/

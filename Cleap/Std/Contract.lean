@@ -24,17 +24,31 @@ scope). The demand bound is one row: step P12 folded `DemandBound.Scoped` into `
 
 namespace Cleap.Std.Contract
 
-/-- **An intentional specialisation** (step E7.3, doc/TASK-E7.md M3): two instances of one class in a
-row whose heads overlap, declared on purpose, with the reason. Undeclared, two providers for an
-overlapping head fail the contract check (C7): which one a client gets would depend on priority and
-order of declaration. -/
+/-- **An intentional specialisation** (step E7.3, doc/TASK-E7.md M3; step E8.5, doc/TASK-E8.md H8):
+two instances of one class in a row whose heads overlap, declared on purpose. Undeclared, two
+providers for an overlapping head fail the contract check (C7): which one a client gets would depend
+on priority and order of declaration. Declared, the exception must carry its evidence, or it fails
+(C9): the declaration alone documents an overlap but shows neither the direction of the
+specialisation, nor which instance a client actually gets, nor that the two agree. -/
 structure Specialisation where
   /-- The more general instance. -/
   general : Lean.Name
-  /-- The instance that specialises it. -/
+  /-- The instance that specialises it, the intended provider at its own head. -/
   special : Lean.Name
   /-- Why both are kept. -/
   reason : String
+  /-- **The minimal client**: a definition, in a module that imports the providers' modules and
+  nothing else of the project, whose value is the class at the special instance's head as instance
+  resolution gives it there (`inferInstance`). Elaboration of that module chose the provider; the
+  check reads the choice off the value: it must be `special`. -/
+  client : Option Lean.Name := none
+  /-- **The test under the combined imports**: the same kind of definition, in a module that imports
+  the client's module and the providers' modules together with the rest; again `special`. -/
+  combined : Option Lean.Name := none
+  /-- **Agreement**: where the two providers' executable operations (data fields) differ at the
+  special head, the explicit choice at the use, or a theorem that the special instance preserves
+  the general one's results. Not needed where every data field agrees definitionally. -/
+  agreement : Option Lean.Name := none
   deriving Repr, Inhabited
 
 /-- One capability of an owned lift. -/

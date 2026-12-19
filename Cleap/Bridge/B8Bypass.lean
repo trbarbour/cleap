@@ -56,6 +56,22 @@ It states
             ((Source.Tm.var Source.Var.here).fst.pair (Source.Tm.var Source.Var.here).snd)))))
     Faithful.enc P11Alias.m6.L
 differs in: the reading, the program
+the reading, in the theorem's type:
+  Source.Tm.free.let_
+    ((Source.Tm.var Source.Var.here).let_
+      (((Source.Tm.var Source.Var.here).fst.let_
+            (Source.Tm.atom Source.Rel.le [(Int.negSucc 0, Source.Var.here)] (Int.ofNat 1))).guard
+        (((Source.Tm.var Source.Var.here).fst.eq (Source.Tm.var Source.Var.here).snd).guard
+          ((Source.Tm.var Source.Var.here).fst.pair (Source.Tm.var Source.Var.here).snd))))
+and rebuilt here:
+  Source.Tm.free.let_
+    (((Source.Tm.var Source.Var.here).fst.let_
+          (Source.Tm.atom Source.Rel.le [(Int.negSucc 0, Source.Var.here)] (Int.ofNat 1))).guard
+      (Source.Tm.var Source.Var.here))
+the program, in the theorem's type:
+  P11Alias.m6.L
+and rebuilt here:
+  qa.L
 Nothing is added (C2 of doc/TASK-B8.md).
 ---
 info: declarations added: 0
@@ -82,6 +98,11 @@ It states
         (Source.Tm.var Source.Var.here)))
     Faithful.enc qa.L
 differs in: the instances
+the instances, in the theorem's type:
+  B8Refusals.jointW
+and rebuilt here:
+  Std.ProdBranch.instJointSem
+Two encodings or instances that agree as functions are still different statements: a transport theorem from the checked statement to this one is the way across; nothing is transported automatically (H7 of doc/TASK-E8.md).
 Nothing is added (C2 of doc/TASK-B8.md).
 ---
 info: declarations added: 0
@@ -108,6 +129,10 @@ It states
         (Source.Tm.var Source.Var.here)))
     Faithful.enc qa.L
 differs in: the context
+the context, in the theorem's type:
+  B8Refusals.ctxW
+and rebuilt here:
+  qa.ctx
 Nothing is added (C2 of doc/TASK-B8.md).
 ---
 info: declarations added: 0
@@ -127,6 +152,13 @@ error: #logic_derive_claims: the registered joint source theorem `Cleap.Bridge.B
 It states
   SourceLevelA qa.ctx B8Refusals.readW Faithful.enc qa.L
 differs in: the reading
+the reading, in the theorem's type:
+  B8Refusals.readW
+and rebuilt here:
+  Source.Tm.free.let_
+    (((Source.Tm.var Source.Var.here).fst.let_
+          (Source.Tm.atom Source.Rel.le [(Int.negSucc 0, Source.Var.here)] (Int.ofNat 1))).guard
+      (Source.Tm.var Source.Var.here))
 Nothing is added (C2 of doc/TASK-B8.md).
 ---
 info: declarations added: 0
@@ -151,6 +183,11 @@ It states
         (Source.Tm.var Source.Var.here)))
     B8Refusals.encW qa.L
 differs in: the encoding
+the encoding, in the theorem's type:
+  B8Refusals.encW
+and rebuilt here:
+  Faithful.enc
+Two encodings or instances that agree as functions are still different statements: a transport theorem from the checked statement to this one is the way across; nothing is transported automatically (H7 of doc/TASK-E8.md).
 Nothing is added (C2 of doc/TASK-B8.md).
 ---
 info: declarations added: 0

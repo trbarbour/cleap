@@ -19,6 +19,7 @@ import Cleap.Bridge.StableIdentity
 import Cleap.Std.Contract
 import Cleap.Bridge.GraphGen
 import Cleap.Bridge.NEG3Complement
+import Cleap.Bridge.E8Rollback
 
 open Cleap.Tests (N)
 open Cleap.Tests.N
@@ -31,6 +32,13 @@ namespace Cleap.Bridge.E5Registration
 /-! ## The lifter, the connection, and the per-type generators -/
 
 inductive Col where | r | g
+
+/--
+info: rollback: deriving `Cleap.Lifted`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 329 declarations
+-/
+#guard_msgs in
+#e8_rollback deriving Cleap.Lifted in
+deriving instance Cleap.Lifted for Col
 
 /--
 info: registration: deriving handler `Cleap.Lifted`: recorded 107, types 6, source 0, auxiliaries 216, known 0, remainder 0
@@ -664,6 +672,13 @@ info: registration: command `Cleap.Meta.«_aux_Cleap_Meta_Admissible___elabRules
 #logic_witness Col
 
 /--
+info: rollback: command `Cleap.Meta.elabLogicDef`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 29 declarations
+-/
+#guard_msgs in
+#e8_rollback command Cleap.Meta.elabLogicDef in
+@[logic] def e5q : N := let x : N := free; N.succ x
+
+/--
 info: registration: command `Cleap.Meta.elabLogicDef`: recorded 15, types 0, source 1, auxiliaries 13, known 0, remainder 0
   recorded Cleap.Bridge.E5Registration.e5q.L (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.E5Registration.e5q.R (Cleap.Meta.generatedProofExt)
@@ -780,6 +795,16 @@ info: registration: the skeleton `LogicSkel.Cleap.Bridge.E5Registration.e5a` equ
 -/
 #guard_msgs in
 #registration_same_source LogicSkel.Cleap.Bridge.E5Registration.e5a e5aPlain
+
+/--
+info: rollback: command `Cleap.Meta.elabLogicMutual`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 79 declarations
+-/
+#guard_msgs in
+#e8_rollback command Cleap.Meta.elabLogicMutual in
+mutual
+@[logic] def e5even : N → Bool | .zero => true | .succ m => e5odd m
+@[logic] def e5odd : N → Bool | .zero => false | .succ m => e5even m
+end
 
 /--
 info: registration: command `Cleap.Meta.elabLogicMutual`: recorded 44, types 0, source 2, auxiliaries 33, known 0, remainder 0
@@ -900,6 +925,13 @@ def e5pred : N → N
   | .succ m => m
 
 /--
+info: rollback: attribute `logic_narrowing`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 43 declarations
+-/
+#guard_msgs in
+#e8_rollback attribute logic_narrowing in
+attribute [logic_narrowing] e5pred
+
+/--
 info: registration: attribute `logic_narrowing`: recorded 28, types 0, source 0, auxiliaries 15, known 0, remainder 0
   recorded Cleap.Bridge.E5Registration.e5pred.G (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.E5Registration.e5pred.G_aw_all (Cleap.Meta.generatedProofExt)
@@ -1017,6 +1049,13 @@ info: registration: command `Cleap.Meta.PairGen.elabLogicPairingQ`: recorded 0, 
 #logic_pairing? e5q
 
 /--
+info: rollback: command `Cleap.Meta.PairGen.elabLogicPairing`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 4 declarations
+-/
+#guard_msgs in
+#e8_rollback command Cleap.Meta.PairGen.elabLogicPairing in
+#logic_pairing e5q
+
+/--
 info: Cleap.Bridge.E5Registration.e5q.cmpF: 7 rule applications: Cleap.Bridge.PairGenRules.CmpF.letC ×1, Cleap.Bridge.PairCompleteF.Cmp.toF ×2, Cleap.Bridge.PairComplete.Cmp.free ×1, Cleap.Bridge.PairComplete.Supp.hole ×1, Cleap.Bridge.PairRecGen.CmpF.succ ×1, Cleap.Bridge.PairComplete.Cmp.var ×1
 Cleap.Bridge.E5Registration.e5q.snd: 4 rule applications: Cleap.Bridge.PairSound.Snd.let_ ×1, Cleap.Bridge.PairSound.Snd.free ×1, Cleap.Bridge.PairSound.Snd.succ ×1, Cleap.Bridge.PairSound.Snd.var ×1
 reference forms: []
@@ -1032,6 +1071,29 @@ info: registration: command `Cleap.Meta.PairGen.elabLogicPairing`: recorded 4, t
 #logic_pairing e5q
 
 @[logic] def e5s : N := let x : N := free; N.succ (N.succ x)
+
+-- Step E8 (T1): `#logic_target` and `#logic_pairing_cmpF` on a query with no target yet; the retry
+-- is a dry run, so `#logic_pairing_snd e5s` below still emits the target.
+/--
+info: rollback: command `Cleap.Meta.PairGen.«_aux_Cleap_Meta_PairTarget___elabRules_Cleap_Meta_PairGen_command#logic_target__1»`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 2 declarations
+-/
+#guard_msgs in
+#e8_rollback command Cleap.Meta.PairGen.«_aux_Cleap_Meta_PairTarget___elabRules_Cleap_Meta_PairGen_command#logic_target__1» in
+#logic_target e5s
+
+/--
+info: rollback: command `Cleap.Meta.PairGen.elabLogicPairingCmpF`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 3 declarations
+-/
+#guard_msgs in
+#e8_rollback command Cleap.Meta.PairGen.elabLogicPairingCmpF in
+#logic_pairing_cmpF e5s
+
+/--
+info: rollback: command `Cleap.Meta.PairGen.elabLogicPairingSnd`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 3 declarations
+-/
+#guard_msgs in
+#e8_rollback command Cleap.Meta.PairGen.elabLogicPairingSnd in
+#logic_pairing_snd e5s
 
 /--
 info: Cleap.Bridge.E5Registration.e5s.snd: 5 rule applications: Cleap.Bridge.PairSound.Snd.let_ ×1, Cleap.Bridge.PairSound.Snd.free ×1, Cleap.Bridge.PairSound.Snd.succ ×2, Cleap.Bridge.PairSound.Snd.var ×1
@@ -1086,6 +1148,13 @@ info: registration: command `Cleap.Meta.PairGen.«_aux_Cleap_Meta_PairTarget___e
 #logic_rec_supply e5addTwo
 
 /--
+info: rollback: command `Cleap.Meta.PairGen.elabLogicDeriveClaims`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 5 declarations
+-/
+#guard_msgs in
+#e8_rollback command Cleap.Meta.PairGen.elabLogicDeriveClaims in
+#logic_derive_claims e5q
+
+/--
 info: #logic_derive_claims Cleap.Bridge.E5Registration.e5q at Cleap.Bridge.defaultSchedule:
   Cleap.Bridge.E5Registration.e5q.certified: added, registered as `certified`
   Cleap.Bridge.E5Registration.e5q.sound: added, registered as `sound`
@@ -1106,6 +1175,13 @@ info: registration: command `Cleap.Meta.PairGen.elabLogicDeriveClaims`: recorded
 /-- The query of the graph requests' fixtures (step G2): no closed pairing, so the closed halves
 are derived from the open ones and recorded by the graph requests. -/
 @[logic] def e5g : N := let x : N := free; N.succ x
+
+/--
+info: rollback: command `Cleap.Bridge.GraphGen.elabLogicGraph`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 7 declarations
+-/
+#guard_msgs in
+#e8_rollback command Cleap.Bridge.GraphGen.elabLogicGraph in
+#logic_graph e5g public x
 
 /--
 info: #logic_graph Cleap.Bridge.E5Registration.e5g public x: leading unknown 0, public root [0]
@@ -1129,6 +1205,13 @@ info: registration: command `Cleap.Bridge.GraphGen.elabLogicGraph`: recorded 7, 
 #logic_graph e5g public x
 
 /--
+info: rollback: command `Cleap.Bridge.GraphGen.elabLogicGraphSound`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 4 declarations
+-/
+#guard_msgs in
+#e8_rollback command Cleap.Bridge.GraphGen.elabLogicGraphSound in
+#logic_graph_sound e5g
+
+/--
 info: #logic_graph_sound Cleap.Bridge.E5Registration.e5g: public root [0]
 Cleap.Bridge.E5Registration.e5g.sndAt: 2 rule applications: Cleap.Bridge.PairSound.Snd.succ ×1, Cleap.Bridge.PairSound.Snd.var ×1
 Cleap.Bridge.E5Registration.e5g.snd: derived from Cleap.Bridge.E5Registration.e5g.sndAt by the `let` rule (snd_of_open)
@@ -1146,6 +1229,13 @@ info: registration: command `Cleap.Bridge.GraphGen.elabLogicGraphSound`: recorde
 #guard_msgs in
 #registration_check command Cleap.Bridge.GraphGen.elabLogicGraphSound in
 #logic_graph_sound e5g
+
+/--
+info: rollback: command `Cleap.Bridge.GraphGen.elabLogicGraphCovers`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 4 declarations
+-/
+#guard_msgs in
+#e8_rollback command Cleap.Bridge.GraphGen.elabLogicGraphCovers in
+#logic_graph_covers e5g
 
 /--
 info: #logic_graph_covers Cleap.Bridge.E5Registration.e5g at Cleap.Bridge.defaultSchedule: public root [0]

@@ -75,6 +75,10 @@ error: logic: `Cleap.Bridge.B8Refusals.src_ctx` does not state the capability `s
     Faithful.enc qa.L
 A theorem about another term or encoding registers as `paired`; an equivalence with `source% Cleap.Bridge.P11Query.qa` gives the fixed statement (`Cleap.Bridge.SourceLevel.of_obs_iff`).
 differs in: the context
+the context, in the theorem's type:
+  ctxW
+and rebuilt here:
+  qa.ctx
 -/
 #guard_msgs in attribute [logic_capability qa source] src_ctx
 
@@ -88,6 +92,12 @@ error: logic: `Cleap.Bridge.B8Refusals.src_read` does not state the capability `
     Faithful.enc qa.L
 A theorem about another term or encoding registers as `paired`; an equivalence with `source% Cleap.Bridge.P11Query.qa` gives the fixed statement (`Cleap.Bridge.SourceLevel.of_obs_iff`).
 differs in: the reading
+the reading, in the theorem's type:
+  readW
+and rebuilt here:
+  Tm.free.let_
+    (((Tm.var Source.Var.here).fst.let_ (Tm.atom Source.Rel.le [(Int.negSucc 0, Source.Var.here)] (Int.ofNat 1))).guard
+      (Tm.var Source.Var.here))
 -/
 #guard_msgs in attribute [logic_capability qa source] src_read
 
@@ -101,6 +111,11 @@ error: logic: `Cleap.Bridge.B8Refusals.src_enc` does not state the capability `s
     Faithful.enc qa.L
 A theorem about another term or encoding registers as `paired`; an equivalence with `source% Cleap.Bridge.P11Query.qa` gives the fixed statement (`Cleap.Bridge.SourceLevel.of_obs_iff`).
 differs in: the encoding
+the encoding, in the theorem's type:
+  encW
+and rebuilt here:
+  Faithful.enc
+Two encodings or instances that agree as functions are still different statements: a transport theorem from the checked statement to this one is the way across; nothing is transported automatically (H7 of doc/TASK-E8.md).
 -/
 #guard_msgs in attribute [logic_capability qa source] src_enc
 
@@ -114,6 +129,21 @@ error: logic: `Cleap.Bridge.P11Alias.m6_sourceA` does not state the capability `
     Faithful.enc qa.L
 A theorem about another term or encoding registers as `paired`; an equivalence with `source% Cleap.Bridge.P11Query.qa` gives the fixed statement (`Cleap.Bridge.SourceLevel.of_obs_iff`).
 differs in: the reading, the program
+the reading, in the theorem's type:
+  Tm.free.let_
+    ((Tm.var Source.Var.here).let_
+      (((Tm.var Source.Var.here).fst.let_
+            (Tm.atom Source.Rel.le [(Int.negSucc 0, Source.Var.here)] (Int.ofNat 1))).guard
+        (((Tm.var Source.Var.here).fst.eq (Tm.var Source.Var.here).snd).guard
+          ((Tm.var Source.Var.here).fst.pair (Tm.var Source.Var.here).snd))))
+and rebuilt here:
+  Tm.free.let_
+    (((Tm.var Source.Var.here).fst.let_ (Tm.atom Source.Rel.le [(Int.negSucc 0, Source.Var.here)] (Int.ofNat 1))).guard
+      (Tm.var Source.Var.here))
+the program, in the theorem's type:
+  P11Alias.m6.L
+and rebuilt here:
+  qa.L
 -/
 #guard_msgs in attribute [logic_capability qa source] Cleap.Bridge.P11Alias.m6_sourceA
 
@@ -127,6 +157,11 @@ error: logic: `Cleap.Bridge.B8Refusals.src_inst` does not state the capability `
     Faithful.enc qa.L
 A theorem about another term or encoding registers as `paired`; an equivalence with `source% Cleap.Bridge.P11Query.qa` gives the fixed statement (`Cleap.Bridge.SourceLevel.of_obs_iff`).
 differs in: the instances
+the instances, in the theorem's type:
+  jointW
+and rebuilt here:
+  Std.ProdBranch.instJointSem
+Two encodings or instances that agree as functions are still different statements: a transport theorem from the checked statement to this one is the way across; nothing is transported automatically (H7 of doc/TASK-E8.md).
 -/
 #guard_msgs in attribute [logic_capability qa source] src_inst
 
@@ -153,6 +188,18 @@ error: logic: `Cleap.Bridge.P11Query.qa_sourceA` does not state the capability `
     Faithful.enc P11Mutants.i2.L
 A theorem about another term or encoding registers as `paired`; an equivalence with `source% Cleap.Bridge.P11Mutants.i2` gives the fixed statement (`Cleap.Bridge.SourceLevel.of_obs_iff`).
 differs in: the reading, the program
+the reading, in the theorem's type:
+  Tm.free.let_
+    (((Tm.var Source.Var.here).fst.let_ (Tm.atom Source.Rel.le [(Int.negSucc 0, Source.Var.here)] (Int.ofNat 1))).guard
+      (Tm.var Source.Var.here))
+and rebuilt here:
+  Tm.free.let_
+    (((Tm.var Source.Var.here).snd.let_ (Tm.atom Source.Rel.le [(Int.negSucc 0, Source.Var.here)] (Int.ofNat 1))).guard
+      (Tm.var Source.Var.here))
+the program, in the theorem's type:
+  qa.L
+and rebuilt here:
+  P11Mutants.i2.L
 -/
 #guard_msgs in attribute [logic_capability Cleap.Bridge.P11Mutants.i2 source] qa_sourceA
 
@@ -167,6 +214,24 @@ error: logic: `Cleap.Bridge.P11Query.qa_sourceA` does not state the capability `
     Faithful.enc P11Mutants.i3.L
 A theorem about another term or encoding registers as `paired`; an equivalence with `source% Cleap.Bridge.P11Mutants.i3` gives the fixed statement (`Cleap.Bridge.SourceLevel.of_obs_iff`).
 differs in: the context, the reading, the program
+the context, in the theorem's type:
+  qa.ctx
+and rebuilt here:
+  P11Mutants.i3.ctx
+the reading, in the theorem's type:
+  Tm.free.let_
+    (((Tm.var Source.Var.here).fst.let_ (Tm.atom Source.Rel.le [(Int.negSucc 0, Source.Var.here)] (Int.ofNat 1))).guard
+      (Tm.var Source.Var.here))
+and rebuilt here:
+  Tm.free.let_
+    (Tm.free.let_
+      (((Tm.var Source.Var.here.there).fst.let_
+            (Tm.atom Source.Rel.le [(Int.negSucc 0, Source.Var.here)] (Int.ofNat 1))).guard
+        (Tm.var Source.Var.here)))
+the program, in the theorem's type:
+  qa.L
+and rebuilt here:
+  P11Mutants.i3.L
 -/
 #guard_msgs in attribute [logic_capability Cleap.Bridge.P11Mutants.i3 source] qa_sourceA
 

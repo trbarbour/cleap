@@ -274,7 +274,7 @@ theorem b6f_cert : Cleap.Bridge.Certified b6f.ctx b6f.L :=
 /--
 error: an unrelated earlier error
 ---
-error: logic: the slot `certified` of `Cleap.Bridge.B6Tests.b6f` is already filled by `Cleap.Bridge.B6Tests.b6f_cert`; a second registration must say which it replaces (`replaces Cleap.Bridge.B6Tests.b6f_cert`, Y6 of doc/TASK-B5.md)
+error: #logic_derive_claims: `Cleap.Bridge.B6Tests.b6f.certified` fails validation, so the request adds nothing: logic: the slot `certified` of `Cleap.Bridge.B6Tests.b6f` is already filled by `Cleap.Bridge.B6Tests.b6f_cert`; a second registration must say which it replaces (`replaces Cleap.Bridge.B6Tests.b6f_cert`, Y6 of doc/TASK-B5.md)
 ---
 info: rolled back: true; slot: some (Cleap.Bridge.B6Tests.b6f_cert)
 -/

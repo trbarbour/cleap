@@ -346,7 +346,7 @@ theorem witnessed_of_derivation (closer : List Atom → Option Comb) (slice : Na
         rw [hA0] at hA'
         have e : (bchildren S Branch.root (BranchProbe.bprobe Branch.root t)).length = 0 :=
           Nat.le_zero.mp hA'
-        simp [kept, e, split, prune] at h₁
+        simp [kept, keptP, e, split, prune] at h₁
     · have h1 : (refFuel r (E.atoms ++ b.clog.toAtoms) + mc * slice) * A ^ d ≤ credit :=
         Nat.le_trans (Nat.mul_le_mul_right _ (Nat.add_le_add_left
           (Nat.mul_le_mul_right _ hmd) _)) hc
