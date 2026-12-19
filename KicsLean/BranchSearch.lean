@@ -193,10 +193,43 @@ def brecord (b : Branch) (r : BResult α) (p : BProbe α) : BResult α :=
 variable [NonDet α] [Normalize α] {β : Type} [Semantics α β] [Simulates α β]
   [TermTyping α β] [BranchTerm α β]
 
-/-- Visit one node. -/
+/-- **Visit one node, preparing a post once** (step S11). At a post, `preparePost S b.map a` is
+evaluated once, and its one result gives both the child (an admitted post) and the recorded refusal
+(a refused one). Every other probe is visited by `bchildren` and `brecord`. As a whole pair, the
+visit is the children and the record of the probe (`bvisit_eq`, W1), so every theorem about the
+search keeps its statement. Nothing here is a claim about what the compiler shares or how often
+anything is evaluated (U3). -/
 def bvisit (t : α) (b : Branch) (r : BResult α) : List Branch × BResult α :=
+  match BranchProbe.bprobe b t with
+  | .post g a =>
+    match preparePost S b.map a with
+    | .ok D' => ([⟨D', (g, a) :: b.log⟩], ⟨r.answers, r.flags, r.refused, r.nodes + 1⟩)
+    | .refused why => ([], ⟨r.answers, r.flags, ⟨g, why⟩ :: r.refused, r.nodes + 1⟩)
+  | p => (bchildren S b p, brecord S b r p)
+
+/-- The visit before step S11 (U1): the children and the record of the probe, each preparing a
+post on its own. Kept until `bvisit_eq_ref` (W1) is proved. -/
+def bvisitRef (t : α) (b : Branch) (r : BResult α) : List Branch × BResult α :=
   let p := BranchProbe.bprobe b t
   (bchildren S b p, brecord S b r p)
+
+/-- **W1.** The visit that prepares a post once equals the reference visit, as a whole pair: the
+children in order, and the result with its answers, flags, refusals (each with its reason, in
+order) and node count. -/
+theorem bvisit_eq_ref (t : α) (b : Branch) (r : BResult α) : bvisit S t b r = bvisitRef S t b r := by
+  unfold bvisit bvisitRef
+  split
+  · rename_i g a hp
+    rw [hp]
+    cases h : preparePost S b.map a <;>
+      simp only [bchildren, brecord, refusalOf, keyOf, h, Prep.reason?, Option.toList,
+        List.map_nil, List.map_cons, List.nil_append, List.singleton_append]
+  · rfl
+
+/-- **W1**, as used by the proofs: the visit is the children and the record of the probe. -/
+theorem bvisit_eq (t : α) (b : Branch) (r : BResult α) :
+    bvisit S t b r = (bchildren S b (BranchProbe.bprobe b t), brecord S b r (BranchProbe.bprobe b t)) :=
+  bvisit_eq_ref S t b r
 
 /-- **The search over branches**: `bfs`, node for node, over branches. -/
 def bbfs (t : α) : Nat → List Branch → List Branch → BResult α → BResult α
@@ -339,10 +372,11 @@ theorem bbfs_mono (t : α) : ∀ (k : Nat) (F B : List Branch) (r : BResult α),
     intro F B r
     cases F with
     | cons b F =>
+      simp only [bbfs, bvisit_eq]
       exact ⟨fun x hx => (ih _ _ _).1 x (brecord_answers_mono S b r _ hx),
         fun g hg => (ih _ _ _).2 g (brecord_refused_mono S b r _ hg)⟩
     | nil =>
-      simp only [bbfs]
+      simp only [bbfs, bvisit_eq]
       split
       · exact ⟨fun x hx => hx, fun g hg => hg⟩
       · rename_i b F _
@@ -365,7 +399,8 @@ theorem bbfs_refused_reason (t : α) : ∀ (k : Nat) (F B : List Branch) (r : BR
             refusalOf S b (BranchProbe.bprobe b t) = some x.reason := by
       intro b F' B' r x hx
       rcases ih _ _ _ x hx with h | h
-      · rcases brecord_refused_reason S b r _ h with h | ⟨hk, hw⟩
+      · rw [bvisit_eq] at h
+        rcases brecord_refused_reason S b r _ h with h | ⟨hk, hw⟩
         · exact .inl h
         · exact .inr ⟨b, hk, hw⟩
       · exact .inr h
@@ -416,13 +451,13 @@ theorem bbfs_covers (t : α) (I : Branch → Prop)
     rcases List.mem_cons.mp hb with rfl | hb
     · rcases hstep b hI with ⟨a, ha⟩ | ⟨b', hb', hI'⟩ | hr
       · refine ⟨⟨a, b⟩, (bbfs_mono S t _ _ _ _).1 _ ?_, hI, ha⟩
-        simp only [bvisit, ha]; exact brecord_value S b r
-      · exact ih _ _ _ hcut href b' (by simp [bvisit, hb']) hI'
+        simp only [bvisit_eq, ha]; exact brecord_value S b r
+      · exact ih _ _ _ hcut href b' (by simp [bvisit_eq, hb']) hI'
       · exfalso
         have hne := brecord_refused S b r hr
         obtain ⟨g, hg⟩ := List.exists_mem_of_ne_nil _ hne
         have := (bbfs_mono S t k rest ((bvisit S t b r).1.reverse ++ back) (bvisit S t b r).2).2 g
-          (by simpa [bvisit] using hg)
+          (by simpa [bvisit_eq] using hg)
         rw [href] at this; cases this
     · exact ih _ _ _ hcut href b (by
         simp only [List.reverse_append, List.reverse_reverse, List.mem_append] at hb ⊢
@@ -458,7 +493,7 @@ theorem bbfs_answers_inv (t : α) (I : Branch → Prop)
         BranchProbe.bprobe x.branch t = .value x.value := by
   have hvis : ∀ (b : Branch) (r : BResult α), I b →
       (∀ x ∈ r.answers, I x.branch ∧ BranchProbe.bprobe x.branch t = .value x.value) →
-      ∀ x ∈ (bvisit S t b r).2.answers, I x.branch ∧
+      ∀ x ∈ (brecord S b r (BranchProbe.bprobe b t)).answers, I x.branch ∧
         BranchProbe.bprobe x.branch t = .value x.value := by
     intro b r hb hr x hx
     rcases brecord_answers S b r _ hx with h | ⟨h1, h2⟩
@@ -471,15 +506,16 @@ theorem bbfs_answers_inv (t : α) (I : Branch → Prop)
     intro F B r hq hr
     cases F with
     | cons b F =>
+      simp only [bbfs, bvisit_eq]
       refine ih _ _ _ ?_ (hvis b r (hq b (by simp)) hr)
       intro b' hb'
       simp only [List.reverse_append, List.reverse_reverse, List.mem_append] at hb'
       rcases hb' with h | h | h
       · exact hq b' (by simp [h])
       · exact hq b' (by simp [h])
-      · exact hch b (hq b (by simp)) b' (by simpa [bvisit] using h)
+      · exact hch b (hq b (by simp)) b' (by simpa using h)
     | nil =>
-      simp only [bbfs]
+      simp only [bbfs, bvisit_eq]
       split
       · exact hr
       · rename_i b F hbr
@@ -489,7 +525,7 @@ theorem bbfs_answers_inv (t : α) (I : Branch → Prop)
         simp only [List.reverse_reverse, List.mem_append] at hb'
         rcases hb' with h | h
         · exact hq' b' (by simp [h])
-        · exact hch b (hq' b (by simp)) b' (by simpa [bvisit] using h)
+        · exact hch b (hq' b (by simp)) b' (by simpa using h)
 
 end Laws
 
@@ -842,7 +878,7 @@ theorem bvisit_sim {t u : α} {A : AtomLog}
     (h : ∀ D, BranchProbe.bprobe ⟨D, A⟩ t = .lift (Normalize.probe D u)) (D : DecisionMap)
     (r : Result α) :
     bvisit S t ⟨D, A⟩ (embR A r) = ((visit u D r).1.map (wrapB A), embR A (visit u D r).2) := by
-  simp only [bvisit, visit, h]
+  simp only [bvisit_eq, visit, h]
   cases Normalize.probe D u <;>
     simp [BProbe.lift, bchildren, brecord, refusalOf, children, record, embR, wrapB]
 
@@ -961,7 +997,7 @@ theorem searchB_root_iff (solver : List Atom → Verdict) (credit fuel : Nat) {g
       ⟨[], Flags.none, [], 0⟩ = embR A (bfs u k [[]] [] ⟨[], Flags.none, 1⟩) := by
     have hpost : BranchProbe.bprobe (⟨[], []⟩ : Branch) (NonDet.guard g (.atom a) u) = .post g a :=
       BranchTerm.guard_fresh _ u (by simp)
-    simp only [bbfs, bvisit, Branch.root, hpost, bchildren, preparePost_of_refsOK hr, brecord,
+    simp only [bbfs, bvisit_eq, Branch.root, hpost, bchildren, preparePost_of_refsOK hr, brecord,
       refusalOf, Prep.reason?,
       Option.toList, List.map_nil, List.nil_append, List.reverse_cons, List.reverse_nil]
     rw [← bfs_front_back]
