@@ -480,6 +480,11 @@ def sitePath (s : Expr) : Expr → MetaM (Option (List Nat))
     return some (d :: p)
   | e => return if e == s then some [] else none
 
+/-- Whether `e` uses the level's supply `s`: mentions it, or a `site`/`idAt` built in it. -/
+def usesSupply (s e : Lean.Expr) : Bool :=
+  e.containsFVar s.fvarId! || (e.find? fun x => x.isAppOfArity ``Cleap.Supply.site 2 ||
+    x.isAppOfArity ``Cleap.Supply.idAt 2).isSome
+
 open Lean Meta in
 /-- One pass of the walker (step V13, G3–G5), by structural recursion on the term, numbering
 occurrences: every application node `f a` whose argument `a` is a sub-supply `site … s` of the
@@ -489,8 +494,9 @@ equation's variables); every `idAt j t` with `t` built from `s` is a local alloc
 `j :: path t`. The supply primitives `site` and `idAt` are not callees, and a recognised supply
 path is not searched again. A sub-supply handed to anything else is refused, not classified.
 Supply aliases (`have t := site 0 s`) are substituted first (`zetaSupplies`). A bound function
-that captures a sub-supply (`let g := k (site 0 s)`) is refused: binding a function, unlike binding
-a call's result, does not share its later calls; so is a callback that uses a sub-supply passed to
+that captures the supply or a sub-supply (`let g := k (site 0 s)`, `let g := k s`) is refused:
+binding a function, unlike binding a call's result, does not share its later calls; so is a
+callback that uses the supply or a sub-supply passed to
 anything but a choice or a match, which may call it more than once. Each occurrence is
 its own identity: the walker reads the body before inlining (`G.eq_def`), where a call bound by
 `let`/`have` occurs once. -/
@@ -498,15 +504,14 @@ def summaryGo (G : Name) (s : Expr) (params : Array (Expr × Option String)) :
     Expr → Array Use → MetaM (Array Use)
   | e@(.app f a), acc => do
     if let .lam _ t _ _ := f then
-      if t.isForall && (a.find? (·.isAppOfArity ``Cleap.Supply.site 2)).isSome then
-        throwError "a function capturing a sub-supply is bound: its later calls would not share \
-          results, so the shape is refused"
+      if t.isForall && usesSupply s a then
+        throwError "a function capturing the supply or a sub-supply is bound: its later calls would \
+          not share results, so the shape is refused"
     let mut acc := acc
     let head := e.getAppFn
     -- a callback that uses the supply or a sub-supply may be called any number of times by its callee: only a
     -- choice (one alternative per path) and a match (one arm) are modelled
-    if a.isLambda && (a.containsFVar s.fvarId! || (a.find? fun x => x.isAppOfArity ``Cleap.Supply.site 2 ||
-        x.isAppOfArity ``Cleap.Supply.idAt 2).isSome) then
+    if a.isLambda && usesSupply s a then
       let ok ← match head with
         | .const n _ => pure (n == ``Cleap.choice2 || n == ``KicsLean.NonDet.choice || (← isMatcher n))
         | _ => pure false
@@ -539,9 +544,9 @@ def summaryGo (G : Name) (s : Expr) (params : Array (Expr × Option String)) :
   | .lam _ t b _, acc => do summaryGo G s params b (← summaryGo G s params t acc)
   | .forallE _ t b _, acc => do summaryGo G s params b (← summaryGo G s params t acc)
   | .letE _ t v b _, acc => do
-    if t.isForall && (v.find? (·.isAppOfArity ``Cleap.Supply.site 2)).isSome then
-      throwError "a function capturing a sub-supply is bound by `let`: its later calls would not \
-        share results, so the shape is refused"
+    if t.isForall && usesSupply s v then
+      throwError "a function capturing the supply or a sub-supply is bound by `let`: its later calls \
+        would not share results, so the shape is refused"
     summaryGo G s params b (← summaryGo G s params v (← summaryGo G s params t acc))
   | .mdata _ e, acc => summaryGo G s params e acc
   | .proj _ _ e, acc => summaryGo G s params e acc
@@ -949,9 +954,21 @@ def hoPartial (k : Supply → N.L → N.L) (s : Supply) (x : N.L) : N.L :=
   | x' => x'
 
 /--
-error: a function capturing a sub-supply is bound by `let`: its later calls would not share results, so the shape is refused
+error: a function capturing the supply or a sub-supply is bound by `let`: its later calls would not share results, so the shape is refused
 -/
 #guard_msgs in #eval summaryOf ``hoPartial (sup := 1) (cont := none)
+
+open KicsLean.NonDet in
+/-- A level that binds `k` applied to the whole supply and calls it twice (Codex finding): the two
+calls are independent and would allocate at one supply, so the walker refuses the shape. -/
+def hoWholeLet (k : Supply → N.L → N.L) (s : Supply) (x : N.L) : N.L :=
+  let g := k s
+  g (g x)
+
+/--
+error: a function capturing the supply or a sub-supply is bound by `let`: its later calls would not share results, so the shape is refused
+-/
+#guard_msgs in #eval summaryOf ``hoWholeLet (sup := 1) (cont := none)
 
 /-- A combinator that calls its callback twice. -/
 def twice (f : N.L → N.L) (x : N.L) : N.L := Cleap.choice2 (Cleap.Supply.idAt 9 []) (fun _ => f x) fun _ => f (f x)
