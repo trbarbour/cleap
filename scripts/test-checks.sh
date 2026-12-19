@@ -107,12 +107,14 @@ if ./scripts/check-source-deps.sh "$scratch" >/dev/null 2>&1; then
   fail "check-source-deps.sh accepted a source module importing KicsLean.Core (C3)"
 fi
 fresh_scratch
-# C12: a second runtime module importing the excepted edge's example, then the edge removed.
-sed -i '1i import KicsLean.ReferenceMilestone' "$scratch/KicsLean/Sorts.lean"
-expect_inventory C12a "H3: KicsLean.Sorts (runtime) imports KicsLean.ReferenceMilestone (example)"
+# C12 after E4.5: the excepted edge is gone with its entry, so the runtime's old edge to the milestone
+# fails like any other, and so does a second runtime module importing the same example. (The stale
+# entry and the excepted edge itself are tested on synthetic trees in `Audit/InventoryTests.lean`.)
+sed -i '1i import KicsLean.ReferenceMilestone' "$scratch/KicsLean/OpenAnswer.lean"
+expect_inventory C12a "H3: KicsLean.OpenAnswer (runtime) imports KicsLean.ReferenceMilestone (example)"
 fresh_scratch
-sed -i '/^import KicsLean.ReferenceMilestone$/d' "$scratch/KicsLean/OpenAnswer.lean"
-expect_inventory C12b "H13: the excepted edge KicsLean.OpenAnswer → KicsLean.ReferenceMilestone no longer exists"
+sed -i '1i import KicsLean.ReferenceMilestone' "$scratch/KicsLean/Sorts.lean"
+expect_inventory C12b "H3: KicsLean.Sorts (runtime) imports KicsLean.ReferenceMilestone (example)"
 rm -rf "$scratch"
 
 # 5. The audit's inventory (E4.3, C4, C6), against the built environment: a job that misses modules

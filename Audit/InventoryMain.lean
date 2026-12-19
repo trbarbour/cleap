@@ -57,6 +57,6 @@ def main (args : List String) : IO UInt32 := do
   for e in errs do IO.eprintln s!"inventory: {e}"
   if errs.isEmpty then
     IO.println s!"inventory: {mods.size} modules, each in one category; imports follow the table \
-      ({Audit.Inventory.exceptedEdges.length} excepted edge)"
+      (excepted edges: {Audit.Inventory.exceptedEdges.length})"
     return 0
   return 1

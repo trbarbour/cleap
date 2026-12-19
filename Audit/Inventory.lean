@@ -247,6 +247,7 @@ def exampleModules : List Entry := [
     (`KicsLean, "the library root, an aggregator that imports the runtime's tests"),
     (`KicsLean.EqualityTests, ""),
     (`KicsLean.GoodPrograms, "imports the example `KicsLean.Tests` (H3)"),
+    (`KicsLean.ProductQueries, "closed reference programs pairSucc, pairFresh, pairDiag over N.L with theorems (step R2); was runtime until E4.5 (H5)"),
     (`KicsLean.ReferenceMilestone, ""),
     (`KicsLean.RigidTests, ""),
     (`KicsLean.S9Matrix, "step S9's tests at the pair post"),
@@ -273,12 +274,10 @@ structure ExceptedEdge where
   /-- The part of a brief that removes the edge, and with it this entry. -/
   removedBy : String
 
-/-- **The excepted edges (H13).** One entry; Fable's ruling on E4 (3): ask before adding a second. -/
-def exceptedEdges : List ExceptedEdge := [
-  { importer := `KicsLean.OpenAnswer, imported := `KicsLean.ReferenceMilestone,
-     reason := "the runtime's numeral helper is defined in the reference milestone, an example",
-     removedBy := "doc/TASK-E4.md E4.5, after steps S9 and P8" }
-  ]
+/-- **The excepted edges (H13).** Empty since E4.5 moved the runtime's numeral out of
+`KicsLean.ReferenceMilestone` (its one entry was `KicsLean.OpenAnswer → KicsLean.ReferenceMilestone`).
+Fable's ruling on E4 (3): ask before adding an entry. -/
+def exceptedEdges : List ExceptedEdge := []
 
 /-- **The audit's jobs (H6, H8)**: the modules that run `#audit_generated` for production code.
 Their union must visit every generated name of every non-fixture module (`lake exe coverage`). -/

@@ -1703,7 +1703,7 @@ Complete (B7.1 to B7.6); `doc/reports/REPORT-B7.md`. No claim registered before 
 
 ## 86. Step E4 (TASK-E4.md): one inventory of modules; an audit that notices what it wasn't shown
 
-E4.1 to E4.4 complete; E4.5 (the runtime's numeral) waits for step S9. `doc/reports/REPORT-E4.md`. No statement changed; nothing renamed.
+Complete (E4.1 to E4.5); `doc/reports/REPORT-E4.md`. No statement changed; nothing renamed.
 
 | Facility | Requirement | Evidence |
 | --- | --- | --- |
@@ -1714,7 +1714,7 @@ E4.1 to E4.4 complete; E4.5 (the runtime's numeral) waits for step S9. `doc/repo
 | E4.4: structural walk = generated names plus the library list; evidence = not library list and not toolchain | D32, L16 (H9, H10) | `inGeneratedScope` (`Cleap/Meta/Audit.lean`), `isLibrary`, `libraryRoots` (`Cleap/Meta/Capability.lean`); C8 `Cleap/Bridge/E4Boundary.lean`, C7 `Cleap/Bridge/E4Tests.lean` |
 | E4.4: four library proofs re-proved structurally for the new walk | L16 (H10) | `scopedInB_sound` (`KicsLean/WellScoped.lean`), `eq_ofNat_of_num` (`Cleap/Bridge/PairChecked.lean`), `num_encNat` (`Cleap/Bridge/Encoding.lean`), `Val.succ_ne_self` (`Cleap/Source/Value.lean`) |
 | C10, H12: explicit expected types of both clients' public claims | D32, L22 | `#e4_expect` (`E4Tests`); `E3Census` kept |
-| Ratchet of the generator's closure on the library list | D32 (H1, H11) | `PairRouteClient.notLibrary` (3 modules until E4.5) |
+| E4.5: the runtime's numeral in a runtime module; no test tree and nothing outside the library list in the generator's closure | D32 (H1, H11) | `KicsLean/Numerals.lean`; C9 `PairRouteClient.testTree`, `notLibrary` (both `[]`) |
 
 ## 87. Step NEG1 (TASK-NEG1.md): evidence for two polarities, the laws in Lean
 
