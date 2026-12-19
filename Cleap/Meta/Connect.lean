@@ -791,8 +791,8 @@ initialize keysLemmasExt : MapExt (Array Name) ← registerMapExt `Cleap.Meta.ke
 
 /-- The suffixes of the key-consistency declarations `connectKeys` adds under `T.L`. -/
 def keysSuffixes : List Name :=
-  [`instKeyShape, `instDemandBound, `toRef_keys, `ofRef_keys, `unify_keys, `hole_keys,
-   `narrow_keys]
+  [`instKeyShape, `instDemandBound, `instDemandScoped, `toRef_keys, `ofRef_keys, `unify_keys,
+   `hole_keys, `narrow_keys]
 
 /-- The key-consistency lemmas of a connected type (step S5.2, Fable's design): the `KeyShape`
 instance by transport through `toRef` (posts are the reference's), `toRef`/`ofRef`, `=:=`, a
@@ -876,7 +876,7 @@ def connectKeys (t L : Name) (r : RefShape) (lifted : List (Name × Nat)) :
       else throwError "key consistency: constructor `{lc}` has {k} arguments"
     let errors := (← get).messages.toList.filter (·.severity == .error) |>.length
     if errors > errors0 then throwError "the key-consistency lemmas did not elaborate"
-    recordGeneratedProofs (#[n `instKeyShape, n `instDemandBound] ++ lemmas)
+    recordGeneratedProofs (#[n `instKeyShape, n `instDemandBound, n `instDemandScoped] ++ lemmas)
     return lemmas
   catch _ =>
     setEnv env0

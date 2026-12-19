@@ -38,7 +38,7 @@ namespace Cleap.Bridge
 #guard_msgs in #print axioms OpenPaired.x1_pred
 
 /--
-info: audit: 185 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 184 none, 1 propext + Quot.sound; 567 generated proofs, structural, executable, profiles: 195 none, 372 propext + Quot.sound
+info: audit: 185 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 184 none, 1 propext + Quot.sound; 569 generated proofs, structural, executable, profiles: 195 none, 374 propext + Quot.sound
 -/
 #guard_msgs in
 #audit_generated
