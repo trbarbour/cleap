@@ -30,7 +30,7 @@ namespace CaseRec
 open Cleap.Source (Val Tm Derives Env Ctx Le)
 open KicsLean (Valuation Coherent GTerm ID)
 open KicsLean.N.L (Approx)
-open Cleap.Tests.AtomSurface (val)
+open Cleap.Std (val)
 open PVal PairSound PairComplete PairCompleteF PairRec PairLetF
 
 variable {Γ : Ctx} {S : KicsLean.TypingCtx} {R : List (List Nat)} {τ : TEnv Γ}

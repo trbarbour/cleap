@@ -230,7 +230,7 @@ theorem c5_source : SourceLevel S5 c5Tm Faithful.enc c5P := by
 
 /-! ## J1: raising fuel needs the original valuation -/
 
-open Cleap.Tests.AtomSurface (gn)
+open Cleap.Std (gn)
 
 /-- One number root `[0]`, `x`. -/
 def SN : TypingCtx := fun p => if p = [0] then some (.data .nat) else none

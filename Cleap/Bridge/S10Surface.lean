@@ -16,7 +16,7 @@ so the term of Z5 is built through the lift by hand (`Cleap.Bridge.S10Tests.z5`)
   pair (`Prod.L.narrow_lg`), so a query calling it has generated legality too.
 -/
 
-open Cleap.Tests (N)
+open Cleap.Std (N)
 open Cleap.Std.N
 
 namespace Cleap.Bridge.S10Surface

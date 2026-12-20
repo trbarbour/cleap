@@ -74,6 +74,7 @@ def exampleModules : List Entry := [
     (`Cleap.Bridge.CheckedPaired, ""),
     (`Cleap.Bridge.ClaimsTests, ""),
     (`Cleap.Bridge.ClaimsTypingTests, ""),
+    (`Cleap.Bridge.E10Tests, "a test of step E10 (T1-T6): the readable theorem's record, the walk's fuel, owners, public constants"),
     (`Cleap.Bridge.E3Census, ""),
     (`Cleap.Bridge.E3CompanyV5, ""),
     (`Cleap.Bridge.E3CompanyV7, ""),

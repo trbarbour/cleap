@@ -56,6 +56,7 @@ import Cleap.Bridge.CheckedOps
 import Cleap.Bridge.CheckedPaired
 import Cleap.Bridge.ClaimsTests
 import Cleap.Bridge.ClaimsTypingTests
+import Cleap.Bridge.E10Tests
 import Cleap.Bridge.E3Census
 import Cleap.Bridge.E3CompanyV5
 import Cleap.Bridge.E3CompanyV7

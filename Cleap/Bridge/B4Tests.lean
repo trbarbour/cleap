@@ -24,7 +24,7 @@ open Cleap.Bridge.PairRoute (value_toRef sourceSound_of_snd)
 
 open Lean Meta Elab Cleap.Meta
 open KicsLean
-open Cleap.Tests (N)
+open Cleap.Std (N)
 open Cleap.Source (Obs Val Tm Derives Total Le)
 open Cleap.Bridge.PairSound (Snd)
 open Cleap.Bridge.AtomPairedGen (s₀ hl ops1 toRef_choice2)

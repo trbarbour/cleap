@@ -14,7 +14,7 @@ A client module defines its own recursion and a query that leaves a number unkno
 
 ```lean
 import Cleap.Meta.PairGen
-open Cleap.Tests (N)
+open Cleap.Std (N)
 
 /-- `6 * x + y`. -/
 @[logic] def sixPlus : N → N → N

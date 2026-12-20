@@ -39,7 +39,7 @@ namespace CaseRecIndexed
 open Cleap.Source (Val Tm Derives Env Ctx Le)
 open KicsLean (Valuation GTerm)
 open KicsLean.N.L (Approx)
-open Cleap.Tests.AtomSurface (val)
+open Cleap.Std (val)
 open PVal PairComplete PairCompleteF PairLetF CaseRec
 
 variable {Γ : Ctx} {S : KicsLean.TypingCtx} {R : List (List Nat)} {τ : TEnv Γ}

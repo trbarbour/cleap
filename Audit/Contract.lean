@@ -5,7 +5,7 @@ import Cleap.Std.Contract
 # Audit.Contract: an owned lift against its capability contract (step E6.3)
 
 doc/TASK-E6.md Q5–Q7; doc/DESIGN.md D42. The contracts are data in `Cleap/Std/Contract.lean`. For an
-owned lift, the instances checked are the owner's: every instance of a runtime class on the lift that
+owned lift, the instances checked are the owner's: every instance of a library class on the lift that
 the owner scan (`Cleap.Meta.ownerScan`, step E5.2) finds and doesn't flag, global or scoped. The check,
 `contractViolations`, is a pure function of the contract and those instances:
 
@@ -388,7 +388,7 @@ elab "#owner_contract" : command => liftTermElabM do
     msgs := msgs.push (report c insts)
   logInfo ("\n".intercalate msgs.toList)
 
-/-- The instances of runtime classes on a lift `L` (every instance whose class arguments include an
+/-- The instances of library classes on a lift `L` (every instance whose class arguments include an
 application of `L`), wherever declared. -/
 def instancesOn (L : Name) : MetaM (List InstFact) := do
   let env ← getEnv

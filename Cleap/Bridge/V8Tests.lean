@@ -24,7 +24,7 @@ namespace Cleap.Bridge.V8Tests
 open Cleap.Source (Val)
 open KicsLean (Valuation GTerm ID Supply)
 open KicsLean.N.L (Approx)
-open Cleap.Tests.AtomSurface (val gn)
+open Cleap.Std (val gn)
 open PVal PairComplete PairCompleteF PairRec AllocRec StableIdentity
 
 /-- A history's observation: the number a value denotes, if it is total. Stated over every type

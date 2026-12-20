@@ -25,7 +25,7 @@ earlier observations** (`earlier`), **admissibility at the end** (`dom`).
   fails.
 -/
 
-open Cleap.Tests (N)
+open Cleap.Std (N)
 open KicsLean (Valuation)
 open Cleap.Source (Val Total Derives Le Env)
 open Cleap.Bridge.Graph (Dom iface PubExt EnvReads)

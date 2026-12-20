@@ -98,8 +98,8 @@ example : type_of% @rel2.soundAtRead = ∀ (x y : Nat) (σ : Valuation) (v : Val
 
 /-- Coverage, read. -/
 example : type_of% @rel2.coversAtRead = ∀ (x y : Nat) (v : Val .nat), x + 1 ≤ y ∧ v = Val.ofNat y →
-    ∃ σ, Dom rel2.ctx (ifaceN rel2.pubs) σ ∧ σ (.prog [0]) = Cleap.Tests.AtomSurface.gn x ∧
-      σ (.prog [1]) = Cleap.Tests.AtomSurface.gn y ∧
+    ∃ σ, Dom rel2.ctx (ifaceN rel2.pubs) σ ∧ σ (.prog [0]) = Cleap.Std.gn x ∧
+      σ (.prog [1]) = Cleap.Std.gn y ∧
       LateRep rel2.ctx defaultSchedule rel2.L scalarView σ v := rfl
 
 /--

@@ -33,7 +33,7 @@ namespace PairComplete
 
 open Cleap.Source (Val Total Tm Derives Env Var Ctx Rel linVal Obs Le)
 open KicsLean (Valuation Coherent ID GTerm choose)
-open Cleap.Tests.AtomSurface (val gn)
+open Cleap.Std (val gn)
 open PVal PairSound
 
 /-! ## The branch of a case -/

@@ -31,8 +31,8 @@ namespace Cleap.Bridge.KxChoice
 
 open Cleap.Source (Obs Val Tm Total Derives Env Var Le)
 open KicsLean (Valuation Coherent ID GTerm)
-open Cleap.Tests (N)
-open Cleap.Tests.AtomSurface (val gn)
+open Cleap.Std (N)
+open Cleap.Std (val gn)
 open PVal PairSound PairComplete PairCompleteF PairUnify PairRec PairRecGen
 open Cleap.Bridge.AtomPairedGen (s₀)
 open Cleap.Bridge.SumChoice (kT kT_supp kT_noAtom kT_natHoles)
