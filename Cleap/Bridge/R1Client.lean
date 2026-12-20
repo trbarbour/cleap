@@ -33,17 +33,21 @@ info: #logic_neg_table Cleap.Bridge.G4Tutorial.qa: rules [guardAtom,
  guardProjAtom] (declared roots; the specification's negative evidence is "an admissible certificate whose root is in the table holds at the input")
 a table selects roots: subproofs come from the library's rules ([guardAtom,
  guardProjAtom,
+ guardProj,
  fail,
  choice,
  guardJoint,
  guardBody,
  letFree,
+ letCases,
  caseZero,
  caseSucc,
  pairFst,
  pairSnd,
+ freeN,
+ parity,
  valueGuard]), enabled or not
-checker: the library's table checker (a search by root, exact for the table at every input)
+checker: the extended library's search, directed by the enabled roots in table order (step A4); exact for the table at an input where every enabled root's search is (guardAtom, guardProjAtom, guardProj, fail, guardJoint, letFree, valueGuard)
 read from the graph's record: Cleap.Bridge.G4Tutorial.qa.env, Cleap.Bridge.G4Tutorial.qa.real (the joint readers are not rebuilt)
 claims: Cleap.Bridge.G4Tutorial.qa.negSound (negSound), Cleap.Bridge.G4Tutorial.qa.negCoversRules (coversRules), registered against Cleap.Bridge.G4Tutorial.qa.negSpec, about the run Cleap.Bridge.G4Tutorial.qa.negRun; refComplete is not registered (not proved for this table)
 added: [Cleap.Bridge.G4Tutorial.qa.negChecker,
@@ -170,7 +174,7 @@ theorem c5_evidence (ρ : KicsLean.Valuation) (v : Val (.pair .nat .nat)) :
     qa.negSpec.negEv ρ v ↔
       ∃ n, n ∈ [AbsName.guardAtom, .guardProjAtom] ∧
         Cleap.Bridge.NEG4Absence.AbsRuleN n (qa.negQuery.env 0 ρ) qa.negQuery.body :=
-  Cleap.Bridge.ValRule.tableEv_inlLeaves qa.negQuery _ qa.negTable rfl ρ v
+  Cleap.Bridge.ValRule.tableEv_inlLeavesX qa.negQuery _ qa.negTable rfl ρ v
 
 /-! ## T7: G4's T4, restated over the generated replies -/
 
