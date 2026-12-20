@@ -1,0 +1,6 @@
+Cleap.Tests.Admissible.apps.L: missing proof: no key lemmas: type `List.L`
+Cleap.Tests.Admissible.hasElement.L: missing proof: no key lemmas: type `List.L`
+Cleap.Tests.Admissible.isNil.L: missing proof: no key lemmas: type `List.L`
+Cleap.Tests.Admissible.qList.L: missing proof: no key lemmas: type `List.L`
+Cleap.Tests.Admissible.qListT.L: missing proof: no key lemmas: type `List.L`
+Cleap.Tests.Admissible.qT.L: missing proof: no key lemmas: type `Cleap.Tests.Shapes.T.L`

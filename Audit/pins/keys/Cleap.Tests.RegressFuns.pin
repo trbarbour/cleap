@@ -1,0 +1,13 @@
+Cleap.Tests.RegressFuns.append.L: missing proof: no key lemmas: type `List.L`
+Cleap.Tests.RegressFuns.cmpN.M1.L: missing proof: no key lemmas: type `Ordering.L`
+Cleap.Tests.RegressFuns.cmpN.M2.L: missing proof: no key lemmas: type `Ordering.L`
+Cleap.Tests.RegressFuns.drop.M1.L: missing proof: no key lemmas: type `List.L`
+Cleap.Tests.RegressFuns.foldl.L: missing proof: no key lemmas: type `List.L`
+Cleap.Tests.RegressFuns.lex.M1.L: missing proof: no key lemmas: type `List.L`
+Cleap.Tests.RegressFuns.lex.M2.L: missing proof: no key lemmas: type `List.L`
+Cleap.Tests.RegressFuns.lex.M3.L: missing proof: no key lemmas: type `Ordering.L`
+Cleap.Tests.RegressFuns.map.L: missing proof: no key lemmas: type `List.L`
+Cleap.Tests.RegressFuns.size.L: missing proof: no key lemmas: type `Cleap.Tests.RegressTypes.Tree.L`
+Cleap.Tests.RegressFuns.sizeList.L: missing proof: no key lemmas: type `Cleap.Tests.RegressTypes.Tree.L`
+Cleap.Tests.RegressFuns.take.M1.L: missing proof: no key lemmas: type `List.L`
+Cleap.Tests.RegressFuns.zip.M1.L: missing proof: no key lemmas: type `List.L`
