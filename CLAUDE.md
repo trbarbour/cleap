@@ -1,0 +1,18 @@
+# Pull request integration
+
+Develop and review PRs in parallel. When authorised to merge, have one
+integrator manage a single queue for `main`. Updating every open branch
+after each merge can turn a batch of n PRs into O(n²) CI runs.
+
+1. Select one reviewed PR. Leave the other branches alone.
+2. Record the current `main` commit. If the selected branch is behind,
+   bring it up to date and resolve any conflicts. Record the resulting PR head.
+3. Require successful CI for that head integrated with the recorded base.
+   Reuse a passing run for the same pair. A clean Git merge alone does not
+   establish that the combined Lean sources compile. Documentation-only PRs
+   excluded by the CI workflow still merge on review alone.
+4. Immediately before merging, check that both `main` and the PR head still
+   match the recorded commits. If either changed, repeat from step 2.
+   Coordinate with other writers so no other merge lands during this step.
+5. Confirm the merge before taking the next PR. If a PR needs more work,
+   take it out of the queue and recheck it against current `main` when ready.
