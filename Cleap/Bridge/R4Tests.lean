@@ -25,8 +25,9 @@ doc/TASK-R4.md; Fable's ruling 1 on R4 (`/mnt/project-files/r4/fable-ruling.md`)
   `(1, 3)`) cannot be supplied: no such `Witness` exists. A3 is the generated
   `between.witness?_complete`.
 * **R4.5 (S10, A4).** `admCertS`, the search with one summary per chain of leading guards, returns
-  what `admCert?` returns (`AbsRules.admCertS_eq`); the root checker uses `rootCertS?`. T6: models
-  of the atom inspections of both searches, before and after (counts in REPORT-R4).
+  what `admCert?` returns (`AbsRules.admCertS_eq`); step A1's root checker uses `rootCertS?` (the compatibility
+  path; the command's search is step A4's, Fable's ruling 3). T6: models of the atom inspections of
+  both searches on that path, before and after (counts in REPORT-R4).
 * **R4.6 (S11).** The status keeps one tree per root (`listingOf`, `firstPerRoot_nodup`,
   `firstPerRoot_roots`): the mutant at `(3, 1)`, value 2, lists `letFree` and `outsideImage`.
 * **The successor** (S7): `let y := free; guard (y ≤ 2); succ y` at 0 (outside), 4 (preimage 3, the
