@@ -29,8 +29,8 @@ jobs:
         with:
           fetch-depth: 2
 
-      # CB2: Lake's content-addressed artifact store (doc/integration/merge-log.md section 3.2; Fable's
-      #      rulings CB1 and CB2, 20 December). Tim's requirement: an item whose inputs hash the same is
+      # CB1: Lake's content-addressed artifact store (doc/integration/merge-log.md section 3.2; Fable's
+      #      rulings of 20 December; review of PR 259). Tim's requirement: an item whose inputs hash the same is
       #      never rebuilt or retested while it stays cached. With LAKE_ARTIFACT_CACHE on, Lake keys each
       #      module, object file and executable on the hash of its inputs (source, imports' outputs,
       #      options, toolchain) and fetches it from the store, whichever commit built it. Compile-time
@@ -38,14 +38,13 @@ jobs:
       #      The store is restored from the PR's own newest store and main's store for this exact base
       #      (else main's newest); both extract into one directory, a union (same name, same bytes).
       #      Keys: main saves lakestore-...-main-<sha>; a PR saves lakestore-...-pr-<N>-<base>-<head>.
-      #      Before CB2 no store existed: then the newest .lake cache (lean-action's or CB1's) seeds it,
-      #      since Lake copies up-to-date outputs into the store.
+      #      The namespace is versioned (lakestore-v1): change it when the acceptance policy changes.
       - name: Compute the Lake store keys
         id: keys
         run: |
           echo "LAKE_ARTIFACT_CACHE=true" >> "$GITHUB_ENV"
           echo "LAKE_CACHE_DIR=$HOME/lake-store" >> "$GITHUB_ENV"
-          prefix="lakestore-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}"
+          prefix="lakestore-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}"
           base=$(git rev-parse HEAD^1)
           if [ "${{ github.event_name }}" = "pull_request" ]; then
             pr="$prefix-pr-${{ github.event.pull_request.number }}"
@@ -62,7 +61,7 @@ jobs:
       - name: Restore the PR's own Lake store
         id: restore-own
         if: steps.keys.outputs.ispr == 'true'
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v5
         with:
           path: ~/lake-store
           key: ${{ steps.keys.outputs.save }}
@@ -70,19 +69,23 @@ jobs:
 
       - name: Restore main's Lake store for this base
         id: restore-main
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v5
         with:
           path: ~/lake-store
           key: ${{ steps.keys.outputs.mainbase }}
           restore-keys: ${{ steps.keys.outputs.main }}
 
-      - name: Seed the Lake store from a .lake cache saved before CB2
+      # Seed, once, before any store exists: a .lake that lean-action saved. Its provenance is a green
+      # --wfail build (lean-action saves only after its build step passes). Seeding is safe in any case:
+      # Lake replays a module's log from its .lake trace, so a module that warned fails this build, and
+      # nothing is saved. The .lake caches of this workflow's first version (PR 258, saved also after failures) do not match.
+      - name: Seed the Lake store from a .lake that lean-action saved
         if: steps.restore-own.outputs.cache-matched-key == '' && steps.restore-main.outputs.cache-matched-key == ''
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@v5
         with:
           path: ./.lake
-          key: lake-${{ runner.os }}-${{ runner.arch }}-
-          restore-keys: lake-${{ runner.os }}-${{ runner.arch }}-
+          key: lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-${{ github.event.pull_request.base.sha || github.sha }}
+          restore-keys: lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-
 
       - name: Mark the restored store
         run: mkdir -p ~/lake-store && touch ~/lake-restored-marker
@@ -102,11 +105,11 @@ jobs:
       - name: Build and audit
         uses: leanprover/lean-action@v1
         with:
-          # CB2: -o records every mapping this build touched (built or fetched): the store's live set.
+          # CB1: -o records every mapping this build touched (built or fetched): the store's live set.
           build-args: "--wfail -o ${{ runner.temp }}/lake-live.jsonl"
           test: true
           lint: false
-          # CB2: the store steps above and below replace lean-action's cache.
+          # CB1: the store steps above and below replace lean-action's cache.
           use-github-cache: false
 
       # CI1: every module in one category of the inventory; imports follow its table (doc/TASK-E4.md
@@ -143,9 +146,9 @@ jobs:
       - name: Check imports of owned lifts' internal modules
         run: ./scripts/check-owner-imports.sh
 
-      # CB2: save only when every step passed. A module fetched from the store replays no log, so a
+      # CB1: save only when every step passed. A module fetched from the store replays no log, so a
       #      store saved after a failed --wfail build could hold a module that warned, and a later run
-      #      would pass with it silently (Fable's ruling CB2, checked locally). The store is first pruned
+      #      would pass with it silently (Fable's ruling of 20 December; scripts/test-lake-store.sh). The store is first pruned
       #      to this build's live set, so it stays about one tree's size. A PR run that added no artifact
       #      saves nothing; main always saves, so the next PR finds main's store for its exact base.
       - name: Prune the Lake store to this build's live set
@@ -158,12 +161,12 @@ jobs:
             echo "save=true" >> "$GITHUB_OUTPUT"
           else
             echo "save=false" >> "$GITHUB_OUTPUT"
-            echo "CB2: no new artifact; the restored stores already hold this build"
+            echo "CB1: no new artifact; the restored stores already hold this build"
           fi
 
       - name: Save the Lake store
         if: success() && steps.prune.outputs.save == 'true'
-        uses: actions/cache/save@v4
+        uses: actions/cache/save@v5
         with:
           path: ~/lake-store
           key: ${{ steps.keys.outputs.save }}

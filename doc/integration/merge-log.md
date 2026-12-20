@@ -21,6 +21,7 @@ the data and to say whether the rule should change.
 | rebuilt | modules Lake built in a refresh run, out of all jobs, and which cache it restored |
 | Codex | review rounds with findings (P1/P2), and when |
 | merged | merge time; open-to-merge minutes |
+| cache | the cache policy of the PR's CI runs: lean-action (to PR 258), base-keyed `.lake` (PR 258's first runs), store (CB1, after PR 258) |
 
 ## 2. Baseline: merge when green, each thread merges its own PR (18 to 20 December)
 
@@ -138,6 +139,15 @@ own store and main's store for its exact base (else main's newest) into one dire
 - R4 hazard, found by Fable in Lake's source and confirmed locally: a module fetched from the store replays
   no log, so a module that warned, stored by a failed `--wfail` build, passed silently on the next build.
   Hence save only on green. Consequence: warnings of a cached module are not shown again.
+- The review in PR 259 (§6) held PR 258 for two pruner inconsistencies (a kept mapping naming a deleted
+  artifact; `null` outputs emptying the store) and asked for a verdict-equivalence test. Repaired: the pruner
+  plans before deleting, validates Lake's output format, checks each kept mapping against the live file, keeps
+  one scope, refuses conflicting entries, and is idempotent; `scripts/test-lake-store.sh` compares fetched and
+  cold verdicts on a scratch package (warning, failing `#guard`, changed import, removed module, merged
+  stores). Store keys are versioned (`lakestore-v1`); the one-time seed takes only a `.lake` that lean-action
+  saved after a green build (and Lake replays a `.lake` module's log, so a warning there would fail the run).
+- Reuse is from the stores a run restores: main's and the PR's own. A live-set snapshot drops older mappings,
+  and sibling PRs' stores are outside this guarantee.
 - Lake's input hash is not cryptographic; acceptable here (private repository, no untrusted writer, the same
   hash Lake already uses to skip local rebuilds).
 
