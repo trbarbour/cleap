@@ -189,7 +189,7 @@ info: "certified: this value is excluded, by the rule guardVar (tree guardVar; w
 /-! ## T6: a non-total input, with and without the capability (B10, B11) -/
 
 /-- The same query, with the binder's capability not supplied. -/
-noncomputable def qaNoCap : NegQuery (.pair .nat .nat) (.pair .nat .nat) :=
+noncomputable def qaNoCap : NegQuery [.pair .nat .nat] (.pair .nat .nat) :=
   { qa.negQuery with exhaustive := none }
 
 /-- With the capability (the generated query): "no valuation of the domain has this input". -/
@@ -209,8 +209,8 @@ theorem t6_attainable : (qa.reply req07 round1).outcome.status = .certified (.in
 /-- **C3 for the generated query**: an input is total exactly when a valuation of the domain decodes
 to it. -/
 theorem c3 (u : Val (.pair .nat .nat)) :
-    Total u ↔ ∃ σ, qa.negQuery.dom σ ∧ qa.negQuery.b.dec σ = u :=
-  qa.negQuery.total_iff (Cleap.Bridge.Graph.pairB_exhaustive _) u
+    Total u ↔ ∃ σ, qa.negQuery.dom σ ∧ qa.negQuery.env 0 σ = .cons u .nil :=
+  qa.negQuery.total_iff (NegQuery.ofBinder_exhaustive _ (Cleap.Bridge.Graph.pairB_exhaustive _)) u
 
 /--
 info: "unattainable: the input is not total; nothing is offered"

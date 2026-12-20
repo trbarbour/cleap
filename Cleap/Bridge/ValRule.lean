@@ -180,7 +180,7 @@ open Cleap.Bridge.NegTable (NegQuery Table) in
 open Cleap.Bridge.NEG4Absence (AbsName AbsRuleN) in
 /-- **C5 of step R2, over the sum library**: for a table of NEG4's leaf roots (from step A1's library),
 the table's evidence is R1's (`∃ n, n ∈ table ∧ AbsRuleN n …`). -/
-theorem tableEv_inlLeaves {t a : Ty} (q : NegQuery t a) (ns : List AbsName) (tbl : Table libAV.Root)
+theorem tableEv_inlLeaves {Γ : Cleap.Source.Ctx} {a : Ty} (q : NegQuery Γ a) (ns : List AbsName) (tbl : Table libAV.Root)
     (htbl : tbl.names = ns.map (Sum.inl ∘ AbsName.toRoot)) (ρ : KicsLean.Valuation) (v : Val a) :
     q.tableEv libAV tbl ρ v ↔ ∃ n, n ∈ ns ∧ AbsRuleN n (q.env 0 ρ) q.body := by
   constructor

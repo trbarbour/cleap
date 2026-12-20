@@ -1,1 +1,2 @@
-proof 2 propext + Quot.sound
+proof 1 none
+proof 6 propext + Quot.sound
