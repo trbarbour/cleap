@@ -6,7 +6,7 @@ import Cleap.Meta.CountGate
 /-!
 # `lake exe coverage`: expected against checked (step E4.3, doc/TASK-E4.md H6–H8; step E6.1)
 
-Usage: `lake exe coverage [--job MODULE]... [--expect MODULE]...` (default jobs:
+Usage: `lake exe coverage [--job MODULE]... [--expect MODULE]... [--repin]` (default jobs:
 `Audit.Inventory.auditJobs`). Run after `lake build`. The unit is **a pair of audit kind and
 declaration name** (doc/TASK-E6.md Q1): kinds `decl` (`generatedExt`), `proof` (`generatedProofExt`),
 `gate` (`gateDeclExt`) and `type` (`generatedTypeExt`). It
@@ -34,7 +34,10 @@ declaration name** (doc/TASK-E6.md Q1): kinds `decl` (`generatedExt`), `proof` (
 7. compares expected and checked **by pair**, both ways (`coverageDiff`): an expected pair no job
    checked fails, naming it and its module, even when the totals agree (C4, C5); so does a checked
    pair nothing expects. It prints, per kind, the three states (step E7.6): expected, examined and
-   verdict met (`countsLine`).
+   verdict met (`countsLine`);
+8. with the ordinary jobs, compares **the per-module pins** (integration step I2, `pinTable`): the
+   counts per profile that the jobs computed, summed per declaring module, against the files under
+   `Audit/pins/`; a missing, stale or different file fails. `--repin` rewrites them instead.
 
 `--expect M...` is a test configuration (T2): the expected pairs come from the environment of `M...`
 instead of the main environment, steps 1, 3 and the fixture rules for `M...` are skipped.
@@ -76,20 +79,24 @@ environment. -/
 structure Args where
   jobs : List Name := []
   expect : List Name := []
+  /-- `--repin`: rewrite the per-module pin files instead of comparing them (step I2). -/
+  repin : Bool := false
 
 /-- Reads the command line, in order. -/
 def argsOf (args : List String) : Except String Args :=
   go args {}
 where
   go : List String → Args → Except String Args
-    | [], a => .ok { jobs := a.jobs.reverse, expect := a.expect.reverse }
+    | [], a => .ok { a with jobs := a.jobs.reverse, expect := a.expect.reverse }
     | "--job" :: m :: rest, a => go rest { a with jobs := m.toName :: a.jobs }
     | "--expect" :: m :: rest, a => go rest { a with expect := m.toName :: a.expect }
+    | "--repin" :: rest, a => go rest { a with repin := true }
     | x :: _, _ => .error s!"unknown argument {x}"
 
 #guard (argsOf ["--expect", "A", "--job", "B", "--job", "C"]).toOption.map (fun a => (a.expect, a.jobs)) ==
   some ([`A], [`B, `C])
 #guard (argsOf ["--bogus"]).toOption.isNone
+#guard (argsOf ["--repin"]).toOption.map (·.repin) == some true
 
 /-- A name as JSON, one element per component (a string, or a number for a numeric component),
 so that any component, `«two words»` included, survives the child process exactly. -/
@@ -155,6 +162,8 @@ def dumpLoad (mods : List Name) : IO Unit := do
       out.putStrLn (Json.compress (.arr #[.str "chk", .str k.name, nameToJson m, nameToJson n]))
     for n in bypassesCheckedBy env i do
       out.putStrLn (Json.compress (.arr #[.str "chkbypass", nameToJson m, nameToJson n]))
+    for (k, n, pr) in Cleap.Meta.auditProfileExt.getModuleEntries env i do
+      out.putStrLn (Json.compress (.arr #[.str "prof", .str k.name, nameToJson m, nameToJson n, .str pr]))
   for f in ← ownerScanOf env do
     out.putStrLn (Json.compress (ownerRecord f))
   for b in ← bypassesOf env do
@@ -175,6 +184,8 @@ structure Loaded where
   owners : Array (Name × Name × String × Bool) := #[]
   /-- The count gate's bypasses in the environment, each with the module that declares it. -/
   bypasses : Array (Name × Name) := #[]
+  /-- Profiles an audit command computed (step I2): kind, name, profile, the module that ran it. -/
+  profs : Array (AuditKind × Name × String × Name) := #[]
 
 /-- An audit kind as written in a record. -/
 def kindOf (s : String) : Except String AuditKind :=
@@ -194,6 +205,8 @@ def parseRecord (l : Loaded) (line : String) : Except String Loaded := do
     return { l with chkBypasses := l.chkBypasses.push (← nameOfJson n, ← nameOfJson m) }
   | .ok (.arr #[.str "owner", i, _, _, m, .str sc, .bool fl]) =>
     return { l with owners := l.owners.push (← nameOfJson i, ← nameOfJson m, sc, fl) }
+  | .ok (.arr #[.str "prof", .str k, m, n, .str pr]) =>
+    return { l with profs := l.profs.push (← kindOf k, ← nameOfJson n, pr, ← nameOfJson m) }
   | .ok (.arr #[.str "bypass", n, m]) =>
     return { l with bypasses := l.bypasses.push (← nameOfJson n, ← nameOfJson m) }
   | _ => throw s!"malformed record from a child load: {line.take 200}"
@@ -221,6 +234,89 @@ def countsLine (expected : Array (AuditKind × Name × Name)) (checked : Array (
 #guard countsLine #[(.decl, `a, `M), (.gate, `g, `M)] #[(.decl, `a), (.gate, `g)] =
   "decl 1 expected / 1 examined / 1 met, proof 0 expected / 0 examined / 0 met, \
    gate 1 expected / 1 examined / 1 met (by the job's pinned output), type 0 expected / 0 examined / 0 met"
+
+/-! ## Per-module pins (integration step I2, doc/CHECKS.md "Integration rules")
+
+No checked-in text states a fact about the whole tree. The audit's counts are pinned per declaring
+module, one file per module and family under `Audit/pins/`: `generated/M.pin` (kinds `decl`,
+`proof`) and `types/M.pin` (kind `type`). Each line is `kind count profile` (for types also
+`types count`), sorted. The files form a grow-only set: a branch that adds generated code adds or
+changes only its own modules' files, so two branches never edit the same pin unless they change the
+same module's output, which is a real interaction. `lake exe coverage` computes the table from what
+the audit jobs report (`auditProfileExt`) and fails unless the set of files equals the set of
+contributing modules and each file is equal; `--repin` rewrites them. -/
+
+/-- The pin files, as relative path ↦ content, sorted by path. `exps` gives each name's declaring
+module; `profs` each audited name's profile (`.type`: one entry per constant of a generated group,
+under its first member). -/
+def pinTable (exps : Array (AuditKind × Name × Name)) (profs : Array (AuditKind × Name × String)) :
+    List (String × String) := Id.run do
+  let key (k : AuditKind) (n : Name) : String := s!"{k.name} {n}"
+  let modOf : Std.HashMap String Name := exps.foldl (fun h (k, n, m) => h.insert (key k n) m) {}
+  -- (path, line key) ↦ count
+  let mut counts : Std.HashMap (String × String) Nat := {}
+  let file (fam : String) (m : Name) : String := s!"{fam}/{m.toString (escape := false)}.pin"
+  for (k, n, pr) in profs do
+    let some m := modOf.get? (key k n) | continue
+    let (path, line) := match k with
+      | .type => (file "types" m, s!"constants|{pr}")
+      | _ => (file "generated" m, s!"{k.name}|{pr}")
+    counts := counts.insert (path, line) (counts.getD (path, line) 0 + 1)
+  for (k, _, m) in exps do
+    if k == .type then
+      counts := counts.insert (file "types" m, "types|") (counts.getD (file "types" m, "types|") 0 + 1)
+  let mut byFile : Std.HashMap String (Array String) := {}
+  for ((path, line), c) in counts.toList do
+    let (k, pr) := match line.splitOn "|" with
+      | [k, pr] => (k, pr)
+      | _ => (line, "")
+    let text := if pr.isEmpty then s!"{k} {c}" else s!"{k} {c} {pr}"
+    byFile := byFile.insert path ((byFile.getD path #[]).push text)
+  return (byFile.toList.map fun (p, ls) => (p, "\n".intercalate (ls.qsort (· < ·)).toList ++ "\n")).mergeSort
+    (fun a b => a.1 ≤ b.1)
+
+/-- Differences between the wanted pin files and those on disk, each a message. -/
+def pinDiff (want onDisk : List (String × String)) : List String :=
+  let missing := want.filterMap fun (p, c) => match onDisk.lookup p with
+    | none => some s!"I2: the pin Audit/pins/{p} is missing; it should read:\n{c}"
+    | some c' => if c == c' then none else
+        some s!"I2: the pin Audit/pins/{p} differs; this module's audited output changed. Expected:\n{c}found:\n{c'}"
+  let stale := onDisk.filterMap fun (p, _) =>
+    if (want.lookup p).isSome then none
+    else some s!"I2: the pin Audit/pins/{p} names a module that contributes nothing of its family"
+  missing ++ stale
+
+-- The table: one file per module and family, sorted lines, counts per profile.
+#guard pinTable #[(.decl, `a, `M), (.decl, `b, `M), (.proof, `p, `N), (.type, `T, `M)]
+    #[(.decl, `a, "none"), (.decl, `b, "none"), (.proof, `p, "propext"), (.type, `T, "none"),
+      (.type, `T, "none")] ==
+  [("generated/M.pin", "decl 2 none\n"), ("generated/N.pin", "proof 1 propext\n"),
+   ("types/M.pin", "constants 2 none\ntypes 1\n")]
+-- Self-test of the comparison: equal passes; an altered, a missing and an extra pin each fail.
+#guard pinDiff [("generated/M.pin", "decl 2 none\n")] [("generated/M.pin", "decl 2 none\n")] == []
+#guard (pinDiff [("generated/M.pin", "decl 2 none\n")] [("generated/M.pin", "decl 3 none\n")]).length == 1
+#guard (pinDiff [("generated/M.pin", "decl 2 none\n")] []).length == 1
+#guard (pinDiff [] [("generated/M.pin", "decl 2 none\n")]).length == 1
+
+/-- The pin families, as directories under `Audit/pins/`. -/
+def pinFamilies : List String := ["generated", "types"]
+
+/-- The pin files on disk, as relative path ↦ content. -/
+def readPins (root : System.FilePath) : IO (List (String × String)) := do
+  let mut out := #[]
+  for fam in pinFamilies do
+    let dir := root / fam
+    unless ← dir.pathExists do continue
+    for e in ← dir.readDir do
+      if e.fileName.endsWith ".pin" then
+        out := out.push (s!"{fam}/{e.fileName}", ← IO.FS.readFile e.path)
+  return out.toList
+
+/-- Rewrites the pin files: removes every `.pin` of the families, then writes `want`. -/
+def writePins (root : System.FilePath) (want : List (String × String)) : IO Unit := do
+  for (p, _) in ← readPins root do IO.FS.removeFile (root / p)
+  for fam in pinFamilies do IO.FS.createDirAll (root / fam)
+  for (p, c) in want do IO.FS.writeFile (root / p) c
 
 /-- Runs one load in a child process (this executable with `--load`). -/
 def loadInChild (mods : List Name) : IO Loaded := do
@@ -296,6 +392,7 @@ def main (args : List String) : IO UInt32 := do
         errs := errs.push s!"H6: {m} is loaded separately but records {own.size} names to audit (first: {own[0]!.1.name} {own[0]!.2.1})"
   -- 4. The jobs: what each reports having checked, in its own module (Q2).
   let mut checked : Array (AuditKind × Name) := #[]
+  let mut profiles : Array (AuditKind × Name × String) := #[]
   let mut gateJobBypasses : NameSet := {}
   for j in jobs do
     let l ← loadInChild [j]
@@ -306,6 +403,7 @@ def main (args : List String) : IO UInt32 := do
     unless own.isEmpty do errs := errs.push s!"H6: the audit job {j} itself records {own.size} names to audit"
     let mine := l.chks.filter (·.2.2 == j)
     checked := checked ++ mine.map fun (k, n, _) => (k, n)
+    profiles := profiles ++ (l.profs.filter (·.2.2.2 == j)).map fun (k, n, pr, _) => (k, n, pr)
     -- The bypasses the gate audit run in the job's own module reported when it ran, which its pin
     -- accepted; not the job's final environment, where a bypass declared after the audit would hide.
     gateJobBypasses := (l.chkBypasses.filter (·.2 == j)).foldl (fun s (b, _) => s.insert b) gateJobBypasses
@@ -336,6 +434,18 @@ def main (args : List String) : IO UInt32 := do
   let gaps := coverageDiff (expected.toList.map fun (k, n, m) => (k.name, n, m))
     (checked.toList.map fun (k, n) => (k.name, n))
   IO.println s!"coverage: {countsLine expected checked}"
+  -- 8. Per-module pins (integration step I2): only for the ordinary jobs over the main environment.
+  if !testConfig && ordinary then
+    let want := pinTable expected profiles
+    let root : System.FilePath := "Audit" / "pins"
+    if a.repin then
+      writePins root want
+      IO.println s!"coverage: rewrote {want.length} pin files under {root}"
+    else
+      let diff := pinDiff want (← readPins root)
+      errs := errs ++ diff.toArray
+      if diff.isEmpty then
+        IO.println s!"coverage: {want.length} per-module pin files under {root} agree"
   for e in errs.toList ++ gaps do IO.eprintln s!"coverage: {e}"
   if errs.isEmpty && gaps.isEmpty then
     IO.println s!"coverage: {expected.size} pairs to audit in {main.length} modules (and {if testConfig then 0 else separateModules.length} \

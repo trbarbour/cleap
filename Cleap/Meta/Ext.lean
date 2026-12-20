@@ -266,6 +266,23 @@ def recordChecked {m : Type → Type} [Monad m] [MonadEnv m] (k : AuditKind) (ns
     m Unit :=
   modifyEnv fun env => ns.foldl (fun env n => auditRunExt.addEntry env (k, n)) env
 
+/-- The profile the audit computed for each name it checked, by kind (integration step I2,
+doc/CHECKS.md "Integration rules"): `(kind, name, profile)` for `#audit_generated`, and for
+`#audit_types` one entry per constant of a generated group, under the group's first member. `lake exe
+coverage` sums them per declaring module and compares the sums with that module's pin files in
+`Audit/pins/`, so a pin states one module's fact. Written by the audit commands only, after every
+check passed. -/
+initialize auditProfileExt : SimplePersistentEnvExtension (AuditKind × Name × String)
+    (Array (AuditKind × Name × String)) ←
+  registerSimplePersistentEnvExtension {
+    addEntryFn := Array.push
+    addImportedFn := fun arrs => arrs.foldl (· ++ ·) #[] }
+
+/-- Records the profiles an audit command computed. Called by the audit commands only. -/
+def recordProfiles {m : Type → Type} [Monad m] [MonadEnv m] (k : AuditKind)
+    (ps : Array (Name × String)) : m Unit :=
+  modifyEnv fun env => ps.foldl (fun env (n, p) => auditProfileExt.addEntry env (k, n, p)) env
+
 /-- The count gate's bypasses a run of `#count_gate_audit` reported (and its pin accepted), in the
 module that ran it. Recorded when the audit runs, so a bypass declared after the audit command in the
 same module is not reported, and the coverage check doesn't count it as audited (step E6.1). -/
