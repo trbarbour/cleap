@@ -158,7 +158,7 @@ info: gained:
 
 /--
 info: Cleap.Bridge.P11Query.qa.sourceA: one application of `Cleap.Bridge.PairEnvJoint.SourceLevelA.env_rule2` (joint); key: Cleap.Bridge.P11Query.qa.guard_shape; realisation: binding 1: free, the pair hole on [0]
-guard: an atom on field 0 of the pair on [0] (GSA, GCA; keeps the realisation)
+guard: an atom on field 0 of the pair on [0] (GSAm, GCAm; keeps the realisation)
 result: keeps the realisation
 registered as `source`
 ---

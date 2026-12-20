@@ -71,7 +71,7 @@ added: [Cleap.Bridge.G6OrderB.qn.cmpAt,
 
 /--
 info: Cleap.Bridge.G6OrderB.qp.sourceA: one application of `Cleap.Bridge.PairEnvJoint.SourceLevelA.env_rule2` (joint); key: Cleap.Bridge.G6OrderB.qp.guard_shape; realisation: binding 1: free, the pair hole on [0]
-guard: an atom on field 0 of the pair on [0] (GSA, GCA; keeps the realisation)
+guard: an atom on field 0 of the pair on [0] (GSAm, GCAm; keeps the realisation)
 result: keeps the realisation
 registered as `source`
 -/

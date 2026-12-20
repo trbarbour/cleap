@@ -45,7 +45,7 @@ open Cleap.Std (gn)
 
 /--
 info: Cleap.Bridge.V14Tests.ip.sourceA: one application of `Cleap.Bridge.PairEnvJoint.SourceLevelA.env_rule2` (joint); key: Cleap.Bridge.V14Tests.ip.guard_shape; realisation: binding 1: free, the pair hole on [0], binding 2: free, the pair hole on [1]
-guard: an atom on field 0 of the pair on [0] (GSA, GCA; keeps the realisation)
+guard: an atom on field 0 of the pair on [0] (GSAm, GCAm; keeps the realisation)
 result: keeps the realisation
 registered as `source`
 -/
@@ -181,7 +181,7 @@ attribute [logic_capability Cleap.Bridge.V11Tests.t3 source] ip.sourceA
 
 /--
 info: Cleap.Bridge.V14Tests.r2.sourceA: one application of `Cleap.Bridge.PairEnvJoint.SourceLevelA.env_rule2` (joint); key: Cleap.Bridge.V14Tests.r2.guard_shape; realisation: binding 1: free, the pair hole on [0]
-guard: an atom of 2 terms on fields 0, 0 of the pair on [0] (GSAs, GCAs; keeps the realisation)
+guard: an atom of 2 terms on fields 0, 0 of the pair on [0] (GSAm, GCAm; keeps the realisation)
 result: keeps the realisation
 registered as `source`
 -/
@@ -198,7 +198,7 @@ info: #logic_derive_claims Cleap.Bridge.V14Tests.r2 at Cleap.Bridge.defaultSched
 #guard_msgs in #logic_derive_claims r2
 /--
 info: Cleap.Bridge.V14Tests.r3.sourceA: one application of `Cleap.Bridge.PairEnvJoint.SourceLevelA.env_rule2` (joint); key: Cleap.Bridge.V14Tests.r3.guard_shape; realisation: binding 1: free, the pair hole on [0]
-guard: an atom of 2 terms on fields 0, 1 of the pair on [0] (GSAs, GCAs; keeps the realisation)
+guard: an atom of 2 terms on fields 0, 1 of the pair on [0] (GSAm, GCAm; keeps the realisation)
 result: keeps the realisation
 registered as `source`
 -/
@@ -215,7 +215,7 @@ info: #logic_derive_claims Cleap.Bridge.V14Tests.r3 at Cleap.Bridge.defaultSched
 #guard_msgs in #logic_derive_claims r3
 /--
 info: Cleap.Bridge.V14Tests.r4.sourceA: one application of `Cleap.Bridge.PairEnvJoint.SourceLevelA.env_rule2` (joint); key: Cleap.Bridge.V14Tests.r4.guard_shape; realisation: binding 1: free, the pair hole on [0]
-guard: an atom of 2 terms on fields 0, 0 of the pair on [0] (GSAs, GCAs; keeps the realisation)
+guard: an atom of 2 terms on fields 0, 0 of the pair on [0] (GSAm, GCAm; keeps the realisation)
 result: keeps the realisation
 registered as `source`
 -/
@@ -232,7 +232,7 @@ info: #logic_derive_claims Cleap.Bridge.V14Tests.r4 at Cleap.Bridge.defaultSched
 #guard_msgs in #logic_derive_claims r4
 /--
 info: Cleap.Bridge.V14Tests.r5.sourceA: one application of `Cleap.Bridge.PairEnvJoint.SourceLevelA.env_rule2` (joint); key: Cleap.Bridge.V14Tests.r5.guard_shape; realisation: binding 1: free, the pair hole on [0]
-guard: an atom on field 0 of the pair on [0] (GSA, GCA; keeps the realisation)
+guard: an atom on field 0 of the pair on [0] (GSAm, GCAm; keeps the realisation)
 result: keeps the realisation
 registered as `source`
 -/
@@ -359,9 +359,9 @@ info: 'Cleap.Bridge.V14Tests.r3.correct' depends on axioms: [propext, Quot.sound
 -/
 #guard_msgs in #print axioms Cleap.Bridge.V14Tests.r3.correct
 /--
-info: 'Cleap.Bridge.PairEnvAtom.atom_reader' depends on axioms: [propext, Quot.sound]
+info: 'Cleap.Bridge.PairEnvAtomMixed.atom_readerM' depends on axioms: [propext, Quot.sound]
 -/
-#guard_msgs in #print axioms Cleap.Bridge.PairEnvAtom.atom_reader
+#guard_msgs in #print axioms Cleap.Bridge.PairEnvAtomMixed.atom_readerM
 /--
 info: 'Cleap.Bridge.PairEnvAtom.GSAs' depends on axioms: [propext, Quot.sound]
 -/

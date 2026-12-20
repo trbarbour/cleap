@@ -7,14 +7,15 @@ doc/TASK-G5.md G5.4, B3; Fable's ruling on G5 (iii): the reader of `Cleap.Bridge
 (step V14.2) reads atoms whose operands are projections of **one** pair variable. The query of
 G5.4, `let p := free; let y := free; atom!(p.1 ≤ y) &> (y, y)`, has an operand that is a number
 variable of the outer context, realised by a number hole on its own root. This module is the mixed
-reader, as an addition: `PairEnvAtom` is unchanged, and so is the emitter (generating this reader
-is a recorded follow-up, with V14 §3 item 1).
+reader. Since step G8.2 (doc/TASK-G8.md C2) it is the **only** operand path: the emitter generates
+`GSAm`/`GCAm` for every atom guard, and the pair-only readers `GSA`, `GCA`, `GSAs`, `GCAs` (names
+of `Cleap.Bridge.PairEnvAtom`) are its corollaries with no outer variable, stated below.
 
 * `postedTermsM q outer ks ops`: the posted terms of the source operands, a projection on the
   field ID of the pair root `q`, an outer variable on the ID `outer` gives it; `none` where an
   operand is neither. Whole: nothing merged or dropped (R3).
-* `atom_readerM`: by induction on the operands as `atom_reader`, at one shared valuation, with the
-  outer variables read through `outer` (`ho`).
+* `atom_readerM`: by induction on the projections and the operands, at one shared valuation, with
+  the outer variables read through `outer` (`ho`).
 * `scalar_read`: under an OK valuation, a number hole on a root of type `nat` reads, in the source,
   the number its ID decodes to (the owner's laws `gr_onto` and `AtomField.read_gr`).
 * `GSAm`, `GCAm`: the reader pair (soundness, completeness keeping the valuation).
@@ -149,7 +150,66 @@ theorem GCAm {σ : Valuation} (hσ : OK S σ)
   rw [hv] at he
   exact (atom_readerM (fields_read (α₁ := α₁) (α₂ := α₂) e₀ e₁) he ho ks ops hts r d).mp hd
 
+/-! ### The pair-only readers as corollaries (step G8.2, doc/TASK-G8.md C2)
+
+The readers of steps V11 (`GSA`, `GCA`, one term) and V14 (`GSAs`, `GCAs`, several terms) are the
+mixed pair with no outer variable: `outer := fun _ => none`, so `ho` holds vacuously and the key
+side is `postedTerms` (`postedTermsM_none`). Their names and statements are kept, in the namespace
+they were introduced in; their inductive proofs are gone (one operand path). -/
+
+/-- **Guard soundness, several terms** (`sG` of `env_core`): the case of `GSAm` with no outer
+variable. -/
+theorem _root_.Cleap.Bridge.PairEnvAtom.GSAs {σ : Valuation} (hσ : OK S σ)
+    (hq : S q = some (.data (.prod (HoleScalar.code α₁) (HoleScalar.code α₂))))
+    (he : (E σ).get x = valOf (a := .pair .nat .nat) σ (Prod.L.hole (.prog q) : Prod.L α₁ α₂))
+    (ks : List Proj) (ops : List (Int × Var (extCtx Γ ks) .nat)) {ts : List (ID × Int)}
+    (hts : postedTerms q ks ops = some ts) (r : Rel) (d : Int)
+    (ht : (⟨ts, d, relOf r⟩ : LinAtom).truth σ = true) :
+    Derives (E σ) (letProj ks x (.atom r ops d)) .one :=
+  GSAm (outer := fun _ => none) hσ hq he (fun _ _ h => nomatch h) ks ops
+    (by rw [postedTermsM_none]; exact hts) r d ht
+
+/-- **Guard completeness, several terms, keeping the valuation** (`Completes.of_keep`): the case
+of `GCAm` with no outer variable. -/
+theorem _root_.Cleap.Bridge.PairEnvAtom.GCAs {σ : Valuation} (hσ : OK S σ)
+    (hq : S q = some (.data (.prod (HoleScalar.code α₁) (HoleScalar.code α₂))))
+    (he : (E σ).get x = valOf (a := .pair .nat .nat) σ (Prod.L.hole (.prog q) : Prod.L α₁ α₂))
+    (ks : List Proj) (ops : List (Int × Var (extCtx Γ ks) .nat)) {ts : List (ID × Int)}
+    (hts : postedTerms q ks ops = some ts) (r : Rel) (d : Int)
+    (hd : Derives (E σ) (letProj ks x (.atom r ops d)) .one) :
+    (⟨ts, d, relOf r⟩ : LinAtom).truth σ = true :=
+  GCAm (outer := fun _ => none) hσ hq he (fun _ _ h => nomatch h) ks ops
+    (by rw [postedTermsM_none]; exact hts) r d hd
+
 end Owner
+
+section Single
+
+variable {S : TypingCtx} {Γ : Ctx} {E : Valuation → Env Γ} {x : Var Γ (.pair .nat .nat)}
+  {q : List Nat}
+
+/-- **Guard soundness** (`sG` of `env_core`): where the posted atom is true, the source guard
+derives success in the realisation. The single-term case of `GSAs`. -/
+theorem _root_.Cleap.Bridge.PairEnvAtom.GSA {σ : Valuation} (hσ : OK S σ)
+    (hq : S q = some (.data (.prod .nat .nat)))
+    (he : (E σ).get x = valOf (a := .pair .nat .nat) σ
+      (Prod.L.hole (.prog q) : Prod.L Cleap.Std.N.L Cleap.Std.N.L))
+    (k : Proj) (c d : Int) (r : Rel) (ht : (postedAtom q k c d r).truth σ = true) :
+    Derives (E σ) (srcGuard x k c d r) .one :=
+  PairEnvAtom.GSAs (α₁ := Cleap.Std.N.L) (α₂ := Cleap.Std.N.L) hσ hq he [k] [(c, .here)] rfl r d ht
+
+/-- **Guard completeness, keeping the valuation** (`Completes.of_keep`): where the source guard
+derives success in the realisation, the posted atom is true at the same valuation. The single-term
+case of `GCAs`. -/
+theorem _root_.Cleap.Bridge.PairEnvAtom.GCA {σ : Valuation} (hσ : OK S σ)
+    (hq : S q = some (.data (.prod .nat .nat)))
+    (he : (E σ).get x = valOf (a := .pair .nat .nat) σ
+      (Prod.L.hole (.prog q) : Prod.L Cleap.Std.N.L Cleap.Std.N.L))
+    (k : Proj) (c d : Int) (r : Rel) (hd : Derives (E σ) (srcGuard x k c d r) .one) :
+    (postedAtom q k c d r).truth σ = true :=
+  PairEnvAtom.GCAs (α₁ := Cleap.Std.N.L) (α₂ := Cleap.Std.N.L) hσ hq he [k] [(c, .here)] rfl r d hd
+
+end Single
 
 /-! ## A number result (step G7, H1: a pair input with a number result)
 
@@ -195,3 +255,13 @@ info: 'Cleap.Bridge.PairEnvAtomMixed.guard_atom_value_n' depends on axioms: [pro
 -/
 #guard_msgs in
 #print axioms Cleap.Bridge.PairEnvAtomMixed.guard_atom_value_n
+/--
+info: 'Cleap.Bridge.PairEnvAtom.GSA' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Cleap.Bridge.PairEnvAtom.GSA
+/--
+info: 'Cleap.Bridge.PairEnvAtom.GCA' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Cleap.Bridge.PairEnvAtom.GCA
