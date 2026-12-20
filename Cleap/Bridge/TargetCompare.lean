@@ -8,6 +8,7 @@ doc/TASK-G7.md G7.1, H1; Fable's ruling on the G7 plan (E). A test command, emit
 
   `#compare_target gen hand` (the library frontiers must be equal)
   `#compare_target gen hand frontier_may_differ` (their difference is reported, to be pinned)
+  `… through M₁ M₂` (the hand target's helpers are also in the modules `Mᵢ`)
 
 compares a generated declaration `gen` with its hand-written target `hand`, both in the current
 module (the hand target's query is the same `@[logic]` definition the generator read):
@@ -42,9 +43,12 @@ def usedOf (env : Environment) (c : Name) : Array Name :=
     | none => #[]
   | none => #[]
 
-/-- Whether a constant is declared in the current module. -/
-def isLocal (env : Environment) (c : Name) : Bool :=
-  (env.getModuleIdxFor? c).isNone && env.contains c
+/-- Whether a constant is declared in the current module, or in one of the modules `mods` (the hand
+target's modules, `through …`). -/
+def isLocal (env : Environment) (c : Name) (mods : List Name := []) : Bool :=
+  env.contains c && match env.getModuleIdxFor? c with
+    | none => true
+    | some i => mods.contains (env.header.moduleNames[i.toNat]!)
 
 /-- Whether a constant, or a declaration it is an auxiliary of, was emitted by a command that
 records its origin (the pair source and graph requests). -/
@@ -56,8 +60,8 @@ def hasOrigin (env : Environment) : Name → Bool
 /-- Whether to look through a constant: a declaration of this module, except the query's own
 declarations made by `@[logic]` (`q.L`, `q.ctx`, `q.good`, …), which both proofs share and which
 count as part of the frontier. -/
-def expand (env : Environment) (q : Name) (c : Name) : Bool :=
-  isLocal env c && (!q.isPrefixOf c || hasOrigin env c)
+def expand (env : Environment) (q : Name) (mods : List Name) (c : Name) : Bool :=
+  isLocal env c mods && (!q.isPrefixOf c || hasOrigin env c)
 
 /-- Whether a constant is a theorem (a proof dependency; definitions and constructors the terms
 mention are not compared: two terms of one statement may differ in them, `rfl`-equal). -/
@@ -69,7 +73,8 @@ def isTheorem (env : Environment) (c : Name) : Bool :=
 /-- **The library frontier** of a proof: the constants reached through the declarations it looks
 through (`expand`), stopped at the first one it doesn't. Also returns the declarations looked
 through. -/
-partial def frontier (env : Environment) (q : Name) (roots : Array Name) : NameSet × NameSet := Id.run do
+partial def frontier (env : Environment) (q : Name) (mods : List Name) (roots : Array Name) :
+    NameSet × NameSet := Id.run do
   let mut seen : NameSet := {}
   let mut lib : NameSet := {}
   let mut looked : NameSet := {}
@@ -81,7 +86,7 @@ partial def frontier (env : Environment) (q : Name) (roots : Array Name) : NameS
       todo := rest
       if seen.contains c then continue
       seen := seen.insert c
-      if expand env q c then
+      if expand env q mods c then
         looked := looked.insert c
         todo := (usedOf env c).toList ++ todo
       else if isTheorem env c then
@@ -102,7 +107,8 @@ def axiomsOf (c : Name) : CoreM (List Name) := do
   return axs.toList.mergeSort (fun a b => a.toString ≤ b.toString)
 
 /-- `#compare_target gen hand [frontier_may_differ]`. -/
-syntax (name := compareTarget) "#compare_target " ident ident (" frontier_may_differ")? : command
+syntax (name := compareTarget)
+  "#compare_target " ident ident (" frontier_may_differ")? (" through " ident+)? : command
 
 /-- The generated query's namespace: the declaration's prefix (`q.graphCovers` → `q`). -/
 def queryOf (gen : Name) : Name := gen.getPrefix
@@ -112,6 +118,7 @@ def elabCompareTarget : CommandElab := fun stx => do
   let gen ← liftCoreM (realizeGlobalConstNoOverload stx[1])
   let hand ← liftCoreM (realizeGlobalConstNoOverload stx[2])
   let mayDiffer := !stx[3].isNone
+  let mods : List Name := if stx[4].isNone then [] else (stx[4][1].getArgs.map (·.getId)).toList
   let env ← getEnv
   let some gci := env.find? gen | throwError "#compare_target: `{gen}` not found"
   let some hci := env.find? hand | throwError "#compare_target: `{hand}` not found"
@@ -126,8 +133,8 @@ def elabCompareTarget : CommandElab := fun stx => do
         `{hand}`:{indentExpr gci.type}\nagainst{indentExpr hci.type}"
   -- 2. The library frontiers.
   let q := queryOf gen
-  let (gLib, gLoc) := frontier env q (proofRoots env gen)
-  let (hLib, _) := frontier env q (proofRoots env hand)
+  let (gLib, gLoc) := frontier env q mods (proofRoots env gen)
+  let (hLib, _) := frontier env q mods (proofRoots env hand)
   let onlyG := gLib.toList.filter (!hLib.contains ·) |>.mergeSort (fun a b => a.toString ≤ b.toString)
   let onlyH := hLib.toList.filter (!gLib.contains ·) |>.mergeSort (fun a b => a.toString ≤ b.toString)
   let frontLine ← if onlyG.isEmpty && onlyH.isEmpty then

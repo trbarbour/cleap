@@ -1,5 +1,6 @@
 import Cleap.Bridge.G5Pair
 import Cleap.Bridge.Binder
+import Cleap.Bridge.TargetCompare
 
 /-!
 # Cleap.Bridge.G6T2: a binder's type and the result's type are independent (step G6, T2)
@@ -27,8 +28,8 @@ namespace Cleap.Bridge.G6T2
 open Cleap.Tests (N)
 open KicsLean (Valuation Supply LinAtom)
 open Cleap.Source (Val Total Derives Le Env Tm)
-open Cleap.Bridge.Graph (selGraph CandRep LateRep Dom iface pairAt EnvReads envQuery OpenAt Binders
-  holeB pairB PubExt)
+open Cleap.Bridge.Graph (selGraph CandRep LateRep Dom iface pairAt numAt EnvReads envQuery OpenAt
+  Binders holeB pairB PubExt)
 open Cleap.Bridge.PairEnvKit (Real HoleScalar extE)
 open Cleap.Bridge.PairEnvAtom (letProj)
 open Cleap.Bridge.PairEnvJoint (Keeps)
@@ -37,8 +38,6 @@ open Cleap.Bridge (scalarView defaultSchedule Faithful)
 
 noncomputable section
 
-/-- The number a program reads at a root (the hole-realised number binder's decoder). -/
-abbrev numAt (σ : Valuation) (q : List Nat) : Val .nat := (holeB Cleap.Std.N.L q).dec σ
 
 /-! ## (a) A number binder, a pair result -/
 
@@ -47,6 +46,37 @@ namespace A
 set_option linter.unusedVariables false in
 /-- **T2 (a)**: the number `x` public, the pair `p` private, the result `p`. -/
 @[logic] def nq : N × N := let x : N := free; let p : N × N := free; atom!(x ≤ p.1) &> p
+
+/-! Since step G7.3: generated (a number public, a pair private: the extension rule). The hand parts
+below are H1's reference only, compared with these at the end of the section. -/
+
+/--
+info: nq.sourceA: the answers of `Cleap.Bridge.G6T2.A.nq` are exactly the observations of its source term (joint reading), registered as `source`:
+  let x := free; let p := free; atom!(x ≤ p.1) &> p
+-/
+#guard_msgs in
+#logic_pair_source nq -- pin
+/--
+info: #logic_graph Cleap.Bridge.G6T2.A.nq: public input x : N; private unknowns: p
+observation: the result, of type N × N
+nq.graph: the graph, relating each public input to the results it admits
+-/
+#guard_msgs in
+#logic_graph nq public x -- pin
+/--
+info: #logic_graph_sound Cleap.Bridge.G6T2.A.nq:
+  nq.soundAt: at each public input, every result the search represents is in the graph; it holds at every schedule
+  the closed soundness is `Cleap.Bridge.G6T2.A.nq.sourceA` (a private binder: no closed claim from the graph)
+-/
+#guard_msgs in
+#logic_graph_sound nq -- pin
+/--
+info: #logic_graph_covers Cleap.Bridge.G6T2.A.nq at `Cleap.Bridge.defaultSchedule`:
+  nq.coversAt: at each public input, every result in the graph is represented, assuming the schedule's resource growth and its solver's progress along a leaf
+  the closed coverage is `Cleap.Bridge.G6T2.A.nq.sourceA` (a private binder: no closed claim from the graph)
+-/
+#guard_msgs in
+#logic_graph_covers nq -- pin
 
 /-- The realisation of the public binding: the number hole on `[0]`. -/
 def Rx : Real (Cleap.Bridge.PairEnv.Binds.nil.snoc (.free : Tm [] .nat)) :=
@@ -161,9 +191,46 @@ theorem graph37 : selGraph [⟨0, .nat⟩] bodyA (Val.ofNat 2, ()) (.pair (Val.o
       (.guard (Derives.let_ (u := Val.ofNat 3) (.fst (.var (.pair (Le.refl _) .bot))) (.atom rfl rfl))
         (.var (Le.refl _)))⟩
 
+/--
+info: #compare_target Cleap.Bridge.G6T2.A.nq.graphSound against Cleap.Bridge.G6T2.A.graphSoundA:
+  statement: definitionally equal (default transparency)
+  library frontier: equal (18 constants)
+  generated closure: no hand declaration
+  axioms: [Quot.sound, propext]
+-/
+#guard_msgs in
+#compare_target nq.graphSound graphSoundA -- pin
+/--
+info: #compare_target Cleap.Bridge.G6T2.A.nq.graphCovers against Cleap.Bridge.G6T2.A.graphCoversA:
+  statement: definitionally equal (default transparency)
+  library frontier: equal (29 constants)
+  generated closure: no hand declaration
+  axioms: [Quot.sound, propext]
+-/
+#guard_msgs in
+#compare_target nq.graphCovers graphCoversA -- pin
+/--
+info: #compare_target Cleap.Bridge.G6T2.A.nq.soundAt against Cleap.Bridge.G6T2.A.soundAtA:
+  statement: definitionally equal (default transparency)
+  library frontier: equal (19 constants)
+  generated closure: no hand declaration
+  axioms: [Quot.sound, propext]
+-/
+#guard_msgs in
+#compare_target nq.soundAt soundAtA frontier_may_differ -- pin
+/--
+info: #compare_target Cleap.Bridge.G6T2.A.nq.coversAt against Cleap.Bridge.G6T2.A.coversAtA:
+  statement: definitionally equal (default transparency)
+  library frontier: differs; only generated: [And.left, And.right, Exists.elim]; only hand: []
+  generated closure: no hand declaration
+  axioms: [Quot.sound, propext]
+-/
+#guard_msgs in
+#compare_target nq.coversAt coversAtA frontier_may_differ -- pin
+
 theorem covers37 : ∃ σ, Dom nq.ctx (iface [0]) σ ∧ numAt σ [0] = Val.ofNat 2 ∧
     LateRep nq.ctx defaultSchedule nq.L scalarView σ (.pair (Val.ofNat 3) (Val.ofNat 7)) :=
-  coversAtA 2 _ graph37
+  nq.coversAt 2 _ graph37
 
 /-- ... and `(1, 7)` is not (`2 ≤ 1` fails; `2 ≤ 7`, the second field, would hold). -/
 theorem not_graph17 : ¬ selGraph [⟨0, .nat⟩] bodyA (Val.ofNat 2, ()) (.pair (Val.ofNat 1) (Val.ofNat 7)) := by
@@ -191,7 +258,7 @@ theorem not_graph17 : ¬ selGraph [⟨0, .nat⟩] bodyA (Val.ofNat 2, ()) (.pair
 
 theorem refused17 (σ : Valuation) (hx : numAt σ [0] = Val.ofNat 2) :
     ¬ CandRep nq.ctx nq.L scalarView σ (.pair (Val.ofNat 1) (Val.ofNat 7)) :=
-  fun hr => not_graph17 (soundAtA 2 σ _ hx hr)
+  fun hr => not_graph17 (nq.soundAt 2 σ _ hx hr)
 
 end A
 
@@ -200,6 +267,32 @@ end A
 namespace B
 
 open Cleap.Bridge.G5Pair (pubP pubP_reads envP ecP aP outerY postedP)
+
+/-! Since step G7.3: generated (a pair public, a number private, a number result: the program at the
+root is a number guard, read since step G7 by Fable's ruling B). `#logic_pair_source pqN` runs in
+`Cleap/Bridge/G5Pair.lean`. The hand parts below are H1's reference only. -/
+
+/--
+info: #logic_graph Cleap.Bridge.G5Pair.pqN: public input p : N × N; private unknowns: y
+observation: the result, of type N
+G5Pair.pqN.graph: the graph, relating each public input to the results it admits
+-/
+#guard_msgs in
+#logic_graph G5Pair.pqN public p -- pin
+/--
+info: #logic_graph_sound Cleap.Bridge.G5Pair.pqN:
+  G5Pair.pqN.soundAt: at each public input, every result the search represents is in the graph; it holds at every schedule
+  the closed soundness is `Cleap.Bridge.G5Pair.pqN.sourceA` (a private binder: no closed claim from the graph)
+-/
+#guard_msgs in
+#logic_graph_sound G5Pair.pqN -- pin
+/--
+info: #logic_graph_covers Cleap.Bridge.G5Pair.pqN at `Cleap.Bridge.defaultSchedule`:
+  G5Pair.pqN.coversAt: at each public input, every result in the graph is represented, assuming the schedule's resource growth and its solver's progress along a leaf
+  the closed coverage is `Cleap.Bridge.G5Pair.pqN.sourceA` (a private binder: no closed claim from the graph)
+-/
+#guard_msgs in
+#logic_graph_covers G5Pair.pqN -- pin
 
 /-- The result `y`, under `y` and `p`. -/
 def eB : Tm [.nat, .pair .nat .nat] .nat := .var .here
@@ -225,12 +318,9 @@ theorem hP (n : Nat) (σ : Valuation) (w : N) (_ : OK G5Pair.pqN.ctx σ) :
     KicsLean.JointSem.semA σ (G5Pair.pqN.R.run n Supply.root) = .value w ↔ GB n σ ∧ RB n σ w := by
   show KicsLean.JointSem.semA σ (G5Pair.pqN.L n Supply.root) = _ ↔ _
   rw [pqN_shape n]
-  show KicsLean.BranchTerm.semA σ (KicsLean.NonDet.guard _ (.atom aP) TB) = _ ↔ _
-  rw [KicsLean.BranchTerm.semA_guard,
-    show KicsLean.BranchTerm.semA σ TB = KicsLean.Semantics.sem σ TB from
-      KicsLean.BranchTerm.noAtom_semA σ (KicsLean.BranchTerm.noAtom_hole (α := Cleap.Std.N.L) (.prog [1]))]
-  unfold RB GB KicsLean.Instance
-  split <;> simp_all
+  -- Since step G7 the argument is the library's `guard_atom_value_n`, which the generator uses.
+  exact Cleap.Bridge.PairEnvAtomMixed.guard_atom_value_n σ _ aP
+    (KicsLean.BranchTerm.noAtom_hole (α := Cleap.Std.N.L) (.prog [1])) w
 
 theorem outerY_reads (n : Nat) {σ : Valuation} (hσ : OK G5Pair.pqN.ctx σ) :
     ∀ u i, outerY u = some i → ((envP n σ).get u).num? = KicsLean.N.L.decode (σ i) := by
@@ -284,6 +374,47 @@ theorem coversAtB (k j : Nat) (v : Val .nat)
   Cleap.Bridge.Graph.coversAt_pair pubP_reads (fun _ => rfl) (by decide) graphCoversB
     (Total.pair (Total.ofNat k) (Total.ofNat j)) v hg
 
+/--
+info: #compare_target Cleap.Bridge.G5Pair.pqN.graphSound against Cleap.Bridge.G6T2.B.graphSoundB:
+  statement: definitionally equal (default transparency)
+  library frontier: equal (18 constants)
+  generated closure: no hand declaration
+  axioms: [Quot.sound, propext]
+-/
+#guard_msgs in
+#compare_target G5Pair.pqN.graphSound graphSoundB through Cleap.Bridge.G5Pair -- pin
+/--
+info: #compare_target Cleap.Bridge.G5Pair.pqN.graphCovers against Cleap.Bridge.G6T2.B.graphCoversB:
+  statement: definitionally equal (default transparency)
+  library frontier: equal (27 constants)
+  generated closure: no hand declaration
+  axioms: [Quot.sound, propext]
+-/
+#guard_msgs in
+#compare_target G5Pair.pqN.graphCovers graphCoversB through Cleap.Bridge.G5Pair -- pin
+/--
+info: #compare_target Cleap.Bridge.G5Pair.pqN.soundAt against Cleap.Bridge.G6T2.B.soundAtB:
+  statement: definitionally equal (default transparency)
+  library frontier: equal (19 constants)
+  generated closure: no hand declaration
+  axioms: [Quot.sound, propext]
+-/
+#guard_msgs in
+#compare_target G5Pair.pqN.soundAt soundAtB frontier_may_differ through Cleap.Bridge.G5Pair -- pin
+/--
+info: #compare_target Cleap.Bridge.G5Pair.pqN.coversAt against Cleap.Bridge.G6T2.B.coversAtB:
+  statement: definitionally equal (default transparency)
+  library frontier: differs; only generated: [And.left,
+ And.right,
+ Cleap.Bridge.Graph.coversAt_binders_dec,
+ Exists.elim,
+ trivial]; only hand: [Cleap.Bridge.Graph.coversAt_pair]
+  generated closure: no hand declaration
+  axioms: [Quot.sound, propext]
+-/
+#guard_msgs in
+#compare_target G5Pair.pqN.coversAt coversAtB frontier_may_differ through Cleap.Bridge.G5Pair -- pin
+
 /-- At `p = (3, 7)`, `y = 5` is a value (`3 ≤ 5`)... -/
 theorem graph5 : selGraph [⟨0, .pair .nat .nat⟩] bodyB (.pair (Val.ofNat 3) (Val.ofNat 7), ()) (Val.ofNat 5) :=
   ⟨Total.ofNat 5, Derives.let_ (u := Val.ofNat 5) .free
@@ -292,7 +423,7 @@ theorem graph5 : selGraph [⟨0, .pair .nat .nat⟩] bodyB (.pair (Val.ofNat 3) 
 
 theorem covers5 : ∃ σ, Dom G5Pair.pqN.ctx (iface [0]) σ ∧ pairAt σ [0] = .pair (Val.ofNat 3) (Val.ofNat 7) ∧
     LateRep G5Pair.pqN.ctx defaultSchedule G5Pair.pqN.L scalarView σ (Val.ofNat 5) :=
-  coversAtB 3 7 _ graph5
+  G5Pair.pqN.coversAt 3 7 _ graph5
 
 /-- ... and `y = 2` is not (`3 ≤ 2` fails; `7`, the second field, is irrelevant). -/
 theorem not_graph2 : ¬ selGraph [⟨0, .pair .nat .nat⟩] bodyB (.pair (Val.ofNat 3) (Val.ofNat 7), ()) (Val.ofNat 2) := by
@@ -319,7 +450,7 @@ theorem not_graph2 : ¬ selGraph [⟨0, .pair .nat .nat⟩] bodyB (.pair (Val.of
 
 theorem refused2 (σ : Valuation) (hp : pairAt σ [0] = .pair (Val.ofNat 3) (Val.ofNat 7)) :
     ¬ CandRep G5Pair.pqN.ctx G5Pair.pqN.L scalarView σ (Val.ofNat 2) :=
-  fun hr => not_graph2 (soundAtB 3 7 σ _ hp hr)
+  fun hr => not_graph2 (G5Pair.pqN.soundAt 3 7 σ _ hp hr)
 
 end B
 

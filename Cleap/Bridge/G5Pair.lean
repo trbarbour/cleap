@@ -55,7 +55,7 @@ error: logic: `Prod.fst` is lifted only as an `atom!` operand applied to a varia
 -- representation, H3), and the graph requests take the joint route (one public pair, one private
 -- scalar): everything below the hand parts is generated.
 /--
-information: Cleap.Bridge.G5Pair.pq.sourceA: one application of `Cleap.Bridge.PairEnvJoint.SourceLevelA.env_rule2` (joint); key: Cleap.Bridge.G5Pair.pq.guard_shape; realisation: binding 1: free, the pair hole on [0], binding 2: free, the hole on [1]
+info: Cleap.Bridge.G5Pair.pq.sourceA: one application of `Cleap.Bridge.PairEnvJoint.SourceLevelA.env_rule2` (joint); key: Cleap.Bridge.G5Pair.pq.guard_shape; realisation: binding 1: free, the pair hole on [0], binding 2: free, the hole on [1]
 guard: an atom of 2 terms (0, the number on [1]; fields of the pair on [0]) (GSAm, GCAm; keeps the realisation)
 result: keeps the realisation
 registered as `source`
@@ -63,7 +63,7 @@ registered as `source`
 #guard_msgs in
 #logic_pair_source pq -- pin
 /--
-information: #logic_graph Cleap.Bridge.G5Pair.pq: 1 public binder(s), in source order (step G7; the joint route): p (leading unknown 0, the pair hole on [0], read by `pairAt`)
+info: #logic_graph Cleap.Bridge.G5Pair.pq: 1 public binder(s), in source order (step G7; the joint route): p (leading unknown 0, the pair hole on [0], read by `pairAt`)
 private binder: one, the number hole on [1] (realised by the extension rule, `realises_priv`)
 readers: the joint readers of `#logic_pair_source`, keyed by `Cleap.Bridge.G5Pair.pq.guard_shape`; the environment reads only the public roots (`Cleap.Bridge.G5Pair.pq.envReads`)
 added: [Cleap.Bridge.G5Pair.pq.sel,
@@ -78,14 +78,14 @@ added: [Cleap.Bridge.G5Pair.pq.sel,
 #guard_msgs in
 #logic_graph pq public p -- pin
 /--
-information: #logic_graph_sound Cleap.Bridge.G5Pair.pq: the joint route, 1 public binder(s); one application of `Cleap.Bridge.Graph.graphSound_of_readers_priv` to the joint readers; the user's statement by D2 (`soundAt_binders`)
+info: #logic_graph_sound Cleap.Bridge.G5Pair.pq: the joint route, 1 public binder(s); one application of `Cleap.Bridge.Graph.graphSound_of_readers_priv` to the joint readers; the user's statement by D2 (`soundAt_binders`)
   the closed soundness is `Cleap.Bridge.G5Pair.pq.sourceA` (a private binder: no closed claim from the graph)
 added: [Cleap.Bridge.G5Pair.pq.graphSound, Cleap.Bridge.G5Pair.pq.soundAt]
 -/
 #guard_msgs in
 #logic_graph_sound pq -- pin
 /--
-information: #logic_graph_covers Cleap.Bridge.G5Pair.pq at Cleap.Bridge.defaultSchedule: the joint route, 1 public binder(s); one application of `Cleap.Bridge.Graph.graphCovers_of_readers_ext` to the joint readers, which keep the valuation (`Keeps`), with the extension `realises_priv` (`PubExt`: agreement, earlier observations, the domain at the end), from the schedule facts `Cleap.Bridge.defaultSchedule_resource` and `Cleap.Bridge.defaultSchedule_leaf`; the user's statement by D2 (`coversAt_binders_dec`)
+info: #logic_graph_covers Cleap.Bridge.G5Pair.pq at Cleap.Bridge.defaultSchedule: the joint route, 1 public binder(s); one application of `Cleap.Bridge.Graph.graphCovers_of_readers_ext` to the joint readers, which keep the valuation (`Keeps`), with the extension `realises_priv` (`PubExt`: agreement, earlier observations, the domain at the end), from the schedule facts `Cleap.Bridge.defaultSchedule_resource` and `Cleap.Bridge.defaultSchedule_leaf`; the user's statement by D2 (`coversAt_binders_dec`)
   the closed coverage is `Cleap.Bridge.G5Pair.pq.sourceA` (a private binder: no closed claim from the graph)
 added: [Cleap.Bridge.G5Pair.pq.graphCovers, Cleap.Bridge.G5Pair.pq.coversAt]
 -/
@@ -96,7 +96,7 @@ added: [Cleap.Bridge.G5Pair.pq.graphCovers, Cleap.Bridge.G5Pair.pq.coversAt]
 
 -- Since step G7 (Fable's ruling B) a number guard of an atom is read too (a number result).
 /--
-information: Cleap.Bridge.G5Pair.pqN.sourceA: one application of `Cleap.Bridge.PairEnvJoint.SourceLevelA.env_rule2` (joint); key: Cleap.Bridge.G5Pair.pqN.guard_shape; realisation: binding 1: free, the pair hole on [0], binding 2: free, the hole on [1]
+info: Cleap.Bridge.G5Pair.pqN.sourceA: one application of `Cleap.Bridge.PairEnvJoint.SourceLevelA.env_rule2` (joint); key: Cleap.Bridge.G5Pair.pqN.guard_shape; realisation: binding 1: free, the pair hole on [0], binding 2: free, the hole on [1]
 guard: an atom of 2 terms (0, the number on [1]; fields of the pair on [0]) (GSAm, GCAm; keeps the realisation)
 result: keeps the realisation
 registered as `source`
@@ -247,7 +247,7 @@ theorem coversAtP : ∀ (k j : Nat) v, selGraph selP bodyP (.pair (Val.ofNat k) 
 /-! ## H1: the generated statements against the hand targets -/
 
 /--
-information: #compare_target Cleap.Bridge.G5Pair.pq.graphSound against Cleap.Bridge.G5Pair.graphSoundP:
+info: #compare_target Cleap.Bridge.G5Pair.pq.graphSound against Cleap.Bridge.G5Pair.graphSoundP:
   statement: definitionally equal (default transparency)
   library frontier: equal (19 constants)
   generated closure: no hand declaration
@@ -256,7 +256,7 @@ information: #compare_target Cleap.Bridge.G5Pair.pq.graphSound against Cleap.Bri
 #guard_msgs in
 #compare_target pq.graphSound graphSoundP -- pin
 /--
-information: #compare_target Cleap.Bridge.G5Pair.pq.graphCovers against Cleap.Bridge.G5Pair.graphCoversP:
+info: #compare_target Cleap.Bridge.G5Pair.pq.graphCovers against Cleap.Bridge.G5Pair.graphCoversP:
   statement: definitionally equal (default transparency)
   library frontier: equal (30 constants)
   generated closure: no hand declaration
@@ -265,7 +265,7 @@ information: #compare_target Cleap.Bridge.G5Pair.pq.graphCovers against Cleap.Br
 #guard_msgs in
 #compare_target pq.graphCovers graphCoversP -- pin
 /--
-information: #compare_target Cleap.Bridge.G5Pair.pq.soundAt against Cleap.Bridge.G5Pair.soundAtP:
+info: #compare_target Cleap.Bridge.G5Pair.pq.soundAt against Cleap.Bridge.G5Pair.soundAtP:
   statement: definitionally equal (default transparency)
   library frontier: differs; only generated: [Cleap.Bridge.Graph.soundAt_binders]; only hand: [Cleap.Bridge.Graph.soundAt_env]
   generated closure: no hand declaration
@@ -274,7 +274,7 @@ information: #compare_target Cleap.Bridge.G5Pair.pq.soundAt against Cleap.Bridge
 #guard_msgs in
 #compare_target pq.soundAt soundAtP frontier_may_differ -- pin
 /--
-information: #compare_target Cleap.Bridge.G5Pair.pq.coversAt against Cleap.Bridge.G5Pair.coversAtP:
+info: #compare_target Cleap.Bridge.G5Pair.pq.coversAt against Cleap.Bridge.G5Pair.coversAtP:
   statement: definitionally equal (default transparency)
   library frontier: differs; only generated: [Cleap.Bridge.Graph.coversAt_binders_dec,
  trivial]; only hand: [Cleap.Bridge.Graph.coversAt_env, Cleap.Bridge.Graph.dec_agree, Cleap.Bridge.Graph.dom_of_total]
