@@ -259,6 +259,12 @@ def pairAt (σ : Valuation) (p : List Nat) : Val (.pair .nat .nat) :=
   Cleap.Bridge.PairEnv.valOf (a := .pair .nat .nat) σ
     (KicsLean.NonDet.hole (.prog p) : Prod.L Cleap.Std.N.L Cleap.Std.N.L)
 
+/-- **The number the program reads at a root** (step G7): the meaning of the number hole there, the
+decoder of the hole-realised number binder (`holeB Cleap.Std.N.L`, by `rfl`). A generated statement
+over a number binder of the joint route uses it, beside `pairAt`; no bridge class appears in it. -/
+def numAt (σ : Valuation) (p : List Nat) : Val .nat :=
+  Cleap.Bridge.PairEnv.valOf (a := .nat) σ (KicsLean.NonDet.hole (.prog p) : Cleap.Std.N.L)
+
 /-- With one public binder, the input read off agreeing valuations is the same. -/
 theorem dec_agree {t : Ty} {X : Interface} {env : Nat → Valuation → Env [t]} (hX : EnvReads X env)
     (dec : Valuation → Val t) (henv : ∀ σ, env 0 σ = .cons (dec σ) .nil) :

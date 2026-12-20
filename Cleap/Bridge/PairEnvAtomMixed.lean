@@ -39,6 +39,24 @@ def postedTermsM {Γ : Ctx} (q : List Nat) (outer : Var Γ .nat → Option ID) (
     | .inr u, some ts => (outer u).map fun i => (i, c) :: ts
     | _, none => none
 
+/-- **Subsumption** (step G7, H3; Fable's ruling A): with no outer variable posting anything, the
+mixed key side is the pair-only one of step V14. So the one operand representation (binder and path)
+needs one key function; the two proof paths differ only in which reader closes the guard. -/
+theorem postedTermsM_none {Γ : Ctx} (q : List Nat) (ks : List Proj) :
+    ∀ ops : List (Int × Var (extCtx Γ ks) .nat),
+      postedTermsM q (fun _ => none) ks ops = postedTerms q ks ops
+  | [] => rfl
+  | (c, v) :: ops => by
+    simp only [postedTermsM, postedTerms, postedTermsM_none q ks ops]
+    split <;> simp_all
+
+/-- **The outer variables by position** (step G7, H3): the ID the variable at de Bruijn position
+`i` posts is `l[i]`, `none` past the end. A library function, so a generated reader names a table,
+not a pattern match of its own (Fable's ruling A; `checkNoOrphanMatcher`). -/
+def outerL : {Γ : Ctx} → {a : Ty} → List (Option ID) → Var Γ a → Option ID
+  | _, _, l, .here => l.headD none
+  | _, _, l, .there v => outerL l.tail v
+
 /-- **The operand list, mixed**: where each field reads as its ID decodes and each outer variable
 as the ID `outer` gives it decodes, the source sum is the runtime sum of the posted terms. -/
 theorem linVal_eq_sumReadM {σ : Valuation} {q : List Nat} {w₁ w₂ : Val .nat}
@@ -133,6 +151,21 @@ theorem GCAm {σ : Valuation} (hσ : OK S σ)
 
 end Owner
 
+/-! ## A number result (step G7, H1: a pair input with a number result)
+
+The joint meaning of a number guard of an atom: the body's, where the atom is true (the number
+language's counterpart of `PairEnvAtom.guard_atom_value`). Lets `#logic_pair_source` read a query
+whose program at the root is `N.L.guard g (.atom a) t` (Fable's ruling B on G7). -/
+
+theorem guard_atom_value_n (σ : Valuation) (g : ID) (a : LinAtom) {t : Cleap.Std.N.L}
+    (ht : BranchTerm.NoAtom t) (w : Cleap.Tests.N) :
+    JointSem.semA σ (Cleap.Std.N.L.guard g (.atom a) t) = .value w ↔
+      a.truth σ = true ∧ Instance σ t w := by
+  show BranchTerm.semA σ (NonDet.guard g (.atom a) t) = _ ↔ _
+  rw [BranchTerm.semA_guard, BranchTerm.noAtom_semA σ ht]
+  unfold Instance
+  split <;> simp_all
+
 end Cleap.Bridge.PairEnvAtomMixed
 
 /-! ## Axioms (pinned) -/
@@ -152,3 +185,13 @@ info: 'Cleap.Bridge.PairEnvAtomMixed.GCAm' depends on axioms: [propext, Quot.sou
 -/
 #guard_msgs in
 #print axioms Cleap.Bridge.PairEnvAtomMixed.GCAm
+/--
+info: 'Cleap.Bridge.PairEnvAtomMixed.postedTermsM_none' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Cleap.Bridge.PairEnvAtomMixed.postedTermsM_none
+/--
+info: 'Cleap.Bridge.PairEnvAtomMixed.guard_atom_value_n' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms Cleap.Bridge.PairEnvAtomMixed.guard_atom_value_n
