@@ -522,17 +522,20 @@ def bodyResTy (q : Name) : MetaM Expr := do
   return ty.appArg!
 
 /-- The report's line on `q.graph_iff`: the readable predicate, or why there is none. -/
-def graphIffLine (q : Name) (why? : Option String) : MetaM MessageData := do
+def graphIffLine (q : Name) (input : String) (why? : Option String) : MetaM MessageData := do
   match why? with
   | some why => return m!"{MessageData.ofConstName (q ++ `graph_iff)}: not generated: the body is not a guard of atoms over \
       the public input with a result built from it ({why}); the claims stay over the source term"
   | none =>
     let ty ← inferType (mkConst (q ++ `graph_iff))
-    forallTelescope ty fun _ body => do
+    forallTelescope ty fun ys body => do
+      let v ← match ys.back? with
+        | some y => pure (toString (← y.fvarId!.getUserName))
+        | none => pure "v"
       let rhs := match body.iff? with | some (_, r) => r | none => body
       let txt := toString (← withOptions (fun o => o.setBool `pp.fieldNotation false) (ppExpr rhs))
-      return m!"{MessageData.ofConstName (q ++ `graph_iff)}: in the graph exactly when \
-        {txt.replace "Cleap.Source." ""}"
+      return m!"{MessageData.ofConstName (q ++ `graph_iff)}: at the input {input}, the result {v} \
+        is in the graph exactly when {txt.replace "Cleap.Source." ""}"
 
 /-- The statement binders of the public inputs: the source's names of the leading unknowns. -/
 def inputIdents (q : Name) (pos : List Nat) : MetaM (List Ident) := do
@@ -618,7 +621,7 @@ def runGraph (q : Name) (xs : Array Name) : TermElabM Report := do
   let input ← numInput xs
   let env := (xs.map fun (x : Ident) => SVal.num ⟨x.raw⟩).reverse
   let why? ← emitGraphIff graphCmd q xs.toArray input env (← bodyResTy q)
-  let iffLine ← graphIffLine q why?
+  let iffLine ← graphIffLine q (", ".intercalate (xs.map (toString ·.getId))) why?
   -- S3, S4: the report.
   let names ← leadingUnknowns q
   let lines := pubs.map fun pb =>

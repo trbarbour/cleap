@@ -140,6 +140,7 @@ info: #logic_graph Cleap.Bridge.G2Query.succFreeSw: 1 public binder(s), in sourc
   x: leading unknown 1, root [1]
 private leading unknowns: [y (0)]
 names: read off the binders of `LogicSkel.Cleap.Bridge.G2Query.succFreeSw`, as the elaborator recorded them; positions and roots are checked by the kernel (`Cleap.Bridge.G2Query.succFreeSw.opened`, `Cleap.Bridge.G2Query.succFreeSw.pubsTyped`)
+Cleap.Bridge.G2Query.succFreeSw.graph_iff: not generated: the body is not a guard of atoms over the public input with a result built from it (a local binding or a private unknown before the result); the claims stay over the source term
 added: [Cleap.Bridge.G2Query.succFreeSw.pubs,
  Cleap.Bridge.G2Query.succFreeSw.sel,
  Cleap.Bridge.G2Query.succFreeSw.body,
@@ -194,6 +195,7 @@ info: #logic_graph Cleap.Bridge.G2Query.succFreeRn: 1 public binder(s), in sourc
   a: leading unknown 0, root [0]
 private leading unknowns: [b (1)]
 names: read off the binders of `LogicSkel.Cleap.Bridge.G2Query.succFreeRn`, as the elaborator recorded them; positions and roots are checked by the kernel (`Cleap.Bridge.G2Query.succFreeRn.opened`, `Cleap.Bridge.G2Query.succFreeRn.pubsTyped`)
+Cleap.Bridge.G2Query.succFreeRn.graph_iff: not generated: the body is not a guard of atoms over the public input with a result built from it (a local binding or a private unknown before the result); the claims stay over the source term
 added: [Cleap.Bridge.G2Query.succFreeRn.pubs,
  Cleap.Bridge.G2Query.succFreeRn.sel,
  Cleap.Bridge.G2Query.succFreeRn.body,
@@ -218,6 +220,7 @@ info: #logic_graph Cleap.Bridge.G2Query.succFreeY: 1 public binder(s), in source
   y: leading unknown 1, root [1]
 private leading unknowns: [x (0)]
 names: read off the binders of `LogicSkel.Cleap.Bridge.G2Query.succFreeY`, as the elaborator recorded them; positions and roots are checked by the kernel (`Cleap.Bridge.G2Query.succFreeY.opened`, `Cleap.Bridge.G2Query.succFreeY.pubsTyped`)
+Cleap.Bridge.G2Query.succFreeY.graph_iff: not generated: the body is not a guard of atoms over the public input with a result built from it (a local binding or a private unknown before the result); the claims stay over the source term
 added: [Cleap.Bridge.G2Query.succFreeY.pubs,
  Cleap.Bridge.G2Query.succFreeY.sel,
  Cleap.Bridge.G2Query.succFreeY.body,
@@ -263,6 +266,7 @@ info: #logic_graph Cleap.Bridge.G2Query.constQ: 1 public binder(s), in source or
   x: leading unknown 0, root [0] (not read by the program: an unconstrained input; root from allocation)
 private leading unknowns: []
 names: read off the binders of `LogicSkel.Cleap.Bridge.G2Query.constQ`, as the elaborator recorded them; positions and roots are checked by the kernel (`Cleap.Bridge.G2Query.constQ.opened`, `Cleap.Bridge.G2Query.constQ.pubsTyped`)
+Cleap.Bridge.G2Query.constQ.graph_iff: not generated: the body is not a guard of atoms over the public input with a result built from it (a result that is not built from the inputs (`succ`)); the claims stay over the source term
 added: [Cleap.Bridge.G2Query.constQ.pubs,
  Cleap.Bridge.G2Query.constQ.sel,
  Cleap.Bridge.G2Query.constQ.body,
@@ -341,6 +345,7 @@ info: #logic_graph Cleap.Bridge.G2Query.leafQ: 1 public binder(s), in source ord
   x: leading unknown 0, root [0]
 private leading unknowns: [y (1)]
 names: read off the binders of `LogicSkel.Cleap.Bridge.G2Query.leafQ`, as the elaborator recorded them; positions and roots are checked by the kernel (`Cleap.Bridge.G2Query.leafQ.opened`, `Cleap.Bridge.G2Query.leafQ.pubsTyped`)
+Cleap.Bridge.G2Query.leafQ.graph_iff: not generated: the body is not a guard of atoms over the public input with a result built from it (a local binding or a private unknown before the result); the claims stay over the source term
 added: [Cleap.Bridge.G2Query.leafQ.pubs,
  Cleap.Bridge.G2Query.leafQ.sel,
  Cleap.Bridge.G2Query.leafQ.body,

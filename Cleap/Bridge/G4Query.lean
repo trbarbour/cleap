@@ -14,7 +14,8 @@ and the negative side, by hand (M10).
 
 * **T1 (G4.0).** What still refuses: a pair input next to a number input, an unused pair binding
   (the mutant), and the graph requests before the graph.
-* **M3, readable** (`qa.graph_iff`): at input `(k, j)` the graph holds exactly for `(k, j)` when
+* **M3, readable** (`qa.graph_iff`, generated since step U1; the hand proof is kept as
+  `qa.graph_iff_hand`, a reference): at input `(k, j)` the graph holds exactly for `(k, j)` when
   `k ≥ 1`. With the generated `qa.soundAt`/`qa.coversAt`: every represented result is the input and
   its first field is at least 1 (`sound_readable`); for `k ≥ 1` the input is covered at a valuation
   whose public pair is the input (`covers_readable`).
@@ -101,6 +102,7 @@ info: #logic_graph Cleap.Bridge.G4Query.qp: 1 public binder, a pair (step G4; th
   p: leading unknown 0, root [0], read by the pair hole (`Cleap.Bridge.Graph.pairAt`)
 private leading unknowns: []
 readers: the joint readers of `#logic_pair_source`, keyed by `Cleap.Bridge.G4Query.qp.guard_shape`; the environment reads only the public root (`Cleap.Bridge.G4Query.qp.envReads`)
+qp.graph_iff: at the input (k, j), the result v is in the graph exactly when 2 ≤ k ∧ v = Val.pair (Val.ofNat k) (Val.ofNat j)
 added: [Cleap.Bridge.G4Query.qp.sel,
  Cleap.Bridge.G4Query.qp.body,
  Cleap.Bridge.G4Query.qp.opened,
@@ -108,13 +110,15 @@ added: [Cleap.Bridge.G4Query.qp.sel,
  Cleap.Bridge.G4Query.qp.env,
  Cleap.Bridge.G4Query.qp.envReads,
  Cleap.Bridge.G4Query.qp.graph,
- Cleap.Bridge.G4Query.qp.pubTyped]
+ Cleap.Bridge.G4Query.qp.pubTyped,
+ Cleap.Bridge.G4Query.qp.graph_iff]
 ---
-info: registration: command `Cleap.Bridge.GraphGenPair.elabLogicGraphPair`: recorded 8, types 0, source 0, auxiliaries 0, known 0, remainder 0
+info: registration: command `Cleap.Bridge.GraphGenPair.elabLogicGraphPair`: recorded 9, types 0, source 0, auxiliaries 0, known 0, remainder 0
   recorded Cleap.Bridge.G4Query.qp.body (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.G4Query.qp.env (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.G4Query.qp.envReads (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.G4Query.qp.graph (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.G4Query.qp.graph_iff (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.G4Query.qp.opened (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.G4Query.qp.pub (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.G4Query.qp.pubTyped (Cleap.Meta.generatedProofExt)
@@ -127,11 +131,15 @@ info: registration: command `Cleap.Bridge.GraphGenPair.elabLogicGraphPair`: reco
 /--
 info: #logic_graph_sound Cleap.Bridge.G4Query.qp: a public pair at [0]; one application of `Cleap.Bridge.Graph.graphSound_of_readers` to the joint readers
 Cleap.Bridge.G4Query.qp.soundOfGraph: the closed source soundness, by hiding the input (`sourceSound_of_graphSound_real`)
-added: [Cleap.Bridge.G4Query.qp.graphSound, Cleap.Bridge.G4Query.qp.soundAt, Cleap.Bridge.G4Query.qp.soundOfGraph]
+added: [Cleap.Bridge.G4Query.qp.graphSound,
+ Cleap.Bridge.G4Query.qp.soundAt,
+ Cleap.Bridge.G4Query.qp.soundOfGraph,
+ Cleap.Bridge.G4Query.qp.soundAtRead]
 ---
-info: registration: command `Cleap.Bridge.GraphGenPair.elabLogicGraphSoundPair`: recorded 3, types 0, source 0, auxiliaries 0, known 0, remainder 0
+info: registration: command `Cleap.Bridge.GraphGenPair.elabLogicGraphSoundPair`: recorded 4, types 0, source 0, auxiliaries 0, known 0, remainder 0
   recorded Cleap.Bridge.G4Query.qp.graphSound (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.G4Query.qp.soundAt (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.G4Query.qp.soundAtRead (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.G4Query.qp.soundOfGraph (Cleap.Meta.generatedProofExt)
 -/
 #guard_msgs in
@@ -141,11 +149,15 @@ info: registration: command `Cleap.Bridge.GraphGenPair.elabLogicGraphSoundPair`:
 /--
 info: #logic_graph_covers Cleap.Bridge.G4Query.qp at Cleap.Bridge.defaultSchedule: a public pair at [0]; one application of `Cleap.Bridge.Graph.graphCovers_of_readers` to the joint readers, which keep the valuation (`Keeps`, M1), from the schedule facts `Cleap.Bridge.defaultSchedule_resource` and `Cleap.Bridge.defaultSchedule_leaf`
 Cleap.Bridge.G4Query.qp.coveredOfGraph: the closed coverage, by hiding the input (`covered_of_graphCovers_real`)
-added: [Cleap.Bridge.G4Query.qp.graphCovers, Cleap.Bridge.G4Query.qp.coversAt, Cleap.Bridge.G4Query.qp.coveredOfGraph]
+added: [Cleap.Bridge.G4Query.qp.graphCovers,
+ Cleap.Bridge.G4Query.qp.coversAt,
+ Cleap.Bridge.G4Query.qp.coveredOfGraph,
+ Cleap.Bridge.G4Query.qp.coversAtRead]
 ---
-info: registration: command `Cleap.Bridge.GraphGenPair.elabLogicGraphCoversPair`: recorded 3, types 0, source 0, auxiliaries 0, known 0, remainder 0
+info: registration: command `Cleap.Bridge.GraphGenPair.elabLogicGraphCoversPair`: recorded 4, types 0, source 0, auxiliaries 0, known 0, remainder 0
   recorded Cleap.Bridge.G4Query.qp.coveredOfGraph (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.G4Query.qp.coversAt (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.G4Query.qp.coversAtRead (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.G4Query.qp.graphCovers (Cleap.Meta.generatedProofExt)
 -/
 #guard_msgs in
@@ -159,8 +171,10 @@ theorem int_le_iff (k : Nat) : decide ((-1 : Int) * (k : Int) + 0 + 1 ≤ 0) = t
   exact ⟨fun h => Int.ofNat_le.mp (Int.le_of_sub_nonpos h),
     fun h => Int.sub_nonpos_of_le (Int.ofNat_le.mpr h)⟩
 
-/-- **The user's graph at `(k, j)`** (M3): exactly `(k, j)`, when `k ≥ 1`. -/
-theorem qa.graph_iff (k j : Nat) (v : Val (.pair .nat .nat)) :
+/-- **The user's graph at `(k, j)`, by hand** (M3): exactly `(k, j)`, when `k ≥ 1`. Kept as a
+reference only (step U1, T4): the generator now emits `qa.graph_iff` (U1.4), whose statement is this
+one (`graph_iff_generated` below); the uses below are of the generated theorem. -/
+theorem qa.graph_iff_hand (k j : Nat) (v : Val (.pair .nat .nat)) :
     selGraph qa.sel qa.body (.pair (.ofNat k) (.ofNat j), ()) v ↔
       1 ≤ k ∧ v = .pair (.ofNat k) (.ofNat j) := by
   constructor
@@ -188,6 +202,15 @@ theorem qa.graph_iff (k j : Nat) (v : Val (.pair .nat .nat)) :
     refine .let_ (.fst (.var (.pair (Le.refl _) .bot)))
       (Derives.atom_one_iff.mpr ⟨_, ?_, (int_le_iff k).mpr hk⟩)
     simp only [linVal, Env.get, Cleap.Source.Checked.num_ofNat]; rfl
+
+/-- **U1 G1**: the generated `qa.graph_iff` states the hand theorem, verbatim (`rfl` between the
+types). -/
+theorem graph_iff_generated : type_of% @qa.graph_iff = type_of% @qa.graph_iff_hand := rfl
+
+/-- **U1 G2**: the generated read claims are the hand ones below, in statement. -/
+example : type_of% @qa.soundAtRead = ∀ (k j : Nat) (σ : Valuation) (v : Val (.pair .nat .nat)),
+    pairAt σ qa.pub = .pair (.ofNat k) (.ofNat j) →
+    CandRep qa.ctx qa.L Cleap.Bridge.scalarView σ v → 1 ≤ k ∧ v = .pair (.ofNat k) (.ofNat j) := rfl
 
 /-- **M3, soundness, as read**: at a valuation whose public pair is `(k, j)`, every represented
 result is `(k, j)`, and `k ≥ 1`. -/
@@ -581,7 +604,7 @@ info: 'Cleap.Bridge.G4Query.covers_readable' depends on axioms: [propext, Quot.s
 -/
 #guard_msgs in #print axioms covers_readable
 /--
-info: 'Cleap.Bridge.G4Query.c5' depends on axioms: [propext]
+info: 'Cleap.Bridge.G4Query.c5' depends on axioms: [propext, Quot.sound]
 -/
 #guard_msgs in #print axioms c5
 /--

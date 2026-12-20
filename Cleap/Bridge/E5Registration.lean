@@ -1201,6 +1201,7 @@ info: #logic_graph Cleap.Bridge.E5Registration.e5g: 1 public binder(s), in sourc
   x: leading unknown 0, root [0]
 private leading unknowns: []
 names: read off the binders of `LogicSkel.Cleap.Bridge.E5Registration.e5g`, as the elaborator recorded them; positions and roots are checked by the kernel (`Cleap.Bridge.E5Registration.e5g.opened`, `Cleap.Bridge.E5Registration.e5g.pubsTyped`)
+Cleap.Bridge.E5Registration.e5g.graph_iff: not generated: the body is not a guard of atoms over the public input with a result built from it (a result that is not built from the inputs (`succ`)); the claims stay over the source term
 added: [Cleap.Bridge.E5Registration.e5g.pubs,
  Cleap.Bridge.E5Registration.e5g.sel,
  Cleap.Bridge.E5Registration.e5g.body,
@@ -1300,6 +1301,7 @@ info: #logic_graph Cleap.Bridge.E5Registration.e5g2: 2 public binder(s), in sour
   y: leading unknown 1, root [1]
 private leading unknowns: []
 names: read off the binders of `LogicSkel.Cleap.Bridge.E5Registration.e5g2`, as the elaborator recorded them; positions and roots are checked by the kernel (`Cleap.Bridge.E5Registration.e5g2.opened`, `Cleap.Bridge.E5Registration.e5g2.pubsTyped`)
+Cleap.Bridge.E5Registration.e5g2.graph_iff: not generated: the body is not a guard of atoms over the public input with a result built from it (a result that is not built from the inputs (`succ`)); the claims stay over the source term
 added: [Cleap.Bridge.E5Registration.e5g2.pubs,
  Cleap.Bridge.E5Registration.e5g2.sel,
  Cleap.Bridge.E5Registration.e5g2.body,

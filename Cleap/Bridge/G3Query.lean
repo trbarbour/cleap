@@ -52,6 +52,7 @@ info: #logic_graph Cleap.Bridge.G3Query.rel: 2 public binder(s), in source order
   y: leading unknown 2, root [2]
 private leading unknowns: [w (1)]
 names: read off the binders of `LogicSkel.Cleap.Bridge.G3Query.rel`, as the elaborator recorded them; positions and roots are checked by the kernel (`Cleap.Bridge.G3Query.rel.opened`, `Cleap.Bridge.G3Query.rel.pubsTyped`)
+Cleap.Bridge.G3Query.rel.graph_iff: not generated: the body is not a guard of atoms over the public input with a result built from it (a local binding or a private unknown before the result); the claims stay over the source term
 added: [Cleap.Bridge.G3Query.rel.pubs,
  Cleap.Bridge.G3Query.rel.sel,
  Cleap.Bridge.G3Query.rel.body,
@@ -158,6 +159,7 @@ info: #logic_graph Cleap.Bridge.G3Query.relW: 2 public binder(s), in source orde
   y: leading unknown 2, root [2]
 private leading unknowns: [w (0)]
 names: read off the binders of `LogicSkel.Cleap.Bridge.G3Query.relW`, as the elaborator recorded them; positions and roots are checked by the kernel (`Cleap.Bridge.G3Query.relW.opened`, `Cleap.Bridge.G3Query.relW.pubsTyped`)
+Cleap.Bridge.G3Query.relW.graph_iff: not generated: the body is not a guard of atoms over the public input with a result built from it (a local binding or a private unknown before the result); the claims stay over the source term
 added: [Cleap.Bridge.G3Query.relW.pubs,
  Cleap.Bridge.G3Query.relW.sel,
  Cleap.Bridge.G3Query.relW.body,
@@ -175,6 +177,7 @@ info: #logic_graph Cleap.Bridge.G3Query.relL: 2 public binder(s), in source orde
   y: leading unknown 1, root [1]
 private leading unknowns: [w (2)]
 names: read off the binders of `LogicSkel.Cleap.Bridge.G3Query.relL`, as the elaborator recorded them; positions and roots are checked by the kernel (`Cleap.Bridge.G3Query.relL.opened`, `Cleap.Bridge.G3Query.relL.pubsTyped`)
+Cleap.Bridge.G3Query.relL.graph_iff: not generated: the body is not a guard of atoms over the public input with a result built from it (a local binding or a private unknown before the result); the claims stay over the source term
 added: [Cleap.Bridge.G3Query.relL.pubs,
  Cleap.Bridge.G3Query.relL.sel,
  Cleap.Bridge.G3Query.relL.body,
@@ -205,6 +208,7 @@ info: #logic_graph Cleap.Bridge.G3Query.relWY: 2 public binder(s), in source ord
   y: leading unknown 2, root [2]
 private leading unknowns: [x (0)]
 names: read off the binders of `LogicSkel.Cleap.Bridge.G3Query.relWY`, as the elaborator recorded them; positions and roots are checked by the kernel (`Cleap.Bridge.G3Query.relWY.opened`, `Cleap.Bridge.G3Query.relWY.pubsTyped`)
+Cleap.Bridge.G3Query.relWY.graph_iff: not generated: the body is not a guard of atoms over the public input with a result built from it (a local binding or a private unknown before the result); the claims stay over the source term
 added: [Cleap.Bridge.G3Query.relWY.pubs,
  Cleap.Bridge.G3Query.relWY.sel,
  Cleap.Bridge.G3Query.relWY.body,
@@ -316,13 +320,15 @@ info: #logic_graph Cleap.Bridge.G3Query.rel2: 2 public binder(s), in source orde
   y: leading unknown 1, root [1]
 private leading unknowns: []
 names: read off the binders of `LogicSkel.Cleap.Bridge.G3Query.rel2`, as the elaborator recorded them; positions and roots are checked by the kernel (`Cleap.Bridge.G3Query.rel2.opened`, `Cleap.Bridge.G3Query.rel2.pubsTyped`)
+rel2.graph_iff: at the input x, y, the result v is in the graph exactly when x + 1 ≤ y ∧ v = Val.ofNat y
 added: [Cleap.Bridge.G3Query.rel2.pubs,
  Cleap.Bridge.G3Query.rel2.sel,
  Cleap.Bridge.G3Query.rel2.body,
  Cleap.Bridge.G3Query.rel2.opened,
  Cleap.Bridge.G3Query.rel2.graph,
  Cleap.Bridge.G3Query.rel2.pubsTyped,
- Cleap.Bridge.G3Query.rel2.pubsNodup]
+ Cleap.Bridge.G3Query.rel2.pubsNodup,
+ Cleap.Bridge.G3Query.rel2.graph_iff]
 -/
 #guard_msgs in
 #logic_graph rel2 public x y
@@ -333,13 +339,15 @@ info: #logic_graph Cleap.Bridge.G3Query.rel2Sw: 2 public binder(s), in source or
   x: leading unknown 1, root [1]
 private leading unknowns: []
 names: read off the binders of `LogicSkel.Cleap.Bridge.G3Query.rel2Sw`, as the elaborator recorded them; positions and roots are checked by the kernel (`Cleap.Bridge.G3Query.rel2Sw.opened`, `Cleap.Bridge.G3Query.rel2Sw.pubsTyped`)
+rel2Sw.graph_iff: at the input y, x, the result v is in the graph exactly when x + 1 ≤ y ∧ v = Val.ofNat y
 added: [Cleap.Bridge.G3Query.rel2Sw.pubs,
  Cleap.Bridge.G3Query.rel2Sw.sel,
  Cleap.Bridge.G3Query.rel2Sw.body,
  Cleap.Bridge.G3Query.rel2Sw.opened,
  Cleap.Bridge.G3Query.rel2Sw.graph,
  Cleap.Bridge.G3Query.rel2Sw.pubsTyped,
- Cleap.Bridge.G3Query.rel2Sw.pubsNodup]
+ Cleap.Bridge.G3Query.rel2Sw.pubsNodup,
+ Cleap.Bridge.G3Query.rel2Sw.graph_iff]
 -/
 #guard_msgs in
 #logic_graph rel2Sw public x y
@@ -392,6 +400,7 @@ info: #logic_graph Cleap.Bridge.G3Query.const2: 2 public binder(s), in source or
   y: leading unknown 1, root [1]
 private leading unknowns: []
 names: read off the binders of `LogicSkel.Cleap.Bridge.G3Query.const2`, as the elaborator recorded them; positions and roots are checked by the kernel (`Cleap.Bridge.G3Query.const2.opened`, `Cleap.Bridge.G3Query.const2.pubsTyped`)
+Cleap.Bridge.G3Query.const2.graph_iff: not generated: the body is not a guard of atoms over the public input with a result built from it (a result that is not built from the inputs (`succ`)); the claims stay over the source term
 added: [Cleap.Bridge.G3Query.const2.pubs,
  Cleap.Bridge.G3Query.const2.sel,
  Cleap.Bridge.G3Query.const2.body,
