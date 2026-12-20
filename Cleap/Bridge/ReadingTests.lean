@@ -15,7 +15,7 @@ records its reading as `joint`: its answers are read by the joint semantics
   (`paired_ofF`) and accepted; `#logic_record gq` shows the reading.
 * `sourceRaw` is refused for a joint query.
 -/
-open Cleap.Tests (N)
+open Cleap.Std (N)
 open KicsLean
 namespace Cleap.Bridge.ReadingTests
 @[logic] def gq : N := let x : N := free; atom!(x + 1 ≤ 0) &> x

@@ -35,7 +35,7 @@ open KicsLean.Graph (Query GraphSound GraphCovers)
 open Cleap.Source (Val Derives Total Tm Env Ctx Ty)
 open Cleap.Bridge.PairEnvKit (RootsTyped base rootsTyped_base)
 open KicsLean (TermTyping BranchTerm)
-open Cleap.Tests.AtomSurface (gn)
+open Cleap.Std (gn)
 open Cleap.Bridge.PVal (pval gval)
 open Cleap.Bridge.PairComplete (NatOnly envOf)
 

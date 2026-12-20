@@ -299,6 +299,47 @@ def hoistRoots (roots : Roots) (pubs : List PubBinder) : MetaM Roots := do
     out := out.insert (unknownPath i) (toExpr pb.root)
   return out
 
+/-! ## The record of the readable theorem (step E10.1, A1, A2 of doc/TASK-E10.md)
+
+Which theorem the evidence requests read their claims through is decided by a **record**, written
+by `#logic_graph` with the theorem it generated (or by the registration of a user's alternative,
+`@[logic_graph_read q]` in `Cleap.Bridge.GraphGenPair`), never by the name `q.graph_iff` in the
+environment: a declaration under that name with no record is ignored, and the base request
+proceeds without a read claim (the mutant of REVIEW-R1-…-U1 §3, test T1 of `Cleap/Bridge/E10Tests.lean`).
+The record is an environment extension entry, so a rolled-back request leaves none. -/
+
+/-- **The route of a query's graph** (step G6.3), recorded by `#logic_graph` with its declarations
+(so a rolled-back request leaves none), read by `#logic_graph_sound` and `#logic_graph_covers`. The
+route is decided by the public binders' types, not by which declarations exist. (Declared here since
+step E10.1, so that the readable theorem's record can carry it; the route's extension is in
+`Cleap.Bridge.GraphGenPair`.) -/
+inductive GraphRoute where
+  /-- Named number inputs (`NumSel`, steps G2, G3). -/
+  | numbers
+  /-- One public pair (step G4). -/
+  | pair
+  deriving Inhabited, BEq, Repr
+
+/-- **The readable theorem of a query** (A1): its name, the route its statement is about, the
+statement as recorded, and whether the generator emitted it (`false`: a registered alternative, A2). -/
+structure ReadRecord where
+  thm : Name
+  route : GraphRoute
+  stmt : Expr
+  generated : Bool
+  deriving Inhabited
+
+initialize readRecordExt : Cleap.Meta.MapExt ReadRecord ←
+  Cleap.Meta.registerMapExt `Cleap.Bridge.GraphGen.readRecordExt
+
+/-- Records the readable theorem of `q`. -/
+def recordRead (q : Name) (r : ReadRecord) : CoreM Unit :=
+  modifyEnv (readRecordExt.addEntry · (q, r))
+
+/-- The readable theorem recorded for `q`, if any. -/
+def readRecord? (q : Name) : CoreM (Option ReadRecord) :=
+  return Cleap.Meta.findIn readRecordExt (← getEnv) q
+
 /-! ## U1.4: the readable graph, generated as an equivalence (V4, V5 of doc/TASK-U1.md)
 
 For a body that is a list of guards over a result (`Cleap.Bridge.GraphRead.guards`), each guard an
@@ -429,8 +470,8 @@ def valueName (binders : Array Ident) : Name := Id.run do
 /-- **`q.graph_iff`** (U1.4): emitted when the body is in the fragment; otherwise the reason. `binders`
 are the statement's binders over `Nat` (source order), `input` the decoded input of `selGraph`, `env`
 the inputs as symbolic values (innermost first), `resTy` the result's source type. -/
-def emitGraphIff (cmd q : Name) (binders : Array Ident) (input : Term) (env : List SVal)
-    (resTy : Expr) : TermElabM (Option String) := do
+def emitGraphIff (cmd q : Name) (route : GraphRoute) (binders : Array Ident) (input : Term)
+    (env : List SVal) (resTy : Expr) : TermElabM (Option String) := do
   let some body := (← getConstInfo (q ++ `body)).value? | return some "internal: no body"
   let body ← withTransparency .all <| reduce body
   let (cs, r) ← peelGuards body
@@ -478,13 +519,17 @@ def emitGraphIff (cmd q : Name) (binders : Array Ident) (input : Term) (env : Li
   let val ← `(fun $binders* $v =>
     (Cleap.Bridge.GraphRead.readGuards $δ [$csS,*] $rS rfl rfl $v).trans $chain)
   addGenClaim cmd (q ++ `graph_iff) stmt val
+  -- E10.1 (A1): the record the evidence requests read; a test hook injects a failure after it (T3).
+  let gi := q ++ `graph_iff
+  let giTy ← (·.type) <$> getConstInfo gi
+  recordRead q { thm := gi, route := route, stmt := giTy, generated := true }
+  Cleap.Meta.Atomic.checkpoint "readRecord"
   return none
 
 /-- **A claim rewritten through `q.graph_iff`** (U1.4, G2): `src`'s statement with its graph
 (`selGraph …`, or `numGraph …`, as conclusion or as the hypothesis that holds it) replaced by the
 readable predicate, proved by `src` and the equivalence. Returns whether it was emitted. -/
-def emitRead (cmd q src tgt : Name) : TermElabM Unit := do
-  let gi := q ++ `graph_iff
+def emitRead (cmd gi src tgt : Name) : TermElabM Unit := do
   let sTy ← inferType (mkConst src)
   let (ty, val) ← forallTelescope sTy fun ys concl => do
     -- The conclusion is the graph (soundness): `.mp`.
@@ -519,16 +564,27 @@ def readName (q src : Name) : Name :=
   else match src.replacePrefix (q ++ `coversAt_at) (q ++ `coversAtRead_at) with
     | n => n
 
-/-- When `q.graph_iff` exists, emits `src` read through it (`readName q src`) and returns the line
-of the short report; otherwise nothing. -/
-def emitReadIf (cmd q src : Name) (what : String) : TermElabM (Option (Name × MessageData)) := do
-  unless (← getEnv).contains (q ++ `graph_iff) do return none
+/-- When a readable theorem is **recorded** for `q` (A1: the generated `q.graph_iff`, or a registered
+alternative), emits `src` read through it (`readName q src`) and returns the line of the short
+report; otherwise nothing. A declaration named `q.graph_iff` without a record is not consulted. The
+record's route must be the request's (`route`): one `#logic_graph` writes both. -/
+def emitReadIf (cmd q : Name) (route : GraphRoute) (src : Name) (what : String) :
+    TermElabM (Option (Name × MessageData)) := do
+  let some r ← readRecord? q | return none
+  -- Invariants of the record (assertions: a failure is the generator's bug, not the user's).
+  unless r.route == route do
+    refuseG cmd m!"internal: the readable theorem `{r.thm}` of `{q}` is recorded for the route \
+      {repr r.route}, the request is on {repr route}"
+  let some ci := (← getEnv).find? r.thm
+    | refuseG cmd m!"internal: the recorded readable theorem `{r.thm}` of `{q}` is not in the environment"
+  unless ci.type == r.stmt do
+    refuseG cmd m!"internal: the readable theorem `{r.thm}` of `{q}` no longer has its recorded statement"
   let tgt := readName q src
   if (← getEnv).contains tgt then
     refuseG cmd m!"`{tgt}` already exists; the generator does not overwrite or reuse it"
-  emitRead cmd q src tgt
+  emitRead cmd r.thm src tgt
   return some (tgt, m!"\n  {MessageData.ofConstName tgt}: {what}, read through \
-    {MessageData.ofConstName (q ++ `graph_iff)}")
+    {MessageData.ofConstName r.thm}")
 
 /-- The result type `a` of the open term `q.body : Tm Γ a`. -/
 def bodyResTy (q : Name) : MetaM Expr := do
@@ -634,7 +690,7 @@ def runGraph (q : Name) (xs : Array Name) : TermElabM Report := do
   let xs ← inputIdents q pos
   let input ← numInput xs
   let env := (xs.map fun (x : Ident) => SVal.num ⟨x.raw⟩).reverse
-  let why? ← emitGraphIff graphCmd q xs.toArray input env (← bodyResTy q)
+  let why? ← emitGraphIff graphCmd q .numbers xs.toArray input env (← bodyResTy q)
   let iffLine ← graphIffLine q (", ".intercalate (xs.map (toString ·.getId))) why?
   -- S3, S4: the report.
   let names ← leadingUnknowns q
@@ -831,7 +887,7 @@ def runSound (q : Name) : TermElabM Report := do
     let val ← `(fun $(xs.toArray)* σ v $(hs.toArray)* hr =>
       Cleap.Bridge.Graph.soundAtN $(id `graphSound) (xs := $(← natTuple xs)) $conj hr)
     addGenClaim soundCmd (q ++ `soundAt) stmt val
-  let read? ← emitReadIf soundCmd q (q ++ `soundAt) "the same"
+  let read? ← emitReadIf soundCmd q .numbers (q ++ `soundAt) "the same"
   let readLine := match read? with | some (_, l) => l | none => m!""
   return {
     short := m!"#logic_graph_sound {q}:\n  {← declText (q ++ `soundAt)}: at each public \
@@ -991,7 +1047,7 @@ def runCovers (q : Name) (sched? : Option Name) : TermElabM Report := do
     addGenClaim coversCmd caName
       (← `(∀ (x : Nat) (v : Cleap.Source.Val .nat), Cleap.Bridge.Graph.numGraph $(id `body) x v →
         ∃ σ, Cleap.Bridge.Graph.Dom $(id `ctx) (Cleap.Bridge.Graph.iface $(id `pub)) σ ∧
-          σ (.prog $(id `pub)) = Cleap.Tests.AtomSurface.gn x ∧
+          σ (.prog $(id `pub)) = Cleap.Std.gn x ∧
           Cleap.Bridge.Graph.LateRep $(id `ctx) $(mkCIdent sched) $(id `L) Cleap.Bridge.scalarView σ v))
       (← `(fun x _ hg =>
         Exists.elim (Cleap.Bridge.Graph.coversAtN $hS $(id `pubsNodup) $(id `pubsTyped)
@@ -1002,7 +1058,7 @@ def runCovers (q : Name) (sched? : Option Name) : TermElabM Report := do
     let mut concl : Term ← `(Cleap.Bridge.Graph.LateRep $(id `ctx) $(mkCIdent sched) $(id `L)
       Cleap.Bridge.scalarView σ v)
     for (pb, x) in (st.pubs.zip xs).reverse do
-      concl ← `(σ (.prog $(quote pb.root)) = Cleap.Tests.AtomSurface.gn $x ∧ $concl)
+      concl ← `(σ (.prog $(quote pb.root)) = Cleap.Std.gn $x ∧ $concl)
     let mut stmt : Term ← `(∀ (v : Cleap.Source.Val .nat),
       Cleap.Bridge.Graph.selGraph $(id `sel) $(id `body) $(← runSound.envTuple xs) v →
       ∃ σ, Cleap.Bridge.Graph.Dom $(id `ctx) (Cleap.Bridge.Graph.ifaceN $(id `pubs)) σ ∧ $concl)
@@ -1020,7 +1076,7 @@ def runCovers (q : Name) (sched? : Option Name) : TermElabM Report := do
         $(mkCIdent gcName) $(← runSound.natTuple xs) hg)
         (fun σ h => ⟨σ, h.1, $parts,*, h.2.2⟩))
     addGenClaim coversCmd caName stmt val
-  let read? ← emitReadIf coversCmd q caName "the same"
+  let read? ← emitReadIf coversCmd q .numbers caName "the same"
   let readLine := match read? with | some (_, l) => l | none => m!""
   let made := match route with | .inr (true, n) => [n] | _ => []
   let assumes := match route with

@@ -24,7 +24,7 @@ namespace Cleap.Bridge.B8Diamond
 
 open KicsLean Cleap.Bridge
 open Cleap.Bridge.P11Query
-open Cleap.Tests (N)
+open Cleap.Std (N)
 
 /-- The registered pair encoding, behind a wall: equal to `Prod.encProd`, but not by unfolding at
 the default transparency. -/

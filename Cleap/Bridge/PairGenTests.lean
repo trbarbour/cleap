@@ -6,7 +6,7 @@ import Cleap.Bridge.CheckedOps
 import Cleap.Bridge.PairGenPins
 import Cleap.Bridge.PairGenReg
 
-open Cleap.Tests (N)
+open Cleap.Std (N)
 
 namespace Cleap.Bridge.PairGenTests
 

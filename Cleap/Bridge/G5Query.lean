@@ -26,7 +26,7 @@ doc/TASK-G5.md; Fable's ruling on G5. The example throughout: a public number `x
   the real premise `PubExt` refuses that extension (`t3_refused`).
 -/
 
-open Cleap.Tests (N)
+open Cleap.Std (N)
 open Cleap.Std.N
 open KicsLean (Valuation Supply)
 open KicsLean.NegProjection (Interface Public)
@@ -162,12 +162,12 @@ theorem candRep_of_lateRep {sch : KicsLean.ISchedule} {σ : Valuation} {v : Val 
   exact ⟨0, sch, J, c, b, hc, hH, hI, hv⟩
 
 /-- **T1.** At `x = 2` the output 2 is covered. -/
-theorem t1_two : ∃ σ, Dom le.ctx (iface le.pub) σ ∧ σ (.prog le.pub) = Cleap.Tests.AtomSurface.gn 2 ∧
+theorem t1_two : ∃ σ, Dom le.ctx (iface le.pub) σ ∧ σ (.prog le.pub) = Cleap.Std.gn 2 ∧
     LateRep le.ctx defaultSchedule le.L scalarView σ (Val.ofNat 2) :=
   le.coversAt 2 _ graph_2
 
 /-- **T1.** At `x = 2` the output 3 is covered. -/
-theorem t1_three : ∃ σ, Dom le.ctx (iface le.pub) σ ∧ σ (.prog le.pub) = Cleap.Tests.AtomSurface.gn 2 ∧
+theorem t1_three : ∃ σ, Dom le.ctx (iface le.pub) σ ∧ σ (.prog le.pub) = Cleap.Std.gn 2 ∧
     LateRep le.ctx defaultSchedule le.L scalarView σ (Val.ofNat 3) :=
   le.coversAt 2 _ graph_3
 
@@ -186,7 +186,7 @@ theorem t1_different {σ₂ σ₃ : Valuation}
 /-- **The witness chosen before the answer** (T2's scratch statement): one valuation of the domain
 at `x` represents every value of the graph at `x`. -/
 def WitnessFirst (x : Nat) : Prop :=
-  ∃ σ, Dom le.ctx (iface le.pub) σ ∧ σ (.prog le.pub) = Cleap.Tests.AtomSurface.gn x ∧
+  ∃ σ, Dom le.ctx (iface le.pub) σ ∧ σ (.prog le.pub) = Cleap.Std.gn x ∧
     ∀ v, numGraph le.body x v → LateRep le.ctx defaultSchedule le.L scalarView σ v
 
 /-- **T2.** Refuted at `x = 2`: E1's order cannot be swapped. -/

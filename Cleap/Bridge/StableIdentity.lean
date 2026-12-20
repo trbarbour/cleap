@@ -35,7 +35,7 @@ namespace StableIdentity
 open Cleap.Source (Val Tm Derives Env Ctx Le Var)
 open KicsLean (Valuation GTerm ID)
 open KicsLean.N.L (Approx)
-open Cleap.Tests.AtomSurface (val)
+open Cleap.Std (val)
 open PVal PairComplete PairCompleteF PairLetF CaseRec
 
 /-! ## Exposed sites -/

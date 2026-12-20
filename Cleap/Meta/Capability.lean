@@ -1328,10 +1328,10 @@ elab "#logic_instances " id:ident : command => liftTermElabM do
 
 /-! ## Instances on owned lifts, independent of claims (step E5.2, J4–J6)
 
-Y7's check sees the instances today's claims select. A competing instance of a runtime class on an
+Y7's check sees the instances today's claims select. A competing instance of a library class on an
 owned lift, declared outside the owner and selected by no present claim, can still be selected in
 another client (REPORT-P8 F8; J5). **The owner scan** lists, for each lift of `liftOwners`, every
-instance of a runtime class whose class arguments include an application of that lift (the head of
+instance of a library class whose class arguments include an application of that lift (the head of
 an argument is the lift), with its module and its scope:
 
 * **global**: exported; flagged when its module is not one of the owner's modules;
@@ -1346,7 +1346,12 @@ reusable-bridge module of the inventory (the proof-side `HoleScalar` of the pair
 reported as the owner's bridge part. An instance of any other library class there is flagged as
 before, and a `bridgeModules` entry that is not a reusable-bridge module fails the scan.
 
-A runtime class is a class declared in a library module of the inventory (not the toolchain). The
+**Library classes, runtime and bridge** (step E10.4, A6 of doc/TASK-E10.md): a *library class* is a
+class declared in a library module of the inventory (not the toolchain); it is a **bridge class** when
+that module is a reusable-bridge module (the proof side, such as `HoleScalar`), and a **runtime class**
+otherwise (the search's classes, such as `NonDet` or `Simulates`). Only a bridge class may have an
+instance in the owner's bridge part; the report counts the two kinds apart and names each finding's
+kind. (Until step E10 the scan called every library class a "runtime class".) The
 scan reads the instance extension's entries module by module (so scoped instances of imported modules,
 inactive here, are seen), and this module's entries. Where two clients can't share one environment,
 the scan runs in each and the union is reported (`lake exe coverage`, J6). Both other checks stay:
@@ -1377,11 +1382,14 @@ structure OwnerFinding where
   flagged : Bool
   /-- Exported from the owner's bridge part, for a bridge-declared class (step G6.3). -/
   bridgePart : Bool := false
+  /-- The class is a bridge class (declared in a reusable-bridge module), not a runtime class
+  (step E10.4, A6). -/
+  bridgeClass : Bool := false
   deriving Inhabited, Repr
 
 /-- How a finding is written. -/
 def OwnerFinding.describe (f : OwnerFinding) (here : Name) : String :=
-  s!"{if f.flagged then "OUTSIDE THE OWNER" else if f.scope matches .local then "local, not flagged" else if f.bridgePart then "owner's bridge part" else "owner's"}: `{f.inst}`, a {f.scope.describe} instance of `{f.cls}` for the owned lift `{f.lift}`, from the module `{f.module.getD here}`"
+  s!"{if f.flagged then "OUTSIDE THE OWNER" else if f.scope matches .local then "local, not flagged" else if f.bridgePart then "owner's bridge part" else "owner's"}: `{f.inst}`, a {f.scope.describe} instance of the {if f.bridgeClass then "bridge" else "runtime"} class `{f.cls}` for the owned lift `{f.lift}`, from the module `{f.module.getD here}`"
 
 /-- The instances of an environment: name, declaring module (`none`: this one), scope. -/
 def instancesWithScope (env : Environment) : Array (Name × Option Name × InstScope) := Id.run do
@@ -1416,7 +1424,7 @@ def ownerDecision (o : LiftOwner) (home : Name) (scope : InstScope) (bridgeClass
   let bridgePart := !o.modules.contains home && o.bridgeModules.contains home && bridgeClass
   (!(scope matches .local) && !o.modules.contains home && !bridgePart, bridgePart)
 
-/-- **The owner scan** (J4): every instance of a runtime class on an owned lift, flagged when exported
+/-- **The owner scan** (J4): every instance of a library class on an owned lift, flagged when exported
 from a module outside its owner's. Sorted by instance name. -/
 def ownerScan : MetaM (Array OwnerFinding) := do
   let env ← getEnv
@@ -1426,7 +1434,8 @@ def ownerScan : MetaM (Array OwnerFinding) := do
     for m in o.bridgeModules do
       unless bridge.contains m do
         throwError "owner scan: `{m}`, listed as the bridge part of the owner of `{o.type}`, is not a reusable-bridge module of the inventory (step G6.3)"
-  let isRuntimeClass (c : Name) : Bool :=
+  -- A library class (step E10.4, A6): a bridge class or a runtime class, told apart below.
+  let isLibraryClass (c : Name) : Bool :=
     isClass env c && (moduleOf? env c).any lib.contains
   let isBridgeClass (c : Name) : Bool := (moduleOf? env c).any bridge.contains
   let mut out : Array OwnerFinding := #[]
@@ -1439,13 +1448,16 @@ def ownerScan : MetaM (Array OwnerFinding) := do
       let args ← b.getAppArgs.mapM fun a => return (← whnfR a).getAppFn.constName?
       return (b.getAppFn.constName?, args.filterMap id)
     let some cls := cls? | continue
-    unless isRuntimeClass cls do continue
+    unless isLibraryClass cls do continue
     for o in liftOwners do
       let L := liftedTypeName o.type
       if heads.contains L then
         let home := m?.getD env.mainModule
-        let (flagged, bridgePart) := ownerDecision o home scope (isBridgeClass cls)
-        out := out.push { inst := n, cls, lift := L, module := m?, scope, flagged, bridgePart }
+        let bridgeClass := isBridgeClass cls
+        let (flagged, bridgePart) := ownerDecision o home scope bridgeClass
+        let f : OwnerFinding :=
+          { inst := n, cls, lift := L, module := m?, scope, flagged, bridgePart, bridgeClass }
+        out := out.push f
   return out.qsort (·.inst.lt ·.inst)
 
 /-- `#logic_owner_scan`: the owner scan of this environment; fails on an instance outside its owner.
@@ -1456,7 +1468,8 @@ elab "#logic_owner_scan" all:(&" all")? : command => liftTermElabM do
   let bad := fs.filter (·.flagged)
   let shown := if all.isSome then fs else fs.filter fun f => f.flagged || f.scope matches .local
   let lines := shown.toList.map (·.describe here)
-  let head := s!"owner scan: {fs.size} instances of runtime classes on owned lifts, {bad.size} outside their owner"
+  let nb := (fs.filter (·.bridgeClass)).size
+  let head := s!"owner scan: {fs.size} instances of library classes on owned lifts ({fs.size - nb} runtime, {nb} bridge), {bad.size} outside their owner"
   if bad.isEmpty then logInfo (String.intercalate "\n" (head :: lines))
   else throwError (String.intercalate "\n" ((head ++ " (J4 of doc/TASK-E5.md)") :: lines))
 

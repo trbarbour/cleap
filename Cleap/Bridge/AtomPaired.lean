@@ -28,6 +28,7 @@ namespace Cleap.Bridge.AtomPaired
 open Cleap.Source (Obs Val Ty Tm Total Derives Env Le Var Rel linVal)
 open KicsLean (Valuation Coherent WellTypedValuation TypingCtx answersA choose)
 open Cleap.Tests.AtomSurface
+open Cleap.Std (gn val)
 
 -- `SourceLevelA` (exported under this namespace): `Cleap.Bridge.Encoding` (step E3.1).
 

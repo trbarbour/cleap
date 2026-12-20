@@ -17,7 +17,7 @@ Tests of the three requests and the diagnostic, each on a query of its own:
 * **J8.** The diagnostic `#logic_pairing?` emits nothing.
 -/
 
-open Cleap.Tests (N)
+open Cleap.Std (N)
 open Cleap.Std.N
 
 namespace Cleap.Bridge.V5Emission

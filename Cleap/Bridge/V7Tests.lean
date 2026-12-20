@@ -26,7 +26,7 @@ every premise of the second rule generated (W2) or the first that fails named (W
 
 open Cleap.Source (Tm Val)
 open KicsLean (Valuation Coherent)
-open Cleap.Tests (N)
+open Cleap.Std (N)
 open Cleap.Std.N
 open Cleap.Bridge.PVal (pval caseL pval_caseL pval_iff)
 open Cleap.Bridge.PairRecGen (addR)
@@ -116,8 +116,8 @@ theorem shareHaz_diagonal {b : Nat}
 /-- The diagonal is reached: `x = 1` makes the scrutinee `2 = 1 + 1` and answers `x + 1 = 2`. -/
 theorem shareHaz_answers_two :
     KicsLean.answersA shareHaz.ctx (fun n s => (shareHaz.L n s).toRef) 2 :=
-  ⟨3, Cleap.Tests.AtomSurface.val (Cleap.Bridge.PairComplete.upd
-      (fun _ => Cleap.Tests.AtomSurface.gn 0) [0] (Cleap.Tests.AtomSurface.gn 1)),
+  ⟨3, Cleap.Std.val (Cleap.Bridge.PairComplete.upd
+      (fun _ => Cleap.Std.gn 0) [0] (Cleap.Std.gn 1)),
     Cleap.Bridge.AtomPaired.coherent_val _,
     Cleap.Bridge.PairComplete.wellTyped_val ((Cleap.Bridge.PairComplete.rootsOK_zero
       (by natOnly_tac shareHaz.ctx shareHaz.ctxR)).upd_data rfl _),

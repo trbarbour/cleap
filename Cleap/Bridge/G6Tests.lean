@@ -11,7 +11,7 @@ files; recorded in `doc/reports/REPORT-G6.md`).
 
 * **The owner's bridge part** (G6.3): the pair's `HoleScalar` instance, in the reusable-bridge module
   `Cleap.Bridge.PairEnvKit`, is reported as the owner's bridge part, not flagged; the decision's other
-  cases (a runtime class there, a bridge class elsewhere) are still flagged (`ownerDecision`).
+  cases (a runtime class in the bridge part, a bridge class elsewhere) are still flagged (`ownerDecision`).
 * **No `HoleScalar` in a registered statement** (G6.3): the generated `q.env` (and so `q.graph`)
   reaches no constant of the class: it is stated by the pair binder's decoder `pairAt`.
 * **T3**: a recognised pair request whose proof fails gives that request's error (the injected kernel
@@ -26,7 +26,7 @@ files; recorded in `doc/reports/REPORT-G6.md`).
 namespace Cleap.Bridge.G6Tests
 
 open Lean Meta Elab
-open Cleap.Tests (N)
+open Cleap.Std (N)
 
 /-! ## The owner's bridge part (G6.3) -/
 
@@ -53,20 +53,74 @@ def holePairFinding : MetaM String := do
   return f.describe (← getEnv).mainModule
 
 /--
-info: "owner's bridge part: `Cleap.Bridge.PairEnvKit.instHolePair`, a global instance of `Cleap.Bridge.PairEnvKit.HoleScalar` for the owned lift `Prod.L`, from the module `Cleap.Bridge.PairEnvKit`"
+info: "owner's bridge part: `Cleap.Bridge.PairEnvKit.instHolePair`, a global instance of the bridge class `Cleap.Bridge.PairEnvKit.HoleScalar` for the owned lift `Prod.L`, from the module `Cleap.Bridge.PairEnvKit`"
 -/
 #guard_msgs in
 #eval holePairFinding
 
+/-! ## The bridge-class instances on the number lift (step E10.4, stands in for A7)
+
+The number type `Cleap.Std.N` is not an owned lift (`Cleap.Meta.liftOwners` has `Prod` and `Bool`), so
+the owner scan does not look at instances on `N.L`, and there is no number owner's bridge part for
+A7 of doc/TASK-E10.md to move them to (Fable's ruling on E10.4; doc/reports/REPORT-E10.md). Until
+`N` has an owner, this pin says which bridge-class instances on `N.L` exist: exactly the two known
+ones, each in the module that declares its class. A new one anywhere fails it. -/
+
+/-- The instances of bridge classes (declared in a reusable-bridge module) on `N.L`, with their
+modules, sorted. -/
+def bridgeInstancesOnN : MetaM (List (Name × Name)) := do
+  let env ← getEnv
+  let bridge : NameSet := Cleap.Meta.Inventory.bridgeModules.foldl (·.insert ·.1) {}
+  let mut out : Array (Name × Name) := #[]
+  for (n, m?, _) in Cleap.Meta.instancesWithScope env do
+    let some ci := env.find? n | continue
+    let (cls?, heads) ← forallTelescopeReducing ci.type fun _ b => do
+      let b ← whnfR b
+      let args ← b.getAppArgs.mapM fun a => return (← whnfR a).getAppFn.constName?
+      return (b.getAppFn.constName?, args.filterMap id)
+    let some cls := cls? | continue
+    if heads.contains ``Cleap.Std.N.L && (Cleap.Meta.moduleOf? env cls).any bridge.contains then
+      out := out.push (n, m?.getD env.mainModule)
+  return (out.qsort (·.1.lt ·.1)).toList
+
+/--
+info: [(`Cleap.Bridge.PairEnvAtom.instAtomFieldLN, `Cleap.Bridge.PairEnvAtom),
+  (`Cleap.Bridge.PairEnvKit.instHoleScalarLNNat, `Cleap.Bridge.PairEnvKit)]
+-/
+#guard_msgs in
+#eval bridgeInstancesOnN
+
 /-! ## No `HoleScalar` in a registered statement (G6.3) -/
 
+/-- What the walk `reachedConsts` found: the constants it reached, the definitions it reached and did
+not unfold (outside `Cleap.Bridge`: its reach ends there), and whether it finished (its work list
+empty) before its fuel ended (step E10.2, A3). -/
+structure Reach where
+  seen : NameSet
+  unexpanded : NameSet
+  complete : Bool
+
+/-- **Absence, only from a finished walk** (A3): no reached constant satisfies `p`. An unfinished walk
+proves nothing absent, so the test fails on it. -/
+def Reach.absent (r : Reach) (p : Name → Bool) : Bool :=
+  r.complete && !r.seen.toList.any p
+
+/-- Presence holds of any walk, finished or not. -/
+def Reach.present (r : Reach) (p : Name → Bool) : Bool :=
+  r.seen.toList.any p
+
 /-- The constants a definition's value reaches, unfolding the definitions (not the theorems) of
-`Cleap.Bridge`. -/
-def reachedConsts (root : Name) (fuel : Nat := 2000) : MetaM NameSet := do
+`Cleap.Bridge`. **A pin for `HoleScalar`, not an audit of the bridge classes** (step E10.2, A4): the
+namespace filter and the named-instance check (`isHoleScalar`) say whether this class reaches these
+statements; a bridge class reached through a definition outside `Cleap.Bridge` is reported in
+`unexpanded` by that definition's name, not followed. The result says whether the walk finished
+(`complete`): fuel that ends with work left gives an incomplete result, never a silently partial set. -/
+def reachedConsts (root : Name) (fuel : Nat := 2000) : MetaM Reach := do
   let mut seen : NameSet := {}
+  let mut unexpanded : NameSet := {}
   let mut todo : List Name := [root]
   let mut n := fuel
-  while n > 0 do
+  while n > 0 && !todo.isEmpty do
     n := n - 1
     match todo with
     | [] => break
@@ -75,10 +129,11 @@ def reachedConsts (root : Name) (fuel : Nat := 2000) : MetaM NameSet := do
       if seen.contains c then continue
       seen := seen.insert c
       -- Definitions only: a proof inside a bundle (the graph's invariance) is not its statement.
-      if (`Cleap.Bridge).isPrefixOf c || c == root then
-        if let some (.defnInfo ci) := (← getEnv).find? c then
+      if let some (.defnInfo ci) := (← getEnv).find? c then
+        if (`Cleap.Bridge).isPrefixOf c || c == root then
           todo := ci.value.getUsedConstants.toList ++ ci.type.getUsedConstants.toList ++ todo
-  return seen
+        else unexpanded := unexpanded.insert c
+  return { seen, unexpanded, complete := todo.isEmpty }
 
 /-- Whether a constant belongs to the class `HoleScalar` (the class, its fields, its instances). -/
 def isHoleScalar (c : Name) : Bool :=
@@ -87,21 +142,21 @@ def isHoleScalar (c : Name) : Bool :=
 /-- info: true -/
 #guard_msgs in
 #eval do
-  let cs ← reachedConsts ``Cleap.Bridge.G4Query.qp.graph
-  return cs.contains ``Cleap.Bridge.Graph.pairAt && !cs.toList.any isHoleScalar
+  let r ← reachedConsts ``Cleap.Bridge.G4Query.qp.graph
+  return r.seen.contains ``Cleap.Bridge.Graph.pairAt && r.absent isHoleScalar
 
 /-- info: true -/
 #guard_msgs in
 #eval do
-  let cs ← reachedConsts ``Cleap.Bridge.G4Tutorial.qa.graph
-  return !cs.toList.any isHoleScalar
+  let r ← reachedConsts ``Cleap.Bridge.G4Tutorial.qa.graph
+  return r.absent isHoleScalar
 
 -- The joint readers' realisation does reach it (which is why `q.env` no longer is it).
 /-- info: true -/
 #guard_msgs in
 #eval do
-  let cs ← reachedConsts ``Cleap.Bridge.PairEnvKit.Real.env
-  return cs.toList.any isHoleScalar
+  let r ← reachedConsts ``Cleap.Bridge.PairEnvKit.Real.env
+  return r.present isHoleScalar
 
 /-! ## T3 and T4 -/
 

@@ -22,8 +22,8 @@ namespace Cleap.Bridge.PairRecGen
 
 open Cleap.Source (Obs Val Tm Total Derives Env Var Le)
 open KicsLean (Valuation Coherent ID)
-open Cleap.Tests (N)
-open Cleap.Tests.AtomSurface
+open Cleap.Std (N)
+open Cleap.Std (gn val)
 open PVal PairSound PairComplete PairCompleteF PairRec
 open Cleap.Bridge.AtomPairedGen (toRef_choice2 s₀)
 

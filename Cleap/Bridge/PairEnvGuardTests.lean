@@ -31,7 +31,7 @@ open Cleap.Bridge.PairFrame
 open Cleap.Bridge.PairEnv
 open Cleap.Bridge.PairEnvGuard
 open Cleap.Bridge.PairEnvKit
-open Cleap.Tests (N)
+open Cleap.Std (N)
 
 /-! ## L2: `x =:= 0 &> (x, y)` -/
 

@@ -107,7 +107,7 @@ end Nest
 
 section NestQ
 
-open Cleap.Tests (N)
+open Cleap.Std (N)
 open Cleap.Bridge.PairSourceNest
 
 /-- The Peano number of a natural number. -/

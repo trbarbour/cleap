@@ -205,6 +205,13 @@ rc=$?
 set -e
 [ "$rc" -eq 1 ] || fail "the owner scan accepted an instance on an owned lift outside its owner (C4)"
 grep -qF "rogueNonDet" <<<"$out" || fail "the owner scan did not name the rogue instance (C4): $out"
+# E10 T5: a bridge-class instance on an owned lift outside the owner's listed bridge part: refused.
+set +e
+out=$(lake exe coverage --owner-scan Cleap.Tests.E10RogueBridge 2>&1)
+rc=$?
+set -e
+[ "$rc" -eq 1 ] || fail "the owner scan accepted a bridge-class instance outside the owner's bridge part (E10 T5)"
+grep -qF "rogueHolePair" <<<"$out" || fail "the owner scan did not name the rogue bridge instance (E10 T5): $out"
 
 # 7. Step E6 (doc/TASK-E6.md T1–T3): expected against checked; generated types.
 # T1: the gate job omitted from the jobs, AuditAll (which imports the same gated modules) kept:

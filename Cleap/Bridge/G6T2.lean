@@ -24,7 +24,7 @@ checked on asymmetric data.
 
 namespace Cleap.Bridge.G6T2
 
-open Cleap.Tests (N)
+open Cleap.Std (N)
 open KicsLean (Valuation Supply LinAtom)
 open Cleap.Source (Val Total Derives Le Env Tm)
 open Cleap.Bridge.Graph (selGraph CandRep LateRep Dom iface pairAt EnvReads envQuery OpenAt Binders

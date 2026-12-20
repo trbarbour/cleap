@@ -142,17 +142,17 @@ terms: canonical on every interface. So the domain `Dom` has, for every environm
 derive, a valuation that realises it; no `NatOnly` context is needed. -/
 
 theorem ofRoots_eq_val (r : List Nat → KicsLean.GTerm) :
-    ∀ i, Valuation.ofRoots r i = Cleap.Tests.AtomSurface.val r i
+    ∀ i, Valuation.ofRoots r i = Cleap.Std.val r i
   | .prog _ => rfl
   | .arg t i => by
-    show ((Valuation.ofRoots r i).args[t]?).getD _ = ((Cleap.Tests.AtomSurface.val r i).args[t]?).getD _
+    show ((Valuation.ofRoots r i).args[t]?).getD _ = ((Cleap.Std.val r i).args[t]?).getD _
     rw [ofRoots_eq_val r i]; rfl
 
 theorem canonOn_ofRoots (X : Interface) (r : List Nat → KicsLean.GTerm) :
     CanonOn X (Valuation.ofRoots r) := by
   intro i _
   rw [ofRoots_eq_val]
-  show Cleap.Tests.AtomSurface.val r i = Cleap.Tests.AtomSurface.val (fun c => Valuation.ofRoots r (.prog c)) i
+  show Cleap.Std.val r i = Cleap.Std.val (fun c => Valuation.ofRoots r (.prog c)) i
   rfl
 
 open Cleap.Bridge.PairEnv (Binds lets DerivesB) in

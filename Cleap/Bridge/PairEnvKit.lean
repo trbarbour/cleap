@@ -106,7 +106,7 @@ instance : HoleScalar Bit.L Bit .bit where
     | .app 1 [], _ => ⟨.one, rfl⟩
   decode_gr u := by cases u <;> rfl
 
-open Cleap.Tests (N)
+open Cleap.Std (N)
 open KicsLean.Tests.Milestone (num)
 
 /-- The Peano number of a natural number. -/

@@ -41,6 +41,7 @@ namespace Cleap.Tests.AtomSurface
 set_option synthInstance.maxSize 512
 
 open Cleap.Tests
+open Cleap.Std (gn val)
 open KicsLean (searchP Valuation GTerm LinAtom LinRel ID)
 open Cleap.Tests.ExactStore (natCtx combSolver)
 

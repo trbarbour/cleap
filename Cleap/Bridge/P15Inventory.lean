@@ -16,10 +16,18 @@ key-consistent nor known inconsistent (X2): the table says what proof is missing
 Each cause also counts how many of its programs have each other kind of evidence
 (monotonicity, legality, goodness, typing), and the missing proofs split by whether they have
 other evidence (Fable's ruling on P15.3: key consistency is the specific gap only there).
+
+**The label** (step E10.3, A5 of doc/TASK-E10.md): the experiment's name stays; the revision the table
+was computed at, and the module's imports, are recorded beside it. The table at P15's own merge had 206
+programs (87, 75, 44, REPORT-P15 T4); the 6 more here are step V16's test programs, merged after P15:
+`Cleap.Bridge.V10Tests.twiceF` (missing proof, the walk fails), the four that call it (`lamCoins`,
+`lamRec`, `usePartial`, `useTwice`, dependent) and `coinsAt` (dependent on `Cleap.Bridge.V7Tests.addC`,
+so counted under V7Tests' cause). Reconciled entry by entry in doc/reports/REPORT-E10.md.
 -/
 
 /--
-info: programs without keys at P15 (main 359c486 + P15.3): 212
+info: programs without keys, experiment P15 (main 359c486 + P15.3): 212
+  computed at revision main 90f68e0 + E10, over the imports [Cleap.Bridge.AuditAll, Cleap.Bridge.P15Tests]
   inapplicable 87, missing proof 76, dependent 49 (sum 212)
   missing proof: with other evidence 18, no other evidence 58
   cause: missing + dependent, of which with mono/legal/good/typed
@@ -47,4 +55,4 @@ info: programs without keys at P15 (main 359c486 + P15.3): 212
     the walk fails, in `Cleap.Tests.Sharing`: 1 + 0, 1/0/0/0
 -/
 #guard_msgs in
-#logic_keys_inventory "P15 (main 359c486 + P15.3)"
+#logic_keys_inventory "experiment P15 (main 359c486 + P15.3)" at "main 90f68e0 + E10"

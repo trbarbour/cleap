@@ -23,7 +23,7 @@ T4 and T5.
 * **P11**: the registration fixtures of both commands, and the injected-failure test with a retry.
 -/
 
-open Cleap.Tests (N)
+open Cleap.Std (N)
 open Cleap.Source (Ctx Ty Tm Env Val Total Derives)
 open KicsLean.Complement
 open Cleap.Bridge.NegTable
