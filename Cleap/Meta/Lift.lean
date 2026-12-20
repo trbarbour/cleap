@@ -410,6 +410,9 @@ partial def liftExpr (ctx : BodyCtx) (e : Expr) : LiftM Term := do
   | .letE n t v b _ =>
     let v' ← liftExpr { ctx with origin? := some n } v
     let x ← newLocal n t
+    -- Step G8.1: a local bound directly to `free` may be projected in a result.
+    if v.consumeMData.isAppOf ``Logic.free then
+      modify fun st => { st with freeVars := st.freeVars.insert x.fvarId! }
     let b' ← liftExpr ctx (b.instantiate1 x)
     `(let $(← localIdent x) : $(← liftTy t) := $v'; $b')
   | .lam .. => liftLambda ctx e
@@ -740,6 +743,16 @@ partial def liftRigid (ctx : BodyCtx) (c : Name) (ci : ConstantInfo) (args : Arr
   -- Step P11 (Fable's rulings 1 and 2): an owner's projection lifts only as an `atom!` operand of
   -- a variable (`liftAtomOperand`); anywhere else it is refused by name.
   if liftOwners.any (fun o => o.projections.any (·.1 == c)) then
+    -- Step G8.1 (Fable's ruling on G8): outside an `atom!` operand, a projection of a variable
+    -- bound directly to `free` lifts to the owner's open projection, which narrows the sole
+    -- constructor and demands no field. Every other shape keeps P11's refusal verbatim.
+    if args.size == 3 then
+      if let .fvar fid := args[2]!.consumeMData then
+        if (← get).freeVars.contains fid then
+          if let some o := liftOwners.find? (fun o => o.resultProjections.any (·.1 == c)) then
+            if let some (_, proj) := o.resultProjections.find? (·.1 == c) then
+              if (← getEnv).contains proj then
+                return ← `($(mkCIdent proj) $(← liftExpr ctx args[2]!))
     throwError m!"logic: `{c}` is lifted only as an `atom!` operand applied to a variable: projection is an atom operand only (step P11); open the pair with `match` to use its fields elsewhere"
   let fail {α : Type} (why : MessageData) : LiftM α :=
     throwError m!"logic: `{c}` is called rigidly (tier 2), but {why}"

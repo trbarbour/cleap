@@ -400,6 +400,20 @@ partial def jmatch (sh : IO.Ref (Array (Option JRoot))) (nb : Nat) (hq : List Na
     unless vc == ``Cleap.Source.Tm.var do
       refuseP m!"a projection of `{tmName vc}`, not of a pair variable"
     let k := nb - 1 - (← varIdx vargs.back!)
+    -- Step G8.1: the open projection of a pair hole (`Prod.L.fstO`, outside an atom operand) is
+    -- the sole constructor's choice at the root around the field hole.
+    let (h, hargs, opened) ← if h == ``Cleap.Std.N.L.choice then do
+        let alts := hargs.back!
+        unless alts.isLambda && !alts.bindingBody!.hasLooseBVars do
+          refuseP m!"a projection whose target is a choice of more than the field hole:{indentExpr tgt}"
+        let (h', hargs') ← view alts.bindingBody!
+        unless ← isDefEq hargs[hargs.size - 2]! (← mkListLit (mkConst ``Nat) [mkNatLit 2]) do
+          refuseP m!"a projection whose choice is not the pair's sole constructor:{indentExpr tgt}"
+        let (ac', aargs') ← view hargs'.back!
+        unless ac' == ``KicsLean.ID.arg && (← isDefEq aargs'[1]! hargs[hargs.size - 3]!) do
+          refuseP m!"a projection whose choice is not on the field's pair:{indentExpr tgt}"
+        pure (h', hargs', true)
+      else pure (h, hargs, false)
     unless h == ``Cleap.Std.N.L.hole do
       refuseP m!"a projection whose target is not a number hole:{indentExpr tgt}"
     let (ac, aargs) ← view hargs.back!
@@ -412,6 +426,10 @@ partial def jmatch (sh : IO.Ref (Array (Option JRoot))) (nb : Nat) (hq : List Na
     let pj ← if c == ``Cleap.Source.Tm.fst then `(Cleap.Bridge.PairEnvAtom.Proj.fst)
       else `(Cleap.Bridge.PairEnvAtom.Proj.snd)
     let hqS ← hq p
+    if opened then
+      return (← `(Cleap.Bridge.PairEnvAtom.FS.projO $hqS (fun _ => rfl) $pj),
+        ← `(Cleap.Bridge.PairEnvAtom.FC.projO $hqS (fun _ => rfl) $pj),
+        ← `(Cleap.Bridge.PairEnvAtom.noAtom_sole_choice _ _))
     return (← `(Cleap.Bridge.PairEnvAtom.FS.proj $hqS (fun _ => rfl) $pj),
       ← `(Cleap.Bridge.PairEnvAtom.FC.proj $hqS (fun _ => rfl) $pj), ← `(KicsLean.BranchTerm.noAtom_hole _))
   if c == ``Cleap.Source.Tm.let_ then

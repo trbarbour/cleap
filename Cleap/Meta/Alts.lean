@@ -117,7 +117,9 @@ def altsLemmaIdents (env : Environment) : Array Ident := Id.run do
   for (_, ls) in (altsLemmasExt.getState env).toList do
     out := out ++ ls.map mkCIdent
   -- The product owner's bound (step P3.2).
-  for n in [`Prod.L.mk_aw, `Prod.L.hole_aw, `Prod.L.narrow_aw] do
+  for n in [`Prod.L.mk_aw, `Prod.L.hole_aw, `Prod.L.narrow_aw,
+      -- The open projections in a result (step G8.1).
+      `Prod.L.fstO_hole_aw, `Prod.L.sndO_hole_aw] do
     if env.contains n then out := out.push (mkCIdent n)
   return out
 

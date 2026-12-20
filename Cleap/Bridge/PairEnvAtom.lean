@@ -454,6 +454,55 @@ theorem FC.proj (hq : S q = some (.data (.prod .nat .nat)))
     (by rw [pick_id k e₀ e₁]; show _ = KicsLean.Tests.Milestone.num (Cleap.Std.N.L.toVal _)
         rw [Cleap.Std.N.L.toVal_ofVal])
 
+/-! ### The open projection in the result (step G8.1)
+
+`(p.1, y)` lifts the projection in the result to the owner's open projection `Prod.L.fstO`, which
+narrows the pair's sole constructor at its root and returns the field hole under the decision: the
+target `choice (.prog q) [2] (fun _ => hole (.arg k (.prog q)))`. Every well-typed valuation decides
+the root as the pair constructor (`pair_root`), so the choice takes its one alternative and the rule
+is `proj` behind one step (Fable's ruling on G8). -/
+
+/-- A well-typed valuation takes the one alternative of the sole constructor's choice at a pair
+root. -/
+theorem sem_sole_choice {σ : Valuation} (hσ : OK S σ) (hq : S q = some (.data (.prod .nat .nat)))
+    (t : Cleap.Std.N.L) :
+    Semantics.sem σ (Cleap.Std.N.L.choice (.prog q) [2] fun _ => t) = Semantics.sem σ t := by
+  have ht : matchesTypeCode (.prod .nat .nat) (σ (.prog q)) = true :=
+    hσ.2 (.prog q) _ (by simp only [typeCodeOf, hq])
+  obtain ⟨g₁, g₂, hs, -, -⟩ := Cleap.Std.ProdProjSem.prod_shape ht
+  have hch : choose σ (.prog q) [2] = some 0 := by unfold choose; rw [hs]; rfl
+  show Sem.map _ (KicsLean.N.L.sem σ (Cleap.Std.N.L.toRef _)) =
+    Sem.map _ (KicsLean.N.L.sem σ (Cleap.Std.N.L.toRef _))
+  simp only [Cleap.Std.N.L.toRef]
+  rw [KicsLean.N.L.sem.eq_3, hch]
+
+/-- The sole constructor's choice of a field hole has no atom guard (the result reader's no-atom
+part). -/
+theorem noAtom_sole_choice (i j : ID) :
+    BranchTerm.NoAtom (Cleap.Std.N.L.choice i [2] fun _ => Cleap.Std.N.L.hole j) := by
+  show KicsLean.N.L.NoAtom (Cleap.Std.N.L.toRef _)
+  simp only [Cleap.Std.N.L.toRef]
+  exact .choice fun _ => .hole
+
+/-- **Rule `projO`**, soundness: `p.k` against the open projection of the pair root. -/
+theorem FS.projO (hq : S q = some (.data (.prod .nat .nat)))
+    (he : ∀ σ, (E σ).get x = valOf (a := .pair .nat .nat) σ
+      (Prod.L.hole (.prog q) : Prod.L Cleap.Std.N.L Cleap.Std.N.L)) (k : Proj) :
+    FS (β := N) S E (k.tm (.var x))
+      (Cleap.Std.N.L.choice (.prog q) [2] fun _ => Cleap.Std.N.L.hole (.arg k.idx (.prog q))) :=
+  fun σ u hσ i => FS.proj hq he k σ u hσ (by
+    unfold Instance at i ⊢; rwa [sem_sole_choice hσ hq] at i)
+
+/-- **Rule `projO`**, completeness, keeping the valuation. -/
+theorem FC.projO (hq : S q = some (.data (.prod .nat .nat)))
+    (he : ∀ σ, (E σ).get x = valOf (a := .pair .nat .nat) σ
+      (Prod.L.hole (.prog q) : Prod.L Cleap.Std.N.L Cleap.Std.N.L)) (k : Proj) :
+    FC (β := N) S E (k.tm (.var x))
+      (Cleap.Std.N.L.choice (.prog q) [2] fun _ => Cleap.Std.N.L.hole (.arg k.idx (.prog q))) :=
+  fun σ u hσ d => by
+    have i := FC.proj hq he k σ u hσ d
+    unfold Instance at i ⊢; rwa [sem_sole_choice hσ hq]
+
 end Reader
 
 /-! ## The program side: a guard of an atom, per owner (J3, beside the key equation) -/
