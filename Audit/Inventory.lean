@@ -1,4 +1,5 @@
 import Cleap.Meta.Inventory
+import Audit.InventoryExamples
 
 /-!
 # Audit.Inventory: the rest of the module inventory, and the import check (step E4.1, E4.2)
@@ -24,316 +25,7 @@ namespace Audit.Inventory
 
 open Lean Cleap.Meta.Inventory
 
-/-- The examples: tests, clients, examples, tools. -/
-def exampleModules : List Entry := [
-    (`Audit.Contract, "tooling: the owners' contract check of step E6.3"),
-    (`Audit.Coverage, ""),
-    (`Audit.ExceptionData, "tooling leaf"),
-    (`Audit.Exceptions, "tooling leaf"),
-    (`Audit.Inventory, ""),
-    (`Audit.InventoryMain, ""),
-    (`Audit.InventoryTests, "tooling leaf"),
-    (`Audit.Main, "tooling leaf"),
-    (`Audit.Registration, "tooling: the registration check of step E5.1"),
-    (`Audit.TestSubjects, "tooling leaf"),
-    (`Audit.Types, "tooling: the type audit of step E6.2"),
-    (`Bench, ""),
-    (`BenchY4, ""),
-    (`Cleap.Bridge.AbsCases, "step A2: absence by a case split, through projections, with two unknowns; imports the library module `Cleap.Bridge.AbsRules`"),
-    (`Cleap.Bridge.AbsCasesTests, "the tests of step A2 (T1-T7, J1-J5)"),
-    (`Cleap.Bridge.AbsTests, "the tests of step A1 (C1-C5, T1-T5)"),
-    (`Cleap.Bridge.AllocRec, "registers a claim for one allocating recursion"),
-    (`Cleap.Bridge.AtomPaired, ""),
-    (`Cleap.Bridge.AtomPairedGen, ""),
-    (`Cleap.Bridge.AtomPairedGenF, "imports the example `Cleap.Bridge.AtomPairedGen` (H3)"),
-    (`Cleap.Bridge.AuditAll, ""),
-    (`Cleap.Bridge.AuditGates, "the count gate's audit job (step E6.1)"),
-    (`Cleap.Bridge.Axioms, "a pin of axioms (step E5.3: example import dropped; a pin is a leaf, J7)"),
-    (`Cleap.Bridge.AxiomsOpen, "pins axioms of `Cleap.Bridge.OpenPaired`'s theorems (`#print axioms OpenPaired.b1`, …): the import is used by its commands (step E5.3)"),
-    (`Cleap.Bridge.B4Tests, ""),
-    (`Cleap.Bridge.B5Tests, ""),
-    (`Cleap.Bridge.B6ConflictA, ""),
-    (`Cleap.Bridge.B6ConflictAB, "a conflict test: needs the registrations of `B6ConflictA` and `B6ConflictB` (step E5.3)"),
-    (`Cleap.Bridge.B6ConflictB, ""),
-    (`Cleap.Bridge.B6ConflictBase, ""),
-    (`Cleap.Bridge.B6PairEnc, "a test: a swapped encoding the check refuses"),
-    (`Cleap.Bridge.B6Tests, ""),
-    (`Cleap.Bridge.B6View, ""),
-    (`Cleap.Bridge.B6ViewAfter, "imports the example `Cleap.Bridge.B6ViewFacts` (H3)"),
-    (`Cleap.Bridge.B6ViewFacts, "registers facts (`attribute [logic_view oneB6]`) of theorems of `Cleap.Bridge.B6View` (step E5.3)"),
-    (`Cleap.Bridge.B7Base, ""),
-    (`Cleap.Bridge.B7BindingSearch, "a census (step E5.3: example import dropped; a census is a leaf, J7)"),
-    (`Cleap.Bridge.B7Decode, "imports the example `Cleap.Bridge.B7Names` (H3)"),
-    (`Cleap.Bridge.B7Evidence, "a census of `B6ViewAfter`'s and `B5Tests`' registrations (`#logic_evidence_census`, step E5.3)"),
-    (`Cleap.Bridge.B7FastA, "a test of step B7"),
-    (`Cleap.Bridge.B7FastB, "a test of step B7"),
-    (`Cleap.Bridge.B7Goodness, "checks goodness of `B7Base.b7q`, a query of the example `B7Names` imports (step E5.3)"),
-    (`Cleap.Bridge.B7Names, ""),
-    (`Cleap.Bridge.B7NamesOne, ""),
-    (`Cleap.Bridge.B7Owners, "imports the example `Cleap.Bridge.B7Names` (H3)"),
-    (`Cleap.Bridge.B8Abbrev, "a second registration of `qa`'s source, through an abbreviation; the route's lookup only (step B8, Codex review)"),
-    (`Cleap.Bridge.B8Bypass, "test only: writes the registry directly, loaded apart from the audit job (step B8, T4/T5)"),
-    (`Cleap.Bridge.B8Client, ""),
-    (`Cleap.Bridge.B8Diamond, "a local instance changes the fixed statement after registration (step B8)"),
-    (`Cleap.Bridge.B8Refusals, ""),
-    (`Cleap.Bridge.BoolOwnerNoImport, "a test of step E3 (C8)"),
-    (`Cleap.Bridge.BoolOwnerTests, ""),
-    (`Cleap.Bridge.CallReading, ""),
-    (`Cleap.Bridge.Capability, ""),
-    (`Cleap.Bridge.CapabilityFixtures, ""),
-    (`Cleap.Bridge.CapabilityRecordTests, ""),
-    (`Cleap.Bridge.CaseRecGen, ""),
-    (`Cleap.Bridge.CaseRecTests, ""),
-    (`Cleap.Bridge.CheckedOps, "imports the example `Cleap.Bridge.CheckedPaired` (H3)"),
-    (`Cleap.Bridge.CheckedPaired, ""),
-    (`Cleap.Bridge.ClaimsTests, ""),
-    (`Cleap.Bridge.ClaimsTypingTests, ""),
-    (`Cleap.Bridge.E10Tests, "a test of step E10 (T1-T6): the readable theorem's record, the walk's fuel, owners, public constants"),
-    (`Cleap.Bridge.E11Client, "a client naming `N`, `num`, `add`, `gn` at their library homes, through M1's commands (step E11.3, T3)"),
-    (`Cleap.Bridge.E3Census, ""),
-    (`Cleap.Bridge.E3CompanyV5, ""),
-    (`Cleap.Bridge.E3CompanyV7, ""),
-    (`Cleap.Bridge.E3Isolation, ""),
-    (`Cleap.Bridge.E4Boundary, ""),
-    (`Cleap.Bridge.E4Tests, ""),
-    (`Cleap.Bridge.E5OwnerScan, "the owner scan on a local instance (step E5.2, C5)"),
-    (`Cleap.Bridge.E5Registration, "the registration fixtures of step E5.1"),
-    (`Cleap.Bridge.E5Roles, "the role table tests of step E5.4 (C9)"),
-    (`Cleap.Bridge.E6Tests, "the owners' contracts and the scoped memo (step E6, T4, T5)"),
-    (`Cleap.Bridge.E8Rollback, "tooling: the rollback check of step E8 (T1)"),
-    (`Cleap.Bridge.E8SpecClient, "a test of step E8.5: the minimal client of a fixture specialisation"),
-    (`Cleap.Bridge.E8SpecProviders, "a test of step E8.5: two providers of one class, fixtures"),
-    (`Cleap.Bridge.E8SpecTests, "a test of step E8.5 (T5)"),
-    (`Cleap.Bridge.E8Tests, "a test of step E8 (T1-T3)"),
-    (`Cleap.Bridge.E9Tests, "a test of step E9 (T1-T6): registration and rollback completeness, the client view"),
-    (`Cleap.Bridge.ExtractRecTests, ""),
-    (`Cleap.Bridge.ExtractTests, ""),
-    (`Cleap.Bridge.FirstPage, "the first page: a query, its source theorem and claims, importing only the library (step V14.4, R6)"),
-    (`Cleap.Bridge.G1Mutant, "the mutant test of step G1.4 (T1, Y5)"),
-    (`Cleap.Bridge.G1Query, "the query tests of step G1.3 (T2, T4)"),
-    (`Cleap.Bridge.G1Scratch, "the scratch test of step G1 (T3)"),
-    (`Cleap.Bridge.G2Query, "the query tests of step G2 (T1-T7, B1-B4)"),
-    (`Cleap.Bridge.G3Query, "the query tests of step G3 (T1-T6)"),
-    (`Cleap.Bridge.G4Query, "the query tests of step G4 (T1-T4, C4-C7)"),
-    (`Cleap.Bridge.G4Tutorial, "the tutorial of step G4: a query with a public pair, importing only the generator modules (T2)"),
-    (`Cleap.Bridge.G5Pair, "the pair tests of step G5 (G5.0, G5.4, B3): a private unknown beside a public pair, generated (G7.2; hand proofs kept as H1 references)"),
-    (`Cleap.Bridge.G5Query, "the query tests of step G5 (G5.0-G5.3, T1-T3): a private witness beside a public number"),
-    (`Cleap.Bridge.G6Mixed, "step G6.5 (D3): a number and a pair input in one query, generated (G7.3; hand proofs kept as H1 references)"),
-    (`Cleap.Bridge.G6OrderA, "step G6 T1: the graph commands, number route's module imported first"),
-    (`Cleap.Bridge.G6OrderB, "step G6 T1: the graph commands, pair route's module imported first"),
-    (`Cleap.Bridge.G6T2, "step G6 T2: a number binder with a pair result, and a pair binder with a number result, generated (G7; hand proofs kept as H1 references)"),
-    (`Cleap.Bridge.G6Tests, "the tests of step G6 (G6.3, G6.4: owner's bridge part, T3, T4)"),
-    (`Cleap.Bridge.G7Client, "the client of step G7 (criterion 2): the joint route through the public commands, importing only the pair route"),
-    (`Cleap.Bridge.G7Regressions, "the permanent regressions of step G7.5 (T1-T3, I4)"),
-    (`Cleap.Bridge.G7Tests, "the tests of step G7 (T4-T7, refusals, harness negative)"),
-    (`Cleap.Bridge.GeneratedEvidenceTests, ""),
-    (`Cleap.Bridge.GuardSupp, ""),
-    (`Cleap.Bridge.KxChoice, ""),
-    (`Cleap.Bridge.LawsDiamond, "a conflict test on `B5Tests`' registrations (step E5.3)"),
-    (`Cleap.Bridge.LetFuelCall, ""),
-    (`Cleap.Bridge.M1Client, "the client of step M1: one bounded private query through the public commands"),
-    (`Cleap.Bridge.M1Tests, "the tests of step M1 (F1-F5, T1-T5, registration, rollback, client view)"),
-    (`Cleap.Bridge.MissingReadingTests, ""),
-    (`Cleap.Bridge.Mutants, "imports the example `Cleap.Bridge.Paired` (H3)"),
-    (`Cleap.Bridge.NEG3Complement, "the tests of step NEG3 (T1-T7, E2-E5)"),
-    (`Cleap.Bridge.NEG4Atom, "step NEG4.5: the runtime atom translated to NEG3's bounds example (B6, T7)"),
-    (`Cleap.Bridge.NEG4ConflictA, "one of two conflicting negative-claim registrations (step NEG4, T5)"),
-    (`Cleap.Bridge.NEG4ConflictB, "the other conflicting negative-claim registration (step NEG4, T5)"),
-    (`Cleap.Bridge.NEG4Tests, "the tests of step NEG4 (T1-T7, B3-B5)"),
-    (`Cleap.Bridge.NegReply, "absence over an environment query and the reply to a negative request (step G4); imports the example `Cleap.Bridge.GraphPair` (H3)"),
-    (`Cleap.Bridge.NegTable, "the declared rule table and the reply computed from a request and one run (step R1); imports the example `Cleap.Bridge.NegReply` (H3)"),
-    (`Cleap.Bridge.NegTableGen, "the commands `#logic_neg_table` and `#logic_neg_show` (step R1); imports the example `Cleap.Bridge.GraphGenPair` (H3)"),
-    (`Cleap.Bridge.OpenPaired, ""),
-    (`Cleap.Bridge.P10Tests, ""),
-    (`Cleap.Bridge.P11Alias, ""),
-    (`Cleap.Bridge.P11Client, ""),
-    (`Cleap.Bridge.P11Mutants, ""),
-    (`Cleap.Bridge.P11Query, ""),
-    (`Cleap.Bridge.P11Surface, ""),
-    (`Cleap.Bridge.P12Tests, ""),
-    (`Cleap.Bridge.P15Inventory, "the keys inventory of step P15.1 over the audit job's imports: imports `Cleap.Bridge.AuditAll` (H3)"),
-    (`Cleap.Bridge.P15Tests, "imports the example `Cleap.Bridge.P12Tests` (H3)"),
-    (`Cleap.Bridge.P16Tests, "the tests of step P16 (T1-T4); imports the example `Cleap.Bridge.P15Tests` (H3)"),
-    (`Cleap.Bridge.P6Client, ""),
-    (`Cleap.Bridge.PairCheckedEx, ""),
-    (`Cleap.Bridge.PairEnvGenTests, ""),
-    (`Cleap.Bridge.PairEnvGuardTests, ""),
-    (`Cleap.Bridge.PairEnvTests, ""),
-    (`Cleap.Bridge.PairFrameTests, ""),
-    (`Cleap.Bridge.PairGenDryRun, "imports the example `Cleap.Bridge.S5Call5` (H3)"),
-    (`Cleap.Bridge.PairGenPins, "pins of `S5Guard`'s and `LetFuelCall`'s generated pairing (step E5.3)"),
-    (`Cleap.Bridge.PairGenReg, ""),
-    (`Cleap.Bridge.PairGenTests, ""),
-    (`Cleap.Bridge.PairIterates, ""),
-    (`Cleap.Bridge.PairOutside, "imports the example `Cleap.Bridge.PairFrameTests` (H3)"),
-    (`Cleap.Bridge.PairRecGen, ""),
-    (`Cleap.Bridge.PairRouteClient, ""),
-    (`Cleap.Bridge.PairRunP8, "step P8's one constrained pair through the running search"),
-    (`Cleap.Bridge.PairRunP8Source, "imports the example `Cleap.Bridge.PairRunP8` (H3)"),
-    (`Cleap.Bridge.PairSourceGen, ""),
-    (`Cleap.Bridge.PairSourceNest, ""),
-    (`Cleap.Bridge.PairTypingTests, ""),
-    (`Cleap.Bridge.PairUnifyGen, ""),
-    (`Cleap.Bridge.Paired, "imports the example `Cleap.Bridge.Target` (H3)"),
-    (`Cleap.Bridge.ProdCoreOnly, "a test of step P6 (I4)"),
-    (`Cleap.Bridge.ProdDiamond, "imports the example `Cleap.Bridge.ProdLegA` (H3)"),
-    (`Cleap.Bridge.ProdLegA, ""),
-    (`Cleap.Bridge.ProdLegB, ""),
-    (`Cleap.Bridge.ProdNoOwner, "a test of the product owner"),
-    (`Cleap.Bridge.ProdOwnerOnly, "a test of the product owner"),
-    (`Cleap.Bridge.R1Client, "the client of step R1: the public pair's declared table and generated replies (T4, T5, A4, A5, T7)"),
-    (`Cleap.Bridge.R1Tests, "the tests of step R1 (T1-T3, T6, refusals, registration, rollback)"),
-    (`Cleap.Bridge.R2Tests, "the tests of step R2 (T1-T8, C3 for the generated query)"),
-    (`Cleap.Bridge.ReadSetTerm, ""),
-    (`Cleap.Bridge.ReadingDiagnosticsTests, ""),
-    (`Cleap.Bridge.ReadingTests, ""),
-    (`Cleap.Bridge.RecPaired, ""),
-    (`Cleap.Bridge.S10Surface, "step S10's surface pins (I7)"),
-    (`Cleap.Bridge.S10Tests, "step S10's tests: legality per reference"),
-    (`Cleap.Bridge.S11Tests, "step S11's tests: one preparation per visited post"),
-    (`Cleap.Bridge.S12Tests, "step S12's tests: one decision in the pruned visit"),
-    (`Cleap.Bridge.S5Call5, ""),
-    (`Cleap.Bridge.S5Guard, ""),
-    (`Cleap.Bridge.SlotA, ""),
-    (`Cleap.Bridge.SlotAB, "imports the example `Cleap.Bridge.SlotA` (H3)"),
-    (`Cleap.Bridge.SlotB, ""),
-    (`Cleap.Bridge.SlotBA, "imports the example `Cleap.Bridge.SlotB` (H3)"),
-    (`Cleap.Bridge.SlotSurvivor, "a test of slot survival on `B5Tests`' registrations (step E5.3)"),
-    (`Cleap.Bridge.SumChoice, ""),
-    (`Cleap.Bridge.SumToOpen, ""),
-    (`Cleap.Bridge.T6Joint, ""),
-    (`Cleap.Bridge.T6Run, ""),
-    (`Cleap.Bridge.Target, ""),
-    (`Cleap.Bridge.TargetCompare, "tooling: the comparison harness of step G7.1 (generated statement against its hand target)"),
-    (`Cleap.Bridge.TypingSourceTests, ""),
-    (`Cleap.Bridge.U1Tests, "the user layer's tests (step U1: T1-T3, T5, G3)"),
-    (`Cleap.Bridge.U2Tests, "the readable graph with numerals and a private unknown (step U2: E3, E4, T1-T4)"),
-    (`Cleap.Bridge.V10Tests, ""),
-    (`Cleap.Bridge.V11Tests, ""),
-    (`Cleap.Bridge.V14Tests, "atoms of several terms, the independent-pair mutant, refusals (step V14, T1-T4)"),
-    (`Cleap.Bridge.V2Regressions, ""),
-    (`Cleap.Bridge.V5Client, ""),
-    (`Cleap.Bridge.V5Emission, ""),
-    (`Cleap.Bridge.V7Client, ""),
-    (`Cleap.Bridge.V7Controls, "imports the example `Cleap.Bridge.V5Client` (H3)"),
-    (`Cleap.Bridge.V7Tests, ""),
-    (`Cleap.Bridge.V8Tests, ""),
-    (`Cleap.Source.Axioms, "axiom pins of the source semantics' tests"),
-    (`Cleap.Source.Controls, "tests of the source semantics"),
-    (`Cleap.Source.Examples, "step S1's distinguishing examples; what the library uses moved to `Cleap.Source.Witnesses` (step E5.3, J8)"),
-    (`Cleap.Source.UnknownControls, "tests of the source semantics"),
-    (`Cleap.Tests.Admissible, ""),
-    (`Cleap.Tests.AltBound, ""),
-    (`Cleap.Tests.AtomSurface, ""),
-    (`Cleap.Tests.Audit, ""),
-    (`Cleap.Tests.AuditCycle, ""),
-    (`Cleap.Tests.Basic, ""),
-    (`Cleap.Tests.Boundaries, ""),
-    (`Cleap.Tests.Branch, ""),
-    (`Cleap.Tests.Capability, ""),
-    (`Cleap.Tests.CapabilityRecordChecked, ""),
-    (`Cleap.Tests.Capsule, ""),
-    (`Cleap.Tests.CapsuleCount, ""),
-    (`Cleap.Tests.Combinations, ""),
-    (`Cleap.Tests.Connect, ""),
-    (`Cleap.Tests.Constrained, ""),
-    (`Cleap.Tests.Constraints, ""),
-    (`Cleap.Tests.Correspondence, ""),
-    (`Cleap.Tests.Cost, ""),
-    (`Cleap.Tests.Counters, ""),
-    (`Cleap.Tests.DeliveryPolicy, ""),
-    (`Cleap.Tests.Derive, ""),
-    (`Cleap.Tests.E7Shape, "one product TypedShape with both owner modules; no record of selections (step E7)"),
-    (`Cleap.Tests.E7ShapeGen, "the product's TypedShape with only Cleap.Std.ProdGen imported (step E7.1)"),
-    (`Cleap.Tests.E7ShapeInst, "the product's TypedShape with only Cleap.Std.ProdInst imported (step E7.1)"),
-    (`Cleap.Tests.EmptyLog, ""),
-    (`Cleap.Tests.Evidence, ""),
-    (`Cleap.Tests.ExactStore, ""),
-    (`Cleap.Tests.Exhibits, ""),
-    (`Cleap.Tests.Fairness, ""),
-    (`Cleap.Tests.Grounding, ""),
-    (`Cleap.Tests.IndexedRounds, ""),
-    (`Cleap.Tests.IntervalCloser, ""),
-    (`Cleap.Tests.IntervalRefine, ""),
-    (`Cleap.Tests.K7Rounds, ""),
-    (`Cleap.Tests.LocalDiscovery, ""),
-    (`Cleap.Tests.Milestone, ""),
-    (`Cleap.Tests.Names, ""),
-    (`Cleap.Tests.NamesDefs, ""),
-    (`Cleap.Tests.NegProjection, ""),
-    (`Cleap.Tests.Negation, ""),
-    (`Cleap.Tests.OpenAnswer, ""),
-    (`Cleap.Tests.Operators, ""),
-    (`Cleap.Tests.ParPrune, ""),
-    (`Cleap.Tests.Parallel, ""),
-    (`Cleap.Tests.ParallelTasks, ""),
-    (`Cleap.Tests.Precondition, ""),
-    (`Cleap.Tests.Prediction, ""),
-    (`Cleap.Tests.ProdP4, ""),
-    (`Cleap.Tests.ProdP5, ""),
-    (`Cleap.Tests.Prune, ""),
-    (`Cleap.Tests.Q16, ""),
-    (`Cleap.Tests.RegressCore, ""),
-    (`Cleap.Tests.RegressFuns, ""),
-    (`Cleap.Tests.RegressTypes, ""),
-    (`Cleap.Tests.ReservePolicy, ""),
-    (`Cleap.Tests.ResourceContracts, ""),
-    (`Cleap.Tests.Review, ""),
-    (`Cleap.Tests.Rigid, ""),
-    (`Cleap.Tests.RigidInstances, ""),
-    (`Cleap.Tests.Rounds, ""),
-    (`Cleap.Tests.RunGenerated, ""),
-    (`Cleap.Tests.RunTheorem, ""),
-    (`Cleap.Tests.S5Evidence, ""),
-    (`Cleap.Tests.S5Keys, ""),
-    (`Cleap.Tests.S5Legal, ""),
-    (`Cleap.Tests.ScopedConservation, ""),
-    (`Cleap.Tests.ScopedProducts, ""),
-    (`Cleap.Tests.SearchDiff, ""),
-    (`Cleap.Tests.Shapes, ""),
-    (`Cleap.Tests.Sharing, ""),
-    (`Cleap.Tests.Solver, ""),
-    (`Cleap.Tests.SolverProgress, ""),
-    (`Cleap.Tests.SortedAnswers, ""),
-    (`Cleap.Tests.StoreBuilt, ""),
-    (`Cleap.Tests.SumTo, ""),
-    (`Cleap.Tests.Surface, ""),
-    (`Cleap.Tests.Witness, ""),
-    (`CleapCompat.With, ""),
-    (`CleapCompat.Without, ""),
-    (`CleapTests, ""),
-    (`Experiments, ""),
-    (`Experiments.Audit, ""),
-    (`Experiments.AuditSelfTest, ""),
-    (`Experiments.Meta.Audit, ""),
-    (`Experiments.Meta.Ext, ""),
-    (`Experiments.Meta.LiftFun, ""),
-    (`Experiments.Meta.LiftType, ""),
-    (`Experiments.Meta.LogicDef, ""),
-    (`Experiments.Meta.Shape, ""),
-    (`Experiments.Meta.Testing, ""),
-    (`Experiments.Meta.Tier, ""),
-    (`Experiments.Placeholders, ""),
-    (`Experiments.Prelude, ""),
-    (`Experiments.X1.Choice, ""),
-    (`Experiments.X1.Surface, ""),
-    (`Experiments.X2.Defs, ""),
-    (`Experiments.X2.Names, ""),
-    (`Experiments.X3.Types, ""),
-    (`Experiments.X4.Core, ""),
-    (`Experiments.X4.IR, ""),
-    (`Experiments.X4.Skeletons, ""),
-    (`Experiments.X5.Tiers, ""),
-    (`KicsLean, "the library root, an aggregator that imports the runtime's tests"),
-    (`KicsLean.EqualityTests, ""),
-    (`KicsLean.GoodPrograms, "imports the example `KicsLean.Tests` (H3)"),
-    (`KicsLean.ProductQueries, "closed reference programs pairSucc, pairFresh, pairDiag over N.L with theorems (step R2); was runtime until E4.5 (H5)"),
-    (`KicsLean.ReferenceMilestone, ""),
-    (`KicsLean.RigidTests, ""),
-    (`KicsLean.S9Matrix, "step S9's tests at the pair post"),
-    (`KicsLean.SortedTests, ""),
-    (`KicsLean.Tests, "")
-  ]
+-- `exampleModules` is in `Audit/InventoryExamples.lean`, a data-only file (integration step I4a).
 
 /-- The negative fixtures (H7): excluded from the production audit by name, never by pattern. -/
 def fixtureModules : List Entry := [
@@ -345,8 +37,8 @@ def fixtureModules : List Entry := [
     (`AuditFixtures.ClassicalText, ""),
     (`AuditFixtures.Recovered, ""),
     (`Cleap.Tests.AuditSelfTest, ""),
-    (`Cleap.Tests.E10PublicConst, "a generated statement that reaches a test constant (step E10.5, T6)"),
-    (`Cleap.Tests.E10RogueBridge, "a bridge-class instance on an owned lift outside its bridge part (step E10.4, T5)"),
+    (`Cleap.Tests.E10PublicConst, "a generated statement that reaches a test constant (step E10.5, T6); a fixture since step I5, so the generated audit imports leave it out"),
+    (`Cleap.Tests.E10RogueBridge, "a bridge-class instance on an owned lift outside its bridge part (step E10.4, T5); a fixture since step I5, so the generated audit imports leave it out"),
     (`Cleap.Tests.E11ClientAB, "a client of the number owner's bridge part and a competing instance, owner first (step E11.2, T2)"),
     (`Cleap.Tests.E11ClientBA, "the same client, competing instance first (step E11.2, T2)"),
     (`Cleap.Tests.E11PublicConst, "the old name of the addition, reached by a generated statement, with no allowance left (step E11.3, T4)"),
@@ -515,5 +207,157 @@ def auditRunViolations (files : List (Name × String)) : List String :=
     else match auditRunTokens.find? (fun t => (text.splitOn t).length > 1) with
       | some t => some s!"E6: {m} names `{t}`; only the audit commands may write what the audit checked ({auditRunModules})"
       | none => none
+
+/-! ## Generated files (integration step I4a, doc/CHECKS.md "Integration rules" rule 4)
+
+Three files are written whole by `lake exe inventory --write` and checked equal by `lake exe inventory`:
+the audit job's imports (`Cleap.Bridge.AuditAllImports`), the registration fixtures' aggregator
+(`Cleap.Bridge.E5Fixtures`), both computed from the inventory and the import graph, and the list of
+examples (`Audit.InventoryExamples`), sorted. Each holds nothing written by hand except the examples'
+entry lines, so git's union merge (`.gitattributes`) cannot damage any other text: whatever a union
+leaves, the check fails until the tool rewrites the file (review of PR 246 on I4a). -/
+
+/-- The first line of every generated file. -/
+def generatedNotice : String :=
+  "-- Generated by `lake exe inventory --write` (integration step I4a, doc/CHECKS.md \"Integration rules\" rule 4). Do not edit."
+
+/-- The modules of `tree` that import, directly or not, a module of `targets`. -/
+def importersOf (tree : List (Name × List Name)) (targets : NameSet) : NameSet := Id.run do
+  let mut r : NameSet := {}
+  let mut changed := true
+  -- At most one round per module: each round adds a module or stops.
+  for _ in [:tree.length + 1] do
+    unless changed do break
+    changed := false
+    for (m, is) in tree do
+      if !r.contains m && is.any (fun i => targets.contains i || r.contains i) then
+        r := r.insert m
+        changed := true
+  return r
+
+/-- The module that holds the audit job's imports, imported by `Cleap.Bridge.AuditAll`. -/
+def auditImportsModule : Name := `Cleap.Bridge.AuditAllImports
+
+/-- The registration fixtures' aggregator (convention of step I4a: one fixture module per generator
+under `Cleap/Bridge/E5Fixtures/`). -/
+def e5FixturesAggregator : Name := `Cleap.Bridge.E5Fixtures
+
+/-- **What the audit job imports** (replaces `AuditAll`'s hand list): every example module of the
+main environment that is in `tree`, except the audit jobs, the modules that import one (they would
+form a cycle) and the generated imports module itself, sorted and without repeats. `examples` is the
+normalised list of examples (`normaliseEntries`), so this and the examples file are computed from one
+value. Library modules arrive through these; CI2 (`lake exe coverage`) still fails on any generated
+name the job doesn't visit. -/
+def auditJobImports (examples : List Entry) (tree : List (Name × List Name)) : List Name :=
+  let jobs : NameSet := auditJobs.foldl (·.insert ·) {}
+  let above := importersOf tree jobs
+  let skip : NameSet := (fixtureModules ++ separateModules).foldl (fun s (m, _) => s.insert m)
+    (NameSet.empty.insert auditImportsModule)
+  let inTree : NameSet := tree.foldl (fun s (m, _) => s.insert m) {}
+  (examples.map (·.1)).eraseDups.filter (fun m => inTree.contains m && !jobs.contains m &&
+    !above.contains m && !skip.contains m) |>.mergeSort (fun a b => a.toString ≤ b.toString)
+
+/-- What the aggregator imports: every module under `Cleap.Bridge.E5Fixtures`, sorted. -/
+def e5FixtureImports (tree : List (Name × List Name)) : List Name :=
+  (tree.map (·.1)).filter (fun m => e5FixturesAggregator.isPrefixOf m && m != e5FixturesAggregator)
+    |>.eraseDups.mergeSort (fun a b => a.toString ≤ b.toString)
+
+/-- The whole text of a generated imports module. -/
+def renderImportsFile (purpose : String) (mods : List Name) : String :=
+  "\n".intercalate ([generatedNotice, s!"-- {purpose}"] ++ mods.map (fun m => s!"import {m}")) ++ "\n"
+
+#guard renderImportsFile "p" [`B, `C] == s!"{generatedNotice}\n-- p\nimport B\nimport C\n"
+#guard (importersOf [(`A, [`J]), (`B, [`A]), (`C, [`D])] (NameSet.empty.insert `J)).toList.length == 2
+
+/-! ### The data-only list of examples (step I4a) -/
+
+/-- The marker lines around the entries of `Audit/InventoryExamples.lean`. -/
+def entriesBegin : String := "-- BEGIN entries: one per line, any order; `lake exe inventory --write` sorts them"
+def entriesEnd : String := "-- END entries"
+
+/-- An entry as a line of the data file. -/
+def renderEntry (e : Entry) : String := s!"    (`{e.1}, {e.2.quote}),"
+
+/-- The entries sorted by module name, exact duplicates dropped (what a union merge may leave). Two
+reasons for one module are both kept, never one picked: H2 ("listed twice") refuses them. -/
+def normaliseEntries (es : List Entry) : List Entry :=
+  let sorted := es.mergeSort (fun a b => a.1.toString < b.1.toString ||
+    (a.1.toString == b.1.toString && a.2 ≤ b.2))
+  sorted.foldr (fun e acc => match acc with
+    | e' :: _ => if e == e' then acc else e :: acc
+    | [] => [e]) []
+
+#guard normaliseEntries [(`B, "b"), (`A, "a"), (`B, "b")] == [(`A, "a"), (`B, "b")]
+#guard (normaliseEntries [(`B, "x"), (`B, "y")]).length == 2
+#guard renderEntry (`A.B, "say \"hi\"") == "    (`A.B, \"say \\\"hi\\\"\"),"
+
+/-- **Repeated entries** (`doc/TASK-I5.md` C4): the modules listed more than once with one reason
+(exact duplicates, which `normaliseEntries` removes and the tool reports), and those listed with
+different reasons (refused, naming every reason: no winner is picked). -/
+def repeatedEntries (es : List Entry) : List Name × List (Name × List String) :=
+  let mods := (es.map (·.1)).eraseDups
+  mods.foldr (fun m (exact, conflicting) =>
+    let rs := (es.filter (·.1 == m)).map (·.2)
+    if rs.length ≤ 1 then (exact, conflicting)
+    else if rs.eraseDups.length == 1 then (m :: exact, conflicting)
+    else (exact, (m, rs.eraseDups) :: conflicting)) ([], [])
+
+#guard repeatedEntries [(`A, "a"), (`B, "x"), (`A, "a"), (`B, "y"), (`C, "")] ==
+  ([`A], [(`B, ["x", "y"])])
+
+/-- The whole text of `Audit/InventoryExamples.lean` for the entries `es`, normalised. -/
+def renderExamplesFile (es : List Entry) : String :=
+  "\n".intercalate ([generatedNotice,
+    "-- The examples of the module inventory (`Audit/Inventory.lean`): tests, clients, examples, tools.",
+    "-- Add an entry as one line between the markers; the rest of this file is rewritten by the tool.",
+    "import Cleap.Meta.Inventory", "", "namespace Audit.Inventory", "",
+    "open Lean Cleap.Meta.Inventory", "",
+    "/-- The examples: tests, clients, examples, tools (`Audit/InventoryExamples.lean`, step I4a). -/",
+    "def exampleModules : List Entry := [", entriesBegin] ++
+    (normaliseEntries es).map renderEntry ++ [entriesEnd, "  ]", "", "end Audit.Inventory"]) ++ "\n"
+
+/-- The entry lines of an examples file (between the markers, trimmed, blank lines dropped), sorted
+and without repeats; `none` unless each marker occurs exactly once, in order. -/
+def entryLines (text : String) : Option (List String) :=
+  match text.splitOn entriesBegin with
+  | [_, rest] => match rest.splitOn entriesEnd with
+    | [body, _] => some ((body.splitOn "\n").map (·.trim) |>.filter (· ≠ "") |>.eraseDups
+        |>.mergeSort (· ≤ ·))
+    | _ => none
+  | _ => none
+
+/-- **The compiled examples are the file's** (review of PR 246 on I4a): the entry lines of `text`
+equal those of `es` as a set. A program built before the file last changed fails this, so it can
+neither check nor rewrite the file from a stale list. -/
+def entriesMatch (text : String) (es : List Entry) : Option Bool :=
+  (entryLines text).map fun ls =>
+    ls == ((normaliseEntries es).map (fun e => (renderEntry e).trim) |>.eraseDups |>.mergeSort (· ≤ ·))
+
+#guard entriesMatch (renderExamplesFile [(`B, "b"), (`A, "")]) [(`A, ""), (`B, "b")] == some true
+-- A union may leave the lines unsorted and doubled: still the same set.
+#guard entriesMatch s!"{entriesBegin}\n  (`B, \"b\"),\n(`A, \"\"),\n(`B, \"b\"),\n{entriesEnd}"
+  [(`A, ""), (`B, "b")] == some true
+-- An entry added after the program was built.
+#guard entriesMatch (renderExamplesFile [(`A, ""), (`C, "")]) [(`A, "")] == some false
+-- A doubled marker (a union of two marker edits) is refused.
+#guard entriesMatch s!"{entriesBegin}\n{entriesBegin}\n{entriesEnd}" [] == none
+
+/-- The generated files: each module and its whole text. -/
+def generatedFiles (examples : List Entry) (tree : List (Name × List Name)) : List (Name × String) :=
+  [(auditImportsModule, renderImportsFile
+      "What the audit job `Cleap.Bridge.AuditAll` imports: every example module that doesn't import an audit job."
+      (auditJobImports examples tree)),
+   (e5FixturesAggregator, renderImportsFile
+      "Every registration fixture module `Cleap.Bridge.E5Fixtures.*`, so that `#registration_complete` (E9Tests) sees each."
+      (e5FixtureImports tree)),
+   (`Audit.InventoryExamples, renderExamplesFile examples)]
+
+-- T2 of doc/TASK-I5.md: an exact duplicate left by a union gives one entry and one import.
+#guard auditJobImports (normaliseEntries [(`X.T, "t"), (`X.T, "t")]) [(`X.T, [])] == [`X.T]
+#guard entryLines (renderExamplesFile [(`X.T, "t"), (`X.T, "t")]) == some [renderEntry (`X.T, "t") |>.trim]
+
+-- T2 of doc/TASK-I5.md: an exact duplicate left by a union gives one entry and one import.
+#guard auditJobImports (normaliseEntries [(`X.T, "t"), (`X.T, "t")]) [(`X.T, [])] == [`X.T]
+#guard entryLines (renderExamplesFile [(`X.T, "t"), (`X.T, "t")]) == some [renderEntry (`X.T, "t") |>.trim]
 
 end Audit.Inventory

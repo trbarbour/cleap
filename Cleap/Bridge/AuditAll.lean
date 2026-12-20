@@ -1,141 +1,6 @@
 import Cleap.Meta.Audit
 import Audit.Types
-import Cleap.Tests.Sharing
-import Cleap.Tests.Surface
-import Cleap.Tests.Q16
-import Cleap.Tests.Names
-import Cleap.Tests.Shapes
-import Cleap.Tests.RegressTypes
-import Cleap.Tests.RegressFuns
-import Cleap.Tests.RegressCore
-import Cleap.Tests.Review
-import Cleap.Tests.Boundaries
-import Cleap.Tests.Admissible
-import Cleap.Tests.Connect
-import Cleap.Tests.Constraints
-import Cleap.Tests.Evidence
-import Cleap.Tests.Correspondence
-import Cleap.Tests.Milestone
-import Cleap.Tests.SearchDiff
-import Cleap.Tests.Rigid
-import Cleap.Tests.Witness
-import Cleap.Tests.Combinations
-import Cleap.Tests.Precondition
-import Cleap.Tests.RigidInstances
-import Cleap.Tests.Grounding
-import Cleap.Tests.Fairness
-import Cleap.Tests.Cost
-import Cleap.Tests.Solver
-import Cleap.Tests.Exhibits
-import Cleap.Tests.Constrained
-import Cleap.Tests.Capability
-import Cleap.Tests.ExactStore
-import Cleap.Tests.Capsule
-import Cleap.Tests.CapsuleCount
-import Cleap.Tests.AtomSurface
-import Cleap.Bridge.ExtractTests
-import Cleap.Bridge.Capability
-import Cleap.Bridge.V5Client
-import Cleap.Bridge.V7Client
--- Step E4 (doc/TASK-E4.md E4.3): the modules with generated names that the job had missed,
--- found by `lake exe coverage` (REPORT-E4, first finding).
-import Cleap.Bridge.AtomPaired
-import Cleap.Bridge.AtomPairedGen
-import Cleap.Bridge.B4Tests
-import Cleap.Bridge.B5Tests
-import Cleap.Bridge.B6ConflictA
-import Cleap.Bridge.B6ConflictBase
-import Cleap.Bridge.B6Tests
-import Cleap.Bridge.B6View
-import Cleap.Bridge.B7Base
-import Cleap.Bridge.B7Names
-import Cleap.Bridge.B7NamesOne
-import Cleap.Bridge.CallReading
-import Cleap.Bridge.CapabilityRecordTests
-import Cleap.Bridge.CaseRecGen
-import Cleap.Bridge.CaseRecTests
-import Cleap.Bridge.CheckedPaired
-import Cleap.Bridge.ClaimsTests
-import Cleap.Bridge.ClaimsTypingTests
-import Cleap.Bridge.E3CompanyV5
-import Cleap.Bridge.E3CompanyV7
-import Cleap.Bridge.E5Registration
-import Cleap.Bridge.ExtractRecTests
-import Cleap.Bridge.G1Mutant
-import Cleap.Bridge.G1Query
-import Cleap.Bridge.G2Query
-import Cleap.Bridge.G3Query
-import Cleap.Bridge.G4Query
-import Cleap.Bridge.R1Tests
-import Cleap.Bridge.R2Tests
-import Cleap.Bridge.M1Tests
-import Cleap.Bridge.G5Query
-import Cleap.Bridge.G5Pair
-import Cleap.Bridge.G6Tests
-import Cleap.Bridge.U1Tests
-import Cleap.Bridge.E10Tests
-import Cleap.Bridge.E11Client
-import Cleap.Bridge.U2Tests
-import Cleap.Bridge.G6Mixed
-import Cleap.Bridge.G6T2
-import Cleap.Bridge.G6OrderA
-import Cleap.Bridge.G6OrderB
-import Cleap.Bridge.G7Client
-import Cleap.Bridge.G7Regressions
-import Cleap.Bridge.G7Tests
-import Cleap.Bridge.NEG3Complement
-import Cleap.Bridge.NEG4Tests
-import Cleap.Bridge.GuardSupp
-import Cleap.Bridge.KxChoice
-import Cleap.Bridge.LetFuelCall
-import Cleap.Bridge.OpenPaired
-import Cleap.Bridge.P10Tests
-import Cleap.Bridge.B8Client
-import Cleap.Bridge.V11Tests
-import Cleap.Bridge.V14Tests
-import Cleap.Bridge.FirstPage
-import Cleap.Bridge.B8Refusals
-import Cleap.Bridge.P11Alias
-import Cleap.Bridge.P12Tests
-import Cleap.Bridge.P15Tests
-import Cleap.Bridge.P16Tests
-import Cleap.Bridge.P11Client
-import Cleap.Bridge.P11Mutants
-import Cleap.Bridge.P11Query
-import Cleap.Bridge.P11Surface
-import Cleap.Bridge.PairGenReg
-import Cleap.Bridge.PairGenTests
-import Cleap.Bridge.PairIterates
-import Cleap.Bridge.PairRecGen
-import Cleap.Bridge.PairSourceGen
-import Cleap.Bridge.PairSourceNest
-import Cleap.Bridge.PairTypingTests
-import Cleap.Bridge.PairUnifyGen
-import Cleap.Bridge.ProdLegA
-import Cleap.Bridge.ProdLegB
-import Cleap.Bridge.ReadingDiagnosticsTests
-import Cleap.Bridge.ReadingTests
-import Cleap.Bridge.S10Surface
-import Cleap.Bridge.S5Call5
-import Cleap.Bridge.S5Guard
-import Cleap.Bridge.SumChoice
-import Cleap.Bridge.SumToOpen
-import Cleap.Bridge.T6Joint
-import Cleap.Bridge.TypingSourceTests
-import Cleap.Bridge.PairEnvGenTests
-import Cleap.Bridge.PairEnvGuardTests
-import Cleap.Bridge.V10Tests
-import Cleap.Bridge.V2Regressions
-import Cleap.Bridge.V5Emission
-import Cleap.Bridge.V7Tests
-import Cleap.Tests.AltBound
-import Cleap.Tests.EmptyLog
-import Cleap.Tests.Operators
-import Cleap.Tests.RunGenerated
-import Cleap.Tests.S5Evidence
-import Cleap.Tests.S5Keys
-import Cleap.Tests.S5Legal
-import Cleap.Tests.SortedAnswers
+import Cleap.Bridge.AuditAllImports
 
 /-!
 # Cleap.Bridge.AuditAll: one audit of generated code over both families of tests (step E3, C7)
@@ -151,8 +16,9 @@ of it. The two half-pins are retired (REPORT-E3, C5): `Cleap.Tests.Audit` pinned
 the first time; three library lemmas they reach were proved by recursion on `Val .nat`, which Lean
 compiles through well-founded recursion, and are now proved by induction on a number (REPORT-E3).
 
-Step E4 (doc/TASK-E4.md H6, H8). The import list is still written by hand, but an omission is now
-detected: `lake exe coverage` loads every module of the inventory that is not a fixture, collects the
+Step E4 (doc/TASK-E4.md H6, H8). The import list was written by hand until integration step I4a
+generated it from the inventory, in its own module `Cleap.Bridge.AuditAllImports` (written whole by
+`lake exe inventory --write`); an omission was already detected: `lake exe coverage` loads every module of the inventory that is not a fixture, collects the
 generated names each contributes, and fails, naming each, on any this job doesn't visit. When E4
 started it found 681 generated declarations and 2830 generated proofs, in 55 modules, that no audit had
 ever visited; all pass. This module contributes no generated name of its own, and the audit is its

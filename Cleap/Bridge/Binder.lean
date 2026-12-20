@@ -319,6 +319,25 @@ theorem NumSel.rootsAre_of_decodes {S : TypingCtx} {σ : Valuation} (hA : KicsLe
     rw [hm, gval_numeral] at h3
     rw [hm, Val.ofNat_injective h3]
 
+/-- **A5 (step R3, Q10): the converse decoding law for the number binder**: at an admissible
+valuation where the root is a number, the root holds a numeral, which decodes to a total value. -/
+theorem numB_exhaustive (p : List Nat) : (numB p).Exhaustive where
+  dec_total {S σ} hT hA := by
+    obtain ⟨m, hm⟩ := numeral_of_admissible hT hA
+    show Total (gval (σ (.prog p)))
+    rw [hm, gval_numeral]
+    exact Total.ofNat m
+
+/-- **A5, lifted to a typed selection**, beside the realisation direction (`NumSel.total_vals`): at
+an admissible valuation where every root of the selection is a number, the selection decodes to
+total values. -/
+theorem NumSel.decode_total {S : TypingCtx} {σ : Valuation} (hA : KicsLean.Admissible S σ) :
+    ∀ {ns : NumSel}, (∀ p ∈ NumSel.roots ns, S p = some (.data .nat)) →
+      PEnvTotal (NumSel.sel ns) (Binders.dec (NumSel.sel ns) (NumSel.binders ns) σ)
+  | [], _ => trivial
+  | n :: _, hp => ⟨(numB_exhaustive n.root).dec_total (hp n.root (List.mem_cons_self ..)) hA,
+      NumSel.decode_total hA (fun p hq => hp p (List.mem_cons_of_mem _ hq))⟩
+
 section UserN
 
 variable {α β : Type} [KicsLean.NonDet α] [KicsLean.Normalize α] [KicsLean.Semantics α β]

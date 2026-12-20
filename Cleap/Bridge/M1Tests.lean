@@ -108,15 +108,15 @@ theorem f2 :
   ⟨bounded.coversAtRead 2 2 (by decide), bounded.coversAtRead 2 3 (by decide),
     fun _ ⟨h₂, h₃⟩ => absurd (rep_unique (candRep_of_lateRep h₂) (candRep_of_lateRep h₃)) (by decide)⟩
 
-/-- **N3.** At 2, 4 is excluded by the user's refutation (labelled independent: no rule of the
-library excludes one value); the absence request at 2 is refused ("no rule of the table applies",
-which is not "not absent"), and 2 is exhibited as a result beside it. -/
-theorem n3 : (bounded.reply at2v4 full).outcome.status = .excluded ∧
-    (bounded.reply at2 full).outcome.status = .noRule := by decide +kernel
+/-- **N3** (step R3, T1). At 2, the absence request answers "has a result", with the witness 2;
+the value request for 4 is certified excluded by the value guard; neither says "no result". -/
+theorem n3 : (bounded.replyAny at2 full).outcome.status = .hasResult (.ofNat 2) ∧
+    (bounded.reply at2v4 full).outcome.status = .certified (.inr .valueGuard) .notAsked := by
+  decide +kernel
 
 /-! ## F3: at 4, the certified absence (N4) -/
 
-theorem f3 : (bounded.reply at4 full).outcome.status = .certified (.letFree .guardJoint) .notAsked := by
+theorem f3 : (bounded.replyAny at4 full).outcome.status = .absent (.inl (.letFree .guardJoint)) := by
   decide +kernel
 
 /-- The tree's root is the private binding's rule; the joint contradiction is its subproof. -/
@@ -125,8 +125,8 @@ example : Cleap.Bridge.AbsRules.Cert.roots (.letFree .guardJoint) = [.letFree, .
 /-! ## F4: at 3, a singleton (N5) -/
 
 theorem f4 : (∀ v, selGraph bounded.sel bounded.body (.ofNat 3, ()) (.ofNat v) ↔ v = 3) ∧
-    (bounded.reply at3v2 full).outcome.status = .excluded ∧
-    (bounded.reply at3v4 full).outcome.status = .excluded :=
+    (bounded.reply at3v2 full).outcome.status = .certified (.inr .valueGuard) .notAsked ∧
+    (bounded.reply at3v4 full).outcome.status = .certified (.inr .valueGuard) .notAsked :=
   ⟨fun v => (bounded.graph_iff 3 v).trans
       ⟨fun h => Nat.le_antisymm h.2 h.1, fun h => h ▸ ⟨Nat.le_refl _, Nat.le_refl _⟩⟩,
     by decide +kernel, by decide +kernel⟩
@@ -135,8 +135,8 @@ theorem f4 : (∀ v, selGraph bounded.sel bounded.body (.ofNat 3, ()) (.ofNat v)
 
 /-- **F5.** The zero-budget reply at 4 has the full run's outcome; its cuts are the zero-budget
 report's, which are not empty (a budget cut at stage 0), while the full run's round has none. -/
-theorem f5 : (bounded.reply at4 zero).outcome = (bounded.reply at4 full).outcome ∧
-    (bounded.reply at4 zero).cuts = [⟨.budget, 0, none⟩] ∧ (bounded.reply at4 full).cuts = [] :=
+theorem f5 : (bounded.replyAny at4 zero).outcome = (bounded.replyAny at4 full).outcome ∧
+    (bounded.replyAny at4 zero).cuts = [⟨.budget, 0, none⟩] ∧ (bounded.replyAny at4 full).cuts = [] :=
   ⟨rfl, by decide +kernel, by decide +kernel⟩
 
 /-- **N6, second half.** The zero-budget run has no answers: nothing negative follows from it (the
@@ -149,35 +149,35 @@ theorem zero_no_answers :
 /-! ## T6: the three inputs through the generated reply, verbatim -/
 
 /--
-info: excluded: a direct refutation of the graph, proved independently; no rule of the table applies, so it is not a certified answer
+info: certified: this value is excluded, by the rule valueGuard (tree valueGuard; witnessed at the canonical valuation of the input)
 cuts of the round, beside the outcome: none
 -/
 #guard_msgs in
 #logic_neg_show bounded.reply at2v4 full
 /--
-info: unanswered: no rule of the table applies (the checker is exact for the table at this input)
+info: has a result: 2 (a supplied witness, checked: a total value derived at the input)
 cuts of the round, beside the outcome: none
 -/
 #guard_msgs in
-#logic_neg_show bounded.reply at2 full
+#logic_neg_show bounded.replyAny at2 full
 /--
-info: certified: no result at this input, by the rule letFree (tree letFree(guardJoint); witnessed at the canonical valuation of the input); uses library rules not enabled at the root: guardJoint (a table selects roots; subproofs come from the library)
+info: certified: no result at this input, by the rule letFree (tree letFree(guardJoint); every total output excluded); uses library rules not enabled at the root: guardJoint (a table selects roots; subproofs come from the library)
 cuts of the round, beside the outcome: none
 -/
 #guard_msgs in
-#logic_neg_show bounded.reply at4 full
+#logic_neg_show bounded.replyAny at4 full
 /--
-info: excluded: a direct refutation of the graph, proved independently; no rule of the table applies, so it is not a certified answer
+info: certified: this value is excluded, by the rule valueGuard (tree valueGuard; witnessed at the canonical valuation of the input)
 cuts of the round, beside the outcome: none
 -/
 #guard_msgs in
 #logic_neg_show bounded.reply at3v2 full
 /--
-info: certified: no result at this input, by the rule letFree (tree letFree(guardJoint); witnessed at the canonical valuation of the input); uses library rules not enabled at the root: guardJoint (a table selects roots; subproofs come from the library)
+info: certified: no result at this input, by the rule letFree (tree letFree(guardJoint); every total output excluded); uses library rules not enabled at the root: guardJoint (a table selects roots; subproofs come from the library)
 cuts of the round, beside the outcome: budget cut at stage 0
 -/
 #guard_msgs in
-#logic_neg_show bounded.reply at4 zero
+#logic_neg_show bounded.replyAny at4 zero
 
 /-! ## T2: the mutant returning the input -/
 
@@ -303,7 +303,7 @@ info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: the injected
 #logic_graph regB public x
 
 /--
-info: rollback: command `Cleap.Bridge.NegTableGen.elabLogicNegTable`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 9 declarations
+info: rollback: command `Cleap.Bridge.NegTableGen.elabLogicNegTable`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 10 declarations
 -/
 #guard_msgs in
 #e8_rollback command Cleap.Bridge.NegTableGen.elabLogicNegTable in
@@ -321,7 +321,8 @@ a table selects roots: subproofs come from the library's rules ([guardAtom,
  caseZero,
  caseSucc,
  pairFst,
- pairSnd]), enabled or not
+ pairSnd,
+ valueGuard]), enabled or not
 checker: the library's table checker (a search by root, exact for the table at every input)
 read from the graph's record: one public number at Cleap.Bridge.M1Tests.regB.pub, of type Cleap.Bridge.M1Tests.regB.pubTyped (the realisation, one free number at that root, is derived here: no joint readers exist)
 claims: Cleap.Bridge.M1Tests.regB.negSound (negSound), Cleap.Bridge.M1Tests.regB.negCoversRules (coversRules), registered against Cleap.Bridge.M1Tests.regB.negSpec, about the run Cleap.Bridge.M1Tests.regB.negRun; refComplete is not registered (not proved for this table)
@@ -333,9 +334,10 @@ added: [Cleap.Bridge.M1Tests.regB.negChecker,
  Cleap.Bridge.M1Tests.regB.negRun,
  Cleap.Bridge.M1Tests.regB.negSound,
  Cleap.Bridge.M1Tests.regB.negCoversRules,
- Cleap.Bridge.M1Tests.regB.reply]
+ Cleap.Bridge.M1Tests.regB.reply,
+ Cleap.Bridge.M1Tests.regB.replyAny]
 ---
-info: registration: command `Cleap.Bridge.NegTableGen.elabLogicNegTable`: recorded 9, types 0, source 0, auxiliaries 0, known 0, remainder 0
+info: registration: command `Cleap.Bridge.NegTableGen.elabLogicNegTable`: recorded 10, types 0, source 0, auxiliaries 0, known 0, remainder 0
   recorded Cleap.Bridge.M1Tests.regB.negChecker (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.M1Tests.regB.negCoversRules (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.M1Tests.regB.negQuery (Cleap.Meta.generatedProofExt)
@@ -345,12 +347,13 @@ info: registration: command `Cleap.Bridge.NegTableGen.elabLogicNegTable`: record
   recorded Cleap.Bridge.M1Tests.regB.negSpec (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.M1Tests.regB.negTable (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.M1Tests.regB.reply (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.M1Tests.regB.replyAny (Cleap.Meta.generatedProofExt)
 -/
 #guard_msgs in
 #registration_check command Cleap.Bridge.NegTableGen.elabLogicNegTable in
 #logic_neg_table regB rules [letFree]
 
-/-- info: client view of `Cleap.Bridge.M1Client.bounded`: exactly the 29 expected lines -/
+/-- info: client view of `Cleap.Bridge.M1Client.bounded`: exactly the 30 expected lines -/
 #guard_msgs in
 #client_expect Cleap.Bridge.M1Client.bounded [
   "decl Cleap.Bridge.M1Client.bounded.body by `#logic_graph`",
@@ -377,6 +380,7 @@ info: registration: command `Cleap.Bridge.NegTableGen.elabLogicNegTable`: record
   "decl Cleap.Bridge.M1Client.bounded.pubsNodup by `#logic_graph`",
   "decl Cleap.Bridge.M1Client.bounded.pubsTyped by `#logic_graph`",
   "decl Cleap.Bridge.M1Client.bounded.reply by `#logic_neg_table`",
+  "decl Cleap.Bridge.M1Client.bounded.replyAny by `#logic_neg_table`",
   "decl Cleap.Bridge.M1Client.bounded.sel by `#logic_graph`",
   "decl Cleap.Bridge.M1Client.bounded.snd by `#logic_graph_sound`",
   "decl Cleap.Bridge.M1Client.bounded.sndAt by `#logic_graph_sound`",
