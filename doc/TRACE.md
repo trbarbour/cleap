@@ -2318,3 +2318,22 @@ Complete (A1.1 to A1.4); `doc/reports/REPORT-A1.md`. Indexed by a certificate tr
 | A1.4, C5 (L9, L10): an equality to a singleton or false; another ID refused; the decoding premise kept | D43, D9, D37 | `boundEq`, `divSingleton`, `boundEq_holds`, `boundRel`, `toLin`, `toLin_truth`, `ofLin`, `toLin_ofLin` (`Cleap/Bridge/NEG4Atom.lean`); T4 `t4`, `t4_meaning`, `c5_src`; T5 `t5_runtime`, `t5_source` |
 | T6: NEG4's and G4's absence tests unchanged | D43 | `Cleap/Bridge/NEG4Tests.lean`, `Cleap/Bridge/G4Query.lean` |
 | Criterion 1: no classical axiom | L13 | `#print axioms` pins (at most `propext`); `scripts/check-classical.sh` lists both new modules |
+
+## 125. Step V16 (TASK-V16.md): a closure's description emitted with the lift; an allocation traced through instantiation
+
+V16.1 to V16.5 complete; `doc/reports/REPORT-V16.md`. No statement of step V13 or V15 weakened (T6). Fable's ruling of 20 December (no escalation): a closure the lifter builds is rebased, bound like a named callee (`bindRebased`); T4 is two checks, an identity equation (T4a) and a semantic conformance (T4b).
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| V16.1: the coarse composition lemma, named as coarse | Q25 (T1 coarse, F1) | `instUse_spec`, `instantiate_from`, `covers_instantiate` (an iff), `covers_callee`, `covers_drop_child`, `covers_instantiateR` (`Cleap/Bridge/Regions.lean`); `v16_t1_coarse`, `v16_t1_named` (`Cleap/Bridge/V10Tests.lean`) |
+| V16.2: every callee entry traced to its image, path kind and owner | Q25 (T1 precise, T2, F2) | `PathKind`, `renameSelf`, `rebase`, `Image`, `images`, `ownerOK`, `traceCheck`, `ownerOK_of_mem`, `images_mem`, `traceCheck_of_instantiate`, `find_env_fn`, `instantiateV_trace`; `v16_t1_precise`, `v16_t1_named`, `v16_trace_hoLevel` |
+| A closure that takes its own supply per application, bound as a named callee | Q25 (Fable's ruling Q1) | `rebasedName`, `rebaseUse`, `bindRebased`, `instantiateR`, `covers_map`, `covers_bindRebased`; `twiceSum`, `lamSum`, `v16_twice` |
+| V16.3: the lifter records each sub-supply use when it allocates it | Q25, Q24 (T3) | `UseRec`, `SiteRec`, `LiftSummary`, `liftSummaryExt`, `noteUse`, `freshLam` (`Cleap/Meta/CaseTree.lean`); recording in `siteSupply`, `liftValueApp`, `liftLambda`, choices, logic variables, `=:=`, `atom!`, calls, auxiliaries (`Cleap/Meta/Lift.lean`); `f.ctxR` unchanged |
+| V16.3: summaries emitted as recorded declarations | Q25, D29 (T3, criterion 2) | `#logic_summary` (`elabLogicSummary`, `emitSummaries`, `summaryOfRecs`, `useOfRec`, `Cleap/Meta/PairTarget.lean`); registration and rollback fixtures (`Cleap/Bridge/E5Registration.lean`, `Cleap/Bridge/E8Rollback.lean`) |
+| T4a: emission against the walker | Q25 (T3, test T4) | `sameUses`, `emittedAgrees`; equal on `addC`, `addTwo`, `addD`, `twoHaz`, `twiceF`, `coinsAt`, `usePartial`; `useTwice`, `lamRec` explained (REPORT-V16 F3) |
+| V16.4: a closure's description tied to the closure (T4b) | Q25 (T4, F3) | `ConformsRef`, `kRef`, `kDesc`, `kRef_conforms`, `v16_f3` |
+| Test T2: exchanged descriptions pass structure, fail conformance | Q25 (T4) | `kRef_not_conforms`, `kSwapped`, `v16_t2` |
+| Test T3: the partial-application mutant | Q25 (T6) | `mutConst_G_eq`, `mutConst_eq_addTwo`, `stTwo_local`, `addTwo_summary`, `v16_t3_conforms`; `#logic_summary mutConst` refused; `recCallFault`, `sharedRecSupply` kept (REPORT-V16 F2) |
+| V16.5: the originating binding of each use, recorded beside the summary | Q24 (T7, test T5) | `SiteRec.origin`, `u.origins`; `coinsAt`, `v16_t5` |
+| F4: owner numbers internal | Q25 (T8) | `ownRel`; `v16Reordered`, `v16NamedReordered`, `v16_f4` (by `decide` on two fixtures) |
+| Axioms | L13 | Pins in `V10Tests.lean`: at most `[propext, Quot.sound]` |

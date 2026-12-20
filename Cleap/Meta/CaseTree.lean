@@ -114,6 +114,51 @@ inductive SiteKind where
   | callExt (ctxR : Name)
   deriving Inhabited
 
+/-- What one sub-supply use of a lifted body is, as the lifter knows it when it allocates the site
+(step V16.3, doc/TASK-V16.md T3). Read by `#logic_summary`, which turns it into a summary
+(`Cleap.Bridge.Regions.Summary`); nothing here depends on the bridge. -/
+inductive UseRec where
+  /-- `idAt n s`: a choice's ID or a logic variable's (a local allocation). -/
+  | alloc
+  /-- `site n s` handed to a unit of the group being lifted (its `G`). -/
+  | callUnit (unit : Name)
+  /-- `site n s` handed to another lifted function (its `L`). -/
+  | callLift (lift : Name)
+  /-- `site n s` handed to a supply primitive of the runtime (`KicsLean.unify`, `KicsLean.linAtom`). -/
+  | prim (fn : Name)
+  /-- `site n s` handed to a function-valued parameter of the unit, by its binder name. -/
+  | applyParam (name : String)
+  /-- `site n s` handed to a function value with no name here (a let-bound function, a function
+  returned by a call, a choice between functions): its callee is unknown. -/
+  | applyValue
+  /-- The whole supply handed to a flattened auxiliary unit of the group (`aux.G … s …`). -/
+  | aux (unit : Name)
+  deriving Inhabited, BEq, Repr
+
+/-- One recorded use (step V16.3): the unit whose body holds it, the lifted lambda it is in
+(`none`: the unit's own body, sites at the unit's supply; `some i`: lambda `i`, sites at the
+lambda's own supply, D27), its site digit (`none` for a use of the whole supply), what it is, and
+the binding whose value it is in (V16.5, T7: a `let` or a redex binder, by its source name). -/
+structure SiteRec where
+  unit : Name
+  lam : Option Nat
+  digit : Option Nat
+  kind : UseRec
+  origin : Option Name
+  deriving Inhabited, BEq, Repr
+
+/-- What one run of the lifter recorded for summaries (step V16.3): its units that take a supply,
+the lifted lambdas of each unit, and every sub-supply use. -/
+structure LiftSummary where
+  units : Array Name := #[]
+  lams : Array (Nat × Name) := #[]
+  sites : Array SiteRec := #[]
+  deriving Inhabited, BEq, Repr
+
+/-- What each lifted group recorded for summaries (step V16.3), under the prefix of each lift of the
+group (`f` for `f.L`). Written by `liftGroup` after the group elaborated; read by `#logic_summary`. -/
+initialize liftSummaryExt : MapExt LiftSummary ← registerMapExt `Cleap.Meta.liftSummaryExt
+
 structure LiftState where
   lctx : LocalContext := {}
   /-- Syntax names of locals. -/
@@ -155,6 +200,10 @@ structure LiftState where
   /-- Why no typing context can be generated for this definition, if one can't (step N1). -/
   noCtx? : Option String := none
   nodeIds : Nat := 0
+  /-- The unit whose body is being lifted (step V16.3). -/
+  curUnit : Name := .anonymous
+  /-- What this run recorded for summaries (step V16.3). -/
+  summary : LiftSummary := {}
 
 abbrev LiftM := StateRefT LiftState TermElabM
 
@@ -221,6 +270,18 @@ def freshSite : LiftM Nat := do
 /-- Records the kind of site `n` (step N1). -/
 def noteSite (n : Nat) (k : SiteKind) : LiftM Unit :=
   modify fun s => { s with siteKinds := s.siteKinds.push (n, k) }
+
+/-- Records one sub-supply use of the current unit for its summary (step V16.3). -/
+def noteUse (lam : Option Nat) (digit : Option Nat) (kind : UseRec) (origin : Option Name) : LiftM Unit :=
+  modify fun s => { s with summary := { s.summary with
+    sites := s.summary.sites.push { unit := s.curUnit, lam, digit, kind, origin } } }
+
+/-- A new lifted lambda of the current unit (step V16.3). -/
+def freshLam : LiftM Nat := do
+  let st ← get
+  let i := st.summary.lams.size
+  set { st with summary := { st.summary with lams := st.summary.lams.push (i, st.curUnit) } }
+  return i
 
 /-- Records that the definition gets no typing context, keeping the first reason (step N1). -/
 def noCtx (why : String) : LiftM Unit :=

@@ -2,6 +2,8 @@ import Lean
 import Cleap.Bridge.PairGenRules
 import Cleap.Bridge.Extract
 import Cleap.Bridge.RecLSLift
+import Cleap.Bridge.Regions
+import Cleap.Meta.CaseTree
 
 /-!
 # Cleap.Meta.PairTarget: the target side of a generated pairing (step V4)
@@ -879,5 +881,135 @@ elab "#logic_rec_supply " id:ident : command => Cleap.Meta.Atomic.atomically <| 
   let L ← Elab.realizeGlobalConstNoOverloadWithInfo (mkIdentFrom id (id.getId ++ `L))
   let thm ← recToRefS L
   logInfo m!"{thm}"
+
+/-! ## Summaries emitted with the lift (step V16.3, doc/TASK-V16.md T3, T7)
+
+The lifter records each sub-supply use when it allocates the site (`Cleap.Meta.SiteRec`, in
+`liftSummaryExt`): the digit it hands out, what receives it, the lifted lambda it is in and the
+binding whose value it is in. `#logic_summary f` turns those records into declarations: for each
+unit `u` of `f`'s lift that takes a supply, `u.summary : Summary` (the unit's own body, at its
+supply), `u.origins` (each identity's originating binding, V16.5), and for each lifted lambda `i` of
+the unit, `u.lam<i>.summary` (its body, at the lambda's own supply: a lifted closure takes one
+supply per application, D27, so its paths are rebased by the application, like a named callee's,
+Fable's ruling on V16). Identities are positions in the unit's records, in the order the lifter
+allocated them. The walker `summaryOf` (`Cleap.Bridge.V10Tests`) stays a test oracle; T4 of the brief
+compares the two. A unit that hands a site to a function value with no name here is refused by
+name: no partial summary is emitted. -/
+
+section SummaryEmit
+
+open Cleap.Bridge.Regions
+
+/-- A refusal of `#logic_summary`. -/
+def refuseSum {α : Type} (msg : MessageData) : MetaM α :=
+  throwError m!"#logic_summary: {msg}"
+
+/-- The callee name the walker gives a constant: its full name. -/
+private def calleeName (n : Name) : String := n.toString
+
+/-- The summary entry of one record of unit `unit` (in lambda `lam?`), with identity `[i]`. A call
+of the unit itself from its own body is a delegation to the level (`self`); from a lambda's body it
+is a call of the unit by name (Fable's ruling: `instUse` renames `self` to the callee). -/
+def useOfRec (unit : Name) (lam? : Option Nat) (i : Nat) (r : Cleap.Meta.SiteRec) :
+    Except MessageData Use := do
+  let path : List Nat := match r.digit with
+    | some d => [d]
+    | none => []
+  let kind : UseKind ← match r.kind with
+    | .alloc => pure .alloc
+    | .callUnit u =>
+      pure (if u == unit && lam?.isNone then .delegate .self else .delegate (.fn (calleeName (u ++ `G))))
+    | .callLift l => pure (.delegate (.fn (calleeName l)))
+    | .prim f => pure (.delegate (.fn (calleeName f)))
+    | .applyParam k => pure (.delegate (.param k))
+    | .aux u => pure (.delegate (.fn (calleeName (u ++ `G))))
+    | .applyValue => throw m!"`{unit}` hands the site {path} to a function value with no name here \
+        (a let-bound function, a function a call returns, a choice between functions): its callee \
+        is unknown, so no summary is emitted (step V16.3)"
+  return { ident := [i], path, kind }
+
+/-- The summary and the origins of unit `unit` (or of its lambda `lam?`) from a run's records. -/
+def summaryOfRecs (unit : Name) (lam? : Option Nat) (sum : Cleap.Meta.LiftSummary) :
+    Except MessageData (Summary × List (List Nat × String)) := do
+  let recs := sum.sites.filter fun r => r.unit == unit && r.lam == lam?
+  let mut out : Array Use := #[]
+  let mut origins : Array (List Nat × String) := #[]
+  for h : i in [:recs.size] do
+    let r := recs[i]
+    out := out.push (← useOfRec unit lam? i r)
+    if let some o := r.origin then origins := origins.push ([i], o.toString)
+  return (out.toList, origins.toList)
+
+private def mkNatListE (l : List Nat) : Expr := toExpr l
+
+private def calleeE : Callee → Expr
+  | .self => mkConst ``Callee.self
+  | .fn n => mkApp (mkConst ``Callee.fn) (mkStrLit n)
+  | .param n => mkApp (mkConst ``Callee.param) (mkStrLit n)
+  | .resolved n => mkApp (mkConst ``Callee.resolved) (mkStrLit n)
+
+private def useE (u : Use) : Expr :=
+  let kind := match u.kind with
+    | .alloc => mkConst ``UseKind.alloc
+    | .delegate c => mkApp (mkConst ``UseKind.delegate) (calleeE c)
+  mkApp3 (mkConst ``Use.mk) (mkNatListE u.ident) (mkNatListE u.path) kind
+
+/-- The expression of a summary. -/
+def summaryE (sum : Summary) : MetaM Expr := mkListLit (mkConst ``Use) (sum.map useE)
+
+/-- The expression of a list of origins. -/
+def originsE (os : List (List Nat × String)) : MetaM Expr := do
+  let ty ← mkAppM ``Prod #[← mkAppM ``List #[mkConst ``Nat], mkConst ``String]
+  mkListLit ty (← os.mapM fun (i, o) => mkAppM ``Prod.mk #[mkNatListE i, mkStrLit o])
+
+/-- Adds one generated data declaration and records it. A name that exists is refused. -/
+def addGenData (n : Name) (ty val : Expr) : MetaM Unit := do
+  if (← getEnv).contains n then
+    refuseSum m!"`{n}` already exists: `#logic_summary` does not overwrite a declaration"
+  let d := Declaration.defnDecl (← mkDefinitionValInferringUnsafe n [] ty val (.regular 0))
+  addDecl d
+  compileDecl d
+  Cleap.Meta.recordGenerated #[n]
+
+/-- **`#logic_summary f` (step V16.3)**: the summaries the lifter recorded for `f`'s lift. Returns
+the names it added. -/
+def emitSummaries (f : Name) : MetaM (Array Name) := do
+  let some rec := Cleap.Meta.findIn Cleap.Meta.liftSummaryExt (← getEnv) f |
+    refuseSum m!"`{f}` has no recorded lift: `#logic_summary` reads what the lifter recorded when it \
+      lifted the definition (step V16.3)"
+  if rec.units.isEmpty then
+    refuseSum m!"no unit of `{f}`'s lift takes a supply: it has no summary"
+  -- Every summary is computed first, so a refusal adds nothing.
+  let mut decls : Array (Name × Expr × Expr) := #[]
+  let sumTy := mkConst ``Summary
+  let oTy ← mkAppM ``List #[← mkAppM ``Prod #[← mkAppM ``List #[mkConst ``Nat], mkConst ``String]]
+  for u in rec.units do
+    let (sum, os) ← match summaryOfRecs u none rec with
+      | .ok r => pure r
+      | .error m => refuseSum m
+    decls := decls.push (u ++ `summary, sumTy, ← summaryE sum)
+    decls := decls.push (u ++ `origins, oTy, ← originsE os)
+    for (i, lu) in rec.lams do
+      if lu != u then continue
+      let (lsum, _) ← match summaryOfRecs u (some i) rec with
+        | .ok r => pure r
+        | .error m => refuseSum m
+      decls := decls.push (u ++ Name.mkSimple s!"lam{i}" ++ `summary, sumTy, ← summaryE lsum)
+  for (n, ty, v) in decls do addGenData n ty v
+  return decls.map (·.1)
+
+end SummaryEmit
+
+/-- `#logic_summary f`: emits the summaries the lifter recorded for `f` (step V16.3). For a mutual
+group, one request emits the summaries of every unit of the group's lift. -/
+syntax (name := logicSummary) "#logic_summary " ident : command
+
+@[command_elab logicSummary] def elabLogicSummary : Elab.Command.CommandElab := fun stx =>
+  match stx with
+  | `(#logic_summary $id:ident) => Cleap.Meta.Atomic.atomically <| Elab.Command.liftTermElabM do
+    let L ← Elab.realizeGlobalConstNoOverloadWithInfo (mkIdentFrom id (id.getId ++ `L))
+    let ns ← emitSummaries L.getPrefix
+    logInfo m!"{ns}"
+  | _ => Elab.throwUnsupportedSyntax
 
 end Cleap.Meta.PairGen

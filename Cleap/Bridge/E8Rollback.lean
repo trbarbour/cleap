@@ -45,7 +45,8 @@ def multiDeclarationGenerators : List (String × Name × String) := [
   ("command", `Cleap.Bridge.GraphGen.elabLogicGraph, "the graph, its parts and their typing"),
   ("command", `Cleap.Bridge.GraphGen.elabLogicGraphSound, "the closed halves and the soundness"),
   ("command", `Cleap.Bridge.GraphGen.elabLogicGraphCovers, "the closed halves and the coverage"),
-  ("command", `Cleap.Meta.PairEnvEmit.elabLogicPairSource, "`q.source`, `q.sourceA`")]
+  ("command", `Cleap.Meta.PairEnvEmit.elabLogicPairSource, "`q.source`, `q.sourceA`"),
+  ("command", `Cleap.Meta.PairGen.elabLogicSummary, "`u.summary`, `u.origins`, `u.lam<i>.summary` per unit")]
 
 /-- The entry points a passing `#e8_rollback` checked in this environment. -/
 initialize rollbackCheckedExt : SimplePersistentEnvExtension (String × Name) (Array (String × Name)) ←

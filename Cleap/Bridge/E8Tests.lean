@@ -34,7 +34,7 @@ info: rollback: command `Cleap.Meta.PairEnvEmit.elabLogicPairSource`: the inject
 #logic_pair_source qa
 
 /--
-info: rollback: all 13 generators that emit several declarations leave nothing after an injected failure, and a retry succeeds
+info: rollback: all 14 generators that emit several declarations leave nothing after an injected failure, and a retry succeeds
 -/
 #guard_msgs in
 #e8_rollback_complete

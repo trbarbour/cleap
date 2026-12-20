@@ -1148,6 +1148,25 @@ info: registration: command `Cleap.Meta.PairGen.«_aux_Cleap_Meta_PairTarget___e
 #registration_check command Cleap.Meta.PairGen.«_aux_Cleap_Meta_PairTarget___elabRules_Cleap_Meta_PairGen_command#logic_rec_supply__1» in
 #logic_rec_supply e5addTwo
 
+-- `#logic_summary` (step V16.3): the lifter's records of `e5addTwo`, as recorded generated data.
+/--
+info: rollback: command `Cleap.Meta.PairGen.elabLogicSummary`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 2 declarations
+-/
+#guard_msgs in
+#e8_rollback command Cleap.Meta.PairGen.elabLogicSummary in
+#logic_summary e5addTwo
+
+/--
+info: [Cleap.Bridge.E5Registration.e5addTwo.summary, Cleap.Bridge.E5Registration.e5addTwo.origins]
+---
+info: registration: command `Cleap.Meta.PairGen.elabLogicSummary`: recorded 2, types 0, source 0, auxiliaries 0, known 0, remainder 0
+  recorded Cleap.Bridge.E5Registration.e5addTwo.origins (Cleap.Meta.generatedExt)
+  recorded Cleap.Bridge.E5Registration.e5addTwo.summary (Cleap.Meta.generatedExt)
+-/
+#guard_msgs in
+#registration_check command Cleap.Meta.PairGen.elabLogicSummary in
+#logic_summary e5addTwo
+
 /--
 info: rollback: command `Cleap.Meta.PairGen.elabLogicDeriveClaims`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 5 declarations
 -/
@@ -1643,7 +1662,7 @@ open Audit.Registration in
 #guard missingChecks #[(.command, `a)] #[(.command, `a)] [`k] [`k] == []
 
 /--
-info: 41 entry points:
+info: 42 entry points:
   attribute logic_capability
   attribute logic_evidence
   attribute logic_narrowing
@@ -1685,12 +1704,13 @@ info: 41 entry points:
   command Cleap.Meta.PairGen.elabLogicPairingCmpF
   command Cleap.Meta.PairGen.elabLogicPairingQ
   command Cleap.Meta.PairGen.elabLogicPairingSnd
+  command Cleap.Meta.PairGen.elabLogicSummary
 -/
 #guard_msgs in
 #registration_entry_points
 
 /--
-info: registration: all 41 entry points of the generator have a passing registration fixture; 0 known unrecorded declarations, all met
+info: registration: all 42 entry points of the generator have a passing registration fixture; 0 known unrecorded declarations, all met
 -/
 #guard_msgs in
 #registration_complete
