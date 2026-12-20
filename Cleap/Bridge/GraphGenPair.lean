@@ -48,6 +48,10 @@ def isPairRoute (q : Name) : MetaM Bool := do
   let env ← getEnv
   return env.contains (q ++ `env) && env.contains (q ++ `envReads)
 
+/-- The input of the user's statement: the pair `(k, j)`. -/
+def pairInput : TermElabM Term :=
+  `(Cleap.Source.Val.pair (Cleap.Source.Val.ofNat k) (Cleap.Source.Val.ofNat j))
+
 /-- **`#logic_graph q public p`, for a public pair.** -/
 def runGraphPair (q : Name) (x : Name) (j : Nat) (src : Expr) : TermElabM Report := do
   for n in pairGraphNames q do
@@ -84,17 +88,21 @@ def runGraphPair (q : Name) (x : Name) (j : Nat) (src : Expr) : TermElabM Report
       $(id `envReads) $(id `body))) (bundle := true)
   addGenClaim graphCmd (q ++ `pubTyped)
     (← `($(id `ctx) $(id `pub) = some (KicsLean.Site.data (.prod .nat .nat)))) (← `(by decide))
+  -- U1.4: the readable graph at the decoded pair `(k, j)`, when the body is in the fragment.
+  let k := mkIdent `k
+  let jj := mkIdent `j
+  let why? ← emitGraphIff graphCmd q #[k, jj]
+    (← `((Cleap.Source.Val.pair (Cleap.Source.Val.ofNat $k) (Cleap.Source.Val.ofNat $jj), ())))
+    [SVal.pair (.num ⟨k.raw⟩) (.num ⟨jj.raw⟩)] (← bodyResTy q)
+  let iffLine ← graphIffLine q why?
   return {
-    short := ← graphShort q [(x, j)], long := m!"#logic_graph {q}: 1 public binder, a pair (step G4; the joint route):\n  \
+    short := (← graphShort q [(x, j)]) ++ m!"\n" ++ iffLine, long := m!"#logic_graph {q}: 1 public binder, a pair (step G4; the joint route):\n  \
     {x}: leading unknown 0, root {root}, read by the pair hole (`Cleap.Bridge.Graph.pairAt`)\n\
     private leading unknowns: []\n\
     readers: the joint readers of `#logic_pair_source`, keyed by `{q ++ `guard_shape}`; the \
     environment reads only the public root (`{q ++ `envReads}`)\n\
-    added: {pairGraphNames q}" }
-
-/-- The input of the user's statement: the pair `(k, j)`. -/
-def pairInput : TermElabM Term :=
-  `(Cleap.Source.Val.pair (Cleap.Source.Val.ofNat k) (Cleap.Source.Val.ofNat j))
+    {iffLine}\n\
+    added: {pairGraphNames q ++ (if why?.isNone then [q ++ `graph_iff] else [])}" }
 
 /-- **`#logic_graph_sound q`, for a public pair.** -/
 def runSoundPair (q : Name) : TermElabM Report := do
@@ -123,15 +131,17 @@ def runSoundPair (q : Name) : TermElabM Report := do
   addGenClaim soundCmd (q ++ `soundOfGraph)
     (← `(Cleap.Bridge.SourceSound $(id `ctx) $(← Lean.Elab.Term.exprToSyntax src) Cleap.Bridge.scalarView $(id `L)))
     (← `(Cleap.Bridge.Graph.sourceSound_of_graphSound_real $(jp.real) $(id `envReads) $(id `graphSound)))
+  let read? ← emitReadIf soundCmd q (q ++ `soundAt) "the same"
+  let readLine := match read? with | some (_, l) => l | none => m!""
   return {
     short := m!"#logic_graph_sound {q}:\n  {← declText (q ++ `soundAt)}: at each public \
       input, every result the search represents is in the graph; it holds at every schedule\n  \
-      {← declText (q ++ `soundOfGraph)}: the closed soundness, by hiding the input",
+      {← declText (q ++ `soundOfGraph)}: the closed soundness, by hiding the input" ++ readLine,
     long := m!"#logic_graph_sound {q}: a public pair at {jp.root}; one application of \
     `Cleap.Bridge.Graph.graphSound_of_readers` to the joint readers\n\
     {q ++ `soundOfGraph}: the closed source soundness, by hiding the input \
     (`sourceSound_of_graphSound_real`)\n\
-    added: {names}" }
+    added: {names ++ (read?.map (·.1)).toList}" }
 
 /-- **`#logic_graph_covers q [at sch]`, for a public pair.** -/
 def runCoversPair (q : Name) (sched? : Option Name) : TermElabM Report := do
@@ -188,16 +198,18 @@ def runCoversPair (q : Name) (sched? : Option Name) : TermElabM Report := do
     (← `(Cleap.Bridge.Covered $(id `ctx) $schS $(← Lean.Elab.Term.exprToSyntax src) Cleap.Bridge.scalarView $(id `L)))
     (← `(Cleap.Bridge.Graph.covered_of_graphCovers_real $(jp.real) (by decide) (by decide)
       $(id `envReads) $(mkCIdent gcName)))
+  let read? ← emitReadIf coversCmd q caName "the same"
+  let readLine := match read? with | some (_, l) => l | none => m!""
   return {
     short := m!"#logic_graph_covers {q} at `{sched}`:\n  {← declText caName}: at each public \
       input, every result in the graph is represented, assuming the schedule's resource growth and \
       its solver's progress along a leaf\n  \
-      {← declText cgName}: the closed coverage, by hiding the input",
+      {← declText cgName}: the closed coverage, by hiding the input" ++ readLine,
     long := m!"#logic_graph_covers {q} at {sched}: a public pair at {jp.root}; one application of \
     `Cleap.Bridge.Graph.graphCovers_of_readers` to the joint readers, which keep the valuation \
     (`Keeps`, M1), from the schedule facts `{hR}` and `{hL}`\n\
     {cgName}: the closed coverage, by hiding the input (`covered_of_graphCovers_real`)\n\
-    added: {[gcName, caName, cgName]}" }
+    added: {[gcName, caName, cgName] ++ (read?.map (·.1)).toList}" }
 
 /-- Whether the `j`-th leading `let` of a source term binds a pair. -/
 def leadingIsPair (src : Expr) (j : Nat) : MetaM Bool := do

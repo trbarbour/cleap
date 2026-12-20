@@ -269,6 +269,7 @@ def bridgeModules : List Entry := [
     (`Cleap.Bridge.PairUnify, "the bind guard's rules beside atoms; reusable since step E5.3 (example import dropped, nothing of it used; no instance, attribute or registration)"),
     (`Cleap.Bridge.PathRun, ""),
     (`Cleap.Bridge.Printer, "the printer of source terms with the skeleton's names (step U1.2); no theorem reads its output"),
+    (`Cleap.Bridge.GraphRead, "the readable graph: deterministic bodies evaluated to a partial denotation, atoms read as arithmetic (step U1.4)"),
     (`Cleap.Bridge.ReachSupp, ""),
     (`Cleap.Bridge.RecLSLift, ""),
     (`Cleap.Bridge.RecSupply, ""),
