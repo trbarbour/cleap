@@ -56,7 +56,7 @@ error: logic: `Prod.fst` is lifted only as an `atom!` operand applied to a varia
 -- scalar): everything below the hand parts is generated.
 /--
 info: Cleap.Bridge.G5Pair.pq.sourceA: one application of `Cleap.Bridge.PairEnvJoint.SourceLevelA.env_rule2` (joint); key: Cleap.Bridge.G5Pair.pq.guard_shape; realisation: binding 1: free, the pair hole on [0], binding 2: free, the hole on [1]
-guard: an atom of 2 terms (0, the number on [1]; fields of the pair on [0]) (GSAm, GCAm; keeps the realisation)
+guard: an atom of 2 terms (field 0, the number on [1]; fields of the pair on [0]) (GSAm, GCAm; keeps the realisation)
 result: keeps the realisation
 registered as `source`
 -/
@@ -97,7 +97,7 @@ added: [Cleap.Bridge.G5Pair.pq.graphCovers, Cleap.Bridge.G5Pair.pq.coversAt]
 -- Since step G7 (Fable's ruling B) a number guard of an atom is read too (a number result).
 /--
 info: Cleap.Bridge.G5Pair.pqN.sourceA: one application of `Cleap.Bridge.PairEnvJoint.SourceLevelA.env_rule2` (joint); key: Cleap.Bridge.G5Pair.pqN.guard_shape; realisation: binding 1: free, the pair hole on [0], binding 2: free, the hole on [1]
-guard: an atom of 2 terms (0, the number on [1]; fields of the pair on [0]) (GSAm, GCAm; keeps the realisation)
+guard: an atom of 2 terms (field 0, the number on [1]; fields of the pair on [0]) (GSAm, GCAm; keeps the realisation)
 result: keeps the realisation
 registered as `source`
 -/

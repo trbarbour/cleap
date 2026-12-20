@@ -761,7 +761,9 @@ def jointParts (q : Name) (P gE CE T : Expr) (shape : Bool) : TermElabM JointPar
   let readText := String.intercalate ", " (← posted.toList.mapM fun t => do
     let (_, a) ← view t
     let (ic, ia) ← view a[a.size - 2]!
-    if ic == ``KicsLean.ID.arg then return toString (← natLit ia[0]!)
+    if ic == ``KicsLean.ID.arg then
+      let k ← natLit ia[0]!
+      return if hasScalar then s!"field {k}" else toString k
     let some r ← progRoot a[a.size - 2]! | return "?"
     return s!"the number on {r}")
   let guardText := if single then

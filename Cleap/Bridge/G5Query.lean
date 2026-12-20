@@ -18,12 +18,14 @@ doc/TASK-G5.md; Fable's ruling on G5. The example throughout: a public number `x
 * **T1.** At `x = 2` the outputs 2 and 3 are covered, by different valuations; no valuation at all
   represents both (`rep_unique`: a represented value is the meaning of the hole on `y`'s root).
 * **T2.** Coverage with the witness chosen before the answer is refuted at `x = 2`
-  (`not_witnessFirst`).
+  (`not_witnessFirst`, in the permanent regression suite since step G7.5:
+  `Cleap/Bridge/G7Regressions.lean`).
 * **E3 on the example (G5.2).** `le_ext`: `env_ext` with the extension of `realises_priv` (the
   source's `y` put on root `[1]`, `PubExt`), over the public environment of `x` on root `[0]`.
 * **T3.** The mutant rule whose extension may change the public root (`extAny`): from the input 2 it
   "completes" the output 1 (`t3_mutant_covers`), which is not in the graph at 2 (`t3_not_graph`);
-  the real premise `PubExt` refuses that extension (`t3_refused`).
+  the real premise `PubExt` refuses that extension (`t3_refused`, in the permanent regression suite
+  since step G7.5).
 -/
 
 open Cleap.Tests (N)
@@ -189,9 +191,8 @@ def WitnessFirst (x : Nat) : Prop :=
   ∃ σ, Dom le.ctx (iface le.pub) σ ∧ σ (.prog le.pub) = Cleap.Tests.AtomSurface.gn x ∧
     ∀ v, numGraph le.body x v → LateRep le.ctx defaultSchedule le.L scalarView σ v
 
-/-- **T2.** Refuted at `x = 2`: E1's order cannot be swapped. -/
-theorem not_witnessFirst : ¬ WitnessFirst 2 := fun ⟨σ, _, _, h⟩ =>
-  t1_none σ ⟨candRep_of_lateRep (h _ graph_2), candRep_of_lateRep (h _ graph_3)⟩
+-- `not_witnessFirst` (T2) moved to the permanent regression suite, unchanged (step G7.5, T1):
+-- `Cleap/Bridge/G7Regressions.lean`.
 
 /-! ## E3 on the example (G5.2, B1 instantiated): the private unknown by extension -/
 
@@ -266,11 +267,8 @@ theorem t3_mutant_covers : ∃ n σ, Cleap.Bridge.PairEnv.extAny 0 σ₂ n σ �
 /-- **T3, the claim is wrong**: 1 is not in the graph at 2. -/
 theorem t3_not_graph : ¬ numGraph le.body 2 (Val.ofNat 1) := not_graph_1
 
-/-- **T3, the real premise refuses the mutant's extension**: `σ₁` does not agree with `σ₂` on the
-public root. -/
-theorem t3_refused : ¬ PubExt (iface [0]) (Dom le.ctx (iface [0])) pubN 0 σ₂ 0 σ₁ := fun h => by
-  have e := h.agree (.prog [0]) (List.mem_singleton_self _)
-  exact absurd e (by decide)
+-- `t3_refused` (T3, the real premise refuses the mutant's extension) moved to the permanent
+-- regression suite, unchanged (step G7.5, T1): `Cleap/Bridge/G7Regressions.lean`.
 
 /-- **T3, no extension keeping E2 completes 1 from 2**: whatever valuation the real rule reaches,
 the readers there do not give 1. -/
@@ -305,11 +303,6 @@ info: 'Cleap.Bridge.G5Query.t1_different' depends on axioms: [propext, Quot.soun
 #guard_msgs in
 #print axioms Cleap.Bridge.G5Query.t1_different
 /--
-info: 'Cleap.Bridge.G5Query.not_witnessFirst' depends on axioms: [propext, Quot.sound]
--/
-#guard_msgs in
-#print axioms Cleap.Bridge.G5Query.not_witnessFirst
-/--
 info: 'Cleap.Bridge.G5Query.le_ext' depends on axioms: [propext, Quot.sound]
 -/
 #guard_msgs in
@@ -319,11 +312,6 @@ info: 'Cleap.Bridge.G5Query.t3_mutant_covers' depends on axioms: [propext]
 -/
 #guard_msgs in
 #print axioms Cleap.Bridge.G5Query.t3_mutant_covers
-/--
-info: 'Cleap.Bridge.G5Query.t3_refused' depends on axioms: [propext]
--/
-#guard_msgs in
-#print axioms Cleap.Bridge.G5Query.t3_refused
 /--
 info: 'Cleap.Bridge.G5Query.t3_real' depends on axioms: [propext, Quot.sound]
 -/

@@ -40,7 +40,7 @@ set_option linter.unusedVariables false in
 
 /--
 info: Cleap.Bridge.G7Tests.mxr.sourceA: one application of `Cleap.Bridge.PairEnvJoint.SourceLevelA.env_rule2` (joint); key: Cleap.Bridge.G7Tests.mxr.guard_shape; realisation: binding 1: free, the hole on [0], binding 2: free, the pair hole on [1]
-guard: an atom of 2 terms (the number on [0], 0; fields of the pair on [1]) (GSAm, GCAm; keeps the realisation)
+guard: an atom of 2 terms (the number on [0], field 0; fields of the pair on [1]) (GSAm, GCAm; keeps the realisation)
 result: keeps the realisation
 registered as `source`
 -/
@@ -217,7 +217,7 @@ example : source% t5 = .let_ .free (.let_ .free (.guard
 
 /--
 info: Cleap.Bridge.G7Tests.t5.sourceA: one application of `Cleap.Bridge.PairEnvJoint.SourceLevelA.env_rule2` (joint); key: Cleap.Bridge.G7Tests.t5.guard_shape; realisation: binding 1: free, the hole on [0], binding 2: free, the pair hole on [1]
-guard: an atom of 3 terms (the number on [0], 0, the number on [0]; fields of the pair on [1]) (GSAm, GCAm; keeps the realisation)
+guard: an atom of 3 terms (the number on [0], field 0, the number on [0]; fields of the pair on [1]) (GSAm, GCAm; keeps the realisation)
 result: keeps the realisation
 registered as `source`
 -/
