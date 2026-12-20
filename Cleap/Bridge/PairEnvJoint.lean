@@ -175,6 +175,89 @@ theorem env_core_keep {S : TypingCtx} {Γ : Ctx} (bs : Binds Γ) (ec : Tm Γ .bi
   · rintro ⟨n, σ, hσ, hg, hr⟩
     exact ⟨Faithful.total w, env n σ, hbs n σ hσ, sG n σ hσ hg, sR n σ w hσ hr⟩
 
+/-! ### Step G5: readers complete up to an extension (E2, E3; B1)
+
+doc/TASK-G5.md E1–E3; Fable's ruling on G5. A private unknown's reader is complete only **up to an
+extension**: the source derivation picks the private value, and a valuation holding it must be
+found. `Keeps` is still pointwise (each reader is complete at the valuation it is given); what is
+new is the step from a source environment to a valuation that realises it, taken **from** a given
+valuation `(n₀, σ₀)` and constrained by a relation `Ext` (what the extension must keep).
+
+* `Over n₀ σ₀ ρ`: which source environments the rule is asked about at `(n₀, σ₀)` (for the graph:
+  the public part read off `σ₀`, any private value).
+* `RealisesUpTo`: every such environment in which the guard and the result derive is below the
+  realisation at some `(n, σ)` that extends `(n₀, σ₀)` in the sense of `Ext`. The whole environment
+  is below (`Env.Le`), so every observation an earlier reader made is kept by monotonicity.
+* `CompletesUpTo`: the readers hold at such an extension.
+
+`env_ext` (E3) folds the two: a realisation up to an extension, and readers that keep the
+valuation, give completeness up to the extension. `env_at` is its instance with the identity
+extension (`extSame`, over `ρ = env n₀ σ₀`): `env_at_of_ext` has `env_at`'s statement. What `Ext`
+must keep for the graph (E2: the interface, the earlier observations, the domain) is
+`Cleap.Bridge.Graph.PubExt`; a rule with `extAny` would be the closed completeness that E2 forbids.
+-/
+
+/-- **Completeness up to an extension**: wherever a source environment `Over` the realisation
+`(n₀, σ₀)` derives the guard's success and the result's `enc w`, both readers hold at an extension
+`(n, σ)` of `(n₀, σ₀)`. -/
+def CompletesUpTo {Γ : Ctx} (S : TypingCtx) (Over : Nat → Valuation → Env Γ → Prop)
+    (Ext : Nat → Valuation → Nat → Valuation → Prop) (ec : Tm Γ .bit) (e : Tm Γ c)
+    (G : Nat → Valuation → Prop) (R : Nat → Valuation → β → Prop) : Prop :=
+  ∀ n₀ σ₀ ρ (w : β), OK S σ₀ → Over n₀ σ₀ ρ → Derives ρ ec .one → Derives ρ e (Faithful.enc w) →
+    ∃ n σ, Ext n₀ σ₀ n σ ∧ OK S σ ∧ G n σ ∧ R n σ w
+
+/-- **Realisation up to an extension** (E2's premise): every such environment is below the
+realisation at an extension of `(n₀, σ₀)`. -/
+def RealisesUpTo {Γ : Ctx} (S : TypingCtx) (Over : Nat → Valuation → Env Γ → Prop)
+    (Ext : Nat → Valuation → Nat → Valuation → Prop) (env : Nat → Valuation → Env Γ)
+    (ec : Tm Γ .bit) (e : Tm Γ c) : Prop :=
+  ∀ n₀ σ₀ ρ (w : β), OK S σ₀ → Over n₀ σ₀ ρ → Derives ρ ec .one → Derives ρ e (Faithful.enc w) →
+    ∃ n σ, Ext n₀ σ₀ n σ ∧ OK S σ ∧ Env.Le ρ (env n σ)
+
+/-- **E3, the rule with an extension (B1).** Readers that keep the valuation, and a realisation up
+to an extension, give the readers' completeness up to that extension. -/
+theorem env_ext {S : TypingCtx} {Γ : Ctx} {env : Nat → Valuation → Env Γ}
+    {Over : Nat → Valuation → Env Γ → Prop} {Ext : Nat → Valuation → Nat → Valuation → Prop}
+    {ec : Tm Γ .bit} {e : Tm Γ c} {G : Nat → Valuation → Prop} {R : Nat → Valuation → β → Prop}
+    (hext : RealisesUpTo (β := β) S Over Ext env ec e) (hk : Keeps S env ec e G R) :
+    CompletesUpTo S Over Ext ec e G R := by
+  intro n₀ σ₀ ρ w h₀ ho dc de
+  obtain ⟨n, σ, hx, hσ, hle⟩ := hext n₀ σ₀ ρ w h₀ ho dc de
+  obtain ⟨hg, hr⟩ := hk n σ w hσ (dc.env_mono hle) (de.env_mono hle)
+  exact ⟨n, σ, hx, hσ, hg, hr⟩
+
+/-- The environments over a realisation when nothing is private: the realisation itself. -/
+def overAt {Γ : Ctx} (env : Nat → Valuation → Env Γ) : Nat → Valuation → Env Γ → Prop :=
+  fun n σ ρ => ρ = env n σ
+
+/-- **The identity extension realises**: the environment is the realisation, at the same fuel and
+valuation. -/
+theorem realises_at {S : TypingCtx} {Γ : Ctx} (env : Nat → Valuation → Env Γ) (ec : Tm Γ .bit)
+    (e : Tm Γ c) : RealisesUpTo (β := β) S (overAt env) Cleap.Bridge.PairEnv.extSame env ec e := by
+  intro n₀ σ₀ ρ _ h₀ ho _ _
+  subst ho
+  exact ⟨n₀, σ₀, ⟨rfl, rfl⟩, h₀, fun _ _ => Cleap.Source.Le.refl _⟩
+
+/-- **`env_at`, as the instance of E3 with the identity extension** (B1; acceptance criterion 2:
+the statement is `env_at`'s, checked by `rfl` against `type_of% env_at` in
+`Cleap/Bridge/G5Query.lean`). The forward direction is `env_ext` at `extSame`; the converse is the
+readers' soundness. -/
+theorem env_at_of_ext {S : TypingCtx} {Γ : Ctx} {env : Nat → Valuation → Env Γ}
+    {ec : Tm Γ .bit} {e : Tm Γ c} {G : Nat → Valuation → Prop} {R : Nat → Valuation → β → Prop}
+    (sG : ∀ n σ, OK S σ → G n σ → Derives (env n σ) ec .one)
+    (sR : ∀ n σ (w : β), OK S σ → R n σ w → Derives (env n σ) e (Faithful.enc w))
+    (hk : Keeps S env ec e G R) {n : Nat} {σ : Valuation} (hσ : OK S σ) (w : β) :
+    Derives (env n σ) (.guard ec e) (Faithful.enc w) ↔ G n σ ∧ R n σ w := by
+  constructor
+  · intro h
+    rcases Derives.guard_iff.mp h with hb | ⟨dc, de⟩
+    · exact absurd (hb ▸ Faithful.total w) (by intro t; cases t)
+    · obtain ⟨_, _, ⟨rfl, rfl⟩, -, hg, hr⟩ :=
+        env_ext (realises_at env ec e) hk n σ _ w hσ rfl dc de
+      exact ⟨hg, hr⟩
+  · rintro ⟨hg, hr⟩
+    exact Derives.guard_iff.mpr (.inr ⟨sG n σ hσ hg, sR n σ w hσ hr⟩)
+
 end Core
 
 /-! ## The joint corollary -/
@@ -226,3 +309,11 @@ info: 'Cleap.Bridge.PairEnvJoint.env_at' does not depend on any axioms
 info: 'Cleap.Bridge.PairEnvJoint.env_core_keep' depends on axioms: [propext]
 -/
 #guard_msgs in #print axioms Cleap.Bridge.PairEnvJoint.env_core_keep
+/--
+info: 'Cleap.Bridge.PairEnvJoint.env_ext' depends on axioms: [propext]
+-/
+#guard_msgs in #print axioms Cleap.Bridge.PairEnvJoint.env_ext
+/--
+info: 'Cleap.Bridge.PairEnvJoint.env_at_of_ext' depends on axioms: [propext]
+-/
+#guard_msgs in #print axioms Cleap.Bridge.PairEnvJoint.env_at_of_ext
