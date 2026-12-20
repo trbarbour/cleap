@@ -1,5 +1,6 @@
 import Cleap.Bridge.GraphGenPair
 import Cleap.Bridge.E8Rollback
+import Cleap.Bridge.TargetCompare
 -- These tests pin the long reports (step U1.3: the short mode is the default).
 set_option cleap.messages.long true
 
@@ -433,5 +434,140 @@ theorem t5_B : selGraph mxB.sel mxB.body (.pair (Val.ofNat 2) (Val.ofNat 7), Val
       (.pair (.fst (.var (.pair (Le.refl _) .bot))) (.var (Le.refl _))))⟩
 
 example := mxB.coversAt 2 7 1 _ t5_B
+
+/-! ## T5: `mxB`'s soundness and coverage against a hand target
+
+The hand target is written as G5's (`Cleap/Bridge/G5Pair.lean`): two public bindings (the pair on
+`[0]`, the number on `[1]`), the private number on `[2]`, the guard read by `GSAm`/`GCAm` and the
+projected result by the open projection's rules `FS.projO`/`FC.projO`. -/
+
+section HandB
+
+open Cleap.Bridge.PairEnvKit (Real extE)
+open Cleap.Source (Tm)
+open Cleap.Bridge.PairEnvAtom (Proj letProj)
+open Cleap.Bridge.Graph (EnvReads envQuery)
+open Cleap.Bridge.PairFrame (OK)
+open KicsLean (Supply LinAtom)
+
+/-- The realisation of the public bindings: the pair hole on `[0]`, the number hole on `[1]`. -/
+def RB : Real ((Cleap.Bridge.PairEnv.Binds.nil.snoc (.free : Tm [] (.pair .nat .nat))).snoc
+    (.free : Tm [.pair .nat .nat] .nat)) :=
+  Real.free (α := Cleap.Std.N.L) (Real.free (α := Prod.L Cleap.Std.N.L Cleap.Std.N.L) Real.nil [0]) [1]
+
+def pubB : Nat → Valuation → Env [.nat, .pair .nat .nat] := fun _ => RB.env
+
+theorem pubB_reads : EnvReads (⟨[[0], [1]]⟩ : KicsLean.NegProjection.Interface) pubB := Cleap.Bridge.Graph.envReads_real RB (by decide)
+
+/-- The whole environment: `y`, the number hole on `[2]`, over the public one. -/
+abbrev envB (n : Nat) : Valuation → Env [.nat, .nat, .pair .nat .nat] := extE Cleap.Std.N.L [2] (pubB n)
+
+/-- The guard `let z := p.1; atom (x + z - y ≤ 0)` and the result `(p.1, y)`. -/
+def ecB : Tm [.nat, .nat, .pair .nat .nat] .bit :=
+  letProj [.fst] (.there (.there .here))
+    (.atom .le [(1, .there (.there .here)), (1, .here), (-1, .there .here)] 0)
+def eB : Tm [.nat, .nat, .pair .nat .nat] (.pair .nat .nat) :=
+  .pair (.fst (.var (.there (.there .here)))) (.var .here)
+
+def bodyB : Tm [.nat, .pair .nat .nat] (.pair .nat .nat) := .let_ .free (.guard ecB eB)
+
+example : source% mxB = .let_ .free (.let_ .free bodyB) := rfl
+
+def graphB : KicsLean.Graph.Query (Val (.pair .nat .nat)) := envQuery (⟨[[0], [1]]⟩ : KicsLean.NegProjection.Interface) pubB pubB_reads bodyB
+
+/-- The posted atom: the number on `[1]`, plus field 0 of the pair on `[0]`, minus the number on
+`[2]`, at most 0. -/
+def aB : LinAtom := ⟨[(.prog [1], 1), (.arg 0 (.prog [0]), 1), (.prog [2], -1)], 0, .le⟩
+
+/-- The result's target: the open projection of the pair on `[0]`, and `y`'s hole. -/
+def TB : Prod.L Cleap.Std.N.L Cleap.Std.N.L :=
+  Prod.L.mk (Cleap.Std.N.L.choice (.prog [0]) [2] fun _ => Cleap.Std.N.L.hole (.arg 0 (.prog [0])))
+    (Cleap.Std.N.L.hole (.prog [2]))
+
+def GB (_ : Nat) (σ : Valuation) : Prop := aB.truth σ = true
+def RBr (_ : Nat) (σ : Valuation) (w : N × N) : Prop := KicsLean.Instance σ TB w
+
+theorem naTB : KicsLean.BranchTerm.NoAtom TB :=
+  Cleap.Std.ProdBranch.NoAtom.mk (Cleap.Bridge.PairEnvAtom.noAtom_sole_choice _ _)
+    (KicsLean.BranchTerm.noAtom_hole _)
+
+theorem hPB (n : Nat) (σ : Valuation) (w : N × N) (_ : OK mxB.ctx σ) :
+    KicsLean.JointSem.semA σ (mxB.R.run n Supply.root) = .value w ↔ GB n σ ∧ RBr n σ w := by
+  show KicsLean.JointSem.semA σ (mxB.L n Supply.root) = _ ↔ _
+  rw [mxB.guard_shape n]
+  exact Cleap.Bridge.PairEnvAtom.guard_atom_value σ _ aB naTB w
+
+/-- The outer numbers post their roots: `y` on `[2]`, `x` on `[1]`. -/
+def outerB : Cleap.Source.Var [.nat, .nat, .pair .nat .nat] .nat → Option KicsLean.ID
+  | .here => some (.prog [2])
+  | .there .here => some (.prog [1])
+  | .there (.there _) => none
+
+theorem outerB_reads (n : Nat) {σ : Valuation} (hσ : OK mxB.ctx σ) :
+    ∀ u i, outerB u = some i → ((envB n σ).get u).num? = KicsLean.N.L.decode (σ i) := by
+  intro u i h
+  match u, h with
+  | .here, h => cases h; exact Cleap.Bridge.PairEnvAtomMixed.scalar_read hσ (by decide)
+  | .there .here, h => cases h; exact Cleap.Bridge.PairEnvAtomMixed.scalar_read hσ (by decide)
+  | .there (.there _), h => cases h
+
+theorem postedB : Cleap.Bridge.PairEnvAtomMixed.postedTermsM [0] outerB [.fst]
+    [(1, .there (.there .here)), (1, .here), (-1, .there .here)] = some aB.terms := rfl
+
+theorem sGB (n : Nat) (σ : Valuation) (hσ : OK mxB.ctx σ) (h : GB n σ) : Derives (envB n σ) ecB .one :=
+  Cleap.Bridge.PairEnvAtomMixed.GSAm (α₁ := Cleap.Std.N.L) (α₂ := Cleap.Std.N.L) (E := envB n)
+    (x := .there (.there .here)) hσ (by decide) rfl (outerB_reads n hσ) [.fst] _ postedB .le 0 h
+
+theorem cGB (n : Nat) (σ : Valuation) (hσ : OK mxB.ctx σ) (d : Derives (envB n σ) ecB .one) : GB n σ :=
+  Cleap.Bridge.PairEnvAtomMixed.GCAm (α₁ := Cleap.Std.N.L) (α₂ := Cleap.Std.N.L) (E := envB n)
+    (x := .there (.there .here)) hσ (by decide) rfl (outerB_reads n hσ) [.fst] _ postedB .le 0 d
+
+theorem sRB (n : Nat) (σ : Valuation) (w : N × N) (hσ : OK mxB.ctx σ) (h : RBr n σ w) :
+    Derives (envB n σ) eB (Faithful.enc w) :=
+  Cleap.Bridge.PairEnvKit.FS.pair
+    (Cleap.Bridge.PairEnvAtom.FS.projO (E := envB n) (x := .there (.there .here)) (by decide)
+      (fun _ => rfl) Proj.fst)
+    (Cleap.Bridge.PairEnvKit.FS.var fun _ => rfl) σ w hσ h
+
+theorem cRB (n : Nat) (σ : Valuation) (w : N × N) (hσ : OK mxB.ctx σ)
+    (d : Derives (envB n σ) eB (Faithful.enc w)) : RBr n σ w :=
+  Cleap.Bridge.PairEnvKit.FC.pair
+    (Cleap.Bridge.PairEnvAtom.FC.projO (E := envB n) (x := .there (.there .here)) (by decide)
+      (fun _ => rfl) Proj.fst)
+    (Cleap.Bridge.PairEnvKit.FC.var fun _ => rfl) σ w hσ d
+
+/-- **T5, soundness by hand.** -/
+theorem graphSoundB : KicsLean.Graph.GraphSound graphB (CandRep mxB.ctx mxB.L scalarView) :=
+  Cleap.Bridge.Graph.graphSound_of_readers_priv pubB_reads mxB.good mxB.typed hPB sGB sRB
+
+/-- **T5, coverage by hand**: the extension `realises_priv` and the readers that keep the valuation. -/
+theorem graphCoversB : KicsLean.Graph.GraphCovers (Dom mxB.ctx (⟨[[0], [1]]⟩ : KicsLean.NegProjection.Interface)) graphB
+    (LateRep mxB.ctx defaultSchedule mxB.L scalarView) :=
+  Cleap.Bridge.Graph.graphCovers_of_readers_ext pubB_reads defaultSchedule
+    Cleap.Bridge.defaultSchedule_resource Cleap.Bridge.defaultSchedule_leaf mxB.R mxB.good mxB.typed
+    mxB.keyCons mxB.legal mxB.bbranching hPB
+    (Cleap.Bridge.Graph.realises_priv (α' := Cleap.Std.N.L) pubB_reads (by decide) (by decide) ecB eB)
+    (Cleap.Bridge.PairEnvJoint.Keeps.of cGB cRB)
+
+end HandB
+
+/--
+info: #compare_target Cleap.Bridge.G8Tests.mxB.graphSound against Cleap.Bridge.G8Tests.graphSoundB:
+  statement: definitionally equal (default transparency)
+  library frontier: equal (21 constants)
+  generated closure: no hand declaration
+  axioms: [Quot.sound, propext]
+-/
+#guard_msgs in
+#compare_target mxB.graphSound graphSoundB
+/--
+info: #compare_target Cleap.Bridge.G8Tests.mxB.graphCovers against Cleap.Bridge.G8Tests.graphCoversB:
+  statement: definitionally equal (default transparency)
+  library frontier: equal (32 constants)
+  generated closure: no hand declaration
+  axioms: [Quot.sound, propext]
+-/
+#guard_msgs in
+#compare_target mxB.graphCovers graphCoversB
 
 end Cleap.Bridge.G8Tests
