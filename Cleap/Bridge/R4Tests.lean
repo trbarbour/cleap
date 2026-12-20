@@ -143,7 +143,7 @@ example : (numB [0]).dec bad = .succ .bot := by decide +kernel
 example : ¬ KicsLean.Admissible bounded.ctx bad := fun h => by
   obtain ⟨m, hm⟩ := Cleap.Bridge.Graph.numeral_of_admissible bounded.pubTyped h
   have h' : (KicsLean.GTerm.app 1 [.app 7 []]) = Cleap.Std.gn m := hm
-  rcases m with _ | _ | k <;> simp [Cleap.Std.gn] at h'
+  rcases m with _ | _ | k <;> simp [Cleap.Std.gn, KicsLean.num] at h'
 
 /-! ## T7: names -/
 

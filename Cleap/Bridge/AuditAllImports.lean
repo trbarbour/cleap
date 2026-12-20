@@ -212,6 +212,7 @@ import Cleap.Bridge.V7Controls
 import Cleap.Bridge.V7Tests
 import Cleap.Bridge.V8Tests
 import Cleap.Bridge.ValRule
+import Cleap.Bridge.WitnessLaw
 import Cleap.Source.Axioms
 import Cleap.Source.Controls
 import Cleap.Source.Examples

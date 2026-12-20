@@ -431,9 +431,7 @@ selection route reads it through `numB`. The two decoders differ off the domain 
 `valOf` gives `⊥`, `gval` a successor of `⊥`), and they agree on typed admissible valuations, which is
 all a reply reads. -/
 
-theorem num_eq_gn : ∀ k, KicsLean.num k = gn k
-  | 0 => rfl
-  | k + 1 => by simp only [KicsLean.num, gn, num_eq_gn k]
+theorem num_eq_gn (k : Nat) : KicsLean.num k = gn k := rfl
 
 /-- **A1 (i)**: at a typed admissible valuation the two decoders agree. -/
 theorem holeB_numB_dec {S : TypingCtx} {p : List Nat} (hp : S p = some (.data .nat))
