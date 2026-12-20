@@ -38,7 +38,7 @@ def full : RunReport shifted.ctx shifted.L := ⟨0, Cleap.Bridge.defaultSchedule
 def zero : RunReport shifted.ctx shifted.L :=
   ⟨0, Cleap.Bridge.ISchedule.noNodes Cleap.Bridge.defaultSchedule, 0⟩
 
-/-! ## At (0, 3): a result (1); 0 outside the image, though the shifted bounds admit it -/
+/-! ## At (0, 3): a result (1); 0 outside the image, though the shifted bounds accept it -/
 
 def at03 : AnyRequest shifted.negQuery.body := Request.any (shifted.input 0 3)
 def at03v0 : Request shifted.negQuery.body := Request.value (shifted.input 0 3) (.ofNat 0)

@@ -14,13 +14,13 @@ runs T1 to T6.
 * **F2 (M3.2).** A result exists iff `lo ≤ hi`, `lo + 1` a result; the generated witness at
   `(0, 3)`, `(1, 3)`, `(2, 2)`, labelled generated.
 * **F3 (M3.3).** At `(0, 3)`: 0 excluded by the image (`outsideImage`), though the shifted bounds
-  admit it; at `(1, 3)`: 5 excluded at its preimage 4 by `y ≤ hi` (`valueGuard`); 1 (at `lo = 0`),
+  accept it; at `(1, 3)`: 5 excluded at its preimage 4 by `y ≤ hi` (`valueGuard`); 1 (at `lo = 0`),
   2, 3, 4 covered.
 * **F4 (M3.4).** At `(3, 1)`: absence certified once by the joint contradiction; a value request
   answered through the conversion.
 * **F5 (M3.5).** `shifted'`: the same graph, body and replies; with no budget the outcomes are the
   full run's, with the cut beside each.
-* **T2.** A scratch readable graph without `1 ≤ v` admits 0 at `(0, 3)`; the generated one doesn't.
+* **T2.** A scratch readable graph without `1 ≤ v` accepts 0 at `(0, 3)`; the generated one doesn't.
 * **T3.** The mutants returning `y` (M2's query) and `y + 2`: refused at `(1, 3)`, outputs 1 and 2.
 * **T4.** `(2, 2)`: the singleton 3.
 * **T5.** The replies at `(0, 3)`, `(1, 3)`, `(2, 2)`, `(3, 1)` for `any` and the values 0 and 5,
@@ -133,7 +133,7 @@ theorem f3 : (shifted.reply at03v0 full).outcome.status = .certified (.inr .outs
     (Cleap.Bridge.ValRule.ValRoot.outsideImage ≠ .valueGuard) :=
   ⟨by decide +kernel, by decide +kernel, by decide⟩
 
-/-- **N4**: at `lo = 0` the shifted bounds alone admit 0 (truncated subtraction): only the image's
+/-- **N4**: at `lo = 0` the shifted bounds alone accept 0 (truncated subtraction): only the image's
 `1 ≤ v` excludes it, and the reply's reason is the image. -/
 theorem n4_bounds_admit_zero : 0 ≤ 0 - 1 ∧ 0 - 1 ≤ 3 ∧ ¬ 1 ≤ 0 := by decide
 
