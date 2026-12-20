@@ -6,8 +6,9 @@ import Cleap.Bridge.AuditAll
 doc/TASK-E4.md H10, C8. Check 1 of the audit (`Cleap.Meta.Audit.inGeneratedScope`) followed, until
 step E4, generated code and every module under `Cleap` outside `Cleap.Tests`; since E4 it follows
 generated code and the library modules of the inventory. Over every generated name the audit job
-visits, this module walks both ways and pins the two differences and the verdict, which REPORT-E4
-lists: the declarations no longer visited (out of scope: hand lemmas of example modules; or
+visits, this module walks both ways and checks the verdict (until integration rule I1 it also
+pinned the two differences, which REPORT-E4 lists; they are whole-tree facts, so are no longer
+pinned): the declarations no longer visited (out of scope: hand lemmas of example modules; or
 unreachable: library declarations reached before only through such lemmas), the declarations newly
 visited (the runtime), and that no declaration of either walk uses well-founded recursion.
 -/
@@ -39,7 +40,7 @@ def oldLibrary (env : Environment) (c : Name) : Bool :=
   | none => false
 
 /--
-info: old 14631, new 17690 visited; dropped 508 (481 out of scope, 27 unreachable), added 3567; using well-founded recursion: old [], new []
+info: no declaration either walk visits uses well-founded recursion
 -/
 #guard_msgs in
 run_meta do
@@ -56,8 +57,15 @@ run_meta do
   let nonS (v : NameSet) := v.toList.filter fun m => match env.find? m with
     | some mi => mi.getUsedConstantsAsSet.toList.any (nonStructural.contains ·)
     | none => false
-  logInfo m!"old {vOld.size}, new {vNew.size} visited; dropped {dropped.length} ({out.length} out of \
-    scope, {dropped.length - out.length} unreachable), added {added.length}; using well-founded \
-    recursion: old {nonS vOld}, new {nonS vNew}"
+  -- Integration rule I1 (doc/CHECKS.md): the walk sizes are whole-tree facts, so they are no
+  -- longer pinned; the verdict is the invariant, and a violation is an error naming each offender.
+  -- The sizes on 18 December are in REPORT-E4.
+  let (wOld, wNew) := (nonS vOld, nonS vNew)
+  if vNew.isEmpty then throwError "E4 boundary: the new walk visited nothing, so nothing was checked"
+  unless wOld.isEmpty && wNew.isEmpty do
+    throwError m!"E4 boundary: declarations using well-founded recursion: old {wOld}, new {wNew} \
+      (old {vOld.size}, new {vNew.size} visited; dropped {dropped.length} ({out.length} out of scope, \
+      {dropped.length - out.length} unreachable), added {added.length})"
+  logInfo m!"no declaration either walk visits uses well-founded recursion"
 
 end Cleap.Bridge.E4Boundary

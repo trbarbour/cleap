@@ -68,6 +68,12 @@ jobs:
       - name: Check the source semantics' dependencies
         run: ./scripts/check-source-deps.sh
 
+      # CT2: the trace is a grow-only set: TRACE.md frozen at 129, entries in doc/trace/ (doc/CHECKS.md,
+      #      integration rules). Runs on code PRs; docs-only PRs skip CI, and the next code PR or
+      #      main's run catches a bad citation.
+      - name: Check the trace's citations
+        run: ./scripts/check-trace.sh
+
       # CO1: an owned lift's internal module is imported only by its owner (doc/TASK-B7.md O8).
       - name: Check imports of owned lifts' internal modules
         run: ./scripts/check-owner-imports.sh

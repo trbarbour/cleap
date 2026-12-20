@@ -22,7 +22,7 @@ Parts, in stop order:
 
 You may edit the generators where the query needs something small that the earlier steps left out, test modules and a new client module. A gap that needs a new rule, a new reader or a new law is reported and stopped at, not built here.
 
-Where the design and this brief disagree, follow this brief and record the disagreement. Where neither decides something, choose, keep the choice small and reversible, and record it. **If time runs out, stop in the order above.** A change that adds generated declarations merges `main` and re-pins `Cleap/Bridge/AuditAll.lean` before review. Every command that emits a declaration has a registration test and an injected-failure test with a retry (step E9). Do not edit `doc/DESIGN.md`.
+Where the design and this brief disagree, follow this brief and record the disagreement. Where neither decides something, choose, keep the choice small and reversible, and record it. **If time runs out, stop in the order above.** Follow the integration rules of `doc/CHECKS.md` (20 December): `AuditAll` no longer pins totals, and a PR merges `main` only for a textual conflict or a need, not before review. Every command that emits a declaration has a registration test and an injected-failure test with a retry (step E9). Do not edit `doc/DESIGN.md`.
 
 ## What was checked before this brief
 
@@ -75,4 +75,4 @@ Two private unknowns. A generated negative search. Search-dependent answers. Mix
 
 ## What to report back
 
-`doc/reports/REPORT-M1.md`. Design findings matter most: where the lines failed to meet and what each gap needs; what a reader of the client can't yet tell from it; the next query that would cross a boundary this one doesn't. `doc/TRACE.md` section 133 is reserved.
+`doc/reports/REPORT-M1.md`. Design findings matter most: where the lines failed to meet and what each gap needs; what a reader of the client can't yet tell from it; the next query that would cross a boundary this one doesn't. The trace entry is `doc/trace/M1.md` (it replaces the reservation of TRACE section 133; `doc/CHECKS.md`, integration rules).

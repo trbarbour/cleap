@@ -16,7 +16,7 @@ Parts, in stop order:
 
 New rules in a new module beside `Cleap/Bridge/AbsRules.lean`, stated against `AbsRuleA` and `Cert` (new constructors are additions). `doc/TASK-R2.md` changes the checker's interface; the checker cases of this step are written against R2's table-aware interface if it has merged, and otherwise as a separate function that R2's search can call, with a note.
 
-Where the design and this brief disagree, follow this brief and record the disagreement. Where neither decides something, choose, keep the choice small and reversible, and record it. **If time runs out, stop in the order above.** A change that adds generated declarations merges `main` and re-pins `Cleap/Bridge/AuditAll.lean` before review. Every command that emits a declaration has a registration test and an injected-failure test with a retry (step E9). Do not edit `doc/DESIGN.md`.
+Where the design and this brief disagree, follow this brief and record the disagreement. Where neither decides something, choose, keep the choice small and reversible, and record it. **If time runs out, stop in the order above.** Follow the integration rules of `doc/CHECKS.md` (20 December): `AuditAll` no longer pins totals, and a PR merges `main` only for a textual conflict or a need, not before review. Every command that emits a declaration has a registration test and an injected-failure test with a retry (step E9). Do not edit `doc/DESIGN.md`.
 
 ## What was checked before this brief
 
@@ -71,4 +71,4 @@ A general linear solver. Disequality. A generated request for these rules beyond
 
 ## What to report back
 
-`doc/reports/REPORT-A2.md`. Design findings matter most: how the bottom case of P1 was justified; what the refutation format of P6 is and how far it reaches; which rule a third private unknown would need. `doc/TRACE.md` section 135 is reserved.
+`doc/reports/REPORT-A2.md`. Design findings matter most: how the bottom case of P1 was justified; what the refutation format of P6 is and how far it reaches; which rule a third private unknown would need. The trace entry is `doc/trace/A2.md` (it replaces the reservation of TRACE section 135; `doc/CHECKS.md`, integration rules).
