@@ -178,9 +178,6 @@ initialize generatedExt : SimplePersistentEnvExtension Name (Array Name) ←
 def findIn {α : Type} [Inhabited α] (ext : MapExt α) (env : Environment) (k : Name) : Option α :=
   (ext.getState env).find? k
 
-/-- Records generated declarations for the audit. -/
-def recordGenerated {m : Type → Type} [Monad m] [MonadEnv m] (ns : Array Name) : m Unit :=
-  modifyEnv fun env => ns.foldl (fun env n => generatedExt.addEntry env n) env
 
 /-- Generated theorems, and *bundles*: definitions whose value packs a generated theorem (a
 `RefIso`, a transported `Completes`). Audited by rule P (TASK-3i J7): structural, and no axiom
@@ -190,9 +187,64 @@ initialize generatedProofExt : SimplePersistentEnvExtension Name (Array Name) �
     addEntryFn := Array.push
     addImportedFn := fun arrs => arrs.foldl (· ++ ·) #[] }
 
-/-- Records generated theorems and bundles for the audit (rule P). -/
+/-! ## Declared here, reused here (step E12.1, doc/TASK-E12.md F1, F2)
+
+A generator records a declaration as generated once, in the module that declares it. A later
+command that finds the declaration already there and reuses it doesn't record it again: it writes a
+*use record* (`generatedUseExt`) instead, which no audit and no coverage count reads; the
+registration check (`#registration_check`) reports it as reused. Before step E12 a reused lemma
+(`Cleap.Std.add.toRef_rec`) was recorded by every module whose command reached it, so the records
+and the extension deltas of the rollback wrapper carried duplicates.
+
+Both entries are this module's own, so rolling back a consumer's command (the shared wrapper,
+`Cleap.Meta.Atomic`) removes its declarations and its use records, never the provider's record,
+which is an imported module's entry (F2). -/
+
+/-- Which recording extension a use record is about. -/
+inductive RecordKind where
+  /-- `generatedExt`. -/
+  | decl
+  /-- `generatedProofExt`. -/
+  | proof
+  deriving Inhabited, BEq, Repr, DecidableEq
+
+/-- How a record kind is written. -/
+def RecordKind.name : RecordKind → String
+  | .decl => "decl"
+  | .proof => "proof"
+
+/-- **Use records** (F1): `(kind, name)` for each declaration a command reused that a record of
+`kind` already lists, in the module that declares it or earlier in this module. Read by the
+registration check's report only. -/
+initialize generatedUseExt : SimplePersistentEnvExtension (RecordKind × Name)
+    (Array (RecordKind × Name)) ←
+  registerSimplePersistentEnvExtension {
+    addEntryFn := Array.push
+    addImportedFn := fun arrs => arrs.foldl (· ++ ·) #[] }
+
+/-- Whether `ext` already records `n` where F1 puts the record: at `n`'s declaring module if that
+is an imported one, or among this module's own entries. A name an imported module declares but
+didn't record (no generator of the declaring module recorded it) is not recorded, so the first
+module that records it does, and the audit still covers it. Looks at one module's entries, not
+the whole state. -/
+def recordedAtHome (ext : SimplePersistentEnvExtension Name (Array Name)) (env : Environment)
+    (n : Name) : Bool :=
+  match env.getModuleIdxFor? n with
+  | some i => (ext.getModuleEntries env i).contains n
+  | none => (ext.getEntries env).contains n
+
+/-- Records `n` in `ext`, or writes a use record of kind `k` if F1 finds its record already. -/
+def recordOnce (ext : SimplePersistentEnvExtension Name (Array Name)) (k : RecordKind)
+    (env : Environment) (n : Name) : Environment :=
+  if recordedAtHome ext env n then generatedUseExt.addEntry env (k, n) else ext.addEntry env n
+
+/-- Records generated declarations for the audit, each once (F1). -/
+def recordGenerated {m : Type → Type} [Monad m] [MonadEnv m] (ns : Array Name) : m Unit :=
+  modifyEnv fun env => ns.foldl (recordOnce generatedExt .decl) env
+
+/-- Records generated theorems and bundles for the audit (rule P), each once (F1). -/
 def recordGeneratedProofs {m : Type → Type} [Monad m] [MonadEnv m] (ns : Array Name) : m Unit :=
-  modifyEnv fun env => ns.foldl (fun env n => generatedProofExt.addEntry env n) env
+  modifyEnv fun env => ns.foldl (recordOnce generatedProofExt .proof) env
 
 /-- Generated inductive types (step E6.2, doc/TASK-E6.md Q3): every inductive type a generator
 emits, each member of a mutual group. The type audit (`#audit_types`, `Audit/Types.lean`) checks

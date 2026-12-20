@@ -1700,6 +1700,15 @@ info: registration: command `Cleap.Meta.elabCountGateAudit`: recorded 0, types 0
 #registration_check command Cleap.Meta.elabCountGateAudit in
 #count_gate_audit
 
+-- Step E12.3 (doc/TASK-E12.md F5): the hint for a selective open of a logic definition declares and
+-- records nothing; on an accepted open it falls through to Lean's own elaborator.
+/--
+info: registration: command `Cleap.Meta.elabOpenLogicHint`: recorded 0, types 0, source 0, auxiliaries 0, known 0, remainder 0
+-/
+#guard_msgs in
+#registration_check command Cleap.Meta.elabOpenLogicHint in
+open Cleap.Std (gn)
+
 /-! ## C1: a generator that emits two declarations and records one
 
 A synthetic generator, local to this test: it declares `e5bad1` and `e5bad2` and records only the

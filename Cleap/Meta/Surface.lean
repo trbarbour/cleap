@@ -492,4 +492,30 @@ must carry `@[logic]`; a block without any falls through unchanged. -/
   let cmd := mkNode ``Parser.Command.mutual #[mkAtom "mutual", mkNullNode (members.map (·.decl)), mkAtom "end"]
   elabLogicGroup cmd members
 
+
+/-- **Naming a logic definition in `open … (…)`** (step E12.3, doc/TASK-E12.md F5, T5). A logic
+definition `P` declares no plain constant at `P` (D6: its lift `P.L`, its group `P.G`, its skeleton
+`LogicSkel.P`), so Lean refuses `open Ns (P)` as an unknown constant. This elaborator, registered
+for Lean's own `open` syntax like `elabLogicDef` for declarations, takes only that failing case:
+an `open Ns (x …)` where some `x` names no constant in any namespace `Ns` resolves to, and is the
+public name of a logic definition there. It says what to write: the qualified name `Ns.x` in a
+logic body, or `open Ns`. It declares nothing; every other `open` falls through unchanged
+(`throwUnsupportedSyntax`), so a selective open that Lean accepts is never changed. No ordinary
+constant is added only so that the selective open works (F5). -/
+@[command_elab Lean.Parser.Command.open] def elabOpenLogicHint : CommandElab := fun stx => do
+  let decl := stx[1]
+  unless decl.isOfKind ``Lean.Parser.Command.openOnly do throwUnsupportedSyntax
+  let env ← getEnv
+  let some nss ← (try some <$> liftCoreM (resolveNamespace ⟨decl[0]⟩) catch _ => pure none)
+    | throwUnsupportedSyntax
+  for idStx in decl[2].getArgs do
+    let x := idStx.getId
+    if nss.any (fun ns => env.contains (ns ++ x)) then continue
+    if let some ns := nss.find? fun ns => (findIn skeletonExt env (ns ++ x)).isSome then
+      throwErrorAt idStx m!"logic: `{ns ++ x}` is a logic definition, which declares no plain \
+        constant at its name (only `{ns ++ x ++ `L}`, its group and its skeleton), so \
+        `open {ns} ({x})` can't name it. In a logic body write `{ns ++ x}`, or open the whole \
+        namespace with `open {ns}` (step E12.3)"
+  throwUnsupportedSyntax
+
 end Cleap.Meta

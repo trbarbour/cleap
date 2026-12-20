@@ -65,6 +65,17 @@ import Cleap.Bridge.E11DiamondAB
 import Cleap.Bridge.E11DiamondB
 import Cleap.Bridge.E11DiamondBA
 import Cleap.Bridge.E11DiamondBase
+import Cleap.Bridge.E12DiamondAB
+import Cleap.Bridge.E12DiamondBA
+import Cleap.Bridge.E12NoProvA
+import Cleap.Bridge.E12NoProvAB
+import Cleap.Bridge.E12NoProvB
+import Cleap.Bridge.E12NoProvBA
+import Cleap.Bridge.E12Numeral
+import Cleap.Bridge.E12OpenAdd
+import Cleap.Bridge.E12Records
+import Cleap.Bridge.E12UseA
+import Cleap.Bridge.E12UseB
 import Cleap.Bridge.E3Census
 import Cleap.Bridge.E3CompanyV5
 import Cleap.Bridge.E3CompanyV7
