@@ -1,6 +1,6 @@
 # Task brief: step S4 (from a source answer to a run: the premises discharged, then Q26 for `t6`)
 
-17 December 2026 · Drafted by Claude for Timothy Barbour · Follows `doc/REVIEW-B2-P1-U1.md` §1 and items 2 and 3 of its order, `doc/reports/REPORT-U1.md` (F3, F5–F8), `doc/reports/REPORT-P1.md` (F10), and `doc/DESIGN.md` D12, D36, D39, D40, L15, L19, L24, Q20, Q26
+17 December 2026 · Drafted by Claude for Timothy Barbour · Follows `doc/REVIEW-B2-P1-U1.md` §1 and items 2 and 3 of its order, `doc/reports/REPORT-U1-run.md` (F3, F5–F8), `doc/reports/REPORT-P1.md` (F10), and `doc/DESIGN.md` D12, D36, D39, D40, L15, L19, L24, Q20, Q26
 
 ## Goal and scope
 

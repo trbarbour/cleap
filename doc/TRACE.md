@@ -942,7 +942,7 @@ This round ports L24 into the design doc, adds Q26, answers Q24 for typed and sc
 
 ## 50. Step U1 (TASK-U1.md): a theorem about a run: indexed rounds, one derivation, the returned model
 
-Complete (U1.0 to U1.5); `doc/reports/REPORT-U1.md`. One hypothesis of N3 is not discharged for a generated query: the common branching bound (REPORT-U1 F3).
+Complete (U1.0 to U1.5); `doc/reports/REPORT-U1-run.md`. One hypothesis of N3 is not discharged for a generated query: the common branching bound (REPORT-U1-run F3).
 
 | Facility | Requirement | Evidence |
 | --- | --- | --- |
@@ -2337,6 +2337,23 @@ Follows `doc/TASK-G5.md`; report `doc/reports/REPORT-G5.md`. G5.0 to G5.4 comple
 | An atom on a projection and a scalar unknown (reader) | B3, G5.4 | `PairEnvAtomMixed.postedTermsM`, `atom_readerM`, `scalar_read`, `GSAm`, `GCAm` |
 | The pair shape, by hand, with asymmetric data | B3 | `G5Pair.soundAtP`, `coversAtP`, `covers22`, `covers33`, `not_graph11`, `refused11` |
 | G4's tutorial and tests unchanged | T4 | full build (`G4Tutorial`, `G4Query` untouched) |
+
+## 126. Step U1 (TASK-U1.md, PR 223): the user layer
+
+Complete (U1.1 to U1.5; G1, G2, G3; T1 to T5); `doc/reports/REPORT-U1.md`. The earlier step U1's report is `doc/reports/REPORT-U1-run.md` (§50). No existing generated statement changed; the new generated declarations are recorded and rolled back on failure.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| U1.1: `N` and its lift in the library namespace `Cleap.Std`, owner module `Cleap/Std/Peano.lean`; a one-round alias in `Cleap.Tests` | V1 of `doc/TASK-U1.md`; L15 | `Cleap.Std.N`, `export Cleap.Std (N)` (`Cleap/Std/Peano.lean`); qualified uses renamed (REPORT-U1 D1) |
+| U1.2: the source term printed with the skeleton's binder names; stable suffix rule `x`, `x_1`, …; the full term by option | V2; L17 | `fresh`, `nameByType`, `pr`, `printQuery`, `#logic_print`, `cleap.print.full` (`Cleap/Bridge/Printer.lean`); T1 in `Cleap/Bridge/U1Tests.lean` |
+| U1.3: short reports by default (binders with types and order, observation, assumptions per claim, missing claims with reasons); long reports by option | V3; L17 | `cleap.messages.long`, `Messages.long`, `Report` (`Cleap/Meta/Messages.lean`); `shortClaimsReport` (`Cleap/Meta/PairGen.lean`); `graphShort` and the request reports (`Cleap/Bridge/GraphGen.lean`, `GraphGenPair.lean`); `#logic_pair_source` short form (`Cleap/Meta/PairEnvEmit.lean`); T2, T3 |
+| U1.4: deterministic terms evaluated to an approximant; guards of atoms read as `Nat` arithmetic | V4, V5; Q26 | `PD`, `dev`, `derives_iff_dev`, `guards`, `readGuards`, `atom_le_iff`, `atom_eq_iff` (`Cleap/Bridge/GraphRead.lean`) |
+| U1.4: `q.graph_iff` generated on both routes; refusal by name outside the fragment | V4; Q26 | `emitGraphIff`, `readAtom`, `readResult`, `peelGuards`, `graphIffLine` (`GraphGen.lean`); `runGraphPair` (`GraphGenPair.lean`); G1 `graph_iff_generated` (`Cleap/Bridge/G4Query.lean`); T5 in `U1Tests` |
+| U1.4: soundness and coverage restated through `q.graph_iff` | V4; Q26 | `emitRead`, `emitReadIf`, `readName`; `q.soundAtRead`, `q.coversAtRead`; G2 (`G4Query`, `G4Tutorial`), G3 (`U1Tests`, `G3Query`) |
+| T4: G4's hand theorem as reference only | T4 | `qa.graph_iff_hand` (`G4Query`) |
+| U1.5: the two pages on the above | criterion 1 | `Cleap/Bridge/FirstPage.lean`, `Cleap/Bridge/G4Tutorial.lean` |
+| Registration and rollback for the changed commands | criterion 2; D29 | fixtures in `U1Tests` (number route) and `G4Query` (pair route); `#logic_print` in `Cleap/Bridge/E5Registration.lean`, 47 entry points in `Cleap/Bridge/E9Tests.lean` |
+| Axioms at most `propext`, `Quot.sound` | criterion 3; L13 | `#print axioms` pins in the pages and `U1Tests` |
 
 ## 127. Step E9 (TASK-E9.md): the new elaborators: registration, rollback, and what a client sees
 

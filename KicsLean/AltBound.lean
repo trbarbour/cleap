@@ -6,7 +6,7 @@ import KicsLean.AtomGuard
 
 doc/TASK-S4.md, decision T5. The run theorems of step U1 (`run_witnessed`, `run_stream`) take a
 branching bound `BBranching S t A` common to every fuel: every branch has at most `A` children.
-Typing does not give it (a branch site's `CtorOK` allows any arity-0 constructor there, REPORT-U1),
+Typing does not give it (a branch site's `CtorOK` allows any arity-0 constructor there, REPORT-U1-run),
 so it is a syntactic invariant of the term, proved here once and generated per program by the walk
 that proves goodness (`Cleap.Meta.Alts`).
 

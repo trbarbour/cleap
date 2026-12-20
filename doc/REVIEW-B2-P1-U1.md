@@ -10,7 +10,7 @@ I reviewed the merged work in #117 and #119–123, including the design round in
 | --- | --- | --- |
 | [B2](reports/REPORT-B2.md), #121–122 | Registration distinguishes absent metadata from binding. The reader handles supported ordinary calls with sharing. | An accepted reading still needs a correspondence proof. A fuel-dependent argument poses a new composition problem. |
 | [P1](reports/REPORT-P1.md), #117 and #119 completing P1.3–4 | Pair scrutinees can be typed. The T6 proof observes two numbers under one valuation and rejects a mutant with identical projections. | There is no general semantics for generated product results. A free pair can be typed without having a conservation proof. |
-| [U1](reports/REPORT-U1.md), #123 | Under stated hypotheses, one threshold works as program fuel grows. A returned model agrees with a valuation instantiating the candidate. | The generated example still assumes a branching bound. A successful source observation must be connected to a finite, admissible search path. |
+| [U1](reports/REPORT-U1-run.md), #123 | Under stated hypotheses, one threshold works as program fuel grows. A returned model agrees with a valuation instantiating the candidate. | The generated example still assumes a branching bound. A successful source observation must be connected to a finite, admissible search path. |
 
 ## 1. U1 and the meaning of discovery
 
