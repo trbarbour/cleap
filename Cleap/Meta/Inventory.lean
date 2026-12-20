@@ -315,6 +315,7 @@ def metaprograms : List Name := [
   `Cleap.Meta.Lift,
   `Cleap.Meta.MonoTac,
   `Cleap.Meta.Names,
+  `Cleap.Meta.PairEnvEmit,
   `Cleap.Meta.PairGen,
   `Cleap.Meta.PairTarget,
   `Cleap.Meta.Plan,
