@@ -11,6 +11,7 @@ import Audit.TestSubjects
 import Audit.Types
 import Cleap.Bridge.AbsCases
 import Cleap.Bridge.AbsCasesTests
+import Cleap.Bridge.AbsLibTests
 import Cleap.Bridge.AbsTests
 import Cleap.Bridge.AllocRec
 import Cleap.Bridge.AtomPaired
