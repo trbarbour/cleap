@@ -2421,3 +2421,26 @@ Complete (P15.1 to P15.4); `doc/reports/REPORT-P15.md`. Fable's ruling on the ca
 | P15.4 (X5, H2): a continuation needed at an extended frame; the local lemma, enough by hand | L19 | `rec1_G_keys_ext`, `rec1_L_keys` (`P15Tests`); REPORT-P15 F4 |
 | X6: K4 open; which class would falsify it | Q24 | REPORT-P15 F5 |
 | Acceptance 2: owner scan, contract check | D29, D42 | `Cleap/Std/Contract.lean` (Bool's "generator facts" row); `lake exe coverage` |
+
+## 129. Design round after steps A1, E9, G5, R1, V16, P15 and G6, with U1 in review (20 December)
+
+Follows `doc/REVIEW-R1-A1-G5-G6-V16-P15-E9-U1.md`. Design text only; eight briefs. Section 126 stays reserved for U1 (pull request 231). Sections 130 to 137 are reserved for E10, R2, U2, M1, G7, A2, P16 and V17, in that order.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| The next milestone: one bounded private query through the public commands | D41, D43, Q26, L17 | Lean: `G x v ↔ x ≤ v ∧ v ≤ 3`, and its values at 2, 3, 4; `doc/TASK-M1.md` |
+| A minimal importing client per milestone | D41, L15 | Review, last paragraph; `doc/TASK-M1.md` N1 |
+| A checker that knows its table; names as a list, one tree per name; a table selects roots | D43 | Lean 4.25.0: `absCert?` on a pair of two failures returns the left certificate, and the right one is valid (no axioms); `doc/TASK-R2.md` B1 to B6 |
+| Conclusion and knowledge as two fields; a proof's scope shown | D43 | `Status`, `NamedChecker.exact` read; `doc/TASK-R2.md` B7 to B9 |
+| "Unattainable" only with the converse decoding law | D43, D41 | `Outcome.unattainable` read; `doc/TASK-R2.md` B10, B11 |
+| One graph record shared by the positive and negative generators | D43, D29 | `doc/TASK-R2.md` B12 |
+| A case-split certificate under a private binding; a joint contradiction for two unknowns; refusal apart from falsity | D43 | `AbsRuleA.letFree` read; `doc/TASK-A2.md` |
+| Three conditions of a private extension kept apart; mixed routes generated against hand targets | D41, D34 | REPORT-G5; `doc/TASK-G7.md` H1, H4 |
+| Disjoint footprints as independent assignability; a footprint as a sufficient set of reads | D41, D43 | REPORT-G6; review, G6 items 1 and 2 |
+| An owner's listed bridge part may hold instances of a bridge class | D42 | REPORT-G6 proposal 3; `doc/TASK-E10.md` A6, A7 |
+| An optional generated theorem is found by its record | D29, Q26 | `emitReadIf` read on `45a10cf`; `doc/TASK-E10.md` A1, A2 |
+| A traversal that runs out of fuel fails | D29 | `reachedConsts` read; `doc/TASK-E10.md` A3 |
+| The readable graph by evaluation over approximations; how it extends | Q26, L17 | REPORT-U1 F1; `doc/TASK-U2.md` |
+| Equal outputs, inclusion of sites and construction history as three claims; comparison up to a consistent renaming | Q25 | Lean, by `decide`: `sameUses` accepts two summaries with different identity sharing; `doc/TASK-V17.md` |
+| Continuation hypotheses over compatible future frames; the re-post law's scope | Q24, L19 | REPORT-P15; `doc/TASK-P16.md` |
+| An inventory pin records its revision and import set | Q24, D29 | `P15Inventory.lean` (212) against REPORT-P15 (206); `doc/TASK-E10.md` A5 |
