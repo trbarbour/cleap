@@ -127,14 +127,27 @@ def checkerTerm (sup? : Option (Term × Term × Option Term)) : TermElabM (Term 
 record (B12) and does not rebuild the joint readers. -/
 def runTable (q : Name) (rules : Array Name) (sup? : Option (Term × Term × Option Term)) :
     TermElabM MessageData := do
-  unless ← Cleap.Bridge.GraphGenPair.isPairRoute q do
-    refuseG tableCmd m!"`{q}` has no public pair graph: run `#logic_graph {q} public p` first (the \
-      negative request reads one public pair, the route of step G4)"
+  let route ← Cleap.Bridge.GraphGenPair.routeOf? q
+  if route matches some .numbers then
+    unless (← Cleap.Bridge.GraphGenPair.recordOf? q).isSome do
+      refuseG tableCmd m!"`{q}`'s number graph has no record: the negative request reads one public \
+        number, the query's first leading unknown and its only public binder (step M1), or one public \
+        pair (step G4)"
+  else if route matches some (.joint _) then
+    refuseG tableCmd m!"`{q}`'s graph is on the joint route (step G7), which writes no record: the \
+      negative request reads one public number, the query's first leading unknown and its only public \
+      binder (step M1), or one public pair (step G4)"
+  else unless route matches some .pair do
+    refuseG tableCmd m!"`{q}` has no graph: run `#logic_graph {q} public …` first (the negative \
+      request reads one public pair, the route of step G4, or one public number, step M1)"
   let some rc ← Cleap.Bridge.GraphGenPair.recordOf? q
     | refuseG tableCmd m!"`{q}` has no graph record (`#logic_graph {q} public p` writes it, with the \
         declarations it names; a rolled-back request leaves none): run `#logic_graph` again"
-  for n in [rc.ctx, rc.pub, rc.env, rc.body, rc.envReads, rc.pubTyped, rc.real, rc.realTyped,
-      rc.realNodup, rc.envReal] do
+  let named := match rc.kind with
+    | .pair => [rc.ctx, rc.pub, rc.env, rc.body, rc.envReads, rc.pubTyped, rc.real, rc.realTyped,
+        rc.realNodup, rc.envReal]
+    | .number => [rc.ctx, rc.pub, rc.body, rc.opened, rc.pubTyped]
+  for n in named do
     unless (← getEnv).contains n do
       refuseG tableCmd m!"the graph record of `{q}` names `{n}`, which does not exist"
   let mut seen : List String := []
@@ -156,20 +169,40 @@ def runTable (q : Name) (rules : Array Name) (sup? : Option (Term × Term × Opt
   let ri (n : Name) : Ident := mkCIdent n
   addGenDefT tableCmd (q ++ `negChecker)
     (← `(Cleap.Bridge.NegTable.TableChecker Cleap.Bridge.NegTable.libA)) chk (bundle := true)
-  addGenDefT tableCmd (q ++ `negQuery)
-    (← `(Cleap.Bridge.NegTable.NegQuery (.pair .nat .nat) (.pair .nat .nat)))
-    (← `({ S := $(ri rc.ctx), X := Cleap.Bridge.Graph.iface $(ri rc.pub), env := $(ri rc.env),
-           envReads := $(ri rc.envReads), body := $(ri rc.body), real := $(ri rc.real),
-           real_typed := $(ri rc.realTyped), real_nodup := $(ri rc.realNodup),
-           env_real := $(ri rc.envReal), b := Cleap.Bridge.Graph.pairB $(ri rc.pub),
-           env_dec := fun _ => rfl, typed := $(ri rc.pubTyped),
-           exhaustive := some ⟨Cleap.Bridge.Graph.pairB_exhaustive $(ri rc.pub)⟩ }))
-    (bundle := true)
+  match rc.kind with
+  | .pair =>
+    addGenDefT tableCmd (q ++ `negQuery)
+      (← `(Cleap.Bridge.NegTable.NegQuery (.pair .nat .nat) (.pair .nat .nat)))
+      (← `({ S := $(ri rc.ctx), X := Cleap.Bridge.Graph.iface $(ri rc.pub), env := $(ri rc.env),
+             envReads := $(ri rc.envReads), body := $(ri rc.body), real := $(ri rc.real),
+             real_typed := $(ri rc.realTyped), real_nodup := $(ri rc.realNodup),
+             env_real := $(ri rc.envReal), b := Cleap.Bridge.Graph.pairB $(ri rc.pub),
+             env_dec := fun _ => rfl, typed := $(ri rc.pubTyped),
+             exhaustive := some ⟨Cleap.Bridge.Graph.pairB_exhaustive $(ri rc.pub)⟩ }))
+      (bundle := true)
+  | .number =>
+    -- M1 (Fable's ruling): one free number at the public root, read by the number hole; the
+    -- evidence by `decide` and `rfl` (no joint readers exist to rebuild).
+    let realT ← `(Cleap.Bridge.PairEnvKit.Real.free (α := Cleap.Std.N.L)
+      Cleap.Bridge.PairEnvKit.Real.nil $(ri rc.pub))
+    let bT ← `(Cleap.Bridge.Graph.holeB Cleap.Std.N.L (a := .nat) $(ri rc.pub))
+    addGenDefT tableCmd (q ++ `negQuery)
+      (← `(Cleap.Bridge.NegTable.NegQuery .nat .nat))
+      (← `({ S := $(ri rc.ctx), X := Cleap.Bridge.Graph.iface $(ri rc.pub),
+             env := fun _ σ => Cleap.Source.Env.cons (($bT).dec σ) Cleap.Source.Env.nil,
+             envReads := Cleap.Bridge.Graph.envReads_real $realT (by decide),
+             body := $(ri rc.body), real := $realT,
+             real_typed := by decide, real_nodup := by decide, env_real := fun _ => rfl,
+             b := $bT, env_dec := fun _ => rfl, typed := $(ri rc.pubTyped),
+             exhaustive := some ⟨Cleap.Bridge.Graph.holeB_exhaustive Cleap.Std.N.L $(ri rc.pub)⟩ }))
+      (bundle := true)
   addGenDefT tableCmd (q ++ `negTable)
     (← `(Cleap.Bridge.NegTable.Table Cleap.Bridge.NegTable.libA.Root))
     (← `(⟨[$ctors,*], by decide⟩)) (bundle := true)
   addGenDefT tableCmd (q ++ `negSpec)
-    (← `(KicsLean.Complement.Spec (Cleap.Source.Val (.pair .nat .nat))))
+    (← match rc.kind with
+      | .pair => `(KicsLean.Complement.Spec (Cleap.Source.Val (.pair .nat .nat)))
+      | .number => `(KicsLean.Complement.Spec (Cleap.Source.Val .nat)))
     (← `($(id `negQuery).spec Cleap.Bridge.NegTable.libA $(id `negTable))) (bundle := true)
   addGenDefT tableCmd (q ++ `negRules) (← `(Cleap.Bridge.NegReply.RuleSet $(id `negSpec)))
     (← `($(id `negQuery).rules Cleap.Bridge.NegTable.libA $(id `negTable))) (bundle := true)
@@ -187,12 +220,16 @@ def runTable (q : Name) (rules : Array Name) (sup? : Option (Term × Term × Opt
       Cleap.Bridge.NegTable.Answer $(id `negChecker) $(id `negQuery) $(id `negTable) req _ rep))
     (← `(fun req rep => Cleap.Bridge.NegTable.reply $(id `negChecker) $(id `negQuery) $(id `negTable)
       req rep)) (bundle := true)
+  let recLine : MessageData := match rc.kind with
+    | .pair => m!"read from the graph's record: {rc.env}, {rc.real} (the joint readers are not rebuilt)"
+    | .number => m!"read from the graph's record: one public number at {rc.pub}, of type {rc.pubTyped} \
+        (the realisation, one free number at that root, is derived here: no joint readers exist)"
   return m!"{tableCmd} {q}: rules {seen} (declared roots; the specification's negative evidence is \
     \"an admissible certificate whose root is in the table holds at the input\")\n\
     a table selects roots: subproofs come from the library's rules ({libNames.map (·.1)}), \
     enabled or not\n\
     checker: {chkDesc}\n\
-    read from the graph's record: {rc.env}, {rc.real} (the joint readers are not rebuilt)\n\
+    {recLine}\n\
     claims: {q ++ `negSound} (negSound), {q ++ `negCoversRules} (coversRules), registered against \
     {q ++ `negSpec}, about the run {q ++ `negRun}; refComplete is not registered (not proved for \
     this table)\n\
