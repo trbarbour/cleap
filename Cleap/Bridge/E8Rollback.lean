@@ -49,6 +49,8 @@ def multiDeclarationGenerators : List (String × Name × String) := [
   ("command", `Cleap.Bridge.GraphGenPair.elabLogicGraphSound, "the closed halves and the soundness"),
   ("command", `Cleap.Bridge.GraphGenPair.elabLogicGraphCovers, "the closed halves and the coverage"),
   ("command", `Cleap.Meta.PairEnvEmit.elabLogicPairSource, "`q.source`, `q.sourceA`"),
+  ("command", `Cleap.Meta.PairGen.elabLogicSummary,
+    "`u.summary`, `u.origins`, `u.lam<i>.summary`, `u.lam<i>.origins` per unit"),
   -- Step R1 (doc/TASK-R1.md P11): the declared rule table of a query.
   ("command", `Cleap.Bridge.NegTableGen.elabLogicNegTable,
     "`q.negChecker` … `q.reply`, the table's specification, rules, run, two registered claims")]
