@@ -583,6 +583,14 @@ def readItemsF : Nat → List SVal → Option Nat → Expr →
 /-- Whether a source type is `Ty.nat`. -/
 def isNatTy (t : Expr) : MetaM Bool := return (← whnf t).isConstOf ``Cleap.Source.Ty.nat
 
+/-- Whether a source type (in weak head normal form) is a pair of numbers. The arity is tested
+before the components are taken: a `(← …)` inside `c && (← …)` is lifted out of the `&&` and runs
+even when `c` is false, so the components must not be read there (G9 regression: `appFn!` on
+`Ty.nat` panicked). -/
+def isPairNatTy (ty : Expr) : MetaM Bool := do
+  unless ty.isAppOfArity ``Cleap.Source.Ty.pair 2 do return false
+  return (← isNatTy ty.appFn!.appArg!) && (← isNatTy ty.appArg!)
+
 /-- **Read a body** (U2, U3.3): an optional private unknown, then items. A number unknown stands for
 the term `y` in the statement; a pair of numbers for the pair of terms `yPair` (U3.3: one symbolic
 pair, so every projection of it reads the same two terms). -/
@@ -594,8 +602,7 @@ def readBody (env : List SVal) (y : Term) (body : Expr) (yPair : Term × Term :=
       | some (``Cleap.Source.Tm.free, _) =>
         let ty ← whnf a[1]!
         if ← isNatTy ty then pure (true, false, a[4]!, SVal.num y :: env, some 0)
-        else if ty.isAppOfArity ``Cleap.Source.Ty.pair 2 && (← isNatTy ty.appFn!.appArg!) &&
-            (← isNatTy ty.appArg!) then
+        else if ← isPairNatTy ty then
           pure (true, true, a[4]!, SVal.pair (.num yPair.1) (.num yPair.2) :: env, some 0)
         else return .error "a private unknown that is neither a number nor a pair of numbers \
           (out of scope)"
@@ -781,8 +788,7 @@ def leadingPrivsF : Nat → Expr → TermElabM (Except String (List (Option Bool
       | some (``Cleap.Source.Tm.free, _) =>
         let ty ← whnf a[1]!
         let k ← if ← isNatTy ty then pure (some false)
-          else if ty.isAppOfArity ``Cleap.Source.Ty.pair 2 && (← isNatTy ty.appFn!.appArg!) &&
-              (← isNatTy ty.appArg!) then pure (some true)
+          else if ← isPairNatTy ty then pure (some true)
           else pure none
         match ← leadingPrivsF n a[4]! with
         | .ok (ks, r) => return .ok (k :: ks, r)
