@@ -249,7 +249,7 @@ def bridgeModules : List Entry := [
     (`Cleap.Bridge.FaithfulProd, ""),
     (`Cleap.Bridge.Graph, ""),
     (`Cleap.Bridge.GraphGen, "the generator commands `#logic_graph`, `#logic_graph_sound`, `#logic_graph_covers` (steps G1.3, G2); imports the bridge"),
-    (`Cleap.Bridge.GraphRead, "the readable graph: deterministic bodies evaluated to a partial denotation, atoms read as arithmetic (step U1.4)"),
+    (`Cleap.Bridge.GraphRead, "the readable graph: deterministic bodies evaluated to an approximant, atoms read as arithmetic (step U1.4)"),
     (`Cleap.Bridge.NEG4Absence, ""),
     (`Cleap.Bridge.NoAtomRules, ""),
     (`Cleap.Bridge.PVal, ""),

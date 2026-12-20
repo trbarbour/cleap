@@ -52,6 +52,7 @@ namespace Cleap.Bridge.GraphGen
 
 open Lean Meta Elab
 open Cleap.Meta.PairGen
+open Cleap.Meta.Messages (Report)
 
 /-- The three commands, recorded as the origins of what they emit. -/
 def graphCmd : Name := .mkSimple "#logic_graph"
@@ -129,13 +130,6 @@ def leadingUnknowns (q : Name) : MetaM (Array Name) := do
   return out
 
 /-! ### The short report (step U1.3, V3 of doc/TASK-U1.md) -/
-
-/-- What a request reports: the long report (every lemma and declaration, as before step U1) and the
-short one (the public binders with their types and order, the observation, the claims with the
-schedule assumptions each took); `set_option cleap.messages.long true` selects the long one. -/
-structure Report where
-  long : MessageData
-  short : MessageData
 
 /-- The leading unknowns of `q`'s skeleton with their types, as the user declared them. -/
 def leadingTyped (q : Name) : MetaM (Array (Name × Expr)) := do
@@ -320,12 +314,12 @@ inductive SVal where
   | pair (a b : SVal)
 
 /-- The readable value of a symbolic one: `Val.ofNat n`, `Val.pair a b`. -/
-partial def SVal.val : SVal → TermElabM Term
+def SVal.val : SVal → TermElabM Term
   | .num t => `(Cleap.Source.Val.ofNat $t)
   | .pair a b => do `(Cleap.Source.Val.pair $(← a.val) $(← b.val))
 
-/-- The partial denotation of a symbolic value (the environment of `readGuards`). -/
-partial def SVal.pd : SVal → TermElabM Term
+/-- The approximant of a symbolic value (the environment of `readGuards`). -/
+def SVal.pd : SVal → TermElabM Term
   | .num t => `(Cleap.Bridge.GraphRead.PD.num $t)
   | .pair a b => do `(Cleap.Bridge.GraphRead.PD.pair $(← a.pd) $(← b.pd))
 
@@ -356,58 +350,73 @@ def viewTm? (e : Expr) : MetaM (Option (Name × Array Expr)) := do
 
 /-- A guard read as an atom over the inputs: the field `let`s the reader puts around an atom with
 pair operands, then the atom; each operand a number of the environment `env` (innermost first). -/
-partial def readAtom (env : List SVal) (c : Expr) : MetaM (Except String AtomRead) := do
-  let some (k, a) ← viewTm? c | return .error "a guard that is not a source constructor"
-  if k == ``Cleap.Source.Tm.let_ then
-    let some (pk, pa) ← viewTm? a[3]! | return .error "a guard that binds something other than a field"
-    unless pk == ``Cleap.Source.Tm.fst || pk == ``Cleap.Source.Tm.snd do
-      return .error "a guard that binds something other than a field of an input"
-    let some (vk, va) ← viewTm? pa[3]! | return .error "a field of something other than an input"
-    unless vk == ``Cleap.Source.Tm.var do return .error "a field of something other than an input"
-    let i ← Cleap.Bridge.Printer.varIndex va[2]!
-    let some (.pair x y) := env[i]? | return .error "a field of an input that is not a pair"
-    return ← readAtom ((if pk == ``Cleap.Source.Tm.fst then x else y) :: env) a[4]!
-  unless k == ``Cleap.Source.Tm.atom do
-    return .error s!"a guard that is not an atom (`{k.getString!}`)"
-  let le := (← whnf a[1]!).isConstOf ``Cleap.Source.Rel.le
-  let mut ts := []
-  for t in ← Cleap.Bridge.Printer.listElems a[2]! do
-    let t ← whnf t
-    unless t.isAppOfArity ``Prod.mk 4 do return .error "an atom whose terms are not literal"
-    let c := t.getArg! 2
-    let cv ← Cleap.Bridge.Printer.intOf c
-    let some (.num n) := env[← Cleap.Bridge.Printer.varIndex (t.getArg! 3)]?
-      | return .error "an atom over something other than a number of the input"
-    ts := ts ++ [(c, cv, n)]
-  return .ok { le, ts, k := a[3]!, kv := ← Cleap.Bridge.Printer.intOf a[3]! }
+def readAtomF : Nat → List SVal → Expr → MetaM (Except String AtomRead)
+  | 0, _, _ => return .error "a guard too deep to read"
+  | n + 1, env, c => do
+    let some (k, a) ← viewTm? c | return .error "a guard that is not a source constructor"
+    if k == ``Cleap.Source.Tm.let_ then
+      let some (pk, pa) ← viewTm? a[3]! | return .error "a guard that binds something other than a field"
+      unless pk == ``Cleap.Source.Tm.fst || pk == ``Cleap.Source.Tm.snd do
+        return .error "a guard that binds something other than a field of an input"
+      let some (vk, va) ← viewTm? pa[3]! | return .error "a field of something other than an input"
+      unless vk == ``Cleap.Source.Tm.var do return .error "a field of something other than an input"
+      let i ← Cleap.Bridge.Printer.varIndex va[2]!
+      let some (.pair x y) := env[i]? | return .error "a field of an input that is not a pair"
+      return ← readAtomF n ((if pk == ``Cleap.Source.Tm.fst then x else y) :: env) a[4]!
+    unless k == ``Cleap.Source.Tm.atom do
+      return .error s!"a guard that is not an atom (`{k.getString!}`)"
+    let le := (← whnf a[1]!).isConstOf ``Cleap.Source.Rel.le
+    let mut ts := []
+    for t in ← Cleap.Bridge.Printer.listElems a[2]! do
+      let t ← whnf t
+      unless t.isAppOfArity ``Prod.mk 4 do return .error "an atom whose terms are not literal"
+      let c := t.getArg! 2
+      let cv ← Cleap.Bridge.Printer.intOf c
+      let some (.num n) := env[← Cleap.Bridge.Printer.varIndex (t.getArg! 3)]?
+        | return .error "an atom over something other than a number of the input"
+      ts := ts ++ [(c, cv, n)]
+    return .ok { le, ts, k := a[3]!, kv := ← Cleap.Bridge.Printer.intOf a[3]! }
+
+/-- `readAtomF` with enough fuel for any body the reader builds. -/
+def readAtom (env : List SVal) (c : Expr) : MetaM (Except String AtomRead) := readAtomF 100000 env c
 
 /-- The result read as a symbolic value of the inputs: variables, pairs and projections. -/
-partial def readResult (env : List SVal) (r : Expr) : MetaM (Except String SVal) := do
-  let some (k, a) ← viewTm? r | return .error "a result that is not a source constructor"
-  match k with
-  | ``Cleap.Source.Tm.var =>
-    match env[← Cleap.Bridge.Printer.varIndex a[2]!]? with
-    | some v => return .ok v
-    | none => return .error "a result variable outside the inputs"
-  | ``Cleap.Source.Tm.pair =>
-    match ← readResult env a[3]!, ← readResult env a[4]! with
-    | .ok x, .ok y => return .ok (.pair x y)
-    | .error e, _ | _, .error e => return .error e
-  | ``Cleap.Source.Tm.fst | ``Cleap.Source.Tm.snd =>
-    match ← readResult env a[3]! with
-    | .ok (.pair x y) => return .ok (if k == ``Cleap.Source.Tm.fst then x else y)
-    | .ok _ => return .error "a projection of a number"
-    | .error e => return .error e
-  | ``Cleap.Source.Tm.let_ => return .error "a local binding or a private unknown before the result"
-  | _ => return .error s!"a result that is not built from the inputs (`{k.getString!}`)"
+def readResultF : Nat → List SVal → Expr → MetaM (Except String SVal)
+  | 0, _, _ => return .error "a result too deep to read"
+  | n + 1, env, r => do
+    let some (k, a) ← viewTm? r | return .error "a result that is not a source constructor"
+    match k with
+    | ``Cleap.Source.Tm.var =>
+      match env[← Cleap.Bridge.Printer.varIndex a[2]!]? with
+      | some v => return .ok v
+      | none => return .error "a result variable outside the inputs"
+    | ``Cleap.Source.Tm.pair =>
+      match ← readResultF n env a[3]!, ← readResultF n env a[4]! with
+      | .ok x, .ok y => return .ok (.pair x y)
+      | .error e, _ | _, .error e => return .error e
+    | ``Cleap.Source.Tm.fst | ``Cleap.Source.Tm.snd =>
+      match ← readResultF n env a[3]! with
+      | .ok (.pair x y) => return .ok (if k == ``Cleap.Source.Tm.fst then x else y)
+      | .ok _ => return .error "a projection of a number"
+      | .error e => return .error e
+    | ``Cleap.Source.Tm.let_ => return .error "a local binding or a private unknown before the result"
+    | _ => return .error s!"a result that is not built from the inputs (`{k.getString!}`)"
+
+/-- `readResultF` with enough fuel for any body the reader builds. -/
+def readResult (env : List SVal) (r : Expr) : MetaM (Except String SVal) := readResultF 100000 env r
 
 /-- The guards of a body, outermost first, and its result. -/
-partial def peelGuards (e : Expr) : MetaM (List Expr × Expr) := do
-  match ← viewTm? e with
-  | some (``Cleap.Source.Tm.guard, a) =>
-    let (cs, r) ← peelGuards a[3]!
-    return (a[2]! :: cs, r)
-  | _ => return ([], e)
+def peelGuardsF : Nat → Expr → MetaM (List Expr × Expr)
+  | 0, e => return ([], e)
+  | n + 1, e => do
+    match ← viewTm? e with
+    | some (``Cleap.Source.Tm.guard, a) =>
+      let (cs, r) ← peelGuardsF n a[3]!
+      return (a[2]! :: cs, r)
+    | _ => return ([], e)
+
+/-- `peelGuardsF` with enough fuel for any body the reader builds. -/
+def peelGuards (e : Expr) : MetaM (List Expr × Expr) := peelGuardsF 100000 e
 
 /-- A name for the value binder of `q.graph_iff` that no input binder uses. -/
 def valueName (binders : Array Ident) : Name := Id.run do

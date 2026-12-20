@@ -84,37 +84,52 @@ def baseOf (n : Name) (ty : Expr) : MetaM String := do
   else return n'.toString
 
 /-- An integer literal as the reader leaves it (`Int.ofNat k`, `Int.negSucc k`, or a numeral). -/
-partial def intOf (e : Expr) : MetaM Int := do
-  let e ← instantiateMVars e
-  if let some n ← evalNat e |>.run then return n
-  if e.isAppOfArity ``Int.ofNat 1 then
-    if let some n ← evalNat e.appArg! |>.run then return n
-  if e.isAppOfArity ``Int.negSucc 1 then
-    if let some n ← evalNat e.appArg! |>.run then return -((n : Int) + 1)
-  if e.isAppOfArity ``Neg.neg 3 then return -(← intOf e.appArg!)
-  if e.isAppOfArity ``OfNat.ofNat 3 then
-    if let some n ← evalNat e.appArg!.appFn!.appArg! |>.run then return n
-  let e' ← whnf e
-  if e' != e then return ← intOf e'
-  throwError "#logic_print: not an integer literal{indentExpr e}"
+def intOfF : Nat → Expr → MetaM Int
+  | 0, e => throwError "#logic_print: an integer literal too deep to read{indentExpr e}"
+  | n + 1, e => do
+    let e ← instantiateMVars e
+    if let some n ← evalNat e |>.run then return n
+    if e.isAppOfArity ``Int.ofNat 1 then
+      if let some n ← evalNat e.appArg! |>.run then return n
+    if e.isAppOfArity ``Int.negSucc 1 then
+      if let some n ← evalNat e.appArg! |>.run then return -((n : Int) + 1)
+    if e.isAppOfArity ``Neg.neg 3 then return -(← intOfF n e.appArg!)
+    if e.isAppOfArity ``OfNat.ofNat 3 then
+      if let some n ← evalNat e.appArg!.appFn!.appArg! |>.run then return n
+    let e' ← whnf e
+    if e' != e then return ← intOfF n e'
+    throwError "#logic_print: not an integer literal{indentExpr e}"
+
+/-- `intOfF` with enough fuel for any term the reader builds. -/
+def intOf (e : Expr) : MetaM Int := intOfF 64 e
 
 /-- The de Bruijn index of a `Var` term. -/
-partial def varIndex (v : Expr) : MetaM Nat := do
-  let v ← instantiateMVars v
-  match v.getAppFn.constName? with
-  | some ``Cleap.Source.Var.here => return 0
-  | some ``Cleap.Source.Var.there => return (← varIndex v.appArg!) + 1
-  | _ =>
-    let v' ← whnf v
-    if v' != v then varIndex v' else throwError "#logic_print: not a variable{indentExpr v}"
+def varIndexF : Nat → Expr → MetaM Nat
+  | 0, v => throwError "#logic_print: a variable too deep to read{indentExpr v}"
+  | n + 1, v => do
+    let v ← instantiateMVars v
+    match v.getAppFn.constName? with
+    | some ``Cleap.Source.Var.here => return 0
+    | some ``Cleap.Source.Var.there => return (← varIndexF n v.appArg!) + 1
+    | _ =>
+      let v' ← whnf v
+      if v' != v then varIndexF n v' else throwError "#logic_print: not a variable{indentExpr v}"
+
+/-- `varIndexF` with enough fuel for any term the reader builds. -/
+def varIndex (v : Expr) : MetaM Nat := varIndexF 100000 v
 
 /-- The elements of a list literal. -/
-partial def listElems (l : Expr) : MetaM (List Expr) := do
-  let l ← instantiateMVars l
-  if l.isAppOfArity ``List.nil 1 then return []
-  if l.isAppOfArity ``List.cons 3 then return l.appFn!.appArg! :: (← listElems l.appArg!)
-  let l' ← whnf l
-  if l' != l then listElems l' else throwError "#logic_print: not a list literal{indentExpr l}"
+def listElemsF : Nat → Expr → MetaM (List Expr)
+  | 0, l => throwError "#logic_print: a list too long to read{indentExpr l}"
+  | n + 1, l => do
+    let l ← instantiateMVars l
+    if l.isAppOfArity ``List.nil 1 then return []
+    if l.isAppOfArity ``List.cons 3 then return l.appFn!.appArg! :: (← listElemsF n l.appArg!)
+    let l' ← whnf l
+    if l' != l then listElemsF n l' else throwError "#logic_print: not a list literal{indentExpr l}"
+
+/-- `listElemsF` with enough fuel for any term the reader builds. -/
+def listElems (l : Expr) : MetaM (List Expr) := listElemsF 100000 l
 
 /-- How a variable is printed: its binder's name, or the pair `(a, b)` of a pair `match`. -/
 def varText (sc : Names) (i : Nat) : String :=
@@ -180,105 +195,118 @@ abbrev Out := String × Bool
 /-- **The printer.** `t` is a source term (an `Expr` of type `Tm Γ a`), `sc` the printed names of
 `Γ`, and `sk` the skeleton subterm the reader read `t` from, when the two walks agree, under a local
 context in which the skeleton's binders are free variables. -/
-partial def pr (sc : Names) (sk : Option Expr) (t : Expr) : MetaM Out := do
-  let t ← instantiateMVars t
-  let sk ← sk.mapM normSkel
-  let some c := t.getAppFn.constName? | do
-    let t' ← whnf t
-    if t' != t then return ← pr sc sk t' else throwError "#logic_print: not a source term{indentExpr t}"
-  let a := t.getAppArgs
-  let skArg (head : Name) (n i : Nat) : Option Expr := sk.bind fun s =>
-    if s.isAppOfArity head n then some (s.getArg! i) else none
-  match c with
-  | ``Cleap.Source.Tm.var => return (varText sc (← varIndex a[2]!), true)
-  | ``Cleap.Source.Tm.let_ => prLet sc sk a[1]! a[3]! a[4]!
-  | ``Cleap.Source.Tm.choice =>
-    let r := skArg ``Logic.choice 4 3 |>.bind fun b => if b.isLambda then some b.bindingBody! else none
-    let (x, ax) ← pr sc (skArg ``Logic.choice 4 2) a[2]!
-    let (y, ay) ← pr sc r a[3]!
-    return (s!"{paren ax x} <|> {paren ay y}", false)
-  | ``Cleap.Source.Tm.failed => return ("failed", true)
-  | ``Cleap.Source.Tm.zero | ``Cleap.Source.Tm.one =>
-    let dflt := if c == ``Cleap.Source.Tm.zero then "zero" else "one"
-    match sk with
-    | some (.const k _) => return (k.eraseMacroScopes.getString!, true)
-    | _ => return (dflt, true)
-  | ``Cleap.Source.Tm.pair =>
-    let (x, _) ← pr sc (skArg ``Prod.mk 4 2) a[3]!
-    let (y, _) ← pr sc (skArg ``Prod.mk 4 3) a[4]!
-    return (s!"({x}, {y})", true)
-  | ``Cleap.Source.Tm.fst | ``Cleap.Source.Tm.snd =>
-    let first := c == ``Cleap.Source.Tm.fst
-    -- A field of the binder of a pair `match`: its pattern name.
-    let e := a[3]!
-    if e.isAppOf ``Cleap.Source.Tm.var then
-      let i ← varIndex e.appArg!
-      if let some { fields := some (x, y), .. } := sc[i]? then
-        return (if first then x else y, true)
-    let (x, ax) ← pr sc (skArg (if first then ``Prod.fst else ``Prod.snd) 3 2) e
-    return (s!"{paren ax x}.{if first then 1 else 2}", true)
-  | ``Cleap.Source.Tm.caseBit =>
-    let (s, _) ← pr sc none a[2]!
-    let (tz, to) ← bitAlts sk
-    let (x, _) ← pr sc tz a[3]!
-    let (y, _) ← pr sc to a[4]!
-    return (s!"match {s} with | zero => {x} | one => {y}", false)
-  | ``Cleap.Source.Tm.nzero => return ("0", true)
-  | ``Cleap.Source.Tm.succ =>
-    -- A chain of successors: a numeral on zero, else `e + k`.
-    let mut e := t
-    let mut k := 0
-    while e.isAppOfArity ``Cleap.Source.Tm.succ 2 do
-      e := e.appArg!
-      k := k + 1
-    if e.isAppOf ``Cleap.Source.Tm.nzero then return (toString k, true)
-    let (x, ax) ← pr sc none e
-    return (s!"{paren ax x} + {k}", false)
-  | ``Cleap.Source.Tm.caseNat => prCaseNat sc sk a[2]! a[3]! a[4]!
-  | ``Cleap.Source.Tm.free => return ("free", true)
-  | ``Cleap.Source.Tm.eq =>
-    let (x, ax) ← pr sc (skArg ``Logic.unify 3 1) a[2]!
-    let (y, ay) ← pr sc (skArg ``Logic.unify 3 2) a[3]!
-    return (s!"{paren ax x} =:= {paren ay y}", false)
-  | ``Cleap.Source.Tm.guard =>
-    let (x, ax) ← pr sc (skArg ``Logic.ensure 3 1) a[2]!
-    let (y, ay) ← pr sc (skArg ``Logic.ensure 3 2) a[3]!
-    return (s!"{paren ax x} &> {paren ay y}", false)
-  | ``Cleap.Source.Tm.atom => return (← atomText sc a[1]! a[2]! a[3]!, true)
-  | ``Cleap.Source.Tm.recNat =>
-    let (s, _) ← pr sc none a[2]!
-    let (z, _) ← pr sc none a[3]!
-    let n := fresh "n" sc
-    let sc' := { name := n } :: sc
-    let r := fresh "r" sc'
-    let (f, _) ← pr ({ name := r } :: sc') none a[4]!
-    return (s!"recNat {s} ({z}) (fun {n} {r} => {f})", false)
-  | ``Cleap.Source.Tm.checked =>
-    let x := varText sc (← varIndex a[2]!)
-    let y := varText sc (← varIndex a[3]!)
-    return (s!"checked ({x} - {y})", true)
-  | _ =>
-    let t' ← whnf t
-    if t' != t then pr sc sk t' else throwError "#logic_print: not a source term{indentExpr t}"
+def pr : Nat → Names → Option Expr → Expr → MetaM Out
+  | 0, _, _, t => throwError "#logic_print: a term too deep to print{indentExpr t}"
+  | n + 1, sc, sk, t => do
+    let t ← instantiateMVars t
+    let sk ← sk.mapM normSkel
+    let some c := t.getAppFn.constName? | do
+      let t' ← whnf t
+      if t' != t then return ← pr n sc sk t' else throwError "#logic_print: not a source term{indentExpr t}"
+    let a := t.getAppArgs
+    let skArg (head : Name) (n i : Nat) : Option Expr := sk.bind fun s =>
+      if s.isAppOfArity head n then some (s.getArg! i) else none
+    match c with
+    | ``Cleap.Source.Tm.var => return (varText sc (← varIndex a[2]!), true)
+    | ``Cleap.Source.Tm.let_ => prLet (pr n) sc sk a[1]! a[3]! a[4]!
+    | ``Cleap.Source.Tm.choice =>
+      let r := skArg ``Logic.choice 4 3 |>.bind fun b => if b.isLambda then some b.bindingBody! else none
+      let (x, ax) ← pr n sc (skArg ``Logic.choice 4 2) a[2]!
+      let (y, ay) ← pr n sc r a[3]!
+      return (s!"{paren ax x} <|> {paren ay y}", false)
+    | ``Cleap.Source.Tm.failed => return ("failed", true)
+    | ``Cleap.Source.Tm.zero | ``Cleap.Source.Tm.one =>
+      let dflt := if c == ``Cleap.Source.Tm.zero then "zero" else "one"
+      match sk with
+      | some (.const k _) => return (k.eraseMacroScopes.getString!, true)
+      | _ => return (dflt, true)
+    | ``Cleap.Source.Tm.pair =>
+      let (x, _) ← pr n sc (skArg ``Prod.mk 4 2) a[3]!
+      let (y, _) ← pr n sc (skArg ``Prod.mk 4 3) a[4]!
+      return (s!"({x}, {y})", true)
+    | ``Cleap.Source.Tm.fst | ``Cleap.Source.Tm.snd =>
+      let first := c == ``Cleap.Source.Tm.fst
+      -- A field of the binder of a pair `match`: its pattern name.
+      let e := a[3]!
+      if e.isAppOf ``Cleap.Source.Tm.var then
+        let i ← varIndex e.appArg!
+        if let some { fields := some (x, y), .. } := sc[i]? then
+          return (if first then x else y, true)
+      let (x, ax) ← pr n sc (skArg (if first then ``Prod.fst else ``Prod.snd) 3 2) e
+      return (s!"{paren ax x}.{if first then 1 else 2}", true)
+    | ``Cleap.Source.Tm.caseBit =>
+      let (s, _) ← pr n sc none a[2]!
+      let (tz, to) ← bitAlts sk
+      let (x, _) ← pr n sc tz a[3]!
+      let (y, _) ← pr n sc to a[4]!
+      return (s!"match {s} with | zero => {x} | one => {y}", false)
+    | ``Cleap.Source.Tm.nzero => return ("0", true)
+    | ``Cleap.Source.Tm.succ =>
+      -- A chain of successors: a numeral on zero, else `e + k`.
+      let mut e := t
+      let mut k := 0
+      while e.isAppOfArity ``Cleap.Source.Tm.succ 2 do
+        e := e.appArg!
+        k := k + 1
+      if e.isAppOf ``Cleap.Source.Tm.nzero then return (toString k, true)
+      let (x, ax) ← pr n sc none e
+      return (s!"{paren ax x} + {k}", false)
+    | ``Cleap.Source.Tm.caseNat => prCaseNat (pr n) sc sk a[2]! a[3]! a[4]!
+    | ``Cleap.Source.Tm.free => return ("free", true)
+    | ``Cleap.Source.Tm.eq =>
+      let (x, ax) ← pr n sc (skArg ``Logic.unify 3 1) a[2]!
+      let (y, ay) ← pr n sc (skArg ``Logic.unify 3 2) a[3]!
+      return (s!"{paren ax x} =:= {paren ay y}", false)
+    | ``Cleap.Source.Tm.guard =>
+      let (x, ax) ← pr n sc (skArg ``Logic.ensure 3 1) a[2]!
+      let (y, ay) ← pr n sc (skArg ``Logic.ensure 3 2) a[3]!
+      return (s!"{paren ax x} &> {paren ay y}", false)
+    | ``Cleap.Source.Tm.atom => return (← atomText sc a[1]! a[2]! a[3]!, true)
+    | ``Cleap.Source.Tm.recNat =>
+      let (s, _) ← pr n sc none a[2]!
+      let (z, _) ← pr n sc none a[3]!
+      let m := fresh "n" sc
+      let sc' := { name := m } :: sc
+      let r := fresh "r" sc'
+      let (f, _) ← pr n ({ name := r } :: sc') none a[4]!
+      return (s!"recNat {s} ({z}) (fun {m} {r} => {f})", false)
+    | ``Cleap.Source.Tm.checked =>
+      let x := varText sc (← varIndex a[2]!)
+      let y := varText sc (← varIndex a[3]!)
+      return (s!"checked ({x} - {y})", true)
+    | _ =>
+      let t' ← whnf t
+      if t' != t then pr n sc sk t' else throwError "#logic_print: not a source term{indentExpr t}"
 where
   /-- `let_ e b`, with the binder of type `ty`. -/
-  prLet (sc : Names) (sk : Option Expr) (ty e b : Expr) : MetaM Out := do
+  prLet (rec : Names → Option Expr → Expr → MetaM Out) (sc : Names) (sk : Option Expr) (ty e b : Expr) : MetaM Out := do
     -- The reader's wrapping of an atom with field operands: `let_ (fst (var p)) … atom`.
     if let some s ← atomChain? sc e b then return (s, true)
+    -- A call of a non-recursive declaration whose body is a `let`: the callee's parameters name the
+    -- bindings (unfolded a bounded number of times).
+    let mut sk := sk
+    for _ in [0:16] do
+      let some s := sk | break
+      if s.isLet then break
+      if let some m ← matchMatcherApp? s then
+        if m.discrs.size == 1 && m.alts.size == 1 && m.altNumParams[0]! == 2 then break
+      let some s' ← callSkel? s | break
+      unless s'.isLet do break
+      sk := some s'
     match sk with
     | some (.letE n sty v body _) =>
       let x := fresh (← baseOf n ty) sc
-      let (ev, _) ← pr sc (some v) e
+      let (ev, _) ← rec sc (some v) e
       let (eb, _) ← withLocalDeclD n sty fun fv =>
-        pr ({ name := x } :: sc) (some (body.instantiate1 fv)) b
+        rec ({ name := x } :: sc) (some (body.instantiate1 fv)) b
       return (s!"let {x} := {ev}; {eb}", false)
     | some s =>
       -- A pair `match`: the reader's `let_ s body`, with `body` reading the fields.
       if let some m ← matchMatcherApp? s then
         if m.discrs.size == 1 && m.alts.size == 1 && m.altNumParams[0]! == 2 then
-          let (ev, _) ← pr sc (some m.discrs[0]!) e
+          let (ev, _) ← rec sc (some m.discrs[0]!) e
           return ← lambdaBoundedTelescope m.alts[0]! 2 fun xs body => do
-            if xs.size != 2 then fallback sc ty e b
+            if xs.size != 2 then fallback rec sc ty e b
             else
               let n₁ ← xs[0]!.fvarId!.getUserName
               let n₂ ← xs[1]!.fvarId!.getUserName
@@ -286,18 +314,15 @@ where
               let fb := fresh (← baseOf n₂ (mkConst ``Cleap.Source.Ty.nat))
                 ({ name := fa } :: sc)
               let p := fresh "p" ({ name := fa } :: { name := fb } :: sc)
-              let (eb, _) ← pr ({ name := p, fields := some (fa, fb) } :: sc) (some body) b
+              let (eb, _) ← rec ({ name := p, fields := some (fa, fb) } :: sc) (some body) b
               return (s!"match {ev} with | ({fa}, {fb}) => {eb}", false)
-      -- A call of a non-recursive declaration: the callee's parameters name the bindings.
-      if let some s' ← callSkel? s then
-        if s'.isLet then return ← prLet sc (some s') ty e b
-      fallback sc ty e b
-    | none => fallback sc ty e b
+      fallback rec sc ty e b
+    | none => fallback rec sc ty e b
   /-- A `let_` whose names come from the type alone (the walks parted). -/
-  fallback (sc : Names) (ty e b : Expr) : MetaM Out := do
+  fallback (rec : Names → Option Expr → Expr → MetaM Out) (sc : Names) (ty e b : Expr) : MetaM Out := do
     let x := fresh (← nameByType ty) sc
-    let (ev, _) ← pr sc none e
-    let (eb, _) ← pr ({ name := x } :: sc) none b
+    let (ev, _) ← rec sc none e
+    let (eb, _) ← rec ({ name := x } :: sc) none b
     return (s!"let {x} := {ev}; {eb}", false)
   /-- `let_ (fst (var p)) (let_ … (atom …))`: the atom, with each field operand printed as `p.1`. -/
   atomChain? (sc : Names) (e b : Expr) : MetaM (Option String) := do
@@ -334,33 +359,33 @@ where
       if alt.isLambda && !alt.bindingBody!.hasLooseBVars then some alt.bindingBody! else none
     return (body (← Cleap.Bridge.Extract.altFor m c₀), body (← Cleap.Bridge.Extract.altFor m c₁))
   /-- `caseNat s z f`, with the predecessor named by the skeleton's successor alternative. -/
-  prCaseNat (sc : Names) (sk : Option Expr) (s z f : Expr) : MetaM Out := do
+  prCaseNat (rec : Names → Option Expr → Expr → MetaM Out) (sc : Names) (sk : Option Expr) (s z f : Expr) : MetaM Out := do
     let nat := mkConst ``Cleap.Source.Ty.nat
     let m? ← sk.bindM fun s => matchMatcherApp? s
     let m? := m?.filter fun m => m.discrs.size == 1 && m.alts.size == 2
-    let (ps, _) ← pr sc (m?.map (·.discrs[0]!)) s
+    let (ps, _) ← rec sc (m?.map (·.discrs[0]!)) s
     let some m := m? | do
       let x := fresh "n" sc
-      let (ez, _) ← pr sc none z
-      let (es, _) ← pr ({ name := x } :: sc) none f
+      let (ez, _) ← rec sc none z
+      let (es, _) ← rec ({ name := x } :: sc) none f
       return (s!"match {ps} with | 0 => {ez} | {x} + 1 => {es}", false)
     let some (cz, cs) ← Cleap.Bridge.Extract.natCtors? (← inferType m.discrs[0]!) | do
       let x := fresh "n" sc
-      let (ez, _) ← pr sc none z
-      let (es, _) ← pr ({ name := x } :: sc) none f
+      let (ez, _) ← rec sc none z
+      let (es, _) ← rec ({ name := x } :: sc) none f
       return (s!"match {ps} with | 0 => {ez} | {x} + 1 => {es}", false)
     let az := m.alts[← Cleap.Bridge.Extract.altFor m cz]!
     let as := m.alts[← Cleap.Bridge.Extract.altFor m cs]!
     let skz := if az.isLambda && !az.bindingBody!.hasLooseBVars then some az.bindingBody! else none
-    let (ez, _) ← pr sc skz z
+    let (ez, _) ← rec sc skz z
     lambdaBoundedTelescope as 1 fun xs body => do
       if xs.size == 1 then
         let x := fresh (← baseOf (← xs[0]!.fvarId!.getUserName) nat) sc
-        let (es, _) ← pr ({ name := x } :: sc) (some body) f
+        let (es, _) ← rec ({ name := x } :: sc) (some body) f
         return (s!"match {ps} with | 0 => {ez} | {x} + 1 => {es}", false)
       else
         let x := fresh "n" sc
-        let (es, _) ← pr ({ name := x } :: sc) none f
+        let (es, _) ← rec ({ name := x } :: sc) none f
         return (s!"match {ps} with | 0 => {ez} | {x} + 1 => {es}", false)
 
 /-- **The printed source term of the query `q`**, closed or open in its parameters (named by the
@@ -380,7 +405,7 @@ def printQuery (q : Name) : MetaM String := do
       let n := fresh (← baseOf (← x.fvarId!.getUserName) ty) sc
       sc := { name := n } :: sc
       params := params.push n
-    let (s, _) ← pr sc (some body) t
+    let (s, _) ← pr 100000 sc (some body) t
     return if params.isEmpty then s else s!"fun {" ".intercalate params.toList} => {s}"
 
 syntax (name := logicPrint) "#logic_print " ident : command

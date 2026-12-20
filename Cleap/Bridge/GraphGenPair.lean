@@ -31,6 +31,7 @@ namespace Cleap.Bridge.GraphGenPair
 open Lean Meta Elab
 open Cleap.Meta.PairGen
 open Cleap.Bridge.GraphGen
+open Cleap.Meta.Messages (Report)
 
 /-! ## G4: a public pair, read by the joint readers (G4.1, G4.2; Fable's ruling 1f)
 

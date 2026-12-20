@@ -24,4 +24,11 @@ open Lean
 def long {m : Type → Type} [Monad m] [MonadOptions m] : m Bool :=
   return cleap.messages.long.get (← getOptions)
 
+/-- What a request reports: the long report (every lemma and declaration, as before step U1) and the
+short one (the public binders with their types and order, the observation, the claims with the
+schedule assumptions each took); `set_option cleap.messages.long true` selects the long one. -/
+structure Report where
+  long : MessageData
+  short : MessageData
+
 end Cleap.Meta.Messages

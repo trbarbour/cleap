@@ -13,8 +13,8 @@ shape and emits `q.graph_iff` as one application of them, checked by the kernel.
 
 **Deterministic terms read by evaluation.** On the fragment without unknowns, choices, failure,
 cases, recursion, unification and numerals (`Tm.det`: variables, `let`, pairs, projections, atoms and
-guards), a term derives exactly the approximations of one partial value, computed by `dev` over an
-environment of partial denotations (`PD`: numbers as `Nat`, so that no numeral `Val.ofNat k` with a
+guards), a term derives exactly the approximations of one approximant, computed by `dev` over an
+environment of approximants (`PD`: numbers as `Nat`, so that no numeral `Val.ofNat k` with a
 variable `k` blocks the computation): `derives_iff_dev`. A `let` stays lazy (a binding with no value
 is `⊥`, `PD.bot`), a false atom derives only `⊥`, and a guard whose condition is not `one` makes the
 whole term `⊥`.
@@ -32,15 +32,15 @@ open Cleap.Source
 
 /-! ## Partial denotations -/
 
-/-- **A partial denotation** of a source type: `⊥`, a bit, a number as a `Nat`, or a pair of partial
-denotations. Its encoding (`PD.enc`) is the approximate value it stands for. -/
+/-- **An approximant** of a source type: `⊥`, a bit, a number as a `Nat`, or a pair of
+approximants. Its encoding (`PD.enc`) is the approximate value it stands for. -/
 inductive PD : Ty → Type where
   | bot {a : Ty} : PD a
   | bit (b : Bool) : PD .bit
   | num (n : Nat) : PD .nat
   | pair {a b : Ty} : PD a → PD b → PD (.pair a b)
 
-/-- The approximate value a partial denotation stands for. -/
+/-- The approximate value an approximant stands for. -/
 def PD.enc : {a : Ty} → PD a → Val a
   | _, .bot => .bot
   | _, .bit false => .zero
@@ -48,17 +48,17 @@ def PD.enc : {a : Ty} → PD a → Val a
   | _, .num n => Val.ofNat n
   | _, .pair x y => .pair x.enc y.enc
 
-/-- The first field of a partial pair. -/
+/-- The first field of an approximant of a pair. -/
 def PD.fst {a b : Ty} : PD (.pair a b) → PD a
   | .pair x _ => x
   | .bot => .bot
 
-/-- The second field of a partial pair. -/
+/-- The second field of an approximant of a pair. -/
 def PD.snd {a b : Ty} : PD (.pair a b) → PD b
   | .pair _ y => y
   | .bot => .bot
 
-/-- The number of a partial number. -/
+/-- The number of an approximant of a number. -/
 def PD.num? : PD .nat → Option Nat
   | .num n => some n
   | .bot => none
@@ -83,7 +83,7 @@ theorem PD.num?_enc : (x : PD .nat) → x.enc.num? = x.num?
   | .num n => Checked.num_ofNat n
   | .bot => rfl
 
-/-- An environment of partial denotations. -/
+/-- An environment of approximants. -/
 inductive PEnv : Ctx → Type where
   | nil : PEnv []
   | cons {Γ : Ctx} {a : Ty} : PD a → PEnv Γ → PEnv (a :: Γ)
@@ -93,7 +93,7 @@ def PEnv.get : {Γ : Ctx} → {a : Ty} → PEnv Γ → Var Γ a → PD a
   | _, _, .cons d _, .here => d
   | _, _, .cons _ δ, .there x => δ.get x
 
-/-- The environment of approximate values a partial environment stands for. -/
+/-- The environment of approximate values an environment of approximants stands for. -/
 def PEnv.enc : {Γ : Ctx} → PEnv Γ → Env Γ
   | _, .nil => .nil
   | _, .cons d δ => .cons d.enc δ.enc
@@ -131,7 +131,7 @@ def Tm.det : {Γ : Ctx} → {a : Ty} → Tm Γ a → Bool
   | _, _, .guard c e => Tm.det c && Tm.det e
   | _, _, _ => false
 
-/-- **The partial value** of a term of the fragment (`⊥` outside it). A `let` binds the partial value
+/-- **The approximant** of a term of the fragment (`⊥` outside it). A `let` binds the approximant
 of its bound term, `⊥` included (laziness); a false atom is `⊥`, since an atom derives only success. -/
 def dev : {Γ : Ctx} → {a : Ty} → Tm Γ a → PEnv Γ → PD a
   | _, _, .var x, δ => δ.get x
@@ -177,7 +177,7 @@ theorem one_le_enc (x : PD .bit) : (Val.one ⊑ x.enc) ↔ x = .bit true := by
     | false => constructor <;> intro h <;> cases h
     | true => exact ⟨fun _ => rfl, fun _ => Le.one⟩
 
-/-- **A deterministic term derives exactly the approximations of its partial value.** -/
+/-- **A deterministic term derives exactly the approximations of its approximant.** -/
 theorem derives_iff_dev {Γ : Ctx} {a : Ty} (t : Tm Γ a) (ht : Tm.det t = true) :
     ∀ (δ : PEnv Γ) (v : Val a), Derives δ.enc t v ↔ v ⊑ (dev t δ).enc := by
   induction t with
