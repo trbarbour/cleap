@@ -3568,6 +3568,135 @@ theorem bindByMode_captured (k : String) (p : List Nat) (c : VSum) (b : Bindings
   unfold rebaseUse
   split <;> simp
 
+
+/-! ## Step V18: a validator guided by the emitted record (doc/TASK-V18.md)
+
+The lifter records each sub-supply use of a lifted body (step V16.3) and `#logic_summary` emits it.
+The **validator** reads the body before inlining (`G.eq_def`) and matches each occurrence once
+against that record (R1): its literal digit at its base (the unit's supply or a lifted lambda's),
+its receiver, the enclosing unit or lambda, and whether the context that consumes it can run it
+more than once. This section is the pure half: the occurrences are data (`Occ`), read from the
+body by `Cleap.Meta.PairGen.readOccs`, and `validate` compares them with the record per scope.
+E1 (`validate_sound`): an accepted body's uses are the record's up to V17's renaming, scope by
+scope, and no two of its identities share a supply. The reader is the trusted half: it is a
+metaprogram, like the walker, and its scope is stated where it is defined. -/
+
+section V18
+
+/-- Where an occurrence is: the unit's own body (`none`, sites at the unit's supply) or lifted
+lambda `i` (`some i`, sites at the lambda's own supply). -/
+abbrev Scope := Option Nat
+
+/-- **One occurrence (R1)**, as the reader finds it in the body before inlining: its scope, its
+subregion below the scope's supply (`[d]` for `site d`, `d :: p` for an allocation `idAt d` at
+path `p`, `[]` for the whole supply), its receiver, and `fault`, the reason the context consuming
+it may run it more than once (a function value crossed between the scope's supply and the
+occurrence: a closure bound by `let`, or handed to a callee whose calls of it are not modelled),
+`none` when it runs at most once per path. -/
+structure Occ where
+  scope : Scope
+  path : List Nat
+  kind : UseKind
+  fault : Option String
+  deriving DecidableEq, Repr
+
+/-- **The record of a unit (R1)**: its own body's summary and each lifted lambda's, by index. -/
+structure Record where
+  unit : Summary
+  lams : List (Nat × Summary)
+  deriving DecidableEq, Repr
+
+/-- The scopes the record describes. -/
+def Record.scopes (r : Record) : List Scope := none :: r.lams.map fun l => some l.1
+
+/-- The record's summary of one scope (`[]` for a scope it does not describe). -/
+def Record.at (r : Record) : Scope → Summary
+  | none => r.unit
+  | some i => (r.lams.lookup i).getD []
+
+/-- The occurrences of one scope as a summary, numbered in reading order: identity `[k]` for the
+`k`-th occurrence. -/
+def occsAt (occs : List Occ) (sc : Scope) : Summary :=
+  (occs.filter (·.scope == sc)).mapIdx fun i o => { ident := [i], path := o.path, kind := o.kind }
+
+/-- A use's receiver, for messages. -/
+def kindText : UseKind → String
+  | .alloc => "allocation"
+  | .delegate .self => "the level"
+  | .delegate (.fn n) => s!"`{n}`"
+  | .delegate (.param n) => s!"parameter `{n}`"
+  | .delegate (.resolved n) => s!"resolved `{n}`"
+
+/-- A summary's uses, for messages: subregion and receiver, identities left out. -/
+def usesText (s : Summary) : String :=
+  "[" ++ ", ".intercalate (s.map fun u => s!"{u.path} {kindText u.kind}") ++ "]"
+
+/-- A scope, for messages. -/
+def scopeText : Scope → String
+  | none => "the unit's body"
+  | some i => s!"lambda {i}"
+
+/-- The checks of one scope, each with its message: both sides flat, the same uses (one to one,
+`sameUses`), and the identity check on both. -/
+def scopeChecks (r : Record) (occs : List Occ) (sc : Scope) : List (Bool × String) :=
+  let rec_ := r.at sc
+  let body := occsAt occs sc
+  let name := scopeText sc
+  [(flatB rec_, s!"the record of {name} is not flat"),
+   (flatB body, s!"the occurrences of {name} are not numbered apart"),
+   (sameUses rec_ body, s!"the occurrences of {name} do not match its record one to one: \
+      record {usesText rec_}, body {usesText body}"),
+   ((identCheck rec_).toBool, s!"the record of {name} fails the identity check"),
+   ((identCheck body).toBool, s!"the occurrences of {name} fail the identity check: {
+      match identCheck body with | .error m => m | .ok () => ""}")]
+
+/-- Every check of the validator, in order, each with its message (R1, R3). -/
+def validateChecks (r : Record) (occs : List Occ) : List (Bool × String) :=
+  [(decide (r.lams.map (·.1)).Nodup, "the record names a lambda twice")] ++
+  occs.map (fun o => (o.fault.isNone, s!"the use at {o.path} in {scopeText o.scope} {o.fault.getD ""}")) ++
+  occs.map (fun o => (decide (o.scope ∈ r.scopes),
+    s!"the body has a use in {scopeText o.scope}, which the record does not describe")) ++
+  r.scopes.flatMap (scopeChecks r occs)
+
+/-- **The validator (V18.1)**: `none` when the body's occurrences match the record, else the first
+failed check's message. -/
+def validate (r : Record) (occs : List Occ) : Option String :=
+  ((validateChecks r occs).find? (!·.1)).map (·.2)
+
+theorem validate_all {r : Record} {occs : List Occ} (h : validate r occs = none) :
+    ∀ c ∈ validateChecks r occs, c.1 = true := by
+  intro c hc
+  unfold validate at h
+  rw [Option.map_eq_none_iff, List.find?_eq_none] at h
+  simpa using h c hc
+
+/-- **E1, soundness of the validator.** An accepted body: every occurrence is consumed at most once
+per path, lies in a scope the record describes, and for every scope the occurrences have the
+record's history up to a consistent renaming (V17's `SameHistory`), and pass the identity check
+(no supply under two identities, no regions that meet). -/
+theorem validate_sound {r : Record} {occs : List Occ} (h : validate r occs = none) :
+    (∀ o ∈ occs, o.fault = none) ∧ (∀ o ∈ occs, o.scope ∈ r.scopes) ∧
+    ∀ sc ∈ r.scopes, SameHistory (r.at sc) [] (occsAt occs sc) [] ∧
+      identCheck (r.at sc) = .ok () ∧ identCheck (occsAt occs sc) = .ok () := by
+  have hall := validate_all h
+  have mem : ∀ c, c ∈ validateChecks r occs → c.1 = true := hall
+  refine ⟨fun o ho => ?_, fun o ho => ?_, fun sc hsc => ?_⟩
+  · have := mem _ (by unfold validateChecks; simp only [List.mem_append, List.mem_map]
+                      exact .inl (.inl (.inr ⟨o, ho, rfl⟩)))
+    simpa using this
+  · have := mem _ (by unfold validateChecks; simp only [List.mem_append, List.mem_map]
+                      exact .inl (.inr ⟨o, ho, rfl⟩))
+    simpa using this
+  · have hs : ∀ c ∈ scopeChecks r occs sc, c.1 = true := fun c hc =>
+      mem c (by unfold validateChecks; exact List.mem_append_right _ (List.mem_flatMap.mpr ⟨sc, hsc, hc⟩))
+    simp only [scopeChecks, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp,
+      forall_eq] at hs
+    obtain ⟨h1, h2, h3, h4, h5⟩ := hs
+    exact ⟨sameHistory_of_sameUses (flat_of_flatB h1) (flat_of_flatB h2) h3, ok_of_toBool h4,
+      ok_of_toBool h5⟩
+
+end V18
+
 end Regions
 
 end Cleap.Bridge

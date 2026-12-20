@@ -949,6 +949,8 @@ partial def closureMatcher (ctx : BodyCtx) (t : CaseTree) : LiftM Term := do
   let some e0 := (leavesOf t)[0]? | throwError "lift: empty tree"
   let resTy ← inCtx (inferType e0)
   let name ← freshUnitName ctx.baseName "M"
+  -- a closure matcher runs one leaf per path (D3): recorded for the validator (step V18.1)
+  modify fun st => { st with summary := { st.summary with consumers := st.summary.consumers.push name } }
   let mu : LUnit := { name, struct := x, params := #[], structPos := 0, tree := mtree, resTy }
   genGroup { members := #[], units := #[mu], closures := cls.map (·.1), supply := false } 0
   -- The closures, built in the caller so that recursive calls stay under its match.
@@ -994,6 +996,10 @@ partial def genGroup (g : LGroup) (mainCount : Nat) : LiftM Unit := do
   while h : i < units.size do
     units := units ++ (← planUnit g.members units[i])
     i := i + 1
+  -- the flattened auxiliaries run one suspended leaf per path (D3): recorded for the validator
+  -- (step V18.1)
+  let aux := (units.extract g.units.size units.size).map (·.name)
+  modify fun st => { st with summary := { st.summary with consumers := st.summary.consumers ++ aux } }
   let g := { g with units }
   let names := units.map (·.name)
   modify fun st => if mainCount == 0 then { st with siteGroups := st.siteGroups.push names }
@@ -1322,6 +1328,16 @@ def liftGroup (src : Name) : CommandElabM Bool := do
   -- What the lifter knew at each allocation, for `#logic_summary` (step V16.3).
   for e in entries do
     modifyEnv fun env => liftSummaryExt.addEntry env (e.2.lift.getPrefix, st.summary)
+  -- The key of each unit's record (step V18.3): its body declaration and that body's hash now.
+  let mod ← getMainModule
+  for u in st.summary.units do
+    let env ← getEnv
+    let D := if env.contains (u ++ `G) then u ++ `G else u ++ `L
+    let some ci := env.find? D | continue
+    let some v := ci.value? | continue
+    let lift := ((entries.map (·.2.lift.getPrefix)).find? (· == u)).getD
+      ((entries[0]?.map (·.2.lift.getPrefix)).getD u)
+    modifyEnv fun env => recordKeyExt.addEntry env (D, { lift, unit := u, module := mod, hash := v.hash })
   -- The reading of the group (R5 of doc/TASK-B1.md), syntactically: joint if a declaration the
   -- group generated mentions `linAtom`, or calls a lift whose reading is joint or unrecorded.
   let reading := readingOf (← getEnv) st.generated
