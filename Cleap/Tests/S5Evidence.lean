@@ -38,7 +38,7 @@ namespace RClash
 variable {R : Nat}
 
 /-- A query under a section variable named `R`. -/
-@[logic] def q5 : N := let b : N := free; Cleap.Tests.Constraints.add b b
+@[logic] def q5 : N := let b : N := free; Cleap.Std.add b b
 
 example : Refining Cleap.Std.N.L := q5.R
 

@@ -76,7 +76,7 @@ attribute [logic_rigid] addR
 @[logic] def sumT : N :=
   let x : N := free
   let y : N := free
-  (Constraints.add x y =:= .succ (.succ .zero)) &> x
+  (Cleap.Std.add x y =:= .succ (.succ .zero)) &> x
 
 /-- Per fuel: (answers, exhaustive). -/
 def profile (P : KicsLean.Program N.L) : List (Nat × Bool) :=
@@ -105,7 +105,7 @@ def profile (P : KicsLean.Program N.L) : List (Nat × Bool) :=
 
 /-! ## RK5: tier 1 on a rigid result -/
 
-@[logic] def onRigid : N := Constraints.add (addR coin .zero) (.succ .zero)
+@[logic] def onRigid : N := Cleap.Std.add (addR coin .zero) (.succ .zero)
 #guard answersAre (onRigid.L 4 []) [n 1, n 2]
 
 /-! ## RK6: refusals -/

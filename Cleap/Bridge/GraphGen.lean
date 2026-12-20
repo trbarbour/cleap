@@ -337,24 +337,56 @@ inductive GraphRoute where
   deriving Inhabited, BEq, Repr
 
 /-- **The readable theorem of a query** (A1): its name, the route its statement is about, the
-statement as recorded, and whether the generator emitted it (`false`: a registered alternative, A2). -/
+statement as recorded, whether the generator emitted it (`false`: a registered alternative, A2), and
+the module that recorded it (step E11.4, to name both sides of an ambiguity). -/
 structure ReadRecord where
   thm : Name
   route : GraphRoute
   stmt : Expr
   generated : Bool
+  module : Name := .anonymous
   deriving Inhabited
 
-initialize readRecordExt : Cleap.Meta.MapExt ReadRecord ←
-  Cleap.Meta.registerMapExt `Cleap.Bridge.GraphGen.readRecordExt
+/-- **The records of the readable theorems**, every one kept (step E11.4, doc/TASK-E11.md D6). Until step
+E11 a later entry replaced an earlier one, so when two imported modules had each registered a different
+theorem for one query, the import order chose silently. Now the entries of every module are kept, and
+the reader (`readRecord?`) decides: one theorem, possibly recorded by several modules, is used once;
+two different ones are refused, naming both. Within one module a second record for a query is refused
+at registration. -/
+initialize readRecordExt :
+    SimplePersistentEnvExtension (Name × ReadRecord) (NameMap (Array ReadRecord)) ←
+  registerSimplePersistentEnvExtension {
+    name := `Cleap.Bridge.GraphGen.readRecordExt
+    addEntryFn := fun m (k, v) => m.insert k ((m.find? k).getD #[] |>.push v)
+    addImportedFn := fun arrs =>
+      arrs.foldl (fun m a => a.foldl (fun m (k, v) => m.insert k ((m.find? k).getD #[] |>.push v)) m)
+        {} }
 
-/-- Records the readable theorem of `q`. -/
-def recordRead (q : Name) (r : ReadRecord) : CoreM Unit :=
-  modifyEnv (readRecordExt.addEntry · (q, r))
+/-- Records the readable theorem of `q`, with this module. -/
+def recordRead (q : Name) (r : ReadRecord) : CoreM Unit := do
+  let m := (← getEnv).mainModule
+  modifyEnv (readRecordExt.addEntry · (q, { r with module := m }))
 
-/-- The readable theorem recorded for `q`, if any. -/
-def readRecord? (q : Name) : CoreM (Option ReadRecord) :=
-  return Cleap.Meta.findIn readRecordExt (← getEnv) q
+/-- The distinct readable theorems recorded for `q` (by theorem name; the first record of each),
+sorted by theorem name, so that nothing below depends on the import order. -/
+def readRecords (q : Name) : CoreM (Array ReadRecord) := do
+  let rs := ((readRecordExt.getState (← getEnv)).find? q).getD #[]
+  let mut out : Array ReadRecord := #[]
+  for r in rs do
+    unless out.any (·.thm == r.thm) do out := out.push r
+  return out.qsort (·.thm.lt ·.thm)
+
+/-- **The readable theorem recorded for `q`**, if any (D6): one theorem, however many modules recorded
+it; two or more different theorems are an ambiguity, refused, naming each with its module, in an order
+that doesn't depend on the import order. -/
+def readRecord? (q : Name) : CoreM (Option ReadRecord) := do
+  let rs ← readRecords q
+  if h : rs.size = 0 then return none
+  else if rs.size == 1 then return some rs[0]
+  else
+    let names := ", ".intercalate <| rs.toList.map fun r =>
+      s!"`{r.thm}` ({if r.generated then "generated" else "registered"} in `{r.module}`)"
+    throwError m!"logic: `{q}` has {rs.size} different readable theorems, from modules imported together: {names}. A query's readable theorem is one theorem, never chosen by import order (D6 of doc/TASK-E11.md): import one of the registering modules only"
 
 /-! ## U1.4: the readable graph, generated as an equivalence (V4, V5 of doc/TASK-U1.md)
 

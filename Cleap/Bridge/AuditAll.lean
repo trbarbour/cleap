@@ -60,11 +60,11 @@ set_option cleap.audit.totals false in
 /-! ## Constants of public statements (step E10.5, doc/TASK-E10.md A8)
 
 No generated statement reaches a library constant under a test's name, nor does a library module's
-generated statement reach a test constant, outside the named allowance (`Audit/Types.lean`). The
-verdict is pinned (integration rule I1). -/
+generated statement reach a test constant. There is no allowance since step E11.3 (`Audit/Types.lean`).
+The verdict is pinned (integration rule I1). -/
 
 /--
-info: public constants: every generated statement walked; none reaches a constant in a test namespace outside the allowance, and every allowance entry is used
+info: public constants: every generated statement walked; none reaches a constant in a test namespace
 -/
 #guard_msgs in
 set_option cleap.audit.totals false in

@@ -181,9 +181,48 @@ def bool : LiftContract where
     { capability := "joint meaning", classes := [`KicsLean.JointSem, `KicsLean.LawfulJoint] }
   ]
 
-/-- The contracts of every owned lift (`Cleap.Meta.liftOwners`, step P2.1, E3), by name. -/
+/-- **The lifted numbers' contract** (step E11.1, doc/TASK-E11.md D1): the instances `deriving Lifted`
+emits for `Cleap.Std.N` and their connection to the runtime, which the owner `Cleap.Std.Peano` exports,
+and the owner's hole freedom (D3: adopted from a test, for the count gate). No field types, so no
+hypotheses. The bridge part (`Cleap.Bridge.PeanoBridge`) holds instances of bridge classes, which no
+row lists: the owner scan checks where they come from, and a contract lists runtime capabilities. -/
+def nat : LiftContract where
+  lift := `Cleap.Std.N.L
+  owner := `Cleap.Std.Peano
+  rows := [
+    { capability := "terms", classes := [`KicsLean.NonDet, `KicsLean.Normalize],
+      operations := [`KicsLean.NonDet.choice, `KicsLean.Normalize.probe] },
+    { capability := "lifting", classes := [`Cleap.Lifted, `KicsLean.Embed, `KicsLean.Known],
+      operations := [`Cleap.Lifted.embed] },
+    { capability := "meaning", classes := [`KicsLean.Semantics, `KicsLean.Simulates, `KicsLean.Agrees,
+        `KicsLean.Completes, `KicsLean.LawfulProbe, `KicsLean.MonoSem, `KicsLean.KnownMono],
+      operations := [`KicsLean.Semantics.sem, `KicsLean.Simulates.simulate] },
+    { capability := "conservation", classes := [`KicsLean.Conserves, `KicsLean.ConservesScoped] },
+    { capability := "typing", classes := [`KicsLean.TermTyping, `KicsLean.TypedShape],
+      operations := [`KicsLean.TermTyping.typeCode] },
+    { capability := "order", classes := [`KicsLean.ApproxOrder, `KicsLean.ApproxRefl, `KicsLean.MonoTarget],
+      operations := [`KicsLean.ApproxOrder.le] },
+    { capability := "unification", classes := [`KicsLean.Unify] },
+    { capability := "scope", classes := [`KicsLean.ScopeShape, `Cleap.HoleSW, `KicsLean.KnownSW,
+        `KicsLean.EmbedSW] },
+    { capability := "branching", classes := [`KicsLean.BranchTerm, `KicsLean.AltShape,
+        `KicsLean.LawfulAlts, `KicsLean.LawfulBProbe] },
+    { capability := "demand bound", classes := [`KicsLean.DemandBound] },
+    { capability := "generator facts", classes := [`KicsLean.KeyShape, `KicsLean.KnownPosts,
+        `KicsLean.EmbedPosts] },
+    { capability := "legality", classes := [`KicsLean.LegalShape, `KicsLean.LegalProbe,
+        `KicsLean.LegalHole] },
+    { capability := "joint meaning", classes := [`KicsLean.JointSem, `KicsLean.LawfulJoint] },
+    -- D3: the count gate's hole freedom, adopted from `Cleap.Tests.CapsuleCount`.
+    { capability := "hole freedom", classes := [`KicsLean.HoleFree],
+      operations := [`KicsLean.HoleFree.holeFree],
+      facts := [`Cleap.Std.N.L.NoVar, `Cleap.Std.N.L.NoVar.not_hole, `Cleap.Std.N.L.NoVar.not_guard] }
+  ]
+
+/-- The contracts of every owned lift (`Cleap.Meta.liftOwners`, step P2.1, E3, E11), by name. -/
 def named : List (Lean.Name × LiftContract) :=
-  [(`Cleap.Std.Contract.prod, prod), (`Cleap.Std.Contract.bool, bool)]
+  [(`Cleap.Std.Contract.prod, prod), (`Cleap.Std.Contract.bool, bool),
+   (`Cleap.Std.Contract.nat, nat)]
 
 /-- The contracts of every owned lift. -/
 def all : List LiftContract := named.map (·.2)

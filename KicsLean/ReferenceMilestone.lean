@@ -62,13 +62,14 @@ theorem refAdd_answers_le {v : Nat} (h : answersRaw refAdd.run v) : v ≤ 2 := b
   cases ha
   omega
 
--- `num`: `KicsLean.Numerals` (step E3.1).
+-- `KicsLean.num`: `KicsLean.Numerals` (step E3.1; named `KicsLean.Tests.Milestone.num` until step E11.3,
+-- so written qualified here, where `num` would resolve to `KicsLean.Tests.num`).
 
 /-- The valuation giving `x := v` and `y := 2 - v`: `x` is the root variable at path `[0]`
 and `y` the one at `[0, 1]` (`guardedAdd` splits the supply twice). Coherent by
 construction (`Valuation.ofRoots_coherent`). -/
 def σFor (v : Nat) : Valuation :=
-  Valuation.ofRoots fun p => if p = [0] then num v else if p = [0, 1] then num (2 - v)
+  Valuation.ofRoots fun p => if p = [0] then KicsLean.num v else if p = [0, 1] then KicsLean.num (2 - v)
     else .app 0 []
 
 /-- The kernel's run of the search: 8 rounds, exhaustive, three answers whose values are the

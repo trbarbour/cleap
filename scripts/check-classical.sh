@@ -133,6 +133,8 @@ migrated=(
   'Cleap/Bridge/AbsSearch.lean' 'Cleap/Bridge/LinBounds.lean' 'Cleap/Bridge/R2Tests.lean'
   # Step M1 (doc/TASK-M1.md): one bounded private query through the public commands.
   'Cleap/Bridge/M1Client.lean' 'Cleap/Bridge/M1Tests.lean'
+  # Step E11 (doc/TASK-E11.md): the number owner's bridge part, a client of the moved constants.
+  'Cleap/Bridge/PeanoBridge.lean' 'Cleap/Bridge/PairEnvAtomField.lean' 'Cleap/Bridge/E11Client.lean'
   # Step A3 (doc/TASK-A3.md): one certificate language, the linear checker's limits.
   'Cleap/Bridge/AbsLibTests.lean'
   # Step R3 (doc/TASK-R3.md): a request says which question it asks.

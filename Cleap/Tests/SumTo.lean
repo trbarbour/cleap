@@ -28,13 +28,13 @@ namespace Cleap.Tests.SumTo
 
 open Cleap.Tests
 open KicsLean (Covers Valuation Coherent Instance)
-open KicsLean.Tests.Milestone (num)
+open KicsLean (num)
 open Cleap.Tests.OpenAnswer (xId yId sem_eq sem_value approx_refl)
 
 @[logic] def sumTo (k : N) : N :=
   let x : N := free
   let y : N := free
-  (Constraints.add x y =:= k) &> x
+  (Cleap.Std.add x y =:= k) &> x
 
 /-- The reference reading of the generated query. -/
 theorem toRef_sumTo (n : Nat) (s : KicsLean.Supply) (k : N.L) :

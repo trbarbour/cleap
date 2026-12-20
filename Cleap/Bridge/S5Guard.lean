@@ -52,7 +52,7 @@ theorem body_cmpF {S : KicsLean.TypingCtx} {R : List (List Nat)} :
 
 /-- `call5`'s recursion under the demanded guard `b ≤ 3`, or `0` with an empty log. -/
 @[logic] def call6 : N :=
-  (let b : N := free; atom!(b ≤ 3) &> Cleap.Bridge.LetFuelCall.dbl (Cleap.Tests.Constraints.add b b))
+  (let b : N := free; atom!(b ≤ 3) &> Cleap.Bridge.LetFuelCall.dbl (Cleap.Std.add b b))
     <|> N.zero
 
 theorem call6_reads : source% call6 =
@@ -94,7 +94,7 @@ theorem call6_covered : Cleap.Bridge.Covered call6.ctx Cleap.Bridge.defaultSched
 
 /-- C7's query with the guard `b + 1 ≤ 0`, which no number satisfies. -/
 @[logic] def call6U : N :=
-  (let b : N := free; atom!(b + 1 ≤ 0) &> Cleap.Bridge.LetFuelCall.dbl (Cleap.Tests.Constraints.add b b))
+  (let b : N := free; atom!(b + 1 ≤ 0) &> Cleap.Bridge.LetFuelCall.dbl (Cleap.Std.add b b))
     <|> N.zero
 
 theorem call6U_toRef (n : Nat) : (call6U.L n s₀).toRef =

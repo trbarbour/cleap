@@ -35,7 +35,7 @@ namespace Cleap.Tests.OpenAnswer
 
 open Cleap.Tests
 open KicsLean (Covers Valuation Coherent Instance)
-open KicsLean.Tests.Milestone (num)
+open KicsLean (num)
 
 /-! ## The queries -/
 

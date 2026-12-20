@@ -49,7 +49,7 @@ open Cleap.Std (N)
 @[logic] def recQ : N × N :=
   let x : N := free
   let y : N := free
-  (x, Cleap.Tests.Constraints.add x y)
+  (x, Cleap.Std.add x y)
 
 /-! ## L6, M2, M5 -/
 

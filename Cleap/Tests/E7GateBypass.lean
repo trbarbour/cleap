@@ -21,6 +21,9 @@ open Cleap.Tests.Exhibits
 open Cleap.Tests.CapsuleCount
 open KicsLean (CountedCapsule capsuleCounted HoleFreeRuns)
 
+-- The ground reading of `Cleap.Tests.Capsule`, a local instance since step E11.1 (doc/TASK-E11.md D3).
+attribute [local instance] Cleap.Tests.Capsule.instGroundReadLN
+
 /-- A gate obtained by definitional equality: `unusedFree` (refused, R4) and `unused` compile
 to the same program, so `unused`'s gate type-checks as `unusedFree`'s. The kernel sees only the
 program; M3 is a property of the source. The audit must report it. -/

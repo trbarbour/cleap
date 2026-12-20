@@ -107,7 +107,7 @@ instance : HoleScalar Bit.L Bit .bit where
   decode_gr u := by cases u <;> rfl
 
 open Cleap.Std (N)
-open KicsLean.Tests.Milestone (num)
+open KicsLean (num)
 
 /-- The Peano number of a natural number. -/
 def peN : Nat → N
@@ -137,32 +137,9 @@ theorem num_onto : ∀ g, matchesTypeCode .nat g = true → ∃ k, g = num k
     exact ⟨k + 1, rfl⟩
 
 /-- A numeral matches the type code `nat` (moved from the example `Cleap.Tests.OpenAnswer`, G6.3). -/
-theorem num_matchesTypeCode : ∀ k, KicsLean.matchesTypeCode .nat (KicsLean.Tests.Milestone.num k) = true
+theorem num_matchesTypeCode : ∀ k, KicsLean.matchesTypeCode .nat (KicsLean.num k) = true
   | 0 => rfl
   | k + 1 => num_matchesTypeCode k
-
-instance : HoleScalar Cleap.Std.N.L N .nat where
-  code := .nat
-  hole := Cleap.Std.N.L.hole
-  gr u := num (Cleap.Std.N.L.toVal u)
-  gr_matches _ := num_matchesTypeCode _
-  sem_hole σ₁ σ₂ i h := by
-    show Sem.map Cleap.Std.N.L.ofVal (Sem.ofOption (N.L.decode (σ₁ i))) =
-      Sem.map Cleap.Std.N.L.ofVal (Sem.ofOption (N.L.decode (σ₂ i)))
-    rw [h]
-  inst_hole σ i u h := by
-    show Sem.map Cleap.Std.N.L.ofVal (Sem.ofOption (N.L.decode (σ i))) = _
-    rw [h, KicsLean.N.L.decode_num]
-    show Sem.value (Cleap.Std.N.L.ofVal (Cleap.Std.N.L.toVal u)) = _
-    rw [Cleap.Std.N.L.ofVal_toVal]
-  top w := peN (PairComplete.totN w)
-  le_top := le_encN
-  gr_onto g h := by
-    obtain ⟨k, rfl⟩ := num_onto g h
-    exact ⟨Cleap.Std.N.L.ofVal k, by rw [Cleap.Std.N.L.toVal_ofVal]⟩
-  decode_gr u := by
-    show (KicsLean.N.L.decode (num (Cleap.Std.N.L.toVal u))).map Cleap.Std.N.L.ofVal = some u
-    rw [KicsLean.N.L.decode_num, Option.map_some, Cleap.Std.N.L.ofVal_toVal]
 
 /-! ### A pair of such types, as one root (step V11, J1; Fable's ruling 1)
 
@@ -526,43 +503,6 @@ theorem const_bit_one : Const (α := Bit.L) (fun {_} => .one) Bit.L.one Bit.one 
         | 1, _ :: _ => intro h; cases h
         | _ + 2, _ => intro h; cases h
 
-/-- Peano `zero`. -/
-theorem const_n_zero : Const (α := Cleap.Std.N.L) (fun {_} => .nzero) Cleap.Std.N.L.zero
-    Cleap.Std.N.zero 0 where
-  src _ _ := Derives.nzero_iff
-  sem _ := rfl
-  holds σ i := by
-    constructor
-    · intro h
-      apply HoleScalar.inst_hole
-      revert h
-      show (σ i).ctorIs 0 0 = true → _
-      cases σ i with
-      | app k args =>
-        intro h
-        simp only [GTerm.ctorIs, Bool.and_eq_true, beq_iff_eq] at h
-        obtain ⟨rfl, hl⟩ := h
-        have e : args = [] := List.length_eq_zero_iff.mp hl
-        subst e; rfl
-    · intro h
-      show (σ i).ctorIs 0 0 = true
-      have h' : Sem.map Cleap.Std.N.L.ofVal (Sem.ofOption (N.L.decode (σ i))) =
-          .value Cleap.Std.N.zero := h
-      revert h'
-      cases σ i with
-      | app k args =>
-        match k, args with
-        | 0, [] => intro _; rfl
-        | 1, [g] =>
-          show Sem.map Cleap.Std.N.L.ofVal (Sem.ofOption ((N.L.decode g).map (· + 1))) = _ → _
-          cases N.L.decode g with
-          | none => intro h; cases h
-          | some m => intro h; cases h
-        | 0, _ :: _ => intro h; cases h
-        | 1, [] => intro h; cases h
-        | 1, _ :: _ :: _ => intro h; cases h
-        | _ + 2, _ => intro h; cases h
-
 /-! ## A private unknown (rule `priv`) -/
 
 section Priv
@@ -718,5 +658,3 @@ end Cleap.Bridge.PairEnvKit
 #guard_msgs in #print axioms Cleap.Bridge.PairEnvKit.FCA.priv
 /-- info: 'Cleap.Bridge.PairEnvKit.GC.var_const' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Cleap.Bridge.PairEnvKit.GC.var_const
-/-- info: 'Cleap.Bridge.PairEnvKit.const_n_zero' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms Cleap.Bridge.PairEnvKit.const_n_zero

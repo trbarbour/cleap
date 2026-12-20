@@ -26,7 +26,7 @@ values survive refinement is used (that law belongs to step E1).
 namespace KicsLean.ProductQueries
 
 open KicsLean
-open KicsLean.Tests.Milestone (num)
+open KicsLean (num)
 
 /-- The root variables and the guard. -/
 def xId : ID := .prog [0]
