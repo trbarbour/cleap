@@ -1,6 +1,7 @@
 import Cleap.Meta.PairGen
 import Cleap.Bridge.PairEnvKit
 import Cleap.Bridge.PairEnvAtom
+import Cleap.Bridge.PairEnvAtomMixed
 import Cleap.Bridge.Printer
 import Cleap.Meta.Messages
 
@@ -308,6 +309,11 @@ def checkShape (P : Expr) : MetaM (Option (Expr × Expr) × Expr) := do
   let (gC?, mkT) ← match h0 with
     | ``Prod.L.mk => pure (none, t0)
     | ``Prod.L.guard => pure (some (a0[a0.size - 3]!, a0[a0.size - 2]!), a0.back!)
+    -- Step G7 (Fable's ruling B): a number guard of an atom, read by the joint route only.
+    | ``Cleap.Std.N.L.guard =>
+      if (← whnf a0[a0.size - 2]!).isAppOf ``KicsLean.Constraint.atom then
+        pure (some (a0[a0.size - 3]!, a0[a0.size - 2]!), a0.back!)
+      else refuseP m!"the program at the root is `{h0}`, not a pair or a guarded pair"
     | c => refuseP m!"the program at the root is `{c}`, not a pair or a guarded pair"
   unless ← isDefEq t0 t1 do
     -- Name the field that changes. In a generated lift fuel is spent only by a recursive call, so a
@@ -485,6 +491,12 @@ structure JointParts where
   cR : Term
   root : List Nat
   nb : Nat
+  /-- Each shared binding's realisation, outermost first (step G7: the graph's binders). -/
+  binds : Array JRoot := #[]
+  /-- The realisation of the first `i + 1` bindings, at `i` (step G7: the public prefix). -/
+  realPrefix : Array Term := #[]
+  /-- Whether the program at the root is a number guard (step G7). -/
+  numResult : Bool := false
   report : MessageData
 
 def jointParts (q : Name) (P gE CE T : Expr) (shape : Bool) : TermElabM JointParts := do
@@ -544,13 +556,21 @@ def jointParts (q : Name) (P gE CE T : Expr) (shape : Bool) : TermElabM JointPar
   let opsE := aargs[aargs.size - 2]!
   let relE := aargs[aargs.size - 3]!
   let constE := aargs.back!
-  -- Every operand is one of the bound projections.
+  -- Step G7 (H3): **one operand representation**. Each operand is identified by its binder and
+  -- path: a bound projection is the field `ks[i]` of the pair binding `kx`; any other variable is a
+  -- number binding of the outer context (a scalar binder, path `[]`). Order and multiplicity are
+  -- kept, a zero coefficient included (`opReps` follows `ops`). The proof path is chosen by one
+  -- predicate on this representation: some operand is a scalar binder (Fable's ruling A on G7).
   let ops ← listElems opsE
+  let mut opReps : Array (Nat × Option Name) := #[]
   for op in ops do
     let (_, oargs) ← view op
-    unless (← varIdx oargs.back!) < ks.size do
-      refuseP m!"an atom whose term is not the projected value"
-  let single := ks.size == 1 && ops.size == 1 && !(logic.pairSource.mutantDropCancelled.get (← getOptions))
+    let i ← varIdx oargs.back!
+    if i < ks.size then opReps := opReps.push (kx, some ks[ks.size - 1 - i]!)
+    else opReps := opReps.push (nb - 1 - (i - ks.size), none)
+  let hasScalar := opReps.any (·.2.isNone)
+  let single := !hasScalar && ks.size == 1 && ops.size == 1 &&
+    !(logic.pairSource.mutantDropCancelled.get (← getOptions))
   let coefE ← if single then do
       let (_, oa) ← view ops[0]!
       pure oa[2]!
@@ -561,7 +581,13 @@ def jointParts (q : Name) (P gE CE T : Expr) (shape : Bool) : TermElabM JointPar
   let (_, laargs) ← view ccargs.back!
   let tsE ← whnf laargs[0]!
   let posted ← listElems tsE
-  let some first := posted[0]? | refuseP m!"a posted atom of no terms"
+  -- The pair's root is read from the first operand on a field (step G7: the first operand may be a
+  -- scalar binder).
+  let some jF := opReps.findIdx? (·.2.isSome) | refuseP m!"internal: no operand on a field"
+  unless posted.size == ops.size do
+    refuseP m!"the posted atom's terms are not the source operands in order (none merged or \
+      dropped, R3):{indentExpr tsE}"
+  let some first := posted[jF]? | refuseP m!"a posted atom of no terms"
   let (_, prargs) ← view first
   let (ic, iargs) ← view prargs[prargs.size - 2]!
   unless ic == ``KicsLean.ID.arg do refuseP m!"a posted atom on an ID that is not a field of a root"
@@ -580,14 +606,38 @@ def jointParts (q : Name) (P gE CE T : Expr) (shape : Bool) : TermElabM JointPar
   let ksArr : Array Term ← ks.mapM projS
   let ksS ← `([$ksArr,*])
   let qS : Term ← `([$((p.map fun k => (Syntax.mkNumLit (toString k) : Term)).toArray),*])
+  -- The scalar binders' roots, from the posted terms at their operands' positions (step G7).
+  let mut scalarRoots : Array (Nat × List Nat) := #[]
+  for j in [0:ops.size] do
+    let (k, path?) := opReps[j]!
+    if path?.isNone then
+      let (_, targs) ← view posted[j]!
+      let some r ← progRoot targs[targs.size - 2]!
+        | refuseP m!"the posted atom reads a scalar binder on an ID that is not a root"
+      match scalarRoots.find? (·.1 == k) with
+      | some (_, r') =>
+        unless r' == r do refuseP m!"the scalar binding {k + 1} is posted on two roots ({r'} and {r})"
+      | none => scalarRoots := scalarRoots.push (k, r)
+  -- `outerL`'s table: position `o` of the outer context (innermost first) is binding `nb - 1 - o`.
+  let outerEntries : Array Term ← (List.range nb).toArray.mapM fun o => do
+    match scalarRoots.find? (·.1 == nb - 1 - o) with
+    | some (_, r) =>
+      let rl := (r.map fun k => (Syntax.mkNumLit (toString k) : Term)).toArray
+      `(some (KicsLean.ID.prog [$rl,*]))
+    | none => `(none)
+  let outerS ← `(Cleap.Bridge.PairEnvAtomMixed.outerL [$outerEntries,*])
   -- R3 by a check: the posted terms are the source operands, in order, none merged or dropped.
   let tsUsed ← if logic.pairSource.mutantDropCancelled.get (← getOptions) then dropCancelled posted
     else pure tsE
   unless single do
     let opsTy ← inferType opsE
     let pt ← withoutErrToSorry do
-      let e ← elabTermEnsuringType (← `(Cleap.Bridge.PairEnvAtom.postedTerms $qS $ksS
-        ($(← exprToSyntax opsE) : $(← exprToSyntax opsTy)))) none
+      let opsES ← exprToSyntax opsE
+      let opsTyS ← exprToSyntax opsTy
+      let ptS ← if hasScalar then
+          `(Cleap.Bridge.PairEnvAtomMixed.postedTermsM $qS $outerS $ksS ($opsES : $opsTyS))
+        else `(Cleap.Bridge.PairEnvAtom.postedTerms $qS $ksS ($opsES : $opsTyS))
+      let e ← elabTermEnsuringType ptS none
       synthesizeSyntheticMVarsNoPostponing
       instantiateMVars e
     unless ← withTransparency .all (isDefEq pt (← mkAppM ``Option.some #[tsUsed])) do
@@ -596,6 +646,7 @@ def jointParts (q : Name) (P gE CE T : Expr) (shape : Bool) : TermElabM JointPar
   -- The realisation.
   let sh ← IO.mkRef (Array.replicate nb (none : Option JRoot))
   jset sh kx ⟨p, ← pairNTy, true⟩
+  for (k, r) in scalarRoots do jset sh k ⟨r, mkCIdent ``Cleap.Std.N.L, false⟩
   let ctxS ← exprToSyntax (mkConst (q ++ `ctx))
   let hq : List Nat → MetaM Term := fun r => do
     let rl := (r.map fun k => (Syntax.mkNumLit (toString k) : Term)).toArray
@@ -607,16 +658,22 @@ def jointParts (q : Name) (P gE CE T : Expr) (shape : Bool) : TermElabM JointPar
     if s[i]!.isNone then refuseP m!"the shared binding {i + 1} is `free` and unused: no hole realises it"
   let mut bsE := Lean.mkConst ``Cleap.Bridge.PairEnv.Binds.nil
   let mut R ← `(Cleap.Bridge.PairEnvKit.Real.nil)
+  let mut jrs : Array JRoot := #[]
+  let mut prefixes : Array Term := #[]
   for i in [0:nb] do
     bsE ← mkAppM ``Cleap.Bridge.PairEnv.Binds.snoc #[bsE, binds[i]!]
     let some jr := s[i]! | refuseP m!"internal: an unrealised binding"
     let pl := (jr.root.map fun k => (Syntax.mkNumLit (toString k) : Term)).toArray
     R ← `(Cleap.Bridge.PairEnvKit.Real.free (α := $(jr.ty)) $R [$pl,*])
+    jrs := jrs.push jr
+    prefixes := prefixes.push (← `(($R : Cleap.Bridge.PairEnvKit.Real $(← exprToSyntax bsE))))
   let bsS ← exprToSyntax bsE
   R ← `(($R : Cleap.Bridge.PairEnvKit.Real $bsS))
   -- The key equation (J3): emitted per query.
   let root := Lean.mkConst ``KicsLean.Supply.root
   let t0 ← whnf (mkApp2 P (mkNatLit 0) root)
+  -- Step G7 (Fable's ruling B): a number result, the program at the root `N.L.guard g (.atom a) t`.
+  let numResult := t0.isAppOf ``Cleap.Std.N.L.guard
   let shapeTy ← withLocalDeclD `n (mkConst ``Nat) fun n => do
     mkForallFVars #[n] (← mkEq (mkApp2 P n root) t0)
   let shapePf ← try
@@ -653,13 +710,45 @@ def jointParts (q : Name) (P gE CE T : Expr) (shape : Bool) : TermElabM JointPar
       `(fun _ σ => KicsLean.LinAtom.truth σ (Cleap.Bridge.PairEnvAtom.postedAtom $qS $pjS $coefS $constS $relS) = true)
     else
       `(fun _ σ => KicsLean.LinAtom.truth σ ⟨$tsS, $constS, Cleap.Bridge.PairEnvAtom.relOf $relS⟩ = true)
+  -- The outer reads (step G7): per position of the outer context, by cases on the variable, a
+  -- scalar binder's root read through the owner's laws (`scalar_read`); generated as a tactic, so
+  -- no matcher of this module is emitted (Fable's ruling A).
+  let hσI := mkIdent `hσ
+  let uI := mkIdent `u
+  let iI := mkIdent `i
+  let hI := mkIdent `h
+  let mut readsTac ← `(tactic| cases $uI:ident)
+  for o' in [0:nb] do
+    let o := nb - 1 - o'
+    let k := nb - 1 - o
+    let bty ← whnf (← inferType binds[k]!)
+    let isNat := (← whnf bty.appArg!).isConstOf ``Cleap.Source.Ty.nat
+    if isNat then
+      let hereT ← if (scalarRoots.find? (·.1 == k)).isSome then
+          `(tactic| (cases $hI:ident; exact Cleap.Bridge.PairEnvAtomMixed.scalar_read $hσI (by decide)))
+        else `(tactic| cases $hI:ident)
+      readsTac ← `(tactic| cases $uI:ident with
+        | here => $hereT:tactic
+        | there $uI:ident => $readsTac:tactic)
+    else
+      readsTac ← `(tactic| cases $uI:ident with
+        | there $uI:ident => $readsTac:tactic)
+  let readsS ← `((by intro $uI:ident $iI:ident $hI:ident; $readsTac))
   let gsa ← if single then
       `(fun _ σ hσ ht => Cleap.Bridge.PairEnvAtom.GSA (x := $xS) hσ $hqS rfl $pjS $coefS $constS $relS ht)
+    else if hasScalar then
+      `(fun _ σ $hσI:ident ht => Cleap.Bridge.PairEnvAtomMixed.GSAm (α₁ := Cleap.Std.N.L)
+        (α₂ := Cleap.Std.N.L) (x := $xS) (outer := $outerS) $hσI $hqS rfl $readsS $ksS $opsS rfl
+        $relS $constS ht)
     else
       `(fun _ σ hσ ht => Cleap.Bridge.PairEnvAtom.GSAs (α₁ := Cleap.Std.N.L) (α₂ := Cleap.Std.N.L)
         (x := $xS) hσ $hqS rfl $ksS $opsS rfl $relS $constS ht)
   let gca ← if single then
       `(fun _ σ hσ d => Cleap.Bridge.PairEnvAtom.GCA (x := $xS) hσ $hqS rfl $pjS $coefS $constS $relS d)
+    else if hasScalar then
+      `(fun _ σ $hσI:ident d => Cleap.Bridge.PairEnvAtomMixed.GCAm (α₁ := Cleap.Std.N.L)
+        (α₂ := Cleap.Std.N.L) (x := $xS) (outer := $outerS) $hσI $hqS rfl $readsS $ksS $opsS rfl
+        $relS $constS d)
     else
       `(fun _ σ hσ d => Cleap.Bridge.PairEnvAtom.GCAs (α₁ := Cleap.Std.N.L) (α₂ := Cleap.Std.N.L)
         (x := $xS) hσ $hqS rfl $ksS $opsS rfl $relS $constS d)
@@ -667,14 +756,22 @@ def jointParts (q : Name) (P gE CE T : Expr) (shape : Bool) : TermElabM JointPar
   let hPS ← `(fun n σ w _ => by
         show KicsLean.JointSem.semA σ ($(mkCIdent (q ++ `L)) n KicsLean.Supply.root) = _ ↔ _
         rw [$shapeId:ident n]
-        exact Cleap.Bridge.PairEnvAtom.guard_atom_value σ $gS _ $naR w)
+        exact $(mkCIdent (if numResult then ``Cleap.Bridge.PairEnvAtomMixed.guard_atom_value_n
+          else ``Cleap.Bridge.PairEnvAtom.guard_atom_value)) σ $gS _ $naR w)
   let readText := String.intercalate ", " (← posted.toList.mapM fun t => do
     let (_, a) ← view t
-    let (_, ia) ← view a[a.size - 2]!
-    return toString (← natLit ia[0]!))
+    let (ic, ia) ← view a[a.size - 2]!
+    if ic == ``KicsLean.ID.arg then
+      let k ← natLit ia[0]!
+      return if hasScalar then s!"field {k}" else toString k
+    let some r ← progRoot a[a.size - 2]! | return "?"
+    return s!"the number on {r}")
   let guardText := if single then
       s!"an atom on field {idx} of the pair on {p} (GSA, GCA; keeps the realisation)"
     else
+      if hasScalar then
+        s!"an atom of {ops.size} terms ({readText}; fields of the pair on {p}) (GSAm, GCAm; keeps the realisation)"
+      else
       s!"an atom of {ops.size} terms on fields {readText} of the pair on {p} (GSAs, GCAs; keeps the realisation)"
   let realText := String.intercalate ", " <| (List.range nb).map fun i =>
     match s[i]! with
@@ -694,6 +791,9 @@ def jointParts (q : Name) (P gE CE T : Expr) (shape : Bool) : TermElabM JointPar
     cR := ← `(fun _ σ w hσ d => $fcR σ w hσ d)
     root := p
     nb := nb
+    binds := jrs
+    realPrefix := prefixes
+    numResult := numResult
     report := m!"key: {shapeName}; realisation: {realText}\n\
       guard: {guardText}\n\
       result: keeps the realisation" }

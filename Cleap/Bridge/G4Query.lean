@@ -55,11 +55,12 @@ noncomputable section
 
 /-! ## T1 (G4.0): what still refuses -/
 
-/-- A pair input next to a number input. -/
+/-- A pair input next to a number input. Since step G7.3 the joint route reads it; without the
+joint readers' key equation the request keeps its own error (H2). -/
 @[logic] def mixed : N × N := let p : N × N := free; let x : N := free; atom!(x ≤ p.1) &> p
 
 /--
-error: #logic_graph: the public binder(s) [p] have pair type: step G4 reads one public pair, the query's first leading unknown and its only public binder (several named inputs with a pair among them are G4.6, not done)
+error: #logic_graph: the pair's joint readers (as for `#logic_pair_source`) refuse: `Cleap.Bridge.G4Query.mixed.guard_shape` is missing: run `#logic_pair_source Cleap.Bridge.G4Query.mixed` first
 -/
 #guard_msgs in
 #logic_graph mixed public p x
