@@ -150,7 +150,7 @@ info: #logic_graph Cleap.Bridge.G1Query.succFree: 1 public binder(s), in source 
   x: leading unknown 0, root [0]
 private leading unknowns: [y (1)]
 names: read off the binders of `LogicSkel.Cleap.Bridge.G1Query.succFree`, as the elaborator recorded them; positions and roots are checked by the kernel (`Cleap.Bridge.G1Query.succFree.opened`, `Cleap.Bridge.G1Query.succFree.pubsTyped`)
-Cleap.Bridge.G1Query.succFree.graph_iff: not generated: the body is not a guard of atoms over the public input with a result built from it (a local binding or a private unknown before the result); the claims stay over the source term
+succFree.graph_iff: at the input x, the number v is in the graph exactly when v = x + 1 (on numbers: the private unknown is the result, removed by the one-point rule)
 added: [Cleap.Bridge.G1Query.succFree.pubs,
  Cleap.Bridge.G1Query.succFree.sel,
  Cleap.Bridge.G1Query.succFree.body,
@@ -159,7 +159,8 @@ added: [Cleap.Bridge.G1Query.succFree.pubs,
  Cleap.Bridge.G1Query.succFree.pubsTyped,
  Cleap.Bridge.G1Query.succFree.pubsNodup,
  Cleap.Bridge.G1Query.succFree.pub,
- Cleap.Bridge.G1Query.succFree.pubTyped]
+ Cleap.Bridge.G1Query.succFree.pubTyped,
+ Cleap.Bridge.G1Query.succFree.graph_iff]
 -/
 #guard_msgs in
 #logic_graph succFree public x
@@ -171,7 +172,8 @@ Cleap.Bridge.G1Query.succFree.snd: derived from Cleap.Bridge.G1Query.succFree.sn
 added: [Cleap.Bridge.G1Query.succFree.sndAt,
  Cleap.Bridge.G1Query.succFree.graphSound,
  Cleap.Bridge.G1Query.succFree.soundAt,
- Cleap.Bridge.G1Query.succFree.snd]
+ Cleap.Bridge.G1Query.succFree.snd,
+ Cleap.Bridge.G1Query.succFree.soundAtRead]
 -/
 #guard_msgs in
 #logic_graph_sound succFree
@@ -184,7 +186,8 @@ Cleap.Bridge.G1Query.succFree.cmpF: derived from Cleap.Bridge.G1Query.succFree.c
 added: [Cleap.Bridge.G1Query.succFree.cmpAt,
  Cleap.Bridge.G1Query.succFree.cmpF,
  Cleap.Bridge.G1Query.succFree.graphCovers,
- Cleap.Bridge.G1Query.succFree.coversAt]
+ Cleap.Bridge.G1Query.succFree.coversAt,
+ Cleap.Bridge.G1Query.succFree.coversAtRead]
 -/
 #guard_msgs in
 #logic_graph_covers succFree
