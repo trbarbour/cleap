@@ -9,8 +9,8 @@ doc/TASK-E8.md T1–T3. The rollback checks of the generators that `Cleap.Bridge
 fixtures for are there, each before its registration fixture (the retry); the pair-source emitter's
 is here. Every fixture below runs in `#e8_dry … #e8_dry_end`, so this module keeps no declaration.
 
-* **T1** `#e8_rollback` for `#logic_pair_source`, then `#e8_rollback_complete`: every generator of
-  E8.1's list (`Cleap.Bridge.E8Rollback.multiDeclarationGenerators`) has a passing check.
+* **T1** `#e8_rollback` for `#logic_pair_source` (`#e8_rollback_complete`, the check that every
+  generator of E8.1's list has a passing check, runs in `Cleap/Bridge/E9Tests.lean`).
 * **T2** `#logic_derive_claims`: a conflict at the start (a name held by a hand theorem) adds nothing;
   a failure injected in the emission of the second claim (`sound`, after `certified` was committed)
   rolls back that claim alone, and the claim that needs it (`correct`) is absent; coverage, which
@@ -33,11 +33,8 @@ info: rollback: command `Cleap.Meta.PairEnvEmit.elabLogicPairSource`: the inject
 #e8_rollback command Cleap.Meta.PairEnvEmit.elabLogicPairSource in
 #logic_pair_source qa
 
-/--
-info: rollback: all 13 generators that emit several declarations leave nothing after an injected failure, and a retry succeeds
--/
-#guard_msgs in
-#e8_rollback_complete
+-- `#e8_rollback_complete` runs in `Cleap/Bridge/E9Tests.lean` since step E9.2, which imports the
+-- rollback checks of the pair elaborators (`Cleap/Bridge/G4Query.lean`) besides these.
 
 /-! ## T2: a conflict at the start -/
 

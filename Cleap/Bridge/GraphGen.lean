@@ -73,6 +73,7 @@ def addGenDef (cmd n : Name) (ty val : Expr) (bundle : Bool := false) : MetaM Un
   let ty ← instantiateMVars ty
   let val ← instantiateMVars val
   if ty.hasMVar || val.hasMVar then refuseG cmd m!"internal: `{n}` is not fully determined"
+  Cleap.Meta.PairGen.checkNoOrphanMatcher n ty val
   addDecl (Declaration.defnDecl
     { name := n, levelParams := [], type := ty, value := val, hints := ReducibilityHints.abbrev,
       safety := DefinitionSafety.safe })
@@ -80,6 +81,9 @@ def addGenDef (cmd n : Name) (ty val : Expr) (bundle : Bool := false) : MetaM Un
   -- axiom-free definitions.
   if bundle then Cleap.Meta.recordGeneratedProofs #[n] else Cleap.Meta.recordGenerated #[n]
   Cleap.Meta.recordDeclOrigin n cmd
+  -- Test hooks (doc/TASK-E9.md W2): an injected failure after a declaration, after a bundle.
+  Cleap.Meta.Atomic.checkpoint "decl"
+  if bundle then Cleap.Meta.Atomic.checkpoint "bundle"
 
 /-- Adds a generated theorem and records its origin. -/
 def addGenThm (cmd n : Name) (ty val : Expr) : MetaM Unit := do

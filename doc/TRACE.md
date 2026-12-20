@@ -2353,3 +2353,17 @@ Follows `doc/TASK-G5.md`; report `doc/reports/REPORT-G5.md`. G5.0 to G5.4 comple
 | An atom on a projection and a scalar unknown (reader) | B3, G5.4 | `PairEnvAtomMixed.postedTermsM`, `atom_readerM`, `scalar_read`, `GSAm`, `GCAm` |
 | The pair shape, by hand, with asymmetric data | B3 | `G5Pair.soundAtP`, `coversAtP`, `covers22`, `covers33`, `not_graph11`, `refused11` |
 | G4's tutorial and tests unchanged | T4 | full build (`G4Tutorial`, `G4Query` untouched) |
+
+## 127. Step E9 (TASK-E9.md): the new elaborators: registration, rollback, and what a client sees
+
+Complete; `doc/reports/REPORT-E9.md`. No statement changed; nothing renamed; no pin of generated code moved (coverage counts unchanged).
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| E9.1: the generator modules the inventory lists with the examples are enumerated; a module of `Cleap.Meta` or `Cleap.Bridge.*Gen*` with an entry point outside the enumeration fails | D29 (W1, criterion 1) | `exampleGeneratorModules`, `isGeneratorNamed`, `outOfScope`, `#registration_scope` (`Audit/Registration.lean`); 46 entry points and `#registration_complete` in `Cleap/Bridge/E9Tests.lean`; self-test `scripts/test-checks.sh` §6 |
+| T1: `#logic_pair_source` with a declaration left unrecorded fails the registration check; the fix passes | D29 | `cleap.test.dropRecord`, `Atomic.recordable`, `PairGen.addGenTheorem`; `E9Tests` |
+| E9.2: injected failures after the first declaration and after a bundle, inside the pair elaborators; rollback for the generators emitting one declaration | D29 (W1, W2) | `cleap.test.injectAt`, `Atomic.checkpoint` (`Cleap/Meta/Atomic.lean`), calls in `addGenTheorem` and `GraphGen.addGenDef`; `#e8_rollback … at "p"`, `injectionPoints`, `singleDeclarationGenerators`, `#e9_injection_complete` (`Cleap/Bridge/E8Rollback.lean`); T2 in `Cleap/Bridge/G4Query.lean` and `E5Registration.lean` |
+| E9.3: an importing client checks its claims, providers and generated declarations by name; equal counts with one changed line fail | D29, D42 (W3, W4) | `clientView`, `#client_expect`; T3 and T4 in `E9Tests` |
+| E9.4: test-only options set only in fixtures, by a text check that proves nothing about clients | D29 (W5) | `scripts/test-checks.sh` §10 with T5; `doc/CHECKS.md` CT2 |
+| E9.5: `statementDiff` says whether heads or argument counts differ, and shows both statements | D41 (W6) | `StmtMismatch`, `statementDiff`, `statementDiffLines` (`Cleap/Meta/Capability.lean`); T6 in `E9Tests`; pins in `CapabilityFixtures`, `ClaimsTypingTests` |
+| E9.6: a generated term with a matcher that belongs to no declaration is refused at emission | D29 (W7) | `checkNoOrphanMatcher` (`Cleap/Meta/PairTarget.lean`), called by `addGenTheorem`, `GraphGen.addGenDef`; `E9Tests` |
