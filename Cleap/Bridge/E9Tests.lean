@@ -4,6 +4,7 @@ import Cleap.Bridge.B8Client
 import Cleap.Bridge.PairEnvAtomMixed
 import Cleap.Bridge.G6Tests
 import Cleap.Bridge.R1Tests
+import Cleap.Bridge.E5Fixtures
 import Cleap.Bridge.E10Tests
 -- These tests pin the long reports (step U1.3: the short mode is the default).
 set_option cleap.messages.long true
