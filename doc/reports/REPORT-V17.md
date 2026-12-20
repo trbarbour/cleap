@@ -1,6 +1,6 @@
 # Report: step V17 (what identifies a use: renaming, permutation, and a link from the lifted body)
 
-20 December 2026 · brief: `doc/TASK-V17.md` · design: `doc/DESIGN.md` Q25 · code: `Cleap/Bridge/Regions.lean` (section "Step V17"), `Cleap/Meta/CaseTree.lean` (`LamSupply`, `LiftSummary.lamSupply`, `freshLam`), `Cleap/Meta/Lift.lean` (`liftLambda`, under-applied calls), `Cleap/Meta/PairTarget.lean` (`#logic_summary` emits `u.lam<i>.supply`) · tests: `Cleap/Bridge/V10Tests.lean`, section `V17`; registration and rollback fixtures in `Cleap/Bridge/E5Registration.lean` · trace: `doc/trace/V17.md` (section 137 of the old `doc/TRACE.md`)
+20 December 2026 · brief: `doc/TASK-V17.md` · design: `doc/DESIGN.md` Q25 · code: `Cleap/Bridge/Regions.lean` (section "Step V17"), `Cleap/Meta/CaseTree.lean` (`LamSupply`, `LiftSummary.lamSupply`, `freshLam`), `Cleap/Meta/Lift.lean` (`liftLambda`, under-applied calls), `Cleap/Meta/PairTarget.lean` (`#logic_summary` emits `u.lam<i>.supply`) · tests: `Cleap/Bridge/V10Tests.lean`, section `V17`; registration and rollback fixtures in `Cleap/Bridge/E5Registration.lean` · trace: TRACE V17 (`doc/trace/V17.md`)
 
 **Status: V17.1 to V17.5 complete. L1 and L2 are proved in general. L3 holds for V15's and V16's fixtures, at test level.** No statement of V13, V15 or V16 is weakened: their definitions and theorems are unchanged. The only V16 outputs that moved are four `#logic_summary` pins, which now also list the new `u.lam0.supply` declaration. Axioms are unchanged: every new theorem depends on at most `[propext, Quot.sound]`.
 
