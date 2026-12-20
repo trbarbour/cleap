@@ -1,6 +1,7 @@
 import Cleap.Bridge.G4Tutorial
 import Cleap.Bridge.NegReply
 import Audit.Registration
+import Cleap.Bridge.E8Rollback
 
 /-!
 # Cleap.Bridge.G4Query: the milestone, a public pair with a positive and a negative request (step G4; T1–T4, T6)
@@ -87,12 +88,46 @@ error: #logic_graph_sound: missing [Cleap.Bridge.G4Query.mixed.pubs,
 The pair route's elaborators live in `Cleap.Bridge.GraphGenPair`, outside the library's generator
 modules, so the registration fixtures of `Cleap/Bridge/E5Registration.lean` do not enumerate them
 (as for `#logic_pair_source`, whose fixture is in `Cleap/Bridge/B8Client.lean`). Each request is
-checked here: everything it adds is recorded. -/
+checked here: everything it adds is recorded.
+
+Step E9.2 (doc/TASK-E9.md W1, W2, T2): before each registration fixture (which is also the retry
+under the same names), the rollback checks of the same request: a kernel failure injected after the
+generator's own work (step E8), after its first declaration (`at "decl"`) and, for the graph request,
+which emits two bundles (`q.env`, `q.graph`), after the first bundle (`at "bundle"`). Each leaves no
+declaration, no recovery axiom and no extension entry, and the retry adds the request's declarations. -/
 
 /-- The query of the pair route's fixtures: one public pair, read by the joint readers. -/
 @[logic] def qp : N × N := let p : N × N := free; atom!(2 ≤ p.1) &> p
 
+/--
+info: rollback: command `Cleap.Meta.PairEnvEmit.elabLogicPairSource`: the injected kernel failure after its first declaration left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 2 declarations
+-/
+#guard_msgs in
+#e8_rollback command Cleap.Meta.PairEnvEmit.elabLogicPairSource at "decl" in
 #logic_pair_source qp
+
+#logic_pair_source qp
+
+/--
+info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraphPair`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 8 declarations
+-/
+#guard_msgs in
+#e8_rollback command Cleap.Bridge.GraphGenPair.elabLogicGraphPair in
+#logic_graph qp public p
+
+/--
+info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraphPair`: the injected kernel failure after its first declaration left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 8 declarations
+-/
+#guard_msgs in
+#e8_rollback command Cleap.Bridge.GraphGenPair.elabLogicGraphPair at "decl" in
+#logic_graph qp public p
+
+/--
+info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraphPair`: the injected kernel failure after its first bundle left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 8 declarations
+-/
+#guard_msgs in
+#e8_rollback command Cleap.Bridge.GraphGenPair.elabLogicGraphPair at "bundle" in
+#logic_graph qp public p
 
 /--
 info: #logic_graph Cleap.Bridge.G4Query.qp: 1 public binder, a pair (step G4; the joint route):
@@ -123,6 +158,20 @@ info: registration: command `Cleap.Bridge.GraphGenPair.elabLogicGraphPair`: reco
 #logic_graph qp public p
 
 /--
+info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraphSoundPair`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 3 declarations
+-/
+#guard_msgs in
+#e8_rollback command Cleap.Bridge.GraphGenPair.elabLogicGraphSoundPair in
+#logic_graph_sound qp
+
+/--
+info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraphSoundPair`: the injected kernel failure after its first declaration left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 3 declarations
+-/
+#guard_msgs in
+#e8_rollback command Cleap.Bridge.GraphGenPair.elabLogicGraphSoundPair at "decl" in
+#logic_graph_sound qp
+
+/--
 info: #logic_graph_sound Cleap.Bridge.G4Query.qp: a public pair at [0]; one application of `Cleap.Bridge.Graph.graphSound_of_readers` to the joint readers
 Cleap.Bridge.G4Query.qp.soundOfGraph: the closed source soundness, by hiding the input (`sourceSound_of_graphSound_real`)
 added: [Cleap.Bridge.G4Query.qp.graphSound, Cleap.Bridge.G4Query.qp.soundAt, Cleap.Bridge.G4Query.qp.soundOfGraph]
@@ -135,6 +184,20 @@ info: registration: command `Cleap.Bridge.GraphGenPair.elabLogicGraphSoundPair`:
 #guard_msgs in
 #registration_check command Cleap.Bridge.GraphGenPair.elabLogicGraphSoundPair in
 #logic_graph_sound qp
+
+/--
+info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraphCoversPair`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 3 declarations
+-/
+#guard_msgs in
+#e8_rollback command Cleap.Bridge.GraphGenPair.elabLogicGraphCoversPair in
+#logic_graph_covers qp
+
+/--
+info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraphCoversPair`: the injected kernel failure after its first declaration left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 3 declarations
+-/
+#guard_msgs in
+#e8_rollback command Cleap.Bridge.GraphGenPair.elabLogicGraphCoversPair at "decl" in
+#logic_graph_covers qp
 
 /--
 info: #logic_graph_covers Cleap.Bridge.G4Query.qp at Cleap.Bridge.defaultSchedule: a public pair at [0]; one application of `Cleap.Bridge.Graph.graphCovers_of_readers` to the joint readers, which keep the valuation (`Keeps`, M1), from the schedule facts `Cleap.Bridge.defaultSchedule_resource` and `Cleap.Bridge.defaultSchedule_leaf`

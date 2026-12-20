@@ -45,6 +45,8 @@ error: logic: `Cleap.Bridge.CapabilityFixtures.c2_true` does not state the capab
       ((Tm.zero.choice Tm.one).caseBit Tm.one Tm.zero))
     Faithful.enc e2b.L
 A theorem about another term or encoding registers as `paired`; an equivalence with `source% Cleap.Bridge.e2b` gives the fixed statement (`Cleap.Bridge.SourceLevel.of_obs_iff`).
+the parts can't be compared: the statements have different heads: `Cleap.Bridge.SourceLevelRaw` in the theorem's type, `Cleap.Bridge.SourceLevel` rebuilt here; the theorem's whole type:
+  SourceLevelRaw Tm.zero constEnc e2b.L
 -/
 #guard_msgs in
 attribute [logic_capability e2b source] c2_true
@@ -71,6 +73,8 @@ error: logic: `Cleap.Bridge.CapabilityFixtures.c3_true` does not state the capab
       ((Tm.zero.choice Tm.one).caseBit Tm.one Tm.zero))
     Faithful.enc e2b.L
 A theorem about another term or encoding registers as `paired`; an equivalence with `source% Cleap.Bridge.e2b` gives the fixed statement (`Cleap.Bridge.SourceLevel.of_obs_iff`).
+the parts can't be compared: the statements have different heads: `Cleap.Bridge.SourceLevelRaw` in the theorem's type, `Cleap.Bridge.SourceLevel` rebuilt here; the theorem's whole type:
+  SourceLevelRaw Tm.coin Faithful.enc e2b.L
 -/
 #guard_msgs in
 attribute [logic_capability e2b source] c3_true
@@ -120,6 +124,11 @@ error: logic: `Cleap.Bridge.CapabilityFixtures.c5_true` does not state the capab
       ((Tm.zero.choice Tm.one).caseBit Tm.one Tm.zero))
     Faithful.enc e2b.L
 A theorem about another term or encoding registers as `paired`; an equivalence with `source% Cleap.Bridge.e2b` gives the fixed statement (`Cleap.Bridge.SourceLevel.of_obs_iff`).
+the parts can't be compared: the statements have different heads: `Cleap.Bridge.SourceLevelRaw` in the theorem's type, `Cleap.Bridge.SourceLevel` rebuilt here; the theorem's whole type:
+  SourceLevelRaw
+    ((Tm.zero.choice Tm.one).caseBit ((Tm.zero.choice Tm.one).caseBit Tm.zero Tm.one)
+      ((Tm.zero.choice Tm.one).caseBit Tm.one Tm.zero))
+    swapEnc e2b.L
 -/
 #guard_msgs in
 attribute [logic_capability e2b source] c5_true

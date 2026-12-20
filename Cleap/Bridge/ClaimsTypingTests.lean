@@ -66,6 +66,8 @@ theorem hOff_cert : Certified hOff.ctx (ofConst hOff.L) :=
 /--
 error: logic: `Cleap.Bridge.ClaimsTypingTests.hOff_true` does not state the capability `certified` of `Cleap.Bridge.TypingSourceTests.hOff`; expected
   Certified hOff.ctx fun n s => hOff.L n
+the parts can't be compared: the statements have different heads: `True` in the theorem's type, `Cleap.Bridge.Certified` rebuilt here; the theorem's whole type:
+  True
 -/
 #guard_msgs in
 attribute [logic_capability Cleap.Bridge.TypingSourceTests.hOff certified] hOff_true
