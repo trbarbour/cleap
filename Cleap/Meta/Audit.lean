@@ -138,30 +138,44 @@ constants whose walk is in progress. -/
 structure AxiomMemo where
   done : Std.HashMap Name (Array Name) := {}
   active : NameSet := {}
+  deriving Inhabited
 
 /-- WellTypedValuation union without duplicates. -/
 def unionNames (a b : Array Name) : Array Name :=
   (b.foldl (fun acc n => if acc.contains n then acc else acc.push n) a).qsort Name.lt
 
-/-- The walk of `axiomsOf`: the axioms found, and the constants still in progress that the walk
-read (so the axioms may be fewer than a fresh walk's; the result is cached only when none). -/
-partial def axiomsWalkBy (env : Environment) (used : ConstantInfo → NameSet) (n : Name) :
-    StateM AxiomMemo (Array Name × NameSet) := do
+/-- **The marked-constants walk**, shared by checks 1, 2 and 3: from `n`, the constants reached
+through `step` that `step` marks, sorted by name, and the constants still in progress that the walk
+read (the result is cached only when there are none, rule R8). `step c` gives the constants the walk
+follows from `c` and whether `c` is marked, or `none` for a name that is not declared. Check 3 and
+check 2 mark the axioms and follow every used constant (`axiomsWalkBy`); check 1 marks a direct use
+of well-founded recursion and follows only constants in its scope (`structuralViolationsM`). Each
+caller keeps its own `AxiomMemo`, whose `active` set is empty between roots. The result is a fact
+about `n` and `step` alone, which is why one memo serves every root of a run. -/
+partial def marksWalk {m : Type → Type} [Monad m] (step : Name → m (Option (Array Name × Bool)))
+    (n : Name) : StateT AxiomMemo m (Array Name × NameSet) := do
   if let some axs := (← get).done[n]? then return (axs, {})
   -- Met again during its own walk: nothing here, and the caller's result is not final.
   if (← get).active.contains n then return (#[], NameSet.empty.insert n)
-  let some ci := env.find? n | return (#[], {})
-  modify fun m => { m with active := m.active.insert n }
-  let mut axs : Array Name := if ci matches .axiomInfo _ then #[n] else #[]
+  let some (cs, marked) ← (step n : m _) | return (#[], {})
+  modify fun s => { s with active := s.active.insert n }
+  let mut axs : Array Name := if marked then #[n] else #[]
   let mut opens : NameSet := {}
-  for c in (used ci).toList do
-    let (a, o) ← axiomsWalkBy env used c
+  for c in cs do
+    let (a, o) ← marksWalk step c
     axs := unionNames axs a
     opens := o.foldl (·.insert ·) opens
   opens := opens.erase n
-  modify fun m => { m with active := m.active.erase n }
-  if opens.isEmpty then modify fun m => { m with done := m.done.insert n axs }
+  modify fun s => { s with active := s.active.erase n }
+  if opens.isEmpty then modify fun s => { s with done := s.done.insert n axs }
   return (axs, opens)
+
+/-- The walk of `axiomsOf`: the axioms found, and the constants still in progress that the walk
+read (so the axioms may be fewer than a fresh walk's; the result is cached only when none). -/
+def axiomsWalkBy (env : Environment) (used : ConstantInfo → NameSet) (n : Name) :
+    StateM AxiomMemo (Array Name × NameSet) :=
+  marksWalk (m := Id) (fun c => (env.find? c).map fun ci =>
+    ((used ci).toList.toArray, ci matches .axiomInfo _)) n
 
 /-- The walk of `axiomsOf`, through every constant a constant uses. -/
 def axiomsWalk (env : Environment) (n : Name) : StateM AxiomMemo (Array Name × NameSet) :=
@@ -510,6 +524,10 @@ structure ScopeMemo where
   key : UInt64 := 0
   /-- Constant ↦ whether it is in that scope. -/
   results : Std.HashMap Name Bool := {}
+  /-- Check 1's walk memo (`structuralViolationsM`): constant ↦ the violations reachable from it
+  through constants in that scope. Its own memo, never check 2's or check 3's: it follows other
+  constants and marks other ones. -/
+  violations : AxiomMemo := {}
   deriving Inhabited
 
 /-- The memo for the scope `key`: the same memo when its key is `key`, otherwise an empty one. -/
@@ -539,25 +557,23 @@ scope test computed once per constant for the run's fixed scope, not once per ro
 it. The walk and its result are those of `structuralViolations` (the reference, kept for
 `#audit_struct_equal`). Without these memos check 1 took about 97% of `Cleap.Bridge.AuditAll`'s
 time (989 s in CI): every generated proof walks into library lemmas, and each visit re-read a
-large proof term and tested the scope of every constant it uses. `key` must be
+large proof term and tested the scope of every constant it uses. Until 20 December each root still
+walked its whole closure in scope afresh, 83% of the audit's heartbeats (879,384k of about
+1,061,000k); now the violations reachable from each constant are memoised too, through the walk of
+check 3 (`marksWalk`, rule R8), for the run's one scope (`ScopeMemo.violations`). `key` must be
 `scopeKey generated lib`, and the caller's scope memo must be fresh for this scope (M7 of
 doc/TASK-E7.md); the memo is also reset when its key differs (Q4). -/
 def structuralViolationsM (env : Environment) (generated : NameSet) (n : Name)
     (lib : NameSet := Cleap.Meta.Inventory.librarySet) (key : UInt64 := scopeKey generated lib) :
     StateM (StructMemo × ScopeMemo) (Array Name) := do
   modify fun (sm, sc) => (sm, sc.forScope key)
-  let mut seen : NameSet := {}
-  let mut todo := [n]
-  let mut bad : Array Name := #[]
-  while !todo.isEmpty do
-    let m := todo.head!
-    todo := todo.tail!
-    if seen.contains m then continue
-    seen := seen.insert m
+  -- The walk follows `m`'s used constants in its scope and marks `m` if it uses well-founded
+  -- recursion directly; the root itself is walked whatever its scope, as in the reference.
+  let step (m : Name) : StateM (StructMemo × ScopeMemo) (Option (Array Name × Bool)) := do
     let (sm, sc) ← get
-    let (some (cs, direct), sm) := (structUsed env m).run sm | set (sm, sc); continue
+    let (some (cs, direct), sm) := (structUsed env m).run sm | set (sm, sc); return none
     set (sm, sc)
-    if direct && !bad.contains m then bad := bad.push m
+    let mut follow : Array Name := #[]
     for c in cs do
       let inScope ← match (← get).2.find? key c with
         | some b => pure b
@@ -565,8 +581,13 @@ def structuralViolationsM (env : Environment) (generated : NameSet) (n : Name)
           let b := inGeneratedScope env generated c lib
           modify fun (sm, sc) => (sm, sc.insert key c b)
           pure b
-      if inScope && !seen.contains c then todo := c :: todo
-  return bad.qsort Name.lt
+      if inScope then follow := follow.push c
+    return some (follow, direct)
+  let ((bad, _), memo) ← (marksWalk step n).run (← get).2.violations
+  -- R8 leaves nothing in progress once the root's walk returns (Fable, 20 December).
+  assert! memo.active.isEmpty
+  modify fun (sm, sc) => (sm, { sc with violations := memo })
+  return bad
 
 /-- The violations of one recorded declaration, and its profile. `proof` selects the rules of
 `generatedProofExt` (a theorem is allowed, and profile `classical` at most). -/
