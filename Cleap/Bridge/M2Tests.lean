@@ -313,7 +313,8 @@ a table selects roots: subproofs come from the library's rules ([guardAtom,
  caseSucc,
  pairFst,
  pairSnd,
- valueGuard]), enabled or not
+ valueGuard,
+ outsideImage]), enabled or not
 checker: the library's table checker (a search by root, exact for the table at every input)
 read from the graph's record: the selection Cleap.Bridge.M2Tests.regS.pubs and the opened body Cleap.Bridge.M2Tests.regS.body (the query is built from them, NegQuery.ofNumSel: each public value on its root, the environment the positive side's)
 claims: Cleap.Bridge.M2Tests.regS.negSound (negSound), Cleap.Bridge.M2Tests.regS.negCoversRules (coversRules), registered against Cleap.Bridge.M2Tests.regS.negSpec, about the run Cleap.Bridge.M2Tests.regS.negRun; refComplete is not registered (not proved for this table)

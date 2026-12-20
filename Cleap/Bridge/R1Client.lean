@@ -42,7 +42,8 @@ a table selects roots: subproofs come from the library's rules ([guardAtom,
  caseSucc,
  pairFst,
  pairSnd,
- valueGuard]), enabled or not
+ valueGuard,
+ outsideImage]), enabled or not
 checker: the library's table checker (a search by root, exact for the table at every input)
 read from the graph's record: Cleap.Bridge.G4Tutorial.qa.env, Cleap.Bridge.G4Tutorial.qa.real (the joint readers are not rebuilt)
 claims: Cleap.Bridge.G4Tutorial.qa.negSound (negSound), Cleap.Bridge.G4Tutorial.qa.negCoversRules (coversRules), registered against Cleap.Bridge.G4Tutorial.qa.negSpec, about the run Cleap.Bridge.G4Tutorial.qa.negRun; refComplete is not registered (not proved for this table)
@@ -148,7 +149,7 @@ theorem noRule27 (v : Val (.pair .nat .nat)) : ¬ qa.negSpec.negEv ρ27 v := by
   cases c with
   | inl c =>
     exact qa.negChecker.absent_exact rfl (by decide +kernel) (.inl c) hc rfl (fun _ => h)
-  | inr c => cases c; exact absurd hc (by decide +kernel)
+  | inr c => cases c <;> exact absurd hc (by decide +kernel)
 
 /-- **A4.** The library's table checker is exact for the table at the input (so "nothing" means "no
 rule of the table applies"), and the table is not refutation complete: `(2, 8)` at `(2, 7)` is

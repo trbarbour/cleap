@@ -161,7 +161,8 @@ a table selects roots: subproofs come from the library's rules ([guardAtom,
  caseSucc,
  pairFst,
  pairSnd,
- valueGuard]), enabled or not
+ valueGuard,
+ outsideImage]), enabled or not
 checker: a supplied checker over step A1's roots, sound by root; its knowledge of the table is not supplied
 read from the graph's record: Cleap.Bridge.R1Tests.qt6.env, Cleap.Bridge.R1Tests.qt6.real (the joint readers are not rebuilt)
 claims: Cleap.Bridge.R1Tests.qt6.negSound (negSound), Cleap.Bridge.R1Tests.qt6.negCoversRules (coversRules), registered against Cleap.Bridge.R1Tests.qt6.negSpec, about the run Cleap.Bridge.R1Tests.qt6.negRun; refComplete is not registered (not proved for this table)
@@ -226,7 +227,8 @@ a table selects roots: subproofs come from the library's rules ([guardAtom,
  caseSucc,
  pairFst,
  pairSnd,
- valueGuard]), enabled or not
+ valueGuard,
+ outsideImage]), enabled or not
 checker: a supplied checker over step A1's roots, sound by root and exact for the table at every input where the table enables no value rule
 read from the graph's record: Cleap.Bridge.R1Tests.qt7.env, Cleap.Bridge.R1Tests.qt7.real (the joint readers are not rebuilt)
 claims: Cleap.Bridge.R1Tests.qt7.negSound (negSound), Cleap.Bridge.R1Tests.qt7.negCoversRules (coversRules), registered against Cleap.Bridge.R1Tests.qt7.negSpec, about the run Cleap.Bridge.R1Tests.qt7.negRun; refComplete is not registered (not proved for this table)
@@ -274,7 +276,8 @@ error: #logic_neg_table: unknown rule `wrongFirst`: the library's rules are [gua
  caseSucc,
  pairFst,
  pairSnd,
- valueGuard]
+ valueGuard,
+ outsideImage]
 -/
 #guard_msgs in
 #logic_neg_table qt1 rules [guardAtom, wrongFirst]
@@ -341,7 +344,8 @@ a table selects roots: subproofs come from the library's rules ([guardAtom,
  caseSucc,
  pairFst,
  pairSnd,
- valueGuard]), enabled or not
+ valueGuard,
+ outsideImage]), enabled or not
 checker: the library's table checker (a search by root, exact for the table at every input)
 read from the graph's record: Cleap.Bridge.R1Tests.qr.env, Cleap.Bridge.R1Tests.qr.real (the joint readers are not rebuilt)
 claims: Cleap.Bridge.R1Tests.qr.negSound (negSound), Cleap.Bridge.R1Tests.qr.negCoversRules (coversRules), registered against Cleap.Bridge.R1Tests.qr.negSpec, about the run Cleap.Bridge.R1Tests.qr.negRun; refComplete is not registered (not proved for this table)

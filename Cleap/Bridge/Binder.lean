@@ -428,7 +428,7 @@ end Hole
 
 Step M1's record read its one public number through the hole binder `holeB N.L`; since step R4.2 the
 selection route reads it through `numB`. The two decoders differ off the domain (a malformed root:
-`valOf` gives `⊥`, `gval` a partial number), and they agree on typed admissible valuations, which is
+`valOf` gives `⊥`, `gval` a successor of `⊥`), and they agree on typed admissible valuations, which is
 all a reply reads. -/
 
 theorem num_eq_gn : ∀ k, KicsLean.num k = gn k

@@ -45,7 +45,8 @@ def libANames : List (String × Name) :=
 beside the value guard), each with the term of its root in the sum. -/
 def libNames : List (String × Term) :=
   libANames.map (fun (l, c) => (l, Unhygienic.run `(Sum.inl $(mkCIdent c)))) ++
-    [("valueGuard", Unhygienic.run `(Sum.inr Cleap.Bridge.ValRule.ValRoot.valueGuard))]
+    [("valueGuard", Unhygienic.run `(Sum.inr Cleap.Bridge.ValRule.ValRoot.valueGuard)),
+      ("outsideImage", Unhygienic.run `(Sum.inr Cleap.Bridge.ValRule.ValRoot.outsideImage))]
 
 /-- The names the command emits for the query `q`. -/
 def tableNames (q : Name) : List Name :=
@@ -221,6 +222,14 @@ def runTable (q : Name) (rules : Array Name) (sup? : Option (Term × Term × Opt
       (← `(∀ $binders*, Cleap.Bridge.NegTable.Inp.env ($(id `input) $xs*) =
         Cleap.Bridge.Graph.Sel.extend $(id `sel) $penv Cleap.Source.Env.nil))
       (← `(fun $xs* => rfl))
+  -- R4.3 (Fable's ruling 1 on R4): value roots only where the image reader reads the body.
+  let valueRules := seen.filter (· ∈ ["valueGuard", "outsideImage"])
+  unless valueRules.isEmpty do
+    let shape ← instantiateMVars (← Term.elabTerm (← `(Cleap.Bridge.ValRule.readsImage ($(id `negQuery)).body)) none)
+    unless (← withTransparency .all (whnf shape)).isConstOf ``Bool.true do
+      refuseG tableCmd m!"the value rules {valueRules} read the result through the image of the \
+        private unknown (`let y := free; guards; R`, with R the unknown, a public variable, zero or \
+        a successor of such); the body of `{q}` has another shape: drop them from the table"
   addGenDefT tableCmd (q ++ `negTable)
     (← `(Cleap.Bridge.NegTable.Table Cleap.Bridge.ValRule.libAV.Root))
     (← `(⟨[$ctors,*], by decide⟩)) (bundle := true)
@@ -327,6 +336,7 @@ def readRoot (e : Expr) : MetaM (Option (Root ⊕ ValRoot)) := do
   if e.isAppOfArity ``Sum.inr 3 then
     let x ← withTransparency .all (whnf e.appArg!)
     if x.isConstOf ``Cleap.Bridge.ValRule.ValRoot.valueGuard then return some (.inr .valueGuard)
+    if x.isConstOf ``Cleap.Bridge.ValRule.ValRoot.outsideImage then return some (.inr .outsideImage)
   return none
 
 /-- The depth bound of the readers below: far above any table (eleven roots) or certificate a
@@ -373,6 +383,7 @@ def readCert (fuel : Nat) (e : Expr) : MetaM (Option (Cert ⊕ ValCert)) := do
   if e.isAppOfArity ``Sum.inr 3 then
     let x ← withTransparency .all (whnf e.appArg!)
     if x.isConstOf ``Cleap.Bridge.ValRule.ValCert.valueGuard then return some (.inr .valueGuard)
+    if x.isConstOf ``Cleap.Bridge.ValRule.ValCert.outsideImage then return some (.inr .outsideImage)
   return none
 
 /-- A list read off a term, by reduction, each element by `f`. -/
@@ -435,6 +446,8 @@ def certStx : Cert ⊕ ValCert → Term
   | .inl c => Unhygienic.run `((Sum.inl $(certStxA c) : Cleap.Bridge.ValRule.libAV.Cert))
   | .inr .valueGuard => Unhygienic.run
       `((Sum.inr Cleap.Bridge.ValRule.ValCert.valueGuard : Cleap.Bridge.ValRule.libAV.Cert))
+  | .inr .outsideImage => Unhygienic.run
+      `((Sum.inr Cleap.Bridge.ValRule.ValCert.outsideImage : Cleap.Bridge.ValRule.libAV.Cert))
 
 open Cleap.Bridge.NegTable (Status) in
 open Cleap.Bridge.AbsRules (Cert) in

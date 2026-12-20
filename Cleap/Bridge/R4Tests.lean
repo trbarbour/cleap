@@ -13,9 +13,14 @@ doc/TASK-R4.md; Fable's ruling 1 on R4 (`/mnt/project-files/r4/fable-ruling.md`)
   (`numB`): the decoders agree on typed admissible valuations (`Graph.holeB_numB_dec`), both read
   totals back, the realisers agree (`Graph.holeB_numB_set`); for `bounded`, the old query and the
   generated one have the same evidence on the domain and the same status at every request.
-* **T2.** A malformed root: `⊥` under one decoder, a partial number under the other, outside the
+* **T2.** A malformed root: `⊥` under one decoder, a successor of `⊥` under the other, outside the
   typed admissible domain, where A1 claims nothing.
 * **T7 (S2, S3).** A duplicate name, an unknown name, no public binder: three messages.
+* **T3 (R4.3, S5-S7).** The mutant returning `lo`: at `(1, 3)` the value 2 is outside the image
+  (`outsideImage`); at `(3, 1)` the value 3 is excluded by absence (`letFree(guardJoint)`).
+* **T4.** R3's `let y := free; guard (y = 0); 1`: 1 is excluded by neither value rule.
+* **The successor** (S7): `let y := free; guard (y ≤ 2); succ y` at 0 (outside), 4 (preimage 3, the
+  guard fails), 2 (a result). Value rules where the reader reads nothing are refused by name.
 -/
 
 open Cleap.Std (N)
@@ -38,7 +43,7 @@ namespace Cleap.Bridge.R4Tests
 #guard_msgs (drop info) in
 #logic_graph_covers second
 #guard_msgs (drop info) in
-#logic_neg_table second rules [guardAtom, letFree, valueGuard]
+#logic_neg_table second rules [guardAtom, letFree, valueGuard, outsideImage]
 
 /--
 info: second.graph_iff : ∀ (x : Nat) (v : Val Source.Ty.nat),
@@ -56,7 +61,7 @@ info: second.graph_iff : ∀ (x : Nat) (v : Val Source.Ty.nat),
 #guard_msgs (drop info) in
 #logic_graph_covers twoPub
 #guard_msgs (drop info) in
-#logic_neg_table twoPub rules [guardAtom, letFree, valueGuard]
+#logic_neg_table twoPub rules [guardAtom, letFree]
 
 /-- The source with the two binders exchanged. -/
 @[logic] def twoPubS : N := let w : N := free; let x : N := free; atom!(x ≤ w) &> w
@@ -158,5 +163,91 @@ error: #logic_graph: name the public binders: `#logic_graph Cleap.Bridge.R4Tests
 -/
 #guard_msgs in
 #logic_graph pq
+
+/-! ## T3 (R4.3, S5-S7): the mutant returning `lo`, two reasons -/
+
+@[logic] def mutLo : N :=
+  let lo : N := free; let hi : N := free; let y : N := free; atom!(lo ≤ y) &> atom!(y ≤ hi) &> lo
+
+#guard_msgs (drop info) in
+#logic_graph mutLo public lo hi
+#guard_msgs (drop info) in
+#logic_neg_table mutLo rules [guardAtom, letFree, valueGuard, outsideImage]
+
+def run3 : RunReport mutLo.ctx mutLo.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
+
+def m13v2 : Request mutLo.negQuery.body := Request.value (mutLo.input 1 3) (.ofNat 2)
+def m31v3 : Request mutLo.negQuery.body := Request.value (mutLo.input 3 1) (.ofNat 3)
+def m31v2 : Request mutLo.negQuery.body := Request.value (mutLo.input 3 1) (.ofNat 2)
+def m13v1 : Request mutLo.negQuery.body := Request.value (mutLo.input 1 3) (.ofNat 1)
+
+/--
+info: certified: this value is excluded, by the rule outsideImage (tree outsideImage; witnessed at the canonical valuation of the input)
+cuts of the round, beside the outcome: none
+-/
+#guard_msgs in
+#logic_neg_show mutLo.reply m13v2 run3
+/--
+info: certified: no result at this input, by the rule letFree (tree letFree(guardJoint); witnessed at the canonical valuation of the input); uses library rules not enabled at the root: guardJoint (a table selects roots; subproofs come from the library)
+cuts of the round, beside the outcome: none
+-/
+#guard_msgs in
+#logic_neg_show mutLo.reply m31v3 run3
+/--
+info: certified: no result at this input, by the rule letFree (tree letFree(guardJoint); witnessed at the canonical valuation of the input); uses library rules not enabled at the root: guardJoint (a table selects roots; subproofs come from the library)
+cuts of the round, beside the outcome: none
+-/
+#guard_msgs in
+#logic_neg_show mutLo.reply m31v2 run3
+/--
+info: unanswered: no rule of the table applies (the checker is exact for the table at this input)
+cuts of the round, beside the outcome: none
+-/
+#guard_msgs in
+#logic_neg_show mutLo.reply m13v1 run3
+
+/-- **T3** (S6): two reasons, two certificates: at `(1, 3)` the value 2 satisfies the bounds and is
+outside the image (the result is `lo = 1`); at `(3, 1)` the value 3 is excluded by absence. -/
+theorem t3 : (mutLo.reply m13v2 run3).outcome.status = .certified (.inr .outsideImage) .notAsked ∧
+    (mutLo.reply m31v3 run3).outcome.status = .certified (.inl (.letFree .guardJoint)) .notAsked :=
+  ⟨by decide +kernel, by decide +kernel⟩
+
+/-! ## T4: a constant result is not inverted (R3's regression, against S5's rule) -/
+
+/-- `let y := free; guard (y = 0); 1` (R3's T3). -/
+def t4e : Cleap.Source.Tm [] .nat := .let_ .free (.guard (.atom .eq [(1, .here)] 0) (.succ .nzero))
+
+/-- **T4**: neither value rule excludes 1: the image reader reads `1` as a constant equal to the
+value (`any`), so no preimage is fixed and nothing is outside. -/
+theorem t4 : Cleap.Bridge.ValRule.pre? Env.nil (.guard (.atom .eq [(1, .here)] 0) (.succ .nzero))
+      (.ofNat 1) = some .any ∧
+    Cleap.Bridge.ValRule.valGuard Env.nil t4e (.ofNat 1) = false ∧
+    Cleap.Bridge.ValRule.outImage Env.nil t4e (.ofNat 1) = false := by decide
+
+/-! ## The successor (S7, by U3's shift law) -/
+
+/-- `let y := free; guard (y ≤ 2); succ y`. -/
+def succE : Cleap.Source.Tm [] .nat :=
+  .let_ .free (.guard (.atom .le [(1, .here)] (-2)) (.succ (.var .here)))
+
+/-- 0 is outside the image of the successor; 4 has the preimage 3, where the guard fails; 2 has
+the preimage 1, where it holds, and is a result. -/
+example : Cleap.Bridge.ValRule.outImage Env.nil succE (.ofNat 0) = true ∧
+    Cleap.Bridge.ValRule.valGuard Env.nil succE (.ofNat 4) = true ∧
+    Cleap.Bridge.ValRule.valGuard Env.nil succE (.ofNat 2) = false ∧
+    Cleap.Bridge.ValRule.outImage Env.nil succE (.ofNat 2) = false := by decide
+
+/-! ## Value rules where the reader reads nothing: refused by name -/
+
+@[logic] def twoPubV : N := let x : N := free; let w : N := free; atom!(x ≤ w) &> w
+
+#guard_msgs (drop info) in
+#logic_graph twoPubV public x w
+
+/--
+error: #logic_neg_table: the value rules [outsideImage] read the result through the image of the private unknown (`let y := free; guards; R`, with R the unknown, a public variable, zero or a successor of such); the body of `Cleap.Bridge.R4Tests.twoPubV` has another shape: drop them from the table
+-/
+#guard_msgs in
+#logic_neg_table twoPubV rules [letFree, outsideImage]
 
 end Cleap.Bridge.R4Tests
