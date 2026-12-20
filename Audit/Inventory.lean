@@ -140,6 +140,8 @@ def exampleModules : List Entry := [
     (`Cleap.Bridge.P11Query, ""),
     (`Cleap.Bridge.P11Surface, ""),
     (`Cleap.Bridge.P12Tests, ""),
+    (`Cleap.Bridge.P15Inventory, "the keys inventory of step P15.1 over the audit job's imports: imports `Cleap.Bridge.AuditAll` (H3)"),
+    (`Cleap.Bridge.P15Tests, "imports the example `Cleap.Bridge.P12Tests` (H3)"),
     (`Cleap.Bridge.P6Client, ""),
     (`Cleap.Bridge.PairCheckedEx, ""),
     (`Cleap.Bridge.PairEnv, "imports the example `Cleap.Bridge.PairFrame` (H3)"),

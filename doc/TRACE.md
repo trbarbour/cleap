@@ -2386,3 +2386,18 @@ Complete; `doc/reports/REPORT-E9.md`. No statement changed; nothing renamed; no 
 | E9.4: test-only options set only in fixtures, by a text check that proves nothing about clients | D29 (W5) | `scripts/test-checks.sh` §10 with T5; `doc/CHECKS.md` CT2 |
 | E9.5: `statementDiff` says whether heads or argument counts differ, and shows both statements | D41 (W6) | `StmtMismatch`, `statementDiff`, `statementDiffLines` (`Cleap/Meta/Capability.lean`); T6 in `E9Tests`; pins in `CapabilityFixtures`, `ClaimsTypingTests` |
 | E9.6: a generated term with a matcher that belongs to no declaration is refused at emission | D29 (W7) | `checkNoOrphanMatcher` (`Cleap/Meta/PairTarget.lean`), called by `addGenTheorem`, `GraphGen.addGenDef`; `E9Tests` |
+
+## 128. Step P15: the programs without keys classified; the tier 2 combinators' keys (20 December)
+
+Complete (P15.1 to P15.4); `doc/reports/REPORT-P15.md`. Fable's ruling on the cause (no escalation): the tier 2 combinators, recorded as a disagreement with X3's wording. No P12, P13 or P14 statement changed.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| P15.1 (X1, X2, T1): the inventory in three classes, with other evidence per cause, pinned with its revision | Q24, L19 | `KeysGap`, `keysInventory`, `keysInventoryTable`, `#logic_keys_inventory` (`Cleap/Meta/Keys.lean`); `Cleap/Bridge/P15Inventory.lean`; registration fixture in `Cleap/Bridge/E5Registration.lean` |
+| P15.2 (X4, T2): one value read twice shares one payload; two identical-looking producers get disjoint regions; a merging proof is refused by the kernel | Q24, L19 | `twinOne_term`, `twinOne_share`, `twinTwo_term`, `twinTwo_disjoint`, `mutantRun` (`Cleap/Bridge/P15Tests.lean`) |
+| T3: one key, two payloads, still refused | Q24 | `t4_not_keyCons`, `t2_not_keyCons` restated in `P15Tests` |
+| P15.3 (X3, H1): making a value known re-posts a part of its posts, then one continuation's; the combinators' key rules; transport to connected types | Q24, L19, R3, R4 | `PostsVia`, `KnownPosts`, `EmbedPosts`, `KeyS.known`, `KeyS.known_self`, `rigid1_keys` … `rigidCond2b_keys_self`, `KeyS.embedded` (`KicsLean/KeyShape.lean`); `instKnownPosts`, `instEmbedPosts` (`connectKeys`); `rigidHeads`, `occurrences` (`origins`) |
+| T4: before and after by class | Q24 | REPORT-P15 §1; the pinned table |
+| P15.4 (X5, H2): a continuation needed at an extended frame; the local lemma, enough by hand | L19 | `rec1_G_keys_ext`, `rec1_L_keys` (`P15Tests`); REPORT-P15 F4 |
+| X6: K4 open; which class would falsify it | Q24 | REPORT-P15 F5 |
+| Acceptance 2: owner scan, contract check | D29, D42 | `Cleap/Std/Contract.lean` (Bool's "generator facts" row); `lake exe coverage` |

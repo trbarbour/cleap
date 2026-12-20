@@ -58,7 +58,8 @@ Fable was consulted once, after reading the lifter (ruling of 20 December, no es
 
 - `Cleap.Meta.PairTarget` now imports `Cleap.Bridge.Regions` (both in the bridge category). The generator's closure therefore grows by three library modules: `Regions`, `StableIdentity` and `CaseRecIndexed`. The pins in `Cleap/Bridge/PairRouteClient.lean` and the boundary count in `Cleap/Bridge/E4Boundary.lean` moved with it.
 - The self-test C3b in `scripts/test-checks.sh` removed `import Cleap.Bridge.Regions` from a copy of the registration fixtures, to check that a missing generator module is named. `Regions` is now reached through `PairTarget`, and since step E9 `SourceTrees` is reached through the fixtures E9 adds, so the test removes `Cleap.Bridge.ReachSupp` instead.
-- `main` was merged, and the audit in `Cleap/Bridge/AuditAll.lean` re-pinned: 2406 generated declarations, 8213 generated proofs (was 2374 and 8181). The difference is V16's lifted fixtures and their summaries in `V10Tests`.
+- `main` was merged several times (A1, G5, E9, R1, P15), and the audit in `Cleap/Bridge/AuditAll.lean` re-pinned each time: at the last merge 2462 generated declarations and 8495 generated proofs, the pins on `main` plus 40 declarations and 35 proofs from V16's fixtures (summary data and the new `@[logic]` fixtures). `E4Boundary` and E9's entry-point and generator counts were re-pinned the same way (50 entry points, 18 generators with several declarations).
+- P15's inventory of programs without keys (`Cleap/Bridge/P15Inventory.lean`) counts V16's new fixtures: 212 instead of 206. The walk fails on `twiceF`'s callers in `V10Tests` (a function parameter; 1 + 4), and `usePartial` adds a dependent of `V7Tests.addC`'s group. None of these fixtures needs keys for V16.
 
 ## 3. Proposals for `doc/DESIGN.md` (not edited, per the brief)
 

@@ -10,7 +10,7 @@ check against `Cleap.Tests.E6GateFixture`'s environment passes (`scripts/test-ch
 -/
 
 /--
-info: audit: 48 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 48 none; 191 generated proofs, structural, executable, profiles: 68 none, 123 propext + Quot.sound
+info: audit: 48 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 48 none; 195 generated proofs, structural, executable, profiles: 68 none, 127 propext + Quot.sound
 -/
 #guard_msgs in
 #audit_generated

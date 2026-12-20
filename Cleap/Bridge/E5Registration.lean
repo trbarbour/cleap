@@ -36,14 +36,14 @@ namespace Cleap.Bridge.E5Registration
 inductive Col where | r | g
 
 /--
-info: rollback: deriving `Cleap.Lifted`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 329 declarations
+info: rollback: deriving `Cleap.Lifted`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 331 declarations
 -/
 #guard_msgs in
 #e8_rollback deriving Cleap.Lifted in
 deriving instance Cleap.Lifted for Col
 
 /--
-info: registration: deriving handler `Cleap.Lifted`: recorded 107, types 6, source 0, auxiliaries 216, known 0, remainder 0
+info: registration: deriving handler `Cleap.Lifted`: recorded 109, types 6, source 0, auxiliaries 216, known 0, remainder 0
   recorded Cleap.Bridge.E5Registration.Col.L.TY_of_typed (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.E5Registration.Col.L.approx_refl (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.E5Registration.Col.L.branch (Cleap.Meta.generatedExt)
@@ -71,12 +71,14 @@ info: registration: deriving handler `Cleap.Lifted`: recorded 107, types 6, sour
   recorded Cleap.Bridge.E5Registration.Col.L.instConservesScoped (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.E5Registration.Col.L.instDemandBound (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.E5Registration.Col.L.instEmbed (Cleap.Meta.generatedExt)
+  recorded Cleap.Bridge.E5Registration.Col.L.instEmbedPosts (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.E5Registration.Col.L.instEmbedSW (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.E5Registration.Col.L.instHoleSW (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.E5Registration.Col.L.instJointSem (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.E5Registration.Col.L.instKeyShape (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.E5Registration.Col.L.instKnown (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.E5Registration.Col.L.instKnownMono (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.E5Registration.Col.L.instKnownPosts (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.E5Registration.Col.L.instKnownSW (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.E5Registration.Col.L.instLawfulAlts (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.E5Registration.Col.L.instLawfulBProbe (Cleap.Meta.generatedProofExt)
@@ -1027,6 +1029,26 @@ info: registration: command `Cleap.Meta.elabLogicKeys`: recorded 0, types 0, sou
 #registration_check command Cleap.Meta.elabLogicKeys in
 #logic_keys e5q
 
+-- Step P15.1: the keys inventory reports and declares nothing.
+/--
+info: programs without keys at E5: 56
+  inapplicable 40, missing proof 8, dependent 8 (sum 56)
+  missing proof: with other evidence 6, no other evidence 2
+  cause: missing + dependent, of which with mono/legal/good/typed
+    the walk fails, in `Cleap.Bridge.V2Regressions`: 1 + 4, 5/2/5/2
+    no key lemmas: type `List.L`: 1 + 2, 0/0/0/0
+    the walk fails, in `Cleap.Tests.AtomSurface`: 2 + 1, 3/1/3/1
+    a group's proof incomplete, in `Cleap.Tests.CapsuleCount`: 1 + 1, 2/0/2/0
+    a group's proof incomplete, in `Cleap.Tests.Capsule`: 1 + 0, 1/1/1/0
+    no key lemmas: a pair with a pair field: 1 + 0, 0/0/0/0
+    the walk fails, in `Cleap.Tests.Sharing`: 1 + 0, 1/0/0/0
+---
+info: registration: command `Cleap.Meta.elabLogicKeysInventory`: recorded 0, types 0, source 0, auxiliaries 0, known 0, remainder 0
+-/
+#guard_msgs in
+#registration_check command Cleap.Meta.elabLogicKeysInventory in
+#logic_keys_inventory "E5"
+
 /--
 info: e5q: legal: e5q.legal
 ---
@@ -1558,7 +1580,7 @@ info: registration: command `Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules
 
 -- The owner scan (step E5.2) reports and adds nothing.
 /--
-info: owner scan: 60 instances of runtime classes on owned lifts, 0 outside their owner
+info: owner scan: 62 instances of runtime classes on owned lifts, 0 outside their owner
 ---
 info: registration: command `Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules_Cleap_Meta_command#logic_owner_scanAll_1»`: recorded 0, types 0, source 0, auxiliaries 0, known 0, remainder 0
 -/

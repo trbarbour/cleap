@@ -101,7 +101,7 @@ info: registration: command `Cleap.Meta.PairEnvEmit.elabLogicPairSource`: record
 /-! ### The enumeration and its completeness -/
 
 /--
-info: 49 entry points:
+info: 50 entry points:
   attribute logic_capability
   attribute logic_evidence
   attribute logic_narrowing
@@ -129,6 +129,7 @@ info: 49 entry points:
   command Cleap.Meta.elabLogicAlts
   command Cleap.Meta.elabLogicDef
   command Cleap.Meta.elabLogicKeys
+  command Cleap.Meta.elabLogicKeysInventory
   command Cleap.Meta.elabLogicLegal
   command Cleap.Meta.elabLogicMutual
   command Cleap.Meta.elabLogicTier
@@ -156,7 +157,7 @@ info: 49 entry points:
 #registration_entry_points
 
 /--
-info: registration: all 49 entry points of the generator have a passing registration fixture; 0 known unrecorded declarations, all met
+info: registration: all 50 entry points of the generator have a passing registration fixture; 0 known unrecorded declarations, all met
 -/
 #guard_msgs in
 #registration_complete
