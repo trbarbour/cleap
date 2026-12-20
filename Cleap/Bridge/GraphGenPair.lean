@@ -213,10 +213,10 @@ def runGraphPair (q : Name) (x : Name) (j : Nat) (src : Expr) : TermElabM Report
   -- U1.4: the readable graph at the decoded pair `(k, j)`, when the body is in the fragment.
   let k := mkIdent `k
   let jj := mkIdent `j
-  let why? ← emitGraphIff graphCmd q #[k, jj]
+  let iffR ← emitGraphIff graphCmd q #[k, jj]
     (← `((Cleap.Source.Val.pair (Cleap.Source.Val.ofNat $k) (Cleap.Source.Val.ofNat $jj), ())))
     [SVal.pair (.num ⟨k.raw⟩) (.num ⟨jj.raw⟩)] (← bodyResTy q)
-  let iffLine ← graphIffLine q "(k, j)" why?
+  let iffLine ← graphIffLine q "(k, j)" iffR
   return {
     short := (← graphShort q [(x, j)]) ++ m!"\n" ++ iffLine, long := m!"#logic_graph {q}: 1 public binder, a pair (step G4; the joint route):\n  \
     {x}: leading unknown 0, root {root}, read by the pair hole (`Cleap.Bridge.Graph.pairAt`)\n\
@@ -224,7 +224,7 @@ def runGraphPair (q : Name) (x : Name) (j : Nat) (src : Expr) : TermElabM Report
     readers: the joint readers of `#logic_pair_source`, keyed by `{q ++ `guard_shape}`; the \
     environment reads only the public root (`{q ++ `envReads}`)\n\
     {iffLine}\n\
-    added: {pairGraphNames q ++ (if why?.isNone then [q ++ `graph_iff] else [])}" }
+    added: {pairGraphNames q ++ (if iffR matches .ok _ then [q ++ `graph_iff] else [])}" }
 
 /-- **`#logic_graph_sound q`, for a public pair.** -/
 def runSoundPair (q : Name) : TermElabM Report := do

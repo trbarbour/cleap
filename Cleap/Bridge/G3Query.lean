@@ -213,7 +213,7 @@ info: #logic_graph Cleap.Bridge.G3Query.relWY: 2 public binder(s), in source ord
   y: leading unknown 2, root [2]
 private leading unknowns: [x (0)]
 names: read off the binders of `LogicSkel.Cleap.Bridge.G3Query.relWY`, as the elaborator recorded them; positions and roots are checked by the kernel (`Cleap.Bridge.G3Query.relWY.opened`, `Cleap.Bridge.G3Query.relWY.pubsTyped`)
-relWY.graph_iff: at the input w, y, the result v is in the graph exactly when ∃ x, x + 1 ≤ y ∧ w = x + y ∧ v = Val.ofNat w (the existential form: the private unknown is not the result, so it stays quantified)
+relWY.graph_iff: at the input w, y, the result v is in the graph exactly when y ≤ w ∧ w - y + 1 ≤ y ∧ v = Val.ofNat w (the private unknown is fixed by a guard, solved as x + y = w, and substituted; the premise y ≤ w says that the substituted term is a number)
 added: [Cleap.Bridge.G3Query.relWY.pubs,
  Cleap.Bridge.G3Query.relWY.sel,
  Cleap.Bridge.G3Query.relWY.body,
