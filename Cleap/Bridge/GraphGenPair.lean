@@ -305,7 +305,8 @@ def registerRead (thm q : Name) : TermElabM Unit := do
   let some ci := (← getEnv).find? thm | refuse m!"no such declaration"
   unless ci matches .thmInfo _ do refuse m!"it is not a theorem"
   let axs ← Lean.collectAxioms thm
-  if axs.contains ``sorryAx then refuse m!"its proof uses `sorry`"
+  -- A proof by the placeholder axiom is refused: a read claim must rest on a proof.
+  if axs.contains ``sorryAx then refuse m!"its proof uses the placeholder axiom `sorryAx`"
   let n ← match route with
     | .numbers => pure (← readPubs q).length
     | .pair => pure 2

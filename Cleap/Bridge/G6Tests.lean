@@ -96,25 +96,25 @@ info: [(`Cleap.Bridge.PairEnvAtom.instAtomFieldLN, `Cleap.Bridge.PairEnvAtom),
 not unfold (outside `Cleap.Bridge`: its reach ends there), and whether it finished (its work list
 empty) before its fuel ended (step E10.2, A3). -/
 structure Reach where
-  seen : NameSet
-  unexpanded : NameSet
+  seen : List Name
+  unexpanded : List Name
   complete : Bool
 
 /-- **Absence, only from a finished walk** (A3): no reached constant satisfies `p`. An unfinished walk
 proves nothing absent, so the test fails on it. -/
 def Reach.absent (r : Reach) (p : Name → Bool) : Bool :=
-  r.complete && !r.seen.toList.any p
+  r.complete && !r.seen.any p
 
 /-- Presence holds of any walk, finished or not. -/
 def Reach.present (r : Reach) (p : Name → Bool) : Bool :=
-  r.seen.toList.any p
+  r.seen.any p
 
 /-- The constants a definition's value reaches, unfolding the definitions (not the theorems) of
 `Cleap.Bridge`. **A pin for `HoleScalar`, not an audit of the bridge classes** (step E10.2, A4): the
 namespace filter and the named-instance check (`isHoleScalar`) say whether this class reaches these
 statements; a bridge class reached through a definition outside `Cleap.Bridge` is reported in
 `unexpanded` by that definition's name, not followed. The result says whether the walk finished
-(`complete`): fuel that ends with work left gives an incomplete result, never a silently partial set. -/
+(`complete`): fuel that ends with work left gives an incomplete result, never a silently truncated set. -/
 def reachedConsts (root : Name) (fuel : Nat := 2000) : MetaM Reach := do
   let mut seen : NameSet := {}
   let mut unexpanded : NameSet := {}
@@ -133,7 +133,7 @@ def reachedConsts (root : Name) (fuel : Nat := 2000) : MetaM Reach := do
         if (`Cleap.Bridge).isPrefixOf c || c == root then
           todo := ci.value.getUsedConstants.toList ++ ci.type.getUsedConstants.toList ++ todo
         else unexpanded := unexpanded.insert c
-  return { seen, unexpanded, complete := todo.isEmpty }
+  return { seen := seen.toList, unexpanded := unexpanded.toList, complete := todo.isEmpty }
 
 /-- Whether a constant belongs to the class `HoleScalar` (the class, its fields, its instances). -/
 def isHoleScalar (c : Name) : Bool :=

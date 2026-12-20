@@ -816,7 +816,7 @@ syntax (name := logicKeysInventory) "#logic_keys_inventory " str (" at " str)? :
   let label := stx[1].isStrLit?.getD ""
   let rev := if stx[2].isNone then none else stx[2][1].isStrLit?
   let es ← liftTermElabM <| keysInventory (← getEnv)
-  let imports := (← getEnv).header.imports.map (·.module)
+  let imports := ((← getEnv).header.imports.map (·.module)).filter (· != `Init)
   logInfo (keysInventoryTable label es rev imports)
 
 end Cleap.Meta

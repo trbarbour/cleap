@@ -336,6 +336,7 @@ def fixtureModules : List Entry := [
     (`AuditFixtures.ClassicalText, ""),
     (`AuditFixtures.Recovered, ""),
     (`Cleap.Tests.AuditSelfTest, ""),
+    (`Cleap.Tests.E10PublicConst, "a generated statement that reaches a test constant (step E10.5, T6)"),
     (`Cleap.Tests.E10RogueBridge, "a bridge-class instance on an owned lift outside its bridge part (step E10.4, T5)"),
     (`Cleap.Tests.E5RogueInstance, "an instance on an owned lift outside its owner (step E5.2, C4)"),
     (`Cleap.Tests.E6GateFixture, "a declared count gate, audited by no production job (step E6.1, T2)"),

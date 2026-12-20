@@ -1050,7 +1050,7 @@ def runCovers (q : Name) (sched? : Option Name) : TermElabM Report := do
           σ (.prog $(id `pub)) = Cleap.Std.gn x ∧
           Cleap.Bridge.Graph.LateRep $(id `ctx) $(mkCIdent sched) $(id `L) Cleap.Bridge.scalarView σ v))
       (← `(fun x _ hg =>
-        Exists.elim (Cleap.Bridge.Graph.coversAtN $hS $(id `pubsNodup) $(id `pubsTyped)
+        Exists.elim (Cleap.Bridge.Graph.coversAtN $(id `pubsNodup) $(id `pubsTyped)
           $(mkCIdent gcName) (x, ()) hg)
           (fun σ h => ⟨σ, h.1, And.left h.2.1, h.2.2⟩)))
   else
@@ -1072,7 +1072,7 @@ def runCovers (q : Name) (sched? : Option Name) : TermElabM Report := do
       parts := parts.push (← `(And.left $acc))
       acc ← `(And.right $acc)
     let val ← `(fun $(xs.toArray)* _ hg =>
-      Exists.elim (Cleap.Bridge.Graph.coversAtN $hS $(id `pubsNodup) $(id `pubsTyped)
+      Exists.elim (Cleap.Bridge.Graph.coversAtN $(id `pubsNodup) $(id `pubsTyped)
         $(mkCIdent gcName) $(← runSound.natTuple xs) hg)
         (fun σ h => ⟨σ, h.1, $parts,*, h.2.2⟩))
     addGenClaim coversCmd caName stmt val

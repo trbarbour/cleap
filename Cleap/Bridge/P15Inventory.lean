@@ -27,7 +27,7 @@ so counted under V7Tests' cause). Reconciled entry by entry in doc/reports/REPOR
 
 /--
 info: programs without keys, experiment P15 (main 359c486 + P15.3): 212
-  computed at revision main 90f68e0 + E10, over the imports [Cleap.Bridge.AuditAll, Cleap.Bridge.P15Tests]
+  computed at revision main 2c640ea + E10, over the imports [Cleap.Bridge.AuditAll, Cleap.Bridge.P15Tests]
   inapplicable 87, missing proof 76, dependent 49 (sum 212)
   missing proof: with other evidence 18, no other evidence 58
   cause: missing + dependent, of which with mono/legal/good/typed
@@ -55,4 +55,4 @@ info: programs without keys, experiment P15 (main 359c486 + P15.3): 212
     the walk fails, in `Cleap.Tests.Sharing`: 1 + 0, 1/0/0/0
 -/
 #guard_msgs in
-#logic_keys_inventory "experiment P15 (main 359c486 + P15.3)" at "main 90f68e0 + E10"
+#logic_keys_inventory "experiment P15 (main 359c486 + P15.3)" at "main 2c640ea + E10"
