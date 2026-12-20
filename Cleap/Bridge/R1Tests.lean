@@ -160,8 +160,9 @@ a table selects roots: subproofs come from the library's rules ([guardAtom,
  caseZero,
  caseSucc,
  pairFst,
- pairSnd]), enabled or not
-checker: a supplied checker, sound by root; its knowledge of the table is not supplied
+ pairSnd,
+ valueGuard]), enabled or not
+checker: a supplied checker over step A1's roots, sound by root; its knowledge of the table is not supplied
 read from the graph's record: Cleap.Bridge.R1Tests.qt6.env, Cleap.Bridge.R1Tests.qt6.real (the joint readers are not rebuilt)
 claims: Cleap.Bridge.R1Tests.qt6.negSound (negSound), Cleap.Bridge.R1Tests.qt6.negCoversRules (coversRules), registered against Cleap.Bridge.R1Tests.qt6.negSpec, about the run Cleap.Bridge.R1Tests.qt6.negRun; refComplete is not registered (not proved for this table)
 added: [Cleap.Bridge.R1Tests.qt6.negChecker,
@@ -172,7 +173,8 @@ added: [Cleap.Bridge.R1Tests.qt6.negChecker,
  Cleap.Bridge.R1Tests.qt6.negRun,
  Cleap.Bridge.R1Tests.qt6.negSound,
  Cleap.Bridge.R1Tests.qt6.negCoversRules,
- Cleap.Bridge.R1Tests.qt6.reply]
+ Cleap.Bridge.R1Tests.qt6.reply,
+ Cleap.Bridge.R1Tests.qt6.replyAny]
 -/
 #guard_msgs in
 #logic_neg_table qt6 rules [guardAtom, guardProjAtom] checker (onlyAtom) sound (onlyAtom_sound)
@@ -223,8 +225,9 @@ a table selects roots: subproofs come from the library's rules ([guardAtom,
  caseZero,
  caseSucc,
  pairFst,
- pairSnd]), enabled or not
-checker: a supplied checker, sound by root and exact for the table at every input
+ pairSnd,
+ valueGuard]), enabled or not
+checker: a supplied checker over step A1's roots, sound by root and exact for the table at every input where the table enables no value rule
 read from the graph's record: Cleap.Bridge.R1Tests.qt7.env, Cleap.Bridge.R1Tests.qt7.real (the joint readers are not rebuilt)
 claims: Cleap.Bridge.R1Tests.qt7.negSound (negSound), Cleap.Bridge.R1Tests.qt7.negCoversRules (coversRules), registered against Cleap.Bridge.R1Tests.qt7.negSpec, about the run Cleap.Bridge.R1Tests.qt7.negRun; refComplete is not registered (not proved for this table)
 added: [Cleap.Bridge.R1Tests.qt7.negChecker,
@@ -235,7 +238,8 @@ added: [Cleap.Bridge.R1Tests.qt7.negChecker,
  Cleap.Bridge.R1Tests.qt7.negRun,
  Cleap.Bridge.R1Tests.qt7.negSound,
  Cleap.Bridge.R1Tests.qt7.negCoversRules,
- Cleap.Bridge.R1Tests.qt7.reply]
+ Cleap.Bridge.R1Tests.qt7.reply,
+ Cleap.Bridge.R1Tests.qt7.replyAny]
 -/
 #guard_msgs in
 #logic_neg_table qt7 rules [guardProjAtom]
@@ -269,7 +273,8 @@ error: #logic_neg_table: unknown rule `wrongFirst`: the library's rules are [gua
  caseZero,
  caseSucc,
  pairFst,
- pairSnd]
+ pairSnd,
+ valueGuard]
 -/
 #guard_msgs in
 #logic_neg_table qt1 rules [guardAtom, wrongFirst]
@@ -302,21 +307,21 @@ error: Unknown identifier `Cleap.Bridge.G4Query.reply28`
 #logic_graph qr public p
 
 /--
-info: rollback: command `Cleap.Bridge.NegTableGen.elabLogicNegTable`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 9 declarations
+info: rollback: command `Cleap.Bridge.NegTableGen.elabLogicNegTable`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 10 declarations
 -/
 #guard_msgs in
 #e8_rollback command Cleap.Bridge.NegTableGen.elabLogicNegTable in
 #logic_neg_table qr rules [guardAtom, guardProjAtom]
 
 /--
-info: rollback: command `Cleap.Bridge.NegTableGen.elabLogicNegTable`: the injected kernel failure after its first declaration left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 9 declarations
+info: rollback: command `Cleap.Bridge.NegTableGen.elabLogicNegTable`: the injected kernel failure after its first declaration left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 10 declarations
 -/
 #guard_msgs in
 #e8_rollback command Cleap.Bridge.NegTableGen.elabLogicNegTable at "decl" in
 #logic_neg_table qr rules [guardAtom, guardProjAtom]
 
 /--
-info: rollback: command `Cleap.Bridge.NegTableGen.elabLogicNegTable`: the injected kernel failure after its first bundle left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 9 declarations
+info: rollback: command `Cleap.Bridge.NegTableGen.elabLogicNegTable`: the injected kernel failure after its first bundle left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 10 declarations
 -/
 #guard_msgs in
 #e8_rollback command Cleap.Bridge.NegTableGen.elabLogicNegTable at "bundle" in
@@ -335,7 +340,8 @@ a table selects roots: subproofs come from the library's rules ([guardAtom,
  caseZero,
  caseSucc,
  pairFst,
- pairSnd]), enabled or not
+ pairSnd,
+ valueGuard]), enabled or not
 checker: the library's table checker (a search by root, exact for the table at every input)
 read from the graph's record: Cleap.Bridge.R1Tests.qr.env, Cleap.Bridge.R1Tests.qr.real (the joint readers are not rebuilt)
 claims: Cleap.Bridge.R1Tests.qr.negSound (negSound), Cleap.Bridge.R1Tests.qr.negCoversRules (coversRules), registered against Cleap.Bridge.R1Tests.qr.negSpec, about the run Cleap.Bridge.R1Tests.qr.negRun; refComplete is not registered (not proved for this table)
@@ -347,9 +353,10 @@ added: [Cleap.Bridge.R1Tests.qr.negChecker,
  Cleap.Bridge.R1Tests.qr.negRun,
  Cleap.Bridge.R1Tests.qr.negSound,
  Cleap.Bridge.R1Tests.qr.negCoversRules,
- Cleap.Bridge.R1Tests.qr.reply]
+ Cleap.Bridge.R1Tests.qr.reply,
+ Cleap.Bridge.R1Tests.qr.replyAny]
 ---
-info: registration: command `Cleap.Bridge.NegTableGen.elabLogicNegTable`: recorded 9, types 0, source 0, auxiliaries 0, known 0, remainder 0
+info: registration: command `Cleap.Bridge.NegTableGen.elabLogicNegTable`: recorded 10, types 0, source 0, auxiliaries 0, known 0, remainder 0
   recorded Cleap.Bridge.R1Tests.qr.negChecker (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.R1Tests.qr.negCoversRules (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.R1Tests.qr.negQuery (Cleap.Meta.generatedProofExt)
@@ -359,6 +366,7 @@ info: registration: command `Cleap.Bridge.NegTableGen.elabLogicNegTable`: record
   recorded Cleap.Bridge.R1Tests.qr.negSpec (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.R1Tests.qr.negTable (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.R1Tests.qr.reply (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.R1Tests.qr.replyAny (Cleap.Meta.generatedProofExt)
 -/
 #guard_msgs in
 #registration_check command Cleap.Bridge.NegTableGen.elabLogicNegTable in

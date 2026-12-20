@@ -176,4 +176,28 @@ instance : Repr libAV.Cert := inferInstanceAs (Repr (Cleap.Bridge.AbsRules.Cert 
 def libAVChecker : TableChecker libAV :=
   TableChecker.ofRoots (libRootChecker.sum valRootChecker)
 
+open Cleap.Bridge.NegTable (NegQuery Table) in
+open Cleap.Bridge.NEG4Absence (AbsName AbsRuleN) in
+/-- **C5 of step R2, over the sum library**: for a table of NEG4's leaf roots (from step A1's library),
+the table's evidence is R1's (`∃ n, n ∈ table ∧ AbsRuleN n …`). -/
+theorem tableEv_inlLeaves {t a : Ty} (q : NegQuery t a) (ns : List AbsName) (tbl : Table libAV.Root)
+    (htbl : tbl.names = ns.map (Sum.inl ∘ AbsName.toRoot)) (ρ : KicsLean.Valuation) (v : Val a) :
+    q.tableEv libAV tbl ρ v ↔ ∃ n, n ∈ ns ∧ AbsRuleN n (q.env 0 ρ) q.body := by
+  constructor
+  · rintro ⟨c, hc, h⟩
+    rw [htbl] at hc
+    obtain ⟨n, hn, hr⟩ := List.mem_map.mp hc
+    cases c with
+    | inl c =>
+      have hr' : AbsName.toRoot n = Cleap.Bridge.AbsRules.Cert.root c := Sum.inl.inj hr
+      have hcl := Cleap.Bridge.AbsRules.eq_leaf_of_root hr'.symm
+      subst hcl
+      exact ⟨n, hn, Cleap.Bridge.AbsRules.absRuleN_iff_admA.mpr h⟩
+    | inr c => cases hr
+  · rintro ⟨n, hn, h⟩
+    refine ⟨.inl n.leaf, ?_, Cleap.Bridge.AbsRules.absRuleN_iff_admA.mp h⟩
+    show Sum.inl (Cleap.Bridge.AbsRules.Cert.root n.leaf) ∈ tbl.names
+    rw [htbl, Cleap.Bridge.AbsRules.leaf_root]
+    exact List.mem_map_of_mem (f := Sum.inl ∘ AbsName.toRoot) hn
+
 end Cleap.Bridge.ValRule
