@@ -3,25 +3,34 @@ import Cleap.Bridge.Binder
 import Cleap.Bridge.AbsSearch
 
 /-!
-# Cleap.Bridge.NegTable: a declared rule table, and the reply computed from a request and one run (steps R1, R2)
+# Cleap.Bridge.NegTable: a declared rule table, and the reply computed from a request and one run (steps R1, R2, R3)
+
+**Step R3** (doc/TASK-R3.md; Fable's ruling 1 on R3): a request says which question it asks. A
+value request (`Request.value x v`: is `v` an output at `x`?) and an absence request
+(`Request.any x`: is there any total output at `x`?, with no output field and an optional
+`Witness`) are two types, answered by one shell (`OutcomeG`, `AnswerG`, `replyG`) at two payloads
+(`Explained`, `AnyExplained`). The absence reply reads only the value-free absence search
+(`TableChecker.absent`, roots of scope *no result*: Q3); a certified absence converts to a certified
+answer to every value request at its input (`AnyAnswer.toValue`, A1), and nothing converts back. A
+table checker's operations cohere (`TableChecker.coherent`, Q8); a checker built root by root
+(`RootChecker`, `TableChecker.ofRoots`) lists one tree per root (Q9); two libraries sum
+(`RuleLib.sum`). R1's `NamedChecker` and `onTable` are retired (Q11).
 
 **Step R2** (doc/TASK-R2.md; Fable's ruling 1 on R2): the layer is parametric in a rule library
 (`RuleLib`; step A1's is `libA`); a table names roots (B2, B3); the checker takes the table
 (`TableChecker`, B1) with knowledge per table and input (B7); a reply keeps its conclusion, the
 checker's knowledge and the checked trees apart (`Explained`, B7, B14); a certified reply is worded
 from its scheme's scope (B9); `unattainable` carries "no valuation of the domain has this input"
-where the binder has the converse decoding law (B10, B11). R1's `NamedChecker` and `onTable` stay,
-superseded.
+where the binder has the converse decoding law (B10, B11).
 
 doc/TASK-R1.md R1.1–R1.5; Fable's ruling 1 on R1 (`/mnt/project-files/r1/fable-ruling.md`, items
 1–4). The generic layer of the negative request: nothing here is about one query. The command
 `#logic_neg_table` (`Cleap/Bridge/NegTableGen.lean`) instantiates it at a query; the client
 (`Cleap/Bridge/R1Client.lean`) asks for replies.
 
-* **Named checker** (R1.1, P1): a checker with its *indexed* soundness (`AbsRuleN n ρ e` for the name
-  `n` it returns), and an exactness flag with its proof (A4: completeness stated as exactness). The
-  library's checker `absRule?` is exact (`libChecker`). A checker with its labels exchanged has no
-  `sound` field (T1).
+* **Indexed soundness** (R1.1, P1): a checker's soundness is stated by root (since step R2, the
+  root of the checked tree), so a checker with its labels exchanged has no proof of it (T1;
+  `not_sound_of_sample` on the library's samples).
 * **Declared table** (R1.2, P3): a duplicate-free list of rule names (`Table`). The specification's
   declared negative evidence is derived from it (`NegQuery.spec`: some rule of the table holds at
   the input); its named rules (`NegQuery.rules`, rule names `{n // n ∈ table}`) are each invariant
