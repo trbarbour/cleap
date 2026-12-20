@@ -117,6 +117,9 @@ migrated=(
   'Cleap/Bridge/TargetCompare.lean' 'Cleap/Bridge/G7Client.lean' 'Cleap/Bridge/G7Tests.lean' 'Cleap/Bridge/G7Regressions.lean'
   # Step G8 (doc/TASK-G8.md): a projection in a result; two private binders.
   'Cleap/Bridge/G8Client.lean' 'Cleap/Bridge/G8Privs.lean' 'Cleap/Bridge/G8Tests.lean'
+  # Step G9 (doc/TASK-G9.md): dependent bindings; a readable theorem for two witnesses.
+  'Cleap/Bridge/G9Read.lean' 'Cleap/Bridge/G9Observe.lean' 'Cleap/Bridge/G9Dep.lean' 'Cleap/Bridge/G9Client.lean'
+  'Cleap/Bridge/DetBind.lean' 'Cleap/Bridge/DetTrack.lean' 'Cleap/Bridge/GraphTele.lean' 'Cleap/Bridge/ChoiceBind.lean'
   # Step NEG3 (doc/TASK-NEG3.md): what a complement is.
   'KicsLean/Complement.lean' 'Cleap/Meta/NegClaim.lean' 'Cleap/Bridge/NEG3Complement.lean'
   # Step NEG4 (doc/TASK-NEG4.md): certified negative answers, absence, the runtime atom.
@@ -137,10 +140,14 @@ migrated=(
   'Cleap/Bridge/PeanoBridge.lean' 'Cleap/Bridge/PairEnvAtomField.lean' 'Cleap/Bridge/E11Client.lean'
   # Step A3 (doc/TASK-A3.md): one certificate language, the linear checker's limits.
   'Cleap/Bridge/AbsLibTests.lean'
+  # Step A4 (doc/TASK-A4.md): the search directed by the roots, support two.
+  'Cleap/Bridge/A4Tests.lean'
   # Step R3 (doc/TASK-R3.md): a request says which question it asks.
   'Cleap/Bridge/R3Tests.lean' 'Cleap/Bridge/ValRule.lean'
   # Step M2 (doc/TASK-M2.md): two public endpoints and a private witness.
   'Cleap/Bridge/M2Client.lean' 'Cleap/Bridge/M2Tests.lean'
+  # Step R4 (doc/TASK-R4.md): every selection, computed result, generated witness.
+  'Cleap/Bridge/R4Tests.lean' 'Cleap/Bridge/WitnessLaw.lean'
 )
 
 pattern='(\bopen\s+Classical\b|(^|[^.[:alnum:]_])classical\b|\bClassical\.(byCases|em|choice)\b)'

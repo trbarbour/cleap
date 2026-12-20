@@ -312,7 +312,7 @@ extension (the pin moved; `Cleap/Bridge/G8Privs.lean` requests the claims for th
 info: #logic_graph Cleap.Bridge.G7Tests.two: 1 public binder(s), in source order (step G7; the joint route): p (leading unknown 0, the pair hole on [0], read by `pairAt`)
 private binder: two, independent (both `free`, distinct roots): the number hole on [1], the number hole on [2] (realised together by the simultaneous extension, `realises_privs`; step G8.3)
 readers: the joint readers of `#logic_pair_source`, keyed by `Cleap.Bridge.G7Tests.two.guard_shape`; the environment reads only the public roots (`Cleap.Bridge.G7Tests.two.envReads`)
-two.graph: the joint form (no arithmetic restatement: two private unknowns (out of scope: one at most)); the claims are stated over it
+two.graph_iff: at the input p₁, p₂, the result v is in the graph exactly when ∃ y z, p₁ ≤ y ∧ v = Val.pair (Val.ofNat z) (Val.ofNat y) (nested existentials in binding order, one per private binder: y, z; step G9.1)
 added: [Cleap.Bridge.G7Tests.two.sel,
  Cleap.Bridge.G7Tests.two.body,
  Cleap.Bridge.G7Tests.two.opened,
@@ -320,7 +320,8 @@ added: [Cleap.Bridge.G7Tests.two.sel,
  Cleap.Bridge.G7Tests.two.env,
  Cleap.Bridge.G7Tests.two.envReads,
  Cleap.Bridge.G7Tests.two.graph,
- Cleap.Bridge.G7Tests.two.pubTyped]
+ Cleap.Bridge.G7Tests.two.pubTyped,
+ Cleap.Bridge.G7Tests.two.graph_iff]
 -/
 #guard_msgs in
 #logic_graph two public p

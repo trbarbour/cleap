@@ -189,13 +189,14 @@ info: two.sourceA: the answers of `Cleap.Bridge.G8Client.two` are exactly the ob
 info: #logic_graph Cleap.Bridge.G8Client.two: public input p : N × N; private unknowns: y, z
 observation: the result, of type N × N
 two.graph: the graph, relating each public input to the results it admits
-two.graph: the joint form (no arithmetic restatement: two private unknowns (out of scope: one at most)); the claims are stated over it
+two.graph_iff: at the input p₁, p₂, the result v is in the graph exactly when ∃ y z, p₁ ≤ y + z ∧ v = Val.pair (Val.ofNat y) (Val.ofNat z) (nested existentials in binding order, one per private binder: y, z; step G9.1)
 -/
 #guard_msgs in
 #logic_graph two public p
 /--
 info: #logic_graph_sound Cleap.Bridge.G8Client.two:
   two.soundAt: at each public input, every result the search represents is in the graph; it holds at every schedule
+  two.soundAtRead: the same, read through two.graph_iff
   the closed soundness is `Cleap.Bridge.G8Client.two.sourceA` (a private binder: no closed claim from the graph)
 -/
 #guard_msgs in
@@ -203,6 +204,7 @@ info: #logic_graph_sound Cleap.Bridge.G8Client.two:
 /--
 info: #logic_graph_covers Cleap.Bridge.G8Client.two at `Cleap.Bridge.defaultSchedule`:
   two.coversAt: at each public input, every result in the graph is represented, assuming the schedule's resource growth and its solver's progress along a leaf
+  two.coversAtRead: the same, read through two.graph_iff
   the closed coverage is `Cleap.Bridge.G8Client.two.sourceA` (a private binder: no closed claim from the graph)
 -/
 #guard_msgs in

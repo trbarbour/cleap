@@ -9,6 +9,7 @@ import Audit.InventoryTests
 import Audit.Registration
 import Audit.TestSubjects
 import Audit.Types
+import Cleap.Bridge.A4Tests
 import Cleap.Bridge.AbsCases
 import Cleap.Bridge.AbsCasesTests
 import Cleap.Bridge.AbsLibTests
@@ -114,6 +115,10 @@ import Cleap.Bridge.G7Tests
 import Cleap.Bridge.G8Client
 import Cleap.Bridge.G8Privs
 import Cleap.Bridge.G8Tests
+import Cleap.Bridge.G9Client
+import Cleap.Bridge.G9Dep
+import Cleap.Bridge.G9Observe
+import Cleap.Bridge.G9Read
 import Cleap.Bridge.GeneratedEvidenceTests
 import Cleap.Bridge.GuardSupp
 import Cleap.Bridge.KxChoice
@@ -176,6 +181,7 @@ import Cleap.Bridge.R1Client
 import Cleap.Bridge.R1Tests
 import Cleap.Bridge.R2Tests
 import Cleap.Bridge.R3Tests
+import Cleap.Bridge.R4Tests
 import Cleap.Bridge.ReadSetTerm
 import Cleap.Bridge.ReadingDiagnosticsTests
 import Cleap.Bridge.ReadingTests
@@ -212,6 +218,7 @@ import Cleap.Bridge.V7Controls
 import Cleap.Bridge.V7Tests
 import Cleap.Bridge.V8Tests
 import Cleap.Bridge.ValRule
+import Cleap.Bridge.WitnessLaw
 import Cleap.Source.Axioms
 import Cleap.Source.Controls
 import Cleap.Source.Examples
