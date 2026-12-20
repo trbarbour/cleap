@@ -41,7 +41,8 @@ a table selects roots: subproofs come from the library's rules ([guardAtom,
  caseZero,
  caseSucc,
  pairFst,
- pairSnd]), enabled or not
+ pairSnd,
+ valueGuard]), enabled or not
 checker: the library's table checker (a search by root, exact for the table at every input)
 read from the graph's record: Cleap.Bridge.G4Tutorial.qa.env, Cleap.Bridge.G4Tutorial.qa.real (the joint readers are not rebuilt)
 claims: Cleap.Bridge.G4Tutorial.qa.negSound (negSound), Cleap.Bridge.G4Tutorial.qa.negCoversRules (coversRules), registered against Cleap.Bridge.G4Tutorial.qa.negSpec, about the run Cleap.Bridge.G4Tutorial.qa.negRun; refComplete is not registered (not proved for this table)
@@ -53,7 +54,8 @@ added: [Cleap.Bridge.G4Tutorial.qa.negChecker,
  Cleap.Bridge.G4Tutorial.qa.negRun,
  Cleap.Bridge.G4Tutorial.qa.negSound,
  Cleap.Bridge.G4Tutorial.qa.negCoversRules,
- Cleap.Bridge.G4Tutorial.qa.reply]
+ Cleap.Bridge.G4Tutorial.qa.reply,
+ Cleap.Bridge.G4Tutorial.qa.replyAny]
 -/
 #guard_msgs in
 #logic_neg_table qa rules [guardAtom, guardProjAtom]
@@ -90,7 +92,7 @@ def noNodes : RunReport qa.ctx qa.L := ⟨0, Cleap.Bridge.ISchedule.noNodes Clea
 /-- The request: at the input `(0, 7)`, is `(0, 7)` a result? -/
 def req07 : Request qa.negQuery.body := .make (.pair (.ofNat 0) (.ofNat 7)) (.pair (.ofNat 0) (.ofNat 7))
 
-theorem t5 : (qa.reply req07 round1).outcome.status = .certified .guardProjAtom .notAsked := by decide +kernel
+theorem t5 : (qa.reply req07 round1).outcome.status = .certified (.inl .guardProjAtom) .notAsked := by decide +kernel
 
 /--
 info: certified: no result at this input, by the rule guardProjAtom (tree guardProjAtom; witnessed at the canonical valuation of the input)
@@ -142,9 +144,11 @@ theorem env27 : qa.negQuery.env 0 ρ27 = .cons (.pair (.ofNat 2) (.ofNat 7)) .ni
 /-- No rule of the table holds at `(2, 7)` (the table search, exact, returns nothing there). -/
 theorem noRule27 (v : Val (.pair .nat .nat)) : ¬ qa.negSpec.negEv ρ27 v := by
   rintro ⟨c, hc, h⟩
-  have h' : Cleap.Bridge.AbsRules.AdmA c (.cons (.pair (.ofNat 2) (.ofNat 7)) .nil) qa.negQuery.body :=
-    env27 ▸ h
-  exact Cleap.Bridge.AbsRules.searchT_none (rs := qa.negTable.names) (by decide +kernel) c hc h'
+  rw [env27] at h
+  cases c with
+  | inl c =>
+    exact qa.negChecker.absent_exact rfl (by decide +kernel) (.inl c) hc rfl (fun _ => h)
+  | inr c => cases c; exact absurd hc (by decide +kernel)
 
 /-- **A4.** The library's table checker is exact for the table at the input (so "nothing" means "no
 rule of the table applies"), and the table is not refutation complete: `(2, 8)` at `(2, 7)` is
@@ -166,7 +170,7 @@ theorem c5_evidence (ρ : KicsLean.Valuation) (v : Val (.pair .nat .nat)) :
     qa.negSpec.negEv ρ v ↔
       ∃ n, n ∈ [AbsName.guardAtom, .guardProjAtom] ∧
         Cleap.Bridge.NEG4Absence.AbsRuleN n (qa.negQuery.env 0 ρ) qa.negQuery.body :=
-  qa.negQuery.tableEv_leaves _ qa.negTable rfl ρ v
+  Cleap.Bridge.ValRule.tableEv_inlLeaves qa.negQuery _ qa.negTable rfl ρ v
 
 /-! ## T7: G4's T4, restated over the generated replies -/
 
@@ -176,8 +180,8 @@ the certified outcome; and no certified reply for `(2, 8)` at `(2, 7)` exists. G
 (`reply28`, `reply07`, `replyCut`) are gone. -/
 theorem t4 :
     (qa.reply req28d round1).outcome.status = .excluded ∧
-    (qa.reply req07 round1).outcome.status = .certified .guardProjAtom .notAsked ∧
-    (qa.reply req07 noNodes).outcome.status = .certified .guardProjAtom .notAsked ∧
+    (qa.reply req07 round1).outcome.status = .certified (.inl .guardProjAtom) .notAsked ∧
+    (qa.reply req07 noNodes).outcome.status = .certified (.inl .guardProjAtom) .notAsked ∧
     (qa.reply req07 noNodes).cuts = [⟨.budget, 0, none⟩] ∧
     (∀ d : Cleap.Bridge.NegReply.NegReply qa.negSpec qa.negRules ρ27 (.pair (.ofNat 2) (.ofNat 8)),
       d.kind ≠ .certified) :=

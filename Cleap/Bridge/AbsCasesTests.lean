@@ -14,7 +14,7 @@ In the source syntax an atom is `Σ c · v + k rel 0`. Under one private binding
 open Cleap.Source (Ctx Ty Tm Env Val Derives Total linVal Var Rel)
 open Cleap.Bridge.NEG3Complement (Lin)
 open Cleap.Bridge.NEG4Atom (Refusal)
-open Cleap.Bridge.AbsRules (Excl Atom leadAtoms AbsRuleA absCert? srcLin jointEmpty_complete)
+open Cleap.Bridge.AbsRules (Excl Atom leadAtoms Cert AbsRuleA absCert? srcLin jointEmpty_complete)
 open Cleap.Bridge.AbsCases
 
 namespace Cleap.Bridge.AbsCasesTests
@@ -41,7 +41,7 @@ def t1 : Tm [.nat] .nat := .let_ .free caseBody
 /-- **T1**, the checker at **every** input: the case split, with `caseZero` at zero and `caseSucc`
 at every successor. A1's checker finds nothing. -/
 theorem t1_checker (ρ : Env [.nat]) :
-    absCertX? ρ t1 = some (.letCases (.caseZero (.base .fail)) (.caseSucc (.base .fail))) ∧
+    absCertX? ρ t1 = some (.letCases (.caseZero .fail) (.caseSucc .fail)) ∧
     absCert? ρ t1 = none :=
   ⟨rfl, rfl⟩
 
@@ -53,13 +53,17 @@ atom): every case of the relation is refuted by inversion. -/
 theorem caseBody_bot (ρ : Env [.nat]) (c : CertX) : ¬ AbsRuleX c (.cons .bot ρ) caseBody := by
   intro h
   cases h with
-  | base h =>
-    cases h with
-    | guardJoint h => exact h (fun _ hm => nomatch hm)
-    | caseZero hx => cases hx
-    | caseSucc hx => cases hx
+  | guardJoint h => exact h (fun _ hm => nomatch hm)
   | caseZero hx => cases hx
   | caseSucc hx => cases hx
+  | @freeN _ _ _ n _ _ ls hp hr =>
+    cases n with
+    | zero => cases hp; exact Bool.false_ne_true ((refutesN_nil (n := 0) (ρ := .cons .bot ρ) ls).symm.trans hr)
+    | succ n => exact nomatch (peel_succ_none rfl n).symm.trans hp
+  | @parity _ _ _ n _ _ _ _ hp hr =>
+    cases n with
+    | zero => cases hp; cases hr
+    | succ n => exact nomatch (peel_succ_none rfl n).symm.trans hp
 
 /-- **T1, no uniform certificate**: no single certificate holds for every value of `y`, in A1's
 relation (`letFree`) or in the extended one. The value `⊥` already refutes every one; so the case
@@ -69,11 +73,11 @@ theorem t1_no_uniform (ρ : Env [.nat]) :
   ⟨fun ⟨c, h⟩ => caseBody_bot ρ c (h .bot),
     fun ⟨c, h⟩ => by
       cases h with
-      | letFree h => exact caseBody_bot ρ (.base c) (.base (h .bot))⟩
+      | letFree h => exact caseBody_bot ρ c.toX (h .bot).toX⟩
 
 /-- **J2 in use**: the uniform certificate of A1's C3 query becomes a case split with it twice. -/
 theorem j2_example (ρ : Env [.nat]) :
-    AbsRuleX (.letCases (.base .guardJoint) (.base .guardJoint)) ρ
+    AbsRuleX (.letCases .guardJoint .guardJoint) ρ
       (.let_ .free (.guard (.atom .le [(-1, .here)] 1) (.guard (.atom .le [(1, .here)] 0) gen))) :=
   letCases_of_letFree (Cleap.Bridge.AbsRules.absCert?_sound (c := .letFree .guardJoint) rfl)
 
@@ -105,8 +109,8 @@ def t3 : Tm [.nat] .nat := .let_ .free (.let_ .free (.guard yLtZ (.guard zLeY ge
 /-- **T3**, at every input: the refutation `1·(y - z + 1) + 1·(z - y) = 1 ≤ 0` is found and checked.
 A1's checker (one unknown, intervals) finds nothing. -/
 theorem t3_checker (ρ : Env [.nat]) :
-    absCertX? ρ t3 = some (.free2 [1, 1]) ∧ absCert? ρ t3 = none ∧ Excl ρ t3 :=
-  ⟨rfl, rfl, absCertX?_excl (c := .free2 [1, 1]) rfl⟩
+    absCertX? ρ t3 = some (.freeN 2 [1, 1]) ∧ absCert? ρ t3 = none ∧ Excl ρ t3 :=
+  ⟨rfl, rfl, absCertX?_excl (c := .freeN 2 [1, 1]) rfl⟩
 
 /-- **T3, independent intervals find nothing**: each atom alone allows every value of `y` (choose
 `z`), and every value `z ≥ 1` (choose `y`); so the interval of `y` is the whole domain, that of `z`
@@ -143,11 +147,11 @@ theorem t3_outer :
     absCertX? (.cons (Val.ofNat 0) .nil) (.let_ .free (.let_ .free
       (.guard (.atom .le [(1, .there .here), (1, .here), (-1, .there (.there .here))] 0)
         (.guard (.atom .le [(-1, .there .here), (-1, .here), (1, .there (.there .here))] 1) gen)))
-      : Tm [.nat] .nat) = some (.free2 [1, 1]) ∧
+      : Tm [.nat] .nat) = some (.freeN 2 [1, 1]) ∧
     absCertX? (.cons (Val.ofNat 4) .nil) (.let_ .free (.let_ .free
       (.guard (.atom .le [(1, .there .here), (1, .here), (-1, .there (.there .here))] 0)
         (.guard (.atom .le [(-1, .there .here), (-1, .here), (1, .there (.there .here))] 1) gen)))
-      : Tm [.nat] .nat) = some (.free2 [1, 1]) :=
+      : Tm [.nat] .nat) = some (.freeN 2 [1, 1]) :=
   ⟨rfl, rfl⟩
 
 /-- A multiplier the relation doesn't allow is rejected by the check: `-1` on a `≤` atom. -/
@@ -165,11 +169,11 @@ def t4 : Tm [.nat] .nat := .let_ .free (.guard leY3 .failed)
 meet is not empty, and `jointEmpty_complete`'s witness exists (P8), which is no evidence of a
 result. -/
 theorem t4_body (ρ : Env [.nat]) :
-    absCertX? ρ t4 = some (.letFree (.guardBody (.base .fail))) ∧
+    absCertX? ρ t4 = some (.letFree (.guardBody .fail)) ∧
     (∃ n, ∀ c ∈ leadAtoms (.guard leY3 .failed : Tm Γy .nat), c.Holds (.cons (Val.ofNat n) ρ)) ∧
     Excl ρ t4 :=
   ⟨rfl, jointEmpty_complete (bs := [.le 3]) rfl rfl,
-    absCertX?_excl (c := .letFree (.guardBody (.base .fail))) rfl⟩
+    absCertX?_excl (c := .letFree (.guardBody .fail)) rfl⟩
 
 /-- `let y := free; y ≤ 3 &> y`. -/
 def t5 : Tm [.nat] .nat := .let_ .free (.guard leY3 (.var .here))
@@ -189,7 +193,7 @@ zero (`y = 0`: its complement has one piece), a positive singleton (`y = 2`: two
 `2 · y = 3` (*false*). -/
 theorem t6 (ρ : Env [.nat]) :
     absCertX? ρ (.let_ .free (.guard (.atom .le [(-1, .here)] 3) (.guard (.atom .le [(1, .here)] (-1)) gen))
-      : Tm [.nat] .nat) = some (.base (.letFree .guardJoint)) ∧
+      : Tm [.nat] .nat) = some ((.letFree .guardJoint)) ∧
     Lin.meetAll [.ge 3, .le 1] = .iv 3 1 ∧
     srcLinB ρ (atomY .eq [(1, .here)] 0) = .ok (.iv 0 0) ∧ (Lin.iv 0 0).compl = [.ge 1] ∧
     srcLinB ρ (atomY .eq [(1, .here)] (-2)) = .ok (.iv 2 2) ∧ (Lin.iv 2 2).compl = [.le 1, .ge 3] ∧
@@ -217,7 +221,7 @@ theorem t7_independent :
     srcLin (.cons (Val.ofNat 5) .nil) (atomY .le [(1, .there .here)] (-2)) = .error .noRoot ∧
     absCertX? (.cons (Val.ofNat 5) .nil)
       (.let_ (a := .nat) .free (.guard (.atom .le [(1, .there .here)] (-2)) gen) : Tm [.nat] .nat) =
-      some (.letFree (.base .guardJoint)) ∧
+      some (.letFree .guardJoint) ∧
     absCert? (.cons (Val.ofNat 5) .nil)
       (.let_ (a := .nat) .free (.guard (.atom .le [(1, .there .here)] (-2)) gen) : Tm [.nat] .nat) = none :=
   ⟨rfl, rfl, rfl, rfl, rfl⟩
@@ -269,8 +273,8 @@ n + 1 => failed) ? (y ≤ 3 &> failed)`. The first alternative needs the split; 
 distributes over the choice, one subtree per alternative on each side. -/
 theorem choice_cases (ρ : Env [.nat]) :
     absCertX? ρ (.let_ .free (.choice caseBody (.guard leY3 .failed))) =
-      some (.letCases (.choice (.caseZero (.base .fail)) (.guardBody (.base .fail)))
-        (.choice (.caseSucc (.base .fail)) (.guardBody (.base .fail)))) :=
+      some (.letCases (.choice (.caseZero .fail) (.guardBody .fail))
+        (.choice (.caseSucc .fail) (.guardBody .fail))) :=
   rfl
 
 /-- **J4** under a private binding, uniformly: a joint contradiction or failure, each alternative
@@ -278,7 +282,7 @@ with its own subtree for every value. A1's checker finds nothing (its bounds loo
 guard chain). -/
 theorem choice_uniform (ρ : Env [.nat]) :
     absCertX? ρ (.let_ .free (.choice (.guard (.atom .le [(-1, .here)] 1) (.guard (.atom .le [(1, .here)] 0) gen))
-      .failed) : Tm [.nat] .nat) = some (.letFree (.choice (.base .guardJoint) (.base .fail))) ∧
+      .failed) : Tm [.nat] .nat) = some (.letFree (.choice .guardJoint .fail)) ∧
     absCert? ρ (.let_ .free (.choice (.guard (.atom .le [(-1, .here)] 1) (.guard (.atom .le [(1, .here)] 0) gen))
       .failed) : Tm [.nat] .nat) = none :=
   ⟨rfl, rfl⟩
@@ -286,14 +290,14 @@ theorem choice_uniform (ρ : Env [.nat]) :
 /-- **J4** at the head, with a case split inside: `t1 ? failed`. -/
 theorem choice_head (ρ : Env [.nat]) :
     absCertX? ρ (.choice t1 .failed) =
-      some (.choice (.letCases (.caseZero (.base .fail)) (.caseSucc (.base .fail))) (.base .fail)) :=
+      some (.choice (.letCases (.caseZero .fail) (.caseSucc .fail)) .fail) :=
   rfl
 
 /-! ## J1: invariance under public agreement -/
 
 theorem j1_invariant (p : List Nat) :
     (Cleap.Bridge.Graph.iface p).Invariant
-      (fun ρ => AbsRuleX (.letCases (.caseZero (.base .fail)) (.caseSucc (.base .fail)))
+      (fun ρ => AbsRuleX (.letCases (.caseZero .fail) (.caseSucc .fail))
         (Cleap.Bridge.NEG4Absence.envAt p ρ) t1) :=
   letCases_invariant _ _ t1 p
 
@@ -305,10 +309,10 @@ info: ["fail", "choice(fail, guardJoint)", "guardBody(fail)", "guardProj", "letF
   "pairSnd(fail)", "free2(multipliers [1, 1])", "letFree(letFree(guardJoint))"]
 -/
 #guard_msgs in
-#eval [CertX.base .fail, .choice (.base .fail) (.base .guardJoint), .guardBody (.base .fail), .guardProj,
-  .letFree (.base .guardJoint), .letCases (.caseZero (.base .fail)) (.caseSucc (.base .fail)),
-  .caseZero (.base .fail), .caseSucc (.base .fail), .pairFst (.base .fail), .pairSnd (.base .fail),
-  .free2 [1, 1], .base (.letFree (.letFree .guardJoint))].map CertX.render
+#eval [CertX.fail, .choice .fail .guardJoint, .guardBody .fail, .guardProj,
+  .letFree .guardJoint, .letCases (.caseZero .fail) (.caseSucc .fail),
+  .caseZero .fail, .caseSucc .fail, .pairFst .fail, .pairSnd .fail,
+  .freeN 2 [1, 1], (Cert.letFree (.letFree .guardJoint)).toX].map CertX.text
 
 /-! ## Axioms (acceptance 1: no classical axiom) -/
 
