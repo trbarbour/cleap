@@ -18,7 +18,7 @@ registers them, and `Cleap/Bridge/B6ViewAfter.lean` repeats the requests below.
 namespace Cleap.Bridge.B6View
 
 open KicsLean
-open Cleap.Tests (N)
+open Cleap.Std (N)
 open Cleap.Source (Obs Val Tm Derives Total)
 open Cleap.Bridge.B4Tests (oneS obs_oneS fstOut σ₁)
 open Cleap.Bridge.B5Tests

@@ -10,7 +10,8 @@ compute `monus` (`Op2.eval`), proved once each.
 
 namespace Cleap.Bridge.CheckedOps
 
-open Cleap.Tests (N n)
+open Cleap.Std (N)
+open Cleap.Tests (n)
 open Cleap.Tests.Rigid (toNat)
 open Cleap.Source (Op2)
 

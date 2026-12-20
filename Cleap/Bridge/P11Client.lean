@@ -23,7 +23,7 @@ namespace Cleap.Bridge.P11Client
 
 open KicsLean Cleap.Bridge
 open Cleap.Source (Tm)
-open Cleap.Tests (N)
+open Cleap.Std (N)
 open Cleap.Std.N
 
 /-- The query of doc/TASK-P11.md, as a user writes it. -/

@@ -25,7 +25,7 @@ namespace Cleap.Bridge.PairUnify
 
 open Cleap.Source (Val Total Tm Derives Env Var Ctx Obs Le)
 open KicsLean (Valuation Coherent ID GTerm Binds UnifyK)
-open Cleap.Tests.AtomSurface (val gn)
+open Cleap.Std (val gn)
 open PVal PairSound PairComplete PairCompleteF
 
 /-! ## The unifier has no holes and no atoms -/

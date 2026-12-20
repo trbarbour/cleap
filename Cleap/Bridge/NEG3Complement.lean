@@ -28,7 +28,7 @@ open KicsLean.Graph (Query CutCause CutEvent RoundReport Gap PosCovers)
 open KicsLean.Complement
 open Cleap.Bridge.Graph (iface mem_iface_prog Dom canonAt canonAt_root gval_numeral)
 open Cleap.Source (Val Total)
-open Cleap.Tests.AtomSurface (gn val)
+open Cleap.Std (gn val)
 open Cleap.Bridge.G1Query
 
 set_option guard_msgs.diff false

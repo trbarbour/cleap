@@ -19,10 +19,10 @@ namespace Cleap.Bridge.P11Mutants
 
 open KicsLean Cleap.Bridge
 open Cleap.Source (Obs Val Ty Tm Total Derives Env Le)
-open Cleap.Tests (N)
+open Cleap.Std (N)
 open Cleap.Std.N
 open Cleap.Bridge.P11Query (qa_reads qaS_obs qaAtom qaAtom_truth decode_gn enc_N σkj)
-open Cleap.Tests.AtomSurface (gn)
+open Cleap.Std (gn)
 
 /-- **I2**: the atom on the second field. -/
 @[logic] def i2 : N × N :=

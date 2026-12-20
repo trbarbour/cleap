@@ -25,6 +25,7 @@ namespace Cleap.Bridge.V2Regressions
 set_option synthInstance.maxSize 512
 
 open Cleap.Tests Cleap.Tests.AtomSurface
+open Cleap.Std (gn val)
 
 /-! ## T1: zero coefficient -/
 

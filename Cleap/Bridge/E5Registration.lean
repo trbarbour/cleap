@@ -26,7 +26,7 @@ import Cleap.Bridge.Printer
 -- These tests pin the long reports (step U1.3: the short mode is the default).
 set_option cleap.messages.long true
 
-open Cleap.Tests (N)
+open Cleap.Std (N)
 open Cleap.Std.N
 open KicsLean
 
@@ -1630,7 +1630,7 @@ info: registration: command `Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules
 
 -- The owner scan (step E5.2) reports and adds nothing.
 /--
-info: owner scan: 63 instances of runtime classes on owned lifts, 0 outside their owner
+info: owner scan: 63 instances of library classes on owned lifts (62 runtime, 1 bridge), 0 outside their owner
 ---
 info: registration: command `Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules_Cleap_Meta_command#logic_owner_scanAll_1»`: recorded 0, types 0, source 0, auxiliaries 0, known 0, remainder 0
 -/

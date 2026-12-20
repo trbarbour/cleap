@@ -131,6 +131,8 @@ migrated=(
   'Cleap/Bridge/AbsSearch.lean' 'Cleap/Bridge/LinBounds.lean' 'Cleap/Bridge/R2Tests.lean'
   # Step M1 (doc/TASK-M1.md): one bounded private query through the public commands.
   'Cleap/Bridge/M1Client.lean' 'Cleap/Bridge/M1Tests.lean'
+  # Step A3 (doc/TASK-A3.md): one certificate language, the linear checker's limits.
+  'Cleap/Bridge/AbsLibTests.lean'
 )
 
 pattern='(\bopen\s+Classical\b|(^|[^.[:alnum:]_])classical\b|\bClassical\.(byCases|em|choice)\b)'

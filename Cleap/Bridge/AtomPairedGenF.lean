@@ -11,8 +11,9 @@ lemmas, through `Cmp.toF`, with the same statement.
 
 namespace Cleap.Bridge.AtomPairedGen
 
-open Cleap.Tests (N)
+open Cleap.Std (N)
 open Cleap.Tests.AtomSurface
+open Cleap.Std (gn val)
 open PVal PairSound PairComplete PairCompleteF
 
 theorem two_pairedF : AtomPaired.SourceLevelA twoGuards.ctx (source% twoGuards)

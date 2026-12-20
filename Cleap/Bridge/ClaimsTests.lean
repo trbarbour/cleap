@@ -14,7 +14,7 @@ namespace Cleap.Bridge.ClaimsTests
 
 open Lean Meta Elab Cleap.Meta
 open KicsLean
-open Cleap.Tests (N)
+open Cleap.Std (N)
 open Cleap.Source (Obs Val)
 
 /-! ## M3: `e12` certified, its plain answer covered -/

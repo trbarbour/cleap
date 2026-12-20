@@ -17,7 +17,7 @@ credit, fuel and nodes at every stage and the solver that always answers unknown
 (H1, from the default's), and it has no leaf progress.
 -/
 
-open Cleap.Tests (N)
+open Cleap.Std (N)
 open Cleap.Std.N
 
 namespace Cleap.Bridge.B7Base

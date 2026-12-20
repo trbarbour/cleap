@@ -37,7 +37,7 @@ open Cleap.Bridge.NEG4Absence
 open Cleap.Bridge.NEG4Atom
 open Cleap.Bridge.Graph (iface numGraph canonAt canonAt_root)
 open Cleap.Source (Val Total)
-open Cleap.Tests (N)
+open Cleap.Std (N)
 open Cleap.Std.N
 
 set_option guard_msgs.diff false

@@ -19,7 +19,7 @@ doc/TASK-V4.md V4.3, V4.4; Fable's review after V4.3.
   `PairGenRules.sound_of_snd`.
 -/
 
-open Cleap.Tests (N)
+open Cleap.Std (N)
 
 namespace Cleap.Bridge.PairGenReg
 /-! ## G1–G3 -/

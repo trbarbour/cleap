@@ -36,7 +36,7 @@ open Cleap.Source (Obs Val Ty Tm Total)
 
 -- `encN`, its lemmas and the instance `Faithful N .nat`: `Cleap.Bridge.Encoding` (step E3.1).
 
-open Cleap.Tests (N)
+open Cleap.Std (N)
 
 /-! ## The queries -/
 

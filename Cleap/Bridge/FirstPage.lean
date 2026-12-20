@@ -72,4 +72,16 @@ info: 'Cleap.Bridge.FirstPage.ordered.correct' depends on axioms: [propext, Quot
 -/
 #guard_msgs in #print axioms ordered.correct
 
+/-! **A minimal client** (step E10.5, T7 of doc/TASK-E10.md): every module of this page's environment
+is a library module of the inventory, or the toolchain's. Since step E10 the page needs no alias
+(`Cleap.Tests.N` was removed) and no test namespace. -/
+
+/-- info: [] -/
+#guard_msgs in
+#eval show Lean.CoreM _ from do
+  let env ← Lean.getEnv
+  let lib := Cleap.Meta.Inventory.librarySet
+  return env.header.moduleNames.toList.filter fun m =>
+    (m.getRoot == `Cleap || m.getRoot == `KicsLean || m.getRoot == `Audit) && !lib.contains m
+
 end Cleap.Bridge.FirstPage

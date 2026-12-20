@@ -1230,14 +1230,19 @@ def KeysGapEntry.shownCause (e : KeysGapEntry) : String :=
 proofs split by whether they have other evidence, and per cause (a missing proof's own, a
 dependent's root's) the missing and dependent programs and how many of them have each other kind
 of evidence, ordered by dependents, then missing, then name. -/
-def keysInventoryTable (rev : String) (es : Array KeysGapEntry) : String := Id.run do
+def keysInventoryTable (label : String) (es : Array KeysGapEntry) (rev : Option String := none)
+    (imports : Array Name := #[]) : String := Id.run do
   let es := es.map fun e => { e with cause := e.shownCause }
   let count (p : KeysGapEntry → Bool) := (es.filter p).size
   let ni := count (·.gap == .inapplicable)
   let nm := count (·.gap == .missing)
   let nd := count (·.gap == .dependent)
   let nmo := count fun e => e.gap == .missing && e.hasOther
-  let mut out := s!"programs without keys at {rev}: {es.size}\n" ++
+  -- A5: a pinned experiment states its revision; the import set is read off the environment.
+  let at_ := match rev with
+    | some r => s!"  computed at revision {r}, over the imports {imports.toList}\n"
+    | none => ""
+  let mut out := s!"programs without keys, {label}: {es.size}\n" ++ at_ ++
     s!"  inapplicable {ni}, missing proof {nm}, dependent {nd} (sum {ni + nm + nd})\n" ++
     s!"  missing proof: with other evidence {nmo}, no other evidence {nm - nmo}\n"
   let causes := (es.filter (·.gap != .inapplicable)).map (·.cause)
@@ -1255,23 +1260,26 @@ def keysInventoryTable (rev : String) (es : Array KeysGapEntry) : String := Id.r
     out := out ++ s!"    {c}: {m} + {d}, {"/".intercalate ev}\n"
   return out
 
-/-- `#logic_keys_inventory "rev"`: the inventory of the programs without keys in scope, as a
-table taken at the revision named (step P15.1, T1); for interactive use, never pinned (step P17.3,
-S7: no checked-in text states a whole-tree fact). `#logic_keys_inventory "rev" local`: the local
-facts this module recorded (step P17.3, S6), one line each as its pin file has them
-(`keysPinTable`), without totals. -/
-syntax (name := logicKeysInventory) "#logic_keys_inventory " str (&" local")? : command
+/-- `#logic_keys_inventory "label" at "rev"`: the inventory of the programs without keys in scope, as a
+table. The label names the experiment; the revision the table was computed at, and the module's
+imports (read off the environment), are recorded apart from it (step E10.3, A5 of doc/TASK-E10.md).
+For interactive use, never pinned (step P17.3, S7: no checked-in text states a whole-tree fact).
+`#logic_keys_inventory "label" local`: the local facts this module recorded (step P17.3, S6), one
+line each as its pin file has them (`keysPinTable`), without totals. -/
+syntax (name := logicKeysInventory) "#logic_keys_inventory " str (" at " str)? (&" local")? : command
 
 @[command_elab logicKeysInventory] def elabLogicKeysInventory : CommandElab := fun stx => do
-  let rev := stx[1].isStrLit?.getD ""
+  let label := stx[1].isStrLit?.getD ""
+  let rev := if stx[2].isNone then none else stx[2][1].isStrLit?
   let env ← getEnv
-  if stx[2].getNumArgs > 0 then
+  if stx[3].getNumArgs > 0 then
     let fs ← liftTermElabM <| keysFacts env (keysRecords env (imported := false))
     let lines := (fs.filter (·.isLocal)).map (·.pinLine) |>.qsort (· < ·)
     let body := if lines.isEmpty then " none" else String.join (lines.toList.map ("\n  " ++ ·))
-    logInfo m!"local facts of keys at {rev}, module {env.mainModule}:{body}"
+    logInfo m!"local facts of keys at {label}, module {env.mainModule}:{body}"
   else
     let es ← liftTermElabM <| keysInventory env
-    logInfo (keysInventoryTable rev es)
+    let imports := (env.header.imports.map (·.module)).filter (· != `Init)
+    logInfo (keysInventoryTable label es rev imports)
 
 end Cleap.Meta

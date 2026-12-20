@@ -14,7 +14,7 @@ elaborator (`Cleap.Bridge.GraphGenPair`), so the order can't choose between two.
 
 namespace Cleap.Bridge.G6OrderA
 
-open Cleap.Tests (N)
+open Cleap.Std (N)
 
 noncomputable section
 

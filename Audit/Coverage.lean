@@ -30,7 +30,7 @@ declaration name** (doc/TASK-E6.md Q1): kinds `decl` (`generatedExt`), `proof` (
    own module reported when it ran (`auditBypassExt`), which its pinned output lists; a bypass declared
    after the audit command is not counted (step E6.1);
 6. runs **the owner scan** (step E5.2, `Cleap.Meta.ownerScan`) in the main environment and in each
-   module loaded separately, and reports the union (J6): an instance of a runtime class on an owned
+   module loaded separately, and reports the union (J6): an instance of a library class on an owned
    lift, exported from a module outside its owner's, fails, named with its module;
 7. compares expected and checked **by pair**, both ways (`coverageDiff`): an expected pair no job
    checked fails, naming it and its module, even when the totals agree (C4, C5); so does a checked

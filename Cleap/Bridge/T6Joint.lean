@@ -29,7 +29,7 @@ returns `(x, y)` (`SumToOpen.kxT`) is checked by search rows, not by a pairing t
 namespace Cleap.Bridge.T6Joint
 
 open KicsLean (Valuation Coherent ID GTerm)
-open Cleap.Tests (N)
+open Cleap.Std (N)
 open Cleap.Bridge.PairUnifyGen
 open Cleap.Bridge.AtomPairedGen (s₀ hl)
 

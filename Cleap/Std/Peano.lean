@@ -7,7 +7,8 @@ import KicsLean.MonoGeneric
 doc/TASK-E3.md H1: the lifted number type and its instances are library. Until step E3 they were
 declared in the test module `Cleap.Tests.Basic`, and every module of the pairing theory imported
 the test tree to reach them. Step U1.1 (doc/TASK-U1.md V1) moved the type to this module's
-namespace: `Cleap.Std.N`. The old name `Cleap.Tests.N` is an alias for one round, for removal.
+namespace: `Cleap.Std.N`. The old name `Cleap.Tests.N` was an alias for one round; step E10.5 (doc/TASK-E10.md
+A9) removed it.
 
 * `Cleap.Std.N`: Peano numbers, lifted (`N.L`, with every instance `deriving Lifted` emits).
 * `Bool`'s lift comes with it (`Cleap.Std.Bool`): `=:=` on numbers returns `Bool.L`.
@@ -27,16 +28,6 @@ inductive N where
 instance : Nonempty N := ⟨.zero⟩
 
 end Cleap.Std
-
-namespace Cleap.Tests
-
-/- **Deprecated alias, for removal after one round** (step U1.1, doc/TASK-U1.md V1): the number
-type was `Cleap.Tests.N` until step U1. `open Cleap.Tests (N)` still names `Cleap.Std.N`, with its
-constructors and lift (`N.zero`, `N.L`). A qualified `Cleap.Tests.N.L` and `open Cleap.Tests.N` do
-not resolve through an alias in Lean 4.25; clients that used them now name `Cleap.Std.N`. -/
-export Cleap.Std (N)
-
-end Cleap.Tests
 
 namespace Cleap.Tests.Milestone
 
