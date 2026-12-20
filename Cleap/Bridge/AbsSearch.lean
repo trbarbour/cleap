@@ -579,6 +579,20 @@ theorem listT_iff {Γ : Ctx} {a : Ty} {rs : List Root} {ρ : Env Γ} {e : Tm Γ 
     obtain ⟨c, hc⟩ := Option.isSome_iff_exists.mp (rootCert?_iff.mpr hex)
     exact List.mem_map.mpr ⟨c, List.mem_filterMap.mpr ⟨r, hr, hc⟩, (rootCert?_sound hc).1⟩
 
+/-! ## A certificate as text -/
+
+/-- **A certificate as text**: its roots, nested (the explanation printed is a function of the
+checked tree, B14). -/
+def Cert.text : Cert → String
+  | .choice l r => s!"choice({l.text}, {r.text})"
+  | .guardBody c => s!"guardBody({c.text})"
+  | .letFree c => s!"letFree({c.text})"
+  | .caseZero c => s!"caseZero({c.text})"
+  | .caseSucc c => s!"caseSucc({c.text})"
+  | .pairFst c => s!"pairFst({c.text})"
+  | .pairSnd c => s!"pairSnd({c.text})"
+  | c => c.root.label
+
 /-! ## NEG4's leaves (B14, C4) -/
 
 /-- NEG4's rule names as roots. -/

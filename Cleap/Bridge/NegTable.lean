@@ -216,7 +216,7 @@ def libA : RuleLib where
   root := Cert.root
   roots := Cert.roots
   label := Root.label
-  text c := reprStr c
+  text := Cert.text
   scope _ := .noResult
   Adm c ρ e _ := AdmA c ρ e
   excl h hv := h.excl _ hv
@@ -735,18 +735,18 @@ def Outcome.status : Outcome ck q tbl req → Status L.Cert
   | .unattainable _ none => .notTotal
 
 /-- The roots a tree uses below its top that the table does not enable (B3). -/
-def libraryUses (L : RuleLib) (tbl : Table L.Root) (c : L.Cert) : List L.Root :=
-  ((L.roots c).drop 1).filter (· ∉ tbl.names) |>.eraseDups
+def libraryUses (L : RuleLib) (names : List L.Root) (c : L.Cert) : List L.Root :=
+  ((L.roots c).drop 1).filter (· ∉ names) |>.eraseDups
 
 /-- **The text of a status** (B9: a certified reply is worded from its scheme's scope; B3: library
 rules used in a subproof are named). -/
-def Status.render (L : RuleLib) (tbl : Table L.Root) : Status L.Cert → String
+def Status.render (L : RuleLib) (names : List L.Root) : Status L.Cert → String
   | .certified c all =>
     let r := L.root c
     let what := match L.scope r with
       | .noResult => "no result at this input"
       | .valueExcluded => "this value is excluded"
-    let uses := libraryUses L tbl c
+    let uses := libraryUses L names c
     let usesTxt := if uses.isEmpty then "" else
       s!"; uses library rules not enabled at the root: {", ".intercalate (uses.map L.label)} (a table selects roots; subproofs come from the library)"
     let allTxt := if all.isEmpty then "" else
@@ -771,7 +771,7 @@ def Answer.render {α β : Type} [KicsLean.NonDet α] [KicsLean.Normalize α] [K
     [KicsLean.Simulates α β] [KicsLean.TermTyping α β] [KicsLean.BranchTerm α β]
     {P : Program α} {rep : RunReport q.S P} (ans : Answer ck q tbl req β rep) : String :=
   let cuts := if ans.cuts.isEmpty then "none" else ", ".intercalate (ans.cuts.map renderCut)
-  s!"{ans.outcome.status.render L tbl}\ncuts of the round, beside the outcome: {cuts}"
+  s!"{ans.outcome.status.render L tbl.names}\ncuts of the round, beside the outcome: {cuts}"
 
 end Status
 
