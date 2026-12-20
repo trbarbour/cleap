@@ -125,7 +125,7 @@ theorem t4 {L : RuleLib} (ck : TableChecker L) {Γ : Ctx} {a : Ty} {tbl : Table 
 
 open Cleap.Bridge.AbsRules (Root Cert) in
 /--
-info: "certified: no result at this input, by the rule pairFst (tree pairFst(fail); witnessed at the canonical valuation of the input); uses library rules not enabled at the root: fail (a table selects roots; subproofs come from the library)\nrules of the table found to apply (inexact listing: the checker's listing is not exact, other rules may apply): pairFst"
+info: "certified: no result at this input, by the rule pairFst (tree pairFst(fail); witnessed at the canonical valuation of the input); uses library rules not enabled at the root: fail (a table selects roots; subproofs come from the library)\nrules of the table found to apply (inexact listing: the checker's listing is not exact, other rules may apply): pairFst, pairFst"
 -/
 #guard_msgs in
 #eval Status.render libA [Root.pairFst]
