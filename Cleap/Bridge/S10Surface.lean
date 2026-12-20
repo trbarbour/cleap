@@ -17,7 +17,7 @@ so the term of Z5 is built through the lift by hand (`Cleap.Bridge.S10Tests.z5`)
 -/
 
 open Cleap.Tests (N)
-open Cleap.Tests.N
+open Cleap.Std.N
 
 namespace Cleap.Bridge.S10Surface
 

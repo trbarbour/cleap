@@ -13,7 +13,7 @@ call stay outside the table, each refused by name (M4, W8).
 
 open Cleap.Source (Tm Val Obs Derives Total Iter Le)
 open Cleap.Tests (N)
-open Cleap.Tests.N
+open Cleap.Std.N
 
 namespace Cleap.Bridge.V7Client
 

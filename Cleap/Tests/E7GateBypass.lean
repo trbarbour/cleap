@@ -1,4 +1,5 @@
 import Cleap.Tests.CapsuleCount
+open Cleap.Std (N)
 
 /-!
 # Cleap.Tests.E7GateBypass: the count gate's deliberate bypasses (step E7.2)

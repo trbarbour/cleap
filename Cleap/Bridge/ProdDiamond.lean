@@ -68,9 +68,9 @@ evidence and bounds: one set of declarations (the count above includes the new t
 example : ApproxOrder.le (Prod.L.mk Bit.L.one Bit.L.zero) (Prod.L.mk Bit.L.one Bit.L.zero) ∧
     AltShape.AW 2 (Prod.L.mk Bit.L.one Bit.L.zero) := ⟨ProdLegA.pairLe, ProdLegA.pairAW⟩
 
-theorem pairLe_N : ApproxOrder.le (Prod.L.mk Cleap.Tests.N.L.zero Cleap.Tests.N.L.cut)
-    (Prod.L.mk Cleap.Tests.N.L.zero (Cleap.Tests.N.L.succ Cleap.Tests.N.L.zero)) :=
-  Prod.L.mk_le (Cleap.Tests.N.L.approx_refl _) (Cleap.Tests.N.L.Approx.cut _)
+theorem pairLe_N : ApproxOrder.le (Prod.L.mk Cleap.Std.N.L.zero Cleap.Std.N.L.cut)
+    (Prod.L.mk Cleap.Std.N.L.zero (Cleap.Std.N.L.succ Cleap.Std.N.L.zero)) :=
+  Prod.L.mk_le (Cleap.Std.N.L.approx_refl _) (Cleap.Std.N.L.Approx.cut _)
 
 /-- info: Cleap.Bridge.ProdLegA.firstA.L is monotone: Cleap.Bridge.ProdLegA.firstA.L.mono -/
 #guard_msgs in #logic_evidence ProdLegA.firstA.L

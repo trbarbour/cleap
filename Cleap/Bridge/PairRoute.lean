@@ -50,15 +50,15 @@ end Env
 
 /-- The registered encoding of numbers reads `ofVal b` as the numeral `b`. -/
 theorem enc_ofVal : ∀ b : Nat,
-    (Cleap.Bridge.Faithful.enc (Cleap.Tests.N.L.ofVal b) : Cleap.Source.Val .nat) =
+    (Cleap.Bridge.Faithful.enc (Cleap.Std.N.L.ofVal b) : Cleap.Source.Val .nat) =
       Cleap.Source.Val.ofNat b
   | 0 => rfl
   | b + 1 => congrArg Cleap.Source.Val.succ (enc_ofVal b)
 
 /-- A joint value of a lifted number run is the numeral of its reference run. -/
-theorem value_toRef {σ : Valuation} {t : Cleap.Tests.N.L} {w : N}
+theorem value_toRef {σ : Valuation} {t : Cleap.Std.N.L} {w : N}
     (h : BranchTerm.semA σ t = .value w) :
-    ∃ b, KicsLean.N.L.semA σ t.toRef = .value b ∧ w = Cleap.Tests.N.L.ofVal b := by
+    ∃ b, KicsLean.N.L.semA σ t.toRef = .value b ∧ w = Cleap.Std.N.L.ofVal b := by
   change (BranchTerm.semA σ t.toRef).map _ = _ at h
   obtain ⟨b, hb, he⟩ := KicsLean.Transport.Sem.map_eq_value h
   exact ⟨b, hb, he.symm⟩
@@ -160,7 +160,7 @@ theorem covered_of_cmpF {S : KicsLean.TypingCtx} {e : Tm [] .nat}
 /-! ## G1: soundness of the pairing gives source soundness -/
 
 /-- Source soundness of a number query from the soundness direction of its pairing. -/
-theorem sourceSound_of_snd {S : TypingCtx} {e : Tm [] .nat} {P : Program Cleap.Tests.N.L}
+theorem sourceSound_of_snd {S : TypingCtx} {e : Tm [] .nat} {P : Program Cleap.Std.N.L}
     (hG : ∀ n, KicsLean.Simulates.Good [] (P n Supply.root))
     (ht : ∀ n, TermTyping.Typed S (P n Supply.root))
     (hs : ∀ n σ, Coherent σ → Snd σ .nil e (P n Supply.root).toRef) :

@@ -2,6 +2,7 @@ import Cleap.Bridge.OpenPaired
 import Cleap.Tests.SumTo
 import Cleap.Source.Recursion
 import Cleap.Meta.Audit
+open Cleap.Std (N)
 
 /-!
 # Cleap.Bridge.RecPaired: `sumTo` paired with its recursive source (step N3)

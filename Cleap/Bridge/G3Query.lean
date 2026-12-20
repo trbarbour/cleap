@@ -31,7 +31,7 @@ user's graph at concrete inputs are proved here from the source semantics.
 -/
 
 open Cleap.Tests (N)
-open Cleap.Tests.N
+open Cleap.Std.N
 open KicsLean (Valuation)
 open Cleap.Source (Val Total Derives Le)
 open Cleap.Bridge.Graph (selGraph OpenAt Fixed CandRep LateRep Dom ifaceN numGraph)

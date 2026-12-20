@@ -1,5 +1,6 @@
 import Cleap.Tests.Basic
 import Cleap.Std.Add
+open Cleap.Std (N)
 
 /-!
 # Cleap.Tests.Constraints: `=:=`, `&>` and queries (TASK-3i I2)

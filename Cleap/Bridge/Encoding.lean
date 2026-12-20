@@ -11,7 +11,7 @@ pairing theory imported to reach them. They keep their names (H3), so
 them).
 
 * `Faithful N .nat` (`Cleap.Bridge.instFaithfulNNat`): the faithful encoding of the Peano numbers
-  `Cleap.Tests.N` as `nat` (step S3, G2), by `encN`.
+  `Cleap.Std.N` as `nat` (step S3, G2), by `encN`.
 * `Cleap.Bridge.AtomPaired.encNat`: the source value of a natural number, and its lemmas.
 * `Cleap.Bridge.AtomPaired.SourceLevelA`: the old name of `Cleap.Bridge.SourceLevelA` (step B1).
 -/

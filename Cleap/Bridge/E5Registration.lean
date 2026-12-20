@@ -23,7 +23,7 @@ import Cleap.Bridge.E8Rollback
 import Cleap.Bridge.NEG4Absence
 
 open Cleap.Tests (N)
-open Cleap.Tests.N
+open Cleap.Std.N
 open KicsLean
 
 set_option guard_msgs.diff false
@@ -1468,13 +1468,13 @@ info: registration: command `Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules
 #logic_claims e5q
 
 /--
-info: N: faithful encoding instFaithfulNNat as Source.Ty.nat; constructors Cleap.Tests.N.zero, Cleap.Tests.N.succ read by the reader as the source constructors
+info: N: faithful encoding instFaithfulNNat as Source.Ty.nat; constructors Cleap.Std.N.zero, Cleap.Std.N.succ read by the reader as the source constructors
 ---
 info: registration: command `Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules_Cleap_Meta_command#logic_encoding__1»`: recorded 0, types 0, source 0, auxiliaries 0, known 0, remainder 0
 -/
 #guard_msgs in
 #registration_check command Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules_Cleap_Meta_command#logic_encoding__1» in
-#logic_encoding Cleap.Tests.N
+#logic_encoding Cleap.Std.N
 
 /--
 info: Cleap.Bridge.E5Registration.e5q: by hand for the query 0, uses of reusable items 1

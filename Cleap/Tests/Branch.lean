@@ -347,7 +347,7 @@ theorem b11_b8 : (bonly b8alt).answers.map (·.value.toNat?) = [some 0] ∧
 
 /-- On a generated type, an atom guard probes as a cut. -/
 theorem b11_generated :
-    (match Normalize.probe [] (NonDet.guard g1 (.atom (eqC xId 0)) NonDet.fail : Cleap.Tests.N.L)
+    (match Normalize.probe [] (NonDet.guard g1 (.atom (eqC xId 0)) NonDet.fail : Cleap.Std.N.L)
       with | .cut => true | _ => false) = true := by
   decide +kernel
 

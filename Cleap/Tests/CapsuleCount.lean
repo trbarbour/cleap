@@ -2,6 +2,7 @@ import Cleap.Tests.Capsule
 import KicsLean.CapsuleCount
 import Cleap.Meta.CountGate
 import KicsLean.Sorts
+open Cleap.Std (N)
 
 /-!
 # Cleap.Tests.CapsuleCount: counted capsules and the count gate (steps C2b, C2c)

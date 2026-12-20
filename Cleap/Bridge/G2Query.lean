@@ -26,7 +26,7 @@ about a query's program is proved by hand.
 -/
 
 open Cleap.Tests (N)
-open Cleap.Tests.N
+open Cleap.Std.N
 open KicsLean (Valuation ID GTerm Supply)
 open KicsLean.Graph (GraphSound GraphCovers CutCause CutEvent)
 open Cleap.Bridge.Graph (srcGraph CandRep LateRep Dom iface numGraph canonAt)

@@ -178,7 +178,7 @@ theorem reads_B {S : TypingCtx} {K : Roots} {t : KicsLean.Bool.L} (h : BSupp K t
   fun _ _ _ _ ha => sem_agree_B ha h
 
 /-- The generated Peano numbers read what their reference terms read. -/
-theorem reads_TN {S : TypingCtx} {K : Roots} {t : Cleap.Tests.N.L} (h : Supp K t.toRef) :
+theorem reads_TN {S : TypingCtx} {K : Roots} {t : Cleap.Std.N.L} (h : Supp K t.toRef) :
     Reads S K t := fun σ₁ σ₂ _ _ ha => by
   rw [Cleap.Tests.OpenAnswer.sem_eq, Cleap.Tests.OpenAnswer.sem_eq]
   show (N.L.sem σ₁ t.toRef).map _ = (N.L.sem σ₂ t.toRef).map _

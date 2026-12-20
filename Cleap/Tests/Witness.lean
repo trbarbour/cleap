@@ -1,4 +1,5 @@
 import Cleap.Tests.Basic
+open Cleap.Std (N)
 
 /-!
 # Cleap.Tests.Witness: ground-witness recipes (TASK-3i I8, J6, Q15)

@@ -1,5 +1,6 @@
 import Cleap.Tests.OpenAnswer
 import Cleap.Meta.Audit
+open Cleap.Std (N)
 
 /-!
 # Cleap.Tests.SumTo: `x + y = k` for every target `k` (step R1, R1.3)

@@ -16,7 +16,7 @@ Tests of the three requests and the diagnostic, each on a query of its own:
 -/
 
 open Cleap.Tests (N)
-open Cleap.Tests.N
+open Cleap.Std.N
 
 namespace Cleap.Bridge.V5Emission
 

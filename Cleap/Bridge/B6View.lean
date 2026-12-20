@@ -31,7 +31,7 @@ theorem oneB6_noData : ∀ p s, oneB6.ctx p ≠ some (.data s) := by
 theorem oneB6_L (n : Nat) : oneB6.L n = oneB6.L 0 := rfl
 
 theorem oneB6_sem₁ (n : Nat) :
-    BranchTerm.semA σ₁ (oneB6.L n Supply.root) = .value (Cleap.Tests.N.L.ofVal 1) := by
+    BranchTerm.semA σ₁ (oneB6.L n Supply.root) = .value (Cleap.Std.N.L.ofVal 1) := by
   rw [oneB6_L]
   show (KicsLean.N.L.semA σ₁ (oneB6.L 0 Supply.root).toRef).map _ = _
   have : KicsLean.N.L.semA σ₁ (oneB6.L 0 Supply.root).toRef = .value 1 := by
@@ -49,7 +49,7 @@ theorem oneB6_value (n : Nat) (σ : Valuation) (b : Nat)
   split at h
   · rename_i k _
     rcases k with _ | _ | k <;>
-      simp_all [KicsLean.N.L.semA, Cleap.Tests.N.L.toRef, KicsLean.NonDet.fail, Sem.map]
+      simp_all [KicsLean.N.L.semA, Cleap.Std.N.L.toRef, KicsLean.NonDet.fail, Sem.map]
   · cases h
 
 theorem oneB6_obs1 : Obs (source% oneB6) (Val.ofNat 1) :=

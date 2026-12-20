@@ -4,13 +4,13 @@ import Cleap.Meta.PairGen
 # V5.5: a fresh client (the acceptance test, I4, G6)
 
 A module that imports the framework (`Cleap.Meta.PairGen`) and nothing else, defines its own
-recursion and its own query over `Cleap.Tests.N`, and asks for the claims: one `@[logic]`
+recursion and its own query over `Cleap.Std.N`, and asks for the claims: one `@[logic]`
 declaration, `#logic_pairing`, `#logic_claims`, and `q.correct` follows. No lemma about `add`
 or any other library function is used; no theorem is proved by hand.
 -/
 
 open Cleap.Tests (N)
-open Cleap.Tests.N
+open Cleap.Std.N
 
 namespace Cleap.Bridge.V5Client
 

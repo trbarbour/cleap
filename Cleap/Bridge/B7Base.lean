@@ -16,7 +16,7 @@ credit, fuel and nodes at every stage and the solver that always answers unknown
 -/
 
 open Cleap.Tests (N)
-open Cleap.Tests.N
+open Cleap.Std.N
 
 namespace Cleap.Bridge.B7Base
 

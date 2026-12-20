@@ -1,5 +1,6 @@
 import Cleap.Meta.Audit
 import Cleap.Tests.Rigid
+open Cleap.Std (N)
 
 /-!
 # Self-test of the generated-code audit: it rejects known-bad declarations (TASK-A1, A1.1)

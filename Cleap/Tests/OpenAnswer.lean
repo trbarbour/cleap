@@ -2,6 +2,7 @@ import Cleap.Tests.Milestone
 import Cleap.Tests.Rigid
 import KicsLean.OpenAnswer
 import KicsLean.SortedAnswers
+open Cleap.Std (N)
 
 /-!
 # Cleap.Tests.OpenAnswer: one answer for infinitely many solutions, and absence (step R1)

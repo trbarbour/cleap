@@ -1,4 +1,5 @@
 import Cleap.Tests.E6GateFixture
+open Cleap.Std (N)
 
 /-!
 # Cleap.Tests.E6GateJobLate: a bypass declared after the gate audit (step E6.1)

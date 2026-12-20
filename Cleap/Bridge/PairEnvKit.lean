@@ -13,7 +13,7 @@ fields over let-bound unknowns by applying `SourceLevel.env_rule` or
 
 * **`HoleScalar`**: a scalar lifted type whose holes realise every value (per type, never per
   query): its hole constructor, the ground term of each value, the type code, and a total value
-  above each approximate one. Instances: `Bit` (`Bit.L`) and Peano numbers (`Cleap.Tests.N.L`).
+  above each approximate one. Instances: `Bit` (`Bit.L`) and Peano numbers (`Cleap.Std.N.L`).
 * **`Real bs`**: how the shared bindings are realised. A `free` binding by the hole on its root, a
   `failed` one by `⊥` (W3: never asked for a total value). `Real.env` is the realisation,
   `Real.derivesB` gives `hbs`, `Real.realise` gives `hbc`, `Real.reads` its locality.
@@ -132,28 +132,28 @@ theorem num_onto : ∀ g, matchesTypeCode .nat g = true → ∃ k, g = num k
     obtain ⟨k, rfl⟩ := num_onto g h
     exact ⟨k + 1, rfl⟩
 
-instance : HoleScalar Cleap.Tests.N.L N .nat where
+instance : HoleScalar Cleap.Std.N.L N .nat where
   code := .nat
-  hole := Cleap.Tests.N.L.hole
-  gr u := num (Cleap.Tests.N.L.toVal u)
+  hole := Cleap.Std.N.L.hole
+  gr u := num (Cleap.Std.N.L.toVal u)
   gr_matches _ := Cleap.Tests.OpenAnswer.num_matchesTypeCode _
   sem_hole σ₁ σ₂ i h := by
-    show Sem.map Cleap.Tests.N.L.ofVal (Sem.ofOption (N.L.decode (σ₁ i))) =
-      Sem.map Cleap.Tests.N.L.ofVal (Sem.ofOption (N.L.decode (σ₂ i)))
+    show Sem.map Cleap.Std.N.L.ofVal (Sem.ofOption (N.L.decode (σ₁ i))) =
+      Sem.map Cleap.Std.N.L.ofVal (Sem.ofOption (N.L.decode (σ₂ i)))
     rw [h]
   inst_hole σ i u h := by
-    show Sem.map Cleap.Tests.N.L.ofVal (Sem.ofOption (N.L.decode (σ i))) = _
+    show Sem.map Cleap.Std.N.L.ofVal (Sem.ofOption (N.L.decode (σ i))) = _
     rw [h, KicsLean.N.L.decode_num]
-    show Sem.value (Cleap.Tests.N.L.ofVal (Cleap.Tests.N.L.toVal u)) = _
-    rw [Cleap.Tests.N.L.ofVal_toVal]
+    show Sem.value (Cleap.Std.N.L.ofVal (Cleap.Std.N.L.toVal u)) = _
+    rw [Cleap.Std.N.L.ofVal_toVal]
   top w := peN (PairComplete.totN w)
   le_top := le_encN
   gr_onto g h := by
     obtain ⟨k, rfl⟩ := num_onto g h
-    exact ⟨Cleap.Tests.N.L.ofVal k, by rw [Cleap.Tests.N.L.toVal_ofVal]⟩
+    exact ⟨Cleap.Std.N.L.ofVal k, by rw [Cleap.Std.N.L.toVal_ofVal]⟩
   decode_gr u := by
-    show (KicsLean.N.L.decode (num (Cleap.Tests.N.L.toVal u))).map Cleap.Tests.N.L.ofVal = some u
-    rw [KicsLean.N.L.decode_num, Option.map_some, Cleap.Tests.N.L.ofVal_toVal]
+    show (KicsLean.N.L.decode (num (Cleap.Std.N.L.toVal u))).map Cleap.Std.N.L.ofVal = some u
+    rw [KicsLean.N.L.decode_num, Option.map_some, Cleap.Std.N.L.ofVal_toVal]
 
 /-! ### A pair of such types, as one root (step V11, J1; Fable's ruling 1)
 
@@ -518,8 +518,8 @@ theorem const_bit_one : Const (α := Bit.L) (fun {_} => .one) Bit.L.one Bit.one 
         | _ + 2, _ => intro h; cases h
 
 /-- Peano `zero`. -/
-theorem const_n_zero : Const (α := Cleap.Tests.N.L) (fun {_} => .nzero) Cleap.Tests.N.L.zero
-    Cleap.Tests.N.zero 0 where
+theorem const_n_zero : Const (α := Cleap.Std.N.L) (fun {_} => .nzero) Cleap.Std.N.L.zero
+    Cleap.Std.N.zero 0 where
   src _ _ := Derives.nzero_iff
   sem _ := rfl
   holds σ i := by
@@ -537,15 +537,15 @@ theorem const_n_zero : Const (α := Cleap.Tests.N.L) (fun {_} => .nzero) Cleap.T
         subst e; rfl
     · intro h
       show (σ i).ctorIs 0 0 = true
-      have h' : Sem.map Cleap.Tests.N.L.ofVal (Sem.ofOption (N.L.decode (σ i))) =
-          .value Cleap.Tests.N.zero := h
+      have h' : Sem.map Cleap.Std.N.L.ofVal (Sem.ofOption (N.L.decode (σ i))) =
+          .value Cleap.Std.N.zero := h
       revert h'
       cases σ i with
       | app k args =>
         match k, args with
         | 0, [] => intro _; rfl
         | 1, [g] =>
-          show Sem.map Cleap.Tests.N.L.ofVal (Sem.ofOption ((N.L.decode g).map (· + 1))) = _ → _
+          show Sem.map Cleap.Std.N.L.ofVal (Sem.ofOption ((N.L.decode g).map (· + 1))) = _ → _
           cases N.L.decode g with
           | none => intro h; cases h
           | some m => intro h; cases h

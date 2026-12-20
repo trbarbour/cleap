@@ -8,7 +8,7 @@ import Cleap.Bridge.PairGenReg
 -/
 
 open Cleap.Tests (N)
-open Cleap.Tests.N
+open Cleap.Std.N
 
 namespace Cleap.Bridge.B6Conflict
 

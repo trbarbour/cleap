@@ -1,5 +1,6 @@
 import Cleap.Tests.OpenAnswer
 import KicsLean.Constrained
+open Cleap.Std (N)
 
 /-!
 # Cleap.Tests.Constrained: atoms on a query's answers (step C1, C1.4)

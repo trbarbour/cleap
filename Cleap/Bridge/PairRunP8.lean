@@ -11,7 +11,7 @@ import KicsLean.PairField
 # Cleap.Bridge.PairRunP8: a constrained pair through the running search (step P8.1, P8.3, P8.4)
 
 doc/TASK-P8.md G1, G3, G4, G5, I1–I4; M5, M7. The fields are the generated numbers
-`Cleap.Tests.N.L` (their `BranchTerm` by transport, G1), the pair is the owner's
+`Cleap.Std.N.L` (their `BranchTerm` by transport, G1), the pair is the owner's
 (`Cleap.Std.ProdBranch`, G2). Nothing here is special to pairs between the instances and
 `Certified`: every claim is an application of the general theorems at the product type.
 
@@ -34,7 +34,7 @@ namespace Cleap.Bridge.PairRunP8
 open KicsLean Cleap.Bridge Cleap.Std.ProdInst
 
 /-- A pair of generated numbers. -/
-abbrev NP := Prod.L Cleap.Tests.N.L Cleap.Tests.N.L
+abbrev NP := Prod.L Cleap.Std.N.L Cleap.Std.N.L
 
 def xI : ID := .prog [0]
 def yI : ID := .prog [1]
@@ -84,16 +84,16 @@ theorem le0_truth {σ : Valuation} {z : ID} (h : (le0 z).truth σ = true) :
 
 /-- A field hole means the decoding of its term, under the joint meaning too. -/
 theorem semA_hole (σ : Valuation) (i : ID) :
-    BranchTerm.semA σ (NonDet.hole i : Cleap.Tests.N.L) =
-      .ofOption ((KicsLean.N.L.decode (σ i)).map Cleap.Tests.N.L.ofVal) := by
+    BranchTerm.semA σ (NonDet.hole i : Cleap.Std.N.L) =
+      .ofOption ((KicsLean.N.L.decode (σ i)).map Cleap.Std.N.L.ofVal) := by
   rw [BranchTerm.noAtom_semA σ (BranchTerm.noAtom_hole i), Simulates.sem_hole]; rfl
 
 /-- The pair of a hole twice: the diagonal of its decoding. -/
-theorem semA_diag (σ : Valuation) (i : ID) (v : Cleap.Tests.N × Cleap.Tests.N) :
-    Sem.seq2 Prod.mk (BranchTerm.semA σ (NonDet.hole i : Cleap.Tests.N.L))
-        (BranchTerm.semA σ (NonDet.hole i : Cleap.Tests.N.L)) = .value v ↔
+theorem semA_diag (σ : Valuation) (i : ID) (v : Cleap.Std.N × Cleap.Std.N) :
+    Sem.seq2 Prod.mk (BranchTerm.semA σ (NonDet.hole i : Cleap.Std.N.L))
+        (BranchTerm.semA σ (NonDet.hole i : Cleap.Std.N.L)) = .value v ↔
       ∃ k, KicsLean.N.L.decode (σ i) = some k ∧
-        v = (Cleap.Tests.N.L.ofVal k, Cleap.Tests.N.L.ofVal k) := by
+        v = (Cleap.Std.N.L.ofVal k, Cleap.Std.N.L.ofVal k) := by
   rw [semA_hole]
   cases KicsLean.N.L.decode (σ i) with
   | none => simp [Sem.seq2, Sem.ofOption]
@@ -119,7 +119,7 @@ With the laws of `BranchTerm` as they were before step P8 (`erase_good` at `Γ =
 induction of `Cleap.Std.ProdBranch.erase_good` on the owner's goodness reaches, for `scopeT` below,
 the case `mk` at the scope the choice extends, with the goal
 ```
-ha : Simulates.Good [(.prog [0], 1)] (NonDet.hole (.arg 0 (.prog [0])) : Cleap.Tests.N.L)
+ha : Simulates.Good [(.prog [0], 1)] (NonDet.hole (.arg 0 (.prog [0])) : Cleap.Std.N.L)
 ⊢ Simulates.Good [(.prog [0], 1)] (BranchTerm.erase (NonDet.hole (.arg 0 (.prog [0]))))
 ```
 while the closed law offers only `Simulates.Good [] t → Simulates.Good [] (erase t)`, and the
@@ -127,7 +127,7 @@ field `arg 0 x` is not in scope at `[]` (`i2_not_closed`): the premise can't be 
 
 /-- **I2.** The child field is not good at the empty scope, so the closed law can't be applied to
 it. -/
-theorem i2_not_closed : ¬ Simulates.Good [] (NonDet.hole (.arg 0 xI) : Cleap.Tests.N.L) := by
+theorem i2_not_closed : ¬ Simulates.Good [] (NonDet.hole (.arg 0 xI) : Cleap.Std.N.L) := by
   intro h
   have hs := Simulates.good_scoped h
   change KicsLean.N.L.Scoped [] (KicsLean.NonDet.hole (.arg 0 xI)) at hs
@@ -149,7 +149,7 @@ def scopeT : NP := .choice xI [0, 1] scopeAlts
 def scopeP : Program NP := fun _ _ => scopeT
 
 theorem guarded_y_good (Γ : Scope) :
-    Simulates.Good Γ (NonDet.guard gB (.atom (ge1 yI)) (NonDet.hole yI) : Cleap.Tests.N.L) := by
+    Simulates.Good Γ (NonDet.guard gB (.atom (ge1 yI)) (NonDet.hole yI) : Cleap.Std.N.L) := by
   show KicsLean.N.L.Good Γ (KicsLean.NonDet.guard gB (.atom (ge1 yI)) (KicsLean.NonDet.hole yI))
   exact .guard ⟨trivial, fun _ h => nomatch h⟩ (.hole trivial)
 
@@ -165,7 +165,7 @@ theorem scope_good : Simulates.Good [] scopeT := by
       (guarded_y_good _)
 
 theorem guarded_y_typed :
-    TermTyping.Typed ctxP (NonDet.guard gB (.atom (ge1 yI)) (NonDet.hole yI) : Cleap.Tests.N.L) := by
+    TermTyping.Typed ctxP (NonDet.guard gB (.atom (ge1 yI)) (NonDet.hole yI) : Cleap.Std.N.L) := by
   show KicsLean.N.L.Typed ctxP (KicsLean.NonDet.guard gB (.atom (ge1 yI)) (KicsLean.NonDet.hole yI))
   exact .guard trivial (.hole tc_y)
 
@@ -210,7 +210,7 @@ theorem scope_answers {slice : Nat} {sch : ISchedule} {stop : Bool} {js : List N
     {c : Candidate NP} {m : List Int}
     (h : (j, n, c) ∈ (searchIStages ctxP slice sch stop scopeP js IRounds.start).witnesses)
     (hl : c.label = .witnessed m) :
-    ∃ (σ : Valuation) (v : Cleap.Tests.N × Cleap.Tests.N), c.answer.branch.Holds ctxP σ ∧
+    ∃ (σ : Valuation) (v : Cleap.Std.N × Cleap.Std.N), c.answer.branch.Holds ctxP σ ∧
       Instance σ c.answer.value v ∧ BranchTerm.semA σ scopeT = .value v :=
   let ⟨σ, v, hH, hI, hs, _⟩ := scope_certified slice sch stop js j n c m h hl
   ⟨σ, v, hH, hI, hs⟩
@@ -239,15 +239,15 @@ theorem cp_certified : Certified ctxP constrainedPair :=
   Certified.of_good_typed (fun _ => cp_good) (fun _ => cp_typed)
 
 /-- The joint meaning of the diagonal. -/
-theorem diag_semA (σ : Valuation) (v : Cleap.Tests.N × Cleap.Tests.N) :
+theorem diag_semA (σ : Valuation) (v : Cleap.Std.N × Cleap.Std.N) :
     BranchTerm.semA σ diagX = .value v ↔ ∃ k, KicsLean.N.L.decode (σ xI) = some k ∧
-      v = (Cleap.Tests.N.L.ofVal k, Cleap.Tests.N.L.ofVal k) :=
+      v = (Cleap.Std.N.L.ofVal k, Cleap.Std.N.L.ofVal k) :=
   semA_diag σ xI v
 
 /-- **The joint meaning of `constrainedPair`**: the pairs `(k, k)` with `x` decoding to `k ≥ 1`. -/
-theorem cp_semA (σ : Valuation) (v : Cleap.Tests.N × Cleap.Tests.N) :
+theorem cp_semA (σ : Valuation) (v : Cleap.Std.N × Cleap.Std.N) :
     BranchTerm.semA σ cpT = .value v ↔ ∃ k, KicsLean.N.L.decode (σ xI) = some k ∧ 1 ≤ k ∧
-      v = (Cleap.Tests.N.L.ofVal k, Cleap.Tests.N.L.ofVal k) := by
+      v = (Cleap.Std.N.L.ofVal k, Cleap.Std.N.L.ofVal k) := by
   have hg : BranchTerm.semA σ cpT =
       if (ge1 xI).truth σ then BranchTerm.semA σ diagX else .fail :=
     BranchTerm.semA_guard σ gA (ge1 xI) diagX
@@ -297,7 +297,7 @@ theorem cp_witnessed_model {slice : Nat} {sch : ISchedule} {stop : Bool} {js : L
     (h : (j, n, c) ∈ (searchIStages ctxP slice sch stop constrainedPair js IRounds.start).witnesses)
     (hl : c.label = .witnessed m) :
     ∃ (σ : Valuation) (k : Nat), c.answer.branch.Holds ctxP σ ∧
-      Instance σ c.answer.value (Cleap.Tests.N.L.ofVal k, Cleap.Tests.N.L.ofVal k) ∧
+      Instance σ c.answer.value (Cleap.Std.N.L.ofVal k, Cleap.Std.N.L.ofVal k) ∧
       ModelCert σ c.answer.branch.log.cols m ∧ KicsLean.N.L.decode (σ xI) = some k ∧ 1 ≤ k := by
   obtain ⟨σ, v, hH, hI, hs, hM, -⟩ := cp_certified slice sch stop js j n c m h hl
   obtain ⟨k, hk, h1, rfl⟩ := (cp_semA σ v).mp hs
@@ -325,8 +325,8 @@ theorem cpLeaf_probe : (match BranchProbe.bprobe cpLeaf cpT with
 /-- **I4.** At the leaf with the model `x = 3` (`joint_of_leaf`, at the probe's own value): one
 valuation holds for the leaf, meets the certificate for `[3]`, and both fields decode to three. -/
 theorem i4_three : ∃ σ : Valuation, cpLeaf.Holds ctxP σ ∧ ModelCert σ cpLeaf.log.cols [3] ∧
-    Instance σ diagX (Cleap.Tests.N.L.ofVal 3, Cleap.Tests.N.L.ofVal 3) := by
-  obtain ⟨σ, v, hH, hM, hI⟩ := joint_of_leaf (β := Cleap.Tests.N × Cleap.Tests.N) cpLeaf_valid
+    Instance σ diagX (Cleap.Std.N.L.ofVal 3, Cleap.Std.N.L.ofVal 3) := by
+  obtain ⟨σ, v, hH, hM, hI⟩ := joint_of_leaf (β := Cleap.Std.N × Cleap.Std.N) cpLeaf_valid
     leaf3 rfl (a := diagX) (TermTyping.probe_value (Compatible.nil ctxP) diagX_typed rfl)
   have hx : KicsLean.N.L.decode (σ xI) = some 3 := by
     have hc : cpLeaf.log.cols = [xI] := by decide
@@ -342,7 +342,7 @@ theorem i4_three : ∃ σ : Valuation, cpLeaf.Holds ctxP σ ∧ ModelCert σ cpL
       rw [this, Option.bind_some, hd] at h0
       simp at h0
       rw [show k = 3 by omega]
-  have hv : v = (Cleap.Tests.N.L.ofVal 3, Cleap.Tests.N.L.ofVal 3) := by
+  have hv : v = (Cleap.Std.N.L.ofVal 3, Cleap.Std.N.L.ofVal 3) := by
     have hI' : BranchTerm.semA σ diagX = .value v := by
       rw [BranchTerm.noAtom_semA σ (Cleap.Std.ProdBranch.NoAtom.mk (BranchTerm.noAtom_hole _)
         (BranchTerm.noAtom_hole _))]
@@ -393,22 +393,22 @@ theorem unifyY_certified : Certified ctxP unifyYP :=
   Certified.of_good_typed (fun _ => unify_good yI) (fun _ => unify_typed yI)
 
 /-- The joint meaning of the pair of `x` and `y`. -/
-theorem xy_semA (σ : Valuation) (v : Cleap.Tests.N × Cleap.Tests.N) :
+theorem xy_semA (σ : Valuation) (v : Cleap.Std.N × Cleap.Std.N) :
     BranchTerm.semA σ xyPair = .value v ↔ ∃ a b, KicsLean.N.L.decode (σ xI) = some a ∧
-      KicsLean.N.L.decode (σ yI) = some b ∧ v = (Cleap.Tests.N.L.ofVal a, Cleap.Tests.N.L.ofVal b) := by
-  show Sem.seq2 Prod.mk (BranchTerm.semA σ (NonDet.hole xI : Cleap.Tests.N.L))
-    (BranchTerm.semA σ (NonDet.hole yI : Cleap.Tests.N.L)) = _ ↔ _
+      KicsLean.N.L.decode (σ yI) = some b ∧ v = (Cleap.Std.N.L.ofVal a, Cleap.Std.N.L.ofVal b) := by
+  show Sem.seq2 Prod.mk (BranchTerm.semA σ (NonDet.hole xI : Cleap.Std.N.L))
+    (BranchTerm.semA σ (NonDet.hole yI : Cleap.Std.N.L)) = _ ↔ _
   rw [semA_hole, semA_hole]
   cases KicsLean.N.L.decode (σ xI) <;> cases KicsLean.N.L.decode (σ yI) <;>
     simp [Sem.seq2, Sem.ofOption, Sem.map, eq_comm]
 
 /-- **G6, the meaning through the alias, atom on `z`** (`x` or `y`): the pairs `(k, k)` with
 `x = y` decoding to `k ≥ 1`, the meaning of `constrainedPair`. -/
-theorem unify_semA {z : ID} (hz : z = xI ∨ z = yI) (σ : Valuation) (v : Cleap.Tests.N × Cleap.Tests.N) :
+theorem unify_semA {z : ID} (hz : z = xI ∨ z = yI) (σ : Valuation) (v : Cleap.Std.N × Cleap.Std.N) :
     BranchTerm.semA σ (Prod.L.guard gU (.bind [(xI, .alias yI)])
       (.guard gA (.atom (ge1 z)) xyPair) : NP) = .value v ↔
       σ xI = σ yI ∧ ∃ k, KicsLean.N.L.decode (σ xI) = some k ∧ 1 ≤ k ∧
-        v = (Cleap.Tests.N.L.ofVal k, Cleap.Tests.N.L.ofVal k) := by
+        v = (Cleap.Std.N.L.ofVal k, Cleap.Std.N.L.ofVal k) := by
   show Cleap.Std.ProdBranch.semA σ _ = _ ↔ _
   simp only [Cleap.Std.ProdBranch.semA, Constraint.holds, satB, List.all_cons, List.all_nil,
     Decision.holds, Bool.and_true, decide_eq_true_eq]
@@ -447,7 +447,7 @@ theorem unify_witnessed {z : ID} (hz : z = xI ∨ z = yI) {slice : Nat} {sch : I
       js IRounds.start).witnesses)
     (hl : c.label = .witnessed m) :
     ∃ (σ : Valuation) (k : Nat), c.answer.branch.Holds ctxP σ ∧
-      Instance σ c.answer.value (Cleap.Tests.N.L.ofVal k, Cleap.Tests.N.L.ofVal k) ∧
+      Instance σ c.answer.value (Cleap.Std.N.L.ofVal k, Cleap.Std.N.L.ofVal k) ∧
       ModelCert σ c.answer.branch.log.cols m ∧ KicsLean.N.L.decode (σ xI) = some k ∧ 1 ≤ k := by
   obtain ⟨σ, v, hH, hI, hs, hM, -⟩ := Certified.of_good_typed (fun _ => unify_good z)
     (fun _ => unify_typed z) slice sch stop js j n c m h hl
@@ -456,7 +456,7 @@ theorem unify_witnessed {z : ID} (hz : z = xI ∨ z = yI) {slice : Nat} {sch : I
 
 /-- **G6, the same represented pairs**: under every valuation, the three programs have the same
 joint values, once `x = y` (which the alias asks). -/
-theorem unify_same (σ : Valuation) (he : σ xI = σ yI) (v : Cleap.Tests.N × Cleap.Tests.N) :
+theorem unify_same (σ : Valuation) (he : σ xI = σ yI) (v : Cleap.Std.N × Cleap.Std.N) :
     (BranchTerm.semA σ unifyX = .value v ↔ BranchTerm.semA σ cpT = .value v) ∧
     (BranchTerm.semA σ unifyY = .value v ↔ BranchTerm.semA σ cpT = .value v) := by
   unfold unifyX unifyY
@@ -478,7 +478,7 @@ theorem contra_good : Simulates.Good [] contraT :=
 theorem contra_typed : Prod.L.TY ctxP contraT := .guard trivial (.guard trivial diagX_typed)
 
 /-- **G7, no valuation gives the program a value** (coherent and well-typed or not). -/
-theorem contra_semA (σ : Valuation) (v : Cleap.Tests.N × Cleap.Tests.N) :
+theorem contra_semA (σ : Valuation) (v : Cleap.Std.N × Cleap.Std.N) :
     BranchTerm.semA σ contraT ≠ .value v := by
   intro h
   have hg : BranchTerm.semA σ contraT =

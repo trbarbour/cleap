@@ -48,8 +48,8 @@ theorem x1_guardQ : source% guardQ =
       Tm [] (.pair .nat .nat)) := rfl
 
 /-- The two holes. -/
-abbrev hx : Cleap.Tests.N.L := Cleap.Tests.N.L.hole (.prog [0])
-abbrev hy : Cleap.Tests.N.L := Cleap.Tests.N.L.hole (.prog [1])
+abbrev hx : Cleap.Std.N.L := Cleap.Std.N.L.hole (.prog [0])
+abbrev hy : Cleap.Std.N.L := Cleap.Std.N.L.hole (.prog [1])
 
 /-- **W6.** The generated lift is the guarded pair at every fuel. -/
 theorem guardQ_root (n : Nat) :
@@ -58,7 +58,7 @@ theorem guardQ_root (n : Nat) :
 
 /-- The realisation of `x` and `y` by the holes on `[0]` and `[1]`. -/
 def gR : Real (.snoc (.snoc .nil (.free : Tm [] .nat)) (.free : Tm [.nat] .nat)) :=
-  .free (α := Cleap.Tests.N.L) (.free (α := Cleap.Tests.N.L) .nil [0]) [1]
+  .free (α := Cleap.Std.N.L) (.free (α := Cleap.Std.N.L) .nil [0]) [1]
 
 /-- The protected set: the shared roots. -/
 abbrev gX : Roots := [[0], [1]]
@@ -196,13 +196,13 @@ theorem l3_no_merge :
 
 /-- A valuation for `guardQ`: `x` on `[0]`, `y` on `[1]`. -/
 def σg (u v : N) : Valuation :=
-  Valuation.ofRoots (upd (upd (base guardQ.ctx) [0] (gr (α := Cleap.Tests.N.L) u)) [1]
-    (gr (α := Cleap.Tests.N.L) v))
+  Valuation.ofRoots (upd (upd (base guardQ.ctx) [0] (gr (α := Cleap.Std.N.L) u)) [1]
+    (gr (α := Cleap.Std.N.L) v))
 
 theorem σg_ok (u v : N) : OK guardQ.ctx (σg u v) :=
   ok_ofRoots (rootsTyped_upd (rootsTyped_upd (rootsTyped_base _) (by decide)
-    (HoleScalar.gr_matches (α := Cleap.Tests.N.L) u)) (by decide)
-    (HoleScalar.gr_matches (α := Cleap.Tests.N.L) v))
+    (HoleScalar.gr_matches (α := Cleap.Std.N.L) u)) (by decide)
+    (HoleScalar.gr_matches (α := Cleap.Std.N.L) v))
 
 /-- **L4.** The guard alone has a witness (`x = 0`), the fields alone have one (`x = 1`); the pair
 `(1, j)` the second would claim is neither an observation nor an answer. -/

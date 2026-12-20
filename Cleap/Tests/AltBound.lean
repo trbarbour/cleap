@@ -20,6 +20,7 @@ namespace Cleap.Tests.AltBound
 open KicsLean
 open Cleap.Tests
 
+open Cleap.Std (N) in
 /-- Three alternatives through `<|>`. -/
 @[logic] def tri : N := (N.zero <|> N.succ N.zero) <|> N.succ (N.succ N.zero)
 

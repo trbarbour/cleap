@@ -435,7 +435,7 @@ def runSound (q : Name) : TermElabM MessageData := do
   let (sndTy, sndVal) ← withLocalDeclD `n (mkConst ``Nat) fun n =>
     withLocalDeclD `σ (mkConst ``KicsLean.Valuation) fun σ => do
     withLocalDeclD `hσ (← mkAppM ``KicsLean.Coherent #[σ]) fun hσ => do
-      let run ← mkAppM ``Cleap.Tests.N.L.toRef #[← runAt (q ++ `L) n]
+      let run ← mkAppM ``Cleap.Std.N.L.toRef #[← runAt (q ++ `L) n]
       let mut envE ← mkAppOptM ``Cleap.Source.Env.nil #[]
       for t in st.holes.reverse do
         envE ← mkAppOptM ``Cleap.Source.Env.cons
@@ -462,7 +462,7 @@ def runSound (q : Name) : TermElabM MessageData := do
       let sndTy ← withLocalDeclD `n (mkConst ``Nat) fun n =>
         withLocalDeclD `σ (mkConst ``KicsLean.Valuation) fun σ => do
         withLocalDeclD `hσ (← mkAppM ``KicsLean.Coherent #[σ]) fun hσ => do
-          let run ← mkAppM ``Cleap.Tests.N.L.toRef #[← runAt (q ++ `L) n]
+          let run ← mkAppM ``Cleap.Std.N.L.toRef #[← runAt (q ++ `L) n]
           let envNil ← mkAppOptM ``Cleap.Source.Env.nil #[]
           let stmt ← mkAppOptM ``Cleap.Bridge.PairSound.Snd
             #[some nilCtx, some σ, some envNil, some st.src, some run]
@@ -608,7 +608,7 @@ def runCovers (q : Name) (sched? : Option Name) : TermElabM MessageData := do
           #[some ctxN, some S, some R₁, some τ₁, some st.body, some (mkConst st.target.T)]))
       emitCmpF genC st.bodyPath core.mvarId!
       let cmpTy ← withLocalDeclD `n (mkConst ``Nat) fun n => do
-        let run ← mkAppM ``Cleap.Tests.N.L.toRef #[← runAt (q ++ `L) n]
+        let run ← mkAppM ``Cleap.Std.N.L.toRef #[← runAt (q ++ `L) n]
         let Rpub := mkApp (mkConst ``Cleap.Bridge.Graph.NumSel.roots) (mkConst (q ++ `pubs))
         let τpub ← mkAppOptM ``Cleap.Bridge.Graph.NumSel.holes
           #[some (mkConst (q ++ `pubs)), some nilCtx, some tnil]
@@ -626,7 +626,7 @@ def runCovers (q : Name) (sched? : Option Name) : TermElabM MessageData := do
     else
       let rnil := mkApp (mkConst ``List.nil [0]) pathTy
       let cmpTy ← withLocalDeclD `n (mkConst ``Nat) fun n => do
-        let run ← mkAppM ``Cleap.Tests.N.L.toRef #[← runAt (q ++ `L) n]
+        let run ← mkAppM ``Cleap.Std.N.L.toRef #[← runAt (q ++ `L) n]
         mkAppOptM ``Cleap.Bridge.PairCompleteF.CmpF
           #[some nilCtx, some S, some rnil, some tnil, some st.src, some (← mkLambdaFVars #[n] run)]
       let val ← mkAppM ``Cleap.Bridge.Graph.cmpF_of_openN

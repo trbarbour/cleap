@@ -33,7 +33,7 @@ open Cleap.Bridge.P11Query
 @[irreducible] def encW : N × N → Val (.pair .nat .nat) := Faithful.enc
 
 /-- The owner's joint semantics of pairs, behind a wall. -/
-@[irreducible] def jointW : JointSem (Prod.L Cleap.Tests.N.L Cleap.Tests.N.L) (N × N) :=
+@[irreducible] def jointW : JointSem (Prod.L Cleap.Std.N.L Cleap.Std.N.L) (N × N) :=
   Cleap.Std.ProdBranch.instJointSem
 
 theorem src_ctx : SourceLevelA ctxW (source% qa) Faithful.enc qa.L := by

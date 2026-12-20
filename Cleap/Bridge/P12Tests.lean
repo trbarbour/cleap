@@ -1,4 +1,5 @@
 import Cleap.Bridge.P11Alias
+open Cleap.Std (N)
 
 /-!
 # Cleap.Bridge.P12Tests: matched pairs, keys and legality (step P12)
@@ -72,12 +73,12 @@ def aL : LinAtom := ⟨[(.arg 0 p0, -1)], 1, .le⟩
 def aR : LinAtom := ⟨[(.arg 1 p0, -1)], 2, .le⟩
 
 /-- The continuation: both fields guarded under `k`, with different atoms. -/
-def k2 : Prod.L Cleap.Tests.N.L Cleap.Tests.N.L → Prod.L Cleap.Tests.N.L Cleap.Tests.N.L
+def k2 : Prod.L Cleap.Std.N.L Cleap.Std.N.L → Prod.L Cleap.Std.N.L Cleap.Std.N.L
   | .mk x y => .mk (.guard k (.atom aL) x) (.guard k (.atom aR) y)
   | _ => .fail
 
 /-- **T2's term**: the pair root narrowed, then `k2`. -/
-def t2 : Prod.L Cleap.Tests.N.L Cleap.Tests.N.L := Prod.L.narrow p0 k2
+def t2 : Prod.L Cleap.Std.N.L Cleap.Std.N.L := Prod.L.narrow p0 k2
 
 /-- A valuation that opens the pair root. -/
 def σ2 : Valuation := fun i => if i = p0 then .app 0 [.app 0 [], .app 0 []] else .app 0 []
@@ -94,15 +95,15 @@ theorem t2_not_keyCons : ¬ ∀ σ, KeyCons (β := N × N) σ t2 := by
 /-! ## T3: an atom on a field of an undecided parent that isn't a sole constructor's -/
 
 /-- The continuation posting on `n`'s predecessor, for the left field `n`: a dead field. -/
-def k3 (q : Prod.L Cleap.Tests.N.L Cleap.Tests.N.L) : Prod.L Cleap.Tests.N.L Cleap.Tests.N.L :=
+def k3 (q : Prod.L Cleap.Std.N.L Cleap.Std.N.L) : Prod.L Cleap.Std.N.L Cleap.Std.N.L :=
   ensure.L 1 (Bool.L.ofRef (linAtom Supply.root .le [(1, NonDet.hole (.arg 0 (.arg 0 p0)))] 0)).toRef q
 
 /-- The control: the same atom on the left field itself (in the scope the narrowing opens). -/
-def k3c (q : Prod.L Cleap.Tests.N.L Cleap.Tests.N.L) : Prod.L Cleap.Tests.N.L Cleap.Tests.N.L :=
+def k3c (q : Prod.L Cleap.Std.N.L Cleap.Std.N.L) : Prod.L Cleap.Std.N.L Cleap.Std.N.L :=
   ensure.L 1 (Bool.L.ofRef (linAtom Supply.root .le [(1, NonDet.hole (.arg 0 p0))] 0)).toRef q
 
 /-- The opened pair, as the narrowing hands it to its continuation. -/
-def opened : Prod.L Cleap.Tests.N.L Cleap.Tests.N.L :=
+def opened : Prod.L Cleap.Std.N.L Cleap.Std.N.L :=
   .mk (NonDet.hole (.arg 0 p0)) (NonDet.hole (.arg 1 p0))
 
 -- **T3, the reason**: the reference `.arg 0 (.arg 0 p0)` is out of scope, and its parent, a
@@ -127,7 +128,7 @@ example : LegalS Cleap.Bridge.P11Alias.m6.ctx [(p0, 2)] (k3 opened) := by
   unfold k3
   cleap_legal [Prod.L.narrow_lg, Prod.L.mk_lg, Prod.L.hole_lg, ensure.L_lg, linAtom_lg,
     OpsLegal.nil, OpsLegal.cons, OpsLegal.proj, AtomLegal.of_check, LegalS.fail, LegalS.cut,
-    Cleap.Tests.N.L.hole_lg, Cleap.Tests.N.L.toRef_lg, Cleap.Tests.N.L.ofRef_lg,
+    Cleap.Std.N.L.hole_lg, Cleap.Std.N.L.toRef_lg, Cleap.Std.N.L.ofRef_lg,
     _root_.Bool.L.toRef_lg, _root_.Bool.L.ofRef_lg]
 
 /-- **T3, the control**: legal by the same walk. -/
@@ -136,7 +137,7 @@ theorem t3_control : LegalS Cleap.Bridge.P11Alias.m6.ctx [] (Prod.L.narrow p0 k3
   refine Prod.L.narrow_lg (show InScope [] p0 from trivial) rfl fun x hx => ?_
   cleap_legal [Prod.L.narrow_lg, Prod.L.mk_lg, Prod.L.hole_lg, ensure.L_lg, linAtom_lg,
     OpsLegal.nil, OpsLegal.cons, OpsLegal.proj, AtomLegal.of_check, LegalS.fail, LegalS.cut,
-    Cleap.Tests.N.L.hole_lg, Cleap.Tests.N.L.toRef_lg, Cleap.Tests.N.L.ofRef_lg,
+    Cleap.Std.N.L.hole_lg, Cleap.Std.N.L.toRef_lg, Cleap.Std.N.L.ofRef_lg,
     _root_.Bool.L.toRef_lg, _root_.Bool.L.ofRef_lg]
 
 /-! ## T4: M7 and M8 at the pair `match` site -/
@@ -183,9 +184,9 @@ example : ∀ n σ, KeyCons (β := N × N) σ (l3.L n Supply.root) := l3.keyCons
 /-- The guard's key and atom: `-x + 1 ≤ 0` under the root supply's site 1. -/
 def g3 : ID := (Cleap.Supply.site 1 Supply.root).id
 /-- The shared field, at fuel 1. -/
-def f3 : Cleap.Tests.N.L :=
+def f3 : Cleap.Std.N.L :=
   ensure.L 1 (Bool.L.ofRef (linAtom (Cleap.Supply.site 1 Supply.root) .le
-    [(-1, (NonDet.hole (Cleap.Supply.idAt 0 Supply.root) : Cleap.Tests.N.L).toRef)] 1)).toRef
+    [(-1, (NonDet.hole (Cleap.Supply.idAt 0 Supply.root) : Cleap.Std.N.L).toRef)] 1)).toRef
     (NonDet.hole (Cleap.Supply.idAt 0 Supply.root))
 
 theorem l3_eq : l3.L 1 Supply.root = Prod.L.mk f3 f3 := rfl
@@ -223,7 +224,7 @@ condition holds vacuously and the pair is key-consistent by K1, at every fuel, s
 whatever holes the calls read. -/
 theorem t2_sites (n : Nat) (s : Supply) (σ : Valuation) (i j : ID) :
     KeyCons (β := N × N) σ (Prod.L.mk (post1.L n (2 :: s) (NonDet.hole i))
-      (post1.L n (3 :: s) (NonDet.hole j)) : Prod.L Cleap.Tests.N.L Cleap.Tests.N.L) := by
+      (post1.L n (3 :: s) (NonDet.hole j)) : Prod.L Cleap.Std.N.L Cleap.Std.N.L) := by
   have hx := post1.L.keys n (2 :: s) (NonDet.hole i) σ (fun _ => none) KeyS.hole
   have hy := post1.L.keys n (3 :: s) (NonDet.hole j) σ (fun _ => none) KeyS.hole
   refine keyCons_mk (KeyS.keyCons (fun _ _ => rfl) hx) (KeyS.keyCons (fun _ _ => rfl) hy) ?_
@@ -297,7 +298,7 @@ for any producer that is key-consistent in its own region: key-consistent below 
 producer's region and the callee's new sites from the site literals (Y2), and the inclusion of
 both in the supply's region. No tactic. -/
 theorem f2_share (n : Nat) (s : Supply) (σ : Valuation) (K : ID → Option LinAtom)
-    (a : Cleap.Tests.N.L) (ha : KeyS σ K (Region.under (1 :: s)) a) :
+    (a : Cleap.Std.N.L) (ha : KeyS σ K (Region.under (1 :: s)) a) :
     KeyS σ K (Region.under s) (post1.L n (2 :: s) a) :=
   KeyS.share a (fun K' _ h => post1.L.keys n (2 :: s) a σ K' h) ha (Disj.sites' rfl s)
     (Region.Sub.union_left (Region.under_site 1 s) (Region.under_site 2 s))
@@ -349,27 +350,27 @@ calls under 2 and 4): two terms, so two origins, with disjoint regions. -/
 theorem p14t3_sites (n : Nat) : p14t3.L n Supply.root = Prod.L.mk
     (post1.L n (Cleap.Supply.site 2 Supply.root)
       (ensure.L n (Bool.L.ofRef (linAtom (Cleap.Supply.site 1 Supply.root) .le
-        [(-1, (NonDet.hole (Cleap.Supply.idAt 0 Supply.root) : Cleap.Tests.N.L).toRef)] 1)).toRef
+        [(-1, (NonDet.hole (Cleap.Supply.idAt 0 Supply.root) : Cleap.Std.N.L).toRef)] 1)).toRef
         (NonDet.hole (Cleap.Supply.idAt 0 Supply.root))))
     (post1.L n (Cleap.Supply.site 4 Supply.root)
       (ensure.L n (Bool.L.ofRef (linAtom (Cleap.Supply.site 3 Supply.root) .le
-        [(-1, (NonDet.hole (Cleap.Supply.idAt 0 Supply.root) : Cleap.Tests.N.L).toRef)] 1)).toRef
+        [(-1, (NonDet.hole (Cleap.Supply.idAt 0 Supply.root) : Cleap.Std.N.L).toRef)] 1)).toRef
         (NonDet.hole (Cleap.Supply.idAt 0 Supply.root)))) := rfl
 
 /-! ### T4: one key, two payloads, still refused -/
 
 /-- A producer under site 1 of the root (atom `-x + 1 ≤ 0`). -/
-def a4 : Cleap.Tests.N.L :=
+def a4 : Cleap.Std.N.L :=
   ensure.L 1 (Bool.L.ofRef (linAtom (Cleap.Supply.site 1 Supply.root) .le
-    [(-1, (NonDet.hole (Cleap.Supply.idAt 0 Supply.root) : Cleap.Tests.N.L).toRef)] 1)).toRef
+    [(-1, (NonDet.hole (Cleap.Supply.idAt 0 Supply.root) : Cleap.Std.N.L).toRef)] 1)).toRef
     (NonDet.hole (Cleap.Supply.idAt 0 Supply.root))
 
 /-- **T4's term**, in the sharing shape: `a4` passed into a call in the left field, and the right
 field posting under the producer's key (site 1) with another atom (`-x + 2 ≤ 0`). -/
-def t4 : Prod.L Cleap.Tests.N.L Cleap.Tests.N.L :=
+def t4 : Prod.L Cleap.Std.N.L Cleap.Std.N.L :=
   Prod.L.mk (post1.L 1 (Cleap.Supply.site 2 Supply.root) a4)
     (ensure.L 1 (Bool.L.ofRef (linAtom (Cleap.Supply.site 1 Supply.root) .le
-      [(-1, (NonDet.hole (Cleap.Supply.idAt 0 Supply.root) : Cleap.Tests.N.L).toRef)] 2)).toRef
+      [(-1, (NonDet.hole (Cleap.Supply.idAt 0 Supply.root) : Cleap.Std.N.L).toRef)] 2)).toRef
       (NonDet.hole (Cleap.Supply.idAt 0 Supply.root)))
 
 /-- A valuation with `x = 5`: both atoms hold. -/
@@ -408,8 +409,8 @@ error: cleap_keys: no congruence lemma closes the goal
 example (σ : Valuation) : KeyS σ (fun _ => none) (Region.under Supply.root) t4 := by
   unfold t4 a4
   cleap_keys_shared [post1.L.keys, KicsLean.ensure.L_keys, KicsLean.linAtom_keys,
-    KicsLean.OpsKeys.nil, KicsLean.OpsKeys.cons, Cleap.Tests.N.L.toRef_keys,
-    Cleap.Tests.N.L.hole_keys, Bool.L.ofRef_keys, Bool.L.toRef_keys,
+    KicsLean.OpsKeys.nil, KicsLean.OpsKeys.cons, Cleap.Std.N.L.toRef_keys,
+    Cleap.Std.N.L.hole_keys, Bool.L.ofRef_keys, Bool.L.toRef_keys,
     Cleap.Std.ProdGen.mk_keys, Cleap.Std.ProdGen.mk_keys_self]
 
 /-- P12's raw term (one key, two payloads, no call) is still refused: unchanged. -/
@@ -432,23 +433,23 @@ example : KeyCons (β := N × N) σ3 (l3b.L 1 Supply.root) := l3b.keyCons 1 σ3
 `Prod.L.narrow_lg` (its continuation premise is the lambda applied, beta-reduced when the lemma's
 metavariable is instantiated) and walks the body; it unfolds nothing. -/
 theorem t4_tactic : LegalS Cleap.Bridge.P11Alias.m6.ctx [] (Prod.L.narrow p0
-    fun (q : Prod.L Cleap.Tests.N.L Cleap.Tests.N.L) => ensure.L 1
+    fun (q : Prod.L Cleap.Std.N.L Cleap.Std.N.L) => ensure.L 1
       (Bool.L.ofRef (linAtom Supply.root .le [(1, NonDet.hole (.arg 0 p0))] 0)).toRef q) := by
   cleap_legal [Prod.L.narrow_lg, Prod.L.mk_lg, Prod.L.hole_lg, ensure.L_lg, linAtom_lg,
     OpsLegal.nil, OpsLegal.cons, OpsLegal.proj, AtomLegal.of_check, LegalS.fail, LegalS.cut,
-    Cleap.Tests.N.L.hole_lg, Cleap.Tests.N.L.toRef_lg, Cleap.Tests.N.L.ofRef_lg,
+    Cleap.Std.N.L.hole_lg, Cleap.Std.N.L.toRef_lg, Cleap.Std.N.L.ofRef_lg,
     _root_.Bool.L.toRef_lg, _root_.Bool.L.ofRef_lg]
 
 /-- **T4, by hand**: the same theorem with the narrowing step taken explicitly (as P12's
 `t3_control`), so the theorem doesn't depend on the walk's handling of the continuation; the walk
 only closes the body, without `Prod.L.narrow_lg` in its lemmas. -/
 theorem t4_hand : LegalS Cleap.Bridge.P11Alias.m6.ctx [] (Prod.L.narrow p0
-    fun (q : Prod.L Cleap.Tests.N.L Cleap.Tests.N.L) => ensure.L 1
+    fun (q : Prod.L Cleap.Std.N.L Cleap.Std.N.L) => ensure.L 1
       (Bool.L.ofRef (linAtom Supply.root .le [(1, NonDet.hole (.arg 0 p0))] 0)).toRef q) := by
   refine Prod.L.narrow_lg (show InScope [] p0 from trivial) rfl fun x hx => ?_
   cleap_legal [ensure.L_lg, linAtom_lg, OpsLegal.nil, OpsLegal.cons, OpsLegal.proj,
-    AtomLegal.of_check, LegalS.fail, LegalS.cut, Cleap.Tests.N.L.hole_lg,
-    Cleap.Tests.N.L.toRef_lg, Cleap.Tests.N.L.ofRef_lg, _root_.Bool.L.toRef_lg,
+    AtomLegal.of_check, LegalS.fail, LegalS.cut, Cleap.Std.N.L.hole_lg,
+    Cleap.Std.N.L.toRef_lg, Cleap.Std.N.L.ofRef_lg, _root_.Bool.L.toRef_lg,
     _root_.Bool.L.ofRef_lg]
 
 -- **T4, the bound**: a continuation that is a constant is not unfolded, so the walk refuses it.
@@ -460,7 +461,7 @@ error: cleap_legal: no congruence lemma closes the goal
 example : LegalS Cleap.Bridge.P11Alias.m6.ctx [] (Prod.L.narrow p0 k3c) := by
   cleap_legal [Prod.L.narrow_lg, Prod.L.mk_lg, Prod.L.hole_lg, ensure.L_lg, linAtom_lg,
     OpsLegal.nil, OpsLegal.cons, OpsLegal.proj, AtomLegal.of_check, LegalS.fail, LegalS.cut,
-    Cleap.Tests.N.L.hole_lg, Cleap.Tests.N.L.toRef_lg, Cleap.Tests.N.L.ofRef_lg,
+    Cleap.Std.N.L.hole_lg, Cleap.Std.N.L.toRef_lg, Cleap.Std.N.L.ofRef_lg,
     _root_.Bool.L.toRef_lg, _root_.Bool.L.ofRef_lg]
 
 end Cleap.Bridge.P12Tests

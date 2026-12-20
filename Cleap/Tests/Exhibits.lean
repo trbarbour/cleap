@@ -1,5 +1,6 @@
 import Cleap.Tests.Fairness
 import Cleap.Tests.Solver
+open Cleap.Std (N)
 
 /-!
 # Cleap.Tests.Exhibits: what the search does not promise (step C1, C1.5)

@@ -21,7 +21,7 @@ of the reference schedule, with every premise discharged and nothing taken from 
    `t6.legal` (`derivation_of_semA_legal`, `LegalS.refsLegal`), which covers `=:=` by the
    bind-guard rule since step S7.3 (Z7); the fuel-0 check `t6_rootOK` of step S4 is gone.
    `DemandBound` for the lifted type emitted
-   by transport (`Cleap.Tests.N.L.instDemandBound`, step S5.3).
+   by transport (`Cleap.Std.N.L.instDemandBound`, step S5.3).
 3. **The run**: `run_witnessed_any` with the generated bound `t6.bbranching` (E10), and
    `run_stream_stop_any` for stopping on (E11). The log premise is gone (T11 covers the empty log).
 
@@ -45,7 +45,7 @@ theorems use the generated `t6.keyCons`). -/
 theorem t6_keysOK : KeysOK (KicsLean.N.L.guards (t6.L 0 s₀).toRef) = true := by
   decide +kernel
 
-theorem t6_keyCons (σ : Valuation) : KeyCons (β := Cleap.Tests.N) σ (t6.L 0 s₀) :=
+theorem t6_keyCons (σ : Valuation) : KeyCons (β := Cleap.Std.N) σ (t6.L 0 s₀) :=
   t6.keyCons 0 σ
 
 /-- **From the source to a derivation** (Q2, steps 1 and 2): an observation `(a, b)` of the
@@ -54,11 +54,11 @@ fuel 0 under `σ` whose value has `b` as an instance. -/
 theorem t6_derivation {a b : Nat} (h : Cleap.Source.Obs t6pS (P a b)) :
     ∃ σ, Coherent σ ∧ KicsLean.N.L.decode (σ xId) = some a ∧
       ∃ d br v, JDerivation t6.ctx (t6.R.run 0 KicsLean.Supply.root) σ d br v ∧
-        Instance σ v (Cleap.Tests.N.L.ofVal b) := by
+        Instance σ v (Cleap.Std.N.L.ofVal b) := by
   obtain ⟨n, σ, hc, hw, hs, ha⟩ := (t6_joint_paired a b).mpr h
   have h0 : KicsLean.N.L.semA σ (t6.L 0 s₀).toRef = .value b :=
     (t6_semA hc 0 b).mpr ((t6_semA hc n b).mp hs)
-  have hv : KicsLean.BranchTerm.semA σ (t6.L 0 s₀) = .value (Cleap.Tests.N.L.ofVal b) := by
+  have hv : KicsLean.BranchTerm.semA σ (t6.L 0 s₀) = .value (Cleap.Std.N.L.ofVal b) := by
     show (KicsLean.BranchTerm.semA σ (t6.L 0 s₀).toRef).map _ = _
     have h0' : KicsLean.BranchTerm.semA σ (t6.L 0 s₀).toRef = .value b := h0
     rw [h0']
@@ -75,9 +75,9 @@ theorem t6_q26 {a b : Nat} (h : Cleap.Source.Obs t6pS (P a b)) :
     ∃ σ, KicsLean.N.L.decode (σ xId) = some a ∧ ∃ J, ∀ j, J ≤ j →
       ∃ c ∈ (roundI t6.ctx 5 (refSchedule fun _ => none) t6.R.run j).candidates,
         (∃ m, c.label = .witnessed m) ∧ c.answer.branch.Holds t6.ctx σ ∧
-          Instance σ c.answer.value (Cleap.Tests.N.L.ofVal b) := by
+          Instance σ c.answer.value (Cleap.Std.N.L.ofVal b) := by
   obtain ⟨σ, _, ha, d, br, v, hD, hI⟩ := t6_derivation h
-  obtain ⟨J, hJ⟩ := KicsLean.run_witnessed_any (β := Cleap.Tests.N) t6.ctx (fun _ => none) 5 t6.R
+  obtain ⟨J, hJ⟩ := KicsLean.run_witnessed_any (β := Cleap.Std.N) t6.ctx (fun _ => none) 5 t6.R
     (n := 0) (fun m _ => t6.bbranching m) hD
   refine ⟨σ, ha, J, fun j hj => ?_⟩
   obtain ⟨m, hm, hH⟩ := hJ j hj
@@ -86,13 +86,13 @@ theorem t6_q26 {a b : Nat} (h : Cleap.Source.Obs t6pS (P a b)) :
 theorem t6_q26_10 : ∃ σ, KicsLean.N.L.decode (σ xId) = some 1 ∧ ∃ J, ∀ j, J ≤ j →
     ∃ c ∈ (roundI t6.ctx 5 (refSchedule fun _ => none) t6.R.run j).candidates,
       (∃ m, c.label = .witnessed m) ∧ c.answer.branch.Holds t6.ctx σ ∧
-        Instance σ c.answer.value (Cleap.Tests.N.L.ofVal 0) :=
+        Instance σ c.answer.value (Cleap.Std.N.L.ofVal 0) :=
   t6_q26 ((t6p_obs _).mpr (.inl rfl))
 
 theorem t6_q26_21 : ∃ σ, KicsLean.N.L.decode (σ xId) = some 2 ∧ ∃ J, ∀ j, J ≤ j →
     ∃ c ∈ (roundI t6.ctx 5 (refSchedule fun _ => none) t6.R.run j).candidates,
       (∃ m, c.label = .witnessed m) ∧ c.answer.branch.Holds t6.ctx σ ∧
-        Instance σ c.answer.value (Cleap.Tests.N.L.ofVal 1) :=
+        Instance σ c.answer.value (Cleap.Std.N.L.ofVal 1) :=
   t6_q26 ((t6p_obs _).mpr (.inr rfl))
 
 /-- **E11, stopping on.** From some index, every run of the reference schedule with stopping on
@@ -103,11 +103,11 @@ theorem t6_q26_stop {a b : Nat} (h : Cleap.Source.Obs t6pS (P a b)) :
       let R := KicsLean.searchIStages t6.ctx 5 (refSchedule fun _ => none) true t6.R.run
         (List.range (k + 1)) KicsLean.IRounds.start
       (∃ j c, J ≤ j ∧ j ≤ k ∧ (j, 2 ^ j, c) ∈ R.witnesses ∧ (∃ m, c.label = .witnessed m) ∧
-        c.answer.branch.Holds t6.ctx σ ∧ Instance σ c.answer.value (Cleap.Tests.N.L.ofVal b)) ∨
+        c.answer.branch.Holds t6.ctx σ ∧ Instance σ c.answer.value (Cleap.Std.N.L.ofVal b)) ∨
       (R.last.exhaustive = true ∧ ∃ c ∈ R.last.candidates, c.answer.branch.Holds t6.ctx σ ∧
-        Instance σ c.answer.value (Cleap.Tests.N.L.ofVal b) ∧ ∃ m, c.label = .witnessed m) := by
+        Instance σ c.answer.value (Cleap.Std.N.L.ofVal b) ∧ ∃ m, c.label = .witnessed m) := by
   obtain ⟨σ, _, ha, d, br, v, hD, hI⟩ := t6_derivation h
-  obtain ⟨J, hJ⟩ := KicsLean.run_stream_stop_any (β := Cleap.Tests.N) t6.ctx (fun _ => none) 5 t6.R
+  obtain ⟨J, hJ⟩ := KicsLean.run_stream_stop_any (β := Cleap.Std.N) t6.ctx (fun _ => none) 5 t6.R
     t6.good t6.typed (n := 0) (fun m _ => t6.bbranching m) hD
   refine ⟨σ, ha, J, fun k hk => ?_⟩
   rcases hJ k hk with ⟨j, m, hj, hjk, hw⟩ | ⟨hx, hc⟩
@@ -132,17 +132,17 @@ theorem t6_stages : (List.range 10).map (fun j =>
 a valuation that decodes `x` to `1` and give `0` as an instance (soundness of the search and
 `t6M2`'s joint relation, `(2, 0)` and `(1, 1)`). -/
 theorem t6M2_not_covered (j : Nat) {σ : Valuation} (hx : KicsLean.N.L.decode (σ xId) = some 1)
-    {c : KicsLean.Candidate Cleap.Tests.N.L}
+    {c : KicsLean.Candidate Cleap.Std.N.L}
     (hc : c ∈ (roundI t6M2.ctx 5 (refSchedule fun _ => none) t6M2.R.run j).candidates)
     (hH : c.answer.branch.Holds t6M2.ctx σ) :
-    ¬ Instance σ c.answer.value (Cleap.Tests.N.L.ofVal 0) := by
+    ¬ Instance σ c.answer.value (Cleap.Std.N.L.ofVal 0) := by
   intro hI
-  have hs := KicsLean.searchP_sound (β := Cleap.Tests.N) _ (t6M2.good _) (t6M2.typed _) hc hH hI
+  have hs := KicsLean.searchP_sound (β := Cleap.Std.N) _ (t6M2.good _) (t6M2.typed _) hc hH hI
   change (KicsLean.BranchTerm.semA σ (t6M2.L _ s₀).toRef).map _ = _ at hs
   obtain ⟨w, hw, he⟩ := KicsLean.Transport.Sem.map_eq_value hs
   have h0 : w = 0 := by
-    have := congrArg Cleap.Tests.N.L.valIso.bwd he
-    rw [Cleap.Tests.N.L.valIso.bwd_fwd] at this
+    have := congrArg Cleap.Std.N.L.valIso.bwd he
+    rw [Cleap.Std.N.L.valIso.bwd_fwd] at this
     rw [this]; rfl
   subst h0
   rcases (t6M2_joint 1 0).mp ⟨_, σ, hH.coherent, hH.wellTyped, hw, hx⟩ with ⟨h, _⟩ | ⟨_, h⟩ <;>
@@ -170,10 +170,10 @@ theorem t6_cert : t6Leaf.map (fun Γ =>
 
 /-- **E13 on `t6`**: every stream entry carries one valuation that holds for the branch, gives
 the instance, and certifies the returned model on the log's columns (the empty log with `[]`). -/
-theorem t6_streamCert (k : Nat) {j n : Nat} {c : KicsLean.Candidate Cleap.Tests.N.L} {m : List Int}
+theorem t6_streamCert (k : Nat) {j n : Nat} {c : KicsLean.Candidate Cleap.Std.N.L} {m : List Int}
     (h : (j, n, c) ∈ (KicsLean.searchIStages t6.ctx 5 (refSchedule fun _ => none) false t6.R.run
       (List.range k) KicsLean.IRounds.start).witnesses) (hl : c.label = .witnessed m) :
-    ∃ (σ : Valuation) (v : Cleap.Tests.N), c.answer.branch.Holds t6.ctx σ ∧
+    ∃ (σ : Valuation) (v : Cleap.Std.N), c.answer.branch.Holds t6.ctx σ ∧
       Instance σ c.answer.value v ∧ KicsLean.BranchTerm.semA σ (t6.R.run n KicsLean.Supply.root) = .value v ∧
       KicsLean.ModelCert σ c.answer.branch.log.cols m ∧ (c.answer.branch.log.isEmpty = true → m = []) :=
   KicsLean.searchIStages_cert t6.ctx 5 _ false t6.R.run t6.good t6.typed _ h hl
@@ -190,7 +190,7 @@ candidate at any stage of any schedule. -/
 
 /-- **The view of `t6pS`** (N4): an instance `w` of the answer, under `σ`, is the observation
 `(σ x, w)`. -/
-def t6View (σ : Valuation) (w : Cleap.Tests.N) : Option (Cleap.Source.Val (.pair .nat .nat)) :=
+def t6View (σ : Valuation) (w : Cleap.Std.N) : Option (Cleap.Source.Val (.pair .nat .nat)) :=
   (KicsLean.N.L.decode (σ xId)).map fun a => .pair (Cleap.Source.Val.ofNat a) (Cleap.Bridge.Faithful.enc w)
 
 /-! ## Step B4: the laws of `t6View` (T6), source soundness (T2), and two bad views (T7)
@@ -204,9 +204,9 @@ def t6Out : Cleap.Source.Val (.pair .nat .nat) → Cleap.Source.Val .nat
   | .bot => .bot
 
 /-- A joint value of `t6`'s lifted run is the numeral of its reference run. -/
-theorem t6_value {σ : Valuation} {n : Nat} {w : Cleap.Tests.N}
+theorem t6_value {σ : Valuation} {n : Nat} {w : Cleap.Std.N}
     (h : KicsLean.BranchTerm.semA σ (t6.L n s₀) = .value w) :
-    ∃ b, KicsLean.N.L.semA σ (t6.L n s₀).toRef = .value b ∧ w = Cleap.Tests.N.L.ofVal b := by
+    ∃ b, KicsLean.N.L.semA σ (t6.L n s₀).toRef = .value b ∧ w = Cleap.Std.N.L.ofVal b := by
   change (KicsLean.BranchTerm.semA σ (t6.L _ s₀).toRef).map _ = _ at h
   obtain ⟨b, hb, he⟩ := KicsLean.Transport.Sem.map_eq_value h
   exact ⟨b, hb, he.symm⟩
@@ -255,11 +255,11 @@ theorem t6_sound : Cleap.Bridge.SourceSound t6.ctx t6pS t6View t6.L :=
 
 /-- **T7, a degenerate view**: the constant `(1, 0)` fails projection. -/
 theorem constView_not_projection :
-    ¬ ∀ (σ : Valuation) (w : Cleap.Tests.N) (v : Cleap.Source.Val (.pair .nat .nat)),
-      (fun (_ : Valuation) (_ : Cleap.Tests.N) => some (P 1 0)) σ w = some v →
+    ¬ ∀ (σ : Valuation) (w : Cleap.Std.N) (v : Cleap.Source.Val (.pair .nat .nat)),
+      (fun (_ : Valuation) (_ : Cleap.Std.N) => some (P 1 0)) σ w = some v →
         t6Out v = Cleap.Bridge.Faithful.enc w := by
   intro h
-  have := h (σxy 1 0) (Cleap.Tests.N.L.ofVal 1) (P 1 0) rfl
+  have := h (σxy 1 0) (Cleap.Std.N.L.ofVal 1) (P 1 0) rfl
   rw [enc_ofVal] at this
   exact absurd (Cleap.Source.Val.ofNat_injective this) (by decide)
 
@@ -267,20 +267,20 @@ theorem constView_not_projection :
 abbrev spareId : ID := Cleap.Supply.idAt 7 s₀
 
 /-- A view that reads `x`'s coordinate off a spare root. -/
-def spareView (σ : Valuation) (w : Cleap.Tests.N) : Option (Cleap.Source.Val (.pair .nat .nat)) :=
+def spareView (σ : Valuation) (w : Cleap.Std.N) : Option (Cleap.Source.Val (.pair .nat .nat)) :=
   (KicsLean.N.L.decode (σ spareId)).map fun a => .pair (Cleap.Source.Val.ofNat a) (Cleap.Bridge.Faithful.enc w)
 
 /-- **T7, a view that reads a spare root** fails anchoring: under `x = 1`, `y = 0` (spare root 0),
 `t6` gives `0`, and the view reads `(0, 0)`, which `t6pS` doesn't observe. -/
 theorem spareView_not_anchored :
-    ¬ ∀ n σ (w : Cleap.Tests.N) v, Coherent σ → KicsLean.WellTypedValuation t6.ctx σ →
+    ¬ ∀ n σ (w : Cleap.Std.N) v, Coherent σ → KicsLean.WellTypedValuation t6.ctx σ →
       KicsLean.BranchTerm.semA σ (t6.L n KicsLean.Supply.root) = .value w → spareView σ w = some v →
         Cleap.Source.Obs t6pS v := by
   intro h
   have hs : KicsLean.N.L.semA (σxy 1 0) (t6.L 0 s₀).toRef = .value 0 :=
     (t6_semA (σxy_coherent 1 0) 0 0).mpr ⟨rfl, decode_numG 0, by decide⟩
   have hv : KicsLean.BranchTerm.semA (σxy 1 0) (t6.L 0 KicsLean.Supply.root) =
-      .value (Cleap.Tests.N.L.ofVal 0) := by
+      .value (Cleap.Std.N.L.ofVal 0) := by
     show (KicsLean.BranchTerm.semA (σxy 1 0) (t6.L 0 s₀).toRef).map _ = _
     have h' : KicsLean.BranchTerm.semA (σxy 1 0) (t6.L 0 s₀).toRef = .value 0 := hs
     rw [h']; rfl
@@ -302,7 +302,7 @@ theorem t6_covered : Cleap.Bridge.Covered t6.ctx Cleap.Bridge.defaultSchedule t6
   have hv' := hv
   rcases (t6p_obs v).mp hv with rfl | rfl <;>
   · obtain ⟨σ, _, ha, d, br, t, hD, hI⟩ := t6_derivation hv'
-    exact Cleap.Bridge.coversObs_of_derivation (β := Cleap.Tests.N) t6.ctx KicsLean.Linear.intervalCloser t6.R
+    exact Cleap.Bridge.coversObs_of_derivation (β := Cleap.Std.N) t6.ctx KicsLean.Linear.intervalCloser t6.R
       t6.good t6.typed (fun m _ => t6.bbranching m) hD hI
       (by simp only [t6View, ha, Option.map_some, enc_ofVal])
 
@@ -342,17 +342,17 @@ theorem t6_correct_reader : Cleap.Bridge.Correct t6.ctx Cleap.Bridge.defaultSche
 slice, holds under a valuation that decodes `x` to `2` and has `0` as an instance (soundness of
 the search and `t6_joint`: `t6`'s joint relation is `(1, 0)` and `(2, 1)`). -/
 theorem t6_not_covered_20 (slice : Nat) (sch : KicsLean.ISchedule) (j : Nat) {σ : Valuation}
-    (hx : KicsLean.N.L.decode (σ xId) = some 2) {c : KicsLean.Candidate Cleap.Tests.N.L}
+    (hx : KicsLean.N.L.decode (σ xId) = some 2) {c : KicsLean.Candidate Cleap.Std.N.L}
     (hc : c ∈ (roundI t6.ctx slice sch t6.R.run j).candidates)
     (hH : c.answer.branch.Holds t6.ctx σ) :
-    ¬ Instance σ c.answer.value (Cleap.Tests.N.L.ofVal 0) := by
+    ¬ Instance σ c.answer.value (Cleap.Std.N.L.ofVal 0) := by
   intro hI
-  have hs := KicsLean.searchP_sound (β := Cleap.Tests.N) _ (t6.good _) (t6.typed _) hc hH hI
+  have hs := KicsLean.searchP_sound (β := Cleap.Std.N) _ (t6.good _) (t6.typed _) hc hH hI
   change (KicsLean.BranchTerm.semA σ (t6.L _ s₀).toRef).map _ = _ at hs
   obtain ⟨w, hw, he⟩ := KicsLean.Transport.Sem.map_eq_value hs
   have h0 : w = 0 := by
-    have := congrArg Cleap.Tests.N.L.valIso.bwd he
-    rw [Cleap.Tests.N.L.valIso.bwd_fwd] at this
+    have := congrArg Cleap.Std.N.L.valIso.bwd he
+    rw [Cleap.Std.N.L.valIso.bwd_fwd] at this
     rw [this]; rfl
   subst h0
   rcases (t6_joint 2 0).mp ⟨_, σ, hH.coherent, hH.wellTyped, hw, hx⟩ with ⟨h, _⟩ | ⟨_, h⟩ <;>
@@ -392,7 +392,7 @@ info: Cleap.Bridge.PairUnifyGen.t6: program Cleap.Bridge.PairUnifyGen.t6.L; typi
   relation proved: joint (certified, covered, sound)
   classification (the reader's, of the query): joint (`Cleap.Bridge.PairUnifyGen.t6.L` may post an atom)
   certified: Cleap.Bridge.T6Run.t6_certified; scope: every witnessed entry, at every schedule, stopping mode, list of indices and fee slice; typed certification: the conjunction with typing (`Cleap.Bridge.PairUnifyGen.t6.typed`, generated); declaration: by hand; registration: by hand (an attribute); evidence by hand: [Cleap.Bridge.T6Run.t6_certified]; generated: [Cleap.Bridge.PairUnifyGen.t6.good, Cleap.Bridge.PairUnifyGen.t6.typed]; kind: an instance of the universal theorem `Cleap.Bridge.Certified.of_good_typed` at `Cleap.Bridge.PairUnifyGen.t6.good`, `Cleap.Bridge.PairUnifyGen.t6.typed`; direct premises (one application of `Cleap.Bridge.Certified.of_good_typed`): generated 2, schedule evidence 0, by hand 0; transitive: generated 2, reusable 0, by hand for the query 0; axioms: propext + Quot.sound; typed certification axioms (with `Cleap.Bridge.PairUnifyGen.t6.typed`): propext + Quot.sound
-  covered: Cleap.Bridge.T6Run.t6_covered; specification: supplied: t6pS, viewed by t6View; the reader's term beside it: Source.Tm.free.let_ (Source.Tm.free.let_ (((Source.Tm.var Source.Var.here.there).eq (Source.Tm.var Source.Var.here).succ).guard ((Source.Tm.atom Source.Rel.le [(Int.ofNat 1, Source.Var.here.there)] (Int.negSucc 1)).guard (Source.Tm.var Source.Var.here)))); view laws: Cleap.Bridge.T6Run.t6_viewLaws (projection, anchoring, correspondence); observations: every observation of the specification (a universal statement); schedule: Cleap.Bridge.defaultSchedule (closer: KicsLean.Linear.intervalCloser); threshold: per observation and fee slice; it gives a witnessed label and a representing valuation, not a displayed model; declaration: by hand; registration: by hand (an attribute); evidence by hand: [Cleap.Bridge.T6Run.t6_covered, Cleap.Bridge.T6Joint.t6p_obs, Cleap.Bridge.T6Run.t6_derivation, Cleap.Bridge.T6Joint.t6_joint_paired, Cleap.Bridge.T6Joint.t6_semA, Cleap.Bridge.T6Run.t6_keyCons, Cleap.Bridge.instFaithfulNNat, Cleap.Bridge.T6Run.t6_viewLaws, Cleap.Bridge.T6Run.t6_value, Cleap.Bridge.PairUnifyGen.t6_obs]; generated: [Cleap.Bridge.PairUnifyGen.t6.R, Cleap.Tests.N.L.instLawfulBProbe, Cleap.Bridge.PairUnifyGen.t6.good, Cleap.Bridge.PairUnifyGen.t6.typed, Cleap.Bridge.PairUnifyGen.t6.bbranching, Cleap.Tests.N.L.instLegalProbe, Cleap.Bridge.PairUnifyGen.t6.legal, Cleap.Bridge.PairUnifyGen.t6.keyCons]; kind: a theorem about this query; direct premises: none (not one application of a theorem); transitive: generated 8, reusable 1, by hand for the query 8 (estimated where no `@[logic_evidence]` states it); axioms: propext + Quot.sound
+  covered: Cleap.Bridge.T6Run.t6_covered; specification: supplied: t6pS, viewed by t6View; the reader's term beside it: Source.Tm.free.let_ (Source.Tm.free.let_ (((Source.Tm.var Source.Var.here.there).eq (Source.Tm.var Source.Var.here).succ).guard ((Source.Tm.atom Source.Rel.le [(Int.ofNat 1, Source.Var.here.there)] (Int.negSucc 1)).guard (Source.Tm.var Source.Var.here)))); view laws: Cleap.Bridge.T6Run.t6_viewLaws (projection, anchoring, correspondence); observations: every observation of the specification (a universal statement); schedule: Cleap.Bridge.defaultSchedule (closer: KicsLean.Linear.intervalCloser); threshold: per observation and fee slice; it gives a witnessed label and a representing valuation, not a displayed model; declaration: by hand; registration: by hand (an attribute); evidence by hand: [Cleap.Bridge.T6Run.t6_covered, Cleap.Bridge.T6Joint.t6p_obs, Cleap.Bridge.T6Run.t6_derivation, Cleap.Bridge.T6Joint.t6_joint_paired, Cleap.Bridge.T6Joint.t6_semA, Cleap.Bridge.T6Run.t6_keyCons, Cleap.Bridge.instFaithfulNNat, Cleap.Bridge.T6Run.t6_viewLaws, Cleap.Bridge.T6Run.t6_value, Cleap.Bridge.PairUnifyGen.t6_obs]; generated: [Cleap.Bridge.PairUnifyGen.t6.R, Cleap.Std.N.L.instLawfulBProbe, Cleap.Bridge.PairUnifyGen.t6.good, Cleap.Bridge.PairUnifyGen.t6.typed, Cleap.Bridge.PairUnifyGen.t6.bbranching, Cleap.Std.N.L.instLegalProbe, Cleap.Bridge.PairUnifyGen.t6.legal, Cleap.Bridge.PairUnifyGen.t6.keyCons]; kind: a theorem about this query; direct premises: none (not one application of a theorem); transitive: generated 8, reusable 1, by hand for the query 8 (estimated where no `@[logic_evidence]` states it); axioms: propext + Quot.sound
   sound: Cleap.Bridge.T6Run.t6_sound; specification: supplied: t6pS, viewed by t6View; the reader's term beside it: Source.Tm.free.let_ (Source.Tm.free.let_ (((Source.Tm.var Source.Var.here.there).eq (Source.Tm.var Source.Var.here).succ).guard ((Source.Tm.atom Source.Rel.le [(Int.ofNat 1, Source.Var.here.there)] (Int.negSucc 1)).guard (Source.Tm.var Source.Var.here)))); view laws: Cleap.Bridge.T6Run.t6_viewLaws (projection, anchoring, correspondence); candidates: every candidate of every round, at every schedule and fee slice, under every valuation and instance it represents; declaration: by hand; registration: by hand (an attribute); evidence by hand: [Cleap.Bridge.T6Run.t6_sound, Cleap.Bridge.T6Run.t6_viewLaws, Cleap.Bridge.T6Run.t6_value, Cleap.Bridge.T6Joint.t6_joint_paired, Cleap.Bridge.T6Joint.t6p_obs, Cleap.Bridge.PairUnifyGen.t6_obs, Cleap.Bridge.instFaithfulNNat]; generated: [Cleap.Bridge.PairUnifyGen.t6.good, Cleap.Bridge.PairUnifyGen.t6.typed]; kind: an instance of the universal theorem `Cleap.Bridge.ViewLaws.sourceSound` at `Cleap.Bridge.T6Run.t6_viewLaws`, `Cleap.Bridge.PairUnifyGen.t6.good`, `Cleap.Bridge.PairUnifyGen.t6.typed`; direct premises (one application of `Cleap.Bridge.ViewLaws.sourceSound`): generated 2, schedule evidence 0, by hand 1; transitive: generated 2, reusable 1, by hand for the query 5 (estimated where no `@[logic_evidence]` states it); axioms: propext + Quot.sound
   supplied specification: t6pS, viewed by t6View; output projection: t6Out; specification: inhabited: the observations [P 1 0, P 2 1] (`Cleap.Bridge.T6Run.t6_spec_positives`); projection: lossless: the converse (`Cleap.Bridge.T6Run.t6_lossless`); domain: total on represented instances (`Cleap.Bridge.T6Run.t6_defined`)
   certified and covered (the literal conjunction of the two, not correctness): derived (`Cleap.Bridge.certified_covered`), for every observation, not registered

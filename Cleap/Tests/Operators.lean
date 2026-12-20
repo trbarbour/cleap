@@ -1,4 +1,5 @@
 import Cleap.Tests.Basic
+open Cleap.Std (N)
 
 /-!
 # Cleap.Tests.Operators: `=:=` and `&>` next to another library's operators (TASK-3i I2)

@@ -2,6 +2,7 @@ import Cleap
 import Cleap.Std.Peano
 import Cleap.Meta.CountGate
 import KicsLean.CapsuleCount
+open Cleap.Std (N)
 
 /-!
 # Cleap.Tests.E6GateFixture: a module with a declared count gate (step E6.1, T2)

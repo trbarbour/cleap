@@ -2,6 +2,7 @@ import Cleap.Tests.Correspondence
 import KicsLean.ReferenceMilestone
 import KicsLean.GoodPrograms
 import KicsLean.MonoGeneric
+open Cleap.Std (N)
 
 /-!
 # Cleap.Tests.Milestone: the step 3i milestone on generated code (TASK-3i I5, T1–T5)

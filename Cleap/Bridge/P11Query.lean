@@ -11,7 +11,7 @@ namespace Cleap.Bridge.P11Query
 open KicsLean Cleap.Bridge
 open Cleap.Source (Obs Val Ty Tm Total Derives Env Le Var Rel linVal)
 open Cleap.Tests (N)
-open Cleap.Tests.N
+open Cleap.Std.N
 open Cleap.Tests.AtomSurface (gn val)
 
 /-- **The query** (doc/TASK-P11.md): a free pair `p` of two numbers, with `p.0 ≥ 1`, returning `p`. -/
@@ -100,18 +100,18 @@ theorem qaAtom_truth (σ : Valuation) : qaAtom.truth σ = true ↔
 
 /-- A number hole means the decoding of its term. -/
 theorem nhole_semA (σ : Valuation) (i : ID) :
-    BranchTerm.semA σ (NonDet.hole i : Cleap.Tests.N.L) =
-      .ofOption ((KicsLean.N.L.decode (σ i)).map Cleap.Tests.N.L.ofVal) :=
+    BranchTerm.semA σ (NonDet.hole i : Cleap.Std.N.L) =
+      .ofOption ((KicsLean.N.L.decode (σ i)).map Cleap.Std.N.L.ofVal) :=
   Cleap.Std.ProdProjSem.field_hole_semA σ i
 
 /-- **The joint meaning of the program**: a value `b` exactly when the atom holds and the pair hole
 means `b`. -/
 theorem qa_semA (σ : Valuation) (n : Nat) (b : N × N) :
     BranchTerm.semA σ (qa.L n Supply.root) = .value b ↔
-      qaAtom.truth σ = true ∧ BranchTerm.semA σ (NonDet.hole (.prog [0]) : Prod.L Cleap.Tests.N.L Cleap.Tests.N.L) = .value b := by
+      qaAtom.truth σ = true ∧ BranchTerm.semA σ (NonDet.hole (.prog [0]) : Prod.L Cleap.Std.N.L Cleap.Std.N.L) = .value b := by
   rw [qa_L]
   show (if qaAtom.truth σ = true then BranchTerm.semA σ
-    (NonDet.hole (.prog [0]) : Prod.L Cleap.Tests.N.L Cleap.Tests.N.L) else Sem.fail) = _ ↔ _
+    (NonDet.hole (.prog [0]) : Prod.L Cleap.Std.N.L Cleap.Std.N.L) else Sem.fail) = _ ↔ _
   split <;> simp_all
 
 /-- The only data root of the generated context is the pair `p`. -/
@@ -138,7 +138,7 @@ theorem σkj_ok (k j : Nat) : Coherent (σkj k j) ∧ WellTypedValuation qa.ctx 
   exact ⟨AtomPaired.matchesTypeCode_gn k, AtomPaired.matchesTypeCode_gn j⟩
 
 /-- **The joint answers of the program**: the pairs whose first field is at least one. -/
-theorem qa_answersA (b : N × N) : answersA qa.ctx qa.L b ↔ 1 ≤ Cleap.Tests.N.L.toVal b.1 := by
+theorem qa_answersA (b : N × N) : answersA qa.ctx qa.L b ↔ 1 ≤ Cleap.Std.N.L.toVal b.1 := by
   constructor
   · rintro ⟨n, σ, hc, -, h⟩
     obtain ⟨ht, hh⟩ := (qa_semA σ n b).mp h
@@ -146,25 +146,25 @@ theorem qa_answersA (b : N × N) : answersA qa.ctx qa.L b ↔ 1 ≤ Cleap.Tests.
     have h0 := (Cleap.Std.ProdProjSem.hole_fields hc hh).1
     rw [nhole_semA, hk] at h0
     simp only [Option.map_some, Sem.ofOption, Sem.value.injEq] at h0
-    rw [← h0, Cleap.Tests.N.L.toVal_ofVal]
+    rw [← h0, Cleap.Std.N.L.toVal_ofVal]
     exact h1
   · intro hb
     obtain ⟨b₁, b₂⟩ := b
-    refine ⟨0, σkj (Cleap.Tests.N.L.toVal b₁) (Cleap.Tests.N.L.toVal b₂), (σkj_ok _ _).1,
+    refine ⟨0, σkj (Cleap.Std.N.L.toVal b₁) (Cleap.Std.N.L.toVal b₂), (σkj_ok _ _).1,
       (σkj_ok _ _).2, ?_⟩
     refine (qa_semA _ 0 _).mpr ⟨(qaAtom_truth _).mpr ⟨_, decode_gn _, hb⟩, ?_⟩
     refine (Cleap.Std.ProdProjSem.hole_semA_iff _ _ _).mpr ⟨_, _, rfl, ?_, ?_⟩
-    · show (KicsLean.N.L.decode (gn _)).map Cleap.Tests.N.L.ofVal = _
-      rw [decode_gn, Option.map_some, Cleap.Tests.N.L.ofVal_toVal]
-    · show (KicsLean.N.L.decode (gn _)).map Cleap.Tests.N.L.ofVal = _
-      rw [decode_gn, Option.map_some, Cleap.Tests.N.L.ofVal_toVal]
+    · show (KicsLean.N.L.decode (gn _)).map Cleap.Std.N.L.ofVal = _
+      rw [decode_gn, Option.map_some, Cleap.Std.N.L.ofVal_toVal]
+    · show (KicsLean.N.L.decode (gn _)).map Cleap.Std.N.L.ofVal = _
+      rw [decode_gn, Option.map_some, Cleap.Std.N.L.ofVal_toVal]
 
 /-- The registered encoding of a pair of numbers. -/
 theorem enc_N (b : N × N) : (Faithful.enc b : Val (.pair .nat .nat)) =
-    .pair (Val.ofNat (Cleap.Tests.N.L.toVal b.1)) (Val.ofNat (Cleap.Tests.N.L.toVal b.2)) := by
+    .pair (Val.ofNat (Cleap.Std.N.L.toVal b.1)) (Val.ofNat (Cleap.Std.N.L.toVal b.2)) := by
   obtain ⟨b₁, b₂⟩ := b
-  rw [enc_pair, ← PairRoute.enc_ofVal, ← PairRoute.enc_ofVal, Cleap.Tests.N.L.ofVal_toVal,
-    Cleap.Tests.N.L.ofVal_toVal]
+  rw [enc_pair, ← PairRoute.enc_ofVal, ← PairRoute.enc_ofVal, Cleap.Std.N.L.ofVal_toVal,
+    Cleap.Std.N.L.ofVal_toVal]
 
 /-- **The joint source theorem of `qa`**, by hand (Fable's ruling 2b): the reader's term observes
 exactly the encoded joint answers of the program. Since step V11 the emitter generates it
@@ -212,32 +212,32 @@ certificate for the returned model, gives the probe's own value the joint instan
 the pair hole and both its opened fields as `v`; the first field is at least one. From the
 registered certification and the pair hole's meaning (`Cleap.Std.ProdProjSem.hole_fields`). -/
 theorem qa_witnessed {slice : Nat} {sch : ISchedule} {stop : Bool} {js : List Nat} {j n : Nat}
-    {c : Candidate (Prod.L Cleap.Tests.N.L Cleap.Tests.N.L)} {m : List Int}
+    {c : Candidate (Prod.L Cleap.Std.N.L Cleap.Std.N.L)} {m : List Int}
     (h : (j, n, c) ∈ (searchIStages qa.ctx slice sch stop qa.L js IRounds.start).witnesses)
     (hl : c.label = .witnessed m) :
     ∃ (σ : Valuation) (v : N × N), c.answer.branch.Holds qa.ctx σ ∧
       Instance σ c.answer.value v ∧ ModelCert σ c.answer.branch.log.cols m ∧
-      BranchTerm.semA σ (NonDet.hole (.prog [0]) : Prod.L Cleap.Tests.N.L Cleap.Tests.N.L) =
+      BranchTerm.semA σ (NonDet.hole (.prog [0]) : Prod.L Cleap.Std.N.L Cleap.Std.N.L) =
         .value v ∧
-      KicsLean.N.L.decode (σ (.arg 0 (.prog [0]))) = some (Cleap.Tests.N.L.toVal v.1) ∧
-      KicsLean.N.L.decode (σ (.arg 1 (.prog [0]))) = some (Cleap.Tests.N.L.toVal v.2) ∧
-      1 ≤ Cleap.Tests.N.L.toVal v.1 := by
+      KicsLean.N.L.decode (σ (.arg 0 (.prog [0]))) = some (Cleap.Std.N.L.toVal v.1) ∧
+      KicsLean.N.L.decode (σ (.arg 1 (.prog [0]))) = some (Cleap.Std.N.L.toVal v.2) ∧
+      1 ≤ Cleap.Std.N.L.toVal v.1 := by
   obtain ⟨σ, v, hH, hI, hs, hM, -⟩ := qa_certified slice sch stop js j n c m h hl
   obtain ⟨ht, hh⟩ := (qa_semA σ n v).mp hs
   obtain ⟨k, hk, h1⟩ := (qaAtom_truth σ).mp ht
   obtain ⟨f₀, f₁⟩ := Cleap.Std.ProdProjSem.hole_fields hH.coherent hh
   rw [nhole_semA] at f₀ f₁
-  have d₀ : KicsLean.N.L.decode (σ (.arg 0 (.prog [0]))) = some (Cleap.Tests.N.L.toVal v.1) := by
+  have d₀ : KicsLean.N.L.decode (σ (.arg 0 (.prog [0]))) = some (Cleap.Std.N.L.toVal v.1) := by
     rw [hk] at f₀ ⊢
     simp only [Option.map_some, Sem.ofOption, Sem.value.injEq] at f₀
-    rw [← f₀, Cleap.Tests.N.L.toVal_ofVal]
-  have d₁ : KicsLean.N.L.decode (σ (.arg 1 (.prog [0]))) = some (Cleap.Tests.N.L.toVal v.2) := by
+    rw [← f₀, Cleap.Std.N.L.toVal_ofVal]
+  have d₁ : KicsLean.N.L.decode (σ (.arg 1 (.prog [0]))) = some (Cleap.Std.N.L.toVal v.2) := by
     cases hd : KicsLean.N.L.decode (σ (.arg 1 (.prog [0]))) with
     | none => rw [hd] at f₁; cases f₁
     | some k' =>
       rw [hd] at f₁
       simp only [Option.map_some, Sem.ofOption, Sem.value.injEq] at f₁
-      rw [← f₁, Cleap.Tests.N.L.toVal_ofVal]
+      rw [← f₁, Cleap.Std.N.L.toVal_ofVal]
   rw [hk, Option.some.injEq] at d₀
   exact ⟨σ, v, hH, hI, hM, hh, by rw [hk, d₀], d₁, d₀ ▸ h1⟩
 
@@ -281,8 +281,8 @@ theorem i1_leaf : leafLabel qa.ctx solver3 4 qaLeaf = some (.witnessed [3]) := b
 certificate for the model `[3]`, and gives the pair hole the instance `(3, 0)`: both fields are
 read from it. -/
 theorem i1_three_zero : qaLeaf.Holds qa.ctx (σkj 3 0) ∧ ModelCert (σkj 3 0) qaLeaf.log.cols [3] ∧
-    Instance (σkj 3 0) (NonDet.hole (.prog [0]) : Prod.L Cleap.Tests.N.L Cleap.Tests.N.L)
-      (Cleap.Tests.N.L.ofVal 3, Cleap.Tests.N.L.ofVal 0) := by
+    Instance (σkj 3 0) (NonDet.hole (.prog [0]) : Prod.L Cleap.Std.N.L Cleap.Std.N.L)
+      (Cleap.Std.N.L.ofVal 3, Cleap.Std.N.L.ofVal 0) := by
   refine ⟨⟨(σkj_ok 3 0).1, (σkj_ok 3 0).2, (satB_iff _ _).mp (by decide +kernel), ?_⟩, ?_, ?_⟩
   · intro e he
     simp only [qaLeaf, List.mem_singleton] at he
@@ -297,16 +297,16 @@ theorem i1_three_zero : qaLeaf.Holds qa.ctx (σkj 3 0) ∧ ModelCert (σkj 3 0) 
       rw [hc] at hk ⊢
       match k, hk with
       | 0, _ => decide +kernel
-  · show BranchTerm.semA (σkj 3 0) (NonDet.hole (.prog [0]) : Prod.L Cleap.Tests.N.L Cleap.Tests.N.L) = _
+  · show BranchTerm.semA (σkj 3 0) (NonDet.hole (.prog [0]) : Prod.L Cleap.Std.N.L Cleap.Std.N.L) = _
     exact (Cleap.Std.ProdProjSem.hole_semA_iff _ _ _).mpr ⟨_, _, rfl, rfl, rfl⟩
 
 /-- **I1, every valuation of the witness**: any valuation that holds for the leaf, meets the
 certificate for `[3]` and gives the pair hole an instance gives it one whose first field is three. -/
 theorem i1_first (σ : Valuation) (v : N × N) (hH : qaLeaf.Holds qa.ctx σ)
     (hM : ModelCert σ qaLeaf.log.cols [3])
-    (hI : Instance σ (NonDet.hole (.prog [0]) : Prod.L Cleap.Tests.N.L Cleap.Tests.N.L) v) :
-    v.1 = Cleap.Tests.N.L.ofVal 3 := by
-  have hs : BranchTerm.semA σ (NonDet.hole (.prog [0]) : Prod.L Cleap.Tests.N.L Cleap.Tests.N.L) =
+    (hI : Instance σ (NonDet.hole (.prog [0]) : Prod.L Cleap.Std.N.L Cleap.Std.N.L) v) :
+    v.1 = Cleap.Std.N.L.ofVal 3 := by
+  have hs : BranchTerm.semA σ (NonDet.hole (.prog [0]) : Prod.L Cleap.Std.N.L Cleap.Std.N.L) =
       .value v := hI
   have f₀ := (Cleap.Std.ProdProjSem.hole_fields hH.coherent hs).1
   rw [nhole_semA] at f₀

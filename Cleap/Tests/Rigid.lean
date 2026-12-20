@@ -1,5 +1,6 @@
 import Cleap.Tests.Constraints
 import Cleap.Tests.Sharing
+open Cleap.Std (N)
 
 /-!
 # Cleap.Tests.Rigid: tier 2 calls from logic code (TASK-3i I7, J5)

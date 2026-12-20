@@ -3,6 +3,7 @@ import Cleap.Tests.Evidence
 import Cleap.Tests.Combinations
 import Cleap.Tests.SumTo
 import Cleap.Tests.Milestone
+open Cleap.Std (N)
 
 /-!
 # Cleap.Tests.Capability: what is proved about a query (step E1, E1.0; T0, T9)

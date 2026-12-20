@@ -5,7 +5,7 @@ namespace Cleap.Bridge.P11Alias
 open KicsLean Cleap.Bridge
 open Cleap.Source (Obs Val Ty Tm Total Derives Env Le Var Rel linVal)
 open Cleap.Tests (N)
-open Cleap.Tests.N
+open Cleap.Std.N
 open Cleap.Bridge.P11Query (decode_gn nhole_semA enc_N)
 open Cleap.Tests.AtomSurface (gn)
 
@@ -197,7 +197,7 @@ abbrev p0 : ID := .prog [0]
 def bind6 : Binds := [(.arg 0 p0, .alias (.arg 1 p0))]
 
 /-- M6's continuation on the opened pair. -/
-def k6 : Prod.L Cleap.Tests.N.L Cleap.Tests.N.L → Prod.L Cleap.Tests.N.L Cleap.Tests.N.L
+def k6 : Prod.L Cleap.Std.N.L Cleap.Std.N.L → Prod.L Cleap.Std.N.L Cleap.Std.N.L
   | .mk x y => .guard (.prog [1]) (.atom qaAtom) (.guard (.prog [2]) (.bind bind6) (.mk x y))
   | _ => .fail
 
@@ -206,12 +206,12 @@ theorem m6_L (n : Nat) : m6.L (n + 1) Supply.root = Prod.L.narrow p0 k6 := by
   cases n <;> rfl
 
 theorem m6_L0 : m6.L 0 Supply.root =
-    @Prod.L.narrow Cleap.Tests.N.L Cleap.Tests.N.L _ _ (Prod.L Cleap.Tests.N.L Cleap.Tests.N.L) _ p0
+    @Prod.L.narrow Cleap.Std.N.L Cleap.Std.N.L _ _ (Prod.L Cleap.Std.N.L Cleap.Std.N.L) _ p0
       (fun _ => NonDet.cut) := rfl
 
 /-- The joint meaning of narrowing a pair hole. -/
-theorem narrow_semA (σ : Valuation) (k : Prod.L Cleap.Tests.N.L Cleap.Tests.N.L →
-    Prod.L Cleap.Tests.N.L Cleap.Tests.N.L) (b : N × N) :
+theorem narrow_semA (σ : Valuation) (k : Prod.L Cleap.Std.N.L Cleap.Std.N.L →
+    Prod.L Cleap.Std.N.L Cleap.Std.N.L) (b : N × N) :
     BranchTerm.semA σ (Prod.L.narrow p0 k) = .value b ↔
       choose σ p0 [2] = some 0 ∧
         BranchTerm.semA σ (k (.mk (NonDet.hole (.arg 0 p0)) (NonDet.hole (.arg 1 p0)))) = .value b := by
@@ -223,31 +223,31 @@ theorem narrow_semA (σ : Valuation) (k : Prod.L Cleap.Tests.N.L Cleap.Tests.N.L
   · exact ⟨fun h => (by cases h), fun ⟨h, _⟩ => (by cases h)⟩
 
 theorem nhole_value {σ : Valuation} {i : ID} {x : N} :
-    BranchTerm.semA σ (NonDet.hole i : Cleap.Tests.N.L) = .value x ↔
-      KicsLean.N.L.decode (σ i) = some (Cleap.Tests.N.L.toVal x) := by
+    BranchTerm.semA σ (NonDet.hole i : Cleap.Std.N.L) = .value x ↔
+      KicsLean.N.L.decode (σ i) = some (Cleap.Std.N.L.toVal x) := by
   rw [nhole_semA]
   cases hd : KicsLean.N.L.decode (σ i) with
   | none => simp [Sem.ofOption]
   | some k =>
     simp only [Option.map_some, Sem.ofOption, Sem.value.injEq, Option.some.injEq]
     constructor
-    · rintro rfl; rw [Cleap.Tests.N.L.toVal_ofVal]
-    · rintro rfl; rw [Cleap.Tests.N.L.ofVal_toVal]
+    · rintro rfl; rw [Cleap.Std.N.L.toVal_ofVal]
+    · rintro rfl; rw [Cleap.Std.N.L.ofVal_toVal]
 
 /-- The pair of two number holes means the pair of their decodings. -/
 theorem mk2_semA (σ : Valuation) (i j : ID) (x y : N) :
-    BranchTerm.semA σ (Prod.L.mk (NonDet.hole i : Cleap.Tests.N.L) (NonDet.hole j : Cleap.Tests.N.L)) =
-      .value (x, y) ↔ KicsLean.N.L.decode (σ i) = some (Cleap.Tests.N.L.toVal x) ∧
-        KicsLean.N.L.decode (σ j) = some (Cleap.Tests.N.L.toVal y) := by
+    BranchTerm.semA σ (Prod.L.mk (NonDet.hole i : Cleap.Std.N.L) (NonDet.hole j : Cleap.Std.N.L)) =
+      .value (x, y) ↔ KicsLean.N.L.decode (σ i) = some (Cleap.Std.N.L.toVal x) ∧
+        KicsLean.N.L.decode (σ j) = some (Cleap.Std.N.L.toVal y) := by
   rw [← nhole_value, ← nhole_value]
-  show Sem.seq2 Prod.mk (BranchTerm.semA σ (NonDet.hole i : Cleap.Tests.N.L))
-    (BranchTerm.semA σ (NonDet.hole j : Cleap.Tests.N.L)) = _ ↔ _
-  cases BranchTerm.semA σ (NonDet.hole i : Cleap.Tests.N.L) <;>
-    cases BranchTerm.semA σ (NonDet.hole j : Cleap.Tests.N.L) <;>
+  show Sem.seq2 Prod.mk (BranchTerm.semA σ (NonDet.hole i : Cleap.Std.N.L))
+    (BranchTerm.semA σ (NonDet.hole j : Cleap.Std.N.L)) = _ ↔ _
+  cases BranchTerm.semA σ (NonDet.hole i : Cleap.Std.N.L) <;>
+    cases BranchTerm.semA σ (NonDet.hole j : Cleap.Std.N.L) <;>
     simp [Sem.seq2, Sem.map]
 
-theorem toVal_inj {x y : N} (h : Cleap.Tests.N.L.toVal x = Cleap.Tests.N.L.toVal y) : x = y := by
-  rw [← Cleap.Tests.N.L.ofVal_toVal x, h, Cleap.Tests.N.L.ofVal_toVal]
+theorem toVal_inj {x y : N} (h : Cleap.Std.N.L.toVal x = Cleap.Std.N.L.toVal y) : x = y := by
+  rw [← Cleap.Std.N.L.ofVal_toVal x, h, Cleap.Std.N.L.ofVal_toVal]
 
 /-- The alias holds exactly when the two fields' terms are equal. -/
 theorem bind6_holds (σ : Valuation) :
@@ -259,7 +259,7 @@ fields equal. -/
 theorem m6_semA (σ : Valuation) (n : Nat) (b : N × N) :
     BranchTerm.semA σ (m6.L n Supply.root) = .value b ↔
       n ≠ 0 ∧ choose σ p0 [2] = some 0 ∧ qaAtom.truth σ = true ∧ σ (.arg 0 p0) = σ (.arg 1 p0) ∧
-        KicsLean.N.L.decode (σ (.arg 0 p0)) = some (Cleap.Tests.N.L.toVal b.1) ∧ b.1 = b.2 := by
+        KicsLean.N.L.decode (σ (.arg 0 p0)) = some (Cleap.Std.N.L.toVal b.1) ∧ b.1 = b.2 := by
   cases n with
   | zero =>
     rw [m6_L0, narrow_semA]
@@ -270,8 +270,8 @@ theorem m6_semA (σ : Valuation) (n : Nat) (b : N × N) :
     rw [m6_L, narrow_semA]
     have e : BranchTerm.semA σ (k6 (.mk (NonDet.hole (.arg 0 p0)) (NonDet.hole (.arg 1 p0)))) =
         if qaAtom.truth σ = true then (if (Constraint.bind bind6).holds σ = true then
-          BranchTerm.semA σ (Prod.L.mk (NonDet.hole (.arg 0 p0) : Cleap.Tests.N.L)
-            (NonDet.hole (.arg 1 p0) : Cleap.Tests.N.L)) else .fail) else .fail := rfl
+          BranchTerm.semA σ (Prod.L.mk (NonDet.hole (.arg 0 p0) : Cleap.Std.N.L)
+            (NonDet.hole (.arg 1 p0) : Cleap.Std.N.L)) else .fail) else .fail := rfl
     rw [e]
     obtain ⟨b₁, b₂⟩ := b
     by_cases ht : qaAtom.truth σ = true
@@ -325,7 +325,7 @@ theorem σkj_wellTyped {S : TypingCtx}
 
 /-- **M6's joint answers**: the diagonal `(k, k)`, `k ≥ 1`. -/
 theorem m6_answersA (b : N × N) : answersA m6.ctx m6.L b ↔
-    1 ≤ Cleap.Tests.N.L.toVal b.1 ∧ b.1 = b.2 := by
+    1 ≤ Cleap.Std.N.L.toVal b.1 ∧ b.1 = b.2 := by
   constructor
   · rintro ⟨n, σ, -, -, h⟩
     obtain ⟨-, -, ht, -, hd, he⟩ := (m6_semA σ n b).mp h
@@ -336,7 +336,7 @@ theorem m6_answersA (b : N × N) : answersA m6.ctx m6.L b ↔
     obtain ⟨b₁, b₂⟩ := b
     simp only at h1 he
     subst he
-    refine ⟨1, σkj (Cleap.Tests.N.L.toVal b₁) (Cleap.Tests.N.L.toVal b₁),
+    refine ⟨1, σkj (Cleap.Std.N.L.toVal b₁) (Cleap.Std.N.L.toVal b₁),
       Valuation.ofRoots_coherent _, σkj_wellTyped m6_ctx_data _ _, ?_⟩
     refine (m6_semA _ 1 _).mpr ⟨Nat.add_one_ne_zero 0, choose_σkj _ _,
       (qaAtom_truth _).mpr ⟨_, decode_gn _, h1⟩, rfl, decode_gn _, rfl⟩
@@ -393,7 +393,7 @@ theorem m6_covers_diag (k : Nat) (hk : 1 ≤ k) :
 /-- **G5, M6's source soundness excludes the rest**: no candidate of any round of any schedule
 represents, under any valuation that holds for its branch, a pair off the diagonal or `(0, 0)`. -/
 theorem m6_excludes (a b : Nat) (h : a ≠ b ∨ a = 0) {slice : Nat} {sch : ISchedule} {j : Nat}
-    {c : Candidate (Prod.L Cleap.Tests.N.L Cleap.Tests.N.L)}
+    {c : Candidate (Prod.L Cleap.Std.N.L Cleap.Std.N.L)}
     (hc : c ∈ (roundI m6.ctx slice sch m6.L j).candidates) {σ : Valuation} {v : N × N}
     (hH : c.answer.branch.Holds m6.ctx σ) (hI : Instance σ c.answer.value v)
     (hv : (Faithful.enc v : Val (.pair .nat .nat)) = .pair (Val.ofNat a) (Val.ofNat b)) : False := by
@@ -418,7 +418,7 @@ theorem m7_rounds : (List.range 4).map (fun j =>
   decide +kernel
 
 /-- The candidates of M7's round 3. -/
-abbrev m7c : List (Candidate (Prod.L Cleap.Tests.N.L Cleap.Tests.N.L)) :=
+abbrev m7c : List (Candidate (Prod.L Cleap.Std.N.L Cleap.Std.N.L)) :=
   (roundI m7.ctx 0 defaultSchedule m7.L 3).candidates
 
 theorem m7_decisions : m7c.map (·.answer.branch.map) =
@@ -442,7 +442,7 @@ theorem m7_witness : m7c.map (fun c => match c.label with
 def a8 : LinAtom := ⟨[(.arg 1 p0, 1)], 0, .le⟩
 
 /-- M8's continuation on the opened pair. -/
-def k8 : Prod.L Cleap.Tests.N.L Cleap.Tests.N.L → Prod.L Cleap.Tests.N.L Cleap.Tests.N.L
+def k8 : Prod.L Cleap.Std.N.L Cleap.Std.N.L → Prod.L Cleap.Std.N.L Cleap.Std.N.L
   | .mk x y => .guard (.prog [1]) (.atom qaAtom)
       (.guard (.prog [2]) (.bind bind6) (.guard (.prog [3]) (.atom a8) (.mk x y)))
   | _ => .fail
@@ -451,7 +451,7 @@ theorem m8_L (n : Nat) : m8.L (n + 1) Supply.root = Prod.L.narrow p0 k8 := by
   cases n <;> rfl
 
 theorem m8_L0 : m8.L 0 Supply.root =
-    @Prod.L.narrow Cleap.Tests.N.L Cleap.Tests.N.L _ _ (Prod.L Cleap.Tests.N.L Cleap.Tests.N.L) _ p0
+    @Prod.L.narrow Cleap.Std.N.L Cleap.Std.N.L _ _ (Prod.L Cleap.Std.N.L Cleap.Std.N.L) _ p0
       (fun _ => NonDet.cut) := rfl
 
 theorem a8_truth {σ : Valuation} (h : a8.truth σ = true) :
@@ -478,8 +478,8 @@ theorem m8_noValue (σ : Valuation) (n : Nat) (b : N × N) :
     have e : BranchTerm.semA σ (k8 (.mk (NonDet.hole (.arg 0 p0)) (NonDet.hole (.arg 1 p0)))) =
         if qaAtom.truth σ = true then (if (Constraint.bind bind6).holds σ = true then
           (if a8.truth σ = true then
-            BranchTerm.semA σ (Prod.L.mk (NonDet.hole (.arg 0 p0) : Cleap.Tests.N.L)
-              (NonDet.hole (.arg 1 p0) : Cleap.Tests.N.L)) else .fail) else .fail) else .fail := rfl
+            BranchTerm.semA σ (Prod.L.mk (NonDet.hole (.arg 0 p0) : Cleap.Std.N.L)
+              (NonDet.hole (.arg 1 p0) : Cleap.Std.N.L)) else .fail) else .fail) else .fail := rfl
     have h2 := h.2
     rw [e] at h2
     by_cases ht : qaAtom.truth σ = true
@@ -504,7 +504,7 @@ theorem m8_sound : SourceSound m8.ctx (source% m8) scalarView m8.L :=
 /-- **G7, the third statement**: no candidate of any round is witnessed, at the default schedule
 (and at every other), at every fee slice. -/
 theorem m8_none_witnessed {slice : Nat} {sch : ISchedule} {j : Nat}
-    {c : Candidate (Prod.L Cleap.Tests.N.L Cleap.Tests.N.L)}
+    {c : Candidate (Prod.L Cleap.Std.N.L Cleap.Std.N.L)}
     (hc : c ∈ (roundI m8.ctx slice sch m8.L j).candidates) (m : List Int) :
     c.label ≠ .witnessed m := by
   intro hl

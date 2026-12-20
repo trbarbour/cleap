@@ -29,7 +29,7 @@ What is checked here:
 -/
 
 open Cleap.Tests (N)
-open Cleap.Tests.N
+open Cleap.Std.N
 open KicsLean (Valuation ID GTerm Supply)
 open KicsLean.Graph (GraphSound GraphCovers)
 open Cleap.Bridge.Graph (srcGraph CandRep LateRep Dom iface)

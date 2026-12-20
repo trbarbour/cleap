@@ -29,7 +29,7 @@ namespace Cleap.Bridge.P11Surface
 
 open KicsLean Cleap.Bridge
 open Cleap.Tests (N)
-open Cleap.Tests.N
+open Cleap.Std.N
 
 /-! ## The projection outside an atom operand -/
 
@@ -79,12 +79,12 @@ def gChoiceGenerated : Lean.Elab.Command.CommandElabM (Bool × Bool) := do
 @[logic] def gD : N × N := let a : N := free; let b : N := free; atom!(1 ≤ a) &> (a, b)
 
 /-- Whether a pair program begins by narrowing the pair at root `[0]`. -/
-def narrowsRoot : Prod.L Cleap.Tests.N.L Cleap.Tests.N.L → Bool
+def narrowsRoot : Prod.L Cleap.Std.N.L Cleap.Std.N.L → Bool
   | .choice i _ _ => i == .prog [0]
   | _ => false
 
 /-- Whether a pair program is a guard above a pair built from two fields. -/
-def guardsBuilt : Prod.L Cleap.Tests.N.L Cleap.Tests.N.L → Bool
+def guardsBuilt : Prod.L Cleap.Std.N.L Cleap.Std.N.L → Bool
   | .guard _ _ (.mk _ _) => true
   | _ => false
 

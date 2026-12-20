@@ -21,7 +21,7 @@ registration of a `source` theorem checks it (`Cleap.Meta.checkFaithfulCtors`, b
 against `β`'s declared constructors), and `#logic_encoding β` reports it.
 
 Instances: `Bit` (step S2's two-constant type) as `bit`, in `Cleap.Bridge.Capability`, and the
-Peano numbers of the tests, `Cleap.Tests.N`, as `nat`, in `Cleap.Bridge.OpenPaired`. (The two
+Peano numbers of the tests, `Cleap.Std.N`, as `nat`, in `Cleap.Bridge.OpenPaired`. (The two
 cannot share a module: both `Cleap.Bridge.Target` and `Cleap.Tests.Basic` derive `Lifted` for
 `Prod`.) This module imports only the source layer.
 

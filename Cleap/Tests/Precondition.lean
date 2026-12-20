@@ -1,5 +1,6 @@
 import Cleap.Tests.Rigid
 import Cleap.Meta.Capability
+open Cleap.Std (N)
 
 /-!
 # Cleap.Tests.Precondition: checked preconditions of tier 2 callees (TASK-E1, E1.5, test T6)

@@ -1,4 +1,5 @@
 import Cleap.Tests.Sharing
+open Cleap.Std (N)
 
 /-!
 # Cleap.Tests.Boundaries: application boundaries survive aliases (REVIEW-3Y-2D-T2 §2; D27)

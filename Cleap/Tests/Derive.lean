@@ -1,5 +1,6 @@
 import KicsLean.Derive
 import Cleap.Tests.RunTheorem
+open Cleap.Std (N)
 
 /-!
 # Tests of the derivation from success (step S4, Q1: K8, K9)

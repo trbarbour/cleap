@@ -28,7 +28,7 @@ namespace Cleap.Bridge.V11Tests
 
 open KicsLean Cleap.Bridge
 open Cleap.Tests (N)
-open Cleap.Tests.N
+open Cleap.Std.N
 open Cleap.Tests.AtomSurface (gn val)
 
 /-! ## K1 at a nested pair -/

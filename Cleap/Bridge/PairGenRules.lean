@@ -350,7 +350,7 @@ theorem sound_of_snd {S : KicsLean.TypingCtx} {e : Tm [] .nat} (P : KicsLean.Ref
 #guard_msgs in #print axioms IsRecP.toRef
 
 /-- `add`, with no lemma of its own: every field is `rfl`. -/
-example (n : Nat) (a b : Cleap.Tests.N.L) :
+example (n : Nat) (a b : Cleap.Std.N.L) :
     (Cleap.Tests.Constraints.add.L n a b).toRef =
       recL (fun _ => b.toRef) (fun _ _ q => .succ q) n a.toRef :=
   IsRecP.toRef (L := fun n b x => Cleap.Tests.Constraints.add.L n x b)

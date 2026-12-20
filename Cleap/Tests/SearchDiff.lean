@@ -1,5 +1,6 @@
 import Cleap.Tests.Sharing
 import Cleap.Tests.Boundaries
+open Cleap.Std (N)
 
 /-!
 # Cleap.Tests.SearchDiff: the sharing regressions through the real search (TASK-3i I6)

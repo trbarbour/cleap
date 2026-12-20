@@ -33,7 +33,7 @@ and the negative side, by hand (M10).
 -/
 
 open Cleap.Tests (N)
-open Cleap.Tests.N
+open Cleap.Std.N
 open KicsLean (Valuation Supply)
 open KicsLean.NegProjection (Interface Public)
 open KicsLean.Complement
@@ -265,7 +265,7 @@ theorem qaM.guard_shape : ∀ (n : Nat),
   intro n; cases n <;> rfl
 
 /-- The pair type of the runtime. -/
-abbrev PNN := Prod.L Cleap.Tests.N.L Cleap.Tests.N.L
+abbrev PNN := Prod.L Cleap.Std.N.L Cleap.Std.N.L
 
 open Cleap.Bridge in
 /-- **The mutant meets `qa`'s closed source theorem** (by hand: the joint rule with the one binding

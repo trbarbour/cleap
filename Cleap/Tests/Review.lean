@@ -1,4 +1,5 @@
 import Cleap.Tests.Shapes
+open Cleap.Std (N)
 
 /-!
 # Cleap.Tests.Review: regressions found in review of the step 3y pull request

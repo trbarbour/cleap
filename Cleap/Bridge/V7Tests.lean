@@ -25,7 +25,7 @@ every premise of the second rule generated (W2) or the first that fails named (W
 open Cleap.Source (Tm Val)
 open KicsLean (Valuation Coherent)
 open Cleap.Tests (N)
-open Cleap.Tests.N
+open Cleap.Std.N
 open Cleap.Bridge.PVal (pval caseL pval_caseL pval_iff)
 open Cleap.Bridge.PairRecGen (addR)
 open Cleap.Bridge.AtomPairedGen (hl)

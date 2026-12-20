@@ -24,7 +24,7 @@ namespace Cleap.Bridge.P11Client
 open KicsLean Cleap.Bridge
 open Cleap.Source (Tm)
 open Cleap.Tests (N)
-open Cleap.Tests.N
+open Cleap.Std.N
 
 /-- The query of doc/TASK-P11.md, as a user writes it. -/
 @[logic] def qa : N × N :=
@@ -43,7 +43,7 @@ example : ∀ n, TermTyping.Typed qa.ctx (qa.L n Supply.root) := qa.typed
 example : ∀ n, LegalS qa.ctx [] (qa.L n Supply.root) := qa.legal
 example : ∀ n σ, KeyCons (β := N × N) σ (qa.L n Supply.root) := qa.keyCons
 example : ∀ n, BBranching qa.ctx (qa.L n Supply.root) 2 := qa.bbranching
-example : Refining (Prod.L Cleap.Tests.N.L Cleap.Tests.N.L) := qa.R
+example : Refining (Prod.L Cleap.Std.N.L Cleap.Std.N.L) := qa.R
 
 /-- **Certification in the client**: the universal theorem at the generated goodness and typing. -/
 theorem qa_certified : Certified qa.ctx qa.L := Certified.of_good_typed qa.good qa.typed

@@ -645,7 +645,7 @@ def emitCmpFHalf (q : Name) (src : Expr) (target : Target) : MetaM (Name × Arra
   let logC : RuleLog ← IO.mkRef #[]
   let gen : Gen := { src, roots := target.roots, log := logC }
   let cmpTy ← withLocalDeclD `n (mkConst ``Nat) fun n => do
-    let run ← mkAppM ``Cleap.Tests.N.L.toRef #[← runAt (q ++ `L) n]
+    let run ← mkAppM ``Cleap.Std.N.L.toRef #[← runAt (q ++ `L) n]
     mkAppOptM ``Cleap.Bridge.PairCompleteF.CmpF
       #[some nilCtx, some S, some rnil, some tnil, some src, some (← mkLambdaFVars #[n] run)]
   let core ← mkFreshExprMVar (some (← mkAppOptM ``Cleap.Bridge.PairCompleteF.CmpF
@@ -665,7 +665,7 @@ def emitSndHalf (q : Name) (src : Expr) (target : Target) : MetaM (Name × Array
   let (sndTy, sndVal) ← withLocalDeclD `n (mkConst ``Nat) fun n =>
     withLocalDeclD `σ (mkConst ``KicsLean.Valuation) fun σ => do
     withLocalDeclD `hσ (← mkAppM ``KicsLean.Coherent #[σ]) fun hσ => do
-      let run ← mkAppM ``Cleap.Tests.N.L.toRef #[← runAt (q ++ `L) n]
+      let run ← mkAppM ``Cleap.Std.N.L.toRef #[← runAt (q ++ `L) n]
       let envNil ← mkAppOptM ``Cleap.Source.Env.nil #[]
       let goalTy ← mkAppOptM ``Cleap.Bridge.PairSound.Snd
         #[some nilCtx, some σ, some envNil, some src, some (mkApp (mkConst target.T) n)]

@@ -1,5 +1,6 @@
 import Cleap.Tests.Rigid
 import KicsLean.Grounding
+open Cleap.Std (N)
 
 /-!
 # Cleap.Tests.Grounding: grounding a free variable for a tier 2 call (TASK-E1, E1.6, test T8)

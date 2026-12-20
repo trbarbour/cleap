@@ -1,5 +1,6 @@
 import Cleap.Tests.Constraints
 import Cleap.Tests.Shapes
+open Cleap.Std (N)
 
 /-!
 # Cleap.Tests.Evidence: generated refinement evidence (TASK-3i I3, J2, J7)

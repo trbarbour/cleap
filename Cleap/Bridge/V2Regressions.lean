@@ -1,6 +1,7 @@
 import Cleap.Bridge.AtomPaired
 import Cleap.Tests.Constraints
 import Cleap.Source.Recursion
+open Cleap.Std (N)
 
 /-!
 # Cleap.Bridge.V2Regressions: three regressions pinned before step V2 (V2.0)

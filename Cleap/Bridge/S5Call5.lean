@@ -47,7 +47,7 @@ open Cleap.Bridge.PairComplete (encNat_eq)
 theorem call5_semA_lift {n w : Nat} {σ : Valuation}
     (h : KicsLean.N.L.semA σ (call5.L n KicsLean.Supply.root).toRef = .value w) :
     KicsLean.BranchTerm.semA σ (call5.L n KicsLean.Supply.root) =
-      .value (Cleap.Tests.N.L.ofVal w) := by
+      .value (Cleap.Std.N.L.ofVal w) := by
   show (KicsLean.BranchTerm.semA σ (call5.L n KicsLean.Supply.root).toRef).map _ = _
   have h' : KicsLean.BranchTerm.semA σ (call5.L n KicsLean.Supply.root).toRef = .value w := h
   rw [h']
@@ -60,7 +60,7 @@ theorem call5_derivation {v : Val .nat} (h : Obs (source% call5) v) :
     ∃ n σ w, Coherent σ ∧ KicsLean.N.L.semA σ (call5.L n KicsLean.Supply.root).toRef = .value w ∧
       AtomPaired.encNat w = v ∧
       ∃ d br t, JDerivation call5.ctx (call5.R.run n KicsLean.Supply.root) σ d br t ∧
-        Instance σ t (Cleap.Tests.N.L.ofVal w) := by
+        Instance σ t (Cleap.Std.N.L.ofVal w) := by
   obtain ⟨m, rfl⟩ := (call5_obs v).mp h
   have ho : Obs (source% call5) (AtomPaired.encNat ((m + m) + (m + m))) := by
     rw [encNat_eq]; exact h
@@ -78,7 +78,7 @@ theorem call5_covered : Cleap.Bridge.Covered call5.ctx Cleap.Bridge.defaultSched
     (source% call5) Cleap.Bridge.scalarView call5.L := by
   intro v hv
   obtain ⟨n, σ, w, _, _, hv', d, br, t, hD, hI⟩ := call5_derivation hv
-  exact Cleap.Bridge.coversObs_of_derivation (β := Cleap.Tests.N) call5.ctx KicsLean.Linear.intervalCloser call5.R
+  exact Cleap.Bridge.coversObs_of_derivation (β := Cleap.Std.N) call5.ctx KicsLean.Linear.intervalCloser call5.R
     call5.good call5.typed (fun m _ => call5.bbranching m) hD hI
     (by
       show some _ = some v
@@ -144,10 +144,10 @@ theorem call5_derivation_eight_fuel :
 
 /-- **The mutant** (`call4M`'s shape): the unknown is bound inside each copy of the duplicated
 argument, so the two copies may take different values. -/
-@[logic] def call5M : Cleap.Tests.N :=
+@[logic] def call5M : Cleap.Std.N :=
   Cleap.Tests.Constraints.add
-    (let b : Cleap.Tests.N := free; Cleap.Tests.Constraints.add b b)
-    (let b : Cleap.Tests.N := free; Cleap.Tests.Constraints.add b b)
+    (let b : Cleap.Std.N := free; Cleap.Tests.Constraints.add b b)
+    (let b : Cleap.Std.N := free; Cleap.Tests.Constraints.add b b)
 
 /-- The mutant answers `2`: the first copy's unknown is `0`, the second's `1`. -/
 theorem call5M_answers_two :

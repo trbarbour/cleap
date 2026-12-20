@@ -3,6 +3,7 @@ import Cleap.Tests.ExactStore
 import KicsLean.BranchPar
 import KicsLean.BranchRounds
 import Cleap.Std.Ground
+open Cleap.Std (N)
 
 /-!
 # Tests of the `atom!` surface (step C3d, part 1)

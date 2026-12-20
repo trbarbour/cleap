@@ -1,4 +1,5 @@
 import Cleap.Tests.Basic
+open Cleap.Std (N)
 
 /-!
 # Cleap.Tests.RegressTypes: the X3 types through `deriving Lifted` (TASK-3y Y5)
@@ -127,7 +128,7 @@ inductive HasNat where
 end Cleap.Tests.RegressTypes
 
 /--
-error: logic: function-typed fields are not supported: ∀ (a : Cleap.Tests.N), Cleap.Tests.RegressTypes.Fn
+error: logic: function-typed fields are not supported: ∀ (a : N), Cleap.Tests.RegressTypes.Fn
 -/
 #guard_msgs in deriving instance Lifted for Cleap.Tests.RegressTypes.Fn
 

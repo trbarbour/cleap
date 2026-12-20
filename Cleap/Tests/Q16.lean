@@ -1,4 +1,5 @@
 import Cleap.Tests.Sharing
+open Cleap.Std (N)
 
 /-!
 # Cleap.Tests.Q16: does Lean beta-reduce or inline before the lifter reads a body? (Q16)

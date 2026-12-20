@@ -1,4 +1,5 @@
 import Cleap.Std.Peano
+open Cleap.Std (N)
 
 /-!
 # Cleap.Std.Add: the addition the rules name (step E3.1)
