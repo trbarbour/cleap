@@ -108,8 +108,38 @@ From the `build` logs of four refresh runs (1eb384b, 6bc56c3, 2687035, e3f71ec):
 - Fixed tail: `Cleap.Bridge.AuditAll` (100 to 180 s) and `Cleap.Bridge.AbsCases` (80 to 120 s) rebuild in
   nearly every run, since they import nearly every module; `E4Boundary` and `E5Registration` (30 to 45 s) too.
 
-Open question for Fable: restore main's cache for the exact base commit first (then only the PR's own
-change rebuilds), and whether the root modules or the fixed tail should be cut.
+Fable's ruling (first commit of PR 258, label CB1 in the workflow at the time): restore main's cache for the
+exact base first. Its first run restored main's `.lake` for 0086962 and rebuilt nothing (6 min job).
+Fan-out work (root modules, the AuditAll tail) is deferred: revisit if the tail exceeds 8 minutes or 40% of
+leaf-only refresh runs. Queue order: a PR that touches a root module lands last in a round, flagged here.
+
+### 3.2 A per-item, content-addressed cache (Tim, 14:37)
+
+Requirement (Tim): "a finer grained cache, keyed on a Nix-style hash of the item (so that an item with the
+exact same dependencies is never rebuilt/retested, while it remains cached)". Fable's requirements: R1 the
+unit is the item (module, object file, executable); R2 its key hashes all its transitive inputs; R3 a cached
+item is never rebuilt or retested, whichever commit built it; R4 a hit is equivalent to a rebuild, verdict
+included; R5 eviction costs only time; R6 only trusted writers.
+
+Lake 4.25 already has this: `LAKE_ARTIFACT_CACHE` turns on a store of `outputs/<scope>/<inputHash>.json`
+(input hash to output names) and `artifacts/<contentHash>.<ext>`. Measured locally: after building two
+mains into one store, `rm -rf .lake` and a rebuild of either took 1 s and built nothing. Compile-time tests
+(#guard) are part of a module's build, so a fetched module is not retested; the whole-tree checks (audit,
+inventory, coverage, scripts; about 2.5 min) still run, since their input is the whole tree.
+
+Adopted (CB1 in doc/CHECKS.md; options weighed: this, an S3/R2 remote store with `lake cache put/get`, Nix
+with Cachix, or the base-keyed `.lake` cache alone): GitHub's cache holds the store. A run restores the PR's
+own store and main's store for its exact base (else main's newest) into one directory, a union; builds with
+`-o` to record its live set; and, only if every step passed, prunes the store to that live set
+(`scripts/prune-lake-cache.py`) and saves it. Before any store exists, a `.lake` cache seeds it.
+
+- R3 is met for main and the PR itself, not for sibling PRs (their caches are in scopes this PR cannot read);
+  the S3/R2 remote store would meet it fully, at the cost of a bucket and a secret from Tim.
+- R4 hazard, found by Fable in Lake's source and confirmed locally: a module fetched from the store replays
+  no log, so a module that warned, stored by a failed `--wfail` build, passed silently on the next build.
+  Hence save only on green. Consequence: warnings of a cached module are not shown again.
+- Lake's input hash is not cryptographic; acceptable here (private repository, no untrusted writer, the same
+  hash Lake already uses to skip local rebuilds).
 
 ## 4. Summary
 

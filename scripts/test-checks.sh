@@ -427,3 +427,32 @@ echo "test-checks: all checks reject their fixtures"
 ./scripts/check-owner-imports.sh --self-test  # O8 of doc/TASK-B7.md (CO1)
 ./scripts/check-trace.sh --self-test  # integration rule 3 (CT2)
 python3 scripts/gen-e3-company.py --check  # C4 of doc/TASK-E3.md: the company modules match the clients
+
+# CB2 (doc/integration/merge-log.md 3.2): the Lake store pruner keeps exactly the live set, and refuses a
+# live file that would empty the store or that names an artifact the store lacks.
+tmp=$(mktemp -d)
+mkdir -p "$tmp/s/outputs/KicsLean" "$tmp/s/artifacts"
+for a in a1.olean a2.c b1.olean old.olean x.o; do echo "$a" > "$tmp/s/artifacts/$a"; done
+echo '{"o":["a1.olean"],"c":"a2.c"}' > "$tmp/s/outputs/KicsLean/aaaa.json"
+echo '{"o":["b1.olean"]}' > "$tmp/s/outputs/KicsLean/bbbb.json"
+echo '{"o":["old.olean"]}' > "$tmp/s/outputs/KicsLean/dead.json"
+printf '"2025-09-10"\n["aaaa",{"o":["a1.olean"],"c":"a2.c"}]\n["bbbb",{"o":["b1.olean"]}]\n["cccc","x.o"]\n' > "$tmp/live.jsonl"
+echo '{"x":"x.o"}' > "$tmp/s/outputs/KicsLean/cccc.json"
+python3 scripts/prune-lake-cache.py "$tmp/s" "$tmp/live.jsonl" >/dev/null || fail "prune-lake-cache.py failed on a good store"
+[ "$(ls "$tmp/s/artifacts" | tr '\n' ' ')" = "a1.olean a2.c b1.olean x.o " ] \
+  || fail "prune-lake-cache.py kept the wrong artifacts: $(ls "$tmp/s/artifacts" | tr '\n' ' ')"
+[ "$(ls "$tmp/s/outputs/KicsLean" | tr '\n' ' ')" = "aaaa.json bbbb.json cccc.json " ] \
+  || fail "prune-lake-cache.py kept the wrong mappings"
+printf '"2025-09-10"\n' > "$tmp/empty.jsonl"
+set +e
+python3 scripts/prune-lake-cache.py "$tmp/s" "$tmp/empty.jsonl" >/dev/null 2>&1; rc_empty=$?
+printf '"2025-09-10"\n["aaaa",{"o":["gone.olean"]}]\n' > "$tmp/gone.jsonl"
+python3 scripts/prune-lake-cache.py "$tmp/s" "$tmp/gone.jsonl" >/dev/null 2>&1; rc_gone=$?
+printf '"2025-09-10"\n["aaaa",{"o":["../../etc/passwd"]}]\n' > "$tmp/path.jsonl"
+python3 scripts/prune-lake-cache.py "$tmp/s" "$tmp/path.jsonl" >/dev/null 2>&1; rc_path=$?
+set -e
+[ "$rc_empty" -eq 1 ] || fail "prune-lake-cache.py accepted a live file with no mappings"
+[ "$rc_gone" -eq 1 ] || fail "prune-lake-cache.py accepted a live artifact missing from the store"
+[ "$rc_path" -eq 1 ] || fail "prune-lake-cache.py accepted a path in place of an artifact name"
+[ "$(ls "$tmp/s/artifacts" | wc -l)" -eq 4 ] || fail "a refused prune changed the store"
+rm -rf "$tmp"

@@ -4,6 +4,10 @@ name = "KicsLean"
 version = "0.1.0"
 defaultTargets = ["KicsLean", "bench", "bench-y4", "Experiments", "Cleap", "CleapTests", "CleapCompat", "CleapSource", "CleapBridge", "AuditInventory", "AuditRegistration", "AuditTypes", "audit", "inventory", "coverage"]
 testDriver = "audit"
+# CB2 (doc/integration/merge-log.md): when Lake's artifact cache is on (CI sets LAKE_ARTIFACT_CACHE),
+# copy each restored module's outputs into .lake/build, where the audit, inventory and coverage
+# executables read .olean files. With the cache off (the default locally) this has no effect.
+restoreAllArtifacts = true
 
 # Strict elaboration: no implicit binders introduced by typos.
 [leanOptions]
