@@ -145,7 +145,7 @@ def unionNames (a b : Array Name) : Array Name :=
 
 /-- The walk of `axiomsOf`: the axioms found, and the constants still in progress that the walk
 read (so the axioms may be fewer than a fresh walk's; the result is cached only when none). -/
-partial def axiomsWalk (env : Environment) (n : Name) :
+partial def axiomsWalkBy (env : Environment) (used : ConstantInfo → NameSet) (n : Name) :
     StateM AxiomMemo (Array Name × NameSet) := do
   if let some axs := (← get).done[n]? then return (axs, {})
   -- Met again during its own walk: nothing here, and the caller's result is not final.
@@ -154,14 +154,18 @@ partial def axiomsWalk (env : Environment) (n : Name) :
   modify fun m => { m with active := m.active.insert n }
   let mut axs : Array Name := if ci matches .axiomInfo _ then #[n] else #[]
   let mut opens : NameSet := {}
-  for c in ci.getUsedConstantsAsSet.toList do
-    let (a, o) ← axiomsWalk env c
+  for c in (used ci).toList do
+    let (a, o) ← axiomsWalkBy env used c
     axs := unionNames axs a
     opens := o.foldl (·.insert ·) opens
   opens := opens.erase n
   modify fun m => { m with active := m.active.erase n }
   if opens.isEmpty then modify fun m => { m with done := m.done.insert n axs }
   return (axs, opens)
+
+/-- The walk of `axiomsOf`, through every constant a constant uses. -/
+def axiomsWalk (env : Environment) (n : Name) : StateM AxiomMemo (Array Name × NameSet) :=
+  axiomsWalkBy env (·.getUsedConstantsAsSet) n
 
 /-- The axioms `n` depends on transitively, through every constant (check 3). Called with no
 walk in progress, the result is final and equals a fresh walk's (Q1 of doc/TASK-B1.md). -/
@@ -339,6 +343,8 @@ abbrev StructMemo := Std.HashMap Name (Option (Array Name × Bool))
 /-- The state shared by the audit of many declarations. -/
 structure AuditState where
   axioms : AxiomMemo := {}
+  /-- Check 2's memo (`check2Set`): the same walk as check 3's, through `check2Used`. -/
+  check2 : AxiomMemo := {}
   comp : CompMemo := {}
   /-- Check 1's memo: per constant, the constants it uses and whether one of them is in
   `nonStructural`. Both are facts about the constant alone, not about the scope, so one memo
@@ -417,6 +423,15 @@ def check2Axioms (env : Environment) (n : Name) : Array (Name × List Name) := I
       | none => break
     return p
   return (found.qsort Name.lt).map fun a => (a, path a)
+
+/-- Check 2's axioms of `n`, sorted by name: those of `check2Axioms`, without paths, through a
+memo shared by every declaration audited, by the cycle rule of check 3's walk (R8):
+`check2Used` reads only the constant, never the root, so a constant's set is a fact about the
+constant alone. Before 20 December `check2Axioms` walked each definition's whole closure afresh,
+about a third of `Cleap.Bridge.AuditAll`'s budget; the paths are now computed only for a message
+(`#audit_check2_equal` compares the two). -/
+def check2Set (env : Environment) (n : Name) : StateM AxiomMemo (Array Name) :=
+  return (← axiomsWalkBy env (check2Used env) n).1
 
 /-- Whether check 1 follows `c`: generated code and the library, never user code. That is a
 declaration a generator recorded (or one being audited), one of Lean's auxiliaries of such a
@@ -587,15 +602,21 @@ def auditDecl (n : Name) (proof : Bool := false) (generated : NameSet := {})
   -- A bundle (a definition in `generatedProofExt`) packs theorems, so only the executable
   -- requirement applies to it; its logical axioms are judged by check 3.
   if ci matches .defnInfo _ then
-    let found := check2Axioms env n
+    let st ← getThe AuditState
+    let (found, m) := (check2Set env n).run st.check2
+    modifyThe AuditState fun st => { st with check2 := m }
     unless found.isEmpty do
       let comp ← runComp n
-      for (ax, p) in found do
+      -- The paths of logical uses, from the reference walk, only when one is reported.
+      let logical := found.filter fun ax => !proof && !(comp.axioms.any (·.1 == ax))
+      let paths := if logical.isEmpty then #[] else check2Axioms env n
+      for ax in found do
         match comp.axioms.find? (·.1 == ax) with
         | some (_, cp) =>
           out := out.push s!"computation {n}: uses {ax} computationally (not executable): {renderPath cp}"
         | none =>
           unless proof do
+            let p := ((paths.find? (·.1 == ax)).map (·.2)).getD [ax]
             out := out.push s!"computation {n}: uses {ax} in a proof or type (logical): {renderPath p}"
   -- Check 3.
   let rep ← runAxioms (axiomReport env n)
@@ -709,6 +730,31 @@ elab "#audit_struct_equal" ids:(ppSpace ident)* : command => do
   let bad := structMismatches env generated ns
   if bad.isEmpty then logInfo s!"audit check 1: the shared memo equals the reference on {ns.size} roots in both orders"
   else logError s!"audit check 1: the shared memo differs from the reference for {bad.toList}"
+
+/-- The roots whose check 2 axioms through one shared memo (`check2Set`) differ from those of
+the reference walk `check2Axioms`, the roots walked in the given order and then reversed. -/
+def check2Mismatches (env : Environment) (names : Array Name) : Array Name := Id.run do
+  let shared (ns : Array Name) : Array (Array Name) :=
+    ((ns.mapM fun n => check2Set env n).run {}).1
+  let fwd := shared names
+  let bwd := (shared names.reverse).reverse
+  let mut bad : Array Name := #[]
+  for i in [0:names.size] do
+    let ref := (check2Axioms env names[i]!).map (·.1)
+    if fwd[i]! != ref || bwd[i]! != ref then bad := bad.push names[i]!
+  return bad
+
+/-- `#audit_check2_equal f g …`: check 2's axioms through the shared memo equal the reference
+walk's on the named roots, in both orders. With no names: on every recorded generated
+declaration and proof. -/
+elab "#audit_check2_equal" ids:(ppSpace ident)* : command => do
+  let env ← getEnv
+  let mut ns : Array Name := #[]
+  for id in ids do ns := ns.push (← liftTermElabM <| realizeGlobalConstNoOverloadWithInfo id)
+  if ns.isEmpty then ns := generatedExt.getState env ++ generatedProofExt.getState env
+  let bad := check2Mismatches env ns
+  if bad.isEmpty then logInfo s!"audit check 2: the shared memo equals the reference on {ns.size} roots in both orders"
+  else logError s!"audit check 2: the shared memo differs from the reference for {bad.toList}"
 
 /-- Whether a module belongs to the verified runtime or the generator's output: `KicsLean`,
 `Cleap`, or the current module. -/
