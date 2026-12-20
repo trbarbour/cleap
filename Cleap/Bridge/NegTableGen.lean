@@ -52,6 +52,12 @@ def tableNames (q : Name) : List Name :=
   [`negChecker, `negQuery, `negTable, `negSpec, `negRules, `negRun, `negSound, `negCoversRules,
     `reply, `replyAny].map (q ++ ·)
 
+/-- The declarations added on a selection of public numbers only (step M2; Fable's ruling 1 on M2,
+Q5): the input of the public context, named by the public binders in source order, and the
+environment it denotes. -/
+def selectionNames (q : Name) : List Name :=
+  [`input, `input_env].map (q ++ ·)
+
 /-- The root of the certificate a supplied checker returns on the library's sample of NEG4's rule
 `nC` (a leaf), with the full table, by reduction (`none` when it returns nothing or does not
 reduce to a root). -/
@@ -155,6 +161,7 @@ def runTable (q : Name) (rules : Array Name) (sup? : Option (Term × Term × Opt
     | .pair => [rc.ctx, rc.pub, rc.env, rc.body, rc.envReads, rc.pubTyped, rc.real, rc.realTyped,
         rc.realNodup, rc.envReal]
     | .number => [rc.ctx, rc.pub, rc.body, rc.opened, rc.pubTyped]
+    | .selection => [rc.ctx, rc.pubs, rc.body, rc.opened, rc.pubsTyped, rc.pubsNodup]
   for n in named do
     unless (← getEnv).contains n do
       refuseG tableCmd m!"the graph record of `{q}` names `{n}`, which does not exist"
@@ -168,7 +175,7 @@ def runTable (q : Name) (rules : Array Name) (sup? : Option (Term × Term × Opt
       refuseG tableCmd m!"the rule `{s}` is named twice: a table names each rule once"
     seen := seen ++ [s]
     ctors := ctors.push c
-  for n in tableNames q do
+  for n in tableNames q ++ (if rc.kind matches .selection then selectionNames q else []) do
     if (← getEnv).contains n then
       refuseG tableCmd m!"`{n}` already exists: one table per query, and the generator does not \
         overwrite or reuse it"
@@ -180,8 +187,9 @@ def runTable (q : Name) (rules : Array Name) (sup? : Option (Term × Term × Opt
   match rc.kind with
   | .pair =>
     addGenDefT tableCmd (q ++ `negQuery)
-      (← `(Cleap.Bridge.NegTable.NegQuery (.pair .nat .nat) (.pair .nat .nat)))
-      (← `({ S := $(ri rc.ctx), X := Cleap.Bridge.Graph.iface $(ri rc.pub), env := $(ri rc.env),
+      (← `(Cleap.Bridge.NegTable.NegQuery [.pair .nat .nat] (.pair .nat .nat)))
+      (← `(Cleap.Bridge.NegTable.NegQuery.ofBinder
+           { S := $(ri rc.ctx), X := Cleap.Bridge.Graph.iface $(ri rc.pub), env := $(ri rc.env),
              envReads := $(ri rc.envReads), body := $(ri rc.body), real := $(ri rc.real),
              real_typed := $(ri rc.realTyped), real_nodup := $(ri rc.realNodup),
              env_real := $(ri rc.envReal), b := Cleap.Bridge.Graph.pairB $(ri rc.pub),
@@ -195,8 +203,9 @@ def runTable (q : Name) (rules : Array Name) (sup? : Option (Term × Term × Opt
       Cleap.Bridge.PairEnvKit.Real.nil $(ri rc.pub))
     let bT ← `(Cleap.Bridge.Graph.holeB Cleap.Std.N.L (a := .nat) $(ri rc.pub))
     addGenDefT tableCmd (q ++ `negQuery)
-      (← `(Cleap.Bridge.NegTable.NegQuery .nat .nat))
-      (← `({ S := $(ri rc.ctx), X := Cleap.Bridge.Graph.iface $(ri rc.pub),
+      (← `(Cleap.Bridge.NegTable.NegQuery [.nat] .nat))
+      (← `(Cleap.Bridge.NegTable.NegQuery.ofBinder
+           { S := $(ri rc.ctx), X := Cleap.Bridge.Graph.iface $(ri rc.pub),
              env := fun _ σ => Cleap.Source.Env.cons (($bT).dec σ) Cleap.Source.Env.nil,
              envReads := Cleap.Bridge.Graph.envReads_real $realT (by decide),
              body := $(ri rc.body), real := $realT,
@@ -204,13 +213,39 @@ def runTable (q : Name) (rules : Array Name) (sup? : Option (Term × Term × Opt
              b := $bT, env_dec := fun _ => rfl, typed := $(ri rc.pubTyped),
              exhaustive := some ⟨Cleap.Bridge.Graph.holeB_exhaustive Cleap.Std.N.L $(ri rc.pub)⟩ }))
       (bundle := true)
+  | .selection =>
+    -- M2 (Fable's ruling 1 on M2, Q2): the query from the selection and the opened body alone; the
+    -- environment is the positive side's, so both read one graph record (N9).
+    let pubs ← Cleap.Bridge.GraphGen.readPubs q
+    let ctxT ← `([$((List.replicate pubs.length (← `(Cleap.Source.Ty.nat))).toArray),*])
+    addGenDefT tableCmd (q ++ `negQuery)
+      (← `(Cleap.Bridge.NegTable.NegQuery $ctxT .nat))
+      (← `(Cleap.Bridge.NegTable.NegQuery.ofNumSel $(ri rc.ctx) $(ri rc.pubs) $(ri rc.body)
+        $(ri rc.pubsTyped) $(ri rc.pubsNodup)))
+      (bundle := true)
+    -- Q5: the input, one `Nat` per public binder, named and ordered as in the source.
+    let xs : Array Ident := pubs.toArray.map fun pb => mkIdent pb.name.eraseMacroScopes
+    let penv ← Cleap.Bridge.GraphGen.numInput xs.toList
+    -- The environment literal (the last public binder first, as `Sel.extend` pushes them), so the
+    -- input is compiled: a client's request is a definition that runs.
+    let mut inpVal : Term ← `(Cleap.Source.Env.nil)
+    for x in xs do inpVal ← `(Cleap.Source.Env.cons (Cleap.Source.Val.ofNat $x) $inpVal)
+    if let #[x] := xs then inpVal ← `(Cleap.Source.Val.ofNat $x)
+    let binders ← xs.mapM fun x => `(Lean.Parser.Term.bracketedBinderF| ($x : Nat))
+    addGenDefT tableCmd (q ++ `input)
+      (← `(∀ $binders*, Cleap.Bridge.NegTable.Inp $ctxT)) (← `(fun $xs* => $inpVal))
+    compileDecls #[q ++ `input]
+    addGenClaim tableCmd (q ++ `input_env)
+      (← `(∀ $binders*, Cleap.Bridge.NegTable.Inp.env ($(id `input) $xs*) =
+        Cleap.Bridge.Graph.Sel.extend $(id `sel) $penv Cleap.Source.Env.nil))
+      (← `(fun $xs* => rfl))
   addGenDefT tableCmd (q ++ `negTable)
     (← `(Cleap.Bridge.NegTable.Table Cleap.Bridge.ValRule.libAV.Root))
     (← `(⟨[$ctors,*], by decide⟩)) (bundle := true)
   addGenDefT tableCmd (q ++ `negSpec)
     (← match rc.kind with
       | .pair => `(KicsLean.Complement.Spec (Cleap.Source.Val (.pair .nat .nat)))
-      | .number => `(KicsLean.Complement.Spec (Cleap.Source.Val .nat)))
+      | .number | .selection => `(KicsLean.Complement.Spec (Cleap.Source.Val .nat)))
     (← `($(id `negQuery).spec Cleap.Bridge.ValRule.libAV $(id `negTable))) (bundle := true)
   addGenDefT tableCmd (q ++ `negRules) (← `(Cleap.Bridge.NegReply.RuleSet $(id `negSpec)))
     (← `($(id `negQuery).rules Cleap.Bridge.ValRule.libAV $(id `negTable))) (bundle := true)
@@ -238,6 +273,9 @@ def runTable (q : Name) (rules : Array Name) (sup? : Option (Term × Term × Opt
     | .pair => m!"read from the graph's record: {rc.env}, {rc.real} (the joint readers are not rebuilt)"
     | .number => m!"read from the graph's record: one public number at {rc.pub}, of type {rc.pubTyped} \
         (the realisation, one free number at that root, is derived here: no joint readers exist)"
+    | .selection => m!"read from the graph's record: the selection {rc.pubs} and the opened body \
+        {rc.body} (the query is built from them, NegQuery.ofNumSel: each public value on its root, \
+        the environment the positive side's)"
   return m!"{tableCmd} {q}: rules {seen} (declared roots; the specification's negative evidence is \
     \"an admissible certificate whose root is in the table holds at the input\")\n\
     a table selects roots: subproofs come from the library's rules ({libNames.map (·.1)}), \
@@ -247,7 +285,7 @@ def runTable (q : Name) (rules : Array Name) (sup? : Option (Term × Term × Opt
     claims: {q ++ `negSound} (negSound), {q ++ `negCoversRules} (coversRules), registered against \
     {q ++ `negSpec}, about the run {q ++ `negRun}; refComplete is not registered (not proved for \
     this table)\n\
-    added: {tableNames q}"
+    added: {tableNames q ++ (if rc.kind matches .selection then selectionNames q else [])}"
 
 /-- `#logic_neg_table q rules [r, …]`, optionally with a supplied checker. -/
 syntax (name := logicNegTable) "#logic_neg_table " ident &" rules " "[" ident,* "]"

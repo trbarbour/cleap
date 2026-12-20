@@ -135,6 +135,8 @@ migrated=(
   'Cleap/Bridge/AbsLibTests.lean'
   # Step R3 (doc/TASK-R3.md): a request says which question it asks.
   'Cleap/Bridge/R3Tests.lean' 'Cleap/Bridge/ValRule.lean'
+  # Step M2 (doc/TASK-M2.md): two public endpoints and a private witness.
+  'Cleap/Bridge/M2Client.lean' 'Cleap/Bridge/M2Tests.lean'
 )
 
 pattern='(\bopen\s+Classical\b|(^|[^.[:alnum:]_])classical\b|\bClassical\.(byCases|em|choice)\b)'
