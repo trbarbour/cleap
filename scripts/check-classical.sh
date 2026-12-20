@@ -113,6 +113,9 @@ migrated=(
   # Step NEG4 (doc/TASK-NEG4.md): certified negative answers, absence, the runtime atom.
   'KicsLean/NegCertified.lean' 'Cleap/Bridge/NEG4Absence.lean' 'Cleap/Bridge/NEG4Atom.lean'
   'Cleap/Bridge/NEG4ConflictA.lean' 'Cleap/Bridge/NEG4ConflictB.lean' 'Cleap/Bridge/NEG4Tests.lean'
+  # Step R1 (doc/TASK-R1.md): a declared rule table and the reply from one run.
+  'Cleap/Bridge/NegTable.lean' 'Cleap/Bridge/NegTableGen.lean' 'Cleap/Bridge/R1Client.lean'
+  'Cleap/Bridge/R1Tests.lean'
 )
 
 pattern='(\bopen\s+Classical\b|(^|[^.[:alnum:]_])classical\b|\bClassical\.(byCases|em|choice)\b)'
