@@ -3,7 +3,8 @@ import Audit.Inventory
 /-!
 # `lake exe inventory`: the import check of step E4.2 (doc/TASK-E4.md H2, H3, H5, H13)
 
-Usage: `lake exe inventory [TREE]` (default: the repository). Reads every `.lean` file under TREE
+Usage: `lake exe inventory [--write] [TREE]` (default: the repository). Since integration step I4a it
+also checks the generated files (`Audit.Inventory.generatedFiles`); `--write` rewrites them, refusing when the program was built from another version of `Audit/InventoryExamples.lean`. Reads every `.lean` file under TREE
 except the excluded directories (`.lake`, `.git`, `scripts`: the other checks' fixture trees), parses
 each header with Lean's own header parser (`Lean.parseImports'`, as Lake does), and runs
 `Audit.Inventory.check` against the inventory compiled into this program. Exit code 0 when the tree
@@ -40,6 +41,9 @@ end Audit.InventoryMain
 
 open Audit.InventoryMain in
 def main (args : List String) : IO UInt32 := do
+  -- `--write`: rewrite the generated files (integration step I4a) instead of checking them.
+  let write := args.contains "--write"
+  let args := args.filter (· != "--write")
   let tree : System.FilePath := args.headD "."
   unless (← tree.isDir) do
     IO.eprintln s!"inventory: {tree} is not a directory"
@@ -60,6 +64,39 @@ def main (args : List String) : IO UInt32 := do
     Audit.Inventory.separateModules
   -- Step E6.1: only the audit commands write what the audit checked.
   let errs := errs ++ Audit.Inventory.auditRunViolations texts.toList
+  -- Step I4a: the generated files (`Audit.Inventory.generatedFiles`) are exactly what the inventory
+  -- and the import graph give. All are computed from one normalised list of examples, and only from a
+  -- program built from this tree's list (review of PR 246): a stale program writes nothing.
+  let mut errs := errs
+  let examples := Audit.Inventory.normaliseEntries Audit.Inventory.exampleModules
+  let fresh ← match files.find? (·.1 == `Audit.InventoryExamples) with
+    | none => pure (some "I4a: Audit/InventoryExamples.lean is missing")
+    | some (_, p) => do
+      match Audit.Inventory.entriesMatch (← IO.FS.readFile p) Audit.Inventory.exampleModules with
+      | none => pure (some s!"I4a: {p} must hold each marker exactly once, in order (`{Audit.Inventory.entriesBegin}` … `{Audit.Inventory.entriesEnd}`): restore them by hand")
+      | some false => pure (some s!"I4a: the entries of {p} differ from the list compiled into this program, so it was built from another version of the file (or an entry line is malformed): rebuild with `lake build Audit.InventoryMain` and run again; nothing was written")
+      | some true => pure none
+  -- C4 of doc/TASK-I5.md: a module with two reasons is refused, naming both; an exact duplicate
+  -- is removed by `--write` and reported.
+  let (exact, conflicting) := Audit.Inventory.repeatedEntries Audit.Inventory.exampleModules
+  for (m, rs) in conflicting do
+    errs := errs ++ [s!"I4a: {m} is listed among the examples with different reasons {rs}: keep one by hand"]
+  for m in exact do
+    if write then IO.println s!"inventory: removed an exact duplicate entry of {m} (a union merge)"
+  if let some e := fresh then
+    errs := errs ++ [e]
+  else if !conflicting.isEmpty then
+    errs := errs ++ ["I4a: nothing was written while an example is listed with different reasons"]
+  else
+    for (m, want) in Audit.Inventory.generatedFiles examples mods.toList do
+      let some (_, p) := files.find? (·.1 == m)
+        | errs := errs ++ [s!"I4a: the generated module {m} has no file"]; continue
+      if (← IO.FS.readFile p) != want then
+        if write then
+          IO.FS.writeFile p want
+          IO.println s!"inventory: rewrote {p}"
+        else
+          errs := errs ++ [s!"I4a: {p} is not what the inventory gives (a merge, or a hand edit): run `lake exe inventory --write`"]
   for e in errs do IO.eprintln s!"inventory: {e}"
   if errs.isEmpty then
     IO.println s!"inventory: {mods.size} modules, each in one category; imports follow the table \
