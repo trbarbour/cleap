@@ -33,7 +33,7 @@ No claim statement changed. Nothing renamed (`absRule?_sound` keeps its statemen
 | R1.6, T5 | `(0, 7)` at `(0, 7)`: certified by `guardProjAtom` (`t5`, `decide +kernel`; shown by `#logic_neg_show`) | `R1Client.lean` |
 | T4 | `(2, 8)` at `(2, 7)`: "no rule applies" without a refutation (`t4_noRule`); with the user's direct refutation, `excluded`, labelled independent (`t4_excluded`); never certified (`t4`, last conjunct) | `R1Client.lean` |
 | T7 | G4's three hand replies are gone (`#check Cleap.Bridge.G4Query.reply28` fails, pinned); `t4` restated over the generated replies | `R1Client.lean`, `R1Tests.lean` |
-| P11 | `#registration_check` and `#e8_rollback` (injected failure, retry adds 9 declarations) for `#logic_neg_table`; both for `#logic_neg_show` (adds nothing) | `R1Tests.lean` |
+| P11 | `#registration_check` and `#e8_rollback` (injected failure, retry adds 9 declarations; also at the injection points `decl` and `bundle`) for `#logic_neg_table`; both for `#logic_neg_show` (adds nothing). After step E9 (PR 225) merged: `#logic_neg_table` is in `multiDeclarationGenerators` and `injectionPoints` (`E8Rollback.lean`), `NegTableGen` in `exampleGeneratorModules` (`Audit/Registration.lean`), and `E9Tests` imports `R1Tests` so the completeness checks see both commands (48 entry points, 17 generators, 7 injection points) | `R1Tests.lean`, `E9Tests.lean` |
 | Acceptance 1 | The client has the table and commands, no `Spec`, `RuleSet` or `NegReply` term. The query `qa` is the tutorial's (`G4Tutorial`), imported, not restated (F6) | `R1Client.lean` |
 | Acceptance 2 | Axioms at most `propext`, `Quot.sound` (`t4`, `a4`, `qa.negSound`, `qa.negCoversRules`, `swapped_not_indexed`, `t2_typing`, `t3`, `t6_direct` pinned) | pins |
 | Acceptance 3 | The table below | §3 |
@@ -127,4 +127,4 @@ The refusals of the command, pinned: an unknown rule ("unknown rule `wrongFirst`
 2. **`Dom → Total` for a public pair** (F3), so that `unattainable` carries "no public valuation has this input".
 3. **An outcome for a refutation under an inexact checker** (F4), labelled "excluded; the rules were not decided".
 4. **The round keeps each cut's branch and candidates** (F1) before a negative search reports "unanswered: cut".
-5. **`#logic_graph` emits the negative query's data** (F6), so the table command reads one record; and add `#logic_neg_table` to E8's `multiDeclarationGenerators` (E9's ledger).
+5. **`#logic_graph` emits the negative query's data** (F6), so the table command reads one record.

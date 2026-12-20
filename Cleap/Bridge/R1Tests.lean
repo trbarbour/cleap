@@ -250,6 +250,20 @@ info: rollback: command `Cleap.Bridge.NegTableGen.elabLogicNegTable`: the inject
 #logic_neg_table qr rules [guardAtom, guardProjAtom]
 
 /--
+info: rollback: command `Cleap.Bridge.NegTableGen.elabLogicNegTable`: the injected kernel failure after its first declaration left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 9 declarations
+-/
+#guard_msgs in
+#e8_rollback command Cleap.Bridge.NegTableGen.elabLogicNegTable at "decl" in
+#logic_neg_table qr rules [guardAtom, guardProjAtom]
+
+/--
+info: rollback: command `Cleap.Bridge.NegTableGen.elabLogicNegTable`: the injected kernel failure after its first bundle left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 9 declarations
+-/
+#guard_msgs in
+#e8_rollback command Cleap.Bridge.NegTableGen.elabLogicNegTable at "bundle" in
+#logic_neg_table qr rules [guardAtom, guardProjAtom]
+
+/--
 info: #logic_neg_table Cleap.Bridge.R1Tests.qr: rules [guardAtom,
  guardProjAtom] (declared; the specification's negative evidence is "some rule of the table holds at the input")
 checker: the library's checker `absRule?` (exact)

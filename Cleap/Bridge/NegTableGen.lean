@@ -102,7 +102,7 @@ def checkerTerm (sup? : Option (Term × Term × Option Term)) : TermElabM (Term 
         statement `check ρ e = some n → AbsRuleN n ρ e`: {why}{diag}"
     match hx? with
     | none =>
-      return (← `(({ check := $f, sound := $h, exact := false, exact_spec := fun h => nomatch h } :
+      return (← `(({ check := $f, sound := $h, exact := false, exact_spec := fun h => absurd h Bool.false_ne_true } :
         Cleap.Bridge.NegTable.NamedChecker)), "a supplied checker, sound by name, not exact")
     | some hx =>
       return (← `(({ check := $f, sound := $h, exact := true, exact_spec := fun _ => $hx } :
