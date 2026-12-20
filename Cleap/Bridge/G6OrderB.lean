@@ -91,6 +91,10 @@ added: [Cleap.Bridge.G6OrderB.qp.sel,
  Cleap.Bridge.G6OrderB.qp.envReads,
  Cleap.Bridge.G6OrderB.qp.graph,
  Cleap.Bridge.G6OrderB.qp.pubTyped,
+ Cleap.Bridge.G6OrderB.qp.real,
+ Cleap.Bridge.G6OrderB.qp.realTyped,
+ Cleap.Bridge.G6OrderB.qp.realNodup,
+ Cleap.Bridge.G6OrderB.qp.envReal,
  Cleap.Bridge.G6OrderB.qp.graph_iff]
 -/
 #guard_msgs in

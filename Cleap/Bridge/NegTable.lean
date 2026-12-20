@@ -222,6 +222,10 @@ def libA : RuleLib where
   excl h hv := h.excl _ hv
   noResult _ h := h.excl
 
+instance : DecidableEq libA.Cert := inferInstanceAs (DecidableEq Cleap.Bridge.AbsRules.Cert)
+instance : DecidableEq libA.Root := inferInstanceAs (DecidableEq Cleap.Bridge.AbsRules.Root)
+instance : Repr libA.Cert := inferInstanceAs (Repr Cleap.Bridge.AbsRules.Cert)
+
 /-- **A checker that knows its table** (B1, B7): it takes the table, and never computes one global
 answer to filter. Its knowledge is per table and input (`exactAt`): where it is exact, "nothing"
 means no admissible certificate has an enabled root. On request it lists every enabled root that
@@ -372,6 +376,24 @@ theorem run_negSound (L : RuleLib) (tbl : Table L.Root) : NegSound (q.run L tbl)
 
 theorem run_coversRules (L : RuleLib) (tbl : Table L.Root) : NegCoversRules (q.run L tbl) :=
   coversRules_ofNegEv _
+
+/-- **C5, R1's evidence derived** (B14): for a table of NEG4's leaf roots, the evidence of step A1's
+library is R1's (`∃ n, n ∈ table ∧ AbsRuleN n …`). -/
+theorem tableEv_leaves (ns : List AbsName) (tbl : Table libA.Root)
+    (htbl : tbl.names = ns.map AbsName.toRoot) (ρ : Valuation) (v : Val a) :
+    q.tableEv libA tbl ρ v ↔ ∃ n, n ∈ ns ∧ AbsRuleN n (q.env 0 ρ) q.body := by
+  constructor
+  · rintro ⟨c, hc, h⟩
+    rw [htbl] at hc
+    obtain ⟨n, hn, hr⟩ := List.mem_map.mp hc
+    have hcl := Cleap.Bridge.AbsRules.eq_leaf_of_root hr.symm
+    subst hcl
+    exact ⟨n, hn, Cleap.Bridge.AbsRules.absRuleN_iff_admA.mpr h⟩
+  · rintro ⟨n, hn, h⟩
+    refine ⟨n.leaf, ?_, Cleap.Bridge.AbsRules.absRuleN_iff_admA.mp h⟩
+    show Cleap.Bridge.AbsRules.Cert.root n.leaf ∈ tbl.names
+    rw [htbl, Cleap.Bridge.AbsRules.leaf_root]
+    exact List.mem_map_of_mem hn
 
 /-! ### The canonical valuation at an input (P9) -/
 

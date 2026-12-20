@@ -30,8 +30,20 @@ namespace Cleap.Bridge.R1Client
 
 /--
 info: #logic_neg_table Cleap.Bridge.G4Tutorial.qa: rules [guardAtom,
- guardProjAtom] (declared; the specification's negative evidence is "some rule of the table holds at the input")
-checker: the library's checker `absRule?` (exact)
+ guardProjAtom] (declared roots; the specification's negative evidence is "an admissible certificate whose root is in the table holds at the input")
+a table selects roots: subproofs come from the library's rules ([guardAtom,
+ guardProjAtom,
+ fail,
+ choice,
+ guardJoint,
+ guardBody,
+ letFree,
+ caseZero,
+ caseSucc,
+ pairFst,
+ pairSnd]), enabled or not
+checker: the library's table checker (a search by root, exact for the table at every input)
+read from the graph's record: Cleap.Bridge.G4Tutorial.qa.env, Cleap.Bridge.G4Tutorial.qa.real (the joint readers are not rebuilt)
 claims: Cleap.Bridge.G4Tutorial.qa.negSound (negSound), Cleap.Bridge.G4Tutorial.qa.negCoversRules (coversRules), registered against Cleap.Bridge.G4Tutorial.qa.negSpec, about the run Cleap.Bridge.G4Tutorial.qa.negRun; refComplete is not registered (not proved for this table)
 added: [Cleap.Bridge.G4Tutorial.qa.negChecker,
  Cleap.Bridge.G4Tutorial.qa.negQuery,
@@ -78,10 +90,10 @@ def noNodes : RunReport qa.ctx qa.L := ⟨0, Cleap.Bridge.ISchedule.noNodes Clea
 /-- The request: at the input `(0, 7)`, is `(0, 7)` a result? -/
 def req07 : Request qa.negQuery.body := .make (.pair (.ofNat 0) (.ofNat 7)) (.pair (.ofNat 0) (.ofNat 7))
 
-theorem t5 : (qa.reply req07 round1).outcome.status = .certified .guardProjAtom := by decide +kernel
+theorem t5 : (qa.reply req07 round1).outcome.status = .certified .guardProjAtom [] := by decide +kernel
 
 /--
-info: certified: no result, by the rule guardProjAtom (witnessed at the canonical valuation of the input)
+info: certified: no result at this input, by the rule guardProjAtom (tree guardProjAtom; witnessed at the canonical valuation of the input)
 cuts of the round, beside the outcome: none
 -/
 #guard_msgs in
@@ -106,7 +118,7 @@ theorem t4_noRule : (qa.reply req28 round1).outcome.status = .noRule := by decid
 theorem t4_excluded : (qa.reply req28d round1).outcome.status = .excluded := by decide +kernel
 
 /--
-info: unanswered: no rule of the table applies (the checker is exact for the table)
+info: unanswered: no rule of the table applies (the checker is exact for the table at this input)
 cuts of the round, beside the outcome: none
 -/
 #guard_msgs in
@@ -127,21 +139,34 @@ noncomputable abbrev ρ27 : KicsLean.Valuation := qa.negQuery.canon (.pair (.ofN
 theorem env27 : qa.negQuery.env 0 ρ27 = .cons (.pair (.ofNat 2) (.ofNat 7)) .nil :=
   qa.negQuery.canon_env (.pair (Total.ofNat 2) (Total.ofNat 7))
 
-/-- No rule of the table holds at `(2, 7)` (the exact checker returns nothing there). -/
+/-- No rule of the table holds at `(2, 7)` (the table search, exact, returns nothing there). -/
 theorem noRule27 (v : Val (.pair .nat .nat)) : ¬ qa.negSpec.negEv ρ27 v := by
-  rintro ⟨n, -, h⟩
-  have h' := Cleap.Bridge.NEG4Absence.absRule?_exact (env27 ▸ h)
-  revert h'
-  cases n <;> decide +kernel
+  rintro ⟨c, hc, h⟩
+  have h' : Cleap.Bridge.AbsRules.AdmA c (.cons (.pair (.ofNat 2) (.ofNat 7)) .nil) qa.negQuery.body :=
+    env27 ▸ h
+  exact Cleap.Bridge.AbsRules.searchT_none (rs := qa.negTable.names) (by decide +kernel) c hc h'
 
-/-- **A4.** The library's checker is exact (so "nothing" means "no rule of the table applies"), and
-the table is not refutation complete: `(2, 8)` at `(2, 7)` is outside the graph, and no rule holds. -/
-theorem a4 : qa.negChecker.exact = true ∧ ¬ RefComplete qa.negSpec := by
+/-- **A4.** The library's table checker is exact for the table at the input (so "nothing" means "no
+rule of the table applies"), and the table is not refutation complete: `(2, 8)` at `(2, 7)` is
+outside the graph, and no rule holds. -/
+theorem a4 : qa.negChecker.exactAt qa.negTable (.cons (.pair (.ofNat 2) (.ofNat 7)) .nil)
+      qa.negQuery.body (.pair (.ofNat 2) (.ofNat 8)) = true ∧ ¬ RefComplete qa.negSpec := by
   refine ⟨rfl, fun hk => noRule27 _ (hk _ (.pair (Total.ofNat 2) (Total.ofNat 8)) ρ27
     (KicsLean.NegProjection.public_of_mem _ (qa.negQuery.canon_dom _)) fun hg => ?_)⟩
   have hd : Derives (qa.negQuery.env 0 ρ27) qa.negQuery.body (.pair (.ofNat 2) (.ofNat 8)) := hg.2
   rw [env27] at hd
   exact not28 hd
+
+/-! ## C5 of step R2: R1's evidence, derived on the new checker -/
+
+/-- **C5** (step R2): the generated claims keep their statements (`NegSound qa.negRun`,
+`NegCoversRules qa.negRun`, above); the table's evidence, now an admissible certificate with an
+enabled root, is R1's evidence for this table of NEG4's two leaves. -/
+theorem c5_evidence (ρ : KicsLean.Valuation) (v : Val (.pair .nat .nat)) :
+    qa.negSpec.negEv ρ v ↔
+      ∃ n, n ∈ [AbsName.guardAtom, .guardProjAtom] ∧
+        Cleap.Bridge.NEG4Absence.AbsRuleN n (qa.negQuery.env 0 ρ) qa.negQuery.body :=
+  qa.negQuery.tableEv_leaves _ qa.negTable rfl ρ v
 
 /-! ## T7: G4's T4, restated over the generated replies -/
 
@@ -151,8 +176,8 @@ the certified outcome; and no certified reply for `(2, 8)` at `(2, 7)` exists. G
 (`reply28`, `reply07`, `replyCut`) are gone. -/
 theorem t4 :
     (qa.reply req28d round1).outcome.status = .excluded ∧
-    (qa.reply req07 round1).outcome.status = .certified .guardProjAtom ∧
-    (qa.reply req07 noNodes).outcome.status = .certified .guardProjAtom ∧
+    (qa.reply req07 round1).outcome.status = .certified .guardProjAtom [] ∧
+    (qa.reply req07 noNodes).outcome.status = .certified .guardProjAtom [] ∧
     (qa.reply req07 noNodes).cuts = [⟨.budget, 0, none⟩] ∧
     (∀ d : Cleap.Bridge.NegReply.NegReply qa.negSpec qa.negRules ρ27 (.pair (.ofNat 2) (.ofNat 8)),
       d.kind ≠ .certified) :=
@@ -160,7 +185,7 @@ theorem t4 :
     Cleap.Bridge.NegReply.NegReply.no_certified (noRule27 _)⟩
 
 /--
-info: certified: no result, by the rule guardProjAtom (witnessed at the canonical valuation of the input)
+info: certified: no result at this input, by the rule guardProjAtom (tree guardProjAtom; witnessed at the canonical valuation of the input)
 cuts of the round, beside the outcome: budget cut at stage 0
 -/
 #guard_msgs in
