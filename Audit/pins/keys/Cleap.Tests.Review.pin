@@ -1,0 +1,19 @@
+Cleap.Tests.Review.da.keyCons: inapplicable: a query without a supply
+Cleap.Tests.Review.db.keyCons: inapplicable: a query without a supply
+Cleap.Tests.Review.dc.keyCons: inapplicable: a query without a supply
+Cleap.Tests.Review.deep.A1.A2.L: missing proof: no key lemmas: type `Cleap.Tests.Shapes.T.L`
+Cleap.Tests.Review.deep.A1.L: missing proof: no key lemmas: type `Cleap.Tests.Shapes.T.L`
+Cleap.Tests.Review.deep.L: missing proof: no key lemmas: type `Cleap.Tests.Shapes.T.L`
+Cleap.Tests.Review.deepCoin.A1.A2.L: missing proof: no key lemmas: type `Cleap.Tests.Shapes.T.L`
+Cleap.Tests.Review.deepCoin.A1.L: missing proof: no key lemmas: type `Cleap.Tests.Shapes.T.L`
+Cleap.Tests.Review.deepCoin.L: missing proof: no key lemmas: type `Cleap.Tests.Shapes.T.L`
+Cleap.Tests.Review.ftp.A1.L: missing proof: no key lemmas: a type parameter (`α : Type`)
+Cleap.Tests.Review.ftp.L: missing proof: no key lemmas: a type parameter (`α : Type`)
+Cleap.Tests.Review.ma.keyCons: inapplicable: a query without a supply
+Cleap.Tests.Review.mb.keyCons: inapplicable: a query without a supply
+Cleap.Tests.Review.sf.keyCons: inapplicable: a query without a supply
+Cleap.Tests.Review.sg.keyCons: inapplicable: a query without a supply
+Cleap.Tests.Review.tf.keyCons: inapplicable: a query without a supply
+Cleap.Tests.Review.unbox.L: missing proof: no key lemmas: type `Cleap.Tests.Review.Box.L`
+Cleap.Tests.Review.useMb.keyCons: inapplicable: a query without a supply
+Cleap.Tests.Review.usePick.keyCons: inapplicable: a query without a supply

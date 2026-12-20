@@ -2,6 +2,7 @@ import Audit.Inventory
 import Cleap.Meta.Ext
 import Cleap.Meta.Capability
 import Cleap.Meta.CountGate
+import Cleap.Meta.Keys
 
 /-!
 # `lake exe coverage`: expected against checked (step E4.3, doc/TASK-E4.md H6–H8; step E6.1)
@@ -38,6 +39,12 @@ declaration name** (doc/TASK-E6.md Q1): kinds `decl` (`generatedExt`), `proof` (
 8. with the ordinary jobs, compares **the per-module pins** (integration step I2, `pinTable`): the
    counts per profile that the jobs computed, summed per declaring module, against the files under
    `Audit/pins/`; a missing, stale or different file fails. `--repin` rewrites them instead.
+   Family `keys` (step P17.3, doc/TASK-P17.md S6, S7): each module's **local facts** of programs
+   without keys (`Cleap.Meta.keysPinTable`: *inapplicable*, or *missing proof* with its cause, one
+   line per declaration). The *dependent* class is never pinned: it is recomputed here from the
+   callees' facts (`keysClassify`), and the check fails, count-free, on a dependent whose chain
+   ends at no local fact and on a generator fault. The totals per class and cause, and per proof
+   form (step P17.1), are printed, never pinned. `--pin-root DIR` compares against `DIR`.
 
 `--expect M...` is a test configuration (T2): the expected pairs come from the environment of `M...`
 instead of the main environment, steps 1, 3 and the fixture rules for `M...` are skipped.
@@ -81,6 +88,9 @@ structure Args where
   expect : List Name := []
   /-- `--repin`: rewrite the per-module pin files instead of comparing them (step I2). -/
   repin : Bool := false
+  /-- `--pin-root DIR`: compare against (or rewrite) the pins under `DIR` instead of `Audit/pins`
+  (step P17.3: the self-test's doctored copy). -/
+  pinRoot : Option String := none
 
 /-- Reads the command line, in order. -/
 def argsOf (args : List String) : Except String Args :=
@@ -91,12 +101,14 @@ where
     | "--job" :: m :: rest, a => go rest { a with jobs := m.toName :: a.jobs }
     | "--expect" :: m :: rest, a => go rest { a with expect := m.toName :: a.expect }
     | "--repin" :: rest, a => go rest { a with repin := true }
+    | "--pin-root" :: d :: rest, a => go rest { a with pinRoot := some d }
     | x :: _, _ => .error s!"unknown argument {x}"
 
 #guard (argsOf ["--expect", "A", "--job", "B", "--job", "C"]).toOption.map (fun a => (a.expect, a.jobs)) ==
   some ([`A], [`B, `C])
 #guard (argsOf ["--bogus"]).toOption.isNone
 #guard (argsOf ["--repin"]).toOption.map (·.repin) == some true
+#guard (argsOf ["--pin-root", "/tmp/p"]).toOption.map (·.pinRoot) == some (some "/tmp/p")
 
 /-- A name as JSON, one element per component (a string, or a number for a numeric component),
 so that any component, `«two words»` included, survives the child process exactly. -/
@@ -141,6 +153,21 @@ def bypassesOf (env : Environment) : IO (Array Name) := do
   let (bs, _) ← (Cleap.Meta.gateBypasses.run').toIO { fileName := "<coverage>", fileMap := default } { env }
   return bs
 
+/-- The local facts of programs without keys in an environment, each with the module that
+recorded it (step P17.3). -/
+def keysFactsOf (env : Environment) : IO (Array KeysFact) := do
+  let x : MetaM (Array KeysFact) := keysFacts env (keysRecords env (current := false))
+  let (fs, _) ← (x.run' {} {}).toIO { fileName := "<coverage>", fileMap := default } { env }
+  return fs
+
+/-- A class as a record writes it. -/
+def gapOf (s : String) : Except String KeysGap :=
+  match s with
+  | "inapplicable" => pure .inapplicable
+  | "missing proof" => pure .missing
+  | "dependent" => pure .dependent
+  | _ => throw s!"unknown keys class {s}"
+
 /-- **One load, in its own process** (`--load M...`): prints a JSON record `["module", M]` for each
 module of the environment loaded from `M...`; `["exp", K, M, N]` for each pair of audit kind `K` and
 declaration `N` that module `M`'s recording extensions hold; `["chk", K, M, N]` for each pair the
@@ -169,6 +196,23 @@ def dumpLoad (mods : List Name) : IO Unit := do
       out.putStrLn (Json.compress (.arr #[.str "chkbypass", nameToJson m, nameToJson n]))
     for (k, n, pr) in Cleap.Meta.auditProfileExt.getModuleEntries env i do
       out.putStrLn (Json.compress (.arr #[.str "prof", .str k.name, nameToJson m, nameToJson n, .str pr]))
+  -- Step P17.3: each module's recorded facts of programs without keys, classified locally, and
+  -- the form of each generated key proof (step P17.1).
+  let facts ← keysFactsOf env
+  for f in facts do
+    out.putStrLn (Json.compress (.arr #[.str "keysfact", nameToJson f.module, nameToJson f.name,
+      .str f.gap.label, .str f.cause, match f.callee with | some c => nameToJson c | none => .null,
+      .arr (f.evidence.map .bool)]))
+  for h : i in [:env.header.moduleNames.size] do
+    for (n, r) in Cleap.Meta.keysFormExt.getModuleEntries env i do
+      out.putStrLn (Json.compress (.arr #[.str "keysform", nameToJson env.header.moduleNames[i],
+        nameToJson n, .str r.form.label, .bool r.extended]))
+      -- A fault met by an earlier attempt that a later one recovered from (Codex on PR 252): kept
+      -- in the record, audited in step 8 so a successful fallback cannot hide a generator bug.
+      for w in r.earlier do
+        if isGeneratorFault w then
+          out.putStrLn (Json.compress (.arr #[.str "keysearlier", nameToJson env.header.moduleNames[i],
+            nameToJson n, .str w]))
   for f in ← ownerScanOf env do
     out.putStrLn (Json.compress (ownerRecord f))
   for b in ← bypassesOf env do
@@ -191,6 +235,13 @@ structure Loaded where
   bypasses : Array (Name × Name) := #[]
   /-- Profiles an audit command computed (step I2): kind, name, profile, the module that ran it. -/
   profs : Array (AuditKind × Name × String × Name) := #[]
+  /-- Local facts of programs without keys (step P17.3). -/
+  keysFacts : Array KeysFact := #[]
+  /-- Forms of generated key proofs (step P17.1): module, lift, form, whether an extension was used. -/
+  keysForms : Array (Name × Name × String × Bool) := #[]
+  /-- Generator faults of earlier attempts that a later attempt recovered from: module, lift,
+  reason (Codex on PR 252). -/
+  keysEarlier : Array (Name × Name × String) := #[]
   /-- The declaring module of each recorded generated definition or proof (step E11). -/
   homes : Array (Name × Name) := #[]
 
@@ -214,6 +265,20 @@ def parseRecord (l : Loaded) (line : String) : Except String Loaded := do
     return { l with owners := l.owners.push (← nameOfJson i, ← nameOfJson m, sc, fl) }
   | .ok (.arr #[.str "prof", .str k, m, n, .str pr]) =>
     return { l with profs := l.profs.push (← kindOf k, ← nameOfJson n, pr, ← nameOfJson m) }
+  | .ok (.arr #[.str "keysfact", m, n, .str g, .str c, callee, .arr ev]) =>
+    let callee ← match callee with
+      | .null => pure none
+      | j => some <$> nameOfJson j
+    let ev ← ev.mapM fun | .bool b => pure b | _ => throw "malformed evidence in a keys fact"
+    let name ← nameOfJson n
+    let module ← nameOfJson m
+    let gap ← gapOf g
+    let f : KeysFact := { name, module, gap, cause := c, callee := callee, evidence := ev }
+    return { l with keysFacts := l.keysFacts.push f }
+  | .ok (.arr #[.str "keysform", m, n, .str f, .bool x]) =>
+    return { l with keysForms := l.keysForms.push (← nameOfJson m, ← nameOfJson n, f, x) }
+  | .ok (.arr #[.str "keysearlier", m, n, .str w]) =>
+    return { l with keysEarlier := l.keysEarlier.push (← nameOfJson m, ← nameOfJson n, w) }
   | .ok (.arr #[.str "home", n, m]) =>
     return { l with homes := l.homes.push (← nameOfJson n, ← nameOfJson m) }
   | .ok (.arr #[.str "bypass", n, m]) =>
@@ -243,6 +308,17 @@ def countsLine (expected : Array (AuditKind × Name × Name)) (checked : Array (
 #guard countsLine #[(.decl, `a, `M), (.gate, `g, `M)] #[(.decl, `a), (.gate, `g)] =
   "decl 1 expected / 1 examined / 1 met, proof 0 expected / 0 examined / 0 met, \
    gate 1 expected / 1 examined / 1 met (by the job's pinned output), type 0 expected / 0 examined / 0 met"
+
+/-- The key proofs per form (step P17.1), with how many used a frame extension: printed, never
+pinned. -/
+def keysFormLine (forms : Array (Name × Name × String × Bool)) : String :=
+  let labels := (forms.map (·.2.2.1)).toList.eraseDups
+  ", ".intercalate <| labels.map fun f =>
+    let of := forms.filter (·.2.2.1 == f)
+    s!"{f} {of.size} ({(of.filter (·.2.2.2)).size} using a frame extension)"
+
+#guard keysFormLine #[(`M, `a, "fixed frame", false), (`M, `b, "future frames", true)] =
+  "fixed frame 1 (0 using a frame extension), future frames 1 (1 using a frame extension)"
 
 /-! ## Per-module pins (integration step I2, doc/CHECKS.md "Integration rules")
 
@@ -331,7 +407,7 @@ def pinDiff (want onDisk : List (String × String)) : List String :=
 #guard (pinDiff [] [("generated/M.pin", "decl 2 none\n")]).length == 1
 
 /-- The pin families, as directories under `Audit/pins/`. -/
-def pinFamilies : List String := ["generated", "types"]
+def pinFamilies : List String := ["generated", "types", "keys"]
 
 /-- The pin files on disk, as relative path ↦ content. -/
 def readPins (root : System.FilePath) : IO (List (String × String)) := do
@@ -468,9 +544,29 @@ def main (args : List String) : IO UInt32 := do
   IO.println s!"coverage: {countsLine expected checked}"
   -- 8. Per-module pins (integration step I2): only for the ordinary jobs over the main environment.
   if !testConfig && ordinary then
+    -- Step P17.3: the keys family, from the main environment's local facts; the dependents
+    -- recomputed, checked, and printed with the totals, never pinned.
+    let es := keysClassify l.keysFacts
+    for g in keysChainGaps es do errs := errs.push s!"P17: {g}"
+    for e in es do
+      if e.gap == .missing && e.cause == "a generator fault" && e.root == e.name then
+        errs := errs.push s!"P17: `{e.name}` has no keys because of a generator fault (S2): a bug, not a fact to pin"
+    -- A fault an earlier attempt met is a bug too, recovered from or not (Codex on PR 252),
+    -- unless a test injected it: the injection option is set only in the files test-checks §10
+    -- lists, and its message is the injector's own.
+    let (injected, other) := l.keysEarlier.partition fun (_, _, w) =>
+      (w.drop faultPrefix.length).startsWith "cleap.test: injected"
+    for (m, n, w) in other do
+      errs := errs.push s!"P17: `{n}` ({m}) has keys from a later attempt, but an earlier one met a generator fault (S2): {w}"
+    IO.println s!"coverage: earlier attempts' generator faults: {injected.size} injected by tests, {other.size} other"
+    IO.println (keysInventoryTable "this build" es)
+    IO.println s!"coverage: key proofs by form: {keysFormLine l.keysForms}"
     let (want, pinErrs) := pinTable expected l.homes profiles
     errs := errs ++ pinErrs.toArray
-    let root : System.FilePath := "Audit" / "pins"
+    let want := (want ++ keysPinTable l.keysFacts).mergeSort (fun a b => a.1 ≤ b.1)
+    let root : System.FilePath := match a.pinRoot with
+      | some d => d
+      | none => "Audit" / "pins"
     if a.repin then
       writePins root want
       IO.println s!"coverage: rewrote {want.length} pin files under {root}"
