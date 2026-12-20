@@ -2258,6 +2258,459 @@ theorem instantiateV_sound {b : Bindings} {sum out : Summary} (h : instantiateV 
           have := List.find?_eq_none.mp hreach v hv
           simpa using this
 
+/-! ## Step V16: composition, coarse and precise -/
+
+/-! ### V16.1: the coarse lemma (F1) -/
+
+theorem mapM_mem' {α β : Type} {f : α → Except String β} : ∀ {l : List α} {out : List β},
+    l.mapM f = .ok out → ∀ b ∈ out, ∃ a ∈ l, f a = .ok b
+  | [], out, h, b, hb => by
+    rw [List.mapM_nil] at h; cases h; cases hb
+  | x :: r, out, h, b, hb => by
+    rw [List.mapM_cons] at h
+    simp only [bind, Except.bind, pure, Except.pure] at h
+    split at h
+    · cases h
+    · rename_i bx hx
+      split at h
+      · cases h
+      · rename_i br hr
+        cases h
+        rcases List.mem_cons.mp hb with rfl | hb
+        · exact ⟨x, List.mem_cons_self, hx⟩
+        · obtain ⟨a, ha, hf⟩ := mapM_mem' hr b hb
+          exact ⟨a, List.mem_cons_of_mem _ ha, hf⟩
+
+/-- Every entry of an instantiation comes from the part of one entry of the summary. -/
+theorem instantiate_from {env : SumEnv} {sum flat : Summary} (h : instantiate env sum = .ok flat) :
+    ∀ w ∈ flat, ∃ u ∈ sum, ∃ part, instUse env u = .ok part ∧ w ∈ part := by
+  unfold instantiate at h
+  simp only [bind, Except.bind] at h
+  split at h
+  · cases h
+  · rename_i parts hp
+    split at h
+    · cases h
+    · cases h
+      intro w hw
+      obtain ⟨part, hpart, hw⟩ := List.mem_flatten.mp hw
+      obtain ⟨u, hu, hf⟩ := mapM_mem' hp part hpart
+      exact ⟨u, hu, part, hf, hw⟩
+
+/-- What one entry's part holds: the entry itself at its own region (a higher-order delegation
+marked `resolved`, still a delegation), and entries inside the region of a delegation. -/
+theorem instUse_spec {env : SumEnv} {u : Use} {part : Summary} (h : instUse env u = .ok part) :
+    (∃ u' ∈ part, u'.path = u.path ∧ (u'.kind = .alloc ↔ u.kind = .alloc)) ∧
+      ∀ w ∈ part, (w.path = u.path ∧ (w.kind = .alloc ↔ u.kind = .alloc)) ∨
+        (u.kind ≠ .alloc ∧ u.path <:+ w.path) := by
+  unfold instUse at h
+  split at h
+  · cases h
+    exact ⟨⟨u, List.mem_singleton_self _, rfl, Iff.rfl⟩, fun w hw => by
+      rw [List.mem_singleton] at hw; subst hw; exact .inl ⟨rfl, Iff.rfl⟩⟩
+  · cases h
+    exact ⟨⟨u, List.mem_singleton_self _, rfl, Iff.rfl⟩, fun w hw => by
+      rw [List.mem_singleton] at hw; subst hw; exact .inl ⟨rfl, Iff.rfl⟩⟩
+  · cases h
+    exact ⟨⟨u, List.mem_singleton_self _, rfl, Iff.rfl⟩, fun w hw => by
+      rw [List.mem_singleton] at hw; subst hw; exact .inl ⟨rfl, Iff.rfl⟩⟩
+  · rename_i f hk
+    split at h
+    · cases h
+    · split at h
+      · cases h
+      · cases h
+        refine ⟨⟨u, List.mem_cons_self, rfl, Iff.rfl⟩, fun w hw => ?_⟩
+        rcases List.mem_cons.mp hw with rfl | hw
+        · exact .inl ⟨rfl, Iff.rfl⟩
+        · obtain ⟨v, -, rfl⟩ := List.mem_map.mp hw
+          exact .inr ⟨by rw [hk]; nofun, List.suffix_append _ _⟩
+  · rename_i k hk
+    split at h
+    · cases h
+    · split at h
+      · cases h
+      · rename_i hreach
+        split at h
+        · cases h
+        · cases h
+          refine ⟨⟨_, List.mem_cons_self, rfl, by simp [hk]⟩, fun w hw => ?_⟩
+          rcases List.mem_cons.mp hw with rfl | hw
+          · exact .inl ⟨rfl, by simp [hk]⟩
+          · obtain ⟨v, hv, rfl⟩ := List.mem_map.mp hw
+            have := List.find?_eq_none.mp hreach v hv
+            exact .inr ⟨by rw [hk]; nofun, by simpa using this⟩
+
+/-- **F1, the coarse lemma (V16.1).** What an instantiation covers at a supply is exactly what the
+summary it instantiates covers: a delegation covers its whole region, and every entry a callee
+contributes lies inside it. So `Covers` composes (right to left: a caller's covering theorem
+holds of the instantiated summary), and it is **coarse**: it cannot see a callee's structure, and
+deleting a callee's entry under its delegation changes nothing it states (`covers_drop_child`).
+The precise statement is the trace (`traceCheck`, `instantiateV_trace`). -/
+theorem covers_instantiate {env : SumEnv} {sum flat : Summary} (h : instantiate env sum = .ok flat)
+    (s r : List Nat) : Covers flat s r ↔ Covers sum s r := by
+  constructor
+  · rintro ⟨w, hw, hc⟩
+    obtain ⟨u, hu, part, hpart, hwp⟩ := instantiate_from h w hw
+    refine ⟨u, hu, ?_⟩
+    rcases (instUse_spec hpart).2 w hwp with ⟨hp, hk⟩ | ⟨hk, hs⟩
+    · rcases hc with ⟨ha, rfl⟩ | ⟨ha, hr⟩
+      · exact .inl ⟨hk.mp ha, by rw [hp]⟩
+      · exact .inr ⟨fun hu' => ha (hk.mpr hu'), by rw [← hp]; exact hr⟩
+    · refine .inr ⟨hk, ?_⟩
+      rcases hc with ⟨-, rfl⟩ | ⟨-, hr⟩
+      · exact suffix_append_cancel.mpr hs
+      · exact (suffix_append_cancel.mpr hs).trans hr
+  · rintro ⟨u, hu, hc⟩
+    obtain ⟨part, hpart, hsub⟩ := instantiate_parts h u hu
+    obtain ⟨u', hu', hp, hk⟩ := (instUse_spec hpart).1
+    refine ⟨u', hsub u' hu', ?_⟩
+    rcases hc with ⟨ha, rfl⟩ | ⟨ha, hr⟩
+    · exact .inl ⟨hk.mpr ha, by rw [hp]⟩
+    · exact .inr ⟨fun h' => ha (hk.mp h'), by rw [hp]; exact hr⟩
+
+/-- F1 for a named callee's part: whatever the callee's summary covers at the delegated
+subregion, the instantiation covers. -/
+theorem covers_callee {env : SumEnv} {sum flat : Summary} (h : instantiate env sum = .ok flat)
+    {u : Use} (hu : u ∈ sum) (hk : u.kind ≠ .alloc) {cs : Summary} {s r : List Nat}
+    (hc : Covers cs (u.path ++ s) r) : Covers flat s r := by
+  refine (covers_instantiate h s r).mpr ⟨u, hu, .inr ⟨hk, ?_⟩⟩
+  obtain ⟨v, -, ⟨-, rfl⟩ | ⟨-, hs⟩⟩ := hc
+  · exact List.suffix_append _ _
+  · exact (List.suffix_append _ _).trans hs
+
+/-- The brief's check: a delegation covers its whole region, so deleting the child allocation
+changes nothing `Covers` can state. -/
+theorem covers_drop_child (s r : List Nat) :
+    Covers [{ ident := [1], path := [0], kind := .delegate (.param "k") },
+            { ident := [1, 0], path := [0, 0], kind := .alloc }] s r ↔
+    Covers [{ ident := [1], path := [0], kind := .delegate (.param "k") }] s r := by
+  constructor
+  · rintro ⟨w, hw, hc⟩
+    refine ⟨_, List.mem_singleton_self _, .inr ⟨nofun, ?_⟩⟩
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hw
+    rcases hw with rfl | rfl
+    · rcases hc with ⟨h, -⟩ | ⟨-, h⟩
+      · cases h
+      · exact h
+    · rcases hc with ⟨-, rfl⟩ | ⟨h, -⟩
+      · exact List.suffix_append [0] ([0] ++ s) |>.trans (by simp)
+      · exact absurd rfl h
+  · rintro ⟨w, hw, hc⟩
+    simp only [List.mem_singleton] at hw; subst hw
+    exact ⟨_, List.mem_cons_self, hc⟩
+
+
+/-! ### V16.2: an allocation traced through instantiation (F2) -/
+
+/-- Where an image's path comes from (brief T2): a named callee's paths are **rebased** by the
+call (`v.path ++ u.path`); a closure's paths are **captured**, already in the caller's coordinates. -/
+inductive PathKind where
+  | rebased
+  | captured
+  deriving DecidableEq, Repr
+
+/-- A named callee's delegation to itself, renamed to the callee (as `instUse` does). -/
+def renameSelf (f : String) (k : UseKind) : UseKind := if k = .delegate .self then .delegate (.fn f) else k
+
+/-- A named callee's entry `v`, rebased by the delegation `u` to `f` (as `instUse` places it). -/
+def rebase (f : String) (u v : Use) : Use :=
+  { ident := u.ident ++ v.ident, path := v.path ++ u.path, kind := renameSelf f v.kind }
+
+/-- One traced image: the delegation `via`, the callee's entry `src` (in the callee's
+coordinates, or the closure's in the caller's), its image in the instantiation, and which path
+kind applies. -/
+structure Image where
+  via : Use
+  src : Use
+  image : Use
+  pathKind : PathKind
+  deriving DecidableEq, Repr
+
+/-- The images an entry's callee must leave in an instantiation: every entry of a named callee's
+summary, rebased, its delegation to itself renamed; every entry of a closure's summary, under the
+delegation's identity, at its captured path. An allocation or a delegation to the level itself
+has none. -/
+def images (env : SumEnv) (u : Use) : List Image :=
+  match u.kind with
+  | .delegate (.fn f) =>
+    match env.find? (·.1 == .fn f) with
+    | some (_, cs) => cs.map fun v => ⟨u, v, rebase f u v, .rebased⟩
+    | none => []
+  | .delegate (.param k) =>
+    match env.find? (·.1 == .param k) with
+    | some (_, cs) => cs.map fun v => ⟨u, v, { v with ident := u.ident ++ v.ident }, .captured⟩
+    | none => []
+  | _ => []
+
+/-- The owner record of a use of an instantiated summary in its canonical table: the use's own
+entry (owner, region `path ++ s`) when it owns its region; otherwise the owner of the root it uses,
+listed in `rootUses` (a use folded onto its anchor's root, brief T1). -/
+def ownerOK (flat : Summary) (s : List Nat) (w : Use) : Bool :=
+  let c := canon flat
+  if owns c w then (instTableOf flat s).contains (ownEntry c s w)
+  else (rootUses c).contains (pOwner c w, w)
+
+/-- **The precise check (T1)**: every image of every entry of the summary is in the claimed
+instantiation, with its owner record in the table. -/
+def traceCheck (env : SumEnv) (sum flat : Summary) (s : List Nat) : Bool :=
+  sum.all fun u => (images env u).all fun im => flat.contains im.image && ownerOK flat s im.image
+
+/-- Every use of an instantiated summary has its owner record. -/
+theorem ownerOK_of_mem {flat : Summary} {w : Use} (hw : w ∈ flat) (s : List Nat) :
+    ownerOK flat s w = true := by
+  have hc : w ∈ canon flat := mem_canon.mpr hw
+  unfold ownerOK
+  simp only
+  split
+  · rename_i ho
+    unfold instTableOf ownTable
+    simp only [List.contains_iff_mem, List.mem_cons, List.mem_map, List.mem_filter]
+    exact .inr ⟨w, ⟨hc, ho⟩, rfl⟩
+  · rename_i ho
+    unfold rootUses
+    simp only [List.contains_iff_mem, List.mem_map, List.mem_filter]
+    exact ⟨w, ⟨hc, by simpa using ho⟩, rfl⟩
+
+/-- Every image of an entry is in a successful instantiation. -/
+theorem images_mem {env : SumEnv} {sum flat : Summary} (h : instantiate env sum = .ok flat)
+    {u : Use} (hu : u ∈ sum) {im : Image} (him : im ∈ images env u) : im.image ∈ flat := by
+  obtain ⟨part, hpart, hsub⟩ := instantiate_parts h u hu
+  apply hsub
+  unfold images at him
+  unfold instUse at hpart
+  split at him
+  · rename_i f hk
+    rw [hk] at hpart
+    simp only at hpart
+    split at him
+    · rename_i cs hf
+      rw [hf] at hpart
+      simp only at hpart
+      split at hpart
+      · cases hpart
+      · cases hpart
+        obtain ⟨v, hv, rfl⟩ := List.mem_map.mp him
+        exact List.mem_cons_of_mem _ (List.mem_map.mpr ⟨v, hv, rfl⟩)
+    · cases him
+  · rename_i k hk
+    rw [hk] at hpart
+    simp only at hpart
+    split at him
+    · rename_i cs hf
+      rw [hf] at hpart
+      simp only at hpart
+      split at hpart
+      · cases hpart
+      · split at hpart
+        · cases hpart
+        · cases hpart
+          obtain ⟨v, hv, rfl⟩ := List.mem_map.mp him
+          exact List.mem_cons_of_mem _ (List.mem_map.mpr ⟨v, hv, rfl⟩)
+    · cases him
+  · cases him
+
+/-- **The precise check holds of every successful instantiation**, at every supply. -/
+theorem traceCheck_of_instantiate {env : SumEnv} {sum flat : Summary}
+    (h : instantiate env sum = .ok flat) (s : List Nat) : traceCheck env sum flat s = true := by
+  unfold traceCheck
+  rw [List.all_eq_true]
+  intro u hu
+  rw [List.all_eq_true]
+  intro im him
+  have hm := images_mem h hu him
+  simp only [Bool.and_eq_true, List.contains_iff_mem]
+  exact ⟨hm, ownerOK_of_mem hm s⟩
+
+theorem find_env_fn {b : Bindings} {f : String} {cs : VSum} (hn : (b.fns.map (·.1)).Nodup)
+    (hc : (f, cs) ∈ b.fns) :
+    b.env.find? (·.1 == .fn f) = some (.fn f, cs.val) := by
+  unfold Bindings.env envOf
+  rw [List.find?_append]
+  suffices hk : ∀ (l : List (String × VSum)), (l.map (·.1)).Nodup → (f, cs) ∈ l →
+      List.find? (fun x => x.1 == Callee.fn f)
+        (List.map (fun x => (Callee.fn x.1, x.2)) (List.map (fun x => (x.1, x.2.val)) l)) =
+        some (.fn f, cs.val) by
+    rw [hk b.fns hn hc]; rfl
+  intro l
+  induction l with
+  | nil => intro _ h; cases h
+  | cons y r ih =>
+    intro hn' hm
+    rw [List.map_cons, List.nodup_cons] at hn'
+    simp only [List.map_cons, List.find?_cons]
+    rcases List.mem_cons.mp hm with rfl | hm
+    · simp
+    · have hy : y.1 ≠ f := fun he => hn'.1 (he ▸ List.mem_map_of_mem (f := (·.1)) hm)
+      have : (Callee.fn y.1 == Callee.fn f) = false := by simp [hy]
+      simp only [this]
+      exact ih hn'.2 hm
+
+/-- **F2 (V16.2): the precise trace, for `instantiateV`.** For every entry `u` of the summary and
+every supply `s`:
+
+* a delegation to a named callee `f` has one binding, and every entry `v` of its validated summary
+  has its **rebased** image in the result (identity `u.ident ++ v.ident`, path `v.path ++ u.path`,
+  kind with the callee's delegation to itself renamed to `f`);
+* a delegation to a higher-order parameter `k` has one closure, and every entry `v` of the
+  closure's summary (in the caller's coordinates: its **captured** paths) has its image under the
+  delegation's identity;
+
+and every image has its owner in the canonical table: its own entry when it owns its region, else
+its anchor's owner in `rootUses` (a folded root use, `ownerOK`). Unlike `covers_instantiate`, this
+fails when one child is deleted under an intact delegation (test T1). -/
+theorem instantiateV_trace {b : Bindings} {sum out : Summary} (h : instantiateV b sum = .ok out)
+    {u : Use} (hu : u ∈ sum) (s : List Nat) :
+    (∀ f, u.kind = .delegate (.fn f) → ∃ cs, (f, cs) ∈ b.fns ∧ (∀ cs', (f, cs') ∈ b.fns → cs' = cs) ∧
+      ∀ v ∈ cs.val,
+        rebase f u v ∈ out ∧ ownerOK out s (rebase f u v) = true) ∧
+    (∀ k, u.kind = .delegate (.param k) → ∃ c, (k, c) ∈ b.params ∧ (∀ c', (k, c') ∈ b.params → c' = c) ∧
+      ∀ v ∈ c.summary,
+        let w : Use := { v with ident := u.ident ++ v.ident }
+        w ∈ out ∧ ownerOK out s w = true) := by
+  obtain ⟨hnf, hnp, -, hi⟩ := instantiateV_ok h
+  refine ⟨fun f hk => ?_, fun k hk => ?_⟩
+  · -- the binding exists: otherwise `instUse` refuses
+    obtain ⟨part, hpart, -⟩ := instantiate_parts hi u hu
+    have hfind : ∃ cs, (f, cs) ∈ b.fns := by
+      unfold instUse at hpart
+      rw [hk] at hpart
+      simp only at hpart
+      split at hpart
+      · cases hpart
+      · rename_i bnd cs' hf
+        have hmem := List.mem_of_find?_eq_some hf
+        have hkey : bnd = Callee.fn f := by simpa using List.find?_some hf
+        unfold Bindings.env envOf at hmem
+        rcases List.mem_append.mp hmem with hm | hm
+        · obtain ⟨⟨f', c⟩, hx, hbe⟩ := List.mem_map.mp hm
+          obtain ⟨⟨f'', c'⟩, hc, hce⟩ := List.mem_map.mp hx
+          simp only [Prod.mk.injEq] at hce hbe
+          obtain ⟨rfl, rfl⟩ := hce
+          rw [← hbe.1] at hkey
+          simp only [Callee.fn.injEq] at hkey
+          subst hkey
+          exact ⟨c', hc⟩
+        · obtain ⟨x, -, hx⟩ := List.mem_map.mp hm
+          simp only [Prod.mk.injEq] at hx
+          rw [← hx.1] at hkey
+          cases hkey
+    obtain ⟨cs, hc⟩ := hfind
+    refine ⟨cs, hc, fun cs' hc' => (unique_binding hnf hc hc').symm, fun v hv => ?_⟩
+    have him : (⟨u, v, rebase f u v, .rebased⟩ : Image) ∈ images b.env u := by
+      unfold images
+      rw [hk]
+      simp only
+      rw [find_env_fn hnf hc]
+      exact List.mem_map.mpr ⟨v, hv, rfl⟩
+    have hm := images_mem hi hu him
+    exact ⟨hm, ownerOK_of_mem hm s⟩
+  · obtain ⟨c, hc, huniq, -, -⟩ := instantiateV_sound h hu hk
+    refine ⟨c, hc, huniq, fun v hv => ?_⟩
+    have him : (⟨u, v, { v with ident := u.ident ++ v.ident }, .captured⟩ : Image) ∈ images b.env u := by
+      unfold images
+      rw [hk]
+      simp only
+      rw [find_env_param hnp hc]
+      exact List.mem_map.mpr ⟨v, hv, rfl⟩
+    have hm := images_mem hi hu him
+    exact ⟨hm, ownerOK_of_mem hm s⟩
+
+/-! ### A rebased closure is a named callee (Fable's ruling on V16, Q1)
+
+The lifter's closures take one supply per application (D27): applying one at `site n s` hands it a
+fresh region `[n]`, as a call of a named function does. So a closure the lifter builds is bound
+like a named callee: `bindRebased` turns each delegation to a rebased parameter `k` into a
+delegation to the function `"λ" ++ k`, bound to the closure's body summary, and `instantiateR` is
+V15's `instantiateV` of the result. `Closure`, `Bindings`, `instUse` and `instantiateV` are
+unchanged; `Closure.capture` stays for a closure that captures a sub-supply of the caller (a
+hand-written level such as `hoLevel`). -/
+
+/-- The function name a rebased parameter is bound under. -/
+def rebasedName (k : String) : String := "λ" ++ k
+
+/-- The pre-pass on one use. -/
+def rebaseUse (rb : List (String × VSum)) (u : Use) : Use :=
+  match u.kind with
+  | .delegate (.param k) => if rb.any (·.1 == k) then { u with kind := .delegate (.fn (rebasedName k)) } else u
+  | _ => u
+
+/-- **The pre-pass**: delegations to the parameters of `rb` become delegations to their rebased
+names, bound to the closures' body summaries beside the named callees. -/
+def bindRebased (rb : List (String × VSum)) (b : Bindings) (sum : Summary) : Bindings × Summary :=
+  ({ b with fns := b.fns ++ rb.map fun (k, c) => (rebasedName k, c) }, sum.map (rebaseUse rb))
+
+/-- **Instantiation with rebased closures**: the pre-pass, then `instantiateV`. -/
+def instantiateR (rb : List (String × VSum)) (b : Bindings) (sum : Summary) : Except String Summary :=
+  let (b', sum') := bindRebased rb b sum
+  instantiateV b' sum'
+
+theorem bindRebased_snd (rb : List (String × VSum)) (b : Bindings) (sum : Summary) :
+    (bindRebased rb b sum).2 = sum.map (rebaseUse rb) := rfl
+
+theorem rebaseUse_path (rb : List (String × VSum)) (u : Use) :
+    (rebaseUse rb u).path = u.path ∧ ((rebaseUse rb u).kind = .alloc ↔ u.kind = .alloc) := by
+  unfold rebaseUse
+  split
+  · rename_i k hk
+    split
+    · exact ⟨rfl, by simp [hk]⟩
+    · exact ⟨rfl, Iff.rfl⟩
+  · exact ⟨rfl, Iff.rfl⟩
+
+/-- A summary and its image under a map that keeps each use's subregion and whether it allocates
+cover the same sites. -/
+theorem covers_map {g : Use → Use} (hg : ∀ u, (g u).path = u.path ∧ ((g u).kind = .alloc ↔ u.kind = .alloc))
+    (sum : Summary) (s r : List Nat) : Covers (sum.map g) s r ↔ Covers sum s r := by
+  constructor
+  · rintro ⟨w, hw, h⟩
+    obtain ⟨u, hu, rfl⟩ := List.mem_map.mp hw
+    obtain ⟨hp, hk⟩ := hg u
+    refine ⟨u, hu, ?_⟩
+    rcases h with ⟨ha, hr⟩ | ⟨ha, hr⟩
+    · exact .inl ⟨hk.mp ha, by rw [hr, hp]⟩
+    · exact .inr ⟨fun h' => ha (hk.mpr h'), by rw [← hp]; exact hr⟩
+  · rintro ⟨u, hu, h⟩
+    obtain ⟨hp, hk⟩ := hg u
+    refine ⟨g u, List.mem_map_of_mem hu, ?_⟩
+    rcases h with ⟨ha, hr⟩ | ⟨ha, hr⟩
+    · exact .inl ⟨hk.mpr ha, by rw [hr, hp]⟩
+    · exact .inr ⟨fun h' => ha (hk.mp h'), by rw [hp]; exact hr⟩
+
+theorem covers_bindRebased (rb : List (String × VSum)) (b : Bindings) (sum : Summary) (s r : List Nat) :
+    Covers (bindRebased rb b sum).2 s r ↔ Covers sum s r := by
+  rw [bindRebased_snd]; exact covers_map (rebaseUse_path rb) sum s r
+
+/-- **F1 for `instantiateR`** (Fable's ruling, Q4): coarse, as for `instantiate`. -/
+theorem covers_instantiateR {rb : List (String × VSum)} {b : Bindings} {sum out : Summary}
+    (h : instantiateR rb b sum = .ok out) (s r : List Nat) : Covers out s r ↔ Covers sum s r := by
+  unfold instantiateR at h
+  obtain ⟨-, -, -, hi⟩ := instantiateV_ok h
+  rw [covers_instantiate hi s r]; exact covers_map (rebaseUse_path rb) sum s r
+
+/-! ### Comparison up to identities (T4a) and ownership up to renaming (F4) -/
+
+/-- Two summaries list the same uses (subregion and kind), whatever their identities and order:
+the emission (`#logic_summary`) and the walker number occurrences differently. -/
+def sameUses (a b : Summary) : Bool :=
+  (a.map fun u => (u.path, u.kind)).isPerm (b.map fun u => (u.path, u.kind))
+
+/-- The ownership relation of a table, without owner numbers: each entry's region with its
+parent's region (`none` for a root). -/
+def ownRel (es : List Entry) : List (List Nat × Option (List Nat)) :=
+  es.map fun e => (e.suffix, e.parent.bind fun p => (es.find? (·.owner == p)).map (·.suffix))
+
+/-! ### A closure description against the closure (T4b, Fable's ruling Q2) -/
+
+/-- **Semantic conformance** of a closure (on reference terms) to a body description, at the
+closure's own supply: every site it exposes, at every supply and argument, is mentioned by the
+argument or accounted for by the description at that supply. One direction only: a description
+that covers more also conforms (so a swap is a test only between descriptions that each fail to
+cover the other's site). -/
+def ConformsRef (c : List Nat → KicsLean.N.L → KicsLean.N.L) (desc : Summary) : Prop :=
+  ∀ (t : List Nat) (x : KicsLean.N.L) {j : ID} {bs : List Nat},
+    Exposes (c t x) j bs → Mentions x (rootOf j) ∨ Covers desc t (rootOf j)
+
 end Regions
 
 end Cleap.Bridge

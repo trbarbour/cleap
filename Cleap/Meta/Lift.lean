@@ -248,6 +248,13 @@ structure BodyCtx where
   /-- Inside a lambda, whose sites hang off the supply of each application (D27), so their
   paths are not known statically (step N1). -/
   dynamic : Bool := false
+  /-- The lifted lambda whose body this is, if any (step V16.3): its sites hang off its own supply. -/
+  lam? : Option Nat := none
+  /-- The binding (`let` or redex binder, by source name) whose value this is (step V16.5, T7). -/
+  origin? : Option Name := none
+  /-- The unit's own parameters: an application of one of them is a delegation to a named
+  higher-order parameter (step V16.3). -/
+  params : Array FVarId := #[]
 
 /-- The connection of the generated `Bool.L`, needed by `=:=` and `&>` (TASK-3i I2). -/
 def boolConnection {m : Type → Type} [Monad m] [MonadEnv m] [MonadError m] : m Connection := do
@@ -401,7 +408,7 @@ partial def liftExpr (ctx : BodyCtx) (e : Expr) : LiftM Term := do
   | .fvar _ => localIdent e
   | .mdata _ b => liftExpr ctx b
   | .letE n t v b _ =>
-    let v' ← liftExpr ctx v
+    let v' ← liftExpr { ctx with origin? := some n } v
     let x ← newLocal n t
     let b' ← liftExpr ctx (b.instantiate1 x)
     `(let $(← localIdent x) : $(← liftTy t) := $v'; $b')
@@ -420,7 +427,9 @@ partial def liftExpr (ctx : BodyCtx) (e : Expr) : LiftM Term := do
         let call : Term ← if own.size == 1 && own[0]! == mkConst ``Unit.unit then `($(← localIdent fn) ())
           else `($(← localIdent fn) $(← own.mapM (liftExpr ctx))*)
         return ← liftValueApp ctx call args[ar:].toArray
-      liftValueApp ctx (← localIdent fn) args
+      let param? ← if ctx.params.contains fid then pure (some (← localIdent fn).getId.toString)
+        else pure none
+      liftValueApp ctx (← localIdent fn) args param?
     | _ =>
       -- A function-valued expression applied to arguments.
       let f' ← liftExpr ctx fn
@@ -435,7 +444,7 @@ partial def liftRedex (ctx : BodyCtx) (fn : Expr) (args : Array Expr) : LiftM Te
   while h : i < args.size do
     match f with
     | .lam n ty b _ =>
-      let a' ← liftExpr ctx args[i]
+      let a' ← liftExpr { ctx with origin? := some n } args[i]
       let x ← newLocal n ty
       binds := binds.push (← localIdent x, ← liftTy ty, a')
       f := b.instantiate1 x
@@ -463,11 +472,19 @@ partial def liftAtomOperand (ctx : BodyCtx) (e : Expr) : LiftM Term := do
             return ← `($(mkCIdent proj) $x')
   liftExpr ctx e
 
-/-- Applies a lifted function value to arguments, one supply per arrow (D27). -/
-partial def liftValueApp (ctx : BodyCtx) (head : Term) (args : Array Expr) : LiftM Term := do
+/-- Applies a lifted function value to arguments, one supply per arrow (D27). The first
+application of a named parameter `param?` is a delegation to it; every other is to a function
+value with no name (step V16.3). -/
+partial def liftValueApp (ctx : BodyCtx) (head : Term) (args : Array Expr)
+    (param? : Option String := none) : LiftM Term := do
   let mut r := head
+  let mut first := true
   for a in args do
-    let s ← siteSupply ctx none
+    let use : UseRec := match first, param? with
+      | true, some k => .applyParam k
+      | _, _ => .applyValue
+    first := false
+    let s ← siteSupply ctx none use
     r ← `($r $s $(← liftExpr ctx a))
   return r
 
@@ -477,16 +494,19 @@ partial def liftLambda (ctx : BodyCtx) (e : Expr) : LiftM Term := do
   let (xs, body) ← introLambdas e
   let ss ← xs.mapM fun _ => newLocal `s (mkConst ``KicsLean.Supply)
   let some sLast := ss.back? | liftExpr ctx body
-  let body' ← liftExpr { ctx with supply? := some (← localIdent sLast), dynamic := true } body
+  let lam ← freshLam
+  let lctx := { ctx with supply? := some (← localIdent sLast), dynamic := true, lam? := some lam }
+  let body' ← liftExpr { lctx with origin? := none } body
   let mut r := body'
   for (x, s) in (xs.zip ss).reverse do
     r ← `(fun ($(← localIdent s) : KicsLean.Supply) ($(← localIdent x) : $(← localTy x)) => $r)
   return r
 
-/-- The supply for a new site. -/
-partial def siteSupply (ctx : BodyCtx) (kind : Option SiteKind) : LiftM Term := do
+/-- The supply for a new site, recorded for the summary as the use `use` (step V16.3). -/
+partial def siteSupply (ctx : BodyCtx) (kind : Option SiteKind) (use : UseRec) : LiftM Term := do
   let some s := ctx.supply? | throwError "lift: a supply is needed here but the group has none"
   let n ← freshSite
+  noteUse ctx.lam? (some n) use ctx.origin?
   match kind with
   | some k => if ctx.dynamic then noCtx "a call inside a lambda" else noteSite n k
   | none => noCtx "an application of a function value"
@@ -534,6 +554,7 @@ partial def liftConstApp (ctx : BodyCtx) (c : Name) (args : Array Expr) : LiftM 
     let a' ← liftExpr ctx args[2]!
     let b' ← liftExpr ctx (← betaVars (mkApp args[3]! (mkConst ``Unit.unit)))
     let n ← freshSite
+    noteUse ctx.lam? (some n) .alloc ctx.origin?
     if ctx.dynamic then noCtx "a choice inside a lambda" else noteSite n .branch
     let some sv := ctx.supply? | throwError "lift: a supply is needed here but the group has none"
     let ch ← `(Cleap.choice2 (Cleap.Supply.idAt $(quote n) $sv) (fun _ => $a') (fun _ => $b'))
@@ -546,6 +567,7 @@ partial def liftConstApp (ctx : BodyCtx) (c : Name) (args : Array Expr) : LiftM 
     -- Every branch narrowing will offer must have a ground instance (Q15).
     inCtx (checkAdmissible args[0]!)
     let n ← freshSite
+    noteUse ctx.lam? (some n) .alloc ctx.origin?
     if ctx.dynamic then noCtx "a logic variable inside a lambda"
     else match ← typeCodeStx args[0]! with
       | some st => noteSite n (.data st)
@@ -566,6 +588,7 @@ partial def liftConstApp (ctx : BodyCtx) (c : Name) (args : Array Expr) : LiftM 
     let a' ← liftExpr ctx args[1]!
     let b' ← liftExpr ctx args[2]!
     let n ← freshSite
+    noteUse ctx.lam? (some n) (.prim ``KicsLean.unify) ctx.origin?
     let some sv := ctx.supply? | throwError "lift: a supply is needed here but the group has none"
     let u ← `($(mkCIdent bc.ofRef) (KicsLean.unify (Cleap.Supply.site $(quote n) $sv) $a' $b'))
     return ← liftValueApp ctx (← `(($u))) args[3:].toArray
@@ -601,6 +624,7 @@ partial def liftConstApp (ctx : BodyCtx) (c : Name) (args : Array Expr) : LiftM 
     let some k := k? | throwError "logic: `atom!` needs a literal linear expression"
     let bc ← boolConnection
     let n ← freshSite
+    noteUse ctx.lam? (some n) (.prim ``KicsLean.linAtom) ctx.origin?
     let some sv := ctx.supply? | throwError "lift: a supply is needed here but the group has none"
     let a ← `($(mkCIdent bc.ofRef)
       (KicsLean.linAtom (Cleap.Supply.site $(quote n) $sv) $rel [$ops,*] $k))
@@ -637,7 +661,8 @@ partial def liftConstApp (ctx : BodyCtx) (c : Name) (args : Array Expr) : LiftM 
     let some st := vals[m.structPos]? | throwError "lift: recursive call without its structural argument"
     let others' ← (vals.toList.eraseIdx m.structPos).toArray.mapM (liftExpr ctx)
     let st' ← liftExpr ctx st
-    let sArg ← if ctx.group.supply then pure #[← siteSupply ctx (some .callSelf)] else pure #[]
+    let sArg ← if ctx.group.supply then pure #[← siteSupply ctx (some .callSelf) (.callUnit m.unitName)]
+      else pure #[]
     let call ← unitApp m.unitName `G (idTerms ctx.ks ++ #[(⟨ctx.lvl.raw⟩ : Term)] ++ sArg ++ others' ++ #[st'])
     return ← liftValueApp ctx (← `(($call))) args[n:].toArray
   -- Lifted functions.
@@ -653,11 +678,13 @@ partial def liftConstApp (ctx : BodyCtx) (c : Name) (args : Array Expr) : LiftM 
     let mask := fun (i : Nat) => decide (i ≥ ntp)
     if args.size < n then
       let given := args.mapIdx fun i a => (a, mask i)
+      -- The closure built here is a lifted lambda (step V16.3): it hands its own supply to `lf`.
+      let lam ← freshLam
       return ← partialApp ctx given instTy (n - args.size) fun s? as => do
         let sArg : Array Term ← if lf.supply then
             match s? with
-            | some s => pure #[s]
-            | none => pure #[← siteSupply ctx none]
+            | some s => do noteUse (some lam) none (.callLift lf.lift) none; pure #[s]
+            | none => pure #[← siteSupply ctx none (.callLift lf.lift)]
           else pure #[]
         `($(mkCIdent lf.lift) $ctx.lvl $sArg* $as*)
     let mut args' : Array Term := #[]
@@ -666,7 +693,7 @@ partial def liftConstApp (ctx : BodyCtx) (c : Name) (args : Array Expr) : LiftM 
     let ctxR := lf.lift.getPrefix ++ `ctxR
     if lf.supply && !env.contains ctxR then noCtx s!"a call of `{lf.lift.getPrefix}`, which has no typing context"
     let sArg ← if lf.supply then
-        pure #[← siteSupply ctx (if env.contains ctxR then some (.callExt ctxR) else none)]
+        pure #[← siteSupply ctx (if env.contains ctxR then some (.callExt ctxR) else none) (.callLift lf.lift)]
       else pure #[]
     let call ← `($(mkCIdent lf.lift) $ctx.lvl $sArg* $args'*)
     return ← liftValueApp ctx (← `(($call))) args[n:].toArray
@@ -905,6 +932,7 @@ partial def liftTree (ctx : BodyCtx) (t : CaseTree) : LiftM Term := do
         | none => liftExpr ctx p
       let sArg : Array Term := ctx.supply?.map (fun (s : Ident) => (⟨s.raw⟩ : Term)) |>.toArray
       let sArg := if ctx.group.supply then sArg else #[]
+      if ctx.group.supply then noteUse ctx.lam? none (.aux aux) ctx.origin?
       let cs ← ctx.group.closures.mapM localIdent
       unitApp aux `G (idTerms ctx.ks ++ #[(⟨ctx.lvl.raw⟩ : Term)] ++ sArg ++ idTerms cs ++ ps' ++
         #[(⟨(← localIdent x).raw⟩ : Term)])
@@ -989,9 +1017,14 @@ partial def genGroup (g : LGroup) (mainCount : Nat) : LiftM Unit := do
   let cBinders ← g.closures.mapM fun c => do
     `(Parser.Term.bracketedBinderF| ($(← localIdent c) : $(← localTy c)))
   let mut gDecls : Array (TSyntax `command) := #[]
+  if g.supply then
+    modify fun st => { st with summary := { st.summary with units := st.summary.units ++ names } }
+  let outerUnit := (← get).curUnit
   for h : ui in [:units.size] do
     let u := units[ui]
-    let body ← liftRootAlts ctx ui
+    modify fun st => { st with curUnit := u.name }
+    let body ← liftRootAlts { ctx with params := u.params.map (·.fvarId!) } ui
+    modify fun st => { st with curUnit := outerUnit }
     let pBinders ← u.params.mapM fun p => do
       `(Parser.Term.bracketedBinderF| ($(← localIdent p) : $(← localTy p)))
     let sT ← liftTy (← inCtx (inferType u.struct))
@@ -1216,7 +1249,10 @@ def liftGroupM (src : Name) : LiftM (Array (Name × LiftedFun)) := do
                            baseName := unitName }
     -- Recorded before the body is lifted, so that the entry's group arity is known.
     let groupArity := (← get).typeParams.size + vals.size
-    let body' ← liftExpr ctx body
+    modify fun st => { st with curUnit := unitName }
+    if needSupply then
+      modify fun st => { st with summary := { st.summary with units := st.summary.units.push unitName } }
+    let body' ← liftExpr { ctx with params := vals.map (·.fvarId!) } body
     let tps ← typeParamBinders ((← inCtx (vals.mapM inferType)).push (← inCtx (inferType body)))
     let sB ← if needSupply then pure #[← `(Parser.Term.bracketedBinderF| ($s : KicsLean.Supply))] else pure #[]
     let vB ← vals.mapM fun v => do
@@ -1281,6 +1317,9 @@ def liftGroup (src : Name) : CommandElabM Bool := do
     | none => .generated
   for e in entries do
     modifyEnv fun env => ctxOriginExt.addEntry env (e.2.lift.getPrefix, origin)
+  -- What the lifter knew at each allocation, for `#logic_summary` (step V16.3).
+  for e in entries do
+    modifyEnv fun env => liftSummaryExt.addEntry env (e.2.lift.getPrefix, st.summary)
   -- The reading of the group (R5 of doc/TASK-B1.md), syntactically: joint if a declaration the
   -- group generated mentions `linAtom`, or calls a lift whose reading is joint or unrecorded.
   let reading := readingOf (← getEnv) st.generated
