@@ -1,7 +1,7 @@
 import Cleap.Bridge.GraphGenPair
 
 /-!
-# Cleap.Bridge.G8Client: a projection in a result, requested by a client (step G8.1, criterion 1)
+# Cleap.Bridge.G8Client: the new shapes of step G8, requested by a client (criterion 1)
 
 doc/TASK-G8.md, acceptance criterion 1: a minimal importing client requests each new shape through
 the public commands, importing only the generator's pair route (`Cleap.Bridge.GraphGenPair`): no
@@ -11,6 +11,8 @@ proof about the queries, no comparison, no test namespace.
 * **The other field**: `pqSnd` returns `(p.2, y)`.
 * **Mixed public inputs** (T5): the pair, then a number, with the projected result (`mxB`).
 * **All public**: `pqSwap` returns `(p.2, p.1)` on G4's route, with its readable `graph_iff`.
+* **Two private binders** (G8.3): `two` returns `(y, z)` for every two private numbers whose sum
+  is at least the public pair's first field.
 
 Each query takes the same commands: the source term, then the graph with its public binders, its
 soundness and its coverage at the default schedule. The messages are short (the default); each
@@ -163,5 +165,40 @@ example := @mxB.coversAt
 example := @mxB.soundAt
 example := @pqSwap.graph_iff
 example := @pqSwap.coveredOfGraph
+
+/-- Two private numbers `y`, `z` with `p.1 ≤ y + z`; the result `(y, z)`. -/
+@[logic] def two : N × N :=
+  let p : N × N := free; let y : N := free; let z : N := free; atom!(p.1 ≤ y + z) &> (y, z)
+
+/--
+info: two.sourceA: the answers of `Cleap.Bridge.G8Client.two` are exactly the observations of its source term (joint reading), registered as `source`:
+  let p := free; let y := free; let z := free; atom!(p.1 ≤ y + z) &> (y, z)
+-/
+#guard_msgs in
+#logic_pair_source two
+/--
+info: #logic_graph Cleap.Bridge.G8Client.two: public input p : N × N; private unknowns: y, z
+observation: the result, of type N × N
+two.graph: the graph, relating each public input to the results it admits
+-/
+#guard_msgs in
+#logic_graph two public p
+/--
+info: #logic_graph_sound Cleap.Bridge.G8Client.two:
+  two.soundAt: at each public input, every result the search represents is in the graph; it holds at every schedule
+  the closed soundness is `Cleap.Bridge.G8Client.two.sourceA` (a private binder: no closed claim from the graph)
+-/
+#guard_msgs in
+#logic_graph_sound two
+/--
+info: #logic_graph_covers Cleap.Bridge.G8Client.two at `Cleap.Bridge.defaultSchedule`:
+  two.coversAt: at each public input, every result in the graph is represented, assuming the schedule's resource growth and its solver's progress along a leaf
+  the closed coverage is `Cleap.Bridge.G8Client.two.sourceA` (a private binder: no closed claim from the graph)
+-/
+#guard_msgs in
+#logic_graph_covers two
+
+example := @two.soundAt
+example := @two.coversAt
 
 end Cleap.Bridge.G8Client

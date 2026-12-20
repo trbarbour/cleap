@@ -308,6 +308,19 @@ environment: a declaration under that name with no record is ignored, and the ba
 proceeds without a read claim (the mutant of REVIEW-R1-…-U1 §3, test T1 of `Cleap/Bridge/E10Tests.lean`).
 The record is an environment extension entry, so a rolled-back request leaves none. -/
 
+/-- **How the joint route extends the domain's witness to the private binders** (step G8.3,
+H5, H6 of doc/TASK-G8.md), recorded with the route so that the readable theorem's record (E10)
+carries the choice. The sequential extension (H6, a binding that reads an earlier private binder)
+is chosen but refused by name, so it is never recorded: a refusal writes no record. -/
+inductive PrivExt where
+  /-- No private binder. -/
+  | none
+  /-- One private binder (step G5's `realises_priv`). -/
+  | one
+  /-- Two independently allocated private binders, one simultaneous extension (`realises_privs`). -/
+  | simultaneous
+  deriving Inhabited, BEq, Repr
+
 /-- **The route of a query's graph** (step G6.3), recorded by `#logic_graph` with its declarations
 (so a rolled-back request leaves none), read by `#logic_graph_sound` and `#logic_graph_covers`. The
 route is decided by the public binders' types, not by which declarations exist. (Declared here since
@@ -319,8 +332,8 @@ inductive GraphRoute where
   /-- One public pair (step G4). -/
   | pair
   /-- The joint route (step G7): `pubs` public binders of pair or number type, in source order,
-  at most one private binder after them, a pair or number result. -/
-  | joint (pubs : Nat)
+  the private binders after them as `privs` records (step G8.3), a pair or number result. -/
+  | joint (pubs : Nat) (privs : PrivExt)
   deriving Inhabited, BEq, Repr
 
 /-- **The readable theorem of a query** (A1): its name, the route its statement is about, the

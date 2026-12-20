@@ -106,7 +106,7 @@ migrated=(
   # Step G3 (doc/TASK-G3.md): the selection as data, several named inputs.
   'Cleap/Bridge/G3Query.lean'
   # Step G4 (doc/TASK-G4.md): a public pair, the mutant, the negative side, the tutorial.
-  'Cleap/Bridge/GraphPair.lean' 'Cleap/Bridge/GraphGenPair.lean' 'Cleap/Bridge/NegReply.lean' 'Cleap/Bridge/G4Query.lean'
+  'Cleap/Bridge/GraphPair.lean' 'Cleap/Bridge/GraphPrivs.lean' 'Cleap/Bridge/GraphGenPair.lean' 'Cleap/Bridge/NegReply.lean' 'Cleap/Bridge/G4Query.lean'
   'Cleap/Bridge/G4Tutorial.lean'
   # Step G5 (doc/TASK-G5.md): a private witness beside a public input.
   'Cleap/Bridge/PairEnvAtomMixed.lean' 'Cleap/Bridge/G5Query.lean' 'Cleap/Bridge/G5Pair.lean'
@@ -116,7 +116,7 @@ migrated=(
   # Step G7 (doc/TASK-G7.md): mixed readers and graphs generated against hand targets.
   'Cleap/Bridge/TargetCompare.lean' 'Cleap/Bridge/G7Client.lean' 'Cleap/Bridge/G7Tests.lean' 'Cleap/Bridge/G7Regressions.lean'
   # Step G8 (doc/TASK-G8.md): a projection in a result; two private binders.
-  'Cleap/Bridge/G8Client.lean' 'Cleap/Bridge/G8Tests.lean'
+  'Cleap/Bridge/G8Client.lean' 'Cleap/Bridge/G8Privs.lean' 'Cleap/Bridge/G8Tests.lean'
   # Step NEG3 (doc/TASK-NEG3.md): what a complement is.
   'KicsLean/Complement.lean' 'Cleap/Meta/NegClaim.lean' 'Cleap/Bridge/NEG3Complement.lean'
   # Step NEG4 (doc/TASK-NEG4.md): certified negative answers, absence, the runtime atom.

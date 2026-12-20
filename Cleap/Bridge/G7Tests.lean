@@ -288,13 +288,24 @@ info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraphCovers`: the in
 
 /-! ## Refusals by name -/
 
-/-- Two private unknowns (H7). -/
+/-- Two private unknowns (H7). Refused by step G7; since step G8.3 (H5) read by the simultaneous
+extension (the pin moved; `Cleap/Bridge/G8Privs.lean` requests the claims for this shape). -/
 @[logic] def two : N × N :=
   let p : N × N := free; let y : N := free; let z : N := free; atom!(p.1 ≤ y) &> (z, y)
 
 #logic_pair_source two
 /--
-error: #logic_graph: `Cleap.Bridge.G7Tests.two` has 2 private leading unknowns: the joint route (step G7, H7) reads one private binder after the public ones; a second private unknown is not read
+info: #logic_graph Cleap.Bridge.G7Tests.two: 1 public binder(s), in source order (step G7; the joint route): p (leading unknown 0, the pair hole on [0], read by `pairAt`)
+private binder: two, independent (both `free`, distinct roots): the number hole on [1], the number hole on [2] (realised together by the simultaneous extension, `realises_privs`; step G8.3)
+readers: the joint readers of `#logic_pair_source`, keyed by `Cleap.Bridge.G7Tests.two.guard_shape`; the environment reads only the public roots (`Cleap.Bridge.G7Tests.two.envReads`)
+added: [Cleap.Bridge.G7Tests.two.sel,
+ Cleap.Bridge.G7Tests.two.body,
+ Cleap.Bridge.G7Tests.two.opened,
+ Cleap.Bridge.G7Tests.two.iface,
+ Cleap.Bridge.G7Tests.two.env,
+ Cleap.Bridge.G7Tests.two.envReads,
+ Cleap.Bridge.G7Tests.two.graph,
+ Cleap.Bridge.G7Tests.two.pubTyped]
 -/
 #guard_msgs in
 #logic_graph two public p
