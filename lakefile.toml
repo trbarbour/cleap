@@ -37,7 +37,7 @@ roots = ["Audit.Exceptions", "Audit.ExceptionData", "Audit.TestSubjects"]
 # library part. A leaf of tooling: nothing in the library imports it.
 [[lean_lib]]
 name = "AuditInventory"
-roots = ["Audit.Inventory", "Audit.InventoryTests"]
+roots = ["Audit.Inventory", "Audit.InventoryExamples", "Audit.InventoryTests"]
 
 # Step E5.1 (doc/TASK-E5.md J1-J3): what a generator emits against what it records.
 [[lean_lib]]

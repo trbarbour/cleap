@@ -224,7 +224,7 @@ info: #logic_graph Cleap.Bridge.G2Query.succFreeY: 1 public binder(s), in source
   y: leading unknown 1, root [1]
 private leading unknowns: [x (0)]
 names: read off the binders of `LogicSkel.Cleap.Bridge.G2Query.succFreeY`, as the elaborator recorded them; positions and roots are checked by the kernel (`Cleap.Bridge.G2Query.succFreeY.opened`, `Cleap.Bridge.G2Query.succFreeY.pubsTyped`)
-succFreeY.graph_iff: at the input y, the result v is in the graph exactly when ∃ x, y = x + 1 ∧ v = Val.ofNat y (the existential form: the private unknown is not the result, so it stays quantified)
+succFreeY.graph_iff: at the input y, the result v is in the graph exactly when 1 ≤ y ∧ v = Val.ofNat y (the private unknown is fixed by a guard, solved as x + 1 = y, and substituted; the premise 1 ≤ y says that the substituted term is a number)
 added: [Cleap.Bridge.G2Query.succFreeY.pubs,
  Cleap.Bridge.G2Query.succFreeY.sel,
  Cleap.Bridge.G2Query.succFreeY.body,
