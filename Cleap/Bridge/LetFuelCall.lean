@@ -38,8 +38,8 @@ namespace Cleap.Bridge.LetFuelCall
 open Cleap.Source (Obs Val Tm Total Derives Env Var Le)
 open KicsLean (Valuation Coherent ID GTerm)
 open KicsLean.N.L (Approx)
-open Cleap.Tests (N)
-open Cleap.Tests.AtomSurface (val gn)
+open Cleap.Std (N)
+open Cleap.Std (val gn)
 open PVal PairSound PairComplete PairCompleteF PairRec PairRecGen PairLetF
 open Cleap.Bridge.AtomPairedGen (s₀ hl toRef_choice2 ops1)
 open Cleap.Bridge.CallReading (aT bT aT_supp bT_supp zeroOne twoThree)

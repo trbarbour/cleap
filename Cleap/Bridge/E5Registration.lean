@@ -26,7 +26,7 @@ import Cleap.Bridge.Printer
 -- These tests pin the long reports (step U1.3: the short mode is the default).
 set_option cleap.messages.long true
 
-open Cleap.Tests (N)
+open Cleap.Std (N)
 open Cleap.Std.N
 open KicsLean
 
@@ -1043,7 +1043,7 @@ info: registration: command `Cleap.Meta.elabLogicKeys`: recorded 0, types 0, sou
 
 -- Step P15.1: the keys inventory reports and declares nothing.
 /--
-info: programs without keys at E5: 48
+info: programs without keys, E5: 48
   inapplicable 40, missing proof 5, dependent 3 (sum 48)
   missing proof: with other evidence 3, no other evidence 2
   cause: missing + dependent, of which with mono/legal/good/typed
@@ -1636,7 +1636,7 @@ info: registration: command `Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules
 
 -- The owner scan (step E5.2) reports and adds nothing.
 /--
-info: owner scan: 63 instances of runtime classes on owned lifts, 0 outside their owner
+info: owner scan: 63 instances of library classes on owned lifts (62 runtime, 1 bridge), 0 outside their owner
 ---
 info: registration: command `Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules_Cleap_Meta_command#logic_owner_scanAll_1»`: recorded 0, types 0, source 0, auxiliaries 0, known 0, remainder 0
 -/

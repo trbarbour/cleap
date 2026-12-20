@@ -29,9 +29,9 @@ The milestone query itself (K4, K5) is emitted in its fresh client, `Cleap.Bridg
 namespace Cleap.Bridge.V11Tests
 
 open KicsLean Cleap.Bridge
-open Cleap.Tests (N)
+open Cleap.Std (N)
 open Cleap.Std.N
-open Cleap.Tests.AtomSurface (gn val)
+open Cleap.Std (gn val)
 
 /-! ## K1 at a nested pair -/
 

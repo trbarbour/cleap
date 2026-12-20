@@ -28,8 +28,8 @@ namespace Cleap.Bridge.S5Guard
 
 open KicsLean (Valuation Coherent ID JDerivation Instance roundI choose)
 open Cleap.Source (Obs Val Derives Total Tm Env Var Ctx linVal)
-open Cleap.Tests (N)
-open Cleap.Tests.AtomSurface (val gn)
+open Cleap.Std (N)
+open Cleap.Std (val gn)
 open Cleap.Bridge.PVal (pval pval_choice_some btrue btrue_iff pval_ensureL caseL)
 open Cleap.Bridge.PairComplete
 open Cleap.Bridge.PairSound (relOf linVal_opsVal test_relOf)

@@ -17,7 +17,7 @@ would be, through a family of the same roles with the fixture's head.
 
 open Lean Meta Elab Command Cleap.Meta KicsLean
 open Cleap.Source (Ty Tm Val)
-open Cleap.Tests (N)
+open Cleap.Std (N)
 
 namespace Cleap.Bridge.B7Decode
 

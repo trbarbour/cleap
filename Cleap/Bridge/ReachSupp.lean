@@ -33,7 +33,7 @@ namespace ReachSupp
 
 open Cleap.Source (Val)
 open KicsLean (Valuation ID GTerm choose Supply)
-open Cleap.Tests.AtomSurface (val)
+open Cleap.Std (val)
 open PVal PairComplete PairRec AllocRec
 
 /-- **Reachable support**: `Supp` with the choice case over in-range alternatives only. -/

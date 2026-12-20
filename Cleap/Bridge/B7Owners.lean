@@ -17,7 +17,7 @@ the probe the search uses, and that an owned lift's instances are its owner's.
 The import check (O8) is `scripts/check-owner-imports.sh`.
 -/
 
-open Cleap.Tests (N)
+open Cleap.Std (N)
 
 namespace Cleap.Bridge.B7Owners
 

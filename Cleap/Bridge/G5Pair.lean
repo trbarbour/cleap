@@ -26,7 +26,7 @@ private: at the input `(k, j)` its graph holds the outputs `(m, m)` for every `m
   refuse `(3, 3)`), `(1, 1)` is not in the graph.
 -/
 
-open Cleap.Tests (N)
+open Cleap.Std (N)
 open Cleap.Std.N
 open KicsLean (Valuation Supply LinAtom)
 open KicsLean.NegProjection (Interface Public)

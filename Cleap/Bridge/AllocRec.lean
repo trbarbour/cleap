@@ -47,7 +47,7 @@ namespace AllocRec
 open Cleap.Source (Val Total Tm Derives Env Var Ctx Le Iter)
 open KicsLean (Valuation Coherent ID GTerm choose Supply)
 open KicsLean.N.L (Approx)
-open Cleap.Tests.AtomSurface (val)
+open Cleap.Std (val)
 open PVal PairSound PairComplete PairCompleteF PairLetF PairRec CaseRec
 open StableIdentity (Exposes)
 open ReachSupp (SuppNotion SuppEnvG CmpG CmpFG CmpR CmpFR SuppR SuppEnvR sel_moveR pval_agreeR

@@ -32,7 +32,7 @@ namespace Cleap.Bridge.CallReading
 
 open Cleap.Source (Obs Val Tm Total Derives Env Var Le Iter)
 open KicsLean (Valuation Coherent ID)
-open Cleap.Tests (N)
+open Cleap.Std (N)
 open PVal PairSound PairComplete PairCompleteF PairRec PairRecGen
 open Cleap.Bridge.AtomPairedGen (s₀ toRef_choice2)
 

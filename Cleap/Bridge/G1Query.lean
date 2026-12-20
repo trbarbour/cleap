@@ -30,7 +30,7 @@ What is checked here:
   request gives a negative answer, cut, unresolved or not (X8).
 -/
 
-open Cleap.Tests (N)
+open Cleap.Std (N)
 open Cleap.Std.N
 open KicsLean (Valuation ID GTerm Supply)
 open KicsLean.Graph (GraphSound GraphCovers)

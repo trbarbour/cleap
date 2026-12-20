@@ -11,7 +11,7 @@ audited is what the audit reported when it ran (the gate audit's own record), no
 (`scripts/test-checks.sh` §7).
 -/
 
-open Cleap.Tests (N)
+open Cleap.Std (N)
 open KicsLean (HoleFreeRuns)
 
 namespace Cleap.Tests.E6GateJobLate

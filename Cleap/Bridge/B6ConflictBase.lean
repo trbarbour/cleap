@@ -7,7 +7,7 @@ import Cleap.Bridge.PairGenReg
 `B6ConflictAB` imports both and asks again: reuse is refused while the slot is in conflict.
 -/
 
-open Cleap.Tests (N)
+open Cleap.Std (N)
 open Cleap.Std.N
 
 namespace Cleap.Bridge.B6Conflict

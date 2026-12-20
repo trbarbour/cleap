@@ -17,7 +17,7 @@ bridges to the untyped goodness `Completes.Good` that the search theorems of ste
 -/
 
 open Lean Elab Command Meta
-open Cleap.Tests (N)
+open Cleap.Std (N)
 
 namespace Cleap.Bridge.B7Goodness
 

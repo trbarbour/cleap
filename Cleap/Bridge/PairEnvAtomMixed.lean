@@ -158,7 +158,7 @@ language's counterpart of `PairEnvAtom.guard_atom_value`). Lets `#logic_pair_sou
 whose program at the root is `N.L.guard g (.atom a) t` (Fable's ruling B on G7). -/
 
 theorem guard_atom_value_n (σ : Valuation) (g : ID) (a : LinAtom) {t : Cleap.Std.N.L}
-    (ht : BranchTerm.NoAtom t) (w : Cleap.Tests.N) :
+    (ht : BranchTerm.NoAtom t) (w : Cleap.Std.N) :
     JointSem.semA σ (Cleap.Std.N.L.guard g (.atom a) t) = .value w ↔
       a.truth σ = true ∧ Instance σ t w := by
   show BranchTerm.semA σ (NonDet.guard g (.atom a) t) = _ ↔ _

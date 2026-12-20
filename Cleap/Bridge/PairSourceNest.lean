@@ -15,7 +15,7 @@ instance (`nest_instance`, `enc_nest`). And one program's `SourceLevel`: the gen
 namespace Cleap.Bridge.PairSourceNest
 
 open KicsLean
-open Cleap.Tests (N)
+open Cleap.Std (N)
 open Cleap.Source (Obs Val Ty Tm Total Derives)
 open Cleap.Bridge.PairSourceLemma
 open KicsLean.Tests.Milestone (num)

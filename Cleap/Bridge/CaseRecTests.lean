@@ -27,8 +27,8 @@ namespace Cleap.Bridge.CaseRecTests
 open Cleap.Source (Tm Val Obs Le)
 open KicsLean (Valuation Coherent)
 open KicsLean.N.L (Approx)
-open Cleap.Tests (N)
-open Cleap.Tests.AtomSurface (val gn)
+open Cleap.Std (N)
+open Cleap.Std (val gn)
 open PVal PairSound PairComplete PairCompleteF PairRec PairRecGen PairLetF PairGenRules CaseRec
 open Cleap.Bridge.AtomPairedGen (s₀ hl IsCaseL IsCaseG)
 open Cleap.Bridge.LetFuelCall (addV_cmpF addV_snd)

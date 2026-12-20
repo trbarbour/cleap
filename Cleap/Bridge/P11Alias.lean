@@ -4,10 +4,10 @@ namespace Cleap.Bridge.P11Alias
 
 open KicsLean Cleap.Bridge
 open Cleap.Source (Obs Val Ty Tm Total Derives Env Le Var Rel linVal)
-open Cleap.Tests (N)
+open Cleap.Std (N)
 open Cleap.Std.N
 open Cleap.Bridge.P11Query (decode_gn nhole_semA enc_N)
-open Cleap.Tests.AtomSurface (gn)
+open Cleap.Std (gn)
 
 /-! ## The programs (Fable's ruling 2) -/
 
