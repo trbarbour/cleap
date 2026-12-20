@@ -1,113 +1,71 @@
-# Task brief: step A1 (audit and constructivity)
+# Task brief: step A1 (absence by inversion: a library of rules; bounds with false and intervals)
 
-15 December 2026 · Drafted by Claude for Timothy Barbour, with design advice from Fable · Follows `doc/ADOPTION.md` A1 and `doc/REVIEW-24-36.md` §4
+19 December 2026 · Drafted by Claude for Timothy Barbour · Follows `doc/REVIEW-G3-NEG4-G4-V14-V15-P14-E8.md` (its decisions on NEG4.3 and NEG4.4, and step 2 of its order), `doc/reports/REPORT-NEG4.md` (F3, F4), `doc/NEGATION.md`, and `doc/DESIGN.md` D43
 
 ## Goal and scope
 
-Make every verified claim's assumptions visible, with nothing hidden by how or where a declaration is registered (L20, D29). Then start shrinking the classical dependencies of the runtime proofs toward L13's target of `propext` and `Quot.sound` only. In order:
+The absence library has two rules: a false atom at the head, on number variables or on the first field of a pair. The bound language can't say "false" or "between". This step adds the rules a query with a private unknown needs, and the bounds an equality needs.
 
-1. **Split the generated-code audit into three checks.** Each check gets fixtures that it must reject.
-2. **Pin the current dependency profile.** Record a named, decreasing list of exceptions, and fail CI on any new unapproved dependency.
-3. **Remove `Classical.choice` from the four known roots,** and report how many runtime theorems are freed.
-4. **Enforce the development rule** against direct classical principles in migrated modules.
+Parts, in stop order:
 
-Two tasks run in parallel:
-- `doc/TASK-R1.md` adds new files only;
-- `doc/TASK-S1.md` adds `Cleap/Source/`.
+- **A1.1** Failure, choice, joint guards.
+- **A1.2** A private binding: exclusion for every admissible witness.
+- **A1.3** Cases on the input; total pairs.
+- **A1.4** Bounds: false, intervals, equality.
 
-You may edit:
-- `Cleap/Meta/Audit.lean`, `Cleap/Meta/Ext.lean`, `Cleap/Tests/Audit.lean` and `Cleap/Tests/AuditSelfTest.lean`;
-- `Audit/` and `AuditFixtures/`;
-- `scripts/` and the CI workflow;
-- `doc/CHECKS.md`;
-- `KicsLean/Unification.lean`, `KicsLean/Proofs.lean`, and any other `KicsLean/` module needed to remove a classical root.
+New modules for the rules (`Cleap/Bridge/AbsRules.lean` or similar), which import `Cleap/Bridge/NEG4Absence.lean`; `Cleap/Bridge/NEG4Atom.lean` and `Cleap/Bridge/NEG3Complement.lean` for the bounds. `doc/TASK-R1.md` edits `NEG4Absence.lean` to index the rules by name: new rules here are stated in the indexed form from the start (`AbsRuleN` if R1 has merged; otherwise a local indexed relation with a note), and whichever merges second merges `main` first.
 
-Don't change any theorem's statement. A proof may change, and a new lemma may be added. If R1 or S1 lands first, re-run your inventory on their files. If R1 lands first, add its test modules to `Cleap/Tests/Audit.lean` and update the pinned counts. S1's library `CleapSource` is outside the generated-code audit.
+Where the design and this brief disagree, follow this brief and record the disagreement. Where neither decides something, choose, keep the choice small and reversible, and record it. **If time runs out, stop in the order above.** A change that adds generated declarations merges `main` and re-pins `Cleap/Bridge/AuditAll.lean` before review. Do not edit `doc/DESIGN.md`.
 
-Where the design and this brief disagree, follow this brief and record the disagreement. Where neither decides something, choose, keep the choice small and reversible, and record it. **If time runs out, stop in the order above.**
+## What was checked before this brief
 
-## Inputs
-
-- **Design:** `doc/DESIGN.md`.
-  - Sections: Evidence, assumptions and capabilities; Lifting existing definitions (tier 2 calls).
-  - Requirements and decisions: L9, L13, L20, D29, D31.
-- **Plan:** `doc/ADOPTION.md` A1, whose fixtures this brief adopts; `doc/ARCHITECTURE.md` §6.
-- **Earlier work:**
-  - `doc/CHECKS.md`;
-  - `doc/reports/REPORT-3i.md` finding 5 (rigid callees as audit boundaries);
-  - `Cleap/Meta/Audit.lean` (`collectAxiomsUpTo`, `rigidCalleeExt`);
-  - `Audit/Main.lean` (the runtime audit, rules R1–R8).
-- **Measured by Fable on `fce7d5f`:** 103 of 1,140 theorems in `KicsLean` depend transitively on `Classical.choice`. At least four name a classical principle directly: `step_spec`, `aliasSpec`, `wellScoped_add_alias` and `bfs_eq`. The first three are the rank construction over `Dep`, which is decidable on a finite map. `bfs_eq` is probably a case split on a decidable flag. The test used a fixed list of constants, so treat four as a lower bound.
-- **Lean:** 4.25.0, core only. Every existing check must keep passing, adapted where this step changes it.
+On Lean 4.25.0: no `y` has `1 ≤ y ∧ y ≤ 0`, each conjunct alone is satisfiable, and `1 ≤ y ∧ y ≤ 1` is satisfiable; no `x` has `2 * x = 3`; `2 * x = 4 ↔ x = 2`.
 
 ## Decisions fixed for this step
 
 | # | Question | Decision |
 | --- | --- | --- |
-| V1 | The three checks | **Structural:** every generated definition is structural, with no `WellFounded.fix` (rule G2 as now). **Computation:** generated definitions use no axioms, and the walk stops at a declared rigid callee **only for this check**. **Dependency report:** a transitive walk over every recorded declaration and every pinned theorem, with no boundary at all. It traverses rigid callees, helpers, instances and proof bundles, and records the path to each axiom found. |
-| V2 | What may stop a walk | Only check 2 stops, and only at a callee recorded **for the declaration being audited**, never at a name that some other declaration registered. Registration order and imports can't change any verdict. |
-| V3 | Profiles | Three permitted profiles: *none* (generated computation); *propext + Quot.sound* (L13's target for proofs); *propext + Quot.sound + Classical.choice*, allowed only for a declaration on the exception list. A theorem's profile is computed, never declared. |
-| V4 | The exception list | A file such as `doc/AXIOM-EXCEPTIONS.md`, or a Lean list checked by the audit. Each entry has the declaration, the root that brings in choice, a reason, and the next step. The audit fails if a declaration not on the list needs choice, and warns if a listed one no longer does, so the list only shrinks. Start with the current 103 in `KicsLean`, plus whatever the inventory finds in `Cleap` and the generated proofs, grouped by root. |
-| V5 | Removing a root | Prefer an explicit witness, a proved decision procedure, or induction over finite structure. For `Dep` under `WellScoped`, a decision procedure with a soundness and completeness proof. A bounded occurs check may replace a propositional test only with an adequacy proof at its fuel limit. Don't weaken any statement. |
-| V6 | The development rule | In modules marked migrated, which starts with those freed in part 3, `scripts/check-forbidden.sh` rejects `open Classical`, `classical`, `Classical.byCases`, `Classical.em`, and `Classical.choice`. The resolved dependency check of V1 is the authority; this text check only catches mistakes early. Negative fixtures live outside production modules. |
+| L1 | Each rule | An inversion lemma on the source derivation, with its exclusion theorem (`excl`) and its invariance under public agreement. No rule enumerates outputs. |
+| L2 | Failure | `fail` has no total result. |
+| L3 | Choice | A choice is absent when both alternatives are. One alternative isn't enough; a test shows it. |
+| L4 | Joint guards | A guard whose atoms are jointly unsatisfiable at the input, where no single atom is false. |
+| L5 | A private binding | `let y := free; body` is absent when `body` is absent for **every** admissible value of `y`. The rule's premise is a universal, discharged by a checked procedure on the atoms (L10's bounds), never by enumeration. |
+| L6 | Totality | Stated as a premise wherever it is used. A pair with a failing component has no **total** result and may have partial observations; the rule for pairs says "total" in its statement. |
+| L7 | Cases on the input | A `match` on a public number is absent when the branch selected at the input is. |
+| L8 | Bounds | `Lin` gains *false* and *interval*; *true* is the whole natural domain. The complement of an interval may be two alternatives; the complement's type allows that. |
+| L9 | Equality | `c * x = d` translates to a singleton or to false. A non-numeral operand is refused by name. |
+| L10 | Decoding | `toLin_truth_xAt`'s decoding premise stays on every new case. A read that fails to decode isn't a read of zero. Cancellation is applied only after operand demand and definedness are kept. |
 
-## Work
+## Theorems
 
-### A1.1 Three checks
+| Id | Statement | Requirement |
+| --- | --- | --- |
+| C1 | L2, L3, L4, each with `excl` and invariance | Required for A1.1 |
+| C2 | L5, with `excl` | Required for A1.2 |
+| C3 | Absence at every input of `let y := free; atom!(1 ≤ y) &> atom!(y ≤ 0) &> body`, for a body with an unbounded generator | Required for A1.2 |
+| C4 | L6, L7 | Required for A1.3 |
+| C5 | L8, L9: translation with meaning kept, both directions on the fragment; complement correct | Required for A1.4 |
 
-Implement V1 and V2, and replace the present single walk. Fixtures, following `doc/ADOPTION.md` A1:
+## Tests
 
-| Fixture | Expected |
+| Id | Test |
 | --- | --- |
-| F1 An axiom-free structural definition | Passes all three checks at profile *none* |
-| F2 A rigid wrapper around `Nat.gcd` | Check 2 passes. Check 3 reports `propext` through `Nat.gcd`, with its path. Its recursion form doesn't fail check 1. |
-| F3 A disallowed axiom (a local `axiom` in a fixture) behind a rigid wrapper, reached through an indirect helper and a proof that uses the wrapper | Check 3 fails, with the path. Audit again after registering an unrelated call to the same name elsewhere: still fails. |
-| F4 A computational result that uses a noncomputable decider | Fails the executable requirement. A proof-only use of the same decider is classified as logical, not computational. |
-| F5 A theorem that uses `Classical.choice` and isn't on the list | Fails, naming the root |
-
-### A1.2 Pinned profile
-
-Run check 3 over every theorem in `KicsLean`, `Cleap` and the generated proofs. Write the exception list (V4). Pin the profiles of the headline theorems in a test:
-- `theoremE`, `Refining.search_complete` and `mergeSpec`;
-- step 3i's `answers_iff`, `search_exact` and `search_has_instance`;
-- `toRef_add`;
-- the T2 theorems.
-
-Make CI fail on a new unapproved dependency.
-
-### A1.3 Remove the roots
-
-Free `wellScoped_add_alias`, `aliasSpec` and `step_spec` with a decision procedure for `Dep` (V5), and `bfs_eq` with a decidable case split. Find any further direct roots that the fixed-list test missed, and free those that are cheap. Report the count of choice-dependent theorems before and after, and update the list.
-
-### A1.4 Rule
-
-Mark the freed modules as migrated, and enforce V6 in them.
+| T1 | C3's neighbour `1 ≤ y ∧ y ≤ 1`: not absent; the rule's premise fails, and the result `y = 1` is exhibited. |
+| T2 | A choice with one absent alternative: not absent. |
+| T3 | A pair with a failing second component: no total result (absent as a total request); a partial observation exists, as a theorem. |
+| T4 | `2 * x = 3` (false), `2 * x = 4` (singleton 2), an equality at endpoint zero, and a non-numeral operand (refused). |
+| T5 | A signed atom whose cancellation would drop a partial operand: the translation keeps the demand or refuses (L10). |
+| T6 | NEG4's and G4's absence tests, unchanged. |
 
 ## Acceptance criteria
 
-- [ ] `lake build --wfail` succeeds; all checks pass, with the audit's three parts in place of the old walk.
-- [ ] F1–F5 behave as specified. F3 fails before and after the unrelated registration.
-- [ ] The exception list exists, CI enforces it, and it is smaller at the end than at the start.
-- [ ] The four named roots no longer use `Classical.choice`, or each remaining one is explained with the obstacle.
-- [ ] No theorem statement changed.
-- [ ] `doc/CHECKS.md` describes the three checks, the profiles and the list. `doc/TRACE.md` gains section 14 for A1 naming L13 and L20.
-- [ ] `doc/reports/REPORT-A1.md` is written.
+1. No classical axiom; NEG4's axiom pins unchanged.
+2. `doc/NEGATION.md` isn't edited; the report proposes the list of rules for it.
 
 ## Out of scope
 
-- New verified claims; R1's and S1's theorems.
-- Constructivity of Lean core or of rigid callees: report it, don't change it.
-- Capability reporting per query (step E1).
-- Emitting the closed specialisation for rigid calls (the target of D31): note what the audit would need from it.
+A generated request for these rules (it follows R1). General linear stores with several variables. Disequality.
 
 ## What to report back
 
-Write `doc/reports/REPORT-A1.md` with:
-
-1. **Status:** each criterion; the before and after counts.
-2. **Design findings:** anything in D29, V1–V6 or L13 that proved wrong or unworkable, with the evidence. This matters most. In particular, report whether the proof profile *propext + Quot.sound* is reachable for the runtime at reasonable cost.
-3. **The remaining exceptions,** grouped by root, with an estimate per root.
-4. **Choices made** that this brief didn't fix.
-5. **Recommendations** for step E1's capability report, which will consume these profiles.
-
-Don't edit `doc/DESIGN.md`; put proposed changes in the report.
+`doc/reports/REPORT-A1.md`. Design findings matter most: what procedure discharges L5's universal and how far it reaches; where totality had to be assumed; which rule the next query will want. `doc/TRACE.md` section 123 is reserved.
