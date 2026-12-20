@@ -152,18 +152,22 @@ info: #logic_neg_table Cleap.Bridge.R1Tests.qt6: rules [guardAtom,
  guardProjAtom] (declared roots; the specification's negative evidence is "an admissible certificate whose root is in the table holds at the input")
 a table selects roots: subproofs come from the library's rules ([guardAtom,
  guardProjAtom,
+ guardProj,
  fail,
  choice,
  guardJoint,
  guardBody,
  letFree,
+ letCases,
  caseZero,
  caseSucc,
  pairFst,
  pairSnd,
+ freeN,
+ parity,
  valueGuard,
  outsideImage]), enabled or not
-checker: a supplied checker over step A1's roots, sound by root; its knowledge of the table is not supplied
+checker: a supplied checker over step A1's roots, sound by root, through the compatibility adapter to the extended library (T9); its knowledge of the table is not supplied
 read from the graph's record: Cleap.Bridge.R1Tests.qt6.env, Cleap.Bridge.R1Tests.qt6.real (the joint readers are not rebuilt)
 witness: Cleap.Bridge.R1Tests.qt6.witness?, from the source's selection law, which does not apply to this body (it reads `let y := free; atoms; R` over one private number); generates nothing, so Cleap.Bridge.R1Tests.qt6.witness?_complete is not emitted
 claims: Cleap.Bridge.R1Tests.qt6.negSound (negSound), Cleap.Bridge.R1Tests.qt6.negCoversRules (coversRules), registered against Cleap.Bridge.R1Tests.qt6.negSpec, about the run Cleap.Bridge.R1Tests.qt6.negRun; refComplete is not registered (not proved for this table)
@@ -220,18 +224,22 @@ theorem t6_direct : (qt6.reply req6d round6).outcome.status = .excludedUnknown :
 info: #logic_neg_table Cleap.Bridge.R1Tests.qt7: rules [guardProjAtom] (declared roots; the specification's negative evidence is "an admissible certificate whose root is in the table holds at the input")
 a table selects roots: subproofs come from the library's rules ([guardAtom,
  guardProjAtom,
+ guardProj,
  fail,
  choice,
  guardJoint,
  guardBody,
  letFree,
+ letCases,
  caseZero,
  caseSucc,
  pairFst,
  pairSnd,
+ freeN,
+ parity,
  valueGuard,
  outsideImage]), enabled or not
-checker: a supplied checker over step A1's roots, sound by root and exact for the table at every input where the table enables no value rule
+checker: a supplied checker over step A1's roots, sound by root and exact for step A1's library, through the compatibility adapter to the extended library (T9: exact for the table only where it enables guardAtom and guardProjAtom alone, whose certificates the two libraries accept alike)
 read from the graph's record: Cleap.Bridge.R1Tests.qt7.env, Cleap.Bridge.R1Tests.qt7.real (the joint readers are not rebuilt)
 witness: Cleap.Bridge.R1Tests.qt7.witness?, from the source's selection law, which does not apply to this body (it reads `let y := free; atoms; R` over one private number); generates nothing, so Cleap.Bridge.R1Tests.qt7.witness?_complete is not emitted
 claims: Cleap.Bridge.R1Tests.qt7.negSound (negSound), Cleap.Bridge.R1Tests.qt7.negCoversRules (coversRules), registered against Cleap.Bridge.R1Tests.qt7.negSpec, about the run Cleap.Bridge.R1Tests.qt7.negRun; refComplete is not registered (not proved for this table)
@@ -271,15 +279,19 @@ error: #logic_neg_table: `Cleap.Bridge.R1Tests.qn` has no graph: run `#logic_gra
 /--
 error: #logic_neg_table: unknown rule `wrongFirst`: the library's rules are [guardAtom,
  guardProjAtom,
+ guardProj,
  fail,
  choice,
  guardJoint,
  guardBody,
  letFree,
+ letCases,
  caseZero,
  caseSucc,
  pairFst,
  pairSnd,
+ freeN,
+ parity,
  valueGuard,
  outsideImage]
 -/
@@ -339,18 +351,22 @@ info: #logic_neg_table Cleap.Bridge.R1Tests.qr: rules [guardAtom,
  guardProjAtom] (declared roots; the specification's negative evidence is "an admissible certificate whose root is in the table holds at the input")
 a table selects roots: subproofs come from the library's rules ([guardAtom,
  guardProjAtom,
+ guardProj,
  fail,
  choice,
  guardJoint,
  guardBody,
  letFree,
+ letCases,
  caseZero,
  caseSucc,
  pairFst,
  pairSnd,
+ freeN,
+ parity,
  valueGuard,
  outsideImage]), enabled or not
-checker: the library's table checker (a search by root, exact for the table at every input)
+checker: the extended library's search, directed by the enabled roots in table order (step A4); exact for the table at an input where every enabled root's search is (guardAtom, guardProjAtom, guardProj, fail, guardJoint, letFree, valueGuard, outsideImage)
 read from the graph's record: Cleap.Bridge.R1Tests.qr.env, Cleap.Bridge.R1Tests.qr.real (the joint readers are not rebuilt)
 witness: Cleap.Bridge.R1Tests.qr.witness?, from the source's selection law, which does not apply to this body (it reads `let y := free; atoms; R` over one private number); generates nothing, so Cleap.Bridge.R1Tests.qr.witness?_complete is not emitted
 claims: Cleap.Bridge.R1Tests.qr.negSound (negSound), Cleap.Bridge.R1Tests.qr.negCoversRules (coversRules), registered against Cleap.Bridge.R1Tests.qr.negSpec, about the run Cleap.Bridge.R1Tests.qr.negRun; refComplete is not registered (not proved for this table)

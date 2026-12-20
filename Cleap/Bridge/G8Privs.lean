@@ -16,9 +16,11 @@ doc/TASK-G8.md G8.3, H5, H6, H9, C3, C4, T3, T4; Fable's rulings on G8 (4) and o
   `free` bindings are simultaneous; an alias `z := y` or `z := succ y` reads a private binder and is
   sequential; a binding that reads only public binders is not a dependence; three private binders
   are `many`.
-* **T4**: `z := succ y`: the sequential extension is chosen and refused by name (the joint readers
-  read `free` bindings only), pinned.
-* **H9**: a third private binder, refused by name.
+* **T4**: `z := succ y`: the sequential extension is chosen. Since step G9.2 the joint readers read
+  such a binding in the result (`Cleap.Bridge.G9Dep.c2q`); here the atom reads it, which they refuse
+  as "not recognised", pinned.
+* **H9**: a third private binder. Refused by name in step G8.3; since step G9.4 read by the telescope
+  (`Cleap.Bridge.Graph.realises_tele`), pinned.
 * **T3**: G7's regression `t2` (public agreement kept, an observed private number changed) refuses
   the second step of the simultaneous extension's factoring (`simul_factors`), whose earlier
   reader is the public environment extended by the first private binder.
@@ -50,7 +52,7 @@ registered as `source`
 info: #logic_graph Cleap.Bridge.G8Privs.two: 1 public binder(s), in source order (step G7; the joint route): p (leading unknown 0, the pair hole on [0], read by `pairAt`)
 private binder: two, independent (both `free`, distinct roots): the number hole on [1], the number hole on [2] (realised together by the simultaneous extension, `realises_privs`; step G8.3)
 readers: the joint readers of `#logic_pair_source`, keyed by `Cleap.Bridge.G8Privs.two.guard_shape`; the environment reads only the public roots (`Cleap.Bridge.G8Privs.two.envReads`)
-two.graph: the joint form (no arithmetic restatement: two private unknowns (out of scope: one at most)); the claims are stated over it
+two.graph_iff: at the input p₁, p₂, the result v is in the graph exactly when ∃ y z, p₁ ≤ y + z ∧ v = Val.pair (Val.ofNat y) (Val.ofNat z) (nested existentials in binding order, one per private binder: y, z; step G9.1)
 added: [Cleap.Bridge.G8Privs.two.sel,
  Cleap.Bridge.G8Privs.two.body,
  Cleap.Bridge.G8Privs.two.opened,
@@ -58,21 +60,24 @@ added: [Cleap.Bridge.G8Privs.two.sel,
  Cleap.Bridge.G8Privs.two.env,
  Cleap.Bridge.G8Privs.two.envReads,
  Cleap.Bridge.G8Privs.two.graph,
- Cleap.Bridge.G8Privs.two.pubTyped]
+ Cleap.Bridge.G8Privs.two.pubTyped,
+ Cleap.Bridge.G8Privs.two.graph_iff]
 -/
 #guard_msgs in
 #logic_graph two public p
 /--
 info: #logic_graph_sound Cleap.Bridge.G8Privs.two: the joint route, 1 public binder(s); one application of `Cleap.Bridge.Graph.graphSound_of_readers_privs` to the joint readers; the user's statement by D2 (`soundAt_binders`)
+  two.soundAtRead: the same, read through two.graph_iff
   the closed soundness is `Cleap.Bridge.G8Privs.two.sourceA` (a private binder: no closed claim from the graph)
-added: [Cleap.Bridge.G8Privs.two.graphSound, Cleap.Bridge.G8Privs.two.soundAt]
+added: [Cleap.Bridge.G8Privs.two.graphSound, Cleap.Bridge.G8Privs.two.soundAt, Cleap.Bridge.G8Privs.two.soundAtRead]
 -/
 #guard_msgs in
 #logic_graph_sound two
 /--
 info: #logic_graph_covers Cleap.Bridge.G8Privs.two at Cleap.Bridge.defaultSchedule: the joint route, 1 public binder(s); one application of `Cleap.Bridge.Graph.graphCovers_of_readers_ext₂` to the joint readers, which keep the valuation (`Keeps`), with the simultaneous extension `realises_privs` (`PubExt`: agreement, earlier observations, the domain at the end), from the schedule facts `Cleap.Bridge.defaultSchedule_resource` and `Cleap.Bridge.defaultSchedule_leaf`; the user's statement by D2 (`coversAt_binders_dec`)
+  two.coversAtRead: the same, read through two.graph_iff
   the closed coverage is `Cleap.Bridge.G8Privs.two.sourceA` (a private binder: no closed claim from the graph)
-added: [Cleap.Bridge.G8Privs.two.graphCovers, Cleap.Bridge.G8Privs.two.coversAt]
+added: [Cleap.Bridge.G8Privs.two.graphCovers, Cleap.Bridge.G8Privs.two.coversAt, Cleap.Bridge.G8Privs.two.coversAtRead]
 -/
 #guard_msgs in
 #logic_graph_covers two
@@ -132,20 +137,35 @@ set_option linter.unusedVariables false in
 example : privChoice 1 (source% dep) = .sequential := by decide
 
 /--
-error: #logic_graph: `Cleap.Bridge.G8Privs.dep`: a binding after the private binder(s) reads a private binder (it is not `free`): the sequential extension is chosen (step G8.3, H6), but the joint readers read `free` bindings only, so no claim is generated
+error: #logic_graph: the pair's joint readers (as for `#logic_pair_source`) refuse: an atom operand bound by the deterministic binding 3 is not recognised (step G9.2: the joint route reads such a binding in the result only)
 -/
 #guard_msgs in
 #logic_graph dep public p
 
-/-! ## H9: a third private binder -/
+/-! ## H9: a third private binder (read since step G9.4) -/
 
 set_option linter.unusedVariables false in
 @[logic] def three : N × N :=
   let p : N × N := free; let y : N := free; let z : N := free; let w : N := free
   atom!(p.1 ≤ y + z + w) &> (y, z)
 
+#guard_msgs (drop info) in
+#logic_pair_source three
+
 /--
-error: #logic_graph: `Cleap.Bridge.G8Privs.three` has 3 private leading unknowns: the joint route reads at most two private binders after the public ones (step G8.3, H9); a third private unknown is not read
+info: #logic_graph Cleap.Bridge.G8Privs.three: 1 public binder(s), in source order (step G7; the joint route): p (leading unknown 0, the pair hole on [0], read by `pairAt`)
+private binder: 3 bindings, as one telescope in binding order: the number hole on [1], the number hole on [2], the number hole on [3] (realised by `realises_tele`: the free values on distinct roots in one merge; step G9)
+readers: the joint readers of `#logic_pair_source`, keyed by `Cleap.Bridge.G8Privs.three.guard_shape`; the environment reads only the public roots (`Cleap.Bridge.G8Privs.three.envReads`)
+three.graph_iff: at the input p₁, p₂, the result v is in the graph exactly when ∃ y z w, p₁ ≤ y + (z + w) ∧ v = Val.pair (Val.ofNat y) (Val.ofNat z) (nested existentials in binding order, one per private binder: y, z, w; step G9.1)
+added: [Cleap.Bridge.G8Privs.three.sel,
+ Cleap.Bridge.G8Privs.three.body,
+ Cleap.Bridge.G8Privs.three.opened,
+ Cleap.Bridge.G8Privs.three.iface,
+ Cleap.Bridge.G8Privs.three.env,
+ Cleap.Bridge.G8Privs.three.envReads,
+ Cleap.Bridge.G8Privs.three.graph,
+ Cleap.Bridge.G8Privs.three.pubTyped,
+ Cleap.Bridge.G8Privs.three.graph_iff]
 -/
 #guard_msgs in
 #logic_graph three public p

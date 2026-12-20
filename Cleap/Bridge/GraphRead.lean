@@ -156,6 +156,8 @@ def Tm.det : {Γ : Ctx} → {a : Ty} → Tm Γ a → Bool
   | _, _, .guard c e => Tm.det c && Tm.det e
   | _, _, .nzero => true
   | _, _, .succ e => Tm.det e
+  -- Step G9 (T2): `failed` derives only `⊥`, the default approximant.
+  | _, _, .failed => true
   | _, _, _ => false
 
 /-- **The approximant** of a term of the fragment (`⊥` outside it). A `let` binds the approximant
@@ -291,6 +293,10 @@ theorem derives_iff_dev {Γ : Ctx} {a : Ty} (t : Tm Γ a) (ht : Tm.det t = true)
   | nzero =>
     intro δ v
     exact Derives.nzero_iff
+  | failed =>
+    intro δ v
+    show _ ↔ v ⊑ .bot
+    rw [Derives.failed_iff, Le.bot_iff]
   | succ e ih =>
     simp only [Tm.det] at ht
     intro δ v
@@ -774,5 +780,40 @@ theorem read_free_pair {Γ : Ctx} {b : Ty} (t : Tm (.pair .nat .nat :: Γ) b) (h
   · rintro ⟨n, m, h⟩
     have h' := (read_det t ht (.cons (.pair (.num n) (.num m)) δ) v).mpr h
     exact ⟨h'.1, n, m, h'.2⟩
+
+/-! ### G9.1: several private binders, nested in binding order (step G9, D1)
+
+Step U3 reads one leading private binder (`read_free`, `read_free_pair`). With several, each is
+peeled in turn at the **source** level (`SRead`: the graph of a term that need not be deterministic),
+and the deterministic body is read once at the end (`read_det`). The readable theorem is the nested
+existential in binding order; a private pair contributes one binder with two numbers, shared by
+every projection of it. -/
+
+/-- **The graph of a source term at an environment of approximants**: `v` is total and derived. Not
+restricted to deterministic terms; `read_det` relates it to `TRead` on them. -/
+def SRead {Γ : Ctx} {a : Ty} (t : Tm Γ a) (δ : PEnv Γ) (v : Val a) : Prop :=
+  Total v ∧ Derives δ.enc t v
+
+/-- **G9.1, a private number peeled** (D1): the graph of `let y := free; t` is, for some number `n`,
+the graph of `t` at `y := n`. -/
+theorem sread_free_nat {Γ : Ctx} {b : Ty} (t : Tm (.nat :: Γ) b) (δ : PEnv Γ) (v : Val b) :
+    SRead (.let_ .free t) δ v ↔ ∃ n : Nat, SRead t (.cons (.num n) δ) v := by
+  show (Total v ∧ Derives δ.enc (.let_ .free t) v) ↔ _
+  rw [let_free_iff_nat]
+  exact ⟨fun ⟨hv, n, h⟩ => ⟨n, hv, h⟩, fun ⟨n, hv, h⟩ => ⟨hv, n, h⟩⟩
+
+/-- **G9.1, a private pair of numbers peeled** (D1): one binder, two numbers, bound once as one
+pair, so every projection of it reads the same two numbers. -/
+theorem sread_free_pair {Γ : Ctx} {b : Ty} (t : Tm (.pair .nat .nat :: Γ) b) (δ : PEnv Γ)
+    (v : Val b) :
+    SRead (.let_ .free t) δ v ↔ ∃ n m : Nat, SRead t (.cons (.pair (.num n) (.num m)) δ) v := by
+  show (Total v ∧ Derives δ.enc (.let_ .free t) v) ↔ _
+  rw [let_free_iff_pair]
+  exact ⟨fun ⟨hv, n, m, h⟩ => ⟨n, m, hv, h⟩, fun ⟨n, m, hv, h⟩ => ⟨hv, n, m, h⟩⟩
+
+/-- The deterministic body, read once the private binders are peeled (`read_det`). -/
+theorem sread_det {Γ : Ctx} {a : Ty} (t : Tm Γ a) (ht : Tm.det t = true) (δ : PEnv Γ) (v : Val a) :
+    SRead t δ v ↔ TRead t δ v :=
+  read_det t ht δ v
 
 end Cleap.Bridge.GraphRead

@@ -1,3 +1,3 @@
 Cleap.Tests.AtomSurface.freeNP.L: missing proof: no key lemmas: a pair with a pair field
-Cleap.Tests.AtomSurface.sharedAtom.L: missing proof: the walk fails
-Cleap.Tests.AtomSurface.twice.L: missing proof: the walk fails
+Cleap.Tests.AtomSurface.sharedAtom.L: missing proof: the walk fails at `KicsLean.ensure.L`
+Cleap.Tests.AtomSurface.twice.L: missing proof: the walk fails at an application of a local

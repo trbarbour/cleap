@@ -30,7 +30,8 @@ doc/TASK-R4.md; Fable's ruling 1 on R4 (`/mnt/project-files/r4/fable-ruling.md`)
 * **R4.6 (S11).** The status keeps one tree per root (`listingOf`, `firstPerRoot_nodup`,
   `firstPerRoot_roots`): the mutant at `(3, 1)`, value 2, lists `letFree` and `outsideImage`.
 * **The successor** (S7): `let y := free; guard (y ≤ 2); succ y` at 0 (outside), 4 (preimage 3, the
-  guard fails), 2 (a result). Value rules where the reader reads nothing are refused by name.
+  guard fails), 2 (a result). Value rules where the reader reads nothing certify no value, and the command says so by name
+  (Fable's fallback: the refusal tripped step A4's tables).
 -/
 
 open Cleap.Std (N)
@@ -122,8 +123,8 @@ theorem a1_env (ρ : Valuation) (hρ : oldBounded.dom ρ) :
 
 /-- The same declared evidence on the domain (A1 (iv)). -/
 theorem a1_tableEv {ρ : Valuation} (hρ : oldBounded.dom ρ) (v : Val .nat) :
-    oldBounded.tableEv Cleap.Bridge.ValRule.libAV bounded.negTable ρ v ↔
-      bounded.negQuery.tableEv Cleap.Bridge.ValRule.libAV bounded.negTable ρ v :=
+    oldBounded.tableEv Cleap.Bridge.ValRule.libXV bounded.negTable ρ v ↔
+      bounded.negQuery.tableEv Cleap.Bridge.ValRule.libXV bounded.negTable ρ v :=
   tableEv_congr bounded.negTable oldBounded bounded.negQuery rfl a1_env hρ v
 
 /-- The same status at every value request and every absence request (A1 (iv)). -/
@@ -247,7 +248,7 @@ example : Cleap.Bridge.ValRule.outImage Env.nil succE (.ofNat 0) = true ∧
     Cleap.Bridge.ValRule.valGuard Env.nil succE (.ofNat 2) = false ∧
     Cleap.Bridge.ValRule.outImage Env.nil succE (.ofNat 2) = false := by decide
 
-/-! ## Value rules where the reader reads nothing: refused by name -/
+/-! ## Value rules where the reader reads nothing: named in the message, no value certified -/
 
 @[logic] def twoPubV : N := let x : N := free; let w : N := free; atom!(x ≤ w) &> w
 
@@ -255,7 +256,43 @@ example : Cleap.Bridge.ValRule.outImage Env.nil succE (.ofNat 0) = true ∧
 #logic_graph twoPubV public x w
 
 /--
-error: #logic_neg_table: the value rules [outsideImage] read the result through the image of the private unknown (`let y := free; guards; R`, with R the unknown, a public variable, zero or a successor of such); the body of `Cleap.Bridge.R4Tests.twoPubV` has another shape: drop them from the table
+info: #logic_neg_table Cleap.Bridge.R4Tests.twoPubV: rules [letFree,
+ outsideImage] (declared roots; the specification's negative evidence is "an admissible certificate whose root is in the table holds at the input")
+a table selects roots: subproofs come from the library's rules ([guardAtom,
+ guardProjAtom,
+ guardProj,
+ fail,
+ choice,
+ guardJoint,
+ guardBody,
+ letFree,
+ letCases,
+ caseZero,
+ caseSucc,
+ pairFst,
+ pairSnd,
+ freeN,
+ parity,
+ valueGuard,
+ outsideImage]), enabled or not
+checker: the extended library's search, directed by the enabled roots in table order (step A4); exact for the table at an input where every enabled root's search is (guardAtom, guardProjAtom, guardProj, fail, guardJoint, letFree, valueGuard, outsideImage)
+read from the graph's record: the selection Cleap.Bridge.R4Tests.twoPubV.pubs and the opened body Cleap.Bridge.R4Tests.twoPubV.body (the query is built from them, NegQuery.ofNumSel: each public value on its root, the environment the positive side's)
+witness: Cleap.Bridge.R4Tests.twoPubV.witness?, from the source's selection law, which does not apply to this body (it reads `let y := free; atoms; R` over one private number); generates nothing, so Cleap.Bridge.R4Tests.twoPubV.witness?_complete is not emitted
+value rules: [outsideImage] read the result through the image of the private unknown (`let y := free; guards; R`, with R the unknown, a public variable, zero or a successor of such); the body of `Cleap.Bridge.R4Tests.twoPubV` has another shape, so they certify no value here
+claims: Cleap.Bridge.R4Tests.twoPubV.negSound (negSound), Cleap.Bridge.R4Tests.twoPubV.negCoversRules (coversRules), registered against Cleap.Bridge.R4Tests.twoPubV.negSpec, about the run Cleap.Bridge.R4Tests.twoPubV.negRun; refComplete is not registered (not proved for this table)
+added: [Cleap.Bridge.R4Tests.twoPubV.negChecker,
+ Cleap.Bridge.R4Tests.twoPubV.negQuery,
+ Cleap.Bridge.R4Tests.twoPubV.negTable,
+ Cleap.Bridge.R4Tests.twoPubV.negSpec,
+ Cleap.Bridge.R4Tests.twoPubV.negRules,
+ Cleap.Bridge.R4Tests.twoPubV.negRun,
+ Cleap.Bridge.R4Tests.twoPubV.negSound,
+ Cleap.Bridge.R4Tests.twoPubV.negCoversRules,
+ Cleap.Bridge.R4Tests.twoPubV.reply,
+ Cleap.Bridge.R4Tests.twoPubV.replyAny,
+ Cleap.Bridge.R4Tests.twoPubV.witness?,
+ Cleap.Bridge.R4Tests.twoPubV.input,
+ Cleap.Bridge.R4Tests.twoPubV.input_env]
 -/
 #guard_msgs in
 #logic_neg_table twoPubV rules [letFree, outsideImage]

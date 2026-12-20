@@ -58,7 +58,7 @@ theorem t1_sound {ans : Answer bounded.negChecker bounded.negQuery bounded.negTa
 
 /-- **A positive reply and a certified absence never coexist** (P4): at 2, no certificate of
 absence. -/
-theorem t1_coexist (A : Absent libAV bounded.negTable (.cons (.ofNat 2) .nil) bounded.negQuery.body) :
+theorem t1_coexist (A : Absent libXV bounded.negTable (.cons (.ofNat 2) .nil) bounded.negQuery.body) :
     False :=
   A.not_witness ⟨.ofNat 2, Total.ofNat 2, ((bounded.graph_iff 2 2).mpr ⟨Nat.le_refl 2, by decide⟩).2⟩
 
@@ -84,7 +84,7 @@ cuts of the round, beside the outcome: none
 #logic_neg_show bounded.replyAny at2bare full
 
 /-- **Q3, generally**: a certified absence comes from the absence search. -/
-example {ρ : KicsLean.Valuation} {A : Absent libAV bounded.negTable (.cons (.ofNat 2) .nil) bounded.negQuery.body}
+example {ρ : KicsLean.Valuation} {A : Absent libXV bounded.negTable (.cons (.ofNat 2) .nil) bounded.negQuery.body}
     (h : replyAnyAt bounded.negChecker bounded.negQuery bounded.negTable at2bare ρ = .absent A) :
     bounded.negChecker.absent bounded.negTable (.cons (.ofNat 2) .nil) bounded.negQuery.body = some A.c :=
   (replyAnyAt_absent h).2
