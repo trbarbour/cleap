@@ -46,6 +46,7 @@ a table selects roots: subproofs come from the library's rules ([guardAtom,
  outsideImage]), enabled or not
 checker: the library's table checker (a search by root, exact for the table at every input)
 read from the graph's record: Cleap.Bridge.G4Tutorial.qa.env, Cleap.Bridge.G4Tutorial.qa.real (the joint readers are not rebuilt)
+witness: Cleap.Bridge.G4Tutorial.qa.witness?, from the source's selection law, which does not apply to this body (it reads `let y := free; atoms; R` over one private number); generates nothing, so Cleap.Bridge.G4Tutorial.qa.witness?_complete is not emitted
 claims: Cleap.Bridge.G4Tutorial.qa.negSound (negSound), Cleap.Bridge.G4Tutorial.qa.negCoversRules (coversRules), registered against Cleap.Bridge.G4Tutorial.qa.negSpec, about the run Cleap.Bridge.G4Tutorial.qa.negRun; refComplete is not registered (not proved for this table)
 added: [Cleap.Bridge.G4Tutorial.qa.negChecker,
  Cleap.Bridge.G4Tutorial.qa.negQuery,
@@ -56,7 +57,8 @@ added: [Cleap.Bridge.G4Tutorial.qa.negChecker,
  Cleap.Bridge.G4Tutorial.qa.negSound,
  Cleap.Bridge.G4Tutorial.qa.negCoversRules,
  Cleap.Bridge.G4Tutorial.qa.reply,
- Cleap.Bridge.G4Tutorial.qa.replyAny]
+ Cleap.Bridge.G4Tutorial.qa.replyAny,
+ Cleap.Bridge.G4Tutorial.qa.witness?]
 -/
 #guard_msgs in
 #logic_neg_table qa rules [guardAtom, guardProjAtom]

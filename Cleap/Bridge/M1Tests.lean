@@ -110,7 +110,7 @@ theorem f2 :
 
 /-- **N3** (step R3, T1). At 2, the absence request answers "has a result", with the witness 2;
 the value request for 4 is certified excluded by the value guard; neither says "no result". -/
-theorem n3 : (bounded.replyAny at2 full).outcome.status = .hasResult (.ofNat 2) ∧
+theorem n3 : (bounded.replyAny at2 full).outcome.status = .hasResult (.ofNat 2) .supplied ∧
     (bounded.reply at2v4 full).outcome.status = .certified (.inr .valueGuard) .notAsked := by
   decide +kernel
 
@@ -300,7 +300,7 @@ info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: the injected
 #logic_graph regB public x
 
 /--
-info: rollback: command `Cleap.Bridge.NegTableGen.elabLogicNegTable`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 12 declarations
+info: rollback: command `Cleap.Bridge.NegTableGen.elabLogicNegTable`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 14 declarations
 -/
 #guard_msgs in
 #e8_rollback command Cleap.Bridge.NegTableGen.elabLogicNegTable in
@@ -323,6 +323,7 @@ a table selects roots: subproofs come from the library's rules ([guardAtom,
  outsideImage]), enabled or not
 checker: the library's table checker (a search by root, exact for the table at every input)
 read from the graph's record: the selection Cleap.Bridge.M1Tests.regB.pubs and the opened body Cleap.Bridge.M1Tests.regB.body (the query is built from them, NegQuery.ofNumSel: each public value on its root, the environment the positive side's)
+witness: Cleap.Bridge.M1Tests.regB.witness?, generated from the source's selection law (the lower endpoint of the private unknown's interval, checked), passed to Cleap.Bridge.M1Tests.regB.replyAny after a supplied one; Cleap.Bridge.M1Tests.regB.witness?_complete: at a total input it returns nothing exactly when there is no result
 claims: Cleap.Bridge.M1Tests.regB.negSound (negSound), Cleap.Bridge.M1Tests.regB.negCoversRules (coversRules), registered against Cleap.Bridge.M1Tests.regB.negSpec, about the run Cleap.Bridge.M1Tests.regB.negRun; refComplete is not registered (not proved for this table)
 added: [Cleap.Bridge.M1Tests.regB.negChecker,
  Cleap.Bridge.M1Tests.regB.negQuery,
@@ -334,10 +335,12 @@ added: [Cleap.Bridge.M1Tests.regB.negChecker,
  Cleap.Bridge.M1Tests.regB.negCoversRules,
  Cleap.Bridge.M1Tests.regB.reply,
  Cleap.Bridge.M1Tests.regB.replyAny,
+ Cleap.Bridge.M1Tests.regB.witness?,
+ Cleap.Bridge.M1Tests.regB.witness?_complete,
  Cleap.Bridge.M1Tests.regB.input,
  Cleap.Bridge.M1Tests.regB.input_env]
 ---
-info: registration: command `Cleap.Bridge.NegTableGen.elabLogicNegTable`: recorded 12, types 0, source 0, auxiliaries 0, known 0, remainder 0
+info: registration: command `Cleap.Bridge.NegTableGen.elabLogicNegTable`: recorded 14, types 0, source 0, auxiliaries 0, known 0, remainder 0
   recorded Cleap.Bridge.M1Tests.regB.input (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.M1Tests.regB.input_env (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.M1Tests.regB.negChecker (Cleap.Meta.generatedProofExt)
@@ -350,12 +353,14 @@ info: registration: command `Cleap.Bridge.NegTableGen.elabLogicNegTable`: record
   recorded Cleap.Bridge.M1Tests.regB.negTable (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.M1Tests.regB.reply (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.M1Tests.regB.replyAny (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.M1Tests.regB.witness? (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.M1Tests.regB.witness?_complete (Cleap.Meta.generatedProofExt)
 -/
 #guard_msgs in
 #registration_check command Cleap.Bridge.NegTableGen.elabLogicNegTable in
 #logic_neg_table regB rules [letFree]
 
-/-- info: client view of `Cleap.Bridge.M1Client.bounded`: exactly the 32 expected lines -/
+/-- info: client view of `Cleap.Bridge.M1Client.bounded`: exactly the 34 expected lines -/
 #guard_msgs in
 #client_expect Cleap.Bridge.M1Client.bounded [
   "decl Cleap.Bridge.M1Client.bounded.body by `#logic_graph`",
@@ -389,7 +394,9 @@ info: registration: command `Cleap.Bridge.NegTableGen.elabLogicNegTable`: record
   "decl Cleap.Bridge.M1Client.bounded.snd by `#logic_graph_sound`",
   "decl Cleap.Bridge.M1Client.bounded.sndAt by `#logic_graph_sound`",
   "decl Cleap.Bridge.M1Client.bounded.soundAt by `#logic_graph_sound`",
-  "decl Cleap.Bridge.M1Client.bounded.soundAtRead by `#logic_graph_sound`"]
+  "decl Cleap.Bridge.M1Client.bounded.soundAtRead by `#logic_graph_sound`",
+  "decl Cleap.Bridge.M1Client.bounded.witness? by `#logic_neg_table`",
+  "decl Cleap.Bridge.M1Client.bounded.witness?_complete by `#logic_neg_table`"]
 
 /-! ## Axioms -/
 

@@ -221,6 +221,7 @@ def exampleModules : List Entry := [
     (`Cleap.Bridge.V7Tests, ""),
     (`Cleap.Bridge.V8Tests, ""),
     (`Cleap.Bridge.ValRule, "value exclusion by inversion and the library of `#logic_neg_table` (step R3.3); imports the example `Cleap.Bridge.NegTable` (H3)"),
+    (`Cleap.Bridge.WitnessLaw, "a witness generated from a selection law (step R4.4); imports the example `Cleap.Bridge.NegTable` (H3)"),
     (`Cleap.Source.Axioms, "axiom pins of the source semantics' tests"),
     (`Cleap.Source.Controls, "tests of the source semantics"),
     (`Cleap.Source.Examples, "step S1's distinguishing examples; what the library uses moved to `Cleap.Source.Witnesses` (step E5.3, J8)"),

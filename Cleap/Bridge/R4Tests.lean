@@ -1,4 +1,5 @@
 import Cleap.Bridge.M1Client
+import Cleap.Bridge.M2Client
 import Cleap.Bridge.E9Tests
 
 /-!
@@ -19,6 +20,10 @@ doc/TASK-R4.md; Fable's ruling 1 on R4 (`/mnt/project-files/r4/fable-ruling.md`)
 * **T3 (R4.3, S5-S7).** The mutant returning `lo`: at `(1, 3)` the value 2 is outside the image
   (`outsideImage`); at `(3, 1)` the value 3 is excluded by absence (`letFree(guardJoint)`).
 * **T4.** R3's `let y := free; guard (y = 0); 1`: 1 is excluded by neither value rule.
+* **T5 (R4.4, S8, S9).** `between` with no witness supplied: `any (1, 3)` answers with the
+  generated witness 1, labelled generated; `any (3, 1)` certifies absence; a wrong witness (4 at
+  `(1, 3)`) cannot be supplied: no such `Witness` exists. A3 is the generated
+  `between.witness?_complete`.
 * **The successor** (S7): `let y := free; guard (y ≤ 2); succ y` at 0 (outside), 4 (preimage 3, the
   guard fails), 2 (a result). Value rules where the reader reads nothing are refused by name.
 -/
@@ -121,9 +126,9 @@ theorem a1_status (req : Request bounded.negQuery.body) (areq : AnyRequest bound
     (bounded.reply req full).outcome.status =
       (reply bounded.negChecker oldBounded bounded.negTable req full).outcome.status ∧
     (bounded.replyAny areq full).outcome.status =
-      (replyAny bounded.negChecker oldBounded bounded.negTable areq full).outcome.status :=
+      (replyAny bounded.negChecker oldBounded bounded.negTable areq full bounded.witness?).outcome.status :=
   ⟨reply_status_eq _ _ bounded.negQuery oldBounded rfl rfl req full full,
-   replyAny_status_eq _ _ bounded.negQuery oldBounded rfl rfl areq full full⟩
+   replyAny_status_eq _ _ bounded.negQuery oldBounded rfl rfl areq full full bounded.witness?⟩
 
 /-! ## T2: a malformed root, outside the domain -/
 
@@ -249,5 +254,28 @@ error: #logic_neg_table: the value rules [outsideImage] read the result through 
 -/
 #guard_msgs in
 #logic_neg_table twoPubV rules [letFree, outsideImage]
+
+/-! ## T5 (R4.4): a generated witness, labelled -/
+
+open Cleap.Bridge.M2Client in
+/-- **T5**: no witness supplied; at `(1, 3)` the generated one, 1, labelled generated; at `(3, 1)`
+absence. -/
+theorem t5 : (between.replyAny (Request.any (between.input 1 3)) M2Client.full).outcome.status =
+      .hasResult (.ofNat 1) .generated ∧
+    (between.replyAny (Request.any (between.input 3 1)) M2Client.full).outcome.status =
+      .absent (.inl (.letFree .guardJoint)) :=
+  ⟨by decide +kernel, by decide +kernel⟩
+
+open Cleap.Bridge.M2Client in
+/-- **T5**: a supplied witness is checked by its type: 4 at `(1, 3)` cannot be supplied. -/
+theorem t5_wrong : ¬ ∃ w : Witness between.negQuery.body (between.input 1 3), w.v = .ofNat 4 := by
+  rintro ⟨w, hw⟩
+  have hm := w.mem
+  rw [hw] at hm
+  exact Cleap.Bridge.ValRule.valGuard_excl (by decide +kernel) (Total.ofNat 4) hm
+
+open Cleap.Bridge.M2Client in
+/-- A3, generated: at a total input the source returns nothing exactly when there is no result. -/
+example := @between.witness?_complete
 
 end Cleap.Bridge.R4Tests

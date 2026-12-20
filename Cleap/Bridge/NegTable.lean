@@ -866,11 +866,22 @@ structure Witness {Γ : Ctx} {a : Ty} (body : Tm Γ a) (input : Inp Γ) where
   total : Total v
   mem : Derives (Inp.env input) body v
 
-/-- Where a positive reply's witness came from (Q5): supplied with the request. A witness found by a
-round would carry its representation in that round; no round finds one yet. -/
+/-- Where a positive reply's witness came from (Q5; step R4, S9): supplied with the request, or
+generated from a source-level selection law (`Cleap.Bridge.WitnessLaw`). A witness found by a round
+would carry its representation in that round; no round finds one yet, and eventual coverage is
+never a provenance. -/
 inductive Provenance where
   | supplied
+  | generated
   deriving DecidableEq, Repr
+
+/-- **A source of generated witnesses** for a body (step R4, S8): at each input, a checked witness
+or nothing. -/
+abbrev WitnessSource {Γ : Ctx} {a : Ty} (body : Tm Γ a) : Type :=
+  (input : Inp Γ) → Option (Witness body input)
+
+/-- The source that generates nothing (the default: only supplied witnesses). -/
+def WitnessSource.none {Γ : Ctx} {a : Ty} {body : Tm Γ a} : WitnessSource body := fun _ => Option.none
 
 /-- **The absence request** (step R3, Q1): is there any total output at `input`? It has no output
 field; it may carry a witness (Q5), checked by its type. -/
@@ -1341,13 +1352,16 @@ inductive AnyExplained (ρ : Valuation) : Type where
   | noCertificate (hx : ck.absentExact tbl (Inp.env req.input) q.body = false)
       (h : ck.absent tbl (Inp.env req.input) q.body = none)
 
-/-- **The absence reply at a valuation**: the supplied witness first; else the absence search (only
-roots of scope *no result*: Q3); else "no rule applies" where that search is exact, or "no
-certificate found". -/
-def replyAnyAt (ρ : Valuation) : AnyExplained ck q tbl req ρ :=
+/-- **The absence reply at a valuation**: the supplied witness first; else a generated one (step
+R4, S9: the order is supplied, generated, absence); else the absence search (only roots of scope
+*no result*: Q3); else "no rule applies" where that search is exact, or "no certificate found". -/
+def replyAnyAt (ρ : Valuation) (gen : WitnessSource q.body := .none) : AnyExplained ck q tbl req ρ :=
   match req.witness with
   | some w => .hasResult w .supplied
   | none =>
+    match gen req.input with
+    | some w => .hasResult w .generated
+    | none =>
     match h : ck.absent tbl (Inp.env req.input) q.body with
     | some c => .absent ⟨c, (ck.absent_sound h).1, (ck.absent_sound h).2.1, (ck.absent_sound h).2.2⟩
     | none =>
@@ -1364,31 +1378,36 @@ abbrev AnyAnswer {α : Type} (β : Type) [KicsLean.NonDet α] [KicsLean.Normaliz
     [KicsLean.BranchTerm α β] {P : Program α} (rep : RunReport q.S P) : Type :=
   AnswerG q req.input (AnyExplained ck q tbl req) β rep
 
-/-- **The reply** to an absence request from one run: the shell (`replyG`) at `replyAnyAt`. -/
+/-- **The reply** to an absence request from one run: the shell (`replyG`) at `replyAnyAt`, with an
+explicit source of generated witnesses (none by default). -/
 def replyAny {α β : Type} [KicsLean.NonDet α] [KicsLean.Normalize α] [KicsLean.Semantics α β]
     [KicsLean.Simulates α β] [KicsLean.TermTyping α β] [KicsLean.BranchTerm α β]
-    {P : Program α} (rep : RunReport q.S P) : AnyAnswer ck q tbl req β rep :=
-  replyG q req.input (AnyExplained ck q tbl req) (fun ρ _ => replyAnyAt ck q tbl req ρ) rep
+    {P : Program α} (rep : RunReport q.S P) (gen : WitnessSource q.body := .none) :
+    AnyAnswer ck q tbl req β rep :=
+  replyG q req.input (AnyExplained ck q tbl req) (fun ρ _ => replyAnyAt ck q tbl req ρ gen) rep
 
 variable {ck q tbl req}
 
 /-- **Q3**: a certified absence comes from the absence search, never from a value search. -/
-theorem replyAnyAt_absent {ρ : Valuation} {A : Absent L tbl (Inp.env req.input) q.body}
-    (h : replyAnyAt ck q tbl req ρ = .absent A) :
+theorem replyAnyAt_absent {ρ : Valuation} {gen : WitnessSource q.body}
+    {A : Absent L tbl (Inp.env req.input) q.body}
+    (h : replyAnyAt ck q tbl req ρ gen = .absent A) :
     req.witness = none ∧ ck.absent tbl (Inp.env req.input) q.body = some A.c := by
   unfold replyAnyAt at h
   split at h
   · cases h
   · rename_i hw
     split at h
-    · rename_i c hc
-      cases h
-      exact ⟨hw, hc⟩
-    · split at h <;> cases h
+    · cases h
+    · split at h
+      · rename_i c hc
+        cases h
+        exact ⟨hw, hc⟩
+      · split at h <;> cases h
 
 /-- **A supplied witness is the reply** (Q5). -/
-theorem replyAnyAt_witness {ρ : Valuation} {w : Witness q.body req.input}
-    (h : req.witness = some w) : replyAnyAt ck q tbl req ρ = .hasResult w .supplied := by
+theorem replyAnyAt_witness {ρ : Valuation} {gen : WitnessSource q.body} {w : Witness q.body req.input}
+    (h : req.witness = some w) : replyAnyAt ck q tbl req ρ gen = .hasResult w .supplied := by
   unfold replyAnyAt
   split
   · rename_i w' hw'
@@ -1447,7 +1466,7 @@ end Conversion
 /-- What a user reads of an absence reply, without its proofs. -/
 inductive AnyStatus (C V : Type) where
   | absent (tree : C)
-  | hasResult (v : V)
+  | hasResult (v : V) (prov : Provenance)
   | noRule
   | noCertificate
   | unattainable
@@ -1462,7 +1481,7 @@ variable {Γ : Ctx} {a : Ty} {L : RuleLib} {ck : TableChecker L} {q : NegQuery �
 /-- The status of an absence reply. -/
 def AnyExplained.status {ρ : Valuation} : AnyExplained ck q tbl req ρ → AnyStatus L.Cert (Val a)
   | .absent A => .absent A.c
-  | .hasResult w _ => .hasResult w.v
+  | .hasResult w p => .hasResult w.v p
   | .noRule _ _ => .noRule
   | .noCertificate _ _ => .noCertificate
 
@@ -1497,7 +1516,8 @@ def AnyStatus.render {V : Type} (L : RuleLib) (names : List L.Root) (text : V �
     let usesTxt := if uses.isEmpty then "" else
       s!"; uses library rules not enabled at the root: {", ".intercalate (uses.map L.label)} (a table selects roots; subproofs come from the library)"
     s!"certified: no result at this input, by the rule {L.label (L.root c)} (tree {L.text c}; every total output excluded){usesTxt}"
-  | .hasResult v => s!"has a result: {text v} (a supplied witness, checked: a total value derived at the input)"
+  | .hasResult v .supplied => s!"has a result: {text v} (a supplied witness, checked: a total value derived at the input)"
+  | .hasResult v .generated => s!"has a result: {text v} (a witness generated from the source's selection law: the lower endpoint of the private unknown's interval; checked: a total value derived at the input)"
   | .noRule => "unanswered: no rule of scope \"no result\" in the table applies (the absence search is exact for the table at this input)"
   | .noCertificate => "unanswered: no certificate of absence found (the absence search returned nothing; its knowledge of the table is not supplied)"
   | .unattainable => "unattainable: no valuation of the domain has this input"
@@ -1584,28 +1604,36 @@ theorem replyAt_status {Γ : Ctx} {a : Ty} {L : RuleLib} (ck : TableChecker L) (
 /-- The status of an absence reply, as a function of the checker, the table, the input's
 environment, the body and the supplied witness's value. -/
 def anyStatusAt {Γ : Ctx} {a : Ty} {L : RuleLib} (ck : TableChecker L) (tbl : Table L.Root)
-    (e : Env Γ) (body : Tm Γ a) (w : Option (Val a)) : AnyStatus L.Cert (Val a) :=
+    (e : Env Γ) (body : Tm Γ a) (w g : Option (Val a)) : AnyStatus L.Cert (Val a) :=
   match w with
-  | some v => .hasResult v
+  | some v => .hasResult v .supplied
   | none =>
+    match g with
+    | some v => .hasResult v .generated
+    | none =>
     match ck.absent tbl e body with
     | some c => .absent c
     | none => if ck.absentExact tbl e body then .noRule else .noCertificate
 
 theorem replyAnyAt_status {Γ : Ctx} {a : Ty} {L : RuleLib} (ck : TableChecker L) (q : NegQuery Γ a)
-    (tbl : Table L.Root) (req : AnyRequest q.body) (ρ : Valuation) :
-    (replyAnyAt ck q tbl req ρ).status =
-      anyStatusAt ck tbl (Inp.env req.input) q.body (req.witness.map (·.v)) := by
+    (tbl : Table L.Root) (req : AnyRequest q.body) (ρ : Valuation) (gen : WitnessSource q.body) :
+    (replyAnyAt ck q tbl req ρ gen).status =
+      anyStatusAt ck tbl (Inp.env req.input) q.body (req.witness.map (·.v))
+        ((gen req.input).map (·.v)) := by
   unfold replyAnyAt anyStatusAt
   split
   · rename_i w hw; simp only [hw, Option.map_some, AnyExplained.status]
   · rename_i hw
     simp only [hw, Option.map_none]
     split
-    · rename_i c hc; simp only [hc, AnyExplained.status]
-    · rename_i hc
-      simp only [hc]
-      split <;> rename_i hx <;> simp only [AnyExplained.status] <;> rfl
+    · rename_i w hg; simp only [hg, Option.map_some, AnyExplained.status]
+    · rename_i hg
+      simp only [hg, Option.map_none]
+      split
+      · rename_i c hc; simp only [hc, AnyExplained.status]
+      · rename_i hc
+        simp only [hc]
+        split <;> rename_i hx <;> simp only [AnyExplained.status] <;> rfl
 
 section StatusEq
 
@@ -1632,9 +1660,9 @@ theorem reply_status_eq (hx : q.exhaustive.isSome = q'.exhaustive.isSome) (req :
 /-- **A1 (iv), absence requests**: the same for `replyAny`. -/
 theorem replyAny_status_eq (hx : q.exhaustive.isSome = q'.exhaustive.isSome)
     (req : AnyRequest q.body) (rep : RunReport q.S P)
-    (rep' : RunReport q'.S P') :
-    (replyAny ck q tbl req (β := β) rep).outcome.status =
-      (replyAny ck q' tbl (h ▸ req) (β := β) rep').outcome.status := by
+    (rep' : RunReport q'.S P') (gen : WitnessSource q.body := .none) :
+    (replyAny ck q tbl req (β := β) rep gen).outcome.status =
+      (replyAny ck q' tbl (h ▸ req) (β := β) rep' (h ▸ gen)).outcome.status := by
   obtain ⟨S', X', env', er', body', canon', cd', ce', ex'⟩ := q'
   dsimp only at h hx rep' ⊢
   subst h
