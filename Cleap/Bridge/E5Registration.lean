@@ -1262,6 +1262,71 @@ info: registration: command `Cleap.Bridge.GraphGen.elabLogicGraphCovers`: record
 #registration_check command Cleap.Bridge.GraphGen.elabLogicGraphCovers in
 #logic_graph_covers e5g2 at e5NoLeaf
 
+/-- The query of the pair route's fixtures (step G4): one public pair, read by the joint readers. -/
+@[logic] def e5gp : N × N := let p : N × N := free; atom!(2 ≤ p.1) &> p
+
+#logic_pair_source e5gp
+
+/--
+info: #logic_graph Cleap.Bridge.E5Registration.e5gp: 1 public binder, a pair (step G4; the joint route):
+  p: leading unknown 0, root [0], read by the pair hole (`Cleap.Bridge.Graph.pairAt`)
+private leading unknowns: []
+readers: the joint readers of `#logic_pair_source`, keyed by `Cleap.Bridge.E5Registration.e5gp.guard_shape`; the environment reads only the public root (`Cleap.Bridge.E5Registration.e5gp.envReads`)
+added: [Cleap.Bridge.E5Registration.e5gp.sel,
+ Cleap.Bridge.E5Registration.e5gp.body,
+ Cleap.Bridge.E5Registration.e5gp.opened,
+ Cleap.Bridge.E5Registration.e5gp.pub,
+ Cleap.Bridge.E5Registration.e5gp.env,
+ Cleap.Bridge.E5Registration.e5gp.envReads,
+ Cleap.Bridge.E5Registration.e5gp.graph,
+ Cleap.Bridge.E5Registration.e5gp.pubTyped]
+---
+info: registration: command `Cleap.Bridge.GraphGen.elabLogicGraph`: recorded 8, types 0, source 0, auxiliaries 0, known 0, remainder 0
+  recorded Cleap.Bridge.E5Registration.e5gp.body (Cleap.Meta.generatedExt)
+  recorded Cleap.Bridge.E5Registration.e5gp.env (Cleap.Meta.generatedExt)
+  recorded Cleap.Bridge.E5Registration.e5gp.envReads (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.E5Registration.e5gp.graph (Cleap.Meta.generatedExt)
+  recorded Cleap.Bridge.E5Registration.e5gp.opened (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.E5Registration.e5gp.pub (Cleap.Meta.generatedExt)
+  recorded Cleap.Bridge.E5Registration.e5gp.pubTyped (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.E5Registration.e5gp.sel (Cleap.Meta.generatedExt)
+-/
+#guard_msgs in
+#registration_check command Cleap.Bridge.GraphGen.elabLogicGraph in
+#logic_graph e5gp public p
+
+/--
+info: #logic_graph_sound Cleap.Bridge.E5Registration.e5gp: a public pair at [0]; one application of `Cleap.Bridge.Graph.graphSound_of_readers` to the joint readers
+Cleap.Bridge.E5Registration.e5gp.soundOfGraph: the closed source soundness, by hiding the input (`sourceSound_of_graphSound_real`)
+added: [Cleap.Bridge.E5Registration.e5gp.graphSound,
+ Cleap.Bridge.E5Registration.e5gp.soundAt,
+ Cleap.Bridge.E5Registration.e5gp.soundOfGraph]
+---
+info: registration: command `Cleap.Bridge.GraphGen.elabLogicGraphSound`: recorded 3, types 0, source 0, auxiliaries 0, known 0, remainder 0
+  recorded Cleap.Bridge.E5Registration.e5gp.graphSound (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.E5Registration.e5gp.soundAt (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.E5Registration.e5gp.soundOfGraph (Cleap.Meta.generatedProofExt)
+-/
+#guard_msgs in
+#registration_check command Cleap.Bridge.GraphGen.elabLogicGraphSound in
+#logic_graph_sound e5gp
+
+/--
+info: #logic_graph_covers Cleap.Bridge.E5Registration.e5gp at Cleap.Bridge.defaultSchedule: a public pair at [0]; one application of `Cleap.Bridge.Graph.graphCovers_of_readers` to the joint readers, which keep the valuation (`Keeps`, M1), from the schedule facts `Cleap.Bridge.defaultSchedule_resource` and `Cleap.Bridge.defaultSchedule_leaf`
+Cleap.Bridge.E5Registration.e5gp.coveredOfGraph: the closed coverage, by hiding the input (`covered_of_graphCovers_real`)
+added: [Cleap.Bridge.E5Registration.e5gp.graphCovers,
+ Cleap.Bridge.E5Registration.e5gp.coversAt,
+ Cleap.Bridge.E5Registration.e5gp.coveredOfGraph]
+---
+info: registration: command `Cleap.Bridge.GraphGen.elabLogicGraphCovers`: recorded 3, types 0, source 0, auxiliaries 0, known 0, remainder 0
+  recorded Cleap.Bridge.E5Registration.e5gp.coveredOfGraph (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.E5Registration.e5gp.coversAt (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.E5Registration.e5gp.graphCovers (Cleap.Meta.generatedProofExt)
+-/
+#guard_msgs in
+#registration_check command Cleap.Bridge.GraphGen.elabLogicGraphCovers in
+#logic_graph_covers e5gp
+
 /-! ## Registration of hand theorems: the attributes -/
 
 @[logic] def e5c : N := let x : N := free; N.succ (N.succ (N.succ x))

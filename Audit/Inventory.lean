@@ -103,6 +103,8 @@ def exampleModules : List Entry := [
     (`Cleap.Bridge.G1Scratch, "the scratch test of step G1 (T3)"),
     (`Cleap.Bridge.G2Query, "the query tests of step G2 (T1-T7, B1-B4)"),
     (`Cleap.Bridge.G3Query, "the query tests of step G3 (T1-T6)"),
+    (`Cleap.Bridge.G4Query, "the query tests of step G4 (T1-T4, C4-C7)"),
+    (`Cleap.Bridge.G4Tutorial, "the tutorial of step G4: a query with a public pair, importing only the library (T2)"),
     (`Cleap.Bridge.GeneratedEvidenceTests, ""),
     (`Cleap.Bridge.GuardSupp, ""),
     (`Cleap.Bridge.KxChoice, ""),

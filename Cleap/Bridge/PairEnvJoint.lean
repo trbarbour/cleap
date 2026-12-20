@@ -99,6 +99,82 @@ theorem Completes.and {S : TypingCtx} {Γ : Ctx} {env : Nat → Valuation → En
   obtain ⟨n, σ, hσ, hg, hr⟩ := h n₀ σ₀ w h₀ dc de
   exact ⟨n, σ, hσ, hg, hr, keep n σ w hσ hg hr⟩
 
+/-! ### Step G4: readers that keep the valuation, pointwise (C1, M1)
+
+doc/TASK-G4.md M1; Fable's ruling on G4 (1a). The graph of a public query fixes the valuation's
+public part, so its claims need the readers' completeness **at the realisation itself**, not at
+some other fuel and valuation. Every reader of V11's fragment has it (`Completes.of_keep`'s two
+premises); `Keeps` names it, it is closed under conjunction (the fold), and it gives `Completes`.
+The rule at one valuation (`env_at`) then needs no realisation premise at all; the realisation
+premise `hbc` enters only when the input is hidden (`env_core_keep`, today's statement). The
+general `env_core` (any `Completes`) is unchanged: it does not follow from the pointwise rule. -/
+
+/-- **The readers keep the valuation**: where the guard and the result derive in a realisation,
+both readers hold at that same fuel and valuation. -/
+def Keeps {Γ : Ctx} (S : TypingCtx) (env : Nat → Valuation → Env Γ) (ec : Tm Γ .bit)
+    (e : Tm Γ c) (G : Nat → Valuation → Prop) (R : Nat → Valuation → β → Prop) : Prop :=
+  ∀ n σ w, OK S σ → Derives (env n σ) ec .one → Derives (env n σ) e (Faithful.enc w) →
+    G n σ ∧ R n σ w
+
+theorem Keeps.of {S : TypingCtx} {Γ : Ctx} {env : Nat → Valuation → Env Γ}
+    {ec : Tm Γ .bit} {e : Tm Γ c} {G : Nat → Valuation → Prop} {R : Nat → Valuation → β → Prop}
+    (cG : ∀ n σ, OK S σ → Derives (env n σ) ec .one → G n σ)
+    (cR : ∀ n σ (w : β), OK S σ → Derives (env n σ) e (Faithful.enc w) → R n σ w) :
+    Keeps S env ec e G R :=
+  fun n σ w h dc de => ⟨cG n σ h dc, cR n σ w h de⟩
+
+/-- **The fold, pointwise**: a second result reader that keeps the valuation conjoins. -/
+theorem Keeps.and {S : TypingCtx} {Γ : Ctx} {env : Nat → Valuation → Env Γ}
+    {ec : Tm Γ .bit} {e : Tm Γ c} {G : Nat → Valuation → Prop} {R R' : Nat → Valuation → β → Prop}
+    (h : Keeps S env ec e G R)
+    (cR' : ∀ n σ (w : β), OK S σ → Derives (env n σ) e (Faithful.enc w) → R' n σ w) :
+    Keeps S env ec e G (fun n σ w => R n σ w ∧ R' n σ w) := by
+  intro n σ w hσ dc de
+  obtain ⟨hg, hr⟩ := h n σ w hσ dc de
+  exact ⟨hg, hr, cR' n σ w hσ de⟩
+
+theorem Keeps.completes {S : TypingCtx} {Γ : Ctx} {env : Nat → Valuation → Env Γ}
+    {ec : Tm Γ .bit} {e : Tm Γ c} {G : Nat → Valuation → Prop} {R : Nat → Valuation → β → Prop}
+    (h : Keeps S env ec e G R) : Completes S env ec e G R :=
+  fun n₀ σ₀ w h₀ dc de => ⟨n₀, σ₀, h₀, h n₀ σ₀ w h₀ dc de⟩
+
+/-- **C1, the rule at one valuation.** At a realisation `(n, σ)`, the guarded result derives `enc w`
+exactly when both readers hold there: the final valuation is the initial one, so it agrees with it
+on every public root. -/
+theorem env_at {S : TypingCtx} {Γ : Ctx} {env : Nat → Valuation → Env Γ}
+    {ec : Tm Γ .bit} {e : Tm Γ c} {G : Nat → Valuation → Prop} {R : Nat → Valuation → β → Prop}
+    (sG : ∀ n σ, OK S σ → G n σ → Derives (env n σ) ec .one)
+    (sR : ∀ n σ (w : β), OK S σ → R n σ w → Derives (env n σ) e (Faithful.enc w))
+    (hk : Keeps S env ec e G R) {n : Nat} {σ : Valuation} (hσ : OK S σ) (w : β) :
+    Derives (env n σ) (.guard ec e) (Faithful.enc w) ↔ G n σ ∧ R n σ w := by
+  constructor
+  · intro h
+    rcases Derives.guard_iff.mp h with hb | ⟨dc, de⟩
+    · exact absurd (hb ▸ Faithful.total w) (by intro t; cases t)
+    · exact hk n σ w hσ dc de
+  · rintro ⟨hg, hr⟩
+    exact Derives.guard_iff.mpr (.inr ⟨sG n σ hσ hg, sR n σ w hσ hr⟩)
+
+/-- **Today's rule, from the pointwise one** (M1: the present theorem derived): with the
+realisation premise, the observations of the guarded term are the readers' joint holdings. -/
+theorem env_core_keep {S : TypingCtx} {Γ : Ctx} (bs : Binds Γ) (ec : Tm Γ .bit) (e : Tm Γ c)
+    (env : Nat → Valuation → Env Γ) (G : Nat → Valuation → Prop) (R : Nat → Valuation → β → Prop)
+    (hbs : ∀ n σ, OK S σ → DerivesB bs (env n σ))
+    (hbc : ∀ ρ (w : β), DerivesB bs ρ → Derives ρ ec .one → Derives ρ e (Faithful.enc w) →
+      ∃ n σ, OK S σ ∧ Env.Le ρ (env n σ))
+    (sG : ∀ n σ, OK S σ → G n σ → Derives (env n σ) ec .one)
+    (sR : ∀ n σ (w : β), OK S σ → R n σ w → Derives (env n σ) e (Faithful.enc w))
+    (hk : Keeps S env ec e G R) (w : β) :
+    Obs (lets bs (.guard ec e)) (Faithful.enc w) ↔ ∃ n σ, OK S σ ∧ G n σ ∧ R n σ w := by
+  rw [obs_lets_guard_iff]
+  constructor
+  · rintro ⟨-, ρ, hb, dc, de⟩
+    obtain ⟨n₀, σ₀, h₀, hle⟩ := hbc ρ w hb dc de
+    exact ⟨n₀, σ₀, h₀, (env_at sG sR hk h₀ w).mp
+      (Derives.guard_iff.mpr (.inr ⟨dc.env_mono hle, de.env_mono hle⟩))⟩
+  · rintro ⟨n, σ, hσ, hg, hr⟩
+    exact ⟨Faithful.total w, env n σ, hbs n σ hσ, sG n σ hσ hg, sR n σ w hσ hr⟩
+
 end Core
 
 /-! ## The joint corollary -/
@@ -142,3 +218,11 @@ info: 'Cleap.Bridge.PairEnvJoint.env_core' depends on axioms: [propext]
 info: 'Cleap.Bridge.PairEnvJoint.SourceLevelA.env_rule2' depends on axioms: [propext]
 -/
 #guard_msgs in #print axioms Cleap.Bridge.PairEnvJoint.SourceLevelA.env_rule2
+/--
+info: 'Cleap.Bridge.PairEnvJoint.env_at' does not depend on any axioms
+-/
+#guard_msgs in #print axioms Cleap.Bridge.PairEnvJoint.env_at
+/--
+info: 'Cleap.Bridge.PairEnvJoint.env_core_keep' depends on axioms: [propext]
+-/
+#guard_msgs in #print axioms Cleap.Bridge.PairEnvJoint.env_core_keep

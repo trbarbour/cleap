@@ -460,8 +460,32 @@ def dropCancelled (posted : Array Expr) : MetaM Expr := do
   let ty ← mkAppM ``Prod #[mkConst ``KicsLean.ID, mkConst ``Int]
   return keep.foldr (fun t acc => mkApp3 (mkConst ``List.cons [0]) ty t acc) (mkApp (mkConst ``List.nil [0]) ty)
 
-/-- **The joint route.** -/
-def emitJoint (q : Name) (P gE CE T : Expr) : TermElabM MessageData := do
+/-- **The joint route's parts** (step G4; Fable's ruling 1f: share the builder, not declarations):
+everything `env_rule2` takes, as syntax, with the fixed `source` statement and the lines of the
+report. `#logic_pair_source` assembles them into `q.sourceA`; the graph requests of a public pair
+(`Cleap.Bridge.GraphGen`) instantiate the reader theorems of `Cleap.Bridge.GraphPair` with the same
+parts. With `shape := true` the key equation `q.guard_shape` is emitted; otherwise it must exist. -/
+structure JointParts where
+  stmt : Expr
+  bs : Term
+  ec : Term
+  res : Term
+  real : Term
+  env : Term
+  guardR : Term
+  resultR : Term
+  hP : Term
+  hbs : Term
+  hbc : Term
+  sG : Term
+  sR : Term
+  cG : Term
+  cR : Term
+  root : List Nat
+  nb : Nat
+  report : MessageData
+
+def jointParts (q : Name) (P gE CE T : Expr) (shape : Bool) : TermElabM JointParts := do
   let src ← Cleap.Bridge.Extract.ofDecl q
   let (stmt, _) ← Cleap.Meta.statementOf .source q P
   unless stmt.isAppOf ``Cleap.Bridge.SourceLevelA do
@@ -600,8 +624,14 @@ def emitJoint (q : Name) (P gE CE T : Expr) : TermElabM MessageData := do
         instantiateMVars e
     catch ex => refuseP m!"the program is not the same guard at every fuel: {ex.toMessageData}"
   let shapeName := q ++ `guard_shape
-  addGenTheorem shapeName shapeTy shapePf
-  Cleap.Meta.recordDeclOrigin shapeName cmdName
+  if shape then
+    addGenTheorem shapeName shapeTy shapePf
+    Cleap.Meta.recordDeclOrigin shapeName cmdName
+  else
+    let some ci := (← getEnv).find? shapeName
+      | refuseP m!"`{shapeName}` is missing: run `#logic_pair_source {q}` first"
+    unless ← isDefEq ci.type shapeTy do
+      refuseP m!"`{shapeName}` does not state the program's guard at every fuel"
   let pjS ← projS pc
   let ecS ← exprToSyntax ec
   let resS ← exprToSyntax res
@@ -631,32 +661,11 @@ def emitJoint (q : Name) (P gE CE T : Expr) : TermElabM MessageData := do
     else
       `(fun _ σ hσ d => Cleap.Bridge.PairEnvAtom.GCAs (α₁ := Cleap.Tests.N.L) (α₂ := Cleap.Tests.N.L)
         (x := $xS) hσ $hqS rfl $ksS $opsS rfl $relS $constS d)
-  let val ← `(Cleap.Bridge.PairEnvJoint.SourceLevelA.env_rule2 $bsS $ecS $resS
-      (fun _ => Cleap.Bridge.PairEnvKit.Real.env $R)
-      $guardMeaning
-      (fun _ σ w => KicsLean.Instance σ $TS w)
-      (fun n σ w _ => by
+  let _ := CS
+  let hPS ← `(fun n σ w _ => by
+        show KicsLean.JointSem.semA σ ($(mkCIdent (q ++ `L)) n KicsLean.Supply.root) = _ ↔ _
         rw [$shapeId:ident n]
         exact Cleap.Bridge.PairEnvAtom.guard_atom_value σ $gS _ $naR w)
-      (Cleap.Bridge.PairEnvKit.hbs_of $R) (fun ρ _ hb _ _ => $hbc ρ hb)
-      $gsa
-      (fun _ σ w hσ i => $fsR σ w hσ i)
-      (Cleap.Bridge.PairEnvJoint.Completes.of_keep
-        $gca
-        (fun _ σ w hσ d => $fcR σ w hσ d)))
-  let _ := CS
-  let pf ← try
-      withoutErrToSorry do
-        let e ← elabTermEnsuringType val stmt
-        synthesizeSyntheticMVarsNoPostponing
-        instantiateMVars e
-    catch ex =>
-      refuseP m!"the joint obligations do not check: {ex.toMessageData}"
-  if pf.hasMVar || pf.hasSyntheticSorry then refuseP m!"internal: the proof is not determined"
-  let name := q ++ `sourceA
-  addGenTheorem name stmt pf
-  Cleap.Meta.recordDeclOrigin name cmdName
-  Cleap.Meta.registerCapability name q .source none (origin := some cmdName)
   let readText := String.intercalate ", " (← posted.toList.mapM fun t => do
     let (_, a) ← view t
     let (_, ia) ← view a[a.size - 2]!
@@ -669,10 +678,57 @@ def emitJoint (q : Name) (P gE CE T : Expr) : TermElabM MessageData := do
     match s[i]! with
     | some jr => s!"binding {i + 1}: free, the {if jr.isPair then "pair " else ""}hole on {jr.root}"
     | none => ""
+  return {
+    stmt, bs := bsS, ec := ecS, res := resS, real := R
+    env := ← `(fun _ => Cleap.Bridge.PairEnvKit.Real.env $R)
+    guardR := guardMeaning
+    resultR := ← `(fun _ σ w => KicsLean.Instance σ $TS w)
+    hP := hPS
+    hbs := ← `(Cleap.Bridge.PairEnvKit.hbs_of $R)
+    hbc := ← `(fun ρ _ hb _ _ => $hbc ρ hb)
+    sG := gsa
+    sR := ← `(fun _ σ w hσ i => $fsR σ w hσ i)
+    cG := gca
+    cR := ← `(fun _ σ w hσ d => $fcR σ w hσ d)
+    root := p
+    nb := nb
+    report := m!"key: {shapeName}; realisation: {realText}\n\
+      guard: {guardText}\n\
+      result: keeps the realisation" }
+
+/-- **`#logic_pair_source`, the joint route**: `q.sourceA` as one application of `env_rule2`. -/
+def emitJoint (q : Name) (P gE CE T : Expr) : TermElabM MessageData := do
+  let jp ← jointParts q P gE CE T true
+  let stmt := jp.stmt
+  let val ← `(Cleap.Bridge.PairEnvJoint.SourceLevelA.env_rule2 $(jp.bs) $(jp.ec) $(jp.res)
+      $(jp.env) $(jp.guardR) $(jp.resultR) $(jp.hP) $(jp.hbs) $(jp.hbc) $(jp.sG) $(jp.sR)
+      (Cleap.Bridge.PairEnvJoint.Completes.of_keep $(jp.cG) $(jp.cR)))
+  let pf ← try
+      withoutErrToSorry do
+        let e ← elabTermEnsuringType val stmt
+        synthesizeSyntheticMVarsNoPostponing
+        instantiateMVars e
+    catch ex =>
+      refuseP m!"the joint obligations do not check: {ex.toMessageData}"
+  if pf.hasMVar || pf.hasSyntheticSorry then refuseP m!"internal: the proof is not determined"
+  let name := q ++ `sourceA
+  addGenTheorem name stmt pf
+  Cleap.Meta.recordDeclOrigin name cmdName
+  Cleap.Meta.registerCapability name q .source none (origin := some cmdName)
   return m!"{name}: one application of `Cleap.Bridge.PairEnvJoint.SourceLevelA.env_rule2` (joint); \
-    key: {shapeName}; realisation: {realText}\n\
-    guard: {guardText}\n\
-    result: keeps the realisation\nregistered as `source`"
+    {jp.report}\nregistered as `source`"
+
+/-- The joint route's parts for `q`, for a request other than `#logic_pair_source` (which must have
+run: `q.guard_shape` is reused). Refuses a query the joint route doesn't read. -/
+def jointPartsOf (q : Name) : TermElabM JointParts := do
+  let some P ← Cleap.Meta.programOf q
+    | refuseP m!"`{q}` has parameters, so it has no program"
+  let (gC?, mkT) ← checkShape P
+  let some (g, C) := gC? | refuseP m!"`{q}`'s program is not a guard: the joint route reads an atom guard"
+  let C ← whnf C
+  unless C.isAppOf ``KicsLean.Constraint.atom do
+    refuseP m!"`{q}`'s guard is not an atom: the joint route reads an atom guard"
+  jointParts q P g C mkT false
 
 /-- The emitted proof and the lines of the report. -/
 def emit (q : Name) : TermElabM MessageData := do

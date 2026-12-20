@@ -105,6 +105,9 @@ migrated=(
   'Cleap/Bridge/G2Query.lean'
   # Step G3 (doc/TASK-G3.md): the selection as data, several named inputs.
   'Cleap/Bridge/G3Query.lean'
+  # Step G4 (doc/TASK-G4.md): a public pair, the mutant, the negative side, the tutorial.
+  'Cleap/Bridge/GraphPair.lean' 'Cleap/Bridge/NegReply.lean' 'Cleap/Bridge/G4Query.lean'
+  'Cleap/Bridge/G4Tutorial.lean'
   # Step NEG3 (doc/TASK-NEG3.md): what a complement is.
   'KicsLean/Complement.lean' 'Cleap/Meta/NegClaim.lean' 'Cleap/Bridge/NEG3Complement.lean'
   # Step NEG4 (doc/TASK-NEG4.md): certified negative answers, absence, the runtime atom.

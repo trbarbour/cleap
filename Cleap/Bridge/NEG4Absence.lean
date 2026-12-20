@@ -36,6 +36,17 @@ namespace Cleap.Bridge.NEG4Absence
 
 /-! ## The rule (N8) -/
 
+/-- The first field of a pair value; `⊥` for `⊥` (G4). -/
+def fstVal {b c : Ty} : Val (.pair b c) → Val b
+  | .pair u _ => u
+  | .bot => .bot
+
+/-- Every first field derived from a pair lies below the first field of its value (G4). -/
+theorem le_fstVal {b c : Ty} {u : Val b} {w : Val (.pair b c)} (h : Val.pair u .bot ⊑ w) :
+    u ⊑ fstVal w := by
+  cases h with
+  | pair h₁ _ => exact h₁
+
 /-- **The absence rule** (N8): in the environment `ρ`, a guard whose atom is false (its expression
 has no value satisfying the relation), in front of any body. -/
 inductive AbsRule : {Γ : Ctx} → {a : Ty} → Env Γ → Tm Γ a → Prop where
@@ -43,6 +54,34 @@ inductive AbsRule : {Γ : Ctx} → {a : Ty} → Env Γ → Tm Γ a → Prop wher
       {ts : List (Int × Cleap.Source.Var Γ .nat)} {k : Int} {e : Tm Γ a} :
       (∀ s, linVal ρ ts = some s → rel.test (s + k) = false) →
       AbsRule ρ (.guard (.atom rel ts k) e)
+  /-- **G4** (C6 of doc/TASK-G4.md): a guard whose atom reads the first field of a pair variable,
+  bound by a `let` (`atom!(… p.1 …) &> e`), false at the first field of the pair's value. -/
+  | guardProjAtom {Γ : Ctx} {a b c : Ty} {ρ : Env Γ} {rel : Cleap.Source.Rel}
+      {x : Cleap.Source.Var Γ (.pair b c)} {ts : List (Int × Cleap.Source.Var (b :: Γ) .nat)}
+      {k : Int} {e : Tm Γ a} :
+      (∀ s, linVal (.cons (fstVal (ρ.get x)) ρ) ts = some s → rel.test (s + k) = false) →
+      AbsRule ρ (.guard (.let_ (.fst (.var x)) (.atom rel ts k)) e)
+
+/-- The exclusion of `guardProjAtom`, by inversion: the let-bound value lies below the pair's first
+field, so the atom reads the same sum at the first field, where it is false. -/
+theorem guardProj_excl {Γ : Ctx} {a b c : Ty} {ρ : Env Γ} {rel : Cleap.Source.Rel}
+    {x : Cleap.Source.Var Γ (.pair b c)} {ts : List (Int × Cleap.Source.Var (b :: Γ) .nat)}
+    {k : Int} {e : Tm Γ a}
+    (hf : ∀ s, linVal (.cons (fstVal (ρ.get x)) ρ) ts = some s → rel.test (s + k) = false)
+    {v : Val a} (hv : Total v) : ¬ Derives ρ (.guard (.let_ (.fst (.var x)) (.atom rel ts k)) e) v := by
+  intro hd
+  rcases Derives.guard_iff.mp hd with rfl | ⟨hc, _⟩
+  · exact nomatch hv
+  · obtain ⟨u, hu, ha⟩ := Derives.let_iff.mp hc
+    rcases Derives.atom_iff.mp ha with h | ⟨_, s, hs, ht⟩
+    · cases h
+    have hle : u ⊑ fstVal (ρ.get x) := by
+      rcases Derives.fst_iff.mp hu with rfl | hp
+      · exact .bot
+      · exact le_fstVal (Derives.var_iff.mp hp)
+    have hs' := Cleap.Source.linVal_le (ρ := .cons u ρ) (ρ' := .cons (fstVal (ρ.get x)) ρ)
+      (fun _ y => by cases y with | here => exact hle | there y => exact Cleap.Source.Le.refl _) hs
+    rw [hf s hs'] at ht; cases ht
 
 /-- **The rule's exclusion**, by inversion: no total value is derived. Nothing is enumerated; the
 body `e` is never inspected. -/
@@ -56,6 +95,7 @@ theorem AbsRule.excl {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} (h : AbsRul
     · rcases Derives.atom_iff.mp hc with h | ⟨_, s, hs, ht⟩
       · cases h
       · rw [hf s hs] at ht; cases ht
+  | guardProjAtom hf => exact guardProj_excl hf hv
 
 /-- The test of an atom's falsity in an environment. -/
 def atomFalse {Γ : Ctx} (ρ : Env Γ) (rel : Cleap.Source.Rel)
@@ -99,6 +139,43 @@ theorem absCheck_sound {Γ : Ctx} {a : Ty} {ρ : Env Γ} :
   | .var _, h | .let_ _ _, h | .choice _ _, h | .failed, h | .zero, h | .one, h | .pair _ _, h
   | .fst _, h | .snd _, h | .caseBit _ _ _, h | .nzero, h | .succ _, h | .caseNat _ _ _, h
   | .free, h | .eq _ _, h | .atom _ _ _, h | .recNat _ _ _, h | .checked _ _ _, h => by cases h
+
+/-! ## The rules by name (G4, C6) -/
+
+/-- **The rules of absence, by name** (C6 of doc/TASK-G4.md): an absence is reported as strong
+negative evidence only together with the rule that licensed it. -/
+inductive AbsName where
+  /-- `AbsRule.guardAtom`: a false atom on number variables. -/
+  | guardAtom
+  /-- `AbsRule.guardProjAtom`: a false atom on the first field of a pair. -/
+  | guardProjAtom
+  deriving DecidableEq, Repr
+
+/-- **The checker of the rules** (G4): the name of the rule that applies to the term's head in `ρ`,
+if one does. -/
+def absRule? {Γ : Ctx} {a : Ty} (ρ : Env Γ) : Tm Γ a → Option AbsName
+  | .guard (.atom rel ts k) _ => if atomFalse ρ rel ts k then some .guardAtom else none
+  | .guard (.let_ (.fst (.var x)) (.atom rel ts k)) _ =>
+    if atomFalse (.cons (fstVal (ρ.get x)) ρ) rel ts k then some .guardProjAtom else none
+  | _ => none
+
+/-- **The checker is sound**: a named rule applies. -/
+theorem absRule?_sound {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {n : AbsName}
+    (h : absRule? ρ e = some n) : AbsRule ρ e := by
+  unfold absRule? at h
+  split at h
+  · split at h
+    · exact .guardAtom (atomFalse_spec (by assumption))
+    · cases h
+  · split at h
+    · exact .guardProjAtom (atomFalse_spec (by assumption))
+    · cases h
+  · cases h
+
+/-- A passing checker excludes every total value at `ρ`. -/
+theorem absRule?_excl {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {n : AbsName}
+    (h : absRule? ρ e = some n) {v : Val a} (hv : Total v) : ¬ Derives ρ e v :=
+  (absRule?_sound h).excl hv
 
 /-! ## The absence specification of a query (N7) -/
 
@@ -160,7 +237,7 @@ theorem absent_numGraph {body : Tm [.nat] .nat} {x : Nat}
     (h : absCheck (.cons (Val.ofNat x) .nil) body = true) (v : Val .nat) : ¬ numGraph body x v :=
   fun ⟨hv, hd⟩ => (absCheck_sound h).excl hv hd
 
-/-- info: 'Cleap.Bridge.NEG4Absence.absent_of_check' does not depend on any axioms -/
+/-- info: 'Cleap.Bridge.NEG4Absence.absent_of_check' depends on axioms: [propext] -/
 #guard_msgs in #print axioms absent_of_check
 
 end Cleap.Bridge.NEG4Absence
