@@ -594,6 +594,13 @@ theorem refl (K : ID → Option LinAtom) : FrameExt K K := ⟨fun _ _ h => h⟩
 theorem trans {K K' K'' : ID → Option LinAtom} (h : FrameExt K K') (h' : FrameExt K' K'') :
     FrameExt K K'' := ⟨fun g p hg => h'.run g p (h.run g p hg)⟩
 
+/-- `trans` with the later growth first (step P17.2): the walk keys a `FrameExt` goal by its
+second frame, so the first premise of `comp` is keyed by the goal's own and fixes the middle frame
+from a hypothesis before the second premise is tried (with `trans` the first premise's subject
+would be the open middle frame). -/
+theorem comp {K M K'' : ID → Option LinAtom} (h2 : FrameExt M K'') (h1 : FrameExt K M) :
+    FrameExt K K'' := h1.trans h2
+
 /-- Composed with the growth `KeyS.share` gives its consumer (the unfolded form). -/
 theorem of_ext {K K' K'' : ID → Option LinAtom} (h : FrameExt K K')
     (hext : ∀ g p, K' g = some p → K'' g = some p) : FrameExt K K'' :=
@@ -615,6 +622,14 @@ theorem KeyS.ext_mono {K K' : ID → Option LinAtom} (hext : FrameExt K K') {U :
     | some p => exact absurd ((hext.run g p hk).symm.trans (hK' g hu)) (fun h => nomatch h)
   obtain ⟨h1, h2⟩ := h.run hK
   exact ⟨fun e he => (h1 e he).imp (hext.run _ _) id, h2⟩
+
+/-- **Vacuous at an occupied region** (step P17.1, S1): a frame that already claims a key of the
+region `U` makes `KeyS σ K U t` hold for every term, so a future-frame obligation at such a frame
+asks nothing. The obligation is substantive only at frames that leave `U` free (the free-region
+fixture of `Cleap.Bridge.P17Tests`). -/
+theorem KeyS.of_occupied {K : ID → Option LinAtom} {U : Region} {g : ID} (hu : U g)
+    (hk : K g ≠ none) (t : L) : KeyS σ K U t :=
+  ⟨fun hfree => absurd (hfree g hu) hk⟩
 
 end Frames
 

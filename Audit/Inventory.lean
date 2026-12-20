@@ -44,7 +44,8 @@ def fixtureModules : List Entry := [
     (`Cleap.Tests.E6GateJob, "a job that imports a gate and doesn't audit it (step E6.1, T2)"),
     (`Cleap.Tests.E6GateJobGated, "T2's control: the same job with the gate audit (step E6.1)"),
     (`Cleap.Tests.E6GateJobLate, "a bypass declared after the gate audit, which must not count as audited (step E6.1)"),
-    (`Cleap.Tests.E7GateBypass, "the count gate's three deliberate bypasses, out of every production module (step E7.2)")
+    (`Cleap.Tests.E7GateBypass, "the count gate's three deliberate bypasses, out of every production module (step E7.2)"),
+    (`Cleap.Tests.P17Fault, "a generator fault injected into a key proof, out of every production module (step P17, T3)")
   ]
 
 /-- An import that the table forbids, kept until the part that removes it (H13). -/
