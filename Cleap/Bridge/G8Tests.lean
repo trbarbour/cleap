@@ -24,7 +24,7 @@ field hole under the decision; in an `atom!` operand the projection stays the st
 * **All public** (`pqAllPub`, `(p.2, p.1)`): G4's route, with its readable `graph_iff`.
 -/
 
-open Cleap.Tests (N)
+open Cleap.Std (N)
 open Cleap.Std.N
 open KicsLean (Valuation GoodS InScope Scope)
 open Cleap.Source (Val Total Derives Le Env linVal)
