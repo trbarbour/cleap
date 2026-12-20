@@ -3,7 +3,8 @@ import Audit.Inventory
 /-!
 # `lake exe inventory`: the import check of step E4.2 (doc/TASK-E4.md H2, H3, H5, H13)
 
-Usage: `lake exe inventory [TREE]` (default: the repository). Reads every `.lean` file under TREE
+Usage: `lake exe inventory [--write] [TREE]` (default: the repository). Since integration step I4a it
+also checks the generated import blocks (`Audit.Inventory.generatedBlocks`); `--write` rewrites them. Reads every `.lean` file under TREE
 except the excluded directories (`.lake`, `.git`, `scripts`: the other checks' fixture trees), parses
 each header with Lean's own header parser (`Lean.parseImports'`, as Lake does), and runs
 `Audit.Inventory.check` against the inventory compiled into this program. Exit code 0 when the tree
@@ -40,6 +41,9 @@ end Audit.InventoryMain
 
 open Audit.InventoryMain in
 def main (args : List String) : IO UInt32 := do
+  -- `--write`: rewrite the generated import blocks (integration step I4a) instead of checking them.
+  let write := args.contains "--write"
+  let args := args.filter (· != "--write")
   let tree : System.FilePath := args.headD "."
   unless (← tree.isDir) do
     IO.eprintln s!"inventory: {tree} is not a directory"
@@ -60,6 +64,36 @@ def main (args : List String) : IO UInt32 := do
     Audit.Inventory.separateModules
   -- Step E6.1: only the audit commands write what the audit checked.
   let errs := errs ++ Audit.Inventory.auditRunViolations texts.toList
+  -- Step I4a: the generated import blocks equal what the inventory and the import graph give.
+  let mut errs := errs
+  for (m, want) in Audit.Inventory.generatedBlocks mods.toList do
+    let some (_, p) := files.find? (·.1 == m)
+      | errs := errs ++ [s!"I4a: {m} has a generated import block but no file"]; continue
+    let text ← IO.FS.readFile p
+    match Audit.Inventory.replaceBlock text want with
+    | none => errs := errs ++ [s!"I4a: {p} has no generated import block (markers `{Audit.Inventory.blockBegin}` … `{Audit.Inventory.blockEnd}`)"]
+    | some text' =>
+      if text' != text then
+        if write then
+          IO.FS.writeFile p text'
+          IO.println s!"inventory: rewrote the generated import block of {p}"
+        else
+          errs := errs ++ [s!"I4a: the generated import block of {p} is out of date: run `lake exe inventory --write`"]
+  -- Step I4a: the data-only list of examples is sorted, without exact duplicates (a union merge can
+  -- leave it unsorted or doubled).
+  match files.find? (·.1 == `Audit.InventoryExamples) with
+  | none => errs := errs ++ ["I4a: Audit/InventoryExamples.lean is missing"]
+  | some (_, p) =>
+    let text ← IO.FS.readFile p
+    match Audit.Inventory.replaceEntries text Audit.Inventory.exampleModules with
+    | none => errs := errs ++ [s!"I4a: {p} has no entry markers"]
+    | some text' =>
+      if text' != text then
+        if write then
+          IO.FS.writeFile p text'
+          IO.println s!"inventory: sorted the entries of {p} (rebuild the inventory before checking again)"
+        else
+          errs := errs ++ [s!"I4a: the entries of {p} are not sorted or have exact duplicates: run `lake exe inventory --write`"]
   for e in errs do IO.eprintln s!"inventory: {e}"
   if errs.isEmpty then
     IO.println s!"inventory: {mods.size} modules, each in one category; imports follow the table \
