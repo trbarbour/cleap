@@ -67,6 +67,8 @@ import Cleap.Bridge.G2Query
 import Cleap.Bridge.G3Query
 import Cleap.Bridge.G4Query
 import Cleap.Bridge.R1Tests
+import Cleap.Bridge.G5Query
+import Cleap.Bridge.G5Pair
 import Cleap.Bridge.NEG3Complement
 import Cleap.Bridge.NEG4Tests
 import Cleap.Bridge.GuardSupp
@@ -143,7 +145,7 @@ generated code re-pins it, on a base that has every other such change (REPORT-E4
 -/
 
 /--
-info: audit: 2401 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 2400 none, 1 propext + Quot.sound; 8295 generated proofs, structural, executable, profiles: 2749 none, 5546 propext + Quot.sound
+info: audit: 2416 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 2415 none, 1 propext + Quot.sound; 8341 generated proofs, structural, executable, profiles: 2760 none, 5581 propext + Quot.sound
 -/
 #guard_msgs in
 -- The budget (H8): one job, at most 5 minutes of CI time. The heartbeat limit enforces it

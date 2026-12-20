@@ -284,11 +284,195 @@ theorem dom_of_total {S : KicsLean.TypingCtx} {t : Ty} (r : Real (Binds.nil.snoc
   rw [hu.le_eq h]
   rfl
 
+/-! ## Step G5: a private unknown beside the public input (G5.1, G5.2, G5.4; E1–E6)
+
+doc/TASK-G5.md; Fable's ruling on G5. The query `let p := free; let y := free; c &> e` with `p`
+public and `y` private: the open term is `let y := free; c &> e` over the public environment, and
+the readers (over the whole environment, `extE` of the public one) keep the valuation as before.
+What `graphCovers_of_readers` could not do is choose `y`: the domain's witness `σ₀` holds some value
+on `y`'s root, not the one the source answer needs.
+
+* **E1, the order** (`GraphCovers`, unchanged): for each public input and each source answer at it,
+  a valuation agreeing with the input, in the domain, representing the answer. The witness depends
+  on the answer (`Cleap/Bridge/G5Query.lean` T1, T2: the order cannot be swapped).
+* **E2** (`PubExt`): an extension keeps the interface, the earlier readers' observations, and ends
+  in the domain. Here `earlier` follows from `agree` (`PubExt.earlier_of_agree`: the public
+  environment reads only the interface); it is the specialisation, to the public prefix, of the
+  rule's `Env.Le ρ (env n σ)`, which a second private unknown would strengthen.
+* **The realisation** (`realises_priv`): the source's value of `y` is put on `y`'s root, outside the
+  interface (`merge`), as `PairEnvKit.FCA.priv` does for a field. It satisfies `PubExt`.
+* **E4** (`graphSound_of_readers_priv`): soundness keeps its shape; `y` is existential in the graph.
+* **G5.4** (`graphCovers_of_readers_ext`): coverage from `env_ext` with `Ext := PubExt`, the
+  representation late (E5), at the fuel the extension chose. -/
+
+/-- **E2: what an extension keeps** (from `(n₀, σ₀)` to `(n, σ)`): agreement on the public
+interface, every observation of the public prefix, and membership of the domain at the end. -/
+structure PubExt {Δ : Ctx} (X : Interface) (D : Valuation → Prop) (pub : Nat → Valuation → Env Δ)
+    (n₀ : Nat) (σ₀ : Valuation) (n : Nat) (σ : Valuation) : Prop where
+  agree : X.Agree σ₀ σ
+  earlier : Env.Le (pub n₀ σ₀) (pub n σ)
+  dom : D σ
+
+/-- With a public environment that reads only the interface, the earlier observations follow from
+agreement (E2's first two conditions are not independent in this fragment). -/
+theorem PubExt.earlier_of_agree {Δ : Ctx} {X : Interface} {pub : Nat → Valuation → Env Δ}
+    (hX : EnvReads X pub) {n₀ n : Nat} {σ₀ σ : Valuation} (h : X.Agree σ₀ σ) :
+    Env.Le (pub n₀ σ₀) (pub n σ) := by
+  rw [hX n₀ n σ₀ σ h]
+  exact fun _ _ => Cleap.Source.Le.refl _
+
+/-- The source environments of one private binding over a realisation: the public part read off
+`σ₀`, any private value; `σ₀` canonical on the interface (as the domain's witnesses are). -/
+def overPriv {Δ : Ctx} {a' : Ty} (X : Interface) (pub : Nat → Valuation → Env Δ) :
+    Nat → Valuation → Env (a' :: Δ) → Prop :=
+  fun n₀ σ₀ ρ => CanonOn X σ₀ ∧ ∃ y, ρ = .cons y (pub n₀ σ₀)
+
+section Priv
+
+open Cleap.Bridge.PairEnvKit (HoleScalar extE)
+open Cleap.Bridge.PairEnvJoint (RealisesUpTo CompletesUpTo env_ext)
+
+variable {α' β' : Type} [KicsLean.Semantics α' β'] {a' : Ty} [Faithful β' a'] [HoleScalar α' β' a']
+
+/-- **The realisation of a private unknown, keeping E2** (G5.2): the source's value of the private
+binding goes on its root `py`, outside the interface; everything on the interface's roots is
+`σ₀`'s. -/
+theorem realises_priv {β : Type} {c : Ty} [Faithful β c] {S : KicsLean.TypingCtx} {Δ : Ctx}
+    {X : Interface} {pub : Nat → Valuation → Env Δ} (hX : EnvReads X pub) {py : List Nat}
+    (hpy : py ∉ X.roots) (hS : S py = some (.data (HoleScalar.code α')))
+    (ec : Tm (a' :: Δ) .bit) (e : Tm (a' :: Δ) c) :
+    RealisesUpTo (β := β) S (overPriv X pub) (PubExt X (Dom S X) pub)
+      (fun n => extE α' py (pub n)) ec e := by
+  rintro n₀ σ₀ _ w h₀ ⟨hcan, y, rfl⟩ _ _
+  let f := Cleap.Bridge.PairEnvKit.upd (Cleap.Bridge.PairEnvKit.base S) py
+    (HoleScalar.gr (α := α') (HoleScalar.top α' y))
+  let σ := Cleap.Bridge.PairFrame.merge [py] (Valuation.ofRoots f) σ₀
+  have hf : Cleap.Bridge.PairEnvKit.RootsTyped S f :=
+    Cleap.Bridge.PairEnvKit.rootsTyped_upd (Cleap.Bridge.PairEnvKit.rootsTyped_base S) hS
+      (HoleScalar.gr_matches _)
+  have hσ : OK S σ :=
+    Cleap.Bridge.PairFrame.merge_ok (Cleap.Bridge.PairEnvKit.ok_ofRoots hf) h₀
+  have hXa : Cleap.Bridge.PairFrame.AgreeRoots X.roots σ σ₀ :=
+    Cleap.Bridge.PairFrame.merge_right
+      (fun q hq hm => hpy (by rw [List.mem_singleton.mp hm] at hq; exact hq)) _ _
+  have hag : X.Agree σ₀ σ := fun i hi => (hXa i ((rootOf_eq i) ▸ hi)).symm
+  have hpv : σ (.prog py) = HoleScalar.gr (α := α') (HoleScalar.top α' y) := by
+    show Cleap.Bridge.PairFrame.merge [py] (Valuation.ofRoots f) σ₀ (.prog py) = _
+    rw [Cleap.Bridge.PairFrame.merge_left [py] _ σ₀ (.prog py) (List.mem_singleton_self py)]
+    show Cleap.Bridge.PairEnvKit.upd _ py _ py = _
+    unfold Cleap.Bridge.PairEnvKit.upd; rw [if_pos rfl]
+  have hle : Env.Le (.cons y (pub n₀ σ₀)) (extE α' py (pub n₀) σ) := by
+    refine Cleap.Source.Env.Le.cons ?_ ?_
+    · show y ⊑ Cleap.Bridge.PairEnv.valOf σ (HoleScalar.hole (α := α') (.prog py))
+      rw [Cleap.Bridge.PairEnvKit.valOf_hole (α := α') hpv]; exact HoleScalar.le_top y
+    · show Env.Le (pub n₀ σ₀) (pub n₀ σ)
+      rw [hX n₀ n₀ σ₀ σ hag]; exact fun _ _ => Cleap.Source.Le.refl _
+  exact ⟨n₀, σ, ⟨hag, PubExt.earlier_of_agree hX hag, hσ, canonOn_invariant X σ₀ σ hag hcan⟩,
+    hσ, hle⟩
+
+end Priv
+
+section ReadersPriv
+
+open Cleap.Bridge.PairEnvKit (HoleScalar extE)
+open Cleap.Bridge.PairEnvJoint (RealisesUpTo CompletesUpTo env_ext)
+
+variable {α β : Type} [KicsLean.NonDet α] [KicsLean.Normalize α] [KicsLean.ApproxOrder α]
+  [KicsLean.Semantics α β] [KicsLean.Simulates α β] [TermTyping α β] [BranchTerm α β]
+  [KicsLean.LawfulBProbe α] [KicsLean.LegalShape α] [KicsLean.LegalProbe α (β := β)]
+  [KicsLean.DemandBound α (β := β)] [JointSem α β] [LawfulJoint α β]
+  {c : Ty} [Faithful β c]
+  {α' β' : Type} [KicsLean.Semantics α' β'] {a' : Ty} [Faithful β' a'] [HoleScalar α' β' a']
+
+omit [KicsLean.ApproxOrder α] [KicsLean.LawfulBProbe α] [KicsLean.LegalShape α]
+  [KicsLean.LegalProbe α (β := β)] [KicsLean.DemandBound α (β := β)] in
+/-- **E4, soundness with a private unknown**: a represented value is in the graph of the open term
+`let y := free; c &> e` at its valuation; the readers' environment is the public one extended by
+`y`'s realisation, and `y` is existential in the graph. -/
+theorem graphSound_of_readers_priv {S : KicsLean.TypingCtx} {Δ : Ctx} {X : Interface}
+    {pub : Nat → Valuation → Env Δ} (hX : EnvReads X pub) {py : List Nat}
+    {ec : Tm (a' :: Δ) .bit} {e : Tm (a' :: Δ) c}
+    {G : Nat → Valuation → Prop} {R : Nat → Valuation → β → Prop} {P : Program α}
+    (hG : ∀ n, KicsLean.Simulates.Good [] (P n Supply.root))
+    (ht : ∀ n, TermTyping.Typed S (P n Supply.root))
+    (hP : ∀ n σ (w : β), OK S σ → (JointSem.semA σ (P n Supply.root) = .value w ↔ G n σ ∧ R n σ w))
+    (sG : ∀ n σ, OK S σ → G n σ → Derives (extE α' py (pub n) σ) ec .one)
+    (sR : ∀ n σ (w : β), OK S σ → R n σ w → Derives (extE α' py (pub n) σ) e (Faithful.enc w)) :
+    GraphSound (envQuery X pub hX (.let_ .free (.guard ec e))) (CandRep S P scalarView) := by
+  apply graphSound_of_semA hG ht
+  intro n σ b v hc hw hs hv
+  have hσ : OK S σ := ⟨hc, hw⟩
+  obtain ⟨hg, hr⟩ := (hP n σ b hσ).mp ((LawfulJoint.semA_eq σ _).symm.trans hs)
+  cases hv
+  refine ⟨Faithful.total b, ?_⟩
+  rw [hX 0 n σ σ (Interface.Agree.refl _ _)]
+  exact Derives.let_iff.mpr ⟨_, .free,
+    Derives.guard_iff.mpr (.inr ⟨sG n σ hσ hg, sR n σ b hσ hr⟩)⟩
+
+/-- **G5.4, coverage with a private unknown** (E1–E3, E5): at every public assignment of the
+domain, every value of the graph of `let y := free; c &> e` is represented late at a valuation of
+the domain agreeing with it on the interface. The valuation is an extension of the domain's witness
+in the sense of `PubExt` (`hext`, E2), found by `env_ext`; the readers keep the valuation (`hk`).
+`Ext` is fixed to `PubExt`: with an arbitrary extension the theorem would be the closed
+completeness that E2 forbids (`Cleap/Bridge/G5Query.lean` T3). -/
+theorem graphCovers_of_readers_ext {S : KicsLean.TypingCtx} {Δ : Ctx} {X : Interface}
+    {pub : Nat → Valuation → Env Δ} (hX : EnvReads X pub) {py : List Nat}
+    {ec : Tm (a' :: Δ) .bit} {e : Tm (a' :: Δ) c}
+    {G : Nat → Valuation → Prop} {R : Nat → Valuation → β → Prop}
+    (sch : ISchedule) (hR : ResourceProgress sch) (hLf : LeafProgress sch) (P : Refining α)
+    (hG : ∀ n, KicsLean.Simulates.Good [] (P.run n Supply.root))
+    (ht : ∀ n, TermTyping.Typed S (P.run n Supply.root))
+    (hK : ∀ n σ, KeyCons (β := β) σ (P.run n Supply.root))
+    (hL : ∀ n, LegalS S [] (P.run n Supply.root)) {A : Nat}
+    (hA : ∀ n, BBranching S (P.run n Supply.root) A)
+    (hP : ∀ n σ (w : β), OK S σ →
+      (JointSem.semA σ (P.run n Supply.root) = .value w ↔ G n σ ∧ R n σ w))
+    (hext : RealisesUpTo (β := β) S (overPriv X pub) (PubExt X (Dom S X) pub)
+      (fun n => extE α' py (pub n)) ec e)
+    (hk : Keeps S (fun n => extE α' py (pub n)) ec e G R) :
+    GraphCovers (Dom S X) (envQuery X pub hX (.let_ .free (.guard ec e)))
+      (LateRep S sch P.run scalarView) := by
+  rintro ρ ⟨σ₀, ⟨hadm, hcan⟩, hag₀⟩ v ⟨hv, hd⟩
+  obtain ⟨b, rfl⟩ := Faithful.onto (β := β) hv
+  have hσ₀ : OK S σ₀ := hadm
+  have hd₀ : Derives (pub 0 σ₀) (.let_ .free (.guard ec e)) (Faithful.enc b) := hX 0 0 ρ σ₀ hag₀ ▸ hd
+  obtain ⟨y, -, hgd⟩ := Derives.let_iff.mp hd₀
+  rcases Derives.guard_iff.mp hgd with hbot | ⟨dc, de⟩
+  · exact absurd (hbot ▸ Faithful.total b) (by intro t; cases t)
+  obtain ⟨n, σ, hx, hσ, hg, hr⟩ :=
+    env_ext hext hk 0 σ₀ (.cons y (pub 0 σ₀)) b hσ₀ ⟨hcan, y, rfl⟩ dc de
+  have hs : JointSem.semA σ (P.run n Supply.root) = .value b := (hP n σ b hσ).mpr ⟨hg, hr⟩
+  have hs' : BranchTerm.semA σ (P.run n Supply.root) = .value b :=
+    (LawfulJoint.semA_eq σ _).trans hs
+  obtain ⟨d, br, t, hD, hI⟩ := KicsLean.derivation_of_semA_legal (hG n) (ht n) (hK n σ)
+    (KicsLean.LegalS.refsLegal (hL n)) hσ.1 hσ.2 hs'
+  have hw : scalarView σ b = some (Faithful.enc b) := rfl
+  refine ⟨σ, hx.dom, hag₀.trans hx.agree, fun slice => ⟨?_, ?_⟩⟩
+  · obtain ⟨J, hJ⟩ := run_witnessed_path S sch hR slice P (fun m _ => hA m) hD (fun _ => hLf)
+    refine ⟨J, fun j hj => ?_⟩
+    obtain ⟨k, hk', hH⟩ := hJ j hj
+    exact ⟨_, hk', ⟨k, rfl⟩, hH, _, hI, hw⟩
+  · obtain ⟨J, hJ⟩ := run_stream_stop_path S sch hR slice P hG ht (fun m _ => hA m) hD
+      (fun _ => hLf)
+    refine ⟨J, fun k hk' => ?_⟩
+    rcases hJ k hk' with ⟨j, m', hj, hjk, hm'⟩ | ⟨hx', hc'⟩
+    · exact .inl ⟨j, _, hj, hjk, hm', ⟨m', rfl⟩, hD.1.holds_end, _, hI, hw⟩
+    · obtain ⟨c', hc'', hH, hI', m', hl⟩ := hc' _ hI
+      exact .inr ⟨hx', c', hc'', ⟨m', hl⟩, hH, _, hI', hw⟩
+
+end ReadersPriv
+
 /-! ## Axioms (acceptance criterion 1) -/
 
 /-- info: 'Cleap.Bridge.Graph.graphSound_of_readers' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms graphSound_of_readers
 /-- info: 'Cleap.Bridge.Graph.graphCovers_of_readers' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms graphCovers_of_readers
+/-- info: 'Cleap.Bridge.Graph.realises_priv' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms realises_priv
+/-- info: 'Cleap.Bridge.Graph.graphSound_of_readers_priv' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms graphSound_of_readers_priv
+/-- info: 'Cleap.Bridge.Graph.graphCovers_of_readers_ext' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms graphCovers_of_readers_ext
 
 end Cleap.Bridge.Graph
