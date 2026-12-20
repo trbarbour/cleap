@@ -20,7 +20,7 @@ earlier observations** (`earlier`), **admissibility at the end** (`dom`).
   whole environment of G5's example (`envN`: `x` on `[0]`, `y` on `[1]`), whose context includes the
   private number; so I4 does not apply there (its premise `EnvReads` of the interface fails), which is
   what a second private unknown needs (REPORT-G5 F2).
-* **T3**: a partial public input (an observation cut at fuel 0) refined to a numeral by the
+* **T3**: an unfinished public input (an observation cut at fuel 0) refined to a numeral by the
   extension: monotonicity and admissibility hold (environment refinement allows it), agreement alone
   fails.
 -/
@@ -97,10 +97,10 @@ theorem t2 : (iface [0]).Agree (σxy 2 1) (σxy 2 3) ∧ Dom le.ctx (iface [0]) 
 
 /-! ## T3: agreement alone refuses -/
 
-/-- An earlier reader whose observation is cut at fuel 0 (partial: `⊥`), and reads `x` after. -/
+/-- An earlier reader whose observation is cut at fuel 0 (unfinished: `⊥`), and reads `x` after. -/
 def pubCut : Nat → Valuation → Env [.nat] := fun n σ => if n = 0 then .cons .bot .nil else pubN n σ
 
-/-- **T3**: from `x = 2` observed partially (fuel 0) to `x = 3` at fuel 1: the partial
+/-- **T3**: from `x = 2` observed unfinished (fuel 0) to `x = 3` at fuel 1: the unfinished
 observation is refined to a numeral (monotonicity holds), the end is in the domain (admissibility),
 but the public input changed: agreement alone fails, so `PubExt` refuses. -/
 theorem t3 : Env.Le (pubCut 0 (σxy 2 0)) (pubCut 1 (σxy 3 0)) ∧ Dom le.ctx (iface [0]) (σxy 3 0) ∧

@@ -73,7 +73,7 @@ def isTheorem (env : Environment) (c : Name) : Bool :=
 /-- **The library frontier** of a proof: the constants reached through the declarations it looks
 through (`expand`), stopped at the first one it doesn't. Also returns the declarations looked
 through. -/
-partial def frontier (env : Environment) (q : Name) (mods : List Name) (roots : Array Name) :
+def frontier (env : Environment) (q : Name) (mods : List Name) (roots : Array Name) :
     NameSet × NameSet := Id.run do
   let mut seen : NameSet := {}
   let mut lib : NameSet := {}
