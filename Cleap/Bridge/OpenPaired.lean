@@ -167,7 +167,7 @@ abbrev zId : KicsLean.ID := Cleap.Supply.idAt 2 KicsLean.Supply.root
 /-- `x := 1`, `y := 0`, `z := 0`. -/
 def σM : Valuation :=
   Valuation.ofRoots fun p =>
-    if p = [0] then KicsLean.Tests.Milestone.num 1 else KicsLean.Tests.Milestone.num 0
+    if p = [0] then KicsLean.num 1 else KicsLean.num 0
 
 theorem σM_coherent : Coherent σM := Valuation.ofRoots_coherent _
 

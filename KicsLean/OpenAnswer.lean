@@ -237,7 +237,7 @@ end N.L
 
 /-! ## Ground terms of numbers -/
 
-open KicsLean.Tests.Milestone (num)
+open KicsLean (num)
 
 theorem N.L.decode_num : ∀ k : Nat, N.L.decode (num k) = some k
   | 0 => rfl

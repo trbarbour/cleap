@@ -131,6 +131,8 @@ migrated=(
   'Cleap/Bridge/AbsSearch.lean' 'Cleap/Bridge/LinBounds.lean' 'Cleap/Bridge/R2Tests.lean'
   # Step M1 (doc/TASK-M1.md): one bounded private query through the public commands.
   'Cleap/Bridge/M1Client.lean' 'Cleap/Bridge/M1Tests.lean'
+  # Step E11 (doc/TASK-E11.md): the number owner's bridge part, a client of the moved constants.
+  'Cleap/Bridge/PeanoBridge.lean' 'Cleap/Bridge/PairEnvAtomField.lean' 'Cleap/Bridge/E11Client.lean'
 )
 
 pattern='(\bopen\s+Classical\b|(^|[^.[:alnum:]_])classical\b|\bClassical\.(byCases|em|choice)\b)'

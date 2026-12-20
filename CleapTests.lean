@@ -7,6 +7,7 @@ import Cleap.Tests.E10PublicConst
 import Cleap.Tests.E10RogueBridge
 import Cleap.Tests.E11ClientAB
 import Cleap.Tests.E11ClientBA
+import Cleap.Tests.E11PublicConst
 import Cleap.Tests.E11RogueNumber
 import Cleap.Tests.E5RogueInstance
 import Cleap.Tests.E6GateFixture

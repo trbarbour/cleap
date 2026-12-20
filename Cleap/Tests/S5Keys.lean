@@ -50,8 +50,8 @@ open KicsLean
 #guard_msgs in #logic_keys Cleap.Tests.S5Evidence.predQ.M1
 
 -- `call5`'s callee: the recursion `add` (no supply: the region is quantified).
-/-- info: Cleap.Tests.Constraints.add: keys: Cleap.Tests.Constraints.add.L.keys -/
-#guard_msgs in #logic_keys Cleap.Tests.Constraints.add
+/-- info: Cleap.Std.add: keys: Cleap.Std.add.L.keys -/
+#guard_msgs in #logic_keys Cleap.Std.add
 
 /-- The statement, at every fuel and valuation. -/
 example : ∀ (n : Nat) (σ : Valuation),

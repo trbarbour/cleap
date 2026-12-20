@@ -78,7 +78,7 @@ theorem letCmp_add₂ {A : Nat → KicsLean.N.L} (hA : Refines A) :
 /-! ## V3.0: the gap -/
 
 /-- `f a b = a + 2b`, written with a recursion as an argument. -/
-@[logic] def f3 (a b : N) : N := Cleap.Tests.Constraints.add a (Cleap.Tests.Constraints.add b b)
+@[logic] def f3 (a b : N) : N := Cleap.Std.add a (Cleap.Std.add b b)
 
 @[logic] def call3 : N :=
   f3 (N.zero <|> N.succ N.zero) (N.succ (N.succ N.zero) <|> N.succ (N.succ (N.succ N.zero)))
@@ -199,17 +199,17 @@ theorem call3_paired : AtomPaired.SourceLevelA call3.ctx (source% call3) AtomPai
 /-! ## V3.2, G4: the bound recursion evaluated twice -/
 
 /-- `a + a`: the argument is demanded twice. -/
-@[logic] def dbl (a : N) : N := Cleap.Tests.Constraints.add a a
+@[logic] def dbl (a : N) : N := Cleap.Std.add a a
 
 /-- The bound recursion `add (1 ? 2) 1` has a choice inside it. -/
 @[logic] def call4 : N :=
-  dbl (Cleap.Tests.Constraints.add (N.succ N.zero <|> N.succ (N.succ N.zero)) (N.succ N.zero))
+  dbl (Cleap.Std.add (N.succ N.zero <|> N.succ (N.succ N.zero)) (N.succ N.zero))
 
 /-- **The mutant**: the bound recursion written out at each use, so each copy has its own choice. -/
 @[logic] def call4M : N :=
-  Cleap.Tests.Constraints.add
-    (Cleap.Tests.Constraints.add (N.succ N.zero <|> N.succ (N.succ N.zero)) (N.succ N.zero))
-    (Cleap.Tests.Constraints.add (N.succ N.zero <|> N.succ (N.succ N.zero)) (N.succ N.zero))
+  Cleap.Std.add
+    (Cleap.Std.add (N.succ N.zero <|> N.succ (N.succ N.zero)) (N.succ N.zero))
+    (Cleap.Std.add (N.succ N.zero <|> N.succ (N.succ N.zero)) (N.succ N.zero))
 
 /-- The choice inside the bound recursion. -/
 abbrev cT : KicsLean.N.L :=
@@ -288,7 +288,7 @@ theorem call4M_unpaired : ¬ AtomPaired.SourceLevelA call4M.ctx (source% call4) 
 /-! ## R1: a later approximation exposes more of the bound term -/
 
 /-- `b + b` over an unknown, then doubled: the bound recursion narrows `b`. -/
-@[logic] def call5 : N := let b : N := free; dbl (Cleap.Tests.Constraints.add b b)
+@[logic] def call5 : N := let b : N := free; dbl (Cleap.Std.add b b)
 
 theorem call5_reads : source% call5 = .let_ .free (.let_ addVV addVV) := rfl
 
@@ -367,7 +367,7 @@ theorem call5_no_two :
 /-! ## R2: a body that never forces its argument -/
 
 /-- An argument whose target has no total value at any fuel: `b + b` over an unknown. -/
-@[logic] def loopArg : N := Cleap.Bridge.CallReading.konst (let b : N := free; Cleap.Tests.Constraints.add b b)
+@[logic] def loopArg : N := Cleap.Bridge.CallReading.konst (let b : N := free; Cleap.Std.add b b)
 
 theorem loopArg_reads : source% loopArg = .let_ (.let_ .free addVV) .nzero := rfl
 

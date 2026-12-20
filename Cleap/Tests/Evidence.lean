@@ -23,8 +23,8 @@ open Cleap.Tests Cleap.Tests.Constraints Cleap.Tests.Shapes
 
 /-! ## V1 -/
 
-/-- info: Cleap.Tests.Constraints.add.L is monotone: Cleap.Tests.Constraints.add.L.mono -/
-#guard_msgs in #logic_evidence Cleap.Tests.Constraints.add.L
+/-- info: Cleap.Std.add.L is monotone: Cleap.Std.add.L.mono -/
+#guard_msgs in #logic_evidence Cleap.Std.add.L
 
 /-- info: Cleap.Tests.Constraints.q.L is monotone: Cleap.Tests.Constraints.q.L.mono -/
 #guard_msgs in #logic_evidence q.L
@@ -32,8 +32,8 @@ open Cleap.Tests Cleap.Tests.Constraints Cleap.Tests.Shapes
 /-- The statement the generator proves for `add`: monotone in fuel and both arguments. -/
 example {n n' : Nat} (hn : n ≤ n') {x x' y y' : N.L} (hx : KicsLean.ApproxOrder.le x x')
     (hy : KicsLean.ApproxOrder.le y y') :
-    KicsLean.ApproxOrder.le (Constraints.add.L n x y) (Constraints.add.L n' x' y') :=
-  Constraints.add.L.mono n n' hn x x' hx y y' hy
+    KicsLean.ApproxOrder.le (Cleap.Std.add.L n x y) (Cleap.Std.add.L n' x' y') :=
+  Cleap.Std.add.L.mono n n' hn x x' hx y y' hy
 
 /-- The bundle: run is `q.L`, the refinement the generated theorem. -/
 example : KicsLean.Refining N.L := q.R

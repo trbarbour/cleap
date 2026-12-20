@@ -24,7 +24,7 @@ namespace Cleap.Tests.E11RogueNumber
 open KicsLean
 open Cleap.Bridge.PairEnvKit
 open Cleap.Std (N)
-open KicsLean.Tests.Milestone (num)
+open KicsLean (num)
 
 /-- T1: a runtime-class instance on the owned number lift, from a module that is not the owner's. -/
 instance rogueEmbed : KicsLean.Embed Empty Cleap.Std.N.L := ⟨Empty.elim⟩

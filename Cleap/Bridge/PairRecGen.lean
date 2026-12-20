@@ -9,7 +9,7 @@ doc/TASK-V2.md. A generated structural recursion on a number (`f.G`, `f.L`) reac
 reference recursion `PairRec.recL` through `toRef`, given its defining equations, each by `rfl`
 (`IsRecG`, `IsRecL`, as `IsCaseG`/`IsCaseL` do for matchers in step N4).
 
-* `add_toRef`: `Constraints.add` is `recL` with the second argument as the zero branch.
+* `add_toRef`: `Cleap.Std.add` is `recL` with the second argument as the zero branch.
 * `mixG_toRef`: T2's `mixG` is `recL` whose step calls `add` at the same fuel.
 * **`mixQ_paired`** (V4 on T2's query, Fable's choice; `sumTo` waits for V2.3, because its
   source uses `=:=` on a compound term): the joint pairing of `mixG (one ? two)` with the
@@ -37,7 +37,7 @@ open Cleap.Bridge.V2Regressions
 def mixSt (n : Nat) (p q : KicsLean.N.L) : KicsLean.N.L := .succ (addR n p q)
 
 theorem mixG_rec : IsRecG mixG.G (fun _ => .zero)
-    (fun n p q => .succ (Cleap.Tests.Constraints.add.L n p q)) :=
+    (fun n p q => .succ (Cleap.Std.add.L n p q)) :=
   ⟨fun _ _ => rfl, fun _ _ _ => rfl, fun _ _ _ _ _ => rfl, fun _ _ => rfl, fun _ _ _ => rfl,
     fun _ _ _ _ _ => rfl, fun _ _ => rfl⟩
 
@@ -47,7 +47,7 @@ theorem mixG_toRef (n : Nat) (x : N.L) :
     (mixG.L n x).toRef = recL (fun _ => .zero) mixSt n x.toRef :=
   mixG_recL.toRef mixG_rec (fun _ => rfl)
     (fun n p q => by
-      show KicsLean.N.L.succ (Cleap.Tests.Constraints.add.L n p q).toRef = _
+      show KicsLean.N.L.succ (Cleap.Std.add.L n p q).toRef = _
       rw [add_toRef]; rfl) n x
 
 /-! ## Monotonicity of the step -/
@@ -109,7 +109,7 @@ from an independent copy of the scrutinee's choice. -/
 @[logic] def mixGM : N → N → N
   | .zero, _ => .zero
   | .succ p, .zero => .succ p
-  | .succ p, .succ q => .succ (Cleap.Tests.Constraints.add p (mixG q))
+  | .succ p, .succ q => .succ (Cleap.Std.add p (mixG q))
 
 /-- `mixQ` with the scrutinee's choice duplicated, one copy for the predecessor and one for the
 recursive result. -/

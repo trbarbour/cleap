@@ -28,7 +28,7 @@ open KicsLean
 open Cleap.Bridge.PairEnvKit
 open Cleap.Bridge.PairEnvAtom (AtomField)
 open Cleap.Std (N)
-open KicsLean.Tests.Milestone (num)
+open KicsLean (num)
 
 instance instHoleScalarN : HoleScalar Cleap.Std.N.L N .nat where
   code := .nat
@@ -55,7 +55,7 @@ instance instHoleScalarN : HoleScalar Cleap.Std.N.L N .nat where
 
 instance instAtomFieldN : AtomField Cleap.Std.N.L N where
   read_gr u := by
-    show KicsLean.N.L.decode (KicsLean.Tests.Milestone.num (Cleap.Std.N.L.toVal u)) = _
+    show KicsLean.N.L.decode (KicsLean.num (Cleap.Std.N.L.toVal u)) = _
     rw [KicsLean.N.L.decode_num]
     conv => rhs; rw [← Cleap.Std.N.L.ofVal_toVal u]
     rw [PairRoute.enc_ofVal, PairSound.num?_ofNat]

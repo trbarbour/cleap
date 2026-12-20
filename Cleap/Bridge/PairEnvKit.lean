@@ -107,7 +107,7 @@ instance : HoleScalar Bit.L Bit .bit where
   decode_gr u := by cases u <;> rfl
 
 open Cleap.Std (N)
-open KicsLean.Tests.Milestone (num)
+open KicsLean (num)
 
 /-- The Peano number of a natural number. -/
 def peN : Nat → N
@@ -137,7 +137,7 @@ theorem num_onto : ∀ g, matchesTypeCode .nat g = true → ∃ k, g = num k
     exact ⟨k + 1, rfl⟩
 
 /-- A numeral matches the type code `nat` (moved from the example `Cleap.Tests.OpenAnswer`, G6.3). -/
-theorem num_matchesTypeCode : ∀ k, KicsLean.matchesTypeCode .nat (KicsLean.Tests.Milestone.num k) = true
+theorem num_matchesTypeCode : ∀ k, KicsLean.matchesTypeCode .nat (KicsLean.num k) = true
   | 0 => rfl
   | k + 1 => num_matchesTypeCode k
 

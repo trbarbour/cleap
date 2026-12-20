@@ -351,10 +351,10 @@ theorem sound_of_snd {S : KicsLean.TypingCtx} {e : Tm [] .nat} (P : KicsLean.Ref
 
 /-- `add`, with no lemma of its own: every field is `rfl`. -/
 example (n : Nat) (a b : Cleap.Std.N.L) :
-    (Cleap.Tests.Constraints.add.L n a b).toRef =
+    (Cleap.Std.add.L n a b).toRef =
       recL (fun _ => b.toRef) (fun _ _ q => .succ q) n a.toRef :=
-  IsRecP.toRef (L := fun n b x => Cleap.Tests.Constraints.add.L n x b)
-    (G := Cleap.Tests.Constraints.add.G) (z := fun _ b => b) (st := fun _ _ _ r => .succ r)
+  IsRecP.toRef (L := fun n b x => Cleap.Std.add.L n x b)
+    (G := Cleap.Std.add.G) (z := fun _ b => b) (st := fun _ _ _ r => .succ r)
     (z' := fun _ b => b.toRef) (st' := fun _ _ _ q => .succ q) ⟨fun _ _ => rfl, fun _ _ _ => rfl⟩
     ⟨fun _ _ _ => rfl, fun _ _ _ _ => rfl, fun _ _ _ _ _ _ => rfl, fun _ _ _ => rfl,
       fun _ _ _ _ => rfl, fun _ _ _ _ _ _ => rfl, fun _ _ _ => rfl⟩

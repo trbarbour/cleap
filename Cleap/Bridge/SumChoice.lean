@@ -33,7 +33,7 @@ open KicsLean.N.L (NoAtom)
   let k : N := N.succ N.zero <|> N.succ (N.succ N.zero)
   let x : N := free
   let y : N := free
-  (Cleap.Tests.Constraints.add x y =:= k) &> x
+  (Cleap.Std.add x y =:= k) &> x
 
 /-- What the reader gives: the choice bound first, then `sumTo`'s body over it. -/
 theorem sumChoice_source : source% sumChoice =

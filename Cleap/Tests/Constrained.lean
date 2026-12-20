@@ -26,7 +26,7 @@ namespace Cleap.Tests.Constrained
 
 open Cleap.Tests
 open KicsLean (Valuation Coherent Instance)
-open KicsLean.Tests.Milestone (num)
+open KicsLean (num)
 open KicsLean.Linear
 
 /-! ## An untrusted test solver -/

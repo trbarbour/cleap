@@ -41,12 +41,12 @@ open KicsLean (searchAt Stage searchStages fairStages)
 /-- A finite answer (`1`, needing fuel `d + 1`) behind a growing competing branch. -/
 @[logic] def behind2 (d : N) : N :=
   (let x : N := free; never x &> N.zero) <|>
-  (let y : N := free; (Constraints.add y N.zero =:= d) &> N.succ N.zero)
+  (let y : N := free; (Cleap.Std.add y N.zero =:= d) &> N.succ N.zero)
 
 /-- The answer branch of `behind2` alone. -/
 @[logic] def branch2 (d : N) : N :=
   let y : N := free
-  (Constraints.add y N.zero =:= d) &> N.succ N.zero
+  (Cleap.Std.add y N.zero =:= d) &> N.succ N.zero
 
 /-- A conjunction: the left solution `0` has an unbounded right search, the right solution
 `1` succeeds at once. -/
