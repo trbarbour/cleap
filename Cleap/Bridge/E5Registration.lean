@@ -1636,7 +1636,7 @@ info: registration: command `Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules
 
 -- The owner scan (step E5.2) reports and adds nothing.
 /--
-info: owner scan: 63 instances of library classes on owned lifts (62 runtime, 1 bridge), 0 outside their owner
+info: owner scan: 103 instances of library classes on owned lifts (100 runtime, 3 bridge), 0 outside their owner
 ---
 info: registration: command `Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules_Cleap_Meta_command#logic_owner_scanAll_1»`: recorded 0, types 0, source 0, auxiliaries 0, known 0, remainder 0
 -/
@@ -1665,7 +1665,7 @@ info: registration: command `Cleap.Meta.Audit`: recorded 0, types 0, source 0, a
 
 @[logic] def e5h : N := N.zero <|> N.zero
 
-open Cleap.Tests.CapsuleCount in
+open Cleap.Std.N.L (NoVar) in
 theorem e5h_holeFree : HoleFreeRuns e5h.R := fun _ => NoVar.choice fun j => by
   rcases j with _ | _ | j <;> first | exact NoVar.zero | exact NoVar.fail
 

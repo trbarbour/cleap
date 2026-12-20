@@ -212,6 +212,18 @@ rc=$?
 set -e
 [ "$rc" -eq 1 ] || fail "the owner scan accepted a bridge-class instance outside the owner's bridge part (E10 T5)"
 grep -qF "rogueHolePair" <<<"$out" || fail "the owner scan did not name the rogue bridge instance (E10 T5): $out"
+# E11 T1, T2 (doc/TASK-E11.md D4): the number lift is owned; a runtime-class and a competing
+# bridge-class instance on `N.L` outside the owner are refused, alone and in a client that imports the
+# owner's bridge part, in both import orders.
+for m in Cleap.Tests.E11RogueNumber Cleap.Tests.E11ClientAB Cleap.Tests.E11ClientBA; do
+  set +e
+  out=$(lake exe coverage --owner-scan "$m" 2>&1)
+  rc=$?
+  set -e
+  [ "$rc" -eq 1 ] || fail "the owner scan accepted instances on N.L outside its owner in $m (E11 T1, T2)"
+  grep -qF "rogueHoleN" <<<"$out" || fail "the owner scan did not name the competing number instance in $m (E11 T2): $out"
+  grep -qF "rogueEmbed" <<<"$out" || fail "the owner scan did not name the runtime instance on N.L in $m (E11 T1): $out"
+done
 
 # 7. Step E6 (doc/TASK-E6.md T1–T3): expected against checked; generated types.
 # T1: the gate job omitted from the jobs, AuditAll (which imports the same gated modules) kept:

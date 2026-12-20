@@ -3,6 +3,7 @@ import Cleap.Std.ProdBranch
 import Cleap.Bridge.PairEnvKit
 import Cleap.Bridge.PairEnvJoint
 import Cleap.Bridge.PairRoute
+import Cleap.Bridge.PeanoBridge
 
 /-!
 # Cleap.Bridge.PairEnvAtom: an atom guard on a projection of a free pair, as a reader (step V11.2)
@@ -239,20 +240,6 @@ theorem atom_reader {σ : Valuation} {q : List Nat} {w₁ w₂ : Val .nat}
   | some s => simp [relHolds_relOf]
 
 /-! ## Field decoding through the owner's laws (step V14.3, R4) -/
-
-/-- **A field the atom can read**: the runtime's reading of a value's ground term is the source
-numeral of its encoding. A type whose holes realise every value (`HoleScalar`) is not assumed to
-have this; an atom on a field whose type has no instance is refused by name. -/
-class AtomField (α : Type) (β : outParam Type) [Semantics α β] [Faithful β .nat]
-    [HoleScalar α β .nat] : Prop where
-  read_gr : ∀ u : β, KicsLean.N.L.decode (HoleScalar.gr (α := α) u) = (Faithful.enc u).num?
-
-instance : AtomField Cleap.Std.N.L N where
-  read_gr u := by
-    show KicsLean.N.L.decode (KicsLean.Tests.Milestone.num (Cleap.Std.N.L.toVal u)) = _
-    rw [KicsLean.N.L.decode_num]
-    conv => rhs; rw [← Cleap.Std.N.L.ofVal_toVal u]
-    rw [PairRoute.enc_ofVal, PairSound.num?_ofNat]
 
 section Owner2
 

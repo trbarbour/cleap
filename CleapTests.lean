@@ -5,6 +5,9 @@ import Cleap.Tests.AuditCycle
 import Cleap.Tests.AuditSelfTest
 import Cleap.Tests.E10PublicConst
 import Cleap.Tests.E10RogueBridge
+import Cleap.Tests.E11ClientAB
+import Cleap.Tests.E11ClientBA
+import Cleap.Tests.E11RogueNumber
 import Cleap.Tests.E5RogueInstance
 import Cleap.Tests.E6GateFixture
 import Cleap.Tests.E6GateJob

@@ -1257,7 +1257,12 @@ def liftOwners : List LiftOwner :=
      bridgeModules := [`Cleap.Bridge.PairEnvKit] },
    -- Step E3 (doc/TASK-E3.md H8): the lifted bits have one owner.
    { type := ``Bool, publicModule := `Cleap.Std.Bool, derivingModule := `Cleap.Std.Bool,
-     modules := [`Cleap.Std.Bool] }]
+     modules := [`Cleap.Std.Bool] },
+   -- Step E11.1 (doc/TASK-E11.md D1): the lifted numbers have one owner. The name is written
+   -- unresolved: `Cleap.Std.Peano` imports this module. Its bridge part (step E11.2, D2) holds the
+   -- instances of bridge classes on `N.L`.
+   { type := `Cleap.Std.N, publicModule := `Cleap.Std.Peano, derivingModule := `Cleap.Std.Peano,
+     modules := [`Cleap.Std.Peano], bridgeModules := [`Cleap.Bridge.PeanoBridge] }]
 
 /-- The rewrite of an owner's projection of a hole (`Prod.L.fstP_hole`: the field hole at
 `.arg k i`), for every projection of `liftOwners` whose lemma is in the environment (step P11.0).
