@@ -190,6 +190,14 @@ partial def occurrences (e t : Expr) : Nat :=
   | .proj _ _ b => occurrences e b
   | _ => 0
 
+/-- The option cleap.test.keysRecursiveLast (step P16, T1): the walk shares a group's recursive calls after
+the other origins instead of before. Test-only (set only in fixture modules, step E9's text check
+in `scripts/test-checks.sh`): both orders must succeed (doc/TASK-P16.md Q4). -/
+register_option cleap.test.keysRecursiveLast : Bool := {
+  defValue := false
+  descr := "test only (step P16): share a group's recursive calls last in the key walk"
+}
+
 /-- The tier 2 combinators (step P15.3): calls whose arguments are made known, so a guarded value
 passed to one is an origin as for a function with keys. -/
 def rigidHeads : Array Name :=
@@ -200,7 +208,8 @@ def rigidHeads : Array Name :=
 not in the frame. An origin is read off the term: the lift inlines a `let`, so a value bound
 once appears as one closed subterm, the same term (with the same supply sites) at each of its
 reads (Y3, see `shareGoal`). -/
-def origins (env : Environment) (heads : Array Name) (g : MVarId) : MetaM (Array Expr) :=
+def origins (env : Environment) (heads : Array Name) (g : MVarId) (recs : Array Name := #[]) :
+    MetaM (Array Expr) :=
   g.withContext do
     let ty ← whnfR (← instantiateMVars (← g.getType))
     unless ty.isAppOfArity ``KicsLean.KeyS 7 do return #[]
@@ -215,8 +224,16 @@ def origins (env : Environment) (heads : Array Name) (g : MVarId) : MetaM (Array
     -- Step P15.3: a value read more than once first (the walk shares the first origin at the
     -- top, so a value that also occurs inside another candidate must be shared before it).
     let cands := cands.filter (occurrences · t > 1) ++ cands.filter (occurrences · t ≤ 1)
+    -- Step P16 (Q4): a recursive call of the group (`recs`) first, as an optimisation of search;
+    -- correctness doesn't depend on it (`cleap.test.keysRecursiveLast` puts them last).
+    let isRec (a : Expr) : Bool := match a.getAppFn.constName? with
+      | some c => recs.contains c
+      | none => false
+    let cands := if cleap.test.keysRecursiveLast.get (← getOptions) then
+        cands.filter (!isRec ·) ++ cands.filter isRec
+      else cands.filter isRec ++ cands.filter (!isRec ·)
     cands.filterM fun a => do
-      unless mayPost heads a do return false
+      unless mayPost (heads ++ recs) a do return false
       let aty ← whnf (← inferType a)
       return (keysConnection? env aty).isSome || isKeysPair env aty
 
@@ -239,11 +256,11 @@ from the site literals). The same guard syntax inside two invocations with diffe
 environments is two terms as well (different supplies or arguments), so it is never taken for
 one origin. The origin comes from the binding, as the inlined term; step V13's sharing identity
 (`G.eq_def`) would name it before inlining, when available. -/
-partial def shareGoal (env : Environment) (heads : Array Name) (fuel : Nat) (g : MVarId) :
-    MetaM (List MVarId) := do
+partial def shareGoal (env : Environment) (heads : Array Name) (fuel : Nat) (g : MVarId)
+    (recs : Array Name := #[]) : MetaM (List MVarId) := do
   if fuel == 0 then return [g]
   let (_, g) ← g.intros
-  let os ← origins env heads g
+  let os ← origins env heads g recs
   let some a := os[0]? | return [g]
   g.withContext do
     let ty ← whnfR (← instantiateMVars (← g.getType))
@@ -269,6 +286,14 @@ partial def shareGoal (env : Environment) (heads : Array Name) (fuel : Nat) (g :
       for d in ← getLCtx do
         if d.isImplementationDetail then continue
         let dty ← instantiateMVars d.type
+        -- Step P16: a frame's growth from the group's starting frame (`FrameExt K₀ K`) composes
+        -- with this step's, so the group's continuation hypotheses and induction hypotheses,
+        -- quantified over extensions of `K₀`, apply under `K'`.
+        if dty.isAppOfArity ``KicsLean.FrameExt 2 && dty.appArg! == K then
+          let pr ← mkAppM ``KicsLean.FrameExt.of_ext #[d.toExpr, hext]
+          let (_, hf') ← (← hf.assert (← mkFreshUserName `hfx) (← inferType pr) pr).intro1
+          hf := hf'
+          continue
         unless dty.isAppOfArity ``KicsLean.KeyS 7 do continue
         let dargs := dty.getAppArgs
         unless dargs[5]!.isConstOf ``KicsLean.Region.bot && dargs[4]! == K do continue
@@ -277,8 +302,8 @@ partial def shareGoal (env : Environment) (heads : Array Name) (fuel : Nat) (g :
         let (_, hf') ← (← hf.assert (← mkFreshUserName `hfr) pty pr).intro1
         hf := hf'
       pure hf
-    let hfs ← shareGoal env heads (fuel - 1) hf
-    let has ← shareGoal env heads (fuel - 1) ha
+    let hfs ← shareGoal env heads (fuel - 1) hf recs
+    let has ← shareGoal env heads (fuel - 1) ha recs
     return hfs ++ has ++ [hd, hs]
 
 /-- The functions with keys among the walk's lemmas (`f.keys ↦ f`), and the tier 2 combinators
@@ -290,26 +315,71 @@ def keysHeads (ls : Array Name) : Array Name :=
 
 /-- `cleap_keys_shared [l₁, …]`: `cleap_keys [l₁, …]`; where it fails, the goal's origins are
 shared first (`shareGoal`, step P14) and `cleap_keys` closes what is left. On failure the error
-is the first attempt's. -/
-elab "cleap_keys_shared " "[" ls:ident,* "]" : tactic => do
+is the first attempt's, or says that a continuation's hypothesis is at a fixed frame (step P16).
+`cleap_keys_shared [l₁, …] recursive_calls [g₁, …]`: the `gᵢ` are the group's own bodies (step
+P16): a call of one (a recursive call) may post, and is an origin, shared first by default. -/
+syntax (name := keysSharedTac) "cleap_keys_shared " "[" ident,* "]"
+  (" recursive_calls " "[" ident,* "]")? : tactic
+
+/-- **Why a shared goal failed, when a continuation is at a fixed frame** (step P16, T3): `g` is
+`KeyS σ K' _ t` and `t` applies a local function `f` whose key hypothesis (a local whose
+conclusion is `KeyS σ K _ (f …)`) is stated at a frame `K` other than `K'`. A function parameter's
+hypothesis is stated at the frame where it was introduced (doc/TASK-P16.md Q2); the walk doesn't
+infer the general one from it (Q3). -/
+def fixedFrameCont? (g : MVarId) : MetaM (Option Name) := g.withContext do
+  let ty ← whnfR (← instantiateMVars (← g.getType))
+  unless ty.isAppOfArity ``KicsLean.KeyS 7 do return none
+  let K' := ty.getAppArgs[4]!
+  let t := ty.appArg!
+  for d in ← getLCtx do
+    if d.isImplementationDetail then continue
+    let found ← forallTelescopeReducing (← instantiateMVars d.type) fun xs c => do
+      let c ← whnfR c
+      unless c.isAppOfArity ``KicsLean.KeyS 7 do return none
+      let f := c.appArg!.getAppFn
+      unless f.isFVar do return none
+      let K := c.getAppArgs[4]!
+      -- The same frame, or a frame the hypothesis quantifies (a general one): not fixed.
+      if K == K' || xs.contains K then return none
+      if (t.find? fun s => s.getAppFn == f).isSome then return some (← f.fvarId!.getUserName)
+      else return none
+    if let some f := found then return some f
+  return none
+
+@[tactic keysSharedTac] def evalKeysShared : Tactic.Tactic := fun stx => do
+  let ls : Array Ident := stx[2].getSepArgs.map (⟨·⟩)
+  let recIds : Array Ident :=
+    if stx[4].getNumArgs == 0 then #[] else stx[4][2].getSepArgs.map (⟨·⟩)
   let s ← saveState
   try
     Tactic.evalTactic (← `(tactic| cleap_keys [$ls,*]))
   catch ex =>
     s.restore
-    let names ← ls.getElems.mapM fun l => realizeGlobalConstNoOverloadWithInfo l
+    let names ← ls.mapM fun l => realizeGlobalConstNoOverloadWithInfo l
+    let recs ← recIds.mapM fun l => realizeGlobalConstNoOverloadWithInfo l
     let heads := keysHeads names
     let (_, g) ← (← Tactic.getMainGoal).intros
     -- No origin: nothing to share; the first attempt's error stands.
-    if (← origins (← getEnv) heads g).isEmpty then s.restore; throw ex
+    if (← origins (← getEnv) heads g recs).isEmpty then s.restore; throw ex
+    -- Set where a shared goal fails (an exception unwinds `let mut` updates, so a reference).
+    let fixed ← IO.mkRef (none : Option Name)
     try
-      let gs ← shareGoal (← getEnv) heads 8 g
+      let gs ← shareGoal (← getEnv) heads 8 g recs
       for sg in gs do
         if ← sg.isAssigned then continue
         Tactic.setGoals [sg]
-        Tactic.evalTactic (← `(tactic| cleap_keys [$ls,*]))
+        try Tactic.evalTactic (← `(tactic| cleap_keys [$ls,*]))
+        catch e =>
+          fixed.set (← fixedFrameCont? sg)
+          throw e
       Tactic.setGoals []
-    catch _ => s.restore; throw ex
+    catch _ =>
+      let f? ← fixed.get
+      s.restore
+      -- Step P16 (T3): a continuation used after a sharing step, its hypothesis at a fixed frame.
+      if let some f := f? then
+        throwError "key consistency: continuation hypothesis is stated at the fixed frame: `{f}` is used after a sharing step extended the frame{indentD ex.toMessageData}"
+      throw ex
 
 /-- `KeyS σ K R t`. -/
 def keysExpr (σ K R t : Expr) : MetaM Expr :=
@@ -365,6 +435,34 @@ def withKeysHyps {α : Type} (env : Environment) (σ K R : Expr) (xs : Array Exp
   termination_by xs.size - i
   go 0 #[]
 
+/-- `FrameExt K K'`. -/
+def frameExtExpr (K K' : Expr) : Expr := mkApp2 (mkConst ``KicsLean.FrameExt) K K'
+
+/-- The type of frames, `ID → Option LinAtom`. -/
+def frameTy : MetaM Expr :=
+  mkArrow (mkConst ``KicsLean.ID) (mkApp (mkConst ``Option [0]) (mkConst ``KicsLean.LinAtom))
+
+/-- **A group continuation's hypothesis over future frames** (step P16, Q1): `argKeys` stated at
+every frame `K'` that extends `K₀`, `∀ K', FrameExt K₀ K' → …`. -/
+def argKeysExt (env : Environment) (σ K₀ R x : Expr) : MetaM (Option Expr) := do
+  withLocalDeclD `K' (← frameTy) fun K' =>
+    withLocalDeclD `hK' (frameExtExpr K₀ K') fun hK' => do
+      match ← argKeys env σ K' R x with
+      | some t => return some (← mkForallFVars #[K', hK'] t)
+      | none => return none
+
+/-- `withKeysHyps` with every hypothesis over the frames that extend `K₀` (`argKeysExt`). -/
+def withKeysHypsExt {α : Type} (env : Environment) (σ K₀ R : Expr) (xs : Array Expr)
+    (k : Array Expr → MetaM α) (pre : String := "h") : MetaM α :=
+  let rec go (i : Nat) (hs : Array Expr) : MetaM α := do
+    if h : i < xs.size then
+      match ← argKeysExt env σ K₀ R xs[i] with
+      | some hty => withLocalDeclD (Name.mkSimple s!"{pre}{i}") hty fun hx => go (i + 1) (hs.push hx)
+      | none => go (i + 1) hs
+    else k hs
+  termination_by xs.size - i
+  go 0 #[]
+
 /-- Binds the valuation and the frame. -/
 def withSigmaK {α : Type} (k : Expr → Expr → MetaM α) : MetaM α := do
   let kTy ← mkArrow (mkConst ``KicsLean.ID)
@@ -388,6 +486,16 @@ def keysStmt (env : Environment) (f ty : Expr) : MetaM Expr :=
           mkForallFVars (xs ++ #[σ, K] ++ U?.toArray ++ hs) (← keysExpr σ K R (mkAppN f xs))
       if hasSupply then body none
       else withLocalDeclD `U (mkConst ``KicsLean.Region) fun U => body (some U)
+
+/-- `e` without its `i`-th leading binder, when the rest doesn't use it (`(e', false)`), else
+`(e, true)`. -/
+def dropUnusedBinder (e : Expr) (i : Nat) : Expr × Bool :=
+  match i, e with
+  | 0, .forallE _ _ b _ => if b.hasLooseBVar 0 then (e, true) else (b.lowerLooseBVars 1 1, false)
+  | i + 1, .forallE n d b bi =>
+    let (b', used) := dropUnusedBinder b i
+    (.forallE n d b' bi, used)
+  | _, _ => (e, true)
 
 /-- The walk's bookkeeping, for `predCallees` (its predicate is unused there). -/
 def keysWalkInfo : ScopeWalk where
@@ -423,7 +531,7 @@ def keysPlain (lift : Name) : CommandElabM Unit := do
 /-- The proofs of a group of units (each with `u.G` and `u.L`), as `predGroup`: (1) all bodies
 at once by structural induction on the scrutinee, in the frame; (2) the projections
 `u.G.keys`; (3) the fuel wrappers by induction on the fuel; (4) `u.L.keys`. -/
-def keysGroup (units : Array Name) : CommandElabM Unit := do
+def keysGroup (units : Array Name) (general : Bool := true) : CommandElabM Unit := do
   let env ← getEnv
   let m := units.size
   let gNames := units.map (· ++ `G)
@@ -441,8 +549,14 @@ def keysGroup (units : Array Name) : CommandElabM Unit := do
     let R ← regionOf params U
     withKeysHyps (pre := "hp") env σ K R params fun phs => do
       k (params ++ phs) (← keysExpr σ K R (mkAppN gc (common ++ params ++ #[x])))
-  -- 1. The bodies.
-  let (groupStmt, nCommon) ← liftTermElabM do
+  -- 1. The bodies. Step P16 (Q1): the group's continuations' hypotheses (`chs`) are stated over
+  -- every frame extending the starting one `K₀`, and the induction is at every such frame `K`
+  -- (`∀ K, FrameExt K₀ K → …`), so a body may use a continuation or a recursive call after a
+  -- sharing step has extended the frame (`shareGoal` composes the growth).
+  --
+  -- With `general := false` (the fallback, `emitKeys`): the statement before step P16, the
+  -- continuations' hypotheses at the fixed frame `K` and the induction at `K`.
+  let (groupStmt, nCommon, nHead) ← liftTermElabM do
     forallTelescopeReducing (← inferType g0) fun xs _ => do
       let nCommon := m + 1
       unless nCommon < xs.size do throwError "unexpected unit shape"
@@ -451,22 +565,38 @@ def keysGroup (units : Array Name) : CommandElabM Unit := do
       -- A pair scrutinee (step P12.3): the owner's lemmas for a matched pair (N5).
       unless (keysConnection? env scrTy).isSome || isKeysPair env scrTy do
         throwError "key consistency: scrutinee type `{scrTy}` has no key lemmas"
-      withSigmaK fun σ K => withLocalDeclD `U (mkConst ``KicsLean.Region) fun U =>
+      if !general then
+        return ← withSigmaK fun σ K => withLocalDeclD `U (mkConst ``KicsLean.Region) fun U =>
+          withLocalDeclD `x scrTy fun x => do
+          withLocalDeclD `hx (← keysExpr σ K regionBot x) fun hx => do
+            withKeysHyps (pre := "hc") env σ K U common fun chs => do
+              let conj ← gNames.mapM fun g => do
+                let gc ← mkConstWithLevelParams g
+                let tyj ← instantiateForall (← inferType gc) common
+                forallTelescopeReducing tyj fun ps _ =>
+                  unitBody gc common ps.pop x σ K U mkForallFVars
+              return (← mkForallFVars (common ++ #[σ, K, U, x, hx] ++ chs) (mkAnds conj.toList),
+                nCommon, nCommon + 4)
+      withSigmaK fun σ K₀ => withLocalDeclD `U (mkConst ``KicsLean.Region) fun U =>
+      withKeysHypsExt (pre := "hc") env σ K₀ U common fun chs => do
       withLocalDeclD `x scrTy fun x => do
+      withLocalDeclD `K (← frameTy) fun K => do
+      withLocalDeclD `hK (frameExtExpr K₀ K) fun hK => do
         withLocalDeclD `hx (← keysExpr σ K regionBot x) fun hx => do
-          withKeysHyps (pre := "hc") env σ K U common fun chs => do
             let conj ← gNames.mapM fun g => do
               let gc ← mkConstWithLevelParams g
               let tyj ← instantiateForall (← inferType gc) common
               forallTelescopeReducing tyj fun ps _ =>
                 unitBody gc common ps.pop x σ K U mkForallFVars
-            return (← mkForallFVars (common ++ #[σ, K, U, x, hx] ++ chs) (mkAnds conj.toList),
-              nCommon)
+            let inner ← mkForallFVars #[K, hK, hx] (mkAnds conj.toList)
+            return (← mkForallFVars (common ++ #[σ, K₀, U] ++ chs ++ #[x]) inner,
+              nCommon, nCommon + 3 + chs.size + 1)
   let unfoldG ← unfoldTac gIds
   let groupName := units[0]! ++ `G_keys_all
-  let names := freshIdents groupStmt (nCommon + 4)
+  let names := freshIdents groupStmt nHead
   let xId := names.back!
-  let close ← `(tactic| cleap_keys_shared [$lemmas,*])
+  let close ← if general then `(tactic| cleap_keys_shared [$lemmas,*] recursive_calls [$gIds,*])
+    else `(tactic| cleap_keys_shared [$lemmas,*])
   let inv ← `(tactic| cleap_keys_inv [$invs,*])
   liftTermElabM <| addTheorem groupName groupStmt (← `(Parser.Tactic.tacticSeq|
     intro $names*
@@ -476,22 +606,59 @@ def keysGroup (units : Array Name) : CommandElabM Unit := do
   -- 2. The projections `u.G.keys`, in the group statement's order.
   for j in [:m] do
     let gc ← liftTermElabM <| mkConstWithLevelParams gNames[j]!
-    let stmt ← liftTermElabM do
+    if !general then
+      -- The fallback: the projection before step P16, unchanged.
+      let stmt ← liftTermElabM do
+        forallTelescopeReducing (← inferType gc) fun xs _ => do
+          let common := xs[:nCommon].toArray
+          let params := xs[nCommon:xs.size - 1].toArray
+          let x := xs.back!
+          withSigmaK fun σ K => withLocalDeclD `U (mkConst ``KicsLean.Region) fun U => do
+            withLocalDeclD `hx (← keysExpr σ K regionBot x) fun hx => do
+              withKeysHyps (pre := "hc") env σ K U common fun chs => do
+                unitBody gc common params x σ K U fun bs concl =>
+                  mkForallFVars (common ++ #[σ, K, U, x, hx] ++ chs ++ bs) concl
+      let ns := freshIdents stmt
+      let headCount := (← liftTermElabM do
+        forallTelescopeReducing groupStmt fun ys _ => pure ys.size)
+      let headNs := ns[:headCount].toArray
+      let restNs := ns[headCount:].toArray
+      let app ← `($(mkCIdent groupName) $(headNs.map (⟨·.raw⟩))*)
+      let pr ← projTerm app j m
+      let body ← if restNs.isEmpty then pure pr else `($pr $(restNs.map (⟨·.raw⟩))*)
+      liftTermElabM <| addTheorem (gNames[j]! ++ `keys) stmt
+        (← `(Parser.Tactic.tacticSeq| intro $ns*; exact $body))
+      proofs := proofs.push (gNames[j]! ++ `keys)
+      continue
+    let (stmt, hasU) ← liftTermElabM do
       forallTelescopeReducing (← inferType gc) fun xs _ => do
         let common := xs[:nCommon].toArray
         let params := xs[nCommon:xs.size - 1].toArray
         let x := xs.back!
         withSigmaK fun σ K => withLocalDeclD `U (mkConst ``KicsLean.Region) fun U => do
           withLocalDeclD `hx (← keysExpr σ K regionBot x) fun hx => do
-            withKeysHyps (pre := "hc") env σ K U common fun chs => do
-              unitBody gc common params x σ K U fun bs concl =>
+            withKeysHypsExt (pre := "hc") env σ K U common fun chs => do
+              let st ← unitBody gc common params x σ K U fun bs concl =>
                 mkForallFVars (common ++ #[σ, K, U, x, hx] ++ chs ++ bs) concl
+              -- Step P16: a unit with a supply of its own doesn't use `U` when no continuation
+              -- needs it; it isn't bound then, so a caller leaves no region open.
+              return dropUnusedBinder st (nCommon + 2)
+    -- Step P16 (Q2): the projection is stated at its starting frame, the group theorem
+    -- instantiated at `K := K₀` (`FrameExt.refl`); its continuations' hypotheses are the general
+    -- ones (Q3: they are not inferred from fixed-frame ones).
     let ns := freshIdents stmt
-    let headCount := (← liftTermElabM do
-      forallTelescopeReducing groupStmt fun ys _ => pure ys.size)
-    let headNs := ns[:headCount].toArray
-    let restNs := ns[headCount:].toArray
-    let app ← `($(mkCIdent groupName) $(headNs.map (⟨·.raw⟩))*)
+    let nChs := nHead - nCommon - 4
+    let off := if hasU then 1 else 0
+    let cNs := ns[:nCommon].toArray
+    let σN := ns[nCommon]!
+    let kN := ns[nCommon + 1]!
+    let uT : Term ← if hasU then pure ⟨ns[nCommon + 2]!.raw⟩ else `(KicsLean.Region.bot)
+    let xN := ns[nCommon + 2 + off]!
+    let hxN := ns[nCommon + 3 + off]!
+    let chNs := ns[nCommon + 4 + off:nCommon + 4 + off + nChs].toArray
+    let restNs := ns[nCommon + 4 + off + nChs:].toArray
+    let app ← `($(mkCIdent groupName) $(cNs.map (⟨·.raw⟩))* $(⟨σN.raw⟩) $(⟨kN.raw⟩) $uT
+      $(chNs.map (⟨·.raw⟩))* $(⟨xN.raw⟩) $(⟨kN.raw⟩) (KicsLean.FrameExt.refl _) $(⟨hxN.raw⟩))
     let pr ← projTerm app j m
     let body ← if restNs.isEmpty then pure pr else `($pr $(restNs.map (⟨·.raw⟩))*)
     liftTermElabM <| addTheorem (gNames[j]! ++ `keys) stmt
@@ -570,10 +737,18 @@ def emitKeys (units : Array Name) (plain : Option Name) (lifts : Array Name) :
   let record (msg : String) : CommandElabM Unit :=
     for p in lifts ++ units.map (· ++ `L) do
       modifyEnv fun env => noKeysExt.addEntry env (p, msg)
-  let why? ← attempt do
-    match plain with
-    | some l => keysPlain l
-    | none => keysGroup units
+  -- Step P16: a group first with its continuations' hypotheses over future frames; where that
+  -- fails (a continuation that captures a parameter whose hypothesis is at a fixed frame, Q2),
+  -- with the statement before P16, so no group loses the keys it had.
+  -- The general attempt is labelled `u.keysGeneral` (an injected failure there tests the retry).
+  let why? ← match plain with
+    | some l => attempt (keysPlain l)
+    | none => do
+      match ← Atomic.attempt (units[0]! ++ `keysGeneral) (keysGroup units) (onError := (·.data)) with
+      | .ok () => pure none
+      | .error _ =>
+        -- Both failing, the reason recorded is the fallback's (the statement before P16).
+        attempt (keysGroup units (general := false))
   if let some why := why? then record why; return
   -- The query's premise; its failure (no `DemandBound` for the type) costs only `keyCons`.
   if let some l := plain then
@@ -750,6 +925,9 @@ def keysGapLocal (env : Environment) (n : Name) (why : String) :
     return (.missing, "a query's premise (`DemandBound`)", none)
   if let some c := keysCallee? why then return (.dependent, "", some c)
   if let some t := keysTypeCause? why then return (.missing, s!"no key lemmas: {t}", none)
+  -- Step P16 (T3): a continuation's hypothesis at a fixed frame, used after a sharing step.
+  if (why.splitOn "continuation hypothesis is stated at the fixed frame").length > 1 then
+    return (.missing, "a continuation hypothesis at a fixed frame", none)
   if why == "proof incomplete" then
     return (.missing, s!"a group's proof incomplete, in `{keysModuleOf env n}`", none)
   return (.missing, s!"the walk fails, in `{keysModuleOf env n}`", none)

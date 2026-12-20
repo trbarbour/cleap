@@ -95,6 +95,7 @@ import Cleap.Bridge.B8Refusals
 import Cleap.Bridge.P11Alias
 import Cleap.Bridge.P12Tests
 import Cleap.Bridge.P15Tests
+import Cleap.Bridge.P16Tests
 import Cleap.Bridge.P11Client
 import Cleap.Bridge.P11Mutants
 import Cleap.Bridge.P11Query
