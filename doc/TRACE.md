@@ -305,7 +305,7 @@ Step A1 serves L13 (constructive core) and L20 (auditable assumptions) through D
 | V4: an exception list that only shrinks; CI fails on a new dependency | L13, L20 | rule R9 of `lake exe audit` (`Audit/Main.lean`), list in `Audit/ExceptionData.lean`; F5 (`AuditFixtures/Classical.lean`), self-test list in `scripts/test-checks.sh`. Start: 121 declarations, 16 roots. End: empty |
 | V5, A1.3: remove the classical roots without weakening a statement | L13 | `wellScoped_add_alias` by the occurs check (`occursF_antitone`, `occursF_succ_canon`); `decidableMergeCase` (`aliasSpec`, `step_spec`); `Probe.decidableEqCut` (`bfs_eq`); local proofs replacing twelve classical core lemmas. `KicsLean`: 103 of 1,140 theorems needed `Classical.choice`, now 0 of 1,147 |
 | V6: no direct classical principle in migrated modules | L13 | `scripts/check-classical.sh` (C7), fixtures `AuditFixtures/ClassicalText.lean`, `AuditFixtures/ClassicalComments.lean` |
-| Step report | all of the above | `doc/reports/REPORT-A1.md` |
+| Step report | all of the above | `doc/reports/REPORT-A1-audit.md` |
 
 ## 15. Step S1: independent source rules (`doc/TASK-S1.md`)
 
@@ -2300,3 +2300,54 @@ Follows `doc/REVIEW-G3-NEG4-G4-V14-V15-P14-E8.md`. Design text only; eight brief
 | The user layer; a readable graph generated as an equivalence | Q26, L15, L17 | REPORT-V14 F6, REPORT-G4 F6; `doc/TASK-U1.md` |
 | Registration and rollback as two tests per elaborator; a client's view by name | D29, D42 | REPORT-E8 section 5; `doc/TASK-E9.md` |
 | Programs without keys in three classes; a search heuristic licenses no merging | Q24, L19 | REPORT-P14 F4; `doc/TASK-P15.md` |
+
+## 123. Step A1 (TASK-A1.md): absence by inversion, a library of rules; bounds with false and intervals
+
+Complete (A1.1 to A1.4); `doc/reports/REPORT-A1.md`. Indexed by a certificate tree (R1 not merged when the step began); NEG4's T7 pins follow the new translation.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| L1: each rule an inversion lemma with its exclusion over total values; one relation indexed by the certificate that proves it | D43 | `Cert`, `AbsRuleA`, `AbsRuleA.excl`, `AbsRuleA.ofAbsRule`, `Excl` (`Cleap/Bridge/AbsRules.lean`) |
+| L1: invariance under public agreement, every rule and one lemma per rule of C1 | D43, D41 | `invariant`, `fail_invariant`, `choice_invariant`, `guardJoint_invariant`, `letFree_invariant` |
+| A1.1, C1 (L2, L3, L4): failure, choice of two absent alternatives, jointly unsatisfiable leading atoms; a guard before an absent body | D43 | `fail_excl`, `choice_excl`, `leadAtoms`, `leadAtoms_holds`, `guardJoint_excl`, `guardBody_excl`; `c1_fail`, `c1_choice`, `c3_no_single`, T2 `t2` (`Cleap/Bridge/AbsTests.lean`) |
+| A1.2, C2 (L5): a private binding, one certificate for every admissible value, by a checked procedure on the atoms' bounds | D43, D9 | `letFree_excl`, `split`, `srcLin`, `srcLin_truth`, `Lin.meet`, `Lin.meetAll`, `Lin.isEmpty`, `bounds`, `jointEmpty`, `jointEmpty_sound`, `jointEmpty_complete` |
+| A1.2, C3: `let y := free; 1 ≤ y &> y ≤ 0 &> body` absent at every input, for any body | D43 | `c3_rule`, `c3_excl`, `c3_checker`, `c3_absent`, `c3_absent_spec`, `outer_checker`; T1 `t1_not_absent` |
+| A1.3, C4 (L6, L7): a pair without a total result; a match on a number variable by its selected branch | D43 | `pairFst_excl`, `pairSnd_excl`, `caseZero_excl`, `caseSucc_excl`; T3 `t3`, `c4_case`, `c4_caseSucc` |
+| The checker returns a certificate and the relation is proved at it | D43 | `guardHead?`, `absCert?`, `absCert?_sound`, `absCert?_excl`; `absNegA`, `absSpecA`, `absRunA`, `absent_of_cert`, `absent_numGraph` |
+| A1.4, C5 (L8): `Lin` with false and intervals; the complement a list of alternatives | D43 | `Lin.ff`, `Lin.iv`, `Lin.compl`, `Lin.compl_spec`, `Lin.negHolds_iff` (`Cleap/Bridge/NEG3Complement.lean`); `c5_compl` |
+| A1.4, C5 (L9, L10): an equality to a singleton or false; another ID refused; the decoding premise kept | D43, D9, D37 | `boundEq`, `divSingleton`, `boundEq_holds`, `boundRel`, `toLin`, `toLin_truth`, `ofLin`, `toLin_ofLin` (`Cleap/Bridge/NEG4Atom.lean`); T4 `t4`, `t4_meaning`, `c5_src`; T5 `t5_runtime`, `t5_source` |
+| T6: NEG4's and G4's absence tests unchanged | D43 | `Cleap/Bridge/NEG4Tests.lean`, `Cleap/Bridge/G4Query.lean` |
+| Criterion 1: no classical axiom | L13 | `#print axioms` pins (at most `propext`); `scripts/check-classical.sh` lists both new modules |
+
+## 122. Step G5 (TASK-G5.md): a private witness beside a public input
+
+Follows `doc/TASK-G5.md`; report `doc/reports/REPORT-G5.md`. G5.0 to G5.4 complete; G5.4 by hand (generation is a recorded follow-up, Fable's ruling).
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| What happens today, pinned: the number route accepts the example; the pair route refuses three shapes | G5.0 | `G5Query` §G5.0 (`le`, generated); `G5Pair` §G5.0 (`pqProj`, `pq`, `pqN`) |
+| Coverage in the order "each input, each answer, a compatible realisation"; the swapped order refuted | E1, G5.1, T1, T2 | `KicsLean.Graph.GraphCovers` (unchanged); `G5Query.rep_unique`, `t1_two`, `t1_three`, `t1_none`, `t1_different`, `WitnessFirst`, `not_witnessFirst` |
+| What an extension keeps | E2 | `GraphPair.PubExt` (`agree`, `earlier`, `dom`), `PubExt.earlier_of_agree` |
+| The rule with an extension; `env_at` its identity instance; `env_core`, `env_at` unchanged | E3, B1, G5.2, criterion 2 | `PairEnvJoint.CompletesUpTo`, `RealisesUpTo`, `env_ext`, `overAt`, `realises_at`, `env_at_of_ext`; `G5Query` (`type_of%` by `rfl`) |
+| The realisation of one private unknown keeping E2 | E2, E6, G5.2 | `GraphPair.overPriv`, `realises_priv`; on the example: `G5Query.le_ext` |
+| An extension that may change the public root: refused | T3 | `G5Query.t3_mutant_covers`, `t3_not_graph`, `t3_refused`, `t3_real` |
+| Soundness unchanged in shape; the private unknown existential | E4 | `GraphPair.graphSound_of_readers_priv`; `G5Pair.graphSoundP` |
+| Coverage with a private unknown, late rounds and stopping kept | E3, E5, G5.4 | `GraphPair.graphCovers_of_readers_ext`; `G5Pair.graphCoversP` |
+| The example, generated; the user's statements at each `x` | B2, G5.3 | `G5Query.le.soundAt`, `le.coversAt` (generated by the number route) |
+| An atom on a projection and a scalar unknown (reader) | B3, G5.4 | `PairEnvAtomMixed.postedTermsM`, `atom_readerM`, `scalar_read`, `GSAm`, `GCAm` |
+| The pair shape, by hand, with asymmetric data | B3 | `G5Pair.soundAtP`, `coversAtP`, `covers22`, `covers33`, `not_graph11`, `refused11` |
+| G4's tutorial and tests unchanged | T4 | full build (`G4Tutorial`, `G4Query` untouched) |
+
+## 127. Step E9 (TASK-E9.md): the new elaborators: registration, rollback, and what a client sees
+
+Complete; `doc/reports/REPORT-E9.md`. No statement changed; nothing renamed; no pin of generated code moved (coverage counts unchanged).
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| E9.1: the generator modules the inventory lists with the examples are enumerated; a module of `Cleap.Meta` or `Cleap.Bridge.*Gen*` with an entry point outside the enumeration fails | D29 (W1, criterion 1) | `exampleGeneratorModules`, `isGeneratorNamed`, `outOfScope`, `#registration_scope` (`Audit/Registration.lean`); 46 entry points and `#registration_complete` in `Cleap/Bridge/E9Tests.lean`; self-test `scripts/test-checks.sh` §6 |
+| T1: `#logic_pair_source` with a declaration left unrecorded fails the registration check; the fix passes | D29 | `cleap.test.dropRecord`, `Atomic.recordable`, `PairGen.addGenTheorem`; `E9Tests` |
+| E9.2: injected failures after the first declaration and after a bundle, inside the pair elaborators; rollback for the generators emitting one declaration | D29 (W1, W2) | `cleap.test.injectAt`, `Atomic.checkpoint` (`Cleap/Meta/Atomic.lean`), calls in `addGenTheorem` and `GraphGen.addGenDef`; `#e8_rollback … at "p"`, `injectionPoints`, `singleDeclarationGenerators`, `#e9_injection_complete` (`Cleap/Bridge/E8Rollback.lean`); T2 in `Cleap/Bridge/G4Query.lean` and `E5Registration.lean` |
+| E9.3: an importing client checks its claims, providers and generated declarations by name; equal counts with one changed line fail | D29, D42 (W3, W4) | `clientView`, `#client_expect`; T3 and T4 in `E9Tests` |
+| E9.4: test-only options set only in fixtures, by a text check that proves nothing about clients | D29 (W5) | `scripts/test-checks.sh` §10 with T5; `doc/CHECKS.md` CT2 |
+| E9.5: `statementDiff` says whether heads or argument counts differ, and shows both statements | D41 (W6) | `StmtMismatch`, `statementDiff`, `statementDiffLines` (`Cleap/Meta/Capability.lean`); T6 in `E9Tests`; pins in `CapabilityFixtures`, `ClaimsTypingTests` |
+| E9.6: a generated term with a matcher that belongs to no declaration is refused at emission | D29 (W7) | `checkNoOrphanMatcher` (`Cleap/Meta/PairTarget.lean`), called by `addGenTheorem`, `GraphGen.addGenDef`; `E9Tests` |

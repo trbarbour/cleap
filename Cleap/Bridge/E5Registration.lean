@@ -5,7 +5,8 @@ import Cleap.Tests.CapsuleCount
 import Audit.Registration
 import Cleap.Meta.PairTarget
 import Cleap.Bridge.RecSupply
--- Every generator module, so that `#registration_complete` enumerates all entry points (J3).
+-- Every generator module of the library list, so that `#registration_complete` (run in
+-- `Cleap/Bridge/E9Tests.lean`, which imports this module) enumerates all entry points (J3).
 import Cleap.Bridge.CaseRecIndexed
 import Cleap.Bridge.FaithfulProd
 import Cleap.Bridge.CoverJoint
@@ -665,6 +666,14 @@ info: registration: command `Cleap.Meta.«_aux_Cleap_Meta_Connect___elabRules_Cl
 #registration_check command Cleap.Meta.«_aux_Cleap_Meta_Connect___elabRules_Cleap_Meta_command#logic_connection__1» in
 #logic_connection Col
 
+-- Step E9 (doc/TASK-E9.md W1, criterion 1): a generator that emits one declaration owes a rollback check too.
+/--
+info: rollback: command `Cleap.Meta.«_aux_Cleap_Meta_Admissible___elabRules_Cleap_Meta_command#logic_witness__1»`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 1 declarations
+-/
+#guard_msgs in
+#e8_rollback command Cleap.Meta.«_aux_Cleap_Meta_Admissible___elabRules_Cleap_Meta_command#logic_witness__1» in
+#logic_witness Col
+
 /--
 info: Cleap.Bridge.E5Registration.Col.groundWitness := Col.r
 ---
@@ -1150,6 +1159,14 @@ result. -/
     N.succ r <|> N.succ (N.succ r)
 
 -- `#logic_rec_supply` (step V10): its equation with the model is a recorded generated proof.
+-- Step E9 (doc/TASK-E9.md W1, criterion 1): a generator that emits one declaration owes a rollback check too.
+/--
+info: rollback: command `Cleap.Meta.PairGen.«_aux_Cleap_Meta_PairTarget___elabRules_Cleap_Meta_PairGen_command#logic_rec_supply__1»`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 1 declarations
+-/
+#guard_msgs in
+#e8_rollback command Cleap.Meta.PairGen.«_aux_Cleap_Meta_PairTarget___elabRules_Cleap_Meta_PairGen_command#logic_rec_supply__1» in
+#logic_rec_supply e5addTwo
+
 /--
 info: Cleap.Bridge.E5Registration.e5addTwo.toRef_recS
 ---
@@ -1569,6 +1586,14 @@ open Cleap.Tests.CapsuleCount in
 theorem e5h_holeFree : HoleFreeRuns e5h.R := fun _ => NoVar.choice fun j => by
   rcases j with _ | _ | j <;> first | exact NoVar.zero | exact NoVar.fail
 
+-- Step E9 (doc/TASK-E9.md W1, criterion 1): a generator that emits one declaration owes a rollback check too.
+/--
+info: rollback: command `Cleap.Meta.elabCountGate`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 1 declarations
+-/
+#guard_msgs in
+#e8_rollback command Cleap.Meta.elabCountGate in
+count_gate e5h := e5h_holeFree
+
 /--
 info: registration: command `Cleap.Meta.elabCountGate`: recorded 1, types 0, source 0, auxiliaries 0, known 0, remainder 0
   recorded Cleap.Bridge.E5Registration.e5h.countGate (Cleap.Meta.gateDeclExt)
@@ -1656,58 +1681,7 @@ open Audit.Registration in
 open Audit.Registration in
 #guard missingChecks #[(.command, `a)] #[(.command, `a)] [`k] [`k] == []
 
-/--
-info: 42 entry points:
-  attribute logic_capability
-  attribute logic_evidence
-  attribute logic_narrowing
-  attribute logic_neg_claim
-  attribute logic_rigid
-  attribute logic_schedule
-  attribute logic_schedule_fact
-  attribute logic_view
-  deriving handler Cleap.Lifted
-  command Cleap.Meta.«_aux_Cleap_Meta_Admissible___elabRules_Cleap_Meta_command#logic_witness__1»
-  command Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules_Cleap_Meta_command#logic_capabilities__1»
-  command Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules_Cleap_Meta_command#logic_claims__1»
-  command Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules_Cleap_Meta_command#logic_encoding__1»
-  command Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules_Cleap_Meta_command#logic_evidence_census__1»
-  command Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules_Cleap_Meta_command#logic_instances__1»
-  command Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules_Cleap_Meta_command#logic_outcomes__1»
-  command Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules_Cleap_Meta_command#logic_owner_scanAll_1»
-  command Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules_Cleap_Meta_command#logic_record__1»
-  command Cleap.Meta.«_aux_Cleap_Meta_Connect___elabRules_Cleap_Meta_command#logic_connection__1»
-  command Cleap.Meta.«_aux_Cleap_Meta_Evidence___elabRules_Cleap_Meta_command#logic_evidence__1»
-  command Cleap.Meta.«_aux_Cleap_Meta_NegClaim___elabRules_Cleap_Meta_command#logic_neg_claims__1»
-  command Cleap.Meta.elabCountGate
-  command Cleap.Meta.elabCountGateAudit
-  command Cleap.Meta.elabCountGateReport
-  command Cleap.Meta.elabLogicAlts
-  command Cleap.Meta.elabLogicDef
-  command Cleap.Meta.elabLogicKeys
-  command Cleap.Meta.elabLogicLegal
-  command Cleap.Meta.elabLogicMutual
-  command Cleap.Meta.elabLogicTier
-  command Cleap.Meta.elabLogicTyping
-  command Cleap.Bridge.GraphGen.elabLogicGraph
-  command Cleap.Bridge.GraphGen.elabLogicGraphCovers
-  command Cleap.Bridge.GraphGen.elabLogicGraphSound
-  command Cleap.Bridge.Printer.elabLogicPrint
-  command Cleap.Meta.PairGen.«_aux_Cleap_Meta_PairTarget___elabRules_Cleap_Meta_PairGen_command#logic_rec_supply__1»
-  command Cleap.Meta.PairGen.«_aux_Cleap_Meta_PairTarget___elabRules_Cleap_Meta_PairGen_command#logic_target__1»
-  command Cleap.Meta.PairGen.elabLogicDeriveClaims
-  command Cleap.Meta.PairGen.elabLogicPairing
-  command Cleap.Meta.PairGen.elabLogicPairingCmpF
-  command Cleap.Meta.PairGen.elabLogicPairingQ
-  command Cleap.Meta.PairGen.elabLogicPairingSnd
--/
-#guard_msgs in
-#registration_entry_points
-
-/--
-info: registration: all 42 entry points of the generator have a passing registration fixture; 0 known unrecorded declarations, all met
--/
-#guard_msgs in
-#registration_complete
+-- The enumeration and `#registration_complete` run in `Cleap/Bridge/E9Tests.lean` since step E9.1,
+-- which imports these fixtures and those of the generator modules outside the library list.
 
 end Cleap.Bridge.E5Registration

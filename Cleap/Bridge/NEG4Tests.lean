@@ -339,20 +339,23 @@ def xLeNeg1 : KicsLean.LinAtom := ⟨[(.prog [0], 1)], 1, .le⟩
 /-- **T7.** `-x ≤ -1` translates to `x ≥ 1`, the bound of the runtime atom of `x ≥ 1`, with its
 meaning kept; its checked complement is `x ≤ 0`. -/
 theorem t7_negX : toLin (.prog [0]) negX = .ok (.ge 1) ∧
-    toLin (.prog [0]) (ofLin (.prog [0]) (.ge 1)) = .ok (.ge 1) ∧
-    (Lin.ge 1).compl = some (.le 0) ∧
+    ofLin (.prog [0]) (.ge 1) = some ⟨[(.prog [0], -1)], 1, .le⟩ ∧
+    (Lin.ge 1).compl = [.le 0] ∧
     ∀ σ : Valuation, negX.truth σ = true ↔
       ∃ n, KicsLean.N.L.decode (σ (.prog [0])) = some n ∧ 1 ≤ n :=
-  ⟨rfl, toLin_ofLin _ _, rfl, toLin_truth (b := .ge 1) rfl⟩
+  ⟨rfl, rfl, rfl, toLin_truth (b := .ge 1) rfl⟩
 
-/-- **T7.** `x ≤ -1` is refused by name: its naive translation `x ≤ -1` would leave the naturals,
-and the atom is false at every valuation. -/
-theorem t7_xLeNeg1 : toLin (.prog [0]) xLeNeg1 = .error .emptyOnNat ∧
+/-- **T7.** `x ≤ -1`: its naive translation `x ≤ -1` would leave the naturals. Until step A1 it was
+refused by name; since A1 (L8) it translates to *false*, and the atom is false at every
+valuation. -/
+theorem t7_xLeNeg1 : toLin (.prog [0]) xLeNeg1 = .ok .ff ∧
     ∀ σ : Valuation, xLeNeg1.truth σ = false :=
-  ⟨rfl, emptyOnNat_false (x := .prog [0]) rfl⟩
+  ⟨rfl, fun σ => Bool.eq_false_iff.mpr fun h =>
+    let ⟨_, _, hf⟩ := (toLin_truth (x := .prog [0]) (b := .ff) rfl σ).mp h; hf⟩
 
-/-- T7, the other refusals, by name: an equality, another ID, a coefficient that sums to zero. -/
-example : toLin (.prog [0]) ⟨[(.prog [0], 1)], 0, .eq⟩ = .error .equality ∧
+/-- T7, the refusals, by name: another ID, a coefficient that sums to zero; and (since step A1,
+L9) an equality at endpoint zero, translated to the singleton `0`. -/
+example : toLin (.prog [0]) ⟨[(.prog [0], 1)], 0, .eq⟩ = .ok (.iv 0 0) ∧
     toLin (.prog [0]) ⟨[(.prog [1], 1)], 0, .le⟩ = .error (.otherId (.prog [1])) ∧
     toLin (.prog [0]) ⟨[(.prog [0], 1), (.prog [0], -1)], 0, .le⟩ = .error .constant ∧
     toLin (.prog [0]) ⟨[(.prog [0], 2), (.prog [0], 1)], -7, .le⟩ = .ok (.le 2) :=

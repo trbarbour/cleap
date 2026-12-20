@@ -356,11 +356,29 @@ generator's output and are not a generator. Excluded by module (Fable's ruling, 
 two of them add nothing. -/
 def auditModules : List Name := [`Cleap.Meta.Audit, `Cleap.Meta.Inventory]
 
+/-- **Generator modules outside the library list** (step E9.1, doc/TASK-E9.md): the module inventory
+classifies them with the examples, since they build on the joint readers, which are not in the
+library's reusable bridge; their commands emit declarations all the same. `#logic_pair_source` and
+`#logic_pair_shape` (`Cleap.Meta.PairEnvEmit`), and the pair route of the three graph requests
+(`Cleap.Bridge.GraphGenPair`, step G4). `#registration_scope` fails on a module that declares an entry
+point, is named like a generator module (`isGeneratorNamed`), and is in neither list. -/
+def exampleGeneratorModules : List Name := [`Cleap.Bridge.GraphGenPair, `Cleap.Meta.PairEnvEmit]
+
 /-- The modules whose entry points are the generator's: generator and bridge modules of the library
-list (the bridge holds the pairing, `Cleap.Meta.PairGen`), minus the audit's. -/
+list (the bridge holds the pairing, `Cleap.Meta.PairGen`), minus the audit's, and the generator
+modules outside the library list (`exampleGeneratorModules`). -/
 def generatorModuleSet : NameSet :=
-  Cleap.Meta.Inventory.libraryEntries.foldl (init := {}) fun s (m, c, _) =>
+  let lib := Cleap.Meta.Inventory.libraryEntries.foldl (init := {}) fun s (m, c, _) =>
     if (c == .generator || c == .bridge) && !auditModules.contains m then s.insert m else s
+  exampleGeneratorModules.foldl (·.insert ·) lib
+
+/-- **Named like a generator module** (criterion 1 of doc/TASK-E9.md): a module of `Cleap.Meta`, or a
+module of `Cleap.Bridge` whose last component contains `Gen`. -/
+def isGeneratorNamed (m : Name) : Bool :=
+  (`Cleap.Meta).isPrefixOf m ||
+    ((`Cleap.Bridge).isPrefixOf m && match m with
+      | .str _ s => (s.splitOn "Gen").length > 1
+      | _ => false)
 
 /-- The module that declares `n`, if imported. -/
 def moduleOf? (env : Environment) (n : Name) : Option Name :=
@@ -384,6 +402,26 @@ def entryPoints : CoreM (Array EntryPoint) := do
   for (cls, _) in (← derivingHandlersRef.get).toList do
     if (`Cleap).isPrefixOf cls then out := out.push (.deriving, cls)
   return out.qsort fun a b => a.2.lt b.2 || (a.2 == b.2 && a.1.describe < b.1.describe)
+
+/-- **The scope of the enumeration** (step E9.1): the modules imported here that declare a command
+elaborator or an attribute, are named like a generator module, and are neither a generator module
+(`generatorModuleSet`) nor the audit's (`auditModules`), with what they declare. Empty when the
+enumeration sees every such module. -/
+def outOfScope : CoreM (List (Name × Name)) := do
+  let env ← getEnv
+  let gen := generatorModuleSet
+  let out? (n : Name) : Option (Name × Name) := (moduleOf? env n).bind fun m =>
+    if isGeneratorNamed m && !gen.contains m && !auditModules.contains m then some (m, n) else none
+  let mut out : Array (Name × Name) := #[]
+  let st := commandElabAttribute.ext.getState env
+  for (_, es) in st.table.toList do
+    for e in es do
+      if let some p := out? e.declName then
+        unless out.contains p do out := out.push p
+  for (_, impl) in (← attributeMapRef.get).toList do
+    if let some p := out? impl.ref then
+      unless out.contains p do out := out.push p
+  return (out.qsort fun a b => a.1.lt b.1 || (a.1 == b.1 && a.2.lt b.2)).toList
 
 /-- The entry points each passing `#registration_check` of this environment ran. -/
 initialize checkedExt : SimplePersistentEnvExtension EntryPoint (Array EntryPoint) ←
@@ -474,6 +512,15 @@ partial def firstAtom? (stx : Syntax) : Option String :=
 elab "#registration_entry_points" : command => do
   let es ← liftCoreM entryPoints
   logInfo m!"{es.size} entry points:\n{MessageData.joinSep (es.toList.map fun (k, n) => m!"  {k.describe} {n}") "\n"}"
+
+/-- `#registration_scope`: every imported module named like a generator module that declares an entry
+point is enumerated (step E9.1); a module outside `generatorModuleSet` and `auditModules` fails it,
+named with what it declares. -/
+elab "#registration_scope" : command => do
+  let out ← liftCoreM outOfScope
+  unless out.isEmpty do
+    throwError "registration: {out.length} entry point(s) in modules named like generator modules and outside the enumeration (add the module to `exampleGeneratorModules`, or to the library list):\n{"\n".intercalate (out.map fun (m, n) => s!"  {m}: {n}")}"
+  logInfo m!"registration: every imported module of `Cleap.Meta` and every `Cleap.Bridge.*Gen*` module that declares an entry point is enumerated ({exampleGeneratorModules.length} of them outside the library list: {exampleGeneratorModules})"
 
 /-- `#registration_complete`: every entry point has a passing check, every check names an entry point,
 and every known gap was met (J3, C3). -/
