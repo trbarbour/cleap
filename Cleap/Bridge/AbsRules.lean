@@ -1,5 +1,5 @@
 import Cleap.Bridge.NEG4Absence
-import Cleap.Bridge.NEG4Atom
+import Cleap.Bridge.LinBounds
 
 /-!
 # Cleap.Bridge.AbsRules: absence by inversion, a library of rules (step A1, A1.1–A1.3)
@@ -122,6 +122,69 @@ inductive Cert where
   /-- L6: a pair whose second component has no total result. -/
   | pairSnd (c : Cert)
   deriving DecidableEq, Repr
+
+/-- **The root of a certificate** (step R2, B2): the name of the rule at the top of the tree. A table
+names roots; proof trees are separate, and there may be many with one root. -/
+inductive Root where
+  | guardAtom
+  | guardProjAtom
+  | fail
+  | choice
+  | guardJoint
+  | guardBody
+  | letFree
+  | caseZero
+  | caseSucc
+  | pairFst
+  | pairSnd
+  deriving DecidableEq, Repr
+
+/-- The rule at the top of a certificate. -/
+def Cert.root : Cert → Root
+  | .guardAtom => .guardAtom
+  | .guardProjAtom => .guardProjAtom
+  | .fail => .fail
+  | .choice _ _ => .choice
+  | .guardJoint => .guardJoint
+  | .guardBody _ => .guardBody
+  | .letFree _ => .letFree
+  | .caseZero _ => .caseZero
+  | .caseSucc _ => .caseSucc
+  | .pairFst _ => .pairFst
+  | .pairSnd _ => .pairSnd
+
+/-- The user-visible label of a root. -/
+def Root.label : Root → String
+  | .guardAtom => "guardAtom"
+  | .guardProjAtom => "guardProjAtom"
+  | .fail => "fail"
+  | .choice => "choice"
+  | .guardJoint => "guardJoint"
+  | .guardBody => "guardBody"
+  | .letFree => "letFree"
+  | .caseZero => "caseZero"
+  | .caseSucc => "caseSucc"
+  | .pairFst => "pairFst"
+  | .pairSnd => "pairSnd"
+
+/-- Every root, in declaration order. -/
+def Root.all : List Root :=
+  [.guardAtom, .guardProjAtom, .fail, .choice, .guardJoint, .guardBody, .letFree, .caseZero,
+    .caseSucc, .pairFst, .pairSnd]
+
+theorem Root.mem_all (r : Root) : r ∈ Root.all := by cases r <;> decide
+
+/-- The roots used anywhere in a certificate, top first (for the message of B3: a root disabled
+in the table may still be used inside another rule's subproof). -/
+def Cert.roots : Cert → List Root
+  | .choice l r => .choice :: (l.roots ++ r.roots)
+  | .guardBody c => .guardBody :: c.roots
+  | .letFree c => .letFree :: c.roots
+  | .caseZero c => .caseZero :: c.roots
+  | .caseSucc c => .caseSucc :: c.roots
+  | .pairFst c => .pairFst :: c.roots
+  | .pairSnd c => .pairSnd :: c.roots
+  | c => [c.root]
 
 /-- **The rules of absence, indexed by certificate** (L1–L7). -/
 inductive AbsRuleA : {Γ : Ctx} → {a : Ty} → Cert → Env Γ → Tm Γ a → Prop where

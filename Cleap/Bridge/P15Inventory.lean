@@ -19,14 +19,14 @@ other evidence (Fable's ruling on P15.3: key consistency is the specific gap onl
 -/
 
 /--
-info: programs without keys at P15 (main 359c486 + P15.3): 212
-  inapplicable 87, missing proof 76, dependent 49 (sum 212)
-  missing proof: with other evidence 18, no other evidence 58
+info: programs without keys at P15 (main 359c486 + P15.3): 215
+  inapplicable 87, missing proof 77, dependent 51 (sum 215)
+  missing proof: with other evidence 19, no other evidence 58
   cause: missing + dependent, of which with mono/legal/good/typed
     no key lemmas: type `List.L`: 21 + 16, 0/0/0/0
     no key lemmas: a type parameter (`α : Type`): 5 + 6, 0/0/0/0
+    the walk fails, in `Cleap.Bridge.V10Tests`: 1 + 5, 6/3/3/2
     no key lemmas: a pair of types without key lemmas: 2 + 4, 0/0/0/0
-    the walk fails, in `Cleap.Bridge.V10Tests`: 1 + 4, 5/2/2/2
     the walk fails, in `Cleap.Bridge.V2Regressions`: 1 + 4, 5/2/5/2
     no key lemmas: type `Cleap.Tests.Shapes.T.L`: 17 + 3, 0/0/0/0
     a group's proof incomplete, in `Cleap.Bridge.V7Tests`: 1 + 2, 3/0/0/0
@@ -39,6 +39,7 @@ info: programs without keys at P15 (main 359c486 + P15.3): 212
     a group's proof incomplete, in `Cleap.Bridge.ExtractRecTests`: 1 + 1, 2/0/0/0
     a group's proof incomplete, in `Cleap.Bridge.S10Surface`: 1 + 1, 2/1/2/1
     a group's proof incomplete, in `Cleap.Tests.CapsuleCount`: 1 + 1, 2/0/2/0
+    the walk fails, in `Cleap.Bridge.E5Registration`: 1 + 1, 2/2/2/1
     no key lemmas: type `Cleap.Tests.RegressTypes.Tree.L`: 2 + 0, 0/0/0/0
     a group's proof incomplete, in `Cleap.Bridge.E5Registration`: 1 + 0, 1/0/0/0
     a group's proof incomplete, in `Cleap.Tests.Capsule`: 1 + 0, 1/1/1/0

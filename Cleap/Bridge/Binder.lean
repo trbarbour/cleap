@@ -212,6 +212,16 @@ theorem coversAt_binders_dec {S : TypingCtx} {s : Sel} {X : Interface}
 
 end D2
 
+/-! ## B10 of step R2: the converse decoding law, a capability -/
+
+/-- **The converse decoding law** (step R2, B10 of doc/TASK-R2.md): every admissible valuation, in a
+typing context where the binder is typed, decodes to a total value. With `Binder.dec_set` it gives
+`Total u ↔ ∃ σ, Dom … σ ∧ dec σ = u` (`NegQuery.total_iff`). A capability, not a law: a binder that
+has it says so. -/
+structure Binder.Exhaustive {t : Ty} (b : Binder t) : Prop where
+  dec_total : ∀ {S : TypingCtx} {σ : Valuation}, b.Typed S → KicsLean.Admissible S σ →
+    Total (b.dec σ)
+
 /-! ## The number binder (U3) -/
 
 /-- **The number binder at a root** `p`: footprint `[p]`, decoded by the root's numeral, realised by
@@ -378,6 +388,19 @@ def holeB (p : List Nat) : Binder a where
     show (if q = p then _ else f q) = f q
     rw [if_neg (fun e => hq (by rw [e]; exact List.mem_singleton_self p))]
 
+/-- **B10 of step R2 for a hole binder**: at an admissible valuation where the root is typed, the
+root holds the ground term of a value (`HoleScalar.gr_onto`), and the hole decodes to its encoding,
+which is total. -/
+theorem holeB_exhaustive (p : List Nat) : (holeB α (a := a) p).Exhaustive where
+  dec_total {S σ} hT hA := by
+    have hc : KicsLean.typeCodeOf S (.prog p) = some (HoleScalar.code α) := by
+      show (match S p with | some (.data s) => some s | _ => none) = _
+      rw [show S p = some (.data (HoleScalar.code α)) from hT]
+    obtain ⟨u, hu⟩ := HoleScalar.gr_onto (α := α) _ (hA.2 _ _ hc)
+    show Total (Cleap.Bridge.PairEnv.valOf σ (HoleScalar.hole (α := α) (.prog p)))
+    rw [Cleap.Bridge.PairEnvKit.valOf_hole (α := α) hu]
+    exact Faithful.total u
+
 end Hole
 
 /-- **The pair binder at a root** `p`: the hole binder of the pair of numbers. Its decoder is `pairAt`
@@ -385,6 +408,11 @@ end Hole
 def pairB (p : List Nat) : Binder (.pair .nat .nat) := holeB (Prod.L Cleap.Std.N.L Cleap.Std.N.L) p
 
 theorem pairB_dec (p : List Nat) (σ : Valuation) : (pairB p).dec σ = pairAt σ p := rfl
+
+/-- **B10 for the pair binder** (step R2, C3): every admissible valuation where the pair root is
+typed decodes to a total pair. -/
+theorem pairB_exhaustive (p : List Nat) : (pairB p).Exhaustive :=
+  holeB_exhaustive (Prod.L Cleap.Std.N.L Cleap.Std.N.L) p
 
 /-- The binders of the one public pair. -/
 def pairBinders (p : List Nat) : Binders [⟨0, .pair .nat .nat⟩] := (pairB p, ())

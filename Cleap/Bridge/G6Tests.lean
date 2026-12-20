@@ -175,11 +175,12 @@ added: [Cleap.Bridge.G6Tests.qg.graphCovers,
 
 /-! ### T3: a refusal of the joint readers carries the graph command's name -/
 
-/-- An atom on the second binder: the joint readers refuse it (G5.0). -/
-@[logic] def qs : N × N := let p : N × N := free; let y : N := free; atom!(p.1 ≤ y) &> (y, y)
+/-- An atom on fields of two pairs: the joint readers refuse it. (Until step G7 the fixture was an
+atom on the second binder, G5.0's shape, which the joint route now reads.) -/
+@[logic] def qs : N × N := let p : N × N := free; let r : N × N := free; atom!(p.1 ≤ r.1) &> p
 
 /--
-error: #logic_graph: the pair's joint readers (as for `#logic_pair_source`) refuse: an atom whose term is not the projected value
+error: #logic_graph: the pair's joint readers (as for `#logic_pair_source`) refuse: an atom on fields of two pairs (the joint route reads one pair per atom)
 -/
 #guard_msgs in
 #logic_graph qs public p

@@ -2691,7 +2691,11 @@ theorem covers_instantiateR {rb : List (String × VSum)} {b : Bindings} {sum out
 /-! ### Comparison up to identities (T4a) and ownership up to renaming (F4) -/
 
 /-- Two summaries list the same uses (subregion and kind), whatever their identities and order:
-the emission (`#logic_summary`) and the walker number occurrences differently. -/
+the emission (`#logic_summary`) and the walker number occurrences differently. **Multiset-only**
+(step V17.1): identities are erased, so the prefix relation between identities, repeated references
+and origins are not compared; `SameHistory` compares those (`sameUses_of_sameHistory`, and the
+converse on flat records, `sameHistory_of_sameUses`; `V10Tests.v17_t1` is a pair this accepts and that
+refuses). -/
 def sameUses (a b : Summary) : Bool :=
   (a.map fun u => (u.path, u.kind)).isPerm (b.map fun u => (u.path, u.kind))
 
@@ -2710,6 +2714,859 @@ cover the other's site). -/
 def ConformsRef (c : List Nat → KicsLean.N.L → KicsLean.N.L) (desc : Summary) : Prop :=
   ∀ (t : List Nat) (x : KicsLean.N.L) {j : ID} {bs : List Nat},
     Exposes (c t x) j bs → Mentions x (rootOf j) ∨ Covers desc t (rootOf j)
+
+
+/-! ## Step V17: what identifies a use (doc/TASK-V17.md)
+
+Three claims about a summary are kept apart (R1), each with its own check and name; none is used
+as evidence for another:
+
+* **equal outputs**: two constructions compute the same terms (`mutConst_eq_addTwo` in
+  `V10Tests` holds of two constructions with different histories);
+* **inclusion of exposed sites**: every site a construction exposes is covered by the summary
+  (`Covers`, `ConformsRef`, both allowing overcoverage);
+* **exact construction history**: two summaries list the same uses with the same identity
+  structure, up to a consistent renaming of identities (`SameHistory`, this section).
+
+`sameUses` is the coarse comparison: a multiset of subregions and kinds, identities erased. -/
+
+/-- `List.perm_cons_erase` without `Classical.choice` (the core lemma depends on it). -/
+theorem perm_cons_erase_nc {α : Type} [BEq α] [LawfulBEq α] {a : α} : ∀ {l : List α}, a ∈ l → l.Perm (a :: l.erase a)
+  | [], h => by cases h
+  | b :: t, h => by
+    unfold List.erase
+    cases hb : b == a with
+    | true => rw [eq_of_beq hb]
+    | false =>
+      have hne : b ≠ a := fun e => by rw [e, beq_self_eq_true] at hb; cases hb
+      have ht : a ∈ t := (List.mem_cons.mp h).resolve_left (Ne.symm hne)
+      exact ((perm_cons_erase_nc ht).cons b).trans (.swap a b _)
+/-- `List.isPerm_iff`, one direction, without `Classical.choice`. -/
+theorem isPerm_sound {α : Type} [BEq α] [LawfulBEq α] : ∀ {l₁ l₂ : List α}, l₁.isPerm l₂ = true → l₁.Perm l₂
+  | [], l₂, h => by
+    cases l₂ with
+    | nil => exact .nil
+    | cons _ _ => simp [List.isPerm] at h
+  | a :: l₁, l₂, h => by
+    simp only [List.isPerm, Bool.and_eq_true] at h
+    have ha : a ∈ l₂ := List.contains_iff_mem.mp h.1
+    exact ((isPerm_sound h.2).cons a).trans (perm_cons_erase_nc ha).symm
+theorem isPerm_complete {α : Type} [BEq α] [LawfulBEq α] : ∀ {l₁ l₂ : List α}, l₁.Perm l₂ → l₁.isPerm l₂ = true
+  | [], l₂, h => by rw [← List.Perm.nil_eq h]; rfl
+  | a :: l₁, l₂, h => by
+    have ha : a ∈ l₂ := h.mem_iff.mp List.mem_cons_self
+    simp only [List.isPerm, Bool.and_eq_true]
+    exact ⟨List.contains_iff_mem.mpr ha, isPerm_complete ((h.trans (perm_cons_erase_nc ha)).cons_inv)⟩
+theorem isPerm_iff_nc {α : Type} [BEq α] [LawfulBEq α] {l₁ l₂ : List α} : l₁.isPerm l₂ = true ↔ l₁.Perm l₂ :=
+  ⟨isPerm_sound, isPerm_complete⟩
+
+/-! ### V17.1: comparison up to a consistent renaming (R2, R3, L1) -/
+
+/-- The originating binding of each identity (`u.origins`, step V16.5). -/
+abbrev Origins := List (List Nat × String)
+
+/-- A use with its identity renamed. -/
+def renameUse (ρ : List Nat → List Nat) (u : Use) : Use := { u with ident := ρ u.ident }
+
+/-- An origin with its identity renamed. -/
+def renameOrigin (ρ : List Nat → List Nat) (o : List Nat × String) : List Nat × String := (ρ o.1, o.2)
+
+/-- **A consistent renaming (R2).** `ρ` maps the record `(a, oa)` onto `(b, ob)`: it is injective
+on `a`'s identities (so repeated references to one identity, and only those, stay repeated); it
+preserves and reflects the prefix relation between identities (a callee's entries stay under
+their delegation); every origin names an identity of `a`; and renaming gives `b` and `ob` up to
+order, with subregions and kinds unchanged. -/
+structure Renames (ρ : List Nat → List Nat) (a : Summary) (oa : Origins) (b : Summary) (ob : Origins) :
+    Prop where
+  inj : ∀ u ∈ a, ∀ v ∈ a, ρ u.ident = ρ v.ident → u.ident = v.ident
+  prefixes : ∀ u ∈ a, ∀ v ∈ a, (u.ident <+: v.ident ↔ ρ u.ident <+: ρ v.ident)
+  originsIn : ∀ o ∈ oa, ∃ u ∈ a, u.ident = o.1
+  uses : (a.map (renameUse ρ)).Perm b
+  origins : (oa.map (renameOrigin ρ)).Perm ob
+
+/-- **Same construction history (R2)**: some consistent renaming maps one record onto the other. -/
+def SameHistory (a : Summary) (oa : Origins) (b : Summary) (ob : Origins) : Prop :=
+  ∃ ρ, Renames ρ a oa b ob
+
+/-- A record whose origins name identities of its summary. -/
+def OriginsIn (a : Summary) (oa : Origins) : Prop := ∀ o ∈ oa, ∃ u ∈ a, u.ident = o.1
+
+theorem renameUse_id (u : Use) : renameUse id u = u := rfl
+
+theorem renameUse_comp (ρ σ : List Nat → List Nat) (u : Use) :
+    renameUse σ (renameUse ρ u) = renameUse (σ ∘ ρ) u := rfl
+
+theorem renameOrigin_comp (ρ σ : List Nat → List Nat) (o : List Nat × String) :
+    renameOrigin σ (renameOrigin ρ o) = renameOrigin (σ ∘ ρ) o := rfl
+
+/-- Repeated references are preserved and reflected: two uses share an identity exactly when
+their images do. -/
+theorem Renames.ident_eq_iff {ρ : List Nat → List Nat} {a b : Summary} {oa ob : Origins}
+    (h : Renames ρ a oa b ob) {u v : Use} (hu : u ∈ a) (hv : v ∈ a) :
+    u.ident = v.ident ↔ ρ u.ident = ρ v.ident :=
+  ⟨fun e => by rw [e], h.inj u hu v hv⟩
+
+/-- Every use of the target is the image of a use of the source. -/
+theorem Renames.mem_target {ρ : List Nat → List Nat} {a b : Summary} {oa ob : Origins}
+    (h : Renames ρ a oa b ob) {w : Use} (hw : w ∈ b) : ∃ u ∈ a, w = renameUse ρ u := by
+  obtain ⟨u, hu, e⟩ := List.mem_map.mp (h.uses.mem_iff.mpr hw)
+  exact ⟨u, hu, e.symm⟩
+
+theorem sameHistory_refl {a : Summary} {oa : Origins} (h : OriginsIn a oa) : SameHistory a oa a oa :=
+  ⟨id, { inj := fun _ _ _ _ e => e, prefixes := fun _ _ _ _ => Iff.rfl, originsIn := h,
+         uses := by
+           have : a.map (renameUse id) = a := by
+             conv => rhs; rw [← List.map_id a]
+             rfl
+           rw [this],
+         origins := by
+           have : oa.map (renameOrigin id) = oa := by
+             conv => rhs; rw [← List.map_id oa]
+             rfl
+           rw [this] }⟩
+
+/-- The inverse of a renaming on the identities of `a`: the identity of the first use of `a` that
+`ρ` sends to `y`. -/
+def invOn (a : Summary) (ρ : List Nat → List Nat) (y : List Nat) : List Nat :=
+  match a.find? (fun u => ρ u.ident == y) with
+  | some u => u.ident
+  | none => y
+
+theorem invOn_left {ρ : List Nat → List Nat} {a : Summary}
+    (hinj : ∀ u ∈ a, ∀ v ∈ a, ρ u.ident = ρ v.ident → u.ident = v.ident) {u : Use} (hu : u ∈ a) :
+    invOn a ρ (ρ u.ident) = u.ident := by
+  unfold invOn
+  split
+  · rename_i w hw
+    have hwm := List.mem_of_find?_eq_some hw
+    have hwp := List.find?_some hw
+    exact hinj w hwm u hu (eq_of_beq hwp)
+  · rename_i hn
+    exact absurd (beq_iff_eq.mpr rfl) (List.find?_eq_none.mp hn u hu)
+
+theorem sameHistory_symm {a b : Summary} {oa ob : Origins} :
+    SameHistory a oa b ob → SameHistory b ob a oa := by
+  rintro ⟨ρ, h⟩
+  have hl := fun {u} (hu : u ∈ a) => invOn_left h.inj hu
+  refine ⟨invOn a ρ, { inj := ?_, prefixes := ?_, originsIn := ?_, uses := ?_, origins := ?_ }⟩
+  · intro u' hu' v' hv' e
+    obtain ⟨u, hu, rfl⟩ := h.mem_target hu'
+    obtain ⟨v, hv, rfl⟩ := h.mem_target hv'
+    simp only [renameUse] at e ⊢
+    rw [hl hu, hl hv] at e
+    rw [e]
+  · intro u' hu' v' hv'
+    obtain ⟨u, hu, rfl⟩ := h.mem_target hu'
+    obtain ⟨v, hv, rfl⟩ := h.mem_target hv'
+    simp only [renameUse]
+    rw [hl hu, hl hv]
+    exact (h.prefixes u hu v hv).symm
+  · intro o' ho'
+    obtain ⟨o, ho, rfl⟩ := List.mem_map.mp (h.origins.mem_iff.mpr ho')
+    obtain ⟨u, hu, e⟩ := h.originsIn o ho
+    exact ⟨renameUse ρ u, h.uses.mem_iff.mp (List.mem_map_of_mem hu), by simp [renameUse, renameOrigin, e]⟩
+  · have hm := h.uses.map (renameUse (invOn a ρ))
+    rw [List.map_map] at hm
+    have : a.map (renameUse (invOn a ρ) ∘ renameUse ρ) = a := by
+      conv => rhs; rw [← List.map_id a]
+      refine List.map_congr_left fun u hu => ?_
+      show renameUse (invOn a ρ) (renameUse ρ u) = u
+      simp only [renameUse, hl hu]
+    rw [this] at hm
+    exact hm.symm
+  · have hm := h.origins.map (renameOrigin (invOn a ρ))
+    rw [List.map_map] at hm
+    have : oa.map (renameOrigin (invOn a ρ) ∘ renameOrigin ρ) = oa := by
+      conv => rhs; rw [← List.map_id oa]
+      refine List.map_congr_left fun o ho => ?_
+      obtain ⟨u, hu, e⟩ := h.originsIn o ho
+      show renameOrigin (invOn a ρ) (renameOrigin ρ o) = o
+      show (invOn a ρ (ρ o.1), o.2) = o
+      rw [← e, hl hu, e]
+    rw [this] at hm
+    exact hm.symm
+
+theorem sameHistory_trans {a b c : Summary} {oa ob oc : Origins} :
+    SameHistory a oa b ob → SameHistory b ob c oc → SameHistory a oa c oc := by
+  rintro ⟨ρ, h₁⟩ ⟨σ, h₂⟩
+  have hb : ∀ {u}, u ∈ a → renameUse ρ u ∈ b := fun hu => h₁.uses.mem_iff.mp (List.mem_map_of_mem hu)
+  refine ⟨σ ∘ ρ, { inj := ?_, prefixes := ?_, originsIn := h₁.originsIn, uses := ?_, origins := ?_ }⟩
+  · intro u hu v hv e
+    exact h₁.inj u hu v hv (h₂.inj _ (hb hu) _ (hb hv) e)
+  · intro u hu v hv
+    exact (h₁.prefixes u hu v hv).trans (h₂.prefixes _ (hb hu) _ (hb hv))
+  · have := (h₁.uses.map (renameUse σ)).trans h₂.uses
+    rwa [List.map_map] at this
+  · have := (h₁.origins.map (renameOrigin σ)).trans h₂.origins
+    rwa [List.map_map] at this
+
+/-- The subregion and kind of a use: what `sameUses` compares. -/
+def pathKind (u : Use) : List Nat × UseKind := (u.path, u.kind)
+
+theorem sameUses_iff {a b : Summary} : sameUses a b = true ↔ (a.map pathKind).Perm (b.map pathKind) :=
+  isPerm_iff_nc
+
+/-- **L1: same history implies the coarse comparison.** -/
+theorem sameUses_of_sameHistory {a b : Summary} {oa ob : Origins} (h : SameHistory a oa b ob) :
+    sameUses a b = true := by
+  obtain ⟨ρ, h⟩ := h
+  rw [sameUses_iff]
+  have := h.uses.map pathKind
+  rwa [List.map_map] at this
+
+/-! #### The converse for flat records of fresh identities (R3) -/
+
+/-- **Flat (R3's premise)**: every use has an identity of its own, and no identity extends
+another: a flat list of fresh, independent identities. -/
+def Flat (a : Summary) : Prop :=
+  (a.map Use.ident).Nodup ∧ ∀ u ∈ a, ∀ v ∈ a, u.ident <+: v.ident → u.ident = v.ident
+
+/-- `Flat`, decided. -/
+def flatB (a : Summary) : Bool :=
+  decide (a.map Use.ident).Nodup && a.all fun u => a.all fun v => !u.ident.isPrefixOf v.ident || u.ident == v.ident
+
+theorem flat_of_flatB {a : Summary} (h : flatB a = true) : Flat a := by
+  simp only [flatB, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true, Bool.or_eq_true,
+    Bool.not_eq_true', beq_iff_eq] at h
+  refine ⟨h.1, fun u hu v hv hp => ?_⟩
+  rcases h.2 u hu v hv with h' | h'
+  · rw [List.isPrefixOf_iff_prefix.mpr hp] at h'; cases h'
+  · exact h'
+
+/-- `OriginsIn`, decided. -/
+def originsInB (a : Summary) (oa : Origins) : Bool := oa.all fun o => a.any (·.ident == o.1)
+
+theorem originsIn_of_originsInB {a : Summary} {oa : Origins} (h : originsInB a oa = true) : OriginsIn a oa := by
+  intro o ho
+  obtain ⟨u, hu, e⟩ := List.any_eq_true.mp (List.all_eq_true.mp h o ho)
+  exact ⟨u, hu, by simpa using e⟩
+
+theorem exists_perm_of_map_perm {α β : Type} {f : α → β} :
+    ∀ {m n : List β}, m.Perm n → ∀ {l : List α}, l.map f = m → ∃ l' : List α, l'.Perm l ∧ l'.map f = n := by
+  intro m n h
+  induction h with
+  | nil => intro l hl; exact ⟨l, .refl _, hl⟩
+  | cons x _ ih =>
+    intro l hl
+    match l, hl with
+    | a :: l₀, hl =>
+      simp only [List.map_cons, List.cons.injEq] at hl
+      obtain ⟨l', hp, he⟩ := ih hl.2
+      exact ⟨a :: l', hp.cons a, by simp [he, hl.1]⟩
+  | swap x y l₁ =>
+    intro l hl
+    match l, hl with
+    | a :: b :: l₀, hl =>
+      simp only [List.map_cons, List.cons.injEq] at hl
+      exact ⟨b :: a :: l₀, .swap a b l₀, by simp [hl.1, hl.2.1, hl.2.2]⟩
+  | trans _ _ ih₁ ih₂ =>
+    intro l hl
+    obtain ⟨l₁, hp₁, he₁⟩ := ih₁ hl
+    obtain ⟨l₂, hp₂, he₂⟩ := ih₂ he₁
+    exact ⟨l₂, hp₂.trans hp₁, he₂⟩
+
+theorem inj_of_nodup_map {α β : Type} {f : α → β} :
+    ∀ {l : List α}, (l.map f).Nodup → ∀ {x y : α}, x ∈ l → y ∈ l → f x = f y → x = y
+  | [], _, _, _, hx, _, _ => by cases hx
+  | a :: l, hn, x, y, hx, hy, e => by
+    rw [List.map_cons, List.nodup_cons] at hn
+    rcases List.mem_cons.mp hx with rfl | hx' <;> rcases List.mem_cons.mp hy with rfl | hy'
+    · rfl
+    · exact absurd (e ▸ List.mem_map_of_mem hy') hn.1
+    · exact absurd (e.symm ▸ List.mem_map_of_mem hx') hn.1
+    · exact inj_of_nodup_map hn.2 hx' hy' e
+
+/-- The renaming that reads identities off two aligned lists. -/
+def zipRen (a b : Summary) (x : List Nat) : List Nat :=
+  (((a.map Use.ident).zip (b.map Use.ident)).lookup x).getD x
+
+theorem zipRen_aligned : ∀ {a b : Summary}, (a.map Use.ident).Nodup → a.map pathKind = b.map pathKind →
+    a.map (renameUse (zipRen a b)) = b
+  | [], [], _, _ => rfl
+  | [], _ :: _, _, h => by cases h
+  | _ :: _, [], _, h => by cases h
+  | u :: as, v :: bs, hn, h => by
+    rw [List.map_cons, List.nodup_cons] at hn
+    simp only [List.map_cons, List.cons.injEq] at h
+    have hpk : u.path = v.path ∧ u.kind = v.kind := by
+      have := h.1; simp only [pathKind, Prod.mk.injEq] at this; exact this
+    have hrest : as.map (renameUse (zipRen (u :: as) (v :: bs))) = as.map (renameUse (zipRen as bs)) := by
+      refine List.map_congr_left fun w hw => ?_
+      have hne : (w.ident == u.ident) = false := by
+        simp only [beq_eq_false_iff_ne, ne_eq]
+        intro e; exact hn.1 (e ▸ List.mem_map_of_mem hw)
+      simp only [renameUse, zipRen, List.map_cons, List.zip_cons_cons, List.lookup, hne]
+    rw [List.map_cons, hrest, zipRen_aligned hn.2 h.2]
+    have : renameUse (zipRen (u :: as) (v :: bs)) u = v := by
+      cases u; cases v
+      simp only [renameUse, zipRen, List.map_cons, List.zip_cons_cons, List.lookup, beq_iff_eq.mpr rfl,
+        Option.getD_some, Use.mk.injEq]
+      exact ⟨trivial, hpk.1, hpk.2⟩
+    rw [this]
+
+/-- **L1, R3's converse**: on flat records with no origins, the multiset comparison is enough. -/
+theorem sameHistory_of_sameUses {a b : Summary} (ha : Flat a) (hb : Flat b) (h : sameUses a b = true) :
+    SameHistory a [] b [] := by
+  rw [sameUses_iff] at h
+  obtain ⟨a', hp, he⟩ := exists_perm_of_map_perm h rfl
+  have hn' : (a'.map Use.ident).Nodup := ((hp.map Use.ident).nodup_iff).mpr ha.1
+  have hal := zipRen_aligned hn' he
+  let ρ := zipRen a' b
+  have huses : (a.map (renameUse ρ)).Perm b := hal ▸ (hp.symm.map _)
+  have hbm : ∀ {u}, u ∈ a → renameUse ρ u ∈ b := fun hu => huses.mem_iff.mp (List.mem_map_of_mem hu)
+  have hinj : ∀ u ∈ a, ∀ v ∈ a, ρ u.ident = ρ v.ident → u.ident = v.ident := by
+    intro u hu v hv e
+    have hbn : ((a'.map (renameUse ρ)).map Use.ident).Nodup := by rw [hal]; exact hb.1
+    rw [List.map_map] at hbn
+    have := inj_of_nodup_map hbn (hp.mem_iff.mpr hu) (hp.mem_iff.mpr hv) e
+    rw [this]
+  refine ⟨ρ, { inj := hinj, prefixes := ?_, originsIn := by simp, uses := huses, origins := by simp }⟩
+  intro u hu v hv
+  constructor
+  · intro hpre
+    rw [ha.2 u hu v hv hpre]; exact List.prefix_refl _
+  · intro hpre
+    have := hb.2 _ (hbm hu) _ (hbm hv) hpre
+    rw [hinj u hu v hv this]; exact List.prefix_refl _
+
+/-! #### A checker: candidate renamings, each verified -/
+
+/-- A finite renaming, applied: identities not listed are kept. -/
+def applyRen (P : List (List Nat × List Nat)) (x : List Nat) : List Nat := (P.lookup x).getD x
+
+/-- **The verifier**: the finite renaming `P` is a consistent renaming of `(a, oa)` onto `(b, ob)`. -/
+def renamesB (P : List (List Nat × List Nat)) (a : Summary) (oa : Origins) (b : Summary) (ob : Origins) :
+    Bool :=
+  a.all (fun u => a.all fun v => !(applyRen P u.ident == applyRen P v.ident) || u.ident == v.ident) &&
+  a.all (fun u => a.all fun v =>
+    u.ident.isPrefixOf v.ident == (applyRen P u.ident).isPrefixOf (applyRen P v.ident)) &&
+  oa.all (fun o => a.any (·.ident == o.1)) &&
+  (a.map (renameUse (applyRen P))).isPerm b &&
+  (oa.map (renameOrigin (applyRen P))).isPerm ob
+
+theorem renamesB_sound {P : List (List Nat × List Nat)} {a b : Summary} {oa ob : Origins}
+    (h : renamesB P a oa b ob = true) : Renames (applyRen P) a oa b ob := by
+  simp only [renamesB, Bool.and_eq_true, List.all_eq_true, List.any_eq_true, Bool.or_eq_true,
+    Bool.not_eq_true', beq_eq_false_iff_ne, beq_iff_eq, isPerm_iff_nc] at h
+  obtain ⟨⟨⟨⟨hi, hp⟩, ho⟩, hu⟩, hor⟩ := h
+  refine { inj := fun u hu v hv e => ?_, prefixes := fun u hu v hv => ?_, originsIn := ho,
+           uses := hu, origins := hor }
+  · rcases hi u hu v hv with h | h
+    · exact absurd e h
+    · exact h
+  · have := hp u hu v hv
+    rw [← List.isPrefixOf_iff_prefix, ← List.isPrefixOf_iff_prefix, this]
+
+/-- Whether `x ↦ y` can be added to `P` and keep it one to one. -/
+def consistentRen (P : List (List Nat × List Nat)) (x y : List Nat) : Bool :=
+  match P.lookup x with
+  | some y' => y' == y
+  | none => !(P.any (·.2 == y))
+
+/-- **Candidates**: every way of matching the uses of the first list one to one with uses of the
+second of the same subregion and kind, keeping the identity map one to one. -/
+def renCandidates (P : List (List Nat × List Nat)) : Summary → Summary → List (List (List Nat × List Nat))
+  | [], [] => [P]
+  | [], _ :: _ => []
+  | u :: as, bs =>
+    (bs.filter fun v => v.path == u.path && v.kind == u.kind && consistentRen P u.ident v.ident).flatMap
+      fun v => renCandidates (if (P.lookup u.ident).isSome then P else (u.ident, v.ident) :: P) as (bs.erase v)
+
+/-- **R2's check**: some candidate renaming passes the verifier. Sound (`historyCheck_sound`); a
+refusal is a refusal of the search, and where it matters the absence of any renaming is a
+theorem (`not_sameHistory_of_nested`, `V10Tests.v17_t1`). -/
+def historyCheck (a : Summary) (oa : Origins) (b : Summary) (ob : Origins) : Bool :=
+  (renCandidates [] a b).any fun P => renamesB P a oa b ob
+
+theorem historyCheck_sound {a b : Summary} {oa ob : Origins} (h : historyCheck a oa b ob = true) :
+    SameHistory a oa b ob := by
+  obtain ⟨P, -, hP⟩ := List.any_eq_true.mp h
+  exact ⟨applyRen P, renamesB_sound hP⟩
+
+/-- **A nested pair against a flat record.** If one identity of `a` properly extends another and
+`b` is flat, no consistent renaming maps `a` onto `b`, whatever `sameUses` says (T1, T5). -/
+theorem not_sameHistory_of_nested {a b : Summary} {oa ob : Origins} {u v : Use} (hu : u ∈ a) (hv : v ∈ a)
+    (hp : u.ident <+: v.ident) (hne : u.ident ≠ v.ident) (hb : Flat b) : ¬ SameHistory a oa b ob := by
+  rintro ⟨ρ, h⟩
+  have mu := h.uses.mem_iff.mp (List.mem_map_of_mem (f := renameUse ρ) hu)
+  have mv := h.uses.mem_iff.mp (List.mem_map_of_mem (f := renameUse ρ) hv)
+  exact hne (h.inj u hu v hv (hb.2 _ mu _ mv ((h.prefixes u hu v hv).mp hp)))
+
+/-! ### V17.2: reordering as a permutation (R4, L2) -/
+
+/-- An owner renumbering of an entry: its owner and its parent renamed. -/
+def renum (σ : Nat → Nat) (e : Entry) : Entry := { e with owner := σ e.owner, parent := e.parent.map σ }
+
+/-- `find?` agrees on two permutations of a list in which at most one element satisfies the test. -/
+theorem find?_perm_unique {α : Type} {p : α → Bool} {l l' : List α} (hp : l.Perm l')
+    (hu : ∀ x ∈ l, ∀ y ∈ l, p x = true → p y = true → x = y) : l.find? p = l'.find? p := by
+  cases h : l.find? p with
+  | none =>
+    have hn := List.find?_eq_none.mp h
+    exact (List.find?_eq_none.mpr fun x hx => hn x (hp.mem_iff.mpr hx)).symm
+  | some x =>
+    have hx := List.mem_of_find?_eq_some h
+    have hpx := List.find?_some h
+    cases h' : l'.find? p with
+    | none => exact absurd hpx (by simpa using List.find?_eq_none.mp h' x (hp.mem_iff.mp hx))
+    | some y =>
+      have hy := hp.mem_iff.mpr (List.mem_of_find?_eq_some h')
+      rw [hu x hx y hy hpx (List.find?_some h')]
+
+/-- Valid parent references (R4's premise): every parent an entry names is an owner of the table.
+`ownRel` maps a failed lookup and a missing parent both to `none`, so without it a projected edge
+can hide a dangling parent (test T4). -/
+def ValidParents (es : List Entry) : Prop := ∀ e ∈ es, ∀ p, e.parent = some p → ∃ e' ∈ es, e'.owner = p
+
+/-- With valid parents, the projection keeps whether an entry has a parent. -/
+theorem ownRel_faithful {es : List Entry} (hv : ValidParents es) {e : Entry} (he : e ∈ es) :
+    (e.suffix, e.parent.bind fun p => (es.find? (·.owner == p)).map (·.suffix)) ∈ ownRel es ∧
+    ((e.parent.bind fun p => (es.find? (·.owner == p)).map (·.suffix)).isSome = e.parent.isSome) := by
+  refine ⟨List.mem_map_of_mem he, ?_⟩
+  cases hp : e.parent with
+  | none => rfl
+  | some p =>
+    obtain ⟨e', he', ho⟩ := hv e he p hp
+    cases hf : es.find? (·.owner == p) with
+    | none => exact absurd (List.find?_eq_none.mp hf e' he') (by simp [ho])
+    | some _ => simp [hf]
+
+/-- **L2, for any table (R4)**: renumbering the owners of a table with distinct owners and valid
+parents, injectively on its owners, and reordering the result leaves the ownership relation the
+same up to order. -/
+theorem ownRel_renumber {es es' : List Entry} {σ : Nat → Nat} (hn : (es.map (·.owner)).Nodup)
+    (hv : ValidParents es) (hσ : ∀ e ∈ es, ∀ e' ∈ es, σ e.owner = σ e'.owner → e.owner = e'.owner)
+    (hp : es'.Perm (es.map (renum σ))) : (ownRel es').Perm (ownRel es) := by
+  have huniq : ∀ x ∈ es, ∀ y ∈ es, x.owner = y.owner → x = y := fun x hx y hy e =>
+    inj_of_nodup_map hn hx hy e
+  let L := es.map (renum σ)
+  have hfind : ∀ q, es'.find? (·.owner == q) = L.find? (·.owner == q) := by
+    intro q
+    refine find?_perm_unique hp fun x hx y hy hpx hpy => ?_
+    obtain ⟨x₀, hx₀, rfl⟩ := List.mem_map.mp (hp.mem_iff.mp hx)
+    obtain ⟨y₀, hy₀, rfl⟩ := List.mem_map.mp (hp.mem_iff.mp hy)
+    simp only [renum, beq_iff_eq] at hpx hpy
+    rw [huniq x₀ hx₀ y₀ hy₀ (hσ x₀ hx₀ y₀ hy₀ (hpx.trans hpy.symm))]
+  have h1 : ownRel es' = es'.map fun e => (e.suffix, e.parent.bind fun p => (L.find? (·.owner == p)).map (·.suffix)) := by
+    unfold ownRel
+    refine List.map_congr_left fun e _ => ?_
+    simp only [hfind]
+  have h2 : (L.map fun e => (e.suffix, e.parent.bind fun p => (L.find? (·.owner == p)).map (·.suffix))) = ownRel es := by
+    unfold ownRel
+    rw [List.map_map]
+    refine List.map_congr_left fun e he => ?_
+    simp only [Function.comp, renum]
+    congr 1
+    cases hpe : e.parent with
+    | none => rfl
+    | some p =>
+      obtain ⟨e', he', ho⟩ := hv e he p hpe
+      have hf : es.find? (·.owner == p) = some e' := by
+        cases hf : es.find? (·.owner == p) with
+        | none => exact absurd (List.find?_eq_none.mp hf e' he') (by simp [ho])
+        | some x =>
+          rw [huniq x (List.mem_of_find?_eq_some hf) e' he' ((by simpa using List.find?_some hf : x.owner = p).trans ho.symm)]
+      have hL : L.find? (·.owner == σ p) = some (renum σ e') := by
+        cases hL : L.find? (·.owner == σ p) with
+        | none =>
+          exact absurd (List.find?_eq_none.mp hL (renum σ e') (List.mem_map_of_mem he')) (by simp [renum, ho])
+        | some x =>
+          obtain ⟨x₀, hx₀, rfl⟩ := List.mem_map.mp (List.mem_of_find?_eq_some hL)
+          have hq : σ x₀.owner = σ e'.owner := by
+            have := List.find?_some hL; simp only [renum, beq_iff_eq] at this; rw [this, ho]
+          rw [huniq x₀ hx₀ e' he' (hσ x₀ hx₀ e' he' hq)]
+      simp [hf, hL, renum]
+  rw [h1, ← h2]
+  exact hp.map _
+
+/-! #### The table of a summary: a closed form, then reordering -/
+
+/-- `pOwnerAux`, returning the owning delegation itself (`none`: the caller). -/
+def pHolderAux (sum : Summary) : Nat → Use → Option Use
+  | 0, _ => none
+  | k + 1, u =>
+    match anchor sum u with
+    | none => none
+    | some v => if owns sum v then some v else pHolderAux sum k v
+
+theorem pOwnerAux_holder (sum : Summary) : ∀ (k : Nat) (u : Use),
+    pOwnerAux sum k u = match pHolderAux sum k u with
+      | none => 0
+      | some w => pos sum w + 1
+  | 0, _ => rfl
+  | k + 1, u => by
+    simp only [pOwnerAux, pHolderAux]
+    cases anchor sum u with
+    | none => rfl
+    | some v =>
+      simp only
+      split
+      · rfl
+      · exact pOwnerAux_holder sum k _
+
+theorem pHolderAux_mem (sum : Summary) : ∀ (k : Nat) (u : Use) {w : Use}, pHolderAux sum k u = some w →
+    w ∈ sum ∧ owns sum w = true
+  | 0, _, _, h => by cases h
+  | k + 1, u, w, h => by
+    simp only [pHolderAux] at h
+    split at h
+    · cases h
+    · rename_i v hv
+      split at h
+      · cases h; exact ⟨(anchor_some hv).1, ‹_›⟩
+      · exact pHolderAux_mem sum k v h
+
+/-- The region the holder of a use received: the owning delegation's, or the caller's `s`. -/
+def holderSuffix (sum : Summary) (s : List Nat) (u : Use) : List Nat :=
+  match pHolderAux sum u.ident.length u with
+  | none => s
+  | some w => w.path ++ s
+
+/-- The table's lookup of a holder's owner number finds the holder's region. -/
+theorem find_pOwner (sum : Summary) (s : List Nat) (u : Use) :
+    ((ownTable sum s).find? (·.owner == pOwner sum u)).map (·.suffix) = some (holderSuffix sum s u) := by
+  unfold pOwner holderSuffix
+  rw [pOwnerAux_holder]
+  split
+  · simp [ownTable, callerEntry]
+  · rename_i w hw
+    obtain ⟨hwm, hwo⟩ := pHolderAux_mem sum _ u hw
+    simp only [ownTable, List.find?_cons, callerEntry]
+    have hne : ((0 : Nat) == pos sum w + 1) = false := by simp
+    rw [hne]
+    simp only
+    cases hf : ((sum.filter (owns sum)).map (ownEntry sum s)).find? (·.owner == pos sum w + 1) with
+    | none =>
+      have := List.find?_eq_none.mp hf (ownEntry sum s w)
+        (List.mem_map_of_mem (List.mem_filter.mpr ⟨hwm, hwo⟩))
+      simp [ownEntry] at this
+    | some e =>
+      obtain ⟨w', hw', rfl⟩ := List.mem_map.mp (List.mem_of_find?_eq_some hf)
+      have hpos : pos sum w' = pos sum w := by
+        have := List.find?_some hf; simpa [ownEntry] using this
+      rw [pos_inj (List.mem_filter.mp hw').1 hwm hpos]
+      rfl
+
+/-- **The ownership relation of a summary's table, in closed form**: the caller's root, and for
+each use that owns a region, that region with the region its holder received. No owner number
+occurs. -/
+theorem ownRel_ownTable (sum : Summary) (s : List Nat) :
+    ownRel (ownTable sum s) =
+      (s, none) :: (sum.filter (owns sum)).map fun v => (v.path ++ s, some (holderSuffix sum s v)) := by
+  unfold ownRel
+  conv => lhs; arg 2; unfold ownTable
+  rw [List.map_cons, List.map_map]
+  congr 1
+  refine List.map_congr_left fun v _ => ?_
+  simp only [Function.comp, ownEntry, Option.bind_some]
+  rw [find_pOwner]
+
+/-- **Folded root uses by region and identity**: each use at the very root its holder received,
+with the region of the owner that records it (looked up in the table) and its identity. -/
+def rootRel (es : List Entry) (ru : List (Nat × Use)) : List (Option (List Nat) × List Nat) :=
+  ru.map fun (o, v) => ((es.find? (·.owner == o)).map (·.suffix), v.ident)
+
+theorem rootRel_ownTable (sum : Summary) (s : List Nat) :
+    rootRel (ownTable sum s) (rootUses sum) =
+      (sum.filter fun v => !owns sum v).map fun v => (some (holderSuffix sum s v), v.ident) := by
+  unfold rootRel rootUses
+  rw [List.map_map]
+  refine List.map_congr_left fun v _ => ?_
+  simp only [Function.comp]
+  rw [find_pOwner]
+
+/-- Two containers of one use with identities of one length are one use. -/
+theorem inside_unique {sum : Summary} (hok : AllOK sum) {u v w : Use} (hv : v ∈ sum) (hw : w ∈ sum)
+    (hiv : inside u v = true) (hiw : inside u w = true) (hl : v.ident.length = w.ident.length) : v = w := by
+  have pv := inside_prefix hiv
+  have pw := inside_prefix hiw
+  have : v.ident = w.ident := by
+    rcases List.prefix_of_prefix_length_le pv pw (Nat.le_of_eq hl) with h
+    exact h.eq_of_length hl
+  exact pairOK_ident (hok v hv w hw) this
+
+theorem innerOf_perm {l l' : List Use} (hp : l.Perm l')
+    (hu : ∀ v ∈ l, ∀ w ∈ l, v.ident.length = w.ident.length → v = w) : innerOf l = innerOf l' := by
+  cases h : innerOf l with
+  | none =>
+    have := innerOf_none h; subst this
+    rw [← List.Perm.nil_eq hp]; rfl
+  | some v =>
+    obtain ⟨hv, hmax⟩ := innerOf_some h
+    cases h' : innerOf l' with
+    | none => have := innerOf_none h'; subst this; exact absurd (hp.mem_iff.mp hv) (by simp)
+    | some w =>
+      obtain ⟨hw, hmax'⟩ := innerOf_some h'
+      have hw' := hp.mem_iff.mpr hw
+      have := hu v hv w hw' (Nat.le_antisymm (hmax' v (hp.mem_iff.mp hv)) (hmax w hw'))
+      rw [this]
+
+theorem anchor_perm {sum sum' : Summary} (hok : AllOK sum) (hp : sum.Perm sum') (u : Use) :
+    anchor sum u = anchor sum' u := by
+  unfold anchor
+  refine innerOf_perm (hp.filter _) fun v hv w hw hl => ?_
+  rw [List.mem_filter] at hv hw
+  exact inside_unique hok hv.1 hw.1 hv.2 hw.2 hl
+
+theorem owns_perm {sum sum' : Summary} (hok : AllOK sum) (hp : sum.Perm sum') : owns sum = owns sum' := by
+  funext u
+  simp only [owns, anchorPath, anchor_perm hok hp u]
+
+theorem pHolderAux_perm {sum sum' : Summary} (hok : AllOK sum) (hp : sum.Perm sum') :
+    ∀ k u, pHolderAux sum k u = pHolderAux sum' k u
+  | 0, _ => rfl
+  | k + 1, u => by
+    simp only [pHolderAux, anchor_perm hok hp u, owns_perm hok hp, pHolderAux_perm hok hp k]
+
+theorem holderSuffix_perm {sum sum' : Summary} (hok : AllOK sum) (hp : sum.Perm sum') :
+    holderSuffix sum = holderSuffix sum' := by
+  funext s u
+  simp only [holderSuffix, pHolderAux_perm hok hp]
+
+/-- **L2 for a summary's table (R4)**: reordering the uses of a summary whose identities pass the
+identity check renumbers the owners but leaves the ownership relation the same up to order, and the
+folded root uses the same by region and identity. The table's parents are valid
+(`parentFault_ownTable`), so R4's premise holds here by construction. -/
+theorem ownTable_perm {sum sum' : Summary} (hok : AllOK sum) (hp : sum.Perm sum') (s : List Nat) :
+    (ownRel (ownTable sum s)).Perm (ownRel (ownTable sum' s)) ∧
+    (rootRel (ownTable sum s) (rootUses sum)).Perm (rootRel (ownTable sum' s) (rootUses sum')) := by
+  rw [ownRel_ownTable, ownRel_ownTable, rootRel_ownTable, rootRel_ownTable, ← owns_perm hok hp,
+    ← holderSuffix_perm hok hp]
+  exact ⟨((hp.filter _).map _).cons _, (hp.filter _).map _⟩
+
+/-! #### Ownership under a consistent renaming (Fable's ruling on V17, Q4) -/
+
+section RenameOwn
+
+variable {ρ : List Nat → List Nat} {a : Summary}
+
+/-- A renaming that is consistent on `a`: injective on its identities, preserving and reflecting
+their prefix relation (the first two fields of `Renames`). -/
+structure ConsistentOn (ρ : List Nat → List Nat) (a : Summary) : Prop where
+  inj : ∀ u ∈ a, ∀ v ∈ a, ρ u.ident = ρ v.ident → u.ident = v.ident
+  prefixes : ∀ u ∈ a, ∀ v ∈ a, (u.ident <+: v.ident ↔ ρ u.ident <+: ρ v.ident)
+
+theorem Renames.consistentOn {b : Summary} {oa ob : Origins} (h : Renames ρ a oa b ob) :
+    ConsistentOn ρ a := ⟨h.inj, h.prefixes⟩
+
+theorem prefix_lt_iff {x y : List Nat} : (x <+: y ∧ x.length < y.length) ↔ (x <+: y ∧ x ≠ y) := by
+  constructor
+  · rintro ⟨h, hl⟩; exact ⟨h, fun e => by rw [e] at hl; exact Nat.lt_irrefl _ hl⟩
+  · rintro ⟨h, hne⟩
+    refine ⟨h, Nat.lt_of_le_of_ne h.length_le fun hl => hne (h.eq_of_length hl)⟩
+
+theorem ConsistentOn.inside_eq (hc : ConsistentOn ρ a) {u v : Use} (hu : u ∈ a) (hv : v ∈ a) :
+    inside (renameUse ρ u) (renameUse ρ v) = inside u v := by
+  have key : inside (renameUse ρ u) (renameUse ρ v) = true ↔ inside u v = true := by
+    rw [inside_iff, inside_iff]
+    simp only [renameUse]
+    have h1 := @prefix_lt_iff (ρ v.ident) (ρ u.ident)
+    have h2 := @prefix_lt_iff v.ident u.ident
+    constructor
+    · rintro ⟨hk, hl, hp⟩
+      obtain ⟨-, hne⟩ := h1.mp ⟨hp, hl⟩
+      obtain ⟨hp', hl'⟩ := h2.mpr ⟨(hc.prefixes v hv u hu).mpr hp, fun e => hne (by rw [e])⟩
+      exact ⟨hk, hl', hp'⟩
+    · rintro ⟨hk, hl, hp⟩
+      obtain ⟨-, hne⟩ := h2.mp ⟨hp, hl⟩
+      obtain ⟨hp', hl'⟩ := h1.mpr ⟨(hc.prefixes v hv u hu).mp hp, fun e => hne (hc.inj v hv u hu e)⟩
+      exact ⟨hk, hl', hp'⟩
+  cases h : inside u v
+  · cases h' : inside (renameUse ρ u) (renameUse ρ v)
+    · rfl
+    · exact absurd (key.mp h') (by simp [h])
+  · exact key.mpr h
+
+theorem ConsistentOn.pairFault_none (hc : ConsistentOn ρ a) {u v : Use} (hu : u ∈ a) (hv : v ∈ a) :
+    pairFault (renameUse ρ u) (renameUse ρ v) = none ↔ pairFault u v = none := by
+  have hi : ((renameUse ρ u).ident = (renameUse ρ v).ident) = (u.ident = v.ident) :=
+    propext ⟨hc.inj u hu v hv, fun e => by simp [renameUse, e]⟩
+  have h1 := hc.inside_eq hu hv
+  have h2 := hc.inside_eq hv hu
+  unfold pairFault
+  simp only [hi, h1, h2]
+  simp only [renameUse]
+  by_cases c₁ : u.ident = v.ident <;> by_cases c₂ : inside u v = true <;>
+    by_cases c₃ : inside v u = true <;> by_cases c₄ : meets u.path v.path = true <;>
+    by_cases c₅ : u.path = v.path <;> simp [c₁, c₂, c₃, c₄, c₅]
+
+theorem ConsistentOn.allOK (hc : ConsistentOn ρ a) (hok : AllOK a) : AllOK (a.map (renameUse ρ)) := by
+  intro u' hu' v' hv'
+  obtain ⟨u, hu, rfl⟩ := List.mem_map.mp hu'
+  obtain ⟨v, hv, rfl⟩ := List.mem_map.mp hv'
+  rcases hok u hu v hv with h | h
+  · exact .inl ((hc.pairFault_none hu hv).mpr h)
+  · exact .inr ((hc.pairFault_none hv hu).mpr h)
+
+/-- The innermost of a set of containers that pairwise nest is the one every other is a prefix of. -/
+theorem innerOf_top {l : List Use} {v : Use} (hv : v ∈ l) (htop : ∀ w ∈ l, w.ident <+: v.ident)
+    (hu : ∀ x ∈ l, ∀ y ∈ l, x.ident.length = y.ident.length → x = y) : innerOf l = some v := by
+  cases h : innerOf l with
+  | none => have := innerOf_none h; subst this; cases hv
+  | some x =>
+    obtain ⟨hx, hmax⟩ := innerOf_some h
+    rw [hu x hx v hv (Nat.le_antisymm (htop x hx).length_le (hmax v hv))]
+
+theorem ConsistentOn.anchor_map (hc : ConsistentOn ρ a) (hok : AllOK a) {u : Use} (hu : u ∈ a) :
+    anchor (a.map (renameUse ρ)) (renameUse ρ u) = (anchor a u).map (renameUse ρ) := by
+  have hfil : (a.map (renameUse ρ)).filter (inside (renameUse ρ u) ·) =
+      (a.filter (inside u ·)).map (renameUse ρ) := by
+    rw [List.filter_map]
+    congr 1
+    exact List.filter_congr fun v hv => by simp only [Function.comp]; exact hc.inside_eq hu hv
+  unfold anchor
+  rw [hfil]
+  cases h : innerOf (a.filter (inside u ·)) with
+  | none => have := innerOf_none h; rw [this]; rfl
+  | some v =>
+    obtain ⟨hvf, hmax⟩ := innerOf_some h
+    have hokr := hc.allOK hok
+    have hvf' := hvf
+    rw [List.mem_filter] at hvf
+    refine innerOf_top (List.mem_map_of_mem hvf') ?_ ?_
+    · intro w' hw'
+      obtain ⟨w, hw, rfl⟩ := List.mem_map.mp hw'
+      rw [List.mem_filter] at hw
+      -- `w` and `v` both contain `u`: their identities are prefixes of `u`'s, so they nest
+      have pw := inside_prefix hw.2
+      have pv := inside_prefix hvf.2
+      have hwv : w.ident <+: v.ident := by
+        rcases Nat.le_total w.ident.length v.ident.length with hl | hl
+        · exact List.prefix_of_prefix_length_le pw pv hl
+        · have := List.prefix_of_prefix_length_le pv pw hl
+          have hl' := hmax w (List.mem_filter.mpr hw)
+          rw [this.eq_of_length (Nat.le_antisymm hl hl')]
+          exact List.prefix_refl _
+      exact (hc.prefixes w hw.1 v hvf.1).mp hwv
+    · intro x hx y hy hl
+      obtain ⟨x₀, hx₀, rfl⟩ := List.mem_map.mp hx
+      obtain ⟨y₀, hy₀, rfl⟩ := List.mem_map.mp hy
+      rw [List.mem_filter] at hx₀ hy₀
+      exact inside_unique hokr (List.mem_map_of_mem hx₀.1) (List.mem_map_of_mem hy₀.1)
+        (by rw [hc.inside_eq hu hx₀.1]; exact hx₀.2) (by rw [hc.inside_eq hu hy₀.1]; exact hy₀.2) hl
+
+theorem ConsistentOn.owns_map (hc : ConsistentOn ρ a) (hok : AllOK a) {u : Use} (hu : u ∈ a) :
+    owns (a.map (renameUse ρ)) (renameUse ρ u) = owns a u := by
+  simp only [owns, anchorPath, hc.anchor_map hok hu]
+  cases anchor a u <;> rfl
+
+theorem pHolderAux_fuel {sum : Summary} (k k' : Nat) (u : Use) (hk : u.ident.length ≤ k)
+    (hk' : u.ident.length ≤ k') : pHolderAux sum k u = pHolderAux sum k' u := by
+  have h := pOwnerAux_fuel (sum := sum) k k' u hk hk'
+  rw [pOwnerAux_holder, pOwnerAux_holder] at h
+  cases h₁ : pHolderAux sum k u <;> cases h₂ : pHolderAux sum k' u <;> rw [h₁, h₂] at h <;>
+    simp only [Nat.add_right_cancel_iff, reduceCtorEq] at h ⊢
+  · rw [pos_inj (pHolderAux_mem sum k u h₁).1 (pHolderAux_mem sum k' u h₂).1 h]
+
+theorem ConsistentOn.pHolderAux_map (hc : ConsistentOn ρ a) (hok : AllOK a) :
+    ∀ (k : Nat) {u : Use}, u ∈ a →
+      pHolderAux (a.map (renameUse ρ)) k (renameUse ρ u) = (pHolderAux a k u).map (renameUse ρ)
+  | 0, _, _ => rfl
+  | k + 1, u, hu => by
+    simp only [pHolderAux, hc.anchor_map hok hu]
+    cases h : anchor a u with
+    | none => rfl
+    | some v =>
+      have hv := (anchor_some h).1
+      simp only [Option.map_some, hc.owns_map hok hv]
+      split
+      · rfl
+      · exact hc.pHolderAux_map hok k hv
+
+theorem ConsistentOn.holderSuffix_map (hc : ConsistentOn ρ a) (hok : AllOK a) (s : List Nat)
+    {u : Use} (hu : u ∈ a) : holderSuffix (a.map (renameUse ρ)) s (renameUse ρ u) = holderSuffix a s u := by
+  -- the fuel differs (identity lengths change); any fuel at least the length gives the same holder
+  have hokr := hc.allOK hok
+  unfold holderSuffix
+  have hm : ∀ k, pHolderAux (a.map (renameUse ρ)) k (renameUse ρ u) = (pHolderAux a k u).map (renameUse ρ) :=
+    fun k => hc.pHolderAux_map hok k hu
+  let K := u.ident.length + (renameUse ρ u).ident.length
+  rw [pHolderAux_fuel (renameUse ρ u).ident.length K _ (Nat.le_refl _) (Nat.le_add_left _ _),
+    pHolderAux_fuel u.ident.length K _ (Nat.le_refl _) (Nat.le_add_right _ _), hm]
+  cases pHolderAux a K u <;> rfl
+
+/-- **L2 under a consistent renaming (R4, "under the same renaming")**: a summary that is a
+renamed reordering of `a` has the same ownership relation up to order, and the same folded root
+uses by region, with identities mapped by the renaming. -/
+theorem ownTable_renames {b : Summary} {oa ob : Origins} (h : Renames ρ a oa b ob) (hok : AllOK a)
+    (s : List Nat) :
+    (ownRel (ownTable a s)).Perm (ownRel (ownTable b s)) ∧
+    ((rootRel (ownTable a s) (rootUses a)).map fun (r, i) => (r, ρ i)).Perm
+      (rootRel (ownTable b s) (rootUses b)) := by
+  have hc := h.consistentOn
+  have hokr := hc.allOK hok
+  obtain ⟨hp1, hp2⟩ := ownTable_perm hokr h.uses s
+  refine ⟨(List.Perm.of_eq ?_).trans hp1, (List.Perm.of_eq ?_).trans hp2⟩
+  · rw [ownRel_ownTable, ownRel_ownTable, List.filter_map, List.map_map]
+    congr 1
+    have hf : (a.filter (owns (a.map (renameUse ρ)) ∘ renameUse ρ)) = a.filter (owns a) :=
+      List.filter_congr fun u hu => hc.owns_map hok hu
+    rw [hf]
+    refine List.map_congr_left fun u hu => ?_
+    have hu' := (List.mem_filter.mp hu).1
+    simp only [Function.comp, renameUse] at *
+    rw [← hc.holderSuffix_map hok s hu']
+    rfl
+  · rw [rootRel_ownTable, rootRel_ownTable, List.filter_map, List.map_map, List.map_map]
+    have hf : (a.filter ((fun v => !owns (a.map (renameUse ρ)) v) ∘ renameUse ρ)) = a.filter fun v => !owns a v :=
+      List.filter_congr fun u hu => by simp only [Function.comp, hc.owns_map hok hu]
+    rw [hf]
+    refine List.map_congr_left fun u hu => ?_
+    have hu' := (List.mem_filter.mp hu).1
+    simp only [Function.comp]
+    rw [hc.holderSuffix_map hok s hu']
+    rfl
+
+end RenameOwn
+
+
+/-! ### V17.3: a fresh supply per application against a fixed captured supply (R5) -/
+
+/-- Where a function value bound to a higher-order parameter takes its supply from. `fresh`: it is
+a function of a supply, and each application hands it a fresh region, as a call of a named function
+does (a lifted lambda or under-applied call, D27; bound by `bindRebased`). `captured c`: it closes
+over the caller's sub-supply `c`, fixed where it is built, and every application uses it (a
+hand-written level; bound as V15's `Closure`). The emitted record of a lifted lambda says which
+(`u.lam<i>.supply`, recorded by the lifter where it builds the value). Ordinary captured data is
+not described by a mode: a captured value can carry a shared choice (`V10Tests.v17_t3_record`). -/
+inductive SupplyMode where
+  | fresh
+  | captured (path : List Nat)
+  deriving DecidableEq, Repr
+
+/-- **Binding by mode**: the `fresh` values are bound as rebased callees (`bindRebased`), the
+`captured` ones as closures with their capture. -/
+def bindByMode (ms : List (String × SupplyMode × VSum)) (b : Bindings) (sum : Summary) : Bindings × Summary :=
+  let rb := ms.filterMap fun (k, m, c) => match m with
+    | .fresh => some (k, c)
+    | .captured _ => none
+  let caps := ms.filterMap fun (k, m, c) => match m with
+    | .fresh => none
+    | .captured p => some (k, ({ capture := p, body := c } : Closure))
+  bindRebased rb { b with params := b.params ++ caps } sum
+
+/-- Instantiation with the values bound by mode. -/
+def instantiateByMode (ms : List (String × SupplyMode × VSum)) (b : Bindings) (sum : Summary) :
+    Except String Summary :=
+  let (b', sum') := bindByMode ms b sum
+  instantiateV b' sum'
+
+/-- A `fresh` value is bound by `bindRebased`. -/
+theorem bindByMode_fresh (k : String) (c : VSum) (b : Bindings) (sum : Summary) :
+    bindByMode [(k, .fresh, c)] b sum = bindRebased [(k, c)] b sum := by
+  simp [bindByMode]
+
+/-- A `captured` value is bound as V15's `Closure`, with its capture. -/
+theorem bindByMode_captured (k : String) (p : List Nat) (c : VSum) (b : Bindings) (sum : Summary) :
+    bindByMode [(k, .captured p, c)] b sum =
+      ({ b with params := b.params ++ [(k, { capture := p, body := c })] }, sum) := by
+  simp only [bindByMode, List.filterMap_cons, List.filterMap_nil, bindRebased, List.map_nil,
+    List.append_nil]
+  congr 1
+  conv => rhs; rw [← List.map_id sum]
+  refine List.map_congr_left fun u _ => ?_
+  unfold rebaseUse
+  split <;> simp
 
 end Regions
 

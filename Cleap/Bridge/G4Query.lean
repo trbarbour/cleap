@@ -55,11 +55,12 @@ noncomputable section
 
 /-! ## T1 (G4.0): what still refuses -/
 
-/-- A pair input next to a number input. -/
+/-- A pair input next to a number input. Since step G7.3 the joint route reads it; without the
+joint readers' key equation the request keeps its own error (H2). -/
 @[logic] def mixed : N × N := let p : N × N := free; let x : N := free; atom!(x ≤ p.1) &> p
 
 /--
-error: #logic_graph: the public binder(s) [p] have pair type: step G4 reads one public pair, the query's first leading unknown and its only public binder (several named inputs with a pair among them are G4.6, not done)
+error: #logic_graph: the pair's joint readers (as for `#logic_pair_source`) refuse: `Cleap.Bridge.G4Query.mixed.guard_shape` is missing: run `#logic_pair_source Cleap.Bridge.G4Query.mixed` first
 -/
 #guard_msgs in
 #logic_graph mixed public p x
@@ -112,21 +113,21 @@ info: rollback: command `Cleap.Meta.PairEnvEmit.elabLogicPairSource`: the inject
 #logic_pair_source qp
 
 /--
-info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 9 declarations
+info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 13 declarations
 -/
 #guard_msgs in
 #e8_rollback command Cleap.Bridge.GraphGenPair.elabLogicGraph in
 #logic_graph qp public p
 
 /--
-info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: the injected kernel failure after its first declaration left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 9 declarations
+info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: the injected kernel failure after its first declaration left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 13 declarations
 -/
 #guard_msgs in
 #e8_rollback command Cleap.Bridge.GraphGenPair.elabLogicGraph at "decl" in
 #logic_graph qp public p
 
 /--
-info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: the injected kernel failure after its first bundle left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 9 declarations
+info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: the injected kernel failure after its first bundle left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 13 declarations
 -/
 #guard_msgs in
 #e8_rollback command Cleap.Bridge.GraphGenPair.elabLogicGraph at "bundle" in
@@ -146,17 +147,25 @@ added: [Cleap.Bridge.G4Query.qp.sel,
  Cleap.Bridge.G4Query.qp.envReads,
  Cleap.Bridge.G4Query.qp.graph,
  Cleap.Bridge.G4Query.qp.pubTyped,
+ Cleap.Bridge.G4Query.qp.real,
+ Cleap.Bridge.G4Query.qp.realTyped,
+ Cleap.Bridge.G4Query.qp.realNodup,
+ Cleap.Bridge.G4Query.qp.envReal,
  Cleap.Bridge.G4Query.qp.graph_iff]
 ---
-info: registration: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: recorded 9, types 0, source 0, auxiliaries 0, known 0, remainder 0
+info: registration: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: recorded 13, types 0, source 0, auxiliaries 0, known 0, remainder 0
   recorded Cleap.Bridge.G4Query.qp.body (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.G4Query.qp.env (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.G4Query.qp.envReads (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.G4Query.qp.envReal (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.G4Query.qp.graph (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.G4Query.qp.graph_iff (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.G4Query.qp.opened (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.G4Query.qp.pub (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.G4Query.qp.pubTyped (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.G4Query.qp.real (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.G4Query.qp.realNodup (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.G4Query.qp.realTyped (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.G4Query.qp.sel (Cleap.Meta.generatedExt)
 -/
 #guard_msgs in

@@ -1,5 +1,6 @@
 import Cleap.Bridge.GraphGenPair
 import Cleap.Bridge.PairEnvAtomMixed
+import Cleap.Bridge.TargetCompare
 
 /-!
 # Cleap.Bridge.G6Mixed: a number input and a pair input in one query (step G6.5, D3)
@@ -8,9 +9,12 @@ doc/TASK-G6.md G6.5, D3, U7; Fable's G6 plan (G6.5 by hand, the emitter not exte
 
   `mx := let p : N × N := free; let x : N := free; atom!(x ≤ p.1) &> p`
 
-with **both** binders public: a pair and a number. The graph requests still refuse it by name (U7,
-`Cleap/Bridge/G6OrderA.lean`), and `#logic_pair_source` refuses it (an atom on a second variable, as
-in step G5); the parts are written here by hand, from library theorems only:
+with **both** binders public: a pair and a number. Since step G7.3 (doc/TASK-G7.md) the parts are
+generated: `#logic_pair_source mx` (one operand representation, `PairEnvAtomMixed`'s GSAm/GCAm),
+then `#logic_graph mx public p x` and the sound/covers requests on the joint route. The hand parts
+below are **H1's references only** (G7 acceptance criterion 1): `#compare_target` checks each
+generated statement against its hand target (definitional equality, library frontier, axioms). The
+hand parts, from library theorems only:
 
 * the readers: the guard by `PairEnvAtomMixed` (an atom on a projection and a scalar), the result by
   the realisation's variable rule;
@@ -27,8 +31,8 @@ namespace Cleap.Bridge.G6Mixed
 open Cleap.Tests (N)
 open KicsLean (Valuation Supply LinAtom)
 open Cleap.Source (Val Total Derives Le Env Tm)
-open Cleap.Bridge.Graph (selGraph CandRep LateRep Dom pairAt EnvReads envQuery OpenAt Binders holeB
-  pairB)
+open Cleap.Bridge.Graph (selGraph CandRep LateRep Dom pairAt numAt EnvReads envQuery OpenAt Binders
+  holeB pairB)
 open Cleap.Bridge.PairEnvKit (Real HoleScalar)
 open Cleap.Bridge.PairEnvAtom (letProj)
 open Cleap.Bridge.PairEnvJoint (Keeps)
@@ -41,7 +45,44 @@ set_option linter.unusedVariables false in
 /-- **D3's query**: a pair and a number, both public. -/
 @[logic] def mx : N × N := let p : N × N := free; let x : N := free; atom!(x ≤ p.1) &> p
 
-/-! ## The parts, by hand -/
+/-! ## Step G7.3: generated
+
+The joint route reads the atom on a projection and a scalar binder (H3), and the graph requests take
+it for a pair and a number, both public (`graphSound_of_readers`, `graphCovers_of_readers`, D2). -/
+
+/--
+info: mx.sourceA: the answers of `Cleap.Bridge.G6Mixed.mx` are exactly the observations of its source term (joint reading), registered as `source`:
+  let p := free; let x := free; atom!(x ≤ p.1) &> p
+-/
+#guard_msgs in
+#logic_pair_source mx
+/--
+info: #logic_graph Cleap.Bridge.G6Mixed.mx: public inputs p : N × N, x : N (in this order); private unknowns: none
+observation: the result, of type N × N
+mx.graph: the graph, relating each public input to the results it admits
+-/
+#guard_msgs in
+#logic_graph mx public p x
+/--
+info: #logic_graph_sound Cleap.Bridge.G6Mixed.mx:
+  mx.soundAt: at each public input, every result the search represents is in the graph; it holds at every schedule
+  mx.soundOfGraph: the closed soundness, by hiding the input
+-/
+#guard_msgs in
+#logic_graph_sound mx
+/--
+info: #logic_graph_covers Cleap.Bridge.G6Mixed.mx at `Cleap.Bridge.defaultSchedule`:
+  mx.coversAt: at each public input, every result in the graph is represented, assuming the schedule's resource growth and its solver's progress along a leaf
+  mx.coveredOfGraph: the closed coverage, by hiding the input
+-/
+#guard_msgs in
+#logic_graph_covers mx
+
+/-! ## The parts, by hand (H1's reference only)
+
+**Kept as the hand target of step G7's comparison (H1), not used by any claim**: the generated
+declarations above are compared with these (`#compare_target`, below), and the data tests use the
+generated statements. -/
 
 /-- The realisation of the two bindings: the pair hole on `[0]`, the number hole on `[1]`. -/
 def R2 : Real ((Cleap.Bridge.PairEnv.Binds.nil.snoc (.free : Tm [] (.pair .nat .nat))).snoc
@@ -146,8 +187,6 @@ theorem graphCoversM : KicsLean.Graph.GraphCovers (Dom mx.ctx X) graphM
 
 /-! ## D3: the user's statements, from D2 with two typed binders -/
 
-/-- The number the program reads at a root (the number binder's decoder). -/
-abbrev numAt (σ : Valuation) (q : List Nat) : Val .nat := (holeB Cleap.Std.N.L q).dec σ
 
 /-- The selection's binders: the pair on `[0]`, the number on `[1]`. -/
 def bsM : Binders selM := (pairB [0], (holeB Cleap.Std.N.L [1], ()))
@@ -180,7 +219,46 @@ theorem coversAtM : ∀ (k j x : Nat) v,
       ⟨Total.pair (Total.ofNat k) (Total.ofNat j), Total.ofNat x, trivial⟩) v hg
   exact ⟨σ, hσ, congrArg Prod.fst hdec, congrArg (fun u => u.2.1) hdec, hr⟩
 
-/-! ## Asymmetric data: `p = (3, 7)` -/
+/-! ## H1: the generated statements against the hand targets -/
+
+/--
+info: #compare_target Cleap.Bridge.G6Mixed.mx.graphSound against Cleap.Bridge.G6Mixed.graphSoundM:
+  statement: definitionally equal (default transparency)
+  library frontier: equal (18 constants)
+  generated closure: no hand declaration
+  axioms: [Quot.sound, propext]
+-/
+#guard_msgs in
+#compare_target mx.graphSound graphSoundM
+/--
+info: #compare_target Cleap.Bridge.G6Mixed.mx.graphCovers against Cleap.Bridge.G6Mixed.graphCoversM:
+  statement: definitionally equal (default transparency)
+  library frontier: equal (30 constants)
+  generated closure: no hand declaration
+  axioms: [Quot.sound, propext]
+-/
+#guard_msgs in
+#compare_target mx.graphCovers graphCoversM
+/--
+info: #compare_target Cleap.Bridge.G6Mixed.mx.soundAt against Cleap.Bridge.G6Mixed.soundAtM:
+  statement: definitionally equal (default transparency)
+  library frontier: equal (19 constants)
+  generated closure: no hand declaration
+  axioms: [Quot.sound, propext]
+-/
+#guard_msgs in
+#compare_target mx.soundAt soundAtM frontier_may_differ
+/--
+info: #compare_target Cleap.Bridge.G6Mixed.mx.coversAt against Cleap.Bridge.G6Mixed.coversAtM:
+  statement: definitionally equal (default transparency)
+  library frontier: differs; only generated: [And.left, And.right, Exists.elim]; only hand: []
+  generated closure: no hand declaration
+  axioms: [Quot.sound, propext]
+-/
+#guard_msgs in
+#compare_target mx.coversAt coversAtM frontier_may_differ
+
+/-! ## Asymmetric data: `p = (3, 7)`, on the generated statements -/
 
 abbrev in37 : Val (.pair .nat .nat) := .pair (Val.ofNat 3) (Val.ofNat 7)
 
@@ -193,7 +271,7 @@ theorem graph2 : selGraph selM bodyM (in37, (Val.ofNat 2, ())) in37 :=
 /-- So it is covered, at a valuation whose pair is `(3, 7)` and whose number is 2. -/
 theorem covers2 : ∃ σ, Dom mx.ctx X σ ∧ pairAt σ [0] = in37 ∧ numAt σ [1] = Val.ofNat 2 ∧
     LateRep mx.ctx defaultSchedule mx.L scalarView σ in37 :=
-  coversAtM 3 7 2 _ graph2
+  mx.coversAt 3 7 2 _ graph2
 
 /-- At `x = 5`: `5 ≤ 3` fails, so the graph is empty (reading the second field, `5 ≤ 7`, would not). -/
 theorem not_graph5 (v : Val (.pair .nat .nat)) : ¬ selGraph selM bodyM (in37, (Val.ofNat 5, ())) v := by
@@ -218,7 +296,7 @@ theorem not_graph5 (v : Val (.pair .nat .nat)) : ¬ selGraph selM bodyM (in37, (
 /-- So nothing is represented wherever the pair is `(3, 7)` and the number 5. -/
 theorem refused5 (σ : Valuation) (hp : pairAt σ [0] = in37) (hx : numAt σ [1] = Val.ofNat 5)
     (v : Val (.pair .nat .nat)) : ¬ CandRep mx.ctx mx.L scalarView σ v :=
-  fun hr => not_graph5 v (soundAtM 3 7 5 σ v hp hx hr)
+  fun hr => not_graph5 v (mx.soundAt 3 7 5 σ v hp hx hr)
 
 end
 
