@@ -494,7 +494,8 @@ partial def liftLambda (ctx : BodyCtx) (e : Expr) : LiftM Term := do
   let (xs, body) ← introLambdas e
   let ss ← xs.mapM fun _ => newLocal `s (mkConst ``KicsLean.Supply)
   let some sLast := ss.back? | liftExpr ctx body
-  let lam ← freshLam
+  -- Its sites are drawn from `sLast`, a binder of the value: a fresh supply per application.
+  let lam ← freshLam .perApplication
   let lctx := { ctx with supply? := some (← localIdent sLast), dynamic := true, lam? := some lam }
   let body' ← liftExpr { lctx with origin? := none } body
   let mut r := body'
@@ -678,8 +679,9 @@ partial def liftConstApp (ctx : BodyCtx) (c : Name) (args : Array Expr) : LiftM 
     let mask := fun (i : Nat) => decide (i ≥ ntp)
     if args.size < n then
       let given := args.mapIdx fun i a => (a, mask i)
-      -- The closure built here is a lifted lambda (step V16.3): it hands its own supply to `lf`.
-      let lam ← freshLam
+      -- The closure built here is a lifted lambda (step V16.3): it hands its own supply to `lf`,
+      -- a binder of the value, so a fresh supply per application (step V17.3).
+      let lam ← freshLam .perApplication
       return ← partialApp ctx given instTy (n - args.size) fun s? as => do
         let sArg : Array Term ← if lf.supply then
             match s? with

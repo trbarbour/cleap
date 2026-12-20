@@ -49,7 +49,7 @@ info: #logic_graph Cleap.Bridge.G5Query.le: 1 public binder(s), in source order 
   x: leading unknown 0, root [0]
 private leading unknowns: [y (1)]
 names: read off the binders of `LogicSkel.Cleap.Bridge.G5Query.le`, as the elaborator recorded them; positions and roots are checked by the kernel (`Cleap.Bridge.G5Query.le.opened`, `Cleap.Bridge.G5Query.le.pubsTyped`)
-Cleap.Bridge.G5Query.le.graph_iff: not generated: the body is not a guard of atoms over the public input with a result built from it (a local binding or a private unknown before the result); the claims stay over the source term
+le.graph_iff: at the input x, the number v is in the graph exactly when x ≤ v (on numbers: the private unknown is the result, removed by the one-point rule)
 added: [Cleap.Bridge.G5Query.le.pubs,
  Cleap.Bridge.G5Query.le.sel,
  Cleap.Bridge.G5Query.le.body,
@@ -58,7 +58,8 @@ added: [Cleap.Bridge.G5Query.le.pubs,
  Cleap.Bridge.G5Query.le.pubsTyped,
  Cleap.Bridge.G5Query.le.pubsNodup,
  Cleap.Bridge.G5Query.le.pub,
- Cleap.Bridge.G5Query.le.pubTyped]
+ Cleap.Bridge.G5Query.le.pubTyped,
+ Cleap.Bridge.G5Query.le.graph_iff]
 -/
 #guard_msgs in
 #logic_graph le public x
@@ -69,7 +70,8 @@ Cleap.Bridge.G5Query.le.snd: derived from Cleap.Bridge.G5Query.le.sndAt by the `
 added: [Cleap.Bridge.G5Query.le.sndAt,
  Cleap.Bridge.G5Query.le.graphSound,
  Cleap.Bridge.G5Query.le.soundAt,
- Cleap.Bridge.G5Query.le.snd]
+ Cleap.Bridge.G5Query.le.snd,
+ Cleap.Bridge.G5Query.le.soundAtRead]
 -/
 #guard_msgs in
 #logic_graph_sound le
@@ -81,7 +83,8 @@ Cleap.Bridge.G5Query.le.cmpF: derived from Cleap.Bridge.G5Query.le.cmpAt by the 
 added: [Cleap.Bridge.G5Query.le.cmpAt,
  Cleap.Bridge.G5Query.le.cmpF,
  Cleap.Bridge.G5Query.le.graphCovers,
- Cleap.Bridge.G5Query.le.coversAt]
+ Cleap.Bridge.G5Query.le.coversAt,
+ Cleap.Bridge.G5Query.le.coversAtRead]
 -/
 #guard_msgs in
 #logic_graph_covers le

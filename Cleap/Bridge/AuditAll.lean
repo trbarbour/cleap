@@ -72,6 +72,7 @@ import Cleap.Bridge.G5Pair
 import Cleap.Bridge.G6Tests
 import Cleap.Bridge.U1Tests
 import Cleap.Bridge.E10Tests
+import Cleap.Bridge.U2Tests
 import Cleap.Bridge.G6Mixed
 import Cleap.Bridge.G6T2
 import Cleap.Bridge.G6OrderA

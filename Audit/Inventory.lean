@@ -199,6 +199,7 @@ def exampleModules : List Entry := [
     (`Cleap.Bridge.Target, ""),
     (`Cleap.Bridge.TypingSourceTests, ""),
     (`Cleap.Bridge.U1Tests, "the user layer's tests (step U1: T1-T3, T5, G3)"),
+    (`Cleap.Bridge.U2Tests, "the readable graph with numerals and a private unknown (step U2: E3, E4, T1-T4)"),
     (`Cleap.Bridge.V10Tests, ""),
     (`Cleap.Bridge.V11Tests, ""),
     (`Cleap.Bridge.V14Tests, "atoms of several terms, the independent-pair mutant, refusals (step V14, T1-T4)"),

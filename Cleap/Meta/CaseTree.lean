@@ -147,12 +147,25 @@ structure SiteRec where
   origin : Option Name
   deriving Inhabited, BEq, Repr
 
+/-- Where a function value the lifter builds takes its supply from (step V17.3, doc/TASK-V17.md
+R5): `perApplication` when the value is a function of a supply, so each application hands it a
+fresh one (D27: a lifted lambda, an under-applied call); `captured` when the value closes over a
+sub-supply fixed where it is built. The lifter builds no value of the second kind today; the
+constructor names what a hand-written level does (V15's `hoLevel`). Not used for ordinary captured
+data, which can carry a shared choice. -/
+inductive LamSupply where
+  | perApplication
+  | captured
+  deriving Inhabited, BEq, Repr
+
 /-- What one run of the lifter recorded for summaries (step V16.3): its units that take a supply,
-the lifted lambdas of each unit, and every sub-supply use. -/
+the lifted lambdas of each unit, and every sub-supply use; for each lifted lambda, where it takes
+its supply from (step V17.3), recorded where the value is built. -/
 structure LiftSummary where
   units : Array Name := #[]
   lams : Array (Nat × Name) := #[]
   sites : Array SiteRec := #[]
+  lamSupply : Array (Nat × LamSupply) := #[]
   deriving Inhabited, BEq, Repr
 
 /-- What each lifted group recorded for summaries (step V16.3), under the prefix of each lift of the
@@ -276,11 +289,13 @@ def noteUse (lam : Option Nat) (digit : Option Nat) (kind : UseRec) (origin : Op
   modify fun s => { s with summary := { s.summary with
     sites := s.summary.sites.push { unit := s.curUnit, lam, digit, kind, origin } } }
 
-/-- A new lifted lambda of the current unit (step V16.3). -/
-def freshLam : LiftM Nat := do
+/-- A new lifted lambda of the current unit (step V16.3), with where it takes its supply from
+(step V17.3), as the caller that builds the value knows it. -/
+def freshLam (supply : LamSupply) : LiftM Nat := do
   let st ← get
   let i := st.summary.lams.size
-  set { st with summary := { st.summary with lams := st.summary.lams.push (i, st.curUnit) } }
+  let summary := { st.summary with lams := st.summary.lams.push (i, st.curUnit) }
+  set { st with summary := { summary with lamSupply := summary.lamSupply.push (i, supply) } }
   return i
 
 /-- Records that the definition gets no typing context, keeping the first reason (step N1). -/

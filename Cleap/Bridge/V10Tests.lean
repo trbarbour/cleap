@@ -2,6 +2,7 @@ import Cleap.Meta.PairTarget
 import Cleap.Bridge.Regions
 import Cleap.Bridge.ReadSetTerm
 import Cleap.Bridge.V8Tests
+import Cleap.Tests.Basic
 
 /-!
 # Cleap.Bridge.V10Tests: L1, L2 and tests M1–M7 of step V10
@@ -594,7 +595,18 @@ read from its unfolding equation `G.eq_def`: the body Lean records before compil
 where a `let`/`have` still binds a shared call once (the equation lemmas inline it). The argument
 number `cont` is the level's continuation (the next fuel level of the same recursion, `none` for a
 level that has none). A callee handed the whole supply is a delegation of `[]`, which meets every
-other use; the level itself or its continuation at its own supply is the same invocation. -/
+other use; the level itself or its continuation at its own supply is the same invocation.
+
+**A test instrument** (step V17, acceptance 2): the emitted records (`#logic_summary`) are the
+summaries of lifted bodies; the walker checks them (V16's T4a, V17's `emittedHistory`). It reads no
+origins. **Unsupported, refused by name:** a site or allocation whose digit is not a literal, or
+whose supply is not built from the level's; a callback that uses the supply passed to a function
+whose calls of it are not modelled (a lifted function such as `twiceF.L`: so `useTwice`, `lamRec`;
+their lambdas are read standalone, `useTwiceLam`, `lamRecLam`); a supply with an undetermined path
+handed to a callee, or handed to an unclassified head; a function capturing the supply bound by
+`let` or by a beta-redex; a supply bound by `let` or a redex that survives alias substitution; a
+body nested deeper than the walker's bound; a hand-written level outside these shapes (V13's
+adversarial levels are answered by scope, Fable's ruling on V13). -/
 def summaryOf (G : Name) (sup : Nat := 2) (cont : Option Nat := some 0) : MetaM Summary := do
   let some eqDef ← getUnfoldEqnFor? G (nonRec := true) | throwError "`{G}` has no unfolding equation"
   forallTelescopeReducing (← inferType (mkConst eqDef)) fun xs b => do
@@ -1867,7 +1879,8 @@ info: [Cleap.Bridge.V10Tests.twiceF.summary, Cleap.Bridge.V10Tests.twiceF.origin
 info: [Cleap.Bridge.V10Tests.useTwice.summary,
  Cleap.Bridge.V10Tests.useTwice.origins,
  Cleap.Bridge.V10Tests.useTwice.lam0.summary,
- Cleap.Bridge.V10Tests.useTwice.lam0.origins]
+ Cleap.Bridge.V10Tests.useTwice.lam0.origins,
+ Cleap.Bridge.V10Tests.useTwice.lam0.supply]
 -/
 #guard_msgs in
 #logic_summary useTwice
@@ -1875,7 +1888,8 @@ info: [Cleap.Bridge.V10Tests.useTwice.summary,
 info: [Cleap.Bridge.V10Tests.usePartial.summary,
  Cleap.Bridge.V10Tests.usePartial.origins,
  Cleap.Bridge.V10Tests.usePartial.lam0.summary,
- Cleap.Bridge.V10Tests.usePartial.lam0.origins]
+ Cleap.Bridge.V10Tests.usePartial.lam0.origins,
+ Cleap.Bridge.V10Tests.usePartial.lam0.supply]
 -/
 #guard_msgs in
 #logic_summary usePartial
@@ -1883,7 +1897,8 @@ info: [Cleap.Bridge.V10Tests.usePartial.summary,
 info: [Cleap.Bridge.V10Tests.lamRec.summary,
  Cleap.Bridge.V10Tests.lamRec.origins,
  Cleap.Bridge.V10Tests.lamRec.lam0.summary,
- Cleap.Bridge.V10Tests.lamRec.lam0.origins]
+ Cleap.Bridge.V10Tests.lamRec.lam0.origins,
+ Cleap.Bridge.V10Tests.lamRec.lam0.supply]
 -/
 #guard_msgs in
 #logic_summary lamRec
@@ -2001,7 +2016,8 @@ info: [([0], "a"), ([1], "b")]
 info: [Cleap.Bridge.V10Tests.lamCoins.summary,
  Cleap.Bridge.V10Tests.lamCoins.origins,
  Cleap.Bridge.V10Tests.lamCoins.lam0.summary,
- Cleap.Bridge.V10Tests.lamCoins.lam0.origins]
+ Cleap.Bridge.V10Tests.lamCoins.lam0.origins,
+ Cleap.Bridge.V10Tests.lamCoins.lam0.supply]
 -/
 #guard_msgs in
 #logic_summary lamCoins
@@ -2248,5 +2264,316 @@ info: 'Cleap.Bridge.V10Tests.v16_t3_conforms' depends on axioms: [propext, Quot.
 #guard_msgs in #print axioms v16_t3_conforms
 
 end V16
+
+/-! ## Step V17: what identifies a use (doc/TASK-V17.md) -/
+
+section V17
+
+open Regions
+
+/-! ### V17.1: comparison up to a consistent renaming (T1, L1) -/
+
+/-- The brief's first list: the second identity extends the first. -/
+def t1Nested : Summary :=
+  [{ ident := [0], path := [0], kind := .alloc }, { ident := [0, 0], path := [1], kind := .alloc }]
+
+/-- The brief's second list: two unrelated identities. -/
+def t1Apart : Summary :=
+  [{ ident := [0], path := [0], kind := .alloc }, { ident := [1], path := [1], kind := .alloc }]
+
+/-- **T1.** The multiset comparison accepts the pair; no consistent renaming exists (a theorem, not
+a refusal of the search), and the check refuses. -/
+theorem v17_t1 : sameUses t1Nested t1Apart = true ∧ ¬ SameHistory t1Nested [] t1Apart [] ∧
+    historyCheck t1Nested [] t1Apart [] = false :=
+  ⟨by decide,
+   not_sameHistory_of_nested (u := t1Nested[0]) (v := t1Nested[1]) (by decide) (by decide)
+     (List.isPrefixOf_iff_prefix.mp (by decide)) (by decide) (flat_of_flatB (by decide)),
+   by decide⟩
+
+/-- `t1Apart` renamed and reordered: the check finds the renaming. -/
+def t1Renamed : Summary :=
+  [{ ident := [7], path := [1], kind := .alloc }, { ident := [3], path := [0], kind := .alloc }]
+
+theorem v17_renamed : SameHistory t1Apart [] t1Renamed [] := historyCheck_sound (by decide)
+
+/-- **L1 on the emitted fixtures**: every emitted record's origins name identities of its summary,
+so `SameHistory` is an equivalence on them (`sameHistory_refl`, `sameHistory_symm`,
+`sameHistory_trans`); and every emitted summary is flat, so on them the multiset comparison is
+enough up to renaming (`sameHistory_of_sameUses`). -/
+theorem v17_l1_fixtures :
+    originsInB coinsAt.summary coinsAt.origins = true ∧
+    originsInB lamCoins.lam0.summary lamCoins.lam0.origins = true ∧
+    originsInB addTwo.summary addTwo.origins = true ∧
+    [V7Tests.addC.summary, addTwo.summary, addD.summary, twoHaz.summary, twiceF.summary,
+      useTwice.summary, useTwice.lam0.summary, usePartial.summary, usePartial.lam0.summary,
+      lamRec.summary, lamRec.lam0.summary, coinsAt.summary, lamCoins.summary,
+      lamCoins.lam0.summary].all flatB = true := by
+  decide
+
+/-! ### T2 and L3: the link from the lifted body to the record (R6), on V16's fixtures
+
+**The link is test-level.** For a body the walker reads, it is `SameHistory` between the walker's
+reading of the body's own unfolding equation and the emitted record, decided by the sound checker
+(an *equation*, up to renaming). The walker reads no origins, so origins are compared only between
+emitted records. No production check consumes an emitted record yet. -/
+
+open Lean Meta in
+/-- **R6 by the walker**: the emitted record against the walker's reading of the actual body, up
+to a consistent renaming (`historyCheck`, sound: `true` gives `SameHistory`). -/
+def emittedHistory (emitted : Summary) (G : Name) (sup : Nat := 2) (cont : Option Nat := some 0) :
+    MetaM Bool :=
+  return historyCheck emitted [] (← summaryOf G sup cont) []
+
+/--
+info: [true, true, true, true, true, true, true]
+-/
+#guard_msgs in
+#eval return [← emittedHistory V7Tests.addC.summary ``V7Tests.addC.G,
+  ← emittedHistory addTwo.summary ``addTwo.G, ← emittedHistory addD.summary ``addD.G,
+  ← emittedHistory twoHaz.summary ``twoHaz.L 1 none, ← emittedHistory twiceF.summary ``twiceF.L 1 none,
+  ← emittedHistory coinsAt.summary ``coinsAt.L 1 none,
+  ← emittedHistory usePartial.summary ``usePartial.L 1 none]
+
+/-- The walker's reading of `coinsAt.L`, pinned: it numbers in traversal order, so identities and
+subregions pair up differently from the emission. -/
+def coinsWalked : Summary :=
+  [{ ident := [0], path := [0], kind := .alloc }, { ident := [1], path := [1], kind := .alloc },
+   { ident := [2], path := [5], kind := .delegate (.fn "Cleap.Bridge.V7Tests.addC.L") },
+   { ident := [3], path := [2], kind := .delegate (.fn "Cleap.Bridge.V7Tests.addC.L") },
+   { ident := [4], path := [4], kind := .delegate (.fn "Cleap.Bridge.V7Tests.addC.L") },
+   { ident := [5], path := [3], kind := .delegate (.fn "Cleap.Bridge.V7Tests.addC.L") }]
+
+/--
+info: true
+-/
+#guard_msgs in
+#eval return (← summaryOf ``coinsAt.L 1 none) == coinsWalked
+
+/-- **L3 for `coinsAt`, as a theorem**: the emitted record and the pinned reading have the same
+history. -/
+theorem v17_l3_coinsAt : SameHistory coinsAt.summary [] coinsWalked [] := historyCheck_sound (by decide)
+
+/-! #### Lambdas, read standalone
+
+The walker refuses a body that hands a lambda drawing sites to a lifted function (V16, F3). Each
+lambda is written out as a definition of its own and tied to the lifted body by `rfl`
+(definitional equality: the lifted term is that lambda), and the walker reads the definition. -/
+
+/-- `useTwice`'s lambda. -/
+def useTwiceLam (s : Supply) (y : N.L) : N.L :=
+  Cleap.choice2 (Cleap.Supply.idAt 0 s) (fun _ => y.succ) fun _ => N.L.zero
+
+theorem useTwice_lam_link :
+    useTwice.L = fun lvl s x => twiceF.L lvl (Cleap.Supply.site 1 s) useTwiceLam x := rfl
+
+/-- `usePartial`'s closure, with its captured argument. -/
+def usePartialLam (lvl : Nat) (x : N.L) (s : Supply) (a : N.L) : N.L := V7Tests.addC.L lvl s x a
+
+theorem usePartial_lam_link :
+    usePartial.L = fun lvl s x => twiceF.L lvl (Cleap.Supply.site 0 s) (usePartialLam lvl x) x := rfl
+
+/-- `lamCoins`'s lambda. -/
+def lamCoinsLam (lvl : Nat) (s : Supply) (y : N.L) : N.L :=
+  have a := Cleap.choice2 (Cleap.Supply.idAt 0 s) (fun _ => N.L.zero) fun _ => y
+  have b := Cleap.choice2 (Cleap.Supply.idAt 1 s) (fun _ => N.L.zero) fun _ => y
+  V7Tests.addC.L lvl (Cleap.Supply.site 2 s) a b
+
+theorem lamCoins_lam_link :
+    lamCoins.L = fun lvl s x => twiceF.L lvl (Cleap.Supply.site 3 s) (lamCoinsLam lvl) x := rfl
+
+/-- `lamRec`'s lambda, at a successor: a call of the group's unit by name at its own supply. -/
+def lamRecLam (k : Supply → N.L → N.L) (lvl : Nat) (n : N.L) (s : Supply) (_y : N.L) : N.L :=
+  lamRec.G k lvl (Cleap.Supply.site 0 s) n
+
+theorem lamRec_lam_link (k : Supply → N.L → N.L) (lvl : Nat) (s : Supply) (n : N.L) :
+    lamRec.G k lvl s n.succ = twiceF.L lvl (Cleap.Supply.site 1 s) (lamRecLam k lvl n) n := by
+  simp [lamRec.G]; rfl
+
+/--
+info: [true, true, true, true]
+-/
+#guard_msgs in
+#eval return [← emittedHistory useTwice.lam0.summary ``useTwiceLam 0 none,
+  ← emittedHistory usePartial.lam0.summary ``usePartialLam 2 none,
+  ← emittedHistory lamCoins.lam0.summary ``lamCoinsLam 1 none,
+  ← emittedHistory lamRec.lam0.summary ``lamRecLam 3 none]
+
+/-! ### V17.3: a fresh supply per application against a captured supply (T3, R5) -/
+
+/-- What the lifter recorded for its function values: a fresh supply per application. -/
+theorem v17_modes : useTwice.lam0.supply = .fresh ∧ usePartial.lam0.supply = .fresh ∧
+    lamRec.lam0.supply = .fresh ∧ lamCoins.lam0.supply = .fresh := ⟨rfl, rfl, rfl, rfl⟩
+
+/-- `useTwice`'s lambda as a validated summary. -/
+def useTwiceLamV : VSum := ⟨useTwice.lam0.summary, .raw (by decide)⟩
+
+/-- `twiceF`'s record with `useTwice`'s lambda bound by its recorded mode. -/
+def twiceInst : Summary :=
+  ((instantiateByMode [("f", useTwice.lam0.supply, useTwiceLamV)] ⟨[], []⟩ twiceF.summary).toOption).getD []
+
+/-- **T3, a lifted value applied twice**: bound by its recorded mode, two applications draw at two
+fresh regions, `[0, 0]` and `[0, 1]`. -/
+theorem v17_t3_fresh :
+    (instantiateByMode [("f", useTwice.lam0.supply, useTwiceLamV)] ⟨[], []⟩ twiceF.summary).toBool = true ∧
+    ((twiceInst.filter (·.kind == .alloc)).map (·.path)) = [[0, 0], [0, 1]] := by
+  decide
+
+/-- **T3, a hand level with a captured supply applied twice**: both applications would use the one
+capture `[0]`; the instantiation refuses (the second application's region `[1]` does not hold it). -/
+theorem v17_t3_captured :
+    (instantiateByMode [("f", .captured [0], useTwiceLamV)] ⟨[], []⟩ twiceF.summary).toBool = false := by
+  decide
+
+/-- Deterministic addition (no choice of its own, unlike `V7Tests.addC`). -/
+@[logic] def addP : N → N → N
+  | .zero, y => y
+  | .succ x, y => N.succ (addP x y)
+
+/-- A captured value that carries a choice: `c` is bound once, outside the lambda. -/
+@[logic] def useShared (x : N) : N :=
+  let c := (N.zero <|> N.succ N.zero)
+  twiceF (fun y => addP c y) x
+
+/--
+info: [Cleap.Bridge.V10Tests.useShared.summary,
+ Cleap.Bridge.V10Tests.useShared.origins,
+ Cleap.Bridge.V10Tests.useShared.lam0.summary,
+ Cleap.Bridge.V10Tests.useShared.lam0.origins,
+ Cleap.Bridge.V10Tests.useShared.lam0.supply]
+-/
+#guard_msgs in
+#logic_summary useShared
+
+/-- **T3, a captured value with a shared choice, record level**: the choice's site is in the unit's
+record once, with origin `c`, and absent from the lambda's record. The mode `fresh` describes the
+lambda's own supply, not its captured data. -/
+theorem v17_t3_record :
+    (useShared.summary.filter (·.kind == .alloc)).length = 1 ∧
+    useShared.origins.map (·.2) = ["c"] ∧
+    (useShared.lam0.summary.filter (·.kind == .alloc)).length = 0 ∧
+    useShared.lam0.supply = .fresh := by
+  decide
+
+/-- **T3, the same value, value level** (kept apart from the record level, R1): only results
+consistent with one choice of `c` occur: `c + (c + 0)` is `0` or `2`, never `1`. -/
+theorem v17_t3_value :
+    (Cleap.Tests.answers 32 (useShared.L 8 KicsLean.Supply.root N.L.zero)).isPerm
+      [some N.zero, some (N.succ (N.succ N.zero))] = true := by
+  decide
+
+/-! ### V17.2: a table with an invalid parent reference (T4) -/
+
+/-- Entry 1 names a parent, owner 2, that is not in the table. -/
+def t4Table : List Entry :=
+  [{ owner := 0, suffix := [5], site := .branch }, { owner := 1, suffix := [0, 5], site := .branch, parent := some 2 }]
+
+/-- A renumbering injective on the table's owners (0 and 1) that sends the dangling 2 onto 0. -/
+def t4σ (n : Nat) : Nat := if n = 2 then 0 else n
+
+/-- **T4.** R4's premise fails (and `check` refuses the table); without it the conclusion of
+`ownRel_renumber` is false: projected, the dangling parent looks like no parent (`none`), and
+after the renumbering it looks like the root's region. -/
+theorem v17_t4 :
+    ¬ ValidParents t4Table ∧ (parentFault t4Table).isSome = true ∧
+    (∀ e ∈ t4Table, ∀ e' ∈ t4Table, t4σ e.owner = t4σ e'.owner → e.owner = e'.owner) ∧
+    ¬ (ownRel (t4Table.map (renum t4σ))).Perm (ownRel t4Table) := by
+  refine ⟨fun h => ?_, by decide, by decide, fun h => ?_⟩
+  · obtain ⟨e', he', ho⟩ := h t4Table[1] (by decide) 2 rfl
+    simp [t4Table] at he'
+    rcases he' with rfl | rfl <;> cases ho
+  · have := (isPerm_iff_nc.mpr h)
+    revert this; decide
+
+/-! ### T5: a substituted record, and V16's two regressions -/
+
+/-- **T5, another well-formed body's record substituted.** `addD`'s record for `addTwo`'s body:
+the multiset comparison already differs, so no consistent renaming exists. -/
+theorem v17_t5_substituted : ¬ SameHistory addD.summary [] addTwo.summary [] :=
+  fun h => absurd (sameUses_of_sameHistory h) (by decide)
+
+/-- **T5, a substitution no intensional check sees.** `addC` and `addTwo` have the same history
+(a delegation to the level at `[0]`, an allocation at `[1]`): one's record substituted for the other
+is undetectable by identity. -/
+theorem v17_t5_same : SameHistory V7Tests.addC.summary [] addTwo.summary [] := historyCheck_sound (by decide)
+
+/-- The flat relabelling of `twiceInst`: same subregions and kinds, fresh unrelated identities. -/
+def twiceFlat : Summary := twiceInst.mapIdx fun i u => { u with ident := [i] }
+
+/-- **Where the multiset comparison hides a difference.** Every emitted summary is flat
+(`v17_l1_fixtures`), so between emitted records `sameUses` loses nothing (R3). An instantiation
+is not flat: `twiceInst` places each allocation of the lambda under its application's identity.
+Against its flat relabelling `sameUses` accepts and `SameHistory` refuses. -/
+theorem v17_t5_nested : sameUses twiceInst twiceFlat = true ∧ ¬ SameHistory twiceInst [] twiceFlat [] :=
+  ⟨by decide,
+   not_sameHistory_of_nested (u := twiceInst[0]) (v := twiceInst[1]) (by decide) (by decide)
+     (List.isPrefixOf_iff_prefix.mp (by decide)) (by decide) (flat_of_flatB (by decide))⟩
+
+open Lean Meta in
+/-- The emitted record of a unit, by its name, from the generated declarations (step V17.4,
+Fable's ruling item 9). An absent record means the provenance this route needs is not available;
+it does not say the program is wrong (R8). -/
+def recordOf (u : Name) : MetaM Name := do
+  let n := u ++ `summary
+  unless (Cleap.Meta.generatedExt.getState (← getEnv)).contains n do
+    throwError m!"no emitted record for `{u}`: the provenance this route needs is not available \
+      (an absent record does not say the program is wrong)"
+  return n
+
+/--
+info: `Cleap.Bridge.V10Tests.addTwo.summary
+-/
+#guard_msgs in
+#eval recordOf `Cleap.Bridge.V10Tests.addTwo
+
+/--
+error: no emitted record for `Cleap.Bridge.V10Tests.mutConst`: the provenance this route needs is not available (an absent record does not say the program is wrong)
+-/
+-- **T5, `mutConst`**: caught by the absence of provenance (no record; the walker refuses it,
+-- V15's T4 pin). Conformance does not catch it (`v16_t3_conforms`).
+#guard_msgs in
+#eval recordOf `Cleap.Bridge.V10Tests.mutConst
+
+/-- **T5, exchanged captures**: caught by conformance (inclusion, not history), as in V16. -/
+theorem v17_t5_swapped : ¬ ConformsRef (kRef 0) (kDesc 1) ∧ ¬ ConformsRef (kRef 1) (kDesc 0) :=
+  ⟨v16_t2.2.2.2.2.1, v16_t2.2.2.2.2.2⟩
+
+/-! ### Pins -/
+
+/--
+info: 'Cleap.Bridge.Regions.sameHistory_symm' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in #print axioms sameHistory_symm
+
+/--
+info: 'Cleap.Bridge.Regions.sameHistory_of_sameUses' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in #print axioms sameHistory_of_sameUses
+
+/--
+info: 'Cleap.Bridge.Regions.historyCheck_sound' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in #print axioms historyCheck_sound
+
+/--
+info: 'Cleap.Bridge.Regions.ownRel_renumber' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in #print axioms ownRel_renumber
+
+/--
+info: 'Cleap.Bridge.Regions.ownTable_renames' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in #print axioms ownTable_renames
+
+/--
+info: 'Cleap.Bridge.V10Tests.v17_t4' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in #print axioms v17_t4
+
+/--
+info: 'Cleap.Bridge.V10Tests.v17_t5_nested' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in #print axioms v17_t5_nested
+
+end V17
 
 end Cleap.Bridge.V10Tests

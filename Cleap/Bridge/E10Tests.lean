@@ -35,15 +35,16 @@ open Cleap.Std (N)
 
 /-! ## T1: an unrelated declaration under the name `q.graph_iff` -/
 
-/-- A private unknown `w` between the public ones: outside the readable fragment. -/
-@[logic] def relW : N := let x : N := free; let w : N := free; let y : N := free;
-  atom!(x + 1 ≤ y) &> atom!(w = x + y) &> w
+/-- Two private unknowns `w`, `z` between the public ones: outside the readable fragment (step U2
+reads one at most). -/
+@[logic] def relW : N := let x : N := free; let w : N := free; let z : N := free;
+  let y : N := free; atom!(x + 1 ≤ y) &> atom!(w = x + y) &> atom!(z = w) &> w
 
 /--
-info: #logic_graph Cleap.Bridge.E10Tests.relW: public inputs x : N, y : N (in this order); private unknowns: w
+info: #logic_graph Cleap.Bridge.E10Tests.relW: public inputs x : N, y : N (in this order); private unknowns: w, z
 observation: the result, of type N
 relW.graph: the graph, relating each public input to the results it admits
-Cleap.Bridge.E10Tests.relW.graph_iff: not generated: the body is not a guard of atoms over the public input with a result built from it (a local binding or a private unknown before the result); the claims stay over the source term
+Cleap.Bridge.E10Tests.relW.graph_iff: not generated: the body is not a guard of atoms over the public input with a result built from it (two private unknowns (out of scope: one at most)); the claims stay over the source term
 -/
 #guard_msgs in #logic_graph relW public x y
 
@@ -65,8 +66,8 @@ info: #logic_graph_sound Cleap.Bridge.E10Tests.relW:
 /-! ## T2: a user's theorem is used only when registered -/
 
 /-- The statement a user might prove for `relV` (here, trivially, the graph itself). -/
-@[logic] def relV : N := let x : N := free; let w : N := free; let y : N := free;
-  atom!(x + 1 ≤ y) &> atom!(w = x + y) &> w
+@[logic] def relV : N := let x : N := free; let w : N := free; let z : N := free;
+  let y : N := free; atom!(x + 1 ≤ y) &> atom!(w = x + y) &> atom!(z = w) &> w
 
 #guard_msgs (drop info) in #logic_graph relV public x y
 
@@ -83,8 +84,8 @@ info: #logic_graph_sound Cleap.Bridge.E10Tests.relV:
 #guard_msgs in #logic_graph_sound relV
 
 /-- A second query, for the registered case. -/
-@[logic] def relU : N := let x : N := free; let w : N := free; let y : N := free;
-  atom!(x + 1 ≤ y) &> atom!(w = x + y) &> w
+@[logic] def relU : N := let x : N := free; let w : N := free; let z : N := free;
+  let y : N := free; atom!(x + 1 ≤ y) &> atom!(w = x + y) &> atom!(z = w) &> w
 
 #guard_msgs (drop info) in #logic_graph relU public x y
 
@@ -138,7 +139,7 @@ info: #logic_graph_sound Cleap.Bridge.E10Tests.relU:
 
 /-- The read claim's statement: `relU_read`'s right side. -/
 example : type_of% @relU.soundAtRead = ∀ (x y : Nat) (σ : KicsLean.Valuation) (v : Val .nat),
-    PVal.gval (σ (.prog [0])) = Val.ofNat x → PVal.gval (σ (.prog [2])) = Val.ofNat y →
+    PVal.gval (σ (.prog [0])) = Val.ofNat x → PVal.gval (σ (.prog [3])) = Val.ofNat y →
     CandRep relU.ctx relU.L scalarView σ v →
     selGraph relU.sel relU.body (Val.ofNat x, Val.ofNat y, ()) v := rfl
 
@@ -161,7 +162,8 @@ error: #logic_graph: `Cleap.Bridge.E10Tests.relN_read2` can't be registered as t
 @[logic_graph_read relN] theorem relN_read2 : True ↔ True := Iff.rfl
 
 /-- The registration's registration check (D29): it records, and emits nothing. -/
-@[logic] def relR : N := let x : N := free; let w : N := free; atom!(w = x) &> w
+@[logic] def relR : N := let x : N := free; let w : N := free; let z : N := free;
+  atom!(w = x) &> atom!(z = w) &> w
 
 #guard_msgs (drop info) in #logic_graph relR public x
 

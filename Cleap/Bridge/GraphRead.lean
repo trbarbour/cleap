@@ -1,4 +1,5 @@
 import Cleap.Source.Checked
+import Cleap.Source.Recursion
 
 /-!
 # Cleap.Bridge.GraphRead: the readable graph of a guarded query (step U1.4)
@@ -39,6 +40,10 @@ inductive PD : Ty → Type where
   | bit (b : Bool) : PD .bit
   | num (n : Nat) : PD .nat
   | pair {a b : Ty} : PD a → PD b → PD (.pair a b)
+  /-- The successor of an approximant that is not a number (`⊥`, or a successor of one): it stands
+  for `succ ⊥`, `succ (succ ⊥)`, … (step U2, D3: `PD` extended rather than a totality premise). The
+  successor of a number is a number (`PD.succD`). -/
+  | suc : PD .nat → PD .nat
 
 /-- The approximate value an approximant stands for. -/
 def PD.enc : {a : Ty} → PD a → Val a
@@ -47,6 +52,7 @@ def PD.enc : {a : Ty} → PD a → Val a
   | _, .bit true => .one
   | _, .num n => Val.ofNat n
   | _, .pair x y => .pair x.enc y.enc
+  | _, .suc x => .succ x.enc
 
 /-- The first field of an approximant of a pair. -/
 def PD.fst {a b : Ty} : PD (.pair a b) → PD a
@@ -59,9 +65,19 @@ def PD.snd {a b : Ty} : PD (.pair a b) → PD b
   | .bot => .bot
 
 /-- The number of an approximant of a number. -/
-def PD.num? : PD .nat → Option Nat
-  | .num n => some n
-  | .bot => none
+def PD.num? : {a : Ty} → PD a → Option Nat
+  | _, .num n => some n
+  | _, .suc x => x.num?.map (· + 1)
+  | _, _ => none
+
+/-- **The successor of an approximant** (step U2.2): a number's successor is a number; otherwise
+the successor is kept as an observable constructor (`succ ⊥` is not `⊥`). -/
+def PD.succD : PD .nat → PD .nat
+  | .num n => .num (n + 1)
+  | x => .suc x
+
+theorem PD.enc_succD (x : PD .nat) : x.succD.enc = .succ x.enc := by
+  cases x <;> rfl
 
 /-- Every leaf is defined: the encoding is total (`PD.total_of_full`). -/
 def PD.full : {a : Ty} → PD a → Bool
@@ -69,6 +85,7 @@ def PD.full : {a : Ty} → PD a → Bool
   | _, .bit _ => true
   | _, .num _ => true
   | _, .pair x y => x.full && y.full
+  | _, .suc x => x.full
 
 theorem PD.total_of_full : {a : Ty} → (x : PD a) → x.full = true → Total x.enc
   | _, .bot, h => by simp [PD.full] at h
@@ -78,10 +95,18 @@ theorem PD.total_of_full : {a : Ty} → (x : PD a) → x.full = true → Total x
   | _, .pair x y, h => by
     simp only [PD.full, Bool.and_eq_true] at h
     exact .pair (PD.total_of_full x h.1) (PD.total_of_full y h.2)
+  | _, .suc x, h => .succ (PD.total_of_full x h)
 
-theorem PD.num?_enc : (x : PD .nat) → x.enc.num? = x.num?
-  | .num n => Checked.num_ofNat n
-  | .bot => rfl
+theorem PD.num?_enc (x : PD .nat) : x.enc.num? = x.num? := by
+  generalize ha : Ty.nat = a at x
+  induction x with
+  | num n => exact Checked.num_ofNat n
+  | bot => subst ha; rfl
+  | suc x ih =>
+    show (Val.succ x.enc).num? = x.num?.map (· + 1)
+    rw [← ih ha]; rfl
+  | bit b => cases ha
+  | pair x y => cases ha
 
 /-- An environment of approximants. -/
 inductive PEnv : Ctx → Type where
@@ -129,6 +154,8 @@ def Tm.det : {Γ : Ctx} → {a : Ty} → Tm Γ a → Bool
   | _, _, .snd e => Tm.det e
   | _, _, .atom _ _ _ => true
   | _, _, .guard c e => Tm.det c && Tm.det e
+  | _, _, .nzero => true
+  | _, _, .succ e => Tm.det e
   | _, _, _ => false
 
 /-- **The approximant** of a term of the fragment (`⊥` outside it). A `let` binds the approximant
@@ -145,6 +172,8 @@ def dev : {Γ : Ctx} → {a : Ty} → Tm Γ a → PEnv Γ → PD a
   | _, _, .guard c e, δ => match dev c δ with
     | .bit true => dev e δ
     | _ => .bot
+  | _, _, .nzero, _ => .num 0
+  | _, _, .succ e, δ => (dev e δ).succD
   | _, _, _, _ => .bot
 
 theorem pair_bot_le_fst {a b : Ty} {v : Val a} (x : PD (.pair a b)) :
@@ -259,6 +288,21 @@ theorem derives_iff_dev {Γ : Ctx} {a : Ty} (t : Tm Γ a) (ht : Tm.det t = true)
         exact ⟨fun h => h.elim id (fun ⟨h, _⟩ => absurd h (by intro h; cases h)), .inl⟩
       | true =>
         exact ⟨fun h => h.elim (fun h => h ▸ .bot) (fun ⟨_, h⟩ => h), fun h => .inr ⟨rfl, h⟩⟩
+  | nzero =>
+    intro δ v
+    exact Derives.nzero_iff
+  | succ e ih =>
+    simp only [Tm.det] at ht
+    intro δ v
+    show _ ↔ v ⊑ (dev e δ).succD.enc
+    rw [Derives.succ_iff, PD.enc_succD, Le.succ_iff]
+    constructor
+    · rintro (rfl | ⟨v', rfl, h⟩)
+      · exact .inl rfl
+      · exact .inr ⟨v', rfl, (ih ht δ v').mp h⟩
+    · rintro (rfl | ⟨v', rfl, h⟩)
+      · exact .inl rfl
+      · exact .inr ⟨v', rfl, (ih ht δ v').mpr h⟩
   | _ => exact absurd ht (by simp [Tm.det])
 
 /-! ## A list of guards over a result -/
@@ -300,6 +344,159 @@ theorem readGuards {Γ : Ctx} {a : Ty} (δ : PEnv Γ) (cs : List (Tm Γ .bit)) (
       | false =>
         exact ⟨fun ⟨ht, h⟩ => absurd (Le.bot_iff.mp h) ht.ne_bot, fun ⟨h, _⟩ => by cases h⟩
       | true => exact ⟨fun h => ⟨rfl, ih.mp h⟩, fun ⟨_, h⟩ => ih.mpr h⟩
+
+/-! ## Step U2: a body read item by item; a private unknown; the one-point rule
+
+doc/TASK-U2.md. U1 read `guards cs r` in one step (`readGuards`). U2's bodies interleave guards with
+local bindings of values (`let t := succ x; atom!(t ≤ y) &> t`, step U2.2) and may start with one
+private number unknown (`let y := free; …`, U2.3). The generator now proves the reading item by
+item: `TRead t δ v` (a total `v` below `t`'s approximant) is unfolded by `read_guard` at a guard,
+by `read_let` (definitional) at a binding, and by `read_leaf` at the result. -/
+
+/-- **The reading of a deterministic term at an environment of approximants**: `v` is total and
+below the term's approximant. -/
+def TRead {Γ : Ctx} {a : Ty} (t : Tm Γ a) (δ : PEnv Γ) (v : Val a) : Prop :=
+  Total v ∧ v ⊑ (dev t δ).enc
+
+/-- The graph of a deterministic term is its reading (E1: `derives_iff_dev`). -/
+theorem read_det {Γ : Ctx} {a : Ty} (t : Tm Γ a) (ht : Tm.det t = true) (δ : PEnv Γ) (v : Val a) :
+    (Total v ∧ Derives δ.enc t v) ↔ TRead t δ v :=
+  and_congr_right fun _ => derives_iff_dev t ht δ v
+
+/-- A guard: its condition is `one`, then the guarded term's reading. -/
+theorem read_guard {Γ : Ctx} {a : Ty} (c : Tm Γ .bit) (e : Tm Γ a) (δ : PEnv Γ) (v : Val a) :
+    TRead (.guard c e) δ v ↔ (dev c δ = .bit true ∧ TRead e δ v) := by
+  show (Total v ∧ v ⊑ (match dev c δ with | .bit true => dev e δ | _ => .bot : PD a).enc) ↔ _
+  cases hc : dev c δ with
+  | bit b =>
+    cases b with
+    | true => exact ⟨fun h => ⟨rfl, h⟩, fun ⟨_, h⟩ => h⟩
+    | false => exact ⟨fun ⟨ht, h⟩ => absurd (Le.bot_iff.mp h) ht.ne_bot, fun ⟨h, _⟩ => by cases h⟩
+  | _ => exact ⟨fun ⟨ht, h⟩ => absurd (Le.bot_iff.mp h) ht.ne_bot, fun ⟨h, _⟩ => by cases h⟩
+
+/-- A local binding: the body's reading with the bound term's approximant (laziness: `⊥` too). -/
+theorem read_let {Γ : Ctx} {a b : Ty} (e : Tm Γ a) (t : Tm (a :: Γ) b) (δ : PEnv Γ) (v : Val b) :
+    TRead (.let_ e t) δ v ↔ TRead t (.cons (dev e δ) δ) v :=
+  Iff.rfl
+
+/-- The result: a full approximant is read as one value. -/
+theorem read_leaf {Γ : Ctx} {a : Ty} (r : Tm Γ a) (δ : PEnv Γ) (hfull : (dev r δ).full = true)
+    (v : Val a) : TRead r δ v ↔ v = (dev r δ).enc :=
+  ⟨fun ⟨ht, h⟩ => ht.le_eq h, fun h => by subst h; exact ⟨PD.total_of_full _ hfull, Le.refl _⟩⟩
+
+/-- Numbers are equal exactly when their numerals are. -/
+theorem ofNat_eq_iff (m n : Nat) : Val.ofNat m = Val.ofNat n ↔ m = n := by
+  constructor
+  · intro h
+    induction m generalizing n with
+    | zero => cases n with | zero => rfl | succ n => cases h
+    | succ m ih => cases n with
+      | zero => cases h
+      | succ n => exact congrArg (· + 1) (ih n (Val.succ.inj h))
+  · intro h; subst h; rfl
+
+/-! ### D5: a private unknown, from approximants to numbers (E2) -/
+
+/-- Every source type has a total value. -/
+theorem Ty.exists_total : (a : Ty) → ∃ w : Val a, Total w
+  | .bit => ⟨.zero, .zero⟩
+  | .nat => ⟨.nzero, .nzero⟩
+  | .pair a b =>
+    match Ty.exists_total a, Ty.exists_total b with
+    | ⟨w₁, h₁⟩, ⟨w₂, h₂⟩ => ⟨.pair w₁ w₂, .pair h₁ h₂⟩
+
+/-- Every approximate value has a total extension (`⊥` extended by any total value of its type). -/
+theorem Val.exists_total_ext {a : Ty} (u : Val a) : ∃ w, Total w ∧ u ⊑ w := by
+  induction u with
+  | @bot a => obtain ⟨w, h⟩ := Ty.exists_total a; exact ⟨w, h, .bot⟩
+  | zero => exact ⟨.zero, .zero, .zero⟩
+  | one => exact ⟨.one, .one, .one⟩
+  | pair _ _ ih₁ ih₂ =>
+    obtain ⟨w₁, h₁, l₁⟩ := ih₁
+    obtain ⟨w₂, h₂, l₂⟩ := ih₂
+    exact ⟨.pair w₁ w₂, .pair h₁ h₂, .pair l₁ l₂⟩
+  | nzero => exact ⟨.nzero, .nzero, .nzero⟩
+  | succ _ ih =>
+    obtain ⟨w, h, l⟩ := ih
+    exact ⟨.succ w, .succ h, .succ l⟩
+
+/-- **D5, forward**: a derivation of `t` with some approximant `u` bound is a derivation with a
+total extension of `u` bound (monotonicity of `Derives` in the environment, R4). No premise on `v`
+or on `t`: every approximant has a total extension. -/
+theorem free_fwd {Γ : Ctx} {a b : Ty} {ρ : Env Γ} {t : Tm (a :: Γ) b} {v : Val b} {u : Val a}
+    (h : Derives (.cons u ρ) t v) : ∃ w, Total w ∧ Derives (.cons w ρ) t v := by
+  obtain ⟨w, hw, hl⟩ := Val.exists_total_ext u
+  exact ⟨w, hw, h.env_mono (Env.Le.cons hl (fun _ _ => Le.refl _))⟩
+
+/-- **D5, back**: `free` derives every value, a total one in particular. -/
+theorem free_back {Γ : Ctx} {a b : Ty} {ρ : Env Γ} {t : Tm (a :: Γ) b} {v : Val b} {w : Val a}
+    (h : Derives (.cons w ρ) t v) : Derives ρ (.let_ .free t) v :=
+  Derives.let_ Derives.free h
+
+/-- **D5 for a number** (E2): `let y := free; t` derives `v` exactly when `t` does with some
+number bound to `y`. -/
+theorem let_free_iff_nat {Γ : Ctx} {b : Ty} (ρ : Env Γ) (t : Tm (.nat :: Γ) b) (v : Val b) :
+    Derives ρ (.let_ .free t) v ↔ ∃ n : Nat, Derives (.cons (Val.ofNat n) ρ) t v := by
+  constructor
+  · intro h
+    obtain ⟨u, -, hu⟩ := Derives.let_iff.mp h
+    obtain ⟨w, hw, hd⟩ := free_fwd hu
+    obtain ⟨n, rfl⟩ := hw.exists_ofNat
+    exact ⟨n, hd⟩
+  · rintro ⟨n, h⟩
+    exact free_back h
+
+/-- **The reading of a body with one private number unknown** (U2.3): the graph of
+`let y := free; t` holds exactly when, for some number `n`, `t`'s reading at `y := n` does. -/
+theorem read_free {Γ : Ctx} {b : Ty} (t : Tm (.nat :: Γ) b) (ht : Tm.det t = true) (δ : PEnv Γ)
+    (v : Val b) :
+    (Total v ∧ Derives δ.enc (.let_ .free t) v) ↔ ∃ n : Nat, TRead t (.cons (.num n) δ) v := by
+  rw [let_free_iff_nat]
+  constructor
+  · rintro ⟨hv, n, h⟩
+    exact ⟨n, (read_det t ht (.cons (.num n) δ) v).mp ⟨hv, h⟩⟩
+  · rintro ⟨n, h⟩
+    have h' := (read_det t ht (.cons (.num n) δ) v).mpr h
+    exact ⟨h'.1, n, h'.2⟩
+
+/-! ### D6: the unknown eliminated when it is the result (the one-point rule) -/
+
+/-- `p₁ ∧ (p₂ ∧ (… ∧ E))`: the conjunction the generator's chain produces. -/
+def Conj : List Prop → Prop → Prop
+  | [], E => E
+  | p :: ps, E => p ∧ Conj ps E
+
+/-- `p₁ ∧ (p₂ ∧ … pₙ)`, `True` for none: the readable statement after elimination. -/
+def ConjE : List Prop → Prop
+  | [] => True
+  | [p] => p
+  | p :: ps => p ∧ ConjE ps
+
+theorem conj_iff_and (E : Prop) : (ps : List Prop) → Conj ps E ↔ (ConjE ps ∧ E)
+  | [] => ⟨fun h => ⟨trivial, h⟩, fun h => h.2⟩
+  | [p] => ⟨fun h => h, fun h => h⟩
+  | p :: q :: ps => by
+    show (p ∧ Conj (q :: ps) E) ↔ ((p ∧ ConjE (q :: ps)) ∧ E)
+    rw [conj_iff_and E (q :: ps), and_assoc]
+
+/-- **The one-point rule** (D6): when the private unknown is the result, the existential is
+removed: `(∃ y, P₁ y ∧ … ∧ v = y) ↔ P₁ v ∧ …`. The generator instantiates `ps` with the guards'
+arithmetic; no quantifier elimination beyond this. -/
+theorem point_elim (ps : Nat → List Prop) (v : Nat) :
+    (∃ y, Conj (ps y) (v = y)) ↔ ConjE (ps v) := by
+  constructor
+  · rintro ⟨y, h⟩
+    obtain ⟨hp, rfl⟩ := (conj_iff_and _ _).mp h
+    exact hp
+  · intro h
+    exact ⟨v, (conj_iff_and _ _).mpr ⟨h, rfl⟩⟩
+
+/-- **A soundness claim read through a graph stated on numbers** (D7): if the graph `G` admits only
+total values and agrees with `R` on numerals, a value in it is a numeral satisfying `R`. -/
+theorem read_sound_nat {G : Val .nat → Prop} {R : Nat → Prop} (hT : ∀ w, G w → Total w)
+    (hg : ∀ n, G (Val.ofNat n) ↔ R n) (w : Val .nat) (h : G w) : ∃ n, w = Val.ofNat n ∧ R n := by
+  obtain ⟨n, rfl⟩ := (hT w h).exists_ofNat
+  exact ⟨n, rfl, (hg n).mp h⟩
 
 /-! ## Atoms in arithmetic -/
 

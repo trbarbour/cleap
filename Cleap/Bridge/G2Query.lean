@@ -140,7 +140,7 @@ info: #logic_graph Cleap.Bridge.G2Query.succFreeSw: 1 public binder(s), in sourc
   x: leading unknown 1, root [1]
 private leading unknowns: [y (0)]
 names: read off the binders of `LogicSkel.Cleap.Bridge.G2Query.succFreeSw`, as the elaborator recorded them; positions and roots are checked by the kernel (`Cleap.Bridge.G2Query.succFreeSw.opened`, `Cleap.Bridge.G2Query.succFreeSw.pubsTyped`)
-Cleap.Bridge.G2Query.succFreeSw.graph_iff: not generated: the body is not a guard of atoms over the public input with a result built from it (a local binding or a private unknown before the result); the claims stay over the source term
+succFreeSw.graph_iff: at the input x, the number v is in the graph exactly when v = x + 1 (on numbers: the private unknown is the result, removed by the one-point rule)
 added: [Cleap.Bridge.G2Query.succFreeSw.pubs,
  Cleap.Bridge.G2Query.succFreeSw.sel,
  Cleap.Bridge.G2Query.succFreeSw.body,
@@ -149,7 +149,8 @@ added: [Cleap.Bridge.G2Query.succFreeSw.pubs,
  Cleap.Bridge.G2Query.succFreeSw.pubsTyped,
  Cleap.Bridge.G2Query.succFreeSw.pubsNodup,
  Cleap.Bridge.G2Query.succFreeSw.pub,
- Cleap.Bridge.G2Query.succFreeSw.pubTyped]
+ Cleap.Bridge.G2Query.succFreeSw.pubTyped,
+ Cleap.Bridge.G2Query.succFreeSw.graph_iff]
 -/
 #guard_msgs in
 #logic_graph succFreeSw public x
@@ -161,7 +162,8 @@ Cleap.Bridge.G2Query.succFreeSw.snd: derived from Cleap.Bridge.G2Query.succFreeS
 added: [Cleap.Bridge.G2Query.succFreeSw.sndAt,
  Cleap.Bridge.G2Query.succFreeSw.graphSound,
  Cleap.Bridge.G2Query.succFreeSw.soundAt,
- Cleap.Bridge.G2Query.succFreeSw.snd]
+ Cleap.Bridge.G2Query.succFreeSw.snd,
+ Cleap.Bridge.G2Query.succFreeSw.soundAtRead]
 -/
 #guard_msgs in
 #logic_graph_sound succFreeSw
@@ -174,7 +176,8 @@ Cleap.Bridge.G2Query.succFreeSw.cmpF: derived from Cleap.Bridge.G2Query.succFree
 added: [Cleap.Bridge.G2Query.succFreeSw.cmpAt,
  Cleap.Bridge.G2Query.succFreeSw.cmpF,
  Cleap.Bridge.G2Query.succFreeSw.graphCovers,
- Cleap.Bridge.G2Query.succFreeSw.coversAt]
+ Cleap.Bridge.G2Query.succFreeSw.coversAt,
+ Cleap.Bridge.G2Query.succFreeSw.coversAtRead]
 -/
 #guard_msgs in
 #logic_graph_covers succFreeSw
@@ -195,7 +198,7 @@ info: #logic_graph Cleap.Bridge.G2Query.succFreeRn: 1 public binder(s), in sourc
   a: leading unknown 0, root [0]
 private leading unknowns: [b (1)]
 names: read off the binders of `LogicSkel.Cleap.Bridge.G2Query.succFreeRn`, as the elaborator recorded them; positions and roots are checked by the kernel (`Cleap.Bridge.G2Query.succFreeRn.opened`, `Cleap.Bridge.G2Query.succFreeRn.pubsTyped`)
-Cleap.Bridge.G2Query.succFreeRn.graph_iff: not generated: the body is not a guard of atoms over the public input with a result built from it (a local binding or a private unknown before the result); the claims stay over the source term
+succFreeRn.graph_iff: at the input a, the number v is in the graph exactly when v = a + 1 (on numbers: the private unknown is the result, removed by the one-point rule)
 added: [Cleap.Bridge.G2Query.succFreeRn.pubs,
  Cleap.Bridge.G2Query.succFreeRn.sel,
  Cleap.Bridge.G2Query.succFreeRn.body,
@@ -204,7 +207,8 @@ added: [Cleap.Bridge.G2Query.succFreeRn.pubs,
  Cleap.Bridge.G2Query.succFreeRn.pubsTyped,
  Cleap.Bridge.G2Query.succFreeRn.pubsNodup,
  Cleap.Bridge.G2Query.succFreeRn.pub,
- Cleap.Bridge.G2Query.succFreeRn.pubTyped]
+ Cleap.Bridge.G2Query.succFreeRn.pubTyped,
+ Cleap.Bridge.G2Query.succFreeRn.graph_iff]
 -/
 #guard_msgs in
 #logic_graph succFreeRn public a
@@ -220,7 +224,7 @@ info: #logic_graph Cleap.Bridge.G2Query.succFreeY: 1 public binder(s), in source
   y: leading unknown 1, root [1]
 private leading unknowns: [x (0)]
 names: read off the binders of `LogicSkel.Cleap.Bridge.G2Query.succFreeY`, as the elaborator recorded them; positions and roots are checked by the kernel (`Cleap.Bridge.G2Query.succFreeY.opened`, `Cleap.Bridge.G2Query.succFreeY.pubsTyped`)
-Cleap.Bridge.G2Query.succFreeY.graph_iff: not generated: the body is not a guard of atoms over the public input with a result built from it (a local binding or a private unknown before the result); the claims stay over the source term
+succFreeY.graph_iff: at the input y, the result v is in the graph exactly when ∃ x, y = x + 1 ∧ v = Val.ofNat y (the existential form: the private unknown is not the result, so it stays quantified)
 added: [Cleap.Bridge.G2Query.succFreeY.pubs,
  Cleap.Bridge.G2Query.succFreeY.sel,
  Cleap.Bridge.G2Query.succFreeY.body,
@@ -229,7 +233,8 @@ added: [Cleap.Bridge.G2Query.succFreeY.pubs,
  Cleap.Bridge.G2Query.succFreeY.pubsTyped,
  Cleap.Bridge.G2Query.succFreeY.pubsNodup,
  Cleap.Bridge.G2Query.succFreeY.pub,
- Cleap.Bridge.G2Query.succFreeY.pubTyped]
+ Cleap.Bridge.G2Query.succFreeY.pubTyped,
+ Cleap.Bridge.G2Query.succFreeY.graph_iff]
 -/
 #guard_msgs in
 #logic_graph succFreeY public y
@@ -266,7 +271,7 @@ info: #logic_graph Cleap.Bridge.G2Query.constQ: 1 public binder(s), in source or
   x: leading unknown 0, root [0] (not read by the program: an unconstrained input; root from allocation)
 private leading unknowns: []
 names: read off the binders of `LogicSkel.Cleap.Bridge.G2Query.constQ`, as the elaborator recorded them; positions and roots are checked by the kernel (`Cleap.Bridge.G2Query.constQ.opened`, `Cleap.Bridge.G2Query.constQ.pubsTyped`)
-Cleap.Bridge.G2Query.constQ.graph_iff: not generated: the body is not a guard of atoms over the public input with a result built from it (a result that is not built from the inputs (`succ`)); the claims stay over the source term
+constQ.graph_iff: at the input x, the result v is in the graph exactly when v = Val.ofNat 1
 added: [Cleap.Bridge.G2Query.constQ.pubs,
  Cleap.Bridge.G2Query.constQ.sel,
  Cleap.Bridge.G2Query.constQ.body,
@@ -275,7 +280,8 @@ added: [Cleap.Bridge.G2Query.constQ.pubs,
  Cleap.Bridge.G2Query.constQ.pubsTyped,
  Cleap.Bridge.G2Query.constQ.pubsNodup,
  Cleap.Bridge.G2Query.constQ.pub,
- Cleap.Bridge.G2Query.constQ.pubTyped]
+ Cleap.Bridge.G2Query.constQ.pubTyped,
+ Cleap.Bridge.G2Query.constQ.graph_iff]
 -/
 #guard_msgs in
 #logic_graph constQ public x
@@ -287,7 +293,8 @@ Cleap.Bridge.G2Query.constQ.snd: derived from Cleap.Bridge.G2Query.constQ.sndAt 
 added: [Cleap.Bridge.G2Query.constQ.sndAt,
  Cleap.Bridge.G2Query.constQ.graphSound,
  Cleap.Bridge.G2Query.constQ.soundAt,
- Cleap.Bridge.G2Query.constQ.snd]
+ Cleap.Bridge.G2Query.constQ.snd,
+ Cleap.Bridge.G2Query.constQ.soundAtRead]
 -/
 #guard_msgs in
 #logic_graph_sound constQ
@@ -300,7 +307,8 @@ Cleap.Bridge.G2Query.constQ.cmpF: derived from Cleap.Bridge.G2Query.constQ.cmpAt
 added: [Cleap.Bridge.G2Query.constQ.cmpAt,
  Cleap.Bridge.G2Query.constQ.cmpF,
  Cleap.Bridge.G2Query.constQ.graphCovers,
- Cleap.Bridge.G2Query.constQ.coversAt]
+ Cleap.Bridge.G2Query.constQ.coversAt,
+ Cleap.Bridge.G2Query.constQ.coversAtRead]
 -/
 #guard_msgs in
 #logic_graph_covers constQ
@@ -345,7 +353,7 @@ info: #logic_graph Cleap.Bridge.G2Query.leafQ: 1 public binder(s), in source ord
   x: leading unknown 0, root [0]
 private leading unknowns: [y (1)]
 names: read off the binders of `LogicSkel.Cleap.Bridge.G2Query.leafQ`, as the elaborator recorded them; positions and roots are checked by the kernel (`Cleap.Bridge.G2Query.leafQ.opened`, `Cleap.Bridge.G2Query.leafQ.pubsTyped`)
-Cleap.Bridge.G2Query.leafQ.graph_iff: not generated: the body is not a guard of atoms over the public input with a result built from it (a local binding or a private unknown before the result); the claims stay over the source term
+leafQ.graph_iff: at the input x, the number v is in the graph exactly when v = x + 1 (on numbers: the private unknown is the result, removed by the one-point rule)
 added: [Cleap.Bridge.G2Query.leafQ.pubs,
  Cleap.Bridge.G2Query.leafQ.sel,
  Cleap.Bridge.G2Query.leafQ.body,
@@ -354,7 +362,8 @@ added: [Cleap.Bridge.G2Query.leafQ.pubs,
  Cleap.Bridge.G2Query.leafQ.pubsTyped,
  Cleap.Bridge.G2Query.leafQ.pubsNodup,
  Cleap.Bridge.G2Query.leafQ.pub,
- Cleap.Bridge.G2Query.leafQ.pubTyped]
+ Cleap.Bridge.G2Query.leafQ.pubTyped,
+ Cleap.Bridge.G2Query.leafQ.graph_iff]
 -/
 #guard_msgs in
 #logic_graph leafQ public x
@@ -366,7 +375,8 @@ Cleap.Bridge.G2Query.leafQ.snd: derived from Cleap.Bridge.G2Query.leafQ.sndAt by
 added: [Cleap.Bridge.G2Query.leafQ.sndAt,
  Cleap.Bridge.G2Query.leafQ.graphSound,
  Cleap.Bridge.G2Query.leafQ.soundAt,
- Cleap.Bridge.G2Query.leafQ.snd]
+ Cleap.Bridge.G2Query.leafQ.snd,
+ Cleap.Bridge.G2Query.leafQ.soundAtRead]
 -/
 #guard_msgs in
 #logic_graph_sound leafQ
