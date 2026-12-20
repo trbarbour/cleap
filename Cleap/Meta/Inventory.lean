@@ -239,6 +239,8 @@ def generatorModules : List Entry := [
 
 /-- The reusable bridge's modules. -/
 def bridgeModules : List Entry := [
+    (`Cleap.Bridge.AbsRules, "step A1's rules of absence, indexed by certificate; reusable since step R2.6"),
+    (`Cleap.Bridge.AbsSearch, "the admissible certificates and the search by root of step R2 (B3-B6, C1, C2)"),
     (`Cleap.Bridge.Binder, "the typed public binder of step G6 (D1, D2): laws, selections, the number and pair instances"),
     (`Cleap.Bridge.BitType, "the type `Bit` and its encoding, owned by the library since step G6.3 (the pair readers have rules for it)"),
     (`Cleap.Bridge.CaseRec, ""),
@@ -254,6 +256,7 @@ def bridgeModules : List Entry := [
     (`Cleap.Bridge.GraphGenPair, "the pair route of the graph commands (steps G4, G6)"),
     (`Cleap.Bridge.GraphPair, "the graph of an environment query from readers (steps G4, G5)"),
     (`Cleap.Bridge.GraphRead, "the readable graph: deterministic bodies evaluated to an approximant, atoms read as arithmetic (step U1.4)"),
+    (`Cleap.Bridge.LinBounds, "unary bounds and their complement, the bound of a linear relation; from the examples of steps NEG3 and NEG4 (step R2.6)"),
     (`Cleap.Bridge.NEG4Absence, ""),
     (`Cleap.Bridge.NoAtomRules, ""),
     (`Cleap.Bridge.PVal, ""),
