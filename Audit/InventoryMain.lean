@@ -76,8 +76,17 @@ def main (args : List String) : IO UInt32 := do
       | none => pure (some s!"I4a: {p} must hold each marker exactly once, in order (`{Audit.Inventory.entriesBegin}` … `{Audit.Inventory.entriesEnd}`): restore them by hand")
       | some false => pure (some s!"I4a: the entries of {p} differ from the list compiled into this program, so it was built from another version of the file (or an entry line is malformed): rebuild with `lake build Audit.InventoryMain` and run again; nothing was written")
       | some true => pure none
+  -- C4 of doc/TASK-I5.md: a module with two reasons is refused, naming both; an exact duplicate
+  -- is removed by `--write` and reported.
+  let (exact, conflicting) := Audit.Inventory.repeatedEntries Audit.Inventory.exampleModules
+  for (m, rs) in conflicting do
+    errs := errs ++ [s!"I4a: {m} is listed among the examples with different reasons {rs}: keep one by hand"]
+  for m in exact do
+    if write then IO.println s!"inventory: removed an exact duplicate entry of {m} (a union merge)"
   if let some e := fresh then
     errs := errs ++ [e]
+  else if !conflicting.isEmpty then
+    errs := errs ++ ["I4a: nothing was written while an example is listed with different reasons"]
   else
     for (m, want) in Audit.Inventory.generatedFiles examples mods.toList do
       let some (_, p) := files.find? (·.1 == m)

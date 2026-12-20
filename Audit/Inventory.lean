@@ -285,6 +285,20 @@ def normaliseEntries (es : List Entry) : List Entry :=
 #guard (normaliseEntries [(`B, "x"), (`B, "y")]).length == 2
 #guard renderEntry (`A.B, "say \"hi\"") == "    (`A.B, \"say \\\"hi\\\"\"),"
 
+/-- **Repeated entries** (`doc/TASK-I5.md` C4): the modules listed more than once with one reason
+(exact duplicates, which `normaliseEntries` removes and the tool reports), and those listed with
+different reasons (refused, naming every reason: no winner is picked). -/
+def repeatedEntries (es : List Entry) : List Name × List (Name × List String) :=
+  let mods := (es.map (·.1)).eraseDups
+  mods.foldr (fun m (exact, conflicting) =>
+    let rs := (es.filter (·.1 == m)).map (·.2)
+    if rs.length ≤ 1 then (exact, conflicting)
+    else if rs.eraseDups.length == 1 then (m :: exact, conflicting)
+    else (exact, (m, rs.eraseDups) :: conflicting)) ([], [])
+
+#guard repeatedEntries [(`A, "a"), (`B, "x"), (`A, "a"), (`B, "y"), (`C, "")] ==
+  ([`A], [(`B, ["x", "y"])])
+
 /-- The whole text of `Audit/InventoryExamples.lean` for the entries `es`, normalised. -/
 def renderExamplesFile (es : List Entry) : String :=
   "\n".intercalate ([generatedNotice,
@@ -331,5 +345,13 @@ def generatedFiles (examples : List Entry) (tree : List (Name × List Name)) : L
       "Every registration fixture module `Cleap.Bridge.E5Fixtures.*`, so that `#registration_complete` (E9Tests) sees each."
       (e5FixtureImports tree)),
    (`Audit.InventoryExamples, renderExamplesFile examples)]
+
+-- T2 of doc/TASK-I5.md: an exact duplicate left by a union gives one entry and one import.
+#guard auditJobImports (normaliseEntries [(`X.T, "t"), (`X.T, "t")]) [(`X.T, [])] == [`X.T]
+#guard entryLines (renderExamplesFile [(`X.T, "t"), (`X.T, "t")]) == some [renderEntry (`X.T, "t") |>.trim]
+
+-- T2 of doc/TASK-I5.md: an exact duplicate left by a union gives one entry and one import.
+#guard auditJobImports (normaliseEntries [(`X.T, "t"), (`X.T, "t")]) [(`X.T, [])] == [`X.T]
+#guard entryLines (renderExamplesFile [(`X.T, "t"), (`X.T, "t")]) == some [renderEntry (`X.T, "t") |>.trim]
 
 end Audit.Inventory
