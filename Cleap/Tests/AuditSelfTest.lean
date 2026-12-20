@@ -205,3 +205,17 @@ orders of one shared memo give the reference's violations. -/
   CleapAuditSelfTest.badW_spec CleapAuditSelfTest.f3'.L CleapAuditSelfTest.compUse
   CleapAuditSelfTest.proofUse
 
+/-! ## Check 2's shared memo equals the reference
+
+`auditDecl` reads check 2's axioms through one memo shared by the audit run (`check2Set`); the
+reference walk, `check2Axioms`, walks each root's closure afresh and is kept for the paths in the
+messages. On the same fixtures, `compUse` and `proofUse` with non-empty sets included, both orders
+of one shared memo give the reference's axioms. -/
+
+/-- info: audit check 2: the shared memo equals the reference on 11 roots in both orders -/
+#guard_msgs in
+#audit_check2_equal CleapAuditSelfTest.wf CleapAuditSelfTest.good CleapAuditSelfTest.okThm
+  CleapAuditSelfTest.badThm CleapAuditSelfTest.f2.L CleapAuditSelfTest.f2'.L CleapAuditSelfTest.f3.L
+  CleapAuditSelfTest.badW_spec CleapAuditSelfTest.f3'.L CleapAuditSelfTest.compUse
+  CleapAuditSelfTest.proofUse
+

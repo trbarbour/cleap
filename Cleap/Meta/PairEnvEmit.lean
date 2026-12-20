@@ -340,11 +340,12 @@ doc/TASK-V11.md K4; Fable's ruling 1 on V11 (item 5). The reader's term is `let 
 (let y₁ := xᵢ.k₁; …; let yₘ := xᵢ.kₘ; atom r ops d) &> e`, the program `guard g (.atom a) T` at
 every fuel, `a` the posted atom on the fields `.arg k (.prog p)`. Emitted: `q.guard_shape` (the key
 equation, J3) and `q.sourceA`, the fixed joint statement, as one application of
-`SourceLevelA.env_rule2` with the guard reader (`GSA`/`GCA` for one term; since step V14 `GSAs`/
-`GCAs` for any number of terms, by induction on the operand list, R2) and the result reader built
+`SourceLevelA.env_rule2` with the guard reader (since step G8.2 one reader for every operand list,
+`GSAm`/`GCAm` of step G7, by induction on the operand list; V14's `GSAs`/`GCAs` and the one-term
+`GSA`/`GCA` are its corollaries) and the result reader built
 from `var` (a scalar hole or a pair hole on one root, J1), `pair`, and `proj` (a projection of a pair
 variable). Checked before the proof (step V14): the posted terms are the source operands in order,
-none merged or dropped (`postedTerms`, R3), and each field read has the owner's law for the atom's
+none merged or dropped (`postedTermsM`, R3), and each field read has the owner's law for the atom's
 reading (`AtomField`, R4). Refused by name: an atom on a variable that is not a projection, an atom
 on fields of two pairs, a field without `AtomField`, a `failed` binding, a private unknown, a second
 guard, a pair of pairs on one root. -/
@@ -355,6 +356,19 @@ structure JRoot where
   root : List Nat
   ty : Term
   isPair : Bool
+  /-- Step G9.2: a deterministic binding (`Real.det`): no root of its own. -/
+  det : Bool := false
+  /-- Step G9.2: a deterministic binding's source term and its `DetT` proof (syntax). -/
+  detTm : Option (Term × Term) := none
+
+/-- **A recognised deterministic binding** (step G9.2, D3): its bound term is `succ^k (var y)` for
+an earlier `free` number binding `y` (binding number `src`). The class of deterministic terms is a
+law (`Cleap.Bridge.DetBind.DetT`); this recogniser picks the instances the joint route reads. -/
+structure JDet where
+  src : Nat
+  succs : Nat
+  /-- Step G9 (T2): the binding is `failed` (`DetT.failed`, the value `⊥`); `src` is unused. -/
+  failed : Bool := false
 
 /-- The lifted type of a pair of numbers. -/
 def pairNTy : MetaM Term := `(Prod.L Cleap.Std.N.L Cleap.Std.N.L)
@@ -371,28 +385,56 @@ def jset (sh : IO.Ref (Array (Option JRoot))) (k : Nat) (r : JRoot) : MetaM Unit
 /-- The result reader: soundness, completeness and no-atom syntax for a source result against its
 target. -/
 partial def jmatch (sh : IO.Ref (Array (Option JRoot))) (nb : Nat) (hq : List Nat → MetaM Term)
-    (src tgt : Expr) : MetaM (Term × Term × Term) := do
+    (src tgt : Expr) (dets : Array (Option JDet) := #[])
+    (hq' : List Nat → MetaM Term := fun _ => refuseP m!"internal: no typing of a number root") : MetaM (Term × Term × Term) := do
   let (c, args) ← view src
   let (h, hargs) ← view tgt
   if c == ``Cleap.Source.Tm.var then
     let k := nb - 1 - (← varIdx args.back!)
+    -- Step G9.2 (D3, D4): a variable bound to a deterministic term reads the one runtime term the
+    -- lifted program shares for it: `succ^k` of the hole of the earlier binding.
+    if let some (some d) := dets[k]? then
+      if d.failed then
+        refuseP m!"a read of the `failed` binding {k + 1} is not recognised (step G9: the joint route \
+          reads a `failed` binding only when the body does not use it)"
+      let mut t := tgt
+      for _ in [0:d.succs] do
+        let (sc, sargs) ← view t
+        unless sc == ``Cleap.Std.N.L.succ do
+          refuseP m!"a deterministic binding whose shared term is not the successor it reads:{indentExpr tgt}"
+        t := sargs.back!
+      let (hc, hcargs) ← view t
+      unless hc == ``Cleap.Std.N.L.hole do
+        refuseP m!"a deterministic binding whose shared term does not read a number hole:{indentExpr tgt}"
+      let some p ← progRoot hcargs.back! | refuseP m!"a hole that is not on a root:{indentExpr tgt}"
+      jset sh d.src ⟨p, mkCIdent ``Cleap.Std.N.L, false, false, none⟩
+      let mut yv : Term ← `(Cleap.Source.Var.here)
+      for _ in [0:nb - 1 - d.src] do yv ← `(Cleap.Source.Var.there $yv)
+      let hS ← hq' p
+      let mut tr ← `($(mkCIdent `Cleap.Bridge.DetTrack.Tracks.hole) (x := $yv) $hS (fun _ => rfl))
+      let mut na ← `(KicsLean.BranchTerm.noAtom_hole _)
+      for _ in [0:d.succs] do
+        tr ← `($(mkCIdent `Cleap.Bridge.DetTrack.Tracks.succ) $tr)
+        na ← `($(mkCIdent `Cleap.Bridge.DetTrack.noAtom_succ) $na)
+      return (← `($(mkCIdent `Cleap.Bridge.DetTrack.FS.trackSelf) $tr (fun _ => rfl)),
+        ← `($(mkCIdent `Cleap.Bridge.DetTrack.FC.trackSelf) $tr (fun _ => rfl)), na)
     if h == ``Prod.L.hole then
       let some p ← progRoot hargs.back! | refuseP m!"a pair hole that is not on a root:{indentExpr tgt}"
       unless ← isDefEq (← inferType src) (← mkAppM ``Cleap.Source.Tm #[args[0]!,
           ← mkAppM ``Cleap.Source.Ty.pair #[mkConst ``Cleap.Source.Ty.nat, mkConst ``Cleap.Source.Ty.nat]]) do
         refuseP m!"a pair variable that is not a pair of numbers (the joint route reads `nat × nat`)"
-      jset sh k ⟨p, ← pairNTy, true⟩
+      jset sh k ⟨p, ← pairNTy, true, false, none⟩
     else
       let some (_, α) := holeTable.find? (·.1 == h)
         | refuseP m!"a variable whose target is not a hole of the table or a pair hole:{indentExpr tgt}"
       let some p ← progRoot hargs.back! | refuseP m!"a hole that is not on a root:{indentExpr tgt}"
-      jset sh k ⟨p, mkCIdent α, false⟩
+      jset sh k ⟨p, mkCIdent α, false, false, none⟩
     return (← `(Cleap.Bridge.PairEnvKit.FS.var fun _ => rfl),
       ← `(Cleap.Bridge.PairEnvKit.FC.var fun _ => rfl), ← `(KicsLean.BranchTerm.noAtom_hole _))
   if c == ``Cleap.Source.Tm.pair then
     unless h == ``Prod.L.mk do refuseP m!"a source pair whose target is not `mk`:{indentExpr tgt}"
-    let (s₁, c₁, n₁) ← jmatch sh nb hq args[args.size - 2]! hargs[hargs.size - 2]!
-    let (s₂, c₂, n₂) ← jmatch sh nb hq args.back! hargs.back!
+    let (s₁, c₁, n₁) ← jmatch sh nb hq args[args.size - 2]! hargs[hargs.size - 2]! dets hq'
+    let (s₂, c₂, n₂) ← jmatch sh nb hq args.back! hargs.back! dets hq'
     return (← `(Cleap.Bridge.PairEnvKit.FS.pair $s₁ $s₂), ← `(Cleap.Bridge.PairEnvKit.FC.pair $c₁ $c₂),
       ← `(Cleap.Std.ProdBranch.NoAtom.mk $n₁ $n₂))
   if c == ``Cleap.Source.Tm.fst || c == ``Cleap.Source.Tm.snd then
@@ -400,6 +442,20 @@ partial def jmatch (sh : IO.Ref (Array (Option JRoot))) (nb : Nat) (hq : List Na
     unless vc == ``Cleap.Source.Tm.var do
       refuseP m!"a projection of `{tmName vc}`, not of a pair variable"
     let k := nb - 1 - (← varIdx vargs.back!)
+    -- Step G8.1: the open projection of a pair hole (`Prod.L.fstO`, outside an atom operand) is
+    -- the sole constructor's choice at the root around the field hole.
+    let (h, hargs, opened) ← if h == ``Cleap.Std.N.L.choice then do
+        let alts := hargs.back!
+        unless alts.isLambda && !alts.bindingBody!.hasLooseBVars do
+          refuseP m!"a projection whose target is a choice of more than the field hole:{indentExpr tgt}"
+        let (h', hargs') ← view alts.bindingBody!
+        unless ← isDefEq hargs[hargs.size - 2]! (← mkListLit (mkConst ``Nat) [mkNatLit 2]) do
+          refuseP m!"a projection whose choice is not the pair's sole constructor:{indentExpr tgt}"
+        let (ac', aargs') ← view hargs'.back!
+        unless ac' == ``KicsLean.ID.arg && (← isDefEq aargs'[1]! hargs[hargs.size - 3]!) do
+          refuseP m!"a projection whose choice is not on the field's pair:{indentExpr tgt}"
+        pure (h', hargs', true)
+      else pure (h, hargs, false)
     unless h == ``Cleap.Std.N.L.hole do
       refuseP m!"a projection whose target is not a number hole:{indentExpr tgt}"
     let (ac, aargs) ← view hargs.back!
@@ -408,10 +464,14 @@ partial def jmatch (sh : IO.Ref (Array (Option JRoot))) (nb : Nat) (hq : List Na
     let want := if c == ``Cleap.Source.Tm.fst then 0 else 1
     unless idx == want do refuseP m!"a projection against the other field's ID"
     let some p ← progRoot aargs[1]! | refuseP m!"a field of a pair that is not on a root"
-    jset sh k ⟨p, ← pairNTy, true⟩
+    jset sh k ⟨p, ← pairNTy, true, false, none⟩
     let pj ← if c == ``Cleap.Source.Tm.fst then `(Cleap.Bridge.PairEnvAtom.Proj.fst)
       else `(Cleap.Bridge.PairEnvAtom.Proj.snd)
     let hqS ← hq p
+    if opened then
+      return (← `(Cleap.Bridge.PairEnvAtom.FS.projO $hqS (fun _ => rfl) $pj),
+        ← `(Cleap.Bridge.PairEnvAtom.FC.projO $hqS (fun _ => rfl) $pj),
+        ← `(Cleap.Bridge.PairEnvAtom.noAtom_sole_choice _ _))
     return (← `(Cleap.Bridge.PairEnvAtom.FS.proj $hqS (fun _ => rfl) $pj),
       ← `(Cleap.Bridge.PairEnvAtom.FC.proj $hqS (fun _ => rfl) $pj), ← `(KicsLean.BranchTerm.noAtom_hole _))
   if c == ``Cleap.Source.Tm.let_ then
@@ -499,22 +559,54 @@ structure JointParts where
   numResult : Bool := false
   report : MessageData
 
+/-- Step G9.2: the recogniser of deterministic bindings, `succ^k (var v)`: the variable's de Bruijn
+index and `k`. -/
+partial def jdetOf? (e : Expr) : MetaM (Option (Nat × Nat)) := do
+  let (c, args) ← view e
+  if c == ``Cleap.Source.Tm.var then return some (← varIdx args.back!, 0)
+  if c == ``Cleap.Source.Tm.succ then
+    return (← jdetOf? args.back!).map fun (v, k) => (v, k + 1)
+  return none
+
+/-- Step G9.2: the `DetT` proof of a recognised deterministic term `succ^k (var _)`. -/
+def jdetProof (d : JDet) : MetaM Term := do
+  if d.failed then return ← `(Cleap.Bridge.DetBind.DetT.failed)
+  let mut t ← `(Cleap.Bridge.DetBind.DetT.var _)
+  for _ in [0:d.succs] do t ← `(Cleap.Bridge.DetBind.DetT.succ $t)
+  return t
+
 def jointParts (q : Name) (P gE CE T : Expr) (shape : Bool) : TermElabM JointParts := do
   let src ← Cleap.Bridge.Extract.ofDecl q
   let (stmt, _) ← Cleap.Meta.statementOf .source q P
   unless stmt.isAppOf ``Cleap.Bridge.SourceLevelA do
     refuseP m!"an atom guard, but `{q}`'s fixed `source` statement is not joint"
-  -- The shared bindings: all `free`.
+  -- The shared bindings: `free`, or (step G9.2) a recognised deterministic term over an earlier
+  -- `free` number binding.
   let mut body := src
   let mut binds : Array Expr := #[]
+  let mut dets : Array (Option JDet) := #[]
   repeat
     let (c, args) ← view body
     if c != ``Cleap.Source.Tm.let_ then break
     let b := args[args.size - 2]!
     let (bc, _) ← view b
-    unless bc == ``Cleap.Source.Tm.free do
-      refuseP m!"a shared binding whose term is `{tmName bc}` beside an atom guard (the joint route \
-        reads `free` bindings only)"
+    if bc == ``Cleap.Source.Tm.free then
+      dets := dets.push none
+    else if bc == ``Cleap.Source.Tm.failed then
+      -- Step G9 (T2): `let z := failed`, a deterministic binding whose value is `⊥`.
+      dets := dets.push (some { src := 0, succs := 0, failed := true })
+    else
+      match ← jdetOf? b with
+      | some (v, k) =>
+        let i := binds.size
+        unless v < i && (dets[i - 1 - v]!).isNone do
+          refuseP m!"the shared binding {i + 1} (`{tmName bc}`) is not recognised: the joint route \
+            reads a deterministic binding of an earlier `free` binding only (step G9.2)"
+        dets := dets.push (some { src := i - 1 - v, succs := k })
+      | none =>
+        refuseP m!"the shared binding {binds.size + 1}, whose term is `{tmName bc}`, is not \
+          recognised beside an atom guard: the joint route reads `free` bindings and deterministic \
+          ones of the form `succ^k y` (step G9.2)"
     binds := binds.push b
     body := args.back!
   let nb := binds.size
@@ -567,14 +659,15 @@ def jointParts (q : Name) (P gE CE T : Expr) (shape : Bool) : TermElabM JointPar
     let (_, oargs) ← view op
     let i ← varIdx oargs.back!
     if i < ks.size then opReps := opReps.push (kx, some ks[ks.size - 1 - i]!)
-    else opReps := opReps.push (nb - 1 - (i - ks.size), none)
+    else
+      let k := nb - 1 - (i - ks.size)
+      if (dets[k]?.join).isSome then
+        refuseP m!"an atom operand bound by the deterministic binding {k + 1} is not recognised \
+          (step G9.2: the joint route reads such a binding in the result only)"
+      opReps := opReps.push (k, none)
   let hasScalar := opReps.any (·.2.isNone)
   let single := !hasScalar && ks.size == 1 && ops.size == 1 &&
     !(logic.pairSource.mutantDropCancelled.get (← getOptions))
-  let coefE ← if single then do
-      let (_, oa) ← view ops[0]!
-      pure oa[2]!
-    else pure (mkIntLit 0)
   -- The posted atom.
   let (cc, ccargs) ← view CE
   unless cc == ``KicsLean.Constraint.atom do refuseP m!"internal: not an atom guard"
@@ -629,30 +722,40 @@ def jointParts (q : Name) (P gE CE T : Expr) (shape : Bool) : TermElabM JointPar
   -- R3 by a check: the posted terms are the source operands, in order, none merged or dropped.
   let tsUsed ← if logic.pairSource.mutantDropCancelled.get (← getOptions) then dropCancelled posted
     else pure tsE
-  unless single do
-    let opsTy ← inferType opsE
-    let pt ← withoutErrToSorry do
-      let opsES ← exprToSyntax opsE
-      let opsTyS ← exprToSyntax opsTy
-      let ptS ← if hasScalar then
-          `(Cleap.Bridge.PairEnvAtomMixed.postedTermsM $qS $outerS $ksS ($opsES : $opsTyS))
-        else `(Cleap.Bridge.PairEnvAtom.postedTerms $qS $ksS ($opsES : $opsTyS))
-      let e ← elabTermEnsuringType ptS none
-      synthesizeSyntheticMVarsNoPostponing
-      instantiateMVars e
-    unless ← withTransparency .all (isDefEq pt (← mkAppM ``Option.some #[tsUsed])) do
-      refuseP m!"the posted atom's terms are not the source operands in order (none merged or \
-        dropped, R3):{indentExpr tsUsed}"
+  -- Step G8.2 (H4): one operand path. R3 always runs the function the proof consumes,
+  -- `postedTermsM` (with no scalar binder its table is all `none`, `postedTermsM_none`).
+  let opsTy ← inferType opsE
+  let pt ← withoutErrToSorry do
+    let opsES ← exprToSyntax opsE
+    let opsTyS ← exprToSyntax opsTy
+    let ptS ← `(Cleap.Bridge.PairEnvAtomMixed.postedTermsM $qS $outerS $ksS ($opsES : $opsTyS))
+    let e ← elabTermEnsuringType ptS none
+    synthesizeSyntheticMVarsNoPostponing
+    instantiateMVars e
+  unless ← withTransparency .all (isDefEq pt (← mkAppM ``Option.some #[tsUsed])) do
+    refuseP m!"the posted atom's terms are not the source operands in order (none merged or \
+      dropped, R3):{indentExpr tsUsed}"
   -- The realisation.
   let sh ← IO.mkRef (Array.replicate nb (none : Option JRoot))
-  jset sh kx ⟨p, ← pairNTy, true⟩
-  for (k, r) in scalarRoots do jset sh k ⟨r, mkCIdent ``Cleap.Std.N.L, false⟩
+  jset sh kx ⟨p, ← pairNTy, true, false, none⟩
+  for (k, r) in scalarRoots do jset sh k ⟨r, mkCIdent ``Cleap.Std.N.L, false, false, none⟩
   let ctxS ← exprToSyntax (mkConst (q ++ `ctx))
   let hq : List Nat → MetaM Term := fun r => do
     let rl := (r.map fun k => (Syntax.mkNumLit (toString k) : Term)).toArray
     `((by decide : $ctxS [$rl,*] = some (.data (.prod .nat .nat))))
   let TR ← Meta.reduce T
-  let (fsR, fcR, naR) ← jmatch sh nb hq res TR
+  let hqN : List Nat → MetaM Term := fun r => do
+    let rl := (r.map fun k => (Syntax.mkNumLit (toString k) : Term)).toArray
+    `((by decide : $ctxS [$rl,*] = some (.data .nat)))
+  let (fsR, fcR, naR) ← jmatch sh nb hq res TR dets hqN
+  -- Step G9.2: a deterministic binding has no root (a read of it fixed its source's root above).
+  for i in [0:nb] do
+    if (dets[i]?.join).isSome then
+      let s ← sh.get
+      if s[i]!.isSome then refuseP m!"internal: the deterministic binding {i + 1} has a root"
+      let some (some d) := dets[i]? | refuseP m!"internal: no deterministic binding {i + 1}"
+      sh.set (s.set! i (some ⟨[], mkCIdent ``Cleap.Std.N.L, false, true,
+        some (← exprToSyntax binds[i]!, ← jdetProof d)⟩))
   let s ← sh.get
   for i in [0:nb] do
     if s[i]!.isNone then refuseP m!"the shared binding {i + 1} is `free` and unused: no hole realises it"
@@ -664,7 +767,10 @@ def jointParts (q : Name) (P gE CE T : Expr) (shape : Bool) : TermElabM JointPar
     bsE ← mkAppM ``Cleap.Bridge.PairEnv.Binds.snoc #[bsE, binds[i]!]
     let some jr := s[i]! | refuseP m!"internal: an unrealised binding"
     let pl := (jr.root.map fun k => (Syntax.mkNumLit (toString k) : Term)).toArray
-    R ← `(Cleap.Bridge.PairEnvKit.Real.free (α := $(jr.ty)) $R [$pl,*])
+    if let some (some d) := dets[i]? then
+      R ← `(Cleap.Bridge.PairEnvKit.Real.det $R $(← exprToSyntax binds[i]!) _ $(← jdetProof d))
+    else
+      R ← `(Cleap.Bridge.PairEnvKit.Real.free (α := $(jr.ty)) $R [$pl,*])
     jrs := jrs.push jr
     prefixes := prefixes.push (← `(($R : Cleap.Bridge.PairEnvKit.Real $(← exprToSyntax bsE))))
   let bsS ← exprToSyntax bsE
@@ -691,12 +797,10 @@ def jointParts (q : Name) (P gE CE T : Expr) (shape : Bool) : TermElabM JointPar
       | refuseP m!"`{shapeName}` is missing: run `#logic_pair_source {q}` first"
     unless ← isDefEq ci.type shapeTy do
       refuseP m!"`{shapeName}` does not state the program's guard at every fuel"
-  let pjS ← projS pc
   let ecS ← exprToSyntax ec
   let resS ← exprToSyntax res
   let xS ← exprToSyntax xE
   let relS ← exprToSyntax relE
-  let coefS ← exprToSyntax coefE
   let constS ← exprToSyntax constE
   let TS ← exprToSyntax TR
   let CS ← exprToSyntax CE
@@ -706,9 +810,7 @@ def jointParts (q : Name) (P gE CE T : Expr) (shape : Bool) : TermElabM JointPar
   let hbc ← `(Cleap.Bridge.PairEnvKit.hbc_of $R (by decide) (by decide))
   let tsS ← exprToSyntax tsUsed
   let opsS ← exprToSyntax opsE
-  let guardMeaning ← if single then
-      `(fun _ σ => KicsLean.LinAtom.truth σ (Cleap.Bridge.PairEnvAtom.postedAtom $qS $pjS $coefS $constS $relS) = true)
-    else
+  let guardMeaning ←
       `(fun _ σ => KicsLean.LinAtom.truth σ ⟨$tsS, $constS, Cleap.Bridge.PairEnvAtom.relOf $relS⟩ = true)
   -- The outer reads (step G7): per position of the outer context, by cases on the variable, a
   -- scalar binder's root read through the owner's laws (`scalar_read`); generated as a tactic, so
@@ -734,24 +836,16 @@ def jointParts (q : Name) (P gE CE T : Expr) (shape : Bool) : TermElabM JointPar
       readsTac ← `(tactic| cases $uI:ident with
         | there $uI:ident => $readsTac:tactic)
   let readsS ← `((by intro $uI:ident $iI:ident $hI:ident; $readsTac))
-  let gsa ← if single then
-      `(fun _ σ hσ ht => Cleap.Bridge.PairEnvAtom.GSA (x := $xS) hσ $hqS rfl $pjS $coefS $constS $relS ht)
-    else if hasScalar then
+  -- Step G8.2 (H4): one guard reader for every operand list, `GSAm`/`GCAm`; the older all-field
+  -- readers (`GSA`, `GSAs`) are its corollaries (`Cleap.Bridge.PairEnvAtomMixed`).
+  let gsa ←
       `(fun _ σ $hσI:ident ht => Cleap.Bridge.PairEnvAtomMixed.GSAm (α₁ := Cleap.Std.N.L)
         (α₂ := Cleap.Std.N.L) (x := $xS) (outer := $outerS) $hσI $hqS rfl $readsS $ksS $opsS rfl
         $relS $constS ht)
-    else
-      `(fun _ σ hσ ht => Cleap.Bridge.PairEnvAtom.GSAs (α₁ := Cleap.Std.N.L) (α₂ := Cleap.Std.N.L)
-        (x := $xS) hσ $hqS rfl $ksS $opsS rfl $relS $constS ht)
-  let gca ← if single then
-      `(fun _ σ hσ d => Cleap.Bridge.PairEnvAtom.GCA (x := $xS) hσ $hqS rfl $pjS $coefS $constS $relS d)
-    else if hasScalar then
+  let gca ←
       `(fun _ σ $hσI:ident d => Cleap.Bridge.PairEnvAtomMixed.GCAm (α₁ := Cleap.Std.N.L)
         (α₂ := Cleap.Std.N.L) (x := $xS) (outer := $outerS) $hσI $hqS rfl $readsS $ksS $opsS rfl
         $relS $constS d)
-    else
-      `(fun _ σ hσ d => Cleap.Bridge.PairEnvAtom.GCAs (α₁ := Cleap.Std.N.L) (α₂ := Cleap.Std.N.L)
-        (x := $xS) hσ $hqS rfl $ksS $opsS rfl $relS $constS d)
   let _ := CS
   let hPS ← `(fun n σ w _ => by
         show KicsLean.JointSem.semA σ ($(mkCIdent (q ++ `L)) n KicsLean.Supply.root) = _ ↔ _
@@ -767,15 +861,20 @@ def jointParts (q : Name) (P gE CE T : Expr) (shape : Bool) : TermElabM JointPar
     let some r ← progRoot a[a.size - 2]! | return "?"
     return s!"the number on {r}")
   let guardText := if single then
-      s!"an atom on field {idx} of the pair on {p} (GSA, GCA; keeps the realisation)"
+      s!"an atom on field {idx} of the pair on {p} (GSAm, GCAm; keeps the realisation)"
     else
       if hasScalar then
         s!"an atom of {ops.size} terms ({readText}; fields of the pair on {p}) (GSAm, GCAm; keeps the realisation)"
       else
-      s!"an atom of {ops.size} terms on fields {readText} of the pair on {p} (GSAs, GCAs; keeps the realisation)"
+      s!"an atom of {ops.size} terms on fields {readText} of the pair on {p} (GSAm, GCAm; keeps the realisation)"
   let realText := String.intercalate ", " <| (List.range nb).map fun i =>
     match s[i]! with
-    | some jr => s!"binding {i + 1}: free, the {if jr.isPair then "pair " else ""}hole on {jr.root}"
+    | some jr =>
+      match dets[i]? with
+      | some (some d) =>
+        if d.failed then s!"binding {i + 1}: `failed`, unread (the value ⊥, `Real.det` with `DetT.failed`; step G9, T2)" else
+        s!"binding {i + 1}: deterministic, {String.join (List.replicate d.succs "succ ")}of binding {d.src + 1} (one shared term, `Real.det`; step G9.2)"
+      | _ => s!"binding {i + 1}: free, the {if jr.isPair then "pair " else ""}hole on {jr.root}"
     | none => ""
   return {
     stmt, bs := bsS, ec := ecS, res := resS, real := R

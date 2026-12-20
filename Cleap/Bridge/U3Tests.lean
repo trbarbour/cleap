@@ -14,11 +14,10 @@ doc/TASK-U3.md. Each case is a law of `Cleap.Bridge.GraphRead` that the read ste
   `A ≤ B` kept (`subst_elim`; `y = B` needs none, `subst_elim0`). An equation in `y` with another
   coefficient, or with `y` on both sides, is L3's case: the existential form, labelled.
 * **U3.3 (D3, D4, T4).** A private pair of numbers: two numbers bound once (`read_free_pair`), shared
-  by every projection. Every private-pair query is on the joint route (step G7), whose commands are
-  step G8's to extend (G8.4); per Fable's ruling the generator's read step is applied here by the test
-  command `#u3_read_step`, which calls the same `emitGraphIff` and `emitReadIf` as the commands, on
-  the `q.sel` and `q.body` the joint route emitted.
-* **Registration, rollback.** The new forms of `#logic_graph`, and the test command.
+  by every projection. Every private-pair query is on the joint route (step G7); since step G8.4 its
+  commands apply the read step themselves (the test command `#u3_read_step` that did it here is
+  retired).
+* **Registration, rollback.** The new forms of `#logic_graph`, and the joint route's read step.
 -/
 
 namespace Cleap.Bridge.U3Tests
@@ -269,30 +268,9 @@ example {Γ : Cleap.Source.Ctx} {b : Cleap.Source.Ty} (ρ : Env Γ)
 
 /-! ## U3.3, D4: a private pair read through `p.1` twice and `p.2` once -/
 
-/-- **The read step, as a test command** (Fable's ruling): `#u3_read_step q public x …` applies the
-generator's `emitGraphIff` to the `q.sel` and `q.body` that `#logic_graph` emitted, then restates
-`q.soundAt` and `q.coversAt` through it with `emitReadIf`, under the shared rollback wrapper. The
-commands' own wiring on the joint route is step G8.4's. -/
-syntax (name := u3ReadStep) "#u3_read_step " ident " public " ident+ : command
-
-@[command_elab u3ReadStep] def elabU3ReadStep : CommandElab := fun stx => do
-  let q ← liftTermElabM (Cleap.Meta.queryOfIdent stx[1])
-  let xs := stx[3].getArgs.map fun s => mkIdent s.getId
-  GraphGen.atomically do
-    let input ← GraphGen.numInput xs.toList
-    let env := (xs.toList.map fun (x : Ident) => GraphGen.SVal.num ⟨x.raw⟩).reverse
-    let privName := ((← GraphGen.leadingUnknowns q).toList.drop xs.size).head?.map
-      (·.eraseMacroScopes) |>.getD `y
-    let r ← GraphGen.emitGraphIff GraphGen.graphCmd q (.joint xs.size) xs input env
-      (← GraphGen.bodyResTy q) privName
-    let line ← GraphGen.graphIffLine q (", ".intercalate (xs.toList.map (toString ·.getId))) r
-    let mut lines := [line]
-    for (src, what) in [(q ++ `soundAt, "soundness"), (q ++ `coversAt, "coverage")] do
-      if (← getEnv).contains src then
-        if let some (_, l) ← GraphGen.emitReadIf GraphGen.graphCmd q (.joint xs.size) src what then
-          lines := lines ++ [l]
-    let m := MessageData.joinSep lines ""
-    return { short := m, long := m }
+/-! Step G8.4: the test command `#u3_read_step`, which applied the read step to the joint route
+before the commands did, is retired; `#logic_graph`, `#logic_graph_sound` and
+`#logic_graph_covers` now emit `graph_iff`, `soundAtRead` and `coversAtRead` on the joint route. -/
 
 /-- D4's query: a public number, a private pair; one guard reading `p.1` twice and `p.2` once. -/
 @[logic] def pairQ : N :=
@@ -303,26 +281,26 @@ syntax (name := u3ReadStep) "#u3_read_step " ident " public " ident+ : command
 info: #logic_graph Cleap.Bridge.U3Tests.pairQ: public input x : N; private unknowns: p
 observation: the result, of type N
 pairQ.graph: the graph, relating each public input to the results it admits
+pairQ.graph_iff: at the input x, the result v is in the graph exactly when ∃ p₁ p₂, x + (p₁ + p₂) ≤ p₁ ∧ v = Val.ofNat x (the existential form: the private pair contributes two numbers, p₁ and p₂, shared by every projection of it)
 -/
-#guard_msgs in #logic_graph pairQ public x
+#guard_msgs in
+#logic_graph pairQ public x
 /--
 info: #logic_graph_sound Cleap.Bridge.U3Tests.pairQ:
   pairQ.soundAt: at each public input, every result the search represents is in the graph; it holds at every schedule
+  pairQ.soundAtRead: the same, read through pairQ.graph_iff
   the closed soundness is `Cleap.Bridge.U3Tests.pairQ.sourceA` (a private binder: no closed claim from the graph)
 -/
-#guard_msgs in #logic_graph_sound pairQ
+#guard_msgs in
+#logic_graph_sound pairQ
 /--
 info: #logic_graph_covers Cleap.Bridge.U3Tests.pairQ at `Cleap.Bridge.defaultSchedule`:
   pairQ.coversAt: at each public input, every result in the graph is represented, assuming the schedule's resource growth and its solver's progress along a leaf
+  pairQ.coversAtRead: the same, read through pairQ.graph_iff
   the closed coverage is `Cleap.Bridge.U3Tests.pairQ.sourceA` (a private binder: no closed claim from the graph)
 -/
-#guard_msgs in #logic_graph_covers pairQ
-/--
-info: pairQ.graph_iff: at the input x, the result v is in the graph exactly when ∃ p₁ p₂, x + (p₁ + p₂) ≤ p₁ ∧ v = Val.ofNat x (the existential form: the private pair contributes two numbers, p₁ and p₂, shared by every projection of it)
-  pairQ.soundAtRead: soundness, read through pairQ.graph_iff
-  pairQ.coversAtRead: coverage, read through pairQ.graph_iff
--/
-#guard_msgs in #u3_read_step pairQ public x
+#guard_msgs in
+#logic_graph_covers pairQ
 
 /-- **D4**: two existential numbers, one for each field; `p.1`'s two reads share `p₁`. -/
 example : type_of% @pairQ.graph_iff = ∀ (x : Nat) (v : Val .nat),
@@ -457,30 +435,59 @@ info: registration: command `Cleap.Bridge.GraphGenPair.elabLogicGraphSound`: rec
 #registration_check command Cleap.Bridge.GraphGenPair.elabLogicGraphSound in
 #logic_graph_sound regE
 
-/-- A private-pair query for the test command's fixtures. -/
+/-- A private-pair query for the joint route's read-step fixtures (step G8.4). -/
 @[logic] def regP : N := let x : N := free; let p : N × N := free; atom!(x + p.2 ≤ p.1) &> x
 
 #guard_msgs (drop info) in #logic_pair_source regP
-#guard_msgs (drop info) in #logic_graph regP public x
-#guard_msgs (drop info) in #logic_graph_sound regP
 
 /--
-info: rollback: command `Cleap.Bridge.U3Tests.elabU3ReadStep`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 2 declarations
+info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 9 declarations
 -/
 #guard_msgs in
-#e8_rollback command Cleap.Bridge.U3Tests.elabU3ReadStep in
-#u3_read_step regP public x
+#e8_rollback command Cleap.Bridge.GraphGenPair.elabLogicGraph in
+#logic_graph regP public x
 
 /--
-info: regP.graph_iff: at the input x, the result v is in the graph exactly when ∃ p₁ p₂, x + p₂ ≤ p₁ ∧ v = Val.ofNat x (the existential form: the private pair contributes two numbers, p₁ and p₂, shared by every projection of it)
-  regP.soundAtRead: soundness, read through regP.graph_iff
+info: #logic_graph Cleap.Bridge.U3Tests.regP: public input x : N; private unknowns: p
+observation: the result, of type N
+regP.graph: the graph, relating each public input to the results it admits
+regP.graph_iff: at the input x, the result v is in the graph exactly when ∃ p₁ p₂, x + p₂ ≤ p₁ ∧ v = Val.ofNat x (the existential form: the private pair contributes two numbers, p₁ and p₂, shared by every projection of it)
 ---
-info: registration: command `Cleap.Bridge.U3Tests.elabU3ReadStep`: recorded 2, types 0, source 0, auxiliaries 0, known 0, remainder 0
+info: registration: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: recorded 9, types 0, source 0, auxiliaries 0, known 0, remainder 0
+  recorded Cleap.Bridge.U3Tests.regP.body (Cleap.Meta.generatedExt)
+  recorded Cleap.Bridge.U3Tests.regP.env (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.U3Tests.regP.envReads (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.U3Tests.regP.graph (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.U3Tests.regP.graph_iff (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.U3Tests.regP.iface (Cleap.Meta.generatedExt)
+  recorded Cleap.Bridge.U3Tests.regP.opened (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.U3Tests.regP.pubTyped (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.U3Tests.regP.sel (Cleap.Meta.generatedExt)
+-/
+#guard_msgs in
+#registration_check command Cleap.Bridge.GraphGenPair.elabLogicGraph in
+#logic_graph regP public x
+
+/--
+info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraphSound`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 3 declarations
+-/
+#guard_msgs in
+#e8_rollback command Cleap.Bridge.GraphGenPair.elabLogicGraphSound in
+#logic_graph_sound regP
+
+/--
+info: #logic_graph_sound Cleap.Bridge.U3Tests.regP:
+  regP.soundAt: at each public input, every result the search represents is in the graph; it holds at every schedule
+  regP.soundAtRead: the same, read through regP.graph_iff
+  the closed soundness is `Cleap.Bridge.U3Tests.regP.sourceA` (a private binder: no closed claim from the graph)
+---
+info: registration: command `Cleap.Bridge.GraphGenPair.elabLogicGraphSound`: recorded 3, types 0, source 0, auxiliaries 0, known 0, remainder 0
+  recorded Cleap.Bridge.U3Tests.regP.graphSound (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.U3Tests.regP.soundAt (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.U3Tests.regP.soundAtRead (Cleap.Meta.generatedProofExt)
 -/
 #guard_msgs in
-#registration_check command Cleap.Bridge.U3Tests.elabU3ReadStep in
-#u3_read_step regP public x
+#registration_check command Cleap.Bridge.GraphGenPair.elabLogicGraphSound in
+#logic_graph_sound regP
 
 end Cleap.Bridge.U3Tests

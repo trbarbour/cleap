@@ -26,7 +26,7 @@ instance (priority := low) rogueHolePair {α₁ α₂ β₁ β₂ : Type} {a b :
   Cleap.Bridge.PairEnvKit.instHolePair
 
 /--
-error: owner scan: 64 instances of library classes on owned lifts (62 runtime, 2 bridge), 1 outside their owner (J4 of doc/TASK-E5.md)
+error: owner scan: 102 instances of library classes on owned lifts (100 runtime, 2 bridge), 1 outside their owner (J4 of doc/TASK-E5.md)
 OUTSIDE THE OWNER: `Cleap.Tests.E10RogueBridge.rogueHolePair`, a global instance of the bridge class `Cleap.Bridge.PairEnvKit.HoleScalar` for the owned lift `Prod.L`, from the module `Cleap.Tests.E10RogueBridge`
 -/
 #guard_msgs in

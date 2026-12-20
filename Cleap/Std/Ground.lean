@@ -1,4 +1,5 @@
 import KicsLean.Sorts
+import KicsLean.Numerals
 
 /-!
 # Cleap.Std.Ground: ground numbers and valuations from their roots (step E3.1)
@@ -9,7 +10,8 @@ rules with, and that mention no query. Until step E3 they were declared in a tes
 module imported to reach them. They keep their names (H3), so their namespaces don't match this
 module's path (REPORT-E3 lists them).
 
-* `Cleap.Std.gn`, `Cleap.Std.val`: the ground term of a number, and a coherent valuation from its
+* `Cleap.Std.gn`, `Cleap.Std.val`: the ground term of a number (since step E12.2 a synonym of
+  `KicsLean.num`), and a coherent valuation from its
   values at the roots. Until step E10.5 (doc/TASK-E10.md A8) they were `Cleap.Tests.AtomSurface.gn` and
   `.val`: generated public statements reach them, so they left the test namespace.
 * `Cleap.Bridge.AtomPaired.coherent_val`, `Cleap.Bridge.AtomPaired.matchesTypeCode_gn`.
@@ -19,10 +21,11 @@ namespace Cleap.Std
 
 open KicsLean (GTerm ID)
 
-/-- The ground term of a number. -/
-def gn : Nat → GTerm
-  | 0 => .app 0 []
-  | n + 1 => .app 1 [gn n]
+/-- The ground term of a number: a transparent synonym of the runtime's numeral `KicsLean.num`, its
+sole implementation since step E12.2 (doc/TASK-E12.md F3). Until then `gn` was a second function with
+the same equations (`Cleap.Bridge.E11Client.num_eq_gn`). It stays as a spelling: statements that
+name it keep it, and its equations hold by `rfl` (`Cleap.Bridge.E12Numeral`). -/
+abbrev gn : Nat → GTerm := KicsLean.num
 
 /-- A coherent valuation from its values at the roots. -/
 def val (r : List Nat → GTerm) : ID → GTerm

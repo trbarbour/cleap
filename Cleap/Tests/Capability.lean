@@ -64,7 +64,8 @@ def twice.R (_k : N) : Nat := 0
 -- A bundle over a narrower domain than the definition's own parameters proves nothing about
 -- it (Codex on PR 50): here the evidence is starved, so no bundle is generated, and a hand
 -- bundle over `Empty` (with an eliminating `Embed`) is not accepted.
-instance : KicsLean.Embed Empty N.L := ⟨Empty.elim⟩
+-- Local since step E11.1 (doc/TASK-E11.md D3): an instance on the owned lift `N.L` from a test.
+local instance : KicsLean.Embed Empty N.L := ⟨Empty.elim⟩
 
 set_option logic.evidence.maxHeartbeats 1 in
 @[logic] def narrowed (k : N) : N := let x : N := free

@@ -40,12 +40,14 @@ info: pq.sourceA: the answers of `Cleap.Bridge.G7Client.pq` are exactly the obse
 info: #logic_graph Cleap.Bridge.G7Client.pq: public input p : N × N; private unknowns: y
 observation: the result, of type N × N
 pq.graph: the graph, relating each public input to the results it admits
+pq.graph_iff: at the input p₁, p₂, the result v is in the graph exactly when ∃ y, p₁ ≤ y ∧ v = Val.pair (Val.ofNat y) (Val.ofNat y) (the existential form: the private unknown is not the result, so it stays quantified)
 -/
 #guard_msgs in
 #logic_graph pq public p
 /--
 info: #logic_graph_sound Cleap.Bridge.G7Client.pq:
   pq.soundAt: at each public input, every result the search represents is in the graph; it holds at every schedule
+  pq.soundAtRead: the same, read through pq.graph_iff
   the closed soundness is `Cleap.Bridge.G7Client.pq.sourceA` (a private binder: no closed claim from the graph)
 -/
 #guard_msgs in
@@ -53,6 +55,7 @@ info: #logic_graph_sound Cleap.Bridge.G7Client.pq:
 /--
 info: #logic_graph_covers Cleap.Bridge.G7Client.pq at `Cleap.Bridge.defaultSchedule`:
   pq.coversAt: at each public input, every result in the graph is represented, assuming the schedule's resource growth and its solver's progress along a leaf
+  pq.coversAtRead: the same, read through pq.graph_iff
   the closed coverage is `Cleap.Bridge.G7Client.pq.sourceA` (a private binder: no closed claim from the graph)
 -/
 #guard_msgs in
@@ -71,12 +74,14 @@ info: mx.sourceA: the answers of `Cleap.Bridge.G7Client.mx` are exactly the obse
 info: #logic_graph Cleap.Bridge.G7Client.mx: public inputs p : N × N, x : N (in this order); private unknowns: none
 observation: the result, of type N × N
 mx.graph: the graph, relating each public input to the results it admits
+mx.graph_iff: at the input p₁, p₂, x, the result v is in the graph exactly when x ≤ p₁ ∧ v = Val.pair (Val.ofNat p₁) (Val.ofNat p₂)
 -/
 #guard_msgs in
 #logic_graph mx public p x
 /--
 info: #logic_graph_sound Cleap.Bridge.G7Client.mx:
   mx.soundAt: at each public input, every result the search represents is in the graph; it holds at every schedule
+  mx.soundAtRead: the same, read through mx.graph_iff
   mx.soundOfGraph: the closed soundness, by hiding the input
 -/
 #guard_msgs in
@@ -84,6 +89,7 @@ info: #logic_graph_sound Cleap.Bridge.G7Client.mx:
 /--
 info: #logic_graph_covers Cleap.Bridge.G7Client.mx at `Cleap.Bridge.defaultSchedule`:
   mx.coversAt: at each public input, every result in the graph is represented, assuming the schedule's resource growth and its solver's progress along a leaf
+  mx.coversAtRead: the same, read through mx.graph_iff
   mx.coveredOfGraph: the closed coverage, by hiding the input
 -/
 #guard_msgs in
@@ -102,12 +108,14 @@ info: xm.sourceA: the answers of `Cleap.Bridge.G7Client.xm` are exactly the obse
 info: #logic_graph Cleap.Bridge.G7Client.xm: public inputs x : N, p : N × N (in this order); private unknowns: none
 observation: the result, of type N × N
 xm.graph: the graph, relating each public input to the results it admits
+xm.graph_iff: at the input x, p₁, p₂, the result v is in the graph exactly when x ≤ p₁ ∧ v = Val.pair (Val.ofNat p₁) (Val.ofNat p₂)
 -/
 #guard_msgs in
 #logic_graph xm public x p
 /--
 info: #logic_graph_sound Cleap.Bridge.G7Client.xm:
   xm.soundAt: at each public input, every result the search represents is in the graph; it holds at every schedule
+  xm.soundAtRead: the same, read through xm.graph_iff
   xm.soundOfGraph: the closed soundness, by hiding the input
 -/
 #guard_msgs in
@@ -115,6 +123,7 @@ info: #logic_graph_sound Cleap.Bridge.G7Client.xm:
 /--
 info: #logic_graph_covers Cleap.Bridge.G7Client.xm at `Cleap.Bridge.defaultSchedule`:
   xm.coversAt: at each public input, every result in the graph is represented, assuming the schedule's resource growth and its solver's progress along a leaf
+  xm.coversAtRead: the same, read through xm.graph_iff
   xm.coveredOfGraph: the closed coverage, by hiding the input
 -/
 #guard_msgs in
@@ -133,12 +142,14 @@ info: nq.sourceA: the answers of `Cleap.Bridge.G7Client.nq` are exactly the obse
 info: #logic_graph Cleap.Bridge.G7Client.nq: public input x : N; private unknowns: p
 observation: the result, of type N × N
 nq.graph: the graph, relating each public input to the results it admits
+nq.graph_iff: at the input x, the result v is in the graph exactly when ∃ p₁ p₂, x ≤ p₁ ∧ v = Val.pair (Val.ofNat p₁) (Val.ofNat p₂) (the existential form: the private pair contributes two numbers, p₁ and p₂, shared by every projection of it)
 -/
 #guard_msgs in
 #logic_graph nq public x
 /--
 info: #logic_graph_sound Cleap.Bridge.G7Client.nq:
   nq.soundAt: at each public input, every result the search represents is in the graph; it holds at every schedule
+  nq.soundAtRead: the same, read through nq.graph_iff
   the closed soundness is `Cleap.Bridge.G7Client.nq.sourceA` (a private binder: no closed claim from the graph)
 -/
 #guard_msgs in
@@ -146,6 +157,7 @@ info: #logic_graph_sound Cleap.Bridge.G7Client.nq:
 /--
 info: #logic_graph_covers Cleap.Bridge.G7Client.nq at `Cleap.Bridge.defaultSchedule`:
   nq.coversAt: at each public input, every result in the graph is represented, assuming the schedule's resource growth and its solver's progress along a leaf
+  nq.coversAtRead: the same, read through nq.graph_iff
   the closed coverage is `Cleap.Bridge.G7Client.nq.sourceA` (a private binder: no closed claim from the graph)
 -/
 #guard_msgs in
@@ -164,12 +176,14 @@ info: pqN.sourceA: the answers of `Cleap.Bridge.G7Client.pqN` are exactly the ob
 info: #logic_graph Cleap.Bridge.G7Client.pqN: public input p : N × N; private unknowns: y
 observation: the result, of type N
 pqN.graph: the graph, relating each public input to the results it admits
+pqN.graph_iff: at the input p₁, p₂, the number v is in the graph exactly when p₁ ≤ v (on numbers: the private unknown is the result, removed by the one-point rule)
 -/
 #guard_msgs in
 #logic_graph pqN public p
 /--
 info: #logic_graph_sound Cleap.Bridge.G7Client.pqN:
   pqN.soundAt: at each public input, every result the search represents is in the graph; it holds at every schedule
+  pqN.soundAtRead: the same, read through pqN.graph_iff
   the closed soundness is `Cleap.Bridge.G7Client.pqN.sourceA` (a private binder: no closed claim from the graph)
 -/
 #guard_msgs in
@@ -177,6 +191,7 @@ info: #logic_graph_sound Cleap.Bridge.G7Client.pqN:
 /--
 info: #logic_graph_covers Cleap.Bridge.G7Client.pqN at `Cleap.Bridge.defaultSchedule`:
   pqN.coversAt: at each public input, every result in the graph is represented, assuming the schedule's resource growth and its solver's progress along a leaf
+  pqN.coversAtRead: the same, read through pqN.graph_iff
   the closed coverage is `Cleap.Bridge.G7Client.pqN.sourceA` (a private binder: no closed claim from the graph)
 -/
 #guard_msgs in

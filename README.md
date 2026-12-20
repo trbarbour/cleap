@@ -40,6 +40,19 @@ No theorem about the query is written by hand. The generated claims are kept apa
 
 This example is `Cleap/Bridge/V5Client.lean`, which CI builds.
 
+### Naming a library logic definition
+
+A definition marked `@[logic]` declares no ordinary constant at its own name: only its lift (`add.L`), its group and its skeleton. So a selective open such as `open Cleap.Std (add)` can't name the library's addition, and CLeaP refuses it with a message that says what to write instead. In a logic body, write the qualified name, or open the whole namespace:
+
+```lean
+@[logic] def twice (x : N) : N := Cleap.Std.add x x
+
+open Cleap.Std in
+@[logic] def twice' (x : N) : N := add x x
+```
+
+Ordinary constants such as `Cleap.Std.N` and `Cleap.Std.gn` can be opened selectively as usual (`Cleap/Bridge/E12OpenAdd.lean`).
+
 ## What is here
 
 | Path | Contents |

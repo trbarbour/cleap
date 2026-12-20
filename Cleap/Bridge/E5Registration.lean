@@ -23,6 +23,7 @@ import Cleap.Bridge.NEG3Complement
 import Cleap.Bridge.E8Rollback
 import Cleap.Bridge.NEG4Absence
 import Cleap.Bridge.Printer
+import Cleap.Bridge.ChoiceBind
 -- These tests pin the long reports (step U1.3: the short mode is the default).
 set_option cleap.messages.long true
 
@@ -1632,7 +1633,7 @@ info: registration: command `Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules
 
 -- The owner scan (step E5.2) reports and adds nothing.
 /--
-info: owner scan: 63 instances of library classes on owned lifts (62 runtime, 1 bridge), 0 outside their owner
+info: owner scan: 103 instances of library classes on owned lifts (100 runtime, 3 bridge), 0 outside their owner
 ---
 info: registration: command `Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules_Cleap_Meta_command#logic_owner_scanAll_1»`: recorded 0, types 0, source 0, auxiliaries 0, known 0, remainder 0
 -/
@@ -1661,7 +1662,7 @@ info: registration: command `Cleap.Meta.Audit`: recorded 0, types 0, source 0, a
 
 @[logic] def e5h : N := N.zero <|> N.zero
 
-open Cleap.Tests.CapsuleCount in
+open Cleap.Std.N.L (NoVar) in
 theorem e5h_holeFree : HoleFreeRuns e5h.R := fun _ => NoVar.choice fun j => by
   rcases j with _ | _ | j <;> first | exact NoVar.zero | exact NoVar.fail
 
@@ -1701,6 +1702,15 @@ info: registration: command `Cleap.Meta.elabCountGateAudit`: recorded 0, types 0
 #guard_msgs in
 #registration_check command Cleap.Meta.elabCountGateAudit in
 #count_gate_audit
+
+-- Step E12.3 (doc/TASK-E12.md F5): the hint for a selective open of a logic definition declares and
+-- records nothing; on an accepted open it falls through to Lean's own elaborator.
+/--
+info: registration: command `Cleap.Meta.elabOpenLogicHint`: recorded 0, types 0, source 0, auxiliaries 0, known 0, remainder 0
+-/
+#guard_msgs in
+#registration_check command Cleap.Meta.elabOpenLogicHint in
+open Cleap.Std (gn)
 
 /-! ## C1: a generator that emits two declarations and records one
 

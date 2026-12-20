@@ -37,7 +37,7 @@ example : ∀ n σ, KicsLean.Coherent σ →
 /--
 info: Cleap.Bridge.CaseRecTests.caseFail.cmpF: 19 rule applications: Cleap.Bridge.PairGenRules.CmpF.letC ×1, Cleap.Bridge.PairCompleteF.Cmp.toF ×4, Cleap.Bridge.PairComplete.Cmp.free ×1, Cleap.Bridge.PairComplete.Supp.hole ×1, Cleap.Bridge.CaseRec.CmpF.caseF ×1, Cleap.Bridge.PairComplete.Cmp.var ×4, Cleap.Bridge.PairComplete.Cmp.failed ×1, Cleap.Bridge.PairRec.CmpF.recNat ×1, Cleap.Bridge.PairRecGen.CmpF.succ ×1, Cleap.Bridge.PairComplete.Supp.succ ×1, KicsLean.N.L.Approx.succ ×2, Cleap.Bridge.PairGenRules.recL_mono_all ×1
 Cleap.Bridge.CaseRecTests.caseFail.snd: 10 rule applications: Cleap.Bridge.PairSound.Snd.let_ ×1, Cleap.Bridge.PairSound.Snd.free ×1, Cleap.Bridge.PairSound.Snd.case ×1, Cleap.Bridge.PairSound.Snd.var ×4, Cleap.Bridge.PairSound.Snd.failed ×1, Cleap.Bridge.PairRec.Snd.recNat ×1, Cleap.Bridge.PairSound.Snd.succ ×1
-reference forms: [Cleap.Bridge.CaseRecTests.caseFail.M1.toRef_case, Cleap.Tests.Constraints.add.toRef_rec]
+reference forms: [Cleap.Bridge.CaseRecTests.caseFail.M1.toRef_case, Cleap.Std.add.toRef_rec]
 -/
 #guard_msgs in
 #logic_pairing caseFail
@@ -46,7 +46,7 @@ reference forms: [Cleap.Bridge.CaseRecTests.caseFail.M1.toRef_case, Cleap.Tests.
 info: Cleap.Bridge.CaseRecTests.caseNestRec.cmpF: 34 rule applications: Cleap.Bridge.PairGenRules.CmpF.letC ×1, Cleap.Bridge.PairCompleteF.Cmp.toF ×5, Cleap.Bridge.PairComplete.Cmp.free ×1, Cleap.Bridge.PairComplete.Supp.hole ×1, Cleap.Bridge.CaseRec.CmpF.caseF ×1, Cleap.Bridge.PairComplete.Cmp.var ×6, Cleap.Bridge.PairComplete.Cmp.nzero ×2, Cleap.Bridge.PairLetF.CmpF.letF ×1, Cleap.Bridge.PairGenRules.Cmp.caseC ×1, Cleap.Bridge.PairComplete.Cmp.succ ×1, Cleap.Bridge.PairComplete.Supp.caseL ×1, Cleap.Bridge.PairComplete.Supp.succ ×2, Cleap.Bridge.PairComplete.Supp.zero ×1, Cleap.Bridge.PairRec.CmpF.recNat ×1, Cleap.Bridge.PairRecGen.CmpF.succ ×1, KicsLean.N.L.Approx.succ ×3, Cleap.Bridge.PairLetF.LetCmp.of_mono ×1, Cleap.Bridge.CaseRec.caseL_mono_all ×2, Cleap.Bridge.PairGenRules.recL_mono_all ×2
 Cleap.Bridge.CaseRecTests.caseNestRec.snd: 16 rule applications: Cleap.Bridge.PairSound.Snd.let_ ×2, Cleap.Bridge.PairSound.Snd.free ×1, Cleap.Bridge.PairSound.Snd.case ×2, Cleap.Bridge.PairSound.Snd.var ×6, Cleap.Bridge.PairSound.Snd.nzero ×2, Cleap.Bridge.PairSound.Snd.succ ×2, Cleap.Bridge.PairRec.Snd.recNat ×1
 reference forms: [Cleap.Bridge.CaseRecTests.caseNestRec.M1.toRef_case,
- Cleap.Tests.Constraints.add.toRef_rec,
+ Cleap.Std.add.toRef_rec,
  Cleap.Bridge.CaseRecTests.caseNestRec.M2.toRef_case]
 -/
 #guard_msgs in
@@ -73,7 +73,7 @@ info: #logic_derive_claims Cleap.Bridge.PairGenTests.caseRec at Cleap.Bridge.def
 /--
 info: Cleap.Bridge.CaseRecTests.caseHaz.cmpF: 22 rule applications: Cleap.Bridge.PairGenRules.CmpF.letC ×1, Cleap.Bridge.PairCompleteF.Cmp.toF ×5, Cleap.Bridge.PairComplete.Cmp.free ×1, Cleap.Bridge.PairComplete.Supp.hole ×1, Cleap.Bridge.CaseRec.CmpF.caseRec ×1, Cleap.Bridge.PairRec.CmpF.recNat ×1, Cleap.Bridge.PairComplete.Cmp.var ×4, Cleap.Bridge.PairRecGen.CmpF.succ ×1, Cleap.Bridge.PairComplete.Supp.succ ×2, KicsLean.N.L.Approx.succ ×2, Cleap.Bridge.PairGenRules.recL_mono_all ×1, Cleap.Bridge.PairRec.Supp.recL ×1, Cleap.Bridge.PairComplete.Cmp.nzero ×1
 Cleap.Bridge.CaseRecTests.caseHaz.snd: 10 rule applications: Cleap.Bridge.PairSound.Snd.let_ ×1, Cleap.Bridge.PairSound.Snd.free ×1, Cleap.Bridge.PairSound.Snd.case ×1, Cleap.Bridge.PairRec.Snd.recNat ×1, Cleap.Bridge.PairSound.Snd.var ×4, Cleap.Bridge.PairSound.Snd.succ ×1, Cleap.Bridge.PairSound.Snd.nzero ×1
-reference forms: [Cleap.Tests.Constraints.add.toRef_rec, Cleap.Bridge.CaseRecTests.caseHaz.M1.toRef_case]
+reference forms: [Cleap.Std.add.toRef_rec, Cleap.Bridge.CaseRecTests.caseHaz.M1.toRef_case]
 -/
 #guard_msgs in
 #logic_pairing caseHaz

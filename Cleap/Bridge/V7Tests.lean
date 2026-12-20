@@ -65,14 +65,14 @@ example := @Cleap.Bridge.CaseRecTests.caseHaz_hazard
 /-- `x + x` as the scrutinee; the successor branch reads `x` again, beside the predecessor. -/
 @[logic] def shareHaz : N :=
   let x : N := free
-  match Cleap.Tests.Constraints.add x x with
+  match Cleap.Std.add x x with
   | .zero => N.zero
-  | .succ p => Cleap.Tests.Constraints.add x p
+  | .succ p => Cleap.Std.add x p
 
 /--
 info: Cleap.Bridge.V7Tests.shareHaz.cmpF: 31 rule applications: Cleap.Bridge.PairGenRules.CmpF.letC ×1, Cleap.Bridge.PairCompleteF.Cmp.toF ×6, Cleap.Bridge.PairComplete.Cmp.free ×1, Cleap.Bridge.PairComplete.Supp.hole ×1, Cleap.Bridge.CaseRec.CmpF.caseRec ×1, Cleap.Bridge.PairRec.CmpF.recNat ×2, Cleap.Bridge.PairComplete.Cmp.var ×6, Cleap.Bridge.PairRecGen.CmpF.succ ×2, Cleap.Bridge.PairComplete.Supp.succ ×3, KicsLean.N.L.Approx.succ ×4, Cleap.Bridge.PairGenRules.recL_mono_all ×2, Cleap.Bridge.PairRec.Supp.recL ×1, Cleap.Bridge.PairComplete.Cmp.nzero ×1
 Cleap.Bridge.V7Tests.shareHaz.snd: 14 rule applications: Cleap.Bridge.PairSound.Snd.let_ ×1, Cleap.Bridge.PairSound.Snd.free ×1, Cleap.Bridge.PairSound.Snd.case ×1, Cleap.Bridge.PairRec.Snd.recNat ×2, Cleap.Bridge.PairSound.Snd.var ×6, Cleap.Bridge.PairSound.Snd.succ ×2, Cleap.Bridge.PairSound.Snd.nzero ×1
-reference forms: [Cleap.Tests.Constraints.add.toRef_rec, Cleap.Bridge.V7Tests.shareHaz.M1.toRef_case]
+reference forms: [Cleap.Std.add.toRef_rec, Cleap.Bridge.V7Tests.shareHaz.M1.toRef_case]
 -/
 #guard_msgs in
 #logic_pairing shareHaz
@@ -128,14 +128,14 @@ theorem shareHaz_answers_two :
 /-- The zero branch fails; the successor branch returns the predecessor. -/
 @[logic] def failHaz : N :=
   let x : N := free
-  match Cleap.Tests.Constraints.add x x with
+  match Cleap.Std.add x x with
   | .zero => failed
   | .succ p => p
 
 /--
 info: Cleap.Bridge.V7Tests.failHaz.cmpF: 22 rule applications: Cleap.Bridge.PairGenRules.CmpF.letC ×1, Cleap.Bridge.PairCompleteF.Cmp.toF ×5, Cleap.Bridge.PairComplete.Cmp.free ×1, Cleap.Bridge.PairComplete.Supp.hole ×1, Cleap.Bridge.CaseRec.CmpF.caseRec ×1, Cleap.Bridge.PairRec.CmpF.recNat ×1, Cleap.Bridge.PairComplete.Cmp.var ×4, Cleap.Bridge.PairRecGen.CmpF.succ ×1, Cleap.Bridge.PairComplete.Supp.succ ×2, KicsLean.N.L.Approx.succ ×2, Cleap.Bridge.PairGenRules.recL_mono_all ×1, Cleap.Bridge.PairRec.Supp.recL ×1, Cleap.Bridge.PairComplete.Cmp.failed ×1
 Cleap.Bridge.V7Tests.failHaz.snd: 10 rule applications: Cleap.Bridge.PairSound.Snd.let_ ×1, Cleap.Bridge.PairSound.Snd.free ×1, Cleap.Bridge.PairSound.Snd.case ×1, Cleap.Bridge.PairRec.Snd.recNat ×1, Cleap.Bridge.PairSound.Snd.var ×4, Cleap.Bridge.PairSound.Snd.succ ×1, Cleap.Bridge.PairSound.Snd.failed ×1
-reference forms: [Cleap.Tests.Constraints.add.toRef_rec, Cleap.Bridge.V7Tests.failHaz.M1.toRef_case]
+reference forms: [Cleap.Std.add.toRef_rec, Cleap.Bridge.V7Tests.failHaz.M1.toRef_case]
 -/
 #guard_msgs in
 #logic_pairing failHaz
@@ -172,14 +172,14 @@ theorem failHaz_obs_succ {b : Nat}
 bound term is a case whose scrutinee recurs (`CmpF.caseRec`). -/
 @[logic] def nestArg : N :=
   let x : N := free
-  Cleap.Tests.Constraints.add (match Cleap.Tests.Constraints.add x x with
+  Cleap.Std.add (match Cleap.Std.add x x with
     | .zero => N.zero
     | .succ p => p) x
 
 /--
 info: Cleap.Bridge.V7Tests.nestArg.cmpF: 42 rule applications: Cleap.Bridge.PairGenRules.CmpF.letC ×1, Cleap.Bridge.PairCompleteF.Cmp.toF ×7, Cleap.Bridge.PairComplete.Cmp.free ×1, Cleap.Bridge.PairComplete.Supp.hole ×1, Cleap.Bridge.PairLetF.CmpF.letF ×1, Cleap.Bridge.CaseRec.CmpF.caseRec ×1, Cleap.Bridge.PairRec.CmpF.recNat ×2, Cleap.Bridge.PairComplete.Cmp.var ×7, Cleap.Bridge.PairRecGen.CmpF.succ ×2, Cleap.Bridge.PairComplete.Supp.succ ×4, KicsLean.N.L.Approx.succ ×5, Cleap.Bridge.PairGenRules.recL_mono_all ×3, Cleap.Bridge.PairRec.Supp.recL ×2, Cleap.Bridge.PairComplete.Cmp.nzero ×1, Cleap.Bridge.PairComplete.Supp.caseL ×1, Cleap.Bridge.PairComplete.Supp.zero ×1, Cleap.Bridge.PairLetF.LetCmp.of_mono ×1, Cleap.Bridge.CaseRec.caseL_mono_all ×1
 Cleap.Bridge.V7Tests.nestArg.snd: 16 rule applications: Cleap.Bridge.PairSound.Snd.let_ ×2, Cleap.Bridge.PairSound.Snd.free ×1, Cleap.Bridge.PairSound.Snd.case ×1, Cleap.Bridge.PairRec.Snd.recNat ×2, Cleap.Bridge.PairSound.Snd.var ×7, Cleap.Bridge.PairSound.Snd.succ ×2, Cleap.Bridge.PairSound.Snd.nzero ×1
-reference forms: [Cleap.Tests.Constraints.add.toRef_rec, Cleap.Bridge.V7Tests.nestArg.M1.toRef_case]
+reference forms: [Cleap.Std.add.toRef_rec, Cleap.Bridge.V7Tests.nestArg.M1.toRef_case]
 -/
 #guard_msgs in
 #logic_pairing nestArg
@@ -199,7 +199,7 @@ info: #logic_derive_claims Cleap.Bridge.V7Tests.nestArg at Cleap.Bridge.defaultS
 /-- The query `nestQ`, read by the reader with its inner recursion bound by `let`. -/
 @[logic] def nestQ : N :=
   let x : N := free
-  Cleap.Tests.Constraints.add (Cleap.Tests.Constraints.add x x) x
+  Cleap.Std.add (Cleap.Std.add x x) x
 
 /-- The same program's term with the inner recursion as the outer one's scrutinee, not bound: a
 term the reader never produces. -/

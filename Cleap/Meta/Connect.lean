@@ -1239,6 +1239,13 @@ structure LiftOwner where
   /-- Projections the lift reads in an `atom!` operand as the owner's structural projections of
   an unopened value (step P11.0, Fable's ruling 1): `(Prod.fst, Prod.L.fstP)`. -/
   projections : List (Name × Name) := []
+  /-- Projections the lift reads **in a result position**, of a variable bound directly to
+  `free`, as the owner's open projections (step G8.1, Fable's ruling on G8):
+  `(Prod.fst, Prod.L.fstO)`. An open projection narrows the sole constructor and returns the
+  field hole inside the choice, so it is good in every scope where its argument is; the structural
+  `fstP` of `projections` is not (P11's ruling 1). The two lists are never rewritten into each
+  other. -/
+  resultProjections : List (Name × Name) := []
   /-- **The owner's bridge part** (step G6.3, Fable's ruling on the owner scan): reusable-bridge
   modules that may export instances of *bridge-declared* classes on the lift (the pair's
   `HoleScalar`, whose class the owner's generator-category modules cannot import under H3). Not
@@ -1254,10 +1261,16 @@ def liftOwners : List LiftOwner :=
        `Cleap.Std.ProdDemand, `Cleap.Std.ProdGen, `Cleap.Std.ProdProj,
        `Cleap.Std.ProdLegal, `Cleap.Std.ProdProjSem],
      projections := [(``Prod.fst, `Prod.L.fstP), (``Prod.snd, `Prod.L.sndP)],
+     resultProjections := [(``Prod.fst, `Prod.L.fstO), (``Prod.snd, `Prod.L.sndO)],
      bridgeModules := [`Cleap.Bridge.PairEnvKit] },
    -- Step E3 (doc/TASK-E3.md H8): the lifted bits have one owner.
    { type := ``Bool, publicModule := `Cleap.Std.Bool, derivingModule := `Cleap.Std.Bool,
-     modules := [`Cleap.Std.Bool] }]
+     modules := [`Cleap.Std.Bool] },
+   -- Step E11.1 (doc/TASK-E11.md D1): the lifted numbers have one owner. The name is written
+   -- unresolved: `Cleap.Std.Peano` imports this module. Its bridge part (step E11.2, D2) holds the
+   -- instances of bridge classes on `N.L`.
+   { type := `Cleap.Std.N, publicModule := `Cleap.Std.Peano, derivingModule := `Cleap.Std.Peano,
+     modules := [`Cleap.Std.Peano], bridgeModules := [`Cleap.Bridge.PeanoBridge] }]
 
 /-- The rewrite of an owner's projection of a hole (`Prod.L.fstP_hole`: the field hole at
 `.arg k i`), for every projection of `liftOwners` whose lemma is in the environment (step P11.0).
@@ -1300,7 +1313,9 @@ def checkLiftOwner (t : Name) : CommandElabM Unit := do
 /-- The names the product table declares that the walker uses (`Cleap.Std.Prod`). -/
 def prodTableLemmas : List Name :=
   [`Prod.L.TY.mk, `Prod.L.TY.choice, `Prod.L.TY.fail, `Prod.L.TY.hole, `Prod.L.TY.guard,
-   `Prod.L.TY.cut, `Prod.L.narrow_typed, `Prod.L.hole_TY]
+   `Prod.L.TY.cut, `Prod.L.narrow_typed, `Prod.L.hole_TY,
+   -- The open projections in a result (step G8.1).
+   `Prod.L.fstO_hole_typed, `Prod.L.sndO_hole_typed]
 
 /-- The deriving handler of `Lifted`: generates the lifted types of each named type's mutual
 group, once per group (`Cleap.Meta.Types`), then connects those with a reference shape. -/

@@ -70,7 +70,7 @@ theorem zeroFree_obs (v : Val .nat) : Obs (source% zeroFree) v ↔ v = Val.ofNat
 
 @[logic] def mixG : N → N
   | .zero => .zero
-  | .succ p => .succ (Constraints.add p (mixG p))
+  | .succ p => .succ (Cleap.Std.add p (mixG p))
 
 /-- T2's target: `g (one ? two)`. -/
 @[logic] def mixQ : N := mixG (N.succ N.zero <|> N.succ (N.succ N.zero))
@@ -78,7 +78,7 @@ theorem zeroFree_obs (v : Val .nat) : Obs (source% zeroFree) v ↔ v = Val.ofNat
 /-- T3's target: `let s := one ? two; s + g s`. -/
 @[logic] def mixLet : N :=
   let s : N := N.succ N.zero <|> N.succ (N.succ N.zero)
-  Constraints.add s (mixG s)
+  Cleap.Std.add s (mixG s)
 
 /-- **T2, target.** Exactly 1 and 3. -/
 theorem mixQ_answers :
@@ -95,7 +95,7 @@ open Cleap.Source.Unknowns (v1 v0_total v1_total var_self succ_total)
 open Cleap.Source.Recursion (add_total add_derives)
 
 /-- The step: the successor of the predecessor plus the recursive result (`add` recurses on the
-predecessor, as the target's `Constraints.add p (mixG p)` does). -/
+predecessor, as the target's `Cleap.Std.add p (mixG p)` does). -/
 abbrev stepT {Γ : Ctx} : Tm (.nat :: .nat :: Γ) .nat := .succ (Tm.add v1 v0)
 
 /-- What the recursion computes: `g 0 = 0`, `g (k+1) = (g k + k) + 1`. -/

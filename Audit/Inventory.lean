@@ -39,6 +39,10 @@ def fixtureModules : List Entry := [
     (`Cleap.Tests.AuditSelfTest, ""),
     (`Cleap.Tests.E10PublicConst, "a generated statement that reaches a test constant (step E10.5, T6); a fixture since step I5, so the generated audit imports leave it out"),
     (`Cleap.Tests.E10RogueBridge, "a bridge-class instance on an owned lift outside its bridge part (step E10.4, T5); a fixture since step I5, so the generated audit imports leave it out"),
+    (`Cleap.Tests.E11ClientAB, "a client of the number owner's bridge part and a competing instance, owner first (step E11.2, T2)"),
+    (`Cleap.Tests.E11ClientBA, "the same client, competing instance first (step E11.2, T2)"),
+    (`Cleap.Tests.E11PublicConst, "the old name of the addition, reached by a generated statement, with no allowance left (step E11.3, T4)"),
+    (`Cleap.Tests.E11RogueNumber, "instances on the owned number lift outside its owner and bridge part (step E11, T1, T2)"),
     (`Cleap.Tests.E5RogueInstance, "an instance on an owned lift outside its owner (step E5.2, C4)"),
     (`Cleap.Tests.E6GateFixture, "a declared count gate, audited by no production job (step E6.1, T2)"),
     (`Cleap.Tests.E6GateJob, "a job that imports a gate and doesn't audit it (step E6.1, T2)"),
@@ -65,6 +69,17 @@ def exceptedEdges : List ExceptedEdge := []
 code: `AuditAll` (`#audit_generated`, `#audit_types`) and `AuditGates` (`#count_gate_audit`). What their
 own commands report having checked must equal the pairs recorded in the inventory (`lake exe coverage`). -/
 def auditJobs : List Name := [`Cleap.Bridge.AuditAll, `Cleap.Bridge.AuditGates]
+
+/-- **The step-test modules whose programs without keys are fixtures** (step P18.3, G5 of
+doc/TASK-P18.md, Fable's ruling D7): modules of `exampleModules` that define programs to exercise a
+key-proof rule or its failure. The coverage tool marks their entries and counts them apart, so a
+change in counts they cause is never read as a regression. One list, by module; no per-declaration
+marker. -/
+def stepTestModules : List Name :=
+  [`Cleap.Bridge.P15Tests, `Cleap.Bridge.P16Tests, `Cleap.Bridge.P17Tests, `Cleap.Bridge.P18Tests]
+
+-- Every step-test module is an example module.
+#guard stepTestModules.all fun m => exampleModules.any (·.1 == m)
 
 /-- **Modules loaded on their own** by the coverage check (H6): each cannot share one environment
 with the rest, for the reason given. Each must contribute no generated name of its own (checked). -/

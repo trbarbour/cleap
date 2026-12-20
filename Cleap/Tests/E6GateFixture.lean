@@ -19,16 +19,9 @@ open KicsLean (HoleFreeRuns HoleFree ID)
 
 namespace Cleap.Tests.E6GateFixture
 
-/-- Generated Peano terms without holes or guards (as in `Cleap.Tests.CapsuleCount`). -/
-inductive NoVar : N.L → Prop
-  | zero : NoVar .zero
-  | succ {x : N.L} : NoVar x → NoVar (.succ x)
-  | choice {i : ID} {ars : List Nat} {alts : Nat → N.L} :
-      (∀ j, NoVar (alts j)) → NoVar (.choice i ars alts)
-  | fail : NoVar .fail
-  | cut : NoVar .cut
-
-instance : HoleFree N.L := ⟨NoVar⟩
+-- Generated Peano terms without holes or guards: the number owner's predicate and `HoleFree`
+-- instance since step E11.1 (doc/TASK-E11.md D3); until then this fixture declared its own.
+open Cleap.Std.N.L (NoVar)
 
 @[logic] def e6g : N := N.zero <|> N.zero
 

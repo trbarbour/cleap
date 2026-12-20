@@ -23,14 +23,14 @@ namespace Cleap.Tests.Constraints
 
 open Cleap.Tests
 
--- `add`: `Cleap.Std.Add` (step E3.1).
+-- `Cleap.Std.add`: `Cleap.Std.Add` (step E3.1; `Cleap.Tests.Constraints.add`, this namespace, until step E11.3).
 
 /-! ## Q1: the milestone query -/
 
 @[logic] def q : N :=
   let x : N := free
   let y : N := free
-  (add x y =:= .succ (.succ .zero)) &> x
+  (Cleap.Std.add x y =:= .succ (.succ .zero)) &> x
 
 /-- The lift of a query is a `Program`. -/
 example : KicsLean.Program N.L := q.L
@@ -53,7 +53,7 @@ crossing `toRef (ofRef b)` cancels by the generated round trip. -/
 theorem q_eq (lvl : Nat) (s : KicsLean.Supply) :
     q.L lvl s = KicsLean.ensure.L lvl
       (KicsLean.unify (Cleap.Supply.site 2 s)
-        (add.L lvl (.hole (Cleap.Supply.idAt 0 s)) (.hole (Cleap.Supply.idAt 1 s)))
+        (Cleap.Std.add.L lvl (.hole (Cleap.Supply.idAt 0 s)) (.hole (Cleap.Supply.idAt 1 s)))
         (.succ (.succ .zero)))
       (.hole (Cleap.Supply.idAt 0 s)) := by
   simp only [q.L, _root_.Bool.L.toRef_ofRef]; rfl
@@ -66,7 +66,7 @@ theorem q_eq (lvl : Nat) (s : KicsLean.Supply) :
 /-- `c₁ &> c₂ &> x` reads `c₁ &> (c₂ &> x)`, with `add x y =:= z` reading `(add x y) =:= z`. -/
 @[logic] def double2 : N :=
   let x : N := free
-  add x x =:= .succ (.succ .zero) &> x =:= .succ .zero &> x
+  Cleap.Std.add x x =:= .succ (.succ .zero) &> x =:= .succ .zero &> x
 
 #guard values (KicsLean.searchAt (fun lvl s => same.L lvl s (N.L.succ N.L.zero) (N.L.succ N.L.zero)) 2)
   = [some (n 1)]

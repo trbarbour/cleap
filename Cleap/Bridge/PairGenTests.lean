@@ -99,7 +99,7 @@ the prediction of the source subterm at [0, 0]:
 /--
 info: Cleap.Bridge.S5Call5.call5M.cmpF: 57 rule applications: Cleap.Bridge.PairLetF.CmpF.letF ×2, Cleap.Bridge.PairGenRules.CmpF.letC ×2, Cleap.Bridge.PairCompleteF.Cmp.toF ×8, Cleap.Bridge.PairComplete.Cmp.free ×2, Cleap.Bridge.PairComplete.Supp.hole ×6, Cleap.Bridge.PairRec.CmpF.recNat ×3, Cleap.Bridge.PairComplete.Cmp.var ×9, Cleap.Bridge.PairRecGen.CmpF.succ ×3, Cleap.Bridge.PairComplete.Supp.succ ×5, KicsLean.N.L.Approx.succ ×8, Cleap.Bridge.PairRec.Supp.recL ×2, Cleap.Bridge.PairLetF.LetCmp.of_mono ×2, Cleap.Bridge.PairGenRules.recL_mono_all ×5
 Cleap.Bridge.S5Call5.call5M.snd: 21 rule applications: Cleap.Bridge.PairSound.Snd.let_ ×4, Cleap.Bridge.PairSound.Snd.free ×2, Cleap.Bridge.PairRec.Snd.recNat ×3, Cleap.Bridge.PairSound.Snd.var ×9, Cleap.Bridge.PairSound.Snd.succ ×3
-reference forms: [Cleap.Tests.Constraints.add.toRef_rec]
+reference forms: [Cleap.Std.add.toRef_rec]
 -/
 #guard_msgs in
 #logic_pairing Cleap.Bridge.S5Call5.call5M
@@ -110,21 +110,21 @@ refusals at the table's edges -/
 /--
 info: Cleap.Bridge.LetFuelCall.call3.cmpF: 56 rule applications: Cleap.Bridge.PairGenRules.CmpF.letC ×2, Cleap.Bridge.PairRoute.CmpF.choice ×2, Cleap.Bridge.PairCompleteF.Cmp.toF ×8, Cleap.Bridge.PairComplete.Cmp.nzero ×4, Cleap.Bridge.PairRecGen.CmpF.succ ×8, Cleap.Bridge.PairGenRules.Supp.choice2 ×2, Cleap.Bridge.PairComplete.Supp.zero ×4, Cleap.Bridge.PairComplete.Supp.succ ×9, Cleap.Bridge.PairLetF.CmpF.letF ×1, Cleap.Bridge.PairRec.CmpF.recNat ×2, Cleap.Bridge.PairComplete.Cmp.var ×6, KicsLean.N.L.Approx.succ ×4, Cleap.Bridge.PairRec.Supp.recL ×1, Cleap.Bridge.PairLetF.LetCmp.of_mono ×1, Cleap.Bridge.PairGenRules.recL_mono_all ×2
 Cleap.Bridge.LetFuelCall.call3.snd: 25 rule applications: Cleap.Bridge.PairSound.Snd.let_ ×3, Cleap.Bridge.PairSound.Snd.choice ×2, Cleap.Bridge.PairSound.Snd.nzero ×4, Cleap.Bridge.PairSound.Snd.succ ×8, Cleap.Bridge.PairRec.Snd.recNat ×2, Cleap.Bridge.PairSound.Snd.var ×6
-reference forms: [Cleap.Tests.Constraints.add.toRef_rec]
+reference forms: [Cleap.Std.add.toRef_rec]
 -/
 #guard_msgs in
 #logic_pairing Cleap.Bridge.LetFuelCall.call3
 /--
 info: Cleap.Bridge.LetFuelCall.call4.cmpF: 55 rule applications: Cleap.Bridge.PairLetF.CmpF.letF ×1, Cleap.Bridge.PairGenRules.CmpF.letC ×2, Cleap.Bridge.PairRoute.CmpF.choice ×1, Cleap.Bridge.PairRecGen.CmpF.succ ×6, Cleap.Bridge.PairCompleteF.Cmp.toF ×7, Cleap.Bridge.PairComplete.Cmp.nzero ×3, Cleap.Bridge.PairGenRules.Supp.choice2 ×2, Cleap.Bridge.PairComplete.Supp.succ ×11, Cleap.Bridge.PairComplete.Supp.zero ×6, Cleap.Bridge.PairRec.CmpF.recNat ×2, Cleap.Bridge.PairComplete.Cmp.var ×6, KicsLean.N.L.Approx.succ ×4, Cleap.Bridge.PairRec.Supp.recL ×1, Cleap.Bridge.PairLetF.LetCmp.of_mono ×1, Cleap.Bridge.PairGenRules.recL_mono_all ×2
 Cleap.Bridge.LetFuelCall.call4.snd: 21 rule applications: Cleap.Bridge.PairSound.Snd.let_ ×3, Cleap.Bridge.PairSound.Snd.choice ×1, Cleap.Bridge.PairSound.Snd.succ ×6, Cleap.Bridge.PairSound.Snd.nzero ×3, Cleap.Bridge.PairRec.Snd.recNat ×2, Cleap.Bridge.PairSound.Snd.var ×6
-reference forms: [Cleap.Tests.Constraints.add.toRef_rec]
+reference forms: [Cleap.Std.add.toRef_rec]
 -/
 #guard_msgs in
 #logic_pairing Cleap.Bridge.LetFuelCall.call4
 /--
 info: Cleap.Bridge.LetFuelCall.loopArg.cmpF: 4 rule applications: Cleap.Bridge.PairLetF.CmpF.letDrop ×1, Cleap.Bridge.PairLetF.Demandless.nzero ×1, Cleap.Bridge.PairCompleteF.Cmp.toF ×1, Cleap.Bridge.PairComplete.Cmp.nzero ×1
 Cleap.Bridge.LetFuelCall.loopArg.snd: 2 rule applications: Cleap.Bridge.PairLetF.Snd.letDrop ×1, Cleap.Bridge.PairSound.Snd.nzero ×1
-reference forms: [Cleap.Tests.Constraints.add.toRef_rec]
+reference forms: [Cleap.Std.add.toRef_rec]
 -/
 #guard_msgs in
 #logic_pairing Cleap.Bridge.LetFuelCall.loopArg
@@ -138,14 +138,14 @@ reference forms: []
 /--
 info: Cleap.Bridge.LetFuelCall.atomDbl.cmpF: 28 rule applications: Cleap.Bridge.PairLetF.CmpF.letF ×1, Cleap.Bridge.PairGenRules.CmpF.letC ×1, Cleap.Bridge.PairCompleteF.Cmp.toF ×4, Cleap.Bridge.PairComplete.Cmp.free ×1, Cleap.Bridge.PairComplete.Supp.hole ×3, Cleap.Bridge.PairRoute.CmpF.atom ×1, Cleap.Bridge.PairComplete.Cmp.var ×4, Cleap.Bridge.PairGenRules.Supp.ensureL_linAtom ×1, Cleap.Bridge.PairGenRules.OpsSupp.cons ×1, Cleap.Bridge.PairGenRules.OpsSupp.nil ×1, Cleap.Bridge.PairRec.CmpF.recNat ×1, Cleap.Bridge.PairRecGen.CmpF.succ ×1, Cleap.Bridge.PairComplete.Supp.succ ×1, KicsLean.N.L.Approx.succ ×2, Cleap.Bridge.PairLetF.LetCmp.of_mono ×1, Cleap.Bridge.PairGenRules.ensureL_linAtom_mono ×1, KicsLean.OpsLe.cons ×1, KicsLean.OpsLe.nil ×1, Cleap.Bridge.PairGenRules.recL_mono_all ×1
 Cleap.Bridge.LetFuelCall.atomDbl.snd: 12 rule applications: Cleap.Bridge.PairSound.Snd.let_ ×2, Cleap.Bridge.PairSound.Snd.free ×1, Cleap.Bridge.PairSound.Snd.atom ×1, Cleap.Bridge.PairSound.OpsRel.cons ×1, Cleap.Bridge.PairSound.OpsRel.nil ×1, Cleap.Bridge.PairSound.Snd.var ×4, Cleap.Bridge.PairRec.Snd.recNat ×1, Cleap.Bridge.PairSound.Snd.succ ×1
-reference forms: [Cleap.Tests.Constraints.add.toRef_rec]
+reference forms: [Cleap.Std.add.toRef_rec]
 -/
 #guard_msgs in
 #logic_pairing Cleap.Bridge.LetFuelCall.atomDbl
 /--
 info: Cleap.Bridge.CallReading.call1.cmpF: 24 rule applications: Cleap.Bridge.PairGenRules.CmpF.letC ×1, Cleap.Bridge.PairRoute.CmpF.choice ×1, Cleap.Bridge.PairRecGen.CmpF.succ ×4, Cleap.Bridge.PairCompleteF.Cmp.toF ×4, Cleap.Bridge.PairComplete.Cmp.nzero ×2, Cleap.Bridge.PairGenRules.Supp.choice2 ×1, Cleap.Bridge.PairComplete.Supp.succ ×4, Cleap.Bridge.PairComplete.Supp.zero ×2, Cleap.Bridge.PairRec.CmpF.recNat ×1, Cleap.Bridge.PairComplete.Cmp.var ×3, KicsLean.N.L.Approx.succ ×1
 Cleap.Bridge.CallReading.call1.snd: 12 rule applications: Cleap.Bridge.PairSound.Snd.let_ ×1, Cleap.Bridge.PairSound.Snd.choice ×1, Cleap.Bridge.PairSound.Snd.succ ×4, Cleap.Bridge.PairSound.Snd.nzero ×2, Cleap.Bridge.PairRec.Snd.recNat ×1, Cleap.Bridge.PairSound.Snd.var ×3
-reference forms: [Cleap.Tests.Constraints.add.toRef_rec]
+reference forms: [Cleap.Std.add.toRef_rec]
 -/
 #guard_msgs in
 #logic_pairing Cleap.Bridge.CallReading.call1
@@ -168,7 +168,7 @@ error: source%: the call of `Cleap.Bridge.PairRecGen.mixGM` is not in the fragme
   match x✝¹, x✝ with
   | N.zero, x => N.zero
   | p.succ, N.zero => p.succ
-  | p.succ, q.succ => (LogicSkel.Cleap.Tests.Constraints.add p (LogicSkel.Cleap.Bridge.V2Regressions.mixG q)).succ
+  | p.succ, q.succ => (LogicSkel.Cleap.Std.add p (LogicSkel.Cleap.Bridge.V2Regressions.mixG q)).succ
 -/
 #guard_msgs in
 #logic_pairing Cleap.Bridge.PairRecGen.mixQM
@@ -179,11 +179,11 @@ error: source%: the call of `Cleap.Bridge.PairRecGen.mixGM` is not in the fragme
   let x : N := free
   match x with
   | .zero => N.zero
-  | .succ p => Cleap.Tests.Constraints.add p p
+  | .succ p => Cleap.Std.add p p
 /--
 info: Cleap.Bridge.PairGenTests.caseRec.cmpF: 19 rule applications: Cleap.Bridge.PairGenRules.CmpF.letC ×1, Cleap.Bridge.PairCompleteF.Cmp.toF ×4, Cleap.Bridge.PairComplete.Cmp.free ×1, Cleap.Bridge.PairComplete.Supp.hole ×1, Cleap.Bridge.CaseRec.CmpF.caseF ×1, Cleap.Bridge.PairComplete.Cmp.var ×4, Cleap.Bridge.PairComplete.Cmp.nzero ×1, Cleap.Bridge.PairRec.CmpF.recNat ×1, Cleap.Bridge.PairRecGen.CmpF.succ ×1, Cleap.Bridge.PairComplete.Supp.succ ×1, KicsLean.N.L.Approx.succ ×2, Cleap.Bridge.PairGenRules.recL_mono_all ×1
 Cleap.Bridge.PairGenTests.caseRec.snd: 10 rule applications: Cleap.Bridge.PairSound.Snd.let_ ×1, Cleap.Bridge.PairSound.Snd.free ×1, Cleap.Bridge.PairSound.Snd.case ×1, Cleap.Bridge.PairSound.Snd.var ×4, Cleap.Bridge.PairSound.Snd.nzero ×1, Cleap.Bridge.PairRec.Snd.recNat ×1, Cleap.Bridge.PairSound.Snd.succ ×1
-reference forms: [Cleap.Bridge.PairGenTests.caseRec.M1.toRef_case, Cleap.Tests.Constraints.add.toRef_rec]
+reference forms: [Cleap.Bridge.PairGenTests.caseRec.M1.toRef_case, Cleap.Std.add.toRef_rec]
 -/
 #guard_msgs in
 #logic_pairing caseRec
@@ -211,7 +211,7 @@ error: source%: the recursive call must be on the predecessor, with the other pa
 
 /-- A recursion with two fixed parameters. -/
 @[logic] def add3 : N → N → N → N
-  | .zero, y, z => Cleap.Tests.Constraints.add y z
+  | .zero, y, z => Cleap.Std.add y z
   | .succ x, y, z => N.succ (add3 x y z)
 @[logic] def add3Q : N := let a : N := free; add3 a a a
 /--
@@ -304,10 +304,10 @@ info: 'Cleap.Tests.S5Evidence.predQ.snd' depends on axioms: [propext, Quot.sound
 #guard_msgs in
 #print axioms Cleap.Tests.S5Evidence.predQ.snd
 /--
-info: 'Cleap.Tests.Constraints.add.toRef_rec' depends on axioms: [Quot.sound]
+info: 'Cleap.Std.add.toRef_rec' depends on axioms: [Quot.sound]
 -/
 #guard_msgs in
-#print axioms Cleap.Tests.Constraints.add.toRef_rec
+#print axioms Cleap.Std.add.toRef_rec
 /--
 info: 'Cleap.Tests.S5Evidence.predQ.M1.toRef_case' depends on axioms: [propext, Quot.sound]
 -/
@@ -432,11 +432,11 @@ info: 'Cleap.Bridge.LetFuelCall.atomDbl.snd' depends on axioms: [propext, Quot.s
 
 /-- A choice over a fuel-dependent bound variable: `choice2_mono`'s `MonoTarget` instance is
 synthesized. -/
-@[logic] def chMono : N := let b : N := free; let x := Cleap.Tests.Constraints.add b b; x <|> x
+@[logic] def chMono : N := let b : N := free; let x := Cleap.Std.add b b; x <|> x
 /--
 info: Cleap.Bridge.PairGenTests.chMono.cmpF: 25 rule applications: Cleap.Bridge.PairGenRules.CmpF.letC ×1, Cleap.Bridge.PairCompleteF.Cmp.toF ×5, Cleap.Bridge.PairComplete.Cmp.free ×1, Cleap.Bridge.PairComplete.Supp.hole ×1, Cleap.Bridge.PairLetF.CmpF.letF ×1, Cleap.Bridge.PairRec.CmpF.recNat ×1, Cleap.Bridge.PairComplete.Cmp.var ×5, Cleap.Bridge.PairRecGen.CmpF.succ ×1, Cleap.Bridge.PairComplete.Supp.succ ×2, KicsLean.N.L.Approx.succ ×2, Cleap.Bridge.PairRec.Supp.recL ×1, Cleap.Bridge.PairRoute.CmpF.choice ×1, Cleap.Bridge.PairLetF.LetCmp.of_mono ×1, Cleap.Bridge.PairGenRules.recL_mono_all ×1, Cleap.choice2_mono ×1
 Cleap.Bridge.PairGenTests.chMono.snd: 11 rule applications: Cleap.Bridge.PairSound.Snd.let_ ×2, Cleap.Bridge.PairSound.Snd.free ×1, Cleap.Bridge.PairRec.Snd.recNat ×1, Cleap.Bridge.PairSound.Snd.var ×5, Cleap.Bridge.PairSound.Snd.succ ×1, Cleap.Bridge.PairSound.Snd.choice ×1
-reference forms: [Cleap.Tests.Constraints.add.toRef_rec]
+reference forms: [Cleap.Std.add.toRef_rec]
 -/
 #guard_msgs in
 #logic_pairing chMono

@@ -410,6 +410,9 @@ partial def liftExpr (ctx : BodyCtx) (e : Expr) : LiftM Term := do
   | .letE n t v b _ =>
     let v' ← liftExpr { ctx with origin? := some n } v
     let x ← newLocal n t
+    -- Step G8.1: a local bound directly to `free` may be projected in a result.
+    if v.consumeMData.isAppOf ``Logic.free then
+      modify fun st => { st with freeVars := st.freeVars.insert x.fvarId! }
     let b' ← liftExpr ctx (b.instantiate1 x)
     `(let $(← localIdent x) : $(← liftTy t) := $v'; $b')
   | .lam .. => liftLambda ctx e
@@ -471,6 +474,23 @@ partial def liftAtomOperand (ctx : BodyCtx) (e : Expr) : LiftM Term := do
             let x' ← liftExpr ctx args[2]!
             return ← `($(mkCIdent proj) $x')
   liftExpr ctx e
+
+/-- A field of a constructor in a result (step G8.1, Fable's ruling on G8): a projection
+`Prod.fst x` or `Prod.snd x` of a variable `x` bound directly to `free` is read as the owner's
+open projection (`LiftOwner.resultProjections`, e.g. `Prod.L.fstO`), which narrows the sole
+constructor and demands no field. `none` for anything else; a projection anywhere else keeps
+P11's refusal verbatim (`liftRigid`). -/
+partial def liftResultProj? (ctx : BodyCtx) (e : Expr) : LiftM (Option Term) := do
+  let e' := e.consumeMData
+  let .const c _ := e'.getAppFn.consumeMData | return none
+  let args := e'.getAppArgs
+  unless args.size == 3 do return none
+  let .fvar fid := args[2]!.consumeMData | return none
+  unless (← get).freeVars.contains fid do return none
+  let some o := liftOwners.find? (fun o => o.resultProjections.any (·.1 == c)) | return none
+  let some (_, proj) := o.resultProjections.find? (·.1 == c) | return none
+  unless (← getEnv).contains proj do return none
+  return some (← `($(mkCIdent proj) $(← liftExpr ctx args[2]!)))
 
 /-- Applies a lifted function value to arguments, one supply per arrow (D27). The first
 application of a named parameter `param?` is a delegation to it; every other is to a function
@@ -655,7 +675,8 @@ partial def liftConstApp (ctx : BodyCtx) (c : Name) (args : Array Expr) : LiftM 
       let given := args.mapIdx fun i a => (a, decide (i ≥ cv.numParams))
       return ← partialApp ctx given instTy (n - args.size) fun _ _ as => do
         if as.isEmpty then `($(mkCIdent lc)) else `($(mkCIdent lc) $as*)
-    let fields' ← args[cv.numParams:n].toArray.mapM (liftExpr ctx)
+    let fields' ← args[cv.numParams:n].toArray.mapM fun a => do
+      if let some t ← liftResultProj? ctx a then pure t else liftExpr ctx a
     let r : Term ← if fields'.isEmpty then `($(mkCIdent lc)) else `($(mkCIdent lc) $fields'*)
     return r
   -- Calls inside the group.

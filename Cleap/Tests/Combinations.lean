@@ -80,7 +80,7 @@ example {t : KicsLean.Supply} (ht : Cleap.Supply.Below t (Cleap.Supply.site 2 []
 /-! ## E2 and C1: call boundaries, aliases and forwarding -/
 
 /-- `a` is used three times in the callee. -/
-@[logic] def tri (a : N) : N := Constraints.add a (Constraints.add a a)
+@[logic] def tri (a : N) : N := Cleap.Std.add a (Cleap.Std.add a a)
 
 /-- E2: `x + x + x = 3` has the one solution `1`. -/
 @[logic] def e2a : N := let x : N := free; (tri x =:= three) &> x
@@ -105,7 +105,7 @@ set_option maxHeartbeats 100000 in
 #guard (e2c.R.search 8).flags.exhaustive
 
 /-- A point-free alias of `add`. -/
-@[logic] def addA : N → N → N := Constraints.add
+@[logic] def addA : N → N → N := Cleap.Std.add
 
 /-- C1: a free variable used twice through the alias, then unified. -/
 @[logic] def c1 : N := let x : N := free; (addA x x =:= two) &> x
@@ -116,7 +116,7 @@ set_option maxHeartbeats 100000 in
 
 Unshared, the returned `c` could be `0` while both operands of `add` are `1`. -/
 
-@[logic] def c2 : N := let c := Sharing.coin; (Constraints.add c c =:= two) &> c
+@[logic] def c2 : N := let c := Sharing.coin; (Cleap.Std.add c c =:= two) &> c
 #guard run c2.L 8 = ([some (n 1)], true)
 
 /-! ## C3: a cut operand, in both orders
@@ -124,8 +124,8 @@ Unshared, the returned `c` could be `0` while both operands of `add` are `1`. -/
 At fuel 0, `add x x` is cut; `succ zero =:= succ (add x x)` is then a cut, whichever side it
 is on, and the round is not exhaustive. At fuel 1 the search finishes. -/
 
-@[logic] def c3a : Bool := let x : N := free; (.succ .zero : N) =:= .succ (Constraints.add x x)
-@[logic] def c3b : Bool := let x : N := free; (.succ (Constraints.add x x) : N) =:= .succ .zero
+@[logic] def c3a : Bool := let x : N := free; (.succ .zero : N) =:= .succ (Cleap.Std.add x x)
+@[logic] def c3b : Bool := let x : N := free; (.succ (Cleap.Std.add x x) : N) =:= .succ .zero
 
 #guard (KicsLean.searchAt c3a.L 0).flags.narrowingCut
 #guard (KicsLean.searchAt c3b.L 0).flags.narrowingCut
@@ -136,7 +136,7 @@ is on, and the round is not exhaustive. At fuel 1 the search finishes. -/
 
 /-! ## C4: a closure capturing a free variable -/
 
-@[logic] def c4 : N := let x : N := free; let f := fun y => Constraints.add x y; (f one =:= two) &> x
+@[logic] def c4 : N := let x : N := free; let f := fun y => Cleap.Std.add x y; (f one =:= two) &> x
 #guard run c4.L 8 = ([some (n 1)], true)
 #guard (c4.R.search 8).flags.exhaustive
 
@@ -178,7 +178,7 @@ end
 At fuel 1 the guard `x + x = 4` has no answer, but the round is cut, so nothing follows; at
 fuel 8 the answer `2` is found and the search is exhaustive. -/
 
-@[logic] def c7 : N := let x : N := free; (Constraints.add x x =:= four) &> x
+@[logic] def c7 : N := let x : N := free; (Cleap.Std.add x x =:= four) &> x
 #guard run c7.L 1 = ([], false)
 #guard run c7.L 8 = ([some (n 2)], true)
 #guard (c7.R.search 1).answers.isEmpty && !(c7.R.search 1).flags.exhaustive

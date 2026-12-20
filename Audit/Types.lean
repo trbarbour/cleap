@@ -289,28 +289,13 @@ A test query that calls another test module's function states something about te
 library, and is not flagged (Fable's ruling on A8; the first version flagged 58 such constants).
 Toolchain constants are not walked. The walk is memoised per constant.
 
-**The allowance** (`publicConstAllowance`): exact names, each with its reason and follow-up, kept
-apart from the exception list of rule R9 (which stays empty). An allowed name covers its matchers
-(`n.match_k`). The audit fails on a finding outside it, and on an entry that no statement reaches
-any longer (a stale allowance). -/
+**No allowance** (step E11.3, doc/TASK-E11.md D5): step E10 kept a named allowance for `num` and
+`add`, library constants still under test names; step E11 moved both into the library and removed the
+allowance with them, so nothing can hide a finding. The exception list of rule R9 stays empty too. -/
 
 /-- A test namespace: `Cleap.Tests.…` or `KicsLean.Tests.…`. -/
 def inTestNamespace (n : Name) : Bool :=
   (`Cleap.Tests).isPrefixOf n || (`KicsLean.Tests).isPrefixOf n
-
-/-- **The allowance** (Fable's ruling on A8, recorded in doc/reports/REPORT-E10.md): library constants
-under a test's name that generated statements still reach, not renamed in step E10. -/
-def publicConstAllowance : List (Name × String) := [
-  (`KicsLean.Tests.Milestone.num, "the ground numeral; its module KicsLean.Numerals is outside step E10's edit list. Follow-up: rename after R2, U2, G7, A2, P16, V17 merge"),
-  (`Cleap.Tests.Constraints.add.L, "the lift of the addition the recursion rules name (`add` kept its name in step E3, H3; the plain function is not reached); a rename changes generated names that sibling steps pin. Follow-up: rename `add` after R2, U2, G7, A2, P16, V17 merge"),
-  (`Cleap.Tests.Constraints.add.G, "the group of the same addition: renamed with it")]
-
-/-- The allowance entry that covers `x`: `x` itself, or `x` a matcher `n.match_k` of an entry `n`. -/
-def allowedBy? (x : Name) : Option Name :=
-  let base := match x with
-    | .str p s => if s.startsWith "match_" then p else x
-    | _ => x
-  (publicConstAllowance.find? (·.1 == base)).map (·.1)
 
 /-- Whether the walk unfolds `n`: declared in this project (or in this module). -/
 def projectConst (env : Environment) (n : Name) : Bool :=
@@ -337,7 +322,7 @@ partial def testReach (memo : IO.Ref (NameMap NameSet)) (c : Name) : CoreM NameS
   memo.modify (·.insert c out)
   return out
 
-/-- Every flagged pair: `(theorem, constant, the constant's module)`, sorted, allowed or not. -/
+/-- Every flagged pair: `(theorem, constant, the constant's module)`, sorted. -/
 def publicConstFindings (asLibrary : List Name := []) : CoreM (Array (Name × Name × Name)) := do
   let env ← getEnv
   let memo ← IO.mkRef ({} : NameMap NameSet)
@@ -355,27 +340,22 @@ def publicConstFindings (asLibrary : List Name := []) : CoreM (Array (Name × Na
   return out.qsort fun a b => a.1.lt b.1 || (a.1 == b.1 && a.2.1.lt b.2.1)
 
 /-- `#audit_public_consts`: fails, naming each, on a generated statement that reaches a flagged
-constant outside the allowance, or on an allowance entry no statement reaches (A8).
-`#audit_public_consts as library M …` also treats the modules `M` as library: for a negative fixture
-(test T6), whose own module is not library. -/
+constant (A8; no allowance since step E11.3). `#audit_public_consts as library M …` also treats the
+modules `M` as library: for a negative fixture (tests T6 of E10, T4 of E11), whose own module is not
+library. -/
 syntax (name := auditPublicConsts) "#audit_public_consts" (&" as" &" library" (ppSpace ident)+)? : command
 
 @[command_elab auditPublicConsts] def elabAuditPublicConsts : CommandElab := fun stx => do
   let asLib := if stx[1].isNone then [] else (stx[1][2].getArgs.map (·.getId)).toList
   let n := (generatedProofExt.getState (← getEnv)).size
-  let fs ← liftCoreM (publicConstFindings asLib)
-  let bad := fs.filter fun (_, x, _) => (allowedBy? x).isNone
-  let used := (fs.filterMap fun (_, x, _) => allowedBy? x).toList.eraseDups
-  let stale := publicConstAllowance.filter (!used.contains ·.1)
+  let bad ← liftCoreM (publicConstFindings asLib)
   unless bad.isEmpty do
     let consts := (bad.map (·.2.1)).toList.eraseDups
     throwError m!"public constants: {bad.size} generated statement(s) reach {consts.length} constant(s) in a test namespace (A8 of doc/TASK-E10.md): {consts}\n{"\n".intercalate (bad.toList.take 20 |>.map fun (t, x, m) => s!"  {t}: {x} (from {m})")}"
-  unless stale.isEmpty do
-    throwError m!"public constants: the allowance names {stale.map (·.1)}, which no generated statement reaches any longer: remove them (A8)"
   -- Integration rule I1: a job over the whole tree pins the verdict, not the totals.
   if cleap.audit.totals.get (← getOptions) then
-    logInfo m!"public constants: {n} generated statements walked; {fs.size} reach an allowed constant ({used.length} of {publicConstAllowance.length} entries used), none any other constant in a test namespace"
+    logInfo m!"public constants: {n} generated statements walked; none reaches a constant in a test namespace"
   else
-    logInfo m!"public constants: every generated statement walked; none reaches a constant in a test namespace outside the allowance, and every allowance entry is used"
+    logInfo m!"public constants: every generated statement walked; none reaches a constant in a test namespace"
 
 end Audit.Types

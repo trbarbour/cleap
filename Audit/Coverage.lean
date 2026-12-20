@@ -155,18 +155,8 @@ def bypassesOf (env : Environment) : IO (Array Name) := do
 
 /-- The local facts of programs without keys in an environment, each with the module that
 recorded it (step P17.3). -/
-def keysFactsOf (env : Environment) : IO (Array KeysFact) := do
-  let x : MetaM (Array KeysFact) := keysFacts env (keysRecords env (current := false))
-  let (fs, _) ← (x.run' {} {}).toIO { fileName := "<coverage>", fileMap := default } { env }
-  return fs
-
-/-- A class as a record writes it. -/
-def gapOf (s : String) : Except String KeysGap :=
-  match s with
-  | "inapplicable" => pure .inapplicable
-  | "missing proof" => pure .missing
-  | "dependent" => pure .dependent
-  | _ => throw s!"unknown keys class {s}"
+def keysFactsOf (env : Environment) : Array KeysFact :=
+  keysFacts env (keysRecords env (current := false))
 
 /-- **One load, in its own process** (`--load M...`): prints a JSON record `["module", M]` for each
 module of the environment loaded from `M...`; `["exp", K, M, N]` for each pair of audit kind `K` and
@@ -198,21 +188,12 @@ def dumpLoad (mods : List Name) : IO Unit := do
       out.putStrLn (Json.compress (.arr #[.str "prof", .str k.name, nameToJson m, nameToJson n, .str pr]))
   -- Step P17.3: each module's recorded facts of programs without keys, classified locally, and
   -- the form of each generated key proof (step P17.1).
-  let facts ← keysFactsOf env
-  for f in facts do
+  -- Step P18: the reasons and records travel typed (`ToJson`), never as message text.
+  for f in keysFactsOf env do
     out.putStrLn (Json.compress (.arr #[.str "keysfact", nameToJson f.module, nameToJson f.name,
-      .str f.gap.label, .str f.cause, match f.callee with | some c => nameToJson c | none => .null,
-      .arr (f.evidence.map .bool)]))
-  for h : i in [:env.header.moduleNames.size] do
-    for (n, r) in Cleap.Meta.keysFormExt.getModuleEntries env i do
-      out.putStrLn (Json.compress (.arr #[.str "keysform", nameToJson env.header.moduleNames[i],
-        nameToJson n, .str r.form.label, .bool r.extended]))
-      -- A fault met by an earlier attempt that a later one recovered from (Codex on PR 252): kept
-      -- in the record, audited in step 8 so a successful fallback cannot hide a generator bug.
-      for w in r.earlier do
-        if isGeneratorFault w then
-          out.putStrLn (Json.compress (.arr #[.str "keysearlier", nameToJson env.header.moduleNames[i],
-            nameToJson n, .str w]))
+      toJson f.reason, .arr (f.evidence.map .bool)]))
+  for (m, n, r) in keysRecordEntries env (current := false) do
+    out.putStrLn (Json.compress (.arr #[.str "keysform", nameToJson m, nameToJson n, toJson r]))
   for f in ← ownerScanOf env do
     out.putStrLn (Json.compress (ownerRecord f))
   for b in ← bypassesOf env do
@@ -237,11 +218,8 @@ structure Loaded where
   profs : Array (AuditKind × Name × String × Name) := #[]
   /-- Local facts of programs without keys (step P17.3). -/
   keysFacts : Array KeysFact := #[]
-  /-- Forms of generated key proofs (step P17.1): module, lift, form, whether an extension was used. -/
-  keysForms : Array (Name × Name × String × Bool) := #[]
-  /-- Generator faults of earlier attempts that a later attempt recovered from: module, lift,
-  reason (Codex on PR 252). -/
-  keysEarlier : Array (Name × Name × String) := #[]
+  /-- The record of every lift's key proof (steps P17.1, P18.2): module, lift, record. -/
+  keysForms : Array (Name × Name × KeysRecord) := #[]
   /-- The declaring module of each recorded generated definition or proof (step E11). -/
   homes : Array (Name × Name) := #[]
 
@@ -265,20 +243,13 @@ def parseRecord (l : Loaded) (line : String) : Except String Loaded := do
     return { l with owners := l.owners.push (← nameOfJson i, ← nameOfJson m, sc, fl) }
   | .ok (.arr #[.str "prof", .str k, m, n, .str pr]) =>
     return { l with profs := l.profs.push (← kindOf k, ← nameOfJson n, pr, ← nameOfJson m) }
-  | .ok (.arr #[.str "keysfact", m, n, .str g, .str c, callee, .arr ev]) =>
-    let callee ← match callee with
-      | .null => pure none
-      | j => some <$> nameOfJson j
+  | .ok (.arr #[.str "keysfact", m, n, r, .arr ev]) =>
     let ev ← ev.mapM fun | .bool b => pure b | _ => throw "malformed evidence in a keys fact"
-    let name ← nameOfJson n
-    let module ← nameOfJson m
-    let gap ← gapOf g
-    let f : KeysFact := { name, module, gap, cause := c, callee := callee, evidence := ev }
+    let f : KeysFact := { name := ← nameOfJson n, module := ← nameOfJson m,
+                          reason := ← fromJson? r, evidence := ev }
     return { l with keysFacts := l.keysFacts.push f }
-  | .ok (.arr #[.str "keysform", m, n, .str f, .bool x]) =>
-    return { l with keysForms := l.keysForms.push (← nameOfJson m, ← nameOfJson n, f, x) }
-  | .ok (.arr #[.str "keysearlier", m, n, .str w]) =>
-    return { l with keysEarlier := l.keysEarlier.push (← nameOfJson m, ← nameOfJson n, w) }
+  | .ok (.arr #[.str "keysform", m, n, r]) =>
+    return { l with keysForms := l.keysForms.push (← nameOfJson m, ← nameOfJson n, ← fromJson? r) }
   | .ok (.arr #[.str "home", n, m]) =>
     return { l with homes := l.homes.push (← nameOfJson n, ← nameOfJson m) }
   | .ok (.arr #[.str "bypass", n, m]) =>
@@ -309,15 +280,18 @@ def countsLine (expected : Array (AuditKind × Name × Name)) (checked : Array (
   "decl 1 expected / 1 examined / 1 met, proof 0 expected / 0 examined / 0 met, \
    gate 1 expected / 1 examined / 1 met (by the job's pinned output), type 0 expected / 0 examined / 0 met"
 
-/-- The key proofs per form (step P17.1), with how many used a frame extension: printed, never
-pinned. -/
-def keysFormLine (forms : Array (Name × Name × String × Bool)) : String :=
-  let labels := (forms.map (·.2.2.1)).toList.eraseDups
+/-- The key proofs per form that succeeded (steps P17.1, P18.3), with how many used a frame
+extension: printed, never pinned. -/
+def keysFormLine (forms : Array (Name × Name × KeysRecord)) : String :=
+  let ok := forms.filterMap fun (_, _, r) => r.succeeded.map (·, r)
+  let labels := (ok.map (·.1)).toList.eraseDups
   ", ".intercalate <| labels.map fun f =>
-    let of := forms.filter (·.2.2.1 == f)
-    s!"{f} {of.size} ({(of.filter (·.2.2.2)).size} using a frame extension)"
+    let of := ok.filter (·.1 == f)
+    let ext := (of.filter (·.2.extended)).size
+    s!"{f.label} {of.size} ({ext} using a frame extension)"
 
-#guard keysFormLine #[(`M, `a, "fixed frame", false), (`M, `b, "future frames", true)] =
+#guard keysFormLine #[(`M, `a, { attempts := #[{ form := .fixed }] }),
+    (`M, `b, { attempts := #[{ form := .future }], extended := true, futureHyps := 1 })] =
   "fixed frame 1 (0 using a frame extension), future frames 1 (1 using a frame extension)"
 
 /-! ## Per-module pins (integration step I2, doc/CHECKS.md "Integration rules")
@@ -548,18 +522,24 @@ def main (args : List String) : IO UInt32 := do
     -- recomputed, checked, and printed with the totals, never pinned.
     let es := keysClassify l.keysFacts
     for g in keysChainGaps es do errs := errs.push s!"P17: {g}"
-    for e in es do
-      if e.gap == .missing && e.cause == "a generator fault" && e.root == e.name then
-        errs := errs.push s!"P17: `{e.name}` has no keys because of a generator fault (S2): a bug, not a fact to pin"
+    for f in l.keysFacts do
+      if f.reason.isFault then
+        errs := errs.push s!"P17: `{f.name}` has no keys because of a generator fault (S2): a bug, not a fact to pin"
     -- A fault an earlier attempt met is a bug too, recovered from or not (Codex on PR 252),
-    -- unless a test injected it: the injection option is set only in the files test-checks §10
-    -- lists, and its message is the injector's own.
-    let (injected, other) := l.keysEarlier.partition fun (_, _, w) =>
-      (w.drop faultPrefix.length).startsWith "cleap.test: injected"
+    -- unless a test injected it (step P18: the typed kind `injected`, set only when the
+    -- injection option names the attempt's label, which test-checks §10 confines to fixtures).
+    -- An earlier attempt's resource limit is printed, not failed.
+    let earlier := l.keysForms.flatMap fun (m, n, r) => r.earlier.map (m, n, ·)
+    let faults := earlier.filter (·.2.2.isFault)
+    let (injected, other) := faults.partition fun (_, _, w) => w matches .fault .injected _
+    let limits := earlier.filter fun (_, _, w) => w matches .limit ..
     for (m, n, w) in other do
-      errs := errs.push s!"P17: `{n}` ({m}) has keys from a later attempt, but an earlier one met a generator fault (S2): {w}"
-    IO.println s!"coverage: earlier attempts' generator faults: {injected.size} injected by tests, {other.size} other"
-    IO.println (keysInventoryTable "this build" es)
+      errs := errs.push s!"P17: `{n}` ({m}) has keys from a later attempt, but an earlier one met a generator fault (S2): {w.message}"
+    IO.println s!"coverage: earlier attempts' generator faults: {injected.size} injected by tests, {other.size} other; resource limits: {limits.size}"
+    -- Step P18 (Fable's ruling D4.4): the display text is there exactly for the failed lifts.
+    -- (Checked in the environment by `Cleap.Bridge.P18Tests`; here the records are typed.)
+    let fixture (m : Name) : Bool := stepTestModules.contains m
+    IO.println (keysInventoryTable "this build" es (fixture := fixture))
     IO.println s!"coverage: key proofs by form: {keysFormLine l.keysForms}"
     let (want, pinErrs) := pinTable expected l.homes profiles
     errs := errs ++ pinErrs.toArray

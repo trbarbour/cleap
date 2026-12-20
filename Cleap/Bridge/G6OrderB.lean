@@ -71,7 +71,7 @@ added: [Cleap.Bridge.G6OrderB.qn.cmpAt,
 
 /--
 info: Cleap.Bridge.G6OrderB.qp.sourceA: one application of `Cleap.Bridge.PairEnvJoint.SourceLevelA.env_rule2` (joint); key: Cleap.Bridge.G6OrderB.qp.guard_shape; realisation: binding 1: free, the pair hole on [0]
-guard: an atom on field 0 of the pair on [0] (GSA, GCA; keeps the realisation)
+guard: an atom on field 0 of the pair on [0] (GSAm, GCAm; keeps the realisation)
 result: keeps the realisation
 registered as `source`
 -/
@@ -136,6 +136,7 @@ registered as `source`
 info: #logic_graph Cleap.Bridge.G6OrderB.qm: 2 public binder(s), in source order (step G7; the joint route): p (leading unknown 0, the pair hole on [0], read by `pairAt`), x (leading unknown 1, the number hole on [1], read by `numAt`)
 private binder: none
 readers: the joint readers of `#logic_pair_source`, keyed by `Cleap.Bridge.G6OrderB.qm.guard_shape`; the environment reads only the public roots (`Cleap.Bridge.G6OrderB.qm.envReads`)
+qm.graph_iff: at the input p₁, p₂, x, the result v is in the graph exactly when x ≤ p₁ ∧ v = Source.Val.pair (Source.Val.ofNat p₁) (Source.Val.ofNat p₂)
 added: [Cleap.Bridge.G6OrderB.qm.sel,
  Cleap.Bridge.G6OrderB.qm.body,
  Cleap.Bridge.G6OrderB.qm.opened,
@@ -143,23 +144,30 @@ added: [Cleap.Bridge.G6OrderB.qm.sel,
  Cleap.Bridge.G6OrderB.qm.env,
  Cleap.Bridge.G6OrderB.qm.envReads,
  Cleap.Bridge.G6OrderB.qm.graph,
- Cleap.Bridge.G6OrderB.qm.pubTyped]
+ Cleap.Bridge.G6OrderB.qm.pubTyped,
+ Cleap.Bridge.G6OrderB.qm.graph_iff]
 -/
 #guard_msgs in
 #logic_graph qm public p x
 /--
 info: #logic_graph_sound Cleap.Bridge.G6OrderB.qm: the joint route, 2 public binder(s); one application of `Cleap.Bridge.Graph.graphSound_of_readers` to the joint readers; the user's statement by D2 (`soundAt_binders`)
+  qm.soundAtRead: the same, read through qm.graph_iff
   qm.soundOfGraph: the closed soundness, by hiding the input
-added: [Cleap.Bridge.G6OrderB.qm.graphSound, Cleap.Bridge.G6OrderB.qm.soundAt, Cleap.Bridge.G6OrderB.qm.soundOfGraph]
+added: [Cleap.Bridge.G6OrderB.qm.graphSound,
+ Cleap.Bridge.G6OrderB.qm.soundAt,
+ Cleap.Bridge.G6OrderB.qm.soundOfGraph,
+ Cleap.Bridge.G6OrderB.qm.soundAtRead]
 -/
 #guard_msgs in
 #logic_graph_sound qm
 /--
 info: #logic_graph_covers Cleap.Bridge.G6OrderB.qm at Cleap.Bridge.defaultSchedule: the joint route, 2 public binder(s); one application of `Cleap.Bridge.Graph.graphCovers_of_readers` to the joint readers, which keep the valuation (`Keeps`), from the schedule facts `Cleap.Bridge.defaultSchedule_resource` and `Cleap.Bridge.defaultSchedule_leaf`; the user's statement by D2 (`coversAt_binders_dec`)
+  qm.coversAtRead: the same, read through qm.graph_iff
   qm.coveredOfGraph: the closed coverage, by hiding the input
 added: [Cleap.Bridge.G6OrderB.qm.graphCovers,
  Cleap.Bridge.G6OrderB.qm.coversAt,
- Cleap.Bridge.G6OrderB.qm.coveredOfGraph]
+ Cleap.Bridge.G6OrderB.qm.coveredOfGraph,
+ Cleap.Bridge.G6OrderB.qm.coversAtRead]
 -/
 #guard_msgs in
 #logic_graph_covers qm

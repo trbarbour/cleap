@@ -106,7 +106,7 @@ migrated=(
   # Step G3 (doc/TASK-G3.md): the selection as data, several named inputs.
   'Cleap/Bridge/G3Query.lean'
   # Step G4 (doc/TASK-G4.md): a public pair, the mutant, the negative side, the tutorial.
-  'Cleap/Bridge/GraphPair.lean' 'Cleap/Bridge/GraphGenPair.lean' 'Cleap/Bridge/NegReply.lean' 'Cleap/Bridge/G4Query.lean'
+  'Cleap/Bridge/GraphPair.lean' 'Cleap/Bridge/GraphPrivs.lean' 'Cleap/Bridge/GraphGenPair.lean' 'Cleap/Bridge/NegReply.lean' 'Cleap/Bridge/G4Query.lean'
   'Cleap/Bridge/G4Tutorial.lean'
   # Step G5 (doc/TASK-G5.md): a private witness beside a public input.
   'Cleap/Bridge/PairEnvAtomMixed.lean' 'Cleap/Bridge/G5Query.lean' 'Cleap/Bridge/G5Pair.lean'
@@ -115,6 +115,11 @@ migrated=(
   'Cleap/Bridge/G6OrderA.lean' 'Cleap/Bridge/G6OrderB.lean' 'Cleap/Bridge/G6Mixed.lean' 'Cleap/Bridge/G6T2.lean'
   # Step G7 (doc/TASK-G7.md): mixed readers and graphs generated against hand targets.
   'Cleap/Bridge/TargetCompare.lean' 'Cleap/Bridge/G7Client.lean' 'Cleap/Bridge/G7Tests.lean' 'Cleap/Bridge/G7Regressions.lean'
+  # Step G8 (doc/TASK-G8.md): a projection in a result; two private binders.
+  'Cleap/Bridge/G8Client.lean' 'Cleap/Bridge/G8Privs.lean' 'Cleap/Bridge/G8Tests.lean'
+  # Step G9 (doc/TASK-G9.md): dependent bindings; a readable theorem for two witnesses.
+  'Cleap/Bridge/G9Read.lean' 'Cleap/Bridge/G9Observe.lean' 'Cleap/Bridge/G9Dep.lean' 'Cleap/Bridge/G9Client.lean'
+  'Cleap/Bridge/DetBind.lean' 'Cleap/Bridge/DetTrack.lean' 'Cleap/Bridge/GraphTele.lean' 'Cleap/Bridge/ChoiceBind.lean'
   # Step NEG3 (doc/TASK-NEG3.md): what a complement is.
   'KicsLean/Complement.lean' 'Cleap/Meta/NegClaim.lean' 'Cleap/Bridge/NEG3Complement.lean'
   # Step NEG4 (doc/TASK-NEG4.md): certified negative answers, absence, the runtime atom.
@@ -131,12 +136,18 @@ migrated=(
   'Cleap/Bridge/AbsSearch.lean' 'Cleap/Bridge/LinBounds.lean' 'Cleap/Bridge/R2Tests.lean'
   # Step M1 (doc/TASK-M1.md): one bounded private query through the public commands.
   'Cleap/Bridge/M1Client.lean' 'Cleap/Bridge/M1Tests.lean'
+  # Step E11 (doc/TASK-E11.md): the number owner's bridge part, a client of the moved constants.
+  'Cleap/Bridge/PeanoBridge.lean' 'Cleap/Bridge/PairEnvAtomField.lean' 'Cleap/Bridge/E11Client.lean'
   # Step A3 (doc/TASK-A3.md): one certificate language, the linear checker's limits.
   'Cleap/Bridge/AbsLibTests.lean'
+  # Step A4 (doc/TASK-A4.md): the search directed by the roots, support two.
+  'Cleap/Bridge/A4Tests.lean'
   # Step R3 (doc/TASK-R3.md): a request says which question it asks.
   'Cleap/Bridge/R3Tests.lean' 'Cleap/Bridge/ValRule.lean'
   # Step M2 (doc/TASK-M2.md): two public endpoints and a private witness.
   'Cleap/Bridge/M2Client.lean' 'Cleap/Bridge/M2Tests.lean'
+  # Step R4 (doc/TASK-R4.md): every selection, computed result, generated witness.
+  'Cleap/Bridge/R4Tests.lean' 'Cleap/Bridge/WitnessLaw.lean'
 )
 
 pattern='(\bopen\s+Classical\b|(^|[^.[:alnum:]_])classical\b|\bClassical\.(byCases|em|choice)\b)'

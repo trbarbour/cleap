@@ -41,12 +41,10 @@ open Cleap.Std (N)
 /-- The record of a lift's key proof. -/
 def formOf (env : Environment) (n : Name) : Option KeysRecord := (keysFormExt.getState env).find? n
 
-/-- The class and cause of a program without keys. -/
-def gapOf (n : Name) : CommandElabM (KeysGap × String) := do
-  let env ← getEnv
-  let some why := (noKeysExt.getState env).find? n | throwError "{n} has keys"
-  let (g, c, _) ← liftTermElabM <| keysGapLocal env n why
-  return (g, c)
+/-- The class and typed reason of a program without keys (step P18.1). -/
+def gapOf (n : Name) : CommandElabM (KeysGap × KeysReason) := do
+  let some why := keysReasonOf (← getEnv) n | throwError "{n} has keys"
+  return (why.gap, why)
 
 /-! ## P17.1: the form, and whether an extension was used -/
 
@@ -54,13 +52,13 @@ run_cmd do
   let env ← getEnv
   -- Positive control: the recursive call shared last, under a frame extended twice.
   let some r := formOf env ``Cleap.Bridge.P16Tests.rec1Last.L | throwError "P17.1: no record"
-  unless r.form == .future && r.extended do throwError "P17.1: rec1Last {repr r}"
+  unless r.succeeded == some .future && r.extended do throwError "P17.1: rec1Last {repr r}"
   -- Negative control: a group whose quantifier is used only at `FrameExt.refl`.
   let some r := formOf env ``Cleap.Bridge.P16Tests.e5aGen.L | throwError "P17.1: no record"
-  unless r.form == .future && !r.extended do throwError "P17.1: e5aGen {repr r}"
+  unless r.succeeded == some .future && !r.extended do throwError "P17.1: e5aGen {repr r}"
   -- The injected group of P16: the fallback, the future form's reason kept.
   let some r := formOf env ``Cleap.Bridge.P16Tests.e5aInj.L | throwError "P17.1: no record"
-  unless r.form == .fallback && r.earlier.size == 1 && isGeneratorFault r.earlier[0]! do
+  unless r.succeeded == some .fallback && r.earlier.size == 1 && r.earlier[0]!.isFault do
     throwError "P17.1: e5aInj {repr r}"
 
 /-- **Vacuous at an occupied region** (S1): a frame that claims a key of `under [5]` makes the
@@ -77,7 +75,7 @@ run_cmd do
   let some r := formOf env (u ++ `L) | throwError "T1: no record"
   -- The older proof succeeds; the future form failed at the knot (the continuation captured at a
   -- fixed frame), and the captured form was not tried (no promotion).
-  unless r.form == .fallback && r.earlier.size == 1 do throwError "T1: m6.M1 {repr r}"
+  unless r.succeeded == some .fallback && r.earlier.size == 1 do throwError "T1: m6.M1 {repr r}"
   unless !Cleap.Bridge.P16Tests.usesFrameExt env (u ++ `G ++ `keys) do
     throwError "T1: m6.M1.G.keys is stated over future frames"
   if env.contains (u ++ `keysCaptured) then throwError "T1: unexpected"
@@ -124,17 +122,16 @@ example : ∀ (n : Nat) (s : Supply) (f : Supply → Cleap.Std.N.L → Cleap.Std
 run_cmd do
   let env ← getEnv
   let some r := formOf env ``rf.L | throwError "G1: no record"
-  unless r.form == .captured && r.extended && r.earlier.size == 2 &&
-      r.earlier.all isFixedFrameLimit do
+  unless r.succeeded == some .captured && r.extended && r.earlier.size == 2 &&
+      r.earlier.all (· matches .fixedFrame ..) do
     throwError "G1: rf {repr r}"
   -- A plain function (P17.1): the fixed frame.
   let some r := formOf env ``useRf.L | throwError "P17.1: no record for useRf"
-  unless r.form == .fixed do throwError "P17.1: useRf {repr r}"
-  let (g, c) ← gapOf ``wrap.L
-  unless g == .missing && c == "a continuation hypothesis at a fixed frame" do
-    throwError "S3: wrap {c}"
-  let some why := (noKeysExt.getState env).find? ``wrap.L | throwError "S3"
-  unless why.startsWith s!"{fixedFrameMsg}: a caller of `{``rf.L}`" do throwError "S3: {why}"
+  unless r.succeeded == some .fixed do throwError "P17.1: useRf {repr r}"
+  let (g, why) ← gapOf ``wrap.L
+  unless g == .missing do throwError "S3: wrap {repr why}"
+  let .callerOfCaptured c _ _ := why | throwError "S3: wrap {repr why}"
+  unless c == ``rf.L do throwError "S3: wrap names {c}"
 
 /-! ## T2: both orders, a second extension, a free region (S5) -/
 
@@ -153,7 +150,7 @@ run_cmd do
   let env ← getEnv
   for n in [``rfr.L, ``rfrLast.L] do
     let some r := formOf env n | throwError "T2: {n} has no keys"
-    unless r.form == .captured && r.extended do throwError "T2: {n} {repr r}"
+    unless r.succeeded == some .captured && r.extended do throwError "T2: {n} {repr r}"
 
 /-- **A really free region** (S5): at the extension of the empty frame by `gA`, a key outside the
 region `under [5]`, the region is still free, and there the obligation is substantive: `kQ` fails
@@ -173,11 +170,8 @@ set_option cleap.test.keysMaxHeartbeats 1 in
 @[logic] def lim (x : N) : N := add x (add x x)
 
 run_cmd do
-  let (g, c) ← gapOf ``lim.L
-  unless g == .missing && c == "a resource limit" do throwError "T3: lim {c}"
-  let wl := ((noKeysExt.getState (← getEnv)).find? ``lim.L).getD ""
-  unless isResourceLimit wl && !isGeneratorFault wl && !isFixedFrameLimit wl do
-    throwError "T3: lim's message {wl}"
+  let (g, why) ← gapOf ``lim.L
+  unless g == .missing && why matches .limit .heartbeats _ do throwError "T3: lim {repr why}"
 
 /-- A caller of the captured-form `rf` that also calls `lim`, which has no keys: it stays dependent
 on `lim` (the caller check renames only a walk failure; Codex on PR 252). -/
@@ -191,19 +185,19 @@ run_cmd do
 
 /-- The callee `c` (module `A`) has no keys; `f` (module `B`) calls it. -/
 def factsBefore : Array KeysFact := #[
-  { name := `c.L, module := `A, gap := .missing, cause := "the walk fails" },
-  { name := `f.L, module := `B, gap := .dependent, cause := "", callee := some `c.L },
-  { name := `h.L, module := `B, gap := .missing, cause := "no key lemmas: type `List.L`" }]
+  { name := `c.L, module := `A, reason := .walk (.localApp `f) "" },
+  { name := `f.L, module := `B, reason := .callee `c.L },
+  { name := `h.L, module := `B, reason := .noKeyLemmas (.head `List.L) "" }]
 
 /-- After `c` gains keys (and so does `f`, which failed only because of it): `B` is unedited. -/
 def factsAfter : Array KeysFact := #[
-  { name := `h.L, module := `B, gap := .missing, cause := "no key lemmas: type `List.L`" }]
+  { name := `h.L, module := `B, reason := .noKeyLemmas (.head `List.L) "" }]
 
 /-- After `c`'s cause changes, `f` still depending on it. -/
 def factsOther : Array KeysFact := #[
-  { name := `c.L, module := `A, gap := .missing, cause := "a resource limit" },
-  { name := `f.L, module := `B, gap := .dependent, cause := "", callee := some `c.L },
-  { name := `h.L, module := `B, gap := .missing, cause := "no key lemmas: type `List.L`" }]
+  { name := `c.L, module := `A, reason := .limit .heartbeats "" },
+  { name := `f.L, module := `B, reason := .callee `c.L },
+  { name := `h.L, module := `B, reason := .noKeyLemmas (.head `List.L) "" }]
 
 /-- The pin of module `B`. -/
 def pinB (fs : Array KeysFact) : Option String := (keysPinTable fs).lookup "keys/B.pin"
@@ -211,16 +205,16 @@ def pinB (fs : Array KeysFact) : Option String := (keysPinTable fs).lookup "keys
 -- The caller's class is recomputed from the callee's fact: dependent with the callee's cause,
 -- then gone (it has keys), then dependent with the new cause.
 #guard (keysClassify factsBefore).any fun e => e.name == `f.L && e.gap == .dependent &&
-  e.cause == "the walk fails" && e.root == `c.L && e.rootModule == `A
+  e.cause == "the walk fails at an application of a local" && e.root == `c.L && e.rootModule == `A
 #guard !(keysClassify factsAfter).any (·.name == `f.L)
-#guard (keysClassify factsOther).any fun e => e.name == `f.L && e.cause == "a resource limit"
+#guard (keysClassify factsOther).any fun e => e.name == `f.L && e.cause == "a resource limit (heartbeats)"
 -- … with the caller module's pin the same text each time: dependents are never pinned.
 #guard pinB factsBefore == pinB factsAfter && pinB factsBefore == pinB factsOther
 #guard pinB factsBefore == some "h.L: missing proof: no key lemmas: type `List.L`\n"
 -- A module with only dependents has no pin file; a chain ending at no fact is a violation.
 /-- A dependent whose callee has no fact. -/
 def factsOrphan : Array KeysFact :=
-  #[{ name := `f.L, module := `B, gap := .dependent, cause := "", callee := some `c.L }]
+  #[{ name := `f.L, module := `B, reason := .callee `c.L }]
 #guard (keysPinTable factsOrphan).isEmpty
 #guard (keysChainGaps (keysClassify factsOrphan)).size == 1
 #guard (keysChainGaps (keysClassify factsBefore)).isEmpty

@@ -138,30 +138,48 @@ constants whose walk is in progress. -/
 structure AxiomMemo where
   done : Std.HashMap Name (Array Name) := {}
   active : NameSet := {}
+  deriving Inhabited
 
 /-- WellTypedValuation union without duplicates. -/
 def unionNames (a b : Array Name) : Array Name :=
   (b.foldl (fun acc n => if acc.contains n then acc else acc.push n) a).qsort Name.lt
 
-/-- The walk of `axiomsOf`: the axioms found, and the constants still in progress that the walk
-read (so the axioms may be fewer than a fresh walk's; the result is cached only when none). -/
-partial def axiomsWalk (env : Environment) (n : Name) :
-    StateM AxiomMemo (Array Name × NameSet) := do
+/-- **The marked-constants walk**, shared by checks 1, 2 and 3: from `n`, the constants reached
+through `step` that `step` marks, sorted by name, and the constants still in progress that the walk
+read (the result is cached only when there are none, rule R8). `step c` gives the constants the walk
+follows from `c` and whether `c` is marked, or `none` for a name that is not declared. Check 3 and
+check 2 mark the axioms and follow every used constant (`axiomsWalkBy`); check 1 marks a direct use
+of well-founded recursion and follows only constants in its scope (`structuralViolationsM`). Each
+caller keeps its own `AxiomMemo`, whose `active` set is empty between roots. The result is a fact
+about `n` and `step` alone, which is why one memo serves every root of a run. -/
+partial def marksWalk {m : Type → Type} [Monad m] (step : Name → m (Option (Array Name × Bool)))
+    (n : Name) : StateT AxiomMemo m (Array Name × NameSet) := do
   if let some axs := (← get).done[n]? then return (axs, {})
   -- Met again during its own walk: nothing here, and the caller's result is not final.
   if (← get).active.contains n then return (#[], NameSet.empty.insert n)
-  let some ci := env.find? n | return (#[], {})
-  modify fun m => { m with active := m.active.insert n }
-  let mut axs : Array Name := if ci matches .axiomInfo _ then #[n] else #[]
+  let some (cs, marked) ← (step n : m _) | return (#[], {})
+  modify fun s => { s with active := s.active.insert n }
+  let mut axs : Array Name := if marked then #[n] else #[]
   let mut opens : NameSet := {}
-  for c in ci.getUsedConstantsAsSet.toList do
-    let (a, o) ← axiomsWalk env c
+  for c in cs do
+    let (a, o) ← marksWalk step c
     axs := unionNames axs a
     opens := o.foldl (·.insert ·) opens
   opens := opens.erase n
-  modify fun m => { m with active := m.active.erase n }
-  if opens.isEmpty then modify fun m => { m with done := m.done.insert n axs }
+  modify fun s => { s with active := s.active.erase n }
+  if opens.isEmpty then modify fun s => { s with done := s.done.insert n axs }
   return (axs, opens)
+
+/-- The walk of `axiomsOf`: the axioms found, and the constants still in progress that the walk
+read (so the axioms may be fewer than a fresh walk's; the result is cached only when none). -/
+def axiomsWalkBy (env : Environment) (used : ConstantInfo → NameSet) (n : Name) :
+    StateM AxiomMemo (Array Name × NameSet) :=
+  marksWalk (m := Id) (fun c => (env.find? c).map fun ci =>
+    ((used ci).toList.toArray, ci matches .axiomInfo _)) n
+
+/-- The walk of `axiomsOf`, through every constant a constant uses. -/
+def axiomsWalk (env : Environment) (n : Name) : StateM AxiomMemo (Array Name × NameSet) :=
+  axiomsWalkBy env (·.getUsedConstantsAsSet) n
 
 /-- The axioms `n` depends on transitively, through every constant (check 3). Called with no
 walk in progress, the result is final and equals a fresh walk's (Q1 of doc/TASK-B1.md). -/
@@ -339,6 +357,8 @@ abbrev StructMemo := Std.HashMap Name (Option (Array Name × Bool))
 /-- The state shared by the audit of many declarations. -/
 structure AuditState where
   axioms : AxiomMemo := {}
+  /-- Check 2's memo (`check2Set`): the same walk as check 3's, through `check2Used`. -/
+  check2 : AxiomMemo := {}
   comp : CompMemo := {}
   /-- Check 1's memo: per constant, the constants it uses and whether one of them is in
   `nonStructural`. Both are facts about the constant alone, not about the scope, so one memo
@@ -418,6 +438,15 @@ def check2Axioms (env : Environment) (n : Name) : Array (Name × List Name) := I
     return p
   return (found.qsort Name.lt).map fun a => (a, path a)
 
+/-- Check 2's axioms of `n`, sorted by name: those of `check2Axioms`, without paths, through a
+memo shared by every declaration audited, by the cycle rule of check 3's walk (R8):
+`check2Used` reads only the constant, never the root, so a constant's set is a fact about the
+constant alone. Before 20 December `check2Axioms` walked each definition's whole closure afresh,
+about a third of `Cleap.Bridge.AuditAll`'s budget; the paths are now computed only for a message
+(`#audit_check2_equal` compares the two). -/
+def check2Set (env : Environment) (n : Name) : StateM AxiomMemo (Array Name) :=
+  return (← axiomsWalkBy env (check2Used env) n).1
+
 /-- Whether check 1 follows `c`: generated code and the library, never user code. That is a
 declaration a generator recorded (or one being audited), one of Lean's auxiliaries of such a
 declaration (named below it: `f.L.match_1`, `f.L._sunfold`, `T.L.brecOn`), or a declaration of a
@@ -495,6 +524,10 @@ structure ScopeMemo where
   key : UInt64 := 0
   /-- Constant ↦ whether it is in that scope. -/
   results : Std.HashMap Name Bool := {}
+  /-- Check 1's walk memo (`structuralViolationsM`): constant ↦ the violations reachable from it
+  through constants in that scope. Its own memo, never check 2's or check 3's: it follows other
+  constants and marks other ones. -/
+  violations : AxiomMemo := {}
   deriving Inhabited
 
 /-- The memo for the scope `key`: the same memo when its key is `key`, otherwise an empty one. -/
@@ -524,25 +557,23 @@ scope test computed once per constant for the run's fixed scope, not once per ro
 it. The walk and its result are those of `structuralViolations` (the reference, kept for
 `#audit_struct_equal`). Without these memos check 1 took about 97% of `Cleap.Bridge.AuditAll`'s
 time (989 s in CI): every generated proof walks into library lemmas, and each visit re-read a
-large proof term and tested the scope of every constant it uses. `key` must be
+large proof term and tested the scope of every constant it uses. Until 20 December each root still
+walked its whole closure in scope afresh, 83% of the audit's heartbeats (879,384k of about
+1,061,000k); now the violations reachable from each constant are memoised too, through the walk of
+check 3 (`marksWalk`, rule R8), for the run's one scope (`ScopeMemo.violations`). `key` must be
 `scopeKey generated lib`, and the caller's scope memo must be fresh for this scope (M7 of
 doc/TASK-E7.md); the memo is also reset when its key differs (Q4). -/
 def structuralViolationsM (env : Environment) (generated : NameSet) (n : Name)
     (lib : NameSet := Cleap.Meta.Inventory.librarySet) (key : UInt64 := scopeKey generated lib) :
     StateM (StructMemo × ScopeMemo) (Array Name) := do
   modify fun (sm, sc) => (sm, sc.forScope key)
-  let mut seen : NameSet := {}
-  let mut todo := [n]
-  let mut bad : Array Name := #[]
-  while !todo.isEmpty do
-    let m := todo.head!
-    todo := todo.tail!
-    if seen.contains m then continue
-    seen := seen.insert m
+  -- The walk follows `m`'s used constants in its scope and marks `m` if it uses well-founded
+  -- recursion directly; the root itself is walked whatever its scope, as in the reference.
+  let step (m : Name) : StateM (StructMemo × ScopeMemo) (Option (Array Name × Bool)) := do
     let (sm, sc) ← get
-    let (some (cs, direct), sm) := (structUsed env m).run sm | set (sm, sc); continue
+    let (some (cs, direct), sm) := (structUsed env m).run sm | set (sm, sc); return none
     set (sm, sc)
-    if direct && !bad.contains m then bad := bad.push m
+    let mut follow : Array Name := #[]
     for c in cs do
       let inScope ← match (← get).2.find? key c with
         | some b => pure b
@@ -550,8 +581,13 @@ def structuralViolationsM (env : Environment) (generated : NameSet) (n : Name)
           let b := inGeneratedScope env generated c lib
           modify fun (sm, sc) => (sm, sc.insert key c b)
           pure b
-      if inScope && !seen.contains c then todo := c :: todo
-  return bad.qsort Name.lt
+      if inScope then follow := follow.push c
+    return some (follow, direct)
+  let ((bad, _), memo) ← (marksWalk step n).run (← get).2.violations
+  -- R8 leaves nothing in progress once the root's walk returns (Fable, 20 December).
+  assert! memo.active.isEmpty
+  modify fun (sm, sc) => (sm, { sc with violations := memo })
+  return bad
 
 /-- The violations of one recorded declaration, and its profile. `proof` selects the rules of
 `generatedProofExt` (a theorem is allowed, and profile `classical` at most). -/
@@ -587,15 +623,21 @@ def auditDecl (n : Name) (proof : Bool := false) (generated : NameSet := {})
   -- A bundle (a definition in `generatedProofExt`) packs theorems, so only the executable
   -- requirement applies to it; its logical axioms are judged by check 3.
   if ci matches .defnInfo _ then
-    let found := check2Axioms env n
+    let st ← getThe AuditState
+    let (found, m) := (check2Set env n).run st.check2
+    modifyThe AuditState fun st => { st with check2 := m }
     unless found.isEmpty do
       let comp ← runComp n
-      for (ax, p) in found do
+      -- The paths of logical uses, from the reference walk, only when one is reported.
+      let logical := found.filter fun ax => !proof && !(comp.axioms.any (·.1 == ax))
+      let paths := if logical.isEmpty then #[] else check2Axioms env n
+      for ax in found do
         match comp.axioms.find? (·.1 == ax) with
         | some (_, cp) =>
           out := out.push s!"computation {n}: uses {ax} computationally (not executable): {renderPath cp}"
         | none =>
           unless proof do
+            let p := ((paths.find? (·.1 == ax)).map (·.2)).getD [ax]
             out := out.push s!"computation {n}: uses {ax} in a proof or type (logical): {renderPath p}"
   -- Check 3.
   let rep ← runAxioms (axiomReport env n)
@@ -696,6 +738,27 @@ def structMismatches (env : Environment) (generated : NameSet) (names : Array Na
     if fwd[i]! != ref || bwd[i]! != ref then bad := bad.push names[i]!
   return bad
 
+/-- Every `k`-th name of `ns` sorted by name, from the first (`k` = 0 is read as 1). -/
+def everyKth (ns : Array Name) (k : Nat) : Array Name := Id.run do
+  let sorted := ns.qsort Name.lt
+  let k := max k 1
+  let mut out : Array Name := #[]
+  for h : i in [0:sorted.size] do
+    if i % k == 0 then out := out.push sorted[i]
+  return out
+
+#guard everyKth #[`d, `a, `c, `b, `e] 2 == #[`a, `c, `e]
+#guard everyKth #[`b, `a] 0 == #[`a, `b]
+
+/-- Check 1's equality on the roots `ns` (scope: the generated names plus `ns`), logged. -/
+def structEqual (env : Environment) (ns : Array Name) (which : String := "") : CommandElabM Unit := do
+  let generated : NameSet := (generatedExt.getState env ++ generatedProofExt.getState env ++ ns).foldl
+    (·.insert ·) {}
+  let bad := structMismatches env generated ns
+  let which := if which.isEmpty then s!"{ns.size} roots" else which
+  if bad.isEmpty then logInfo s!"audit check 1: the shared memo equals the reference on {which} in both orders"
+  else logError s!"audit check 1: the shared memo differs from the reference for {bad.toList}"
+
 /-- `#audit_struct_equal f g …`: check 1 through the shared memo equals the reference on the
 named roots, in both orders (the scope is the generated names plus the named roots, as in
 `#audit_decls`). With no names: on every recorded generated declaration and proof. -/
@@ -704,11 +767,53 @@ elab "#audit_struct_equal" ids:(ppSpace ident)* : command => do
   let mut ns : Array Name := #[]
   for id in ids do ns := ns.push (← liftTermElabM <| realizeGlobalConstNoOverloadWithInfo id)
   if ns.isEmpty then ns := generatedExt.getState env ++ generatedProofExt.getState env
-  let generated : NameSet := (generatedExt.getState env ++ generatedProofExt.getState env ++ ns).foldl
-    (·.insert ·) {}
-  let bad := structMismatches env generated ns
-  if bad.isEmpty then logInfo s!"audit check 1: the shared memo equals the reference on {ns.size} roots in both orders"
-  else logError s!"audit check 1: the shared memo differs from the reference for {bad.toList}"
+  structEqual env ns
+
+/-- `#audit_struct_equal_every k`: as `#audit_struct_equal` with no names, on every `k`-th recorded
+generated declaration and proof, sorted by name, from the first. The message names no count, so a
+whole-tree job can pin it (integration rule I1). The reference walk over all roots
+is too slow for every PR's CI (31 minutes locally on 20 December), so CI runs this deterministic
+sample and the full run is recorded in the trace (Fable, 20 December, doc/trace/AUDIT3.md). -/
+elab "#audit_struct_equal_every " k:num : command => do
+  let env ← getEnv
+  structEqual env (everyKth (generatedExt.getState env ++ generatedProofExt.getState env) k.getNat)
+    s!"one recorded root in {k.getNat}"
+
+/-- The roots whose check 2 axioms through one shared memo (`check2Set`) differ from those of
+the reference walk `check2Axioms`, the roots walked in the given order and then reversed. -/
+def check2Mismatches (env : Environment) (names : Array Name) : Array Name := Id.run do
+  let shared (ns : Array Name) : Array (Array Name) :=
+    ((ns.mapM fun n => check2Set env n).run {}).1
+  let fwd := shared names
+  let bwd := (shared names.reverse).reverse
+  let mut bad : Array Name := #[]
+  for i in [0:names.size] do
+    let ref := (check2Axioms env names[i]!).map (·.1)
+    if fwd[i]! != ref || bwd[i]! != ref then bad := bad.push names[i]!
+  return bad
+
+/-- Check 2's equality on the roots `ns`, logged. -/
+def check2Equal (env : Environment) (ns : Array Name) (which : String := "") : CommandElabM Unit := do
+  let bad := check2Mismatches env ns
+  let which := if which.isEmpty then s!"{ns.size} roots" else which
+  if bad.isEmpty then logInfo s!"audit check 2: the shared memo equals the reference on {which} in both orders"
+  else logError s!"audit check 2: the shared memo differs from the reference for {bad.toList}"
+
+/-- `#audit_check2_equal f g …`: check 2's axioms through the shared memo equal the reference
+walk's on the named roots, in both orders. With no names: on every recorded generated
+declaration and proof. -/
+elab "#audit_check2_equal" ids:(ppSpace ident)* : command => do
+  let env ← getEnv
+  let mut ns : Array Name := #[]
+  for id in ids do ns := ns.push (← liftTermElabM <| realizeGlobalConstNoOverloadWithInfo id)
+  if ns.isEmpty then ns := generatedExt.getState env ++ generatedProofExt.getState env
+  check2Equal env ns
+
+/-- `#audit_check2_equal_every k`: the same sample for check 2. -/
+elab "#audit_check2_equal_every " k:num : command => do
+  let env ← getEnv
+  check2Equal env (everyKth (generatedExt.getState env ++ generatedProofExt.getState env) k.getNat)
+    s!"one recorded root in {k.getNat}"
 
 /-- Whether a module belongs to the verified runtime or the generator's output: `KicsLean`,
 `Cleap`, or the current module. -/

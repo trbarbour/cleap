@@ -244,6 +244,9 @@ structure Outcome where
   recordedElsewhere : Array Name := #[]
   /-- Types the types' clause admits that `generatedTypeExt` did not gain (step E6.2): a fault. -/
   typesUnrecorded : Array Name := #[]
+  /-- Declarations the invocation reused and found recorded already: its use records
+  (`generatedUseExt`, step E12.1 F1), sorted. Reported, not a fault. -/
+  reused : Array (Name × String) := #[]
   deriving Inhabited
 
 /-- What an invocation did, as captured. -/
@@ -259,6 +262,8 @@ structure Capture where
   logicDefs : Nat := 0
   /-- Types `generatedTypeExt` gained (step E6.2). -/
   typesRecorded : Array Name := #[]
+  /-- Use records `generatedUseExt` gained (step E12.1). -/
+  reused : Array (Cleap.Meta.RecordKind × Name) := #[]
 
 /-- **Sorts the added names** (J1, J2): recorded; types; source; auxiliaries, whose parent chain must
 end at one of those (computed to a fixed point); known gaps; remainder. -/
@@ -310,7 +315,9 @@ def classify (cap : Capture) (known : List Name) : CoreM Outcome := do
     known := rest.filter known.contains
     remainder := rest.filter (!known.contains ·)
     recordedElsewhere := sortN ((cap.recorded.filter (!addedSet.contains ·.1)).map (·.1))
-    typesUnrecorded := sortN (types.filter (!cap.typesRecorded.contains ·)) }
+    typesUnrecorded := sortN (types.filter (!cap.typesRecorded.contains ·))
+    reused := (cap.reused.map fun (k, n) => (n, k.name)).qsort fun a b =>
+      a.1.lt b.1 || (a.1 == b.1 && a.2 < b.2) }
 
 /-- A tactic lemma as reported: `_simp_<n>` (the module's counter elided). -/
 def tacticLemmaShape (c : Name) : String :=
@@ -332,6 +339,7 @@ def Outcome.report (o : Outcome) : MessageData := Id.run do
   for n in o.remainder do lines := lines.push m!"  REMAINDER {n}"
   for n in o.recordedElsewhere do lines := lines.push m!"  recorded, not added here: {n}"
   for n in o.typesUnrecorded do lines := lines.push m!"  TYPE NOT RECORDED {n} (generatedTypeExt)"
+  for (n, k) in o.reused do lines := lines.push m!"  reused, recorded at its home: {n} ({k})"
   return MessageData.joinSep lines.toList "\n"
 
 /-! ## Entry points (J3) -/
@@ -487,7 +495,10 @@ def runCaptured (cmd : Syntax) : CommandElabM Capture := do
     if liftedOld.contains k then acc else acc.push v.lifted
   return { added, recorded, lifted, skeletons := gainedValues Cleap.Meta.skeletonExt before after,
            logicDefs := countLogicAttrs cmd,
-           typesRecorded := gainedArray Cleap.Meta.generatedTypeExt before after }
+           typesRecorded := gainedArray Cleap.Meta.generatedTypeExt before after
+           reused := (Cleap.Meta.generatedUseExt.getState after).extract
+             (Cleap.Meta.generatedUseExt.getState before).size
+             (Cleap.Meta.generatedUseExt.getState after).size }
 
 /-- The first atom of a syntax tree. -/
 partial def firstAtom? (stx : Syntax) : Option String :=

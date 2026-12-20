@@ -35,7 +35,7 @@ open Cleap.Tests
 @[logic] def sumTwo : N :=
   let x : N := free
   let y : N := free
-  (Constraints.add x y =:= two) &> x
+  (Cleap.Std.add x y =:= two) &> x
 
 -- `toRef_hom`: `Cleap.Std.Peano` (step E3.1).
 
@@ -85,8 +85,8 @@ theorem eq_of_ground {t : N.L} {k : Nat} (h : toNat? t = some k) {σ : KicsLean.
 `idAt 1 root = .prog [1]`. Coherent by construction (`Valuation.ofRoots_coherent`). -/
 def σFor (v : Nat) : KicsLean.Valuation :=
   KicsLean.Valuation.ofRoots fun p =>
-    if p = [0] then KicsLean.Tests.Milestone.num v
-    else if p = [1] then KicsLean.Tests.Milestone.num (2 - v) else .app 0 []
+    if p = [0] then KicsLean.num v
+    else if p = [1] then KicsLean.num (2 - v) else .app 0 []
 
 /-- What the kernel checks about a search result: the value of each answer, and whether the
 witness valuation for that value satisfies the answer's decision map. -/
@@ -232,7 +232,7 @@ theorem two_not_covered2 :
 /-- The mutant `add x x =:= two`: `x` is shared by both operands. -/
 @[logic] def sumTwoM : N :=
   let x : N := free
-  (Constraints.add x x =:= two) &> x
+  (Cleap.Std.add x x =:= two) &> x
 
 theorem searchM_result :
     (sumTwoM.R.search 8).flags.exhaustive = true ∧
