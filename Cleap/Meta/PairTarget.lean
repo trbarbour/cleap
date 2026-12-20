@@ -694,6 +694,10 @@ structure ReadCtx where
   consumers : Array Name
   lhs : Array Expr
   base : FVarId
+  /-- The body of the equation's right side, the invocation's entry: only a match that is this
+  whole term may have administrative alternatives (a nested match on a declaration argument may
+  not, review of PR 254). -/
+  entry : Option Expr := none
 
 /-- A refusal of the reader: the body is outside what it reads. -/
 def refuseRead {α : Type} (msg : MessageData) : MetaM α :=
@@ -918,7 +922,7 @@ partial def readGo (cx : ReadCtx) (scopes : List ReadScope) (e : Expr) :
     -- a match on the scrutinee: its administrative alternatives are checked whole and skipped
     let skip ← match head with
       | .const n _ => do
-        if ← isMatcher n then
+        if cx.entry == some e && (← isMatcher n) then
           let some mi ← getMatcherInfo? n | pure #[]
           pure ((← adminAlts cx n args).map (mi.getFirstAltPos + ·))
         else pure #[]
@@ -1006,8 +1010,10 @@ end
 /-- **The reader (V18.1)**: the occurrences of the body of declaration `D` (a level `u.G`, or a
 non-recursive unit's `u.L`) before inlining, read from `D.eq_def`, with `consumers` the units the
 record names as one-per-path consumers. The reader numbers lifted lambdas (a lambda whose first
-binder is a supply) in reading order. -/
-def readBody (D : Name) (consumers : Array Name := #[]) : MetaM (List Occ × Array StandaloneLam) :=
+binder is a supply) in reading order. `wrap` rewrites the right side before it is read; it is the
+identity except in tests (V18Tests moves the entry match under `id`). -/
+def readBody (D : Name) (consumers : Array Name := #[]) (wrap : Expr → MetaM Expr := pure) :
+    MetaM (List Occ × Array StandaloneLam) :=
   -- the unfolding equation may be realised here; nothing read keeps it, so it is not kept: a
   -- command that reads a body adds no declaration (registration, step E5.1)
   withoutModifyingEnv do
@@ -1038,14 +1044,19 @@ def readBody (D : Name) (consumers : Array Name := #[]) : MetaM (List Occ × Arr
       if conts.contains x.fvarId! || x.fvarId! == base then continue
       if (← whnf (← inferType x)).isForall then
         params := params.push (x.fvarId!, (← x.fvarId!.getDecl).userName.toString)
-    let ((), st) ← (readGo { decl := D, conts, params, consumers, lhs := l.getAppArgs, base }
-      [{ base, scope := none, crossed := none }] (zetaSupplies r)).run {}
+    let body ← wrap (zetaSupplies r)
+    let entry := some body.consumeMData
+    let lhs := l.getAppArgs
+    let cx : ReadCtx := { decl := D, conts, params, consumers, lhs, base, entry }
+    let ((), st) ← (readGo cx
+      [{ base, scope := none, crossed := none }] body).run {}
     -- outside the telescope only the closed terms remain
     return (st.occs.toList, st.lams.map fun l => { l with vars := #[] })
 
 /-- The occurrences of `D`'s body (`readBody`). -/
-def readOccs (D : Name) (consumers : Array Name := #[]) : MetaM (List Occ) :=
-  return (← readBody D consumers).1
+def readOccs (D : Name) (consumers : Array Name := #[]) (wrap : Expr → MetaM Expr := pure) :
+    MetaM (List Occ) :=
+  return (← readBody D consumers wrap).1
 
 /-- The record of unit `u` from a run's records (step V16.3), per scope (R1). -/
 def recordOfRun (u : Name) (rec : Cleap.Meta.LiftSummary) : Except MessageData Record := do

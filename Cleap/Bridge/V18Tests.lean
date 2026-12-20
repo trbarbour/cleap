@@ -488,6 +488,18 @@ info: Cleap.Meta.PairGen.Verdict.refuse
 -/
 #guard_msgs in #eval against ``mutAdminAlloc.G `Cleap.Bridge.V10Tests.addTwo
 
+-- Only the invocation's entry match has administrative alternatives: `handTwo`'s own body, with
+-- its match moved under `id` (so no longer the whole right side), has its re-entries read as
+-- whole-supply calls, and is refused. (A nested match on a declaration argument cannot be
+-- written by hand with the forwarded arguments unchanged: Lean finds no termination measure.)
+/--
+info: some
+  "the use at [] in the unit's body is inside a function value handed to `Cleap.Std.N.L.narrow`, whose calls of it are not modelled"
+-/
+#guard_msgs in #eval do
+  let os ← Cleap.Meta.PairGen.readOccs ``handTwo.G (wrap := fun b => mkAppM ``id #[b])
+  return validate (← recordOf `Cleap.Bridge.V10Tests.addTwo) os
+
 -- A returned lambda captures its enclosing scopes as crossed: `retShared` itself is accepted, and
 -- the same allocation moved inside the returned lambda is refused.
 /--
