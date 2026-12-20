@@ -50,7 +50,7 @@ registered as `source`
 info: #logic_graph Cleap.Bridge.G8Privs.two: 1 public binder(s), in source order (step G7; the joint route): p (leading unknown 0, the pair hole on [0], read by `pairAt`)
 private binder: two, independent (both `free`, distinct roots): the number hole on [1], the number hole on [2] (realised together by the simultaneous extension, `realises_privs`; step G8.3)
 readers: the joint readers of `#logic_pair_source`, keyed by `Cleap.Bridge.G8Privs.two.guard_shape`; the environment reads only the public roots (`Cleap.Bridge.G8Privs.two.envReads`)
-two.graph: the joint form (no arithmetic restatement: two private unknowns (out of scope: one at most)); the claims are stated over it
+two.graph_iff: at the input p₁, p₂, the result v is in the graph exactly when ∃ y z, p₁ ≤ y + z ∧ v = Val.pair (Val.ofNat y) (Val.ofNat z) (nested existentials in binding order, one per private binder: y, z; step G9.1)
 added: [Cleap.Bridge.G8Privs.two.sel,
  Cleap.Bridge.G8Privs.two.body,
  Cleap.Bridge.G8Privs.two.opened,
@@ -58,21 +58,24 @@ added: [Cleap.Bridge.G8Privs.two.sel,
  Cleap.Bridge.G8Privs.two.env,
  Cleap.Bridge.G8Privs.two.envReads,
  Cleap.Bridge.G8Privs.two.graph,
- Cleap.Bridge.G8Privs.two.pubTyped]
+ Cleap.Bridge.G8Privs.two.pubTyped,
+ Cleap.Bridge.G8Privs.two.graph_iff]
 -/
 #guard_msgs in
 #logic_graph two public p
 /--
 info: #logic_graph_sound Cleap.Bridge.G8Privs.two: the joint route, 1 public binder(s); one application of `Cleap.Bridge.Graph.graphSound_of_readers_privs` to the joint readers; the user's statement by D2 (`soundAt_binders`)
+  two.soundAtRead: the same, read through two.graph_iff
   the closed soundness is `Cleap.Bridge.G8Privs.two.sourceA` (a private binder: no closed claim from the graph)
-added: [Cleap.Bridge.G8Privs.two.graphSound, Cleap.Bridge.G8Privs.two.soundAt]
+added: [Cleap.Bridge.G8Privs.two.graphSound, Cleap.Bridge.G8Privs.two.soundAt, Cleap.Bridge.G8Privs.two.soundAtRead]
 -/
 #guard_msgs in
 #logic_graph_sound two
 /--
 info: #logic_graph_covers Cleap.Bridge.G8Privs.two at Cleap.Bridge.defaultSchedule: the joint route, 1 public binder(s); one application of `Cleap.Bridge.Graph.graphCovers_of_readers_ext₂` to the joint readers, which keep the valuation (`Keeps`), with the simultaneous extension `realises_privs` (`PubExt`: agreement, earlier observations, the domain at the end), from the schedule facts `Cleap.Bridge.defaultSchedule_resource` and `Cleap.Bridge.defaultSchedule_leaf`; the user's statement by D2 (`coversAt_binders_dec`)
+  two.coversAtRead: the same, read through two.graph_iff
   the closed coverage is `Cleap.Bridge.G8Privs.two.sourceA` (a private binder: no closed claim from the graph)
-added: [Cleap.Bridge.G8Privs.two.graphCovers, Cleap.Bridge.G8Privs.two.coversAt]
+added: [Cleap.Bridge.G8Privs.two.graphCovers, Cleap.Bridge.G8Privs.two.coversAt, Cleap.Bridge.G8Privs.two.coversAtRead]
 -/
 #guard_msgs in
 #logic_graph_covers two

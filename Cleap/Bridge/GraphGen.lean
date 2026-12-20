@@ -745,6 +745,9 @@ inductive IffForm where
   | subst (eqn : String) (premise : Option String)
   /-- A private pair of numbers, two existential numbers (U3.3, L5). -/
   | pairExist (y₁ y₂ : String)
+  /-- Two or more private binders, nested existentials in binding order (step G9.1, D1): for each
+  binder, its user's name and its numbers' binders (one for a number, two for a pair). -/
+  | nested (privs : List (String × List String))
 
 /-- The guards' conjuncts of a body read (the items' atoms, in order), skipping item `skip`. -/
 def guardProps (δ : Term) (items : List Item) (skip : Option Nat := none) :
@@ -754,6 +757,116 @@ def guardProps (δ : Term) (items : List Item) (skip : Option Nat := none) :
     if let .guard c _ a := it then
       if skip != some j then out := out ++ [(← atomProp c δ a).1]
   return out
+
+/-- The leading private binders of a body (step G9.1): for each `let _ := free`, whether it binds a
+pair of numbers (`some true`), a number (`some false`), or something else (`none`); and the term
+under them. -/
+partial def leadingPrivs (e : Expr) : TermElabM (List (Option Bool) × Expr) := do
+  match ← viewTm? e with
+  | some (``Cleap.Source.Tm.let_, a) =>
+    match ← viewTm? a[3]! with
+    | some (``Cleap.Source.Tm.free, _) =>
+      let ty ← whnf a[1]!
+      let k ← if ← isNatTy ty then pure (some false)
+        else if ty.isAppOfArity ``Cleap.Source.Ty.pair 2 && (← isNatTy ty.appFn!.appArg!) &&
+            (← isNatTy ty.appArg!) then pure (some true)
+        else pure none
+      let (ks, r) ← leadingPrivs a[4]!
+      return (k :: ks, r)
+    | _ => return ([], e)
+  | _ => return ([], e)
+
+/-- **`q.graph_iff` with two or more leading private binders** (step G9.1, D1, C1): the nested
+existential in binding order, `∃ y₁ …, ∃ y₂ …, P ∧ v = r`, a private number contributing one number
+binder and a private pair two, shared by every projection of it. Each binder is peeled at the source
+level (`sread_free_nat`, `sread_free_pair`), the deterministic body read once (`sread_det`). U3's
+elimination laws are for one private unknown and are not applied here (D1: the nested form is the
+readable theorem). `none` when the body does not start with two private binders. -/
+def emitGraphIffNested (cmd q : Name) (route : GraphRoute) (binders : Array Ident) (input : Term)
+    (env : List SVal) (resTy : Expr) (privNames : List Name) (body : Expr) :
+    TermElabM (Option (Except String IffForm)) := do
+  let (kinds, _) ← leadingPrivs body
+  unless kinds.length ≥ 2 do return none
+  if kinds.length != privNames.length then
+    return some (.error s!"internal: {kinds.length} private binders, {privNames.length} names")
+  let mut used := binders.toList.map (·.getId)
+  -- The statement binders of each private binder, fresh against the inputs and each other.
+  let mut privBs : List (Name × Option Bool × List Ident) := []
+  for (k, n) in kinds.zip privNames do
+    let n := n.eraseMacroScopes
+    match k with
+    | none => return some (.error "a private unknown that is neither a number nor a pair of \
+        numbers (out of scope)")
+    | some false =>
+      let y := freshName used [n]
+      used := y :: used
+      privBs := privBs ++ [(n, k, [mkIdent y])]
+    | some true =>
+      let y₁ := freshName used [n.appendAfter "₁"]
+      let y₂ := freshName (y₁ :: used) [n.appendAfter "₂"]
+      used := y₂ :: y₁ :: used
+      privBs := privBs ++ [(n, k, [mkIdent y₁, mkIdent y₂])]
+  let v : Ident := mkIdent (freshName used [`v, `w, `val, `out])
+  let id (n : Name) : Ident := mkCIdent (q ++ n)
+  let mut δ : Term ← `(Cleap.Bridge.GraphRead.PEnv.nil)
+  for sv in env.reverse do
+    δ ← `(Cleap.Bridge.GraphRead.PEnv.cons $(← sv.pd) $δ)
+  -- Peel the binders: the environments and the terms under each.
+  let mut envN := env
+  let mut δs : List Term := []
+  let mut rests : List Expr := []
+  let mut cur := body
+  let mut δc := δ
+  for (_, k, ys) in privBs do
+    let some (_, a) ← viewTm? cur | return some (.error "internal: no private binder")
+    δs := δs ++ [δc]
+    cur := a[4]!
+    rests := rests ++ [cur]
+    match k, ys with
+    | some true, [y₁, y₂] =>
+      envN := SVal.pair (.num ⟨y₁.raw⟩) (.num ⟨y₂.raw⟩) :: envN
+      δc ← `(Cleap.Bridge.GraphRead.PEnv.cons (Cleap.Bridge.GraphRead.PD.pair
+        (Cleap.Bridge.GraphRead.PD.num $y₁) (Cleap.Bridge.GraphRead.PD.num $y₂)) $δc)
+    | _, [y] =>
+      envN := SVal.num ⟨y.raw⟩ :: envN
+      δc ← `(Cleap.Bridge.GraphRead.PEnv.cons (Cleap.Bridge.GraphRead.PD.num $y) $δc)
+    | _, _ => return some (.error "internal: a private binder's names")
+  let restN := cur
+  let (items, res, resV, _) ← match ← readItemsF 100000 envN none restN with
+    | .error e => return some (.error e)
+    | .ok r => pure r
+  let leafVal : Term → Term → TermElabM Term := fun δ' r =>
+    `(Cleap.Bridge.GraphRead.read_leaf $r $δ' rfl $v)
+  let (props, chain) ← chainOf v δc items res leafVal
+  let rhs ← conjT props (← `($v = $(← resV.val)))
+  let restNS ← Lean.Elab.Term.exprToSyntax restN
+  -- The proof, innermost first: the deterministic body, then each binder outward.
+  let mut pf ← `((Cleap.Bridge.GraphRead.sread_det $restNS rfl $δc $v).trans $chain)
+  let mut ex := rhs
+  for ((_, k, ys), (δi, ri)) in (privBs.zip (δs.zip rests)).reverse do
+    let riS ← Lean.Elab.Term.exprToSyntax ri
+    match k, ys with
+    | some true, [y₁, y₂] =>
+      pf ← `((Cleap.Bridge.GraphRead.sread_free_pair $riS $δi $v).trans
+        (exists_congr fun $y₁ => exists_congr fun $y₂ => $pf))
+      ex ← `(∃ $y₁:ident $y₂:ident : Nat, $ex)
+    | _, [y] =>
+      pf ← `((Cleap.Bridge.GraphRead.sread_free_nat $riS $δi $v).trans (exists_congr fun $y => $pf))
+      ex ← `(∃ $y:ident : Nat, $ex)
+    | _, _ => return some (.error "internal: a private binder's names")
+  let resTyS ← Lean.Elab.Term.exprToSyntax resTy
+  let selV ← `(Cleap.Bridge.Graph.selGraph $(id `sel) $(id `body) $input $v)
+  let mut stmt ← `(∀ ($v : Cleap.Source.Val $resTyS), $selV ↔ $ex)
+  for b in binders.reverse do
+    stmt ← `(∀ ($b : Nat), $stmt)
+  let val ← `(fun $binders* $v => $pf)
+  addGenClaim cmd (q ++ `graph_iff) stmt val
+  let gi := q ++ `graph_iff
+  let giTy ← (·.type) <$> getConstInfo gi
+  recordRead q { thm := gi, route := route, stmt := giTy, generated := true }
+  Cleap.Meta.Atomic.checkpoint "readRecord"
+  return some (.ok (.nested (privBs.map fun (n, _, ys) =>
+    (toString n, ys.map (toString ·.getId)))))
 
 /-- **`q.graph_iff`** (U1.4, U2, U3): emitted when the body is in the fragment, with the form it took;
 otherwise the reason. `binders` are the statement's binders over `Nat` (source order), `input` the
@@ -771,10 +884,15 @@ The forms. Without a private unknown: `selGraph … v ↔ P ∧ v = r` (U1). Wit
 With a private pair of numbers `p` (U3.3, L5): `… ↔ ∃ p₁ p₂ : Nat, P ∧ v = r`, every projection of
 `p` reading the same two numbers (`read_free_pair`). -/
 def emitGraphIff (cmd q : Name) (route : GraphRoute) (binders : Array Ident) (input : Term)
-    (env : List SVal) (resTy : Expr) (privName : Name := `y) : TermElabM (Except String IffForm) := do
+    (env : List SVal) (resTy : Expr) (privName : Name := `y) (privNames : List Name := [])
+    : TermElabM (Except String IffForm) := do
   let some body := (← getConstInfo (q ++ `body)).value? | return .error "internal: no body"
   let body ← withTransparency .all <| reduce body
   let used := binders.toList.map (·.getId)
+  -- Step G9.1 (D1): two or more leading private binders, on the routes that pass their names.
+  if privNames.length ≥ 2 then
+    if let some r ← emitGraphIffNested cmd q route binders input env resTy privNames body then
+      return r
   let y : Ident := mkIdent (if used.contains privName then freshName used [privName] else privName)
   let y₁ : Ident := mkIdent (freshName (y.getId :: used) [privName.appendAfter "₁"])
   let y₂ : Ident := mkIdent (freshName (y₁.getId :: y.getId :: used) [privName.appendAfter "₂"])
@@ -1072,6 +1190,12 @@ def graphIffLine (q : Name) (input : String) (r : Except String IffForm) : MetaM
             and substituted; the premise {prem} says that the substituted term is a number)"
         | .pairExist y₁ y₂ => s!" (the existential form: the private pair contributes two numbers, \
             {y₁} and {y₂}, shared by every projection of it)"
+        | .nested ps =>
+          let each := ps.map fun (n, ys) => match ys with
+            | [y] => if y == n then y else s!"{n} as {y}"
+            | ys => s!"the pair {n} as {", ".intercalate ys}, shared by its projections"
+          s!" (nested existentials in binding order, one per private binder: {", ".intercalate each}; \
+            step G9.1)"
       let onNat := match form with | .point | .shift _ => true | _ => false
       let what := if onNat then "the number" else "the result"
       return m!"{MessageData.ofConstName (q ++ `graph_iff)}: at the input {input}, {what} {v} \
