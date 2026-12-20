@@ -2,6 +2,8 @@ import Cleap.Bridge.P11Query
 import Cleap.Bridge.B7FastA
 import Audit.Registration
 import Cleap.Meta.PairEnvEmit
+-- These tests pin the long reports (step U1.3: the short mode is the default).
+set_option cleap.messages.long true
 
 /-!
 # Step B8.2: the claims of the milestone query, derived from its registered joint source theorem

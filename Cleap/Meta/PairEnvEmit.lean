@@ -1,6 +1,8 @@
 import Cleap.Meta.PairGen
 import Cleap.Bridge.PairEnvKit
 import Cleap.Bridge.PairEnvAtom
+import Cleap.Bridge.Printer
+import Cleap.Meta.Messages
 
 /-!
 # Cleap.Meta.PairEnvEmit: the generated source theorem of a pair query (steps V9.3–V9.5)
@@ -936,7 +938,17 @@ syntax (name := logicPairSource) "#logic_pair_source " ident : command
   -- All or none (doc/TASK-E8.md H1).
   Cleap.Meta.Atomic.atomically do
     let msg ← Command.liftTermElabM (emit q)
-    logInfo msg
+    if ← Cleap.Meta.Messages.long then logInfo msg
+    else
+      -- U1.3: the short report names the theorem, its reading and the printed source term.
+      let short ← Command.liftTermElabM do
+        let joint := (← getEnv).contains (q ++ `sourceA)
+        let name := if joint then q ++ `sourceA else q ++ `source
+        let term ← Cleap.Bridge.Printer.printQuery q
+        return m!"{MessageData.ofConstName name}: the answers of `{q}` are exactly the observations \
+          of its source term{if joint then " (joint reading)" else ""}, registered as `source`:\n  \
+          {term}"
+      logInfo short
 
 syntax (name := logicPairShape) "#logic_pair_shape " term : command
 

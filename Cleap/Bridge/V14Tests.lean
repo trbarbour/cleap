@@ -1,4 +1,6 @@
 import Cleap.Bridge.V11Tests
+-- These tests pin the long reports (step U1.3: the short mode is the default).
+set_option cleap.messages.long true
 
 /-!
 # Step V14 tests: the joint reader's atoms of several terms; the independent-pair mutant

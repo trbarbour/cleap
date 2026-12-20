@@ -1,5 +1,7 @@
 import Cleap.Bridge.B6ConflictA
 import Cleap.Bridge.B6ConflictB
+-- These tests pin the long reports (step U1.3: the short mode is the default).
+set_option cleap.messages.long true
 
 /-!
 # Cleap.Bridge.B6ConflictAB: reuse refused while a slot is in conflict (step B6, Codex on PR 167)

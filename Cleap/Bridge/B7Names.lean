@@ -1,6 +1,8 @@
 import Cleap.Bridge.B7Base
 import Cleap.Bridge.B7FastA
 import Cleap.Bridge.B7FastB
+-- These tests pin the long reports (step U1.3: the short mode is the default).
+set_option cleap.messages.long true
 
 /-!
 # Cleap.Bridge.B7Names: claims at two schedules of one short name (step B7, O1)

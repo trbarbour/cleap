@@ -1,6 +1,8 @@
 import Cleap.Bridge.G4Tutorial
 import Cleap.Bridge.NegReply
 import Audit.Registration
+-- These tests pin the long reports (step U1.3: the short mode is the default).
+set_option cleap.messages.long true
 
 /-!
 # Cleap.Bridge.G4Query: the milestone, a public pair with a positive and a negative request (step G4; T1–T4, T6)

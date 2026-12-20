@@ -1,4 +1,6 @@
 import Cleap.Bridge.B6ConflictBase
+-- These tests pin the long reports (step U1.3: the short mode is the default).
+set_option cleap.messages.long true
 
 /-! # Cleap.Bridge.B6ConflictA: the generator fills `b6c`'s certification slot. -/
 

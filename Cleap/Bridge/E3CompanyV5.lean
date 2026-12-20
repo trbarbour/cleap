@@ -80,6 +80,9 @@ copy's pinned messages are the original's with the names renamed.
 
 section
 
+-- These tests pin the long reports (step U1.3: the short mode is the default).
+set_option cleap.messages.long true
+
 /-!
 # V5.5: a fresh client (the acceptance test, I4, G6)
 

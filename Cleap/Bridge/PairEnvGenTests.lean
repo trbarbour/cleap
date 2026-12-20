@@ -1,6 +1,8 @@
 import Cleap.Meta.PairEnvEmit
 import Cleap.Bridge.PairEnvGuardTests
 import Cleap.Bridge.PairSourceNest
+-- These tests pin the long reports (step U1.3: the short mode is the default).
+set_option cleap.messages.long true
 
 /-!
 # Cleap.Bridge.PairEnvGenTests: the generated source theorem of a pair query (steps V9.3–V9.5)

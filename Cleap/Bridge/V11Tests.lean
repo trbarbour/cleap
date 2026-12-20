@@ -1,6 +1,8 @@
 import Cleap.Bridge.P11Mutants
 import Cleap.Bridge.P11Alias
 import Cleap.Meta.PairEnvEmit
+-- These tests pin the long reports (step U1.3: the short mode is the default).
+set_option cleap.messages.long true
 
 /-!
 # Step V11 tests: the generated joint source theorem (doc/TASK-V11.md)

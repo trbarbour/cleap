@@ -1,4 +1,6 @@
 import Cleap.Bridge.G2Query
+-- These tests pin the long reports (step U1.3: the short mode is the default).
+set_option cleap.messages.long true
 
 /-!
 # Cleap.Bridge.G3Query: which binders are public, as data; several named inputs (step G3; T1–T6)

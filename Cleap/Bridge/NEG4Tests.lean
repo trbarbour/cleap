@@ -2,6 +2,8 @@ import Cleap.Bridge.NEG4Absence
 import Cleap.Bridge.NEG4Atom
 import Cleap.Bridge.NEG4ConflictA
 import Cleap.Bridge.NEG4ConflictB
+-- These tests pin the long reports (step U1.3: the short mode is the default).
+set_option cleap.messages.long true
 
 /-!
 # Cleap.Bridge.NEG4Tests: certified negative answers on examples (step NEG4; T1–T7, B4, B5)

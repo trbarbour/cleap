@@ -1,4 +1,6 @@
 import Cleap.Bridge.CaseRecGen
+-- These tests pin the long reports (step U1.3: the short mode is the default).
+set_option cleap.messages.long true
 
 /-!
 # Step V7.1, V7.2: the emitter for a recursive scrutinee (doc/TASK-V7.md)

@@ -1,4 +1,6 @@
 import Cleap.Bridge.GraphGen
+-- These tests pin the long reports (step U1.3: the short mode is the default).
+set_option cleap.messages.long true
 
 /-!
 # Cleap.Bridge.G1Query: one query, generated evidence, the graph theorem (step G1.3; T2, T4)

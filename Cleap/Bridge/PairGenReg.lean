@@ -1,6 +1,8 @@
 import Cleap.Meta.PairGen
 import Cleap.Bridge.S5Call5
 import Cleap.Bridge.S5Guard
+-- These tests pin the long reports (step U1.3: the short mode is the default).
+set_option cleap.messages.long true
 
 /-!
 # Cleap.Bridge.PairGenReg: the generated pairings and their registered routes (step V4)

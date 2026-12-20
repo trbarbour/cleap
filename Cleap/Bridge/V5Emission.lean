@@ -1,5 +1,7 @@
 import Cleap.Meta.PairGen
 import Cleap.Bridge.S5Call5
+-- These tests pin the long reports (step U1.3: the short mode is the default).
+set_option cleap.messages.long true
 
 /-!
 # V5.2: independent emission (J1, J2, J3, J8)

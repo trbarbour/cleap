@@ -21,6 +21,9 @@ import Cleap.Bridge.GraphGen
 import Cleap.Bridge.NEG3Complement
 import Cleap.Bridge.E8Rollback
 import Cleap.Bridge.NEG4Absence
+import Cleap.Bridge.Printer
+-- These tests pin the long reports (step U1.3: the short mode is the default).
+set_option cleap.messages.long true
 
 open Cleap.Tests (N)
 open Cleap.Std.N
@@ -992,6 +995,15 @@ info: registration: command `Cleap.Meta.elabLogicTier`: recorded 0, types 0, sou
 #logic_tier e5q
 
 /--
+info: e5q := let x := free; x + 1
+---
+info: registration: command `Cleap.Bridge.Printer.elabLogicPrint`: recorded 0, types 0, source 0, auxiliaries 0, known 0, remainder 0
+-/
+#guard_msgs in
+#registration_check command Cleap.Bridge.Printer.elabLogicPrint in
+#logic_print e5q
+
+/--
 info: Cleap.Bridge.E5Registration.e5q.L is monotone: Cleap.Bridge.E5Registration.e5q.L.mono
 ---
 info: registration: command `Cleap.Meta.«_aux_Cleap_Meta_Evidence___elabRules_Cleap_Meta_command#logic_evidence__1»`: recorded 0, types 0, source 0, auxiliaries 0, known 0, remainder 0
@@ -1643,7 +1655,7 @@ open Audit.Registration in
 #guard missingChecks #[(.command, `a)] #[(.command, `a)] [`k] [`k] == []
 
 /--
-info: 41 entry points:
+info: 42 entry points:
   attribute logic_capability
   attribute logic_evidence
   attribute logic_narrowing
@@ -1678,6 +1690,7 @@ info: 41 entry points:
   command Cleap.Bridge.GraphGen.elabLogicGraph
   command Cleap.Bridge.GraphGen.elabLogicGraphCovers
   command Cleap.Bridge.GraphGen.elabLogicGraphSound
+  command Cleap.Bridge.Printer.elabLogicPrint
   command Cleap.Meta.PairGen.«_aux_Cleap_Meta_PairTarget___elabRules_Cleap_Meta_PairGen_command#logic_rec_supply__1»
   command Cleap.Meta.PairGen.«_aux_Cleap_Meta_PairTarget___elabRules_Cleap_Meta_PairGen_command#logic_target__1»
   command Cleap.Meta.PairGen.elabLogicDeriveClaims
@@ -1690,7 +1703,7 @@ info: 41 entry points:
 #registration_entry_points
 
 /--
-info: registration: all 41 entry points of the generator have a passing registration fixture; 0 known unrecorded declarations, all met
+info: registration: all 42 entry points of the generator have a passing registration fixture; 0 known unrecorded declarations, all met
 -/
 #guard_msgs in
 #registration_complete

@@ -1,4 +1,6 @@
 import Cleap.Bridge.G1Query
+-- These tests pin the long reports (step U1.3: the short mode is the default).
+set_option cleap.messages.long true
 
 /-!
 # Cleap.Bridge.G2Query: the public claim as the one the user reads (step G2; T1–T7, B1–B4)

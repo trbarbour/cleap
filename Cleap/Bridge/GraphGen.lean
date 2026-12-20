@@ -1,5 +1,6 @@
 import Cleap.Meta.PairGen
 import Cleap.Bridge.Graph
+import Cleap.Meta.Messages
 
 /-!
 # Cleap.Bridge.GraphGen: the generated graph of one query, in three requests (steps G1.3, G2, G3)
@@ -120,6 +121,63 @@ def leadingUnknowns (q : Name) : MetaM (Array Name) := do
       else break
     | _ => break
   return out
+
+/-! ### The short report (step U1.3, V3 of doc/TASK-U1.md) -/
+
+/-- What a request reports: the long report (every lemma and declaration, as before step U1) and the
+short one (the public binders with their types and order, the observation, the claims with the
+schedule assumptions each took); `set_option cleap.messages.long true` selects the long one. -/
+structure Report where
+  long : MessageData
+  short : MessageData
+
+/-- The leading unknowns of `q`'s skeleton with their types, as the user declared them. -/
+def leadingTyped (q : Name) : MetaM (Array (Name × Expr)) := do
+  let some ci := (← getEnv).find? (`LogicSkel ++ q) | return #[]
+  let some v := ci.value? | return #[]
+  let mut v := v
+  let mut out := #[]
+  repeat
+    match v with
+    | .letE n t val b _ =>
+      if val.getAppFn.isConstOf ``Logic.free && !t.hasLooseBVars then
+        out := out.push (n, t)
+        v := b
+      else break
+    | _ => break
+  return out
+
+/-- `x : T`, the public binder at position `j` of `q` as the user declared it. -/
+def binderText (q : Name) (x : Name) (j : Nat) : MetaM MessageData := do
+  match (← leadingTyped q)[j]? with
+  | some (_, t) => return m!"{x.eraseMacroScopes} : {toString (← ppExpr t)}"
+  | none => return m!"{x.eraseMacroScopes}"
+
+/-- The observation: the query's result, with its type as the user declared it. -/
+def observationText (q : Name) : MetaM MessageData := do
+  match (← getEnv).find? (`LogicSkel ++ q) with
+  | some ci => return m!"the result, of type {toString (← ppExpr ci.type)}"
+  | none => return m!"the result"
+
+/-- A declaration, linked when it exists. -/
+def declText (n : Name) : MetaM MessageData := do
+  return if (← getEnv).contains n then .ofConstName n else m!"{n}"
+
+/-- The short report of the first request: public binders in order, private unknowns, the
+observation and the graph. -/
+def graphShort (q : Name) (pubs : List (Name × Nat)) : MetaM MessageData := do
+  let names ← leadingUnknowns q
+  let pos := pubs.map (·.2)
+  let mut bs : List MessageData := []
+  for (x, j) in pubs do bs := bs ++ [← binderText q x j]
+  let privs := (names.toList.zipIdx.filter fun (_, j) => j ∉ pos).map fun (n, _) =>
+    m!"{n.eraseMacroScopes}"
+  let privText := if privs.isEmpty then m!"none" else MessageData.joinSep privs ", "
+  let s := if pubs.length == 1 then "" else "s"
+  let order := if pubs.length > 1 then " (in this order)" else ""
+  return m!"#logic_graph {q}: public input{s} {MessageData.joinSep bs ", "}{order}; private unknowns: {privText}" ++
+    m!"\nobservation: {← observationText q}" ++
+    m!"\n{← declText (q ++ `graph)}: the graph, relating each public input to the results it admits"
 
 /-- One public binder, as the first request resolves it: its source name, its position among the
 leading unknowns, and its root. -/
@@ -254,7 +312,7 @@ def pubsExpr (pubs : List PubBinder) : MetaM Expr := do
   mkListLit (mkConst ``Cleap.Bridge.Graph.NumPub) items
 
 /-- **`#logic_graph q public x y …`.** -/
-def runGraph (q : Name) (xs : Array Name) : TermElabM MessageData := do
+def runGraph (q : Name) (xs : Array Name) : TermElabM Report := do
   for n in graphNames q xs.size do
     if (← getEnv).contains n then
       refuseG graphCmd m!"`{n}` already exists; the generator does not overwrite or reuse it"
@@ -319,12 +377,14 @@ def runGraph (q : Name) (xs : Array Name) : TermElabM MessageData := do
   let hygLine := if hyg.isEmpty then m!"" else
     m!"\n  the names {hyg} are not in the source text: they were introduced by a macro, and their \
       binders are the elaborator's"
-  return m!"#logic_graph {q}: {pubs.length} public binder(s), in source order (the order of the \
+  return {
+    short := ← graphShort q (pubs.map fun pb => (pb.name, pb.pos)),
+    long := m!"#logic_graph {q}: {pubs.length} public binder(s), in source order (the order of the \
     public environment):{MessageData.joinSep lines ""}\n\
     private leading unknowns: {privs}\n\
     names: read off the binders of `{`LogicSkel ++ q}`, as the elaborator recorded them; positions \
     and roots are checked by the kernel (`{q ++ `opened}`, `{q ++ `pubsTyped}`){hygLine}\n\
-    added: {graphNames q pubs.length}"
+    added: {graphNames q pubs.length}" }
 
 /-! ## The shared set-up of the second and third requests -/
 
@@ -419,7 +479,7 @@ def binderIdents (q : Name) (pubs : List PubBinder) : MetaM (List Ident) := do
   return pubs.map fun pb => mkIdent ((names[pb.pos]?.getD `x).eraseMacroScopes)
 
 /-- **`#logic_graph_sound q`.** -/
-def runSound (q : Name) : TermElabM MessageData := do
+def runSound (q : Name) : TermElabM Report := do
   for n in soundNames q do
     if (← getEnv).contains n then
       refuseG soundCmd m!"`{n}` already exists; the generator does not overwrite or reuse it"
@@ -500,9 +560,12 @@ def runSound (q : Name) : TermElabM MessageData := do
     let val ← `(fun $(xs.toArray)* σ v $(hs.toArray)* hr =>
       Cleap.Bridge.Graph.soundAtN $(id `graphSound) (xs := $(← natTuple xs)) $conj hr)
     addGenClaim soundCmd (q ++ `soundAt) stmt val
-  return m!"#logic_graph_sound {q}: public roots {st.pubs.map (·.root)}\n\
+  return {
+    short := m!"#logic_graph_sound {q}:\n  {← declText (q ++ `soundAt)}: at each public \
+      input, every result the search represents is in the graph; it holds at every schedule",
+    long := m!"#logic_graph_sound {q}: public roots {st.pubs.map (·.root)}\n\
     {q ++ `sndAt}: {sndRules.size} rule applications: {histogram sndRules}\n{sndLine}\n\
-    added: {soundNames q ++ (if sndDerived then [q ++ `snd] else [])}"
+    added: {soundNames q ++ (if sndDerived then [q ++ `snd] else [])}" }
 where
   /-- `(Val.ofNat x, Val.ofNat y, ())`. -/
   envTuple (xs : List Ident) : TermElabM Term := do
@@ -557,7 +620,7 @@ def noAtomFor (q : Name) : TermElabM (Except MessageData (Bool × Name)) := do
   | none => return .error m!"the program has no reading"
 
 /-- **`#logic_graph_covers q [at sch]`.** -/
-def runCovers (q : Name) (sched? : Option Name) : TermElabM MessageData := do
+def runCovers (q : Name) (sched? : Option Name) : TermElabM Report := do
   let stated ← Cleap.Meta.statedSchedule q
   let sched := sched?.getD stated
   let (gcName, caName) := coverNames q sched stated
@@ -685,10 +748,16 @@ def runCovers (q : Name) (sched? : Option Name) : TermElabM MessageData := do
         (fun σ h => ⟨σ, h.1, $parts,*, h.2.2⟩))
     addGenClaim coversCmd caName stmt val
   let made := match route with | .inr (true, n) => [n] | _ => []
-  return m!"#logic_graph_covers {q} at {sched}: public roots {st.pubs.map (·.root)}\n{routeLine}\n\
+  let assumes := match route with
+    | .inl _ => "the schedule's resource growth and its solver's progress along a leaf"
+    | .inr _ => "the schedule's resource growth (the program posts no atom)"
+  return {
+    short := m!"#logic_graph_covers {q} at `{sched}`:\n  {← declText caName}: at each public \
+      input, every result in the graph is represented, assuming {assumes}",
+    long := m!"#logic_graph_covers {q} at {sched}: public roots {st.pubs.map (·.root)}\n{routeLine}\n\
     {cmpLine}\n{cmpFLine}\n\
     added: {made ++ (if cmpAtNew then [q ++ `cmpAt] else []) ++ (if cmpFNew then [q ++ `cmpF] else []) ++
-      [gcName, caName]}"
+      [gcName, caName]}" }
 
 /-- Elaborates a definition from syntax and adds it as a generated one (a bundle when it packs a
 proof). -/
@@ -714,11 +783,12 @@ syntax (name := logicGraphSound) "#logic_graph_sound " ident : command
 syntax (name := logicGraphCovers) "#logic_graph_covers " ident (" at " ident)? : command
 
 /-- Runs one request atomically: a refusal restores the environment and the messages. -/
-def atomically (act : TermElabM MessageData) : Command.CommandElabM Unit :=
+def atomically (act : TermElabM Report) : Command.CommandElabM Unit :=
   -- The shared wrapper (doc/TASK-E8.md H1).
   Cleap.Meta.Atomic.atomically do
-    let msg ← Command.liftTermElabM act
-    logInfo msg
+    let r ← Command.liftTermElabM act
+    -- U1.3: the short report unless `cleap.messages.long` is set.
+    logInfo (if ← Cleap.Meta.Messages.long then r.long else r.short)
 
 @[command_elab logicGraph] def elabLogicGraph : Command.CommandElab := fun stx => do
   let q ← Command.liftTermElabM (queryOf stx[1])
