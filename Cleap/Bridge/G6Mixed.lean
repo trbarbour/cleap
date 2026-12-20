@@ -9,9 +9,12 @@ doc/TASK-G6.md G6.5, D3, U7; Fable's G6 plan (G6.5 by hand, the emitter not exte
 
   `mx := let p : N × N := free; let x : N := free; atom!(x ≤ p.1) &> p`
 
-with **both** binders public: a pair and a number. The graph requests still refuse it by name (U7,
-`Cleap/Bridge/G6OrderA.lean`), and `#logic_pair_source` refuses it (an atom on a second variable, as
-in step G5); the parts are written here by hand, from library theorems only:
+with **both** binders public: a pair and a number. Since step G7.3 (doc/TASK-G7.md) the parts are
+generated: `#logic_pair_source mx` (one operand representation, `PairEnvAtomMixed`'s GSAm/GCAm),
+then `#logic_graph mx public p x` and the sound/covers requests on the joint route. The hand parts
+below are **H1's references only** (G7 acceptance criterion 1): `#compare_target` checks each
+generated statement against its hand target (definitional equality, library frontier, axioms). The
+hand parts, from library theorems only:
 
 * the readers: the guard by `PairEnvAtomMixed` (an atom on a projection and a scalar), the result by
   the realisation's variable rule;
@@ -52,28 +55,28 @@ info: mx.sourceA: the answers of `Cleap.Bridge.G6Mixed.mx` are exactly the obser
   let p := free; let x := free; atom!(x ≤ p.1) &> p
 -/
 #guard_msgs in
-#logic_pair_source mx -- pin
+#logic_pair_source mx
 /--
 info: #logic_graph Cleap.Bridge.G6Mixed.mx: public inputs p : N × N, x : N (in this order); private unknowns: none
 observation: the result, of type N × N
 mx.graph: the graph, relating each public input to the results it admits
 -/
 #guard_msgs in
-#logic_graph mx public p x -- pin
+#logic_graph mx public p x
 /--
 info: #logic_graph_sound Cleap.Bridge.G6Mixed.mx:
   mx.soundAt: at each public input, every result the search represents is in the graph; it holds at every schedule
   mx.soundOfGraph: the closed soundness, by hiding the input
 -/
 #guard_msgs in
-#logic_graph_sound mx -- pin
+#logic_graph_sound mx
 /--
 info: #logic_graph_covers Cleap.Bridge.G6Mixed.mx at `Cleap.Bridge.defaultSchedule`:
   mx.coversAt: at each public input, every result in the graph is represented, assuming the schedule's resource growth and its solver's progress along a leaf
   mx.coveredOfGraph: the closed coverage, by hiding the input
 -/
 #guard_msgs in
-#logic_graph_covers mx -- pin
+#logic_graph_covers mx
 
 /-! ## The parts, by hand (H1's reference only)
 
@@ -226,7 +229,7 @@ info: #compare_target Cleap.Bridge.G6Mixed.mx.graphSound against Cleap.Bridge.G6
   axioms: [Quot.sound, propext]
 -/
 #guard_msgs in
-#compare_target mx.graphSound graphSoundM -- pin
+#compare_target mx.graphSound graphSoundM
 /--
 info: #compare_target Cleap.Bridge.G6Mixed.mx.graphCovers against Cleap.Bridge.G6Mixed.graphCoversM:
   statement: definitionally equal (default transparency)
@@ -235,7 +238,7 @@ info: #compare_target Cleap.Bridge.G6Mixed.mx.graphCovers against Cleap.Bridge.G
   axioms: [Quot.sound, propext]
 -/
 #guard_msgs in
-#compare_target mx.graphCovers graphCoversM -- pin
+#compare_target mx.graphCovers graphCoversM
 /--
 info: #compare_target Cleap.Bridge.G6Mixed.mx.soundAt against Cleap.Bridge.G6Mixed.soundAtM:
   statement: definitionally equal (default transparency)
@@ -244,7 +247,7 @@ info: #compare_target Cleap.Bridge.G6Mixed.mx.soundAt against Cleap.Bridge.G6Mix
   axioms: [Quot.sound, propext]
 -/
 #guard_msgs in
-#compare_target mx.soundAt soundAtM frontier_may_differ -- pin
+#compare_target mx.soundAt soundAtM frontier_may_differ
 /--
 info: #compare_target Cleap.Bridge.G6Mixed.mx.coversAt against Cleap.Bridge.G6Mixed.coversAtM:
   statement: definitionally equal (default transparency)
@@ -253,7 +256,7 @@ info: #compare_target Cleap.Bridge.G6Mixed.mx.coversAt against Cleap.Bridge.G6Mi
   axioms: [Quot.sound, propext]
 -/
 #guard_msgs in
-#compare_target mx.coversAt coversAtM frontier_may_differ -- pin
+#compare_target mx.coversAt coversAtM frontier_may_differ
 
 /-! ## Asymmetric data: `p = (3, 7)`, on the generated statements -/
 

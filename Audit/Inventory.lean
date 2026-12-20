@@ -122,6 +122,7 @@ def exampleModules : List Entry := [
     (`Cleap.Bridge.G6OrderB, "step G6 T1: the graph commands, pair route's module imported first"),
     (`Cleap.Bridge.G6T2, "step G6 T2: a number binder with a pair result, and a pair binder with a number result, generated (G7; hand proofs kept as H1 references)"),
     (`Cleap.Bridge.G6Tests, "the tests of step G6 (G6.3, G6.4: owner's bridge part, T3, T4)"),
+    (`Cleap.Bridge.G7Client, "the client of step G7 (criterion 2): the joint route through the public commands, importing only the pair route"),
     (`Cleap.Bridge.G7Regressions, "the permanent regressions of step G7.5 (T1-T3, I4)"),
     (`Cleap.Bridge.G7Tests, "the tests of step G7 (T4-T7, refusals, harness negative)"),
     (`Cleap.Bridge.GeneratedEvidenceTests, ""),

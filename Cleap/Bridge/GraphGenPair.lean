@@ -13,7 +13,8 @@ elaborators** (step G6.3): `#logic_graph` takes the pair route when a public bin
 (`pairRoute?`) and the number route of `GraphGen` otherwise, and records the route
 (`graphRouteExt`); the other two follow the recorded route. Since step G6.3 the joint readers are
 reusable-bridge modules of the library; this module stays apart from `GraphGen` only because it builds
-on them.
+on them. Since step G7 a third route, the **joint route** (section G7 below), reads several public
+binders (pairs and numbers) and at most one private binder after them.
 
 * `#logic_graph q public p`, `p` the query's first leading unknown, of pair type, and its only
   public binder: `q.sel`, `q.body`, `q.opened` (kernel-checked), `q.pub`, `q.env` (the pair binder's

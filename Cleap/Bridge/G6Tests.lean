@@ -183,6 +183,6 @@ atom on the second binder, G5.0's shape, which the joint route now reads.) -/
 error: #logic_graph: the pair's joint readers (as for `#logic_pair_source`) refuse: an atom on fields of two pairs (the joint route reads one pair per atom)
 -/
 #guard_msgs in
-#logic_graph qs public p -- pin
+#logic_graph qs public p
 
 end Cleap.Bridge.G6Tests

@@ -134,14 +134,14 @@ info: 'Cleap.Bridge.G5Query.t3_refused' depends on axioms: [propext]
 info: 'Cleap.Bridge.G7Regressions.t2' depends on axioms: [propext]
 -/
 #guard_msgs in
-#print axioms Cleap.Bridge.G7Regressions.t2 -- pin
+#print axioms Cleap.Bridge.G7Regressions.t2
 /--
 info: 'Cleap.Bridge.G7Regressions.t3' depends on axioms: [propext]
 -/
 #guard_msgs in
-#print axioms Cleap.Bridge.G7Regressions.t3 -- pin
+#print axioms Cleap.Bridge.G7Regressions.t3
 /--
 info: 'Cleap.Bridge.G7Regressions.i4_le' depends on axioms: [propext, Quot.sound]
 -/
 #guard_msgs in
-#print axioms Cleap.Bridge.G7Regressions.i4_le -- pin
+#print axioms Cleap.Bridge.G7Regressions.i4_le

@@ -6,9 +6,9 @@ import Cleap.Bridge.TargetCompare
 # Cleap.Bridge.G6T2: a binder's type and the result's type are independent (step G6, T2)
 
 doc/TASK-G6.md T2; Fable's ruling on T2 (both halves by hand, like G6.5). Two queries with one public
-binder each, whose result type differs from the binder's, proved from library theorems by hand (the
-emitter is not extended: its follow-up is a scalar-result reader and the mixed atom reader, as for
-step G5.4):
+binder each, whose result type differs from the binder's. Since step G7 (doc/TASK-G7.md) both are
+generated (the joint route, with a number result for (b)); the hand proofs below are **H1's
+references only**, compared with the generated statements by `#compare_target`:
 
 * **(a) a number binder, a pair result**:
   `nq := let x : N := free; let p : N × N := free; atom!(x ≤ p.1) &> p`, `x` public, `p` private (the
@@ -16,8 +16,8 @@ step G5.4):
   binder `holeB N.L [0]`, the same one as in `Cleap/Bridge/G6Mixed.lean`.
 * **(b) a pair binder, a number result**: `Cleap.Bridge.G5Pair.pqN :=
   let p : N × N := free; let y : N := free; atom!(p.1 ≤ y) &> y`, `p` public, `y` private: step G5.4's
-  `pq` with the result `y` instead of `(y, y)`. `#logic_pair_source pqN` still refuses it by name (its
-  root is a number guard); its fixture in `Cleap/Bridge/G5Pair.lean` is unchanged.
+  `pq` with the result `y` instead of `(y, y)`. Since G7 `#logic_pair_source pqN` accepts a number
+  guard as the root (`Cleap/Bridge/G5Pair.lean`).
 
 Both conclude the user's statements from D2 (`coversAt_binders_dec`, `soundAt_binders`), and are
 checked on asymmetric data.
@@ -55,28 +55,28 @@ info: nq.sourceA: the answers of `Cleap.Bridge.G6T2.A.nq` are exactly the observ
   let x := free; let p := free; atom!(x ≤ p.1) &> p
 -/
 #guard_msgs in
-#logic_pair_source nq -- pin
+#logic_pair_source nq
 /--
 info: #logic_graph Cleap.Bridge.G6T2.A.nq: public input x : N; private unknowns: p
 observation: the result, of type N × N
 nq.graph: the graph, relating each public input to the results it admits
 -/
 #guard_msgs in
-#logic_graph nq public x -- pin
+#logic_graph nq public x
 /--
 info: #logic_graph_sound Cleap.Bridge.G6T2.A.nq:
   nq.soundAt: at each public input, every result the search represents is in the graph; it holds at every schedule
   the closed soundness is `Cleap.Bridge.G6T2.A.nq.sourceA` (a private binder: no closed claim from the graph)
 -/
 #guard_msgs in
-#logic_graph_sound nq -- pin
+#logic_graph_sound nq
 /--
 info: #logic_graph_covers Cleap.Bridge.G6T2.A.nq at `Cleap.Bridge.defaultSchedule`:
   nq.coversAt: at each public input, every result in the graph is represented, assuming the schedule's resource growth and its solver's progress along a leaf
   the closed coverage is `Cleap.Bridge.G6T2.A.nq.sourceA` (a private binder: no closed claim from the graph)
 -/
 #guard_msgs in
-#logic_graph_covers nq -- pin
+#logic_graph_covers nq
 
 /-- The realisation of the public binding: the number hole on `[0]`. -/
 def Rx : Real (Cleap.Bridge.PairEnv.Binds.nil.snoc (.free : Tm [] .nat)) :=
@@ -199,7 +199,7 @@ info: #compare_target Cleap.Bridge.G6T2.A.nq.graphSound against Cleap.Bridge.G6T
   axioms: [Quot.sound, propext]
 -/
 #guard_msgs in
-#compare_target nq.graphSound graphSoundA -- pin
+#compare_target nq.graphSound graphSoundA
 /--
 info: #compare_target Cleap.Bridge.G6T2.A.nq.graphCovers against Cleap.Bridge.G6T2.A.graphCoversA:
   statement: definitionally equal (default transparency)
@@ -208,7 +208,7 @@ info: #compare_target Cleap.Bridge.G6T2.A.nq.graphCovers against Cleap.Bridge.G6
   axioms: [Quot.sound, propext]
 -/
 #guard_msgs in
-#compare_target nq.graphCovers graphCoversA -- pin
+#compare_target nq.graphCovers graphCoversA
 /--
 info: #compare_target Cleap.Bridge.G6T2.A.nq.soundAt against Cleap.Bridge.G6T2.A.soundAtA:
   statement: definitionally equal (default transparency)
@@ -217,7 +217,7 @@ info: #compare_target Cleap.Bridge.G6T2.A.nq.soundAt against Cleap.Bridge.G6T2.A
   axioms: [Quot.sound, propext]
 -/
 #guard_msgs in
-#compare_target nq.soundAt soundAtA frontier_may_differ -- pin
+#compare_target nq.soundAt soundAtA frontier_may_differ
 /--
 info: #compare_target Cleap.Bridge.G6T2.A.nq.coversAt against Cleap.Bridge.G6T2.A.coversAtA:
   statement: definitionally equal (default transparency)
@@ -226,7 +226,7 @@ info: #compare_target Cleap.Bridge.G6T2.A.nq.coversAt against Cleap.Bridge.G6T2.
   axioms: [Quot.sound, propext]
 -/
 #guard_msgs in
-#compare_target nq.coversAt coversAtA frontier_may_differ -- pin
+#compare_target nq.coversAt coversAtA frontier_may_differ
 
 theorem covers37 : ∃ σ, Dom nq.ctx (iface [0]) σ ∧ numAt σ [0] = Val.ofNat 2 ∧
     LateRep nq.ctx defaultSchedule nq.L scalarView σ (.pair (Val.ofNat 3) (Val.ofNat 7)) :=
@@ -278,21 +278,21 @@ observation: the result, of type N
 G5Pair.pqN.graph: the graph, relating each public input to the results it admits
 -/
 #guard_msgs in
-#logic_graph G5Pair.pqN public p -- pin
+#logic_graph G5Pair.pqN public p
 /--
 info: #logic_graph_sound Cleap.Bridge.G5Pair.pqN:
   G5Pair.pqN.soundAt: at each public input, every result the search represents is in the graph; it holds at every schedule
   the closed soundness is `Cleap.Bridge.G5Pair.pqN.sourceA` (a private binder: no closed claim from the graph)
 -/
 #guard_msgs in
-#logic_graph_sound G5Pair.pqN -- pin
+#logic_graph_sound G5Pair.pqN
 /--
 info: #logic_graph_covers Cleap.Bridge.G5Pair.pqN at `Cleap.Bridge.defaultSchedule`:
   G5Pair.pqN.coversAt: at each public input, every result in the graph is represented, assuming the schedule's resource growth and its solver's progress along a leaf
   the closed coverage is `Cleap.Bridge.G5Pair.pqN.sourceA` (a private binder: no closed claim from the graph)
 -/
 #guard_msgs in
-#logic_graph_covers G5Pair.pqN -- pin
+#logic_graph_covers G5Pair.pqN
 
 /-- The result `y`, under `y` and `p`. -/
 def eB : Tm [.nat, .pair .nat .nat] .nat := .var .here
@@ -382,7 +382,7 @@ info: #compare_target Cleap.Bridge.G5Pair.pqN.graphSound against Cleap.Bridge.G6
   axioms: [Quot.sound, propext]
 -/
 #guard_msgs in
-#compare_target G5Pair.pqN.graphSound graphSoundB through Cleap.Bridge.G5Pair -- pin
+#compare_target G5Pair.pqN.graphSound graphSoundB through Cleap.Bridge.G5Pair
 /--
 info: #compare_target Cleap.Bridge.G5Pair.pqN.graphCovers against Cleap.Bridge.G6T2.B.graphCoversB:
   statement: definitionally equal (default transparency)
@@ -391,7 +391,7 @@ info: #compare_target Cleap.Bridge.G5Pair.pqN.graphCovers against Cleap.Bridge.G
   axioms: [Quot.sound, propext]
 -/
 #guard_msgs in
-#compare_target G5Pair.pqN.graphCovers graphCoversB through Cleap.Bridge.G5Pair -- pin
+#compare_target G5Pair.pqN.graphCovers graphCoversB through Cleap.Bridge.G5Pair
 /--
 info: #compare_target Cleap.Bridge.G5Pair.pqN.soundAt against Cleap.Bridge.G6T2.B.soundAtB:
   statement: definitionally equal (default transparency)
@@ -400,7 +400,7 @@ info: #compare_target Cleap.Bridge.G5Pair.pqN.soundAt against Cleap.Bridge.G6T2.
   axioms: [Quot.sound, propext]
 -/
 #guard_msgs in
-#compare_target G5Pair.pqN.soundAt soundAtB frontier_may_differ through Cleap.Bridge.G5Pair -- pin
+#compare_target G5Pair.pqN.soundAt soundAtB frontier_may_differ through Cleap.Bridge.G5Pair
 /--
 info: #compare_target Cleap.Bridge.G5Pair.pqN.coversAt against Cleap.Bridge.G6T2.B.coversAtB:
   statement: definitionally equal (default transparency)
@@ -413,7 +413,7 @@ info: #compare_target Cleap.Bridge.G5Pair.pqN.coversAt against Cleap.Bridge.G6T2
   axioms: [Quot.sound, propext]
 -/
 #guard_msgs in
-#compare_target G5Pair.pqN.coversAt coversAtB frontier_may_differ through Cleap.Bridge.G5Pair -- pin
+#compare_target G5Pair.pqN.coversAt coversAtB frontier_may_differ through Cleap.Bridge.G5Pair
 
 /-- At `p = (3, 7)`, `y = 5` is a value (`3 ≤ 5`)... -/
 theorem graph5 : selGraph [⟨0, .pair .nat .nat⟩] bodyB (.pair (Val.ofNat 3) (Val.ofNat 7), ()) (Val.ofNat 5) :=

@@ -127,7 +127,7 @@ result: keeps the realisation
 registered as `source`
 -/
 #guard_msgs in
-#logic_pair_source qm -- pin
+#logic_pair_source qm
 /--
 info: #logic_graph Cleap.Bridge.G6OrderA.qm: 2 public binder(s), in source order (step G7; the joint route): p (leading unknown 0, the pair hole on [0], read by `pairAt`), x (leading unknown 1, the number hole on [1], read by `numAt`)
 private binder: none
@@ -142,14 +142,14 @@ added: [Cleap.Bridge.G6OrderA.qm.sel,
  Cleap.Bridge.G6OrderA.qm.pubTyped]
 -/
 #guard_msgs in
-#logic_graph qm public p x -- pin
+#logic_graph qm public p x
 /--
 info: #logic_graph_sound Cleap.Bridge.G6OrderA.qm: the joint route, 2 public binder(s); one application of `Cleap.Bridge.Graph.graphSound_of_readers` to the joint readers; the user's statement by D2 (`soundAt_binders`)
   qm.soundOfGraph: the closed soundness, by hiding the input
 added: [Cleap.Bridge.G6OrderA.qm.graphSound, Cleap.Bridge.G6OrderA.qm.soundAt, Cleap.Bridge.G6OrderA.qm.soundOfGraph]
 -/
 #guard_msgs in
-#logic_graph_sound qm -- pin
+#logic_graph_sound qm
 /--
 info: #logic_graph_covers Cleap.Bridge.G6OrderA.qm at Cleap.Bridge.defaultSchedule: the joint route, 2 public binder(s); one application of `Cleap.Bridge.Graph.graphCovers_of_readers` to the joint readers, which keep the valuation (`Keeps`), from the schedule facts `Cleap.Bridge.defaultSchedule_resource` and `Cleap.Bridge.defaultSchedule_leaf`; the user's statement by D2 (`coversAt_binders_dec`)
   qm.coveredOfGraph: the closed coverage, by hiding the input
@@ -158,7 +158,7 @@ added: [Cleap.Bridge.G6OrderA.qm.graphCovers,
  Cleap.Bridge.G6OrderA.qm.coveredOfGraph]
 -/
 #guard_msgs in
-#logic_graph_covers qm -- pin
+#logic_graph_covers qm
 
 end
 

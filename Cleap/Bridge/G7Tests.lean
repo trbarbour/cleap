@@ -45,7 +45,7 @@ result: keeps the realisation
 registered as `source`
 -/
 #guard_msgs in
-#logic_pair_source mxr -- pin
+#logic_pair_source mxr
 /--
 info: #logic_graph Cleap.Bridge.G7Tests.mxr: 2 public binder(s), in source order (step G7; the joint route): x (leading unknown 0, the number hole on [0], read by `numAt`), p (leading unknown 1, the pair hole on [1], read by `pairAt`)
 private binder: none
@@ -60,14 +60,14 @@ added: [Cleap.Bridge.G7Tests.mxr.sel,
  Cleap.Bridge.G7Tests.mxr.pubTyped]
 -/
 #guard_msgs in
-#logic_graph mxr public x p -- pin
+#logic_graph mxr public x p
 /--
 info: #logic_graph_sound Cleap.Bridge.G7Tests.mxr: the joint route, 2 public binder(s); one application of `Cleap.Bridge.Graph.graphSound_of_readers` to the joint readers; the user's statement by D2 (`soundAt_binders`)
   mxr.soundOfGraph: the closed soundness, by hiding the input
 added: [Cleap.Bridge.G7Tests.mxr.graphSound, Cleap.Bridge.G7Tests.mxr.soundAt, Cleap.Bridge.G7Tests.mxr.soundOfGraph]
 -/
 #guard_msgs in
-#logic_graph_sound mxr -- pin
+#logic_graph_sound mxr
 /--
 info: #logic_graph_covers Cleap.Bridge.G7Tests.mxr at Cleap.Bridge.defaultSchedule: the joint route, 2 public binder(s); one application of `Cleap.Bridge.Graph.graphCovers_of_readers` to the joint readers, which keep the valuation (`Keeps`), from the schedule facts `Cleap.Bridge.defaultSchedule_resource` and `Cleap.Bridge.defaultSchedule_leaf`; the user's statement by D2 (`coversAt_binders_dec`)
   mxr.coveredOfGraph: the closed coverage, by hiding the input
@@ -76,7 +76,7 @@ added: [Cleap.Bridge.G7Tests.mxr.graphCovers,
  Cleap.Bridge.G7Tests.mxr.coveredOfGraph]
 -/
 #guard_msgs in
-#logic_graph_covers mxr -- pin
+#logic_graph_covers mxr
 
 /-- The user's statements, in the source order of the binders: `x`, then the pair's two fields. -/
 example : type_of% @mxr.coversAt = ∀ (x p₁ p₂ : Nat) (v : Val (.pair .nat .nat)),
@@ -122,7 +122,7 @@ added: [Cleap.Bridge.G7Tests.tA.sel,
  Cleap.Bridge.G7Tests.tA.pubTyped]
 -/
 #guard_msgs in
-#logic_graph tA public x z -- pin
+#logic_graph tA public x z
 /--
 info: #logic_graph Cleap.Bridge.G7Tests.tB: 2 public binder(s), in source order (step G7; the joint route): z (leading unknown 0, the number hole on [0], read by `numAt`), x (leading unknown 1, the number hole on [1], read by `numAt`)
 private binder: one, the pair hole on [2] (realised by the extension rule, `realises_priv`)
@@ -137,7 +137,7 @@ added: [Cleap.Bridge.G7Tests.tB.sel,
  Cleap.Bridge.G7Tests.tB.pubTyped]
 -/
 #guard_msgs in
-#logic_graph tB public z x -- pin
+#logic_graph tB public z x
 #logic_graph_sound tA
 #logic_graph_covers tA
 #logic_graph_sound tB
@@ -222,7 +222,7 @@ result: keeps the realisation
 registered as `source`
 -/
 #guard_msgs in
-#logic_pair_source t5 -- pin
+#logic_pair_source t5
 /--
 info: #logic_graph Cleap.Bridge.G7Tests.t5: 1 public binder(s), in source order (step G7; the joint route): x (leading unknown 0, the number hole on [0], read by `numAt`)
 private binder: one, the pair hole on [1] (realised by the extension rule, `realises_priv`)
@@ -237,7 +237,7 @@ added: [Cleap.Bridge.G7Tests.t5.sel,
  Cleap.Bridge.G7Tests.t5.pubTyped]
 -/
 #guard_msgs in
-#logic_graph t5 public x -- pin
+#logic_graph t5 public x
 
 set_option linter.unusedVariables false in
 @[logic] def t5m : N × N := let x : N := free; let p : N × N := free; atom!(x + 0 * p.1 ≤ x + 4) &> p
@@ -249,7 +249,7 @@ error: #logic_pair_source: the posted atom's terms are not the source operands i
   []
 -/
 #guard_msgs in
-#logic_pair_source t5m -- pin
+#logic_pair_source t5m
 
 /-! ## T6: a recognised joint request whose proof fails keeps its own error (H2) -/
 
@@ -269,7 +269,7 @@ error: #logic_graph_covers: the coverage of `Cleap.Bridge.G7Tests.t6` from the j
     False
 -/
 #guard_msgs in
-#logic_graph_covers t6 -- pin
+#logic_graph_covers t6
 
 -- Nothing of it is left.
 /-- info: [false, false] -/
@@ -283,7 +283,7 @@ error: #logic_graph_covers: the coverage of `Cleap.Bridge.G7Tests.t6` from the j
 info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraphCovers`: the injected kernel failure at its checkpoint "readers" left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 2 declarations
 -/
 #guard_msgs in
-#e8_rollback command Cleap.Bridge.GraphGenPair.elabLogicGraphCovers at "readers" in -- pin
+#e8_rollback command Cleap.Bridge.GraphGenPair.elabLogicGraphCovers at "readers" in
 #logic_graph_covers t6
 
 /-! ## Refusals by name -/
@@ -297,7 +297,7 @@ info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraphCovers`: the in
 error: #logic_graph: `Cleap.Bridge.G7Tests.two` has 2 private leading unknowns: the joint route (step G7, H7) reads one private binder after the public ones; a second private unknown is not read
 -/
 #guard_msgs in
-#logic_graph two public p -- pin
+#logic_graph two public p
 
 set_option linter.unusedVariables false in
 /-- A public binder after a private one. -/
@@ -308,7 +308,7 @@ set_option linter.unusedVariables false in
 error: #logic_graph: the public binders [p] are not the query's first leading unknowns: on the joint route (step G7) a public binder after a private one is not read
 -/
 #guard_msgs in
-#logic_graph late public p -- pin
+#logic_graph late public p
 
 /-- Fields of two pairs in one atom. -/
 @[logic] def twoP : N × N := let p : N × N := free; let r : N × N := free; atom!(p.1 ≤ r.1) &> p
@@ -317,7 +317,7 @@ error: #logic_graph: the public binders [p] are not the query's first leading un
 error: #logic_graph: the pair's joint readers (as for `#logic_pair_source`) refuse: an atom on fields of two pairs (the joint route reads one pair per atom)
 -/
 #guard_msgs in
-#logic_graph twoP public p -- pin
+#logic_graph twoP public p
 
 /-! ## G7.1: the harness refuses a wrong target -/
 
@@ -332,6 +332,6 @@ against
   KicsLean.Graph.GraphSound mxr.graph (CandRep mxr.ctx mxr.L scalarView)
 -/
 #guard_msgs in
-#compare_target t6.graphSound wrong -- pin
+#compare_target t6.graphSound wrong
 
 end Cleap.Bridge.G7Tests
