@@ -1239,6 +1239,12 @@ structure LiftOwner where
   /-- Projections the lift reads in an `atom!` operand as the owner's structural projections of
   an unopened value (step P11.0, Fable's ruling 1): `(Prod.fst, Prod.L.fstP)`. -/
   projections : List (Name × Name) := []
+  /-- **The owner's bridge part** (step G6.3, Fable's ruling on the owner scan): reusable-bridge
+  modules that may export instances of *bridge-declared* classes on the lift (the pair's
+  `HoleScalar`, whose class the owner's generator-category modules cannot import under H3). Not
+  part of `modules`: Y7's check and the owner's messages read only those. An instance of a runtime
+  or generator class here is still outside the owner. -/
+  bridgeModules : List Name := []
 
 /-- Types whose lift one library owner has (step P2.1; public and internal modules, step P6.5). -/
 def liftOwners : List LiftOwner :=
@@ -1247,7 +1253,8 @@ def liftOwners : List LiftOwner :=
        `Cleap.Std.ProdModel, `Cleap.Std.ProdInst, `Cleap.Std.ProdBranch,
        `Cleap.Std.ProdDemand, `Cleap.Std.ProdGen, `Cleap.Std.ProdProj,
        `Cleap.Std.ProdLegal, `Cleap.Std.ProdProjSem],
-     projections := [(``Prod.fst, `Prod.L.fstP), (``Prod.snd, `Prod.L.sndP)] },
+     projections := [(``Prod.fst, `Prod.L.fstP), (``Prod.snd, `Prod.L.sndP)],
+     bridgeModules := [`Cleap.Bridge.PairEnvKit] },
    -- Step E3 (doc/TASK-E3.md H8): the lifted bits have one owner.
    { type := ``Bool, publicModule := `Cleap.Std.Bool, derivingModule := `Cleap.Std.Bool,
      modules := [`Cleap.Std.Bool] }]

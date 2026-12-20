@@ -110,6 +110,9 @@ migrated=(
   'Cleap/Bridge/G4Tutorial.lean'
   # Step G5 (doc/TASK-G5.md): a private witness beside a public input.
   'Cleap/Bridge/PairEnvAtomMixed.lean' 'Cleap/Bridge/G5Query.lean' 'Cleap/Bridge/G5Pair.lean'
+  # Step G6 (doc/TASK-G6.md): one representation of a public binder.
+  'Cleap/Bridge/Binder.lean' 'Cleap/Bridge/G6Tests.lean' 'Cleap/Bridge/BitType.lean'
+  'Cleap/Bridge/G6OrderA.lean' 'Cleap/Bridge/G6OrderB.lean' 'Cleap/Bridge/G6Mixed.lean' 'Cleap/Bridge/G6T2.lean'
   # Step NEG3 (doc/TASK-NEG3.md): what a complement is.
   'KicsLean/Complement.lean' 'Cleap/Meta/NegClaim.lean' 'Cleap/Bridge/NEG3Complement.lean'
   # Step NEG4 (doc/TASK-NEG4.md): certified negative answers, absence, the runtime atom.

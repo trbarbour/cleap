@@ -1328,43 +1328,7 @@ theorem NumSel.rootsAre_setNats (r : List Nat → GTerm) : ∀ {ns : NumSel} (xs
       (NumSel.rootsAre_setNats r xs hnd'.2) fun p hp => ?_⟩
     exact PairComplete.upd_agree hnd'.1 _ _ p hp
 
-section UserN
-
-variable {α β : Type} [KicsLean.NonDet α] [KicsLean.Normalize α] [KicsLean.Semantics α β]
-  [KicsLean.Simulates α β] [TermTyping α β] [KicsLean.BranchTerm α β]
-
-/-- **A2, the user's soundness at several inputs**: every value a candidate represents at a
-valuation whose public roots decode to the input numerals `xs` is in the user's graph there. -/
-theorem soundAtN {S : TypingCtx} {ns : NumSel} {Q : Tm (Sel.ctx (NumSel.sel ns) []) .nat}
-    {P : Program α} {view : Valuation → β → Option (Val .nat)}
-    (h : GraphSound (queryN ns Q) (CandRep S P view)) {xs : NumSel.Nats ns} {σ : Valuation}
-    {v : Val .nat} (hx : NumSel.DecodesTo ns σ xs) (hr : CandRep S P view σ v) :
-    selGraph (NumSel.sel ns) Q (NumSel.vals ns xs) v := by
-  rw [← NumSel.decode_eq hx, ← srcGraphN_iff]
-  exact h σ σ v (Interface.Agree.refl _ σ) hr
-
-/-- **A2, the user's coverage at several inputs**: every value of the user's graph at the input
-numerals `xs` is represented late (`LateRep`, kept whole) at a valuation of the domain whose public
-roots are those numerals. -/
-theorem coversAtN {S : TypingCtx} {ns : NumSel} {Q : Tm (Sel.ctx (NumSel.sel ns) []) .nat}
-    {sch : KicsLean.ISchedule} {P : Program α} {view : Valuation → β → Option (Val .nat)}
-    (hS : NatOnly S) (hnd : (NumSel.roots ns).Nodup)
-    (hp : ∀ p ∈ NumSel.roots ns, S p = some (.data .nat))
-    (h : GraphCovers (Dom S (ifaceN ns)) (queryN ns Q) (LateRep S sch P view))
-    (xs : NumSel.Nats ns) {v : Val .nat} (hg : selGraph (NumSel.sel ns) Q (NumSel.vals ns xs) v) :
-    ∃ σ, Dom S (ifaceN ns) σ ∧ NumSel.RootsAre ns σ xs ∧ LateRep S sch P view σ v := by
-  let r := NumSel.setNats (fun _ => gn 0) ns xs
-  have hr : RootsOK S r := NumSel.rootsOK_setNats (PairComplete.rootsOK_zero hS) xs hp
-  have hD : Dom S (ifaceN ns) (val r) :=
-    ⟨⟨AtomPaired.coherent_val r, PairComplete.wellTyped_val hr⟩, canonOn_val _ r⟩
-  have hR := NumSel.rootsAre_setNats (fun _ => gn 0) xs hnd
-  have hgr : srcGraphN ns Q (val r) v := by
-    rw [srcGraphN_iff, NumSel.decode_eq (NumSel.decodesTo_of_rootsAre hR)]
-    exact hg
-  obtain ⟨σ, hA, hag, hrep⟩ := h _ ⟨_, hD, Interface.Agree.refl _ _⟩ v hgr
-  exact ⟨σ, hA, hR.congr fun p hp => hag _ (mem_ifaceN hp), hrep⟩
-
-end UserN
+-- `soundAtN` and `coversAtN` (A2) are corollaries of D2 since step G6.2: `Cleap/Bridge/Binder.lean`.
 
 /-! ## G2.4: the closed capabilities from the open ones (A7, A8, A9; B3)
 
@@ -1569,10 +1533,6 @@ end Report
 #guard_msgs in #print axioms sourceSound_of_graphSound_openN
 /-- info: 'Cleap.Bridge.Graph.covered_of_graphCovers_openN' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms covered_of_graphCovers_openN
-/-- info: 'Cleap.Bridge.Graph.soundAtN' depends on axioms: [propext] -/
-#guard_msgs in #print axioms soundAtN
-/-- info: 'Cleap.Bridge.Graph.coversAtN' depends on axioms: [propext] -/
-#guard_msgs in #print axioms coversAtN
 /-- info: 'Cleap.Bridge.Graph.snd_of_open' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms snd_of_open
 /-- info: 'Cleap.Bridge.Graph.cmpF_of_open' depends on axioms: [propext, Quot.sound] -/

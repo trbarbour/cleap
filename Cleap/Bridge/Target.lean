@@ -1,4 +1,5 @@
 import Cleap
+import Cleap.Bridge.BitType
 
 /-!
 # Cleap.Bridge.Target: the generated side of step S2 (doc/TASK-S2.md, V1, V4, V5)
@@ -28,11 +29,7 @@ namespace Cleap.Bridge
 
 open KicsLean (Valuation Sem Semantics choose ID Constraint NonDet Supply)
 
-/-- The user's two-constant type, connected to the runtime as `KicsLean.Bool.L`. -/
-inductive Bit where
-  | zero
-  | one
-  deriving DecidableEq, Repr, Inhabited, Lifted
+-- `Bit` itself is declared in `Cleap.Bridge.BitType` (step G6.3: a library module owns it).
 
 /-! ## The meaning of generated values, per constructor -/
 

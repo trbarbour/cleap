@@ -140,10 +140,10 @@ example : type_of% @relW.soundAt = ∀ (x y : Nat) (σ : Valuation) (v : Val .na
 @[logic] def regQ : N := let x : N := free; atom!(2 ≤ x) &> x
 
 /--
-info: rollback: command `Cleap.Bridge.GraphGen.elabLogicGraph`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 12 declarations
+info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 12 declarations
 -/
 #guard_msgs in
-#e8_rollback command Cleap.Bridge.GraphGen.elabLogicGraph in
+#e8_rollback command Cleap.Bridge.GraphGenPair.elabLogicGraph in
 #logic_graph regQ public x
 /--
 info: #logic_graph Cleap.Bridge.U1Tests.regQ: public input x : N; private unknowns: none
@@ -151,7 +151,7 @@ observation: the result, of type N
 regQ.graph: the graph, relating each public input to the results it admits
 regQ.graph_iff: at the input x, the result v is in the graph exactly when 2 ≤ x ∧ v = Val.ofNat x
 ---
-info: registration: command `Cleap.Bridge.GraphGen.elabLogicGraph`: recorded 12, types 0, source 0, auxiliaries 0, known 0, remainder 0
+info: registration: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: recorded 12, types 0, source 0, auxiliaries 0, known 0, remainder 0
   recorded Cleap.Bridge.U1Tests.regQ.T (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.U1Tests.regQ.body (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.U1Tests.regQ.graph (Cleap.Meta.generatedExt)
@@ -166,20 +166,20 @@ info: registration: command `Cleap.Bridge.GraphGen.elabLogicGraph`: recorded 12,
   recorded Cleap.Bridge.U1Tests.regQ.toRef_eq (Cleap.Meta.generatedProofExt)
 -/
 #guard_msgs in
-#registration_check command Cleap.Bridge.GraphGen.elabLogicGraph in
+#registration_check command Cleap.Bridge.GraphGenPair.elabLogicGraph in
 #logic_graph regQ public x
 /--
-info: rollback: command `Cleap.Bridge.GraphGen.elabLogicGraphSound`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 5 declarations
+info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraphSound`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 5 declarations
 -/
 #guard_msgs in
-#e8_rollback command Cleap.Bridge.GraphGen.elabLogicGraphSound in
+#e8_rollback command Cleap.Bridge.GraphGenPair.elabLogicGraphSound in
 #logic_graph_sound regQ
 /--
 info: #logic_graph_sound Cleap.Bridge.U1Tests.regQ:
   regQ.soundAt: at each public input, every result the search represents is in the graph; it holds at every schedule
   regQ.soundAtRead: the same, read through regQ.graph_iff
 ---
-info: registration: command `Cleap.Bridge.GraphGen.elabLogicGraphSound`: recorded 5, types 0, source 0, auxiliaries 0, known 0, remainder 0
+info: registration: command `Cleap.Bridge.GraphGenPair.elabLogicGraphSound`: recorded 5, types 0, source 0, auxiliaries 0, known 0, remainder 0
   recorded Cleap.Bridge.U1Tests.regQ.graphSound (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.U1Tests.regQ.snd (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.U1Tests.regQ.sndAt (Cleap.Meta.generatedProofExt)
@@ -187,20 +187,20 @@ info: registration: command `Cleap.Bridge.GraphGen.elabLogicGraphSound`: recorde
   recorded Cleap.Bridge.U1Tests.regQ.soundAtRead (Cleap.Meta.generatedProofExt)
 -/
 #guard_msgs in
-#registration_check command Cleap.Bridge.GraphGen.elabLogicGraphSound in
+#registration_check command Cleap.Bridge.GraphGenPair.elabLogicGraphSound in
 #logic_graph_sound regQ
 /--
-info: rollback: command `Cleap.Bridge.GraphGen.elabLogicGraphCovers`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 5 declarations
+info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraphCovers`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 5 declarations
 -/
 #guard_msgs in
-#e8_rollback command Cleap.Bridge.GraphGen.elabLogicGraphCovers in
+#e8_rollback command Cleap.Bridge.GraphGenPair.elabLogicGraphCovers in
 #logic_graph_covers regQ
 /--
 info: #logic_graph_covers Cleap.Bridge.U1Tests.regQ at `Cleap.Bridge.defaultSchedule`:
   regQ.coversAt: at each public input, every result in the graph is represented, assuming the schedule's resource growth and its solver's progress along a leaf
   regQ.coversAtRead: the same, read through regQ.graph_iff
 ---
-info: registration: command `Cleap.Bridge.GraphGen.elabLogicGraphCovers`: recorded 5, types 0, source 0, auxiliaries 0, known 0, remainder 0
+info: registration: command `Cleap.Bridge.GraphGenPair.elabLogicGraphCovers`: recorded 5, types 0, source 0, auxiliaries 0, known 0, remainder 0
   recorded Cleap.Bridge.U1Tests.regQ.cmpAt (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.U1Tests.regQ.cmpF (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.U1Tests.regQ.coversAt (Cleap.Meta.generatedProofExt)
@@ -208,7 +208,7 @@ info: registration: command `Cleap.Bridge.GraphGen.elabLogicGraphCovers`: record
   recorded Cleap.Bridge.U1Tests.regQ.graphCovers (Cleap.Meta.generatedProofExt)
 -/
 #guard_msgs in
-#registration_check command Cleap.Bridge.GraphGen.elabLogicGraphCovers in
+#registration_check command Cleap.Bridge.GraphGenPair.elabLogicGraphCovers in
 #logic_graph_covers regQ
 
 /-! ## T3: a claim missing for want of the solver's progress along a leaf -/

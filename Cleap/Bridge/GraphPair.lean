@@ -220,16 +220,16 @@ the pair the program's own hole reads at its root), the graph is the user's `sel
 
 section User
 
-variable {α β : Type} [KicsLean.NonDet α] [KicsLean.Normalize α] [KicsLean.Semantics α β]
-  [KicsLean.Simulates α β] [TermTyping α β] [BranchTerm α β] {c : Ty} [Faithful β c]
+-- Step G6.2: over any representation `Rep` (D2), not only the candidates' and the late one.
+variable {c : Ty}
 
 /-- **M3, soundness, as the user reads it**: wherever the input decodes to `u`, a represented value
 is in the user's graph at `u`. -/
-theorem soundAt_env {S : KicsLean.TypingCtx} {s : Sel} {X : Interface}
+theorem soundAt_env {s : Sel} {X : Interface}
     {env : Nat → Valuation → Env (Sel.ctx s [])} (hX : EnvReads X env) {Q : Tm (Sel.ctx s []) c}
-    {dec : Valuation → Sel.PEnv s} (henv : ∀ σ, env 0 σ = Sel.extend s (dec σ) .nil) {P : Program α}
-    (h : GraphSound (envQuery X env hX Q) (CandRep S P scalarView)) :
-    ∀ u σ v, dec σ = u → CandRep S P scalarView σ v → selGraph s Q u v := by
+    {dec : Valuation → Sel.PEnv s} (henv : ∀ σ, env 0 σ = Sel.extend s (dec σ) .nil)
+    {Rep : Valuation → Val c → Prop} (h : GraphSound (envQuery X env hX Q) Rep) :
+    ∀ u σ v, dec σ = u → Rep σ v → selGraph s Q u v := by
   intro u σ v hu hr
   obtain ⟨ht, hd⟩ := h σ σ v (Interface.Agree.refl _ σ) hr
   exact ⟨ht, hu ▸ henv σ ▸ hd⟩
@@ -239,11 +239,11 @@ the user's graph is represented late at a valuation of the domain whose input de
 theorem coversAt_env {S : KicsLean.TypingCtx} {s : Sel} {X : Interface}
     {env : Nat → Valuation → Env (Sel.ctx s [])} (hX : EnvReads X env) {Q : Tm (Sel.ctx s []) c}
     {dec : Valuation → Sel.PEnv s} (henv : ∀ σ, env 0 σ = Sel.extend s (dec σ) .nil)
-    (hdec : ∀ σ τ, X.Agree σ τ → dec σ = dec τ) {sch : ISchedule} {P : Program α}
-    (h : GraphCovers (Dom S X) (envQuery X env hX Q) (LateRep S sch P scalarView))
+    (hdec : ∀ σ τ, X.Agree σ τ → dec σ = dec τ) {Rep : Valuation → Val c → Prop}
+    (h : GraphCovers (Dom S X) (envQuery X env hX Q) Rep)
     {u : Sel.PEnv s} (hdom : ∃ σ, Dom S X σ ∧ dec σ = u) :
     ∀ v, selGraph s Q u v →
-      ∃ σ, Dom S X σ ∧ dec σ = u ∧ LateRep S sch P scalarView σ v := by
+      ∃ σ, Dom S X σ ∧ dec σ = u ∧ Rep σ v := by
   intro v ⟨ht, hd⟩
   obtain ⟨σ₀, hD, hu⟩ := hdom
   obtain ⟨σ, hσ, hag, hr⟩ := h σ₀ (KicsLean.NegProjection.public_of_mem X hD) v ⟨ht, henv σ₀ ▸ hu ▸ hd⟩

@@ -55,8 +55,9 @@ error: #logic_pair_source: an atom whose term is not the projected value
 -/
 #guard_msgs in
 #logic_pair_source pq
+-- Since step G6.4 (T3) the graph request's refusal carries its own command's name.
 /--
-error: #logic_pair_source: an atom whose term is not the projected value
+error: #logic_graph: the pair's joint readers (as for `#logic_pair_source`) refuse: an atom whose term is not the projected value
 -/
 #guard_msgs in
 #logic_graph pq public p

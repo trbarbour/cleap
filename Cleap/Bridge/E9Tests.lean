@@ -1,6 +1,8 @@
 import Cleap.Bridge.E8Tests
 import Cleap.Bridge.G4Query
 import Cleap.Bridge.B8Client
+import Cleap.Bridge.PairEnvAtomMixed
+import Cleap.Bridge.G6Tests
 import Cleap.Bridge.R1Tests
 -- These tests pin the long reports (step U1.3: the short mode is the default).
 set_option cleap.messages.long true
@@ -42,9 +44,7 @@ set_option guard_msgs.diff false
 /-! ## E9.1: the registration audit sees the pair elaborators -/
 
 /--
-info: registration: every imported module of `Cleap.Meta` and every `Cleap.Bridge.*Gen*` module that declares an entry point is enumerated (3 of them outside the library list: [Cleap.Bridge.GraphGenPair,
- Cleap.Meta.PairEnvEmit,
- Cleap.Bridge.NegTableGen])
+info: registration: every imported module of `Cleap.Meta` and every `Cleap.Bridge.*Gen*` module that declares an entry point is enumerated (1 of them outside the library list: [Cleap.Bridge.NegTableGen])
 -/
 #guard_msgs in
 #registration_scope
@@ -103,7 +103,7 @@ info: registration: command `Cleap.Meta.PairEnvEmit.elabLogicPairSource`: record
 /-! ### The enumeration and its completeness -/
 
 /--
-info: 51 entry points:
+info: 48 entry points:
   attribute logic_capability
   attribute logic_evidence
   attribute logic_narrowing
@@ -136,12 +136,9 @@ info: 51 entry points:
   command Cleap.Meta.elabLogicMutual
   command Cleap.Meta.elabLogicTier
   command Cleap.Meta.elabLogicTyping
-  command Cleap.Bridge.GraphGen.elabLogicGraph
-  command Cleap.Bridge.GraphGen.elabLogicGraphCovers
-  command Cleap.Bridge.GraphGen.elabLogicGraphSound
-  command Cleap.Bridge.GraphGenPair.elabLogicGraphCoversPair
-  command Cleap.Bridge.GraphGenPair.elabLogicGraphPair
-  command Cleap.Bridge.GraphGenPair.elabLogicGraphSoundPair
+  command Cleap.Bridge.GraphGenPair.elabLogicGraph
+  command Cleap.Bridge.GraphGenPair.elabLogicGraphCovers
+  command Cleap.Bridge.GraphGenPair.elabLogicGraphSound
   command Cleap.Bridge.NegTableGen.elabLogicNegShow
   command Cleap.Bridge.NegTableGen.elabLogicNegTable
   command Cleap.Bridge.Printer.elabLogicPrint
@@ -160,7 +157,7 @@ info: 51 entry points:
 #registration_entry_points
 
 /--
-info: registration: all 51 entry points of the generator have a passing registration fixture; 0 known unrecorded declarations, all met
+info: registration: all 48 entry points of the generator have a passing registration fixture; 0 known unrecorded declarations, all met
 -/
 #guard_msgs in
 #registration_complete
@@ -168,13 +165,13 @@ info: registration: all 51 entry points of the generator have a passing registra
 /-! ## E9.2: rollback, at the end and inside the pair elaborators -/
 
 /--
-info: rollback: all 18 generators that emit several declarations, and the 3 that emit one, leave nothing after an injected failure, and a retry succeeds
+info: rollback: all 15 generators that emit several declarations, and the 3 that emit one, leave nothing after an injected failure, and a retry succeeds
 -/
 #guard_msgs in
 #e8_rollback_complete
 
 /--
-info: rollback: all 7 injection points inside 5 generators leave nothing after an injected failure, and a retry succeeds
+info: rollback: all 8 injection points inside 5 generators leave nothing after an injected failure, and a retry succeeds
 -/
 #guard_msgs in
 #e9_injection_complete

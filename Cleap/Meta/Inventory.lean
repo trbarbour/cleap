@@ -239,6 +239,8 @@ def generatorModules : List Entry := [
 
 /-- The reusable bridge's modules. -/
 def bridgeModules : List Entry := [
+    (`Cleap.Bridge.Binder, "the typed public binder of step G6 (D1, D2): laws, selections, the number and pair instances"),
+    (`Cleap.Bridge.BitType, "the type `Bit` and its encoding, owned by the library since step G6.3 (the pair readers have rules for it)"),
     (`Cleap.Bridge.CaseRec, ""),
     (`Cleap.Bridge.CaseRecIndexed, ""),
     (`Cleap.Bridge.CheckedOp, ""),
@@ -249,6 +251,8 @@ def bridgeModules : List Entry := [
     (`Cleap.Bridge.FaithfulProd, ""),
     (`Cleap.Bridge.Graph, ""),
     (`Cleap.Bridge.GraphGen, "the generator commands `#logic_graph`, `#logic_graph_sound`, `#logic_graph_covers` (steps G1.3, G2); imports the bridge"),
+    (`Cleap.Bridge.GraphGenPair, "the pair route of the graph commands (steps G4, G6)"),
+    (`Cleap.Bridge.GraphPair, "the graph of an environment query from readers (steps G4, G5)"),
     (`Cleap.Bridge.GraphRead, "the readable graph: deterministic bodies evaluated to an approximant, atoms read as arithmetic (step U1.4)"),
     (`Cleap.Bridge.NEG4Absence, ""),
     (`Cleap.Bridge.NoAtomRules, ""),
@@ -257,6 +261,13 @@ def bridgeModules : List Entry := [
     (`Cleap.Bridge.PairChecked, ""),
     (`Cleap.Bridge.PairComplete, ""),
     (`Cleap.Bridge.PairCompleteF, ""),
+    (`Cleap.Bridge.PairEnv, "reusable since step G6.3"),
+    (`Cleap.Bridge.PairEnvAtom, "reusable since step G6.3"),
+    (`Cleap.Bridge.PairEnvAtomMixed, "the mixed atom reader of step G5.4; reusable since step G6.3"),
+    (`Cleap.Bridge.PairEnvGuard, "reusable since step G6.3"),
+    (`Cleap.Bridge.PairEnvJoint, "reusable since step G6.3"),
+    (`Cleap.Bridge.PairEnvKit, "reusable since step G6.3 (the example `Cleap.Tests.OpenAnswer` no longer imported; `Bit` from `Cleap.Bridge.BitType`)"),
+    (`Cleap.Bridge.PairFrame, "reusable since step G6.3 (the example `Cleap.Tests.OpenAnswer` no longer imported)"),
     (`Cleap.Bridge.PairGenRules, ""),
     (`Cleap.Bridge.PairLetF, ""),
     (`Cleap.Bridge.PairRec, ""),
@@ -277,6 +288,7 @@ def bridgeModules : List Entry := [
     (`Cleap.Bridge.SourceTrees, ""),
     (`Cleap.Bridge.StableIdentity, ""),
     (`Cleap.Bridge.Statement, ""),
+    (`Cleap.Meta.PairEnvEmit, "the pair source emitter of step V9; imports the bridge; reusable since step G6.3"),
     (`Cleap.Meta.PairGen, "imports the bridge; not reachable from the root `Cleap`"),
     (`Cleap.Meta.PairTarget, "imports the bridge; not reachable from the root `Cleap`")
   ]
@@ -306,6 +318,7 @@ def metaprograms : List Name := [
   `Cleap.Meta.Lift,
   `Cleap.Meta.MonoTac,
   `Cleap.Meta.Names,
+  `Cleap.Meta.PairEnvEmit,
   `Cleap.Meta.PairGen,
   `Cleap.Meta.PairTarget,
   `Cleap.Meta.Plan,

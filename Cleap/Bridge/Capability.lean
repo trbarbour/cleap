@@ -18,13 +18,7 @@ open Cleap.Source (Obs Val Ty Tm Total)
 /-! ## `Bit` as `bit` (step S3, G2) -/
 
 
-instance : Faithful Bit .bit where
-  enc := enc
-  injective := enc_injective
-  onto h := let ⟨b, hb⟩ := total_enc h; ⟨b, hb.symm⟩
-  total b := by cases b <;> constructor
-  ctors := (Bit.zero, Bit.one)
-  preserves := ⟨rfl, rfl⟩
+-- The instance `Faithful Bit .bit` is in `Cleap.Bridge.BitType` (step G6.3).
 
 /-- The registered encoding of `Bit` is S2's `enc`. -/
 theorem faithful_bit_enc : (Faithful.enc : Bit → Val .bit) = enc := rfl

@@ -35,20 +35,7 @@ open Cleap.Source (Obs Val Total)
 
 /-! ## Decoding -/
 
-/-- The source value of a target value (V2). -/
-def enc : Bit → Val .bit
-  | .zero => .zero
-  | .one => .one
-
-theorem enc_injective {b c : Bit} (h : enc b = enc c) : b = c := by
-  cases b <;> cases c <;> first | rfl | cases h
-
-/-- Every total source bit is the image of a target value, so an iff over `Bit` is the whole
-statement. -/
-theorem total_enc {v : Val .bit} (h : Total v) : ∃ b, v = enc b := by
-  rcases Total.bit_iff.mp h with rfl | rfl
-  · exact ⟨.zero, rfl⟩
-  · exact ⟨.one, rfl⟩
+-- `enc`, `enc_injective` and `total_enc` are in `Cleap.Bridge.BitType` (step G6.3).
 
 /-- The branch index of a bit at a binary choice. -/
 def Bit.idx : Bit → Nat
