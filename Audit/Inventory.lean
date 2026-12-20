@@ -100,6 +100,7 @@ def exampleModules : List Entry := [
     (`Cleap.Bridge.E8SpecProviders, "a test of step E8.5: two providers of one class, fixtures"),
     (`Cleap.Bridge.E8SpecTests, "a test of step E8.5 (T5)"),
     (`Cleap.Bridge.E8Tests, "a test of step E8 (T1-T3)"),
+    (`Cleap.Bridge.E9Tests, "a test of step E9 (T1-T6): registration and rollback completeness, the client view"),
     (`Cleap.Bridge.ExtractRecTests, ""),
     (`Cleap.Bridge.ExtractTests, ""),
     (`Cleap.Bridge.FirstPage, "the first page: a query, its source theorem and claims, importing only the library (step V14.4, R6)"),

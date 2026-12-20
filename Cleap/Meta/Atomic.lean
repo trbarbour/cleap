@@ -38,7 +38,20 @@ kernel rejects (and which Lean then adds as a recovery axiom):
   Only the outermost `atomically` injects: it clears the option for `x`.
 * `cleap.test.injectFailureAt = "n"`: in `attempt n`, after `x` succeeded.
 
-Off by default; nothing in the library sets them.
+* `cleap.test.injectAt = "p"` (step E9, doc/TASK-E9.md W2): at the generator's checkpoint `p`
+  (`checkpoint p`), the first time the generator reaches it. The emitters call `checkpoint "decl"`
+  after each declaration they add and record, and `checkpoint "bundle"` after each bundle they add and
+  record, so `"decl"` injects after the **first** declaration and `"bundle"` after the first bundle
+  (a bundle writes the proof record, `generatedProofExt`, that a plain definition doesn't). The
+  injection is an exception inside the generator's own work, so the enclosing `atomically` rolls it
+  back like any other failure.
+* `cleap.test.dropRecord = "n"` (step E9, T1): an emitter that consults `recordable n` skips recording
+  the declaration `n`, which is still added: a generator with one emitted declaration left
+  unrecorded, for the registration check to find (`Cleap.Meta.PairTarget.addGenTheorem` consults it).
+
+Off by default. They may be declared and read in library modules; they are set only in fixture
+modules, and in this module, which clears `injectFailure` for the inner work (W5 of doc/TASK-E9.md,
+checked as text by `scripts/test-checks.sh` §10: a guard against accident, no proof about clients).
 -/
 
 open Lean Elab Command
@@ -53,6 +66,16 @@ register_option cleap.test.injectFailure : Bool := {
 register_option cleap.test.injectFailureAt : String := {
   defValue := ""
   descr := "test only (doc/TASK-E8.md T2): `Cleap.Meta.Atomic.attempt n` with this `n` injects a kernel error after its unit's own work"
+}
+
+register_option cleap.test.injectAt : String := {
+  defValue := ""
+  descr := "test only (doc/TASK-E9.md W2): a generator's checkpoint with this name (\"decl\": after the first declaration; \"bundle\": after the first bundle) injects a kernel error"
+}
+
+register_option cleap.test.dropRecord : String := {
+  defValue := ""
+  descr := "test only (doc/TASK-E9.md T1): an emitter that consults `Cleap.Meta.Atomic.recordable` adds the declaration with this name and does not record it"
 }
 
 /-- The text an injected failure's message starts with. -/
@@ -182,5 +205,18 @@ def restoringEnv {α : Type} (x : m α) : m α := do
   catch e =>
     MonadAtomic.restore s (messages := false)
     throw e
+
+/-- **A generator's checkpoint** (W2 of doc/TASK-E9.md): injects a kernel error when
+`cleap.test.injectAt` names `point`, and does nothing otherwise. Called by the emitters after a
+declaration (`"decl"`) and after a bundle (`"bundle"`) is added and recorded. -/
+def checkpoint {m : Type → Type} [Monad m] [MonadOptions m] [MonadLiftT CoreM m] (point : String) :
+    m Unit := do
+  if cleap.test.injectAt.get (← getOptions) == point then
+    (injectKernelError : CoreM Unit)
+
+/-- Whether an emitter records the declaration `n`: always, unless `cleap.test.dropRecord` names it
+(T1 of doc/TASK-E9.md). -/
+def recordable {m : Type → Type} [Monad m] [MonadOptions m] (n : Name) : m Bool := do
+  return cleap.test.dropRecord.get (← getOptions) != n.toString
 
 end Cleap.Meta.Atomic
