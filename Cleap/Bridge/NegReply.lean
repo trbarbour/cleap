@@ -14,7 +14,7 @@ doc/TASK-G4.md M7, M9, C6, C7; Fable's ruling on G4 (4a, 4d).
   the domain gives absence there (`absent_of_rule`), and the rule's name is returned with it.
 * **The reply to a negative request** (`NegReply`, M9): three outcomes told apart by type. An
   *excluded* observation carries a direct refutation of the graph (NEG3's graph validity); a
-  *certified* negative answer carries the declared negative evidence and the name of its rule
+  *certified* negative answer carries a named rule (`RuleSet`) and the proof of that rule
   (NEG4's evidence validity); an *unanswered* request carries why: no rule applies, or the run was
   cut (the cut event of the round). An excluded observation is not a certified answer
   (`NegReply.no_certified`; the tests show one without the other).
@@ -96,24 +96,36 @@ inductive Unanswered where
   /-- The run was cut (fuel or budget) before the request was decided: the round's cut event. -/
   | cut (e : KicsLean.Graph.CutEvent)
 
+/-- **A named rule set** of a specification: rule names, what each rule establishes, and that each
+establishes the declared negative evidence. A certified reply names a rule and proves *that* rule
+(Codex review of PR 221). -/
+structure RuleSet {γ : Type} (S : Spec γ) where
+  /-- The rule names. -/
+  R : Type
+  /-- What the rule `r` establishes at `ρ` about `v`. -/
+  holds : R → Valuation → γ → Prop
+  /-- Each rule establishes the declared negative evidence. -/
+  sound : ∀ r ρ v, holds r ρ v → S.negEv ρ v
+
 /-- **The reply to a negative request** about the observation `v` at the public assignment `ρ`
-(M9), with rule names `R`. Three outcomes, told apart by type:
+(M9), against the named rules `rs`. Three outcomes, told apart by type:
 
 * `excluded`: a direct refutation of the graph (graph validity, NEG3). It says nothing about the
   declared rules.
-* `certified`: the declared negative evidence, with the rule that established it (evidence
+* `certified`: a rule, with the proof of that rule (so of the declared negative evidence: evidence
   validity, NEG4).
 * `unanswered`: no answer, and why (no rule; or a cut).
 
-The constructors carry their proofs, so a reply cannot claim more than it holds. -/
-inductive NegReply {γ : Type} (S : Spec γ) (R : Type) (ρ : Valuation) (v : γ) : Type where
+The constructors carry their proofs, so a reply cannot claim more than it holds, and a certified
+reply cannot name a rule that does not apply. -/
+inductive NegReply {γ : Type} (S : Spec γ) (rs : RuleSet S) (ρ : Valuation) (v : γ) : Type where
   | excluded (hv : S.obs v) (h : ¬ S.graph ρ v)
-  | certified (rule : R) (hv : S.obs v) (h : S.negEv ρ v)
+  | certified (rule : rs.R) (hv : S.obs v) (h : rs.holds rule ρ v)
   | unanswered (why : Unanswered)
 
 namespace NegReply
 
-variable {γ : Type} {S : Spec γ} {R : Type} {ρ : Valuation} {v : γ}
+variable {γ : Type} {S : Spec γ} {rs : RuleSet S} {ρ : Valuation} {v : γ}
 
 /-- The outcome of a reply, forgetting its proof: which of the three it is. -/
 inductive Kind where
@@ -123,7 +135,7 @@ inductive Kind where
   deriving DecidableEq, Repr
 
 /-- The kind of a reply. -/
-def kind : NegReply S R ρ v → Kind
+def kind : NegReply S rs ρ v → Kind
   | .excluded _ _ => .excluded
   | .certified _ _ _ => .certified
   | .unanswered _ => .unanswered
@@ -131,15 +143,15 @@ def kind : NegReply S R ρ v → Kind
 /-- An answered reply, excluded or certified, refutes the graph; a certified one through its rule
 (`negEv_excl`). The converse fails for an open rule set (C7): an excluded observation need not be
 certified. -/
-theorem refutes : (d : NegReply S R ρ v) → d.kind ≠ .unanswered → ¬ S.graph ρ v
+theorem refutes : (d : NegReply S rs ρ v) → d.kind ≠ .unanswered → ¬ S.graph ρ v
   | .excluded _ h, _ => h
-  | .certified _ hv h, _ => S.negEv_excl ρ v hv h
+  | .certified r hv h, _ => S.negEv_excl ρ v hv (rs.sound r ρ v h)
   | .unanswered _, h => absurd rfl h
 
 /-- A certified reply is impossible where no declared rule holds. -/
-theorem no_certified (hno : ¬ S.negEv ρ v) : ∀ (d : NegReply S R ρ v), d.kind ≠ .certified
+theorem no_certified (hno : ¬ S.negEv ρ v) : ∀ (d : NegReply S rs ρ v), d.kind ≠ .certified
   | .excluded _ _, h => nomatch h
-  | .certified _ _ hn, _ => hno hn
+  | .certified r _ hn, _ => hno (rs.sound r ρ v hn)
   | .unanswered _, h => nomatch h
 
 end NegReply

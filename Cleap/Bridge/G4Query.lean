@@ -41,7 +41,7 @@ open Cleap.Source (Val Total Derives Le Env Tm linVal)
 open Cleap.Bridge.Graph (selGraph CandRep LateRep Dom iface pairAt)
 open Cleap.Bridge.PairEnvKit (Real)
 open Cleap.Bridge.NEG4Absence (AbsRule AbsName absRule? absRule?_sound fstVal)
-open Cleap.Bridge.NegReply (NegReply Unanswered absRunE srcSpecE absent_of_rule)
+open Cleap.Bridge.NegReply (NegReply RuleSet Unanswered absRunE srcSpecE absent_of_rule)
 
 namespace Cleap.Bridge.G4Query
 
@@ -521,14 +521,33 @@ theorem c7 :
 
 /-! ## T4 (M9): three replies -/
 
+/-- The open specification's rules, by name: each establishes its disjunct of the declared
+negative evidence. -/
+def rulesM8 : RuleSet specM8 where
+  R := M8Rule
+  holds
+    | .guardFails, ρ, _ => AbsRule (qa.env 0 ρ) qa.body
+    | .wrongFirst, ρ, v => fstVal v ≠ inFst ρ
+  sound
+    | .guardFails, _, _, h => .inl h
+    | .wrongFirst, _, _, h => .inr h
+
 /-- At `(2, 7)`, about `(2, 8)`: excluded, by a direct refutation. -/
-def reply28 : NegReply specM8 M8Rule (at_ 2 7) (.pair (.ofNat 2) (.ofNat 8)) :=
+def reply28 : NegReply specM8 rulesM8 (at_ 2 7) (.pair (.ofNat 2) (.ofNat 8)) :=
   .excluded (.pair (Total.ofNat 2) (Total.ofNat 8)) not_graph_28
 
 /-- At `(0, 7)`, about `(0, 7)`: certified, by the rule "the guard fails" (NEG4's `guardProjAtom`). -/
-def reply07 : NegReply specM8 M8Rule (at_ 0 7) (.pair (.ofNat 0) (.ofNat 7)) :=
+def reply07 : NegReply specM8 rulesM8 (at_ 0 7) (.pair (.ofNat 0) (.ofNat 7)) :=
   .certified .guardFails (.pair (Total.ofNat 0) (Total.ofNat 7))
-    (.inl (absRule?_sound (n := .guardProjAtom) (by rw [qa.env_eq, pub_07]; rfl)))
+    (absRule?_sound (n := .guardProjAtom) (by rw [qa.env_eq, pub_07]; rfl))
+
+/-- The certified reply's rule is justified: "the first field is wrong" does not hold at `(0, 7)`
+for `(0, 7)`, so it could not be named there. -/
+theorem wrongFirst_fails : ¬ rulesM8.holds .wrongFirst (at_ 0 7) (.pair (.ofNat 0) (.ofNat 7)) := by
+  intro h
+  apply h
+  show fstVal (.pair (.ofNat 0) (.ofNat 7) : Val (.pair .nat .nat)) = fstVal ((qa.env 0 (at_ 0 7)).get .here)
+  rw [qa.env_eq, pub_07]; rfl
 
 /-- The run with no nodes is cut by the budget at stage 0. -/
 theorem cut_noNodes : Cleap.Bridge.Graph.roundCuts 0 (KicsLean.roundI qa.ctx 0
@@ -536,13 +555,13 @@ theorem cut_noNodes : Cleap.Bridge.Graph.roundCuts 0 (KicsLean.roundI qa.ctx 0
   decide +kernel
 
 /-- At `(2, 7)`, about `(2, 7)`, with no nodes: unanswered, cut by the budget. -/
-def replyCut : NegReply specM8 M8Rule (at_ 2 7) (.pair (.ofNat 2) (.ofNat 7)) :=
+def replyCut : NegReply specM8 rulesM8 (at_ 2 7) (.pair (.ofNat 2) (.ofNat 7)) :=
   .unanswered (.cut ⟨.budget, 0, none⟩)
 
 /-- **T4 (M9).** Three different outcomes; `(2, 8)` at `(2, 7)` has no certified reply. -/
 theorem t4 :
     reply28.kind = .excluded ∧ reply07.kind = .certified ∧ replyCut.kind = .unanswered ∧
-    (∀ d : NegReply specM8 M8Rule (at_ 2 7) (.pair (.ofNat 2) (.ofNat 8)), d.kind ≠ .certified) :=
+    (∀ d : NegReply specM8 rulesM8 (at_ 2 7) (.pair (.ofNat 2) (.ofNat 8)), d.kind ≠ .certified) :=
   ⟨rfl, rfl, rfl, NegReply.no_certified no_rule_28⟩
 
 /-! ## Axioms (acceptance criterion 1) -/

@@ -2200,7 +2200,7 @@ Follows `doc/TASK-G4.md`; report `doc/reports/REPORT-G4.md`. G4.0 to G4.5 comple
 | An excluded output that satisfies the guard | M6, C5 | `G4Query.c5` |
 | Absence at a failed guard on a projection, by a named rule | M7, C6 | `NEG4Absence.AbsRule.guardProjAtom`, `guardProj_excl`, `AbsName`, `absRule?`, `absRule?_sound`; `NegReply.absSpecE`, `absRunE`, `absent_of_rule`; `G4Query.c6`, `c6_request` |
 | An open rule set: sound, covers its rules, not refutation complete; a direct refutation that is not certified | M8, C7 | `G4Query.specM8`, `runM8`, `c7` |
-| The reply to a negative request, three kinds by type | M9, T4 | `NegReply.NegReply`, `Unanswered`, `kind`, `refutes`, `no_certified`; `G4Query.t4`, `cut_noNodes` |
+| The reply to a negative request, three kinds by type | M9, T4 | `NegReply.RuleSet`, `NegReply.NegReply`, `Unanswered`, `kind`, `refutes`, `no_certified`; `G4Query.rulesM8`, `t4`, `wrongFirst_fails`, `cut_noNodes` |
 | Registration fixtures for the pair route; generated bundles audited | Criterion 2 | `G4Query` (`qp`); `GraphGen.addGenDef` (`bundle`); `AuditAll` |
 | The tutorial | Criterion 3, T2 | `Cleap/Bridge/G4Tutorial.lean` |
 
