@@ -31,14 +31,14 @@ No `u.L.keys`, `q.keyCons` or plain `f.L.keys` statement changed. `doc/DESIGN.md
 
 ## 2. The inventory before and after (T5)
 
-Computed over the audit job's imports (`Cleap.Bridge.AuditAll`, which now imports `P16Tests`) and `P15Tests`, on `main` at 2c640ea (after I1) plus this branch. The pin keeps E10's label line for E10.3 to change.
+Computed over the audit job's imports (`Cleap.Bridge.AuditAll`, which now imports `P16Tests`) and `P15Tests`, on `main` at 6141f49 (after I1, U2, V17) plus this branch; the before column is `main`'s pin there. The pin keeps E10's label line for E10.3 to change.
 
 | | before | after |
 | --- | --- | --- |
-| all | 212 | 192 |
+| all | 215 | 195 |
 | inapplicable | 87 | 87 |
-| missing proof | 76 | 66 (with other evidence 18 → 8; none 58 → 58) |
-| dependent | 49 | 39 |
+| missing proof | 77 | 67 (with other evidence 19 → 9; none 58 → 58) |
+| dependent | 51 | 41 |
 
 Entries that moved (21 programs gained keys, 1 fixture added):
 

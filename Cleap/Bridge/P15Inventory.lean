@@ -19,20 +19,21 @@ other evidence (Fable's ruling on P15.3: key consistency is the specific gap onl
 -/
 
 /--
-info: programs without keys at P15 (main 359c486 + P15.3): 192
-  inapplicable 87, missing proof 66, dependent 39 (sum 192)
-  missing proof: with other evidence 8, no other evidence 58
+info: programs without keys at P15 (main 359c486 + P15.3): 195
+  inapplicable 87, missing proof 67, dependent 41 (sum 195)
+  missing proof: with other evidence 9, no other evidence 58
   cause: missing + dependent, of which with mono/legal/good/typed
     no key lemmas: type `List.L`: 21 + 16, 0/0/0/0
     no key lemmas: a type parameter (`α : Type`): 5 + 6, 0/0/0/0
+    the walk fails, in `Cleap.Bridge.V10Tests`: 1 + 5, 6/3/3/2
     no key lemmas: a pair of types without key lemmas: 2 + 4, 0/0/0/0
-    the walk fails, in `Cleap.Bridge.V10Tests`: 1 + 4, 5/2/2/2
     no key lemmas: type `Cleap.Tests.Shapes.T.L`: 17 + 3, 0/0/0/0
     no key lemmas: type `Cleap.Tests.Review.Box.L`: 1 + 2, 0/0/0/0
     no key lemmas: a pair with a pair field: 7 + 1, 0/0/0/0
     no key lemmas: type `Ordering.L`: 3 + 1, 0/0/0/0
     the walk fails, in `Cleap.Bridge.Target`: 2 + 1, 3/0/0/2
     the walk fails, in `Cleap.Tests.AtomSurface`: 2 + 1, 3/1/3/1
+    the walk fails, in `Cleap.Bridge.E5Registration`: 1 + 1, 2/2/2/1
     no key lemmas: type `Cleap.Tests.RegressTypes.Tree.L`: 2 + 0, 0/0/0/0
     a continuation hypothesis at a fixed frame: 1 + 0, 1/1/1/1
     the walk fails, in `Cleap.Bridge.P11Surface`: 1 + 0, 1/0/0/0

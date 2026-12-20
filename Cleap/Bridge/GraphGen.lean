@@ -381,8 +381,21 @@ def readAtomF : Nat → List SVal → Expr → MetaM (Except String AtomRead)
 /-- `readAtomF` with enough fuel for any body the reader builds. -/
 def readAtom (env : List SVal) (c : Expr) : MetaM (Except String AtomRead) := readAtomF 100000 env c
 
-/-- The result read as a symbolic value of the inputs: variables, pairs and projections. -/
-def readResultF : Nat → List SVal → Expr → MetaM (Except String SVal)
+/-- `t + 1`, folding a numeral (`2` ↦ `3`) and a trailing numeral (`x + 1` ↦ `x + 2`), so that the
+statement reads as the user would write it (step U2.1, U2.2). -/
+def succT (t : Term) : TermElabM Term := do
+  if let some n := t.raw.isNatLit? then return Syntax.mkNumLit (toString (n + 1))
+  match t with
+  | `($a + $b) =>
+    match b.raw.isNatLit? with
+    | some n => `($a + $(Syntax.mkNumLit (toString (n + 1))))
+    | none => `($t + 1)
+  | _ => `($t + 1)
+
+/-- The result read as a symbolic value of the inputs: variables, pairs, projections, numerals and
+the successor (U2.1, U2.2; every operand a number of the environment, so the successor is of a total
+number and `PD.succD` computes a number). -/
+def readResultF : Nat → List SVal → Expr → TermElabM (Except String SVal)
   | 0, _, _ => return .error "a result too deep to read"
   | n + 1, env, r => do
     let some (k, a) ← viewTm? r | return .error "a result that is not a source constructor"
@@ -400,83 +413,211 @@ def readResultF : Nat → List SVal → Expr → MetaM (Except String SVal)
       | .ok (.pair x y) => return .ok (if k == ``Cleap.Source.Tm.fst then x else y)
       | .ok _ => return .error "a projection of a number"
       | .error e => return .error e
+    | ``Cleap.Source.Tm.nzero => return .ok (.num (Syntax.mkNumLit "0"))
+    | ``Cleap.Source.Tm.succ =>
+      match ← readResultF n env a[1]! with
+      | .ok (.num t) => return .ok (.num (← succT t))
+      | .ok _ => return .error "a successor of a pair"
+      | .error e => return .error e
     | ``Cleap.Source.Tm.let_ => return .error "a local binding or a private unknown before the result"
     | _ => return .error s!"a result that is not built from the inputs (`{k.getString!}`)"
 
 /-- `readResultF` with enough fuel for any body the reader builds. -/
-def readResult (env : List SVal) (r : Expr) : MetaM (Except String SVal) := readResultF 100000 env r
+def readResult (env : List SVal) (r : Expr) : TermElabM (Except String SVal) :=
+  readResultF 100000 env r
 
-/-- The guards of a body, outermost first, and its result. -/
-def peelGuardsF : Nat → Expr → MetaM (List Expr × Expr)
-  | 0, e => return ([], e)
-  | n + 1, e => do
+/-- One item of a body, read (U2): a guard (its condition, the guarded term, the atom), or a local
+binding of a value (the bound term, the body, the value). -/
+inductive Item where
+  | guard (c e : Expr) (a : AtomRead)
+  | bind (e t : Expr) (sv : SVal)
+
+/-- A body read item by item: at most one private number unknown first (`let y := free; t`, U2.3;
+then `t` is the rest), the items, the result term and its value, and whether the result is the
+private unknown itself (D6's shape). -/
+structure BodyRead where
+  priv : Bool
+  rest : Expr
+  items : List Item
+  res : Expr
+  resV : SVal
+  resIsPriv : Bool
+
+/-- The items of `e` under `env`: guards and bindings of values, then the result. `privIdx` is the
+private unknown's index in the environment, if there is one. A walk that runs out of fuel refuses
+(E10's rule: no fuel-bounded walk passes by exhaustion). -/
+def readItemsF : Nat → List SVal → Option Nat → Expr →
+    TermElabM (Except String (List Item × Expr × SVal × Bool))
+  | 0, _, _, _ => return .error "a body too deep to read"
+  | n + 1, env, privIdx, e => do
     match ← viewTm? e with
     | some (``Cleap.Source.Tm.guard, a) =>
-      let (cs, r) ← peelGuardsF n a[3]!
-      return (a[2]! :: cs, r)
-    | _ => return ([], e)
+      match ← readAtom env a[2]! with
+      | .error err => return .error err
+      | .ok at_ =>
+        match ← readItemsF n env privIdx a[3]! with
+        | .error err => return .error err
+        | .ok (is, r, v, p) => return .ok (.guard a[2]! a[3]! at_ :: is, r, v, p)
+    | some (``Cleap.Source.Tm.let_, a) =>
+      if let some (``Cleap.Source.Tm.free, _) ← viewTm? a[3]! then
+        return .error (if privIdx.isSome then "two private unknowns (out of scope: one at most)"
+          else "a private unknown after a guard or a local binding")
+      match ← readResult env a[3]! with
+      | .error err => return .error s!"a local binding of something that is not a value of the inputs ({err})"
+      | .ok sv =>
+        match ← readItemsF n (sv :: env) (privIdx.map (· + 1)) a[4]! with
+        | .error err => return .error err
+        | .ok (is, r, v, p) => return .ok (.bind a[3]! a[4]! sv :: is, r, v, p)
+    | _ =>
+      match ← readResult env e with
+      | .error err => return .error err
+      | .ok v =>
+        let isPriv ← match privIdx, ← viewTm? e with
+          | some i, some (``Cleap.Source.Tm.var, a) =>
+            pure ((← Cleap.Bridge.Printer.varIndex a[2]!) == i)
+          | _, _ => pure false
+        return .ok ([], e, v, isPriv)
 
-/-- `peelGuardsF` with enough fuel for any body the reader builds. -/
-def peelGuards (e : Expr) : MetaM (List Expr × Expr) := peelGuardsF 100000 e
+/-- **Read a body** (U2): an optional private number unknown, then items. `y` is the term the
+private unknown stands for in the statement. -/
+def readBody (env : List SVal) (y : Term) (body : Expr) : TermElabM (Except String BodyRead) := do
+  let (priv, rest, env, privIdx) ← match ← viewTm? body with
+    | some (``Cleap.Source.Tm.let_, a) =>
+      match ← viewTm? a[3]! with
+      | some (``Cleap.Source.Tm.free, _) =>
+        unless (← whnf a[1]!).isConstOf ``Cleap.Source.Ty.nat do
+          return .error "a private unknown that is not a number (out of scope)"
+        pure (true, a[4]!, SVal.num y :: env, some 0)
+      | _ => pure (false, body, env, none)
+    | _ => pure (false, body, env, none)
+  match ← readItemsF 100000 env privIdx rest with
+  | .error err => return .error err
+  | .ok (items, res, resV, resIsPriv) => return .ok { priv, rest, items, res, resV, resIsPriv }
 
-/-- A name for the value binder of `q.graph_iff` that no input binder uses. -/
-def valueName (binders : Array Ident) : Name := Id.run do
-  let used := binders.map (·.getId)
-  for n in [`v, `w, `val, `out] do
+/-- The readable form `L ≤ R` / `L = R` of an atom, and its proof term from `atom_le_iff` /
+`atom_eq_iff` at the condition `c` and the environment `δ`. -/
+def atomProp (c : Expr) (δ : Term) (a : AtomRead) : TermElabM (Term × Term) := do
+  let pos := a.ts.filterMap fun (_, cv, t) => if cv > 0 then some (cv.toNat, t) else none
+  let neg := a.ts.filterMap fun (_, cv, t) => if cv < 0 then some ((-cv).toNat, t) else none
+  let L ← sumNT pos (if a.kv > 0 then a.kv.toNat else 0)
+  let R ← sumNT neg (if a.kv < 0 then (-a.kv).toNat else 0)
+  let mut psElems : Array Term := #[]
+  for (c, _, t) in a.ts do
+    psElems := psElems.push (← `(($(← Lean.Elab.Term.exprToSyntax c), $t)))
+  let ps ← `([$psElems,*])
+  let kS ← Lean.Elab.Term.exprToSyntax a.k
+  let cS ← Lean.Elab.Term.exprToSyntax c
+  let prop ← if a.le then `(($L : Nat) ≤ $R) else `(($L : Nat) = $R)
+  let pf ← if a.le then
+      `(Cleap.Bridge.GraphRead.atom_le_iff $cS $δ $ps $kS $L $R rfl rfl rfl)
+    else `(Cleap.Bridge.GraphRead.atom_eq_iff $cS $δ $ps $kS $L $R rfl rfl rfl)
+  return (prop, pf)
+
+/-- The readable conjuncts of the items and the proof that `TRead t δ v` (`t` the term the items
+start at) is their conjunction with `leaf`, where `leafPf δ' r` proves the result's reading. -/
+def chainOf (v : Term) (δ : Term) (items : List Item) (res : Expr)
+    (leafPf : Term → Term → TermElabM Term) : TermElabM (List Term × Term) := do
+  match items with
+  | [] => return ([], ← leafPf δ (← Lean.Elab.Term.exprToSyntax res))
+  | .guard c e a :: is =>
+    let (prop, apf) ← atomProp c δ a
+    let (props, rest) ← chainOf v δ is res leafPf
+    let cS ← Lean.Elab.Term.exprToSyntax c
+    let eS ← Lean.Elab.Term.exprToSyntax e
+    return (prop :: props,
+      ← `((Cleap.Bridge.GraphRead.read_guard $cS $eS $δ $v).trans (and_congr $apf $rest)))
+  | .bind e t' _ :: is =>
+    let eS ← Lean.Elab.Term.exprToSyntax e
+    let tS ← Lean.Elab.Term.exprToSyntax t'
+    let δ' ← `(Cleap.Bridge.GraphRead.PEnv.cons (Cleap.Bridge.GraphRead.dev $eS $δ) $δ)
+    let (props, rest) ← chainOf v δ' is res leafPf
+    return (props, ← `((Cleap.Bridge.GraphRead.read_let $eS $tS $δ $v).trans $rest))
+
+/-- `p₁ ∧ (p₂ ∧ (… ∧ E))`. -/
+def conjT (ps : List Term) (E : Term) : TermElabM Term :=
+  ps.foldrM (fun p acc => `($p ∧ $acc)) E
+
+/-- `p₁ ∧ (p₂ ∧ … pₙ)`, `True` for none (as `GraphRead.ConjE`). -/
+def conjET : List Term → TermElabM Term
+  | [] => `(True)
+  | [p] => pure p
+  | p :: ps => do `($p ∧ $(← conjET ps))
+
+/-- A name for a statement binder that none of `used` is. -/
+def freshName (used : List Name) (pref : List Name) : Name := Id.run do
+  for n in pref do
     if !used.contains n then return n
-  return `v'
+  let mut k := 1
+  while used.contains (pref.headD `v |>.appendIndexAfter k) do k := k + 1
+  return (pref.headD `v).appendIndexAfter k
 
-/-- **`q.graph_iff`** (U1.4): emitted when the body is in the fragment; otherwise the reason. `binders`
-are the statement's binders over `Nat` (source order), `input` the decoded input of `selGraph`, `env`
-the inputs as symbolic values (innermost first), `resTy` the result's source type. -/
+/-- **`q.graph_iff`** (U1.4, U2): emitted when the body is in the fragment; otherwise the reason.
+`binders` are the statement's binders over `Nat` (source order), `input` the decoded input of
+`selGraph`, `env` the inputs as symbolic values (innermost first), `resTy` the result's source type,
+`privName` the user's name of a private unknown, if the query has one.
+
+Three forms. Without a private unknown: `selGraph … v ↔ P ∧ v = r` (U1). With one, `y`, that is
+not the result: `selGraph … v ↔ ∃ y : Nat, P ∧ v = r` (D4, D5; the existential form, labelled in
+the report). With one that is the result (D6): on numbers, `selGraph … (Val.ofNat v) ↔ P[v/y]`, the
+existential removed by the one-point rule (`point_elim`). -/
 def emitGraphIff (cmd q : Name) (binders : Array Ident) (input : Term) (env : List SVal)
-    (resTy : Expr) : TermElabM (Option String) := do
+    (resTy : Expr) (privName : Name := `y) : TermElabM (Option String) := do
   let some body := (← getConstInfo (q ++ `body)).value? | return some "internal: no body"
   let body ← withTransparency .all <| reduce body
-  let (cs, r) ← peelGuards body
-  let mut atoms : Array (Term × Term) := #[]
-  for c in cs do
-    match ← readAtom env c with
+  let used := binders.toList.map (·.getId)
+  let y : Ident := mkIdent (if used.contains privName then freshName used [privName] else privName)
+  let v : Ident := mkIdent (freshName (y.getId :: used) [`v, `w, `val, `out])
+  let br ← match ← readBody env ⟨y.raw⟩ body with
     | .error e => return some e
-    | .ok a =>
-      let pos := a.ts.filterMap fun (_, cv, t) => if cv > 0 then some (cv.toNat, t) else none
-      let neg := a.ts.filterMap fun (_, cv, t) => if cv < 0 then some ((-cv).toNat, t) else none
-      let L ← sumNT pos (if a.kv > 0 then a.kv.toNat else 0)
-      let R ← sumNT neg (if a.kv < 0 then (-a.kv).toNat else 0)
-      let mut psElems : Array Term := #[]
-      for (c, _, t) in a.ts do
-        psElems := psElems.push (← `(($(← Lean.Elab.Term.exprToSyntax c), $t)))
-      let ps ← `([$psElems,*])
-      let kS ← Lean.Elab.Term.exprToSyntax a.k
-      let prop ← if a.le then `(($L : Nat) ≤ $R) else `(($L : Nat) = $R)
-      let pf ← if a.le then
-          `(Cleap.Bridge.GraphRead.atom_le_iff _ _ $ps $kS $L $R rfl rfl rfl)
-        else `(Cleap.Bridge.GraphRead.atom_eq_iff _ _ $ps $kS $L $R rfl rfl rfl)
-      atoms := atoms.push (prop, pf)
-  let res ← match ← readResult env r with
-    | .error e => return some e
-    | .ok v => pure v
-  -- The statement: the guards' arithmetic, then the result.
-  let v : Ident := mkIdent (valueName binders)
-  let mut rhs : Term ← `($v = $(← res.val))
-  let mut chain : Term ← `(Iff.rfl)
-  for (prop, pf) in atoms.reverse do
-    rhs ← `($prop ∧ $rhs)
-    chain ← `(and_congr $pf $chain)
+    | .ok br => pure br
   let id (n : Name) : Ident := mkCIdent (q ++ n)
-  let resTyS ← Lean.Elab.Term.exprToSyntax resTy
-  let mut stmt : Term ← `(∀ ($v : Cleap.Source.Val $resTyS),
-    Cleap.Bridge.Graph.selGraph $(id `sel) $(id `body) $input $v ↔ $rhs)
-  for b in binders.reverse do
-    stmt ← `(∀ ($b : Nat), $stmt)
   let mut δ : Term ← `(Cleap.Bridge.GraphRead.PEnv.nil)
   for sv in env.reverse do
     δ ← `(Cleap.Bridge.GraphRead.PEnv.cons $(← sv.pd) $δ)
-  let mut csS : Array Term := #[]
-  for c in cs do csS := csS.push (← Lean.Elab.Term.exprToSyntax c)
-  let rS ← Lean.Elab.Term.exprToSyntax r
-  let val ← `(fun $binders* $v =>
-    (Cleap.Bridge.GraphRead.readGuards $δ [$csS,*] $rS rfl rfl $v).trans $chain)
+  let bodyS ← Lean.Elab.Term.exprToSyntax body
+  let restS ← Lean.Elab.Term.exprToSyntax br.rest
+  let resTyS ← Lean.Elab.Term.exprToSyntax resTy
+  let leafVal (w : Term) : Term → Term → TermElabM Term := fun δ' r =>
+    `(Cleap.Bridge.GraphRead.read_leaf $r $δ' rfl $w)
+  let (stmt, val) ← if !br.priv then do
+      let (props, chain) ← chainOf v δ br.items br.res (leafVal v)
+      let rhs ← conjT props (← `($v = $(← br.resV.val)))
+      pure (← `(∀ ($v : Cleap.Source.Val $resTyS),
+          Cleap.Bridge.Graph.selGraph $(id `sel) $(id `body) $input $v ↔ $rhs),
+        ← `(fun $binders* $v => (Cleap.Bridge.GraphRead.read_det $bodyS rfl $δ $v).trans $chain))
+    else if !br.resIsPriv then do
+      let δy ← `(Cleap.Bridge.GraphRead.PEnv.cons (Cleap.Bridge.GraphRead.PD.num $y) $δ)
+      let (props, chain) ← chainOf v δy br.items br.res (leafVal v)
+      let rhs ← conjT props (← `($v = $(← br.resV.val)))
+      pure (← `(∀ ($v : Cleap.Source.Val $resTyS),
+          Cleap.Bridge.Graph.selGraph $(id `sel) $(id `body) $input $v ↔ ∃ $y:ident : Nat, $rhs),
+        ← `(fun $binders* $v => (Cleap.Bridge.GraphRead.read_free $restS rfl $δ $v).trans
+          (exists_congr fun $y => $chain)))
+    else do
+      -- D6: the result is the private unknown; the statement on numbers, `y` removed.
+      let wv ← `(Cleap.Source.Val.ofNat $v)
+      let δy ← `(Cleap.Bridge.GraphRead.PEnv.cons (Cleap.Bridge.GraphRead.PD.num $y) $δ)
+      let leaf : Term → Term → TermElabM Term := fun δ' r =>
+        `((Cleap.Bridge.GraphRead.read_leaf $r $δ' rfl $wv).trans
+          (Cleap.Bridge.GraphRead.ofNat_eq_iff $v $y))
+      let (propsY, chain) ← chainOf wv δy br.items br.res leaf
+      -- The same atoms with `v` for `y`: the reader run again at `v`.
+      let brV ← match ← readBody env ⟨v.raw⟩ body with
+        | .error e => return some s!"internal: {e}"
+        | .ok b => pure b
+      let mut propsV : List Term := []
+      for it in brV.items do
+        if let .guard c _ a := it then propsV := propsV ++ [(← atomProp c δ a).1]
+      pure (← `(∀ ($v : Nat),
+          Cleap.Bridge.Graph.selGraph $(id `sel) $(id `body) $input (Cleap.Source.Val.ofNat $v) ↔
+            $(← conjET propsV)),
+        ← `(fun $binders* $v =>
+          ((Cleap.Bridge.GraphRead.read_free $restS rfl $δ $wv).trans
+            (exists_congr fun $y => $chain)).trans
+          (Cleap.Bridge.GraphRead.point_elim (fun $y => [$(propsY.toArray),*]) $v)))
+  let mut stmt := stmt
+  for b in binders.reverse do
+    stmt ← `(∀ ($b : Nat), $stmt)
   addGenClaim cmd (q ++ `graph_iff) stmt val
   return none
 
@@ -511,6 +652,71 @@ def emitRead (cmd q src tgt : Name) : TermElabM Unit := do
       return (← mkForallFVars (ys'.push h') concl, ← mkLambdaFVars (ys'.push h') val)
   addGenThm cmd tgt ty val
 
+/-- Whether `q.graph_iff` is stated on numbers (D6: its value binder is a `Nat`). -/
+def graphOnNat (q : Name) : MetaM Bool := do
+  forallTelescope (← inferType (mkConst (q ++ `graph_iff))) fun ys _ => do
+    match ys.back? with
+    | some y => return (← inferType y).isConstOf ``Nat
+    | none => return false
+
+/-- **A claim read through a `q.graph_iff` stated on numbers** (U2, D7). Soundness (the graph
+`G w` is the conclusion): the conclusion becomes `∃ n, w = Val.ofNat n ∧ R n`, by `read_sound_nat`
+(the graph admits only total values, so `w` is a numeral). Coverage (the graph is the last
+hypothesis, of the value bound just before it): the value becomes `Val.ofNat n` for a number `n`,
+and the hypothesis `R n`, by the equivalence's `.mpr`. -/
+def emitReadNat (cmd q src tgt : Name) : TermElabM Unit := do
+  let gi := q ++ `graph_iff
+  let natTy := mkConst ``Cleap.Source.Ty.nat
+  let sTy ← inferType (mkConst src)
+  -- `R` and the equivalence at the inputs fixed by unifying the graph's instance with `g n`.
+  let instAt (g : Expr) (n : Expr) : MetaM (Expr × Expr) := do
+    let (ms, _, gBody) ← forallMetaTelescope (← inferType (mkConst gi))
+    let some (lhs, _) := gBody.iff? | throwError "internal: `{gi}` is not an equivalence"
+    unless ← isDefEq ms.back! n do throwError "internal: `{gi}`'s value binder"
+    unless ← isDefEq lhs g do
+      throwError "internal: `{src}`'s graph is not an instance of `{gi}`"
+    let ms ← ms.mapM instantiateMVars
+    let gBody ← instantiateMVars gBody
+    return (gBody, mkAppN (mkConst gi) ms)
+  let (ty, val) ← forallTelescope sTy fun ys concl => do
+    let some w := (concl.getAppArgs.back?) | throwError "internal: `{src}`'s conclusion"
+    if concl.getAppFn.constName? == some ``Cleap.Bridge.Graph.numGraph ||
+        concl.getAppFn.constName? == some ``Cleap.Bridge.Graph.selGraph then
+      -- Soundness.
+      let G ← mkLambdaFVars #[w] concl
+      let (R, hg) ← withLocalDeclD `n (mkConst ``Nat) fun n => do
+        let (gBody, pf) ← instAt (G.beta #[mkApp (mkConst ``Cleap.Source.Val.ofNat) n]) n
+        let some (_, rhs) := gBody.iff? | throwError "internal"
+        return (← mkLambdaFVars #[n] rhs, ← mkLambdaFVars #[n] pf)
+      let hT ← withLocalDeclD `w (mkApp (mkConst ``Cleap.Source.Val) natTy) fun w' => do
+        withLocalDeclD `h (G.beta #[w']) fun h => do
+          let hTy ← whnf (← inferType h)
+          unless hTy.isAppOfArity ``And 2 do throwError "internal: `{src}`'s graph is not `Total ∧ …`"
+          mkLambdaFVars #[w', h] (mkApp3 (mkConst ``And.left) hTy.appFn!.appArg! hTy.appArg! h)
+      let newConcl ← withLocalDeclD `n (mkConst ``Nat) fun n => do
+        mkLambdaFVars #[n] (← mkAppM ``And
+          #[← mkEq w (mkApp (mkConst ``Cleap.Source.Val.ofNat) n), R.beta #[n]])
+      let ex ← mkAppM ``Exists #[newConcl]
+      let pf := mkAppN (mkConst ``Cleap.Bridge.GraphRead.read_sound_nat) #[G, R, hT, hg, w,
+        mkAppN (mkConst src) ys]
+      return (← mkForallFVars ys ex, ← mkLambdaFVars ys pf)
+    -- Coverage: `… (w : Val .nat), G w → C`.
+    unless ys.size ≥ 2 do throwError "internal: `{src}` has no graph hypothesis"
+    let h := ys.back!
+    let w := ys[ys.size - 2]!
+    let pre := ys.extract 0 (ys.size - 2)
+    withLocalDeclD (← w.fvarId!.getUserName) (mkConst ``Nat) fun n => do
+      let wn := mkApp (mkConst ``Cleap.Source.Val.ofNat) n
+      let gn := (← inferType h).replaceFVar w wn
+      let (gBody, pf) ← instAt gn n
+      let some (_, rhs) := gBody.iff? | throwError "internal"
+      withLocalDeclD `h rhs fun h' => do
+        let hg := mkApp4 (mkConst ``Iff.mpr) gn rhs pf h'
+        let val := mkApp (mkApp (mkAppN (mkConst src) pre) wn) hg
+        let concl' := concl.replaceFVar w wn
+        return (← mkForallFVars (pre ++ #[n, h']) concl', ← mkLambdaFVars (pre ++ #[n, h']) val)
+  addGenThm cmd tgt ty val
+
 /-- The name of `src` read through `q.graph_iff`: `q.soundAt` ↦ `q.soundAtRead`,
 `q.coversAt_at.S` ↦ `q.coversAtRead_at.S`. -/
 def readName (q src : Name) : Name :=
@@ -526,7 +732,7 @@ def emitReadIf (cmd q src : Name) (what : String) : TermElabM (Option (Name × M
   let tgt := readName q src
   if (← getEnv).contains tgt then
     refuseG cmd m!"`{tgt}` already exists; the generator does not overwrite or reuse it"
-  emitRead cmd q src tgt
+  if ← graphOnNat q then emitReadNat cmd q src tgt else emitRead cmd q src tgt
   return some (tgt, m!"\n  {MessageData.ofConstName tgt}: {what}, read through \
     {MessageData.ofConstName (q ++ `graph_iff)}")
 
@@ -548,8 +754,19 @@ def graphIffLine (q : Name) (input : String) (why? : Option String) : MetaM Mess
         | none => pure "v"
       let rhs := match body.iff? with | some (_, r) => r | none => body
       let txt := toString (← withOptions (fun o => o.setBool `pp.fieldNotation false) (ppExpr rhs))
-      return m!"{MessageData.ofConstName (q ++ `graph_iff)}: at the input {input}, the result {v} \
-        is in the graph exactly when {txt.replace "Cleap.Source." ""}"
+      -- U2: the form, labelled (D6): on numbers with the private unknown removed, or existential.
+      let onNat ← match ys.back? with
+        | some y => pure ((← inferType y).isConstOf ``Nat)
+        | none => pure false
+      let note ← if onNat then
+          pure s!" (on numbers: the private unknown is the result, removed by the one-point rule)"
+        else if rhs.isAppOfArity ``Exists 2 then
+          pure s!" (the existential form: the private unknown is not the result, so it stays \
+            quantified)"
+        else pure ""
+      let what := if onNat then "the number" else "the result"
+      return m!"{MessageData.ofConstName (q ++ `graph_iff)}: at the input {input}, {what} {v} \
+        is in the graph exactly when {txt.replace "Cleap.Source." ""}{note}"
 
 /-- The statement binders of the public inputs: the source's names of the leading unknowns. -/
 def inputIdents (q : Name) (pos : List Nat) : MetaM (List Ident) := do
@@ -634,7 +851,9 @@ def runGraph (q : Name) (xs : Array Name) : TermElabM Report := do
   let xs ← inputIdents q pos
   let input ← numInput xs
   let env := (xs.map fun (x : Ident) => SVal.num ⟨x.raw⟩).reverse
-  let why? ← emitGraphIff graphCmd q xs.toArray input env (← bodyResTy q)
+  let privName := ((← leadingUnknowns q).toList.zipIdx.find? fun (_, j) => j ∉ pos).map
+    (·.1.eraseMacroScopes) |>.getD `y
+  let why? ← emitGraphIff graphCmd q xs.toArray input env (← bodyResTy q) privName
   let iffLine ← graphIffLine q (", ".intercalate (xs.map (toString ·.getId))) why?
   -- S3, S4: the report.
   let names ← leadingUnknowns q

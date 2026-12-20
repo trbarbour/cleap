@@ -73,6 +73,18 @@ name = "Experiments"
 # Step 3y (doc/TASK-3y.md): the first version of the real generator.
 [[lean_lib]]
 name = "Cleap"
+# Integration step I3 (doc/CHECKS.md "Integration rules"; Fable's ruling, 20 December): the C code of
+# this library is compiled at -O0. Lake passes `-O3 -DNDEBUG` first, so -O0 wins and NDEBUG stays.
+# The package has no `precompileModules`, so this C code runs only in the executables (audit,
+# coverage, inventory); elaboration and the kernel never use it. Measured on 4 cores: clang on
+# `Cleap.Meta.Connect`'s C (7 MB, one function of 77k lines) took 770-850 s at -O3, over 10 min at
+# -O1 and 7 s at -O0, and it was on the critical path of every rebuild after a merge of `main`;
+# every C object of this library at -O0 builds in 10 s. Executables at -O3 / -O0: coverage 63 / 55 s,
+# audit 12 / 9 s. Revisit if either takes over about twice that, or if `precompileModules` is ever
+# turned on. A stack overflow in an executable is the trigger to split `connectType` into top-level
+# definitions, not to raise limits. KicsLean and the Audit libraries stay at -O3; `bench` imports
+# only KicsLean, so its figures are unaffected.
+moreLeancArgs = ["-O0"]
 
 # Its tests: the modules under Cleap/Tests/, through the root CleapTests.lean.
 [[lean_lib]]
