@@ -58,6 +58,19 @@ theorem swapped_not_indexed :
       swapped ρ e = some k → AbsRuleN k ρ e :=
   not_sound_of_sample (n := .guardAtom) (m := .guardProjAtom) (by decide) rfl
 
+/-- The swapped checker as a table checker (step R2): it returns the leaf of the exchanged label. -/
+def swappedT {Γ : Ctx} {a : Ty} (_ : Table libA.Root) (ρ : Env Γ) (e : Tm Γ a) (_ : Val a) :
+    Option libA.Cert :=
+  (swapped ρ e).map AbsName.leaf
+
+/-- Its unindexed conclusion: a tree returned means *a* rule applies. -/
+theorem swappedT_unindexed {Γ : Ctx} {a : Ty} {tbl : Table libA.Root} {ρ : Env Γ} {e : Tm Γ a}
+    {v : Val a} {c : libA.Cert} (h : swappedT tbl ρ e v = some c) : AbsRule ρ e := by
+  unfold swappedT at h
+  cases hc : swapped ρ e with
+  | none => rw [hc] at h; cases h
+  | some m => exact swapped_unindexed hc
+
 /-- A query on the pair route, for the faults. -/
 @[logic] def qt1 : N × N := let p : N × N := free; atom!(1 ≤ p.1) &> p
 
@@ -65,16 +78,16 @@ theorem swapped_not_indexed :
 #logic_graph qt1 public p
 
 /--
-error: #logic_neg_table: the supplied checker's soundness does not elaborate against the indexed statement `check ρ e = some n → AbsRuleN n ρ e`: Type mismatch
-  swapped_unindexed h
+error: #logic_neg_table: the supplied checker's soundness does not elaborate against the indexed statement `check tbl ρ e v = some c → root c ∈ tbl.names ∧ Adm c ρ e v`: Type mismatch
+  swappedT_unindexed h
 has type
   AbsRule ρ✝ e✝
 but is expected to have type
-  AbsRuleN n✝ ρ✝ e✝
-the checker returns another rule's name on the library's sample of a rule: `guardProjAtom` on the sample of `guardAtom`, `guardAtom` on the sample of `guardProjAtom` (P1: a name is certified only from a proof of the rule of that name)
+  libA.root c✝ ∈ tbl✝.names ∧ libA.Adm c✝ ρ✝ e✝ v✝
+the checker returns a tree with another root on the library's sample of a rule: `guardProjAtom` on the sample of `guardAtom`, `guardAtom` on the sample of `guardProjAtom` (P1: a root is certified only from a proof of a tree with that root)
 -/
 #guard_msgs in
-#logic_neg_table qt1 rules [guardAtom, guardProjAtom] checker (swapped) sound (fun h => swapped_unindexed h)
+#logic_neg_table qt1 rules [guardAtom, guardProjAtom] checker (swappedT) sound (fun h => swappedT_unindexed h)
 
 /-! ## T2: a foreign cut -/
 
@@ -99,7 +112,7 @@ theorem bot_rule : AbsRuleN .guardProjAtom (.cons (.pair .bot (.ofNat 7)) .nil) 
 theorem t3 : (qa.reply reqBot round1).outcome.status = .unattainable := by decide +kernel
 
 /--
-info: unattainable: the input is not total, so no observation of the public binder is it; nothing is offered
+info: unattainable: no valuation of the domain has this input
 cuts of the round, beside the outcome: none
 -/
 #guard_msgs in
@@ -107,18 +120,26 @@ cuts of the round, beside the outcome: none
 
 /-! ## T6: a sound incomplete checker -/
 
-/-- A checker that knows only the rule on number variables. -/
-def onlyAtom {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) : Option AbsName :=
+/-- A table checker that knows only the rule on number variables. -/
+def onlyAtom {Γ : Ctx} {a : Ty} (tbl : Table libA.Root) (ρ : Env Γ) (e : Tm Γ a) (_ : Val a) :
+    Option libA.Cert :=
   match absRule? ρ e with
-  | some .guardAtom => some .guardAtom
+  | some .guardAtom =>
+    if Cleap.Bridge.AbsRules.Root.guardAtom ∈ tbl.names then some Cleap.Bridge.AbsRules.Cert.guardAtom
+    else none
   | _ => none
 
-/-- It is sound, by name. -/
-theorem onlyAtom_sound {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {n : AbsName}
-    (h : onlyAtom ρ e = some n) : AbsRuleN n ρ e := by
+/-- It is sound, by root. -/
+theorem onlyAtom_sound {Γ : Ctx} {a : Ty} {tbl : Table libA.Root} {ρ : Env Γ} {e : Tm Γ a}
+    {v : Val a} {c : libA.Cert} (h : onlyAtom tbl ρ e v = some c) :
+    libA.root c ∈ tbl.names ∧ libA.Adm c ρ e v := by
   unfold onlyAtom at h
   split at h
-  · rename_i hc; cases h; exact absRule?_soundN hc
+  · rename_i hc
+    split at h
+    · rename_i hm; cases h
+      exact ⟨hm, Cleap.Bridge.AbsRules.absRuleN_iff_admA.mp (absRule?_soundN hc)⟩
+    · cases h
   · cases h
 
 @[logic] def qt6 : N × N := let p : N × N := free; atom!(1 ≤ p.1) &> p
@@ -128,8 +149,20 @@ theorem onlyAtom_sound {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {n : AbsN
 
 /--
 info: #logic_neg_table Cleap.Bridge.R1Tests.qt6: rules [guardAtom,
- guardProjAtom] (declared; the specification's negative evidence is "some rule of the table holds at the input")
-checker: a supplied checker, sound by name, not exact
+ guardProjAtom] (declared roots; the specification's negative evidence is "an admissible certificate whose root is in the table holds at the input")
+a table selects roots: subproofs come from the library's rules ([guardAtom,
+ guardProjAtom,
+ fail,
+ choice,
+ guardJoint,
+ guardBody,
+ letFree,
+ caseZero,
+ caseSucc,
+ pairFst,
+ pairSnd]), enabled or not
+checker: a supplied checker, sound by root; its knowledge of the table is not supplied
+read from the graph's record: Cleap.Bridge.R1Tests.qt6.env, Cleap.Bridge.R1Tests.qt6.real (the joint readers are not rebuilt)
 claims: Cleap.Bridge.R1Tests.qt6.negSound (negSound), Cleap.Bridge.R1Tests.qt6.negCoversRules (coversRules), registered against Cleap.Bridge.R1Tests.qt6.negSpec, about the run Cleap.Bridge.R1Tests.qt6.negRun; refComplete is not registered (not proved for this table)
 added: [Cleap.Bridge.R1Tests.qt6.negChecker,
  Cleap.Bridge.R1Tests.qt6.negQuery,
@@ -154,20 +187,22 @@ example : absRule? (.cons (.pair (.ofNat 0) (.ofNat 7)) .nil) qt6.negQuery.body 
 theorem t6 : (qt6.reply req6 round6).outcome.status = .noCertificate := by decide +kernel
 
 /--
-info: unanswered: no certificate found (the checker returned nothing; it is not exact, so this says nothing about the rules)
+info: unanswered: no certificate found (the checker returned nothing; its knowledge of the table is not supplied)
 cuts of the round, beside the outcome: none
 -/
 #guard_msgs in
 #logic_neg_show qt6.reply req6 round6
 
-/-- With a direct refutation supplied, an inexact checker still says "no certificate found" (P8). -/
+/-- A direct refutation for `qt6`. -/
 theorem not28_6 : ¬ Derives (.cons (.pair (.ofNat 2) (.ofNat 7)) .nil) qt6.negQuery.body
     (.pair (.ofNat 2) (.ofNat 8) : Val (.pair .nat .nat)) := not28
 
 def req6d : Request qt6.negQuery.body :=
   .make (.pair (.ofNat 2) (.ofNat 7)) (.pair (.ofNat 2) (.ofNat 8)) (direct := some ⟨not28_6⟩)
 
-theorem t6_direct : (qt6.reply req6d round6).outcome.status = .noCertificate := by decide +kernel
+/-- With a direct refutation supplied, a checker whose knowledge is not supplied says "output excluded,
+rule applicability unknown" (step R2, B8), never "no rule applies". -/
+theorem t6_direct : (qt6.reply req6d round6).outcome.status = .excludedUnknown := by decide +kernel
 
 /-! ## A supplied exact checker -/
 
@@ -177,8 +212,20 @@ theorem t6_direct : (qt6.reply req6d round6).outcome.status = .noCertificate := 
 #logic_graph qt7 public p
 
 /--
-info: #logic_neg_table Cleap.Bridge.R1Tests.qt7: rules [guardProjAtom] (declared; the specification's negative evidence is "some rule of the table holds at the input")
-checker: a supplied checker, sound by name and exact
+info: #logic_neg_table Cleap.Bridge.R1Tests.qt7: rules [guardProjAtom] (declared roots; the specification's negative evidence is "an admissible certificate whose root is in the table holds at the input")
+a table selects roots: subproofs come from the library's rules ([guardAtom,
+ guardProjAtom,
+ fail,
+ choice,
+ guardJoint,
+ guardBody,
+ letFree,
+ caseZero,
+ caseSucc,
+ pairFst,
+ pairSnd]), enabled or not
+checker: a supplied checker, sound by root and exact for the table at every input
+read from the graph's record: Cleap.Bridge.R1Tests.qt7.env, Cleap.Bridge.R1Tests.qt7.real (the joint readers are not rebuilt)
 claims: Cleap.Bridge.R1Tests.qt7.negSound (negSound), Cleap.Bridge.R1Tests.qt7.negCoversRules (coversRules), registered against Cleap.Bridge.R1Tests.qt7.negSpec, about the run Cleap.Bridge.R1Tests.qt7.negRun; refComplete is not registered (not proved for this table)
 added: [Cleap.Bridge.R1Tests.qt7.negChecker,
  Cleap.Bridge.R1Tests.qt7.negQuery,
@@ -191,8 +238,10 @@ added: [Cleap.Bridge.R1Tests.qt7.negChecker,
  Cleap.Bridge.R1Tests.qt7.reply]
 -/
 #guard_msgs in
-#logic_neg_table qt7 rules [guardProjAtom] checker (fun ρ e => absRule? ρ e) sound (absRule?_soundN)
-  exact (Cleap.Bridge.NEG4Absence.absRule?_exact)
+#logic_neg_table qt7 rules [guardProjAtom]
+  checker (fun tbl ρ e _ => Cleap.Bridge.AbsRules.searchT tbl.names ρ e)
+  sound (Cleap.Bridge.AbsRules.searchT_sound)
+  exact (fun h => Cleap.Bridge.AbsRules.searchT_none h)
 
 def req7 : Request qt7.negQuery.body := .make (.pair (.ofNat 2) (.ofNat 7)) (.pair (.ofNat 2) (.ofNat 8))
 def round7 : RunReport qt7.ctx qt7.L := ⟨0, Cleap.Bridge.defaultSchedule, 1⟩
@@ -204,13 +253,23 @@ theorem t7_exact : (qt7.reply req7 round7).outcome.status = .noRule := by decide
 @[logic] def qn : N × N := let p : N × N := free; atom!(1 ≤ p.1) &> p
 
 /--
-error: #logic_neg_table: `Cleap.Bridge.R1Tests.qn` has no public pair graph: run `#logic_graph Cleap.Bridge.R1Tests.qn public p` first (the negative request of step R1 reads one public pair, the route of step G4)
+error: #logic_neg_table: `Cleap.Bridge.R1Tests.qn` has no public pair graph: run `#logic_graph Cleap.Bridge.R1Tests.qn public p` first (the negative request reads one public pair, the route of step G4)
 -/
 #guard_msgs in
 #logic_neg_table qn rules [guardAtom]
 
 /--
-error: #logic_neg_table: unknown rule `wrongFirst`: the library's rules are [guardAtom, guardProjAtom]
+error: #logic_neg_table: unknown rule `wrongFirst`: the library's rules are [guardAtom,
+ guardProjAtom,
+ fail,
+ choice,
+ guardJoint,
+ guardBody,
+ letFree,
+ caseZero,
+ caseSucc,
+ pairFst,
+ pairSnd]
 -/
 #guard_msgs in
 #logic_neg_table qt1 rules [guardAtom, wrongFirst]
@@ -265,8 +324,20 @@ info: rollback: command `Cleap.Bridge.NegTableGen.elabLogicNegTable`: the inject
 
 /--
 info: #logic_neg_table Cleap.Bridge.R1Tests.qr: rules [guardAtom,
- guardProjAtom] (declared; the specification's negative evidence is "some rule of the table holds at the input")
-checker: the library's checker `absRule?` (exact)
+ guardProjAtom] (declared roots; the specification's negative evidence is "an admissible certificate whose root is in the table holds at the input")
+a table selects roots: subproofs come from the library's rules ([guardAtom,
+ guardProjAtom,
+ fail,
+ choice,
+ guardJoint,
+ guardBody,
+ letFree,
+ caseZero,
+ caseSucc,
+ pairFst,
+ pairSnd]), enabled or not
+checker: the library's table checker (a search by root, exact for the table at every input)
+read from the graph's record: Cleap.Bridge.R1Tests.qr.env, Cleap.Bridge.R1Tests.qr.real (the joint readers are not rebuilt)
 claims: Cleap.Bridge.R1Tests.qr.negSound (negSound), Cleap.Bridge.R1Tests.qr.negCoversRules (coversRules), registered against Cleap.Bridge.R1Tests.qr.negSpec, about the run Cleap.Bridge.R1Tests.qr.negRun; refComplete is not registered (not proved for this table)
 added: [Cleap.Bridge.R1Tests.qr.negChecker,
  Cleap.Bridge.R1Tests.qr.negQuery,
@@ -301,7 +372,7 @@ info: rollback: command `Cleap.Bridge.NegTableGen.elabLogicNegShow`: the injecte
 #logic_neg_show qa.reply req07 round1
 
 /--
-info: certified: no result, by the rule guardProjAtom (witnessed at the canonical valuation of the input)
+info: certified: no result at this input, by the rule guardProjAtom (tree guardProjAtom; witnessed at the canonical valuation of the input)
 cuts of the round, beside the outcome: none
 ---
 info: registration: command `Cleap.Bridge.NegTableGen.elabLogicNegShow`: recorded 0, types 0, source 0, auxiliaries 0, known 0, remainder 0

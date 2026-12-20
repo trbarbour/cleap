@@ -13,7 +13,8 @@ elaborators** (step G6.3): `#logic_graph` takes the pair route when a public bin
 (`pairRoute?`) and the number route of `GraphGen` otherwise, and records the route
 (`graphRouteExt`); the other two follow the recorded route. Since step G6.3 the joint readers are
 reusable-bridge modules of the library; this module stays apart from `GraphGen` only because it builds
-on them.
+on them. Since step G7 a third route, the **joint route** (section G7 below), reads several public
+binders (pairs and numbers) and at most one private binder after them.
 
 * `#logic_graph q public p`, `p` the query's first leading unknown, of pair type, and its only
   public binder: `q.sel`, `q.body`, `q.opened` (kernel-checked), `q.pub`, `q.env` (the pair binder's
@@ -44,7 +45,8 @@ route of `#logic_pair_source` (V11) reads it, and the graph requests build the s
 
 /-- The names of the first request for a public pair. -/
 def pairGraphNames (q : Name) : List Name :=
-  [`sel, `body, `opened, `pub, `env, `envReads, `graph, `pubTyped].map (q ++ ·)
+  [`sel, `body, `opened, `pub, `env, `envReads, `graph, `pubTyped, `real, `realTyped, `realNodup,
+    `envReal].map (q ++ ·)
 
 initialize graphRouteExt : Cleap.Meta.MapExt GraphRoute ←
   Cleap.Meta.registerMapExt `Cleap.Bridge.GraphGenPair.graphRouteExt
@@ -56,6 +58,52 @@ def recordRoute (q : Name) (r : GraphRoute) : CoreM Unit :=
 /-- The route `#logic_graph` recorded for `q`, if any. -/
 def routeOf? (q : Name) : CoreM (Option GraphRoute) :=
   return Cleap.Meta.findIn graphRouteExt (← getEnv) q
+
+/-- **The record of a query's graph** (step R2, B12 of doc/TASK-R2.md): the names of the generated
+declarations a consumer of the graph reads, so that it does not rebuild the joint readers. The
+graph's meaning (context, public root, environment, body, opening) is kept apart from the evidence
+the consumer's proofs depend on (the environment reads the interface, the root's typing, the
+realisation of the binder). Written by `#logic_graph` in the same atomic step as its declarations,
+so a rolled-back request leaves no record; read by `#logic_neg_table`. -/
+structure GraphRecord where
+  /-- Meaning: the typing context of the program. -/
+  ctx : Name
+  /-- Meaning: the public root. -/
+  pub : Name
+  /-- Meaning: the environment of the body. -/
+  env : Name
+  /-- Meaning: the opened body. -/
+  body : Name
+  /-- Meaning: the opening of the source at the public binder. -/
+  opened : Name
+  /-- Evidence: the environment reads only the interface. -/
+  envReads : Name
+  /-- Evidence: the public root's typing. -/
+  pubTyped : Name
+  /-- Evidence: the realisation of the binder, its typing, its roots without duplicates, and the
+  environment as the realisation's. -/
+  real : Name
+  realTyped : Name
+  realNodup : Name
+  envReal : Name
+  deriving Inhabited, BEq, Repr
+
+initialize graphRecordExt : Cleap.Meta.MapExt GraphRecord ←
+  Cleap.Meta.registerMapExt `Cleap.Bridge.GraphGenPair.graphRecordExt
+
+/-- The record `#logic_graph` wrote for `q`'s public pair. -/
+def pairRecord (q : Name) : GraphRecord :=
+  { ctx := q ++ `ctx, pub := q ++ `pub, env := q ++ `env, body := q ++ `body, opened := q ++ `opened,
+    envReads := q ++ `envReads, pubTyped := q ++ `pubTyped, real := q ++ `real,
+    realTyped := q ++ `realTyped, realNodup := q ++ `realNodup, envReal := q ++ `envReal }
+
+/-- Records the graph of `q`. -/
+def writeRecord (q : Name) (r : GraphRecord) : CoreM Unit :=
+  modifyEnv (graphRecordExt.addEntry · (q, r))
+
+/-- The record of `q`'s graph, if `#logic_graph` wrote one (and it was kept). -/
+def recordOf? (q : Name) : CoreM (Option GraphRecord) :=
+  return Cleap.Meta.findIn graphRecordExt (← getEnv) q
 
 /-- Is this query on the public-pair route (its `#logic_graph` recorded the pair route)? Used by
 step R1's `#logic_neg_table`. -/
@@ -121,6 +169,16 @@ def runGraphPair (q : Name) (x : Name) (j : Nat) (src : Expr) : TermElabM Report
       $(id `envReads) $(id `body))) (bundle := true)
   addGenClaim graphCmd (q ++ `pubTyped)
     (← `($(id `ctx) $(id `pub) = some (KicsLean.Site.data (.prod .nat .nat)))) (← `(by decide))
+  -- R2.5 (B12): the realisation of the binder, generated here so that the graph's record names it
+  -- and no consumer rebuilds the joint readers.
+  addGenDefT graphCmd (q ++ `real)
+    (← `(Cleap.Bridge.PairEnvKit.Real
+      (Cleap.Bridge.PairEnv.Binds.nil.snoc (Cleap.Source.Tm.free : Cleap.Source.Tm [] $pairTy))))
+    jp.real (bundle := true)
+  addGenClaim graphCmd (q ++ `realTyped) (← `($(id `real).Typed $(id `ctx))) (← `(by decide))
+  addGenClaim graphCmd (q ++ `realNodup) (← `($(id `real).roots.Nodup)) (← `(by decide))
+  addGenClaim graphCmd (q ++ `envReal) (← `(∀ σ, $(id `env) 0 σ = $(id `real).env σ))
+    (← `(fun _ => rfl))
   -- U1.4: the readable graph at the decoded pair `(k, j)`, when the body is in the fragment.
   let k := mkIdent `k
   let jj := mkIdent `j
@@ -244,6 +302,368 @@ def runCoversPair (q : Name) (sched? : Option Name) : TermElabM Report := do
     {cgName}: the closed coverage, by hiding the input (`covered_of_graphCovers_real`)\n\
     added: {[gcName, caName, cgName] ++ (read?.map (·.1)).toList}" }
 
+/-! ## G7: the joint route (mixed public binders, one private binder)
+
+doc/TASK-G7.md G7.2, G7.3, H1–H3, H7; Fable's ruling on the G7 plan (C, D). A query
+`let x₁ := free; …; let xₘ := free; [let y := free;] c &> e` whose first `m` leading unknowns are
+public (each a pair of numbers or a number), with at most one private binder after them (a pair or a
+number, I2), read by the joint readers of `#logic_pair_source` (one operand representation, H3).
+Soundness and coverage are one application of the reader theorems of `Cleap.Bridge.GraphPair`:
+`graphSound_of_readers`/`graphCovers_of_readers` with no private binder, the extension rule's
+`graphSound_of_readers_priv`/`graphCovers_of_readers_ext` with `realises_priv` (E2's three conditions,
+`PubExt`) with one. The user's statements are D2's (`soundAt_binders`, `coversAt_binders_dec`), over
+one decoded input per binder in source order: `pairAt` for a pair, `numAt` for a number. -/
+
+/-- The names of the first request on the joint route. -/
+def jointGraphNames (q : Name) : List Name :=
+  [`sel, `body, `opened, `iface, `env, `envReads, `graph, `pubTyped].map (q ++ ·)
+
+/-- A root as a literal list. -/
+def rootTerm (r : List Nat) : TermElabM Term :=
+  `([$((r.map fun k => (Syntax.mkNumLit (toString k) : Term)).toArray),*])
+
+/-- The source type of a binding of the joint route. -/
+def jrSrcTy (jr : Cleap.Meta.PairEnvEmit.JRoot) : TermElabM Term :=
+  if jr.isPair then `(Cleap.Source.Ty.pair Cleap.Source.Ty.nat Cleap.Source.Ty.nat)
+  else `(Cleap.Source.Ty.nat)
+
+/-- The decoder of a public binder of the joint route, at the valuation `σ`. -/
+def jrDec (jr : Cleap.Meta.PairEnvEmit.JRoot) : TermElabM Term := do
+  let r ← rootTerm jr.root
+  let σI := mkIdent `σ
+  if jr.isPair then `(Cleap.Bridge.Graph.pairAt $σI $r) else `(Cleap.Bridge.Graph.numAt $σI $r)
+
+/-- The binder (D1) of a public binder of the joint route. -/
+def jrBinder (jr : Cleap.Meta.PairEnvEmit.JRoot) : TermElabM Term := do
+  let r ← rootTerm jr.root
+  if jr.isPair then `(Cleap.Bridge.Graph.pairB $r) else `(Cleap.Bridge.Graph.holeB Cleap.Std.N.L $r)
+
+/-- The names the joint route's statements and proofs bind themselves: the valuation `σ`, the result
+`v`, the hypotheses `h` and `h0`, `h1`, …. A user variable never takes one of them. -/
+def jrReserved (n : Name) : Bool :=
+  match n with
+  | .str .anonymous s => s == "σ" || s == "v" || s == "h" ||
+      (s.startsWith "h" && s.length > 1 && (s.drop 1).all Char.isDigit)
+  | _ => false
+
+/-- A user variable's name: the source name, primed until it is neither reserved (`jrReserved`) nor
+one of `used` (Codex on PR 242: a public binder named `σ` was shadowed by the valuation). -/
+def jrFresh (used : List Name) (n : Name) : Name :=
+  -- The candidates `n`, `n'`, `n''`, … are distinct and only the first can be reserved (no reserved
+  -- name ends in a prime), so among the first `used.length + 2` one is free.
+  go (used.length + 2) n
+where
+  go : Nat → Name → Name
+    | 0, n => n
+    | k + 1, n => if jrReserved n || used.contains n then go k (Name.mkSimple (n.toString ++ "'")) else n
+
+/-- The user's variables for a public binder: two numerals for a pair (`x₁ x₂`), one for a number,
+the input value, and its totality proof. The names avoid `used` and the reserved ones. -/
+def jrInput (used : List Name) (x : Name) (jr : Cleap.Meta.PairEnvEmit.JRoot) :
+    TermElabM (Array Ident × Term × Term) := do
+  let x := x.eraseMacroScopes
+  if jr.isPair then
+    let an := jrFresh used (Name.mkSimple s!"{x}₁")
+    let a := mkIdent an
+    let b := mkIdent (jrFresh (an :: used) (Name.mkSimple s!"{x}₂"))
+    return (#[a, b], ← `(Cleap.Source.Val.pair (Cleap.Source.Val.ofNat $a) (Cleap.Source.Val.ofNat $b)),
+      ← `(Cleap.Source.Total.pair (Cleap.Source.Total.ofNat $a) (Cleap.Source.Total.ofNat $b)))
+  else
+    let a := mkIdent (jrFresh used x)
+    return (#[a], ← `(Cleap.Source.Val.ofNat $a), ← `(Cleap.Source.Total.ofNat $a))
+
+/-- A right-nested tuple ending in `()`, or a conjunction ending in `True`, of terms. -/
+def tupleT (ts : List Term) : TermElabM Term := do ts.foldrM (fun t acc => `(($t, $acc))) (← `(()))
+def conjT (ts : List Term) : TermElabM Term := do ts.foldrM (fun t acc => `($t ∧ $acc)) (← `(True))
+def andIntroT (ts : List Term) : TermElabM Term := do
+  ts.foldrM (fun t acc => `(⟨$t, $acc⟩)) (← `(trivial))
+/-- `⟨t₁, …, tₙ, last⟩`. -/
+def andIntroLast (ts : List Term) (last : Term) : TermElabM Term :=
+  ts.foldrM (fun t acc => `(⟨$t, $acc⟩)) last
+
+/-- The joint route of `#logic_graph`, when it applies: `some m` (the number of public binders) for a
+query some of whose leading unknowns or whose result has pair type, other than G4's exact case;
+`none` otherwise (the number route). Refuses by name what the route recognises but does not read: a
+public binder after a private one, a second private unknown (H7). Decided by types only. -/
+def jointRoute? (q : Name) (named : List (Name × Nat)) (src : Expr) : TermElabM (Option Nat) := do
+  -- The leading unknowns' types, outermost first, and the result type.
+  let mut e := src
+  let mut tys : Array Expr := #[]
+  repeat
+    let (c, args) ← viewTm e
+    unless c == ``Cleap.Source.Tm.let_ do break
+    let (bc, _) ← viewTm args[args.size - 2]!
+    unless bc == ``Cleap.Source.Tm.free do break
+    tys := tys.push (← whnf args[1]!)
+    e := args.back!
+  let resTy ← whnf (← inferType src).appArg!
+  let anyPair := tys.any (·.isAppOf ``Cleap.Source.Ty.pair) || resTy.isAppOf ``Cleap.Source.Ty.pair
+  unless anyPair do return none
+  let pos := named.map (·.2)
+  let m := pos.length
+  unless pos == List.range m do
+    refuseG graphCmd m!"the public binders {named.map (·.1)} are not the query's first leading \
+      unknowns: on the joint route (step G7) a public binder after a private one is not read"
+  if tys.size > m + 1 then
+    refuseG graphCmd m!"`{q}` has {tys.size - m} private leading unknowns: the joint route (step G7, \
+      H7) reads one private binder after the public ones; a second private unknown is not read"
+  return some m
+
+/-- **`#logic_graph q public x …`, on the joint route** (G7.2, G7.3). -/
+def runGraphJoint (q : Name) (named : List (Name × Nat)) (src : Expr) : TermElabM Report := do
+  for n in jointGraphNames q do
+    if (← getEnv).contains n then
+      refuseG graphCmd m!"`{n}` already exists; the generator does not overwrite or reuse it"
+  let jp ← jointPartsFor graphCmd q
+  let m := named.length
+  unless jp.nb == m || jp.nb == m + 1 do
+    refuseG graphCmd m!"internal: the joint readers realise {jp.nb} binding(s) for {m} public binder(s)"
+  for ((x, j), jr) in named.zip (jp.binds.toList.take m) do
+    let root ← allocRoot q j x
+    unless root == jr.root do
+      refuseG graphCmd m!"the joint route reads `{x}` at {jr.root}, but the lifted program allocated \
+        it at {root}"
+  let pubs := jp.binds.toList.take m
+  -- The open term: the source without its `m` public binders.
+  let mut B := src
+  for _ in [0:m] do
+    let (c, args) ← viewTm B
+    unless c == ``Cleap.Source.Tm.let_ do refuseG graphCmd m!"internal: no leading binder"
+    B := args.back!
+  let resTy ← whnf (← inferType B).appArg!
+  let resTyS ← Lean.Elab.Term.exprToSyntax resTy
+  let id (n : Name) : Ident := mkCIdent (q ++ n)
+  let picks ← pubs.mapM fun jr => do `(⟨0, $(← jrSrcTy jr)⟩)
+  addGenDefT graphCmd (q ++ `sel) (← `(Cleap.Bridge.Graph.Sel)) (← `([$(picks.toArray),*]))
+  addGenDefT graphCmd (q ++ `body)
+    (← `(Cleap.Source.Tm (Cleap.Bridge.Graph.Sel.ctx $(id `sel) []) $resTyS))
+    (← Lean.Elab.Term.exprToSyntax B)
+  let mut opened ← `(Cleap.Bridge.Graph.OpenAt.done _)
+  for _ in [0:m] do opened ← `(Cleap.Bridge.Graph.OpenAt.pub $opened)
+  addGenClaim graphCmd (q ++ `opened)
+    (← `(Cleap.Bridge.Graph.OpenAt $(id `sel) $(← Lean.Elab.Term.exprToSyntax src) $(id `body)))
+    opened
+  let roots ← pubs.mapM fun jr => rootTerm jr.root
+  addGenDefT graphCmd (q ++ `iface) (← `(KicsLean.NegProjection.Interface))
+    (← `(⟨[$(roots.toArray),*]⟩))
+  -- `q.env` is stated by the binders' decoders (`pairAt`, `numAt`), innermost first, as in step
+  -- G6.3 (F5): no bridge class in a registered statement. The joint readers' realisation of the
+  -- public prefix is the same environment by `rfl`.
+  let mut envV ← `(Cleap.Source.Env.nil)
+  for jr in pubs do envV ← `(Cleap.Source.Env.cons $(← jrDec jr) $envV)
+  addGenDefT graphCmd (q ++ `env)
+    (← `(Nat → KicsLean.Valuation → Cleap.Source.Env (Cleap.Bridge.Graph.Sel.ctx $(id `sel) [])))
+    (← `(fun _ $(mkIdent `σ):ident => $envV)) (bundle := true)
+  let realPub := jp.realPrefix[m - 1]!
+  addGenClaim graphCmd (q ++ `envReads)
+    (← `(Cleap.Bridge.Graph.EnvReads $(id `iface) $(id `env)))
+    (← `(Cleap.Bridge.Graph.envReads_real $realPub (by decide)))
+  addGenDefT graphCmd (q ++ `graph) (← `(KicsLean.Graph.Query (Cleap.Source.Val $resTyS)))
+    (← `(Cleap.Bridge.Graph.envQuery $(id `iface) $(id `env) $(id `envReads) $(id `body)))
+    (bundle := true)
+  let typedFacts ← pubs.mapM fun jr => do
+    let r ← rootTerm jr.root
+    if jr.isPair then `($(id `ctx) $r = some (KicsLean.Site.data (.prod .nat .nat)))
+    else `($(id `ctx) $r = some (KicsLean.Site.data .nat))
+  addGenClaim graphCmd (q ++ `pubTyped) (← conjT typedFacts)
+    (← andIntroT (← typedFacts.mapM fun _ => `(by decide)))
+  recordRoute q (.joint m)
+  let privText := match jp.binds[m]? with
+    | none => m!"none"
+    | some jr => m!"one, the {if jr.isPair then "pair" else "number"} hole on {jr.root} (realised by the extension \
+      rule, `realises_priv`)"
+  let bText := MessageData.joinSep ((named.zip pubs).map fun ((x, j), jr) =>
+    m!"{x.eraseMacroScopes} (leading unknown {j}, the {if jr.isPair then "pair" else "number"} hole on \
+      {jr.root}, read by `{if jr.isPair then "pairAt" else "numAt"}`)") ", "
+  return {
+    short := (← graphShort q named),
+    long := m!"#logic_graph {q}: {m} public binder(s), in source order (step G7; the joint route): \
+      {bText}\nprivate binder: {privText}\n\
+      readers: the joint readers of `#logic_pair_source`, keyed by `{q ++ `guard_shape}`; the \
+      environment reads only the public roots (`{q ++ `envReads}`)\n\
+      added: {jointGraphNames q}" }
+
+/-- The pieces the later requests of the joint route rebuild: the readers, the public binders and
+the private one. -/
+def jointPieces (cmd q : Name) (m : Nat) :
+    TermElabM (Cleap.Meta.PairEnvEmit.JointParts × List Cleap.Meta.PairEnvEmit.JRoot ×
+      Option Cleap.Meta.PairEnvEmit.JRoot × List (Name × Nat)) := do
+  let jp ← jointPartsFor cmd q
+  let names ← leadingUnknowns q
+  let named := (List.range m).map fun j => (names[j]!, j)
+  return (jp, jp.binds.toList.take m, jp.binds[m]?, named)
+
+/-- The user's statement pieces: binders, decoding equations, input tuple, totality. -/
+def userPieces (pubs : List Cleap.Meta.PairEnvEmit.JRoot) (named : List (Name × Nat)) :
+    TermElabM (Array Ident × List Term × Term × List Term) := do
+  let mut vars : Array Ident := #[]
+  let mut eqs : List Term := []
+  let mut ins : List Term := []
+  let mut tots : List Term := []
+  for ((x, _), jr) in named.zip pubs do
+    let (vs, u, t) ← jrInput (vars.toList.map (·.getId)) x jr
+    vars := vars ++ vs
+    eqs := eqs ++ [← `($(← jrDec jr) = $u)]
+    ins := ins ++ [u]
+    tots := tots ++ [t]
+  return (vars, eqs, ← tupleT ins, tots)
+
+/-- **`#logic_graph_sound q`, on the joint route.** -/
+def runSoundJoint (q : Name) (m : Nat) : TermElabM Report := do
+  let (jp, pubs, priv?, named) ← jointPieces soundCmd q m
+  let closed := priv?.isNone
+  let names := ([`graphSound, `soundAt] ++ (if closed then [`soundOfGraph] else [])).map (q ++ ·)
+  for n in names do
+    if (← getEnv).contains n then
+      refuseG soundCmd m!"`{n}` already exists; the generator does not overwrite or reuse it"
+  let missing := ([`good, `typed].map (q ++ ·)).filter (!(← getEnv).contains ·)
+  unless missing.isEmpty do refuseG soundCmd m!"missing {missing}: the query's generated evidence"
+  let id (n : Name) : Ident := mkCIdent (q ++ n)
+  let gsPf ← match priv? with
+    | none => `(Cleap.Bridge.Graph.graphSound_of_readers $(id `envReads) $(id `good) $(id `typed)
+        $(jp.hP) $(jp.sG) $(jp.sR))
+    | some jr => `(Cleap.Bridge.Graph.graphSound_of_readers_priv (α' := $(jr.ty))
+        (py := $(← rootTerm jr.root)) $(id `envReads) $(id `good) $(id `typed) $(jp.hP) $(jp.sG) $(jp.sR))
+  addGenClaim soundCmd (q ++ `graphSound)
+    (← `(KicsLean.Graph.GraphSound $(id `graph)
+      (Cleap.Bridge.Graph.CandRep $(id `ctx) $(id `L) Cleap.Bridge.scalarView)))
+    gsPf
+  let (vars, eqs, u, _) ← userPieces pubs named
+  let σI := mkIdent `σ
+  let vI := mkIdent `v
+  let mut stmt ← `(Cleap.Bridge.Graph.CandRep $(id `ctx) $(id `L) Cleap.Bridge.scalarView $σI $vI →
+      Cleap.Bridge.Graph.selGraph $(id `sel) $(id `body) $u $vI)
+  for eq in eqs.reverse do stmt ← `($eq → $stmt)
+  stmt ← `(∀ ($vars* : Nat) ($σI : KicsLean.Valuation) $vI:ident, $stmt)
+  let hs := (List.range eqs.length).map fun i => mkIdent (Name.mkSimple s!"h{i}")
+  let bs ← tupleT (← pubs.mapM jrBinder)
+  let decs ← tupleT (← pubs.mapM jrDec)
+  let rws : Array (TSyntax `Lean.Parser.Tactic.rwRule) ← hs.toArray.mapM fun h =>
+    `(Lean.Parser.Tactic.rwRule| $h:term)
+  let pf ← `(fun $vars* $σI $vI $(hs.toArray)* hr => Cleap.Bridge.Graph.soundAt_binders $(id `envReads)
+      (s := $(id `sel)) $bs (fun _ => rfl) $(id `graphSound) _ $σI $vI
+      (show $decs = _ by rw [$rws,*]) hr)
+  addGenClaim soundCmd (q ++ `soundAt) stmt pf
+  if closed then
+    let (src, _) ← Cleap.Bridge.Extract.ofDeclWith q
+    addGenClaim soundCmd (q ++ `soundOfGraph)
+      (← `(Cleap.Bridge.SourceSound $(id `ctx) $(← Lean.Elab.Term.exprToSyntax src) Cleap.Bridge.scalarView $(id `L)))
+      (← `(Cleap.Bridge.Graph.sourceSound_of_graphSound_real $(jp.real) $(id `envReads) $(id `graphSound)))
+  let sgText ← declText (q ++ `soundOfGraph)
+  let closedLine := if closed then m!"\n  {sgText}: the closed soundness, by hiding the input"
+    else m!"\n  the closed soundness is `{q ++ `sourceA}` (a private binder: no closed claim from the graph)"
+  return {
+    short := m!"#logic_graph_sound {q}:\n  {← declText (q ++ `soundAt)}: at each public \
+      input, every result the search represents is in the graph; it holds at every schedule" ++ closedLine,
+    long := m!"#logic_graph_sound {q}: the joint route, {m} public binder(s); one application of \
+    `Cleap.Bridge.Graph.{if closed then "graphSound_of_readers" else "graphSound_of_readers_priv"}` \
+    to the joint readers; the user's statement by D2 (`soundAt_binders`)" ++ closedLine ++
+    m!"\nadded: {names}" }
+
+/-- **`#logic_graph_covers q [at sch]`, on the joint route.** -/
+def runCoversJoint (q : Name) (m : Nat) (sched? : Option Name) : TermElabM Report := do
+  let stated ← Cleap.Meta.statedSchedule q
+  let sched := sched?.getD stated
+  let (gcName, caName) := coverNames q sched stated
+  let (jp, pubs, priv?, named) ← jointPieces coversCmd q m
+  let closed := priv?.isNone
+  let cgName := if sched == stated then q ++ `coveredOfGraph else (q ++ `coveredOfGraph_at) ++ sched
+  let names := [gcName, caName] ++ (if closed then [cgName] else [])
+  for n in names do
+    if (← getEnv).contains n then
+      refuseG coversCmd m!"`{n}` already exists; the generator does not overwrite or reuse it"
+  let missing := ([`R, `good, `typed, `keyCons, `legal, `bbranching].map (q ++ ·)).filter
+    (!(← getEnv).contains ·)
+  unless missing.isEmpty do
+    refuseG coversCmd m!"missing {missing}: the query's generated discovery evidence"
+  let (res?, leaf?) ← Cleap.Meta.scheduleFacts sched
+  let some hR := res?
+    | refuseG coversCmd m!"the schedule `{sched}` has no registered resource growth \
+        (`Cleap.Bridge.ResourceProgress`, `@[logic_schedule_fact]`): coverage is refused; the graph \
+        and its soundness do not need it"
+  let some hL := leaf?
+    | refuseG coversCmd m!"the schedule `{sched}` has no registered progress of its solver along a \
+        leaf (`@[logic_schedule_fact]`), and the program posts an atom: coverage is refused; the \
+        graph and its soundness do not need it"
+  let id (n : Name) : Ident := mkCIdent (q ++ n)
+  let schS := mkCIdent sched
+  let gcPf ← match priv? with
+    | none => `(Cleap.Bridge.Graph.graphCovers_of_readers $(id `envReads) $schS $(mkCIdent hR) $(mkCIdent hL)
+        $(id `R) $(id `good) $(id `typed) $(id `keyCons) $(id `legal) $(id `bbranching)
+        $(jp.hP) $(jp.sG) $(jp.sR) (Cleap.Bridge.PairEnvJoint.Keeps.of $(jp.cG) $(jp.cR)))
+    | some jr => `(Cleap.Bridge.Graph.graphCovers_of_readers_ext (α' := $(jr.ty))
+        (py := $(← rootTerm jr.root)) $(id `envReads) $schS $(mkCIdent hR) $(mkCIdent hL)
+        $(id `R) $(id `good) $(id `typed) $(id `keyCons) $(id `legal) $(id `bbranching) $(jp.hP)
+        (Cleap.Bridge.Graph.realises_priv (α' := $(jr.ty)) $(id `envReads) (by decide) (by decide)
+          _ _)
+        (Cleap.Bridge.PairEnvJoint.Keeps.of $(jp.cG) $(jp.cR)))
+  -- Step G6.4 (T3): a failure of the coverage proof from the readers is this request's error.
+  try
+    Cleap.Meta.Atomic.checkpoint "readers"
+    addGenClaim coversCmd gcName
+      (← `(KicsLean.Graph.GraphCovers
+        (Cleap.Bridge.Graph.Dom $(id `ctx) $(id `iface)) $(id `graph)
+        (Cleap.Bridge.Graph.LateRep $(id `ctx) $schS $(id `L) Cleap.Bridge.scalarView)))
+      gcPf
+  catch
+    | .error ref msg => throw (.error ref
+        m!"{coversCmd}: the coverage of `{q}` from the joint readers (`{gcName}`) failed:{indentD msg}")
+    | e => throw e
+  let (vars, eqs, u, tots) ← userPieces pubs named
+  let vI := mkIdent `v
+  let σI := mkIdent `σ
+  let mut concl ← `(Cleap.Bridge.Graph.LateRep $(id `ctx) $schS $(id `L) Cleap.Bridge.scalarView $σI $vI)
+  for eq in eqs.reverse do concl ← `($eq ∧ $concl)
+  let stmt ← `(∀ ($vars* : Nat) $vI:ident, Cleap.Bridge.Graph.selGraph $(id `sel) $(id `body) $u $vI →
+      ∃ $σI:ident, Cleap.Bridge.Graph.Dom $(id `ctx) $(id `iface) $σI ∧ $concl)
+  let bs ← tupleT (← pubs.mapM jrBinder)
+  let typedP ← andIntroT (← pubs.mapM fun jr => do
+    let r ← rootTerm jr.root
+    if jr.isPair then `((by decide : $(id `ctx) $r = some (KicsLean.Site.data (.prod .nat .nat))))
+    else `((by decide : $(id `ctx) $r = some (KicsLean.Site.data .nat))))
+  let totP ← andIntroT tots
+  -- The composition condition (disjoint footprints), one decided conjunct per binder.
+  let rootsL ← pubs.mapM fun jr => rootTerm jr.root
+  let disjFacts ← (List.range rootsL.length).mapM fun i => do
+    let rest := (rootsL.drop (i + 1)).toArray
+    `((by decide : ∀ r ∈ ([$(rootsL[i]!)] : List (List Nat)), r ∉ ([$rest,*] : List (List Nat))))
+  let disjP ← andIntroT disjFacts
+  let usHole ← tupleT (← pubs.mapM fun _ => `(_))
+  -- The decoded equations, one per binder, from the decoded tuple.
+  let mut projs : List Term := []
+  let hI := mkIdent `h
+  let mut acc : Term ← `($hI.2.1)
+  for _ in pubs do
+    projs := projs ++ [← `(congrArg Prod.fst $acc)]
+    acc ← `(congrArg Prod.snd $acc)
+  let pf ← `(fun $vars* $vI hg => Exists.elim
+      (Cleap.Bridge.Graph.coversAt_binders_dec $(id `envReads) (s := $(id `sel)) $bs (fun _ => rfl)
+        (by decide) (show Cleap.Bridge.Graph.Binders.Typed $(id `ctx) $(id `sel) $bs from $typedP)
+        (show Cleap.Bridge.Graph.Binders.Disjoint $(id `sel) $bs from $disjP) $(mkCIdent gcName)
+        (us := $usHole)
+        (show Cleap.Bridge.Graph.PEnvTotal $(id `sel) _ from $totP) $vI hg)
+      (fun $σI $hI => ⟨$σI, $hI.1, $(← andIntroLast projs (← `($hI.2.2)))⟩))
+  addGenClaim coversCmd caName stmt pf
+  if closed then
+    let (src, _) ← Cleap.Bridge.Extract.ofDeclWith q
+    addGenClaim coversCmd cgName
+      (← `(Cleap.Bridge.Covered $(id `ctx) $schS $(← Lean.Elab.Term.exprToSyntax src) Cleap.Bridge.scalarView $(id `L)))
+      (← `(Cleap.Bridge.Graph.covered_of_graphCovers_real $(jp.real) (by decide) (by decide)
+        $(id `envReads) $(mkCIdent gcName)))
+  let cgText ← declText cgName
+  let closedLine := if closed then m!"\n  {cgText}: the closed coverage, by hiding the input"
+    else m!"\n  the closed coverage is `{q ++ `sourceA}` (a private binder: no closed claim from the graph)"
+  return {
+    short := m!"#logic_graph_covers {q} at `{sched}`:\n  {← declText caName}: at each public \
+      input, every result in the graph is represented, assuming the schedule's resource growth and \
+      its solver's progress along a leaf" ++ closedLine,
+    long := m!"#logic_graph_covers {q} at {sched}: the joint route, {m} public binder(s); one \
+    application of `Cleap.Bridge.Graph.{if closed then "graphCovers_of_readers" else "graphCovers_of_readers_ext"}` \
+    to the joint readers, which keep the valuation (`Keeps`){if closed then "" else ", with the \
+    extension `realises_priv` (`PubExt`: agreement, earlier observations, the domain at the end)"}, \
+    from the schedule facts `{hR}` and `{hL}`; the user's statement by D2 (`coversAt_binders_dec`)" ++
+    closedLine ++ m!"\nadded: {names}" }
+
 /-- Whether the `j`-th leading `let` of a source term binds a pair. -/
 def leadingIsPair (src : Expr) (j : Nat) : MetaM Bool := do
   let mut e := src
@@ -265,11 +685,20 @@ def pairRoute? (q : Name) (xs : Array Name) : TermElabM (Option (Name × Expr)) 
   for (x, j) in named do
     if ← leadingIsPair src j then pairs := pairs ++ [x]
   if pairs.isEmpty then return none
+  -- G4's exact case: one public pair, the first leading unknown, and nothing after it but the guard.
   if let [(x, 0)] := named then
-    if pairs == [x] then return some (x, src)
-  refuseG graphCmd m!"the public binder(s) {pairs} have pair type: step G4 reads one public pair, \
-    the query's first leading unknown and its only public binder (several named inputs with a pair \
-    among them are G4.6, not done)"
+    if pairs == [x] then
+      let (_, args) ← viewTm src
+      let (c, _) ← viewTm args.back!
+      let (bc, bargs) ← viewTm args.back!
+      let privFree ← if c == ``Cleap.Source.Tm.let_ then do
+          let (fc, _) ← viewTm bargs[bargs.size - 2]!
+          pure (fc == ``Cleap.Source.Tm.free)
+        else pure false
+      let _ := bc
+      unless privFree do return some (x, src)
+  -- Otherwise the joint route (step G7) or the number route decides.
+  return none
 
 /-! ## A user's readable theorem, by registration (step E10.1, A2 of doc/TASK-E10.md)
 
@@ -293,6 +722,7 @@ def routeInput (route : GraphRoute) (xs : Array Expr) : MetaM Expr := do
   | .pair =>
     let (k, j) := (xs[0]!, xs[1]!)
     mkAppM ``Prod.mk #[← mkAppM ``Cleap.Source.Val.pair #[← ofNat k, ← ofNat j], mkConst ``Unit.unit]
+  | .joint _ => throwError "internal: the joint route (step G7) has no readable theorem's input"
 
 /-- **Registers `thm` as the readable theorem of `q`** (A2), after checking its shape. -/
 def registerRead (thm q : Name) : TermElabM Unit := do
@@ -310,6 +740,8 @@ def registerRead (thm q : Name) : TermElabM Unit := do
   let n ← match route with
     | .numbers => pure (← readPubs q).length
     | .pair => pure 2
+    | .joint _ =>
+      refuse m!"`{q}` is on the joint route (step G7), whose requests read no readable theorem"
   let resTy ← bodyResTy q
   let ok ← forallBoundedTelescope ci.type (some (n + 1)) fun ys body => do
     unless ys.size == n + 1 do
@@ -362,11 +794,20 @@ def elabLogicGraph : Command.CommandElab := fun stx => do
   | some (x, src) => atomically do
       let m ← runGraphPair q x 0 src
       recordRoute q .pair
+      writeRecord q (pairRecord q)
       pure m
-  | none => atomically do
-      let m ← runGraph q xs
-      recordRoute q .numbers
-      pure m
+  | none =>
+    -- Step G7: the joint route, decided by types only (no attempt and fall-back, H2).
+    let joint? ← Command.liftTermElabM do
+      let named ← publicPositions q xs
+      let (src, _) ← Cleap.Bridge.Extract.ofDeclWith q
+      return (← jointRoute? q named src).map (named, src, ·)
+    match joint? with
+    | some (named, src, _) => atomically (runGraphJoint q named src)
+    | none => atomically do
+        let m ← runGraph q xs
+        recordRoute q .numbers
+        pure m
 
 /-- `#logic_graph_sound q`, on the route of `q`'s graph. -/
 @[command_elab Cleap.Bridge.GraphGen.logicGraphSound]
@@ -374,7 +815,8 @@ def elabLogicGraphSound : Command.CommandElab := fun stx => do
   let q ← Command.liftTermElabM (queryOf stx[1])
   match ← Command.liftTermElabM (routeOf? q) with
   | some .pair => atomically (runSoundPair q)
-  | _ => atomically (runSound q)
+  | some (.joint m) => atomically (runSoundJoint q m)
+  | some .numbers | none => atomically (runSound q)
 
 /-- `#logic_graph_covers q [at sch]`, on the route of `q`'s graph. -/
 @[command_elab Cleap.Bridge.GraphGen.logicGraphCovers]
@@ -387,6 +829,7 @@ def elabLogicGraphCovers : Command.CommandElab := fun stx => do
       pure (some n)
   match ← Command.liftTermElabM (routeOf? q) with
   | some .pair => atomically (runCoversPair q sched?)
-  | _ => atomically (runCovers q sched?)
+  | some (.joint m) => atomically (runCoversJoint q m sched?)
+  | some .numbers | none => atomically (runCovers q sched?)
 
 end Cleap.Bridge.GraphGenPair

@@ -229,7 +229,7 @@ elab "#client_expect " id:ident " [" ls:str,* "]" : command => do
   "instance Prod.L.instNormalize from Cleap.Std.ProdCore",
   "instance instOfNatNat from Init.Prelude"]
 
-/-- info: client view of `Cleap.Bridge.G4Query.qp`: exactly the 30 expected lines -/
+/-- info: client view of `Cleap.Bridge.G4Query.qp`: exactly the 34 expected lines -/
 #guard_msgs in
 #client_expect Cleap.Bridge.G4Query.qp [
   "claim source = Cleap.Bridge.G4Query.qp.sourceA by `#logic_pair_source`, statement #2039972800",
@@ -239,6 +239,7 @@ elab "#client_expect " id:ident " [" ls:str,* "]" : command => do
   "decl Cleap.Bridge.G4Query.qp.coversAtRead by `#logic_graph_covers`",
   "decl Cleap.Bridge.G4Query.qp.env by `#logic_graph`",
   "decl Cleap.Bridge.G4Query.qp.envReads by `#logic_graph`",
+  "decl Cleap.Bridge.G4Query.qp.envReal by `#logic_graph`",
   "decl Cleap.Bridge.G4Query.qp.graph by `#logic_graph`",
   "decl Cleap.Bridge.G4Query.qp.graphCovers by `#logic_graph_covers`",
   "decl Cleap.Bridge.G4Query.qp.graphSound by `#logic_graph_sound`",
@@ -247,6 +248,9 @@ elab "#client_expect " id:ident " [" ls:str,* "]" : command => do
   "decl Cleap.Bridge.G4Query.qp.opened by `#logic_graph`",
   "decl Cleap.Bridge.G4Query.qp.pub by `#logic_graph`",
   "decl Cleap.Bridge.G4Query.qp.pubTyped by `#logic_graph`",
+  "decl Cleap.Bridge.G4Query.qp.real by `#logic_graph`",
+  "decl Cleap.Bridge.G4Query.qp.realNodup by `#logic_graph`",
+  "decl Cleap.Bridge.G4Query.qp.realTyped by `#logic_graph`",
   "decl Cleap.Bridge.G4Query.qp.sel by `#logic_graph`",
   "decl Cleap.Bridge.G4Query.qp.soundAt by `#logic_graph_sound`",
   "decl Cleap.Bridge.G4Query.qp.soundAtRead by `#logic_graph_sound`",

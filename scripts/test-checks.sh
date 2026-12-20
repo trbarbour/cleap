@@ -316,6 +316,7 @@ test_option_setters=(
   Cleap/Bridge/E9Tests.lean
   Cleap/Bridge/V14Tests.lean
   Cleap/Bridge/G6Tests.lean         # step G6.4 T3: the covers request's "readers" checkpoint
+  Cleap/Bridge/G7Tests.lean         # step G7 T5 (mutant) and T6 (injected "readers" failure, retry)
 )
 # Prints the offending lines of the given files (code lines only; comments ignored).
 test_option_settings() {

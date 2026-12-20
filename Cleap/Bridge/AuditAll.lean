@@ -67,6 +67,7 @@ import Cleap.Bridge.G2Query
 import Cleap.Bridge.G3Query
 import Cleap.Bridge.G4Query
 import Cleap.Bridge.R1Tests
+import Cleap.Bridge.R2Tests
 import Cleap.Bridge.G5Query
 import Cleap.Bridge.G5Pair
 import Cleap.Bridge.G6Tests
@@ -77,6 +78,9 @@ import Cleap.Bridge.G6Mixed
 import Cleap.Bridge.G6T2
 import Cleap.Bridge.G6OrderA
 import Cleap.Bridge.G6OrderB
+import Cleap.Bridge.G7Client
+import Cleap.Bridge.G7Regressions
+import Cleap.Bridge.G7Tests
 import Cleap.Bridge.NEG3Complement
 import Cleap.Bridge.NEG4Tests
 import Cleap.Bridge.GuardSupp

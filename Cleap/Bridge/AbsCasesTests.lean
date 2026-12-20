@@ -1,4 +1,5 @@
 import Cleap.Bridge.AbsCases
+import Cleap.Bridge.NEG4Atom
 
 /-!
 # Cleap.Bridge.AbsCasesTests: the tests of step A2 (T1–T8, J1–J5, printed forms)

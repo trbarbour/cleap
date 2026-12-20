@@ -113,6 +113,8 @@ migrated=(
   # Step G6 (doc/TASK-G6.md): one representation of a public binder.
   'Cleap/Bridge/Binder.lean' 'Cleap/Bridge/G6Tests.lean' 'Cleap/Bridge/BitType.lean'
   'Cleap/Bridge/G6OrderA.lean' 'Cleap/Bridge/G6OrderB.lean' 'Cleap/Bridge/G6Mixed.lean' 'Cleap/Bridge/G6T2.lean'
+  # Step G7 (doc/TASK-G7.md): mixed readers and graphs generated against hand targets.
+  'Cleap/Bridge/TargetCompare.lean' 'Cleap/Bridge/G7Client.lean' 'Cleap/Bridge/G7Tests.lean' 'Cleap/Bridge/G7Regressions.lean'
   # Step NEG3 (doc/TASK-NEG3.md): what a complement is.
   'KicsLean/Complement.lean' 'Cleap/Meta/NegClaim.lean' 'Cleap/Bridge/NEG3Complement.lean'
   # Step NEG4 (doc/TASK-NEG4.md): certified negative answers, absence, the runtime atom.
@@ -125,6 +127,8 @@ migrated=(
   'Cleap/Bridge/AbsRules.lean' 'Cleap/Bridge/AbsTests.lean'
   # Step A2 (doc/TASK-A2.md): a case split, projections through bindings, two private unknowns.
   'Cleap/Bridge/AbsCases.lean' 'Cleap/Bridge/AbsCasesTests.lean'
+  # Step R2 (doc/TASK-R2.md): the negative request meets the certificate trees.
+  'Cleap/Bridge/AbsSearch.lean' 'Cleap/Bridge/LinBounds.lean' 'Cleap/Bridge/R2Tests.lean'
 )
 
 pattern='(\bopen\s+Classical\b|(^|[^.[:alnum:]_])classical\b|\bClassical\.(byCases|em|choice)\b)'

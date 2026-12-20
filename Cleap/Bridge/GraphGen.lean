@@ -318,6 +318,9 @@ inductive GraphRoute where
   | numbers
   /-- One public pair (step G4). -/
   | pair
+  /-- The joint route (step G7): `pubs` public binders of pair or number type, in source order,
+  at most one private binder after them, a pair or number result. -/
+  | joint (pubs : Nat)
   deriving Inhabited, BEq, Repr
 
 /-- **The readable theorem of a query** (A1): its name, the route its statement is about, the
