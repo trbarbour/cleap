@@ -653,10 +653,14 @@ def admCertS {Γ : Ctx} {a : Ty} (ρ : Env Γ) (known : Bool) : Tm Γ a → Opti
   | .guard g e =>
     if known && isAtomTm g then (admCertS ρ true e).map .guardBody
     else match g with
-      | .atom rel ts k => match firstFalse ρ (leadAtoms (.guard (.atom rel ts k) e)) with
-        | some 0 => some .guardAtom
-        | some (_ + 1) => some .guardJoint
-        | none => (admCertS ρ true e).map .guardBody
+      | .atom rel ts k =>
+        -- The head first, as `guardHead?` does: a false head answers before the rest of the chain
+        -- is built or scanned.
+        if Atom.holds? ρ ⟨rel, ts, k⟩ then
+          match firstFalse ρ (leadAtoms e) with
+          | some _ => some .guardJoint
+          | none => (admCertS ρ true e).map .guardBody
+        else some .guardAtom
       | g => match guardHead? ρ g with
         | some c => some c
         | none => (admCertS ρ false e).map .guardBody
