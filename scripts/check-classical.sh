@@ -108,6 +108,8 @@ migrated=(
   # Step G4 (doc/TASK-G4.md): a public pair, the mutant, the negative side, the tutorial.
   'Cleap/Bridge/GraphPair.lean' 'Cleap/Bridge/GraphGenPair.lean' 'Cleap/Bridge/NegReply.lean' 'Cleap/Bridge/G4Query.lean'
   'Cleap/Bridge/G4Tutorial.lean'
+  # Step G5 (doc/TASK-G5.md): a private witness beside a public input.
+  'Cleap/Bridge/PairEnvAtomMixed.lean' 'Cleap/Bridge/G5Query.lean' 'Cleap/Bridge/G5Pair.lean'
   # Step NEG3 (doc/TASK-NEG3.md): what a complement is.
   'KicsLean/Complement.lean' 'Cleap/Meta/NegClaim.lean' 'Cleap/Bridge/NEG3Complement.lean'
   # Step NEG4 (doc/TASK-NEG4.md): certified negative answers, absence, the runtime atom.
