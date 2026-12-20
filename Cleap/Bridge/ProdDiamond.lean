@@ -43,10 +43,11 @@ def prodModules : CoreM (List Name × Nat) := do
   return (mods, count)
 
 -- Every constant of the lift, its table and its probe comes from the owner's modules (since step P11
--- also its projections `ProdProj` and its legality `ProdLegal`; the count pins
+-- also its projections `ProdProj` and its legality `ProdLegal`; since step G8.1 the open projections
+-- `fstO`, `sndO` and their rules; the count pins
 -- that none is added downstream).
 /--
-info: ([`Cleap.Std.ProdProj, `Cleap.Std.ProdLegal, `Cleap.Std.ProdCore], 213)
+info: ([`Cleap.Std.ProdProj, `Cleap.Std.ProdLegal, `Cleap.Std.ProdCore], 240)
 -/
 #guard_msgs in #eval prodModules
 

@@ -68,7 +68,7 @@ info: registration: command `Cleap.Meta.PairEnvEmit.elabLogicPairShape`: recorde
 
 /--
 info: Cleap.Bridge.E9Tests.qt.sourceA: one application of `Cleap.Bridge.PairEnvJoint.SourceLevelA.env_rule2` (joint); key: Cleap.Bridge.E9Tests.qt.guard_shape; realisation: binding 1: free, the pair hole on [0]
-guard: an atom on field 0 of the pair on [0] (GSA, GCA; keeps the realisation)
+guard: an atom on field 0 of the pair on [0] (GSAm, GCAm; keeps the realisation)
 result: keeps the realisation
 registered as `source`
 ---
@@ -87,7 +87,7 @@ set_option cleap.test.dropRecord "Cleap.Bridge.E9Tests.qt.sourceA" in
 
 /--
 info: Cleap.Bridge.E9Tests.qt.sourceA: one application of `Cleap.Bridge.PairEnvJoint.SourceLevelA.env_rule2` (joint); key: Cleap.Bridge.E9Tests.qt.guard_shape; realisation: binding 1: free, the pair hole on [0]
-guard: an atom on field 0 of the pair on [0] (GSA, GCA; keeps the realisation)
+guard: an atom on field 0 of the pair on [0] (GSAm, GCAm; keeps the realisation)
 result: keeps the realisation
 registered as `source`
 ---
@@ -385,7 +385,7 @@ query lists no capability beyond its source theorem. -/
 
 /--
 info: Cleap.Bridge.E9Tests.qg.sourceA: one application of `Cleap.Bridge.PairEnvJoint.SourceLevelA.env_rule2` (joint); key: Cleap.Bridge.E9Tests.qg.guard_shape; realisation: binding 1: free, the pair hole on [0]
-guard: an atom on field 0 of the pair on [0] (GSA, GCA; keeps the realisation)
+guard: an atom on field 0 of the pair on [0] (GSAm, GCAm; keeps the realisation)
 result: keeps the realisation
 registered as `source`
 ---

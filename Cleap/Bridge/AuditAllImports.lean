@@ -94,6 +94,9 @@ import Cleap.Bridge.G6Tests
 import Cleap.Bridge.G7Client
 import Cleap.Bridge.G7Regressions
 import Cleap.Bridge.G7Tests
+import Cleap.Bridge.G8Client
+import Cleap.Bridge.G8Privs
+import Cleap.Bridge.G8Tests
 import Cleap.Bridge.GeneratedEvidenceTests
 import Cleap.Bridge.GuardSupp
 import Cleap.Bridge.KxChoice

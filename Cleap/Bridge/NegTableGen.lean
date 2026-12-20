@@ -147,7 +147,7 @@ def runTable (q : Name) (rules : Array Name) (sup? : Option (Term × Term × Opt
       refuseG tableCmd m!"`{q}`'s number graph has no record: the negative request reads one public \
         number, the query's first leading unknown and its only public binder (step M1), or one public \
         pair (step G4)"
-  else if route matches some (.joint _) then
+  else if route matches some (.joint ..) then
     refuseG tableCmd m!"`{q}`'s graph is on the joint route (step G7), which writes no record: the \
       negative request reads one public number, the query's first leading unknown and its only public \
       binder (step M1), or one public pair (step G4)"

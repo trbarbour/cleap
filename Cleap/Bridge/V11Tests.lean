@@ -48,7 +48,7 @@ theorem nested_real {σ : Valuation} (hc : Coherent σ) {i : ID}
 
 /--
 info: Cleap.Bridge.P11Mutants.i2.sourceA: one application of `Cleap.Bridge.PairEnvJoint.SourceLevelA.env_rule2` (joint); key: Cleap.Bridge.P11Mutants.i2.guard_shape; realisation: binding 1: free, the pair hole on [0]
-guard: an atom on field 1 of the pair on [0] (GSA, GCA; keeps the realisation)
+guard: an atom on field 1 of the pair on [0] (GSAm, GCAm; keeps the realisation)
 result: keeps the realisation
 registered as `source`
 -/
@@ -56,7 +56,7 @@ registered as `source`
 
 /--
 info: Cleap.Bridge.P11Mutants.i3.sourceA: one application of `Cleap.Bridge.PairEnvJoint.SourceLevelA.env_rule2` (joint); key: Cleap.Bridge.P11Mutants.i3.guard_shape; realisation: binding 1: free, the pair hole on [0], binding 2: free, the pair hole on [1]
-guard: an atom on field 0 of the pair on [0] (GSA, GCA; keeps the realisation)
+guard: an atom on field 0 of the pair on [0] (GSAm, GCAm; keeps the realisation)
 result: keeps the realisation
 registered as `source`
 -/
@@ -129,7 +129,7 @@ attribute [logic_capability Cleap.Bridge.P11Query.qa source] Cleap.Bridge.P11Mut
 
 /--
 info: Cleap.Bridge.V11Tests.t3.sourceA: one application of `Cleap.Bridge.PairEnvJoint.SourceLevelA.env_rule2` (joint); key: Cleap.Bridge.V11Tests.t3.guard_shape; realisation: binding 1: free, the pair hole on [0]
-guard: an atom on field 0 of the pair on [0] (GSA, GCA; keeps the realisation)
+guard: an atom on field 0 of the pair on [0] (GSAm, GCAm; keeps the realisation)
 result: keeps the realisation
 registered as `source`
 -/

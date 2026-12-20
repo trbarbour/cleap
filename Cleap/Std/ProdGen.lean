@@ -1,6 +1,7 @@
 import Cleap.Std.ProdDemand
 import KicsLean.KeyShape
 import KicsLean.SortedGeneric
+import Cleap.Std.ProdProj
 
 /-!
 # Cleap.Std.ProdGen: what the generator's walks need of the owner for a pair result (step P10.3)
@@ -151,6 +152,19 @@ variable {α β : Type} [NonDet α] [NonDet β] [KeyShape α] [KeyShape β]
 theorem hole_keys {σ : Valuation} {K : ID → Option LinAtom} {U : Region} {i : ID} :
     KeyS σ K U (NonDet.hole i : Prod.L α β) :=
   KeyS.hole
+
+omit [NonDet β] [KeyShape β] in
+/-- **An open projection of a pair hole** (step G8.1) posts nothing: the sole constructor's choice
+around a field hole. -/
+theorem fstO_hole_keys {σ : Valuation} {K : ID → Option LinAtom} {U : Region} {i : ID} :
+    KeyS σ K U (Prod.L.fstO (NonDet.hole i : Prod.L α β)) :=
+  KeyS.choice fun _ _ => KeyS.hole
+
+omit [NonDet α] [KeyShape α] in
+/-- The second open projection of a pair hole posts nothing. -/
+theorem sndO_hole_keys {σ : Valuation} {K : ID → Option LinAtom} {U : Region} {i : ID} :
+    KeyS σ K U (Prod.L.sndO (NonDet.hole i : Prod.L α β)) :=
+  KeyS.choice fun _ _ => KeyS.hole
 
 /-! ### A matched pair (step P12.3, N5, R3)
 

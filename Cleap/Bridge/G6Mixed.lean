@@ -60,12 +60,14 @@ info: mx.sourceA: the answers of `Cleap.Bridge.G6Mixed.mx` are exactly the obser
 info: #logic_graph Cleap.Bridge.G6Mixed.mx: public inputs p : N × N, x : N (in this order); private unknowns: none
 observation: the result, of type N × N
 mx.graph: the graph, relating each public input to the results it admits
+mx.graph_iff: at the input p₁, p₂, x, the result v is in the graph exactly when x ≤ p₁ ∧ v = Val.pair (Val.ofNat p₁) (Val.ofNat p₂)
 -/
 #guard_msgs in
 #logic_graph mx public p x
 /--
 info: #logic_graph_sound Cleap.Bridge.G6Mixed.mx:
   mx.soundAt: at each public input, every result the search represents is in the graph; it holds at every schedule
+  mx.soundAtRead: the same, read through mx.graph_iff
   mx.soundOfGraph: the closed soundness, by hiding the input
 -/
 #guard_msgs in
@@ -73,6 +75,7 @@ info: #logic_graph_sound Cleap.Bridge.G6Mixed.mx:
 /--
 info: #logic_graph_covers Cleap.Bridge.G6Mixed.mx at `Cleap.Bridge.defaultSchedule`:
   mx.coversAt: at each public input, every result in the graph is represented, assuming the schedule's resource growth and its solver's progress along a leaf
+  mx.coversAtRead: the same, read through mx.graph_iff
   mx.coveredOfGraph: the closed coverage, by hiding the input
 -/
 #guard_msgs in
