@@ -23,7 +23,7 @@ doc/TASK-G7.md G7.1, G7.3, H2, H3, H7, T4–T6; Fable's ruling on the G7 plan (A
 * **The harness's own negative test** (G7.1): a wrong target fails.
 -/
 
-open Cleap.Tests (N)
+open Cleap.Std (N)
 open Cleap.Std.N
 open KicsLean (Valuation)
 open Cleap.Source (Val Total Derives Le Env linVal)

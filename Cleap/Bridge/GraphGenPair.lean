@@ -48,19 +48,6 @@ def pairGraphNames (q : Name) : List Name :=
   [`sel, `body, `opened, `pub, `env, `envReads, `graph, `pubTyped, `real, `realTyped, `realNodup,
     `envReal].map (q ++ ·)
 
-/-- **The route of a query's graph** (step G6.3), recorded by `#logic_graph` with its declarations
-(so a rolled-back request leaves none), read by `#logic_graph_sound` and `#logic_graph_covers`. The
-route is decided by the public binders' types, not by which declarations exist. -/
-inductive GraphRoute where
-  /-- Named number inputs (`NumSel`, steps G2, G3). -/
-  | numbers
-  /-- One public pair (step G4). -/
-  | pair
-  /-- The joint route (step G7): `pubs` public binders of pair or number type, in source order,
-  at most one private binder after them, a pair or number result. -/
-  | joint (pubs : Nat)
-  deriving Inhabited, BEq, Repr
-
 initialize graphRouteExt : Cleap.Meta.MapExt GraphRoute ←
   Cleap.Meta.registerMapExt `Cleap.Bridge.GraphGenPair.graphRouteExt
 
@@ -213,7 +200,7 @@ def runGraphPair (q : Name) (x : Name) (j : Nat) (src : Expr) : TermElabM Report
   -- U1.4: the readable graph at the decoded pair `(k, j)`, when the body is in the fragment.
   let k := mkIdent `k
   let jj := mkIdent `j
-  let iffR ← emitGraphIff graphCmd q #[k, jj]
+  let iffR ← emitGraphIff graphCmd q .pair #[k, jj]
     (← `((Cleap.Source.Val.pair (Cleap.Source.Val.ofNat $k) (Cleap.Source.Val.ofNat $jj), ())))
     [SVal.pair (.num ⟨k.raw⟩) (.num ⟨jj.raw⟩)] (← bodyResTy q)
   let iffLine ← graphIffLine q "(k, j)" iffR
@@ -253,7 +240,7 @@ def runSoundPair (q : Name) : TermElabM Report := do
   addGenClaim soundCmd (q ++ `soundOfGraph)
     (← `(Cleap.Bridge.SourceSound $(id `ctx) $(← Lean.Elab.Term.exprToSyntax src) Cleap.Bridge.scalarView $(id `L)))
     (← `(Cleap.Bridge.Graph.sourceSound_of_graphSound_real $(jp.real) $(id `envReads) $(id `graphSound)))
-  let read? ← emitReadIf soundCmd q (q ++ `soundAt) "the same"
+  let read? ← emitReadIf soundCmd q .pair (q ++ `soundAt) "the same"
   let readLine := match read? with | some (_, l) => l | none => m!""
   return {
     short := m!"#logic_graph_sound {q}:\n  {← declText (q ++ `soundAt)}: at each public \
@@ -320,7 +307,7 @@ def runCoversPair (q : Name) (sched? : Option Name) : TermElabM Report := do
     (← `(Cleap.Bridge.Covered $(id `ctx) $schS $(← Lean.Elab.Term.exprToSyntax src) Cleap.Bridge.scalarView $(id `L)))
     (← `(Cleap.Bridge.Graph.covered_of_graphCovers_real $(jp.real) (by decide) (by decide)
       $(id `envReads) $(mkCIdent gcName)))
-  let read? ← emitReadIf coversCmd q caName "the same"
+  let read? ← emitReadIf coversCmd q .pair caName "the same"
   let readLine := match read? with | some (_, l) => l | none => m!""
   return {
     short := m!"#logic_graph_covers {q} at `{sched}`:\n  {← declText caName}: at each public \
@@ -730,6 +717,84 @@ def pairRoute? (q : Name) (xs : Array Name) : TermElabM (Option (Name × Expr)) 
       unless privFree do return some (x, src)
   -- Otherwise the joint route (step G7) or the number route decides.
   return none
+
+/-! ## A user's readable theorem, by registration (step E10.1, A2 of doc/TASK-E10.md)
+
+`@[logic_graph_read q]` on a theorem registers it as the readable theorem of `q`'s graph, read by
+`#logic_graph_sound` and `#logic_graph_covers` exactly as a generated `q.graph_iff` would be. It is the
+only way a user's theorem is used: a theorem under the name `q.graph_iff` without the attribute is
+not. At registration the theorem must have the generator's shape, on the route `#logic_graph`
+recorded: `∀ (x₁ … xₙ : Nat) (v : Val τ), selGraph q.sel q.body input v ↔ P`, with `input` the
+decoded public input of the route (`(Val.ofNat x₁, …, ())`, or `(Val.pair (Val.ofNat k) (Val.ofNat j), ())`
+for a public pair) and `τ` the body's result type. Anything else is refused with the generator's
+error. A query with a readable theorem already recorded (generated or registered) is refused. -/
+
+/-- The decoded public input of a route, at the binders `xs` (the statement of `q.graph_iff`). -/
+def routeInput (route : GraphRoute) (xs : Array Expr) : MetaM Expr := do
+  let ofNat (x : Expr) : MetaM Expr := mkAppM ``Cleap.Source.Val.ofNat #[x]
+  match route with
+  | .numbers =>
+    let mut t := mkConst ``Unit.unit
+    for x in xs.reverse do t ← mkAppM ``Prod.mk #[← ofNat x, t]
+    return t
+  | .pair =>
+    let (k, j) := (xs[0]!, xs[1]!)
+    mkAppM ``Prod.mk #[← mkAppM ``Cleap.Source.Val.pair #[← ofNat k, ← ofNat j], mkConst ``Unit.unit]
+  | .joint _ => throwError "internal: the joint route (step G7) has no readable theorem's input"
+
+/-- **Registers `thm` as the readable theorem of `q`** (A2), after checking its shape. -/
+def registerRead (thm q : Name) : TermElabM Unit := do
+  let refuse {α : Type} (msg : MessageData) : TermElabM α :=
+    refuseG graphCmd m!"`{thm}` can't be registered as the readable theorem of `{q}`: {msg}"
+  let some route ← routeOf? q
+    | refuse m!"`{q}` has no graph (run `#logic_graph {q} public …` first)"
+  if let some r ← readRecord? q then
+    refuse m!"`{q}` already has a readable theorem, `{r.thm}` ({if r.generated then "generated" else "registered"})"
+  let some ci := (← getEnv).find? thm | refuse m!"no such declaration"
+  unless ci matches .thmInfo _ do refuse m!"it is not a theorem"
+  let axs ← Lean.collectAxioms thm
+  -- A proof by the placeholder axiom is refused: a read claim must rest on a proof.
+  if axs.contains ``sorryAx then refuse m!"its proof uses the placeholder axiom `sorryAx`"
+  let n ← match route with
+    | .numbers => pure (← readPubs q).length
+    | .pair => pure 2
+    | .joint _ =>
+      refuse m!"`{q}` is on the joint route (step G7), whose requests read no readable theorem"
+  let resTy ← bodyResTy q
+  let ok ← forallBoundedTelescope ci.type (some (n + 1)) fun ys body => do
+    unless ys.size == n + 1 do
+      return some m!"it quantifies over {ys.size} variable(s); the generator's statement quantifies \
+        over {n} input number(s) and the result value"
+    let xs := ys.pop
+    for x in xs do
+      unless ← isDefEq (← inferType x) (mkConst ``Nat) do
+        return some m!"its input binder `{← ppExpr x}` is not a `Nat`"
+    let v := ys.back!
+    unless ← isDefEq (← inferType v) (mkApp (mkConst ``Cleap.Source.Val) resTy) do
+      return some m!"its last binder is not a value of the result type {← ppExpr resTy}"
+    let some (lhs, _) := body.iff?
+      | return some m!"its conclusion is not an equivalence"
+    let expected ← mkAppM ``Cleap.Bridge.Graph.selGraph
+      #[mkConst (q ++ `sel), mkConst (q ++ `body), ← routeInput route xs, v]
+    unless ← isDefEq lhs expected do
+      return some m!"the left side of its equivalence is not the graph at the decoded input{indentD (toString (← ppExpr expected))}"
+    return none
+  if let some why := ok then refuse why
+  recordRead q { thm, route, stmt := ci.type, generated := false }
+
+syntax (name := logic_graph_read) "logic_graph_read " ident : attr
+
+initialize registerBuiltinAttribute {
+  name := `logic_graph_read
+  descr := "registers a user's theorem as the readable theorem of a query's graph, read by the graph's evidence requests (TASK-E10, A2)"
+  applicationTime := .afterTypeChecking
+  add := fun decl stx kind => Cleap.Meta.Atomic.atomically do
+    unless kind == .global do throwError "logic: `logic_graph_read` must be global"
+    let qId : Ident := ⟨stx[1]⟩
+    -- As `logic_view`: a query is found by its lift `q.L` (the query's own name may not be a constant).
+    let l ← realizeGlobalConstNoOverloadWithInfo (mkIdentFrom qId (qId.getId ++ `L))
+    let q := l.getPrefix
+    discard <| (registerRead decl q).run'.run' }
 
 /-! ## The elaborators: one per command (step G6.3, U5)
 

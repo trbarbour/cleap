@@ -66,7 +66,7 @@ example : type_of% @shiftQ.soundAtRead = ∀ (x : Nat) (σ : Valuation) (v : Val
     ∃ n, v = Val.ofNat n ∧ 1 ≤ n ∧ x ≤ n - 1 := rfl
 
 example : type_of% @shiftQ.coversAtRead = ∀ (x v : Nat), 1 ≤ v ∧ x ≤ v - 1 →
-    ∃ σ, Dom shiftQ.ctx (iface shiftQ.pub) σ ∧ σ (.prog shiftQ.pub) = Cleap.Tests.AtomSurface.gn x ∧
+    ∃ σ, Dom shiftQ.ctx (iface shiftQ.pub) σ ∧ σ (.prog shiftQ.pub) = Cleap.Std.gn x ∧
       LateRep shiftQ.ctx defaultSchedule shiftQ.L scalarView σ (Val.ofNat v) := rfl
 
 /-- The underlying claims stay exposed (criterion 3). -/
@@ -159,7 +159,7 @@ example : type_of% @substQ.soundAtRead = ∀ (x : Nat) (σ : Valuation) (v : Val
     x + 1 ≤ 5 ∧ v = Val.ofNat x := rfl
 
 example : type_of% @substQ.coversAtRead = ∀ (x : Nat) (v : Val .nat), x + 1 ≤ 5 ∧ v = Val.ofNat x →
-    ∃ σ, Dom substQ.ctx (iface substQ.pub) σ ∧ σ (.prog substQ.pub) = Cleap.Tests.AtomSurface.gn x ∧
+    ∃ σ, Dom substQ.ctx (iface substQ.pub) σ ∧ σ (.prog substQ.pub) = Cleap.Std.gn x ∧
       LateRep substQ.ctx defaultSchedule substQ.L scalarView σ v := rfl
 
 /--
@@ -283,12 +283,13 @@ syntax (name := u3ReadStep) "#u3_read_step " ident " public " ident+ : command
     let env := (xs.toList.map fun (x : Ident) => GraphGen.SVal.num ⟨x.raw⟩).reverse
     let privName := ((← GraphGen.leadingUnknowns q).toList.drop xs.size).head?.map
       (·.eraseMacroScopes) |>.getD `y
-    let r ← GraphGen.emitGraphIff GraphGen.graphCmd q xs input env (← GraphGen.bodyResTy q) privName
+    let r ← GraphGen.emitGraphIff GraphGen.graphCmd q (.joint xs.size) xs input env
+      (← GraphGen.bodyResTy q) privName
     let line ← GraphGen.graphIffLine q (", ".intercalate (xs.toList.map (toString ·.getId))) r
     let mut lines := [line]
     for (src, what) in [(q ++ `soundAt, "soundness"), (q ++ `coversAt, "coverage")] do
       if (← getEnv).contains src then
-        if let some (_, l) ← GraphGen.emitReadIf GraphGen.graphCmd q src what then
+        if let some (_, l) ← GraphGen.emitReadIf GraphGen.graphCmd q (.joint xs.size) src what then
           lines := lines ++ [l]
     let m := MessageData.joinSep lines ""
     return { short := m, long := m }

@@ -18,8 +18,8 @@ namespace Cleap.Bridge.GuardSupp
 
 open Cleap.Source (Obs Val Tm Total Derives Env)
 open KicsLean (Valuation Coherent ID)
-open Cleap.Tests (N)
-open Cleap.Tests.AtomSurface
+open Cleap.Std (N)
+open Cleap.Std (gn val)
 open PVal PairSound PairComplete
 open Cleap.Bridge.AtomPairedGen (s₀ hl ops1)
 

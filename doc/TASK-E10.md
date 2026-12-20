@@ -37,7 +37,7 @@ By reading, not by running. On pull request 231's head `45a10cf`, `emitReadIf` (
 | A6 | Owner rule | An owner may hold instances of a class defined in the bridge, in its explicitly listed bridge part. The two owner checks stay conjunctive; a competing instance is refused; the audit labels the case. The audit's "runtime class" is renamed so that runtime and bridge classes are told apart. No exception for bridge modules in general. |
 | A7 | The number owner | The remaining bridge instances on `N.L` move to the number owner's bridge module. Dependency direction is kept: the owner's bridge part imports the bridge class, never the reverse. |
 | A8 | Public constants | `gn`, and every other constant that a generated public statement reaches (through aliases too), lives in a library module. The audit computes the constants reachable from generated statements and fails on one in a test namespace. |
-| A9 | The alias | The remaining `open Cleap.Tests (N)` users move to `open Cleap.Std (N)`; the export is removed. `doc/CHECKS.md` notes that qualified old names and namespace opens were already affected by U1. |
+| A9 | The alias | The remaining `open Cleap.Std (N)` users move to `open Cleap.Std (N)`; the export is removed. `doc/CHECKS.md` notes that qualified old names and namespace opens were already affected by U1. |
 | A10 | `NatOnly` | The unused argument of the number selection's realisation theorem goes; generator and client fixtures change together; the old statement stays as a corollary where a client uses it. |
 
 ## Theorems

@@ -28,7 +28,7 @@ hand parts, from library theorems only:
 
 namespace Cleap.Bridge.G6Mixed
 
-open Cleap.Tests (N)
+open Cleap.Std (N)
 open KicsLean (Valuation Supply LinAtom)
 open Cleap.Source (Val Total Derives Le Env Tm)
 open Cleap.Bridge.Graph (selGraph CandRep LateRep Dom pairAt numAt EnvReads envQuery OpenAt Binders

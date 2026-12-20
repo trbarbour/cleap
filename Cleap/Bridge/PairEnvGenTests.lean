@@ -30,7 +30,7 @@ registers `q.source`, one application of `SourceLevel.env_rule` or `SourceLevel.
 namespace Cleap.Bridge.PairEnvGenTests
 
 open KicsLean
-open Cleap.Tests (N)
+open Cleap.Std (N)
 
 /-- L6's second query: one shared unknown, one private. -/
 @[logic] def shareQ : Bit × Bit :=

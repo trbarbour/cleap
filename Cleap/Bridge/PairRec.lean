@@ -330,7 +330,7 @@ end Sel
 
 section Complete
 
-open Cleap.Tests.AtomSurface (val)
+open Cleap.Std (val)
 open KicsLean (GTerm)
 open PairCompleteF (CmpF Refines pval_mono)
 

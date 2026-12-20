@@ -39,7 +39,7 @@ namespace PairLetF
 open Cleap.Source (Val Total Tm Derives Env Var Ctx Obs Le)
 open KicsLean (Valuation Coherent GTerm)
 open KicsLean.N.L (Approx)
-open Cleap.Tests.AtomSurface (val)
+open Cleap.Std (val)
 open PVal PairSound PairComplete PairCompleteF PairRec PairRecGen
 
 variable {Γ : Ctx} {S : KicsLean.TypingCtx} {R : List (List Nat)} {τ : TEnv Γ}

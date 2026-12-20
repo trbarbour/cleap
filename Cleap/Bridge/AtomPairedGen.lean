@@ -30,8 +30,9 @@ namespace Cleap.Bridge.AtomPairedGen
 
 open Cleap.Source (Obs Val Tm Total Derives Env)
 open KicsLean (Valuation Coherent ID)
-open Cleap.Tests (N)
+open Cleap.Std (N)
 open Cleap.Tests.AtomSurface
+open Cleap.Std (gn val)
 open PVal PairSound
 
 -- The generic transport (`toRef_choice2`, `IsCaseG`, `IsCaseL`) and `s₀`, `hl`:
