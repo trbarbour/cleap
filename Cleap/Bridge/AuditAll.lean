@@ -147,12 +147,16 @@ detected: `lake exe coverage` loads every module of the inventory that is not a 
 generated names each contributes, and fails, naming each, on any this job doesn't visit. When E4
 started it found 681 generated declarations and 2830 generated proofs, in 55 modules, that no audit had
 ever visited; all pass. This module contributes no generated name of its own, and the audit is its
-last command, so what it audits is exactly what it loads. The pin is global: a change that adds
-generated code re-pins it, on a base that has every other such change (REPORT-E4).
+last command, so what it audits is exactly what it loads. Until 20 December the pin was global: a
+change that added generated code re-pinned it, on a base that had every other such change
+(REPORT-E4), and every merge of `main` into a branch had to re-pin by hand. Since integration rule I1
+(doc/CHECKS.md "Integration rules") this job pins verdicts only (`cleap.audit.totals false`); its
+totals are printed by `lake exe coverage`, and per-module counts are to be pinned per contribution
+(step I2).
 -/
 
 /--
-info: audit: 2544 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 2543 none, 1 propext + Quot.sound; 8792 generated proofs, structural, executable, profiles: 2845 none, 5947 propext + Quot.sound
+info: audit: every generated declaration structural, axiom-free up to tier 2 callees; every generated proof structural, executable; every profile within policy
 -/
 #guard_msgs in
 -- The budget (H8): one job, at most 5 minutes of CI time. The heartbeat limit enforces it
@@ -160,6 +164,7 @@ info: audit: 2544 generated declarations, structural, axiom-free up to tier 2 ca
 -- after check 1's memo; 989 s in CI before it, under the old limit 20000000, which nothing
 -- noticed). 1500000 leaves room for growth and fails well before 5 minutes of CI; a PR that hits
 -- it should look for the cost (or split the job, E5.5), not raise the limit.
+set_option cleap.audit.totals false in
 set_option maxHeartbeats 1500000 in
 #audit_generated
 
@@ -167,12 +172,12 @@ set_option maxHeartbeats 1500000 in
 
 Every inductive type a generator recorded in `generatedTypeExt`: its mutual group, constructors,
 recursors and Lean's auxiliaries (by the rule of step E5), every constant safe and total, with their axioms
-(`Audit/Types.lean`). The count is pinned with the declarations above. -/
+(`Audit/Types.lean`). Verdicts only, as above (rule I1); a constant of a predicate group that can
+compute data and is not at profile `none` is an error. -/
 
 /--
-info: type audit: 72 generated types in 70 groups; 507 constructors, 72 recursors, 1634 auxiliaries; every constant safe and total; profiles: 1770 none, 515 propext + Quot.sound
----
-info: type audit: 44 groups of inductive predicates; 0 of their constants can compute data, 0 at profile none; others: []
+info: type audit: every generated type's constants safe and total, profiles within policy; every constant of an inductive predicate group that can compute data is at profile none
 -/
 #guard_msgs in
+set_option cleap.audit.totals false in
 #audit_types

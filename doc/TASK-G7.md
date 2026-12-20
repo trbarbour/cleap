@@ -16,7 +16,7 @@ Parts, in stop order:
 
 You may edit `Cleap/Bridge/GraphPair.lean`, `GraphGenPair.lean`, `Binder.lean`, the pair-source emitter's operand representation, and test modules. `doc/TASK-E10.md` and `doc/TASK-U2.md` edit the read step of the same generators; `doc/TASK-R2.md` adds a record written by the graph command. Merge `main` before review, and keep this step's changes to the readers and the route dispatch.
 
-Where the design and this brief disagree, follow this brief and record the disagreement. Where neither decides something, choose, keep the choice small and reversible, and record it. **If time runs out, stop in the order above.** A change that adds generated declarations merges `main` and re-pins `Cleap/Bridge/AuditAll.lean` before review. Every command that emits a declaration has a registration test and an injected-failure test with a retry (step E9). Do not edit `doc/DESIGN.md`.
+Where the design and this brief disagree, follow this brief and record the disagreement. Where neither decides something, choose, keep the choice small and reversible, and record it. **If time runs out, stop in the order above.** Follow the integration rules of `doc/CHECKS.md` (20 December): `AuditAll` no longer pins totals, and a PR merges `main` only for a textual conflict or a need, not before review. Every command that emits a declaration has a registration test and an injected-failure test with a retry (step E9). Do not edit `doc/DESIGN.md`.
 
 ## Decisions fixed for this step
 
@@ -63,4 +63,4 @@ Two private unknowns. A Boolean or sum-typed public input. Negative requests on 
 
 ## What to report back
 
-`doc/reports/REPORT-G7.md`. Design findings matter most: whether one operand representation served every route; what a second private unknown needs beyond T2; where a generated statement differed from its hand target and which was right. `doc/TRACE.md` section 134 is reserved.
+`doc/reports/REPORT-G7.md`. Design findings matter most: whether one operand representation served every route; what a second private unknown needs beyond T2; where a generated statement differed from its hand target and which was right. The trace entry is `doc/trace/G7.md` (it replaces the reservation of TRACE section 134; `doc/CHECKS.md`, integration rules).
