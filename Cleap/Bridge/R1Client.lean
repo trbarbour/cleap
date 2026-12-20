@@ -90,7 +90,7 @@ def noNodes : RunReport qa.ctx qa.L := ⟨0, Cleap.Bridge.ISchedule.noNodes Clea
 /-- The request: at the input `(0, 7)`, is `(0, 7)` a result? -/
 def req07 : Request qa.negQuery.body := .make (.pair (.ofNat 0) (.ofNat 7)) (.pair (.ofNat 0) (.ofNat 7))
 
-theorem t5 : (qa.reply req07 round1).outcome.status = .certified .guardProjAtom [] := by decide +kernel
+theorem t5 : (qa.reply req07 round1).outcome.status = .certified .guardProjAtom .notAsked := by decide +kernel
 
 /--
 info: certified: no result at this input, by the rule guardProjAtom (tree guardProjAtom; witnessed at the canonical valuation of the input)
@@ -176,8 +176,8 @@ the certified outcome; and no certified reply for `(2, 8)` at `(2, 7)` exists. G
 (`reply28`, `reply07`, `replyCut`) are gone. -/
 theorem t4 :
     (qa.reply req28d round1).outcome.status = .excluded ∧
-    (qa.reply req07 round1).outcome.status = .certified .guardProjAtom [] ∧
-    (qa.reply req07 noNodes).outcome.status = .certified .guardProjAtom [] ∧
+    (qa.reply req07 round1).outcome.status = .certified .guardProjAtom .notAsked ∧
+    (qa.reply req07 noNodes).outcome.status = .certified .guardProjAtom .notAsked ∧
     (qa.reply req07 noNodes).cuts = [⟨.budget, 0, none⟩] ∧
     (∀ d : Cleap.Bridge.NegReply.NegReply qa.negSpec qa.negRules ρ27 (.pair (.ofNat 2) (.ofNat 8)),
       d.kind ≠ .certified) :=

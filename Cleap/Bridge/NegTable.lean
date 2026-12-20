@@ -539,6 +539,10 @@ structure Explained (ρ : Valuation) where
   /-- On request (B4): every enabled root that applies, one checked tree each. -/
   all : List L.Cert
   all_spec : ∀ c ∈ all, L.root c ∈ tbl.names ∧ L.Adm c (.cons req.input .nil) q.body req.v
+  /-- **C2 carried to the reply**: where the listing was asked for and the checker's listing is
+  exact, a root is listed iff it is enabled and applies; else the listing is labelled inexact. -/
+  all_exact : req.listAll = true → ck.listExact = true → ∀ r,
+    r ∈ all.map L.root ↔ r ∈ tbl.names ∧ ∃ c, L.root c = r ∧ L.Adm c (.cons req.input .nil) q.body req.v
   explains : Explains ck q tbl req know tree ρ reply
 
 /-- **The outcome of a request** (P9; step R2, B11): a reply at a valuation of the domain whose
@@ -580,6 +584,14 @@ theorem listing_spec : ∀ c ∈ listing ck q tbl req,
   · exact ck.list_sound hc
   · cases hc
 
+/-- **The listing is exact where it was asked for and the checker's listing is exact** (C2). -/
+theorem listing_exact (ha : req.listAll = true) (hx : ck.listExact = true) (r : L.Root) :
+    r ∈ (listing ck q tbl req).map L.root ↔
+      r ∈ tbl.names ∧ ∃ c, L.root c = r ∧ L.Adm c (.cons req.input .nil) q.body req.v := by
+  unfold listing
+  rw [if_pos ha]
+  exact ck.list_exact hx
+
 /-- **The reply at a valuation whose input is the request's** (P7, P8; step R2, B8): certified where
 the table checker returns a tree; else, with exact knowledge, the direct refutation if supplied
 (labelled `excluded`, no rule applies) or "no rule applies"; with knowledge not supplied, the direct
@@ -598,6 +610,7 @@ def replyAt (ρ : Valuation) (hin : q.env 0 ρ = .cons req.input .nil) : Explain
       tree_spec := fun c' hc' => by cases hc'; exact ck.sound h
       all := listing ck q tbl req
       all_spec := listing_spec ck q tbl req
+      all_exact := listing_exact ck q tbl req
       explains := ⟨c, rfl, rfl⟩ }
   | none =>
     if hx : ck.exactAt tbl (.cons req.input .nil) q.body req.v = true then
@@ -611,12 +624,14 @@ def replyAt (ρ : Valuation) (hin : q.env 0 ρ = .cons req.input .nil) : Explain
           know := .exact, know_spec := fun _ => hx
           tree := none, tree_spec := fun _ hc => nomatch hc
           all := listing ck q tbl req, all_spec := listing_spec ck q tbl req
+          all_exact := listing_exact ck q tbl req
           explains := ⟨h, fun _ => hno⟩ }
       | none =>
         { reply := .unanswered (.noRule hno)
           know := .exact, know_spec := fun _ => hx
           tree := none, tree_spec := fun _ hc => nomatch hc
           all := listing ck q tbl req, all_spec := listing_spec ck q tbl req
+          all_exact := listing_exact ck q tbl req
           explains := rfl }
     else
       match req.direct with
@@ -627,12 +642,14 @@ def replyAt (ρ : Valuation) (hin : q.env 0 ρ = .cons req.input .nil) : Explain
           know := .notSupplied, know_spec := fun hk => nomatch hk
           tree := none, tree_spec := fun _ hc => nomatch hc
           all := listing ck q tbl req, all_spec := listing_spec ck q tbl req
+          all_exact := listing_exact ck q tbl req
           explains := ⟨h, fun hk => nomatch hk⟩ }
       | none =>
         { reply := .unanswered .noCertificate
           know := .notSupplied, know_spec := fun hk => nomatch hk
           tree := none, tree_spec := fun _ hc => nomatch hc
           all := listing ck q tbl req, all_spec := listing_spec ck q tbl req
+          all_exact := listing_exact ck q tbl req
           explains := ⟨rfl, h⟩ }
 
 /-- **The reply** to a request from one run (P5): the report's cuts; the outcome at the canonical
@@ -735,10 +752,18 @@ end A3reply
 
 /-! ## The status of an outcome, and its rendering (a function of the outcome, not stored) -/
 
+/-- **The listing a user reads** (B4, C2): not asked for; asked for, from an exact listing (a root
+is listed iff it applies); or asked for, from a listing that is sound but not exact (inexact). -/
+inductive Listing (C : Type) where
+  | notAsked
+  | exact (all : List C)
+  | inexact (all : List C)
+  deriving DecidableEq, Repr
+
 /-- What a user reads of an outcome, without its proofs: the conclusion, and for a certified reply
-the checked tree and, on request, all trees (B4). -/
+the checked tree and, on request, all trees (B4), labelled by the listing's exactness. -/
 inductive Status (C : Type) where
-  | certified (tree : C) (all : List C)
+  | certified (tree : C) (all : Listing C)
   | excluded
   | excludedUnknown
   | noRule
@@ -752,10 +777,15 @@ section Status
 variable {t a : Ty} {L : RuleLib} {ck : TableChecker L} {q : NegQuery t a} {tbl : Table L.Root}
   {req : Request q.body}
 
+/-- The label of a listing, from whether it was asked for and whether the checker's listing is
+exact (`Explained.all_exact`). -/
+def listingOf {C : Type} (asked exact : Bool) (all : List C) : Listing C :=
+  if asked then (if exact then .exact all else .inexact all) else .notAsked
+
 /-- The status of an outcome. -/
 def Outcome.status : Outcome ck q tbl req → Status L.Cert
   | .at _ _ _ r => match r.reply, r.tree, r.know with
-    | .certified _ _ _, some c, _ => .certified c r.all
+    | .certified _ _ _, some c, _ => .certified c (listingOf req.listAll ck.listExact r.all)
     | .certified _ _ _, none, _ => .noCertificate
     | .excluded _ _, _, .exact => .excluded
     | .excluded _ _, _, .notSupplied => .excludedUnknown
@@ -779,8 +809,13 @@ def Status.render (L : RuleLib) (names : List L.Root) : Status L.Cert → String
     let uses := libraryUses L names c
     let usesTxt := if uses.isEmpty then "" else
       s!"; uses library rules not enabled at the root: {", ".intercalate (uses.map L.label)} (a table selects roots; subproofs come from the library)"
-    let allTxt := if all.isEmpty then "" else
-      s!"\nrules of the table that apply: {", ".intercalate (all.map fun c => L.label (L.root c))}"
+    let labels (cs : List L.Cert) : String :=
+      if cs.isEmpty then "none" else ", ".intercalate (cs.map fun c => L.label (L.root c))
+    let allTxt := match all with
+      | .notAsked => ""
+      | .exact cs => s!"\nrules of the table that apply (exact listing): {labels cs}"
+      | .inexact cs =>
+        s!"\nrules of the table found to apply (inexact listing: the checker's listing is not exact, other rules may apply): {labels cs}"
     s!"certified: {what}, by the rule {L.label r} (tree {L.text c}; witnessed at the canonical valuation of the input){usesTxt}{allTxt}"
   | .excluded => "excluded: a direct refutation of the graph, proved independently; no rule of the table applies, so it is not a certified answer"
   | .excludedUnknown => "excluded: output excluded by a direct refutation, proved independently; rule applicability unknown (the checker's knowledge of the table is not supplied)"

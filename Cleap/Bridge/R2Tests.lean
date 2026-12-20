@@ -103,7 +103,7 @@ theorem t3_root : searchT [.guardAtom] (.cons (Val.ofNat 3) .nil) gp = none := r
 info: "certified: no result at this input, by the rule pairFst (tree pairFst(guardAtom); witnessed at the canonical valuation of the input); uses library rules not enabled at the root: guardAtom (a table selects roots; subproofs come from the library)"
 -/
 #guard_msgs in
-#eval Status.render libA [Root.pairFst] (.certified (Cert.pairFst .guardAtom) [])
+#eval Status.render libA [Root.pairFst] (.certified (Cert.pairFst .guardAtom) .notAsked)
 
 /-! ## T4: knowledge not supplied, with an independent refutation (B8) -/
 
@@ -172,7 +172,7 @@ def ckV : TableChecker libV :=
 def tblV : Table libV.Root := ⟨[()], by decide⟩
 
 /-- At `(2, 7)`, `(2, 8)` is excluded by the fixture rule. -/
-theorem t5 : (reply ckV qa.negQuery tblV req28 round1).outcome.status = .certified () [] := by
+theorem t5 : (reply ckV qa.negQuery tblV req28 round1).outcome.status = .certified () .notAsked := by
   decide +kernel
 
 /-- At the same input a total value is derived (`(2, 7)`): "no result" would be false. -/
@@ -184,7 +184,7 @@ theorem t5_result : Derives (.cons (.pair (.ofNat 2) (.ofNat 7)) .nil) qa.negQue
 info: "certified: this value is excluded, by the rule guardVar (tree guardVar; witnessed at the canonical valuation of the input)"
 -/
 #guard_msgs in
-#eval Status.render libV [()] (.certified () [])
+#eval Status.render libV [()] (.certified () .notAsked)
 
 /-! ## T6: a non-total input, with and without the capability (B10, B11) -/
 
@@ -203,7 +203,7 @@ theorem t6_without :
   decide +kernel
 
 /-- An attainable input whose graph is empty (`(0, 7)`: `1 ≤ 0` fails) is neither. -/
-theorem t6_attainable : (qa.reply req07 round1).outcome.status = .certified .guardProjAtom [] := by
+theorem t6_attainable : (qa.reply req07 round1).outcome.status = .certified .guardProjAtom .notAsked := by
   decide +kernel
 
 /-- **C3 for the generated query**: an input is total exactly when a valuation of the domain decodes
@@ -262,6 +262,36 @@ theorem t8 :
     (Cleap.Bridge.R1Tests.qt6.reply Cleap.Bridge.R1Tests.req6 Cleap.Bridge.R1Tests.round6).outcome.status
       = .noCertificate :=
   ⟨Cleap.Bridge.R1Tests.t2_foreign, Cleap.Bridge.R1Tests.t3, Cleap.Bridge.R1Tests.t6⟩
+
+/-! ## T9: a listing is labelled by its exactness (B4, C2) -/
+
+/-- At `(0, 7)`, all names asked for. -/
+def req07all : Request qa.negQuery.body :=
+  .make (.pair (.ofNat 0) (.ofNat 7)) (.pair (.ofNat 0) (.ofNat 7)) (listAll := true)
+
+/-- The generated checker's listing is exact: labelled exact. -/
+theorem t9_exact : (qa.reply req07all round1).outcome.status
+    = .certified .guardProjAtom (.exact [.guardProjAtom]) := by
+  decide +kernel
+
+/-- The fixture checker (`ofCheck`) lists its one answer, not exactly: labelled inexact. -/
+theorem t9_inexact : (reply ckV qa.negQuery tblV
+    { req28 with listAll := true } round1).outcome.status = .certified () (.inexact [()]) := by
+  decide +kernel
+
+/--
+info: "certified: this value is excluded, by the rule guardVar (tree guardVar; witnessed at the canonical valuation of the input)\nrules of the table found to apply (inexact listing: the checker's listing is not exact, other rules may apply): guardVar"
+-/
+#guard_msgs in
+#eval Status.render libV [()] (.certified () (.inexact [()]))
+
+/--
+info: certified: no result at this input, by the rule guardProjAtom (tree guardProjAtom; witnessed at the canonical valuation of the input)
+rules of the table that apply (exact listing): guardProjAtom
+cuts of the round, beside the outcome: none
+-/
+#guard_msgs in
+#logic_neg_show qa.reply req07all round1
 
 /-! ## Axioms -/
 

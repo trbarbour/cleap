@@ -249,10 +249,19 @@ def readRoot (e : Expr) : MetaM (Option Root) := do
   let some n := e.constName? | return none
   return Root.all.find? fun r => n == ``Cleap.Bridge.AbsRules.Root ++ .mkSimple r.label
 
+/-- The depth bound of the readers below: far above any table (eleven roots) or certificate a
+search returns in practice; exceeding it is reported as such, never as "does not reduce". -/
+def readDepth : Nat := 100000
+
+/-- The error of a reader that reached its depth bound. -/
+def depthExceeded {α : Type} : MetaM α :=
+  throwError m!"{showCmd}: the status is deeper than the reader's depth bound ({readDepth}); it was not read"
+
 open Cleap.Bridge.AbsRules (Root Cert) in
-/-- A certificate read off a term, by reduction (`fuel` bounds the depth). -/
+/-- A certificate read off a term, by reduction (`fuel` bounds the depth; reaching it is an error,
+`depthExceeded`). -/
 def readCert : Nat → Expr → MetaM (Option Cert)
-  | 0, _ => return none
+  | 0, _ => depthExceeded
   | fuel + 1, e => do
     let e ← withTransparency .all (whnf e)
     let some n := e.getAppFn.constName? | return none
@@ -277,7 +286,7 @@ def readCert : Nat → Expr → MetaM (Option Cert)
 
 /-- A list read off a term, by reduction, each element by `f`. -/
 def readList {α : Type} (f : Expr → MetaM (Option α)) : Nat → Expr → MetaM (Option (List α))
-  | 0, _ => return none
+  | 0, _ => depthExceeded
   | fuel + 1, e => do
     let e ← withTransparency .all (whnf e)
     if e.isAppOfArity ``List.nil 1 then return some []
@@ -305,8 +314,12 @@ open Cleap.Bridge.NegTable (Status) in
 open Cleap.Bridge.AbsRules (Cert) in
 /-- A status as syntax. -/
 def statusStx : Status Cert → Term
-  | .certified c all => Unhygienic.run
-      `(Cleap.Bridge.NegTable.Status.certified $(certStx c) [$((all.map certStx).toArray),*])
+  | .certified c .notAsked => Unhygienic.run
+      `(Cleap.Bridge.NegTable.Status.certified $(certStx c) .notAsked)
+  | .certified c (.exact all) => Unhygienic.run
+      `(Cleap.Bridge.NegTable.Status.certified $(certStx c) (.exact [$((all.map certStx).toArray),*]))
+  | .certified c (.inexact all) => Unhygienic.run
+      `(Cleap.Bridge.NegTable.Status.certified $(certStx c) (.inexact [$((all.map certStx).toArray),*]))
   | .excluded => Unhygienic.run `(Cleap.Bridge.NegTable.Status.excluded)
   | .excludedUnknown => Unhygienic.run `(Cleap.Bridge.NegTable.Status.excludedUnknown)
   | .noRule => Unhygienic.run `(Cleap.Bridge.NegTable.Status.noRule)
@@ -323,9 +336,15 @@ def readStatus (e : Expr) : MetaM (Option (Status Cert)) := do
   let s := ``Cleap.Bridge.NegTable.Status
   if n == s ++ `certified then
     let args := e.getAppArgs
-    let some c ← readCert 64 args[1]! | return none
-    let some all ← readList (readCert 64) 64 args[2]! | return none
-    return some (.certified c all)
+    let some c ← readCert readDepth args[1]! | return none
+    let l ← withTransparency .all (whnf args[2]!)
+    let some ln := l.getAppFn.constName? | return none
+    let ls := ``Cleap.Bridge.NegTable.Listing
+    if ln == ls ++ `notAsked then return some (.certified c .notAsked)
+    let some all ← readList (readCert readDepth) readDepth l.appArg! | return none
+    if ln == ls ++ `exact then return some (.certified c (.exact all))
+    if ln == ls ++ `inexact then return some (.certified c (.inexact all))
+    return none
   if n == s ++ `excluded then return some .excluded
   if n == s ++ `excludedUnknown then return some .excludedUnknown
   if n == s ++ `noRule then return some .noRule
@@ -356,7 +375,7 @@ syntax (name := logicNegShow) "#logic_neg_show " term : command
       for x in ty.getAppArgs do
         if (← whnf (← inferType x)).isAppOf ``Cleap.Bridge.NegTable.Table then tbl? := some x
       let some tbl := tbl? | throwError m!"{showCmd}: no table in the answer's type"
-      let names? ← readList readRoot 64 (← mkAppM ``Cleap.Bridge.NegTable.Table.names #[tbl])
+      let names? ← readList readRoot readDepth (← mkAppM ``Cleap.Bridge.NegTable.Table.names #[tbl])
       let st? ← readStatus (← mkAppM ``Cleap.Bridge.NegTable.Outcome.status
         #[← mkAppM ``Cleap.Bridge.NegTable.Answer.outcome #[a]])
       return (j?, names?, st?)
