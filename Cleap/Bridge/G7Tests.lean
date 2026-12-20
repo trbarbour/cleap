@@ -50,6 +50,7 @@ registered as `source`
 info: #logic_graph Cleap.Bridge.G7Tests.mxr: 2 public binder(s), in source order (step G7; the joint route): x (leading unknown 0, the number hole on [0], read by `numAt`), p (leading unknown 1, the pair hole on [1], read by `pairAt`)
 private binder: none
 readers: the joint readers of `#logic_pair_source`, keyed by `Cleap.Bridge.G7Tests.mxr.guard_shape`; the environment reads only the public roots (`Cleap.Bridge.G7Tests.mxr.envReads`)
+mxr.graph_iff: at the input x, p₁, p₂, the result v is in the graph exactly when x ≤ p₁ ∧ v = Val.pair (Val.ofNat p₁) (Val.ofNat p₂)
 added: [Cleap.Bridge.G7Tests.mxr.sel,
  Cleap.Bridge.G7Tests.mxr.body,
  Cleap.Bridge.G7Tests.mxr.opened,
@@ -57,23 +58,30 @@ added: [Cleap.Bridge.G7Tests.mxr.sel,
  Cleap.Bridge.G7Tests.mxr.env,
  Cleap.Bridge.G7Tests.mxr.envReads,
  Cleap.Bridge.G7Tests.mxr.graph,
- Cleap.Bridge.G7Tests.mxr.pubTyped]
+ Cleap.Bridge.G7Tests.mxr.pubTyped,
+ Cleap.Bridge.G7Tests.mxr.graph_iff]
 -/
 #guard_msgs in
 #logic_graph mxr public x p
 /--
 info: #logic_graph_sound Cleap.Bridge.G7Tests.mxr: the joint route, 2 public binder(s); one application of `Cleap.Bridge.Graph.graphSound_of_readers` to the joint readers; the user's statement by D2 (`soundAt_binders`)
+  mxr.soundAtRead: the same, read through mxr.graph_iff
   mxr.soundOfGraph: the closed soundness, by hiding the input
-added: [Cleap.Bridge.G7Tests.mxr.graphSound, Cleap.Bridge.G7Tests.mxr.soundAt, Cleap.Bridge.G7Tests.mxr.soundOfGraph]
+added: [Cleap.Bridge.G7Tests.mxr.graphSound,
+ Cleap.Bridge.G7Tests.mxr.soundAt,
+ Cleap.Bridge.G7Tests.mxr.soundOfGraph,
+ Cleap.Bridge.G7Tests.mxr.soundAtRead]
 -/
 #guard_msgs in
 #logic_graph_sound mxr
 /--
 info: #logic_graph_covers Cleap.Bridge.G7Tests.mxr at Cleap.Bridge.defaultSchedule: the joint route, 2 public binder(s); one application of `Cleap.Bridge.Graph.graphCovers_of_readers` to the joint readers, which keep the valuation (`Keeps`), from the schedule facts `Cleap.Bridge.defaultSchedule_resource` and `Cleap.Bridge.defaultSchedule_leaf`; the user's statement by D2 (`coversAt_binders_dec`)
+  mxr.coversAtRead: the same, read through mxr.graph_iff
   mxr.coveredOfGraph: the closed coverage, by hiding the input
 added: [Cleap.Bridge.G7Tests.mxr.graphCovers,
  Cleap.Bridge.G7Tests.mxr.coversAt,
- Cleap.Bridge.G7Tests.mxr.coveredOfGraph]
+ Cleap.Bridge.G7Tests.mxr.coveredOfGraph,
+ Cleap.Bridge.G7Tests.mxr.coversAtRead]
 -/
 #guard_msgs in
 #logic_graph_covers mxr
@@ -112,6 +120,7 @@ theorem mxr_covers2 : ∃ σ, Dom mxr.ctx mxr.iface σ ∧ numAt σ [0] = Val.of
 info: #logic_graph Cleap.Bridge.G7Tests.tA: 2 public binder(s), in source order (step G7; the joint route): x (leading unknown 0, the number hole on [0], read by `numAt`), z (leading unknown 1, the number hole on [1], read by `numAt`)
 private binder: one, the pair hole on [2] (realised by the extension rule, `realises_priv`)
 readers: the joint readers of `#logic_pair_source`, keyed by `Cleap.Bridge.G7Tests.tA.guard_shape`; the environment reads only the public roots (`Cleap.Bridge.G7Tests.tA.envReads`)
+tA.graph_iff: at the input x, z, the result v is in the graph exactly when ∃ p₁ p₂, x + p₁ ≤ z ∧ v = Val.pair (Val.ofNat p₁) (Val.ofNat p₂) (the existential form: the private pair contributes two numbers, p₁ and p₂, shared by every projection of it)
 added: [Cleap.Bridge.G7Tests.tA.sel,
  Cleap.Bridge.G7Tests.tA.body,
  Cleap.Bridge.G7Tests.tA.opened,
@@ -119,7 +128,8 @@ added: [Cleap.Bridge.G7Tests.tA.sel,
  Cleap.Bridge.G7Tests.tA.env,
  Cleap.Bridge.G7Tests.tA.envReads,
  Cleap.Bridge.G7Tests.tA.graph,
- Cleap.Bridge.G7Tests.tA.pubTyped]
+ Cleap.Bridge.G7Tests.tA.pubTyped,
+ Cleap.Bridge.G7Tests.tA.graph_iff]
 -/
 #guard_msgs in
 #logic_graph tA public x z
@@ -127,6 +137,7 @@ added: [Cleap.Bridge.G7Tests.tA.sel,
 info: #logic_graph Cleap.Bridge.G7Tests.tB: 2 public binder(s), in source order (step G7; the joint route): z (leading unknown 0, the number hole on [0], read by `numAt`), x (leading unknown 1, the number hole on [1], read by `numAt`)
 private binder: one, the pair hole on [2] (realised by the extension rule, `realises_priv`)
 readers: the joint readers of `#logic_pair_source`, keyed by `Cleap.Bridge.G7Tests.tB.guard_shape`; the environment reads only the public roots (`Cleap.Bridge.G7Tests.tB.envReads`)
+tB.graph_iff: at the input z, x, the result v is in the graph exactly when ∃ p₁ p₂, x + p₁ ≤ z ∧ v = Val.pair (Val.ofNat p₁) (Val.ofNat p₂) (the existential form: the private pair contributes two numbers, p₁ and p₂, shared by every projection of it)
 added: [Cleap.Bridge.G7Tests.tB.sel,
  Cleap.Bridge.G7Tests.tB.body,
  Cleap.Bridge.G7Tests.tB.opened,
@@ -134,7 +145,8 @@ added: [Cleap.Bridge.G7Tests.tB.sel,
  Cleap.Bridge.G7Tests.tB.env,
  Cleap.Bridge.G7Tests.tB.envReads,
  Cleap.Bridge.G7Tests.tB.graph,
- Cleap.Bridge.G7Tests.tB.pubTyped]
+ Cleap.Bridge.G7Tests.tB.pubTyped,
+ Cleap.Bridge.G7Tests.tB.graph_iff]
 -/
 #guard_msgs in
 #logic_graph tB public z x
@@ -227,6 +239,7 @@ registered as `source`
 info: #logic_graph Cleap.Bridge.G7Tests.t5: 1 public binder(s), in source order (step G7; the joint route): x (leading unknown 0, the number hole on [0], read by `numAt`)
 private binder: one, the pair hole on [1] (realised by the extension rule, `realises_priv`)
 readers: the joint readers of `#logic_pair_source`, keyed by `Cleap.Bridge.G7Tests.t5.guard_shape`; the environment reads only the public roots (`Cleap.Bridge.G7Tests.t5.envReads`)
+t5.graph_iff: at the input x, the result v is in the graph exactly when ∃ p₁ p₂, x ≤ x + 4 ∧ v = Val.pair (Val.ofNat p₁) (Val.ofNat p₂) (the existential form: the private pair contributes two numbers, p₁ and p₂, shared by every projection of it)
 added: [Cleap.Bridge.G7Tests.t5.sel,
  Cleap.Bridge.G7Tests.t5.body,
  Cleap.Bridge.G7Tests.t5.opened,
@@ -234,7 +247,8 @@ added: [Cleap.Bridge.G7Tests.t5.sel,
  Cleap.Bridge.G7Tests.t5.env,
  Cleap.Bridge.G7Tests.t5.envReads,
  Cleap.Bridge.G7Tests.t5.graph,
- Cleap.Bridge.G7Tests.t5.pubTyped]
+ Cleap.Bridge.G7Tests.t5.pubTyped,
+ Cleap.Bridge.G7Tests.t5.graph_iff]
 -/
 #guard_msgs in
 #logic_graph t5 public x
@@ -280,7 +294,7 @@ error: #logic_graph_covers: the coverage of `Cleap.Bridge.G7Tests.t6` from the j
 
 -- The rollback check at the injection point, then the retry succeeds.
 /--
-info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraphCovers`: the injected kernel failure at its checkpoint "readers" left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 2 declarations
+info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraphCovers`: the injected kernel failure at its checkpoint "readers" left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 3 declarations
 -/
 #guard_msgs in
 #e8_rollback command Cleap.Bridge.GraphGenPair.elabLogicGraphCovers at "readers" in
@@ -288,13 +302,25 @@ info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraphCovers`: the in
 
 /-! ## Refusals by name -/
 
-/-- Two private unknowns (H7). -/
+/-- Two private unknowns (H7). Refused by step G7; since step G8.3 (H5) read by the simultaneous
+extension (the pin moved; `Cleap/Bridge/G8Privs.lean` requests the claims for this shape). -/
 @[logic] def two : N × N :=
   let p : N × N := free; let y : N := free; let z : N := free; atom!(p.1 ≤ y) &> (z, y)
 
 #logic_pair_source two
 /--
-error: #logic_graph: `Cleap.Bridge.G7Tests.two` has 2 private leading unknowns: the joint route (step G7, H7) reads one private binder after the public ones; a second private unknown is not read
+info: #logic_graph Cleap.Bridge.G7Tests.two: 1 public binder(s), in source order (step G7; the joint route): p (leading unknown 0, the pair hole on [0], read by `pairAt`)
+private binder: two, independent (both `free`, distinct roots): the number hole on [1], the number hole on [2] (realised together by the simultaneous extension, `realises_privs`; step G8.3)
+readers: the joint readers of `#logic_pair_source`, keyed by `Cleap.Bridge.G7Tests.two.guard_shape`; the environment reads only the public roots (`Cleap.Bridge.G7Tests.two.envReads`)
+two.graph: the joint form (no arithmetic restatement: two private unknowns (out of scope: one at most)); the claims are stated over it
+added: [Cleap.Bridge.G7Tests.two.sel,
+ Cleap.Bridge.G7Tests.two.body,
+ Cleap.Bridge.G7Tests.two.opened,
+ Cleap.Bridge.G7Tests.two.iface,
+ Cleap.Bridge.G7Tests.two.env,
+ Cleap.Bridge.G7Tests.two.envReads,
+ Cleap.Bridge.G7Tests.two.graph,
+ Cleap.Bridge.G7Tests.two.pubTyped]
 -/
 #guard_msgs in
 #logic_graph two public p

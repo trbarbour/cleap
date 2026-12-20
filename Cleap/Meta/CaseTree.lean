@@ -179,6 +179,9 @@ structure LiftState where
   usedNames : NameSet := {}
   /-- Locals that are matcher closures (applied without a supply). -/
   closureVars : FVarIdSet := {}
+  /-- Locals bound directly to `free` (`let x := free`; step G8.1): a projection of one of them in
+  a result lifts to the owner's open projection (`LiftOwner.resultProjections`). -/
+  freeVars : FVarIdSet := {}
   /-- The number of leading arrows of each closure local that are its own parameters (applied
   without a supply); the rest of its type is a lifted value type. -/
   closureArity : Std.HashMap FVarId Nat := {}

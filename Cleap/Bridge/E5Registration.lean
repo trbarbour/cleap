@@ -1041,22 +1041,16 @@ info: registration: command `Cleap.Meta.elabLogicKeys`: recorded 0, types 0, sou
 #registration_check command Cleap.Meta.elabLogicKeys in
 #logic_keys e5q
 
--- Step P15.1: the keys inventory reports and declares nothing.
+-- Step P15.1: the keys inventory reports and declares nothing. Step P17.3: its `local` form, this
+-- module's own facts, the lines of its pin file; no totals (no whole-tree fact is pinned).
 /--
-info: programs without keys, E5: 48
-  inapplicable 40, missing proof 5, dependent 3 (sum 48)
-  missing proof: with other evidence 3, no other evidence 2
-  cause: missing + dependent, of which with mono/legal/good/typed
-    no key lemmas: type `List.L`: 1 + 2, 0/0/0/0
-    the walk fails, in `Cleap.Tests.AtomSurface`: 2 + 1, 3/1/3/1
-    no key lemmas: a pair with a pair field: 1 + 0, 0/0/0/0
-    the walk fails, in `Cleap.Tests.Sharing`: 1 + 0, 1/0/0/0
+info: local facts of keys at E5, module Cleap.Bridge.E5Registration: none
 ---
 info: registration: command `Cleap.Meta.elabLogicKeysInventory`: recorded 0, types 0, source 0, auxiliaries 0, known 0, remainder 0
 -/
 #guard_msgs in
 #registration_check command Cleap.Meta.elabLogicKeysInventory in
-#logic_keys_inventory "E5"
+#logic_keys_inventory "E5" local
 
 /--
 info: e5q: legal: e5q.legal

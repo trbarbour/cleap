@@ -54,4 +54,179 @@ omit [NonDet β] in
 omit [NonDet α] in
 @[simp] theorem sndP_mk (x : α) (y : β) : sndP (Prod.L.mk x y) = y := rfl
 
+/-! ## The open projection, in a result (step G8.1)
+
+doc/TASK-G8.md H2, H3; Fable's ruling on G8 (option A). `(p.1, y)` with `p` bound to `free` reads
+the field of `p` in a **result**, where the structural `fstP` is not good (its field hole is in no
+scope). The open projection narrows the pair's sole constructor and returns the field hole inside
+the choice: the decision `(i, 2)` brings the field into scope, and no field is demanded (H3). It is
+the hole case of `narrow i fstP` with the dead alternatives dropped (`fstO_hole_narrow` relates
+them). The arity list `[2]` is the product's `TypeCode.sole` (`fstO_arity_sole`).
+
+The lift reads `Prod.fst x` in a result position, `x` bound directly to `free`, as `fstO x`
+(`Cleap.Meta.LiftOwner.resultProjections`); in an `atom!` operand it keeps `fstP`. The two are
+never rewritten into each other. -/
+
+/-- **The first open projection**: a pair hole is narrowed (its sole constructor, arity 2) and the
+first field hole returned under the decision. -/
+def fstO : Prod.L α β → α
+  | .mk x _ => x
+  | .choice i ars alts => NonDet.choice i ars fun k => fstO (alts k)
+  | .guard g c x => NonDet.guard g c (fstO x)
+  | .fail => NonDet.fail
+  | .cut => NonDet.cut
+  | .hole i => NonDet.choice i [2] fun _ => NonDet.hole (.arg 0 i)
+
+/-- **The second open projection**. -/
+def sndO : Prod.L α β → β
+  | .mk _ y => y
+  | .choice i ars alts => NonDet.choice i ars fun k => sndO (alts k)
+  | .guard g c x => NonDet.guard g c (sndO x)
+  | .fail => NonDet.fail
+  | .cut => NonDet.cut
+  | .hole i => NonDet.choice i [2] fun _ => NonDet.hole (.arg 1 i)
+
+omit [NonDet β] in
+theorem fstO_hole_eq (i : ID) :
+    fstO (NonDet.hole i : Prod.L α β) = NonDet.choice i [2] fun _ => NonDet.hole (.arg 0 i) := rfl
+omit [NonDet α] in
+theorem sndO_hole_eq (i : ID) :
+    sndO (NonDet.hole i : Prod.L α β) = NonDet.choice i [2] fun _ => NonDet.hole (.arg 1 i) := rfl
+omit [NonDet β] in
+@[simp] theorem fstO_mk (x : α) (y : β) : fstO (Prod.L.mk x y) = x := rfl
+omit [NonDet α] in
+@[simp] theorem sndO_mk (x : α) (y : β) : sndO (Prod.L.mk x y) = y := rfl
+
+/-- The open projection of a hole against narrowing with `fstP`: both choose at `i` with arity
+list `[2]`, and agree on the one alternative it offers (alternative 0, the first field hole);
+`narrow` has a dead `fail` beyond it, which `fstO` leaves out (Fable's ruling on G8). -/
+theorem narrow_fstP (i : ID) :
+    (Prod.L.narrow i (fstP (α := α) (β := β)) : α) = NonDet.choice i [2] (fun j => match j with
+      | 0 => NonDet.hole (.arg 0 i)
+      | _ + 1 => NonDet.fail) := by
+  simp only [Prod.L.narrow]; congr 1; funext j; cases j <;> rfl
+
+/-- The arity list of the open projection is the product's sole constructor's arity, the decision
+that `preparePost` takes for an undecided pair (`TypeCode.sole`). -/
+theorem fstO_arity_sole (s t : TypeCode) : TypeCode.sole (.prod s t) = some 2 := rfl
+
+end Prod.L
+
+/-! ## The walkers' rules for an open projection of a hole (step G8.1)
+
+One rule per walk, stated at a hole (the only argument the lift gives an open projection: a
+variable bound directly to `free`). The goodness rule is also stated for every good pair
+(`fstO_good`): the open projection is good wherever its argument is, which `fstP` is not. -/
+
+namespace Prod.L
+
+open KicsLean
+
+section Good
+
+variable {α β : Type} [NonDet α] [NonDet β] [ScopeShape α] [ScopeShape β]
+  [Cleap.HoleSW α] [Cleap.HoleSW β]
+
+omit [NonDet β] [ScopeShape β] [Cleap.HoleSW β] in
+theorem fstO_hole_good {Γ : Scope} {i : ID} (hi : InScope Γ i) :
+    GoodS Γ (fstO (NonDet.hole i : Prod.L α β)) := by
+  refine GoodS.choice hi fun k a h => ?_
+  match k, h with
+  | 0, h =>
+    cases h
+    exact Cleap.HoleSW.hole_sw ⟨InScope.mono (Scope.Sub.choice Γ _) hi, 2, List.mem_cons_self,
+      by decide⟩
+
+omit [NonDet α] [ScopeShape α] [Cleap.HoleSW α] in
+theorem sndO_hole_good {Γ : Scope} {i : ID} (hi : InScope Γ i) :
+    GoodS Γ (sndO (NonDet.hole i : Prod.L α β)) := by
+  refine GoodS.choice hi fun k a h => ?_
+  match k, h with
+  | 0, h =>
+    cases h
+    exact Cleap.HoleSW.hole_sw ⟨InScope.mono (Scope.Sub.choice Γ _) hi, 2, List.mem_cons_self,
+      by decide⟩
+
+omit [Cleap.HoleSW β] in
+/-- **The open projection is good wherever its argument is** (Fable's ruling on G8): the
+compositional rule that `fstP` lacks (P11's ruling 1). -/
+theorem fstO_good {Γ : Scope} {p : Prod.L α β} (h : GoodS Γ p) : GoodS Γ (fstO p) := by
+  change Prod.L.SW GuardOK Γ p at h
+  induction h with
+  | mk ha _ => exact ha
+  | choice hi _ ih => exact GoodS.choice hi fun k a h => ih k a h
+  | fail => exact GoodS.fail
+  | hole hi => exact fstO_hole_good hi
+  | guard hc _ ih => exact GoodS.guard hc ih
+  | cut => exact GoodS.cut
+
+omit [Cleap.HoleSW α] in
+/-- The second projection's compositional rule. -/
+theorem sndO_good {Γ : Scope} {p : Prod.L α β} (h : GoodS Γ p) : GoodS Γ (sndO p) := by
+  change Prod.L.SW GuardOK Γ p at h
+  induction h with
+  | mk _ hb => exact hb
+  | choice hi _ ih => exact GoodS.choice hi fun k a h => ih k a h
+  | fail => exact GoodS.fail
+  | hole hi => exact sndO_hole_good hi
+  | guard hc _ ih => exact GoodS.guard hc ih
+  | cut => exact GoodS.cut
+
+end Good
+
+section Alts
+
+variable {α β : Type} [NonDet α] [NonDet β] [AltShape α]
+
+omit [NonDet β] in
+/-- One alternative. -/
+theorem fstO_hole_aw {A : Nat} (hA : 2 ≤ A) {i : ID} :
+    AltShape.AW A (fstO (NonDet.hole i : Prod.L α β)) :=
+  AltShape.choice (Nat.le_trans (by decide) hA) fun _ _ => AltShape.hole
+
+end Alts
+
+section Alts2
+
+variable {α β : Type} [NonDet α] [NonDet β] [AltShape β]
+
+omit [NonDet α] in
+theorem sndO_hole_aw {A : Nat} (hA : 2 ≤ A) {i : ID} :
+    AltShape.AW A (sndO (NonDet.hole i : Prod.L α β)) :=
+  AltShape.choice (Nat.le_trans (by decide) hA) fun _ _ => AltShape.hole
+
+end Alts2
+
+section Typed
+
+variable {α β α' β' : Type} [NonDet α] [Normalize α] [Semantics α α'] [TermTyping α α']
+  [TypedShape α α'] [NonDet β] [Normalize β] [Semantics β β'] [TermTyping β β'] [TypedShape β β']
+
+omit [TypedShape β β'] in
+/-- A hole of the product type code: the decision is the sole constructor, the field hole typed. -/
+theorem fstO_hole_typed {Γ : TypingCtx} {i : ID}
+    (hi : typeCodeOf Γ i = some (.prod (TermTyping.typeCode α) (TermTyping.typeCode β))) :
+    TermTyping.Typed Γ (fstO (NonDet.hole i : Prod.L α β)) := by
+  apply TypedShape.choice_typed
+  · intro j a h
+    cases j with
+    | zero => cases h; unfold CtorOK; rw [hi]; exact ⟨_, rfl, rfl⟩
+    | succ j => cases h
+  · intro _
+    exact TermTyping.hole_typed (by rw [typeCodeOf_arg, hi]; rfl)
+
+omit [TypedShape α α'] in
+theorem sndO_hole_typed {Γ : TypingCtx} {i : ID}
+    (hi : typeCodeOf Γ i = some (.prod (TermTyping.typeCode α) (TermTyping.typeCode β))) :
+    TermTyping.Typed Γ (sndO (NonDet.hole i : Prod.L α β)) := by
+  apply TypedShape.choice_typed
+  · intro j a h
+    cases j with
+    | zero => cases h; unfold CtorOK; rw [hi]; exact ⟨_, rfl, rfl⟩
+    | succ j => cases h
+  · intro _
+    exact TermTyping.hole_typed (by rw [typeCodeOf_arg, hi]; rfl)
+
+end Typed
+
 end Prod.L

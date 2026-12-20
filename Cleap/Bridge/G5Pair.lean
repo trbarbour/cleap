@@ -14,8 +14,7 @@ private: at the input `(k, j)` its graph holds the outputs `(m, m)` for every `m
 * **G5.0** (history). Before step G7 the elaborator refused `… &> (p.1, y)`, and
   `#logic_pair_source` refused `pq` (an atom on a second variable) and a number result. Since step
   G7.2 (doc/TASK-G7.md) `pq` and `pqN` are generated end to end (one operand representation; the
-  joint graph route); `(p.1, y)` is still refused by name (G7.4 stopped: the evidence generators
-  would need a change; `doc/reports/REPORT-G7.md`).
+  joint graph route); `(p.1, y)` was refused by name until step G8.1 (`Cleap.Bridge.G8Tests`).
 * **The shape** (a disagreement with the brief, recorded): the result `(y, y)` reads the private
   unknown as E6 asks; `(p.1, y)` would need projections in results (V14 §3 item 2).
 * **B3, by hand: H1's references only** (G7 acceptance criterion 1). The hand parts below come from
@@ -41,13 +40,12 @@ open Cleap.Bridge (scalarView defaultSchedule Faithful)
 
 namespace Cleap.Bridge.G5Pair
 
-/-! ## G5.0: what the pair route refuses today -/
+/-! ## G5.0: what the pair route refused
 
-/--
-error: logic: `Prod.fst` is lifted only as an `atom!` operand applied to a variable: projection is an atom operand only (step P11); open the pair with `match` to use its fields elsewhere
--/
-#guard_msgs in
-@[logic] def pqProj : N × N := let p : N × N := free; let y : N := free; atom!(p.1 ≤ y) &> (p.1, y)
+Until step G8.1 `… &> (p.1, y)` (`pqProj`) was refused here with P11's message ("projection is an
+atom operand only"). Since step G8.1 a projection of a variable bound directly to `free`, as a field
+of a constructor in a result, lifts to the owner's open projection `Prod.L.fstO`, and the query is
+generated end to end in `Cleap.Bridge.G8Tests` (C1 of doc/TASK-G8.md). -/
 
 /-- **The query of G5.4.** -/
 @[logic] def pq : N × N := let p : N × N := free; let y : N := free; atom!(p.1 ≤ y) &> (y, y)
@@ -67,6 +65,7 @@ registered as `source`
 info: #logic_graph Cleap.Bridge.G5Pair.pq: 1 public binder(s), in source order (step G7; the joint route): p (leading unknown 0, the pair hole on [0], read by `pairAt`)
 private binder: one, the number hole on [1] (realised by the extension rule, `realises_priv`)
 readers: the joint readers of `#logic_pair_source`, keyed by `Cleap.Bridge.G5Pair.pq.guard_shape`; the environment reads only the public roots (`Cleap.Bridge.G5Pair.pq.envReads`)
+pq.graph_iff: at the input p₁, p₂, the result v is in the graph exactly when ∃ y, p₁ ≤ y ∧ v = Val.pair (Val.ofNat y) (Val.ofNat y) (the existential form: the private unknown is not the result, so it stays quantified)
 added: [Cleap.Bridge.G5Pair.pq.sel,
  Cleap.Bridge.G5Pair.pq.body,
  Cleap.Bridge.G5Pair.pq.opened,
@@ -74,21 +73,24 @@ added: [Cleap.Bridge.G5Pair.pq.sel,
  Cleap.Bridge.G5Pair.pq.env,
  Cleap.Bridge.G5Pair.pq.envReads,
  Cleap.Bridge.G5Pair.pq.graph,
- Cleap.Bridge.G5Pair.pq.pubTyped]
+ Cleap.Bridge.G5Pair.pq.pubTyped,
+ Cleap.Bridge.G5Pair.pq.graph_iff]
 -/
 #guard_msgs in
 #logic_graph pq public p
 /--
 info: #logic_graph_sound Cleap.Bridge.G5Pair.pq: the joint route, 1 public binder(s); one application of `Cleap.Bridge.Graph.graphSound_of_readers_priv` to the joint readers; the user's statement by D2 (`soundAt_binders`)
+  pq.soundAtRead: the same, read through pq.graph_iff
   the closed soundness is `Cleap.Bridge.G5Pair.pq.sourceA` (a private binder: no closed claim from the graph)
-added: [Cleap.Bridge.G5Pair.pq.graphSound, Cleap.Bridge.G5Pair.pq.soundAt]
+added: [Cleap.Bridge.G5Pair.pq.graphSound, Cleap.Bridge.G5Pair.pq.soundAt, Cleap.Bridge.G5Pair.pq.soundAtRead]
 -/
 #guard_msgs in
 #logic_graph_sound pq
 /--
 info: #logic_graph_covers Cleap.Bridge.G5Pair.pq at Cleap.Bridge.defaultSchedule: the joint route, 1 public binder(s); one application of `Cleap.Bridge.Graph.graphCovers_of_readers_ext` to the joint readers, which keep the valuation (`Keeps`), with the extension `realises_priv` (`PubExt`: agreement, earlier observations, the domain at the end), from the schedule facts `Cleap.Bridge.defaultSchedule_resource` and `Cleap.Bridge.defaultSchedule_leaf`; the user's statement by D2 (`coversAt_binders_dec`)
+  pq.coversAtRead: the same, read through pq.graph_iff
   the closed coverage is `Cleap.Bridge.G5Pair.pq.sourceA` (a private binder: no closed claim from the graph)
-added: [Cleap.Bridge.G5Pair.pq.graphCovers, Cleap.Bridge.G5Pair.pq.coversAt]
+added: [Cleap.Bridge.G5Pair.pq.graphCovers, Cleap.Bridge.G5Pair.pq.coversAt, Cleap.Bridge.G5Pair.pq.coversAtRead]
 -/
 #guard_msgs in
 #logic_graph_covers pq

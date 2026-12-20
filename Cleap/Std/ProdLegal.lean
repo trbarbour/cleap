@@ -1,5 +1,6 @@
 import Cleap.Std.ProdBranch
 import KicsLean.LegalHole
+import Cleap.Std.ProdProj
 
 /-!
 # Cleap.Std.ProdLegal: legality of a pair, and its probe (step P11.1)
@@ -110,6 +111,33 @@ theorem narrow_lg [LegalHole α (β := α')] [LegalHole β (β := β')] {R : Typ
       fun t ht => ⟨InScope.cons _ hi, 2, List.mem_cons_self, ht⟩
     exact hk _ (.mk (LegalHole.hole (β := α') (hin 0 (by decide)) (typeCodeOf_fst hc))
       (LegalHole.hole (β := β') (hin 1 (by decide)) (typeCodeOf_snd hc)))
+
+omit [LegalShape β] in
+/-- **The open projection of a pair hole** (step G8.1): legal when the hole is in scope with the
+pair's type code; the first field hole is legal under the decision by its type's `LegalHole`. -/
+theorem fstO_hole_lg [LegalHole α (β := α')] {S : TypingCtx} {Γ : Scope} {i : ID}
+    (hi : InScope Γ i)
+    (hc : typeCodeOf S i = some (.prod (TermTyping.typeCode α) (TermTyping.typeCode β))) :
+    LegalS S Γ (fstO (NonDet.hole i : Prod.L α β)) := by
+  refine LegalShape.choice hi fun q a h => ?_
+  match q, h with
+  | 0, h =>
+    cases h
+    exact LegalHole.hole (β := α') ⟨InScope.cons _ hi, 2, List.mem_cons_self, by decide⟩
+      (typeCodeOf_fst hc)
+
+omit [LegalShape α] in
+/-- The second open projection of a pair hole. -/
+theorem sndO_hole_lg [LegalHole β (β := β')] {S : TypingCtx} {Γ : Scope} {i : ID}
+    (hi : InScope Γ i)
+    (hc : typeCodeOf S i = some (.prod (TermTyping.typeCode α) (TermTyping.typeCode β))) :
+    LegalS S Γ (sndO (NonDet.hole i : Prod.L α β)) := by
+  refine LegalShape.choice hi fun q a h => ?_
+  match q, h with
+  | 0, h =>
+    cases h
+    exact LegalHole.hole (β := β') ⟨InScope.cons _ hi, 2, List.mem_cons_self, by decide⟩
+      (typeCodeOf_snd hc)
 
 end Prod.L
 

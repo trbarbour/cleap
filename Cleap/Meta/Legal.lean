@@ -88,7 +88,9 @@ def legalLemmaIdents (env : Environment) : Array Ident := Id.run do
     out := out ++ ls.map mkCIdent
   -- The product owner's rules (step P11.1): a pair of legal fields, a pair hole in scope.
   -- A matched pair (step P12.4, N5): narrowing an unopened pair, with the scrutinee's type code.
-  for l in [`Prod.L.mk_lg, `Prod.L.hole_lg, `Prod.L.narrow_lg] do
+  for l in [`Prod.L.mk_lg, `Prod.L.hole_lg, `Prod.L.narrow_lg,
+      -- The open projections in a result (step G8.1).
+      `Prod.L.fstO_hole_lg, `Prod.L.sndO_hole_lg] do
     if env.contains l then out := out.push (mkCIdent l)
   return out
 

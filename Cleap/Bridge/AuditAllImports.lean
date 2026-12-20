@@ -100,6 +100,9 @@ import Cleap.Bridge.G6Tests
 import Cleap.Bridge.G7Client
 import Cleap.Bridge.G7Regressions
 import Cleap.Bridge.G7Tests
+import Cleap.Bridge.G8Client
+import Cleap.Bridge.G8Privs
+import Cleap.Bridge.G8Tests
 import Cleap.Bridge.GeneratedEvidenceTests
 import Cleap.Bridge.GuardSupp
 import Cleap.Bridge.KxChoice
@@ -107,6 +110,8 @@ import Cleap.Bridge.LawsDiamond
 import Cleap.Bridge.LetFuelCall
 import Cleap.Bridge.M1Client
 import Cleap.Bridge.M1Tests
+import Cleap.Bridge.M2Client
+import Cleap.Bridge.M2Tests
 import Cleap.Bridge.MissingReadingTests
 import Cleap.Bridge.Mutants
 import Cleap.Bridge.NEG3Complement
@@ -127,6 +132,7 @@ import Cleap.Bridge.P11Surface
 import Cleap.Bridge.P12Tests
 import Cleap.Bridge.P15Tests
 import Cleap.Bridge.P16Tests
+import Cleap.Bridge.P17Tests
 import Cleap.Bridge.P6Client
 import Cleap.Bridge.PairCheckedEx
 import Cleap.Bridge.PairEnvGenTests
@@ -182,6 +188,7 @@ import Cleap.Bridge.TargetCompare
 import Cleap.Bridge.TypingSourceTests
 import Cleap.Bridge.U1Tests
 import Cleap.Bridge.U2Tests
+import Cleap.Bridge.U3Tests
 import Cleap.Bridge.V10Tests
 import Cleap.Bridge.V11Tests
 import Cleap.Bridge.V14Tests

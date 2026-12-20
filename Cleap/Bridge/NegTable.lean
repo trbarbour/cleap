@@ -86,6 +86,60 @@ theorem isTotal_iff : {a : Ty} → (v : Val a) → isTotal v = true ↔ Total v
 instance decTotal {a : Ty} (v : Val a) : Decidable (Total v) :=
   decidable_of_iff _ (isTotal_iff v)
 
+/-! ## M2.2: the input of a public context (Fable's ruling 1 on M2, Q1, Q5)
+
+A request names one input for the query's public context `Γ`: the value itself where there is one
+public binder (`Inp [t]` is `Val t`, so step M1's client writes `Request.any (.ofNat 2)`), and the
+environment of the public binders otherwise (a query with two public numbers writes `q.input lo hi`,
+emitted by `#logic_neg_table`). The environment an input denotes is `Inp.env`; at one binder it is
+`.cons u .nil`, by `rfl`. -/
+
+/-- Every value of an environment is total. -/
+def EnvTotal : {Γ : Ctx} → Env Γ → Prop
+  | _, .nil => True
+  | _, .cons v ρ => Total v ∧ EnvTotal ρ
+
+/-- Whether every value of an environment is total. -/
+def envIsTotal : {Γ : Ctx} → Env Γ → Bool
+  | _, .nil => true
+  | _, .cons v ρ => isTotal v && envIsTotal ρ
+
+theorem envIsTotal_iff : {Γ : Ctx} → (ρ : Env Γ) → envIsTotal ρ = true ↔ EnvTotal ρ
+  | _, .nil => ⟨fun _ => trivial, fun _ => rfl⟩
+  | _, .cons v ρ => by
+    simp only [envIsTotal, EnvTotal, Bool.and_eq_true, isTotal_iff v, envIsTotal_iff ρ]
+
+/-- **The input of a public context** (Q1): the value at one public binder, the environment
+otherwise. -/
+def Inp : Ctx → Type
+  | [t] => Val t
+  | Γ => Env Γ
+
+/-- The environment an input denotes (`Inp.env u = .cons u .nil` at one binder, by `rfl`). -/
+def Inp.env : {Γ : Ctx} → Inp Γ → Env Γ
+  | [_], u => .cons u .nil
+  | [], ρ => ρ
+  | _ :: _ :: _, ρ => ρ
+
+/-- An input is total (at one binder: `Total u`, by `rfl`). -/
+def Inp.Total : {Γ : Ctx} → Inp Γ → Prop
+  | [_], u => Cleap.Source.Total u
+  | [], ρ => EnvTotal (Γ := []) ρ
+  | _ :: _ :: _, ρ => EnvTotal ρ
+
+theorem Inp.total_iff : {Γ : Ctx} → (u : Inp Γ) → Inp.Total u ↔ EnvTotal (Inp.env u)
+  | [_], _ => ⟨fun h => ⟨h, trivial⟩, fun h => h.1⟩
+  | [], _ => Iff.rfl
+  | _ :: _ :: _, _ => Iff.rfl
+
+/-- Totality of an input, decided (at one binder: `decTotal`). -/
+def Inp.decTotal : {Γ : Ctx} → (u : Inp Γ) → Decidable (Inp.Total u)
+  | [_], u => Cleap.Bridge.NegTable.decTotal u
+  | [], ρ => decidable_of_iff _ (envIsTotal_iff (Γ := []) ρ)
+  | _ :: _ :: _, ρ => decidable_of_iff _ (envIsTotal_iff ρ)
+
+instance {Γ : Ctx} (u : Inp Γ) : Decidable (Inp.Total u) := Inp.decTotal u
+
 /-! ## R1.1: the library's samples (P1; T1)
 
 Step R1's `NamedChecker` and its restriction to a table (`onTable`, which filtered one global answer
@@ -514,12 +568,13 @@ def TableChecker.liftInl {L₁ L₂ : RuleLib} (ck : TableChecker L₁) : TableC
 /-! ## R1.2: the query, its table, the specification derived from it (P2, P3, P4, A2) -/
 
 open Cleap.Bridge.Graph (Binder) in
-/-- **A query with one public binder of type `t`, as the negative request reads it**: the typing
-context of its program, the interface, the environment of its body (read only off the interface),
-the body, the canonical realisation of its binder (from `#logic_pair_source`), and (step R2.4) the
-binder whose decoder the environment reads, typed in the context, with B10's capability when the
-binder has it. -/
-structure NegQuery (t a : Ty) where
+/-- **A query with one public binder of type `t`, as steps R1–R3 built it** (the pair route and
+step M1's number route): the typing context of its program, the interface, the environment of its
+body (read only off the interface), the body, the canonical realisation of its binder (from
+`#logic_pair_source`, or one free number), and (step R2.4) the binder whose decoder the environment
+reads, typed in the context, with B10's capability when the binder has it. It is turned into the
+query the shell consumes by `NegQuery.ofBinder`. -/
+structure BinderQuery (t a : Ty) where
   S : TypingCtx
   X : Interface
   env : Nat → Valuation → Env [t]
@@ -534,9 +589,31 @@ structure NegQuery (t a : Ty) where
   typed : b.Typed S
   exhaustive : Option (PLift b.Exhaustive)
 
+/-- **A query over a public context `Γ`, as the negative request reads it** (step M2.2; Fable's
+ruling 1 on M2, Q1): the typing context of its program, the interface, the environment of its body
+(read only off the interface), the body, and what the shell consumes: a canonical valuation of the
+domain at each input (`canon`, `canon_dom`), which reads a total input back (`canon_env`), and, where
+the representation has B10's capability, the proof that every valuation of the domain has a total
+input (`exhaustive`). How the canonical valuation is built (a realisation, binders on a selection)
+is the constructor's business: `NegQuery.ofBinder` (one public binder), `NegQuery.ofNumSel` (a
+selection of public numbers). -/
+structure NegQuery (Γ : Ctx) (a : Ty) where
+  S : TypingCtx
+  X : Interface
+  env : Nat → Valuation → Env Γ
+  envReads : EnvReads X env
+  body : Tm Γ a
+  /-- The canonical valuation whose public binders are the input. -/
+  canon : Inp Γ → Valuation
+  canon_dom : ∀ u, Dom S X (canon u)
+  canon_env : ∀ {u : Inp Γ}, Inp.Total u → env 0 (canon u) = Inp.env u
+  /-- B10's capability, where the representation has it: every valuation of the domain has a total
+  input. -/
+  exhaustive : Option (PLift (∀ σ, Dom S X σ → ∀ u : Inp Γ, env 0 σ = Inp.env u → Inp.Total u))
+
 namespace NegQuery
 
-variable {t a : Ty} (q : NegQuery t a)
+variable {Γ : Ctx} {a : Ty} (q : NegQuery Γ a)
 
 /-- The domain: admissible, canonical on the interface. -/
 abbrev dom : Valuation → Prop := Dom q.S q.X
@@ -609,90 +686,185 @@ theorem tableEv_leaves (ns : List AbsName) (tbl : Table libA.Root)
     rw [htbl, Cleap.Bridge.AbsRules.leaf_root]
     exact List.mem_map_of_mem hn
 
-/-! ### The canonical valuation at an input (P9) -/
+/-! ### B10: the converse decoding law (C3) -/
+
+/-- **C3**: with the capability, an input is total exactly when some valuation of the domain has
+it. -/
+theorem total_iff (ex : ∀ σ, q.dom σ → ∀ u : Inp Γ, q.env 0 σ = Inp.env u → Inp.Total u)
+    (u : Inp Γ) : Inp.Total u ↔ ∃ σ, q.dom σ ∧ q.env 0 σ = Inp.env u :=
+  ⟨fun hu => ⟨q.canon u, q.canon_dom u, q.canon_env hu⟩, fun ⟨σ, hσ, he⟩ => ex σ hσ u he⟩
+
+/-- With the capability, no valuation of the domain has an input that is not total. -/
+theorem noVal (ex : ∀ σ, q.dom σ → ∀ u : Inp Γ, q.env 0 σ = Inp.env u → Inp.Total u)
+    {u : Inp Γ} (hu : ¬ Inp.Total u) : ¬ ∃ σ, q.dom σ ∧ q.env 0 σ = Inp.env u :=
+  fun ⟨σ, hσ, he⟩ => hu (ex σ hσ u he)
+
+end NegQuery
+
+/-! ### One public binder (steps R1–R3, M1): the realisation gives the canonical valuation (P9) -/
+
+namespace BinderQuery
+
+variable {t a : Ty} (B : BinderQuery t a)
 
 /-- **The canonical valuation** whose public binder is `u`. -/
 def canon (u : Val t) : Valuation :=
-  Valuation.ofRoots (q.real.asg (.cons u .nil) (Cleap.Bridge.PairEnvKit.base q.S))
+  Valuation.ofRoots (B.real.asg (.cons u .nil) (Cleap.Bridge.PairEnvKit.base B.S))
 
 /-- The canonical valuation is in the domain. -/
-theorem canon_dom (u : Val t) : q.dom (q.canon u) :=
+theorem canon_dom (u : Val t) : Dom B.S B.X (B.canon u) :=
   ⟨Cleap.Bridge.PairEnvKit.ok_ofRoots
-      (q.real.asg_typed q.real_typed _ (Cleap.Bridge.PairEnvKit.rootsTyped_base q.S)),
+      (B.real.asg_typed B.real_typed _ (Cleap.Bridge.PairEnvKit.rootsTyped_base B.S)),
     Cleap.Bridge.Graph.canonOn_ofRoots _ _⟩
 
 /-- At a total input, the canonical valuation reads the input back. -/
-theorem canon_env {u : Val t} (hu : Total u) : q.env 0 (q.canon u) = .cons u .nil := by
-  have hle : Env.Le (.cons u .nil) (q.real.env (q.canon u)) :=
-    q.real.le_env q.real_nodup (.cons u .nil) ⟨trivial, Derives.free⟩
-      (Cleap.Bridge.PairEnvKit.base q.S) _ fun _ _ => rfl
-  rw [q.env_real]
+theorem canon_env {u : Val t} (hu : Total u) : B.env 0 (B.canon u) = .cons u .nil := by
+  have hle : Env.Le (.cons u .nil) (B.real.env (B.canon u)) :=
+    B.real.le_env B.real_nodup (.cons u .nil) ⟨trivial, Derives.free⟩
+      (Cleap.Bridge.PairEnvKit.base B.S) _ fun _ _ => rfl
+  rw [B.env_real]
   revert hle
-  generalize q.real.env (q.canon u) = E
+  generalize B.real.env (B.canon u) = E
   match E with
   | .cons w .nil => intro hle; rw [hu.le_eq (hle t .here)]; rfl
 
-/-! ### B10: the converse decoding law (C3) -/
-
-/-- **B10, the domain form**: with the capability, every valuation of the domain decodes to a total
+/-- **B10, the domain form**: with the capability, every valuation of the domain has a total
 input. -/
-theorem total_of_dom (ex : q.b.Exhaustive) {σ : Valuation} (hσ : q.dom σ) : Total (q.b.dec σ) :=
-  ex.dec_total q.typed hσ.1
-
-/-- **C3**: with the capability, an input is total exactly when some valuation of the domain
-decodes to it. -/
-theorem total_iff (ex : q.b.Exhaustive) (u : Val t) :
-    Total u ↔ ∃ σ, q.dom σ ∧ q.b.dec σ = u := by
-  constructor
-  · intro hu
-    refine ⟨q.canon u, q.canon_dom u, ?_⟩
-    have h := (q.env_dec (q.canon u)).symm.trans (q.canon_env hu)
-    injection h
-  · rintro ⟨σ, hσ, rfl⟩
-    exact q.total_of_dom ex hσ
-
-/-- With the capability, no valuation of the domain has an input that is not total. -/
-theorem noVal (ex : q.b.Exhaustive) {u : Val t} (hu : ¬ Total u) :
-    ¬ ∃ σ, q.dom σ ∧ q.env 0 σ = .cons u .nil := fun ⟨σ, hσ, he⟩ => by
-  rw [q.env_dec σ] at he
+theorem total_of_dom (ex : B.b.Exhaustive) {σ : Valuation} (hσ : Dom B.S B.X σ) (u : Val t)
+    (he : B.env 0 σ = .cons u .nil) : Total u := by
+  rw [B.env_dec σ] at he
   cases he
-  exact hu (q.total_of_dom ex hσ)
+  exact ex.dec_total B.typed hσ.1
 
-end NegQuery
+end BinderQuery
+
+/-- **A query with one public binder** (steps R1–R3, M1), as the shell consumes it: the canonical
+valuation from the realisation, B10's capability from the binder's. -/
+def NegQuery.ofBinder {t a : Ty} (B : BinderQuery t a) : NegQuery [t] a where
+  S := B.S
+  X := B.X
+  env := B.env
+  envReads := B.envReads
+  body := B.body
+  canon := B.canon
+  canon_dom := B.canon_dom
+  canon_env := B.canon_env
+  exhaustive := B.exhaustive.map fun ex => ⟨fun _ hσ u he => B.total_of_dom ex.down hσ u he⟩
+
+/-- B10 for a query with one public binder, from the binder's capability. -/
+theorem NegQuery.ofBinder_exhaustive {t a : Ty} (B : BinderQuery t a) (ex : B.b.Exhaustive) :
+    ∀ σ, (NegQuery.ofBinder B).dom σ → ∀ u : Inp [t],
+      (NegQuery.ofBinder B).env 0 σ = Inp.env u → Inp.Total u :=
+  fun _ hσ u he => B.total_of_dom ex hσ u he
+
+/-! ### A selection of public numbers (step M2.2; Fable's ruling 1 on M2, Q2)
+
+The number route's selection names the public binders, their roots and their positions; the opened
+body is indexed by the selection's context. The query is built from them alone: the environment is
+the positive side's (`envOf σ (NumSel.holes ns .nil)`, so both sides read one graph record, N9), the
+canonical valuation puts each public value on its root (`Binders.setAll`), and B10 holds by A5
+(`NumSel.decode_total`). Where a private binder stands among the public ones decides nothing: only
+the selection and the opened body are read (N6). -/
+
+open Cleap.Bridge.Graph (Sel NumSel Binders PEnvTotal ifaceN) in
+/-- The public values of an environment of a selection's context, in source order, and the
+environment below them: the inverse of `Sel.extend` (`Sel.extend_split`). -/
+def Sel.split : (s : Sel) → {Δ : Ctx} → Env (Sel.ctx s Δ) → Sel.PEnv s × Env Δ
+  | [], _, ρ => ((), ρ)
+  | _ :: s, _, ρ => ((Env.hd (Sel.split s ρ).2, (Sel.split s ρ).1), Env.tl (Sel.split s ρ).2)
+where
+  /-- The first value of an environment. -/
+  Env.hd {b : Ty} {Δ : Ctx} : Env (b :: Δ) → Val b
+    | .cons v _ => v
+  /-- The environment below the first value. -/
+  Env.tl {b : Ty} {Δ : Ctx} : Env (b :: Δ) → Env Δ
+    | .cons _ ρ => ρ
+
+open Cleap.Bridge.Graph (Sel) in
+theorem Sel.extend_split : ∀ (s : Sel) {Δ : Ctx} (ρ : Env (Sel.ctx s Δ)),
+    Sel.extend s (Sel.split s ρ).1 (Sel.split s ρ).2 = ρ
+  | [], _, _ => rfl
+  | _ :: s, _, ρ => by
+    show Sel.extend s (Sel.split s ρ).1
+      (.cons (Sel.split.Env.hd (Sel.split s ρ).2) (Sel.split.Env.tl (Sel.split s ρ).2)) = ρ
+    have h : ∀ {b : Ty} {Δ : Ctx} (e : Env (b :: Δ)),
+        Env.cons (Sel.split.Env.hd e) (Sel.split.Env.tl e) = e := fun e => by cases e; rfl
+    rw [h]; exact Sel.extend_split s ρ
+
+open Cleap.Bridge.Graph (Sel PEnvTotal) in
+theorem Sel.envTotal_extend : ∀ (s : Sel) {Δ : Ctx} (us : Sel.PEnv s) (ρ : Env Δ),
+    EnvTotal (Sel.extend s us ρ) ↔ PEnvTotal s us ∧ EnvTotal ρ
+  | [], _, _, _ => ⟨fun h => ⟨trivial, h⟩, fun h => h.2⟩
+  | _ :: s, _, (u, us), ρ => by
+    show EnvTotal (Sel.extend s us (.cons u ρ)) ↔ (Total u ∧ PEnvTotal s us) ∧ EnvTotal ρ
+    rw [Sel.envTotal_extend s us (.cons u ρ)]
+    exact ⟨fun ⟨h1, h2, h3⟩ => ⟨⟨h2, h1⟩, h3⟩, fun ⟨⟨h2, h1⟩, h3⟩ => ⟨h1, h2, h3⟩⟩
+
+theorem Env.nil_eq : ∀ ρ : Env [], ρ = .nil
+  | .nil => rfl
+
+open Cleap.Bridge.Graph (Sel NumSel Binders PEnvTotal ifaceN) in
+open Cleap.Bridge.PairComplete (envOf) in
+/-- **A query over a selection of public numbers** (Q2): the context, the selection, the opened
+body, the roots' typing and their distinctness, as the number route's `#logic_graph` emits them. -/
+def NegQuery.ofNumSel {a : Ty} (S : TypingCtx) (ns : NumSel)
+    (body : Tm (Sel.ctx (NumSel.sel ns) []) a)
+    (hT : ∀ p ∈ NumSel.roots ns, S p = some (.data .nat)) (hN : (NumSel.roots ns).Nodup) :
+    NegQuery (Sel.ctx (NumSel.sel ns) []) a where
+  S := S
+  X := ifaceN ns
+  env := fun _ σ => envOf σ (NumSel.holes ns .nil)
+  envReads := Cleap.Bridge.Graph.NumSel.envReads ns
+  body := body
+  canon u := Valuation.ofRoots (Binders.setAll (Cleap.Bridge.PairEnvKit.base S) _
+    (Cleap.Bridge.Graph.NumSel.binders ns) (Sel.split _ (Inp.env u)).1)
+  canon_dom _ := Binders.dom_setAll _ _ _ _ (Cleap.Bridge.Graph.NumSel.typed_binders hT)
+  canon_env {u} hu := by
+    have ht : EnvTotal (Sel.extend _ (Sel.split _ (Inp.env u)).1 (Sel.split _ (Inp.env u)).2) := by
+      rw [Sel.extend_split]; exact (Inp.total_iff u).mp hu
+    show envOf _ (NumSel.holes ns .nil) = Inp.env u
+    rw [Cleap.Bridge.Graph.NumSel.env_binders, Binders.dec_setAll _ _ _ _
+      (Cleap.Bridge.Graph.NumSel.disjoint_binders hN) ((Sel.envTotal_extend _ _ _).mp ht).1,
+      ← Env.nil_eq (Sel.split _ (Inp.env u)).2, Sel.extend_split]
+  exhaustive := some ⟨fun σ hσ u he => by
+    have hp := Cleap.Bridge.Graph.NumSel.decode_total hσ.1 hT
+    have he' : Sel.extend _ (Binders.dec _ (Cleap.Bridge.Graph.NumSel.binders ns) σ) .nil = Inp.env u :=
+      (Cleap.Bridge.Graph.NumSel.env_binders ns σ).symm.trans he
+    exact (Inp.total_iff u).mpr (he' ▸ (Sel.envTotal_extend _ _ _).mpr ⟨hp, trivial⟩)⟩
 
 /-! ## R1.3: request, run report, answer (P5–P10, A3) -/
 
 /-- **A negative request** about the query's body: an input, an observation (total, by its type),
 optionally a direct refutation of the graph at the input, proved independently of the rules, and
 (step R2, B4) whether every enabled rule that applies is to be listed. -/
-structure Request {t a : Ty} (body : Tm [t] a) where
-  input : Val t
+structure Request {Γ : Ctx} {a : Ty} (body : Tm Γ a) where
+  input : Inp Γ
   v : Val a
   obs : Total v
-  direct : Option (PLift (¬ Derives (.cons input .nil) body v)) := none
+  direct : Option (PLift (¬ Derives (Inp.env input) body v)) := none
   listAll : Bool := false
 
 /-- A request whose observation's totality is decided (`isTotal`), so a client writes values only. -/
-def Request.make {t a : Ty} {body : Tm [t] a} (input : Val t) (v : Val a)
+def Request.make {Γ : Ctx} {a : Ty} {body : Tm Γ a} (input : Inp Γ) (v : Val a)
     (h : isTotal v = true := by rfl)
-    (direct : Option (PLift (¬ Derives (.cons input .nil) body v)) := none)
+    (direct : Option (PLift (¬ Derives (Inp.env input) body v)) := none)
     (listAll : Bool := false) : Request body :=
   ⟨input, v, (isTotal_iff v).mp h, direct, listAll⟩
 
 /-- **The value request** (step R3, Q1): is `v` an output at `input`? Its output is decided total
 (`isTotal`), so a client writes values only. -/
-abbrev Request.value {t a : Ty} {body : Tm [t] a} (input : Val t) (v : Val a)
+abbrev Request.value {Γ : Ctx} {a : Ty} {body : Tm Γ a} (input : Inp Γ) (v : Val a)
     (h : isTotal v = true := by rfl)
-    (direct : Option (PLift (¬ Derives (.cons input .nil) body v)) := none)
+    (direct : Option (PLift (¬ Derives (Inp.env input) body v)) := none)
     (listAll : Bool := false) : Request body :=
   Request.make input v h direct listAll
 
 /-- **A witness that the body has a result at an input** (step R3, Q5, P4): a concrete total value
 and its derivation there. An existential in `Prop` is not a reply. -/
-structure Witness {t a : Ty} (body : Tm [t] a) (input : Val t) where
+structure Witness {Γ : Ctx} {a : Ty} (body : Tm Γ a) (input : Inp Γ) where
   v : Val a
   total : Total v
-  mem : Derives (.cons input .nil) body v
+  mem : Derives (Inp.env input) body v
 
 /-- Where a positive reply's witness came from (Q5): supplied with the request. A witness found by a
 round would carry its representation in that round; no round finds one yet. -/
@@ -702,12 +874,12 @@ inductive Provenance where
 
 /-- **The absence request** (step R3, Q1): is there any total output at `input`? It has no output
 field; it may carry a witness (Q5), checked by its type. -/
-structure AnyRequest {t a : Ty} (body : Tm [t] a) where
-  input : Val t
+structure AnyRequest {Γ : Ctx} {a : Ty} (body : Tm Γ a) where
+  input : Inp Γ
   witness : Option (Witness body input) := none
 
 /-- The absence request at `input`, optionally with a witness that it has a result (Q1). -/
-abbrev Request.any {t a : Ty} {body : Tm [t] a} (input : Val t)
+abbrev Request.any {Γ : Ctx} {a : Ty} {body : Tm Γ a} (input : Inp Γ)
     (witness : Option (Witness body input) := none) : AnyRequest body :=
   ⟨input, witness⟩
 
@@ -754,14 +926,14 @@ request. -/
 /-- **The outcome of a request** (P9; step R2, B11; step R3, P1): a payload at a valuation of the
 domain whose input is the request's; or `unattainable`, where the input is not total, with (when the
 binder has B10's capability) the proof that no valuation of the domain has it. -/
-inductive OutcomeG {t a : Ty} (q : NegQuery t a) (input : Val t) (E : Valuation → Type) : Type where
-  | at (ρ : Valuation) (hρ : q.dom ρ) (hin : q.env 0 ρ = .cons input .nil) (r : E ρ)
-  | unattainable (h : ¬ Total input)
-      (noVal : Option (PLift (¬ ∃ σ, q.dom σ ∧ q.env 0 σ = .cons input .nil)))
+inductive OutcomeG {Γ : Ctx} {a : Ty} (q : NegQuery Γ a) (input : Inp Γ) (E : Valuation → Type) : Type where
+  | at (ρ : Valuation) (hρ : q.dom ρ) (hin : q.env 0 ρ = Inp.env input) (r : E ρ)
+  | unattainable (h : ¬ Inp.Total input)
+      (noVal : Option (PLift (¬ ∃ σ, q.dom σ ∧ q.env 0 σ = Inp.env input)))
 
 /-- **The answer to a request from one run** (P5, P6): the run's cuts, equal to the report's by
 type, beside the outcome. -/
-structure AnswerG {t a : Ty} (q : NegQuery t a) (input : Val t) (E : Valuation → Type) {α : Type}
+structure AnswerG {Γ : Ctx} {a : Ty} (q : NegQuery Γ a) (input : Inp Γ) (E : Valuation → Type) {α : Type}
     (β : Type) [KicsLean.NonDet α] [KicsLean.Normalize α] [KicsLean.Semantics α β]
     [KicsLean.Simulates α β] [KicsLean.TermTyping α β] [KicsLean.BranchTerm α β] {P : Program α}
     (rep : RunReport q.S P) where
@@ -771,7 +943,7 @@ structure AnswerG {t a : Ty} (q : NegQuery t a) (input : Val t) (E : Valuation �
 
 section Shell
 
-variable {t a : Ty} {q : NegQuery t a} {input : Val t} {E : Valuation → Type}
+variable {Γ : Ctx} {a : Ty} {q : NegQuery Γ a} {input : Inp Γ} {E : Valuation → Type}
   {α β : Type} [KicsLean.NonDet α] [KicsLean.Normalize α] [KicsLean.Semantics α β]
   [KicsLean.Simulates α β] [KicsLean.TermTyping α β] [KicsLean.BranchTerm α β] {P : Program α}
 
@@ -787,16 +959,16 @@ a total input, else `unattainable` (with B10's proof when the binder has the cap
 
 **The outcome does not depend on the round** (B13; `replyG_outcome_round`): it comes from the
 payload at the input, and the round supplies only the cuts, shown beside it. -/
-def replyG (f : ∀ ρ, q.env 0 ρ = .cons input .nil → E ρ) (rep : RunReport q.S P) :
+def replyG (f : ∀ ρ, q.env 0 ρ = Inp.env input → E ρ) (rep : RunReport q.S P) :
     AnswerG q input E β rep where
   cuts := rep.cuts β
   cuts_eq := rfl
   outcome :=
-    if hu : Total input then
+    if hu : Inp.Total input then
       .at (q.canon input) (q.canon_dom input) (q.canon_env hu) (f _ (q.canon_env hu))
     else .unattainable hu (q.exhaustive.map fun ex => ⟨q.noVal ex.down hu⟩)
 
-variable (f : ∀ ρ, q.env 0 ρ = .cons input .nil → E ρ)
+variable (f : ∀ ρ, q.env 0 ρ = Inp.env input → E ρ)
 
 /-- **A3, the cuts**: the reply's cuts are the reported round's, each at its stage (T2). -/
 theorem replyG_cuts (rep : RunReport q.S P) :
@@ -811,13 +983,13 @@ theorem replyG_outcome_round (rep rep' : RunReport q.S P) :
 
 /-- **Unattainable exactly at an input that is not total** (P9; Q4, the domain failure). -/
 theorem replyG_unattainable_iff (rep : RunReport q.S P) :
-    (∃ h n, (replyG q input E f rep).outcome = .unattainable h n) ↔ ¬ Total input := by
+    (∃ h n, (replyG q input E f rep).outcome = .unattainable h n) ↔ ¬ Inp.Total input := by
   unfold replyG
-  by_cases hu : Total input <;> simp [hu]
+  by_cases hu : Inp.Total input <;> simp [hu]
 
 /-- **B11**: an unattainable outcome says "no valuation of the domain has this input" exactly when
 the binder has the capability. -/
-theorem replyG_noVal (rep : RunReport q.S P) (hu : ¬ Total input) :
+theorem replyG_noVal (rep : RunReport q.S P) (hu : ¬ Inp.Total input) :
     (replyG q input E f rep).outcome =
       .unattainable hu (q.exhaustive.map fun ex => ⟨q.noVal ex.down hu⟩) := by
   unfold replyG
@@ -834,7 +1006,7 @@ class HasStatus (E : Valuation → Type) (S : outParam Type) where
   notTotal : S
 
 /-- The status of an outcome. -/
-def OutcomeG.status {t a : Ty} {q : NegQuery t a} {input : Val t} {E : Valuation → Type} {S : Type}
+def OutcomeG.status {Γ : Ctx} {a : Ty} {q : NegQuery Γ a} {input : Inp Γ} {E : Valuation → Type} {S : Type}
     [HasStatus E S] : OutcomeG q input E → S
   | .at _ _ _ r => HasStatus.status r
   | .unattainable _ (some _) => HasStatus.unattainable E
@@ -842,7 +1014,7 @@ def OutcomeG.status {t a : Ty} {q : NegQuery t a} {input : Val t} {E : Valuation
 
 section Answer
 
-variable {t a : Ty} {L : RuleLib} (ck : TableChecker L) (q : NegQuery t a) (tbl : Table L.Root)
+variable {Γ : Ctx} {a : Ty} {L : RuleLib} (ck : TableChecker L) (q : NegQuery Γ a) (tbl : Table L.Root)
   (req : Request q.body)
 
 /-- **What explains a reply** (A3, P7, P8; step R2, B7, B8), by its conclusion and the checker's
@@ -853,11 +1025,11 @@ supplied and the checker returned nothing. -/
 def Explains (know : Knowledge) (tree : Option L.Cert) (ρ : Valuation) :
     NegReply (q.spec L tbl) (q.rules L tbl) ρ req.v → Prop
   | .certified n _ _ => ∃ c, tree = some c ∧ L.root c = n.1
-  | .excluded _ _ => ck.check tbl (.cons req.input .nil) q.body req.v = none ∧
+  | .excluded _ _ => ck.check tbl (Inp.env req.input) q.body req.v = none ∧
       (know = .exact → ∀ r, ¬ (q.rules L tbl).holds r ρ req.v)
   | .unanswered (.noRule _) => know = .exact
   | .unanswered .noCertificate =>
-      know = .notSupplied ∧ ck.check tbl (.cons req.input .nil) q.body req.v = none
+      know = .notSupplied ∧ ck.check tbl (Inp.env req.input) q.body req.v = none
 
 /-- **A reply with its explanation** (B7: conclusion and knowledge as two fields; B14: the checked
 trees as data, so the printed explanation is a function of them). -/
@@ -866,18 +1038,18 @@ structure Explained (ρ : Valuation) where
   reply : NegReply (q.spec L tbl) (q.rules L tbl) ρ req.v
   /-- The checker's knowledge. -/
   know : Knowledge
-  know_spec : know = .exact → ck.exactAt tbl (.cons req.input .nil) q.body req.v = true
+  know_spec : know = .exact → ck.exactAt tbl (Inp.env req.input) q.body req.v = true
   /-- The checked tree of a certified reply. -/
   tree : Option L.Cert
   tree_spec : ∀ c, tree = some c →
-    L.root c ∈ tbl.names ∧ L.Adm c (.cons req.input .nil) q.body req.v
+    L.root c ∈ tbl.names ∧ L.Adm c (Inp.env req.input) q.body req.v
   /-- On request (B4): every enabled root that applies, one checked tree each. -/
   all : List L.Cert
-  all_spec : ∀ c ∈ all, L.root c ∈ tbl.names ∧ L.Adm c (.cons req.input .nil) q.body req.v
+  all_spec : ∀ c ∈ all, L.root c ∈ tbl.names ∧ L.Adm c (Inp.env req.input) q.body req.v
   /-- **C2 carried to the reply**: where the listing was asked for and the checker's listing is
   exact, a root is listed iff it is enabled and applies; else the listing is labelled inexact. -/
   all_exact : req.listAll = true → ck.listExact = true → ∀ r,
-    r ∈ all.map L.root ↔ r ∈ tbl.names ∧ ∃ c, L.root c = r ∧ L.Adm c (.cons req.input .nil) q.body req.v
+    r ∈ all.map L.root ↔ r ∈ tbl.names ∧ ∃ c, L.root c = r ∧ L.Adm c (Inp.env req.input) q.body req.v
   explains : Explains ck q tbl req know tree ρ reply
 
 /-- **The outcome of a value request**: the shell at its payload `Explained`. -/
@@ -891,10 +1063,10 @@ abbrev Answer {α : Type} (β : Type) [KicsLean.NonDet α] [KicsLean.Normalize �
 
 /-- The listing a request asks for (B4). -/
 def listing : List L.Cert :=
-  if req.listAll then ck.listAll tbl (.cons req.input .nil) q.body req.v else []
+  if req.listAll then ck.listAll tbl (Inp.env req.input) q.body req.v else []
 
 theorem listing_spec : ∀ c ∈ listing ck q tbl req,
-    L.root c ∈ tbl.names ∧ L.Adm c (.cons req.input .nil) q.body req.v := by
+    L.root c ∈ tbl.names ∧ L.Adm c (Inp.env req.input) q.body req.v := by
   intro c hc
   unfold listing at hc
   split at hc
@@ -904,7 +1076,7 @@ theorem listing_spec : ∀ c ∈ listing ck q tbl req,
 /-- **The listing is exact where it was asked for and the checker's listing is exact** (C2). -/
 theorem listing_exact (ha : req.listAll = true) (hx : ck.listExact = true) (r : L.Root) :
     r ∈ (listing ck q tbl req).map L.root ↔
-      r ∈ tbl.names ∧ ∃ c, L.root c = r ∧ L.Adm c (.cons req.input .nil) q.body req.v := by
+      r ∈ tbl.names ∧ ∃ c, L.root c = r ∧ L.Adm c (Inp.env req.input) q.body req.v := by
   unfold listing
   rw [if_pos ha]
   exact ck.list_exact hx
@@ -913,12 +1085,12 @@ theorem listing_exact (ha : req.listAll = true) (hx : ck.listExact = true) (r : 
 the table checker returns a tree; else, with exact knowledge, the direct refutation if supplied
 (labelled `excluded`, no rule applies) or "no rule applies"; with knowledge not supplied, the direct
 refutation if supplied ("output excluded, rule applicability unknown") or "no certificate found". -/
-def replyAt (ρ : Valuation) (hin : q.env 0 ρ = .cons req.input .nil) : Explained ck q tbl req ρ :=
-  match h : ck.check tbl (.cons req.input .nil) q.body req.v with
+def replyAt (ρ : Valuation) (hin : q.env 0 ρ = Inp.env req.input) : Explained ck q tbl req ρ :=
+  match h : ck.check tbl (Inp.env req.input) q.body req.v with
   | some c =>
     { reply := .certified ⟨L.root c, (ck.sound h).1⟩ req.obs
         ⟨c, rfl, show L.Adm c (q.env 0 ρ) q.body req.v by rw [hin]; exact (ck.sound h).2⟩
-      know := if ck.exactAt tbl (.cons req.input .nil) q.body req.v then .exact else .notSupplied
+      know := if ck.exactAt tbl (Inp.env req.input) q.body req.v then .exact else .notSupplied
       know_spec := fun hk => by
         revert hk; split
         · intro _; assumption
@@ -930,7 +1102,7 @@ def replyAt (ρ : Valuation) (hin : q.env 0 ρ = .cons req.input .nil) : Explain
       all_exact := listing_exact ck q tbl req
       explains := ⟨c, rfl, rfl⟩ }
   | none =>
-    if hx : ck.exactAt tbl (.cons req.input .nil) q.body req.v = true then
+    if hx : ck.exactAt tbl (Inp.env req.input) q.body req.v = true then
       have hno : ∀ r, ¬ (q.rules L tbl).holds r ρ req.v := fun r ⟨c, hc, hr⟩ =>
         ck.exact_spec hx h c (hc ▸ r.2) (by rw [hin] at hr; exact hr)
       match req.direct with
@@ -981,7 +1153,7 @@ end Answer
 
 section A3
 
-variable {t a : Ty} {L : RuleLib} {ck : TableChecker L} {q : NegQuery t a} {tbl : Table L.Root}
+variable {Γ : Ctx} {a : Ty} {L : RuleLib} {ck : TableChecker L} {q : NegQuery Γ a} {tbl : Table L.Root}
   {req : Request q.body} {ρ : Valuation}
 
 /-- **A certified outcome answers** (A3, P9, P10): the run of the table relates the observation to
@@ -1005,7 +1177,7 @@ theorem excluded_noRule {tree} {hv} {hg}
 returned nothing; rule applicability is unknown. -/
 theorem excluded_unknown {tree} {hv} {hg}
     (hex : Explains ck q tbl req .notSupplied tree ρ (.excluded hv hg)) :
-    ¬ (q.spec L tbl).graph ρ req.v ∧ ck.check tbl (.cons req.input .nil) q.body req.v = none :=
+    ¬ (q.spec L tbl).graph ρ req.v ∧ ck.check tbl (Inp.env req.input) q.body req.v = none :=
   ⟨hg, hex.1⟩
 
 /-- **"No rule applies" is true**, and comes from exact knowledge (A3, P7). -/
@@ -1016,7 +1188,7 @@ theorem noRule_true {know tree} {h} (hex : Explains ck q tbl req know tree ρ (.
 /-- **"No certificate found" is true of this checker at this input**, and comes from knowledge not
 supplied (A3, P7). -/
 theorem noCertificate_true {know tree} (hex : Explains ck q tbl req know tree ρ (.unanswered .noCertificate)) :
-    know = .notSupplied ∧ ck.check tbl (.cons req.input .nil) q.body req.v = none :=
+    know = .notSupplied ∧ ck.check tbl (Inp.env req.input) q.body req.v = none :=
   hex
 
 end A3
@@ -1046,7 +1218,7 @@ inductive Status (C : Type) where
 
 section Status
 
-variable {t a : Ty} {L : RuleLib} {ck : TableChecker L} {q : NegQuery t a} {tbl : Table L.Root}
+variable {Γ : Ctx} {a : Ty} {L : RuleLib} {ck : TableChecker L} {q : NegQuery Γ a} {tbl : Table L.Root}
   {req : Request q.body}
 
 /-- The label of a listing, from whether it was asked for and whether the checker's listing is
@@ -1134,40 +1306,40 @@ theorem Absent.excl {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} (A : Absent 
   L.noResult A.scope (A.adm .bot)
 
 /-- **A positive reply and a certified absence never coexist** (P4). -/
-theorem Absent.not_witness {t a : Ty} {body : Tm [t] a} {input : Val t}
-    (A : Absent L tbl (.cons input .nil) body) (w : Witness body input) : False :=
+theorem Absent.not_witness {Γ : Ctx} {a : Ty} {body : Tm Γ a} {input : Inp Γ}
+    (A : Absent L tbl (Inp.env input) body) (w : Witness body input) : False :=
   A.excl w.v w.total w.mem
 
 /-- **A certified absence holds over every valuation with the input**: the graph is empty there, over
 all private realisations. -/
-theorem Absent.noGraph {t a : Ty} {q : NegQuery t a} {input : Val t}
-    (A : Absent L tbl (.cons input .nil) q.body) {σ : Valuation} (hσ : q.env 0 σ = .cons input .nil)
+theorem Absent.noGraph {Γ : Ctx} {a : Ty} {q : NegQuery Γ a} {input : Inp Γ}
+    (A : Absent L tbl (Inp.env input) q.body) {σ : Valuation} (hσ : q.env 0 σ = Inp.env input)
     (v : Val a) : ¬ envGraph q.env q.body σ v := fun ⟨hv, hd⟩ =>
   A.excl v hv (hσ ▸ hd)
 
 end Absent
 
 /-- **A witness is a member of the graph** at every valuation with its input (A2, Q5). -/
-theorem Witness.graph {t a : Ty} {q : NegQuery t a} {input : Val t} (w : Witness q.body input)
-    {σ : Valuation} (hσ : q.env 0 σ = .cons input .nil) : envGraph q.env q.body σ w.v :=
+theorem Witness.graph {Γ : Ctx} {a : Ty} {q : NegQuery Γ a} {input : Inp Γ} (w : Witness q.body input)
+    {σ : Valuation} (hσ : q.env 0 σ = Inp.env input) : envGraph q.env q.body σ w.v :=
   ⟨w.total, hσ ▸ w.mem⟩
 
 section AnyAnswer
 
-variable {t a : Ty} {L : RuleLib} (ck : TableChecker L) (q : NegQuery t a) (tbl : Table L.Root)
+variable {Γ : Ctx} {a : Ty} {L : RuleLib} (ck : TableChecker L) (q : NegQuery Γ a) (tbl : Table L.Root)
   (req : AnyRequest q.body)
 
 /-- **The payload of an absence reply** (Q4, Q5; P3, P4): a certified absence; a positive reply with
 a witness and its provenance; "no rule of scope *no result* applies", where the absence search is
 exact; or "no certificate found", where it is not and returned nothing. -/
 inductive AnyExplained (ρ : Valuation) : Type where
-  | absent (A : Absent L tbl (.cons req.input .nil) q.body)
+  | absent (A : Absent L tbl (Inp.env req.input) q.body)
   | hasResult (w : Witness q.body req.input) (prov : Provenance)
-  | noRule (hx : ck.absentExact tbl (.cons req.input .nil) q.body = true)
+  | noRule (hx : ck.absentExact tbl (Inp.env req.input) q.body = true)
       (h : ∀ c, L.root c ∈ tbl.names → L.scope (L.root c) = .noResult →
-        ¬ ∀ v, L.Adm c (.cons req.input .nil) q.body v)
-  | noCertificate (hx : ck.absentExact tbl (.cons req.input .nil) q.body = false)
-      (h : ck.absent tbl (.cons req.input .nil) q.body = none)
+        ¬ ∀ v, L.Adm c (Inp.env req.input) q.body v)
+  | noCertificate (hx : ck.absentExact tbl (Inp.env req.input) q.body = false)
+      (h : ck.absent tbl (Inp.env req.input) q.body = none)
 
 /-- **The absence reply at a valuation**: the supplied witness first; else the absence search (only
 roots of scope *no result*: Q3); else "no rule applies" where that search is exact, or "no
@@ -1176,10 +1348,10 @@ def replyAnyAt (ρ : Valuation) : AnyExplained ck q tbl req ρ :=
   match req.witness with
   | some w => .hasResult w .supplied
   | none =>
-    match h : ck.absent tbl (.cons req.input .nil) q.body with
+    match h : ck.absent tbl (Inp.env req.input) q.body with
     | some c => .absent ⟨c, (ck.absent_sound h).1, (ck.absent_sound h).2.1, (ck.absent_sound h).2.2⟩
     | none =>
-      if hx : ck.absentExact tbl (.cons req.input .nil) q.body = true then
+      if hx : ck.absentExact tbl (Inp.env req.input) q.body = true then
         .noRule hx (ck.absent_exact hx h)
       else .noCertificate (Bool.eq_false_iff.mpr hx) h
 
@@ -1201,9 +1373,9 @@ def replyAny {α β : Type} [KicsLean.NonDet α] [KicsLean.Normalize α] [KicsLe
 variable {ck q tbl req}
 
 /-- **Q3**: a certified absence comes from the absence search, never from a value search. -/
-theorem replyAnyAt_absent {ρ : Valuation} {A : Absent L tbl (.cons req.input .nil) q.body}
+theorem replyAnyAt_absent {ρ : Valuation} {A : Absent L tbl (Inp.env req.input) q.body}
     (h : replyAnyAt ck q tbl req ρ = .absent A) :
-    req.witness = none ∧ ck.absent tbl (.cons req.input .nil) q.body = some A.c := by
+    req.witness = none ∧ ck.absent tbl (Inp.env req.input) q.body = some A.c := by
   unfold replyAnyAt at h
   split at h
   · cases h
@@ -1233,17 +1405,17 @@ end AnyAnswer
 
 section Conversion
 
-variable {t a : Ty} {L : RuleLib} {ck : TableChecker L} {q : NegQuery t a} {tbl : Table L.Root}
+variable {Γ : Ctx} {a : Ty} {L : RuleLib} {ck : TableChecker L} {q : NegQuery Γ a} {tbl : Table L.Root}
   {req : AnyRequest q.body} (vreq : Request q.body) (hin : vreq.input = req.input)
 
 /-- A certified absence as the payload of a value request at the same input: certified, the same
 tree. -/
-def Absent.toExplained (A : Absent L tbl (.cons req.input .nil) q.body) (ρ : Valuation)
-    (hρ : q.env 0 ρ = .cons vreq.input .nil) : Explained ck q tbl vreq ρ :=
-  have hadm : L.Adm A.c (.cons vreq.input .nil) q.body vreq.v := by rw [hin]; exact A.adm vreq.v
+def Absent.toExplained (A : Absent L tbl (Inp.env req.input) q.body) (ρ : Valuation)
+    (hρ : q.env 0 ρ = Inp.env vreq.input) : Explained ck q tbl vreq ρ :=
+  have hadm : L.Adm A.c (Inp.env vreq.input) q.body vreq.v := by rw [hin]; exact A.adm vreq.v
   { reply := .certified ⟨L.root A.c, A.enabled⟩ vreq.obs
       ⟨A.c, rfl, show L.Adm A.c (q.env 0 ρ) q.body vreq.v by rw [hρ]; exact hadm⟩
-    know := if ck.exactAt tbl (.cons vreq.input .nil) q.body vreq.v then .exact else .notSupplied
+    know := if ck.exactAt tbl (Inp.env vreq.input) q.body vreq.v then .exact else .notSupplied
     know_spec := fun hk => by
       revert hk; split
       · intro _; assumption
@@ -1284,7 +1456,7 @@ inductive AnyStatus (C V : Type) where
 
 section AnyStatus
 
-variable {t a : Ty} {L : RuleLib} {ck : TableChecker L} {q : NegQuery t a} {tbl : Table L.Root}
+variable {Γ : Ctx} {a : Ty} {L : RuleLib} {ck : TableChecker L} {q : NegQuery Γ a} {tbl : Table L.Root}
   {req : AnyRequest q.body}
 
 /-- The status of an absence reply. -/
@@ -1335,7 +1507,7 @@ def AnyStatus.render {V : Type} (L : RuleLib) (names : List L.Root) (text : V �
 
 section A1
 
-variable {t a : Ty} {L : RuleLib} {ck : TableChecker L} {q : NegQuery t a} {tbl : Table L.Root}
+variable {Γ : Ctx} {a : Ty} {L : RuleLib} {ck : TableChecker L} {q : NegQuery Γ a} {tbl : Table L.Root}
   {req : AnyRequest q.body} {vreq : Request q.body} {hin : vreq.input = req.input}
   {α β : Type} [KicsLean.NonDet α] [KicsLean.Normalize α] [KicsLean.Semantics α β]
   [KicsLean.Simulates α β] [KicsLean.TermTyping α β] [KicsLean.BranchTerm α β]
@@ -1349,7 +1521,7 @@ theorem AnyAnswer.toValue_sound {ans : AnyAnswer ck q tbl req β rep}
     ans'.cuts = ans.cuts ∧ ∃ c, ans.outcome.status = .absent c ∧
       ans'.outcome.status =
         .certified c (listingOf vreq.listAll ck.listExact (listing ck q tbl vreq)) ∧
-      ¬ Derives (.cons vreq.input .nil) q.body vreq.v := by
+      ¬ Derives (Inp.env vreq.input) q.body vreq.v := by
   obtain ⟨cuts, ceq, o⟩ := ans
   unfold AnyAnswer.toValue at h
   simp only at h

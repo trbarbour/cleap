@@ -60,12 +60,14 @@ info: nq.sourceA: the answers of `Cleap.Bridge.G6T2.A.nq` are exactly the observ
 info: #logic_graph Cleap.Bridge.G6T2.A.nq: public input x : N; private unknowns: p
 observation: the result, of type N × N
 nq.graph: the graph, relating each public input to the results it admits
+nq.graph_iff: at the input x, the result v is in the graph exactly when ∃ p₁ p₂, x ≤ p₁ ∧ v = Val.pair (Val.ofNat p₁) (Val.ofNat p₂) (the existential form: the private pair contributes two numbers, p₁ and p₂, shared by every projection of it)
 -/
 #guard_msgs in
 #logic_graph nq public x
 /--
 info: #logic_graph_sound Cleap.Bridge.G6T2.A.nq:
   nq.soundAt: at each public input, every result the search represents is in the graph; it holds at every schedule
+  nq.soundAtRead: the same, read through nq.graph_iff
   the closed soundness is `Cleap.Bridge.G6T2.A.nq.sourceA` (a private binder: no closed claim from the graph)
 -/
 #guard_msgs in
@@ -73,6 +75,7 @@ info: #logic_graph_sound Cleap.Bridge.G6T2.A.nq:
 /--
 info: #logic_graph_covers Cleap.Bridge.G6T2.A.nq at `Cleap.Bridge.defaultSchedule`:
   nq.coversAt: at each public input, every result in the graph is represented, assuming the schedule's resource growth and its solver's progress along a leaf
+  nq.coversAtRead: the same, read through nq.graph_iff
   the closed coverage is `Cleap.Bridge.G6T2.A.nq.sourceA` (a private binder: no closed claim from the graph)
 -/
 #guard_msgs in
@@ -276,12 +279,14 @@ root is a number guard, read since step G7 by Fable's ruling B). `#logic_pair_so
 info: #logic_graph Cleap.Bridge.G5Pair.pqN: public input p : N × N; private unknowns: y
 observation: the result, of type N
 G5Pair.pqN.graph: the graph, relating each public input to the results it admits
+G5Pair.pqN.graph_iff: at the input p₁, p₂, the number v is in the graph exactly when p₁ ≤ v (on numbers: the private unknown is the result, removed by the one-point rule)
 -/
 #guard_msgs in
 #logic_graph G5Pair.pqN public p
 /--
 info: #logic_graph_sound Cleap.Bridge.G5Pair.pqN:
   G5Pair.pqN.soundAt: at each public input, every result the search represents is in the graph; it holds at every schedule
+  G5Pair.pqN.soundAtRead: the same, read through G5Pair.pqN.graph_iff
   the closed soundness is `Cleap.Bridge.G5Pair.pqN.sourceA` (a private binder: no closed claim from the graph)
 -/
 #guard_msgs in
@@ -289,6 +294,7 @@ info: #logic_graph_sound Cleap.Bridge.G5Pair.pqN:
 /--
 info: #logic_graph_covers Cleap.Bridge.G5Pair.pqN at `Cleap.Bridge.defaultSchedule`:
   G5Pair.pqN.coversAt: at each public input, every result in the graph is represented, assuming the schedule's resource growth and its solver's progress along a leaf
+  G5Pair.pqN.coversAtRead: the same, read through G5Pair.pqN.graph_iff
   the closed coverage is `Cleap.Bridge.G5Pair.pqN.sourceA` (a private binder: no closed claim from the graph)
 -/
 #guard_msgs in

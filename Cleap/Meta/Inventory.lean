@@ -255,6 +255,7 @@ def bridgeModules : List Entry := [
     (`Cleap.Bridge.GraphGen, "the generator commands `#logic_graph`, `#logic_graph_sound`, `#logic_graph_covers` (steps G1.3, G2); imports the bridge"),
     (`Cleap.Bridge.GraphGenPair, "the pair route of the graph commands (steps G4, G6)"),
     (`Cleap.Bridge.GraphPair, "the graph of an environment query from readers (steps G4, G5)"),
+    (`Cleap.Bridge.GraphPrivs, "two private binders: the simultaneous extension and the choice by dependence (step G8.3)"),
     (`Cleap.Bridge.GraphRead, "the readable graph: deterministic bodies evaluated to an approximant, atoms read as arithmetic (step U1.4)"),
     (`Cleap.Bridge.LinBounds, "unary bounds and their complement, the bound of a linear relation; from the examples of steps NEG3 and NEG4 (step R2.6)"),
     (`Cleap.Bridge.NEG4Absence, ""),

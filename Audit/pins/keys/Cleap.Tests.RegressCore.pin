@@ -1,0 +1,9 @@
+List.append.L: missing proof: no key lemmas: type `List.L`
+List.drop.M1.L: missing proof: no key lemmas: type `List.L`
+List.filter.M1.L: missing proof: no key lemmas: a type parameter (`α : Type`)
+List.foldl.L: missing proof: no key lemmas: type `List.L`
+List.map.L: missing proof: no key lemmas: type `List.L`
+List.replicate.L: missing proof: no key lemmas: a type parameter (`α : Type`)
+List.reverseAux.L: missing proof: no key lemmas: type `List.L`
+List.take.M1.L: missing proof: no key lemmas: type `List.L`
+List.zipWith.M1.L: missing proof: no key lemmas: type `List.L`
