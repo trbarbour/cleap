@@ -30,12 +30,12 @@ open Cleap.Source (Tm Val)
 @[logic] def sumTwoLit : N :=
   let x : N := free
   let y : N := free
-  (Cleap.Tests.Constraints.add x y =:= .succ (.succ .zero)) &> x
+  (Cleap.Std.add x y =:= .succ (.succ .zero)) &> x
 
 theorem t4_sumTo : source% sumTwoLit = Cleap.Source.Recursion.sumToT (Val.ofNat 2) := rfl
 
 /-- Arguments that are not variables are bound once, by `let` (D27). -/
-@[logic] def addLit : N := Cleap.Tests.Constraints.add (.succ .zero) (.succ .zero)
+@[logic] def addLit : N := Cleap.Std.add (.succ .zero) (.succ .zero)
 
 theorem t4_addLit : source% addLit =
     (.let_ (.succ .nzero) (.let_ (.succ .nzero) (Tm.add (.var (.there .here)) (.var .here))) :

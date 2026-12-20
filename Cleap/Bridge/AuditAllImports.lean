@@ -58,6 +58,12 @@ import Cleap.Bridge.CheckedPaired
 import Cleap.Bridge.ClaimsTests
 import Cleap.Bridge.ClaimsTypingTests
 import Cleap.Bridge.E10Tests
+import Cleap.Bridge.E11Client
+import Cleap.Bridge.E11DiamondA
+import Cleap.Bridge.E11DiamondAB
+import Cleap.Bridge.E11DiamondB
+import Cleap.Bridge.E11DiamondBA
+import Cleap.Bridge.E11DiamondBase
 import Cleap.Bridge.E3Census
 import Cleap.Bridge.E3CompanyV5
 import Cleap.Bridge.E3CompanyV7

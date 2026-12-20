@@ -88,7 +88,7 @@ theorem caseRec_covered : Cleap.Bridge.Covered caseRec.ctx Cleap.Bridge.defaultS
   let x : N := free
   match x with
   | .zero => failed
-  | .succ p => Cleap.Tests.Constraints.add p p
+  | .succ p => Cleap.Std.add p p
 
 theorem caseFail_reads : source% caseFail =
     .let_ .free (.caseNat (.var .here) .failed (Tm.add (.var .here) (.var .here))) := rfl
@@ -156,7 +156,7 @@ scrutinee, paired at one target by `Cmp.caseC`. -/
   let x : N := free
   match x with
   | .zero => N.zero
-  | .succ p => Cleap.Tests.Constraints.add (match p with | .zero => N.succ N.zero | .succ q => q) p
+  | .succ p => Cleap.Std.add (match p with | .zero => N.succ N.zero | .succ q => q) p
 
 /-- The reader binds the recursion's non-variable argument by `let` (`recCallOf`): the inner case
 is a bound term at one target. -/
@@ -230,7 +230,7 @@ theorem caseNestRec_paired : AtomPaired.SourceLevelA caseNestRec.ctx (source% ca
 /-- A recursive scrutinee whose successor branch demands the predecessor. -/
 @[logic] def caseHaz : N :=
   let x : N := free
-  match Cleap.Tests.Constraints.add x x with
+  match Cleap.Std.add x x with
   | .zero => N.zero
   | .succ p => p
 

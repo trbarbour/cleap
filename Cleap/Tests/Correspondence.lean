@@ -25,8 +25,8 @@ steps 1 and 3 as hypotheses. They are instantiated twice, as J3 asks:
 
 * `addP`, a plain `def` lifted with `attribute [logic_narrowing]`: the theorem mentions an
   ordinary Lean function.
-* `Constraints.add`, a `@[logic] def`: the theorem mentions its skeleton
-  `LogicSkel.Cleap.Tests.Constraints.add`, the plain-typed definition the lift was read from.
+* `Cleap.Std.add`, a `@[logic] def`: the theorem mentions its skeleton
+  `LogicSkel.Cleap.Std.add`, the plain-typed definition the lift was read from.
 
 Generating these lemmas for every definition is Q12 and out of scope.
 -/
@@ -139,8 +139,8 @@ theorem addP.L_complete {σ : KicsLean.Valuation} (hσ : KicsLean.Coherent σ) {
 
 /-! ## Logic source: `@[logic] def add` against its skeleton -/
 
-/-- The skeleton of `Constraints.add`: the plain-typed definition the lift was read from. -/
-noncomputable abbrev addS : N → N → N := LogicSkel.Cleap.Tests.Constraints.add
+/-- The skeleton of `Cleap.Std.add`: the plain-typed definition the lift was read from. -/
+noncomputable abbrev addS : N → N → N := LogicSkel.Cleap.Std.add
 
 /-- Step 3 for the skeleton. -/
 theorem addS_ofVal : ∀ a b, addS (N.L.ofVal a) (N.L.ofVal b) = N.L.ofVal (a + b)
@@ -149,10 +149,10 @@ theorem addS_ofVal : ∀ a b, addS (N.L.ofVal a) (N.L.ofVal b) = N.L.ofVal (a + 
     rw [Nat.succ_add]
     exact congrArg N.succ (addS_ofVal a b)
 
-/-- T8 for the recursion unit of `Constraints.add`. -/
+/-- T8 for the recursion unit of `Cleap.Std.add`. -/
 theorem toRef_add_G (n : Nat) (y : N.L) (k : N.L → N.L → N.L)
     (k' : KicsLean.N.L → KicsLean.N.L) (hk : ∀ x, (k y x).toRef = k' x.toRef) :
-    ∀ x : N.L, (Constraints.add.G k n y x).toRef = KicsLean.add.G y.toRef k' x.toRef := by
+    ∀ x : N.L, (Cleap.Std.add.G k n y x).toRef = KicsLean.add.G y.toRef k' x.toRef := by
   intro x
   induction x with
   | zero => rfl
@@ -165,25 +165,25 @@ theorem toRef_add_G (n : Nat) (y : N.L) (k : N.L → N.L → N.L)
   | guard g c x ih => exact congrArg (KicsLean.N.L.guard g c) ih
   | cut => rfl
 
-/-- T8 for `Constraints.add`. -/
+/-- T8 for `Cleap.Std.add`. -/
 theorem toRef_add : ∀ (n : Nat) (x y : N.L),
-    (Constraints.add.L n x y).toRef = KicsLean.add.L n x.toRef y.toRef
+    (Cleap.Std.add.L n x y).toRef = KicsLean.add.L n x.toRef y.toRef
   | 0, x, y => toRef_add_G 0 y _ _ (fun _ => rfl) x
   | n + 1, x, y => toRef_add_G (n + 1) y _ _ (fun x => toRef_add n x y) x
 
 /-- T6, sound, logic source. -/
 theorem add.L_sound {σ : KicsLean.Valuation} (hσ : KicsLean.Coherent σ) {n : Nat}
-    {x y : N.L} {v : N} (h : KicsLean.Semantics.sem σ (Constraints.add.L n x y) = .value v) :
+    {x y : N.L} {v : N} (h : KicsLean.Semantics.sem σ (Cleap.Std.add.L n x y) = .value v) :
     ∃ a b, KicsLean.Semantics.sem σ x = .value a ∧ KicsLean.Semantics.sem σ y = .value b ∧
       v = addS a b :=
-  sound_of_toRef Constraints.add.L addS toRef_add addS_ofVal hσ h
+  sound_of_toRef Cleap.Std.add.L addS toRef_add addS_ofVal hσ h
 
 /-- T6, complete, logic source. -/
 theorem add.L_complete {σ : KicsLean.Valuation} (hσ : KicsLean.Coherent σ) {n : Nat}
     {x y : N.L} {a b : N} (hx : KicsLean.Semantics.sem σ x = .value a)
     (hy : KicsLean.Semantics.sem σ y = .value b) (hn : KicsLean.N.L.need σ x.toRef ≤ n) :
-    KicsLean.Semantics.sem σ (Constraints.add.L n x y) = .value (addS a b) :=
-  complete_of_toRef Constraints.add.L addS toRef_add addS_ofVal hσ hx hy hn
+    KicsLean.Semantics.sem σ (Cleap.Std.add.L n x y) = .value (addS a b) :=
+  complete_of_toRef Cleap.Std.add.L addS toRef_add addS_ofVal hσ hx hy hn
 
 /-! ## Cross-checks
 

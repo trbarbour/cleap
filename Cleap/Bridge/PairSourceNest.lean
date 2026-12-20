@@ -18,7 +18,7 @@ open KicsLean
 open Cleap.Std (N)
 open Cleap.Source (Obs Val Ty Tm Total Derives)
 open Cleap.Bridge.PairSourceLemma
-open KicsLean.Tests.Milestone (num)
+open KicsLean (num)
 
 /-- **G6.** A number and a pair of numbers, sharing `x`. -/
 @[logic] def nestQ : N × (N × N) :=

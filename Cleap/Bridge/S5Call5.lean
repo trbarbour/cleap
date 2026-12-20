@@ -145,9 +145,9 @@ theorem call5_derivation_eight_fuel :
 /-- **The mutant** (`call4M`'s shape): the unknown is bound inside each copy of the duplicated
 argument, so the two copies may take different values. -/
 @[logic] def call5M : Cleap.Std.N :=
-  Cleap.Tests.Constraints.add
-    (let b : Cleap.Std.N := free; Cleap.Tests.Constraints.add b b)
-    (let b : Cleap.Std.N := free; Cleap.Tests.Constraints.add b b)
+  Cleap.Std.add
+    (let b : Cleap.Std.N := free; Cleap.Std.add b b)
+    (let b : Cleap.Std.N := free; Cleap.Std.add b b)
 
 /-- The mutant answers `2`: the first copy's unknown is `0`, the second's `1`. -/
 theorem call5M_answers_two :

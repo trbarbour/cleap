@@ -28,8 +28,9 @@ open Cleap.Tests
 open Cleap.Tests.Exhibits
 open KicsLean (capsule Capsule MemSet readAll)
 
-/-- Reading ground answers of the generated Peano type. -/
-instance : KicsLean.GroundRead N.L N where
+/-- Reading ground answers of the generated Peano type. Local (step E11.1, doc/TASK-E11.md D3): the
+number owner adopts no ground reading; a test that uses it declares it a local instance by name. -/
+local instance : KicsLean.GroundRead N.L N where
   read t := (KicsLean.N.L.toNat? t.toRef).map n
   sound {t v} h σ := by
     cases hk : KicsLean.N.L.toNat? t.toRef with

@@ -46,16 +46,12 @@ open KicsLean (CountedCapsule CountedBag capsuleCounted HoleFreeRuns HoleFree ID
 
 /-! ## The term-level condition for the generated Peano type -/
 
-/-- Generated Peano terms without holes or guards. -/
-inductive NoVar : N.L → Prop
-  | zero : NoVar .zero
-  | succ {x : N.L} : NoVar x → NoVar (.succ x)
-  | choice {i : ID} {ars : List Nat} {alts : Nat → N.L} :
-      (∀ j, NoVar (alts j)) → NoVar (.choice i ars alts)
-  | fail : NoVar .fail
-  | cut : NoVar .cut
+-- Generated Peano terms without holes or guards: the number owner's predicate since step E11.1
+-- (doc/TASK-E11.md D3), which adopted this module's; its `HoleFree` instance is the owner's.
+export Cleap.Std.N.L (NoVar)
 
-instance : HoleFree N.L := ⟨NoVar⟩
+-- The ground reading of `Cleap.Tests.Capsule`, local there too (D3), used here.
+attribute [local instance] Cleap.Tests.Capsule.instGroundReadLN
 
 /-- `(count v, size)` of a decided counted capsule; `none` when undecided. -/
 def countOf {β : Type} [DecidableEq β] (c : CountedCapsule β) (v : β) : Option (Nat × Nat) :=

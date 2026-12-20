@@ -3,6 +3,7 @@ import Cleap.Std.ProdBranch
 import Cleap.Bridge.PairEnvKit
 import Cleap.Bridge.PairEnvJoint
 import Cleap.Bridge.PairRoute
+import Cleap.Bridge.PeanoBridge
 
 /-!
 # Cleap.Bridge.PairEnvAtom: an atom guard on a projection of a free pair, as a reader (step V11.2)
@@ -200,20 +201,6 @@ theorem letProj_iff {w₁ w₂ : Val .nat} : ∀ {Γ : Ctx} (ks : List Proj) (x 
 
 /-! ## Field decoding through the owner's laws (step V14.3, R4) -/
 
-/-- **A field the atom can read**: the runtime's reading of a value's ground term is the source
-numeral of its encoding. A type whose holes realise every value (`HoleScalar`) is not assumed to
-have this; an atom on a field whose type has no instance is refused by name. -/
-class AtomField (α : Type) (β : outParam Type) [Semantics α β] [Faithful β .nat]
-    [HoleScalar α β .nat] : Prop where
-  read_gr : ∀ u : β, KicsLean.N.L.decode (HoleScalar.gr (α := α) u) = (Faithful.enc u).num?
-
-instance : AtomField Cleap.Std.N.L N where
-  read_gr u := by
-    show KicsLean.N.L.decode (KicsLean.Tests.Milestone.num (Cleap.Std.N.L.toVal u)) = _
-    rw [KicsLean.N.L.decode_num]
-    conv => rhs; rw [← Cleap.Std.N.L.ofVal_toVal u]
-    rw [PairRoute.enc_ofVal, PairSound.num?_ofNat]
-
 section Owner2
 
 variable {S : TypingCtx} {α₁ α₂ β₁ β₂ : Type} [Semantics α₁ β₁] [Semantics α₂ β₂]
@@ -255,15 +242,15 @@ end Owner2
 
 variable {S : TypingCtx}
 
-theorem decode_num' : ∀ m, KicsLean.N.L.decode (KicsLean.Tests.Milestone.num m) = some m :=
+theorem decode_num' : ∀ m, KicsLean.N.L.decode (KicsLean.num m) = some m :=
   KicsLean.N.L.decode_num
 
 /-- Under an OK valuation, a root of type `nat × nat` holds two numerals, the fields' IDs hold them,
 and the realisation of the pair hole is the pair of their numerals. -/
 theorem pair_root {σ : Valuation} (hσ : OK S σ) {q : List Nat}
     (hq : S q = some (.data (.prod .nat .nat))) :
-    ∃ m₁ m₂, σ (.arg 0 (.prog q)) = KicsLean.Tests.Milestone.num m₁ ∧
-      σ (.arg 1 (.prog q)) = KicsLean.Tests.Milestone.num m₂ ∧
+    ∃ m₁ m₂, σ (.arg 0 (.prog q)) = KicsLean.num m₁ ∧
+      σ (.arg 1 (.prog q)) = KicsLean.num m₂ ∧
       valOf (a := .pair .nat .nat) σ (Prod.L.hole (.prog q) : Prod.L Cleap.Std.N.L Cleap.Std.N.L) =
         .pair (Val.ofNat m₁) (Val.ofNat m₂) := by
   have ht : matchesTypeCode (.prod .nat .nat) (σ (.prog q)) = true :=
@@ -276,8 +263,8 @@ theorem pair_root {σ : Valuation} (hσ : OK S σ) {q : List Nat}
   have hg : σ (.prog q) = HoleScalar.gr (α := Prod.L Cleap.Std.N.L Cleap.Std.N.L)
       (Cleap.Std.N.L.ofVal m₁, Cleap.Std.N.L.ofVal m₂) := by
     rw [hs]
-    show _ = GTerm.app 0 [KicsLean.Tests.Milestone.num (Cleap.Std.N.L.toVal (Cleap.Std.N.L.ofVal m₁)),
-      KicsLean.Tests.Milestone.num (Cleap.Std.N.L.toVal (Cleap.Std.N.L.ofVal m₂))]
+    show _ = GTerm.app 0 [KicsLean.num (Cleap.Std.N.L.toVal (Cleap.Std.N.L.ofVal m₁)),
+      KicsLean.num (Cleap.Std.N.L.toVal (Cleap.Std.N.L.ofVal m₂))]
     rw [Cleap.Std.N.L.toVal_ofVal, Cleap.Std.N.L.toVal_ofVal]
   have hv := valOf_hole (α := Prod.L Cleap.Std.N.L Cleap.Std.N.L) (a := .pair .nat .nat) hg
   refine hv.trans ?_
@@ -319,9 +306,9 @@ theorem pick_val (k : Proj) (m₁ m₂ : Nat) :
   cases k <;> rfl
 
 theorem pick_id (k : Proj) {σ : Valuation} {m₁ m₂ : Nat}
-    (e₀ : σ (.arg 0 (.prog q)) = KicsLean.Tests.Milestone.num m₁)
-    (e₁ : σ (.arg 1 (.prog q)) = KicsLean.Tests.Milestone.num m₂) :
-    σ (.arg k.idx (.prog q)) = KicsLean.Tests.Milestone.num (pick k m₁ m₂) := by
+    (e₀ : σ (.arg 0 (.prog q)) = KicsLean.num m₁)
+    (e₁ : σ (.arg 1 (.prog q)) = KicsLean.num m₂) :
+    σ (.arg k.idx (.prog q)) = KicsLean.num (pick k m₁ m₂) := by
   cases k
   · exact e₀
   · exact e₁
@@ -340,7 +327,7 @@ theorem FS.proj (hq : S q = some (.data (.prod .nat .nat)))
   have hu : u = Cleap.Std.N.L.ofVal (pick k m₁ m₂) := by
     have i' := HoleScalar.inst_hole (α := Cleap.Std.N.L) σ (.arg k.idx (.prog q))
       (Cleap.Std.N.L.ofVal (pick k m₁ m₂))
-      (by rw [pick_id k e₀ e₁]; show _ = KicsLean.Tests.Milestone.num (Cleap.Std.N.L.toVal _)
+      (by rw [pick_id k e₀ e₁]; show _ = KicsLean.num (Cleap.Std.N.L.toVal _)
           rw [Cleap.Std.N.L.toVal_ofVal])
     unfold Instance at i i'
     have := i.symm.trans i'
@@ -365,7 +352,7 @@ theorem FC.proj (hq : S q = some (.data (.prod .nat .nat)))
     rw [hu, PairRoute.enc_ofVal]
   subst hu'
   exact HoleScalar.inst_hole (α := Cleap.Std.N.L) σ _ _
-    (by rw [pick_id k e₀ e₁]; show _ = KicsLean.Tests.Milestone.num (Cleap.Std.N.L.toVal _)
+    (by rw [pick_id k e₀ e₁]; show _ = KicsLean.num (Cleap.Std.N.L.toVal _)
         rw [Cleap.Std.N.L.toVal_ofVal])
 
 /-! ### The open projection in the result (step G8.1)

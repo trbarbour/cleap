@@ -14,7 +14,7 @@ namespace `Cleap.Bridge.PairRecGen` doesn't match this module's path (REPORT-E3 
 * `IsRecG`, `IsRecL`, `IsRecG.toRef`, `IsRecL.toRef`: a generated structural recursion on a number
   (`f.G`, `f.L`) reaches `PairRec.recL` through `toRef`, given its defining equations.
 * `addR` and its rules (`add_toRef`, `addR_mono`, `Supp.addR`, `add_cmpF`, `add_snd`): the reference
-  `add` of `Cleap.Tests.Constraints.add` (`Cleap.Std.Add`), H5.
+  `add` of `Cleap.Std.add` (`Cleap.Std.Add`), H5.
 * `CmpF.succ`: the source successor against the reference one.
 -/
 
@@ -131,7 +131,7 @@ def addR (n : Nat) (p q : KicsLean.N.L) : KicsLean.N.L :=
 
 /-- One level of `add` at a fixed second argument. -/
 abbrev addG (b : N.L) (k : N.L → N.L) (n : Nat) (a : N.L) : N.L :=
-  Cleap.Tests.Constraints.add.G (fun _ => k) n b a
+  Cleap.Std.add.G (fun _ => k) n b a
 
 theorem add_rec (b : N.L) : IsRecG (addG b) (fun _ => b) (fun _ _ r => .succ r) :=
   ⟨fun _ _ => rfl, fun _ _ _ => rfl, fun _ _ _ _ _ => rfl, fun _ _ => rfl, fun _ _ _ => rfl,
@@ -139,7 +139,7 @@ theorem add_rec (b : N.L) : IsRecG (addG b) (fun _ => b) (fun _ _ r => .succ r) 
 
 /-- One level of `add` reads its continuation only at the second argument. -/
 theorem addG_congr (b : N.L) {k₁ k₂ : N.L → N.L → N.L} (hk : k₁ b = k₂ b) (n : Nat) :
-    ∀ a, Cleap.Tests.Constraints.add.G k₁ n b a = Cleap.Tests.Constraints.add.G k₂ n b a
+    ∀ a, Cleap.Std.add.G k₁ n b a = Cleap.Std.add.G k₂ n b a
   | .zero => rfl
   | .succ p => congrArg N.L.succ (addG_congr b hk n p)
   | .choice i ars alts => by
@@ -154,14 +154,14 @@ theorem addG_congr (b : N.L) {k₁ k₂ : N.L → N.L → N.L} (hk : k₁ b = k�
     rw [addG_congr b hk n x]
   | .cut => rfl
 
-theorem add_recL (b : N.L) : IsRecL (fun n a => Cleap.Tests.Constraints.add.L n a b) (addG b) :=
+theorem add_recL (b : N.L) : IsRecL (fun n a => Cleap.Std.add.L n a b) (addG b) :=
   ⟨fun _ => rfl, fun n x => by
-    show Cleap.Tests.Constraints.add.G (fun p t => Cleap.Tests.Constraints.add.L n t p) (n + 1) b x = _
-    exact addG_congr b (k₁ := fun p t => Cleap.Tests.Constraints.add.L n t p)
-      (k₂ := fun _ t => Cleap.Tests.Constraints.add.L n t b) rfl _ x⟩
+    show Cleap.Std.add.G (fun p t => Cleap.Std.add.L n t p) (n + 1) b x = _
+    exact addG_congr b (k₁ := fun p t => Cleap.Std.add.L n t p)
+      (k₂ := fun _ t => Cleap.Std.add.L n t b) rfl _ x⟩
 
 theorem add_toRef (n : Nat) (a b : N.L) :
-    (Cleap.Tests.Constraints.add.L n a b).toRef = addR n a.toRef b.toRef :=
+    (Cleap.Std.add.L n a b).toRef = addR n a.toRef b.toRef :=
   (add_recL b).toRef (add_rec b) (fun _ => rfl) (fun _ _ _ => rfl) n a
 
 /-! ## Monotonicity and supports of the steps -/

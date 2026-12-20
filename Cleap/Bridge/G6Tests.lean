@@ -58,37 +58,39 @@ info: "owner's bridge part: `Cleap.Bridge.PairEnvKit.instHolePair`, a global ins
 #guard_msgs in
 #eval holePairFinding
 
-/-! ## The bridge-class instances on the number lift (step E10.4, stands in for A7)
+/-! ## The bridge-class instances on the number lift (step E10.4; replaced in step E11.2)
 
-The number type `Cleap.Std.N` is not an owned lift (`Cleap.Meta.liftOwners` has `Prod` and `Bool`), so
-the owner scan does not look at instances on `N.L`, and there is no number owner's bridge part for
-A7 of doc/TASK-E10.md to move them to (Fable's ruling on E10.4; doc/reports/REPORT-E10.md). Until
-`N` has an owner, this pin says which bridge-class instances on `N.L` exist: exactly the two known
-ones, each in the module that declares its class. A new one anywhere fails it. -/
+Step E10 pinned the two bridge-class instances on `N.L` here, because the number type had no owner
+and the owner scan did not look at `N.L`. Step E11.1 made `Cleap.Std.N` an owned lift with the bridge
+part `Cleap.Bridge.PeanoBridge` (doc/TASK-E11.md D1, D2), and a competing bridge instance is refused
+in both import orders (`Cleap.Tests.E11ClientAB`, `Cleap.Tests.E11ClientBA`), so the pin is dropped
+(D4). What stays: the scan reports exactly these two as the number owner's bridge part, and refuses a
+bridge class from any other module. -/
 
-/-- The instances of bridge classes (declared in a reusable-bridge module) on `N.L`, with their
-modules, sorted. -/
-def bridgeInstancesOnN : MetaM (List (Name × Name)) := do
-  let env ← getEnv
-  let bridge : NameSet := Cleap.Meta.Inventory.bridgeModules.foldl (·.insert ·.1) {}
-  let mut out : Array (Name × Name) := #[]
-  for (n, m?, _) in Cleap.Meta.instancesWithScope env do
-    let some ci := env.find? n | continue
-    let (cls?, heads) ← forallTelescopeReducing ci.type fun _ b => do
-      let b ← whnfR b
-      let args ← b.getAppArgs.mapM fun a => return (← whnfR a).getAppFn.constName?
-      return (b.getAppFn.constName?, args.filterMap id)
-    let some cls := cls? | continue
-    if heads.contains ``Cleap.Std.N.L && (Cleap.Meta.moduleOf? env cls).any bridge.contains then
-      out := out.push (n, m?.getD env.mainModule)
-  return (out.qsort (·.1.lt ·.1)).toList
+/-- The owner scan's decision for the owner of the lifted numbers. -/
+def natDecision (home : Name) (scope : Cleap.Meta.InstScope) (bridgeClass : Bool) : Option (Bool × Bool) :=
+  (Cleap.Meta.liftOwners.find? (·.type == `Cleap.Std.N)).map fun o =>
+    Cleap.Meta.ownerDecision o home scope bridgeClass
+
+#guard natDecision `Cleap.Bridge.PeanoBridge .global true == some (false, true)
+#guard natDecision `Cleap.Bridge.PeanoBridge .global false == some (true, false)
+-- The classes' own modules are no longer the bridge part (where step E10 found the instances).
+#guard natDecision `Cleap.Bridge.PairEnvKit .global true == some (true, false)
+#guard natDecision `Cleap.Bridge.PairEnvAtom .global true == some (true, false)
+#guard natDecision `Cleap.Std.Peano .global false == some (false, false)
+
+/-- The scan's findings on `N.L` in this environment. -/
+def natFindings : MetaM (List String) := do
+  let here := (← getEnv).mainModule
+  return ((← Cleap.Meta.ownerScan).filter (·.lift == `Cleap.Std.N.L)
+    |>.filter (·.bridgeClass)).toList.map (·.describe here)
 
 /--
-info: [(`Cleap.Bridge.PairEnvAtom.instAtomFieldLN, `Cleap.Bridge.PairEnvAtom),
-  (`Cleap.Bridge.PairEnvKit.instHoleScalarLNNat, `Cleap.Bridge.PairEnvKit)]
+info: ["owner's bridge part: `Cleap.Bridge.PeanoBridge.instAtomFieldN`, a global instance of the bridge class `Cleap.Bridge.PairEnvAtom.AtomField` for the owned lift `Cleap.Std.N.L`, from the module `Cleap.Bridge.PeanoBridge`",
+  "owner's bridge part: `Cleap.Bridge.PeanoBridge.instHoleScalarN`, a global instance of the bridge class `Cleap.Bridge.PairEnvKit.HoleScalar` for the owned lift `Cleap.Std.N.L`, from the module `Cleap.Bridge.PeanoBridge`"]
 -/
 #guard_msgs in
-#eval bridgeInstancesOnN
+#eval natFindings
 
 /-! ## No `HoleScalar` in a registered statement (G6.3) -/
 

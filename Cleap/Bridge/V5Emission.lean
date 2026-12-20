@@ -34,7 +34,7 @@ emitter has stage one of `CmpF.case` only; step V6.4, W6). Until step V6.4 this 
 whose successor branch recurs, which is now paired. -/
 @[logic] def caseScrut : N :=
   let x : N := free
-  match Cleap.Tests.Constraints.add x x with
+  match Cleap.Std.add x x with
   | .zero => N.zero
   | .succ p => p
 
@@ -48,7 +48,7 @@ info: #logic_pairing? Cleap.Bridge.V5Emission.caseScrut:
 
 /--
 info: Cleap.Bridge.V5Emission.caseScrut.snd: 10 rule applications: Cleap.Bridge.PairSound.Snd.let_ ×1, Cleap.Bridge.PairSound.Snd.free ×1, Cleap.Bridge.PairSound.Snd.case ×1, Cleap.Bridge.PairRec.Snd.recNat ×1, Cleap.Bridge.PairSound.Snd.var ×4, Cleap.Bridge.PairSound.Snd.succ ×1, Cleap.Bridge.PairSound.Snd.nzero ×1
-reference forms: [Cleap.Tests.Constraints.add.toRef_rec, Cleap.Bridge.V5Emission.caseScrut.M1.toRef_case]
+reference forms: [Cleap.Std.add.toRef_rec, Cleap.Bridge.V5Emission.caseScrut.M1.toRef_case]
 -/
 #guard_msgs in
 #logic_pairing_snd caseScrut
@@ -157,18 +157,18 @@ run_meta do
 /-- Twice an unknown. -/
 @[logic] def dblFree : N :=
   let x : N := free
-  Cleap.Tests.Constraints.add x x
+  Cleap.Std.add x x
 
 /--
 info: Cleap.Bridge.V5Emission.dblFree.cmpF: 13 rule applications: Cleap.Bridge.PairGenRules.CmpF.letC ×1, Cleap.Bridge.PairCompleteF.Cmp.toF ×3, Cleap.Bridge.PairComplete.Cmp.free ×1, Cleap.Bridge.PairComplete.Supp.hole ×1, Cleap.Bridge.PairRec.CmpF.recNat ×1, Cleap.Bridge.PairComplete.Cmp.var ×3, Cleap.Bridge.PairRecGen.CmpF.succ ×1, Cleap.Bridge.PairComplete.Supp.succ ×1, KicsLean.N.L.Approx.succ ×1
-reference forms: [Cleap.Tests.Constraints.add.toRef_rec]
+reference forms: [Cleap.Std.add.toRef_rec]
 -/
 #guard_msgs in
 #logic_pairing_cmpF dblFree
 
 /--
 info: Cleap.Bridge.V5Emission.dblFree.snd: 7 rule applications: Cleap.Bridge.PairSound.Snd.let_ ×1, Cleap.Bridge.PairSound.Snd.free ×1, Cleap.Bridge.PairRec.Snd.recNat ×1, Cleap.Bridge.PairSound.Snd.var ×3, Cleap.Bridge.PairSound.Snd.succ ×1
-reference forms: [Cleap.Tests.Constraints.add.toRef_rec]
+reference forms: [Cleap.Std.add.toRef_rec]
 -/
 #guard_msgs in
 #logic_pairing_snd dblFree

@@ -47,7 +47,7 @@ open Cleap.Bridge.AtomPairedGen (s₀ toRef_choice2)
 @[logic] def f2 (a b : N) : N := aff b a
 
 /-- `g a = a + a`: the argument is used twice. -/
-@[logic] def g (a : N) : N := Cleap.Tests.Constraints.add a a
+@[logic] def g (a : N) : N := Cleap.Std.add a a
 
 @[logic] def call1 : N := g (N.succ N.zero <|> N.succ (N.succ N.zero))
 

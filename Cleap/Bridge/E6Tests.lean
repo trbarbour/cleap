@@ -12,6 +12,7 @@ import Cleap.Std.ProdProj
 import Cleap.Std.ProdLegal
 import Cleap.Std.ProdProjSem
 import Cleap.Std.Bool
+import Cleap.Std.Peano
 import Cleap.Tests.RegressTypes
 
 /-!
@@ -58,6 +59,21 @@ contract of Bool.L (owner Cleap.Std.Bool): 13 rows, 37 instances, each in its ro
   generator facts: 3 classes, 3 instances, 0 operations
   legality: 3 classes, 3 instances, 0 operations
   joint meaning: 2 classes, 2 instances, 0 operations
+contract of Cleap.Std.N.L (owner Cleap.Std.Peano): 14 rows, 38 instances, each in its row; no violation
+  terms: 2 classes, 2 instances, 2 operations
+  lifting: 3 classes, 3 instances, 1 operations
+  meaning: 7 classes, 7 instances, 2 operations
+  conservation: 2 classes, 2 instances, 0 operations
+  typing: 2 classes, 2 instances, 1 operations
+  order: 3 classes, 3 instances, 1 operations
+  unification: 1 classes, 1 instances, 0 operations
+  scope: 4 classes, 4 instances, 0 operations
+  branching: 4 classes, 4 instances, 0 operations
+  demand bound: 1 classes, 1 instances, 0 operations
+  generator facts: 3 classes, 3 instances, 0 operations
+  legality: 3 classes, 3 instances, 0 operations
+  joint meaning: 2 classes, 2 instances, 0 operations
+  hole freedom: 1 classes, 1 instances, 1 operations; facts 3
 -/
 #guard_msgs in
 #owner_contract
@@ -84,6 +100,17 @@ run_meta do
 #guard_msgs in
 run_meta do
   let (vs, _) ← violationsOf prod (drop := [`Cleap.Std.ProdLegal.instLegalProbe])
+  logInfo m!"{vs}"
+
+/-! ## Step E11 T1: the number's contract without a row
+
+doc/TASK-E11.md T1. The owner of the lifted numbers (step E11.1) adopted the hole freedom of a test; its
+contract lists it. Without that row the owner's instance is reported. -/
+
+/-- info: [C2 Cleap.Std.N.L: the instance `Cleap.Std.N.L.instHoleFree` of `KicsLean.HoleFree` has no row] -/
+#guard_msgs in
+run_meta do
+  let (vs, _) ← violationsOf { nat with rows := nat.rows.filter (·.capability != "hole freedom") }
   logInfo m!"{vs}"
 
 /-! ## The reference: a derived lift of comparable shape (Q5) -/
