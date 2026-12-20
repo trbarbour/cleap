@@ -149,7 +149,7 @@ theorem t3_outer :
       : Tm [.nat] .nat) = some (.free2 [1, 1]) :=
   ⟨rfl, rfl⟩
 
-/-- A multiplier the relation doesn't admit is rejected by the check: `-1` on a `≤` atom. -/
+/-- A multiplier the relation doesn't allow is rejected by the check: `-1` on a `≤` atom. -/
 theorem t3_bad_multiplier (ρ : Env [.nat]) :
     refutes ρ (leadAtoms (.guard yLtZ (.guard zLeY gen) : Tm Γyz .nat)) [-1, -1] = false ∧
     refutes ρ (leadAtoms (.guard yLtZ (.guard zLeY gen) : Tm Γyz .nat)) [1, 1] = true :=
