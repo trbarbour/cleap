@@ -24,7 +24,7 @@ Where the design and this brief disagree, follow this brief and record the disag
 
 - **Plan and design:** `doc/ADOPTION.md` E1; `doc/DESIGN.md` L13, L16, L20, L22, D20–D22, D29, D31, D32.
 - **Earlier work:** `Cleap/Meta/Evidence.lean` (`monoStmt`, `monoLemmaIdents`, `emitEvidence`), `Cleap/Tests/Evidence.lean`, `Cleap/Tests/Combinations.lean` (`e2b`, `e2c`, `c5`), `KicsLean/Rigid.lean` and `KicsLean/RigidProofs.lean` (`rigidDec`, `rigidDec2`, `rigid1_mono`, …), `Cleap/Meta/Audit.lean` (A1's checks and `axiomReport`), `Cleap/Tests/OpenAnswer.lean` and `Cleap/Tests/SumTo.lean` (hand goodness: `positive_good`, `R_good`).
-- **Reports:** REPORT-3i (J2, J7), REPORT-A1 §5, REPORT-R1 §2.3–2.5, REPORT-S2 §2 and §5.
+- **Reports:** REPORT-3i (J2, J7), REPORT-A1-audit §5, REPORT-R1 §2.3–2.5, REPORT-S2 §2 and §5.
 - **Lean:** 4.25.0, core only. `lake build --wfail`, `lake test` and every check in `doc/CHECKS.md` keep passing.
 
 ## Rules
