@@ -519,7 +519,7 @@ arguments), whose innermost body is `mk sₙ args`. Only the `missing` binders t
 first lambda group still needs are abstracted; a function value it returns is left intact, so
 that the sharing set up when the group is applied is kept (D27). -/
 partial def partialApp (ctx : BodyCtx) (given : Array (Expr × Bool)) (ty : Expr) (missing : Nat)
-    (mk : Option Term → Array Term → LiftM Term) : LiftM Term := do
+    (mk : Nat → Option Term → Array Term → LiftM Term) : LiftM Term := do
   let mut binds : Array (Ident × Term × Term) := #[]
   let mut args' : Array Term := #[]
   for (a, explicit) in given do
@@ -541,7 +541,12 @@ partial def partialApp (ctx : BodyCtx) (given : Array (Expr × Bool)) (ty : Expr
     let x ← newLocal n t
     xs := xs.push (← localIdent x, ← liftTy t)
   let ss ← xs.mapM fun _ => freshIdent `s
-  let call ← mk (ss.back?.map fun s => ⟨s.raw⟩) (args' ++ xs.map fun (x, _) => (⟨x.raw⟩ : Term))
+  -- The value built here is a lifted lambda (step V16.3), whatever it calls (a lifted function,
+  -- a constructor, a rigid function): it is recorded, with a fresh supply per application (step
+  -- V17.3). It is numbered once the given arguments are lifted, the order in which the lifted
+  -- term binds them (by `let`, before the value) and the validator reads them (step V18).
+  let lam ← freshLam .perApplication
+  let call ← mk lam (ss.back?.map fun s => ⟨s.raw⟩) (args' ++ xs.map fun (x, _) => (⟨x.raw⟩ : Term))
   let mut r := call
   for ((x, t), s) in (xs.zip ss).reverse do
     r ← `(fun ($s : KicsLean.Supply) ($x : $t) => $r)
@@ -648,7 +653,7 @@ partial def liftConstApp (ctx : BodyCtx) (c : Name) (args : Array Expr) : LiftM 
     if args.size < n then
       -- The lifted constructor takes every field explicitly.
       let given := args.mapIdx fun i a => (a, decide (i ≥ cv.numParams))
-      return ← partialApp ctx given instTy (n - args.size) fun _ as => do
+      return ← partialApp ctx given instTy (n - args.size) fun _ _ as => do
         if as.isEmpty then `($(mkCIdent lc)) else `($(mkCIdent lc) $as*)
     let fields' ← args[cv.numParams:n].toArray.mapM (liftExpr ctx)
     let r : Term ← if fields'.isEmpty then `($(mkCIdent lc)) else `($(mkCIdent lc) $fields'*)
@@ -679,13 +684,9 @@ partial def liftConstApp (ctx : BodyCtx) (c : Name) (args : Array Expr) : LiftM 
     let mask := fun (i : Nat) => decide (i ≥ ntp)
     if args.size < n then
       let given := args.mapIdx fun i a => (a, mask i)
-      -- The closure built here is a lifted lambda (step V16.3): it hands its own supply to `lf`,
-      -- a binder of the value, so a fresh supply per application (step V17.3). It is numbered
-      -- once its arguments are lifted, so lambdas are numbered in the order they appear in the
-      -- lifted term (the arguments are bound by `let` before the closure), the order in which
-      -- the validator reads them (step V18).
-      return ← partialApp ctx given instTy (n - args.size) fun s? as => do
-        let lam ← freshLam .perApplication
+      -- The closure built here is a lifted lambda (`partialApp` records it): it hands its own
+      -- supply to `lf`, a binder of the value.
+      return ← partialApp ctx given instTy (n - args.size) fun lam s? as => do
         let sArg : Array Term ← if lf.supply then
             match s? with
             | some s => do noteUse (some lam) none (.callLift lf.lift) none; pure #[s]
@@ -869,7 +870,7 @@ partial def liftRigid (ctx : BodyCtx) (c : Name) (ci : ConstantInfo) (args : Arr
   if args.size < nArgs then
     let explicitPos := fun (i : Nat) => vals.contains i
     let given := args.mapIdx fun i a => (a, explicitPos i)
-    return ← partialApp ctx given instTy (nb - args.size) fun _ as => mk as
+    return ← partialApp ctx given instTy (nb - args.size) fun _ _ as => mk as
   let mut binds : Array (Ident × Term × Term) := #[]
   let mut as : Array Term := #[]
   for i in vals do

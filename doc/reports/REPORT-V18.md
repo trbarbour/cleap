@@ -72,6 +72,11 @@ Codex found four ways the first reader was too lenient or misnumbered; each is f
 - **A lambda of several arguments.** `fun x y => …` is one recorded lambda with a supply before each argument; the reader now reads the group as one scope, at its last supply (`readGroup`). Fixture `V18Lams.useTwoArg`.
 - **Lambda numbering in a partial application.** The lifter now numbers the closure of an under-applied call after lifting its arguments (`freshLam` inside `partialApp`'s callback), the order in which the lifted term binds and the reader reads them. `#logic_summary` also checks, before emitting, that each lambda read is its record's (the validator's scope check), so the association is checked, not assumed. Fixture `V18Lams.useComposed`.
 
+A second review round found two more:
+
+- **A supply detected through its type.** `Supply` abbreviates `List Nat`, so a closed `[]` handed where a supply is expected was not seen as a supply. An argument is now a supply when the callee's binder there is declared `Supply` (`isSupplyArg`). Mutant `mutNil`.
+- **Every under-applied closure is a lambda.** `partialApp` now records the closure it builds whatever it calls (a lifted function, a constructor, a rigid function), with an empty summary when it has no use of its own. Before, constructor and rigid closures had no record, which shifted the numbering. Fixture `V18Lams.useCtorClosure`.
+
 No T2 pin moved, and no production verdict changed.
 
 ## 7. Proposals

@@ -109,6 +109,23 @@ def mutWhole.G (k : Supply → N.L → N.L → N.L) (lvl : Nat) (s : Supply) (y 
   | .guard g c x' => guard g c (mutWhole.G k lvl s y x')
   | .cut => cut
 
+open KicsLean.NonDet in
+/-- **A call at a closed supply** (review of PR 254): `addTwo`'s level with its recorded uses kept
+and one more recursive call at the closed supply `[]` (of type `List Nat`, where a `Supply` is
+expected), used in an alternative. -/
+def mutNil.G (k : Supply → N.L → N.L → N.L) (lvl : Nat) (s : Supply) (y : N.L) (x : N.L) : N.L :=
+  match x with
+  | .zero => y
+  | .succ x' =>
+    have r := mutNil.G k lvl (Cleap.Supply.site 0 s) y x'
+    have q := mutNil.G k lvl [] y x'
+    Cleap.choice2 (Cleap.Supply.idAt 1 s) (fun _ => r.succ) fun _ => q.succ
+  | .choice i ars alts => choice i ars fun j => mutNil.G k lvl s y (alts j)
+  | .fail => fail
+  | .hole i => N.L.narrow i (k s y)
+  | .guard g c x' => guard g c (mutNil.G k lvl s y x')
+  | .cut => cut
+
 /-- The verdict on a body against the record of unit `u`. -/
 def against (D : Name) (u : Name) : MetaM Verdict := do
   validateBody D (← recordOf u)
@@ -175,6 +192,12 @@ info: Cleap.Meta.PairGen.Verdict.refuse
   "the occurrences of the unit's body do not match its record one to one: record [[0] the level, [1] allocation], body [[0] the level, [] the level, [1] allocation]"
 -/
 #guard_msgs in #eval against ``mutWhole.G `Cleap.Bridge.V10Tests.addTwo
+
+/--
+info: Cleap.Meta.PairGen.Verdict.refuse
+  "the validator cannot read the body: a supply not built from a scope's by literal sites is handed to `Cleap.Bridge.V18Tests.mutNil.G`:\n  []"
+-/
+#guard_msgs in #eval against ``mutNil.G `Cleap.Bridge.V10Tests.addTwo
 
 -- The other mutants of V13 and V15, by the validator alone, against `addTwo`'s record.
 /--
@@ -413,16 +436,18 @@ open Cleap.Meta.PairGen (lamTie) in
 -- lambda, whose sites come from its last supply; a lambda given to an under-applied call is
 -- numbered before the closure, as it is read. Both bodies are accepted against their records,
 -- and each emitted standalone lambda is the record's, tied to the body.
-/-- info: ["accepts", "accepts"] -/
+/-- info: ["accepts", "accepts", "accepts"] -/
 #guard_msgs in
 #eval return [verdictLine (← validateDecl (Cleap.Meta.PairGen.bodyDeclOf (← getEnv) `Cleap.Bridge.V18Lams.useTwoArg)),
-  verdictLine (← validateDecl (Cleap.Meta.PairGen.bodyDeclOf (← getEnv) `Cleap.Bridge.V18Lams.useComposed))]
+  verdictLine (← validateDecl (Cleap.Meta.PairGen.bodyDeclOf (← getEnv) `Cleap.Bridge.V18Lams.useComposed)),
+  verdictLine (← validateDecl (Cleap.Meta.PairGen.bodyDeclOf (← getEnv) `Cleap.Bridge.V18Lams.useCtorClosure))]
 
 open Cleap.Meta.PairGen (lamTie) in
-/-- info: [true, true, true] -/
+/-- info: [true, true, true, true, true] -/
 #guard_msgs in
 #eval return [← lamTie `Cleap.Bridge.V18Lams.useTwoArg 0, ← lamTie `Cleap.Bridge.V18Lams.useComposed 0,
-  ← lamTie `Cleap.Bridge.V18Lams.useComposed 1]
+  ← lamTie `Cleap.Bridge.V18Lams.useComposed 1, ← lamTie `Cleap.Bridge.V18Lams.useCtorClosure 0,
+  ← lamTie `Cleap.Bridge.V18Lams.useCtorClosure 1]
 
 /-- info: Cleap.Bridge.V18Lams.useComposed.lam0.fn (s : Supply) (y : N.L) : N.L -/
 #guard_msgs in

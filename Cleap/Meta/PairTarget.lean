@@ -795,9 +795,16 @@ def forwards (head : Expr) : Bool :=
       n.getString! == "narrow"
   | _ => false
 
-/-- Whether `e` has type `Supply`. -/
-def isSupply (e : Expr) : MetaM Bool :=
-  return (← whnfR (← inferType e)).isConstOf ``KicsLean.Supply
+/-- Whether the argument `a`, at position `i` of an application of `head` to `args`, is a supply:
+the callee's binder there is declared `Supply`, or `a`'s own type is. (`Supply` abbreviates
+`List Nat`, so neither type is unfolded: a closed `[]` handed where a supply is expected has type
+`List Nat`.) -/
+def isSupplyArg (head : Expr) (args : Array Expr) (i : Nat) (a : Expr) : MetaM Bool := do
+  if (← instantiateMVars (← inferType a)).consumeMData.isConstOf ``KicsLean.Supply then return true
+  let fty ← whnf (← inferType (mkAppN head (args.extract 0 i)))
+  match fty with
+  | .forallE _ d _ _ => return (← instantiateMVars d).consumeMData.isConstOf ``KicsLean.Supply
+  | _ => return false
 
 mutual
 /-- One pass of the reader over the body before inlining. -/
@@ -833,7 +840,7 @@ partial def readGo (cx : ReadCtx) (scopes : List ReadScope) (e : Expr) :
         continue
       -- every supply handed on is built from a scope's by literal sites: a closed supply, or one
       -- of a lambda group's outer binders, has no region in the record
-      if ← isSupply a then
+      if ← isSupplyArg head args i a then
         refuseRead m!"a supply not built from a scope's by literal sites is handed to \
           `{head}`:{indentExpr a}"
       let fnVal := (← whnf (← inferType a)).isForall

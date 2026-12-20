@@ -12,7 +12,10 @@ Fixtures from the review of PR 254, lifted here so that the audit checks them:
   bound by `let` before the closure, and the lifter numbers the two lambdas in that order, the
   order in which the validator reads them.
 
-`V18Tests` validates both and checks their emitted standalone lambdas.
+* `useCtorClosure`: an under-applied constructor beside a lambda; the constructor's closure is a
+  recorded lambda too, with an empty summary.
+
+`V18Tests` validates them and checks their emitted standalone lambdas.
 -/
 
 namespace Cleap.Bridge.V18Lams
@@ -31,6 +34,13 @@ open Cleap.Bridge.V10Tests
 
 /-- `compose` partially applied to a lambda, handed to `twiceF`. -/
 @[logic] def useComposed (a : N) : N := twiceF (compose (fun y => y <|> N.zero)) a
+
+/-- A constructor under-applied (`N.succ`, a closure with no use of its own) beside a lambda with
+a choice: both are recorded lambdas, numbered in reading order. -/
+@[logic] def useCtorClosure (x : N) : N := twiceF N.succ (twiceF (fun y => y <|> N.zero) x)
+
+#guard_msgs(drop info) in
+#logic_summary useCtorClosure
 
 #guard_msgs(drop info) in
 #logic_summary useTwoArg
