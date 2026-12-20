@@ -608,15 +608,15 @@ def auditDecl (n : Name) (proof : Bool := false) (generated : NameSet := {})
         out := out.push s!"dependencies {n}: {ax} is outside profile {ceiling.name}: {renderPath p}"
   return (out.toList, prof)
 
-/-- Audits `names`; logs one line per violation; returns the violation count and the number
-of declarations at each profile. -/
-def auditNames (names : Array Name) (proof : Bool := false) :
-    AuditM (Nat × Array (Profile × Nat)) := do
+/-- As `auditNames`, with each name's profile (for the per-module pins, integration step I2). -/
+def auditNamesProfiles (names : Array Name) (proof : Bool := false) :
+    AuditM (Nat × Array (Profile × Nat) × Array (Name × Profile)) := do
   let env ← getEnv
   let generated : NameSet := (generatedExt.getState env ++ generatedProofExt.getState env ++
     names).foldl (·.insert ·) {}
   let lib := Cleap.Meta.Inventory.librarySet
   let mut count := 0
+  let mut profs : Array (Name × Profile) := #[]
   let mut tally : Array (Profile × Nat) := #[(.none, 0), (.proof, 0), (.classical, 0), (.beyond, 0)]
   -- One scope memo for this loop: `generated` and `lib` are fixed over it, so one key (Q4).
   let key := scopeKey generated lib
@@ -625,9 +625,17 @@ def auditNames (names : Array Name) (proof : Bool := false) :
     let ((vs, p), sc) ← (auditDecl n proof generated lib key).run scope
     scope := sc
     tally := tally.map fun (q, k) => if q == p then (q, k + 1) else (q, k)
+    profs := profs.push (n, p)
     for v in vs do
       logError v
       count := count + 1
+  return (count, tally, profs)
+
+/-- Audits `names`; logs one line per violation; returns the violation count and the number
+of declarations at each profile. -/
+def auditNames (names : Array Name) (proof : Bool := false) :
+    AuditM (Nat × Array (Profile × Nat)) := do
+  let (count, tally, _) ← auditNamesProfiles names proof
   return (count, tally)
 
 def renderTally (t : Array (Profile × Nat)) : String :=
@@ -643,12 +651,15 @@ elab "#audit_generated" : command => do
   let names := generatedExt.getState (← getEnv)
   if names.isEmpty then throwError "audit: no generated declarations recorded"
   let proofs := generatedProofExt.getState (← getEnv)
-  let ((bad, t), (badP, tP)) ← runAudit do
-    return (← auditNames names, ← auditNames proofs (proof := true))
+  let ((bad, t, ps), (badP, tP, psP)) ← runAudit do
+    return (← auditNamesProfiles names, ← auditNamesProfiles proofs (proof := true))
   if bad + badP == 0 then
     -- What this run checked, for the coverage check (step E6.1): only after every check passed.
     recordChecked .decl names
     recordChecked .proof proofs
+    -- Each name's profile, for the per-module pins (integration step I2).
+    recordProfiles .decl (ps.map fun (n, p) => (n, p.name))
+    recordProfiles .proof (psP.map fun (n, p) => (n, p.name))
     if cleap.audit.totals.get (← getOptions) then
       logInfo m!"audit: {names.size} generated declarations, structural, axiom-free up to tier 2 \
         callees, profiles: {renderTally t}; {proofs.size} generated proofs, structural, \
