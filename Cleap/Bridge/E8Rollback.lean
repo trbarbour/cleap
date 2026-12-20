@@ -52,7 +52,10 @@ def multiDeclarationGenerators : List (String × Name × String) := [
   ("command", `Cleap.Bridge.GraphGenPair.elabLogicGraphSoundPair,
     "`q.graphSound`, `q.soundAt`, `q.soundOfGraph`"),
   ("command", `Cleap.Bridge.GraphGenPair.elabLogicGraphCoversPair,
-    "`q.graphCovers`, `q.coversAt`, `q.coveredOfGraph`")]
+    "`q.graphCovers`, `q.coversAt`, `q.coveredOfGraph`"),
+  -- Step R1 (doc/TASK-R1.md P11): the declared rule table of a query.
+  ("command", `Cleap.Bridge.NegTableGen.elabLogicNegTable,
+    "`q.negChecker` … `q.reply`, the table's specification, rules, run, two registered claims")]
 
 /-- **E9: the generators that emit one declaration** (W1 and criterion 1 of doc/TASK-E9.md: every
 command that emits a declaration owes a rollback test as well as a registration test), by entry point,
@@ -73,7 +76,8 @@ def injectionPoints : List (String × Name × List String) := [
   ("command", `Cleap.Meta.PairEnvEmit.elabLogicPairSource, ["decl"]),
   ("command", `Cleap.Bridge.GraphGenPair.elabLogicGraphPair, ["decl", "bundle"]),
   ("command", `Cleap.Bridge.GraphGenPair.elabLogicGraphSoundPair, ["decl"]),
-  ("command", `Cleap.Bridge.GraphGenPair.elabLogicGraphCoversPair, ["decl"])]
+  ("command", `Cleap.Bridge.GraphGenPair.elabLogicGraphCoversPair, ["decl"]),
+  ("command", `Cleap.Bridge.NegTableGen.elabLogicNegTable, ["decl", "bundle"])]
 
 /-- The entry points a passing `#e8_rollback` checked in this environment. -/
 initialize rollbackCheckedExt : SimplePersistentEnvExtension (String × Name) (Array (String × Name)) ←

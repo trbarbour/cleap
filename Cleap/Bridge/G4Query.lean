@@ -31,8 +31,8 @@ and the negative side, by hand (M10).
 * **C7 (M8).** The open specification (no rule for a wrong second field): its run is negatively
   sound and covers its rules; refutation completeness is false; `(2, 8)` at `(2, 7)` is a direct
   refutation of the graph and not a certified negative answer.
-* **T4 (M9).** Three replies of three kinds: excluded at `(2, 7)` for `(2, 8)`, certified at
-  `(0, 7)` with its rule, unanswered at an input cut by the budget.
+* **T4 (M9).** Since step R1 the replies are generated (`Cleap/Bridge/R1Client.lean`); the cut of
+  the run with no nodes stays here.
 * **T6.** V11's, G2's and NEG3's tests are unchanged by this step.
 -/
 
@@ -45,7 +45,7 @@ open Cleap.Source (Val Total Derives Le Env Tm linVal)
 open Cleap.Bridge.Graph (selGraph CandRep LateRep Dom iface pairAt)
 open Cleap.Bridge.PairEnvKit (Real)
 open Cleap.Bridge.NEG4Absence (AbsRule AbsName absRule? absRule?_sound fstVal)
-open Cleap.Bridge.NegReply (NegReply RuleSet Unanswered absRunE srcSpecE absent_of_rule)
+open Cleap.Bridge.NegReply (absRunE srcSpecE absent_of_rule)
 
 namespace Cleap.Bridge.G4Query
 
@@ -510,12 +510,6 @@ example : Public A X (at_ 0 7) := KicsLean.NegProjection.public_of_mem X (dom_at
 
 /-! ## C7 (M8): an open rule set -/
 
-/-- The rules of the open specification: the guard fails; the first field is wrong. There is no
-rule for a wrong second field. -/
-inductive M8Rule where
-  | guardFails
-  | wrongFirst
-
 /-- The first field of the input, read off the environment. -/
 def inFst (ρ : Valuation) : Val .nat := fstVal ((qa.env 0 ρ).get .here)
 
@@ -607,50 +601,17 @@ theorem c7 :
   · rintro ⟨-, -, h⟩
     exact no_rule_28 (h (at_ 2 7) (dom_at 2 7) pub_27)
 
-/-! ## T4 (M9): three replies -/
+/-! ## T4 (M9): replies, now generated (step R1)
 
-/-- The open specification's rules, by name: each establishes its disjunct of the declared
-negative evidence. -/
-def rulesM8 : RuleSet specM8 where
-  R := M8Rule
-  holds
-    | .guardFails, ρ, _ => AbsRule (qa.env 0 ρ) qa.body
-    | .wrongFirst, ρ, v => fstVal v ≠ inFst ρ
-  sound
-    | .guardFails, _, _, h => .inl h
-    | .wrongFirst, _, _, h => .inr h
-
-/-- At `(2, 7)`, about `(2, 8)`: excluded, by a direct refutation. -/
-def reply28 : NegReply specM8 rulesM8 (at_ 2 7) (.pair (.ofNat 2) (.ofNat 8)) :=
-  .excluded (.pair (Total.ofNat 2) (Total.ofNat 8)) not_graph_28
-
-/-- At `(0, 7)`, about `(0, 7)`: certified, by the rule "the guard fails" (NEG4's `guardProjAtom`). -/
-def reply07 : NegReply specM8 rulesM8 (at_ 0 7) (.pair (.ofNat 0) (.ofNat 7)) :=
-  .certified .guardFails (.pair (Total.ofNat 0) (Total.ofNat 7))
-    (absRule?_sound (n := .guardProjAtom) (by rw [qa.env_eq, pub_07]; rfl))
-
-/-- The certified reply's rule is justified: "the first field is wrong" does not hold at `(0, 7)`
-for `(0, 7)`, so it could not be named there. -/
-theorem wrongFirst_fails : ¬ rulesM8.holds .wrongFirst (at_ 0 7) (.pair (.ofNat 0) (.ofNat 7)) := by
-  intro h
-  apply h
-  show fstVal (.pair (.ofNat 0) (.ofNat 7) : Val (.pair .nat .nat)) = fstVal ((qa.env 0 (at_ 0 7)).get .here)
-  rw [qa.env_eq, pub_07]; rfl
+Step G4's three hand replies (`rulesM8`, `reply28`, `reply07`, `replyCut`) and `t4` are gone (step
+R1, T7 of doc/TASK-R1.md): the replies are computed from a request and one run's report by
+`#logic_neg_table` (`Cleap/Bridge/R1Client.lean`), and T4 is restated there over them. The cut of
+the run with no nodes stays here: the client reports it beside an outcome. -/
 
 /-- The run with no nodes is cut by the budget at stage 0. -/
 theorem cut_noNodes : Cleap.Bridge.Graph.roundCuts 0 (KicsLean.roundI qa.ctx 0
     (Cleap.Bridge.ISchedule.noNodes Cleap.Bridge.defaultSchedule) qa.L 0) = [⟨.budget, 0, none⟩] := by
   decide +kernel
-
-/-- At `(2, 7)`, about `(2, 7)`, with no nodes: unanswered, cut by the budget. -/
-def replyCut : NegReply specM8 rulesM8 (at_ 2 7) (.pair (.ofNat 2) (.ofNat 7)) :=
-  .unanswered (.cut ⟨.budget, 0, none⟩)
-
-/-- **T4 (M9).** Three different outcomes; `(2, 8)` at `(2, 7)` has no certified reply. -/
-theorem t4 :
-    reply28.kind = .excluded ∧ reply07.kind = .certified ∧ replyCut.kind = .unanswered ∧
-    (∀ d : NegReply specM8 rulesM8 (at_ 2 7) (.pair (.ofNat 2) (.ofNat 8)), d.kind ≠ .certified) :=
-  ⟨rfl, rfl, rfl, NegReply.no_certified no_rule_28⟩
 
 /-! ## Axioms (acceptance criterion 1) -/
 
@@ -678,10 +639,6 @@ info: 'Cleap.Bridge.G4Query.c6_request' depends on axioms: [propext, Quot.sound]
 info: 'Cleap.Bridge.G4Query.c7' depends on axioms: [propext, Quot.sound]
 -/
 #guard_msgs in #print axioms c7
-/--
-info: 'Cleap.Bridge.G4Query.t4' depends on axioms: [propext, Quot.sound]
--/
-#guard_msgs in #print axioms t4
 
 end
 
