@@ -305,7 +305,7 @@ Step A1 serves L13 (constructive core) and L20 (auditable assumptions) through D
 | V4: an exception list that only shrinks; CI fails on a new dependency | L13, L20 | rule R9 of `lake exe audit` (`Audit/Main.lean`), list in `Audit/ExceptionData.lean`; F5 (`AuditFixtures/Classical.lean`), self-test list in `scripts/test-checks.sh`. Start: 121 declarations, 16 roots. End: empty |
 | V5, A1.3: remove the classical roots without weakening a statement | L13 | `wellScoped_add_alias` by the occurs check (`occursF_antitone`, `occursF_succ_canon`); `decidableMergeCase` (`aliasSpec`, `step_spec`); `Probe.decidableEqCut` (`bfs_eq`); local proofs replacing twelve classical core lemmas. `KicsLean`: 103 of 1,140 theorems needed `Classical.choice`, now 0 of 1,147 |
 | V6: no direct classical principle in migrated modules | L13 | `scripts/check-classical.sh` (C7), fixtures `AuditFixtures/ClassicalText.lean`, `AuditFixtures/ClassicalComments.lean` |
-| Step report | all of the above | `doc/reports/REPORT-A1.md` |
+| Step report | all of the above | `doc/reports/REPORT-A1-audit.md` |
 
 ## 15. Step S1: independent source rules (`doc/TASK-S1.md`)
 

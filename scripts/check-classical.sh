@@ -10,7 +10,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 # Migrated modules: every module of the verified runtime, all freed of Classical.choice by
-# step A1 (doc/reports/REPORT-A1.md), the generator's runtime support, and the source
+# step A1 (doc/reports/REPORT-A1-audit.md), the generator's runtime support, and the source
 # semantics of step S1. Listed by name,
 # never by pattern, so a new module joins only when someone marks it; each must exist.
 migrated=(
