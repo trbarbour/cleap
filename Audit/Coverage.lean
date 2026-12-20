@@ -202,6 +202,12 @@ def dumpLoad (mods : List Name) : IO Unit := do
     for (n, r) in Cleap.Meta.keysFormExt.getModuleEntries env i do
       out.putStrLn (Json.compress (.arr #[.str "keysform", nameToJson env.header.moduleNames[i],
         nameToJson n, .str r.form.label, .bool r.extended]))
+      -- A fault met by an earlier attempt that a later one recovered from (Codex on PR 252): kept
+      -- in the record, audited in step 8 so a successful fallback cannot hide a generator bug.
+      for w in r.earlier do
+        if isGeneratorFault w then
+          out.putStrLn (Json.compress (.arr #[.str "keysearlier", nameToJson env.header.moduleNames[i],
+            nameToJson n, .str w]))
   for f in ← ownerScanOf env do
     out.putStrLn (Json.compress (ownerRecord f))
   for b in ← bypassesOf env do
@@ -228,6 +234,9 @@ structure Loaded where
   keysFacts : Array KeysFact := #[]
   /-- Forms of generated key proofs (step P17.1): module, lift, form, whether an extension was used. -/
   keysForms : Array (Name × Name × String × Bool) := #[]
+  /-- Generator faults of earlier attempts that a later attempt recovered from: module, lift,
+  reason (Codex on PR 252). -/
+  keysEarlier : Array (Name × Name × String) := #[]
 
 /-- An audit kind as written in a record. -/
 def kindOf (s : String) : Except String AuditKind :=
@@ -261,6 +270,8 @@ def parseRecord (l : Loaded) (line : String) : Except String Loaded := do
     return { l with keysFacts := l.keysFacts.push f }
   | .ok (.arr #[.str "keysform", m, n, .str f, .bool x]) =>
     return { l with keysForms := l.keysForms.push (← nameOfJson m, ← nameOfJson n, f, x) }
+  | .ok (.arr #[.str "keysearlier", m, n, .str w]) =>
+    return { l with keysEarlier := l.keysEarlier.push (← nameOfJson m, ← nameOfJson n, w) }
   | .ok (.arr #[.str "bypass", n, m]) =>
     return { l with bypasses := l.bypasses.push (← nameOfJson n, ← nameOfJson m) }
   | _ => throw s!"malformed record from a child load: {line.take 200}"
@@ -508,6 +519,14 @@ def main (args : List String) : IO UInt32 := do
     for e in es do
       if e.gap == .missing && e.cause == "a generator fault" && e.root == e.name then
         errs := errs.push s!"P17: `{e.name}` has no keys because of a generator fault (S2): a bug, not a fact to pin"
+    -- A fault an earlier attempt met is a bug too, recovered from or not (Codex on PR 252),
+    -- unless a test injected it: the injection option is set only in the files test-checks §10
+    -- lists, and its message is the injector's own.
+    let (injected, other) := l.keysEarlier.partition fun (_, _, w) =>
+      (w.drop faultPrefix.length).startsWith "cleap.test: injected"
+    for (m, n, w) in other do
+      errs := errs.push s!"P17: `{n}` ({m}) has keys from a later attempt, but an earlier one met a generator fault (S2): {w}"
+    IO.println s!"coverage: earlier attempts' generator faults: {injected.size} injected by tests, {other.size} other"
     IO.println (keysInventoryTable "this build" es)
     IO.println s!"coverage: key proofs by form: {keysFormLine l.keysForms}"
     let want := (pinTable expected profiles ++ keysPinTable l.keysFacts).mergeSort (fun a b => a.1 ≤ b.1)

@@ -27,7 +27,7 @@ No `u.L.keys`, `q.keyCons`, plain `f.L.keys` or `u.G.keys` statement of a progra
 | S4, T1 | Done. `m6.M1` stays fallback, `G.keys` without `FrameExt`; `stronger_unavailable` (via P16's `kQ`) | `P17Tests` |
 | S5, T2 | Done. `free_region_substantive` (the region `under [5]` free at the extension by `gA`, where `kQ_not_general` bites), `rfr` and `rfrLast` (both discovery orders, `f` after `y` and `add y y`) | `P17Tests` |
 | Retry (E9) | Done. A failure injected into `rfInj.keysCaptured` leaves nothing and is recorded as a generator fault (a fault or limit in any attempt wins over the fallback's ordinary reason); the attempt run again under the same names succeeds | `Cleap/Tests/P17Fault.lean` |
-| P17.3, S6, S7 | Done. Per module `Audit/pins/keys/M.pin`, one line per local fact; dependents recomputed by `lake exe coverage`, which fails count-free on a chain ending at no local fact and on a generator fault, and prints the table and the forms | `Audit/Coverage.lean`; `P15Inventory` (verdict only) |
+| P17.3, S6, S7 | Done. Per module `Audit/pins/keys/M.pin`, one line per local fact; dependents recomputed by `lake exe coverage`, which fails count-free on a chain ending at no local fact and on a generator fault (also one an earlier attempt met before a later attempt succeeded, kept in the record's `earlier`, unless a test injected it, as for `P16Tests.e5aInj`), and prints the table and the forms | `Audit/Coverage.lean`; `P15Inventory` (verdict only) |
 | T4 | Done, pure: the caller's class follows the callee's fact; the caller module's pin is the same text | `P17Tests` T4 |
 | T5 | Done: a hermetic scripted merge | `scripts/test-checks.sh` §12 |
 | T6 | `P15Tests` builds unchanged | build |
