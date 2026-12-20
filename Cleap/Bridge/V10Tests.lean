@@ -15,6 +15,7 @@ doc/TASK-V10.md.
 * **M1**–**M7** as the brief lists them; each checks decisions one by one, at named sites.
 * Step V12 (doc/TASK-V12.md): T1–T3 (parents and calls, with the walker `callSitesOf`), T4 (M6's
   refusal of `addD`), T5 (`t5_separating`, `t5_tail_fails`), A2 and A5 on instances, axiom pins.
+* Steps V13, V15 and V16 (doc/TASK-V13.md, doc/TASK-V15.md, doc/TASK-V16.md): sections at the end.
 -/
 
 namespace Cleap.Bridge.V10Tests
@@ -1671,5 +1672,581 @@ def v15DupOwner : List Entry := (layout [1] 3).map fun e => { e with owner := 0 
 #guard_msgs in #print axioms callC_summary
 
 end V15
+
+/-! ## Step V16: composition coarse and precise; summaries emitted with the lift; closures tied to
+their descriptions (doc/TASK-V16.md T1–T6) -/
+
+section V16
+
+open Regions
+
+/-! ### V16.1 (F1): the coarse lemma -/
+
+/-- `hoGood`'s instantiation of `hoLevel`'s summary, and the same with the callee's allocation
+deleted while its delegation stays. -/
+def v16Flat : Summary :=
+  [{ ident := [0], path := [1], kind := .alloc }, { ident := [1], path := [0], kind := .delegate (.resolved "k") },
+   { ident := [1, 0], path := [0, 0], kind := .alloc }]
+def v16Dropped : Summary := v16Flat.take 2
+
+theorem v16_flat : instantiate hoGood hoSum = .ok v16Flat := rfl
+
+/-- **T1, coarse half.** `Covers` cannot tell the instantiation from the one with the child deleted:
+both cover exactly what `hoLevel`'s own summary covers. -/
+theorem v16_t1_coarse (s r : List Nat) :
+    (Covers v16Flat s r ↔ Covers hoSum s r) ∧ (Covers v16Dropped s r ↔ Covers v16Flat s r) := by
+  refine ⟨covers_instantiate v16_flat s r, ?_⟩
+  constructor
+  · rintro ⟨w, hw, h⟩; exact ⟨w, List.mem_of_mem_take hw, h⟩
+  · rintro ⟨w, hw, h⟩
+    simp only [v16Flat, List.mem_cons, List.not_mem_nil, or_false] at hw
+    rcases hw with rfl | rfl | rfl
+    · exact ⟨_, by decide, h⟩
+    · exact ⟨_, by decide, h⟩
+    · rcases h with ⟨-, rfl⟩ | ⟨h, -⟩
+      · exact ⟨v16Flat[1], by decide, .inr ⟨nofun, List.suffix_append [0] _⟩⟩
+      · exact absurd rfl h
+
+/-- **T1, precise half.** The trace check passes on the instantiation and fails on the deletion; on a
+named callee (`addC` under `namedSum`) the same. -/
+theorem v16_t1_precise :
+    traceCheck hoGood hoSum v16Flat [5] = true ∧ traceCheck hoGood hoSum v16Dropped [5] = false := by
+  decide
+
+-- The trace of `hoLevel` under `hoGood`: the closure's allocation, captured (already in the
+-- caller's coordinates), with its owner record.
+/--
+info: [({ via := { ident := [1],
+             path := [0],
+             kind := Cleap.Bridge.Regions.UseKind.delegate (Cleap.Bridge.Regions.Callee.param "k") },
+    src := { ident := [0], path := [0, 0], kind := Cleap.Bridge.Regions.UseKind.alloc },
+    image := { ident := [1, 0], path := [0, 0], kind := Cleap.Bridge.Regions.UseKind.alloc },
+    pathKind := Cleap.Bridge.Regions.PathKind.captured },
+  true)]
+-/
+#guard_msgs in #eval hoSum.flatMap fun u => (images hoGood u).map fun im => (im, ownerOK v16Flat [5] im.image)
+
+
+/-- `namedSum` under `addC`'s summary, and the same with `addC`'s allocation deleted. -/
+def v16Named : Summary :=
+  [{ ident := [0], path := [0], kind := .delegate (.fn "addC") }, { ident := [0, 0], path := [1, 0], kind := .alloc },
+   { ident := [0, 1], path := [0, 0], kind := .delegate (.fn "addC") }, { ident := [1], path := [1], kind := .alloc }]
+def v16NamedDropped : Summary := v16Named.eraseIdx 1
+
+-- The rebased images of `addC`'s entries under `namedSum`'s delegation.
+/--
+info: [(Cleap.Bridge.Regions.PathKind.rebased,
+  { ident := [0, 0], path := [1, 0], kind := Cleap.Bridge.Regions.UseKind.alloc }),
+ (Cleap.Bridge.Regions.PathKind.rebased,
+  { ident := [0, 1],
+    path := [0, 0],
+    kind := Cleap.Bridge.Regions.UseKind.delegate (Cleap.Bridge.Regions.Callee.fn "addC") })]
+-/
+#guard_msgs in #eval namedSum.flatMap fun u => (images [(.fn "addC", addCSum)] u).map fun im => (im.pathKind, im.image)
+
+/-- **T1 for a named callee**: the same, with rebased paths. -/
+theorem v16_t1_named :
+    instantiate [(.fn "addC", addCSum)] namedSum = .ok v16Named ∧
+    traceCheck [(.fn "addC", addCSum)] namedSum v16Named [5] = true ∧
+    traceCheck [(.fn "addC", addCSum)] namedSum v16NamedDropped [5] = false ∧
+    (∀ s r, Covers v16NamedDropped s r ↔ Covers v16Named s r) := by
+  refine ⟨rfl, by decide, by decide, fun s r => ?_⟩
+  constructor
+  · rintro ⟨w, hw, h⟩; exact ⟨w, List.mem_of_mem_eraseIdx hw, h⟩
+  · rintro ⟨w, hw, h⟩
+    simp only [v16Named, List.mem_cons, List.not_mem_nil, or_false] at hw
+    rcases hw with rfl | rfl | rfl | rfl
+    · exact ⟨_, by decide, h⟩
+    · rcases h with ⟨-, rfl⟩ | ⟨h, -⟩
+      · exact ⟨v16Named[0], by decide, .inr ⟨nofun, List.suffix_append [1] _⟩⟩
+      · exact absurd rfl h
+    · exact ⟨_, by decide, h⟩
+    · exact ⟨_, by decide, h⟩
+
+/-- **F2 on `hoLevel`**: the closure's allocation is traced to its captured image, with its owner. -/
+theorem v16_trace_hoLevel (out : Summary) (h : instantiateV bGood hoSum = .ok out) (s : List Nat) :
+    ∃ c, ("k", c) ∈ bGood.params ∧ ∀ v ∈ c.summary,
+      { v with ident := [1] ++ v.ident } ∈ out ∧ ownerOK out s { v with ident := [1] ++ v.ident } = true := by
+  obtain ⟨c, hc, -, hv⟩ := (instantiateV_trace h (u := { ident := [1], path := [0], kind := .delegate (.param "k") })
+    (by decide) s).2 "k" rfl
+  exact ⟨c, hc, hv⟩
+
+/-! ### Rebased closures (Fable's ruling, Q1) -/
+
+/-- What the lifter emits for `twiceF f x = f (f x)` (`twiceF.summary` below): two applications of
+`f`, two regions. -/
+def twiceSum : Summary :=
+  [{ ident := [0], path := [0], kind := .delegate (.param "f") }, { ident := [1], path := [1], kind := .delegate (.param "f") }]
+
+/-- A lambda's body that draws one choice at its own supply (`useTwice.lam0.summary` below). -/
+def lamSum : VSum := ⟨[{ ident := [0], path := [0], kind := .alloc }], .raw (by decide)⟩
+
+/--
+info: [Except.ok [{ ident := [0],
+    path := [0],
+    kind := Cleap.Bridge.Regions.UseKind.delegate (Cleap.Bridge.Regions.Callee.fn "λf") },
+  { ident := [0, 0], path := [0, 0], kind := Cleap.Bridge.Regions.UseKind.alloc },
+  { ident := [1], path := [1], kind := Cleap.Bridge.Regions.UseKind.delegate (Cleap.Bridge.Regions.Callee.fn "λf") },
+  { ident := [1, 0], path := [0, 1], kind := Cleap.Bridge.Regions.UseKind.alloc }],
+ Except.error "the summary supplied for `f` reaches the region [0, 0], outside the region [1] delegated to it"]
+-/
+#guard_msgs in
+#eval [instantiateR [("f", lamSum)] ⟨[], []⟩ twiceSum,
+  instantiateV ⟨[], [("f", { capture := [0], body := lamSum })]⟩ twiceSum]
+
+/-- **Rebased against captured.** Bound as a rebased closure, `f` serves both applications, each at
+its own region; bound as a captured closure (V15's `Closure`, one capture), it cannot. -/
+theorem v16_twice :
+    (instantiateR [("f", lamSum)] ⟨[], []⟩ twiceSum).toBool = true ∧
+    (instantiateV ⟨[], [("f", { capture := [0], body := lamSum })]⟩ twiceSum).toBool = false := by
+  decide
+
+
+/-! ### V16.3: summaries emitted with the lift (T3), against the walker (T4a, brief test T4) -/
+
+/-- A higher-order function: two applications of its parameter. -/
+@[logic] def twiceF (f : N → N) (x : N) : N := f (f x)
+
+/-- A lifted lambda handed to `twiceF`: it draws a choice at its own supply. -/
+@[logic] def useTwice (x : N) : N := twiceF (fun y => N.succ y <|> N.zero) x
+
+/-- An under-applied call handed to `twiceF`: its closure hands its whole supply to `addC`. -/
+@[logic] def usePartial (x : N) : N := twiceF (V7Tests.addC x) x
+
+/-- A recursive call of the group inside a lambda (Fable's ruling, Q1): a delegation to the unit
+by name, not to the level itself. -/
+@[logic] def lamRec : N → N
+  | .zero => .zero
+  | .succ x => twiceF (fun _ => lamRec x) x
+
+/-- A function value bound by `let` and applied: its callee is unknown to the summary. -/
+@[logic] def letFn (x : N) : N :=
+  let g : N → N := fun y => N.succ y <|> y
+  g (g x)
+
+/-- Two identical-looking producers at distinct sites, each read twice (V16.5, T5). -/
+@[logic] def coinsAt (x : N) : N :=
+  let a := (N.zero <|> N.succ N.zero)
+  let b := (N.zero <|> N.succ N.zero)
+  V7Tests.addC (V7Tests.addC a a) (V7Tests.addC b (V7Tests.addC b x))
+
+/-- Two producers bound by `let` inside a lifted lambda (V16.5 for closures): their origins are the
+lambda's own, emitted as `lamCoins.lam0.origins`. -/
+@[logic] def lamCoins (x : N) : N :=
+  twiceF (fun y =>
+    let a := (N.zero <|> y)
+    let b := (N.zero <|> y)
+    V7Tests.addC a b) x
+
+/--
+info: [Cleap.Bridge.V7Tests.addC.summary, Cleap.Bridge.V7Tests.addC.origins]
+-/
+#guard_msgs in
+#logic_summary V7Tests.addC
+/--
+info: [Cleap.Bridge.V10Tests.addTwo.summary, Cleap.Bridge.V10Tests.addTwo.origins]
+-/
+#guard_msgs in
+#logic_summary addTwo
+/--
+info: [Cleap.Bridge.V10Tests.addD.summary, Cleap.Bridge.V10Tests.addD.origins]
+-/
+#guard_msgs in
+#logic_summary addD
+/--
+info: [Cleap.Bridge.V10Tests.twoHaz.summary, Cleap.Bridge.V10Tests.twoHaz.origins]
+-/
+#guard_msgs in
+#logic_summary twoHaz
+/--
+info: [Cleap.Bridge.V10Tests.twiceF.summary, Cleap.Bridge.V10Tests.twiceF.origins]
+-/
+#guard_msgs in
+#logic_summary twiceF
+/--
+info: [Cleap.Bridge.V10Tests.useTwice.summary,
+ Cleap.Bridge.V10Tests.useTwice.origins,
+ Cleap.Bridge.V10Tests.useTwice.lam0.summary,
+ Cleap.Bridge.V10Tests.useTwice.lam0.origins]
+-/
+#guard_msgs in
+#logic_summary useTwice
+/--
+info: [Cleap.Bridge.V10Tests.usePartial.summary,
+ Cleap.Bridge.V10Tests.usePartial.origins,
+ Cleap.Bridge.V10Tests.usePartial.lam0.summary,
+ Cleap.Bridge.V10Tests.usePartial.lam0.origins]
+-/
+#guard_msgs in
+#logic_summary usePartial
+/--
+info: [Cleap.Bridge.V10Tests.lamRec.summary,
+ Cleap.Bridge.V10Tests.lamRec.origins,
+ Cleap.Bridge.V10Tests.lamRec.lam0.summary,
+ Cleap.Bridge.V10Tests.lamRec.lam0.origins]
+-/
+#guard_msgs in
+#logic_summary lamRec
+/--
+info: [Cleap.Bridge.V10Tests.coinsAt.summary, Cleap.Bridge.V10Tests.coinsAt.origins]
+-/
+#guard_msgs in
+#logic_summary coinsAt
+
+/--
+error: #logic_summary: `Cleap.Bridge.V10Tests.letFn` hands the site [1] to a function value with no name here (a let-bound function, a function a call returns, a choice between functions): its callee is unknown, so no summary is emitted (step V16.3)
+-/
+-- `letFn` applies a let-bound function: refused by name, nothing is added.
+#guard_msgs in
+#logic_summary letFn
+
+/--
+info: [{ ident := [0], path := [0], kind := Cleap.Bridge.Regions.UseKind.delegate (Cleap.Bridge.Regions.Callee.self) },
+ { ident := [1], path := [1], kind := Cleap.Bridge.Regions.UseKind.alloc }]
+-/
+#guard_msgs in
+#eval V7Tests.addC.summary
+/--
+info: [{ ident := [0], path := [0], kind := Cleap.Bridge.Regions.UseKind.delegate (Cleap.Bridge.Regions.Callee.self) },
+ { ident := [1], path := [1], kind := Cleap.Bridge.Regions.UseKind.alloc }]
+-/
+#guard_msgs in
+#eval addTwo.summary
+/--
+info: [{ ident := [0], path := [0], kind := Cleap.Bridge.Regions.UseKind.delegate (Cleap.Bridge.Regions.Callee.self) },
+ { ident := [1], path := [1], kind := Cleap.Bridge.Regions.UseKind.delegate (Cleap.Bridge.Regions.Callee.self) },
+ { ident := [2], path := [2], kind := Cleap.Bridge.Regions.UseKind.alloc }]
+-/
+#guard_msgs in
+#eval addD.summary
+/--
+info: [{ ident := [0], path := [0], kind := Cleap.Bridge.Regions.UseKind.alloc },
+ { ident := [1],
+   path := [1],
+   kind := Cleap.Bridge.Regions.UseKind.delegate (Cleap.Bridge.Regions.Callee.fn "Cleap.Bridge.V10Tests.addTwo.L") }]
+-/
+#guard_msgs in
+#eval twoHaz.summary
+/--
+info: [{ ident := [0], path := [0], kind := Cleap.Bridge.Regions.UseKind.delegate (Cleap.Bridge.Regions.Callee.param "f") },
+ { ident := [1], path := [1], kind := Cleap.Bridge.Regions.UseKind.delegate (Cleap.Bridge.Regions.Callee.param "f") }]
+-/
+#guard_msgs in
+#eval twiceF.summary
+/--
+info: [{ ident := [0],
+   path := [1],
+   kind := Cleap.Bridge.Regions.UseKind.delegate (Cleap.Bridge.Regions.Callee.fn "Cleap.Bridge.V10Tests.twiceF.L") }]
+-/
+#guard_msgs in
+#eval useTwice.summary
+/--
+info: [{ ident := [0], path := [0], kind := Cleap.Bridge.Regions.UseKind.alloc }]
+-/
+#guard_msgs in
+#eval useTwice.lam0.summary
+/--
+info: [{ ident := [0],
+   path := [0],
+   kind := Cleap.Bridge.Regions.UseKind.delegate (Cleap.Bridge.Regions.Callee.fn "Cleap.Bridge.V10Tests.twiceF.L") }]
+-/
+#guard_msgs in
+#eval usePartial.summary
+/--
+info: [{ ident := [0],
+   path := [],
+   kind := Cleap.Bridge.Regions.UseKind.delegate (Cleap.Bridge.Regions.Callee.fn "Cleap.Bridge.V7Tests.addC.L") }]
+-/
+#guard_msgs in
+#eval usePartial.lam0.summary
+/--
+info: [{ ident := [0],
+   path := [1],
+   kind := Cleap.Bridge.Regions.UseKind.delegate (Cleap.Bridge.Regions.Callee.fn "Cleap.Bridge.V10Tests.twiceF.L") }]
+-/
+#guard_msgs in
+#eval lamRec.summary
+/--
+info: [{ ident := [0],
+   path := [0],
+   kind := Cleap.Bridge.Regions.UseKind.delegate (Cleap.Bridge.Regions.Callee.fn "Cleap.Bridge.V10Tests.lamRec.G") }]
+-/
+#guard_msgs in
+#eval lamRec.lam0.summary
+/--
+info: [{ ident := [0], path := [0], kind := Cleap.Bridge.Regions.UseKind.alloc },
+ { ident := [1], path := [1], kind := Cleap.Bridge.Regions.UseKind.alloc },
+ { ident := [2],
+   path := [2],
+   kind := Cleap.Bridge.Regions.UseKind.delegate (Cleap.Bridge.Regions.Callee.fn "Cleap.Bridge.V7Tests.addC.L") },
+ { ident := [3],
+   path := [3],
+   kind := Cleap.Bridge.Regions.UseKind.delegate (Cleap.Bridge.Regions.Callee.fn "Cleap.Bridge.V7Tests.addC.L") },
+ { ident := [4],
+   path := [4],
+   kind := Cleap.Bridge.Regions.UseKind.delegate (Cleap.Bridge.Regions.Callee.fn "Cleap.Bridge.V7Tests.addC.L") },
+ { ident := [5],
+   path := [5],
+   kind := Cleap.Bridge.Regions.UseKind.delegate (Cleap.Bridge.Regions.Callee.fn "Cleap.Bridge.V7Tests.addC.L") }]
+-/
+#guard_msgs in
+#eval coinsAt.summary
+/--
+info: [([0], "a"), ([1], "b")]
+-/
+#guard_msgs in
+#eval coinsAt.origins
+
+/--
+info: [Cleap.Bridge.V10Tests.lamCoins.summary,
+ Cleap.Bridge.V10Tests.lamCoins.origins,
+ Cleap.Bridge.V10Tests.lamCoins.lam0.summary,
+ Cleap.Bridge.V10Tests.lamCoins.lam0.origins]
+-/
+#guard_msgs in
+#logic_summary lamCoins
+/--
+info: [([0], "a"), ([1], "b")]
+-/
+#guard_msgs in
+#eval lamCoins.lam0.origins
+/-- **V16.5 for closures**: the unit's own origins hold none of the lambda's bindings. -/
+example : lamCoins.origins = [] := rfl
+
+/-- **V16.5 for closures** (Codex review of PR 228): the lambda's bindings are recorded beside the
+lambda's summary, at the lambda's own identities. -/
+theorem v16_t5_lam : lamCoins.lam0.origins = [([0], "a"), ([1], "b")] := rfl
+
+open Lean Meta in
+/-- **T4a** (brief test T4): the emitted summary of a level against the walker's reading of its
+unfolding equation, up to identities (`sameUses`: the lifter numbers uses in the order it allocates
+them, the walker in the order it meets them). Equal on every lifted body the walker reads: `addC`,
+`addTwo`, `addD`, `twoHaz`, `twiceF`, `coinsAt`, `usePartial`. **Differences, explained:** on
+`useTwice` and `lamRec` the walker refuses, since a lambda whose body draws sites is handed to a
+lifted function (`twiceF.L`), which it does not model; the lifter knows that a lifted lambda takes
+its own supply at each application (D27) and emits the lambda's body as a summary of its own
+(`useTwice.lam0.summary`, `lamRec.lam0.summary`), bound as a rebased callee (`instantiateR`). -/
+def emittedAgrees (emitted : Summary) (G : Name) (sup : Nat := 2) (cont : Option Nat := some 0) :
+    MetaM Bool :=
+  return sameUses emitted (← summaryOf G sup cont)
+
+/--
+info: true
+-/
+#guard_msgs in
+#eval emittedAgrees V7Tests.addC.summary ``V7Tests.addC.G
+/--
+info: true
+-/
+#guard_msgs in
+#eval emittedAgrees addTwo.summary ``addTwo.G
+/--
+info: true
+-/
+#guard_msgs in
+#eval emittedAgrees addD.summary ``addD.G
+/--
+info: true
+-/
+#guard_msgs in
+#eval emittedAgrees twoHaz.summary ``twoHaz.L (sup := 1) (cont := none)
+/--
+info: true
+-/
+#guard_msgs in
+#eval emittedAgrees twiceF.summary ``twiceF.L (sup := 1) (cont := none)
+/--
+info: true
+-/
+#guard_msgs in
+#eval emittedAgrees coinsAt.summary ``coinsAt.L (sup := 1) (cont := none)
+/--
+error: a callback that uses the supply is passed to `twiceF.L`, whose calls of it are not modelled: refused
+-/
+#guard_msgs in
+#eval emittedAgrees useTwice.summary ``useTwice.L (sup := 1) (cont := none)
+/--
+info: true
+-/
+#guard_msgs in
+#eval emittedAgrees usePartial.summary ``usePartial.L (sup := 1) (cont := none)
+/--
+error: a callback that uses the supply is passed to `twiceF.L`, whose calls of it are not modelled: refused
+-/
+#guard_msgs in
+#eval emittedAgrees lamRec.summary ``lamRec.G
+
+/-! ### V16.4: a closure's description against the closure (T4b; brief tests T2, T3) -/
+
+/-- A callback as a reference term: one choice at site `d` of its own supply, the argument in
+its first alternative. -/
+def kRef (d : Nat) (t : List Nat) (x : KicsLean.N.L) : KicsLean.N.L :=
+  .choice (.prog (d :: t)) [] fun | 0 => x | _ => .zero
+
+/-- The description of `kRef d`: one allocation at `[d]`. -/
+def kDesc (d : Nat) : Summary := [{ ident := [0], path := [d], kind := .alloc }]
+
+/-- `kRef d` conforms to its own description. -/
+theorem kRef_conforms (d : Nat) : ConformsRef (kRef d) (kDesc d) := by
+  intro t x j bs h
+  rcases h.choice_inv with ⟨rfl, -⟩ | ⟨k, h⟩
+  · exact .inr ⟨_, List.mem_singleton_self _, .inl ⟨rfl, rfl⟩⟩
+  · match k, h with
+    | 0, h => exact .inl (mentions_of_exposes h)
+    | _ + 1, h => exact absurd h Exposes.not_zero
+
+/-- **F3 (T4b) for V15's fixture.** `kClosure`'s body is `kDesc 0`, and `hoLevel`'s callback
+`kRef 0` conforms to it. -/
+theorem v16_f3 : kClosure.body.val = kDesc 0 ∧ ConformsRef (kRef 0) kClosure.body.val :=
+  ⟨rfl, kRef_conforms 0⟩
+
+/-- A description that does not account for the site `kRef d` draws fails. -/
+theorem kRef_not_conforms {d e : Nat} (hne : d ≠ e) : ¬ ConformsRef (kRef d) (kDesc e) := by
+  intro h
+  rcases h [] .zero (j := .prog [d]) (bs := []) Exposes.here with hm | ⟨u, hu, ⟨-, hr⟩ | ⟨hk, -⟩⟩
+  · cases hm
+  · simp only [kDesc, List.mem_singleton] at hu; subst hu
+    simp only [rootOf, List.append_nil, List.cons.injEq, and_true] at hr; exact hne hr
+  · simp only [kDesc, List.mem_singleton] at hu; subst hu; exact hk rfl
+
+/-- A callback bound with the description `kDesc e`, capturing `[0]`. -/
+theorem kDesc_raw (e : Nat) : isRaw (kDesc e) = true := rfl
+
+def kSwapped (e : Nat) : Closure := { capture := [0], body := ⟨kDesc e, .raw (kDesc_raw e)⟩ }
+
+/-- **Brief test T2.** Two closures with one capture whose descriptions are exchanged: the
+validated instantiation and the table accept both (each description is well formed and inside the
+delegated region), and conformance refuses both. Exchanging the captures themselves (`[0]` against
+`[1]`) is already refused by `instUse`'s region check (`kStolen`, V15). -/
+theorem v16_t2 :
+    (instantiateV ⟨[], [("k", kSwapped 1)]⟩ hoSum).toBool = true ∧
+    (instantiateV ⟨[], [("k", kSwapped 0)]⟩ hoSum).toBool = true ∧
+    (instTable (Bindings.env ⟨[], [("k", kSwapped 1)]⟩) hoSum [5]).toBool = true ∧
+    (instTable (Bindings.env ⟨[], [("k", kSwapped 0)]⟩) hoSum [5]).toBool = true ∧
+    ¬ ConformsRef (kRef 0) (kDesc 1) ∧ ¬ ConformsRef (kRef 1) (kDesc 0) :=
+  ⟨by decide, by decide, by decide, by decide, kRef_not_conforms (by decide), kRef_not_conforms (by decide)⟩
+
+/-- `addTwo`'s step allocates locally at `site 1 s` only. -/
+theorem stTwo_local : StepLocal [1] stTwo := by
+  intro n s p q j bs h
+  rcases h.choice_inv with ⟨rfl, -⟩ | ⟨k, h⟩
+  · exact .inr (.inr ⟨1, List.mem_singleton_self _, rfl⟩)
+  · match k, h with
+    | 0, h => exact .inl h.succ_inv
+    | 1, h => exact .inl h.succ_inv.succ_inv
+    | _ + 2, h => exact absurd h Exposes.not_fail
+
+/-- I3 for `addTwo`: every exposed site is mentioned by an argument or covered by `addTwoSum`. -/
+theorem addTwo_summary (n : Nat) (s : Supply) (a b : N.L) {j : ID} {bs : List Nat}
+    (h : Exposes (addTwo.L n s a b).toRef j bs) :
+    Mentions a.toRef (rootOf j) ∨ Mentions b.toRef (rootOf j) ∨ Covers addTwoSum s (rootOf j) := by
+  rw [addTwo.toRef_recS] at h
+  exact recLS_covers stTwo_local (fun _ _ _ h => mentions_of_exposes h)
+    ⟨addTwoSum[0], by decide, rfl, rfl⟩
+    (fun a ha => ⟨addTwoSum[1], by decide, rfl, by rw [List.mem_singleton.mp ha]; rfl⟩) n s _ h
+
+/-- `mutConst`'s level is `addTwo`'s: `dup i (constK r)` is `addTwo`'s step on the shared result. -/
+theorem mutConst_G_eq (k : Supply → N.L → N.L → N.L) (lvl : Nat) (x : N.L) :
+    ∀ (s : Supply) (y : N.L), mutConst.G k lvl s y x = addTwo.G k lvl s y x := by
+  induction x with
+  | zero => intro s y; simp [mutConst.G, addTwo.G]
+  | succ x ih => intro s y; simp [mutConst.G, addTwo.G, dup, constK, ih]
+  | choice i ars alts ih => intro s y; simp [mutConst.G, addTwo.G, ih]
+  | fail => intro s y; simp [mutConst.G, addTwo.G]
+  | hole i => intro s y; simp [mutConst.G, addTwo.G]
+  | guard g c x ih => intro s y; simp [mutConst.G, addTwo.G, ih]
+  | cut => intro s y; simp [mutConst.G, addTwo.G]
+
+/-- **Brief test T3, as a theorem (Fable's ruling, Q2).** `mutConst`'s fuel recursion is `addTwo`'s
+lift, extensionally: Lean computes the shared recursive result once (referential transparency), so
+no semantic statement, conformance included, can tell them apart. -/
+theorem mutConst_eq_addTwo : ∀ (n : Nat) (s : Supply) (x y : N.L), mutConst.L n s x y = addTwo.L n s x y := by
+  intro n
+  induction n with
+  | zero => intro s x y; simp [mutConst.L, addTwo.L, mutConst_G_eq]
+  | succ m ih => intro s x y; simp [mutConst.L, addTwo.L, mutConst_G_eq, ih]
+
+/-- So conformance holds for `mutConst` with `addTwo`'s description: the semantic check cannot see
+the mutant. -/
+theorem v16_t3_conforms (n : Nat) (s : Supply) (a b : N.L) {j : ID} {bs : List Nat}
+    (h : Exposes (mutConst.L n s a b).toRef j bs) :
+    Mentions a.toRef (rootOf j) ∨ Mentions b.toRef (rootOf j) ∨ Covers addTwoSum s (rootOf j) := by
+  rw [mutConst_eq_addTwo] at h
+  exact addTwo_summary n s a b h
+
+-- What catches it is the identity side (T4a): the lifter records nothing for the hand-written
+-- `mutConst` (refused below), and the walker refuses it (V15's T4 pin above).
+/--
+error: #logic_summary: `Cleap.Bridge.V10Tests.mutConst` has no recorded lift: `#logic_summary` reads what the lifter recorded when it lifted the definition (step V16.3)
+-/
+#guard_msgs in
+#logic_summary mutConst
+
+/-! ### V16.5: the originating binding (T7; brief test T5) -/
+
+/-- **Brief test T5.** `coinsAt`'s two producers look alike (`N.zero <|> N.succ N.zero`), each read
+twice; they are two identities with two origins, `a` and `b`. The origin is recorded for the keys
+walk to read; it never merges two identities. -/
+theorem v16_t5 :
+    coinsAt.origins = [([0], "a"), ([1], "b")] ∧
+    (coinsAt.summary.filter (·.kind == .alloc)).map (·.ident) = [[0], [1]] ∧
+    (identCheck coinsAt.summary).toBool = true := by
+  decide
+
+/-! ### F4: owner numbers are internal (T8) -/
+
+/-- `v16Flat` with its two independent top entries exchanged. -/
+def v16Reordered : Summary := [v16Flat[1], v16Flat[0], v16Flat[2]]
+
+/-- `v16Named` with its first and last entries exchanged. -/
+def v16NamedReordered : Summary := [v16Named[3], v16Named[1], v16Named[2], v16Named[0]]
+
+/-- **F4 (wanted), on two fixtures.** Reordering independent entries renumbers the owners (the
+tables differ) but leaves the ownership relation (each region with its parent's region) the same. -/
+theorem v16_f4 :
+    (ownRel (instTableOf v16Flat [5])).isPerm (ownRel (instTableOf v16Reordered [5])) = true ∧
+    instTableOf v16Flat [5] ≠ instTableOf v16Reordered [5] ∧
+    (ownRel (instTableOf v16Named [5])).isPerm (ownRel (instTableOf v16NamedReordered [5])) = true ∧
+    instTableOf v16Named [5] ≠ instTableOf v16NamedReordered [5] := by
+  decide
+
+/-! ### Pins -/
+
+/--
+info: 'Cleap.Bridge.Regions.covers_instantiate' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in #print axioms covers_instantiate
+
+/--
+info: 'Cleap.Bridge.Regions.instantiateV_trace' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in #print axioms instantiateV_trace
+
+/--
+info: 'Cleap.Bridge.Regions.traceCheck_of_instantiate' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in #print axioms traceCheck_of_instantiate
+
+/--
+info: 'Cleap.Bridge.Regions.covers_instantiateR' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in #print axioms covers_instantiateR
+
+/--
+info: 'Cleap.Bridge.V10Tests.v16_t2' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in #print axioms v16_t2
+
+/--
+info: 'Cleap.Bridge.V10Tests.mutConst_eq_addTwo' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in #print axioms mutConst_eq_addTwo
+
+/--
+info: 'Cleap.Bridge.V10Tests.v16_t3_conforms' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in #print axioms v16_t3_conforms
+
+end V16
 
 end Cleap.Bridge.V10Tests

@@ -103,7 +103,7 @@ info: registration: command `Cleap.Meta.PairEnvEmit.elabLogicPairSource`: record
 /-! ### The enumeration and its completeness -/
 
 /--
-info: 50 entry points:
+info: 51 entry points:
   attribute logic_capability
   attribute logic_evidence
   attribute logic_narrowing
@@ -154,12 +154,13 @@ info: 50 entry points:
   command Cleap.Meta.PairGen.elabLogicPairingCmpF
   command Cleap.Meta.PairGen.elabLogicPairingQ
   command Cleap.Meta.PairGen.elabLogicPairingSnd
+  command Cleap.Meta.PairGen.elabLogicSummary
 -/
 #guard_msgs in
 #registration_entry_points
 
 /--
-info: registration: all 50 entry points of the generator have a passing registration fixture; 0 known unrecorded declarations, all met
+info: registration: all 51 entry points of the generator have a passing registration fixture; 0 known unrecorded declarations, all met
 -/
 #guard_msgs in
 #registration_complete
@@ -167,7 +168,7 @@ info: registration: all 50 entry points of the generator have a passing registra
 /-! ## E9.2: rollback, at the end and inside the pair elaborators -/
 
 /--
-info: rollback: all 17 generators that emit several declarations, and the 3 that emit one, leave nothing after an injected failure, and a retry succeeds
+info: rollback: all 18 generators that emit several declarations, and the 3 that emit one, leave nothing after an injected failure, and a retry succeeds
 -/
 #guard_msgs in
 #e8_rollback_complete

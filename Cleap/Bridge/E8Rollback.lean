@@ -46,6 +46,8 @@ def multiDeclarationGenerators : List (String × Name × String) := [
   ("command", `Cleap.Bridge.GraphGen.elabLogicGraphSound, "the closed halves and the soundness"),
   ("command", `Cleap.Bridge.GraphGen.elabLogicGraphCovers, "the closed halves and the coverage"),
   ("command", `Cleap.Meta.PairEnvEmit.elabLogicPairSource, "`q.source`, `q.sourceA`"),
+  ("command", `Cleap.Meta.PairGen.elabLogicSummary,
+    "`u.summary`, `u.origins`, `u.lam<i>.summary`, `u.lam<i>.origins` per unit"),
   -- Step E9.2 (doc/TASK-E9.md T2): the three pair elaborators of step G4.
   ("command", `Cleap.Bridge.GraphGenPair.elabLogicGraphPair,
     "the graph of a public pair: `q.sel` … `q.pubTyped`, two of them bundles (`q.env`, `q.graph`)"),
