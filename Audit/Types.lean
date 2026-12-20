@@ -224,8 +224,16 @@ elab "#audit_types" : command => do
   for e in bad do logError e
   if bad.isEmpty then
     recordChecked .type types
-    logInfo (summary types groups tally)
-    logInfo (pinnedData groups dataInPred)
+    if cleap.audit.totals.get (← getOptions) then
+      logInfo (summary types groups tally)
+      logInfo (pinnedData groups dataInPred)
+    else
+      -- Integration rule I1: verdicts only. The pinned "others: []" becomes an error.
+      let other := dataInPred.filter (·.2 != .none)
+      unless other.isEmpty do
+        throwError "type audit: constants of inductive predicate groups that can compute data, not at profile none: {other.toList.map fun (n, p) => s!"{n} ({p.name})"}"
+      logInfo m!"type audit: every generated type's constants safe and total, profiles within policy; \
+        every constant of an inductive predicate group that can compute data is at profile none"
 
 /-- `#audit_type_decls T …`: the type audit of named types, as if recorded (for fixtures); records
 nothing. -/

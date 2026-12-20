@@ -17,7 +17,7 @@ Parts, in stop order:
 
 You may edit `Cleap/Bridge/NegTable.lean`, `NegTableGen.lean`, `AbsRules.lean`, `NEG4Absence.lean`, `Binder.lean` (additions), R1's and A1's client and test modules, and the graph generator where it writes the record (coordinate with `doc/TASK-E10.md`, which adds another record there: whichever merges second merges `main` first). `doc/TASK-A2.md` adds rules in a new module and builds on this step's checker interface; it may start before this merges, stating its rules against `AbsRuleA`.
 
-Where the design and this brief disagree, follow this brief and record the disagreement. Where neither decides something, choose, keep the choice small and reversible, and record it. **If time runs out, stop in the order above.** A change that adds generated declarations merges `main` and re-pins `Cleap/Bridge/AuditAll.lean` before review. Every command that emits a declaration has a registration test and an injected-failure test with a retry (step E9). Do not edit `doc/DESIGN.md`.
+Where the design and this brief disagree, follow this brief and record the disagreement. Where neither decides something, choose, keep the choice small and reversible, and record it. **If time runs out, stop in the order above.** Follow the integration rules of `doc/CHECKS.md` (20 December): `AuditAll` no longer pins totals, and a PR merges `main` only for a textual conflict or a need, not before review. Every command that emits a declaration has a registration test and an injected-failure test with a retry (step E9). Do not edit `doc/DESIGN.md`.
 
 ## What was checked before this brief
 
@@ -86,4 +86,4 @@ New rules (A2). A negative search. Search-dependent answers and branch reference
 
 ## What to report back
 
-`doc/reports/REPORT-R2.md`. Design findings matter most: whether root selection is what a user expects of a table; what the search for one certificate costs on A1's largest test; which binders have B10's capability. `doc/TRACE.md` section 131 is reserved.
+`doc/reports/REPORT-R2.md`. Design findings matter most: whether root selection is what a user expects of a table; what the search for one certificate costs on A1's largest test; which binders have B10's capability. The trace entry is `doc/trace/R2.md` (it replaces the reservation of TRACE section 131; `doc/CHECKS.md`, integration rules).

@@ -16,7 +16,7 @@ Parts, in stop order:
 
 You may edit `Cleap/Bridge/Regions.lean`, `Cleap/Bridge/V10Tests.lean`, the emission command and the lifter where it emits. No other brief edits these.
 
-Where the design and this brief disagree, follow this brief and record the disagreement. Where neither decides something, choose, keep the choice small and reversible, and record it. **If time runs out, stop in the order above.** A change that adds generated declarations merges `main` and re-pins `Cleap/Bridge/AuditAll.lean` before review. Every command that emits a declaration has a registration test and an injected-failure test with a retry (step E9). Do not edit `doc/DESIGN.md`.
+Where the design and this brief disagree, follow this brief and record the disagreement. Where neither decides something, choose, keep the choice small and reversible, and record it. **If time runs out, stop in the order above.** Follow the integration rules of `doc/CHECKS.md` (20 December): `AuditAll` no longer pins totals, and a PR merges `main` only for a textual conflict or a need, not before review. Every command that emits a declaration has a registration test and an injected-failure test with a retry (step E9). Do not edit `doc/DESIGN.md`.
 
 ## What was checked before this brief
 
@@ -75,4 +75,4 @@ Two recursive calls in the model. Using emitted origins in the keys walk. Retiri
 
 ## What to report back
 
-`doc/reports/REPORT-V17.md`. Design findings matter most: where the multiset comparison had been hiding a difference; which shapes got an equation and which a conformance proof; what retiring `sharedRecSupply` still needs. `doc/TRACE.md` section 137 is reserved.
+`doc/reports/REPORT-V17.md`. Design findings matter most: where the multiset comparison had been hiding a difference; which shapes got an equation and which a conformance proof; what retiring `sharedRecSupply` still needs. The trace entry is `doc/trace/V17.md` (it replaces the reservation of TRACE section 137; `doc/CHECKS.md`, integration rules).

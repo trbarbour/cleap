@@ -19,7 +19,7 @@ Parts, in stop order:
 
 You may edit `Cleap/Bridge/GraphGen.lean` and `GraphGenPair.lean` (the read step only), `Cleap/Bridge/G6Tests.lean`, `Cleap/Bridge/P15Inventory.lean`, `Audit/`, `Cleap/Std/` (the number owner's modules), `Cleap/Bridge/Binder.lean` (E10.6) and the sources that open the alias. `doc/TASK-U2.md` extends the readable graph's evaluator in `Cleap/Bridge/GraphRead.lean`; `doc/TASK-R2.md` edits the negative modules. Merge `main` before review.
 
-Where the design and this brief disagree, follow this brief and record the disagreement. Where neither decides something, choose, keep the choice small and reversible, and record it. **If time runs out, stop in the order above.** A change that adds generated declarations merges `main` and re-pins `Cleap/Bridge/AuditAll.lean` before review. Every command that emits a declaration has a registration test and an injected-failure test with a retry (step E9). Do not edit `doc/DESIGN.md`.
+Where the design and this brief disagree, follow this brief and record the disagreement. Where neither decides something, choose, keep the choice small and reversible, and record it. **If time runs out, stop in the order above.** Follow the integration rules of `doc/CHECKS.md` (20 December): `AuditAll` no longer pins totals, and a PR merges `main` only for a textual conflict or a need, not before review. Every command that emits a declaration has a registration test and an injected-failure test with a retry (step E9). Do not edit `doc/DESIGN.md`.
 
 ## What was checked before this brief
 
@@ -68,4 +68,4 @@ Renaming namespaces to match modules. Extending the readable fragment (U2).
 
 ## What to report back
 
-`doc/reports/REPORT-E10.md`: what T1 did before the change; anything A8's audit found besides `gn`; the reconciled inventory. `doc/TRACE.md` section 130 is reserved.
+`doc/reports/REPORT-E10.md`: what T1 did before the change; anything A8's audit found besides `gn`; the reconciled inventory. The trace entry is `doc/trace/E10.md` (it replaces the reservation of TRACE section 130; `doc/CHECKS.md`, integration rules).
