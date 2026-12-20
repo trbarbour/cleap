@@ -6,6 +6,7 @@ import KicsLean.OpenAnswer
 import Cleap.Std.Peano
 import Cleap.Std.Ground
 import KicsLean.Numerals
+import Cleap.Bridge.DetBind
 
 /-!
 # Cleap.Bridge.PairEnvKit: per-field evidence for the generated environment rule (steps V9.3, V9.4)
@@ -248,6 +249,12 @@ inductive Real : {Γ : Ctx} → Binds Γ → Type 1 where
   | free {Γ : Ctx} {bs : Binds Γ} {α β : Type} [Semantics α β] {a : Ty} [Faithful β a]
       [HoleScalar α β a] (r : Real bs) (p : List Nat) : Real (.snoc bs (.free : Tm Γ a))
   | failed {Γ : Ctx} {bs : Binds Γ} {a : Ty} (r : Real bs) : Real (.snoc bs (.failed : Tm Γ a))
+  /-- Step G9.2 (D3; Fable's ruling on G9 (1)): a binding of a deterministic term `e` over the
+  earlier bindings, realised by its one value `f` of the earlier realisation. No root of its own;
+  the runtime term that the lifted program shares for it (one term under one valuation) is related
+  to `f` where it is read (`FS.var`, `FC.var`). -/
+  | det {Γ : Ctx} {bs : Binds Γ} {a : Ty} (r : Real bs) (e : Tm Γ a) (f : Env Γ → Val a)
+      (hf : Cleap.Bridge.DetBind.DetT e f) : Real (.snoc bs e)
 
 namespace Real
 
@@ -256,18 +263,21 @@ def env : {Γ : Ctx} → {bs : Binds Γ} → Real bs → Valuation → Env Γ
   | _, _, .nil, _ => .nil
   | _, _, @free _ _ α _ _ a _ _ r p, σ => .cons (valOf (a := a) σ (hole (α := α) (.prog p))) (r.env σ)
   | _, _, .failed r, σ => .cons .bot (r.env σ)
+  | _, _, .det r _ f _, σ => .cons (f (r.env σ)) (r.env σ)
 
 /-- The roots of the `free` bindings. -/
 def roots : {Γ : Ctx} → {bs : Binds Γ} → Real bs → Roots
   | _, _, .nil => []
   | _, _, @free _ _ _ _ _ _ _ _ r p => p :: r.roots
   | _, _, .failed r => r.roots
+  | _, _, .det r _ _ _ => r.roots
 
 /-- Each `free` binding's root holds its type code in `S`. Decidable on a concrete context. -/
 def Typed (S : TypingCtx) : {Γ : Ctx} → {bs : Binds Γ} → Real bs → Prop
   | _, _, .nil => True
   | _, _, @free _ _ α _ _ _ _ _ r p => S p = some (.data (HoleScalar.code α)) ∧ r.Typed S
   | _, _, .failed r => r.Typed S
+  | _, _, .det r _ _ _ => r.Typed S
 
 instance instDecTyped (S : TypingCtx) : {Γ : Ctx} → {bs : Binds Γ} → (r : Real bs) →
     Decidable (r.Typed S)
@@ -276,12 +286,14 @@ instance instDecTyped (S : TypingCtx) : {Γ : Ctx} → {bs : Binds Γ} → (r : 
     have := instDecTyped S r
     inferInstanceAs (Decidable (S p = some (.data (HoleScalar.code α)) ∧ r.Typed S))
   | _, _, .failed r => instDecTyped S r
+  | _, _, .det r _ _ _ => instDecTyped S r
 
 /-- **`hbs`.** Under every valuation the shared bindings derive their realisation. -/
 theorem derivesB : ∀ {Γ : Ctx} {bs : Binds Γ} (r : Real bs) (σ : Valuation), DerivesB bs (r.env σ)
   | _, _, .nil, _ => trivial
   | _, _, @free _ _ _ _ _ _ _ _ r _, σ => ⟨r.derivesB σ, .free⟩
   | _, _, .failed r, σ => ⟨r.derivesB σ, .bot⟩
+  | _, _, .det r _ _ hf, σ => ⟨r.derivesB σ, (hf.derives _ _).mpr (Cleap.Source.Le.refl _)⟩
 
 /-- **Locality.** The realisation reads only the roots of the `free` bindings. -/
 theorem reads : ∀ {Γ : Ctx} {bs : Binds Γ} (r : Real bs) {K : Roots} (_ : ∀ p, p ∈ r.roots → p ∈ K)
@@ -296,6 +308,9 @@ theorem reads : ∀ {Γ : Ctx} {bs : Binds Γ} (r : Real bs) {K : Roots} (_ : �
   | _, _, .failed r, _, hK, _, _, ha => by
     show Env.cons _ _ = Env.cons _ _
     rw [r.reads hK ha]
+  | _, _, .det r _ _ _, _, hK, _, _, ha => by
+    show Env.cons _ _ = Env.cons _ _
+    rw [r.reads hK ha]
 
 /-- The root assignment realising `ρ`: each `free` binding's root the ground term of a total value
 above its value in `ρ`. -/
@@ -303,6 +318,7 @@ def asg : {Γ : Ctx} → {bs : Binds Γ} → Real bs → Env Γ → (List Nat �
   | _, _, .nil, _, f => f
   | _, _, @free _ _ α _ _ _ _ _ r p, .cons w ρ, f => upd (r.asg ρ f) p (gr (α := α) (HoleScalar.top α w))
   | _, _, .failed r, .cons _ ρ, f => r.asg ρ f
+  | _, _, .det r _ _ _, .cons _ ρ, f => r.asg ρ f
 
 theorem asg_typed {S : TypingCtx} : ∀ {Γ : Ctx} {bs : Binds Γ} (r : Real bs) (_ : r.Typed S)
     (ρ : Env Γ) {f : List Nat → GTerm}, RootsTyped S f → RootsTyped S (r.asg ρ f)
@@ -310,6 +326,7 @@ theorem asg_typed {S : TypingCtx} : ∀ {Γ : Ctx} {bs : Binds Γ} (r : Real bs)
   | _, _, @free _ _ _ _ _ _ _ _ r _, ht, .cons _ ρ, _, hf =>
     rootsTyped_upd (r.asg_typed ht.2 ρ hf) ht.1 (HoleScalar.gr_matches _)
   | _, _, .failed r, ht, .cons _ ρ, _, hf => r.asg_typed ht ρ hf
+  | _, _, .det r _ _ _, ht, .cons _ ρ, _, hf => r.asg_typed ht ρ hf
 
 /-- `ρ` is below the realisation under any valuation whose roots agree with `asg` on the roots. -/
 theorem le_env : ∀ {Γ : Ctx} {bs : Binds Γ} (r : Real bs) (_ : r.roots.Nodup) (ρ : Env Γ)
@@ -334,6 +351,11 @@ theorem le_env : ∀ {Γ : Ctx} {bs : Binds Γ} (r : Real bs) (_ : r.roots.Nodup
     have hb : DerivesB _ ρ := hb'.1
     rw [Derives.failed_iff.mp hb'.2]
     exact Cleap.Source.Env.Le.cons .bot (r.le_env hn ρ hb f g hg)
+  | _, _, .det r _ fd hd, hn, .cons w ρ, hb', f, g, hg => by
+    have hb : DerivesB _ ρ := hb'.1
+    have hρ := r.le_env hn ρ hb f g hg
+    exact Cleap.Source.Env.Le.cons
+      (((hd.derives ρ w).mp hb'.2).trans (hd.mono _ _ hρ)) hρ
 
 /-- **`hbc`.** Every environment the shared bindings derive is below the realisation under some
 OK valuation: its `free` roots hold total values above it, the others their base. -/
