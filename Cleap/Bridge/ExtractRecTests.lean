@@ -20,7 +20,8 @@ import Cleap.Source.Recursion
 
 namespace Cleap.Bridge.ExtractRecTests
 
-open Cleap.Tests (N n)
+open Cleap.Std (N)
+open Cleap.Tests (n)
 open Cleap.Source (Tm Val)
 
 /-! ## T4: recursion -/

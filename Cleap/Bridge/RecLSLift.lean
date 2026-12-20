@@ -19,7 +19,7 @@ number, the step's allocation drawn from the step's supply).
 
 namespace Cleap.Bridge.PairRecGen
 
-open Cleap.Tests (N)
+open Cleap.Std (N)
 open Cleap.Bridge.AllocRec (recGS recLS StepS)
 
 /-- One level, through `toRef`: the generated level is `recGS` at every supply. -/

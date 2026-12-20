@@ -36,7 +36,7 @@ and the negative side, by hand (M10).
 * **T6.** V11's, G2's and NEG3's tests are unchanged by this step.
 -/
 
-open Cleap.Tests (N)
+open Cleap.Std (N)
 open Cleap.Std.N
 open KicsLean (Valuation Supply)
 open KicsLean.NegProjection (Interface Public)

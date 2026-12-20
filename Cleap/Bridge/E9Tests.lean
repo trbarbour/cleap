@@ -4,6 +4,7 @@ import Cleap.Bridge.B8Client
 import Cleap.Bridge.PairEnvAtomMixed
 import Cleap.Bridge.G6Tests
 import Cleap.Bridge.R1Tests
+import Cleap.Bridge.E10Tests
 -- These tests pin the long reports (step U1.3: the short mode is the default).
 set_option cleap.messages.long true
 
@@ -36,7 +37,7 @@ emit runs in `#e8_dry … #e8_dry_end`, so this module keeps no generated declar
 namespace Cleap.Bridge.E9Tests
 
 open Lean Elab Command Meta
-open Cleap.Tests (N)
+open Cleap.Std (N)
 open Cleap.Std.N
 
 set_option guard_msgs.diff false

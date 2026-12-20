@@ -10,9 +10,9 @@ namespace Cleap.Bridge.P11Query
 
 open KicsLean Cleap.Bridge
 open Cleap.Source (Obs Val Ty Tm Total Derives Env Le Var Rel linVal)
-open Cleap.Tests (N)
+open Cleap.Std (N)
 open Cleap.Std.N
-open Cleap.Tests.AtomSurface (gn val)
+open Cleap.Std (gn val)
 
 /-- **The query** (doc/TASK-P11.md): a free pair `p` of two numbers, with `p.0 ≥ 1`, returning `p`. -/
 @[logic] def qa : N × N :=

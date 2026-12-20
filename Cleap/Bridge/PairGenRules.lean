@@ -25,7 +25,7 @@ namespace PairGenRules
 open Cleap.Source (Val Total Tm Derives Env Var Ctx Obs Le)
 open KicsLean (Valuation Coherent GTerm ID)
 open KicsLean.N.L (Approx)
-open Cleap.Tests.AtomSurface (val)
+open Cleap.Std (val)
 open PVal PairSound PairComplete PairCompleteF PairRec PairRecGen PairLetF
 
 variable {Γ : Ctx} {S : KicsLean.TypingCtx} {R : List (List Nat)} {τ : TEnv Γ}
@@ -45,19 +45,19 @@ theorem Snd.of_eq {σ : Valuation} {ρ : Env Γ} {e : Tm Γ .nat} {t t' : KicsLe
 
 /-! ## The lifted maps the normal form uses -/
 
-open Cleap.Tests (N) in
+open Cleap.Std (N) in
 /-- `toRef` through a guard at every fuel (`Cleap.Tests.Milestone.toRef_hom`), as a constant for
 the generator's simp set. -/
 theorem toRef_ensureL (n : Nat) (b : KicsLean.Bool.L) (x : N.L) :
     (KicsLean.ensure.L n b x).toRef = KicsLean.ensure.L n b x.toRef :=
   Cleap.Tests.Milestone.toRef_hom.ensure_L n b x
 
-open Cleap.Tests (N) in
+open Cleap.Std (N) in
 /-- `toRef` through the number constructors, for the generator's simp set: a constructor applied
 to a case-bound variable (`N.L.ofRef p`) reaches the reference form. -/
 theorem toRef_succ (x : N.L) : (N.L.succ x).toRef = KicsLean.N.L.succ x.toRef := rfl
 
-open Cleap.Tests (N) in
+open Cleap.Std (N) in
 theorem toRef_zero : (N.L.zero).toRef = KicsLean.N.L.zero := rfl
 
 /-! ## Joint monotonicity of the reference recursion -/
@@ -238,7 +238,7 @@ receives it (`k b` at a hole), and the recursive call passes it unchanged. Every
 generated function is then `rfl`, and `IsRecP.toRef` gives its reference form with no lemma per
 function. A function whose recursive call changes the parameter has no `IsRecLP` proof. -/
 
-open Cleap.Tests (N) in
+open Cleap.Std (N) in
 /-- The defining equations of one level of a generated recursion with a parameter of type `P`,
 on its scrutinee. -/
 structure IsRecP {P : Type} (G : (P → N.L → N.L) → Nat → P → N.L → N.L) (z : Nat → P → N.L)
@@ -252,14 +252,14 @@ structure IsRecP {P : Type} (G : (P → N.L → N.L) → Nat → P → N.L → N
   guard : ∀ k n b g c x, G k n b (.guard g c x) = KicsLean.NonDet.guard g c (G k n b x)
   cut : ∀ k n b, G k n b .cut = KicsLean.NonDet.cut
 
-open Cleap.Tests (N) in
+open Cleap.Std (N) in
 /-- The fuel levels of a generated recursion with a parameter: the recursive call passes it. -/
 structure IsRecLP {P : Type} (L : Nat → P → N.L → N.L) (G : (P → N.L → N.L) → Nat → P → N.L → N.L) :
     Prop where
   zero : ∀ b x, L 0 b x = G (fun _ _ => KicsLean.NonDet.cut) 0 b x
   succ : ∀ n b x, L (n + 1) b x = G (fun p t => L n p t) (n + 1) b x
 
-open Cleap.Tests (N) in
+open Cleap.Std (N) in
 theorem IsRecP.toRefG {P : Type} {G : (P → N.L → N.L) → Nat → P → N.L → N.L} {z : Nat → P → N.L}
     {st : Nat → P → N.L → N.L → N.L} (hG : IsRecP G z st) {z' : Nat → P → KicsLean.N.L}
     {st' : Nat → P → KicsLean.N.L → KicsLean.N.L → KicsLean.N.L}
@@ -290,7 +290,7 @@ theorem IsRecP.toRefG {P : Type} {G : (P → N.L → N.L) → Nat → P → N.L 
     rw [hG.guard, Cleap.Tests.Milestone.toRef_hom.guard, IsRecP.toRefG hG hz hst k k' n b hk x]; rfl
   | .cut => by rw [hG.cut]; exact Cleap.Tests.Milestone.toRef_hom.cut
 
-open Cleap.Tests (N) in
+open Cleap.Std (N) in
 /-- **A generated recursion with a parameter is the reference recursion** through `toRef`. -/
 theorem IsRecP.toRef {P : Type} {L : Nat → P → N.L → N.L}
     {G : (P → N.L → N.L) → Nat → P → N.L → N.L} {z : Nat → P → N.L}
@@ -309,7 +309,7 @@ theorem IsRecP.toRef {P : Type} {L : Nat → P → N.L → N.L}
 
 /-! ## Source soundness of a run from the generated soundness -/
 
-open Cleap.Tests (N) in
+open Cleap.Std (N) in
 open KicsLean (Instance roundI) in
 /-- **Source soundness of every round.** For a number query whose runs are `Snd`-related to `e`
 under every coherent valuation (the generated `q.snd`), with generated goodness and typing: every
