@@ -65,3 +65,64 @@ end Cleap.Tests.AuditCycle
 /-- info: audit check 2: the shared memo equals the reference on 3 roots in both orders -/
 #guard_msgs in
 #audit_check2_equal Cleap.Tests.AuditCycle.A Cleap.Tests.AuditCycle.A.mk Cleap.Tests.AuditCycle.Tbad
+
+/-! ## Check 1's memo across a cycle, and behind a constant out of scope
+
+Check 1's walk memoises the violations reachable from each constant (`ScopeMemo.violations`),
+through the walk of check 3 with its cycle rule R8 (`marksWalk`). `B`'s index mentions `wfIdx`, by
+well-founded recursion, which the constructor `B.mk` reaches only through its type. With
+`B`, `B.mk` and `wfIdx` in scope (the named roots), the violation `wfIdx` is reported from
+both members of the cycle, in both orders of one shared memo, as by the reference walk. `viaOut`
+calls `wfOut`, by well-founded recursion too, which is out of scope: no violation is reported,
+by the memo or the reference. -/
+
+namespace Cleap.Tests.AuditCycle
+
+def wfIdx (n : Nat) : Nat := if n = 0 then 0 else wfIdx (n / 2)
+
+/-- The index type mentions `wfIdx`; the constructor's type does not. -/
+inductive B : pick Unit (Fin (wfIdx 1)) → Type
+  | mk : B ()
+
+def wfOut (n : Nat) : Nat := if n = 0 then 0 else wfOut (n / 2)
+
+def viaOut : Nat := wfOut 3
+
+open Lean Cleap.Meta in
+/-- Check 1 on `roots` with one shared memo, in the given order, for the scope `roots`. -/
+def check1Shared (env : Environment) (roots : List Name) : List (List Name) :=
+  let scope : NameSet := roots.foldl (·.insert ·) {}
+  ((roots.mapM fun r => structuralViolationsM env scope r {}).run ({}, {})).1.map (·.toList)
+
+/--
+info: [[Cleap.Tests.AuditCycle.wfIdx], [Cleap.Tests.AuditCycle.wfIdx], [Cleap.Tests.AuditCycle.wfIdx]]
+[[Cleap.Tests.AuditCycle.wfIdx], [Cleap.Tests.AuditCycle.wfIdx], [Cleap.Tests.AuditCycle.wfIdx]]
+[[]]
+-/
+#guard_msgs in
+open Lean in
+#eval show CoreM Unit from do
+  let env ← getEnv
+  logInfo s!"{check1Shared env [``B.mk, ``B, ``wfIdx]}\n{check1Shared env [``B, ``B.mk, ``wfIdx]}\n{check1Shared env [``viaOut]}"
+
+-- Injected failure: a memo entry corrupted to "no violation" for `B` is read by a later root,
+-- `B.mk`, whose result then differs from the reference walk's; the comparison detects it.
+/-- info: corrupted: [], reference: [Cleap.Tests.AuditCycle.wfIdx], detected: true -/
+#guard_msgs in
+open Lean Cleap.Meta in
+#eval show CoreM Unit from do
+  let env ← getEnv
+  let scope : NameSet := (((({} : NameSet).insert ``B).insert ``B.mk).insert ``wfIdx)
+  let key := scopeKey scope {}
+  let bad : ScopeMemo := { key, violations := { done := ({} : Std.HashMap Name (Array Name)).insert ``B #[] } }
+  let r := ((structuralViolationsM env scope ``B.mk {} key).run ({}, bad)).1
+  let ref := structuralViolations env scope ``B.mk
+  logInfo s!"corrupted: {r.toList}, reference: {ref.toList}, detected: {r != ref}"
+
+end Cleap.Tests.AuditCycle
+
+-- The same cycle and the out-of-scope call, through the equality command.
+/-- info: audit check 1: the shared memo equals the reference on 4 roots in both orders -/
+#guard_msgs in
+#audit_struct_equal Cleap.Tests.AuditCycle.B Cleap.Tests.AuditCycle.B.mk Cleap.Tests.AuditCycle.wfIdx
+  Cleap.Tests.AuditCycle.viaOut
