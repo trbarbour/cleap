@@ -181,6 +181,36 @@ def recordAtomRefusal (ty : Expr) : MetaM Unit := do
   let ds ← atomDiagRef.get
   atomDiagRef.set (ds.push msg)
 
+/-- **Where a key-consistency walk got stuck** (step P18.1, Fable's ruling D3): the head of the
+subject of a `KeyS` goal that no candidate closed. Diagnostics only: it names the construct in a
+missing key proof's reason (`Cleap.Meta.KeysReason.walk`) and changes nothing the walk does. -/
+inductive WalkStuck where
+  /-- An application of a local: a parameter, a continuation or a bound function. -/
+  | localApp (f : Name)
+  /-- An application of a constant (a combinator, a constructor, a lifted function). -/
+  | const (head : Name)
+  /-- Any other head (a lambda applied, a projection, a literal). -/
+  | other
+  deriving DecidableEq, Repr, Inhabited, Lean.ToJson, Lean.FromJson
+
+/-- The stuck goal of the current key-consistency walk: the remaining fuel and the construct. Reset
+by the caller before a walk and read only after it failed (step P18.1). -/
+initialize keysStuckRef : IO.Ref (Option (Nat × WalkStuck)) ← IO.mkRef none
+
+/-- The construct at the head of a subject, in the goal's context. -/
+def WalkStuck.of (t : Expr) : MetaM WalkStuck := do
+  match t.getAppFn with
+  | .fvar id => return .localApp (← id.getUserName).eraseMacroScopes
+  | .const n _ => return .const n
+  | _ => return .other
+
+/-- Records a failed `KeyS` goal: the first at the least remaining fuel wins (deterministic). -/
+def recordKeysStuck (fuel : Nat) (g : MVarId) (ty : Expr) : MetaM Unit := do
+  if let some (f, _) ← keysStuckRef.get then
+    if f ≤ fuel then return
+  let c ← g.withContext do WalkStuck.of (← instantiateMVars ty.appArg!)
+  keysStuckRef.set (some (fuel, c))
+
 /-- One step of the walk on `g`, within the depth bound `fuel`. Returns `true` if `g` closed. -/
 partial def walk (m : Mode) (lemmas : Array Cand) (fuel : Nat) (g : MVarId) : MetaM Bool := do
   if fuel == 0 then return false
@@ -290,6 +320,8 @@ partial def walk (m : Mode) (lemmas : Array Cand) (fuel : Nat) (g : MVarId) : Me
           s.restore
         | _ => s.restore
       catch _ => s.restore
+  -- Step P18.1 (D3): where a key-consistency walk gives up on a `KeyS` goal.
+  if m == .keys && ty.isAppOfArity ``KicsLean.KeyS 7 then recordKeysStuck fuel g ty
   return false
 
 /-- The walk in mode `m` over the named lemmas, on the main goal. -/

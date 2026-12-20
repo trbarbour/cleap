@@ -631,6 +631,18 @@ theorem KeyS.of_occupied {K : ID → Option LinAtom} {U : Region} {g : ID} (hu :
     (hk : K g ≠ none) (t : L) : KeyS σ K U t :=
   ⟨fun hfree => absurd (hfree g hu) hk⟩
 
+/-- **Vacuous over every future frame** (step P18.3, Fable's ruling D5): a frame that occupies a
+key of the region keeps it in every extension (`FrameExt.run`), so the whole future-frame
+obligation holds of any term. A fact of a call site at a frame, not of a lift's record. -/
+theorem KeyS.of_occupied_ext {K₀ : ID → Option LinAtom} {U : Region} {g : ID} (hu : U g)
+    (hk : K₀ g ≠ none) (t : L) : ∀ K', FrameExt K₀ K' → KeyS σ K' U t := by
+  intro K' hK
+  apply KeyS.of_occupied hu _ t
+  intro h
+  cases hp : K₀ g with
+  | none => exact hk hp
+  | some p => rw [hK.run g p hp] at h; cases h
+
 end Frames
 
 /-! ## `&>` -/

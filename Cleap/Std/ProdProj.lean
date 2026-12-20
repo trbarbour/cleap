@@ -65,7 +65,15 @@ them). The arity list `[2]` is the product's `TypeCode.sole` (`fstO_arity_sole`)
 
 The lift reads `Prod.fst x` in a result position, `x` bound directly to `free`, as `fstO x`
 (`Cleap.Meta.LiftOwner.resultProjections`); in an `atom!` operand it keeps `fstP`. The two are
-never rewritten into each other. -/
+never rewritten into each other.
+
+**What is and is not claimed for a pair with undefined parts** (step G9.5, doc/TASK-G9.md D8). Narrowing the
+sole constructor demands nothing, so the open projection identifies an undefined pair with the pair
+of two undefined fields: both project to an undefined field. The claims built on it are about
+**total** results only (the graph's domain): the source can return a total result from a pair whose
+unused field is undefined (`Cleap.Bridge.G8Tests.t2_partial`). An undefined pair and a known pair of
+two undefined fields are **not** claimed interchangeable: the source's information order separates
+them (`Cleap.Bridge.G9Observe.c5_separates`), and no public observation of an undefined part is admitted. -/
 
 /-- **The first open projection**: a pair hole is narrowed (its sole constructor, arity 2) and the
 first field hole returned under the decision. -/

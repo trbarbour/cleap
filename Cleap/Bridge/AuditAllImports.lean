@@ -115,6 +115,10 @@ import Cleap.Bridge.G7Tests
 import Cleap.Bridge.G8Client
 import Cleap.Bridge.G8Privs
 import Cleap.Bridge.G8Tests
+import Cleap.Bridge.G9Client
+import Cleap.Bridge.G9Dep
+import Cleap.Bridge.G9Observe
+import Cleap.Bridge.G9Read
 import Cleap.Bridge.GeneratedEvidenceTests
 import Cleap.Bridge.GuardSupp
 import Cleap.Bridge.KxChoice
@@ -145,6 +149,7 @@ import Cleap.Bridge.P12Tests
 import Cleap.Bridge.P15Tests
 import Cleap.Bridge.P16Tests
 import Cleap.Bridge.P17Tests
+import Cleap.Bridge.P18Tests
 import Cleap.Bridge.P6Client
 import Cleap.Bridge.PairCheckedEx
 import Cleap.Bridge.PairEnvGenTests
