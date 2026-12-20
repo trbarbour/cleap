@@ -2300,3 +2300,18 @@ Follows `doc/REVIEW-G3-NEG4-G4-V14-V15-P14-E8.md`. Design text only; eight brief
 | The user layer; a readable graph generated as an equivalence | Q26, L15, L17 | REPORT-V14 F6, REPORT-G4 F6; `doc/TASK-U1.md` |
 | Registration and rollback as two tests per elaborator; a client's view by name | D29, D42 | REPORT-E8 section 5; `doc/TASK-E9.md` |
 | Programs without keys in three classes; a search heuristic licenses no merging | Q24, L19 | REPORT-P14 F4; `doc/TASK-P15.md` |
+
+## 128. Step P15: the programs without keys classified; the tier 2 combinators' keys (20 December)
+
+Complete (P15.1 to P15.4); `doc/reports/REPORT-P15.md`. Fable's ruling on the cause (no escalation): the tier 2 combinators, recorded as a disagreement with X3's wording. No P12, P13 or P14 statement changed.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| P15.1 (X1, X2, T1): the inventory in three classes, with other evidence per cause, pinned with its revision | Q24, L19 | `KeysGap`, `keysInventory`, `keysInventoryTable`, `#logic_keys_inventory` (`Cleap/Meta/Keys.lean`); `Cleap/Bridge/P15Inventory.lean`; registration fixture in `Cleap/Bridge/E5Registration.lean` |
+| P15.2 (X4, T2): one value read twice shares one payload; two identical-looking producers get disjoint regions; a merging proof is refused by the kernel | Q24, L19 | `twinOne_term`, `twinOne_share`, `twinTwo_term`, `twinTwo_disjoint`, `mutantRun` (`Cleap/Bridge/P15Tests.lean`) |
+| T3: one key, two payloads, still refused | Q24 | `t4_not_keyCons`, `t2_not_keyCons` restated in `P15Tests` |
+| P15.3 (X3, H1): making a value known re-posts a part of its posts, then one continuation's; the combinators' key rules; transport to connected types | Q24, L19, R3, R4 | `PostsVia`, `KnownPosts`, `EmbedPosts`, `KeyS.known`, `KeyS.known_self`, `rigid1_keys` … `rigidCond2b_keys_self`, `KeyS.embedded` (`KicsLean/KeyShape.lean`); `instKnownPosts`, `instEmbedPosts` (`connectKeys`); `rigidHeads`, `occurrences` (`origins`) |
+| T4: before and after by class | Q24 | REPORT-P15 §1; the pinned table |
+| P15.4 (X5, H2): a continuation needed at an extended frame; the local lemma, enough by hand | L19 | `rec1_G_keys_ext`, `rec1_L_keys` (`P15Tests`); REPORT-P15 F4 |
+| X6: K4 open; which class would falsify it | Q24 | REPORT-P15 F5 |
+| Acceptance 2: owner scan, contract check | D29, D42 | `Cleap/Std/Contract.lean` (Bool's "generator facts" row); `lake exe coverage` |

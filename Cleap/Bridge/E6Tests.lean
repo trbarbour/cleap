@@ -44,7 +44,7 @@ info: contract of Prod.L (owner Cleap.Std.Prod): 12 rows, 25 instances, each in 
   projections: 0 classes, 0 instances, 0 operations; facts 5
   legality: 3 classes, 3 instances, 4 operations
   joint meaning: 2 classes, 2 instances, 2 operations; facts 4
-contract of Bool.L (owner Cleap.Std.Bool): 13 rows, 35 instances, each in its row; no violation
+contract of Bool.L (owner Cleap.Std.Bool): 13 rows, 37 instances, each in its row; no violation
   terms: 2 classes, 2 instances, 2 operations
   lifting: 3 classes, 3 instances, 1 operations
   meaning: 7 classes, 7 instances, 2 operations
@@ -55,7 +55,7 @@ contract of Bool.L (owner Cleap.Std.Bool): 13 rows, 35 instances, each in its ro
   scope: 4 classes, 4 instances, 0 operations
   branching: 4 classes, 4 instances, 0 operations
   demand bound: 1 classes, 1 instances, 0 operations
-  generator facts: 1 classes, 1 instances, 0 operations
+  generator facts: 3 classes, 3 instances, 0 operations
   legality: 3 classes, 3 instances, 0 operations
   joint meaning: 2 classes, 2 instances, 0 operations
 -/
