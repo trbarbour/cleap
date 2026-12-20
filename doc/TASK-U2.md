@@ -18,7 +18,7 @@ Parts, in stop order:
 
 You may edit `Cleap/Bridge/GraphRead.lean`, the read step of the graph generators, and U1's test modules. `doc/TASK-E10.md` changes how the read step finds the theorem (a record); whichever merges second merges `main` first. Don't change what any existing generated theorem states.
 
-Where the design and this brief disagree, follow this brief and record the disagreement. Where neither decides something, choose, keep the choice small and reversible, and record it. **If time runs out, stop in the order above.** A change that adds generated declarations merges `main` and re-pins `Cleap/Bridge/AuditAll.lean` before review. Every command that emits a declaration has a registration test and an injected-failure test with a retry (step E9). Do not edit `doc/DESIGN.md`.
+Where the design and this brief disagree, follow this brief and record the disagreement. Where neither decides something, choose, keep the choice small and reversible, and record it. **If time runs out, stop in the order above.** Follow the integration rules of `doc/CHECKS.md` (20 December): `AuditAll` no longer pins totals, and a PR merges `main` only for a textual conflict or a need, not before review. Every command that emits a declaration has a registration test and an injected-failure test with a retry (step E9). Do not edit `doc/DESIGN.md`.
 
 ## Decisions fixed for this step
 
@@ -66,4 +66,4 @@ Choice, failure, recursion, unification in the readable fragment. Two private un
 
 ## What to report back
 
-`doc/reports/REPORT-U2.md`. Design findings matter most: whether D3 was a premise or a larger `PD`; what D5's forward direction needed of the source semantics; the next shape D6 should take. `doc/TRACE.md` section 132 is reserved.
+`doc/reports/REPORT-U2.md`. Design findings matter most: whether D3 was a premise or a larger `PD`; what D5's forward direction needed of the source semantics; the next shape D6 should take. The trace entry is `doc/trace/U2.md` (it replaces the reservation of TRACE section 132; `doc/CHECKS.md`, integration rules).

@@ -15,7 +15,7 @@ Parts, in stop order:
 
 You may edit `Cleap/Meta/Keys.lean`, the keys part of `Cleap/Meta/Connect.lean`, `KicsLean/KeyShape.lean` (additions), `Cleap/Bridge/P15Tests.lean` and `Cleap/Bridge/P15Inventory.lean` (the pin only; `doc/TASK-E10.md` changes its label, and whichever merges second merges `main` first).
 
-Where the design and this brief disagree, follow this brief and record the disagreement. Where neither decides something, choose, keep the choice small and reversible, and record it. **If time runs out, stop in the order above.** A change that adds generated declarations merges `main` and re-pins `Cleap/Bridge/AuditAll.lean` before review. Every command that emits a declaration has a registration test and an injected-failure test with a retry (step E9). Do not edit `doc/DESIGN.md`.
+Where the design and this brief disagree, follow this brief and record the disagreement. Where neither decides something, choose, keep the choice small and reversible, and record it. **If time runs out, stop in the order above.** Follow the integration rules of `doc/CHECKS.md` (20 December): `AuditAll` no longer pins totals, and a PR merges `main` only for a textual conflict or a need, not before review. Every command that emits a declaration has a registration test and an injected-failure test with a retry (step E9). Do not edit `doc/DESIGN.md`.
 
 ## Decisions fixed for this step
 
@@ -59,4 +59,4 @@ Lists and polymorphic groups (a coordinated project of its own: one parameterise
 
 ## What to report back
 
-`doc/reports/REPORT-P16.md`: what `Compat` had to say; which inventory entries moved and why; whether any client needed the general form. `doc/TRACE.md` section 136 is reserved.
+`doc/reports/REPORT-P16.md`: what `Compat` had to say; which inventory entries moved and why; whether any client needed the general form. The trace entry is `doc/trace/P16.md` (it replaces the reservation of TRACE section 136; `doc/CHECKS.md`, integration rules).

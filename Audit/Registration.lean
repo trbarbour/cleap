@@ -524,7 +524,8 @@ elab "#registration_scope" : command => do
   let out ← liftCoreM outOfScope
   unless out.isEmpty do
     throwError "registration: {out.length} entry point(s) in modules named like generator modules and outside the enumeration (add the module to `exampleGeneratorModules`, or to the library list):\n{"\n".intercalate (out.map fun (m, n) => s!"  {m}: {n}")}"
-  logInfo m!"registration: every imported module of `Cleap.Meta` and every `Cleap.Bridge.*Gen*` module that declares an entry point is enumerated ({exampleGeneratorModules.length} of them outside the library list: {exampleGeneratorModules})"
+  -- Count-free (integration rule I1, doc/CHECKS.md): the list `exampleGeneratorModules` is the code.
+  logInfo m!"registration: every imported module of `Cleap.Meta` and every `Cleap.Bridge.*Gen*` module that declares an entry point is enumerated"
 
 /-- `#registration_complete`: every entry point has a passing check, every check names an entry point,
 and every known gap was met (J3, C3). -/
@@ -539,7 +540,9 @@ elab "#registration_complete" : command => do
       s!"J3: the generator module `{m}` is not imported here, so its entry points are not enumerated: import it in the registration fixtures") ++
     missingChecks es (checkedExt.getState env) knownUnrecorded (knownSeenExt.getState env).toList
   unless errs.isEmpty do throwError "registration: {errs.length} fault(s)\n{"\n".intercalate errs}"
-  logInfo m!"registration: all {es.size} entry points of the generator have a passing registration fixture; {knownUnrecorded.length} known unrecorded declarations, all met"
+  -- Count-free (integration rule I1): the enumeration is computed, so a total is a whole-tree fact.
+  if es.isEmpty then throwError "registration: no entry points enumerated, so nothing was checked"
+  logInfo m!"registration: every entry point of the generator has a passing registration fixture; every known unrecorded declaration met"
 
 /-- `#registration_same_source skel plain, skel' plain', …`: each skeleton and its plain definition have
 equal types and equal values, up to their own names (Fable's ruling, 4): every constant under a plain
