@@ -21,6 +21,15 @@ error: logic: `Cleap.Bridge.E11DiamondBase.dq` has 2 different readable theorems
 -/
 #guard_msgs in #logic_graph_sound dq
 
+-- A third registration where both are imported: refused by the same ambiguity.
+/--
+error: logic: `Cleap.Bridge.E11DiamondBase.dq` has 2 different readable theorems, from modules imported together: `Cleap.Bridge.E11DiamondA.dqA` (registered in `Cleap.Bridge.E11DiamondA`), `Cleap.Bridge.E11DiamondB.dqB` (registered in `Cleap.Bridge.E11DiamondB`). A query's readable theorem is one theorem, never chosen by import order (D6 of doc/TASK-E11.md): import one of the registering modules only
+-/
+#guard_msgs in
+@[logic_graph_read dq] theorem dqC : ∀ (x : Nat) (v : Cleap.Source.Val .nat),
+    Cleap.Bridge.Graph.selGraph dq.sel dq.body (Cleap.Source.Val.ofNat x, ()) v ↔
+      Cleap.Bridge.Graph.selGraph dq.sel dq.body (Cleap.Source.Val.ofNat x, ()) v := fun _ _ => Iff.rfl
+
 -- Nothing of the refused request remains.
 /-- info: false -/
 #guard_msgs in

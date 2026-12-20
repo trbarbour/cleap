@@ -48,34 +48,8 @@ info: #logic_graph_covers Cleap.Bridge.E11Client.plus at `Cleap.Bridge.defaultSc
 -/
 #guard_msgs in
 #logic_graph_covers plus
-/--
-info: #logic_neg_table Cleap.Bridge.E11Client.plus: rules [guardAtom,
- letFree] (declared roots; the specification's negative evidence is "an admissible certificate whose root is in the table holds at the input")
-a table selects roots: subproofs come from the library's rules ([guardAtom,
- guardProjAtom,
- fail,
- choice,
- guardJoint,
- guardBody,
- letFree,
- caseZero,
- caseSucc,
- pairFst,
- pairSnd]), enabled or not
-checker: the library's table checker (a search by root, exact for the table at every input)
-read from the graph's record: one public number at Cleap.Bridge.E11Client.plus.pub, of type Cleap.Bridge.E11Client.plus.pubTyped (the realisation, one free number at that root, is derived here: no joint readers exist)
-claims: Cleap.Bridge.E11Client.plus.negSound (negSound), Cleap.Bridge.E11Client.plus.negCoversRules (coversRules), registered against Cleap.Bridge.E11Client.plus.negSpec, about the run Cleap.Bridge.E11Client.plus.negRun; refComplete is not registered (not proved for this table)
-added: [Cleap.Bridge.E11Client.plus.negChecker,
- Cleap.Bridge.E11Client.plus.negQuery,
- Cleap.Bridge.E11Client.plus.negTable,
- Cleap.Bridge.E11Client.plus.negSpec,
- Cleap.Bridge.E11Client.plus.negRules,
- Cleap.Bridge.E11Client.plus.negRun,
- Cleap.Bridge.E11Client.plus.negSound,
- Cleap.Bridge.E11Client.plus.negCoversRules,
- Cleap.Bridge.E11Client.plus.reply]
--/
-#guard_msgs in
+-- The negative table's report belongs to the negative steps (A3, R3); this client only runs it.
+#guard_msgs (drop info) in
 #logic_neg_table plus rules [guardAtom, letFree]
 
 /-- The two ground numerals agree: `num` (the runtime's) and `gn` (the pairing theory's). -/
