@@ -129,6 +129,8 @@ def exampleModules : List Entry := [
     (`Cleap.Bridge.KxChoice, ""),
     (`Cleap.Bridge.LawsDiamond, "a conflict test on `B5Tests`' registrations (step E5.3)"),
     (`Cleap.Bridge.LetFuelCall, ""),
+    (`Cleap.Bridge.M1Client, "the client of step M1: one bounded private query through the public commands"),
+    (`Cleap.Bridge.M1Tests, "the tests of step M1 (F1-F5, T1-T5, registration, rollback, client view)"),
     (`Cleap.Bridge.MissingReadingTests, ""),
     (`Cleap.Bridge.Mutants, "imports the example `Cleap.Bridge.Paired` (H3)"),
     (`Cleap.Bridge.NEG3Complement, "the tests of step NEG3 (T1-T7, E2-E5)"),

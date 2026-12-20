@@ -253,7 +253,7 @@ theorem t7_exact : (qt7.reply req7 round7).outcome.status = .noRule := by decide
 @[logic] def qn : N × N := let p : N × N := free; atom!(1 ≤ p.1) &> p
 
 /--
-error: #logic_neg_table: `Cleap.Bridge.R1Tests.qn` has no public pair graph: run `#logic_graph Cleap.Bridge.R1Tests.qn public p` first (the negative request reads one public pair, the route of step G4)
+error: #logic_neg_table: `Cleap.Bridge.R1Tests.qn` has no graph: run `#logic_graph Cleap.Bridge.R1Tests.qn public …` first (the negative request reads one public pair, the route of step G4, or one public number, step M1)
 -/
 #guard_msgs in
 #logic_neg_table qn rules [guardAtom]
