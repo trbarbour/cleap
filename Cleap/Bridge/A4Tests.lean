@@ -233,6 +233,46 @@ cuts of the round, beside the outcome: none
 #guard_msgs in
 #logic_neg_show threeH.replyAny th0 fullTH
 
+/-! ## T10: support two (B3)
+
+Two atoms over two unknowns whose refutation needs multipliers other than `1`: `2·y + 1 ≤ z` and
+`2·z ≤ 3·y` (so `4·y + 2 ≤ 2·z ≤ 3·y`). The multipliers `[2, 1]` refute; the theorem says the pair
+proposer finds a refutation, and it does. -/
+
+abbrev Γyz : Ctx := [.nat, .nat, .nat]
+abbrev ρ1 : Env [.nat] := .cons (Val.ofNat 0) .nil
+
+/-- `2·y - z + 1 ≤ 0`. -/
+def twoA : Tm Γyz .bit := .atom .le [(2, .there .here), (-1, .here)] 1
+/-- `-3·y + 2·z ≤ 0`. -/
+def twoB : Tm Γyz .bit := .atom .le [(-3, .there .here), (2, .here)] 0
+def bodyTwo : Tm Γyz .nat := .guard twoA (.guard twoB .free)
+
+theorem t10_two :
+    refutesN 2 ρ1 (leadAtoms bodyTwo) [2, 1] = true ∧
+    (findRefutN pairProposer 2 ρ1 (leadAtoms bodyTwo)).isSome ∧
+    findRefutN pairProposer 2 ρ1 (leadAtoms bodyTwo) = some [2, 1] :=
+  ⟨rfl, findRefutN_support2 (ls := [2, 1]) rfl (by decide), rfl⟩
+
+/-- The same two atoms behind the command: `any` is certified by `freeN` without a hint. -/
+@[logic] def twoRows : N := let x : N := free; let y : N := free; let z : N := free;
+  atom!(2 * y + 1 ≤ z) &> atom!(2 * z ≤ 3 * y) &> x
+
+#guard_msgs (drop info) in
+#logic_graph twoRows public x
+#guard_msgs (drop info) in
+#logic_neg_table twoRows rules [guardAtom, freeN, valueGuard]
+
+def fullTR : RunReport twoRows.ctx twoRows.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
+def tr0 : AnyRequest twoRows.negQuery.body := Request.any (.ofNat 0)
+
+/--
+info: certified: no result at this input, by the rule freeN (tree free2(multipliers [2, 1]); every total output excluded)
+cuts of the round, beside the outcome: none
+-/
+#guard_msgs in
+#logic_neg_show twoRows.replyAny tr0 fullTR
+
 /-! ## Registration and rollback for the command with supplied certificates -/
 
 @[logic] def regH : N := let x : N := free; let y : N := free; atom!(y ≤ x) &> y
@@ -253,5 +293,7 @@ info: rollback: command `Cleap.Bridge.NegTableGen.elabLogicNegTable`: the inject
 #guard_msgs in #print axioms findAtX_exact
 /-- info: 'Cleap.Bridge.NegTable.TableChecker.ofRootSearch' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms TableChecker.ofRootSearch
+/-- info: 'Cleap.Bridge.AbsCases.findRefutN_support2' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms findRefutN_support2
 
 end Cleap.Bridge.A4Tests

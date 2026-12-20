@@ -137,6 +137,8 @@ migrated=(
   'Cleap/Bridge/PeanoBridge.lean' 'Cleap/Bridge/PairEnvAtomField.lean' 'Cleap/Bridge/E11Client.lean'
   # Step A3 (doc/TASK-A3.md): one certificate language, the linear checker's limits.
   'Cleap/Bridge/AbsLibTests.lean'
+  # Step A4 (doc/TASK-A4.md): the search directed by the roots, support two.
+  'Cleap/Bridge/A4Tests.lean'
   # Step R3 (doc/TASK-R3.md): a request says which question it asks.
   'Cleap/Bridge/R3Tests.lean' 'Cleap/Bridge/ValRule.lean'
   # Step M2 (doc/TASK-M2.md): two public endpoints and a private witness.
