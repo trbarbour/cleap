@@ -738,6 +738,27 @@ def structMismatches (env : Environment) (generated : NameSet) (names : Array Na
     if fwd[i]! != ref || bwd[i]! != ref then bad := bad.push names[i]!
   return bad
 
+/-- Every `k`-th name of `ns` sorted by name, from the first (`k` = 0 is read as 1). -/
+def everyKth (ns : Array Name) (k : Nat) : Array Name := Id.run do
+  let sorted := ns.qsort Name.lt
+  let k := max k 1
+  let mut out : Array Name := #[]
+  for h : i in [0:sorted.size] do
+    if i % k == 0 then out := out.push sorted[i]
+  return out
+
+#guard everyKth #[`d, `a, `c, `b, `e] 2 == #[`a, `c, `e]
+#guard everyKth #[`b, `a] 0 == #[`a, `b]
+
+/-- Check 1's equality on the roots `ns` (scope: the generated names plus `ns`), logged. -/
+def structEqual (env : Environment) (ns : Array Name) (which : String := "") : CommandElabM Unit := do
+  let generated : NameSet := (generatedExt.getState env ++ generatedProofExt.getState env ++ ns).foldl
+    (·.insert ·) {}
+  let bad := structMismatches env generated ns
+  let which := if which.isEmpty then s!"{ns.size} roots" else which
+  if bad.isEmpty then logInfo s!"audit check 1: the shared memo equals the reference on {which} in both orders"
+  else logError s!"audit check 1: the shared memo differs from the reference for {bad.toList}"
+
 /-- `#audit_struct_equal f g …`: check 1 through the shared memo equals the reference on the
 named roots, in both orders (the scope is the generated names plus the named roots, as in
 `#audit_decls`). With no names: on every recorded generated declaration and proof. -/
@@ -746,11 +767,17 @@ elab "#audit_struct_equal" ids:(ppSpace ident)* : command => do
   let mut ns : Array Name := #[]
   for id in ids do ns := ns.push (← liftTermElabM <| realizeGlobalConstNoOverloadWithInfo id)
   if ns.isEmpty then ns := generatedExt.getState env ++ generatedProofExt.getState env
-  let generated : NameSet := (generatedExt.getState env ++ generatedProofExt.getState env ++ ns).foldl
-    (·.insert ·) {}
-  let bad := structMismatches env generated ns
-  if bad.isEmpty then logInfo s!"audit check 1: the shared memo equals the reference on {ns.size} roots in both orders"
-  else logError s!"audit check 1: the shared memo differs from the reference for {bad.toList}"
+  structEqual env ns
+
+/-- `#audit_struct_equal_every k`: as `#audit_struct_equal` with no names, on every `k`-th recorded
+generated declaration and proof, sorted by name, from the first. The message names no count, so a
+whole-tree job can pin it (integration rule I1). The reference walk over all roots
+is too slow for every PR's CI (31 minutes locally on 20 December), so CI runs this deterministic
+sample and the full run is recorded in the trace (Fable, 20 December, doc/trace/AUDIT3.md). -/
+elab "#audit_struct_equal_every " k:num : command => do
+  let env ← getEnv
+  structEqual env (everyKth (generatedExt.getState env ++ generatedProofExt.getState env) k.getNat)
+    s!"one recorded root in {k.getNat}"
 
 /-- The roots whose check 2 axioms through one shared memo (`check2Set`) differ from those of
 the reference walk `check2Axioms`, the roots walked in the given order and then reversed. -/
@@ -765,6 +792,13 @@ def check2Mismatches (env : Environment) (names : Array Name) : Array Name := Id
     if fwd[i]! != ref || bwd[i]! != ref then bad := bad.push names[i]!
   return bad
 
+/-- Check 2's equality on the roots `ns`, logged. -/
+def check2Equal (env : Environment) (ns : Array Name) (which : String := "") : CommandElabM Unit := do
+  let bad := check2Mismatches env ns
+  let which := if which.isEmpty then s!"{ns.size} roots" else which
+  if bad.isEmpty then logInfo s!"audit check 2: the shared memo equals the reference on {which} in both orders"
+  else logError s!"audit check 2: the shared memo differs from the reference for {bad.toList}"
+
 /-- `#audit_check2_equal f g …`: check 2's axioms through the shared memo equal the reference
 walk's on the named roots, in both orders. With no names: on every recorded generated
 declaration and proof. -/
@@ -773,9 +807,13 @@ elab "#audit_check2_equal" ids:(ppSpace ident)* : command => do
   let mut ns : Array Name := #[]
   for id in ids do ns := ns.push (← liftTermElabM <| realizeGlobalConstNoOverloadWithInfo id)
   if ns.isEmpty then ns := generatedExt.getState env ++ generatedProofExt.getState env
-  let bad := check2Mismatches env ns
-  if bad.isEmpty then logInfo s!"audit check 2: the shared memo equals the reference on {ns.size} roots in both orders"
-  else logError s!"audit check 2: the shared memo differs from the reference for {bad.toList}"
+  check2Equal env ns
+
+/-- `#audit_check2_equal_every k`: the same sample for check 2. -/
+elab "#audit_check2_equal_every " k:num : command => do
+  let env ← getEnv
+  check2Equal env (everyKth (generatedExt.getState env ++ generatedProofExt.getState env) k.getNat)
+    s!"one recorded root in {k.getNat}"
 
 /-- Whether a module belongs to the verified runtime or the generator's output: `KicsLean`,
 `Cleap`, or the current module. -/
