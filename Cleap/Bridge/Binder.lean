@@ -424,6 +424,49 @@ theorem holeB_exhaustive (p : List Nat) : (holeB α (a := a) p).Exhaustive where
 
 end Hole
 
+/-! ## A1 of step R4 (S4): the hole binder and the number binder agree on the domain
+
+Step M1's record read its one public number through the hole binder `holeB N.L`; since step R4.2 the
+selection route reads it through `numB`. The two decoders differ off the domain (a malformed root:
+`valOf` gives `⊥`, `gval` a successor of `⊥`), and they agree on typed admissible valuations, which is
+all a reply reads. -/
+
+theorem num_eq_gn (k : Nat) : KicsLean.num k = gn k := rfl
+
+/-- **A1 (i)**: at a typed admissible valuation the two decoders agree. -/
+theorem holeB_numB_dec {S : TypingCtx} {p : List Nat} (hp : S p = some (.data .nat))
+    {σ : Valuation} (hA : KicsLean.Admissible S σ) :
+    (holeB Cleap.Std.N.L (a := .nat) p).dec σ = (numB p).dec σ := by
+  obtain ⟨m, hm⟩ := numeral_of_admissible hp hA
+  show Cleap.Bridge.PairEnv.valOf σ _ = gval (σ (.prog p))
+  have hg : σ (.prog p) = Cleap.Bridge.PairEnvKit.HoleScalar.gr (α := Cleap.Std.N.L)
+      (Cleap.Std.N.L.ofVal m) := by
+    rw [hm]
+    show gn m = KicsLean.num (Cleap.Std.N.L.toVal (Cleap.Std.N.L.ofVal m))
+    rw [Cleap.Std.N.L.toVal_ofVal, num_eq_gn]
+  rw [Cleap.Bridge.PairEnvKit.valOf_hole (α := Cleap.Std.N.L) hg, hm, gval_numeral,
+    Cleap.Bridge.PairRoute.enc_ofVal]
+
+/-- **A1 (ii)**: both read every total input back (their decoding laws). -/
+theorem holeB_numB_readBack {p : List Nat} (f : List Nat → GTerm) {u : Val .nat} (hu : Total u) :
+    (holeB Cleap.Std.N.L (a := .nat) p).dec (Valuation.ofRoots ((holeB Cleap.Std.N.L p).set f u)) = u ∧
+      (numB p).dec (Valuation.ofRoots ((numB p).set f u)) = u :=
+  ⟨(holeB Cleap.Std.N.L p).dec_set f u hu, (numB p).dec_set f u hu⟩
+
+theorem num_toVal_peN : ∀ k, KicsLean.num (Cleap.Std.N.L.toVal (Cleap.Bridge.PairEnvKit.peN k)) = gn k
+  | 0 => rfl
+  | k + 1 => by
+    show KicsLean.num (Cleap.Std.N.L.toVal (Cleap.Bridge.PairEnvKit.peN k) + 1) = gn (k + 1)
+    simp only [KicsLean.num, gn, num_toVal_peN k]
+
+/-- **A1 (iii)**: the two realisers put the same ground term on the root, so the two canonical
+valuations agree on the public interface (and everywhere else). -/
+theorem holeB_numB_set {p : List Nat} (f : List Nat → GTerm) (u : Val .nat) :
+    (holeB Cleap.Std.N.L (a := .nat) p).set f u = (numB p).set f u := by
+  show Cleap.Bridge.PairEnvKit.upd f p _ = Cleap.Bridge.PairEnvKit.upd f p _
+  congr 1
+  exact num_toVal_peN _
+
 /-- **The pair binder at a root** `p`: the hole binder of the pair of numbers. Its decoder is `pairAt`
 (by `rfl`), the pair the program reads at `p`. -/
 def pairB (p : List Nat) : Binder (.pair .nat .nat) := holeB (Prod.L Cleap.Std.N.L Cleap.Std.N.L) p

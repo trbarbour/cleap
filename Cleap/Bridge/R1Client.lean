@@ -46,9 +46,11 @@ a table selects roots: subproofs come from the library's rules ([guardAtom,
  pairSnd,
  freeN,
  parity,
- valueGuard]), enabled or not
-checker: the extended library's search, directed by the enabled roots in table order (step A4); exact for the table at an input where every enabled root's search is (guardAtom, guardProjAtom, guardProj, fail, guardJoint, letFree, valueGuard)
+ valueGuard,
+ outsideImage]), enabled or not
+checker: the extended library's search, directed by the enabled roots in table order (step A4); exact for the table at an input where every enabled root's search is (guardAtom, guardProjAtom, guardProj, fail, guardJoint, letFree, valueGuard, outsideImage)
 read from the graph's record: Cleap.Bridge.G4Tutorial.qa.env, Cleap.Bridge.G4Tutorial.qa.real (the joint readers are not rebuilt)
+witness: Cleap.Bridge.G4Tutorial.qa.witness?, from the source's selection law, which does not apply to this body (it reads `let y := free; atoms; R` over one private number); generates nothing, so Cleap.Bridge.G4Tutorial.qa.witness?_complete is not emitted
 claims: Cleap.Bridge.G4Tutorial.qa.negSound (negSound), Cleap.Bridge.G4Tutorial.qa.negCoversRules (coversRules), registered against Cleap.Bridge.G4Tutorial.qa.negSpec, about the run Cleap.Bridge.G4Tutorial.qa.negRun; refComplete is not registered (not proved for this table)
 added: [Cleap.Bridge.G4Tutorial.qa.negChecker,
  Cleap.Bridge.G4Tutorial.qa.negQuery,
@@ -59,7 +61,8 @@ added: [Cleap.Bridge.G4Tutorial.qa.negChecker,
  Cleap.Bridge.G4Tutorial.qa.negSound,
  Cleap.Bridge.G4Tutorial.qa.negCoversRules,
  Cleap.Bridge.G4Tutorial.qa.reply,
- Cleap.Bridge.G4Tutorial.qa.replyAny]
+ Cleap.Bridge.G4Tutorial.qa.replyAny,
+ Cleap.Bridge.G4Tutorial.qa.witness?]
 -/
 #guard_msgs in
 #logic_neg_table qa rules [guardAtom, guardProjAtom]
@@ -152,7 +155,7 @@ theorem noRule27 (v : Val (.pair .nat .nat)) : ¬ qa.negSpec.negEv ρ27 v := by
   cases c with
   | inl c =>
     exact qa.negChecker.absent_exact rfl (by decide +kernel) (.inl c) hc rfl (fun _ => h)
-  | inr c => cases c; exact absurd hc (by decide +kernel)
+  | inr c => cases c <;> exact absurd hc (by decide +kernel)
 
 /-- **A4.** The library's table checker is exact for the table at the input (so "nothing" means "no
 rule of the table applies"), and the table is not refutation complete: `(2, 8)` at `(2, 7)` is

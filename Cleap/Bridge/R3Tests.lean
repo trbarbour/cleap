@@ -33,7 +33,7 @@ namespace Cleap.Bridge.R3Tests
 
 /-- At 2: a result, with its witness; 4 is excluded, by the value guard, a rule of scope *this
 value*: neither reply says "no result". -/
-theorem t1_at2 : (bounded.replyAny at2 full).outcome.status = .hasResult (.ofNat 2) ∧
+theorem t1_at2 : (bounded.replyAny at2 full).outcome.status = .hasResult (.ofNat 2) .supplied ∧
     (bounded.reply at2v4 full).outcome.status = .certified (.inr .valueGuard) .notAsked ∧
     libAV.scope (.inr .valueGuard) = .valueExcluded := by
   refine ⟨by decide +kernel, by decide +kernel, rfl⟩
@@ -67,13 +67,17 @@ theorem t1_coexist (A : Absent libXV bounded.negTable (.cons (.ofNat 2) .nil) bo
 /-- The absence request at 2 without a witness. -/
 def at2bare : AnyRequest bounded.negQuery.body := Request.any (.ofNat 2)
 
-/-- Only the value guard applies at 2 (for 4); the absence request is "no rule applies". -/
-theorem t2 : (bounded.replyAny at2bare full).outcome.status = .noRule ∧
-    (bounded.reply at2v4 full).outcome.status = .certified (.inr .valueGuard) .notAsked := by
-  refine ⟨by decide +kernel, by decide +kernel⟩
+/-- Only the value guard applies at 2 (for 4); the absence request, with no source of witnesses
+(the generic `replyAny`), is "no rule applies". Since step R4.4 the generated `bounded.replyAny`
+passes the selection law's source, which finds 2 (restated: forced by S8, S9). -/
+theorem t2 : (replyAny bounded.negChecker bounded.negQuery bounded.negTable at2bare full).outcome.status
+      = .noRule ∧
+    (bounded.reply at2v4 full).outcome.status = .certified (.inr .valueGuard) .notAsked ∧
+    (bounded.replyAny at2bare full).outcome.status = .hasResult (.ofNat 2) .generated := by
+  refine ⟨by decide +kernel, by decide +kernel, by decide +kernel⟩
 
 /--
-info: unanswered: no rule of scope "no result" in the table applies (the absence search is exact for the table at this input)
+info: has a result: 2 (a witness generated from the source's selection law: the lower endpoint of the private unknown's interval; checked: a total value derived at the input)
 cuts of the round, beside the outcome: none
 -/
 #guard_msgs in

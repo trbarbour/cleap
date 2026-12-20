@@ -181,6 +181,7 @@ import Cleap.Bridge.R1Client
 import Cleap.Bridge.R1Tests
 import Cleap.Bridge.R2Tests
 import Cleap.Bridge.R3Tests
+import Cleap.Bridge.R4Tests
 import Cleap.Bridge.ReadSetTerm
 import Cleap.Bridge.ReadingDiagnosticsTests
 import Cleap.Bridge.ReadingTests
@@ -217,6 +218,7 @@ import Cleap.Bridge.V7Controls
 import Cleap.Bridge.V7Tests
 import Cleap.Bridge.V8Tests
 import Cleap.Bridge.ValRule
+import Cleap.Bridge.WitnessLaw
 import Cleap.Source.Axioms
 import Cleap.Source.Controls
 import Cleap.Source.Examples

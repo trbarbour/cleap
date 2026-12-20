@@ -165,9 +165,11 @@ a table selects roots: subproofs come from the library's rules ([guardAtom,
  pairSnd,
  freeN,
  parity,
- valueGuard]), enabled or not
+ valueGuard,
+ outsideImage]), enabled or not
 checker: a supplied checker over step A1's roots, sound by root, through the compatibility adapter to the extended library (T9); its knowledge of the table is not supplied
 read from the graph's record: Cleap.Bridge.R1Tests.qt6.env, Cleap.Bridge.R1Tests.qt6.real (the joint readers are not rebuilt)
+witness: Cleap.Bridge.R1Tests.qt6.witness?, from the source's selection law, which does not apply to this body (it reads `let y := free; atoms; R` over one private number); generates nothing, so Cleap.Bridge.R1Tests.qt6.witness?_complete is not emitted
 claims: Cleap.Bridge.R1Tests.qt6.negSound (negSound), Cleap.Bridge.R1Tests.qt6.negCoversRules (coversRules), registered against Cleap.Bridge.R1Tests.qt6.negSpec, about the run Cleap.Bridge.R1Tests.qt6.negRun; refComplete is not registered (not proved for this table)
 added: [Cleap.Bridge.R1Tests.qt6.negChecker,
  Cleap.Bridge.R1Tests.qt6.negQuery,
@@ -178,7 +180,8 @@ added: [Cleap.Bridge.R1Tests.qt6.negChecker,
  Cleap.Bridge.R1Tests.qt6.negSound,
  Cleap.Bridge.R1Tests.qt6.negCoversRules,
  Cleap.Bridge.R1Tests.qt6.reply,
- Cleap.Bridge.R1Tests.qt6.replyAny]
+ Cleap.Bridge.R1Tests.qt6.replyAny,
+ Cleap.Bridge.R1Tests.qt6.witness?]
 -/
 #guard_msgs in
 #logic_neg_table qt6 rules [guardAtom, guardProjAtom] checker (onlyAtom) sound (onlyAtom_sound)
@@ -234,9 +237,11 @@ a table selects roots: subproofs come from the library's rules ([guardAtom,
  pairSnd,
  freeN,
  parity,
- valueGuard]), enabled or not
+ valueGuard,
+ outsideImage]), enabled or not
 checker: a supplied checker over step A1's roots, sound by root and exact for step A1's library, through the compatibility adapter to the extended library (T9: exact for the table only where it enables guardAtom and guardProjAtom alone, whose certificates the two libraries accept alike)
 read from the graph's record: Cleap.Bridge.R1Tests.qt7.env, Cleap.Bridge.R1Tests.qt7.real (the joint readers are not rebuilt)
+witness: Cleap.Bridge.R1Tests.qt7.witness?, from the source's selection law, which does not apply to this body (it reads `let y := free; atoms; R` over one private number); generates nothing, so Cleap.Bridge.R1Tests.qt7.witness?_complete is not emitted
 claims: Cleap.Bridge.R1Tests.qt7.negSound (negSound), Cleap.Bridge.R1Tests.qt7.negCoversRules (coversRules), registered against Cleap.Bridge.R1Tests.qt7.negSpec, about the run Cleap.Bridge.R1Tests.qt7.negRun; refComplete is not registered (not proved for this table)
 added: [Cleap.Bridge.R1Tests.qt7.negChecker,
  Cleap.Bridge.R1Tests.qt7.negQuery,
@@ -247,7 +252,8 @@ added: [Cleap.Bridge.R1Tests.qt7.negChecker,
  Cleap.Bridge.R1Tests.qt7.negSound,
  Cleap.Bridge.R1Tests.qt7.negCoversRules,
  Cleap.Bridge.R1Tests.qt7.reply,
- Cleap.Bridge.R1Tests.qt7.replyAny]
+ Cleap.Bridge.R1Tests.qt7.replyAny,
+ Cleap.Bridge.R1Tests.qt7.witness?]
 -/
 #guard_msgs in
 #logic_neg_table qt7 rules [guardProjAtom]
@@ -286,7 +292,8 @@ error: #logic_neg_table: unknown rule `wrongFirst`: the library's rules are [gua
  pairSnd,
  freeN,
  parity,
- valueGuard]
+ valueGuard,
+ outsideImage]
 -/
 #guard_msgs in
 #logic_neg_table qt1 rules [guardAtom, wrongFirst]
@@ -319,21 +326,21 @@ error: Unknown identifier `Cleap.Bridge.G4Query.reply28`
 #logic_graph qr public p
 
 /--
-info: rollback: command `Cleap.Bridge.NegTableGen.elabLogicNegTable`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 10 declarations
+info: rollback: command `Cleap.Bridge.NegTableGen.elabLogicNegTable`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 11 declarations
 -/
 #guard_msgs in
 #e8_rollback command Cleap.Bridge.NegTableGen.elabLogicNegTable in
 #logic_neg_table qr rules [guardAtom, guardProjAtom]
 
 /--
-info: rollback: command `Cleap.Bridge.NegTableGen.elabLogicNegTable`: the injected kernel failure after its first declaration left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 10 declarations
+info: rollback: command `Cleap.Bridge.NegTableGen.elabLogicNegTable`: the injected kernel failure after its first declaration left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 11 declarations
 -/
 #guard_msgs in
 #e8_rollback command Cleap.Bridge.NegTableGen.elabLogicNegTable at "decl" in
 #logic_neg_table qr rules [guardAtom, guardProjAtom]
 
 /--
-info: rollback: command `Cleap.Bridge.NegTableGen.elabLogicNegTable`: the injected kernel failure after its first bundle left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 10 declarations
+info: rollback: command `Cleap.Bridge.NegTableGen.elabLogicNegTable`: the injected kernel failure after its first bundle left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 11 declarations
 -/
 #guard_msgs in
 #e8_rollback command Cleap.Bridge.NegTableGen.elabLogicNegTable at "bundle" in
@@ -357,9 +364,11 @@ a table selects roots: subproofs come from the library's rules ([guardAtom,
  pairSnd,
  freeN,
  parity,
- valueGuard]), enabled or not
-checker: the extended library's search, directed by the enabled roots in table order (step A4); exact for the table at an input where every enabled root's search is (guardAtom, guardProjAtom, guardProj, fail, guardJoint, letFree, valueGuard)
+ valueGuard,
+ outsideImage]), enabled or not
+checker: the extended library's search, directed by the enabled roots in table order (step A4); exact for the table at an input where every enabled root's search is (guardAtom, guardProjAtom, guardProj, fail, guardJoint, letFree, valueGuard, outsideImage)
 read from the graph's record: Cleap.Bridge.R1Tests.qr.env, Cleap.Bridge.R1Tests.qr.real (the joint readers are not rebuilt)
+witness: Cleap.Bridge.R1Tests.qr.witness?, from the source's selection law, which does not apply to this body (it reads `let y := free; atoms; R` over one private number); generates nothing, so Cleap.Bridge.R1Tests.qr.witness?_complete is not emitted
 claims: Cleap.Bridge.R1Tests.qr.negSound (negSound), Cleap.Bridge.R1Tests.qr.negCoversRules (coversRules), registered against Cleap.Bridge.R1Tests.qr.negSpec, about the run Cleap.Bridge.R1Tests.qr.negRun; refComplete is not registered (not proved for this table)
 added: [Cleap.Bridge.R1Tests.qr.negChecker,
  Cleap.Bridge.R1Tests.qr.negQuery,
@@ -370,9 +379,10 @@ added: [Cleap.Bridge.R1Tests.qr.negChecker,
  Cleap.Bridge.R1Tests.qr.negSound,
  Cleap.Bridge.R1Tests.qr.negCoversRules,
  Cleap.Bridge.R1Tests.qr.reply,
- Cleap.Bridge.R1Tests.qr.replyAny]
+ Cleap.Bridge.R1Tests.qr.replyAny,
+ Cleap.Bridge.R1Tests.qr.witness?]
 ---
-info: registration: command `Cleap.Bridge.NegTableGen.elabLogicNegTable`: recorded 10, types 0, source 0, auxiliaries 0, known 0, remainder 0
+info: registration: command `Cleap.Bridge.NegTableGen.elabLogicNegTable`: recorded 11, types 0, source 0, auxiliaries 0, known 0, remainder 0
   recorded Cleap.Bridge.R1Tests.qr.negChecker (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.R1Tests.qr.negCoversRules (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.R1Tests.qr.negQuery (Cleap.Meta.generatedProofExt)
@@ -383,6 +393,7 @@ info: registration: command `Cleap.Bridge.NegTableGen.elabLogicNegTable`: record
   recorded Cleap.Bridge.R1Tests.qr.negTable (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.R1Tests.qr.reply (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.R1Tests.qr.replyAny (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.R1Tests.qr.witness? (Cleap.Meta.generatedProofExt)
 -/
 #guard_msgs in
 #registration_check command Cleap.Bridge.NegTableGen.elabLogicNegTable in

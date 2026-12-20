@@ -1,5 +1,6 @@
 import Cleap.Bridge.GraphGenPair
 import Cleap.Bridge.ValRule
+import Cleap.Bridge.WitnessLaw
 import Cleap.Meta.NegClaim
 
 /-!
@@ -56,12 +57,13 @@ def libXNames : List (String × Name) :=
 absence library beside the value guard), each with the term of its root in the sum. -/
 def libNames : List (String × Term) :=
   libXNames.map (fun (l, c) => (l, Unhygienic.run `(Sum.inl $(mkCIdent c)))) ++
-    [("valueGuard", Unhygienic.run `(Sum.inr Cleap.Bridge.ValRule.ValRoot.valueGuard))]
+    [("valueGuard", Unhygienic.run `(Sum.inr Cleap.Bridge.ValRule.ValRoot.valueGuard)),
+      ("outsideImage", Unhygienic.run `(Sum.inr Cleap.Bridge.ValRule.ValRoot.outsideImage))]
 
 /-- The names the command emits for the query `q`. -/
 def tableNames (q : Name) : List Name :=
   [`negChecker, `negQuery, `negTable, `negSpec, `negRules, `negRun, `negSound, `negCoversRules,
-    `reply, `replyAny].map (q ++ ·)
+    `reply, `replyAny, `witness?, `witness?_complete].map (q ++ ·)
 
 /-- The declarations added on a selection of public numbers only (step M2; Fable's ruling 1 on M2,
 Q5): the input of the public context, named by the public binders in source order, and the
@@ -118,7 +120,7 @@ def checkerTerm (sup? : Option (Term × Term × Option Term)) : TermElabM (Term 
   | none => return (← `(Cleap.Bridge.ValRule.libXVChecker),
       "the extended library's search, directed by the enabled roots in table order (step A4); \
       exact for the table at an input where every enabled root's search is (guardAtom, \
-      guardProjAtom, guardProj, fail, guardJoint, letFree, valueGuard)")
+      guardProjAtom, guardProj, fail, guardJoint, letFree, valueGuard, outsideImage)")
   | some (f, h, hx?) =>
     let lib : Term ← `(Cleap.Bridge.NegTable.libA)
     let soundStmt ← `(∀ {Γ : Cleap.Source.Ctx} {a : Cleap.Source.Ty}
@@ -179,7 +181,6 @@ def runTable (q : Name) (rules : Array Name) (sup? : Option (Term × Term × Opt
   let named := match rc.kind with
     | .pair => [rc.ctx, rc.pub, rc.env, rc.body, rc.envReads, rc.pubTyped, rc.real, rc.realTyped,
         rc.realNodup, rc.envReal]
-    | .number => [rc.ctx, rc.pub, rc.body, rc.opened, rc.pubTyped]
     | .selection => [rc.ctx, rc.pubs, rc.body, rc.opened, rc.pubsTyped, rc.pubsNodup]
   for n in named do
     unless (← getEnv).contains n do
@@ -210,7 +211,7 @@ def runTable (q : Name) (rules : Array Name) (sup? : Option (Term × Term × Opt
         "the extended library's search, directed by the enabled roots in table order (step A4), \
         the supplied certificates tried first at each root and admitted only if they check; exact \
         for the table at an input where every enabled root's search is (guardAtom, guardProjAtom, \
-        guardProj, fail, guardJoint, letFree, valueGuard)")
+        guardProj, fail, guardJoint, letFree, valueGuard, outsideImage)")
     | none, _ => checkerTerm sup?
   let id (n : Name) : Ident := mkCIdent (q ++ n)
   let ri (n : Name) : Ident := mkCIdent n
@@ -227,23 +228,6 @@ def runTable (q : Name) (rules : Array Name) (sup? : Option (Term × Term × Opt
              env_real := $(ri rc.envReal), b := Cleap.Bridge.Graph.pairB $(ri rc.pub),
              env_dec := fun _ => rfl, typed := $(ri rc.pubTyped),
              exhaustive := some ⟨Cleap.Bridge.Graph.pairB_exhaustive $(ri rc.pub)⟩ }))
-      (bundle := true)
-  | .number =>
-    -- M1 (Fable's ruling): one free number at the public root, read by the number hole; the
-    -- evidence by `decide` and `rfl` (no joint readers exist to rebuild).
-    let realT ← `(Cleap.Bridge.PairEnvKit.Real.free (α := Cleap.Std.N.L)
-      Cleap.Bridge.PairEnvKit.Real.nil $(ri rc.pub))
-    let bT ← `(Cleap.Bridge.Graph.holeB Cleap.Std.N.L (a := .nat) $(ri rc.pub))
-    addGenDefT tableCmd (q ++ `negQuery)
-      (← `(Cleap.Bridge.NegTable.NegQuery [.nat] .nat))
-      (← `(Cleap.Bridge.NegTable.NegQuery.ofBinder
-           { S := $(ri rc.ctx), X := Cleap.Bridge.Graph.iface $(ri rc.pub),
-             env := fun _ σ => Cleap.Source.Env.cons (($bT).dec σ) Cleap.Source.Env.nil,
-             envReads := Cleap.Bridge.Graph.envReads_real $realT (by decide),
-             body := $(ri rc.body), real := $realT,
-             real_typed := by decide, real_nodup := by decide, env_real := fun _ => rfl,
-             b := $bT, env_dec := fun _ => rfl, typed := $(ri rc.pubTyped),
-             exhaustive := some ⟨Cleap.Bridge.Graph.holeB_exhaustive Cleap.Std.N.L $(ri rc.pub)⟩ }))
       (bundle := true)
   | .selection =>
     -- M2 (Fable's ruling 1 on M2, Q2): the query from the selection and the opened body alone; the
@@ -271,13 +255,25 @@ def runTable (q : Name) (rules : Array Name) (sup? : Option (Term × Term × Opt
       (← `(∀ $binders*, Cleap.Bridge.NegTable.Inp.env ($(id `input) $xs*) =
         Cleap.Bridge.Graph.Sel.extend $(id `sel) $penv Cleap.Source.Env.nil))
       (← `(fun $xs* => rfl))
+  -- R4.3 (Fable's ruling 1 on R4): value roots read the result through the image reader; where it
+  -- reads nothing of the body they certify no value. The ruling's refusal by name tripped step A4's
+  -- tables (value guard enabled over bodies with several private unknowns), so it is downgraded to
+  -- a message line, as the ruling allows.
+  let valueRules := seen.filter (· ∈ ["valueGuard", "outsideImage"])
+  let mut valueNote : Option MessageData := none
+  unless valueRules.isEmpty do
+    let shape ← instantiateMVars (← Term.elabTerm (← `(Cleap.Bridge.ValRule.readsImage ($(id `negQuery)).body)) none)
+    unless (← withTransparency .all (whnf shape)).isConstOf ``Bool.true do
+      valueNote := some m!"value rules: {valueRules} read the result through the image of the \
+        private unknown (`let y := free; guards; R`, with R the unknown, a public variable, zero or \
+        a successor of such); the body of `{q}` has another shape, so they certify no value here"
   addGenDefT tableCmd (q ++ `negTable)
     (← `(Cleap.Bridge.NegTable.Table Cleap.Bridge.ValRule.libXV.Root))
     (← `(⟨[$ctors,*], by decide⟩)) (bundle := true)
   addGenDefT tableCmd (q ++ `negSpec)
     (← match rc.kind with
       | .pair => `(KicsLean.Complement.Spec (Cleap.Source.Val (.pair .nat .nat)))
-      | .number | .selection => `(KicsLean.Complement.Spec (Cleap.Source.Val .nat)))
+      | .selection => `(KicsLean.Complement.Spec (Cleap.Source.Val .nat)))
     (← `($(id `negQuery).spec Cleap.Bridge.ValRule.libXV $(id `negTable))) (bundle := true)
   addGenDefT tableCmd (q ++ `negRules) (← `(Cleap.Bridge.NegReply.RuleSet $(id `negSpec)))
     (← `($(id `negQuery).rules Cleap.Bridge.ValRule.libXV $(id `negTable))) (bundle := true)
@@ -295,16 +291,41 @@ def runTable (q : Name) (rules : Array Name) (sup? : Option (Term × Term × Opt
       Cleap.Bridge.NegTable.Answer $(id `negChecker) $(id `negQuery) $(id `negTable) req _ rep))
     (← `(fun req rep => Cleap.Bridge.NegTable.reply $(id `negChecker) $(id `negQuery) $(id `negTable)
       req rep)) (bundle := true)
+  -- R4.4 (S8, S9; Fable's ruling 1 on R4 §2): the source of generated witnesses, from the
+  -- selection law read off the opened body; its completeness lemma where the law applies.
+  addGenDefT tableCmd (q ++ `witness?)
+    (← `(Cleap.Bridge.NegTable.WitnessSource $(id `negQuery).body))
+    (← `(Cleap.Bridge.WitnessLaw.source $(id `negQuery).body)) (bundle := true)
+  let lawE ← instantiateMVars (← Term.elabTerm
+    (← `(Cleap.Bridge.WitnessLaw.applies ($(id `negQuery)).body)) none)
+  let lawApplies := (← withTransparency .all (whnf lawE)).isConstOf ``Bool.true
+  if lawApplies then
+    addGenClaim tableCmd (q ++ `witness?_complete)
+      (← `(∀ (input : Cleap.Bridge.NegTable.Inp _),
+        Cleap.Bridge.NegTable.EnvTotal (Cleap.Bridge.NegTable.Inp.env input) →
+        ($(id `witness?) input = none ↔
+          ¬ ∃ v, Cleap.Source.Total v ∧
+            Cleap.Source.Derives (Cleap.Bridge.NegTable.Inp.env input) $(id `negQuery).body v)))
+      (← `(fun _ h => Cleap.Bridge.WitnessLaw.source_complete (by decide) h))
   addGenDefT tableCmd (q ++ `replyAny)
     (← `((req : Cleap.Bridge.NegTable.AnyRequest $(id `negQuery).body) →
       (rep : Cleap.Bridge.NegTable.RunReport $(id `ctx) $(id `L)) →
       Cleap.Bridge.NegTable.AnyAnswer $(id `negChecker) $(id `negQuery) $(id `negTable) req _ rep))
     (← `(fun req rep => Cleap.Bridge.NegTable.replyAny $(id `negChecker) $(id `negQuery)
-      $(id `negTable) req rep)) (bundle := true)
+      $(id `negTable) req rep $(id `witness?))) (bundle := true)
+  let env ← getEnv
+  let added := (tableNames q ++ (if rc.kind matches .selection then selectionNames q else [])).filter
+    env.contains
+  let witLine : MessageData := if lawApplies then
+      m!"witness: {q ++ `witness?}, generated from the source's selection law (the lower endpoint of \
+        the private unknown's interval, checked), passed to {q ++ `replyAny} after a supplied one; \
+        {q ++ `witness?_complete}: at a total input it returns nothing exactly when there is no result"
+    else
+      m!"witness: {q ++ `witness?}, from the source's selection law, which does not apply to this body \
+        (it reads `let y := free; atoms; R` over one private number); generates nothing, so \
+        {q ++ `witness?_complete} is not emitted"
   let recLine : MessageData := match rc.kind with
     | .pair => m!"read from the graph's record: {rc.env}, {rc.real} (the joint readers are not rebuilt)"
-    | .number => m!"read from the graph's record: one public number at {rc.pub}, of type {rc.pubTyped} \
-        (the realisation, one free number at that root, is derived here: no joint readers exist)"
     | .selection => m!"read from the graph's record: the selection {rc.pubs} and the opened body \
         {rc.body} (the query is built from them, NegQuery.ofNumSel: each public value on its root, \
         the environment the positive side's)"
@@ -314,10 +335,11 @@ def runTable (q : Name) (rules : Array Name) (sup? : Option (Term × Term × Opt
     enabled or not\n\
     checker: {chkDesc}\n\
     {recLine}\n\
-    claims: {q ++ `negSound} (negSound), {q ++ `negCoversRules} (coversRules), registered against \
+    {witLine}\n\
+    {match valueNote with | some n => m!"{n}\n" | none => m!""}claims: {q ++ `negSound} (negSound), {q ++ `negCoversRules} (coversRules), registered against \
     {q ++ `negSpec}, about the run {q ++ `negRun}; refComplete is not registered (not proved for \
     this table)\n\
-    added: {tableNames q ++ (if rc.kind matches .selection then selectionNames q else [])}"
+    added: {added}"
 
 /-- `#logic_neg_table q rules [r, …]`, optionally with a supplied checker. -/
 syntax (name := logicNegTable) "#logic_neg_table " ident &" rules " "[" ident,* "]"
@@ -381,6 +403,7 @@ def readRoot (e : Expr) : MetaM (Option (RootX ⊕ ValRoot)) := do
   if e.isAppOfArity ``Sum.inr 3 then
     let x ← withTransparency .all (whnf e.appArg!)
     if x.isConstOf ``Cleap.Bridge.ValRule.ValRoot.valueGuard then return some (.inr .valueGuard)
+    if x.isConstOf ``Cleap.Bridge.ValRule.ValRoot.outsideImage then return some (.inr .outsideImage)
   return none
 
 /-- The depth bound of the readers below: far above any table (eleven roots) or certificate a
@@ -462,6 +485,7 @@ def readCert (fuel : Nat) (e : Expr) : MetaM (Option (CertX ⊕ ValCert)) := do
   if e.isAppOfArity ``Sum.inr 3 then
     let x ← withTransparency .all (whnf e.appArg!)
     if x.isConstOf ``Cleap.Bridge.ValRule.ValCert.valueGuard then return some (.inr .valueGuard)
+    if x.isConstOf ``Cleap.Bridge.ValRule.ValCert.outsideImage then return some (.inr .outsideImage)
   return none
 
 /-- A list read off a term, by reduction, each element by `f`. -/
@@ -536,6 +560,8 @@ def certStx : CertX ⊕ ValCert → Term
   | .inl c => Unhygienic.run `((Sum.inl $(certStxX c) : Cleap.Bridge.ValRule.libXV.Cert))
   | .inr .valueGuard => Unhygienic.run
       `((Sum.inr Cleap.Bridge.ValRule.ValCert.valueGuard : Cleap.Bridge.ValRule.libXV.Cert))
+  | .inr .outsideImage => Unhygienic.run
+      `((Sum.inr Cleap.Bridge.ValRule.ValCert.outsideImage : Cleap.Bridge.ValRule.libXV.Cert))
 
 open Cleap.Bridge.NegTable (Status) in
 open Cleap.Bridge.AbsCases (CertX) in
@@ -561,7 +587,8 @@ open Cleap.Bridge.ValRule (ValCert) in
 /-- An absence status as syntax (a value as its syntax). -/
 def anyStatusStx : AnyStatus (CertX ⊕ ValCert) (Term × String) → Term
   | .absent c => Unhygienic.run `(Cleap.Bridge.NegTable.AnyStatus.absent $(certStx c))
-  | .hasResult (v, _) => Unhygienic.run `(Cleap.Bridge.NegTable.AnyStatus.hasResult $v)
+  | .hasResult (v, _) .supplied => Unhygienic.run `(Cleap.Bridge.NegTable.AnyStatus.hasResult $v .supplied)
+  | .hasResult (v, _) .generated => Unhygienic.run `(Cleap.Bridge.NegTable.AnyStatus.hasResult $v .generated)
   | .noRule => Unhygienic.run `(Cleap.Bridge.NegTable.AnyStatus.noRule)
   | .noCertificate => Unhygienic.run `(Cleap.Bridge.NegTable.AnyStatus.noCertificate)
   | .unattainable => Unhygienic.run `(Cleap.Bridge.NegTable.AnyStatus.unattainable)
@@ -604,7 +631,13 @@ def readAnyStatus (e : Expr) : MetaM (Option (AnyStatus (CertX ⊕ ValCert) (Ter
   let s := ``Cleap.Bridge.NegTable.AnyStatus
   let args := e.getAppArgs
   if n == s ++ `absent then return (← readCert readDepth args[2]!).map .absent
-  if n == s ++ `hasResult then return (← readVal readDepth args[2]!).map .hasResult
+  if n == s ++ `hasResult then
+    let p ← withTransparency .all (whnf args[3]!)
+    let prov : Option Cleap.Bridge.NegTable.Provenance :=
+      if p.isConstOf ``Cleap.Bridge.NegTable.Provenance.supplied then some .supplied
+      else if p.isConstOf ``Cleap.Bridge.NegTable.Provenance.generated then some .generated else none
+    let some prov := prov | return none
+    return (← readVal readDepth args[2]!).map (.hasResult · prov)
   if n == s ++ `noRule then return some .noRule
   if n == s ++ `noCertificate then return some .noCertificate
   if n == s ++ `unattainable then return some .unattainable

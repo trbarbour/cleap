@@ -1741,6 +1741,7 @@ def atomically (act : TermElabM Report) : Command.CommandElabM Unit :=
 def refuseUnnamed (q : Name) : TermElabM Unit := do
   let names ← leadingUnknowns q
   throwError m!"{graphCmd}: name the public binders: `#logic_graph {q} public x …`, each one of \
-    the leading unknowns {names.toList.map (·.eraseMacroScopes)} (position decides nothing)"
+    the leading unknowns {names.toList.map (·.eraseMacroScopes)} (position decides nothing); a \
+    request with no public binder is a closed request, which this command does not serve"
 
 end Cleap.Bridge.GraphGen

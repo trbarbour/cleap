@@ -120,13 +120,14 @@ cuts of the round, beside the outcome: none
 #logic_neg_show between.replyAny at31 full
 
 /-- **U3** (T4): at `(1, 3)` the value 4 is excluded by the value guard, and the absence request
-isn't certified: no rule of scope *no result* applies (the search is exact for this table). -/
+isn't certified absent: no rule of scope *no result* applies, and from step R4 on the reply carries
+the witness generated from the selection law (1, labelled generated). -/
 def at13 : AnyRequest between.negQuery.body := Request.any (between.input 1 3)
 def at13v4 : Request between.negQuery.body := Request.value (between.input 1 3) (.ofNat 4)
 
 theorem u3 :
     (between.reply at13v4 full).outcome.status = .certified (.inr .valueGuard) .notAsked ∧
-    (between.replyAny at13 full).outcome.status = .noRule := by
+    (between.replyAny at13 full).outcome.status = .hasResult (.ofNat 1) .generated := by
   refine ⟨by decide +kernel, by decide +kernel⟩
 
 /-- **T4, generally**: the command's absence search never returns a value-rule certificate. -/
@@ -281,7 +282,7 @@ cuts of the round, beside the outcome: none
 #logic_graph regH public x
 
 /--
-info: rollback: command `Cleap.Bridge.NegTableGen.elabLogicNegTable`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 10 declarations
+info: rollback: command `Cleap.Bridge.NegTableGen.elabLogicNegTable`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 14 declarations
 -/
 #guard_msgs in
 #e8_rollback command Cleap.Bridge.NegTableGen.elabLogicNegTable in

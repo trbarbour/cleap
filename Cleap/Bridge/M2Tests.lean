@@ -9,9 +9,9 @@ doc/TASK-M2.md. The client is `Cleap/Bridge/M2Client.lean`; this module states F
 runs T1 to T8.
 
 * **T1 (M2.0).** Before M2 the negative table refused `between` ("number graph has no record"); the
-  number route now writes a selection record for two or more public numbers with a private unknown
-  (Fable's rulings 1 and 2 on M2). Two public numbers and no private unknown stay refused, with
-  step M1's message (the boundary, kept so that M1's tests are unchanged).
+  number route now writes a selection record for every non-empty selection (step R4.1; until then
+  only for two or more public numbers with a private unknown): two public numbers and no private
+  unknown are accepted.
 * **F1 (M2.1).** The generated positive statements, by name.
 * **F2 (M2.3).** A result exists iff `lo ≤ hi`; the certified absence at `(3, 1)`.
 * **F3 (M2.3).** At `(1, 3)`: 0 and 4 excluded; 1, 2, 3 covered.
@@ -77,7 +77,7 @@ theorem exists_iff (lo hi : Nat) :
 
 /-- **F2, the replies**: a witnessed result at `(1, 3)`, a certified absence at `(3, 1)` by the joint
 contradiction under the private binding. -/
-theorem f2 : (between.replyAny at13 full).outcome.status = .hasResult (.ofNat 1) ∧
+theorem f2 : (between.replyAny at13 full).outcome.status = .hasResult (.ofNat 1) .generated ∧
     (between.replyAny at31 full).outcome.status = .absent (.inl (.letFree .guardJoint)) :=
   ⟨by decide +kernel, by decide +kernel⟩
 
@@ -127,7 +127,7 @@ theorem f5 : (between.replyAny at31 zero).outcome = (between.replyAny at31 full)
 example (v : Nat) : selGraph between.sel between.body (.ofNat 2, .ofNat 2, ()) (.ofNat v) ↔ v = 2 :=
   (between.graph_iff 2 2 v).trans ⟨fun h => Nat.le_antisymm h.2 h.1, fun h => h ▸ ⟨Nat.le_refl _, Nat.le_refl _⟩⟩
 example := between.coversAtRead 2 2 2 (by decide)
-theorem t2 : (between.replyAny at22 full).outcome.status = .hasResult (.ofNat 2) ∧
+theorem t2 : (between.replyAny at22 full).outcome.status = .hasResult (.ofNat 2) .generated ∧
     (between.reply at22v1 full).outcome.status = .certified (.inr .valueGuard) .notAsked ∧
     (between.reply at22v3 full).outcome.status = .certified (.inr .valueGuard) .notAsked :=
   ⟨by decide +kernel, by decide +kernel, by decide +kernel⟩
@@ -211,23 +211,20 @@ example : True :=
   let _ := between.replyAny (Request.any (.ofNat 2) : AnyRequest Cleap.Bridge.M1Client.bounded.negQuery.body) full
   trivial
 
-/-! ## T1: the boundary (two public numbers, no private unknown: no selection record) -/
+/-! ## T1: two public numbers and no private unknown, accepted since step R4.1 -/
 
 @[logic] def noPriv : N := let lo : N := free; let hi : N := free; atom!(lo ≤ hi) &> hi
 
 #guard_msgs (drop info) in
 #logic_graph noPriv public lo hi
 
-/--
-error: #logic_neg_table: `Cleap.Bridge.M2Tests.noPriv`'s number graph has no record: the negative request reads one public number, the query's first leading unknown and its only public binder (step M1), or one public pair (step G4)
--/
-#guard_msgs in
+#guard_msgs (drop info) in
 #logic_neg_table noPriv rules [letFree]
 
 /-! ## T8: the replies, verbatim -/
 
 /--
-info: has a result: 1 (a supplied witness, checked: a total value derived at the input)
+info: has a result: 1 (a witness generated from the source's selection law: the lower endpoint of the private unknown's interval; checked: a total value derived at the input)
 cuts of the round, beside the outcome: none
 -/
 #guard_msgs in
@@ -245,7 +242,7 @@ cuts of the round, beside the outcome: none
 #guard_msgs in
 #logic_neg_show between.reply at13v4 full
 /--
-info: has a result: 2 (a supplied witness, checked: a total value derived at the input)
+info: has a result: 2 (a witness generated from the source's selection law: the lower endpoint of the private unknown's interval; checked: a total value derived at the input)
 cuts of the round, beside the outcome: none
 -/
 #guard_msgs in
@@ -297,7 +294,7 @@ info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: the injected
 #logic_graph regS public lo hi
 
 /--
-info: rollback: command `Cleap.Bridge.NegTableGen.elabLogicNegTable`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 12 declarations
+info: rollback: command `Cleap.Bridge.NegTableGen.elabLogicNegTable`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 14 declarations
 -/
 #guard_msgs in
 #e8_rollback command Cleap.Bridge.NegTableGen.elabLogicNegTable in
@@ -320,9 +317,11 @@ a table selects roots: subproofs come from the library's rules ([guardAtom,
  pairSnd,
  freeN,
  parity,
- valueGuard]), enabled or not
-checker: the extended library's search, directed by the enabled roots in table order (step A4); exact for the table at an input where every enabled root's search is (guardAtom, guardProjAtom, guardProj, fail, guardJoint, letFree, valueGuard)
+ valueGuard,
+ outsideImage]), enabled or not
+checker: the extended library's search, directed by the enabled roots in table order (step A4); exact for the table at an input where every enabled root's search is (guardAtom, guardProjAtom, guardProj, fail, guardJoint, letFree, valueGuard, outsideImage)
 read from the graph's record: the selection Cleap.Bridge.M2Tests.regS.pubs and the opened body Cleap.Bridge.M2Tests.regS.body (the query is built from them, NegQuery.ofNumSel: each public value on its root, the environment the positive side's)
+witness: Cleap.Bridge.M2Tests.regS.witness?, generated from the source's selection law (the lower endpoint of the private unknown's interval, checked), passed to Cleap.Bridge.M2Tests.regS.replyAny after a supplied one; Cleap.Bridge.M2Tests.regS.witness?_complete: at a total input it returns nothing exactly when there is no result
 claims: Cleap.Bridge.M2Tests.regS.negSound (negSound), Cleap.Bridge.M2Tests.regS.negCoversRules (coversRules), registered against Cleap.Bridge.M2Tests.regS.negSpec, about the run Cleap.Bridge.M2Tests.regS.negRun; refComplete is not registered (not proved for this table)
 added: [Cleap.Bridge.M2Tests.regS.negChecker,
  Cleap.Bridge.M2Tests.regS.negQuery,
@@ -334,10 +333,12 @@ added: [Cleap.Bridge.M2Tests.regS.negChecker,
  Cleap.Bridge.M2Tests.regS.negCoversRules,
  Cleap.Bridge.M2Tests.regS.reply,
  Cleap.Bridge.M2Tests.regS.replyAny,
+ Cleap.Bridge.M2Tests.regS.witness?,
+ Cleap.Bridge.M2Tests.regS.witness?_complete,
  Cleap.Bridge.M2Tests.regS.input,
  Cleap.Bridge.M2Tests.regS.input_env]
 ---
-info: registration: command `Cleap.Bridge.NegTableGen.elabLogicNegTable`: recorded 12, types 0, source 0, auxiliaries 0, known 0, remainder 0
+info: registration: command `Cleap.Bridge.NegTableGen.elabLogicNegTable`: recorded 14, types 0, source 0, auxiliaries 0, known 0, remainder 0
   recorded Cleap.Bridge.M2Tests.regS.input (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.M2Tests.regS.input_env (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.M2Tests.regS.negChecker (Cleap.Meta.generatedProofExt)
@@ -350,14 +351,14 @@ info: registration: command `Cleap.Bridge.NegTableGen.elabLogicNegTable`: record
   recorded Cleap.Bridge.M2Tests.regS.negTable (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.M2Tests.regS.reply (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.M2Tests.regS.replyAny (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.M2Tests.regS.witness? (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.M2Tests.regS.witness?_complete (Cleap.Meta.generatedProofExt)
 -/
 #guard_msgs in
 #registration_check command Cleap.Bridge.NegTableGen.elabLogicNegTable in
 #logic_neg_table regS rules [letFree]
 
-/--
-info: client view of `Cleap.Bridge.M2Client.between`: exactly the 30 expected lines
--/
+/-- info: client view of `Cleap.Bridge.M2Client.between`: exactly the 32 expected lines -/
 #guard_msgs in
 #client_expect Cleap.Bridge.M2Client.between [
   "decl Cleap.Bridge.M2Client.between.body by `#logic_graph`",
@@ -389,7 +390,9 @@ info: client view of `Cleap.Bridge.M2Client.between`: exactly the 30 expected li
   "decl Cleap.Bridge.M2Client.between.snd by `#logic_graph_sound`",
   "decl Cleap.Bridge.M2Client.between.sndAt by `#logic_graph_sound`",
   "decl Cleap.Bridge.M2Client.between.soundAt by `#logic_graph_sound`",
-  "decl Cleap.Bridge.M2Client.between.soundAtRead by `#logic_graph_sound`"]
+  "decl Cleap.Bridge.M2Client.between.soundAtRead by `#logic_graph_sound`",
+  "decl Cleap.Bridge.M2Client.between.witness? by `#logic_neg_table`",
+  "decl Cleap.Bridge.M2Client.between.witness?_complete by `#logic_neg_table`"]
 
 /-! ## Axioms -/
 
