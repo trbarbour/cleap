@@ -917,8 +917,10 @@ unit `u` of `f`'s lift that takes a supply, `u.summary : Summary` (the unit's ow
 supply), `u.origins` (each identity's originating binding, V16.5), and for each lifted lambda `i` of
 the unit, `u.lam<i>.summary` (its body, at the lambda's own supply: a lifted closure takes one
 supply per application, D27, so its paths are rebased by the application, like a named callee's,
-Fable's ruling on V16) and `u.lam<i>.origins` (the originating bindings of the lambda's own uses,
-which `u.origins` does not hold). Identities are positions in the unit's records, in the order the lifter
+Fable's ruling on V16), `u.lam<i>.origins` (the originating bindings of the lambda's own uses,
+which `u.origins` does not hold) and `u.lam<i>.supply` (where the value takes its supply from, as
+the lifter recorded it where it built the value: `SupplyMode.fresh` for every lifted lambda and
+under-applied call, step V17.3). Identities are positions in the unit's records, in the order the lifter
 allocated them. The walker `summaryOf` (`Cleap.Bridge.V10Tests`) stays a test oracle; T4 of the brief
 compares the two. A unit that hands a site to a function value with no name here is refused by
 name: no partial summary is emitted. -/
@@ -989,6 +991,18 @@ def originsE (os : List (List Nat × String)) : MetaM Expr := do
   let ty ← mkAppM ``Prod #[← mkAppM ``List #[mkConst ``Nat], mkConst ``String]
   mkListLit ty (← os.mapM fun (i, o) => mkAppM ``Prod.mk #[mkNatListE i, mkStrLit o])
 
+/-- The supply mode of lambda `i` of unit `u`, as the lifter recorded it where it built the value
+(step V17.3, R5). An absent record means the provenance this route needs is not available (R8). -/
+def supplyModeE (u : Name) (i : Nat) (rec : Cleap.Meta.LiftSummary) : MetaM Expr := do
+  match rec.lamSupply.find? (·.1 == i) with
+  | some (_, .perApplication) => pure (mkConst ``SupplyMode.fresh)
+  | some (_, .captured) =>
+    refuseSum m!"lambda {i} of `{u}` is recorded as capturing a sub-supply, but the record carries \
+      no capture path: the provenance a `captured` mode needs is not available (step V17.3)"
+  | none =>
+    refuseSum m!"the lift of `{u}` recorded no supply mode for its lambda {i}: the provenance this \
+      route needs is not available (step V17.3); lift the definition again"
+
 /-- Adds one generated data declaration and records it. A name that exists is refused. -/
 def addGenData (n : Name) (ty val : Expr) : MetaM Unit := do
   if (← getEnv).contains n then
@@ -1024,6 +1038,7 @@ def emitSummaries (f : Name) : MetaM (Array Name) := do
       let ln := u ++ Name.mkSimple s!"lam{i}"
       decls := decls.push (ln ++ `summary, sumTy, ← summaryE lsum)
       decls := decls.push (ln ++ `origins, oTy, ← originsE los)
+      decls := decls.push (ln ++ `supply, mkConst ``SupplyMode, ← supplyModeE u i rec)
   for (n, ty, v) in decls do addGenData n ty v
   return decls.map (·.1)
 

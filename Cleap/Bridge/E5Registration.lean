@@ -1218,6 +1218,39 @@ info: registration: command `Cleap.Meta.PairGen.elabLogicSummary`: recorded 2, t
 #registration_check command Cleap.Meta.PairGen.elabLogicSummary in
 #logic_summary e5addTwo
 
+-- `#logic_summary` on a lift with a lifted lambda (step V17.3): the lambda's supply mode is a
+-- recorded generated declaration too.
+/-- A higher-order function: two applications of its parameter. -/
+@[logic] def e5twice (f : N → N) (x : N) : N := f (f x)
+
+/-- A lifted lambda drawing a choice, handed to `e5twice`. -/
+@[logic] def e5useTwice (x : N) : N := e5twice (fun y => N.succ y <|> N.zero) x
+
+/--
+info: rollback: command `Cleap.Meta.PairGen.elabLogicSummary`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 5 declarations
+-/
+#guard_msgs in
+#e8_rollback command Cleap.Meta.PairGen.elabLogicSummary in
+#logic_summary e5useTwice
+
+/--
+info: [Cleap.Bridge.E5Registration.e5useTwice.summary,
+ Cleap.Bridge.E5Registration.e5useTwice.origins,
+ Cleap.Bridge.E5Registration.e5useTwice.lam0.summary,
+ Cleap.Bridge.E5Registration.e5useTwice.lam0.origins,
+ Cleap.Bridge.E5Registration.e5useTwice.lam0.supply]
+---
+info: registration: command `Cleap.Meta.PairGen.elabLogicSummary`: recorded 5, types 0, source 0, auxiliaries 0, known 0, remainder 0
+  recorded Cleap.Bridge.E5Registration.e5useTwice.origins (Cleap.Meta.generatedExt)
+  recorded Cleap.Bridge.E5Registration.e5useTwice.summary (Cleap.Meta.generatedExt)
+  recorded Cleap.Bridge.E5Registration.e5useTwice.lam0.origins (Cleap.Meta.generatedExt)
+  recorded Cleap.Bridge.E5Registration.e5useTwice.lam0.summary (Cleap.Meta.generatedExt)
+  recorded Cleap.Bridge.E5Registration.e5useTwice.lam0.supply (Cleap.Meta.generatedExt)
+-/
+#guard_msgs in
+#registration_check command Cleap.Meta.PairGen.elabLogicSummary in
+#logic_summary e5useTwice
+
 /--
 info: rollback: command `Cleap.Meta.PairGen.elabLogicDeriveClaims`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 5 declarations
 -/
