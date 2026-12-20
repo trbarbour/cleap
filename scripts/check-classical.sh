@@ -118,7 +118,8 @@ migrated=(
   # Step G8 (doc/TASK-G8.md): a projection in a result; two private binders.
   'Cleap/Bridge/G8Client.lean' 'Cleap/Bridge/G8Privs.lean' 'Cleap/Bridge/G8Tests.lean'
   # Step G9 (doc/TASK-G9.md): dependent bindings; a readable theorem for two witnesses.
-  'Cleap/Bridge/G9Read.lean' 'Cleap/Bridge/G9Observe.lean'
+  'Cleap/Bridge/G9Read.lean' 'Cleap/Bridge/G9Observe.lean' 'Cleap/Bridge/G9Dep.lean' 'Cleap/Bridge/G9Client.lean'
+  'Cleap/Bridge/DetBind.lean' 'Cleap/Bridge/DetTrack.lean' 'Cleap/Bridge/GraphTele.lean' 'Cleap/Bridge/ChoiceBind.lean'
   # Step NEG3 (doc/TASK-NEG3.md): what a complement is.
   'KicsLean/Complement.lean' 'Cleap/Meta/NegClaim.lean' 'Cleap/Bridge/NEG3Complement.lean'
   # Step NEG4 (doc/TASK-NEG4.md): certified negative answers, absence, the runtime atom.

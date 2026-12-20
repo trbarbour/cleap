@@ -601,7 +601,7 @@ def runGraphJoint (q : Name) (named : List (Name × Nat)) (src : Expr) : TermEla
   let teleText : MessageData := MessageData.joinSep (privJ.map fun jr =>
     if jr.det then m!"a deterministic binding (its one value, `Real.det`)" else holeText jr) ", "
   let privText := if useTele privJ then
-      m!"{privJ.length}, as one telescope in binding order: {teleText} (realised by \
+      m!"{privJ.length} bindings, as one telescope in binding order: {teleText} (realised by \
         `realises_tele`: the free values on distinct roots in one merge; step G9)"
     else match jp.binds[m]?, jp.binds[m + 1]? with
     | none, _ => m!"none"
