@@ -1,6 +1,9 @@
 import Cleap.Bridge.PairSourceLemma
 import Cleap.Bridge.PairComplete
-import Cleap.Tests.OpenAnswer
+import KicsLean.OpenAnswer
+import Cleap.Std.Peano
+import Cleap.Std.Ground
+import KicsLean.Numerals
 
 /-!
 # Cleap.Bridge.PairFrame: read sets, locality, merging by roots, and `Glue` (steps P9.1, P9.2)
@@ -180,7 +183,6 @@ theorem reads_B {S : TypingCtx} {K : Roots} {t : KicsLean.Bool.L} (h : BSupp K t
 /-- The generated Peano numbers read what their reference terms read. -/
 theorem reads_TN {S : TypingCtx} {K : Roots} {t : Cleap.Tests.N.L} (h : Supp K t.toRef) :
     Reads S K t := fun σ₁ σ₂ _ _ ha => by
-  rw [Cleap.Tests.OpenAnswer.sem_eq, Cleap.Tests.OpenAnswer.sem_eq]
   show (N.L.sem σ₁ t.toRef).map _ = (N.L.sem σ₂ t.toRef).map _
   rw [sem_agree_N ha h]
 

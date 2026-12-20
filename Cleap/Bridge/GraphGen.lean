@@ -1,5 +1,6 @@
 import Cleap.Meta.PairGen
 import Cleap.Bridge.Graph
+import Cleap.Bridge.Binder
 
 /-!
 # Cleap.Bridge.GraphGen: the generated graph of one query, in three requests (steps G1.3, G2, G3)
@@ -724,26 +725,14 @@ def atomically (act : TermElabM MessageData) : Command.CommandElabM Unit :=
     let msg ← Command.liftTermElabM act
     logInfo msg
 
-@[command_elab logicGraph] def elabLogicGraph : Command.CommandElab := fun stx => do
-  let q ← Command.liftTermElabM (queryOf stx[1])
-  if stx[2].isNone then
-    let names ← Command.liftTermElabM (leadingUnknowns q)
-    throwError m!"{graphCmd}: name the public binders: `#logic_graph {q} public x …`, each one of \
-      the leading unknowns {names.toList.map (·.eraseMacroScopes)} (position decides nothing)"
-  let xs := stx[2][1].getArgs.map (·.getId)
-  atomically (runGraph q xs)
+-- The commands' elaborators are in `Cleap/Bridge/GraphGenPair.lean` since step G6.3: one per command,
+-- dispatching on the public binders' types (`#logic_graph`) and on the route it recorded (the other
+-- two). This module holds the number route (`runGraph`, `runSound`, `runCovers`).
 
-@[command_elab logicGraphSound] def elabLogicGraphSound : Command.CommandElab := fun stx => do
-  let q ← Command.liftTermElabM (queryOf stx[1])
-  atomically (runSound q)
-
-@[command_elab logicGraphCovers] def elabLogicGraphCovers : Command.CommandElab := fun stx => do
-  let q ← Command.liftTermElabM (queryOf stx[1])
-  let sched? ← if stx[2].isNone then pure none
-    else do
-      let n ← Command.liftTermElabM
-        (realizeGlobalConstNoOverloadWithInfo (TSyntax.mk (ks := `ident) stx[2][1]))
-      pure (some n)
-  atomically (runCovers q sched?)
+/-- The number route's refusal of a request that names no public binder. -/
+def refuseUnnamed (q : Name) : TermElabM Unit := do
+  let names ← leadingUnknowns q
+  throwError m!"{graphCmd}: name the public binders: `#logic_graph {q} public x …`, each one of \
+    the leading unknowns {names.toList.map (·.eraseMacroScopes)} (position decides nothing)"
 
 end Cleap.Bridge.GraphGen

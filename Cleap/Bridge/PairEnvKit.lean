@@ -1,7 +1,11 @@
 import Cleap.Bridge.PairEnvGuard
-import Cleap.Bridge.Capability
+import Cleap.Bridge.Statement
+import Cleap.Bridge.BitType
 import Cleap.Bridge.Encoding
-import Cleap.Tests.OpenAnswer
+import KicsLean.OpenAnswer
+import Cleap.Std.Peano
+import Cleap.Std.Ground
+import KicsLean.Numerals
 
 /-!
 # Cleap.Bridge.PairEnvKit: per-field evidence for the generated environment rule (steps V9.3, V9.4)
@@ -132,11 +136,16 @@ theorem num_onto : ∀ g, matchesTypeCode .nat g = true → ∃ k, g = num k
     obtain ⟨k, rfl⟩ := num_onto g h
     exact ⟨k + 1, rfl⟩
 
+/-- A numeral matches the type code `nat` (moved from the example `Cleap.Tests.OpenAnswer`, G6.3). -/
+theorem num_matchesTypeCode : ∀ k, KicsLean.matchesTypeCode .nat (KicsLean.Tests.Milestone.num k) = true
+  | 0 => rfl
+  | k + 1 => num_matchesTypeCode k
+
 instance : HoleScalar Cleap.Tests.N.L N .nat where
   code := .nat
   hole := Cleap.Tests.N.L.hole
   gr u := num (Cleap.Tests.N.L.toVal u)
-  gr_matches _ := Cleap.Tests.OpenAnswer.num_matchesTypeCode _
+  gr_matches _ := num_matchesTypeCode _
   sem_hole σ₁ σ₂ i h := by
     show Sem.map Cleap.Tests.N.L.ofVal (Sem.ofOption (N.L.decode (σ₁ i))) =
       Sem.map Cleap.Tests.N.L.ofVal (Sem.ofOption (N.L.decode (σ₂ i)))

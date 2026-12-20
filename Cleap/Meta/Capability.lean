@@ -1340,6 +1340,12 @@ an argument is the lift), with its module and its scope:
 * **local** (`local instance`, `attribute [local instance]`): this module's section only, so it
   cannot reach another client; reported, never flagged.
 
+**The owner's bridge part** (step G6.3, Fable's ruling; an amendment of J4 for review): an exported
+instance from one of the owner's `bridgeModules` is not flagged when its class is declared in a
+reusable-bridge module of the inventory (the proof-side `HoleScalar` of the pair readers); it is
+reported as the owner's bridge part. An instance of any other library class there is flagged as
+before, and a `bridgeModules` entry that is not a reusable-bridge module fails the scan.
+
 A runtime class is a class declared in a library module of the inventory (not the toolchain). The
 scan reads the instance extension's entries module by module (so scoped instances of imported modules,
 inactive here, are seen), and this module's entries. Where two clients can't share one environment,
@@ -1369,11 +1375,13 @@ structure OwnerFinding where
   scope : InstScope
   /-- Exported from a module outside the owner's: a violation. -/
   flagged : Bool
+  /-- Exported from the owner's bridge part, for a bridge-declared class (step G6.3). -/
+  bridgePart : Bool := false
   deriving Inhabited, Repr
 
 /-- How a finding is written. -/
 def OwnerFinding.describe (f : OwnerFinding) (here : Name) : String :=
-  s!"{if f.flagged then "OUTSIDE THE OWNER" else if f.scope matches .local then "local, not flagged" else "owner's"}: `{f.inst}`, a {f.scope.describe} instance of `{f.cls}` for the owned lift `{f.lift}`, from the module `{f.module.getD here}`"
+  s!"{if f.flagged then "OUTSIDE THE OWNER" else if f.scope matches .local then "local, not flagged" else if f.bridgePart then "owner's bridge part" else "owner's"}: `{f.inst}`, a {f.scope.describe} instance of `{f.cls}` for the owned lift `{f.lift}`, from the module `{f.module.getD here}`"
 
 /-- The instances of an environment: name, declaring module (`none`: this one), scope. -/
 def instancesWithScope (env : Environment) : Array (Name × Option Name × InstScope) := Id.run do
@@ -1400,13 +1408,27 @@ def instancesWithScope (env : Environment) : Array (Name × Option Name × InstS
         out := out.push (n, none, .local)
   return out
 
+/-- **The owner scan's decision** for one instance (J4; step G6.3): `(flagged, bridgePart)` for an
+instance declared in `home`, of the given scope, whose class is or isn't declared in a reusable-bridge
+module. Pure, so its cases are tested without declaring a bad instance (`Cleap/Bridge/G6Tests.lean`). -/
+def ownerDecision (o : LiftOwner) (home : Name) (scope : InstScope) (bridgeClass : Bool) :
+    Bool × Bool :=
+  let bridgePart := !o.modules.contains home && o.bridgeModules.contains home && bridgeClass
+  (!(scope matches .local) && !o.modules.contains home && !bridgePart, bridgePart)
+
 /-- **The owner scan** (J4): every instance of a runtime class on an owned lift, flagged when exported
 from a module outside its owner's. Sorted by instance name. -/
 def ownerScan : MetaM (Array OwnerFinding) := do
   let env ← getEnv
   let lib := Cleap.Meta.Inventory.librarySet
+  let bridge : NameSet := Cleap.Meta.Inventory.bridgeModules.foldl (·.insert ·.1) {}
+  for o in liftOwners do
+    for m in o.bridgeModules do
+      unless bridge.contains m do
+        throwError "owner scan: `{m}`, listed as the bridge part of the owner of `{o.type}`, is not a reusable-bridge module of the inventory (step G6.3)"
   let isRuntimeClass (c : Name) : Bool :=
     isClass env c && (moduleOf? env c).any lib.contains
+  let isBridgeClass (c : Name) : Bool := (moduleOf? env c).any bridge.contains
   let mut out : Array OwnerFinding := #[]
   for (n, m?, scope) in instancesWithScope env do
     let some ci := env.find? n | continue
@@ -1422,8 +1444,8 @@ def ownerScan : MetaM (Array OwnerFinding) := do
       let L := liftedTypeName o.type
       if heads.contains L then
         let home := m?.getD env.mainModule
-        let flagged := !(scope matches .local) && !o.modules.contains home
-        out := out.push { inst := n, cls, lift := L, module := m?, scope, flagged }
+        let (flagged, bridgePart) := ownerDecision o home scope (isBridgeClass cls)
+        out := out.push { inst := n, cls, lift := L, module := m?, scope, flagged, bridgePart }
   return out.qsort (·.inst.lt ·.inst)
 
 /-- `#logic_owner_scan`: the owner scan of this environment; fails on an instance outside its owner.

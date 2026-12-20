@@ -326,11 +326,11 @@ def instHyps (n : Name) : MetaM (List Name) := do
     return out.toList
 
 /-- The owner's instances on `lift`: the owner scan's findings for it that are not flagged and not
-local. -/
+local, and not from the owner's bridge part (step G6.3: proof-side classes, outside the contract). -/
 def ownerInstances (lift : Name) : MetaM (List InstFact) := do
   let mut out : Array InstFact := #[]
   for f in ← Cleap.Meta.ownerScan do
-    if f.lift == lift && !f.flagged && !(f.scope matches .local) then
+    if f.lift == lift && !f.flagged && !f.bridgePart && !(f.scope matches .local) then
       out := out.push { inst := f.inst, cls := f.cls, hyps := ← instHyps f.inst }
   return out.toList
 

@@ -2354,6 +2354,26 @@ Follows `doc/TASK-G5.md`; report `doc/reports/REPORT-G5.md`. G5.0 to G5.4 comple
 | The pair shape, by hand, with asymmetric data | B3 | `G5Pair.soundAtP`, `coversAtP`, `covers22`, `covers33`, `not_graph11`, `refused11` |
 | G4's tutorial and tests unchanged | T4 | full build (`G4Tutorial`, `G4Query` untouched) |
 
+## 124. Step G6 (TASK-G6.md): one representation of a public binder
+
+Follows `doc/TASK-G6.md`; report `doc/reports/REPORT-G6.md`. G6.1 to G6.5 complete; one elaborator per graph command; G6.5 and T2 by hand. The owner-scan amendment (REPORT-G6 F4) amends E5.2's J4 and awaits Tim's confirmation.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| A typed binder: footprint, decoder with agreement, realiser with typing, decoding and frame laws | U1, D1, G6.1 | `Binder.Binder` |
+| A binder per pick; composition by disjoint footprints | U1, D1, G6.1 | `Binder.Binders`, `Binders.Disjoint`, `setAll_frame`, `setAll_typed`, `dec_setAll`, `dom_setAll` |
+| Soundness and coverage of a selection of binders | D2, G6.2 | `Binder.soundAt_binders`, `coversAt_binders`, `coversAt_binders_dec`; `GraphPair.soundAt_env`, `coversAt_env` over any representation |
+| The number and pair routes as instances; G3's and G4's statements as corollaries, unchanged | U3, D1, D2, G6.2, T5 | `numB`, `NumSel.binders`, `queryN_eq_envQuery` (`rfl`), `soundAtN`, `coversAtN`; `holeB`, `pairB`, `pairBinders`, `coversAt_pair`; generated `soundAt`/`coversAt` of G3, G4, G5 (full build) |
+| The pair readers out of the examples; no library module classified with the examples by an import | U4, G6.3, criterion 1 | `Cleap/Meta/Inventory.lean` (bridge); `BitType`; `lake exe inventory` |
+| An owner's bridge part for bridge classes (amends J4; Tim to confirm) | G6.3 (Fable ruling) | `LiftOwner.bridgeModules`, `ownerDecision`, `OwnerFinding.bridgePart`; `G6Tests` (`prodDecision`, negative pin) |
+| No bridge-class data in the graph claims | G6.3 (Fable ruling) | generated `q.env` from `pairAt`; `G6Tests` (`reachedConsts` pins) |
+| One elaborator per graph command, dispatch on the binder type; a recognised request gives its proof's error | U5, G6.4, T3 | `GraphGenPair.elabLogicGraph`, `elabLogicGraphSound`, `elabLogicGraphCovers`, `graphRouteExt`, `jointPartsFor`; `G6Tests` T3; `G5Pair` (prefix) |
+| A failed graph request advertises no graph capability; the sibling claim stays | U6, T4 | `Atomic.checkpoint "readers"`; `G6Tests` T4; `E8Rollback.injectionPoints` |
+| Both import orders give the same messages | T1 | `G6OrderA`, `G6OrderB`; `scripts/test-checks.sh` §11 |
+| A number binder with a pair result; a pair binder with a number result | T2 | `G6T2.A` (`soundAtA`, `coversAtA`, `covers37`, `refused17`), `G6T2.B` (`soundAtB`, `coversAtB`, `covers5`, `refused2`) |
+| A number and a pair input in one query, asymmetric data; the commands still refuse mixed inputs | D3, G6.5, U7 | `G6Mixed` (`soundAtM`, `coversAtM`, `covers2`, `refused5`); `G6OrderA`/`B` (`qm` refused) |
+| Registration and injected failures for every remaining elaborator | criterion 3 | `E8Rollback.multiDeclarationGenerators`, `E5Registration`, `E9Tests`; `Audit/Registration.lean` (`exampleGeneratorModules` holds only R1's `NegTableGen`) |
+
 ## 125. Step V16 (TASK-V16.md): a closure's description emitted with the lift; an allocation traced through instantiation
 
 V16.1 to V16.5 complete; `doc/reports/REPORT-V16.md`. No statement of step V13 or V15 weakened (T6). Fable's ruling of 20 December (no escalation): a closure the lifter builds is rebased, bound like a named callee (`bindRebased`); T4 is two checks, an identity equation (T4a) and a semantic conformance (T4b).
