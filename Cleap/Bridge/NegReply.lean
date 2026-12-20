@@ -15,8 +15,8 @@ doc/TASK-G4.md M7, M9, C6, C7; Fable's ruling on G4 (4a, 4d).
 * **The reply to a negative request** (`NegReply`, M9): three outcomes told apart by type. An
   *excluded* observation carries a direct refutation of the graph (NEG3's graph validity); a
   *certified* negative answer carries a named rule (`RuleSet`) and the proof of that rule
-  (NEG4's evidence validity); an *unanswered* request carries why: no rule applies, or the run was
-  cut (the cut event of the round). An excluded observation is not a certified answer
+  (NEG4's evidence validity); an *unanswered* request carries why: no rule applies (with the proof),
+  or no certificate was found (since step R1; the cut reason of step G4 moved beside the reply). An excluded observation is not a certified answer
   (`NegReply.no_certified`; the tests show one without the other).
 
 Not about any query; `Cleap/Bridge/G4Query.lean` instantiates it at the public pair.
@@ -89,13 +89,6 @@ end Absence
 
 /-! ## The reply to a negative request (M9) -/
 
-/-- **Why a negative request is unanswered.** -/
-inductive Unanswered where
-  /-- No declared negative rule applies. -/
-  | noRule
-  /-- The run was cut (fuel or budget) before the request was decided: the round's cut event. -/
-  | cut (e : KicsLean.Graph.CutEvent)
-
 /-- **A named rule set** of a specification: rule names, what each rule establishes, and that each
 establishes the declared negative evidence. A certified reply names a rule and proves *that* rule
 (Codex review of PR 221). -/
@@ -106,6 +99,23 @@ structure RuleSet {γ : Type} (S : Spec γ) where
   holds : R → Valuation → γ → Prop
   /-- Each rule establishes the declared negative evidence. -/
   sound : ∀ r ρ v, holds r ρ v → S.negEv ρ v
+  /-- **Each rule reads only the interface** (step R1, P2 of doc/TASK-R1.md): where the list of
+  rules that apply is part of a reply, each rule is invariant, not only their disjunction. -/
+  invariant : ∀ r v, S.iface.Invariant (holds r · v)
+
+/-- **Why a negative request is unanswered** (since step R1, P7 of doc/TASK-R1.md), each reason
+with what makes it true:
+
+* `noRule`: no rule of the set holds here (a complete check of the table at this input, or a direct
+  proof). Weaker than refutation completeness, and named differently.
+* `noCertificate`: the checker returned nothing. It says nothing about the rules.
+
+Step G4's `cut` reason is gone: in R1 an outcome comes from the checker at the input, never from the
+search, so a cut is reported beside the outcome (`Cleap.Bridge.NegTable.Answer`), not as its
+reason. It returns, with its membership in the run's report, with a negative search. -/
+inductive Unanswered {γ : Type} {S : Spec γ} (rs : RuleSet S) (ρ : Valuation) (v : γ) : Type where
+  | noRule (h : ∀ r, ¬ rs.holds r ρ v)
+  | noCertificate
 
 /-- **The reply to a negative request** about the observation `v` at the public assignment `ρ`
 (M9), against the named rules `rs`. Three outcomes, told apart by type:
@@ -114,14 +124,14 @@ structure RuleSet {γ : Type} (S : Spec γ) where
   declared rules.
 * `certified`: a rule, with the proof of that rule (so of the declared negative evidence: evidence
   validity, NEG4).
-* `unanswered`: no answer, and why (no rule; or a cut).
+* `unanswered`: no answer, and why (no rule holds, with the proof; or no certificate found).
 
 The constructors carry their proofs, so a reply cannot claim more than it holds, and a certified
 reply cannot name a rule that does not apply. -/
 inductive NegReply {γ : Type} (S : Spec γ) (rs : RuleSet S) (ρ : Valuation) (v : γ) : Type where
   | excluded (hv : S.obs v) (h : ¬ S.graph ρ v)
   | certified (rule : rs.R) (hv : S.obs v) (h : rs.holds rule ρ v)
-  | unanswered (why : Unanswered)
+  | unanswered (why : Unanswered rs ρ v)
 
 namespace NegReply
 

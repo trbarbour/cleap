@@ -270,6 +270,24 @@ theorem coversRules_ofEvidence (S : Spec Unit) (ho : S.obs ()) :
   rintro ⟨⟩ - ρ ⟨σ, hA, hag⟩ hn
   exact (Run.ofEvidence S ho).rel_of_mem rfl rfl hA hag ((S.negEv_invariant ()).iff hag |>.mp hn)
 
+/-- **The run of the declared evidence, at every observation** (step R1, Fable's ruling 1 item 2):
+the generalisation of `Run.ofEvidence` to any specification. At each observation `v`, one full
+result whose residual is the declared negative evidence at `v`. -/
+def Run.ofNegEv (S : Spec γ) : Run S false where
+  results r := ∃ v, S.obs v ∧ r = ⟨v, 0, fun σ => S.negEv σ v, Option.none⟩
+  obs_full _ h _ := by obtain ⟨v, hv, rfl⟩ := h; exact hv
+
+/-- The run of the declared evidence is negatively sound. -/
+theorem negSound_ofNegEv (S : Spec γ) : NegSound (Run.ofNegEv S) := by
+  rintro _ ⟨v, -, rfl⟩ - σ - hs
+  exact hs
+
+/-- The run of the declared evidence covers the rules. -/
+theorem coversRules_ofNegEv (S : Spec γ) : NegCoversRules (Run.ofNegEv S) := by
+  intro v hv ρ ⟨σ, hA, hag⟩ hn
+  exact (Run.ofNegEv S).rel_of_mem (res := ⟨v, 0, fun σ => S.negEv σ v, Option.none⟩) ⟨v, hv, rfl⟩
+    rfl hA hag ((S.negEv_invariant v).iff hag |>.mp hn)
+
 /-- **N9, generally.** A specification with no negative rules (its declared negative evidence is
 nowhere true) gives no negative answer from any negatively sound run, whatever its graph: an empty
 search of the positive rules is no negative evidence. -/
