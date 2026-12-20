@@ -52,10 +52,9 @@ info: #logic_graph_covers Cleap.Bridge.E11Client.plus at `Cleap.Bridge.defaultSc
 #guard_msgs (drop info) in
 #logic_neg_table plus rules [guardAtom, letFree]
 
-/-- The two ground numerals agree: `num` (the runtime's) and `gn` (the pairing theory's). -/
-theorem num_eq_gn : ∀ k, num k = gn k
-  | 0 => rfl
-  | k + 1 => by simp only [num, gn, num_eq_gn k]
+/-- The two ground numerals agree: `num` (the runtime's) and `gn` (the pairing theory's). Since step
+E12.2 `gn` is a synonym of `num`, so the proof is `rfl`; until then it was by induction. -/
+theorem num_eq_gn : ∀ k, num k = gn k := fun _ => rfl
 
 /-- `num` reads back as its number. -/
 example (k : Nat) : KicsLean.N.L.decode (num k) = some k := KicsLean.N.L.decode_num k
