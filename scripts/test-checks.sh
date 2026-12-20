@@ -164,9 +164,22 @@ set -e
 [ "$rc" -ne 0 ] || fail "the registration check accepted a generator that leaves a declaration unrecorded (C1)"
 grep -qF "REMAINDER e5c1Left" <<<"$out" \
   || fail "the registration check did not name the unrecorded declaration (C1): $out"
+# Since step E9.1 `#registration_complete` runs in Cleap/Bridge/E9Tests.lean, which imports the fixtures
+# of the generator modules outside the library list too. A scratch copy of the library's fixtures
+# gets those imports, the one fixture E9Tests holds, and the completeness check at its end.
+e9_complete() {
+  { echo 'import Cleap.Bridge.G4Query'; echo 'import Cleap.Bridge.B8Client'; cat; cat <<'LEAN'
+
+#registration_check command Cleap.Meta.PairEnvEmit.elabLogicPairShape in
+#logic_pair_shape Cleap.Bridge.P11Query.qa.L
+
+#registration_complete
+LEAN
+  }
+}
 # C3: a copy of the fixtures where one entry point's fixture records nothing fails, naming it.
 sed 's/^#registration_check command Cleap.Meta.elabLogicTier in$/#registration_check excluded Cleap.Meta.elabLogicTier in/' \
-  Cleap/Bridge/E5Registration.lean > "$tmp/E5C3.lean"
+  Cleap/Bridge/E5Registration.lean | e9_complete > "$tmp/E5C3.lean"
 grep -qF "excluded Cleap.Meta.elabLogicTier" "$tmp/E5C3.lean" || fail "C3: the fixture to remove was not found"
 set +e
 out=$(lake env lean "$tmp/E5C3.lean" 2>&1)
@@ -176,13 +189,13 @@ set -e
 grep -qF "J3: the generator command \`Cleap.Meta.elabLogicTier\` has no registration fixture" <<<"$out" \
   || fail "#registration_complete did not name the entry point with no fixture (C3)"
 # C3b: a copy of the fixtures that doesn't import one generator module fails, naming the module.
-grep -v '^import Cleap.Bridge.SourceTrees$' Cleap/Bridge/E5Registration.lean > "$tmp/E5C3b.lean"
+grep -v '^import Cleap.Bridge.ReachSupp$' Cleap/Bridge/E5Registration.lean | e9_complete > "$tmp/E5C3b.lean"
 set +e
 out=$(lake env lean "$tmp/E5C3b.lean" 2>&1)
 rc=$?
 set -e
 [ "$rc" -ne 0 ] || fail "#registration_complete accepted fixtures that miss a generator module (C3)"
-grep -qF "J3: the generator module \`Cleap.Bridge.SourceTrees\` is not imported here" <<<"$out" \
+grep -qF "J3: the generator module \`Cleap.Bridge.ReachSupp\` is not imported here" <<<"$out" \
   || fail "#registration_complete did not name the generator module it doesn't see (C3)"
 rm -rf "$tmp"
 # C4: the rogue instance's module, scanned on its own, fails, naming the instance.
@@ -281,6 +294,56 @@ done
 hand=$(grep -nE '\bsetEnv\b' Cleap/Meta/*.lean Cleap/Bridge/GraphGen.lean \
   | grep -v '^Cleap/Meta/Atomic.lean:' | grep -vE '^[^:]+:[0-9]+:\s*--' || true)
 [ -z "$hand" ] || fail "a generator restores the environment by hand, outside Cleap/Meta/Atomic.lean (E8 H1): $hand"
+
+# 10. Step E9 (doc/TASK-E9.md W5, T5): the test-only options are set only in fixture modules. The
+#     injection options (`cleap.test.*`, Cleap/Meta/Atomic.lean) and V14's cancellation mutant
+#     (`logic.pairSource.mutantDropCancelled`, Cleap/Meta/PairEnvEmit.lean) may be declared and read in
+#     library modules; a `set_option`, a `.set` or a raw option name of theirs appears only in the
+#     files below (and the declaring module may only declare them, or clear `injectFailure` for the
+#     inner work). A guard against accident, not a proof: a client can still set an option, and a
+#     mutant still passes through ordinary proof checking (doc/CHECKS.md).
+test_option_setters=(
+  Cleap/Meta/Atomic.lean            # declares the injection options; clears injectFailure inside
+  Cleap/Bridge/E8Rollback.lean      # the rollback check sets an injection for its fixture
+  Cleap/Bridge/E8Tests.lean
+  Cleap/Bridge/E9Tests.lean
+  Cleap/Bridge/V14Tests.lean
+)
+# Prints the offending lines of the given files (code lines only; comments ignored).
+test_option_settings() {
+  local f
+  for f in "$@"; do
+    local allowed=0 a
+    for a in "${test_option_setters[@]}"; do [ "$f" = "$a" ] && allowed=1; done
+    [ "$allowed" -eq 1 ] && continue
+    grep -nHE 'set_option[[:space:]]+(cleap\.test\.|logic\.pairSource\.mutant)|(cleap\.test\.[A-Za-z]+|mutantDropCancelled)\.set\b|`(cleap\.test\.|logic\.pairSource\.mutant)' "$f" \
+      | grep -vE '^[^:]+:[0-9]+:[[:space:]]*--' || true
+  done
+}
+# Declarations only in the declaring modules.
+test_option_declarations() {
+  grep -nHE 'register_option[[:space:]]+(cleap\.test\.|logic\.pairSource\.mutant)' "$@" \
+    | grep -vE '^(Cleap/Meta/Atomic\.lean|Cleap/Meta/PairEnvEmit\.lean):' || true
+}
+mapfile -t lean_files < <(git ls-files '*.lean')
+bad=$(test_option_settings "${lean_files[@]}")
+[ -z "$bad" ] || fail "a test-only option is set outside the fixture modules (E9 W5): $bad"
+bad=$(test_option_declarations "${lean_files[@]}")
+[ -z "$bad" ] || fail "a test-only option is declared outside its declaring module (E9 W5): $bad"
+# T5: a fixture copy in a library module's place is caught (the copy's path is not on the list).
+tmp=$(mktemp -d)
+mkdir -p "$tmp/Cleap/Meta"
+grep -E 'set_option[[:space:]]+cleap\.test\.' Cleap/Bridge/E8Tests.lean | head -1 > "$tmp/Cleap/Meta/Leak.lean"
+[ -s "$tmp/Cleap/Meta/Leak.lean" ] || fail "the E9 T5 fixture found no injection setting to copy in Cleap/Bridge/E8Tests.lean"
+bad=$(cd "$tmp" && test_option_settings Cleap/Meta/Leak.lean)
+[ -n "$bad" ] || fail "the test-only option check accepted a library module that sets an injection option (E9 T5)"
+printf 'set_option logic.pairSource.mutantDropCancelled true in\n' > "$tmp/Cleap/Meta/Leak.lean"
+bad=$(cd "$tmp" && test_option_settings Cleap/Meta/Leak.lean)
+[ -n "$bad" ] || fail "the test-only option check accepted a library module that sets the cancellation mutant (E9 T5)"
+printf -- '-- set_option cleap.test.injectFailure true in\n' > "$tmp/Cleap/Meta/Leak.lean"
+bad=$(cd "$tmp" && test_option_settings Cleap/Meta/Leak.lean)
+[ -z "$bad" ] || fail "the test-only option check rejected a comment (E9 T5): $bad"
+rm -rf "$tmp"
 
 echo "test-checks: all checks reject their fixtures"
 ./scripts/check-source-deps.sh --self-test  # D1, D2 of doc/TASK-S1.md (CS1)

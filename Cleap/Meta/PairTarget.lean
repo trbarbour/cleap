@@ -233,17 +233,43 @@ def rflFields (ctor : Expr) (what : MessageData) : MetaM Expr := do
       args := args.push pf
     return mkAppN ctor args
 
+/-- The declaration a matcher belongs to: trailing `match_<n>` components stripped (as Lean names a
+matcher `f.match_1` after the declaration `f` being elaborated). -/
+def matcherParent : Name → Name
+  | .str p s => if s.startsWith "match_" && (s.drop 6).all Char.isDigit then matcherParent p
+      else .str p s
+  | n => n
+
+/-- **No orphan auxiliary in a generated term** (W7 of doc/TASK-E9.md; F4 of REPORT-G3). Pattern
+matching syntax in a generated term (`let ⟨..⟩ := ..`, `match`) makes Lean add a matcher while the
+term is elaborated, and a generator elaborates its terms outside any declaration, so the matcher
+belongs to no declaration and no record holds it. The emitted type and value may use a matcher of
+this module only when it belongs to a declaration (a user's definition, a recorded generated one);
+otherwise the emission is refused, naming the matcher. Imported matchers are their own modules'. -/
+def checkNoOrphanMatcher (n : Name) (ty val : Expr) : MetaM Unit := do
+  let env ← getEnv
+  let orphans := ((ty.getUsedConstants ++ val.getUsedConstants).filter fun c =>
+    (env.getModuleIdxFor? c).isNone && Lean.Meta.isMatcherCore env c &&
+      !env.contains (matcherParent ((privateToUserName? c).getD c))).toList.eraseDups
+  unless orphans.isEmpty do
+    throwError m!"internal: the generated term of `{n}` uses the matcher(s) {orphans}, which \
+      belong to no declaration: a generated term avoids pattern-matching syntax (`let ⟨..⟩ := ..`, \
+      `match`), or its generator records the auxiliary (W7 of doc/TASK-E9.md)"
+
 /-- Adds a generated theorem and records it for the audit (rule P). -/
 def addGenTheorem (n : Name) (ty val : Expr) : MetaM Unit := do
   let ty ← instantiateMVars ty
   let val ← instantiateMVars val
   if ty.hasMVar || val.hasMVar then
     refuse m!"internal: `{n}` is not fully determined"
+  checkNoOrphanMatcher n ty val
   Meta.check val
   unless ← isDefEq (← inferType val) ty do
     refuse m!"internal: `{n}`'s proof does not have its statement"
   addDecl (.thmDecl { name := n, levelParams := [], type := ty, value := val })
-  Cleap.Meta.recordGeneratedProofs #[n]
+  if ← Cleap.Meta.Atomic.recordable n then Cleap.Meta.recordGeneratedProofs #[n]
+  -- Test hook (doc/TASK-E9.md W2): an injected failure after a declaration.
+  Cleap.Meta.Atomic.checkpoint "decl"
 
 /-- `toRef` of a lifted term whose free variables are lifted numbers, pushed through the number
 constructors; `sub` gives the reference variable of each substituted variable. Anything else is

@@ -46,7 +46,36 @@ def multiDeclarationGenerators : List (String × Name × String) := [
   ("command", `Cleap.Bridge.GraphGen.elabLogicGraphSound, "the closed halves and the soundness"),
   ("command", `Cleap.Bridge.GraphGen.elabLogicGraphCovers, "the closed halves and the coverage"),
   ("command", `Cleap.Meta.PairEnvEmit.elabLogicPairSource, "`q.source`, `q.sourceA`"),
-  ("command", `Cleap.Meta.PairGen.elabLogicSummary, "`u.summary`, `u.origins`, `u.lam<i>.summary` per unit")]
+  ("command", `Cleap.Meta.PairGen.elabLogicSummary,
+    "`u.summary`, `u.origins`, `u.lam<i>.summary`, `u.lam<i>.origins` per unit"),
+  -- Step E9.2 (doc/TASK-E9.md T2): the three pair elaborators of step G4.
+  ("command", `Cleap.Bridge.GraphGenPair.elabLogicGraphPair,
+    "the graph of a public pair: `q.sel` … `q.pubTyped`, two of them bundles (`q.env`, `q.graph`)"),
+  ("command", `Cleap.Bridge.GraphGenPair.elabLogicGraphSoundPair,
+    "`q.graphSound`, `q.soundAt`, `q.soundOfGraph`"),
+  ("command", `Cleap.Bridge.GraphGenPair.elabLogicGraphCoversPair,
+    "`q.graphCovers`, `q.coversAt`, `q.coveredOfGraph`")]
+
+/-- **E9: the generators that emit one declaration** (W1 and criterion 1 of doc/TASK-E9.md: every
+command that emits a declaration owes a rollback test as well as a registration test), by entry point,
+with what they emit. Found from the registration fixtures' pinned outputs (`recorded 1`). -/
+def singleDeclarationGenerators : List (String × Name × String) := [
+  ("command", .str `Cleap.Meta "_aux_Cleap_Meta_Admissible___elabRules_Cleap_Meta_command#logic_witness__1",
+    "the witness of a lifted type's admissibility"),
+  ("command", .str `Cleap.Meta.PairGen "_aux_Cleap_Meta_PairTarget___elabRules_Cleap_Meta_PairGen_command#logic_rec_supply__1",
+    "`f.recSupply`"),
+  ("command", `Cleap.Meta.elabCountGate, "the count gate's declaration")]
+
+/-- **E9.2: the injection points inside a generator** (W2 of doc/TASK-E9.md), by entry point: after
+the first declaration (`"decl"`) for each, and after the first bundle is registered (`"bundle"`) where
+the generator emits one. These are checked besides E8's injection after the generator's own work.
+Only the graph request for a public pair emits bundles (`q.env`, `q.graph`); its two later requests
+and the pair-source emitter emit theorems only. -/
+def injectionPoints : List (String × Name × List String) := [
+  ("command", `Cleap.Meta.PairEnvEmit.elabLogicPairSource, ["decl"]),
+  ("command", `Cleap.Bridge.GraphGenPair.elabLogicGraphPair, ["decl", "bundle"]),
+  ("command", `Cleap.Bridge.GraphGenPair.elabLogicGraphSoundPair, ["decl"]),
+  ("command", `Cleap.Bridge.GraphGenPair.elabLogicGraphCoversPair, ["decl"])]
 
 /-- The entry points a passing `#e8_rollback` checked in this environment. -/
 initialize rollbackCheckedExt : SimplePersistentEnvExtension (String × Name) (Array (String × Name)) ←
@@ -82,18 +111,37 @@ def gained (before now : Exported) : List Name × List (Name × Nat × Nat) :=
     | none => if k == 0 then none else some (n, 0, k)
   (decls, exts)
 
-syntax (name := e8Rollback) "#e8_rollback " (&"command" <|> "attribute" <|> "deriving") ident " in "
-  command : command
+/-- The entry points and injection points a passing `#e8_rollback … at p` checked (step E9.2). -/
+initialize injectionCheckedExt : SimplePersistentEnvExtension (String × Name × String)
+    (Array (String × Name × String)) ←
+  registerSimplePersistentEnvExtension {
+    addEntryFn := Array.push
+    addImportedFn := fun arrs => arrs.foldl (· ++ ·) #[] }
+
+/-- `#e8_rollback k E in cmd` injects after the generator's own work (step E8);
+`#e8_rollback k E at "p" in cmd` injects at the generator's checkpoint `p` instead (step E9.2,
+`cleap.test.injectAt`): `"decl"` after its first declaration, `"bundle"` after its first bundle. -/
+syntax (name := e8Rollback) "#e8_rollback " (&"command" <|> "attribute" <|> "deriving") ident
+  (" at " str)? " in " command : command
 
 @[command_elab e8Rollback] def elabE8Rollback : CommandElab := fun stx => do
   let kind := if stx[1].isAtom then stx[1].getAtomVal else stx[1][0].getAtomVal
   let entry := stx[2].getId
-  let cmd := stx[4]
+  let point? := if stx[3].isNone then none else stx[3][1].isStrLit?
+  let cmd := stx[5]
   let msgs0 := (← get).messages
   let before ← exported
-  -- 1–3: the injected failure, after the generator's own work.
+  -- 1–3: the injected failure, after the generator's own work, or at its checkpoint.
   let inject (o : Options) : Options :=
-    Cleap.Meta.Atomic.cleap.test.injectFailure.set (Elab.async.set o false) true
+    let o := Elab.async.set o false
+    match point? with
+    | none => Cleap.Meta.Atomic.cleap.test.injectFailure.set o true
+    | some p => Cleap.Meta.Atomic.cleap.test.injectAt.set o p
+  let whereText := match point? with
+    | none => "after its own work"
+    | some "decl" => "after its first declaration"
+    | some "bundle" => "after its first bundle"
+    | some p => s!"at its checkpoint \"{p}\""
   withScope (fun sc => { sc with opts := inject sc.opts }) (elabCommand cmd)
   let new := (← get).messages.toList.drop msgs0.toList.length
   let texts ← new.mapM fun m => return (m.severity, ← m.data.toString)
@@ -119,8 +167,10 @@ syntax (name := e8Rollback) "#e8_rollback " (&"command" <|> "attribute" <|> "der
     return (ds.length, errs)
   unless errs.isEmpty do
     throwError m!"rollback: {kind} `{entry}`: the retry under the same names failed:\n{"\n".intercalate errs}"
-  modifyEnv fun env => rollbackCheckedExt.addEntry env (kind, entry)
-  logInfo m!"rollback: {kind} `{entry}`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds {n} declarations"
+  match point? with
+  | none => modifyEnv fun env => rollbackCheckedExt.addEntry env (kind, entry)
+  | some p => modifyEnv fun env => injectionCheckedExt.addEntry env (kind, entry, p)
+  logInfo m!"rollback: {kind} `{entry}`: the injected kernel failure {whereText} left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds {n} declarations"
 
 /-- The report of what a command added: its declarations, and the entries of the project's
 extensions (`Cleap.*`), by extension. -/
@@ -154,14 +204,30 @@ their messages: a fixture that leaves no declaration behind. -/
 
 /-- The generators of `multiDeclarationGenerators` with no passing `#e8_rollback` in `checked`. -/
 def missingRollbackChecks (checked : Array (String × Name)) : List String :=
-  multiDeclarationGenerators.filterMap fun (k, e, _) =>
+  (multiDeclarationGenerators.filterMap fun (k, e, _) =>
     if checked.contains (k, e) then none
-    else some s!"E8.1: the generator {k} `{e}` emits several declarations and has no passing rollback check (`#e8_rollback`)"
+    else some s!"E8.1: the generator {k} `{e}` emits several declarations and has no passing rollback check (`#e8_rollback`)") ++
+  (singleDeclarationGenerators.filterMap fun (k, e, _) =>
+    if checked.contains (k, e) then none
+    else some s!"E9: the generator {k} `{e}` emits a declaration and has no passing rollback check (`#e8_rollback`)")
+
+/-- The injection points of `injectionPoints` with no passing `#e8_rollback … at p` in `checked`. -/
+def missingInjectionChecks (checked : Array (String × Name × String)) : List String :=
+  injectionPoints.flatMap fun (k, e, ps) => ps.filterMap fun p =>
+    if checked.contains (k, e, p) then none
+    else some s!"E9.2: the generator {k} `{e}` has no passing rollback check with a failure injected at \"{p}\" (`#e8_rollback … at \"{p}\"`)"
+
+/-- `#e9_injection_complete`: every injection point of `injectionPoints` has a passing check. -/
+elab "#e9_injection_complete" : command => do
+  let missing := missingInjectionChecks (injectionCheckedExt.getState (← getEnv))
+  unless missing.isEmpty do throwError ("\n".intercalate missing)
+  let n := injectionPoints.foldl (fun n (_, _, ps) => n + ps.length) 0
+  logInfo m!"rollback: all {n} injection points inside {injectionPoints.length} generators leave nothing after an injected failure, and a retry succeeds"
 
 elab "#e8_rollback_complete" : command => do
   let checked := rollbackCheckedExt.getState (← getEnv)
   let missing := missingRollbackChecks checked
   unless missing.isEmpty do throwError ("\n".intercalate missing)
-  logInfo m!"rollback: all {multiDeclarationGenerators.length} generators that emit several declarations leave nothing after an injected failure, and a retry succeeds"
+  logInfo m!"rollback: all {multiDeclarationGenerators.length} generators that emit several declarations, and the {singleDeclarationGenerators.length} that emit one, leave nothing after an injected failure, and a retry succeeds"
 
 end Cleap.Bridge.E8Rollback
