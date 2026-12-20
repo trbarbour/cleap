@@ -78,6 +78,9 @@ import Cleap.Bridge.G6Mixed
 import Cleap.Bridge.G6T2
 import Cleap.Bridge.G6OrderA
 import Cleap.Bridge.G6OrderB
+import Cleap.Bridge.G7Client
+import Cleap.Bridge.G7Regressions
+import Cleap.Bridge.G7Tests
 import Cleap.Bridge.NEG3Complement
 import Cleap.Bridge.NEG4Tests
 import Cleap.Bridge.GuardSupp
@@ -93,6 +96,7 @@ import Cleap.Bridge.B8Refusals
 import Cleap.Bridge.P11Alias
 import Cleap.Bridge.P12Tests
 import Cleap.Bridge.P15Tests
+import Cleap.Bridge.P16Tests
 import Cleap.Bridge.P11Client
 import Cleap.Bridge.P11Mutants
 import Cleap.Bridge.P11Query
