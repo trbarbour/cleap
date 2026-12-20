@@ -59,3 +59,9 @@ info: Cleap.Tests.AuditCycle.A.mk: profile beyond the permitted axioms
 #audit_cycles_on A
 
 end Cleap.Tests.AuditCycle
+
+-- Check 2's memo (`check2Set`) follows the same cycle rule over `check2Used`: on the cycle, in
+-- both orders, it gives the reference walk's axioms.
+/-- info: audit check 2: the shared memo equals the reference on 3 roots in both orders -/
+#guard_msgs in
+#audit_check2_equal Cleap.Tests.AuditCycle.A Cleap.Tests.AuditCycle.A.mk Cleap.Tests.AuditCycle.Tbad

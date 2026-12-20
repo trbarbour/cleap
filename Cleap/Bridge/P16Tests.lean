@@ -174,13 +174,10 @@ introduced, Q2) used after a sharing step: `y` is shared first (read twice), the
 open Lean Elab Command in
 run_cmd do
   let env ← getEnv
-  let some why := (Cleap.Meta.noKeysExt.getState env).find? ``p16f.L
+  let some why := Cleap.Meta.keysReasonOf env ``p16f.L
     | throwError "P16 T3: p16f has keys"
-  unless (why.splitOn "continuation hypothesis is stated at the fixed frame").length > 1 do
-    throwError "P16 T3: unexpected reason {why}"
-  let (gap, cause, _) ← liftTermElabM <| Cleap.Meta.keysGapLocal env ``p16f.L why
-  unless gap == .missing && cause == "a continuation hypothesis at a fixed frame" do
-    throwError "P16 T3: unexpected class {cause}"
+  unless why matches .fixedFrame .. do throwError "P16 T3: unexpected reason {repr why}"
+  unless why.gap == .missing do throwError "P16 T3: unexpected class"
 
 /-! ## The retry: a failure injected into the general attempt -/
 
