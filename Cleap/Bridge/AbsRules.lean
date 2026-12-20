@@ -23,7 +23,7 @@ unknown needs. Each rule is an inversion lemma on the source derivation (L1): it
   single atom need be false; and a guard in front of an absent body (`guardBody`, a choice recorded in
   the report).
 * **A1.2.** `let y := free; body` is absent when `body` is absent for **every** admissible value of
-  `y` with one certificate (L5, `letFree`). Every approximate value is admissible, `⊥` and partial
+  `y` with one certificate (L5, `letFree`). Every approximate value is admissible, `⊥` and incomplete
   numbers included. The universal is discharged by a checked procedure on the atoms (`jointEmpty`):
   each leading atom of `body` is translated to a bound on `y` (`srcLin`, with the meaning kept in both
   directions: `srcLin_truth`), and the meet of the bounds is checked empty (`Lin.meet`,
@@ -58,7 +58,7 @@ namespace Cleap.Bridge.AbsRules
 /-! ## Exclusion -/
 
 /-- **Exclusion** at `ρ`: no total value is derived. Totality is part of the statement (L6): a
-partial value may still be derived. -/
+value with `⊥` inside may still be derived. -/
 def Excl {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) : Prop := ∀ v, Total v → ¬ Derives ρ e v
 
 /-! ## The atoms of a guard -/
@@ -371,7 +371,7 @@ def srcLin {Γ : Ctx} (ρ : Env Γ) (c : Atom (.nat :: Γ)) : Except Refusal Lin
 
 /-- **The meaning is kept** (L10): on the translated fragment, the atom holds at `y = u` exactly
 when `u` is a total number satisfying the bound. Both directions; `y`'s read is demanded on both
-sides, so a partial `u` makes both false. -/
+sides, so a `u` with `⊥` inside makes both false. -/
 theorem srcLin_truth {Γ : Ctx} {ρ : Env Γ} {c : Atom (.nat :: Γ)} {b : Lin}
     (h : srcLin ρ c = .ok b) (u : Val .nat) :
     c.Holds (.cons u ρ) ↔ ∃ n, u.num? = some n ∧ b.holds n := by

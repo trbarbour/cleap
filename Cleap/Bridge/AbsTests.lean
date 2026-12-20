@@ -140,7 +140,7 @@ theorem t2 (ρ : Env [.nat]) :
 def pairFail : Tm [.nat] (.pair .nat .nat) := .pair .nzero .failed
 
 /-- **T3.** A pair with a failing second component: no total result (absent as a total request),
-while the partial observation `(0, ⊥)` is derived. -/
+while the incomplete observation `(0, ⊥)` is derived. -/
 theorem t3 (ρ : Env [.nat]) :
     absCert? ρ pairFail = some (.pairSnd .fail) ∧ Excl ρ pairFail ∧
     Derives ρ pairFail (.pair .nzero .bot) ∧ Total (Val.nzero) :=
