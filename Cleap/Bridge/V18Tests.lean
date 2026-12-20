@@ -145,6 +145,93 @@ def mutFakeNarrow.G (k : Supply → N.L → N.L → N.L) (lvl : Nat) (s : Supply
   | .guard g c x' => guard g c (mutFakeNarrow.G k lvl s y x')
   | .cut => cut
 
+/-! ### Forwarding is local to the administrative alternatives (Astra's review of PR 254, §5) -/
+
+open KicsLean.NonDet in
+/-- **The real administrative alternatives**: `addTwo`'s level written by hand, unchanged. Accepted. -/
+def handTwo.G (k : Supply → N.L → N.L → N.L) (lvl : Nat) (s : Supply) (y : N.L) (x : N.L) : N.L :=
+  match x with
+  | .zero => y
+  | .succ x' =>
+    have r := handTwo.G k lvl (Cleap.Supply.site 0 s) y x'
+    Cleap.choice2 (Cleap.Supply.idAt 1 s) (fun _ => r.succ) fun _ => r.succ.succ
+  | .choice i ars alts => choice i ars fun j => handTwo.G k lvl s y (alts j)
+  | .fail => fail
+  | .hole i => N.L.narrow i (k s y)
+  | .guard g c x' => guard g c (handTwo.G k lvl s y x')
+  | .cut => cut
+
+open KicsLean.NonDet in
+/-- **A guard inside an ordinary branch**: `addTwo`'s uses kept, and a guarded recursive call at the whole supply bound in the constructor branch (Codex's example on PR 254). -/
+def mutGuardIn.G (k : Supply → N.L → N.L → N.L) (lvl : Nat) (s : Supply) (y : N.L) (x : N.L) : N.L :=
+  match x with
+  | .zero => y
+  | .succ x' =>
+    have r := mutGuardIn.G k lvl (Cleap.Supply.site 0 s) y x'
+    have q := guard (.prog []) (.bind []) (mutGuardIn.G k lvl s y x')
+    Cleap.choice2 (Cleap.Supply.idAt 1 s) (fun _ => r.succ) fun _ => q.succ
+  | .choice i ars alts => choice i ars fun j => mutGuardIn.G k lvl s y (alts j)
+  | .fail => fail
+  | .hole i => N.L.narrow i (k s y)
+  | .guard g c x' => guard g c (mutGuardIn.G k lvl s y x')
+  | .cut => cut
+
+open KicsLean.NonDet in
+/-- **A nested binding in the choice alternative**: the forwarded call bound by `have` before it is returned. -/
+def mutNestedBind.G (k : Supply → N.L → N.L → N.L) (lvl : Nat) (s : Supply) (y : N.L) (x : N.L) : N.L :=
+  match x with
+  | .zero => y
+  | .succ x' =>
+    have r := mutNestedBind.G k lvl (Cleap.Supply.site 0 s) y x'
+    Cleap.choice2 (Cleap.Supply.idAt 1 s) (fun _ => r.succ) fun _ => r.succ.succ
+  | .choice i ars alts => choice i ars fun j => have q := mutNestedBind.G k lvl s y (alts j); q
+  | .fail => fail
+  | .hole i => N.L.narrow i (k s y)
+  | .guard g c x' => guard g c (mutNestedBind.G k lvl s y x')
+  | .cut => cut
+
+open KicsLean.NonDet in
+/-- **A sibling call in the guard alternative**: a second whole-supply call as an argument of the forwarded one. -/
+def mutSibling.G (k : Supply → N.L → N.L → N.L) (lvl : Nat) (s : Supply) (y : N.L) (x : N.L) : N.L :=
+  match x with
+  | .zero => y
+  | .succ x' =>
+    have r := mutSibling.G k lvl (Cleap.Supply.site 0 s) y x'
+    Cleap.choice2 (Cleap.Supply.idAt 1 s) (fun _ => r.succ) fun _ => r.succ.succ
+  | .choice i ars alts => choice i ars fun j => mutSibling.G k lvl s y (alts j)
+  | .fail => fail
+  | .hole i => N.L.narrow i (k s y)
+  | .guard g c x' => guard g c (mutSibling.G k lvl s (mutSibling.G k lvl s y x') x')
+  | .cut => cut
+
+open KicsLean.NonDet in
+/-- **A changed forwarded argument in the choice alternative**: `y.succ` for `y`. -/
+def mutChangedArg.G (k : Supply → N.L → N.L → N.L) (lvl : Nat) (s : Supply) (y : N.L) (x : N.L) : N.L :=
+  match x with
+  | .zero => y
+  | .succ x' =>
+    have r := mutChangedArg.G k lvl (Cleap.Supply.site 0 s) y x'
+    Cleap.choice2 (Cleap.Supply.idAt 1 s) (fun _ => r.succ) fun _ => r.succ.succ
+  | .choice i ars alts => choice i ars fun j => mutChangedArg.G k lvl s y.succ (alts j)
+  | .fail => fail
+  | .hole i => N.L.narrow i (k s y)
+  | .guard g c x' => guard g c (mutChangedArg.G k lvl s y x')
+  | .cut => cut
+
+open KicsLean.NonDet in
+/-- **A changed argument in the narrowing's continuation**: `k s y.succ` for `k s y`. -/
+def mutNarrowArg.G (k : Supply → N.L → N.L → N.L) (lvl : Nat) (s : Supply) (y : N.L) (x : N.L) : N.L :=
+  match x with
+  | .zero => y
+  | .succ x' =>
+    have r := mutNarrowArg.G k lvl (Cleap.Supply.site 0 s) y x'
+    Cleap.choice2 (Cleap.Supply.idAt 1 s) (fun _ => r.succ) fun _ => r.succ.succ
+  | .choice i ars alts => choice i ars fun j => mutNarrowArg.G k lvl s y (alts j)
+  | .fail => fail
+  | .hole i => N.L.narrow i (k s y.succ)
+  | .guard g c x' => guard g c (mutNarrowArg.G k lvl s y x')
+  | .cut => cut
+
 /-- The verdict on a body against the record of unit `u`. -/
 def against (D : Name) (u : Name) : MetaM Verdict := do
   validateBody D (← recordOf u)
@@ -223,6 +310,29 @@ info: Cleap.Meta.PairGen.Verdict.refuse
   "the occurrences of the unit's body do not match its record one to one: record [[0] the level, [1] allocation], body [[0] the level, [1] allocation, [] the level]"
 -/
 #guard_msgs in #eval against ``mutFakeNarrow.G `Cleap.Bridge.V10Tests.addTwo
+
+-- Forwarding (Astra's review §5): the real administrative alternatives are accepted; a guard in an
+-- ordinary branch, a nested binding, a sibling call and changed forwarded arguments are refused.
+/-- info: Cleap.Meta.PairGen.Verdict.accept -/
+#guard_msgs in #eval against ``handTwo.G `Cleap.Bridge.V10Tests.addTwo
+
+/--
+info: [Cleap.Meta.PairGen.Verdict.refuse
+   "the occurrences of the unit's body do not match its record one to one: record [[0] the level, [1] allocation], body [[0] the level, [] the level, [1] allocation]",
+ Cleap.Meta.PairGen.Verdict.refuse
+   "the occurrences of the unit's body do not match its record one to one: record [[0] the level, [1] allocation], body [[0] the level, [1] allocation, [] the level]",
+ Cleap.Meta.PairGen.Verdict.refuse
+   "the occurrences of the unit's body do not match its record one to one: record [[0] the level, [1] allocation], body [[0] the level, [1] allocation, [] the level, [] the level]",
+ Cleap.Meta.PairGen.Verdict.refuse
+   "the occurrences of the unit's body do not match its record one to one: record [[0] the level, [1] allocation], body [[0] the level, [1] allocation, [] the level]",
+ Cleap.Meta.PairGen.Verdict.refuse
+   "the use at [] in the unit's body is inside a function value handed to `Cleap.Std.N.L.narrow`, whose calls of it are not modelled"]
+-/
+#guard_msgs in #eval return [← against ``mutGuardIn.G `Cleap.Bridge.V10Tests.addTwo,
+  ← against ``mutNestedBind.G `Cleap.Bridge.V10Tests.addTwo,
+  ← against ``mutSibling.G `Cleap.Bridge.V10Tests.addTwo,
+  ← against ``mutChangedArg.G `Cleap.Bridge.V10Tests.addTwo,
+  ← against ``mutNarrowArg.G `Cleap.Bridge.V10Tests.addTwo]
 
 -- The other mutants of V13 and V15, by the validator alone, against `addTwo`'s record.
 /--

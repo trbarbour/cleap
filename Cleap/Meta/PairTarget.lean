@@ -683,16 +683,17 @@ structure ReadScope where
 /-- What the reader knows of the body's declaration: its name (a call of it from the unit's own
 body is the level itself), the level's continuations (the binders before its fuel: a call of one
 at the unit's own supply is the same invocation), its function-valued parameters by binder name,
-the units the record names as one-per-path consumers (`LiftSummary.consumers`), and whether the
-term being read stands in a forwarding position: an alternative of `NonDet.choice`, the body of
-`NonDet.guard`, or the continuation of a narrowing, where the lifter re-enters the same invocation
-at the whole supply. -/
+the units the record names as one-per-path consumers (`LiftSummary.consumers`), the arguments of
+the declaration's own application on the left of its unfolding equation (`lhs`, all its binders in
+order), and the unit's supply (`base`). The last two decide which match alternatives are
+administrative (`adminAlt`). -/
 structure ReadCtx where
   decl : Name
   conts : Array FVarId
   params : Array (FVarId × String)
   consumers : Array Name
-  fwd : Bool := false
+  lhs : Array Expr
+  base : FVarId
 
 /-- A refusal of the reader: the body is outside what it reads. -/
 def refuseRead {α : Type} (msg : MessageData) : MetaM α :=
@@ -718,20 +719,22 @@ partial def basePath (scopes : List ReadScope) : Expr → MetaM (Option (ReadSco
 def crossAll (scopes : List ReadScope) (why : String) : List ReadScope :=
   scopes.map fun sc => { sc with crossed := sc.crossed <|> some why }
 
-/-- The receiver of a use handed to `head` at scope `sc` and path `p`; `none` for the level itself
-(or its continuation) at the unit's own whole supply in a forwarding position, which is the same
-invocation. Elsewhere such a call is a use at the whole supply, `[]`, which no record holds, so the
-validator refuses it (it overlaps every recorded region). -/
+/-- The receiver of a use handed to `head` at scope `sc` and path `p`. A call of the level itself
+(or of its continuation) at the unit's own scope is a delegation to the level; at the whole supply
+(`p = []`) no record holds it, so the validator refuses it: it overlaps every recorded region. The
+lifter's own re-entries at the whole supply sit only in administrative match alternatives, which
+the reader checks and skips as a whole (`adminAlt`), never by the callee's name. `none` is never
+returned now; the option is kept for the callers' shape. -/
 def receiverOf (cx : ReadCtx) (sc : ReadScope) (p : List Nat) (head : Expr) :
     MetaM (Option UseKind) := do
   match head with
   | .const n _ =>
     if n == cx.decl && sc.scope.isNone then
-      return if p.isEmpty && cx.fwd then none else some (.delegate .self)
+      return some (.delegate .self)
     return some (.delegate (.fn n.toString))
   | .fvar h =>
     if cx.conts.contains h && sc.scope.isNone then
-      return if p.isEmpty && cx.fwd then none else some (.delegate .self)
+      return some (.delegate .self)
     match cx.params.find? (·.1 == h) with
     | some (_, k) => return some (.delegate (.param k))
     | none => refuseRead m!"the supply {p} is handed to a local function value `{head}`: its \
@@ -788,15 +791,77 @@ def recordedConsumer (cx : ReadCtx) (head : Expr) : Bool :=
   | .const n _ => cx.consumers.contains n.getPrefix
   | _ => false
 
-/-- Whether the last argument of an application of `head` is a forwarding position (`ReadCtx.fwd`). -/
-def forwards (head : Expr) : MetaM Bool := do
-  let .const n _ := head | return false
-  if n == ``KicsLean.NonDet.choice || n == ``KicsLean.NonDet.guard then return true
-  -- a narrowing: the lifted type's registered narrowing function, as `modelledConsumer` checks it,
-  -- not any function whose last name component is `narrow`
-  match Cleap.Meta.findIn Cleap.Meta.liftedTypeExt (← getEnv) n.getPrefix.getPrefix with
-  | some info => return info.narrow == n
-  | none => return false
+/-- Whether `e` is the declaration's own application with its arguments unchanged except at
+position `q` (the scrutinee), where it has `sub`: the same invocation, forwarded to `sub`. -/
+def forwardedCall (cx : ReadCtx) (q : Nat) (sub : Expr) (e : Expr) : MetaM Bool := do
+  let e ← instantiateMVars e
+  unless e.consumeMData.isAppOf cx.decl do return false
+  let args := e.consumeMData.getAppArgs
+  unless args.size == cx.lhs.size do return false
+  for h : i in [:args.size] do
+    let want := if i == q then sub else cx.lhs[i]!
+    unless args[i] == want do return false
+  return true
+
+/-- Whether `e` mentions the unit's supply. -/
+def mentionsSupply (cx : ReadCtx) (e : Expr) : Bool := e.containsFVar cx.base
+
+/-- **An administrative alternative** (review of PR 254, Astra's review §5): the alternative of a
+match on the scrutinee `cx.lhs[q]`, with its pattern variables `vs` and body `b`, is exactly one of
+the lifter's three re-entries of the same invocation at the whole supply, and contains nothing
+else:
+* `NonDet.choice i ars (fun j => D … (v j) …)`, `v` one of `vs`;
+* `NonDet.guard g c (D … v …)`, `v` one of `vs`;
+* `T.narrow i (k s y…)` with `T.narrow` the lifted type's registered narrowing, `k` a
+  continuation, `s` the unit's supply and `y…` the declaration's arguments after its supply other
+  than the scrutinee, in order.
+In each, `D … _ …` is the declaration applied to its own arguments with only the scrutinee
+replaced (`forwardedCall`), and no other argument mentions the supply. The permission is local to
+this alternative's whole body: a guard, choice or narrowing anywhere else, or with any other
+argument, a nested binding or a sibling call, is read as any term is. -/
+def adminAlt (cx : ReadCtx) (q : Nat) (vs : Array Expr) (b : Expr) : MetaM Bool := do
+  let b := (← instantiateMVars b).consumeMData
+  let .const n _ := b.getAppFn | return false
+  let args := b.getAppArgs
+  let some last := args.back? | return false
+  let others := args.pop
+  if others.any (mentionsSupply cx) then return false
+  if n == ``KicsLean.NonDet.choice then
+    let .lam jn jt jb jbi := last.consumeMData | return false
+    withLocalDecl jn jbi jt fun j => do
+      let body := jb.instantiate1 j
+      vs.anyM fun v => forwardedCall cx q (mkApp v j) body
+  else if n == ``KicsLean.NonDet.guard then
+    vs.anyM fun v => forwardedCall cx q v last
+  else
+    let some info := Cleap.Meta.findIn Cleap.Meta.liftedTypeExt (← getEnv) n.getPrefix.getPrefix |
+      return false
+    unless info.narrow == n do return false
+    let k := last.consumeMData
+    let .fvar kh := k.getAppFn | return false
+    unless cx.conts.contains kh do return false
+    let some si := cx.lhs.findIdx? (·.isFVarOf cx.base) | return false
+    let mut want := #[mkFVar cx.base]
+    for i in [si + 1:cx.lhs.size] do
+      if i != q then want := want.push cx.lhs[i]!
+    return k.getAppArgs == want
+
+/-- The alternatives of a match on the scrutinee that `adminAlt` accepts, by index; the match is
+an application of matcher `n` to `args`. Empty unless the match has one discriminant and it is one
+of the declaration's own arguments. -/
+def adminAlts (cx : ReadCtx) (n : Name) (args : Array Expr) : MetaM (Array Nat) := do
+  let some mi ← getMatcherInfo? n | return #[]
+  unless mi.numDiscrs == 1 do return #[]
+  let some d := args[mi.numParams + 1]? | return #[]
+  let some q := cx.lhs.findIdx? (· == d) | return #[]
+  let mut out := #[]
+  for i in [:mi.numAlts] do
+    let some alt := args[mi.getFirstAltPos + i]? | continue
+    let np := mi.altNumParams[i]!
+    let ok ← lambdaBoundedTelescope alt np fun vs b =>
+      if vs.size == np then adminAlt cx q vs b else return false
+    if ok then out := out.push i
+  return out
 
 /-- Whether the argument `a`, at position `i` of an application of `head` to `args`, is a supply:
 the callee's binder there is declared `Supply`, or `a`'s own type is. (`Supply` abbreviates
@@ -821,7 +886,6 @@ partial def readGo (cx : ReadCtx) (scopes : List ReadScope) (e : Expr) :
     if let .lam n t b _ := head then
       let rest := args.extract 1 args.size
       return ← readGo cx scopes (mkAppN (.letE n t args[0]! b false) rest)
-    let cx0 := { cx with fwd := false }
     if e.isAppOfArity ``Cleap.Supply.idAt 2 then
       let some (sc, p) ← basePath scopes args[1]! |
         refuseRead m!"an allocation at a supply not built from a scope's by literal sites:{indentExpr e}"
@@ -833,10 +897,18 @@ partial def readGo (cx : ReadCtx) (scopes : List ReadScope) (e : Expr) :
       return
     if e.isAppOfArity ``Cleap.Supply.site 2 then
       refuseRead m!"a sub-supply that is not handed to a receiver:{indentExpr e}"
-    unless head.isConst || head.isFVar do readGo cx0 scopes head
+    unless head.isConst || head.isFVar do readGo cx scopes head
+    -- a match on the scrutinee: its administrative alternatives are checked whole and skipped
+    let skip ← match head with
+      | .const n _ => do
+        if ← isMatcher n then
+          let some mi ← getMatcherInfo? n | pure #[]
+          pure ((← adminAlts cx n args).map (mi.getFirstAltPos + ·))
+        else pure #[]
+      | _ => pure #[]
     for h : i in [:args.size] do
       let a := args[i]
-      let cxa := if i + 1 == args.size && (← forwards head) then { cx with fwd := true } else cx0
+      if skip.contains i then continue
       if let some (sc, p) ← basePath scopes a then
         if let some kind ← receiverOf cx sc p head then
           modify fun st => { st with occs := st.occs.push { scope := sc.scope, path := p, kind, fault := sc.crossed } }
@@ -849,8 +921,8 @@ partial def readGo (cx : ReadCtx) (scopes : List ReadScope) (e : Expr) :
       let fnVal := (← whnf (← inferType a)).isForall
       let modelled := a.consumeMData.isLambda && (← modelledConsumer head)
       if fnVal && !(modelled || (a.consumeMData.isLambda && recordedConsumer cx head)) then
-        readFnArg cxa scopes s!"is inside a function value handed to `{head}`, whose calls of it are not modelled" a
-      else readGo cxa scopes a
+        readFnArg cx scopes s!"is inside a function value handed to `{head}`, whose calls of it are not modelled" a
+      else readGo cx scopes a
   | .lam _ t _ _ =>
     if t.isConstOf ``KicsLean.Supply then
       -- a lifted lambda: one group of supply and argument binders, one record (`liftLambda` and
@@ -866,7 +938,7 @@ partial def readGo (cx : ReadCtx) (scopes : List ReadScope) (e : Expr) :
     if t.isConstOf ``KicsLean.Supply then
       refuseRead m!"a supply bound by `let` survives alias substitution"
     let fnVal := (← whnf t).isForall
-    readGo { cx with fwd := false } (if fnVal then crossAll scopes s!"is inside a function value bound by `let {n}`, which may be applied more than once" else scopes) v
+    readGo cx (if fnVal then crossAll scopes s!"is inside a function value bound by `let {n}`, which may be applied more than once" else scopes) v
     withLetDecl n t v fun x => readGo cx scopes (b.instantiate1 x)
   | .mdata _ x | .proj _ _ x => readGo cx scopes x
   | _ => return
@@ -889,9 +961,9 @@ partial def readGroup (cx : ReadCtx) (scopes : List ReadScope) (k : Nat) (e : Ex
           match c with
           | .lam _ v _ _ =>
             if v.isConstOf ``KicsLean.Supply then readGroup cx scopes k c
-            else readGo { cx with fwd := false } inScope c
-          | _ => readGo { cx with fwd := false } inScope c
-      | _ => readGo { cx with fwd := false } inScope b
+            else readGo cx inScope c
+          | _ => readGo cx inScope c
+      | _ => readGo cx inScope b
   | _ => readGo cx scopes e
 
 /-- A function value handed to a callee whose calls of it are not modelled: its leading `let`/`have`
@@ -921,7 +993,7 @@ def readBody (D : Name) (consumers : Array Name := #[]) : MetaM (List Occ × Arr
   withoutModifyingEnv do
   let some eqDef ← getUnfoldEqnFor? D (nonRec := true) | refuseRead m!"`{D}` has no unfolding equation"
   forallTelescopeReducing (← inferType (mkConst eqDef)) fun xs b => do
-    let some (_, _, r) := b.eq? | refuseRead m!"`{eqDef}` is not an equation"
+    let some (_, l, r) := b.eq? | refuseRead m!"`{eqDef}` is not an equation"
     let some bi ← xs.findIdxM? fun x => return (← inferType x).isConstOf ``KicsLean.Supply |
       refuseRead m!"`{D}` takes no supply"
     let base := xs[bi]!.fvarId!
@@ -933,7 +1005,7 @@ def readBody (D : Name) (consumers : Array Name := #[]) : MetaM (List Occ × Arr
       if conts.contains x.fvarId! || x.fvarId! == base then continue
       if (← whnf (← inferType x)).isForall then
         params := params.push (x.fvarId!, (← x.fvarId!.getDecl).userName.toString)
-    let ((), st) ← (readGo { decl := D, conts, params, consumers }
+    let ((), st) ← (readGo { decl := D, conts, params, consumers, lhs := l.getAppArgs, base }
       [{ base, scope := none, crossed := none }] (zetaSupplies r)).run {}
     -- outside the telescope only the closed terms remain
     return (st.occs.toList, st.lams.map fun l => { l with vars := #[] })
