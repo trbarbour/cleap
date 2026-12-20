@@ -147,6 +147,8 @@ def exampleModules : List Entry := [
     (`Cleap.Bridge.M1Tests, "the tests of step M1 (F1-F5, T1-T5, registration, rollback, client view)"),
     (`Cleap.Bridge.M2Client, "the client of step M2: two public endpoints and a private witness"),
     (`Cleap.Bridge.M2Tests, "the tests of step M2 (F1-F5, T1-T8, registration, rollback, client view)"),
+    (`Cleap.Bridge.M3Client, "the client of step M3: a result that isn't the private variable"),
+    (`Cleap.Bridge.M3Tests, "the tests of step M3 (F1-F5, T1-T6, registration, rollback, client view)"),
     (`Cleap.Bridge.MissingReadingTests, ""),
     (`Cleap.Bridge.Mutants, "imports the example `Cleap.Bridge.Paired` (H3)"),
     (`Cleap.Bridge.NEG3Complement, "the tests of step NEG3 (T1-T7, E2-E5)"),
