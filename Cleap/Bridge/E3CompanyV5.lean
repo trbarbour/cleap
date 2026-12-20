@@ -92,7 +92,7 @@ declaration, `#logic_pairing`, `#logic_claims`, and `q.correct` follows. No lemm
 or any other library function is used; no theorem is proved by hand.
 -/
 
-open Cleap.Tests (N)
+open Cleap.Std (N)
 open Cleap.Std.N
 
 namespace Cleap.Bridge.E3Company.V5Client

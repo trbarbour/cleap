@@ -239,7 +239,7 @@ theorem merge_ok {S : TypingCtx} {K : Roots} {σ₁ σ₂ : Valuation} (h₁ : O
     OK S (merge K σ₁ σ₂) :=
   ⟨merge_coherent h₁.1 h₂.1, merge_wellTyped h₁.2 h₂.2⟩
 
-open Cleap.Tests.AtomSurface (val) in
+open Cleap.Std (val) in
 /-- **J3.** On valuations built from root assignments, the merge is the valuation of the merged
 root assignment: descendants are rebuilt coherently from the roots. -/
 theorem merge_val (K : Roots) (r₁ r₂ : List Nat → GTerm) :
@@ -252,7 +252,7 @@ theorem merge_val (K : Roots) (r₁ r₂ : List Nat → GTerm) :
   · rename_i hi
     exact PairComplete.val_agree _ (by simp only [if_neg hi])
 
-open Cleap.Tests.AtomSurface (val) in
+open Cleap.Std (val) in
 /-- Where the two vocabularies meet: root assignments that agree on `K` (`PairComplete.AgreeOn`,
 the vocabulary of `Cmp`, `CmpF` and step V8) give valuations that agree on `K`'s subtrees. -/
 theorem agreeRoots_val {K : Roots} {r r' : List Nat → GTerm} (h : PairComplete.AgreeOn K r r') :

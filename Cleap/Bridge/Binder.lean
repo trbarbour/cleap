@@ -35,7 +35,7 @@ open KicsLean.Graph (Query GraphSound GraphCovers)
 open Cleap.Source (Val Derives Total Tm Env Ctx Ty)
 open Cleap.Bridge.PairEnvKit (RootsTyped base rootsTyped_base)
 open KicsLean (TermTyping BranchTerm)
-open Cleap.Tests.AtomSurface (gn)
+open Cleap.Std (gn)
 open Cleap.Bridge.PVal (pval gval)
 open Cleap.Bridge.PairComplete (NatOnly envOf)
 
@@ -336,11 +336,12 @@ theorem soundAtN {S : TypingCtx} {ns : NumSel} {Q : Tm (Sel.ctx (NumSel.sel ns) 
 
 /-- **A2, the user's coverage at several inputs** (G3), a corollary of D2: every value of the user's
 graph at the input numerals `xs` is represented late at a valuation of the domain whose public roots
-are those numerals. Since G6 the realisation starts from `PairEnvKit.base`, so `hS` (`NatOnly`) is
-no longer used; it stays so that the statement is unchanged (U3). -/
+are those numerals. Since G6 the realisation starts from `PairEnvKit.base`, so no `NatOnly` premise
+is needed; step E10.6 (doc/TASK-E10.md A10) removed the unused argument, with the generator's call
+(`Cleap.Bridge.GraphGen`). No client used the old statement, so no corollary keeps it. -/
 theorem coversAtN {S : TypingCtx} {ns : NumSel} {Q : Tm (Sel.ctx (NumSel.sel ns) []) .nat}
     {sch : KicsLean.ISchedule} {P : KicsLean.Program α} {view : Valuation → β → Option (Val .nat)}
-    (_hS : NatOnly S) (hnd : (NumSel.roots ns).Nodup)
+    (hnd : (NumSel.roots ns).Nodup)
     (hp : ∀ p ∈ NumSel.roots ns, S p = some (.data .nat))
     (h : GraphCovers (Dom S (ifaceN ns)) (queryN ns Q) (LateRep S sch P view))
     (xs : NumSel.Nats ns) {v : Val .nat} (hg : selGraph (NumSel.sel ns) Q (NumSel.vals ns xs) v) :

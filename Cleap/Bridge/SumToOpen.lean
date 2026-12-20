@@ -37,7 +37,7 @@ namespace Cleap.Bridge.SumToOpen
 
 open Cleap.Source (Obs Val Tm Total Derives Env Var Le)
 open KicsLean (Valuation Coherent ID)
-open Cleap.Tests (N)
+open Cleap.Std (N)
 open PVal PairSound PairComplete PairCompleteF PairUnify PairRec PairRecGen PairUnifyGen
 open Cleap.Bridge.AtomPairedGen (s₀ hl toRef_choice2)
 open Cleap.Bridge.SumChoice

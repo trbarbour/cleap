@@ -14,7 +14,7 @@ and runs only `#audit_generated` and `#audit_types`; `lake exe coverage --expect
 `Cleap.Tests.E6GateJobGated`, which also runs `#count_gate_audit`, it passes.
 -/
 
-open Cleap.Tests (N)
+open Cleap.Std (N)
 open KicsLean (HoleFreeRuns HoleFree ID)
 
 namespace Cleap.Tests.E6GateFixture

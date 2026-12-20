@@ -22,7 +22,7 @@ generating one (`#logic_derive_claims`, `Cleap.Meta.PairGen`) are imported here.
 -/
 
 open Lean Elab Command Meta Cleap.Meta
-open Cleap.Tests (N)
+open Cleap.Std (N)
 open Cleap.Std.N
 
 namespace Cleap.Bridge.B6Tests

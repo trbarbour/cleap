@@ -20,14 +20,14 @@ namespace Cleap.Bridge.PairChecked
 
 open Cleap.Source (Val Total Tm Derives Env Var Ctx Obs Le Op2)
 open KicsLean (Valuation Coherent ID GTerm choose)
-open Cleap.Tests.AtomSurface (val gn)
+open Cleap.Std (val gn)
 open PVal PairSound PairComplete PairCompleteF
 
 /-! ## The checked examples of step N3, paired from the rules -/
 
 section Examples
 
-open Cleap.Tests (N)
+open Cleap.Std (N)
 open Cleap.Source.Checked (afbfT twoMinusOneT)
 open Cleap.Bridge.AtomPairedGen (s₀)
 

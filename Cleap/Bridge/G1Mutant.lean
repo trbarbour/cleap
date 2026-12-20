@@ -156,7 +156,7 @@ theorem closed_accepts_mutant :
 /-! ## T1: the graphs differ (X5) -/
 
 /-- The valuation whose every root holds the bit `b`. -/
-def allBit (b : Bool) : Valuation := Cleap.Tests.AtomSurface.val fun _ => .app (if b then 1 else 0) []
+def allBit (b : Bool) : Valuation := Cleap.Std.val fun _ => .app (if b then 1 else 0) []
 
 /-- **T1, graphs differ**: at a public root holding `true`, `1` is in the graph of `idB` and not in
 the graph of `notB`. -/

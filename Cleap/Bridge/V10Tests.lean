@@ -24,8 +24,8 @@ namespace Cleap.Bridge.V10Tests
 open Cleap.Source (Val Derives Env Le)
 open KicsLean (Valuation GTerm ID Supply)
 open KicsLean.N.L (Approx)
-open Cleap.Tests (N)
-open Cleap.Tests.AtomSurface (val)
+open Cleap.Std (N)
+open Cleap.Std (val)
 open PVal PairComplete PairCompleteF PairRec AllocRec StableIdentity ReachSupp ReadSetTerm
 open Cleap.Bridge.V8Tests (obs stTwo dec)
 
@@ -720,7 +720,7 @@ end V12Regions
 section V13
 
 open Regions
-open Cleap.Tests (N)
+open Cleap.Std (N)
 open KicsLean (Supply)
 
 /-! ### T1: exact roots (V13.1, G2, I1) -/

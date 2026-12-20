@@ -27,7 +27,7 @@ namespace Cleap.Bridge.PairChecked
 
 open Cleap.Source (Val Total Tm Derives Env Var Ctx Obs Le Op2)
 open KicsLean (Valuation Coherent ID GTerm choose)
-open Cleap.Tests.AtomSurface (val gn)
+open Cleap.Std (val gn)
 open PVal PairSound PairComplete PairCompleteF
 
 /-! ## `known` on the reference type -/

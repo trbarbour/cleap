@@ -24,7 +24,7 @@ at an atom and a cut is not a failure. Now the advice follows the reading:
   and the record says "may post".
 -/
 
-open Cleap.Tests (N)
+open Cleap.Std (N)
 open KicsLean
 
 namespace Cleap.Bridge.ReadingDiagnosticsTests

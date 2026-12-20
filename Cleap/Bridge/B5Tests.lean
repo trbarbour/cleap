@@ -19,7 +19,7 @@ doc/TASK-B5.md. `t6`'s definedness (H4) and its correctness at the reader's term
 namespace Cleap.Bridge.B5Tests
 
 open KicsLean
-open Cleap.Tests (N)
+open Cleap.Std (N)
 open Cleap.Source (Obs Val Tm Derives Total Le)
 open Cleap.Bridge.B4Tests
 

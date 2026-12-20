@@ -38,6 +38,7 @@ module.
 namespace Cleap.Bridge.P15Tests
 
 open KicsLean Cleap.Tests
+open Cleap.Std (N)
 open Cleap.Bridge.P12Tests
 
 /-! ## T2: one value read twice, against two identical-looking producers -/
