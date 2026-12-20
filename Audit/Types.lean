@@ -138,7 +138,8 @@ def proofLike (ty : Expr) : CoreM Bool :=
 /-- The audit of the given types: violations, the groups' facts, the profile tally, and the constants
 of predicate groups that can compute data, with their profiles (M5, pinned by the caller). -/
 def auditTypes (types : Array Name) :
-    CoreM (Array String × Array GroupFacts × Array (Profile × Nat) × Array (Name × Profile)) := do
+    CoreM (Array String × Array GroupFacts × Array (Profile × Nat) × Array (Name × Profile) ×
+      Array (Name × Profile)) := do
   let env ← getEnv
   let recorded : NameSet := (generatedTypeExt.getState env).foldl (·.insert ·) {}
   let mut out : Array String := #[]
@@ -176,6 +177,8 @@ def auditTypes (types : Array Name) :
   let mut tally : Array (Profile × Nat) := #[(.none, 0), (.proof, 0), (.classical, 0), (.beyond, 0)]
   let mut memo : AxiomMemo := {}
   let mut dataInPred : Array (Name × Profile) := #[]
+  -- Each constant's profile under its group's first member, for the per-module pins (step I2).
+  let mut byGroup : Array (Name × Profile) := #[]
   for g in groups do
     let core := g.members ++ g.ctors ++ g.recursors
     for n in core ++ g.auxiliaries.map (·.1) do
@@ -184,6 +187,7 @@ def auditTypes (types : Array Name) :
       memo := memo'
       let prof := Profile.ofAxioms (rep.map (·.1))
       tally := tally.map fun (q, k) => if q == prof then (q, k + 1) else (q, k)
+      byGroup := byGroup.push (g.members[0]!, prof)
       -- A theorem may use the proof axioms. So may, in the group of an inductive predicate, a proof
       -- or a predicate family: a predicate's indices mention proofs and instances (REPORT-E6 F4,
       -- M5). In a group of types in `Type`, nothing else may.
@@ -196,7 +200,7 @@ def auditTypes (types : Array Name) :
         for (ax, p) in rep do
           unless (isThm || g.predicate) && proofAxioms.contains ax do
             out := out.push s!"T5 {n}: uses {ax}, outside profile {ceiling.name}: {renderPath p}"
-  return (out, groups, tally, dataInPred.qsort (fun a b => a.1.lt b.1))
+  return (out, groups, tally, dataInPred.qsort (fun a b => a.1.lt b.1), byGroup)
 
 /-- The summary line of a passing type audit. -/
 def summary (types : Array Name) (groups : Array GroupFacts) (tally : Array (Profile × Nat)) : String :=
@@ -220,10 +224,11 @@ the types as checked (kind `type`) for the coverage check. -/
 elab "#audit_types" : command => do
   let types := generatedTypeExt.getState (← getEnv)
   if types.isEmpty then throwError "type audit: no generated types recorded"
-  let (bad, groups, tally, dataInPred) ← liftCoreM (auditTypes types)
+  let (bad, groups, tally, dataInPred, byGroup) ← liftCoreM (auditTypes types)
   for e in bad do logError e
   if bad.isEmpty then
     recordChecked .type types
+    recordProfiles .type (byGroup.map fun (n, p) => (n, p.name))
     if cleap.audit.totals.get (← getOptions) then
       logInfo (summary types groups tally)
       logInfo (pinnedData groups dataInPred)
@@ -239,7 +244,7 @@ elab "#audit_types" : command => do
 nothing. -/
 elab "#audit_type_decls " ids:ident* : command => do
   let names ← ids.mapM fun id => liftTermElabM <| realizeGlobalConstNoOverloadWithInfo id
-  let (bad, groups, tally, dataInPred) ← liftCoreM (auditTypes names)
+  let (bad, groups, tally, dataInPred, _) ← liftCoreM (auditTypes names)
   for e in bad do logError e
   if bad.isEmpty then
     logInfo (summary names groups tally)

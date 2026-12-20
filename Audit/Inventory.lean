@@ -495,7 +495,8 @@ def auditRunModules : List Name :=
   [`Audit.Coverage, `Audit.Types, `Cleap.Meta.Audit, `Cleap.Meta.CountGate, `Cleap.Meta.Ext]
 
 /-- The tokens that name the record (built here so that this module doesn't contain them). -/
-def auditRunTokens : List String := ["auditRun" ++ "Ext", "auditBypass" ++ "Ext", "record" ++ "Checked"]
+def auditRunTokens : List String := ["auditRun" ++ "Ext", "auditBypass" ++ "Ext", "record" ++ "Checked",
+  "auditProfile" ++ "Ext", "record" ++ "Profiles"]
 
 /-- The modules outside `auditRunModules` whose source names the record (`files`: module, text). -/
 def auditRunViolations (files : List (Name × String)) : List String :=
