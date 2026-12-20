@@ -494,6 +494,8 @@ then `t` is the rest), the items, the result term and its value, and whether the
 private unknown itself (D6's shape). -/
 structure BodyRead where
   priv : Bool
+  /-- The private unknown is a pair of numbers (U3.3): two numbers in the statement. -/
+  privPair : Bool
   rest : Expr
   items : List Item
   res : Expr
@@ -535,21 +537,65 @@ def readItemsF : Nat → List SVal → Option Nat → Expr →
           | _, _ => pure false
         return .ok ([], e, v, isPriv)
 
-/-- **Read a body** (U2): an optional private number unknown, then items. `y` is the term the
-private unknown stands for in the statement. -/
-def readBody (env : List SVal) (y : Term) (body : Expr) : TermElabM (Except String BodyRead) := do
-  let (priv, rest, env, privIdx) ← match ← viewTm? body with
+/-- Whether a source type is `Ty.nat`. -/
+def isNatTy (t : Expr) : MetaM Bool := return (← whnf t).isConstOf ``Cleap.Source.Ty.nat
+
+/-- **Read a body** (U2, U3.3): an optional private unknown, then items. A number unknown stands for
+the term `y` in the statement; a pair of numbers for the pair of terms `yPair` (U3.3: one symbolic
+pair, so every projection of it reads the same two terms). -/
+def readBody (env : List SVal) (y : Term) (body : Expr) (yPair : Term × Term := (y, y)) :
+    TermElabM (Except String BodyRead) := do
+  let (priv, privPair, rest, env, privIdx) ← match ← viewTm? body with
     | some (``Cleap.Source.Tm.let_, a) =>
       match ← viewTm? a[3]! with
       | some (``Cleap.Source.Tm.free, _) =>
-        unless (← whnf a[1]!).isConstOf ``Cleap.Source.Ty.nat do
-          return .error "a private unknown that is not a number (out of scope)"
-        pure (true, a[4]!, SVal.num y :: env, some 0)
-      | _ => pure (false, body, env, none)
-    | _ => pure (false, body, env, none)
+        let ty ← whnf a[1]!
+        if ← isNatTy ty then pure (true, false, a[4]!, SVal.num y :: env, some 0)
+        else if ty.isAppOfArity ``Cleap.Source.Ty.pair 2 && (← isNatTy ty.appFn!.appArg!) &&
+            (← isNatTy ty.appArg!) then
+          pure (true, true, a[4]!, SVal.pair (.num yPair.1) (.num yPair.2) :: env, some 0)
+        else return .error "a private unknown that is neither a number nor a pair of numbers \
+          (out of scope)"
+      | _ => pure (false, false, body, env, none)
+    | _ => pure (false, false, body, env, none)
   match ← readItemsF 100000 env privIdx rest with
   | .error err => return .error err
-  | .ok (items, res, resV, resIsPriv) => return .ok { priv, rest, items, res, resV, resIsPriv }
+  | .ok (items, res, resV, resIsPriv) =>
+    return .ok { priv, privPair, rest, items, res, resV, resIsPriv }
+
+/-- Whether the term `t` mentions the identifier `y` (the statement's name of the private unknown,
+fresh against every other binder). -/
+def mentions (t : Term) (y : Name) : Bool :=
+  (t.raw.find? fun s => s.isIdent && s.getId == y).isSome
+
+/-- **L2's shape** (U3.2): the index of the term `y` in an equation atom where `y` occurs once, with
+coefficient `1` or `-1`, and no other operand mentions it; `none` otherwise. -/
+def solvableAt (y : Name) (a : AtomRead) : Option Nat := Id.run do
+  if a.le then return none
+  let some i := a.ts.findIdx? (fun (_, _, t) => mentions t y) | return none
+  let some (_, cv, t) := a.ts[i]? | return none
+  unless cv == 1 || cv == -1 do return none
+  unless t.raw.isIdent && t.raw.getId == y do return none
+  unless (a.ts.eraseIdx i).all (fun (_, _, t) => !mentions t y) do return none
+  return some i
+
+/-- L3's case (U3.2): an equation atom that mentions `y` and is not in L2's shape (a coefficient
+other than one, `y` on both sides, or `y` under a successor). -/
+def unsolvedEq (y : Name) (a : AtomRead) : Bool :=
+  !a.le && a.ts.any (fun (_, _, t) => mentions t y) && (solvableAt y a).isNone
+
+/-- **L1's shape** (U3.1): the result is `y + k` for a literal `k ≥ 1` (as `succT` writes the
+`k`-fold successor of `y`). -/
+def shiftOf (y : Name) : SVal → Option Nat
+  | .num t => match t with
+    | `($a + $b) =>
+      if a.raw.isIdent && a.raw.getId == y then
+        match b.raw.isNatLit? with
+        | some k => if k ≥ 1 then some k else none
+        | none => none
+      else none
+    | _ => none
+  | .pair _ _ => none
 
 /-- The readable form `L ≤ R` / `L = R` of an atom, and its proof term from `atom_le_iff` /
 `atom_eq_iff` at the condition `c` and the environment `δ`. -/
@@ -570,15 +616,59 @@ def atomProp (c : Expr) (δ : Term) (a : AtomRead) : TermElabM (Term × Term) :=
     else `(Cleap.Bridge.GraphRead.atom_eq_iff $cS $δ $ps $kS $L $R rfl rfl rfl)
   return (prop, pf)
 
+/-- An equation atom in L2's solved form (U3.2): the conjunct `y + X = Z` (`y = Z` when `X` is
+`0`), its proof from `atom_eq_solve` / `atom_eq_solve_neg`, and `X`, `Z`, free of `y`. -/
+structure AtomSolved where
+  prop : Term
+  pf : Term
+  X : Term
+  Z : Term
+  /-- `X` is `0`: substitution needs no definedness premise. -/
+  xZero : Bool
+
+/-- The atom `a` at the condition `c` solved for its operand at index `i` (`solvableAt`). -/
+def atomSolve (c : Expr) (δ : Term) (a : AtomRead) (i : Nat) : TermElabM AtomSolved := do
+  let some (_, cvy, ty) := a.ts[i]? | throwError "internal: no operand {i} to solve for"
+  let others := a.ts.eraseIdx i
+  let pos := others.filterMap fun (_, cv, t) => if cv > 0 then some (cv.toNat, t) else none
+  let neg := others.filterMap fun (_, cv, t) => if cv < 0 then some ((-cv).toNat, t) else none
+  let kpos := if a.kv > 0 then a.kv.toNat else 0
+  let kneg := if a.kv < 0 then (-a.kv).toNat else 0
+  let A ← sumNT pos kpos
+  let B ← sumNT neg kneg
+  let lit (l : List (Expr × Int × Term)) : TermElabM Term := do
+    let mut es : Array Term := #[]
+    for (c, _, t) in l do es := es.push (← `(($(← Lean.Elab.Term.exprToSyntax c), $t)))
+    `([$es,*])
+  let preS ← lit (a.ts.take i)
+  let postS ← lit (a.ts.drop (i + 1))
+  let kS ← Lean.Elab.Term.exprToSyntax a.k
+  let cS ← Lean.Elab.Term.exprToSyntax c
+  let (X, Z, xZero, pf) ← if cvy == 1 then
+      pure (A, B, pos.isEmpty && kpos == 0,
+        ← `(Cleap.Bridge.GraphRead.atom_eq_solve $cS $δ $preS $postS $ty $kS $A $B rfl rfl rfl))
+    else
+      pure (B, A, neg.isEmpty && kneg == 0,
+        ← `(Cleap.Bridge.GraphRead.atom_eq_solve_neg $cS $δ $preS $postS $ty $kS $A $B rfl rfl rfl))
+  if xZero then
+    let pf0 ← `(($pf).trans (iff_of_eq (congrArg (· = $Z) (Nat.add_zero $ty))))
+    return { prop := ← `($ty = $Z), pf := pf0, X := X, Z := Z, xZero := xZero }
+  return { prop := ← `($ty + $X = $Z), pf := pf, X := X, Z := Z, xZero := xZero }
+
 /-- The readable conjuncts of the items and the proof that `TRead t δ v` (`t` the term the items
 start at) is their conjunction with `leaf`, where `leafPf δ' r` proves the result's reading. -/
 def chainOf (v : Term) (δ : Term) (items : List Item) (res : Expr)
-    (leafPf : Term → Term → TermElabM Term) : TermElabM (List Term × Term) := do
+    (leafPf : Term → Term → TermElabM Term) (solve? : Option (Nat × Nat) := none) (j : Nat := 0) :
+    TermElabM (List Term × Term) := do
   match items with
   | [] => return ([], ← leafPf δ (← Lean.Elab.Term.exprToSyntax res))
   | .guard c e a :: is =>
-    let (prop, apf) ← atomProp c δ a
-    let (props, rest) ← chainOf v δ is res leafPf
+    let (prop, apf) ← match solve? with
+      | some (j', i) =>
+        if j == j' then (fun sv => (sv.prop, sv.pf)) <$> atomSolve c δ a i
+        else atomProp c δ a
+      | none => atomProp c δ a
+    let (props, rest) ← chainOf v δ is res leafPf solve? (j + 1)
     let cS ← Lean.Elab.Term.exprToSyntax c
     let eS ← Lean.Elab.Term.exprToSyntax e
     return (prop :: props,
@@ -587,7 +677,7 @@ def chainOf (v : Term) (δ : Term) (items : List Item) (res : Expr)
     let eS ← Lean.Elab.Term.exprToSyntax e
     let tS ← Lean.Elab.Term.exprToSyntax t'
     let δ' ← `(Cleap.Bridge.GraphRead.PEnv.cons (Cleap.Bridge.GraphRead.dev $eS $δ) $δ)
-    let (props, rest) ← chainOf v δ' is res leafPf
+    let (props, rest) ← chainOf v δ' is res leafPf solve? (j + 1)
     return (props, ← `((Cleap.Bridge.GraphRead.read_let $eS $tS $δ $v).trans $rest))
 
 /-- `p₁ ∧ (p₂ ∧ (… ∧ E))`. -/
@@ -608,25 +698,58 @@ def freshName (used : List Name) (pref : List Name) : Name := Id.run do
   while used.contains (pref.headD `v |>.appendIndexAfter k) do k := k + 1
   return (pref.headD `v).appendIndexAfter k
 
-/-- **`q.graph_iff`** (U1.4, U2): emitted when the body is in the fragment; otherwise the reason.
-`binders` are the statement's binders over `Nat` (source order), `input` the decoded input of
-`selGraph`, `env` the inputs as symbolic values (innermost first), `route` the route recorded with
-the theorem (E10.1), `resTy` the result's source type, `privName` the user's name of a private
-unknown, if the query has one.
+/-- The readable form `q.graph_iff` took (U2, U3), for the report's label. -/
+inductive IffForm where
+  /-- No private unknown (U1). -/
+  | plain
+  /-- A private number unknown kept existential (U2.3); `l3` when an equation in it is L3's case. -/
+  | exist (l3 : Bool)
+  /-- The private unknown is the result, removed by the one-point rule (U2, D6). -/
+  | point
+  /-- The result is the private unknown plus `k`, removed by the shift law (U3.1, L1). -/
+  | shift (k : Nat)
+  /-- The private unknown is fixed by an equation and substituted (U3.2, L2); `premise` is the
+  definedness premise, if one was kept. -/
+  | subst (eqn : String) (premise : Option String)
+  /-- A private pair of numbers, two existential numbers (U3.3, L5). -/
+  | pairExist (y₁ y₂ : String)
 
-Three forms. Without a private unknown: `selGraph … v ↔ P ∧ v = r` (U1). With one, `y`, that is
-not the result: `selGraph … v ↔ ∃ y : Nat, P ∧ v = r` (D4, D5; the existential form, labelled in
-the report). With one that is the result (D6): on numbers, `selGraph … (Val.ofNat v) ↔ P[v/y]`, the
-existential removed by the one-point rule (`point_elim`). -/
+/-- The guards' conjuncts of a body read (the items' atoms, in order), skipping item `skip`. -/
+def guardProps (δ : Term) (items : List Item) (skip : Option Nat := none) :
+    TermElabM (List Term) := do
+  let mut out : List Term := []
+  for (it, j) in items.zipIdx do
+    if let .guard c _ a := it then
+      if skip != some j then out := out ++ [(← atomProp c δ a).1]
+  return out
+
+/-- **`q.graph_iff`** (U1.4, U2, U3): emitted when the body is in the fragment, with the form it took;
+otherwise the reason. `binders` are the statement's binders over `Nat` (source order), `input` the
+decoded input of `selGraph`, `env` the inputs as symbolic values (innermost first), `resTy` the
+result's source type, `route` the route recorded with the theorem (E10.1), `privName` the user's
+name of a private unknown, if the query has one.
+
+The forms. Without a private unknown: `selGraph … v ↔ P ∧ v = r` (U1). With one number unknown `y`:
+* the result is `y` (D6): on numbers, `selGraph … (Val.ofNat v) ↔ P[v/y]` (`point_elim`);
+* the result is `y + k` (U3.1, L1): on numbers, `… ↔ k ≤ v ∧ P[v - k/y]` (`shift_elim`);
+* a guard `y + A = B` (U3.2, L2): `… ↔ A ≤ B ∧ P[B - A/y] ∧ v = r[B - A/y]` (`subst_elim`; no premise
+  for `y = B`, `subst_elim0`), the equation itself dropped;
+* otherwise the existential form `… ↔ ∃ y : Nat, P ∧ v = r` (D4, D5), labelled; an equation in `y`
+  outside L2's shape is L3's case and labelled so.
+With a private pair of numbers `p` (U3.3, L5): `… ↔ ∃ p₁ p₂ : Nat, P ∧ v = r`, every projection of
+`p` reading the same two numbers (`read_free_pair`). -/
 def emitGraphIff (cmd q : Name) (route : GraphRoute) (binders : Array Ident) (input : Term)
-    (env : List SVal) (resTy : Expr) (privName : Name := `y) : TermElabM (Option String) := do
-  let some body := (← getConstInfo (q ++ `body)).value? | return some "internal: no body"
+    (env : List SVal) (resTy : Expr) (privName : Name := `y) : TermElabM (Except String IffForm) := do
+  let some body := (← getConstInfo (q ++ `body)).value? | return .error "internal: no body"
   let body ← withTransparency .all <| reduce body
   let used := binders.toList.map (·.getId)
   let y : Ident := mkIdent (if used.contains privName then freshName used [privName] else privName)
-  let v : Ident := mkIdent (freshName (y.getId :: used) [`v, `w, `val, `out])
-  let br ← match ← readBody env ⟨y.raw⟩ body with
-    | .error e => return some e
+  let y₁ : Ident := mkIdent (freshName (y.getId :: used) [privName.appendAfter "₁"])
+  let y₂ : Ident := mkIdent (freshName (y₁.getId :: y.getId :: used) [privName.appendAfter "₂"])
+  let v : Ident := mkIdent (freshName (y₂.getId :: y₁.getId :: y.getId :: used)
+    [`v, `w, `val, `out])
+  let br ← match ← readBody env ⟨y.raw⟩ body (⟨y₁.raw⟩, ⟨y₂.raw⟩) with
+    | .error e => return .error e
     | .ok br => pure br
   let id (n : Name) : Ident := mkCIdent (q ++ n)
   let mut δ : Term ← `(Cleap.Bridge.GraphRead.PEnv.nil)
@@ -637,42 +760,115 @@ def emitGraphIff (cmd q : Name) (route : GraphRoute) (binders : Array Ident) (in
   let resTyS ← Lean.Elab.Term.exprToSyntax resTy
   let leafVal (w : Term) : Term → Term → TermElabM Term := fun δ' r =>
     `(Cleap.Bridge.GraphRead.read_leaf $r $δ' rfl $w)
-  let (stmt, val) ← if !br.priv then do
+  let selV ← `(Cleap.Bridge.Graph.selGraph $(id `sel) $(id `body) $input $v)
+  let δy ← `(Cleap.Bridge.GraphRead.PEnv.cons (Cleap.Bridge.GraphRead.PD.num $y) $δ)
+  -- The atoms with `y` replaced by the term `e`: the reader run again at `e`.
+  let propsAt (e : Term) (skip : Option Nat := none) : TermElabM (Except String (List Term × SVal)) := do
+    match ← readBody env e body with
+    | .error err => return .error s!"internal: {err}"
+    | .ok b => return .ok (← guardProps δ b.items skip, b.resV)
+  -- U3.2: the first guard in L2's shape, as (item index, operand index).
+  let solve? : Option (Nat × Nat) := br.items.zipIdx.findSome? fun (it, j) =>
+    match it with
+    | .guard _ _ a => (solvableAt y.getId a).map (j, ·)
+    | .bind .. => none
+  let l3 := br.items.any fun
+    | .guard _ _ a => unsolvedEq y.getId a
+    | .bind .. => false
+  let (stmt, val, form) ← if !br.priv then do
       let (props, chain) ← chainOf v δ br.items br.res (leafVal v)
       let rhs ← conjT props (← `($v = $(← br.resV.val)))
-      pure (← `(∀ ($v : Cleap.Source.Val $resTyS),
-          Cleap.Bridge.Graph.selGraph $(id `sel) $(id `body) $input $v ↔ $rhs),
-        ← `(fun $binders* $v => (Cleap.Bridge.GraphRead.read_det $bodyS rfl $δ $v).trans $chain))
-    else if !br.resIsPriv then do
-      let δy ← `(Cleap.Bridge.GraphRead.PEnv.cons (Cleap.Bridge.GraphRead.PD.num $y) $δ)
-      let (props, chain) ← chainOf v δy br.items br.res (leafVal v)
+      pure (← `(∀ ($v : Cleap.Source.Val $resTyS), $selV ↔ $rhs),
+        ← `(fun $binders* $v => (Cleap.Bridge.GraphRead.read_det $bodyS rfl $δ $v).trans $chain),
+        IffForm.plain)
+    else if br.privPair then do
+      -- U3.3: two numbers, one pair in the environment.
+      let δp ← `(Cleap.Bridge.GraphRead.PEnv.cons (Cleap.Bridge.GraphRead.PD.pair
+        (Cleap.Bridge.GraphRead.PD.num $y₁) (Cleap.Bridge.GraphRead.PD.num $y₂)) $δ)
+      let (props, chain) ← chainOf v δp br.items br.res (leafVal v)
       let rhs ← conjT props (← `($v = $(← br.resV.val)))
-      pure (← `(∀ ($v : Cleap.Source.Val $resTyS),
-          Cleap.Bridge.Graph.selGraph $(id `sel) $(id `body) $input $v ↔ ∃ $y:ident : Nat, $rhs),
-        ← `(fun $binders* $v => (Cleap.Bridge.GraphRead.read_free $restS rfl $δ $v).trans
-          (exists_congr fun $y => $chain)))
-    else do
+      pure (← `(∀ ($v : Cleap.Source.Val $resTyS), $selV ↔ ∃ $y₁:ident $y₂:ident : Nat, $rhs),
+        ← `(fun $binders* $v => (Cleap.Bridge.GraphRead.read_free_pair $restS rfl $δ $v).trans
+          (exists_congr fun $y₁ => exists_congr fun $y₂ => $chain)),
+        IffForm.pairExist (toString y₁.getId) (toString y₂.getId))
+    else if br.resIsPriv then do
       -- D6: the result is the private unknown; the statement on numbers, `y` removed.
       let wv ← `(Cleap.Source.Val.ofNat $v)
-      let δy ← `(Cleap.Bridge.GraphRead.PEnv.cons (Cleap.Bridge.GraphRead.PD.num $y) $δ)
       let leaf : Term → Term → TermElabM Term := fun δ' r =>
         `((Cleap.Bridge.GraphRead.read_leaf $r $δ' rfl $wv).trans
           (Cleap.Bridge.GraphRead.ofNat_eq_iff $v $y))
       let (propsY, chain) ← chainOf wv δy br.items br.res leaf
-      -- The same atoms with `v` for `y`: the reader run again at `v`.
-      let brV ← match ← readBody env ⟨v.raw⟩ body with
-        | .error e => return some s!"internal: {e}"
-        | .ok b => pure b
-      let mut propsV : List Term := []
-      for it in brV.items do
-        if let .guard c _ a := it then propsV := propsV ++ [(← atomProp c δ a).1]
+      let propsV ← match ← propsAt ⟨v.raw⟩ with
+        | .error e => return .error e
+        | .ok (ps, _) => pure ps
       pure (← `(∀ ($v : Nat),
           Cleap.Bridge.Graph.selGraph $(id `sel) $(id `body) $input (Cleap.Source.Val.ofNat $v) ↔
             $(← conjET propsV)),
         ← `(fun $binders* $v =>
           ((Cleap.Bridge.GraphRead.read_free $restS rfl $δ $wv).trans
             (exists_congr fun $y => $chain)).trans
-          (Cleap.Bridge.GraphRead.point_elim (fun $y => [$(propsY.toArray),*]) $v)))
+          (Cleap.Bridge.GraphRead.point_elim (fun $y => [$(propsY.toArray),*]) $v)),
+        IffForm.point)
+    else if let some k := shiftOf y.getId br.resV then do
+      -- U3.1, L1: the result is `y + k`; on numbers, with the lower bound `k ≤ v`.
+      let kS : Term := Syntax.mkNumLit (toString k)
+      let wv ← `(Cleap.Source.Val.ofNat $v)
+      let resT ← match br.resV with
+        | .num t => pure t
+        | .pair .. => return .error "internal: a shifted pair"
+      let leaf : Term → Term → TermElabM Term := fun δ' r =>
+        `((Cleap.Bridge.GraphRead.read_leaf $r $δ' rfl $wv).trans
+          (Cleap.Bridge.GraphRead.ofNat_eq_iff $v $resT))
+      let (propsY, chain) ← chainOf wv δy br.items br.res leaf
+      let propsV ← match ← propsAt (← `($v - $kS)) with
+        | .error e => return .error e
+        | .ok (ps, _) => pure ps
+      pure (← `(∀ ($v : Nat),
+          Cleap.Bridge.Graph.selGraph $(id `sel) $(id `body) $input (Cleap.Source.Val.ofNat $v) ↔
+            $(← conjET ((← `(($kS : Nat) ≤ $v)) :: propsV))),
+        ← `(fun $binders* $v =>
+          ((Cleap.Bridge.GraphRead.read_free $restS rfl $δ $wv).trans
+            (exists_congr fun $y => $chain)).trans
+          (Cleap.Bridge.GraphRead.shift_elim (fun $y => [$(propsY.toArray),*]) $kS $v)),
+        IffForm.shift k)
+    else if let some (j, i) := solve? then do
+      -- U3.2, L2: the guard `y + X = Z` at item `j`; `y := Z - X` (or `Z`), premise `X ≤ Z` kept.
+      let (propsY, chain) ← chainOf v δy br.items br.res (leafVal v) (solve? := some (j, i))
+      let some (.guard c _ a) := br.items[j]? | return .error "internal: no guard to solve"
+      let sv ← atomSolve c δy a i
+      let gi := (br.items.take j).countP fun | .guard .. => true | .bind .. => false
+      let pre := propsY.take gi
+      let post := propsY.drop (gi + 1)
+      let e ← if sv.xZero then pure sv.Z else `($(sv.Z) - $(sv.X))
+      let (propsE, resE) ← match ← propsAt e (some j) with
+        | .error err => return .error err
+        | .ok r => pure r
+      let rhsE ← conjT propsE (← `($v = $(← resE.val)))
+      let premise ← `(($(sv.X) : Nat) ≤ $(sv.Z))
+      let rhs ← if sv.xZero then pure rhsE else `($premise ∧ $rhsE)
+      let R ← conjT post (← `($v = $(← br.resV.val)))
+      let law ← if sv.xZero then
+          `(Cleap.Bridge.GraphRead.subst_elim0 (fun $y => [$(pre.toArray),*]) (fun $y => $R) $(sv.Z))
+        else
+          `(Cleap.Bridge.GraphRead.subst_elim (fun $y => [$(pre.toArray),*]) (fun $y => $R)
+            $(sv.X) $(sv.Z))
+      let pp (t : Term) : TermElabM String := do
+        return toString (← PrettyPrinter.ppTerm t)
+      let eqnTxt ← pp sv.prop
+      let premTxt ← if sv.xZero then pure none
+        else pure (some s!"{← pp sv.X} ≤ {← pp sv.Z}")
+      pure (← `(∀ ($v : Cleap.Source.Val $resTyS), $selV ↔ $rhs),
+        ← `(fun $binders* $v =>
+          ((Cleap.Bridge.GraphRead.read_free $restS rfl $δ $v).trans
+            (exists_congr fun $y => $chain)).trans $law),
+        IffForm.subst eqnTxt premTxt)
+    else do
+      let (props, chain) ← chainOf v δy br.items br.res (leafVal v)
+      let rhs ← conjT props (← `($v = $(← br.resV.val)))
+      pure (← `(∀ ($v : Cleap.Source.Val $resTyS), $selV ↔ ∃ $y:ident : Nat, $rhs),
+        ← `(fun $binders* $v => (Cleap.Bridge.GraphRead.read_free $restS rfl $δ $v).trans
+          (exists_congr fun $y => $chain)),
+        IffForm.exist l3)
   let mut stmt := stmt
   for b in binders.reverse do
     stmt ← `(∀ ($b : Nat), $stmt)
@@ -682,7 +878,7 @@ def emitGraphIff (cmd q : Name) (route : GraphRoute) (binders : Array Ident) (in
   let giTy ← (·.type) <$> getConstInfo gi
   recordRead q { thm := gi, route := route, stmt := giTy, generated := true }
   Cleap.Meta.Atomic.checkpoint "readRecord"
-  return none
+  return .ok form
 
 /-- **A claim rewritten through `q.graph_iff`** (U1.4, G2): `src`'s statement with its graph
 (`selGraph …`, or `numGraph …`, as conclusion or as the hypothesis that holds it) replaced by the
@@ -813,12 +1009,13 @@ def bodyResTy (q : Name) : MetaM Expr := do
   let ty ← whnf (← inferType (mkConst (q ++ `body)))
   return ty.appArg!
 
-/-- The report's line on `q.graph_iff`: the readable predicate, or why there is none. -/
-def graphIffLine (q : Name) (input : String) (why? : Option String) : MetaM MessageData := do
-  match why? with
-  | some why => return m!"{MessageData.ofConstName (q ++ `graph_iff)}: not generated: the body is not a guard of atoms over \
+/-- The report's line on `q.graph_iff`: the readable predicate, labelled with its form, or why
+there is none. -/
+def graphIffLine (q : Name) (input : String) (r : Except String IffForm) : MetaM MessageData := do
+  match r with
+  | .error why => return m!"{MessageData.ofConstName (q ++ `graph_iff)}: not generated: the body is not a guard of atoms over \
       the public input with a result built from it ({why}); the claims stay over the source term"
-  | none =>
+  | .ok form =>
     let ty ← inferType (mkConst (q ++ `graph_iff))
     forallTelescope ty fun ys body => do
       let v ← match ys.back? with
@@ -826,16 +1023,24 @@ def graphIffLine (q : Name) (input : String) (why? : Option String) : MetaM Mess
         | none => pure "v"
       let rhs := match body.iff? with | some (_, r) => r | none => body
       let txt := toString (← withOptions (fun o => o.setBool `pp.fieldNotation false) (ppExpr rhs))
-      -- U2: the form, labelled (D6): on numbers with the private unknown removed, or existential.
-      let onNat ← match ys.back? with
-        | some y => pure ((← inferType y).isConstOf ``Nat)
-        | none => pure false
-      let note ← if onNat then
-          pure s!" (on numbers: the private unknown is the result, removed by the one-point rule)"
-        else if rhs.isAppOfArity ``Exists 2 then
-          pure s!" (the existential form: the private unknown is not the result, so it stays \
-            quantified)"
-        else pure ""
+      -- U2, U3: the form, labelled.
+      let note := match form with
+        | .plain => ""
+        | .exist false => " (the existential form: the private unknown is not the result, so it \
+            stays quantified)"
+        | .exist true => " (the existential form: an equation in the private unknown with a \
+            coefficient other than one, or with the unknown on both sides, is not solved, since \
+            that needs divisibility and sign reasoning; the unknown stays quantified)"
+        | .point => " (on numbers: the private unknown is the result, removed by the one-point rule)"
+        | .shift k => s!" (on numbers: the result is the private unknown plus {k}, removed by the \
+            shift law; the lower bound {k} ≤ {v} is part of the graph)"
+        | .subst eqn none => s!" (the private unknown is fixed by a guard, solved as {eqn}, and \
+            substituted)"
+        | .subst eqn (some prem) => s!" (the private unknown is fixed by a guard, solved as {eqn}, \
+            and substituted; the premise {prem} says that the substituted term is a number)"
+        | .pairExist y₁ y₂ => s!" (the existential form: the private pair contributes two numbers, \
+            {y₁} and {y₂}, shared by every projection of it)"
+      let onNat := match form with | .point | .shift _ => true | _ => false
       let what := if onNat then "the number" else "the result"
       return m!"{MessageData.ofConstName (q ++ `graph_iff)}: at the input {input}, {what} {v} \
         is in the graph exactly when {txt.replace "Cleap.Source." ""}{note}"
@@ -925,8 +1130,8 @@ def runGraph (q : Name) (xs : Array Name) : TermElabM Report := do
   let env := (xs.map fun (x : Ident) => SVal.num ⟨x.raw⟩).reverse
   let privName := ((← leadingUnknowns q).toList.zipIdx.find? fun (_, j) => j ∉ pos).map
     (·.1.eraseMacroScopes) |>.getD `y
-  let why? ← emitGraphIff graphCmd q .numbers xs.toArray input env (← bodyResTy q) privName
-  let iffLine ← graphIffLine q (", ".intercalate (xs.map (toString ·.getId))) why?
+  let iffR ← emitGraphIff graphCmd q .numbers xs.toArray input env (← bodyResTy q) privName
+  let iffLine ← graphIffLine q (", ".intercalate (xs.map (toString ·.getId))) iffR
   -- S3, S4: the report.
   let names ← leadingUnknowns q
   let lines := pubs.map fun pb =>
@@ -946,7 +1151,7 @@ def runGraph (q : Name) (xs : Array Name) : TermElabM Report := do
     names: read off the binders of `{`LogicSkel ++ q}`, as the elaborator recorded them; positions \
     and roots are checked by the kernel (`{q ++ `opened}`, `{q ++ `pubsTyped}`){hygLine}\n\
     {iffLine}\n\
-    added: {graphNames q pubs.length ++ (if why?.isNone then [q ++ `graph_iff] else [])}" }
+    added: {graphNames q pubs.length ++ (if iffR matches .ok _ then [q ++ `graph_iff] else [])}" }
 
 /-! ## The shared set-up of the second and third requests -/
 
