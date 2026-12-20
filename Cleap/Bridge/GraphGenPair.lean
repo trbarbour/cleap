@@ -3,6 +3,7 @@ import Cleap.Bridge.GraphPair
 import Cleap.Bridge.GraphPrivs
 import Cleap.Bridge.Binder
 import Cleap.Meta.PairEnvEmit
+import Cleap.Bridge.DetTrack
 
 /-!
 # Cleap.Bridge.GraphGenPair: the graph requests for a public pair (step G4.1, G4.2)
