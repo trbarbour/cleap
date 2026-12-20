@@ -6,7 +6,7 @@
 #   - doc/TRACE.md gains a numbered section heading above 129;
 #   - a reference "TRACE §N" (N <= 129) names no heading of doc/TRACE.md;
 #   - a reference "TRACE §N" names N > 129 (use "TRACE <STEP>");
-#   - a reference "TRACE <STEP>" names no file doc/trace/<STEP>.md;
+#   - a reference "TRACE <STEP>" or "TRACE round-<YYYY-MM-DD>" names no such file in doc/trace/;
 #   - a file in doc/trace/ other than README.md has no level-1 heading on its first line.
 # Usage: scripts/check-trace.sh [ROOT]   (default: the repository root)
 #        scripts/check-trace.sh --self-test   (each fault above is rejected; a good tree passes)
@@ -17,13 +17,15 @@ if [ "${1:-}" = --self-test ]; then
   mk() { rm -rf "$t/r"; mkdir -p "$t/r/doc/trace"
     printf '# Trace\n\n## 1. First\n\n## 129. Last\n' > "$t/r/doc/TRACE.md"
     printf '# Step X1\n' > "$t/r/doc/trace/X1.md"
-    printf 'See TRACE §1, TRACE §129 and TRACE X1.\n' > "$t/r/doc/a.md"; }
+    printf '# Design round\n' > "$t/r/doc/trace/round-2026-12-20.md"
+    printf 'See TRACE §1, TRACE §129, TRACE X1 and TRACE round-2026-12-20.\n' > "$t/r/doc/a.md"; }
   mk; "$me" "$t/r" >/dev/null 2>&1 || { echo "check-trace self-test: a good tree was rejected" >&2; exit 1; }
   bad() { if "$me" "$t/r" >/dev/null 2>&1; then echo "check-trace self-test: accepted $1" >&2; exit 1; fi; }
   mk; printf '\n## 130. New\n' >> "$t/r/doc/TRACE.md"; bad "a section above 129 in doc/TRACE.md"
   mk; printf 'TRACE §7\n' >> "$t/r/doc/a.md"; bad "a reference to a missing section"
   mk; printf 'TRACE §130\n' >> "$t/r/doc/a.md"; bad "a numbered reference above 129"
   mk; printf 'TRACE Y2\n' >> "$t/r/doc/a.md"; bad "a step reference with no file"
+  mk; printf 'TRACE round-2026-12-21\n' >> "$t/r/doc/a.md"; bad "a design-round reference with no file"
   mk; printf 'no heading\n' > "$t/r/doc/trace/Z3.md"; bad "an entry file with no heading"
   echo "check-trace self-test: ok"; exit 0
 fi
@@ -47,7 +49,7 @@ while IFS= read -r r; do
   elif ! grep -qxF "$n" <<<"$headings"; then err "$f: \"TRACE §$n\" names no heading of doc/TRACE.md"; fi
 done <<<"$refs"
 
-srefs=$(grep -oHE 'TRACE [A-Z][A-Z0-9]*[0-9][a-z]?\b' $files 2>/dev/null || true)
+srefs=$(grep -oHE 'TRACE ([A-Z][A-Z0-9]*[0-9][a-z]?|round-[0-9]{4}-[0-9]{2}-[0-9]{2})\b' $files 2>/dev/null || true)
 while IFS= read -r r; do
   [ -n "$r" ] || continue
   f=${r%%:*}; s=${r##*TRACE }
