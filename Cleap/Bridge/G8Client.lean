@@ -40,12 +40,14 @@ info: pqProj.sourceA: the answers of `Cleap.Bridge.G8Client.pqProj` are exactly 
 info: #logic_graph Cleap.Bridge.G8Client.pqProj: public input p : N × N; private unknowns: y
 observation: the result, of type N × N
 pqProj.graph: the graph, relating each public input to the results it admits
+pqProj.graph_iff: at the input p₁, p₂, the result v is in the graph exactly when ∃ y, p₁ ≤ y ∧ v = Val.pair (Val.ofNat p₁) (Val.ofNat y) (the existential form: the private unknown is not the result, so it stays quantified)
 -/
 #guard_msgs in
 #logic_graph pqProj public p
 /--
 info: #logic_graph_sound Cleap.Bridge.G8Client.pqProj:
   pqProj.soundAt: at each public input, every result the search represents is in the graph; it holds at every schedule
+  pqProj.soundAtRead: the same, read through pqProj.graph_iff
   the closed soundness is `Cleap.Bridge.G8Client.pqProj.sourceA` (a private binder: no closed claim from the graph)
 -/
 #guard_msgs in
@@ -53,6 +55,7 @@ info: #logic_graph_sound Cleap.Bridge.G8Client.pqProj:
 /--
 info: #logic_graph_covers Cleap.Bridge.G8Client.pqProj at `Cleap.Bridge.defaultSchedule`:
   pqProj.coversAt: at each public input, every result in the graph is represented, assuming the schedule's resource growth and its solver's progress along a leaf
+  pqProj.coversAtRead: the same, read through pqProj.graph_iff
   the closed coverage is `Cleap.Bridge.G8Client.pqProj.sourceA` (a private binder: no closed claim from the graph)
 -/
 #guard_msgs in
@@ -71,12 +74,14 @@ info: pqSnd.sourceA: the answers of `Cleap.Bridge.G8Client.pqSnd` are exactly th
 info: #logic_graph Cleap.Bridge.G8Client.pqSnd: public input p : N × N; private unknowns: y
 observation: the result, of type N × N
 pqSnd.graph: the graph, relating each public input to the results it admits
+pqSnd.graph_iff: at the input p₁, p₂, the result v is in the graph exactly when ∃ y, p₁ ≤ y ∧ v = Val.pair (Val.ofNat p₂) (Val.ofNat y) (the existential form: the private unknown is not the result, so it stays quantified)
 -/
 #guard_msgs in
 #logic_graph pqSnd public p
 /--
 info: #logic_graph_sound Cleap.Bridge.G8Client.pqSnd:
   pqSnd.soundAt: at each public input, every result the search represents is in the graph; it holds at every schedule
+  pqSnd.soundAtRead: the same, read through pqSnd.graph_iff
   the closed soundness is `Cleap.Bridge.G8Client.pqSnd.sourceA` (a private binder: no closed claim from the graph)
 -/
 #guard_msgs in
@@ -84,6 +89,7 @@ info: #logic_graph_sound Cleap.Bridge.G8Client.pqSnd:
 /--
 info: #logic_graph_covers Cleap.Bridge.G8Client.pqSnd at `Cleap.Bridge.defaultSchedule`:
   pqSnd.coversAt: at each public input, every result in the graph is represented, assuming the schedule's resource growth and its solver's progress along a leaf
+  pqSnd.coversAtRead: the same, read through pqSnd.graph_iff
   the closed coverage is `Cleap.Bridge.G8Client.pqSnd.sourceA` (a private binder: no closed claim from the graph)
 -/
 #guard_msgs in
@@ -103,12 +109,14 @@ info: mxB.sourceA: the answers of `Cleap.Bridge.G8Client.mxB` are exactly the ob
 info: #logic_graph Cleap.Bridge.G8Client.mxB: public inputs p : N × N, x : N (in this order); private unknowns: y
 observation: the result, of type N × N
 mxB.graph: the graph, relating each public input to the results it admits
+mxB.graph_iff: at the input p₁, p₂, x, the result v is in the graph exactly when ∃ y, x + p₁ ≤ y ∧ v = Val.pair (Val.ofNat p₁) (Val.ofNat y) (the existential form: the private unknown is not the result, so it stays quantified)
 -/
 #guard_msgs in
 #logic_graph mxB public p x
 /--
 info: #logic_graph_sound Cleap.Bridge.G8Client.mxB:
   mxB.soundAt: at each public input, every result the search represents is in the graph; it holds at every schedule
+  mxB.soundAtRead: the same, read through mxB.graph_iff
   the closed soundness is `Cleap.Bridge.G8Client.mxB.sourceA` (a private binder: no closed claim from the graph)
 -/
 #guard_msgs in
@@ -116,6 +124,7 @@ info: #logic_graph_sound Cleap.Bridge.G8Client.mxB:
 /--
 info: #logic_graph_covers Cleap.Bridge.G8Client.mxB at `Cleap.Bridge.defaultSchedule`:
   mxB.coversAt: at each public input, every result in the graph is represented, assuming the schedule's resource growth and its solver's progress along a leaf
+  mxB.coversAtRead: the same, read through mxB.graph_iff
   the closed coverage is `Cleap.Bridge.G8Client.mxB.sourceA` (a private binder: no closed claim from the graph)
 -/
 #guard_msgs in
@@ -180,6 +189,7 @@ info: two.sourceA: the answers of `Cleap.Bridge.G8Client.two` are exactly the ob
 info: #logic_graph Cleap.Bridge.G8Client.two: public input p : N × N; private unknowns: y, z
 observation: the result, of type N × N
 two.graph: the graph, relating each public input to the results it admits
+two.graph: the joint form (no arithmetic restatement: two private unknowns (out of scope: one at most)); the claims are stated over it
 -/
 #guard_msgs in
 #logic_graph two public p

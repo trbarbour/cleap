@@ -65,6 +65,7 @@ registered as `source`
 info: #logic_graph Cleap.Bridge.G5Pair.pq: 1 public binder(s), in source order (step G7; the joint route): p (leading unknown 0, the pair hole on [0], read by `pairAt`)
 private binder: one, the number hole on [1] (realised by the extension rule, `realises_priv`)
 readers: the joint readers of `#logic_pair_source`, keyed by `Cleap.Bridge.G5Pair.pq.guard_shape`; the environment reads only the public roots (`Cleap.Bridge.G5Pair.pq.envReads`)
+pq.graph_iff: at the input p₁, p₂, the result v is in the graph exactly when ∃ y, p₁ ≤ y ∧ v = Val.pair (Val.ofNat y) (Val.ofNat y) (the existential form: the private unknown is not the result, so it stays quantified)
 added: [Cleap.Bridge.G5Pair.pq.sel,
  Cleap.Bridge.G5Pair.pq.body,
  Cleap.Bridge.G5Pair.pq.opened,
@@ -72,21 +73,24 @@ added: [Cleap.Bridge.G5Pair.pq.sel,
  Cleap.Bridge.G5Pair.pq.env,
  Cleap.Bridge.G5Pair.pq.envReads,
  Cleap.Bridge.G5Pair.pq.graph,
- Cleap.Bridge.G5Pair.pq.pubTyped]
+ Cleap.Bridge.G5Pair.pq.pubTyped,
+ Cleap.Bridge.G5Pair.pq.graph_iff]
 -/
 #guard_msgs in
 #logic_graph pq public p
 /--
 info: #logic_graph_sound Cleap.Bridge.G5Pair.pq: the joint route, 1 public binder(s); one application of `Cleap.Bridge.Graph.graphSound_of_readers_priv` to the joint readers; the user's statement by D2 (`soundAt_binders`)
+  pq.soundAtRead: the same, read through pq.graph_iff
   the closed soundness is `Cleap.Bridge.G5Pair.pq.sourceA` (a private binder: no closed claim from the graph)
-added: [Cleap.Bridge.G5Pair.pq.graphSound, Cleap.Bridge.G5Pair.pq.soundAt]
+added: [Cleap.Bridge.G5Pair.pq.graphSound, Cleap.Bridge.G5Pair.pq.soundAt, Cleap.Bridge.G5Pair.pq.soundAtRead]
 -/
 #guard_msgs in
 #logic_graph_sound pq
 /--
 info: #logic_graph_covers Cleap.Bridge.G5Pair.pq at Cleap.Bridge.defaultSchedule: the joint route, 1 public binder(s); one application of `Cleap.Bridge.Graph.graphCovers_of_readers_ext` to the joint readers, which keep the valuation (`Keeps`), with the extension `realises_priv` (`PubExt`: agreement, earlier observations, the domain at the end), from the schedule facts `Cleap.Bridge.defaultSchedule_resource` and `Cleap.Bridge.defaultSchedule_leaf`; the user's statement by D2 (`coversAt_binders_dec`)
+  pq.coversAtRead: the same, read through pq.graph_iff
   the closed coverage is `Cleap.Bridge.G5Pair.pq.sourceA` (a private binder: no closed claim from the graph)
-added: [Cleap.Bridge.G5Pair.pq.graphCovers, Cleap.Bridge.G5Pair.pq.coversAt]
+added: [Cleap.Bridge.G5Pair.pq.graphCovers, Cleap.Bridge.G5Pair.pq.coversAt, Cleap.Bridge.G5Pair.pq.coversAtRead]
 -/
 #guard_msgs in
 #logic_graph_covers pq

@@ -1,3 +1,3 @@
 decl 6 none
-proof 18 propext + Quot.sound
+proof 21 propext + Quot.sound
 proof 5 none

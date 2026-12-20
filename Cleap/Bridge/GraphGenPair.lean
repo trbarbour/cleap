@@ -466,6 +466,39 @@ def jointRoute? (q : Name) (named : List (Name × Nat)) (src : Expr) : TermElabM
   | _ => pure ()
   return some m
 
+/-- The user's statement pieces: binders, decoding equations, input tuple, totality. -/
+def userPieces (pubs : List Cleap.Meta.PairEnvEmit.JRoot) (named : List (Name × Nat)) :
+    TermElabM (Array Ident × List Term × Term × List Term) := do
+  let mut vars : Array Ident := #[]
+  let mut eqs : List Term := []
+  let mut ins : List Term := []
+  let mut tots : List Term := []
+  for ((x, _), jr) in named.zip pubs do
+    let (vs, u, t) ← jrInput (vars.toList.map (·.getId)) x jr
+    vars := vars ++ vs
+    eqs := eqs ++ [← `($(← jrDec jr) = $u)]
+    ins := ins ++ [u]
+    tots := tots ++ [t]
+  return (vars, eqs, ← tupleT ins, tots)
+
+/-- The symbolic public environment of the joint route (step G8.4, H8), innermost first: a number
+binder's variable, a pair binder's two, from the user's variables in source order (`userPieces`). -/
+def jointEnv (pubs : List Cleap.Meta.PairEnvEmit.JRoot) (vars : Array Ident) :
+    TermElabM (List SVal) := do
+  let mut i := 0
+  let mut out : List SVal := []
+  for jr in pubs do
+    if jr.isPair then
+      let (some a, some b) := (vars[i]?, vars[i + 1]?)
+        | throwError "internal: the joint route's input has too few variables"
+      out := .pair (.num ⟨a.raw⟩) (.num ⟨b.raw⟩) :: out
+      i := i + 2
+    else
+      let some a := vars[i]? | throwError "internal: the joint route's input has too few variables"
+      out := .num ⟨a.raw⟩ :: out
+      i := i + 1
+  return out
+
 /-- **`#logic_graph q public x …`, on the joint route** (G7.2, G7.3). -/
 def runGraphJoint (q : Name) (named : List (Name × Nat)) (src : Expr) : TermElabM Report := do
   for n in jointGraphNames q do
@@ -533,6 +566,18 @@ def runGraphJoint (q : Name) (named : List (Name × Nat)) (src : Expr) : TermEla
   addGenClaim graphCmd (q ++ `pubTyped) (← conjT typedFacts)
     (← andIntroT (← typedFacts.mapM fun _ => `(by decide)))
   recordRoute q (.joint m privs)
+  -- Step G8.4 (H8): the readable graph, its input derived from the public binders' data in source
+  -- order (`userPieces`), by U3's `emitGraphIff`; where there is no arithmetic restatement, the
+  -- claims stay over the joint form `q.graph`, labelled so.
+  let (vars, _, input, _) ← userPieces pubs named
+  let env ← jointEnv pubs vars
+  let privName := ((← leadingUnknowns q).toList.drop m).head?.map (·.eraseMacroScopes) |>.getD `y
+  let iffR ← emitGraphIff graphCmd q (.joint m privs) vars input env (← bodyResTy q) privName
+  let iffLine ← match iffR with
+    | .ok _ => graphIffLine q (", ".intercalate (vars.toList.map (toString ·.getId))) iffR
+    | .error why => pure m!"{MessageData.ofConstName (q ++ `graph)}: the joint form (no arithmetic \
+        restatement: {why}); the claims are stated over it"
+  let iffNames := if iffR matches .ok _ then [q ++ `graph_iff] else []
   let holeText (jr : Cleap.Meta.PairEnvEmit.JRoot) : MessageData :=
     m!"the {if jr.isPair then "pair" else "number"} hole on {jr.root}"
   let privText := match jp.binds[m]?, jp.binds[m + 1]? with
@@ -544,12 +589,12 @@ def runGraphJoint (q : Name) (named : List (Name × Nat)) (src : Expr) : TermEla
     m!"{x.eraseMacroScopes} (leading unknown {j}, the {if jr.isPair then "pair" else "number"} hole on \
       {jr.root}, read by `{if jr.isPair then "pairAt" else "numAt"}`)") ", "
   return {
-    short := (← graphShort q named),
+    short := (← graphShort q named) ++ m!"\n" ++ iffLine,
     long := m!"#logic_graph {q}: {m} public binder(s), in source order (step G7; the joint route): \
       {bText}\nprivate binder: {privText}\n\
       readers: the joint readers of `#logic_pair_source`, keyed by `{q ++ `guard_shape}`; the \
-      environment reads only the public roots (`{q ++ `envReads}`)\n\
-      added: {jointGraphNames q}" }
+      environment reads only the public roots (`{q ++ `envReads}`)\n{iffLine}\n\
+      added: {jointGraphNames q ++ iffNames}" }
 
 /-- The pieces the later requests of the joint route rebuild: the readers, the public binders and
 the private ones (none, one, or two: step G8.3). -/
@@ -560,21 +605,6 @@ def jointPieces (cmd q : Name) (m : Nat) :
   let names ← leadingUnknowns q
   let named := (List.range m).map fun j => (names[j]!, j)
   return (jp, jp.binds.toList.take m, jp.binds.toList.drop m, named)
-
-/-- The user's statement pieces: binders, decoding equations, input tuple, totality. -/
-def userPieces (pubs : List Cleap.Meta.PairEnvEmit.JRoot) (named : List (Name × Nat)) :
-    TermElabM (Array Ident × List Term × Term × List Term) := do
-  let mut vars : Array Ident := #[]
-  let mut eqs : List Term := []
-  let mut ins : List Term := []
-  let mut tots : List Term := []
-  for ((x, _), jr) in named.zip pubs do
-    let (vs, u, t) ← jrInput (vars.toList.map (·.getId)) x jr
-    vars := vars ++ vs
-    eqs := eqs ++ [← `($(← jrDec jr) = $u)]
-    ins := ins ++ [u]
-    tots := tots ++ [t]
-  return (vars, eqs, ← tupleT ins, tots)
 
 /-- **`#logic_graph_sound q`, on the joint route.** -/
 def runSoundJoint (q : Name) (m : Nat) : TermElabM Report := do
@@ -616,6 +646,10 @@ def runSoundJoint (q : Name) (m : Nat) : TermElabM Report := do
       (s := $(id `sel)) $bs (fun _ => rfl) $(id `graphSound) _ $σI $vI
       (show $decs = _ by rw [$rws,*]) hr)
   addGenClaim soundCmd (q ++ `soundAt) stmt pf
+  -- Step G8.4 (H8): read through the recorded readable theorem, if any (E10's record).
+  let some route ← routeOf? q | refuseG soundCmd m!"internal: `{q}` has no recorded route"
+  let read? ← emitReadIf soundCmd q route (q ++ `soundAt) "the same"
+  let readLine := match read? with | some (_, l) => l | none => m!""
   if closed then
     let (src, _) ← Cleap.Bridge.Extract.ofDeclWith q
     addGenClaim soundCmd (q ++ `soundOfGraph)
@@ -626,11 +660,11 @@ def runSoundJoint (q : Name) (m : Nat) : TermElabM Report := do
     else m!"\n  the closed soundness is `{q ++ `sourceA}` (a private binder: no closed claim from the graph)"
   return {
     short := m!"#logic_graph_sound {q}:\n  {← declText (q ++ `soundAt)}: at each public \
-      input, every result the search represents is in the graph; it holds at every schedule" ++ closedLine,
+      input, every result the search represents is in the graph; it holds at every schedule" ++ readLine ++ closedLine,
     long := m!"#logic_graph_sound {q}: the joint route, {m} public binder(s); one application of \
     `Cleap.Bridge.Graph.{match privs.length with | 0 => "graphSound_of_readers" | 1 => "graphSound_of_readers_priv" | _ => "graphSound_of_readers_privs"}` \
-    to the joint readers; the user's statement by D2 (`soundAt_binders`)" ++ closedLine ++
-    m!"\nadded: {names}" }
+    to the joint readers; the user's statement by D2 (`soundAt_binders`)" ++ readLine ++ closedLine ++
+    m!"\nadded: {names ++ (read?.map (·.1)).toList}" }
 
 /-- **`#logic_graph_covers q [at sch]`, on the joint route.** -/
 def runCoversJoint (q : Name) (m : Nat) (sched? : Option Name) : TermElabM Report := do
@@ -724,6 +758,10 @@ def runCoversJoint (q : Name) (m : Nat) (sched? : Option Name) : TermElabM Repor
         (show Cleap.Bridge.Graph.PEnvTotal $(id `sel) _ from $totP) $vI hg)
       (fun $σI $hI => ⟨$σI, $hI.1, $(← andIntroLast projs (← `($hI.2.2)))⟩))
   addGenClaim coversCmd caName stmt pf
+  -- Step G8.4 (H8): read through the recorded readable theorem, if any (E10's record).
+  let some route ← routeOf? q | refuseG coversCmd m!"internal: `{q}` has no recorded route"
+  let read? ← emitReadIf coversCmd q route caName "the same"
+  let readLine := match read? with | some (_, l) => l | none => m!""
   if closed then
     let (src, _) ← Cleap.Bridge.Extract.ofDeclWith q
     addGenClaim coversCmd cgName
@@ -736,7 +774,7 @@ def runCoversJoint (q : Name) (m : Nat) (sched? : Option Name) : TermElabM Repor
   return {
     short := m!"#logic_graph_covers {q} at `{sched}`:\n  {← declText caName}: at each public \
       input, every result in the graph is represented, assuming the schedule's resource growth and \
-      its solver's progress along a leaf" ++ closedLine,
+      its solver's progress along a leaf" ++ readLine ++ closedLine,
     long := m!"#logic_graph_covers {q} at {sched}: the joint route, {m} public binder(s); one \
     application of `Cleap.Bridge.Graph.{match privs.length with | 0 => "graphCovers_of_readers" | 1 => "graphCovers_of_readers_ext" | _ => "graphCovers_of_readers_ext₂"}` \
     to the joint readers, which keep the valuation (`Keeps`){match privs.length with
@@ -744,7 +782,7 @@ def runCoversJoint (q : Name) (m : Nat) (sched? : Option Name) : TermElabM Repor
       | 1 => ", with the extension `realises_priv` (`PubExt`: agreement, earlier observations, the domain at the end)"
       | _ => ", with the simultaneous extension `realises_privs` (`PubExt`: agreement, earlier observations, the domain at the end)"}, \
     from the schedule facts `{hR}` and `{hL}`; the user's statement by D2 (`coversAt_binders_dec`)" ++
-    closedLine ++ m!"\nadded: {names}" }
+    readLine ++ closedLine ++ m!"\nadded: {names ++ (read?.map (·.1)).toList}" }
 
 /-- Whether the `j`-th leading `let` of a source term binds a pair. -/
 def leadingIsPair (src : Expr) (j : Nat) : MetaM Bool := do

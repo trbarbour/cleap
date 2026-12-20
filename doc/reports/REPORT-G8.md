@@ -2,7 +2,7 @@
 
 20 December 2026 · brief: `doc/TASK-G8.md` · design: `doc/DESIGN.md` D34, D41 (not edited) · plan: Fable's ruling on G8 (option A, the owner's open projection; no escalation) · trace: `doc/trace/G8.md` (TRACE G8)
 
-**Status: G8.1 done (PR 253); G8.2 and G8.3 done (this PR). For G8.3, the sequential extension (H6) is chosen for a dependent binding but not used: inside the fragment the joint readers read, the choice always answers "simultaneous" (§2 F7). G8.4 follows.** Axioms: every generated and hand theorem of the step at most `propext`, `Quot.sound` (pinned).
+**Status: all four parts done. G8.1 is PR 253; G8.2, G8.3, G8.4 and T5's hand target are the next PR. The one gap is in G8.3: the sequential extension (H6) is chosen for a dependent binding but not used, since inside the fragment the joint readers read, the choice always answers "simultaneous" (§2 F7).** Axioms: every generated and hand theorem of the step at most `propext`, `Quot.sound` (pinned).
 
 ## 1. Decisions, theorems and tests
 
@@ -24,6 +24,10 @@
 | T3 | Done: G7's `t2` (public input kept, the observed private number changed) refuses the second step of the factoring, whose earlier reader is G5's whole environment `extE N.L [1] pubN` (`t3_second_step`). | `G8Privs` |
 | T4 | Done: `dep` (`let z := succ y`) chooses `sequential`; `#logic_graph` refuses it by name, pinned. | `G8Privs` |
 | Moved pin | `G7Tests.two` (two private unknowns), refused by step G7, is now read by the simultaneous extension; its `#logic_graph` pin moved from the refusal to the graph. | `Cleap/Bridge/G7Tests.lean` |
+| H8 | Done (G8.4). `#logic_graph` on the joint route emits `q.graph_iff` with U3's `emitGraphIff`, whose input comes from the public binders' data in source order (a pair's two numerals, then a number's: `mxB.graph_iff : ∀ p₁ p₂ x v, … ↔ ∃ y, x + p₁ ≤ y ∧ v = (p₁, y)`). Public pairs read too, not only numbers. The readable theorem is recorded in E10's record with the route (`GraphRoute.joint m privs`), and `#logic_graph_sound`/`#logic_graph_covers` add `soundAtRead`/`coversAtRead` through it (`emitReadIf`). Where U3's reader has no arithmetic restatement (two private binders), the message labels `q.graph` as the joint form and the claims stay over it. U3's test command `#u3_read_step` is retired: its fixtures moved to the commands' own registration and rollback checks. | `Cleap/Bridge/GraphGenPair.lean` (`runGraphJoint`, `jointEnv`, `runSoundJoint`, `runCoversJoint`); `t1_read` and the statement tests in `G8Tests`; `Cleap/Bridge/U3Tests.lean` |
+| T6 | Holds: G7's and G5's hand-target comparisons (`#compare_target`) pass unchanged. | `Cleap/Bridge/G7Tests.lean`, `Cleap/Bridge/G5Pair.lean` |
+| Moved pins (G8.4) | Every joint-route query's `#logic_graph`, `#logic_graph_sound` and `#logic_graph_covers` messages gain one line each (`graph_iff`, `soundAtRead`, `coversAtRead`, or the joint-form label). Nothing else moved. | `G5Pair`, `G6Mixed`, `G6OrderA`, `G6OrderB`, `G6T2`, `G7Client`, `G7Tests`, `G8Client`, `G8Privs`, `G8Tests`, `U3Tests` |
+| Criterion 3 | Met: one operand path (G8.2). | — |
 | Criterion 1 | Met for G8.1 and G8.3: `G8Client` imports only `Cleap.Bridge.GraphGenPair` and requests `pqProj`, `pqSnd`, `mxB`, `pqSwap`, `two`. | `Cleap/Bridge/G8Client.lean` |
 | Criterion 2 | Met for G8.1 (pins). | — |
 
@@ -48,6 +52,8 @@
 
 **F8. What a third private binder needs.** The rule is not specific to two. `realises_privs` is one merge over a list of distinct roots, and the factoring is an induction on that list. A third binder needs (i) the realisation and `overPrivs` over a list of roots and values (`merge rs`, `upd` folded, distinctness as `rs.Nodup` and `rs` disjoint from the interface), (ii) `derives_two_lets` as `n` lets, and (iii) the generator's match on the number of private binders replaced by one application over the list. About the size of G8.3's library part. Nothing in the readers changes, because they already realise any number of `free` bindings. H9 keeps the refusal until that list form is asked for.
 
+**F9. What G8.4 cost.** About 60 lines in the joint route's three requests, plus a function `jointEnv` that builds the symbolic input from the binders. U3's reader and laws were reused unchanged. It handled public pairs although U3 had restricted itself to numbers: its environment type already had pairs.
+
 **F5. Other choices recorded.**
 - The lift reads the open projection only as a constructor field (Fable's ruling: only `pqProj`'s refusal pin moves); the whole result `p.1` (`gOut`) and an `=:=` operand (`gUnify`) keep P11's refusal.
 - `(p.2, p.1)` with every binder public (`pqSwap`) goes through G4's route with its readable `graph_iff`; P11's `gSwap`, which opened the pair with `match`, is still refused by `source%`.
@@ -59,4 +65,4 @@
 - **P1 (H6).** Sequential extension for a dependent private binding. Add a realisation of a binding by a lifted term over earlier binders, generalise `EnvReads`, and replace `privChoice`'s refusal with the sequential rule (`simul_factors`'s second step is its shape). F7.
 - **P2 (H9).** Private binders as a list (F8), once a query needs three.
 
-More may follow with G8.4.
+- **P3 (H8).** Readable claims for two private binders (U3's reader stops at one); until then they are labelled as the joint form.

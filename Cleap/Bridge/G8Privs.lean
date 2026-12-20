@@ -50,6 +50,7 @@ registered as `source`
 info: #logic_graph Cleap.Bridge.G8Privs.two: 1 public binder(s), in source order (step G7; the joint route): p (leading unknown 0, the pair hole on [0], read by `pairAt`)
 private binder: two, independent (both `free`, distinct roots): the number hole on [1], the number hole on [2] (realised together by the simultaneous extension, `realises_privs`; step G8.3)
 readers: the joint readers of `#logic_pair_source`, keyed by `Cleap.Bridge.G8Privs.two.guard_shape`; the environment reads only the public roots (`Cleap.Bridge.G8Privs.two.envReads`)
+two.graph: the joint form (no arithmetic restatement: two private unknowns (out of scope: one at most)); the claims are stated over it
 added: [Cleap.Bridge.G8Privs.two.sel,
  Cleap.Bridge.G8Privs.two.body,
  Cleap.Bridge.G8Privs.two.opened,

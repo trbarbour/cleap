@@ -79,6 +79,7 @@ registered as `source`
 info: #logic_graph Cleap.Bridge.G8Tests.pqProj: 1 public binder(s), in source order (step G7; the joint route): p (leading unknown 0, the pair hole on [0], read by `pairAt`)
 private binder: one, the number hole on [1] (realised by the extension rule, `realises_priv`)
 readers: the joint readers of `#logic_pair_source`, keyed by `Cleap.Bridge.G8Tests.pqProj.guard_shape`; the environment reads only the public roots (`Cleap.Bridge.G8Tests.pqProj.envReads`)
+pqProj.graph_iff: at the input p₁, p₂, the result v is in the graph exactly when ∃ y, p₁ ≤ y ∧ v = Val.pair (Val.ofNat p₁) (Val.ofNat y) (the existential form: the private unknown is not the result, so it stays quantified)
 added: [Cleap.Bridge.G8Tests.pqProj.sel,
  Cleap.Bridge.G8Tests.pqProj.body,
  Cleap.Bridge.G8Tests.pqProj.opened,
@@ -86,21 +87,28 @@ added: [Cleap.Bridge.G8Tests.pqProj.sel,
  Cleap.Bridge.G8Tests.pqProj.env,
  Cleap.Bridge.G8Tests.pqProj.envReads,
  Cleap.Bridge.G8Tests.pqProj.graph,
- Cleap.Bridge.G8Tests.pqProj.pubTyped]
+ Cleap.Bridge.G8Tests.pqProj.pubTyped,
+ Cleap.Bridge.G8Tests.pqProj.graph_iff]
 -/
 #guard_msgs in
 #logic_graph pqProj public p
 /--
 info: #logic_graph_sound Cleap.Bridge.G8Tests.pqProj: the joint route, 1 public binder(s); one application of `Cleap.Bridge.Graph.graphSound_of_readers_priv` to the joint readers; the user's statement by D2 (`soundAt_binders`)
+  pqProj.soundAtRead: the same, read through pqProj.graph_iff
   the closed soundness is `Cleap.Bridge.G8Tests.pqProj.sourceA` (a private binder: no closed claim from the graph)
-added: [Cleap.Bridge.G8Tests.pqProj.graphSound, Cleap.Bridge.G8Tests.pqProj.soundAt]
+added: [Cleap.Bridge.G8Tests.pqProj.graphSound,
+ Cleap.Bridge.G8Tests.pqProj.soundAt,
+ Cleap.Bridge.G8Tests.pqProj.soundAtRead]
 -/
 #guard_msgs in
 #logic_graph_sound pqProj
 /--
 info: #logic_graph_covers Cleap.Bridge.G8Tests.pqProj at Cleap.Bridge.defaultSchedule: the joint route, 1 public binder(s); one application of `Cleap.Bridge.Graph.graphCovers_of_readers_ext` to the joint readers, which keep the valuation (`Keeps`), with the extension `realises_priv` (`PubExt`: agreement, earlier observations, the domain at the end), from the schedule facts `Cleap.Bridge.defaultSchedule_resource` and `Cleap.Bridge.defaultSchedule_leaf`; the user's statement by D2 (`coversAt_binders_dec`)
+  pqProj.coversAtRead: the same, read through pqProj.graph_iff
   the closed coverage is `Cleap.Bridge.G8Tests.pqProj.sourceA` (a private binder: no closed claim from the graph)
-added: [Cleap.Bridge.G8Tests.pqProj.graphCovers, Cleap.Bridge.G8Tests.pqProj.coversAt]
+added: [Cleap.Bridge.G8Tests.pqProj.graphCovers,
+ Cleap.Bridge.G8Tests.pqProj.coversAt,
+ Cleap.Bridge.G8Tests.pqProj.coversAtRead]
 -/
 #guard_msgs in
 #logic_graph_covers pqProj
@@ -135,6 +143,7 @@ registered as `source`
 info: #logic_graph Cleap.Bridge.G8Tests.pqSnd: 1 public binder(s), in source order (step G7; the joint route): p (leading unknown 0, the pair hole on [0], read by `pairAt`)
 private binder: one, the number hole on [1] (realised by the extension rule, `realises_priv`)
 readers: the joint readers of `#logic_pair_source`, keyed by `Cleap.Bridge.G8Tests.pqSnd.guard_shape`; the environment reads only the public roots (`Cleap.Bridge.G8Tests.pqSnd.envReads`)
+pqSnd.graph_iff: at the input p₁, p₂, the result v is in the graph exactly when ∃ y, p₁ ≤ y ∧ v = Val.pair (Val.ofNat p₂) (Val.ofNat y) (the existential form: the private unknown is not the result, so it stays quantified)
 added: [Cleap.Bridge.G8Tests.pqSnd.sel,
  Cleap.Bridge.G8Tests.pqSnd.body,
  Cleap.Bridge.G8Tests.pqSnd.opened,
@@ -142,21 +151,28 @@ added: [Cleap.Bridge.G8Tests.pqSnd.sel,
  Cleap.Bridge.G8Tests.pqSnd.env,
  Cleap.Bridge.G8Tests.pqSnd.envReads,
  Cleap.Bridge.G8Tests.pqSnd.graph,
- Cleap.Bridge.G8Tests.pqSnd.pubTyped]
+ Cleap.Bridge.G8Tests.pqSnd.pubTyped,
+ Cleap.Bridge.G8Tests.pqSnd.graph_iff]
 -/
 #guard_msgs in
 #logic_graph pqSnd public p
 /--
 info: #logic_graph_sound Cleap.Bridge.G8Tests.pqSnd: the joint route, 1 public binder(s); one application of `Cleap.Bridge.Graph.graphSound_of_readers_priv` to the joint readers; the user's statement by D2 (`soundAt_binders`)
+  pqSnd.soundAtRead: the same, read through pqSnd.graph_iff
   the closed soundness is `Cleap.Bridge.G8Tests.pqSnd.sourceA` (a private binder: no closed claim from the graph)
-added: [Cleap.Bridge.G8Tests.pqSnd.graphSound, Cleap.Bridge.G8Tests.pqSnd.soundAt]
+added: [Cleap.Bridge.G8Tests.pqSnd.graphSound,
+ Cleap.Bridge.G8Tests.pqSnd.soundAt,
+ Cleap.Bridge.G8Tests.pqSnd.soundAtRead]
 -/
 #guard_msgs in
 #logic_graph_sound pqSnd
 /--
 info: #logic_graph_covers Cleap.Bridge.G8Tests.pqSnd at Cleap.Bridge.defaultSchedule: the joint route, 1 public binder(s); one application of `Cleap.Bridge.Graph.graphCovers_of_readers_ext` to the joint readers, which keep the valuation (`Keeps`), with the extension `realises_priv` (`PubExt`: agreement, earlier observations, the domain at the end), from the schedule facts `Cleap.Bridge.defaultSchedule_resource` and `Cleap.Bridge.defaultSchedule_leaf`; the user's statement by D2 (`coversAt_binders_dec`)
+  pqSnd.coversAtRead: the same, read through pqSnd.graph_iff
   the closed coverage is `Cleap.Bridge.G8Tests.pqSnd.sourceA` (a private binder: no closed claim from the graph)
-added: [Cleap.Bridge.G8Tests.pqSnd.graphCovers, Cleap.Bridge.G8Tests.pqSnd.coversAt]
+added: [Cleap.Bridge.G8Tests.pqSnd.graphCovers,
+ Cleap.Bridge.G8Tests.pqSnd.coversAt,
+ Cleap.Bridge.G8Tests.pqSnd.coversAtRead]
 -/
 #guard_msgs in
 #logic_graph_covers pqSnd
@@ -177,6 +193,7 @@ registered as `source`
 info: #logic_graph Cleap.Bridge.G8Tests.pqRep: 1 public binder(s), in source order (step G7; the joint route): p (leading unknown 0, the pair hole on [0], read by `pairAt`)
 private binder: one, the number hole on [1] (realised by the extension rule, `realises_priv`)
 readers: the joint readers of `#logic_pair_source`, keyed by `Cleap.Bridge.G8Tests.pqRep.guard_shape`; the environment reads only the public roots (`Cleap.Bridge.G8Tests.pqRep.envReads`)
+pqRep.graph_iff: at the input p₁, p₂, the result v is in the graph exactly when ∃ y, p₁ ≤ y ∧ v = Val.pair (Val.ofNat p₁) (Val.ofNat p₁) (the existential form: the private unknown is not the result, so it stays quantified)
 added: [Cleap.Bridge.G8Tests.pqRep.sel,
  Cleap.Bridge.G8Tests.pqRep.body,
  Cleap.Bridge.G8Tests.pqRep.opened,
@@ -184,21 +201,28 @@ added: [Cleap.Bridge.G8Tests.pqRep.sel,
  Cleap.Bridge.G8Tests.pqRep.env,
  Cleap.Bridge.G8Tests.pqRep.envReads,
  Cleap.Bridge.G8Tests.pqRep.graph,
- Cleap.Bridge.G8Tests.pqRep.pubTyped]
+ Cleap.Bridge.G8Tests.pqRep.pubTyped,
+ Cleap.Bridge.G8Tests.pqRep.graph_iff]
 -/
 #guard_msgs in
 #logic_graph pqRep public p
 /--
 info: #logic_graph_sound Cleap.Bridge.G8Tests.pqRep: the joint route, 1 public binder(s); one application of `Cleap.Bridge.Graph.graphSound_of_readers_priv` to the joint readers; the user's statement by D2 (`soundAt_binders`)
+  pqRep.soundAtRead: the same, read through pqRep.graph_iff
   the closed soundness is `Cleap.Bridge.G8Tests.pqRep.sourceA` (a private binder: no closed claim from the graph)
-added: [Cleap.Bridge.G8Tests.pqRep.graphSound, Cleap.Bridge.G8Tests.pqRep.soundAt]
+added: [Cleap.Bridge.G8Tests.pqRep.graphSound,
+ Cleap.Bridge.G8Tests.pqRep.soundAt,
+ Cleap.Bridge.G8Tests.pqRep.soundAtRead]
 -/
 #guard_msgs in
 #logic_graph_sound pqRep
 /--
 info: #logic_graph_covers Cleap.Bridge.G8Tests.pqRep at Cleap.Bridge.defaultSchedule: the joint route, 1 public binder(s); one application of `Cleap.Bridge.Graph.graphCovers_of_readers_ext` to the joint readers, which keep the valuation (`Keeps`), with the extension `realises_priv` (`PubExt`: agreement, earlier observations, the domain at the end), from the schedule facts `Cleap.Bridge.defaultSchedule_resource` and `Cleap.Bridge.defaultSchedule_leaf`; the user's statement by D2 (`coversAt_binders_dec`)
+  pqRep.coversAtRead: the same, read through pqRep.graph_iff
   the closed coverage is `Cleap.Bridge.G8Tests.pqRep.sourceA` (a private binder: no closed claim from the graph)
-added: [Cleap.Bridge.G8Tests.pqRep.graphCovers, Cleap.Bridge.G8Tests.pqRep.coversAt]
+added: [Cleap.Bridge.G8Tests.pqRep.graphCovers,
+ Cleap.Bridge.G8Tests.pqRep.coversAt,
+ Cleap.Bridge.G8Tests.pqRep.coversAtRead]
 -/
 #guard_msgs in
 #logic_graph_covers pqRep
@@ -349,6 +373,7 @@ registered as `source`
 info: #logic_graph Cleap.Bridge.G8Tests.mxA: 2 public binder(s), in source order (step G7; the joint route): x (leading unknown 0, the number hole on [0], read by `numAt`), p (leading unknown 1, the pair hole on [1], read by `pairAt`)
 private binder: one, the number hole on [2] (realised by the extension rule, `realises_priv`)
 readers: the joint readers of `#logic_pair_source`, keyed by `Cleap.Bridge.G8Tests.mxA.guard_shape`; the environment reads only the public roots (`Cleap.Bridge.G8Tests.mxA.envReads`)
+mxA.graph_iff: at the input x, p₁, p₂, the result v is in the graph exactly when ∃ y, x + p₁ ≤ y ∧ v = Val.pair (Val.ofNat p₁) (Val.ofNat y) (the existential form: the private unknown is not the result, so it stays quantified)
 added: [Cleap.Bridge.G8Tests.mxA.sel,
  Cleap.Bridge.G8Tests.mxA.body,
  Cleap.Bridge.G8Tests.mxA.opened,
@@ -356,21 +381,24 @@ added: [Cleap.Bridge.G8Tests.mxA.sel,
  Cleap.Bridge.G8Tests.mxA.env,
  Cleap.Bridge.G8Tests.mxA.envReads,
  Cleap.Bridge.G8Tests.mxA.graph,
- Cleap.Bridge.G8Tests.mxA.pubTyped]
+ Cleap.Bridge.G8Tests.mxA.pubTyped,
+ Cleap.Bridge.G8Tests.mxA.graph_iff]
 -/
 #guard_msgs in
 #logic_graph mxA public x p
 /--
 info: #logic_graph_sound Cleap.Bridge.G8Tests.mxA: the joint route, 2 public binder(s); one application of `Cleap.Bridge.Graph.graphSound_of_readers_priv` to the joint readers; the user's statement by D2 (`soundAt_binders`)
+  mxA.soundAtRead: the same, read through mxA.graph_iff
   the closed soundness is `Cleap.Bridge.G8Tests.mxA.sourceA` (a private binder: no closed claim from the graph)
-added: [Cleap.Bridge.G8Tests.mxA.graphSound, Cleap.Bridge.G8Tests.mxA.soundAt]
+added: [Cleap.Bridge.G8Tests.mxA.graphSound, Cleap.Bridge.G8Tests.mxA.soundAt, Cleap.Bridge.G8Tests.mxA.soundAtRead]
 -/
 #guard_msgs in
 #logic_graph_sound mxA
 /--
 info: #logic_graph_covers Cleap.Bridge.G8Tests.mxA at Cleap.Bridge.defaultSchedule: the joint route, 2 public binder(s); one application of `Cleap.Bridge.Graph.graphCovers_of_readers_ext` to the joint readers, which keep the valuation (`Keeps`), with the extension `realises_priv` (`PubExt`: agreement, earlier observations, the domain at the end), from the schedule facts `Cleap.Bridge.defaultSchedule_resource` and `Cleap.Bridge.defaultSchedule_leaf`; the user's statement by D2 (`coversAt_binders_dec`)
+  mxA.coversAtRead: the same, read through mxA.graph_iff
   the closed coverage is `Cleap.Bridge.G8Tests.mxA.sourceA` (a private binder: no closed claim from the graph)
-added: [Cleap.Bridge.G8Tests.mxA.graphCovers, Cleap.Bridge.G8Tests.mxA.coversAt]
+added: [Cleap.Bridge.G8Tests.mxA.graphCovers, Cleap.Bridge.G8Tests.mxA.coversAt, Cleap.Bridge.G8Tests.mxA.coversAtRead]
 -/
 #guard_msgs in
 #logic_graph_covers mxA
@@ -391,6 +419,7 @@ registered as `source`
 info: #logic_graph Cleap.Bridge.G8Tests.mxB: 2 public binder(s), in source order (step G7; the joint route): p (leading unknown 0, the pair hole on [0], read by `pairAt`), x (leading unknown 1, the number hole on [1], read by `numAt`)
 private binder: one, the number hole on [2] (realised by the extension rule, `realises_priv`)
 readers: the joint readers of `#logic_pair_source`, keyed by `Cleap.Bridge.G8Tests.mxB.guard_shape`; the environment reads only the public roots (`Cleap.Bridge.G8Tests.mxB.envReads`)
+mxB.graph_iff: at the input p₁, p₂, x, the result v is in the graph exactly when ∃ y, x + p₁ ≤ y ∧ v = Val.pair (Val.ofNat p₁) (Val.ofNat y) (the existential form: the private unknown is not the result, so it stays quantified)
 added: [Cleap.Bridge.G8Tests.mxB.sel,
  Cleap.Bridge.G8Tests.mxB.body,
  Cleap.Bridge.G8Tests.mxB.opened,
@@ -398,21 +427,24 @@ added: [Cleap.Bridge.G8Tests.mxB.sel,
  Cleap.Bridge.G8Tests.mxB.env,
  Cleap.Bridge.G8Tests.mxB.envReads,
  Cleap.Bridge.G8Tests.mxB.graph,
- Cleap.Bridge.G8Tests.mxB.pubTyped]
+ Cleap.Bridge.G8Tests.mxB.pubTyped,
+ Cleap.Bridge.G8Tests.mxB.graph_iff]
 -/
 #guard_msgs in
 #logic_graph mxB public p x
 /--
 info: #logic_graph_sound Cleap.Bridge.G8Tests.mxB: the joint route, 2 public binder(s); one application of `Cleap.Bridge.Graph.graphSound_of_readers_priv` to the joint readers; the user's statement by D2 (`soundAt_binders`)
+  mxB.soundAtRead: the same, read through mxB.graph_iff
   the closed soundness is `Cleap.Bridge.G8Tests.mxB.sourceA` (a private binder: no closed claim from the graph)
-added: [Cleap.Bridge.G8Tests.mxB.graphSound, Cleap.Bridge.G8Tests.mxB.soundAt]
+added: [Cleap.Bridge.G8Tests.mxB.graphSound, Cleap.Bridge.G8Tests.mxB.soundAt, Cleap.Bridge.G8Tests.mxB.soundAtRead]
 -/
 #guard_msgs in
 #logic_graph_sound mxB
 /--
 info: #logic_graph_covers Cleap.Bridge.G8Tests.mxB at Cleap.Bridge.defaultSchedule: the joint route, 2 public binder(s); one application of `Cleap.Bridge.Graph.graphCovers_of_readers_ext` to the joint readers, which keep the valuation (`Keeps`), with the extension `realises_priv` (`PubExt`: agreement, earlier observations, the domain at the end), from the schedule facts `Cleap.Bridge.defaultSchedule_resource` and `Cleap.Bridge.defaultSchedule_leaf`; the user's statement by D2 (`coversAt_binders_dec`)
+  mxB.coversAtRead: the same, read through mxB.graph_iff
   the closed coverage is `Cleap.Bridge.G8Tests.mxB.sourceA` (a private binder: no closed claim from the graph)
-added: [Cleap.Bridge.G8Tests.mxB.graphCovers, Cleap.Bridge.G8Tests.mxB.coversAt]
+added: [Cleap.Bridge.G8Tests.mxB.graphCovers, Cleap.Bridge.G8Tests.mxB.coversAt, Cleap.Bridge.G8Tests.mxB.coversAtRead]
 -/
 #guard_msgs in
 #logic_graph_covers mxB
@@ -569,5 +601,51 @@ info: #compare_target Cleap.Bridge.G8Tests.mxB.graphCovers against Cleap.Bridge.
 -/
 #guard_msgs in
 #compare_target mxB.graphCovers graphCoversB
+
+/-! ## G8.4: readable joint claims (H8)
+
+The joint route's requests read through `graph_iff` (U3's read step), its input derived from the
+public binders in source order (a pair's two numerals, then a number's). -/
+
+/-- The readable graph of `pqProj`: the projected field is the public pair's first numeral. -/
+example : type_of% @pqProj.graph_iff = ∀ (p₁ p₂ : Nat) (v : Val (.pair .nat .nat)),
+    selGraph pqProj.sel pqProj.body (.pair (Val.ofNat p₁) (Val.ofNat p₂), ()) v ↔
+      ∃ y, p₁ ≤ y ∧ v = .pair (Val.ofNat p₁) (Val.ofNat y) := rfl
+
+/-- Mixed inputs in source order: the pair's numerals, then the number. -/
+example : type_of% @mxB.graph_iff = ∀ (p₁ p₂ x : Nat) (v : Val (.pair .nat .nat)),
+    selGraph mxB.sel mxB.body (.pair (Val.ofNat p₁) (Val.ofNat p₂), Val.ofNat x, ()) v ↔
+      ∃ y, x + p₁ ≤ y ∧ v = .pair (Val.ofNat p₁) (Val.ofNat y) := rfl
+
+/-- T1 read off the readable graphs: at `p = (2, 7)`, `(2, 3)` is a result of `pqProj` and not of
+`pqSnd` (whose first component is `7`). -/
+theorem t1_read : selGraph pqProj.sel pqProj.body (.pair (Val.ofNat 2) (Val.ofNat 7), ())
+      (.pair (Val.ofNat 2) (Val.ofNat 3)) ∧
+    ¬ selGraph pqSnd.sel pqSnd.body (.pair (Val.ofNat 2) (Val.ofNat 7), ())
+      (.pair (Val.ofNat 2) (Val.ofNat 3)) := by
+  refine ⟨(pqProj.graph_iff 2 7 _).mpr ⟨3, by decide, rfl⟩, fun h => ?_⟩
+  obtain ⟨y, -, hv⟩ := (pqSnd.graph_iff 2 7 _).mp h
+  exact absurd (Cleap.Bridge.Graph.Val.ofNat_injective (Val.pair.inj hv).1) (by decide)
+
+/--
+info: 'Cleap.Bridge.G8Tests.pqProj.graph_iff' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms pqProj.graph_iff
+/--
+info: 'Cleap.Bridge.G8Tests.pqProj.soundAtRead' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms pqProj.soundAtRead
+/--
+info: 'Cleap.Bridge.G8Tests.mxB.coversAtRead' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms mxB.coversAtRead
+/--
+info: 'Cleap.Bridge.G8Tests.t1_read' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in
+#print axioms t1_read
 
 end Cleap.Bridge.G8Tests
