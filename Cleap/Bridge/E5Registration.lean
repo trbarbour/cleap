@@ -1043,15 +1043,12 @@ info: registration: command `Cleap.Meta.elabLogicKeys`: recorded 0, types 0, sou
 
 -- Step P15.1: the keys inventory reports and declares nothing.
 /--
-info: programs without keys, E5: 56
-  inapplicable 40, missing proof 8, dependent 8 (sum 56)
-  missing proof: with other evidence 6, no other evidence 2
+info: programs without keys, E5: 48
+  inapplicable 40, missing proof 5, dependent 3 (sum 48)
+  missing proof: with other evidence 3, no other evidence 2
   cause: missing + dependent, of which with mono/legal/good/typed
-    the walk fails, in `Cleap.Bridge.V2Regressions`: 1 + 4, 5/2/5/2
     no key lemmas: type `List.L`: 1 + 2, 0/0/0/0
     the walk fails, in `Cleap.Tests.AtomSurface`: 2 + 1, 3/1/3/1
-    a group's proof incomplete, in `Cleap.Tests.CapsuleCount`: 1 + 1, 2/0/2/0
-    a group's proof incomplete, in `Cleap.Tests.Capsule`: 1 + 0, 1/1/1/0
     no key lemmas: a pair with a pair field: 1 + 0, 0/0/0/0
     the walk fails, in `Cleap.Tests.Sharing`: 1 + 0, 1/0/0/0
 ---
