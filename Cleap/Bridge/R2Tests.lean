@@ -203,7 +203,7 @@ theorem t6_without :
   decide +kernel
 
 /-- An attainable input whose graph is empty (`(0, 7)`: `1 ≤ 0` fails) is neither. -/
-theorem t6_attainable : (qa.reply req07 round1).outcome.status = .certified .guardProjAtom .notAsked := by
+theorem t6_attainable : (qa.reply req07 round1).outcome.status = .certified (.inl .guardProjAtom) .notAsked := by
   decide +kernel
 
 /-- **C3 for the generated query**: an input is total exactly when a valuation of the domain decodes
@@ -271,7 +271,7 @@ def req07all : Request qa.negQuery.body :=
 
 /-- The generated checker's listing is exact: labelled exact. -/
 theorem t9_exact : (qa.reply req07all round1).outcome.status
-    = .certified .guardProjAtom (.exact [.guardProjAtom]) := by
+    = .certified (.inl .guardProjAtom) (.exact [.inl .guardProjAtom]) := by
   decide +kernel
 
 /-- The fixture checker (`ofCheck`) lists its one answer, not exactly: labelled inexact. -/

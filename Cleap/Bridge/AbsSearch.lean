@@ -360,6 +360,64 @@ theorem admCertN_fst {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) :
     split <;> simp only [ih₂]
   | _ => rfl
 
+/-- The number of nodes of a term. -/
+def tmSize {Γ : Ctx} {a : Ty} : Tm Γ a → Nat
+  | .let_ e b => tmSize e + tmSize b + 1
+  | .choice e₁ e₂ => tmSize e₁ + tmSize e₂ + 1
+  | .pair e₁ e₂ => tmSize e₁ + tmSize e₂ + 1
+  | .eq e₁ e₂ => tmSize e₁ + tmSize e₂ + 1
+  | .guard g e => tmSize g + tmSize e + 1
+  | .fst e => tmSize e + 1
+  | .snd e => tmSize e + 1
+  | .succ e => tmSize e + 1
+  | .caseBit s e₁ e₂ => tmSize s + tmSize e₁ + tmSize e₂ + 1
+  | .caseNat s z f => tmSize s + tmSize z + tmSize f + 1
+  | .recNat s z f => tmSize s + tmSize z + tmSize f + 1
+  | _ => 1
+
+/-- **A6 (step R3, Q12): the counted visits of the search are bounded by the size of the term.**
+
+It bounds nothing else. The count is of recursive visits: `jointFalse` can rescan the leading guards
+at each suffix of a guard chain (so the atoms inspected can grow with the square of the chain's
+length), a node whose bounds check (`absCert?.letFree?`) runs counts as one visit, and atom
+inspections are not counted here (they are measured separately, doc/reports/REPORT-R3.md). -/
+theorem admCertN_le_size {Γ : Ctx} {a : Ty} (e : Tm Γ a) : ∀ ρ : Env Γ, (admCertN ρ e).2 ≤ tmSize e := by
+  induction e with
+  | failed => intro _; exact Nat.le_refl _
+  | choice e₁ e₂ ih₁ ih₂ =>
+    intro ρ
+    simp only [admCertN, tmSize]
+    exact Nat.succ_le_succ (Nat.add_le_add (ih₁ ρ) (ih₂ ρ))
+  | guard g e _ ih =>
+    intro ρ
+    simp only [admCertN, tmSize]
+    split
+    · exact Nat.succ_le_succ (Nat.zero_le _)
+    · split
+      · exact Nat.succ_le_succ (Nat.zero_le _)
+      · exact Nat.succ_le_succ (Nat.le_trans (ih ρ) (Nat.le_add_left _ _))
+  | let_ e₁ body _ _ =>
+    intro ρ
+    cases e₁ <;> exact Nat.succ_le_succ (Nat.zero_le _)
+  | caseNat s z f _ ihz ihf =>
+    intro ρ
+    cases s with
+    | var x =>
+      simp only [admCertN, tmSize]
+      split
+      · have := ihz ρ; omega
+      · rename_i u _
+        have := ihf (.cons u ρ); omega
+      · omega
+    | _ => exact Nat.succ_le_succ (Nat.zero_le _)
+  | pair e₁ e₂ ih₁ ih₂ =>
+    intro ρ
+    simp only [admCertN, tmSize]
+    split
+    · exact Nat.succ_le_succ (Nat.le_trans (ih₁ ρ) (Nat.le_add_right _ _))
+    · exact Nat.succ_le_succ (Nat.add_le_add (ih₁ ρ) (ih₂ ρ))
+  | _ => intro _; simp only [admCertN, tmSize]; omega
+
 /-! ## The search at a root (B3, B4, C2) -/
 
 /-- **The search at a root**: a certificate whose root is `r`, by the term's head; the subproofs
