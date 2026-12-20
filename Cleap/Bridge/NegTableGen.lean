@@ -154,7 +154,7 @@ def checkerTerm (sup? : Option (Term × Term × Option Term)) : TermElabM (Term 
         "a supplied checker over step A1's roots, sound by root and exact for step A1's library, \
         through the compatibility adapter to the extended library (T9: exact for the table only \
         where it enables guardAtom and guardProjAtom alone, whose certificates the two libraries \
-        admit alike)")
+        accept alike)")
 
 /-- **`#logic_neg_table q rules [r, …] [checker (f) sound (h) [exact (h')]]`.** It reads the graph's
 record (B12) and does not rebuild the joint readers. -/

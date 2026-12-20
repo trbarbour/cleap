@@ -3006,7 +3006,7 @@ theorem checkX_leaf_iff {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} (n : Abs
     cases hx with
     | guardProjAtom hf => exact atomFalse_of hf
 
-/-- NEG4's two leaf roots: where the extended library and step A1's admit the same certificates. -/
+/-- NEG4's two leaf roots: where the extended library and step A1's accept the same certificates. -/
 def leafRoot : RootX → Bool
   | .guardAtom | .guardProjAtom => true
   | _ => false
@@ -3020,7 +3020,7 @@ theorem leafRoot_cert {c : CertX} (h : leafRoot c.root = true) : ∃ n : AbsName
 one, through the embedding (`Cert.toX`, `AdmA.toX`). It reads the table's roots that step A1's
 library has. A checker exact for step A1's library doesn't decide the extended table, which admits
 more trees with the same roots; its exactness carries over only where the table enables NEG4's two
-leaf roots alone, whose certificates the two libraries admit alike (`checkX_leaf_iff`). Its listing
+leaf roots alone, whose certificates the two libraries accept alike (`checkX_leaf_iff`). Its listing
 is not exact. Explicit, never applied silently. -/
 def compatA (ck : TableChecker libA) : TableChecker libX where
   check tbl ρ e v := (ck.check (tableToA tbl) ρ e v).map Cert.toX

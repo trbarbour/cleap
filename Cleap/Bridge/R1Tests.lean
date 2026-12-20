@@ -235,7 +235,7 @@ a table selects roots: subproofs come from the library's rules ([guardAtom,
  freeN,
  parity,
  valueGuard]), enabled or not
-checker: a supplied checker over step A1's roots, sound by root and exact for step A1's library, through the compatibility adapter to the extended library (T9: exact for the table only where it enables guardAtom and guardProjAtom alone, whose certificates the two libraries admit alike)
+checker: a supplied checker over step A1's roots, sound by root and exact for step A1's library, through the compatibility adapter to the extended library (T9: exact for the table only where it enables guardAtom and guardProjAtom alone, whose certificates the two libraries accept alike)
 read from the graph's record: Cleap.Bridge.R1Tests.qt7.env, Cleap.Bridge.R1Tests.qt7.real (the joint readers are not rebuilt)
 claims: Cleap.Bridge.R1Tests.qt7.negSound (negSound), Cleap.Bridge.R1Tests.qt7.negCoversRules (coversRules), registered against Cleap.Bridge.R1Tests.qt7.negSpec, about the run Cleap.Bridge.R1Tests.qt7.negRun; refComplete is not registered (not proved for this table)
 added: [Cleap.Bridge.R1Tests.qt7.negChecker,
