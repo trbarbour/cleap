@@ -47,6 +47,16 @@ open Lean Elab Command Meta
 
 namespace Cleap.Meta
 
+/-- Whether `#audit_generated` and `#audit_types` print their totals (integration rule I1,
+doc/CHECKS.md "Integration rules"). A job over the whole tree (`Cleap/Bridge/AuditAll.lean`) sets it
+to `false`: a total over every module is a fact no branch owns, so pinning it made every merge of
+`main` re-pin by hand. The verdicts are unchanged (a violation is an error either way), and
+`lake exe coverage` prints the totals. A job over a fixed set of modules keeps its pinned totals. -/
+register_option cleap.audit.totals : Bool := {
+  defValue := true
+  descr := "print the totals of #audit_generated and #audit_types (false: verdict only)"
+}
+
 /-! ## Common definitions -/
 
 /-- Constants that mark non-structural recursion. -/
@@ -639,9 +649,13 @@ elab "#audit_generated" : command => do
     -- What this run checked, for the coverage check (step E6.1): only after every check passed.
     recordChecked .decl names
     recordChecked .proof proofs
-    logInfo m!"audit: {names.size} generated declarations, structural, axiom-free up to tier 2 \
-      callees, profiles: {renderTally t}; {proofs.size} generated proofs, structural, \
-      executable, profiles: {renderTally tP}"
+    if cleap.audit.totals.get (← getOptions) then
+      logInfo m!"audit: {names.size} generated declarations, structural, axiom-free up to tier 2 \
+        callees, profiles: {renderTally t}; {proofs.size} generated proofs, structural, \
+        executable, profiles: {renderTally tP}"
+    else
+      logInfo m!"audit: every generated declaration structural, axiom-free up to tier 2 callees; \
+        every generated proof structural, executable; every profile within policy"
 
 /-- `#audit_decls f g …`: the three checks on named declarations, as generated definitions
 (for the self-test). -/
