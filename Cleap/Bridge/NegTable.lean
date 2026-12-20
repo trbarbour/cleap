@@ -48,7 +48,7 @@ open Cleap.Source (Ctx Ty Tm Env Val Total Derives)
 open Cleap.Bridge.Graph (EnvReads envGraph envGraph_invariant Dom roundCuts)
 open Cleap.Bridge.PairEnvKit (Real)
 open Cleap.Bridge.PairEnv (Binds)
-open Cleap.Bridge.NEG4Absence (AbsName AbsRuleN AbsRuleN.unique absRule? absRule?_soundN absRule?_exact)
+open Cleap.Bridge.NEG4Absence (AbsName AbsRuleN AbsRuleN.unique absRule?_soundN)
 open Cleap.Bridge.NegReply (RuleSet NegReply Unanswered)
 
 /-! ## Totality, decided -/
@@ -77,34 +77,13 @@ theorem isTotal_iff : {a : Ty} → (v : Val a) → isTotal v = true ↔ Total v
 instance decTotal {a : Ty} (v : Val a) : Decidable (Total v) :=
   decidable_of_iff _ (isTotal_iff v)
 
-/-! ## R1.1: a named checker (P1, A1, A4) -/
+/-! ## R1.1: the library's samples (P1; T1)
 
-/-- The user-visible label of a rule name. -/
-def ruleLabel : AbsName → String
-  | .guardAtom => "guardAtom"
-  | .guardProjAtom => "guardProjAtom"
-
-/-- **A named checker** (P1): the name it returns is the name of the rule that applies, by an
-indexed proof; and, where it says so, it is exact (A4: whatever it returns, every rule that applies
-is the one it names, so "nothing" means "no rule applies"). -/
-structure NamedChecker where
-  /-- The checker: a rule name, or nothing. -/
-  check : {Γ : Ctx} → {a : Ty} → Env Γ → Tm Γ a → Option AbsName
-  /-- **A1**: the name returned is the name of a rule that applies. -/
-  sound : ∀ {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {n : AbsName},
-    check ρ e = some n → AbsRuleN n ρ e
-  /-- Whether the checker is exact. -/
-  exact : Bool
-  /-- **A4**: an exact checker names every rule that applies. -/
-  exact_spec : exact = true → ∀ {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {n : AbsName},
-    AbsRuleN n ρ e → check ρ e = some n
-
-/-- **The library's checker**, exact. -/
-def libChecker : NamedChecker where
-  check := absRule?
-  sound := absRule?_soundN
-  exact := true
-  exact_spec _ := absRule?_exact
+Step R1's `NamedChecker` and its restriction to a table (`onTable`, which filtered one global answer
+by name) are retired by step R3 (Q11): the label-swap test (`Cleap/Bridge/R1Tests.lean`, T1) and the
+disabled-root tests (`Cleap/Bridge/R2Tests.lean` T1, `Cleap/Bridge/R3Tests.lean` T7) run on the live
+path, the command's table checker. The samples stay: the command's diagnostic of a mislabelled
+checker evaluates a supplied checker on them. -/
 
 /-- **A library sample of a rule**: an environment and a term where the rule applies. One per name;
 the command's diagnostic evaluates a supplied checker on them to name both labels (T1). -/
@@ -134,49 +113,11 @@ theorem not_sound_of_sample {check : {Γ : Ctx} → {a : Ty} → Env Γ → Tm �
       check ρ e = some k → AbsRuleN k ρ e :=
   fun hs => hnm (AbsRuleN.unique (sample_rule n) (hs h))
 
-/-- **A declared rule table** (P3; step R2, B2): rule names without duplicates. Over `AbsName` it is
-R1's table; over a rule library's roots (`RuleLib.Root`) it is R2's, which selects **roots** (B3). -/
+/-- **A declared rule table** (P3; step R2, B2): rule names without duplicates, over a rule library's
+roots (`RuleLib.Root`): a table selects **roots** (B3). -/
 structure Table (R : Type) where
   names : List R
   nodup : names.Nodup
-
-/-- The checker restricted to a table: a name of the table, or nothing. **Superseded by step R2**
-(`TableChecker`): it checks globally and then filters by name, so with only the right-component
-rule enabled it returns nothing where a valid certificate exists (doc/TASK-R2.md, T1). Kept for
-R1's statements; proposed for removal in a cleanup round. -/
-def NamedChecker.onTable (c : NamedChecker) (tbl : Table AbsName) {Γ : Ctx} {a : Ty} (ρ : Env Γ)
-    (e : Tm Γ a) : Option {n // n ∈ tbl.names} :=
-  match c.check ρ e with
-  | some n => if h : n ∈ tbl.names then some ⟨n, h⟩ else none
-  | none => none
-
-namespace NamedChecker
-
-variable {c : NamedChecker} {tbl : Table AbsName} {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a}
-
-/-- The restricted checker is sound by name. -/
-theorem onTable_sound {r : {n // n ∈ tbl.names}} (h : c.onTable tbl ρ e = some r) :
-    AbsRuleN r.1 ρ e := by
-  unfold onTable at h
-  split at h
-  · rename_i n hc
-    split at h
-    · cases h; exact c.sound hc
-    · cases h
-  · cases h
-
-/-- **No rule of the table applies** where an exact checker, restricted to the table, returns
-nothing (A4, for a table). -/
-theorem onTable_noRule (hx : c.exact = true) (h : c.onTable tbl ρ e = none) :
-    ∀ r : {n // n ∈ tbl.names}, ¬ AbsRuleN r.1 ρ e := by
-  intro r hr
-  have hc := c.exact_spec hx hr
-  unfold onTable at h
-  rw [hc] at h
-  simp only [dif_pos r.2] at h
-  cases h
-
-end NamedChecker
 
 /-! ## R2.1, R2.3: a rule library, and a checker that knows its table (B1, B7, B9) -/
 
