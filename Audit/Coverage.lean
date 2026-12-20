@@ -158,6 +158,11 @@ def dumpLoad (mods : List Name) : IO Unit := do
     out.putStrLn (Json.compress (.arr #[.str "module", nameToJson m]))
     for (k, n) in contributed env i do
       out.putStrLn (Json.compress (.arr #[.str "exp", .str k.name, nameToJson m, nameToJson n]))
+      -- Step E11 (Fable's ruling): the module that declares a generated name, which a pin counts it
+      -- under; a generator may record a name another module declared.
+      if k == .decl || k == .proof then
+        if let some h := (env.getModuleIdxFor? n).bind (env.header.moduleNames[·.toNat]?) then
+          out.putStrLn (Json.compress (.arr #[.str "home", nameToJson n, nameToJson h]))
     for (k, n) in checkedBy env i do
       out.putStrLn (Json.compress (.arr #[.str "chk", .str k.name, nameToJson m, nameToJson n]))
     for n in bypassesCheckedBy env i do
@@ -186,6 +191,8 @@ structure Loaded where
   bypasses : Array (Name × Name) := #[]
   /-- Profiles an audit command computed (step I2): kind, name, profile, the module that ran it. -/
   profs : Array (AuditKind × Name × String × Name) := #[]
+  /-- The declaring module of each recorded generated definition or proof (step E11). -/
+  homes : Array (Name × Name) := #[]
 
 /-- An audit kind as written in a record. -/
 def kindOf (s : String) : Except String AuditKind :=
@@ -207,6 +214,8 @@ def parseRecord (l : Loaded) (line : String) : Except String Loaded := do
     return { l with owners := l.owners.push (← nameOfJson i, ← nameOfJson m, sc, fl) }
   | .ok (.arr #[.str "prof", .str k, m, n, .str pr]) =>
     return { l with profs := l.profs.push (← kindOf k, ← nameOfJson n, pr, ← nameOfJson m) }
+  | .ok (.arr #[.str "home", n, m]) =>
+    return { l with homes := l.homes.push (← nameOfJson n, ← nameOfJson m) }
   | .ok (.arr #[.str "bypass", n, m]) =>
     return { l with bypasses := l.bypasses.push (← nameOfJson n, ← nameOfJson m) }
   | _ => throw s!"malformed record from a child load: {line.take 200}"
@@ -246,22 +255,38 @@ same module's output, which is a real interaction. `lake exe coverage` computes 
 the audit jobs report (`auditProfileExt`) and fails unless the set of files equals the set of
 contributing modules and each file is equal; `--repin` rewrites them. -/
 
-/-- The pin files, as relative path ↦ content, sorted by path. `exps` gives each name's declaring
-module; `profs` each audited name's profile (`.type`: one entry per constant of a generated group,
-under its first member). -/
-def pinTable (exps : Array (AuditKind × Name × Name)) (profs : Array (AuditKind × Name × String)) :
-    List (String × String) := Id.run do
+/-- The pin files, as relative path ↦ content, sorted by path, and the inconsistencies found. A generated
+definition or proof (`decl`, `proof`) is counted **once**, under the module that **declares** it
+(`homes`), whichever modules recorded it and however many audit entries name it (step E11, Fable's
+ruling: a generator may record a name another module declared, and until then the pin of the last
+recording module counted it once per record, so a new client could change another module's pin). One
+name with two different profiles is an inconsistency, reported, never resolved by picking one. A type
+(`type`) keeps one entry per constant of its group, under the group's recording module (`exps`). -/
+def pinTable (exps : Array (AuditKind × Name × Name)) (homes : Array (Name × Name))
+    (profs : Array (AuditKind × Name × String)) : List (String × String) × List String := Id.run do
   let key (k : AuditKind) (n : Name) : String := s!"{k.name} {n}"
   let modOf : Std.HashMap String Name := exps.foldl (fun h (k, n, m) => h.insert (key k n) m) {}
+  let homeOf : Std.HashMap Name Name := homes.foldl (fun h (n, m) => h.insert n m) {}
   -- (path, line key) ↦ count
   let mut counts : Std.HashMap (String × String) Nat := {}
+  let mut seen : Std.HashMap String String := {}
+  let mut errs : Array String := #[]
   let file (fam : String) (m : Name) : String := s!"{fam}/{m.toString (escape := false)}.pin"
   for (k, n, pr) in profs do
     let some m := modOf.get? (key k n) | continue
-    let (path, line) := match k with
-      | .type => (file "types" m, s!"constants|{pr}")
-      | _ => (file "generated" m, s!"{k.name}|{pr}")
-    counts := counts.insert (path, line) (counts.getD (path, line) 0 + 1)
+    match k with
+    | .type =>
+      let (path, line) := (file "types" m, s!"constants|{pr}")
+      counts := counts.insert (path, line) (counts.getD (path, line) 0 + 1)
+    | _ =>
+      match seen.get? (key k n) with
+      | some pr' =>
+        unless pr' == pr do
+          errs := errs.push s!"I2: `{n}` ({k.name}) was audited with two profiles, {pr'} and {pr}"
+      | none =>
+        seen := seen.insert (key k n) pr
+        let (path, line) := (file "generated" (homeOf.getD n m), s!"{k.name}|{pr}")
+        counts := counts.insert (path, line) (counts.getD (path, line) 0 + 1)
   for (k, _, m) in exps do
     if k == .type then
       counts := counts.insert (file "types" m, "types|") (counts.getD (file "types" m, "types|") 0 + 1)
@@ -272,8 +297,8 @@ def pinTable (exps : Array (AuditKind × Name × Name)) (profs : Array (AuditKin
       | _ => (line, "")
     let text := if pr.isEmpty then s!"{k} {c}" else s!"{k} {c} {pr}"
     byFile := byFile.insert path ((byFile.getD path #[]).push text)
-  return (byFile.toList.map fun (p, ls) => (p, "\n".intercalate (ls.qsort (· < ·)).toList ++ "\n")).mergeSort
-    (fun a b => a.1 ≤ b.1)
+  return ((byFile.toList.map fun (p, ls) => (p, "\n".intercalate (ls.qsort (· < ·)).toList ++ "\n")).mergeSort
+    (fun a b => a.1 ≤ b.1), errs.toList)
 
 /-- Differences between the wanted pin files and those on disk, each a message. -/
 def pinDiff (want onDisk : List (String × String)) : List String :=
@@ -287,11 +312,18 @@ def pinDiff (want onDisk : List (String × String)) : List String :=
   missing ++ stale
 
 -- The table: one file per module and family, sorted lines, counts per profile.
-#guard pinTable #[(.decl, `a, `M), (.decl, `b, `M), (.proof, `p, `N), (.type, `T, `M)]
+#guard pinTable #[(.decl, `a, `M), (.decl, `b, `M), (.proof, `p, `N), (.type, `T, `M)] #[]
     #[(.decl, `a, "none"), (.decl, `b, "none"), (.proof, `p, "propext"), (.type, `T, "none"),
       (.type, `T, "none")] ==
-  [("generated/M.pin", "decl 2 none\n"), ("generated/N.pin", "proof 1 propext\n"),
-   ("types/M.pin", "constants 2 none\ntypes 1\n")]
+  ([("generated/M.pin", "decl 2 none\n"), ("generated/N.pin", "proof 1 propext\n"),
+   ("types/M.pin", "constants 2 none\ntypes 1\n")], [])
+-- Step E11: a proof declared in `D` and recorded by `D`, `R1` and `R2` (so audited three times) counts
+-- once, in `D`'s pin, whatever the order of the records.
+#guard pinTable #[(.proof, `p, `D), (.proof, `p, `R1), (.proof, `p, `R2)] #[(`p, `D)]
+    #[(.proof, `p, "propext"), (.proof, `p, "propext"), (.proof, `p, "propext")] ==
+  ([("generated/D.pin", "proof 1 propext\n")], [])
+-- Two profiles for one name: reported.
+#guard (pinTable #[(.proof, `p, `D)] #[(`p, `D)] #[(.proof, `p, "none"), (.proof, `p, "propext")]).2.length == 1
 -- Self-test of the comparison: equal passes; an altered, a missing and an extra pin each fail.
 #guard pinDiff [("generated/M.pin", "decl 2 none\n")] [("generated/M.pin", "decl 2 none\n")] == []
 #guard (pinDiff [("generated/M.pin", "decl 2 none\n")] [("generated/M.pin", "decl 3 none\n")]).length == 1
@@ -436,7 +468,8 @@ def main (args : List String) : IO UInt32 := do
   IO.println s!"coverage: {countsLine expected checked}"
   -- 8. Per-module pins (integration step I2): only for the ordinary jobs over the main environment.
   if !testConfig && ordinary then
-    let want := pinTable expected profiles
+    let (want, pinErrs) := pinTable expected l.homes profiles
+    errs := errs ++ pinErrs.toArray
     let root : System.FilePath := "Audit" / "pins"
     if a.repin then
       writePins root want
