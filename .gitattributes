@@ -1,6 +1,7 @@
-# Integration step I4a (doc/CHECKS.md "Integration rules"): files that hold lines a tool regenerates or
-# normalises merge by union, so two branches that each add a module need no hand edit. After any local
-# merge of main, run `lake exe inventory --write` and commit. GitHub's own merge ignores this.
+# Integration step I4a (doc/CHECKS.md "Integration rules" rule 4): files that `lake exe inventory --write`
+# writes whole merge by union, so two branches that each add a module need no hand edit; whatever a
+# union leaves, `lake exe inventory` fails until the tool rewrites the file. After any local merge of
+# main, run `lake exe inventory --write` and commit. GitHub's own merge ignores this.
 Audit/InventoryExamples.lean merge=union
-Cleap/Bridge/AuditAll.lean merge=union
+Cleap/Bridge/AuditAllImports.lean merge=union
 Cleap/Bridge/E5Fixtures.lean merge=union
