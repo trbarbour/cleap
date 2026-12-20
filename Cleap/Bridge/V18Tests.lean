@@ -126,6 +126,25 @@ def mutNil.G (k : Supply → N.L → N.L → N.L) (lvl : Nat) (s : Supply) (y : 
   | .guard g c x' => guard g c (mutNil.G k lvl s y x')
   | .cut => cut
 
+/-- A function named `narrow` that is no lifted type's registered narrowing. -/
+def Fake.L.narrow (_i : Nat) (x : N.L) : N.L := x
+
+open KicsLean.NonDet in
+/-- **A call at the whole supply under a function merely named `narrow`** (review of PR 254):
+`addTwo`'s level with its recorded uses kept and one more recursive call at `s`, handed to
+`Fake.L.narrow`, which is not a registered narrowing, so not a forwarding position. -/
+def mutFakeNarrow.G (k : Supply → N.L → N.L → N.L) (lvl : Nat) (s : Supply) (y : N.L) (x : N.L) : N.L :=
+  match x with
+  | .zero => y
+  | .succ x' =>
+    have r := mutFakeNarrow.G k lvl (Cleap.Supply.site 0 s) y x'
+    Cleap.choice2 (Cleap.Supply.idAt 1 s) (fun _ => r.succ) fun _ => Fake.L.narrow 0 (mutFakeNarrow.G k lvl s y x')
+  | .choice i ars alts => choice i ars fun j => mutFakeNarrow.G k lvl s y (alts j)
+  | .fail => fail
+  | .hole i => N.L.narrow i (k s y)
+  | .guard g c x' => guard g c (mutFakeNarrow.G k lvl s y x')
+  | .cut => cut
+
 /-- The verdict on a body against the record of unit `u`. -/
 def against (D : Name) (u : Name) : MetaM Verdict := do
   validateBody D (← recordOf u)
@@ -198,6 +217,12 @@ info: Cleap.Meta.PairGen.Verdict.refuse
   "the validator cannot read the body: a supply not built from a scope's by literal sites is handed to `Cleap.Bridge.V18Tests.mutNil.G`:\n  []"
 -/
 #guard_msgs in #eval against ``mutNil.G `Cleap.Bridge.V10Tests.addTwo
+
+/--
+info: Cleap.Meta.PairGen.Verdict.refuse
+  "the occurrences of the unit's body do not match its record one to one: record [[0] the level, [1] allocation], body [[0] the level, [1] allocation, [] the level]"
+-/
+#guard_msgs in #eval against ``mutFakeNarrow.G `Cleap.Bridge.V10Tests.addTwo
 
 -- The other mutants of V13 and V15, by the validator alone, against `addTwo`'s record.
 /--

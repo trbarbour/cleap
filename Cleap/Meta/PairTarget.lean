@@ -789,11 +789,14 @@ def recordedConsumer (cx : ReadCtx) (head : Expr) : Bool :=
   | _ => false
 
 /-- Whether the last argument of an application of `head` is a forwarding position (`ReadCtx.fwd`). -/
-def forwards (head : Expr) : Bool :=
-  match head with
-  | .const n _ => n == ``KicsLean.NonDet.choice || n == ``KicsLean.NonDet.guard ||
-      n.getString! == "narrow"
-  | _ => false
+def forwards (head : Expr) : MetaM Bool := do
+  let .const n _ := head | return false
+  if n == ``KicsLean.NonDet.choice || n == ``KicsLean.NonDet.guard then return true
+  -- a narrowing: the lifted type's registered narrowing function, as `modelledConsumer` checks it,
+  -- not any function whose last name component is `narrow`
+  match Cleap.Meta.findIn Cleap.Meta.liftedTypeExt (← getEnv) n.getPrefix.getPrefix with
+  | some info => return info.narrow == n
+  | none => return false
 
 /-- Whether the argument `a`, at position `i` of an application of `head` to `args`, is a supply:
 the callee's binder there is declared `Supply`, or `a`'s own type is. (`Supply` abbreviates
@@ -833,7 +836,7 @@ partial def readGo (cx : ReadCtx) (scopes : List ReadScope) (e : Expr) :
     unless head.isConst || head.isFVar do readGo cx0 scopes head
     for h : i in [:args.size] do
       let a := args[i]
-      let cxa := if forwards head && i + 1 == args.size then { cx with fwd := true } else cx0
+      let cxa := if i + 1 == args.size && (← forwards head) then { cx with fwd := true } else cx0
       if let some (sc, p) ← basePath scopes a then
         if let some kind ← receiverOf cx sc p head then
           modify fun st => { st with occs := st.occs.push { scope := sc.scope, path := p, kind, fault := sc.crossed } }
