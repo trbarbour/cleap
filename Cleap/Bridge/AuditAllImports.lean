@@ -97,6 +97,8 @@ import Cleap.Bridge.GuardSupp
 import Cleap.Bridge.KxChoice
 import Cleap.Bridge.LawsDiamond
 import Cleap.Bridge.LetFuelCall
+import Cleap.Bridge.M1Client
+import Cleap.Bridge.M1Tests
 import Cleap.Bridge.MissingReadingTests
 import Cleap.Bridge.Mutants
 import Cleap.Bridge.NEG3Complement
