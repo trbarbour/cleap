@@ -9,6 +9,7 @@ import Audit.InventoryTests
 import Audit.Registration
 import Audit.TestSubjects
 import Audit.Types
+import Cleap.Bridge.A4Tests
 import Cleap.Bridge.AbsCases
 import Cleap.Bridge.AbsCasesTests
 import Cleap.Bridge.AbsLibTests

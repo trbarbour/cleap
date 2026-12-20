@@ -1,4 +1,5 @@
 import Cleap.Bridge.NegTable
+import Cleap.Bridge.AbsCases
 
 /-!
 # Cleap.Bridge.ValRule: value exclusion by inversion (step R3.3)
@@ -199,5 +200,85 @@ theorem tableEv_inlLeaves {Γ : Cleap.Source.Ctx} {a : Ty} (q : NegQuery Γ a) (
     show Sum.inl (Cleap.Bridge.AbsRules.Cert.root n.leaf) ∈ tbl.names
     rw [htbl, Cleap.Bridge.AbsRules.leaf_root]
     exact List.mem_map_of_mem (f := Sum.inl ∘ AbsName.toRoot) hn
+
+/-! ## A4.3, A4.4: the value rules composed with the extended absence library (step A4, T3, T5)
+
+`libXV` is the library of `#logic_neg_table` from step A4 on: the extended absence library (`libX`,
+step A3) beside the value guard. Its checker is the sum of two searches by root: the extended
+library's, directed by the enabled roots and value-free (`AbsCases.rsX`), and the value guard's,
+exact (`valRootChecker`). The absence request reads only the first summand's absence search, so a
+success about one value never answers a request about existence (T4). `libAV` and `libAVChecker`
+stay as the compatibility library of step R3. -/
+
+open Cleap.Bridge.AbsCases (libX rsX pairProposer Proposer) in
+/-- **The library of `#logic_neg_table`** (step A4): the extended absence rules beside the value
+guard. -/
+abbrev libXV : RuleLib := libX.sum libVal
+
+instance : DecidableEq libXV.Cert :=
+  inferInstanceAs (DecidableEq (Cleap.Bridge.AbsCases.CertX ⊕ ValCert))
+instance : DecidableEq libXV.Root :=
+  inferInstanceAs (DecidableEq (Cleap.Bridge.AbsCases.RootX ⊕ ValRoot))
+instance : Repr libXV.Cert := inferInstanceAs (Repr (Cleap.Bridge.AbsCases.CertX ⊕ ValCert))
+
+/-- The value library has no scheme of scope *no result*. -/
+theorem libVal_scope (r : libVal.Root) : libVal.scope r ≠ .noResult := fun h => nomatch h
+
+open Cleap.Bridge.NegTable (RootSearch) in
+/-- **The search by root of `libXV`** (T3): the extended library's search, then the value guard's,
+as the second summand. -/
+def rsXV (P : Cleap.Bridge.AbsCases.Proposer) (hints : List Cleap.Bridge.AbsCases.CertX := []) :
+    RootSearch libXV :=
+  (Cleap.Bridge.AbsCases.rsX P hints).sum valRootChecker.toSearch
+
+/-- **The checker of `#logic_neg_table`** (step A4, T5): the sum's search by root, with the proposer
+of pairs; exact at an input where every enabled root's search is (the value guard always; the
+extended library at `exactRootX`). -/
+def libXVChecker : TableChecker libXV :=
+  TableChecker.ofRootSearch (rsXV Cleap.Bridge.AbsCases.pairProposer)
+
+/-- **T4: no hiding.** The absence search of the command's checker never returns a certificate of
+the value library: a success about one value never answers a request about existence. -/
+theorem libXVChecker_absent_inl {Γ : Cleap.Source.Ctx} {a : Ty}
+    {tbl : Cleap.Bridge.NegTable.Table libXV.Root} {ρ : Env Γ} {e : Tm Γ a} {c : libXV.Cert}
+    (h : libXVChecker.absent tbl ρ e = some c) : ∃ c₁, c = .inl c₁ := by
+  have hs := (libXVChecker.absent_sound h).2.1
+  cases c with
+  | inl c₁ => exact ⟨c₁, rfl⟩
+  | inr c₂ => exact absurd hs (libVal_scope (libVal.root c₂))
+
+/-- **T3, the specialisation**: on a root of the extended library, the command's value-facing search
+is its absence search: the value is not read. -/
+theorem rsXV_find_inl {Γ : Cleap.Source.Ctx} {a : Ty} (P : Cleap.Bridge.AbsCases.Proposer)
+    (r : Cleap.Bridge.AbsCases.RootX) (ρ : Env Γ) (e : Tm Γ a) (v : Val a) :
+    (rsXV P).find (.inl r) ρ e v = (rsXV P).abs (.inl r) ρ e := rfl
+
+open Cleap.Bridge.NegTable (NegQuery Table) in
+open Cleap.Bridge.NEG4Absence (AbsName AbsRuleN) in
+/-- **C5 of step R2, over the command's library from step A4**: for a table of NEG4's leaf roots,
+the table's evidence is R1's (`∃ n, n ∈ table ∧ AbsRuleN n …`). -/
+theorem tableEv_inlLeavesX {Γ : Cleap.Source.Ctx} {a : Ty} (q : NegQuery Γ a) (ns : List AbsName)
+    (tbl : Table libXV.Root)
+    (htbl : tbl.names = ns.map (fun n => Sum.inl (AbsName.toRoot n).toX)) (ρ : KicsLean.Valuation)
+    (v : Val a) :
+    q.tableEv libXV tbl ρ v ↔ ∃ n, n ∈ ns ∧ AbsRuleN n (q.env 0 ρ) q.body := by
+  constructor
+  · rintro ⟨c, hc, h⟩
+    rw [htbl] at hc
+    obtain ⟨n, hn, hr⟩ := List.mem_map.mp hc
+    cases c with
+    | inl c =>
+      have hr' : (AbsName.toRoot n).toX = Cleap.Bridge.AbsCases.CertX.root c := Sum.inl.inj hr
+      have hcl : c = n.leaf.toX := by cases n <;> cases c <;> cases hr' <;> rfl
+      subst hcl
+      exact ⟨n, hn, (Cleap.Bridge.AbsCases.checkX_leaf_iff n).mp h⟩
+    | inr c => cases hr
+  · rintro ⟨n, hn, h⟩
+    refine ⟨.inl n.leaf.toX, ?_, (Cleap.Bridge.AbsCases.checkX_leaf_iff n).mpr h⟩
+    show Sum.inl (Cleap.Bridge.AbsCases.CertX.root n.leaf.toX) ∈ tbl.names
+    rw [htbl]
+    have : Cleap.Bridge.AbsCases.CertX.root n.leaf.toX = (AbsName.toRoot n).toX := by cases n <;> rfl
+    rw [this]
+    exact List.mem_map_of_mem (f := fun n => Sum.inl (AbsName.toRoot n).toX) hn
 
 end Cleap.Bridge.ValRule
