@@ -708,7 +708,7 @@ theorem admCertS_eq {Γ : Ctx} {a : Ty} (e : Tm Γ a) :
           simp only [admCertS, admCert?, Bool.false_and, Bool.false_eq_true, if_false, guardHead?,
             atomFalse_eq, jointFalse_eq]
           cases hh : Atom.holds? ρ ⟨rel, ts, k⟩ with
-          | false => simp [firstFalse, leadAtoms, hh]
+          | false => simp
           | true =>
             cases hf : firstFalse ρ (leadAtoms e) with
             | none =>
