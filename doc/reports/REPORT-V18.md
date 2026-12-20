@@ -77,6 +77,13 @@ A second review round found two more:
 - **A supply detected through its type.** `Supply` abbreviates `List Nat`, so a closed `[]` handed where a supply is expected was not seen as a supply. An argument is now a supply when the callee's binder there is declared `Supply` (`isSupplyArg`). Mutant `mutNil`.
 - **Every under-applied closure is a lambda.** `partialApp` now records the closure it builds whatever it calls (a lifted function, a constructor, a rigid function), with an empty summary when it has no use of its own. Before, constructor and rigid closures had no record, which shifted the numbering. Fixture `V18Lams.useCtorClosure`.
 
+A third round (Codex on the forwarding repair, and I6's test matrix):
+
+- **The matrix of I6 T4.** For each of guard, choice and the registered narrowing: inside an ordinary branch, under a nested binding, beside a sibling call, with a changed forwarded argument. All twelve refused (`mutGuardIn`, `mutChoiceIn`, `mutNarrowIn`, `mutNestedBind`, `mutGuardBind`, `mutNarrowBind`, `mutSibling`, `mutChoiceSibling`, `mutNarrowSibling`, `mutChangedArg`, `mutGuardArg`, `mutNarrowArg`); the real alternatives accepted (`handTwo`).
+- **A wrapper's other arguments.** An administrative alternative's wrapper arguments beside the forwarded term must be the alternative's pattern variables, the declaration's own arguments, or types and instances free of supply operations (`inertArg`). Mutant `mutAdminAlloc` (a closed allocation as the choice's identifier).
+- **A returned lambda.** A lifted lambda's enclosing scopes are crossed wherever the lambda goes, also when it is returned. An equation that folds a returned lambda into its binders (a second supply binder) is unfolded back into the lambda. Fixture `V18Lams.retShared` (accepted); mutant `retMut` (the allocation moved inside the returned lambda, at the captured supply) refused.
+- **Exact consumer identity.** A recorded consumer is the generated unit's own `.L` or `.G`, not any name under its namespace.
+
 No T2 pin moved, and no production verdict changed.
 
 ## 7. Proposals

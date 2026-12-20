@@ -788,7 +788,9 @@ def closeLam (e : Expr) : MetaM StandaloneLam := do
 /-- Whether `head` is a unit the record names as a one-per-path consumer (`f.M<k>.L`, `f.A<k>.G`). -/
 def recordedConsumer (cx : ReadCtx) (head : Expr) : Bool :=
   match head with
-  | .const n _ => cx.consumers.contains n.getPrefix
+  | .const n _ =>
+    -- the generated unit's own declarations only, not anything under its namespace
+    cx.consumers.contains n.getPrefix && (n.getString! == "L" || n.getString! == "G")
   | _ => false
 
 /-- Whether `e` is the declaration's own application with its arguments unchanged except at
@@ -805,6 +807,21 @@ def forwardedCall (cx : ReadCtx) (q : Nat) (sub : Expr) (e : Expr) : MetaM Bool 
 
 /-- Whether `e` mentions the unit's supply. -/
 def mentionsSupply (cx : ReadCtx) (e : Expr) : Bool := e.containsFVar cx.base
+
+/-- Whether an argument of an administrative wrapper beside the forwarded term is inert: one of
+the alternative's pattern variables (the scrutinee's own fields), one of the declaration's own
+arguments, or a type or a type-class instance; in every case free of the unit's supply and of any
+supply operation. Anything else could hide a use the skipped alternative would not show (review
+of PR 254). -/
+def inertArg (cx : ReadCtx) (vs : Array Expr) (a : Expr) : MetaM Bool := do
+  let a := a.consumeMData
+  if vs.contains a || cx.lhs.contains a then return true
+  if mentionsSupply cx a then return false
+  if (a.find? fun e => e.isConstOf ``Cleap.Supply.idAt || e.isConstOf ``Cleap.Supply.site ||
+      e.isConstOf ``KicsLean.Supply.id).isSome then return false
+  let t ← whnf (← inferType a)
+  if t.isSort then return true
+  return (← isClass? t).isSome
 
 /-- **An administrative alternative** (review of PR 254, Astra's review §5): the alternative of a
 match on the scrutinee `cx.lhs[q]`, with its pattern variables `vs` and body `b`, is exactly one of
@@ -825,7 +842,7 @@ def adminAlt (cx : ReadCtx) (q : Nat) (vs : Array Expr) (b : Expr) : MetaM Bool 
   let args := b.getAppArgs
   let some last := args.back? | return false
   let others := args.pop
-  if others.any (mentionsSupply cx) then return false
+  unless ← others.allM (inertArg cx vs) do return false
   if n == ``KicsLean.NonDet.choice then
     let .lam jn jt jb jbi := last.consumeMData | return false
     withLocalDecl jn jbi jt fun j => do
@@ -930,7 +947,10 @@ partial def readGo (cx : ReadCtx) (scopes : List ReadScope) (e : Expr) :
       let k := (← get).lams.size
       let lam ← closeLam e
       modify fun st => { st with lams := st.lams.push lam }
-      readGroup cx scopes k e
+      -- the value may be applied any number of times wherever it goes (returned, bound, passed):
+      -- every enclosing scope it captures is crossed; its own supply scope is fresh (review of
+      -- PR 254)
+      readGroup cx (crossAll scopes "is inside a lifted lambda, which may be applied more than once") k e
     else
       let .lam n t b bi := e | unreachable!
       withLocalDecl n bi t fun x => readGo cx scopes (b.instantiate1 x)
@@ -997,6 +1017,19 @@ def readBody (D : Name) (consumers : Array Name := #[]) : MetaM (List Occ × Arr
     let some bi ← xs.findIdxM? fun x => return (← inferType x).isConstOf ``KicsLean.Supply |
       refuseRead m!"`{D}` takes no supply"
     let base := xs[bi]!.fvarId!
+    -- a unit takes one supply: a later supply binder starts a lifted lambda the body returns,
+    -- which the equation has folded into its binders. It is restored as the lambda it is, so its
+    -- own scope is fresh and the scopes it captures are crossed (review of PR 254).
+    let later ← (xs.extract (bi + 1) xs.size).findIdxM? fun x =>
+      return (← inferType x).isConstOf ``KicsLean.Supply
+    let (xs, l, r) ← match later with
+      | none => pure (xs, l, r)
+      | some j => do
+        let cut := bi + 1 + j
+        let lArgs := l.getAppArgs
+        unless lArgs.size == xs.size do refuseRead m!"`{eqDef}`'s left side is not `{D}` applied to its binders"
+        pure (xs.extract 0 cut, mkAppN l.getAppFn (lArgs.extract 0 cut),
+          ← mkLambdaFVars (xs.extract cut xs.size) r)
     -- a level `G k… lvl s …` takes its group's continuations before its fuel
     let conts := if D.getString! == "G" && bi ≥ 1 then
       ((xs.extract 0 (bi - 1)).map (·.fvarId!)) else #[]

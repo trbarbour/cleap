@@ -15,6 +15,8 @@ Fixtures from the review of PR 254, lifted here so that the audit checks them:
 * `useCtorClosure`: an under-applied constructor beside a lambda; the constructor's closure is a
   recorded lambda too, with an empty summary.
 
+* `retShared`: a lambda returned after a shared choice (the choice outside it, read inside).
+
 `V18Tests` validates them and checks their emitted standalone lambdas.
 -/
 
@@ -38,6 +40,13 @@ open Cleap.Bridge.V10Tests
 /-- A constructor under-applied (`N.succ`, a closure with no use of its own) beside a lambda with
 a choice: both are recorded lambdas, numbered in reading order. -/
 @[logic] def useCtorClosure (x : N) : N := twiceF N.succ (twiceF (fun y => y <|> N.zero) x)
+
+/-- A function value returned after a shared choice: the choice is drawn once, at the unit's
+supply, and the returned lambda only reads it. -/
+@[logic] def retShared (x : N) : N → N := let c := x <|> N.zero; fun _ => c
+
+#guard_msgs(drop info) in
+#logic_summary retShared
 
 #guard_msgs(drop info) in
 #logic_summary useCtorClosure

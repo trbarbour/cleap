@@ -232,6 +232,127 @@ def mutNarrowArg.G (k : Supply → N.L → N.L → N.L) (lvl : Nat) (s : Supply)
   | .guard g c x' => guard g c (mutNarrowArg.G k lvl s y x')
   | .cut => cut
 
+open KicsLean.NonDet in
+/-- **A choice inside an ordinary branch**: a whole-supply call under `NonDet.choice` bound in the constructor branch. -/
+def mutChoiceIn.G (k : Supply → N.L → N.L → N.L) (lvl : Nat) (s : Supply) (y : N.L) (x : N.L) : N.L :=
+  match x with
+  | .zero => y
+  | .succ x' =>
+    have r := mutChoiceIn.G k lvl (Cleap.Supply.site 0 s) y x'
+    have q := choice (.prog []) [] fun _ => mutChoiceIn.G k lvl s y x'
+    Cleap.choice2 (Cleap.Supply.idAt 1 s) (fun _ => r.succ) fun _ => q.succ
+  | .choice i ars alts => choice i ars fun j => mutChoiceIn.G k lvl s y (alts j)
+  | .fail => fail
+  | .hole i => N.L.narrow i (k s y)
+  | .guard g c x' => guard g c (mutChoiceIn.G k lvl s y x')
+  | .cut => cut
+
+open KicsLean.NonDet in
+/-- **A narrowing inside an ordinary branch**: the continuation at the whole supply under the registered narrowing, bound in the constructor branch. -/
+def mutNarrowIn.G (k : Supply → N.L → N.L → N.L) (lvl : Nat) (s : Supply) (y : N.L) (x : N.L) : N.L :=
+  match x with
+  | .zero => y
+  | .succ x' =>
+    have r := mutNarrowIn.G k lvl (Cleap.Supply.site 0 s) y x'
+    have q := N.L.narrow (.prog []) (k s y)
+    Cleap.choice2 (Cleap.Supply.idAt 1 s) (fun _ => r.succ) fun _ => q.succ
+  | .choice i ars alts => choice i ars fun j => mutNarrowIn.G k lvl s y (alts j)
+  | .fail => fail
+  | .hole i => N.L.narrow i (k s y)
+  | .guard g c x' => guard g c (mutNarrowIn.G k lvl s y x')
+  | .cut => cut
+
+open KicsLean.NonDet in
+/-- **A nested binding in the guard alternative.** -/
+def mutGuardBind.G (k : Supply → N.L → N.L → N.L) (lvl : Nat) (s : Supply) (y : N.L) (x : N.L) : N.L :=
+  match x with
+  | .zero => y
+  | .succ x' =>
+    have r := mutGuardBind.G k lvl (Cleap.Supply.site 0 s) y x'
+    Cleap.choice2 (Cleap.Supply.idAt 1 s) (fun _ => r.succ) fun _ => r.succ.succ
+  | .choice i ars alts => choice i ars fun j => mutGuardBind.G k lvl s y (alts j)
+  | .fail => fail
+  | .hole i => N.L.narrow i (k s y)
+  | .guard g c x' => guard g c (have q := mutGuardBind.G k lvl s y x'; q)
+  | .cut => cut
+
+open KicsLean.NonDet in
+/-- **A nested binding in the narrowing alternative.** -/
+def mutNarrowBind.G (k : Supply → N.L → N.L → N.L) (lvl : Nat) (s : Supply) (y : N.L) (x : N.L) : N.L :=
+  match x with
+  | .zero => y
+  | .succ x' =>
+    have r := mutNarrowBind.G k lvl (Cleap.Supply.site 0 s) y x'
+    Cleap.choice2 (Cleap.Supply.idAt 1 s) (fun _ => r.succ) fun _ => r.succ.succ
+  | .choice i ars alts => choice i ars fun j => mutNarrowBind.G k lvl s y (alts j)
+  | .fail => fail
+  | .hole i => N.L.narrow i (have q := k s y; q)
+  | .guard g c x' => guard g c (mutNarrowBind.G k lvl s y x')
+  | .cut => cut
+
+open KicsLean.NonDet in
+/-- **A sibling call in the choice alternative.** -/
+def mutChoiceSibling.G (k : Supply → N.L → N.L → N.L) (lvl : Nat) (s : Supply) (y : N.L) (x : N.L) : N.L :=
+  match x with
+  | .zero => y
+  | .succ x' =>
+    have r := mutChoiceSibling.G k lvl (Cleap.Supply.site 0 s) y x'
+    Cleap.choice2 (Cleap.Supply.idAt 1 s) (fun _ => r.succ) fun _ => r.succ.succ
+  | .choice i ars alts => choice i ars fun j => mutChoiceSibling.G k lvl s (mutChoiceSibling.G k lvl s y (alts j)) (alts j)
+  | .fail => fail
+  | .hole i => N.L.narrow i (k s y)
+  | .guard g c x' => guard g c (mutChoiceSibling.G k lvl s y x')
+  | .cut => cut
+
+open KicsLean.NonDet in
+/-- **A sibling call in the narrowing alternative.** -/
+def mutNarrowSibling.G (k : Supply → N.L → N.L → N.L) (lvl : Nat) (s : Supply) (y : N.L) (x : N.L) : N.L :=
+  match x with
+  | .zero => y
+  | .succ x' =>
+    have r := mutNarrowSibling.G k lvl (Cleap.Supply.site 0 s) y x'
+    Cleap.choice2 (Cleap.Supply.idAt 1 s) (fun _ => r.succ) fun _ => r.succ.succ
+  | .choice i ars alts => choice i ars fun j => mutNarrowSibling.G k lvl s y (alts j)
+  | .fail => fail
+  | .hole i => N.L.narrow i (k s (k s y y))
+  | .guard g c x' => guard g c (mutNarrowSibling.G k lvl s y x')
+  | .cut => cut
+
+open KicsLean.NonDet in
+/-- **A changed forwarded argument in the guard alternative**: `y.succ` for `y`. -/
+def mutGuardArg.G (k : Supply → N.L → N.L → N.L) (lvl : Nat) (s : Supply) (y : N.L) (x : N.L) : N.L :=
+  match x with
+  | .zero => y
+  | .succ x' =>
+    have r := mutGuardArg.G k lvl (Cleap.Supply.site 0 s) y x'
+    Cleap.choice2 (Cleap.Supply.idAt 1 s) (fun _ => r.succ) fun _ => r.succ.succ
+  | .choice i ars alts => choice i ars fun j => mutGuardArg.G k lvl s y (alts j)
+  | .fail => fail
+  | .hole i => N.L.narrow i (k s y)
+  | .guard g c x' => guard g c (mutGuardArg.G k lvl s y.succ x')
+  | .cut => cut
+
+open KicsLean.NonDet in
+/-- **An allocation hidden in an administrative wrapper's other argument** (review of PR 254):
+`addTwo`'s level with the choice alternative's identifier replaced by a closed-supply allocation. -/
+def mutAdminAlloc.G (k : Supply → N.L → N.L → N.L) (lvl : Nat) (s : Supply) (y : N.L) (x : N.L) : N.L :=
+  match x with
+  | .zero => y
+  | .succ x' =>
+    have r := mutAdminAlloc.G k lvl (Cleap.Supply.site 0 s) y x'
+    Cleap.choice2 (Cleap.Supply.idAt 1 s) (fun _ => r.succ) fun _ => r.succ.succ
+  | .choice _ ars alts => choice (Cleap.Supply.idAt 0 []) ars fun j => mutAdminAlloc.G k lvl s y (alts j)
+  | .fail => fail
+  | .hole i => N.L.narrow i (k s y)
+  | .guard g c x' => guard g c (mutAdminAlloc.G k lvl s y x')
+  | .cut => cut
+
+/-- **A returned lambda that allocates at its captured supply** (review of PR 254): `retShared`'s
+choice moved inside the returned lambda, still drawn at the unit's supply `s`, so every application
+allocates at the same place. -/
+def retMut.L (_lvl : Nat) (s : Supply) (x : N.L) : Supply → N.L → N.L :=
+  fun _ _ => Cleap.choice2 (Cleap.Supply.idAt 0 s) (fun _ => x) fun _ => N.L.zero
+
 /-- The verdict on a body against the record of unit `u`. -/
 def against (D : Name) (u : Name) : MetaM Verdict := do
   validateBody D (← recordOf u)
@@ -333,6 +454,58 @@ info: [Cleap.Meta.PairGen.Verdict.refuse
   ← against ``mutSibling.G `Cleap.Bridge.V10Tests.addTwo,
   ← against ``mutChangedArg.G `Cleap.Bridge.V10Tests.addTwo,
   ← against ``mutNarrowArg.G `Cleap.Bridge.V10Tests.addTwo]
+
+-- The same four for each of guard, choice and the registered narrowing (I6 T4): inside an ordinary
+-- branch, under a nested binding, beside a sibling call, with a changed forwarded argument.
+/--
+info: [Cleap.Meta.PairGen.Verdict.refuse
+   "the occurrences of the unit's body do not match its record one to one: record [[0] the level, [1] allocation], body [[0] the level, [] the level, [1] allocation]",
+ Cleap.Meta.PairGen.Verdict.refuse
+   "the use at [] in the unit's body is inside a function value handed to `Cleap.Std.N.L.narrow`, whose calls of it are not modelled",
+ Cleap.Meta.PairGen.Verdict.refuse
+   "the occurrences of the unit's body do not match its record one to one: record [[0] the level, [1] allocation], body [[0] the level, [1] allocation, [] the level]",
+ Cleap.Meta.PairGen.Verdict.refuse
+   "the use at [] in the unit's body is inside a function value bound by `let q`, which may be applied more than once",
+ Cleap.Meta.PairGen.Verdict.refuse
+   "the occurrences of the unit's body do not match its record one to one: record [[0] the level, [1] allocation], body [[0] the level, [1] allocation, [] the level, [] the level]",
+ Cleap.Meta.PairGen.Verdict.refuse
+   "the use at [] in the unit's body is inside a function value handed to `Cleap.Std.N.L.narrow`, whose calls of it are not modelled",
+ Cleap.Meta.PairGen.Verdict.refuse
+   "the occurrences of the unit's body do not match its record one to one: record [[0] the level, [1] allocation], body [[0] the level, [1] allocation, [] the level]"]
+-/
+#guard_msgs in #eval return [← against ``mutChoiceIn.G `Cleap.Bridge.V10Tests.addTwo,
+  ← against ``mutNarrowIn.G `Cleap.Bridge.V10Tests.addTwo,
+  ← against ``mutGuardBind.G `Cleap.Bridge.V10Tests.addTwo,
+  ← against ``mutNarrowBind.G `Cleap.Bridge.V10Tests.addTwo,
+  ← against ``mutChoiceSibling.G `Cleap.Bridge.V10Tests.addTwo,
+  ← against ``mutNarrowSibling.G `Cleap.Bridge.V10Tests.addTwo,
+  ← against ``mutGuardArg.G `Cleap.Bridge.V10Tests.addTwo]
+
+-- An administrative wrapper whose other argument allocates is not administrative: read, refused.
+/--
+info: Cleap.Meta.PairGen.Verdict.refuse
+  "the validator cannot read the body: an allocation at a supply not built from a scope's by literal sites:\n  Cleap.Supply.idAt 0 []"
+-/
+#guard_msgs in #eval against ``mutAdminAlloc.G `Cleap.Bridge.V10Tests.addTwo
+
+-- A returned lambda captures its enclosing scopes as crossed: `retShared` itself is accepted, and
+-- the same allocation moved inside the returned lambda is refused.
+/--
+info: [Cleap.Meta.PairGen.Verdict.accept,
+ Cleap.Meta.PairGen.Verdict.refuse
+   "the use at [0] in the unit's body is inside a lifted lambda, which may be applied more than once"]
+-/
+#guard_msgs in #eval return [← against ``Cleap.Bridge.V18Lams.retShared.L `Cleap.Bridge.V18Lams.retShared,
+  ← against ``retMut.L `Cleap.Bridge.V18Lams.retShared]
+
+-- A recorded consumer is the generated unit's own `.L` or `.G`, not any name under its namespace.
+/-- info: [true, false] -/
+#guard_msgs in #eval
+  let cx : Cleap.Meta.PairGen.ReadCtx :=
+    { decl := Name.anonymous, conts := #[], params := #[], consumers := #["List.filter.M1".toName],
+      lhs := #[], base := FVarId.mk Name.anonymous }
+  [Cleap.Meta.PairGen.recordedConsumer cx (mkConst ``List.filter.M1.L),
+   Cleap.Meta.PairGen.recordedConsumer cx (mkConst "List.filter.M1.dup".toName)]
 
 -- The other mutants of V13 and V15, by the validator alone, against `addTwo`'s record.
 /--
