@@ -3,7 +3,15 @@ import Cleap.Bridge.Binder
 import Cleap.Bridge.AbsSearch
 
 /-!
-# Cleap.Bridge.NegTable: a declared rule table, and the reply computed from a request and one run (step R1)
+# Cleap.Bridge.NegTable: a declared rule table, and the reply computed from a request and one run (steps R1, R2)
+
+**Step R2** (doc/TASK-R2.md; Fable's ruling 1 on R2): the layer is parametric in a rule library
+(`RuleLib`; step A1's is `libA`); a table names roots (B2, B3); the checker takes the table
+(`TableChecker`, B1) with knowledge per table and input (B7); a reply keeps its conclusion, the
+checker's knowledge and the checked trees apart (`Explained`, B7, B14); a certified reply is worded
+from its scheme's scope (B9); `unattainable` carries "no valuation of the domain has this input"
+where the binder has the converse decoding law (B10, B11). R1's `NamedChecker` and `onTable` stay,
+superseded.
 
 doc/TASK-R1.md R1.1–R1.5; Fable's ruling 1 on R1 (`/mnt/project-files/r1/fable-ruling.md`, items
 1–4). The generic layer of the negative request: nothing here is about one query. The command

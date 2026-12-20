@@ -224,24 +224,24 @@ info: "unattainable: the input is not total; nothing is offered"
 
 #logic_pair_source qz
 
--- The graph request fails after its own work (injected), and leaves nothing: no route, no record.
-/--
-error: cleap.test: injected kernel failure: (kernel) declaration type mismatch, 'Cleap.Meta.Atomic.injected' has type
-  True
-but it is expected to have type
-  False
--/
-#guard_msgs in
-set_option cleap.test.injectFailure true in
-#logic_graph qz public p
-
+-- Before any graph request there is no record (nor after one that fails, below):
+-- `#logic_neg_table` is refused by name.
 /--
 error: #logic_neg_table: `Cleap.Bridge.R2Tests.qz` has no public pair graph: run `#logic_graph Cleap.Bridge.R2Tests.qz public p` first (the negative request reads one public pair, the route of step G4)
 -/
 #guard_msgs in
 #logic_neg_table qz rules [guardProjAtom]
 
--- The retry.
+-- The graph request with an injected failure after its own work leaves nothing, the record
+-- included ("no extension entry"); the retry under the same names succeeds and writes it.
+/--
+info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 13 declarations
+-/
+#guard_msgs in
+#e8_rollback command Cleap.Bridge.GraphGenPair.elabLogicGraph in
+#logic_graph qz public p
+
+-- The request itself (the rollback test keeps nothing), then the table: accepted.
 #guard_msgs (drop info) in
 #logic_graph qz public p
 
