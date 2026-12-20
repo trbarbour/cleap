@@ -212,6 +212,16 @@ theorem coversAt_binders_dec {S : TypingCtx} {s : Sel} {X : Interface}
 
 end D2
 
+/-! ## B10 of step R2: the converse decoding law, a capability -/
+
+/-- **The converse decoding law** (step R2, B10 of doc/TASK-R2.md): every admissible valuation, in a
+typing context where the binder is typed, decodes to a total value. With `Binder.dec_set` it gives
+`Total u ↔ ∃ σ, Dom … σ ∧ dec σ = u` (`NegQuery.total_iff`). A capability, not a law: a binder that
+has it says so. -/
+structure Binder.Exhaustive {t : Ty} (b : Binder t) : Prop where
+  dec_total : ∀ {S : TypingCtx} {σ : Valuation}, b.Typed S → KicsLean.Admissible S σ →
+    Total (b.dec σ)
+
 /-! ## The number binder (U3) -/
 
 /-- **The number binder at a root** `p`: footprint `[p]`, decoded by the root's numeral, realised by
