@@ -1,20 +1,20 @@
 import Cleap.Source.Semantics
 
 /-!
-# Cleap.Bridge.G9Observe: what is claimed for a partial pair (step G9.5)
+# Cleap.Bridge.G9Observe: what is claimed for a pair with undefined parts (step G9.5)
 
 doc/TASK-G9.md G9.5, D8, C5; Fable's ruling on G9 (4). The graph claims are about total results.
 Step G8's open projection identifies an undefined pair `⊥` with the known pair `(⊥, ⊥)` of two
-undefined fields (REPORT-G8 F3). This module fixes what is and isn't claimed for a partial value;
+undefined fields (REPORT-G8 F3). This module fixes what is and isn't claimed for a value with undefined parts;
 the statement in the owner's documentation is in `Cleap/Std/ProdProj.lean` ("What is and is not
 claimed for a pair with undefined parts").
 
-* **C5** (`c5_separates`): the two partial values are **not** interchangeable. The source's
+* **C5** (`c5_separates`): the two undefined values are **not** interchangeable. The source's
   information order separates them: at `x = (⊥, ⊥)` the term `x` derives `(⊥, ⊥)`; at `x = ⊥` it
   does not. The observation is the value itself, whose outer constructor is known in one case and
   not in the other.
 * **The brief's context does not exist in `Tm`** (recorded as a disagreement, REPORT-G9): no term
-  former of the source language inspects a pair's constructor. `fst`/`snd` are lazy (both partial
+  former of the source language inspects a pair's constructor. `fst`/`snd` are lazy (both undefined
   values project to only `⊥`: `fst_bot_iff`, `fst_pairBot_iff`), `=:=` needs a total value,
   `atom`/`checked` read numbers. The one context that would inspect it, a strict pair `match`, is
   refused by `source%` (pinned in `Cleap/Bridge/P11Surface.lean`, `gSwap`).
