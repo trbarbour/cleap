@@ -1001,13 +1001,13 @@ theorem queryN_one (k : Nat) (p : List Nat) (n : String) (Q : Tm [.nat] .nat) :
 /-- **The user's graph at a public environment** (A2, S5): `v` is total, and the open term
 derives it with the public variables bound to `u`, in source order. No valuation, root or ID
 occurs in it. At one input it is `numGraph`. -/
-def selGraph (s : Sel) (Q : Tm (Sel.ctx s []) .nat) (u : Sel.PEnv s) (v : Val .nat) : Prop :=
+def selGraph (s : Sel) {a : Ty} (Q : Tm (Sel.ctx s []) a) (u : Sel.PEnv s) (v : Val a) : Prop :=
   Total v ∧ Derives (Sel.extend s u .nil) Q v
 
 /-- The user's graph is the query with its public binders fixed (`Fixed`), read from the source
 term. -/
-theorem selGraph_iff_fixed {s : Sel} {e : Tm [] .nat} {Q : Tm (Sel.ctx s []) .nat}
-    (ho : OpenAt s e Q) (u : Sel.PEnv s) (v : Val .nat) :
+theorem selGraph_iff_fixed {s : Sel} {a : Ty} {e : Tm [] a} {Q : Tm (Sel.ctx s []) a}
+    (ho : OpenAt s e Q) (u : Sel.PEnv s) (v : Val a) :
     selGraph s Q u v ↔ Total v ∧ Fixed s u .nil e v :=
   and_congr_right fun _ => ho.fixed_iff
 

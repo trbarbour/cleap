@@ -69,14 +69,16 @@ def baseGraphNames (q : Name) : List Name :=
   [`pubs, `sel, `body, `opened, `graph, `pubsTyped, `pubsNodup].map (q ++ ·)
 
 /-- Adds a generated definition and records it. -/
-def addGenDef (cmd n : Name) (ty val : Expr) : MetaM Unit := do
+def addGenDef (cmd n : Name) (ty val : Expr) (bundle : Bool := false) : MetaM Unit := do
   let ty ← instantiateMVars ty
   let val ← instantiateMVars val
   if ty.hasMVar || val.hasMVar then refuseG cmd m!"internal: `{n}` is not fully determined"
   addDecl (Declaration.defnDecl
     { name := n, levelParams := [], type := ty, value := val, hints := ReducibilityHints.abbrev,
       safety := DefinitionSafety.safe })
-  Cleap.Meta.recordGenerated #[n]
+  -- A bundle packs a proof (rule P): recorded with the theorems; anything else with the
+  -- axiom-free definitions.
+  if bundle then Cleap.Meta.recordGeneratedProofs #[n] else Cleap.Meta.recordGenerated #[n]
   Cleap.Meta.recordDeclOrigin n cmd
 
 /-- Adds a generated theorem and records its origin. -/
@@ -687,6 +689,19 @@ def runCovers (q : Name) (sched? : Option Name) : TermElabM MessageData := do
     {cmpLine}\n{cmpFLine}\n\
     added: {made ++ (if cmpAtNew then [q ++ `cmpAt] else []) ++ (if cmpFNew then [q ++ `cmpF] else []) ++
       [gcName, caName]}"
+
+/-- Elaborates a definition from syntax and adds it as a generated one (a bundle when it packs a
+proof). -/
+def addGenDefT (cmd n : Name) (ty val : Term) (bundle : Bool := false) : TermElabM Unit := do
+  let t ← Term.withoutErrToSorry do
+    let t ← Term.elabType ty
+    Term.synthesizeSyntheticMVarsNoPostponing
+    instantiateMVars t
+  let v ← Term.withoutErrToSorry do
+    let v ← Term.elabTermEnsuringType val t
+    Term.synthesizeSyntheticMVarsNoPostponing
+    instantiateMVars v
+  addGenDef cmd n t v bundle
 
 /-! ## The commands -/
 

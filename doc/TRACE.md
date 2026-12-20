@@ -2185,6 +2185,25 @@ Follows `doc/TASK-G3.md`; report `doc/reports/REPORT-G3.md`.
 | Unsupported openings stay closed-only | S10 | `GraphGen.openSel` refusal |
 | Registration fixtures for the changed commands | Criterion 2 | `E5Registration` (`e5g`, `e5g2`) |
 
+## 115. Step G4 (TASK-G4.md): the milestone, a public pair with a positive and a negative request
+
+Follows `doc/TASK-G4.md`; report `doc/reports/REPORT-G4.md`. G4.0 to G4.5 complete; G4.6 (optional) not done.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| What refuses, pinned | G4.0, T1 | `G4Query` §T1 (`mixed`, `qaM` through `#logic_pair_source`, a request before the graph) |
+| Public agreement per reader; the environment rule at one valuation; the present conclusion derived | M1, C1 | `PairEnvJoint.Keeps`, `Keeps.of`, `env_at`, `env_core_keep` |
+| One public pair input: selection, environment query, domain premise for every total pair | M2, G4.1 | `Graph.selGraph` (any result type); `GraphPair.envQuery`, `EnvReads`, `envReads_real`, `realise_canon`, `dom_of_total`, `pairAt` |
+| Positive graph: soundness and coverage at `(k, j)`, generated | M3, C2, G4.2 | `graphSound_of_readers`, `graphCovers_of_readers`, `soundAt_env`, `coversAt_env`; `GraphGenPair.runGraphPair`, `runSoundPair`, `runCoversPair`, `elabLogicGraphPair` (a second elaborator per command); `PairEnvEmit.jointParts`; `G4Tutorial`; readable: `G4Query.qa.graph_iff`, `sound_readable`, `covers_readable` |
+| Closed claims by hiding the input, V11's statements, not from `qa.sourceA` | M4, C3 | `sourceSound_of_graphSound_real`, `covered_of_graphCovers_real`; `G4Query` §M4 (`type_of%` by `rfl`; `reaches`) |
+| The independent-pair mutant: closed claims accept it, the public theorem refuses it at a computed round | M5, C4, T3 | `G4Query.qaM.sourceA_qa`, `qaM.closed_sound`, `qaM.closed_covered`, `qaM_candRep`, `qaM_refused` |
+| An excluded output that satisfies the guard | M6, C5 | `G4Query.c5` |
+| Absence at a failed guard on a projection, by a named rule | M7, C6 | `NEG4Absence.AbsRule.guardProjAtom`, `guardProj_excl`, `AbsName`, `absRule?`, `absRule?_sound`; `NegReply.absSpecE`, `absRunE`, `absent_of_rule`; `G4Query.c6`, `c6_request` |
+| An open rule set: sound, covers its rules, not refutation complete; a direct refutation that is not certified | M8, C7 | `G4Query.specM8`, `runM8`, `c7` |
+| The reply to a negative request, three kinds by type | M9, T4 | `NegReply.RuleSet`, `NegReply.NegReply`, `Unanswered`, `kind`, `refutes`, `no_certified`; `G4Query.rulesM8`, `t4`, `wrongFirst_fails`, `cut_noNodes` |
+| Registration fixtures for the pair route; generated bundles audited | Criterion 2 | `G4Query` (`qp`); `GraphGen.addGenDef` (`bundle`); `AuditAll` |
+| The tutorial | Criterion 3, T2 | `Cleap/Bridge/G4Tutorial.lean` |
+
 ## 116. Step V14 (TASK-V14.md): the joint reader for atoms of several terms; the independent-pair mutant; a first page
 
 Follows `doc/TASK-V14.md`; report `doc/reports/REPORT-V14.md`.
