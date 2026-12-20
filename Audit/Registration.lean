@@ -361,8 +361,12 @@ classifies them with the examples, since they build on the joint readers, which 
 library's reusable bridge; their commands emit declarations all the same. `#logic_pair_source` and
 `#logic_pair_shape` (`Cleap.Meta.PairEnvEmit`), and the pair route of the three graph requests
 (`Cleap.Bridge.GraphGenPair`, step G4). `#registration_scope` fails on a module that declares an entry
-point, is named like a generator module (`isGeneratorNamed`), and is in neither list. -/
-def exampleGeneratorModules : List Name := [`Cleap.Bridge.GraphGenPair, `Cleap.Meta.PairEnvEmit]
+point, is named like a generator module (`isGeneratorNamed`), and is in neither list.
+
+Empty since step G6.3: the joint readers, `Cleap.Meta.PairEnvEmit` and `Cleap.Bridge.GraphGenPair`
+are reusable-bridge modules of the library list, so their entry points are the generator's. The list
+stays for a future generator that builds on an example. -/
+def exampleGeneratorModules : List Name := []
 
 /-- The modules whose entry points are the generator's: generator and bridge modules of the library
 list (the bridge holds the pairing, `Cleap.Meta.PairGen`), minus the audit's, and the generator

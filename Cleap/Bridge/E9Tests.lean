@@ -1,6 +1,8 @@
 import Cleap.Bridge.E8Tests
 import Cleap.Bridge.G4Query
 import Cleap.Bridge.B8Client
+import Cleap.Bridge.PairEnvAtomMixed
+import Cleap.Bridge.G6Tests
 
 /-!
 # Step E9: the new elaborators: registration, rollback, and what a client sees (tests)
@@ -39,8 +41,7 @@ set_option guard_msgs.diff false
 /-! ## E9.1: the registration audit sees the pair elaborators -/
 
 /--
-info: registration: every imported module of `Cleap.Meta` and every `Cleap.Bridge.*Gen*` module that declares an entry point is enumerated (2 of them outside the library list: [Cleap.Bridge.GraphGenPair,
- Cleap.Meta.PairEnvEmit])
+info: registration: every imported module of `Cleap.Meta` and every `Cleap.Bridge.*Gen*` module that declares an entry point is enumerated (0 of them outside the library list: [])
 -/
 #guard_msgs in
 #registration_scope
@@ -99,7 +100,7 @@ info: registration: command `Cleap.Meta.PairEnvEmit.elabLogicPairSource`: record
 /-! ### The enumeration and its completeness -/
 
 /--
-info: 46 entry points:
+info: 43 entry points:
   attribute logic_capability
   attribute logic_evidence
   attribute logic_narrowing
@@ -131,12 +132,9 @@ info: 46 entry points:
   command Cleap.Meta.elabLogicMutual
   command Cleap.Meta.elabLogicTier
   command Cleap.Meta.elabLogicTyping
-  command Cleap.Bridge.GraphGen.elabLogicGraph
-  command Cleap.Bridge.GraphGen.elabLogicGraphCovers
-  command Cleap.Bridge.GraphGen.elabLogicGraphSound
-  command Cleap.Bridge.GraphGenPair.elabLogicGraphCoversPair
-  command Cleap.Bridge.GraphGenPair.elabLogicGraphPair
-  command Cleap.Bridge.GraphGenPair.elabLogicGraphSoundPair
+  command Cleap.Bridge.GraphGenPair.elabLogicGraph
+  command Cleap.Bridge.GraphGenPair.elabLogicGraphCovers
+  command Cleap.Bridge.GraphGenPair.elabLogicGraphSound
   command Cleap.Meta.PairEnvEmit.elabLogicPairShape
   command Cleap.Meta.PairEnvEmit.elabLogicPairSource
   command Cleap.Meta.PairGen.«_aux_Cleap_Meta_PairTarget___elabRules_Cleap_Meta_PairGen_command#logic_rec_supply__1»
@@ -151,7 +149,7 @@ info: 46 entry points:
 #registration_entry_points
 
 /--
-info: registration: all 46 entry points of the generator have a passing registration fixture; 0 known unrecorded declarations, all met
+info: registration: all 43 entry points of the generator have a passing registration fixture; 0 known unrecorded declarations, all met
 -/
 #guard_msgs in
 #registration_complete
@@ -159,13 +157,13 @@ info: registration: all 46 entry points of the generator have a passing registra
 /-! ## E9.2: rollback, at the end and inside the pair elaborators -/
 
 /--
-info: rollback: all 16 generators that emit several declarations, and the 3 that emit one, leave nothing after an injected failure, and a retry succeeds
+info: rollback: all 13 generators that emit several declarations, and the 3 that emit one, leave nothing after an injected failure, and a retry succeeds
 -/
 #guard_msgs in
 #e8_rollback_complete
 
 /--
-info: rollback: all 5 injection points inside 4 generators leave nothing after an injected failure, and a retry succeeds
+info: rollback: all 6 injection points inside 4 generators leave nothing after an injected failure, and a retry succeeds
 -/
 #guard_msgs in
 #e9_injection_complete

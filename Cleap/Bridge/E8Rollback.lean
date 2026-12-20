@@ -42,17 +42,13 @@ def multiDeclarationGenerators : List (String × Name × String) := [
   ("command", .str `Cleap.Meta.PairGen "_aux_Cleap_Meta_PairTarget___elabRules_Cleap_Meta_PairGen_command#logic_target__1",
     "`q.T`, `q.toRef_eq`"),
   ("command", `Cleap.Meta.PairGen.elabLogicDeriveClaims, "the claims, `q.natOnly`, `q.noAtom`"),
-  ("command", `Cleap.Bridge.GraphGen.elabLogicGraph, "the graph, its parts and their typing"),
-  ("command", `Cleap.Bridge.GraphGen.elabLogicGraphSound, "the closed halves and the soundness"),
-  ("command", `Cleap.Bridge.GraphGen.elabLogicGraphCovers, "the closed halves and the coverage"),
-  ("command", `Cleap.Meta.PairEnvEmit.elabLogicPairSource, "`q.source`, `q.sourceA`"),
-  -- Step E9.2 (doc/TASK-E9.md T2): the three pair elaborators of step G4.
-  ("command", `Cleap.Bridge.GraphGenPair.elabLogicGraphPair,
-    "the graph of a public pair: `q.sel` … `q.pubTyped`, two of them bundles (`q.env`, `q.graph`)"),
-  ("command", `Cleap.Bridge.GraphGenPair.elabLogicGraphSoundPair,
-    "`q.graphSound`, `q.soundAt`, `q.soundOfGraph`"),
-  ("command", `Cleap.Bridge.GraphGenPair.elabLogicGraphCoversPair,
-    "`q.graphCovers`, `q.coversAt`, `q.coveredOfGraph`")]
+  -- Step G6.3: one elaborator per graph command, for both routes (named numbers, and the public pair
+  -- of step G4, whose rollback checks are step E9.2's, T2).
+  ("command", `Cleap.Bridge.GraphGenPair.elabLogicGraph,
+    "the graph, its parts and their typing; for a public pair `q.sel` … `q.pubTyped`, two of them bundles (`q.env`, `q.graph`)"),
+  ("command", `Cleap.Bridge.GraphGenPair.elabLogicGraphSound, "the closed halves and the soundness"),
+  ("command", `Cleap.Bridge.GraphGenPair.elabLogicGraphCovers, "the closed halves and the coverage"),
+  ("command", `Cleap.Meta.PairEnvEmit.elabLogicPairSource, "`q.source`, `q.sourceA`")]
 
 /-- **E9: the generators that emit one declaration** (W1 and criterion 1 of doc/TASK-E9.md: every
 command that emits a declaration owes a rollback test as well as a registration test), by entry point,
@@ -68,12 +64,13 @@ def singleDeclarationGenerators : List (String × Name × String) := [
 the first declaration (`"decl"`) for each, and after the first bundle is registered (`"bundle"`) where
 the generator emits one. These are checked besides E8's injection after the generator's own work.
 Only the graph request for a public pair emits bundles (`q.env`, `q.graph`); its two later requests
-and the pair-source emitter emit theorems only. -/
+and the pair-source emitter emit theorems only. Step G6.4 (T3) adds `"readers"` to the covers request:
+before the coverage claim proved from the joint readers' completeness. -/
 def injectionPoints : List (String × Name × List String) := [
   ("command", `Cleap.Meta.PairEnvEmit.elabLogicPairSource, ["decl"]),
-  ("command", `Cleap.Bridge.GraphGenPair.elabLogicGraphPair, ["decl", "bundle"]),
-  ("command", `Cleap.Bridge.GraphGenPair.elabLogicGraphSoundPair, ["decl"]),
-  ("command", `Cleap.Bridge.GraphGenPair.elabLogicGraphCoversPair, ["decl"])]
+  ("command", `Cleap.Bridge.GraphGenPair.elabLogicGraph, ["decl", "bundle"]),
+  ("command", `Cleap.Bridge.GraphGenPair.elabLogicGraphSound, ["decl"]),
+  ("command", `Cleap.Bridge.GraphGenPair.elabLogicGraphCovers, ["decl", "readers"])]
 
 /-- The entry points a passing `#e8_rollback` checked in this environment. -/
 initialize rollbackCheckedExt : SimplePersistentEnvExtension (String × Name) (Array (String × Name)) ←

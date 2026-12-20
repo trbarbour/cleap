@@ -109,24 +109,24 @@ info: rollback: command `Cleap.Meta.PairEnvEmit.elabLogicPairSource`: the inject
 #logic_pair_source qp
 
 /--
-info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraphPair`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 8 declarations
+info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 8 declarations
 -/
 #guard_msgs in
-#e8_rollback command Cleap.Bridge.GraphGenPair.elabLogicGraphPair in
+#e8_rollback command Cleap.Bridge.GraphGenPair.elabLogicGraph in
 #logic_graph qp public p
 
 /--
-info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraphPair`: the injected kernel failure after its first declaration left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 8 declarations
+info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: the injected kernel failure after its first declaration left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 8 declarations
 -/
 #guard_msgs in
-#e8_rollback command Cleap.Bridge.GraphGenPair.elabLogicGraphPair at "decl" in
+#e8_rollback command Cleap.Bridge.GraphGenPair.elabLogicGraph at "decl" in
 #logic_graph qp public p
 
 /--
-info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraphPair`: the injected kernel failure after its first bundle left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 8 declarations
+info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: the injected kernel failure after its first bundle left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 8 declarations
 -/
 #guard_msgs in
-#e8_rollback command Cleap.Bridge.GraphGenPair.elabLogicGraphPair at "bundle" in
+#e8_rollback command Cleap.Bridge.GraphGenPair.elabLogicGraph at "bundle" in
 #logic_graph qp public p
 
 /--
@@ -143,7 +143,7 @@ added: [Cleap.Bridge.G4Query.qp.sel,
  Cleap.Bridge.G4Query.qp.graph,
  Cleap.Bridge.G4Query.qp.pubTyped]
 ---
-info: registration: command `Cleap.Bridge.GraphGenPair.elabLogicGraphPair`: recorded 8, types 0, source 0, auxiliaries 0, known 0, remainder 0
+info: registration: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: recorded 8, types 0, source 0, auxiliaries 0, known 0, remainder 0
   recorded Cleap.Bridge.G4Query.qp.body (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.G4Query.qp.env (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.G4Query.qp.envReads (Cleap.Meta.generatedProofExt)
@@ -154,21 +154,21 @@ info: registration: command `Cleap.Bridge.GraphGenPair.elabLogicGraphPair`: reco
   recorded Cleap.Bridge.G4Query.qp.sel (Cleap.Meta.generatedExt)
 -/
 #guard_msgs in
-#registration_check command Cleap.Bridge.GraphGenPair.elabLogicGraphPair in
+#registration_check command Cleap.Bridge.GraphGenPair.elabLogicGraph in
 #logic_graph qp public p
 
 /--
-info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraphSoundPair`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 3 declarations
+info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraphSound`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 3 declarations
 -/
 #guard_msgs in
-#e8_rollback command Cleap.Bridge.GraphGenPair.elabLogicGraphSoundPair in
+#e8_rollback command Cleap.Bridge.GraphGenPair.elabLogicGraphSound in
 #logic_graph_sound qp
 
 /--
-info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraphSoundPair`: the injected kernel failure after its first declaration left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 3 declarations
+info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraphSound`: the injected kernel failure after its first declaration left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 3 declarations
 -/
 #guard_msgs in
-#e8_rollback command Cleap.Bridge.GraphGenPair.elabLogicGraphSoundPair at "decl" in
+#e8_rollback command Cleap.Bridge.GraphGenPair.elabLogicGraphSound at "decl" in
 #logic_graph_sound qp
 
 /--
@@ -176,27 +176,27 @@ info: #logic_graph_sound Cleap.Bridge.G4Query.qp: a public pair at [0]; one appl
 Cleap.Bridge.G4Query.qp.soundOfGraph: the closed source soundness, by hiding the input (`sourceSound_of_graphSound_real`)
 added: [Cleap.Bridge.G4Query.qp.graphSound, Cleap.Bridge.G4Query.qp.soundAt, Cleap.Bridge.G4Query.qp.soundOfGraph]
 ---
-info: registration: command `Cleap.Bridge.GraphGenPair.elabLogicGraphSoundPair`: recorded 3, types 0, source 0, auxiliaries 0, known 0, remainder 0
+info: registration: command `Cleap.Bridge.GraphGenPair.elabLogicGraphSound`: recorded 3, types 0, source 0, auxiliaries 0, known 0, remainder 0
   recorded Cleap.Bridge.G4Query.qp.graphSound (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.G4Query.qp.soundAt (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.G4Query.qp.soundOfGraph (Cleap.Meta.generatedProofExt)
 -/
 #guard_msgs in
-#registration_check command Cleap.Bridge.GraphGenPair.elabLogicGraphSoundPair in
+#registration_check command Cleap.Bridge.GraphGenPair.elabLogicGraphSound in
 #logic_graph_sound qp
 
 /--
-info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraphCoversPair`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 3 declarations
+info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraphCovers`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 3 declarations
 -/
 #guard_msgs in
-#e8_rollback command Cleap.Bridge.GraphGenPair.elabLogicGraphCoversPair in
+#e8_rollback command Cleap.Bridge.GraphGenPair.elabLogicGraphCovers in
 #logic_graph_covers qp
 
 /--
-info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraphCoversPair`: the injected kernel failure after its first declaration left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 3 declarations
+info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraphCovers`: the injected kernel failure after its first declaration left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 3 declarations
 -/
 #guard_msgs in
-#e8_rollback command Cleap.Bridge.GraphGenPair.elabLogicGraphCoversPair at "decl" in
+#e8_rollback command Cleap.Bridge.GraphGenPair.elabLogicGraphCovers at "decl" in
 #logic_graph_covers qp
 
 /--
@@ -204,13 +204,13 @@ info: #logic_graph_covers Cleap.Bridge.G4Query.qp at Cleap.Bridge.defaultSchedul
 Cleap.Bridge.G4Query.qp.coveredOfGraph: the closed coverage, by hiding the input (`covered_of_graphCovers_real`)
 added: [Cleap.Bridge.G4Query.qp.graphCovers, Cleap.Bridge.G4Query.qp.coversAt, Cleap.Bridge.G4Query.qp.coveredOfGraph]
 ---
-info: registration: command `Cleap.Bridge.GraphGenPair.elabLogicGraphCoversPair`: recorded 3, types 0, source 0, auxiliaries 0, known 0, remainder 0
+info: registration: command `Cleap.Bridge.GraphGenPair.elabLogicGraphCovers`: recorded 3, types 0, source 0, auxiliaries 0, known 0, remainder 0
   recorded Cleap.Bridge.G4Query.qp.coveredOfGraph (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.G4Query.qp.coversAt (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.G4Query.qp.graphCovers (Cleap.Meta.generatedProofExt)
 -/
 #guard_msgs in
-#registration_check command Cleap.Bridge.GraphGenPair.elabLogicGraphCoversPair in
+#registration_check command Cleap.Bridge.GraphGenPair.elabLogicGraphCovers in
 #logic_graph_covers qp
 
 /-! ## M3, readable -/

@@ -1,4 +1,4 @@
-import Cleap.Bridge.GraphGen
+import Cleap.Bridge.GraphGenPair
 import Cleap.Bridge.FaithfulProd
 
 /-!

@@ -1408,6 +1408,14 @@ def instancesWithScope (env : Environment) : Array (Name × Option Name × InstS
         out := out.push (n, none, .local)
   return out
 
+/-- **The owner scan's decision** for one instance (J4; step G6.3): `(flagged, bridgePart)` for an
+instance declared in `home`, of the given scope, whose class is or isn't declared in a reusable-bridge
+module. Pure, so its cases are tested without declaring a bad instance (`Cleap/Bridge/G6Tests.lean`). -/
+def ownerDecision (o : LiftOwner) (home : Name) (scope : InstScope) (bridgeClass : Bool) :
+    Bool × Bool :=
+  let bridgePart := !o.modules.contains home && o.bridgeModules.contains home && bridgeClass
+  (!(scope matches .local) && !o.modules.contains home && !bridgePart, bridgePart)
+
 /-- **The owner scan** (J4): every instance of a runtime class on an owned lift, flagged when exported
 from a module outside its owner's. Sorted by instance name. -/
 def ownerScan : MetaM (Array OwnerFinding) := do
@@ -1436,9 +1444,7 @@ def ownerScan : MetaM (Array OwnerFinding) := do
       let L := liftedTypeName o.type
       if heads.contains L then
         let home := m?.getD env.mainModule
-        let bridgePart := !o.modules.contains home && o.bridgeModules.contains home &&
-          isBridgeClass cls
-        let flagged := !(scope matches .local) && !o.modules.contains home && !bridgePart
+        let (flagged, bridgePart) := ownerDecision o home scope (isBridgeClass cls)
         out := out.push { inst := n, cls, lift := L, module := m?, scope, flagged, bridgePart }
   return out.qsort (·.inst.lt ·.inst)
 

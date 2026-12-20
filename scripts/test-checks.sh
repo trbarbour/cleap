@@ -308,6 +308,7 @@ test_option_setters=(
   Cleap/Bridge/E8Tests.lean
   Cleap/Bridge/E9Tests.lean
   Cleap/Bridge/V14Tests.lean
+  Cleap/Bridge/G6Tests.lean         # step G6.4 T3: the covers request's "readers" checkpoint
 )
 # Prints the offending lines of the given files (code lines only; comments ignored).
 test_option_settings() {
@@ -344,6 +345,15 @@ printf -- '-- set_option cleap.test.injectFailure true in\n' > "$tmp/Cleap/Meta/
 bad=$(cd "$tmp" && test_option_settings Cleap/Meta/Leak.lean)
 [ -z "$bad" ] || fail "the test-only option check rejected a comment (E9 T5): $bad"
 rm -rf "$tmp"
+
+# 11. Step G6 (doc/TASK-G6.md T1): the graph commands give the same messages whichever of the two
+#     route modules is imported first. The two fixtures are the same file but for their imports, the
+#     line that names the order, and the namespace; their pinned messages must agree.
+norm_order() { sed -e 's/G6Order[AB]/G6OrderX/g' "$1" | grep -vE '^import |^# Cleap\.Bridge\.G6OrderX: |^doc/TASK-G6\.md T1\.'; }
+diff <(norm_order Cleap/Bridge/G6OrderA.lean) <(norm_order Cleap/Bridge/G6OrderB.lean) >/dev/null \
+  || fail "the two import orders of the graph modules give different messages (G6 T1)"
+[ "$(grep -m2 '^import ' Cleap/Bridge/G6OrderA.lean | tr '\n' ' ')" != "$(grep -m2 '^import ' Cleap/Bridge/G6OrderB.lean | tr '\n' ' ')" ] \
+  || fail "the G6 T1 fixtures import the route modules in the same order"
 
 echo "test-checks: all checks reject their fixtures"
 ./scripts/check-source-deps.sh --self-test  # D1, D2 of doc/TASK-S1.md (CS1)

@@ -238,6 +238,7 @@ def generatorModules : List Entry := [
 
 /-- The reusable bridge's modules. -/
 def bridgeModules : List Entry := [
+    (`Cleap.Bridge.Binder, "the typed public binder of step G6 (D1, D2): laws, selections, the number and pair instances"),
     (`Cleap.Bridge.BitType, "the type `Bit` and its encoding, owned by the library since step G6.3 (the pair readers have rules for it)"),
     (`Cleap.Bridge.CaseRec, ""),
     (`Cleap.Bridge.CaseRecIndexed, ""),

@@ -1,4 +1,4 @@
-import Cleap.Bridge.GraphGen
+import Cleap.Bridge.GraphGenPair
 
 /-!
 # Cleap.Bridge.G1Query: one query, generated evidence, the graph theorem (step G1.3; T2, T4)
