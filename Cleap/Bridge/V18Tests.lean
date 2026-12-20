@@ -410,7 +410,7 @@ open Cleap.Meta.PairGen (lamTie) in
   ((← getConstInfo ``lamCoins.lam0.fn).value!.eqv (← getConstInfo ``lamCoinsLam).value!)]
 
 -- **Lambda groups and numbering** (review of PR 254): a lambda of two arguments is one recorded
--- lambda, whose sites come from its last supply; a lambda given to a partial application is
+-- lambda, whose sites come from its last supply; a lambda given to an under-applied call is
 -- numbered before the closure, as it is read. Both bodies are accepted against their records,
 -- and each emitted standalone lambda is the record's, tied to the body.
 /-- info: ["accepts", "accepts"] -/

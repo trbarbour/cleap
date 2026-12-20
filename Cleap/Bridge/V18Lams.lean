@@ -8,7 +8,7 @@ Fixtures from the review of PR 254, lifted here so that the audit checks them:
 * `useTwoArg`: a lambda of two arguments, `fun x y => x <|> y`. The lifter takes one record for it
   and emits a supply binder before each argument, drawing the body's sites from the last; the
   validator reads the group as one lambda.
-* `useComposed`: a partial application whose given argument is itself a lambda. The argument is
+* `useComposed`: an under-applied call whose given argument is itself a lambda. The argument is
   bound by `let` before the closure, and the lifter numbers the two lambdas in that order, the
   order in which the validator reads them.
 
