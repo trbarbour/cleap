@@ -81,6 +81,8 @@ import Cleap.Bridge.G6OrderB
 import Cleap.Bridge.G7Client
 import Cleap.Bridge.G7Regressions
 import Cleap.Bridge.G7Tests
+import Cleap.Bridge.G8Client
+import Cleap.Bridge.G8Tests
 import Cleap.Bridge.NEG3Complement
 import Cleap.Bridge.NEG4Tests
 import Cleap.Bridge.GuardSupp

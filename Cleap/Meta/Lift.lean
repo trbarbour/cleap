@@ -475,6 +475,23 @@ partial def liftAtomOperand (ctx : BodyCtx) (e : Expr) : LiftM Term := do
             return ← `($(mkCIdent proj) $x')
   liftExpr ctx e
 
+/-- A field of a constructor in a result (step G8.1, Fable's ruling on G8): a projection
+`Prod.fst x` or `Prod.snd x` of a variable `x` bound directly to `free` is read as the owner's
+open projection (`LiftOwner.resultProjections`, e.g. `Prod.L.fstO`), which narrows the sole
+constructor and demands no field. `none` for anything else; a projection anywhere else keeps
+P11's refusal verbatim (`liftRigid`). -/
+partial def liftResultProj? (ctx : BodyCtx) (e : Expr) : LiftM (Option Term) := do
+  let e' := e.consumeMData
+  let .const c _ := e'.getAppFn.consumeMData | return none
+  let args := e'.getAppArgs
+  unless args.size == 3 do return none
+  let .fvar fid := args[2]!.consumeMData | return none
+  unless (← get).freeVars.contains fid do return none
+  let some o := liftOwners.find? (fun o => o.resultProjections.any (·.1 == c)) | return none
+  let some (_, proj) := o.resultProjections.find? (·.1 == c) | return none
+  unless (← getEnv).contains proj do return none
+  return some (← `($(mkCIdent proj) $(← liftExpr ctx args[2]!)))
+
 /-- Applies a lifted function value to arguments, one supply per arrow (D27). The first
 application of a named parameter `param?` is a delegation to it; every other is to a function
 value with no name (step V16.3). -/
@@ -653,7 +670,8 @@ partial def liftConstApp (ctx : BodyCtx) (c : Name) (args : Array Expr) : LiftM 
       let given := args.mapIdx fun i a => (a, decide (i ≥ cv.numParams))
       return ← partialApp ctx given instTy (n - args.size) fun _ as => do
         if as.isEmpty then `($(mkCIdent lc)) else `($(mkCIdent lc) $as*)
-    let fields' ← args[cv.numParams:n].toArray.mapM (liftExpr ctx)
+    let fields' ← args[cv.numParams:n].toArray.mapM fun a => do
+      if let some t ← liftResultProj? ctx a then pure t else liftExpr ctx a
     let r : Term ← if fields'.isEmpty then `($(mkCIdent lc)) else `($(mkCIdent lc) $fields'*)
     return r
   -- Calls inside the group.
@@ -743,16 +761,6 @@ partial def liftRigid (ctx : BodyCtx) (c : Name) (ci : ConstantInfo) (args : Arr
   -- Step P11 (Fable's rulings 1 and 2): an owner's projection lifts only as an `atom!` operand of
   -- a variable (`liftAtomOperand`); anywhere else it is refused by name.
   if liftOwners.any (fun o => o.projections.any (·.1 == c)) then
-    -- Step G8.1 (Fable's ruling on G8): outside an `atom!` operand, a projection of a variable
-    -- bound directly to `free` lifts to the owner's open projection, which narrows the sole
-    -- constructor and demands no field. Every other shape keeps P11's refusal verbatim.
-    if args.size == 3 then
-      if let .fvar fid := args[2]!.consumeMData then
-        if (← get).freeVars.contains fid then
-          if let some o := liftOwners.find? (fun o => o.resultProjections.any (·.1 == c)) then
-            if let some (_, proj) := o.resultProjections.find? (·.1 == c) then
-              if (← getEnv).contains proj then
-                return ← `($(mkCIdent proj) $(← liftExpr ctx args[2]!))
     throwError m!"logic: `{c}` is lifted only as an `atom!` operand applied to a variable: projection is an atom operand only (step P11); open the pair with `match` to use its fields elsewhere"
   let fail {α : Type} (why : MessageData) : LiftM α :=
     throwError m!"logic: `{c}` is called rigidly (tier 2), but {why}"

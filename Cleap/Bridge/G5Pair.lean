@@ -14,8 +14,7 @@ private: at the input `(k, j)` its graph holds the outputs `(m, m)` for every `m
 * **G5.0** (history). Before step G7 the elaborator refused `… &> (p.1, y)`, and
   `#logic_pair_source` refused `pq` (an atom on a second variable) and a number result. Since step
   G7.2 (doc/TASK-G7.md) `pq` and `pqN` are generated end to end (one operand representation; the
-  joint graph route); `(p.1, y)` is still refused by name (G7.4 stopped: the evidence generators
-  would need a change; `doc/reports/REPORT-G7.md`).
+  joint graph route); `(p.1, y)` was refused by name until step G8.1 (`Cleap.Bridge.G8Tests`).
 * **The shape** (a disagreement with the brief, recorded): the result `(y, y)` reads the private
   unknown as E6 asks; `(p.1, y)` would need projections in results (V14 §3 item 2).
 * **B3, by hand: H1's references only** (G7 acceptance criterion 1). The hand parts below come from
@@ -41,13 +40,12 @@ open Cleap.Bridge (scalarView defaultSchedule Faithful)
 
 namespace Cleap.Bridge.G5Pair
 
-/-! ## G5.0: what the pair route refuses today -/
+/-! ## G5.0: what the pair route refused
 
-/--
-error: logic: `Prod.fst` is lifted only as an `atom!` operand applied to a variable: projection is an atom operand only (step P11); open the pair with `match` to use its fields elsewhere
--/
-#guard_msgs in
-@[logic] def pqProj : N × N := let p : N × N := free; let y : N := free; atom!(p.1 ≤ y) &> (p.1, y)
+Until step G8.1 `… &> (p.1, y)` (`pqProj`) was refused here with P11's message ("projection is an
+atom operand only"). Since step G8.1 a projection of a variable bound directly to `free`, as a field
+of a constructor in a result, lifts to the owner's open projection `Prod.L.fstO`, and the query is
+generated end to end in `Cleap.Bridge.G8Tests` (C1 of doc/TASK-G8.md). -/
 
 /-- **The query of G5.4.** -/
 @[logic] def pq : N × N := let p : N × N := free; let y : N := free; atom!(p.1 ≤ y) &> (y, y)

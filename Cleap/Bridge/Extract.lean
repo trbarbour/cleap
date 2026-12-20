@@ -28,7 +28,7 @@ types. Terms:
 | `match s with \| c₀ => t \| c₁ => f`, on `bit` | `caseBit s t f` (alternatives in either order) |
 | `match s with \| (a, b) => body`, where `body` first inspects `a` or `b` | `let_ s body`, with `a` read as `fst #0` and `b` as `snd #0` |
 | `(fun x => b) a` | `let_ a b`: a source redex binds its argument once |
-| (G8.1) `p.1`, `p.2` outside an `atom!` operand | `fst p`, `snd p` (lazy: a partial other field is not observed) |
+| (G8.1) `p.1`, `p.2` outside an `atom!` operand | `fst p`, `snd p` (lazy: an undefined other field is not observed) |
 | (S3) the constructors of a Peano-shaped type | `nzero`, `succ e` |
 | (S3) `match s with \| z => t \| s n => f`, on a Peano-shaped type | `caseNat s t f`, with `n` bound |
 | (S3) `Logic.free` | `free` |
@@ -536,7 +536,7 @@ def tmOfAux : Nat → Scope → Expr → ReadM Expr
       mkAppM ``Cleap.Source.Tm.pair #[← rec' s args[2]!, ← rec' s args[3]!]
     | .const ``Prod.fst _ | .const ``Prod.snd _ =>
       -- Step G8.1: a projection outside an `atom!` operand is the source's lazy projection
-      -- (`Derives.fst_iff`: an ignored partial field stays unobserved, H3).
+      -- (`Derives.fst_iff`: an undefined other field stays unobserved, H3).
       unless args.size == 3 do throwError "source%: a projection applied to {args.size} arguments"
       mkAppM (if fn.isConstOf ``Prod.fst then ``Cleap.Source.Tm.fst else ``Cleap.Source.Tm.snd)
         #[← rec' s args[2]!]
