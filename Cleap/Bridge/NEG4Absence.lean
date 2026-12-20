@@ -191,18 +191,79 @@ def absRule? {Γ : Ctx} {a : Ty} (ρ : Env Γ) : Tm Γ a → Option AbsName
     if atomFalse (.cons (fstVal (ρ.get x)) ρ) rel ts k then some .guardProjAtom else none
   | _ => none
 
-/-- **The checker is sound**: a named rule applies. -/
-theorem absRule?_sound {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {n : AbsName}
-    (h : absRule? ρ e = some n) : AbsRule ρ e := by
+
+/-! ## The rules indexed by name (step R1.1, P1 of doc/TASK-R1.md)
+
+`AbsRule`'s conclusion does not mention a name: a checker with its two labels exchanged satisfies
+`absRule?_sound` word for word. `AbsRuleN n ρ e` is the rule *named* `n`; the checker's theorem is
+indexed (`absRule?_soundN`), and `AbsRule` is obtained by forgetting the index. A name is printed
+as certified only from a proof of the indexed relation. -/
+
+/-- **The absence rule named `n`** in the environment `ρ` (R1.1): one constructor per name, with
+`AbsRule`'s premises. -/
+inductive AbsRuleN : AbsName → {Γ : Ctx} → {a : Ty} → Env Γ → Tm Γ a → Prop where
+  | guardAtom {Γ : Ctx} {a : Ty} {ρ : Env Γ} {rel : Cleap.Source.Rel}
+      {ts : List (Int × Cleap.Source.Var Γ .nat)} {k : Int} {e : Tm Γ a} :
+      (∀ s, linVal ρ ts = some s → rel.test (s + k) = false) →
+      AbsRuleN .guardAtom ρ (.guard (.atom rel ts k) e)
+  | guardProjAtom {Γ : Ctx} {a b c : Ty} {ρ : Env Γ} {rel : Cleap.Source.Rel}
+      {x : Cleap.Source.Var Γ (.pair b c)} {ts : List (Int × Cleap.Source.Var (b :: Γ) .nat)}
+      {k : Int} {e : Tm Γ a} :
+      (∀ s, linVal (.cons (fstVal (ρ.get x)) ρ) ts = some s → rel.test (s + k) = false) →
+      AbsRuleN .guardProjAtom ρ (.guard (.let_ (.fst (.var x)) (.atom rel ts k)) e)
+
+/-- **Forgetting the name** (A1). -/
+theorem AbsRuleN.forget {n : AbsName} {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a}
+    (h : AbsRuleN n ρ e) : AbsRule ρ e := by
+  cases h with
+  | guardAtom hf => exact .guardAtom hf
+  | guardProjAtom hf => exact .guardProjAtom hf
+
+/-- The rule named `n` excludes every total value. -/
+theorem AbsRuleN.excl {n : AbsName} {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a}
+    (h : AbsRuleN n ρ e) {v : Val a} (hv : Total v) : ¬ Derives ρ e v :=
+  h.forget.excl hv
+
+/-- **The checker is sound, by name** (A1): the rule it names applies, under that name. -/
+theorem absRule?_soundN {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {n : AbsName}
+    (h : absRule? ρ e = some n) : AbsRuleN n ρ e := by
   unfold absRule? at h
   split at h
   · split at h
-    · exact .guardAtom (atomFalse_spec (by assumption))
+    · cases h; exact .guardAtom (atomFalse_spec (by assumption))
     · cases h
   · split at h
-    · exact .guardProjAtom (atomFalse_spec (by assumption))
+    · cases h; exact .guardProjAtom (atomFalse_spec (by assumption))
     · cases h
   · cases h
+
+/-- The converse of `atomFalse_spec`. -/
+theorem atomFalse_of {Γ : Ctx} {ρ : Env Γ} {rel : Cleap.Source.Rel}
+    {ts : List (Int × Cleap.Source.Var Γ .nat)} {k : Int}
+    (h : ∀ s, linVal ρ ts = some s → rel.test (s + k) = false) : atomFalse ρ rel ts k = true := by
+  unfold atomFalse
+  cases hs : linVal ρ ts with
+  | none => rfl
+  | some s => show (!rel.test (s + k)) = true; rw [h s hs]; rfl
+
+/-- **The checker is exact** (A4, Fable's ruling 1 item 4): whatever it returns, every rule that
+applies is the one it names. So it misses no rule, and names no other. -/
+theorem absRule?_exact {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {n : AbsName}
+    (h : AbsRuleN n ρ e) : absRule? ρ e = some n := by
+  cases h with
+  | guardAtom hf => simp only [absRule?, atomFalse_of hf, if_true]
+  | guardProjAtom hf => simp only [absRule?, atomFalse_of hf, if_true]
+
+/-- At most one rule applies at an input (the two rules' terms have different shapes). -/
+theorem AbsRuleN.unique {n m : AbsName} {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a}
+    (hn : AbsRuleN n ρ e) (hm : AbsRuleN m ρ e) : n = m := by
+  have := (absRule?_exact hn).symm.trans (absRule?_exact hm)
+  cases this; rfl
+
+/-- **The checker is sound**: a named rule applies (since step R1, by forgetting the name). -/
+theorem absRule?_sound {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {n : AbsName}
+    (h : absRule? ρ e = some n) : AbsRule ρ e :=
+  (absRule?_soundN h).forget
 
 /-- A passing checker excludes every total value at `ρ`. -/
 theorem absRule?_excl {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {n : AbsName}
