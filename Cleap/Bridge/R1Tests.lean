@@ -16,7 +16,7 @@ T4 and T5.
   it (the client's `t4`).
 * **T3, an unattainable residual.** At the input `(⊥, 7)` the rule holds vacuously; the reply is
   `unattainable`, never certified.
-* **T6, a sound partial checker** that returns nothing where a rule applies: "no certificate found",
+* **T6, a sound incomplete checker** that returns nothing where a rule applies: "no certificate found",
   never "no rule applies", also with a direct refutation supplied (P8).
 * **T7.** G4's hand replies are gone.
 * **Refusals**: an unknown rule, a rule twice, a second table, a query off the pair route.
@@ -105,7 +105,7 @@ cuts of the round, beside the outcome: none
 #guard_msgs in
 #logic_neg_show qa.reply reqBot round1
 
-/-! ## T6: a sound partial checker -/
+/-! ## T6: a sound incomplete checker -/
 
 /-- A checker that knows only the rule on number variables. -/
 def onlyAtom {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) : Option AbsName :=
