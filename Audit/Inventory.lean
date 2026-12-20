@@ -152,6 +152,7 @@ def exampleModules : List Entry := [
     (`Cleap.Bridge.P15Inventory, "the keys inventory of step P15.1 over the audit job's imports: imports `Cleap.Bridge.AuditAll` (H3)"),
     (`Cleap.Bridge.P15Tests, "imports the example `Cleap.Bridge.P12Tests` (H3)"),
     (`Cleap.Bridge.P16Tests, "the tests of step P16 (T1-T4); imports the example `Cleap.Bridge.P15Tests` (H3)"),
+    (`Cleap.Bridge.P17Tests, "the tests of step P17 (T1-T4, G1); imports the examples `Cleap.Bridge.P16Tests`, `Cleap.Bridge.P11Alias` (H3)"),
     (`Cleap.Bridge.P6Client, ""),
     (`Cleap.Bridge.PairCheckedEx, ""),
     (`Cleap.Bridge.PairEnvGenTests, ""),
@@ -348,7 +349,8 @@ def fixtureModules : List Entry := [
     (`Cleap.Tests.E6GateJob, "a job that imports a gate and doesn't audit it (step E6.1, T2)"),
     (`Cleap.Tests.E6GateJobGated, "T2's control: the same job with the gate audit (step E6.1)"),
     (`Cleap.Tests.E6GateJobLate, "a bypass declared after the gate audit, which must not count as audited (step E6.1)"),
-    (`Cleap.Tests.E7GateBypass, "the count gate's three deliberate bypasses, out of every production module (step E7.2)")
+    (`Cleap.Tests.E7GateBypass, "the count gate's three deliberate bypasses, out of every production module (step E7.2)"),
+    (`Cleap.Tests.P17Fault, "a generator fault injected into a key proof, out of every production module (step P17, T3)")
   ]
 
 /-- An import that the table forbids, kept until the part that removes it (H13). -/
