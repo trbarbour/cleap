@@ -1193,8 +1193,15 @@ def emitKeys (units : Array Name) (plain : Option Name) (lifts : Array Name) :
     CommandElabM Unit := do
   let targets := (lifts ++ units.map (· ++ `L)).toList.eraseDups
   let env ← getEnv
+  -- Each lift's obligation is read from its own public statement `p.keys` (a group's members
+  -- and auxiliary units have their own parameters; Codex on PR 264); the attempts, the
+  -- generalisation and the hypotheses over future frames are the group's.
   let commit (names : List Name) (r : KeysRecord) : CommandElabM Unit :=
     for p in names do
+      let env ← getEnv
+      let r := match env.find? (p ++ `keys) with
+        | some ci => if r.succeeded.isSome then { r with obligation := keysObligation ci.type } else r
+        | none => r
       modifyEnv fun env => keysFormExt.addEntry env (p, r)
       if let some why := r.final then
         modifyEnv fun env => noKeysExt.addEntry env (p, why.message)
@@ -1202,22 +1209,19 @@ def emitKeys (units : Array Name) (plain : Option Name) (lifts : Array Name) :
   let hb := cleap.test.keysMaxHeartbeats.get (← getOptions)
   let limited {α : Type} (x : CommandElabM α) : CommandElabM α :=
     if hb == 0 then x else withScope (fun sc => { sc with opts := maxHeartbeats.set sc.opts hb }) x
-  -- What a successful proof's record says beyond its attempts (step P18.3): the public
-  -- statement's obligation, and for a group the hypotheses over future frames and the use.
-  let succeeded (atts : Array KeysAttempt) (form : KeysForm) (pub : Name) (grp? : Option Name) :
+  -- What a successful proof's record says beyond its attempts (step P18.3): for a group the
+  -- hypotheses over future frames and the use; each lift's obligation is added by `commit`.
+  let succeeded (atts : Array KeysAttempt) (form : KeysForm) (grp? : Option Name) :
       CommandElabM KeysRecord := do
     let env ← getEnv
     let atts := atts.push { form }
-    let obligation := match env.find? (pub ++ `keys) with
-      | some ci => keysObligation ci.type
-      | none => #[]
     match grp? with
     | some g =>
       let futureHyps := match env.find? g with
         | some ci => futureHypCount ci.type
         | none => 0
-      return { attempts := atts, extended := usedExtension env g, futureHyps, obligation }
-    | none => return { attempts := atts, obligation }
+      return { attempts := atts, extended := usedExtension env g, futureHyps }
+    | none => return { attempts := atts }
   -- Step P16: a group first with its continuations' hypotheses over future frames; where that
   -- fails (a continuation that captures a parameter whose hypothesis is at a fixed frame, Q2),
   -- with the statement before P16, so no group loses the keys it had.
@@ -1226,7 +1230,7 @@ def emitKeys (units : Array Name) (plain : Option Name) (lifts : Array Name) :
   let rec_ ← limited <| match plain with
     | some l => do
       match ← attempt' (l.getPrefix ++ `keys) (keysPlain l) with
-      | none => succeeded #[] .fixed l none
+      | none => succeeded #[] .fixed none
       | some why =>
         -- Step P17.2 (S3): the caller check. A caller of a group in the captured form must give the
         -- captured parameter's hypothesis over future frames; where it can't (its own function
@@ -1242,13 +1246,12 @@ def emitKeys (units : Array Name) (plain : Option Name) (lifts : Array Name) :
         pure { attempts := #[{ form := .fixed, outcome := some why }] }
     | none => do
       let grp := units[0]! ++ `G_keys_all
-      let pub := units[0]! ++ `L
       match ← attempt' (units[0]! ++ `keysGeneral) (keysGroup units) with
-      | none => succeeded #[] .future pub grp
+      | none => succeeded #[] .future grp
       | some whyGeneral =>
         let atts := #[{ form := .future, outcome := some whyGeneral : KeysAttempt }]
         match ← attempt' (units[0]! ++ `keysFallback) (keysGroup units .fallback) with
-        | none => succeeded atts .fallback pub grp
+        | none => succeeded atts .fallback grp
         | some whyFallback =>
           let atts := atts.push { form := .fallback, outcome := some whyFallback }
           -- Step P17.2 (S3): only when both fail, and only for a group with a function parameter,
@@ -1256,7 +1259,7 @@ def emitKeys (units : Array Name) (plain : Option Name) (lifts : Array Name) :
           -- the older proof reaches keeps it).
           unless ← hasFunctionParam units do return { attempts := atts }
           match ← attempt' (units[0]! ++ `keysCaptured) (keysGroup units .captured) with
-          | none => succeeded atts .captured pub grp
+          | none => succeeded atts .captured grp
           | some whyCaptured =>
             pure { attempts := atts.push { form := .captured, outcome := some whyCaptured } }
   commit targets rec_

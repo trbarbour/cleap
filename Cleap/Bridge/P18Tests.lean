@@ -147,6 +147,13 @@ run_cmd do
   unless r.obligation.all (· == .fixed) do throwError "G4: e5aGen {repr r.obligation}"
   let some r := keysRecordOf env ``Cleap.Bridge.P17Tests.rf.L | throwError "G4"
   unless r.obligation.contains .future do throwError "G4: rf {repr r.obligation}"
+  -- Each lift's obligation is its own statement's, not its group's first unit's (Codex on PR 264):
+  -- every member and auxiliary unit of every group in the corpus.
+  for (_, n, r) in keysRecordEntries env do
+    if r.succeeded.isSome then
+      if let some ci := env.find? (n ++ `keys) then
+        unless r.obligation == keysObligation ci.type do
+          throwError "G4: {n} records {repr r.obligation}, its statement asks {repr (keysObligation ci.type)}"
   -- Forms and outcomes in the record (not a second store): a plain function's one attempt.
   let some r := keysRecordOf env ``Cleap.Bridge.P17Tests.useRf.L | throwError "G3"
   unless r.attempts.size == 1 && r.succeeded == some .fixed && r.generalisation.isNone do
