@@ -1248,7 +1248,7 @@ are derived from the open ones and recorded by the graph requests. -/
 @[logic] def e5g : N := let x : N := free; N.succ x
 
 /--
-info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 11 declarations
+info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 12 declarations
 -/
 #guard_msgs in
 #e8_rollback command Cleap.Bridge.GraphGenPair.elabLogicGraph in
@@ -1259,7 +1259,7 @@ info: #logic_graph Cleap.Bridge.E5Registration.e5g: 1 public binder(s), in sourc
   x: leading unknown 0, root [0]
 private leading unknowns: []
 names: read off the binders of `LogicSkel.Cleap.Bridge.E5Registration.e5g`, as the elaborator recorded them; positions and roots are checked by the kernel (`Cleap.Bridge.E5Registration.e5g.opened`, `Cleap.Bridge.E5Registration.e5g.pubsTyped`)
-Cleap.Bridge.E5Registration.e5g.graph_iff: not generated: the body is not a guard of atoms over the public input with a result built from it (a result that is not built from the inputs (`succ`)); the claims stay over the source term
+e5g.graph_iff: at the input x, the result v is in the graph exactly when v = Source.Val.ofNat (x + 1)
 added: [Cleap.Bridge.E5Registration.e5g.pubs,
  Cleap.Bridge.E5Registration.e5g.sel,
  Cleap.Bridge.E5Registration.e5g.body,
@@ -1268,12 +1268,14 @@ added: [Cleap.Bridge.E5Registration.e5g.pubs,
  Cleap.Bridge.E5Registration.e5g.pubsTyped,
  Cleap.Bridge.E5Registration.e5g.pubsNodup,
  Cleap.Bridge.E5Registration.e5g.pub,
- Cleap.Bridge.E5Registration.e5g.pubTyped]
+ Cleap.Bridge.E5Registration.e5g.pubTyped,
+ Cleap.Bridge.E5Registration.e5g.graph_iff]
 ---
-info: registration: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: recorded 11, types 0, source 0, auxiliaries 0, known 0, remainder 0
+info: registration: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: recorded 12, types 0, source 0, auxiliaries 0, known 0, remainder 0
   recorded Cleap.Bridge.E5Registration.e5g.T (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.E5Registration.e5g.body (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.E5Registration.e5g.graph (Cleap.Meta.generatedExt)
+  recorded Cleap.Bridge.E5Registration.e5g.graph_iff (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.E5Registration.e5g.opened (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.E5Registration.e5g.pub (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.E5Registration.e5g.pubTyped (Cleap.Meta.generatedProofExt)
@@ -1288,7 +1290,7 @@ info: registration: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: recorded
 #logic_graph e5g public x
 
 /--
-info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraphSound`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 4 declarations
+info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraphSound`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 5 declarations
 -/
 #guard_msgs in
 #e8_rollback command Cleap.Bridge.GraphGenPair.elabLogicGraphSound in
@@ -1301,20 +1303,22 @@ Cleap.Bridge.E5Registration.e5g.snd: derived from Cleap.Bridge.E5Registration.e5
 added: [Cleap.Bridge.E5Registration.e5g.sndAt,
  Cleap.Bridge.E5Registration.e5g.graphSound,
  Cleap.Bridge.E5Registration.e5g.soundAt,
- Cleap.Bridge.E5Registration.e5g.snd]
+ Cleap.Bridge.E5Registration.e5g.snd,
+ Cleap.Bridge.E5Registration.e5g.soundAtRead]
 ---
-info: registration: command `Cleap.Bridge.GraphGenPair.elabLogicGraphSound`: recorded 4, types 0, source 0, auxiliaries 0, known 0, remainder 0
+info: registration: command `Cleap.Bridge.GraphGenPair.elabLogicGraphSound`: recorded 5, types 0, source 0, auxiliaries 0, known 0, remainder 0
   recorded Cleap.Bridge.E5Registration.e5g.graphSound (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.E5Registration.e5g.snd (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.E5Registration.e5g.sndAt (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.E5Registration.e5g.soundAt (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.E5Registration.e5g.soundAtRead (Cleap.Meta.generatedProofExt)
 -/
 #guard_msgs in
 #registration_check command Cleap.Bridge.GraphGenPair.elabLogicGraphSound in
 #logic_graph_sound e5g
 
 /--
-info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraphCovers`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 4 declarations
+info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraphCovers`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 5 declarations
 -/
 #guard_msgs in
 #e8_rollback command Cleap.Bridge.GraphGenPair.elabLogicGraphCovers in
@@ -1328,12 +1332,14 @@ Cleap.Bridge.E5Registration.e5g.cmpF: derived from Cleap.Bridge.E5Registration.e
 added: [Cleap.Bridge.E5Registration.e5g.cmpAt,
  Cleap.Bridge.E5Registration.e5g.cmpF,
  Cleap.Bridge.E5Registration.e5g.graphCovers,
- Cleap.Bridge.E5Registration.e5g.coversAt]
+ Cleap.Bridge.E5Registration.e5g.coversAt,
+ Cleap.Bridge.E5Registration.e5g.coversAtRead]
 ---
-info: registration: command `Cleap.Bridge.GraphGenPair.elabLogicGraphCovers`: recorded 4, types 0, source 0, auxiliaries 0, known 0, remainder 0
+info: registration: command `Cleap.Bridge.GraphGenPair.elabLogicGraphCovers`: recorded 5, types 0, source 0, auxiliaries 0, known 0, remainder 0
   recorded Cleap.Bridge.E5Registration.e5g.cmpAt (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.E5Registration.e5g.cmpF (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.E5Registration.e5g.coversAt (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.E5Registration.e5g.coversAtRead (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.E5Registration.e5g.graphCovers (Cleap.Meta.generatedProofExt)
 -/
 #guard_msgs in
@@ -1359,19 +1365,21 @@ info: #logic_graph Cleap.Bridge.E5Registration.e5g2: 2 public binder(s), in sour
   y: leading unknown 1, root [1]
 private leading unknowns: []
 names: read off the binders of `LogicSkel.Cleap.Bridge.E5Registration.e5g2`, as the elaborator recorded them; positions and roots are checked by the kernel (`Cleap.Bridge.E5Registration.e5g2.opened`, `Cleap.Bridge.E5Registration.e5g2.pubsTyped`)
-Cleap.Bridge.E5Registration.e5g2.graph_iff: not generated: the body is not a guard of atoms over the public input with a result built from it (a result that is not built from the inputs (`succ`)); the claims stay over the source term
+e5g2.graph_iff: at the input x, y, the result v is in the graph exactly when v = Source.Val.ofNat (y + 1)
 added: [Cleap.Bridge.E5Registration.e5g2.pubs,
  Cleap.Bridge.E5Registration.e5g2.sel,
  Cleap.Bridge.E5Registration.e5g2.body,
  Cleap.Bridge.E5Registration.e5g2.opened,
  Cleap.Bridge.E5Registration.e5g2.graph,
  Cleap.Bridge.E5Registration.e5g2.pubsTyped,
- Cleap.Bridge.E5Registration.e5g2.pubsNodup]
+ Cleap.Bridge.E5Registration.e5g2.pubsNodup,
+ Cleap.Bridge.E5Registration.e5g2.graph_iff]
 ---
-info: registration: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: recorded 9, types 0, source 0, auxiliaries 0, known 0, remainder 0
+info: registration: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: recorded 10, types 0, source 0, auxiliaries 0, known 0, remainder 0
   recorded Cleap.Bridge.E5Registration.e5g2.T (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.E5Registration.e5g2.body (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.E5Registration.e5g2.graph (Cleap.Meta.generatedExt)
+  recorded Cleap.Bridge.E5Registration.e5g2.graph_iff (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.E5Registration.e5g2.opened (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.E5Registration.e5g2.pubs (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.E5Registration.e5g2.pubsNodup (Cleap.Meta.generatedProofExt)
@@ -1390,13 +1398,15 @@ Cleap.Bridge.E5Registration.e5g2.snd: derived from Cleap.Bridge.E5Registration.e
 added: [Cleap.Bridge.E5Registration.e5g2.sndAt,
  Cleap.Bridge.E5Registration.e5g2.graphSound,
  Cleap.Bridge.E5Registration.e5g2.soundAt,
- Cleap.Bridge.E5Registration.e5g2.snd]
+ Cleap.Bridge.E5Registration.e5g2.snd,
+ Cleap.Bridge.E5Registration.e5g2.soundAtRead]
 ---
-info: registration: command `Cleap.Bridge.GraphGenPair.elabLogicGraphSound`: recorded 4, types 0, source 0, auxiliaries 0, known 0, remainder 0
+info: registration: command `Cleap.Bridge.GraphGenPair.elabLogicGraphSound`: recorded 5, types 0, source 0, auxiliaries 0, known 0, remainder 0
   recorded Cleap.Bridge.E5Registration.e5g2.graphSound (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.E5Registration.e5g2.snd (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.E5Registration.e5g2.sndAt (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.E5Registration.e5g2.soundAt (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.E5Registration.e5g2.soundAtRead (Cleap.Meta.generatedProofExt)
 -/
 #guard_msgs in
 #registration_check command Cleap.Bridge.GraphGenPair.elabLogicGraphSound in
@@ -1411,12 +1421,14 @@ added: [Cleap.Bridge.E5Registration.e5g2.noAtom,
  Cleap.Bridge.E5Registration.e5g2.cmpAt,
  Cleap.Bridge.E5Registration.e5g2.cmpF,
  Cleap.Bridge.E5Registration.e5g2.graphCovers_at.Cleap.Bridge.E5Registration.e5NoLeaf,
- Cleap.Bridge.E5Registration.e5g2.coversAt_at.Cleap.Bridge.E5Registration.e5NoLeaf]
+ Cleap.Bridge.E5Registration.e5g2.coversAt_at.Cleap.Bridge.E5Registration.e5NoLeaf,
+ Cleap.Bridge.E5Registration.e5g2.coversAtRead_at.Cleap.Bridge.E5Registration.e5NoLeaf]
 ---
-info: registration: command `Cleap.Bridge.GraphGenPair.elabLogicGraphCovers`: recorded 5, types 0, source 0, auxiliaries 0, known 0, remainder 0
+info: registration: command `Cleap.Bridge.GraphGenPair.elabLogicGraphCovers`: recorded 6, types 0, source 0, auxiliaries 0, known 0, remainder 0
   recorded Cleap.Bridge.E5Registration.e5g2.cmpAt (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.E5Registration.e5g2.cmpF (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.E5Registration.e5g2.noAtom (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.E5Registration.e5g2.coversAtRead_at.Cleap.Bridge.E5Registration.e5NoLeaf (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.E5Registration.e5g2.coversAt_at.Cleap.Bridge.E5Registration.e5NoLeaf (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.E5Registration.e5g2.graphCovers_at.Cleap.Bridge.E5Registration.e5NoLeaf (Cleap.Meta.generatedProofExt)
 -/

@@ -116,12 +116,13 @@ info: 'Cleap.Bridge.U1Tests.rel2.coversAtRead' depends on axioms: [propext, Quot
 info: #logic_graph Cleap.Bridge.U1Tests.relW: public inputs x : N, y : N (in this order); private unknowns: w
 observation: the result, of type N
 relW.graph: the graph, relating each public input to the results it admits
-Cleap.Bridge.U1Tests.relW.graph_iff: not generated: the body is not a guard of atoms over the public input with a result built from it (a local binding or a private unknown before the result); the claims stay over the source term
+relW.graph_iff: at the input x, y, the number v is in the graph exactly when x + 1 ≤ y ∧ v = x + y (on numbers: the private unknown is the result, removed by the one-point rule)
 -/
 #guard_msgs in #logic_graph relW public x y
 /--
 info: #logic_graph_sound Cleap.Bridge.U1Tests.relW:
   relW.soundAt: at each public input, every result the search represents is in the graph; it holds at every schedule
+  relW.soundAtRead: the same, read through relW.graph_iff
 -/
 #guard_msgs in #logic_graph_sound relW
 
