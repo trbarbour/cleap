@@ -153,6 +153,7 @@ def exampleModules : List Entry := [
     (`Cleap.Bridge.P15Tests, "imports the example `Cleap.Bridge.P12Tests` (H3)"),
     (`Cleap.Bridge.P16Tests, "the tests of step P16 (T1-T4); imports the example `Cleap.Bridge.P15Tests` (H3)"),
     (`Cleap.Bridge.P17Tests, "the tests of step P17 (T1-T4, G1); imports the examples `Cleap.Bridge.P16Tests`, `Cleap.Bridge.P11Alias` (H3)"),
+    (`Cleap.Bridge.P18Tests, "the tests of step P18 (T1-T3, G1-G5); imports the example `Cleap.Bridge.P17Tests` and other examples (H3)"),
     (`Cleap.Bridge.P6Client, ""),
     (`Cleap.Bridge.PairCheckedEx, ""),
     (`Cleap.Bridge.PairEnvGenTests, ""),

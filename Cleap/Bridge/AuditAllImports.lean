@@ -133,6 +133,7 @@ import Cleap.Bridge.P12Tests
 import Cleap.Bridge.P15Tests
 import Cleap.Bridge.P16Tests
 import Cleap.Bridge.P17Tests
+import Cleap.Bridge.P18Tests
 import Cleap.Bridge.P6Client
 import Cleap.Bridge.PairCheckedEx
 import Cleap.Bridge.PairEnvGenTests

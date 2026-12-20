@@ -52,21 +52,199 @@ end Cleap
 
 namespace Cleap.Meta
 
-/-- The prefix of a recorded reason that is a generator fault (step P17, S2), set where the
-reason is caught (`emitKeys`) or thrown (an invariant of the generator). -/
+/-- The prefix of a rendered generator fault (step P17, S2): display only (step P18.1). -/
 def faultPrefix : String := "key generator fault: "
 
-/-- The prefix of a recorded reason that is a resource limit (step P17, S2). -/
+/-- The prefix of a rendered resource limit (step P17, S2): display only (step P18.1). -/
 def limitPrefix : String := "resource limit: "
 
-/-- The beginning of a reason in the fixed-parameter class (steps P16, P17.2). -/
+/-- The beginning of a rendered reason in the fixed-parameter class (steps P16, P17.2): display
+only (step P18.1). -/
 def fixedFrameMsg : String := "key consistency: continuation hypothesis is stated at the fixed frame"
 
 /-- Key-consistency proofs: `f.L ↦ f.L.keys`. -/
 initialize keysExt : MapExt Name ← registerMapExt `Cleap.Meta.keysExt
 
-/-- Why a lifted function has no key-consistency proof. -/
+/-- Why a lifted function has no key-consistency proof, **as text, for display only** (step
+P18.1): rendered from the typed reason of its record (`keysFormExt`), which is what every check
+reads. -/
 initialize noKeysExt : MapExt String ← registerMapExt `Cleap.Meta.noKeysExt
+
+/-! ## Typed reasons (step P18.1, doc/TASK-P18.md G1) -/
+
+/-- **A type without key lemmas**, read off the type where the failure happens (step P18.1). -/
+inductive KeysType where
+  /-- A type with a head constant that has no key lemmas (`List.L`, a user type). -/
+  | head (n : Name)
+  /-- A type parameter: a sort (`α : Type`) or a type that is a local. -/
+  | typeParam
+  /-- A pair one of whose fields is a pair. -/
+  | pairWithPairField
+  /-- A pair of types, not both with key lemmas. -/
+  | pairOfUnkeyed
+  deriving DecidableEq, Repr, Inhabited, ToJson, FromJson
+
+/-- The class of a type without key lemmas, from the type itself (`ty` in weak head normal form). -/
+def KeysType.of (ty : Expr) : KeysType :=
+  match ty.getAppFn with
+  | .const `Prod.L _ =>
+    if ty.getAppArgs.any (·.isAppOf `Prod.L) then .pairWithPairField else .pairOfUnkeyed
+  | .const n _ => .head n
+  | _ => .typeParam
+
+/-- How a type without key lemmas is shown in a cause (the text of step P15). -/
+def KeysType.render : KeysType → String
+  | .head n => s!"type `{n}`"
+  | .typeParam => "a type parameter (`α : Type`)"
+  | .pairWithPairField => "a pair with a pair field"
+  | .pairOfUnkeyed => "a pair of types without key lemmas"
+
+/-- Which resource ran out (step P18.1): told apart by Lean's own tags (`runtime.maxHeartbeats`,
+`runtime.maxRecDepth`), never by text. -/
+inductive KeysLimit where
+  | heartbeats
+  | recDepth
+  deriving DecidableEq, Repr, Inhabited, ToJson, FromJson
+
+/-- What kind of generator fault (step P18.1, Fable's ruling D2.3): a failure a test injected into a
+completed attempt (the injection option naming its label), or any other failure the
+generator did not classify at its source (closed world: an untagged error is a fault). -/
+inductive KeysFault where
+  | injected
+  | unexpected
+  deriving DecidableEq, Repr, Inhabited, ToJson, FromJson
+
+/-- The construct at which a key-consistency walk got stuck (`Cleap.Meta.WalkStuck`). -/
+abbrev KeysConstruct := MonoTac.WalkStuck
+
+/-- How a construct is shown in a cause. -/
+def MonoTac.WalkStuck.render : MonoTac.WalkStuck → String
+  -- A local's name is the generator's intro name (`b2`), not the source's: kept out of the cause
+  -- (Fable's addendum F2), shown in the message.
+  | .localApp _ => "an application of a local"
+  | .const n => s!"`{n}`"
+  | .other => "another term"
+
+/-- **Why a key-consistency proof is missing** (step P18.1, doc/TASK-P18.md G1), constructed where
+the failure happens. `detail` is display text only (Lean's own message, a goal): no check reads it.
+The class of a program (`KeysGap`) and its pinned cause are computed from the constructor and its
+names (`KeysReason.gap`, `KeysReason.cause`); a dependent's class is recomputed from its callee's
+record, never stored. -/
+inductive KeysReason where
+  /-- A query without a supply: no root region, so no `keyCons` is owed (*inapplicable*). -/
+  | noSupply
+  /-- It calls `c`, which has no key-consistency proof (*dependent*). -/
+  | callee (c : Name)
+  /-- A type it needs has no key lemmas. -/
+  | noKeyLemmas (ty : KeysType) (detail : String)
+  /-- The walk found no lemma; `construct` is where it got stuck. -/
+  | walk (construct : KeysConstruct) (detail : String)
+  /-- A continuation `f` whose hypothesis is at a fixed frame is used after a sharing step (P16). -/
+  | fixedFrame (f : Name) (detail : String)
+  /-- A caller of the captured-form group `c` cannot give its captured parameter's hypothesis over
+  future frames (the caller check of step P17.2); the walk got stuck at `construct`. -/
+  | callerOfCaptured (c : Name) (construct : KeysConstruct) (detail : String)
+  /-- The tactic left goals or metavariables: an ordinary missing proof, not a fault. -/
+  | incomplete (detail : String)
+  /-- A resource limit. -/
+  | limit (kind : KeysLimit) (detail : String)
+  /-- A generator fault: a bug, not a fact about the program. -/
+  | fault (kind : KeysFault) (detail : String)
+  deriving DecidableEq, Repr, Inhabited, ToJson, FromJson
+
+/-- The tag prefix that carries a reason through an exception's message (D2). -/
+def keysReasonTag : Name := `cleap.keysReason
+
+/-- **The full message** of a reason, with its detail (display only: `noKeysExt`, diagnostics). -/
+def KeysReason.message : KeysReason → String
+  | .noSupply => "key consistency: a query without a supply has no root region"
+  | .callee c => s!"it calls `{c}`, which has no key consistency proof"
+  | .noKeyLemmas _ d | .walk _ d | .fixedFrame _ d | .incomplete d => d
+  | .callerOfCaptured c _ d =>
+    s!"{fixedFrameMsg}: a caller of `{c}` cannot give its captured parameter's hypothesis over future frames\n{d}"
+  | .limit _ d => limitPrefix ++ d
+  | .fault _ d => faultPrefix ++ d
+
+/-- **The cause** a pin and the totals show (Fable's ruling D1.2): constructors and names only,
+never `detail`. Empty for a dependent, whose cause is its root's. -/
+def KeysReason.cause : KeysReason → String
+  | .noSupply => "a query without a supply"
+  | .callee _ => ""
+  | .noKeyLemmas ty _ => s!"no key lemmas: {ty.render}"
+  | .walk c _ => s!"the walk fails at {c.render}"
+  | .fixedFrame _ _ => "a continuation hypothesis at a fixed frame (used after a sharing step)"
+  | .callerOfCaptured c k _ =>
+    s!"a continuation hypothesis at a fixed frame (a caller of `{c}`; the walk fails at {k.render})"
+  | .incomplete _ => "a group's proof incomplete"
+  | .limit .heartbeats _ => "a resource limit (heartbeats)"
+  | .limit .recDepth _ => "a resource limit (recursion depth)"
+  | .fault .injected _ => "a generator fault (injected by a test)"
+  | .fault .unexpected _ => "a generator fault"
+
+/-- The reason with its detail set (where it has one): the catch site's rendering. -/
+def KeysReason.withDetail (r : KeysReason) (d : String) : KeysReason :=
+  match r with
+  | .noKeyLemmas ty _ => .noKeyLemmas ty d
+  | .walk c _ => .walk c d
+  | .fixedFrame f _ => .fixedFrame f d
+  | .callerOfCaptured c k _ => .callerOfCaptured c k d
+  | .incomplete _ => .incomplete d
+  | .limit k _ => .limit k d
+  | .fault k _ => .fault k d
+  | r => r
+
+/-- The reason as a message to throw: the rendered text, tagged with the encoded reason (D2). -/
+def KeysReason.encode (r : KeysReason) : MessageData :=
+  .tagged (keysReasonTag ++ Name.mkSimple (toJson r).compress) (r.message : MessageData)
+
+/-- The reason tagged onto a message of the throw site's own, shown in the user's naming context.
+The throw site leaves `detail` empty: the catch site renders the message once and fills it in
+(`KeysReason.withDetail`), so a walk failure caught and retried inside the generator costs no
+rendering. -/
+def KeysReason.encodeWith (r : KeysReason) (msg : MessageData) : MessageData :=
+  .tagged (keysReasonTag ++ Name.mkSimple (toJson r).compress) msg
+
+/-- Throws a typed reason (step P18.1). -/
+def throwKeys {α : Type} {m : Type → Type} [Monad m] [MonadError m] (r : KeysReason) : m α :=
+  throwError r.encode
+
+/-- The node of a message that carries its tag: below the contexts Lean adds when it records or
+reports one. Never inside a composition, so a wrapped inner reason isn't taken for the outer. -/
+partial def peelContext : MessageData → MessageData
+  | .withContext _ m | .withNamingContext _ m => peelContext m
+  | m => m
+
+/-- **Decodes** the reason a message carries, if it carries one: `some (.ok r)`; `some (.error _)` for
+a tag that doesn't decode (a fault, never a fall-back to text); `none` for an untagged message.
+Lean's resource limits are tagged too (`runtime.maxHeartbeats`, `runtime.maxRecDepth`). -/
+def KeysReason.decode? (msg : MessageData) : Option (Except String KeysReason) :=
+  match peelContext msg with
+  | .tagged t _ =>
+    if t == `runtime.maxHeartbeats then some (.ok (.limit .heartbeats ""))
+    else if t == `runtime.maxRecDepth then some (.ok (.limit .recDepth ""))
+    else match t with
+      | .str p j =>
+        if p == keysReasonTag then
+          some (match Json.parse j >>= fromJson? with
+            | .ok r => .ok r
+            | .error e => .error s!"undecodable reason tag: {e}")
+        else none
+      | _ => none
+  | _ => none
+
+-- Round trip over every constructor (Fable's ruling D2.1).
+#guard [KeysReason.noSupply, .callee `a.L, .noKeyLemmas (.head `List.L) "d", .noKeyLemmas .typeParam "d",
+    .noKeyLemmas .pairWithPairField "d", .noKeyLemmas .pairOfUnkeyed "d", .walk (.localApp `f) "d",
+    .walk (.const `KicsLean.rigid2) "d", .walk .other "d", .fixedFrame `b2 "d",
+    .callerOfCaptured `rf.L (.localApp `g) "d", .incomplete "d", .limit .heartbeats "d",
+    .limit .recDepth "d", .fault .injected "d", .fault .unexpected "d"].all fun r =>
+  match KeysReason.decode? r.encode with
+  | some (.ok r') => r' == r
+  | _ => false
+#guard (KeysReason.decode? (m!"plain text")).isNone
+#guard match KeysReason.decode? (.tagged (keysReasonTag ++ `bogus) m!"x") with
+  | some (.error _) => true
+  | _ => false
 
 /-- **Which statement a generated key proof has** (step P17.1, doc/TASK-P17.md S1). -/
 inductive KeysForm where
@@ -80,7 +258,9 @@ inductive KeysForm where
   /-- A group whose units' captured parameters also carry the future-frame hypothesis, inside the
   group (step P17.2, S3). -/
   | captured
-  deriving DecidableEq, Repr, Inhabited
+  /-- A query's key consistency at every fuel, `q.keyCons` (step P18.2: its record too). -/
+  | query
+  deriving DecidableEq, Repr, Inhabited, ToJson, FromJson
 
 /-- The name of a form, as the records and messages show it. -/
 def KeysForm.label : KeysForm → String
@@ -88,23 +268,117 @@ def KeysForm.label : KeysForm → String
   | .future => "future frames"
   | .fallback => "fallback"
   | .captured => "future frames, captured parameters included"
+  | .query => "query"
 
-/-- **The record of one generated key proof** (step P17.1, S1): its form; for a form with future
-frames, whether the proof used a frame extension at all (`extended`: a continuation, a recursive
-call or a captured parameter used after a sharing step, `FrameExt.of_ext`, `.trans` or `.comp` in
-the proof). Where it did not, the future-frame quantifier was *unused* for this program: every use
-is at `FrameExt.refl`, where the general hypothesis is the fixed one. (*Vacuous* is a different,
-semantic fact: at a frame that occupies the region, `KeyS` holds trivially, `KeyS.of_occupied`.)
-`earlier` keeps the reasons of the forms tried before the one that succeeded, in order, so a
-fault or a limit there isn't masked by a later success (Fable's ruling on P17). -/
-structure KeysRecord where
+/-- Where a caller-supplied hypothesis is stated (step P18.3, G3). -/
+inductive KeysFrame where
+  /-- At the frame of the call. -/
+  | fixed
+  /-- Over every frame extending the starting one (`∀ K', FrameExt K K' → …`). -/
+  | future
+  deriving DecidableEq, Repr, Inhabited, ToJson, FromJson
+
+/-- **One attempt** (step P18.2, G2): the form tried and its outcome, `none` when it succeeded. -/
+structure KeysAttempt where
   form : KeysForm
-  extended : Bool := false
-  earlier : Array String := #[]
-  deriving Inhabited, Repr
+  outcome : Option KeysReason := none
+  deriving DecidableEq, Repr, Inhabited, ToJson, FromJson
 
-/-- How each generated key proof was stated: `f.L ↦ record` (step P17.1). -/
+/-- **The record of one lift's key proof** (steps P17.1, P18.2, P18.3): every attempt, in the order
+tried, each with its outcome, so a fault or a limit an earlier attempt met stays visible when a
+later form succeeds. For a successful proof: whether it used a frame extension at all (`extended`:
+a continuation, a recursive call or a captured parameter used after a sharing step,
+`FrameExt.of_ext`, `.trans` or `.comp` in the proof); how many hypotheses of the group's statement
+are over future frames (`futureHyps`, those a caller of the group's bodies supplies); and the
+public statement's obligation, per hypothesis a caller supplies (`obligation`). A failed lift has a
+record too (its attempts). -/
+structure KeysRecord where
+  attempts : Array KeysAttempt := #[]
+  extended : Bool := false
+  futureHyps : Nat := 0
+  obligation : Array KeysFrame := #[]
+  deriving Inhabited, Repr, ToJson, FromJson
+
+/-- The form that succeeded, if one did: the last attempt, when its outcome is a success. -/
+def KeysRecord.succeeded (r : KeysRecord) : Option KeysForm :=
+  match r.attempts.back? with
+  | some { form, outcome := none } => some form
+  | _ => none
+
+/-- **The reason recorded for a lift without keys** (P17's rule, kept): a fault met by any attempt,
+else a limit, else the fallback's (the statement before P16), else the last attempt's. A generator
+bug is never pinned as an ordinary limitation, nor hidden behind a limit. -/
+def KeysRecord.final (r : KeysRecord) : Option KeysReason :=
+  if r.succeeded.isSome then none else
+  let rs := r.attempts.filterMap (·.outcome)
+  (rs.find? fun | .fault .. => true | _ => false) <|>
+  (rs.find? fun | .limit .. => true | _ => false) <|>
+  ((r.attempts.find? (·.form == .fallback)).bind (·.outcome)) <|>
+  rs.back?
+
+/-- The reasons of the attempts that failed before the one that succeeded (P17's `earlier`). -/
+def KeysRecord.earlier (r : KeysRecord) : Array KeysReason :=
+  if r.succeeded.isSome then r.attempts.pop.filterMap (·.outcome) else #[]
+
+/-- **What the future-frame generalisation was** for a proof in a future-frame form (step P18.3,
+G3, Fable's ruling D5 and addendum F1), `none` for another form: a proper extension was used
+(`extended`), or the hypotheses over future frames are used only at `FrameExt.refl` (`unused`).
+There is no third value "nothing owed": every group statement quantifies each unit's own knot `k`
+over future frames, so `futureHyps ≥ 1` for every group (tested over every record in
+`Cleap.Bridge.P18Tests`). That knot hypothesis is internal, discharged by the group's own fuel
+wrapper, never by a public caller: `futureHyps` counts it, the public `obligation` doesn't.
+*Vacuous* is a different fact, of a call site at a frame (`KeyS.of_occupied_ext`), not of a record. -/
+inductive KeysGeneralisation where
+  | extended
+  | unused
+  deriving DecidableEq, Repr, Inhabited
+
+/-- The generalisation of a record. -/
+def KeysRecord.generalisation (r : KeysRecord) : Option KeysGeneralisation :=
+  match r.succeeded with
+  | some .future | some .captured => some (if r.extended then .extended else .unused)
+  | _ => none
+
+/-- How each lift's key proof was attempted: `f.L ↦ record` (steps P17.1, P18.2). -/
 initialize keysFormExt : MapExt KeysRecord ← registerMapExt `Cleap.Meta.keysFormExt
+
+/-- The record of a lift's key proof. -/
+def keysRecordOf (env : Environment) (n : Name) : Option KeysRecord := (keysFormExt.getState env).find? n
+
+/-- Why a lift has no key proof, typed (step P18.1); `none` when it has one or no record. -/
+def keysReasonOf (env : Environment) (n : Name) : Option KeysReason := (keysRecordOf env n).bind (·.final)
+
+/-- A hypothesis type over future frames: `∀ K', FrameExt _ K' → …` (step P18.3). -/
+def isFutureHyp (ty : Expr) : Bool :=
+  match ty with
+  | .forallE _ _ (.forallE _ d _ _) _ => d.isAppOfArity ``KicsLean.FrameExt 2
+  | _ => false
+
+/-- The number of hypotheses over future frames in a statement: binder types of that shape anywhere
+in it (a group's continuations' and captured parameters'; the induction's own quantifier over
+frames is on the spine, not a binder type, and isn't counted). -/
+def futureHypCount (stmt : Expr) : Nat :=
+  go stmt
+where
+  go : Expr → Nat
+    | .forallE _ d b _ => (if isFutureHyp d then 1 else 0) + go d + go b
+    | .lam _ d b _ => go d + go b
+    | .app f a => go f + go a
+    | .mdata _ e => go e
+    | _ => 0
+
+/-- **The public statement's obligation** (step P18.3): for each hypothesis a caller supplies (a
+binder whose type concludes in `KeyS`), whether it is stated over future frames. -/
+def keysObligation (stmt : Expr) : Array KeysFrame :=
+  go stmt #[]
+where
+  concludesKeyS : Expr → Bool
+    | .forallE _ _ b _ => concludesKeyS b
+    | e => e.isAppOfArity ``KicsLean.KeyS 7
+  go : Expr → Array KeysFrame → Array KeysFrame
+    | .forallE _ d b _, acc =>
+      go b (if concludesKeyS d then acc.push (if isFutureHyp d then .future else .fixed) else acc)
+    | _, acc => acc
 
 /-- The connection of a type whose key-consistency lemmas were generated (`connectKeys`). -/
 def keysConnection? (env : Environment) (ty : Expr) : Option Connection :=
@@ -328,7 +602,8 @@ partial def shareGoal (env : Environment) (heads : Array Name) (fuel : Nat) (g :
     let gs ← g.apply e
     let gs ← gs.filterM fun m => do
       return !(← instantiateMVars (← m.getType)).isConstOf ``KicsLean.Region
-    let [hf, ha, hd, hs] := gs | throwError "{faultPrefix}sharing: unexpected goals {gs}"
+    -- An invariant of the generator: untagged, so a generator fault (step P18.1, closed world).
+    let [hf, ha, hd, hs] := gs | throwError "sharing: unexpected goals {gs}"
     -- The consumer: `K'`, its growth, the producer in it; the context's frame values carried.
     let (fvs, hf) ← hf.introN 3
     let hf ← hf.withContext do
@@ -400,13 +675,31 @@ def fixedFrameCont? (g : MVarId) : MetaM (Option Name) := g.withContext do
     if let some f := found then return some f
   return none
 
+/-- **The key-consistency walk on the main goal** (step P18.1): `runWalk .keys` with the same
+lemmas and fuel, its failure the typed reason `walk`, with the construct where the walk got stuck
+(`keysStuckRef`, Fable's ruling D3) and the message `runWalk` gives (the keys mode records no atom
+refusals). Lemma setup errors stay untagged (generator faults). -/
+def keysWalk (ls : Array Ident) : Tactic.TacticM Unit := do
+  let lemmas ← ls.mapM fun l => do
+    let c ← realizeGlobalConstNoOverloadWithInfo l
+    let e ← mkConstWithFreshMVarLevels c
+    MonoTac.candOf .keys e (← inferType e)
+  let g ← Tactic.getMainGoal
+  MonoTac.atomDiagRef.set #[]
+  MonoTac.keysStuckRef.set none
+  unless ← MonoTac.walk .keys lemmas 400 g do
+    let c := ((← MonoTac.keysStuckRef.get).map (·.2)).getD .other
+    let msg := m!"cleap_keys: no congruence lemma closes the goal{indentExpr (← g.getType)}"
+    throwError (KeysReason.encodeWith (.walk c "") msg)
+  Tactic.replaceMainGoal []
+
 @[tactic keysSharedTac] def evalKeysShared : Tactic.Tactic := fun stx => do
   let ls : Array Ident := stx[2].getSepArgs.map (⟨·⟩)
   let recIds : Array Ident :=
     if stx[4].getNumArgs == 0 then #[] else stx[4][2].getSepArgs.map (⟨·⟩)
   let s ← saveState
   try
-    Tactic.evalTactic (← `(tactic| cleap_keys [$ls,*]))
+    keysWalk ls
   catch ex =>
     s.restore
     let names ← ls.mapM fun l => realizeGlobalConstNoOverloadWithInfo l
@@ -422,7 +715,7 @@ def fixedFrameCont? (g : MVarId) : MetaM (Option Name) := g.withContext do
       for sg in gs do
         if ← sg.isAssigned then continue
         Tactic.setGoals [sg]
-        try Tactic.evalTactic (← `(tactic| cleap_keys [$ls,*]))
+        try keysWalk ls
         catch e =>
           fixed.set (← fixedFrameCont? sg)
           throw e
@@ -432,7 +725,8 @@ def fixedFrameCont? (g : MVarId) : MetaM (Option Name) := g.withContext do
       s.restore
       -- Step P16 (T3): a continuation used after a sharing step, its hypothesis at a fixed frame.
       if let some f := f? then
-        throwError "{fixedFrameMsg}: `{f}` is used after a sharing step extended the frame{indentD ex.toMessageData}"
+        let msg := m!"{fixedFrameMsg}: `{f}` is used after a sharing step extended the frame{indentD ex.toMessageData}"
+        throwError (KeysReason.encodeWith (.fixedFrame f "") msg)
       throw ex
 
 /-- `KeyS σ K R t`. -/
@@ -457,6 +751,10 @@ def frameExtExpr (K K' : Expr) : Expr := mkApp2 (mkConst ``KicsLean.FrameExt) K 
 def frameTy : MetaM Expr :=
   mkArrow (mkConst ``KicsLean.ID) (mkApp (mkConst ``Option [0]) (mkConst ``KicsLean.LinAtom))
 
+/-- Throws `noKeyLemmas` for the type `ty`, with the message `msg` as its detail (step P18.1). -/
+def throwNoKeyLemmas {α : Type} (ty : Expr) (msg : MessageData) : MetaM α := do
+  throwError (KeysReason.encodeWith (.noKeyLemmas (KeysType.of ty) "") msg)
+
 mutual
 /-- The hypothesis of an argument `x` (see the module doc), or `none` when it needs none.
 
@@ -471,11 +769,11 @@ partial def argKeys (env : Environment) (σ K R x : Expr) (ext? : Option Expr :=
   -- A pair argument (the scrutinee of a pair match, step P11): the owner's `KeyS` for pairs.
   if (keysConnection? env ty).isSome || isKeysPair env ty then
     return some (← keysExpr σ K regionBot x)
-  unless ty.isForall do throwError "key consistency: type `{ty}` has no key lemmas"
+  unless ty.isForall do throwNoKeyLemmas ty m!"key consistency: type `{ty}` has no key lemmas"
   forallTelescopeReducing ty fun as r => do
     let r ← whnf r
     unless (keysConnection? env r).isSome || isKeysPair env r do
-      throwError "key consistency: continuation result type `{r}` has no key lemmas"
+      throwNoKeyLemmas r m!"key consistency: continuation result type `{r}` has no key lemmas"
     let R' ← regionOf as R
     let rec go (i : Nat) (hs : Array Expr) : MetaM Expr := do
       if h : i < as.size then
@@ -493,7 +791,7 @@ partial def argKeys (env : Environment) (σ K R x : Expr) (ext? : Option Expr :=
           match hty? with
           | some hty => withLocalDeclD (Name.mkSimple s!"ha{i}") hty fun ha => go (i + 1) (hs.push ha)
           | none => go (i + 1) hs
-        else throwError "key consistency: continuation argument type `{aty}` has no key lemmas"
+        else throwNoKeyLemmas aty m!"key consistency: continuation argument type `{aty}` has no key lemmas"
       else mkForallFVars (as ++ hs) (← keysExpr σ K R' (mkAppN x as))
     some <$> go 0 #[]
 
@@ -553,7 +851,7 @@ def keysStmt (env : Environment) (f ty : Expr) (captured : Bool := false) : Meta
   forallTelescopeReducing ty fun xs res => do
     let res ← whnf res
     unless (keysConnection? env res).isSome || isKeysPair env res do
-      throwError "key consistency: result type `{res}` has no key lemmas"
+      throwNoKeyLemmas res m!"key consistency: result type `{res}` has no key lemmas"
     withSigmaK fun σ K => do
       let hasSupply ← xs.anyM fun x => do
         return (← normArgTy (← inferType x)).isConstOf ``KicsLean.Supply
@@ -588,16 +886,53 @@ def keysWalkInfo : ScopeWalk where
   ext := keysExt
   noExt := noKeysExt
 
+/-- **The lifted functions that `n`'s value calls** (its own units `own` excepted), each callee's
+key proof; a callee without one is the typed reason `callee` (step P18.1). The keys copy of
+`Cleap.Meta.predCallees` (same callees, same order, the same first callee named), so the reason is
+constructed where the failure happens. Duplication to consolidate when the reasons of the other
+connections are typed too. -/
+def keysCallees (env : Environment) (n : Name) (own : Array Name := #[]) : MetaM (Array Name) := do
+  let W := keysWalkInfo
+  let some ci := env.find? n | return #[]
+  let some v := ci.value? | return #[]
+  let lifts := (liftedFunExt.getState env).toList.map (·.2.lift)
+  let isLift (c : Name) := lifts.contains c || (findIn monoExt env c).isSome ||
+    (findIn noEvidenceExt env c).isSome || (findIn W.ext env c).isSome ||
+    (findIn W.noExt env c).isSome
+  let called := v.getUsedConstants.filter fun c => isLift c && !own.contains c
+  let mut out := #[]
+  for c in called do
+    match findIn W.ext env c with
+    | some g => out := out.push g
+    | none => throwKeys (.callee c)
+  return out
+
+/-- **Proves `stmt` by `tac` and adds it as the theorem `name`** (the keys copy of
+`Cleap.Meta.addTheorem`, step P18.1): goals or metavariables left are the typed reason
+`incomplete`; anything else (a name taken, a kernel rejection) stays untagged, a generator fault.
+Duplication to consolidate later. -/
+def addKeysTheorem (name : Name) (stmt : Expr) (tac : TSyntax ``Parser.Tactic.tacticSeq) :
+    TermElabM Unit := do
+  if (← getEnv).contains name then throwError "`{name}` has already been declared"
+  let mvar ← mkFreshExprMVar stmt
+  let gs ← Term.withoutErrToSorry <| Tactic.run mvar.mvarId! (Tactic.withoutRecover (Tactic.evalTactic tac))
+  synthesizeSyntheticMVarsNoPostponing
+  unless gs.isEmpty do throwKeys (.incomplete "unsolved goals")
+  let val ← instantiateMVars mvar
+  if val.hasMVar || val.hasSyntheticSorry then throwKeys (.incomplete "proof incomplete")
+  addDecl (.thmDecl { name, levelParams := [], type := ← instantiateMVars stmt, value := val })
+  Cleap.Meta.Atomic.checkpoint "keys"
+
 /-- The proof of a plain lift `f.L`, `f.L.keys`. -/
 def keysPlain (lift : Name) : CommandElabM Unit := do
   let env ← getEnv
-  let callees ← liftTermElabM <| predCallees keysWalkInfo env lift
+  let callees ← liftTermElabM <| keysCallees env lift
   let lemmas := keysLemmaIdents env ++ callees.map mkCIdent
   let fc ← liftTermElabM <| mkConstWithLevelParams lift
   let stmt ← liftTermElabM do keysStmt env fc (← inferType fc)
   let names := freshIdents stmt
   let unf ← liftUnfold env lift
-  liftTermElabM <| addTheorem (lift ++ `keys) stmt
+  liftTermElabM <| addKeysTheorem (lift ++ `keys) stmt
     (← `(Parser.Tactic.tacticSeq|
       intro $names*
       simp only [$unf,*]
@@ -616,7 +951,7 @@ def keysGroup (units : Array Name) (mode : KeysForm := .future) : CommandElabM U
   let gNames := units.map (· ++ `G)
   let lNames := units.map (· ++ `L)
   let mut callees : Array Name := #[]
-  for g in gNames do callees := callees ++ (← liftTermElabM <| predCallees keysWalkInfo env g lNames)
+  for g in gNames do callees := callees ++ (← liftTermElabM <| keysCallees env g lNames)
   -- The captured form composes frame growth (a captured parameter's hypothesis over extensions of
   -- `K₀`, given to a call at a later frame): `FrameExt.comp`.
   let lemmas := keysLemmaIdents env ++ callees.map mkCIdent ++
@@ -648,7 +983,7 @@ def keysGroup (units : Array Name) (mode : KeysForm := .future) : CommandElabM U
       let scrTy ← whnf (← inferType xs.back!)
       -- A pair scrutinee (step P12.3): the owner's lemmas for a matched pair (N5).
       unless (keysConnection? env scrTy).isSome || isKeysPair env scrTy do
-        throwError "key consistency: scrutinee type `{scrTy}` has no key lemmas"
+        throwNoKeyLemmas scrTy m!"key consistency: scrutinee type `{scrTy}` has no key lemmas"
       if !general then
         return ← withSigmaK fun σ K => withLocalDeclD `U (mkConst ``KicsLean.Region) fun U =>
           withLocalDeclD `x scrTy fun x => do
@@ -682,7 +1017,7 @@ def keysGroup (units : Array Name) (mode : KeysForm := .future) : CommandElabM U
   let close ← if general then `(tactic| cleap_keys_shared [$lemmas,*] recursive_calls [$gIds,*])
     else `(tactic| cleap_keys_shared [$lemmas,*])
   let inv ← `(tactic| cleap_keys_inv [$invs,*])
-  liftTermElabM <| addTheorem groupName groupStmt (← `(Parser.Tactic.tacticSeq|
+  liftTermElabM <| addKeysTheorem groupName groupStmt (← `(Parser.Tactic.tacticSeq|
     intro $names*
     induction $xId:ident <;> intros <;> $inv:tactic <;> cleap_split_ands <;> $unfoldG:tactic <;>
       and_intros <;> intros <;> $close:tactic))
@@ -710,7 +1045,7 @@ def keysGroup (units : Array Name) (mode : KeysForm := .future) : CommandElabM U
       let app ← `($(mkCIdent groupName) $(headNs.map (⟨·.raw⟩))*)
       let pr ← projTerm app j m
       let body ← if restNs.isEmpty then pure pr else `($pr $(restNs.map (⟨·.raw⟩))*)
-      liftTermElabM <| addTheorem (gNames[j]! ++ `keys) stmt
+      liftTermElabM <| addKeysTheorem (gNames[j]! ++ `keys) stmt
         (← `(Parser.Tactic.tacticSeq| intro $ns*; exact $body))
       proofs := proofs.push (gNames[j]! ++ `keys)
       continue
@@ -745,7 +1080,7 @@ def keysGroup (units : Array Name) (mode : KeysForm := .future) : CommandElabM U
       $(chNs.map (⟨·.raw⟩))* $(⟨xN.raw⟩) $(⟨kN.raw⟩) (KicsLean.FrameExt.refl _) $(⟨hxN.raw⟩))
     let pr ← projTerm app j m
     let body ← if restNs.isEmpty then pure pr else `($pr $(restNs.map (⟨·.raw⟩))*)
-    liftTermElabM <| addTheorem (gNames[j]! ++ `keys) stmt
+    liftTermElabM <| addKeysTheorem (gNames[j]! ++ `keys) stmt
       (← `(Parser.Tactic.tacticSeq| intro $ns*; exact $body))
     proofs := proofs.push (gNames[j]! ++ `keys)
   -- 3. The fuel wrappers, by induction on the fuel.
@@ -762,7 +1097,7 @@ def keysGroup (units : Array Name) (mode : KeysForm := .future) : CommandElabM U
   let lName := units[0]! ++ `L_keys_all
   let nId := mkIdent `n
   let ihId := mkIdent `ih
-  liftTermElabM <| addTheorem lName lStmt (← `(Parser.Tactic.tacticSeq|
+  liftTermElabM <| addKeysTheorem lName lStmt (← `(Parser.Tactic.tacticSeq|
     intro $nId:ident
     induction $nId:ident with
     | zero => and_intros <;> intros <;> $unfoldL:tactic <;> $closeL:tactic
@@ -778,7 +1113,7 @@ def keysGroup (units : Array Name) (mode : KeysForm := .future) : CommandElabM U
     let pr ← projTerm (← `($(mkCIdent lName) $(ns[0]!))) j m
     let restNs := ns[1:].toArray
     let body ← if restNs.isEmpty then pure pr else `($pr $(restNs.map (⟨·.raw⟩))*)
-    liftTermElabM <| addTheorem (lNames[j]! ++ `keys) stmt
+    liftTermElabM <| addKeysTheorem (lNames[j]! ++ `keys) stmt
       (← `(Parser.Tactic.tacticSeq| intro $ns*; exact $body))
     proofs := proofs.push (lNames[j]! ++ `keys)
   recordGeneratedProofs proofs
@@ -793,7 +1128,7 @@ def keysQuery (lift : Name) : CommandElabM Unit := do
   let (res, withSupply) ← liftTermElabM do
     let ty ← inferType (← mkConstWithLevelParams lift)
     forallTelescopeReducing ty fun xs r => return (← whnf r, xs.size == 2)
-  unless withSupply do throwError "key consistency: a query without a supply has no root region"
+  unless withSupply do throwKeys .noSupply
   -- The value type, and why the demand bound's posts are the key shape's: by definition for a
   -- connected type; for a pair (step P10.4), the owner's `posts_eq` from the fields'.
   let valueOf (ty : Expr) : CommandElabM Term := do
@@ -822,32 +1157,6 @@ register_option cleap.test.keysMaxHeartbeats : Nat := {
   descr := "test only (step P17): heartbeat limit of the key proofs' attempts"
 }
 
-/-- **Tags a reason at the catch site** (step P17, S2): Lean's report of a limit met (heartbeats,
-recursion depth) gets `limitPrefix`; a kernel rejection of a proof the elaborator built (an
-injected failure is one, `Atomic.injectKernelError`) gets `faultPrefix`. Matched by prefix: a
-recorded message embeds goal text, so a substring could match a goal. -/
-def tagReason (why : String) : String :=
-  if why.startsWith faultPrefix || why.startsWith limitPrefix then why
-  else if ["(deterministic) timeout", "maximum recursion depth"].any why.startsWith then limitPrefix ++ why
-  else if ["(kernel)", "cleap.test: injected kernel failure"].any why.startsWith then faultPrefix ++ why
-  else why
-
-/-- A generator fault (step P17, S2). -/
-def isGeneratorFault (why : String) : Bool := why.startsWith faultPrefix
-
-/-- A resource limit (step P17, S2). -/
-def isResourceLimit (why : String) : Bool := why.startsWith limitPrefix
-
-/-- The fixed-parameter limit (step P16, T3): the message of `evalKeysShared`, and of the caller
-check of step P17.2. -/
-def isFixedFrameLimit (why : String) : Bool := why.startsWith fixedFrameMsg
-
--- Prefixes, not substrings: a goal quoted in a walk failure can't make it a fault or a limit.
-#guard isResourceLimit (tagReason "(deterministic) timeout at `whnf`, maximum number of heartbeats (1000) has been reached")
-#guard isGeneratorFault (tagReason "(kernel) declaration type mismatch")
-#guard !isGeneratorFault (tagReason "cleap_keys: no congruence lemma closes the goal (kernel)")
-#guard !isResourceLimit (tagReason "cleap_keys: no congruence lemma closes the goal\n  maximum recursion depth")
-
 /-- Whether a generated proof used a frame extension (`FrameExt.of_ext`, `.trans`, `.comp`; step
 P17.1). -/
 def usedExtension (env : Environment) (n : Name) : Bool :=
@@ -856,76 +1165,109 @@ def usedExtension (env : Environment) (n : Name) : Bool :=
       e.isConstOf ``KicsLean.FrameExt.trans || e.isConstOf ``KicsLean.FrameExt.comp).isSome
   | none => false
 
+/-- **The reason of a failed attempt, at the catch site** (step P18.1, Fable's ruling D2): the
+reason the message carries (constructed where the failure happened), or Lean's resource limit by
+its tag. Closed world: an untagged message is a generator fault, `injected` when the attempt's own
+work completed and a test injected a failure at its label (the injection option), else
+`unexpected`; a tag that doesn't decode is an unexpected fault. -/
+def classifyAttempt (msg : MessageData) (detail : String) (completed injectedHere : Bool) :
+    KeysReason :=
+  match KeysReason.decode? msg with
+  | some (.ok r) => r.withDetail detail
+  | some (.error e) => .fault .unexpected s!"{e}: {detail}"
+  | none => if completed && injectedHere then .fault .injected detail else .fault .unexpected detail
+
+-- A heartbeat or recursion limit, by Lean's tag; an untagged message, by the attempt's state.
+#guard classifyAttempt (.tagged `runtime.maxHeartbeats m!"t") "t" false false == .limit .heartbeats "t"
+#guard classifyAttempt (.tagged `runtime.maxRecDepth m!"t") "t" false false == .limit .recDepth "t"
+#guard classifyAttempt m!"(kernel) x" "x" true true == .fault .injected "x"
+#guard classifyAttempt m!"(kernel) x" "x" false true == .fault .unexpected "x"
+#guard classifyAttempt m!"(kernel) x" "x" true false == .fault .unexpected "x"
+#guard classifyAttempt (KeysReason.encode (.callee `c)) "" false false == .callee `c
+
 /-- Tries to emit key consistency for a lifted group (after legality). A failure is recorded
-for every unit and changes nothing else (K11). The form that succeeded is recorded for every
-lift (`keysFormExt`, step P17.1). -/
+for every unit and changes nothing else (K11). Every attempt is recorded for every lift, in
+order, with its outcome (`keysFormExt`, steps P17.1, P18.2); a failed lift's message is rendered
+from its typed reason into `noKeysExt`, for display. -/
 def emitKeys (units : Array Name) (plain : Option Name) (lifts : Array Name) :
     CommandElabM Unit := do
   let targets := (lifts ++ units.map (· ++ `L)).toList.eraseDups
-  let record (msg : String) : CommandElabM Unit :=
-    for p in targets do
-      modifyEnv fun env => noKeysExt.addEntry env (p, msg)
   let env ← getEnv
-  let recordForm (r : KeysRecord) : CommandElabM Unit :=
-    for p in targets do
+  let commit (names : List Name) (r : KeysRecord) : CommandElabM Unit :=
+    for p in names do
       modifyEnv fun env => keysFormExt.addEntry env (p, r)
+      if let some why := r.final then
+        modifyEnv fun env => noKeysExt.addEntry env (p, why.message)
   -- Step P17 (T3): a fixture's heartbeat limit for the key proofs alone.
   let hb := cleap.test.keysMaxHeartbeats.get (← getOptions)
   let limited {α : Type} (x : CommandElabM α) : CommandElabM α :=
     if hb == 0 then x else withScope (fun sc => { sc with opts := maxHeartbeats.set sc.opts hb }) x
+  -- What a successful proof's record says beyond its attempts (step P18.3): the public
+  -- statement's obligation, and for a group the hypotheses over future frames and the use.
+  let succeeded (atts : Array KeysAttempt) (form : KeysForm) (pub : Name) (grp? : Option Name) :
+      CommandElabM KeysRecord := do
+    let env ← getEnv
+    let atts := atts.push { form }
+    let obligation := match env.find? (pub ++ `keys) with
+      | some ci => keysObligation ci.type
+      | none => #[]
+    match grp? with
+    | some g =>
+      let futureHyps := match env.find? g with
+        | some ci => futureHypCount ci.type
+        | none => 0
+      return { attempts := atts, extended := usedExtension env g, futureHyps, obligation }
+    | none => return { attempts := atts, obligation }
   -- Step P16: a group first with its continuations' hypotheses over future frames; where that
   -- fails (a continuation that captures a parameter whose hypothesis is at a fixed frame, Q2),
   -- with the statement before P16, so no group loses the keys it had.
   -- The general attempt is labelled `u.keysGeneral` (an injected failure there tests the retry);
   -- a plain function's, `f.keys`, and the fallback's, `u.keysFallback` (step P17, T3).
-  let why? ← limited <| match plain with
+  let rec_ ← limited <| match plain with
     | some l => do
-      let r ← attempt' (l.getPrefix ++ `keys) (keysPlain l)
-      if r.isNone then recordForm { form := .fixed }
-      -- Step P17.2 (S3): the caller check. A caller of a group in the captured form must give the
-      -- captured parameter's hypothesis over future frames; where it can't (its own function
-      -- parameter, at a fixed frame; a lambda capturing a frame value), the reason names it, in
-      -- the fixed-parameter class.
-      pure <| r.map fun why => Id.run do
-        -- Only a walk failure: a dependent's reason (a callee without keys, `predCallees`), a
-        -- type without key lemmas, a fault or a limit keeps its own cause (Codex on PR 252).
-        unless why.startsWith "cleap_keys:" do return why
-        let some v := env.find? l |>.bind (·.value?) | return why
-        let some c := v.getUsedConstants.find? fun c =>
-            ((keysFormExt.getState env).find? c).any (·.form == .captured) | return why
-        return s!"{fixedFrameMsg}: a caller of `{c}` cannot give its captured parameter's hypothesis over future frames\n{why}"
+      match ← attempt' (l.getPrefix ++ `keys) (keysPlain l) with
+      | none => succeeded #[] .fixed l none
+      | some why =>
+        -- Step P17.2 (S3): the caller check. A caller of a group in the captured form must give the
+        -- captured parameter's hypothesis over future frames; where it can't (its own function
+        -- parameter, at a fixed frame; a lambda capturing a frame value), the reason names it, in
+        -- the fixed-parameter class. Only a walk failure: a dependent's reason, a type without key
+        -- lemmas, a fault or a limit keeps its own cause (Codex on PR 252).
+        let why := Id.run do
+          let .walk k d := why | return why
+          let some v := env.find? l |>.bind (·.value?) | return why
+          let some c := v.getUsedConstants.find? fun c =>
+              ((keysFormExt.getState env).find? c).any (·.succeeded == some .captured) | return why
+          return .callerOfCaptured c k d
+        pure { attempts := #[{ form := .fixed, outcome := some why }] }
     | none => do
+      let grp := units[0]! ++ `G_keys_all
+      let pub := units[0]! ++ `L
       match ← attempt' (units[0]! ++ `keysGeneral) (keysGroup units) with
-      | none =>
-        recordForm { form := .future, extended := usedExtension (← getEnv) (units[0]! ++ `G_keys_all) }
-        pure none
+      | none => succeeded #[] .future pub grp
       | some whyGeneral =>
+        let atts := #[{ form := .future, outcome := some whyGeneral : KeysAttempt }]
         match ← attempt' (units[0]! ++ `keysFallback) (keysGroup units .fallback) with
-        | none =>
-          recordForm { form := .fallback, earlier := #[whyGeneral] }
-          pure none
+        | none => succeeded atts .fallback pub grp
         | some whyFallback =>
+          let atts := atts.push { form := .fallback, outcome := some whyFallback }
           -- Step P17.2 (S3): only when both fail, and only for a group with a function parameter,
           -- its hypothesis over future frames, inside the group (never a promotion, S4: a group
           -- the older proof reaches keeps it).
-          -- All failing, the reason recorded is a fault met by any attempt, else a limit, else the
-          -- fallback's (the statement before P16): a generator bug is never pinned as an ordinary
-          -- limitation, nor hidden behind a limit (Codex on PR 252).
-          let final (ws : List String) : String :=
-            (ws.find? isGeneratorFault <|> ws.find? isResourceLimit).getD whyFallback
-          unless ← hasFunctionParam units do return some (final [whyGeneral, whyFallback])
+          unless ← hasFunctionParam units do return { attempts := atts }
           match ← attempt' (units[0]! ++ `keysCaptured) (keysGroup units .captured) with
-          | none =>
-            recordForm { form := .captured, earlier := #[whyGeneral, whyFallback],
-                         extended := usedExtension (← getEnv) (units[0]! ++ `G_keys_all) }
-            pure none
-          | some whyCaptured => pure (some (final [whyGeneral, whyFallback, whyCaptured]))
-  if let some why := why? then record why; return
-  -- The query's premise; its failure (no `DemandBound` for the type) costs only `keyCons`.
+          | none => succeeded atts .captured pub grp
+          | some whyCaptured =>
+            pure { attempts := atts.push { form := .captured, outcome := some whyCaptured } }
+  commit targets rec_
+  if rec_.final.isSome then return
+  -- The query's premise; its failure costs only `keyCons` (its record, step P18.2).
   if let some l := plain then
     if ← isQueryLift l then
-      if let some why := ← attempt (keysQuery l) then
-        modifyEnv fun env => noKeysExt.addEntry env (l.getPrefix ++ `keyCons, why)
+      let kc := l.getPrefix ++ `keyCons
+      match ← attempt' Name.anonymous (keysQuery l) with
+      | none => commit [kc] { attempts := #[{ form := .query }] }
+      | some why => commit [kc] { attempts := #[{ form := .query, outcome := some why }] }
 where
   /-- Whether a unit of the group has a parameter of function type (between the common values and
   the scrutinee), the captured form's precondition (step P17.2). -/
@@ -936,11 +1278,16 @@ where
       forallTelescopeReducing (← inferType g) fun xs _ => do
         if xs.size ≤ nCommon + 1 then return false
         xs[nCommon:xs.size - 1].toArray.anyM fun p => return (← normArgTy (← inferType p)).isForall
-  /-- `attempt` with an injection label (`Atomic.attempt`), the reason as a string. -/
-  attempt' (label : Name) (x : CommandElabM Unit) : CommandElabM (Option String) := do
-    match ← Atomic.attempt label x (onError := (·.data)) with
+  /-- `attempt` with an injection label (`Atomic.attempt`), the reason typed (`classifyAttempt`). -/
+  attempt' (label : Name) (x : CommandElabM Unit) : CommandElabM (Option KeysReason) := do
+    let completed ← IO.mkRef false
+    let injectedHere := label != .anonymous &&
+      Atomic.cleap.test.injectFailureAt.get (← getOptions) == label.toString
+    match ← Atomic.attempt label (do x; completed.set true) (onError := (·.data)) with
     | .ok () => return none
-    | .error e => return some (tagReason (← (← addMessageContext e).toString))
+    | .error e =>
+      let detail ← (← addMessageContext e).toString
+      return some (classifyAttempt e detail (← completed.get) injectedHere)
 
 /-! ## `keycons`: the rule on hand-written terms (V2) -/
 
@@ -1045,13 +1392,34 @@ inductive KeysGap where
   | dependent
   deriving DecidableEq, Repr, Inhabited
 
-/-- One entry of the inventory: the program, its class, the cause (for a dependent, the root
-cause of the program it calls, followed to a program that isn't dependent) and, for a dependent,
-that root program. -/
+/-- The class of a reason (step P18.1): computed from the constructor, never from text. -/
+def KeysReason.gap : KeysReason → KeysGap
+  | .noSupply => .inapplicable
+  | .callee _ => .dependent
+  | _ => .missing
+
+/-- Whether a reason is a generator fault. -/
+def KeysReason.isFault : KeysReason → Bool
+  | .fault .. => true
+  | _ => false
+
+/-- What a dependent's chain of callees ends at (step P17.3): a local fact's reason, a callee with
+no record, or a cycle. -/
+inductive KeysRoot where
+  | fact (r : KeysReason)
+  | noRecord (c : Name)
+  | cycle
+  deriving Inhabited, Repr
+
+/-- One entry of the inventory: the program, its class, what its chain ends at (for a dependent,
+the root cause of the program it calls, followed to a program that isn't dependent) and, for a
+dependent, that root program. -/
 structure KeysGapEntry where
   name : Name
+  /-- The module that recorded this program's own fact. -/
+  module : Name := .anonymous
   gap : KeysGap
-  cause : String
+  rootCause : KeysRoot
   root : Name
   /-- The module that recorded the root's fact (step P17.3): where a walk failure is located. -/
   rootModule : Name := .anonymous
@@ -1061,69 +1429,24 @@ structure KeysGapEntry where
   evidence : Array Bool
   deriving Inhabited
 
+/-- The cause of an entry, rendered (constructors and names only). -/
+def KeysGapEntry.cause (e : KeysGapEntry) : String :=
+  match e.rootCause with
+  | .fact r => r.cause
+  | .noRecord c => s!"a callee without a record, `{c}`"
+  | .cycle => "a cycle of callees"
+
 /-- The other kinds of evidence the inventory shows beside a program without keys. -/
 def keysEvidenceKinds : Array Name := #[`mono, `legal, `good, `typed]
 
 /-- Whether a program without keys has other evidence: at least monotonicity. -/
 def KeysGapEntry.hasOther (e : KeysGapEntry) : Bool := e.evidence[0]?.getD false
 
-/-- The callee a dependent's recorded reason names (`predCallees`: "it calls `c`, which has no
-key consistency proof"), if the reason is of that form. -/
-def keysCallee? (why : String) : Option Name :=
-  if why.startsWith "it calls `" && (why.splitOn "which has no key consistency proof").length == 2
-  then match (why.drop "it calls `".length).splitOn "`" with
-    | c :: _ => some c.toName
-    | [] => none
-  else none
-
-/-- The head of a type named in a reason "… type `T …` has no key lemmas": `T`'s head constant,
-with a pair of pairs shown as such and a sort (a type parameter's binder `α : Type`) as one. -/
-def keysTypeCause? (why : String) : Option String :=
-  if (why.splitOn "has no key lemmas").length != 2 then none else
-  match why.splitOn "`" with
-  | _ :: ty :: _ =>
-    let ws := (ty.splitToList (fun c => c == ' ' || c == '\n' || c == '(' || c == ')')).filter (· ≠ "")
-    match ws with
-    | "Type" :: _ => some "a type parameter (`α : Type`)"
-    | "Prod.L" :: rest =>
-      if rest.contains "Prod.L" then some "a pair with a pair field" else
-      some "a pair of types without key lemmas"
-    | h :: _ => some s!"type `{h}`"
-    | [] => none
-  | _ => none
-
-/-- Whether the query whose lift is `lift` has a supply (a root region): `q.L : Nat → Supply → T`. -/
-def querySupply (lift : Name) : MetaM Bool := do
-  let ty ← inferType (← mkConstWithLevelParams lift)
-  forallTelescopeReducing ty fun xs _ => return xs.size == 2
-
 /-- The module of a declaration, as a cause's location. -/
 def keysModuleOf (env : Environment) (n : Name) : Name :=
   match env.getModuleIdxFor? n with
   | some i => env.header.moduleNames[i.toNat]!
   | none => env.mainModule
-
-/-- The class and immediate cause of one recorded failure, without following dependents. -/
-def keysGapLocal (env : Environment) (n : Name) (why : String) :
-    MetaM (KeysGap × String × Option Name) := do
-  if let .str q "keyCons" := n then
-    if env.contains (q ++ `L) then
-      unless ← querySupply (q ++ `L) do
-        return (.inapplicable, "a query without a supply", none)
-    return (.missing, "a query's premise (`DemandBound`)", none)
-  -- Step P17 (S2): three reasons a proof is missing that are not the rule's reach: a generator
-  -- fault, a resource limit (tested first: they say nothing about the program), and the known
-  -- fixed-parameter limit (step P16, T3).
-  if isGeneratorFault why then return (.missing, "a generator fault", none)
-  if isResourceLimit why then return (.missing, "a resource limit", none)
-  if let some c := keysCallee? why then return (.dependent, "", some c)
-  if let some t := keysTypeCause? why then return (.missing, s!"no key lemmas: {t}", none)
-  if isFixedFrameLimit why then
-    return (.missing, "a continuation hypothesis at a fixed frame", none)
-  if why == "proof incomplete" then
-    return (.missing, "a group's proof incomplete", none)
-  -- The module is the fact's own (its pin file, step P17.3); the printed table adds it.
-  return (.missing, "the walk fails", none)
 
 /-- The name of a class, as a pin line shows it. -/
 def KeysGap.label : KeysGap → String
@@ -1132,57 +1455,61 @@ def KeysGap.label : KeysGap → String
   | .dependent => "dependent"
 
 /-- **A local fact** (step P17.3, doc/TASK-P17.md S6): one recorded program without keys, with
-the module that recorded it, its class and its immediate cause. A dependent's fact names the
-callee its reason names and has no cause of its own: its class and cause are recomputed from the
-callees' facts (`keysClassify`), never pinned, since a callee gaining keys changes a caller's
-class without editing the caller's module. -/
+the module that recorded it and its typed reason (step P18.1). A dependent's fact names the callee
+its reason names and has no cause of its own: its class and cause are recomputed from the callees'
+facts (`keysClassify`), never pinned, since a callee gaining keys changes a caller's class without
+editing the caller's module. -/
 structure KeysFact where
   name : Name
   module : Name
-  gap : KeysGap
-  /-- The immediate cause; empty for a dependent. -/
-  cause : String
-  /-- For a dependent, the callee its reason names. -/
-  callee : Option Name := none
+  reason : KeysReason
   /-- As `keysEvidenceKinds`. -/
   evidence : Array Bool := #[]
   deriving Inhabited, Repr
+
+/-- The class of a fact. -/
+def KeysFact.gap (f : KeysFact) : KeysGap := f.reason.gap
+
+/-- For a dependent, the callee its reason names. -/
+def KeysFact.callee (f : KeysFact) : Option Name :=
+  match f.reason with
+  | .callee c => some c
+  | _ => none
 
 /-- Whether a fact is local (S6): *inapplicable*, or *missing proof* with its cause. -/
 def KeysFact.isLocal (f : KeysFact) : Bool := f.gap != .dependent
 
 /-- The pin line of a local fact: the declaration, its class, its cause. -/
 def KeysFact.pinLine (f : KeysFact) : String :=
-  s!"{f.name.toString (escape := false)}: {f.gap.label}: {f.cause}"
+  s!"{f.name.toString (escape := false)}: {f.gap.label}: {f.reason.cause}"
 
 /-- The facts of recorded reasons `(module, name, reason)`. -/
-def keysFacts (env : Environment) (recs : Array (Name × Name × String)) :
-    MetaM (Array KeysFact) :=
-  recs.mapM fun (m, n, why) => do
-    let (gap, cause, callee) ← keysGapLocal env n why
-    return { name := n, module := m, gap, cause, callee,
-             evidence := keysEvidenceKinds.map fun k => env.contains (n ++ k) }
+def keysFacts (env : Environment) (recs : Array (Name × Name × KeysReason)) : Array KeysFact :=
+  recs.map fun (m, n, r) =>
+    { name := n, module := m, reason := r,
+      evidence := keysEvidenceKinds.map fun k => env.contains (n ++ k) }
 
 /-- **The classification** (step P15.1 X1, recomputed as step P17.3 S6 asks): every fact, a
 dependent's cause its root's, followed through the callees the facts name (at most as many steps
-as there are facts; a callee without a fact ends the chain as its own cause). Pure: the check
-computes it from the local facts of every module. -/
+as there are facts; a callee without a fact ends the chain). Pure: the check computes it from the
+local facts of every module. -/
 def keysClassify (facts : Array KeysFact) : Array KeysGapEntry :=
   let find (c : Name) := facts.find? (·.name == c)
-  let rec root (fuel : Nat) (c : Name) : Name × String :=
+  let rec root (fuel : Nat) (c : Name) : Name × KeysRoot :=
     match fuel, find c with
-    | 0, _ => (c, "a cycle of callees")
-    | _, none => (c, s!"a callee without a record, `{c}`")
-    | f + 1, some { callee := some c', cause, .. } => if c' == c then (c, cause) else root f c'
-    | _, some { cause, .. } => (c, cause)
+    | 0, _ => (c, .cycle)
+    | _, none => (c, .noRecord c)
+    | f + 1, some fc => match fc.callee with
+      | some c' => if c' == c then (c, .cycle) else root f c'
+      | none => (c, .fact fc.reason)
   let modOf (c : Name) : Name := (find c).map (·.module) |>.getD .anonymous
   facts.map fun f =>
     match f.callee with
     | some c =>
       let (r, rc) := root facts.size c
-      { name := f.name, gap := f.gap, cause := rc, root := r, rootModule := modOf r,
-        evidence := f.evidence }
-    | none => { name := f.name, gap := f.gap, cause := f.cause, root := f.name,
+      { name := f.name, module := f.module, gap := f.gap, rootCause := rc, root := r,
+        rootModule := modOf r, evidence := f.evidence }
+    | none => { name := f.name, module := f.module, gap := f.gap, rootCause := .fact f.reason, root := f.name,
                 rootModule := f.module, evidence := f.evidence }
 
 /-- **The per-module pins of the local facts** (step P17.3, S7; integration rule 2): one file
@@ -1197,76 +1524,89 @@ def keysPinTable (facts : Array KeysFact) : List (String × String) := Id.run do
   return (byFile.toList.map fun (p, ls) => (p, "\n".intercalate (ls.qsort (· < ·)).toList ++ "\n")).mergeSort
     (fun a b => a.1 ≤ b.1)
 
-/-- The recorded reasons of an environment, `(module, name, reason)`: each imported module's own
-entries, and the current module's. -/
-def keysRecords (env : Environment) (current : Bool := true) (imported : Bool := true) :
-    Array (Name × Name × String) := Id.run do
+/-- The records of an environment, `(module, name, record)`: each imported module's own entries,
+and the current module's; one per name, the last recorded (as the map's state has it: a group
+records each unit's lift under both of its lists, `emitKeys`). -/
+def keysRecordEntries (env : Environment) (current : Bool := true) (imported : Bool := true) :
+    Array (Name × Name × KeysRecord) := Id.run do
   let mut out := #[]
   if imported then
     for h : i in [:env.header.moduleNames.size] do
-      for (n, why) in noKeysExt.getModuleEntries env i do
-        out := out.push (env.header.moduleNames[i], n, why)
+      for (n, r) in keysFormExt.getModuleEntries env i do
+        out := out.push (env.header.moduleNames[i], n, r)
   if current then
-    for (n, why) in noKeysExt.getEntries env do
-      out := out.push (env.mainModule, n, why)
-  -- One fact per name, the last recorded (as the map's state has it): a group records each unit's
-  -- lift under both of its lists (`emitKeys`).
-  let mut seen : NameMap (Name × Name × String) := {}
+    for (n, r) in keysFormExt.getEntries env do
+      out := out.push (env.mainModule, n, r)
+  let mut seen : NameMap (Name × Name × KeysRecord) := {}
   for r in out do seen := seen.insert r.2.1 r
   return (seen.toList.map (·.2)).toArray.qsort fun a b => a.2.1.lt b.2.1
 
+/-- The reasons of the lifts without keys, `(module, name, reason)` (step P18.1: from the typed
+records, never from `noKeysExt`'s text). -/
+def keysRecords (env : Environment) (current : Bool := true) (imported : Bool := true) :
+    Array (Name × Name × KeysReason) :=
+  (keysRecordEntries env current imported).filterMap fun (m, n, r) => r.final.map (m, n, ·)
+
 /-- **The inventory** (step P15.1): every recorded program without keys, classified (X1), from
 the local facts (step P17.3). -/
-def keysInventory (env : Environment) : MetaM (Array KeysGapEntry) := do
-  return keysClassify (← keysFacts env (keysRecords env))
+def keysInventory (env : Environment) : Array KeysGapEntry :=
+  keysClassify (keysFacts env (keysRecords env))
 
 /-- **Whether the classification is complete** (step P17.3, Fable's ruling): every dependent's
 chain ends at a local fact, with no cycle. The violations, count-free. -/
 def keysChainGaps (es : Array KeysGapEntry) : Array String :=
   es.filterMap fun e =>
-    if e.gap == .dependent && (e.cause.startsWith "a callee without a record" ||
-        e.cause == "a cycle of callees") then
+    match e.gap, e.rootCause with
+    | .dependent, .noRecord _ | .dependent, .cycle =>
       some s!"`{e.name}` is dependent, but its chain of callees ends at no local fact: {e.cause}"
-    else none
+    | _, _ => none
 
 /-- The cause of an entry as the table shows it: a walk failure with the module that recorded it. -/
 def KeysGapEntry.shownCause (e : KeysGapEntry) : String :=
-  if e.cause == "the walk fails" || e.cause == "a group's proof incomplete" then
-    s!"{e.cause}, in `{e.rootModule}`"
-  else e.cause
+  match e.rootCause with
+  | .fact (.walk ..) | .fact (.incomplete _) => s!"{e.cause}, in `{e.rootModule}`"
+  | _ => e.cause
 
 /-- The inventory as a table: the total, the three classes (summing to the total), the missing
 proofs split by whether they have other evidence, and per cause (a missing proof's own, a
 dependent's root's) the missing and dependent programs and how many of them have each other kind
-of evidence, ordered by dependents, then missing, then name. -/
+of evidence, ordered by dependents, then missing, then name. With `fixture` (step P18.3, G5: the
+step-test modules of the audit inventory), the programs recorded in fixture modules are counted
+apart and marked on their causes' rows, so a change they cause is never read as a regression. -/
 def keysInventoryTable (label : String) (es : Array KeysGapEntry) (rev : Option String := none)
-    (imports : Array Name := #[]) : String := Id.run do
-  let es := es.map fun e => { e with cause := e.shownCause }
-  let count (p : KeysGapEntry → Bool) := (es.filter p).size
-  let ni := count (·.gap == .inapplicable)
-  let nm := count (·.gap == .missing)
-  let nd := count (·.gap == .dependent)
-  let nmo := count fun e => e.gap == .missing && e.hasOther
+    (imports : Array Name := #[]) (fixture : Name → Bool := fun _ => false) : String := Id.run do
+  let es := es.map fun e => (e, e.shownCause)
+  let count (p : KeysGapEntry × String → Bool) := (es.filter p).size
+  let ni := count (·.1.gap == .inapplicable)
+  let nm := count (·.1.gap == .missing)
+  let nd := count (·.1.gap == .dependent)
+  let nmo := count fun (e, _) => e.gap == .missing && e.hasOther
   -- A5: a pinned experiment states its revision; the import set is read off the environment.
   let at_ := match rev with
     | some r => s!"  computed at revision {r}, over the imports {imports.toList}\n"
     | none => ""
+  let fx := es.filter (fixture ·.1.module)
+  let fxLine := if fx.isEmpty then "" else
+    let c (g : KeysGap) := (fx.filter (·.1.gap == g)).size
+    s!"  of which fixtures (step-test modules): {fx.size}: inapplicable {c .inapplicable}, missing proof {c .missing}, dependent {c .dependent}\n"
   let mut out := s!"programs without keys, {label}: {es.size}\n" ++ at_ ++
     s!"  inapplicable {ni}, missing proof {nm}, dependent {nd} (sum {ni + nm + nd})\n" ++
-    s!"  missing proof: with other evidence {nmo}, no other evidence {nm - nmo}\n"
-  let causes := (es.filter (·.gap != .inapplicable)).map (·.cause)
+    s!"  missing proof: with other evidence {nmo}, no other evidence {nm - nmo}\n" ++ fxLine
+  let causes := (es.filter (·.1.gap != .inapplicable)).map (·.2)
   let causes := causes.toList.eraseDups.toArray
   let rows := causes.map fun c =>
-    (c, count (fun e => e.gap == .missing && e.cause == c),
-      count (fun e => e.gap == .dependent && e.cause == c))
+    (c, count (fun (e, c') => e.gap == .missing && c' == c),
+      count (fun (e, c') => e.gap == .dependent && c' == c))
   let rows := rows.qsort fun (c, m, d) (c', m', d') =>
     d > d' || (d == d' && (m > m' || (m == m' && c < c')))
   out := out ++ "  cause: missing + dependent, of which with mono/legal/good/typed\n"
   for (c, m, d) in rows do
-    let ofCause := es.filter fun e => e.gap != .inapplicable && e.cause == c
+    let ofCause := es.filter fun (e, c') => e.gap != .inapplicable && c' == c
     let ev := (List.range keysEvidenceKinds.size).map fun i =>
-      toString (ofCause.filter (·.evidence[i]?.getD false)).size
-    out := out ++ s!"    {c}: {m} + {d}, {"/".intercalate ev}\n"
+      toString (ofCause.filter (·.1.evidence[i]?.getD false)).size
+    let nf := (ofCause.filter (fixture ·.1.module)).size
+    let mark := if nf == 0 then "" else s!" ({nf} in fixtures)"
+    out := out ++ s!"    {c}: {m} + {d}, {"/".intercalate ev}{mark}\n"
   return out
 
 /-- `#logic_keys_inventory "label" at "rev"`: the inventory of the programs without keys in scope, as a
@@ -1282,12 +1622,12 @@ syntax (name := logicKeysInventory) "#logic_keys_inventory " str (" at " str)? (
   let rev := if stx[2].isNone then none else stx[2][1].isStrLit?
   let env ← getEnv
   if stx[3].getNumArgs > 0 then
-    let fs ← liftTermElabM <| keysFacts env (keysRecords env (imported := false))
+    let fs := keysFacts env (keysRecords env (imported := false))
     let lines := (fs.filter (·.isLocal)).map (·.pinLine) |>.qsort (· < ·)
     let body := if lines.isEmpty then " none" else String.join (lines.toList.map ("\n  " ++ ·))
     logInfo m!"local facts of keys at {label}, module {env.mainModule}:{body}"
   else
-    let es ← liftTermElabM <| keysInventory env
+    let es := keysInventory env
     let imports := (env.header.imports.map (·.module)).filter (· != `Init)
     logInfo (keysInventoryTable label es rev imports)
 

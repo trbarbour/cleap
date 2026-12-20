@@ -70,6 +70,17 @@ code: `AuditAll` (`#audit_generated`, `#audit_types`) and `AuditGates` (`#count_
 own commands report having checked must equal the pairs recorded in the inventory (`lake exe coverage`). -/
 def auditJobs : List Name := [`Cleap.Bridge.AuditAll, `Cleap.Bridge.AuditGates]
 
+/-- **The step-test modules whose programs without keys are fixtures** (step P18.3, G5 of
+doc/TASK-P18.md, Fable's ruling D7): modules of `exampleModules` that define programs to exercise a
+key-proof rule or its failure. The coverage tool marks their entries and counts them apart, so a
+change in counts they cause is never read as a regression. One list, by module; no per-declaration
+marker. -/
+def stepTestModules : List Name :=
+  [`Cleap.Bridge.P15Tests, `Cleap.Bridge.P16Tests, `Cleap.Bridge.P17Tests, `Cleap.Bridge.P18Tests]
+
+-- Every step-test module is an example module.
+#guard stepTestModules.all fun m => exampleModules.any (·.1 == m)
+
 /-- **Modules loaded on their own** by the coverage check (H6): each cannot share one environment
 with the rest, for the reason given. Each must contribute no generated name of its own (checked). -/
 def separateModules : List Entry := [
