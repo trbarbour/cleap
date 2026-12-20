@@ -337,6 +337,230 @@ def TableChecker.ofExact {L : RuleLib}
   absentExact _ _ _ := false
   absent_exact hx := absurd hx Bool.false_ne_true
 
+/-! ## R3.4: a checker built root by root, and the sum of two libraries (Fable's ruling 1 on R3, P2)
+
+A `RootChecker` decides, for one root at an input, a certificate with that root (`find`, for a value)
+and an absence certificate with that root (`abs`, value-free, only roots of scope `noResult`), each
+sound and complete. `TableChecker.ofRoots` builds the table checker from it: its single search, its
+listing and its absence search are one fold over the table's roots, so they cohere by construction
+(Q8), its listing has one tree per root (Q9, `ofRoots_nodup`), and it is exact at every input. -/
+
+/-- **A checker by root** (step R3, P2, P3): for each root, a sound and complete search for a
+certificate with that root about a value, and a sound and complete value-free absence search. -/
+structure RootChecker (L : RuleLib) where
+  find : {Γ : Ctx} → {a : Ty} → L.Root → Env Γ → Tm Γ a → Val a → Option L.Cert
+  find_sound : ∀ {Γ : Ctx} {a : Ty} {r : L.Root} {ρ : Env Γ} {e : Tm Γ a} {v : Val a} {c : L.Cert},
+    find r ρ e v = some c → L.root c = r ∧ L.Adm c ρ e v
+  find_complete : ∀ {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {v : Val a} {c : L.Cert},
+    L.Adm c ρ e v → (find (L.root c) ρ e v).isSome = true
+  abs : {Γ : Ctx} → {a : Ty} → L.Root → Env Γ → Tm Γ a → Option L.Cert
+  abs_sound : ∀ {Γ : Ctx} {a : Ty} {r : L.Root} {ρ : Env Γ} {e : Tm Γ a} {c : L.Cert},
+    abs r ρ e = some c → L.root c = r ∧ L.scope r = .noResult ∧ ∀ v, L.Adm c ρ e v
+  abs_complete : ∀ {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {c : L.Cert},
+    L.scope (L.root c) = .noResult → (∀ v, L.Adm c ρ e v) → (abs (L.root c) ρ e).isSome = true
+
+namespace RootChecker
+
+variable {L : RuleLib} (rc : RootChecker L)
+
+/-- A fold over roots whose results carry their root: the roots of the results are the roots that
+gave one, in order, so they have no duplicate where the roots have none (Q9). -/
+theorem nodup_map_root_filterMap {R C : Type} (g : C → R) (f : R → Option C)
+    (hf : ∀ r c, f r = some c → g c = r) :
+    ∀ {l : List R}, l.Nodup → ((l.filterMap f).map g).Nodup
+  | [], _ => List.nodup_nil
+  | r :: l, hl => by
+    have ⟨hr, hl'⟩ := List.nodup_cons.mp hl
+    have ih := nodup_map_root_filterMap g f hf hl'
+    rw [List.filterMap_cons]
+    cases hfr : f r with
+    | none => exact ih
+    | some c =>
+      rw [List.map_cons, List.nodup_cons]
+      refine ⟨fun hm => hr ?_, ih⟩
+      obtain ⟨c', hc', hg⟩ := List.mem_map.mp hm
+      obtain ⟨r', hr', hfr'⟩ := List.mem_filterMap.mp hc'
+      have hrr : r = r' := (hf r c hfr).symm.trans (hg.symm.trans (hf r' c' hfr'))
+      exact hrr ▸ hr'
+
+end RootChecker
+
+/-- **The table checker of a checker by root** (Q8, Q9): the first enabled root, in table order,
+with a certificate; the listing of every enabled root's certificate; the absence search over the
+enabled roots. Exact at every input; the listing is exact. -/
+def TableChecker.ofRoots {L : RuleLib} (rc : RootChecker L) : TableChecker L where
+  check tbl ρ e v := tbl.names.findSome? (rc.find · ρ e v)
+  sound h :=
+    have ⟨r, hr, hf⟩ := List.exists_of_findSome?_eq_some h
+    have ⟨hroot, hadm⟩ := rc.find_sound hf
+    ⟨hroot ▸ hr, hadm⟩
+  exactAt _ _ _ _ := true
+  exact_spec _ h c hc hadm := by
+    have hn := List.findSome?_eq_none_iff.mp h _ hc
+    have hs := rc.find_complete hadm
+    rw [hn] at hs
+    cases hs
+  listAll tbl ρ e v := tbl.names.filterMap (rc.find · ρ e v)
+  list_sound h :=
+    have ⟨r, hr, hf⟩ := List.mem_filterMap.mp h
+    have ⟨hroot, hadm⟩ := rc.find_sound hf
+    ⟨hroot ▸ hr, hadm⟩
+  listExact := true
+  list_exact _ {_ _ tbl ρ e v r} := by
+    constructor
+    · intro hm
+      obtain ⟨c, hc, hcr⟩ := List.mem_map.mp hm
+      obtain ⟨r', hr', hf⟩ := List.mem_filterMap.mp hc
+      have ⟨hroot, hadm⟩ := rc.find_sound hf
+      exact ⟨hcr ▸ hroot ▸ hr', c, hcr, hadm⟩
+    · rintro ⟨hr, c, hcr, hadm⟩
+      have hs := rc.find_complete hadm
+      rw [hcr] at hs
+      cases hf : rc.find r ρ e v with
+      | none => rw [hf] at hs; cases hs
+      | some c' =>
+        exact List.mem_map.mpr ⟨c', List.mem_filterMap.mpr ⟨r, hr, hf⟩, (rc.find_sound hf).1⟩
+  coherent h := List.filterMap_eq_nil_iff.mpr (List.findSome?_eq_none_iff.mp h)
+  absent tbl ρ e := tbl.names.findSome? (rc.abs · ρ e)
+  absent_sound h :=
+    have ⟨r, hr, hf⟩ := List.exists_of_findSome?_eq_some h
+    have ⟨hroot, hsc, hadm⟩ := rc.abs_sound hf
+    ⟨hroot ▸ hr, hroot ▸ hsc, hadm⟩
+  absentExact _ _ _ := true
+  absent_exact _ h c hc hsc hall := by
+    have hn := List.findSome?_eq_none_iff.mp h _ hc
+    have hs := rc.abs_complete hsc hall
+    rw [hn] at hs
+    cases hs
+
+/-- **Q9 for `ofRoots`**: its listing has one tree per root. -/
+theorem TableChecker.ofRoots_nodup {L : RuleLib} (rc : RootChecker L) {Γ : Ctx} {a : Ty}
+    (tbl : Table L.Root) (ρ : Env Γ) (e : Tm Γ a) (v : Val a) :
+    (((TableChecker.ofRoots rc).listAll tbl ρ e v).map L.root).Nodup :=
+  RootChecker.nodup_map_root_filterMap L.root _ (fun _ _ h => (rc.find_sound h).1) tbl.nodup
+
+open Cleap.Bridge.AbsRules (rootCert? rootCert?_sound rootCert?_complete) in
+/-- **Step A1's library, root by root**: `rootCert?` for both searches (its admissibility does not
+read the value, and every root has scope `noResult`). -/
+def libRootChecker : RootChecker libA where
+  find r ρ e _ := rootCert? r ρ e
+  find_sound h := rootCert?_sound h
+  find_complete h := rootCert?_complete h
+  abs r ρ e := rootCert? r ρ e
+  abs_sound h := ⟨(rootCert?_sound h).1, rfl, fun _ => (rootCert?_sound h).2⟩
+  abs_complete _ hall := rootCert?_complete (hall .bot)
+
+/-- **The sum of two libraries** (Fable's ruling 1 on R3, P2): roots and certificates side by side;
+each certificate keeps its library's admissibility, exclusion and scope. -/
+def RuleLib.sum (L₁ L₂ : RuleLib) : RuleLib where
+  Root := L₁.Root ⊕ L₂.Root
+  Cert := L₁.Cert ⊕ L₂.Cert
+  root := Sum.map L₁.root L₂.root
+  roots
+    | .inl c => (L₁.roots c).map .inl
+    | .inr c => (L₂.roots c).map .inr
+  label := Sum.elim L₁.label L₂.label
+  text := Sum.elim L₁.text L₂.text
+  scope := Sum.elim L₁.scope L₂.scope
+  Adm
+    | .inl c, ρ, e, v => L₁.Adm c ρ e v
+    | .inr c, ρ, e, v => L₂.Adm c ρ e v
+  excl {_ _ c _ _ _} h hv := by
+    cases c with
+    | inl c => exact L₁.excl h hv
+    | inr c => exact L₂.excl h hv
+  noResult {_ _ c _ _ _} hs h := by
+    cases c with
+    | inl c => exact L₁.noResult hs h
+    | inr c => exact L₂.noResult hs h
+
+/-- **The sum of two checkers by root**: each root is decided by its library's checker. -/
+def RootChecker.sum {L₁ L₂ : RuleLib} (r₁ : RootChecker L₁) (r₂ : RootChecker L₂) :
+    RootChecker (L₁.sum L₂) where
+  find
+    | .inl r, ρ, e, v => (r₁.find r ρ e v).map .inl
+    | .inr r, ρ, e, v => (r₂.find r ρ e v).map .inr
+  find_sound {_ _ r ρ e v c} h := by
+    cases r with
+    | inl r =>
+      obtain ⟨c₁, hf, rfl⟩ := Option.map_eq_some_iff.mp h
+      exact ⟨congrArg Sum.inl (r₁.find_sound hf).1, (r₁.find_sound hf).2⟩
+    | inr r =>
+      obtain ⟨c₂, hf, rfl⟩ := Option.map_eq_some_iff.mp h
+      exact ⟨congrArg Sum.inr (r₂.find_sound hf).1, (r₂.find_sound hf).2⟩
+  find_complete {_ _ ρ e v c} h := by
+    cases c with
+    | inl c => exact Option.isSome_map.trans (r₁.find_complete h)
+    | inr c => exact Option.isSome_map.trans (r₂.find_complete h)
+  abs
+    | .inl r, ρ, e => (r₁.abs r ρ e).map .inl
+    | .inr r, ρ, e => (r₂.abs r ρ e).map .inr
+  abs_sound {_ _ r ρ e c} h := by
+    cases r with
+    | inl r =>
+      obtain ⟨c₁, hf, rfl⟩ := Option.map_eq_some_iff.mp h
+      exact ⟨congrArg Sum.inl (r₁.abs_sound hf).1, (r₁.abs_sound hf).2.1, (r₁.abs_sound hf).2.2⟩
+    | inr r =>
+      obtain ⟨c₂, hf, rfl⟩ := Option.map_eq_some_iff.mp h
+      exact ⟨congrArg Sum.inr (r₂.abs_sound hf).1, (r₂.abs_sound hf).2.1, (r₂.abs_sound hf).2.2⟩
+  abs_complete {_ _ ρ e c} hs h := by
+    cases c with
+    | inl c => exact Option.isSome_map.trans (r₁.abs_complete hs h)
+    | inr c => exact Option.isSome_map.trans (r₂.abs_complete hs h)
+
+/-- The roots of a sum table from the first library. -/
+def Table.inlPart {R₁ R₂ : Type} (tbl : Table (R₁ ⊕ R₂)) : Table R₁ where
+  names := tbl.names.filterMap Sum.getLeft?
+  nodup := by
+    have h := RootChecker.nodup_map_root_filterMap (Sum.inl : R₁ → R₁ ⊕ R₂) Sum.getLeft?
+      (fun r c hr => by cases r <;> simp_all [Sum.getLeft?]) tbl.nodup
+    exact List.Pairwise.of_map Sum.inl (fun _ _ hne heq => hne (congrArg Sum.inl heq)) h
+
+theorem Table.mem_inlPart {R₁ R₂ : Type} {tbl : Table (R₁ ⊕ R₂)} {r : R₁} :
+    r ∈ tbl.inlPart.names ↔ Sum.inl r ∈ tbl.names := by
+  unfold Table.inlPart
+  simp only [List.mem_filterMap]
+  constructor
+  · rintro ⟨r', hr', hg⟩
+    cases r' with
+    | inl r' => simp only [Sum.getLeft?_inl, Option.some.injEq] at hg; exact hg ▸ hr'
+    | inr _ => simp at hg
+  · intro h; exact ⟨_, h, rfl⟩
+
+/-- Whether a sum table enables a root of the second library. -/
+def Table.hasInr {R₁ R₂ : Type} (tbl : Table (R₁ ⊕ R₂)) : Bool :=
+  tbl.names.any Sum.isRight
+
+/-- **A checker of the first library, lifted to a sum** (a supplied checker keeps its statement over
+step A1's library): it reads the table's first-library roots; it knows the table only where the
+table enables no root of the second library; its listing is not exact; it supplies no absence
+search. -/
+def TableChecker.liftInl {L₁ L₂ : RuleLib} (ck : TableChecker L₁) : TableChecker (L₁.sum L₂) where
+  check tbl ρ e v := (ck.check tbl.inlPart ρ e v).map .inl
+  sound {_ _ tbl ρ e v c} h := by
+    obtain ⟨c₁, hc, rfl⟩ := Option.map_eq_some_iff.mp h
+    exact ⟨Table.mem_inlPart.mp (ck.sound hc).1, (ck.sound hc).2⟩
+  exactAt tbl ρ e v := !tbl.hasInr && ck.exactAt tbl.inlPart ρ e v
+  exact_spec {_ _ tbl ρ e v} hx h c hc hadm := by
+    simp only [Bool.and_eq_true, Bool.not_eq_true'] at hx
+    have hn : ck.check tbl.inlPart ρ e v = none := Option.map_eq_none_iff.mp h
+    cases c with
+    | inl c => exact ck.exact_spec hx.2 hn c (Table.mem_inlPart.mpr hc) hadm
+    | inr c =>
+      have : tbl.hasInr = true := List.any_eq_true.mpr ⟨_, hc, rfl⟩
+      rw [hx.1] at this; cases this
+  listAll tbl ρ e v := ((ck.check tbl.inlPart ρ e v).map Sum.inl).toList
+  list_sound {_ _ tbl ρ e v c} h := by
+    obtain ⟨c₁, hc, rfl⟩ := Option.map_eq_some_iff.mp (Option.mem_toList.mp h)
+    exact ⟨Table.mem_inlPart.mp (ck.sound hc).1, (ck.sound hc).2⟩
+  listExact := false
+  list_exact hx := absurd hx Bool.false_ne_true
+  coherent h := by simp only [h, Option.toList_none]
+  absent _ _ _ := none
+  absent_sound h := nomatch h
+  absentExact _ _ _ := false
+  absent_exact hx := absurd hx Bool.false_ne_true
+
 /-! ## R1.2: the query, its table, the specification derived from it (P2, P3, P4, A2) -/
 
 open Cleap.Bridge.Graph (Binder) in
@@ -505,6 +729,38 @@ def Request.make {t a : Ty} {body : Tm [t] a} (input : Val t) (v : Val a)
     (listAll : Bool := false) : Request body :=
   ⟨input, v, (isTotal_iff v).mp h, direct, listAll⟩
 
+/-- **The value request** (step R3, Q1): is `v` an output at `input`? Its output is decided total
+(`isTotal`), so a client writes values only. -/
+abbrev Request.value {t a : Ty} {body : Tm [t] a} (input : Val t) (v : Val a)
+    (h : isTotal v = true := by rfl)
+    (direct : Option (PLift (¬ Derives (.cons input .nil) body v)) := none)
+    (listAll : Bool := false) : Request body :=
+  Request.make input v h direct listAll
+
+/-- **A witness that the body has a result at an input** (step R3, Q5, P4): a concrete total value
+and its derivation there. An existential in `Prop` is not a reply. -/
+structure Witness {t a : Ty} (body : Tm [t] a) (input : Val t) where
+  v : Val a
+  total : Total v
+  mem : Derives (.cons input .nil) body v
+
+/-- Where a positive reply's witness came from (Q5): supplied with the request. A witness found by a
+round would carry its representation in that round; no round finds one yet. -/
+inductive Provenance where
+  | supplied
+  deriving DecidableEq, Repr
+
+/-- **The absence request** (step R3, Q1): is there any total output at `input`? It has no output
+field; it may carry a witness (Q5), checked by its type. -/
+structure AnyRequest {t a : Ty} (body : Tm [t] a) where
+  input : Val t
+  witness : Option (Witness body input) := none
+
+/-- The absence request at `input`, optionally with a witness that it has a result (Q1). -/
+abbrev Request.any {t a : Ty} {body : Tm [t] a} (input : Val t)
+    (witness : Option (Witness body input) := none) : AnyRequest body :=
+  ⟨input, witness⟩
+
 /-- **The report of one run** (P6): one round of the program `P` in the typing context `S`, named
 by its slice, schedule and index. Its cuts are a function of it, not stored. -/
 structure RunReport {α : Type} (S : TypingCtx) (P : Program α) where
@@ -536,6 +792,103 @@ inductive Knowledge where
   | exact
   | notSupplied
   deriving DecidableEq, Repr
+
+/-! ### The shell common to both requests (Fable's ruling 1 on R3, P1)
+
+Both requests are answered by one shell, generic in the payload at a valuation `E ρ`: the reply at
+the canonical valuation of a total input, or `unattainable`; the run's cuts beside it. Domain
+failure, the payload (which says whether a certificate was found) and the cuts are three things
+apart (Q4), stated once. Only the payload (`Explained`, `AnyExplained`) and its status differ per
+request. -/
+
+/-- **The outcome of a request** (P9; step R2, B11; step R3, P1): a payload at a valuation of the
+domain whose input is the request's; or `unattainable`, where the input is not total, with (when the
+binder has B10's capability) the proof that no valuation of the domain has it. -/
+inductive OutcomeG {t a : Ty} (q : NegQuery t a) (input : Val t) (E : Valuation → Type) : Type where
+  | at (ρ : Valuation) (hρ : q.dom ρ) (hin : q.env 0 ρ = .cons input .nil) (r : E ρ)
+  | unattainable (h : ¬ Total input)
+      (noVal : Option (PLift (¬ ∃ σ, q.dom σ ∧ q.env 0 σ = .cons input .nil)))
+
+/-- **The answer to a request from one run** (P5, P6): the run's cuts, equal to the report's by
+type, beside the outcome. -/
+structure AnswerG {t a : Ty} (q : NegQuery t a) (input : Val t) (E : Valuation → Type) {α : Type}
+    (β : Type) [KicsLean.NonDet α] [KicsLean.Normalize α] [KicsLean.Semantics α β]
+    [KicsLean.Simulates α β] [KicsLean.TermTyping α β] [KicsLean.BranchTerm α β] {P : Program α}
+    (rep : RunReport q.S P) where
+  cuts : List CutEvent
+  cuts_eq : cuts = rep.cuts β
+  outcome : OutcomeG q input E
+
+section Shell
+
+variable {t a : Ty} {q : NegQuery t a} {input : Val t} {E : Valuation → Type}
+  {α β : Type} [KicsLean.NonDet α] [KicsLean.Normalize α] [KicsLean.Semantics α β]
+  [KicsLean.Simulates α β] [KicsLean.TermTyping α β] [KicsLean.BranchTerm α β] {P : Program α}
+
+/-- **Every cut of an answer is an event of the reported round** (P6, T2), for any answer, however
+built: its cuts are the report's by its type. -/
+theorem AnswerG.cuts_stage {rep : RunReport q.S P} (ans : AnswerG q input E β rep) {e : CutEvent}
+    (h : e ∈ ans.cuts) : e.stage = rep.j :=
+  rep.cuts_stage (ans.cuts_eq ▸ h)
+
+variable (q input E) in
+/-- **The reply from one run** (P5): the report's cuts; the payload `f` at the canonical valuation of
+a total input, else `unattainable` (with B10's proof when the binder has the capability).
+
+**The outcome does not depend on the round** (B13; `replyG_outcome_round`): it comes from the
+payload at the input, and the round supplies only the cuts, shown beside it. -/
+def replyG (f : ∀ ρ, q.env 0 ρ = .cons input .nil → E ρ) (rep : RunReport q.S P) :
+    AnswerG q input E β rep where
+  cuts := rep.cuts β
+  cuts_eq := rfl
+  outcome :=
+    if hu : Total input then
+      .at (q.canon input) (q.canon_dom input) (q.canon_env hu) (f _ (q.canon_env hu))
+    else .unattainable hu (q.exhaustive.map fun ex => ⟨q.noVal ex.down hu⟩)
+
+variable (f : ∀ ρ, q.env 0 ρ = .cons input .nil → E ρ)
+
+/-- **A3, the cuts**: the reply's cuts are the reported round's, each at its stage (T2). -/
+theorem replyG_cuts (rep : RunReport q.S P) :
+    (replyG q input E f rep).cuts = rep.cuts β ∧
+      ∀ e ∈ (replyG q input E f rep).cuts, e.stage = rep.j :=
+  ⟨rfl, fun _ h => rep.cuts_stage h⟩
+
+/-- **The outcome does not depend on the round** (R1, B13): two reports, one outcome. -/
+theorem replyG_outcome_round (rep rep' : RunReport q.S P) :
+    (replyG (β := β) q input E f rep).outcome = (replyG (β := β) q input E f rep').outcome :=
+  rfl
+
+/-- **Unattainable exactly at an input that is not total** (P9; Q4, the domain failure). -/
+theorem replyG_unattainable_iff (rep : RunReport q.S P) :
+    (∃ h n, (replyG q input E f rep).outcome = .unattainable h n) ↔ ¬ Total input := by
+  unfold replyG
+  by_cases hu : Total input <;> simp [hu]
+
+/-- **B11**: an unattainable outcome says "no valuation of the domain has this input" exactly when
+the binder has the capability. -/
+theorem replyG_noVal (rep : RunReport q.S P) (hu : ¬ Total input) :
+    (replyG q input E f rep).outcome =
+      .unattainable hu (q.exhaustive.map fun ex => ⟨q.noVal ex.down hu⟩) := by
+  unfold replyG
+  simp [hu]
+
+end Shell
+
+/-- **The status of a payload** (a function of it, not stored): what a user reads, without proofs. -/
+class HasStatus (E : Valuation → Type) (S : outParam Type) where
+  status : {ρ : Valuation} → E ρ → S
+  /-- The status of an input that no valuation of the domain has. -/
+  unattainable : S
+  /-- The status of an input that is not total, where the binder lacks B10's capability. -/
+  notTotal : S
+
+/-- The status of an outcome. -/
+def OutcomeG.status {t a : Ty} {q : NegQuery t a} {input : Val t} {E : Valuation → Type} {S : Type}
+    [HasStatus E S] : OutcomeG q input E → S
+  | .at _ _ _ r => HasStatus.status r
+  | .unattainable _ (some _) => HasStatus.unattainable E
+  | .unattainable _ none => HasStatus.notTotal E
 
 section Answer
 
@@ -577,32 +930,14 @@ structure Explained (ρ : Valuation) where
     r ∈ all.map L.root ↔ r ∈ tbl.names ∧ ∃ c, L.root c = r ∧ L.Adm c (.cons req.input .nil) q.body req.v
   explains : Explains ck q tbl req know tree ρ reply
 
-/-- **The outcome of a request** (P9; step R2, B11): a reply at a valuation of the domain whose
-input is the request's, with its explanation; or `unattainable`, where the input is not total, with
-(when the binder has B10's capability) the proof that no valuation of the domain has it. -/
-inductive Outcome : Type where
-  | at (ρ : Valuation) (hρ : q.dom ρ) (hin : q.env 0 ρ = .cons req.input .nil)
-      (r : Explained ck q tbl req ρ)
-  | unattainable (h : ¬ Total req.input)
-      (noVal : Option (PLift (¬ ∃ σ, q.dom σ ∧ q.env 0 σ = .cons req.input .nil)))
+/-- **The outcome of a value request**: the shell at its payload `Explained`. -/
+abbrev Outcome : Type := OutcomeG q req.input (Explained ck q tbl req)
 
-/-- **The answer to a request from one run** (P5, P6): the run's cuts, equal to the report's by
-type, beside the outcome. -/
-structure Answer {α : Type} (β : Type) [KicsLean.NonDet α] [KicsLean.Normalize α]
+/-- **The answer to a value request from one run**: the shell at its payload `Explained`. -/
+abbrev Answer {α : Type} (β : Type) [KicsLean.NonDet α] [KicsLean.Normalize α]
     [KicsLean.Semantics α β] [KicsLean.Simulates α β] [KicsLean.TermTyping α β]
-    [KicsLean.BranchTerm α β] {P : Program α} (rep : RunReport q.S P) where
-  cuts : List CutEvent
-  cuts_eq : cuts = rep.cuts β
-  outcome : Outcome ck q tbl req
-
-variable {ck q tbl req} in
-/-- **Every cut of an answer is an event of the reported round** (P6, T2), for any answer, however
-built: its cuts are the report's by its type. -/
-theorem Answer.cuts_stage {α β : Type} [KicsLean.NonDet α] [KicsLean.Normalize α]
-    [KicsLean.Semantics α β] [KicsLean.Simulates α β] [KicsLean.TermTyping α β]
-    [KicsLean.BranchTerm α β] {P : Program α} {rep : RunReport q.S P}
-    (ans : Answer ck q tbl req β rep) {e : CutEvent} (h : e ∈ ans.cuts) : e.stage = rep.j :=
-  rep.cuts_stage (ans.cuts_eq ▸ h)
+    [KicsLean.BranchTerm α β] {P : Program α} (rep : RunReport q.S P) : Type :=
+  AnswerG q req.input (Explained ck q tbl req) β rep
 
 /-- The listing a request asks for (B4). -/
 def listing : List L.Cert :=
@@ -684,24 +1019,11 @@ def replyAt (ρ : Valuation) (hin : q.env 0 ρ = .cons req.input .nil) : Explain
           all_exact := listing_exact ck q tbl req
           explains := ⟨rfl, h⟩ }
 
-/-- **The reply** to a request from one run (P5): the report's cuts; the outcome at the canonical
-valuation of a total input, else `unattainable` (with B10's proof when the binder has the
-capability).
-
-**The outcome does not depend on the round** (B13; `reply_outcome_round`): it comes from the checker
-at the input, and the round supplies only the cuts, shown beside it. A search-dependent answer will
-need a stable reference to a branch of the search, and the form "this obligation remains open at
-this cut". -/
+/-- **The reply** to a value request from one run (P5): the shell (`replyG`) at `replyAt`. -/
 def reply {α β : Type} [KicsLean.NonDet α] [KicsLean.Normalize α] [KicsLean.Semantics α β]
     [KicsLean.Simulates α β] [KicsLean.TermTyping α β] [KicsLean.BranchTerm α β]
-    {P : Program α} (rep : RunReport q.S P) : Answer ck q tbl req β rep where
-  cuts := rep.cuts β
-  cuts_eq := rfl
-  outcome :=
-    if hu : Total req.input then
-      .at (q.canon req.input) (q.canon_dom req.input) (q.canon_env hu)
-        (replyAt ck q tbl req (q.canon req.input) (q.canon_env hu))
-    else .unattainable hu (q.exhaustive.map fun ex => ⟨q.noVal ex.down hu⟩)
+    {P : Program α} (rep : RunReport q.S P) : Answer ck q tbl req β rep :=
+  replyG q req.input (Explained ck q tbl req) (replyAt ck q tbl req) rep
 
 end Answer
 
@@ -717,7 +1039,7 @@ the valuation, and the result is witnessed there (a valuation of the domain sati
 theorem certified_rel (hρ : q.dom ρ) {n : {n // n ∈ tbl.names}}
     (h : (q.rules L tbl).holds n ρ req.v) :
     (q.run L tbl).rel req.v ρ ∧
-      Nonempty (Witness (q.spec L tbl) ⟨req.v, 0, fun σ => (q.spec L tbl).negEv σ req.v, Option.none⟩) :=
+      Nonempty (KicsLean.Complement.Witness (q.spec L tbl) ⟨req.v, 0, fun σ => (q.spec L tbl).negEv σ req.v, Option.none⟩) :=
   have hn : (q.spec L tbl).negEv ρ req.v := (q.rules L tbl).sound n ρ req.v h
   ⟨q.run_coversRules L tbl req.v req.obs ρ (KicsLean.NegProjection.public_of_mem _ hρ) hn,
     ⟨⟨ρ, hρ, hn⟩⟩⟩
@@ -749,38 +1071,6 @@ theorem noCertificate_true {know tree} (hex : Explains ck q tbl req know tree ρ
 
 end A3
 
-section A3reply
-
-variable {t a : Ty} {L : RuleLib} (ck : TableChecker L) (q : NegQuery t a) (tbl : Table L.Root)
-  (req : Request q.body)
-  {α β : Type} [KicsLean.NonDet α] [KicsLean.Normalize α] [KicsLean.Semantics α β]
-  [KicsLean.Simulates α β] [KicsLean.TermTyping α β] [KicsLean.BranchTerm α β]
-  {P : Program α}
-
-/-- **A3, the cuts**: the reply's cuts are the reported round's, each at its stage (T2). -/
-theorem reply_cuts (rep : RunReport q.S P) :
-    (reply ck q tbl req rep).cuts = rep.cuts β ∧ ∀ e ∈ (reply ck q tbl req rep).cuts, e.stage = rep.j :=
-  ⟨rfl, fun _ h => rep.cuts_stage h⟩
-
-/-- **The outcome does not depend on the round** (R1, B13): two reports, one outcome. -/
-theorem reply_outcome_round (rep rep' : RunReport q.S P) :
-    (reply ck q tbl req rep).outcome = (reply ck q tbl req rep').outcome :=
-  rfl
-
-/-- **Unattainable exactly at an input that is not total** (P9). -/
-theorem reply_unattainable_iff (rep : RunReport q.S P) :
-    (∃ h n, (reply ck q tbl req rep).outcome = .unattainable h n) ↔ ¬ Total req.input := by
-  unfold reply
-  by_cases hu : Total req.input <;> simp [hu]
-
-/-- **B11**: an unattainable outcome says "no valuation of the domain has this input" exactly when
-the binder has the capability. -/
-theorem reply_noVal (rep : RunReport q.S P) (hu : ¬ Total req.input) :
-    (reply ck q tbl req rep).outcome = .unattainable hu (q.exhaustive.map fun ex => ⟨q.noVal ex.down hu⟩) := by
-  unfold reply
-  simp [hu]
-
-end A3reply
 
 /-! ## The status of an outcome, and its rendering (a function of the outcome, not stored) -/
 
@@ -814,17 +1104,20 @@ exact (`Explained.all_exact`). -/
 def listingOf {C : Type} (asked exact : Bool) (all : List C) : Listing C :=
   if asked then (if exact then .exact all else .inexact all) else .notAsked
 
-/-- The status of an outcome. -/
-def Outcome.status : Outcome ck q tbl req → Status L.Cert
-  | .at _ _ _ r => match r.reply, r.tree, r.know with
-    | .certified _ _ _, some c, _ => .certified c (listingOf req.listAll ck.listExact r.all)
-    | .certified _ _ _, none, _ => .noCertificate
-    | .excluded _ _, _, .exact => .excluded
-    | .excluded _ _, _, .notSupplied => .excludedUnknown
-    | .unanswered (.noRule _), _, _ => .noRule
-    | .unanswered .noCertificate, _, _ => .noCertificate
-  | .unattainable _ (some _) => .unattainable
-  | .unattainable _ none => .notTotal
+/-- The status of a value reply. -/
+def Explained.status {ρ : Valuation} (r : Explained ck q tbl req ρ) : Status L.Cert :=
+  match r.reply, r.tree, r.know with
+  | .certified _ _ _, some c, _ => .certified c (listingOf req.listAll ck.listExact r.all)
+  | .certified _ _ _, none, _ => .noCertificate
+  | .excluded _ _, _, .exact => .excluded
+  | .excluded _ _, _, .notSupplied => .excludedUnknown
+  | .unanswered (.noRule _), _, _ => .noRule
+  | .unanswered .noCertificate, _, _ => .noCertificate
+
+instance : HasStatus (Explained ck q tbl req) (Status L.Cert) where
+  status r := r.status
+  unattainable := .unattainable
+  notTotal := .notTotal
 
 /-- The roots a tree uses below its top that the table does not enable (B3). -/
 def libraryUses (L : RuleLib) (names : List L.Root) (c : L.Cert) : List L.Root :=
@@ -841,8 +1134,9 @@ def Status.render (L : RuleLib) (names : List L.Root) : Status L.Cert → String
     let uses := libraryUses L names c
     let usesTxt := if uses.isEmpty then "" else
       s!"; uses library rules not enabled at the root: {", ".intercalate (uses.map L.label)} (a table selects roots; subproofs come from the library)"
+    -- Q9: one line per root, whatever the listing holds.
     let labels (cs : List L.Cert) : String :=
-      if cs.isEmpty then "none" else ", ".intercalate (cs.map fun c => L.label (L.root c))
+      if cs.isEmpty then "none" else ", ".intercalate ((cs.map L.root).eraseDups.map L.label)
     let allTxt := match all with
       | .notAsked => ""
       | .exact cs => s!"\nrules of the table that apply (exact listing): {labels cs}"
@@ -863,13 +1157,275 @@ def renderCut (e : CutEvent) : String :=
     | .budget => "budget"
   s!"{cause} cut at stage {e.stage}"
 
-/-- **What a user reads of an answer**: the outcome, and beside it the round's cuts. -/
-def Answer.render {α β : Type} [KicsLean.NonDet α] [KicsLean.Normalize α] [KicsLean.Semantics α β]
-    [KicsLean.Simulates α β] [KicsLean.TermTyping α β] [KicsLean.BranchTerm α β]
-    {P : Program α} {rep : RunReport q.S P} (ans : Answer ck q tbl req β rep) : String :=
-  let cuts := if ans.cuts.isEmpty then "none" else ", ".intercalate (ans.cuts.map renderCut)
-  s!"{ans.outcome.status.render L tbl.names}\ncuts of the round, beside the outcome: {cuts}"
-
 end Status
+
+/-! ## R3.1, R3.2: the absence request (Fable's ruling 1 on R3, P3, P4, P5)
+
+The absence request is answered from the value-free absence search alone (`TableChecker.absent`,
+roots of scope *no result*), so a success about one value never ends it (Q3); a supplied witness
+comes first (Q5). A certified absence converts to a certified answer to every value request at the
+same input, with the same tree and cuts (Q2, A1); there is no conversion the other way. -/
+
+/-- **A certified absence** (Q3, P3): an enabled root of scope *no result*, with a certificate
+admissible at every value. -/
+structure Absent (L : RuleLib) (tbl : Table L.Root) {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) where
+  c : L.Cert
+  enabled : L.root c ∈ tbl.names
+  scope : L.scope (L.root c) = .noResult
+  adm : ∀ v, L.Adm c ρ e v
+
+section Absent
+
+variable {L : RuleLib} {tbl : Table L.Root}
+
+/-- **A certified absence excludes every total output** (P3: through the scope's law `noResult`). -/
+theorem Absent.excl {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} (A : Absent L tbl ρ e) :
+    Cleap.Bridge.AbsRules.Excl ρ e :=
+  L.noResult A.scope (A.adm .bot)
+
+/-- **A positive reply and a certified absence never coexist** (P4). -/
+theorem Absent.not_witness {t a : Ty} {body : Tm [t] a} {input : Val t}
+    (A : Absent L tbl (.cons input .nil) body) (w : Witness body input) : False :=
+  A.excl w.v w.total w.mem
+
+/-- **A certified absence holds over every valuation with the input**: the graph is empty there, over
+all private realisations. -/
+theorem Absent.noGraph {t a : Ty} {q : NegQuery t a} {input : Val t}
+    (A : Absent L tbl (.cons input .nil) q.body) {σ : Valuation} (hσ : q.env 0 σ = .cons input .nil)
+    (v : Val a) : ¬ envGraph q.env q.body σ v := fun ⟨hv, hd⟩ =>
+  A.excl v hv (hσ ▸ hd)
+
+end Absent
+
+/-- **A witness is a member of the graph** at every valuation with its input (A2, Q5). -/
+theorem Witness.graph {t a : Ty} {q : NegQuery t a} {input : Val t} (w : Witness q.body input)
+    {σ : Valuation} (hσ : q.env 0 σ = .cons input .nil) : envGraph q.env q.body σ w.v :=
+  ⟨w.total, hσ ▸ w.mem⟩
+
+section AnyAnswer
+
+variable {t a : Ty} {L : RuleLib} (ck : TableChecker L) (q : NegQuery t a) (tbl : Table L.Root)
+  (req : AnyRequest q.body)
+
+/-- **The payload of an absence reply** (Q4, Q5; P3, P4): a certified absence; a positive reply with
+a witness and its provenance; "no rule of scope *no result* applies", where the absence search is
+exact; or "no certificate found", where it is not and returned nothing. -/
+inductive AnyExplained (ρ : Valuation) : Type where
+  | absent (A : Absent L tbl (.cons req.input .nil) q.body)
+  | hasResult (w : Witness q.body req.input) (prov : Provenance)
+  | noRule (hx : ck.absentExact tbl (.cons req.input .nil) q.body = true)
+      (h : ∀ c, L.root c ∈ tbl.names → L.scope (L.root c) = .noResult →
+        ¬ ∀ v, L.Adm c (.cons req.input .nil) q.body v)
+  | noCertificate (hx : ck.absentExact tbl (.cons req.input .nil) q.body = false)
+      (h : ck.absent tbl (.cons req.input .nil) q.body = none)
+
+/-- **The absence reply at a valuation**: the supplied witness first; else the absence search (only
+roots of scope *no result*: Q3); else "no rule applies" where that search is exact, or "no
+certificate found". -/
+def replyAnyAt (ρ : Valuation) : AnyExplained ck q tbl req ρ :=
+  match req.witness with
+  | some w => .hasResult w .supplied
+  | none =>
+    match h : ck.absent tbl (.cons req.input .nil) q.body with
+    | some c => .absent ⟨c, (ck.absent_sound h).1, (ck.absent_sound h).2.1, (ck.absent_sound h).2.2⟩
+    | none =>
+      if hx : ck.absentExact tbl (.cons req.input .nil) q.body = true then
+        .noRule hx (ck.absent_exact hx h)
+      else .noCertificate (Bool.eq_false_iff.mpr hx) h
+
+/-- **The outcome of an absence request**: the shell at its payload `AnyExplained`. -/
+abbrev AnyOutcome : Type := OutcomeG q req.input (AnyExplained ck q tbl req)
+
+/-- **The answer to an absence request from one run**: the shell at its payload `AnyExplained`. -/
+abbrev AnyAnswer {α : Type} (β : Type) [KicsLean.NonDet α] [KicsLean.Normalize α]
+    [KicsLean.Semantics α β] [KicsLean.Simulates α β] [KicsLean.TermTyping α β]
+    [KicsLean.BranchTerm α β] {P : Program α} (rep : RunReport q.S P) : Type :=
+  AnswerG q req.input (AnyExplained ck q tbl req) β rep
+
+/-- **The reply** to an absence request from one run: the shell (`replyG`) at `replyAnyAt`. -/
+def replyAny {α β : Type} [KicsLean.NonDet α] [KicsLean.Normalize α] [KicsLean.Semantics α β]
+    [KicsLean.Simulates α β] [KicsLean.TermTyping α β] [KicsLean.BranchTerm α β]
+    {P : Program α} (rep : RunReport q.S P) : AnyAnswer ck q tbl req β rep :=
+  replyG q req.input (AnyExplained ck q tbl req) (fun ρ _ => replyAnyAt ck q tbl req ρ) rep
+
+variable {ck q tbl req}
+
+/-- **Q3**: a certified absence comes from the absence search, never from a value search. -/
+theorem replyAnyAt_absent {ρ : Valuation} {A : Absent L tbl (.cons req.input .nil) q.body}
+    (h : replyAnyAt ck q tbl req ρ = .absent A) :
+    req.witness = none ∧ ck.absent tbl (.cons req.input .nil) q.body = some A.c := by
+  unfold replyAnyAt at h
+  split at h
+  · cases h
+  · rename_i hw
+    split at h
+    · rename_i c hc
+      cases h
+      exact ⟨hw, hc⟩
+    · split at h <;> cases h
+
+/-- **A supplied witness is the reply** (Q5). -/
+theorem replyAnyAt_witness {ρ : Valuation} {w : Witness q.body req.input}
+    (h : req.witness = some w) : replyAnyAt ck q tbl req ρ = .hasResult w .supplied := by
+  unfold replyAnyAt
+  split
+  · rename_i w' hw'
+    rw [h] at hw'
+    cases hw'
+    rfl
+  · rename_i hw'
+    rw [h] at hw'
+    cases hw'
+
+end AnyAnswer
+
+/-! ### The conversion (Q2, A1): a certified absence answers every value request at its input -/
+
+section Conversion
+
+variable {t a : Ty} {L : RuleLib} {ck : TableChecker L} {q : NegQuery t a} {tbl : Table L.Root}
+  {req : AnyRequest q.body} (vreq : Request q.body) (hin : vreq.input = req.input)
+
+/-- A certified absence as the payload of a value request at the same input: certified, the same
+tree. -/
+def Absent.toExplained (A : Absent L tbl (.cons req.input .nil) q.body) (ρ : Valuation)
+    (hρ : q.env 0 ρ = .cons vreq.input .nil) : Explained ck q tbl vreq ρ :=
+  have hadm : L.Adm A.c (.cons vreq.input .nil) q.body vreq.v := by rw [hin]; exact A.adm vreq.v
+  { reply := .certified ⟨L.root A.c, A.enabled⟩ vreq.obs
+      ⟨A.c, rfl, show L.Adm A.c (q.env 0 ρ) q.body vreq.v by rw [hρ]; exact hadm⟩
+    know := if ck.exactAt tbl (.cons vreq.input .nil) q.body vreq.v then .exact else .notSupplied
+    know_spec := fun hk => by
+      revert hk; split
+      · intro _; assumption
+      · intro hk; cases hk
+    tree := some A.c
+    tree_spec := fun c' hc' => by cases hc'; exact ⟨A.enabled, hadm⟩
+    all := listing ck q tbl vreq
+    all_spec := listing_spec ck q tbl vreq
+    all_exact := listing_exact ck q tbl vreq
+    explains := ⟨A.c, rfl, rfl⟩ }
+
+/-- **The conversion of an outcome**: a certified absence becomes the certified outcome of the value
+request, at the same valuation; any other outcome converts to nothing. -/
+def AnyOutcome.toValue : AnyOutcome ck q tbl req → Option (Outcome ck q tbl vreq)
+  | .at ρ hρ hρin (.absent A) => some (.at ρ hρ (hin ▸ hρin) (Absent.toExplained vreq hin A ρ (hin ▸ hρin)))
+  | _ => none
+
+/-- **A1, the conversion of an answer**: the same cuts beside the converted outcome. -/
+def AnyAnswer.toValue {α β : Type} [KicsLean.NonDet α] [KicsLean.Normalize α]
+    [KicsLean.Semantics α β] [KicsLean.Simulates α β] [KicsLean.TermTyping α β]
+    [KicsLean.BranchTerm α β] {P : Program α} {rep : RunReport q.S P}
+    (ans : AnyAnswer ck q tbl req β rep) : Option (Answer ck q tbl vreq β rep) :=
+  (AnyOutcome.toValue vreq hin ans.outcome).map fun o => ⟨ans.cuts, ans.cuts_eq, o⟩
+
+end Conversion
+
+/-! ### The status of an absence reply, and its rendering -/
+
+/-- What a user reads of an absence reply, without its proofs. -/
+inductive AnyStatus (C V : Type) where
+  | absent (tree : C)
+  | hasResult (v : V)
+  | noRule
+  | noCertificate
+  | unattainable
+  | notTotal
+  deriving DecidableEq, Repr
+
+section AnyStatus
+
+variable {t a : Ty} {L : RuleLib} {ck : TableChecker L} {q : NegQuery t a} {tbl : Table L.Root}
+  {req : AnyRequest q.body}
+
+/-- The status of an absence reply. -/
+def AnyExplained.status {ρ : Valuation} : AnyExplained ck q tbl req ρ → AnyStatus L.Cert (Val a)
+  | .absent A => .absent A.c
+  | .hasResult w _ => .hasResult w.v
+  | .noRule _ _ => .noRule
+  | .noCertificate _ _ => .noCertificate
+
+instance : HasStatus (AnyExplained ck q tbl req) (AnyStatus L.Cert (Val a)) where
+  status r := r.status
+  unattainable := .unattainable
+  notTotal := .notTotal
+
+end AnyStatus
+
+/-- A value as text: a number as a numeral, a pair in parentheses. -/
+def valText : {a : Ty} → Val a → String
+  | _, .bot => "⊥"
+  | _, .zero => "0b"
+  | _, .one => "1b"
+  | _, .pair v w => s!"({valText v}, {valText w})"
+  | _, .nzero => "0"
+  | _, .succ v => natText 1 v
+where
+  /-- `k` successors above `v`. -/
+  natText (k : Nat) : Val .nat → String
+    | .nzero => toString k
+    | .succ v => natText (k + 1) v
+    | .bot => s!"⊥ + {k}"
+
+/-- **The text of an absence status** (Q3: a certified absence is worded *no result*; Q5: a positive
+reply names its value and its provenance). -/
+def AnyStatus.render {V : Type} (L : RuleLib) (names : List L.Root) (text : V → String) :
+    AnyStatus L.Cert V → String
+  | .absent c =>
+    let uses := libraryUses L names c
+    let usesTxt := if uses.isEmpty then "" else
+      s!"; uses library rules not enabled at the root: {", ".intercalate (uses.map L.label)} (a table selects roots; subproofs come from the library)"
+    s!"certified: no result at this input, by the rule {L.label (L.root c)} (tree {L.text c}; every total output excluded){usesTxt}"
+  | .hasResult v => s!"has a result: {text v} (a supplied witness, checked: a total value derived at the input)"
+  | .noRule => "unanswered: no rule of scope \"no result\" in the table applies (the absence search is exact for the table at this input)"
+  | .noCertificate => "unanswered: no certificate of absence found (the absence search returned nothing; its knowledge of the table is not supplied)"
+  | .unattainable => "unattainable: no valuation of the domain has this input"
+  | .notTotal => "unattainable: the input is not total; nothing is offered"
+
+/-! ### A1, A2: what the conversion and a positive reply establish -/
+
+section A1
+
+variable {t a : Ty} {L : RuleLib} {ck : TableChecker L} {q : NegQuery t a} {tbl : Table L.Root}
+  {req : AnyRequest q.body} {vreq : Request q.body} {hin : vreq.input = req.input}
+  {α β : Type} [KicsLean.NonDet α] [KicsLean.Normalize α] [KicsLean.Semantics α β]
+  [KicsLean.Simulates α β] [KicsLean.TermTyping α β] [KicsLean.BranchTerm α β]
+  {P : Program α} {rep : RunReport q.S P}
+
+/-- **A1, soundness of the conversion**: the converted answer has the same cuts; the absence answer
+was certified with a tree, and the converted one is certified with the same tree; the requested
+value is excluded. -/
+theorem AnyAnswer.toValue_sound {ans : AnyAnswer ck q tbl req β rep}
+    {ans' : Answer ck q tbl vreq β rep} (h : ans.toValue vreq hin = some ans') :
+    ans'.cuts = ans.cuts ∧ ∃ c, ans.outcome.status = .absent c ∧
+      ans'.outcome.status =
+        .certified c (listingOf vreq.listAll ck.listExact (listing ck q tbl vreq)) ∧
+      ¬ Derives (.cons vreq.input .nil) q.body vreq.v := by
+  obtain ⟨cuts, ceq, o⟩ := ans
+  unfold AnyAnswer.toValue at h
+  simp only at h
+  cases o with
+  | unattainable => simp [AnyOutcome.toValue] at h
+  | «at» ρ hρ hρin r =>
+    cases r with
+    | absent A =>
+      simp only [AnyOutcome.toValue, Option.map_some, Option.some.injEq] at h
+      subst h
+      refine ⟨rfl, A.c, rfl, rfl, fun hd => A.excl vreq.v vreq.obs ?_⟩
+      rw [← hin]; exact hd
+    | hasResult => simp [AnyOutcome.toValue] at h
+    | noRule => simp [AnyOutcome.toValue] at h
+    | noCertificate => simp [AnyOutcome.toValue] at h
+
+/-- **A converted answer exists exactly where the absence answer is certified.** -/
+theorem AnyAnswer.toValue_isSome {ans : AnyAnswer ck q tbl req β rep} :
+    (ans.toValue vreq hin).isSome = true ↔ ∃ c, ans.outcome.status = .absent c := by
+  obtain ⟨cuts, ceq, o⟩ := ans
+  unfold AnyAnswer.toValue
+  cases o with
+  | unattainable h n => cases n <;> simp [AnyOutcome.toValue, OutcomeG.status, HasStatus.unattainable, HasStatus.notTotal]
+  | «at» ρ hρ hρin r =>
+    cases r <;> simp [AnyOutcome.toValue, OutcomeG.status, HasStatus.status, AnyExplained.status]
+
+end A1
 
 end Cleap.Bridge.NegTable
