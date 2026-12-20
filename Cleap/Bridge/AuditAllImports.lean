@@ -101,6 +101,8 @@ import Cleap.Bridge.LawsDiamond
 import Cleap.Bridge.LetFuelCall
 import Cleap.Bridge.M1Client
 import Cleap.Bridge.M1Tests
+import Cleap.Bridge.M2Client
+import Cleap.Bridge.M2Tests
 import Cleap.Bridge.MissingReadingTests
 import Cleap.Bridge.Mutants
 import Cleap.Bridge.NEG3Complement
@@ -177,6 +179,7 @@ import Cleap.Bridge.TargetCompare
 import Cleap.Bridge.TypingSourceTests
 import Cleap.Bridge.U1Tests
 import Cleap.Bridge.U2Tests
+import Cleap.Bridge.U3Tests
 import Cleap.Bridge.V10Tests
 import Cleap.Bridge.V11Tests
 import Cleap.Bridge.V14Tests
