@@ -47,7 +47,7 @@ rm -rf "$tmp"
 # 2. The audit reports exactly the expected violations, and exits 1.
 lake build AuditFixtures audit >/dev/null
 set +e
-lake exe audit --axiom-free AuditFixtures.AxiomFree AuditFixtures \
+lake -q exe audit --axiom-free AuditFixtures.AxiomFree AuditFixtures \
   >/dev/null 2>/tmp/audit-actual.txt
 rc=$?
 set -e
@@ -59,7 +59,7 @@ diff -u AuditFixtures/expected-audit.txt /tmp/audit-actual.txt \
 #     Classical.choice through a listed root but not itself listed fails, an unknown name on
 #     the list fails, and a stale entry gives a warning. Exit code 1.
 set +e
-lake exe audit --self-test-exceptions --axiom-free AuditFixtures.AxiomFree AuditFixtures \
+lake -q exe audit --self-test-exceptions --axiom-free AuditFixtures.AxiomFree AuditFixtures \
   >/tmp/audit-exc-out.txt 2>&1
 rc=$?
 set -e
@@ -69,7 +69,7 @@ grep '^R9' /tmp/audit-exc-out.txt | diff -u AuditFixtures/expected-exceptions.tx
 
 # 3. Bad arguments exit 2.
 set +e
-lake exe audit --bogus >/dev/null 2>&1
+lake -q exe audit --bogus >/dev/null 2>&1
 rc=$?
 set -e
 [ "$rc" -eq 2 ] || fail "audit exited with $rc on a bad option, expected 2"
@@ -79,7 +79,7 @@ set -e
 #    what it names.
 expect_inventory() {  # $1: case, $2: text the failure must contain
   set +e
-  out=$(lake exe inventory "$scratch" 2>&1)
+  out=$(lake -q exe inventory "$scratch" 2>&1)
   rc=$?
   set -e
   [ "$rc" -eq 1 ] || fail "inventory $1: exited with $rc, expected 1"
@@ -91,7 +91,7 @@ fresh_scratch() {
 }
 scratch=$(mktemp -d)
 fresh_scratch
-lake exe inventory "$scratch" >/dev/null || fail "inventory rejected an unchanged copy of the tree"
+lake -q exe inventory "$scratch" >/dev/null || fail "inventory rejected an unchanged copy of the tree"
 # C1: a new module in no category.
 printf 'import Cleap.Bridge.Encoding\n' > "$scratch/Cleap/Bridge/E4Unlisted.lean"
 expect_inventory C1 "H2: Cleap.Bridge.E4Unlisted is in no category"
@@ -120,7 +120,7 @@ fresh_scratch
 printf 'import Cleap.Meta.Ext\nopen Lean in\nrun_cmd Cleap.Meta.%s .gate #[`forged]\n' "record""Checked" \
   > "$scratch/Cleap/Bridge/E6Forged.lean"
 set +e
-out=$(lake exe inventory "$scratch" 2>&1)
+out=$(lake -q exe inventory "$scratch" 2>&1)
 set -e
 # The new module is also unclassified (H2); the check of writers names it regardless.
 grep -qF "E6: Cleap.Bridge.E6Forged names" <<<"$out" \
@@ -130,14 +130,14 @@ rm -rf "$scratch"
 # 5. The audit's inventory (E4.3, C4, C6), against the built environment: a job that misses modules
 #    fails, naming a generated name and its module; a job that imports a fixture fails.
 set +e
-out=$(lake exe coverage --job Cleap.Bridge.V5Client 2>&1)
+out=$(lake -q exe coverage --job Cleap.Bridge.V5Client 2>&1)
 rc=$?
 set -e
 [ "$rc" -eq 1 ] || fail "coverage accepted a job that misses modules (C4)"
 grep -qF "(recorded in Cleap.Bridge.V7Client) is checked by no audit job" <<<"$out" \
   || fail "coverage did not name a missing generated name of Cleap.Bridge.V7Client (C4)"
 set +e
-out=$(lake exe coverage --job CleapTests 2>&1)
+out=$(lake -q exe coverage --job CleapTests 2>&1)
 rc=$?
 set -e
 [ "$rc" -eq 1 ] || fail "coverage accepted a job that imports a fixture (C6)"
@@ -158,7 +158,7 @@ elab "#e5c1_gen" : command => do
 #e5c1_gen
 LEAN
 set +e
-out=$(lake env lean "$tmp/E5C1.lean" 2>&1)
+out=$(lake -q env lean "$tmp/E5C1.lean" 2>&1)
 rc=$?
 set -e
 [ "$rc" -ne 0 ] || fail "the registration check accepted a generator that leaves a declaration unrecorded (C1)"
@@ -182,7 +182,7 @@ sed 's/^#registration_check command Cleap.Meta.elabLogicTier in$/#registration_c
   Cleap/Bridge/E5Registration.lean | e9_complete > "$tmp/E5C3.lean"
 grep -qF "excluded Cleap.Meta.elabLogicTier" "$tmp/E5C3.lean" || fail "C3: the fixture to remove was not found"
 set +e
-out=$(lake env lean "$tmp/E5C3.lean" 2>&1)
+out=$(lake -q env lean "$tmp/E5C3.lean" 2>&1)
 rc=$?
 set -e
 [ "$rc" -ne 0 ] || fail "#registration_complete accepted an entry point with no fixture (C3)"
@@ -191,7 +191,7 @@ grep -qF "J3: the generator command \`Cleap.Meta.elabLogicTier\` has no registra
 # C3b: a copy of the fixtures that doesn't import one generator module fails, naming the module.
 grep -v '^import Cleap.Bridge.ReachSupp$' Cleap/Bridge/E5Registration.lean | e9_complete > "$tmp/E5C3b.lean"
 set +e
-out=$(lake env lean "$tmp/E5C3b.lean" 2>&1)
+out=$(lake -q env lean "$tmp/E5C3b.lean" 2>&1)
 rc=$?
 set -e
 [ "$rc" -ne 0 ] || fail "#registration_complete accepted fixtures that miss a generator module (C3)"
@@ -200,14 +200,14 @@ grep -qF "J3: the generator module \`Cleap.Bridge.ReachSupp\` is not imported he
 rm -rf "$tmp"
 # C4: the rogue instance's module, scanned on its own, fails, naming the instance.
 set +e
-out=$(lake exe coverage --owner-scan Cleap.Tests.E5RogueInstance 2>&1)
+out=$(lake -q exe coverage --owner-scan Cleap.Tests.E5RogueInstance 2>&1)
 rc=$?
 set -e
 [ "$rc" -eq 1 ] || fail "the owner scan accepted an instance on an owned lift outside its owner (C4)"
 grep -qF "rogueNonDet" <<<"$out" || fail "the owner scan did not name the rogue instance (C4): $out"
 # E10 T5: a bridge-class instance on an owned lift outside the owner's listed bridge part: refused.
 set +e
-out=$(lake exe coverage --owner-scan Cleap.Tests.E10RogueBridge 2>&1)
+out=$(lake -q exe coverage --owner-scan Cleap.Tests.E10RogueBridge 2>&1)
 rc=$?
 set -e
 [ "$rc" -eq 1 ] || fail "the owner scan accepted a bridge-class instance outside the owner's bridge part (E10 T5)"
@@ -217,7 +217,7 @@ grep -qF "rogueHolePair" <<<"$out" || fail "the owner scan did not name the rogu
 # owner's bridge part, in both import orders.
 for m in Cleap.Tests.E11RogueNumber Cleap.Tests.E11ClientAB Cleap.Tests.E11ClientBA; do
   set +e
-  out=$(lake exe coverage --owner-scan "$m" 2>&1)
+  out=$(lake -q exe coverage --owner-scan "$m" 2>&1)
   rc=$?
   set -e
   [ "$rc" -eq 1 ] || fail "the owner scan accepted instances on N.L outside its owner in $m (E11 T1, T2)"
@@ -229,7 +229,7 @@ done
 # T1: the gate job omitted from the jobs, AuditAll (which imports the same gated modules) kept:
 #     coverage fails, naming the unchecked gates and the bypasses no gate job pins.
 set +e
-out=$(lake exe coverage --job Cleap.Bridge.AuditAll 2>&1)
+out=$(lake -q exe coverage --job Cleap.Bridge.AuditAll 2>&1)
 rc=$?
 set -e
 [ "$rc" -eq 1 ] || fail "coverage accepted the jobs without the gate job (T1)"
@@ -239,17 +239,17 @@ grep -qF "gate 6 expected / 0 examined" <<<"$out" || fail "coverage did not coun
 # T2: a fixture with a recorded gate, imported by a job that doesn't run the gate audit: fails (Q2);
 #     the same job with the gate audit passes.
 set +e
-out=$(lake exe coverage --expect Cleap.Tests.E6GateFixture --job Cleap.Tests.E6GateJob 2>&1)
+out=$(lake -q exe coverage --expect Cleap.Tests.E6GateFixture --job Cleap.Tests.E6GateJob 2>&1)
 rc=$?
 set -e
 [ "$rc" -eq 1 ] || fail "coverage accepted a job that imports a gate and doesn't audit it (T2)"
 grep -qF "E6: gate Cleap.Tests.E6GateFixture.e6g.countGate (recorded in Cleap.Tests.E6GateFixture) is checked by no audit job" <<<"$out" \
   || fail "coverage did not name the gate the job imports and doesn't audit (T2): $out"
-lake exe coverage --expect Cleap.Tests.E6GateFixture --job Cleap.Tests.E6GateJobGated >/dev/null \
+lake -q exe coverage --expect Cleap.Tests.E6GateFixture --job Cleap.Tests.E6GateJobGated >/dev/null \
   || fail "coverage rejected the job that does audit the gate (T2's control)"
 # A bypass declared after the gate audit in the job: not covered by the audit's report (Codex, PR 202).
 set +e
-out=$(lake exe coverage --expect Cleap.Tests.E6GateJobLate --job Cleap.Tests.E6GateJobLate 2>&1)
+out=$(lake -q exe coverage --expect Cleap.Tests.E6GateJobLate --job Cleap.Tests.E6GateJobLate 2>&1)
 rc=$?
 set -e
 [ "$rc" -eq 1 ] || fail "coverage accepted a bypass declared after the gate audit"
@@ -271,7 +271,7 @@ elab "#e6t3a_gen" : command => do
 #e6t3a_gen
 LEAN
 set +e
-out=$(lake env lean "$tmp/E6T3a.lean" 2>&1)
+out=$(lake -q env lean "$tmp/E6T3a.lean" 2>&1)
 rc=$?
 set -e
 [ "$rc" -ne 0 ] || fail "the registration check accepted a generated type left out of generatedTypeExt (T3)"
@@ -287,7 +287,7 @@ elab "#e6t3b_gen" : command => do
 #audit_type_decls E6T3b
 LEAN
 set +e
-out=$(lake env lean "$tmp/E6T3b.lean" 2>&1)
+out=$(lake -q env lean "$tmp/E6T3b.lean" 2>&1)
 rc=$?
 set -e
 [ "$rc" -ne 0 ] || fail "the type audit accepted a recorded type whose constructor is not safe (T3)"
@@ -298,7 +298,7 @@ rm -rf "$tmp"
 #    three deliberate bypasses, put where the ordinary jobs are held to it: coverage fails, naming each
 #    (whatever any pin says). Its own run of the gate audit reports them (pinned in the fixture).
 set +e
-out=$(lake exe coverage --expect Cleap.Tests.E7GateBypass 2>&1)
+out=$(lake -q exe coverage --expect Cleap.Tests.E7GateBypass 2>&1)
 rc=$?
 set -e
 [ "$rc" -eq 1 ] || fail "coverage with the ordinary jobs accepted a count-gate bypass (E7 T2)"
@@ -415,7 +415,7 @@ pin=$(ls "$tmp"/pins/keys/*.pin | head -1)
 [ -n "$pin" ] || fail "no keys pin to doctor (P17 acceptance 3)"
 sed -i '1s/: [^:]*$/: a wrong local reason/' "$pin"
 set +e
-out=$(lake exe coverage --pin-root "$tmp/pins" 2>&1)
+out=$(lake -q exe coverage --pin-root "$tmp/pins" 2>&1)
 rc=$?
 set -e
 [ "$rc" -eq 1 ] || fail "coverage accepted a keys pin with a wrong local reason (P17 acceptance 3)"
@@ -427,3 +427,60 @@ echo "test-checks: all checks reject their fixtures"
 ./scripts/check-owner-imports.sh --self-test  # O8 of doc/TASK-B7.md (CO1)
 ./scripts/check-trace.sh --self-test  # integration rule 3 (CT2)
 python3 scripts/gen-e3-company.py --check  # C4 of doc/TASK-E3.md: the company modules match the clients
+
+# CB1 (doc/CHECKS.md): the Lake store pruner keeps exactly the live set, each kept mapping agreeing with the
+# live file; a second run changes nothing; every refusal leaves the store unchanged.
+tmp=$(mktemp -d)
+cb_store() {  # a store with a module, an object file, an executable and one dead entry
+  rm -rf "$tmp/s"; mkdir -p "$tmp/s/outputs/KicsLean" "$tmp/s/artifacts"
+  for a in m.olean m.ilean m.c x.o exe old.olean; do echo "$a" > "$tmp/s/artifacts/$a"; done
+  echo '{"o":["m.olean"],"i":"m.ilean","c":"m.c"}' > "$tmp/s/outputs/KicsLean/mmmm.json"
+  echo '"x.o"' > "$tmp/s/outputs/KicsLean/xxxx.json"
+  echo '"exe"' > "$tmp/s/outputs/KicsLean/eeee.json"
+  echo '{"o":["old.olean"],"i":"m.ilean","c":"m.c"}' > "$tmp/s/outputs/KicsLean/dead.json"
+}
+cb_listing() { (cd "$tmp/s" && find . -type f | sort | xargs cat | sha256sum; find . -type f | sort); }
+cb_live() { { echo '"2025-09-10"'; printf '%s\n' "$@"; } > "$tmp/live.jsonl"; }
+cb_good=('["mmmm",{"o":["m.olean"],"i":"m.ilean","c":"m.c"}]' '["xxxx","x.o"]' '["eeee","exe"]')
+cb_store; cb_live "${cb_good[@]}" "${cb_good[0]}"   # an identical repeated entry is allowed
+python3 scripts/prune-lake-cache.py "$tmp/s" "$tmp/live.jsonl" >/dev/null || fail "CB1: the pruner failed on a good store"
+[ "$(ls "$tmp/s/artifacts" | tr '\n' ' ')" = "exe m.c m.ilean m.olean x.o " ] \
+  || fail "CB1: the pruner kept the wrong artifacts: $(ls "$tmp/s/artifacts" | tr '\n' ' ')"
+[ "$(ls "$tmp/s/outputs/KicsLean" | tr '\n' ' ')" = "eeee.json mmmm.json xxxx.json " ] \
+  || fail "CB1: the pruner kept the wrong mappings"
+before=$(cb_listing)
+out=$(python3 scripts/prune-lake-cache.py "$tmp/s" "$tmp/live.jsonl") || fail "CB1: a second prune failed"
+grep -qF "dropped 0 mappings and 0 artifacts" <<<"$out" || fail "CB1: a second prune dropped something: $out"
+[ "$(cb_listing)" = "$before" ] || fail "CB1: a second prune changed the store"
+cb_refuses() {  # $1: what; the rest: live entries. The prune must exit 1 and leave the store as it was.
+  local what=$1; shift
+  cb_store; [ -n "${CB_EXTRA:-}" ] && eval "$CB_EXTRA"
+  cb_live "$@"; local before; before=$(cb_listing)
+  set +e; python3 scripts/prune-lake-cache.py "$tmp/s" "$tmp/live.jsonl" >/dev/null 2>&1; local rc=$?; set -e
+  [ "$rc" -eq 1 ] || fail "CB1: the pruner accepted $what (exit $rc)"
+  [ "$(cb_listing)" = "$before" ] || fail "CB1: the pruner changed the store although it refused $what"
+}
+cb_refuses "a live file with no mappings"
+cb_refuses "a mapping whose stored outputs differ from the live file's" '["mmmm",{"o":["old.olean"],"i":"m.ilean","c":"m.c"}]'
+cb_refuses "a live entry naming a different artifact than the store" '["xxxx","exe"]'
+cb_refuses "null outputs" '["xxxx",null]'
+cb_refuses "an input listed twice with different outputs" '["xxxx","x.o"]' '["xxxx","exe"]'
+cb_refuses "a live mapping missing from the store" '["nnnn","x.o"]'
+cb_refuses "a path in place of a file name" '["xxxx","../x.o"]'
+cb_refuses "module outputs with an unknown key" '["mmmm",{"o":["m.olean"],"i":"m.ilean","c":"m.c","z":"x.o"}]'
+cb_refuses "module outputs with an empty olean list" '["mmmm",{"o":[],"i":"m.ilean","c":"m.c"}]'
+# Empty outputs: Lake 4.25 writes none (a module always has an olean, ilean and C file; any other target one
+# artifact), so each empty shape is refused (I6 C4).
+cb_refuses "an empty file name as outputs" '["xxxx",""]'
+cb_refuses "an empty object as outputs" '["mmmm",{}]'
+cb_refuses "an empty list as outputs" '["xxxx",[]]'
+cb_refuses "module outputs missing their C file" '["mmmm",{"o":["m.olean"],"i":"m.ilean"}]'
+CB_EXTRA='rm "$tmp/s/artifacts/x.o"' cb_refuses "a live artifact missing from the store" "${cb_good[@]}"
+CB_EXTRA='mkdir -p "$tmp/s/outputs/Other"' cb_refuses "a store with two scopes" "${cb_good[@]}"
+cb_store; { echo '"1999-01-01"'; printf '%s\n' "${cb_good[@]}"; } > "$tmp/live.jsonl"
+set +e; python3 scripts/prune-lake-cache.py "$tmp/s" "$tmp/live.jsonl" >/dev/null 2>&1; rc=$?; set -e
+[ "$rc" -eq 1 ] || fail "CB1: the pruner accepted a live file of another schema version"
+rm -rf "$tmp"
+
+# CB1: verdict equivalence of the Lake store on a scratch package (scripts/test-lake-store.sh, about 10 s).
+./scripts/test-lake-store.sh >/dev/null || fail "test-lake-store.sh failed"
