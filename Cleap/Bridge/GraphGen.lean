@@ -1,7 +1,5 @@
 import Cleap.Meta.PairGen
 import Cleap.Bridge.Graph
-import Cleap.Bridge.GraphPair
-import Cleap.Meta.PairEnvEmit
 
 /-!
 # Cleap.Bridge.GraphGen: the generated graph of one query, in three requests (steps G1.3, G2, G3)
@@ -71,14 +69,16 @@ def baseGraphNames (q : Name) : List Name :=
   [`pubs, `sel, `body, `opened, `graph, `pubsTyped, `pubsNodup].map (q ++ ·)
 
 /-- Adds a generated definition and records it. -/
-def addGenDef (cmd n : Name) (ty val : Expr) : MetaM Unit := do
+def addGenDef (cmd n : Name) (ty val : Expr) (bundle : Bool := false) : MetaM Unit := do
   let ty ← instantiateMVars ty
   let val ← instantiateMVars val
   if ty.hasMVar || val.hasMVar then refuseG cmd m!"internal: `{n}` is not fully determined"
   addDecl (Declaration.defnDecl
     { name := n, levelParams := [], type := ty, value := val, hints := ReducibilityHints.abbrev,
       safety := DefinitionSafety.safe })
-  Cleap.Meta.recordGenerated #[n]
+  -- A bundle packs a proof (rule P): recorded with the theorems; anything else with the
+  -- axiom-free definitions.
+  if bundle then Cleap.Meta.recordGeneratedProofs #[n] else Cleap.Meta.recordGenerated #[n]
   Cleap.Meta.recordDeclOrigin n cmd
 
 /-- Adds a generated theorem and records its origin. -/
@@ -690,19 +690,9 @@ def runCovers (q : Name) (sched? : Option Name) : TermElabM MessageData := do
     added: {made ++ (if cmpAtNew then [q ++ `cmpAt] else []) ++ (if cmpFNew then [q ++ `cmpF] else []) ++
       [gcName, caName]}"
 
-/-! ## G4: a public pair, read by the joint readers (G4.1, G4.2; Fable's ruling 1f)
-
-A query `let p : N × N := free; c &> e` whose one binding is public and is the pair: the joint
-route of `#logic_pair_source` (V11) reads it, and the graph requests build the same readers
-(`Cleap.Meta.PairEnvEmit.jointPartsOf`) and instantiate the reader theorems of
-`Cleap.Bridge.GraphPair`. Nothing about the query is proved by hand. -/
-
-/-- The names of the first request for a public pair. -/
-def pairGraphNames (q : Name) : List Name :=
-  [`sel, `body, `opened, `pub, `env, `envReads, `graph, `pubTyped].map (q ++ ·)
-
-/-- Elaborates a definition from syntax and adds it as a generated one. -/
-def addGenDefT (cmd n : Name) (ty val : Term) : TermElabM Unit := do
+/-- Elaborates a definition from syntax and adds it as a generated one (a bundle when it packs a
+proof). -/
+def addGenDefT (cmd n : Name) (ty val : Term) (bundle : Bool := false) : TermElabM Unit := do
   let t ← Term.withoutErrToSorry do
     let t ← Term.elabType ty
     Term.synthesizeSyntheticMVarsNoPostponing
@@ -711,180 +701,7 @@ def addGenDefT (cmd n : Name) (ty val : Term) : TermElabM Unit := do
     let v ← Term.elabTermEnsuringType val t
     Term.synthesizeSyntheticMVarsNoPostponing
     instantiateMVars v
-  addGenDef cmd n t v
-
-/-- Is this query on the public-pair route (its first request emitted `q.env`)? -/
-def isPairRoute (q : Name) : MetaM Bool := return (← getEnv).contains (q ++ `env)
-
-/-- **`#logic_graph q public p`, for a public pair.** -/
-def runGraphPair (q : Name) (x : Name) (j : Nat) (src : Expr) : TermElabM MessageData := do
-  for n in pairGraphNames q do
-    if (← getEnv).contains n then
-      refuseG graphCmd m!"`{n}` already exists; the generator does not overwrite or reuse it"
-  let jp ← Cleap.Meta.PairEnvEmit.jointPartsOf q
-  unless jp.nb == 1 && j == 0 do
-    refuseG graphCmd m!"a public pair is read only as the one shared binding of the query (step G4): \
-      `{q}` has {jp.nb} shared binding(s)"
-  let root ← allocRoot q j x
-  unless root == jp.root do
-    refuseG graphCmd m!"the joint route reads the pair at {jp.root}, but the lifted program allocated \
-      `{x}` at {root}"
-  let (c, args) ← viewTm src
-  unless c == ``Cleap.Source.Tm.let_ do refuseG graphCmd m!"internal: no leading binder"
-  let B := args[4]!
-  let id (n : Name) : Ident := mkCIdent (q ++ n)
-  let pairTy : Term ← `(Cleap.Source.Ty.pair Cleap.Source.Ty.nat Cleap.Source.Ty.nat)
-  addGenDefT graphCmd (q ++ `sel) (← `(Cleap.Bridge.Graph.Sel)) (← `([⟨0, $pairTy⟩]))
-  addGenDefT graphCmd (q ++ `body) (← `(Cleap.Source.Tm [$pairTy] $pairTy)) (← Lean.Elab.Term.exprToSyntax B)
-  addGenClaim graphCmd (q ++ `opened)
-    (← `(Cleap.Bridge.Graph.OpenAt $(id `sel) $(← Lean.Elab.Term.exprToSyntax src) $(id `body)))
-    (← `(Cleap.Bridge.Graph.OpenAt.pub (Cleap.Bridge.Graph.OpenAt.done _)))
-  addGenDef graphCmd (q ++ `pub) (mkApp (mkConst ``List [0]) (mkConst ``Nat)) (toExpr root)
-  addGenDefT graphCmd (q ++ `env)
-    (← `(Nat → KicsLean.Valuation → Cleap.Source.Env [$pairTy])) jp.env
-  addGenClaim graphCmd (q ++ `envReads)
-    (← `(Cleap.Bridge.Graph.EnvReads (Cleap.Bridge.Graph.iface $(id `pub)) $(id `env)))
-    (← `(Cleap.Bridge.Graph.envReads_real $(jp.real) (by decide)))
-  addGenDefT graphCmd (q ++ `graph) (← `(KicsLean.Graph.Query (Cleap.Source.Val $pairTy)))
-    (← `(Cleap.Bridge.Graph.envQuery (Cleap.Bridge.Graph.iface $(id `pub)) $(id `env)
-      $(id `envReads) $(id `body)))
-  addGenClaim graphCmd (q ++ `pubTyped)
-    (← `($(id `ctx) $(id `pub) = some (KicsLean.Site.data (.prod .nat .nat)))) (← `(by decide))
-  return m!"#logic_graph {q}: 1 public binder, a pair (step G4; the joint route):\n  \
-    {x}: leading unknown 0, root {root}, read by the pair hole (`Cleap.Bridge.Graph.pairAt`)\n\
-    private leading unknowns: []\n\
-    readers: the joint readers of `#logic_pair_source`, keyed by `{q ++ `guard_shape}`; the \
-    environment reads only the public root (`{q ++ `envReads}`)\n\
-    added: {pairGraphNames q}"
-
-/-- The input of the user's statement: the pair `(k, j)`. -/
-def pairInput : TermElabM Term :=
-  `(Cleap.Source.Val.pair (Cleap.Source.Val.ofNat k) (Cleap.Source.Val.ofNat j))
-
-/-- **`#logic_graph_sound q`, for a public pair.** -/
-def runSoundPair (q : Name) : TermElabM MessageData := do
-  let names := [`graphSound, `soundAt, `soundOfGraph].map (q ++ ·)
-  for n in names do
-    if (← getEnv).contains n then
-      refuseG soundCmd m!"`{n}` already exists; the generator does not overwrite or reuse it"
-  let missing := ([`good, `typed].map (q ++ ·)).filter (!(← getEnv).contains ·)
-  unless missing.isEmpty do refuseG soundCmd m!"missing {missing}: the query's generated evidence"
-  let jp ← Cleap.Meta.PairEnvEmit.jointPartsOf q
-  let id (n : Name) : Ident := mkCIdent (q ++ n)
-  let (src, _) ← Cleap.Bridge.Extract.ofDeclWith q
-  addGenClaim soundCmd (q ++ `graphSound)
-    (← `(KicsLean.Graph.GraphSound $(id `graph)
-      (Cleap.Bridge.Graph.CandRep $(id `ctx) $(id `L) Cleap.Bridge.scalarView)))
-    (← `(Cleap.Bridge.Graph.graphSound_of_readers $(id `envReads) $(id `good) $(id `typed)
-      $(jp.hP) $(jp.sG) $(jp.sR)))
-  let u ← pairInput
-  addGenClaim soundCmd (q ++ `soundAt)
-    (← `(∀ (k j : Nat) (σ : KicsLean.Valuation) v, Cleap.Bridge.Graph.pairAt σ $(id `pub) = $u →
-      Cleap.Bridge.Graph.CandRep $(id `ctx) $(id `L) Cleap.Bridge.scalarView σ v →
-      Cleap.Bridge.Graph.selGraph $(id `sel) $(id `body) ($u, ()) v))
-    (← `(fun k j σ v h => Cleap.Bridge.Graph.soundAt_env $(id `envReads)
-      (s := $(id `sel)) (dec := fun σ => (Cleap.Bridge.Graph.pairAt σ $(id `pub), ())) (fun _ => rfl) $(id `graphSound)
-      _ σ v (congrArg (·, ()) h)))
-  addGenClaim soundCmd (q ++ `soundOfGraph)
-    (← `(Cleap.Bridge.SourceSound $(id `ctx) $(← Lean.Elab.Term.exprToSyntax src) Cleap.Bridge.scalarView $(id `L)))
-    (← `(Cleap.Bridge.Graph.sourceSound_of_graphSound_real $(jp.real) $(id `envReads) $(id `graphSound)))
-  return m!"#logic_graph_sound {q}: a public pair at {jp.root}; one application of \
-    `Cleap.Bridge.Graph.graphSound_of_readers` to the joint readers\n\
-    {q ++ `soundOfGraph}: the closed source soundness, by hiding the input \
-    (`sourceSound_of_graphSound_real`)\n\
-    added: {names}"
-
-/-- **`#logic_graph_covers q [at sch]`, for a public pair.** -/
-def runCoversPair (q : Name) (sched? : Option Name) : TermElabM MessageData := do
-  let stated ← Cleap.Meta.statedSchedule q
-  let sched := sched?.getD stated
-  let (gcName, caName) := coverNames q sched stated
-  let cgName := if sched == stated then q ++ `coveredOfGraph else (q ++ `coveredOfGraph_at) ++ sched
-  for n in [gcName, caName, cgName] do
-    if (← getEnv).contains n then
-      refuseG coversCmd m!"`{n}` already exists; the generator does not overwrite or reuse it"
-  let missing := ([`R, `good, `typed, `keyCons, `legal, `bbranching].map (q ++ ·)).filter
-    (!(← getEnv).contains ·)
-  unless missing.isEmpty do
-    refuseG coversCmd m!"missing {missing}: the query's generated discovery evidence"
-  let (res?, leaf?) ← Cleap.Meta.scheduleFacts sched
-  let some hR := res?
-    | refuseG coversCmd m!"the schedule `{sched}` has no registered resource growth \
-        (`Cleap.Bridge.ResourceProgress`, `@[logic_schedule_fact]`): coverage is refused; the graph \
-        and its soundness do not need it"
-  let some hL := leaf?
-    | refuseG coversCmd m!"the schedule `{sched}` has no registered progress of its solver along a \
-        leaf (`@[logic_schedule_fact]`), and the program posts an atom: coverage is refused; the \
-        graph and its soundness do not need it"
-  let jp ← Cleap.Meta.PairEnvEmit.jointPartsOf q
-  let id (n : Name) : Ident := mkCIdent (q ++ n)
-  let (src, _) ← Cleap.Bridge.Extract.ofDeclWith q
-  let schS := mkCIdent sched
-  addGenClaim coversCmd gcName
-    (← `(KicsLean.Graph.GraphCovers
-      (Cleap.Bridge.Graph.Dom $(id `ctx) (Cleap.Bridge.Graph.iface $(id `pub))) $(id `graph)
-      (Cleap.Bridge.Graph.LateRep $(id `ctx) $schS $(id `L) Cleap.Bridge.scalarView)))
-    (← `(Cleap.Bridge.Graph.graphCovers_of_readers $(id `envReads) $schS $(mkCIdent hR) $(mkCIdent hL)
-      $(id `R) $(id `good) $(id `typed) $(id `keyCons) $(id `legal) $(id `bbranching)
-      $(jp.hP)
-      $(jp.sG) $(jp.sR) (Cleap.Bridge.PairEnvJoint.Keeps.of $(jp.cG) $(jp.cR))))
-  let u ← pairInput
-  addGenClaim coversCmd caName
-    (← `(∀ (k j : Nat) v, Cleap.Bridge.Graph.selGraph $(id `sel) $(id `body) ($u, ()) v →
-      ∃ σ, Cleap.Bridge.Graph.Dom $(id `ctx) (Cleap.Bridge.Graph.iface $(id `pub)) σ ∧
-        Cleap.Bridge.Graph.pairAt σ $(id `pub) = $u ∧
-        Cleap.Bridge.Graph.LateRep $(id `ctx) $schS $(id `L) Cleap.Bridge.scalarView σ v))
-    (← `(fun k j v hg => Exists.elim
-      (Cleap.Bridge.Graph.coversAt_env $(id `envReads)
-        (s := $(id `sel)) (dec := fun σ => (Cleap.Bridge.Graph.pairAt σ $(id `pub), ())) (fun _ => rfl)
-        (Cleap.Bridge.Graph.dec_agree $(id `envReads) (fun σ => Cleap.Bridge.Graph.pairAt σ $(id `pub))
-          (fun _ => rfl))
-        $(mkCIdent gcName)
-        (Cleap.Bridge.Graph.dom_of_total $(jp.real) (by decide) (by decide) _
-          (fun σ => Cleap.Bridge.Graph.pairAt σ $(id `pub)) (fun _ => rfl)
-          (Cleap.Source.Total.pair (Cleap.Source.Total.ofNat k) (Cleap.Source.Total.ofNat j)))
-        v hg)
-      (fun σ h => ⟨σ, h.1, congrArg Prod.fst h.2.1, h.2.2⟩)))
-  addGenClaim coversCmd cgName
-    (← `(Cleap.Bridge.Covered $(id `ctx) $schS $(← Lean.Elab.Term.exprToSyntax src) Cleap.Bridge.scalarView $(id `L)))
-    (← `(Cleap.Bridge.Graph.covered_of_graphCovers_real $(jp.real) (by decide) (by decide)
-      $(id `envReads) $(mkCIdent gcName)))
-  return m!"#logic_graph_covers {q} at {sched}: a public pair at {jp.root}; one application of \
-    `Cleap.Bridge.Graph.graphCovers_of_readers` to the joint readers, which keep the valuation \
-    (`Keeps`, M1), from the schedule facts `{hR}` and `{hL}`\n\
-    {cgName}: the closed coverage, by hiding the input (`covered_of_graphCovers_real`)\n\
-    added: {[gcName, caName, cgName]}"
-
-/-- Whether the `j`-th leading `let` of a source term binds a pair. -/
-def leadingIsPair (src : Expr) (j : Nat) : MetaM Bool := do
-  let mut e := src
-  for _ in [0:j] do
-    let (c, args) ← viewTm e
-    unless c == ``Cleap.Source.Tm.let_ do return false
-    e := args.back!
-  let (c, args) ← viewTm e
-  unless c == ``Cleap.Source.Tm.let_ do return false
-  return (← whnf args[1]!).isAppOf ``Cleap.Source.Ty.pair
-
-/-- `#logic_graph` dispatch: a single public pair goes the joint route (G4), the rest G3's. -/
-def runGraphAny (q : Name) (xs : Array Name) : TermElabM MessageData := do
-  let named ← publicPositions q xs
-  let (src, _) ← Cleap.Bridge.Extract.ofDeclWith q
-  -- The type of each leading binder named public: a pair goes the joint route, alone (G4).
-  let mut pairs : List Name := []
-  for (x, j) in named do
-    if ← leadingIsPair src j then pairs := pairs ++ [x]
-  if let [(x, 0)] := named then
-    if pairs == [x] then
-      for n in pairGraphNames q do
-        if (← getEnv).contains n then
-          refuseG graphCmd m!"`{n}` already exists; the generator does not overwrite or reuse it"
-      return ← runGraphPair q x 0 src
-  unless pairs.isEmpty do
-    refuseG graphCmd m!"the public binder(s) {pairs} have pair type: step G4 reads one public pair, \
-      the query's first leading unknown and its only public binder (several named inputs with a pair \
-      among them are G4.6, not done)"
-  runGraph q xs
+  addGenDef cmd n t v bundle
 
 /-! ## The commands -/
 
@@ -910,12 +727,11 @@ def atomically (act : TermElabM MessageData) : Command.CommandElabM Unit :=
     throwError m!"{graphCmd}: name the public binders: `#logic_graph {q} public x …`, each one of \
       the leading unknowns {names.toList.map (·.eraseMacroScopes)} (position decides nothing)"
   let xs := stx[2][1].getArgs.map (·.getId)
-  atomically (runGraphAny q xs)
+  atomically (runGraph q xs)
 
 @[command_elab logicGraphSound] def elabLogicGraphSound : Command.CommandElab := fun stx => do
   let q ← Command.liftTermElabM (queryOf stx[1])
-  atomically do
-    if ← isPairRoute q then runSoundPair q else runSound q
+  atomically (runSound q)
 
 @[command_elab logicGraphCovers] def elabLogicGraphCovers : Command.CommandElab := fun stx => do
   let q ← Command.liftTermElabM (queryOf stx[1])
@@ -924,7 +740,6 @@ def atomically (act : TermElabM MessageData) : Command.CommandElabM Unit :=
       let n ← Command.liftTermElabM
         (realizeGlobalConstNoOverloadWithInfo (TSyntax.mk (ks := `ident) stx[2][1]))
       pure (some n)
-  atomically do
-    if ← isPairRoute q then runCoversPair q sched? else runCovers q sched?
+  atomically (runCovers q sched?)
 
 end Cleap.Bridge.GraphGen

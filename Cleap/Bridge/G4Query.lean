@@ -1,5 +1,6 @@
 import Cleap.Bridge.G4Tutorial
 import Cleap.Bridge.NegReply
+import Audit.Registration
 
 /-!
 # Cleap.Bridge.G4Query: the milestone, a public pair with a positive and a negative request (step G4; T1–T4, T6)
@@ -80,6 +81,74 @@ error: #logic_graph_sound: missing [Cleap.Bridge.G4Query.mixed.pubs,
 -/
 #guard_msgs in
 #logic_graph_sound mixed
+
+/-! ## Criterion 2: registration fixtures for the pair route
+
+The pair route's elaborators live in `Cleap.Bridge.GraphGenPair`, outside the library's generator
+modules, so the registration fixtures of `Cleap/Bridge/E5Registration.lean` do not enumerate them
+(as for `#logic_pair_source`, whose fixture is in `Cleap/Bridge/B8Client.lean`). Each request is
+checked here: everything it adds is recorded. -/
+
+/-- The query of the pair route's fixtures: one public pair, read by the joint readers. -/
+@[logic] def qp : N × N := let p : N × N := free; atom!(2 ≤ p.1) &> p
+
+#logic_pair_source qp
+
+/--
+info: #logic_graph Cleap.Bridge.G4Query.qp: 1 public binder, a pair (step G4; the joint route):
+  p: leading unknown 0, root [0], read by the pair hole (`Cleap.Bridge.Graph.pairAt`)
+private leading unknowns: []
+readers: the joint readers of `#logic_pair_source`, keyed by `Cleap.Bridge.G4Query.qp.guard_shape`; the environment reads only the public root (`Cleap.Bridge.G4Query.qp.envReads`)
+added: [Cleap.Bridge.G4Query.qp.sel,
+ Cleap.Bridge.G4Query.qp.body,
+ Cleap.Bridge.G4Query.qp.opened,
+ Cleap.Bridge.G4Query.qp.pub,
+ Cleap.Bridge.G4Query.qp.env,
+ Cleap.Bridge.G4Query.qp.envReads,
+ Cleap.Bridge.G4Query.qp.graph,
+ Cleap.Bridge.G4Query.qp.pubTyped]
+---
+info: registration: command `Cleap.Bridge.GraphGenPair.elabLogicGraphPair`: recorded 8, types 0, source 0, auxiliaries 0, known 0, remainder 0
+  recorded Cleap.Bridge.G4Query.qp.body (Cleap.Meta.generatedExt)
+  recorded Cleap.Bridge.G4Query.qp.env (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.G4Query.qp.envReads (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.G4Query.qp.graph (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.G4Query.qp.opened (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.G4Query.qp.pub (Cleap.Meta.generatedExt)
+  recorded Cleap.Bridge.G4Query.qp.pubTyped (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.G4Query.qp.sel (Cleap.Meta.generatedExt)
+-/
+#guard_msgs in
+#registration_check command Cleap.Bridge.GraphGenPair.elabLogicGraphPair in
+#logic_graph qp public p
+
+/--
+info: #logic_graph_sound Cleap.Bridge.G4Query.qp: a public pair at [0]; one application of `Cleap.Bridge.Graph.graphSound_of_readers` to the joint readers
+Cleap.Bridge.G4Query.qp.soundOfGraph: the closed source soundness, by hiding the input (`sourceSound_of_graphSound_real`)
+added: [Cleap.Bridge.G4Query.qp.graphSound, Cleap.Bridge.G4Query.qp.soundAt, Cleap.Bridge.G4Query.qp.soundOfGraph]
+---
+info: registration: command `Cleap.Bridge.GraphGenPair.elabLogicGraphSoundPair`: recorded 3, types 0, source 0, auxiliaries 0, known 0, remainder 0
+  recorded Cleap.Bridge.G4Query.qp.graphSound (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.G4Query.qp.soundAt (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.G4Query.qp.soundOfGraph (Cleap.Meta.generatedProofExt)
+-/
+#guard_msgs in
+#registration_check command Cleap.Bridge.GraphGenPair.elabLogicGraphSoundPair in
+#logic_graph_sound qp
+
+/--
+info: #logic_graph_covers Cleap.Bridge.G4Query.qp at Cleap.Bridge.defaultSchedule: a public pair at [0]; one application of `Cleap.Bridge.Graph.graphCovers_of_readers` to the joint readers, which keep the valuation (`Keeps`, M1), from the schedule facts `Cleap.Bridge.defaultSchedule_resource` and `Cleap.Bridge.defaultSchedule_leaf`
+Cleap.Bridge.G4Query.qp.coveredOfGraph: the closed coverage, by hiding the input (`covered_of_graphCovers_real`)
+added: [Cleap.Bridge.G4Query.qp.graphCovers, Cleap.Bridge.G4Query.qp.coversAt, Cleap.Bridge.G4Query.qp.coveredOfGraph]
+---
+info: registration: command `Cleap.Bridge.GraphGenPair.elabLogicGraphCoversPair`: recorded 3, types 0, source 0, auxiliaries 0, known 0, remainder 0
+  recorded Cleap.Bridge.G4Query.qp.coveredOfGraph (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.G4Query.qp.coversAt (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.G4Query.qp.graphCovers (Cleap.Meta.generatedProofExt)
+-/
+#guard_msgs in
+#registration_check command Cleap.Bridge.GraphGenPair.elabLogicGraphCoversPair in
+#logic_graph_covers qp
 
 /-! ## M3, readable -/
 

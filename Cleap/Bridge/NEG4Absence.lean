@@ -62,6 +62,38 @@ inductive AbsRule : {Γ : Ctx} → {a : Ty} → Env Γ → Tm Γ a → Prop wher
       (∀ s, linVal (.cons (fstVal (ρ.get x)) ρ) ts = some s → rel.test (s + k) = false) →
       AbsRule ρ (.guard (.let_ (.fst (.var x)) (.atom rel ts k)) e)
 
+/-- A number's numeral survives refinement (as `Val.num?_le`, proved without `propext`, so that
+the rule's exclusion stays axiom-free). -/
+theorem num_mono : ∀ {a : Ty} {u u' : Val a} {n : Nat}, u ⊑ u' → u.num? = some n → u'.num? = some n := by
+  intro a u u' n h
+  induction h generalizing n with
+  | bot => intro h; cases h
+  | zero => intro h; exact h
+  | one => intro h; exact h
+  | pair _ _ _ _ => intro h; cases h
+  | nzero => intro h; exact h
+  | succ _ ih =>
+    rename_i v w _
+    intro h
+    show Option.map (· + 1) (Val.num? w) = some n
+    change Option.map (· + 1) (Val.num? v) = some n at h
+    cases hv : Val.num? v with
+    | none => rw [hv] at h; cases h
+    | some m => rw [hv] at h; cases h; rw [ih hv]; rfl
+
+/-- An atom's sum survives refinement of the environment (as `linVal_le`, without `propext`). -/
+theorem linVal_mono {Γ : Ctx} {ρ ρ' : Env Γ} (h : Cleap.Source.Env.Le ρ ρ') :
+    ∀ {ts : List (Int × Cleap.Source.Var Γ .nat)} {s : Int}, linVal ρ ts = some s → linVal ρ' ts = some s
+  | [], _, hs => hs
+  | (c, x) :: ts, s, hs => by
+    unfold linVal at hs ⊢
+    cases hx : (ρ.get x).num? with
+    | none => rw [hx] at hs; cases hs
+    | some n =>
+      cases ht : linVal ρ ts with
+      | none => rw [hx, ht] at hs; cases hs
+      | some t => rw [hx, ht] at hs; rw [num_mono (h _ x) hx, linVal_mono h ht]; exact hs
+
 /-- The exclusion of `guardProjAtom`, by inversion: the let-bound value lies below the pair's first
 field, so the atom reads the same sum at the first field, where it is false. -/
 theorem guardProj_excl {Γ : Ctx} {a b c : Ty} {ρ : Env Γ} {rel : Cleap.Source.Rel}
@@ -79,7 +111,7 @@ theorem guardProj_excl {Γ : Ctx} {a b c : Ty} {ρ : Env Γ} {rel : Cleap.Source
       rcases Derives.fst_iff.mp hu with rfl | hp
       · exact .bot
       · exact le_fstVal (Derives.var_iff.mp hp)
-    have hs' := Cleap.Source.linVal_le (ρ := .cons u ρ) (ρ' := .cons (fstVal (ρ.get x)) ρ)
+    have hs' := linVal_mono (ρ := .cons u ρ) (ρ' := .cons (fstVal (ρ.get x)) ρ)
       (fun _ y => by cases y with | here => exact hle | there y => exact Cleap.Source.Le.refl _) hs
     rw [hf s hs'] at ht; cases ht
 
@@ -237,7 +269,7 @@ theorem absent_numGraph {body : Tm [.nat] .nat} {x : Nat}
     (h : absCheck (.cons (Val.ofNat x) .nil) body = true) (v : Val .nat) : ¬ numGraph body x v :=
   fun ⟨hv, hd⟩ => (absCheck_sound h).excl hv hd
 
-/-- info: 'Cleap.Bridge.NEG4Absence.absent_of_check' depends on axioms: [propext] -/
+/-- info: 'Cleap.Bridge.NEG4Absence.absent_of_check' does not depend on any axioms -/
 #guard_msgs in #print axioms absent_of_check
 
 end Cleap.Bridge.NEG4Absence

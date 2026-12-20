@@ -1,10 +1,11 @@
-import Cleap.Bridge.GraphGen
+import Cleap.Bridge.GraphGenPair
 
 /-!
 # Tutorial: a query with a public pair (step G4)
 
 doc/TASK-G4.md, acceptance criterion 3, and T2. The query, its commands and the statements a user
-reads, in one module that imports only the library: no proof about the query, no comparison.
+reads, in one module that imports only the generator's pair route (`Cleap.Bridge.GraphGenPair`): no
+proof about the query, no comparison.
 
 **The query.** `qa` takes a pair of numbers `p` and returns it when its first field is at least 1.
 With `p` public, its graph at the input `(k, j)` holds exactly for the output `(k, j)` when `k ≥ 1`
