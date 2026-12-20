@@ -22,7 +22,7 @@ open Cleap.Source (Obs Val Ty Tm Total)
 
 /-! ## Peano numbers as `nat` (G2) -/
 
-open Cleap.Tests (N)
+open Cleap.Std (N)
 
 /-- The source value of a number. -/
 def encN : N → Val .nat

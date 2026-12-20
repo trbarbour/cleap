@@ -9,12 +9,13 @@ rules with, and that mention no query. Until step E3 they were declared in a tes
 module imported to reach them. They keep their names (H3), so their namespaces don't match this
 module's path (REPORT-E3 lists them).
 
-* `Cleap.Tests.AtomSurface.gn`, `Cleap.Tests.AtomSurface.val`: the ground term of a number, and a
-  coherent valuation from its values at the roots.
+* `Cleap.Std.gn`, `Cleap.Std.val`: the ground term of a number, and a coherent valuation from its
+  values at the roots. Until step E10.5 (doc/TASK-E10.md A8) they were `Cleap.Tests.AtomSurface.gn` and
+  `.val`: generated public statements reach them, so they left the test namespace.
 * `Cleap.Bridge.AtomPaired.coherent_val`, `Cleap.Bridge.AtomPaired.matchesTypeCode_gn`.
 -/
 
-namespace Cleap.Tests.AtomSurface
+namespace Cleap.Std
 
 open KicsLean (GTerm ID)
 
@@ -28,12 +29,12 @@ def val (r : List Nat → GTerm) : ID → GTerm
   | .prog p => r p
   | .arg t i => ((val r i).args[t]?).getD (gn 0)
 
-end Cleap.Tests.AtomSurface
+end Cleap.Std
 
 namespace Cleap.Bridge.AtomPaired
 
 open KicsLean (Coherent)
-open Cleap.Tests.AtomSurface (gn val)
+open Cleap.Std (gn val)
 
 theorem coherent_val (r : List Nat → KicsLean.GTerm) : Coherent (val r) := by
   intro i t h

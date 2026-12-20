@@ -31,9 +31,9 @@ namespace Cleap.Bridge.V14Tests
 
 open KicsLean Cleap.Bridge
 open Cleap.Source (Obs Val Ty Tm Total Derives Env Le)
-open Cleap.Tests (N)
+open Cleap.Std (N)
 open Cleap.Std.N
-open Cleap.Tests.AtomSurface (gn)
+open Cleap.Std (gn)
 
 /-! ## T1: the independent-pair mutant -/
 

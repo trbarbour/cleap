@@ -20,7 +20,7 @@ namespace Cleap.Bridge.B8Refusals
 
 open KicsLean Cleap.Bridge
 open Cleap.Source (Tm Val Ty)
-open Cleap.Tests (N)
+open Cleap.Std (N)
 open Cleap.Bridge.P11Query
 
 /-- `qa`'s context, behind a wall. -/

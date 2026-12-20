@@ -21,7 +21,7 @@ namespace Cleap.Bridge.PairRoute
 
 open KicsLean (Valuation Coherent Supply)
 open Cleap.Source (Tm)
-open Cleap.Tests (N)
+open Cleap.Std (N)
 open Cleap.Bridge.PairCompleteF (CmpF answersA_completeF)
 open Cleap.Bridge.PairComplete (NatOnly)
 

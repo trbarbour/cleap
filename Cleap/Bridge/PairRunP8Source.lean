@@ -26,7 +26,7 @@ view through the registered pair encoding (step P7, `instFaithfulProd` of the nu
 namespace Cleap.Bridge.PairRunP8
 
 open KicsLean Cleap.Bridge Cleap.Source
-open Cleap.Tests.AtomSurface (gn val)
+open Cleap.Std (gn val)
 
 /-- **The specification**: an unknown `x`, `x ≥ 1` (`-x + 1 ≤ 0`), then `(x, x)`. -/
 def cpS : Tm [] (.pair .nat .nat) :=

@@ -17,7 +17,7 @@ excludes the value, read off G4's readable graph (`qa.graph_iff`); it is a reque
 reply.
 -/
 
-open Cleap.Tests (N)
+open Cleap.Std (N)
 open Cleap.Source (Val Total Derives)
 open KicsLean.Complement
 open Cleap.Bridge.NegTable

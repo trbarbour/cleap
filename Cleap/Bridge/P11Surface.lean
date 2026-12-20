@@ -28,7 +28,7 @@ doc/reports/REPORT-P11.md F1.
 namespace Cleap.Bridge.P11Surface
 
 open KicsLean Cleap.Bridge
-open Cleap.Tests (N)
+open Cleap.Std (N)
 open Cleap.Std.N
 
 /-! ## The projection outside an atom operand -/

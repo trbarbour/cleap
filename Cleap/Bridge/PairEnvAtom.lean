@@ -43,7 +43,7 @@ open Cleap.Source (Obs Val Ty Tm Total Derives Env Ctx Var Rel linVal)
 open Cleap.Bridge.PairFrame
 open Cleap.Bridge.PairEnv
 open Cleap.Bridge.PairEnvKit
-open Cleap.Tests (N)
+open Cleap.Std (N)
 
 /-! ## The truth of an atom depends only on its terms' IDs (J3, the second lemma) -/
 

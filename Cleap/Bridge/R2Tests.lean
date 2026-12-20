@@ -24,7 +24,7 @@ doc/TASK-R2.md tests T1–T8; Fable's ruling 1 on R2 (`/mnt/project-files/r2/fab
 * **T8** R1's four faults, with their outcomes (`Cleap/Bridge/R1Tests.lean`).
 -/
 
-open Cleap.Tests (N)
+open Cleap.Std (N)
 open Cleap.Source (Ctx Ty Tm Env Val Total Derives)
 open Cleap.Bridge.AbsRules
 open Cleap.Bridge.NegTable
