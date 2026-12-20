@@ -113,6 +113,8 @@ migrated=(
   # Step NEG4 (doc/TASK-NEG4.md): certified negative answers, absence, the runtime atom.
   'KicsLean/NegCertified.lean' 'Cleap/Bridge/NEG4Absence.lean' 'Cleap/Bridge/NEG4Atom.lean'
   'Cleap/Bridge/NEG4ConflictA.lean' 'Cleap/Bridge/NEG4ConflictB.lean' 'Cleap/Bridge/NEG4Tests.lean'
+  # Step A1 (doc/TASK-A1.md): absence by inversion, a library of rules.
+  'Cleap/Bridge/AbsRules.lean' 'Cleap/Bridge/AbsTests.lean'
 )
 
 pattern='(\bopen\s+Classical\b|(^|[^.[:alnum:]_])classical\b|\bClassical\.(byCases|em|choice)\b)'
