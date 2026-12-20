@@ -334,4 +334,28 @@ against
 #guard_msgs in
 #compare_target t6.graphSound wrong
 
+/-! ## Names of the generated binders (Codex on PR 242)
+
+Public binders named like the statements' own binders (`σ`, `v`, `h0`) get primed names in the user's
+statements instead of being shadowed by the valuation, the result or a hypothesis. -/
+
+set_option linter.unusedVariables false in
+@[logic] def clash : N × N :=
+  let σ : N := free; let v : N × N := free; let h0 : N := free; atom!(σ + h0 ≤ v.1) &> v
+
+#guard_msgs (drop info) in
+#logic_pair_source clash
+#guard_msgs (drop info) in
+#logic_graph clash public σ v h0
+#guard_msgs (drop info) in
+#logic_graph_sound clash
+#guard_msgs (drop info) in
+#logic_graph_covers clash
+
+example : type_of% @clash.soundAt = ∀ (σ' v₁ v₂ h0' : Nat) (σ : Valuation) (v : Val (.pair .nat .nat)),
+    numAt σ [0] = Val.ofNat σ' → pairAt σ [1] = .pair (Val.ofNat v₁) (Val.ofNat v₂) →
+      numAt σ [2] = Val.ofNat h0' → CandRep clash.ctx clash.L scalarView σ v →
+        selGraph clash.sel clash.body
+          (Val.ofNat σ', .pair (Val.ofNat v₁) (Val.ofNat v₂), Val.ofNat h0', ()) v := rfl
+
 end Cleap.Bridge.G7Tests

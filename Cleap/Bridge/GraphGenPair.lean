@@ -294,18 +294,38 @@ def jrBinder (jr : Cleap.Meta.PairEnvEmit.JRoot) : TermElabM Term := do
   let r ← rootTerm jr.root
   if jr.isPair then `(Cleap.Bridge.Graph.pairB $r) else `(Cleap.Bridge.Graph.holeB Cleap.Std.N.L $r)
 
+/-- The names the joint route's statements and proofs bind themselves: the valuation `σ`, the result
+`v`, the hypotheses `h` and `h0`, `h1`, …. A user variable never takes one of them. -/
+def jrReserved (n : Name) : Bool :=
+  match n with
+  | .str .anonymous s => s == "σ" || s == "v" || s == "h" ||
+      (s.startsWith "h" && s.length > 1 && (s.drop 1).all Char.isDigit)
+  | _ => false
+
+/-- A user variable's name: the source name, primed until it is neither reserved (`jrReserved`) nor
+one of `used` (Codex on PR 242: a public binder named `σ` was shadowed by the valuation). -/
+def jrFresh (used : List Name) (n : Name) : Name :=
+  -- The candidates `n`, `n'`, `n''`, … are distinct and only the first can be reserved (no reserved
+  -- name ends in a prime), so among the first `used.length + 2` one is free.
+  go (used.length + 2) n
+where
+  go : Nat → Name → Name
+    | 0, n => n
+    | k + 1, n => if jrReserved n || used.contains n then go k (Name.mkSimple (n.toString ++ "'")) else n
+
 /-- The user's variables for a public binder: two numerals for a pair (`x₁ x₂`), one for a number,
-the input value, and its totality proof. -/
-def jrInput (x : Name) (jr : Cleap.Meta.PairEnvEmit.JRoot) :
+the input value, and its totality proof. The names avoid `used` and the reserved ones. -/
+def jrInput (used : List Name) (x : Name) (jr : Cleap.Meta.PairEnvEmit.JRoot) :
     TermElabM (Array Ident × Term × Term) := do
   let x := x.eraseMacroScopes
   if jr.isPair then
-    let a := mkIdent (Name.mkSimple s!"{x}₁")
-    let b := mkIdent (Name.mkSimple s!"{x}₂")
+    let an := jrFresh used (Name.mkSimple s!"{x}₁")
+    let a := mkIdent an
+    let b := mkIdent (jrFresh (an :: used) (Name.mkSimple s!"{x}₂"))
     return (#[a, b], ← `(Cleap.Source.Val.pair (Cleap.Source.Val.ofNat $a) (Cleap.Source.Val.ofNat $b)),
       ← `(Cleap.Source.Total.pair (Cleap.Source.Total.ofNat $a) (Cleap.Source.Total.ofNat $b)))
   else
-    let a := mkIdent x
+    let a := mkIdent (jrFresh used x)
     return (#[a], ← `(Cleap.Source.Val.ofNat $a), ← `(Cleap.Source.Total.ofNat $a))
 
 /-- A right-nested tuple ending in `()`, or a conjunction ending in `True`, of terms. -/
@@ -437,7 +457,7 @@ def userPieces (pubs : List Cleap.Meta.PairEnvEmit.JRoot) (named : List (Name ×
   let mut ins : List Term := []
   let mut tots : List Term := []
   for ((x, _), jr) in named.zip pubs do
-    let (vs, u, t) ← jrInput x jr
+    let (vs, u, t) ← jrInput (vars.toList.map (·.getId)) x jr
     vars := vars ++ vs
     eqs := eqs ++ [← `($(← jrDec jr) = $u)]
     ins := ins ++ [u]
