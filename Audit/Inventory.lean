@@ -115,6 +115,8 @@ def exampleModules : List Entry := [
     (`Cleap.Bridge.G4Tutorial, "the tutorial of step G4: a query with a public pair, importing only the generator modules (T2)"),
     (`Cleap.Bridge.G5Pair, "the pair tests of step G5 (G5.0, G5.4, B3): a private unknown beside a public pair, by hand"),
     (`Cleap.Bridge.G5Query, "the query tests of step G5 (G5.0-G5.3, T1-T3): a private witness beside a public number"),
+    (`Cleap.Bridge.G6Mixed, "step G6.5 (D3): a number and a pair input in one query, by hand"),
+    (`Cleap.Bridge.G6T2, "step G6 T2: a number binder with a pair result, and a pair binder with a number result, by hand"),
     (`Cleap.Bridge.G6OrderA, "step G6 T1: the graph commands, number route's module imported first"),
     (`Cleap.Bridge.G6OrderB, "step G6 T1: the graph commands, pair route's module imported first"),
     (`Cleap.Bridge.G6Tests, "the tests of step G6 (G6.3, G6.4: owner's bridge part, T3, T4)"),

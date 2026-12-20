@@ -345,40 +345,46 @@ end UserN
 
 /-! ## The pair binder (U3) -/
 
-open Cleap.Bridge.PairEnvKit (HoleScalar) in
-/-- **The pair binder at a root** `p`: footprint `[p]`, decoded by the pair hole (`pairAt`),
-realised by the ground term of the pair above the value. -/
-def pairB (p : List Nat) : Binder (.pair .nat .nat) where
+section Hole
+
+open Cleap.Bridge.PairEnvKit (HoleScalar)
+
+variable (α : Type) {β : Type} [KicsLean.Semantics α β] {a : Ty} [Faithful β a] [HoleScalar α β a]
+
+/-- **The binder of a hole at a root** `p` (U3): footprint `[p]`, decoded by the meaning of the
+hole there (`PairEnv.valOf`), realised by the ground term of the value above (`HoleScalar.top`). One
+instance for every type whose holes realise every value: a pair of numbers (`pairB`), a number read
+by its hole (`Cleap/Bridge/G6Mixed.lean`). -/
+def holeB (p : List Nat) : Binder a where
   foot := [p]
-  Typed S := S p = some (.data (.prod .nat .nat))
-  dec σ := pairAt σ p
+  Typed S := S p = some (.data (HoleScalar.code α))
+  dec σ := Cleap.Bridge.PairEnv.valOf σ (HoleScalar.hole (α := α) (.prog p))
   dec_agree σ τ h := by
-    have e : KicsLean.Semantics.sem σ
-        (KicsLean.NonDet.hole (.prog p) : Prod.L Cleap.Tests.N.L Cleap.Tests.N.L) =
-        KicsLean.Semantics.sem τ (KicsLean.NonDet.hole (.prog p)) :=
-      HoleScalar.sem_hole (α := Prod.L Cleap.Tests.N.L Cleap.Tests.N.L) σ τ (.prog p)
-        (h (.prog p) (by rw [rootOf_eq]; exact List.mem_singleton_self p))
     show Cleap.Bridge.PairEnv.valOf σ _ = Cleap.Bridge.PairEnv.valOf τ _
     unfold Cleap.Bridge.PairEnv.valOf
-    rw [e]
-  set f u := Cleap.Bridge.PairEnvKit.upd f p
-    (HoleScalar.gr (α := Prod.L Cleap.Tests.N.L Cleap.Tests.N.L)
-      (HoleScalar.top (Prod.L Cleap.Tests.N.L Cleap.Tests.N.L) u))
-  set_typed u hp hf := Cleap.Bridge.PairEnvKit.rootsTyped_upd hf hp
-    (HoleScalar.gr_matches (α := Prod.L Cleap.Tests.N.L Cleap.Tests.N.L) _)
+    rw [HoleScalar.sem_hole (α := α) σ τ (.prog p)
+      (h (.prog p) (by rw [rootOf_eq]; exact List.mem_singleton_self p))]
+  set f u := Cleap.Bridge.PairEnvKit.upd f p (HoleScalar.gr (α := α) (HoleScalar.top α u))
+  set_typed u hp hf := Cleap.Bridge.PairEnvKit.rootsTyped_upd hf hp (HoleScalar.gr_matches _)
   dec_set f u hu := by
     have hv : Valuation.ofRoots (Cleap.Bridge.PairEnvKit.upd f p
-        (HoleScalar.gr (α := Prod.L Cleap.Tests.N.L Cleap.Tests.N.L)
-          (HoleScalar.top (Prod.L Cleap.Tests.N.L Cleap.Tests.N.L) u))) (.prog p) =
-        HoleScalar.gr (α := Prod.L Cleap.Tests.N.L Cleap.Tests.N.L)
-          (HoleScalar.top (Prod.L Cleap.Tests.N.L Cleap.Tests.N.L) u) := by
+        (HoleScalar.gr (α := α) (HoleScalar.top α u))) (.prog p) =
+        HoleScalar.gr (α := α) (HoleScalar.top α u) := by
       show Cleap.Bridge.PairEnvKit.upd f p _ p = _
       unfold Cleap.Bridge.PairEnvKit.upd; rw [if_pos rfl]
-    exact (Cleap.Bridge.PairEnvKit.valOf_hole (α := Prod.L Cleap.Tests.N.L Cleap.Tests.N.L) hv).trans
-      (hu.le_eq (HoleScalar.le_top (α := Prod.L Cleap.Tests.N.L Cleap.Tests.N.L) u)).symm
+    exact (Cleap.Bridge.PairEnvKit.valOf_hole (α := α) hv).trans
+      (hu.le_eq (HoleScalar.le_top (α := α) u)).symm
   frame f u q hq := by
     show (if q = p then _ else f q) = f q
     rw [if_neg (fun e => hq (by rw [e]; exact List.mem_singleton_self p))]
+
+end Hole
+
+/-- **The pair binder at a root** `p`: the hole binder of the pair of numbers. Its decoder is `pairAt`
+(by `rfl`), the pair the program reads at `p`. -/
+def pairB (p : List Nat) : Binder (.pair .nat .nat) := holeB (Prod.L Cleap.Tests.N.L Cleap.Tests.N.L) p
+
+theorem pairB_dec (p : List Nat) (σ : Valuation) : (pairB p).dec σ = pairAt σ p := rfl
 
 /-- The binders of the one public pair. -/
 def pairBinders (p : List Nat) : Binders [⟨0, .pair .nat .nat⟩] := (pairB p, ())
@@ -401,7 +407,7 @@ theorem coversAt_pair {S : TypingCtx} {p : List Nat}
   intro v hg
   obtain ⟨σ, hσ, hdec, hr⟩ := coversAt_binders_dec (s := [⟨0, .pair .nat .nat⟩]) hX (pairBinders p)
     (by intro σ; rw [henv σ]; rfl) (fun q hq => by
-      simp [Binders.foot, pairBinders, pairB] at hq; subst hq; exact List.mem_singleton_self _)
+      change q ∈ [p] ++ [] at hq; rw [List.append_nil] at hq; exact hq)
     (show (pairB p).Typed S ∧ True from ⟨hp, trivial⟩)
     (show (∀ q ∈ (pairB p).foot, q ∉ ([] : List (List Nat))) ∧ True from
       ⟨fun _ _ h => (nomatch h), trivial⟩) h (us := (u, ())) (show Total u ∧ True from ⟨hu, trivial⟩) v hg
