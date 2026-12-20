@@ -122,6 +122,8 @@ def exampleModules : List Entry := [
     (`Cleap.Bridge.G8Client, "the client of step G8 (criterion 1): projections in results and two private binders through the public commands, importing only the pair route"),
     (`Cleap.Bridge.G8Privs, "the tests of step G8.3 (C3, C4, T3, T4, H6, H9): two private binders"),
     (`Cleap.Bridge.G8Tests, "the tests of step G8.1 (C1, T1, T2, T5): a projection in a result"),
+    (`Cleap.Bridge.G9Observe, "step G9.5 (C5): what is claimed for a partial pair"),
+    (`Cleap.Bridge.G9Read, "the tests of step G9.1 (C1, T3): a readable theorem for two private witnesses"),
     (`Cleap.Bridge.GeneratedEvidenceTests, ""),
     (`Cleap.Bridge.GuardSupp, ""),
     (`Cleap.Bridge.KxChoice, ""),

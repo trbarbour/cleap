@@ -122,8 +122,9 @@ added: [Cleap.Bridge.G9Read.t3q.graphCovers, Cleap.Bridge.G9Read.t3q.coversAt, C
 #guard_msgs in
 #logic_graph_covers t3q
 
+set_option linter.unusedVariables false in
 /-- **T3**: three existential numbers in binding order, `p₁ p₂` the pair's (shared by both reads of
-`p.1`), then `y`. -/
+`p.1`), then `y`. (`p₂` is bound and unread: the second field is never demanded.) -/
 example : ∀ (x : Nat) (v : Val (.pair .nat .nat)),
     selGraph t3q.sel t3q.body (Val.ofNat x, ()) v ↔
       ∃ p₁ p₂ : Nat, ∃ y : Nat, x ≤ p₁ + y ∧ v = Val.pair (Val.ofNat p₁) (Val.ofNat p₁) :=
@@ -153,6 +154,20 @@ info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: the injected
 #logic_graph regN public p
 
 /--
+info: #logic_graph Cleap.Bridge.G9Read.regN: 1 public binder(s), in source order (step G7; the joint route): p (leading unknown 0, the pair hole on [0], read by `pairAt`)
+private binder: two, independent (both `free`, distinct roots): the number hole on [1], the number hole on [2] (realised together by the simultaneous extension, `realises_privs`; step G8.3)
+readers: the joint readers of `#logic_pair_source`, keyed by `Cleap.Bridge.G9Read.regN.guard_shape`; the environment reads only the public roots (`Cleap.Bridge.G9Read.regN.envReads`)
+regN.graph_iff: at the input p₁, p₂, the result v is in the graph exactly when ∃ y z, p₁ ≤ y + z ∧ v = Val.pair (Val.ofNat y) (Val.ofNat z) (nested existentials in binding order, one per private binder: y, z; step G9.1)
+added: [Cleap.Bridge.G9Read.regN.sel,
+ Cleap.Bridge.G9Read.regN.body,
+ Cleap.Bridge.G9Read.regN.opened,
+ Cleap.Bridge.G9Read.regN.iface,
+ Cleap.Bridge.G9Read.regN.env,
+ Cleap.Bridge.G9Read.regN.envReads,
+ Cleap.Bridge.G9Read.regN.graph,
+ Cleap.Bridge.G9Read.regN.pubTyped,
+ Cleap.Bridge.G9Read.regN.graph_iff]
+---
 info: registration: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: recorded 9, types 0, source 0, auxiliaries 0, known 0, remainder 0
   recorded Cleap.Bridge.G9Read.regN.body (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.G9Read.regN.env (Cleap.Meta.generatedProofExt)

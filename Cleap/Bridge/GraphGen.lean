@@ -760,21 +760,24 @@ def guardProps (δ : Term) (items : List Item) (skip : Option Nat := none) :
 
 /-- The leading private binders of a body (step G9.1): for each `let _ := free`, whether it binds a
 pair of numbers (`some true`), a number (`some false`), or something else (`none`); and the term
-under them. -/
-partial def leadingPrivs (e : Expr) : TermElabM (List (Option Bool) × Expr) := do
-  match ← viewTm? e with
-  | some (``Cleap.Source.Tm.let_, a) =>
-    match ← viewTm? a[3]! with
-    | some (``Cleap.Source.Tm.free, _) =>
-      let ty ← whnf a[1]!
-      let k ← if ← isNatTy ty then pure (some false)
-        else if ty.isAppOfArity ``Cleap.Source.Ty.pair 2 && (← isNatTy ty.appFn!.appArg!) &&
-            (← isNatTy ty.appArg!) then pure (some true)
-        else pure none
-      let (ks, r) ← leadingPrivs a[4]!
-      return (k :: ks, r)
-    | _ => return ([], e)
-  | _ => return ([], e)
+under them. A walk that runs out of fuel refuses (E10's rule). -/
+def leadingPrivsF : Nat → Expr → TermElabM (Except String (List (Option Bool) × Expr))
+  | 0, _ => return .error "a body too deep to read"
+  | n + 1, e => do
+    match ← viewTm? e with
+    | some (``Cleap.Source.Tm.let_, a) =>
+      match ← viewTm? a[3]! with
+      | some (``Cleap.Source.Tm.free, _) =>
+        let ty ← whnf a[1]!
+        let k ← if ← isNatTy ty then pure (some false)
+          else if ty.isAppOfArity ``Cleap.Source.Ty.pair 2 && (← isNatTy ty.appFn!.appArg!) &&
+              (← isNatTy ty.appArg!) then pure (some true)
+          else pure none
+        match ← leadingPrivsF n a[4]! with
+        | .ok (ks, r) => return .ok (k :: ks, r)
+        | .error err => return .error err
+      | _ => return .ok ([], e)
+    | _ => return .ok ([], e)
 
 /-- **`q.graph_iff` with two or more leading private binders** (step G9.1, D1, C1): the nested
 existential in binding order, `∃ y₁ …, ∃ y₂ …, P ∧ v = r`, a private number contributing one number
@@ -785,7 +788,9 @@ readable theorem). `none` when the body does not start with two private binders.
 def emitGraphIffNested (cmd q : Name) (route : GraphRoute) (binders : Array Ident) (input : Term)
     (env : List SVal) (resTy : Expr) (privNames : List Name) (body : Expr) :
     TermElabM (Option (Except String IffForm)) := do
-  let (kinds, _) ← leadingPrivs body
+  let kinds ← match ← leadingPrivsF 100000 body with
+    | .ok (ks, _) => pure ks
+    | .error err => return some (.error err)
   unless kinds.length ≥ 2 do return none
   if kinds.length != privNames.length then
     return some (.error s!"internal: {kinds.length} private binders, {privNames.length} names")
