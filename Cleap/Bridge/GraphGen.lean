@@ -1,5 +1,6 @@
 import Cleap.Meta.PairGen
 import Cleap.Bridge.Graph
+import Cleap.Bridge.Binder
 
 /-!
 # Cleap.Bridge.GraphGen: the generated graph of one query, in three requests (steps G1.3, G2, G3)

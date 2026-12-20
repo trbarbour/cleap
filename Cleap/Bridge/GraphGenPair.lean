@@ -1,5 +1,6 @@
 import Cleap.Bridge.GraphGen
 import Cleap.Bridge.GraphPair
+import Cleap.Bridge.Binder
 import Cleap.Meta.PairEnvEmit
 
 /-!
@@ -72,10 +73,16 @@ def runGraphPair (q : Name) (x : Name) (j : Nat) (src : Expr) : TermElabM Messag
     (← `(Cleap.Bridge.Graph.OpenAt $(id `sel) $(← Lean.Elab.Term.exprToSyntax src) $(id `body)))
     (← `(Cleap.Bridge.Graph.OpenAt.pub (Cleap.Bridge.Graph.OpenAt.done _)))
   addGenDef graphCmd (q ++ `pub) (mkApp (mkConst ``List [0]) (mkConst ``Nat)) (toExpr root)
-  -- `q.env` and `q.graph` are bundles: the realisation carries the pair's `Faithful` instance (whose
-  -- injectivity proof uses `propext`), and the query carries its invariance proof.
+  -- `q.env` and `q.graph` are bundles: the pair hole's reading carries the pair's `Faithful` instance
+  -- (whose injectivity proof uses `propext`), and the query carries its invariance proof. Since step
+  -- G6.3 (Fable's ruling on the owner scan) `q.env` is stated by the pair binder's decoder `pairAt`,
+  -- not by the realisation `Real.env` of the joint readers: the class `HoleScalar` (whose pair
+  -- instance lives in the owner's bridge part) stays out of every registered statement. The joint
+  -- readers' environment is the same by `rfl` (the proofs below rely on it).
   addGenDefT graphCmd (q ++ `env)
-    (← `(Nat → KicsLean.Valuation → Cleap.Source.Env [$pairTy])) jp.env (bundle := true)
+    (← `(Nat → KicsLean.Valuation → Cleap.Source.Env [$pairTy]))
+    (← `(fun _ σ => Cleap.Source.Env.cons (Cleap.Bridge.Graph.pairAt σ $(id `pub)) Cleap.Source.Env.nil))
+    (bundle := true)
   addGenClaim graphCmd (q ++ `envReads)
     (← `(Cleap.Bridge.Graph.EnvReads (Cleap.Bridge.Graph.iface $(id `pub)) $(id `env)))
     (← `(Cleap.Bridge.Graph.envReads_real $(jp.real) (by decide)))
@@ -116,8 +123,8 @@ def runSoundPair (q : Name) : TermElabM MessageData := do
     (← `(∀ (k j : Nat) (σ : KicsLean.Valuation) v, Cleap.Bridge.Graph.pairAt σ $(id `pub) = $u →
       Cleap.Bridge.Graph.CandRep $(id `ctx) $(id `L) Cleap.Bridge.scalarView σ v →
       Cleap.Bridge.Graph.selGraph $(id `sel) $(id `body) ($u, ()) v))
-    (← `(fun k j σ v h => Cleap.Bridge.Graph.soundAt_env $(id `envReads)
-      (s := $(id `sel)) (dec := fun σ => (Cleap.Bridge.Graph.pairAt σ $(id `pub), ())) (fun _ => rfl) $(id `graphSound)
+    (← `(fun k j σ v h => Cleap.Bridge.Graph.soundAt_binders $(id `envReads) (s := $(id `sel))
+      (Cleap.Bridge.Graph.pairBinders $(id `pub)) (fun _ => rfl) $(id `graphSound)
       _ σ v (congrArg (·, ()) h)))
   addGenClaim soundCmd (q ++ `soundOfGraph)
     (← `(Cleap.Bridge.SourceSound $(id `ctx) $(← Lean.Elab.Term.exprToSyntax src) Cleap.Bridge.scalarView $(id `L)))
@@ -168,17 +175,9 @@ def runCoversPair (q : Name) (sched? : Option Name) : TermElabM MessageData := d
       ∃ σ, Cleap.Bridge.Graph.Dom $(id `ctx) (Cleap.Bridge.Graph.iface $(id `pub)) σ ∧
         Cleap.Bridge.Graph.pairAt σ $(id `pub) = $u ∧
         Cleap.Bridge.Graph.LateRep $(id `ctx) $schS $(id `L) Cleap.Bridge.scalarView σ v))
-    (← `(fun k j v hg => Exists.elim
-      (Cleap.Bridge.Graph.coversAt_env $(id `envReads)
-        (s := $(id `sel)) (dec := fun σ => (Cleap.Bridge.Graph.pairAt σ $(id `pub), ())) (fun _ => rfl)
-        (Cleap.Bridge.Graph.dec_agree $(id `envReads) (fun σ => Cleap.Bridge.Graph.pairAt σ $(id `pub))
-          (fun _ => rfl))
-        $(mkCIdent gcName)
-        (Cleap.Bridge.Graph.dom_of_total $(jp.real) (by decide) (by decide) _
-          (fun σ => Cleap.Bridge.Graph.pairAt σ $(id `pub)) (fun _ => rfl)
-          (Cleap.Source.Total.pair (Cleap.Source.Total.ofNat k) (Cleap.Source.Total.ofNat j)))
-        v hg)
-      (fun σ h => ⟨σ, h.1, congrArg Prod.fst h.2.1, h.2.2⟩)))
+    (← `(fun k j v hg => Cleap.Bridge.Graph.coversAt_pair $(id `envReads) (fun _ => rfl)
+      $(id `pubTyped) $(mkCIdent gcName)
+      (Cleap.Source.Total.pair (Cleap.Source.Total.ofNat k) (Cleap.Source.Total.ofNat j)) v hg))
   addGenClaim coversCmd cgName
     (← `(Cleap.Bridge.Covered $(id `ctx) $schS $(← Lean.Elab.Term.exprToSyntax src) Cleap.Bridge.scalarView $(id `L)))
     (← `(Cleap.Bridge.Graph.covered_of_graphCovers_real $(jp.real) (by decide) (by decide)
