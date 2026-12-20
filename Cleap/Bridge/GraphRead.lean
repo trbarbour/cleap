@@ -156,6 +156,8 @@ def Tm.det : {Γ : Ctx} → {a : Ty} → Tm Γ a → Bool
   | _, _, .guard c e => Tm.det c && Tm.det e
   | _, _, .nzero => true
   | _, _, .succ e => Tm.det e
+  -- Step G9 (T2): `failed` derives only `⊥`, the default approximant.
+  | _, _, .failed => true
   | _, _, _ => false
 
 /-- **The approximant** of a term of the fragment (`⊥` outside it). A `let` binds the approximant
@@ -291,6 +293,10 @@ theorem derives_iff_dev {Γ : Ctx} {a : Ty} (t : Tm Γ a) (ht : Tm.det t = true)
   | nzero =>
     intro δ v
     exact Derives.nzero_iff
+  | failed =>
+    intro δ v
+    show _ ↔ v ⊑ .bot
+    rw [Derives.failed_iff, Le.bot_iff]
   | succ e ih =>
     simp only [Tm.det] at ht
     intro δ v

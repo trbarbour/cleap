@@ -1,6 +1,7 @@
 import Cleap.Bridge.GraphGen
 import Cleap.Bridge.GraphPair
 import Cleap.Bridge.GraphPrivs
+import Cleap.Bridge.GraphTele
 import Cleap.Bridge.Binder
 import Cleap.Meta.PairEnvEmit
 import Cleap.Bridge.DetTrack
@@ -434,8 +435,9 @@ def privChoiceOf (m : Nat) (src : Expr) : TermElabM Cleap.Bridge.Graph.PrivChoic
 /-- The joint route of `#logic_graph`, when it applies: `some m` (the number of public binders) for a
 query some of whose leading unknowns or whose result has pair type, other than G4's exact case;
 `none` otherwise (the number route). Refuses by name what the route recognises but does not read: a
-public binder after a private one, a second private unknown (H7). Decided by types only. -/
-def jointRoute? (q : Name) (named : List (Name × Nat)) (src : Expr) : TermElabM (Option Nat) := do
+public binder after a private one. Decided by types only; the private bindings are the joint
+readers' to read or refuse (step G9). -/
+def jointRoute? (_q : Name) (named : List (Name × Nat)) (src : Expr) : TermElabM (Option Nat) := do
   -- The leading unknowns' types, outermost first, and the result type.
   let mut e := src
   let mut tys : Array Expr := #[]
@@ -455,16 +457,10 @@ def jointRoute? (q : Name) (named : List (Name × Nat)) (src : Expr) : TermElabM
     refuseG graphCmd m!"the public binders {named.map (·.1)} are not the query's first leading \
       unknowns: on the joint route (step G7) a public binder after a private one is not read"
   -- Step G8.3 (H6, Fable's ruling): the extension is chosen from the term, before the readers.
-  match ← privChoiceOf m src with
-  | .sequential =>
-    refuseG graphCmd m!"`{q}`: a binding after the private binder(s) reads a private binder (it is \
-      not `free`): the sequential extension is chosen (step G8.3, H6), but the joint readers read \
-      `free` bindings only, so no claim is generated"
-  | .many =>
-    refuseG graphCmd m!"`{q}` has {tys.size - m} private leading unknowns: the joint route reads at \
-      most two private binders after the public ones (step G8.3, H9); a third private unknown is \
-      not read"
-  | _ => pure ()
+  -- Step G9 (D2, D6): neither a dependent binding nor a third private binder is refused here. The
+  -- joint readers decide: they read `free` bindings and the deterministic ones they recognise, and
+  -- refuse anything else as "not recognised" (a refusal is no proof of dependence).
+  let _ ← privChoiceOf m src
   return some m
 
 /-- The user's statement pieces: binders, decoding equations, input tuple, totality. -/
@@ -500,6 +496,21 @@ def jointEnv (pubs : List Cleap.Meta.PairEnvEmit.JRoot) (vars : Array Ident) :
       i := i + 1
   return out
 
+/-- Step G9 (D6): whether the private bindings take the telescope route: a deterministic binding,
+or three or more. -/
+def useTele (privs : List Cleap.Meta.PairEnvEmit.JRoot) : Bool :=
+  privs.any (·.det) || privs.length ≥ 3
+
+/-- Step G9 (D6): the telescope of the private bindings (`Cleap.Bridge.Graph.Tele`), in binding
+order. -/
+def teleTerm (privs : List Cleap.Meta.PairEnvEmit.JRoot) : TermElabM Term := do
+  let mut T ← `(Cleap.Bridge.Graph.Tele.nil)
+  for jr in privs do
+    match jr.detTm with
+    | some (e, pf) => T ← `(Cleap.Bridge.Graph.Tele.det $T $e _ $pf)
+    | none => T ← `(Cleap.Bridge.Graph.Tele.free (α := $(jr.ty)) $T $(← rootTerm jr.root))
+  return T
+
 /-- **`#logic_graph q public x …`, on the joint route** (G7.2, G7.3). -/
 def runGraphJoint (q : Name) (named : List (Name × Nat)) (src : Expr) : TermElabM Report := do
   for n in jointGraphNames q do
@@ -507,16 +518,19 @@ def runGraphJoint (q : Name) (named : List (Name × Nat)) (src : Expr) : TermEla
       refuseG graphCmd m!"`{n}` already exists; the generator does not overwrite or reuse it"
   let jp ← jointPartsFor graphCmd q
   let m := named.length
-  unless jp.nb == m || jp.nb == m + 1 || jp.nb == m + 2 do
+  unless m ≤ jp.nb do
     refuseG graphCmd m!"internal: the joint readers realise {jp.nb} binding(s) for {m} public binder(s)"
-  -- Step G8.3 (H5): two private binders are independent only on distinct roots; checked here, by
-  -- name, before anything is declared.
-  if let (some j₁, some j₂) := (jp.binds[m]?, jp.binds[m + 1]?) then
-    let (r₁, r₂) : List Nat × List Nat := (j₁.root, j₂.root)
-    if r₁ == r₂ then
-      refuseG graphCmd m!"the two private binders of `{q}` share the root {r₁}: the simultaneous \
-        extension (step G8.3, H5) needs distinct roots"
-  let privs : PrivExt := if jp.nb == m then .none else if jp.nb == m + 1 then .one else .simultaneous
+  -- Step G8.3 (H5), G9.4 (D6): the private `free` binders are independent only on pairwise
+  -- distinct roots; checked here, by name, before anything is declared.
+  let privJ := jp.binds.toList.drop m
+  let freeRoots := (privJ.filter (!·.det)).map (·.root)
+  for (r, i) in freeRoots.zipIdx do
+    if (freeRoots.drop (i + 1)).contains r then
+      refuseG graphCmd m!"two private binders of `{q}` share the root {r}: the simultaneous \
+        extension (steps G8.3, G9.4) needs distinct roots"
+  let privs : PrivExt :=
+    if useTele privJ then .telescope (privJ.map fun jr => if jr.det then "det" else "free")
+    else if jp.nb == m then .none else if jp.nb == m + 1 then .one else .simultaneous
   for ((x, j), jr) in named.zip (jp.binds.toList.take m) do
     let root ← allocRoot q j x
     unless root == jr.root do
@@ -584,7 +598,12 @@ def runGraphJoint (q : Name) (named : List (Name × Nat)) (src : Expr) : TermEla
   let iffNames := if iffR matches .ok _ then [q ++ `graph_iff] else []
   let holeText (jr : Cleap.Meta.PairEnvEmit.JRoot) : MessageData :=
     m!"the {if jr.isPair then "pair" else "number"} hole on {jr.root}"
-  let privText := match jp.binds[m]?, jp.binds[m + 1]? with
+  let teleText : MessageData := MessageData.joinSep (privJ.map fun jr =>
+    if jr.det then m!"a deterministic binding (its one value, `Real.det`)" else holeText jr) ", "
+  let privText := if useTele privJ then
+      m!"{privJ.length}, as one telescope in binding order: {teleText} (realised by \
+        `realises_tele`: the free values on distinct roots in one merge; step G9)"
+    else match jp.binds[m]?, jp.binds[m + 1]? with
     | none, _ => m!"none"
     | some jr, none => m!"one, {holeText jr} (realised by the extension rule, `realises_priv`)"
     | some j₁, some j₂ => m!"two, independent (both `free`, distinct roots): {holeText j₁}, \
@@ -621,7 +640,10 @@ def runSoundJoint (q : Name) (m : Nat) : TermElabM Report := do
   let missing := ([`good, `typed].map (q ++ ·)).filter (!(← getEnv).contains ·)
   unless missing.isEmpty do refuseG soundCmd m!"missing {missing}: the query's generated evidence"
   let id (n : Name) : Ident := mkCIdent (q ++ n)
-  let gsPf ← match privs with
+  let gsPf ← if useTele privs then
+      `(Cleap.Bridge.Graph.graphSound_of_readers_tele $(id `envReads) $(← teleTerm privs) $(id `good)
+        $(id `typed) $(jp.hP) $(jp.sG) $(jp.sR))
+    else match privs with
     | [] => `(Cleap.Bridge.Graph.graphSound_of_readers $(id `envReads) $(id `good) $(id `typed)
         $(jp.hP) $(jp.sG) $(jp.sR))
     | [jr] => `(Cleap.Bridge.Graph.graphSound_of_readers_priv (α' := $(jr.ty))
@@ -666,7 +688,7 @@ def runSoundJoint (q : Name) (m : Nat) : TermElabM Report := do
     short := m!"#logic_graph_sound {q}:\n  {← declText (q ++ `soundAt)}: at each public \
       input, every result the search represents is in the graph; it holds at every schedule" ++ readLine ++ closedLine,
     long := m!"#logic_graph_sound {q}: the joint route, {m} public binder(s); one application of \
-    `Cleap.Bridge.Graph.{match privs.length with | 0 => "graphSound_of_readers" | 1 => "graphSound_of_readers_priv" | _ => "graphSound_of_readers_privs"}` \
+    `Cleap.Bridge.Graph.{if useTele privs then "graphSound_of_readers_tele" else match privs.length with | 0 => "graphSound_of_readers" | 1 => "graphSound_of_readers_priv" | _ => "graphSound_of_readers_privs"}` \
     to the joint readers; the user's statement by D2 (`soundAt_binders`)" ++ readLine ++ closedLine ++
     m!"\nadded: {names ++ (read?.map (·.1)).toList}" }
 
@@ -697,7 +719,14 @@ def runCoversJoint (q : Name) (m : Nat) (sched? : Option Name) : TermElabM Repor
         graph and its soundness do not need it"
   let id (n : Name) : Ident := mkCIdent (q ++ n)
   let schS := mkCIdent sched
-  let gcPf ← match privs with
+  let gcPf ← if useTele privs then do
+      let T ← teleTerm privs
+      `(Cleap.Bridge.Graph.graphCovers_of_readers_tele $(id `envReads) $T $schS $(mkCIdent hR)
+        $(mkCIdent hL) $(id `R) $(id `good) $(id `typed) $(id `keyCons) $(id `legal) $(id `bbranching)
+        $(jp.hP)
+        (Cleap.Bridge.Graph.realises_tele $(id `envReads) $T (by decide) (by decide) (by decide) _ _)
+        (Cleap.Bridge.PairEnvJoint.Keeps.of $(jp.cG) $(jp.cR)))
+    else match privs with
     | [] => `(Cleap.Bridge.Graph.graphCovers_of_readers $(id `envReads) $schS $(mkCIdent hR) $(mkCIdent hL)
         $(id `R) $(id `good) $(id `typed) $(id `keyCons) $(id `legal) $(id `bbranching)
         $(jp.hP) $(jp.sG) $(jp.sR) (Cleap.Bridge.PairEnvJoint.Keeps.of $(jp.cG) $(jp.cR)))
@@ -780,8 +809,8 @@ def runCoversJoint (q : Name) (m : Nat) (sched? : Option Name) : TermElabM Repor
       input, every result in the graph is represented, assuming the schedule's resource growth and \
       its solver's progress along a leaf" ++ readLine ++ closedLine,
     long := m!"#logic_graph_covers {q} at {sched}: the joint route, {m} public binder(s); one \
-    application of `Cleap.Bridge.Graph.{match privs.length with | 0 => "graphCovers_of_readers" | 1 => "graphCovers_of_readers_ext" | _ => "graphCovers_of_readers_ext₂"}` \
-    to the joint readers, which keep the valuation (`Keeps`){match privs.length with
+    application of `Cleap.Bridge.Graph.{if useTele privs then "graphCovers_of_readers_tele" else match privs.length with | 0 => "graphCovers_of_readers" | 1 => "graphCovers_of_readers_ext" | _ => "graphCovers_of_readers_ext₂"}` \
+    to the joint readers, which keep the valuation (`Keeps`){if useTele privs then ", with the telescope extension `realises_tele` (`PubExt`: agreement, earlier observations, the domain at the end)" else match privs.length with
       | 0 => ""
       | 1 => ", with the extension `realises_priv` (`PubExt`: agreement, earlier observations, the domain at the end)"
       | _ => ", with the simultaneous extension `realises_privs` (`PubExt`: agreement, earlier observations, the domain at the end)"}, \

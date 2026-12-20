@@ -319,6 +319,10 @@ inductive PrivExt where
   | one
   /-- Two independently allocated private binders, one simultaneous extension (`realises_privs`). -/
   | simultaneous
+  /-- Step G9 (D3, D6): the private bindings as one telescope (`Cleap.Bridge.Graph.Tele`,
+  `realises_tele`): `free` entries on distinct roots and deterministic ones, `kinds` in binding order
+  (`"free"`, `"det"`). Used when a binding is deterministic or there are three or more. -/
+  | telescope (kinds : List String)
   deriving Inhabited, BEq, Repr
 
 /-- **The route of a query's graph** (step G6.3), recorded by `#logic_graph` with its declarations
@@ -402,16 +406,20 @@ the source term. A recogniser for one shape with a proof, not a simplifier (V5).
 inductive SVal where
   | num (t : Term)
   | pair (a b : SVal)
+  /-- Step G9 (T2): the value of a `failed` binding, `⊥`; the reader refuses any read of it. -/
+  | bot
 
 /-- The readable value of a symbolic one: `Val.ofNat n`, `Val.pair a b`. -/
 def SVal.val : SVal → TermElabM Term
   | .num t => `(Cleap.Source.Val.ofNat $t)
   | .pair a b => do `(Cleap.Source.Val.pair $(← a.val) $(← b.val))
+  | .bot => `(Cleap.Source.Val.bot)
 
 /-- The approximant of a symbolic value (the environment of `readGuards`). -/
 def SVal.pd : SVal → TermElabM Term
   | .num t => `(Cleap.Bridge.GraphRead.PD.num $t)
   | .pair a b => do `(Cleap.Bridge.GraphRead.PD.pair $(← a.pd) $(← b.pd))
+  | .bot => `(Cleap.Bridge.GraphRead.PD.bot)
 
 /-- `c · t`, written `t` when `c = 1` (as `GraphRead.term`). -/
 def termT (c : Nat) (t : Term) : TermElabM Term :=
@@ -491,6 +499,7 @@ def readResultF : Nat → List SVal → Expr → TermElabM (Except String SVal)
     match k with
     | ``Cleap.Source.Tm.var =>
       match env[← Cleap.Bridge.Printer.varIndex a[2]!]? with
+      | some .bot => return .error "a read of a `failed` binding"
       | some v => return .ok v
       | none => return .error "a result variable outside the inputs"
     | ``Cleap.Source.Tm.pair =>
@@ -553,7 +562,9 @@ def readItemsF : Nat → List SVal → Option Nat → Expr →
       if let some (``Cleap.Source.Tm.free, _) ← viewTm? a[3]! then
         return .error (if privIdx.isSome then "two private unknowns (out of scope: one at most)"
           else "a private unknown after a guard or a local binding")
-      match ← readResult env a[3]! with
+      -- Step G9 (T2): `let z := failed` binds `⊥` (`dev failed δ = PD.bot`); a read of `z` refuses.
+      let isFailed := (← viewTm? a[3]!).any (·.1 == ``Cleap.Source.Tm.failed)
+      match ← (if isFailed then pure (.ok .bot) else readResult env a[3]!) with
       | .error err => return .error s!"a local binding of something that is not a value of the inputs ({err})"
       | .ok sv =>
         match ← readItemsF n (sv :: env) (privIdx.map (· + 1)) a[4]! with
@@ -627,7 +638,7 @@ def shiftOf (y : Name) : SVal → Option Nat
         | none => none
       else none
     | _ => none
-  | .pair _ _ => none
+  | .pair _ _ | .bot => none
 
 /-- The readable form `L ≤ R` / `L = R` of an atom, and its proof term from `atom_le_iff` /
 `atom_eq_iff` at the condition `c` and the environment `δ`. -/
@@ -970,7 +981,7 @@ def emitGraphIff (cmd q : Name) (route : GraphRoute) (binders : Array Ident) (in
       let wv ← `(Cleap.Source.Val.ofNat $v)
       let resT ← match br.resV with
         | .num t => pure t
-        | .pair .. => return .error "internal: a shifted pair"
+        | .pair .. | .bot => return .error "internal: a shifted pair"
       let leaf : Term → Term → TermElabM Term := fun δ' r =>
         `((Cleap.Bridge.GraphRead.read_leaf $r $δ' rfl $wv).trans
           (Cleap.Bridge.GraphRead.ofNat_eq_iff $v $resT))
