@@ -90,6 +90,13 @@ def keysLemmaIdents (env : Environment) : Array Ident := Id.run do
     -- `atom!`: the atom, then its literal operand list.
     mkCIdent ``KicsLean.linAtom_keys, mkCIdent ``KicsLean.OpsKeys.nil,
     mkCIdent ``KicsLean.OpsKeys.cons]
+  -- Tier 2 (step P15.3): the rigid combinators, an argument made known in its region, the
+  -- continuations' in theirs; then one argument made known twice (after the disjoint form, which
+  -- keeps regions apart); an embedded value.
+  out := out ++ #[``KicsLean.rigid1_keys, ``KicsLean.rigidDec_keys, ``KicsLean.rigid2_keys,
+    ``KicsLean.rigidDec2_keys, ``KicsLean.rigidCond2a_keys, ``KicsLean.rigidCond2b_keys,
+    ``KicsLean.rigid3_keys, ``KicsLean.rigid2_keys_self, ``KicsLean.rigidDec2_keys_self,
+    ``KicsLean.rigidCond2b_keys_self, ``KicsLean.KeyS.embedded].map mkCIdent
   for (_, ls) in (keysLemmasExt.getState env).toList do
     out := out ++ (ls.filter (!isKeysInv ·)).map mkCIdent
   -- The product owner's constructor (step P10.4): both fields' regions kept apart.
@@ -171,6 +178,24 @@ partial def callArgs (heads : Array Name) (frame : Array Expr) (e : Expr) (acc :
   | .mdata _ b => callArgs heads frame b acc
   | _ => acc
 
+/-- How many times `e` occurs in `t` (as a subterm, counting nested occurrences). -/
+partial def occurrences (e t : Expr) : Nat :=
+  if t == e then 1 else
+  match t with
+  | .app f a => occurrences e f + occurrences e a
+  | .lam _ d b _ => occurrences e d + occurrences e b
+  | .forallE _ d b _ => occurrences e d + occurrences e b
+  | .letE _ ty v b _ => occurrences e ty + occurrences e v + occurrences e b
+  | .mdata _ b => occurrences e b
+  | .proj _ _ b => occurrences e b
+  | _ => 0
+
+/-- The tier 2 combinators (step P15.3): calls whose arguments are made known, so a guarded value
+passed to one is an origin as for a function with keys. -/
+def rigidHeads : Array Name :=
+  #[``KicsLean.rigid1, ``KicsLean.rigid2, ``KicsLean.rigid3, ``KicsLean.rigidDec,
+    ``KicsLean.rigidDec2, ``KicsLean.rigidCond2a, ``KicsLean.rigidCond2b]
+
 /-- **The origins of a goal `KeyS σ K R t`**: the guarded values `t` passes into calls that are
 not in the frame. An origin is read off the term: the lift inlines a `let`, so a value bound
 once appears as one closed subterm, the same term (with the same supply sites) at each of its
@@ -187,6 +212,9 @@ def origins (env : Environment) (heads : Array Name) (g : MVarId) : MetaM (Array
       if dty.isAppOfArity ``KicsLean.KeyS 7 && dty.getAppArgs[5]!.isConstOf ``KicsLean.Region.bot then
         frame := frame.push dty.appArg!
     let cands := callArgs heads frame t #[]
+    -- Step P15.3: a value read more than once first (the walk shares the first origin at the
+    -- top, so a value that also occurs inside another candidate must be shared before it).
+    let cands := cands.filter (occurrences · t > 1) ++ cands.filter (occurrences · t ≤ 1)
     cands.filterM fun a => do
       unless mayPost heads a do return false
       let aty ← whnf (← inferType a)
@@ -253,11 +281,12 @@ partial def shareGoal (env : Environment) (heads : Array Name) (fuel : Nat) (g :
     let has ← shareGoal env heads (fuel - 1) ha
     return hfs ++ has ++ [hd, hs]
 
-/-- The functions with keys among the walk's lemmas: `f.keys ↦ f`. -/
+/-- The functions with keys among the walk's lemmas (`f.keys ↦ f`), and the tier 2 combinators
+(`rigidHeads`, step P15.3). -/
 def keysHeads (ls : Array Name) : Array Name :=
-  ls.filterMap fun l => match l with
+  ls.filterMap (fun l => match l with
     | .str p "keys" => some p
-    | _ => none
+    | _ => none) ++ rigidHeads
 
 /-- `cleap_keys_shared [l₁, …]`: `cleap_keys [l₁, …]`; where it fails, the goal's origins are
 shared first (`shareGoal`, step P14) and `cleap_keys` closes what is left. On failure the error
@@ -640,5 +669,145 @@ syntax (name := logicKeys) "#logic_keys " ident : command
       | some why => s!"; no key consistency: {why}"
       | none => ""
   logInfo m!"{shown}: {msg}{qmsg}"
+
+/-! ## The programs without keys, classified (step P15.1) -/
+
+/-- The three classes of a generated program without a key-consistency proof (doc/TASK-P15.md
+X1). A program of the second or third class is neither known consistent nor known inconsistent
+(X2): only a proof is missing. -/
+inductive KeysGap where
+  /-- Nothing is owed: a query without a supply has no root region, so no `keyCons`. -/
+  | inapplicable
+  /-- The walk, or a type's key lemmas, don't reach it. -/
+  | missing
+  /-- It fails only because a function it calls has no keys. -/
+  | dependent
+  deriving DecidableEq, Repr, Inhabited
+
+/-- One entry of the inventory: the program, its class, the cause (for a dependent, the root
+cause of the program it calls, followed to a program that isn't dependent) and, for a dependent,
+that root program. -/
+structure KeysGapEntry where
+  name : Name
+  gap : KeysGap
+  cause : String
+  root : Name
+  /-- Its other evidence, as `keysEvidenceKinds`: whether `n.mono`, `n.legal`, `n.good`, `n.typed`
+  exist (Fable's ruling on P15: key consistency is the specific gap only where there is other
+  evidence). -/
+  evidence : Array Bool
+  deriving Inhabited
+
+/-- The other kinds of evidence the inventory shows beside a program without keys. -/
+def keysEvidenceKinds : Array Name := #[`mono, `legal, `good, `typed]
+
+/-- Whether a program without keys has other evidence: at least monotonicity. -/
+def KeysGapEntry.hasOther (e : KeysGapEntry) : Bool := e.evidence[0]?.getD false
+
+/-- The callee a dependent's recorded reason names (`predCallees`: "it calls `c`, which has no
+key consistency proof"), if the reason is of that form. -/
+def keysCallee? (why : String) : Option Name :=
+  if why.startsWith "it calls `" && (why.splitOn "which has no key consistency proof").length == 2
+  then match (why.drop "it calls `".length).splitOn "`" with
+    | c :: _ => some c.toName
+    | [] => none
+  else none
+
+/-- The head of a type named in a reason "… type `T …` has no key lemmas": `T`'s head constant,
+with a pair of pairs shown as such and a sort (a type parameter's binder `α : Type`) as one. -/
+def keysTypeCause? (why : String) : Option String :=
+  if (why.splitOn "has no key lemmas").length != 2 then none else
+  match why.splitOn "`" with
+  | _ :: ty :: _ =>
+    let ws := (ty.splitToList (fun c => c == ' ' || c == '\n' || c == '(' || c == ')')).filter (· ≠ "")
+    match ws with
+    | "Type" :: _ => some "a type parameter (`α : Type`)"
+    | "Prod.L" :: rest =>
+      if rest.contains "Prod.L" then some "a pair with a pair field" else
+      some "a pair of types without key lemmas"
+    | h :: _ => some s!"type `{h}`"
+    | [] => none
+  | _ => none
+
+/-- Whether the query whose lift is `lift` has a supply (a root region): `q.L : Nat → Supply → T`. -/
+def querySupply (lift : Name) : MetaM Bool := do
+  let ty ← inferType (← mkConstWithLevelParams lift)
+  forallTelescopeReducing ty fun xs _ => return xs.size == 2
+
+/-- The module of a declaration, as a cause's location. -/
+def keysModuleOf (env : Environment) (n : Name) : Name :=
+  match env.getModuleIdxFor? n with
+  | some i => env.header.moduleNames[i.toNat]!
+  | none => env.mainModule
+
+/-- The class and immediate cause of one recorded failure, without following dependents. -/
+def keysGapLocal (env : Environment) (n : Name) (why : String) :
+    MetaM (KeysGap × String × Option Name) := do
+  if let .str q "keyCons" := n then
+    if env.contains (q ++ `L) then
+      unless ← querySupply (q ++ `L) do
+        return (.inapplicable, "a query without a supply", none)
+    return (.missing, "a query's premise (`DemandBound`)", none)
+  if let some c := keysCallee? why then return (.dependent, "", some c)
+  if let some t := keysTypeCause? why then return (.missing, s!"no key lemmas: {t}", none)
+  if why == "proof incomplete" then
+    return (.missing, s!"a group's proof incomplete, in `{keysModuleOf env n}`", none)
+  return (.missing, s!"the walk fails, in `{keysModuleOf env n}`", none)
+
+/-- **The inventory** (step P15.1): every recorded program without keys, classified (X1). A
+dependent's cause is its root's, followed through the callees it names (at most `fuel` steps; a
+callee without a record ends the chain as its own cause). -/
+def keysInventory (env : Environment) : MetaM (Array KeysGapEntry) := do
+  let recs := (noKeysExt.getState env).toList.toArray.qsort (fun a b => a.1.lt b.1)
+  let loc ← recs.mapM fun (n, why) => return (n, ← keysGapLocal env n why)
+  let find (c : Name) := loc.find? (·.1 == c)
+  let rec root (fuel : Nat) (c : Name) : Name × String :=
+    match fuel, find c with
+    | 0, _ => (c, "a cycle of callees")
+    | _, none => (c, s!"a callee without a record, `{c}`")
+    | f + 1, some (_, _, cause, some c') => if c' == c then (c, cause) else root f c'
+    | _, some (_, _, cause, none) => (c, cause)
+  return loc.map fun (n, gap, cause, callee?) =>
+    let evidence := keysEvidenceKinds.map fun k => env.contains (n ++ k)
+    match callee? with
+    | some c => let (r, rc) := root recs.size c; { name := n, gap, cause := rc, root := r, evidence }
+    | none => { name := n, gap, cause, root := n, evidence }
+
+/-- The inventory as a table: the total, the three classes (summing to the total), the missing
+proofs split by whether they have other evidence, and per cause (a missing proof's own, a
+dependent's root's) the missing and dependent programs and how many of them have each other kind
+of evidence, ordered by dependents, then missing, then name. -/
+def keysInventoryTable (rev : String) (es : Array KeysGapEntry) : String := Id.run do
+  let count (p : KeysGapEntry → Bool) := (es.filter p).size
+  let ni := count (·.gap == .inapplicable)
+  let nm := count (·.gap == .missing)
+  let nd := count (·.gap == .dependent)
+  let nmo := count fun e => e.gap == .missing && e.hasOther
+  let mut out := s!"programs without keys at {rev}: {es.size}\n" ++
+    s!"  inapplicable {ni}, missing proof {nm}, dependent {nd} (sum {ni + nm + nd})\n" ++
+    s!"  missing proof: with other evidence {nmo}, no other evidence {nm - nmo}\n"
+  let causes := (es.filter (·.gap != .inapplicable)).map (·.cause)
+  let causes := causes.toList.eraseDups.toArray
+  let rows := causes.map fun c =>
+    (c, count (fun e => e.gap == .missing && e.cause == c),
+      count (fun e => e.gap == .dependent && e.cause == c))
+  let rows := rows.qsort fun (c, m, d) (c', m', d') =>
+    d > d' || (d == d' && (m > m' || (m == m' && c < c')))
+  out := out ++ "  cause: missing + dependent, of which with mono/legal/good/typed\n"
+  for (c, m, d) in rows do
+    let ofCause := es.filter fun e => e.gap != .inapplicable && e.cause == c
+    let ev := (List.range keysEvidenceKinds.size).map fun i =>
+      toString (ofCause.filter (·.evidence[i]?.getD false)).size
+    out := out ++ s!"    {c}: {m} + {d}, {"/".intercalate ev}\n"
+  return out
+
+/-- `#logic_keys_inventory "rev"`: the inventory of the programs without keys in scope, as a
+table taken at the revision named (step P15.1, T1). -/
+syntax (name := logicKeysInventory) "#logic_keys_inventory " str : command
+
+@[command_elab logicKeysInventory] def elabLogicKeysInventory : CommandElab := fun stx => do
+  let rev := stx[1].isStrLit?.getD ""
+  let es ← liftTermElabM <| keysInventory (← getEnv)
+  logInfo (keysInventoryTable rev es)
 
 end Cleap.Meta

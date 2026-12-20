@@ -173,7 +173,9 @@ def bool : LiftContract where
     { capability := "branching", classes := [`KicsLean.BranchTerm, `KicsLean.AltShape,
         `KicsLean.LawfulAlts, `KicsLean.LawfulBProbe] },
     { capability := "demand bound", classes := [`KicsLean.DemandBound] },
-    { capability := "generator facts", classes := [`KicsLean.KeyShape] },
+    -- Step P15.3: the tier 2 combinators' key facts, by transport (`connectKeys`).
+    { capability := "generator facts", classes := [`KicsLean.KeyShape, `KicsLean.KnownPosts,
+        `KicsLean.EmbedPosts] },
     { capability := "legality", classes := [`KicsLean.LegalShape, `KicsLean.LegalProbe,
         `KicsLean.LegalHole] },
     { capability := "joint meaning", classes := [`KicsLean.JointSem, `KicsLean.LawfulJoint] }

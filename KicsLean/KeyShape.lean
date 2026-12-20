@@ -1,4 +1,5 @@
 import KicsLean.Derive
+import KicsLean.Rigid
 
 /-!
 # KicsLean.KeyShape: pathwise key consistency, compositionally (step S5.2, A5)
@@ -1191,5 +1192,356 @@ theorem KeyS.keyCons {α β : Type} [NonDet α] [Normalize α] [Semantics α β]
 
 /-- info: 'KicsLean.KeyS.guard_cong' depends on axioms: [propext] -/
 #guard_msgs in #print axioms KeyS.guard_cong
+
+
+/-! ## Tier 2 rigid lifts (step P15.3)
+
+The tier-2 combinators (`rigid1`, `rigid2`, `rigidDec`, `rigidDec2`, `rigidCond2a`,
+`rigidCond2b`, `rigid3`) make arguments known (`Known.known`) and embed a plain result. Making
+`x` known re-posts `x`'s guards on the σ-path, then runs one continuation: the posts of
+`known n x κ` are a part of `x`'s posts (`pre`), possibly followed by the posts of one `κ a`
+(`KnownPosts`). An embedded value posts nothing (`EmbedPosts`). So an argument key-consistent in
+its region and continuations key-consistent in theirs, the regions disjoint, give the
+combinator key-consistent in the union (`KeyS.known`); the same argument made known twice (a
+square, `x - x`) needs no disjointness, since the second time it posts only `x`'s posts again
+(`KeyS.known_self`). Instances for the references `N.L` and `Bool.L` here; a connected type gets
+its own by transport (`Cleap.Meta.connectKeys`). -/
+
+section TierTwo
+
+variable {σ : Valuation} {K : ID → Option LinAtom}
+
+/-- The posts `r` are a part of `px` (`pre`), possibly followed by `ks a` for one `a`. -/
+def PostsVia {P : Type} (px r : List (ID × LinAtom)) (ks : P → List (ID × LinAtom)) : Prop :=
+  ∃ pre : List (ID × LinAtom), (∀ e ∈ pre, e ∈ px) ∧ (r = pre ∨ ∃ a, r = pre ++ ks a)
+
+/-- **Making a value known re-posts a part of its posts, then one continuation's.** -/
+class KnownPosts (L : Type) (P : outParam Type) [NonDet L] [KeyShape L] [Known L P] : Prop where
+  known_posts : ∀ (σ : Valuation) {R : Type} [NonDet R] [KeyShape R] (n : Nat) (x : L)
+    (κ : P → R), PostsVia (KeyShape.posts σ x) (KeyShape.posts σ (Known.known n x κ))
+      (fun a => KeyShape.posts σ (κ a))
+
+/-- **An embedded plain value posts nothing.** -/
+class EmbedPosts (P L : Type) [NonDet L] [KeyShape L] [Embed P L] : Prop where
+  embed_posts : ∀ (σ : Valuation) (b : P), KeyShape.posts σ (embed b : L) = []
+
+namespace PostsVia
+
+variable {P : Type} {px : List (ID × LinAtom)} {ks : P → List (ID × LinAtom)}
+
+theorem nil : PostsVia px [] ks := ⟨[], fun _ h => by simp at h, Or.inl rfl⟩
+
+theorem cont (a : P) : PostsVia px (ks a) ks := ⟨[], fun _ h => by simp at h, Or.inr ⟨a, rfl⟩⟩
+
+theorem mono {px' r : List (ID × LinAtom)} (hs : ∀ e ∈ px, e ∈ px') (h : PostsVia px r ks) :
+    PostsVia px' r ks :=
+  let ⟨pre, hp, hr⟩ := h
+  ⟨pre, fun e he => hs e (hp e he), hr⟩
+
+theorem cons (e : ID × LinAtom) {r : List (ID × LinAtom)} (h : PostsVia px r ks) :
+    PostsVia (e :: px) (e :: r) ks :=
+  let ⟨pre, hp, hr⟩ := h
+  ⟨e :: pre, fun e' he' => by
+      rcases List.mem_cons.mp he' with rfl | he'
+      · exact List.mem_cons_self
+      · exact List.mem_cons_of_mem _ (hp e' he'),
+    hr.elim (fun h => .inl (by rw [h])) (fun ⟨a, h⟩ => .inr ⟨a, by rw [h]; rfl⟩)⟩
+
+theorem single (e : ID × LinAtom) : PostsVia (e :: px) [e] ks :=
+  ⟨[e], fun e' he' => by rw [List.mem_singleton.mp he']; exact List.mem_cons_self, .inl rfl⟩
+
+/-- Through a continuation transformer: the continuation's posts are another's at another value. -/
+theorem map {Q : Type} {kt : Q → List (ID × LinAtom)} {r : List (ID × LinAtom)} (f : P → Q)
+    (hf : ∀ a, ks a = kt (f a)) (h : PostsVia px r ks) : PostsVia px r kt :=
+  let ⟨pre, hp, hr⟩ := h
+  ⟨pre, hp, hr.imp id fun ⟨a, ha⟩ => ⟨f a, by rw [ha, hf]⟩⟩
+
+end PostsVia
+
+/-- **The combinator's rule**: the argument in its region, every continuation in its own, the
+two disjoint. -/
+theorem KeyS.known {L P R : Type} [NonDet L] [KeyShape L] [Known L P] [KnownPosts L P] [NonDet R]
+    [KeyShape R] {Ux Uk : Region} {n : Nat} {x : L} {κ : P → R}
+    (hx : KeyS σ K Ux x) (hk : ∀ a, KeyS σ K Uk (κ a)) (hd : Disj Ux Uk) :
+    KeyS σ K (Region.union Ux Uk) (Known.known n x κ) := by
+  obtain ⟨pre, hp, hr⟩ := KnownPosts.known_posts σ n x κ
+  rcases hr with hr | ⟨a, hr⟩
+  · exact KeyS.sub (Region.Sub.inl (Region.Sub.refl Ux)) ⟨fun hK => by
+      rw [hr]
+      obtain ⟨h1, _⟩ := hx.run hK
+      exact ⟨fun e he => h1 e (hp e he), fun g b b' hb hb' _ => KeyS.eq hx hK (hp _ hb) (hp _ hb')⟩⟩
+  · exact KeyS.seq (a := x) (b := κ a) (fun e he => by
+      rw [hr] at he
+      rcases List.mem_append.mp he with he | he
+      · exact .inl (hp e he)
+      · exact .inr he) hd hx (hk a)
+
+/-- **The combinator's rule for one argument made known twice**: the continuation posts no more
+than `x`'s posts and an embedded value. -/
+theorem KeyS.known_self {L P R : Type} [NonDet L] [KeyShape L] [Known L P] [KnownPosts L P]
+    [NonDet R] [KeyShape R] {U : Region} {n : Nat} {x : L} {κ : P → R}
+    (hx : KeyS σ K U x) (hk : ∀ a e, e ∈ KeyShape.posts σ (κ a) → e ∈ KeyShape.posts σ x) :
+    KeyS σ K U (Known.known n x κ) := by
+  obtain ⟨pre, hp, hr⟩ := KnownPosts.known_posts σ n x κ
+  have hm : ∀ e ∈ KeyShape.posts σ (Known.known n x κ), e ∈ KeyShape.posts σ x := by
+    intro e he
+    rcases hr with hr | ⟨a, hr⟩
+    · rw [hr] at he; exact hp e he
+    · rw [hr] at he
+      rcases List.mem_append.mp he with he | he
+      · exact hp e he
+      · exact hk a e he
+  exact ⟨fun hK => ⟨fun e he => (hx.run hK).1 e (hm e he),
+    fun _ _ _ hb hb' _ => KeyS.eq hx hK (hm _ hb) (hm _ hb')⟩⟩
+
+/-- The posts of `known n x κ` are `x`'s, when every continuation's are. -/
+theorem known_posts_sub {L P R : Type} [NonDet L] [KeyShape L] [Known L P] [KnownPosts L P]
+    [NonDet R] [KeyShape R] {n : Nat} {x : L} {κ : P → R} {px : List (ID × LinAtom)}
+    (hx : ∀ e ∈ KeyShape.posts σ x, e ∈ px) (hk : ∀ a e, e ∈ KeyShape.posts σ (κ a) → e ∈ px) :
+    ∀ e ∈ KeyShape.posts σ (Known.known n x κ), e ∈ px := by
+  obtain ⟨pre, hp, hr⟩ := KnownPosts.known_posts σ n x κ
+  intro e he
+  rcases hr with hr | ⟨a, hr⟩
+  · rw [hr] at he; exact hx e (hp e he)
+  · rw [hr] at he
+    rcases List.mem_append.mp he with he | he
+    · exact hx e (hp e he)
+    · exact hk a e he
+
+/-- An embedded value is key-consistent in every region. -/
+theorem KeyS.embedded {P L : Type} [NonDet L] [KeyShape L] [Embed P L] [EmbedPosts P L] {U : Region}
+    {b : P} : KeyS σ K U (Embed.embed b : L) := KeyS.nil (EmbedPosts.embed_posts σ b)
+
+section RefInstances
+
+variable {R : Type} [NonDet R] [KeyShape R]
+
+/-- `known` at one level, for `N.L`, given the next level `k`. -/
+theorem N.L.knownG_posts (σ : Valuation) {k : N.L → (Nat → R) → R}
+    (hk : ∀ t κ, PostsVia (KeyShape.posts σ t) (KeyShape.posts σ (k t κ))
+      (fun a => KeyShape.posts σ (κ a))) :
+    ∀ (x : N.L) (κ : Nat → R), PostsVia (KeyShape.posts σ x)
+      (KeyShape.posts σ (N.L.knownG k x κ)) (fun a => KeyShape.posts σ (κ a)) := by
+  intro x
+  induction x with
+  | zero => intro κ; exact PostsVia.cont (ks := fun a => KeyShape.posts σ (κ a)) 0
+  | succ x ih => intro κ; exact (ih _).map (· + 1) (fun _ => rfl)
+  | choice i ars alts ih =>
+    intro κ
+    show PostsVia (N.L.posts σ (.choice i ars alts)) (KeyShape.posts σ (NonDet.choice i ars _)) _
+    rw [KeyShape.posts_choice]
+    simp only [N.L.posts]
+    cases choose σ i ars with
+    | none => exact PostsVia.nil
+    | some j => exact ih j κ
+  | fail => intro κ; show PostsVia _ (KeyShape.posts σ (NonDet.fail : R)) _
+            rw [KeyShape.posts_fail]; exact PostsVia.nil
+  | cut => intro κ; show PostsVia _ (KeyShape.posts σ (NonDet.cut : R)) _
+           rw [KeyShape.posts_cut]; exact PostsVia.nil
+  | hole i =>
+    intro κ
+    show PostsVia [] (KeyShape.posts σ (NonDet.choice i [0, 1] _)) _
+    rw [KeyShape.posts_choice]
+    match choose σ i [0, 1] with
+    | none => exact PostsVia.nil
+    | some 0 => exact (hk .zero κ)
+    | some 1 => exact (hk (.succ (.hole (i.child 0))) κ)
+    | some (_ + 2) => show PostsVia _ (KeyShape.posts σ (NonDet.fail : R)) _
+                      rw [KeyShape.posts_fail]; exact PostsVia.nil
+  | guard g c x ih =>
+    intro κ
+    show PostsVia (N.L.posts σ (.guard g c x)) (KeyShape.posts σ (NonDet.guard g c _)) _
+    cases c with
+    | bind bs => rw [KeyShape.posts_bind]; exact ih κ
+    | atom a =>
+      rw [KeyShape.posts_atom]
+      simp only [N.L.posts]
+      cases a.truth σ with
+      | false => exact PostsVia.single _
+      | true => exact (ih κ).cons _
+
+theorem N.L.known_posts (σ : Valuation) : ∀ (n : Nat) (x : N.L) (κ : Nat → R),
+    PostsVia (KeyShape.posts σ x) (KeyShape.posts σ (N.L.known n x κ))
+      (fun a => KeyShape.posts σ (κ a))
+  | 0, x, κ => N.L.knownG_posts σ (fun _ _ => by
+      show PostsVia _ (KeyShape.posts σ (NonDet.cut : R)) _
+      rw [KeyShape.posts_cut]; exact PostsVia.nil) x κ
+  | n + 1, x, κ => N.L.knownG_posts σ (fun t κ => N.L.known_posts σ n t κ) x κ
+
+instance : KnownPosts N.L Nat := ⟨fun σ _ _ _ n x κ => N.L.known_posts σ n x κ⟩
+
+/-- The reference's embedding posts nothing (named for `Cleap.Meta.connectKeys`). -/
+theorem N.L.ofNat_posts (σ : Valuation) (b : Nat) : KeyShape.posts σ (N.L.ofNat b) = [] := by
+  show N.L.posts σ (N.L.ofNat b) = []
+  induction b with
+  | zero => rfl
+  | succ b ih => exact ih
+
+instance : EmbedPosts Nat N.L := ⟨N.L.ofNat_posts⟩
+
+/-- `known` at one level, for `Bool.L`, given the next level `k`. -/
+theorem Bool.L.knownG_posts (σ : Valuation) {k : Bool.L → (Bool → R) → R}
+    (hk : ∀ t κ, PostsVia (KeyShape.posts σ t) (KeyShape.posts σ (k t κ))
+      (fun a => KeyShape.posts σ (κ a))) :
+    ∀ (x : Bool.L) (κ : Bool → R), PostsVia (KeyShape.posts σ x)
+      (KeyShape.posts σ (Bool.L.knownG k x κ)) (fun a => KeyShape.posts σ (κ a)) := by
+  intro x
+  induction x with
+  | false => intro κ; exact PostsVia.cont (ks := fun a => KeyShape.posts σ (κ a)) Bool.false
+  | true => intro κ; exact PostsVia.cont (ks := fun a => KeyShape.posts σ (κ a)) Bool.true
+  | choice i ars alts ih =>
+    intro κ
+    show PostsVia (Bool.L.posts σ (.choice i ars alts)) (KeyShape.posts σ (NonDet.choice i ars _)) _
+    rw [KeyShape.posts_choice]
+    simp only [Bool.L.posts]
+    cases choose σ i ars with
+    | none => exact PostsVia.nil
+    | some j => exact ih j κ
+  | fail => intro κ; show PostsVia _ (KeyShape.posts σ (NonDet.fail : R)) _
+            rw [KeyShape.posts_fail]; exact PostsVia.nil
+  | cut => intro κ; show PostsVia _ (KeyShape.posts σ (NonDet.cut : R)) _
+           rw [KeyShape.posts_cut]; exact PostsVia.nil
+  | hole i =>
+    intro κ
+    show PostsVia [] (KeyShape.posts σ (NonDet.choice i [0, 0] _)) _
+    rw [KeyShape.posts_choice]
+    match choose σ i [0, 0] with
+    | none => exact PostsVia.nil
+    | some 0 => exact (hk .false κ)
+    | some 1 => exact (hk .true κ)
+    | some (_ + 2) => show PostsVia _ (KeyShape.posts σ (NonDet.fail : R)) _
+                      rw [KeyShape.posts_fail]; exact PostsVia.nil
+  | guard g c x ih =>
+    intro κ
+    show PostsVia (Bool.L.posts σ (.guard g c x)) (KeyShape.posts σ (NonDet.guard g c _)) _
+    cases c with
+    | bind bs => rw [KeyShape.posts_bind]; exact ih κ
+    | atom a =>
+      rw [KeyShape.posts_atom]
+      simp only [Bool.L.posts]
+      cases a.truth σ with
+      | false => exact PostsVia.single _
+      | true => exact (ih κ).cons _
+
+theorem Bool.L.known_posts (σ : Valuation) : ∀ (n : Nat) (x : Bool.L) (κ : Bool → R),
+    PostsVia (KeyShape.posts σ x) (KeyShape.posts σ (Bool.L.known n x κ))
+      (fun a => KeyShape.posts σ (κ a))
+  | 0, x, κ => Bool.L.knownG_posts σ (fun _ _ => by
+      show PostsVia _ (KeyShape.posts σ (NonDet.cut : R)) _
+      rw [KeyShape.posts_cut]; exact PostsVia.nil) x κ
+  | n + 1, x, κ => Bool.L.knownG_posts σ (fun t κ => Bool.L.known_posts σ n t κ) x κ
+
+instance : KnownPosts Bool.L Bool := ⟨fun σ _ _ _ n x κ => Bool.L.known_posts σ n x κ⟩
+
+/-- The reference's embedding posts nothing (named for `Cleap.Meta.connectKeys`). -/
+theorem Bool.L.ofBool_posts (σ : Valuation) (b : Bool) : KeyShape.posts σ (Bool.L.ofBool b) = [] := by
+  cases b <;> rfl
+
+instance : EmbedPosts Bool Bool.L := ⟨Bool.L.ofBool_posts⟩
+
+end RefInstances
+
+section RigidKeys
+
+variable {A B C D AL BL CL DL : Type} [NonDet AL] [NonDet BL] [NonDet CL] [NonDet DL]
+  [KeyShape AL] [KeyShape BL] [KeyShape CL] [KeyShape DL]
+
+/-- A guarded embedding (a precondition's `if`): an embedded value or `fail`. -/
+theorem KeyS.dite_embed {P : Type} [Embed P DL] [EmbedPosts P DL] {U : Region} {p : Prop}
+    [Decidable p] {f : p → P} : KeyS σ K U (if h : p then (Embed.embed (f h) : DL) else NonDet.fail) := by
+  split
+  · exact KeyS.embedded
+  · exact KeyS.fail
+
+theorem rigid1_keys [Known AL A] [KnownPosts AL A]
+    [Embed B BL] [EmbedPosts B BL] {f : A → B} {n : Nat} {Ux : Region} {x : AL}
+    (hx : KeyS σ K Ux x) : KeyS σ K Ux (rigid1 f n x : BL) :=
+  KeyS.weak (KeyS.known hx (fun _ => KeyS.embedded (U := Region.bot)) (Disj.bot_right _))
+    (Region.Sub.union_left (Region.Sub.refl _) (Region.Sub.bot _))
+
+theorem rigidDec_keys [Known AL A] [KnownPosts AL A]
+    [Embed B BL] [EmbedPosts B BL] {p : A → Prop} [DecidablePred p]
+    {f : (a : A) → p a → B} {n : Nat} {Ux : Region} {x : AL}
+    (hx : KeyS σ K Ux x) : KeyS σ K Ux (rigidDec f n x : BL) :=
+  KeyS.weak (KeyS.known hx (fun _ => KeyS.dite_embed (U := Region.bot)) (Disj.bot_right _))
+    (Region.Sub.union_left (Region.Sub.refl _) (Region.Sub.bot _))
+
+theorem rigid2_keys [Known AL A] [KnownPosts AL A] [Known BL B] [KnownPosts BL B]
+    [Embed C CL] [EmbedPosts C CL] {f : A → B → C} {n : Nat} {Ux Uy : Region}
+    {x : AL} {y : BL} (hx : KeyS σ K Ux x) (hy : KeyS σ K Uy y) (hd : Disj Ux Uy) :
+    KeyS σ K (Region.union Ux Uy) (rigid2 f n x y : CL) :=
+  KeyS.known hx (fun _ => KeyS.weak (KeyS.known hy (fun _ => KeyS.embedded (U := Region.bot))
+    (Disj.bot_right _)) (Region.Sub.union_left (Region.Sub.refl _) (Region.Sub.bot _))) hd
+
+theorem rigidDec2_keys [Known AL A] [KnownPosts AL A] [Known BL B] [KnownPosts BL B]
+    [Embed C CL] [EmbedPosts C CL] {p : A → B → Prop}
+    [∀ a b, Decidable (p a b)] {f : (a : A) → (b : B) → p a b → C} {n : Nat} {Ux Uy : Region}
+    {x : AL} {y : BL} (hx : KeyS σ K Ux x) (hy : KeyS σ K Uy y) (hd : Disj Ux Uy) :
+    KeyS σ K (Region.union Ux Uy) (rigidDec2 f n x y : CL) :=
+  KeyS.known hx (fun _ => KeyS.weak (KeyS.known hy (fun _ => KeyS.dite_embed (U := Region.bot))
+    (Disj.bot_right _)) (Region.Sub.union_left (Region.Sub.refl _) (Region.Sub.bot _))) hd
+
+theorem rigidCond2a_keys [Known AL A] [KnownPosts AL A] [Known BL B] [KnownPosts BL B]
+    [Embed C CL] [EmbedPosts C CL] {p : A → Prop} [DecidablePred p]
+    {f : (a : A) → (b : B) → p a → C} {n : Nat} {Ux Uy : Region}
+    {x : AL} {y : BL} (hx : KeyS σ K Ux x) (hy : KeyS σ K Uy y) (hd : Disj Ux Uy) :
+    KeyS σ K (Region.union Ux Uy) (rigidCond2a f n x y : CL) := by
+  refine KeyS.known hx (fun a => ?_) hd
+  split
+  · exact KeyS.weak (KeyS.known hy (fun _ => KeyS.embedded (U := Region.bot)) (Disj.bot_right _))
+      (Region.Sub.union_left (Region.Sub.refl _) (Region.Sub.bot _))
+  · exact KeyS.fail
+
+theorem rigidCond2b_keys [Known AL A] [KnownPosts AL A] [Known BL B] [KnownPosts BL B]
+    [Embed C CL] [EmbedPosts C CL] {p : B → Prop} [DecidablePred p]
+    {f : (a : A) → (b : B) → p b → C} {n : Nat} {Ux Uy : Region}
+    {x : AL} {y : BL} (hx : KeyS σ K Ux x) (hy : KeyS σ K Uy y) (hd : Disj Ux Uy) :
+    KeyS σ K (Region.union Ux Uy) (rigidCond2b f n x y : CL) := by
+  refine KeyS.weak (KeyS.known hy (fun b => ?_) hd.symm)
+    (Region.Sub.union_left (Region.Sub.inr (Region.Sub.refl _)) (Region.Sub.inl (Region.Sub.refl _)))
+  split
+  · exact KeyS.weak (KeyS.known hx (fun _ => KeyS.embedded (U := Region.bot)) (Disj.bot_right _))
+      (Region.Sub.union_left (Region.Sub.refl _) (Region.Sub.bot _))
+  · exact KeyS.fail
+
+theorem rigid3_keys [Known AL A] [KnownPosts AL A] [Known BL B] [KnownPosts BL B] [Known CL C] [KnownPosts CL C]
+    [Embed D DL] [EmbedPosts D DL] {f : A → B → C → D} {n : Nat}
+    {Ux Uy Uz : Region} {x : AL} {y : BL} {z : CL} (hx : KeyS σ K Ux x) (hy : KeyS σ K Uy y)
+    (hz : KeyS σ K Uz z) (hxy : Disj Ux Uy) (hxz : Disj Ux Uz) (hyz : Disj Uy Uz) :
+    KeyS σ K (Region.union Ux (Region.union Uy Uz)) (rigid3 f n x y z : DL) :=
+  KeyS.known hx (fun _ => KeyS.known hy (fun _ => KeyS.weak (KeyS.known hz
+    (fun _ => KeyS.embedded (U := Region.bot)) (Disj.bot_right _))
+    (Region.Sub.union_left (Region.Sub.refl _) (Region.Sub.bot _))) hyz) (hxy.union_right hxz)
+
+/-! ### One argument made known twice (a square, `x - x`) -/
+
+theorem rigid2_keys_self [Known AL A] [KnownPosts AL A]
+    [Embed C CL] [EmbedPosts C CL] {f : A → A → C} {n : Nat} {U : Region}
+    {x : AL} (hx : KeyS σ K U x) : KeyS σ K U (rigid2 f n x x : CL) :=
+  KeyS.known_self hx fun _ => known_posts_sub (fun _ h => h) fun _ e he => by
+    rw [EmbedPosts.embed_posts] at he; exact nomatch he
+
+theorem rigidDec2_keys_self [Known AL A] [KnownPosts AL A]
+    [Embed C CL] [EmbedPosts C CL] {p : A → A → Prop}
+    [∀ a b, Decidable (p a b)] {f : (a : A) → (b : A) → p a b → C} {n : Nat} {U : Region}
+    {x : AL} (hx : KeyS σ K U x) : KeyS σ K U (rigidDec2 f n x x : CL) :=
+  KeyS.known_self hx fun _ => known_posts_sub (fun _ h => h) fun _ e he => by
+    revert he; split
+    · rw [EmbedPosts.embed_posts]; exact fun he => nomatch he
+    · rw [KeyShape.posts_fail]; exact fun he => nomatch he
+
+theorem rigidCond2b_keys_self [Known AL A] [KnownPosts AL A]
+    [Embed C CL] [EmbedPosts C CL] {p : A → Prop} [DecidablePred p]
+    {f : (a : A) → (b : A) → p b → C} {n : Nat} {U : Region} {x : AL} (hx : KeyS σ K U x) :
+    KeyS σ K U (rigidCond2b f n x x : CL) :=
+  KeyS.known_self hx fun _ => by
+    split
+    · exact known_posts_sub (fun _ h => h) fun _ e he => by
+        rw [EmbedPosts.embed_posts] at he; exact nomatch he
+    · intro e he; rw [KeyShape.posts_fail] at he; exact nomatch he
+
+end RigidKeys
+
+end TierTwo
 
 end KicsLean
