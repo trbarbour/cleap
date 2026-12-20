@@ -11,6 +11,13 @@ on:
       - 'doc/**'
       - '**/*.md'
   workflow_dispatch:
+    inputs:
+      cold:
+        # I6 C3: a manual cold build of main (no store restored), to compare its verdicts with a
+        # build from the store. It still saves nothing unless every step passes.
+        description: "Skip restoring the Lake store (cold build)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -20,10 +27,67 @@ jobs:
     runs-on: ubuntu-latest
     # A near-full rebuild (a PR that changes a low-level module and starts before main's
     # newest Lake cache is saved) took 21 minutes on 19 December and grows with each brief;
-    # 30 cut such runs off. 60 still stops a build that hangs.
-    timeout-minutes: 60
+    # 30 cut such runs off. 90 since I6 (doc/TASK-I6.md C1): the Lake store starts cold, and a cold
+    # build of the whole tree on two cores is near 60 minutes; 90 still stops a build that hangs.
+    timeout-minutes: 90
     steps:
+      # Depth 2: the cache keys below name the base commit, HEAD^1 (for a PR, HEAD is GitHub's test merge
+      # of the PR into its base; for main, the merge commit of the PR that just landed).
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+
+      # CB1: Lake's content-addressed artifact store (doc/integration/merge-log.md section 3.2; Fable's
+      #      rulings of 20 December; review of PR 259). Tim's requirement: an item whose inputs hash the same is
+      #      never rebuilt or retested while it stays cached. With LAKE_ARTIFACT_CACHE on, Lake keys each
+      #      module, object file and executable on the hash of its inputs (source, imports' outputs,
+      #      options, toolchain) and fetches it from the store, whichever commit built it. Compile-time
+      #      tests (#guard, #guard_msgs) are part of a module's build, so a fetched module is not retested.
+      #      The store is restored from the PR's own newest store and main's store for this exact base
+      #      (else main's newest); both extract into one directory, a union (same name, same bytes).
+      #      Keys: main saves lakestore-...-main-<sha>; a PR saves lakestore-...-pr-<N>-<base>-<head>.
+      #      The namespace is versioned (lakestore-v2): change it when the acceptance policy changes. v2
+      #      starts cold, with no seed from older caches (doc/TASK-I6.md C1): when neither store is found,
+      #      the build is cold.
+      - name: Compute the Lake store keys
+        id: keys
+        run: |
+          echo "LAKE_ARTIFACT_CACHE=true" >> "$GITHUB_ENV"
+          echo "LAKE_CACHE_DIR=$HOME/lake-store" >> "$GITHUB_ENV"
+          prefix="lakestore-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}"
+          base=$(git rev-parse HEAD^1)
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            pr="$prefix-pr-${{ github.event.pull_request.number }}"
+            echo "save=$pr-$base-${{ github.event.pull_request.head.sha }}" >> "$GITHUB_OUTPUT"
+            echo "own=$pr-" >> "$GITHUB_OUTPUT"
+            echo "ispr=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "save=$prefix-main-$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+            echo "ispr=false" >> "$GITHUB_OUTPUT"
+          fi
+          echo "mainbase=$prefix-main-$base" >> "$GITHUB_OUTPUT"
+          echo "main=$prefix-main-" >> "$GITHUB_OUTPUT"
+
+      - name: Restore the PR's own Lake store
+        id: restore-own
+        if: steps.keys.outputs.ispr == 'true' && inputs.cold != true
+        uses: actions/cache/restore@v5
+        with:
+          path: ~/lake-store
+          key: ${{ steps.keys.outputs.save }}
+          restore-keys: ${{ steps.keys.outputs.own }}
+
+      - name: Restore main's Lake store for this base
+        id: restore-main
+        if: inputs.cold != true
+        uses: actions/cache/restore@v5
+        with:
+          path: ~/lake-store
+          key: ${{ steps.keys.outputs.mainbase }}
+          restore-keys: ${{ steps.keys.outputs.main }}
+
+      - name: Mark the restored store
+        run: mkdir -p ~/lake-store && touch ~/lake-restored-marker
 
       # C1: forbidden keywords in the sources (TASK.md acceptance, "checked with grep").
       - name: Check sources for forbidden keywords
@@ -40,9 +104,12 @@ jobs:
       - name: Build and audit
         uses: leanprover/lean-action@v1
         with:
-          build-args: "--wfail"
+          # CB1: -o records every mapping this build touched (built or fetched): the store's live set.
+          build-args: "--wfail -o ${{ runner.temp }}/lake-live.jsonl"
           test: true
           lint: false
+          # CB1: the store steps above and below replace lean-action's cache.
+          use-github-cache: false
 
       # CI1: every module in one category of the inventory; imports follow its table (doc/TASK-E4.md
       #      E4.2); only the audit's modules write what the audit checked (doc/TASK-E6.md E6.1). It
@@ -77,3 +144,28 @@ jobs:
       # CO1: an owned lift's internal module is imported only by its owner (doc/TASK-B7.md O8).
       - name: Check imports of owned lifts' internal modules
         run: ./scripts/check-owner-imports.sh
+
+      # CB1: save only when every step passed. A module fetched from the store replays no log, so a
+      #      store saved after a failed --wfail build could hold a module that warned, and a later run
+      #      would pass with it silently (Fable's ruling of 20 December; scripts/test-lake-store.sh). The store is first pruned
+      #      to this build's live set, so it stays about one tree's size. A PR run that added no artifact
+      #      saves nothing; main always saves, so the next PR finds main's store for its exact base.
+      - name: Prune the Lake store to this build's live set
+        id: prune
+        if: success()
+        run: |
+          python3 scripts/prune-lake-cache.py "$HOME/lake-store" "${{ runner.temp }}/lake-live.jsonl"
+          if [ "${{ steps.keys.outputs.ispr }}" = "false" ] || \
+             [ -n "$(find "$HOME/lake-store" -type f -newer "$HOME/lake-restored-marker" -print -quit)" ]; then
+            echo "save=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "save=false" >> "$GITHUB_OUTPUT"
+            echo "CB1: no new artifact; the restored stores already hold this build"
+          fi
+
+      - name: Save the Lake store
+        if: success() && steps.prune.outputs.save == 'true'
+        uses: actions/cache/save@v5
+        with:
+          path: ~/lake-store
+          key: ${{ steps.keys.outputs.save }}
