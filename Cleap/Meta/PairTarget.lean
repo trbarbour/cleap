@@ -891,7 +891,8 @@ unit `u` of `f`'s lift that takes a supply, `u.summary : Summary` (the unit's ow
 supply), `u.origins` (each identity's originating binding, V16.5), and for each lifted lambda `i` of
 the unit, `u.lam<i>.summary` (its body, at the lambda's own supply: a lifted closure takes one
 supply per application, D27, so its paths are rebased by the application, like a named callee's,
-Fable's ruling on V16). Identities are positions in the unit's records, in the order the lifter
+Fable's ruling on V16) and `u.lam<i>.origins` (the originating bindings of the lambda's own uses,
+which `u.origins` does not hold). Identities are positions in the unit's records, in the order the lifter
 allocated them. The walker `summaryOf` (`Cleap.Bridge.V10Tests`) stays a test oracle; T4 of the brief
 compares the two. A unit that hands a site to a function value with no name here is refused by
 name: no partial summary is emitted. -/
@@ -991,10 +992,12 @@ def emitSummaries (f : Name) : MetaM (Array Name) := do
     decls := decls.push (u ++ `origins, oTy, ← originsE os)
     for (i, lu) in rec.lams do
       if lu != u then continue
-      let (lsum, _) ← match summaryOfRecs u (some i) rec with
+      let (lsum, los) ← match summaryOfRecs u (some i) rec with
         | .ok r => pure r
         | .error m => refuseSum m
-      decls := decls.push (u ++ Name.mkSimple s!"lam{i}" ++ `summary, sumTy, ← summaryE lsum)
+      let ln := u ++ Name.mkSimple s!"lam{i}"
+      decls := decls.push (ln ++ `summary, sumTy, ← summaryE lsum)
+      decls := decls.push (ln ++ `origins, oTy, ← originsE los)
   for (n, ty, v) in decls do addGenData n ty v
   return decls.map (·.1)
 

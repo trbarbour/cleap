@@ -2353,6 +2353,6 @@ V16.1 to V16.5 complete; `doc/reports/REPORT-V16.md`. No statement of step V13 o
 | V16.4: a closure's description tied to the closure (T4b) | Q25 (T4, F3) | `ConformsRef`, `kRef`, `kDesc`, `kRef_conforms`, `v16_f3` |
 | Test T2: exchanged descriptions pass structure, fail conformance | Q25 (T4) | `kRef_not_conforms`, `kSwapped`, `v16_t2` |
 | Test T3: the partial-application mutant | Q25 (T6) | `mutConst_G_eq`, `mutConst_eq_addTwo`, `stTwo_local`, `addTwo_summary`, `v16_t3_conforms`; `#logic_summary mutConst` refused; `recCallFault`, `sharedRecSupply` kept (REPORT-V16 F2) |
-| V16.5: the originating binding of each use, recorded beside the summary | Q24 (T7, test T5) | `SiteRec.origin`, `u.origins`; `coinsAt`, `v16_t5` |
+| V16.5: the originating binding of each use, recorded beside the summary | Q24 (T7, test T5) | `SiteRec.origin`, `u.origins`, `u.lam<i>.origins`; `coinsAt`, `v16_t5`, `lamCoins`, `v16_t5_lam` |
 | F4: owner numbers internal | Q25 (T8) | `ownRel`; `v16Reordered`, `v16NamedReordered`, `v16_f4` (by `decide` on two fixtures) |
 | Axioms | L13 | Pins in `V10Tests.lean`: at most `[propext, Quot.sound]` |

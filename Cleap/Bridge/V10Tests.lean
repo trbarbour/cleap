@@ -1830,6 +1830,14 @@ by name, not to the level itself. -/
   let b := (N.zero <|> N.succ N.zero)
   V7Tests.addC (V7Tests.addC a a) (V7Tests.addC b (V7Tests.addC b x))
 
+/-- Two producers bound by `let` inside a lifted lambda (V16.5 for closures): their origins are the
+lambda's own, emitted as `lamCoins.lam0.origins`. -/
+@[logic] def lamCoins (x : N) : N :=
+  twiceF (fun y =>
+    let a := (N.zero <|> y)
+    let b := (N.zero <|> y)
+    V7Tests.addC a b) x
+
 /--
 info: [Cleap.Bridge.V7Tests.addC.summary, Cleap.Bridge.V7Tests.addC.origins]
 -/
@@ -1858,19 +1866,24 @@ info: [Cleap.Bridge.V10Tests.twiceF.summary, Cleap.Bridge.V10Tests.twiceF.origin
 /--
 info: [Cleap.Bridge.V10Tests.useTwice.summary,
  Cleap.Bridge.V10Tests.useTwice.origins,
- Cleap.Bridge.V10Tests.useTwice.lam0.summary]
+ Cleap.Bridge.V10Tests.useTwice.lam0.summary,
+ Cleap.Bridge.V10Tests.useTwice.lam0.origins]
 -/
 #guard_msgs in
 #logic_summary useTwice
 /--
 info: [Cleap.Bridge.V10Tests.usePartial.summary,
  Cleap.Bridge.V10Tests.usePartial.origins,
- Cleap.Bridge.V10Tests.usePartial.lam0.summary]
+ Cleap.Bridge.V10Tests.usePartial.lam0.summary,
+ Cleap.Bridge.V10Tests.usePartial.lam0.origins]
 -/
 #guard_msgs in
 #logic_summary usePartial
 /--
-info: [Cleap.Bridge.V10Tests.lamRec.summary, Cleap.Bridge.V10Tests.lamRec.origins, Cleap.Bridge.V10Tests.lamRec.lam0.summary]
+info: [Cleap.Bridge.V10Tests.lamRec.summary,
+ Cleap.Bridge.V10Tests.lamRec.origins,
+ Cleap.Bridge.V10Tests.lamRec.lam0.summary,
+ Cleap.Bridge.V10Tests.lamRec.lam0.origins]
 -/
 #guard_msgs in
 #logic_summary lamRec
@@ -1983,6 +1996,26 @@ info: [([0], "a"), ([1], "b")]
 -/
 #guard_msgs in
 #eval coinsAt.origins
+
+/--
+info: [Cleap.Bridge.V10Tests.lamCoins.summary,
+ Cleap.Bridge.V10Tests.lamCoins.origins,
+ Cleap.Bridge.V10Tests.lamCoins.lam0.summary,
+ Cleap.Bridge.V10Tests.lamCoins.lam0.origins]
+-/
+#guard_msgs in
+#logic_summary lamCoins
+/--
+info: [([0], "a"), ([1], "b")]
+-/
+#guard_msgs in
+#eval lamCoins.lam0.origins
+/-- **V16.5 for closures**: the unit's own origins hold none of the lambda's bindings. -/
+example : lamCoins.origins = [] := rfl
+
+/-- **V16.5 for closures** (Codex review of PR 228): the lambda's bindings are recorded beside the
+lambda's summary, at the lambda's own identities. -/
+theorem v16_t5_lam : lamCoins.lam0.origins = [([0], "a"), ([1], "b")] := rfl
 
 open Lean Meta in
 /-- **T4a** (brief test T4): the emitted summary of a level against the walker's reading of its
