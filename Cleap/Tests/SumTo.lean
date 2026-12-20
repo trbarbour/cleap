@@ -237,7 +237,7 @@ theorem o4 :
 step R1 audits its own modules here (doc/TASK-R1.md). -/
 
 /--
-info: audit: 181 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 180 none, 1 propext + Quot.sound; 529 generated proofs, structural, executable, profiles: 175 none, 354 propext + Quot.sound
+info: audit: 181 generated declarations, structural, axiom-free up to tier 2 callees, profiles: 180 none, 1 propext + Quot.sound; 553 generated proofs, structural, executable, profiles: 175 none, 378 propext + Quot.sound
 -/
 #guard_msgs in
 #audit_generated
