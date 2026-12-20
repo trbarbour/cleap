@@ -23,7 +23,58 @@ jobs:
     # 30 cut such runs off. 60 still stops a build that hangs.
     timeout-minutes: 60
     steps:
+      # Depth 2: the cache keys below name the base commit, HEAD^1 (for a PR, HEAD is GitHub's test merge
+      # of the PR into its base; for main, the merge commit of the PR that just landed).
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+
+      # CK1: Lake cache keyed on the base commit (doc/integration/merge-log.md section 3.1; Fable's ruling,
+      #      20 December). lean-action's own cache restored the newest cache in the PR's own scope, built on
+      #      the old main, so a refresh rebuilt everything main had changed since. Main saves as
+      #      main-<sha>; a PR run saves as pr-<N>-<base>-<head>. Restore order, first hit wins:
+      #      the PR's own cache on this base, main's cache for this exact base, then the PR's newest cache,
+      #      then main's newest, then any (caches saved by lean-action before CK1). GitHub searches every key in the run's own scope before main's, so the
+      #      first two and the last two are separate steps. Any restored .lake is only a starting point:
+      #      Lake rebuilds every module whose input hash differs, so a stale cache cannot pass a build.
+      - name: Compute the Lake cache keys
+        id: keys
+        run: |
+          prefix="lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json', 'lakefile.toml') }}"
+          base=$(git rev-parse HEAD^1)
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            pr="$prefix-pr-${{ github.event.pull_request.number }}"
+            echo "save=$pr-$base-${{ github.event.pull_request.head.sha }}" >> "$GITHUB_OUTPUT"
+            echo "first=$pr-$base-" >> "$GITHUB_OUTPUT"
+            echo "fallback=$pr-" >> "$GITHUB_OUTPUT"
+          else
+            echo "save=$prefix-main-$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+            echo "first=$prefix-main-$base" >> "$GITHUB_OUTPUT"
+            echo "fallback=$prefix-main-" >> "$GITHUB_OUTPUT"
+          fi
+          echo "mainbase=$prefix-main-$base" >> "$GITHUB_OUTPUT"
+          echo "main=$prefix-main-" >> "$GITHUB_OUTPUT"
+
+      - name: Restore the Lake cache for this base
+        id: restore-base
+        uses: actions/cache/restore@v4
+        with:
+          path: ./.lake
+          key: ${{ steps.keys.outputs.save }}
+          restore-keys: |
+            ${{ steps.keys.outputs.first }}
+            ${{ steps.keys.outputs.mainbase }}
+
+      - name: Restore the newest Lake cache
+        if: steps.restore-base.outputs.cache-matched-key == ''
+        uses: actions/cache/restore@v4
+        with:
+          path: ./.lake
+          key: ${{ steps.keys.outputs.fallback }}
+          restore-keys: |
+            ${{ steps.keys.outputs.fallback }}
+            ${{ steps.keys.outputs.main }}
+            lake-${{ runner.os }}-${{ runner.arch }}-
 
       # C1: forbidden keywords in the sources (TASK.md acceptance, "checked with grep").
       - name: Check sources for forbidden keywords
@@ -43,6 +94,8 @@ jobs:
           build-args: "--wfail"
           test: true
           lint: false
+          # CK1: the cache steps above and below replace lean-action's own.
+          use-github-cache: false
 
       # CI1: every module in one category of the inventory; imports follow its table (doc/TASK-E4.md
       #      E4.2); only the audit's modules write what the audit checked (doc/TASK-E6.md E6.1). It
@@ -77,3 +130,13 @@ jobs:
       # CO1: an owned lift's internal module is imported only by its owner (doc/TASK-B7.md O8).
       - name: Check imports of owned lifts' internal modules
         run: ./scripts/check-owner-imports.sh
+
+      # CK1: save after every step, so the inventory and coverage executables are in the cache too; also
+      #      after a failure, since a partial .lake is still a sound starting point. A key that already
+      #      exists (a re-run) is left as it is.
+      - name: Save the Lake cache
+        if: always() && steps.keys.outputs.save != ''
+        uses: actions/cache/save@v4
+        with:
+          path: ./.lake
+          key: ${{ steps.keys.outputs.save }}
