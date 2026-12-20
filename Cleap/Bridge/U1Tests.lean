@@ -13,8 +13,9 @@ the short messages; this module pins the rest.
 * **T2.** The long mode, pinned once (`set_option cleap.messages.long true`).
 * **T3.** A claim missing for want of the solver's progress along a leaf: the short message names
   the claim and the missing fact.
-* **T5.** A body outside the fragment of `q.graph_iff` (a private unknown): refused by name, with
-  the reason; the graph's claims are emitted unchanged, over the source term.
+* **T5.** A private unknown `w` between the public ones: outside U1's fragment, refused by name.
+  Since step U2 it is read (the one-point rule: `w` is the result), so `relW.graph_iff` and
+  `relW.soundAtRead` are emitted; `relW.soundAt`'s statement is unchanged.
 * **Registration, rollback.** The readable claims of the number route are recorded, and a failure
   injected after them leaves nothing.
 * **G3.** A number query with an atom: `q.graph_iff`, `q.soundAtRead` and `q.coversAtRead`
@@ -106,7 +107,7 @@ info: 'Cleap.Bridge.U1Tests.rel2.coversAtRead' depends on axioms: [propext, Quot
 -/
 #guard_msgs in #print axioms rel2.coversAtRead
 
-/-! ## T5: outside the fragment, refused by name; the claims unchanged -/
+/-! ## T5: a private unknown (read since step U2); the claims unchanged -/
 
 /-- A private unknown `w` between the public ones. -/
 @[logic] def relW : N := let x : N := free; let w : N := free; let y : N := free;

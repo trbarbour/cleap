@@ -2461,3 +2461,5 @@ Follows `doc/REVIEW-R1-A1-G5-G6-V16-P15-E9-U1.md`. Design text only; eight brief
 | Equal outputs, inclusion of sites and construction history as three claims; comparison up to a consistent renaming | Q25 | Lean, by `decide`: `sameUses` accepts two summaries with different identity sharing; `doc/TASK-V17.md` |
 | Continuation hypotheses over compatible future frames; the re-post law's scope | Q24, L19 | REPORT-P15; `doc/TASK-P16.md` |
 | An inventory pin records its revision and import set | Q24, D29 | `P15Inventory.lean` (212) against REPORT-P15 (206); `doc/TASK-E10.md` A5 |
+
+> **Frozen at section 129 (20 December).** Later entries are files in `doc/trace/`, one per step; see `doc/trace/README.md` and `doc/CHECKS.md`, "Integration rules".
