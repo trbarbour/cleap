@@ -592,16 +592,16 @@ theorem TableChecker.ofRootSearch_isSome {L : RuleLib} (rs : RootSearch L) {Γ :
     have := List.findSome?_eq_none_iff.mp hf r hr
     rw [this] at h; cases h
 
-open Cleap.Bridge.AbsRules (rootCert? rootCert?_sound rootCert?_complete) in
-/-- **Step A1's library, root by root**: `rootCert?` for both searches (its admissibility does not
+open Cleap.Bridge.AbsRules (rootCertS? rootCertS?_sound rootCertS?_complete) in
+/-- **Step A1's library, root by root**: `rootCertS?` (since step R4.5, equal to `rootCert?`: `rootCertS?_eq`) for both searches (its admissibility does not
 read the value, and every root has scope `noResult`). -/
 def libRootChecker : RootChecker libA where
-  find r ρ e _ := rootCert? r ρ e
-  find_sound h := rootCert?_sound h
-  find_complete h := rootCert?_complete h
-  abs r ρ e := rootCert? r ρ e
-  abs_sound h := ⟨(rootCert?_sound h).1, rfl, fun _ => (rootCert?_sound h).2⟩
-  abs_complete _ hall := rootCert?_complete (hall .bot)
+  find r ρ e _ := rootCertS? r ρ e
+  find_sound h := rootCertS?_sound h
+  find_complete h := rootCertS?_complete h
+  abs r ρ e := rootCertS? r ρ e
+  abs_sound h := ⟨(rootCertS?_sound h).1, rfl, fun _ => (rootCertS?_sound h).2⟩
+  abs_complete _ hall := rootCertS?_complete (hall .bot)
 
 /-- **The sum of two libraries** (Fable's ruling 1 on R3, P2): roots and certificates side by side;
 each certificate keeps its library's admissibility, exclusion and scope. -/
@@ -1440,15 +1440,67 @@ section Status
 variable {Γ : Ctx} {a : Ty} {L : RuleLib} {ck : TableChecker L} {q : NegQuery Γ a} {tbl : Table L.Root}
   {req : Request q.body}
 
+/-- The first tree of each root, in order (step R4.6, S11): `seen` holds the roots already kept. -/
+def firstPerRoot {C R : Type} [DecidableEq R] (root : C → R) (seen : List R) : List C → List C
+  | [] => []
+  | c :: cs => if root c ∈ seen then firstPerRoot root seen cs
+    else c :: firstPerRoot root (root c :: seen) cs
+
+/-- **S11**: the kept trees have no two roots alike, and none already seen. -/
+theorem firstPerRoot_nodup {C R : Type} [DecidableEq R] (root : C → R) :
+    ∀ (cs : List C) (seen : List R),
+      ((firstPerRoot root seen cs).map root).Nodup ∧ ∀ c ∈ firstPerRoot root seen cs, root c ∉ seen
+  | [], _ => ⟨List.nodup_nil, fun _ h => nomatch h⟩
+  | c :: cs, seen => by
+    unfold firstPerRoot
+    by_cases h : root c ∈ seen
+    · simp only [h, if_true]; exact firstPerRoot_nodup root cs seen
+    · simp only [h, if_false]
+      obtain ⟨hn, hs⟩ := firstPerRoot_nodup root cs (root c :: seen)
+      refine ⟨List.nodup_cons.mpr ⟨fun hm => ?_, hn⟩, fun d hd => ?_⟩
+      · obtain ⟨d, hd, hdr⟩ := List.mem_map.mp hm
+        exact hs d hd (hdr ▸ List.mem_cons_self ..)
+      · cases hd with
+        | head => exact h
+        | tail _ hd => exact fun hm => hs d hd (List.mem_cons_of_mem _ hm)
+
+/-- **S11**: the kept roots are the listed roots not already seen (the root set is preserved). -/
+theorem firstPerRoot_roots {C R : Type} [DecidableEq R] (root : C → R) :
+    ∀ (cs : List C) (seen : List R) (r : R),
+      r ∈ (firstPerRoot root seen cs).map root ↔ r ∈ cs.map root ∧ r ∉ seen
+  | [], _, r => by simp [firstPerRoot]
+  | c :: cs, seen, r => by
+    unfold firstPerRoot
+    by_cases h : root c ∈ seen
+    · simp only [h, if_true, firstPerRoot_roots root cs seen r, List.map_cons, List.mem_cons]
+      constructor
+      · rintro ⟨h1, h2⟩; exact ⟨.inr h1, h2⟩
+      · rintro ⟨h1 | h1, h2⟩
+        · subst h1; exact absurd h h2
+        · exact ⟨h1, h2⟩
+    · simp only [h, if_false, List.map_cons, List.mem_cons, firstPerRoot_roots root cs _ r]
+      constructor
+      · rintro (h1 | ⟨h1, h2⟩)
+        · subst h1; exact ⟨.inl rfl, h⟩
+        · exact ⟨.inr h1, fun hm => h2 (.inr hm)⟩
+      · rintro ⟨h1 | h1, h2⟩
+        · exact .inl h1
+        · by_cases hr : r = root c
+          · exact .inl hr
+          · exact .inr ⟨h1, fun hm => hm.elim hr h2⟩
+
 /-- The label of a listing, from whether it was asked for and whether the checker's listing is
-exact (`Explained.all_exact`). -/
-def listingOf {C : Type} (asked exact : Bool) (all : List C) : Listing C :=
-  if asked then (if exact then .exact all else .inexact all) else .notAsked
+exact (`Explained.all_exact`). Since step R4.6 (S11) it keeps the first tree of each root, so a
+listing shows one explanation per root in the status itself, not only in the renderer. -/
+def listingOf {C R : Type} [DecidableEq R] (root : C → R) (asked exact : Bool) (all : List C) :
+    Listing C :=
+  let one := firstPerRoot root [] all
+  if asked then (if exact then .exact one else .inexact one) else .notAsked
 
 /-- The status of a value reply. -/
 def Explained.status {ρ : Valuation} (r : Explained ck q tbl req ρ) : Status L.Cert :=
   match r.reply, r.tree, r.know with
-  | .certified _ _ _, some c, _ => .certified c (listingOf req.listAll (ck.listExact tbl (Inp.env req.input) q.body req.v) r.all)
+  | .certified _ _ _, some c, _ => .certified c (listingOf L.root req.listAll (ck.listExact tbl (Inp.env req.input) q.body req.v) r.all)
   | .certified _ _ _, none, _ => .noCertificate
   | .excluded _ _, _, .exact => .excluded
   | .excluded _ _, _, .notSupplied => .excludedUnknown
@@ -1475,9 +1527,9 @@ def Status.render (L : RuleLib) (names : List L.Root) : Status L.Cert → String
     let uses := libraryUses L names c
     let usesTxt := if uses.isEmpty then "" else
       s!"; uses library rules not enabled at the root: {", ".intercalate (uses.map L.label)} (a table selects roots; subproofs come from the library)"
-    -- Q9: one line per root, whatever the listing holds.
+    -- Q9, S11: one line per root; the status already keeps one tree per root (`listingOf`).
     let labels (cs : List L.Cert) : String :=
-      if cs.isEmpty then "none" else ", ".intercalate ((cs.map L.root).eraseDups.map L.label)
+      if cs.isEmpty then "none" else ", ".intercalate (cs.map (L.label ∘ L.root))
     let allTxt := match all with
       | .notAsked => ""
       | .exact cs => s!"\nrules of the table that apply (exact listing): {labels cs}"
@@ -1748,7 +1800,7 @@ theorem AnyAnswer.toValue_sound {ans : AnyAnswer ck q tbl req β rep}
     {ans' : Answer ck q tbl vreq β rep} (h : ans.toValue vreq hin = some ans') :
     ans'.cuts = ans.cuts ∧ ∃ c, ans.outcome.status = .absent c ∧
       ans'.outcome.status =
-        .certified c (listingOf vreq.listAll (ck.listExact tbl (Inp.env vreq.input) q.body vreq.v) (listing ck q tbl vreq)) ∧
+        .certified c (listingOf L.root vreq.listAll (ck.listExact tbl (Inp.env vreq.input) q.body vreq.v) (listing ck q tbl vreq)) ∧
       ¬ Derives (Inp.env vreq.input) q.body vreq.v := by
   obtain ⟨cuts, ceq, o⟩ := ans
   unfold AnyAnswer.toValue at h
@@ -1790,7 +1842,7 @@ the body and the request's fields. -/
 def statusAt {Γ : Ctx} {a : Ty} {L : RuleLib} (ck : TableChecker L) (tbl : Table L.Root)
     (e : Env Γ) (body : Tm Γ a) (v : Val a) (direct listAll : Bool) : Status L.Cert :=
   match ck.check tbl e body v with
-  | some c => .certified c (listingOf listAll (ck.listExact tbl e body v) (if listAll then ck.listAll tbl e body v else []))
+  | some c => .certified c (listingOf L.root listAll (ck.listExact tbl e body v) (if listAll then ck.listAll tbl e body v else []))
   | none =>
     if ck.exactAt tbl e body v then (if direct then .excluded else .noRule)
     else (if direct then .excludedUnknown else .noCertificate)
