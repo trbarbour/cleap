@@ -2277,3 +2277,26 @@ Complete (NEG4.1 to NEG4.5); `doc/reports/REPORT-NEG4.md`. NEG3's statements unc
 | NEG4.4 (T6): the successor query: `(2, 4)` excluded, absence at `2` refused | D43 | `t6` |
 | NEG4.5 (N10, B6, T7): the runtime atom reaches the bounds procedure with meaning and the natural-number domain kept; refusals by name | D43, D9, D37 | `toLin`, `Refusal`, `toLin_truth`, `toLin_truth_xAt`, `emptyOnNat_false`, `ofLin`, `toLin_ofLin` (`Cleap/Bridge/NEG4Atom.lean`); `t7_negX`, `t7_xLeNeg1` |
 | Criterion 1: no classical axiom in B1–B6 | L13 | `#print axioms` pins (at most `propext`) |
+
+## 120. Design round after steps V13, V14, V15, P14, NEG4, G3, E8 and G4 (19 December)
+
+Follows `doc/REVIEW-G3-NEG4-G4-V14-V15-P14-E8.md`. Design text only; eight briefs. Sections 121 to 128 are reserved for R1, G5, A1, G6, V16, U1, E9 and P15, in that order.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| Where a public interface is declared, preservation of the input-output relation is the primary criterion; closed claims by hiding; no silent fallback | D41, L17 | Review, judgement; `qaM_refused` (`Cleap/Bridge/G4Query.lean`); `doc/TASK-G6.md` U6 |
+| A ledger of what is generated, proved by hand, and proposed | D41 | Review, last paragraph; `doc/TASK-R1.md` criterion 3 |
+| The rule named is the rule proved: rules indexed by name | D43 | Lean 4.25.0, no axioms: a checker with its labels exchanged meets `absRule?_sound`'s statement; `doc/TASK-R1.md` P1 |
+| An operational explanation has an origin: the reply from a request and one run report | D43, D36 | Lean: two cut replies differing in stage have one type and kind; `doc/TASK-R1.md` P5, P6 |
+| "No certificate found" apart from "no rule applies" | D43 | `doc/TASK-R1.md` P7 |
+| Answers carry witnesses; a certificate's name is data with its proof | D43 | `doc/TASK-R1.md` P9, P10 |
+| A private extension keeps public agreement; for each input and each answer a realisation | D41, D34 | Lean: no single witness at `x = 2`; a changed input admits 1; `doc/TASK-G5.md` E1, E2 |
+| Absence rules as inversion laws; a private binding needs every witness excluded | D43 | Lean: `1 ≤ y ∧ y ≤ 0` against `1 ≤ y ∧ y ≤ 1`; `doc/TASK-A1.md` L1 to L7 |
+| Bounds with false and intervals; the decoding premise kept | D43, D9 | Lean: `2 * x = 3`, `2 * x = 4`; `doc/TASK-A1.md` L8 to L10 |
+| One representation of a public binder: footprint, decoder, realiser, composition | D43, D41 | REPORT-G3 F3; `doc/TASK-G6.md` U1 |
+| Reading once, combining and discarding are three obligations; the operand check stays | D34 | REPORT-V14 F2 |
+| Coverage by a summary can't see a missing allocation; a precise trace | Q25 | Lean (`propext`): `covers_drop_child`; `doc/TASK-V16.md` T1 |
+| A closure's description emitted with the lift and connected to it | Q25, Q24 | REPORT-V15 F8; `doc/TASK-V16.md` T3, T4 |
+| The user layer; a readable graph generated as an equivalence | Q26, L15, L17 | REPORT-V14 F6, REPORT-G4 F6; `doc/TASK-U1.md` |
+| Registration and rollback as two tests per elaborator; a client's view by name | D29, D42 | REPORT-E8 section 5; `doc/TASK-E9.md` |
+| Programs without keys in three classes; a search heuristic licenses no merging | Q24, L19 | REPORT-P14 F4; `doc/TASK-P15.md` |
