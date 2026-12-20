@@ -258,6 +258,20 @@ structure TableChecker (L : RuleLib) where
   list_exact : listExact = true → ∀ {Γ : Ctx} {a : Ty} {tbl : Table L.Root} {ρ : Env Γ}
     {e : Tm Γ a} {v : Val a} {r : L.Root},
       r ∈ (listAll tbl ρ e v).map L.root ↔ r ∈ tbl.names ∧ ∃ c, L.root c = r ∧ L.Adm c ρ e v
+  /-- **Coherence** (step R3, Q8): where the single search returns nothing, the listing is empty, so a
+  listed certificate never stands beside "no certificate found". -/
+  coherent : ∀ {Γ : Ctx} {a : Ty} {tbl : Table L.Root} {ρ : Env Γ} {e : Tm Γ a} {v : Val a},
+    check tbl ρ e v = none → listAll tbl ρ e v = []
+  /-- **The absence search** (step R3, Q3): value-free; only roots of scope `noResult`. -/
+  absent : {Γ : Ctx} → {a : Ty} → Table L.Root → Env Γ → Tm Γ a → Option L.Cert
+  absent_sound : ∀ {Γ : Ctx} {a : Ty} {tbl : Table L.Root} {ρ : Env Γ} {e : Tm Γ a} {c : L.Cert},
+    absent tbl ρ e = some c →
+      L.root c ∈ tbl.names ∧ L.scope (L.root c) = .noResult ∧ ∀ v, L.Adm c ρ e v
+  /-- Where the absence search knows the table at the input. -/
+  absentExact : {Γ : Ctx} → {a : Ty} → Table L.Root → Env Γ → Tm Γ a → Bool
+  absent_exact : ∀ {Γ : Ctx} {a : Ty} {tbl : Table L.Root} {ρ : Env Γ} {e : Tm Γ a},
+    absentExact tbl ρ e = true → absent tbl ρ e = none →
+      ∀ c, L.root c ∈ tbl.names → L.scope (L.root c) = .noResult → ¬ ∀ v, L.Adm c ρ e v
 
 /-- **The library's table checker** (B5, B4): the table search `searchT` (the roots in table order,
 the first with an admissible certificate), exact at every input; all names by `listT`, exact. -/
@@ -270,6 +284,14 @@ def libTableChecker : TableChecker libA where
   list_sound h := Cleap.Bridge.AbsRules.listT_sound h
   listExact := true
   list_exact _ := Cleap.Bridge.AbsRules.listT_iff
+  coherent h := List.eq_nil_iff_forall_not_mem.mpr fun c hc =>
+    Cleap.Bridge.AbsRules.searchT_none h c (Cleap.Bridge.AbsRules.listT_sound hc).1
+      (Cleap.Bridge.AbsRules.listT_sound hc).2
+  absent tbl ρ e := Cleap.Bridge.AbsRules.searchT tbl.names ρ e
+  absent_sound h := ⟨(Cleap.Bridge.AbsRules.searchT_sound h).1, rfl,
+    fun _ => (Cleap.Bridge.AbsRules.searchT_sound h).2⟩
+  absentExact _ _ _ := true
+  absent_exact _ h c hc _ hall := Cleap.Bridge.AbsRules.searchT_none h c hc (hall .bot)
 
 /-- A supplied checker from a single-answer function: its soundness, not exact, listing its one
 answer (not exact). -/
@@ -286,6 +308,11 @@ def TableChecker.ofCheck {L : RuleLib}
   list_sound hc := h (Option.mem_toList.mp hc)
   listExact := false
   list_exact hx := absurd hx Bool.false_ne_true
+  coherent h := by simp only [h, Option.toList_none]
+  absent _ _ _ := none
+  absent_sound h := nomatch h
+  absentExact _ _ _ := false
+  absent_exact hx := absurd hx Bool.false_ne_true
 
 /-- A supplied checker with a proof that it is exact at every input (its listing is its one answer,
 not exact). -/
@@ -304,6 +331,11 @@ def TableChecker.ofExact {L : RuleLib}
   list_sound hc := h (Option.mem_toList.mp hc)
   listExact := false
   list_exact hx := absurd hx Bool.false_ne_true
+  coherent h := by simp only [h, Option.toList_none]
+  absent _ _ _ := none
+  absent_sound h := nomatch h
+  absentExact _ _ _ := false
+  absent_exact hx := absurd hx Bool.false_ne_true
 
 /-! ## R1.2: the query, its table, the specification derived from it (P2, P3, P4, A2) -/
 
