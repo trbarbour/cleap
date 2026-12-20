@@ -92,7 +92,7 @@ cuts of the round, beside the outcome: none
 /-- A user's direct refutation: at the input `(2, 7)`, the body does not derive `(2, 8)`. -/
 theorem not28 : ¬ Derives (.cons (.pair (.ofNat 2) (.ofNat 7)) .nil) qa.negQuery.body
     (.pair (.ofNat 2) (.ofNat 8) : Val (.pair .nat .nat)) := fun h =>
-  absurd ((Cleap.Bridge.G4Query.qa.graph_iff 2 7 _).mp ⟨.pair (Total.ofNat 2) (Total.ofNat 8), h⟩).2
+  absurd ((Cleap.Bridge.G4Tutorial.qa.graph_iff 2 7 _).mp ⟨.pair (Total.ofNat 2) (Total.ofNat 8), h⟩).2
     (by decide)
 
 /-- The request without a refutation. -/

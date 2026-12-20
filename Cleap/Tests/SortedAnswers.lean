@@ -1,6 +1,7 @@
 import Cleap.Tests.OpenAnswer
 import KicsLean.SortedAnswers
 import KicsLean.SortedUnify
+open Cleap.Std (N)
 
 /-!
 # Cleap.Tests.SortedAnswers: the well-typed relation (step N2a)

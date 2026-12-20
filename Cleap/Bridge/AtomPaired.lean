@@ -3,6 +3,7 @@ import Cleap.Bridge.Statement
 import Cleap.Bridge.Extract
 import Cleap.Bridge.Encoding
 import Cleap.Std.Ground
+open Cleap.Std (N)
 
 /-!
 # Cleap.Bridge.AtomPaired: atoms paired with the source (step C3d, part 2)
@@ -275,22 +276,22 @@ The generated `N.L` has the well-typed and branch instances by transport, so the
 at its own type, with its own values (`N`), under its generated context. -/
 
 /-- The source value of a generated number. -/
-def encN (b : Cleap.Tests.N) : Val .nat := encNat (Cleap.Tests.N.L.toVal b)
+def encN (b : Cleap.Std.N) : Val .nat := encNat (Cleap.Std.N.L.toVal b)
 
 /-- **The program at the generated type answers exactly 0 and 3.** -/
-theorem two_answersA_L (b : Cleap.Tests.N) :
+theorem two_answersA_L (b : Cleap.Std.N) :
     answersA twoGuards.ctx twoGuards.L b ↔
-      Cleap.Tests.N.L.toVal b = 0 ∨ Cleap.Tests.N.L.toVal b = 3 := by
-  refine (KicsLean.Transport.answersA_iff Cleap.Tests.N.L.refIso Cleap.Tests.N.L.valIso
+      Cleap.Std.N.L.toVal b = 0 ∨ Cleap.Std.N.L.toVal b = 3 := by
+  refine (KicsLean.Transport.answersA_iff Cleap.Std.N.L.refIso Cleap.Std.N.L.valIso
     _ _ _).trans ?_
   constructor
   · rintro ⟨v', h, rfl⟩
-    have e : Cleap.Tests.N.L.toVal (Cleap.Tests.N.L.valIso.fwd v') = v' :=
-      Cleap.Tests.N.L.valIso.bwd_fwd v'
+    have e : Cleap.Std.N.L.toVal (Cleap.Std.N.L.valIso.fwd v') = v' :=
+      Cleap.Std.N.L.valIso.bwd_fwd v'
     rw [e]
     exact (two_answersA v').1 h
   · intro h
-    exact ⟨_, (two_answersA _).2 h, Cleap.Tests.N.L.valIso.fwd_bwd b⟩
+    exact ⟨_, (two_answersA _).2 h, Cleap.Std.N.L.valIso.fwd_bwd b⟩
 
 /-- **The pairing at the generated type.** -/
 theorem two_paired_L : SourceLevelA twoGuards.ctx twoT encN twoGuards.L :=
@@ -319,7 +320,7 @@ open Cleap.Tests in
 
 /--
 error: source%: an `atom!` operand must be a variable (bind it with `let`)
-  Tests.N.zero.succ
+  N.zero.succ
 -/
 #guard_msgs in
 example : Tm [] .nat := source% nonVar

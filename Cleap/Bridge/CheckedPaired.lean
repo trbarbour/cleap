@@ -2,6 +2,7 @@ import Cleap.Bridge.OpenPaired
 import Cleap.Tests.Precondition
 import Cleap.Tests.SumTo
 import Cleap.Source.Checked
+open Cleap.Std (N)
 
 /-!
 # Cleap.Bridge.CheckedPaired: checked conditionals paired with the source (step N3, D35)

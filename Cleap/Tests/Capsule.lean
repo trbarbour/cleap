@@ -1,6 +1,7 @@
 import Cleap.Tests.Exhibits
 import Cleap.Tests.Constrained
 import KicsLean.Capsule
+open Cleap.Std (N)
 
 /-!
 # Cleap.Tests.Capsule: capsules at the level of sets (steps C2a, C2c)

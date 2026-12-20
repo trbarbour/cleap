@@ -89,7 +89,7 @@ theorem reversed_eq :
 def countP (r : Result Cleap.Tests.CapsuleCount.NP) (v : Nat × Nat) : Nat × Nat :=
   ((r.answers.map fun a => KicsLean.GroundRead.read a.value).count (some v), r.answers.length)
 
-def countG (r : Result Cleap.Tests.N.L) (v : Nat) : Nat × Nat :=
+def countG (r : Result Cleap.Std.N.L) (v : Nat) : Nat × Nat :=
   ((r.answers.map fun a => (KicsLean.N.L.toNat? a.value.toRef)).count (some v), r.answers.length)
 
 theorem rows_parallel :

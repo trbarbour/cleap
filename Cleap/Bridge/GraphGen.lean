@@ -1,5 +1,8 @@
 import Cleap.Meta.PairGen
 import Cleap.Bridge.Graph
+import Cleap.Meta.Messages
+import Cleap.Bridge.GraphRead
+import Cleap.Bridge.Printer
 import Cleap.Bridge.Binder
 
 /-!
@@ -50,6 +53,7 @@ namespace Cleap.Bridge.GraphGen
 
 open Lean Meta Elab
 open Cleap.Meta.PairGen
+open Cleap.Meta.Messages (Report)
 
 /-- The three commands, recorded as the origins of what they emit. -/
 def graphCmd : Name := .mkSimple "#logic_graph"
@@ -125,6 +129,56 @@ def leadingUnknowns (q : Name) : MetaM (Array Name) := do
       else break
     | _ => break
   return out
+
+/-! ### The short report (step U1.3, V3 of doc/TASK-U1.md) -/
+
+/-- The leading unknowns of `q`'s skeleton with their types, as the user declared them. -/
+def leadingTyped (q : Name) : MetaM (Array (Name × Expr)) := do
+  let some ci := (← getEnv).find? (`LogicSkel ++ q) | return #[]
+  let some v := ci.value? | return #[]
+  let mut v := v
+  let mut out := #[]
+  repeat
+    match v with
+    | .letE n t val b _ =>
+      if val.getAppFn.isConstOf ``Logic.free && !t.hasLooseBVars then
+        out := out.push (n, t)
+        v := b
+      else break
+    | _ => break
+  return out
+
+/-- `x : T`, the public binder at position `j` of `q` as the user declared it. -/
+def binderText (q : Name) (x : Name) (j : Nat) : MetaM MessageData := do
+  match (← leadingTyped q)[j]? with
+  | some (_, t) => return m!"{x.eraseMacroScopes} : {toString (← ppExpr t)}"
+  | none => return m!"{x.eraseMacroScopes}"
+
+/-- The observation: the query's result, with its type as the user declared it. -/
+def observationText (q : Name) : MetaM MessageData := do
+  match (← getEnv).find? (`LogicSkel ++ q) with
+  | some ci => return m!"the result, of type {toString (← ppExpr ci.type)}"
+  | none => return m!"the result"
+
+/-- A declaration, linked when it exists. -/
+def declText (n : Name) : MetaM MessageData := do
+  return if (← getEnv).contains n then .ofConstName n else m!"{n}"
+
+/-- The short report of the first request: public binders in order, private unknowns, the
+observation and the graph. -/
+def graphShort (q : Name) (pubs : List (Name × Nat)) : MetaM MessageData := do
+  let names ← leadingUnknowns q
+  let pos := pubs.map (·.2)
+  let mut bs : List MessageData := []
+  for (x, j) in pubs do bs := bs ++ [← binderText q x j]
+  let privs := (names.toList.zipIdx.filter fun (_, j) => j ∉ pos).map fun (n, _) =>
+    m!"{n.eraseMacroScopes}"
+  let privText := if privs.isEmpty then m!"none" else MessageData.joinSep privs ", "
+  let s := if pubs.length == 1 then "" else "s"
+  let order := if pubs.length > 1 then " (in this order)" else ""
+  return m!"#logic_graph {q}: public input{s} {MessageData.joinSep bs ", "}{order}; private unknowns: {privText}" ++
+    m!"\nobservation: {← observationText q}" ++
+    m!"\n{← declText (q ++ `graph)}: the graph, relating each public input to the results it admits"
 
 /-- One public binder, as the first request resolves it: its source name, its position among the
 leading unknowns, and its root. -/
@@ -245,6 +299,269 @@ def hoistRoots (roots : Roots) (pubs : List PubBinder) : MetaM Roots := do
     out := out.insert (unknownPath i) (toExpr pb.root)
   return out
 
+/-! ## U1.4: the readable graph, generated as an equivalence (V4, V5 of doc/TASK-U1.md)
+
+For a body that is a list of guards over a result (`Cleap.Bridge.GraphRead.guards`), each guard an
+atom whose operands are public inputs or fields of a public pair (the reader's `let_ (fst (var p))`
+around the atom), and the result built from the public inputs by variables, pairs and projections,
+`q.graph_iff` states the graph at a decoded input as a predicate in arithmetic, proved by one
+application of `readGuards` and one of `atom_le_iff` / `atom_eq_iff` per guard. Anything else is not
+in the fragment: no `q.graph_iff`, with the reason in the report, and the graph's claims stay over
+the source term. A recogniser for one shape with a proof, not a simplifier (V5). -/
+
+/-- A symbolic value of a public input: a number (a `Nat` term) or a pair of them. -/
+inductive SVal where
+  | num (t : Term)
+  | pair (a b : SVal)
+
+/-- The readable value of a symbolic one: `Val.ofNat n`, `Val.pair a b`. -/
+def SVal.val : SVal → TermElabM Term
+  | .num t => `(Cleap.Source.Val.ofNat $t)
+  | .pair a b => do `(Cleap.Source.Val.pair $(← a.val) $(← b.val))
+
+/-- The approximant of a symbolic value (the environment of `readGuards`). -/
+def SVal.pd : SVal → TermElabM Term
+  | .num t => `(Cleap.Bridge.GraphRead.PD.num $t)
+  | .pair a b => do `(Cleap.Bridge.GraphRead.PD.pair $(← a.pd) $(← b.pd))
+
+/-- `c · t`, written `t` when `c = 1` (as `GraphRead.term`). -/
+def termT (c : Nat) (t : Term) : TermElabM Term :=
+  if c == 1 then pure t else `($(Syntax.mkNumLit (toString c)) * $t)
+
+/-- `Σ c · t + m`, as `GraphRead.sumN` writes it. -/
+def sumNT : List (Nat × Term) → Nat → TermElabM Term
+  | [], m => pure (Syntax.mkNumLit (toString m))
+  | [(c, t)], 0 => termT c t
+  | (c, t) :: ps, m => do `($(← termT c t) + $(← sumNT ps m))
+
+/-- One atom read: its relation, its terms (coefficient as written, its value, the operand's number)
+and its constant (as written, its value). -/
+structure AtomRead where
+  le : Bool
+  ts : List (Expr × Int × Term)
+  k : Expr
+  kv : Int
+
+/-- The source term `e` as a constructor and its arguments, or `none`. -/
+def viewTm? (e : Expr) : MetaM (Option (Name × Array Expr)) := do
+  let e ← whnf e
+  match e.getAppFn.constName? with
+  | some c => return if c.getPrefix == ``Cleap.Source.Tm then some (c, e.getAppArgs) else none
+  | none => return none
+
+/-- A guard read as an atom over the inputs: the field `let`s the reader puts around an atom with
+pair operands, then the atom; each operand a number of the environment `env` (innermost first). -/
+def readAtomF : Nat → List SVal → Expr → MetaM (Except String AtomRead)
+  | 0, _, _ => return .error "a guard too deep to read"
+  | n + 1, env, c => do
+    let some (k, a) ← viewTm? c | return .error "a guard that is not a source constructor"
+    if k == ``Cleap.Source.Tm.let_ then
+      let some (pk, pa) ← viewTm? a[3]! | return .error "a guard that binds something other than a field"
+      unless pk == ``Cleap.Source.Tm.fst || pk == ``Cleap.Source.Tm.snd do
+        return .error "a guard that binds something other than a field of an input"
+      let some (vk, va) ← viewTm? pa[3]! | return .error "a field of something other than an input"
+      unless vk == ``Cleap.Source.Tm.var do return .error "a field of something other than an input"
+      let i ← Cleap.Bridge.Printer.varIndex va[2]!
+      let some (.pair x y) := env[i]? | return .error "a field of an input that is not a pair"
+      return ← readAtomF n ((if pk == ``Cleap.Source.Tm.fst then x else y) :: env) a[4]!
+    unless k == ``Cleap.Source.Tm.atom do
+      return .error s!"a guard that is not an atom (`{k.getString!}`)"
+    let le := (← whnf a[1]!).isConstOf ``Cleap.Source.Rel.le
+    let mut ts := []
+    for t in ← Cleap.Bridge.Printer.listElems a[2]! do
+      let t ← whnf t
+      unless t.isAppOfArity ``Prod.mk 4 do return .error "an atom whose terms are not literal"
+      let c := t.getArg! 2
+      let cv ← Cleap.Bridge.Printer.intOf c
+      let some (.num n) := env[← Cleap.Bridge.Printer.varIndex (t.getArg! 3)]?
+        | return .error "an atom over something other than a number of the input"
+      ts := ts ++ [(c, cv, n)]
+    return .ok { le, ts, k := a[3]!, kv := ← Cleap.Bridge.Printer.intOf a[3]! }
+
+/-- `readAtomF` with enough fuel for any body the reader builds. -/
+def readAtom (env : List SVal) (c : Expr) : MetaM (Except String AtomRead) := readAtomF 100000 env c
+
+/-- The result read as a symbolic value of the inputs: variables, pairs and projections. -/
+def readResultF : Nat → List SVal → Expr → MetaM (Except String SVal)
+  | 0, _, _ => return .error "a result too deep to read"
+  | n + 1, env, r => do
+    let some (k, a) ← viewTm? r | return .error "a result that is not a source constructor"
+    match k with
+    | ``Cleap.Source.Tm.var =>
+      match env[← Cleap.Bridge.Printer.varIndex a[2]!]? with
+      | some v => return .ok v
+      | none => return .error "a result variable outside the inputs"
+    | ``Cleap.Source.Tm.pair =>
+      match ← readResultF n env a[3]!, ← readResultF n env a[4]! with
+      | .ok x, .ok y => return .ok (.pair x y)
+      | .error e, _ | _, .error e => return .error e
+    | ``Cleap.Source.Tm.fst | ``Cleap.Source.Tm.snd =>
+      match ← readResultF n env a[3]! with
+      | .ok (.pair x y) => return .ok (if k == ``Cleap.Source.Tm.fst then x else y)
+      | .ok _ => return .error "a projection of a number"
+      | .error e => return .error e
+    | ``Cleap.Source.Tm.let_ => return .error "a local binding or a private unknown before the result"
+    | _ => return .error s!"a result that is not built from the inputs (`{k.getString!}`)"
+
+/-- `readResultF` with enough fuel for any body the reader builds. -/
+def readResult (env : List SVal) (r : Expr) : MetaM (Except String SVal) := readResultF 100000 env r
+
+/-- The guards of a body, outermost first, and its result. -/
+def peelGuardsF : Nat → Expr → MetaM (List Expr × Expr)
+  | 0, e => return ([], e)
+  | n + 1, e => do
+    match ← viewTm? e with
+    | some (``Cleap.Source.Tm.guard, a) =>
+      let (cs, r) ← peelGuardsF n a[3]!
+      return (a[2]! :: cs, r)
+    | _ => return ([], e)
+
+/-- `peelGuardsF` with enough fuel for any body the reader builds. -/
+def peelGuards (e : Expr) : MetaM (List Expr × Expr) := peelGuardsF 100000 e
+
+/-- A name for the value binder of `q.graph_iff` that no input binder uses. -/
+def valueName (binders : Array Ident) : Name := Id.run do
+  let used := binders.map (·.getId)
+  for n in [`v, `w, `val, `out] do
+    if !used.contains n then return n
+  return `v'
+
+/-- **`q.graph_iff`** (U1.4): emitted when the body is in the fragment; otherwise the reason. `binders`
+are the statement's binders over `Nat` (source order), `input` the decoded input of `selGraph`, `env`
+the inputs as symbolic values (innermost first), `resTy` the result's source type. -/
+def emitGraphIff (cmd q : Name) (binders : Array Ident) (input : Term) (env : List SVal)
+    (resTy : Expr) : TermElabM (Option String) := do
+  let some body := (← getConstInfo (q ++ `body)).value? | return some "internal: no body"
+  let body ← withTransparency .all <| reduce body
+  let (cs, r) ← peelGuards body
+  let mut atoms : Array (Term × Term) := #[]
+  for c in cs do
+    match ← readAtom env c with
+    | .error e => return some e
+    | .ok a =>
+      let pos := a.ts.filterMap fun (_, cv, t) => if cv > 0 then some (cv.toNat, t) else none
+      let neg := a.ts.filterMap fun (_, cv, t) => if cv < 0 then some ((-cv).toNat, t) else none
+      let L ← sumNT pos (if a.kv > 0 then a.kv.toNat else 0)
+      let R ← sumNT neg (if a.kv < 0 then (-a.kv).toNat else 0)
+      let mut psElems : Array Term := #[]
+      for (c, _, t) in a.ts do
+        psElems := psElems.push (← `(($(← Lean.Elab.Term.exprToSyntax c), $t)))
+      let ps ← `([$psElems,*])
+      let kS ← Lean.Elab.Term.exprToSyntax a.k
+      let prop ← if a.le then `(($L : Nat) ≤ $R) else `(($L : Nat) = $R)
+      let pf ← if a.le then
+          `(Cleap.Bridge.GraphRead.atom_le_iff _ _ $ps $kS $L $R rfl rfl rfl)
+        else `(Cleap.Bridge.GraphRead.atom_eq_iff _ _ $ps $kS $L $R rfl rfl rfl)
+      atoms := atoms.push (prop, pf)
+  let res ← match ← readResult env r with
+    | .error e => return some e
+    | .ok v => pure v
+  -- The statement: the guards' arithmetic, then the result.
+  let v : Ident := mkIdent (valueName binders)
+  let mut rhs : Term ← `($v = $(← res.val))
+  let mut chain : Term ← `(Iff.rfl)
+  for (prop, pf) in atoms.reverse do
+    rhs ← `($prop ∧ $rhs)
+    chain ← `(and_congr $pf $chain)
+  let id (n : Name) : Ident := mkCIdent (q ++ n)
+  let resTyS ← Lean.Elab.Term.exprToSyntax resTy
+  let mut stmt : Term ← `(∀ ($v : Cleap.Source.Val $resTyS),
+    Cleap.Bridge.Graph.selGraph $(id `sel) $(id `body) $input $v ↔ $rhs)
+  for b in binders.reverse do
+    stmt ← `(∀ ($b : Nat), $stmt)
+  let mut δ : Term ← `(Cleap.Bridge.GraphRead.PEnv.nil)
+  for sv in env.reverse do
+    δ ← `(Cleap.Bridge.GraphRead.PEnv.cons $(← sv.pd) $δ)
+  let mut csS : Array Term := #[]
+  for c in cs do csS := csS.push (← Lean.Elab.Term.exprToSyntax c)
+  let rS ← Lean.Elab.Term.exprToSyntax r
+  let val ← `(fun $binders* $v =>
+    (Cleap.Bridge.GraphRead.readGuards $δ [$csS,*] $rS rfl rfl $v).trans $chain)
+  addGenClaim cmd (q ++ `graph_iff) stmt val
+  return none
+
+/-- **A claim rewritten through `q.graph_iff`** (U1.4, G2): `src`'s statement with its graph
+(`selGraph …`, or `numGraph …`, as conclusion or as the hypothesis that holds it) replaced by the
+readable predicate, proved by `src` and the equivalence. Returns whether it was emitted. -/
+def emitRead (cmd q src tgt : Name) : TermElabM Unit := do
+  let gi := q ++ `graph_iff
+  let sTy ← inferType (mkConst src)
+  let (ty, val) ← forallTelescope sTy fun ys concl => do
+    -- The conclusion is the graph (soundness): `.mp`.
+    let (ms, _, gBody) ← forallMetaTelescope (← inferType (mkConst gi))
+    let some (lhs, rhs) := gBody.iff? | throwError "internal: `{gi}` is not an equivalence"
+    if ← isDefEq lhs concl then
+      let rhs ← instantiateMVars rhs
+      let ms ← ms.mapM instantiateMVars
+      let pf := mkApp3 (mkConst ``Iff.mp) (← instantiateMVars lhs) rhs (mkAppN (mkConst gi) ms)
+      return (← mkForallFVars ys rhs, ← mkLambdaFVars ys (mkApp pf (mkAppN (mkConst src) ys)))
+    -- The last hypothesis is the graph (coverage): `.mpr`.
+    let some h := ys.back? | throwError "internal: `{src}` has no hypothesis"
+    let (ms, _, gBody) ← forallMetaTelescope (← inferType (mkConst gi))
+    let some (lhs, rhs) := gBody.iff? | throwError "internal: `{gi}` is not an equivalence"
+    unless ← isDefEq lhs (← inferType h) do
+      throwError "internal: `{src}` neither concludes nor assumes the graph of `{gi}`"
+    let rhs ← instantiateMVars rhs
+    let ms ← ms.mapM instantiateMVars
+    let lhs ← instantiateMVars lhs
+    let ys' := ys.pop
+    withLocalDeclD `h rhs fun h' => do
+      let pf := mkApp4 (mkConst ``Iff.mpr) lhs rhs (mkAppN (mkConst gi) ms) h'
+      let val := mkApp (mkAppN (mkConst src) ys') pf
+      return (← mkForallFVars (ys'.push h') concl, ← mkLambdaFVars (ys'.push h') val)
+  addGenThm cmd tgt ty val
+
+/-- The name of `src` read through `q.graph_iff`: `q.soundAt` ↦ `q.soundAtRead`,
+`q.coversAt_at.S` ↦ `q.coversAtRead_at.S`. -/
+def readName (q src : Name) : Name :=
+  if src == q ++ `soundAt then q ++ `soundAtRead
+  else if src == q ++ `coversAt then q ++ `coversAtRead
+  else match src.replacePrefix (q ++ `coversAt_at) (q ++ `coversAtRead_at) with
+    | n => n
+
+/-- When `q.graph_iff` exists, emits `src` read through it (`readName q src`) and returns the line
+of the short report; otherwise nothing. -/
+def emitReadIf (cmd q src : Name) (what : String) : TermElabM (Option (Name × MessageData)) := do
+  unless (← getEnv).contains (q ++ `graph_iff) do return none
+  let tgt := readName q src
+  if (← getEnv).contains tgt then
+    refuseG cmd m!"`{tgt}` already exists; the generator does not overwrite or reuse it"
+  emitRead cmd q src tgt
+  return some (tgt, m!"\n  {MessageData.ofConstName tgt}: {what}, read through \
+    {MessageData.ofConstName (q ++ `graph_iff)}")
+
+/-- The result type `a` of the open term `q.body : Tm Γ a`. -/
+def bodyResTy (q : Name) : MetaM Expr := do
+  let ty ← whnf (← inferType (mkConst (q ++ `body)))
+  return ty.appArg!
+
+/-- The report's line on `q.graph_iff`: the readable predicate, or why there is none. -/
+def graphIffLine (q : Name) (input : String) (why? : Option String) : MetaM MessageData := do
+  match why? with
+  | some why => return m!"{MessageData.ofConstName (q ++ `graph_iff)}: not generated: the body is not a guard of atoms over \
+      the public input with a result built from it ({why}); the claims stay over the source term"
+  | none =>
+    let ty ← inferType (mkConst (q ++ `graph_iff))
+    forallTelescope ty fun ys body => do
+      let v ← match ys.back? with
+        | some y => pure (toString (← y.fvarId!.getUserName))
+        | none => pure "v"
+      let rhs := match body.iff? with | some (_, r) => r | none => body
+      let txt := toString (← withOptions (fun o => o.setBool `pp.fieldNotation false) (ppExpr rhs))
+      return m!"{MessageData.ofConstName (q ++ `graph_iff)}: at the input {input}, the result {v} \
+        is in the graph exactly when {txt.replace "Cleap.Source." ""}"
+
+/-- The statement binders of the public inputs: the source's names of the leading unknowns. -/
+def inputIdents (q : Name) (pos : List Nat) : MetaM (List Ident) := do
+  let names ← leadingUnknowns q
+  return pos.map fun j => mkIdent ((names[j]?.getD `x).eraseMacroScopes)
+
+/-- `(Val.ofNat x, Val.ofNat y, ())`: the decoded public input of a number query. -/
+def numInput (xs : List Ident) : TermElabM Term := do
+  let mut t : Term ← `(())
+  for x in xs.reverse do t ← `((Cleap.Source.Val.ofNat $x, $t))
+  return t
+
 /-! ## The first request: the selection, the graph and its typing -/
 
 /-- The `NumSel` literal of the public binders. -/
@@ -259,7 +576,7 @@ def pubsExpr (pubs : List PubBinder) : MetaM Expr := do
   mkListLit (mkConst ``Cleap.Bridge.Graph.NumPub) items
 
 /-- **`#logic_graph q public x y …`.** -/
-def runGraph (q : Name) (xs : Array Name) : TermElabM MessageData := do
+def runGraph (q : Name) (xs : Array Name) : TermElabM Report := do
   for n in graphNames q xs.size do
     if (← getEnv).contains n then
       refuseG graphCmd m!"`{n}` already exists; the generator does not overwrite or reuse it"
@@ -313,6 +630,12 @@ def runGraph (q : Name) (xs : Array Name) : TermElabM MessageData := do
     addGenDef graphCmd (q ++ `pub) pathTy (toExpr pb.root)
     addGenClaim graphCmd (q ++ `pubTyped)
       (← `($(id `ctx) $(id `pub) = some (KicsLean.Site.data KicsLean.TypeCode.nat))) (← `(by decide))
+  -- U1.4: the readable graph, when the body is in the fragment.
+  let xs ← inputIdents q pos
+  let input ← numInput xs
+  let env := (xs.map fun (x : Ident) => SVal.num ⟨x.raw⟩).reverse
+  let why? ← emitGraphIff graphCmd q xs.toArray input env (← bodyResTy q)
+  let iffLine ← graphIffLine q (", ".intercalate (xs.map (toString ·.getId))) why?
   -- S3, S4: the report.
   let names ← leadingUnknowns q
   let lines := pubs.map fun pb =>
@@ -324,12 +647,15 @@ def runGraph (q : Name) (xs : Array Name) : TermElabM MessageData := do
   let hygLine := if hyg.isEmpty then m!"" else
     m!"\n  the names {hyg} are not in the source text: they were introduced by a macro, and their \
       binders are the elaborator's"
-  return m!"#logic_graph {q}: {pubs.length} public binder(s), in source order (the order of the \
+  return {
+    short := (← graphShort q (pubs.map fun pb => (pb.name, pb.pos))) ++ m!"\n" ++ iffLine,
+    long := m!"#logic_graph {q}: {pubs.length} public binder(s), in source order (the order of the \
     public environment):{MessageData.joinSep lines ""}\n\
     private leading unknowns: {privs}\n\
     names: read off the binders of `{`LogicSkel ++ q}`, as the elaborator recorded them; positions \
     and roots are checked by the kernel (`{q ++ `opened}`, `{q ++ `pubsTyped}`){hygLine}\n\
-    added: {graphNames q pubs.length}"
+    {iffLine}\n\
+    added: {graphNames q pubs.length ++ (if why?.isNone then [q ++ `graph_iff] else [])}" }
 
 /-! ## The shared set-up of the second and third requests -/
 
@@ -424,7 +750,7 @@ def binderIdents (q : Name) (pubs : List PubBinder) : MetaM (List Ident) := do
   return pubs.map fun pb => mkIdent ((names[pb.pos]?.getD `x).eraseMacroScopes)
 
 /-- **`#logic_graph_sound q`.** -/
-def runSound (q : Name) : TermElabM MessageData := do
+def runSound (q : Name) : TermElabM Report := do
   for n in soundNames q do
     if (← getEnv).contains n then
       refuseG soundCmd m!"`{n}` already exists; the generator does not overwrite or reuse it"
@@ -440,7 +766,7 @@ def runSound (q : Name) : TermElabM MessageData := do
   let (sndTy, sndVal) ← withLocalDeclD `n (mkConst ``Nat) fun n =>
     withLocalDeclD `σ (mkConst ``KicsLean.Valuation) fun σ => do
     withLocalDeclD `hσ (← mkAppM ``KicsLean.Coherent #[σ]) fun hσ => do
-      let run ← mkAppM ``Cleap.Tests.N.L.toRef #[← runAt (q ++ `L) n]
+      let run ← mkAppM ``Cleap.Std.N.L.toRef #[← runAt (q ++ `L) n]
       let mut envE ← mkAppOptM ``Cleap.Source.Env.nil #[]
       for t in st.holes.reverse do
         envE ← mkAppOptM ``Cleap.Source.Env.cons
@@ -467,7 +793,7 @@ def runSound (q : Name) : TermElabM MessageData := do
       let sndTy ← withLocalDeclD `n (mkConst ``Nat) fun n =>
         withLocalDeclD `σ (mkConst ``KicsLean.Valuation) fun σ => do
         withLocalDeclD `hσ (← mkAppM ``KicsLean.Coherent #[σ]) fun hσ => do
-          let run ← mkAppM ``Cleap.Tests.N.L.toRef #[← runAt (q ++ `L) n]
+          let run ← mkAppM ``Cleap.Std.N.L.toRef #[← runAt (q ++ `L) n]
           let envNil ← mkAppOptM ``Cleap.Source.Env.nil #[]
           let stmt ← mkAppOptM ``Cleap.Bridge.PairSound.Snd
             #[some nilCtx, some σ, some envNil, some st.src, some run]
@@ -505,9 +831,14 @@ def runSound (q : Name) : TermElabM MessageData := do
     let val ← `(fun $(xs.toArray)* σ v $(hs.toArray)* hr =>
       Cleap.Bridge.Graph.soundAtN $(id `graphSound) (xs := $(← natTuple xs)) $conj hr)
     addGenClaim soundCmd (q ++ `soundAt) stmt val
-  return m!"#logic_graph_sound {q}: public roots {st.pubs.map (·.root)}\n\
+  let read? ← emitReadIf soundCmd q (q ++ `soundAt) "the same"
+  let readLine := match read? with | some (_, l) => l | none => m!""
+  return {
+    short := m!"#logic_graph_sound {q}:\n  {← declText (q ++ `soundAt)}: at each public \
+      input, every result the search represents is in the graph; it holds at every schedule" ++ readLine,
+    long := m!"#logic_graph_sound {q}: public roots {st.pubs.map (·.root)}\n\
     {q ++ `sndAt}: {sndRules.size} rule applications: {histogram sndRules}\n{sndLine}\n\
-    added: {soundNames q ++ (if sndDerived then [q ++ `snd] else [])}"
+    added: {soundNames q ++ (if sndDerived then [q ++ `snd] else []) ++ (read?.map (·.1)).toList}" }
 where
   /-- `(Val.ofNat x, Val.ofNat y, ())`. -/
   envTuple (xs : List Ident) : TermElabM Term := do
@@ -562,7 +893,7 @@ def noAtomFor (q : Name) : TermElabM (Except MessageData (Bool × Name)) := do
   | none => return .error m!"the program has no reading"
 
 /-- **`#logic_graph_covers q [at sch]`.** -/
-def runCovers (q : Name) (sched? : Option Name) : TermElabM MessageData := do
+def runCovers (q : Name) (sched? : Option Name) : TermElabM Report := do
   let stated ← Cleap.Meta.statedSchedule q
   let sched := sched?.getD stated
   let (gcName, caName) := coverNames q sched stated
@@ -613,7 +944,7 @@ def runCovers (q : Name) (sched? : Option Name) : TermElabM MessageData := do
           #[some ctxN, some S, some R₁, some τ₁, some st.body, some (mkConst st.target.T)]))
       emitCmpF genC st.bodyPath core.mvarId!
       let cmpTy ← withLocalDeclD `n (mkConst ``Nat) fun n => do
-        let run ← mkAppM ``Cleap.Tests.N.L.toRef #[← runAt (q ++ `L) n]
+        let run ← mkAppM ``Cleap.Std.N.L.toRef #[← runAt (q ++ `L) n]
         let Rpub := mkApp (mkConst ``Cleap.Bridge.Graph.NumSel.roots) (mkConst (q ++ `pubs))
         let τpub ← mkAppOptM ``Cleap.Bridge.Graph.NumSel.holes
           #[some (mkConst (q ++ `pubs)), some nilCtx, some tnil]
@@ -631,7 +962,7 @@ def runCovers (q : Name) (sched? : Option Name) : TermElabM MessageData := do
     else
       let rnil := mkApp (mkConst ``List.nil [0]) pathTy
       let cmpTy ← withLocalDeclD `n (mkConst ``Nat) fun n => do
-        let run ← mkAppM ``Cleap.Tests.N.L.toRef #[← runAt (q ++ `L) n]
+        let run ← mkAppM ``Cleap.Std.N.L.toRef #[← runAt (q ++ `L) n]
         mkAppOptM ``Cleap.Bridge.PairCompleteF.CmpF
           #[some nilCtx, some S, some rnil, some tnil, some st.src, some (← mkLambdaFVars #[n] run)]
       let val ← mkAppM ``Cleap.Bridge.Graph.cmpF_of_openN
@@ -689,11 +1020,19 @@ def runCovers (q : Name) (sched? : Option Name) : TermElabM MessageData := do
         $(mkCIdent gcName) $(← runSound.natTuple xs) hg)
         (fun σ h => ⟨σ, h.1, $parts,*, h.2.2⟩))
     addGenClaim coversCmd caName stmt val
+  let read? ← emitReadIf coversCmd q caName "the same"
+  let readLine := match read? with | some (_, l) => l | none => m!""
   let made := match route with | .inr (true, n) => [n] | _ => []
-  return m!"#logic_graph_covers {q} at {sched}: public roots {st.pubs.map (·.root)}\n{routeLine}\n\
+  let assumes := match route with
+    | .inl _ => "the schedule's resource growth and its solver's progress along a leaf"
+    | .inr _ => "the schedule's resource growth (the program posts no atom)"
+  return {
+    short := m!"#logic_graph_covers {q} at `{sched}`:\n  {← declText caName}: at each public \
+      input, every result in the graph is represented, assuming {assumes}" ++ readLine,
+    long := m!"#logic_graph_covers {q} at {sched}: public roots {st.pubs.map (·.root)}\n{routeLine}\n\
     {cmpLine}\n{cmpFLine}\n\
     added: {made ++ (if cmpAtNew then [q ++ `cmpAt] else []) ++ (if cmpFNew then [q ++ `cmpF] else []) ++
-      [gcName, caName]}"
+      [gcName, caName] ++ (read?.map (·.1)).toList}" }
 
 /-- Elaborates a definition from syntax and adds it as a generated one (a bundle when it packs a
 proof). -/
@@ -719,11 +1058,12 @@ syntax (name := logicGraphSound) "#logic_graph_sound " ident : command
 syntax (name := logicGraphCovers) "#logic_graph_covers " ident (" at " ident)? : command
 
 /-- Runs one request atomically: a refusal restores the environment and the messages. -/
-def atomically (act : TermElabM MessageData) : Command.CommandElabM Unit :=
+def atomically (act : TermElabM Report) : Command.CommandElabM Unit :=
   -- The shared wrapper (doc/TASK-E8.md H1).
   Cleap.Meta.Atomic.atomically do
-    let msg ← Command.liftTermElabM act
-    logInfo msg
+    let r ← Command.liftTermElabM act
+    -- U1.3: the short report unless `cleap.messages.long` is set.
+    logInfo (if ← Cleap.Meta.Messages.long then r.long else r.short)
 
 -- The commands' elaborators are in `Cleap/Bridge/GraphGenPair.lean` since step G6.3: one per command,
 -- dispatching on the public binders' types (`#logic_graph`) and on the route it recorded (the other

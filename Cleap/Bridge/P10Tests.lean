@@ -1,6 +1,7 @@
 import Cleap.Bridge.PairRunP8
 import Cleap.Meta.PairGen
 import Cleap.Std.Prod
+open Cleap.Std (N)
 
 /-!
 # Cleap.Bridge.P10Tests: generated evidence for a pair result, and a control on the bound (step P10)

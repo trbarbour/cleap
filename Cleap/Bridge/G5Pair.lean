@@ -1,5 +1,7 @@
 import Cleap.Bridge.GraphGenPair
 import Cleap.Bridge.PairEnvAtomMixed
+-- These tests pin the long reports (step U1.3: the short mode is the default).
+set_option cleap.messages.long true
 
 /-!
 # Cleap.Bridge.G5Pair: a private unknown beside a public pair (step G5.4; B3)
@@ -24,7 +26,7 @@ private: at the input `(k, j)` its graph holds the outputs `(m, m)` for every `m
 -/
 
 open Cleap.Tests (N)
-open Cleap.Tests.N
+open Cleap.Std.N
 open KicsLean (Valuation Supply LinAtom)
 open KicsLean.NegProjection (Interface Public)
 open Cleap.Source (Val Total Derives Le Env Tm)
@@ -63,7 +65,7 @@ error: #logic_graph: the pair's joint readers (as for `#logic_pair_source`) refu
 @[logic] def pqN : N := let p : N × N := free; let y : N := free; atom!(p.1 ≤ y) &> y
 
 /--
-error: #logic_pair_source: the program at the root is `Cleap.Tests.N.L.guard`, not a pair or a guarded pair
+error: #logic_pair_source: the program at the root is `Cleap.Std.N.L.guard`, not a pair or a guarded pair
 -/
 #guard_msgs in
 #logic_pair_source pqN
@@ -72,7 +74,7 @@ error: #logic_pair_source: the program at the root is `Cleap.Tests.N.L.guard`, n
 
 /-- The realisation of the public binding: the pair hole on root `[0]`. -/
 def Rp : Real (Cleap.Bridge.PairEnv.Binds.nil.snoc (.free : Tm [] (.pair .nat .nat))) :=
-  Real.free (α := Prod.L Cleap.Tests.N.L Cleap.Tests.N.L) Real.nil [0]
+  Real.free (α := Prod.L Cleap.Std.N.L Cleap.Std.N.L) Real.nil [0]
 
 /-- The public environment. -/
 def pubP : Nat → Valuation → Env [.pair .nat .nat] := fun _ => Rp.env
@@ -81,7 +83,7 @@ theorem pubP_reads : EnvReads (iface [0]) pubP := Cleap.Bridge.Graph.envReads_re
 
 /-- The whole environment: `y`, the number hole on root `[1]`, over the public one. -/
 abbrev envP (n : Nat) : Valuation → Env [.nat, .pair .nat .nat] :=
-  extE Cleap.Tests.N.L [1] (pubP n)
+  extE Cleap.Std.N.L [1] (pubP n)
 
 /-- The guard `let z := p.1; atom (z - y ≤ 0)` and the result `(y, y)`, under `p` and `y`. -/
 def ecP : Tm [.nat, .pair .nat .nat] .bit :=
@@ -104,8 +106,8 @@ def graphP : KicsLean.Graph.Query (Val (.pair .nat .nat)) :=
 def aP : LinAtom := ⟨[(.arg 0 (.prog [0]), 1), (.prog [1], -1)], 0, .le⟩
 
 /-- The result's target: the pair of `y`'s hole, twice. -/
-def TP : Prod.L Cleap.Tests.N.L Cleap.Tests.N.L :=
-  Prod.L.mk (Cleap.Tests.N.L.hole (.prog [1])) (Cleap.Tests.N.L.hole (.prog [1]))
+def TP : Prod.L Cleap.Std.N.L Cleap.Std.N.L :=
+  Prod.L.mk (Cleap.Std.N.L.hole (.prog [1])) (Cleap.Std.N.L.hole (.prog [1]))
 
 /-- The key equation (as `#logic_pair_source` emits it for a query it reads). -/
 theorem pq_shape (n : Nat) :
@@ -143,12 +145,12 @@ theorem postedP :
 
 theorem sG (n : Nat) (σ : Valuation) (hσ : OK pq.ctx σ) (h : GP n σ) :
     Derives (envP n σ) ecP .one :=
-  Cleap.Bridge.PairEnvAtomMixed.GSAm (α₁ := Cleap.Tests.N.L) (α₂ := Cleap.Tests.N.L)
+  Cleap.Bridge.PairEnvAtomMixed.GSAm (α₁ := Cleap.Std.N.L) (α₂ := Cleap.Std.N.L)
     (E := envP n) (x := .there .here) hσ (by decide) rfl (outerY_reads n hσ) [.fst] _ postedP .le 0 h
 
 theorem cG (n : Nat) (σ : Valuation) (hσ : OK pq.ctx σ) (d : Derives (envP n σ) ecP .one) :
     GP n σ :=
-  Cleap.Bridge.PairEnvAtomMixed.GCAm (α₁ := Cleap.Tests.N.L) (α₂ := Cleap.Tests.N.L)
+  Cleap.Bridge.PairEnvAtomMixed.GCAm (α₁ := Cleap.Std.N.L) (α₂ := Cleap.Std.N.L)
     (E := envP n) (x := .there .here) hσ (by decide) rfl (outerY_reads n hσ) [.fst] _ postedP .le 0 d
 
 theorem sR (n : Nat) (σ : Valuation) (w : N × N) (hσ : OK pq.ctx σ) (h : RP n σ w) :
@@ -176,7 +178,7 @@ theorem graphCoversP : KicsLean.Graph.GraphCovers (Dom pq.ctx (iface [0])) graph
   Cleap.Bridge.Graph.graphCovers_of_readers_ext pubP_reads defaultSchedule
     Cleap.Bridge.defaultSchedule_resource Cleap.Bridge.defaultSchedule_leaf pq.R pq.good pq.typed
     pq.keyCons pq.legal pq.bbranching hP
-    (Cleap.Bridge.Graph.realises_priv (α' := Cleap.Tests.N.L) pubP_reads (by decide) (by decide)
+    (Cleap.Bridge.Graph.realises_priv (α' := Cleap.Std.N.L) pubP_reads (by decide) (by decide)
       ecP eP) keepsP
 
 /-- The selection: the public pair, leading unknown 0. -/

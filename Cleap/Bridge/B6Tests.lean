@@ -2,6 +2,8 @@ import Cleap.Bridge.PairGenReg
 import Cleap.Bridge.V5Client
 import Cleap.Bridge.ClaimsTests
 import Cleap.Bridge.PathRun
+-- These tests pin the long reports (step U1.3: the short mode is the default).
+set_option cleap.messages.long true
 
 /-!
 # Cleap.Bridge.B6Tests: one interface for claims (step B6)
@@ -21,7 +23,7 @@ generating one (`#logic_derive_claims`, `Cleap.Meta.PairGen`) are imported here.
 
 open Lean Elab Command Meta Cleap.Meta
 open Cleap.Tests (N)
-open Cleap.Tests.N
+open Cleap.Std.N
 
 namespace Cleap.Bridge.B6Tests
 

@@ -3,6 +3,7 @@ import Cleap.Bridge.CaseRec
 import Cleap.Bridge.PairRouteAt
 import Cleap.Bridge.NoAtomRules
 import Cleap.Bridge.CoverJoint
+import Cleap.Meta.Messages
 
 /-!
 # Cleap.Meta.PairGen: the generated pairing of a number query (step V4)
@@ -645,7 +646,7 @@ def emitCmpFHalf (q : Name) (src : Expr) (target : Target) : MetaM (Name × Arra
   let logC : RuleLog ← IO.mkRef #[]
   let gen : Gen := { src, roots := target.roots, log := logC }
   let cmpTy ← withLocalDeclD `n (mkConst ``Nat) fun n => do
-    let run ← mkAppM ``Cleap.Tests.N.L.toRef #[← runAt (q ++ `L) n]
+    let run ← mkAppM ``Cleap.Std.N.L.toRef #[← runAt (q ++ `L) n]
     mkAppOptM ``Cleap.Bridge.PairCompleteF.CmpF
       #[some nilCtx, some S, some rnil, some tnil, some src, some (← mkLambdaFVars #[n] run)]
   let core ← mkFreshExprMVar (some (← mkAppOptM ``Cleap.Bridge.PairCompleteF.CmpF
@@ -665,7 +666,7 @@ def emitSndHalf (q : Name) (src : Expr) (target : Target) : MetaM (Name × Array
   let (sndTy, sndVal) ← withLocalDeclD `n (mkConst ``Nat) fun n =>
     withLocalDeclD `σ (mkConst ``KicsLean.Valuation) fun σ => do
     withLocalDeclD `hσ (← mkAppM ``KicsLean.Coherent #[σ]) fun hσ => do
-      let run ← mkAppM ``Cleap.Tests.N.L.toRef #[← runAt (q ++ `L) n]
+      let run ← mkAppM ``Cleap.Std.N.L.toRef #[← runAt (q ++ `L) n]
       let envNil ← mkAppOptM ``Cleap.Source.Env.nil #[]
       let goalTy ← mkAppOptM ``Cleap.Bridge.PairSound.Snd
         #[some nilCtx, some σ, some envNil, some src, some (mkApp (mkConst target.T) n)]
@@ -1207,6 +1208,46 @@ def coverageAbsentLine (q sched : Name) (nm : ClaimNames) (joint? : Option Name)
       (if schedGap then [schedWhy] else [])
   return m!"{nm.covered}: absent ({MessageData.joinSep parts "; "})"
 
+/-- **The short report of the claims** (step U1.3, V3 of doc/TASK-U1.md): each claim, emitted with
+the schedule assumptions it took, or missing with the reason, in words; internal lemma names only in
+the long mode (`set_option cleap.messages.long true`). -/
+def shortClaimsReport (q sched : Name) (joint? : Option Name) (nm : ClaimNames)
+    (cov : CoverageResolution) (cert sound covered correct : Bool) :
+    Elab.Command.CommandElabM MessageData := do
+  let env ← getEnv
+  let decl (n : Name) : MessageData := if env.contains n then .ofConstName n else m!"{n}"
+  let route : MessageData := match joint? with
+    | some thm => m!" (from its source theorem {decl thm})"
+    | none => m!""
+  let certLine := if cert then m!"certified: {decl nm.certified}"
+    else m!"certified: missing (the query has no generated goodness and typing)"
+  let soundLine := if sound then m!"sound: {decl nm.sound}"
+    else if !cert then m!"sound: missing (needs certified)"
+    else if env.contains nm.sound then m!"sound: missing (its emission failed)"
+    else m!"sound: missing (no source theorem registered as `source`, and no soundness half)"
+  let assumes : MessageData :=
+    if cov.leaf?.isSome then m!"assuming the schedule's resource growth and its solver's progress along a leaf"
+    else m!"assuming the schedule's resource growth (the program posts no atom)"
+  let lacks ← Elab.Command.liftTermElabM (Cleap.Meta.scheduleLacks sched)
+  let lacksWords := lacks.map fun l => (l.splitOn " (").head!
+  let covLine ← if covered then pure m!"covered: {decl nm.covered}, at `{sched}`, {assumes}"
+    else do
+      let schedGap := cov.res?.isNone || (cov.leaf?.isNone && (joint?.isSome || !cov.noAtomOk))
+      let wants := if joint?.isSome then lacksWords
+        else if cov.noAtomOk then lacksWords.take 1 else lacksWords
+      let parts : List MessageData :=
+        (if cov.missing.contains (q ++ `cmpF) then [m!"no completeness half"] else []) ++
+        (if (cov.missing.erase (q ++ `cmpF)).isEmpty then [] else
+          [m!"the query's generated discovery evidence is missing"]) ++
+        (if schedGap then [m!"the schedule `{sched}` has no registered {" and no ".intercalate wants}"]
+          else [])
+      let parts := if parts.isEmpty then [m!"its emission failed"] else parts
+      pure m!"covered: missing ({MessageData.joinSep parts "; "})"
+  let correctLine := if correct then m!"correct: {decl nm.correct}"
+    else m!"correct: missing (needs certified, sound and covered)"
+  return m!"#logic_derive_claims {q}{route}:" ++
+    MessageData.joinSep ([certLine, soundLine, covLine, correctLine].map (m!"\n  " ++ ·)) m!""
+
 /-- **The request** (B6, B8, E8.3), under the shared wrapper. -/
 def deriveClaims (q sched : Name) (stated : Name) : Elab.Command.CommandElabM Unit := do
   let nm := claimNamesAt q sched stated
@@ -1274,8 +1315,11 @@ def deriveClaims (q sched : Name) (stated : Name) : Elab.Command.CommandElabM Un
     [(nm.certified, cert), (nm.sound, sound), (nm.covered, covered)]
   lines := pushLine lines l
   unless correct || l.isSome do lines := lines.push m!"{nm.correct}: absent (needs all three claims)"
-  logInfo (m!"#logic_derive_claims {q} at {sched}:" ++
-    MessageData.joinSep (lines.toList.map (m!"\n  " ++ ·)) m!"")
+  if ← Cleap.Meta.Messages.long then
+    logInfo (m!"#logic_derive_claims {q} at {sched}:" ++
+      MessageData.joinSep (lines.toList.map (m!"\n  " ++ ·)) m!"")
+  else
+    logInfo (← shortClaimsReport q sched joint? nm cov cert sound covered correct)
 
 @[command_elab logicDeriveClaims] def elabLogicDeriveClaims : Elab.Command.CommandElab := fun stx => do
   let q ← Elab.Command.liftTermElabM (queryOf stx[1])

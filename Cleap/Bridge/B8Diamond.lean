@@ -1,5 +1,7 @@
 import Cleap.Bridge.B8Client
 import Cleap.Bridge.B7FastB
+-- These tests pin the long reports (step U1.3: the short mode is the default).
+set_option cleap.messages.long true
 
 /-!
 # Step B8: the command's re-check in a merged environment (Fable's ruling 1, item 5)

@@ -3,6 +3,7 @@ import Cleap.Tests.Rigid
 import Cleap.Tests.Boundaries
 import Cleap.Tests.Evidence
 import Cleap.PreludeProofs
+open Cleap.Std (N)
 
 /-!
 # Cleap.Tests.Combinations: supply IDs and feature combinations (TASK-3i T7, E1, E2, C1–C8)

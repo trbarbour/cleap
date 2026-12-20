@@ -1,4 +1,6 @@
 import Cleap.Bridge.CaseRecGen
+-- These tests pin the long reports (step U1.3: the short mode is the default).
+set_option cleap.messages.long true
 
 /-!
 # Step V7.1, V7.2: the emitter for a recursive scrutinee (doc/TASK-V7.md)
@@ -25,7 +27,7 @@ every premise of the second rule generated (W2) or the first that fails named (W
 open Cleap.Source (Tm Val)
 open KicsLean (Valuation Coherent)
 open Cleap.Tests (N)
-open Cleap.Tests.N
+open Cleap.Std.N
 open Cleap.Bridge.PVal (pval caseL pval_caseL pval_iff)
 open Cleap.Bridge.PairRecGen (addR)
 open Cleap.Bridge.AtomPairedGen (hl)

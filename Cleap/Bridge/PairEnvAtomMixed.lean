@@ -91,12 +91,12 @@ variable {S : TypingCtx}
 number hole on a root of type `nat` reads as the number its ID decodes to. -/
 theorem scalar_read {σ : Valuation} (hσ : OK S σ) {r : List Nat}
     (hr : S r = some (.data .nat)) :
-    (valOf (a := .nat) σ (HoleScalar.hole (α := Cleap.Tests.N.L) (.prog r))).num? =
+    (valOf (a := .nat) σ (HoleScalar.hole (α := Cleap.Std.N.L) (.prog r))).num? =
       KicsLean.N.L.decode (σ (.prog r)) := by
   have ht : matchesTypeCode .nat (σ (.prog r)) = true :=
     hσ.2 (.prog r) _ (by simp only [typeCodeOf, hr])
-  obtain ⟨u, hu⟩ := HoleScalar.gr_onto (α := Cleap.Tests.N.L) _ ht
-  rw [valOf_hole (α := Cleap.Tests.N.L) hu, hu, AtomField.read_gr]
+  obtain ⟨u, hu⟩ := HoleScalar.gr_onto (α := Cleap.Std.N.L) _ ht
+  rw [valOf_hole (α := Cleap.Std.N.L) hu, hu, AtomField.read_gr]
 
 variable {α₁ α₂ β₁ β₂ : Type} [Semantics α₁ β₁] [Semantics α₂ β₂]
   [Faithful β₁ .nat] [Faithful β₂ .nat] [HoleScalar α₁ β₁ .nat] [HoleScalar α₂ β₂ .nat]

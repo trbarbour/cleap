@@ -257,7 +257,7 @@ end User
 of the realisation of a `free` pair binding at that root). -/
 def pairAt (σ : Valuation) (p : List Nat) : Val (.pair .nat .nat) :=
   Cleap.Bridge.PairEnv.valOf (a := .pair .nat .nat) σ
-    (KicsLean.NonDet.hole (.prog p) : Prod.L Cleap.Tests.N.L Cleap.Tests.N.L)
+    (KicsLean.NonDet.hole (.prog p) : Prod.L Cleap.Std.N.L Cleap.Std.N.L)
 
 /-- With one public binder, the input read off agreeing valuations is the same. -/
 theorem dec_agree {t : Ty} {X : Interface} {env : Nat → Valuation → Env [t]} (hX : EnvReads X env)

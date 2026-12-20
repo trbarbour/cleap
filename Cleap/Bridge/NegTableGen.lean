@@ -179,7 +179,10 @@ syntax (name := logicNegTable) "#logic_neg_table " ident &" rules " "[" ident,* 
     else
       let c := stx[6]
       some (⟨c[1]⟩, ⟨c[3]⟩, if c[4].isNone then none else some ⟨c[4][1]⟩)
-  atomically (runTable q rules sup?)
+  -- One report in both modes (step U1.3 covers the graph and claims commands only).
+  atomically do
+    let m ← runTable q rules sup?
+    return { long := m, short := m }
 
 /-! ## `#logic_neg_show e`: what a user reads of an answer
 

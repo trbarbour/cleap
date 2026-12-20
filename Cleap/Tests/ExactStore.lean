@@ -1,5 +1,6 @@
 import Cleap.Tests.Constrained
 import KicsLean.ExactStore
+open Cleap.Std (N)
 
 /-!
 # Tests of the exact store (step C1b, C1b.2)

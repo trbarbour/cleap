@@ -1,5 +1,7 @@
 import Cleap.Bridge.CaseRecTests
 import Cleap.Bridge.PairGenPins
+-- These tests pin the long reports (step U1.3: the short mode is the default).
+set_option cleap.messages.long true
 
 /-!
 # Cleap.Bridge.CaseRecGen: the generated pairing of a case whose branches recur (step V6.4)

@@ -45,8 +45,8 @@ theorem x1_nestQ : source% nestQ =
       (.pair (.var (.there .here)) (.var .here)))) : Tm [] (.pair .nat (.pair .nat .nat))) := rfl
 
 /-- The two holes. -/
-abbrev hx : Cleap.Tests.N.L := Cleap.Tests.N.L.hole (.prog [0])
-abbrev hy : Cleap.Tests.N.L := Cleap.Tests.N.L.hole (.prog [1])
+abbrev hx : Cleap.Std.N.L := Cleap.Std.N.L.hole (.prog [0])
+abbrev hy : Cleap.Std.N.L := Cleap.Std.N.L.hole (.prog [1])
 
 theorem nestQ_root (n : Nat) : nestQ.L n Supply.root = .mk hx (.mk hx hy) := rfl
 
@@ -68,7 +68,7 @@ theorem σof_ok (u w : N) : Coherent (σof u w) ∧ WellTypedValuation nestQ.ctx
     · cases h
 
 theorem hole_inst (σ : Valuation) (i : ID) (k : N) (h : σ i = num (N.L.toVal k)) :
-    Instance σ (Cleap.Tests.N.L.hole i) k := by
+    Instance σ (Cleap.Std.N.L.hole i) k := by
   unfold Instance
   rw [Cleap.Tests.OpenAnswer.sem_eq]
   show (Sem.ofOption (KicsLean.N.L.decode (σ i))).map N.L.ofVal = _

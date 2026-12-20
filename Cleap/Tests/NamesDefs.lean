@@ -1,4 +1,5 @@
 import Cleap.Tests.Basic
+open Cleap.Std (N)
 
 /-!
 # Cleap.Tests.NamesDefs: logic definitions used across a module boundary (TASK-3y Y3)

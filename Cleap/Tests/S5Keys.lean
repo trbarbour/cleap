@@ -4,6 +4,7 @@ import Cleap.Tests.S5Evidence
 import Cleap.Tests.EmptyLog
 import Cleap.Bridge.PairUnifyGen
 import Cleap.Bridge.LetFuelCall
+open Cleap.Std (N)
 
 /-!
 # Pathwise key consistency, generated (step S5.2: C3, C4, V2)
@@ -54,17 +55,17 @@ open KicsLean
 
 /-- The statement, at every fuel and valuation. -/
 example : ∀ (n : Nat) (σ : Valuation),
-    KeyCons (β := Cleap.Tests.N) σ (Cleap.Bridge.LetFuelCall.call5.L n Supply.root) :=
+    KeyCons (β := Cleap.Std.N) σ (Cleap.Bridge.LetFuelCall.call5.L n Supply.root) :=
   Cleap.Bridge.LetFuelCall.call5.keyCons
 
 /-! ## C5: `DemandBound` emitted, for numbers and Booleans -/
 
-example : DemandBound Cleap.Tests.N.L (β := Cleap.Tests.N) := inferInstance
+example : DemandBound Cleap.Std.N.L (β := Cleap.Std.N) := inferInstance
 example : DemandBound _root_.Bool.L (β := Bool) := inferInstance
 example : DemandBound KicsLean.Bool.L (β := Bool) := inferInstance
 
 /-- A Boolean query with an atom: its key premise is generated through the Boolean instance. -/
-@[logic] def bq : Bool := let x : Cleap.Tests.N := free; atom!(x ≤ 1) &> true
+@[logic] def bq : Bool := let x : Cleap.Std.N := free; atom!(x ≤ 1) &> true
 
 /-- info: bq: keys: bq.L.keys; key consistency: bq.keyCons -/
 #guard_msgs in #logic_keys bq
@@ -75,7 +76,7 @@ example : DemandBound KicsLean.Bool.L (β := Bool) := inferInstance
 #guard_msgs in #logic_keys Cleap.Tests.S5Evidence.c4
 
 theorem c4_pathwise : KeysOK (N.L.guards (Cleap.Tests.S5Evidence.c4.L 0 Supply.root).toRef) = false ∧
-    ∀ n σ, KeyCons (β := Cleap.Tests.N) σ (Cleap.Tests.S5Evidence.c4.L n Supply.root) :=
+    ∀ n σ, KeyCons (β := Cleap.Std.N) σ (Cleap.Tests.S5Evidence.c4.L n Supply.root) :=
   ⟨Cleap.Tests.S5Evidence.c4_not_keysOK, Cleap.Tests.S5Evidence.c4.keyCons⟩
 
 /-! ## V2: the rule on K8 and K9 -/

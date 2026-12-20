@@ -38,7 +38,7 @@ open Cleap.Bridge (scalarView defaultSchedule Faithful)
 noncomputable section
 
 /-- The number a program reads at a root (the hole-realised number binder's decoder). -/
-abbrev numAt (σ : Valuation) (q : List Nat) : Val .nat := (holeB Cleap.Tests.N.L q).dec σ
+abbrev numAt (σ : Valuation) (q : List Nat) : Val .nat := (holeB Cleap.Std.N.L q).dec σ
 
 /-! ## (a) A number binder, a pair result -/
 
@@ -50,7 +50,7 @@ set_option linter.unusedVariables false in
 
 /-- The realisation of the public binding: the number hole on `[0]`. -/
 def Rx : Real (Cleap.Bridge.PairEnv.Binds.nil.snoc (.free : Tm [] .nat)) :=
-  Real.free (α := Cleap.Tests.N.L) Real.nil [0]
+  Real.free (α := Cleap.Std.N.L) Real.nil [0]
 
 def pubX : Nat → Valuation → Env [.nat] := fun _ => Rx.env
 
@@ -58,7 +58,7 @@ theorem pubX_reads : EnvReads (iface [0]) pubX := Cleap.Bridge.Graph.envReads_re
 
 /-- The whole environment: `p`, the pair hole on `[1]`, over the public one. -/
 abbrev envA (n : Nat) : Valuation → Env [.pair .nat .nat, .nat] :=
-  extE (Prod.L Cleap.Tests.N.L Cleap.Tests.N.L) [1] (pubX n)
+  extE (Prod.L Cleap.Std.N.L Cleap.Std.N.L) [1] (pubX n)
 
 /-- The guard `let z := p.1; atom (x - z ≤ 0)` and the result `p`, under `p` and `x`. -/
 def ecA : Tm [.pair .nat .nat, .nat] .bit :=
@@ -75,7 +75,7 @@ def graphA : KicsLean.Graph.Query (Val (.pair .nat .nat)) := envQuery (iface [0]
 
 def aA : LinAtom := ⟨[(.prog [0], 1), (.arg 0 (.prog [1]), -1)], 0, .le⟩
 
-def TA : Prod.L Cleap.Tests.N.L Cleap.Tests.N.L := Prod.L.hole (.prog [1])
+def TA : Prod.L Cleap.Std.N.L Cleap.Std.N.L := Prod.L.hole (.prog [1])
 
 theorem nq_shape (n : Nat) :
     nq.L n Supply.root = Prod.L.guard (Cleap.Supply.site 2 Supply.root).id (.atom aA) TA := by
@@ -106,11 +106,11 @@ theorem postedA :
       some aA.terms := rfl
 
 theorem sG (n : Nat) (σ : Valuation) (hσ : OK nq.ctx σ) (h : GA n σ) : Derives (envA n σ) ecA .one :=
-  Cleap.Bridge.PairEnvAtomMixed.GSAm (α₁ := Cleap.Tests.N.L) (α₂ := Cleap.Tests.N.L)
+  Cleap.Bridge.PairEnvAtomMixed.GSAm (α₁ := Cleap.Std.N.L) (α₂ := Cleap.Std.N.L)
     (E := envA n) (x := .here) hσ (by decide) rfl (outerX_reads n hσ) [.fst] _ postedA .le 0 h
 
 theorem cG (n : Nat) (σ : Valuation) (hσ : OK nq.ctx σ) (d : Derives (envA n σ) ecA .one) : GA n σ :=
-  Cleap.Bridge.PairEnvAtomMixed.GCAm (α₁ := Cleap.Tests.N.L) (α₂ := Cleap.Tests.N.L)
+  Cleap.Bridge.PairEnvAtomMixed.GCAm (α₁ := Cleap.Std.N.L) (α₂ := Cleap.Std.N.L)
     (E := envA n) (x := .here) hσ (by decide) rfl (outerX_reads n hσ) [.fst] _ postedA .le 0 d
 
 theorem sR (n : Nat) (σ : Valuation) (w : N × N) (hσ : OK nq.ctx σ) (h : RA n σ w) :
@@ -131,11 +131,11 @@ theorem graphCoversA : KicsLean.Graph.GraphCovers (Dom nq.ctx (iface [0])) graph
   Cleap.Bridge.Graph.graphCovers_of_readers_ext pubX_reads defaultSchedule
     Cleap.Bridge.defaultSchedule_resource Cleap.Bridge.defaultSchedule_leaf nq.R nq.good nq.typed
     nq.keyCons nq.legal nq.bbranching hP
-    (Cleap.Bridge.Graph.realises_priv (α' := Prod.L Cleap.Tests.N.L Cleap.Tests.N.L) pubX_reads
+    (Cleap.Bridge.Graph.realises_priv (α' := Prod.L Cleap.Std.N.L Cleap.Std.N.L) pubX_reads
       (by decide) (by decide) ecA eA) keepsA
 
 /-- The one binder: the number on `[0]`. -/
-def bsA : Binders [⟨0, .nat⟩] := (holeB Cleap.Tests.N.L [0], ())
+def bsA : Binders [⟨0, .nat⟩] := (holeB Cleap.Std.N.L [0], ())
 
 /-- **T2 (a), soundness**: wherever the number is `x`, a represented value is in the user's graph. -/
 theorem soundAtA (x : Nat) (σ : Valuation) (v : Val (.pair .nat .nat)) (hx : numAt σ [0] = Val.ofNat x)
@@ -210,10 +210,10 @@ example : source% G5Pair.pqN = .let_ .free bodyB := rfl
 
 def graphB : KicsLean.Graph.Query (Val .nat) := envQuery (iface [0]) pubP pubP_reads bodyB
 
-def TB : Cleap.Tests.N.L := Cleap.Tests.N.L.hole (.prog [1])
+def TB : Cleap.Std.N.L := Cleap.Std.N.L.hole (.prog [1])
 
 theorem pqN_shape (n : Nat) :
-    G5Pair.pqN.L n Supply.root = Cleap.Tests.N.L.guard (Cleap.Supply.site 2 Supply.root).id (.atom aP) TB := by
+    G5Pair.pqN.L n Supply.root = Cleap.Std.N.L.guard (Cleap.Supply.site 2 Supply.root).id (.atom aP) TB := by
   cases n <;> rfl
 
 def GB (_ : Nat) (σ : Valuation) : Prop := aP.truth σ = true
@@ -228,7 +228,7 @@ theorem hP (n : Nat) (σ : Valuation) (w : N) (_ : OK G5Pair.pqN.ctx σ) :
   show KicsLean.BranchTerm.semA σ (KicsLean.NonDet.guard _ (.atom aP) TB) = _ ↔ _
   rw [KicsLean.BranchTerm.semA_guard,
     show KicsLean.BranchTerm.semA σ TB = KicsLean.Semantics.sem σ TB from
-      KicsLean.BranchTerm.noAtom_semA σ (KicsLean.BranchTerm.noAtom_hole (α := Cleap.Tests.N.L) (.prog [1]))]
+      KicsLean.BranchTerm.noAtom_semA σ (KicsLean.BranchTerm.noAtom_hole (α := Cleap.Std.N.L) (.prog [1]))]
   unfold RB GB KicsLean.Instance
   split <;> simp_all
 
@@ -240,11 +240,11 @@ theorem outerY_reads (n : Nat) {σ : Valuation} (hσ : OK G5Pair.pqN.ctx σ) :
   | there _ => cases h
 
 theorem sG (n : Nat) (σ : Valuation) (hσ : OK G5Pair.pqN.ctx σ) (h : GB n σ) : Derives (envP n σ) ecP .one :=
-  Cleap.Bridge.PairEnvAtomMixed.GSAm (α₁ := Cleap.Tests.N.L) (α₂ := Cleap.Tests.N.L)
+  Cleap.Bridge.PairEnvAtomMixed.GSAm (α₁ := Cleap.Std.N.L) (α₂ := Cleap.Std.N.L)
     (E := envP n) (x := .there .here) hσ (by decide) rfl (outerY_reads n hσ) [.fst] _ postedP .le 0 h
 
 theorem cG (n : Nat) (σ : Valuation) (hσ : OK G5Pair.pqN.ctx σ) (d : Derives (envP n σ) ecP .one) : GB n σ :=
-  Cleap.Bridge.PairEnvAtomMixed.GCAm (α₁ := Cleap.Tests.N.L) (α₂ := Cleap.Tests.N.L)
+  Cleap.Bridge.PairEnvAtomMixed.GCAm (α₁ := Cleap.Std.N.L) (α₂ := Cleap.Std.N.L)
     (E := envP n) (x := .there .here) hσ (by decide) rfl (outerY_reads n hσ) [.fst] _ postedP .le 0 d
 
 theorem sR (n : Nat) (σ : Valuation) (w : N) (hσ : OK G5Pair.pqN.ctx σ) (h : RB n σ w) :
@@ -265,7 +265,7 @@ theorem graphCoversB : KicsLean.Graph.GraphCovers (Dom G5Pair.pqN.ctx (iface [0]
   Cleap.Bridge.Graph.graphCovers_of_readers_ext pubP_reads defaultSchedule
     Cleap.Bridge.defaultSchedule_resource Cleap.Bridge.defaultSchedule_leaf G5Pair.pqN.R G5Pair.pqN.good G5Pair.pqN.typed
     G5Pair.pqN.keyCons G5Pair.pqN.legal G5Pair.pqN.bbranching hP
-    (Cleap.Bridge.Graph.realises_priv (α' := Cleap.Tests.N.L) pubP_reads (by decide) (by decide)
+    (Cleap.Bridge.Graph.realises_priv (α' := Cleap.Std.N.L) pubP_reads (by decide) (by decide)
       ecP eB) keepsB
 
 /-- **T2 (b), soundness**: wherever the pair is `(k, j)`, a represented number is in the user's

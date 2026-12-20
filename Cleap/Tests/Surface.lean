@@ -1,4 +1,5 @@
 import Cleap.Tests.Basic
+open Cleap.Std (N)
 
 /-!
 # Cleap.Tests.Surface: `@[logic] def`, tiers and the conservative surface (TASK-3y Y2, S1, S2,

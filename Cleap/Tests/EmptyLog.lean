@@ -2,6 +2,7 @@ import Cleap.Tests.Fairness
 import KicsLean.StoreBuilt
 import KicsLean.Derive
 import KicsLean.ScopedRepair
+open Cleap.Std (N)
 
 /-!
 # The empty log (step S4, Q3: E12, K7)
@@ -123,7 +124,7 @@ theorem e12_rootOK :
     (KicsLean.N.L.guards (e12.L 0 Supply.root).toRef).all (fun e => e.2.rootOK e12.ctx) = true := by
   decide +kernel
 
-theorem e12_semC : BranchTerm.semA σC (e12.L 0 Supply.root) = .value (Cleap.Tests.N.L.ofVal 2) := by
+theorem e12_semC : BranchTerm.semA σC (e12.L 0 Supply.root) = .value (Cleap.Std.N.L.ofVal 2) := by
   show (KicsLean.N.L.semA σC (e12.L 0 Supply.root).toRef).map _ = _
   have : KicsLean.N.L.semA σC (e12.L 0 Supply.root).toRef = .value 2 := by decide +kernel
   rw [this]; rfl
@@ -133,7 +134,7 @@ holds under `σC` and has `2` as an instance. -/
 theorem e12_constrained : ∃ J, ∀ j, J ≤ j →
     ∃ c ∈ (roundI e12.ctx 5 (refSchedule fun _ => none) e12.R.run j).candidates,
       (∃ m, c.label = .witnessed m) ∧ c.answer.branch.Holds e12.ctx σC ∧
-        Instance σC c.answer.value (Cleap.Tests.N.L.ofVal 2) := by
+        Instance σC c.answer.value (Cleap.Std.N.L.ofVal 2) := by
   obtain ⟨d, b, v, hD, hI⟩ := derivation_of_semA_legal (e12.good 0) (e12.typed 0)
     (e12.keyCons 0 σC) (LegalS.refsLegal (e12.legal 0))
     (Valuation.ofRoots_coherent _) σC_wellTyped e12_semC
@@ -227,10 +228,10 @@ theorem k7_stages_noCloser : (List.range 8).map (fun j =>
 
 /-- **E13 on `e12`**: every stream entry carries one valuation that holds for the branch, gives
 the instance, and certifies the returned model on the log's columns (the empty log with `[]`). -/
-theorem e12_cert (k : Nat) {j n : Nat} {c : KicsLean.Candidate Cleap.Tests.N.L} {m : List Int}
+theorem e12_cert (k : Nat) {j n : Nat} {c : KicsLean.Candidate Cleap.Std.N.L} {m : List Int}
     (h : (j, n, c) ∈ (KicsLean.searchIStages e12.ctx 5 (refSchedule fun _ => none) false e12.R.run
       (List.range k) KicsLean.IRounds.start).witnesses) (hl : c.label = .witnessed m) :
-    ∃ (σ : Valuation) (v : Cleap.Tests.N), c.answer.branch.Holds e12.ctx σ ∧
+    ∃ (σ : Valuation) (v : Cleap.Std.N), c.answer.branch.Holds e12.ctx σ ∧
       Instance σ c.answer.value v ∧ KicsLean.BranchTerm.semA σ (e12.R.run n KicsLean.Supply.root) = .value v ∧
       KicsLean.ModelCert σ c.answer.branch.log.cols m ∧ (c.answer.branch.log.isEmpty = true → m = []) :=
   KicsLean.searchIStages_cert e12.ctx 5 _ false e12.R.run e12.good e12.typed _ h hl

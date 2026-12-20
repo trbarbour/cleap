@@ -1,6 +1,7 @@
 import Cleap.Tests.SumTo
 import KicsLean.FairDiscovery
 import KicsLean.DepthFirst
+open Cleap.Std (N)
 
 /-!
 # Cleap.Tests.Fairness: resources, the growing competitor and the fair schedule (step F1)

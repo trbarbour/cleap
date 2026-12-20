@@ -1,6 +1,8 @@
 import Cleap.Bridge.E5Registration
 import Cleap.Bridge.P11Query
 import Cleap.Meta.PairEnvEmit
+-- These tests pin the long reports (step U1.3: the short mode is the default).
+set_option cleap.messages.long true
 
 /-!
 # Step E8: a failed generator leaves nothing; the claims command in three phases (tests)

@@ -1,4 +1,5 @@
 import Cleap.Tests.Shapes
+open Cleap.Std (N)
 
 /-!
 # Cleap.Tests.Admissible: the types `free` may range over (REVIEW-3Y-2D-T2 §3; Q15)

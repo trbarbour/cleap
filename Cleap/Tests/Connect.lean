@@ -1,4 +1,5 @@
 import Cleap.Tests.Basic
+open Cleap.Std (N)
 
 /-!
 # Cleap.Tests.Connect: generated types on the verified runtime (TASK-3i I1, decision J1)
@@ -60,7 +61,7 @@ inductive Sw where
 
 /-! ## C1: which types connect -/
 
-/-- info: Cleap.Tests.N.L is connected to KicsLean.N.L over Nat -/
+/-- info: Cleap.Std.N.L is connected to KicsLean.N.L over Nat -/
 #guard_msgs in #logic_connection N
 
 /-- info: Bool.L is connected to KicsLean.Bool.L over Bool -/

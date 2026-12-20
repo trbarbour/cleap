@@ -1,6 +1,8 @@
 import Cleap.Meta.PairGen
 import Cleap.Bridge.PairEnvKit
 import Cleap.Bridge.PairEnvAtom
+import Cleap.Bridge.Printer
+import Cleap.Meta.Messages
 
 /-!
 # Cleap.Meta.PairEnvEmit: the generated source theorem of a pair query (steps V9.3–V9.5)
@@ -95,7 +97,7 @@ partial def varIdx (e : Expr) : MetaM Nat := do
 
 /-- **Scalar lifted types** with a `HoleScalar` instance: the hole constructor and the type. -/
 def holeTable : List (Name × Name) :=
-  [(``Cleap.Bridge.Bit.L.hole, ``Cleap.Bridge.Bit.L), (``Cleap.Tests.N.L.hole, ``Cleap.Tests.N.L)]
+  [(``Cleap.Bridge.Bit.L.hole, ``Cleap.Bridge.Bit.L), (``Cleap.Std.N.L.hole, ``Cleap.Std.N.L)]
 
 /-- **Nullary constants** (rule `const`): source constructor, target constructor, the `Const`
 lemma, the decision index, and the lifted type. -/
@@ -104,8 +106,8 @@ def constTable : List (Name × Name × Name × Nat × Name) :=
       ``Cleap.Bridge.Bit.L),
    (``Cleap.Source.Tm.one, ``Cleap.Bridge.Bit.L.one, ``Cleap.Bridge.PairEnvKit.const_bit_one, 1,
       ``Cleap.Bridge.Bit.L),
-   (``Cleap.Source.Tm.nzero, ``Cleap.Tests.N.L.zero, ``Cleap.Bridge.PairEnvKit.const_n_zero, 0,
-      ``Cleap.Tests.N.L)]
+   (``Cleap.Source.Tm.nzero, ``Cleap.Std.N.L.zero, ``Cleap.Bridge.PairEnvKit.const_n_zero, 0,
+      ``Cleap.Std.N.L)]
 
 /-- The source constructor's name, for refusals. -/
 def tmName (c : Name) : String :=
@@ -349,7 +351,7 @@ structure JRoot where
   isPair : Bool
 
 /-- The lifted type of a pair of numbers. -/
-def pairNTy : MetaM Term := `(Prod.L Cleap.Tests.N.L Cleap.Tests.N.L)
+def pairNTy : MetaM Term := `(Prod.L Cleap.Std.N.L Cleap.Std.N.L)
 
 /-- Records binding `k`'s realisation, refusing two different ones. -/
 def jset (sh : IO.Ref (Array (Option JRoot))) (k : Nat) (r : JRoot) : MetaM Unit := do
@@ -392,7 +394,7 @@ partial def jmatch (sh : IO.Ref (Array (Option JRoot))) (nb : Nat) (hq : List Na
     unless vc == ``Cleap.Source.Tm.var do
       refuseP m!"a projection of `{tmName vc}`, not of a pair variable"
     let k := nb - 1 - (← varIdx vargs.back!)
-    unless h == ``Cleap.Tests.N.L.hole do
+    unless h == ``Cleap.Std.N.L.hole do
       refuseP m!"a projection whose target is not a number hole:{indentExpr tgt}"
     let (ac, aargs) ← view hargs.back!
     unless ac == ``KicsLean.ID.arg do refuseP m!"a projection whose target is not a field ID"
@@ -572,7 +574,7 @@ def jointParts (q : Name) (P gE CE T : Expr) (shape : Bool) : TermElabM JointPar
     unless idx == want do refuseP m!"the posted atom reads the other field"
   -- R4: each field the atom reads has the owner's law for the atom's reading.
   for k in ks.toList.eraseDups do
-    requireAtomField ``Cleap.Tests.N.L (if k == ``Cleap.Source.Tm.fst then 0 else 1) p
+    requireAtomField ``Cleap.Std.N.L (if k == ``Cleap.Source.Tm.fst then 0 else 1) p
   let projS : Name → TermElabM Term := fun k => if k == ``Cleap.Source.Tm.fst then
       `(Cleap.Bridge.PairEnvAtom.Proj.fst) else `(Cleap.Bridge.PairEnvAtom.Proj.snd)
   let ksArr : Array Term ← ks.mapM projS
@@ -654,12 +656,12 @@ def jointParts (q : Name) (P gE CE T : Expr) (shape : Bool) : TermElabM JointPar
   let gsa ← if single then
       `(fun _ σ hσ ht => Cleap.Bridge.PairEnvAtom.GSA (x := $xS) hσ $hqS rfl $pjS $coefS $constS $relS ht)
     else
-      `(fun _ σ hσ ht => Cleap.Bridge.PairEnvAtom.GSAs (α₁ := Cleap.Tests.N.L) (α₂ := Cleap.Tests.N.L)
+      `(fun _ σ hσ ht => Cleap.Bridge.PairEnvAtom.GSAs (α₁ := Cleap.Std.N.L) (α₂ := Cleap.Std.N.L)
         (x := $xS) hσ $hqS rfl $ksS $opsS rfl $relS $constS ht)
   let gca ← if single then
       `(fun _ σ hσ d => Cleap.Bridge.PairEnvAtom.GCA (x := $xS) hσ $hqS rfl $pjS $coefS $constS $relS d)
     else
-      `(fun _ σ hσ d => Cleap.Bridge.PairEnvAtom.GCAs (α₁ := Cleap.Tests.N.L) (α₂ := Cleap.Tests.N.L)
+      `(fun _ σ hσ d => Cleap.Bridge.PairEnvAtom.GCAs (α₁ := Cleap.Std.N.L) (α₂ := Cleap.Std.N.L)
         (x := $xS) hσ $hqS rfl $ksS $opsS rfl $relS $constS d)
   let _ := CS
   let hPS ← `(fun n σ w _ => by
@@ -936,7 +938,17 @@ syntax (name := logicPairSource) "#logic_pair_source " ident : command
   -- All or none (doc/TASK-E8.md H1).
   Cleap.Meta.Atomic.atomically do
     let msg ← Command.liftTermElabM (emit q)
-    logInfo msg
+    if ← Cleap.Meta.Messages.long then logInfo msg
+    else
+      -- U1.3: the short report names the theorem, its reading and the printed source term.
+      let short ← Command.liftTermElabM do
+        let joint := (← getEnv).contains (q ++ `sourceA)
+        let name := if joint then q ++ `sourceA else q ++ `source
+        let term ← Cleap.Bridge.Printer.printQuery q
+        return m!"{MessageData.ofConstName name}: the answers of `{q}` are exactly the observations \
+          of its source term{if joint then " (joint reading)" else ""}, registered as `source`:\n  \
+          {term}"
+      logInfo short
 
 syntax (name := logicPairShape) "#logic_pair_shape " term : command
 

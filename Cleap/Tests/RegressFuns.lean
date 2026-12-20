@@ -1,4 +1,5 @@
 import Cleap.Tests.RegressTypes
+open Cleap.Std (N)
 
 /-!
 # Cleap.Tests.RegressFuns: the X4 functions through `@[logic] def` (TASK-3y Y5)

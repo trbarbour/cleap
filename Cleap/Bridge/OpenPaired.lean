@@ -4,13 +4,14 @@ import Cleap.Bridge.Extract
 import Cleap.Source.Unknowns
 import Cleap.Meta.Capability
 import Cleap.Bridge.Encoding
+open Cleap.Std (N)
 
 /-!
 # Cleap.Bridge.OpenPaired: open answers paired with the source (step S3, S3.3)
 
 doc/TASK-S3.md, X1, B1–B3, M4; decisions G1, G2, G6, G7.
 
-* The faithful encoding of the tests' Peano numbers `Cleap.Tests.N` as `nat` (G2, C1).
+* The faithful encoding of the tests' Peano numbers `Cleap.Std.N` as `nat` (G2, C1).
 * **X1.** The reader reads `free`, `=:=`, `&>` and the Peano constructors: `source% positive`
   is U4's tree and `source% cyclic` is U5's, by `rfl`.
 * **B1.** `positive` (step R1) pairs with U4: the source observes exactly the successors, the
@@ -223,7 +224,7 @@ info: Cleap.Tests.OpenAnswer.cyclic: iterates proved, good proved, exact proved,
 /-- info: Cleap.Bridge.OpenPaired.u6q: iterates proved, good proved, exact proved, source proved -/
 #guard_msgs in #logic_outcomes u6q
 
-/-- info: N: faithful encoding instFaithfulNNat as Ty.nat; constructors Cleap.Tests.N.zero, Cleap.Tests.N.succ read by the reader as the source constructors -/
+/-- info: N: faithful encoding instFaithfulNNat as Ty.nat; constructors Cleap.Std.N.zero, Cleap.Std.N.succ read by the reader as the source constructors -/
 #guard_msgs in #logic_encoding N
 
 end OpenPaired

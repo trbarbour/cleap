@@ -2,6 +2,7 @@ import Cleap.Tests.Fairness
 import KicsLean.IndexedRounds
 import KicsLean.StoreBuilt
 import KicsLean.ScopedRepair
+open Cleap.Std (N)
 
 /-!
 # The run theorem on a generated query (step U1, Z7)
@@ -46,7 +47,7 @@ theorem z7_typed : ∀ n, TermTyping.Typed z7.ctx (z7.L n Supply.root) := fun n 
   · exact choiceOK_branch rfl
   · intro x
     apply ensure.L_typed
-    · exact Fairness.never.L.typed n _ _ (TermTyping.hole_typed (α := Cleap.Tests.N.L) rfl)
+    · exact Fairness.never.L.typed n _ _ (TermTyping.hole_typed (α := Cleap.Std.N.L) rfl)
     · exact KicsLean.N.L.Typed.zero
   · intro x
     apply ensure.L_typed
@@ -56,14 +57,14 @@ theorem z7_typed : ∀ n, TermTyping.Typed z7.ctx (z7.L n Supply.root) := fun n 
       intro p hp
       simp only [List.mem_singleton] at hp
       subst hp
-      exact TermTyping.hole_typed (α := Cleap.Tests.N.L) rfl
+      exact TermTyping.hole_typed (α := Cleap.Std.N.L) rfl
     · exact KicsLean.N.L.Typed.zero
 
 /-- **E7.** The generator now types `z7` (`z7.typed`, through `linAtom_typed'` behind the lifted
 wrapper) and emits `LawfulBProbe` for the lifted type (`N.L.instLawfulBProbe`, by transport);
 `z7_typed` above stays as the one hand-proved typing fixture. -/
 example : ∀ n, TermTyping.Typed z7.ctx (z7.L n Supply.root) := z7.typed
-example : LawfulBProbe Cleap.Tests.N.L := N.L.instLawfulBProbe
+example : LawfulBProbe Cleap.Std.N.L := N.L.instLawfulBProbe
 
 /-! ## The derivation at fuel 0 -/
 

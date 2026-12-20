@@ -1,4 +1,5 @@
 import Cleap.Tests.NamesDefs
+open Cleap.Std (N)
 
 /-!
 # Cleap.Tests.Names: name resolution through stubs (TASK-3y Y3; D6, Q13)
@@ -134,7 +135,7 @@ def h : N := .succ .zero
 def useH : N := h
 set_option pp.fullNames true in
 /--
-info: def Cleap.Tests.Names.PlainAl.useH : Cleap.Tests.N :=
+info: def Cleap.Tests.Names.PlainAl.useH : Cleap.Std.N :=
 Cleap.Tests.Names.PlainAl.h
 -/
 #guard_msgs in #print useH

@@ -214,8 +214,8 @@ partial def tgt (roots : Roots) (trace : Option Trace) (path : Path) (e : Expr) 
 
 /-! ## Generated reference forms of callees -/
 
-/-- `Cleap.Tests.N.L`, the lifted numbers. -/
-def liftedTy : Expr := mkConst ``Cleap.Tests.N.L
+/-- `Cleap.Std.N.L`, the lifted numbers. -/
+def liftedTy : Expr := mkConst ``Cleap.Std.N.L
 
 /-- Proves a structure of equations whose every field is `rfl`: `ctor` applied to its
 parameters; each field is checked by `isDefEq` first. -/
@@ -278,12 +278,12 @@ partial def pushRef (sub : Array (Expr × Expr)) (e : Expr) : MetaM Expr := do
   if let some (_, r) := sub.find? (·.1 == e) then return r
   let e ← whnfR e
   match e.getAppFn.constName? with
-  | some ``Cleap.Tests.N.L.succ => return mkApp (mkConst ``KicsLean.N.L.succ) (← pushRef sub e.appArg!)
-  | some ``Cleap.Tests.N.L.zero => return mkConst ``KicsLean.N.L.zero
+  | some ``Cleap.Std.N.L.succ => return mkApp (mkConst ``KicsLean.N.L.succ) (← pushRef sub e.appArg!)
+  | some ``Cleap.Std.N.L.zero => return mkConst ``KicsLean.N.L.zero
   | _ =>
     if sub.any (fun (v, _) => e.containsFVar v.fvarId!) then
       refuse m!"a recursion step that is not built from number constructors:{indentExpr e}"
-    mkAppM ``Cleap.Tests.N.L.toRef #[e]
+    mkAppM ``Cleap.Std.N.L.toRef #[e]
 
 /-- The equation of `G` (one level of a generated recursion) at the constructor `ctor`. -/
 def eqnAt (G : Name) (ctor : Name) : MetaM Name := do
@@ -305,8 +305,8 @@ def recToRefUnary (L : Name) (thm : Name) : MetaM Name := do
   let f := L.getPrefix
   let G := f ++ `G
   let Gc := mkConst G
-  let eqZ ← eqnAt G ``Cleap.Tests.N.L.zero
-  let eqS ← eqnAt G ``Cleap.Tests.N.L.succ
+  let eqZ ← eqnAt G ``Cleap.Std.N.L.zero
+  let eqS ← eqnAt G ``Cleap.Std.N.L.succ
   let z ← forallTelescopeReducing (← inferType (mkConst eqZ)) fun xs b => do
     let some (_, _, r) := b.eq? | refuse m!"`{eqZ}` is not an equation"
     if r.containsFVar xs[0]!.fvarId! then refuse m!"`{G}`'s zero branch uses its continuation"
@@ -332,14 +332,14 @@ def recToRefUnary (L : Name) (thm : Name) : MetaM Name := do
   let hG ← rflFields (← mkAppOptM ``Cleap.Bridge.PairRecGen.IsRecG.mk
     #[some Gc, some z, some st]) m!"`{G}` (one level)"
   let hz ← withLocalDeclD `n (mkConst ``Nat) fun n => do
-    let l ← mkAppM ``Cleap.Tests.N.L.toRef #[mkApp z n]
+    let l ← mkAppM ``Cleap.Std.N.L.toRef #[mkApp z n]
     unless ← isDefEq l (mkApp z' n) do refuse m!"`{G}`'s zero branch is not `rfl` in toRef"
     mkLambdaFVars #[n] (← mkEqRefl l)
   let hst ← withLocalDeclD `n (mkConst ``Nat) fun n =>
     withLocalDeclD `p liftedTy fun p => withLocalDeclD `r liftedTy fun r => do
-      let l ← mkAppM ``Cleap.Tests.N.L.toRef #[mkAppN st #[n, p, r]]
-      let rr := mkAppN st' #[n, ← mkAppM ``Cleap.Tests.N.L.toRef #[p],
-        ← mkAppM ``Cleap.Tests.N.L.toRef #[r]]
+      let l ← mkAppM ``Cleap.Std.N.L.toRef #[mkAppN st #[n, p, r]]
+      let rr := mkAppN st' #[n, ← mkAppM ``Cleap.Std.N.L.toRef #[p],
+        ← mkAppM ``Cleap.Std.N.L.toRef #[r]]
       unless ← isDefEq l rr do refuse m!"`{G}`'s step is not `rfl` in toRef"
       mkLambdaFVars #[n, p, r] (← mkEqRefl l)
   let val ← mkAppOptM ``Cleap.Bridge.PairRecGen.IsRecL.toRef
@@ -391,8 +391,8 @@ def recToRef (L : Name) : MetaM Name := do
       mkLambdaFVars #[n, b, x] (mkAppN (mkConst L) (#[n] ++ args))
   let Gc := mkConst G
   -- The zero branch and the step, from `f.G`'s equations.
-  let eqZ ← eqnAt G ``Cleap.Tests.N.L.zero
-  let eqS ← eqnAt G ``Cleap.Tests.N.L.succ
+  let eqZ ← eqnAt G ``Cleap.Std.N.L.zero
+  let eqS ← eqnAt G ``Cleap.Std.N.L.succ
   let z ← forallTelescopeReducing (← inferType (mkConst eqZ)) fun xs b => do
     let some (_, _, r) := b.eq? | refuse m!"`{eqZ}` is not an equation"
     if r.containsFVar xs[0]!.fvarId! then refuse m!"`{G}`'s zero branch uses its continuation"
@@ -419,14 +419,14 @@ def recToRef (L : Name) : MetaM Name := do
   let hG ← rflFields (← mkAppOptM ``Cleap.Bridge.PairGenRules.IsRecP.mk
     #[some liftedTy, some Gc, some z, some st]) m!"`{G}` (one level)"
   let hz ← withLocalDeclD `n (mkConst ``Nat) fun n => withLocalDeclD `b liftedTy fun b => do
-    let l ← mkAppM ``Cleap.Tests.N.L.toRef #[mkAppN z #[n, b]]
+    let l ← mkAppM ``Cleap.Std.N.L.toRef #[mkAppN z #[n, b]]
     unless ← isDefEq l (mkAppN z' #[n, b]) do refuse m!"`{G}`'s zero branch is not `rfl` in toRef"
     mkLambdaFVars #[n, b] (← mkEqRefl l)
   let hst ← withLocalDeclD `n (mkConst ``Nat) fun n => withLocalDeclD `b liftedTy fun b =>
     withLocalDeclD `p liftedTy fun p => withLocalDeclD `r liftedTy fun r => do
-      let l ← mkAppM ``Cleap.Tests.N.L.toRef #[mkAppN st #[n, b, p, r]]
-      let rr := mkAppN st' #[n, b, ← mkAppM ``Cleap.Tests.N.L.toRef #[p],
-        ← mkAppM ``Cleap.Tests.N.L.toRef #[r]]
+      let l ← mkAppM ``Cleap.Std.N.L.toRef #[mkAppN st #[n, b, p, r]]
+      let rr := mkAppN st' #[n, b, ← mkAppM ``Cleap.Std.N.L.toRef #[p],
+        ← mkAppM ``Cleap.Std.N.L.toRef #[r]]
       unless ← isDefEq l rr do refuse m!"`{G}`'s step is not `rfl` in toRef"
       mkLambdaFVars #[n, b, p, r] (← mkEqRefl l)
   let core ← mkAppOptM ``Cleap.Bridge.PairGenRules.IsRecP.toRef
@@ -455,13 +455,13 @@ def stepRefS (G : Name) (body p q p' q' : Expr) : MetaM (Expr × Expr) := do
       ``Cleap.Bridge.PairGenRules.toRef_zero] do
     thms ← thms.addConst l
   let ctx ← Simp.mkContext {} (simpTheorems := #[thms])
-  let lhs ← mkAppM ``Cleap.Tests.N.L.toRef #[body]
+  let lhs ← mkAppM ``Cleap.Std.N.L.toRef #[body]
   let (r, _) ← simp lhs ctx
   let pf ← match r.proof? with
     | some pr => pure pr
     | none => mkEqRefl lhs
-  let pr ← mkAppM ``Cleap.Tests.N.L.toRef #[p]
-  let qr ← mkAppM ``Cleap.Tests.N.L.toRef #[q]
+  let pr ← mkAppM ``Cleap.Std.N.L.toRef #[p]
+  let qr ← mkAppM ``Cleap.Std.N.L.toRef #[q]
   let e₁ := (← kabstract r.expr qr).instantiate1 q'
   let e := (← kabstract e₁ pr).instantiate1 p'
   if e.containsFVar p.fvarId! || e.containsFVar q.fvarId! then
@@ -653,8 +653,8 @@ def recToRefS (L : Name) : MetaM Name := do
     withLocalDeclD `b liftedTy fun b => withLocalDeclD `x liftedTy fun x => do
       let args := if ip < ix then #[b, x] else #[x, b]
       mkLambdaFVars #[n, s, b, x] (mkAppN (mkConst L) (#[n, s] ++ args))
-  let eqZ ← eqnAt G ``Cleap.Tests.N.L.zero
-  let eqS ← eqnAt G ``Cleap.Tests.N.L.succ
+  let eqZ ← eqnAt G ``Cleap.Std.N.L.zero
+  let eqS ← eqnAt G ``Cleap.Std.N.L.succ
   -- The zero branch: neither the continuation nor the supply (H8: a base case that allocates).
   let z ← forallTelescopeReducing (← inferType (mkConst eqZ)) fun xs b => do
     let some (_, _, r) := b.eq? | refuse m!"`{eqZ}` is not an equation"
@@ -694,9 +694,9 @@ def recToRefS (L : Name) : MetaM Name := do
     #[some liftedTy, some Gc, some z, some st]) m!"`{G}` (one level with a supply)"
   -- The reference zero branch: `toRef` of the generated one (definitional).
   let z' ← withLocalDeclD `n (mkConst ``Nat) fun n => withLocalDeclD `b liftedTy fun b => do
-    mkLambdaFVars #[n, b] (← mkAppM ``Cleap.Tests.N.L.toRef #[← whnfCore (mkAppN z #[n, b])])
+    mkLambdaFVars #[n, b] (← mkAppM ``Cleap.Std.N.L.toRef #[← whnfCore (mkAppN z #[n, b])])
   let hz ← withLocalDeclD `n (mkConst ``Nat) fun n => withLocalDeclD `b liftedTy fun b => do
-    let l ← mkAppM ``Cleap.Tests.N.L.toRef #[mkAppN z #[n, b]]
+    let l ← mkAppM ``Cleap.Std.N.L.toRef #[mkAppN z #[n, b]]
     mkLambdaFVars #[n, b] (← mkEqRefl l)
   -- The reference step and its proof, by `stepRefS`.
   let (st', hst) ← withLocalDeclD `n (mkConst ``Nat) fun n => withLocalDeclD `s supTy fun s =>
@@ -769,7 +769,7 @@ partial def collectSimp (L : Name) (seen : NameSet) (unfold : Array Name) (lemma
 def fixedLemmas : Array Name :=
   #[``Cleap.Bridge.AtomPairedGen.toRef_choice2, ``Cleap.Bridge.PairGenRules.toRef_ensureL,
     ``Cleap.Bridge.PairGenRules.toRef_succ, ``Cleap.Bridge.PairGenRules.toRef_zero,
-    ``Bool.L.toRef_ofRef, ``Cleap.Tests.N.L.toRef_ofRef]
+    ``Bool.L.toRef_ofRef, ``Cleap.Std.N.L.toRef_ofRef]
 
 /-- The run `q.L n root`, or `q.L n` for a query that takes no supply (it allocates nothing). -/
 def runAt (L : Name) (n : Expr) : MetaM Expr := do
@@ -786,7 +786,7 @@ def normalForm (q : Name) (n : Expr) : MetaM (Expr × Expr × Expr) := do
   for u in unfold do thms ← thms.addDeclToUnfold u
   for l in lemmas ++ fixedLemmas do thms ← thms.addConst l
   let ctx ← Simp.mkContext {} (simpTheorems := #[thms])
-  let lhs ← mkAppM ``Cleap.Tests.N.L.toRef #[← runAt L n]
+  let lhs ← mkAppM ``Cleap.Std.N.L.toRef #[← runAt L n]
   let (r, _) ← simp lhs ctx
   let pf ← match r.proof? with
     | some p => pure p

@@ -4,6 +4,8 @@ import Cleap.Bridge.B8Client
 import Cleap.Bridge.PairEnvAtomMixed
 import Cleap.Bridge.G6Tests
 import Cleap.Bridge.R1Tests
+-- These tests pin the long reports (step U1.3: the short mode is the default).
+set_option cleap.messages.long true
 
 /-!
 # Step E9: the new elaborators: registration, rollback, and what a client sees (tests)
@@ -35,7 +37,7 @@ namespace Cleap.Bridge.E9Tests
 
 open Lean Elab Command Meta
 open Cleap.Tests (N)
-open Cleap.Tests.N
+open Cleap.Std.N
 
 set_option guard_msgs.diff false
 
@@ -101,7 +103,7 @@ info: registration: command `Cleap.Meta.PairEnvEmit.elabLogicPairSource`: record
 /-! ### The enumeration and its completeness -/
 
 /--
-info: 47 entry points:
+info: 48 entry points:
   attribute logic_capability
   attribute logic_evidence
   attribute logic_narrowing
@@ -139,6 +141,7 @@ info: 47 entry points:
   command Cleap.Bridge.GraphGenPair.elabLogicGraphSound
   command Cleap.Bridge.NegTableGen.elabLogicNegShow
   command Cleap.Bridge.NegTableGen.elabLogicNegTable
+  command Cleap.Bridge.Printer.elabLogicPrint
   command Cleap.Meta.PairEnvEmit.elabLogicPairShape
   command Cleap.Meta.PairEnvEmit.elabLogicPairSource
   command Cleap.Meta.PairGen.«_aux_Cleap_Meta_PairTarget___elabRules_Cleap_Meta_PairGen_command#logic_rec_supply__1»
@@ -154,7 +157,7 @@ info: 47 entry points:
 #registration_entry_points
 
 /--
-info: registration: all 47 entry points of the generator have a passing registration fixture; 0 known unrecorded declarations, all met
+info: registration: all 48 entry points of the generator have a passing registration fixture; 0 known unrecorded declarations, all met
 -/
 #guard_msgs in
 #registration_complete
@@ -245,11 +248,11 @@ elab "#client_expect " id:ident " [" ls:str,* "]" : command => do
 /-- info: client view of `Cleap.Bridge.P11Query.qa`: exactly the 29 expected lines -/
 #guard_msgs in
 #client_expect Cleap.Bridge.P11Query.qa [
-  "claim certified = Cleap.Bridge.P11Query.qa.certified by `#logic_derive_claims`, statement #2663965671",
-  "claim covered (reader, all, at Cleap.Bridge.B7FastA.fast) = Cleap.Bridge.P11Query.qa.covered_at.Cleap.Bridge.B7FastA.fast by `#logic_derive_claims`, statement #3549479130",
-  "claim covered (reader, all, at Cleap.Bridge.defaultSchedule) = Cleap.Bridge.P11Query.qa.covered by `#logic_derive_claims`, statement #1540034173",
-  "claim sound (reader) = Cleap.Bridge.P11Query.qa.sound by `#logic_derive_claims`, statement #3130419352",
-  "claim source = Cleap.Bridge.P11Query.qa.sourceA by `#logic_pair_source`, statement #3085013883",
+  "claim certified = Cleap.Bridge.P11Query.qa.certified by `#logic_derive_claims`, statement #2571504496",
+  "claim covered (reader, all, at Cleap.Bridge.B7FastA.fast) = Cleap.Bridge.P11Query.qa.covered_at.Cleap.Bridge.B7FastA.fast by `#logic_derive_claims`, statement #3597274217",
+  "claim covered (reader, all, at Cleap.Bridge.defaultSchedule) = Cleap.Bridge.P11Query.qa.covered by `#logic_derive_claims`, statement #918773534",
+  "claim sound (reader) = Cleap.Bridge.P11Query.qa.sound by `#logic_derive_claims`, statement #4258685447",
+  "claim source = Cleap.Bridge.P11Query.qa.sourceA by `#logic_pair_source`, statement #3320298747",
   "decl Cleap.Bridge.P11Query.qa.certified by `#logic_derive_claims`",
   "decl Cleap.Bridge.P11Query.qa.correct by `#logic_derive_claims`",
   "decl Cleap.Bridge.P11Query.qa.correct_at.Cleap.Bridge.B7FastA.fast by `#logic_derive_claims`",
@@ -265,45 +268,48 @@ elab "#client_expect " id:ident " [" ls:str,* "]" : command => do
   "instance Cleap.Std.ProdInst.instSemantics from Cleap.Std.ProdInst",
   "instance Cleap.Std.ProdInst.instSimulates from Cleap.Std.ProdInst",
   "instance Cleap.Std.ProdInst.instTermTyping from Cleap.Std.ProdInst",
-  "instance Cleap.Tests.N.L.instBranchTerm from Cleap.Std.Peano",
-  "instance Cleap.Tests.N.L.instNonDet from Cleap.Std.Peano",
-  "instance Cleap.Tests.N.L.instNormalize from Cleap.Std.Peano",
-  "instance Cleap.Tests.N.L.instSemantics from Cleap.Std.Peano",
-  "instance Cleap.Tests.N.L.instSimulates from Cleap.Std.Peano",
-  "instance Cleap.Tests.N.L.instTermTyping from Cleap.Std.Peano",
+  "instance Cleap.Std.N.L.instBranchTerm from Cleap.Std.Peano",
+  "instance Cleap.Std.N.L.instNonDet from Cleap.Std.Peano",
+  "instance Cleap.Std.N.L.instNormalize from Cleap.Std.Peano",
+  "instance Cleap.Std.N.L.instSemantics from Cleap.Std.Peano",
+  "instance Cleap.Std.N.L.instSimulates from Cleap.Std.Peano",
+  "instance Cleap.Std.N.L.instTermTyping from Cleap.Std.Peano",
   "instance Prod.L.instNonDet from Cleap.Std.ProdCore",
   "instance Prod.L.instNormalize from Cleap.Std.ProdCore",
   "instance instOfNatNat from Init.Prelude"]
 
-/-- info: client view of `Cleap.Bridge.G4Query.qp`: exactly the 27 expected lines -/
+/-- info: client view of `Cleap.Bridge.G4Query.qp`: exactly the 30 expected lines -/
 #guard_msgs in
 #client_expect Cleap.Bridge.G4Query.qp [
-  "claim source = Cleap.Bridge.G4Query.qp.sourceA by `#logic_pair_source`, statement #2725752776",
+  "claim source = Cleap.Bridge.G4Query.qp.sourceA by `#logic_pair_source`, statement #2039972800",
   "decl Cleap.Bridge.G4Query.qp.body by `#logic_graph`",
   "decl Cleap.Bridge.G4Query.qp.coveredOfGraph by `#logic_graph_covers`",
   "decl Cleap.Bridge.G4Query.qp.coversAt by `#logic_graph_covers`",
+  "decl Cleap.Bridge.G4Query.qp.coversAtRead by `#logic_graph_covers`",
   "decl Cleap.Bridge.G4Query.qp.env by `#logic_graph`",
   "decl Cleap.Bridge.G4Query.qp.envReads by `#logic_graph`",
   "decl Cleap.Bridge.G4Query.qp.graph by `#logic_graph`",
   "decl Cleap.Bridge.G4Query.qp.graphCovers by `#logic_graph_covers`",
   "decl Cleap.Bridge.G4Query.qp.graphSound by `#logic_graph_sound`",
+  "decl Cleap.Bridge.G4Query.qp.graph_iff by `#logic_graph`",
   "decl Cleap.Bridge.G4Query.qp.guard_shape by `#logic_pair_source`",
   "decl Cleap.Bridge.G4Query.qp.opened by `#logic_graph`",
   "decl Cleap.Bridge.G4Query.qp.pub by `#logic_graph`",
   "decl Cleap.Bridge.G4Query.qp.pubTyped by `#logic_graph`",
   "decl Cleap.Bridge.G4Query.qp.sel by `#logic_graph`",
   "decl Cleap.Bridge.G4Query.qp.soundAt by `#logic_graph_sound`",
+  "decl Cleap.Bridge.G4Query.qp.soundAtRead by `#logic_graph_sound`",
   "decl Cleap.Bridge.G4Query.qp.soundOfGraph by `#logic_graph_sound`",
   "decl Cleap.Bridge.G4Query.qp.sourceA by `#logic_pair_source`",
   "instance Cleap.Bridge.instFaithfulNNat from Cleap.Bridge.Encoding",
   "instance Cleap.Bridge.instFaithfulProd from Cleap.Bridge.FaithfulProd",
+  "instance Cleap.Std.N.L.instBranchTerm from Cleap.Std.Peano",
+  "instance Cleap.Std.N.L.instNonDet from Cleap.Std.Peano",
+  "instance Cleap.Std.N.L.instNormalize from Cleap.Std.Peano",
+  "instance Cleap.Std.N.L.instSemantics from Cleap.Std.Peano",
+  "instance Cleap.Std.N.L.instSimulates from Cleap.Std.Peano",
+  "instance Cleap.Std.N.L.instTermTyping from Cleap.Std.Peano",
   "instance Cleap.Std.ProdBranch.instJointSem from Cleap.Std.ProdBranch",
-  "instance Cleap.Tests.N.L.instBranchTerm from Cleap.Std.Peano",
-  "instance Cleap.Tests.N.L.instNonDet from Cleap.Std.Peano",
-  "instance Cleap.Tests.N.L.instNormalize from Cleap.Std.Peano",
-  "instance Cleap.Tests.N.L.instSemantics from Cleap.Std.Peano",
-  "instance Cleap.Tests.N.L.instSimulates from Cleap.Std.Peano",
-  "instance Cleap.Tests.N.L.instTermTyping from Cleap.Std.Peano",
   "instance instOfNatNat from Init.Prelude"]
 
 /-! ### T3: equal counts, one claim's contents changed
@@ -314,16 +320,16 @@ equal (so a check by count passes both). -/
 
 /--
 error: client view of `Cleap.Bridge.P11Query.qa`: 29 lines seen, 29 expected; they differ by name
-  missing:    claim sound (reader) = Cleap.Bridge.P11Query.qa.covered by `#logic_derive_claims`, statement #3130419352
-  unexpected: claim sound (reader) = Cleap.Bridge.P11Query.qa.sound by `#logic_derive_claims`, statement #3130419352
+  missing:    claim sound (reader) = Cleap.Bridge.P11Query.qa.covered by `#logic_derive_claims`, statement #4258685447
+  unexpected: claim sound (reader) = Cleap.Bridge.P11Query.qa.sound by `#logic_derive_claims`, statement #4258685447
 -/
 #guard_msgs in
 #client_expect Cleap.Bridge.P11Query.qa [
-  "claim certified = Cleap.Bridge.P11Query.qa.certified by `#logic_derive_claims`, statement #2663965671",
-  "claim covered (reader, all, at Cleap.Bridge.B7FastA.fast) = Cleap.Bridge.P11Query.qa.covered_at.Cleap.Bridge.B7FastA.fast by `#logic_derive_claims`, statement #3549479130",
-  "claim covered (reader, all, at Cleap.Bridge.defaultSchedule) = Cleap.Bridge.P11Query.qa.covered by `#logic_derive_claims`, statement #1540034173",
-  "claim sound (reader) = Cleap.Bridge.P11Query.qa.covered by `#logic_derive_claims`, statement #3130419352",
-  "claim source = Cleap.Bridge.P11Query.qa.sourceA by `#logic_pair_source`, statement #3085013883",
+  "claim certified = Cleap.Bridge.P11Query.qa.certified by `#logic_derive_claims`, statement #2571504496",
+  "claim covered (reader, all, at Cleap.Bridge.B7FastA.fast) = Cleap.Bridge.P11Query.qa.covered_at.Cleap.Bridge.B7FastA.fast by `#logic_derive_claims`, statement #3597274217",
+  "claim covered (reader, all, at Cleap.Bridge.defaultSchedule) = Cleap.Bridge.P11Query.qa.covered by `#logic_derive_claims`, statement #918773534",
+  "claim sound (reader) = Cleap.Bridge.P11Query.qa.covered by `#logic_derive_claims`, statement #4258685447",
+  "claim source = Cleap.Bridge.P11Query.qa.sourceA by `#logic_pair_source`, statement #3320298747",
   "decl Cleap.Bridge.P11Query.qa.certified by `#logic_derive_claims`",
   "decl Cleap.Bridge.P11Query.qa.correct by `#logic_derive_claims`",
   "decl Cleap.Bridge.P11Query.qa.correct_at.Cleap.Bridge.B7FastA.fast by `#logic_derive_claims`",
@@ -339,12 +345,12 @@ error: client view of `Cleap.Bridge.P11Query.qa`: 29 lines seen, 29 expected; th
   "instance Cleap.Std.ProdInst.instSemantics from Cleap.Std.ProdInst",
   "instance Cleap.Std.ProdInst.instSimulates from Cleap.Std.ProdInst",
   "instance Cleap.Std.ProdInst.instTermTyping from Cleap.Std.ProdInst",
-  "instance Cleap.Tests.N.L.instBranchTerm from Cleap.Std.Peano",
-  "instance Cleap.Tests.N.L.instNonDet from Cleap.Std.Peano",
-  "instance Cleap.Tests.N.L.instNormalize from Cleap.Std.Peano",
-  "instance Cleap.Tests.N.L.instSemantics from Cleap.Std.Peano",
-  "instance Cleap.Tests.N.L.instSimulates from Cleap.Std.Peano",
-  "instance Cleap.Tests.N.L.instTermTyping from Cleap.Std.Peano",
+  "instance Cleap.Std.N.L.instBranchTerm from Cleap.Std.Peano",
+  "instance Cleap.Std.N.L.instNonDet from Cleap.Std.Peano",
+  "instance Cleap.Std.N.L.instNormalize from Cleap.Std.Peano",
+  "instance Cleap.Std.N.L.instSemantics from Cleap.Std.Peano",
+  "instance Cleap.Std.N.L.instSimulates from Cleap.Std.Peano",
+  "instance Cleap.Std.N.L.instTermTyping from Cleap.Std.Peano",
   "instance Prod.L.instNonDet from Cleap.Std.ProdCore",
   "instance Prod.L.instNormalize from Cleap.Std.ProdCore",
   "instance instOfNatNat from Init.Prelude"]
@@ -356,11 +362,11 @@ error: client view of `Cleap.Bridge.P11Query.qa`: 29 lines seen, 29 expected; th
 -/
 #guard_msgs in
 #client_expect Cleap.Bridge.P11Query.qa [
-  "claim certified = Cleap.Bridge.P11Query.qa.certified by `#logic_derive_claims`, statement #2663965671",
-  "claim covered (reader, all, at Cleap.Bridge.B7FastA.fast) = Cleap.Bridge.P11Query.qa.covered_at.Cleap.Bridge.B7FastA.fast by `#logic_derive_claims`, statement #3549479130",
-  "claim covered (reader, all, at Cleap.Bridge.defaultSchedule) = Cleap.Bridge.P11Query.qa.covered by `#logic_derive_claims`, statement #1540034173",
-  "claim sound (reader) = Cleap.Bridge.P11Query.qa.sound by `#logic_derive_claims`, statement #3130419352",
-  "claim source = Cleap.Bridge.P11Query.qa.sourceA by `#logic_pair_source`, statement #3085013883",
+  "claim certified = Cleap.Bridge.P11Query.qa.certified by `#logic_derive_claims`, statement #2571504496",
+  "claim covered (reader, all, at Cleap.Bridge.B7FastA.fast) = Cleap.Bridge.P11Query.qa.covered_at.Cleap.Bridge.B7FastA.fast by `#logic_derive_claims`, statement #3597274217",
+  "claim covered (reader, all, at Cleap.Bridge.defaultSchedule) = Cleap.Bridge.P11Query.qa.covered by `#logic_derive_claims`, statement #918773534",
+  "claim sound (reader) = Cleap.Bridge.P11Query.qa.sound by `#logic_derive_claims`, statement #4258685447",
+  "claim source = Cleap.Bridge.P11Query.qa.sourceA by `#logic_pair_source`, statement #3320298747",
   "decl Cleap.Bridge.P11Query.qa.certified by `#logic_derive_claims`",
   "decl Cleap.Bridge.P11Query.qa.correct by `#logic_derive_claims`",
   "decl Cleap.Bridge.P11Query.qa.correct_at.Cleap.Bridge.B7FastA.fast by `#logic_derive_claims`",
@@ -376,12 +382,12 @@ error: client view of `Cleap.Bridge.P11Query.qa`: 29 lines seen, 29 expected; th
   "instance Cleap.Std.ProdInst.instSemantics from Cleap.Std.ProdInst",
   "instance Cleap.Std.ProdInst.instSimulates from Cleap.Std.ProdInst",
   "instance Cleap.Std.ProdInst.instTermTyping from Cleap.Std.ProdInst",
-  "instance Cleap.Tests.N.L.instBranchTerm from Cleap.Std.Peano",
-  "instance Cleap.Tests.N.L.instNonDet from Cleap.Std.Peano",
-  "instance Cleap.Tests.N.L.instNormalize from Cleap.Std.Peano",
-  "instance Cleap.Tests.N.L.instSemantics from Cleap.Std.Peano",
-  "instance Cleap.Tests.N.L.instSimulates from Cleap.Std.Peano",
-  "instance Cleap.Tests.N.L.instTermTyping from Cleap.Std.Peano",
+  "instance Cleap.Std.N.L.instBranchTerm from Cleap.Std.Peano",
+  "instance Cleap.Std.N.L.instNonDet from Cleap.Std.Peano",
+  "instance Cleap.Std.N.L.instNormalize from Cleap.Std.Peano",
+  "instance Cleap.Std.N.L.instSemantics from Cleap.Std.Peano",
+  "instance Cleap.Std.N.L.instSimulates from Cleap.Std.Peano",
+  "instance Cleap.Std.N.L.instTermTyping from Cleap.Std.Peano",
   "instance Prod.L.instNonDet from Cleap.Std.ProdCore",
   "instance Prod.L.instNormalize from Cleap.Std.ProdCore",
   "instance instOfNatNat from Init.Prelude"]
@@ -447,18 +453,18 @@ info: Cleap.Bridge.E9Tests.qg:
   certified and covered: not derived: needs both claims
 ---
 info: 13 lines:
-claim source = Cleap.Bridge.E9Tests.qg.sourceA by `#logic_pair_source`, statement #2569416402
+claim source = Cleap.Bridge.E9Tests.qg.sourceA by `#logic_pair_source`, statement #2091103634
 decl Cleap.Bridge.E9Tests.qg.guard_shape by `#logic_pair_source`
 decl Cleap.Bridge.E9Tests.qg.sourceA by `#logic_pair_source`
 instance Cleap.Bridge.instFaithfulNNat from Cleap.Bridge.Encoding
 instance Cleap.Bridge.instFaithfulProd from Cleap.Bridge.FaithfulProd
+instance Cleap.Std.N.L.instBranchTerm from Cleap.Std.Peano
+instance Cleap.Std.N.L.instNonDet from Cleap.Std.Peano
+instance Cleap.Std.N.L.instNormalize from Cleap.Std.Peano
+instance Cleap.Std.N.L.instSemantics from Cleap.Std.Peano
+instance Cleap.Std.N.L.instSimulates from Cleap.Std.Peano
+instance Cleap.Std.N.L.instTermTyping from Cleap.Std.Peano
 instance Cleap.Std.ProdBranch.instJointSem from Cleap.Std.ProdBranch
-instance Cleap.Tests.N.L.instBranchTerm from Cleap.Std.Peano
-instance Cleap.Tests.N.L.instNonDet from Cleap.Std.Peano
-instance Cleap.Tests.N.L.instNormalize from Cleap.Std.Peano
-instance Cleap.Tests.N.L.instSemantics from Cleap.Std.Peano
-instance Cleap.Tests.N.L.instSimulates from Cleap.Std.Peano
-instance Cleap.Tests.N.L.instTermTyping from Cleap.Std.Peano
 instance instOfNatNat from Init.Prelude
 -/
 #guard_msgs in

@@ -22,9 +22,12 @@ import Cleap.Bridge.GraphGenPair
 import Cleap.Bridge.NEG3Complement
 import Cleap.Bridge.E8Rollback
 import Cleap.Bridge.NEG4Absence
+import Cleap.Bridge.Printer
+-- These tests pin the long reports (step U1.3: the short mode is the default).
+set_option cleap.messages.long true
 
 open Cleap.Tests (N)
-open Cleap.Tests.N
+open Cleap.Std.N
 open KicsLean
 
 set_option guard_msgs.diff false
@@ -1003,6 +1006,15 @@ info: registration: command `Cleap.Meta.elabLogicTier`: recorded 0, types 0, sou
 #logic_tier e5q
 
 /--
+info: e5q := let x := free; x + 1
+---
+info: registration: command `Cleap.Bridge.Printer.elabLogicPrint`: recorded 0, types 0, source 0, auxiliaries 0, known 0, remainder 0
+-/
+#guard_msgs in
+#registration_check command Cleap.Bridge.Printer.elabLogicPrint in
+#logic_print e5q
+
+/--
 info: Cleap.Bridge.E5Registration.e5q.L is monotone: Cleap.Bridge.E5Registration.e5q.L.mono
 ---
 info: registration: command `Cleap.Meta.«_aux_Cleap_Meta_Evidence___elabRules_Cleap_Meta_command#logic_evidence__1»`: recorded 0, types 0, source 0, auxiliaries 0, known 0, remainder 0
@@ -1247,6 +1259,7 @@ info: #logic_graph Cleap.Bridge.E5Registration.e5g: 1 public binder(s), in sourc
   x: leading unknown 0, root [0]
 private leading unknowns: []
 names: read off the binders of `LogicSkel.Cleap.Bridge.E5Registration.e5g`, as the elaborator recorded them; positions and roots are checked by the kernel (`Cleap.Bridge.E5Registration.e5g.opened`, `Cleap.Bridge.E5Registration.e5g.pubsTyped`)
+Cleap.Bridge.E5Registration.e5g.graph_iff: not generated: the body is not a guard of atoms over the public input with a result built from it (a result that is not built from the inputs (`succ`)); the claims stay over the source term
 added: [Cleap.Bridge.E5Registration.e5g.pubs,
  Cleap.Bridge.E5Registration.e5g.sel,
  Cleap.Bridge.E5Registration.e5g.body,
@@ -1346,6 +1359,7 @@ info: #logic_graph Cleap.Bridge.E5Registration.e5g2: 2 public binder(s), in sour
   y: leading unknown 1, root [1]
 private leading unknowns: []
 names: read off the binders of `LogicSkel.Cleap.Bridge.E5Registration.e5g2`, as the elaborator recorded them; positions and roots are checked by the kernel (`Cleap.Bridge.E5Registration.e5g2.opened`, `Cleap.Bridge.E5Registration.e5g2.pubsTyped`)
+Cleap.Bridge.E5Registration.e5g2.graph_iff: not generated: the body is not a guard of atoms over the public input with a result built from it (a result that is not built from the inputs (`succ`)); the claims stay over the source term
 added: [Cleap.Bridge.E5Registration.e5g2.pubs,
  Cleap.Bridge.E5Registration.e5g2.sel,
  Cleap.Bridge.E5Registration.e5g2.body,
@@ -1526,13 +1540,13 @@ info: registration: command `Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules
 #logic_claims e5q
 
 /--
-info: N: faithful encoding instFaithfulNNat as Source.Ty.nat; constructors Cleap.Tests.N.zero, Cleap.Tests.N.succ read by the reader as the source constructors
+info: N: faithful encoding instFaithfulNNat as Source.Ty.nat; constructors Cleap.Std.N.zero, Cleap.Std.N.succ read by the reader as the source constructors
 ---
 info: registration: command `Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules_Cleap_Meta_command#logic_encoding__1»`: recorded 0, types 0, source 0, auxiliaries 0, known 0, remainder 0
 -/
 #guard_msgs in
 #registration_check command Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules_Cleap_Meta_command#logic_encoding__1» in
-#logic_encoding Cleap.Tests.N
+#logic_encoding Cleap.Std.N
 
 /--
 info: Cleap.Bridge.E5Registration.e5q: by hand for the query 0, uses of reusable items 1

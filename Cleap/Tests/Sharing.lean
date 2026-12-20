@@ -1,4 +1,5 @@
 import Cleap.Tests.Basic
+open Cleap.Std (N)
 
 /-!
 # Cleap.Tests.Sharing: the sharing regressions (TASK-3y Y1; D27, "Lifting preserves sharing")

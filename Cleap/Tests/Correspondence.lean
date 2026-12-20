@@ -1,5 +1,6 @@
 import Cleap.Tests.Constraints
 import KicsLean.SemLemmas
+open Cleap.Std (N)
 
 /-!
 # Cleap.Tests.Correspondence: source correspondence for `add` (TASK-3i I4, J3, T6, T8)

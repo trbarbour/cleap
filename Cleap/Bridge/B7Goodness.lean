@@ -37,8 +37,8 @@ example (t : Cleap.Bridge.Bit.L) : KicsLean.Simulates.Good [] t ↔ KicsLean.Com
 #guard_msgs in #print axioms KicsLean.N.L.good_untyped
 /-- info: 'KicsLean.Bool.L.good_untyped' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms KicsLean.Bool.L.good_untyped
-/-- info: 'Cleap.Tests.N.L.good_untyped' depends on axioms: [propext, Quot.sound] -/
-#guard_msgs in #print axioms Cleap.Tests.N.L.good_untyped
+/-- info: 'Cleap.Std.N.L.good_untyped' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in #print axioms Cleap.Std.N.L.good_untyped
 /-- info: 'Cleap.Bridge.Bit.L.good_untyped' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in #print axioms Cleap.Bridge.Bit.L.good_untyped
 

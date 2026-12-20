@@ -1,5 +1,7 @@
 import Cleap.Bridge.G4Query
 import Cleap.Bridge.Binder
+-- These tests pin the long reports (step U1.3: the short mode is the default).
+set_option cleap.messages.long true
 
 /-!
 # Cleap.Bridge.G6Tests: one representation of a public binder (step G6.3, G6.4 tests)
@@ -154,7 +156,7 @@ info: Cleap.Bridge.G6Tests.qg:
 
 -- The rollback check at the new injection point (step E9.2's mechanism), then the retry succeeds.
 /--
-info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraphCovers`: the injected kernel failure at its checkpoint "readers" left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 3 declarations
+info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraphCovers`: the injected kernel failure at its checkpoint "readers" left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 4 declarations
 -/
 #guard_msgs in
 #e8_rollback command Cleap.Bridge.GraphGenPair.elabLogicGraphCovers at "readers" in
@@ -163,7 +165,10 @@ info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraphCovers`: the in
 /--
 info: #logic_graph_covers Cleap.Bridge.G6Tests.qg at Cleap.Bridge.defaultSchedule: a public pair at [0]; one application of `Cleap.Bridge.Graph.graphCovers_of_readers` to the joint readers, which keep the valuation (`Keeps`, M1), from the schedule facts `Cleap.Bridge.defaultSchedule_resource` and `Cleap.Bridge.defaultSchedule_leaf`
 Cleap.Bridge.G6Tests.qg.coveredOfGraph: the closed coverage, by hiding the input (`covered_of_graphCovers_real`)
-added: [Cleap.Bridge.G6Tests.qg.graphCovers, Cleap.Bridge.G6Tests.qg.coversAt, Cleap.Bridge.G6Tests.qg.coveredOfGraph]
+added: [Cleap.Bridge.G6Tests.qg.graphCovers,
+ Cleap.Bridge.G6Tests.qg.coversAt,
+ Cleap.Bridge.G6Tests.qg.coveredOfGraph,
+ Cleap.Bridge.G6Tests.qg.coversAtRead]
 -/
 #guard_msgs in
 #logic_graph_covers qg

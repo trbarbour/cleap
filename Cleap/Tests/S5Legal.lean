@@ -43,7 +43,7 @@ example : ∀ n, LegalS predQ.ctx [] (predQ.L n Supply.root) := predQ.legal
 /-- **C2 for `predQ`**: its posts are legal at every branch of the derivation, at every fuel and
 every valuation, although it posts an atom on a field. -/
 theorem predQ_refsLegal (n : Nat) (σ : Valuation) :
-    RefsLegal (β := Cleap.Tests.N) predQ.ctx (predQ.L n Supply.root) σ :=
+    RefsLegal (β := Cleap.Std.N) predQ.ctx (predQ.L n Supply.root) σ :=
   LegalS.refsLegal (predQ.legal n)
 
 /-- info: 'Cleap.Tests.S5Legal.predQ_refsLegal' depends on axioms: [propext, Quot.sound] -/
@@ -51,6 +51,7 @@ theorem predQ_refsLegal (n : Nat) (σ : Valuation) :
 
 /-! ## `=:=` (declined before step S7) -/
 
+open Cleap.Std (N) in
 /-- A unification: legal since step S7 (the bind-guard rule, X6); declined before. -/
 @[logic] def u1 : N := let x : N := free; (x =:= N.zero) &> x
 

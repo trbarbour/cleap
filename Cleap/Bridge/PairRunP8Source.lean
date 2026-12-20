@@ -68,9 +68,9 @@ theorem cpS_obs (v : Val (.pair .nat .nat)) :
 
 /-- The encoding of a represented pair `(k, k)`. -/
 theorem enc_diag (k : Nat) :
-    (Faithful.enc (Cleap.Tests.N.L.ofVal k, Cleap.Tests.N.L.ofVal k) : Val (.pair .nat .nat)) =
+    (Faithful.enc (Cleap.Std.N.L.ofVal k, Cleap.Std.N.L.ofVal k) : Val (.pair .nat .nat)) =
       .pair (Val.ofNat k) (Val.ofNat k) := by
-  show Val.pair (Faithful.enc (Cleap.Tests.N.L.ofVal k)) (Faithful.enc (Cleap.Tests.N.L.ofVal k)) = _
+  show Val.pair (Faithful.enc (Cleap.Std.N.L.ofVal k)) (Faithful.enc (Cleap.Std.N.L.ofVal k)) = _
   rw [PairRoute.enc_ofVal]
 
 /-! ## Source soundness -/
@@ -174,8 +174,8 @@ in every late round and in every stopping run, under one valuation per fee slice
 theorem cp_covered : Covered ctxP defaultSchedule cpS scalarView constrainedPair := by
   intro v hv
   obtain ⟨k, hk, rfl⟩ := (cpS_obs v).mp hv
-  have hI : Instance (σk k) diagX (Cleap.Tests.N.L.ofVal k, Cleap.Tests.N.L.ofVal k) := by
-    have h : BranchTerm.semA (σk k) diagX = .value (Cleap.Tests.N.L.ofVal k, Cleap.Tests.N.L.ofVal k) :=
+  have hI : Instance (σk k) diagX (Cleap.Std.N.L.ofVal k, Cleap.Std.N.L.ofVal k) := by
+    have h : BranchTerm.semA (σk k) diagX = .value (Cleap.Std.N.L.ofVal k, Cleap.Std.N.L.ofVal k) :=
       (diag_semA _ _).mpr ⟨k, σk_x k, rfl⟩
     rwa [BranchTerm.noAtom_semA _ (Cleap.Std.ProdBranch.NoAtom.mk (BranchTerm.noAtom_hole _)
       (BranchTerm.noAtom_hole _))] at h
@@ -198,17 +198,17 @@ value with the instance `(k, k)` (`cp_derivations_agree`). -/
 
 /-- The σ-path posts of `cpT`: the guard `x ≥ 1`, and nothing of the fields (holes post nothing). -/
 theorem cp_posts (σ : Valuation) :
-    DemandBound.posts (β := Cleap.Tests.N × Cleap.Tests.N) σ cpT = [(gA, ge1 xI)] := by
+    DemandBound.posts (β := Cleap.Std.N × Cleap.Std.N) σ cpT = [(gA, ge1 xI)] := by
   show (gA, ge1 xI) :: (if (ge1 xI).truth σ then _ else []) = _
   split <;> rfl
 
-theorem cp_keyCons (σ : Valuation) : KeyCons (β := Cleap.Tests.N × Cleap.Tests.N) σ cpT := by
+theorem cp_keyCons (σ : Valuation) : KeyCons (β := Cleap.Std.N × Cleap.Std.N) σ cpT := by
   intro g a a' h h'
   rw [cp_posts] at h h'
   simp only [List.mem_singleton, Prod.mk.injEq] at h h'
   rw [h.2, h'.2]
 
-theorem cp_rootRefs (σ : Valuation) : RootRefs (β := Cleap.Tests.N × Cleap.Tests.N) ctxP σ cpT := by
+theorem cp_rootRefs (σ : Valuation) : RootRefs (β := Cleap.Std.N × Cleap.Std.N) ctxP σ cpT := by
   intro e he
   rw [cp_posts, List.mem_singleton] at he
   subst he
@@ -218,7 +218,7 @@ theorem cp_rootRefs (σ : Valuation) : RootRefs (β := Cleap.Tests.N × Cleap.Te
 `cpT` under `σk k` whose value has `(k, k)` as an instance. -/
 theorem cp_derivation_semA {k : Nat} (hk : 1 ≤ k) :
     ∃ d b a, JDerivation ctxP cpT (σk k) d b a ∧
-      Instance (σk k) a (Cleap.Tests.N.L.ofVal k, Cleap.Tests.N.L.ofVal k) :=
+      Instance (σk k) a (Cleap.Std.N.L.ofVal k, Cleap.Std.N.L.ofVal k) :=
   derivation_of_semA cp_good cp_typed (cp_keyCons _) (cp_rootRefs _) (AtomPaired.coherent_val _)
     (σk_wellTyped k) ((cp_semA _ _).mpr ⟨k, σk_x k, hk, rfl⟩)
 
@@ -239,11 +239,11 @@ step to `cpLeaf` and the value `diagX`) and the generic one both end at a value 
 `(k, k)` under `σk k`. -/
 theorem cp_derivations_agree {k : Nat} (hk : 1 ≤ k) :
     (JDerivation ctxP cpT (σk k) 1 cpLeaf diagX ∧
-      Instance (σk k) diagX (Cleap.Tests.N.L.ofVal k, Cleap.Tests.N.L.ofVal k)) ∧
+      Instance (σk k) diagX (Cleap.Std.N.L.ofVal k, Cleap.Std.N.L.ofVal k)) ∧
     ∃ d b a, JDerivation ctxP cpT (σk k) d b a ∧
-      Instance (σk k) a (Cleap.Tests.N.L.ofVal k, Cleap.Tests.N.L.ofVal k) := by
+      Instance (σk k) a (Cleap.Std.N.L.ofVal k, Cleap.Std.N.L.ofVal k) := by
   refine ⟨⟨cp_derivation hk, ?_⟩, cp_derivation_semA hk⟩
-  have h : BranchTerm.semA (σk k) diagX = .value (Cleap.Tests.N.L.ofVal k, Cleap.Tests.N.L.ofVal k) :=
+  have h : BranchTerm.semA (σk k) diagX = .value (Cleap.Std.N.L.ofVal k, Cleap.Std.N.L.ofVal k) :=
     (diag_semA _ _).mpr ⟨k, σk_x k, rfl⟩
   rwa [BranchTerm.noAtom_semA _ (Cleap.Std.ProdBranch.NoAtom.mk (BranchTerm.noAtom_hole _)
     (BranchTerm.noAtom_hole _))] at h

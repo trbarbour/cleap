@@ -2,6 +2,8 @@ import Cleap.Bridge.PairGenReg
 import Cleap.Bridge.ClaimsTests
 import Cleap.Bridge.PathRun
 import Cleap.Bridge.B6Tests
+-- These tests pin the long reports (step U1.3: the short mode is the default).
+set_option cleap.messages.long true
 
 /-!
 # Cleap.Bridge.B7Base: a query for the naming tests, and the transfer counterexample (step B7)
@@ -16,7 +18,7 @@ credit, fuel and nodes at every stage and the solver that always answers unknown
 -/
 
 open Cleap.Tests (N)
-open Cleap.Tests.N
+open Cleap.Std.N
 
 namespace Cleap.Bridge.B7Base
 

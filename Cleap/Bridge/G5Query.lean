@@ -1,4 +1,6 @@
 import Cleap.Bridge.GraphGenPair
+-- These tests pin the long reports (step U1.3: the short mode is the default).
+set_option cleap.messages.long true
 
 /-!
 # Cleap.Bridge.G5Query: a private witness beside a public input, the number example (step G5)
@@ -25,7 +27,7 @@ doc/TASK-G5.md; Fable's ruling on G5. The example throughout: a public number `x
 -/
 
 open Cleap.Tests (N)
-open Cleap.Tests.N
+open Cleap.Std.N
 open KicsLean (Valuation Supply)
 open KicsLean.NegProjection (Interface Public)
 open Cleap.Source (Val Total Derives Le Env Tm)
@@ -47,6 +49,7 @@ info: #logic_graph Cleap.Bridge.G5Query.le: 1 public binder(s), in source order 
   x: leading unknown 0, root [0]
 private leading unknowns: [y (1)]
 names: read off the binders of `LogicSkel.Cleap.Bridge.G5Query.le`, as the elaborator recorded them; positions and roots are checked by the kernel (`Cleap.Bridge.G5Query.le.opened`, `Cleap.Bridge.G5Query.le.pubsTyped`)
+Cleap.Bridge.G5Query.le.graph_iff: not generated: the body is not a guard of atoms over the public input with a result built from it (a local binding or a private unknown before the result); the claims stay over the source term
 added: [Cleap.Bridge.G5Query.le.pubs,
  Cleap.Bridge.G5Query.le.sel,
  Cleap.Bridge.G5Query.le.body,
@@ -120,8 +123,8 @@ holds. -/
 theorem le_val (σ : Valuation) (n : Nat) (w : N)
     (h : KicsLean.BranchTerm.semA σ (le.L n Supply.root) = .value w) :
     ∃ b, KicsLean.N.L.semA σ
-        (KicsLean.NonDet.hole (Cleap.Supply.idAt 1 Supply.root) : Cleap.Tests.N.L).toRef = .value b ∧
-      w = Cleap.Tests.N.L.ofVal b := by
+        (KicsLean.NonDet.hole (Cleap.Supply.idAt 1 Supply.root) : Cleap.Std.N.L).toRef = .value b ∧
+      w = Cleap.Std.N.L.ofVal b := by
   obtain ⟨b, hb, rfl⟩ := Cleap.Bridge.PairRoute.value_toRef h
   refine ⟨b, ?_, rfl⟩
   simp only [le.L, _root_.Bool.L.toRef_ofRef] at hb
@@ -133,7 +136,7 @@ theorem le_val (σ : Valuation) (n : Nat) (w : N)
 theorem candRep_val {σ : Valuation} {v : Val .nat}
     (h : CandRep le.ctx le.L scalarView σ v) :
     ∃ b, KicsLean.N.L.semA σ
-        (KicsLean.NonDet.hole (Cleap.Supply.idAt 1 Supply.root) : Cleap.Tests.N.L).toRef = .value b ∧
+        (KicsLean.NonDet.hole (Cleap.Supply.idAt 1 Supply.root) : Cleap.Std.N.L).toRef = .value b ∧
       v = Val.ofNat b := by
   obtain ⟨_, _, _, c, w, hc, hH, hI, hv⟩ := h
   obtain ⟨b, hb, rfl⟩ := le_val σ _ w (KicsLean.searchP_sound _ (le.good _) (le.typed _) hc hH hI)
@@ -194,7 +197,7 @@ theorem not_witnessFirst : ¬ WitnessFirst 2 := fun ⟨σ, _, _, h⟩ =>
 
 /-- The public environment: `x`, the hole on root `[0]`. -/
 def pubN : Nat → Valuation → Env [.nat] :=
-  fun _ => Real.env (Real.free (α := Cleap.Tests.N.L) Real.nil [0])
+  fun _ => Real.env (Real.free (α := Cleap.Std.N.L) Real.nil [0])
 
 theorem pubN_reads : EnvReads (iface [0]) pubN :=
   Cleap.Bridge.Graph.envReads_real _ (by decide)
@@ -206,7 +209,7 @@ def eN : Tm [.nat, .nat] .nat := .var .here
 example : le.body = .let_ .free (.guard ecN eN) := rfl
 
 /-- The whole environment: `y` on root `[1]` over the public one. -/
-abbrev envN (n : Nat) : Valuation → Env [.nat, .nat] := extE Cleap.Tests.N.L [1] (pubN n)
+abbrev envN (n : Nat) : Valuation → Env [.nat, .nat] := extE Cleap.Std.N.L [1] (pubN n)
 
 /-- The readers, as source derivations in the whole environment (they keep the valuation). -/
 def GN (n : Nat) (σ : Valuation) : Prop := Derives (envN n σ) ecN .one
@@ -219,32 +222,32 @@ theorem keepsN : Keeps le.ctx envN ecN eN GN RN :=
 part it reads is completed at an extension that keeps E2 (`PubExt`). -/
 theorem le_ext : CompletesUpTo le.ctx (overPriv (iface [0]) pubN)
     (PubExt (iface [0]) (Dom le.ctx (iface [0])) pubN) ecN eN GN RN :=
-  env_ext (Cleap.Bridge.Graph.realises_priv (α' := Cleap.Tests.N.L) pubN_reads (by decide)
+  env_ext (Cleap.Bridge.Graph.realises_priv (α' := Cleap.Std.N.L) pubN_reads (by decide)
     (by decide) ecN eN) keepsN
 
 /-! ## T3: an extension that may change the public root -/
 
 /-- The number `m` as an answer. -/
-abbrev nN (m : Nat) : N := Cleap.Tests.N.L.ofVal m
+abbrev nN (m : Nat) : N := Cleap.Std.N.L.ofVal m
 
 /-- The input `x = 2`, canonical. -/
 def σ₂ : Valuation := Valuation.ofRoots (Cleap.Bridge.PairEnvKit.upd (Cleap.Bridge.PairEnvKit.base le.ctx) [0]
-  (HoleScalar.gr (α := Cleap.Tests.N.L) (nN 2)))
+  (HoleScalar.gr (α := Cleap.Std.N.L) (nN 2)))
 
 /-- `x = 1`, `y = 1`. -/
 def σ₁ : Valuation := Valuation.ofRoots (Cleap.Bridge.PairEnvKit.upd (Cleap.Bridge.PairEnvKit.upd
-  (Cleap.Bridge.PairEnvKit.base le.ctx) [0] (HoleScalar.gr (α := Cleap.Tests.N.L) (nN 1))) [1]
-  (HoleScalar.gr (α := Cleap.Tests.N.L) (nN 1)))
+  (Cleap.Bridge.PairEnvKit.base le.ctx) [0] (HoleScalar.gr (α := Cleap.Std.N.L) (nN 1))) [1]
+  (HoleScalar.gr (α := Cleap.Std.N.L) (nN 1)))
 
 theorem envN_σ₁ (n : Nat) : envN n σ₁ = .cons (Val.ofNat 1) (.cons (Val.ofNat 1) .nil) := by
   show Env.cons (Cleap.Bridge.PairEnv.valOf σ₁ _) (Env.cons (Cleap.Bridge.PairEnv.valOf σ₁ _) .nil) = _
-  rw [Cleap.Bridge.PairEnvKit.valOf_hole (α := Cleap.Tests.N.L) (u := nN 1) rfl,
-    Cleap.Bridge.PairEnvKit.valOf_hole (α := Cleap.Tests.N.L) (u := nN 1) rfl,
+  rw [Cleap.Bridge.PairEnvKit.valOf_hole (α := Cleap.Std.N.L) (u := nN 1) rfl,
+    Cleap.Bridge.PairEnvKit.valOf_hole (α := Cleap.Std.N.L) (u := nN 1) rfl,
     Cleap.Bridge.PairRoute.enc_ofVal]
 
 theorem pubN_σ₂ (n : Nat) : pubN n σ₂ = .cons (Val.ofNat 2) .nil := by
   show Env.cons (Cleap.Bridge.PairEnv.valOf σ₂ _) .nil = _
-  rw [Cleap.Bridge.PairEnvKit.valOf_hole (α := Cleap.Tests.N.L) (u := nN 2) rfl,
+  rw [Cleap.Bridge.PairEnvKit.valOf_hole (α := Cleap.Std.N.L) (u := nN 2) rfl,
     Cleap.Bridge.PairRoute.enc_ofVal]
 
 /-- **T3, the mutant.** With `extAny` (the extension may change anything, the public root

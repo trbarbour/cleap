@@ -1,4 +1,5 @@
 import Cleap.Tests.Rigid
+open Cleap.Std (N)
 
 /-!
 # Cleap.Tests.RigidInstances: resolved instances of tier 2 calls (TASK-E1, E1.6, test T7)

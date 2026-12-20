@@ -1,4 +1,6 @@
 import Cleap.Meta.PairGen
+-- These tests pin the long reports (step U1.3: the short mode is the default).
+set_option cleap.messages.long true
 
 /-!
 # Step V7.3, V7.4: plain unary recursion, and a second fresh client (doc/TASK-V7.md)
@@ -13,7 +15,7 @@ call stay outside the table, each refused by name (M4, W8).
 
 open Cleap.Source (Tm Val Obs Derives Total Iter Le)
 open Cleap.Tests (N)
-open Cleap.Tests.N
+open Cleap.Std.N
 
 namespace Cleap.Bridge.V7Client
 

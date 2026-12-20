@@ -1,4 +1,5 @@
 import Cleap.Tests.Sharing
+open Cleap.Std (N)
 
 /-!
 # Cleap.Tests.Shapes: recursion shapes and the suspended-sibling case (TASK-3y Y4; D3)

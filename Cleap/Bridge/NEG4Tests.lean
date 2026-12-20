@@ -2,6 +2,8 @@ import Cleap.Bridge.NEG4Absence
 import Cleap.Bridge.NEG4Atom
 import Cleap.Bridge.NEG4ConflictA
 import Cleap.Bridge.NEG4ConflictB
+-- These tests pin the long reports (step U1.3: the short mode is the default).
+set_option cleap.messages.long true
 
 /-!
 # Cleap.Bridge.NEG4Tests: certified negative answers on examples (step NEG4; T1–T7, B4, B5)
@@ -36,7 +38,7 @@ open Cleap.Bridge.NEG4Atom
 open Cleap.Bridge.Graph (iface numGraph canonAt canonAt_root)
 open Cleap.Source (Val Total)
 open Cleap.Tests (N)
-open Cleap.Tests.N
+open Cleap.Std.N
 
 set_option guard_msgs.diff false
 
@@ -250,6 +252,7 @@ info: #logic_graph Cleap.Bridge.NEG4Tests.guarded: 1 public binder(s), in source
   x: leading unknown 0, root [0]
 private leading unknowns: []
 names: read off the binders of `LogicSkel.Cleap.Bridge.NEG4Tests.guarded`, as the elaborator recorded them; positions and roots are checked by the kernel (`Cleap.Bridge.NEG4Tests.guarded.opened`, `Cleap.Bridge.NEG4Tests.guarded.pubsTyped`)
+Cleap.Bridge.NEG4Tests.guarded.graph_iff: not generated: the body is not a guard of atoms over the public input with a result built from it (a local binding or a private unknown before the result); the claims stay over the source term
 added: [Cleap.Bridge.NEG4Tests.guarded.pubs,
  Cleap.Bridge.NEG4Tests.guarded.sel,
  Cleap.Bridge.NEG4Tests.guarded.body,

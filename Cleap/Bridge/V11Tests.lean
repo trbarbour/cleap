@@ -1,6 +1,8 @@
 import Cleap.Bridge.P11Mutants
 import Cleap.Bridge.P11Alias
 import Cleap.Meta.PairEnvEmit
+-- These tests pin the long reports (step U1.3: the short mode is the default).
+set_option cleap.messages.long true
 
 /-!
 # Step V11 tests: the generated joint source theorem (doc/TASK-V11.md)
@@ -28,7 +30,7 @@ namespace Cleap.Bridge.V11Tests
 
 open KicsLean Cleap.Bridge
 open Cleap.Tests (N)
-open Cleap.Tests.N
+open Cleap.Std.N
 open Cleap.Tests.AtomSurface (gn val)
 
 /-! ## K1 at a nested pair -/

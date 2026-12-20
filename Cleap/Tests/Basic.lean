@@ -1,5 +1,6 @@
 import Cleap.Std.Peano
 import Cleap.Std.Prod
+open Cleap.Std (N)
 
 /-!
 # Cleap.Tests.Basic: test types and the enumerator of answers (TASK-3y, "Observing answers")

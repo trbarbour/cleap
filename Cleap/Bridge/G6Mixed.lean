@@ -46,7 +46,7 @@ set_option linter.unusedVariables false in
 /-- The realisation of the two bindings: the pair hole on `[0]`, the number hole on `[1]`. -/
 def R2 : Real ((Cleap.Bridge.PairEnv.Binds.nil.snoc (.free : Tm [] (.pair .nat .nat))).snoc
     (.free : Tm [.pair .nat .nat] .nat)) :=
-  Real.free (α := Cleap.Tests.N.L) (Real.free (α := Prod.L Cleap.Tests.N.L Cleap.Tests.N.L) Real.nil [0]) [1]
+  Real.free (α := Cleap.Std.N.L) (Real.free (α := Prod.L Cleap.Std.N.L Cleap.Std.N.L) Real.nil [0]) [1]
 
 /-- The interface: both public roots. -/
 def X : KicsLean.NegProjection.Interface := ⟨[[0], [1]]⟩
@@ -78,7 +78,7 @@ def graphM : KicsLean.Graph.Query (Val (.pair .nat .nat)) := envQuery X envM env
 def aM : LinAtom := ⟨[(.prog [1], 1), (.arg 0 (.prog [0]), -1)], 0, .le⟩
 
 /-- The result's target: the pair hole on `[0]`. -/
-def TM : Prod.L Cleap.Tests.N.L Cleap.Tests.N.L := Prod.L.hole (.prog [0])
+def TM : Prod.L Cleap.Std.N.L Cleap.Std.N.L := Prod.L.hole (.prog [0])
 
 /-- The key equation. -/
 theorem mx_shape (n : Nat) :
@@ -115,12 +115,12 @@ theorem postedM :
 
 theorem sG (n : Nat) (σ : Valuation) (hσ : OK mx.ctx σ) (h : GM n σ) :
     Derives (envM n σ) ecM .one :=
-  Cleap.Bridge.PairEnvAtomMixed.GSAm (α₁ := Cleap.Tests.N.L) (α₂ := Cleap.Tests.N.L)
+  Cleap.Bridge.PairEnvAtomMixed.GSAm (α₁ := Cleap.Std.N.L) (α₂ := Cleap.Std.N.L)
     (E := envM n) (x := .there .here) hσ (by decide) rfl (outerX_reads n hσ) [.fst] _ postedM .le 0 h
 
 theorem cG (n : Nat) (σ : Valuation) (hσ : OK mx.ctx σ) (d : Derives (envM n σ) ecM .one) :
     GM n σ :=
-  Cleap.Bridge.PairEnvAtomMixed.GCAm (α₁ := Cleap.Tests.N.L) (α₂ := Cleap.Tests.N.L)
+  Cleap.Bridge.PairEnvAtomMixed.GCAm (α₁ := Cleap.Std.N.L) (α₂ := Cleap.Std.N.L)
     (E := envM n) (x := .there .here) hσ (by decide) rfl (outerX_reads n hσ) [.fst] _ postedM .le 0 d
 
 theorem sR (n : Nat) (σ : Valuation) (w : N × N) (hσ : OK mx.ctx σ) (h : RM n σ w) :
@@ -147,10 +147,10 @@ theorem graphCoversM : KicsLean.Graph.GraphCovers (Dom mx.ctx X) graphM
 /-! ## D3: the user's statements, from D2 with two typed binders -/
 
 /-- The number the program reads at a root (the number binder's decoder). -/
-abbrev numAt (σ : Valuation) (q : List Nat) : Val .nat := (holeB Cleap.Tests.N.L q).dec σ
+abbrev numAt (σ : Valuation) (q : List Nat) : Val .nat := (holeB Cleap.Std.N.L q).dec σ
 
 /-- The selection's binders: the pair on `[0]`, the number on `[1]`. -/
-def bsM : Binders selM := (pairB [0], (holeB Cleap.Tests.N.L [1], ()))
+def bsM : Binders selM := (pairB [0], (holeB Cleap.Std.N.L [1], ()))
 
 theorem envM_binders (σ : Valuation) :
     envM 0 σ = Cleap.Bridge.Graph.Sel.extend selM (Binders.dec selM bsM σ) .nil := rfl

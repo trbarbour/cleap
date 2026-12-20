@@ -3,6 +3,7 @@ import Cleap.Bridge.PairSound
 import Cleap.Bridge.PairComplete
 import Cleap.Bridge.PairCase
 import Cleap.Meta.Audit
+open Cleap.Std (N)
 
 /-!
 # Cleap.Bridge.AtomPairedGen: atom pairings from the lemma library (step N4)
@@ -318,12 +319,12 @@ theorem letChoice_paired : AtomPaired.SourceLevelA letChoice.ctx (source% letCho
 theorem SourceLevelA.of_ref {S : KicsLean.TypingCtx} {e : Tm [] .nat} {P : KicsLean.Program N.L}
     (h : AtomPaired.SourceLevelA S e AtomPaired.encNat fun n s => (P n s).toRef) :
     AtomPaired.SourceLevelA S e AtomPaired.encN P := fun b => by
-  have ht := KicsLean.Transport.answersA_iff Cleap.Tests.N.L.refIso Cleap.Tests.N.L.valIso
+  have ht := KicsLean.Transport.answersA_iff Cleap.Std.N.L.refIso Cleap.Std.N.L.valIso
     S P b
-  refine (h _).trans ⟨fun hv => ht.mpr ⟨_, hv, Cleap.Tests.N.L.valIso.fwd_bwd b⟩, fun hb => ?_⟩
+  refine (h _).trans ⟨fun hv => ht.mpr ⟨_, hv, Cleap.Std.N.L.valIso.fwd_bwd b⟩, fun hb => ?_⟩
   obtain ⟨v', hv, rfl⟩ := ht.mp hb
-  have e : Cleap.Tests.N.L.toVal (Cleap.Tests.N.L.valIso.fwd v') = v' :=
-    Cleap.Tests.N.L.valIso.bwd_fwd v'
+  have e : Cleap.Std.N.L.toVal (Cleap.Std.N.L.valIso.fwd v') = v' :=
+    Cleap.Std.N.L.valIso.bwd_fwd v'
   rw [e]; exact hv
 
 /-- `two_paired_L` (step N1) from the generic pairing. -/

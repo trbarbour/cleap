@@ -3,6 +3,7 @@ import Cleap.Tests.Basic
 import Cleap.Tests.Constraints
 import KicsLean.Derive
 import KicsLean.RefSolver
+open Cleap.Std (N)
 
 /-!
 # Discovery evidence, step S5.0: the generator's gaps, and the two findings pinned
@@ -39,7 +40,7 @@ variable {R : Nat}
 /-- A query under a section variable named `R`. -/
 @[logic] def q5 : N := let b : N := free; Cleap.Tests.Constraints.add b b
 
-example : Refining Cleap.Tests.N.L := q5.R
+example : Refining Cleap.Std.N.L := q5.R
 
 end RClash
 
@@ -69,7 +70,7 @@ function; before, "result type `Prod.L …` has no typing lemmas"). -/
 /-! ## V1: a field post, accepted by the search, not root-only -/
 
 /-- The view of a run pinned by V1. -/
-def v1View (r : PSearchResult Cleap.Tests.N.L) :
+def v1View (r : PSearchResult Cleap.Std.N.L) :
     Nat × Nat × Bool × List (List ID × Bool × Option (List Int)) :=
     (r.candidates.length, r.refused.length, r.exhaustive,
      r.candidates.map fun c => (c.answer.branch.log.cols,

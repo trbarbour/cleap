@@ -1,4 +1,5 @@
 import Cleap.Tests.Basic
+open Cleap.Std (N)
 
 /-!
 # Cleap.Bridge.ProdLegB: the other leg of the product diamond (step P2.1, O3, H2)

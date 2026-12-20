@@ -61,9 +61,9 @@ open Cleap.Bridge.P12Tests
 
 /-- The producer `atom!(1 ≤ x) &> x` as the lift writes it, its atom allocated under site `k` of
 `s`, `x` the root's free variable. -/
-def producer (k n : Nat) (s : Supply) : Cleap.Tests.N.L :=
+def producer (k n : Nat) (s : Supply) : Cleap.Std.N.L :=
   ensure.L n (Bool.L.ofRef (linAtom (Cleap.Supply.site k s) .le
-    [(-1, (NonDet.hole (Cleap.Supply.idAt 0 s) : Cleap.Tests.N.L).toRef)] 1)).toRef
+    [(-1, (NonDet.hole (Cleap.Supply.idAt 0 s) : Cleap.Std.N.L).toRef)] 1)).toRef
     (NonDet.hole (Cleap.Supply.idAt 0 s))
 
 /-- **One value, one term**: both reads of `twinOne`'s `g` are the producer at site 1. -/
@@ -179,10 +179,10 @@ on the scrutinee with the frame generalised. The successor case is the walk's or
 value `add coin coin` first (`KeyS.share`), then, under the extended frame, the recursive call
 (the induction hypothesis at that frame), then `add` with both in the frame. -/
 theorem rec1_G_keys_ext (σ : Valuation) (K₀ : ID → Option LinAtom)
-    (k : Supply → Cleap.Tests.N.L → Cleap.Tests.N.L) (lvl : Nat)
+    (k : Supply → Cleap.Std.N.L → Cleap.Std.N.L) (lvl : Nat)
     (hk : ∀ K', Extends K₀ K' → ∀ s a, KeyS σ K' Region.bot a →
       KeyS σ K' (Region.under s) (k s a)) :
-    ∀ (x : Cleap.Tests.N.L) (K : ID → Option LinAtom) (s : Supply), Extends K₀ K →
+    ∀ (x : Cleap.Std.N.L) (K : ID → Option LinAtom) (s : Supply), Extends K₀ K →
       KeyS σ K Region.bot x → KeyS σ K (Region.under s) (rec1.G k lvl s x) := by
   intro x
   induction x with
@@ -194,7 +194,7 @@ theorem rec1_G_keys_ext (σ : Valuation) (K₀ : ID → Option LinAtom)
       (Region.Sub.union_left (Region.under_site 0 s) (Region.Sub.bot _))
   | succ n ih =>
     intro K s hK hx
-    have hn := Cleap.Tests.N.L.succ_keys_inv hx
+    have hn := Cleap.Std.N.L.succ_keys_inv hx
     show KeyS σ K _ (add.L lvl (rec1.G k lvl (2 :: s) n)
       (add.L lvl (coin.L lvl (1 :: s)) (coin.L lvl (1 :: s))))
     have hz : KeyS σ K (Region.under (1 :: s))
@@ -216,7 +216,7 @@ theorem rec1_G_keys_ext (σ : Valuation) (K₀ : ID → Option LinAtom)
   | fail => intro _ _ _ _; exact KeyS.fail
   | hole i =>
     intro K s hK _
-    exact Cleap.Tests.N.L.narrow_keys fun a ha => hk K hK s a ha
+    exact Cleap.Std.N.L.narrow_keys fun a ha => hk K hK s a ha
   | guard g c x ih =>
     intro K s hK hx
     exact KeyS.guard_cong hx fun h => ih K s hK h
@@ -227,7 +227,7 @@ open Cleap.Tests.Q16 in
 the continuation being the previous fuel's lift (`cut` at fuel 0), key-consistent at every frame,
 so at every extension. -/
 theorem rec1_L_keys : ∀ (n : Nat) (s : Supply) (σ : Valuation) (K : ID → Option LinAtom)
-    (x : Cleap.Tests.N.L), KeyS σ K Region.bot x → KeyS σ K (Region.under s) (rec1.L n s x)
+    (x : Cleap.Std.N.L), KeyS σ K Region.bot x → KeyS σ K (Region.under s) (rec1.L n s x)
   | 0, s, σ, K, x, hx =>
     rec1_G_keys_ext σ K (fun _ _ => NonDet.cut) 0 (fun _ _ _ _ _ => KeyS.cut) x K s
       (fun _ _ h => h) hx

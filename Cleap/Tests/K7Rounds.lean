@@ -36,7 +36,7 @@ open KicsLean.Linear
 open Cleap.Tests.EmptyLog
 
 /-- `k7`'s term from program fuel 1 on. -/
-def t7 : Cleap.Tests.N.L := k7.L 1 Supply.root
+def t7 : Cleap.Std.N.L := k7.L 1 Supply.root
 
 theorem k7_L_succ (n : Nat) : k7.L (n + 1) Supply.root = t7 := rfl
 
@@ -57,7 +57,7 @@ def Γ7 : List Atom := [.le ⟨[-1], 0⟩, .eq ⟨[1], 1⟩]
 theorem p_root : BranchProbe.bprobe Branch.root t7 = .need (.prog [2]) [0, 0] := rfl
 
 theorem kids_root :
-    bchildren k7.ctx Branch.root (.need (.prog [2]) [0, 0] : BProbe Cleap.Tests.N.L) =
+    bchildren k7.ctx Branch.root (.need (.prog [2]) [0, 0] : BProbe Cleap.Std.N.L) =
       [plainB, b2] := rfl
 
 theorem p_b2_isPost : (match BranchProbe.bprobe b2 t7 with
@@ -70,9 +70,9 @@ theorem p_b2 : BranchProbe.bprobe b2 t7 = .post (.prog [1]) g7 := by
   | post g a => simp only [decide_eq_true_eq]; rintro ⟨rfl, rfl⟩; rfl
   | _ => intro h; cases h
 
-theorem kids_b2 : bchildren k7.ctx b2 (.post (.prog [1]) g7 : BProbe Cleap.Tests.N.L) = [b3] := rfl
+theorem kids_b2 : bchildren k7.ctx b2 (.post (.prog [1]) g7 : BProbe Cleap.Std.N.L) = [b3] := rfl
 
-theorem refusal_b2 : refusalOf k7.ctx b2 (.post (.prog [1]) g7 : BProbe Cleap.Tests.N.L) = none :=
+theorem refusal_b2 : refusalOf k7.ctx b2 (.post (.prog [1]) g7 : BProbe Cleap.Std.N.L) = none :=
   rfl
 
 theorem p_plain_isValue : (match BranchProbe.bprobe plainB t7 with
@@ -112,7 +112,7 @@ theorem refute_b3 (s : List Atom → Verdict) (f : Nat) (hf : 0 < f) :
 
 
 /-- The engine's result type on `k7`. -/
-abbrev R7 := PResult Cleap.Tests.N.L
+abbrev R7 := PResult Cleap.Std.N.L
 
 theorem v_root (s : List Atom → Verdict) (c : Nat) (r : R7) :
     pvisit k7.ctx s 5 t7 (Branch.root, c) r =
@@ -121,14 +121,14 @@ theorem v_root (s : List Atom → Verdict) (c : Nat) (r : R7) :
     Nat.reduceAdd, split_two, prune, fee, refute, precord]
   rfl
 
-theorem v_plain (s : List Atom → Verdict) (x : Nat) (r : R7) {a : Cleap.Tests.N.L}
+theorem v_plain (s : List Atom → Verdict) (x : Nat) (r : R7) {a : Cleap.Std.N.L}
     (ha : BranchProbe.bprobe plainB t7 = .value a) :
     pvisit k7.ctx s 5 t7 (plainB, x) r =
       ([], { r with answers := (⟨a, plainB⟩, x) :: r.answers, nodes := r.nodes + 1 }) := by
   simp only [pvisit_eq, ha, bchildren, precord, refusalOf, prune]
   rfl
 
-theorem v_b3 (s : List Atom → Verdict) (x : Nat) (r : R7) {a : Cleap.Tests.N.L}
+theorem v_b3 (s : List Atom → Verdict) (x : Nat) (r : R7) {a : Cleap.Std.N.L}
     (ha : BranchProbe.bprobe b3 t7 = .value a) :
     pvisit k7.ctx s 5 t7 (b3, x) r =
       ([], { r with answers := (⟨a, b3⟩, x) :: r.answers, nodes := r.nodes + 1 }) := by
@@ -149,7 +149,7 @@ theorem v_b2 (s : List Atom → Verdict) (x : Nat) (hx : 0 < x) (r : R7) :
   · simp only [hr, if_false, h0, Bool.false_eq_true]; rfl
 
 
-theorem pbfs7 (s : List Atom → Verdict) (c k : Nat) (hc : 2 ≤ c) {a a' : Cleap.Tests.N.L}
+theorem pbfs7 (s : List Atom → Verdict) (c k : Nat) (hc : 2 ≤ c) {a a' : Cleap.Std.N.L}
     (ha : BranchProbe.bprobe plainB t7 = .value a) (ha' : BranchProbe.bprobe b3 t7 = .value a') :
     pbfs k7.ctx s 5 t7 c (k + 4) =
       if refute k7.ctx s (min 5 (c / 2)) b3 then

@@ -1,5 +1,7 @@
 import Cleap.Bridge.GraphGen
 import Cleap.Bridge.GraphGenPair
+-- These tests pin the long reports (step U1.3: the short mode is the default).
+set_option cleap.messages.long true
 
 /-!
 # Cleap.Bridge.G6OrderA: the graph commands with the two route modules imported, the number route's module first (G6 T1)
@@ -24,6 +26,7 @@ info: #logic_graph Cleap.Bridge.G6OrderA.qn: 1 public binder(s), in source order
   x: leading unknown 0, root [0]
 private leading unknowns: []
 names: read off the binders of `LogicSkel.Cleap.Bridge.G6OrderA.qn`, as the elaborator recorded them; positions and roots are checked by the kernel (`Cleap.Bridge.G6OrderA.qn.opened`, `Cleap.Bridge.G6OrderA.qn.pubsTyped`)
+qn.graph_iff: at the input x, the result v is in the graph exactly when 1 ≤ x ∧ v = Source.Val.ofNat x
 added: [Cleap.Bridge.G6OrderA.qn.pubs,
  Cleap.Bridge.G6OrderA.qn.sel,
  Cleap.Bridge.G6OrderA.qn.body,
@@ -32,7 +35,8 @@ added: [Cleap.Bridge.G6OrderA.qn.pubs,
  Cleap.Bridge.G6OrderA.qn.pubsTyped,
  Cleap.Bridge.G6OrderA.qn.pubsNodup,
  Cleap.Bridge.G6OrderA.qn.pub,
- Cleap.Bridge.G6OrderA.qn.pubTyped]
+ Cleap.Bridge.G6OrderA.qn.pubTyped,
+ Cleap.Bridge.G6OrderA.qn.graph_iff]
 -/
 #guard_msgs in
 #logic_graph qn public x
@@ -43,7 +47,8 @@ Cleap.Bridge.G6OrderA.qn.snd: derived from Cleap.Bridge.G6OrderA.qn.sndAt by the
 added: [Cleap.Bridge.G6OrderA.qn.sndAt,
  Cleap.Bridge.G6OrderA.qn.graphSound,
  Cleap.Bridge.G6OrderA.qn.soundAt,
- Cleap.Bridge.G6OrderA.qn.snd]
+ Cleap.Bridge.G6OrderA.qn.snd,
+ Cleap.Bridge.G6OrderA.qn.soundAtRead]
 -/
 #guard_msgs in
 #logic_graph_sound qn
@@ -55,7 +60,8 @@ Cleap.Bridge.G6OrderA.qn.cmpF: derived from Cleap.Bridge.G6OrderA.qn.cmpAt by th
 added: [Cleap.Bridge.G6OrderA.qn.cmpAt,
  Cleap.Bridge.G6OrderA.qn.cmpF,
  Cleap.Bridge.G6OrderA.qn.graphCovers,
- Cleap.Bridge.G6OrderA.qn.coversAt]
+ Cleap.Bridge.G6OrderA.qn.coversAt,
+ Cleap.Bridge.G6OrderA.qn.coversAtRead]
 -/
 #guard_msgs in
 #logic_graph_covers qn
@@ -76,6 +82,7 @@ info: #logic_graph Cleap.Bridge.G6OrderA.qp: 1 public binder, a pair (step G4; t
   p: leading unknown 0, root [0], read by the pair hole (`Cleap.Bridge.Graph.pairAt`)
 private leading unknowns: []
 readers: the joint readers of `#logic_pair_source`, keyed by `Cleap.Bridge.G6OrderA.qp.guard_shape`; the environment reads only the public root (`Cleap.Bridge.G6OrderA.qp.envReads`)
+qp.graph_iff: at the input (k, j), the result v is in the graph exactly when 1 ≤ k ∧ v = Source.Val.pair (Source.Val.ofNat k) (Source.Val.ofNat j)
 added: [Cleap.Bridge.G6OrderA.qp.sel,
  Cleap.Bridge.G6OrderA.qp.body,
  Cleap.Bridge.G6OrderA.qp.opened,
@@ -83,14 +90,18 @@ added: [Cleap.Bridge.G6OrderA.qp.sel,
  Cleap.Bridge.G6OrderA.qp.env,
  Cleap.Bridge.G6OrderA.qp.envReads,
  Cleap.Bridge.G6OrderA.qp.graph,
- Cleap.Bridge.G6OrderA.qp.pubTyped]
+ Cleap.Bridge.G6OrderA.qp.pubTyped,
+ Cleap.Bridge.G6OrderA.qp.graph_iff]
 -/
 #guard_msgs in
 #logic_graph qp public p
 /--
 info: #logic_graph_sound Cleap.Bridge.G6OrderA.qp: a public pair at [0]; one application of `Cleap.Bridge.Graph.graphSound_of_readers` to the joint readers
 Cleap.Bridge.G6OrderA.qp.soundOfGraph: the closed source soundness, by hiding the input (`sourceSound_of_graphSound_real`)
-added: [Cleap.Bridge.G6OrderA.qp.graphSound, Cleap.Bridge.G6OrderA.qp.soundAt, Cleap.Bridge.G6OrderA.qp.soundOfGraph]
+added: [Cleap.Bridge.G6OrderA.qp.graphSound,
+ Cleap.Bridge.G6OrderA.qp.soundAt,
+ Cleap.Bridge.G6OrderA.qp.soundOfGraph,
+ Cleap.Bridge.G6OrderA.qp.soundAtRead]
 -/
 #guard_msgs in
 #logic_graph_sound qp
@@ -99,7 +110,8 @@ info: #logic_graph_covers Cleap.Bridge.G6OrderA.qp at Cleap.Bridge.defaultSchedu
 Cleap.Bridge.G6OrderA.qp.coveredOfGraph: the closed coverage, by hiding the input (`covered_of_graphCovers_real`)
 added: [Cleap.Bridge.G6OrderA.qp.graphCovers,
  Cleap.Bridge.G6OrderA.qp.coversAt,
- Cleap.Bridge.G6OrderA.qp.coveredOfGraph]
+ Cleap.Bridge.G6OrderA.qp.coveredOfGraph,
+ Cleap.Bridge.G6OrderA.qp.coversAtRead]
 -/
 #guard_msgs in
 #logic_graph_covers qp

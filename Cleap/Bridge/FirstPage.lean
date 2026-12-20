@@ -1,28 +1,27 @@
 import Cleap.Meta.PairEnvEmit
 
 /-!
-# A first page: a constrained pair, its source theorem and its claims (step V14.4)
+# A first page: a constrained pair, its source theorem and its claims (steps V14.4, U1.5)
 
-doc/TASK-V14.md R6. A query, the two commands, and the statements they give, in one module that
-imports only the library (`Cleap.Meta.PairEnvEmit`): no reference proof, no comparison.
+A query, three commands and the statements they give, importing only the library
+(`Cleap.Meta.PairEnvEmit`): no reference proof, no comparison, no test namespace.
 
-**The query.** `ordered` is a free pair `p` of numbers under the constraint `p.1 ≤ p.2`, returning
-`p`. Its answers are the ordered pairs.
+**The query.** `ordered` is a free pair `p` of numbers with `p.1 ≤ p.2`, returning `p`: its answers
+are the ordered pairs. `#logic_print` shows the source term the specification is read from, with
+the query's own names.
 
-**`#logic_pair_source ordered`** generates `ordered.sourceA`: the program's answers (under the
-joint meaning, where a pair is one unknown) are exactly the observations of the source term
-`source% ordered`, read with the faithful encoding. It registers the theorem as the query's
-`source`.
+**`#logic_pair_source ordered`** proves that the program's answers are exactly the observations of
+that source term, and registers the theorem as the query's `source`.
 
-**`#logic_derive_claims ordered`** derives, from that theorem and the default schedule's facts,
-that the search is certified, that every candidate it returns is an observation (`sound`), that
-every observation is reached (`covered`), and the two together (`correct`).
+**`#logic_derive_claims ordered`** derives from it, and from the default schedule's facts, that the
+search is certified, sound (each result is an observation), covered (each observation is reached)
+and correct (both). The messages are short; `set_option cleap.messages.long true` gives every lemma.
 -/
 
 namespace Cleap.Bridge.FirstPage
 
 open KicsLean Cleap.Bridge
-open Cleap.Tests (N)
+open Cleap.Std (N)
 
 /-- **The query**: an ordered pair of numbers. -/
 @[logic] def ordered : N × N :=
@@ -30,34 +29,28 @@ open Cleap.Tests (N)
   atom!(p.1 ≤ p.2) &> p
 
 /--
-info: Cleap.Bridge.FirstPage.ordered.sourceA: one application of `Cleap.Bridge.PairEnvJoint.SourceLevelA.env_rule2` (joint); key: Cleap.Bridge.FirstPage.ordered.guard_shape; realisation: binding 1: free, the pair hole on [0]
-guard: an atom of 2 terms on fields 0, 1 of the pair on [0] (GSAs, GCAs; keeps the realisation)
-result: keeps the realisation
-registered as `source`
+info: ordered := let p := free; atom!(p.1 ≤ p.2) &> p
+-/
+#guard_msgs in #logic_print ordered
+
+/--
+info: ordered.sourceA: the answers of `Cleap.Bridge.FirstPage.ordered` are exactly the observations of its source term (joint reading), registered as `source`:
+  let p := free; atom!(p.1 ≤ p.2) &> p
 -/
 #guard_msgs in #logic_pair_source ordered
 
 /--
-info: #logic_derive_claims Cleap.Bridge.FirstPage.ordered at Cleap.Bridge.defaultSchedule:
-  route: the registered joint source theorem `Cleap.Bridge.FirstPage.ordered.sourceA` (`SourceLevelA`)
-  Cleap.Bridge.FirstPage.ordered.certified: added, registered as `certified`
-  Cleap.Bridge.FirstPage.ordered.sound: added, registered as `sound`
-  Cleap.Bridge.FirstPage.ordered.covered: added, registered as `covered`
-  Cleap.Bridge.FirstPage.ordered.covered: at `Cleap.Bridge.defaultSchedule` (closer: Linear.intervalCloser), from the schedule facts `Cleap.Bridge.defaultSchedule_resource` and `Cleap.Bridge.defaultSchedule_leaf`; it gives each observation a witnessed label and a representing valuation, not a displayed model (C7 of doc/TASK-B8.md)
-  Cleap.Bridge.FirstPage.ordered.correct: added
+info: #logic_derive_claims Cleap.Bridge.FirstPage.ordered (from its source theorem ordered.sourceA):
+  certified: ordered.certified
+  sound: ordered.sound
+  covered: ordered.covered, at `Cleap.Bridge.defaultSchedule`, assuming the schedule's resource growth and its solver's progress along a leaf
+  correct: ordered.correct
 -/
 #guard_msgs in #logic_derive_claims ordered
 
 /-! ## The statements a user reads -/
 
-/-- The source term the specification is read from: `let p := free; guard (p.1 ≤ p.2) p`. -/
-example : source% ordered =
-    .let_ .free
-      (.guard (.let_ (.fst (.var .here)) (.let_ (.snd (.var (.there .here)))
-          (.atom .le [(1, .there .here), (-1, .here)] 0)))
-        (.var .here)) := rfl
-
-/-- The generated source theorem: answers and observations agree. -/
+/-- The source theorem: answers and observations agree. -/
 example : SourceLevelA ordered.ctx (source% ordered) Faithful.enc ordered.L := ordered.sourceA
 
 /-- The search is certified. -/

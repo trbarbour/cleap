@@ -1,4 +1,6 @@
 import Cleap.Bridge.GraphGenPair
+-- These tests pin the long reports (step U1.3: the short mode is the default).
+set_option cleap.messages.long true
 
 /-!
 # Cleap.Bridge.G1Query: one query, generated evidence, the graph theorem (step G1.3; T2, T4)
@@ -29,7 +31,7 @@ What is checked here:
 -/
 
 open Cleap.Tests (N)
-open Cleap.Tests.N
+open Cleap.Std.N
 open KicsLean (Valuation ID GTerm Supply)
 open KicsLean.Graph (GraphSound GraphCovers)
 open Cleap.Bridge.Graph (srcGraph CandRep LateRep Dom iface)
@@ -50,6 +52,7 @@ info: #logic_graph Cleap.Bridge.G1Query.dblFree: 1 public binder(s), in source o
   x: leading unknown 0, root [0]
 private leading unknowns: []
 names: read off the binders of `LogicSkel.Cleap.Bridge.G1Query.dblFree`, as the elaborator recorded them; positions and roots are checked by the kernel (`Cleap.Bridge.G1Query.dblFree.opened`, `Cleap.Bridge.G1Query.dblFree.pubsTyped`)
+Cleap.Bridge.G1Query.dblFree.graph_iff: not generated: the body is not a guard of atoms over the public input with a result built from it (a result that is not built from the inputs (`recNat`)); the claims stay over the source term
 added: [Cleap.Bridge.G1Query.dblFree.pubs,
  Cleap.Bridge.G1Query.dblFree.sel,
  Cleap.Bridge.G1Query.dblFree.body,
@@ -147,6 +150,7 @@ info: #logic_graph Cleap.Bridge.G1Query.succFree: 1 public binder(s), in source 
   x: leading unknown 0, root [0]
 private leading unknowns: [y (1)]
 names: read off the binders of `LogicSkel.Cleap.Bridge.G1Query.succFree`, as the elaborator recorded them; positions and roots are checked by the kernel (`Cleap.Bridge.G1Query.succFree.opened`, `Cleap.Bridge.G1Query.succFree.pubsTyped`)
+Cleap.Bridge.G1Query.succFree.graph_iff: not generated: the body is not a guard of atoms over the public input with a result built from it (a local binding or a private unknown before the result); the claims stay over the source term
 added: [Cleap.Bridge.G1Query.succFree.pubs,
  Cleap.Bridge.G1Query.succFree.sel,
  Cleap.Bridge.G1Query.succFree.body,

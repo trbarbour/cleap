@@ -20,7 +20,7 @@ namespace Cleap.Bridge.P11Mutants
 open KicsLean Cleap.Bridge
 open Cleap.Source (Obs Val Ty Tm Total Derives Env Le)
 open Cleap.Tests (N)
-open Cleap.Tests.N
+open Cleap.Std.N
 open Cleap.Bridge.P11Query (qa_reads qaS_obs qaAtom qaAtom_truth decode_gn enc_N σkj)
 open Cleap.Tests.AtomSurface (gn)
 
@@ -41,7 +41,7 @@ open Cleap.Tests.AtomSurface (gn)
 well-typed, satisfies its decisions and atoms, and gives its value an instance whose encoding is
 not an observation. The middle premise is decidable and checked by the kernel at each use. -/
 theorem not_sound_of_candidate {S : TypingCtx} {e : Tm [] (.pair .nat .nat)}
-    {P : Program (Prod.L Cleap.Tests.N.L Cleap.Tests.N.L)} {sch : ISchedule} {j : Nat}
+    {P : Program (Prod.L Cleap.Std.N.L Cleap.Std.N.L)} {sch : ISchedule} {j : Nat}
     {σ : Valuation} {v : N × N} (hcoh : Coherent σ) (hwt : WellTypedValuation S σ)
     (hc : ∃ c ∈ (roundI S 0 sch P j).candidates, satB σ c.answer.branch.map = true ∧
       c.answer.branch.log.all (fun x => x.2.truth σ) = true ∧
@@ -62,9 +62,9 @@ theorem not_obs_qa_zero (j : Nat) : ¬ Obs (source% Cleap.Bridge.P11Query.qa) (.
   omega
 
 theorem enc_ofVal (a b : Nat) :
-    (Faithful.enc (Cleap.Tests.N.L.ofVal a, Cleap.Tests.N.L.ofVal b) : Val (.pair .nat .nat)) =
+    (Faithful.enc (Cleap.Std.N.L.ofVal a, Cleap.Std.N.L.ofVal b) : Val (.pair .nat .nat)) =
       .pair (Val.ofNat a) (Val.ofNat b) := by
-  rw [enc_N, Cleap.Tests.N.L.toVal_ofVal, Cleap.Tests.N.L.toVal_ofVal]
+  rw [enc_N, Cleap.Std.N.L.toVal_ofVal, Cleap.Std.N.L.toVal_ofVal]
 
 /-! ## I2 -/
 
@@ -93,7 +93,7 @@ theorem i2_candidate : ∃ c ∈ (roundI i2.ctx 0 defaultSchedule i2.L 1).candid
     satB (σkj 0 1) c.answer.branch.map = true ∧
       c.answer.branch.log.all (fun x => x.2.truth (σkj 0 1)) = true ∧
       Semantics.sem (σkj 0 1) c.answer.value =
-        .value (Cleap.Tests.N.L.ofVal 0, Cleap.Tests.N.L.ofVal 1) := by
+        .value (Cleap.Std.N.L.ofVal 0, Cleap.Std.N.L.ofVal 1) := by
   decide +kernel
 
 /-- **I2**: source soundness against `source% Cleap.Bridge.P11Query.qa` fails; `(0, 1)` is represented and is not an
@@ -140,7 +140,7 @@ theorem i3_candidate : ∃ c ∈ (roundI i3.ctx 0 defaultSchedule i3.L 1).candid
     satB (σ3 0 0) c.answer.branch.map = true ∧
       c.answer.branch.log.all (fun x => x.2.truth (σ3 0 0)) = true ∧
       Semantics.sem (σ3 0 0) c.answer.value =
-        .value (Cleap.Tests.N.L.ofVal 0, Cleap.Tests.N.L.ofVal 0) := by
+        .value (Cleap.Std.N.L.ofVal 0, Cleap.Std.N.L.ofVal 0) := by
   decide +kernel
 
 /-- **I3, the soundness failure**: source soundness against `source% Cleap.Bridge.P11Query.qa` fails; `(0, 0)` is
@@ -166,18 +166,18 @@ theorem i3_obs (k j : Nat) : Obs (source% i3) (.pair (Val.ofNat k) (Val.ofNat j)
 /-- Every pair is a joint answer of I3. -/
 theorem i3_answersA (b : N × N) : answersA i3.ctx i3.L b := by
   obtain ⟨b₁, b₂⟩ := b
-  let σ := σ3 (Cleap.Tests.N.L.toVal b₁) (Cleap.Tests.N.L.toVal b₂)
+  let σ := σ3 (Cleap.Std.N.L.toVal b₁) (Cleap.Std.N.L.toVal b₂)
   refine ⟨0, σ, (σ3_ok _ _).1, (σ3_ok _ _).2, ?_⟩
   rw [i3_L]
   have ht : qaAtom.truth σ = true := (qaAtom_truth _).mpr ⟨1, decode_gn 1, Nat.le_refl 1⟩
   show (if qaAtom.truth σ = true then BranchTerm.semA σ (NonDet.hole (.prog [1]) :
-    Prod.L Cleap.Tests.N.L Cleap.Tests.N.L) else Sem.fail) = _
+    Prod.L Cleap.Std.N.L Cleap.Std.N.L) else Sem.fail) = _
   rw [if_pos ht]
   refine (Cleap.Std.ProdProjSem.hole_semA_iff _ _ _).mpr ⟨_, _, rfl, ?_, ?_⟩
-  · show (KicsLean.N.L.decode (gn _)).map Cleap.Tests.N.L.ofVal = _
-    rw [decode_gn, Option.map_some, Cleap.Tests.N.L.ofVal_toVal]
-  · show (KicsLean.N.L.decode (gn _)).map Cleap.Tests.N.L.ofVal = _
-    rw [decode_gn, Option.map_some, Cleap.Tests.N.L.ofVal_toVal]
+  · show (KicsLean.N.L.decode (gn _)).map Cleap.Std.N.L.ofVal = _
+    rw [decode_gn, Option.map_some, Cleap.Std.N.L.ofVal_toVal]
+  · show (KicsLean.N.L.decode (gn _)).map Cleap.Std.N.L.ofVal = _
+    rw [decode_gn, Option.map_some, Cleap.Std.N.L.ofVal_toVal]
 
 /-- I3's joint source theorem against its **own** reader term: every pair, on both sides. -/
 theorem i3_sourceA : SourceLevelA i3.ctx (source% i3) Faithful.enc i3.L := fun b =>

@@ -1,5 +1,6 @@
 import Cleap.Tests.LocalDiscovery
 import KicsLean.IndexedRounds
+open Cleap.Std (N)
 
 /-!
 # Tests of indexed rounds and the run theorem (step U1)

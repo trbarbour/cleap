@@ -382,7 +382,7 @@ end Hole
 
 /-- **The pair binder at a root** `p`: the hole binder of the pair of numbers. Its decoder is `pairAt`
 (by `rfl`), the pair the program reads at `p`. -/
-def pairB (p : List Nat) : Binder (.pair .nat .nat) := holeB (Prod.L Cleap.Tests.N.L Cleap.Tests.N.L) p
+def pairB (p : List Nat) : Binder (.pair .nat .nat) := holeB (Prod.L Cleap.Std.N.L Cleap.Std.N.L) p
 
 theorem pairB_dec (p : List Nat) (σ : Valuation) : (pairB p).dec σ = pairAt σ p := rfl
 

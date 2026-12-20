@@ -1,4 +1,6 @@
 import Cleap.Bridge.V11Tests
+-- These tests pin the long reports (step U1.3: the short mode is the default).
+set_option cleap.messages.long true
 
 /-!
 # Step V14 tests: the joint reader's atoms of several terms; the independent-pair mutant
@@ -30,7 +32,7 @@ namespace Cleap.Bridge.V14Tests
 open KicsLean Cleap.Bridge
 open Cleap.Source (Obs Val Ty Tm Total Derives Env Le)
 open Cleap.Tests (N)
-open Cleap.Tests.N
+open Cleap.Std.N
 open Cleap.Tests.AtomSurface (gn)
 
 /-! ## T1: the independent-pair mutant -/
@@ -103,8 +105,8 @@ theorem ip_candidate : ∃ c ∈ (roundI ip.ctx 0 defaultSchedule ip.L 1).candid
     satB (σpq 0 0) c.answer.branch.map = true ∧
       c.answer.branch.log.all (fun x => x.2.truth (σpq 0 0)) = true ∧
       Semantics.sem (σpq 0 0) c.answer.value =
-        .value ((Cleap.Tests.N.L.ofVal 1, Cleap.Tests.N.L.ofVal 0),
-          (Cleap.Tests.N.L.ofVal 0, Cleap.Tests.N.L.ofVal 0)) := by
+        .value ((Cleap.Std.N.L.ofVal 1, Cleap.Std.N.L.ofVal 0),
+          (Cleap.Std.N.L.ofVal 0, Cleap.Std.N.L.ofVal 0)) := by
   decide +kernel
 
 /-- Every observation of the diagonal query's term is on the diagonal: the meaning, through the
@@ -119,8 +121,8 @@ theorem ip_unsound : ¬ SourceSound ip.ctx (source% Cleap.Bridge.V11Tests.t3) sc
   intro h
   have hd := t3_obs_diag _ h
   simp only [Prod.mk.injEq] at hd
-  have h1 := congrArg Cleap.Tests.N.L.toVal hd.1
-  rw [Cleap.Tests.N.L.toVal_ofVal, Cleap.Tests.N.L.toVal_ofVal] at h1
+  have h1 := congrArg Cleap.Std.N.L.toVal hd.1
+  rw [Cleap.Std.N.L.toVal_ofVal, Cleap.Std.N.L.toVal_ofVal] at h1
   cases h1
 
 /--
