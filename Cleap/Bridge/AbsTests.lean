@@ -1,4 +1,5 @@
 import Cleap.Bridge.AbsRules
+import Cleap.Bridge.NEG4Atom
 
 /-!
 # Cleap.Bridge.AbsTests: the tests of step A1 (C1–C5, T1–T5)

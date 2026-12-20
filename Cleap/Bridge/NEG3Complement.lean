@@ -1,5 +1,6 @@
 import Cleap.Bridge.G2Query
 import Cleap.Meta.NegClaim
+import Cleap.Bridge.LinBounds
 
 /-!
 # Cleap.Bridge.NEG3Complement: what a complement is, on examples (step NEG3; T1–T7, E2–E5)
@@ -60,96 +61,10 @@ theorem xAt_vAt (p : List Nat) (n : Nat) : xAt p (vAt n) = n := natOf_gn n
 theorem public_true (X : Interface) (ρ : Valuation) : Public (fun _ => True) X ρ :=
   ⟨ρ, trivial, Interface.Agree.refl X ρ⟩
 
-/-! ## NEG3.5: a linear atom and its checked complement (E3, E4) -/
+/-! ## NEG3.5: a linear atom and its checked complement (E3, E4)
 
-/-- A linear atom over one number: `x ≤ c`, `x ≥ c`, and (step A1, L8) *false* and the interval
-`lo ≤ x ≤ hi`. *True* is the whole natural domain, `x ≥ 0`. -/
-inductive Lin where
-  | le (c : Nat)
-  | ge (c : Nat)
-  /-- No number (step A1, L8). -/
-  | ff
-  /-- `lo ≤ x ≤ hi` (step A1, L8); a singleton when `lo = hi`, empty when `hi < lo`. -/
-  | iv (lo hi : Nat)
-  deriving DecidableEq, Repr
-
-def Lin.holds : Lin → Nat → Prop
-  | .le c, n => n ≤ c
-  | .ge c, n => c ≤ n
-  | .ff, _ => False
-  | .iv lo hi, n => lo ≤ n ∧ n ≤ hi
-
-instance (a : Lin) (n : Nat) : Decidable (a.holds n) := by
-  cases a <;> unfold Lin.holds <;> infer_instance
-
-/-- **The checked procedure**: the complement of an atom, as a list of alternatives, any of which
-may hold; `[]` when the atom always holds (`x ≥ 0`). The complement of an interval that doesn't
-start at zero has two alternatives (step A1, L8). -/
-def Lin.compl : Lin → List Lin
-  | .le c => [.ge (c + 1)]
-  | .ge 0 => []
-  | .ge (c + 1) => [.le c]
-  | .ff => [.ge 0]
-  | .iv 0 hi => [.ge (hi + 1)]
-  | .iv (lo + 1) hi => [.le lo, .ge (hi + 1)]
-
-/-- Membership in a singleton, by the constructors (no `propext`). -/
-theorem Lin.mem_single {b x : Lin} (h : b ∈ [x]) : b = x := by
-  cases h with
-  | head => rfl
-  | tail _ h => nomatch h
-
-theorem Lin.not_le_iff {m n : Nat} : ¬ m ≤ n ↔ n + 1 ≤ m :=
-  ⟨fun h => Nat.not_le.mp h, fun h => Nat.not_le.mpr h⟩
-
-/-- The procedure is correct: one of its alternatives holds exactly where the given atom fails. -/
-theorem Lin.compl_spec : ∀ (a : Lin) (n : Nat), (∃ b, b ∈ a.compl ∧ b.holds n) ↔ ¬ a.holds n
-  | .le c, n => by
-    show (∃ b, b ∈ [Lin.ge (c + 1)] ∧ b.holds n) ↔ ¬ n ≤ c
-    exact ⟨fun ⟨_, hb, h⟩ => by cases Lin.mem_single hb; exact Lin.not_le_iff.mpr h,
-      fun h => ⟨_, .head _, Lin.not_le_iff.mp h⟩⟩
-  | .ge 0, n => ⟨(fun ⟨_, hb, _⟩ => nomatch hb), fun h => absurd (Nat.zero_le n) h⟩
-  | .ge (c + 1), n => by
-    show (∃ b, b ∈ [Lin.le c] ∧ b.holds n) ↔ ¬ c + 1 ≤ n
-    exact ⟨fun ⟨_, hb, h⟩ => by
-        cases Lin.mem_single hb; exact Lin.not_le_iff.mpr (Nat.succ_le_succ h),
-      fun h => ⟨_, .head _, Nat.le_of_succ_le_succ (Lin.not_le_iff.mp h)⟩⟩
-  | .ff, n => ⟨fun _ h => h, fun _ => ⟨_, .head _, Nat.zero_le n⟩⟩
-  | .iv 0 hi, n => by
-    show (∃ b, b ∈ [Lin.ge (hi + 1)] ∧ b.holds n) ↔ ¬ (0 ≤ n ∧ n ≤ hi)
-    constructor
-    · rintro ⟨_, hb, h⟩ ⟨-, h'⟩
-      cases Lin.mem_single hb
-      exact Lin.not_le_iff.mpr h h'
-    · intro h
-      exact ⟨_, .head _, Lin.not_le_iff.mp fun h' => h ⟨Nat.zero_le n, h'⟩⟩
-  | .iv (lo + 1) hi, n => by
-    show (∃ b, b ∈ [Lin.le lo, Lin.ge (hi + 1)] ∧ b.holds n) ↔ ¬ (lo + 1 ≤ n ∧ n ≤ hi)
-    constructor
-    · rintro ⟨b, hb, h⟩ ⟨h₁, h₂⟩
-      cases hb with
-      | head => exact Lin.not_le_iff.mpr (Nat.succ_le_succ h) h₁
-      | tail _ hb =>
-        cases Lin.mem_single hb
-        exact Lin.not_le_iff.mpr h h₂
-    · intro h
-      match Nat.decLe (lo + 1) n with
-      | isTrue h₁ =>
-        exact ⟨_, .tail _ (.head _),
-          Lin.not_le_iff.mp fun h₂ => h ⟨h₁, h₂⟩⟩
-      | isFalse h₁ =>
-        exact ⟨_, .head _, Nat.le_of_succ_le_succ (Lin.not_le_iff.mp h₁)⟩
-
-/-- An atom with no alternative in its complement always holds. -/
-theorem Lin.compl_nil {a : Lin} (h : a.compl = []) (n : Nat) : a.holds n := by
-  match a, h with
-  | .ge 0, _ => exact Nat.zero_le n
-  | .le _, h | .ge (_ + 1), h | .ff, h | .iv 0 _, h | .iv (_ + 1) _, h => cases h
-
-/-- The declared negative evidence of an atom: an alternative of its complement holds. -/
-def Lin.negHolds (a : Lin) (n : Nat) : Prop := ∃ b, b ∈ a.compl ∧ b.holds n
-
-theorem Lin.negHolds_iff (a : Lin) (n : Nat) : a.negHolds n ↔ ¬ a.holds n := Lin.compl_spec a n
+The bounds `Lin` and their complement `Lin.compl` are in the library module `Cleap.Bridge.LinBounds`
+(step R2.6), under this namespace. -/
 
 /-- **The specification of an atom** over the public root `p`, in the domain `A`: no observed
 value (`Unit`), the graph is the atom, the declared negative evidence its complement. -/

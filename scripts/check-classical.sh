@@ -125,6 +125,8 @@ migrated=(
   'Cleap/Bridge/AbsRules.lean' 'Cleap/Bridge/AbsTests.lean'
   # Step A2 (doc/TASK-A2.md): a case split, projections through bindings, two private unknowns.
   'Cleap/Bridge/AbsCases.lean' 'Cleap/Bridge/AbsCasesTests.lean'
+  # Step R2 (doc/TASK-R2.md): the negative request meets the certificate trees.
+  'Cleap/Bridge/AbsSearch.lean' 'Cleap/Bridge/LinBounds.lean' 'Cleap/Bridge/R2Tests.lean'
 )
 
 pattern='(\bopen\s+Classical\b|(^|[^.[:alnum:]_])classical\b|\bClassical\.(byCases|em|choice)\b)'

@@ -44,7 +44,8 @@ route of `#logic_pair_source` (V11) reads it, and the graph requests build the s
 
 /-- The names of the first request for a public pair. -/
 def pairGraphNames (q : Name) : List Name :=
-  [`sel, `body, `opened, `pub, `env, `envReads, `graph, `pubTyped].map (q ++ ·)
+  [`sel, `body, `opened, `pub, `env, `envReads, `graph, `pubTyped, `real, `realTyped, `realNodup,
+    `envReal].map (q ++ ·)
 
 /-- **The route of a query's graph** (step G6.3), recorded by `#logic_graph` with its declarations
 (so a rolled-back request leaves none), read by `#logic_graph_sound` and `#logic_graph_covers`. The
@@ -66,6 +67,52 @@ def recordRoute (q : Name) (r : GraphRoute) : CoreM Unit :=
 /-- The route `#logic_graph` recorded for `q`, if any. -/
 def routeOf? (q : Name) : CoreM (Option GraphRoute) :=
   return Cleap.Meta.findIn graphRouteExt (← getEnv) q
+
+/-- **The record of a query's graph** (step R2, B12 of doc/TASK-R2.md): the names of the generated
+declarations a consumer of the graph reads, so that it does not rebuild the joint readers. The
+graph's meaning (context, public root, environment, body, opening) is kept apart from the evidence
+the consumer's proofs depend on (the environment reads the interface, the root's typing, the
+realisation of the binder). Written by `#logic_graph` in the same atomic step as its declarations,
+so a rolled-back request leaves no record; read by `#logic_neg_table`. -/
+structure GraphRecord where
+  /-- Meaning: the typing context of the program. -/
+  ctx : Name
+  /-- Meaning: the public root. -/
+  pub : Name
+  /-- Meaning: the environment of the body. -/
+  env : Name
+  /-- Meaning: the opened body. -/
+  body : Name
+  /-- Meaning: the opening of the source at the public binder. -/
+  opened : Name
+  /-- Evidence: the environment reads only the interface. -/
+  envReads : Name
+  /-- Evidence: the public root's typing. -/
+  pubTyped : Name
+  /-- Evidence: the realisation of the binder, its typing, its roots without duplicates, and the
+  environment as the realisation's. -/
+  real : Name
+  realTyped : Name
+  realNodup : Name
+  envReal : Name
+  deriving Inhabited, BEq, Repr
+
+initialize graphRecordExt : Cleap.Meta.MapExt GraphRecord ←
+  Cleap.Meta.registerMapExt `Cleap.Bridge.GraphGenPair.graphRecordExt
+
+/-- The record `#logic_graph` wrote for `q`'s public pair. -/
+def pairRecord (q : Name) : GraphRecord :=
+  { ctx := q ++ `ctx, pub := q ++ `pub, env := q ++ `env, body := q ++ `body, opened := q ++ `opened,
+    envReads := q ++ `envReads, pubTyped := q ++ `pubTyped, real := q ++ `real,
+    realTyped := q ++ `realTyped, realNodup := q ++ `realNodup, envReal := q ++ `envReal }
+
+/-- Records the graph of `q`. -/
+def writeRecord (q : Name) (r : GraphRecord) : CoreM Unit :=
+  modifyEnv (graphRecordExt.addEntry · (q, r))
+
+/-- The record of `q`'s graph, if `#logic_graph` wrote one (and it was kept). -/
+def recordOf? (q : Name) : CoreM (Option GraphRecord) :=
+  return Cleap.Meta.findIn graphRecordExt (← getEnv) q
 
 /-- Is this query on the public-pair route (its `#logic_graph` recorded the pair route)? Used by
 step R1's `#logic_neg_table`. -/
@@ -131,6 +178,16 @@ def runGraphPair (q : Name) (x : Name) (j : Nat) (src : Expr) : TermElabM Report
       $(id `envReads) $(id `body))) (bundle := true)
   addGenClaim graphCmd (q ++ `pubTyped)
     (← `($(id `ctx) $(id `pub) = some (KicsLean.Site.data (.prod .nat .nat)))) (← `(by decide))
+  -- R2.5 (B12): the realisation of the binder, generated here so that the graph's record names it
+  -- and no consumer rebuilds the joint readers.
+  addGenDefT graphCmd (q ++ `real)
+    (← `(Cleap.Bridge.PairEnvKit.Real
+      (Cleap.Bridge.PairEnv.Binds.nil.snoc (Cleap.Source.Tm.free : Cleap.Source.Tm [] $pairTy))))
+    jp.real (bundle := true)
+  addGenClaim graphCmd (q ++ `realTyped) (← `($(id `real).Typed $(id `ctx))) (← `(by decide))
+  addGenClaim graphCmd (q ++ `realNodup) (← `($(id `real).roots.Nodup)) (← `(by decide))
+  addGenClaim graphCmd (q ++ `envReal) (← `(∀ σ, $(id `env) 0 σ = $(id `real).env σ))
+    (← `(fun _ => rfl))
   -- U1.4: the readable graph at the decoded pair `(k, j)`, when the body is in the fragment.
   let k := mkIdent `k
   let jj := mkIdent `j
@@ -297,6 +354,7 @@ def elabLogicGraph : Command.CommandElab := fun stx => do
   | some (x, src) => atomically do
       let m ← runGraphPair q x 0 src
       recordRoute q .pair
+      writeRecord q (pairRecord q)
       pure m
   | none => atomically do
       let m ← runGraph q xs

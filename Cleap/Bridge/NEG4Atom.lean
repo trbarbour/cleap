@@ -1,4 +1,5 @@
 import Cleap.Bridge.NEG3Complement
+import Cleap.Bridge.LinBounds
 
 /-!
 # Cleap.Bridge.NEG4Atom: from the runtime atom to the bounds procedure (step NEG4, NEG4.5)
@@ -33,43 +34,13 @@ open Cleap.Bridge.NEG3Complement (Lin natOf xAt)
 
 namespace Cleap.Bridge.NEG4Atom
 
-/-- Why an atom is refused by the translation (N10): named, never silent. -/
-inductive Refusal where
-  /-- A term over an ID other than the root's: an operand that is not a numeral times the root. -/
-  | otherId (y : ID)
-  /-- The summed coefficient of the root is zero: a constant atom, not a bound. -/
-  | constant
-  /-- (Step A1, source atoms) the atom doesn't read the bound variable. -/
-  | noRoot
-  deriving DecidableEq, Repr
+-- `Refusal`, `boundOf`, `boundEq` and their arithmetic are in the library module
+-- `Cleap.Bridge.LinBounds` (step R2.6), under this namespace.
 
 /-- The summed coefficient of `x` over the terms; refused at the first term over another ID. -/
 def coeffSum (x : ID) : List (ID × Int) → Except Refusal Int
   | [] => .ok 0
   | (y, c) :: ts => if y = x then (coeffSum x ts).map (c + ·) else .error (.otherId y)
-
-/-- The bound for `c · n + k ≤ 0` with `c ≠ 0`, on natural numbers `n`. -/
-def boundOf : Int → Int → Except Refusal Lin
-  | .ofNat 0, _ => .error .constant
-  | .ofNat (_ + 1), .ofNat 0 => .ok (.le 0)
-  | .ofNat (_ + 1), .ofNat (_ + 1) => .ok .ff
-  | .ofNat (m + 1), .negSucc j => .ok (.le ((j + 1) / (m + 1)))
-  | .negSucc m, .ofNat j => .ok (.ge ((j + m) / (m + 1)))
-  | .negSucc _, .negSucc _ => .ok (.ge 0)
-
-/-- The singleton `t / d` where `d` divides `t`, else false (step A1, L9). -/
-def divSingleton (d t : Nat) : Lin :=
-  if t % d = 0 then .iv (t / d) (t / d) else .ff
-
-/-- The bound for `c · n + k = 0` with `c ≠ 0`, on natural numbers `n` (step A1, L9): a singleton
-or false. -/
-def boundEq : Int → Int → Except Refusal Lin
-  | .ofNat 0, _ => .error .constant
-  | .ofNat (_ + 1), .ofNat 0 => .ok (.iv 0 0)
-  | .ofNat (_ + 1), .ofNat (_ + 1) => .ok .ff
-  | .ofNat (m + 1), .negSucc j => .ok (divSingleton (m + 1) (j + 1))
-  | .negSucc m, .ofNat j => .ok (divSingleton (m + 1) j)
-  | .negSucc _, .negSucc _ => .ok .ff
 
 /-- The bound for an atom's relation. -/
 def boundRel : LinRel → Int → Int → Except Refusal Lin
@@ -119,115 +90,6 @@ theorem sumRead_none {x : ID} {read : ID → Option Nat} (hx : read x = none) :
 theorem coeffSum_nil_ne {x : ID} {ts : List (ID × Int)} {c : Int} (h : coeffSum x ts = .ok c)
     (hc : c ≠ 0) : ts ≠ [] := by
   rintro rfl; cases h; exact hc rfl
-
-/-! ## The bound, on natural numbers -/
-
-theorem boundOf_ne {c k : Int} {b : Lin} (h : boundOf c k = .ok b) : c ≠ 0 := by
-  rintro rfl; cases h
-
-theorem ofNat_le {a b : Nat} : Int.ofNat a ≤ Int.ofNat b ↔ a ≤ b := Int.ofNat_le
-
-theorem sub_nonpos_iff {a b : Int} : a - b ≤ 0 ↔ a ≤ b :=
-  ⟨Int.le_of_sub_nonpos, Int.sub_nonpos_of_le⟩
-
-/-- **The arithmetic of the bound**, by cases on the signs, in `Nat` after the cast. -/
-theorem boundOf_holds : ∀ {c k : Int} {b : Lin}, boundOf c k = .ok b →
-    ∀ n : Nat, (c * n + k ≤ 0 ↔ b.holds n)
-  | .ofNat 0, _, _, h, _ => by cases h
-  | .ofNat (m + 1), .ofNat 0, b, h, n => by
-    cases h
-    show (Int.ofNat (m + 1) * n + Int.ofNat 0 ≤ 0) ↔ n ≤ 0
-    rw [show Int.ofNat (m + 1) * n + Int.ofNat 0 = Int.ofNat ((m + 1) * n) from rfl,
-      show (0 : Int) = Int.ofNat 0 from rfl, ofNat_le, Nat.le_zero, Nat.le_zero,
-      Nat.mul_eq_zero]
-    exact ⟨fun h => h.resolve_left (Nat.succ_ne_zero m), Or.inr⟩
-  | .ofNat (m + 1), .ofNat (j + 1), b, h, n => by
-    cases h
-    show (Int.ofNat ((m + 1) * n + (j + 1)) ≤ Int.ofNat 0) ↔ False
-    exact ⟨fun h => Nat.succ_ne_zero j (Nat.add_eq_zero_iff.mp (Nat.le_zero.mp (ofNat_le.mp h))).2,
-      False.elim⟩
-  | .ofNat (m + 1), .negSucc j, b, h, n => by
-    cases h
-    show (Int.ofNat (m + 1) * n + Int.negSucc j ≤ 0) ↔ n ≤ (j + 1) / (m + 1)
-    rw [Int.negSucc_eq, ← Int.sub_eq_add_neg, sub_nonpos_iff,
-      show Int.ofNat (m + 1) * n = Int.ofNat ((m + 1) * n) from rfl,
-      show ((j : Int) + 1) = Int.ofNat (j + 1) from rfl, ofNat_le,
-      Nat.le_div_iff_mul_le (Nat.succ_pos m), Nat.mul_comm]
-  | .negSucc m, .ofNat j, b, h, n => by
-    cases h
-    show (Int.negSucc m * n + Int.ofNat j ≤ 0) ↔ (j + m) / (m + 1) ≤ n
-    rw [Int.add_comm, Int.negSucc_eq, Int.neg_mul, ← Int.sub_eq_add_neg, sub_nonpos_iff,
-      show ((m : Int) + 1) * n = Int.ofNat ((m + 1) * n) from rfl, ofNat_le]
-    -- `j ≤ (m+1) n ↔ ⌈j / (m+1)⌉ ≤ n`, with the ceiling `(j + m) / (m + 1)`.
-    rw [Nat.div_le_iff_le_mul_add_pred (Nat.succ_pos m)]
-    show j ≤ (m + 1) * n ↔ j + m ≤ (m + 1) * n + (m + 1 - 1)
-    rw [Nat.add_sub_cancel, Nat.add_le_add_iff_right]
-  | .negSucc m, .negSucc j, b, h, n => by
-    cases h
-    show (Int.negSucc m * n + Int.negSucc j ≤ 0) ↔ 0 ≤ n
-    refine ⟨fun _ => Nat.zero_le n, fun _ => ?_⟩
-    rw [Int.negSucc_eq, Int.negSucc_eq, Int.neg_mul]
-    exact Int.add_nonpos (Int.neg_nonpos_of_nonneg (Int.mul_nonneg (Int.ofNat_zero_le _)
-      (Int.ofNat_zero_le _))) (Int.neg_nonpos_of_nonneg (Int.ofNat_zero_le _))
-
-theorem ofNat_eq {a b : Nat} : Int.ofNat a = Int.ofNat b ↔ a = b :=
-  ⟨Int.ofNat.inj, congrArg _⟩
-
-/-- `d · n = t` exactly at the singleton `t / d` where `d` divides `t` (step A1, L9). -/
-theorem divSingleton_holds {d t : Nat} (hd : 0 < d) (n : Nat) :
-    d * n = t ↔ (divSingleton d t).holds n := by
-  unfold divSingleton
-  split
-  · rename_i hm
-    show d * n = t ↔ t / d ≤ n ∧ n ≤ t / d
-    constructor
-    · intro h
-      have : n = t / d := by rw [← h, Nat.mul_div_cancel_left n hd]
-      exact ⟨Nat.le_of_eq this.symm, Nat.le_of_eq this⟩
-    · intro ⟨h₁, h₂⟩
-      rw [Nat.le_antisymm h₂ h₁]
-      exact Nat.mul_div_cancel' (Nat.dvd_of_mod_eq_zero hm)
-  · rename_i hm
-    show d * n = t ↔ False
-    exact ⟨fun h => hm (h ▸ Nat.mul_mod_right d n), False.elim⟩
-
-/-- **The arithmetic of an equality** (step A1, L9), by cases on the signs. -/
-theorem boundEq_holds : ∀ {c k : Int} {b : Lin}, boundEq c k = .ok b →
-    ∀ n : Nat, (c * n + k = 0 ↔ b.holds n)
-  | .ofNat 0, _, _, h, _ => by cases h
-  | .ofNat (m + 1), .ofNat 0, b, h, n => by
-    cases h
-    show (Int.ofNat ((m + 1) * n + 0) = Int.ofNat 0) ↔ 0 ≤ n ∧ n ≤ 0
-    rw [ofNat_eq, Nat.add_zero, Nat.mul_eq_zero]
-    exact ⟨fun h => ⟨Nat.zero_le n, Nat.le_of_eq (h.resolve_left (Nat.succ_ne_zero m))⟩,
-      fun ⟨_, h⟩ => .inr (Nat.le_zero.mp h)⟩
-  | .ofNat (m + 1), .ofNat (j + 1), b, h, n => by
-    cases h
-    show (Int.ofNat ((m + 1) * n + (j + 1)) = Int.ofNat 0) ↔ False
-    exact ⟨fun h => Nat.succ_ne_zero j (Nat.add_eq_zero_iff.mp (ofNat_eq.mp h)).2, False.elim⟩
-  | .ofNat (m + 1), .negSucc j, b, h, n => by
-    cases h
-    show (Int.ofNat (m + 1) * n + Int.negSucc j = 0) ↔ (divSingleton (m + 1) (j + 1)).holds n
-    rw [Int.negSucc_eq, ← Int.sub_eq_add_neg, Int.sub_eq_zero,
-      show Int.ofNat (m + 1) * n = Int.ofNat ((m + 1) * n) from rfl,
-      show ((j : Int) + 1) = Int.ofNat (j + 1) from rfl, ofNat_eq]
-    exact divSingleton_holds (Nat.succ_pos m) n
-  | .negSucc m, .ofNat j, b, h, n => by
-    cases h
-    show (Int.negSucc m * n + Int.ofNat j = 0) ↔ (divSingleton (m + 1) j).holds n
-    rw [Int.add_comm, Int.negSucc_eq, Int.neg_mul, ← Int.sub_eq_add_neg, Int.sub_eq_zero,
-      show ((m : Int) + 1) * n = Int.ofNat ((m + 1) * n) from rfl, ofNat_eq]
-    exact ⟨fun h => (divSingleton_holds (Nat.succ_pos m) n).mp h.symm,
-      fun h => ((divSingleton_holds (Nat.succ_pos m) n).mpr h).symm⟩
-  | .negSucc m, .negSucc j, b, h, n => by
-    cases h
-    show (Int.negSucc m * n + Int.negSucc j = 0) ↔ False
-    refine ⟨fun h => ?_, False.elim⟩
-    rw [Int.negSucc_eq, Int.negSucc_eq, Int.neg_mul, ← Int.sub_eq_add_neg, Int.sub_eq_zero] at h
-    have h₁ : -(((m : Int) + 1) * n) ≤ 0 :=
-      Int.neg_nonpos_of_nonneg (Int.mul_nonneg (Int.ofNat_zero_le _) (Int.ofNat_zero_le _))
-    rw [h] at h₁
-    exact absurd h₁ (Int.not_le.mpr (Int.ofNat_succ_pos j))
 
 /-- The relation's test, as the bound (`≤` and `=`). -/
 theorem boundRel_holds {r : LinRel} {c k : Int} {b : Lin} (h : boundRel r c k = .ok b) (n : Nat) :
