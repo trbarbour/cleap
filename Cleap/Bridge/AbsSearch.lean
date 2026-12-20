@@ -22,6 +22,9 @@ root**.
 * **The search at a root** (`rootCert?`): dispatches on the term's head for the named root, and calls
   `admCert?` on the immediate subterms (B3: subproofs come from the whole library). Exact per root
   (`rootCert?_iff`, C2).
+* **One summary per chain** (step R4.5, S10): `admCertS` and `rootCertS?` find the first false
+  leading atom in one pass and inspect nothing more below it; they return what `admCert?` and
+  `rootCert?` return (`admCertS_eq`, `rootCertS?_eq`, A4 of step R4).
 * **The table search** (`searchT`, B5, C1): the roots of the table in order, the first that has a
   certificate. An empty result excludes every enabled root. **All names** (`listT`, B4, C2): every
   enabled root that has a certificate, with one checked tree each.
@@ -590,6 +593,204 @@ theorem rootCert?_iff {Γ : Ctx} {a : Ty} {r : Root} {ρ : Env Γ} {e : Tm Γ a}
     exact ⟨c, rootCert?_sound hc⟩
   · rintro ⟨c, rfl, hc⟩
     exact rootCert?_complete hc
+
+/-! ## One summary per chain of leading guards (step R4.5, S10; Fable's ruling 1 on R4 §4)
+
+`admCert?` decides, at each guard of a chain of leading atoms, whether the head atom is false
+(`guardHead?`) and then whether any leading atom of the rest is false (`jointFalse`); where all hold
+it descends one guard and scans the shorter chain again, so an all-true chain of `n` atoms costs
+`n + n(n+1)/2` atom inspections. `admCertS` finds the first false leading atom in one pass
+(`firstFalse`) and carries what it learned (`known`: every leading atom of the rest holds) down the
+chain, where it inspects nothing more: `n` inspections. Source order, operand demand and the
+priority of explanations (head atom, then joint, then body) are unchanged: A4 (`admCertS_eq`) says it
+returns what `admCert?` returns, certificate included. The summary lives within one search call;
+it is not reused across roots (each root request starts a fresh call). -/
+
+/-- The index of the first false atom of a list, in one pass. -/
+def firstFalse {Γ : Ctx} (ρ : Env Γ) : List (Atom Γ) → Option Nat
+  | [] => none
+  | c :: cs => if c.holds? ρ then (firstFalse ρ cs).map (· + 1) else some 0
+
+theorem firstFalse_none {Γ : Ctx} {ρ : Env Γ} :
+    ∀ {cs : List (Atom Γ)}, firstFalse ρ cs = none ↔ ∀ c ∈ cs, c.holds? ρ = true
+  | [] => by simp [firstFalse]
+  | c :: cs => by
+    unfold firstFalse
+    by_cases h : c.holds? ρ = true
+    · simp only [h, if_true, Option.map_eq_none_iff, firstFalse_none, List.mem_cons, forall_eq_or_imp,
+        true_and]
+    · simp only [h, Bool.false_eq_true, if_false, reduceCtorEq, List.mem_cons, forall_eq_or_imp,
+        false_and]
+
+theorem atomFalse_eq {Γ : Ctx} (ρ : Env Γ) (rel : Rel) (ts : List (Int × Var Γ .nat)) (k : Int) :
+    atomFalse ρ rel ts k = !(Atom.holds? ρ ⟨rel, ts, k⟩) := by
+  unfold atomFalse Atom.holds?
+  cases linVal ρ ts <;> simp
+
+theorem any_eq_firstFalse {Γ : Ctx} (ρ : Env Γ) :
+    ∀ cs : List (Atom Γ), (cs.any fun c => !c.holds? ρ) = (firstFalse ρ cs).isSome
+  | [] => rfl
+  | c :: cs => by
+    unfold firstFalse
+    cases h : c.holds? ρ <;> simp [h, any_eq_firstFalse ρ cs]
+
+theorem jointFalse_eq {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) :
+    jointFalse ρ e = (firstFalse ρ (leadAtoms e)).isSome :=
+  any_eq_firstFalse ρ (leadAtoms e)
+
+/-- Whether a guard's condition is an atom (a leading atom). -/
+def isAtomTm {Γ : Ctx} : Tm Γ .bit → Bool
+  | .atom .. => true
+  | _ => false
+
+/-- **The search, with one summary per chain of leading guards** (step R4.5, S10). -/
+def admCertS {Γ : Ctx} {a : Ty} (ρ : Env Γ) (known : Bool) : Tm Γ a → Option Cert
+  | .failed => some .fail
+  | .choice e₁ e₂ => match admCertS ρ false e₁, admCertS ρ false e₂ with
+    | some c₁, some c₂ => some (.choice c₁ c₂)
+    | _, _ => none
+  | .guard g e =>
+    if known && isAtomTm g then (admCertS ρ true e).map .guardBody
+    else match g with
+      | .atom rel ts k => match firstFalse ρ (leadAtoms (.guard (.atom rel ts k) e)) with
+        | some 0 => some .guardAtom
+        | some (_ + 1) => some .guardJoint
+        | none => (admCertS ρ true e).map .guardBody
+      | g => match guardHead? ρ g with
+        | some c => some c
+        | none => (admCertS ρ false e).map .guardBody
+  | .let_ .free body => absCert?.letFree? ρ body
+  | .caseNat (.var x) z f => match ρ.get x with
+    | .nzero => (admCertS ρ false z).map .caseZero
+    | .succ u => (admCertS (.cons u ρ) false f).map .caseSucc
+    | _ => none
+  | .pair e₁ e₂ => match admCertS ρ false e₁ with
+    | some c => some (.pairFst c)
+    | none => (admCertS ρ false e₂).map .pairSnd
+  | _ => none
+
+theorem leadAtoms_guard_nonatom {Γ : Ctx} {a : Ty} {g : Tm Γ .bit} (e : Tm Γ a)
+    (hg : isAtomTm g = false) : leadAtoms (.guard g e) = [] := by
+  cases g <;> first | rfl | cases hg
+
+/-- **A4 of step R4**: the summarised search returns what the present search returns, certificate
+included, given what it knows (every leading atom holds where `known`). -/
+theorem admCertS_eq {Γ : Ctx} {a : Ty} (e : Tm Γ a) :
+    ∀ (ρ : Env Γ) (known : Bool), (known = true → ∀ c ∈ leadAtoms e, c.holds? ρ = true) →
+      admCertS ρ known e = admCert? ρ e := by
+  induction e with
+  | failed => intro _ _ _; rfl
+  | choice e₁ e₂ ih₁ ih₂ =>
+    intro ρ _ _
+    simp only [admCertS, admCert?, ih₁ ρ false (fun h => nomatch h), ih₂ ρ false (fun h => nomatch h)]
+    try rfl
+  | guard g e _ ih =>
+    intro ρ known hk
+    by_cases hg : isAtomTm g = true
+    · cases g with
+      | atom rel ts k =>
+        have hfirst := fun (h : known = true) => hk h
+        cases known with
+        | true =>
+          have hall := hk rfl
+          have hhead : Atom.holds? ρ ⟨rel, ts, k⟩ = true := hall _ (.head _)
+          have htail : ∀ c ∈ leadAtoms e, c.holds? ρ = true := fun c hc => hall c (.tail _ hc)
+          have hj : jointFalse ρ (.guard (.atom rel ts k) e) = false := by
+            rw [jointFalse_eq, (firstFalse_none).mpr hall]; rfl
+          simp only [admCertS, admCert?, hg, Bool.and_self, if_true, guardHead?, atomFalse_eq,
+            hhead, Bool.not_true, Bool.false_eq_true, if_false, hj, ih ρ true (fun _ => htail)]
+        | false =>
+          simp only [admCertS, admCert?, Bool.false_and, Bool.false_eq_true, if_false, guardHead?,
+            atomFalse_eq, jointFalse_eq]
+          cases hh : Atom.holds? ρ ⟨rel, ts, k⟩ with
+          | false => simp [firstFalse, leadAtoms, hh]
+          | true =>
+            cases hf : firstFalse ρ (leadAtoms e) with
+            | none =>
+              have htail := (firstFalse_none).mp hf
+              simp [firstFalse, leadAtoms, hh, hf, ih ρ true (fun _ => htail)]
+            | some n => simp [firstFalse, leadAtoms, hh, hf]
+      | _ => cases hg
+    · have hg' : isAtomTm g = false := by simpa using hg
+      have hl := leadAtoms_guard_nonatom e hg'
+      have hj : jointFalse ρ (.guard g e) = false := by unfold jointFalse; rw [hl]; rfl
+      unfold admCertS
+      simp only [hg', Bool.and_false, Bool.false_eq_true, if_false]
+      split
+      · rename_i rel ts k; cases hg'
+      · simp only [admCert?, hj, Bool.false_eq_true, if_false, ih ρ false (fun h => nomatch h)]
+        try rfl
+  | let_ e₁ e₂ _ _ =>
+    intro _ _ _
+    cases e₁ <;> rfl
+  | caseNat s z f _ ihz ihf =>
+    intro ρ _ _
+    cases s with
+    | var x =>
+      simp only [admCertS, admCert?]
+      cases hx : ρ.get x with
+      | nzero => simp only [ihz ρ false (fun h => nomatch h)]
+      | succ u => simp only [ihf _ false (fun h => nomatch h)]
+      | bot => rfl
+    | _ => rfl
+  | pair e₁ e₂ ih₁ ih₂ =>
+    intro ρ _ _
+    simp only [admCertS, admCert?, ih₁ ρ false (fun h => nomatch h), ih₂ ρ false (fun h => nomatch h)]
+    try rfl
+  | _ => intro _ _ _; rfl
+
+/-- **The search at a root, with the summarised subproof search** (step R4.5): `rootCert?` with
+`admCertS` for its subproofs. -/
+def rootCertS? {Γ : Ctx} {a : Ty} (r : Root) (ρ : Env Γ) : Tm Γ a → Option Cert
+  | .failed => if r = .fail then some .fail else none
+  | .choice e₁ e₂ =>
+    if r = .choice then
+      match admCertS ρ false e₁, admCertS ρ false e₂ with
+      | some c₁, some c₂ => some (.choice c₁ c₂)
+      | _, _ => none
+    else none
+  | .guard g e =>
+    match r with
+    | .guardAtom | .guardProjAtom => (guardHead? ρ g).filter (·.root = r)
+    | .guardJoint => if jointFalse ρ (.guard g e) then some .guardJoint else none
+    | .guardBody => (admCertS ρ false e).map .guardBody
+    | _ => none
+  | .let_ .free body => if r = .letFree then absCert?.letFree? ρ body else none
+  | .caseNat (.var x) z f =>
+    match r, ρ.get x with
+    | .caseZero, .nzero => (admCertS ρ false z).map .caseZero
+    | .caseSucc, .succ u => (admCertS (.cons u ρ) false f).map .caseSucc
+    | _, _ => none
+  | .pair e₁ e₂ =>
+    match r with
+    | .pairFst => (admCertS ρ false e₁).map .pairFst
+    | .pairSnd => (admCertS ρ false e₂).map .pairSnd
+    | _ => none
+  | _ => none
+
+/-- **A4 at a root**: the summarised root search returns what `rootCert?` returns. -/
+theorem rootCertS?_eq {Γ : Ctx} {a : Ty} (r : Root) (ρ : Env Γ) (e : Tm Γ a) :
+    rootCertS? r ρ e = rootCert? r ρ e := by
+  have hS : ∀ {Δ : Ctx} {b : Ty} (σ : Env Δ) (t : Tm Δ b), admCertS σ false t = admCert? σ t :=
+    fun σ t => admCertS_eq t σ false (fun h => nomatch h)
+  cases e with
+  | choice e₁ e₂ => simp only [rootCertS?, rootCert?, hS]
+  | guard g e => cases r <;> simp only [rootCertS?, rootCert?, hS]
+  | caseNat s z f =>
+    cases s with
+    | var x => cases r <;> cases ρ.get x <;> simp only [rootCertS?, rootCert?, hS]
+    | _ => rfl
+  | pair e₁ e₂ => cases r <;> simp only [rootCertS?, rootCert?, hS]
+  | let_ e₁ e₂ => cases e₁ <;> rfl
+  | _ => rfl
+
+theorem rootCertS?_sound {Γ : Ctx} {a : Ty} {r : Root} {ρ : Env Γ} {e : Tm Γ a} {c : Cert}
+    (h : rootCertS? r ρ e = some c) : c.root = r ∧ AdmA c ρ e :=
+  rootCert?_sound (rootCertS?_eq r ρ e ▸ h)
+
+theorem rootCertS?_complete {Γ : Ctx} {a : Ty} {c : Cert} {ρ : Env Γ} {e : Tm Γ a}
+    (h : AdmA c ρ e) : (rootCertS? c.root ρ e).isSome = true := by
+  rw [rootCertS?_eq]; exact rootCert?_complete h
 
 /-! ## The table search (B5, C1) and all names (B4, C2) -/
 
