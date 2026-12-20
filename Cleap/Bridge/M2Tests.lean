@@ -304,18 +304,22 @@ info: rollback: command `Cleap.Bridge.NegTableGen.elabLogicNegTable`: the inject
 info: #logic_neg_table Cleap.Bridge.M2Tests.regS: rules [letFree] (declared roots; the specification's negative evidence is "an admissible certificate whose root is in the table holds at the input")
 a table selects roots: subproofs come from the library's rules ([guardAtom,
  guardProjAtom,
+ guardProj,
  fail,
  choice,
  guardJoint,
  guardBody,
  letFree,
+ letCases,
  caseZero,
  caseSucc,
  pairFst,
  pairSnd,
+ freeN,
+ parity,
  valueGuard,
  outsideImage]), enabled or not
-checker: the library's table checker (a search by root, exact for the table at every input)
+checker: the extended library's search, directed by the enabled roots in table order (step A4); exact for the table at an input where every enabled root's search is (guardAtom, guardProjAtom, guardProj, fail, guardJoint, letFree, valueGuard, outsideImage)
 read from the graph's record: the selection Cleap.Bridge.M2Tests.regS.pubs and the opened body Cleap.Bridge.M2Tests.regS.body (the query is built from them, NegQuery.ofNumSel: each public value on its root, the environment the positive side's)
 witness: Cleap.Bridge.M2Tests.regS.witness?, generated from the source's selection law (the lower endpoint of the private unknown's interval, checked), passed to Cleap.Bridge.M2Tests.regS.replyAny after a supplied one; Cleap.Bridge.M2Tests.regS.witness?_complete: at a total input it returns nothing exactly when there is no result
 claims: Cleap.Bridge.M2Tests.regS.negSound (negSound), Cleap.Bridge.M2Tests.regS.negCoversRules (coversRules), registered against Cleap.Bridge.M2Tests.regS.negSpec, about the run Cleap.Bridge.M2Tests.regS.negRun; refComplete is not registered (not proved for this table)

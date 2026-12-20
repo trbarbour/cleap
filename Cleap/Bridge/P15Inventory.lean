@@ -23,6 +23,6 @@ ends at a local fact, with no cycle (`keysChainGaps`).
 
 open Lean Elab Command Cleap.Meta in
 run_cmd do
-  let es ← liftTermElabM <| keysInventory (← getEnv)
+  let es := keysInventory (← getEnv)
   if es.isEmpty then throwError "P17.3: the inventory is empty (a wrong import set would pass vacuously)"
   for g in keysChainGaps es do logError m!"P17.3: {g}"

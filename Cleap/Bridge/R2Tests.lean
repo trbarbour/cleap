@@ -167,6 +167,7 @@ def ckV : TableChecker libV :=
       split at h
       · rename_i hc; cases h; exact hc
       · cases h)
+    (Cleap.Bridge.NegTable.AbsenceSearch.none libV (fun _ h => nomatch h))
 
 /-- The fixture's table. -/
 def tblV : Table libV.Root := ⟨[()], by decide⟩

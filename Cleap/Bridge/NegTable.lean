@@ -257,10 +257,12 @@ structure TableChecker (L : RuleLib) where
   listAll : {Γ : Ctx} → {a : Ty} → Table L.Root → Env Γ → Tm Γ a → Val a → List L.Cert
   list_sound : ∀ {Γ : Ctx} {a : Ty} {tbl : Table L.Root} {ρ : Env Γ} {e : Tm Γ a} {v : Val a}
     {c : L.Cert}, c ∈ listAll tbl ρ e v → L.root c ∈ tbl.names ∧ L.Adm c ρ e v
-  listExact : Bool
+  /-- Where the listing is exact, per table and input (step A4: a checker exact for some roots
+  only lists exactly where the table enables only those). -/
+  listExact : {Γ : Ctx} → {a : Ty} → Table L.Root → Env Γ → Tm Γ a → Val a → Bool
   /-- **C2, exactness per name**, where the listing is exact. -/
-  list_exact : listExact = true → ∀ {Γ : Ctx} {a : Ty} {tbl : Table L.Root} {ρ : Env Γ}
-    {e : Tm Γ a} {v : Val a} {r : L.Root},
+  list_exact : ∀ {Γ : Ctx} {a : Ty} {tbl : Table L.Root} {ρ : Env Γ} {e : Tm Γ a} {v : Val a},
+    listExact tbl ρ e v = true → ∀ {r : L.Root},
       r ∈ (listAll tbl ρ e v).map L.root ↔ r ∈ tbl.names ∧ ∃ c, L.root c = r ∧ L.Adm c ρ e v
   /-- **Coherence** (step R3, Q8): where the single search returns nothing, the listing is empty, so a
   listed certificate never stands beside "no certificate found". -/
@@ -286,7 +288,7 @@ def libTableChecker : TableChecker libA where
   exact_spec _ h := Cleap.Bridge.AbsRules.searchT_none h
   listAll tbl ρ e _ := Cleap.Bridge.AbsRules.listT tbl.names ρ e
   list_sound h := Cleap.Bridge.AbsRules.listT_sound h
-  listExact := true
+  listExact _ _ _ _ := true
   list_exact _ := Cleap.Bridge.AbsRules.listT_iff
   coherent h := List.eq_nil_iff_forall_not_mem.mpr fun c hc =>
     Cleap.Bridge.AbsRules.searchT_none h c (Cleap.Bridge.AbsRules.listT_sound hc).1
@@ -297,12 +299,44 @@ def libTableChecker : TableChecker libA where
   absentExact _ _ _ := true
   absent_exact _ h c hc _ hall := Cleap.Bridge.AbsRules.searchT_none h c hc (hall .bot)
 
+/-- **A value-free absence search** (step A4, T2): from a table, an environment and a term, a
+certificate of scope *no result* admissible at every value, with its soundness; and where it knows
+the table (`absentExact`), an empty result excludes every enabled root of that scope. A supplied
+single-answer checker takes one explicitly (`TableChecker.ofCheck`), so an absence search that always
+fails is a named choice (`unknown`), never a silent default. -/
+structure AbsenceSearch (L : RuleLib) where
+  absent : {Γ : Ctx} → {a : Ty} → Table L.Root → Env Γ → Tm Γ a → Option L.Cert
+  absent_sound : ∀ {Γ : Ctx} {a : Ty} {tbl : Table L.Root} {ρ : Env Γ} {e : Tm Γ a} {c : L.Cert},
+    absent tbl ρ e = some c →
+      L.root c ∈ tbl.names ∧ L.scope (L.root c) = .noResult ∧ ∀ v, L.Adm c ρ e v
+  absentExact : {Γ : Ctx} → {a : Ty} → Table L.Root → Env Γ → Tm Γ a → Bool
+  absent_exact : ∀ {Γ : Ctx} {a : Ty} {tbl : Table L.Root} {ρ : Env Γ} {e : Tm Γ a},
+    absentExact tbl ρ e = true → absent tbl ρ e = none →
+      ∀ c, L.root c ∈ tbl.names → L.scope (L.root c) = .noResult → ¬ ∀ v, L.Adm c ρ e v
+
+/-- **No absence search supplied**: nothing, never exact. Its name says what it is; a reply built on
+it says "no certificate found" for every absence request. -/
+def AbsenceSearch.unknown (L : RuleLib) : AbsenceSearch L where
+  absent _ _ _ := none
+  absent_sound h := nomatch h
+  absentExact _ _ _ := false
+  absent_exact hx := absurd hx Bool.false_ne_true
+
+/-- **A library with no scheme of scope *no result*** (a value library): nothing, exact, since no
+root can be of that scope. -/
+def AbsenceSearch.none (L : RuleLib) (h : ∀ r, L.scope r ≠ .noResult) : AbsenceSearch L where
+  absent _ _ _ := Option.none
+  absent_sound h := nomatch h
+  absentExact _ _ _ := true
+  absent_exact _ _ c _ hs _ := h (L.root c) hs
+
 /-- A supplied checker from a single-answer function: its soundness, not exact, listing its one
-answer (not exact). -/
+answer (not exact); its absence search is supplied (step A4, T2). -/
 def TableChecker.ofCheck {L : RuleLib}
     (f : {Γ : Ctx} → {a : Ty} → Table L.Root → Env Γ → Tm Γ a → Val a → Option L.Cert)
     (h : ∀ {Γ : Ctx} {a : Ty} {tbl : Table L.Root} {ρ : Env Γ} {e : Tm Γ a} {v : Val a}
-      {c : L.Cert}, f tbl ρ e v = some c → L.root c ∈ tbl.names ∧ L.Adm c ρ e v) :
+      {c : L.Cert}, f tbl ρ e v = some c → L.root c ∈ tbl.names ∧ L.Adm c ρ e v)
+    (abs : AbsenceSearch L) :
     TableChecker L where
   check := f
   sound := h
@@ -310,22 +344,23 @@ def TableChecker.ofCheck {L : RuleLib}
   exact_spec hx := absurd hx Bool.false_ne_true
   listAll tbl ρ e v := (f tbl ρ e v).toList
   list_sound hc := h (Option.mem_toList.mp hc)
-  listExact := false
+  listExact _ _ _ _ := false
   list_exact hx := absurd hx Bool.false_ne_true
   coherent h := by simp only [h, Option.toList_none]
-  absent _ _ _ := none
-  absent_sound h := nomatch h
-  absentExact _ _ _ := false
-  absent_exact hx := absurd hx Bool.false_ne_true
+  absent := abs.absent
+  absent_sound := abs.absent_sound
+  absentExact := abs.absentExact
+  absent_exact := abs.absent_exact
 
 /-- A supplied checker with a proof that it is exact at every input (its listing is its one answer,
-not exact). -/
+not exact); its absence search is supplied. -/
 def TableChecker.ofExact {L : RuleLib}
     (f : {Γ : Ctx} → {a : Ty} → Table L.Root → Env Γ → Tm Γ a → Val a → Option L.Cert)
     (h : ∀ {Γ : Ctx} {a : Ty} {tbl : Table L.Root} {ρ : Env Γ} {e : Tm Γ a} {v : Val a}
       {c : L.Cert}, f tbl ρ e v = some c → L.root c ∈ tbl.names ∧ L.Adm c ρ e v)
     (hx : ∀ {Γ : Ctx} {a : Ty} {tbl : Table L.Root} {ρ : Env Γ} {e : Tm Γ a} {v : Val a},
-      f tbl ρ e v = none → ∀ c, L.root c ∈ tbl.names → ¬ L.Adm c ρ e v) :
+      f tbl ρ e v = none → ∀ c, L.root c ∈ tbl.names → ¬ L.Adm c ρ e v)
+    (abs : AbsenceSearch L) :
     TableChecker L where
   check := f
   sound := h
@@ -333,13 +368,13 @@ def TableChecker.ofExact {L : RuleLib}
   exact_spec _ := hx
   listAll tbl ρ e v := (f tbl ρ e v).toList
   list_sound hc := h (Option.mem_toList.mp hc)
-  listExact := false
+  listExact _ _ _ _ := false
   list_exact hx := absurd hx Bool.false_ne_true
   coherent h := by simp only [h, Option.toList_none]
-  absent _ _ _ := none
-  absent_sound h := nomatch h
-  absentExact _ _ _ := false
-  absent_exact hx := absurd hx Bool.false_ne_true
+  absent := abs.absent
+  absent_sound := abs.absent_sound
+  absentExact := abs.absentExact
+  absent_exact := abs.absent_exact
 
 /-! ## R3.4: a checker built root by root, and the sum of two libraries (Fable's ruling 1 on R3, P2)
 
@@ -409,8 +444,8 @@ def TableChecker.ofRoots {L : RuleLib} (rc : RootChecker L) : TableChecker L whe
     have ⟨r, hr, hf⟩ := List.mem_filterMap.mp h
     have ⟨hroot, hadm⟩ := rc.find_sound hf
     ⟨hroot ▸ hr, hadm⟩
-  listExact := true
-  list_exact _ {_ _ tbl ρ e v r} := by
+  listExact _ _ _ _ := true
+  list_exact {_ _ tbl ρ e v} _ {r} := by
     constructor
     · intro hm
       obtain ⟨c, hc, hcr⟩ := List.mem_map.mp hm
@@ -442,6 +477,120 @@ theorem TableChecker.ofRoots_nodup {L : RuleLib} (rc : RootChecker L) {Γ : Ctx}
     (tbl : Table L.Root) (ρ : Env Γ) (e : Tm Γ a) (v : Val a) :
     (((TableChecker.ofRoots rc).listAll tbl ρ e v).map L.root).Nodup :=
   RootChecker.nodup_map_root_filterMap L.root _ (fun _ _ h => (rc.find_sound h).1) tbl.nodup
+
+/-! ## A4: a search by root, sound, exact where it is proved (step A4, T1, T2, T8)
+
+`RootChecker` asks every root's search to be complete. A search over a library whose admissible
+certificates are not all reachable (the extended library: a linear refutation of any support) is
+sound for every root and exact only for some roots at some inputs. `RootSearch` states that: a
+certificate with the requested root, sound; and a flag per root and input where an empty result is
+proved to exclude every certificate with that root (T8: exactness is local). The table checker
+built from it (`ofRootSearch`) is directed by the table: it asks each enabled root in table order,
+never one global search filtered by root (T1). -/
+
+/-- **A search by root** (T1, T2): for each root, a certificate with that root about a value
+(`find`), and a value-free absence certificate with that root (`abs`), each sound; where the flag
+says so, each is exact for that root at that input. -/
+structure RootSearch (L : RuleLib) where
+  find : {Γ : Ctx} → {a : Ty} → L.Root → Env Γ → Tm Γ a → Val a → Option L.Cert
+  find_sound : ∀ {Γ : Ctx} {a : Ty} {r : L.Root} {ρ : Env Γ} {e : Tm Γ a} {v : Val a} {c : L.Cert},
+    find r ρ e v = some c → L.root c = r ∧ L.Adm c ρ e v
+  /-- Where `find` is proved exact for the root at the input. -/
+  findExact : {Γ : Ctx} → {a : Ty} → L.Root → Env Γ → Tm Γ a → Val a → Bool
+  find_exact : ∀ {Γ : Ctx} {a : Ty} {r : L.Root} {ρ : Env Γ} {e : Tm Γ a} {v : Val a},
+    findExact r ρ e v = true → find r ρ e v = none → ∀ c, L.root c = r → ¬ L.Adm c ρ e v
+  abs : {Γ : Ctx} → {a : Ty} → L.Root → Env Γ → Tm Γ a → Option L.Cert
+  abs_sound : ∀ {Γ : Ctx} {a : Ty} {r : L.Root} {ρ : Env Γ} {e : Tm Γ a} {c : L.Cert},
+    abs r ρ e = some c → L.root c = r ∧ L.scope r = .noResult ∧ ∀ v, L.Adm c ρ e v
+  /-- Where `abs` is proved exact for the root at the input. -/
+  absExact : {Γ : Ctx} → {a : Ty} → L.Root → Env Γ → Tm Γ a → Bool
+  abs_exact : ∀ {Γ : Ctx} {a : Ty} {r : L.Root} {ρ : Env Γ} {e : Tm Γ a},
+    absExact r ρ e = true → abs r ρ e = none →
+      ∀ c, L.root c = r → L.scope r = .noResult → ¬ ∀ v, L.Adm c ρ e v
+
+/-- A checker by root is a search by root, exact everywhere. -/
+def RootChecker.toSearch {L : RuleLib} (rc : RootChecker L) : RootSearch L where
+  find := rc.find
+  find_sound := rc.find_sound
+  findExact _ _ _ _ := true
+  find_exact {_ _ r ρ e v} _ h c hc hadm := by
+    have hs := rc.find_complete hadm
+    rw [hc, h] at hs
+    cases hs
+  abs := rc.abs
+  abs_sound := rc.abs_sound
+  absExact _ _ _ := true
+  abs_exact {_ _ r ρ e} _ h c hc hsc hall := by
+    have hs := rc.abs_complete (hc ▸ hsc) hall
+    rw [hc, h] at hs
+    cases hs
+
+/-- Whether every root of a list satisfies `p` (a `Bool`-valued `List.all` with its law). -/
+theorem all_mem {R : Type} {p : R → Bool} {l : List R} (h : l.all p = true) {r : R} (hr : r ∈ l) :
+    p r = true :=
+  List.all_eq_true.mp h r hr
+
+/-- **The table checker of a search by root** (T1, T8): the first enabled root, in table order,
+with a certificate; exact at an input where every enabled root's search is; the listing of every
+enabled root's certificate, exact where every enabled root's search is; the absence search over the
+enabled roots, exact where every enabled root's absence search is. Search, listing and absence
+search are folds over the table's roots, so they cohere (Q8) and list one tree per root (Q9). -/
+def TableChecker.ofRootSearch {L : RuleLib} (rs : RootSearch L) : TableChecker L where
+  check tbl ρ e v := tbl.names.findSome? (rs.find · ρ e v)
+  sound h :=
+    have ⟨r, hr, hf⟩ := List.exists_of_findSome?_eq_some h
+    have ⟨hroot, hadm⟩ := rs.find_sound hf
+    ⟨hroot ▸ hr, hadm⟩
+  exactAt tbl ρ e v := tbl.names.all (rs.findExact · ρ e v)
+  exact_spec hx h c hc hadm :=
+    rs.find_exact (all_mem hx hc) (List.findSome?_eq_none_iff.mp h _ hc) c rfl hadm
+  listAll tbl ρ e v := tbl.names.filterMap (rs.find · ρ e v)
+  list_sound h :=
+    have ⟨r, hr, hf⟩ := List.mem_filterMap.mp h
+    have ⟨hroot, hadm⟩ := rs.find_sound hf
+    ⟨hroot ▸ hr, hadm⟩
+  listExact tbl ρ e v := tbl.names.all (rs.findExact · ρ e v)
+  list_exact {_ _ tbl ρ e v} hx {r} := by
+    constructor
+    · intro hm
+      obtain ⟨c, hc, hcr⟩ := List.mem_map.mp hm
+      obtain ⟨r', hr', hf⟩ := List.mem_filterMap.mp hc
+      have ⟨hroot, hadm⟩ := rs.find_sound hf
+      exact ⟨hcr ▸ hroot ▸ hr', c, hcr, hadm⟩
+    · rintro ⟨hr, c, hcr, hadm⟩
+      cases hf : rs.find r ρ e v with
+      | none => exact absurd hadm (rs.find_exact (all_mem hx hr) hf c hcr)
+      | some c' =>
+        exact List.mem_map.mpr ⟨c', List.mem_filterMap.mpr ⟨r, hr, hf⟩, (rs.find_sound hf).1⟩
+  coherent h := List.filterMap_eq_nil_iff.mpr (List.findSome?_eq_none_iff.mp h)
+  absent tbl ρ e := tbl.names.findSome? (rs.abs · ρ e)
+  absent_sound h :=
+    have ⟨r, hr, hf⟩ := List.exists_of_findSome?_eq_some h
+    have ⟨hroot, hsc, hadm⟩ := rs.abs_sound hf
+    ⟨hroot ▸ hr, hroot ▸ hsc, hadm⟩
+  absentExact tbl ρ e := tbl.names.all (rs.absExact · ρ e)
+  absent_exact hx h c hc hsc hall :=
+    rs.abs_exact (all_mem hx hc) (List.findSome?_eq_none_iff.mp h _ hc) c rfl hsc hall
+
+/-- **Q9 for `ofRootSearch`**: its listing has one tree per root. -/
+theorem TableChecker.ofRootSearch_nodup {L : RuleLib} (rs : RootSearch L) {Γ : Ctx} {a : Ty}
+    (tbl : Table L.Root) (ρ : Env Γ) (e : Tm Γ a) (v : Val a) :
+    (((TableChecker.ofRootSearch rs).listAll tbl ρ e v).map L.root).Nodup :=
+  RootChecker.nodup_map_root_filterMap L.root _ (fun _ _ h => (rs.find_sound h).1) tbl.nodup
+
+/-- **B1 of step A4, the table is respected**: the checker's answer is the first enabled root, in
+table order, whose search succeeds; so a certificate with an enabled root that its root's search
+finds is never hidden by a disabled one (the two-failed-fields test, U1). -/
+theorem TableChecker.ofRootSearch_isSome {L : RuleLib} (rs : RootSearch L) {Γ : Ctx} {a : Ty}
+    {tbl : Table L.Root} {ρ : Env Γ} {e : Tm Γ a} {v : Val a} {r : L.Root} (hr : r ∈ tbl.names)
+    (h : (rs.find r ρ e v).isSome = true) :
+    ((TableChecker.ofRootSearch rs).check tbl ρ e v).isSome = true := by
+  show (tbl.names.findSome? (rs.find · ρ e v)).isSome = true
+  cases hf : tbl.names.findSome? (rs.find · ρ e v) with
+  | some _ => rfl
+  | none =>
+    have := List.findSome?_eq_none_iff.mp hf r hr
+    rw [this] at h; cases h
 
 open Cleap.Bridge.AbsRules (rootCert? rootCert?_sound rootCert?_complete) in
 /-- **Step A1's library, root by root**: `rootCert?` for both searches (its admissibility does not
@@ -512,6 +661,60 @@ def RootChecker.sum {L₁ L₂ : RuleLib} (r₁ : RootChecker L₁) (r₂ : Root
     | inl c => exact Option.isSome_map.trans (r₁.abs_complete hs h)
     | inr c => exact Option.isSome_map.trans (r₂.abs_complete hs h)
 
+/-- **The sum of two searches by root** (step A4, T3): each root is decided by its library's search;
+a root is exact where its library's search is. The value rules compose with the absence rules as
+the second summand. -/
+def RootSearch.sum {L₁ L₂ : RuleLib} (r₁ : RootSearch L₁) (r₂ : RootSearch L₂) :
+    RootSearch (L₁.sum L₂) where
+  find
+    | .inl r, ρ, e, v => (r₁.find r ρ e v).map .inl
+    | .inr r, ρ, e, v => (r₂.find r ρ e v).map .inr
+  find_sound {_ _ r ρ e v c} h := by
+    cases r with
+    | inl r =>
+      obtain ⟨c₁, hf, rfl⟩ := Option.map_eq_some_iff.mp h
+      exact ⟨congrArg Sum.inl (r₁.find_sound hf).1, (r₁.find_sound hf).2⟩
+    | inr r =>
+      obtain ⟨c₂, hf, rfl⟩ := Option.map_eq_some_iff.mp h
+      exact ⟨congrArg Sum.inr (r₂.find_sound hf).1, (r₂.find_sound hf).2⟩
+  findExact
+    | .inl r, ρ, e, v => r₁.findExact r ρ e v
+    | .inr r, ρ, e, v => r₂.findExact r ρ e v
+  find_exact {_ _ r ρ e v} hx h c hc hadm := by
+    cases r with
+    | inl r =>
+      cases c with
+      | inl c => exact r₁.find_exact hx (Option.map_eq_none_iff.mp h) c (Sum.inl.inj hc) hadm
+      | inr c => cases hc
+    | inr r =>
+      cases c with
+      | inl c => cases hc
+      | inr c => exact r₂.find_exact hx (Option.map_eq_none_iff.mp h) c (Sum.inr.inj hc) hadm
+  abs
+    | .inl r, ρ, e => (r₁.abs r ρ e).map .inl
+    | .inr r, ρ, e => (r₂.abs r ρ e).map .inr
+  abs_sound {_ _ r ρ e c} h := by
+    cases r with
+    | inl r =>
+      obtain ⟨c₁, hf, rfl⟩ := Option.map_eq_some_iff.mp h
+      exact ⟨congrArg Sum.inl (r₁.abs_sound hf).1, (r₁.abs_sound hf).2.1, (r₁.abs_sound hf).2.2⟩
+    | inr r =>
+      obtain ⟨c₂, hf, rfl⟩ := Option.map_eq_some_iff.mp h
+      exact ⟨congrArg Sum.inr (r₂.abs_sound hf).1, (r₂.abs_sound hf).2.1, (r₂.abs_sound hf).2.2⟩
+  absExact
+    | .inl r, ρ, e => r₁.absExact r ρ e
+    | .inr r, ρ, e => r₂.absExact r ρ e
+  abs_exact {_ _ r ρ e} hx h c hc hsc hall := by
+    cases r with
+    | inl r =>
+      cases c with
+      | inl c => exact r₁.abs_exact hx (Option.map_eq_none_iff.mp h) c (Sum.inl.inj hc) hsc hall
+      | inr c => cases hc
+    | inr r =>
+      cases c with
+      | inl c => cases hc
+      | inr c => exact r₂.abs_exact hx (Option.map_eq_none_iff.mp h) c (Sum.inr.inj hc) hsc hall
+
 /-- The roots of a sum table from the first library. -/
 def Table.inlPart {R₁ R₂ : Type} (tbl : Table (R₁ ⊕ R₂)) : Table R₁ where
   names := tbl.names.filterMap Sum.getLeft?
@@ -537,8 +740,9 @@ def Table.hasInr {R₁ R₂ : Type} (tbl : Table (R₁ ⊕ R₂)) : Bool :=
 
 /-- **A checker of the first library, lifted to a sum** (a supplied checker keeps its statement over
 step A1's library): it reads the table's first-library roots; it knows the table only where the
-table enables no root of the second library; its listing is not exact; it supplies no absence
-search. -/
+table enables no root of the second library; its listing is not exact; its absence search is the
+supplied checker's, over the table's first-library roots, never exact (step A4, T9: a checker for
+one summand doesn't decide the sum's table). -/
 def TableChecker.liftInl {L₁ L₂ : RuleLib} (ck : TableChecker L₁) : TableChecker (L₁.sum L₂) where
   check tbl ρ e v := (ck.check tbl.inlPart ρ e v).map .inl
   sound {_ _ tbl ρ e v c} h := by
@@ -557,11 +761,14 @@ def TableChecker.liftInl {L₁ L₂ : RuleLib} (ck : TableChecker L₁) : TableC
   list_sound {_ _ tbl ρ e v c} h := by
     obtain ⟨c₁, hc, rfl⟩ := Option.map_eq_some_iff.mp (Option.mem_toList.mp h)
     exact ⟨Table.mem_inlPart.mp (ck.sound hc).1, (ck.sound hc).2⟩
-  listExact := false
+  listExact _ _ _ _ := false
   list_exact hx := absurd hx Bool.false_ne_true
   coherent h := by simp only [h, Option.toList_none]
-  absent _ _ _ := none
-  absent_sound h := nomatch h
+  absent tbl ρ e := (ck.absent tbl.inlPart ρ e).map .inl
+  absent_sound {_ _ tbl ρ e c} h := by
+    obtain ⟨c₁, hc, rfl⟩ := Option.map_eq_some_iff.mp h
+    exact ⟨Table.mem_inlPart.mp (ck.absent_sound hc).1, (ck.absent_sound hc).2.1,
+      (ck.absent_sound hc).2.2⟩
   absentExact _ _ _ := false
   absent_exact hx := absurd hx Bool.false_ne_true
 
@@ -1059,7 +1266,7 @@ structure Explained (ρ : Valuation) where
   all_spec : ∀ c ∈ all, L.root c ∈ tbl.names ∧ L.Adm c (Inp.env req.input) q.body req.v
   /-- **C2 carried to the reply**: where the listing was asked for and the checker's listing is
   exact, a root is listed iff it is enabled and applies; else the listing is labelled inexact. -/
-  all_exact : req.listAll = true → ck.listExact = true → ∀ r,
+  all_exact : req.listAll = true → ck.listExact tbl (Inp.env req.input) q.body req.v = true → ∀ r,
     r ∈ all.map L.root ↔ r ∈ tbl.names ∧ ∃ c, L.root c = r ∧ L.Adm c (Inp.env req.input) q.body req.v
   explains : Explains ck q tbl req know tree ρ reply
 
@@ -1085,7 +1292,8 @@ theorem listing_spec : ∀ c ∈ listing ck q tbl req,
   · cases hc
 
 /-- **The listing is exact where it was asked for and the checker's listing is exact** (C2). -/
-theorem listing_exact (ha : req.listAll = true) (hx : ck.listExact = true) (r : L.Root) :
+theorem listing_exact (ha : req.listAll = true)
+    (hx : ck.listExact tbl (Inp.env req.input) q.body req.v = true) (r : L.Root) :
     r ∈ (listing ck q tbl req).map L.root ↔
       r ∈ tbl.names ∧ ∃ c, L.root c = r ∧ L.Adm c (Inp.env req.input) q.body req.v := by
   unfold listing
@@ -1240,7 +1448,7 @@ def listingOf {C : Type} (asked exact : Bool) (all : List C) : Listing C :=
 /-- The status of a value reply. -/
 def Explained.status {ρ : Valuation} (r : Explained ck q tbl req ρ) : Status L.Cert :=
   match r.reply, r.tree, r.know with
-  | .certified _ _ _, some c, _ => .certified c (listingOf req.listAll ck.listExact r.all)
+  | .certified _ _ _, some c, _ => .certified c (listingOf req.listAll (ck.listExact tbl (Inp.env req.input) q.body req.v) r.all)
   | .certified _ _ _, none, _ => .noCertificate
   | .excluded _ _, _, .exact => .excluded
   | .excluded _ _, _, .notSupplied => .excludedUnknown
@@ -1540,7 +1748,7 @@ theorem AnyAnswer.toValue_sound {ans : AnyAnswer ck q tbl req β rep}
     {ans' : Answer ck q tbl vreq β rep} (h : ans.toValue vreq hin = some ans') :
     ans'.cuts = ans.cuts ∧ ∃ c, ans.outcome.status = .absent c ∧
       ans'.outcome.status =
-        .certified c (listingOf vreq.listAll ck.listExact (listing ck q tbl vreq)) ∧
+        .certified c (listingOf vreq.listAll (ck.listExact tbl (Inp.env vreq.input) q.body vreq.v) (listing ck q tbl vreq)) ∧
       ¬ Derives (Inp.env vreq.input) q.body vreq.v := by
   obtain ⟨cuts, ceq, o⟩ := ans
   unfold AnyAnswer.toValue at h
@@ -1582,7 +1790,7 @@ the body and the request's fields. -/
 def statusAt {Γ : Ctx} {a : Ty} {L : RuleLib} (ck : TableChecker L) (tbl : Table L.Root)
     (e : Env Γ) (body : Tm Γ a) (v : Val a) (direct listAll : Bool) : Status L.Cert :=
   match ck.check tbl e body v with
-  | some c => .certified c (listingOf listAll ck.listExact (if listAll then ck.listAll tbl e body v else []))
+  | some c => .certified c (listingOf listAll (ck.listExact tbl e body v) (if listAll then ck.listAll tbl e body v else []))
   | none =>
     if ck.exactAt tbl e body v then (if direct then .excluded else .noRule)
     else (if direct then .excludedUnknown else .noCertificate)
