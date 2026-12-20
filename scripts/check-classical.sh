@@ -123,6 +123,8 @@ migrated=(
   'Cleap/Bridge/R1Tests.lean'
   # Step A1 (doc/TASK-A1.md): absence by inversion, a library of rules.
   'Cleap/Bridge/AbsRules.lean' 'Cleap/Bridge/AbsTests.lean'
+  # Step A2 (doc/TASK-A2.md): a case split, projections through bindings, two private unknowns.
+  'Cleap/Bridge/AbsCases.lean' 'Cleap/Bridge/AbsCasesTests.lean'
   # Step R2 (doc/TASK-R2.md): the negative request meets the certificate trees.
   'Cleap/Bridge/AbsSearch.lean' 'Cleap/Bridge/LinBounds.lean' 'Cleap/Bridge/R2Tests.lean'
 )

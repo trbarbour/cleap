@@ -39,6 +39,8 @@ def exampleModules : List Entry := [
     (`Audit.Types, "tooling: the type audit of step E6.2"),
     (`Bench, ""),
     (`BenchY4, ""),
+    (`Cleap.Bridge.AbsCases, "step A2: absence by a case split, through projections, with two unknowns; imports the library module `Cleap.Bridge.AbsRules`"),
+    (`Cleap.Bridge.AbsCasesTests, "the tests of step A2 (T1-T7, J1-J5)"),
     (`Cleap.Bridge.AbsTests, "the tests of step A1 (C1-C5, T1-T5)"),
     (`Cleap.Bridge.AllocRec, "registers a claim for one allocating recursion"),
     (`Cleap.Bridge.AtomPaired, ""),

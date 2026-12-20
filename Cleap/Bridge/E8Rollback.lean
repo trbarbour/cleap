@@ -222,13 +222,17 @@ def missingInjectionChecks (checked : Array (String × Name × String)) : List S
 elab "#e9_injection_complete" : command => do
   let missing := missingInjectionChecks (injectionCheckedExt.getState (← getEnv))
   unless missing.isEmpty do throwError ("\n".intercalate missing)
-  let n := injectionPoints.foldl (fun n (_, _, ps) => n + ps.length) 0
-  logInfo m!"rollback: all {n} injection points inside {injectionPoints.length} generators leave nothing after an injected failure, and a retry succeeds"
+  -- Count-free (integration rule I1, doc/CHECKS.md); non-vacuous by the guard.
+  if injectionPoints.isEmpty then throwError "rollback: no injection points listed"
+  logInfo m!"rollback: every injection point inside a generator leaves nothing after an injected failure, and a retry succeeds"
 
 elab "#e8_rollback_complete" : command => do
   let checked := rollbackCheckedExt.getState (← getEnv)
   let missing := missingRollbackChecks checked
   unless missing.isEmpty do throwError ("\n".intercalate missing)
-  logInfo m!"rollback: all {multiDeclarationGenerators.length} generators that emit several declarations, and the {singleDeclarationGenerators.length} that emit one, leave nothing after an injected failure, and a retry succeeds"
+  -- Count-free (integration rule I1, doc/CHECKS.md); non-vacuous by the guard.
+  if multiDeclarationGenerators.isEmpty || singleDeclarationGenerators.isEmpty then
+    throwError "rollback: a generator list is empty"
+  logInfo m!"rollback: every generator, whether it emits several declarations or one, leaves nothing after an injected failure, and a retry succeeds"
 
 end Cleap.Bridge.E8Rollback

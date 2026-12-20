@@ -21,7 +21,7 @@ emit runs in `#e8_dry … #e8_dry_end`, so this module keeps no generated declar
   of `Cleap.Meta.PairEnvEmit` and `Cleap.Bridge.GraphGenPair`; `#logic_pair_shape`'s fixture;
   `#logic_pair_source` with `qt.sourceA` left unrecorded (`cleap.test.dropRecord`): the check fails,
   naming it; then the same request without the hook passes; `#registration_complete`.
-* **E9.2, T2** `#e8_rollback_complete` (17 generators) and `#e9_injection_complete` (the injection
+* **E9.2, T2** `#e8_rollback_complete` (every listed generator) and `#e9_injection_complete` (the injection
   points inside the pair elaborators and the rule-table command; the checks are in `Cleap/Bridge/G4Query.lean` and `Cleap/Bridge/R1Tests.lean`).
 * **E9.3, T3** what this client, which imports the generating modules, sees of two queries: the
   claims in their slots with the command that registered each, the instances each claim's statement
@@ -44,7 +44,7 @@ set_option guard_msgs.diff false
 /-! ## E9.1: the registration audit sees the pair elaborators -/
 
 /--
-info: registration: every imported module of `Cleap.Meta` and every `Cleap.Bridge.*Gen*` module that declares an entry point is enumerated (1 of them outside the library list: [Cleap.Bridge.NegTableGen])
+info: registration: every imported module of `Cleap.Meta` and every `Cleap.Bridge.*Gen*` module that declares an entry point is enumerated
 -/
 #guard_msgs in
 #registration_scope
@@ -102,62 +102,12 @@ info: registration: command `Cleap.Meta.PairEnvEmit.elabLogicPairSource`: record
 
 /-! ### The enumeration and its completeness -/
 
-/--
-info: 48 entry points:
-  attribute logic_capability
-  attribute logic_evidence
-  attribute logic_narrowing
-  attribute logic_neg_claim
-  attribute logic_rigid
-  attribute logic_schedule
-  attribute logic_schedule_fact
-  attribute logic_view
-  deriving handler Cleap.Lifted
-  command Cleap.Meta.«_aux_Cleap_Meta_Admissible___elabRules_Cleap_Meta_command#logic_witness__1»
-  command Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules_Cleap_Meta_command#logic_capabilities__1»
-  command Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules_Cleap_Meta_command#logic_claims__1»
-  command Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules_Cleap_Meta_command#logic_encoding__1»
-  command Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules_Cleap_Meta_command#logic_evidence_census__1»
-  command Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules_Cleap_Meta_command#logic_instances__1»
-  command Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules_Cleap_Meta_command#logic_outcomes__1»
-  command Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules_Cleap_Meta_command#logic_owner_scanAll_1»
-  command Cleap.Meta.«_aux_Cleap_Meta_Capability___elabRules_Cleap_Meta_command#logic_record__1»
-  command Cleap.Meta.«_aux_Cleap_Meta_Connect___elabRules_Cleap_Meta_command#logic_connection__1»
-  command Cleap.Meta.«_aux_Cleap_Meta_Evidence___elabRules_Cleap_Meta_command#logic_evidence__1»
-  command Cleap.Meta.«_aux_Cleap_Meta_NegClaim___elabRules_Cleap_Meta_command#logic_neg_claims__1»
-  command Cleap.Meta.elabCountGate
-  command Cleap.Meta.elabCountGateAudit
-  command Cleap.Meta.elabCountGateReport
-  command Cleap.Meta.elabLogicAlts
-  command Cleap.Meta.elabLogicDef
-  command Cleap.Meta.elabLogicKeys
-  command Cleap.Meta.elabLogicKeysInventory
-  command Cleap.Meta.elabLogicLegal
-  command Cleap.Meta.elabLogicMutual
-  command Cleap.Meta.elabLogicTier
-  command Cleap.Meta.elabLogicTyping
-  command Cleap.Bridge.GraphGenPair.elabLogicGraph
-  command Cleap.Bridge.GraphGenPair.elabLogicGraphCovers
-  command Cleap.Bridge.GraphGenPair.elabLogicGraphSound
-  command Cleap.Bridge.NegTableGen.elabLogicNegShow
-  command Cleap.Bridge.NegTableGen.elabLogicNegTable
-  command Cleap.Bridge.Printer.elabLogicPrint
-  command Cleap.Meta.PairEnvEmit.elabLogicPairShape
-  command Cleap.Meta.PairEnvEmit.elabLogicPairSource
-  command Cleap.Meta.PairGen.«_aux_Cleap_Meta_PairTarget___elabRules_Cleap_Meta_PairGen_command#logic_rec_supply__1»
-  command Cleap.Meta.PairGen.«_aux_Cleap_Meta_PairTarget___elabRules_Cleap_Meta_PairGen_command#logic_target__1»
-  command Cleap.Meta.PairGen.elabLogicDeriveClaims
-  command Cleap.Meta.PairGen.elabLogicPairing
-  command Cleap.Meta.PairGen.elabLogicPairingCmpF
-  command Cleap.Meta.PairGen.elabLogicPairingQ
-  command Cleap.Meta.PairGen.elabLogicPairingSnd
-  command Cleap.Meta.PairGen.elabLogicSummary
--/
-#guard_msgs in
-#registration_entry_points
+-- The list of entry points is no longer pinned (integration rule I1, doc/CHECKS.md): it is computed
+-- from the environment, so its length is a whole-tree fact. Completeness below is the invariant:
+-- every enumerated entry point has a passing fixture. `#registration_entry_points` still prints it.
 
 /--
-info: registration: all 48 entry points of the generator have a passing registration fixture; 0 known unrecorded declarations, all met
+info: registration: every entry point of the generator has a passing registration fixture; every known unrecorded declaration met
 -/
 #guard_msgs in
 #registration_complete
@@ -165,13 +115,13 @@ info: registration: all 48 entry points of the generator have a passing registra
 /-! ## E9.2: rollback, at the end and inside the pair elaborators -/
 
 /--
-info: rollback: all 15 generators that emit several declarations, and the 3 that emit one, leave nothing after an injected failure, and a retry succeeds
+info: rollback: every generator, whether it emits several declarations or one, leaves nothing after an injected failure, and a retry succeeds
 -/
 #guard_msgs in
 #e8_rollback_complete
 
 /--
-info: rollback: all 8 injection points inside 5 generators leave nothing after an injected failure, and a retry succeeds
+info: rollback: every injection point inside a generator leaves nothing after an injected failure, and a retry succeeds
 -/
 #guard_msgs in
 #e9_injection_complete
