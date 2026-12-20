@@ -897,16 +897,11 @@ syntax (name := logicGraphSound) "#logic_graph_sound " ident : command
 syntax (name := logicGraphCovers) "#logic_graph_covers " ident (" at " ident)? : command
 
 /-- Runs one request atomically: a refusal restores the environment and the messages. -/
-def atomically (act : TermElabM MessageData) : Command.CommandElabM Unit := do
-  let env₀ ← getEnv
-  let msgs₀ := (← get).messages
-  try
+def atomically (act : TermElabM MessageData) : Command.CommandElabM Unit :=
+  -- The shared wrapper (doc/TASK-E8.md H1).
+  Cleap.Meta.Atomic.atomically do
     let msg ← Command.liftTermElabM act
     logInfo msg
-  catch e =>
-    setEnv env₀
-    modify fun st => { st with messages := msgs₀ }
-    throw e
 
 @[command_elab logicGraph] def elabLogicGraph : Command.CommandElab := fun stx => do
   let q ← Command.liftTermElabM (queryOf stx[1])

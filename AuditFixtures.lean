@@ -2,3 +2,4 @@
 import AuditFixtures.Bad
 import AuditFixtures.AxiomFree
 import AuditFixtures.Classical
+import AuditFixtures.Recovered

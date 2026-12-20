@@ -273,22 +273,24 @@ count_gate zeroC for zero2.R := zero2_holeFree
 wrapper as an existing definition, so the walk must look inside plain definitions too. -/
 noncomputable def myFree : N := Logic.free
 
--- The query is declared and checked inside `withoutModifyingEnv`: its generated code can't be
--- compiled (it calls a noncomputable definition) and fails the generated-code audit (it needs
+-- The query is declared and checked inside a `noncomputable section`, in an environment that is
+-- then discarded: its generated code can't be compiled (it calls a noncomputable definition), and a
+-- `@[logic]` definition whose generation logs an error leaves nothing (doc/TASK-E8.md H1), so the
+-- section marks it noncomputable instead. It fails the generated-code audit (it needs
 -- `Classical.choice` through `Logic.free`), a second defence. The lift and the skeleton are
--- still declared, which is what the source check sees. **R5, through a wrapper**: refused,
--- naming the plain definition.
+-- declared, which is what the source check sees. **R5, through a wrapper**: refused, naming the
+-- plain definition.
 /--
 error: count gate: `Cleap.Tests.CapsuleCount.viaWrapper` is refused: `free` occurs in `Cleap.Tests.CapsuleCount.myFree`, a definition `Cleap.Tests.CapsuleCount.viaWrapper` calls. A counted capsule needs a query whose source, and the source of every tier 1 definition it calls, has no `free`, used or not (TASK-C2c M3)
----
-error: failed to compile definition, consider marking it as 'noncomputable' because it depends on 'myFree', which is 'noncomputable'
 -/
 #guard_msgs in
 set_option hygiene false in
 run_cmd do
   let env ← Lean.getEnv
+  Lean.Elab.Command.elabCommand (← `(noncomputable section))
   Lean.Elab.Command.elabCommand (← `(@[logic] def viaWrapper : N := myFree))
   Lean.Elab.Command.elabCommand (← `(count_gate viaWrapper := fun _ => .zero))
+  Lean.Elab.Command.elabCommand (← `(end))
   Lean.setEnv env
 
 /-! ## The capability report (M4: checked by the generator) -/

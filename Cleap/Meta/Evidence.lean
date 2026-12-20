@@ -459,9 +459,6 @@ def emitParamBundle (lift : Name) : CommandElabM Unit := do
 `plain`. Restores the environment and records the reason when it fails. -/
 def emitEvidence (units : Array Name) (plain : Option Name) (lifts : Array Name) :
     CommandElabM Unit := do
-  let env0 ← getEnv
-  let msgs0 := (← get).messages
-  let hadErrors ← MonadLog.hasErrors
   let record (msg : String) : CommandElabM Unit :=
     for p in lifts ++ units.map (· ++ `L) do
       modifyEnv fun env => noEvidenceExt.addEntry env (p, msg)
@@ -469,31 +466,17 @@ def emitEvidence (units : Array Name) (plain : Option Name) (lifts : Array Name)
   let limited (x : CommandElabM Unit) : CommandElabM Unit :=
     if limit == 0 then x
     else withScope (fun sc => { sc with opts := maxHeartbeats.set sc.opts limit }) x
-  try
-    limited <| match plain with
+  -- One unit of partial work (doc/TASK-E8.md H3): a failure is undone and its reason recorded.
+  let r ← Atomic.attempt .anonymous
+    (limited <| match plain with
       | some l => evidencePlain l
-      | none => evidenceGroup units
-    if !hadErrors && (← MonadLog.hasErrors) then
-      -- The first new error says why.
-      let new := (← get).messages.toList.drop msgs0.toList.length
-      match new.find? (·.severity == .error) with
-      | some m => throwError "the proof did not elaborate: {← m.data.toString}"
-      | none => throwError "the proof did not elaborate"
-  catch e =>
-    let msg ← (← addMessageContext e.toMessageData).toString
-    setEnv env0
-    modify fun st => { st with messages := msgs0 }
-    record msg
+      | none => evidenceGroup units)
+    (onError := fun m => m!"the proof did not elaborate: {m.data}")
+  if let .error e := r then
+    record (← (← addMessageContext e).toString)
   -- Bundles of definitions with parameters (E1.4); a failure leaves the evidence in place.
   for l in lifts do
-    let env1 ← getEnv
-    let msgs1 := (← get).messages
-    try
-      emitParamBundle l
-      if !hadErrors && (← MonadLog.hasErrors) then throwError "the bundle did not elaborate"
-    catch _ =>
-      setEnv env1
-      modify fun st => { st with messages := msgs1 }
+    discard <| Atomic.attempt .anonymous (emitParamBundle l)
 
 /-- `#logic_evidence f.L`: whether the lifted function `f.L` has monotonicity evidence, and
 why not. -/

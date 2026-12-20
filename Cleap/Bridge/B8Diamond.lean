@@ -11,6 +11,11 @@ resolution selects **here**. A module may change the last two: here a local inst
 irreducible definition) takes priority over the one `qa.sourceA` was registered with (generated since step V11). The registration
 in `Cleap.Bridge.B8Client` is then not this module's statement, and the command refuses, naming the
 encoding, before adding anything. Registration alone, checked in another module, would not see it.
+
+Step E8.4 (T4 of doc/TASK-E8.md; H6, H7): the refusal shows the encoding's expression in the
+registered theorem's type beside the one elaborated here (with explicit instances, since the two
+print alike otherwise), and says that a transport theorem is the way across: the two encodings agree
+as functions, and are still two statements.
 -/
 
 namespace Cleap.Bridge.B8Diamond
@@ -54,6 +59,12 @@ It states
         (Source.Tm.var Source.Var.here)))
     Faithful.enc qa.L
 differs in: the encoding
+the encoding, in the theorem's type:
+  @Faithful.enc (Prod N N) (Source.Ty.nat.pair Source.Ty.nat)
+    (@instFaithfulProd N N Source.Ty.nat Source.Ty.nat instFaithfulNNat instFaithfulNNat)
+and rebuilt here:
+  @Faithful.enc (Prod N N) (Source.Ty.nat.pair Source.Ty.nat) faithfulW
+Two encodings or instances that agree as functions are still different statements: a transport theorem from the checked statement to this one is the way across; nothing is transported automatically (H7 of doc/TASK-E8.md).
 Nothing is added (C2 of doc/TASK-B8.md).
 -/
 #guard_msgs in

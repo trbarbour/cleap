@@ -1,4 +1,5 @@
 import Lean
+import Cleap.Meta.Atomic
 
 /-!
 # Cleap.Meta.Ext: environment extensions and the `logic` attribute syntax

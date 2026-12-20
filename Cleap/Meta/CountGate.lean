@@ -171,7 +171,7 @@ def gateCtor : MetaM Name := do
 syntax (name := countGateCmd) "count_gate " ident (" for " term:max)? " := " term : command
 
 @[command_elab countGateCmd]
-def elabCountGate : CommandElab := fun stx => do
+def elabCountGate : CommandElab := fun stx => Atomic.atomically do
   let q ← liftCoreM <| resolveQuery stx[1]
   let r ← liftCoreM <| gateRecord q
   unless r.passed do throwErrorAt stx[1] (refusal q r)

@@ -265,17 +265,11 @@ def altsGroup (units : Array Name) : CommandElabM Unit := do
 
 /-- Tries the bound for a group of match-site units; a failure is recorded for each unit (K11). -/
 def emitAltsGroup (units : Array Name) : CommandElabM Unit := do
-  let env0 ← getEnv
-  let msgs0 := (← get).messages
-  let hadErrors ← MonadLog.hasErrors
-  try
-    withScope (fun sc => { sc with opts := Elab.async.set sc.opts false }) <| altsGroup units
-    if !hadErrors && (← MonadLog.hasErrors) then
-      throwError "the bound did not elaborate"
-  catch e =>
-    let msg ← (← addMessageContext e.toMessageData).toString
-    setEnv env0
-    modify fun st => { st with messages := msgs0 }
+  -- One unit of partial work (doc/TASK-E8.md H3), synchronous: a failure is undone and recorded.
+  let r ← Atomic.attempt .anonymous (altsGroup units)
+    (onError := fun _ => m!"the bound did not elaborate")
+  if let .error e := r then
+    let msg ← (← addMessageContext e).toString
     for u in units do
       modifyEnv fun env => noAltsExt.addEntry env (u ++ `L, msg)
 

@@ -1263,16 +1263,15 @@ def readingOf (env : Environment) (generated : Array Name) : Reading := Id.run d
 Returns whether it succeeded; on failure the environment is left as it was. -/
 def liftGroup (src : Name) : CommandElabM Bool := do
   if (findIn liftedFunExt (← getEnv) src).isSome then return true
-  let env0 ← getEnv
   let (entries, st) ← liftTermElabM <| (liftGroupM src).run {}
   if cleap.showGenerated.get (← getOptions) then
     for c in st.out do
       logInfo m!"{← liftCoreM <| PrettyPrinter.ppCommand c}"
-  let hadErrors ← MonadLog.hasErrors
-  atRoot do
+  -- All or none (doc/TASK-E8.md H1): an error undoes the group; its messages stay, they say why.
+  let errors0 := Atomic.errorCount (← get).messages
+  Atomic.atomically <| atRoot do
     for c in st.out do elabCommand c
-  if !hadErrors && (← MonadLog.hasErrors) then
-    setEnv env0
+  if Atomic.errorCount (← get).messages > errors0 then
     return false
   for e in entries do
     modifyEnv fun env => liftedFunExt.addEntry env e

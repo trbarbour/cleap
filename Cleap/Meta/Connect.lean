@@ -247,7 +247,8 @@ def connectGoodness (t L : Name) (r : RefShape) (lifted : List (Name × Nat)) :
   let RT := mkCIdent r.ref
   let refSW := mkCIdent (r.ref ++ `SW)
   -- Synchronous, so that a proof that fails is seen here and not after the command.
-  withScope (fun sc => { sc with opts := Elab.async.set sc.opts false }) <| try
+  -- One unit of partial work (doc/TASK-E8.md H3), synchronous: a failure is undone.
+  let r ← Atomic.attempt .anonymous do
     elabCommand (← swCommand L lifted)
     elabCommand (← `(command| theorem $(mkIdent (n `SW.weaken)):ident
         {Gc : KicsLean.Scope → KicsLean.Constraint → Prop} (hG : KicsLean.GcMono Gc)
@@ -327,10 +328,9 @@ def connectGoodness (t L : Name) (r : RefShape) (lifted : List (Name × Nat)) :
       `embed_sw, `instEmbedSW, `instHoleSW].map n ++ lemmas)
     recordGeneratedTypes #[n `SW]  -- step E6.2: the inductive predicate itself
     return lemmas
-  catch _ =>
-    setEnv env0
-    modify fun st => { st with messages := msgs0 }
-    return #[]
+  match r with
+  | .ok lemmas => return lemmas
+  | .error _ => return #[]
 
 /-- The typing predicate of a connected lifted type `L` (step N2d, stage 2): `L.TY Γ t` with the
 same rules as the reference's `Typed`, an inductive of its own so that typing proofs of match
@@ -391,7 +391,8 @@ def connectTyping (t L : Name) (r : RefShape) (lifted : List (Name × Nat)) :
   let LT := mkCIdent L
   let RT := mkCIdent r.ref
   let TT := mkCIdent t
-  withScope (fun sc => { sc with opts := Elab.async.set sc.opts false }) <| try
+  -- One unit of partial work (doc/TASK-E8.md H3), synchronous: a failure is undone.
+  let r ← Atomic.attempt .anonymous do
     elabCommand (← `(command| theorem $(mkIdent (n `refHomC)):ident :
         KicsLean.RefHomC $LT $RT $(id `refMaps) := ⟨rfl, rfl, fun _ _ _ => rfl⟩))
     elabCommand (← `(command| instance $(mkIdent (n `instTypedShape)):ident :
@@ -462,36 +463,23 @@ def connectTyping (t L : Name) (r : RefShape) (lifted : List (Name × Nat)) :
       n `TY_of_typed]
     -- `Conserves` only where the reference conserves (numbers and Booleans): an attempt that
     -- fails (a product reference) is undone and leaves the rest.
-    let env1 ← getEnv
-    let msgs1 := (← get).messages
-    elabCommand (← `(command| instance $(mkIdent (n `instConserves)):ident :
-        KicsLean.Conserves $LT $TT :=
-      KicsLean.Transport.conserves $(id `refIso) $(id `valIso) $(id `refHom)))
-    let errors1 := (← get).messages.toList.filter (·.severity == .error) |>.length
-    if errors1 > errors0 then
-      setEnv env1
-      modify fun st => { st with messages := msgs1 }
-    else extra := extra.push (n `instConserves)
+    if let .ok () ← Atomic.attempt .anonymous (elabCommand (← `(command|
+        instance $(mkIdent (n `instConserves)):ident : KicsLean.Conserves $LT $TT :=
+          KicsLean.Transport.conserves $(id `refIso) $(id `valIso) $(id `refHom)))) then
+      extra := extra.push (n `instConserves)
     -- Scoped conservation (step P2.2, O4), likewise by transport where the reference has it.
-    let env2 ← getEnv
-    let msgs2 := (← get).messages
-    elabCommand (← `(command| instance $(mkIdent (n `instConservesScoped)):ident :
-        KicsLean.ConservesScoped $LT $TT :=
-      KicsLean.Transport.conservesScoped $(id `refIso) $(id `valIso) $(id `refHom)))
-    let errors2 := (← get).messages.toList.filter (·.severity == .error) |>.length
-    if errors2 > errors0 then
-      setEnv env2
-      modify fun st => { st with messages := msgs2 }
-    else extra := extra.push (n `instConservesScoped)
+    if let .ok () ← Atomic.attempt .anonymous (elabCommand (← `(command|
+        instance $(mkIdent (n `instConservesScoped)):ident : KicsLean.ConservesScoped $LT $TT :=
+          KicsLean.Transport.conservesScoped $(id `refIso) $(id `valIso) $(id `refHom)))) then
+      extra := extra.push (n `instConservesScoped)
     let errors := (← get).messages.toList.filter (·.severity == .error) |>.length
     if errors > errors0 then throwError "the typing lemmas did not elaborate"
     recordGeneratedProofs (extra ++ lemmas)
     recordGeneratedTypes #[n `TY]  -- step E6.2: the inductive predicate itself
     return lemmas
-  catch _ =>
-    setEnv env0
-    modify fun st => { st with messages := msgs0 }
-    return #[]
+  match r with
+  | .ok lemmas => return lemmas
+  | .error _ => return #[]
 
 /-- Alternatives-bound lemmas of connected types (step S4, A3): original type ↦ the lemmas
 the `cleap_alts` walker may use. Empty or absent: the type has none. -/
@@ -550,7 +538,8 @@ def connectAlts (L : Name) (r : RefShape) (lifted : List (Name × Nat)) :
   let LT := mkCIdent L
   let RT := mkCIdent r.ref
   let VT := mkCIdent r.val
-  withScope (fun sc => { sc with opts := Elab.async.set sc.opts false }) <| try
+  -- One unit of partial work (doc/TASK-E8.md H3), synchronous: a failure is undone.
+  let r ← Atomic.attempt .anonymous do
     elabCommand (← awCommand L lifted)
     elabCommand (← `(command| theorem $(mkIdent (n `AW.mono)):ident {A A' : Nat} (hA : A ≤ A')
         {t : $LT} (h : $(id `AW) A t) : $(id `AW) A' t := by
@@ -623,10 +612,9 @@ def connectAlts (L : Name) (r : RefShape) (lifted : List (Name × Nat)) :
       lemmas)
     recordGeneratedTypes #[n `AW]  -- step E6.2: the inductive predicate itself
     return lemmas
-  catch _ =>
-    setEnv env0
-    modify fun st => { st with messages := msgs0 }
-    return #[]
+  match r with
+  | .ok lemmas => return lemmas
+  | .error _ => return #[]
 
 /-- Legality lemmas of connected types (step S5.1, C2): original type ↦ the lemmas the
 `cleap_legal` walker may use. Empty or absent: the type has none. -/
@@ -701,7 +689,8 @@ def connectLegal (t L : Name) (r : RefShape) (lifted : List (Name × Nat)) :
   let LT := mkCIdent L
   let RT := mkCIdent r.ref
   let refLegal := mkCIdent (r.ref ++ `Legal)
-  withScope (fun sc => { sc with opts := Elab.async.set sc.opts false }) <| try
+  -- One unit of partial work (doc/TASK-E8.md H3), synchronous: a failure is undone.
+  let r ← Atomic.attempt .anonymous do
     elabCommand (← legalCommand L r.ref lifted)
     elabCommand (← `(command| theorem $(mkIdent (n `Legal.weaken)):ident {S : KicsLean.TypingCtx}
         {Γ Γ' : KicsLean.Scope} {t : $LT} (hs : KicsLean.Scope.Sub Γ Γ') (h : $(id `Legal) S Γ t) :
@@ -789,10 +778,9 @@ def connectLegal (t L : Name) (r : RefShape) (lifted : List (Name × Nat)) :
       `instLegalProbe, `instLegalHole].map n ++ lemmas)
     recordGeneratedTypes #[n `Legal]  -- step E6.2: the inductive predicate itself
     return lemmas
-  catch _ =>
-    setEnv env0
-    modify fun st => { st with messages := msgs0 }
-    return #[]
+  match r with
+  | .ok lemmas => return lemmas
+  | .error _ => return #[]
 
 /-- Key-consistency lemmas of connected types (step S5.2): `T ↦` the walker's lemmas, and the
 inversions (suffix `_keys_inv`) a match site applies to its scrutinee. -/
@@ -821,7 +809,8 @@ def connectKeys (t L : Name) (r : RefShape) (lifted : List (Name × Nat)) :
   let id (s : Name) : Ident := mkCIdent (n s)
   let LT := mkCIdent L
   let RT := mkCIdent r.ref
-  withScope (fun sc => { sc with opts := Elab.async.set sc.opts false }) <| try
+  -- One unit of partial work (doc/TASK-E8.md H3), synchronous: a failure is undone.
+  let r ← Atomic.attempt .anonymous do
     elabCommand (← `(command| instance $(mkIdent (n `instKeyShape)):ident : KicsLean.KeyShape $LT :=
       KicsLean.KeyShape.ofRef $(id `toRef) (fun _ _ _ => rfl) (fun _ _ _ => rfl) rfl rfl
         (fun _ => rfl)))
@@ -882,10 +871,9 @@ def connectKeys (t L : Name) (r : RefShape) (lifted : List (Name × Nat)) :
     if errors > errors0 then throwError "the key-consistency lemmas did not elaborate"
     recordGeneratedProofs (#[n `instKeyShape, n `instDemandBound] ++ lemmas)
     return lemmas
-  catch _ =>
-    setEnv env0
-    modify fun st => { st with messages := msgs0 }
-    return #[]
+  match r with
+  | .ok lemmas => return lemmas
+  | .error _ => return #[]
 
 /-- Connects the lifted type of `t` to the reference `r` (see the module doc). -/
 def connectType (t : Name) (r : RefShape) (ctors : List (Name × Nat)) : CommandElabM Unit :=
@@ -1107,10 +1095,8 @@ def probeType (t : Name) : CommandElabM Unit := do
   let L := liftedTypeName t
   let srcCtors := (← liftTermElabM <| getConstInfoInduct t).ctors
   let some (np, ctors) ← liftTermElabM <| probeShape L srcCtors | return
-  let env0 ← getEnv
-  let msgs0 := (← get).messages
-  let hadErrors ← MonadLog.hasErrors
-  try
+  -- One unit of partial work (doc/TASK-E8.md H3): a failure is undone, the type left unconnected.
+  discard <| Atomic.attempt .anonymous do
     atRoot do
       let n (s : Name) : Name := L ++ s
       let id (s : Name) : Ident := mkCIdent (n s)
@@ -1188,11 +1174,7 @@ def probeType (t : Name) : CommandElabM Unit := do
       elabCommand (← `(command|
         instance $(mkIdent (n `instNormalize)):ident $binders:bracketedBinder* :
             KicsLean.Normalize $LT := ⟨$(id `probe)⟩))
-      if !hadErrors && (← MonadLog.hasErrors) then throwError "the probe did not elaborate"
       recordGenerated (probeSuffixes.toArray.map n)
-  catch _ =>
-    setEnv env0
-    modify fun st => { st with messages := msgs0 }
 
 /-- Connects every type of `t`'s group that has a reference shape. A type for which one of
 the generated names is already taken (a constructor named `toRef`, say) is left unconnected,
@@ -1301,7 +1283,7 @@ def derivingLifted (types : Array Name) : CommandElabM Bool := do
     done := iv.all.foldl (·.insert ·) done
   return true
 
-initialize registerDerivingHandler ``Cleap.Lifted derivingLifted
+initialize registerDerivingHandler ``Cleap.Lifted fun ts => Atomic.atomically (derivingLifted ts)
 
 /-- `#logic_connection T`: shows the reference that `T.L` was connected to, or that it has
 none, and then whether it has a generated probe. -/

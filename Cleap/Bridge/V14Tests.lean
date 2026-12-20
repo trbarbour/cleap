@@ -133,6 +133,24 @@ error: logic: `Cleap.Bridge.V14Tests.ip.sourceA` does not state the capability `
     Faithful.enc V11Tests.t3.L
 A theorem about another term or encoding registers as `paired`; an equivalence with `source% Cleap.Bridge.V11Tests.t3` gives the fixed statement (`Cleap.Bridge.SourceLevel.of_obs_iff`).
 differs in: the context, the reading, the program
+the context, in the theorem's type:
+  ip.ctx
+and rebuilt here:
+  V11Tests.t3.ctx
+the reading, in the theorem's type:
+  Tm.free.let_
+    (Tm.free.let_
+      (((Tm.var Source.Var.here.there).fst.let_
+            (Tm.atom Source.Rel.le [(Int.negSucc 0, Source.Var.here)] (Int.ofNat 1))).guard
+        ((Tm.var Source.Var.here.there).pair (Tm.var Source.Var.here))))
+and rebuilt here:
+  Tm.free.let_
+    (((Tm.var Source.Var.here).fst.let_ (Tm.atom Source.Rel.le [(Int.negSucc 0, Source.Var.here)] (Int.ofNat 1))).guard
+      ((Tm.var Source.Var.here).pair (Tm.var Source.Var.here)))
+the program, in the theorem's type:
+  ip.L
+and rebuilt here:
+  V11Tests.t3.L
 -/
 #guard_msgs in
 attribute [logic_capability Cleap.Bridge.V11Tests.t3 source] ip.sourceA

@@ -865,7 +865,7 @@ def emitTarget (q : Name) (src : Expr) : MetaM Target := do
   return { src, roots := roots', T := Tname, toRefEq := eqName, callees := lemmas }
 
 /-- `#logic_target q`: emits `q.T` and `q.toRef_eq` alone (the translation's check). -/
-elab "#logic_target " id:ident : command => Elab.Command.liftTermElabM do
+elab "#logic_target " id:ident : command => Cleap.Meta.Atomic.atomically <| Elab.Command.liftTermElabM do
   let L ← Elab.realizeGlobalConstNoOverloadWithInfo (mkIdentFrom id (id.getId ++ `L))
   let q := L.getPrefix
   let (src, _) ← Cleap.Bridge.Extract.ofDeclWith q
@@ -875,7 +875,7 @@ elab "#logic_target " id:ident : command => Elab.Command.liftTermElabM do
 /-- `#logic_rec_supply f`: emits `f.toRef_recS`, the equation between the generated lift of the
 allocating recursion `f` and the model `recLS` (step V10.1). The pairing emitter does not use it
 yet. -/
-elab "#logic_rec_supply " id:ident : command => Elab.Command.liftTermElabM do
+elab "#logic_rec_supply " id:ident : command => Cleap.Meta.Atomic.atomically <| Elab.Command.liftTermElabM do
   let L ← Elab.realizeGlobalConstNoOverloadWithInfo (mkIdentFrom id (id.getId ++ `L))
   let thm ← recToRefS L
   logInfo m!"{thm}"

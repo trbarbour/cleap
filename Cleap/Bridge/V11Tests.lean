@@ -70,6 +70,20 @@ error: logic: `Cleap.Bridge.P11Mutants.i2.sourceA` does not state the capability
     Faithful.enc P11Query.qa.L
 A theorem about another term or encoding registers as `paired`; an equivalence with `source% Cleap.Bridge.P11Query.qa` gives the fixed statement (`Cleap.Bridge.SourceLevel.of_obs_iff`).
 differs in: the reading, the program
+the reading, in the theorem's type:
+  Source.Tm.free.let_
+    (((Source.Tm.var Source.Var.here).snd.let_
+          (Source.Tm.atom Source.Rel.le [(Int.negSucc 0, Source.Var.here)] (Int.ofNat 1))).guard
+      (Source.Tm.var Source.Var.here))
+and rebuilt here:
+  Source.Tm.free.let_
+    (((Source.Tm.var Source.Var.here).fst.let_
+          (Source.Tm.atom Source.Rel.le [(Int.negSucc 0, Source.Var.here)] (Int.ofNat 1))).guard
+      (Source.Tm.var Source.Var.here))
+the program, in the theorem's type:
+  P11Mutants.i2.L
+and rebuilt here:
+  P11Query.qa.L
 -/
 #guard_msgs in
 attribute [logic_capability Cleap.Bridge.P11Query.qa source] Cleap.Bridge.P11Mutants.i2.sourceA
@@ -84,6 +98,25 @@ error: logic: `Cleap.Bridge.P11Mutants.i3.sourceA` does not state the capability
     Faithful.enc P11Query.qa.L
 A theorem about another term or encoding registers as `paired`; an equivalence with `source% Cleap.Bridge.P11Query.qa` gives the fixed statement (`Cleap.Bridge.SourceLevel.of_obs_iff`).
 differs in: the context, the reading, the program
+the context, in the theorem's type:
+  P11Mutants.i3.ctx
+and rebuilt here:
+  P11Query.qa.ctx
+the reading, in the theorem's type:
+  Source.Tm.free.let_
+    (Source.Tm.free.let_
+      (((Source.Tm.var Source.Var.here.there).fst.let_
+            (Source.Tm.atom Source.Rel.le [(Int.negSucc 0, Source.Var.here)] (Int.ofNat 1))).guard
+        (Source.Tm.var Source.Var.here)))
+and rebuilt here:
+  Source.Tm.free.let_
+    (((Source.Tm.var Source.Var.here).fst.let_
+          (Source.Tm.atom Source.Rel.le [(Int.negSucc 0, Source.Var.here)] (Int.ofNat 1))).guard
+      (Source.Tm.var Source.Var.here))
+the program, in the theorem's type:
+  P11Mutants.i3.L
+and rebuilt here:
+  P11Query.qa.L
 -/
 #guard_msgs in
 attribute [logic_capability Cleap.Bridge.P11Query.qa source] Cleap.Bridge.P11Mutants.i3.sourceA
