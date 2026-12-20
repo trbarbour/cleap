@@ -9,7 +9,7 @@ import Cleap.Tests.Basic
 
 namespace Cleap.Bridge.V18KeyBase
 
-open Cleap.Tests (N)
+open Cleap.Std (N)
 
 /-- A recursion with a choice at each step. -/
 @[logic] def keyed : N → N → N

@@ -13,9 +13,9 @@ each occurrence once against the lifter's record (R1).
   (`mutDigit`) and a swapped receiver (`mutSwap`, and a swapped callee `mutCallee`, here), each
   against the record of the shape it imitates; the intended bodies against their own records are
   accepted.
-* **T2**: every supported lift in this environment, validator against the production checks, one
-  pin per module (`#record_parallel M`); `#record_parallel_complete` fails on a module with records
-  that has no pin here.
+* **T2**: every supported lift in this environment, validator against the production checks; the
+  disagreements pinned per module (`#record_parallel M`); `#record_parallel_rest` fails on a
+  disagreement in any module without a pin here.
 * **T3**: a stale record (its recorded hash is not the current body's): refused on consumption.
 * **T4**: two modules that each write a record under one declaration name (`V18KeyBase`,
   `V18KeyForge`), imported together: refused, the modules named in a fixed order; a failure
@@ -33,7 +33,7 @@ open Cleap.Meta.PairGen (Verdict validateBody validateDecl productionVerdict fin
   bodyDeclOf)
 open Cleap.Bridge.V10Tests
 open KicsLean (Supply)
-open Cleap.Tests (N)
+open Cleap.Std (N)
 
 /-! ## T1: R3's four refusals, by the validator alone -/
 
@@ -196,469 +196,75 @@ def moduleReport (M : Name) : MetaM ModuleReport := do
 /-- The marker that module `M` has a pin here. -/
 def coveredName (M : Name) : Name := `Cleap.Bridge.V18Tests.covered ++ M
 
-/-- **T2, one module's pin**: prints the module's report and marks it covered. -/
+/-- The modules that wrote a record key in this environment. -/
+def recordModules : MetaM (List Name) := do
+  let st := Cleap.Meta.recordKeyExt.getState (← getEnv)
+  let mods := st.toList.foldl (fun acc (_, ks) => ks.foldl (fun acc k => acc.insert k.module) acc) NameSet.empty
+  return mods.toList.toArray.qsort (·.toString < ·.toString) |>.toList
+
+/-- **T2, one module's pin**: prints the disagreements of the records module `M` wrote, and marks
+it pinned. Only a module with a disagreement has a pin, so adding a module, or a lift without a
+disagreement, moves no pin (the integration rules of `doc/CHECKS.md`: no checked-in text states a
+fact about the whole tree). -/
 elab "#record_parallel " m:ident : command => do
   let M := m.getId
   liftTermElabM do
     let r ← moduleReport M
-    let head := s!"{M}: {r.bodies} bodies with records, {r.levels} levels, the validator accepts {r.accepted}, refuses {r.refused}, has no record for {r.bodies - r.accepted - r.refused}"
-    logInfo (String.intercalate "\n" (head :: r.lines.toList))
+    if r.lines.isEmpty then
+      throwError m!"{M}: no disagreement; a module without one has no pin here"
+    logInfo (String.intercalate "\n" (s!"{M}:" :: r.lines.toList))
     addDecl (.defnDecl (← mkDefinitionValInferringUnsafe (coveredName M) [] (mkConst ``Unit)
       (mkConst ``Unit.unit) .abbrev))
 
-/-- **T2, completeness**: every module that wrote a record in this environment has a pin here. -/
-elab "#record_parallel_complete" : command => liftTermElabM do
-  let st := Cleap.Meta.recordKeyExt.getState (← getEnv)
-  let mods := st.toList.foldl (fun acc (_, ks) => ks.foldl (fun acc k => acc.insert k.module) acc) NameSet.empty
+/-- **T2, the rest**: every module with records and no pin here has no disagreement. A new
+disagreement anywhere in the environment fails here, naming the body and both verdicts. -/
+elab "#record_parallel_rest" : command => liftTermElabM do
   let env ← getEnv
-  let missing := mods.toList.filter fun M => !env.contains (coveredName M)
-  unless missing.isEmpty do
-    throwError m!"modules with records and no pin of T2 here: {missing}"
-  logInfo m!"every module with records has a pin of T2 here"
-
-/-! ### The pins, one per module (T2)
-
-Each pin: the module, how many bodies it wrote records for, how many are levels (where the
-production checks apply), how many the validator accepts, refuses, and finds no record for (the
-lifter wrote a key but emitted no summary, step V16.3); then every disagreement with both
-verdicts, every level where production accepts and the validator has no record, and every body
-without a level that the validator refuses. -/
-
-/-- info: Cleap.Bridge.AtomPaired: 2 bodies with records, 0 levels, the validator accepts 2, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.AtomPaired
-
-/-- info: Cleap.Bridge.AtomPairedGen: 3 bodies with records, 0 levels, the validator accepts 3, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.AtomPairedGen
-
-/-- info: Cleap.Bridge.B4Tests: 4 bodies with records, 0 levels, the validator accepts 4, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.B4Tests
-
-/-- info: Cleap.Bridge.B5Tests: 3 bodies with records, 0 levels, the validator accepts 3, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.B5Tests
-
-/-- info: Cleap.Bridge.B6ConflictBase: 1 bodies with records, 0 levels, the validator accepts 1, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.B6ConflictBase
-
-/-- info: Cleap.Bridge.B6Tests: 7 bodies with records, 0 levels, the validator accepts 7, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.B6Tests
-
-/-- info: Cleap.Bridge.B6View: 1 bodies with records, 0 levels, the validator accepts 1, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.B6View
-
-/-- info: Cleap.Bridge.B7Base: 2 bodies with records, 0 levels, the validator accepts 2, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.B7Base
-
-/-- info: Cleap.Bridge.CallReading: 7 bodies with records, 0 levels, the validator accepts 5, refuses 0, has no record for 2 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.CallReading
-
-/-- info: Cleap.Bridge.CapabilityRecordTests: 1 bodies with records, 0 levels, the validator accepts 0, refuses 0, has no record for 1 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.CapabilityRecordTests
-
-/-- info: Cleap.Bridge.CaseRecTests: 3 bodies with records, 0 levels, the validator accepts 3, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.CaseRecTests
-
-/-- info: Cleap.Bridge.CheckedPaired: 1 bodies with records, 0 levels, the validator accepts 1, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.CheckedPaired
-
-/-- info: Cleap.Bridge.ClaimsTests: 2 bodies with records, 0 levels, the validator accepts 2, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.ClaimsTests
-
-/-- info: Cleap.Bridge.E3CompanyV5: 2 bodies with records, 0 levels, the validator accepts 2, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.E3CompanyV5
-
-/-- info: Cleap.Bridge.E3CompanyV7: 3 bodies with records, 0 levels, the validator accepts 3, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.E3CompanyV7
-
-/-- info: Cleap.Bridge.E5Registration: 9 bodies with records, 1 levels, the validator accepts 9, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.E5Registration
-
-/-- info: Cleap.Bridge.ExtractRecTests: 7 bodies with records, 1 levels, the validator accepts 7, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.ExtractRecTests
-
-/-- info: Cleap.Bridge.ExtractTests: 8 bodies with records, 0 levels, the validator accepts 8, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.ExtractTests
-
-/-- info: Cleap.Bridge.FirstPage: 1 bodies with records, 0 levels, the validator accepts 1, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.FirstPage
-
-/-- info: Cleap.Bridge.G1Mutant: 2 bodies with records, 0 levels, the validator accepts 2, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.G1Mutant
-
-/-- info: Cleap.Bridge.G1Query: 3 bodies with records, 0 levels, the validator accepts 3, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.G1Query
-
-/-- info: Cleap.Bridge.G2Query: 5 bodies with records, 0 levels, the validator accepts 5, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.G2Query
-
-/-- info: Cleap.Bridge.G3Query: 9 bodies with records, 0 levels, the validator accepts 9, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.G3Query
-
-/-- info: Cleap.Bridge.G4Query: 3 bodies with records, 0 levels, the validator accepts 3, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.G4Query
-
-/-- info: Cleap.Bridge.G4Tutorial: 1 bodies with records, 0 levels, the validator accepts 1, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.G4Tutorial
-
-/-- info: Cleap.Bridge.G5Pair: 2 bodies with records, 0 levels, the validator accepts 2, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.G5Pair
-
-/-- info: Cleap.Bridge.G5Query: 1 bodies with records, 0 levels, the validator accepts 1, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.G5Query
-
-/-- info: Cleap.Bridge.G6Mixed: 1 bodies with records, 0 levels, the validator accepts 1, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.G6Mixed
-
-/-- info: Cleap.Bridge.G6OrderA: 3 bodies with records, 0 levels, the validator accepts 3, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.G6OrderA
-
-/-- info: Cleap.Bridge.G6OrderB: 3 bodies with records, 0 levels, the validator accepts 3, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.G6OrderB
-
-/-- info: Cleap.Bridge.G6T2: 1 bodies with records, 0 levels, the validator accepts 1, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.G6T2
-
-/-- info: Cleap.Bridge.G6Tests: 2 bodies with records, 0 levels, the validator accepts 2, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.G6Tests
-
-/-- info: Cleap.Bridge.G7Client: 5 bodies with records, 0 levels, the validator accepts 5, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.G7Client
-
-/-- info: Cleap.Bridge.G7Tests: 10 bodies with records, 0 levels, the validator accepts 10, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.G7Tests
-
-/-- info: Cleap.Bridge.GuardSupp: 1 bodies with records, 0 levels, the validator accepts 1, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.GuardSupp
-
-/-- info: Cleap.Bridge.KxChoice: 1 bodies with records, 0 levels, the validator accepts 1, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.KxChoice
-
-/-- info: Cleap.Bridge.LetFuelCall: 7 bodies with records, 0 levels, the validator accepts 7, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.LetFuelCall
-
-/-- info: Cleap.Bridge.M1Client: 1 bodies with records, 0 levels, the validator accepts 1, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.M1Client
-
-/-- info: Cleap.Bridge.M1Tests: 6 bodies with records, 0 levels, the validator accepts 6, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.M1Tests
-
-/-- info: Cleap.Bridge.NEG4Tests: 1 bodies with records, 0 levels, the validator accepts 1, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.NEG4Tests
-
-/-- info: Cleap.Bridge.OpenPaired: 4 bodies with records, 0 levels, the validator accepts 3, refuses 0, has no record for 1 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.OpenPaired
-
-/-- info: Cleap.Bridge.P10Tests: 1 bodies with records, 0 levels, the validator accepts 1, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.P10Tests
-
-/-- info: Cleap.Bridge.P11Alias: 3 bodies with records, 0 levels, the validator accepts 3, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.P11Alias
-
-/-- info: Cleap.Bridge.P11Client: 1 bodies with records, 0 levels, the validator accepts 1, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.P11Client
-
-/-- info: Cleap.Bridge.P11Mutants: 2 bodies with records, 0 levels, the validator accepts 2, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.P11Mutants
-
-/-- info: Cleap.Bridge.P11Query: 1 bodies with records, 0 levels, the validator accepts 1, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.P11Query
-
-/-- info: Cleap.Bridge.P11Surface: 7 bodies with records, 0 levels, the validator accepts 7, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.P11Surface
-
-/-- info: Cleap.Bridge.P12Tests: 11 bodies with records, 0 levels, the validator accepts 9, refuses 0, has no record for 2 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.P12Tests
-
-/-- info: Cleap.Bridge.P15Tests: 2 bodies with records, 0 levels, the validator accepts 2, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.P15Tests
-
-/-- info: Cleap.Bridge.P16Tests: 2 bodies with records, 1 levels, the validator accepts 2, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.P16Tests
-
-/-- info: Cleap.Bridge.PairEnvGenTests: 3 bodies with records, 0 levels, the validator accepts 3, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.PairEnvGenTests
-
-/-- info: Cleap.Bridge.PairEnvGuardTests: 1 bodies with records, 0 levels, the validator accepts 1, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.PairEnvGuardTests
-
-/-- info: Cleap.Bridge.PairGenTests: 13 bodies with records, 0 levels, the validator accepts 13, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.PairGenTests
-
-/-- info: Cleap.Bridge.PairIterates: 1 bodies with records, 0 levels, the validator accepts 1, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.PairIterates
-
-/-- info: Cleap.Bridge.PairRecGen: 1 bodies with records, 0 levels, the validator accepts 1, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.PairRecGen
-
-/-- info: Cleap.Bridge.PairSourceGen: 1 bodies with records, 0 levels, the validator accepts 1, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.PairSourceGen
-
-/-- info: Cleap.Bridge.PairSourceNest: 1 bodies with records, 0 levels, the validator accepts 1, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.PairSourceNest
-
-/-- info: Cleap.Bridge.PairTypingTests: 3 bodies with records, 0 levels, the validator accepts 3, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.PairTypingTests
-
-/-- info: Cleap.Bridge.PairUnifyGen: 2 bodies with records, 0 levels, the validator accepts 2, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.PairUnifyGen
-
-/-- info: Cleap.Bridge.R1Tests: 5 bodies with records, 0 levels, the validator accepts 5, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.R1Tests
-
-/-- info: Cleap.Bridge.R2Tests: 1 bodies with records, 0 levels, the validator accepts 1, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.R2Tests
-
-/-- info: Cleap.Bridge.ReadingDiagnosticsTests: 5 bodies with records, 0 levels, the validator accepts 3, refuses 0, has no record for 2 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.ReadingDiagnosticsTests
-
-/-- info: Cleap.Bridge.ReadingTests: 1 bodies with records, 0 levels, the validator accepts 1, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.ReadingTests
-
-/-- info: Cleap.Bridge.S10Surface: 3 bodies with records, 1 levels, the validator accepts 3, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.S10Surface
-
-/-- info: Cleap.Bridge.S5Call5: 1 bodies with records, 0 levels, the validator accepts 1, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.S5Call5
-
-/-- info: Cleap.Bridge.S5Guard: 2 bodies with records, 0 levels, the validator accepts 2, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.S5Guard
-
-/-- info: Cleap.Bridge.SumChoice: 1 bodies with records, 0 levels, the validator accepts 1, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.SumChoice
-
-/-- info: Cleap.Bridge.SumToOpen: 4 bodies with records, 0 levels, the validator accepts 4, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.SumToOpen
-
-/-- info: Cleap.Bridge.T6Joint: 1 bodies with records, 0 levels, the validator accepts 1, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.T6Joint
-
-/-- info: Cleap.Bridge.Target: 3 bodies with records, 0 levels, the validator accepts 3, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.Target
-
-/-- info: Cleap.Bridge.U1Tests: 5 bodies with records, 0 levels, the validator accepts 5, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.U1Tests
-
-/-- info: Cleap.Bridge.U2Tests: 12 bodies with records, 0 levels, the validator accepts 12, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.U2Tests
+  let mut bad : Array String := #[]
+  for M in ← recordModules do
+    unless env.contains (coveredName M) do
+      bad := bad ++ (← moduleReport M).lines
+  unless bad.isEmpty do
+    throwError m!"disagreements in modules with no pin of T2 here:\n{String.intercalate "\n" bad.toList}"
+  logInfo m!"no disagreement in the modules with records and no pin here"
+
+/-! ### The pins (T2)
+
+One pin per module with a disagreement: each disagreement with both verdicts, each level where
+production accepts and the validator has no record, and each body without a level that the validator
+refuses. Every other module with records is checked by `#record_parallel_rest`. -/
 
 /--
-info: Cleap.Bridge.V10Tests: 12 bodies with records, 4 levels, the validator accepts 11, refuses 0, has no record for 1
+info: Cleap.Bridge.V10Tests:
 Cleap.Bridge.V10Tests.lamRec.G: the validator accepts; production refuses (#logic_pairing: `Cleap.Bridge.V10Tests.lamRec.G` has a function containing a recursive call handed to `Cleap.Bridge.V10Tests.twiceF.L`, whose calls of it are not modelled: inlining may copy it, so one occurrence in `Cleap.Bridge.V10Tests.lamRec.G.eq_def` would stand for several calls; refused (step V13 G3))
 -/
 #guard_msgs in
 #record_parallel Cleap.Bridge.V10Tests
 
-/-- info: Cleap.Bridge.V11Tests: 2 bodies with records, 0 levels, the validator accepts 2, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.V11Tests
-
-/-- info: Cleap.Bridge.V14Tests: 10 bodies with records, 0 levels, the validator accepts 10, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.V14Tests
-
 /--
-info: Cleap.Bridge.V18KeyBase: 1 bodies with records, 1 levels, the validator accepts 0, refuses 1, has no record for 0
+info: Cleap.Bridge.V18KeyBase:
 Cleap.Bridge.V18KeyBase.keyed.G: the validator refuses (`Cleap.Bridge.V18KeyBase.keyed.G` has 2 records, written by [Cleap.Bridge.V18KeyBase, Cleap.Bridge.V18KeyForge]: no record is chosen by import order, so all are refused); production accepts
 -/
 #guard_msgs in
 #record_parallel Cleap.Bridge.V18KeyBase
 
 /--
-info: Cleap.Bridge.V18KeyForge: 1 bodies with records, 1 levels, the validator accepts 0, refuses 1, has no record for 0
+info: Cleap.Bridge.V18KeyForge:
 Cleap.Bridge.V18KeyBase.keyed.G: the validator refuses (`Cleap.Bridge.V18KeyBase.keyed.G` has 2 records, written by [Cleap.Bridge.V18KeyBase, Cleap.Bridge.V18KeyForge]: no record is chosen by import order, so all are refused); production accepts
 -/
 #guard_msgs in
 #record_parallel Cleap.Bridge.V18KeyForge
 
-/-- info: Cleap.Bridge.V2Regressions: 4 bodies with records, 0 levels, the validator accepts 4, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.V2Regressions
-
-/-- info: Cleap.Bridge.V5Client: 2 bodies with records, 0 levels, the validator accepts 2, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.V5Client
-
-/-- info: Cleap.Bridge.V5Emission: 4 bodies with records, 0 levels, the validator accepts 4, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.V5Emission
-
-/-- info: Cleap.Bridge.V7Client: 3 bodies with records, 0 levels, the validator accepts 3, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.V7Client
-
-/-- info: Cleap.Bridge.V7Tests: 6 bodies with records, 1 levels, the validator accepts 6, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Bridge.V7Tests
-
 /--
-info: Cleap.Tests.Admissible: 10 bodies with records, 1 levels, the validator accepts 8, refuses 1, has no record for 1
+info: Cleap.Tests.Admissible:
 Cleap.Tests.Admissible.apps.G: the validator has no record (`Cleap.Tests.Admissible.apps` hands the site [0] to a function value with no name here (a let-bound function, a function a call returns, a choice between functions): its callee is unknown, so no summary is emitted (step V16.3)); production accepts
 Cleap.Tests.Admissible.queryChoice.L (no level): the validator refuses (the use at [0] in the unit's body is inside a function value handed to `List.L.cons`, whose calls of it are not modelled)
 -/
 #guard_msgs in
 #record_parallel Cleap.Tests.Admissible
 
-/-- info: Cleap.Tests.AltBound: 1 bodies with records, 0 levels, the validator accepts 1, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Tests.AltBound
-
-/-- info: Cleap.Tests.AtomSurface: 18 bodies with records, 0 levels, the validator accepts 18, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Tests.AtomSurface
-
-/-- info: Cleap.Tests.Boundaries: 17 bodies with records, 0 levels, the validator accepts 7, refuses 0, has no record for 10 -/
-#guard_msgs in
-#record_parallel Cleap.Tests.Boundaries
-
-/-- info: Cleap.Tests.Capability: 6 bodies with records, 0 levels, the validator accepts 4, refuses 0, has no record for 2 -/
-#guard_msgs in
-#record_parallel Cleap.Tests.Capability
-
-/-- info: Cleap.Tests.Capsule: 2 bodies with records, 1 levels, the validator accepts 2, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Tests.Capsule
-
-/-- info: Cleap.Tests.CapsuleCount: 6 bodies with records, 1 levels, the validator accepts 6, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Tests.CapsuleCount
-
-/-- info: Cleap.Tests.Combinations: 12 bodies with records, 0 levels, the validator accepts 9, refuses 0, has no record for 3 -/
-#guard_msgs in
-#record_parallel Cleap.Tests.Combinations
-
-/-- info: Cleap.Tests.Constrained: 2 bodies with records, 0 levels, the validator accepts 2, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Tests.Constrained
-
-/-- info: Cleap.Tests.Constraints: 5 bodies with records, 0 levels, the validator accepts 5, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Tests.Constraints
-
-/-- info: Cleap.Tests.EmptyLog: 2 bodies with records, 0 levels, the validator accepts 2, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Tests.EmptyLog
-
-/-- info: Cleap.Tests.Evidence: 1 bodies with records, 0 levels, the validator accepts 1, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Tests.Evidence
-
-/-- info: Cleap.Tests.ExactStore: 1 bodies with records, 0 levels, the validator accepts 1, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Tests.ExactStore
-
-/-- info: Cleap.Tests.Exhibits: 4 bodies with records, 0 levels, the validator accepts 4, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Tests.Exhibits
-
-/-- info: Cleap.Tests.Fairness: 4 bodies with records, 0 levels, the validator accepts 4, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Tests.Fairness
-
-/-- info: Cleap.Tests.Grounding: 4 bodies with records, 0 levels, the validator accepts 4, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Tests.Grounding
-
-/-- info: Cleap.Tests.Milestone: 2 bodies with records, 0 levels, the validator accepts 2, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Tests.Milestone
-
-/-- info: Cleap.Tests.Names: 2 bodies with records, 0 levels, the validator accepts 2, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Tests.Names
-
-/-- info: Cleap.Tests.NamesDefs: 1 bodies with records, 0 levels, the validator accepts 1, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Tests.NamesDefs
-
-/-- info: Cleap.Tests.OpenAnswer: 3 bodies with records, 0 levels, the validator accepts 3, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Tests.OpenAnswer
-
-/-- info: Cleap.Tests.Operators: 1 bodies with records, 0 levels, the validator accepts 1, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Tests.Operators
-
-/-- info: Cleap.Tests.Precondition: 14 bodies with records, 0 levels, the validator accepts 14, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Tests.Precondition
-
-/-- info: Cleap.Tests.Q16: 3 bodies with records, 1 levels, the validator accepts 3, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Tests.Q16
-
 /--
-info: Cleap.Tests.RegressCore: 5 bodies with records, 4 levels, the validator accepts 3, refuses 0, has no record for 2
+info: Cleap.Tests.RegressCore:
 List.filter.G: the validator accepts; production refuses (#logic_pairing: `List.filter.G` has a function containing a recursive call handed to `@List.filter.M1.L`, whose calls of it are not modelled: inlining may copy it, so one occurrence in `List.filter.G.eq_def` would stand for several calls; refused (step V13 G3))
 List.foldl.G: the validator has no record (`List.foldl` hands the site [1] to a function value with no name here (a let-bound function, a function a call returns, a choice between functions): its callee is unknown, so no summary is emitted (step V16.3)); production accepts
 -/
@@ -666,69 +272,15 @@ List.foldl.G: the validator has no record (`List.foldl` hands the site [1] to a 
 #record_parallel Cleap.Tests.RegressCore
 
 /--
-info: Cleap.Tests.RegressFuns: 5 bodies with records, 2 levels, the validator accepts 4, refuses 0, has no record for 1
+info: Cleap.Tests.RegressFuns:
 Cleap.Tests.RegressFuns.foldl.G: the validator has no record (`Cleap.Tests.RegressFuns.foldl` hands the site [1] to a function value with no name here (a let-bound function, a function a call returns, a choice between functions): its callee is unknown, so no summary is emitted (step V16.3)); production accepts
 -/
 #guard_msgs in
 #record_parallel Cleap.Tests.RegressFuns
 
-/-- info: Cleap.Tests.Review: 13 bodies with records, 3 levels, the validator accepts 6, refuses 1, has no record for 6 -/
+/-- info: no disagreement in the modules with records and no pin here -/
 #guard_msgs in
-#record_parallel Cleap.Tests.Review
-
-/-- info: Cleap.Tests.Rigid: 9 bodies with records, 0 levels, the validator accepts 7, refuses 0, has no record for 2 -/
-#guard_msgs in
-#record_parallel Cleap.Tests.Rigid
-
-/-- info: Cleap.Tests.RigidInstances: 6 bodies with records, 0 levels, the validator accepts 6, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Tests.RigidInstances
-
-/-- info: Cleap.Tests.RunGenerated: 1 bodies with records, 0 levels, the validator accepts 1, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Tests.RunGenerated
-
-/-- info: Cleap.Tests.S5Evidence: 4 bodies with records, 0 levels, the validator accepts 4, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Tests.S5Evidence
-
-/-- info: Cleap.Tests.S5Keys: 1 bodies with records, 0 levels, the validator accepts 1, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Tests.S5Keys
-
-/-- info: Cleap.Tests.S5Legal: 1 bodies with records, 0 levels, the validator accepts 1, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Tests.S5Legal
-
-/-- info: Cleap.Tests.SearchDiff: 1 bodies with records, 0 levels, the validator accepts 1, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Tests.SearchDiff
-
-/-- info: Cleap.Tests.Shapes: 6 bodies with records, 4 levels, the validator accepts 4, refuses 2, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Tests.Shapes
-
-/-- info: Cleap.Tests.Sharing: 17 bodies with records, 1 levels, the validator accepts 8, refuses 0, has no record for 9 -/
-#guard_msgs in
-#record_parallel Cleap.Tests.Sharing
-
-/-- info: Cleap.Tests.SortedAnswers: 4 bodies with records, 0 levels, the validator accepts 4, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Tests.SortedAnswers
-
-/-- info: Cleap.Tests.SumTo: 1 bodies with records, 0 levels, the validator accepts 1, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Tests.SumTo
-
-/-- info: Cleap.Tests.Surface: 1 bodies with records, 0 levels, the validator accepts 1, refuses 0, has no record for 0 -/
-#guard_msgs in
-#record_parallel Cleap.Tests.Surface
-
-/-! ### Completeness (T2) -/
-
-/-- info: every module with records has a pin of T2 here -/
-#guard_msgs in
-#record_parallel_complete
+#record_parallel_rest
 
 /-! ## T3: a stale record -/
 
@@ -770,9 +322,10 @@ def lookupText (r : Except Verdict (Cleap.Meta.RecordKey × Cleap.Meta.LiftSumma
   | .succ x, y => N.succ (v18roll x y) <|> y
 
 -- **T4, one key per lift**: the lifter of `keyed` wrote exactly one key (the second is the forge's).
+/-- info: 1 -/
 #guard_msgs in
 #eval return ((((Cleap.Meta.recordKeyExt.getState (← getEnv)).find? ``Cleap.Bridge.V18KeyBase.keyed.G).getD #[]).filter
-  (·.module == `Cleap.Bridge.V18KeyBase)).size
+  fun (k : Cleap.Meta.RecordKey) => k.module == `Cleap.Bridge.V18KeyBase).size
 
 /-! ## V18.4: standalone lambdas from the emitter (E2, T5) -/
 

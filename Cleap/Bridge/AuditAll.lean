@@ -92,6 +92,7 @@ import Cleap.Bridge.P10Tests
 import Cleap.Bridge.B8Client
 import Cleap.Bridge.V11Tests
 import Cleap.Bridge.V14Tests
+import Cleap.Bridge.V18KeyBase
 import Cleap.Bridge.FirstPage
 import Cleap.Bridge.B8Refusals
 import Cleap.Bridge.P11Alias
