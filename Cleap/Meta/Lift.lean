@@ -680,9 +680,12 @@ partial def liftConstApp (ctx : BodyCtx) (c : Name) (args : Array Expr) : LiftM 
     if args.size < n then
       let given := args.mapIdx fun i a => (a, mask i)
       -- The closure built here is a lifted lambda (step V16.3): it hands its own supply to `lf`,
-      -- a binder of the value, so a fresh supply per application (step V17.3).
-      let lam ← freshLam .perApplication
+      -- a binder of the value, so a fresh supply per application (step V17.3). It is numbered
+      -- once its arguments are lifted, so lambdas are numbered in the order they appear in the
+      -- lifted term (the arguments are bound by `let` before the closure), the order in which
+      -- the validator reads them (step V18).
       return ← partialApp ctx given instTy (n - args.size) fun s? as => do
+        let lam ← freshLam .perApplication
         let sArg : Array Term ← if lf.supply then
             match s? with
             | some s => do noteUse (some lam) none (.callLift lf.lift) none; pure #[s]

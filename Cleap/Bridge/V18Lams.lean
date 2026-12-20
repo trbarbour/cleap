@@ -1,0 +1,41 @@
+import Cleap.Bridge.V10Tests
+
+/-!
+# Cleap.Bridge.V18Lams: lifted lambdas the validator must number as the lifter does (step V18)
+
+Fixtures from the review of PR 254, lifted here so that the audit checks them:
+
+* `useTwoArg`: a lambda of two arguments, `fun x y => x <|> y`. The lifter takes one record for it
+  and emits a supply binder before each argument, drawing the body's sites from the last; the
+  validator reads the group as one lambda.
+* `useComposed`: a partial application whose given argument is itself a lambda. The argument is
+  bound by `let` before the closure, and the lifter numbers the two lambdas in that order, the
+  order in which the validator reads them.
+
+`V18Tests` validates both and checks their emitted standalone lambdas.
+-/
+
+namespace Cleap.Bridge.V18Lams
+
+open Cleap.Std (N)
+open Cleap.Bridge.V10Tests
+
+/-- A function of two arguments, applied. -/
+@[logic] def apply2 (f : N → N → N) (a b : N) : N := f a b
+
+/-- A lambda of two arguments with a choice in its body. -/
+@[logic] def useTwoArg (a : N) : N := apply2 (fun x y => x <|> y) a a
+
+/-- Applies `g`. -/
+@[logic] def compose (g : N → N) (x : N) : N := g x
+
+/-- `compose` partially applied to a lambda, handed to `twiceF`. -/
+@[logic] def useComposed (a : N) : N := twiceF (compose (fun y => y <|> N.zero)) a
+
+#guard_msgs(drop info) in
+#logic_summary useTwoArg
+
+#guard_msgs(drop info) in
+#logic_summary useComposed
+
+end Cleap.Bridge.V18Lams

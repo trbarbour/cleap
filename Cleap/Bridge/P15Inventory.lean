@@ -28,14 +28,14 @@ failing walk with one dependent in `Cleap.Bridge.E5Registration`); step P16 then
 -/
 
 /--
-info: programs without keys, experiment P15 (main 359c486 + P15.3): 195
+info: programs without keys, experiment P15 (main 359c486 + P15.3): 196
   computed at revision main 3c744b9 + E10, over the imports [Cleap.Bridge.AuditAll, Cleap.Bridge.P15Tests]
-  inapplicable 87, missing proof 67, dependent 41 (sum 195)
+  inapplicable 87, missing proof 67, dependent 42 (sum 196)
   missing proof: with other evidence 9, no other evidence 58
   cause: missing + dependent, of which with mono/legal/good/typed
     no key lemmas: type `List.L`: 21 + 16, 0/0/0/0
     no key lemmas: a type parameter (`α : Type`): 5 + 6, 0/0/0/0
-    the walk fails, in `Cleap.Bridge.V10Tests`: 1 + 5, 6/3/3/2
+    the walk fails, in `Cleap.Bridge.V10Tests`: 1 + 6, 7/4/4/2
     no key lemmas: a pair of types without key lemmas: 2 + 4, 0/0/0/0
     no key lemmas: type `Cleap.Tests.Shapes.T.L`: 17 + 3, 0/0/0/0
     no key lemmas: type `Cleap.Tests.Review.Box.L`: 1 + 2, 0/0/0/0

@@ -76,6 +76,39 @@ def mutCallee.G (k : Supply → N.L → N.L → N.L) (lvl : Nat) (s : Supply) (y
   | .guard g c x' => guard g c (mutCallee.G k lvl s y x')
   | .cut => cut
 
+open KicsLean.NonDet in
+/-- **An allocation at a closed supply** (review of PR 254): `addTwo`'s level with its recorded uses
+kept and a second choice allocated at the closed supply `[]`, which no scope owns. -/
+def mutClosed.G (k : Supply → N.L → N.L → N.L) (lvl : Nat) (s : Supply) (y : N.L) (x : N.L) : N.L :=
+  match x with
+  | .zero => y
+  | .succ x' =>
+    have r := mutClosed.G k lvl (Cleap.Supply.site 0 s) y x'
+    Cleap.choice2 (Cleap.Supply.idAt 1 s) (fun _ => r.succ) fun _ =>
+      Cleap.choice2 (Cleap.Supply.idAt 0 []) (fun _ => r.succ.succ) fun _ => r
+  | .choice i ars alts => choice i ars fun j => mutClosed.G k lvl s y (alts j)
+  | .fail => fail
+  | .hole i => N.L.narrow i (k s y)
+  | .guard g c x' => guard g c (mutClosed.G k lvl s y x')
+  | .cut => cut
+
+open KicsLean.NonDet in
+/-- **A call at the whole supply outside a forwarding position** (review of PR 254): `addTwo`'s
+level with its recorded uses kept and one more recursive call at `s` itself, used in an
+alternative. Its region overlaps every recorded one. -/
+def mutWhole.G (k : Supply → N.L → N.L → N.L) (lvl : Nat) (s : Supply) (y : N.L) (x : N.L) : N.L :=
+  match x with
+  | .zero => y
+  | .succ x' =>
+    have r := mutWhole.G k lvl (Cleap.Supply.site 0 s) y x'
+    have q := mutWhole.G k lvl s y x'
+    Cleap.choice2 (Cleap.Supply.idAt 1 s) (fun _ => r.succ) fun _ => q.succ
+  | .choice i ars alts => choice i ars fun j => mutWhole.G k lvl s y (alts j)
+  | .fail => fail
+  | .hole i => N.L.narrow i (k s y)
+  | .guard g c x' => guard g c (mutWhole.G k lvl s y x')
+  | .cut => cut
+
 /-- The verdict on a body against the record of unit `u`. -/
 def against (D : Name) (u : Name) : MetaM Verdict := do
   validateBody D (← recordOf u)
@@ -128,6 +161,20 @@ info: Cleap.Meta.PairGen.Verdict.refuse
   "the occurrences of the unit's body do not match its record one to one: record [[0] the level, [1] allocation], body [[0] `Cleap.Bridge.V7Tests.addC.L`, [1] allocation]"
 -/
 #guard_msgs in #eval against ``mutCallee.G `Cleap.Bridge.V10Tests.addTwo
+
+-- An allocation at a closed supply, and a call at the whole supply outside a forwarding position,
+-- each beside all of `addTwo`'s recorded uses: refused.
+/--
+info: Cleap.Meta.PairGen.Verdict.refuse
+  "the validator cannot read the body: an allocation at a supply not built from a scope's by literal sites:\n  Cleap.Supply.idAt 0 []"
+-/
+#guard_msgs in #eval against ``mutClosed.G `Cleap.Bridge.V10Tests.addTwo
+
+/--
+info: Cleap.Meta.PairGen.Verdict.refuse
+  "the occurrences of the unit's body do not match its record one to one: record [[0] the level, [1] allocation], body [[0] the level, [] the level, [1] allocation]"
+-/
+#guard_msgs in #eval against ``mutWhole.G `Cleap.Bridge.V10Tests.addTwo
 
 -- The other mutants of V13 and V15, by the validator alone, against `addTwo`'s record.
 /--
@@ -361,6 +408,40 @@ open Cleap.Meta.PairGen (lamTie) in
   ((← getConstInfo ``usePartial.lam0.fn).value!.eqv (← getConstInfo ``usePartialLam).value!),
   ((← getConstInfo ``lamRec.lam0.fn).value!.eqv (← getConstInfo ``lamRecLam).value!),
   ((← getConstInfo ``lamCoins.lam0.fn).value!.eqv (← getConstInfo ``lamCoinsLam).value!)]
+
+-- **Lambda groups and numbering** (review of PR 254): a lambda of two arguments is one recorded
+-- lambda, whose sites come from its last supply; a lambda given to a partial application is
+-- numbered before the closure, as it is read. Both bodies are accepted against their records,
+-- and each emitted standalone lambda is the record's, tied to the body.
+/-- info: ["accepts", "accepts"] -/
+#guard_msgs in
+#eval return [verdictLine (← validateDecl (Cleap.Meta.PairGen.bodyDeclOf (← getEnv) `Cleap.Bridge.V18Lams.useTwoArg)),
+  verdictLine (← validateDecl (Cleap.Meta.PairGen.bodyDeclOf (← getEnv) `Cleap.Bridge.V18Lams.useComposed))]
+
+open Cleap.Meta.PairGen (lamTie) in
+/-- info: [true, true, true] -/
+#guard_msgs in
+#eval return [← lamTie `Cleap.Bridge.V18Lams.useTwoArg 0, ← lamTie `Cleap.Bridge.V18Lams.useComposed 0,
+  ← lamTie `Cleap.Bridge.V18Lams.useComposed 1]
+
+/-- info: Cleap.Bridge.V18Lams.useComposed.lam0.fn (s : Supply) (y : N.L) : N.L -/
+#guard_msgs in
+#check Cleap.Bridge.V18Lams.useComposed.lam0.fn
+
+/-- info: Cleap.Bridge.V18Lams.useComposed.lam1.fn : Nat → (a_1 : Supply → N.L → N.L) → Supply → (x : N.L) → N.L -/
+#guard_msgs in
+#check Cleap.Bridge.V18Lams.useComposed.lam1.fn
+
+/--
+info: ([{ ident := [0], path := [0], kind := Cleap.Bridge.Regions.UseKind.alloc }],
+ [{ ident := [0], path := [0], kind := Cleap.Bridge.Regions.UseKind.alloc }],
+ [{ ident := [0],
+    path := [],
+    kind := Cleap.Bridge.Regions.UseKind.delegate (Cleap.Bridge.Regions.Callee.fn "Cleap.Bridge.V18Lams.compose.L") }])
+-/
+#guard_msgs in
+#eval return (Cleap.Bridge.V18Lams.useTwoArg.lam0.summary, Cleap.Bridge.V18Lams.useComposed.lam0.summary,
+  Cleap.Bridge.V18Lams.useComposed.lam1.summary)
 
 -- **T5, captured data apart from captured supply (R8)**: `useShared`'s lambda takes the captured
 -- `c` as a parameter (one datum, bound once outside the lambda) and a supply of its own.

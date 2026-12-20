@@ -683,12 +683,16 @@ structure ReadScope where
 /-- What the reader knows of the body's declaration: its name (a call of it from the unit's own
 body is the level itself), the level's continuations (the binders before its fuel: a call of one
 at the unit's own supply is the same invocation), its function-valued parameters by binder name,
-and the units the record names as one-per-path consumers (`LiftSummary.consumers`). -/
+the units the record names as one-per-path consumers (`LiftSummary.consumers`), and whether the
+term being read stands in a forwarding position: an alternative of `NonDet.choice`, the body of
+`NonDet.guard`, or the continuation of a narrowing, where the lifter re-enters the same invocation
+at the whole supply. -/
 structure ReadCtx where
   decl : Name
   conts : Array FVarId
   params : Array (FVarId × String)
   consumers : Array Name
+  fwd : Bool := false
 
 /-- A refusal of the reader: the body is outside what it reads. -/
 def refuseRead {α : Type} (msg : MessageData) : MetaM α :=
@@ -710,26 +714,24 @@ partial def basePath (scopes : List ReadScope) : Expr → MetaM (Option (ReadSco
     return some (sc, d :: p)
   | _ => return none
 
-/-- Whether `e` mentions an active scope's supply. -/
-def mentionsBase (scopes : List ReadScope) (e : Expr) : Bool :=
-  scopes.any fun sc => e.containsFVar sc.base
-
 /-- Marks every active scope as crossing a function value, keeping an earlier reason. -/
 def crossAll (scopes : List ReadScope) (why : String) : List ReadScope :=
   scopes.map fun sc => { sc with crossed := sc.crossed <|> some why }
 
 /-- The receiver of a use handed to `head` at scope `sc` and path `p`; `none` for the level itself
-(or its continuation) at the unit's own supply, which is the same invocation. -/
+(or its continuation) at the unit's own whole supply in a forwarding position, which is the same
+invocation. Elsewhere such a call is a use at the whole supply, `[]`, which no record holds, so the
+validator refuses it (it overlaps every recorded region). -/
 def receiverOf (cx : ReadCtx) (sc : ReadScope) (p : List Nat) (head : Expr) :
     MetaM (Option UseKind) := do
   match head with
   | .const n _ =>
     if n == cx.decl && sc.scope.isNone then
-      return if p.isEmpty then none else some (.delegate .self)
+      return if p.isEmpty && cx.fwd then none else some (.delegate .self)
     return some (.delegate (.fn n.toString))
   | .fvar h =>
     if cx.conts.contains h && sc.scope.isNone then
-      return if p.isEmpty then none else some (.delegate .self)
+      return if p.isEmpty && cx.fwd then none else some (.delegate .self)
     match cx.params.find? (·.1 == h) with
     | some (_, k) => return some (.delegate (.param k))
     | none => refuseRead m!"the supply {p} is handed to a local function value `{head}`: its \
@@ -786,6 +788,17 @@ def recordedConsumer (cx : ReadCtx) (head : Expr) : Bool :=
   | .const n _ => cx.consumers.contains n.getPrefix
   | _ => false
 
+/-- Whether the last argument of an application of `head` is a forwarding position (`ReadCtx.fwd`). -/
+def forwards (head : Expr) : Bool :=
+  match head with
+  | .const n _ => n == ``KicsLean.NonDet.choice || n == ``KicsLean.NonDet.guard ||
+      n.getString! == "narrow"
+  | _ => false
+
+/-- Whether `e` has type `Supply`. -/
+def isSupply (e : Expr) : MetaM Bool :=
+  return (← whnfR (← inferType e)).isConstOf ``KicsLean.Supply
+
 mutual
 /-- One pass of the reader over the body before inlining. -/
 partial def readGo (cx : ReadCtx) (scopes : List ReadScope) (e : Expr) :
@@ -798,11 +811,10 @@ partial def readGo (cx : ReadCtx) (scopes : List ReadScope) (e : Expr) :
     if let .lam n t b _ := head then
       let rest := args.extract 1 args.size
       return ← readGo cx scopes (mkAppN (.letE n t args[0]! b false) rest)
+    let cx0 := { cx with fwd := false }
     if e.isAppOfArity ``Cleap.Supply.idAt 2 then
       let some (sc, p) ← basePath scopes args[1]! |
-        if mentionsBase scopes args[1]! then
-          refuseRead m!"an allocation at a supply not built from a scope's by literal sites:{indentExpr e}"
-        else return
+        refuseRead m!"an allocation at a supply not built from a scope's by literal sites:{indentExpr e}"
       let j := args[0]!
       if j.hasFVar || j.hasLooseBVars then
         refuseRead m!"an allocation whose digit is not a literal (a digit alias):{indentExpr e}"
@@ -810,39 +822,67 @@ partial def readGo (cx : ReadCtx) (scopes : List ReadScope) (e : Expr) :
       modify fun st => { st with occs := st.occs.push { scope := sc.scope, path := d :: p, kind := .alloc, fault := sc.crossed } }
       return
     if e.isAppOfArity ``Cleap.Supply.site 2 then
-      if mentionsBase scopes e then
-        refuseRead m!"a sub-supply that is not handed to a receiver:{indentExpr e}"
-      return
-    unless head.isConst || head.isFVar do readGo cx scopes head
-    for a in args do
+      refuseRead m!"a sub-supply that is not handed to a receiver:{indentExpr e}"
+    unless head.isConst || head.isFVar do readGo cx0 scopes head
+    for h : i in [:args.size] do
+      let a := args[i]
+      let cxa := if forwards head && i + 1 == args.size then { cx with fwd := true } else cx0
       if let some (sc, p) ← basePath scopes a then
         if let some kind ← receiverOf cx sc p head then
           modify fun st => { st with occs := st.occs.push { scope := sc.scope, path := p, kind, fault := sc.crossed } }
         continue
-      if mentionsBase scopes a && (← isDefEq (← inferType a) (mkConst ``KicsLean.Supply)) then
-        refuseRead m!"a supply whose path below its scope's cannot be determined is handed to \
+      -- every supply handed on is built from a scope's by literal sites: a closed supply, or one
+      -- of a lambda group's outer binders, has no region in the record
+      if ← isSupply a then
+        refuseRead m!"a supply not built from a scope's by literal sites is handed to \
           `{head}`:{indentExpr a}"
       let fnVal := (← whnf (← inferType a)).isForall
       let modelled := a.consumeMData.isLambda && (← modelledConsumer head)
       if fnVal && !(modelled || (a.consumeMData.isLambda && recordedConsumer cx head)) then
-        readFnArg cx scopes s!"is inside a function value handed to `{head}`, whose calls of it are not modelled" a
-      else readGo cx scopes a
-  | .lam n t b bi =>
-    withLocalDecl n bi t fun x => do
-      if t.isConstOf ``KicsLean.Supply then
-        let k := (← get).lams.size
-        let lam ← closeLam e
-        modify fun st => { st with lams := st.lams.push lam }
-        readGo cx ({ base := x.fvarId!, scope := some k, crossed := none } :: scopes) (b.instantiate1 x)
-      else readGo cx scopes (b.instantiate1 x)
+        readFnArg cxa scopes s!"is inside a function value handed to `{head}`, whose calls of it are not modelled" a
+      else readGo cxa scopes a
+  | .lam _ t _ _ =>
+    if t.isConstOf ``KicsLean.Supply then
+      -- a lifted lambda: one group of supply and argument binders, one record (`liftLambda` and
+      -- `partialApp` take one `freshLam` per group and draw its sites from the last supply)
+      let k := (← get).lams.size
+      let lam ← closeLam e
+      modify fun st => { st with lams := st.lams.push lam }
+      readGroup cx scopes k e
+    else
+      let .lam n t b bi := e | unreachable!
+      withLocalDecl n bi t fun x => readGo cx scopes (b.instantiate1 x)
   | .letE n t v b _ =>
-    if t.isConstOf ``KicsLean.Supply && mentionsBase scopes v then
+    if t.isConstOf ``KicsLean.Supply then
       refuseRead m!"a supply bound by `let` survives alias substitution"
     let fnVal := (← whnf t).isForall
-    readGo cx (if fnVal then crossAll scopes s!"is inside a function value bound by `let {n}`, which may be applied more than once" else scopes) v
+    readGo { cx with fwd := false } (if fnVal then crossAll scopes s!"is inside a function value bound by `let {n}`, which may be applied more than once" else scopes) v
     withLetDecl n t v fun x => readGo cx scopes (b.instantiate1 x)
   | .mdata _ x | .proj _ _ x => readGo cx scopes x
   | _ => return
+
+/-- A lifted lambda's group `fun (s₁ : Supply) x₁ => … fun (sₙ : Supply) xₙ => body`, numbered `k`:
+its body is read in a new scope whose supply is the last, `sₙ`. The outer supplies are not scopes,
+so any use of one is refused (`basePath` finds no scope for it). -/
+partial def readGroup (cx : ReadCtx) (scopes : List ReadScope) (k : Nat) (e : Expr) :
+    StateRefT ReadState MetaM Unit := do
+  match e with
+  | .lam n t b bi =>
+    withLocalDecl n bi t fun s => do
+      let b := b.instantiate1 s
+      let inScope := { base := s.fvarId!, scope := some k, crossed := none } :: scopes
+      match b with
+      | .lam m u c ci =>
+        if u.isConstOf ``KicsLean.Supply then refuseRead m!"a lifted lambda with two supplies in a row"
+        withLocalDecl m ci u fun x => do
+          let c := c.instantiate1 x
+          match c with
+          | .lam _ v _ _ =>
+            if v.isConstOf ``KicsLean.Supply then readGroup cx scopes k c
+            else readGo { cx with fwd := false } inScope c
+          | _ => readGo { cx with fwd := false } inScope c
+      | _ => readGo { cx with fwd := false } inScope b
+  | _ => readGo cx scopes e
 
 /-- A function value handed to a callee whose calls of it are not modelled: its leading `let`/`have`
 bindings are evaluated once, where the value is built (the lifter binds an under-applied call's
@@ -853,7 +893,7 @@ partial def readFnArg (cx : ReadCtx) (scopes : List ReadScope) (why : String) (e
   match e with
   | .mdata _ x => readFnArg cx scopes why x
   | .letE n t v b _ =>
-    if t.isConstOf ``KicsLean.Supply && mentionsBase scopes v then
+    if t.isConstOf ``KicsLean.Supply then
       refuseRead m!"a supply bound by `let` survives alias substitution"
     let fnVal := (← whnf t).isForall
     readGo cx (if fnVal then crossAll scopes s!"is inside a function value bound by `let {n}`, which may be applied more than once" else scopes) v
@@ -1421,12 +1461,23 @@ def emitSummaries (f : Name) : MetaM (Array Name) := do
     -- the record's lambdas of the unit in increasing order (as the validator matches them)
     let own := ((rec.lams.filter (·.2 == u)).map (·.1)).toList.mergeSort (· ≤ ·)
     let D := bodyDeclOf (← getEnv) u
-    let standalone ← if own.isEmpty then pure #[] else do
-      try pure (← readBody D rec.consumers).2
+    let (occs, standalone) ← if own.isEmpty then pure ([], #[]) else do
+      try readBody D rec.consumers
       catch e => refuseSum m!"the lifted lambdas of `{u}` cannot be read standalone: {e.toMessageData}"
     if standalone.size != own.length then
       refuseSum m!"`{D}` has {standalone.size} lifted lambdas where the record of `{u}` has \
         {own.length}: no standalone lambda is emitted (step V18.4)"
+    -- the association of read lambdas with recorded ones is checked, not assumed: each lambda's
+    -- occurrences must be its record's, one to one (the validator's scope check)
+    unless own.isEmpty do
+      let r ← match recordOfRun u rec with
+        | .ok r => pure r
+        | .error m => refuseSum m
+      let os := renumberLams r occs
+      for i in own do
+        if let some (_, why) := (scopeChecks r os (some i)).find? (!·.1) then
+          refuseSum m!"the lambda of `{D}` read as lambda {i} is not the record's lambda {i} ({why}): \
+            no standalone lambda is emitted (step V18.4)"
     let lps := (← getConstInfo D).levelParams
     for (i, lu) in rec.lams do
       if lu != u then continue

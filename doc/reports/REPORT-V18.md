@@ -63,7 +63,18 @@ All other validator refusals are at levels where production also refuses (`Revie
 - **Forged keys in T3 and T4.** A Lean environment cannot change a declaration's body or hold two declarations of one name, so a stale record and a second record are written by hand: an altered hash (T3), and a second module that only writes a key (T4). Two legitimate lifts of one name in two modules collide at import before any record is read.
 - **The parallel run reports only disagreements**, as information, so no existing pin moved.
 
-## 6. Proposals
+## 6. Fixes after the review of PR 254
+
+Codex found four ways the first reader was too lenient or misnumbered; each is fixed and tested.
+
+- **A closed supply.** An allocation, a sub-supply or a supply argument not built from a scope's supply by literal sites (`idAt 0 []`, or a lambda group's outer supply) is now refused. Before, it was skipped. Mutant `mutClosed` (V18Tests).
+- **A call at the whole supply.** A call of the level or a continuation at the unit's own supply is exempt only where the lifter forwards the same invocation: the last argument of `NonDet.choice`, `NonDet.guard` or a narrowing (`ReadCtx.fwd`). Elsewhere it is a use at `[]`, which no record holds. Mutant `mutWhole`.
+- **A lambda of several arguments.** `fun x y => …` is one recorded lambda with a supply before each argument; the reader now reads the group as one scope, at its last supply (`readGroup`). Fixture `V18Lams.useTwoArg`.
+- **Lambda numbering in a partial application.** The lifter now numbers the closure of an under-applied call after lifting its arguments (`freshLam` inside `partialApp`'s callback), the order in which the lifted term binds and the reader reads them. `#logic_summary` also checks, before emitting, that each lambda read is its record's (the validator's scope check), so the association is checked, not assumed. Fixture `V18Lams.useComposed`.
+
+No T2 pin moved, and no production verdict changed.
+
+## 7. Proposals
 
 - P1. Extend V16.3's emission to unnamed function values (section 3, item 1), then rerun T2.
 - P2. Prove the region freshness of a rebased lambda's copies (section 3, item 2) and check the matcher's at-most-once property, then consider retiring G3 for those shapes.
