@@ -227,7 +227,7 @@ info: "unattainable: the input is not total; nothing is offered"
 -- Before any graph request there is no record (nor after one that fails, below):
 -- `#logic_neg_table` is refused by name.
 /--
-error: #logic_neg_table: `Cleap.Bridge.R2Tests.qz` has no public pair graph: run `#logic_graph Cleap.Bridge.R2Tests.qz public p` first (the negative request reads one public pair, the route of step G4)
+error: #logic_neg_table: `Cleap.Bridge.R2Tests.qz` has no graph: run `#logic_graph Cleap.Bridge.R2Tests.qz public …` first (the negative request reads one public pair, the route of step G4, or one public number, step M1)
 -/
 #guard_msgs in
 #logic_neg_table qz rules [guardProjAtom]

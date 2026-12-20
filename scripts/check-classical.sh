@@ -127,6 +127,8 @@ migrated=(
   'Cleap/Bridge/AbsCases.lean' 'Cleap/Bridge/AbsCasesTests.lean'
   # Step R2 (doc/TASK-R2.md): the negative request meets the certificate trees.
   'Cleap/Bridge/AbsSearch.lean' 'Cleap/Bridge/LinBounds.lean' 'Cleap/Bridge/R2Tests.lean'
+  # Step M1 (doc/TASK-M1.md): one bounded private query through the public commands.
+  'Cleap/Bridge/M1Client.lean' 'Cleap/Bridge/M1Tests.lean'
 )
 
 pattern='(\bopen\s+Classical\b|(^|[^.[:alnum:]_])classical\b|\bClassical\.(byCases|em|choice)\b)'

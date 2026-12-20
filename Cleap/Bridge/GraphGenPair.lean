@@ -68,6 +68,13 @@ def recordRoute (q : Name) (r : GraphRoute) : CoreM Unit :=
 def routeOf? (q : Name) : CoreM (Option GraphRoute) :=
   return Cleap.Meta.findIn graphRouteExt (← getEnv) q
 
+/-- **What a graph record's public input is** (step M1): one public pair (the joint route, G4), or
+one public number, the query's first leading unknown (the number route). -/
+inductive RecordKind where
+  | pair
+  | number
+  deriving Inhabited, BEq, Repr
+
 /-- **The record of a query's graph** (step R2, B12 of doc/TASK-R2.md): the names of the generated
 declarations a consumer of the graph reads, so that it does not rebuild the joint readers. The
 graph's meaning (context, public root, environment, body, opening) is kept apart from the evidence
@@ -95,6 +102,10 @@ structure GraphRecord where
   realTyped : Name
   realNodup : Name
   envReal : Name
+  /-- The kind of the public input (step M1). For a number the realisation is one free number at
+  the public root, derived by the consumer (`Real.free` with `decide`/`rfl` evidence), so the
+  realisation's fields are not named (`Name.anonymous`): there are no joint readers to rebuild. -/
+  kind : RecordKind := .pair
   deriving Inhabited, BEq, Repr
 
 initialize graphRecordExt : Cleap.Meta.MapExt GraphRecord ←
@@ -105,6 +116,13 @@ def pairRecord (q : Name) : GraphRecord :=
   { ctx := q ++ `ctx, pub := q ++ `pub, env := q ++ `env, body := q ++ `body, opened := q ++ `opened,
     envReads := q ++ `envReads, pubTyped := q ++ `pubTyped, real := q ++ `real,
     realTyped := q ++ `realTyped, realNodup := q ++ `realNodup, envReal := q ++ `envReal }
+
+/-- The record `#logic_graph` writes for `q`'s one public number (step M1): the meaning fields name
+the number route's declarations; the realisation is derived by the consumer. -/
+def numberRecord (q : Name) : GraphRecord :=
+  { ctx := q ++ `ctx, pub := q ++ `pub, env := .anonymous, body := q ++ `body, opened := q ++ `opened,
+    envReads := .anonymous, pubTyped := q ++ `pubTyped, real := .anonymous,
+    realTyped := .anonymous, realNodup := .anonymous, envReal := .anonymous, kind := .number }
 
 /-- Records the graph of `q`. -/
 def writeRecord (q : Name) (r : GraphRecord) : CoreM Unit :=
@@ -359,6 +377,9 @@ def elabLogicGraph : Command.CommandElab := fun stx => do
   | none => atomically do
       let m ← runGraph q xs
       recordRoute q .numbers
+      -- M1 (Fable's ruling): one public number, the first leading unknown, has a record.
+      if (← publicPositions q xs) matches [(_, 0)] then
+        writeRecord q (numberRecord q)
       pure m
 
 /-- `#logic_graph_sound q`, on the route of `q`'s graph. -/
