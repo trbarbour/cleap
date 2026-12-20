@@ -38,7 +38,7 @@ for n in $headings; do
   [ "$n" -le "$frozen" ] || err "doc/TRACE.md has section $n above the frozen $frozen: write doc/trace/<STEP>.md instead"
 done
 
-files=$(git ls-files -- '*.lean' '*.md' '*.sh' '*.toml' '*.yml' 2>/dev/null || find . -name '*.lean' -o -name '*.md')
+files=$( (git ls-files -- '*.lean' '*.md' '*.sh' '*.toml' '*.yml' 2>/dev/null || find . -name '*.lean' -o -name '*.md') | grep -v '^scripts/check-trace.sh$')
 refs=$(grep -oHE 'TRACE(\.md)? §[0-9]+' $files 2>/dev/null || true)
 while IFS= read -r r; do
   [ -n "$r" ] || continue
