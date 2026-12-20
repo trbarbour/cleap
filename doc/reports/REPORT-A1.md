@@ -1,142 +1,73 @@
-# Report: step A1 (audit and constructivity)
+# Report: step A1 (absence by inversion: a library of rules; bounds with false and intervals)
 
-15 December 2026 · brief: `doc/TASK-A1.md` · code: `Cleap/Meta/Audit.lean`, `Audit/`, `AuditFixtures/`, `scripts/`, `KicsLean/` (proofs only)
+20 December 2026 · brief: `doc/TASK-A1.md` · design: `doc/NEGATION.md`, `doc/DESIGN.md` D43, `doc/REVIEW-G3-NEG4-G4-V14-V15-P14-E8.md` (NEG4.3, NEG4.4), `doc/reports/REPORT-NEG4.md` (F3, F4) · code: `Cleap/Bridge/AbsRules.lean` (new: the rules, indexed by certificate; their exclusions; the bounds procedure for a private binding; the checker; the absence specification with the library), `Cleap/Bridge/NEG3Complement.lean` (`Lin` gains `ff` and `iv`; `Lin.compl` returns a list of alternatives), `Cleap/Bridge/NEG4Atom.lean` (equalities translated; *false* instead of the `emptyOnNat` refusal) · tests: `Cleap/Bridge/AbsTests.lean` (C1–C5, T1–T5); T6 is `Cleap/Bridge/NEG4Tests.lean` and `Cleap/Bridge/G4Query.lean`, unchanged in their absence tests · wiring: two example lines in `Audit/Inventory.lean`, two files in `scripts/check-classical.sh`; NEG4's T7 adjusted to the new translation (below) · trace: `doc/TRACE.md` §123 · review during the step: none needed (no difficulty or finding that called for Fable)
 
-All four parts are done, in the brief's order. The headline result goes further than the brief asked: **the exception list is empty**. Every theorem of the verified runtime, of the generator's tests and of the generated proofs now uses at most `propext` and `Quot.sound`, which is L13's target for proofs.
+**Status: complete, A1.1 to A1.4.** No generated declarations were added, so `Cleap/Bridge/AuditAll.lean` needed no re-pin. Axioms: `Lin.compl_spec` and NEG3's pinned theorems (`negRun_complement`, `atom_exactSplit`, `probeRun_not_exact`, …) depend on no axiom, as before; every theorem of the rule library depends on `propext` at most (`AbsRuleA.excl`, `absCert?_sound`, `srcLin_truth`, `absent_of_cert`, `c3_rule`, `t1_not_absent`, `t4_meaning` pinned). No classical axiom; `omega` was avoided; NEG4's axiom pins are unchanged (criterion 1).
 
-| Count | Before | After |
+## 1. Decisions, theorems and tests
+
+| Item | Status | Evidence |
 | --- | --- | --- |
-| `KicsLean` theorems that need `Classical.choice` | 103 of 1,140 | 0 of 1,147 |
-| Theorems and recorded declarations in R9's scope that need it (`KicsLean`, `Bench`, `Cleap`, `CleapTests`) | 121 of 3,015 | 0 of 3,022 |
-| Roots on the exception list | 16 | 0 |
-| Generated proofs (of 289) at profile `propext + Quot.sound + Classical.choice` | 10 | 0 |
-
-The 1,140 and 103 match Fable's measurement on `fce7d5f`. The seven new `KicsLean` theorems are the local replacements for classical core lemmas (section 1.3). The starting list (121 declarations, 16 roots, with reasons and next steps) is commit `f8d9d71` of `Audit/ExceptionData.lean`.
-
-## 1. Status
-
-| Criterion | Status | Evidence |
-| --- | --- | --- |
-| `lake build --wfail` succeeds; all checks pass, with the audit's three parts in place of the old walk | Met | CI on the PR; locally `lake build --wfail`, `lake test`, `check-forbidden`, `check-classical`, `check-compat`, `test-checks` |
-| F1–F5 behave as specified; F3 fails before and after the unrelated registration | Met | F1–F4 in `Cleap/Tests/AuditSelfTest.lean`, F5 in `AuditFixtures/Classical.lean` (golden file `AuditFixtures/expected-audit.txt`) |
-| The exception list exists, CI enforces it, and it is smaller at the end | Met: 121 → 0 | `Audit/ExceptionData.lean`, rule R9 of `lake exe audit` (C3); the self-test list exercises a missing entry, an unknown name and a stale entry |
-| The four named roots no longer use `Classical.choice` | Met, and the twelve other roots too | Section 1.3 |
-| No theorem statement changed | Met | Only proofs changed; two `Decidable` instances and seven lemmas were added |
-| `doc/CHECKS.md` describes the three checks, the profiles and the list; `doc/TRACE.md` section 14 names L13 and L20 | Met | |
-| This report | Met | |
-
-### 1.1 A1.1: three checks
-
-`Cleap/Meta/Audit.lean` now runs three checks on every recorded declaration (G1 is unchanged):
-
-1. **Structural.** No generated declaration reachable from it uses `WellFounded.fix`, `WellFounded.fixF` or `Lean.Order.fix`. There is no boundary. The walk follows generated code only: recorded declarations, Lean's auxiliaries of them (named below them), and the Cleap library outside its tests (section 2.2).
-2. **Computation.** A generated definition depends on no axiom at all, up to the callees of its tier 2 calls. Each axiom found is classified. It is *computational* when the compiled code needs it: a walk that skips proofs, types and type formers (`isProof`, `isType`) still reaches it. Otherwise it is *logical*. A bundle may not have a computational axiom; its logical axioms are judged by check 3. The boundary is read off the term being walked. The walk skips `f` only where `f` is the function argument of `KicsLean.rigid1/2/3`, `rigidDec` or `rigidDec2`, or the value argument of `KicsLean.embed`, in that term, and is also registered.
-3. **Dependencies.** A walk over every constant, with no boundary. It reports each axiom with a dependency path and computes the profile. A generated definition may have `propext + Quot.sound` at most. A generated proof may have the three permitted axioms at most; R9 decides `Classical.choice`.
-
-The fixtures behave as specified:
-
-| Fixture | Result |
-| --- | --- |
-| F1 `good` | Passes the three checks; `#audit_report`: profile `none` |
-| F2 `f2 := gcdW four six` | Passes. The report gives `propext` through `gcdW → Nat.gcd → Nat.gcd._unary → … → propext`, and lists `gcdW` as a rigid callee. `f2'` calls a user's own well-founded `halve` rigidly and passes check 1 too |
-| F3 `f3 := badW four`, with `badW → helper → fixtureAx` | Check 3 fails with the path `f3.L → badW → helper → fixtureAx`. `badW_spec`, a theorem about the wrapper, fails with the same path. After `f3' := badW six` registers the same wrapper again, the verdict on `f3.L` is unchanged |
-| F4 `compUse` and `proofUse` | `compUse` fails as `uses Classical.choice computationally (not executable): compUse → pick → Classical.propDecidable → Classical.choice`. `proofUse` is classified `in a proof or type (logical)` |
-| F5 `usesEm`, `viaHelper` | R9 fails both, naming the root `AuditFixtures.Classical.usesEm` (via `Classical.em`), with the path |
-
-`#audit_generated` now pins the counts per profile. Generated definitions: 508 at `none`, and 1 at `propext + Quot.sound`, through `Nat.gcd`. Generated proofs: 201 at `none` and 88 at `propext + Quot.sound`. Before A1.3, ten generated proofs needed `Classical.choice`: the `instAgrees` and `instCompletes` bundles of the connected types.
-
-### 1.2 A1.2: pinned profile and exception list
-
-Rule R9 of `lake exe audit` covers every theorem and every recorded generated declaration under `KicsLean`, `Bench`, `Cleap` and `CleapTests`. It skips the self-test's fixtures and the metaprograms in `Cleap.Meta`. For each declaration that needs `Classical.choice`, it computes the *roots*: declarations of the package, reached through the package, that directly use a core constant needing choice. Each root must list the declaration. Unknown names are violations, and an entry that is no longer needed gives a warning. The exception list is a typed Lean value (`Audit/Exceptions.lean`, `Audit/ExceptionData.lean`). `--emit-exceptions` regenerates it from the inventory, keeping the existing reasons, and `--report` prints the inventory by root.
-
-The headline profiles are pinned in `Cleap/Tests/Audit.lean` with `#axiom_profile`:
-- `theoremE`, `Refining.search_complete`, `mergeSpec`, and step 3i's `answers_iff`, `search_exact`, `search_has_instance` and `toRef_add`: `propext + Quot.sound`;
-- the T2 theorems `rigid1_embed`, `rigid1_mono`, `rigid1_good`, `rigid1_sound`, `rigid1_complete` and `rigid1_subset`: `none`.
-
-The `#print axioms` pins in `Correspondence.lean` and `Milestone.lean` now show `[propext, Quot.sound]`.
-
-### 1.3 A1.3: the roots removed
-
-| Root | Cause | Fix |
-| --- | --- | --- |
-| `wellScoped_add_alias` | `open Classical`: the rank of the extended map split on the proposition `Dep D x z` | The rank splits on the occurs check `D.occurs x z` instead. No soundness proof was needed: the rank argument only needs a test that holds at `x`, fails at `y`, and is closed under the map's edges. The occurs check is closed under alias edges because it depends only on the canonical ID (`occursF_succ_canon`). It is closed under argument edges because it is antitone in fuel (`occursF_antitone`): running out counts as "occurs". It holds at `x` by `occursF_of_dep`, and fails at `y` by hypothesis |
-| `aliasSpec`, `step_spec` | `by_cases` on `MergeCase`, with no `Decidable` instance | `decidableMergeCase`, `decidableIsCtor` |
-| `aliasSpec` (second use) | In the fuel-0 case, `omega` proved a non-arithmetic goal with `Classical.byContradiction` | `exfalso` before `omega` |
-| `bfs_eq` | `by_cases` on `probe D t = .cut`; `Probe` has no `DecidableEq` | `Probe.decidableEqCut`, by cases |
-| `nodup_length_le` | Core `List.length_erase_of_mem` and `List.mem_erase_of_ne` | Local proofs by induction |
-| `rounds_sorted` | Core `List.pairwise_lt_range` | `pairwise_lt_range_constr` |
-| `searchRounds_after` | Core `List.filter_eq_nil_iff` | `filter_eq_nil_of` |
-| `addAliasF_same`, `addBind_same_holds` | `simp` closing `l.length + 1 = l.length` with core `Nat.add_eq_left` | `simp only [List.length_cons]`, then `omega` on `False` |
-| `N.L.narrow_sound`, `Bool.L.narrow_sound`, `Refining.search_complete` | `simp` with core `Nat.add_eq_zero`, `Nat.right_eq_add` | Direct arguments |
-| `sameAs_refl`, `model_spec`, `N.L.simulate`, `Bool.L.simulate` | `simp` rewrote `n == n` with core `beq_self_eq_true`, whose `LawfulBEq Nat` goes through `Nat.instLawfulEqOrd` and `Nat.instTransOrd`, proved classically | `nat_beq_self` (`@[simp high]`, proved by `decide_eq_true rfl`) in `KicsLean/Meaning.lean` |
-
-### 1.4 A1.4: the development rule
-
-`scripts/check-classical.sh` (CI check C7) rejects `open Classical`, the `classical` tactic, `Classical.byCases`, `Classical.em` and `Classical.choice` in the code of the migrated modules. Comments are removed first. The migrated modules are listed by name: every `KicsLean` module (all are now free of choice), plus `Cleap/Prelude.lean` and `Cleap/PreludeProofs.lean`. The negative fixtures `AuditFixtures/ClassicalText.lean` and `ClassicalComments.lean` are not imported anywhere, and `test-checks.sh` checks that all five forms are caught and comments are ignored.
+| L1 | Done. Each rule is a constructor of `AbsRuleA c ρ e`, with an exclusion lemma by inversion of `Derives` (`fail_excl`, `choice_excl`, `guardJoint_excl`, `guardBody_excl`, `letFree_excl`, `caseZero_excl`, `caseSucc_excl`, `pairFst_excl`, `pairSnd_excl`; together `AbsRuleA.excl`). No rule enumerates outputs. Invariance under public agreement: `invariant` for every certificate, and `fail_invariant`, `choice_invariant`, `guardJoint_invariant`, `letFree_invariant`. | `Cleap/Bridge/AbsRules.lean` |
+| Indexing | Step R1 had not merged, so the relation is local and indexed from the start, by a **certificate tree** `Cert` rather than a flat name (§4). NEG4's two rules are its leaves `guardAtom`, `guardProjAtom`, with NEG4's premises; their exclusion is NEG4's `AbsRule.excl`; `AbsRuleA.ofAbsRule` embeds NEG4's relation. | same |
+| L2 | Done: `fail`, `fail_excl`. | same |
+| L3 | Done: `choice` needs both alternatives; T2 shows one isn't enough. | same; `t2` |
+| L4 | Done: `guardJoint` over the **leading atoms** of a term (its outermost chain of guards whose conditions are atoms, `leadAtoms`), premise "not all hold", with no requirement that one is false. `c3_no_single`: each conjunct of C3 alone is satisfiable. | same |
+| L5 | Done: `letFree` takes `∀ u, AbsRuleA c (u :: ρ) body` with **one** certificate `c` for every admissible `u`; every approximate value is admissible, `⊥` and partial numbers included. Discharged by `jointEmpty` (§2 F1), never by enumeration. | same |
+| L6 | Done: totality is in `Excl`'s statement (`∀ v, Total v → ¬ Derives ρ e v`) and in every exclusion; `pairFst`, `pairSnd` say "total"; T3 has the partial observation. | same; `t3` |
+| L7 | Done: `caseZero`, `caseSucc` on a `match` whose scrutinee is a number variable, by its value in the environment. The successor branch sees an approximation of the predecessor, lifted by `Derives.env_mono`. | same; `c4_case`, `c4_caseSucc` |
+| L8 | Done: `Lin.ff`, `Lin.iv lo hi`; *true* is `ge 0`. `Lin.compl : Lin → List Lin`, alternatives of which one holds; `iv (lo+1) hi` has two, `iv 0 hi` one, `ff` has `[ge 0]`, `ge 0` none. `Lin.compl_spec` (both directions, no axiom). NEG3's `negRun` has one residual per alternative; its theorems keep their statements. | `Cleap/Bridge/NEG3Complement.lean`; `c5_compl` |
+| L9 | Done: `toLin` translates `c · x + k = 0` to the singleton `-k / c` where `c` divides `-k` with a natural quotient, else *false* (`boundEq`, `divSingleton`, `boundEq_holds`). A term over another ID is refused by name (`otherId`); a zero coefficient is refused (`constant`). | `Cleap/Bridge/NEG4Atom.lean`; `t4` |
+| L10 | Done: `toLin_truth` keeps the decoding premise on every case (`≤`, `=`, *false*); cancellation (summing coefficients) is applied only to terms over the root, whose read is on both sides of the lemma. At the source, `srcLin` reads every other operand in the environment and gives *false* where one doesn't decode. | `toLin_truth`, `srcLin_truth`; `t5_runtime`, `t5_source` |
+| C1 | Done: exclusion and invariance of L2, L3, L4; `c1_fail`, `c1_choice`. | §C1 |
+| C2 | Done: `letFree_excl`, `jointEmpty_sound`. | `AbsRules.lean` |
+| C3 | Done: `c3_rule` for **every** body and every input (the body is never inspected), `c3_excl`; from the checker with an unbounded generator as the body, at every input (`c3_checker`, `rfl`); `c3_absent` at every numeral; `c3_absent_spec` through the absence request. | `AbsTests.lean` |
+| C4 | Done: L6 (`pairFst_excl`, `pairSnd_excl`), L7 (`caseZero_excl`, `caseSucc_excl`). | `AbsRules.lean`; `c4_case`, `c4_caseSucc` |
+| C5 | Done: translation with meaning kept in both directions (`toLin_truth`, `srcLin_truth`); complement correct (`Lin.compl_spec`). | `t4_meaning`, `c5_compl`, `c5_src` |
+| T1 | Done: `1 ≤ y ∧ y ≤ 1`: the checker returns nothing, the joint premise fails at `y = 1` (`jointEmpty_complete`), the result `1` is derived at every input, and no certificate of any rule exists. | `t1_not_absent` |
+| T2 | Done: `failed ? 0` is not absent. | `t2` |
+| T3 | Done: `(0, failed)` has no total result (`pairSnd fail`), and `(0, ⊥)` is derived. | `t3` |
+| T4 | Done: `2x − 3 = 0` is *false*; `2x − 4 = 0` and `−3x + 6 = 0` are `{2}`; `x = 0` and `2x = 0` at endpoint zero are `{0}`; `x + y = 0` is refused (`otherId`). Meaning at every valuation (`t4_meaning`). At the source, `2y = 3` under a private `y` is certified absent at every input, `2y = 4` is not (`c5_src`). | `t4`, `t4_meaning`, `c5_src` |
+| T5 | Done: at run time `x + y − y ≤ 0` is refused, not cancelled (`t5_runtime`). At the source `y + x − x ≤ 0` at `x = ⊥` is *false* (the naive cancellation `y ≤ 0` is satisfiable), at `x = 3` it is `y ≤ 0` (`t5_source`). | §T5 |
+| T6 | Done: `NEG4Tests.lean` (B4, `absent_of_check`, …) and `G4Query.lean` build unchanged. NEG4's T7 changed in its translation pins only (§4). | — |
+| Criterion 1 | Met (pins above). | — |
+| Criterion 2 | Met: `doc/NEGATION.md` not edited; §3 proposes the list. | — |
 
 ## 2. Design findings
 
-### 2.1 L13's proof target is reachable for the runtime, cheaply
+**F1. What discharges L5's universal, and how far it reaches.** The procedure is `jointEmpty ρ body`: take the leading atoms of `body`; translate each to a bound on `y` with the outer variables read in `ρ` (`srcLin`); meet the bounds (`Lin.meetAll`, a single interval `[max lo, min hi]`); check it empty (`Lin.isEmpty`). Soundness (`jointEmpty_sound`) gives the joint rule at **every** `u`, `⊥` and partial numbers included: an atom that reads `y` is false at a non-number, so a partial `u` passes no leading atom. Completeness for its fragment (`jointEmpty_complete`): if every leading atom translates and the meet is non-empty, `y = lo` passes them all. This is Helly's theorem in one dimension, which is why a single meet suffices and pairwise checks would too. Its reach: (a) one private number variable; (b) atoms in a leading chain of guards, not atoms behind a `let`, a `case` or a choice inside the body; (c) the private variable's coefficients must not sum to zero (refused as `constant`), and an atom that doesn't read `y` is refused (`noRoot`), though such an atom is decided at `ρ` and could be added as a constant bound; (d) outer variables are any number variables of the environment, so `y ≤ x ∧ x + 1 ≤ y` is certified at the inputs `0`, `5` and `⊥` (`outer_checker`): the bound is computed per input. A proof for every input at once is by the rule (as `c3_rule`), not by evaluating the checker on a symbolic input, since `srcLin` computes with the input's numeral.
 
-The brief asked whether `propext + Quot.sound` is reachable for the runtime at reasonable cost. It is reached. All sixteen roots were removed in one session, with 169 lines added and 31 removed in six `KicsLean` modules, and no statement changed. Only four roots were deliberate uses of classical logic, and each had a short decidable replacement. The other twelve were incidental: `simp`, `omega` and `by_cases` pulled in core lemmas that Lean 4.25 proves classically.
+**F2. A certificate is a tree, not a name.** With nesting rules (choice, a guard's body, a private binding, a case branch, a pair component) the rule that licensed an absence is the tree of rules, `letFree guardJoint` for C3 and `choice (letFree guardJoint) fail` for C1. Indexing the relation by the tree makes "the rule named is the rule proved" (R1's P1) hold for the whole explanation, not only its root: `absCert?_sound` concludes `AbsRuleA c ρ e` at the very `c` returned. A checker with two labels exchanged can't satisfy that statement. The uniformity in L5 is the index: one certificate for every `u`, which a premise `∀ u, ∃ c, …` would not express.
 
-That points to the real risk. Classical dependencies come back through tactics, not through anything a reader can see:
-- `simp` lemmas about `Nat` arithmetic (`Nat.add_eq_zero`, `Nat.add_eq_left`, `Nat.right_eq_add`);
-- `beq_self_eq_true` at `Nat`;
-- `List` lemmas (`filter_eq_nil_iff`, `pairwise_lt_range`, the `erase` lemmas);
-- `omega` on a goal that isn't arithmetic;
-- `by_cases` on a proposition with no `Decidable` instance.
+**F3. Where totality had to be assumed.** Only where the brief puts it. Every exclusion is over total values; `pairFst`/`pairSnd` would be false over partial values (T3). The successor branch of a `match` needed no totality of the input: it uses the environment's monotonicity (`Derives.env_mono`) to lift the predecessor's approximation. The private binding needed no totality either: partial values of `y` are covered by the procedure's demand on `y`.
 
-None of these names a classical principle, so **V6's text check would catch none of them**. The resolved check is what holds the line: R9, the pinned profiles and check 3. This confirms V6's own caveat, and argues for keeping the profile pins on every headline theorem. Which core lemmas are classical also changes between Lean versions, so a toolchain upgrade may add roots. The pins and R9 will show exactly where.
+**F4. `Lin`'s complement had to become a list.** The complement of `lo ≤ x ≤ hi` with `lo > 0` is `x ≤ lo − 1 ∨ x ≥ hi + 1`. `Lin.compl : Lin → List Lin` (alternatives, `[]` for *true*) replaced `Option Lin`; `negHolds` is "some alternative holds", and NEG3's runs, claims and pins kept their statements and axiom profile (no axiom), because membership was handled by `List.Mem`'s constructors (`List.mem_singleton` brings `propext`).
 
-### 2.2 V1's "rule G2 as now" doesn't work once V2 removes the rigid stop
+**F5. Which rule the next query will want.** (a) The joint rule over the atoms the body reaches through `let` and `case`, not only a leading chain: G4's pair query guards behind a `let` of a projection (NEG4's `guardProjAtom` shape), so `srcLin` should read a pair's first field the way `guardProjAtom` does. (b) A private binding whose body is a choice: `let y := free; (A ? B)` is absent when, for every `y`, both are; distributing `letFree` over `choice` is sound and keeps one certificate per branch. (c) Two private numbers: the meet is then a two-variable problem, out of scope here (the brief's "general linear stores"); the exact store's closer is the obvious procedure. (d) An atom that doesn't read `y`, as a constant bound (F1 (c)).
 
-The old G2 walked every declaration of the package and relied on the rigid stop to keep user code out. Without the stop, a user's own function by well-founded recursion, called rigidly from generated code in the same package, failed check 1. A test case showed it: `halve` called through `halveW`. ADOPTION A1's F2 says the opposite should happen ("its recursion form alone does not fail the generated wrapper"). F2 itself passed only because `Nat.gcd` lives in core, which the walk never entered.
+**F6. R1's indexed relation and this one meet at the leaves.** When R1 merges, `AbsRuleN n ρ e` for NEG4's two names is `AbsRuleA` at the leaves `guardAtom` and `guardProjAtom`. The smallest join: R1's name type gains the new names (or `Cert` replaces it), and its checker delegates to `absCert?`; R1's reply carries the tree.
 
-Check 1 now follows generated code only: recorded declarations, Lean's auxiliaries named below them, and the Cleap library. This is a *scope*, not a stop. It comes from the generator's record of its own output, so no registration of a call can change it, and V2 still holds. **Proposed change to D29 (1):** "Generated definitions, and the generated code they reach, are structural."
+## 3. Proposals for `doc/NEGATION.md` and `doc/DESIGN.md`
 
-### 2.3 Check 2: "no axioms" or "no computational axioms"?
+1. (L1–L7) `doc/NEGATION.md`: the absence rules, each an inversion lemma of `Derives` with an exclusion over total values and invariance under public agreement:
+   - a false atom at the head, on number variables or on a pair's first field (NEG4);
+   - `failed`;
+   - a choice, both alternatives absent;
+   - a guard in front of an absent body;
+   - the leading atoms of a term jointly unsatisfiable (no single one need be false);
+   - `let y := free; body`, `body` absent with one certificate for every value of `y`, discharged for a number `y` by the meet of the leading atoms' bounds;
+   - a `match` on a number variable, the selected branch absent;
+   - a pair, one component without a total result (absent as a total request only).
+2. (F2) D43: a certificate of absence is a tree of rule names, and the relation is indexed by the tree; the explanation printed is the tree the theorem names.
+3. (F4) `doc/NEGATION.md`, the bounds: `Lin` has *false* and intervals; the complement of a bound is a list of alternatives (an interval away from zero has two).
+4. (L9, L10) An equality translates to a singleton or *false*; a term over another ID is refused, never cancelled; an operand read in the environment that doesn't decode makes the atom *false*.
+5. (F5) Next: the joint rule through `let` of a projection and `case`; `letFree` over `choice`; two private variables via the exact store.
 
-D29 (2) says "generated computation uses no axioms", and V1 says "generated definitions use no axioms". F4 asks for proof-only uses to be *classified* as logical. I kept the stricter rule for generated definitions, following ADOPTION's "keep stricter existing rules": no axiom in any position, up to the tier 2 boundary. Each violation is labelled computational (not executable) or logical. For bundles, which pack theorems, only the executable requirement applies. **Proposed wording for D29 (2):** "Generated definitions use no axioms in any position, up to their tier 2 callees; a bundle's compiled part uses none. Each axiom found is classified as computational or logical."
+## 4. Brief and design disagreements
 
-### 2.4 V2: the boundary from the term
-
-The brief asks for a walk that stops "only at a callee recorded for the declaration being audited". Recording callees per declaration would have meant changing `Cleap/Meta/Lift.lean`, which is outside A1's files. It also isn't needed. A generated declaration's own term shows which functions it calls rigidly: the function argument of a tier 2 combinator. Check 2 reads the boundary off each term walked, and also requires the callee to be registered, so it is never more permissive than the old rule. Because each constant's result depends only on its own term, one memo serves every declaration, and registration order can't matter. `rigidCalleeExt` is still global, but now it can only *narrow* the boundary.
-
-### 2.5 Smaller findings
-
-- **The root of a dependency is the useful unit.** One root carries many dependants: `aliasSpec` alone had 70 at the start. So the list is grouped by root, and R9 requires each declaration to be listed under each of its roots. A new root therefore fails CI even for a declaration that is already listed under another root.
-- **Metaprograms.** The structures in `Cleap.Meta`, such as `LiftState`, get automatic theorems (`mk.injEq`, `sizeOf_spec`) that need choice through Lean's own data structures. They aren't verified claims, so R9 excludes `Cleap.Meta`.
-- **`lake test` needs the oleans of `lake build`.** R9 reads the `CleapTests` environment. CI builds first, so this holds there.
-- **`Experiments/`** still uses step 3x's single walk (`Experiments/Meta/Audit.lean`), outside A1's files. It audits experiments only.
-
-## 3. Remaining exceptions
-
-None. The list is empty, and R9 now fails CI on any new use of `Classical.choice` in its scope. Outside the list, and outside A1's scope:
-
-| Where | What | Estimate |
-| --- | --- | --- |
-| Lean core under rigid callees | `Nat.gcd` brings `propext` (reported by check 3, F2). Core's classical lemmas are reported, not changed | Nothing to do in this project |
-| `Cleap.Meta` structures | Automatic theorems need choice through `Lean.NameMap`, `Lean.LocalContext` and similar | Not verified claims; excluded on purpose |
-| Self-test fixtures | `okThm`, `ax`, `pick`, `fixtureAx` | Deliberate |
-
-ADOPTION A1 says to close A1 for the verified core when the list is empty and transitive checks permit at most `propext` and `Quot.sound`. Both now hold for `KicsLean`, `Cleap.Prelude` and every generated proof in the tests.
-
-## 4. Choices this brief didn't fix
-
-1. **The exception list is a Lean value**, grouped by root. Its names are checked when the audit runs, not when it compiles: the executable doesn't import the libraries it audits. Reversible: the same data could become a Markdown table.
-2. **R9 lives in `lake exe audit`; checks 1–3 run at build time** (`#audit_generated`). The list is enforced only by the executable. At build time, a generated proof's ceiling is the three permitted axioms, and the pinned counts per profile catch any change.
-3. **R9's scope** is every non-internal theorem plus every recorded generated declaration. Internal auxiliaries (`_proof_1`) are covered through the declarations that use them. A root that is an auxiliary is reported as its owner.
-4. **Check 1's scope** is generated code (section 2.2). **Check 2's boundary** is read from the term (section 2.4).
-5. **The migrated modules** are all of `KicsLean` plus the Cleap prelude, listed by name. New modules from R1 or S1 join only when someone marks them, so their PRs aren't blocked.
-6. **Comments are ignored by the V6 text check**, unlike C1, so a comment may name the classical lemma a proof avoids.
-7. **`lakefile.toml`** gained the library `AuditData`. Lake builds a module only if it belongs to a library. This is a one-stanza change outside A1's listed files.
-8. **Pinned `#print axioms`** in `Cleap/Tests/Correspondence.lean` and `Milestone.lean` were updated (`Classical.choice` removed), with their comments. These files are outside the list, but their pins had to follow the proofs.
-
-## 5. Recommendations for step E1 (capability report)
-
-- **Consume `Profile` and the rigid-callee list per query, not per declaration.** `#audit_report` already computes, for any declaration, its profile, a path to each axiom, and the functions where check 2 stopped. That is L20's "reports its transitive axioms and the plain functions it calls rigidly". E1 can call the same functions (`axiomReport`, `compAxioms`, `classicalRoots`) on a query's `R` bundle and its search theorem.
-- **Report the computational/logical split.** A user running a query cares whether the *compiled* search depends on an axiom: it must not. Whether the *evidence* does is a separate question. Check 2's classification gives both.
-- **Pin the capability report next to the profile pins**, so that a toolchain upgrade that reintroduces a classical core lemma shows up as a capability change, not only as an R9 failure.
-- **Rigid callees with axioms deserve a line of their own** ("`gcd` assumes `propext`"). A tier 2 callee is user code whose assurance level the user should see, as ADOPTION A1's last sentence asks.
-- **D31's closed specialisation:** once rigid calls are emitted as checked closed specialisations, check 2 could read the callee from the specialisation's own name, not from a combinator argument. `rigidCombinators` is the one place to change.
+- **Certificate tree, not a flat name.** The brief says "`AbsRuleN` if R1 has merged; otherwise a local indexed relation with a note". The local relation is indexed by a tree (`Cert`) for F2's reason; its leaves are NEG4's two names. Reversible: forgetting the subtrees gives a root name.
+- **NEG4's T7 changed in two pins.** `x ≤ −1` was refused as `emptyOnNat`; with *false* in `Lin` (L8) it translates to *false* (`t7_xLeNeg1` now states that, with falsity at every valuation). `x = 0` was refused as `equality`; L9 translates it to `{0}`. The refusals `equality` and `emptyOnNat`, and `emptyOnNat_false`, are gone; `Refusal.noRoot` is new (source atoms). `ofLin` returns `Option LinAtom`, since a proper interval is two atoms. NEG4's absence tests (T6) are untouched.
+- **`guardBody`** (a guard in front of an absent body) is not in the brief's list; it is one inversion line and lets a second guard's false atom be found behind a first. Small and reversible.
+- **The joint rule's scope** is the leading chain of atom guards (F1 (b)); the brief left the form open.
+- **The earlier step A1's report** (the three-part audit, 15 December) was at this path; PR 223 reused the name A1 for this step and replaced its brief. The old report moved to `doc/reports/REPORT-A1-audit.md`, and the five references to it (`doc/CHECKS.md`, `doc/TRACE.md` §14, `doc/TASK-E1.md`, `scripts/check-classical.sh`, a comment in `Audit/ExceptionData.lean`) follow it.
+- **New modules are examples**, not bridge library modules: `AbsRules.lean` imports `NEG4Atom.lean`, an example, for the bounds; so does NEG4's reply module. If the bounds move into the library, the rule module can follow.
