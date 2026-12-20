@@ -31,8 +31,8 @@ module.
   lemma: with the continuation's hypothesis quantified over every compatible extension of the
   frame, the unit is key-consistent at every extension; it is enough for the program
   (`rec1_L_keys`, by induction on the fuel: the continuation is the previous fuel's lift, key-
-  consistent at every frame). The generator doesn't emit it: its group statement would need that
-  quantified hypothesis (see doc/reports/REPORT-P15.md).
+  consistent at every frame). Step P16: the generator now emits it (`rec1.G_keys_all`, its group
+  statement with the quantified hypothesis), and `rec1_G_keys_ext` is derived from it.
 -/
 
 namespace Cleap.Bridge.P15Tests
@@ -154,17 +154,14 @@ example : ¬ ∀ σ, KeyCons (β := N × N) σ t2 := t2_not_keyCons
 
 /-! ## P15.4: a hypothesis needed at an extended frame (X5, H2) -/
 
--- The pin: `rec1` has no generated keys; the walk's failure is at the successor body, the
--- recursive call and the shared `add coin coin` passed into `add` (the goal shown by
--- `#logic_keys Cleap.Tests.Q16.rec1`).
+-- Step P16 (K1): `rec1` now has generated keys (the group's continuation hypotheses are stated
+-- over future frames, doc/TASK-P16.md Q1); the P15.4 pin that it had none is replaced by this
+-- check.
 open Lean Elab Command in
 run_cmd do
   let env ← getEnv
-  let some why := (Cleap.Meta.noKeysExt.getState env).find? ``Cleap.Tests.Q16.rec1.L
-    | throwError "P15.4 pin: rec1 has keys"
-  unless (why.splitOn "Cleap.Tests.Q16.rec1.G").length > 1 &&
-      (why.splitOn "Cleap.Tests.Sharing.coin.L").length > 1 do
-    throwError "P15.4 pin: unexpected reason {why}"
+  unless env.contains ``Cleap.Tests.Q16.rec1.L.keys && env.contains ``Cleap.Tests.Q16.rec1.G_keys_all do
+    throwError "P16 K1: rec1 has no generated keys"
 
 /-- `K'` extends `K`: every entry of the frame is kept. -/
 def Extends (K K' : ID → Option LinAtom) : Prop := ∀ g p, K g = some p → K' g = some p
@@ -174,53 +171,19 @@ theorem Extends.trans {K K' K'' : ID → Option LinAtom} (h : Extends K K') (h' 
 
 open Cleap.Tests.Q16 Cleap.Tests.Sharing in
 /-- **H2, the local lemma** for `rec1`'s unit: with the continuation's key hypothesis quantified
-over every frame that extends `K₀`, the unit is key-consistent at every such frame, by induction
-on the scrutinee with the frame generalised. The successor case is the walk's order: the shared
-value `add coin coin` first (`KeyS.share`), then, under the extended frame, the recursive call
-(the induction hypothesis at that frame), then `add` with both in the frame. -/
+over every frame that extends `K₀`, the unit is key-consistent at every such frame. Step P16 (K2):
+derived from the generated group induction `rec1.G_keys_all`, which is this statement (`Extends`
+is `KicsLean.FrameExt` unfolded). P15's hand proof (induction on the scrutinee with the frame
+generalised; the successor case shared `add coin coin` first, then the recursive call under the
+extended frame) is removed: the generator now does the same. -/
 theorem rec1_G_keys_ext (σ : Valuation) (K₀ : ID → Option LinAtom)
     (k : Supply → Cleap.Std.N.L → Cleap.Std.N.L) (lvl : Nat)
     (hk : ∀ K', Extends K₀ K' → ∀ s a, KeyS σ K' Region.bot a →
       KeyS σ K' (Region.under s) (k s a)) :
     ∀ (x : Cleap.Std.N.L) (K : ID → Option LinAtom) (s : Supply), Extends K₀ K →
-      KeyS σ K Region.bot x → KeyS σ K (Region.under s) (rec1.G k lvl s x) := by
-  intro x
-  induction x with
-  | zero =>
-    intro K s _ _
-    show KeyS σ K _ (add.L lvl (coin.L lvl (0 :: s)) (coin.L lvl (0 :: s)))
-    exact KeyS.share (coin.L lvl (0 :: s)) (fun K' _ h => add.L.keys lvl _ _ σ K' _ h h)
-      (coin.L.keys lvl (0 :: s) σ K) (Disj.bot_right _)
-      (Region.Sub.union_left (Region.under_site 0 s) (Region.Sub.bot _))
-  | succ n ih =>
-    intro K s hK hx
-    have hn := Cleap.Std.N.L.succ_keys_inv hx
-    show KeyS σ K _ (add.L lvl (rec1.G k lvl (2 :: s) n)
-      (add.L lvl (coin.L lvl (1 :: s)) (coin.L lvl (1 :: s))))
-    have hz : KeyS σ K (Region.under (1 :: s))
-        (add.L lvl (coin.L lvl (1 :: s)) (coin.L lvl (1 :: s))) :=
-      KeyS.share (coin.L lvl (1 :: s)) (fun K' _ h => add.L.keys lvl _ _ σ K' _ h h)
-        (coin.L.keys lvl (1 :: s) σ K) (Disj.bot_right _)
-        (Region.Sub.union_left (Region.Sub.refl _) (Region.Sub.bot _))
-    refine KeyS.share (add.L lvl (coin.L lvl (1 :: s)) (coin.L lvl (1 :: s)))
-      (U := Region.under (2 :: s)) (fun K' hext hz' => ?_) hz (Disj.sites' rfl s)
-      (Region.Sub.union_left (Region.under_site 1 s) (Region.under_site 2 s))
-    -- Under the extended frame `K'`: the recursive call needs its hypothesis at `K'` (X5).
-    exact KeyS.share (rec1.G k lvl (2 :: s) n)
-      (fun K'' hext' hg => add.L.keys lvl _ _ σ K'' _ hg (KeyS.frame_mono hext' hz'))
-      (ih K' (2 :: s) (Extends.trans hK hext) (KeyS.frame_mono hext hn)) (Disj.bot_right _)
-      (Region.Sub.union_left (Region.Sub.refl _) (Region.Sub.bot _))
-  | choice i ars alts ih =>
-    intro K s hK hx
-    exact KeyS.choice_cong hx fun j hj => ih j K s hK hj
-  | fail => intro _ _ _ _; exact KeyS.fail
-  | hole i =>
-    intro K s hK _
-    exact Cleap.Std.N.L.narrow_keys fun a ha => hk K hK s a ha
-  | guard g c x ih =>
-    intro K s hK hx
-    exact KeyS.guard_cong hx fun h => ih K s hK h
-  | cut => intro _ _ _ _; exact KeyS.cut
+      KeyS σ K Region.bot x → KeyS σ K (Region.under s) (rec1.G k lvl s x) :=
+  fun x K s hK hx =>
+    rec1.G_keys_all k lvl σ K₀ Region.bot (fun K' h => hk K' h.run) x K ⟨hK⟩ hx s
 
 open Cleap.Tests.Q16 in
 /-- **H2 is enough for the program**: `rec1`'s lift is key-consistent at every fuel and frame,

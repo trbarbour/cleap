@@ -480,7 +480,8 @@ section Share
 
 variable {σ : Valuation}
 
-/-- **The frame grows**: a value in the frame `K` is in every frame that extends `K`. -/
+/-- **The frame grows**: a value in the frame `K` is in every frame that extends `K`. The region
+`⊥` case of `KeyS.ext_mono` (step P16, below), kept in this form for the walk (`shareGoal`). -/
 theorem KeyS.frame_mono {L : Type} [NonDet L] [KeyShape L] {K K' : ID → Option LinAtom}
     (hext : ∀ g p, K g = some p → K' g = some p) {x : L} (h : KeyS σ K Region.bot x) :
     KeyS σ K' Region.bot x :=
@@ -563,6 +564,59 @@ theorem KeyS.share {R Ua U : Region} {t : L₂} (a : L₁)
   KeyS.sub hs (KeyS.bind_ext ha hf hd)
 
 end Share
+
+/-! ## Frames that grow (step P16)
+
+doc/TASK-P16.md Q1. A continuation's key hypothesis in a group's induction is quantified over
+every frame that extends the starting one: `∀ K', FrameExt K₀ K' → ∀ as, … → KeyS σ K' R' (k as)`.
+`FrameExt` is a structure so the walker matches a hypothesis `FrameExt K₀ K` by its conclusion
+(its subject is the frame `K`), as for `Region.Sub` and `Disj`.
+
+**What compatibility has to say** (the brief's `Compat K' …`): nothing beyond the extension.
+`KeyS σ K' R t` already assumes that `K'` leaves `R` free (its `run` premise), so a frame that
+claims a key of the continuation's own region makes the conclusion vacuous rather than false; no
+separate condition on `K'` is needed (`KeyS.ext_mono` shows the conclusion side is monotone). The
+difference between the fixed-frame hypothesis and the general one is only in the premise: at an
+extension the argument's posts may be the extension's (`KeyS σ K' ⊥ a`), which the fixed-frame
+hypothesis says nothing about (Q3; `Cleap.Bridge.P16Tests` shows a continuation with the fixed-frame
+property and not the general one). -/
+
+section Frames
+
+/-- `K'` extends `K`: every entry of `K` is kept. -/
+structure FrameExt (K K' : ID → Option LinAtom) : Prop where
+  run : ∀ g p, K g = some p → K' g = some p
+
+namespace FrameExt
+
+theorem refl (K : ID → Option LinAtom) : FrameExt K K := ⟨fun _ _ h => h⟩
+
+theorem trans {K K' K'' : ID → Option LinAtom} (h : FrameExt K K') (h' : FrameExt K' K'') :
+    FrameExt K K'' := ⟨fun g p hg => h'.run g p (h.run g p hg)⟩
+
+/-- Composed with the growth `KeyS.share` gives its consumer (the unfolded form). -/
+theorem of_ext {K K' K'' : ID → Option LinAtom} (h : FrameExt K K')
+    (hext : ∀ g p, K' g = some p → K'' g = some p) : FrameExt K K'' :=
+  ⟨fun g p hg => hext g p (h.run g p hg)⟩
+
+end FrameExt
+
+variable {σ : Valuation} {L : Type} [NonDet L] [KeyShape L]
+
+/-- **The conclusion side is monotone in the frame**, in any region: a frame that extends `K`
+and still leaves `U` free sees every post of `t` in itself or in `U`. (A frame that doesn't leave
+`U` free makes `KeyS` vacuous.) -/
+theorem KeyS.ext_mono {K K' : ID → Option LinAtom} (hext : FrameExt K K') {U : Region} {t : L}
+    (h : KeyS σ K U t) : KeyS σ K' U t := by
+  refine ⟨fun hK' => ?_⟩
+  have hK : ∀ g, U g → K g = none := fun g hu => by
+    cases hk : K g with
+    | none => rfl
+    | some p => exact absurd ((hext.run g p hk).symm.trans (hK' g hu)) (fun h => nomatch h)
+  obtain ⟨h1, h2⟩ := h.run hK
+  exact ⟨fun e he => (h1 e he).imp (hext.run _ _) id, h2⟩
+
+end Frames
 
 /-! ## `&>` -/
 
@@ -1293,6 +1347,24 @@ theorem KeyS.known_self {L P R : Type} [NonDet L] [KeyShape L] [Known L P] [Know
       · exact hk a e he
   exact ⟨fun hK => ⟨fun e he => (hx.run hK).1 e (hm e he),
     fun _ _ _ hb hb' _ => KeyS.eq hx hK (hm _ hb) (hm _ hb')⟩⟩
+
+/-- **The re-post law** (step P16.4, doc/TASK-P16.md Q5, K3): making a value `x` known copies a
+part of its posts along the chosen valuation path (`KnownPosts`: a prefix of `x`'s σ-path posts)
+and then uses one continuation. So when `x` is a frame value (shared: `KeyS σ K ⊥ x`), the copied
+guards are the frame's and the combinator is key-consistent wherever its continuations are.
+
+Scope. It justifies this composition **without a fresh producer per copied guard**: the copies
+carry the producer's keys and payloads, which the frame already holds. It says **nothing about
+the cost of replay** (how many guards are copied, or how often). It **does not permit merging two
+producers that were allocated independently and look alike**: `x` here is one term, and two
+separately allocated producers are two terms with disjoint regions (`twinTwo` in
+`Cleap.Bridge.P15Tests`), each to be shared on its own. -/
+theorem KeyS.repost {L P R : Type} [NonDet L] [KeyShape L] [Known L P] [KnownPosts L P] [NonDet R]
+    [KeyShape R] {U : Region} {n : Nat} {x : L} {κ : P → R}
+    (hx : KeyS σ K Region.bot x) (hk : ∀ a, KeyS σ K U (κ a)) :
+    KeyS σ K U (Known.known n x κ) :=
+  KeyS.sub (Region.Sub.union_left (Region.Sub.bot U) (Region.Sub.refl U))
+    (KeyS.known hx hk (Disj.bot_left U))
 
 /-- The posts of `known n x κ` are `x`'s, when every continuation's are. -/
 theorem known_posts_sub {L P R : Type} [NonDet L] [KeyShape L] [Known L P] [KnownPosts L P]

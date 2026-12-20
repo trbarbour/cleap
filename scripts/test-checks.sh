@@ -296,7 +296,7 @@ hand=$(grep -nE '\bsetEnv\b' Cleap/Meta/*.lean Cleap/Bridge/GraphGen.lean \
 [ -z "$hand" ] || fail "a generator restores the environment by hand, outside Cleap/Meta/Atomic.lean (E8 H1): $hand"
 
 # 10. Step E9 (doc/TASK-E9.md W5, T5): the test-only options are set only in fixture modules. The
-#     injection options (`cleap.test.*`, Cleap/Meta/Atomic.lean) and V14's cancellation mutant
+#     injection options (`cleap.test.*`, Cleap/Meta/Atomic.lean; P16's walk order, Cleap/Meta/Keys.lean) and V14's cancellation mutant
 #     (`logic.pairSource.mutantDropCancelled`, Cleap/Meta/PairEnvEmit.lean) may be declared and read in
 #     library modules; a `set_option`, a `.set` or a raw option name of theirs appears only in the
 #     files below (and the declaring module may only declare them, or clear `injectFailure` for the
@@ -307,6 +307,7 @@ test_option_setters=(
   Cleap/Bridge/E8Rollback.lean      # the rollback check sets an injection for its fixture
   Cleap/Bridge/E8Tests.lean
   Cleap/Bridge/E9Tests.lean
+  Cleap/Bridge/P16Tests.lean        # step P16: the walk's order (T1) and the group retry
   Cleap/Bridge/V14Tests.lean
   Cleap/Bridge/G6Tests.lean         # step G6.4 T3: the covers request's "readers" checkpoint
   Cleap/Bridge/G7Tests.lean         # step G7 T5 (mutant) and T6 (injected "readers" failure, retry)
@@ -325,7 +326,7 @@ test_option_settings() {
 # Declarations only in the declaring modules.
 test_option_declarations() {
   grep -nHE 'register_option[[:space:]]+(cleap\.test\.|logic\.pairSource\.mutant)' "$@" \
-    | grep -vE '^(Cleap/Meta/Atomic\.lean|Cleap/Meta/PairEnvEmit\.lean):' || true
+    | grep -vE '^(Cleap/Meta/Atomic\.lean|Cleap/Meta/Keys\.lean|Cleap/Meta/PairEnvEmit\.lean):' || true
 }
 mapfile -t lean_files < <(git ls-files '*.lean')
 bad=$(test_option_settings "${lean_files[@]}")
