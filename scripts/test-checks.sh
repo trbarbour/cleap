@@ -469,6 +469,12 @@ cb_refuses "a live mapping missing from the store" '["nnnn","x.o"]'
 cb_refuses "a path in place of a file name" '["xxxx","../x.o"]'
 cb_refuses "module outputs with an unknown key" '["mmmm",{"o":["m.olean"],"i":"m.ilean","c":"m.c","z":"x.o"}]'
 cb_refuses "module outputs with an empty olean list" '["mmmm",{"o":[],"i":"m.ilean","c":"m.c"}]'
+# Empty outputs: Lake 4.25 writes none (a module always has an olean, ilean and C file; any other target one
+# artifact), so each empty shape is refused (I6 C4).
+cb_refuses "an empty file name as outputs" '["xxxx",""]'
+cb_refuses "an empty object as outputs" '["mmmm",{}]'
+cb_refuses "an empty list as outputs" '["xxxx",[]]'
+cb_refuses "module outputs missing their C file" '["mmmm",{"o":["m.olean"],"i":"m.ilean"}]'
 CB_EXTRA='rm "$tmp/s/artifacts/x.o"' cb_refuses "a live artifact missing from the store" "${cb_good[@]}"
 CB_EXTRA='mkdir -p "$tmp/s/outputs/Other"' cb_refuses "a store with two scopes" "${cb_good[@]}"
 cb_store; { echo '"1999-01-01"'; printf '%s\n' "${cb_good[@]}"; } > "$tmp/live.jsonl"

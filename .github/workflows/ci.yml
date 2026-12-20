@@ -11,6 +11,13 @@ on:
       - 'doc/**'
       - '**/*.md'
   workflow_dispatch:
+    inputs:
+      cold:
+        # I6 C3: a manual cold build of main (no store restored), to compare its verdicts with a
+        # build from the store. It still saves nothing unless every step passes.
+        description: "Skip restoring the Lake store (cold build)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -20,8 +27,9 @@ jobs:
     runs-on: ubuntu-latest
     # A near-full rebuild (a PR that changes a low-level module and starts before main's
     # newest Lake cache is saved) took 21 minutes on 19 December and grows with each brief;
-    # 30 cut such runs off. 60 still stops a build that hangs.
-    timeout-minutes: 60
+    # 30 cut such runs off. 90 since I6 (doc/TASK-I6.md C1): the Lake store starts cold, and a cold
+    # build of the whole tree on two cores is near 60 minutes; 90 still stops a build that hangs.
+    timeout-minutes: 90
     steps:
       # Depth 2: the cache keys below name the base commit, HEAD^1 (for a PR, HEAD is GitHub's test merge
       # of the PR into its base; for main, the merge commit of the PR that just landed).
@@ -38,13 +46,15 @@ jobs:
       #      The store is restored from the PR's own newest store and main's store for this exact base
       #      (else main's newest); both extract into one directory, a union (same name, same bytes).
       #      Keys: main saves lakestore-...-main-<sha>; a PR saves lakestore-...-pr-<N>-<base>-<head>.
-      #      The namespace is versioned (lakestore-v1): change it when the acceptance policy changes.
+      #      The namespace is versioned (lakestore-v2): change it when the acceptance policy changes. v2
+      #      starts cold, with no seed from older caches (doc/TASK-I6.md C1): when neither store is found,
+      #      the build is cold.
       - name: Compute the Lake store keys
         id: keys
         run: |
           echo "LAKE_ARTIFACT_CACHE=true" >> "$GITHUB_ENV"
           echo "LAKE_CACHE_DIR=$HOME/lake-store" >> "$GITHUB_ENV"
-          prefix="lakestore-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}"
+          prefix="lakestore-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}"
           base=$(git rev-parse HEAD^1)
           if [ "${{ github.event_name }}" = "pull_request" ]; then
             pr="$prefix-pr-${{ github.event.pull_request.number }}"
@@ -60,7 +70,7 @@ jobs:
 
       - name: Restore the PR's own Lake store
         id: restore-own
-        if: steps.keys.outputs.ispr == 'true'
+        if: steps.keys.outputs.ispr == 'true' && inputs.cold != true
         uses: actions/cache/restore@v5
         with:
           path: ~/lake-store
@@ -69,23 +79,12 @@ jobs:
 
       - name: Restore main's Lake store for this base
         id: restore-main
+        if: inputs.cold != true
         uses: actions/cache/restore@v5
         with:
           path: ~/lake-store
           key: ${{ steps.keys.outputs.mainbase }}
           restore-keys: ${{ steps.keys.outputs.main }}
-
-      # Seed, once, before any store exists: a .lake that lean-action saved. Its provenance is a green
-      # --wfail build (lean-action saves only after its build step passes). Seeding is safe in any case:
-      # Lake replays a module's log from its .lake trace, so a module that warned fails this build, and
-      # nothing is saved. The .lake caches of this workflow's first version (PR 258, saved also after failures) do not match.
-      - name: Seed the Lake store from a .lake that lean-action saved
-        if: steps.restore-own.outputs.cache-matched-key == '' && steps.restore-main.outputs.cache-matched-key == ''
-        uses: actions/cache/restore@v5
-        with:
-          path: ./.lake
-          key: lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-${{ github.event.pull_request.base.sha || github.sha }}
-          restore-keys: lake-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-${{ hashFiles('lake-manifest.json') }}-
 
       - name: Mark the restored store
         run: mkdir -p ~/lake-store && touch ~/lake-restored-marker

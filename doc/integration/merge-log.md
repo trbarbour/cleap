@@ -132,7 +132,7 @@ Adopted (CB1 in doc/CHECKS.md; options weighed: this, an S3/R2 remote store with
 with Cachix, or the base-keyed `.lake` cache alone): GitHub's cache holds the store. A run restores the PR's
 own store and main's store for its exact base (else main's newest) into one directory, a union; builds with
 `-o` to record its live set; and, only if every step passed, prunes the store to that live set
-(`scripts/prune-lake-cache.py`) and saves it. Before any store exists, a `.lake` cache seeds it.
+(`scripts/prune-lake-cache.py`) and saves it. With no store to restore the build is cold.
 
 - R3 is met for main and the PR itself, not for sibling PRs (their caches are in scopes this PR cannot read);
   the S3/R2 remote store would meet it fully, at the cost of a bucket and a secret from Tim.
@@ -144,8 +144,8 @@ own store and main's store for its exact base (else main's newest) into one dire
   plans before deleting, validates Lake's output format, checks each kept mapping against the live file, keeps
   one scope, refuses conflicting entries, and is idempotent; `scripts/test-lake-store.sh` compares fetched and
   cold verdicts on a scratch package (warning, failing `#guard`, changed import, removed module, merged
-  stores). Store keys are versioned (`lakestore-v1`); the one-time seed takes only a `.lake` that lean-action
-  saved after a green build (and Lake replays a `.lake` module's log, so a warning there would fail the run).
+  stores). Store keys are versioned. Step I6 (PR 260) removed the one-time seed from older `.lake` caches:
+  `lakestore-v2` starts cold.
 - Reuse is from the stores a run restores: main's and the PR's own. A live-set snapshot drops older mappings,
   and sibling PRs' stores are outside this guarantee.
 - Lake's input hash is not cryptographic; acceptable here (private repository, no untrusted writer, the same
