@@ -175,27 +175,28 @@ example : type_of% @succBound.graph_iff = ∀ (x : Nat) (v : Val .nat),
 
 /-! ## U2.3 (E2): a private unknown that is not the result, as an existential -/
 
-/-- The successor of the private unknown: read (the unknown is a number in the reading, D5). -/
+/-- The successor of the private unknown: read (the unknown is a number in the reading, D5). Since
+step U3 this is D1's shape, and the shift law removes the unknown (re-pinned: doc/trace/U3.md; the
+existential form is still `twoCoef`'s, below). -/
 @[logic] def succPriv : N := let x : N := free; let y : N := free; atom!(x ≤ y) &> N.succ y
 
 /--
 info: #logic_graph Cleap.Bridge.U2Tests.succPriv: public input x : N; private unknowns: y
 observation: the result, of type N
 succPriv.graph: the graph, relating each public input to the results it admits
-succPriv.graph_iff: at the input x, the result v is in the graph exactly when ∃ y, x ≤ y ∧ v = Val.ofNat (y + 1) (the existential form: the private unknown is not the result, so it stays quantified)
+succPriv.graph_iff: at the input x, the number v is in the graph exactly when 1 ≤ v ∧ x ≤ v - 1 (on numbers: the result is the private unknown plus 1, removed by the shift law; the lower bound 1 ≤ v is part of the graph)
 -/
 #guard_msgs in #logic_graph succPriv public x
 
-example : type_of% @succPriv.graph_iff = ∀ (x : Nat) (v : Val .nat),
-    selGraph succPriv.sel succPriv.body (Val.ofNat x, ()) v ↔
-      ∃ y : Nat, x ≤ y ∧ v = Val.ofNat (y + 1) := rfl
+example : type_of% @succPriv.graph_iff = ∀ (x v : Nat),
+    selGraph succPriv.sel succPriv.body (Val.ofNat x, ()) (Val.ofNat v) ↔ 1 ≤ v ∧ x ≤ v - 1 := rfl
 
 #guard_msgs (drop info) in #logic_graph_sound succPriv
 
-/-- Soundness read through the existential form. -/
+/-- Soundness read through the shift form (step U3). -/
 example : type_of% @succPriv.soundAtRead = ∀ (x : Nat) (σ : Valuation) (v : Val .nat),
     PVal.gval (σ (.prog succPriv.pub)) = Val.ofNat x →
-    CandRep succPriv.ctx succPriv.L scalarView σ v → ∃ y : Nat, x ≤ y ∧ v = Val.ofNat (y + 1) := rfl
+    CandRep succPriv.ctx succPriv.L scalarView σ v → ∃ n, v = Val.ofNat n ∧ 1 ≤ n ∧ x ≤ n - 1 := rfl
 
 /-! ## T1: the successor of `⊥` is an observation -/
 

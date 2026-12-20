@@ -178,6 +178,7 @@ import Cleap.Bridge.TargetCompare
 import Cleap.Bridge.TypingSourceTests
 import Cleap.Bridge.U1Tests
 import Cleap.Bridge.U2Tests
+import Cleap.Bridge.U3Tests
 import Cleap.Bridge.V10Tests
 import Cleap.Bridge.V11Tests
 import Cleap.Bridge.V14Tests

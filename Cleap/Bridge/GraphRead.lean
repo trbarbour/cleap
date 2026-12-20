@@ -630,4 +630,149 @@ theorem atom_eq_iff {Γ : Ctx} (c : Tm Γ .bit) (δ : PEnv Γ) (ps : List (Int �
     cases h'
   | true => exact ⟨fun _ => key.mp (of_decide_eq_true h), fun _ => rfl⟩
 
+/-! ## Step U3: two elimination laws, and a private pair
+
+doc/TASK-U3.md. Each case is a proved law that the generator instantiates (L6); no simplifier of
+source terms.
+
+* **L1, the shift** (`shift_elim`): for a result `y + k`, `(∃ y, P y ∧ v = y + k) ↔ k ≤ v ∧ P (v - k)`.
+  The lower bound is part of the law: without it, `v = k - 1`'s truncated `v - k = 0` would let
+  `v` through (T1).
+* **L2, substitution** (`subst_elim`, `subst_elim0`): a guard `y + A = B` (`A`, `B` free of `y`)
+  fixes `y := B - A`, with the definedness premise `A ≤ B` kept (it says that `B - A` is a number);
+  `y = B` substitutes `B` with no premise. An atom is put in that solved form by `atom_eq_solve`
+  (coefficient `1`) or `atom_eq_solve_neg` (coefficient `-1`); any other coefficient, or `y` on both
+  sides, is L3's case, not solved.
+* **L5, a private pair of numbers** (`let_free_iff_pair`, `read_free_pair`): total extension is
+  componentwise (`Val.exists_total_ext`), and the converse binds a permitted free value; the pair
+  contributes two numbers, bound once in the environment, so every projection of it reads the same
+  witness. `PD` is unchanged: it already had pairs. -/
+
+/-- `ConjE` of a cons, as a conjunction. -/
+theorem conjE_cons (p : Prop) (ps : List Prop) : ConjE (p :: ps) ↔ (p ∧ ConjE ps) := by
+  cases ps with
+  | nil => exact ⟨fun h => ⟨h, trivial⟩, fun h => h.1⟩
+  | cons q qs => exact Iff.rfl
+
+/-- **L1, the shift law** (D1): a result `y + k` is eliminated with its lower bound `k ≤ v`. -/
+theorem shift_elim (ps : Nat → List Prop) (k v : Nat) :
+    (∃ y, Conj (ps y) (v = y + k)) ↔ ConjE ((k ≤ v) :: ps (v - k)) := by
+  rw [conjE_cons]
+  constructor
+  · rintro ⟨y, h⟩
+    obtain ⟨hp, rfl⟩ := (conj_iff_and _ _).mp h
+    rw [Nat.add_sub_cancel]
+    exact ⟨Nat.le_add_left k y, hp⟩
+  · rintro ⟨hk, hp⟩
+    exact ⟨v - k, (conj_iff_and _ _).mpr ⟨hp, (Nat.sub_add_cancel hk).symm⟩⟩
+
+/-- A conjunct at the end of a chain moved to the front. -/
+theorem conj_and (A E : Prop) : (ps : List Prop) → Conj ps (A ∧ E) ↔ (A ∧ Conj ps E)
+  | [] => Iff.rfl
+  | p :: ps => by
+    show (p ∧ Conj ps (A ∧ E)) ↔ (A ∧ p ∧ Conj ps E)
+    rw [conj_and A E ps]
+    exact ⟨fun ⟨hp, ha, he⟩ => ⟨ha, hp, he⟩, fun ⟨ha, hp, he⟩ => ⟨hp, ha, he⟩⟩
+
+/-- **L2, substitution** (D2): a guard `y + A = B`, with `A`, `B` free of `y`, fixes
+`y := B - A`; the definedness premise `A ≤ B` is kept, and so are the other guards. -/
+theorem subst_elim (pre : Nat → List Prop) (R : Nat → Prop) (A B : Nat) :
+    (∃ y, Conj (pre y) (y + A = B ∧ R y)) ↔ (A ≤ B ∧ Conj (pre (B - A)) (R (B - A))) := by
+  constructor
+  · rintro ⟨y, h⟩
+    obtain ⟨rfl, hr⟩ := (conj_and _ _ _).mp h
+    rw [Nat.add_sub_cancel]
+    exact ⟨Nat.le_add_left A y, hr⟩
+  · rintro ⟨hAB, h⟩
+    exact ⟨B - A, (conj_and _ _ _).mpr ⟨Nat.sub_add_cancel hAB, h⟩⟩
+
+/-- **L2 for `y = B`**: substitution with no premise (`B` is a number). -/
+theorem subst_elim0 (pre : Nat → List Prop) (R : Nat → Prop) (B : Nat) :
+    (∃ y, Conj (pre y) (y = B ∧ R y)) ↔ Conj (pre B) (R B) := by
+  constructor
+  · rintro ⟨y, h⟩
+    obtain ⟨rfl, hr⟩ := (conj_and _ _ _).mp h
+    exact hr
+  · intro h
+    exact ⟨B, (conj_and _ _ _).mpr ⟨rfl, h⟩⟩
+
+/-- An atom's sum with one term taken out. -/
+theorem sumI_split (c : Int) (y : Nat) (post : List (Int × Nat)) :
+    (pre : List (Int × Nat)) → sumI (pre ++ (c, y) :: post) = c * y + sumI (pre ++ post)
+  | [] => rfl
+  | (c', n) :: pre => by
+    show c' * n + sumI (pre ++ (c, y) :: post) = c * y + (c' * n + sumI (pre ++ post))
+    rw [sumI_split c y post pre, Int.add_left_comm]
+
+/-- **An equation atom solved for `y`** (coefficient `1`): `y + A = B`, `A` the other positive
+terms and constant, `B` the negated negative ones. -/
+theorem atom_eq_solve {Γ : Ctx} (c : Tm Γ .bit) (δ : PEnv Γ) (pre post : List (Int × Nat))
+    (y : Nat) (k : Int) (A B : Nat)
+    (hc : dev c δ = if Rel.test .eq (sumI (pre ++ (1, y) :: post) + k) then .bit true else .bot)
+    (hA : posN (pre ++ post) k = A) (hB : negN (pre ++ post) k = B) :
+    dev c δ = .bit true ↔ y + A = B := by
+  have key : (sumI (pre ++ (1, y) :: post) + k = 0) ↔ y + A = B := by
+    have h := posN_sub_negN (pre ++ post) k
+    rw [hA, hB] at h
+    rw [sumI_split, Int.one_mul, Int.add_assoc, ← h, ← Int.add_sub_assoc, Int.sub_eq_zero,
+      ← Int.natCast_add, Int.ofNat_inj]
+  rw [hc]
+  cases h : Rel.test .eq (sumI (pre ++ (1, y) :: post) + k) with
+  | false =>
+    refine ⟨fun h' => ?_, fun h' => absurd (key.mpr h') (of_decide_eq_false h)⟩
+    change PD.bot = PD.bit true at h'
+    cases h'
+  | true => exact ⟨fun _ => key.mp (of_decide_eq_true h), fun _ => rfl⟩
+
+/-- **An equation atom solved for `y`** (coefficient `-1`): `y + B = A`. -/
+theorem atom_eq_solve_neg {Γ : Ctx} (c : Tm Γ .bit) (δ : PEnv Γ) (pre post : List (Int × Nat))
+    (y : Nat) (k : Int) (A B : Nat)
+    (hc : dev c δ = if Rel.test .eq (sumI (pre ++ (-1, y) :: post) + k) then .bit true else .bot)
+    (hA : posN (pre ++ post) k = A) (hB : negN (pre ++ post) k = B) :
+    dev c δ = .bit true ↔ y + B = A := by
+  have key : (sumI (pre ++ (-1, y) :: post) + k = 0) ↔ y + B = A := by
+    have h := posN_sub_negN (pre ++ post) k
+    rw [hA, hB] at h
+    rw [sumI_split, Int.neg_one_mul, Int.add_assoc, ← h, Int.add_comm, ← Int.sub_eq_add_neg,
+      Int.sub_sub, Int.sub_eq_zero, ← Int.natCast_add, Int.ofNat_inj, eq_comm, Nat.add_comm B y]
+  rw [hc]
+  cases h : Rel.test .eq (sumI (pre ++ (-1, y) :: post) + k) with
+  | false =>
+    refine ⟨fun h' => ?_, fun h' => absurd (key.mpr h') (of_decide_eq_false h)⟩
+    change PD.bot = PD.bit true at h'
+    cases h'
+  | true => exact ⟨fun _ => key.mp (of_decide_eq_true h), fun _ => rfl⟩
+
+/-- **L5 for a pair of numbers** (D3): `let p := free; t` derives `v` exactly when `t` does with
+some pair of numbers bound to `p`. Forward: a total extension of the bound approximant
+(`free_fwd`), componentwise numerals. Back: `free` permits the pair. -/
+theorem let_free_iff_pair {Γ : Ctx} {b : Ty} (ρ : Env Γ) (t : Tm (.pair .nat .nat :: Γ) b)
+    (v : Val b) : Derives ρ (.let_ .free t) v ↔
+      ∃ n m : Nat, Derives (.cons (.pair (Val.ofNat n) (Val.ofNat m)) ρ) t v := by
+  constructor
+  · intro h
+    obtain ⟨u, -, hu⟩ := Derives.let_iff.mp h
+    obtain ⟨w, hw, hd⟩ := free_fwd hu
+    cases hw with
+    | pair h₁ h₂ =>
+      obtain ⟨n, rfl⟩ := h₁.exists_ofNat
+      obtain ⟨m, rfl⟩ := h₂.exists_ofNat
+      exact ⟨n, m, hd⟩
+  · rintro ⟨n, m, h⟩
+    exact free_back h
+
+/-- **The reading of a body with one private pair of numbers** (U3.3): two numbers, bound once
+as one pair, so every projection of `p` reads the same witness. -/
+theorem read_free_pair {Γ : Ctx} {b : Ty} (t : Tm (.pair .nat .nat :: Γ) b) (ht : Tm.det t = true)
+    (δ : PEnv Γ) (v : Val b) :
+    (Total v ∧ Derives δ.enc (.let_ .free t) v) ↔
+      ∃ n m : Nat, TRead t (.cons (.pair (.num n) (.num m)) δ) v := by
+  rw [let_free_iff_pair]
+  constructor
+  · rintro ⟨hv, n, m, h⟩
+    exact ⟨n, m, (read_det t ht (.cons (.pair (.num n) (.num m)) δ) v).mp ⟨hv, h⟩⟩
+  · rintro ⟨n, m, h⟩
+    have h' := (read_det t ht (.cons (.pair (.num n) (.num m)) δ) v).mpr h
+    exact ⟨h'.1, n, m, h'.2⟩
+
 end Cleap.Bridge.GraphRead
