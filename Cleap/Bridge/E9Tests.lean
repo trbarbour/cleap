@@ -3,6 +3,7 @@ import Cleap.Bridge.G4Query
 import Cleap.Bridge.B8Client
 import Cleap.Bridge.PairEnvAtomMixed
 import Cleap.Bridge.G6Tests
+import Cleap.Bridge.R1Tests
 
 /-!
 # Step E9: the new elaborators: registration, rollback, and what a client sees (tests)
@@ -18,8 +19,8 @@ emit runs in `#e8_dry … #e8_dry_end`, so this module keeps no generated declar
   of `Cleap.Meta.PairEnvEmit` and `Cleap.Bridge.GraphGenPair`; `#logic_pair_shape`'s fixture;
   `#logic_pair_source` with `qt.sourceA` left unrecorded (`cleap.test.dropRecord`): the check fails,
   naming it; then the same request without the hook passes; `#registration_complete`.
-* **E9.2, T2** `#e8_rollback_complete` (16 generators) and `#e9_injection_complete` (the injection
-  points inside the pair elaborators; the checks are in `Cleap/Bridge/G4Query.lean`).
+* **E9.2, T2** `#e8_rollback_complete` (17 generators) and `#e9_injection_complete` (the injection
+  points inside the pair elaborators and the rule-table command; the checks are in `Cleap/Bridge/G4Query.lean` and `Cleap/Bridge/R1Tests.lean`).
 * **E9.3, T3** what this client, which imports the generating modules, sees of two queries: the
   claims in their slots with the command that registered each, the instances each claim's statement
   uses with their modules, and the declarations generated for the query with their commands; by name
@@ -41,7 +42,7 @@ set_option guard_msgs.diff false
 /-! ## E9.1: the registration audit sees the pair elaborators -/
 
 /--
-info: registration: every imported module of `Cleap.Meta` and every `Cleap.Bridge.*Gen*` module that declares an entry point is enumerated (0 of them outside the library list: [])
+info: registration: every imported module of `Cleap.Meta` and every `Cleap.Bridge.*Gen*` module that declares an entry point is enumerated (1 of them outside the library list: [Cleap.Bridge.NegTableGen])
 -/
 #guard_msgs in
 #registration_scope
@@ -100,7 +101,7 @@ info: registration: command `Cleap.Meta.PairEnvEmit.elabLogicPairSource`: record
 /-! ### The enumeration and its completeness -/
 
 /--
-info: 43 entry points:
+info: 46 entry points:
   attribute logic_capability
   attribute logic_evidence
   attribute logic_narrowing
@@ -128,6 +129,7 @@ info: 43 entry points:
   command Cleap.Meta.elabLogicAlts
   command Cleap.Meta.elabLogicDef
   command Cleap.Meta.elabLogicKeys
+  command Cleap.Meta.elabLogicKeysInventory
   command Cleap.Meta.elabLogicLegal
   command Cleap.Meta.elabLogicMutual
   command Cleap.Meta.elabLogicTier
@@ -135,6 +137,8 @@ info: 43 entry points:
   command Cleap.Bridge.GraphGenPair.elabLogicGraph
   command Cleap.Bridge.GraphGenPair.elabLogicGraphCovers
   command Cleap.Bridge.GraphGenPair.elabLogicGraphSound
+  command Cleap.Bridge.NegTableGen.elabLogicNegShow
+  command Cleap.Bridge.NegTableGen.elabLogicNegTable
   command Cleap.Meta.PairEnvEmit.elabLogicPairShape
   command Cleap.Meta.PairEnvEmit.elabLogicPairSource
   command Cleap.Meta.PairGen.«_aux_Cleap_Meta_PairTarget___elabRules_Cleap_Meta_PairGen_command#logic_rec_supply__1»
@@ -149,7 +153,7 @@ info: 43 entry points:
 #registration_entry_points
 
 /--
-info: registration: all 43 entry points of the generator have a passing registration fixture; 0 known unrecorded declarations, all met
+info: registration: all 46 entry points of the generator have a passing registration fixture; 0 known unrecorded declarations, all met
 -/
 #guard_msgs in
 #registration_complete
@@ -157,13 +161,13 @@ info: registration: all 43 entry points of the generator have a passing registra
 /-! ## E9.2: rollback, at the end and inside the pair elaborators -/
 
 /--
-info: rollback: all 13 generators that emit several declarations, and the 3 that emit one, leave nothing after an injected failure, and a retry succeeds
+info: rollback: all 14 generators that emit several declarations, and the 3 that emit one, leave nothing after an injected failure, and a retry succeeds
 -/
 #guard_msgs in
 #e8_rollback_complete
 
 /--
-info: rollback: all 6 injection points inside 4 generators leave nothing after an injected failure, and a retry succeeds
+info: rollback: all 8 injection points inside 5 generators leave nothing after an injected failure, and a retry succeeds
 -/
 #guard_msgs in
 #e9_injection_complete

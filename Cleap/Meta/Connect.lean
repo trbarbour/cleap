@@ -788,7 +788,7 @@ initialize keysLemmasExt : MapExt (Array Name) ← registerMapExt `Cleap.Meta.ke
 
 /-- The suffixes of the key-consistency declarations `connectKeys` adds under `T.L`. -/
 def keysSuffixes : List Name :=
-  [`instKeyShape, `instDemandBound, `toRef_keys, `ofRef_keys, `unify_keys,
+  [`instKeyShape, `instDemandBound, `instKnownPosts, `instEmbedPosts, `toRef_keys, `ofRef_keys, `unify_keys,
    `hole_keys, `narrow_keys]
 
 /-- The key-consistency lemmas of a connected type (step S5.2, Fable's design): the `KeyShape`
@@ -801,6 +801,7 @@ def connectKeys (t L : Name) (r : RefShape) (lifted : List (Name × Nat)) :
     CommandElabM (Array Name) := do
   let env0 ← getEnv
   if keysSuffixes.any (fun s => env0.contains (L ++ s)) then return #[]
+  let refEmbedPosts := r.refEmbed.appendAfter "_posts"
   unless env0.contains (r.ref ++ `unify_keys) && env0.contains (r.ref ++ `narrow_keys) do
     return #[]
   let msgs0 := (← get).messages
@@ -872,7 +873,33 @@ def connectKeys (t L : Name) (r : RefShape) (lifted : List (Name × Nat)) :
     recordGeneratedProofs (#[n `instKeyShape, n `instDemandBound] ++ lemmas)
     return lemmas
   match r with
-  | .ok lemmas => return lemmas
+  | .ok lemmas =>
+    -- Tier 2 (step P15.3), a unit of its own: a failure costs only the rigid combinators' keys.
+    -- Making a value known re-posts a part of its reference's posts, then one continuation's
+    -- (`KnownPosts`); an embedded value posts nothing (`EmbedPosts`). By transport: `known` and
+    -- `posts` go through `toRef`, `embed` through `embed_toRef` and the reference's embedding
+    -- (named directly: `Embed`'s lifted type is an `outParam`, and the generated instance has high
+    -- priority).
+    let kσ : Ident ← `(σ)
+    let kb : Ident ← `(b)
+    let embedPosts := mkCIdent refEmbedPosts
+    let r2 ← Atomic.attempt .anonymous do
+      elabCommand (← `(command| instance $(mkIdent (n `instKnownPosts)):ident :
+          KicsLean.KnownPosts $LT $(mkCIdent t) :=
+        ⟨fun $kσ _ _ _ n x κ => (KicsLean.KnownPosts.known_posts (L := $RT) $kσ n ($(id `toRef) x)
+          (fun v => κ ($(id `ofVal) v))).map $(id `ofVal) (fun _ => rfl)⟩))
+      elabCommand (← `(command| instance $(mkIdent (n `instEmbedPosts)):ident :
+          KicsLean.EmbedPosts $(mkCIdent t) $LT :=
+        ⟨fun $kσ $kb => by
+          show KicsLean.KeyShape.posts $kσ ($(id `toRef) ($(id `embed) $kb)) = []
+          rw [$(id `embed_toRef):ident]
+          exact $embedPosts $kσ ($(id `toVal) $kb)⟩))
+      let errors := (← get).messages.toList.filter (·.severity == .error) |>.length
+      if errors > errors0 then throwError "the tier 2 key lemmas did not elaborate"
+      recordGeneratedProofs #[n `instKnownPosts, n `instEmbedPosts]
+    match r2 with
+    | .ok () => return lemmas
+    | .error _ => return lemmas
   | .error _ => return #[]
 
 /-- Connects the lifted type of `t` to the reference `r` (see the module doc). -/

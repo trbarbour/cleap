@@ -363,10 +363,10 @@ library's reusable bridge; their commands emit declarations all the same. `#logi
 (`Cleap.Bridge.GraphGenPair`, step G4). `#registration_scope` fails on a module that declares an entry
 point, is named like a generator module (`isGeneratorNamed`), and is in neither list.
 
-Empty since step G6.3: the joint readers, `Cleap.Meta.PairEnvEmit` and `Cleap.Bridge.GraphGenPair`
-are reusable-bridge modules of the library list, so their entry points are the generator's. The list
-stays for a future generator that builds on an example. -/
-def exampleGeneratorModules : List Name := []
+Since step G6.3 the joint readers, `Cleap.Meta.PairEnvEmit` and `Cleap.Bridge.GraphGenPair` are
+reusable-bridge modules of the library list, so their entry points are the generator's. What remains is
+step R1's rule-table generator, which builds on an example. -/
+def exampleGeneratorModules : List Name := [`Cleap.Bridge.NegTableGen]
 
 /-- The modules whose entry points are the generator's: generator and bridge modules of the library
 list (the bridge holds the pairing, `Cleap.Meta.PairGen`), minus the audit's, and the generator

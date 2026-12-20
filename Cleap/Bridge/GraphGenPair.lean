@@ -66,6 +66,11 @@ def recordRoute (q : Name) (r : GraphRoute) : CoreM Unit :=
 def routeOf? (q : Name) : CoreM (Option GraphRoute) :=
   return Cleap.Meta.findIn graphRouteExt (← getEnv) q
 
+/-- Is this query on the public-pair route (its `#logic_graph` recorded the pair route)? Used by
+step R1's `#logic_neg_table`. -/
+def isPairRoute (q : Name) : CoreM Bool :=
+  return (← routeOf? q) matches some .pair
+
 /-- **The joint readers for a graph request** (step G6.4, T3): `jointPartsOf`, whose refusals carry
 the graph command's name, not `#logic_pair_source`'s: a recognised request fails with its own
 command's error. -/

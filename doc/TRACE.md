@@ -2301,6 +2301,22 @@ Follows `doc/REVIEW-G3-NEG4-G4-V14-V15-P14-E8.md`. Design text only; eight brief
 | Registration and rollback as two tests per elaborator; a client's view by name | D29, D42 | REPORT-E8 section 5; `doc/TASK-E9.md` |
 | Programs without keys in three classes; a search heuristic licenses no merging | Q24, L19 | REPORT-P14 F4; `doc/TASK-P15.md` |
 
+## 121. Step R1 (TASK-R1.md): one generated negative request, with an explanation that can be trusted
+
+Complete (R1.0 to R1.6); `doc/reports/REPORT-R1-NEG.md` (the brief's `REPORT-R1.md` is the earlier step R1's report). No claim statement changed; nothing renamed; `Unanswered.cut` removed.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| R1.1 (P1, A1): rules indexed by name; the checker's theorem names the rule; `AbsRule` by forgetting | D43 | `AbsRuleN`, `AbsRuleN.forget`, `absRule?_soundN`, `absRule?_sound` (`Cleap/Bridge/NEG4Absence.lean`); `NamedChecker`, `libChecker` (`Cleap/Bridge/NegTable.lean`) |
+| R1.1 (P2, A2): each rule reads only the interface, one lemma | D43 | `NegQuery.absRuleN_invariant`; `RuleSet.invariant` (`Cleap/Bridge/NegReply.lean`) |
+| R1.2 (P3, P4, A5): a declared table; the specification derived; the two claims generated and registered against the reply's run | D43, D41 | `Table`, `NegQuery.spec`, `rules`, `run`, `run_negSound`, `run_coversRules`; `Run.ofNegEv` (`KicsLean/NegCertified.lean`); `#logic_neg_table` (`Cleap/Bridge/NegTableGen.lean`); `#logic_neg_claims qa.negSpec` pinned (`Cleap/Bridge/R1Client.lean`) |
+| R1.3 (P5, P6, P9, P10, A3): the reply from a request and one run report; cuts beside the outcome, of that round by type; a witness for a certified reply | D43, D36 | `Request`, `RunReport`, `RunReport.cuts`, `Answer`, `Outcome`, `Explains`, `reply`, `certified_rel`, `excluded_noRule`, `noRule_true`, `noCertificate_true`, `reply_cuts`, `Answer.cuts_stage` |
+| R1.4 (P7, P8, A4): "no rule applies" only from an exact checker; "no certificate found" from an inexact one; exactness is not refutation completeness | D43 | `NamedChecker.exact`, `absRule?_exact`, `AbsRuleN.unique`, `onTable_noRule`; `a4` |
+| R1.5: the four faults, verbatim | D43 | T1 `swapped_not_indexed` and the pinned refusal; T2 `t2_typing`, `t2_foreign`; T3 `t3`; T6 `t6`, `t6_direct` (`Cleap/Bridge/R1Tests.lean`); T4 `t4_noRule`, `t4_excluded` |
+| R1.6: the client: the table and commands, no hand `Spec`, `RuleSet` or `NegReply` | D41 | `Cleap/Bridge/R1Client.lean`: `t5`, `t4`, `#logic_neg_show` pins; G4's hand replies removed (`Cleap/Bridge/G4Query.lean`) |
+| P11: registration and rollback for both commands | D29 | `#registration_check`, `#e8_rollback` in `R1Tests.lean` |
+| Axioms | L13 | Pins: at most `[propext, Quot.sound]` |
+
 ## 123. Step A1 (TASK-A1.md): absence by inversion, a library of rules; bounds with false and intervals
 
 Complete (A1.1 to A1.4); `doc/reports/REPORT-A1.md`. Indexed by a certificate tree (R1 not merged when the step began); NEG4's T7 pins follow the new translation.
@@ -2356,7 +2372,7 @@ Follows `doc/TASK-G6.md`; report `doc/reports/REPORT-G6.md`. G6.1 to G6.5 comple
 | Both import orders give the same messages | T1 | `G6OrderA`, `G6OrderB`; `scripts/test-checks.sh` §11 |
 | A number binder with a pair result; a pair binder with a number result | T2 | `G6T2.A` (`soundAtA`, `coversAtA`, `covers37`, `refused17`), `G6T2.B` (`soundAtB`, `coversAtB`, `covers5`, `refused2`) |
 | A number and a pair input in one query, asymmetric data; the commands still refuse mixed inputs | D3, G6.5, U7 | `G6Mixed` (`soundAtM`, `coversAtM`, `covers2`, `refused5`); `G6OrderA`/`B` (`qm` refused) |
-| Registration and injected failures for every remaining elaborator | criterion 3 | `E8Rollback.multiDeclarationGenerators`, `E5Registration`, `E9Tests`; `Audit/Registration.lean` (`exampleGeneratorModules` empty) |
+| Registration and injected failures for every remaining elaborator | criterion 3 | `E8Rollback.multiDeclarationGenerators`, `E5Registration`, `E9Tests`; `Audit/Registration.lean` (`exampleGeneratorModules` holds only R1's `NegTableGen`) |
 
 ## 127. Step E9 (TASK-E9.md): the new elaborators: registration, rollback, and what a client sees
 
@@ -2371,3 +2387,18 @@ Complete; `doc/reports/REPORT-E9.md`. No statement changed; nothing renamed; no 
 | E9.4: test-only options set only in fixtures, by a text check that proves nothing about clients | D29 (W5) | `scripts/test-checks.sh` §10 with T5; `doc/CHECKS.md` CT2 |
 | E9.5: `statementDiff` says whether heads or argument counts differ, and shows both statements | D41 (W6) | `StmtMismatch`, `statementDiff`, `statementDiffLines` (`Cleap/Meta/Capability.lean`); T6 in `E9Tests`; pins in `CapabilityFixtures`, `ClaimsTypingTests` |
 | E9.6: a generated term with a matcher that belongs to no declaration is refused at emission | D29 (W7) | `checkNoOrphanMatcher` (`Cleap/Meta/PairTarget.lean`), called by `addGenTheorem`, `GraphGen.addGenDef`; `E9Tests` |
+
+## 128. Step P15: the programs without keys classified; the tier 2 combinators' keys (20 December)
+
+Complete (P15.1 to P15.4); `doc/reports/REPORT-P15.md`. Fable's ruling on the cause (no escalation): the tier 2 combinators, recorded as a disagreement with X3's wording. No P12, P13 or P14 statement changed.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| P15.1 (X1, X2, T1): the inventory in three classes, with other evidence per cause, pinned with its revision | Q24, L19 | `KeysGap`, `keysInventory`, `keysInventoryTable`, `#logic_keys_inventory` (`Cleap/Meta/Keys.lean`); `Cleap/Bridge/P15Inventory.lean`; registration fixture in `Cleap/Bridge/E5Registration.lean` |
+| P15.2 (X4, T2): one value read twice shares one payload; two identical-looking producers get disjoint regions; a merging proof is refused by the kernel | Q24, L19 | `twinOne_term`, `twinOne_share`, `twinTwo_term`, `twinTwo_disjoint`, `mutantRun` (`Cleap/Bridge/P15Tests.lean`) |
+| T3: one key, two payloads, still refused | Q24 | `t4_not_keyCons`, `t2_not_keyCons` restated in `P15Tests` |
+| P15.3 (X3, H1): making a value known re-posts a part of its posts, then one continuation's; the combinators' key rules; transport to connected types | Q24, L19, R3, R4 | `PostsVia`, `KnownPosts`, `EmbedPosts`, `KeyS.known`, `KeyS.known_self`, `rigid1_keys` … `rigidCond2b_keys_self`, `KeyS.embedded` (`KicsLean/KeyShape.lean`); `instKnownPosts`, `instEmbedPosts` (`connectKeys`); `rigidHeads`, `occurrences` (`origins`) |
+| T4: before and after by class | Q24 | REPORT-P15 §1; the pinned table |
+| P15.4 (X5, H2): a continuation needed at an extended frame; the local lemma, enough by hand | L19 | `rec1_G_keys_ext`, `rec1_L_keys` (`P15Tests`); REPORT-P15 F4 |
+| X6: K4 open; which class would falsify it | Q24 | REPORT-P15 F5 |
+| Acceptance 2: owner scan, contract check | D29, D42 | `Cleap/Std/Contract.lean` (Bool's "generator facts" row); `lake exe coverage` |
