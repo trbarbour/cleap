@@ -62,52 +62,94 @@ theorem public_true (X : Interface) (ρ : Valuation) : Public (fun _ => True) X 
 
 /-! ## NEG3.5: a linear atom and its checked complement (E3, E4) -/
 
-/-- A linear atom over one number: `x ≤ c` or `x ≥ c`. -/
+/-- A linear atom over one number: `x ≤ c`, `x ≥ c`, and (step A1, L8) *false* and the interval
+`lo ≤ x ≤ hi`. *True* is the whole natural domain, `x ≥ 0`. -/
 inductive Lin where
   | le (c : Nat)
   | ge (c : Nat)
+  /-- No number (step A1, L8). -/
+  | ff
+  /-- `lo ≤ x ≤ hi` (step A1, L8); a singleton when `lo = hi`, empty when `hi < lo`. -/
+  | iv (lo hi : Nat)
   deriving DecidableEq, Repr
 
 def Lin.holds : Lin → Nat → Prop
   | .le c, n => n ≤ c
   | .ge c, n => c ≤ n
+  | .ff, _ => False
+  | .iv lo hi, n => lo ≤ n ∧ n ≤ hi
 
 instance (a : Lin) (n : Nat) : Decidable (a.holds n) := by
   cases a <;> unfold Lin.holds <;> infer_instance
 
-/-- **The checked procedure**: the complement of an atom, as an atom; `none` when the atom always
-holds (`x ≥ 0`). -/
-def Lin.compl : Lin → Option Lin
-  | .le c => some (.ge (c + 1))
-  | .ge 0 => none
-  | .ge (c + 1) => some (.le c)
+/-- **The checked procedure**: the complement of an atom, as a list of alternatives, any of which
+may hold; `[]` when the atom always holds (`x ≥ 0`). The complement of an interval that doesn't
+start at zero has two alternatives (step A1, L8). -/
+def Lin.compl : Lin → List Lin
+  | .le c => [.ge (c + 1)]
+  | .ge 0 => []
+  | .ge (c + 1) => [.le c]
+  | .ff => [.ge 0]
+  | .iv 0 hi => [.ge (hi + 1)]
+  | .iv (lo + 1) hi => [.le lo, .ge (hi + 1)]
 
-/-- The procedure is correct: its atom holds exactly where the given one fails. -/
-theorem Lin.compl_some : ∀ {a b : Lin}, a.compl = some b → ∀ n, b.holds n ↔ ¬ a.holds n
-  | .le c, _, h, n => by
-    cases h
-    exact ⟨fun h h' => Nat.not_le.mpr h h', fun h => Nat.not_le.mp h⟩
-  | .ge 0, _, h, _ => by cases h
-  | .ge (c + 1), _, h, n => by
-    cases h
-    exact ⟨fun h h' => Nat.not_le.mpr (Nat.lt_succ_of_le h) h', fun h => Nat.le_of_lt_succ (Nat.not_le.mp h)⟩
+/-- Membership in a singleton, by the constructors (no `propext`). -/
+theorem Lin.mem_single {b x : Lin} (h : b ∈ [x]) : b = x := by
+  cases h with
+  | head => rfl
+  | tail _ h => nomatch h
 
-theorem Lin.compl_none : ∀ {a : Lin}, a.compl = none → ∀ n, a.holds n
-  | .le _, h, _ => by cases h
-  | .ge 0, _, n => Nat.zero_le n
-  | .ge (_ + 1), h, _ => by cases h
+theorem Lin.not_le_iff {m n : Nat} : ¬ m ≤ n ↔ n + 1 ≤ m :=
+  ⟨fun h => Nat.not_le.mp h, fun h => Nat.not_le.mpr h⟩
 
-/-- The declared negative evidence of an atom: its complement holds. -/
-def Lin.negHolds (a : Lin) (n : Nat) : Prop :=
-  match a.compl with
-  | some b => b.holds n
-  | none => False
+/-- The procedure is correct: one of its alternatives holds exactly where the given atom fails. -/
+theorem Lin.compl_spec : ∀ (a : Lin) (n : Nat), (∃ b, b ∈ a.compl ∧ b.holds n) ↔ ¬ a.holds n
+  | .le c, n => by
+    show (∃ b, b ∈ [Lin.ge (c + 1)] ∧ b.holds n) ↔ ¬ n ≤ c
+    exact ⟨fun ⟨_, hb, h⟩ => by cases Lin.mem_single hb; exact Lin.not_le_iff.mpr h,
+      fun h => ⟨_, .head _, Lin.not_le_iff.mp h⟩⟩
+  | .ge 0, n => ⟨(fun ⟨_, hb, _⟩ => nomatch hb), fun h => absurd (Nat.zero_le n) h⟩
+  | .ge (c + 1), n => by
+    show (∃ b, b ∈ [Lin.le c] ∧ b.holds n) ↔ ¬ c + 1 ≤ n
+    exact ⟨fun ⟨_, hb, h⟩ => by
+        cases Lin.mem_single hb; exact Lin.not_le_iff.mpr (Nat.succ_le_succ h),
+      fun h => ⟨_, .head _, Nat.le_of_succ_le_succ (Lin.not_le_iff.mp h)⟩⟩
+  | .ff, n => ⟨fun _ h => h, fun _ => ⟨_, .head _, Nat.zero_le n⟩⟩
+  | .iv 0 hi, n => by
+    show (∃ b, b ∈ [Lin.ge (hi + 1)] ∧ b.holds n) ↔ ¬ (0 ≤ n ∧ n ≤ hi)
+    constructor
+    · rintro ⟨_, hb, h⟩ ⟨-, h'⟩
+      cases Lin.mem_single hb
+      exact Lin.not_le_iff.mpr h h'
+    · intro h
+      exact ⟨_, .head _, Lin.not_le_iff.mp fun h' => h ⟨Nat.zero_le n, h'⟩⟩
+  | .iv (lo + 1) hi, n => by
+    show (∃ b, b ∈ [Lin.le lo, Lin.ge (hi + 1)] ∧ b.holds n) ↔ ¬ (lo + 1 ≤ n ∧ n ≤ hi)
+    constructor
+    · rintro ⟨b, hb, h⟩ ⟨h₁, h₂⟩
+      cases hb with
+      | head => exact Lin.not_le_iff.mpr (Nat.succ_le_succ h) h₁
+      | tail _ hb =>
+        cases Lin.mem_single hb
+        exact Lin.not_le_iff.mpr h h₂
+    · intro h
+      match Nat.decLe (lo + 1) n with
+      | isTrue h₁ =>
+        exact ⟨_, .tail _ (.head _),
+          Lin.not_le_iff.mp fun h₂ => h ⟨h₁, h₂⟩⟩
+      | isFalse h₁ =>
+        exact ⟨_, .head _, Nat.le_of_succ_le_succ (Lin.not_le_iff.mp h₁)⟩
 
-theorem Lin.negHolds_iff (a : Lin) (n : Nat) : a.negHolds n ↔ ¬ a.holds n := by
-  unfold Lin.negHolds
-  cases h : a.compl with
-  | some b => exact Lin.compl_some h n
-  | none => exact ⟨False.elim, fun hn => hn (Lin.compl_none h n)⟩
+/-- An atom with no alternative in its complement always holds. -/
+theorem Lin.compl_nil {a : Lin} (h : a.compl = []) (n : Nat) : a.holds n := by
+  match a, h with
+  | .ge 0, _ => exact Nat.zero_le n
+  | .le _, h | .ge (_ + 1), h | .ff, h | .iv 0 _, h | .iv (_ + 1) _, h => cases h
+
+/-- The declared negative evidence of an atom: an alternative of its complement holds. -/
+def Lin.negHolds (a : Lin) (n : Nat) : Prop := ∃ b, b ∈ a.compl ∧ b.holds n
+
+theorem Lin.negHolds_iff (a : Lin) (n : Nat) : a.negHolds n ↔ ¬ a.holds n := Lin.compl_spec a n
 
 /-- **The specification of an atom** over the public root `p`, in the domain `A`: no observed
 value (`Unit`), the graph is the atom, the declared negative evidence its complement. -/
@@ -131,26 +173,21 @@ def posRun (A : Valuation → Prop) (p : List Nat) (a : Lin) : Run (atomSpec A p
   results r := r = atomRes p a
   obs_full _ _ _ := trivial
 
-/-- **The negative run, from the checked procedure**: the complement atom, when there is one. -/
+/-- **The negative run, from the checked procedure**: one residual per alternative of the
+complement. -/
 def negRun (A : Valuation → Prop) (p : List Nat) (a : Lin) : Run (atomSpec A p a) false where
-  results r := ∃ b, a.compl = some b ∧ r = atomRes p b
+  results r := ∃ b, b ∈ a.compl ∧ r = atomRes p b
   obs_full _ _ _ := trivial
 
 theorem negRun_sound (A : Valuation → Prop) (p : List Nat) (a : Lin) : NegSound (negRun A p a) := by
   rintro _ ⟨b, hb, rfl⟩ _ σ _ hs
-  show a.negHolds (xAt p σ)
-  unfold Lin.negHolds; rw [hb]; exact hs
+  exact ⟨b, hb, hs⟩
 
 theorem negRun_covers (A : Valuation → Prop) (p : List Nat) (a : Lin) :
     NegCoversRules (negRun A p a) := by
   rintro ⟨⟩ _ ρ ⟨σ, hA, hag⟩ hn
-  change a.negHolds (xAt p ρ) at hn
-  unfold Lin.negHolds at hn
-  cases hb : a.compl with
-  | none => rw [hb] at hn; exact hn.elim
-  | some b =>
-    rw [hb] at hn
-    exact (negRun A p a).rel_of_mem ⟨b, hb, rfl⟩ rfl hA hag (show b.holds (xAt p σ) from xAt_agree hag ▸ hn)
+  obtain ⟨b, hb, hn⟩ : a.negHolds (xAt p ρ) := hn
+  exact (negRun A p a).rel_of_mem ⟨b, hb, rfl⟩ rfl hA hag (show b.holds (xAt p σ) from xAt_agree hag ▸ hn)
 
 theorem atom_refComplete (A : Valuation → Prop) (p : List Nat) (a : Lin) :
     RefComplete (atomSpec A p a) :=
@@ -208,7 +245,8 @@ theorem probeRun_not_exact :
 theorem probeRun_not_covers : ¬ NegCoversRules (probeRun (fun _ => True) [0] (.le 0) 3) := by
   intro h
   have hn := h () trivial (vAt 5) (public_true _ _)
-    (show Lin.negHolds (.le 0) (xAt [0] (vAt 5)) by rw [xAt_vAt]; show 1 ≤ 5; decide)
+    (show Lin.negHolds (.le 0) (xAt [0] (vAt 5)) by
+      rw [xAt_vAt]; exact ⟨_, .head _, show 1 ≤ 5 by decide⟩)
   obtain ⟨_, ⟨n, hk, -, rfl⟩, -, -, σ, -, hag, hs⟩ := (probeRun _ _ _ _).rel_elim hn
   have : xAt [0] σ = n := hs
   rw [← xAt_agree hag, xAt_vAt] at this
@@ -400,7 +438,7 @@ theorem t5_bogus : ¬ Valid le1 true (eqRes 2) := fun h =>
 
 /-- T5, the answer survives: it holds at a valuation whose root is `0`. -/
 theorem t5_answer : t5.run.rel () (vAt 0) :=
-  t5.run.rel_of_mem (Or.inl (List.mem_singleton_self _)) rfl trivial (Interface.Agree.refl _ _)
+  t5.run.rel_of_mem (Or.inl (.head _)) rfl trivial (Interface.Agree.refl _ _)
     (xAt_vAt [0] 0)
 
 /-- T5, `x = 1` remains unknown: the remainder is not an answer, at a valuation whose root is `1`,
@@ -540,12 +578,12 @@ theorem t7_cut :
     rw [← xAt_agree hag, xAt_vAt] at this
     cases this
   have hneg : le3.negEv (vAt 5) () := show Lin.negHolds (.le 3) (xAt [0] (vAt 5)) by
-    rw [xAt_vAt]; show 4 ≤ 5; decide
+    rw [xAt_vAt]; exact ⟨_, .head _, show 4 ≤ 5 by decide⟩
   refine ⟨nofun, t7run.rel_of_mem rfl rfl trivial (Interface.Agree.refl _ _) (xAt_vAt [0] 7), ?_,
     hn5, hneg, ?_, fun h => hn5 (h () trivial (vAt 5) (public_true _ _) hneg)⟩
   · rintro _ rfl - σ - hs
     show Lin.negHolds (.le 3) (xAt [0] σ)
-    rw [show xAt [0] σ = 7 from hs]; show 4 ≤ 7; decide
+    rw [show xAt [0] σ = 7 from hs]; exact ⟨_, .head _, show 4 ≤ 7 by decide⟩
   · show ¬ xAt [0] (vAt 5) ≤ 3
     rw [xAt_vAt]; decide
 

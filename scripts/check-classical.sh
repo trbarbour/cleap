@@ -10,7 +10,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 # Migrated modules: every module of the verified runtime, all freed of Classical.choice by
-# step A1 (doc/reports/REPORT-A1.md), the generator's runtime support, and the source
+# step A1 (doc/reports/REPORT-A1-audit.md), the generator's runtime support, and the source
 # semantics of step S1. Listed by name,
 # never by pattern, so a new module joins only when someone marks it; each must exist.
 migrated=(
@@ -116,6 +116,8 @@ migrated=(
   # Step R1 (doc/TASK-R1.md): a declared rule table and the reply from one run.
   'Cleap/Bridge/NegTable.lean' 'Cleap/Bridge/NegTableGen.lean' 'Cleap/Bridge/R1Client.lean'
   'Cleap/Bridge/R1Tests.lean'
+  # Step A1 (doc/TASK-A1.md): absence by inversion, a library of rules.
+  'Cleap/Bridge/AbsRules.lean' 'Cleap/Bridge/AbsTests.lean'
 )
 
 pattern='(\bopen\s+Classical\b|(^|[^.[:alnum:]_])classical\b|\bClassical\.(byCases|em|choice)\b)'
