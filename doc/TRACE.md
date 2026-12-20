@@ -2301,6 +2301,22 @@ Follows `doc/REVIEW-G3-NEG4-G4-V14-V15-P14-E8.md`. Design text only; eight brief
 | Registration and rollback as two tests per elaborator; a client's view by name | D29, D42 | REPORT-E8 section 5; `doc/TASK-E9.md` |
 | Programs without keys in three classes; a search heuristic licenses no merging | Q24, L19 | REPORT-P14 F4; `doc/TASK-P15.md` |
 
+## 121. Step R1 (TASK-R1.md): one generated negative request, with an explanation that can be trusted
+
+Complete (R1.0 to R1.6); `doc/reports/REPORT-R1-NEG.md` (the brief's `REPORT-R1.md` is the earlier step R1's report). No claim statement changed; nothing renamed; `Unanswered.cut` removed.
+
+| Facility | Requirement | Evidence |
+| --- | --- | --- |
+| R1.1 (P1, A1): rules indexed by name; the checker's theorem names the rule; `AbsRule` by forgetting | D43 | `AbsRuleN`, `AbsRuleN.forget`, `absRule?_soundN`, `absRule?_sound` (`Cleap/Bridge/NEG4Absence.lean`); `NamedChecker`, `libChecker` (`Cleap/Bridge/NegTable.lean`) |
+| R1.1 (P2, A2): each rule reads only the interface, one lemma | D43 | `NegQuery.absRuleN_invariant`; `RuleSet.invariant` (`Cleap/Bridge/NegReply.lean`) |
+| R1.2 (P3, P4, A5): a declared table; the specification derived; the two claims generated and registered against the reply's run | D43, D41 | `Table`, `NegQuery.spec`, `rules`, `run`, `run_negSound`, `run_coversRules`; `Run.ofNegEv` (`KicsLean/NegCertified.lean`); `#logic_neg_table` (`Cleap/Bridge/NegTableGen.lean`); `#logic_neg_claims qa.negSpec` pinned (`Cleap/Bridge/R1Client.lean`) |
+| R1.3 (P5, P6, P9, P10, A3): the reply from a request and one run report; cuts beside the outcome, of that round by type; a witness for a certified reply | D43, D36 | `Request`, `RunReport`, `RunReport.cuts`, `Answer`, `Outcome`, `Explains`, `reply`, `certified_rel`, `excluded_noRule`, `noRule_true`, `noCertificate_true`, `reply_cuts`, `Answer.cuts_stage` |
+| R1.4 (P7, P8, A4): "no rule applies" only from an exact checker; "no certificate found" from an inexact one; exactness is not refutation completeness | D43 | `NamedChecker.exact`, `absRule?_exact`, `AbsRuleN.unique`, `onTable_noRule`; `a4` |
+| R1.5: the four faults, verbatim | D43 | T1 `swapped_not_indexed` and the pinned refusal; T2 `t2_typing`, `t2_foreign`; T3 `t3`; T6 `t6`, `t6_direct` (`Cleap/Bridge/R1Tests.lean`); T4 `t4_noRule`, `t4_excluded` |
+| R1.6: the client: the table and commands, no hand `Spec`, `RuleSet` or `NegReply` | D41 | `Cleap/Bridge/R1Client.lean`: `t5`, `t4`, `#logic_neg_show` pins; G4's hand replies removed (`Cleap/Bridge/G4Query.lean`) |
+| P11: registration and rollback for both commands | D29 | `#registration_check`, `#e8_rollback` in `R1Tests.lean` |
+| Axioms | L13 | Pins: at most `[propext, Quot.sound]` |
+
 ## 123. Step A1 (TASK-A1.md): absence by inversion, a library of rules; bounds with false and intervals
 
 Complete (A1.1 to A1.4); `doc/reports/REPORT-A1.md`. Indexed by a certificate tree (R1 not merged when the step began); NEG4's T7 pins follow the new translation.
