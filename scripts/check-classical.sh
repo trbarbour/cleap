@@ -148,6 +148,8 @@ migrated=(
   'Cleap/Bridge/M2Client.lean' 'Cleap/Bridge/M2Tests.lean'
   # Step R4 (doc/TASK-R4.md): every selection, computed result, generated witness.
   'Cleap/Bridge/R4Tests.lean' 'Cleap/Bridge/WitnessLaw.lean'
+  # Step M3 (doc/TASK-M3.md): a result that isn't the private variable.
+  'Cleap/Bridge/M3Client.lean' 'Cleap/Bridge/M3Tests.lean'
 )
 
 pattern='(\bopen\s+Classical\b|(^|[^.[:alnum:]_])classical\b|\bClassical\.(byCases|em|choice)\b)'
