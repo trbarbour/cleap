@@ -905,11 +905,11 @@ def emitKeys (units : Array Name) (plain : Option Name) (lifts : Array Name) :
           -- Step P17.2 (S3): only when both fail, and only for a group with a function parameter,
           -- its hypothesis over future frames, inside the group (never a promotion, S4: a group
           -- the older proof reaches keeps it).
-          -- All failing, the reason recorded is a fault or a limit met by any attempt, the first
-          -- (so a generator bug is never pinned as an ordinary limitation; Codex on PR 252), else
-          -- the fallback's (the statement before P16).
+          -- All failing, the reason recorded is a fault met by any attempt, else a limit, else the
+          -- fallback's (the statement before P16): a generator bug is never pinned as an ordinary
+          -- limitation, nor hidden behind a limit (Codex on PR 252).
           let final (ws : List String) : String :=
-            (ws.find? fun w => isGeneratorFault w || isResourceLimit w).getD whyFallback
+            (ws.find? isGeneratorFault <|> ws.find? isResourceLimit).getD whyFallback
           unless ← hasFunctionParam units do return some (final [whyGeneral, whyFallback])
           match ← attempt' (units[0]! ++ `keysCaptured) (keysGroup units .captured) with
           | none =>
