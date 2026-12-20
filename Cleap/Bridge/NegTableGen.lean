@@ -160,7 +160,6 @@ def runTable (q : Name) (rules : Array Name) (sup? : Option (Term × Term × Opt
   let named := match rc.kind with
     | .pair => [rc.ctx, rc.pub, rc.env, rc.body, rc.envReads, rc.pubTyped, rc.real, rc.realTyped,
         rc.realNodup, rc.envReal]
-    | .number => [rc.ctx, rc.pub, rc.body, rc.opened, rc.pubTyped]
     | .selection => [rc.ctx, rc.pubs, rc.body, rc.opened, rc.pubsTyped, rc.pubsNodup]
   for n in named do
     unless (← getEnv).contains n do
@@ -196,23 +195,6 @@ def runTable (q : Name) (rules : Array Name) (sup? : Option (Term × Term × Opt
              env_dec := fun _ => rfl, typed := $(ri rc.pubTyped),
              exhaustive := some ⟨Cleap.Bridge.Graph.pairB_exhaustive $(ri rc.pub)⟩ }))
       (bundle := true)
-  | .number =>
-    -- M1 (Fable's ruling): one free number at the public root, read by the number hole; the
-    -- evidence by `decide` and `rfl` (no joint readers exist to rebuild).
-    let realT ← `(Cleap.Bridge.PairEnvKit.Real.free (α := Cleap.Std.N.L)
-      Cleap.Bridge.PairEnvKit.Real.nil $(ri rc.pub))
-    let bT ← `(Cleap.Bridge.Graph.holeB Cleap.Std.N.L (a := .nat) $(ri rc.pub))
-    addGenDefT tableCmd (q ++ `negQuery)
-      (← `(Cleap.Bridge.NegTable.NegQuery [.nat] .nat))
-      (← `(Cleap.Bridge.NegTable.NegQuery.ofBinder
-           { S := $(ri rc.ctx), X := Cleap.Bridge.Graph.iface $(ri rc.pub),
-             env := fun _ σ => Cleap.Source.Env.cons (($bT).dec σ) Cleap.Source.Env.nil,
-             envReads := Cleap.Bridge.Graph.envReads_real $realT (by decide),
-             body := $(ri rc.body), real := $realT,
-             real_typed := by decide, real_nodup := by decide, env_real := fun _ => rfl,
-             b := $bT, env_dec := fun _ => rfl, typed := $(ri rc.pubTyped),
-             exhaustive := some ⟨Cleap.Bridge.Graph.holeB_exhaustive Cleap.Std.N.L $(ri rc.pub)⟩ }))
-      (bundle := true)
   | .selection =>
     -- M2 (Fable's ruling 1 on M2, Q2): the query from the selection and the opened body alone; the
     -- environment is the positive side's, so both read one graph record (N9).
@@ -245,7 +227,7 @@ def runTable (q : Name) (rules : Array Name) (sup? : Option (Term × Term × Opt
   addGenDefT tableCmd (q ++ `negSpec)
     (← match rc.kind with
       | .pair => `(KicsLean.Complement.Spec (Cleap.Source.Val (.pair .nat .nat)))
-      | .number | .selection => `(KicsLean.Complement.Spec (Cleap.Source.Val .nat)))
+      | .selection => `(KicsLean.Complement.Spec (Cleap.Source.Val .nat)))
     (← `($(id `negQuery).spec Cleap.Bridge.ValRule.libAV $(id `negTable))) (bundle := true)
   addGenDefT tableCmd (q ++ `negRules) (← `(Cleap.Bridge.NegReply.RuleSet $(id `negSpec)))
     (← `($(id `negQuery).rules Cleap.Bridge.ValRule.libAV $(id `negTable))) (bundle := true)
@@ -271,8 +253,6 @@ def runTable (q : Name) (rules : Array Name) (sup? : Option (Term × Term × Opt
       $(id `negTable) req rep)) (bundle := true)
   let recLine : MessageData := match rc.kind with
     | .pair => m!"read from the graph's record: {rc.env}, {rc.real} (the joint readers are not rebuilt)"
-    | .number => m!"read from the graph's record: one public number at {rc.pub}, of type {rc.pubTyped} \
-        (the realisation, one free number at that root, is derived here: no joint readers exist)"
     | .selection => m!"read from the graph's record: the selection {rc.pubs} and the opened body \
         {rc.body} (the query is built from them, NegQuery.ofNumSel: each public value on its root, \
         the environment the positive side's)"

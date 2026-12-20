@@ -9,9 +9,9 @@ doc/TASK-M2.md. The client is `Cleap/Bridge/M2Client.lean`; this module states F
 runs T1 to T8.
 
 * **T1 (M2.0).** Before M2 the negative table refused `between` ("number graph has no record"); the
-  number route now writes a selection record for two or more public numbers with a private unknown
-  (Fable's rulings 1 and 2 on M2). Two public numbers and no private unknown stay refused, with
-  step M1's message (the boundary, kept so that M1's tests are unchanged).
+  number route now writes a selection record for every non-empty selection (step R4.1; until then
+  only for two or more public numbers with a private unknown): two public numbers and no private
+  unknown are accepted.
 * **F1 (M2.1).** The generated positive statements, by name.
 * **F2 (M2.3).** A result exists iff `lo ≤ hi`; the certified absence at `(3, 1)`.
 * **F3 (M2.3).** At `(1, 3)`: 0 and 4 excluded; 1, 2, 3 covered.
@@ -211,17 +211,14 @@ example : True :=
   let _ := between.replyAny (Request.any (.ofNat 2) : AnyRequest Cleap.Bridge.M1Client.bounded.negQuery.body) full
   trivial
 
-/-! ## T1: the boundary (two public numbers, no private unknown: no selection record) -/
+/-! ## T1: two public numbers and no private unknown, accepted since step R4.1 -/
 
 @[logic] def noPriv : N := let lo : N := free; let hi : N := free; atom!(lo ≤ hi) &> hi
 
 #guard_msgs (drop info) in
 #logic_graph noPriv public lo hi
 
-/--
-error: #logic_neg_table: `Cleap.Bridge.M2Tests.noPriv`'s number graph has no record: the negative request reads one public number, the query's first leading unknown and its only public binder (step M1), or one public pair (step G4)
--/
-#guard_msgs in
+#guard_msgs (drop info) in
 #logic_neg_table noPriv rules [letFree]
 
 /-! ## T8: the replies, verbatim -/

@@ -328,7 +328,7 @@ theorem succFree_evidence_sound (v : Val .nat) :
 @[logic] def g1bare : N := let x : N := free; N.succ x
 
 /--
-error: #logic_graph: name the public binders: `#logic_graph Cleap.Bridge.G1Query.g1bare public x …`, each one of the leading unknowns [x] (position decides nothing)
+error: #logic_graph: name the public binders: `#logic_graph Cleap.Bridge.G1Query.g1bare public x …`, each one of the leading unknowns [x] (position decides nothing); a request with no public binder is a closed request, which this command does not serve
 -/
 #guard_msgs in
 #logic_graph g1bare

@@ -184,6 +184,7 @@ def exampleModules : List Entry := [
     (`Cleap.Bridge.R1Tests, "the tests of step R1 (T1-T3, T6, refusals, registration, rollback)"),
     (`Cleap.Bridge.R2Tests, "the tests of step R2 (T1-T8, C3 for the generated query)"),
     (`Cleap.Bridge.R3Tests, "the tests of step R3 (T1-T7): a request says which question it asks"),
+    (`Cleap.Bridge.R4Tests, "the tests of step R4 (T1, T2, T7, A1): every selection, one route"),
     (`Cleap.Bridge.ReadSetTerm, ""),
     (`Cleap.Bridge.ReadingDiagnosticsTests, ""),
     (`Cleap.Bridge.ReadingTests, ""),

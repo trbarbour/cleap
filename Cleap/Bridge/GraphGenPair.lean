@@ -60,12 +60,11 @@ def recordRoute (q : Name) (r : GraphRoute) : CoreM Unit :=
 def routeOf? (q : Name) : CoreM (Option GraphRoute) :=
   return Cleap.Meta.findIn graphRouteExt (← getEnv) q
 
-/-- **What a graph record's public input is** (step M1): one public pair (the joint route, G4), or
-one public number, the query's first leading unknown (the number route); since step M2, any other
-selection of public numbers (`selection`: the record names the selection and the opened body). -/
+/-- **What a graph record's public input is**: one public pair (the joint route, G4), or a non-empty
+selection of public numbers (`selection`, steps M2 and R4: the record names the selection and the
+opened body; step M1's one-number record is served by it since step R4.2). -/
 inductive RecordKind where
   | pair
-  | number
   | selection
   deriving Inhabited, BEq, Repr
 
@@ -116,15 +115,8 @@ def pairRecord (q : Name) : GraphRecord :=
     envReads := q ++ `envReads, pubTyped := q ++ `pubTyped, real := q ++ `real,
     realTyped := q ++ `realTyped, realNodup := q ++ `realNodup, envReal := q ++ `envReal }
 
-/-- The record `#logic_graph` writes for `q`'s one public number (step M1): the meaning fields name
-the number route's declarations; the realisation is derived by the consumer. -/
-def numberRecord (q : Name) : GraphRecord :=
-  { ctx := q ++ `ctx, pub := q ++ `pub, env := .anonymous, body := q ++ `body, opened := q ++ `opened,
-    envReads := .anonymous, pubTyped := q ++ `pubTyped, real := .anonymous,
-    realTyped := .anonymous, realNodup := .anonymous, envReal := .anonymous, kind := .number }
-
-/-- The record `#logic_graph` writes for a selection of public numbers other than step M1's
-(step M2; Fable's ruling 1 on M2, Q2): the selection and the opened body, from which the negative
+/-- The record `#logic_graph` writes for a non-empty selection of public numbers (steps M2, R4.1;
+Fable's ruling 1 on M2, Q2): the selection and the opened body, from which the negative
 request builds its query (`NegQuery.ofNumSel`); no realisation is named. -/
 def selectionRecord (q : Name) : GraphRecord :=
   { ctx := q ++ `ctx, pub := .anonymous, env := .anonymous, body := q ++ `body,
@@ -927,16 +919,9 @@ def elabLogicGraph : Command.CommandElab := fun stx => do
     | none => atomically do
         let m ← runGraph q xs
         recordRoute q .numbers
-        -- M1 (Fable's ruling): one public number, the first leading unknown, has a record;
-        -- M2 (Fable's rulings 1 and 2 on M2): two or more public numbers with at least one private
-        -- unknown have a selection record. Other shapes have none, as before M2 (step M1's tests
-        -- pin their refusal, T7).
-        let named ← publicPositions q xs
-        if named matches [(_, 0)] then
-          writeRecord q (numberRecord q)
-        else if named.length ≥ 2 &&
-            (← leadingUnknowns q).size > named.length then
-          writeRecord q (selectionRecord q)
+        -- R4.1 (S1; Fable's ruling 1 on R4): every non-empty selection of public numbers has a
+        -- selection record (the syntax requires at least one public name).
+        writeRecord q (selectionRecord q)
         pure m
 
 /-- `#logic_graph_sound q`, on the route of `q`'s graph. -/

@@ -164,6 +164,7 @@ import Cleap.Bridge.R1Client
 import Cleap.Bridge.R1Tests
 import Cleap.Bridge.R2Tests
 import Cleap.Bridge.R3Tests
+import Cleap.Bridge.R4Tests
 import Cleap.Bridge.ReadSetTerm
 import Cleap.Bridge.ReadingDiagnosticsTests
 import Cleap.Bridge.ReadingTests

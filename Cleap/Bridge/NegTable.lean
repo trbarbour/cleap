@@ -1550,4 +1550,108 @@ theorem AnyAnswer.toValue_isSome {ans : AnyAnswer ck q tbl req β rep} :
 
 end A1
 
+/-! ## A1 (iv) of step R4 (S4): a reply reads only the input's environment and the body
+
+Two queries over one body give equal statuses at every request: the status is a function of the
+checker, the table, the input's environment, the body and the request (`statusAt`, `anyStatusAt`),
+and of whether the representation has B10's capability. So the single-number route on the general
+one (step R4.2) changes no reply. -/
+
+/-- The status of a value reply, as a function of the checker, the table, the input's environment,
+the body and the request's fields. -/
+def statusAt {Γ : Ctx} {a : Ty} {L : RuleLib} (ck : TableChecker L) (tbl : Table L.Root)
+    (e : Env Γ) (body : Tm Γ a) (v : Val a) (direct listAll : Bool) : Status L.Cert :=
+  match ck.check tbl e body v with
+  | some c => .certified c (listingOf listAll ck.listExact (if listAll then ck.listAll tbl e body v else []))
+  | none =>
+    if ck.exactAt tbl e body v then (if direct then .excluded else .noRule)
+    else (if direct then .excludedUnknown else .noCertificate)
+
+theorem replyAt_status {Γ : Ctx} {a : Ty} {L : RuleLib} (ck : TableChecker L) (q : NegQuery Γ a)
+    (tbl : Table L.Root) (req : Request q.body) (ρ : Valuation) (hin : q.env 0 ρ = Inp.env req.input) :
+    (replyAt ck q tbl req ρ hin).status =
+      statusAt ck tbl (Inp.env req.input) q.body req.v req.direct.isSome req.listAll := by
+  unfold replyAt statusAt
+  split
+  · rename_i c hc
+    simp only [Explained.status, listing, hc]
+  · rename_i hc
+    simp only [hc]
+    split
+    · split <;> rename_i hd <;> simp only [if_true, hd, Option.isSome] <;> rfl
+    · split <;> rename_i hd <;> simp only [hd, Option.isSome] <;> rfl
+
+/-- The status of an absence reply, as a function of the checker, the table, the input's
+environment, the body and the supplied witness's value. -/
+def anyStatusAt {Γ : Ctx} {a : Ty} {L : RuleLib} (ck : TableChecker L) (tbl : Table L.Root)
+    (e : Env Γ) (body : Tm Γ a) (w : Option (Val a)) : AnyStatus L.Cert (Val a) :=
+  match w with
+  | some v => .hasResult v
+  | none =>
+    match ck.absent tbl e body with
+    | some c => .absent c
+    | none => if ck.absentExact tbl e body then .noRule else .noCertificate
+
+theorem replyAnyAt_status {Γ : Ctx} {a : Ty} {L : RuleLib} (ck : TableChecker L) (q : NegQuery Γ a)
+    (tbl : Table L.Root) (req : AnyRequest q.body) (ρ : Valuation) :
+    (replyAnyAt ck q tbl req ρ).status =
+      anyStatusAt ck tbl (Inp.env req.input) q.body (req.witness.map (·.v)) := by
+  unfold replyAnyAt anyStatusAt
+  split
+  · rename_i w hw; simp only [hw, Option.map_some, AnyExplained.status]
+  · rename_i hw
+    simp only [hw, Option.map_none]
+    split
+    · rename_i c hc; simp only [hc, AnyExplained.status]
+    · rename_i hc
+      simp only [hc]
+      split <;> rename_i hx <;> simp only [AnyExplained.status] <;> rfl
+
+section StatusEq
+
+variable {Γ : Ctx} {a : Ty} {L : RuleLib} (ck : TableChecker L) (tbl : Table L.Root)
+  (q q' : NegQuery Γ a) (h : q'.body = q.body)
+  {α β : Type} [KicsLean.NonDet α] [KicsLean.Normalize α] [KicsLean.Semantics α β]
+  [KicsLean.Simulates α β] [KicsLean.TermTyping α β] [KicsLean.BranchTerm α β]
+  {P P' : Program α}
+
+/-- **A1 (iv), value requests**: two queries over one body, both with or both without B10's
+capability, give equal statuses at every request and any two runs. -/
+theorem reply_status_eq (hx : q.exhaustive.isSome = q'.exhaustive.isSome) (req : Request q.body) (rep : RunReport q.S P) (rep' : RunReport q'.S P') :
+    (reply ck q tbl req (β := β) rep).outcome.status =
+      (reply ck q' tbl (h ▸ req) (β := β) rep').outcome.status := by
+  obtain ⟨S', X', env', er', body', canon', cd', ce', ex'⟩ := q'
+  dsimp only at h hx rep' ⊢
+  subst h
+  unfold reply replyG
+  by_cases hu : Inp.Total req.input
+  · simp only [hu, dite_true, OutcomeG.status, HasStatus.status, replyAt_status]
+  · simp only [hu, dite_false, OutcomeG.status]
+    cases h1 : q.exhaustive <;> cases h2 : ex' <;> simp_all <;> rfl
+
+/-- **A1 (iv), absence requests**: the same for `replyAny`. -/
+theorem replyAny_status_eq (hx : q.exhaustive.isSome = q'.exhaustive.isSome)
+    (req : AnyRequest q.body) (rep : RunReport q.S P)
+    (rep' : RunReport q'.S P') :
+    (replyAny ck q tbl req (β := β) rep).outcome.status =
+      (replyAny ck q' tbl (h ▸ req) (β := β) rep').outcome.status := by
+  obtain ⟨S', X', env', er', body', canon', cd', ce', ex'⟩ := q'
+  dsimp only at h hx rep' ⊢
+  subst h
+  unfold replyAny replyG
+  by_cases hu : Inp.Total req.input
+  · simp only [hu, dite_true, OutcomeG.status, HasStatus.status, replyAnyAt_status]
+  · simp only [hu, dite_false, OutcomeG.status]
+    cases h1 : q.exhaustive <;> cases h2 : ex' <;> simp_all <;> rfl
+
+include h in
+/-- **A1 (iv), the specification**: where the two environments agree on the domain, the declared
+negative evidence (hence the specification's relation) is the same there. -/
+theorem tableEv_congr (henv : ∀ ρ, q.dom ρ → q.env 0 ρ = q'.env 0 ρ) {ρ : Valuation}
+    (hρ : q.dom ρ) (v : Val a) : q.tableEv L tbl ρ v ↔ q'.tableEv L tbl ρ v := by
+  unfold NegQuery.tableEv
+  rw [henv ρ hρ, h]
+
+end StatusEq
+
 end Cleap.Bridge.NegTable
