@@ -884,7 +884,9 @@ def emitKeys (units : Array Name) (plain : Option Name) (lifts : Array Name) :
       -- parameter, at a fixed frame; a lambda capturing a frame value), the reason names it, in
       -- the fixed-parameter class.
       pure <| r.map fun why => Id.run do
-        if isGeneratorFault why || isResourceLimit why || isFixedFrameLimit why then return why
+        -- Only a walk failure: a dependent's reason (a callee without keys, `predCallees`), a
+        -- type without key lemmas, a fault or a limit keeps its own cause (Codex on PR 252).
+        unless why.startsWith "cleap_keys:" do return why
         let some v := env.find? l |>.bind (·.value?) | return why
         let some c := v.getUsedConstants.find? fun c =>
             ((keysFormExt.getState env).find? c).any (·.form == .captured) | return why
@@ -903,14 +905,18 @@ def emitKeys (units : Array Name) (plain : Option Name) (lifts : Array Name) :
           -- Step P17.2 (S3): only when both fail, and only for a group with a function parameter,
           -- its hypothesis over future frames, inside the group (never a promotion, S4: a group
           -- the older proof reaches keeps it).
-          unless ← hasFunctionParam units do return some whyFallback
+          -- All failing, the reason recorded is a fault or a limit met by any attempt, the first
+          -- (so a generator bug is never pinned as an ordinary limitation; Codex on PR 252), else
+          -- the fallback's (the statement before P16).
+          let final (ws : List String) : String :=
+            (ws.find? fun w => isGeneratorFault w || isResourceLimit w).getD whyFallback
+          unless ← hasFunctionParam units do return some (final [whyGeneral, whyFallback])
           match ← attempt' (units[0]! ++ `keysCaptured) (keysGroup units .captured) with
           | none =>
             recordForm { form := .captured, earlier := #[whyGeneral, whyFallback],
                          extended := usedExtension (← getEnv) (units[0]! ++ `G_keys_all) }
             pure none
-          -- All failing, the reason recorded is the fallback's (the statement before P16).
-          | some _ => pure (some whyFallback)
+          | some whyCaptured => pure (some (final [whyGeneral, whyFallback, whyCaptured]))
   if let some why := why? then record why; return
   -- The query's premise; its failure (no `DemandBound` for the type) costs only `keyCons`.
   if let some l := plain then

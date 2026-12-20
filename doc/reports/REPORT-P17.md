@@ -23,10 +23,10 @@ No `u.L.keys`, `q.keyCons`, plain `f.L.keys` or `u.G.keys` statement of a progra
 | S1, vacuous | Done as a lemma: `KeyS.of_occupied`, a frame occupying the region makes `KeyS` true of every term. Not a per-program fact (Fable) | `KicsLean/KeyShape.lean`; example in `P17Tests` |
 | S2, T3 | Done. `tagReason` prefixes the reason where it is caught: `resource limit: ` (heartbeats, recursion depth), `key generator fault: ` (a kernel rejection, an injected failure, a broken invariant); `keysGapLocal` tests these first. Checked: a heartbeat exception does reach `Atomic.attempt`'s `catch` | `lim` (`P17Tests`, `cleap.test.keysMaxHeartbeats`), `flt` (`Cleap/Tests/P17Fault.lean`, a fixture, because the coverage check fails on a fault elsewhere) |
 | P17.2, S3, G1 | Done. Attempt order: future frames, fallback, then (only for a group with a function parameter) captured. Captured: the unit's function parameters and the knot's function arguments carry `∀ K', FrameExt K₀ K' → …`; the fuel wrapper is stated the same way. `FrameExt.comp` lets the walk give a parameter's hypothesis to a call at a later frame | `rf` (G1, `rf.L.keys` stated in `P17Tests`), `rfr` |
-| S3, caller check | Done. A caller of a captured-form group that can't give the hypothesis gets a reason in the fixed-parameter class: "… a caller of `rf.L` cannot give its captured parameter's hypothesis over future frames" | `useRf` (lambda: keys), `wrap` (its own parameter: none) |
+| S3, caller check | Done. A caller of a captured-form group whose walk fails gets a reason in the fixed-parameter class: "… a caller of `rf.L` cannot give its captured parameter's hypothesis over future frames"; any other reason (a callee without keys, a fault) is kept | `useRf` (lambda: keys), `wrap` (its own parameter: none), `useBoth` (stays dependent) |
 | S4, T1 | Done. `m6.M1` stays fallback, `G.keys` without `FrameExt`; `stronger_unavailable` (via P16's `kQ`) | `P17Tests` |
 | S5, T2 | Done. `free_region_substantive` (the region `under [5]` free at the extension by `gA`, where `kQ_not_general` bites), `rfr` and `rfrLast` (both discovery orders, `f` after `y` and `add y y`) | `P17Tests` |
-| Retry (E9) | Done. A failure injected into `rfInj.keysCaptured` leaves nothing; the attempt run again under the same names succeeds | `P17Tests` |
+| Retry (E9) | Done. A failure injected into `rfInj.keysCaptured` leaves nothing and is recorded as a generator fault (a fault or limit in any attempt wins over the fallback's ordinary reason); the attempt run again under the same names succeeds | `Cleap/Tests/P17Fault.lean` |
 | P17.3, S6, S7 | Done. Per module `Audit/pins/keys/M.pin`, one line per local fact; dependents recomputed by `lake exe coverage`, which fails count-free on a chain ending at no local fact and on a generator fault, and prints the table and the forms | `Audit/Coverage.lean`; `P15Inventory` (verdict only) |
 | T4 | Done, pure: the caller's class follows the callee's fact; the caller module's pin is the same text | `P17Tests` T4 |
 | T5 | Done: a hermetic scripted merge | `scripts/test-checks.sh` §12 |
@@ -41,10 +41,10 @@ No `u.L.keys`, `q.keyCons`, plain `f.L.keys` or `u.G.keys` statement of a progra
 | --- | --- | --- |
 | all | 195 | 198 |
 | inapplicable | 87 | 87 |
-| missing proof | 67 (with other evidence 9, none 58) | 70 (12, 58) |
-| dependent | 41 | 41 |
+| missing proof | 67 (with other evidence 9, none 58) | 69 (11, 58) |
+| dependent | 41 | 42 |
 
-Causes of the change: three fixtures added, all in `P17Tests`: `lim` (a resource limit), `wrap` and `rfInj` (a continuation hypothesis at a fixed frame). The new programs with keys (`rf`, `useRf`, `rfr`, `rfrLast`, form captured or fixed) were never in the inventory. No existing program gained or lost keys. These numbers say nothing about how many programs needed a rule; K4 stays open.
+Causes of the change: three fixtures added, all in `P17Tests`: `lim` (a resource limit), `wrap` (a continuation hypothesis at a fixed frame) and `useBoth` (dependent on `lim`). The fixture module `P17Fault` (two generator faults) is outside the main environment. The new programs with keys (`rf`, `useRf`, `rfr`, `rfrLast`, form captured or fixed) were never in the inventory. No existing program gained or lost keys. These numbers say nothing about how many programs needed a rule; K4 stays open.
 
 Forms after the change: fixed frame 518, future frames 61 (1 using an extension), fallback 66, captured 3 (all using one).
 

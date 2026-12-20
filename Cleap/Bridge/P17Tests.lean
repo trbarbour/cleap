@@ -28,8 +28,8 @@ doc/TASK-P17.md T1–T6 and G1. Test module.
 * **T5.** In `scripts/test-checks.sh` (§12): a scripted merge of two branches' pins.
 * **T6.** `twinOne`, `twinTwo` and the raw term with one key and two payloads: unchanged
   (`Cleap.Bridge.P15Tests`, built unchanged).
-* **Retry.** A failure injected into the captured attempt (`rfInj.keysCaptured`) leaves nothing,
-  and the attempt run again under the same names succeeds.
+* **Retry.** In the fixture `Cleap.Tests.P17Fault`: a failure injected into the captured attempt
+  leaves nothing and is recorded as a generator fault; run again under the same names, it succeeds.
 -/
 
 namespace Cleap.Bridge.P17Tests
@@ -179,6 +179,14 @@ run_cmd do
   unless isResourceLimit wl && !isGeneratorFault wl && !isFixedFrameLimit wl do
     throwError "T3: lim's message {wl}"
 
+/-- A caller of the captured-form `rf` that also calls `lim`, which has no keys: it stays dependent
+on `lim` (the caller check renames only a walk failure; Codex on PR 252). -/
+@[logic] def useBoth (x : N) : N := add (rf (fun z => add z z) x) (lim x)
+
+run_cmd do
+  let (g, _) ← gapOf ``useBoth.L
+  unless g == .dependent do throwError "S3: useBoth is not dependent"
+
 /-! ## T4: a callee that gains keys (S6) -/
 
 /-- The callee `c` (module `A`) has no keys; `f` (module `B`) calls it. -/
@@ -216,27 +224,5 @@ def factsOrphan : Array KeysFact :=
 #guard (keysPinTable factsOrphan).isEmpty
 #guard (keysChainGaps (keysClassify factsOrphan)).size == 1
 #guard (keysChainGaps (keysClassify factsBefore)).isEmpty
-
-/-! ## The retry: a failure injected into the captured attempt -/
-
-set_option cleap.test.injectFailureAt "Cleap.Bridge.P17Tests.rfInj.keysCaptured" in
-/-- `rf` with a failure injected into its captured attempt: rolled back, no keys. -/
-@[logic] def rfInj (f : N → N) : N → N
-  | .zero => .zero
-  | .succ k => let y : N := atom!(1 ≤ k) &> k; f (add y y)
-
-run_cmd do
-  let env ← getEnv
-  let u := `Cleap.Bridge.P17Tests.rfInj
-  if env.contains (u ++ `G_keys_all) || env.contains (u ++ `L ++ `keys) ||
-      (keysExt.getState env).contains (u ++ `L) then
-    throwError "retry: the injected captured attempt left a declaration"
-  -- Run again under the same names, without injection: it succeeds (and is discarded, so the
-  -- module's records stay those of the injected run).
-  withoutModifyingEnv do
-    emitKeys #[u] none #[u ++ `L]
-    let env ← getEnv
-    unless env.contains (u ++ `L ++ `keys) && (formOf env (u ++ `L)).any (·.form == .captured) do
-      throwError "retry: the captured attempt failed under the same names"
 
 end Cleap.Bridge.P17Tests
