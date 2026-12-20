@@ -1067,6 +1067,22 @@ def showArgs (g w : Array Expr) : MetaM (MessageData × MessageData) := do
     if fg.pretty != fw.pretty then return (.ofFormat fg, .ofFormat fw)
   return (.ofFormat (← render id g), .ofFormat (← render id w))
 
+/-- Why two statements can't be compared role by role (W6 of doc/TASK-E9.md): the theorem's type
+is not an application of a constant; the two have different heads; or one head is applied to
+different numbers of arguments. -/
+inductive StmtMismatch where
+  | noHead
+  | heads (got : Name) (want : Option Name)
+  | arity (head : Name) (got want : Nat)
+  deriving Inhabited, BEq, Repr
+
+/-- The line that says why the roles of two statements couldn't be recovered. -/
+def StmtMismatch.describe : StmtMismatch → MessageData
+  | .noHead => m!"the theorem's type is not an application of a constant"
+  | .heads g (some w) => m!"the statements have different heads: `{g}` in the theorem's type, `{w}` rebuilt here"
+  | .heads g none => m!"the statements have different heads: `{g}` in the theorem's type, and the one rebuilt here is not an application of a constant"
+  | .arity h g w => m!"the statements apply the head `{h}` to different numbers of arguments: {g} in the theorem's type, {w} rebuilt here"
+
 /-- **Which parts of two statements differ, read from the theorem's own type** (E8.4, H6 of
 doc/TASK-E8.md; step B8, C2). `got` is the type of the theorem already checked (a registration, a
 derived claim), `want` the statement rebuilt here from the query and the instances selected here.
@@ -1074,14 +1090,17 @@ When both apply one head to the same number of arguments, every role whose argum
 definitionally equal is named, with those of its arguments that differ in `got` beside those in `want`. The roles are
 `roles` when given (groups of argument positions), else one per argument, named by the head's
 binder. Diagnostic only: whether a statement is accepted is decided by comparing the whole
-statements, never by this. `none` when the two are not applications of one head, the same number
-of times (the roles can't then be recovered from the type). -/
+statements, never by this. An error when the two are not applications of one head, the same number
+of times (the roles can't then be recovered from the type), saying which (W6 of doc/TASK-E9.md). -/
 def statementDiff (got want : Expr) (roles? : Option (List (String × List Nat)) := none) :
-    MetaM (Option (List (String × MessageData × MessageData))) := do
+    MetaM (Except StmtMismatch (List (String × MessageData × MessageData))) := do
   let g := got.consumeMData
   let w := want.consumeMData
-  let some h := g.getAppFn.constName? | return none
-  unless w.isAppOf h && g.getAppNumArgs == w.getAppNumArgs do return none
+  let some h := g.getAppFn.consumeMData.constName? | return .error .noHead
+  unless w.getAppFn.consumeMData.isConstOf h do
+    return .error (.heads h w.getAppFn.consumeMData.constName?)
+  unless g.getAppNumArgs == w.getAppNumArgs do
+    return .error (.arity h g.getAppNumArgs w.getAppNumArgs)
   let ga := g.getAppArgs
   let wa := w.getAppArgs
   let roles ← match roles? with
@@ -1101,7 +1120,7 @@ def statementDiff (got want : Expr) (roles? : Option (List (String × List Nat))
     unless ds.isEmpty do
       let (sg, sw) ← showArgs (ds.toArray.map (ga[·]!)) (ds.toArray.map (wa[·]!))
       out := out ++ [(label, sg, sw)]
-  return some out
+  return .ok out
 
 /-- The parts of a joint source statement that differ (`statementDiff` with the roles of
 `SourceLevelA`), by name only; `none` when either is not a `SourceLevelA` application of eight
@@ -1110,19 +1129,22 @@ def sourceLevelADiff (got want : Expr) : MetaM (Option (List String)) := do
   unless got.consumeMData.isAppOfArity `Cleap.Bridge.SourceLevelA 8 &&
       want.consumeMData.isAppOfArity `Cleap.Bridge.SourceLevelA 8 do
     return none
-  return (← statementDiff got want sourceLevelARoles).map (·.map (·.1))
+  return (← statementDiff got want sourceLevelARoles).toOption.map (·.map (·.1))
 
 /-- **The lines a refusal adds when a statement differs from the one rebuilt here** (E8.4, H6, H7):
 which parts differ, each with its arguments in the theorem's type (`got`) beside the ones rebuilt
 here (`want`). Where an encoding or an instance differs, the line says that two that agree as
 functions still differ, and that a transport theorem is the way across: nothing is transported
-automatically. Empty when the parts can't be recovered from the type. -/
+automatically. When the parts can't be recovered from the type, the line says why (different heads,
+or different numbers of arguments) and shows the theorem's whole type; the caller shows the whole
+statement rebuilt here (W6 of doc/TASK-E9.md). -/
 def statementDiffLines (got want : Expr) (roles? : Option (List (String × List Nat)) := none) :
     MetaM MessageData := do
   match ← statementDiff got want roles? with
-  | none => return m!""
-  | some [] => return m!"\ndiffers in: no single component (the statements differ as a whole)"
-  | some ds =>
+  | .error why =>
+    return m!"\nthe parts can't be compared: {why.describe}; the theorem's whole type:{indentExpr got}"
+  | .ok [] => return m!"\ndiffers in: no single component (the statements differ as a whole)"
+  | .ok ds =>
     let mut msg := m!"\ndiffers in: {", ".intercalate (ds.map (·.1))}"
     for (label, g, w) in ds do
       msg := msg ++ m!"\n{label}, in the theorem's type:{indentD g}\nand rebuilt here:{indentD w}"
