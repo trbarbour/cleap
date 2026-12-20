@@ -69,6 +69,7 @@ import Cleap.Bridge.G4Query
 import Cleap.Bridge.R1Tests
 import Cleap.Bridge.R2Tests
 import Cleap.Bridge.M1Tests
+import Cleap.Bridge.R3Tests
 import Cleap.Bridge.G5Query
 import Cleap.Bridge.G5Pair
 import Cleap.Bridge.G6Tests
