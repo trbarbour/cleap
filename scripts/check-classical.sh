@@ -123,6 +123,8 @@ migrated=(
   'Cleap/Bridge/R1Tests.lean'
   # Step A1 (doc/TASK-A1.md): absence by inversion, a library of rules.
   'Cleap/Bridge/AbsRules.lean' 'Cleap/Bridge/AbsTests.lean'
+  # Step A2 (doc/TASK-A2.md): a case split, projections through bindings, two private unknowns.
+  'Cleap/Bridge/AbsCases.lean' 'Cleap/Bridge/AbsCasesTests.lean'
 )
 
 pattern='(\bopen\s+Classical\b|(^|[^.[:alnum:]_])classical\b|\bClassical\.(byCases|em|choice)\b)'
