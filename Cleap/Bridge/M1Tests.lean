@@ -325,7 +325,7 @@ a table selects roots: subproofs come from the library's rules ([guardAtom,
  parity,
  valueGuard,
  outsideImage]), enabled or not
-checker: the extended library's search, directed by the enabled roots in table order (step A4); exact for the table at an input where every enabled root's search is (guardAtom, guardProjAtom, guardProj, fail, guardJoint, letFree, valueGuard, outsideImage)
+checker: the extended library's search, directed by the enabled roots in table order (step A4); exact for the table at an input where every enabled root's search is (guardAtom, guardProjAtom, guardProj, fail, guardJoint, letFree, valueGuard, outsideImage; freeN where every peeled body has at most two leading atoms, step A5); a reply names the enabled searches not exact at its input
 read from the graph's record: the selection Cleap.Bridge.M1Tests.regB.pubs and the opened body Cleap.Bridge.M1Tests.regB.body (the query is built from them, NegQuery.ofNumSel: each public value on its root, the environment the positive side's)
 witness: Cleap.Bridge.M1Tests.regB.witness?, generated from the source's selection law (the lower endpoint of the private unknown's interval, checked), passed to Cleap.Bridge.M1Tests.regB.replyAny after a supplied one; Cleap.Bridge.M1Tests.regB.witness?_complete: at a total input it returns nothing exactly when there is no result
 claims: Cleap.Bridge.M1Tests.regB.negSound (negSound), Cleap.Bridge.M1Tests.regB.negCoversRules (coversRules), registered against Cleap.Bridge.M1Tests.regB.negSpec, about the run Cleap.Bridge.M1Tests.regB.negRun; refComplete is not registered (not proved for this table)

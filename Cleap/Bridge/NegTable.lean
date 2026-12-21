@@ -278,6 +278,24 @@ structure TableChecker (L : RuleLib) where
   absent_exact : ∀ {Γ : Ctx} {a : Ty} {tbl : Table L.Root} {ρ : Env Γ} {e : Tm Γ a},
     absentExact tbl ρ e = true → absent tbl ρ e = none →
       ∀ c, L.root c ∈ tbl.names → L.scope (L.root c) = .noResult → ¬ ∀ v, L.Adm c ρ e v
+  /-- The checker's name, as a reply names it (step A5, Z2). -/
+  name : String := "a supplied checker"
+  /-- **Z2, the searches inexact at this input** (step A5): where the checker decides its knowledge
+  root by root, the enabled roots whose search is not exact here; `none` where it does not report
+  them. Derived from the same decisions as `exactAt` (`gaps_spec`). -/
+  gaps : {Γ : Ctx} → {a : Ty} → Table L.Root → Env Γ → Tm Γ a → Val a → Option (List L.Root) :=
+    fun _ _ _ _ => none
+  gaps_spec : ∀ {Γ : Ctx} {a : Ty} {tbl : Table L.Root} {ρ : Env Γ} {e : Tm Γ a} {v : Val a}
+    {rs : List L.Root}, gaps tbl ρ e v = some rs →
+      (∀ r ∈ rs, r ∈ tbl.names) ∧ (exactAt tbl ρ e v = true ↔ rs = []) := by
+        intro _ _ _ _ _ _ _ h; exact nomatch h
+  /-- **Z2 for the absence search**: the enabled roots whose absence search is not exact here. -/
+  absGaps : {Γ : Ctx} → {a : Ty} → Table L.Root → Env Γ → Tm Γ a → Option (List L.Root) :=
+    fun _ _ _ => none
+  absGaps_spec : ∀ {Γ : Ctx} {a : Ty} {tbl : Table L.Root} {ρ : Env Γ} {e : Tm Γ a}
+    {rs : List L.Root}, absGaps tbl ρ e = some rs →
+      (∀ r ∈ rs, r ∈ tbl.names) ∧ (absentExact tbl ρ e = true ↔ rs = []) := by
+        intro _ _ _ _ _ _ h; exact nomatch h
 
 /-- **The library's table checker** (B5, B4): the table search `searchT` (the roots in table order,
 the first with an admissible certificate), exact at every input; all names by `listT`, exact. -/
@@ -492,6 +510,8 @@ never one global search filtered by root (T1). -/
 (`find`), and a value-free absence certificate with that root (`abs`), each sound; where the flag
 says so, each is exact for that root at that input. -/
 structure RootSearch (L : RuleLib) where
+  /-- The search's name, as a reply names it (step A5, Z2). -/
+  name : String := "a search by root"
   find : {Γ : Ctx} → {a : Ty} → L.Root → Env Γ → Tm Γ a → Val a → Option L.Cert
   find_sound : ∀ {Γ : Ctx} {a : Ty} {r : L.Root} {ρ : Env Γ} {e : Tm Γ a} {v : Val a} {c : L.Cert},
     find r ρ e v = some c → L.root c = r ∧ L.Adm c ρ e v
@@ -510,6 +530,7 @@ structure RootSearch (L : RuleLib) where
 
 /-- A checker by root is a search by root, exact everywhere. -/
 def RootChecker.toSearch {L : RuleLib} (rc : RootChecker L) : RootSearch L where
+  name := "an exact checker by root"
   find := rc.find
   find_sound := rc.find_sound
   findExact _ _ _ _ := true
@@ -529,6 +550,20 @@ def RootChecker.toSearch {L : RuleLib} (rc : RootChecker L) : RootSearch L where
 theorem all_mem {R : Type} {p : R → Bool} {l : List R} (h : l.all p = true) {r : R} (hr : r ∈ l) :
     p r = true :=
   List.all_eq_true.mp h r hr
+
+/-- **Z2's law for a checker by root**: every root's search is exact iff no root is left out. -/
+theorem gaps_iff {R : Type} {p : R → Bool} (l : List R) : l.all p = true ↔ l.filter (!p ·) = [] := by
+  induction l with
+  | nil => exact ⟨fun _ => rfl, fun _ => rfl⟩
+  | cons x xs ih =>
+    cases hx : p x with
+    | true =>
+      simp only [List.all_cons, hx, Bool.true_and, List.filter_cons, Bool.not_true,
+        Bool.false_eq_true, if_false]
+      exact ih
+    | false =>
+      simp only [List.all_cons, hx, Bool.false_and, List.filter_cons, Bool.not_false, if_true,
+        Bool.false_eq_true, reduceCtorEq]
 
 /-- **The table checker of a search by root** (T1, T8): the first enabled root, in table order,
 with a certificate; exact at an input where every enabled root's search is; the listing of every
@@ -571,6 +606,15 @@ def TableChecker.ofRootSearch {L : RuleLib} (rs : RootSearch L) : TableChecker L
   absentExact tbl ρ e := tbl.names.all (rs.absExact · ρ e)
   absent_exact hx h c hc hsc hall :=
     rs.abs_exact (all_mem hx hc) (List.findSome?_eq_none_iff.mp h _ hc) c rfl hsc hall
+  name := rs.name
+  gaps tbl ρ e v := some (tbl.names.filter (!rs.findExact · ρ e v))
+  gaps_spec h := by
+    cases h
+    exact ⟨fun _ hr => (List.mem_filter.mp hr).1, gaps_iff _⟩
+  absGaps tbl ρ e := some (tbl.names.filter (!rs.absExact · ρ e))
+  absGaps_spec h := by
+    cases h
+    exact ⟨fun _ hr => (List.mem_filter.mp hr).1, gaps_iff _⟩
 
 /-- **Q9 for `ofRootSearch`**: its listing has one tree per root. -/
 theorem TableChecker.ofRootSearch_nodup {L : RuleLib} (rs : RootSearch L) {Γ : Ctx} {a : Ty}
@@ -666,6 +710,7 @@ a root is exact where its library's search is. The value rules compose with the 
 the second summand. -/
 def RootSearch.sum {L₁ L₂ : RuleLib} (r₁ : RootSearch L₁) (r₂ : RootSearch L₂) :
     RootSearch (L₁.sum L₂) where
+  name := "a sum of searches by root"
   find
     | .inl r, ρ, e, v => (r₁.find r ρ e v).map .inl
     | .inr r, ρ, e, v => (r₂.find r ρ e v).map .inr
@@ -1423,14 +1468,36 @@ inductive Listing (C : Type) where
   | inexact (all : List C)
   deriving DecidableEq, Repr
 
+/-- **Z2 (step A5): what a reply says where its checker is not exact here**: the checker used, and
+the enabled roots whose search lacks exactness at this input (`none` where the checker does not
+report them root by root). Taken from `TableChecker.name` and `gaps`/`absGaps`, so from the same
+decisions as the status (`gaps_spec`). -/
+structure Gaps (R : Type) where
+  checker : String
+  roots : Option (List R)
+  deriving DecidableEq, Repr
+
+/-- The text of the searches inexact here (Z2): "no certificate found" is never "satisfiable". -/
+def Gaps.render {R : Type} (label : R → String) (g : Gaps R) : String :=
+  let which := match g.roots with
+    | some [] => "none listed"
+    | some rs => ", ".intercalate (rs.map label)
+    | none => "not reported by the checker"
+  s!"searches of the table not exact at this input: {which} (checker: {g.checker})"
+
+/-- Z2: "no certificate found" never reads as "the input has a result". -/
+def noRefutationNote : String :=
+  "not finding a certificate does not mean the input has a result"
+
 /-- What a user reads of an outcome, without its proofs: the conclusion, and for a certified reply
-the checked tree and, on request, all trees (B4), labelled by the listing's exactness. -/
-inductive Status (C : Type) where
+the checked tree and, on request, all trees (B4), labelled by the listing's exactness. Where the
+checker is not exact here, the reply names the searches inexact at this input (step A5, Z2). -/
+inductive Status (C R : Type) where
   | certified (tree : C) (all : Listing C)
   | excluded
-  | excludedUnknown
+  | excludedUnknown (gaps : Gaps R)
   | noRule
-  | noCertificate
+  | noCertificate (gaps : Gaps R)
   | unattainable
   | notTotal
   deriving DecidableEq, Repr
@@ -1498,16 +1565,17 @@ def listingOf {C R : Type} [DecidableEq R] (root : C → R) (asked exact : Bool)
   if asked then (if exact then .exact one else .inexact one) else .notAsked
 
 /-- The status of a value reply. -/
-def Explained.status {ρ : Valuation} (r : Explained ck q tbl req ρ) : Status L.Cert :=
+def Explained.status {ρ : Valuation} (r : Explained ck q tbl req ρ) : Status L.Cert L.Root :=
+  let g : Gaps L.Root := ⟨ck.name, ck.gaps tbl (Inp.env req.input) q.body req.v⟩
   match r.reply, r.tree, r.know with
   | .certified _ _ _, some c, _ => .certified c (listingOf L.root req.listAll (ck.listExact tbl (Inp.env req.input) q.body req.v) r.all)
-  | .certified _ _ _, none, _ => .noCertificate
+  | .certified _ _ _, none, _ => .noCertificate g
   | .excluded _ _, _, .exact => .excluded
-  | .excluded _ _, _, .notSupplied => .excludedUnknown
+  | .excluded _ _, _, .notSupplied => .excludedUnknown g
   | .unanswered (.noRule _), _, _ => .noRule
-  | .unanswered .noCertificate, _, _ => .noCertificate
+  | .unanswered .noCertificate, _, _ => .noCertificate g
 
-instance : HasStatus (Explained ck q tbl req) (Status L.Cert) where
+instance : HasStatus (Explained ck q tbl req) (Status L.Cert L.Root) where
   status r := r.status
   unattainable := .unattainable
   notTotal := .notTotal
@@ -1518,7 +1586,7 @@ def libraryUses (L : RuleLib) (names : List L.Root) (c : L.Cert) : List L.Root :
 
 /-- **The text of a status** (B9: a certified reply is worded from its scheme's scope; B3: library
 rules used in a subproof are named). -/
-def Status.render (L : RuleLib) (names : List L.Root) : Status L.Cert → String
+def Status.render (L : RuleLib) (names : List L.Root) : Status L.Cert L.Root → String
   | .certified c all =>
     let r := L.root c
     let what := match L.scope r with
@@ -1537,9 +1605,9 @@ def Status.render (L : RuleLib) (names : List L.Root) : Status L.Cert → String
         s!"\nrules of the table found to apply (inexact listing: the checker's listing is not exact, other rules may apply): {labels cs}"
     s!"certified: {what}, by the rule {L.label r} (tree {L.text c}; witnessed at the canonical valuation of the input){usesTxt}{allTxt}"
   | .excluded => "excluded: a direct refutation of the graph, proved independently; no rule of the table applies, so it is not a certified answer"
-  | .excludedUnknown => "excluded: output excluded by a direct refutation, proved independently; rule applicability unknown (the checker's knowledge of the table is not supplied)"
+  | .excludedUnknown g => s!"excluded: output excluded by a direct refutation, proved independently; rule applicability unknown (the checker's knowledge of the table is not supplied)\n{g.render L.label}"
   | .noRule => "unanswered: no rule of the table applies (the checker is exact for the table at this input)"
-  | .noCertificate => "unanswered: no certificate found (the checker returned nothing; its knowledge of the table is not supplied)"
+  | .noCertificate g => s!"unanswered: no certificate found (the checker returned nothing; its knowledge of the table is not supplied)\n{g.render L.label}; {noRefutationNote}"
   | .unattainable => "unattainable: no valuation of the domain has this input"
   | .notTotal => "unattainable: the input is not total; nothing is offered"
 
@@ -1724,11 +1792,11 @@ end Conversion
 /-! ### The status of an absence reply, and its rendering -/
 
 /-- What a user reads of an absence reply, without its proofs. -/
-inductive AnyStatus (C V : Type) where
+inductive AnyStatus (C R V : Type) where
   | absent (tree : C)
   | hasResult (v : V) (prov : Provenance)
   | noRule
-  | noCertificate
+  | noCertificate (gaps : Gaps R)
   | unattainable
   | notTotal
   deriving DecidableEq, Repr
@@ -1739,13 +1807,13 @@ variable {Γ : Ctx} {a : Ty} {L : RuleLib} {ck : TableChecker L} {q : NegQuery �
   {req : AnyRequest q.body}
 
 /-- The status of an absence reply. -/
-def AnyExplained.status {ρ : Valuation} : AnyExplained ck q tbl req ρ → AnyStatus L.Cert (Val a)
+def AnyExplained.status {ρ : Valuation} : AnyExplained ck q tbl req ρ → AnyStatus L.Cert L.Root (Val a)
   | .absent A => .absent A.c
   | .hasResult w p => .hasResult w.v p
   | .noRule _ _ => .noRule
-  | .noCertificate _ _ => .noCertificate
+  | .noCertificate _ _ => .noCertificate ⟨ck.name, ck.absGaps tbl (Inp.env req.input) q.body⟩
 
-instance : HasStatus (AnyExplained ck q tbl req) (AnyStatus L.Cert (Val a)) where
+instance : HasStatus (AnyExplained ck q tbl req) (AnyStatus L.Cert L.Root (Val a)) where
   status r := r.status
   unattainable := .unattainable
   notTotal := .notTotal
@@ -1770,7 +1838,7 @@ where
 /-- **The text of an absence status** (Q3: a certified absence is worded *no result*; Q5: a positive
 reply names its value and its provenance). -/
 def AnyStatus.render {V : Type} (L : RuleLib) (names : List L.Root) (text : V → String) :
-    AnyStatus L.Cert V → String
+    AnyStatus L.Cert L.Root V → String
   | .absent c =>
     let uses := libraryUses L names c
     let usesTxt := if uses.isEmpty then "" else
@@ -1779,7 +1847,7 @@ def AnyStatus.render {V : Type} (L : RuleLib) (names : List L.Root) (text : V �
   | .hasResult v .supplied => s!"has a result: {text v} (a supplied witness, checked: a total value derived at the input)"
   | .hasResult v .generated => s!"has a result: {text v} (a witness generated from the source's selection law: the lower endpoint of the private unknown's interval; checked: a total value derived at the input)"
   | .noRule => "unanswered: no rule of scope \"no result\" in the table applies (the absence search is exact for the table at this input)"
-  | .noCertificate => "unanswered: no certificate of absence found (the absence search returned nothing; its knowledge of the table is not supplied)"
+  | .noCertificate g => s!"unanswered: no certificate of absence found (the absence search returned nothing; its knowledge of the table is not supplied)\n{g.render L.label}; {noRefutationNote}"
   | .unattainable => "unattainable: no valuation of the domain has this input"
   | .notTotal => "unattainable: the input is not total; nothing is offered"
 
@@ -1840,12 +1908,13 @@ one (step R4.2) changes no reply. -/
 /-- The status of a value reply, as a function of the checker, the table, the input's environment,
 the body and the request's fields. -/
 def statusAt {Γ : Ctx} {a : Ty} {L : RuleLib} (ck : TableChecker L) (tbl : Table L.Root)
-    (e : Env Γ) (body : Tm Γ a) (v : Val a) (direct listAll : Bool) : Status L.Cert :=
+    (e : Env Γ) (body : Tm Γ a) (v : Val a) (direct listAll : Bool) : Status L.Cert L.Root :=
   match ck.check tbl e body v with
   | some c => .certified c (listingOf L.root listAll (ck.listExact tbl e body v) (if listAll then ck.listAll tbl e body v else []))
   | none =>
     if ck.exactAt tbl e body v then (if direct then .excluded else .noRule)
-    else (if direct then .excludedUnknown else .noCertificate)
+    else (if direct then .excludedUnknown ⟨ck.name, ck.gaps tbl e body v⟩
+      else .noCertificate ⟨ck.name, ck.gaps tbl e body v⟩)
 
 theorem replyAt_status {Γ : Ctx} {a : Ty} {L : RuleLib} (ck : TableChecker L) (q : NegQuery Γ a)
     (tbl : Table L.Root) (req : Request q.body) (ρ : Valuation) (hin : q.env 0 ρ = Inp.env req.input) :
@@ -1864,7 +1933,7 @@ theorem replyAt_status {Γ : Ctx} {a : Ty} {L : RuleLib} (ck : TableChecker L) (
 /-- The status of an absence reply, as a function of the checker, the table, the input's
 environment, the body and the supplied witness's value. -/
 def anyStatusAt {Γ : Ctx} {a : Ty} {L : RuleLib} (ck : TableChecker L) (tbl : Table L.Root)
-    (e : Env Γ) (body : Tm Γ a) (w g : Option (Val a)) : AnyStatus L.Cert (Val a) :=
+    (e : Env Γ) (body : Tm Γ a) (w g : Option (Val a)) : AnyStatus L.Cert L.Root (Val a) :=
   match w with
   | some v => .hasResult v .supplied
   | none =>
@@ -1873,7 +1942,8 @@ def anyStatusAt {Γ : Ctx} {a : Ty} {L : RuleLib} (ck : TableChecker L) (tbl : T
     | none =>
     match ck.absent tbl e body with
     | some c => .absent c
-    | none => if ck.absentExact tbl e body then .noRule else .noCertificate
+    | none => if ck.absentExact tbl e body then .noRule
+      else .noCertificate ⟨ck.name, ck.absGaps tbl e body⟩
 
 theorem replyAnyAt_status {Γ : Ctx} {a : Ty} {L : RuleLib} (ck : TableChecker L) (q : NegQuery Γ a)
     (tbl : Table L.Root) (req : AnyRequest q.body) (ρ : Valuation) (gen : WitnessSource q.body) :

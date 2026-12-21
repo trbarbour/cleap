@@ -40,10 +40,10 @@ namespace Cleap.Bridge.A4Tests
 /-- What a reply says at an input, from a table checker's answer alone (as `NegTable.replyAt` with
 no direct refutation supplied). -/
 def statusAt {L : RuleLib} (ck : TableChecker L) (tbl : Table L.Root) {Γ : Ctx} {a : Ty}
-    (ρ : Env Γ) (e : Tm Γ a) (v : Val a) : Status L.Cert :=
+    (ρ : Env Γ) (e : Tm Γ a) (v : Val a) : Status L.Cert L.Root :=
   match ck.check tbl ρ e v with
   | some c => .certified c .notAsked
-  | none => if ck.exactAt tbl ρ e v then .noRule else .noCertificate
+  | none => if ck.exactAt tbl ρ e v then .noRule else .noCertificate ⟨ck.name, ck.gaps tbl ρ e v⟩
 
 /-! ## U1: two failed fields, each root alone, no hints -/
 
@@ -182,7 +182,7 @@ rule applies" (T8). -/
 theorem u2_cases :
     (cs.replyAny c0 fullC).outcome.status =
       .absent (.inl (.letCases (.caseZero (.guardAtom)) (.caseSucc (.guardBody .fail)))) ∧
-    (cs.replyAny c1 fullC).outcome.status = .noCertificate := by
+    (cs.replyAny c1 fullC).outcome.status = .noCertificate ⟨"libXVChecker", some [.inl .letCases]⟩ := by
   refine ⟨by decide +kernel, by decide +kernel⟩
 
 /--
@@ -216,12 +216,13 @@ def th0 : AnyRequest threeH.negQuery.body := Request.any (.ofNat 0)
 /-- **U5**: without the certificate, "no certificate found": `freeN` isn't an exact root, so
 "no rule applies" isn't claimed. **U2**: with the certificate supplied, certified. -/
 theorem u5_u2_three :
-    (three.replyAny t0 fullT).outcome.status = .noCertificate ∧
+    (three.replyAny t0 fullT).outcome.status = .noCertificate ⟨"libXVChecker", some [.inl .freeN]⟩ ∧
     (threeH.replyAny th0 fullTH).outcome.status = .absent (.inl (.freeN 2 [1, 1, 1])) := by
   refine ⟨by decide +kernel, by decide +kernel⟩
 
 /--
 info: unanswered: no certificate of absence found (the absence search returned nothing; its knowledge of the table is not supplied)
+searches of the table not exact at this input: freeN (checker: libXVChecker); not finding a certificate does not mean the input has a result
 cuts of the round, beside the outcome: none
 -/
 #guard_msgs in

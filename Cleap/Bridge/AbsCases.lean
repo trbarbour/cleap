@@ -2640,7 +2640,7 @@ the fixed library (`absCertP?`, any root), so a disabled root may appear below t
 printed explanation names it. The search reads no value: admissibility in the extended library
 doesn't (every scheme has scope *no result*), so the value-facing search is this one (T3).
 
-**Exactness is local** (T8, `exactRootX`). For the roots whose certificate is fixed by the root
+**Exactness is local** (T8, `exactRootX`; since step A5 per input, `exactKindX` and `exactAtX`). For the roots whose certificate is fixed by the root
 (`guardAtom`, `guardProjAtom`, `guardProj`, `fail`, `guardJoint`) and for `letFree`, whose subtree is
 decided exactly by the proposers of a certificate at every value (`uniP_complete`,
 `indepP_complete`), an empty result proves that no certificate with that root is admissible. For the
@@ -2930,28 +2930,161 @@ theorem findAtX_exact {Γ : Ctx} {a : Ty} {P : Proposer} {hints : List CertX} {r
     | _ => cases hc
   | _ => cases hx
 
+/-! ## A5.2: exactness at this input (Z2)
+
+`freeN` is exact at an input where every peeled body has at most two leading atoms: the support-two
+lemma (T10 of A4) then makes a proposer complete for every refutation there, since a refutation has
+one multiplier per row. The bound counts rows, not unknowns: with three necessary rows an empty
+search says nothing about satisfiability. -/
+
+/-- A proposer complete for refutations with at most two non-zero multipliers (A4's T10 property). -/
+def SupportTwo (P : Proposer) : Prop :=
+  ∀ (Γ : Ctx) (n : Nat) (ρ : Env Γ) (cs : List (Atom (natCtx n Γ))) (ls : List Int),
+    refutesN n ρ cs ls = true → ls.countP (· != 0) ≤ 2 → (findRefutN P n ρ cs).isSome
+
+/-- The pair proposer has the property (`findRefutN_support2`). -/
+theorem pairProposer_two : SupportTwo pairProposer := fun _ _ _ _ _ h hs => findRefutN_support2 h hs
+
+/-- Every body under the leading private number bindings has at most two leading atoms. -/
+def rowsLeTwo {Γ : Ctx} {a : Ty} (e : Tm Γ a) : Bool :=
+  (List.range (chainLen e + 1)).all fun n => match peel n e with
+    | some body => decide ((leadAtoms body).length ≤ 2)
+    | none => true
+
+theorem chainLen_lets {Γ : Ctx} {a : Ty} : ∀ (n : Nat) (body : Tm (natCtx n Γ) a),
+    chainLen (lets n body) = n + chainLen body
+  | 0, _ => (Nat.zero_add _).symm
+  | n + 1, body => by
+    show chainLen (lets n (.let_ .free body)) = _
+    rw [chainLen_lets n]
+    show n + (chainLen body + 1) = n + 1 + chainLen body
+    omega
+
+theorem le_chainLen_of_peel {Γ : Ctx} {a : Ty} {n : Nat} {e : Tm Γ a} {body : Tm (natCtx n Γ) a}
+    (h : peel n e = some body) : n ≤ chainLen e := by
+  rw [peel_spec h, chainLen_lets]; exact Nat.le_add_right _ _
+
+/-- **The kind of exactness of a root's search** (Z1, Z2): one decision, read both by the search
+(`exactAtX`) and by the published inventory (A5.1). -/
+inductive ExactKind where
+  /-- An empty result is exact at every input. -/
+  | always
+  /-- Exact where every peeled body has at most two leading atoms, given a proposer with
+  `SupportTwo` (the bound counts rows, not unknowns). -/
+  | withinTwoRows
+  /-- Never claimed: an empty result is "no certificate found". -/
+  | never
+  deriving DecidableEq, Repr
+
+/-- The kind of exactness of each root's search. -/
+def exactKindX : RootX → ExactKind
+  | .guardAtom | .guardProjAtom | .guardProj | .fail | .guardJoint | .letFree => .always
+  | .freeN => .withinTwoRows
+  | .choice | .guardBody | .letCases | .caseZero | .caseSucc | .pairFst | .pairSnd | .parity => .never
+
+/-- A4's exact roots are the roots of kind `always`. -/
+theorem exactRootX_iff (r : RootX) : exactRootX r = true ↔ exactKindX r = .always := by
+  cases r <;> decide
+
+/-- **Exactness of a root's search at this input** (Z2), from its kind. `two`: the proposer has
+`SupportTwo`. -/
+def exactAtX {Γ : Ctx} {a : Ty} (two : Bool) (r : RootX) (e : Tm Γ a) : Bool :=
+  match exactKindX r with
+  | .always => true
+  | .withinTwoRows => two && rowsLeTwo e
+  | .never => false
+
+/-- The text of a kind of exactness, as the inventory prints it (A5.1). -/
+def ExactKind.text : ExactKind → String
+  | .always => "exact at every input"
+  | .withinTwoRows => "exact where every peeled body has at most two leading atoms (support two: rows, not unknowns)"
+  | .never => "never claimed: an empty result is \"no certificate found\""
+
+/-- **Exactness at this input** (Z2, extends `findAtX_exact`): at a root whose search is exact here,
+an empty result means that no certificate with that root checks. -/
+theorem findAtX_exactAt {Γ : Ctx} {a : Ty} {P : Proposer} {two : Bool} (htwo : two = true → SupportTwo P)
+    {hints : List CertX} {r : RootX} {ρ : Env Γ} {e : Tm Γ a} (hx : exactAtX two r e = true)
+    (h : findAtX P hints r ρ e = none) (c : CertX) (hc : c.root = r) : checkX c ρ e = false := by
+  cases r with
+  | freeN =>
+    have h2 : two = true ∧ rowsLeTwo e = true := by
+      simp only [exactAtX, exactKindX, Bool.and_eq_true] at hx; exact hx
+    have hP := htwo h2.1
+    cases c with
+    | freeN n ls =>
+      cases hcx : checkX (.freeN n ls) ρ e with
+      | false => rfl
+      | true =>
+        exfalso
+        have hcx' := hcx
+        simp only [checkX] at hcx'
+        cases hp : peel n e with
+        | none => rw [hp] at hcx'; cases hcx'
+        | some body =>
+          rw [hp] at hcx'
+          have hn := le_chainLen_of_peel hp
+          have hrow : (leadAtoms body).length ≤ 2 := by
+            have := List.all_eq_true.mp h2.2 n (List.mem_range.mpr (Nat.lt_succ_of_le hn))
+            rw [hp] at this; exact of_decide_eq_true this
+          have hlen := refutesN_length hcx'
+          have hcnt : ls.countP (· != 0) ≤ 2 :=
+            Nat.le_trans (List.countP_le_length) (hlen ▸ hrow)
+          obtain ⟨ls', hls'⟩ := Option.isSome_iff_exists.mp (hP _ _ _ _ _ hcx' hcnt)
+          have hm : CertX.freeN n ls' ∈ candsAt P .freeN ρ e := by
+            show CertX.freeN n ls' ∈ (List.range (chainLen e + 1)).reverse.filterMap fun n =>
+              match peel n e with
+              | some body => (findRefutN P n ρ (leadAtoms body)).map (.freeN n)
+              | none => none
+            refine List.mem_filterMap.mpr ⟨n, List.mem_reverse.mpr
+              (List.mem_range.mpr (Nat.lt_succ_of_le hn)), ?_⟩
+            rw [hp]; simp only [hls', Option.map_some]
+          have hck : checkX (.freeN n ls') ρ e = true := by
+            simp only [checkX]; rw [hp]; exact findRefutN_spec hls'
+          have hno := List.find?_eq_none.mp h (.freeN n ls') (List.mem_append_right _ hm)
+          simp only [Bool.and_eq_true, beq_iff_eq, not_and] at hno
+          exact hno rfl hck
+    | _ => cases hc
+  | guardAtom => exact findAtX_exact rfl h c hc
+  | guardProjAtom => exact findAtX_exact rfl h c hc
+  | guardProj => exact findAtX_exact rfl h c hc
+  | fail => exact findAtX_exact rfl h c hc
+  | guardJoint => exact findAtX_exact rfl h c hc
+  | letFree => exact findAtX_exact rfl h c hc
+  | _ => cases hx
+
+/-- A support-two witness, if supplied, read as the hypothesis of `findAtX_exactAt`. -/
+theorem SupportTwo.ofOption {P : Proposer} : (two : Option (PLift (SupportTwo P))) →
+    two.isSome = true → SupportTwo P
+  | some w, _ => w.down
+
+/-- The witness for the proposer of pairs (support-two lemma `findRefutN_support2`). -/
+def pairTwo : Option (PLift (SupportTwo pairProposer)) := some ⟨pairProposer_two⟩
+
 /-- **The search by root of the extended library** (T1, T2, T3): the absence search is `findAtX`;
 the value-facing search is the same search, since admissibility doesn't read the value (T3: derived
 from the absence search). -/
-def rsX (P : Proposer) (hints : List CertX := []) : RootSearch libX where
+def rsX (P : Proposer) (hints : List CertX := []) (two : Option (PLift (SupportTwo P)) := none) :
+    RootSearch libX where
+  name := if two.isSome then "rsX (extended library by enabled root; freeN exact within two leading atoms)"
+    else "rsX (extended library by enabled root)"
   find r ρ e _ := findAtX P hints r ρ e
   find_sound h := findAtX_sound h
-  findExact r _ _ _ := exactRootX r
+  findExact r _ e _ := exactAtX two.isSome r e
   find_exact hx h c hc hadm := by
-    have := findAtX_exact hx h c hc
+    have := findAtX_exactAt (SupportTwo.ofOption two) hx h c hc
     have h' : checkX c _ _ = true := hadm
     rw [this] at h'; cases h'
   abs r ρ e := findAtX P hints r ρ e
   abs_sound h := ⟨(findAtX_sound h).1, rfl, fun _ => (findAtX_sound h).2⟩
-  absExact r _ _ := exactRootX r
+  absExact r _ e := exactAtX two.isSome r e
   abs_exact hx h c hc _ hall := by
-    have := findAtX_exact hx h c hc
+    have := findAtX_exactAt (SupportTwo.ofOption two) hx h c hc
     have h' : checkX c _ _ = true := hall .bot
     rw [this] at h'; cases h'
 
 /-- **The checker of the extended library for a table** (T1, T8): directed by the enabled roots in
 table order; supplied certificates first at each root; exact where every enabled root's search is
-(`exactRootX`). -/
+(`exactAtX`: without a support-two witness, `freeN` is never exact). -/
 def ckX (P : Proposer) (hints : List CertX := []) : TableChecker libX :=
   .ofRootSearch (rsX P hints)
 

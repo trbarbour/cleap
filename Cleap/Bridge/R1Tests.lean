@@ -193,10 +193,11 @@ def round6 : RunReport qt6.ctx qt6.L := ⟨0, Cleap.Bridge.defaultSchedule, 1⟩
 example : absRule? (.cons (.pair (.ofNat 0) (.ofNat 7)) .nil) qt6.negQuery.body = some .guardProjAtom := by
   decide +kernel
 
-theorem t6 : (qt6.reply req6 round6).outcome.status = .noCertificate := by decide +kernel
+theorem t6 : (qt6.reply req6 round6).outcome.status = .noCertificate ⟨"a supplied checker", none⟩ := by decide +kernel
 
 /--
 info: unanswered: no certificate found (the checker returned nothing; its knowledge of the table is not supplied)
+searches of the table not exact at this input: not reported by the checker (checker: a supplied checker); not finding a certificate does not mean the input has a result
 cuts of the round, beside the outcome: none
 -/
 #guard_msgs in
@@ -211,7 +212,7 @@ def req6d : Request qt6.negQuery.body :=
 
 /-- With a direct refutation supplied, a checker whose knowledge is not supplied says "output excluded,
 rule applicability unknown" (step R2, B8), never "no rule applies". -/
-theorem t6_direct : (qt6.reply req6d round6).outcome.status = .excludedUnknown := by decide +kernel
+theorem t6_direct : (qt6.reply req6d round6).outcome.status = .excludedUnknown ⟨"a supplied checker", none⟩ := by decide +kernel
 
 /-! ## A supplied exact checker -/
 
@@ -366,7 +367,7 @@ a table selects roots: subproofs come from the library's rules ([guardAtom,
  parity,
  valueGuard,
  outsideImage]), enabled or not
-checker: the extended library's search, directed by the enabled roots in table order (step A4); exact for the table at an input where every enabled root's search is (guardAtom, guardProjAtom, guardProj, fail, guardJoint, letFree, valueGuard, outsideImage)
+checker: the extended library's search, directed by the enabled roots in table order (step A4); exact for the table at an input where every enabled root's search is (guardAtom, guardProjAtom, guardProj, fail, guardJoint, letFree, valueGuard, outsideImage; freeN where every peeled body has at most two leading atoms, step A5); a reply names the enabled searches not exact at its input
 read from the graph's record: Cleap.Bridge.R1Tests.qr.env, Cleap.Bridge.R1Tests.qr.real (the joint readers are not rebuilt)
 witness: Cleap.Bridge.R1Tests.qr.witness?, from the source's selection law, which does not apply to this body (it reads `let y := free; atoms; R` over one private number); generates nothing, so Cleap.Bridge.R1Tests.qr.witness?_complete is not emitted
 claims: Cleap.Bridge.R1Tests.qr.negSound (negSound), Cleap.Bridge.R1Tests.qr.negCoversRules (coversRules), registered against Cleap.Bridge.R1Tests.qr.negSpec, about the run Cleap.Bridge.R1Tests.qr.negRun; refComplete is not registered (not proved for this table)

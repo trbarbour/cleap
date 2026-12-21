@@ -276,7 +276,7 @@ a table selects roots: subproofs come from the library's rules ([guardAtom,
  parity,
  valueGuard,
  outsideImage]), enabled or not
-checker: the extended library's search, directed by the enabled roots in table order (step A4); exact for the table at an input where every enabled root's search is (guardAtom, guardProjAtom, guardProj, fail, guardJoint, letFree, valueGuard, outsideImage)
+checker: the extended library's search, directed by the enabled roots in table order (step A4); exact for the table at an input where every enabled root's search is (guardAtom, guardProjAtom, guardProj, fail, guardJoint, letFree, valueGuard, outsideImage; freeN where every peeled body has at most two leading atoms, step A5); a reply names the enabled searches not exact at its input
 read from the graph's record: the selection Cleap.Bridge.R4Tests.twoPubV.pubs and the opened body Cleap.Bridge.R4Tests.twoPubV.body (the query is built from them, NegQuery.ofNumSel: each public value on its root, the environment the positive side's)
 witness: Cleap.Bridge.R4Tests.twoPubV.witness?, from the source's selection law, which does not apply to this body (it reads `let y := free; atoms; R` over one private number); generates nothing, so Cleap.Bridge.R4Tests.twoPubV.witness?_complete is not emitted
 value rules: [outsideImage] read the result through the image of the private unknown (`let y := free; guards; R`, with R the unknown, a public variable, zero or a successor of such); the body of `Cleap.Bridge.R4Tests.twoPubV` has another shape, so they certify no value here

@@ -362,15 +362,18 @@ theorem libVal_scope (r : libVal.Root) : libVal.scope r ≠ .noResult := fun h =
 open Cleap.Bridge.NegTable (RootSearch) in
 /-- **The search by root of `libXV`** (T3): the extended library's search, then the value guard's,
 as the second summand. -/
-def rsXV (P : Cleap.Bridge.AbsCases.Proposer) (hints : List Cleap.Bridge.AbsCases.CertX := []) :
+def rsXV (P : Cleap.Bridge.AbsCases.Proposer) (hints : List Cleap.Bridge.AbsCases.CertX := [])
+    (two : Option (PLift (Cleap.Bridge.AbsCases.SupportTwo P)) := none) :
     RootSearch libXV :=
-  (Cleap.Bridge.AbsCases.rsX P hints).sum valRootChecker.toSearch
+  (Cleap.Bridge.AbsCases.rsX P hints two).sum valRootChecker.toSearch
 
 /-- **The checker of `#logic_neg_table`** (step A4, T5): the sum's search by root, with the proposer
 of pairs; exact at an input where every enabled root's search is (the value guard always; the
-extended library at `exactRootX`). -/
+extended library at `exactAtX`: since step A5, `freeN` where every peeled body has at most two
+leading atoms, by the support-two lemma). -/
 def libXVChecker : TableChecker libXV :=
-  TableChecker.ofRootSearch (rsXV Cleap.Bridge.AbsCases.pairProposer)
+  { TableChecker.ofRootSearch (rsXV Cleap.Bridge.AbsCases.pairProposer [] Cleap.Bridge.AbsCases.pairTwo) with
+    name := "libXVChecker" }
 
 /-- **T4: no hiding.** The absence search of the command's checker never returns a certificate of
 the value library: a success about one value never answers a request about existence. -/
