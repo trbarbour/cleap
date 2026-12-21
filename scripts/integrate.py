@@ -32,7 +32,7 @@ Usage:
 
 `candidate` (step I8, doc/TASK-I8.md): two reviewed changes tested once as one candidate. Without `--read` it builds
 the candidate locally, checks B1/B2 on it and prints its diff (exit 4); with `--read TIP` it runs the candidate's
-gates on a draft pull request and stops at the verdict (exit 3: would land; 5: discarded, integrate each alone);
+gates on a pull request of its own and stops at the verdict (exit 3: would land; 5: discarded, integrate each alone);
 `--land` lands a green candidate by merging its pull request, head pinned (only once CLAUDE.md allows it). It needs
 scripts/rebuild-sets.py (step I9). `candidate-history` is T1: B1/B2 on each pair of consecutive landings.
 
@@ -750,8 +750,9 @@ def candidate_branch(a: int, b: int) -> str:
 
 
 def candidate_pr(repo: str, branch: str, tip: str, a: Change, b: Change, main: str) -> int:
-    """The draft pull request that runs every gate on the tip (B3), as for any change: GitHub's test merge of the
-    tip into main has the tip's tree, and the store published for main's tree is restored (CB2)."""
+    """The pull request that runs every gate on the tip (B3), as for any change: GitHub's test merge of the
+    tip into main has the tip's tree, and the store published for main's tree is restored (CB2). Not a draft: GitHub
+    refuses to merge a draft, and landing (B4) merges this pull request; its title says it is never merged by hand."""
     git("push", "-q", "origin", f"{tip}:refs/heads/{branch}")
     owner = repo.split("/")[0]
     found = gh([f"repos/{repo}/pulls?state=open&head={owner}:{branch}"])
@@ -761,8 +762,8 @@ def candidate_pr(repo: str, branch: str, tip: str, a: Change, b: Change, main: s
             f"({b.head[:10]}) merged in order. Its gates are the test; it is never reviewed or merged by hand. "
             f"Reviews: #{a.pr}, #{b.pr} (B6). The tree main + #{a.pr} alone is never tested (B5).\n\n"
             "🤖 Generated with [Claude Code](https://claude.com/claude-code)")
-    pr = gh(["-X", "POST", f"repos/{repo}/pulls", "-f", f"title=I8 candidate: #{a.pr} + #{b.pr}",
-             "-f", f"head={branch}", "-f", "base=main", "-f", f"body={body}", "-F", "draft=true"])
+    pr = gh(["-X", "POST", f"repos/{repo}/pulls", "-f", f"title=I8 candidate: #{a.pr} + #{b.pr} (landed by the queue script, never by hand)",
+             "-f", f"head={branch}", "-f", "base=main", "-f", f"body={body}"])
     return int(pr["number"])
 
 
@@ -808,7 +809,7 @@ def candidate(repo: str, na: int, nb: int, read: str | None, land: bool, logpath
               poll: float) -> tuple[str, str]:
     """I8.2. Without `read`: build the candidate locally, check B1/B2 on it, print its combined diff, exit
     ("built", tip): the integrator reads the diff (B3). With `read` = that tip: rebuild it (the same tip, being
-    deterministic), run its gates on a draft pull request, then land it (`land`) or stop at the verdict (a dry
+    deterministic), run its gates on a pull request of its own, then land it (`land`) or stop at the verdict (a dry
     run, T2). Returns (outcome, detail); outcome is built, would-land, landed, discarded or stopped."""
     try:
         red = backstop_red(repo)

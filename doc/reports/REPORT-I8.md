@@ -74,7 +74,7 @@ Add after step 5 of "Pull request integration":
 >      - a change whose rebuild set has 250 or more modules;
 >      - two changes that touch a common file;
 >      - a change that touches a module importing one the other changes.
->    - The candidate is the recorded `main` with each head merged in order. The integrator reads its combined diff, then its gates run on a draft PR from branch `claude/candidate-A-B`.
+>    - The candidate is the recorded `main` with each head merged in order. The integrator reads its combined diff, then its gates run on a pull request of its own from branch `claude/candidate-A-B`.
 >    - If every check on the tip is green and `main`, both heads and the tip are unchanged at a final recheck, the candidate's pull request is merged with its head pinned to the tip; the merge commit has the tip's tree and the recorded `main` as first parent. Both PRs then show as merged.
 >    - Otherwise the candidate is discarded and each PR is integrated alone as above.
 >    - The trial ends after five candidates, at the first missed check, or at the first tail wait worse than serial.
@@ -102,7 +102,7 @@ This text needs two things from Tim: confirmation of the class definitions above
 
 ## 7. Decisions and departures
 
-- **Gates through a draft PR** (not a manual dispatch): the run gets pull_request semantics with no workflow change. It restores the store published for `main`'s tree, and after a landing, `main`'s push run finds the candidate's own published store. Fable accepted it (ruling 4): `main` only moves forward, so an unchanged `main` at landing means the run's test merge had the tip's tree.
+- **Gates through a pull request of the candidate's own** (not a manual dispatch; not a draft, since GitHub refuses to merge a draft and landing merges this pull request): the run gets pull_request semantics with no workflow change. It restores the store published for `main`'s tree, and after a landing, `main`'s push run finds the candidate's own published store. Fable accepted it (ruling 4): `main` only moves forward, so an unchanged `main` at landing means the run's test merge had the tip's tree.
 - **Deterministic tip:** the merges carry `main`'s commit date and one identity, so the same three revisions always give the same tip. The integrator reads `git diff main tip` and passes `--read TIP`. The read is logged, and the script checks that the combined diff's paths are exactly the union of the two changes' paths.
 - **Branch `claude/candidate-A-B`:** outside this thread's push rule. Tim confirms before the first push (Fable's ruling 4).
 - **Near the root = a rebuild set of at least 250 modules**, on the candidate tip's import graph (I9's threshold and script). No definition existed.
