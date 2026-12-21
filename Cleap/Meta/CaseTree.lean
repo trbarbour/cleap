@@ -114,6 +114,32 @@ inductive SiteKind where
   | callExt (ctxR : Name)
   deriving Inhabited
 
+/-- **What a function value with no name of its own is, as the lifter records it (step V19.2,
+doc/TASK-V19.md J2–J5).** The record-side mirror of `Cleap.Bridge.Regions.FnBase` (this module
+cannot depend on the bridge; `Cleap.Meta.PairGen.fnBaseOf` maps it totally): a lifted lambda of
+the unit, numbered as the reader numbers it (J2); the function a lifted function returns past its
+lambda group, by the function's lift (`f.L`, J4); a function-valued parameter, by binder name; a
+pattern-bound function value, by the lifted body's binder name, valid only under a contract
+supplied at the use (J5); a choice between two of these at its identifier digit (J3). -/
+inductive FnBaseRec where
+  | lam (i : Nat)
+  | ret (lift : Name)
+  | param (k : String)
+  | contract (binder : String)
+  | choice (site : Nat) (a b : FnBaseRec)
+  deriving Inhabited, BEq, Repr
+
+/-- A function value at one of its arrows (step V19.2): the mirror of `Cleap.Bridge.Regions.FnRef`.
+Applying a value of reference `r` to `n` more arguments gives a value of reference
+`{ r with arrow := r.arrow + n }`. -/
+structure FnRefRec where
+  base : FnBaseRec
+  arrow : Nat
+  deriving Inhabited, BEq, Repr
+
+/-- The reference after `n` more arguments. -/
+def FnRefRec.after (r : FnRefRec) (n : Nat) : FnRefRec := { r with arrow := r.arrow + n }
+
 /-- What one sub-supply use of a lifted body is, as the lifter knows it when it allocates the site
 (step V16.3, doc/TASK-V16.md T3). Read by `#logic_summary`, which turns it into a summary
 (`Cleap.Bridge.Regions.Summary`); nothing here depends on the bridge. -/
@@ -128,9 +154,15 @@ inductive UseRec where
   | prim (fn : Name)
   /-- `site n s` handed to a function-valued parameter of the unit, by its binder name. -/
   | applyParam (name : String)
-  /-- `site n s` handed to a function value with no name here (a let-bound function, a function
-  returned by a call, a choice between functions): its callee is unknown. -/
-  | applyValue
+  /-- `site n s` handed to a function value with no name of its own, which the lifter could name
+  from the body (step V19.2): a let-bound lambda, a function a call returns, a choice between
+  functions, a parameter's later arrow. -/
+  | applyFn (r : FnRefRec)
+  /-- `site n s` handed to a function value the lifter cannot name from the body (step V19.2, J5):
+  a pattern-bound function value, by the source binder's name, or any other function-valued
+  expression (`none`). The validator has no record for such a body unless a contract is supplied
+  at the use. -/
+  | applyUnknown (binder : Option Name)
   /-- The whole supply handed to a flattened auxiliary unit of the group (`aux.G … s …`). -/
   | aux (unit : Name)
   deriving Inhabited, BEq, Repr
@@ -250,6 +282,16 @@ structure LiftState where
   curUnit : Name := .anonymous
   /-- What this run recorded for summaries (step V16.3). -/
   summary : LiftSummary := {}
+  /-- The function value each local stands for, when the lifter can name it (step V19.2): a
+  `let` or redex binder bound to a lambda, a partial application, a call's returned function, a
+  choice between functions, or an already-named local applied to more arguments. -/
+  fnRefs : Std.HashMap FVarId FnRefRec := {}
+  /-- How many `liftExpr` calls have finished (step V19.2): stamps `lastValue`. -/
+  exprDone : Nat := 0
+  /-- The function value the last finished construct built, stamped with `exprDone` when it was
+  built (step V19.2): set by `liftLambda`, `partialApp` and a choice between functions, so that
+  the `let` that binds it knows its reference exactly when the value is the bound term itself. -/
+  lastValue : Option (Nat × FnRefRec) := none
 
 abbrev LiftM := StateRefT LiftState TermElabM
 

@@ -45,7 +45,7 @@ def recordOf (u : Name) : MetaM Record := do
   | .ok (k, rec) =>
     match recordOfRun k.unit rec with
     | .ok r => return r
-    | .error m => throwError m
+    | .error c => throwError m!"no record for `{u}`: {c.text}"
 
 open KicsLean.NonDet in
 /-- **A swapped receiver**: `addC`'s level with its two sub-supplies exchanged, the allocation at
@@ -553,7 +553,7 @@ structure ModuleReport where
 def verdictLine : Verdict → String
   | .accept => "accepts"
   | .refuse why => s!"refuses ({why})"
-  | .unavailable why => s!"has no record ({why})"
+  | .noRecord c => s!"has no record ({c.text})"
 
 /-- **T2 for module `M`**: every body whose record module `M` wrote. For a level (`u.G`) both the
 validator and the production checks (`recCallFault`, `sharedRecSupply`) run, and a disagreement,
@@ -570,12 +570,12 @@ def moduleReport (M : Name) : MetaM ModuleReport := do
     match v with
     | .accept => r := { r with accepted := r.accepted + 1 }
     | .refuse _ => r := { r with refused := r.refused + 1 }
-    | .unavailable _ => pure ()
+    | .noRecord _ => pure ()
     if D.getString! == "G" then
       r := { r with levels := r.levels + 1 }
       let p ← productionVerdict D
       let gap := match v, p with
-        | .unavailable _, .accept => true
+        | .noRecord _, .accept => true
         | _, _ => v.disagrees p
       if gap then
         r := { r with lines := r.lines.push s!"{D}: the validator {verdictLine v}; production {verdictLine p}" }
@@ -626,6 +626,7 @@ refuses. Every other module with records is checked by `#record_parallel_rest`. 
 
 /--
 info: Cleap.Bridge.V10Tests:
+Cleap.Bridge.V10Tests.headApp.G: the validator has no record (unknown receiver `head_1`); production accepts
 Cleap.Bridge.V10Tests.lamRec.G: the validator accepts; production refuses (#logic_pairing: `Cleap.Bridge.V10Tests.lamRec.G` has a function containing a recursive call handed to `Cleap.Bridge.V10Tests.twiceF.L`, whose calls of it are not modelled: inlining may copy it, so one occurrence in `Cleap.Bridge.V10Tests.lamRec.G.eq_def` would stand for several calls; refused (step V13 G3))
 -/
 #guard_msgs in
@@ -647,7 +648,7 @@ Cleap.Bridge.V18KeyBase.keyed.G: the validator refuses (`Cleap.Bridge.V18KeyBase
 
 /--
 info: Cleap.Tests.Admissible:
-Cleap.Tests.Admissible.apps.G: the validator has no record (`Cleap.Tests.Admissible.apps` hands the site [0] to a function value with no name here (a let-bound function, a function a call returns, a choice between functions): its callee is unknown, so no summary is emitted (step V16.3)); production accepts
+Cleap.Tests.Admissible.apps.G: the validator has no record (unknown receiver `head_1`); production accepts
 Cleap.Tests.Admissible.queryChoice.L (no level): the validator refuses (the use at [0] in the unit's body is inside a function value handed to `List.L.cons`, whose calls of it are not modelled)
 -/
 #guard_msgs in
@@ -656,17 +657,13 @@ Cleap.Tests.Admissible.queryChoice.L (no level): the validator refuses (the use 
 /--
 info: Cleap.Tests.RegressCore:
 List.filter.G: the validator accepts; production refuses (#logic_pairing: `List.filter.G` has a function containing a recursive call handed to `@List.filter.M1.L`, whose calls of it are not modelled: inlining may copy it, so one occurrence in `List.filter.G.eq_def` would stand for several calls; refused (step V13 G3))
-List.foldl.G: the validator has no record (`List.foldl` hands the site [1] to a function value with no name here (a let-bound function, a function a call returns, a choice between functions): its callee is unknown, so no summary is emitted (step V16.3)); production accepts
+List.zipWith.G: the validator accepts; production refuses (#logic_pairing: `List.zipWith.G` has a function containing a recursive call handed to `@List.zipWith.M1.L`, whose calls of it are not modelled: inlining may copy it, so one occurrence in `List.zipWith.G.eq_def` would stand for several calls; refused (step V13 G3))
 -/
 #guard_msgs in
 #record_parallel Cleap.Tests.RegressCore
 
-/--
-info: Cleap.Tests.RegressFuns:
-Cleap.Tests.RegressFuns.foldl.G: the validator has no record (`Cleap.Tests.RegressFuns.foldl` hands the site [1] to a function value with no name here (a let-bound function, a function a call returns, a choice between functions): its callee is unknown, so no summary is emitted (step V16.3)); production accepts
--/
-#guard_msgs in
-#record_parallel Cleap.Tests.RegressFuns
+-- `Cleap.Tests.RegressFuns` has no pin since step V19.2: `foldl.G`, which had no record (a
+-- parameter applied past its first arrow), is validated, and production accepts it too.
 
 /-- info: no disagreement in the modules with records and no pin here -/
 #guard_msgs in

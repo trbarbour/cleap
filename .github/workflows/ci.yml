@@ -21,8 +21,23 @@ on:
 
 permissions:
   contents: read
+  # CB2 (I7.3): read other runs' artifacts and runs, to restore the store published for a tree.
+  actions: read
+
+# Every job: Lake's artifact store (CB1) and C2b's panic abort.
+#   C2b: a Lean panic (`appFn!` on a constant, `xs[i]!` out of range, ...) prints to stderr and returns a
+#        default value, so the build and every `#guard_msgs` still passed (the G9 regression of PR 262,
+#        20 December). With this variable the Lean runtime aborts on a panic, so the module, and the step
+#        that built or ran it, fails: the build, the audit, inventory and coverage executables. A module
+#        fetched from the store was built under the same policy (the store's namespace is versioned).
+env:
+  LAKE_ARTIFACT_CACHE: "true"
+  LEAN_ABORT_ON_PANIC: "1"
 
 jobs:
+  # K3 (doc/TASK-I7.md): one job compiles and publishes the build's store; the checks then run side by
+  # side, each restoring that store; "all green" is the one required verdict. Each job's verdict is the
+  # verdict its steps had in the single job before I7 (doc/CHECKS.md, column "Where").
   build:
     runs-on: ubuntu-latest
     # A near-full rebuild (a PR that changes a low-level module and starts before main's
@@ -30,16 +45,10 @@ jobs:
     # 30 cut such runs off. 90 since I6 (doc/TASK-I6.md C1): the Lake store starts cold, and a cold
     # build of the whole tree on two cores is near 60 minutes; 90 still stops a build that hangs.
     timeout-minutes: 90
-    # C2b: a Lean panic (`appFn!` on a constant, `xs[i]!` out of range, ...) prints to stderr and
-    #      returns a default value, so the build and every `#guard_msgs` still passed (the G9
-    #      regression of PR 262, 20 December). With this variable the Lean runtime aborts on a
-    #      panic, so the module, and the step that built or ran it, fails. It covers every step of
-    #      the job: the build, the audit, inventory and coverage executables. A module fetched from
-    #      the store was built under the same policy (the store's namespace is versioned below).
-    env:
-      LEAN_ABORT_ON_PANIC: "1"
+    outputs:
+      store: ${{ steps.keys.outputs.store }}
     steps:
-      # Depth 2: the cache keys below name the base commit, HEAD^1 (for a PR, HEAD is GitHub's test merge
+      # Depth 2: the keys below name the base commit, HEAD^1 (for a PR, HEAD is GitHub's test merge
       # of the PR into its base; for main, the merge commit of the PR that just landed).
       - uses: actions/checkout@v7
         with:
@@ -51,31 +60,82 @@ jobs:
       #      module, object file and executable on the hash of its inputs (source, imports' outputs,
       #      options, toolchain) and fetches it from the store, whichever commit built it. Compile-time
       #      tests (#guard, #guard_msgs) are part of a module's build, so a fetched module is not retested.
-      #      The store is restored from the PR's own newest store and main's store for this exact base
-      #      (else main's newest); both extract into one directory, a union (same name, same bytes).
-      #      Keys: main saves lakestore-...-main-<sha>; a PR saves lakestore-...-pr-<N>-<base>-<head>.
+      #      Sources, a union in one directory (same name, same bytes):
+      #        1. CB2 (I7.3, K5-K7): the store published for a tree, as an artifact of the run that built it:
+      #           for a PR the base's tree, for main its own tree (the landing run built exactly that tree).
+      #           Restored only from a green run of this repository, on a head of this repository, that has
+      #           landed (scripts/store-artifact.py).
+      #        2. The PR's own newest store (GitHub cache).
+      #        3. Only when 1 found nothing: main's store for this exact base, else main's newest (cache).
+      #      Cache keys: main saves lakestore-...-main-<sha>; a PR saves lakestore-...-pr-<N>-<base>-<head>.
       #      The namespace is versioned (lakestore-v3): change it when the acceptance policy changes. v3
       #      (C2b: a panic fails the build) starts cold like v2, so no stored module predates the policy. v2
-      #      starts cold, with no seed from older caches (doc/TASK-I6.md C1): when neither store is found,
+      #      starts cold, with no seed from older caches (doc/TASK-I6.md C1): when no store is found,
       #      the build is cold.
       - name: Compute the Lake store keys
         id: keys
         run: |
-          echo "LAKE_ARTIFACT_CACHE=true" >> "$GITHUB_ENV"
           echo "LAKE_CACHE_DIR=$HOME/lake-store" >> "$GITHUB_ENV"
           prefix="lakestore-v3-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}"
           base=$(git rev-parse HEAD^1)
+          # CB2: the published store's name: scripts/store-artifact.py holds its namespace (one source).
+          test "${{ runner.os }}-${{ runner.arch }}" = Linux-X64
+          echo "store=$(python3 scripts/store-artifact.py name --tree "$(git rev-parse 'HEAD^{tree}')")" >> "$GITHUB_OUTPUT"
           if [ "${{ github.event_name }}" = "pull_request" ]; then
             pr="$prefix-pr-${{ github.event.pull_request.number }}"
             echo "save=$pr-$base-${{ github.event.pull_request.head.sha }}" >> "$GITHUB_OUTPUT"
             echo "own=$pr-" >> "$GITHUB_OUTPUT"
             echo "ispr=true" >> "$GITHUB_OUTPUT"
+            echo "lookup=$(git rev-parse 'HEAD^1^{tree}')" >> "$GITHUB_OUTPUT"
           else
             echo "save=$prefix-main-$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
             echo "ispr=false" >> "$GITHUB_OUTPUT"
+            echo "lookup=$(git rev-parse 'HEAD^{tree}')" >> "$GITHUB_OUTPUT"
           fi
           echo "mainbase=$prefix-main-$base" >> "$GITHUB_OUTPUT"
           echo "main=$prefix-main-" >> "$GITHUB_OUTPUT"
+
+      - name: Find the store published for the base's tree
+        id: published
+        if: inputs.cold != true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/store-artifact.py find --repo "${{ github.repository }}" \
+            --tree "${{ steps.keys.outputs.lookup }}" \
+            | tee -a "$GITHUB_OUTPUT"
+
+      - name: Download the published store
+        id: download
+        if: steps.published.outputs.found == 'true'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: ${{ steps.published.outputs.name }}
+          run-id: ${{ steps.published.outputs.run }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/published
+
+      # K7's fallback: a store that was found but could not be fetched (expired since, a failed transfer)
+      # counts as missing, and main's cache is restored instead. The summary says which path was taken (K9).
+      - name: Unpack the published store
+        id: unpacked
+        if: steps.published.outputs.found == 'true'
+        run: |
+          mkdir -p ~/lake-store
+          f="${{ runner.temp }}/published/${{ steps.published.outputs.name }}"
+          if [ "${{ steps.download.outcome }}" = "success" ] && tar --zstd -xf "$f" -C ~/lake-store; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+            echo "CB2: restored the store published by run ${{ steps.published.outputs.run }} for tree ${{ steps.keys.outputs.lookup }}" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            echo "CB2: the store of run ${{ steps.published.outputs.run }} could not be fetched; falling back to main's cache (K7)" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Report a missing published store
+        if: inputs.cold != true && steps.published.outputs.found != 'true'
+        run: |
+          echo "CB2: no published store restored (${{ steps.published.outputs.reason }}); falling back to main's cache (K7)" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Restore the PR's own Lake store
         id: restore-own
@@ -88,7 +148,7 @@ jobs:
 
       - name: Restore main's Lake store for this base
         id: restore-main
-        if: inputs.cold != true
+        if: inputs.cold != true && steps.unpacked.outputs.ok != 'true'
         uses: actions/cache/restore@v5
         with:
           path: ~/lake-store
@@ -98,70 +158,28 @@ jobs:
       - name: Mark the restored store
         run: mkdir -p ~/lake-store && touch ~/lake-restored-marker
 
-      # C1: forbidden keywords in the sources (TASK.md acceptance, "checked with grep").
-      - name: Check sources for forbidden keywords
-        run: ./scripts/check-forbidden.sh
-
-      # C7: migrated modules use no classical principle directly (TASK-A1, V6).
-      - name: Check migrated modules for classical principles
-        run: ./scripts/check-classical.sh
-
       # C2: build on the pinned toolchain, warnings are errors, so a `sorry`
-      #     warning or a failing `#guard` test fails the build.
-      # C3: `lake test` runs the `audit` executable (testDriver in lakefile.toml), including
-      #     rule R9, the exception list for Classical.choice (TASK-A1).
-      - name: Build and audit
+      #     warning or a failing `#guard` test fails the build. This is the one job that sees a fresh
+      #     build: a module fetched from the store replays no log.
+      - name: Build
         uses: leanprover/lean-action@v1
         with:
           # CB1: -o records every mapping this build touched (built or fetched): the store's live set.
           build-args: "--wfail -o ${{ runner.temp }}/lake-live.jsonl"
-          test: true
+          test: false
           lint: false
           # CB1: the store steps above and below replace lean-action's cache.
           use-github-cache: false
 
-      # CI1: every module in one category of the inventory; imports follow its table (doc/TASK-E4.md
-      #      E4.2); only the audit's modules write what the audit checked (doc/TASK-E6.md E6.1). It
-      #      builds only the two inventory modules, so it can also run without the build.
-      - name: Check the module inventory and its import rules
-        run: lake exe inventory
-
-      # CI2: every pair of audit kind and declaration name recorded by a production module is
-      #      reported checked by an audit job's own module, and nothing else is (doc/TASK-E4.md H6;
-      #      doc/TASK-E6.md Q1, Q2); count-gate bypasses lie in a gate job's environment.
-      - name: Check the audit's coverage
-        run: lake exe coverage
-
-      # C6: the import-only compatibility modules are the same module (TASK-3y S3).
-      - name: Check the import-only compatibility modules
-        run: ./scripts/check-compat.sh
-
-      # C4: the checks themselves reject known-bad fixtures.
-      - name: Self-test the checks
-        run: ./scripts/test-checks.sh
-
-      # CS1: the source semantics imports only Lean core and itself (doc/TASK-S1.md).
-      - name: Check the source semantics' dependencies
-        run: ./scripts/check-source-deps.sh
-
-      # CT2: the trace is a grow-only set: TRACE.md frozen at 129, entries in doc/trace/ (doc/CHECKS.md,
-      #      integration rules). Runs on code PRs; docs-only PRs skip CI, and the next code PR or
-      #      main's run catches a bad citation.
-      - name: Check the trace's citations
-        run: ./scripts/check-trace.sh
-
-      # CO1: an owned lift's internal module is imported only by its owner (doc/TASK-B7.md O8).
-      - name: Check imports of owned lifts' internal modules
-        run: ./scripts/check-owner-imports.sh
-
-      # CB1: save only when every step passed. A module fetched from the store replays no log, so a
-      #      store saved after a failed --wfail build could hold a module that warned, and a later run
-      #      would pass with it silently (Fable's ruling of 20 December; scripts/test-lake-store.sh). The store is first pruned
-      #      to this build's live set, so it stays about one tree's size. A PR run that added no artifact
-      #      saves nothing; main always saves, so the next PR finds main's store for its exact base.
+      # CB1: the store is written only by this job, and only after the build passed. A module fetched from
+      #      the store replays no log, so a store kept after a failed --wfail build could hold a module that
+      #      warned, and a later run would pass with it silently (Fable's ruling of 20 December;
+      #      scripts/test-lake-store.sh). The check jobs read it and write nothing back, so their verdicts
+      #      can't change what is stored. The store is first pruned to this build's live set, so it stays about
+      #      one tree's size. A PR run that added no artifact saves no cache entry; main always saves, so the
+      #      next PR finds main's store for its exact base when no published store is found.
       - name: Prune the Lake store to this build's live set
         id: prune
-        if: success()
         run: |
           python3 scripts/prune-lake-cache.py "$HOME/lake-store" "${{ runner.temp }}/lake-live.jsonl"
           if [ "${{ steps.keys.outputs.ispr }}" = "false" ] || \
@@ -172,9 +190,137 @@ jobs:
             echo "CB1: no new artifact; the restored stores already hold this build"
           fi
 
+      # CB2 (K5): the pruned store as one artifact named by the tree this run built. The check jobs of this
+      #      run restore it; a later run restores it only if this run is green and its head lands (K6).
+      #      Retention two days: a published store serves the refreshes of the next landing, and an
+      #      expired one falls back to main's cache (K7).
+      - name: Pack the store
+        run: |
+          tar --zstd -cf "${{ runner.temp }}/${{ steps.keys.outputs.store }}" -C ~/lake-store .
+          size=$(du -m "${{ runner.temp }}/${{ steps.keys.outputs.store }}" | cut -f1)
+          echo "CB2: published store ${{ steps.keys.outputs.store }}, $size MB" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publish the store for this tree
+        uses: actions/upload-artifact@v7
+        with:
+          path: ${{ runner.temp }}/${{ steps.keys.outputs.store }}
+          archive: false
+          retention-days: 2
+          # A re-run of the job replaces its own run's artifact.
+          overwrite: true
+          if-no-files-found: error
+
       - name: Save the Lake store
-        if: success() && steps.prune.outputs.save == 'true'
+        if: steps.prune.outputs.save == 'true'
         uses: actions/cache/save@v5
         with:
           path: ~/lake-store
           key: ${{ steps.keys.outputs.save }}
+
+  # C3: `lake test` runs the `audit` executable (testDriver in lakefile.toml), including rule R9, the
+  #     exception list for Classical.choice (TASK-A1).
+  # CI2: every pair of audit kind and declaration name recorded by a production module is reported checked
+  #      by an audit job's own module, and nothing else is (doc/TASK-E4.md H6; doc/TASK-E6.md Q1, Q2);
+  #      count-gate bypasses lie in a gate job's environment.
+  audit:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - run: echo "LAKE_CACHE_DIR=$HOME/lake-store" >> "$GITHUB_ENV"
+      - uses: ./.github/actions/restore-build
+        with:
+          store: ${{ needs.build.outputs.store }}
+      - name: Audit
+        run: lake test
+      - name: Check the audit's coverage
+        run: lake exe coverage
+
+  imports:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - run: echo "LAKE_CACHE_DIR=$HOME/lake-store" >> "$GITHUB_ENV"
+      - uses: ./.github/actions/restore-build
+        with:
+          store: ${{ needs.build.outputs.store }}
+      # CI1: every module in one category of the inventory; imports follow its table (doc/TASK-E4.md
+      #      E4.2); only the audit's modules write what the audit checked (doc/TASK-E6.md E6.1).
+      - name: Check the module inventory and its import rules
+        run: lake exe inventory
+      # CO1: an owned lift's internal module is imported only by its owner (doc/TASK-B7.md O8).
+      - name: Check imports of owned lifts' internal modules
+        run: ./scripts/check-owner-imports.sh
+      # CS1: the source semantics imports only Lean core and itself (doc/TASK-S1.md).
+      - name: Check the source semantics' dependencies
+        run: ./scripts/check-source-deps.sh
+
+  # C4: the checks themselves reject known-bad fixtures, in two halves of about equal length (K3).
+  self-test:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [a, b]
+    steps:
+      - uses: actions/checkout@v7
+      - run: echo "LAKE_CACHE_DIR=$HOME/lake-store" >> "$GITHUB_ENV"
+      - uses: ./.github/actions/restore-build
+        with:
+          store: ${{ needs.build.outputs.store }}
+      - name: Self-test the checks (part ${{ matrix.part }})
+        run: ./scripts/test-checks.sh ${{ matrix.part }}
+
+  # Checks that read only the sources: they need no build, so they start at once.
+  scripts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      # C1: forbidden keywords in the sources (TASK.md acceptance, "checked with grep").
+      - name: Check sources for forbidden keywords
+        run: ./scripts/check-forbidden.sh
+      # C7: migrated modules use no classical principle directly (TASK-A1, V6).
+      - name: Check migrated modules for classical principles
+        run: ./scripts/check-classical.sh
+      # C6: the import-only compatibility modules are the same module (TASK-3y S3).
+      - name: Check the import-only compatibility modules
+        run: ./scripts/check-compat.sh
+      # CT2: the trace is a grow-only set: TRACE.md frozen at 129, entries in doc/trace/ (doc/CHECKS.md,
+      #      integration rules). Runs on code PRs; docs-only PRs skip CI, and the next code PR or
+      #      main's run catches a bad citation.
+      - name: Check the trace's citations
+        run: ./scripts/check-trace.sh
+      # CQ1 (I7): the integration scripts. The published store's admission rule (K6, T4), the queue's decisions
+      #      (K10, K11, T6) and the stage timing's rules (K2), each on simulated or recorded data; and the
+      #      three scripts' types (mypy --strict).
+      - name: Self-test the integration scripts
+        run: |
+          python3 scripts/store-artifact.py --self-test
+          python3 scripts/integrate.py --self-test
+          python3 scripts/merge-log.py --self-test
+      - name: Type-check the integration scripts
+        run: |
+          python3 -m pip install --quiet mypy
+          python3 -m mypy --strict scripts/store-artifact.py scripts/integrate.py scripts/merge-log.py
+
+  # K3: the one verdict to require. Green only if every job above succeeded (a skipped or cancelled job
+  # is not green).
+  all-green:
+    name: all green
+    needs: [build, audit, imports, self-test, scripts]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Every job passed
+        env:
+          RESULTS: ${{ toJSON(needs.*.result) }}
+        run: |
+          echo "results: $RESULTS"
+          python3 -c 'import json,os,sys; r=json.loads(os.environ["RESULTS"]); sys.exit(0 if r and all(x=="success" for x in r) else 1)'

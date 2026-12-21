@@ -400,20 +400,82 @@ def intTerm (e : Expr) : MetaM Term := do
 
 mutual
 
-/-- Lifts an expression (D27: sharing is preserved, see the module doc). -/
+/-- Lifts an expression (D27: sharing is preserved, see the module doc). Each finished call is
+counted (`exprDone`, step V19.2), so a `let` knows whether its value is the construct that last
+stamped `lastValue`. -/
 partial def liftExpr (ctx : BodyCtx) (e : Expr) : LiftM Term := do
+  let t ← liftExprCore ctx e
+  modify fun st => { st with exprDone := st.exprDone + 1 }
+  return t
+
+/-- Stamps `r` as the function value the construct being finished builds (step V19.2). -/
+partial def stampValue (r : FnRefRec) : LiftM Unit :=
+  modify fun st => { st with lastValue := some (st.exprDone, r) }
+
+/-- The `lastValue` stamped by the construct that finished last, if the call of `liftExpr` that
+just returned was that construct (`exprDone` one past its stamp). -/
+partial def topValue : LiftM (Option FnRefRec) := do
+  let st ← get
+  return match st.lastValue with
+    | some (k, r) => if k + 1 == st.exprDone then some r else none
+    | none => none
+
+/-- **The function value an expression denotes, as the lifter can name it from the body (step
+V19.2, J2–J4)**: lifts `v` and returns its reference when `v` is a lambda, a partial application
+or a choice between functions (stamped by the construct that built it), a local that stands for
+a named value or a parameter, such a local applied to more arguments, or a lifted function
+applied past its lambda group (its returned function, J4). `none` for anything else: an
+application of such a value records an unknown receiver. -/
+partial def liftExprRef (ctx : BodyCtx) (v : Expr) : LiftM (Term × Option FnRefRec) := do
+  let v := v.consumeMData
+  let t ← liftExpr ctx v
+  if let some r ← topValue then return (t, some r)
+  return (t, ← sourceRef ctx v)
+
+/-- The reference of a local, an application of one, or a lifted function applied past its group
+(step V19.2), from the source alone. -/
+partial def sourceRef (ctx : BodyCtx) (v : Expr) : LiftM (Option FnRefRec) := do
+  let fn := v.getAppFn.consumeMData
+  let n := v.getAppNumArgs
+  match fn with
+  | .fvar fid =>
+    if (← get).closureVars.contains fid then return none
+    if let some r := (← get).fnRefs[fid]? then return some (r.after n)
+    if ctx.params.contains fid then
+      return some { base := .param (← localIdent fn).getId.toString, arrow := n }
+    return none
+  | .const c _ =>
+    if ctx.group.members.any (·.source == c) then return none
+    let some lf := findIn liftedFunExt (← getEnv) c | return none
+    -- `groupArity` counts the source's leading binders, type parameters included (as the call's
+    -- arguments do)
+    if n < lf.groupArity then return none
+    return some { base := .ret lf.lift, arrow := n - lf.groupArity }
+  | _ => return none
+
+/-- The body of `liftExpr`. -/
+partial def liftExprCore (ctx : BodyCtx) (e : Expr) : LiftM Term := do
   if let some t ← matcherTree e then
     return ← liftTree ctx t
   match e with
   | .fvar _ => localIdent e
-  | .mdata _ b => liftExpr ctx b
+  | .mdata _ b =>
+    let (t, r?) ← liftExprRef ctx b
+    if let some r := r? then stampValue r
+    return t
   | .letE n t v b _ =>
-    let v' ← liftExpr { ctx with origin? := some n } v
+    let (v', r?) ← liftExprRef { ctx with origin? := some n } v
     let x ← newLocal n t
+    if let some r := r? then
+      modify fun st => { st with fnRefs := st.fnRefs.insert x.fvarId! r }
     -- Step G8.1: a local bound directly to `free` may be projected in a result.
     if v.consumeMData.isAppOf ``Logic.free then
       modify fun st => { st with freeVars := st.freeVars.insert x.fvarId! }
-    let b' ← liftExpr ctx (b.instantiate1 x)
+    let (b', rb?) ← liftExprRef ctx (b.instantiate1 x)
+    -- A value whose body is a named function value is that value (step V19.2): re-stamped, so
+    -- the binding around this `let` sees it; a bare local in the body is resolved through
+    -- `fnRefs` (review of PR 275)
+    if let some r := rb? then stampValue r
     `(let $(← localIdent x) : $(← liftTy t) := $v'; $b')
   | .lam .. => liftLambda ctx e
   | .lit _ => throwError "lift: literals are not supported yet (D9): {e}"
@@ -429,14 +491,14 @@ partial def liftExpr (ctx : BodyCtx) (e : Expr) : LiftM Term := do
         let own := args[:ar].toArray
         let call : Term ← if own.size == 1 && own[0]! == mkConst ``Unit.unit then `($(← localIdent fn) ())
           else `($(← localIdent fn) $(← own.mapM (liftExpr ctx))*)
-        return ← liftValueApp ctx call args[ar:].toArray
-      let param? ← if ctx.params.contains fid then pure (some (← localIdent fn).getId.toString)
-        else pure none
-      liftValueApp ctx (← localIdent fn) args param?
+        return ← liftValueApp ctx call args[ar:].toArray none
+      let ref ← sourceRef ctx fn
+      let who ← if ref.isNone then pure (some (← localIdent fn).getId) else pure none
+      liftValueApp ctx (← localIdent fn) args ref who
     | _ =>
       -- A function-valued expression applied to arguments.
-      let f' ← liftExpr ctx fn
-      liftValueApp ctx (← `(($f'))) args
+      let (f', ref) ← liftExprRef ctx fn
+      liftValueApp ctx (← `(($f'))) args ref
 
 /-- A source redex `(fun x₁ … xₖ => b) a₁ … aₙ`: each argument is bound once with `let`, never
 substituted (D27). Arguments beyond the lambdas are applied to the resulting value. -/
@@ -447,15 +509,20 @@ partial def liftRedex (ctx : BodyCtx) (fn : Expr) (args : Array Expr) : LiftM Te
   while h : i < args.size do
     match f with
     | .lam n ty b _ =>
-      let a' ← liftExpr { ctx with origin? := some n } args[i]
+      let (a', r?) ← liftExprRef { ctx with origin? := some n } args[i]
       let x ← newLocal n ty
+      if let some r := r? then
+        modify fun st => { st with fnRefs := st.fnRefs.insert x.fvarId! r }
       binds := binds.push (← localIdent x, ← liftTy ty, a')
       f := b.instantiate1 x
       i := i + 1
     | .mdata _ b => f := b
     | _ => break
-  let core ← liftExpr ctx (mkAppN f args[i:])
-  mkLets binds core
+  let (core, rc?) ← liftExprRef ctx (mkAppN f args[i:])
+  let t ← mkLets binds core
+  -- the redex's value is its body's (review of PR 275): re-stamped for the binding around it
+  if let some r := rc? then stampValue r
+  return t
 
 /-- An operand of `atom!` (step P11.0, Fable's ruling 1): a projection `Prod.fst x` or `Prod.snd x`
 of a local variable `x` of an owned type is read as the owner's structural projection of the
@@ -492,20 +559,27 @@ partial def liftResultProj? (ctx : BodyCtx) (e : Expr) : LiftM (Option Term) := 
   unless (← getEnv).contains proj do return none
   return some (← `($(mkCIdent proj) $(← liftExpr ctx args[2]!)))
 
-/-- Applies a lifted function value to arguments, one supply per arrow (D27). The first
-application of a named parameter `param?` is a delegation to it; every other is to a function
-value with no name (step V16.3). -/
+/-- Applies a lifted function value to arguments, one supply per arrow (D27). `ref?` is the
+value's reference when the lifter can name it (step V19.2): the `j`-th argument's supply goes to
+arrow `ref.arrow + j`, and a parameter's first arrow stays a delegation to the parameter by name
+(step V16.3). Without one, each supply goes to an unknown receiver, named by `who` when it is a
+local (J5). -/
 partial def liftValueApp (ctx : BodyCtx) (head : Term) (args : Array Expr)
-    (param? : Option String := none) : LiftM Term := do
+    (ref? : Option FnRefRec) (who : Option Name := none) : LiftM Term := do
   let mut r := head
-  let mut first := true
+  let mut j := 0
   for a in args do
-    let use : UseRec := match first, param? with
-      | true, some k => .applyParam k
-      | _, _ => .applyValue
-    first := false
+    let use : UseRec := match ref? with
+      | some { base := .param k, arrow := 0 } => if j == 0 then .applyParam k
+          else .applyFn { base := .param k, arrow := j }
+      | some ref => .applyFn (ref.after j)
+      | none => .applyUnknown who
+    j := j + 1
     let s ← siteSupply ctx none use
     r ← `($r $s $(← liftExpr ctx a))
+  -- the application's value is the reference past the arrows it fed (review of PR 275): stamped,
+  -- so a binding of a partial application names it
+  if let some ref := ref? then stampValue (ref.after j)
   return r
 
 /-- `fun x₁ … xₙ => b` as a function value: `fun (s₁ : Supply) (x₁ : A₁') => … fun sₙ xₙ =>
@@ -521,6 +595,7 @@ partial def liftLambda (ctx : BodyCtx) (e : Expr) : LiftM Term := do
   let mut r := body'
   for (x, s) in (xs.zip ss).reverse do
     r ← `(fun ($(← localIdent s) : KicsLean.Supply) ($(← localIdent x) : $(← localTy x)) => $r)
+  stampValue { base := .lam lam, arrow := 0 }
   return r
 
 /-- The supply for a new site, recorded for the summary as the use `use` (step V16.3). -/
@@ -570,23 +645,34 @@ partial def partialApp (ctx : BodyCtx) (given : Array (Expr × Bool)) (ty : Expr
   let mut r := call
   for ((x, t), s) in (xs.zip ss).reverse do
     r ← `(fun ($s : KicsLean.Supply) ($x : $t) => $r)
-  mkLets binds r
+  let out ← mkLets binds r
+  stampValue { base := .lam lam, arrow := 0 }
+  return out
 
 /-- Applications of constants. -/
 partial def liftConstApp (ctx : BodyCtx) (c : Name) (args : Array Expr) : LiftM Term := do
   let env ← getEnv
   -- Placeholders (D6).
   if c == ``Logic.choice && args.size ≥ 4 then
-    let a' ← liftExpr ctx args[2]!
-    let b' ← liftExpr ctx (← betaVars (mkApp args[3]! (mkConst ``Unit.unit)))
+    let (a', ra) ← liftExprRef ctx args[2]!
+    let (b', rb) ← liftExprRef ctx (← betaVars (mkApp args[3]! (mkConst ``Unit.unit)))
     let n ← freshSite
     noteUse ctx.lam? (some n) .alloc ctx.origin?
     if ctx.dynamic then noCtx "a choice inside a lambda" else noteSite n .branch
     let some sv := ctx.supply? | throwError "lift: a supply is needed here but the group has none"
     let ch ← `(Cleap.choice2 (Cleap.Supply.idAt $(quote n) $sv) (fun _ => $a') (fun _ => $b'))
-    return ← liftValueApp ctx (← `(($ch))) args[4:].toArray
+    -- A choice between two named function values is a value of its own (step V19.2, J3); its
+    -- alternatives are taken at arrow 0, as the choice is.
+    let ref? : Option FnRefRec := match ra, rb with
+      | some { base := x, arrow := 0 }, some { base := y, arrow := 0 } =>
+        some { base := .choice n x y, arrow := 0 }
+      | _, _ => none
+    if args.size == 4 then
+      if let some r := ref? then stampValue r
+      return ch
+    return ← liftValueApp ctx (← `(($ch))) args[4:].toArray ref?
   if c == ``Logic.failed && args.size ≥ 2 then
-    return ← liftValueApp ctx (← `((KicsLean.NonDet.fail))) args[2:].toArray
+    return ← liftValueApp ctx (← `((KicsLean.NonDet.fail))) args[2:].toArray none
   if c == ``Logic.free && args.size ≥ 2 then
     if (← inCtx (whnf args[0]!)).isForall then
       throwError "logic: `free` at a function type is not supported (D27)"
@@ -617,7 +703,7 @@ partial def liftConstApp (ctx : BodyCtx) (c : Name) (args : Array Expr) : LiftM 
     noteUse ctx.lam? (some n) (.prim ``KicsLean.unify) ctx.origin?
     let some sv := ctx.supply? | throwError "lift: a supply is needed here but the group has none"
     let u ← `($(mkCIdent bc.ofRef) (KicsLean.unify (Cleap.Supply.site $(quote n) $sv) $a' $b'))
-    return ← liftValueApp ctx (← `(($u))) args[3:].toArray
+    return ← liftValueApp ctx (← `(($u))) args[3:].toArray none
   if c == ``Logic.atom && args.size ≥ 3 then
     -- `atom!` (step C3d): the operands' type must be connected to the runtime with a Peano
     -- shape; each operand crosses to `KicsLean.N.L` through `toRef`, and the result crosses
@@ -654,14 +740,14 @@ partial def liftConstApp (ctx : BodyCtx) (c : Name) (args : Array Expr) : LiftM 
     let some sv := ctx.supply? | throwError "lift: a supply is needed here but the group has none"
     let a ← `($(mkCIdent bc.ofRef)
       (KicsLean.linAtom (Cleap.Supply.site $(quote n) $sv) $rel [$ops,*] $k))
-    return ← liftValueApp ctx (← `(($a))) args[3:].toArray
+    return ← liftValueApp ctx (← `(($a))) args[3:].toArray none
   if c == ``Logic.ensure && args.size ≥ 3 then
     -- `b &> x`: the generated `Bool.L` crosses to `KicsLean.Bool.L` through `toRef`.
     let bc ← boolConnection
     let b' ← liftExpr ctx args[1]!
     let x' ← liftExpr ctx args[2]!
     let e ← `(KicsLean.ensure.L $ctx.lvl ($(mkCIdent bc.toRef) $b') $x')
-    return ← liftValueApp ctx (← `(($e))) args[3:].toArray
+    return ← liftValueApp ctx (← `(($e))) args[3:].toArray none
   if c == ``dite then return ← liftDite ctx args
   let ci ← getConstInfo c
   let binders ← inCtx (forallTelescopeReducing ci.type fun xs _ => pure xs.size)
@@ -691,7 +777,7 @@ partial def liftConstApp (ctx : BodyCtx) (c : Name) (args : Array Expr) : LiftM 
     let sArg ← if ctx.group.supply then pure #[← siteSupply ctx (some .callSelf) (.callUnit m.unitName)]
       else pure #[]
     let call ← unitApp m.unitName `G (idTerms ctx.ks ++ #[(⟨ctx.lvl.raw⟩ : Term)] ++ sArg ++ others' ++ #[st'])
-    return ← liftValueApp ctx (← `(($call))) args[n:].toArray
+    return ← liftValueApp ctx (← `(($call))) args[n:].toArray none
   -- Lifted functions.
   if let some lf := findIn liftedFunExt env c then
     let n := lf.groupArity
@@ -723,7 +809,8 @@ partial def liftConstApp (ctx : BodyCtx) (c : Name) (args : Array Expr) : LiftM 
         pure #[← siteSupply ctx (if env.contains ctxR then some (.callExt ctxR) else none) (.callLift lf.lift)]
       else pure #[]
     let call ← `($(mkCIdent lf.lift) $ctx.lvl $sArg* $args'*)
-    return ← liftValueApp ctx (← `(($call))) args[n:].toArray
+    -- Past its lambda group, the function the lifted function returns (step V19.2, J4).
+    return ← liftValueApp ctx (← `(($call))) args[n:].toArray (some { base := .ret lf.lift, arrow := 0 })
   liftRigid ctx c ci args instTy
 
 /-- Tier 2 (J5, TASK-3i I7): a call of a function with no lift is emitted inline as
@@ -905,7 +992,7 @@ partial def liftRigid (ctx : BodyCtx) (c : Name) (ci : ConstantInfo) (args : Arr
       as := as.push ⟨(← localIdent x).raw⟩
   let call ← mkLets binds (← mk as)
   let rest := if pre?.isSome then #[] else args[nb:].toArray
-  liftValueApp ctx (← `(($call))) rest
+  liftValueApp ctx (← `(($call))) rest none
 
 /-- `if h : p then t h else e h` (`dite`) in logic code: supported only as the request to check
 a tier 2 callee's precondition (TASK-E1, E1.5, decision K8′), `if h : p x then f x h else
