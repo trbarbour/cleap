@@ -188,6 +188,7 @@ def generatorModules : List Entry := [
     (`Cleap.Meta.NegClaim, ""),
     (`Cleap.Meta.ParamEvidence, ""),
     (`Cleap.Meta.Plan, ""),
+    (`Cleap.Meta.Reason, "the reasons of a missing connection proof, shared by the connections (step P19.1)"),
     (`Cleap.Meta.Shape, ""),
     (`Cleap.Meta.Surface, ""),
     (`Cleap.Meta.Types, ""),
@@ -317,6 +318,7 @@ def metaprograms : List Name := [
   `Cleap.Meta.PairGen,
   `Cleap.Meta.PairTarget,
   `Cleap.Meta.Plan,
+  `Cleap.Meta.Reason,
   `Cleap.Meta.Surface,
   `Cleap.Meta.Types,
   `Cleap.Meta.Typing]

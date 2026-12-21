@@ -89,8 +89,6 @@ inductive MonoReason where
   /-- A pair (in role `role`) whose fields are not both connected: the product owner's order covers
   pairs of connected types. -/
   | pairUnconnected (role : TypeRole) (detail : String)
-  /-- Match sites on different scrutinee types call each other (no order of batches). -/
-  | mixedScrutinees (detail : String)
   /-- The walk found no lemma; `construct` is where it got stuck. -/
   | walk (construct : MonoTac.WalkStuck) (detail : String)
   /-- The tactic left goals or metavariables. -/
@@ -108,7 +106,7 @@ def monoReasonTag : Name := `cleap.monoReason
 
 /-- The display detail. -/
 def MonoReason.detail : MonoReason → String
-  | .callee _ d | .notConnected _ _ d | .pairUnconnected _ d | .mixedScrutinees d | .walk _ d
+  | .callee _ d | .notConnected _ _ d | .pairUnconnected _ d | .walk _ d
   | .incomplete d | .nameTaken _ d | .limit _ d | .fault _ d => d
 
 /-- The reason with its detail set. -/
@@ -117,7 +115,6 @@ def MonoReason.withDetail (r : MonoReason) (d : String) : MonoReason :=
   | .callee c _ => .callee c d
   | .notConnected r t _ => .notConnected r t d
   | .pairUnconnected r _ => .pairUnconnected r d
-  | .mixedScrutinees _ => .mixedScrutinees d
   | .walk c _ => .walk c d
   | .incomplete _ => .incomplete d
   | .nameTaken n _ => .nameTaken n d
@@ -129,7 +126,6 @@ def MonoReason.cause : MonoReason → String
   | .callee _ _ => ""
   | .notConnected r t _ => s!"not connected: {r.render} ({t.render})"
   | .pairUnconnected r _ => s!"a pair whose fields are not both connected: {r.render}"
-  | .mixedScrutinees _ => "match sites on different scrutinee types call each other"
   | .walk c _ => s!"the walk fails at {c.render}"
   | .incomplete _ => "the proof incomplete"
   | .nameTaken _ _ => "the proof's name is taken"
@@ -391,8 +387,8 @@ def evidenceGroup (units : Array Name) : CommandElabM Unit := do
         if !order.contains j && (callsOf j).all order.contains then
           order := order.push j; progress := true
     unless order.size == m do
-      throwError (ConnReason.encodeWith (MonoReason.mixedScrutinees "")
-        m!"match sites on different scrutinee types call each other")
+      -- No program reaches it (step P19, Fable's ruling D5): untagged, so a fault if one does.
+      throwError "match sites on different scrutinee types call each other"
     pure (order.map (#[·]))
   let mut proofs : Array Name := #[]
   let mut done : Array Ident := #[]
@@ -562,7 +558,9 @@ def emitEvidence (units : Array Name) (plain : Option Name) (lifts : Array Name)
   -- One unit of partial work (doc/TASK-E8.md H3): a failure is undone and its reason recorded,
   -- typed (step P19.2); `noEvidenceExt` keeps its message, for display.
   let form : ConnForm := if plain.isSome then .plain else .group
-  let why? : Option MonoReason ← attemptTyped .anonymous
+  -- The injection label (step P19, T6): `f.L.mono`, or the group's first unit's `u.mono`.
+  let label := match plain with | some l => l ++ `mono | none => units[0]! ++ `mono
+  let why? : Option MonoReason ← attemptTyped label
     (limited <| match plain with
       | some l => evidencePlain l
       | none => evidenceGroup units)

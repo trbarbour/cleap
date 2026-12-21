@@ -568,7 +568,9 @@ def emitGoodness (units : Array Name) (plain : Option Name) (lifts : Array Name)
         modifyEnv fun env => noGoodExt.addEntry env (p, ConnReason.message why)
   -- One unit of partial work (doc/TASK-E8.md H3): a failure is undone and its reason recorded,
   -- typed (step P19.3).
-  let why? : Option GoodReason ← attemptTyped .anonymous
+  -- The injection label (step P19, T6): `f.L.good`, or the group's first unit's `u.good`.
+  let label := match plain with | some l => l ++ `good | none => units[0]! ++ `good
+  let why? : Option GoodReason ← attemptTyped label
     (match plain with
       | some l => goodPlain l
       | none => goodGroup units)

@@ -1,0 +1,2 @@
+Cleap.Bridge.P16Tests.e5aGen.L: internal 1 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.P16Tests.rec1Last.L: internal 1 over future frames; public: fixed; a call site uses a proper extension

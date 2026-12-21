@@ -76,7 +76,8 @@ key-proof rule or its failure. The coverage tool marks their entries and counts 
 change in counts they cause is never read as a regression. One list, by module; no per-declaration
 marker. -/
 def stepTestModules : List Name :=
-  [`Cleap.Bridge.P15Tests, `Cleap.Bridge.P16Tests, `Cleap.Bridge.P17Tests, `Cleap.Bridge.P18Tests]
+  [`Cleap.Bridge.P15Tests, `Cleap.Bridge.P16Tests, `Cleap.Bridge.P17Tests, `Cleap.Bridge.P18Tests,
+    `Cleap.Bridge.P19Tests, `Cleap.Tests.P19Fixtures]
 
 -- Every step-test module is an example module.
 #guard stepTestModules.all fun m => exampleModules.any (·.1 == m)

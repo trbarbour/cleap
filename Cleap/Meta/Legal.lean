@@ -239,6 +239,17 @@ def legalQuery (lift : Name) : CommandElabM Unit := do
   unless env.contains ctx do throwReason LegalReason.noContext
   let ty ← liftTermElabM do inferType (← mkConstWithLevelParams lift)
   let withSupply ← liftTermElabM <| forallTelescopeReducing ty fun xs _ => pure (xs.size == 2)
+  -- Step P19.2: a result type without a legality predicate (`LegalShape`) is a reason, not an
+  -- elaboration failure of the statement (a fault, found by the fixture
+  -- `Cleap.Tests.P19Fixtures.xq`).
+  liftTermElabM <| forallTelescopeReducing ty fun _ res => do
+    let res ← whnf res
+    let hasShape ← try
+        pure (← synthInstance? (← mkAppOptM ``KicsLean.LegalShape #[some res, none])).isSome
+      catch _ => pure false
+    unless hasShape do
+      throwError (legalScope (.noLemmas .result (TypeShape.of res))
+        m!"legality: result type `{res}` has no legality lemmas")
   let callees ← liftTermElabM <| predCallees legalWalk env lift
   let lemmas := legalLemmaIdents env ++ callees.map mkCIdent
   let legal := base ++ `legal
@@ -270,7 +281,9 @@ def emitLegality (units : Array Name) (plain : Option Name) (lifts : Array Name)
   -- recorded with it as its outcome (step P19.2).
   for n in (match plain with | some l => #[l] | none => units.map (· ++ `G)) do
     if let some c := legalDeclined? env n then commit (.single form (some (.declined c))); return
-  let why? : Option LegalReason ← attemptTyped .anonymous do
+  -- The injection label (step P19, T6): `f.L.legal`, or the group's first unit's `u.legal`.
+  let label := match plain with | some l => l ++ `legal | none => units[0]! ++ `legal
+  let why? : Option LegalReason ← attemptTyped label do
     match plain with
     | some l => if isQuery then legalQuery l else predPlain legalWalk l
     | none => predGroup legalWalk units

@@ -1,0 +1,3 @@
+Cleap.Bridge.P17Tests.rf.L: internal 3 over future frames; public: future, fixed; a call site uses a proper extension
+Cleap.Bridge.P17Tests.rfr.L: internal 3 over future frames; public: future, fixed; a call site uses a proper extension
+Cleap.Bridge.P17Tests.rfrLast.L: internal 3 over future frames; public: future, fixed; a call site uses a proper extension

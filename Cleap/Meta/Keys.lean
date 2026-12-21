@@ -311,6 +311,48 @@ def KeysRecord.generalisation (r : KeysRecord) : Option KeysGeneralisation :=
   | some .future | some .captured => some (if r.extended then .extended else .unused)
   | _ => none
 
+/-! ## The knot table (step P19.5, doc/TASK-P19.md R6; Fable's ruling D10, D11) -/
+
+/-- How a public obligation is shown: one entry per hypothesis a caller supplies, in order. -/
+def KeysFrame.render : KeysFrame → String
+  | .fixed => "fixed"
+  | .future => "future"
+
+/-- **A row of the knot table** for a lift proved in a future-frame form (R6, D10), `none` for any
+other record: the internal hypotheses over future frames (each unit's knot, discharged by the group's
+fuel wrapper: at least one, which is R6's "every group has the obligation"); the public obligation
+left after the wrapper, verbatim (one entry per hypothesis a caller supplies; empty is "no
+caller-supplied hypothesis", never "nothing owed"); and the use, a fact about call sites, never a
+property derived from one caller (R7): whether a call site in the proof uses a proper extension. -/
+def KeysRecord.knotRow (r : KeysRecord) : Option String :=
+  match r.succeeded with
+  | some .future | some .captured =>
+    let pub := if r.obligation.isEmpty then "no caller-supplied hypothesis"
+      else ", ".intercalate (r.obligation.toList.map KeysFrame.render)
+    let use := if r.extended then "a call site uses a proper extension"
+      else "no call site observed uses one"
+    some s!"internal {r.futureHyps} over future frames; public: {pub}; {use}"
+  | _ => none
+
+/-- **The knot table as per-module pin files** `knots/M.pin` (D11: the checked-in copy is per
+module; a total appears only in a report, from a run): one line per lift, sorted. -/
+def knotsPinTable (entries : Array (Name × Name × KeysRecord)) : List (String × String) := Id.run do
+  let mut byFile : Std.HashMap String (Array String) := {}
+  for (m, n, r) in entries do
+    if let some row := r.knotRow then
+      let p := s!"knots/{m.toString (escape := false)}.pin"
+      byFile := byFile.insert p ((byFile.getD p #[]).push s!"{n.toString (escape := false)}: {row}")
+  return (byFile.toList.map fun (p, ls) => (p, "\n".intercalate (ls.qsort (· < ·)).toList ++ "\n")).mergeSort
+    (fun a b => a.1 ≤ b.1)
+
+#guard knotsPinTable #[(`M, `g.L, { attempts := #[{ form := .future }], futureHyps := 1 }),
+    (`M, `f.L, { attempts := #[{ form := .fixed }] }),
+    (`N, `h.L,
+      { attempts := #[{ form := .captured }], futureHyps := 2, extended := true,
+        obligation := #[.fixed, .future] })] ==
+  [("knots/M.pin", "g.L: internal 1 over future frames; public: no caller-supplied hypothesis; no call site observed uses one\n"),
+   ("knots/N.pin", "h.L: internal 2 over future frames; public: fixed, future; a call site uses a proper extension\n")]
+
 /-- How each lift's key proof was attempted: `f.L ↦ record` (steps P17.1, P18.2). -/
 initialize keysFormExt : MapExt KeysRecord ← registerMapExt `Cleap.Meta.keysFormExt
 

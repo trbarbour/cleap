@@ -54,8 +54,6 @@ only. Typing turned off is no reason: it is the record's state (`ConnRecord.off`
 inductive TypedReason where
   /-- A query without a generated typing context. -/
   | noContext
-  /-- Not a query: typing is generated for queries (fuel and supply only) and match sites. -/
-  | notQuery
   /-- A pair-valued query result: pairs are typed as scrutinees and arguments only. -/
   | pairResult
   /-- The result type has no `TermTyping` instance. -/
@@ -64,15 +62,14 @@ inductive TypedReason where
   | callee (c : Name) (detail : String)
   /-- A type of the statement, in role `role`, has no typing lemmas (or no typing predicate). -/
   | noLemmas (role : TypeRole) (ty : TypeShape) (detail : String)
-  /-- Match sites on different scrutinee types call each other. -/
-  | mixedScrutinees (detail : String)
   /-- Conservation: the typing context is not flat and the scoped theorem needs the query's proof
   of `conn` (`c`), which is missing (a reference: Fable's ruling D4). -/
   | upstream (conn : ConnKind) (c : Name) (detail : String)
   /-- Conservation: the context is not flat and the result type has no stated goodness bridge. -/
   | noGoodBridge (ty : TypeShape) (detail : String)
-  /-- Conservation: the result type has no `Conserves` instance (`pair`: a pair result). -/
-  | noConserves (pair : Bool)
+  /-- Conservation of a pair result: the conversion from raw answers lacks a `Conserves` instance
+  for a pair (typed source correspondence is available directly). -/
+  | pairNoConserves
   /-- The walk found no lemma; `construct` is where it got stuck. -/
   | walk (construct : MonoTac.WalkStuck) (detail : String)
   /-- The tactic left goals or metavariables. -/
@@ -91,12 +88,10 @@ def typedReasonTag : Name := `cleap.typedReason
 /-- The full message, for display (the texts of the generator before step P19). -/
 def TypedReason.message : TypedReason → String
   | .noContext => "no generated typing context"
-  | .notQuery => "typing is generated for queries (fuel and supply only)"
   | .pairResult => "a pair-valued result: pairs are typed as scrutinees and arguments only (Q24); a pair result needs a semantics and instances for `Prod.L`"
   | .noTypeCode => "the result type has no `TermTyping` instance (typing of products is not generated)"
-  | .noConserves true => "pair result: typed source correspondence is available directly (`SourceLevel` against typed answers); the conversion from raw answers lacks conservation (no `Conserves` instance for a pair)"
-  | .noConserves false => "the result type has no `Conserves` instance"
-  | .callee _ d | .noLemmas _ _ d | .mixedScrutinees d | .upstream _ _ d | .noGoodBridge _ d
+  | .pairNoConserves => "pair result: typed source correspondence is available directly (`SourceLevel` against typed answers); the conversion from raw answers lacks conservation (no `Conserves` instance for a pair)"
+  | .callee _ d | .noLemmas _ _ d | .upstream _ _ d | .noGoodBridge _ d
   | .walk _ d | .incomplete d | .nameTaken _ d | .limit _ d | .fault _ d => d
 
 /-- The reason with its detail set. -/
@@ -104,7 +99,6 @@ def TypedReason.withDetail (r : TypedReason) (d : String) : TypedReason :=
   match r with
   | .callee c _ => .callee c d
   | .noLemmas r t _ => .noLemmas r t d
-  | .mixedScrutinees _ => .mixedScrutinees d
   | .upstream k c _ => .upstream k c d
   | .noGoodBridge t _ => .noGoodBridge t d
   | .walk c _ => .walk c d
@@ -117,16 +111,13 @@ def TypedReason.withDetail (r : TypedReason) (d : String) : TypedReason :=
 /-- The cause: constructors and names only. -/
 def TypedReason.cause : TypedReason → String
   | .noContext => "a query without a generated typing context"
-  | .notQuery => "not a query"
   | .pairResult => "a pair-valued query result"
   | .noTypeCode => "a result type without a type code"
   | .callee _ _ => ""
   | .noLemmas r t _ => s!"no typing lemmas: {r.render} ({t.render})"
-  | .mixedScrutinees _ => "match sites on different scrutinee types call each other"
   | .upstream k _ _ => s!"conservation needs {k.render}, which is missing"
   | .noGoodBridge t _ => s!"conservation needs a goodness bridge for {t.render}"
-  | .noConserves true => "conservation: a pair result"
-  | .noConserves false => "conservation: no `Conserves` instance"
+  | .pairNoConserves => "conservation: a pair result"
   | .walk c _ => s!"the walk fails at {c.render}"
   | .incomplete _ => "the proof incomplete"
   | .nameTaken _ _ => "the proof's name is taken"
@@ -320,8 +311,8 @@ def typedGroup (units : Array Name) : CommandElabM Unit := do
         if !order.contains j && (callsOf j).all order.contains then
           order := order.push j; progress := true
     unless order.size == m do
-      throwError (typedTag (.mixedScrutinees "")
-        m!"typing: match sites on different scrutinee types call each other")
+      -- No program reaches it (step P19, Fable's ruling D5): untagged, so a fault if one does.
+      throwError "typing: match sites on different scrutinee types call each other"
     pure (order.map (#[·]))
   let mut proofs : Array Name := #[]
   let mut done : Array Ident := #[]
@@ -438,7 +429,8 @@ def emitTypedGroup (units : Array Name) : CommandElabM Unit := do
     return
   -- One unit of partial work (doc/TASK-E8.md H3): a failure is undone and recorded, typed
   -- (step P19.3).
-  let why? : Option TypedReason ← attemptTyped .anonymous (typedGroup units)
+  -- The injection label (step P19, T6): the group's first unit's `u.typed`.
+  let why? : Option TypedReason ← attemptTyped (units[0]! ++ `typed) (typedGroup units)
   for u in units do commitTyped (u ++ `L) (.single .group why?)
 
 /-- Runs `x` as one all-or-nothing attempt: on an exception or a new error, the environment and
@@ -466,7 +458,9 @@ def emitTyping (lift : Name) : CommandElabM Unit := do
       tys.size == 1 && tys[0]!.isConstOf ``Nat
   let withSupply ← liftTermElabM <| forallTelescopeReducing ty fun xs _ => pure (xs.size == 2)
   unless isQuery do
-    record .notQuery; return
+    -- Only a query has a generated typing context: a lift with one that isn't is a generator
+    -- fault (no program reaches it; step P19, Fable's ruling D5).
+    record (.fault .unexpected "typing is generated for queries (fuel and supply only)"); return
   let sorted ← liftTermElabM <| forallTelescopeReducing ty fun _ b => do
     let msgs0 ← Core.getMessageLog
     let ok ← try
@@ -493,7 +487,8 @@ def emitTyping (lift : Name) : CommandElabM Unit := do
   let lemmas := typedLemmaIdents env ++ typedCallees env lift
   let typed := base ++ `typed
   let unf ← liftUnfold env lift
-  let why? : Option TypedReason ← attemptTyped .anonymous (atRoot <| withScope
+  -- The injection label (step P19, T6): `q.L.typed`.
+  let why? : Option TypedReason ← attemptTyped (lift ++ `typed) (atRoot <| withScope
       (fun sc => { sc with opts := Elab.async.set sc.opts false }) <| elabCommand (← `(command|
       theorem $(mkIdent typed):ident : ∀ n,
           KicsLean.TermTyping.Typed $(mkCIdent ctx) $(← if withSupply
@@ -555,16 +550,17 @@ def emitTyping (lift : Name) : CommandElabM Unit := do
       else if env.contains (base ++ `R) then `($(mkCIdent (base ++ `R)).run)
       else `($(mkCIdent lift))
     let v := mkIdent `v
-    match ← attempt (atRoot <| withScope
+    match ← attemptTyped (ρ := TypedReason) .anonymous (atRoot <| withScope
         (fun sc => { sc with opts := Elab.async.set sc.opts false }) <| elabCommand (← `(command|
         theorem $(mkIdent iff):ident : ∀ $v:ident,
             KicsLean.answers $(mkCIdent ctx) $prog $v ↔ KicsLean.answersRaw $prog $v :=
           fun $v => KicsLean.answers_iff_raw $(mkCIdent flat) $(mkCIdent typed) $v))) with
     | none => proofs := proofs.push iff; recordIff none
-    | some _ =>
-      -- Step B7 (Y9): for a pair result, say what is available and what is missing. The
-      -- instance's absence is what an elaboration failure here means (no walk, no tactic).
-      recordIff (some (.noConserves (res.isAppOfArity `Prod.L 2)))
+    | some why =>
+      -- Step B7 (Y9): for a pair result, say what is available and what is missing (the
+      -- instance's absence is what a failure here means). Any other result: the attempt's own
+      -- reason (no program reaches it; step P19, D5).
+      recordIff (some (if res.isAppOfArity `Prod.L 2 then .pairNoConserves else why))
   recordGeneratedProofs proofs
 
 /-- The fixed statement of `q.typed` for the query lifted as `lift` (D39): every run is typed in
