@@ -294,7 +294,9 @@ def docs_only(repo: str, number: int) -> bool:
     files = gh_pages(f"repos/{repo}/pulls/{number}/files")
     if len(files) >= 3000:
         return False   # the API lists at most 3000 files: assume code
-    return bool(files) and all(DOC_FILE.search(f["filename"]) for f in files)
+    # A rename counts by both paths: a script renamed into doc/ still changes what CI runs.
+    paths = [p for f in files for p in (f["filename"], f.get("previous_filename")) if p]
+    return bool(files) and all(DOC_FILE.search(p) for p in paths)
 
 
 CODE_FILE: Final = re.compile(r"(\.lean$|^lakefile\.(toml|lean)$|^lake-manifest\.json$|^lean-toolchain$)")

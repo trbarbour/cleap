@@ -318,11 +318,13 @@ def review_clean_from(receipts: list[CodexReceipt], eligible: list[str], start: 
 
 def timeline(opened: datetime, merged: datetime, frozen: str, eligible: list[str], frozen_pushed: datetime,
              done_frozen: datetime | None, done_head: datetime | None, receipts: list[CodexReceipt],
-             prev_landing: datetime | None, refreshes: list[tuple[str, datetime, str]], lrun: Run | None,
+             prev_landing: datetime | None,
+             refreshes: list[tuple[str, datetime, str, tuple[datetime, datetime] | None]], lrun: Run | None,
              mains: list[Run], holds: list[tuple[datetime, datetime]]) -> Timeline:
     """The pure part: approval, selection, the refresh, and each wait's cause, from what the API gave.
     `done_frozen`/`done_head`: when every check on the frozen head / the landing head had completed green
-    (None: never). `refreshes`: each merge of main as (sha, pushed, kind), in push order."""
+    (None: never). `refreshes`: each merge of main as (sha, pushed, kind, the start and end of
+    its pull request run), in push order."""
     notes: list[str] = []
     # Approval: every check on the frozen head complete, and a clean receipt for it (or, when the
     # frozen head's own review had a finding, the first clean receipt after it).
@@ -344,7 +346,7 @@ def timeline(opened: datetime, merged: datetime, frozen: str, eligible: list[str
     refresh: str | None = None
     refresh_pushed: datetime | None = None
     kind = "none"
-    for sha, pushed, k in refreshes:
+    for sha, pushed, k, _ in refreshes:
         refresh, refresh_pushed, kind = sha, pushed, k
         if pushed >= selected:
             break
@@ -354,18 +356,28 @@ def timeline(opened: datetime, merged: datetime, frozen: str, eligible: list[str
     raw: list[Stage] = [Stage("own CI and review", opened, approved),
                         Stage("waiting for the front", approved, selected)]
     t = selected
-    if refresh_pushed is not None and refresh_pushed > t and lrun is not None and lrun.head == refresh:
-        # Waiting for main's run: the part of [t, refresh_pushed] during which a push run of main was going.
-        waiting_main = union_length([(max(t, m.queued), min(refresh_pushed, m.ended)) for m in mains])
-        cut = t + min(waiting_main, refresh_pushed - t)
-        if kind == "clean":
-            raw.append(Stage("waiting for main's run", t, cut))
-            raw.append(Stage("idle before the refresh", cut, refresh_pushed))
-        else:
-            # The change's thread resolved a conflict (or edited the merge): that work, not main's
-            # run, is what the wait was for.
-            raw.append(Stage("conflict resolution", t, refresh_pushed))
-        t = refresh_pushed
+    after = [r for r in refreshes if r[1] > t]
+    if after and lrun is not None and lrun.head == after[-1][0]:
+        if len(after) > 1:
+            notes.append(f"{len(after)} refreshes after selection (main moved during integration)")
+        prev_run: tuple[datetime, datetime] | None = None
+        for sha, pushed, k, run in after:
+            if k == "clean":
+                # The part of [t, pushed] when a push run of main was going, then the superseded refresh's own
+                # run, then idle. Placed one after another: only their lengths matter.
+                waiting_main = min(union_length([(max(t, m.queued), min(pushed, m.ended)) for m in mains]), pushed - t)
+                cut = t + waiting_main
+                raw.append(Stage("waiting for main's run", t, cut))
+                if prev_run is not None:
+                    rr = min(union_length([(max(t, prev_run[0]), min(pushed, prev_run[1]))]), pushed - cut)
+                    raw.append(Stage("refresh run", cut, cut + rr))
+                    cut = cut + rr
+                raw.append(Stage("idle before the refresh", cut, pushed))
+            else:
+                # The change's thread resolved a conflict (or edited the merge): that work, not main's
+                # run, is what the wait was for.
+                raw.append(Stage("conflict resolution", t, pushed))
+            t, prev_run = pushed, run
     if lrun is not None and t < lrun.ended <= merged:   # a landing run that ended before selection: no wait
         if lrun.queued > t:
             raw.append(Stage("idle before the refresh", t, lrun.queued))
@@ -412,12 +424,14 @@ def landing(repo: str, number: int, prev_landing: datetime | None, mains: list[R
     frozen_pushed = frozen_runs[0].queued if frozen_runs else need(
         ts(own[-1]["commit"]["committer"]["date"]), "commit date")
     head = pr["head"]["sha"]
-    refreshes: list[tuple[str, datetime, str]] = []
+    refreshes: list[tuple[str, datetime, str, tuple[datetime, datetime] | None]] = []
     for c in commits:
         if is_refresh(c):
             rs = runs_by_sha[c["sha"]]
             pushed = rs[0].queued if rs else need(ts(c["commit"]["committer"]["date"]), "commit date")
-            refreshes.append((c["sha"], pushed, refresh_kind(c["sha"], [p["sha"] for p in c["parents"]])))
+            prs = [r for r in rs if r.event == "pull_request"]
+            span = (prs[-1].started, prs[-1].ended) if prs else None
+            refreshes.append((c["sha"], pushed, refresh_kind(c["sha"], [p["sha"] for p in c["parents"]]), span))
     landing_runs = [r for r in runs_by_sha.get(head, []) if r.event == "pull_request"]
     lrun = landing_runs[-1] if landing_runs else None
     last_check = all_checks_done(checks(repo, head))
@@ -482,7 +496,7 @@ def self_test() -> int:
     lrun = Run(1, "8fd6b7f", "pull_request", T("22:39"), T("22:39"), T("22:49"), "success")
     tl = timeline(T("21:02"), T("23:24"), "68b0a41", ["68b0a41", "8fd6b7f"], T("21:51"), None, T("00:32", 21),
                   [CodexReceipt(T("21:04"), "34fff09768", True)], T("22:25"),
-                  [("de9ff51", T("21:51"), "clean"), ("8fd6b7f", T("22:39"), "clean")], lrun, [], [])
+                  [("de9ff51", T("21:51"), "clean", None), ("8fd6b7f", T("22:39"), "clean", None)], lrun, [], [])
     assert tl.approved == T("23:24"), tl.approved            # capped: never approved before landing
     assert any("capped" in n for n in tl.notes) and any("before its selection" in n for n in tl.notes)
     assert tl.selected == tl.approved
@@ -490,7 +504,7 @@ def self_test() -> int:
     lrun = Run(2, "c", "pull_request", T("19:53"), T("19:53"), T("20:07"), "success")
     tl = timeline(T("18:49"), T("20:08"), "f00", ["f00", "c"], T("19:00"), T("19:10"), T("20:07"),
                   [CodexReceipt(T("19:05"), "f00", True), CodexReceipt(T("19:58"), "c", True)], T("19:00"),
-                  [("c", T("19:53"), "conflict")], lrun, [Run(3, "m", "push", T("19:32"), T("19:32"), T("19:46"), "success")], [])
+                  [("c", T("19:53"), "conflict", None)], lrun, [Run(3, "m", "push", T("19:32"), T("19:32"), T("19:46"), "success")], [])
     causes = {s.cause: round(s.length) for s in tl.stages}
     assert tl.approved == T("19:10") and causes["conflict resolution"] == 43 and "waiting for main's run" not in causes, causes
     assert causes["refresh run"] == 14, causes
@@ -509,10 +523,20 @@ def self_test() -> int:
     two = [Run(5, "m", "push", T("10:00"), T("10:00"), T("10:10"), "success"),
            Run(6, "n", "push", T("10:00"), T("10:00"), T("10:10"), "success")]
     tl = timeline(T("09:00"), T("10:31"), "f00", ["f00", "r"], T("09:30"), T("10:00"), T("10:30"),
-                  [CodexReceipt(T("09:40"), "f00", True)], None, [("r", T("10:20"), "clean")], lr, two, [])
+                  [CodexReceipt(T("09:40"), "f00", True)], None, [("r", T("10:20"), "clean", None)], lr, two, [])
     causes = {s.cause: round(s.length) for s in tl.stages}
     assert causes["waiting for main's run"] == 10 and causes["idle before the refresh"] == 10, causes
     assert union_length([(T("10:00"), T("10:10")), (T("10:05"), T("10:20")), (T("10:30"), T("10:40"))]) == timedelta(minutes=30)
+    # Two refreshes after selection: main runs 10:00-10:10, first refresh 10:10 (its run 10:10-10:20), main
+    # moved; second refresh 10:40, landing run 10:40-10:50, merged 10:51.
+    lr2 = Run(7, "r2", "pull_request", T("10:40"), T("10:40"), T("10:50"), "success")
+    tl = timeline(T("09:00"), T("10:51"), "f00", ["f00", "r1", "r2"], T("09:30"), T("10:00"), T("10:50"),
+                  [CodexReceipt(T("09:40"), "f00", True)], None,
+                  [("r1", T("10:10"), "clean", (T("10:10"), T("10:20"))), ("r2", T("10:40"), "clean", None)], lr2,
+                  [Run(8, "m", "push", T("10:00"), T("10:00"), T("10:10"), "success")], [])
+    causes = {c: round(sum(x.length for x in tl.stages if x.cause == c)) for c in {x.cause for x in tl.stages}}
+    assert causes["waiting for main's run"] == 10 and causes["refresh run"] == 20, causes
+    assert causes["idle before the refresh"] == 20, causes
     # A hold inside a wait is counted as held.
     tl = timeline(T("18:49"), T("20:08"), "f00", ["f00", "c"], T("19:00"), T("19:10"), T("20:07"),
                   [CodexReceipt(T("19:05"), "f00", True)], None, [], None, [], [(T("19:30"), T("19:40"))])
