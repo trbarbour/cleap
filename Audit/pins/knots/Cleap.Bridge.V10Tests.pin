@@ -1,0 +1,4 @@
+Cleap.Bridge.V10Tests.addD.L: internal 1 over future frames; public: fixed, fixed; no call site observed uses one
+Cleap.Bridge.V10Tests.addP.L: internal 1 over future frames; public: fixed, fixed; no call site observed uses one
+Cleap.Bridge.V10Tests.addTwo.L: internal 1 over future frames; public: fixed, fixed; no call site observed uses one
+Cleap.Bridge.V10Tests.addZ.L: internal 1 over future frames; public: fixed, fixed; no call site observed uses one

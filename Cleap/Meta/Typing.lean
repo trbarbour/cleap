@@ -43,8 +43,122 @@ def typingOffReason : String := "typing generation is off here (`set_option clea
 /-- Typing proofs: `q.L ↦ q.typed`. -/
 initialize typedExt : MapExt Name ← registerMapExt `Cleap.Meta.typedExt
 
-/-- Why a query has no typing proof. -/
+/-- Why a query has no typing proof: display only, the message of the typed record's final reason
+(`typedRecordExt`, step P19.3), or `typingOffReason` where the generator is off. -/
 initialize noTypedExt : MapExt String ← registerMapExt `Cleap.Meta.noTypedExt
+
+/-! ## Typed reasons (step P19.3, doc/TASK-P19.md R2) -/
+
+/-- **Why a typing proof (or a query's conservation) is missing** (step P19.3). `detail` is display
+only. Typing turned off is no reason: it is the record's state (`ConnRecord.off`, Fable's ruling D6). -/
+inductive TypedReason where
+  /-- A query without a generated typing context. -/
+  | noContext
+  /-- A pair-valued query result: pairs are typed as scrutinees and arguments only. -/
+  | pairResult
+  /-- The result type has no `TermTyping` instance. -/
+  | noTypeCode
+  /-- It calls `c`, which is not typed; `detail` shows `c`'s reason (looked up at the time). -/
+  | callee (c : Name) (detail : String)
+  /-- A type of the statement, in role `role`, has no typing lemmas (or no typing predicate). -/
+  | noLemmas (role : TypeRole) (ty : TypeShape) (detail : String)
+  /-- Conservation: the typing context is not flat and the scoped theorem needs the query's proof
+  of `conn` (`c`), which is missing (a reference: Fable's ruling D4). -/
+  | upstream (conn : ConnKind) (c : Name) (detail : String)
+  /-- Conservation: the context is not flat and the result type has no stated goodness bridge. -/
+  | noGoodBridge (ty : TypeShape) (detail : String)
+  /-- Conservation of a pair result: the conversion from raw answers lacks a `Conserves` instance
+  for a pair (typed source correspondence is available directly). -/
+  | pairNoConserves
+  /-- The walk found no lemma; `construct` is where it got stuck. -/
+  | walk (construct : MonoTac.WalkStuck) (detail : String)
+  /-- The tactic left goals or metavariables. -/
+  | incomplete (detail : String)
+  /-- The proof's name is already taken by a declaration of the user's. -/
+  | nameTaken (n : Name) (detail : String)
+  /-- A resource limit. -/
+  | limit (kind : Limit) (detail : String)
+  /-- A generator fault. -/
+  | fault (kind : Fault) (detail : String)
+  deriving DecidableEq, Repr, Inhabited, ToJson, FromJson
+
+/-- The tag of typing's reasons (D2). -/
+def typedReasonTag : Name := `cleap.typedReason
+
+/-- The full message, for display (the texts of the generator before step P19). -/
+def TypedReason.message : TypedReason → String
+  | .noContext => "no generated typing context"
+  | .pairResult => "a pair-valued result: pairs are typed as scrutinees and arguments only (Q24); a pair result needs a semantics and instances for `Prod.L`"
+  | .noTypeCode => "the result type has no `TermTyping` instance (typing of products is not generated)"
+  | .pairNoConserves => "pair result: typed source correspondence is available directly (`SourceLevel` against typed answers); the conversion from raw answers lacks conservation (no `Conserves` instance for a pair)"
+  | .callee _ d | .noLemmas _ _ d | .upstream _ _ d | .noGoodBridge _ d
+  | .walk _ d | .incomplete d | .nameTaken _ d | .limit _ d | .fault _ d => d
+
+/-- The reason with its detail set. -/
+def TypedReason.withDetail (r : TypedReason) (d : String) : TypedReason :=
+  match r with
+  | .callee c _ => .callee c d
+  | .noLemmas r t _ => .noLemmas r t d
+  | .upstream k c _ => .upstream k c d
+  | .noGoodBridge t _ => .noGoodBridge t d
+  | .walk c _ => .walk c d
+  | .incomplete _ => .incomplete d
+  | .nameTaken n _ => .nameTaken n d
+  | .limit k _ => .limit k d
+  | .fault k _ => .fault k d
+  | r => r
+
+/-- The cause: constructors and names only. -/
+def TypedReason.cause : TypedReason → String
+  | .noContext => "a query without a generated typing context"
+  | .pairResult => "a pair-valued query result"
+  | .noTypeCode => "a result type without a type code"
+  | .callee _ _ => ""
+  | .noLemmas r t _ => s!"no typing lemmas: {r.render} ({t.render})"
+  | .upstream k _ _ => s!"conservation needs {k.render}, which is missing"
+  | .noGoodBridge t _ => s!"conservation needs a goodness bridge for {t.render}"
+  | .pairNoConserves => "conservation: a pair result"
+  | .walk c _ => s!"the walk fails at {c.render}"
+  | .incomplete _ => "the proof incomplete"
+  | .nameTaken _ _ => "the proof's name is taken"
+  | .limit .heartbeats _ => "a resource limit (heartbeats)"
+  | .limit .recDepth _ => "a resource limit (recursion depth)"
+  | .fault .injected _ => "a generator fault (injected by a test)"
+  | .fault .unexpected _ => "a generator fault"
+
+/-- Typing's reasons, in the shared machinery (step P19.3). -/
+instance : ConnReason TypedReason where
+  tag := typedReasonTag
+  limit := .limit
+  fault := .fault
+  walk? c := some (.walk c "")
+  proof?
+    | .incomplete => some (.incomplete "")
+    | .nameTaken n => some (.nameTaken n "")
+  kind
+    | .limit l _ => .limit l
+    | .fault f _ => .fault f
+    | _ => .ordinary
+  withDetail := TypedReason.withDetail
+  message := TypedReason.message
+  cause := TypedReason.cause
+
+/-- How each lift's typing proof was attempted (step P19.3); a query's conservation under
+`q.wellTyped_iff_raw`. -/
+initialize typedRecordExt : MapExt (ConnRecord ConnForm TypedReason) ←
+  registerMapExt `Cleap.Meta.typedRecordExt
+
+/-- Records a typing outcome for `p`: the typed record, and the display message of a failure (or
+of the generator turned off). -/
+def commitTyped (p : Name) (r : ConnRecord ConnForm TypedReason) : CommandElabM Unit := do
+  modifyEnv fun env => typedRecordExt.addEntry env (p, r)
+  if r.off then
+    modifyEnv fun env => noTypedExt.addEntry env (p, typingOffReason)
+  else if let some why := r.final then
+    modifyEnv fun env => noTypedExt.addEntry env (p, ConnReason.message why)
+
+/-- A typing reason tagged onto `msg`. -/
+def typedTag (r : TypedReason) (msg : MessageData) : MessageData := ConnReason.encodeWith r msg
 
 /-- The lemmas `cleap_typed` may use: the generic ones, every connected type's, and the
 product table's. -/
@@ -100,12 +214,14 @@ def argTyped (env : Environment) (Γ x : Expr) : MetaM (Option Expr) := do
   let ty ← normArgTy (← inferType x)
   if isPlainArg ty then return none
   if let some h ← hypOf? env Γ x then return some h
-  unless ty.isForall do throwError "typing: type `{ty}` has no typing lemmas"
+  unless ty.isForall do
+    throwError (typedTag (.noLemmas .arg (TypeShape.of ty) "") m!"typing: type `{ty}` has no typing lemmas")
   forallTelescopeReducing ty fun as r => do
     let r ← whnf r
     -- A pair result (step P11): `TermTyping.Typed` of the owner's instance, its table `Prod.L.TY`.
     unless (typedConnection? env r).isSome || isProdTable env r do
-      throwError "typing: continuation result type `{r}` has no typing lemmas"
+      throwError (typedTag (.noLemmas .contResult (TypeShape.of r) "")
+        m!"typing: continuation result type `{r}` has no typing lemmas")
     let rec go (i : Nat) (bs : Array Expr) : MetaM Expr := do
       if h : i < as.size then
         let a := as[i]
@@ -113,7 +229,8 @@ def argTyped (env : Environment) (Γ x : Expr) : MetaM (Option Expr) := do
         if isPlainArg aty then go (i + 1) bs
         else match ← hypOf? env Γ a with
           | some h => withLocalDeclD (Name.mkSimple s!"ha{i}") h fun ha => go (i + 1) (bs.push ha)
-          | none => throwError "typing: continuation argument type `{aty}` has no typing lemmas"
+          | none => throwError (typedTag (.noLemmas .contArg (TypeShape.of aty) "")
+              m!"typing: continuation argument type `{aty}` has no typing lemmas")
       else mkForallFVars (as ++ bs) (← typedExpr Γ (mkAppN x as))
     termination_by as.size - i
     some <$> go 0 #[]
@@ -135,7 +252,8 @@ def typedStmt (env : Environment) (f ty : Expr) : MetaM Expr :=
   forallTelescopeReducing ty fun xs res => do
     let res ← whnf res
     unless (typedConnection? env res).isSome || isProdTable env res do
-      throwError "typing: result type `{res}` has no typing lemmas"
+      throwError (typedTag (.noLemmas .result (TypeShape.of res) "")
+        m!"typing: result type `{res}` has no typing lemmas")
     withLocalDeclD `Γ (mkConst ``KicsLean.TypingCtx) fun Γ =>
       withTypedHyps env Γ xs fun hs => do
         mkForallFVars (xs ++ #[Γ] ++ hs) (← typedExpr Γ (mkAppN f xs))
@@ -158,9 +276,11 @@ def typedGroup (units : Array Name) : CommandElabM Unit := do
   let tyOf : Expr → Expr → Expr → MetaM (Expr × Option Name) := fun scrTy Γ x => do
     if isProdTable env scrTy then return (← mkAppM `Prod.L.TY #[Γ, x], none)
     let some c := typedConnection? env scrTy
-      | throwError "typing: scrutinee type `{scrTy}` has no typing lemmas"
+      | throwError (typedTag (.noLemmas .scrutinee (TypeShape.of scrTy) "")
+          m!"typing: scrutinee type `{scrTy}` has no typing lemmas")
     unless env.contains (c.toRef.getPrefix ++ `TY_of_typed) do
-      throwError "typing: scrutinee type `{scrTy}` has no typing predicate"
+      throwError (typedTag (.noLemmas .scrutinee (TypeShape.of scrTy) "")
+        m!"typing: scrutinee type `{scrTy}` has no typing predicate")
     return (mkApp2 (mkConst (c.toRef.getPrefix ++ `TY)) Γ x, some (c.toRef.getPrefix ++ `TY_of_typed))
   -- The batches proved by one induction each: the whole group when its scrutinees have one
   -- type; otherwise one unit at a time, callees first (a pair match hands its fields to a match
@@ -191,6 +311,7 @@ def typedGroup (units : Array Name) : CommandElabM Unit := do
         if !order.contains j && (callsOf j).all order.contains then
           order := order.push j; progress := true
     unless order.size == m do
+      -- No program reaches it (step P19, Fable's ruling D5): untagged, so a fault if one does.
       throwError "typing: match sites on different scrutinee types call each other"
     pure (order.map (#[·]))
   let mut proofs : Array Name := #[]
@@ -224,8 +345,8 @@ def typedGroup (units : Array Name) : CommandElabM Unit := do
     let hxId := names.back!
     liftTermElabM <| addTheorem groupName groupStmt (← `(Parser.Tactic.tacticSeq|
       intro $names*
-      induction $hxId:ident <;> intros <;> cleap_split_ands <;> $unfoldG:tactic <;> and_intros <;>
-        intros <;> $closeB:tactic))
+      induction $hxId:ident <;> cleap_carry 0 <;> cleap_split_ands <;> $unfoldG:tactic <;> and_intros <;>
+        cleap_carry 1 <;> $closeB:tactic))
     proofs := proofs.push groupName
     -- 2. The projections `u.G.typed`, with `TermTyping.Typed` of a connected scrutinee, or
     -- the table predicate of a pair.
@@ -281,10 +402,10 @@ def typedGroup (units : Array Name) : CommandElabM Unit := do
   liftTermElabM <| addTheorem lName lStmt (← `(Parser.Tactic.tacticSeq|
     intro $nId:ident
     induction $nId:ident with
-    | zero => and_intros <;> intros <;> $unfoldL:tactic <;> $closeL:tactic
+    | zero => and_intros <;> cleap_carry 2 <;> $unfoldL:tactic <;> $closeL:tactic
     | succ $nId:ident $ihId:ident =>
       cleap_split_ands
-      and_intros <;> intros <;> $unfoldL:tactic <;> $closeL:tactic))
+      and_intros <;> cleap_carry 2 <;> $unfoldL:tactic <;> $closeL:tactic))
   proofs := proofs.push lName
   -- 4. The projections `u.L.typed`.
   for j in [:m] do
@@ -304,15 +425,13 @@ def typedGroup (units : Array Name) : CommandElabM Unit := do
 /-- Tries typing for a group of match-site units; a failure is recorded for each unit (K11). -/
 def emitTypedGroup (units : Array Name) : CommandElabM Unit := do
   unless cleap.typing.get (← getOptions) do
-    for u in units do
-      modifyEnv fun env => noTypedExt.addEntry env (u ++ `L, typingOffReason)
+    for u in units do commitTyped (u ++ `L) { off := true }
     return
-  -- One unit of partial work (doc/TASK-E8.md H3): a failure is undone and recorded.
-  if let .error e ← Atomic.attempt .anonymous (typedGroup units)
-      (onError := fun _ => m!"the typing proof did not elaborate") then
-    let msg ← (← addMessageContext e).toString
-    for u in units do
-      modifyEnv fun env => noTypedExt.addEntry env (u ++ `L, msg)
+  -- One unit of partial work (doc/TASK-E8.md H3): a failure is undone and recorded, typed
+  -- (step P19.3).
+  -- The injection label (step P19, T6): the group's first unit's `u.typed`.
+  let why? : Option TypedReason ← attemptTyped (units[0]! ++ `typed) (typedGroup units)
+  for u in units do commitTyped (u ++ `L) (.single .group why?)
 
 /-- Runs `x` as one all-or-nothing attempt: on an exception or a new error, the environment and
 messages are restored and the reason returned (`Cleap.Meta.Atomic.attempt`, doc/TASK-E8.md H3). -/
@@ -326,12 +445,12 @@ def emitTyping (lift : Name) : CommandElabM Unit := do
   let env ← getEnv
   let base := lift.getPrefix
   let ctx := base ++ `ctx
-  let record (why : String) : CommandElabM Unit :=
-    modifyEnv fun env => noTypedExt.addEntry env (lift, why)
+  -- A reason decided before the proof's attempt is that attempt's outcome (step P19.3).
+  let record (why : TypedReason) : CommandElabM Unit := commitTyped lift (.single .query (some why))
   unless env.contains ctx do
-    record "no generated typing context"; return
+    record .noContext; return
   unless cleap.typing.get (← getOptions) do
-    record typingOffReason; return
+    commitTyped lift { off := true }; return
   let ty ← liftTermElabM do inferType (← mkConstWithLevelParams lift)
   let isQuery ← liftTermElabM <| forallTelescopeReducing ty fun xs _ => do
     let tys : Array Expr ← xs.mapM fun x => inferType x
@@ -339,7 +458,9 @@ def emitTyping (lift : Name) : CommandElabM Unit := do
       tys.size == 1 && tys[0]!.isConstOf ``Nat
   let withSupply ← liftTermElabM <| forallTelescopeReducing ty fun xs _ => pure (xs.size == 2)
   unless isQuery do
-    record "typing is generated for queries (fuel and supply only)"; return
+    -- Only a query has a generated typing context: a lift with one that isn't is a generator
+    -- fault (no program reaches it; step P19, Fable's ruling D5).
+    record (.fault .unexpected "typing is generated for queries (fuel and supply only)"); return
   let sorted ← liftTermElabM <| forallTelescopeReducing ty fun _ b => do
     let msgs0 ← Core.getMessageLog
     let ok ← try
@@ -354,26 +475,27 @@ def emitTyping (lift : Name) : CommandElabM Unit := do
   unless sorted do
     let pairRes ← liftTermElabM <| forallTelescopeReducing ty fun _ b => do
       return (← whnf b).isAppOf `Prod.L
-    if pairRes then
-      record "a pair-valued result: pairs are typed as scrutinees and arguments only (Q24); a pair result needs a semantics and instances for `Prod.L`"
-    else record "the result type has no `TermTyping` instance (typing of products is not generated)"
+    record (if pairRes then .pairResult else .noTypeCode)
     return
   -- A callee without typing (a match site on a pair, say) is the reason, named.
   if let some v := env.find? lift |>.bind (·.value?) then
     for c in v.getUsedConstants do
       if (typedExt.getState env).contains c then continue
       if let some why := (noTypedExt.getState env).find? c then
-        record s!"it calls `{c.replacePrefix base .anonymous}`, which is not typed: {why}"; return
+        record (.callee c s!"it calls `{c.replacePrefix base .anonymous}`, which is not typed: {why}")
+        return
   let lemmas := typedLemmaIdents env ++ typedCallees env lift
   let typed := base ++ `typed
   let unf ← liftUnfold env lift
-  if let some why ← attempt (atRoot <| withScope
+  -- The injection label (step P19, T6): `q.L.typed`.
+  let why? : Option TypedReason ← attemptTyped (lift ++ `typed) (atRoot <| withScope
       (fun sc => { sc with opts := Elab.async.set sc.opts false }) <| elabCommand (← `(command|
       theorem $(mkIdent typed):ident : ∀ n,
           KicsLean.TermTyping.Typed $(mkCIdent ctx) $(← if withSupply
             then `($(mkCIdent lift) n KicsLean.Supply.root) else `($(mkCIdent lift) n)) := by
-        intro n; simp only [$unf,*]; cleap_typed [$lemmas,*]))) then
-    record why; return
+        intro n; simp only [$unf,*]; cleap_typed [$lemmas,*])))
+  commitTyped lift (.single .query why?)
+  if why?.isSome then return
   modifyEnv fun env => typedExt.addEntry env (lift, typed)
   let mut proofs := #[typed]
   let flat := base ++ `ctx_flat
@@ -385,8 +507,8 @@ def emitTyping (lift : Name) : CommandElabM Unit := do
         simp only [$(mkCIdent ctx):ident, $ctxR:ident] at h
         repeat (first | (split at h) | cases h))))).isNone
   let iff := base ++ `wellTyped_iff_raw
-  let recordIff (why : String) : CommandElabM Unit :=
-    modifyEnv fun env => noTypedExt.addEntry env (iff, why)
+  let recordIff (why? : Option TypedReason) : CommandElabM Unit :=
+    commitTyped iff (.single .conservation why?)
   let progT : Term ←
     if !withSupply then `(fun n _ => $(mkCIdent lift) n)
     else if env.contains (base ++ `R) then `($(mkCIdent (base ++ `R)).run)
@@ -399,16 +521,18 @@ def emitTyping (lift : Name) : CommandElabM Unit := do
     let good := base ++ `good
     if !(← getEnv).contains good then
       let why := ((noGoodExt.getState (← getEnv)).find? lift).getD "no goodness proof"
-      recordIff s!"the typing context is not flat (a data root of product type code), and the scoped theorem needs scope from goodness, which is missing: {why}"
+      recordIff (some (.upstream .good lift
+        s!"the typing context is not flat (a data root of product type code), and the scoped theorem needs scope from goodness, which is missing: {why}"))
     else
       -- Step B7 (Y4): `q.good` is stated at `Simulates.Good []`; the result type's stated bridge
       -- `T.L.good_untyped` gives the untyped goodness `Completes.good_scoped` reads.
       match goodConnection? (← getEnv) res with
-      | none => recordIff s!"the typing context is not flat (a data root of product type code), and the result type `{res}` has no stated goodness bridge (`T.L.good_untyped`)"
+      | none => recordIff (some (.noGoodBridge (TypeShape.of res)
+          s!"the typing context is not flat (a data root of product type code), and the result type `{res}` has no stated goodness bridge (`T.L.good_untyped`)"))
       | some c =>
       let bridge := mkCIdent (c.toRef.getPrefix ++ `good_untyped)
       let v := mkIdent `v
-      match ← attempt (atRoot <| withScope
+      match ← attemptTyped (ρ := TypedReason) .anonymous (atRoot <| withScope
           (fun sc => { sc with opts := Elab.async.set sc.opts false }) <| elabCommand (← `(command|
           theorem $(mkIdent iff):ident : ∀ $v:ident,
               KicsLean.answers $(mkCIdent ctx) $progT $v ↔ KicsLean.answersRaw $progT $v :=
@@ -416,8 +540,9 @@ def emitTyping (lift : Name) : CommandElabM Unit := do
               (fun n => ⟨$(mkCIdent typed) n,
                 KicsLean.Completes.good_scoped (($bridge _).1 ($(mkCIdent good) n))⟩)
               $v))) with
-      | none => proofs := proofs.push iff
-      | some why => recordIff s!"the scoped theorem did not elaborate (no `ConservesScoped` instance for the result type?): {why}"
+      | none => proofs := proofs.push iff; recordIff none
+      | some why => recordIff (some (why.withDetail
+          s!"the scoped theorem did not elaborate (no `ConservesScoped` instance for the result type?): {why.message}"))
   if flatOk then
     proofs := proofs.push flat
     let prog : Term ←
@@ -425,17 +550,17 @@ def emitTyping (lift : Name) : CommandElabM Unit := do
       else if env.contains (base ++ `R) then `($(mkCIdent (base ++ `R)).run)
       else `($(mkCIdent lift))
     let v := mkIdent `v
-    match ← attempt (atRoot <| withScope
+    match ← attemptTyped (ρ := TypedReason) .anonymous (atRoot <| withScope
         (fun sc => { sc with opts := Elab.async.set sc.opts false }) <| elabCommand (← `(command|
         theorem $(mkIdent iff):ident : ∀ $v:ident,
             KicsLean.answers $(mkCIdent ctx) $prog $v ↔ KicsLean.answersRaw $prog $v :=
           fun $v => KicsLean.answers_iff_raw $(mkCIdent flat) $(mkCIdent typed) $v))) with
-    | none => proofs := proofs.push iff
-    | some _ =>
-      -- Step B7 (Y9): for a pair result, say what is available and what is missing.
-      if res.isAppOfArity `Prod.L 2 then
-        recordIff "pair result: typed source correspondence is available directly (`SourceLevel` against typed answers); the conversion from raw answers lacks conservation (no `Conserves` instance for a pair)"
-      else recordIff "the result type has no `Conserves` instance"
+    | none => proofs := proofs.push iff; recordIff none
+    | some why =>
+      -- Step B7 (Y9): for a pair result, say what is available and what is missing (the
+      -- instance's absence is what a failure here means). Any other result: the attempt's own
+      -- reason (no program reaches it; step P19, D5).
+      recordIff (some (if res.isAppOfArity `Prod.L 2 then .pairNoConserves else why))
   recordGeneratedProofs proofs
 
 /-- The fixed statement of `q.typed` for the query lifted as `lift` (D39): every run is typed in
@@ -476,9 +601,11 @@ def typingSource (lift : Name) : MetaM TypingSource := do
   let q := lift.getPrefix
   let typed := q ++ `typed
   let why := (noTypedExt.getState env).find? lift |>.getD "not a lifted query"
+  -- Step P19.3 (Fable's ruling D6): turned off is the record's state, read as data.
+  let off := ((typedRecordExt.getState env).find? lift).any (·.off)
   match env.find? typed with
   | none =>
-    if why == typingOffReason then
+    if off then
       return .absent s!"{why}, and there is no hand-written `{typed}`"
     return .absent why
   | some ci =>

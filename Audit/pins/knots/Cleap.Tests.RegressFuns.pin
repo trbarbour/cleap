@@ -1,0 +1,7 @@
+Cleap.Tests.RegressFuns.add.L: internal 1 over future frames; public: fixed, fixed; no call site observed uses one
+Cleap.Tests.RegressFuns.and.L: internal 1 over future frames; public: fixed, fixed; no call site observed uses one
+Cleap.Tests.RegressFuns.half.A1.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Tests.RegressFuns.half.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Tests.RegressFuns.isEven.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Tests.RegressFuns.isOdd.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Tests.RegressFuns.not.L: internal 1 over future frames; public: fixed; no call site observed uses one

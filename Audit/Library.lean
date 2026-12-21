@@ -190,6 +190,7 @@ def generatorModules : List Entry := [
     (`Cleap.Meta.ParamEvidence, ""),
     (`Cleap.Meta.Plan, ""),
     (`Cleap.Meta.Provider, "one provider for a derived lemma: `#logic_provider`, `#provider_check` (step E13.2)"),
+    (`Cleap.Meta.Reason, "the reasons of a missing connection proof, shared by the connections (step P19.1)"),
     (`Cleap.Meta.Shape, ""),
     (`Cleap.Meta.Surface, ""),
     (`Cleap.Meta.Types, ""),

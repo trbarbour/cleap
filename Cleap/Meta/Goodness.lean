@@ -42,8 +42,94 @@ namespace Cleap.Meta
 /-- Goodness proofs: `f.L ↦ f.L.good`. -/
 initialize goodExt : MapExt Name ← registerMapExt `Cleap.Meta.goodExt
 
-/-- Why a lifted function has no goodness proof. -/
+/-- Why a lifted function has no goodness proof: display only, the message of the typed record's
+final reason (`goodRecordExt`, step P19.3). -/
 initialize noGoodExt : MapExt String ← registerMapExt `Cleap.Meta.noGoodExt
+
+/-! ## Typed reasons (steps P19.2, P19.3; Fable's ruling D3) -/
+
+/-- **What the scope-indexed walk can say** (goodness and legality share it, `ScopeWalk`): one
+component of each connection's reasons (`GoodReason.scope`, `LegalReason.scope`), never a reason
+of its own. -/
+inductive ScopeReason where
+  /-- It calls `c`, which has no proof of the connection. -/
+  | callee (c : Name)
+  /-- A type of the statement, in role `role`, has no lemmas of the connection. -/
+  | noLemmas (role : TypeRole) (ty : TypeShape)
+  /-- The walk found no lemma; `construct` is where it got stuck. -/
+  | walk (construct : MonoTac.WalkStuck)
+  deriving DecidableEq, Repr, Inhabited, ToJson, FromJson
+
+/-- The cause of a walk's reason, for a connection named `what`. -/
+def ScopeReason.cause (what : String) : ScopeReason → String
+  | .callee _ => ""
+  | .noLemmas r t => s!"no {what} lemmas: {r.render} ({t.render})"
+  | .walk c => s!"the walk fails at {c.render}"
+
+/-- **Why a goodness proof is missing** (step P19.3). `detail` is display only. -/
+inductive GoodReason where
+  /-- The walk's reason. -/
+  | scope (r : ScopeReason) (detail : String)
+  /-- The tactic left goals or metavariables. -/
+  | incomplete (detail : String)
+  /-- The proof's name is already taken by a declaration of the user's. -/
+  | nameTaken (n : Name) (detail : String)
+  /-- A resource limit. -/
+  | limit (kind : Limit) (detail : String)
+  /-- A generator fault. -/
+  | fault (kind : Fault) (detail : String)
+  deriving DecidableEq, Repr, Inhabited, ToJson, FromJson
+
+/-- The tag of goodness's reasons (D2). -/
+def goodReasonTag : Name := `cleap.goodReason
+
+/-- The display detail. -/
+def GoodReason.detail : GoodReason → String
+  | .scope _ d | .incomplete d | .nameTaken _ d | .limit _ d | .fault _ d => d
+
+/-- The reason with its detail set. -/
+def GoodReason.withDetail (r : GoodReason) (d : String) : GoodReason :=
+  match r with
+  | .scope s _ => .scope s d
+  | .incomplete _ => .incomplete d
+  | .nameTaken n _ => .nameTaken n d
+  | .limit k _ => .limit k d
+  | .fault k _ => .fault k d
+
+/-- The cause: constructors and names only. -/
+def GoodReason.cause : GoodReason → String
+  | .scope s _ => s.cause "goodness"
+  | .incomplete _ => "the proof incomplete"
+  | .nameTaken _ _ => "the proof's name is taken"
+  | .limit .heartbeats _ => "a resource limit (heartbeats)"
+  | .limit .recDepth _ => "a resource limit (recursion depth)"
+  | .fault .injected _ => "a generator fault (injected by a test)"
+  | .fault .unexpected _ => "a generator fault"
+
+/-- Goodness's reasons, in the shared machinery (step P19.3). -/
+instance : ConnReason GoodReason where
+  tag := goodReasonTag
+  limit := .limit
+  fault := .fault
+  walk? c := some (.scope (.walk c) "")
+  proof?
+    | .incomplete => some (.incomplete "")
+    | .nameTaken n => some (.nameTaken n "")
+  kind
+    | .limit l _ => .limit l
+    | .fault f _ => .fault f
+    | _ => .ordinary
+  withDetail := GoodReason.withDetail
+  message := GoodReason.detail
+  cause := GoodReason.cause
+
+/-- How each lift's goodness proof was attempted (step P19.3); a bundle's under `f.R`. -/
+initialize goodRecordExt : MapExt (ConnRecord ConnForm GoodReason) ←
+  registerMapExt `Cleap.Meta.goodRecordExt
+
+/-- A walk's reason as goodness's, tagged onto `msg`. -/
+def goodScope (r : ScopeReason) (msg : MessageData) : MessageData :=
+  ConnReason.encodeWith (GoodReason.scope r "") msg
 
 /-- The connection of a type whose goodness lemmas were generated. -/
 def goodConnection? (env : Environment) (ty : Expr) : Option Connection :=
@@ -68,7 +154,8 @@ def scrutSW (env : Environment) (ty Γ x : Expr) : MetaM Expr := do
   if isGoodPair env ty then
     return ← mkAppM `Prod.L.SW #[mkConst ``KicsLean.GuardOK, Γ, x]
   let some c := goodConnection? env ty
-    | throwError "goodness: scrutinee type `{ty}` has no goodness lemmas"
+    | throwError (goodScope (.noLemmas .scrutinee (TypeShape.of ty))
+        m!"goodness: scrutinee type `{ty}` has no goodness lemmas")
   return mkApp3 (mkConst (c.toRef.getPrefix ++ `SW)) (mkConst ``KicsLean.GuardOK) Γ x
 
 /-- `GoodS Γ t`. -/
@@ -115,6 +202,8 @@ structure ScopeWalk where
   ext : MapExt Name
   /-- Why a lifted function has none. -/
   noExt : MapExt String
+  /-- A walk's reason, tagged onto a message as the connection's (step P19.2). -/
+  tagScope : ScopeReason → MessageData → MessageData
 
 /-- Binds the walk's typing context, if it has one. -/
 def ScopeWalk.withCtx {α : Type} (W : ScopeWalk) (k : Option Expr → MetaM α) : MetaM α :=
@@ -131,11 +220,13 @@ def argPred (W : ScopeWalk) (env : Environment) (S? : Option Expr) (Γ x : Expr)
   let ty ← normArgTy (← inferType x)
   if isPlainArg ty then return none
   if W.isType env ty then return some (← W.pred S? Γ x)
-  unless ty.isForall do throwError "{W.what}: type `{ty}` has no {W.what} lemmas"
+  unless ty.isForall do
+    throwError (W.tagScope (.noLemmas .arg (TypeShape.of ty)) m!"{W.what}: type `{ty}` has no {W.what} lemmas")
   forallTelescopeReducing ty fun as r => do
     let r ← whnf r
     unless W.isResult env r do
-      throwError "{W.what}: continuation result type `{r}` has no {W.what} lemmas"
+      throwError (W.tagScope (.noLemmas .contResult (TypeShape.of r))
+        m!"{W.what}: continuation result type `{r}` has no {W.what} lemmas")
     withLocalDeclD `Γ' (mkConst ``KicsLean.Scope) fun Γ' => do
       withLocalDeclD `hΓ (← mkAppM ``KicsLean.Scope.Sub #[Γ, Γ']) fun hΓ => do
         let rec go (i : Nat) (bs : Array Expr) : MetaM Expr := do
@@ -146,7 +237,8 @@ def argPred (W : ScopeWalk) (env : Environment) (S? : Option Expr) (Γ x : Expr)
             else if W.isType env aty then
               withLocalDeclD (Name.mkSimple s!"ha{i}") (← W.pred S? Γ' a) fun ha =>
                 go (i + 1) (bs.push ha)
-            else throwError "{W.what}: continuation argument type `{aty}` has no {W.what} lemmas"
+            else throwError (W.tagScope (.noLemmas .contArg (TypeShape.of aty))
+              m!"{W.what}: continuation argument type `{aty}` has no {W.what} lemmas")
           else
             -- Binder order: `Γ'`, `hΓ`, the arguments, then their hypotheses.
             mkForallFVars (#[Γ', hΓ] ++ as ++ bs) (← W.pred S? Γ' (mkAppN x as))
@@ -171,7 +263,8 @@ def predStmt (W : ScopeWalk) (env : Environment) (f ty : Expr) : MetaM Expr :=
   forallTelescopeReducing ty fun xs res => do
     let res ← whnf res
     unless W.isResult env res do
-      throwError "{W.what}: result type `{res}` has no {W.what} lemmas"
+      throwError (W.tagScope (.noLemmas .result (TypeShape.of res))
+        m!"{W.what}: result type `{res}` has no {W.what} lemmas")
     W.withCtx fun S? =>
       withLocalDeclD `Γ (mkConst ``KicsLean.Scope) fun Γ =>
         withPredHyps W env S? Γ xs fun hs => do
@@ -192,13 +285,14 @@ def predCallees (W : ScopeWalk) (env : Environment) (n : Name) (own : Array Name
   for c in called do
     match findIn W.ext env c with
     | some g => out := out.push g
-    | none => throwError "it calls `{c}`, which has no {W.what} proof"
+    | none => throwError (W.tagScope (.callee c) m!"it calls `{c}`, which has no {W.what} proof")
   return out
 
-/-- Distinct identifiers `b0 b1 …` for the first `max` binders of `stmt`: the binders' own
-names can repeat or be inaccessible, and `intro` only needs names. -/
+/-- Distinct identifiers for the first `max` binders of `stmt`, the reserved `MonoTac.introName i`
+(step P19.4, D15: the name carries the binder's position, so a reason names it by identity): the
+binders' own names can repeat or be inaccessible, and `intro` only needs names. -/
 def freshIdents (stmt : Expr) (max : Nat := 1000000) : Array Ident :=
-  (List.range (binderIdents stmt max).size).toArray.map fun i => mkIdent (Name.mkSimple s!"b{i}")
+  (List.range (binderIdents stmt max).size).toArray.map fun i => mkIdent (MonoTac.introName i)
 
 /-- The proof of a plain lift `f.L` (no match on an argument), `f.L.<suffix>`. -/
 def predPlain (W : ScopeWalk) (lift : Name) : CommandElabM Unit := do
@@ -258,8 +352,8 @@ def predGroup (W : ScopeWalk) (units : Array Name) : CommandElabM Unit := do
   let hxId := names.back!
   liftTermElabM <| addTheorem groupName groupStmt (← `(Parser.Tactic.tacticSeq|
     intro $names*
-    induction $hxId:ident <;> intros <;> cleap_split_ands <;> $unfoldG:tactic <;> and_intros <;>
-      intros <;> $close:tactic))
+    induction $hxId:ident <;> cleap_carry 0 <;> cleap_split_ands <;> $unfoldG:tactic <;> and_intros <;>
+      cleap_carry 1 <;> $close:tactic))
   let mut proofs := #[groupName]
   -- 2. The projections `u.G.<suffix>`: common values, `(S) Γ x hx`, common hypotheses, then the
   -- unit's parameters and theirs, in the order of the group statement.
@@ -309,10 +403,10 @@ def predGroup (W : ScopeWalk) (units : Array Name) : CommandElabM Unit := do
   liftTermElabM <| addTheorem lName lStmt (← `(Parser.Tactic.tacticSeq|
     intro $nId:ident
     induction $nId:ident with
-    | zero => and_intros <;> intros <;> $unfoldL:tactic <;> $closeL:tactic
+    | zero => and_intros <;> cleap_carry 2 <;> $unfoldL:tactic <;> $closeL:tactic
     | succ $nId:ident $ihId:ident =>
       cleap_split_ands
-      and_intros <;> intros <;> $unfoldL:tactic <;> $closeL:tactic))
+      and_intros <;> cleap_carry 2 <;> $unfoldL:tactic <;> $closeL:tactic))
   proofs := proofs.push lName
   -- 4. The projections `u.L.<suffix>`, in `predStmt`'s order.
   for j in [:m] do
@@ -367,6 +461,7 @@ def goodWalk : ScopeWalk where
   close ls := `(tactic| cleap_good [$ls,*])
   ext := goodExt
   noExt := noGoodExt
+  tagScope := goodScope
 
 /-- The goodness of an argument (see `argPred`). -/
 def argGood (env : Environment) (Γ x : Expr) : MetaM (Option Expr) := argPred goodWalk env none Γ x
@@ -436,6 +531,12 @@ def goodParamBundle (lift : Name) : CommandElabM Unit := do
   let base := lift.getPrefix
   let some (.defnInfo rInfo) := env.find? (base ++ `R) | return
   unless (findIn goodExt env lift).isSome do return
+  -- Step P19.3: a declaration that merely has the name `f.R` is not the generated bundle.
+  unless (generatedProofExt.getState env).contains (base ++ `R) do
+    throwProofFailure (.nameTaken (base ++ `R))
+      m!"`{base ++ `R}` is not the generated bundle (a declaration of the user's has its name)"
+  if env.contains (base ++ `R ++ `good) then
+    throwProofFailure (.nameTaken (base ++ `R ++ `good)) m!"`{base ++ `R ++ `good}` has already been declared"
   let arity ← liftTermElabM <| forallTelescopeReducing rInfo.type fun xs _ => pure xs.size
   if arity == 0 then return
   let res ← liftTermElabM do
@@ -461,24 +562,25 @@ def goodGroup (units : Array Name) : CommandElabM Unit := predGroup goodWalk uni
 is recorded for every unit and changes nothing else (K11). -/
 def emitGoodness (units : Array Name) (plain : Option Name) (lifts : Array Name) :
     CommandElabM Unit := do
-  let record (msg : String) : CommandElabM Unit :=
-    for p in lifts ++ units.map (· ++ `L) do
-      modifyEnv fun env => noGoodExt.addEntry env (p, msg)
-  -- One unit of partial work (doc/TASK-E8.md H3): a failure is undone and its reason recorded.
-  let r ← Atomic.attempt .anonymous
+  let commit (names : List Name) (r : ConnRecord ConnForm GoodReason) : CommandElabM Unit :=
+    for p in names do
+      modifyEnv fun env => goodRecordExt.addEntry env (p, r)
+      if let some why := r.final then
+        modifyEnv fun env => noGoodExt.addEntry env (p, ConnReason.message why)
+  -- One unit of partial work (doc/TASK-E8.md H3): a failure is undone and its reason recorded,
+  -- typed (step P19.3).
+  -- The injection label (step P19, T6): `f.L.good`, or the group's first unit's `u.good`.
+  let label := match plain with | some l => l ++ `good | none => units[0]! ++ `good
+  let why? : Option GoodReason ← attemptTyped label
     (match plain with
       | some l => goodPlain l
       | none => goodGroup units)
-    (onError := fun _ => m!"the goodness proof did not elaborate")
-  if let .error e := r then record (← (← addMessageContext e).toString)
-  -- Bundles of definitions with parameters (E1.4); a failure leaves the rest in place.
+  commit (lifts ++ units.map (· ++ `L)).toList.eraseDups
+    (.single (if plain.isSome then .plain else .group) why?)
+  -- Bundles of definitions with parameters (E1.4); a failure leaves the rest in place. Kept,
+  -- under the bundle's name, for `#logic_capabilities` (Codex on PR 50).
   for l in lifts do
-    let r ← Atomic.attempt .anonymous (goodParamBundle l)
-      -- The first new error says why.
-      (onError := fun m => m!"the bundle did not elaborate: {m.data}")
-    if let .error e := r then
-      -- Keep the reason, under the bundle's name, for `#logic_capabilities` (Codex on PR 50).
-      let msg ← (← addMessageContext e).toString
-      modifyEnv fun env => noGoodExt.addEntry env (l.getPrefix ++ `R, msg)
+    let why? : Option GoodReason ← attemptTyped .anonymous (goodParamBundle l)
+    if why?.isSome then commit [l.getPrefix ++ `R] (.single .bundle why?)
 
 end Cleap.Meta

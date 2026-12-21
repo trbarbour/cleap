@@ -52,7 +52,10 @@ declaration name** (doc/TASK-E6.md Q1): kinds `decl` (`generatedExt`), `proof` (
    form (step P17.1), are printed, never pinned. Family `records` (step V19.1, doc/TASK-V19.md J1):
    each keyed body's outcome under the record-guided validator, one line per body in the file of
    the module that wrote its key (`recordsPinTable`): validated, failed, or no record with its
-   typed cause; no total is pinned. `--pin-root DIR` compares against `DIR`.
+   typed cause; no total is pinned. Family `knots` (step P19.5, doc/TASK-P19.md R6, T5): the knot
+   table of each module's future-form key proofs, one line per lift (`Cleap.Meta.knotsPinTable`:
+   the internal hypotheses over future frames, the public obligation after the wrapper, and whether
+   a call site uses a proper extension); no total is pinned. `--pin-root DIR` compares against `DIR`.
 
 `--expect M...` is a test configuration (T2): the expected pairs come from the environment of `M...`
 instead of the main environment, steps 1, 3 and the fixture rules for `M...` are skipped.
@@ -424,7 +427,7 @@ def pinDiff (want onDisk : List (String × String)) : List String :=
 #guard (pinDiff [] [("generated/M.pin", "decl 2 none\n")]).length == 1
 
 /-- The pin families, as directories under `Audit/pins/`. -/
-def pinFamilies : List String := ["generated", "types", "keys", "records"]
+def pinFamilies : List String := ["generated", "types", "keys", "records", "knots"]
 
 /-- The pin files on disk, as relative path ↦ content. -/
 def readPins (root : System.FilePath) : IO (List (String × String)) := do
@@ -589,7 +592,9 @@ def main (args : List String) : IO UInt32 := do
     IO.println s!"coverage: key proofs by form: {keysFormLine l.keysForms}"
     let (want, pinErrs) := pinTable expected l.homes profiles
     errs := errs ++ pinErrs.toArray
-    let want := (want ++ keysPinTable l.keysFacts ++ recordsPinTable l.records).mergeSort (fun a b => a.1 ≤ b.1)
+    -- Step P19.5: the knot table of the future-form groups, per module (D11).
+    let want := (want ++ keysPinTable l.keysFacts ++ recordsPinTable l.records ++
+      knotsPinTable l.keysForms).mergeSort (fun a b => a.1 ≤ b.1)
     let root : System.FilePath := match a.pinRoot with
       | some d => d
       | none => "Audit" / "pins"

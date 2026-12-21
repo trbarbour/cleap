@@ -1785,13 +1785,15 @@ initialize registerBuiltinAttribute {
     let replaces? ← replacesOf stx[3]
     discard <| (registerCapability decl l.getPrefix c replaces?).run' }
 
-/-- Classifies a reason that the generator recorded for missing evidence (K3). -/
-def classifyReason (why : String) : Outcome :=
-  if (why.splitOn "maxHeartbeats").length > 1 || (why.splitOn "heartbeats").length > 1 then
-    .resources why
-  else if (why.splitOn "did not elaborate").length > 1 || (why.splitOn "failed").length > 1 then
-    .internalError why
-  else .unsupported why
+/-- Classifies a reason that the generator recorded for missing evidence (K3), as data (step P19,
+R4): a resource limit is `resources`, a generator fault an `internal error`, any other reason
+`unsupported`; the text is shown, never read. -/
+def classifyReason {ρ : Type} [ConnReason ρ] (why : ρ) : Outcome :=
+  let msg := ConnReason.message why
+  match ConnReason.kind why with
+  | .limit _ => .resources msg
+  | .fault _ => .internalError msg
+  | .ordinary => .unsupported msg
 
 /-- For a definition with parameters `q a₁ …` (TASK-E1, E1.4): whether `q.R` is its bundle
 (each run `(q.R a₁ …).run` is `fun n s => q.L n s (embed a₁) …`, checked by `isDefEq`), and
@@ -1855,7 +1857,7 @@ def capabilities (q : Name) : MetaM (List (Capability × Outcome)) := do
       else if paramOk then .proved s!"{q ++ `R} (Refining.refines, for every argument)" #[q ++ `R]
       else if env.contains (q ++ `R) then
         .internalError s!"`{q ++ `R}` is not a `Refining` bundle of `{l}`"
-      else match findIn noEvidenceExt env l with
+      else match (findIn monoRecordExt env l).bind (·.final) with
         | some why => classifyReason why
         | none =>
           if prog.isNone then .unsupported "a definition with parameters has no bundle `R`"
@@ -1879,8 +1881,8 @@ def capabilities (q : Name) : MetaM (List (Capability × Outcome)) := do
       else if paramGood then
         .proved s!"{q ++ `R ++ `good} (generated, for every argument)" #[q ++ `R ++ `good]
       -- The bundle's own reason first, else the lifted function's (Codex on PR 50).
-      else match (if paramOk then findIn noGoodExt env (q ++ `R) else none) <|>
-          findIn noGoodExt env l with
+      else match (if paramOk then (findIn goodRecordExt env (q ++ `R)).bind (·.final) else none) <|>
+          (findIn goodRecordExt env l).bind (·.final) with
         | some why => classifyReason why
         | none =>
           if prog.isNone then .unsupported "a definition with parameters has no goodness of its bundle"

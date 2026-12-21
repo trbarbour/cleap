@@ -103,8 +103,9 @@ run_cmd do
 -- `walk.other`, at its site: a stuck subject whose head is neither a local nor a constant.
 run_cmd liftTermElabM do
   let t := mkApp (.lam `x (mkConst ``Nat) (.bvar 0) .default) (mkNatLit 0)
-  unless (← MonoTac.WalkStuck.of t) == .other do throwError "T1: walk.other"
-  unless (← MonoTac.WalkStuck.of (mkConst ``Nat.zero)) == .const ``Nat.zero do throwError "T1: const"
+  unless (← MonoTac.WalkStuck.of t) matches .ok .other do throwError "T1: walk.other"
+  unless (← MonoTac.WalkStuck.of (mkConst ``Nat.zero)) matches .ok (.const ``Nat.zero) do
+    throwError "T1: const"
 
 -- An undecodable tag is a fault, never a fall-back to text (D2.1).
 #guard classifyAttempt (.tagged (keysReasonTag ++ `nope) m!"x") "x" false false matches .fault .unexpected _

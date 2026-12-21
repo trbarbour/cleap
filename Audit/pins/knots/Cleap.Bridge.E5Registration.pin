@@ -1,0 +1,5 @@
+Cleap.Bridge.E5Registration.e5a.L: internal 1 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.E5Registration.e5addTwo.L: internal 1 over future frames; public: fixed, fixed; no call site observed uses one
+Cleap.Bridge.E5Registration.e5even.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.E5Registration.e5odd.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.E5Registration.e5pred.L: internal 1 over future frames; public: fixed; no call site observed uses one

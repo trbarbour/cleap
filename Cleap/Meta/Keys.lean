@@ -1,4 +1,5 @@
 import Cleap.Meta.Legal
+import Cleap.Meta.Reason
 import KicsLean.KeyShape
 library_module generator
 
@@ -100,31 +101,14 @@ def KeysType.render : KeysType → String
   | .pairWithPairField => "a pair with a pair field"
   | .pairOfUnkeyed => "a pair of types without key lemmas"
 
-/-- Which resource ran out (step P18.1): told apart by Lean's own tags (`runtime.maxHeartbeats`,
-`runtime.maxRecDepth`), never by text. -/
-inductive KeysLimit where
-  | heartbeats
-  | recDepth
-  deriving DecidableEq, Repr, Inhabited, ToJson, FromJson
+/-- Which resource ran out (step P18.1): the shared `Cleap.Meta.Limit` (step P19.1). -/
+abbrev KeysLimit := Limit
 
-/-- What kind of generator fault (step P18.1, Fable's ruling D2.3): a failure a test injected into a
-completed attempt (the injection option naming its label), or any other failure the
-generator did not classify at its source (closed world: an untagged error is a fault). -/
-inductive KeysFault where
-  | injected
-  | unexpected
-  deriving DecidableEq, Repr, Inhabited, ToJson, FromJson
+/-- What kind of generator fault (step P18.1): the shared `Cleap.Meta.Fault` (step P19.1). -/
+abbrev KeysFault := Fault
 
 /-- The construct at which a key-consistency walk got stuck (`Cleap.Meta.WalkStuck`). -/
 abbrev KeysConstruct := MonoTac.WalkStuck
-
-/-- How a construct is shown in a cause. -/
-def MonoTac.WalkStuck.render : MonoTac.WalkStuck → String
-  -- A local's name is the generator's intro name (`b2`), not the source's: kept out of the cause
-  -- (Fable's addendum F2), shown in the message.
-  | .localApp _ => "an application of a local"
-  | .const n => s!"`{n}`"
-  | .other => "another term"
 
 /-- **Why a key-consistency proof is missing** (step P18.1, doc/TASK-P18.md G1), constructed where
 the failure happens. `detail` is display text only (Lean's own message, a goal): no check reads it.
@@ -141,7 +125,7 @@ inductive KeysReason where
   /-- The walk found no lemma; `construct` is where it got stuck. -/
   | walk (construct : KeysConstruct) (detail : String)
   /-- A continuation `f` whose hypothesis is at a fixed frame is used after a sharing step (P16). -/
-  | fixedFrame (f : Name) (detail : String)
+  | fixedFrame (b : MonoTac.BinderRef) (detail : String)
   /-- A caller of the captured-form group `c` cannot give its captured parameter's hypothesis over
   future frames (the caller check of step P17.2); the walk got stuck at `construct`. -/
   | callerOfCaptured (c : Name) (construct : KeysConstruct) (detail : String)
@@ -194,50 +178,49 @@ def KeysReason.withDetail (r : KeysReason) (d : String) : KeysReason :=
   | .fault k _ => .fault k d
   | r => r
 
-/-- The reason as a message to throw: the rendered text, tagged with the encoded reason (D2). -/
-def KeysReason.encode (r : KeysReason) : MessageData :=
-  .tagged (keysReasonTag ++ Name.mkSimple (toJson r).compress) (r.message : MessageData)
+/-- Ordinary, a limit or a fault (step P19.1, D1). -/
+def KeysReason.kind : KeysReason → ReasonKind
+  | .limit l _ => .limit l
+  | .fault f _ => .fault f
+  | _ => .ordinary
 
-/-- The reason tagged onto a message of the throw site's own, shown in the user's naming context.
-The throw site leaves `detail` empty: the catch site renders the message once and fills it in
-(`KeysReason.withDetail`), so a walk failure caught and retried inside the generator costs no
-rendering. -/
+/-- Key consistency's reasons, in the shared machinery (step P19.1): the tag of step P18,
+unchanged (D2). -/
+instance : ConnReason KeysReason where
+  tag := keysReasonTag
+  limit := .limit
+  fault := .fault
+  walk? c := some (.walk c "")
+  -- The shared emitter (`addKeysTheorem`): goals left are `incomplete`; a name taken stays a
+  -- generator fault, as in step P18.
+  proof?
+    | .incomplete => some (.incomplete "")
+    | .nameTaken _ => none
+  kind := KeysReason.kind
+  withDetail := KeysReason.withDetail
+  message := KeysReason.message
+  cause := KeysReason.cause
+
+/-- The reason as a message to throw: the rendered text, tagged with the encoded reason (D2). -/
+def KeysReason.encode (r : KeysReason) : MessageData := ConnReason.encode r
+
+/-- The reason tagged onto a message of the throw site's own (`ConnReason.encodeWith`). -/
 def KeysReason.encodeWith (r : KeysReason) (msg : MessageData) : MessageData :=
-  .tagged (keysReasonTag ++ Name.mkSimple (toJson r).compress) msg
+  ConnReason.encodeWith r msg
 
 /-- Throws a typed reason (step P18.1). -/
 def throwKeys {α : Type} {m : Type → Type} [Monad m] [MonadError m] (r : KeysReason) : m α :=
-  throwError r.encode
+  throwReason r
 
-/-- The node of a message that carries its tag: below the contexts Lean adds when it records or
-reports one. Never inside a composition, so a wrapped inner reason isn't taken for the outer. -/
-partial def peelContext : MessageData → MessageData
-  | .withContext _ m | .withNamingContext _ m => peelContext m
-  | m => m
-
-/-- **Decodes** the reason a message carries, if it carries one: `some (.ok r)`; `some (.error _)` for
-a tag that doesn't decode (a fault, never a fall-back to text); `none` for an untagged message.
-Lean's resource limits are tagged too (`runtime.maxHeartbeats`, `runtime.maxRecDepth`). -/
+/-- **Decodes** the reason a message carries, if it carries one (`ConnReason.decode?`). -/
 def KeysReason.decode? (msg : MessageData) : Option (Except String KeysReason) :=
-  match peelContext msg with
-  | .tagged t _ =>
-    if t == `runtime.maxHeartbeats then some (.ok (.limit .heartbeats ""))
-    else if t == `runtime.maxRecDepth then some (.ok (.limit .recDepth ""))
-    else match t with
-      | .str p j =>
-        if p == keysReasonTag then
-          some (match Json.parse j >>= fromJson? with
-            | .ok r => .ok r
-            | .error e => .error s!"undecodable reason tag: {e}")
-        else none
-      | _ => none
-  | _ => none
+  ConnReason.decode? msg
 
 -- Round trip over every constructor (Fable's ruling D2.1).
 #guard [KeysReason.noSupply, .callee `a.L, .noKeyLemmas (.head `List.L) "d", .noKeyLemmas .typeParam "d",
-    .noKeyLemmas .pairWithPairField "d", .noKeyLemmas .pairOfUnkeyed "d", .walk (.localApp `f) "d",
-    .walk (.const `KicsLean.rigid2) "d", .walk .other "d", .fixedFrame `b2 "d",
-    .callerOfCaptured `rf.L (.localApp `g) "d", .incomplete "d", .limit .heartbeats "d",
+    .noKeyLemmas .pairWithPairField "d", .noKeyLemmas .pairOfUnkeyed "d", .walk (.localApp (.stmt 0)) "d",
+    .walk (.const `KicsLean.rigid2) "d", .walk .other "d", .fixedFrame (.stmt 2) "d",
+    .callerOfCaptured `rf.L (.localApp (.intro `succ 1 0)) "d", .incomplete "d", .limit .heartbeats "d",
     .limit .recDepth "d", .fault .injected "d", .fault .unexpected "d"].all fun r =>
   match KeysReason.decode? r.encode with
   | some (.ok r') => r' == r
@@ -280,10 +263,7 @@ inductive KeysFrame where
   deriving DecidableEq, Repr, Inhabited, ToJson, FromJson
 
 /-- **One attempt** (step P18.2, G2): the form tried and its outcome, `none` when it succeeded. -/
-structure KeysAttempt where
-  form : KeysForm
-  outcome : Option KeysReason := none
-  deriving DecidableEq, Repr, Inhabited, ToJson, FromJson
+abbrev KeysAttempt := Attempt KeysForm KeysReason
 
 /-- **The record of one lift's key proof** (steps P17.1, P18.2, P18.3): every attempt, in the order
 tried, each with its outcome, so a fault or a limit an earlier attempt met stays visible when a
@@ -301,25 +281,16 @@ structure KeysRecord where
   deriving Inhabited, Repr, ToJson, FromJson
 
 /-- The form that succeeded, if one did: the last attempt, when its outcome is a success. -/
-def KeysRecord.succeeded (r : KeysRecord) : Option KeysForm :=
-  match r.attempts.back? with
-  | some { form, outcome := none } => some form
-  | _ => none
+def KeysRecord.succeeded (r : KeysRecord) : Option KeysForm := Attempts.succeeded r.attempts
 
 /-- **The reason recorded for a lift without keys** (P17's rule, kept): a fault met by any attempt,
 else a limit, else the fallback's (the statement before P16), else the last attempt's. A generator
 bug is never pinned as an ordinary limitation, nor hidden behind a limit. -/
 def KeysRecord.final (r : KeysRecord) : Option KeysReason :=
-  if r.succeeded.isSome then none else
-  let rs := r.attempts.filterMap (·.outcome)
-  (rs.find? fun | .fault .. => true | _ => false) <|>
-  (rs.find? fun | .limit .. => true | _ => false) <|>
-  ((r.attempts.find? (·.form == .fallback)).bind (·.outcome)) <|>
-  rs.back?
+  Attempts.final r.attempts (prefer := (· == .fallback))
 
 /-- The reasons of the attempts that failed before the one that succeeded (P17's `earlier`). -/
-def KeysRecord.earlier (r : KeysRecord) : Array KeysReason :=
-  if r.succeeded.isSome then r.attempts.pop.filterMap (·.outcome) else #[]
+def KeysRecord.earlier (r : KeysRecord) : Array KeysReason := Attempts.earlier r.attempts
 
 /-- **What the future-frame generalisation was** for a proof in a future-frame form (step P18.3,
 G3, Fable's ruling D5 and addendum F1), `none` for another form: a proper extension was used
@@ -339,6 +310,48 @@ def KeysRecord.generalisation (r : KeysRecord) : Option KeysGeneralisation :=
   match r.succeeded with
   | some .future | some .captured => some (if r.extended then .extended else .unused)
   | _ => none
+
+/-! ## The knot table (step P19.5, doc/TASK-P19.md R6; Fable's ruling D10, D11) -/
+
+/-- How a public obligation is shown: one entry per hypothesis a caller supplies, in order. -/
+def KeysFrame.render : KeysFrame → String
+  | .fixed => "fixed"
+  | .future => "future"
+
+/-- **A row of the knot table** for a lift proved in a future-frame form (R6, D10), `none` for any
+other record: the internal hypotheses over future frames (each unit's knot, discharged by the group's
+fuel wrapper: at least one, which is R6's "every group has the obligation"); the public obligation
+left after the wrapper, verbatim (one entry per hypothesis a caller supplies; empty is "no
+caller-supplied hypothesis", never "nothing owed"); and the use, a fact about call sites, never a
+property derived from one caller (R7): whether a call site in the proof uses a proper extension. -/
+def KeysRecord.knotRow (r : KeysRecord) : Option String :=
+  match r.succeeded with
+  | some .future | some .captured =>
+    let pub := if r.obligation.isEmpty then "no caller-supplied hypothesis"
+      else ", ".intercalate (r.obligation.toList.map KeysFrame.render)
+    let use := if r.extended then "a call site uses a proper extension"
+      else "no call site observed uses one"
+    some s!"internal {r.futureHyps} over future frames; public: {pub}; {use}"
+  | _ => none
+
+/-- **The knot table as per-module pin files** `knots/M.pin` (D11: the checked-in copy is per
+module; a total appears only in a report, from a run): one line per lift, sorted. -/
+def knotsPinTable (entries : Array (Name × Name × KeysRecord)) : List (String × String) := Id.run do
+  let mut byFile : Std.HashMap String (Array String) := {}
+  for (m, n, r) in entries do
+    if let some row := r.knotRow then
+      let p := s!"knots/{m.toString (escape := false)}.pin"
+      byFile := byFile.insert p ((byFile.getD p #[]).push s!"{n.toString (escape := false)}: {row}")
+  return (byFile.toList.map fun (p, ls) => (p, "\n".intercalate (ls.qsort (· < ·)).toList ++ "\n")).mergeSort
+    (fun a b => a.1 ≤ b.1)
+
+#guard knotsPinTable #[(`M, `g.L, { attempts := #[{ form := .future }], futureHyps := 1 }),
+    (`M, `f.L, { attempts := #[{ form := .fixed }] }),
+    (`N, `h.L,
+      { attempts := #[{ form := .captured }], futureHyps := 2, extended := true,
+        obligation := #[.fixed, .future] })] ==
+  [("knots/M.pin", "g.L: internal 1 over future frames; public: no caller-supplied hypothesis; no call site observed uses one\n"),
+   ("knots/N.pin", "h.L: internal 2 over future frames; public: fixed, future; a call site uses a proper extension\n")]
 
 /-- How each lift's key proof was attempted: `f.L ↦ record` (steps P17.1, P18.2). -/
 initialize keysFormExt : MapExt KeysRecord ← registerMapExt `Cleap.Meta.keysFormExt
@@ -652,7 +665,8 @@ syntax (name := keysSharedTac) "cleap_keys_shared " "[" ident,* "]"
 `KeyS σ K' _ t` and `t` applies a local function `f` whose key hypothesis (a local whose
 conclusion is `KeyS σ K _ (f …)`) is stated at a frame `K` other than `K'`. A function parameter's
 hypothesis is stated at the frame where it was introduced (doc/TASK-P16.md Q2); the walk doesn't
-infer the general one from it (Q3). -/
+infer the general one from it (Q3). The local's name as introduced: its reserved carrier, read
+back by `MonoTac.binderOfIntro?` (step P19.4). -/
 def fixedFrameCont? (g : MVarId) : MetaM (Option Name) := g.withContext do
   let ty ← whnfR (← instantiateMVars (← g.getType))
   unless ty.isAppOfArity ``KicsLean.KeyS 7 do return none
@@ -671,7 +685,7 @@ def fixedFrameCont? (g : MVarId) : MetaM (Option Name) := g.withContext do
       -- The same frame, or a frame the hypothesis quantifies (a general one): not fixed.
       if K == K' || xs.contains K then return none
       if (t.find? fun s => s.getAppFn == f).isSome then
-        return some (← f.fvarId!.getUserName).eraseMacroScopes
+        return some (← f.fvarId!.getUserName)
       else return none
     if let some f := found then return some f
   return none
@@ -687,9 +701,10 @@ def keysWalk (ls : Array Ident) : Tactic.TacticM Unit := do
     MonoTac.candOf .keys e (← inferType e)
   let g ← Tactic.getMainGoal
   MonoTac.atomDiagRef.set #[]
-  MonoTac.keysStuckRef.set none
+  MonoTac.stuckRef.set none
+  MonoTac.walkIntroRef.set 0
   unless ← MonoTac.walk .keys lemmas 400 g do
-    let c := ((← MonoTac.keysStuckRef.get).map (·.2)).getD .other
+    let c ← MonoTac.takeStuck
     let msg := m!"cleap_keys: no congruence lemma closes the goal{indentExpr (← g.getType)}"
     throwError (KeysReason.encodeWith (.walk c "") msg)
   Tactic.replaceMainGoal []
@@ -726,8 +741,12 @@ def keysWalk (ls : Array Ident) : Tactic.TacticM Unit := do
       s.restore
       -- Step P16 (T3): a continuation used after a sharing step, its hypothesis at a fixed frame.
       if let some f := f? then
+        -- Step P19.4 (D18, D20): the identity in the payload, the printed name in the message only;
+        -- a local without a carrier is a generator fault.
+        let some b := MonoTac.binderOfIntro? f
+          | throwError "a continuation at a fixed frame is a local `{f.eraseMacroScopes}` that carries no identity"
         let msg := m!"{fixedFrameMsg}: `{f}` is used after a sharing step extended the frame{indentD ex.toMessageData}"
-        throwError (KeysReason.encodeWith (.fixedFrame f "") msg)
+        throwError (KeysReason.encodeWith (.fixedFrame b "") msg)
       throw ex
 
 /-- `KeyS σ K R t`. -/
@@ -886,42 +905,25 @@ def keysWalkInfo : ScopeWalk where
   close ls := `(tactic| cleap_keys [$ls,*])
   ext := keysExt
   noExt := noKeysExt
+  -- Only `predCallees` runs on it: its one reason is a callee without keys (step P19.2).
+  tagScope
+    | .callee c, msg => KeysReason.encodeWith (.callee c) msg
+    | _, msg => msg
 
 /-- **The lifted functions that `n`'s value calls** (its own units `own` excepted), each callee's
-key proof; a callee without one is the typed reason `callee` (step P18.1). The keys copy of
-`Cleap.Meta.predCallees` (same callees, same order, the same first callee named), so the reason is
-constructed where the failure happens. Duplication to consolidate when the reasons of the other
-connections are typed too. -/
-def keysCallees (env : Environment) (n : Name) (own : Array Name := #[]) : MetaM (Array Name) := do
-  let W := keysWalkInfo
-  let some ci := env.find? n | return #[]
-  let some v := ci.value? | return #[]
-  let lifts := (liftedFunExt.getState env).toList.map (·.2.lift)
-  let isLift (c : Name) := lifts.contains c || (findIn monoExt env c).isSome ||
-    (findIn noEvidenceExt env c).isSome || (findIn W.ext env c).isSome ||
-    (findIn W.noExt env c).isSome
-  let called := v.getUsedConstants.filter fun c => isLift c && !own.contains c
-  let mut out := #[]
-  for c in called do
-    match findIn W.ext env c with
-    | some g => out := out.push g
-    | none => throwKeys (.callee c)
-  return out
+key proof; a callee without one is the typed reason `callee` (step P18.1). Since step P19.2 the
+shared `Cleap.Meta.predCallees`, whose walk tags the reason as key consistency's
+(`keysWalkInfo.tagScope`): the copy of step P18 is consolidated. -/
+def keysCallees (env : Environment) (n : Name) (own : Array Name := #[]) : MetaM (Array Name) :=
+  predCallees keysWalkInfo env n own
 
-/-- **Proves `stmt` by `tac` and adds it as the theorem `name`** (the keys copy of
-`Cleap.Meta.addTheorem`, step P18.1): goals or metavariables left are the typed reason
-`incomplete`; anything else (a name taken, a kernel rejection) stays untagged, a generator fault.
-Duplication to consolidate later. -/
+/-- **Proves `stmt` by `tac` and adds it as the theorem `name`** (step P18.1; since step P19.2 the
+shared `Cleap.Meta.addTheorem`, whose failures are tagged: goals or metavariables left are the
+typed reason `incomplete`; a name taken stays a generator fault, as in step P18), then the
+checkpoint `keys`. -/
 def addKeysTheorem (name : Name) (stmt : Expr) (tac : TSyntax ``Parser.Tactic.tacticSeq) :
     TermElabM Unit := do
-  if (← getEnv).contains name then throwError "`{name}` has already been declared"
-  let mvar ← mkFreshExprMVar stmt
-  let gs ← Term.withoutErrToSorry <| Tactic.run mvar.mvarId! (Tactic.withoutRecover (Tactic.evalTactic tac))
-  synthesizeSyntheticMVarsNoPostponing
-  unless gs.isEmpty do throwKeys (.incomplete "unsolved goals")
-  let val ← instantiateMVars mvar
-  if val.hasMVar || val.hasSyntheticSorry then throwKeys (.incomplete "proof incomplete")
-  addDecl (.thmDecl { name, levelParams := [], type := ← instantiateMVars stmt, value := val })
+  addTheorem name stmt tac
   Cleap.Meta.Atomic.checkpoint "keys"
 
 /-- The proof of a plain lift `f.L`, `f.L.keys`. -/
@@ -1020,8 +1022,8 @@ def keysGroup (units : Array Name) (mode : KeysForm := .future) : CommandElabM U
   let inv ← `(tactic| cleap_keys_inv [$invs,*])
   liftTermElabM <| addKeysTheorem groupName groupStmt (← `(Parser.Tactic.tacticSeq|
     intro $names*
-    induction $xId:ident <;> intros <;> $inv:tactic <;> cleap_split_ands <;> $unfoldG:tactic <;>
-      and_intros <;> intros <;> $close:tactic))
+    induction $xId:ident <;> cleap_carry 0 <;> $inv:tactic <;> cleap_split_ands <;> $unfoldG:tactic <;>
+      and_intros <;> cleap_carry 1 <;> $close:tactic))
   let mut proofs := #[groupName]
   -- 2. The projections `u.G.keys`, in the group statement's order.
   for j in [:m] do
@@ -1101,10 +1103,10 @@ def keysGroup (units : Array Name) (mode : KeysForm := .future) : CommandElabM U
   liftTermElabM <| addKeysTheorem lName lStmt (← `(Parser.Tactic.tacticSeq|
     intro $nId:ident
     induction $nId:ident with
-    | zero => and_intros <;> intros <;> $unfoldL:tactic <;> $closeL:tactic
+    | zero => and_intros <;> cleap_carry 2 <;> $unfoldL:tactic <;> $closeL:tactic
     | succ $nId:ident $ihId:ident =>
       cleap_split_ands
-      and_intros <;> intros <;> $unfoldL:tactic <;> $closeL:tactic))
+      and_intros <;> cleap_carry 2 <;> $unfoldL:tactic <;> $closeL:tactic))
   proofs := proofs.push lName
   -- 4. The projections `u.L.keys`.
   for j in [:m] do
@@ -1173,10 +1175,7 @@ work completed and a test injected a failure at its label (the injection option)
 `unexpected`; a tag that doesn't decode is an unexpected fault. -/
 def classifyAttempt (msg : MessageData) (detail : String) (completed injectedHere : Bool) :
     KeysReason :=
-  match KeysReason.decode? msg with
-  | some (.ok r) => r.withDetail detail
-  | some (.error e) => .fault .unexpected s!"{e}: {detail}"
-  | none => if completed && injectedHere then .fault .injected detail else .fault .unexpected detail
+  ConnReason.classify msg detail completed injectedHere
 
 -- A heartbeat or recursion limit, by Lean's tag; an untagged message, by the attempt's state.
 #guard classifyAttempt (.tagged `runtime.maxHeartbeats m!"t") "t" false false == .limit .heartbeats "t"
@@ -1283,15 +1282,8 @@ where
         if xs.size ≤ nCommon + 1 then return false
         xs[nCommon:xs.size - 1].toArray.anyM fun p => return (← normArgTy (← inferType p)).isForall
   /-- `attempt` with an injection label (`Atomic.attempt`), the reason typed (`classifyAttempt`). -/
-  attempt' (label : Name) (x : CommandElabM Unit) : CommandElabM (Option KeysReason) := do
-    let completed ← IO.mkRef false
-    let injectedHere := label != .anonymous &&
-      Atomic.cleap.test.injectFailureAt.get (← getOptions) == label.toString
-    match ← Atomic.attempt label (do x; completed.set true) (onError := (·.data)) with
-    | .ok () => return none
-    | .error e =>
-      let detail ← (← addMessageContext e).toString
-      return some (classifyAttempt e detail (← completed.get) injectedHere)
+  attempt' (label : Name) (x : CommandElabM Unit) : CommandElabM (Option KeysReason) :=
+    attemptTyped label x
 
 /-! ## `keycons`: the rule on hand-written terms (V2) -/
 

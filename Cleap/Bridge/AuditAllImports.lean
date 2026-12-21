@@ -161,6 +161,7 @@ import Cleap.Bridge.P15Tests
 import Cleap.Bridge.P16Tests
 import Cleap.Bridge.P17Tests
 import Cleap.Bridge.P18Tests
+import Cleap.Bridge.P19Tests
 import Cleap.Bridge.P6Client
 import Cleap.Bridge.PairCheckedEx
 import Cleap.Bridge.PairEnvGenTests
@@ -284,6 +285,7 @@ import Cleap.Tests.NegProjection
 import Cleap.Tests.Negation
 import Cleap.Tests.OpenAnswer
 import Cleap.Tests.Operators
+import Cleap.Tests.P19Fixtures
 import Cleap.Tests.ParPrune
 import Cleap.Tests.Parallel
 import Cleap.Tests.ParallelTasks

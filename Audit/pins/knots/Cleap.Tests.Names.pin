@@ -1,0 +1,3 @@
+Cleap.Tests.Names.Neg.not.L: internal 1 over future frames; public: fixed; no call site observed uses one
+Cleap.Tests.Names.isEven.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Tests.Names.isOdd.L: internal 2 over future frames; public: fixed; no call site observed uses one

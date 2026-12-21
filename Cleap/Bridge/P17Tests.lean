@@ -185,7 +185,7 @@ run_cmd do
 
 /-- The callee `c` (module `A`) has no keys; `f` (module `B`) calls it. -/
 def factsBefore : Array KeysFact := #[
-  { name := `c.L, module := `A, reason := .walk (.localApp `f) "" },
+  { name := `c.L, module := `A, reason := .walk (.localApp (.stmt 0)) "" },
   { name := `f.L, module := `B, reason := .callee `c.L },
   { name := `h.L, module := `B, reason := .noKeyLemmas (.head `List.L) "" }]
 

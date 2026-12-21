@@ -2,6 +2,7 @@ import Cleap.Meta.Connect
 import KicsLean.RigidCond
 import Cleap.PreludeProofs
 import Cleap.Meta.MonoTac
+import Cleap.Meta.Reason
 library_module generator
 
 /-!
@@ -72,8 +73,87 @@ elab "cleap_split_ands" : tactic => Tactic.withMainContext do
 /-- Monotonicity lemmas of lifted functions: `f.L ↦ f.L_mono`. -/
 initialize monoExt : MapExt Name ← registerMapExt `Cleap.Meta.monoExt
 
-/-- Why a group got no evidence, by lifted function (for `#logic_evidence`). -/
+/-- Why a group got no evidence, by lifted function (for `#logic_evidence`): display only, the
+message of the typed record's final reason (`monoRecordExt`, step P19.2). -/
 initialize noEvidenceExt : MapExt String ← registerMapExt `Cleap.Meta.noEvidenceExt
+
+/-! ## Typed reasons (step P19.2, doc/TASK-P19.md R2) -/
+
+/-- **Why a monotonicity proof is missing** (step P19.2), constructed where the failure happens.
+`detail` is the message as Lean rendered it at the catch site: display only, no check reads it. -/
+inductive MonoReason where
+  /-- It calls `c`, which has no monotonicity proof. -/
+  | callee (c : Name) (detail : String)
+  /-- A type of the statement (in role `role`) is not connected to the runtime. -/
+  | notConnected (role : TypeRole) (ty : TypeShape) (detail : String)
+  /-- A pair (in role `role`) whose fields are not both connected: the product owner's order covers
+  pairs of connected types. -/
+  | pairUnconnected (role : TypeRole) (detail : String)
+  /-- The walk found no lemma; `construct` is where it got stuck. -/
+  | walk (construct : MonoTac.WalkStuck) (detail : String)
+  /-- The tactic left goals or metavariables. -/
+  | incomplete (detail : String)
+  /-- The proof's name is already taken by a declaration of the user's. -/
+  | nameTaken (n : Name) (detail : String)
+  /-- A resource limit. -/
+  | limit (kind : Limit) (detail : String)
+  /-- A generator fault. -/
+  | fault (kind : Fault) (detail : String)
+  deriving DecidableEq, Repr, Inhabited, ToJson, FromJson
+
+/-- The tag of monotonicity's reasons (D2). -/
+def monoReasonTag : Name := `cleap.monoReason
+
+/-- The display detail. -/
+def MonoReason.detail : MonoReason → String
+  | .callee _ d | .notConnected _ _ d | .pairUnconnected _ d | .walk _ d
+  | .incomplete d | .nameTaken _ d | .limit _ d | .fault _ d => d
+
+/-- The reason with its detail set. -/
+def MonoReason.withDetail (r : MonoReason) (d : String) : MonoReason :=
+  match r with
+  | .callee c _ => .callee c d
+  | .notConnected r t _ => .notConnected r t d
+  | .pairUnconnected r _ => .pairUnconnected r d
+  | .walk c _ => .walk c d
+  | .incomplete _ => .incomplete d
+  | .nameTaken n _ => .nameTaken n d
+  | .limit k _ => .limit k d
+  | .fault k _ => .fault k d
+
+/-- The cause: constructors and names only. -/
+def MonoReason.cause : MonoReason → String
+  | .callee _ _ => ""
+  | .notConnected r t _ => s!"not connected: {r.render} ({t.render})"
+  | .pairUnconnected r _ => s!"a pair whose fields are not both connected: {r.render}"
+  | .walk c _ => s!"the walk fails at {c.render}"
+  | .incomplete _ => "the proof incomplete"
+  | .nameTaken _ _ => "the proof's name is taken"
+  | .limit .heartbeats _ => "a resource limit (heartbeats)"
+  | .limit .recDepth _ => "a resource limit (recursion depth)"
+  | .fault .injected _ => "a generator fault (injected by a test)"
+  | .fault .unexpected _ => "a generator fault"
+
+/-- Monotonicity's reasons, in the shared machinery (step P19.2). -/
+instance : ConnReason MonoReason where
+  tag := monoReasonTag
+  limit := .limit
+  fault := .fault
+  walk? c := some (.walk c "")
+  proof?
+    | .incomplete => some (.incomplete "")
+    | .nameTaken n => some (.nameTaken n "")
+  kind
+    | .limit l _ => .limit l
+    | .fault f _ => .fault f
+    | _ => .ordinary
+  withDetail := MonoReason.withDetail
+  message := MonoReason.detail
+  cause := MonoReason.cause
+
+/-- How each lift's monotonicity proof was attempted (step P19.2). -/
+initialize monoRecordExt : MapExt (ConnRecord ConnForm MonoReason) ←
+  registerMapExt `Cleap.Meta.monoRecordExt
 
 /-- The connection of a lifted type `T.L`, if it is connected. -/
 def connectionOfLifted (env : Environment) (ty : Expr) : Option Connection :=
@@ -99,7 +179,8 @@ mutual
 doc) and calls `k` with the left arguments, the right arguments and every bound variable. Fails
 with a message for a type outside the scope. -/
 partial def withMonoArgs {α : Type} [Inhabited α] (env : Environment) (tys : List Expr) (idx : Nat)
-    (k : Array Expr → Array Expr → Array Expr → MetaM α) : MetaM α := do
+    (k : Array Expr → Array Expr → Array Expr → MetaM α) (nested : Bool := false) : MetaM α := do
+  let role : TypeRole := if nested then .contArg else .arg
   match tys with
   | [] => k #[] #[] #[]
   | ty :: rest =>
@@ -113,39 +194,46 @@ partial def withMonoArgs {α : Type} [Inhabited α] (env : Environment) (tys : L
       -- A supply, or the `Unit` argument of a suspended continuation (`Unit → T.L`, which
       -- every generated case function takes, TASK-E1, E1.1): one value, shared by both sides.
       withLocalDeclD a ty fun x => do
-        withMonoArgs env rest (idx + 1) fun ls rs bs => k (#[x] ++ ls) (#[x] ++ rs) (#[x] ++ bs)
+        withMonoArgs env rest (idx + 1) (nested := nested) fun ls rs bs =>
+          k (#[x] ++ ls) (#[x] ++ rs) (#[x] ++ bs)
     else if ty.isConstOf ``Nat then
       withLocalDeclD a ty fun x => withLocalDeclD a' ty fun x' => do
         withLocalDeclD h (← mkAppM ``LE.le #[x, x']) fun hx =>
-          withMonoArgs env rest (idx + 1) fun ls rs bs =>
+          withMonoArgs env rest (idx + 1) (nested := nested) fun ls rs bs =>
             k (#[x] ++ ls) (#[x'] ++ rs) (#[x, x', hx] ++ bs)
     else if ty.isForall then
       withLocalDeclD a ty fun x => withLocalDeclD a' ty fun x' => do
-        let hty ← monoStmt env x x' ty
+        let hty ← monoStmt env x x' ty (nested := true)
         withLocalDeclD h hty fun hx =>
-          withMonoArgs env rest (idx + 1) fun ls rs bs =>
+          withMonoArgs env rest (idx + 1) (nested := nested) fun ls rs bs =>
             k (#[x] ++ ls) (#[x'] ++ rs) (#[x, x', hx] ++ bs)
     else if (connectionOfLifted env ty).isSome || isOrderedPair env ty then
       withLocalDeclD a ty fun x => withLocalDeclD a' ty fun x' => do
         withLocalDeclD h (← leExpr x x') fun hx =>
-          withMonoArgs env rest (idx + 1) fun ls rs bs =>
+          withMonoArgs env rest (idx + 1) (nested := nested) fun ls rs bs =>
             k (#[x] ++ ls) (#[x'] ++ rs) (#[x, x', hx] ++ bs)
     else if ty.isAppOf `Prod.L then
-      throwError "type `{ty}` is a pair whose fields are not both connected: the product owner's order covers pairs of connected types (doc/TASK-P3.md P3.1)"
+      throwError (ConnReason.encodeWith (MonoReason.pairUnconnected role "")
+        m!"type `{ty}` is a pair whose fields are not both connected: the product owner's order covers pairs of connected types (doc/TASK-P3.md P3.1)")
     else
-      throwError "type `{ty}` is not connected to the runtime"
+      throwError (ConnReason.encodeWith (MonoReason.notConnected role (TypeShape.of ty) "")
+        m!"type `{ty}` is not connected to the runtime")
 
 /-- The monotonicity statement of the pair `f`, `f'` of type `ty`. -/
-partial def monoStmt (env : Environment) (f f' : Expr) (ty : Expr) : MetaM Expr := do
+partial def monoStmt (env : Environment) (f f' : Expr) (ty : Expr) (nested : Bool := false) :
+    MetaM Expr := do
+  let role : TypeRole := if nested then .contResult else .result
   forallTelescopeReducing ty fun xs res => do
     let res ← whnf res
     -- A pair-valued result (step P10.3, J6): ordered by the product owner's order, as an argument.
     if res.isAppOf `Prod.L && !isOrderedPair env res then
-      throwError "a pair-valued result whose fields are not both connected: the product owner's order covers pairs of connected types (doc/TASK-P3.md P3.1)"
+      throwError (ConnReason.encodeWith (MonoReason.pairUnconnected role "")
+        m!"a pair-valued result whose fields are not both connected: the product owner's order covers pairs of connected types (doc/TASK-P3.md P3.1)")
     unless (connectionOfLifted env res).isSome || isOrderedPair env res do
-      throwError "result type `{res}` is not connected to the runtime"
+      throwError (ConnReason.encodeWith (MonoReason.notConnected role (TypeShape.of res) "")
+        m!"result type `{res}` is not connected to the runtime")
     let tys ← xs.mapM inferType
-    withMonoArgs env tys.toList (1000 * (xs.size + 1)) fun ls rs bs => do
+    withMonoArgs env tys.toList (1000 * (xs.size + 1)) (nested := nested) fun ls rs bs => do
       mkForallFVars bs (← leExpr (mkAppN f ls) (mkAppN f' rs))
 
 end
@@ -163,13 +251,15 @@ def binderIdents (stmt : Expr) (max : Nat := 1000000) : Array Ident := Id.run do
 def addTheorem (name : Name) (stmt : Expr) (tac : TSyntax ``Parser.Tactic.tacticSeq) :
     TermElabM Unit := do
   -- `addDecl` panics on a name already taken; fail with a message instead (Codex on PR 50).
-  if (← getEnv).contains name then throwError "`{name}` has already been declared"
+  -- Step P19.2: tagged, so each connection's classifier reads it as data.
+  if (← getEnv).contains name then
+    throwProofFailure (.nameTaken name) m!"`{name}` has already been declared"
   let mvar ← mkFreshExprMVar stmt
   let gs ← Term.withoutErrToSorry <| Tactic.run mvar.mvarId! (Tactic.withoutRecover (Tactic.evalTactic tac))
   synthesizeSyntheticMVarsNoPostponing
-  unless gs.isEmpty do throwError "unsolved goals"
+  unless gs.isEmpty do throwProofFailure .incomplete m!"unsolved goals"
   let val ← instantiateMVars mvar
-  if val.hasMVar || val.hasSyntheticSorry then throwError "proof incomplete"
+  if val.hasMVar || val.hasSyntheticSorry then throwProofFailure .incomplete m!"proof incomplete"
   addDecl (.thmDecl { name, levelParams := [], type := ← instantiateMVars stmt, value := val })
 
 /-- The lemmas `cleap_mono` may use, for the connected types and the functions called. -/
@@ -213,7 +303,7 @@ def calledLifts (env : Environment) (n : Name) (own : Array Name := #[]) :
   let called := v.getUsedConstants.filter fun c => isLift c && !own.contains c
   for c in called do
     if (findIn monoExt env c).isNone then
-      throwError "it calls `{c}`, which has no evidence"
+      throwError (ConnReason.encodeWith (MonoReason.callee c "") m!"it calls `{c}`, which has no evidence")
   return called
 
 /-- The syntax-directed walk over `lemmas` (TASK-E1, E1.2, K4; `Cleap.Meta.MonoTac`). -/
@@ -297,6 +387,7 @@ def evidenceGroup (units : Array Name) : CommandElabM Unit := do
         if !order.contains j && (callsOf j).all order.contains then
           order := order.push j; progress := true
     unless order.size == m do
+      -- No program reaches it (step P19, Fable's ruling D5): untagged, so a fault if one does.
       throwError "match sites on different scrutinee types call each other"
     pure (order.map (#[·]))
   let mut proofs : Array Name := #[]
@@ -336,7 +427,7 @@ def evidenceGroup (units : Array Name) : CommandElabM Unit := do
     let hxId := mkIdent `hx
     liftTermElabM <| addTheorem groupName groupStmt (← `(Parser.Tactic.tacticSeq|
       intro $names*
-      induction $hxId:ident <;> cleap_split_ands <;> $unfoldG:tactic <;> and_intros <;> intros <;>
+      induction $hxId:ident <;> cleap_split_ands <;> $unfoldG:tactic <;> and_intros <;> cleap_carry 1 <;>
         $closeB:tactic))
     proofs := proofs.push groupName
     -- 2. The projections `u.G_mono`.
@@ -381,7 +472,7 @@ def evidenceGroup (units : Array Name) : CommandElabM Unit := do
     induction $nId:ident with
     | zero =>
       intro $n'Id:ident $hnId:ident
-      cases $n'Id:ident <;> and_intros <;> intros <;> $unfoldL:tactic <;> $closeL:tactic
+      cases $n'Id:ident <;> and_intros <;> cleap_carry 2 <;> $unfoldL:tactic <;> $closeL:tactic
     | succ $nId:ident $ihId:ident =>
       intro $n'Id:ident $hnId:ident
       cases $n'Id:ident with
@@ -389,7 +480,7 @@ def evidenceGroup (units : Array Name) : CommandElabM Unit := do
       | succ $n'Id:ident =>
         have $ihId:ident := $ihId:ident $n'Id:ident (Nat.le_of_succ_le_succ $hnId:ident)
         cleap_split_ands
-        and_intros <;> intros <;> $unfoldL:tactic <;> $closeL:tactic))
+        and_intros <;> cleap_carry 2 <;> $unfoldL:tactic <;> $closeL:tactic))
   proofs := proofs.push lName
   for j in [:m] do
     let lc ← liftTermElabM <| mkConstWithLevelParams lNames[j]!
@@ -460,21 +551,24 @@ def emitParamBundle (lift : Name) : CommandElabM Unit := do
 `plain`. Restores the environment and records the reason when it fails. -/
 def emitEvidence (units : Array Name) (plain : Option Name) (lifts : Array Name) :
     CommandElabM Unit := do
-  let record (msg : String) : CommandElabM Unit :=
-    for p in lifts ++ units.map (· ++ `L) do
-      modifyEnv fun env => noEvidenceExt.addEntry env (p, msg)
   let limit := logic.evidence.maxHeartbeats.get (← getOptions)
   let limited (x : CommandElabM Unit) : CommandElabM Unit :=
     if limit == 0 then x
     else withScope (fun sc => { sc with opts := maxHeartbeats.set sc.opts limit }) x
-  -- One unit of partial work (doc/TASK-E8.md H3): a failure is undone and its reason recorded.
-  let r ← Atomic.attempt .anonymous
+  -- One unit of partial work (doc/TASK-E8.md H3): a failure is undone and its reason recorded,
+  -- typed (step P19.2); `noEvidenceExt` keeps its message, for display.
+  let form : ConnForm := if plain.isSome then .plain else .group
+  -- The injection label (step P19, T6): `f.L.mono`, or the group's first unit's `u.mono`.
+  let label := match plain with | some l => l ++ `mono | none => units[0]! ++ `mono
+  let why? : Option MonoReason ← attemptTyped label
     (limited <| match plain with
       | some l => evidencePlain l
       | none => evidenceGroup units)
-    (onError := fun m => m!"the proof did not elaborate: {m.data}")
-  if let .error e := r then
-    record (← (← addMessageContext e).toString)
+  let rec_ := ConnRecord.single form why?
+  for p in (lifts ++ units.map (· ++ `L)).toList.eraseDups do
+    modifyEnv fun env => monoRecordExt.addEntry env (p, rec_)
+    if let some why := rec_.final then
+      modifyEnv fun env => noEvidenceExt.addEntry env (p, ConnReason.message why)
   -- Bundles of definitions with parameters (E1.4); a failure leaves the evidence in place.
   for l in lifts do
     discard <| Atomic.attempt .anonymous (emitParamBundle l)

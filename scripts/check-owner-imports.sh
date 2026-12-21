@@ -10,7 +10,7 @@
 # Usage: check-owner-imports.sh [TREE]   check every module of TREE (default: the repository)
 #        check-owner-imports.sh --self-test
 #          O1: the fixture tree scripts/fixtures/owner-imports-bad must be flagged;
-#          O2: the real tree must pass (its one documented importer, below, is allowed);
+#          O2: the real tree must pass (its documented importers, below, are allowed);
 #          O3: every owner module listed here is in `liftOwners`.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -23,6 +23,9 @@ owners=(
 allowed=(
   # Step P6 (doc/TASK-P6.md I4): the internal module alone shows the lift without `Semantics`.
   "Cleap.Bridge.ProdCoreOnly"
+  # Step P19 (doc/TASK-P19.md T2): a pair without the owner's instances is the one client of the
+  # reasons "legality declined: product" and "typing: pair result"; the public module removes both.
+  "Cleap.Tests.P19Fixtures"
 )
 
 if [ "${1:-}" = "--self-test" ]; then
@@ -76,4 +79,4 @@ for f in "${files[@]}"; do
 done
 
 [ "$bad" -eq 0 ] || exit 1
-echo "check-owner-imports: ${#files[@]} modules; internal modules imported only by their owners (and ${#allowed[@]} documented test)"
+echo "check-owner-imports: ${#files[@]} modules; internal modules imported only by their owners (and ${#allowed[@]} documented tests)"
