@@ -78,5 +78,8 @@ script on a real ready change) comes with the first round it moves.
 
 - `main` has no branch protection, so `all green` is required by the procedure and the script, not by GitHub. A
   protection rule would need the documentation fast path handled (docs-only PRs get no CI run).
+  *Update, 21 December:* Tim has since enabled branch protection on `main`: a pull request is required, and
+  `all green` is the one required check (the branch need not be up to date; admins may bypass). The
+  documentation fast path is not handled yet: a docs-only PR gets no `all green`, so it merges only by bypass.
 - The per-landing wait for `main`'s run (about 14 minutes, `doc/integration/PLAN.md`) goes once a published store
   exists for the new base; the first landing after PR 279 is the first that can show it (T3).

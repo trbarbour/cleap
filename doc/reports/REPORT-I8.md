@@ -87,7 +87,7 @@ This text needs two things from Tim: confirmation of the class definitions above
 
 **What the workflow needs:**
 - a `merge_group` trigger on `ci.yml`, beside `pull_request`, with the required check (`all green`) reported on the queue's commits;
-- the queue enabled by a branch rule (ruleset) on `main` that requires that check (`main` has no protection today);
+- the queue enabled by a branch rule (ruleset) on `main` that requires that check (`main` had no protection when this was written; since 21 December a branch protection rule requires `all green`, and a queue would use a ruleset or that rule);
 - store keys for the queue's refs: the queue tests temporary branches (`gh-readonly-queue/main/...`), so the build job would look up the published store for the queue base's tree (`HEAD^1`) as for a PR, and save under a queue key. The published-store admission rule (CB2, head landed) holds unchanged, because the queue's commit becomes `main` when it lands.
 
 **What moving to an organization involves** (GitHub's page on transferring a repository):
