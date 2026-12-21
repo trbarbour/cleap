@@ -886,25 +886,27 @@ partial def retCheck (c : Name) (lf : Cleap.Meta.LiftedFun) (depth : Nat := 8) :
     if rest.size > m then
       unless ← isSup rest[m]! do return .inl (some (.returnNotLambda c))
       return .inl (if !lf.supply && body.containsFVar rest[m]!.fvarId! then some .noKey else none)
-    let rec peel : Expr → Expr
-      | .mdata _ e => peel e
-      | .letE _ _ _ b _ => peel b
-      | e => e
-    let b := peel body
-    if let .lam _ t lb _ := b then
-      unless t.isConstOf ``KicsLean.Supply do return .inl (some (.returnNotLambda c))
-      return .inl (if !lf.supply && lb.hasLooseBVar 0 then some .noKey else none)
-    -- a call of another lifted function covering exactly its group returns that function's
-    -- returned function (step V19.2: a chain of returns, each link checked)
-    if let .const c' _ := b.getAppFn then
-      if let some lf' ← liftedFunOf c' then
-        let args := b.getAppArgs
-        let mut sups := 0
-        for h : i in [:args.size] do
-          if ← isSupplyArg b.getAppFn args i args[i] then sups := sups + 1
-        if sups == (if lf'.supply then 1 else 0) && !b.hasLooseBVars then
-          return .inr (c', lf')
-    return .inl (some (.returnNotLambda c))
+    -- the returned value under its `let`s, each opened as a local (review of PR 275), so a
+    -- returned call's arguments stay well scoped
+    let rec peeled : Expr → MetaM (Sum (Option NoRecordCause) (Name × Cleap.Meta.LiftedFun))
+      | .mdata _ e => peeled e
+      | .letE n t w lb _ => withLetDecl n t w fun x => peeled (lb.instantiate1 x)
+      | b => do
+        if let .lam _ t lb _ := b then
+          unless t.isConstOf ``KicsLean.Supply do return .inl (some (.returnNotLambda c))
+          return .inl (if !lf.supply && lb.hasLooseBVar 0 then some .noKey else none)
+        -- a call of another lifted function covering exactly its group returns that function's
+        -- returned function (step V19.2: a chain of returns, each link checked)
+        if let .const c' _ := b.getAppFn then
+          if let some lf' ← liftedFunOf c' then
+            let args := b.getAppArgs
+            let mut sups := 0
+            for h : i in [:args.size] do
+              if ← isSupplyArg b.getAppFn args i args[i] then sups := sups + 1
+            if sups == (if lf'.supply then 1 else 0) then
+              return .inr (c', lf')
+        return .inl (some (.returnNotLambda c))
+    peeled body
   let ok ← match shape with
     | .inl r => pure r
     | .inr (c', lf') => if depth == 0 then pure (some (.returnNotLambda c)) else retCheck c' lf' (depth - 1)
@@ -1124,7 +1126,8 @@ partial def readGo (cx : ReadCtx) (scopes : List ReadScope) (e : Expr) :
     -- as the value it is, and the rest of the spine goes to it
     if head.isConstOf ``Cleap.choice2 && args.size > 5 then
       let r? ← readValue cx scopes (some "is inside a choice between function values") (mkAppN head (args.extract 0 5))
-      return ← readSpine cx scopes r? head args 5
+      discard <| readSpine cx scopes r? head args 5
+      return
     unless head.isConst || head.isFVar do readGo cx scopes head
     -- a match on the scrutinee: its administrative alternatives are checked whole and skipped
     let skip ← match head with
@@ -1244,6 +1247,13 @@ partial def readValue (cx : ReadCtx) (scopes : List ReadScope) (why : Option Str
     readGo cx crossed v
     return none
   | _ =>
+    -- a choice between function values applied to some of its arguments (review of PR 275): the
+    -- choice's value past the arrows the spine feeds
+    if why.isSome && v.isAppOf ``Cleap.choice2 && v.getAppNumArgs > 5 then
+      let args := v.getAppArgs
+      let r? ← readValue cx scopes why (mkAppN v.getAppFn (args.extract 0 5))
+      let n ← readSpine cx scopes r? v.getAppFn args 5
+      return r?.map (·.after n)
     if why.isSome && v.isAppOfArity ``Cleap.choice2 5 then
       let args := v.getAppArgs
       readGo cx scopes args[2]!
@@ -1283,7 +1293,7 @@ a value, its receiver is unknown (J5). As in the ordinary walk, a supply not bui
 by literal sites is refused, and a function value handed on is read crossed (the value's calls of
 it are not modelled). -/
 partial def readSpine (cx : ReadCtx) (scopes : List ReadScope) (r? : Option Cleap.Meta.FnRefRec)
-    (head : Expr) (args : Array Expr) (start : Nat) : StateRefT ReadState MetaM Unit := do
+    (head : Expr) (args : Array Expr) (start : Nat) : StateRefT ReadState MetaM Nat := do
   let mut j := 0
   for h : i in [start:args.size] do
     let a := args[i]
@@ -1301,6 +1311,7 @@ partial def readSpine (cx : ReadCtx) (scopes : List ReadScope) (r? : Option Clea
       readFnArg cx scopes "is inside a function value handed to a choice between function values, \
         whose calls of it are not modelled" a
     else readGo cx scopes a
+  return j
 
 /-- The value an application denotes, without reading it (step V19.2): a `let`-bound local's
 value or a parameter, after as many arrows as the spine hands supplies; a lifted function past

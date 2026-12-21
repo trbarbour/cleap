@@ -577,6 +577,9 @@ partial def liftValueApp (ctx : BodyCtx) (head : Term) (args : Array Expr)
     j := j + 1
     let s ← siteSupply ctx none use
     r ← `($r $s $(← liftExpr ctx a))
+  -- the application's value is the reference past the arrows it fed (review of PR 275): stamped,
+  -- so a binding of a partial application names it
+  if let some ref := ref? then stampValue (ref.after j)
   return r
 
 /-- `fun x₁ … xₙ => b` as a function value: `fun (s₁ : Supply) (x₁ : A₁') => … fun sₙ xₙ =>

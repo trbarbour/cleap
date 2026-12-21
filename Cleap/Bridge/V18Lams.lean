@@ -19,6 +19,8 @@ Fixtures from the review of PR 254, lifted here so that the audit checks them:
 * `chooseParams`, `chooseLets` (step V19): a choice between locals naming function values.
 * `letInLet` (step V19): a `let`-bound value that is a `let` ending in a bare local.
 * `aliasParam`, `letRedex` (step V19): an alias of a parameter; a `let` bound to a redex.
+* `choicePartial`, `retUnderLet`, `useRetUnderLet` (step V19): a partially applied choice of
+  functions; a returned call under a `let` it uses.
 * `rnA`, `rnB` (step V19): a mutual group, a lambda in each unit; lambda numbering across units.
 
 `V18Tests` validates them and checks their emitted standalone lambdas.
@@ -97,5 +99,13 @@ end
 @[logic] def letRedex (z : N) : N :=
   let h := (fun (x : N) => fun (y : N) => y <|> x) z
   h N.zero
+
+-- Step V19 (review of PR 275): a choice between curried functions, partially applied and bound;
+-- and a returned call under a `let` the call uses.
+@[logic] def choicePartial (z : N) : N :=
+  let h := ((fun (x y : N) => x <|> y) <|> (fun (_ y : N) => y)) z
+  h N.zero
+@[logic] def retUnderLet (x : N) : N → N := let a := x <|> N.zero; retShared a
+@[logic] def useRetUnderLet (x : N) : N := retUnderLet x N.zero
 
 end Cleap.Bridge.V18Lams

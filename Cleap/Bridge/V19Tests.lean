@@ -245,7 +245,7 @@ def mutSpine.L (_lvl : Nat) (s : Supply) : Prod.L N.L N.L :=
 -- `rnB`'s record names its lambda `lam 1` (the run's second; `rnA`'s is `lam 0`); the reader, per
 -- body, reads it as its first. Before the fix `rnB.G` was refused as a mismatch.
 /--
-info: ["accepts", "accepts", "accepts", "accepts", "accepts", "accepts", "accepts",
+info: ["accepts", "accepts", "accepts", "accepts", "accepts", "accepts", "accepts", "accepts", "accepts",
   "refuses (the validator cannot read the body: a supply not built from a scope's by literal sites is handed to a choice between function values:\n  [])"]
 -/
 #guard_msgs in
@@ -256,6 +256,8 @@ info: ["accepts", "accepts", "accepts", "accepts", "accepts", "accepts", "accept
   verdictLine (← validateDecl ``Cleap.Bridge.V18Lams.letInLet.L),
   verdictLine (← validateDecl ``Cleap.Bridge.V18Lams.aliasParam.L),
   verdictLine (← validateDecl ``Cleap.Bridge.V18Lams.letRedex.L),
+  verdictLine (← validateDecl ``Cleap.Bridge.V18Lams.choicePartial.L),
+  verdictLine (← validateDecl ``Cleap.Bridge.V18Lams.useRetUnderLet.L),
   verdictLine (← against ``mutSpine.L `Cleap.Tests.Sharing.y9)]
 
 /-! ## T4: J7 and J8 (V19.4)

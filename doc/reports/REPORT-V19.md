@@ -49,7 +49,7 @@ Before G3 could be retired for a shape (J9), both properties must hold for that 
 
 ## 4. Production verdicts
 
-Production's checks (`recCallFault`, `sharedRecSupply`) are not edited. To check that nothing else moved them, I computed `productionVerdict` and the record key's hash of every keyed body on `main` (b5da21f) and on this branch, over the main environment and each separately loaded module: the verdicts are identical for every body present on both, and every lifted body's hash is unchanged. The only additions are the new fixtures (`headApp.G` and, after the review, `V18Lams.rnA`, `rnB`, `chooseParams`, `chooseLets`, `letInLet`, `aliasParam`, `letRedex`), all accepted.
+Production's checks (`recCallFault`, `sharedRecSupply`) are not edited. To check that nothing else moved them, I computed `productionVerdict` and the record key's hash of every keyed body on `main` (b5da21f) and on this branch, over the main environment and each separately loaded module: the verdicts are identical for every body present on both, and every lifted body's hash is unchanged. The only additions are the new fixtures (`headApp.G` and, after the review, `V18Lams.rnA`, `rnB`, `chooseParams`, `chooseLets`, `letInLet`, `aliasParam`, `letRedex`, `choicePartial`, `retUnderLet`, `useRetUnderLet`), all accepted.
 
 ## 5. Choices made (small and reversible)
 
@@ -67,6 +67,8 @@ Production's checks (`recCallFault`, `sharedRecSupply`) are not edited. To check
 - **A `let` ending in a bare local.** `let h := (let g := fun y => …; g); h x`: the lifter resolved the inner body only when it built a value, so `h` was an unknown receiver. It now resolves the body as any value (`liftExprRef`), and the reader follows. Fixture `V18Lams.letInLet`: validates.
 - **One form for a parameter's first arrow.** Through an alias (`let h := f; h 0`) the lifter recorded a delegation to the parameter and the reader a function value; both now use `valueCallee`. Fixture `V18Lams.aliasParam`.
 - **A `let` bound to a redex** whose body is a lambda: the redex now carries its body's reference. Fixture `V18Lams.letRedex`.
+- **A partially applied choice of functions** (`let h := (f <|> g) z`) now names the choice past the arrows it fed, in the lifter (`liftValueApp` stamps the reference) and the reader. Fixture `V18Lams.choicePartial`.
+- **A returned call under a `let` it uses**: `retCheck` opens each `let` as a local before inspecting the returned call, which before was ill-scoped and refused. Fixture `V18Lams.useRetUnderLet`.
 - Every gap the review found failed safe (no record, or a refusal of a valid body); none let a wrong body through except the closed supply in a chosen function's arguments, fixed above.
 - `#logic_summary apply2` moved into `V18Lams`, whose generated declarations an audit job checks (coverage E6).
 
