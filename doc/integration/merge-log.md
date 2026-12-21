@@ -148,7 +148,8 @@ own store and main's store for its exact base (else main's newest) into one dire
   `lakestore-v2` starts cold.
 - Reuse is from the stores a run restores: main's and the PR's own. A live-set snapshot drops older mappings,
   and sibling PRs' stores are outside this guarantee.
-- Lake's input hash is not cryptographic; acceptable here (private repository, no untrusted writer, the same
+- Lake's input hash is not cryptographic; acceptable here (the repository is public since this was written; a store is restored only from this
+  repository's own runs, and step I7 adds that a fork's run is never a source; the same
   hash Lake already uses to skip local rebuilds).
 
 ### 3.3 Second round: the C9 measures (20 December, 16:23 to 19:32; step I6)
@@ -308,4 +309,5 @@ median approval to landing passes 60 minutes. The store (CB1) stays. A refresh w
 the PR that just landed changed no Lean source or build file (lakefile, manifest, toolchain); each skip is logged.
 A PR is approved only when every check on its head has completed. The memo-equality check must pass on a PR's
 head before approval; it need not be awaited again after a clean refresh that brings no change to its trigger
-paths (CM1 in `doc/CHECKS.md`). The question of batching is with Tim.
+paths (CM1 in `doc/CHECKS.md`). The question of batching was with Tim; on 21 December he adopted
+a bounded trial (`doc/TASK-I8.md`, `doc/integration/PLAN.md` section 6).

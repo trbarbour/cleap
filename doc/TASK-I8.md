@@ -6,7 +6,7 @@
 
 ## Goal and scope
 
-**This step starts only if Tim adopts the trial**, since it changes the rule of `CLAUDE.md` that one change lands at a time. It starts after step I7, whose stage timing is its baseline. Until then this brief is a proposal.
+Tim adopted this trial on 21 December. **Start this step when step I7 has merged**: its stage timing is the baseline. The trial changes the rule of `CLAUDE.md` that one change lands at a time, so part I8.1 comes first, and **no candidate lands until Tim has amended `CLAUDE.md`**; a dry run (T2) needs no amendment.
 
 A serial queue serves one change per service time. The trial tests `main` with two reviewed changes merged, once, and lands both.
 
@@ -36,7 +36,7 @@ Where the design and this brief disagree, follow this brief and record the disag
 | B8 | Red `main` | Stops everything, as now. |
 | B9 | Comparison | Against matched serial landings from step I7's timing: time to the first and to the second delivery, runner minutes, retests included. Hypothetical savings aren't counted. |
 | B10 | Stop rule | The trial ends after five candidates, or at the first check missed or the first tail wait worse than serial. It continues only on Tim's word. |
-| B11 | The merge queue | A description, with no change made: what the workflow needs (`merge_group`, store keys for its refs, the required job), what moving the repository to an organization involves (redirects, the apps' permissions, Codex and Claude integrations), and how its candidates differ from B3. |
+| B11 | The merge queue | Tim's intent is to move to it if the trial pays. A description, with no change made: what the workflow needs (`merge_group`, store keys for its refs, the required job), what moving the repository to an organization involves (redirects, the apps' permissions, Codex and Claude integrations), and how its candidates differ from B3. |
 
 ## Theorems
 
