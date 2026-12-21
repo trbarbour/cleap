@@ -1,0 +1,17 @@
+Cleap.Tests.Boundaries.aliasH.L: validated
+Cleap.Tests.Boundaries.aliasH0.L: validated
+Cleap.Tests.Boundaries.aliasH2.L: validated
+Cleap.Tests.Boundaries.h2.L: validated
+Cleap.Tests.Boundaries.h2p.L: validated
+Cleap.Tests.Boundaries.oneLeft.L: validated
+Cleap.Tests.Boundaries.oneLeftP.L: validated
+Cleap.Tests.Boundaries.separateAlias.L: validated
+Cleap.Tests.Boundaries.separateForward.L: no record: `Cleap.Tests.Boundaries.forward.L` returns no syntactic lambda
+Cleap.Tests.Boundaries.separateOneLeft.L: validated
+Cleap.Tests.Boundaries.separateOneLeftP.L: validated
+Cleap.Tests.Boundaries.sharedAlias.L: validated
+Cleap.Tests.Boundaries.sharedAlias2.L: validated
+Cleap.Tests.Boundaries.sharedForward.L: no record: `Cleap.Tests.Boundaries.forward.L` returns no syntactic lambda
+Cleap.Tests.Boundaries.sharedH0.L: validated
+Cleap.Tests.Boundaries.sharedOneLeft.L: validated
+Cleap.Tests.Boundaries.sharedOneLeftP.L: validated
