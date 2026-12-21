@@ -1,5 +1,6 @@
 import Cleap.Std.Bool
 import KicsLean.MonoGeneric
+library_module generator
 
 /-!
 # Cleap.Std.Peano: the lifted number type (step E3.1)

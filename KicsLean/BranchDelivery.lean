@@ -1,4 +1,5 @@
 import KicsLean.BranchRounds
+theorem CleapLibraryModule.KicsLean.BranchDelivery.runtime : True := trivial
 
 /-!
 # KicsLean.BranchDelivery: solver credit reaches the leaf (step K1.1, doc/TASK-K1.md)

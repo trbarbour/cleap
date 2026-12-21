@@ -1,5 +1,6 @@
 import KicsLean.Lifted
 import KicsLean.Order
+theorem CleapLibraryModule.KicsLean.Search.runtime : True := trivial
 
 /-!
 # KicsLean.Search: denotation and breadth-first search

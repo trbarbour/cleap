@@ -1,4 +1,5 @@
 import KicsLean.BranchPrune
+theorem CleapLibraryModule.KicsLean.BranchPar.runtime : True := trivial
 
 /-!
 # Parallel rounds of the pruned search (step C3c, part 2)

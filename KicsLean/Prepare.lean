@@ -1,4 +1,5 @@
 import KicsLean.Branch
+theorem CleapLibraryModule.KicsLean.Prepare.runtime : True := trivial
 
 /-!
 # KicsLean.Prepare: one operation that prepares a post (step S9)

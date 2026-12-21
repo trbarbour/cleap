@@ -1,4 +1,5 @@
 import KicsLean.Parallel
+theorem CleapLibraryModule.KicsLean.ParallelTasks.runtime : True := trivial
 
 /-!
 # Parallel rounds with bounded tasks (step N5)

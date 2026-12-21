@@ -1,5 +1,6 @@
 import Cleap.Bridge.Capability
 import Cleap.Bridge.Paired
+import Cleap.Meta.AuditChecks
 
 /-!
 # The capability record (step B1: O1, O2, E1, E2)

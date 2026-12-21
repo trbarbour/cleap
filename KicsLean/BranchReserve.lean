@@ -1,4 +1,5 @@
 import KicsLean.BranchPrune
+theorem CleapLibraryModule.KicsLean.BranchReserve.runtime : True := trivial
 
 /-!
 # A leaf reserve beside the slice policy (step K1.3)

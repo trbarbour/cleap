@@ -1,4 +1,5 @@
 import KicsLean.Complement
+theorem CleapLibraryModule.KicsLean.NegCertified.runtime : True := trivial
 
 /-!
 # KicsLean.NegCertified: what a certified negative answer is (step NEG4)

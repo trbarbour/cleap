@@ -1,5 +1,6 @@
 import Cleap.Bridge.Statement
 import Cleap.Meta.Capability
+library_module bridge
 
 /-!
 # Cleap.Bridge.PathRun: the run theorem from path progress (step B5, B5.5)

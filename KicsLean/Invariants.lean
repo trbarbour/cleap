@@ -1,4 +1,5 @@
 import KicsLean.Agreement
+theorem CleapLibraryModule.KicsLean.Invariants.runtime : True := trivial
 
 /-!
 # KicsLean.Invariants: canonical IDs on well-scoped maps (step 2c, W1–W2, U3)

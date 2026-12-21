@@ -1,4 +1,5 @@
 import KicsLean.Core
+theorem CleapLibraryModule.KicsLean.Lifted.runtime : True := trivial
 
 /-!
 # KicsLean.Lifted: hand-lifted functions in the fuel style (D3)

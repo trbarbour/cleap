@@ -107,13 +107,14 @@ run_meta do
 
 /-! ## The ratchet on the inventory (step E4, Fable's ruling 1)
 
-Every module of the package in the generator's closure is in the inventory's library list
-(`Cleap.Meta.Inventory`), with no exception since step E4.5 removed the one excepted edge of H13
+Every module of the package in the generator's closure states a library category (since step I9 read
+from each module's own fact, `Cleap.Meta.Inventory.librarySetOf`; `lake exe audit` checks the facts
+against the list in `Audit/Library.lean`), with no exception since step E4.5 removed the one excepted edge of H13
 (`KicsLean.OpenAnswer → KicsLean.ReferenceMilestone`). -/
 
 /-- The modules of the closure that are not library modules of the inventory. -/
 def notLibrary : MetaM (List Name) := do
-  let lib := Cleap.Meta.Inventory.librarySet
+  let lib := Cleap.Meta.Inventory.librarySetOf (← getEnv)
   return (← closure).filter (!lib.contains ·)
 
 /-- info: [] -/
@@ -152,6 +153,7 @@ info: [Cleap.Bridge.CaseRec,
  Cleap.Bridge.Regions,
  Cleap.Bridge.StableIdentity,
  Cleap.Bridge.Statement,
+ Cleap.Category,
  Cleap.Meta.Admissible,
  Cleap.Meta.Alts,
  Cleap.Meta.Atomic,
@@ -162,7 +164,6 @@ info: [Cleap.Bridge.CaseRec,
  Cleap.Meta.Evidence,
  Cleap.Meta.Ext,
  Cleap.Meta.Goodness,
- Cleap.Meta.Inventory,
  Cleap.Meta.Keys,
  Cleap.Meta.Legal,
  Cleap.Meta.Lift,

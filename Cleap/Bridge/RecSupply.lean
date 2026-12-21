@@ -1,4 +1,5 @@
 import Cleap.Bridge.PairRec
+library_module bridge
 
 /-!
 # Cleap.Bridge.RecSupply: the reference recursion over a supply, and regions by suffix

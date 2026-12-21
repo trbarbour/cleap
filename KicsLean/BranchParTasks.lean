@@ -1,5 +1,6 @@
 import KicsLean.BranchPar
 import KicsLean.ParallelTasks
+theorem CleapLibraryModule.KicsLean.BranchParTasks.runtime : True := trivial
 
 /-!
 # KicsLean.BranchParTasks: the pruned parallel round with at most `k` tasks (step K1.4, C7, C8)

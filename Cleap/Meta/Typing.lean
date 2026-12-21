@@ -1,6 +1,7 @@
 import Cleap.Meta.Goodness
 import Cleap.PreludeTyping
 import KicsLean.SortedAnswers
+library_module generator
 
 /-!
 # Cleap.Meta.Typing: generated typing of queries (step N2d, stage 1)

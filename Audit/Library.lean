@@ -1,57 +1,30 @@
-import Lean
+import Cleap.Category
 
 /-!
-# Cleap.Meta.Inventory: the library part of the module inventory (step E4, H1–H3)
+# Audit.Library: the library part of the module inventory, at a leaf (steps E4 H1–H3, I9 L3)
 
-doc/TASK-E4.md H1. Every module of the project has exactly one *category*. This module holds the
-categories, the import rule between them (H3), and the modules of the four **library** categories,
-one entry per line, sorted. The example and fixture entries, the excepted edges and the audit's jobs
-are in `Audit/Inventory.lean`, which imports this module; together the two lists are the inventory
-(Fable's ruling on E4, 1). The split keeps the generator's closure small: adding a test or an example
-edits only `Audit/Inventory.lean`, which nothing in the library imports.
+doc/TASK-E4.md H1, doc/TASK-I9.md L3. Every module of the project has exactly one *category*. This
+module holds the import rule between categories (H3) and the modules of the four **library**
+categories, one entry per line, sorted. The example and fixture entries, the excepted edges and the
+audit's jobs are in `Audit/Inventory.lean`, which imports this module; together the two lists are the
+inventory (Fable's ruling on E4, 1).
 
-The library list is read by the checks and by two policies (E4.4, H9): which dependencies a claim's
-record lists as evidence, and where the audit's structural walk goes. A module that is not in the
-library list (an example, a fixture, or a client's own module) is treated the same by both policies,
-so no import can change a verdict (V2).
+**A leaf since step I9.** Before, this list was `Cleap.Meta.Inventory`, under the generators: the audit
+and two generators read it, and adding a library module rebuilt two thirds of the tree. Each library
+module now states its category itself (`Cleap.Category`: `library_module c`, or a marker theorem in
+the runtime and the source semantics), and the policies read those facts from the environment. This
+list is the check that every stated fact matches it (`Audit.Inventory.factViolations`, run by
+`lake exe inventory` on the tree's text and by `lake exe audit` on the loaded environment), and nothing
+in the library imports it. Adding a library module edits that module and this list, and nothing
+between. The namespace stays `Cleap.Meta.Inventory` (renames are out of I9's scope).
 
-Imports nothing from the project: `lake exe inventory` builds it, and the import check runs, without
-building the rest (Fable's ruling, 4).
+Imports only `Cleap.Category`: `lake exe inventory` builds it, and the import check runs, without
+building the rest (Fable's ruling on E4, 4).
 -/
 
 namespace Cleap.Meta.Inventory
 
 open Lean
-
-/-- The categories of H1. -/
-inductive Category where
-  /-- The verified runtime: `KicsLean` without its tests, `Cleap.Prelude*`, and runtime helpers. -/
-  | runtime
-  /-- The source semantics (L15, D34): judges the implementation, so it imports none of it. -/
-  | source
-  /-- The generator's metaprograms, and the owned lifts shipped with it (`Cleap.Std`'s lifts). -/
-  | generator
-  /-- The reusable bridge between the source semantics and the generated code. -/
-  | bridge
-  /-- Tests, examples, clients, tools: everything a library module must not import. -/
-  | «example»
-  /-- Negative fixtures, which the checks expect to fail (H7). -/
-  | fixture
-  deriving DecidableEq, Repr, Inhabited
-
-/-- The four library categories. -/
-def Category.isLibrary : Category → Bool
-  | .runtime | .source | .generator | .bridge => true
-  | .«example» | .fixture => false
-
-/-- How a category is written in messages. -/
-def Category.describe : Category → String
-  | .runtime => "runtime"
-  | .source => "source"
-  | .generator => "generator"
-  | .bridge => "reusable bridge"
-  | .«example» => "example"
-  | .fixture => "fixture"
 
 /-- **The import rule (H3)**: whether a module of the first category may import one of the second.
 Examples and fixtures import anything; nothing but examples and fixtures imports them. The source
@@ -199,6 +172,7 @@ def generatorModules : List Entry := [
     (`Cleap.Meta.Alts, ""),
     (`Cleap.Meta.Atomic, ""),
     (`Cleap.Meta.Audit, ""),
+    (`Cleap.Meta.AuditChecks, ""),
     (`Cleap.Meta.Capability, ""),
     (`Cleap.Meta.CaseTree, ""),
     (`Cleap.Meta.Connect, ""),
@@ -206,7 +180,6 @@ def generatorModules : List Entry := [
     (`Cleap.Meta.Evidence, ""),
     (`Cleap.Meta.Ext, ""),
     (`Cleap.Meta.Goodness, ""),
-    (`Cleap.Meta.Inventory, ""),
     (`Cleap.Meta.Keys, ""),
     (`Cleap.Meta.Legal, ""),
     (`Cleap.Meta.Lift, ""),
@@ -306,14 +279,23 @@ def bridgeModules : List Entry := [
     (`Cleap.Meta.PairTarget, "imports the bridge; not reachable from the root `Cleap`")
   ]
 
+/-- **The foundation** (step I9, Fable's ruling): `Cleap.Category`, which every library category may
+import, as it may import Lean's toolchain; the import rule (H3) doesn't apply to an edge into it. It
+states category generator (its command is the generator's). One element. -/
+def foundationModules : List Entry := [
+    (`Cleap.Category, "states the facts every library module records; imported by all four library categories (step I9)")
+  ]
+
 /-- The library entries with their categories. -/
 def libraryEntries : List (Name × Category × String) :=
   runtimeModules.map (fun (m, r) => (m, .runtime, r)) ++
   sourceModules.map (fun (m, r) => (m, .source, r)) ++
   generatorModules.map (fun (m, r) => (m, .generator, r)) ++
-  bridgeModules.map (fun (m, r) => (m, .bridge, r))
+  bridgeModules.map (fun (m, r) => (m, .bridge, r)) ++
+  foundationModules.map (fun (m, r) => (m, .generator, r))
 
-/-- The library modules, as a set (build it once per walk). -/
+/-- The library modules of the list, as a set (build it once per walk). The library's own policies
+read `Cleap.Meta.Inventory.librarySetOf env` instead; this is the list they are checked against. -/
 def librarySet : NameSet :=
   libraryEntries.foldl (fun s (m, _, _) => s.insert m) {}
 
@@ -324,6 +306,7 @@ the modules with such a finding; a listed module without one is a violation (sta
 def metaprograms : List Name := [
   `Cleap.Meta.Alts,
   `Cleap.Meta.Audit,
+  `Cleap.Meta.AuditChecks,
   `Cleap.Meta.CaseTree,
   `Cleap.Meta.Evidence,
   `Cleap.Meta.Goodness,
@@ -338,13 +321,5 @@ def metaprograms : List Name := [
   `Cleap.Meta.Surface,
   `Cleap.Meta.Types,
   `Cleap.Meta.Typing]
-
-/-- Lean's toolchain: library for both policies, by prefix (the only prefix rule). -/
-def toolchainRoots : List Name := [`Init, `Std, `Lean, `Lake]
-
-/-- Whether a module is library for the two policies of E4.4: in the library list, or the
-toolchain's. A module absent from the list (example, fixture, or a client's own) is not. -/
-def isLibraryModule (lib : NameSet) (m : Name) : Bool :=
-  lib.contains m || toolchainRoots.any (·.isPrefixOf m)
 
 end Cleap.Meta.Inventory

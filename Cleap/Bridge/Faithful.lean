@@ -1,4 +1,6 @@
 import Cleap.Source.Value
+import Cleap.Category
+library_module bridge
 
 /-!
 # Cleap.Bridge.Faithful: faithful encodings of result types (step S3, G2; D32)

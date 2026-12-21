@@ -5,6 +5,8 @@ import KicsLean.StoreBuilt
 import KicsLean.SolverProgress
 import KicsLean.AtomGuard
 import KicsLean.IntervalCloser
+import Cleap.Category
+library_module bridge
 
 /-!
 # Cleap.Bridge.Statement: the statement of the capability `source` (steps E1 and S3)

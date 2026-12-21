@@ -1,6 +1,6 @@
 import Cleap.Bridge.Capability
 import Cleap.Bridge.PairSourceLemma
-import Cleap.Meta.Audit
+import Cleap.Meta.AuditChecks
 
 /-!
 # Cleap.Bridge.PairSourceGen: `SourceLevel` for a generated pair query (step P7.3, G4, C3)

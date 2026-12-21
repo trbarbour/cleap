@@ -1,4 +1,5 @@
 import KicsLean.LocalDiscovery
+theorem CleapLibraryModule.KicsLean.Schedule.runtime : True := trivial
 
 /-!
 # KicsLean.Schedule: a stage schedule that eventually witnesses (after K2, W1)

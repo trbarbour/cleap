@@ -1,6 +1,8 @@
 import KicsLean.AtomGuard
 import Cleap.Source.Semantics
 import Cleap.Prelude
+import Cleap.Category
+library_module bridge
 
 /-!
 # Cleap.Bridge.PVal: the approximate value of a reference term (step N4)

@@ -1,4 +1,5 @@
 import KicsLean.Reference
+theorem CleapLibraryModule.KicsLean.Proofs.runtime : True := trivial
 
 /-!
 # KicsLean.Proofs: search soundness, approximation order, fuel monotonicity

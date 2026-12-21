@@ -2,6 +2,8 @@ import Lean
 import KicsLean.GoodGeneric
 import KicsLean.Legal
 import KicsLean.KeyShape
+import Cleap.Category
+library_module generator
 
 /-!
 # Cleap.Meta.MonoTac: syntax-directed monotonicity proofs (step E1, E1.2; decision K4)

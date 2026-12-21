@@ -1,4 +1,5 @@
 import KicsLean.Negation
+theorem CleapLibraryModule.KicsLean.NegProjection.runtime : True := trivial
 
 /-!
 # KicsLean.NegProjection: signed answers, the projection theorem (step NEG2)

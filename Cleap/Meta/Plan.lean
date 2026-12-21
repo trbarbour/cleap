@@ -1,4 +1,5 @@
 import Cleap.Meta.CaseTree
+library_module generator
 
 /-!
 # Cleap.Meta.Plan: flattening nested patterns (D3; TASK-3y Y4)

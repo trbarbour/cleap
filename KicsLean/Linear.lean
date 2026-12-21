@@ -1,3 +1,4 @@
+theorem CleapLibraryModule.KicsLean.Linear.runtime : True := trivial
 /-!
 # KicsLean.Linear: linear integer constraints and their checker laws (step C1, C1.0–C1.1)
 

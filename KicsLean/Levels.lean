@@ -1,4 +1,5 @@
 import KicsLean.Search
+theorem CleapLibraryModule.KicsLean.Levels.runtime : True := trivial
 
 /-!
 # KicsLean.Levels: breadth-first search visits the tree level by level (step F1, F1.3)

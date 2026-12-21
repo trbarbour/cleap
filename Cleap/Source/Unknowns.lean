@@ -1,4 +1,5 @@
 import Cleap.Source.Witnesses
+theorem CleapLibraryModule.Cleap.Source.Unknowns.source : True := trivial
 
 /-!
 # Unknowns, equality and guards in the source layer alone (step S3, U1–U8)

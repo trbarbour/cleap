@@ -1,4 +1,5 @@
 import KicsLean.SortedAnswers
+theorem CleapLibraryModule.KicsLean.ScopedRepair.runtime : True := trivial
 
 /-!
 # Scoped conservation for contexts with products (P1.1, P1.2)

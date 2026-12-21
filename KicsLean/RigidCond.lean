@@ -1,5 +1,6 @@
 import KicsLean.RigidMono
 import KicsLean.RigidGood
+theorem CleapLibraryModule.KicsLean.RigidCond.runtime : True := trivial
 
 /-!
 # KicsLean.RigidCond: the condition-first checked conditional (D35, TASK-E2)

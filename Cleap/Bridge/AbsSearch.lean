@@ -1,4 +1,5 @@
 import Cleap.Bridge.AbsRules
+library_module bridge
 
 /-!
 # Cleap.Bridge.AbsSearch: admissible certificates, and a search that knows its roots (step R2.1, R2.2)

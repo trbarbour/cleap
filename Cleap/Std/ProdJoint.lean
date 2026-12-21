@@ -1,4 +1,5 @@
 import Cleap.Std.ProdCore
+library_module generator
 
 /-!
 # Cleap.Std.ProdJoint: what an instance of a pair is (step P3.4)

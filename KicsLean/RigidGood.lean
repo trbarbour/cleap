@@ -1,4 +1,5 @@
 import KicsLean.GoodGeneric
+theorem CleapLibraryModule.KicsLean.RigidGood.runtime : True := trivial
 
 /-!
 # KicsLean.RigidGood: goodness of tier 2 calls from law A3 alone (step E1, E1.3)

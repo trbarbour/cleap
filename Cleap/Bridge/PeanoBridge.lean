@@ -1,6 +1,7 @@
 import Cleap.Bridge.PairEnvAtomField
 import Cleap.Bridge.PairRoute
 import Cleap.Bridge.PairSound
+library_module bridge
 
 /-!
 # Cleap.Bridge.PeanoBridge: the number owner's bridge part (step E11.2)

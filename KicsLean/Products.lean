@@ -1,5 +1,6 @@
 import KicsLean.Completeness
 import KicsLean.SearchSound
+theorem CleapLibraryModule.KicsLean.Products.runtime : True := trivial
 
 /-!
 # KicsLean.Products: search completeness for tuple products (step R2, Z15)

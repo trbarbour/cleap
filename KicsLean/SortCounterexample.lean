@@ -1,4 +1,5 @@
 import KicsLean.WellScoped
+theorem CleapLibraryModule.KicsLean.SortCounterexample.runtime : True := trivial
 
 /-!
 # KicsLean.SortCounterexample: a well-scoped map with no model at two types (step R1, X1–X3)

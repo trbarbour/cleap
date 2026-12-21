@@ -1,4 +1,5 @@
 import Cleap.Source.Unknowns
+theorem CleapLibraryModule.Cleap.Source.Checked.source : True := trivial
 
 /-!
 # The checked conditional in the source (step N3, D35)

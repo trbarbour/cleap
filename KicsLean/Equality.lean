@@ -1,4 +1,5 @@
 import KicsLean.Meaning
+theorem CleapLibraryModule.KicsLean.Equality.runtime : True := trivial
 
 /-!
 # KicsLean.Equality: `=:=` decides equality of its operands (REVIEW-3Y-2D-T2 §4.2)

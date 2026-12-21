@@ -47,7 +47,7 @@ run_meta do
   let env ← getEnv
   let names := generatedExt.getState env ++ generatedProofExt.getState env
   let generated : NameSet := names.foldl (·.insert ·) {}
-  let lib := Cleap.Meta.Inventory.librarySet
+  let lib := Cleap.Meta.Inventory.librarySetOf env
   let newScope := fun c => inGeneratedScope env generated c lib
   let oldScope := fun c => inGeneratedScope.owned generated c || oldLibrary env c
   let (vOld, vNew) := names.foldl (fun (o, n) x => (walk env oldScope x o, walk env newScope x n)) ({}, {})

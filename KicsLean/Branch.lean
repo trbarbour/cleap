@@ -1,6 +1,7 @@
 import KicsLean.Canonize
 import KicsLean.SortedSearch
 import KicsLean.SplitComplete
+theorem CleapLibraryModule.KicsLean.Branch.runtime : True := trivial
 
 /-!
 # KicsLean.Branch: the branch record, its meaning, and the branch-aware probe (step C3a)

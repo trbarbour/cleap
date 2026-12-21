@@ -1,5 +1,6 @@
 import KicsLean.Fair
 import KicsLean.MonoSem
+theorem CleapLibraryModule.KicsLean.FairSound.runtime : True := trivial
 
 /-!
 # KicsLean.FairSound: soundness and E2 for any list of stages (step F1, F1.2)

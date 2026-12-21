@@ -1,5 +1,6 @@
 import KicsLean.Sorts
 import KicsLean.Numerals
+theorem CleapLibraryModule.Cleap.Std.Ground.runtime : True := trivial
 
 /-!
 # Cleap.Std.Ground: ground numbers and valuations from their roots (step E3.1)

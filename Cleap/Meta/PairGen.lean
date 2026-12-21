@@ -4,6 +4,7 @@ import Cleap.Bridge.PairRouteAt
 import Cleap.Bridge.NoAtomRules
 import Cleap.Bridge.CoverJoint
 import Cleap.Meta.Messages
+library_module bridge
 
 /-!
 # Cleap.Meta.PairGen: the generated pairing of a number query (step V4)

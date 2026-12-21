@@ -1,4 +1,5 @@
 import KicsLean.Proofs
+theorem CleapLibraryModule.KicsLean.BoolUnifyMono.runtime : True := trivial
 
 /-!
 # KicsLean.BoolUnifyMono: `=:=` on `Bool.L` is monotone (step P3.3)

@@ -1,6 +1,7 @@
 import Cleap.Bridge.PairSourceLemma
 import Cleap.Bridge.PairResultRun
 import Cleap.Source.PairObs
+library_module bridge
 
 /-!
 # Cleap.Bridge.PairSource: a source theorem for a typed pair result (steps P7.1, P7.2, P7.4)

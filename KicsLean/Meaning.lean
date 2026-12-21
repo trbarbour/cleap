@@ -1,4 +1,5 @@
 import KicsLean.Search
+theorem CleapLibraryModule.KicsLean.Meaning.runtime : True := trivial
 
 /-!
 # KicsLean.Meaning: valuations, `sem` and the denotation (step 2c, G3–G7, G10)

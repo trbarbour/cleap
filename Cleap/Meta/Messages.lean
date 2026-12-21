@@ -1,4 +1,6 @@
 import Lean
+import Cleap.Category
+library_module generator
 
 /-!
 # Cleap.Meta.Messages: the short and the long message mode (step U1.3)

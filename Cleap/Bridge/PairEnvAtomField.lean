@@ -1,4 +1,5 @@
 import Cleap.Bridge.PairEnvKit
+library_module bridge
 
 /-!
 # Cleap.Bridge.PairEnvAtomField: the class of a field an atom can read (step V14.3; module since step E11.2)

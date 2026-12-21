@@ -1,3 +1,4 @@
+theorem CleapLibraryModule.Cleap.Source.Syntax.source : True := trivial
 /-!
 # Source syntax (step S1, decisions S1a and S1b)
 

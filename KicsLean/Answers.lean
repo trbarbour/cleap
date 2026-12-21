@@ -1,5 +1,6 @@
 import KicsLean.Meaning
 import KicsLean.SortedModel
+theorem CleapLibraryModule.KicsLean.Answers.runtime : True := trivial
 
 /-!
 # KicsLean.Answers: the public denotation of a typed query (step N2c)

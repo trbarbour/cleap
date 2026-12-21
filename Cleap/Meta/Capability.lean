@@ -2,6 +2,7 @@ import Cleap.Meta.Goodness
 import Cleap.Meta.Typing
 import Cleap.Meta.Audit
 import KicsLean.Capability
+library_module generator
 
 /-!
 # Cleap.Meta.Capability: what is proved about a query (step E1, E1.0; K1–K3, K10)
@@ -678,8 +679,9 @@ def statedSchedule (q : Name) : MetaM Name := do
   return (findIn scheduleExt (← getEnv) q).getD `Cleap.Bridge.defaultSchedule
 
 /-- Library modules by prefix: since step E4 (H9, E4.4) only Lean's toolchain. The project's library
-modules are those of the inventory's library list (`Cleap.Meta.Inventory.librarySet`), not a path
-prefix: before, moving a lemma to `Cleap/Std/` dropped it from a record while a lemma of the same kind
+modules are those that state a library category (since step I9 each module's own fact,
+`Cleap.Meta.Inventory.librarySetOf`, checked against the inventory's list by `lake exe audit`), not a
+path prefix: before, moving a lemma to `Cleap/Std/` dropped it from a record while a lemma of the same kind
 in a bridge module was listed (REPORT-E4, C7). Their declarations are neither listed nor walked as
 evidence. -/
 def libraryRoots : List Name := Cleap.Meta.Inventory.toolchainRoots
@@ -689,12 +691,13 @@ def moduleOf (env : Environment) (n : Name) : Name :=
   | some i => env.header.moduleNames[i.toNat]!
   | none => env.mainModule
 
-/-- Whether `n` is declared in a library module (E4.4, the evidence policy): in the inventory's
-library list, or in Lean's toolchain. A module absent from the list (an example, a fixture, or a
-client's own module, including the current one) is not library, so its declarations are evidence. -/
+/-- Whether `n` is declared in a library module (E4.4, the evidence policy): its module states a
+library category (step I9), or it is Lean's toolchain's. A module with no fact (an example, a
+fixture, or a client's own module, including the current one) is not library, so its declarations are
+evidence. -/
 def isLibrary (env : Environment) (n : Name) : Bool :=
   let m := moduleOf env n
-  Cleap.Meta.Inventory.librarySet.contains m || libraryRoots.any (·.isPrefixOf m)
+  (Cleap.Meta.Inventory.librarySetOf env).contains m || libraryRoots.any (·.isPrefixOf m)
 
 def isGeneratedDecl (env : Environment) (n : Name) : Bool :=
   (generatedProofExt.getState env).contains n || (generatedExt.getState env).contains n
@@ -1428,11 +1431,15 @@ def ownerDecision (o : LiftOwner) (home : Name) (scope : InstScope) (bridgeClass
 from a module outside its owner's. Sorted by instance name. -/
 def ownerScan : MetaM (Array OwnerFinding) := do
   let env ← getEnv
-  let lib := Cleap.Meta.Inventory.librarySet
-  let bridge : NameSet := Cleap.Meta.Inventory.bridgeModules.foldl (·.insert ·.1) {}
+  let lib := Cleap.Meta.Inventory.librarySetOf env
+  -- The reusable-bridge modules, from each module's own fact (step I9). A bridge part that isn't
+  -- imported contributes no instance; one that is imported must state category bridge. That every
+  -- listed bridge part is a bridge module of the list is checked statically by `lake exe audit`.
+  let bridge : NameSet := env.header.moduleNames.foldl (init := {}) fun s m =>
+    if Cleap.Meta.Inventory.categoryOf? env m == some .bridge then s.insert m else s
   for o in liftOwners do
     for m in o.bridgeModules do
-      unless bridge.contains m do
+      if env.header.moduleNames.contains m && !bridge.contains m then
         throwError "owner scan: `{m}`, listed as the bridge part of the owner of `{o.type}`, is not a reusable-bridge module of the inventory (step G6.3)"
   -- A library class (step E10.4, A6): a bridge class or a runtime class, told apart below.
   let isLibraryClass (c : Name) : Bool :=

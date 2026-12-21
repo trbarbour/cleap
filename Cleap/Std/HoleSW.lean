@@ -1,4 +1,5 @@
 import KicsLean.GoodGeneric
+theorem CleapLibraryModule.Cleap.Std.HoleSW.runtime : True := trivial
 
 /-!
 # Cleap.Std.HoleSW: holes are scoped, generically (step P2.2)

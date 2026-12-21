@@ -1,4 +1,5 @@
 import Cleap.Source.Semantics
+theorem CleapLibraryModule.Cleap.Source.Renaming.source : True := trivial
 
 
 /-!

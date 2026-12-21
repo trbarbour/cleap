@@ -2,6 +2,7 @@ import Cleap.Meta.Connect
 import KicsLean.RigidCond
 import Cleap.PreludeProofs
 import Cleap.Meta.MonoTac
+library_module generator
 
 /-!
 # Cleap.Meta.Evidence: generated refinement evidence (TASK-3i I3, decisions J2 and J7)

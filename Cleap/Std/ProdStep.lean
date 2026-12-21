@@ -1,5 +1,6 @@
 import Cleap.Std.ProdJoint
 import KicsLean.Products
+library_module generator
 
 /-!
 # Cleap.Std.ProdStep: one step of simulation for a pair (step P4.1)

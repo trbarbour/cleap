@@ -1,4 +1,5 @@
 import Cleap.Source.Renaming
+theorem CleapLibraryModule.Cleap.Source.CaseRefine.source : True := trivial
 
 /-!
 # Cleap.Source.CaseRefine: a case on a variable, refined in its branches (step A5, Z5, H2)

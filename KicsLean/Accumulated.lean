@@ -1,4 +1,5 @@
 import KicsLean.Completeness
+theorem CleapLibraryModule.KicsLean.Accumulated.runtime : True := trivial
 
 /-!
 # KicsLean.Accumulated: theorem E for the list the iterative search reports (step 2d)

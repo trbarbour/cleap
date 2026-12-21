@@ -1,5 +1,6 @@
 import Cleap.Bridge.PeanoBridge
 import Cleap.Bridge.DetBind
+library_module bridge
 
 /-!
 # Cleap.Bridge.DetTrack: the runtime term shared by a deterministic binding (step G9.2)

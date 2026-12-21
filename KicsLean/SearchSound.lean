@@ -1,4 +1,5 @@
 import KicsLean.Accumulated
+theorem CleapLibraryModule.KicsLean.SearchSound.runtime : True := trivial
 
 /-!
 # KicsLean.SearchSound: soundness of the list `Refining.search` reports (step 3i, I0)

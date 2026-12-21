@@ -1,5 +1,6 @@
 import KicsLean.AliasMatrix
 import KicsLean.IntervalCloser
+theorem CleapLibraryModule.KicsLean.S7Matrix.runtime : True := trivial
 
 /-!
 # KicsLean.S7Matrix: the column mismatch and the matrix through the witness stream (step S7)

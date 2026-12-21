@@ -8,6 +8,7 @@ import Cleap.Std.Ground
 import KicsLean.Numerals
 import Cleap.Bridge.DetBind
 import Cleap.Bridge.ChoicePick
+library_module bridge
 
 /-!
 # Cleap.Bridge.PairEnvKit: per-field evidence for the generated environment rule (steps V9.3, V9.4)

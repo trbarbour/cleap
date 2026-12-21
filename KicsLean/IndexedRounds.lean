@@ -1,5 +1,6 @@
 import KicsLean.Schedule
 import KicsLean.BranchRounds
+theorem CleapLibraryModule.KicsLean.IndexedRounds.runtime : True := trivial
 
 /-!
 # KicsLean.IndexedRounds: a theorem about a run (step U1)
