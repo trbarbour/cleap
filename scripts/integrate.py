@@ -230,16 +230,26 @@ def merge_kind(sha: str, parents: list[str]) -> str:
     return "clean" if tree == mt.stdout.split("\n", 1)[0].strip() else "edited"
 
 
+def merges_main(parent: str) -> bool:
+    """Whether a merge's second parent is a commit of `main` (a refresh), not another branch."""
+    r = subprocess.run(["git", "merge-base", "--is-ancestor", parent, "refs/remotes/origin/main"], capture_output=True, check=False)
+    if r.returncode not in (0, 1):
+        raise ApiError(f"git merge-base --is-ancestor {parent[:10]} main failed")
+    return r.returncode == 0
+
+
 def frozen_head(repo: str, number: int) -> str:
     return frozen_and_after(repo, number)[0]
 
 
 def frozen_and_after(repo: str, number: int) -> list[str]:
-    """The frozen head followed by the commits after it (each a clean merge of `main`): a clean Codex receipt
-    naming any of them reviewed the frozen head's change (K11)."""
+    """The frozen head followed by the commits after it (each a clean merge of `main`: its second parent is on
+    `main` and its tree is git's own merge): a clean Codex receipt naming any of them reviewed the frozen head's
+    change (K11). A merge of another branch is a change, reviewed like any commit."""
     """The change's last commit that is not a clean merge (K11: only a conflict-free merge of `main` keeps the
     earlier review; a merge with a resolved conflict or an edit is reviewed like any other commit)."""
-    fetched = subprocess.run(["git", "fetch", "-q", "origin", f"refs/pull/{number}/head"],
+    fetched = subprocess.run(["git", "fetch", "-q", "origin", f"refs/pull/{number}/head",
+                              "+refs/heads/main:refs/remotes/origin/main"],
                              capture_output=True, text=True, check=False)
     if fetched.returncode != 0:
         raise ApiError(f"git fetch refs/pull/{number}/head: {fetched.stderr.strip()}")
@@ -247,7 +257,7 @@ def frozen_and_after(repo: str, number: int) -> list[str]:
     for i in range(len(commits) - 1, -1, -1):
         c = commits[i]
         parents = [p["sha"] for p in c["parents"]]
-        if len(parents) != 2 or merge_kind(c["sha"], parents) != "clean":
+        if len(parents) != 2 or not merges_main(parents[1]) or merge_kind(c["sha"], parents) != "clean":
             return [str(x["sha"]) for x in commits[i:]]
     raise ApiError(f"PR {number} has no commit of its own")
 

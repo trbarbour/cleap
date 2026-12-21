@@ -41,8 +41,10 @@ two days. A published store serves the refreshes after one landing; an expired o
 **T4, live.** `scripts/store-artifact.py find` on PR 279's own tree, before it landed: refused, "its head
 ae5d15e0ed has not landed". The fork case and the others are in the self-test (CQ1): ten refusals.
 
-**T7.** The self-tests passed in their own jobs with a restored store (run above). The cold case is the manual
-run with input `cold` dispatched on this branch; its result is recorded in the trace.
+**T7.** The self-tests passed in their own jobs with a restored store (run above) and with a cold one: manual run
+[50755604269](https://github.com/trbarbour/cleap/actions/runs/50755604269) with input `cold` on this branch built
+724 modules and fetched none (build 11 minutes), then audit, imports, both self-test halves and `all green` passed
+on the store that build published.
 
 **T1.** Round 3 recomputed in `doc/integration/merge-log.md` §3.6; five differences from the hand table, each
 explained. The review's two: PR 267's approval was taken on a refresh head, not the frozen head; PR 271 landed
