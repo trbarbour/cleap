@@ -23,6 +23,8 @@ Fixtures from the review of PR 254, lifted here so that the audit checks them:
   functions; a returned call under a `let` it uses.
 * `rnA`, `rnB` (step V19): a mutual group, a lambda in each unit; lambda numbering across units.
 * `rcA`, `rcB` (step V20.0, W1): the same, with a direct and a choice receiver in the second unit.
+* `chain0`…`chain9`, `useChain8`, `useChain9` (step V20.3, W10): chains of returned functions at
+  `retCheck`'s depth budget and one past it.
 
 `V18Tests` validates them and checks their emitted standalone lambdas.
 -/
@@ -126,5 +128,20 @@ end
 -- Step V19 (review of PR 275): `retShared` applied to its argument, bound, and run twice: the
 -- record a captured-supply mutant is compared with (`V19Tests.mutCaptureRet`).
 @[logic] def useRetShared (x : N) : N × N := let h := retShared x; (h x, h x)
+
+-- Step V20.3 (W10): a chain of returned functions, each returning the previous one's call;
+-- `useChain8` is at `retCheck`'s depth budget, `useChain9` one link past it.
+@[logic] def chain0 (x : N) : N → N := let c := x <|> N.zero; fun _ => c
+@[logic] def chain1 (x : N) : N → N := let a := x <|> N.zero; chain0 a
+@[logic] def chain2 (x : N) : N → N := let a := x <|> N.zero; chain1 a
+@[logic] def chain3 (x : N) : N → N := let a := x <|> N.zero; chain2 a
+@[logic] def chain4 (x : N) : N → N := let a := x <|> N.zero; chain3 a
+@[logic] def chain5 (x : N) : N → N := let a := x <|> N.zero; chain4 a
+@[logic] def chain6 (x : N) : N → N := let a := x <|> N.zero; chain5 a
+@[logic] def chain7 (x : N) : N → N := let a := x <|> N.zero; chain6 a
+@[logic] def chain8 (x : N) : N → N := let a := x <|> N.zero; chain7 a
+@[logic] def chain9 (x : N) : N → N := let a := x <|> N.zero; chain8 a
+@[logic] def useChain8 (x : N) : N := chain8 x N.zero
+@[logic] def useChain9 (x : N) : N := chain9 x N.zero
 
 end Cleap.Bridge.V18Lams

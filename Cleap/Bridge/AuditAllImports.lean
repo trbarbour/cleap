@@ -215,6 +215,11 @@ import Cleap.Bridge.V14Tests
 import Cleap.Bridge.V18KeyBase
 import Cleap.Bridge.V18KeyForge
 import Cleap.Bridge.V18Lams
+import Cleap.Bridge.V20Adequacy
+import Cleap.Bridge.V20Arrows
+import Cleap.Bridge.V20Filter
+import Cleap.Bridge.V20Fixtures
+import Cleap.Bridge.V20G3Class
 import Cleap.Bridge.V2Regressions
 import Cleap.Bridge.V5Client
 import Cleap.Bridge.V5Emission
