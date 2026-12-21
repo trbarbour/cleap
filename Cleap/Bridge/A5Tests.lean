@@ -202,6 +202,44 @@ cuts of the round, beside the outcome: none
 #guard_msgs in
 #logic_neg_show badHint.replyAny anyB runBad
 
+/-! ## T4: R3's compatibility tests on the extended library, compared as data (Z4)
+
+R3's tests that still used the older library (`libAV`, `libAVChecker`, `libA`): each is run on the
+extended library (`libXV`, `libXVChecker`, `libX`), and its reply compared as data with the old one,
+the old certificates through the translation `Cert.toX`. -/
+
+section T4
+
+open Cleap.Bridge.AbsRules (Root Cert)
+open Cleap.Bridge.ValRule (libAV libAVChecker)
+
+/-- R3's T1: the value guard's scope. -/
+theorem t4_scope : libXV.scope (.inr .valueGuard) = libAV.scope (.inr .valueGuard) := rfl
+
+/-- R3's T5: one line per root, the same text. -/
+theorem t4_render :
+    Status.render libX [RootX.pairFst]
+        (.certified (CertX.pairFst .fail) (.inexact [CertX.pairFst .fail, CertX.pairFst .guardJoint])) =
+      Status.render libA [Root.pairFst]
+        (.certified (Cert.pairFst .fail) (.inexact [Cert.pairFst .fail, Cert.pairFst .guardJoint])) := by
+  decide +kernel
+
+/-- The pair of two failures (R3's T7). -/
+abbrev ff : Tm [] (.pair .nat .nat) := .pair .failed .failed
+
+/-- R3's T7: only the right component's rule enabled, in each library. -/
+def tblSndA : Table libAV.Root := ⟨[.inl .pairSnd], by decide⟩
+def tblSndX : Table libXV.Root := ⟨[.inl .pairSnd], by decide⟩
+
+/-- R3's T7, the disabled-root test: the same tree, translated. -/
+theorem t4_disabled :
+    ((libAVChecker.check tblSndA .nil ff (.pair .bot .bot)).map (Sum.map Cert.toX id) : Option libXV.Cert) =
+      libXVChecker.check tblSndX .nil ff (.pair .bot .bot) ∧
+    libXVChecker.check tblSndX .nil ff (.pair .bot .bot) = some (.inl (.pairSnd .fail)) := by
+  refine ⟨by decide +kernel, by decide +kernel⟩
+
+end T4
+
 /-! ## Axioms -/
 
 /--
