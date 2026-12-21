@@ -1,0 +1,85 @@
+# Integration: requirements, where the time goes, and a plan
+
+21 December 2026 · Drafted by Claude for Timothy Barbour · Follows `doc/REVIEW-E12-G9-P18-A4-R4-M3-I6-V19.md` (section 1), `doc/integration/merge-log.md` and `doc/reports/REPORT-I6.md`
+
+This is a plan, with its evidence. It changes no rule. Where it needs a rule changed, it says so, and that decision is Tim's. The briefs it leads to are `doc/TASK-I7.md`, `doc/TASK-I9.md` and `doc/TASK-I8.md`.
+
+## 1. The problem
+
+Median minutes from opening a pull request to its merge: 25 over the 37 of the baseline; 136, 65 and 69 in the three rounds since the single-integrator rule. Median from approval to landing: 22 in round 2, 44.5 in round 3. In the same period about eight threads were producing changes, five of them within 35 minutes in round 2.
+
+## 2. Requirements
+
+| # | Requirement | Why |
+| --- | --- | --- |
+| N1 | The tip of `main` is always a tree that passed every gate, as that tree. | The fault of 20 December: a clean textual merge that didn't compile. |
+| N2 | Reviewed changes land at least as fast as they arrive, in a busy hour. | Otherwise the queue grows without bound, whatever a single landing costs. |
+| N3 | From approval to landing: a median of 15 minutes and nine in ten within 45. | Targets, so that a change can be judged. Tim may set others. |
+| N4 | No gate runs twice on one tree. | Runner time, and waiting for a verdict already known. |
+| N5 | A reused result preserves the verdict (warnings and compile-time tests included). | D29; the store's incident of 20 December. |
+| N6 | Nobody is needed to move the queue between gates. | A person or an agent noticing that a run finished is a wait of unbounded length. |
+| N7 | Review and attribution of each change survive. | L13; the trace. |
+
+## 3. Where the time goes
+
+Measured on 21 December, from GitHub's API and the repository.
+
+1. **Every landing waits for a run that verifies nothing new.** Since round 3 a refresh starts only after `main`'s push run for the new base has finished, so that the refresh finds `main`'s store. The last thirty push runs on `main` took 14.4 minutes on average (5.3 to 25.9). But the tree that lands is the tree the landing run tested: for four landings of 20 December (`b5da21f`, `0d00090`, `024686e`, `9854fac`) the merge commit's tree equals `git merge-tree` of its two parents. The push run rebuilds that tree because a pull request's cache can't be read from `main` (GitHub scopes a cache to the ref that wrote it, readable from the default branch downwards only). So about a quarter of an hour per landing goes to re-deriving a store that already exists in another scope.
+2. **A fixed floor of ten minutes, three quarters of it one step.** The landing run of pull request 271 built no module and took 594 seconds: 447 in "Self-test the checks" (`scripts/test-checks.sh`), 72 in coverage, 30 in the owner-import check, 27 in the build. For 272 (19 modules built): 274 of 477 seconds in the self-test. For 254 (372 built): 572 seconds of build, 287 of self-test. The self-test runs last, alone, in the one job, in every run, `main`'s included.
+3. **Waiting between gates.** Of the 303 minutes from the landing of 267 to that of 254, the seven final builds were about 79 (Astra's table; I checked two of its rows against the API). About 104 minutes followed a finished build and about 120 preceded one. For 271 and 273, which built nothing, 35 and 47 minutes passed between the end of the build and the merge.
+4. **A serial queue.** With one landing per service time, and a service time of a `main` run plus a refresh run plus the waits, the queue serves between one and two changes an hour. Five arrive in 35 minutes. The store doesn't change this, and neither does a faster build: the limit is one tested candidate at a time.
+5. **Most changes rebuild most of the tree.** On the import graph of `main` (560 modules), 18 of the 33 code landings since 20 December have a rebuild set of at least 250 modules; the median is 360.
+   - `Cleap.Meta.Inventory` is a list of the library's modules, one entry per line. `Cleap.Meta.Audit` imports it, and 372 modules are downstream. It was edited in 29 commits since 18 December; 62 of the 64 changed lines are list entries. Adding a library module rebuilds two thirds of the tree.
+   - `Cleap.Meta.Audit` has 367 modules downstream and was edited nine times. The generators use its axiom walk, to print profiles in `#logic_claims` and its relatives. Its structural checks and their memos, which pull requests 265, 268 and 270 changed, are called only by audit commands.
+   - With the list out of the generators' imports, 17 of the 18 are still large: a change that adds a library module usually edits a generator too. With the audit's checks at a leaf as well: 13, and the median falls to 77. (An upper estimate: it assumes each edit of `Cleap.Meta.Audit` was to the part the generators don't call.)
+   - The remaining 13 edit a generator (`Keys`, `Connect`, `Lift`, `Capability`, `CaseTree`), which every `@[logic]` client imports. No import boundary removes that; ordering does (section 5, P5).
+
+Not established: how much of items 3 and 4 is review and decision, and how much is idle. Item 3's figures are elapsed time. That is what stage timing (P0) is for.
+
+## 4. Options weighed
+
+**To stop waiting for `main`'s run (item 1).**
+
+- *A. Don't wait; restore `main`'s newest store.* Round 2 did this: 364 of 1,121 rebuilt modules were due to the stale base, 346 of them in one run. Cheap, and bad exactly when a near-root change has just landed.
+- *B. Publish the store from the landing run, addressed by tree.* The landing run uploads its pruned store as a workflow artifact named by the tested tree's hash. Artifacts can be downloaded by another run of the repository, whatever its ref. The next refresh, and `main`'s push run, restore it and build nothing. No secret is needed. It must restore only an artifact whose producing run tested a head that has landed.
+- *C. A remote store (S3 or R2, `lake cache put` and `get`).* Also serves sibling pull requests. Needs a bucket and a secret from Tim, and write isolation.
+- *D. Make `main`'s run short and keep waiting for it.* Follows from B (it would fetch everything) or from splitting the job (item 2), but a wait remains.
+
+Chosen: **B**, with `main`'s push run kept as a backstop off the critical path. C is revisited only if stage timing shows sibling reuse matters.
+
+**To cut the floor (item 2).** Run the checks that don't depend on each other as parallel jobs after the build, each restoring the run's store. Skipping the self-test when "nothing relevant changed" was considered and rejected for now: several of its sections load the built environment, so its input is the whole tree.
+
+**To remove waits between gates (item 3).** A script that the integrator runs in a loop: select, refresh, wait for the recorded pair's checks, recheck both commits, merge, next. A workflow that merges with the repository's own token was rejected: events caused by that token start no workflow run, so a refresh it pushed would never be tested. A bot with its own token is possible later and needs a credential from Tim.
+
+**To serve more than one change per service time (item 4).**
+
+- *E. A candidate of two independent reviewed changes, by script* (Astra's trial): test `main` + A + B once; land both together; split on failure.
+- *F. GitHub's merge queue.* It builds exactly these candidates, tests them on the `merge_group` event, lands them in order and splits on failure. It is available to a public repository owned by an organization, and to private ones only on Enterprise Cloud. The API reports this repository as public and owned by a user account, so F needs the repository moved to an organization (free for public repositories). The workflow would need the `merge_group` trigger, and the store keys a case for it.
+- *G. Stay serial.* Meets N2 only if the service time falls below the gap between arrivals. After P1 to P3 it may be about ten minutes; in a burst of five in 35 minutes that still leaves the fifth waiting forty.
+
+Recommended: **E as a bounded trial now, F as the lasting answer if the trial pays**, since F is E maintained by someone else. Both change the merge rule in `CLAUDE.md` ("one integrator, one branch at a time"). **This is Tim's decision**, and `doc/TASK-I8.md` starts only if he takes it.
+
+**To shrink what a change rebuilds (item 5).** Library membership as a fact each module states about itself (an environment extension written by a one-line command in the module), read by the generators from the environment; the list stays, at a leaf, as the check that the facts and the categories agree. This is the principle already adopted for pins: local facts are stored locally, and global ones are recomputed in a check. Reading the list from a data file at elaboration was rejected: Lake wouldn't see the dependency, and a cache hit would no longer preserve the verdict (N5). And the part of the audit that generators call (the axiom walk and profiles) is parted from its structural checks and memos, which only audit commands run.
+
+## 5. The plan
+
+| # | Change | Removes | Needs | Brief |
+| --- | --- | --- | --- | --- |
+| P0 | Stage timing computed from the API by a script: for each change, the times of approval, queue entry, refresh, runner start, build end, last check, merge; each wait with a named cause. The hand tables stop. | Guessing | Nothing | I7 |
+| P1 | Checks as parallel jobs after the build. | Most of the ten-minute floor | Nothing | I7 |
+| P2 | The store published from the landing run, by tree; a refresh no longer waits for `main`'s run. | About 14 minutes per landing | A change to the decision of 21 December ("a refresh waits for `main`'s push run"), which was made because the store wasn't reachable any other way | I7 |
+| P3 | A script moves the queue. | Waits between gates | Tim's confirmation of the Codex rule proposed in `doc/CHECKS.md` rule 5 (a conflict-free refresh keeps the earlier review) | I7 |
+| P4 | Library membership local; audit records apart from audit checks. | The largest avoidable rebuilds | Nothing | I9 |
+| P5 | Planning: each brief names what it may edit near the root; a round has at most one near-root change beside the generators' own work, and it lands first. | Rebuild cascades between siblings | Nothing (done in this round's briefs) | all |
+| P6 | Two independent changes as one candidate; then the merge queue. | The serial limit | **Tim: the merge rule; for the queue, the repository's owner** | I8 |
+
+Order: P0 to P3 are one step and change no Lean source, so they can land while everything else is in flight. P4 is the round's one near-root change. P6 waits for a decision and for P0's figures as its baseline.
+
+What to expect, stated so that it can be refuted: after P1 to P3, a landing that builds nothing takes under five minutes of run time and starts within a minute of the previous landing; the median from approval to landing for changes that aren't near the root is under 15 minutes. If P0 shows otherwise, the cause it names is the next thing to work on.
+
+## 6. For Tim to decide
+
+1. **Batching (P6):** adopt Astra's bounded trial of two independent changes in one tested candidate? And if it pays, move the repository to an organization so that GitHub's merge queue can replace the script?
+2. **Codex after a refresh:** confirm that a conflict-free merge of `main` keeps the earlier Codex review. P3's script depends on it; without it every landing waits for a new review.
+3. **Visibility:** the API reports `trbarbour/cleap` as public. `doc/integration/merge-log.md` reasons from "private repository, no untrusted writer". If public is intended, that sentence is wrong and the trust argument for the store needs the fork case (a fork's run can't write to this repository's caches or artifacts, so I believe it holds, but it should be stated). If it isn't intended, the visibility should be changed.
+4. **The targets of N3.**
