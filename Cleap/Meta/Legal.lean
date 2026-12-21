@@ -244,9 +244,13 @@ def legalQuery (lift : Name) : CommandElabM Unit := do
   -- `Cleap.Tests.P19Fixtures.xq`).
   liftTermElabM <| forallTelescopeReducing ty fun _ res => do
     let res ← whnf res
+    -- An absent instance (here or in `mkAppOptM`'s own instance arguments) is the reason; a
+    -- resource limit or an interrupt propagates, so the attempt records it as such.
     let hasShape ← try
         pure (← synthInstance? (← mkAppOptM ``KicsLean.LegalShape #[some res, none])).isSome
-      catch _ => pure false
+      catch e =>
+        if e.isRuntime || e.isInterrupt then throw e
+        pure false
     unless hasShape do
       throwError (legalScope (.noLemmas .result (TypeShape.of res))
         m!"legality: result type `{res}` has no legality lemmas")
