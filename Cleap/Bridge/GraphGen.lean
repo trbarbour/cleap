@@ -1136,11 +1136,11 @@ def emitReadNat (cmd gi src tgt : Name) : TermElabM Unit := do
     let pre := ys.extract 0 (ys.size - 2)
     withLocalDeclD (← w.fvarId!.getUserName) (mkConst ``Nat) fun n => do
       let wn := mkApp (mkConst ``Cleap.Source.Val.ofNat) n
-      let gn := (← inferType h).replaceFVar w wn
-      let (gBody, pf) ← instAt gn n
+      let num := (← inferType h).replaceFVar w wn
+      let (gBody, pf) ← instAt num n
       let some (_, rhs) := gBody.iff? | throwError "internal"
       withLocalDeclD `h rhs fun h' => do
-        let hg := mkApp4 (mkConst ``Iff.mpr) gn rhs pf h'
+        let hg := mkApp4 (mkConst ``Iff.mpr) num rhs pf h'
         let val := mkApp (mkApp (mkAppN (mkConst src) pre) wn) hg
         let concl' := concl.replaceFVar w wn
         return (← mkForallFVars (pre ++ #[n, h']) concl', ← mkLambdaFVars (pre ++ #[n, h']) val)
@@ -1665,7 +1665,7 @@ def runCovers (q : Name) (sched? : Option Name) : TermElabM Report := do
     addGenClaim coversCmd caName
       (← `(∀ (x : Nat) (v : Cleap.Source.Val .nat), Cleap.Bridge.Graph.numGraph $(id `body) x v →
         ∃ σ, Cleap.Bridge.Graph.Dom $(id `ctx) (Cleap.Bridge.Graph.iface $(id `pub)) σ ∧
-          σ (.prog $(id `pub)) = Cleap.Std.gn x ∧
+          σ (.prog $(id `pub)) = KicsLean.num x ∧
           Cleap.Bridge.Graph.LateRep $(id `ctx) $(mkCIdent sched) $(id `L) Cleap.Bridge.scalarView σ v))
       (← `(fun x _ hg =>
         Exists.elim (Cleap.Bridge.Graph.coversAtN $(id `pubsNodup) $(id `pubsTyped)
@@ -1676,7 +1676,7 @@ def runCovers (q : Name) (sched? : Option Name) : TermElabM Report := do
     let mut concl : Term ← `(Cleap.Bridge.Graph.LateRep $(id `ctx) $(mkCIdent sched) $(id `L)
       Cleap.Bridge.scalarView σ v)
     for (pb, x) in (st.pubs.zip xs).reverse do
-      concl ← `(σ (.prog $(quote pb.root)) = Cleap.Std.gn $x ∧ $concl)
+      concl ← `(σ (.prog $(quote pb.root)) = KicsLean.num $x ∧ $concl)
     let mut stmt : Term ← `(∀ (v : Cleap.Source.Val .nat),
       Cleap.Bridge.Graph.selGraph $(id `sel) $(id `body) $(← runSound.envTuple xs) v →
       ∃ σ, Cleap.Bridge.Graph.Dom $(id `ctx) (Cleap.Bridge.Graph.ifaceN $(id `pubs)) σ ∧ $concl)

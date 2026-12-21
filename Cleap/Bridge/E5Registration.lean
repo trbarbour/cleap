@@ -1710,7 +1710,7 @@ info: registration: command `Cleap.Meta.elabOpenLogicHint`: recorded 0, types 0,
 -/
 #guard_msgs in
 #registration_check command Cleap.Meta.elabOpenLogicHint in
-open Cleap.Std (gn)
+open KicsLean (num)
 
 /-! ## C1: a generator that emits two declarations and records one
 

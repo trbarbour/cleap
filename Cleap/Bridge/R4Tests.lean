@@ -149,8 +149,8 @@ example : (numB [0]).dec bad = .succ .bot := by decide +kernel
 /-- It is not admissible in `bounded`'s context, so A1 claims nothing there. -/
 example : ¬ KicsLean.Admissible bounded.ctx bad := fun h => by
   obtain ⟨m, hm⟩ := Cleap.Bridge.Graph.numeral_of_admissible bounded.pubTyped h
-  have h' : (KicsLean.GTerm.app 1 [.app 7 []]) = Cleap.Std.gn m := hm
-  rcases m with _ | _ | k <;> simp [Cleap.Std.gn, KicsLean.num] at h'
+  have h' : (KicsLean.GTerm.app 1 [.app 7 []]) = KicsLean.num m := hm
+  rcases m with _ | _ | k <;> simp [KicsLean.num, KicsLean.num] at h'
 
 /-! ## T7: names -/
 

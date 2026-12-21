@@ -152,8 +152,8 @@ argument, so the two copies may take different values. -/
 /-- The mutant answers `2`: the first copy's unknown is `0`, the second's `1`. -/
 theorem call5M_answers_two :
     KicsLean.answersA call5M.ctx (fun n s => (call5M.L n s).toRef) 2 :=
-  ⟨3, Cleap.Std.val (PairComplete.upd (fun _ => Cleap.Std.gn 0) [1]
-      (Cleap.Std.gn 1)), AtomPaired.coherent_val _,
+  ⟨3, Cleap.Std.val (PairComplete.upd (fun _ => KicsLean.num 0) [1]
+      (KicsLean.num 1)), AtomPaired.coherent_val _,
     PairComplete.wellTyped_val ((PairComplete.rootsOK_zero
       (by natOnly_tac call5M.ctx call5M.ctxR)).upd_data rfl 1),
     by decide +kernel⟩

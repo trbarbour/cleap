@@ -7,7 +7,7 @@ import Cleap.Bridge.E8Rollback
 
 doc/TASK-E12.md F1, F2. Both sides reused `Cleap.Std.add.toRef_rec`. Imported together, in this order or
 the other (`Cleap.Bridge.E12DiamondBA`), there is one record of it, at its declaring module
-`Cleap.Bridge.PairGenReg`; the pairings themselves add no record of it, and the one use record is
+`Cleap.Bridge.AddRefRec` (its provider since step E13); the pairings themselves add no record of it, and the one use record is
 `Cleap.Bridge.E12UseA`'s T2 test, which records the lemma again by hand; the coverage check counts records at their
 declaring module (`Audit/Coverage.lean`, `pinTable`), so it counts this one once.
 
@@ -21,7 +21,7 @@ namespace Cleap.Bridge.E12DiamondAB
 
 open Cleap.Bridge.E12Records (recordsOf homeOf)
 
-/-- info: [(record, Cleap.Bridge.PairGenReg), (use, Cleap.Bridge.E12UseA)]; declared in Cleap.Bridge.PairGenReg -/
+/-- info: [(record, Cleap.Bridge.AddRefRec), (use, Cleap.Bridge.E12UseA)]; declared in Cleap.Bridge.AddRefRec -/
 #guard_msgs in
 run_meta Lean.logInfo m!"{← recordsOf `Cleap.Std.add.toRef_rec}; declared in {← homeOf `Cleap.Std.add.toRef_rec}"
 
@@ -39,7 +39,7 @@ info: rollback: command `Cleap.Meta.PairGen.elabLogicPairingSnd`: the injected k
 
 -- After the rollback and the retry: the provider's record is where it was. The retry added its own
 -- three declarations (`uc.T`, `uc.toRef_eq`, `uc.snd`) and no record of the reused lemma.
-/-- info: [(record, Cleap.Bridge.PairGenReg), (use, Cleap.Bridge.E12UseA)]; declared in Cleap.Bridge.PairGenReg -/
+/-- info: [(record, Cleap.Bridge.AddRefRec), (use, Cleap.Bridge.E12UseA)]; declared in Cleap.Bridge.AddRefRec -/
 #guard_msgs in
 run_meta Lean.logInfo m!"{← recordsOf `Cleap.Std.add.toRef_rec}; declared in {← homeOf `Cleap.Std.add.toRef_rec}"
 

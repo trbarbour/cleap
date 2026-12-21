@@ -1,5 +1,6 @@
 import Cleap.Meta.Audit
 import Audit.Types
+import Cleap.Meta.Provider
 import Cleap.Bridge.AuditAllImports
 
 /-!
@@ -56,6 +57,15 @@ info: type audit: every generated type's constants safe and total, profiles with
 #guard_msgs in
 set_option cleap.audit.totals false in
 #audit_types
+
+/-! ## One provider per derived lemma (step E13.2, doc/TASK-E13.md S3)
+
+A derived lemma with a registered provider (`#logic_provider`) is derived by its provider only: no other
+module of the tree declares and records it again. Verdict only. -/
+
+/-- info: provider check: each provided name is derived by its provider only -/
+#guard_msgs in
+#provider_check
 
 /-! ## Constants of public statements (step E10.5, doc/TASK-E10.md A8)
 

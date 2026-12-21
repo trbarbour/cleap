@@ -230,18 +230,18 @@ theorem c5_source : SourceLevel S5 c5Tm Faithful.enc c5P := by
 
 /-! ## J1: raising fuel needs the original valuation -/
 
-open Cleap.Std (gn)
+open KicsLean (num)
 
 /-- One number root `[0]`, `x`. -/
 def SN : TypingCtx := fun p => if p = [0] then some (.data .nat) else none
 
 /-- `x` set to `k`. -/
-def σn (k : Nat) : Valuation := Valuation.ofRoots fun _ => gn k
+def σn (k : Nat) : Valuation := Valuation.ofRoots fun _ => num k
 
 theorem ok_σn (k : Nat) : OK SN (σn k) := by
   refine ⟨Valuation.ofRoots_coherent _, wellTyped_ofRootsT fun p s h => ?_⟩
   unfold SN at h; split at h
-  · cases h; exact AtomPaired.matchesTypeCode_gn k
+  · cases h; exact AtomPaired.matchesTypeCode_num k
   · cases h
 
 theorem decode_zero : ∀ {g : GTerm}, N.L.decode g = some 0 → g = .app 0 []

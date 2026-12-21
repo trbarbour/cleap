@@ -32,7 +32,8 @@ open Cleap.Source (Obs Val Tm Total Derives Env)
 open KicsLean (Valuation Coherent ID)
 open Cleap.Std (N)
 open Cleap.Tests.AtomSurface
-open Cleap.Std (gn val)
+open Cleap.Std (val)
+open KicsLean (num)
 open PVal PairSound
 
 -- The generic transport (`toRef_choice2`, `IsCaseG`, `IsCaseL`) and `s₀`, `hl`:
@@ -373,7 +374,7 @@ theorem rep1_not_two : ¬ Obs (source% rep1) (Val.ofNat 2) := by
 /-- With one operand, 2 is an answer. -/
 theorem rep1M_answers_two :
     KicsLean.answersA rep1M.ctx (fun n s => (rep1M.L n s).toRef) 2 :=
-  ⟨3, val (upd (fun _ => gn 0) [0] (gn 2)), AtomPaired.coherent_val _,
+  ⟨3, val (upd (fun _ => num 0) [0] (num 2)), AtomPaired.coherent_val _,
     wellTyped_val ((rootsOK_zero (by natOnly_tac rep1M.ctx rep1M.ctxR)).upd_data rfl 2), by decide +kernel⟩
 
 /-- **The dropped operand is caught.** -/
@@ -408,7 +409,7 @@ theorem letChoice_not_one : ¬ Obs (source% letChoice) (Val.ofNat 1) := by
 /-- With the choice duplicated, `c = 1` and `c' = 0` give `d = 2` and the answer 1. -/
 theorem letChoiceM_answers_one :
     KicsLean.answersA letChoiceM.ctx (fun n s => (letChoiceM.L n s).toRef) 1 :=
-  ⟨3, val (upd (fun _ => gn 0) [0] (.app 1 [])), AtomPaired.coherent_val _,
+  ⟨3, val (upd (fun _ => num 0) [0] (.app 1 [])), AtomPaired.coherent_val _,
     wellTyped_val ((rootsOK_zero (by natOnly_tac letChoiceM.ctx letChoiceM.ctxR)).upd_branch rfl _),
     by decide +kernel⟩
 

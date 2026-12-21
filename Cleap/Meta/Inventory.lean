@@ -215,6 +215,7 @@ def generatorModules : List Entry := [
     (`Cleap.Meta.NegClaim, ""),
     (`Cleap.Meta.ParamEvidence, ""),
     (`Cleap.Meta.Plan, ""),
+    (`Cleap.Meta.Provider, "one provider for a derived lemma: `#logic_provider`, `#provider_check` (step E13.2)"),
     (`Cleap.Meta.Shape, ""),
     (`Cleap.Meta.Surface, ""),
     (`Cleap.Meta.Types, ""),
@@ -241,6 +242,7 @@ def generatorModules : List Entry := [
 def bridgeModules : List Entry := [
     (`Cleap.Bridge.AbsRules, "step A1's rules of absence, indexed by certificate; reusable since step R2.6"),
     (`Cleap.Bridge.AbsSearch, "the admissible certificates and the search by root of step R2 (B3-B6, C1, C2)"),
+    (`Cleap.Bridge.AddRefRec, "the provider of the addition's derived lemma `Cleap.Std.add.toRef_rec` (step E13.1)"),
     (`Cleap.Bridge.Binder, "the typed public binder of step G6 (D1, D2): laws, selections, the number and pair instances"),
     (`Cleap.Bridge.BitType, "the type `Bit` and its encoding, owned by the library since step G6.3 (the pair readers have rules for it)"),
     (`Cleap.Bridge.CaseRec, ""),

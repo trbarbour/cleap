@@ -3,6 +3,7 @@ import Cleap.Meta.Ext
 import Cleap.Meta.Capability
 import Cleap.Meta.CountGate
 import Cleap.Meta.Keys
+import Cleap.Meta.Provider
 
 /-!
 # `lake exe coverage`: expected against checked (step E4.3, doc/TASK-E4.md H6–H8; step E6.1)
@@ -32,6 +33,9 @@ declaration name** (doc/TASK-E6.md Q1): kinds `decl` (`generatedExt`), `proof` (
 6. runs **the owner scan** (step E5.2, `Cleap.Meta.ownerScan`) in the main environment and in each
    module loaded separately, and reports the union (J6): an instance of a library class on an owned
    lift, exported from a module outside its owner's, fails, named with its module;
+6b. refuses **competing providers** of a derived lemma in the main environment (step E13.2,
+   `Cleap.Meta.Provider.providerConflicts`): a provided name that another module also derived or
+   registered fails, naming the modules, read from each module's own entries;
 7. compares expected and checked **by pair**, both ways (`coverageDiff`): an expected pair no job
    checked fails, naming it and its module, even when the totals agree (C4, C5); so does a checked
    pair nothing expects. It prints, per kind, the three states (step E7.6): expected, examined and
@@ -199,6 +203,10 @@ def dumpLoad (mods : List Name) : IO Unit := do
   for b in ← bypassesOf env do
     let m := (env.getModuleIdxFor? b).bind (env.header.moduleNames[·.toNat]?) |>.getD .anonymous
     out.putStrLn (Json.compress (.arr #[.str "bypass", nameToJson b, nameToJson m]))
+  -- Step E13.2: competing providers of a derived lemma, from each module's own entries.
+  for (n, ps, ds) in Cleap.Meta.Provider.providerConflicts env do
+    out.putStrLn (Json.compress (.arr #[.str "provider", nameToJson n,
+      .arr (ps.map nameToJson), .arr (ds.map nameToJson)]))
 
 /-- What one load reported: its modules, the expected and checked pairs by module, owner-scan
 findings and count-gate bypasses. -/
@@ -222,6 +230,8 @@ structure Loaded where
   keysForms : Array (Name × Name × KeysRecord) := #[]
   /-- The declaring module of each recorded generated definition or proof (step E11). -/
   homes : Array (Name × Name) := #[]
+  /-- Competing providers (step E13.2): a provided name, its registering modules, its deriving modules. -/
+  providers : Array (Name × Array Name × Array Name) := #[]
 
 /-- An audit kind as written in a record. -/
 def kindOf (s : String) : Except String AuditKind :=
@@ -252,6 +262,8 @@ def parseRecord (l : Loaded) (line : String) : Except String Loaded := do
     return { l with keysForms := l.keysForms.push (← nameOfJson m, ← nameOfJson n, ← fromJson? r) }
   | .ok (.arr #[.str "home", n, m]) =>
     return { l with homes := l.homes.push (← nameOfJson n, ← nameOfJson m) }
+  | .ok (.arr #[.str "provider", n, .arr ps, .arr ds]) =>
+    return { l with providers := l.providers.push (← nameOfJson n, ← ps.mapM nameOfJson, ← ds.mapM nameOfJson) }
   | .ok (.arr #[.str "bypass", n, m]) =>
     return { l with bypasses := l.bypasses.push (← nameOfJson n, ← nameOfJson m) }
   | _ => throw s!"malformed record from a child load: {line.take 200}"
@@ -512,6 +524,9 @@ def main (args : List String) : IO UInt32 := do
   -- environment (H7) but a module loaded separately may import one (`CleapTests`).
   for (i, m, sc, fl) in owners do
     if fl && !fixtures.contains m then errs := errs.push s!"J4: `{i}`, a {sc} instance on an owned lift, is exported from `{m}`, outside its owner's modules"
+  -- E13.2: a derived lemma has one provider, in the main environment (fixtures are kept out of it).
+  for (n, ps, ds) in l.providers do
+    errs := errs.push s!"E13: `{n}` has more than one provider: registered in {ps.toList}, derived in {ds.toList}; a module that needs it imports the provider"
   -- 7. Expected against checked, by pair, both ways (Q1).
   let gaps := coverageDiff (expected.toList.map fun (k, n, m) => (k.name, n, m))
     (checked.toList.map fun (k, n) => (k.name, n))

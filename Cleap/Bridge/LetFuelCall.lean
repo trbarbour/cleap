@@ -39,7 +39,8 @@ open Cleap.Source (Obs Val Tm Total Derives Env Var Le)
 open KicsLean (Valuation Coherent ID GTerm)
 open KicsLean.N.L (Approx)
 open Cleap.Std (N)
-open Cleap.Std (val gn)
+open Cleap.Std (val)
+open KicsLean (num)
 open PVal PairSound PairComplete PairCompleteF PairRec PairRecGen PairLetF
 open Cleap.Bridge.AtomPairedGen (s₀ hl toRef_choice2 ops1)
 open Cleap.Bridge.CallReading (aT bT aT_supp bT_supp zeroOne twoThree)
@@ -92,9 +93,9 @@ def f3Body : Tm [.nat, .nat, .nat] .nat := Tm.add (.var (.there (.there .here)))
 /-- **V3.0, the reading.** The argument `add b b` is bound by `let` before the call of `add`. -/
 theorem call3_reads : source% call3 = .let_ zeroOne (.let_ twoThree (.let_ addBB f3Body)) := rfl
 
-theorem gval_gn : ∀ m : Nat, gval (gn m) = Val.ofNat m
+theorem gval_num : ∀ m : Nat, gval (num m) = Val.ofNat m
   | 0 => rfl
-  | m + 1 => congrArg Val.succ (gval_gn m)
+  | m + 1 => congrArg Val.succ (gval_num m)
 
 theorem ofNat_ne_bot : ∀ {a : Nat}, Val.ofNat a ≠ (Val.bot : Val .nat)
   | 0, h => nomatch h
@@ -144,12 +145,12 @@ theorem bound_not_cmp (hS : NatOnly S) (p : List Nat) (n : Nat) :
     ¬ Cmp S [p] (.cons (.hole (.prog p)) .nil) addVV
       (addR n (.hole (.prog p)) (.hole (.prog p))) := by
   intro h
-  have hr : RootsOK S fun _ => gn (n + 1) := fun q s hq => ⟨hS q s hq, n + 1, rfl⟩
+  have hr : RootsOK S fun _ => num (n + 1) := fun q s hq => ⟨hS q s hq, n + 1, rfl⟩
   have hρ : Env.Le (.cons (Val.ofNat (n + 1)) .nil)
-      (envOf (val fun _ => gn (n + 1)) (.cons (.hole (.prog p)) .nil)) := by
+      (envOf (val fun _ => num (n + 1)) (.cons (.hole (.prog p)) .nil)) := by
     refine Env.Le.cons ?_ (fun _ x => nomatch x)
-    show Val.ofNat (n + 1) ⊑ gval (gn (n + 1))
-    rw [gval_gn]; exact Le.refl _
+    show Val.ofNat (n + 1) ⊑ gval (num (n + 1))
+    rw [gval_num]; exact Le.refl _
   have hd : Derives (.cons (Val.ofNat (n + 1)) .nil) addVV (Val.ofNat ((n + 1) + (n + 1))) :=
     Cleap.Source.Recursion.add_derives (var_self _) (var_self _)
   obtain ⟨r', _, -, hle⟩ := h ⟨.hole (List.mem_singleton_self p), trivial⟩ _ _ _ hr hρ hd
@@ -275,7 +276,7 @@ theorem call4_not_obs_odd (k : Nat) : ¬ Obs (source% call4) (Val.ofNat (2 * k +
 /-- The mutant answers `5`: the first copy chooses `1`, the second `2`. -/
 theorem call4M_answers_five :
     KicsLean.answersA call4M.ctx (fun n s => (call4M.L n s).toRef) 5 :=
-  ⟨6, val (upd (fun _ => gn 0) [1] (.app 1 [])), AtomPaired.coherent_val _,
+  ⟨6, val (upd (fun _ => num 0) [1] (.app 1 [])), AtomPaired.coherent_val _,
     wellTyped_val ((rootsOK_zero (by natOnly_tac call4M.ctx call4M.ctxR)).upd_branch rfl _),
     by decide +kernel⟩
 
@@ -302,7 +303,7 @@ theorem call5_toRef (n : Nat) : (call5.L n s₀).toRef = addR n (A5 n) (A5 n) :=
 /-- **R1.** At `b = 0`, the bound target at fuel `0` is cut and at fuel `1` is `0`: the larger
 approximation exposes the branch of the choice that narrows `b`, which the smaller one cut. -/
 theorem call5_bound_exposes :
-    pval (val fun _ => gn 0) (A5 0) = .bot ∧ pval (val fun _ => gn 0) (A5 1) = Val.ofNat 0 :=
+    pval (val fun _ => num 0) (A5 0) = .bot ∧ pval (val fun _ => num 0) (A5 1) = Val.ofNat 0 :=
   ⟨rfl, rfl⟩
 
 theorem call5_snd (n : Nat) (σ : Valuation) (hσ : Coherent σ) :
@@ -374,11 +375,11 @@ theorem loopArg_reads : source% loopArg = .let_ (.let_ .free addVV) .nzero := rf
 /-- **R2, the argument does not end at any fuel.** At every fuel some valuation leaves the bound
 term's target without a total value. -/
 theorem loop_bound_unfinished (n : Nat) :
-    ¬ ∃ a, pval (val fun _ => gn (n + 1)) (A5 n) = Val.ofNat a := by
+    ¬ ∃ a, pval (val fun _ => num (n + 1)) (A5 n) = Val.ofNat a := by
   rintro ⟨a, h⟩
   obtain ⟨m, c, hm, hi, -, -⟩ := addR_hole_total (AtomPaired.coherent_val _) n _ a h
   have e : Val.ofNat (n + 1) = Val.ofNat m := by
-    rw [← hi]; show Val.ofNat (n + 1) = gval (gn (n + 1)); rw [gval_gn]
+    rw [← hi]; show Val.ofNat (n + 1) = gval (num (n + 1)); rw [gval_num]
   have := Cleap.Source.Val.ofNat_injective e
   omega
 

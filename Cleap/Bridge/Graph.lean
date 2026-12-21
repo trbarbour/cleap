@@ -44,7 +44,8 @@ open KicsLean.NegProjection (Interface Public)
 open KicsLean.Graph (Query GraphSound GraphCovers closed ClosedUnderGlue)
 open Cleap.Source (Obs Val Derives Total Tm Env Le)
 open Cleap.Std (N)
-open Cleap.Std (val gn)
+open Cleap.Std (val)
+open KicsLean (num)
 open Cleap.Bridge.PVal (pval gval)
 open Cleap.Bridge.PairComplete (TEnv Supp SuppEnv RootsOK NatOnly AgreeOn upd envOf)
 open Cleap.Bridge.PairSound (Snd)
@@ -92,7 +93,7 @@ def query (body : Tm [.nat] .nat) (p : List Nat) : Query (Val .nat) where
 def roots (σ : Valuation) : List Nat → GTerm := fun c => σ (.prog c)
 
 /-- **Canonical on the interface**: every ID of a public subtree is what its root determines (holes
-past a constructor's arity read `gn 0`, as `val` does). -/
+past a constructor's arity read `num 0`, as `val` does). -/
 def CanonOn (X : Interface) (σ : Valuation) : Prop :=
   ∀ i, KicsLean.NegProjection.rootOf i ∈ X.roots → σ i = val (roots σ) i
 
@@ -127,10 +128,10 @@ theorem closedUnderGlue_dom (S : TypingCtx) (X : Interface) : ClosedUnderGlue X 
 theorem canonOn_val (X : Interface) (r : List Nat → GTerm) : CanonOn X (val r) := fun _ _ => rfl
 
 /-- A well-typed number is a numeral. -/
-theorem gn_of_matches : ∀ g : GTerm, KicsLean.matchesTypeCode .nat g = true → ∃ m, g = gn m
+theorem num_of_matches : ∀ g : GTerm, KicsLean.matchesTypeCode .nat g = true → ∃ m, g = num m
   | .app 0 [], _ => ⟨0, rfl⟩
   | .app 1 [g], h => by
-    obtain ⟨m, hm⟩ := gn_of_matches g h
+    obtain ⟨m, hm⟩ := num_of_matches g h
     exact ⟨m + 1, by rw [hm]; rfl⟩
   | .app 0 (_ :: _), h => nomatch h
   | .app 1 [], h => nomatch h
@@ -139,8 +140,8 @@ theorem gn_of_matches : ∀ g : GTerm, KicsLean.matchesTypeCode .nat g = true �
 
 /-- The public root of an admissible valuation, typed as a number, is a numeral. -/
 theorem numeral_of_admissible {S : TypingCtx} {p : List Nat} (hp : S p = some (.data .nat))
-    {σ : Valuation} (h : Admissible S σ) : ∃ m, σ (.prog p) = gn m := by
-  apply gn_of_matches
+    {σ : Valuation} (h : Admissible S σ) : ∃ m, σ (.prog p) = num m := by
+  apply num_of_matches
   apply h.2 (.prog p) .nat
   show (match S p with | some (.data s) => some s | _ => none) = some .nat
   rw [hp]
@@ -217,15 +218,15 @@ theorem graphCovers_of_cmpAt {S : TypingCtx} {body : Tm [.nat] .nat} {p : List N
     GraphCovers (Dom S (iface p)) (query body p) (LateRep S sch P.run scalarView) := by
   rintro ρ ⟨σ₀, ⟨hadm, hcan⟩, hag₀⟩ v ⟨hv, hd⟩
   obtain ⟨m, hm⟩ := numeral_of_admissible hp hadm
-  have hρp : ρ (.prog p) = gn m := (hag₀ _ (mem_iface_prog p)).trans hm
-  let r := upd (fun _ => gn 0) p (gn m)
+  have hρp : ρ (.prog p) = num m := (hag₀ _ (mem_iface_prog p)).trans hm
+  let r := upd (fun _ => num 0) p (num m)
   have hr : RootsOK S r := (PairComplete.rootsOK_zero hS).upd_data hp m
   have hτ : SuppEnv [p] (TEnv.cons (.hole (.prog p)) .nil) :=
     ⟨Supp.hole (List.Mem.head _), trivial⟩
   have hle : Cleap.Source.Env.Le (.cons (pval ρ (.hole (.prog p))) .nil)
       (envOf (val r) (TEnv.cons (.hole (.prog p)) .nil)) := by
     have he : pval ρ (.hole (.prog p)) = pval (val r) (.hole (.prog p)) := by
-      show gval (ρ (.prog p)) = gval (upd (fun _ => gn 0) p (gn m) p)
+      show gval (ρ (.prog p)) = gval (upd (fun _ => num 0) p (num m) p)
       rw [hρp, PairComplete.upd_self]
     rw [he]
     exact Cleap.Source.Env.Le.cons (Le.refl _) (fun _ x => nomatch x)
@@ -283,12 +284,12 @@ theorem closed_iff_obs {S : TypingCtx} {body : Tm [.nat] .nat} {p : List Nat} (h
     exact obs_of_srcGraph hg
   · rintro ⟨hv, hd⟩
     obtain ⟨u, -, hu⟩ := Cleap.Source.Derives.let_iff.mp hd
-    let r := upd (fun _ => gn 0) p (gn (PairComplete.totN u))
+    let r := upd (fun _ => num 0) p (num (PairComplete.totN u))
     have hr : RootsOK S r := (PairComplete.rootsOK_zero hS).upd_data hp _
     refine ⟨val r, ⟨⟨AtomPaired.coherent_val r, PairComplete.wellTyped_val hr⟩, canonOn_val _ r⟩,
       hv, hu.env_mono ?_⟩
-    have he : pval (val r) (.hole (.prog p)) = gval (gn (PairComplete.totN u)) := by
-      show gval (upd (fun _ => gn 0) p (gn (PairComplete.totN u)) p) = _
+    have he : pval (val r) (.hole (.prog p)) = gval (num (PairComplete.totN u)) := by
+      show gval (upd (fun _ => num 0) p (num (PairComplete.totN u)) p) = _
       rw [PairComplete.upd_self]
     rw [he]
     exact Cleap.Source.Env.Le.cons (PairComplete.le_totN u) (fun _ x => nomatch x)
@@ -839,7 +840,7 @@ of the domain whose public root is the numeral `x`. Nothing is said about the ID
 arity (A3). -/
 
 /-- The numeral of `m` decodes to `m`. -/
-theorem gval_numeral : ∀ m : Nat, gval (gn m) = Val.ofNat m
+theorem gval_numeral : ∀ m : Nat, gval (num m) = Val.ofNat m
   | 0 => rfl
   | m + 1 => congrArg Val.succ (gval_numeral m)
 
@@ -866,10 +867,10 @@ theorem srcGraph_root {body : Tm [.nat] .nat} {p : List Nat} {σ τ : Valuation}
   rw [h]
 
 /-- The canonical valuation of the numeral `x` at the public root (the other roots `0`). -/
-def canonAt (p : List Nat) (x : Nat) : Valuation := val (upd (fun _ => gn 0) p (gn x))
+def canonAt (p : List Nat) (x : Nat) : Valuation := val (upd (fun _ => num 0) p (num x))
 
-theorem canonAt_root (p : List Nat) (x : Nat) : canonAt p x (.prog p) = gn x :=
-  show upd (fun _ => gn 0) p (gn x) p = gn x from PairComplete.upd_self _ p _
+theorem canonAt_root (p : List Nat) (x : Nat) : canonAt p x (.prog p) = num x :=
+  show upd (fun _ => num 0) p (num x) p = num x from PairComplete.upd_self _ p _
 
 /-- The canonical valuation of a numeral is in the domain. -/
 theorem canonAt_dom {S : TypingCtx} {p : List Nat} (hS : NatOnly S) (hp : S p = some (.data .nat))
@@ -899,7 +900,7 @@ theorem coversAt_of_graphCovers {S : TypingCtx} {body : Tm [.nat] .nat} {p : Lis
     (hS : NatOnly S) (hp : S p = some (.data .nat))
     (h : GraphCovers (Dom S (iface p)) (query body p) (LateRep S sch P view)) {x : Nat}
     {v : Val .nat} (hg : numGraph body x v) :
-    ∃ σ, Dom S (iface p) σ ∧ σ (.prog p) = gn x ∧ LateRep S sch P view σ v := by
+    ∃ σ, Dom S (iface p) σ ∧ σ (.prog p) = num x ∧ LateRep S sch P view σ v := by
   have hρ := canonAt_dom hS hp (iface p) x
   have hgr : srcGraph body p (canonAt p x) v :=
     (srcGraph_iff_numGraph (by rw [canonAt_root, gval_numeral]) v).mpr hg
@@ -1043,7 +1044,7 @@ theorem graphSound_of_sndAtN {S : TypingCtx} {ns : NumSel}
 def NumSel.updAll (r : List Nat → GTerm) : (ns : NumSel) → Sel.PEnv (NumSel.sel ns) →
     List Nat → GTerm
   | [], _ => r
-  | n :: ns, (u, us) => upd (NumSel.updAll r ns us) n.root (gn (PairComplete.totN u))
+  | n :: ns, (u, us) => upd (NumSel.updAll r ns us) n.root (num (PairComplete.totN u))
 
 /-- Each value of `us` is below what `r` gives its root. -/
 def NumSel.AllLe : (ns : NumSel) → Sel.PEnv (NumSel.sel ns) → (List Nat → GTerm) → Prop
@@ -1103,21 +1104,21 @@ theorem graphCovers_of_cmpAtN_run {S : TypingCtx} {ns : NumSel}
       br.log.isEmpty = false → LeafProgress sch) :
     GraphCovers (Dom S (ifaceN ns)) (queryN ns Q) (LateRep S sch P.run scalarView) := by
   rintro ρ ⟨σ₀, ⟨hadm, hcan⟩, hag₀⟩ v ⟨hv, hd⟩
-  let r : List Nat → GTerm := fun c => if c ∈ NumSel.roots ns then ρ (.prog c) else gn 0
+  let r : List Nat → GTerm := fun c => if c ∈ NumSel.roots ns then ρ (.prog c) else num 0
   have hr : RootsOK S r := by
     intro c s hc'
     refine ⟨hS c s hc', ?_⟩
     by_cases hm : c ∈ NumSel.roots ns
     · obtain ⟨m, hm'⟩ := numeral_of_admissible (hp c hm) hadm
       refine ⟨m, ?_⟩
-      show (if c ∈ NumSel.roots ns then ρ (.prog c) else gn 0) = gn m
+      show (if c ∈ NumSel.roots ns then ρ (.prog c) else num 0) = num m
       rw [if_pos hm, hag₀ _ (mem_ifaceN hm), hm']
-    · exact ⟨0, by show (if c ∈ NumSel.roots ns then ρ (.prog c) else gn 0) = gn 0; rw [if_neg hm]⟩
+    · exact ⟨0, by show (if c ∈ NumSel.roots ns then ρ (.prog c) else num 0) = num 0; rw [if_neg hm]⟩
   have hτ : SuppEnv (NumSel.roots ns) (NumSel.holes ns .nil) :=
     NumSel.suppEnv_holes ns (fun _ h => h) trivial
   have hle : Env.Le (envOf ρ (NumSel.holes ns .nil)) (envOf (val r) (NumSel.holes ns .nil)) := by
     have heq := NumSel.envOf_holes_congr (σ := ρ) (τ := val r) ns .nil (fun p hp => by
-      show ρ (.prog p) = if p ∈ NumSel.roots ns then ρ (.prog p) else gn 0
+      show ρ (.prog p) = if p ∈ NumSel.roots ns then ρ (.prog p) else num 0
       rw [if_pos hp]) rfl
     rw [heq]
     exact fun _ _ => Le.refl _
@@ -1146,7 +1147,7 @@ theorem graphCovers_of_cmpAtN_run {S : TypingCtx} {ns : NumSel}
     apply PairComplete.val_agree
     show σ₀ (.prog _) = r' _
     rw [← hag' _ hm]
-    show σ₀ (.prog _) = if _ ∈ NumSel.roots ns then ρ (.prog _) else gn 0
+    show σ₀ (.prog _) = if _ ∈ NumSel.roots ns then ρ (.prog _) else num 0
     rw [if_pos hm, hag₀ _ (mem_ifaceN hm)]
   · obtain ⟨J, hJ⟩ := run_witnessed_path S sch hR slice P (fun m _ => hA m) hD
       (hP n (val r') d br t hD)
@@ -1234,7 +1235,7 @@ theorem closed_iff_obs_openN {S : TypingCtx} {e : Tm [] .nat} {ns : NumSel}
     exact ⟨hv, ho.derives_iff.mpr ⟨_, hd⟩⟩
   · rintro ⟨hv, hd⟩
     obtain ⟨us, hu⟩ := ho.derives_iff.mp hd
-    let r := NumSel.updAll (fun _ => gn 0) ns us
+    let r := NumSel.updAll (fun _ => num 0) ns us
     have hr : RootsOK S r := NumSel.rootsOK_updAll (PairComplete.rootsOK_zero hS) us hp
     refine ⟨val r, ⟨⟨AtomPaired.coherent_val r, PairComplete.wellTyped_val hr⟩, canonOn_val _ r⟩,
       hv, hu.env_mono ?_⟩
@@ -1282,12 +1283,12 @@ def NumSel.DecodesTo : (ns : NumSel) → Valuation → NumSel.Nats ns → Prop
 /-- Each public root of `σ` is its input numeral. -/
 def NumSel.RootsAre : (ns : NumSel) → Valuation → NumSel.Nats ns → Prop
   | [], _, _ => True
-  | n :: ns, σ, (x, xs) => σ (.prog n.root) = gn x ∧ NumSel.RootsAre ns σ xs
+  | n :: ns, σ, (x, xs) => σ (.prog n.root) = num x ∧ NumSel.RootsAre ns σ xs
 
 /-- `r` with each public root set to its input numeral. -/
 def NumSel.setNats (r : List Nat → GTerm) : (ns : NumSel) → NumSel.Nats ns → List Nat → GTerm
   | [], _ => r
-  | n :: ns, (x, xs) => upd (NumSel.setNats r ns xs) n.root (gn x)
+  | n :: ns, (x, xs) => upd (NumSel.setNats r ns xs) n.root (num x)
 
 theorem NumSel.decode_eq : ∀ {ns : NumSel} {σ : Valuation} {xs : NumSel.Nats ns},
     NumSel.DecodesTo ns σ xs → NumSel.decode ns σ = NumSel.vals ns xs
@@ -1350,7 +1351,7 @@ def Realizes (S : TypingCtx) (p : List Nat) : Prop :=
 /-- **A9 for numbers**: an approximate number is completed by `totN`. -/
 theorem realizes_nat {S : TypingCtx} {p : List Nat} (hp : S p = some (.data .nat)) :
     Realizes S p :=
-  fun _ u hr => ⟨gn (PairComplete.totN u), hr.upd_data hp _, PairComplete.le_totN u⟩
+  fun _ u hr => ⟨num (PairComplete.totN u), hr.upd_data hp _, PairComplete.le_totN u⟩
 
 /-- **The closed soundness half from the open one** (A7). -/
 theorem snd_of_open {k : Nat} {e : Tm [] .nat} {Q : Tm [.nat] .nat} (ho : OpenAt [⟨k, .nat⟩] e Q)

@@ -1,6 +1,7 @@
 import Cleap.Bridge.GraphGenPair
 import Cleap.Bridge.NegTableGen
 import Cleap.Std.Add
+import Cleap.Bridge.AddRefRec
 import Cleap.Std.Ground
 import KicsLean.Numerals
 
@@ -8,7 +9,7 @@ import KicsLean.Numerals
 # Cleap.Bridge.E11Client: a client that names the number's library constants (step E11.3, T3)
 
 doc/TASK-E11.md T3. A minimal client: it imports library modules only (the graph and negative-table
-commands, the addition, the ground numbers), names `N`, `num`, `add` and `gn` at their library homes,
+commands, the addition, the ground numbers), names `N`, `num` and `add` at their library homes,
 and runs M1's commands (`#logic_graph … public`, `_sound`, `_covers`, `#logic_neg_table`) on a query
 that calls the library's addition. Until step E11.3, `num` and `add` were reachable only under test
 names (`KicsLean.Tests.Milestone.num`, `Cleap.Tests.Constraints.add`).
@@ -18,7 +19,7 @@ names (`KicsLean.Tests.Milestone.num`, `Cleap.Tests.Constraints.add`).
 writes `Cleap.Std.add`, or opens the whole namespace.
 -/
 
-open Cleap.Std (N gn)
+open Cleap.Std (N)
 open KicsLean (num)
 open Cleap.Source (Val Total Derives)
 open Cleap.Bridge.NegTable
@@ -52,9 +53,8 @@ info: #logic_graph_covers Cleap.Bridge.E11Client.plus at `Cleap.Bridge.defaultSc
 #guard_msgs (drop info) in
 #logic_neg_table plus rules [guardAtom, letFree]
 
-/-- The two ground numerals agree: `num` (the runtime's) and `gn` (the pairing theory's). Since step
-E12.2 `gn` is a synonym of `num`, so the proof is `rfl`; until then it was by induction. -/
-theorem num_eq_gn : ∀ k, num k = gn k := fun _ => rfl
+-- `num_eq_gn`, the agreement of the two numerals, is the compatibility theorem
+-- `Cleap.Std.gn_eq_num` since step E13.3.
 
 /-- `num` reads back as its number. -/
 example (k : Nat) : KicsLean.N.L.decode (num k) = some k := KicsLean.N.L.decode_num k

@@ -70,7 +70,7 @@ example : type_of% @ms.soundAtRead = ∀ (x : Nat) (σ : Valuation) (v : Val .na
 
 /-- **E3, coverage read**: every number `v` with `x ≤ v ≤ 3` is represented. -/
 example : type_of% @ms.coversAtRead = ∀ (x v : Nat), x ≤ v ∧ v ≤ 3 →
-    ∃ σ, Dom ms.ctx (iface ms.pub) σ ∧ σ (.prog ms.pub) = Cleap.Std.gn x ∧
+    ∃ σ, Dom ms.ctx (iface ms.pub) σ ∧ σ (.prog ms.pub) = KicsLean.num x ∧
       LateRep ms.ctx defaultSchedule ms.L scalarView σ (Val.ofNat v) := rfl
 
 /-- The underlying claims stay exposed (D7), unchanged. -/
@@ -79,7 +79,7 @@ example : type_of% @ms.soundAt = ∀ (x : Nat) (σ : Valuation) (v : Val .nat),
     numGraph ms.body x v := rfl
 
 /-- A use: at `x = 2`, the result 3 is covered and 4 is not in the graph. -/
-example : ∃ σ, Dom ms.ctx (iface ms.pub) σ ∧ σ (.prog ms.pub) = Cleap.Std.gn 2 ∧
+example : ∃ σ, Dom ms.ctx (iface ms.pub) σ ∧ σ (.prog ms.pub) = KicsLean.num 2 ∧
     LateRep ms.ctx defaultSchedule ms.L scalarView σ (Val.ofNat 3) :=
   ms.coversAtRead 2 3 ⟨by decide, by decide⟩
 

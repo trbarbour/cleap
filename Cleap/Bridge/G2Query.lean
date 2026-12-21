@@ -49,7 +49,7 @@ example : ∀ (x : Nat) (σ : Valuation) (v : Val .nat),
 /-- **B1, coverage, for `dblFree`**: every value of the user's graph at `x` is represented late at
 a valuation of the domain whose public root is the numeral `x`. -/
 example : ∀ (x : Nat) (v : Val .nat), numGraph dblFree.body x v →
-    ∃ σ, Dom dblFree.ctx (iface dblFree.pub) σ ∧ σ (.prog dblFree.pub) = Cleap.Std.gn x ∧
+    ∃ σ, Dom dblFree.ctx (iface dblFree.pub) σ ∧ σ (.prog dblFree.pub) = KicsLean.num x ∧
       LateRep dblFree.ctx Cleap.Bridge.defaultSchedule dblFree.L Cleap.Bridge.scalarView σ v :=
   dblFree.coversAt
 
@@ -63,7 +63,7 @@ theorem succFree_two : numGraph succFree.body 2 (Val.ofNat 3) :=
 /-- **B1 for `succFree`, read as a user would**: the input `2` and the output `3` are represented
 together, late, by one valuation whose public root is the numeral `2`. -/
 theorem succFree_two_three : ∃ σ, Dom succFree.ctx (iface succFree.pub) σ ∧
-    σ (.prog succFree.pub) = Cleap.Std.gn 2 ∧
+    σ (.prog succFree.pub) = KicsLean.num 2 ∧
     LateRep succFree.ctx Cleap.Bridge.defaultSchedule succFree.L Cleap.Bridge.scalarView σ (Val.ofNat 3) :=
   succFree.coversAt 2 _ succFree_two
 
@@ -330,7 +330,7 @@ theorem t3_constant (x y : Nat) (v : Val .nat) : numGraph constQ.body x v ↔ nu
 
 /-- **T3**, through the generated coverage: at every input the output `1` is represented. -/
 theorem t3_covers (x : Nat) : ∃ σ, Dom constQ.ctx (iface constQ.pub) σ ∧
-    σ (.prog constQ.pub) = Cleap.Std.gn x ∧
+    σ (.prog constQ.pub) = KicsLean.num x ∧
     LateRep constQ.ctx Cleap.Bridge.defaultSchedule constQ.L Cleap.Bridge.scalarView σ (Val.ofNat 1) :=
   constQ.coversAt x _ ⟨Cleap.Source.Total.ofNat 1,
     Derives.succ Derives.nzero⟩

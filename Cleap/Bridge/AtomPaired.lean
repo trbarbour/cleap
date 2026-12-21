@@ -28,7 +28,8 @@ namespace Cleap.Bridge.AtomPaired
 open Cleap.Source (Obs Val Ty Tm Total Derives Env Le Var Rel linVal)
 open KicsLean (Valuation Coherent WellTypedValuation TypingCtx answersA choose)
 open Cleap.Tests.AtomSurface
-open Cleap.Std (gn val)
+open Cleap.Std (val)
+open KicsLean (num)
 
 -- `SourceLevelA` (exported under this namespace): `Cleap.Bridge.Encoding` (step E3.1).
 
@@ -128,12 +129,12 @@ theorem ctx_data {p : List Nat} {s : KicsLean.TypeCode}
 
 /-- `x` is `n`, the program choice picks branch `c`, every other root is zero. -/
 def σT (n c : Nat) : Valuation :=
-  val fun p => if p = [0] then gn n else if p = [3] then .app c [] else gn 0
+  val fun p => if p = [0] then num n else if p = [3] then .app c [] else num 0
 
--- `coherent_val`, `matchesTypeCode_gn`: `Cleap.Std.Ground` (step E3.1).
+-- `coherent_val`, `matchesTypeCode_num`: `Cleap.Std.Ground` (step E3.1).
 
 theorem typeCodeOf_two : ∀ (i : KicsLean.ID) (s : KicsLean.TypeCode), KicsLean.typeCodeOf twoGuards.ctx i = some s →
-    s = .nat ∧ ∀ n c, ∃ m, σT n c i = gn m
+    s = .nat ∧ ∀ n c, ∃ m, σT n c i = num m
   | .prog p, s, h => by
     have hd : twoGuards.ctx p = some (.data s) := by
       revert h; simp only [KicsLean.typeCodeOf]; split
@@ -153,7 +154,7 @@ theorem typeCodeOf_two : ∀ (i : KicsLean.ID) (s : KicsLean.TypeCode), KicsLean
         cases h
         refine ⟨rfl, fun n c => ?_⟩
         obtain ⟨m, hm⟩ := hm n c
-        show ∃ m', ((σT n c i).args[0]?).getD (gn 0) = gn m'
+        show ∃ m', ((σT n c i).args[0]?).getD (num 0) = num m'
         rw [hm]
         cases m with
         | zero => exact ⟨0, rfl⟩
@@ -164,7 +165,7 @@ theorem wellTyped_σT (n c : Nat) : WellTypedValuation twoGuards.ctx (σT n c) :
   intro i s h
   obtain ⟨rfl, hm⟩ := typeCodeOf_two i s h
   obtain ⟨m, hm⟩ := hm n c
-  rw [hm]; exact matchesTypeCode_gn m
+  rw [hm]; exact matchesTypeCode_num m
 
 /-- The program's meaning, by the branch its choice takes. -/
 theorem twoP_semA (n : Nat) (σ : Valuation) : KicsLean.N.L.semA σ (twoP n KicsLean.Supply.root) =

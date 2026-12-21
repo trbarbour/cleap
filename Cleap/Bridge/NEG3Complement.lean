@@ -28,7 +28,8 @@ open KicsLean.Graph (Query CutCause CutEvent RoundReport Gap PosCovers)
 open KicsLean.Complement
 open Cleap.Bridge.Graph (iface mem_iface_prog Dom canonAt canonAt_root gval_numeral)
 open Cleap.Source (Val Total)
-open Cleap.Std (gn val)
+open Cleap.Std (val)
+open KicsLean (num)
 open Cleap.Bridge.G1Query
 
 set_option guard_msgs.diff false
@@ -42,9 +43,9 @@ def natOf : GTerm → Nat
   | .app 1 [g] => natOf g + 1
   | _ => 0
 
-theorem natOf_gn : ∀ n, natOf (gn n) = n
+theorem natOf_num : ∀ n, natOf (num n) = n
   | 0 => rfl
-  | n + 1 => congrArg (· + 1) (natOf_gn n)
+  | n + 1 => congrArg (· + 1) (natOf_num n)
 
 /-- The public number at the root `p`. -/
 def xAt (p : List Nat) (σ : Valuation) : Nat := natOf (σ (.prog p))
@@ -53,9 +54,9 @@ theorem xAt_agree {p : List Nat} {σ τ : Valuation} (h : (iface p).Agree σ τ)
   congrArg natOf (h _ (mem_iface_prog p))
 
 /-- A valuation whose every root is the numeral `n`. -/
-def vAt (n : Nat) : Valuation := val (fun _ => gn n)
+def vAt (n : Nat) : Valuation := val (fun _ => num n)
 
-theorem xAt_vAt (p : List Nat) (n : Nat) : xAt p (vAt n) = n := natOf_gn n
+theorem xAt_vAt (p : List Nat) (n : Nat) : xAt p (vAt n) = n := natOf_num n
 
 /-- Every valuation is public in the domain of all valuations. -/
 theorem public_true (X : Interface) (ρ : Valuation) : Public (fun _ => True) X ρ :=

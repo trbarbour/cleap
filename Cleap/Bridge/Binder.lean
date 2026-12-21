@@ -36,7 +36,7 @@ open KicsLean.Graph (Query GraphSound GraphCovers)
 open Cleap.Source (Val Derives Total Tm Env Ctx Ty)
 open Cleap.Bridge.PairEnvKit (RootsTyped base rootsTyped_base)
 open KicsLean (TermTyping BranchTerm)
-open Cleap.Std (gn)
+open KicsLean (num)
 open Cleap.Bridge.PVal (pval gval)
 open Cleap.Bridge.PairComplete (NatOnly envOf)
 
@@ -234,10 +234,10 @@ def numB (p : List Nat) : Binder .nat where
   dec_agree σ τ h := by
     show gval (σ (.prog p)) = gval (τ (.prog p))
     rw [h (.prog p) (by rw [rootOf_eq]; exact List.mem_singleton_self p)]
-  set f u := Cleap.Bridge.PairEnvKit.upd f p (gn (PairComplete.totN u))
-  set_typed u hp hf := Cleap.Bridge.PairEnvKit.rootsTyped_upd hf hp (AtomPaired.matchesTypeCode_gn _)
+  set f u := Cleap.Bridge.PairEnvKit.upd f p (num (PairComplete.totN u))
+  set_typed u hp hf := Cleap.Bridge.PairEnvKit.rootsTyped_upd hf hp (AtomPaired.matchesTypeCode_num _)
   dec_set f u hu := by
-    show gval (Cleap.Bridge.PairEnvKit.upd f p (gn (PairComplete.totN u)) p) = u
+    show gval (Cleap.Bridge.PairEnvKit.upd f p (num (PairComplete.totN u)) p) = u
     unfold Cleap.Bridge.PairEnvKit.upd
     rw [if_pos rfl]
     exact (hu.le_eq (PairComplete.le_totN u)).symm
@@ -431,8 +431,6 @@ selection route reads it through `numB`. The two decoders differ off the domain 
 `valOf` gives `⊥`, `gval` a successor of `⊥`), and they agree on typed admissible valuations, which is
 all a reply reads. -/
 
-theorem num_eq_gn (k : Nat) : KicsLean.num k = gn k := rfl
-
 /-- **A1 (i)**: at a typed admissible valuation the two decoders agree. -/
 theorem holeB_numB_dec {S : TypingCtx} {p : List Nat} (hp : S p = some (.data .nat))
     {σ : Valuation} (hA : KicsLean.Admissible S σ) :
@@ -442,8 +440,8 @@ theorem holeB_numB_dec {S : TypingCtx} {p : List Nat} (hp : S p = some (.data .n
   have hg : σ (.prog p) = Cleap.Bridge.PairEnvKit.HoleScalar.gr (α := Cleap.Std.N.L)
       (Cleap.Std.N.L.ofVal m) := by
     rw [hm]
-    show gn m = KicsLean.num (Cleap.Std.N.L.toVal (Cleap.Std.N.L.ofVal m))
-    rw [Cleap.Std.N.L.toVal_ofVal, num_eq_gn]
+    show num m = KicsLean.num (Cleap.Std.N.L.toVal (Cleap.Std.N.L.ofVal m))
+    rw [Cleap.Std.N.L.toVal_ofVal]
   rw [Cleap.Bridge.PairEnvKit.valOf_hole (α := Cleap.Std.N.L) hg, hm, gval_numeral,
     Cleap.Bridge.PairRoute.enc_ofVal]
 
@@ -453,11 +451,11 @@ theorem holeB_numB_readBack {p : List Nat} (f : List Nat → GTerm) {u : Val .na
       (numB p).dec (Valuation.ofRoots ((numB p).set f u)) = u :=
   ⟨(holeB Cleap.Std.N.L p).dec_set f u hu, (numB p).dec_set f u hu⟩
 
-theorem num_toVal_peN : ∀ k, KicsLean.num (Cleap.Std.N.L.toVal (Cleap.Bridge.PairEnvKit.peN k)) = gn k
+theorem num_toVal_peN : ∀ k, KicsLean.num (Cleap.Std.N.L.toVal (Cleap.Bridge.PairEnvKit.peN k)) = num k
   | 0 => rfl
   | k + 1 => by
-    show KicsLean.num (Cleap.Std.N.L.toVal (Cleap.Bridge.PairEnvKit.peN k) + 1) = gn (k + 1)
-    simp only [KicsLean.num, gn, num_toVal_peN k]
+    show KicsLean.num (Cleap.Std.N.L.toVal (Cleap.Bridge.PairEnvKit.peN k) + 1) = num (k + 1)
+    simp only [KicsLean.num, num, num_toVal_peN k]
 
 /-- **A1 (iii)**: the two realisers put the same ground term on the root, so the two canonical
 valuations agree on the public interface (and everywhere else). -/

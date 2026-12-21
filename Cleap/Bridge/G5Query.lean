@@ -167,12 +167,12 @@ theorem candRep_of_lateRep {sch : KicsLean.ISchedule} {σ : Valuation} {v : Val 
   exact ⟨0, sch, J, c, b, hc, hH, hI, hv⟩
 
 /-- **T1.** At `x = 2` the output 2 is covered. -/
-theorem t1_two : ∃ σ, Dom le.ctx (iface le.pub) σ ∧ σ (.prog le.pub) = Cleap.Std.gn 2 ∧
+theorem t1_two : ∃ σ, Dom le.ctx (iface le.pub) σ ∧ σ (.prog le.pub) = KicsLean.num 2 ∧
     LateRep le.ctx defaultSchedule le.L scalarView σ (Val.ofNat 2) :=
   le.coversAt 2 _ graph_2
 
 /-- **T1.** At `x = 2` the output 3 is covered. -/
-theorem t1_three : ∃ σ, Dom le.ctx (iface le.pub) σ ∧ σ (.prog le.pub) = Cleap.Std.gn 2 ∧
+theorem t1_three : ∃ σ, Dom le.ctx (iface le.pub) σ ∧ σ (.prog le.pub) = KicsLean.num 2 ∧
     LateRep le.ctx defaultSchedule le.L scalarView σ (Val.ofNat 3) :=
   le.coversAt 2 _ graph_3
 
@@ -191,7 +191,7 @@ theorem t1_different {σ₂ σ₃ : Valuation}
 /-- **The witness chosen before the answer** (T2's scratch statement): one valuation of the domain
 at `x` represents every value of the graph at `x`. -/
 def WitnessFirst (x : Nat) : Prop :=
-  ∃ σ, Dom le.ctx (iface le.pub) σ ∧ σ (.prog le.pub) = Cleap.Std.gn x ∧
+  ∃ σ, Dom le.ctx (iface le.pub) σ ∧ σ (.prog le.pub) = KicsLean.num x ∧
     ∀ v, numGraph le.body x v → LateRep le.ctx defaultSchedule le.L scalarView σ v
 
 -- `not_witnessFirst` (T2) moved to the permanent regression suite, unchanged (step G7.5, T1):
