@@ -1,11 +1,23 @@
 #!/usr/bin/env bash
 # Self-test of the CI checks: both must reject the fixtures in AuditFixtures/,
 # so that a check that silently passes everything is caught. See doc/CHECKS.md.
+#
+# Usage: scripts/test-checks.sh [all|a|b]. CI runs the two halves as parallel jobs (K3 of doc/TASK-I7.md):
+# a = sections 1 to 6 (about 220 s locally), b = sections 7 to the end (about 230 s). The halves share no
+# state; each assumes the default targets are built.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 fail() { echo "test-checks: $*" >&2; exit 1; }
 
+part=${1:-all}
+case "$part" in
+  all|a|b) ;;
+  *) echo "usage: test-checks.sh [all|a|b]" >&2; exit 2 ;;
+esac
+in_part() { [ "$part" = all ] || [ "$part" = "$1" ]; }
+
+if in_part a; then
 # 1. The text check rejects every fixture file.
 for f in AuditFixtures/Bad.lean; do
   if ./scripts/check-forbidden.sh "$f" >/dev/null 2>&1; then
@@ -231,6 +243,9 @@ for m in Cleap.Tests.E11RogueNumber Cleap.Tests.E11ClientAB Cleap.Tests.E11Clien
   grep -qF "rogueEmbed" <<<"$out" || fail "the owner scan did not name the runtime instance on N.L in $m (E11 T1): $out"
 done
 
+fi  # part a
+
+if in_part b; then
 # 7. Step E6 (doc/TASK-E6.md T1–T3): expected against checked; generated types.
 # T1: the gate job omitted from the jobs, AuditAll (which imports the same gated modules) kept:
 #     coverage fails, naming the unchecked gates and the bypasses no gate job pins.
@@ -429,7 +444,7 @@ set -e
 grep -qF "$(basename "$pin")" <<<"$out" || fail "coverage did not name the doctored keys pin (P17 acceptance 3): $out"
 rm -rf "$tmp"
 
-echo "test-checks: all checks reject their fixtures"
+echo "test-checks: the checks of sections 7 to 12 reject their fixtures"
 ./scripts/check-source-deps.sh --self-test  # D1, D2 of doc/TASK-S1.md (CS1)
 ./scripts/check-owner-imports.sh --self-test  # O8 of doc/TASK-B7.md (CO1)
 ./scripts/check-trace.sh --self-test  # integration rule 3 (CT2)
@@ -491,3 +506,6 @@ rm -rf "$tmp"
 
 # CB1: verdict equivalence of the Lake store on a scratch package (scripts/test-lake-store.sh, about 10 s).
 ./scripts/test-lake-store.sh >/dev/null || fail "test-lake-store.sh failed"
+fi  # part b
+
+echo "test-checks: part $part passed"
