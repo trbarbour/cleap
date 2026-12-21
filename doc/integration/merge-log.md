@@ -91,7 +91,7 @@ PRs 241 and 245 were held by Tim from 09:05 to 09:42; their open-to-merge time i
 | 252 P17 | 10:55 | 12:24 | 13:04: after 257, by its own thread | 5 (15 min) | 3 (10:57, 11:41, 11:50, before green) | 13:25 | 151 |
 | 253 G8 | 11:03 | 13:12 (Codex clean only after refresh) | 13:00: after 257, by integrator; 13:37: after 252, by its own thread | 4 (12, 24, 26 min; 367 of 693 rebuilt) | 0 | 14:04 | 181 |
 | 254 V18 | 11:11 | 12:15 | 13:25: after 257, clean; 13:51: after 252, conflict in P15Inventory | 6 (11, 23 min; 367 of 693 rebuilt) | 2 before green; 1 after the second refresh (13:55, P2 in its own code) | left queue 14:15 | - |
-| 256 E11 | 11:48 | 12:04 | 14:29: after 253, conflict in Coverage.lean (took main's) | 2 (pending) | 0 (clean 14:31) | pending | - |
+| 256 E11 | 11:48 | 12:04 | 14:29: after 253, conflict in Coverage.lean (took main's) | 2 (27 min) | 0 (clean 14:31) | 15:01 | 193 |
 
 Note on PR 254: the Codex finding after the refresh was in V18's own code, not in the refresh; every round it
 was asked, Codex found something new. It went back to its thread.
@@ -151,8 +151,161 @@ own store and main's store for its exact base (else main's newest) into one dire
 - Lake's input hash is not cryptographic; acceptable here (private repository, no untrusted writer, the same
   hash Lake already uses to skip local rebuilds).
 
+### 3.3 Second round: the C9 measures (20 December, 16:23 to 19:32; step I6)
+
+Measures asked for by `doc/TASK-I6.md` C9. Times UTC, from the GitHub API (PR, run and Codex timestamps).
+
+- *approved*: the PR is green on CI and Codex has no unresolved finding on its head, so the integrator may take it.
+- *front*: from the moment it became the next PR to land (the previous landing, or its approval if later) to its landing.
+- *CI min, no merge*: wall minutes of the PR's `build` runs whose head did not land (failed runs, and green runs
+  superseded by a fix or a refresh). Main's push runs are not counted.
+- *cache*: what the landing run restored, and how many build jobs it ran (`Built` lines; fetched jobs are not counted).
+
+| PR | opened | approved | landed | approval to landing | front | refreshes | CI min, no merge | landing run: cache, built, wall |
+|---|---|---|---|---|---|---|---|---|
+| 258 CB1 | 14:34 | 16:46 | 16:47 | 1 | 24 (from 16:23, Tim's PR 260) | 0 (one edit, I6.1) | 52 | store, cold (nothing to restore): 694 built, 22 min |
+| 263 fix | 17:32 | 17:39 | 17:39 | 0 | 7 | 0 | 0 | store: main 15a29f6; 0 built, 7 min |
+| 261 E12 | 17:08 | 17:26 | 17:48 | 22 | 9 | 1 (17:39, after 258 and 263, clean) | 18 | store: own + main 15a29f6; 0 built, 8 min |
+| 265 audit memo | 17:37 | 18:25 | 18:26 | 0 | 38 | 1 (18:08, after 261, by its own thread) | 10 | store: main 1f824e8; 362 built, 16 min |
+| 264 P18 | 17:37 | 18:20 | 18:42 | 22 | 16 | 1 (18:26, after 265, clean) | 37 | store: own + main 1f824e8; 363 built, 16 min |
+| 262 G9 | 17:12 | 18:20 | 19:04 | 44 | 22 | 1 (18:43, after 264, clean) | 43 | store: own + main 67e72f1; 394 built, 21 min |
+| 266 A4 | 17:42 | 19:02 | 19:32 | 30 | 28 | 1 (19:05, after 262, clean) | 21 | store: own + main 67e72f1; 380 built, 27 min |
+
+Open to merge (min): 258 133, 263 7, 261 40, 265 48, 264 65, 262 112, 266 110. Approval to landing: median 22.
+Five of the seven code PRs opened within 35 minutes (17:08 to 17:42). Opened to approved against approved to
+landed (min): 261 18/22, 265 48/0, 264 43/22, 262 68/44, 266 80/30. Four of the five spent longer reaching
+approval (their own CI and review) than in the queue.
+
+Broken `main`: one incident. 15a29f6 (PR 258, 16:47) to c6c1234 (PR 263, 17:39), 52 minutes. Main's first
+store-backed run failed `scripts/test-checks.sh` section 2: with the store on, `lake exe` prints a "Fetched" line
+on stderr for each fetched module, and the self-test compares that stderr with an expected text. PR 258's own
+landing run was cold (nothing fetched), so the path that failed could not run before the merge. The last
+merger fixed forward (`lake -q`).
+
+Withdrawn or held, listed apart:
+
+| PR | state | why |
+|---|---|---|
+| 254 V18 | held 16:01 by Tim; out of the queue until step I6.3 is Codex-clean | Astra's review (PR 259, section 5): forwarding decided by head name |
+| 267 R4 | CI green 19:10 on base 3530b47; conflicts with A4 (266) in five files | its own thread resolves the conflict (A4 renamed what R4 extends) |
+
+Docs-only PRs 259 and 260 (review and design round) were merged by Tim and did not pass through the queue.
+
+### 3.4 What the store saved in this round (C3 and the landing runs)
+
+C3 (step I6.2), on `main` 1f824e8: from the store 395 built, 20.5 min; cold (manual run, restores skipped)
+705 built, 17.8 min. The audit, inventory, coverage, self-test and check lines are identical, and so are the two
+live sets. The store run restored c6c1234, the previous `main`, so 395 is a figure one landing behind; the
+same-tree case is 263's landing run (main 15a29f6 restored, 0 built, 7 min). On this one pair the store run was
+slower than the cold one, on different runners.
+
+Serial compile time (sum of the `Built` durations) of the landing runs above: cold 2,077 to 2,477 s; from the
+store, with 350 to 400 jobs built, 1,520 to 2,900 s. Halving the jobs did not halve the work: the jobs rebuilt are
+the downstream half (the bridge tests, `AbsCases`, `AuditAll`, `Fairness`), and they are the expensive ones.
+These runs differ in commit and runner, and differences of this size are within run-to-run spread: the data
+shows no saving on these runs, not a loss. The store removed compilation only where what had changed since the
+restored store was a script or a leaf (263: 0 built; 261's refresh: 0 built).
+
+Why so many jobs rebuild: in Lean an importer's environment contains every transitive import, so Lake's key
+for a module hashes the `.olean` of every module it transitively imports. Checked on a three-module scratch
+package (A imported by B imported by C) on Lean 4.25.0:
+
+- a change to A that leaves `A.olean` byte-identical (trailing blank lines): only A rebuilds, so Lake cuts off on
+  output content;
+- a change to an unused definition in A: A, B and C all rebuild, and B's and C's `.olean` files come out
+  byte-identical, so the cut-off does not apply to transitive importers;
+- the experimental module system (`module`, `public import`, option `experimental.module`): a change to a private
+  definition or to a proof still rebuilt B and C under Lake 4.25.
+
+So a cache keyed on all transitive inputs (requirement R2 above) rebuilds every module downstream of a changed
+module, by construction; what each PR touches decides the cost. The fan-out was the same under the old cache
+(section 3.1: 367 of 693 jobs, 2,740 s): it belongs to the import graph and to what the PRs touch, not to CB1. The PRs of this round touched modules near
+the root (`Cleap.Meta.Audit` in 265; `KicsLean.KeyShape`, `Cleap.Meta.Keys` in 264; `Cleap.Meta.Ext` in 261;
+`Cleap.Bridge.PairEnvKit`, `GraphGen` in 262). The section 3.1 rule "a PR that touches a root module lands last"
+decided nothing this round, since nearly every PR touched one.
+
+A second cost: the integrator refreshed the next PR as soon as the previous one landed, before `main`'s push run
+had saved the store for the new base (each push run takes 14 to 26 minutes). The refresh run then restored an
+older `main` store and rebuilt what had landed since, as well as its own change. A sibling PR's store, which holds
+exactly the tree that just landed, is outside this PR's cache scope. Measured on the landing runs (modules built
+that are not downstream of the PR's own changed files, by the import graph of the landed tree):
+
+| PR | restored `main` | landings behind | built modules | outside the PR's own downstream closure |
+|---|---|---|---|---|
+| 264 | 1f824e8 (67e72f1's run still going) | 1 | 360 | 2 |
+| 262 | 67e72f1 (3530b47's run still going) | 1 | 386 | 16 |
+| 266 | 67e72f1 (3530b47's and 2334014's runs still going) | 2 | 375 | 346 |
+
+364 of 1,121 rebuilt modules (32 percent) were due to the stale base, almost all in one run: A4's (266) own change
+reaches 29 modules, but it followed P18 and G9, which changed near-root modules.
+
+### 3.5 Third round: refresh only after `main`'s run (20 to 21 December, 19:32 to 01:11)
+
+From PR 268 on, the integrator started a refresh run only once `main`'s push run for the new base had
+finished (section 4, Fable's ruling), so each landing run restored `main`'s store for its exact base. Measures as
+in section 3.3. *Near-root edit*: the library or audit modules the PR edited (tests, scripts and docs left out).
+
+| PR | opened | approved | landed | approval to landing | front | refreshes | CI min, no merge | near-root edit | landing run: cache, built, wall |
+|---|---|---|---|---|---|---|---|---|---|
+| 267 R4 | 18:49 | 20:07 | 20:08 | 1 | 1 | 1 (own thread, conflict with A4) | 21 | none (bridge generators) | own + main a8932d9; 77 built, 14 min |
+| 268 audit memo | 19:36 | 19:59 | 20:44 | 45 | 36 | 1 (20:28, after 267, clean) | 15 | `Cleap.Meta.Audit` (check 1's memo) | own + main 141e1fc; 71 built, 12.5 min |
+| 269 R4.5-6 | 20:08 | 20:38 | 21:17 | 39 | 33 | 1 (21:03, after 268, clean) | 37 | none (tests) | own + main 82b1500; 25 built, 9.5 min |
+| 270 sampled check | 20:46 | 21:07 | 21:51 | 44 | 34 | 1 (21:30, after 269, clean) | 20 | `Cleap.Meta.Audit` (a sampled check) | own + main 1b84560; 26 built, 17 min |
+| 272 M3 | 21:41 | 21:57 | 22:25 | 28 | 28 | 1 (22:09, after 270, clean union) | 14 | none (bridge) | own + main b3e4995; 19 built, 8 min |
+| 271 CM1 | 21:02 | 21:47 | 23:24 | 97 | 59 | 1 (22:39, after 272, clean) | 7 | none (workflow, script) | main 9854fac; 0 built, 10 min (memo job 44 to 113 min) |
+| 273 panic fix | 23:00 | 23:27 | 00:19 | 52 | 52 | 1 (own thread, conflict in CHECKS) | 22 | `Cleap.Bridge.GraphGen` (a nil check) | own (v3); 0 built, 8 min |
+| 254 V18 | 11:11 | 22:09 (I6.3 Codex-clean) | 01:11 | 182 | 52 | 1 (00:54, after 273, clean) | 173 (ten runs over the step) | `Cleap.Meta.CaseTree`, `Lift`, `PairTarget` (lifter records) | main 0d00090 (own store was `lakestore-v2`); 372 built, 16 min |
+
+272 landed before 271, though 271 was approved first: 271's refresh had not started, its check was advisory
+work, and the M3 thread was waiting on 272. Withdrawn or held: none.
+
+A landing run restores the PR's own store from its previous run, so its build count measures what changed
+since that run (the PR's own change was built then), not the PR's change. Each refresh waited for `main`'s push
+run (8 to 26 minutes). Seven of eight landing runs built 0 to 77 jobs; 254 built 372, because its own store was
+in the retired `lakestore-v2` namespace and its change is in the lifter. Approval to landing: median 44.5
+minutes (22 in round 2), since the wait for `main`'s run is now part of every landing.
+
+No red `main` in this round. Green runs printed Lean panics from 19:04 (PR 262, round 2) to 00:19 (PR 273),
+5 h 15 min; PR 273 made a panic abort the build (C2b) and moved the store to `lakestore-v3`. Procedure slips:
+PR 271 was merged while its memo-equality check was still running (it passed later); PR 268 was merged before
+its thread's last commit arrived (that commit became PR 270).
+
 ## 4. Summary
 
-Not yet: one round of data. Early reading (to be tested on later rounds): under the rule, a PR that is ready
-when the queue is empty lands in 9 to 23 minutes whatever its size; a PR that waits behind others is
-refreshed one to three times and takes 120 to 180 minutes. Waiting and refreshing, not size, dominate.
+Three rounds are logged under the single-integrator rule. 25 code PRs landed: 10 in round 1, 7 in round 2, 8 in
+round 3. This meets the 20 PRs and three rounds set for a decision.
+
+Open to merge, median: baseline 25 minutes (37 PRs). Round 1, 136 minutes. Round 2, 65 minutes. Round 3, 69
+minutes over seven PRs. PR 254 is left out of round 3: it was held from round 1 and took 840 minutes. The figures
+include holds by Tim (241, 245, 258). The baseline recorded no refreshes, queue waits or rebuilds per PR, so only
+this measure compares.
+
+Refreshes: 9 over 10 landed PRs in round 1, 5 over 7 in round 2, 8 over 8 in round 3. No PR in rounds 2 and 3 was
+refreshed more than once. The baseline had 65 merges of main into branches over three days, with no count per PR.
+
+Approval to landing, median: 22 minutes in round 2, 44.5 minutes in round 3. In round 3 each refresh waited for
+`main`'s push run (8 to 26 minutes). Time at the front of the queue had a median of 36 minutes in round 3.
+
+Landing runs: in round 2, four of seven built 350 to 400 of about 700 jobs. In round 3, seven of eight built 0 to
+77 jobs, and one (254) built 372. The PRs of the two rounds touched different modules, and a landing run counts
+only what changed since the PR's previous run.
+
+Broken `main`: one red incident, 52 minutes, in round 2. Its cause was the cache change, on a path its own landing
+run could not exercise. Separately, green runs printed Lean panics from 19:04 (PR 262) to 00:19 (PR 273). CI now
+fails on a panic.
+
+Procedure slips in round 3: PR 271 was merged while its memo-equality check was still running. The check passed
+later. PR 268 was merged before its thread's last commit arrived. That commit became PR 270.
+
+The rule, the cache policy, the refresh practice, the PR mix and the number of threads all changed in the same
+period. Nothing here is attributed to the serial rule or to the cache alone.
+
+One fact holds under both cache policies. A change to a module near the root rebuilds about half the tree, and
+that half holds most of the compile time.
+
+Decision (Fable, 21 December): the single-integrator rule stays, one PR at a time; come back to Fable if a round's
+median approval to landing passes 60 minutes. The store (CB1) stays. A refresh waits for `main`'s push run unless
+the PR that just landed changed no Lean source or build file (lakefile, manifest, toolchain); each skip is logged.
+A PR is approved only when every check on its head has completed. The memo-equality check must pass on a PR's
+head before approval; it need not be awaited again after a clean refresh that brings no change to its trigger
+paths (CM1 in `doc/CHECKS.md`). The question of batching is with Tim.
