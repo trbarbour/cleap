@@ -27,6 +27,14 @@ each stop with a reason) and the waits.
 Usage:
     scripts/integrate.py [--repo OWNER/NAME] [--dry-run] [--log FILE] [--poll SECONDS] PR [PR ...]
     scripts/integrate.py --self-test
+    scripts/integrate.py candidate [--repo R] [--read TIP [--land]] [--log FILE] [--poll S] PR_A PR_B
+    scripts/integrate.py candidate-history --since DATE --until DATE
+
+`candidate` (step I8, doc/TASK-I8.md): two reviewed changes tested once as one candidate. Without `--read` it builds
+the candidate locally, checks B1/B2 on it and prints its diff (exit 4); with `--read TIP` it runs the candidate's
+gates on a draft pull request and stops at the verdict (exit 3: would land; 5: discarded, integrate each alone);
+`--land` lands a green candidate by a fast-forward push of `main` (only once CLAUDE.md allows it). It needs
+scripts/rebuild-sets.py (step I9). `candidate-history` is T1: B1/B2 on each pair of consecutive landings.
 
 `--dry-run` observes and prints each decision but neither updates a branch nor merges (I8's dry run).
 Needs `gh` with write access (the integrator's). Exit 0 when every listed change landed, 1 on a stop, 2 on bad
@@ -36,6 +44,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -266,6 +275,24 @@ def frozen_and_after(repo: str, number: int) -> list[str]:
 
 
 RECEIPT_SHA: Final = re.compile(r"Reviewed commit:\*\*\s*`([0-9a-f]{7,40})`")
+SUMMARY_STATE: Final = re.compile(r"<!-- codex-review-state:v1 (.*?) -->", re.S)
+
+
+def codex_summary(body: str) -> tuple[str, bool] | None:
+    """Codex's newer form: one summary comment, edited in place, whose state names the commit its last completed
+    code review was on and whether that review had any finding. (commit, clean), or None when the comment holds
+    no completed review. A review on a pull request's opening posts no receipt, only this state and a reaction."""
+    m = SUMMARY_STATE.search(body)
+    if m is None:
+        return None
+    try:
+        state = json.loads(m.group(1).replace("&#123;", "{").replace("&#125;", "}"))["code_review"]
+    except (ValueError, KeyError, TypeError):
+        return None
+    sha, any_findings = state.get("commit_sha"), state.get("has_any_findings")
+    if state.get("status") != "completed" or not isinstance(sha, str) or not isinstance(any_findings, bool):
+        return None
+    return sha, not any_findings
 
 
 def codex_state(repo: str, number: int) -> bool | None:
@@ -282,6 +309,14 @@ def codex_state(repo: str, number: int) -> bool | None:
             elif m is not None and any(sha.startswith(m.group(1)) for sha in eligible):
                 events.append((c["created_at"], True))
             # a clean receipt for an older head says nothing about the frozen head: ignored
+        elif c["user"]["login"] == CODEX_LOGIN:
+            summary = codex_summary(c["body"])
+            if summary is not None:
+                sha, clean = summary
+                if not clean:
+                    events.append((c["updated_at"], False))
+                elif any(e.startswith(sha) for e in eligible):
+                    events.append((c["updated_at"], True))
     for r in gh_pages(f"repos/{repo}/pulls/{number}/reviews"):
         if r["user"]["login"] == CODEX_LOGIN and r.get("submitted_at"):
             events.append((r["submitted_at"], False))
@@ -460,6 +495,396 @@ def _integrate(repo: str, number: int, dry: bool, logpath: str | None, poll: flo
 
 
 # ---------------------------------------------------------------------------------------------------------------
+# Step I8 (doc/TASK-I8.md): two independent reviewed changes tested once, as one candidate, and landed together.
+#
+# B2's exclusions are decided from the diff and the import graph, never from a description. The classes:
+#   workflow:  .github/** and the code under scripts/ (*.sh, *.py, *.lean): what the gates are and how they run;
+#              adding a gate or its test is a workflow change; a plain list under scripts/ (*.txt) is data;
+#   toolchain: the build configuration (a change to it rebuilds every module);
+#   audit:     a file that decides what the audit checks or accepts, listed by file below (its code, and the
+#              exception data and deliberate test subjects it accepts). The lists the audit reads (inventory
+#              entries, pins, the generated import blocks) are data: two changes that both edit one of them
+#              overlap and are refused by the overlap rule, so they need no class of their own;
+#   near-root: a change whose rebuild set (scripts/rebuild-sets.py, step I9: the touched modules and every
+#              module that imports one) has at least NEAR_ROOT modules, the threshold step I9 reports by.
+
+NEAR_ROOT: Final = 250
+WORKFLOW_PREFIX: Final = ".github/"
+WORKFLOW_SCRIPT: Final = re.compile(r"^scripts/.*\.(sh|py|lean)$")
+TOOLCHAIN_FILES: Final = frozenset({"lean-toolchain", "lakefile.toml", "lakefile.lean", "lake-manifest.json"})
+AUDIT_CODE: Final = frozenset({
+    "Audit/Contract.lean", "Audit/Coverage.lean", "Audit/ExceptionData.lean", "Audit/Exceptions.lean", "Audit/InventoryMain.lean",
+    "Audit/InventoryTests.lean", "Audit/Main.lean", "Audit/Registration.lean", "Audit/TestSubjects.lean",
+    "Audit/Types.lean",
+    "Cleap/Bridge/AuditAll.lean", "Cleap/Bridge/AuditEqual.lean", "Cleap/Bridge/AuditGates.lean",
+})
+AUDIT_CODE_PREFIX: Final = "Cleap/Meta/Audit"   # Cleap/Meta/Audit.lean and the parts split from it (I9)
+NOT_MODULES: Final = (".lake/", "scripts/", ".git/")
+
+
+def excluded_kind(path: str) -> str | None:
+    """B2's class of one changed path, or None when the path alone excludes nothing."""
+    if path.startswith(WORKFLOW_PREFIX) or WORKFLOW_SCRIPT.match(path):
+        return "workflow"
+    if path in TOOLCHAIN_FILES:
+        return "toolchain"
+    if path in AUDIT_CODE or (path.startswith(AUDIT_CODE_PREFIX) and path.endswith(".lean")):
+        return "audit"
+    return None
+
+
+def module_of(path: str) -> str | None:
+    """The Lean module a path is, as scripts/rebuild-sets.py names it; None for any other file."""
+    if not path.endswith(".lean") or path.startswith(NOT_MODULES) or path.rsplit("/", 1)[-1] == "lakefile.lean":
+        return None
+    return path[:-len(".lean")].replace("/", ".")
+
+
+@dataclass(frozen=True)
+class Change:
+    """One reviewed change offered for a candidate. `files`: every path its diff from `main` touches (a rename by
+    both paths)."""
+    pr: int
+    head: str
+    title: str
+    files: frozenset[str]
+    ready: bool                 # its own CI is green on its head and Codex is clean on it (B1)
+    docs_only: bool
+
+    @property
+    def modules(self) -> frozenset[str]:
+        return frozenset(m for m in map(module_of, self.files) if m is not None)
+
+
+@dataclass(frozen=True)
+class Admit:
+    kind: Literal["admit"] = "admit"
+
+
+@dataclass(frozen=True)
+class Refuse:
+    why: str
+    kind: Literal["refuse"] = "refuse"
+
+
+def admit(a: Change, b: Change, rebuild_a: frozenset[str], rebuild_b: frozenset[str]) -> Admit | Refuse:
+    """B1 and B2. `rebuild_x`: the rebuild set of x's modules on the import graph of the candidate (main with both
+    changes): the modules Lake rebuilds because x changed. Every reason that applies is reported (T1)."""
+    if a.pr == b.pr:
+        return Refuse("one change twice")
+    why: list[str] = []
+    for c in (a, b):
+        if not c.ready:
+            why.append(f"#{c.pr} is not ready (own CI green and Codex clean on its head)")
+        if c.docs_only:
+            why.append(f"#{c.pr} is documentation only: it lands on review alone, with no run to share")
+        kinds = sorted({k for k in map(excluded_kind, c.files) if k is not None})
+        if kinds:
+            why.append(f"#{c.pr} is {' and '.join(kinds)} code")
+    shared = sorted(a.files & b.files)
+    if shared:
+        why.append(f"the two touch the same files: {', '.join(shared[:3])}" + (" ..." if len(shared) > 3 else ""))
+    for c, r in ((a, rebuild_a), (b, rebuild_b)):
+        if len(r) >= NEAR_ROOT:
+            why.append(f"#{c.pr} is near the root: it rebuilds {len(r)} modules (at least {NEAR_ROOT})")
+    # A change depends on the other when it touches a module that imports, directly or not, one the other touches:
+    # such a module is in the other's rebuild set.
+    for c, other, r in ((b, a, rebuild_a), (a, b, rebuild_b)):
+        dep = sorted(c.modules & r)
+        if dep:
+            why.append(f"#{c.pr} depends on #{other.pr}: {dep[0]} imports a module #{other.pr} changes")
+    return Refuse("; ".join(why)) if why else Admit()
+
+
+@dataclass(frozen=True)
+class CObs:
+    """One observation of a candidate in flight (I8.2, B3 to B8)."""
+    prs_open: tuple[bool, bool]
+    main_sha: str
+    recorded_main: str
+    heads: tuple[str, str]
+    recorded_heads: tuple[str, str]
+    tip: str | None             # the candidate branch's head on GitHub (None: gone)
+    recorded_tip: str
+    checks: tuple[Check, ...]   # every check run on the tip
+    main_run_failed: bool       # main's newest completed push run is red (B8, K8)
+    codex_clean: tuple[bool | None, bool | None]
+
+
+@dataclass(frozen=True)
+class Land:
+    tip: str
+    kind: Literal["land"] = "land"
+
+
+@dataclass(frozen=True)
+class Discard:
+    """B7: the candidate is thrown away; each change is then tested alone against the current main, as usual."""
+    why: str
+    kind: Literal["discard"] = "discard"
+
+
+CAction = Wait | Land | Discard | Stop
+
+
+def decide_candidate(o: CObs) -> CAction:
+    """The next step for a candidate. Nothing lands unless main, both heads and the tip are the recorded ones and
+    every check on the tip is green (acceptance 1: main never rests on an untested tree)."""
+    for n, (is_open, now_, then) in enumerate(zip(o.prs_open, o.heads, o.recorded_heads)):
+        if not is_open:
+            return Discard(f"change {n + 1} is no longer open")
+        if now_ != then:
+            return Discard(f"change {n + 1}'s head moved from {then[:10]} to {now_[:10]} during the candidate's run")
+    if o.main_run_failed:
+        return Stop("incident (B8, K8): main's newest push run is red")
+    if o.main_sha != o.recorded_main:
+        return Discard(f"main moved from {o.recorded_main[:10]} to {o.main_sha[:10]}: the candidate no longer rests on it")
+    if o.tip != o.recorded_tip:
+        return Stop(f"the candidate branch moved to {str(o.tip)[:10]}: not the candidate this run built")
+    if o.codex_clean != (True, True):
+        return Discard("a change's review is no longer clean")
+    red = [c.name for c in o.checks if c.completed and c.conclusion not in ("success", "skipped", "neutral")]
+    if red:
+        return Discard("red check on the candidate: " + ", ".join(sorted(red)))
+    required = [c for c in o.checks if c.name == REQUIRED_CHECK]
+    if not required:
+        return Wait(f"no '{REQUIRED_CHECK}' check on the candidate yet")
+    pending = [c.name for c in o.checks if not c.completed]
+    if pending:
+        return Wait("checks still running on the candidate: " + ", ".join(sorted(pending)))
+    if any(c.conclusion != "success" for c in required):
+        # The one verdict must have run and passed: a skipped 'all green' says nothing.
+        return Discard(f"'{REQUIRED_CHECK}' concluded {required[0].conclusion}, not success")
+    return Land(o.recorded_tip)
+
+
+# The effects of a candidate.
+
+CANDIDATE_IDENTITY: Final = {"GIT_AUTHOR_NAME": "Claude", "GIT_AUTHOR_EMAIL": "noreply@anthropic.com",
+                             "GIT_COMMITTER_NAME": "Claude", "GIT_COMMITTER_EMAIL": "noreply@anthropic.com"}
+
+
+def git(*args: str, env: dict[str, str] | None = None, cwd: str | None = None) -> str:
+    out = subprocess.run(["git", *args], capture_output=True, text=True, check=False, cwd=cwd,
+                         env=None if env is None else {**os.environ, **env})
+    if out.returncode != 0:
+        raise ApiError(f"git {' '.join(args)}: {out.stderr.strip()[:300]}")
+    return out.stdout.strip()
+
+
+def rebuild_set(rev: str, files: frozenset[str]) -> frozenset[str]:
+    """Step I9's rebuild set of touching `files`, on the import graph of `rev`."""
+    paths = sorted(p for p in files if module_of(p) is not None)
+    if not paths:
+        return frozenset()
+    out = subprocess.run([sys.executable, str(Path(__file__).with_name("rebuild-sets.py")), "--after", rev,
+                          "--touch", *paths], capture_output=True, text=True, check=False)
+    if out.returncode != 0:
+        raise ApiError(f"rebuild-sets.py --after {rev[:10]}: {out.stderr.strip()[:300]}")
+    lines = out.stdout.splitlines()
+    if not lines or not re.match(r"^\d+ of \d+ modules$", lines[0]):
+        raise ApiError(f"rebuild-sets.py: unexpected output {lines[:1]}")
+    mods = frozenset(l.strip() for l in lines[1:] if l.strip())
+    assert len(mods) == int(lines[0].split()[0]), "rebuild-sets.py: count and list disagree"
+    return mods
+
+
+def change_files(base: str, head: str) -> frozenset[str]:
+    """Every path the change's diff from its merge base with `base` touches; a rename by both paths."""
+    out = git("diff", "--name-status", "-M", f"{base}...{head}")
+    paths: set[str] = set()
+    for line in out.splitlines():
+        parts = line.split("\t")
+        paths.update(parts[1:])
+    return frozenset(paths)
+
+
+def is_docs_only(files: frozenset[str]) -> bool:
+    return bool(files) and all(DOC_FILE.search(p) for p in files)
+
+
+def offered_change(repo: str, number: int, recorded_main: str) -> Change:
+    pr = gh([f"repos/{repo}/pulls/{number}"])
+    head: str = pr["head"]["sha"]
+    git("fetch", "-q", "origin", f"refs/pull/{number}/head")
+    o = observe(repo, number, recorded_main, head, 0)
+    # Ready alone (B1): the usual decision, with main taken as already merged, would merge it.
+    alone = decide(replace(o, behind=False, docs_only=False, main_sha=recorded_main, main_run_failed=False))
+    return Change(number, head, str(pr["title"]), change_files(recorded_main, head), alone == Merge(head),
+                  o.docs_only)
+
+
+def build_candidate(repo: str, main: str, a: Change, b: Change, workdir: str) -> str:
+    """B3: a commit from the recorded main with each exact head merged in order, by two merge commits that keep
+    each change's number and title (B6). Deterministic: the merges carry main's commit date and one identity, so
+    the same three revisions always make the same tip. Raises ApiError on a textual conflict."""
+    date = git("show", "-s", "--format=%cI", main)
+    env = {**CANDIDATE_IDENTITY, "GIT_AUTHOR_DATE": date, "GIT_COMMITTER_DATE": date}
+    subprocess.run(["git", "worktree", "remove", "--force", workdir], capture_output=True, check=False)
+    git("worktree", "add", "-q", "--detach", workdir, main)
+    try:
+        for c in (a, b):
+            pr = gh([f"repos/{repo}/pulls/{c.pr}"])
+            msg = f"Merge pull request #{c.pr} from {pr['head']['label'].replace(':', '/', 1)}\n\n{c.title}"
+            r = subprocess.run(["git", "merge", "--no-ff", "-q", "-m", msg, c.head], capture_output=True, text=True,
+                               check=False, cwd=workdir, env={**os.environ, **env})
+            if r.returncode != 0:
+                subprocess.run(["git", "merge", "--abort"], capture_output=True, check=False, cwd=workdir)
+                raise ApiError(f"#{c.pr} does not merge cleanly onto the candidate: {r.stdout.strip()[:200]}")
+        tip = git("rev-parse", "HEAD", cwd=workdir)
+    finally:
+        subprocess.run(["git", "worktree", "remove", "--force", workdir], capture_output=True, check=False)
+    first = git("rev-parse", f"{tip}^1")
+    assert git("rev-parse", f"{first}^1") == main and git("rev-parse", f"{first}^2") == a.head
+    assert git("rev-parse", f"{tip}^2") == b.head
+    return tip
+
+
+def candidate_branch(a: int, b: int) -> str:
+    return f"claude/candidate-{a}-{b}"
+
+
+def candidate_pr(repo: str, branch: str, tip: str, a: Change, b: Change, main: str) -> int:
+    """The draft pull request that runs every gate on the tip (B3), as for any change: GitHub's test merge of the
+    tip into main has the tip's tree, and the store published for main's tree is restored (CB2)."""
+    git("push", "-q", "origin", f"{tip}:refs/heads/{branch}")
+    owner = repo.split("/")[0]
+    found = gh([f"repos/{repo}/pulls?state=open&head={owner}:{branch}"])
+    if found:
+        return int(found[0]["number"])
+    body = (f"I8 candidate (doc/TASK-I8.md B3): `main` {main[:10]} with #{a.pr} ({a.head[:10]}) and #{b.pr} "
+            f"({b.head[:10]}) merged in order. Its gates are the test; it is never reviewed or merged by hand. "
+            f"Reviews: #{a.pr}, #{b.pr} (B6). The tree main + #{a.pr} alone is never tested (B5).\n\n"
+            "🤖 Generated with [Claude Code](https://claude.com/claude-code)")
+    pr = gh(["-X", "POST", f"repos/{repo}/pulls", "-f", f"title=I8 candidate: #{a.pr} + #{b.pr}",
+             "-f", f"head={branch}", "-f", "base=main", "-f", f"body={body}", "-F", "draft=true"])
+    return int(pr["number"])
+
+
+def drop_candidate(repo: str, number: int | None, branch: str) -> None:
+    if number is not None:
+        gh(["-X", "PATCH", f"repos/{repo}/pulls/{number}", "-f", "state=closed"])
+    subprocess.run(["git", "push", "-q", "origin", f":refs/heads/{branch}"], capture_output=True, check=False)
+
+
+def observe_candidate(repo: str, recorded_main: str, a: Change, b: Change, branch: str, tip: str) -> CObs:
+    prs = [gh([f"repos/{repo}/pulls/{c.pr}"]) for c in (a, b)]
+    ref = subprocess.run(["gh", "api", f"repos/{repo}/git/ref/heads/{branch}"], capture_output=True, text=True,
+                         check=False)
+    now_tip = json.loads(ref.stdout)["object"]["sha"] if ref.returncode == 0 else None
+    return CObs(prs_open=(prs[0]["state"] == "open", prs[1]["state"] == "open"), main_sha=main_sha(repo),
+                recorded_main=recorded_main, heads=(prs[0]["head"]["sha"], prs[1]["head"]["sha"]),
+                recorded_heads=(a.head, b.head), tip=now_tip, recorded_tip=tip, checks=checks_on(repo, tip),
+                main_run_failed=backstop_red(repo) is not None,
+                codex_clean=(codex_state(repo, a.pr), codex_state(repo, b.pr)))
+
+
+def land_candidate(repo: str, tip: str, recorded_main: str, a: Change, b: Change) -> str | None:
+    """B4: main moves to the tip in one push, fast-forward only, so both land or neither (git refuses the push if
+    main moved). Returns None when landed and both changes show as merged, else what went wrong."""
+    git("push", "-q", "origin", f"{tip}:refs/heads/main")
+    if main_sha(repo) != tip:
+        return f"incident (N1): main is not the tip {tip[:10]} after the push"
+    for _ in range(24):
+        if all(gh([f"repos/{repo}/pulls/{c.pr}"])["merged"] for c in (a, b)):
+            return None
+        time.sleep(5)
+    return "landed, but GitHub has not marked both changes merged within two minutes: check them by hand"
+
+
+def candidate(repo: str, na: int, nb: int, read: str | None, land: bool, logpath: str | None,
+              poll: float) -> tuple[str, str]:
+    """I8.2. Without `read`: build the candidate locally, check B1/B2 on it, print its combined diff, exit
+    ("built", tip): the integrator reads the diff (B3). With `read` = that tip: rebuild it (the same tip, being
+    deterministic), run its gates on a draft pull request, then land it (`land`) or stop at the verdict (a dry
+    run, T2). Returns (outcome, detail); outcome is built, would-land, landed, discarded or stopped."""
+    try:
+        red = backstop_red(repo)
+        if red is not None:
+            return "stopped", f"incident (K8): {red}"
+        git("fetch", "-q", "origin", "+refs/heads/main:refs/remotes/origin/main")
+        recorded_main = main_sha(repo)
+        a, b = offered_change(repo, na, recorded_main), offered_change(repo, nb, recorded_main)
+        for c in (a, b):
+            if not c.ready or c.docs_only:
+                return "stopped", str(admit(a, b, frozenset(), frozenset()))
+        tip = build_candidate(repo, recorded_main, a, b, f"/tmp/candidate-{na}-{nb}")
+        verdict = admit(a, b, rebuild_set(tip, a.files), rebuild_set(tip, b.files))
+        log(logpath, {"event": "candidate", "main": recorded_main, "a": [a.pr, a.head], "b": [b.pr, b.head],
+                      "tip": tip, "verdict": str(verdict)})
+        if isinstance(verdict, Refuse):
+            return "stopped", f"refused (B2): {verdict.why}"
+        # The combined diff is exactly the two changes: no path that neither change touches.
+        combined = frozenset(git("diff", "--name-only", "--no-renames", recorded_main, tip).splitlines())
+        names: frozenset[str] = frozenset()
+        for c in (a, b):
+            names |= frozenset(git("diff", "--name-only", "--no-renames", f"{recorded_main}...{c.head}").splitlines())
+        if combined != names:
+            return "stopped", f"the candidate's diff differs from the two changes' union: {sorted(combined ^ names)[:5]}"
+        if read is None:
+            print(git("diff", "--stat", recorded_main, tip))
+            print(f"read the whole diff: git diff {recorded_main} {tip}")
+            return "built", tip
+        if read != tip:
+            return "stopped", f"the candidate is now {tip[:10]}, not the {read[:10]} that was read: read it again"
+        log(logpath, {"event": "read", "tip": tip, "diff": f"git diff {recorded_main} {tip}"})
+        branch = candidate_branch(na, nb)
+        number = candidate_pr(repo, branch, tip, a, b, recorded_main)
+        # B5, B6: what is tested and what is not, and whose reviews it rests on.
+        log(logpath, {"event": "candidate-run", "pr": number, "branch": branch, "tested": tip,
+                      "never_tested": git("rev-parse", f"{tip}^1"),
+                      "reviews": [f"https://github.com/{repo}/pull/{c.pr}" for c in (a, b)],
+                      "run": f"https://github.com/{repo}/pull/{number}/checks"})
+        while True:
+            act = decide_candidate(observe_candidate(repo, recorded_main, a, b, branch, tip))
+            log(logpath, {"event": act.kind, "decision": str(act), "tip": tip})
+            if isinstance(act, Wait):
+                time.sleep(poll)
+                continue
+            if isinstance(act, Land):
+                if not land:
+                    drop_candidate(repo, number, branch)
+                    return "would-land", tip
+                # Recheck the three revisions and the tip just before the push (B4).
+                if decide_candidate(observe_candidate(repo, recorded_main, a, b, branch, tip)) != act:
+                    continue
+                try:
+                    problem = land_candidate(repo, tip, recorded_main, a, b)
+                finally:
+                    drop_candidate(repo, None, branch)
+                if problem is not None:
+                    return "stopped", problem
+                return "landed", tip
+            drop_candidate(repo, number, branch)
+            return ("discarded" if isinstance(act, Discard) else "stopped"), act.why
+    except (ApiError, KeyError, TypeError, subprocess.CalledProcessError) as e:
+        return "stopped", f"error: {str(e)[:400]}"
+
+
+def history(since: str, until: str) -> list[tuple[Change, Change, Admit | Refuse]]:
+    """T1: B1/B2 on each pair of consecutive landings of `main` (first parent) in [since, until), each change taken
+    as ready (readiness is not replayed: the pairs are an upper bound on what the rule could admit). The rebuild
+    sets are taken on the graph of the second landing, which holds both changes."""
+    git("fetch", "-q", "origin", "+refs/heads/main:refs/remotes/origin/main")
+    out = git("log", "--first-parent", "--reverse", "--merges", f"--since={since}", f"--until={until}",
+              "--format=%H %s", "refs/remotes/origin/main")
+    landings: list[tuple[str, Change]] = []
+    for line in out.splitlines():
+        sha, subject = line.split(" ", 1)
+        m = re.match(r"Merge pull request #(\d+)", subject)
+        if m is None:
+            continue
+        first, second = git("rev-parse", f"{sha}^1"), git("rev-parse", f"{sha}^2")
+        files = change_files(first, second)
+        title = git("show", "-s", "--format=%b", sha).split("\n", 1)[0]
+        landings.append((sha, Change(int(m.group(1)), second, title, files, True, is_docs_only(files))))
+    rows: list[tuple[Change, Change, Admit | Refuse]] = []
+    for (_, a), (rev, b) in zip(landings, landings[1:]):
+        rows.append((a, b, admit(a, b, rebuild_set(rev, a.files), rebuild_set(rev, b.files))))
+    return rows
+
+
+# ---------------------------------------------------------------------------------------------------------------
 # Self-test (T6 and the waits).
 
 def self_test() -> int:
@@ -523,12 +948,139 @@ def self_test() -> int:
     # A required check missing (CI not started on the head): wait, never merge.
     assert isinstance(decide(replace(ready, checks=(Check("build", True, "success"),))), Wait)
     print("integrate: self-test passed (T6: behind main lands; conflict, moved head, red run stop)")
+    return self_test_candidate()
+
+
+def self_test_candidate() -> int:
+    """I8: B1/B2 (admit) and the candidate's decisions: T3 (a red candidate is discarded, nothing lands), T4 (a
+    head that moves during the run: nothing lands)."""
+    a = Change(1, "a" * 40, "one", frozenset({"Cleap/X.lean", "Audit/pins/generated/Cleap.X.pin"}), True, False)
+    b = Change(2, "b" * 40, "two", frozenset({"Cleap/Y.lean", "doc/trace/Y.md"}), True, False)
+    small_a, small_b = frozenset({"Cleap.X", "Cleap.Z"}), frozenset({"Cleap.Y"})
+    assert admit(a, b, small_a, small_b) == Admit()
+    def refused(x: Admit | Refuse, word: str) -> bool:
+        return isinstance(x, Refuse) and word in x.why
+    assert refused(admit(a, a, small_a, small_a), "twice")
+    assert refused(admit(replace(a, ready=False), b, small_a, small_b), "not ready")
+    assert refused(admit(a, replace(b, docs_only=True), small_a, small_b), "documentation")
+    for path, kind in ((".github/workflows/ci.yml", "workflow"), ("scripts/test-checks.sh", "workflow"),
+                       ("scripts/check-classical.sh", "workflow"), ("scripts/store-artifact.py", "workflow"),
+                       ("Audit/ExceptionData.lean", "audit"),
+                       ("lakefile.toml", "toolchain"), ("lean-toolchain", "toolchain"),
+                       ("Cleap/Meta/Audit.lean", "audit"), ("Cleap/Meta/AuditChecks.lean", "audit"),
+                       ("Audit/Coverage.lean", "audit")):
+        assert excluded_kind(path) == kind, path
+        assert refused(admit(a, replace(b, files=b.files | {path}), small_a, small_b), kind), path
+    for path in ("scripts/migrated.txt", "Audit/InventoryExamples.lean", "Audit/pins/types/Cleap.Y.pin", "Cleap/Bridge/AuditAllImports.lean",
+                 "doc/CHECKS.md", "Cleap/Meta/Inventory.lean"):
+        assert excluded_kind(path) is None, path
+    # Overlap: a shared data file (a generated list, a pin) refuses, though each change alone may touch it.
+    shared = "Audit/InventoryExamples.lean"
+    assert refused(admit(replace(a, files=a.files | {shared}), replace(b, files=b.files | {shared}), small_a, small_b),
+                   "same files")
+    # Near the root, either side.
+    big = frozenset(f"M{i}" for i in range(NEAR_ROOT))
+    assert refused(admit(a, b, big, small_b), "#1 is near the root")
+    assert refused(admit(a, b, small_a, big | {"Cleap.Y"}), "#2 is near the root")
+    assert admit(a, b, frozenset(list(big)[:NEAR_ROOT - 1]), small_b) == Admit()
+    # Dependence: b touches a module that imports one a touches (it is in a's rebuild set), or the other way.
+    assert refused(admit(a, b, small_a | {"Cleap.Y"}, small_b), "#2 depends on #1")
+    assert refused(admit(a, b, small_a, small_b | {"Cleap.X"}), "#1 depends on #2")
+    assert module_of("scripts/audit-full.lean") is None and module_of("Cleap/Y.lean") == "Cleap.Y"
+    assert module_of("doc/trace/Y.md") is None
+    # The candidate's decisions.
+    m, t = "m" * 40, "t" * 40
+    green = (Check("build", True, "success"), Check(REQUIRED_CHECK, True, "success"))
+    ok = CObs(prs_open=(True, True), main_sha=m, recorded_main=m, heads=(a.head, b.head), recorded_heads=(a.head, b.head),
+              tip=t, recorded_tip=t, checks=green, main_run_failed=False, codex_clean=(True, True))
+    assert decide_candidate(ok) == Land(t)
+    assert isinstance(decide_candidate(replace(ok, checks=())), Wait)
+    # Every reason is reported, not only the first.
+    both = admit(replace(a, docs_only=True), replace(b, files=b.files | {"lakefile.toml"}), small_a, small_b)
+    assert refused(both, "documentation") and refused(both, "toolchain"), both
+    # The one verdict must pass: a skipped 'all green' discards; a review gone bad discards before any wait.
+    d = decide_candidate(replace(ok, checks=(Check("build", True, "success"), Check(REQUIRED_CHECK, True, "skipped"))))
+    assert isinstance(d, Discard) and "not success" in d.why, d
+    assert isinstance(decide_candidate(replace(ok, checks=(), codex_clean=(True, False))), Discard)
+    assert isinstance(decide_candidate(replace(ok, checks=(Check("build", True, "success"),
+                                                           Check(REQUIRED_CHECK, False, None)))), Wait)
+    # T3: a red candidate is discarded (B7), even while other checks still run.
+    d = decide_candidate(replace(ok, checks=(Check("build", True, "failure"), Check(REQUIRED_CHECK, False, None))))
+    assert isinstance(d, Discard) and "red check" in d.why, d
+    # T4: a head that moves during the run: discarded, nothing lands, even when the tip is green.
+    for heads in ((a.head, "z" * 40), ("z" * 40, b.head)):
+        d = decide_candidate(replace(ok, heads=heads))
+        assert isinstance(d, Discard) and "head moved" in d.why, d
+    assert isinstance(decide_candidate(replace(ok, prs_open=(True, False))), Discard)
+    d = decide_candidate(replace(ok, main_sha="q" * 40))
+    assert isinstance(d, Discard) and "main moved" in d.why, d
+    assert isinstance(decide_candidate(replace(ok, tip="u" * 40)), Stop)
+    assert isinstance(decide_candidate(replace(ok, tip=None)), Stop)
+    assert isinstance(decide_candidate(replace(ok, main_run_failed=True)), Stop)
+    for codex in ((True, None), (False, True)):
+        assert isinstance(decide_candidate(replace(ok, codex_clean=codex)), Discard)
+    # Codex's summary state (the newer form): completed and clean, a finding, still running, malformed.
+    st = ('<!-- codex-review-state:v1 &#123;"code_review":&#123;"commit_sha":"%s","has_any_findings":%s,'
+          '"has_unresolved_findings":false,"status":"%s"&#125;&#125; -->')
+    assert codex_summary(st % ("a" * 40, "false", "completed")) == ("a" * 40, True)
+    assert codex_summary((st % ("a" * 40, "false", "completed")).replace("&#123;", "{").replace("&#125;", "}")) \
+        == ("a" * 40, True)
+    assert codex_summary(st % ("a" * 40, "true", "completed")) == ("a" * 40, False)
+    assert codex_summary(st % ("a" * 40, "null", "running")) is None
+    assert codex_summary("<!-- codex-review-state:v1 {not json} -->") is None
+    print("integrate: candidate self-test passed (B1/B2 refusals; T3 red discarded, T4 moved head discarded)")
+    return 0
+
+
+CANDIDATE_EXIT: Final = {"landed": 0, "stopped": 1, "would-land": 3, "built": 4, "discarded": 5}
+
+
+def main_candidate(argv: list[str]) -> int:
+    ap = argparse.ArgumentParser(prog="integrate.py candidate")
+    ap.add_argument("--repo", default="trbarbour/cleap")
+    ap.add_argument("--read", default=None, metavar="TIP", help="the tip whose combined diff was read: run it")
+    ap.add_argument("--land", action="store_true", help="land a green candidate (only once CLAUDE.md allows it)")
+    ap.add_argument("--log", default=None)
+    ap.add_argument("--poll", type=float, default=60.0)
+    ap.add_argument("prs", nargs=2, type=int)
+    try:
+        args = ap.parse_args(argv)
+    except SystemExit as e:
+        return 2 if e.code else 0
+    if args.land and args.read is None:
+        print("integrate: --land needs --read TIP", file=sys.stderr)
+        return 2
+    outcome, detail = candidate(args.repo, args.prs[0], args.prs[1], args.read, args.land, args.log, args.poll)
+    print(f"integrate: candidate #{args.prs[0]} + #{args.prs[1]}: {outcome}: {detail}")
+    return CANDIDATE_EXIT[outcome]
+
+
+def main_history(argv: list[str]) -> int:
+    ap = argparse.ArgumentParser(prog="integrate.py candidate-history")
+    ap.add_argument("--since", required=True)
+    ap.add_argument("--until", required=True)
+    try:
+        args = ap.parse_args(argv)
+    except SystemExit as e:
+        return 2 if e.code else 0
+    try:
+        rows = history(args.since, args.until)
+    except ApiError as e:
+        print(f"integrate: {e}", file=sys.stderr)
+        return 1
+    for a, b, v in rows:
+        print(f"#{a.pr} + #{b.pr}: " + ("admitted" if isinstance(v, Admit) else f"refused: {v.why}"))
+    print(f"{sum(isinstance(v, Admit) for _, _, v in rows)} of {len(rows)} consecutive pairs admitted")
     return 0
 
 
 def main(argv: list[str]) -> int:
     if argv == ["--self-test"]:
         return self_test()
+    if argv[:1] == ["candidate"]:
+        return main_candidate(argv[1:])
+    if argv[:1] == ["candidate-history"]:
+        return main_history(argv[1:])
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--repo", default="trbarbour/cleap")
     ap.add_argument("--dry-run", action="store_true")

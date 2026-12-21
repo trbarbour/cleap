@@ -30,6 +30,8 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from typing import Any, Final
 
+from integrate import codex_summary   # one parser of Codex's summary state (scripts/integrate.py)
+
 CAUSES: Final = (
     "own CI and review",
     "waiting for the front",
@@ -225,6 +227,11 @@ def codex_receipts(repo: str, number: int) -> list[CodexReceipt]:
         if c["user"]["login"] not in CODEX_LOGINS:
             continue
         body: str = c["body"]
+        summary = codex_summary(body)
+        if summary is not None:
+            # The newer form (scripts/integrate.py, codex_summary): its time is when it was last edited.
+            out.append(CodexReceipt(need(ts(c["updated_at"]), "comment"), summary[0], summary[1]))
+            continue
         if "codex-review-receipt" not in body or "Reviewed commit:" not in body:
             continue
         sha = body.split("Reviewed commit:", 1)[1].split("`")[1]
