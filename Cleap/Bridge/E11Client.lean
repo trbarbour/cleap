@@ -33,19 +33,21 @@ namespace Cleap.Bridge.E11Client
 info: #logic_graph Cleap.Bridge.E11Client.plus: public input x : N; private unknowns: y
 observation: the result, of type N
 plus.graph: the graph, relating each public input to the results it admits
-Cleap.Bridge.E11Client.plus.graph_iff: not generated: the body is not a guard of atoms over the public input with a result built from it (a result that is not built from the inputs (`recNat`)); the claims stay over the source term
+plus.graph_iff: at the input x, the result v is in the graph exactly when ∃ y, y ≤ 2 ∧ v = Val.ofNat (x + y) (the existential form: the private unknown is not the result, so it stays quantified)
 -/
 #guard_msgs in
 #logic_graph plus public x
 /--
 info: #logic_graph_sound Cleap.Bridge.E11Client.plus:
   plus.soundAt: at each public input, every result the search represents is in the graph; it holds at every schedule
+  plus.soundAtRead: the same, read through plus.graph_iff
 -/
 #guard_msgs in
 #logic_graph_sound plus
 /--
 info: #logic_graph_covers Cleap.Bridge.E11Client.plus at `Cleap.Bridge.defaultSchedule`:
   plus.coversAt: at each public input, every result in the graph is represented, assuming the schedule's resource growth and its solver's progress along a leaf
+  plus.coversAtRead: the same, read through plus.graph_iff
 -/
 #guard_msgs in
 #logic_graph_covers plus

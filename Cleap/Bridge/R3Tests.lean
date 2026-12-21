@@ -77,7 +77,7 @@ theorem t2 : (replyAny bounded.negChecker bounded.negQuery bounded.negTable at2b
   refine ⟨by decide +kernel, by decide +kernel, by decide +kernel⟩
 
 /--
-info: has a result: 2 (a witness generated from the source's selection law: the lower endpoint of the private unknown's interval; checked: a total value derived at the input)
+info: has a result: 2 (a witness generated from the source's selection law: the result at the lower endpoint of the private unknown's interval; checked: a total value derived at the input)
 cuts of the round, beside the outcome: none
 -/
 #guard_msgs in

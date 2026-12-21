@@ -195,6 +195,7 @@ def m13v1 : Request mutLo.negQuery.body := Request.value (mutLo.input 1 3) (.ofN
 
 /--
 info: certified: this value is excluded, by the rule outsideImage (tree outsideImage; witnessed at the canonical valuation of the input)
+reason: no preimage: the one result at this input is 1
 cuts of the round, beside the outcome: none
 -/
 #guard_msgs in
@@ -279,7 +280,6 @@ a table selects roots: subproofs come from the library's rules ([guardAtom,
 checker: the extended library's search, directed by the enabled roots in table order (step A4); exact for the table at an input where every enabled root's search is (guardAtom, guardProjAtom, guardProj, fail, guardJoint, letFree, valueGuard, outsideImage)
 read from the graph's record: the selection Cleap.Bridge.R4Tests.twoPubV.pubs and the opened body Cleap.Bridge.R4Tests.twoPubV.body (the query is built from them, NegQuery.ofNumSel: each public value on its root, the environment the positive side's)
 witness: Cleap.Bridge.R4Tests.twoPubV.witness?, from the source's selection law, which does not apply to this body (it reads `let y := free; atoms; R` over one private number); generates nothing, so Cleap.Bridge.R4Tests.twoPubV.witness?_complete is not emitted
-value rules: [outsideImage] read the result through the image of the private unknown (`let y := free; guards; R`, with R the unknown, a public variable, zero or a successor of such); the body of `Cleap.Bridge.R4Tests.twoPubV` has another shape, so they certify no value here
 claims: Cleap.Bridge.R4Tests.twoPubV.negSound (negSound), Cleap.Bridge.R4Tests.twoPubV.negCoversRules (coversRules), registered against Cleap.Bridge.R4Tests.twoPubV.negSpec, about the run Cleap.Bridge.R4Tests.twoPubV.negRun; refComplete is not registered (not proved for this table)
 added: [Cleap.Bridge.R4Tests.twoPubV.negChecker,
  Cleap.Bridge.R4Tests.twoPubV.negQuery,
