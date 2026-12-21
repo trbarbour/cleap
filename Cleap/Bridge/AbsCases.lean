@@ -24,9 +24,9 @@ restated A1's structural rules beside it. Step A3 makes this **one certificate l
   the only theorem a search relies on: the search (`absCertP?`) proposes a tree and returns it only
   if `checkX` accepts it, so any procedure may propose (K7), and a tree found by hand is as
   admissible as one found by the search.
-* **A3.2, embeddings** (K2, B1). Step R2's library (`Cert`, `AbsRuleA`, `AdmA`, `libA`) stays as a
-  compatibility library. `Cert.toX` embeds it: roots (`Root.toX`), scope and printed text are kept,
-  the meaning is kept in both directions (`absRuleA_iff_toX`), and an admissible old certificate is
+* **A3.2, embeddings** (K2, B1). Step R2's certificates (`Cert`, `AbsRuleA`, `AdmA`) stay as the
+  source of a translation (its rule library `libA` was retired in step A5). `Cert.toX` embeds them:
+  roots (`Root.toX`), scope and printed text are kept, the meaning is kept in both directions (`absRuleA_iff_toX`), and an admissible old certificate is
   admissible (`AdmA.toX`). The converse fails, by design (K3): the extended library declares more
   trees admissible (a wider `Adm`, listed in the report).
 * **A3.3, the linear checker's limits** (K4–K7). Multipliers on `≤` are non-negative, on `=` of either
@@ -61,7 +61,8 @@ The extended library as a `RuleLib` is `libX`. Step A4 gives it a search directe
 * **A4.5, support two** (T10, B3). `findRefutN_support2`: if some multiplier list with at most two
   non-zero entries satisfies `refutesN`, the pair proposer finds a refutation, for any number of
   unknowns. Constructive (`ratioMax`, `two_rows`). Three rows (A3's T1) and divisibility stay outside.
-* **T9** `compatA` adapts a checker of R2's library to this one; it stays explicit.
+* **T9** `compatA` adapted a checker of R2's library to this one; retired with that library in step A5
+  (a supplied checker is stated over this library).
 
 ## The rule inventory (A4.6, T12; generated since step A5)
 
@@ -2561,7 +2562,7 @@ theorem findRefutN_support2 {Γ : Ctx} {n : Nat} {ρ : Env Γ} {cs : List (Atom 
 
 /-! ## The extended library as a rule library -/
 
-open Cleap.Bridge.NegTable (RuleLib TableChecker Table libA RootSearch)
+open Cleap.Bridge.NegTable (RuleLib TableChecker Table RootSearch)
 
 /-- **The extended library** (K1, K5): its roots, its certificates, every scheme of scope
 `noResult`, admissibility by the checker. -/
@@ -2581,16 +2582,11 @@ instance : DecidableEq libX.Cert := inferInstanceAs (DecidableEq CertX)
 instance : DecidableEq libX.Root := inferInstanceAs (DecidableEq RootX)
 instance : Repr libX.Cert := inferInstanceAs (Repr CertX)
 
-/-- **B1 at the level of the libraries**: the embedding keeps each certificate's root (through the
-root map), its scope, its printed explanation, and admissibility. -/
-theorem libA_embeds (c : Cert) :
-    libX.root c.toX = c.root.toX ∧ libX.scope (libX.root c.toX) = libA.scope (libA.root c) ∧
-      libX.label (c.root.toX) = libA.label c.root ∧ libX.text c.toX = libA.text c :=
-  ⟨toX_root c, rfl, toX_label c.root, toX_text c⟩
-
-theorem libA_adm_embeds {Γ : Ctx} {a : Ty} {c : Cert} {ρ : Env Γ} {e : Tm Γ a} {v : Val a}
-    (h : libA.Adm c ρ e v) : libX.Adm c.toX ρ e v :=
-  AdmA.toX h
+/-- **B1 at the level of the libraries**: the translation keeps each certificate's root (through the
+root map), its label and its printed explanation; admissibility is `AdmA.toX` (H1). -/
+theorem toX_embeds (c : Cert) :
+    libX.root c.toX = c.root.toX ∧ libX.label (c.root.toX) = c.root.label ∧ libX.text c.toX = c.text :=
+  ⟨toX_root c, toX_label c.root, toX_text c⟩
 
 /-- The first supplied certificate with an enabled root that the checker accepts. -/
 def firstHint {Γ : Ctx} {a : Ty} (tbl : Table RootX) (ρ : Env Γ) (e : Tm Γ a) :
@@ -3136,43 +3132,10 @@ table order; supplied certificates first at each root; exact where every enabled
 def ckX (P : Proposer) (hints : List CertX := []) : TableChecker libX :=
   .ofRootSearch (rsX P hints)
 
-/-! ## T9: the compatibility adapter for a checker of step A1's library -/
+/-! ## NEG4's leaves (Z4: exactness transfers only at the leaves)
 
-/-- The root of step A1's library that a root of the extended library embeds, if any. -/
-def RootX.toA? : RootX → Option Root
-  | .guardAtom => some .guardAtom
-  | .guardProjAtom => some .guardProjAtom
-  | .fail => some .fail
-  | .choice => some .choice
-  | .guardJoint => some .guardJoint
-  | .guardBody => some .guardBody
-  | .letFree => some .letFree
-  | .caseZero => some .caseZero
-  | .caseSucc => some .caseSucc
-  | .pairFst => some .pairFst
-  | .pairSnd => some .pairSnd
-  | _ => none
-
-theorem RootX.toA?_spec : ∀ {r : RootX} {r' : Root}, r.toA? = some r' → r'.toX = r := by
-  intro r r' h; cases r <;> cases h <;> rfl
-
-theorem Root.toX_toA? : ∀ r : Root, r.toX.toA? = some r := by
-  intro r; cases r <;> rfl
-
-/-- The roots of step A1's library that a table of the extended library enables. -/
-def tableToA (tbl : Table RootX) : Table Root where
-  names := tbl.names.filterMap RootX.toA?
-  nodup := by
-    have h := Cleap.Bridge.NegTable.RootChecker.nodup_map_root_filterMap Root.toX RootX.toA?
-      (fun _ _ h => RootX.toA?_spec h) tbl.nodup
-    exact List.Pairwise.of_map Root.toX (fun _ _ hne heq => hne (congrArg Root.toX heq)) h
-
-theorem mem_tableToA {tbl : Table RootX} {r : Root} : r ∈ (tableToA tbl).names ↔ r.toX ∈ tbl.names := by
-  unfold tableToA
-  simp only [List.mem_filterMap]
-  constructor
-  · rintro ⟨r', hr', hg⟩; exact RootX.toA?_spec hg ▸ hr'
-  · intro h; exact ⟨_, h, Root.toX_toA? r⟩
+Step A1's library and its checkers were retired in step A5 (with the adapter `compatA` of step A4's
+T9); the translation `Cert.toX` and `AdmA.toX` (H1) stay. -/
 
 /-- **NEG4's two leaves are checked exactly**: a leaf rule holds iff its certificate checks. -/
 theorem checkX_leaf_iff {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} (n : AbsName) :
@@ -3186,58 +3149,5 @@ theorem checkX_leaf_iff {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} (n : Abs
   | guardProjAtom =>
     cases hx with
     | guardProjAtom hf => exact atomFalse_of hf
-
-/-- NEG4's two leaf roots: where the extended library and step A1's accept the same certificates. -/
-def leafRoot : RootX → Bool
-  | .guardAtom | .guardProjAtom => true
-  | _ => false
-
-theorem leafRoot_cert {c : CertX} (h : leafRoot c.root = true) : ∃ n : AbsName, c = n.leaf.toX := by
-  cases c <;> cases h
-  · exact ⟨.guardAtom, rfl⟩
-  · exact ⟨.guardProjAtom, rfl⟩
-
-/-- **The compatibility adapter** (T9): a checker of step A1's library as a checker of the extended
-one, through the embedding (`Cert.toX`, `AdmA.toX`). It reads the table's roots that step A1's
-library has. A checker exact for step A1's library doesn't decide the extended table, which admits
-more trees with the same roots; its exactness carries over only where the table enables NEG4's two
-leaf roots alone, whose certificates the two libraries accept alike (`checkX_leaf_iff`). Its listing
-is not exact. Explicit, never applied silently. -/
-def compatA (ck : TableChecker libA) : TableChecker libX where
-  check tbl ρ e v := (ck.check (tableToA tbl) ρ e v).map Cert.toX
-  sound {_ _ tbl ρ e v c} h := by
-    obtain ⟨c₁, hc, rfl⟩ := Option.map_eq_some_iff.mp h
-    refine ⟨?_, AdmA.toX (ck.sound hc).2⟩
-    show c₁.toX.root ∈ tbl.names
-    rw [toX_root]; exact mem_tableToA.mp (ck.sound hc).1
-  exactAt tbl ρ e v := ck.exactAt (tableToA tbl) ρ e v && tbl.names.all leafRoot
-  exact_spec {_ _ tbl ρ e v} hx h c hc hadm := by
-    simp only [Bool.and_eq_true] at hx
-    have hl := Cleap.Bridge.NegTable.all_mem hx.2 hc
-    have hn : ck.check (tableToA tbl) ρ e v = none := Option.map_eq_none_iff.mp h
-    obtain ⟨n, rfl⟩ := leafRoot_cert hl
-    have hA : AdmA n.leaf ρ e :=
-      Cleap.Bridge.AbsRules.absRuleN_iff_admA.mp ((checkX_leaf_iff n).mp hadm)
-    refine ck.exact_spec hx.1 hn n.leaf ?_ hA
-    show n.leaf.root ∈ (tableToA tbl).names
-    apply mem_tableToA.mpr
-    rw [← toX_root]; exact hc
-  listAll tbl ρ e v := ((ck.check (tableToA tbl) ρ e v).map Cert.toX).toList
-  list_sound {_ _ tbl ρ e v c} h := by
-    obtain ⟨c₁, hc, rfl⟩ := Option.map_eq_some_iff.mp (Option.mem_toList.mp h)
-    refine ⟨?_, AdmA.toX (ck.sound hc).2⟩
-    show c₁.toX.root ∈ tbl.names
-    rw [toX_root]; exact mem_tableToA.mp (ck.sound hc).1
-  listExact _ _ _ _ := false
-  list_exact hx := absurd hx Bool.false_ne_true
-  coherent h := by simp only [h, Option.toList_none]
-  absent tbl ρ e := (ck.absent (tableToA tbl) ρ e).map Cert.toX
-  absent_sound {_ _ tbl ρ e c} h := by
-    obtain ⟨c₁, hc, rfl⟩ := Option.map_eq_some_iff.mp h
-    refine ⟨?_, rfl, fun v => AdmA.toX ((ck.absent_sound hc).2.2 v)⟩
-    show c₁.toX.root ∈ tbl.names
-    rw [toX_root]; exact mem_tableToA.mp (ck.absent_sound hc).1
-  absentExact _ _ _ := false
-  absent_exact hx := absurd hx Bool.false_ne_true
 
 end Cleap.Bridge.AbsCases

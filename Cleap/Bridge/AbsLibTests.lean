@@ -12,7 +12,7 @@ In the source syntax an atom is `Σ c · v + k rel 0`. Under one private binding
 
 open Cleap.Source (Ctx Ty Tm Env Val Derives Total linVal Var Rel)
 open Cleap.Bridge.AbsRules (Excl Atom leadAtoms Cert Root AbsRuleA AdmA admCert?)
-open Cleap.Bridge.NegTable (Table Status TableChecker libA)
+open Cleap.Bridge.NegTable (Table Status TableChecker)
 open Cleap.Bridge.AbsCases
 
 namespace Cleap.Bridge.AbsLibTests
@@ -236,7 +236,7 @@ def oldCerts : List Cert :=
 theorem t7_text :
     oldCerts.map (·.toX.text) = oldCerts.map Cert.text ∧
     oldCerts.map (·.toX.root) = oldCerts.map (·.root.toX) ∧
-    oldCerts.map (fun c => libX.label (libX.root c.toX)) = oldCerts.map (fun c => libA.label c.root) :=
+    oldCerts.map (fun c => libX.label (libX.root c.toX)) = oldCerts.map (fun c => c.root.label) :=
   ⟨rfl, rfl, rfl⟩
 
 /--

@@ -103,7 +103,8 @@ theorem t3_root : searchT [.guardAtom] (.cons (Val.ofNat 3) .nil) gp = none := r
 info: "certified: no result at this input, by the rule pairFst (tree pairFst(guardAtom); witnessed at the canonical valuation of the input); uses library rules not enabled at the root: guardAtom (a table selects roots; subproofs come from the library)"
 -/
 #guard_msgs in
-#eval Status.render libA [Root.pairFst] (.certified (Cert.pairFst .guardAtom) .notAsked)
+#eval Status.render Cleap.Bridge.AbsCases.libX [Cleap.Bridge.AbsCases.RootX.pairFst]
+  (.certified (Cleap.Bridge.AbsCases.CertX.pairFst .guardAtom) .notAsked)
 
 /-! ## T4: knowledge not supplied, with an independent refutation (B8) -/
 
@@ -218,7 +219,8 @@ theorem c3 (u : Val (.pair .nat .nat)) :
 info: "unattainable: the input is not total; nothing is offered"
 -/
 #guard_msgs in
-#eval Status.render libA [] (.notTotal : Status Cert Root)
+#eval Status.render Cleap.Bridge.AbsCases.libX []
+  (.notTotal : Status Cleap.Bridge.AbsCases.CertX Cleap.Bridge.AbsCases.RootX)
 
 /-! ## T7: the graph's record rolled back by an injected failure -/
 

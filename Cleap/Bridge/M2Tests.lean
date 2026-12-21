@@ -85,7 +85,7 @@ theorem f2 : (between.replyAny at13 full).outcome.status = .hasResult (.ofNat 1)
 
 theorem f3 : (between.reply at13v0 full).outcome.status = .certified (.inr .valueGuard) .notAsked ∧
     (between.reply at13v4 full).outcome.status = .certified (.inr .valueGuard) .notAsked ∧
-    Cleap.Bridge.ValRule.libAV.scope (.inr .valueGuard) = .valueExcluded :=
+    Cleap.Bridge.ValRule.libXV.scope (.inr .valueGuard) = .valueExcluded :=
   ⟨by decide +kernel, by decide +kernel, rfl⟩
 
 example := between.coversAtRead 1 3 1 (by decide)

@@ -5,7 +5,7 @@ import Cleap.Bridge.E9Tests
 # Cleap.Bridge.A4Tests: the tests of step A4 (U1–U6, B1–B3)
 
 doc/TASK-A4.md. The search directed by the enabled roots and its exactness are in
-`Cleap/Bridge/AbsCases.lean` (`findAtX`, `rsX`, `ckX`, `compatA`), the table checker built from a
+`Cleap/Bridge/AbsCases.lean` (`findAtX`, `rsX`, `ckX`; `compatA` retired in step A5), the table checker built from a
 search by root in `Cleap/Bridge/NegTable.lean` (`RootSearch`, `TableChecker.ofRootSearch`,
 `AbsenceSearch`), the composition with the value rules in `Cleap/Bridge/ValRule.lean` (`libXV`,
 `rsXV`, `libXVChecker`), and `#logic_neg_table` on the extended library in

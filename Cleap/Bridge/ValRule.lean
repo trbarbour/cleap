@@ -27,16 +27,17 @@ Restricted to one private binder at the top; anything else is refused by name in
   second certificate).
 * `libVal`, `valRootChecker`: the rules as a library with roots `valueGuard`, `outsideImage` (scope
   *this value*) and its checker by root (no absence certificate: the scope is not *no result*).
-* `libAV`, `libAVChecker`: step A1's library beside it (`RuleLib.sum`), the library of
-  `#logic_neg_table`; its checker is `TableChecker.ofRoots`, so search, listing and absence search
-  cohere (Q8) and list one tree per root (Q9).
+* `libXV`, `libXVChecker` (step A4): the extended absence library beside it (`RuleLib.sum`), the
+  library of `#logic_neg_table`; its checker is `TableChecker.ofRootSearch`, so search, listing and
+  absence search cohere (Q8) and list one tree per root (Q9). Step R3's `libAV` (step A1's library
+  beside it) was retired in step A5.
 -/
 
 namespace Cleap.Bridge.ValRule
 
 open Cleap.Source (Ctx Ty Tm Var Val Env Total Derives Le)
 open Cleap.Bridge.NEG4Absence (AbsRule atomFalse atomFalse_spec)
-open Cleap.Bridge.NegTable (RuleLib RootChecker TableChecker Scope libA libRootChecker)
+open Cleap.Bridge.NegTable (RuleLib RootChecker TableChecker Scope)
 
 /-- Whether some atom of the guard chain is false in `σ`. -/
 def chainFalse {Δ : Ctx} {τ : Ty} (σ : Env Δ) : Tm Δ τ → Bool
@@ -299,51 +300,14 @@ def valRootChecker : RootChecker libVal where
   abs_sound h := nomatch h
   abs_complete hs := nomatch hs
 
-/-- **The library of `#logic_neg_table`** (step R3): step A1's absence rules beside the value guard. -/
-abbrev libAV : RuleLib := libA.sum libVal
-
-instance : DecidableEq libAV.Cert :=
-  inferInstanceAs (DecidableEq (Cleap.Bridge.AbsRules.Cert ⊕ ValCert))
-instance : DecidableEq libAV.Root :=
-  inferInstanceAs (DecidableEq (Cleap.Bridge.AbsRules.Root ⊕ ValRoot))
-instance : Repr libAV.Cert := inferInstanceAs (Repr (Cleap.Bridge.AbsRules.Cert ⊕ ValCert))
-
-/-- **Its checker** (Q8, Q9): root by root, both libraries' checkers. -/
-def libAVChecker : TableChecker libAV :=
-  TableChecker.ofRoots (libRootChecker.sum valRootChecker)
-
-open Cleap.Bridge.NegTable (NegQuery Table) in
-open Cleap.Bridge.NEG4Absence (AbsName AbsRuleN) in
-/-- **C5 of step R2, over the sum library**: for a table of NEG4's leaf roots (from step A1's library),
-the table's evidence is R1's (`∃ n, n ∈ table ∧ AbsRuleN n …`). -/
-theorem tableEv_inlLeaves {Γ : Cleap.Source.Ctx} {a : Ty} (q : NegQuery Γ a) (ns : List AbsName) (tbl : Table libAV.Root)
-    (htbl : tbl.names = ns.map (Sum.inl ∘ AbsName.toRoot)) (ρ : KicsLean.Valuation) (v : Val a) :
-    q.tableEv libAV tbl ρ v ↔ ∃ n, n ∈ ns ∧ AbsRuleN n (q.env 0 ρ) q.body := by
-  constructor
-  · rintro ⟨c, hc, h⟩
-    rw [htbl] at hc
-    obtain ⟨n, hn, hr⟩ := List.mem_map.mp hc
-    cases c with
-    | inl c =>
-      have hr' : AbsName.toRoot n = Cleap.Bridge.AbsRules.Cert.root c := Sum.inl.inj hr
-      have hcl := Cleap.Bridge.AbsRules.eq_leaf_of_root hr'.symm
-      subst hcl
-      exact ⟨n, hn, Cleap.Bridge.AbsRules.absRuleN_iff_admA.mpr h⟩
-    | inr c => cases hr
-  · rintro ⟨n, hn, h⟩
-    refine ⟨.inl n.leaf, ?_, Cleap.Bridge.AbsRules.absRuleN_iff_admA.mp h⟩
-    show Sum.inl (Cleap.Bridge.AbsRules.Cert.root n.leaf) ∈ tbl.names
-    rw [htbl, Cleap.Bridge.AbsRules.leaf_root]
-    exact List.mem_map_of_mem (f := Sum.inl ∘ AbsName.toRoot) hn
-
 /-! ## A4.3, A4.4: the value rules composed with the extended absence library (step A4, T3, T5)
 
 `libXV` is the library of `#logic_neg_table` from step A4 on: the extended absence library (`libX`,
 step A3) beside the value guard. Its checker is the sum of two searches by root: the extended
 library's, directed by the enabled roots and value-free (`AbsCases.rsX`), and the value guard's,
 exact (`valRootChecker`). The absence request reads only the first summand's absence search, so a
-success about one value never answers a request about existence (T4). `libAV` and `libAVChecker`
-stay as the compatibility library of step R3. -/
+success about one value never answers a request about existence (T4). Step R3's compatibility
+library (`libAV`, `libAVChecker`) was retired in step A5, its tests moved to `Cleap/Bridge/A5Tests.lean` (T4). -/
 
 open Cleap.Bridge.AbsCases (libX rsX pairProposer Proposer) in
 /-- **The library of `#logic_neg_table`** (step A4): the extended absence rules beside the value

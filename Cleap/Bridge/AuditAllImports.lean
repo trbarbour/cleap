@@ -10,6 +10,7 @@ import Audit.Registration
 import Audit.TestSubjects
 import Audit.Types
 import Cleap.Bridge.A4Tests
+import Cleap.Bridge.A5Tests
 import Cleap.Bridge.AbsCases
 import Cleap.Bridge.AbsCasesTests
 import Cleap.Bridge.AbsLibTests
@@ -82,6 +83,7 @@ import Cleap.Bridge.E3CompanyV7
 import Cleap.Bridge.E3Isolation
 import Cleap.Bridge.E4Tests
 import Cleap.Bridge.E5Fixtures
+import Cleap.Bridge.E5Fixtures.RuleInventory
 import Cleap.Bridge.E5OwnerScan
 import Cleap.Bridge.E5Registration
 import Cleap.Bridge.E5Roles

@@ -204,39 +204,59 @@ cuts of the round, beside the outcome: none
 
 /-! ## T4: R3's compatibility tests on the extended library, compared as data (Z4)
 
-R3's tests that still used the older library (`libAV`, `libAVChecker`, `libA`): each is run on the
-extended library (`libXV`, `libXVChecker`, `libX`), and its reply compared as data with the old one,
-the old certificates through the translation `Cert.toX`. -/
+R3's tests that used the older library (`libAV`, `libAVChecker`, `libA`) run on the extended library
+(`libXV`, `libXVChecker`, `libX`) in `Cleap/Bridge/R3Tests.lean`. Before the older library was
+removed, each new reply was compared as data with the old one (the old certificates through
+`Cert.toX`; the commit before the removal, recorded in doc/reports/REPORT-A5.md). The old replies
+stay here as data: the old certificate, translated, equals the new reply. -/
 
 section T4
 
-open Cleap.Bridge.AbsRules (Root Cert)
-open Cleap.Bridge.ValRule (libAV libAVChecker)
+open Cleap.Bridge.AbsRules (Root Cert AdmA)
 
-/-- R3's T1: the value guard's scope. -/
-theorem t4_scope : libXV.scope (.inr .valueGuard) = libAV.scope (.inr .valueGuard) := rfl
-
-/-- R3's T5: one line per root, the same text. -/
+/-- R3's T5: the text of the old reply, over the old certificates, is the new one's: the printed
+explanation, the root's label and the library rules used are kept by the translation. -/
 theorem t4_render :
-    Status.render libX [RootX.pairFst]
-        (.certified (CertX.pairFst .fail) (.inexact [CertX.pairFst .fail, CertX.pairFst .guardJoint])) =
-      Status.render libA [Root.pairFst]
-        (.certified (Cert.pairFst .fail) (.inexact [Cert.pairFst .fail, Cert.pairFst .guardJoint])) := by
-  decide +kernel
+    Status.render libX [Root.pairFst.toX]
+        (.certified (Cert.pairFst .fail).toX
+          (.inexact [(Cert.pairFst .fail).toX, (Cert.pairFst .guardJoint).toX])) =
+      Status.render libX [RootX.pairFst]
+        (.certified (CertX.pairFst .fail) (.inexact [CertX.pairFst .fail, CertX.pairFst .guardJoint])) :=
+  rfl
 
 /-- The pair of two failures (R3's T7). -/
 abbrev ff : Tm [] (.pair .nat .nat) := .pair .failed .failed
 
-/-- R3's T7: only the right component's rule enabled, in each library. -/
-def tblSndA : Table libAV.Root := ⟨[.inl .pairSnd], by decide⟩
+/-- R3's T7, only the right component's rule enabled. -/
 def tblSndX : Table libXV.Root := ⟨[.inl .pairSnd], by decide⟩
 
-/-- R3's T7, the disabled-root test: the same tree, translated. -/
+/-- R3's T7, the disabled-root test: the old reply was `.inl (Cert.pairSnd .fail)`; the new reply is
+its translation. -/
 theorem t4_disabled :
-    ((libAVChecker.check tblSndA .nil ff (.pair .bot .bot)).map (Sum.map Cert.toX id) : Option libXV.Cert) =
-      libXVChecker.check tblSndX .nil ff (.pair .bot .bot) ∧
-    libXVChecker.check tblSndX .nil ff (.pair .bot .bot) = some (.inl (.pairSnd .fail)) := by
-  refine ⟨by decide +kernel, by decide +kernel⟩
+    libXVChecker.check tblSndX .nil ff (.pair .bot .bot) = some (.inl (Cert.pairSnd .fail).toX) := by
+  decide +kernel
+
+/-! ### H1: a translated certificate checks to the same verdict
+
+An accepted old certificate translates to an accepted new one (`AdmA.toX`, H1). The test: on R3's
+pair of failures, the old search at each root of step A1's library accepts a certificate, and its
+translation checks. Not claimed: the converse (the extended library accepts more), nor exactness
+transferred anywhere but at the leaves (`checkX_leaf_iff`). -/
+
+/-- **H1**, restated: an accepted old certificate is accepted after translation. -/
+theorem h1 {Γ : Ctx} {a : Ty} {c : Cert} {ρ : Env Γ} {e : Tm Γ a} (h : AdmA c ρ e) :
+    checkX c.toX ρ e = true :=
+  AdmA.toX h
+
+/-- **H1, on data**: the old search's certificate at `pairFst` and `pairSnd` on R3's pair of
+failures, translated, checks (`true`); at `guardAtom` the old search finds nothing. -/
+theorem h1_data :
+    (Cleap.Bridge.AbsRules.rootCert? .pairFst (Γ := []) .nil ff).map (fun c => checkX c.toX .nil ff) =
+      some true ∧
+    (Cleap.Bridge.AbsRules.rootCert? .pairSnd (Γ := []) .nil ff).map (fun c => checkX c.toX .nil ff) =
+      some true ∧
+    Cleap.Bridge.AbsRules.rootCert? .guardAtom (Γ := []) .nil ff = none := by
+  refine ⟨by decide +kernel, by decide +kernel, by decide +kernel⟩
 
 end T4
 
@@ -262,5 +282,9 @@ info: 'Cleap.Bridge.AbsCases.rowsX_spec' depends on axioms: [propext]
 info: 'Cleap.Bridge.AbsCases.exactRootX_iff' does not depend on any axioms
 -/
 #guard_msgs in #print axioms exactRootX_iff
+/--
+info: 'Cleap.Bridge.A5Tests.h1' depends on axioms: [propext]
+-/
+#guard_msgs in #print axioms h1
 
 end Cleap.Bridge.A5Tests

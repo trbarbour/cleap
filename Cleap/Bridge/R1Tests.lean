@@ -30,6 +30,7 @@ open Cleap.Bridge.NegTable
 open Cleap.Bridge.NEG4Absence (AbsName AbsRule AbsRuleN absRule? absRule?_soundN absRule?_sound)
 open Cleap.Bridge.G4Tutorial
 open Cleap.Bridge.R1Client
+open Cleap.Bridge.AbsCases (libX RootX CertX checkX_leaf_iff)
 
 namespace Cleap.Bridge.R1Tests
 
@@ -58,14 +59,15 @@ theorem swapped_not_indexed :
       swapped ρ e = some k → AbsRuleN k ρ e :=
   not_sound_of_sample (n := .guardAtom) (m := .guardProjAtom) (by decide) rfl
 
-/-- The swapped checker as a table checker (step R2): it returns the leaf of the exchanged label. -/
-def swappedT {Γ : Ctx} {a : Ty} (_ : Table libA.Root) (ρ : Env Γ) (e : Tm Γ a) (_ : Val a) :
-    Option libA.Cert :=
-  (swapped ρ e).map AbsName.leaf
+/-- The swapped checker as a table checker (step R2; over the extended library since step A5): it
+returns the leaf of the exchanged label. -/
+def swappedT {Γ : Ctx} {a : Ty} (_ : Table libX.Root) (ρ : Env Γ) (e : Tm Γ a) (_ : Val a) :
+    Option libX.Cert :=
+  (swapped ρ e).map fun n => n.leaf.toX
 
 /-- Its unindexed conclusion: a tree returned means *a* rule applies. -/
-theorem swappedT_unindexed {Γ : Ctx} {a : Ty} {tbl : Table libA.Root} {ρ : Env Γ} {e : Tm Γ a}
-    {v : Val a} {c : libA.Cert} (h : swappedT tbl ρ e v = some c) : AbsRule ρ e := by
+theorem swappedT_unindexed {Γ : Ctx} {a : Ty} {tbl : Table libX.Root} {ρ : Env Γ} {e : Tm Γ a}
+    {v : Val a} {c : libX.Cert} (h : swappedT tbl ρ e v = some c) : AbsRule ρ e := by
   unfold swappedT at h
   cases hc : swapped ρ e with
   | none => rw [hc] at h; cases h
@@ -83,7 +85,7 @@ error: #logic_neg_table: the supplied checker's soundness does not elaborate aga
 has type
   AbsRule ρ✝ e✝
 but is expected to have type
-  libA.root c✝ ∈ tbl✝.names ∧ libA.Adm c✝ ρ✝ e✝ v✝
+  libX.root c✝ ∈ tbl✝.names ∧ libX.Adm c✝ ρ✝ e✝ v✝
 the checker returns a tree with another root on the library's sample of a rule: `guardProjAtom` on the sample of `guardAtom`, `guardAtom` on the sample of `guardProjAtom` (P1: a root is certified only from a proof of a tree with that root)
 -/
 #guard_msgs in
@@ -120,25 +122,25 @@ cuts of the round, beside the outcome: none
 
 /-! ## T6: a sound incomplete checker -/
 
-/-- A table checker that knows only the rule on number variables. -/
-def onlyAtom {Γ : Ctx} {a : Ty} (tbl : Table libA.Root) (ρ : Env Γ) (e : Tm Γ a) (_ : Val a) :
-    Option libA.Cert :=
+/-- A table checker that knows only the rule on number variables (over the extended library since
+step A5). -/
+def onlyAtom {Γ : Ctx} {a : Ty} (tbl : Table libX.Root) (ρ : Env Γ) (e : Tm Γ a) (_ : Val a) :
+    Option libX.Cert :=
   match absRule? ρ e with
   | some .guardAtom =>
-    if Cleap.Bridge.AbsRules.Root.guardAtom ∈ tbl.names then some Cleap.Bridge.AbsRules.Cert.guardAtom
-    else none
+    if RootX.guardAtom ∈ tbl.names then some CertX.guardAtom else none
   | _ => none
 
 /-- It is sound, by root. -/
-theorem onlyAtom_sound {Γ : Ctx} {a : Ty} {tbl : Table libA.Root} {ρ : Env Γ} {e : Tm Γ a}
-    {v : Val a} {c : libA.Cert} (h : onlyAtom tbl ρ e v = some c) :
-    libA.root c ∈ tbl.names ∧ libA.Adm c ρ e v := by
+theorem onlyAtom_sound {Γ : Ctx} {a : Ty} {tbl : Table libX.Root} {ρ : Env Γ} {e : Tm Γ a}
+    {v : Val a} {c : libX.Cert} (h : onlyAtom tbl ρ e v = some c) :
+    libX.root c ∈ tbl.names ∧ libX.Adm c ρ e v := by
   unfold onlyAtom at h
   split at h
   · rename_i hc
     split at h
     · rename_i hm; cases h
-      exact ⟨hm, Cleap.Bridge.AbsRules.absRuleN_iff_admA.mp (absRule?_soundN hc)⟩
+      exact ⟨hm, (checkX_leaf_iff .guardAtom).mpr (absRule?_soundN hc)⟩
     · cases h
   · cases h
 
@@ -167,7 +169,7 @@ a table selects roots: subproofs come from the library's rules ([guardAtom,
  parity,
  valueGuard,
  outsideImage]), enabled or not
-checker: a supplied checker over step A1's roots, sound by root, through the compatibility adapter to the extended library (T9); its knowledge of the table is not supplied
+checker: a supplied checker over the extended library's roots, sound by root; its knowledge of the table is not supplied
 read from the graph's record: Cleap.Bridge.R1Tests.qt6.env, Cleap.Bridge.R1Tests.qt6.real (the joint readers are not rebuilt)
 witness: Cleap.Bridge.R1Tests.qt6.witness?, from the source's selection law, which does not apply to this body (it reads `let y := free; atoms; R` over one private number); generates nothing, so Cleap.Bridge.R1Tests.qt6.witness?_complete is not emitted
 claims: Cleap.Bridge.R1Tests.qt6.negSound (negSound), Cleap.Bridge.R1Tests.qt6.negCoversRules (coversRules), registered against Cleap.Bridge.R1Tests.qt6.negSpec, about the run Cleap.Bridge.R1Tests.qt6.negRun; refComplete is not registered (not proved for this table)
@@ -240,7 +242,7 @@ a table selects roots: subproofs come from the library's rules ([guardAtom,
  parity,
  valueGuard,
  outsideImage]), enabled or not
-checker: a supplied checker over step A1's roots, sound by root and exact for step A1's library, through the compatibility adapter to the extended library (T9: exact for the table only where it enables guardAtom and guardProjAtom alone, whose certificates the two libraries accept alike)
+checker: a supplied checker over the extended library's roots, sound by root, exact where its test says so and the table enables no value rule
 read from the graph's record: Cleap.Bridge.R1Tests.qt7.env, Cleap.Bridge.R1Tests.qt7.real (the joint readers are not rebuilt)
 witness: Cleap.Bridge.R1Tests.qt7.witness?, from the source's selection law, which does not apply to this body (it reads `let y := free; atoms; R` over one private number); generates nothing, so Cleap.Bridge.R1Tests.qt7.witness?_complete is not emitted
 claims: Cleap.Bridge.R1Tests.qt7.negSound (negSound), Cleap.Bridge.R1Tests.qt7.negCoversRules (coversRules), registered against Cleap.Bridge.R1Tests.qt7.negSpec, about the run Cleap.Bridge.R1Tests.qt7.negRun; refComplete is not registered (not proved for this table)
@@ -258,9 +260,10 @@ added: [Cleap.Bridge.R1Tests.qt7.negChecker,
 -/
 #guard_msgs in
 #logic_neg_table qt7 rules [guardProjAtom]
-  checker (fun tbl ρ e _ => Cleap.Bridge.AbsRules.searchT tbl.names ρ e)
-  sound (Cleap.Bridge.AbsRules.searchT_sound)
-  exact (fun h => Cleap.Bridge.AbsRules.searchT_none h)
+  checker ((Cleap.Bridge.AbsCases.ckX Cleap.Bridge.AbsCases.pairProposer).check)
+  sound ((Cleap.Bridge.AbsCases.ckX Cleap.Bridge.AbsCases.pairProposer).sound)
+  exact ((Cleap.Bridge.AbsCases.ckX Cleap.Bridge.AbsCases.pairProposer).exactAt)
+    ((Cleap.Bridge.AbsCases.ckX Cleap.Bridge.AbsCases.pairProposer).exact_spec)
 
 def req7 : Request qt7.negQuery.body := .make (.pair (.ofNat 2) (.ofNat 7)) (.pair (.ofNat 2) (.ofNat 8))
 def round7 : RunReport qt7.ctx qt7.L := ⟨0, Cleap.Bridge.defaultSchedule, 1⟩

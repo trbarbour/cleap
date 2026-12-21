@@ -17,7 +17,7 @@ table checker's operations cohere (`TableChecker.coherent`, Q8); a checker built
 (`RuleLib.sum`). R1's `NamedChecker` and `onTable` are retired (Q11).
 
 **Step R2** (doc/TASK-R2.md; Fable's ruling 1 on R2): the layer is parametric in a rule library
-(`RuleLib`; step A1's is `libA`); a table names roots (B2, B3); the checker takes the table
+(`RuleLib`; step A1's was `libA`, retired in step A5: the command's is `ValRule.libXV`); a table names roots (B2, B3); the checker takes the table
 (`TableChecker`, B1) with knowledge per table and input (B7); a reply keeps its conclusion, the
 checker's knowledge and the checked trees apart (`Explained`, B7, B14); a certified reply is worded
 from its scheme's scope (B9); `unattainable` carries "no valuation of the domain has this input"
@@ -194,8 +194,8 @@ inductive Scope where
 
 /-- **A library of absence rules** (Fable's ruling 1 on R2, item 0): rule schemes (roots), proof
 trees (certificates) with their root, each scheme's scope, and the admissible certificates with
-their exclusion. The generic layer is parametric in it; the command uses step A1's library
-(`libA`). A second library is a second instance (step A2; B9's fixture). -/
+their exclusion. The generic layer is parametric in it; the command uses `ValRule.libXV` (step A4;
+step A1's `libA` was retired in step A5). -/
 structure RuleLib where
   Root : Type
   [decRoot : DecidableEq Root]
@@ -241,26 +241,6 @@ structure RuleRow (R : Type) where
 /-- A row of one summand as a row of a sum library. -/
 def RuleRow.map {R S : Type} (f : R → S) (x : RuleRow R) : RuleRow S :=
   { x with root := f x.root }
-
-open Cleap.Bridge.AbsRules (Root Cert AdmA) in
-/-- **Step A1's library** (B3): the roots of `AbsRuleA`, the admissible certificates `AdmA`, every
-scheme of scope `noResult`. Subproofs come from this fixed library, whichever roots a table
-enables. -/
-def libA : RuleLib where
-  Root := Root
-  Cert := Cert
-  root := Cert.root
-  roots := Cert.roots
-  label := Root.label
-  text := Cert.text
-  scope _ := .noResult
-  Adm c ρ e _ := AdmA c ρ e
-  excl h hv := h.excl _ hv
-  noResult _ h := h.excl
-
-instance : DecidableEq libA.Cert := inferInstanceAs (DecidableEq Cleap.Bridge.AbsRules.Cert)
-instance : DecidableEq libA.Root := inferInstanceAs (DecidableEq Cleap.Bridge.AbsRules.Root)
-instance : Repr libA.Cert := inferInstanceAs (Repr Cleap.Bridge.AbsRules.Cert)
 
 /-- **A checker that knows its table** (B1, B7): it takes the table, and never computes one global
 answer to filter. Its knowledge is per table and input (`exactAt`): where it is exact, "nothing"
@@ -321,26 +301,6 @@ structure TableChecker (L : RuleLib) where
       (∀ r ∈ rs, r ∈ tbl.names) ∧ (absentExact tbl ρ e = true ↔ rs = []) := by
         intro _ _ _ _ _ _ h; exact nomatch h
 
-/-- **The library's table checker** (B5, B4): the table search `searchT` (the roots in table order,
-the first with an admissible certificate), exact at every input; all names by `listT`, exact. -/
-def libTableChecker : TableChecker libA where
-  check tbl ρ e _ := Cleap.Bridge.AbsRules.searchT tbl.names ρ e
-  sound h := Cleap.Bridge.AbsRules.searchT_sound h
-  exactAt _ _ _ _ := true
-  exact_spec _ h := Cleap.Bridge.AbsRules.searchT_none h
-  listAll tbl ρ e _ := Cleap.Bridge.AbsRules.listT tbl.names ρ e
-  list_sound h := Cleap.Bridge.AbsRules.listT_sound h
-  listExact _ _ _ _ := true
-  list_exact _ := Cleap.Bridge.AbsRules.listT_iff
-  coherent h := List.eq_nil_iff_forall_not_mem.mpr fun c hc =>
-    Cleap.Bridge.AbsRules.searchT_none h c (Cleap.Bridge.AbsRules.listT_sound hc).1
-      (Cleap.Bridge.AbsRules.listT_sound hc).2
-  absent tbl ρ e := Cleap.Bridge.AbsRules.searchT tbl.names ρ e
-  absent_sound h := ⟨(Cleap.Bridge.AbsRules.searchT_sound h).1, rfl,
-    fun _ => (Cleap.Bridge.AbsRules.searchT_sound h).2⟩
-  absentExact _ _ _ := true
-  absent_exact _ h c hc _ hall := Cleap.Bridge.AbsRules.searchT_none h c hc (hall .bot)
-
 /-- **A value-free absence search** (step A4, T2): from a table, an environment and a term, a
 certificate of scope *no result* admissible at every value, with its soundness; and where it knows
 the table (`absentExact`), an empty result excludes every enabled root of that scope. A supplied
@@ -394,20 +354,23 @@ def TableChecker.ofCheck {L : RuleLib}
   absentExact := abs.absentExact
   absent_exact := abs.absent_exact
 
-/-- A supplied checker with a proof that it is exact at every input (its listing is its one answer,
-not exact); its absence search is supplied. -/
+/-- A supplied checker with a test of where it is exact, per table and input, and its proof (its
+listing is its one answer, not exact); its absence search is supplied. Since step A5 the test is
+supplied (Z2: exactness at this input): a checker over the extended library is exact for some roots
+and inputs only. -/
 def TableChecker.ofExact {L : RuleLib}
     (f : {Γ : Ctx} → {a : Ty} → Table L.Root → Env Γ → Tm Γ a → Val a → Option L.Cert)
     (h : ∀ {Γ : Ctx} {a : Ty} {tbl : Table L.Root} {ρ : Env Γ} {e : Tm Γ a} {v : Val a}
       {c : L.Cert}, f tbl ρ e v = some c → L.root c ∈ tbl.names ∧ L.Adm c ρ e v)
+    (x : {Γ : Ctx} → {a : Ty} → Table L.Root → Env Γ → Tm Γ a → Val a → Bool)
     (hx : ∀ {Γ : Ctx} {a : Ty} {tbl : Table L.Root} {ρ : Env Γ} {e : Tm Γ a} {v : Val a},
-      f tbl ρ e v = none → ∀ c, L.root c ∈ tbl.names → ¬ L.Adm c ρ e v)
+      x tbl ρ e v = true → f tbl ρ e v = none → ∀ c, L.root c ∈ tbl.names → ¬ L.Adm c ρ e v)
     (abs : AbsenceSearch L) :
     TableChecker L where
   check := f
   sound := h
-  exactAt _ _ _ _ := true
-  exact_spec _ := hx
+  exactAt := x
+  exact_spec hx' := hx hx'
   listAll tbl ρ e v := (f tbl ρ e v).toList
   list_sound hc := h (Option.mem_toList.mp hc)
   listExact _ _ _ _ := false
@@ -660,17 +623,6 @@ theorem TableChecker.ofRootSearch_isSome {L : RuleLib} (rs : RootSearch L) {Γ :
     have := List.findSome?_eq_none_iff.mp hf r hr
     rw [this] at h; cases h
 
-open Cleap.Bridge.AbsRules (rootCertS? rootCertS?_sound rootCertS?_complete) in
-/-- **Step A1's library, root by root**: `rootCertS?` (since step R4.5, equal to `rootCert?`: `rootCertS?_eq`) for both searches (its admissibility does not
-read the value, and every root has scope `noResult`). -/
-def libRootChecker : RootChecker libA where
-  find r ρ e _ := rootCertS? r ρ e
-  find_sound h := rootCertS?_sound h
-  find_complete h := rootCertS?_complete h
-  abs r ρ e := rootCertS? r ρ e
-  abs_sound h := ⟨(rootCertS?_sound h).1, rfl, fun _ => (rootCertS?_sound h).2⟩
-  abs_complete _ hall := rootCertS?_complete (hall .bot)
-
 /-- **The sum of two libraries** (Fable's ruling 1 on R3, P2): roots and certificates side by side;
 each certificate keeps its library's admissibility, exclusion and scope. -/
 def RuleLib.sum (L₁ L₂ : RuleLib) : RuleLib where
@@ -808,7 +760,7 @@ def Table.hasInr {R₁ R₂ : Type} (tbl : Table (R₁ ⊕ R₂)) : Bool :=
   tbl.names.any Sum.isRight
 
 /-- **A checker of the first library, lifted to a sum** (a supplied checker keeps its statement over
-step A1's library): it reads the table's first-library roots; it knows the table only where the
+the extended library, step A5): it reads the table's first-library roots; it knows the table only where the
 table enables no root of the second library; its listing is not exact; its absence search is the
 supplied checker's, over the table's first-library roots, never exact (step A4, T9: a checker for
 one summand doesn't decide the sum's table). -/
@@ -943,24 +895,6 @@ theorem run_negSound (L : RuleLib) (tbl : Table L.Root) : NegSound (q.run L tbl)
 
 theorem run_coversRules (L : RuleLib) (tbl : Table L.Root) : NegCoversRules (q.run L tbl) :=
   coversRules_ofNegEv _
-
-/-- **C5, R1's evidence derived** (B14): for a table of NEG4's leaf roots, the evidence of step A1's
-library is R1's (`∃ n, n ∈ table ∧ AbsRuleN n …`). -/
-theorem tableEv_leaves (ns : List AbsName) (tbl : Table libA.Root)
-    (htbl : tbl.names = ns.map AbsName.toRoot) (ρ : Valuation) (v : Val a) :
-    q.tableEv libA tbl ρ v ↔ ∃ n, n ∈ ns ∧ AbsRuleN n (q.env 0 ρ) q.body := by
-  constructor
-  · rintro ⟨c, hc, h⟩
-    rw [htbl] at hc
-    obtain ⟨n, hn, hr⟩ := List.mem_map.mp hc
-    have hcl := Cleap.Bridge.AbsRules.eq_leaf_of_root hr.symm
-    subst hcl
-    exact ⟨n, hn, Cleap.Bridge.AbsRules.absRuleN_iff_admA.mpr h⟩
-  · rintro ⟨n, hn, h⟩
-    refine ⟨n.leaf, ?_, Cleap.Bridge.AbsRules.absRuleN_iff_admA.mp h⟩
-    show Cleap.Bridge.AbsRules.Cert.root n.leaf ∈ tbl.names
-    rw [htbl, Cleap.Bridge.AbsRules.leaf_root]
-    exact List.mem_map_of_mem hn
 
 /-! ### B10: the converse decoding law (C3) -/
 

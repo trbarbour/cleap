@@ -24,8 +24,9 @@ root**.
   (`rootCert?_iff`, C2).
 * **One summary per chain** (step R4.5, S10): `admCertS` and `rootCertS?` find the first false
   leading atom in one pass and inspect nothing more below it; they return what `admCert?` and
-  `rootCert?` return (`admCertS_eq`, `rootCertS?_eq`, A4 of step R4). They serve step A1's library
-  (`libAVChecker`, `libRootChecker`); the command's own search is step A4's (`AbsCases.findAtX`).
+  `rootCert?` return (`admCertS_eq`, `rootCertS?_eq`, A4 of step R4). They served step A1's library
+  (`libAVChecker`, `libRootChecker`, retired in step A5); the command's search is step A4's
+  (`AbsCases.findAtX`).
 * **The table search** (`searchT`, B5, C1): the roots of the table in order, the first that has a
   certificate. An empty result excludes every enabled root. **All names** (`listT`, B4, C2): every
   enabled root that has a certificate, with one checked tree each.
