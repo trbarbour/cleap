@@ -1,0 +1,5 @@
+List.filter.G: validated
+List.foldl.G: validated
+List.map.G: validated
+List.zip.L: validated
+List.zipWith.G: validated

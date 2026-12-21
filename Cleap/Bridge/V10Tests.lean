@@ -1912,11 +1912,29 @@ info: [Cleap.Bridge.V10Tests.coinsAt.summary, Cleap.Bridge.V10Tests.coinsAt.orig
 #logic_summary coinsAt
 
 /--
-error: #logic_summary: `Cleap.Bridge.V10Tests.letFn` hands the site [1] to a function value with no name here (a let-bound function, a function a call returns, a choice between functions): its callee is unknown, so no summary is emitted (step V16.3)
+info: [Cleap.Bridge.V10Tests.letFn.summary,
+ Cleap.Bridge.V10Tests.letFn.origins,
+ Cleap.Bridge.V10Tests.letFn.lam0.summary,
+ Cleap.Bridge.V10Tests.letFn.lam0.origins,
+ Cleap.Bridge.V10Tests.letFn.lam0.supply,
+ Cleap.Bridge.V10Tests.letFn.lam0.fn]
 -/
--- `letFn` applies a let-bound function: refused by name, nothing is added.
+-- `letFn` applies a let-bound function: since step V19.2 the lifter names it (the lambda the `let`
+-- binds, J2), so its summary is emitted.
 #guard_msgs in
 #logic_summary letFn
+
+/-- A function value bound by a pattern and applied: its receiver is unknown from the body (step
+V19.2, J5). -/
+@[logic] def headApp (fs : List (N → N)) (x : N) : N :=
+  match fs with
+  | [] => x
+  | f :: _ => f x
+
+/-- error: #logic_summary: `Cleap.Bridge.V10Tests.headApp` has no record: unknown receiver `head_1` (step V19.1) -/
+-- `headApp` applies a pattern-bound function: refused, naming the cause, and nothing is added.
+#guard_msgs in
+#logic_summary headApp
 
 /--
 info: [{ ident := [0], path := [0], kind := Cleap.Bridge.Regions.UseKind.delegate (Cleap.Bridge.Regions.Callee.self) },

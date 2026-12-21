@@ -714,14 +714,40 @@ An entry is a **delegation** (G5: the subregion `path ++ s` is handed to a calle
 Step V12's `CallSites` is derived (`Summary.callSites`). Identities are paths: a callee's entries,
 once its summary is placed under a delegation, extend the delegation's identity (`instantiate`). -/
 
+/-- **What a function value with no name of its own is (step V19.2, doc/TASK-V19.md J2–J5)**,
+found from the body alone: a lifted lambda of the unit (`lam i`, numbered in reading order, D27),
+the function a lifted function returns past its lambda group (`ret callee`, J4), a function-valued
+parameter (`param k`), a pattern-bound function value under a contract supplied at the use
+(`contract x`, J5), or a choice between two of these at the choice's own identifier digit
+(`choice n a b`, J3). Binary and directly recursive, so equality is decidable. -/
+inductive FnBase where
+  | lam (i : Nat)
+  | ret (callee : String)
+  | param (k : String)
+  | contract (binder : String)
+  | choice (site : Nat) (a b : FnBase)
+  deriving DecidableEq, Repr
+
+/-- **A function value applied at one of its arrows (Fable's ruling on V19, P2).** A lifted value
+of `k` arrows takes one supply per arrow (D27); `arrow` says which of them a use is handed to
+(`let g := f a; g b` hands `b`'s supply to arrow 1 of `f`). -/
+structure FnRef where
+  base : FnBase
+  arrow : Nat
+  deriving DecidableEq, Repr
+
 /-- Who receives a delegated subregion: the recursion's own level, a named function with a summary
-of its own, or a higher-order argument, whose summary is supplied where it is instantiated (G7). -/
+of its own, or a higher-order argument, whose summary is supplied where it is instantiated (G7);
+from step V19.2 also a function value with no name of its own (`value`, a typed `FnRef`: distinct
+by construction from every name and from every `rebasedName`, so no rendering is needed). -/
 inductive Callee where
   | self
   | fn (name : String)
   | param (name : String)
   /-- A higher-order argument already instantiated: its supplied summary follows in the summary. -/
   | resolved (name : String)
+  /-- A function value with no name of its own (step V19.2). -/
+  | value (r : FnRef)
   deriving DecidableEq, Repr
 
 /-- Delegation or local allocation (G5). -/
@@ -907,7 +933,7 @@ supplied summary must already have been instantiated, so it is never known here.
 def calleeKnown (env : SumEnv) : UseKind → Bool
   | .alloc | .delegate .self | .delegate (.resolved _) => true
   | .delegate (.fn g) => env.any (·.1 == .fn g)
-  | .delegate (.param _) => false
+  | .delegate (.param _) | .delegate (.value _) => false
 
 /-- One entry, instantiated: a delegation to a named function or a higher-order argument is
 followed by the callee's entries, their identities extending the delegation's (a named callee's
@@ -944,6 +970,9 @@ def instUse (env : SumEnv) (u : Use) : Except String Summary :=
             summary here ({repr v.kind})"
         | none => .ok ({ u with kind := .delegate (.resolved k) } ::
             cs.map fun v => { v with ident := u.ident ++ v.ident })
+  | .delegate (.value r) =>
+    .error s!"the function value {repr r} has no summary here: the record-guided validator \
+      checks it in its own scope (step V19.2)"
 
 /-- **G7. Instantiation**: each entry instantiated, then the identity check on the result. -/
 def instantiate (env : SumEnv) (sum : Summary) : Except String Summary := do
@@ -2340,6 +2369,7 @@ theorem instUse_spec {env : SumEnv} {u : Use} {part : Summary} (h : instUse env 
           · obtain ⟨v, hv, rfl⟩ := List.mem_map.mp hw
             have := List.find?_eq_none.mp hreach v hv
             exact .inr ⟨by rw [hk]; nofun, by simpa using this⟩
+  · cases h
 
 /-- **F1, the coarse lemma (V16.1).** What an instantiation covers at a supply is exactly what the
 summary it instantiates covers: a delegation covers its whole region, and every entry a callee
@@ -3626,6 +3656,7 @@ def kindText : UseKind → String
   | .delegate (.fn n) => s!"`{n}`"
   | .delegate (.param n) => s!"parameter `{n}`"
   | .delegate (.resolved n) => s!"resolved `{n}`"
+  | .delegate (.value r) => s!"function value {repr r}"
 
 /-- A summary's uses, for messages: subregion and receiver, identities left out. -/
 def usesText (s : Summary) : String :=
@@ -3696,6 +3727,486 @@ theorem validate_sound {r : Record} {occs : List Occ} (h : validate r occs = non
       ok_of_toBool h5⟩
 
 end V18
+
+/-! ## Step V19: function values with no name of their own (doc/TASK-V19.md)
+
+**J3, a choice between functions.** A use handed to a choice `choice n a b` is a use of exactly
+one alternative. The validator validates the body once per assignment of alternatives to the
+choices it names and accepts only if every assignment passes (Fable's ruling on V19, P5): the
+union is never bound, since both alternatives sit at the same path and would refuse each other. -/
+
+section V19
+
+/-- **A function value's reference renders injectively** (Fable's ruling on V19, P2). The
+reference is a constructor of its own, not a name in `Callee.fn`: two references are one callee
+exactly when they are equal, and no reference is a named callee, a parameter, a resolved argument
+or the recursion itself. -/
+theorem FnRef.render_injective :
+    Function.Injective Callee.value ∧ ∀ r : FnRef, ∀ n : String,
+      Callee.value r ≠ .fn n ∧ Callee.value r ≠ .param n ∧ Callee.value r ≠ .resolved n ∧
+      Callee.value r ≠ .self :=
+  ⟨fun _ _ h => Callee.value.inj h, fun _ _ => ⟨nofun, nofun, nofun, nofun⟩⟩
+
+/-- An assignment of alternatives to choices, by identifier digit: `true` the first. -/
+abbrev Assignment := List (Nat × Bool)
+
+/-- The choices a reference names, by digit. -/
+def FnBase.choices : FnBase → List Nat
+  | .choice n a b => n :: (a.choices ++ b.choices)
+  | _ => []
+
+/-- A reference under an assignment: each assigned choice replaced by its alternative. -/
+def FnBase.assign (σ : Assignment) : FnBase → FnBase
+  | .choice n a b => match σ.lookup n with
+    | some true => a.assign σ
+    | some false => b.assign σ
+    | none => .choice n (a.assign σ) (b.assign σ)
+  | x => x
+
+/-- A use's kind under an assignment. -/
+def UseKind.assign (σ : Assignment) : UseKind → UseKind
+  | .delegate (.value r) => .delegate (.value { r with base := r.base.assign σ })
+  | k => k
+
+/-- The choices a use's receiver names. -/
+def UseKind.choices : UseKind → List Nat
+  | .delegate (.value r) => r.base.choices
+  | _ => []
+
+def Use.assign (σ : Assignment) (u : Use) : Use := { u with kind := u.kind.assign σ }
+def Occ.assign (σ : Assignment) (o : Occ) : Occ := { o with kind := o.kind.assign σ }
+def Record.assign (σ : Assignment) (r : Record) : Record :=
+  { unit := r.unit.map (·.assign σ), lams := r.lams.map fun (i, s) => (i, s.map (·.assign σ)) }
+
+/-- An occurrence as a use (its identity is irrelevant to the choices it names). -/
+def occUse (o : Occ) : Use := { ident := [], path := o.path, kind := o.kind }
+
+/-- Every assignment of the digits `ns`. -/
+def assignments : List Nat → List Assignment
+  | [] => [[]]
+  | n :: ns => (assignments ns).flatMap fun σ => [(n, true) :: σ, (n, false) :: σ]
+
+/-- The distinct choices named by `us`. -/
+def choiceSitesOf (us : List Use) : List Nat := (us.flatMap (·.kind.choices)).eraseDups
+
+/-- How many assignments the validator would enumerate. -/
+def choiceCount (us : List Use) : Nat := 2 ^ (choiceSitesOf us).length
+
+/-- The assignments to enumerate, or `none` past 16 (then: no record, J3). -/
+def choiceAssignments (us : List Use) : Option (List Assignment) :=
+  if choiceCount us ≤ 16 then some (assignments (choiceSitesOf us)) else none
+
+theorem sum_map_two {α : Type} : ∀ l : List α, (l.map fun _ => 2).sum = 2 * l.length
+  | [] => rfl
+  | _ :: l => by simp only [List.map_cons, List.sum_cons, sum_map_two l, List.length_cons]; omega
+
+theorem length_assignments : ∀ ns : List Nat, (assignments ns).length = 2 ^ ns.length
+  | [] => rfl
+  | n :: ns => by
+    simp only [assignments, List.length_flatMap, List.length_cons, List.length_nil]
+    rw [sum_map_two, length_assignments ns, Nat.pow_succ, Nat.mul_comm]
+
+/-- Under an assignment that decides every choice a reference names, no choice is left. -/
+theorem choices_assign_nil {σ : Assignment} : ∀ {b : FnBase},
+    (∀ n ∈ b.choices, (σ.lookup n).isSome) → (b.assign σ).choices = []
+  | .lam _, _ | .ret _, _ | .param _, _ | .contract _, _ => rfl
+  | .choice n a b, h => by
+    have hn := h n (List.mem_cons_self ..)
+    have ha : ∀ m ∈ a.choices, (σ.lookup m).isSome := fun m hm =>
+      h m (List.mem_cons_of_mem _ (List.mem_append_left _ hm))
+    have hb : ∀ m ∈ b.choices, (σ.lookup m).isSome := fun m hm =>
+      h m (List.mem_cons_of_mem _ (List.mem_append_right _ hm))
+    simp only [FnBase.assign]
+    match hσ : σ.lookup n, hn with
+    | some true, _ => exact choices_assign_nil ha
+    | some false, _ => exact choices_assign_nil hb
+
+end V19
+
+/-! ## Step V19.4: the two properties a refusal's retirement would need (J7, J8)
+
+doc/TASK-V19.md J7, J8, D1, D2, after Fable's ruling (P8). Both are stated in general (`J7`,
+`J8`) and proved for one shape each; neither retires the production check G3 (J9).
+
+* **D1** (`recLS_J7`): the invocations of the one-recursive-call recursion are an inductive relation
+  `Invoked` indexed by constructor depth, one rule per equation of `recLS` (`Invoked.reaches` and `Invoked.nest`
+  tie it to `recLS`). The step at depth `k` receives exactly `deep k s` (`Invoked.supply`); re-entries
+  at the same supply are the same invocation continued (guard) or exclusive alternatives (choice,
+  hole), so a path has at most one invocation per depth (`Invoked.unique`); distinct depths get fresh
+  regions disjoint after rebasing, by `disj_paths` (`recLS_fresh_disj`).
+* **D2** (`caseL_j8`, `caseL_j8_regions`): any matcher with `IsCaseL` over `IsCaseG` (the generated
+  `q.M1.L`/`q.M1.G`, whose instances hold by `rfl`) is one match tree filled with its continuations,
+  by induction on the scrutinee with the fuel levels' equations eliminating a narrowed hole's lower
+  level; and, the continuations taking no supply, everything it exposes is the scrutinee's or one
+  leaf call's. This is a theorem about the matcher's definition, not a declaration that a consumer
+  is a matcher (`Cleap.Meta.LiftSummary.consumers`).
+-/
+
+open AllocRec (recLS StepS)
+open Cleap.Std (N)
+open AtomPairedGen (IsCaseG IsCaseL)
+
+section V19D1
+
+/-- **The output reached along a path** of decisions: the alternative index at each choice,
+through guards. -/
+inductive Reaches : KicsLean.N.L → List Nat → KicsLean.N.L → Prop
+  | refl (t : KicsLean.N.L) : Reaches t [] t
+  | alt {i : ID} {ars : List Nat} {alts : Nat → KicsLean.N.L} {j : Nat} {π : List Nat}
+      {t : KicsLean.N.L} : Reaches (alts j) π t → Reaches (.choice i ars alts) (j :: π) t
+  | guard {g : ID} {c : KicsLean.Constraint} {x : KicsLean.N.L} {π : List Nat} {t : KicsLean.N.L} :
+      Reaches x π t → Reaches (.guard g c x) π t
+
+/-- **Invocations of the one-recursive-call recursion** (`recLS`, step V19.4 D1). `Invoked n s x π k m s' p`:
+`recLS _ _ n s x`, on the decision path `π`, invokes its step at constructor depth `k`, at fuel `m`,
+supply `s'` and predecessor `p`. One rule per equation of `recLS`: a successor invokes the step
+(`here`) and recurs at `0 :: s` (`deeper`); a choice continues in the alternative the path picks
+(`alt`); a guard continues the same invocation (`guard`); a narrowed hole is a choice of `zero`
+(no invocation) and a successor at the same supply, one fuel level down (`hole`). -/
+inductive Invoked : Nat → List Nat → KicsLean.N.L → List Nat → Nat → Nat → List Nat → KicsLean.N.L → Prop
+  | here {n : Nat} {s : List Nat} {p : KicsLean.N.L} : Invoked n s (.succ p) [] 0 n s p
+  | deeper {n : Nat} {s : List Nat} {p : KicsLean.N.L} {π : List Nat} {k m : Nat} {s' : List Nat}
+      {p' : KicsLean.N.L} : Invoked n (0 :: s) p π k m s' p' → Invoked n s (.succ p) π (k + 1) m s' p'
+  | alt {n : Nat} {s : List Nat} {i : ID} {ars : List Nat} {alts : Nat → KicsLean.N.L} {j : Nat}
+      {π : List Nat} {k m : Nat} {s' : List Nat} {p : KicsLean.N.L} :
+      Invoked n s (alts j) π k m s' p → Invoked n s (.choice i ars alts) (j :: π) k m s' p
+  | guard {n : Nat} {s : List Nat} {g : ID} {c : KicsLean.Constraint} {x : KicsLean.N.L}
+      {π : List Nat} {k m : Nat} {s' : List Nat} {p : KicsLean.N.L} :
+      Invoked n s x π k m s' p → Invoked n s (.guard g c x) π k m s' p
+  | hole {n : Nat} {s : List Nat} {i : ID} {π : List Nat} {k m : Nat} {s' : List Nat}
+      {p : KicsLean.N.L} :
+      Invoked n s (.succ (.hole (.arg 0 i))) π k m s' p → Invoked (n + 1) s (.hole i) (1 :: π) k m s' p
+
+/-- **The step at depth `k` receives exactly `deep k s`.** -/
+theorem Invoked.supply {n : Nat} {s : List Nat} {x : KicsLean.N.L} {π : List Nat} {k m : Nat}
+    {s' : List Nat} {p : KicsLean.N.L} (h : Invoked n s x π k m s' p) : s' = deep k s := by
+  induction h with
+  | here => rfl
+  | deeper _ ih => exact ih
+  | alt _ ih => exact ih
+  | guard _ ih => exact ih
+  | hole _ ih => exact ih
+
+/-- The relation is `recLS`'s: an invocation at depth `0` is the step applied, reached along the
+path, to the predecessor and the recursive call at `0 :: s'`. -/
+theorem Invoked.reaches (tz : Nat → KicsLean.N.L) (st : StepS) {n : Nat} {s : List Nat}
+    {x : KicsLean.N.L} {π : List Nat} {k m : Nat} {s' : List Nat} {p : KicsLean.N.L}
+    (h : Invoked n s x π k m s' p) (hk : k = 0) :
+    Reaches (recLS tz st n s x) π (st m s' p (recLS tz st m (0 :: s') p)) := by
+  induction h with
+  | here => rw [AllocRec.recLS_succ]; exact .refl _
+  | deeper _ _ => cases hk
+  | alt _ ih => rw [AllocRec.recLS_choice]; exact .alt (ih hk)
+  | guard _ ih => rw [AllocRec.recLS_guard]; exact .guard (ih hk)
+  | hole _ ih => rw [AllocRec.recLS_hole]; exact .alt (j := 1) (ih hk)
+
+/-- An invocation at depth `k + 1` is an invocation at depth `k` of the recursive call that an
+invocation at depth `0` (on a prefix of the path) passes to its step. -/
+theorem Invoked.nest {n : Nat} {s : List Nat} {x : KicsLean.N.L} {π : List Nat} {k m : Nat}
+    {s' : List Nat} {p : KicsLean.N.L} (h : Invoked n s x π (k + 1) m s' p) :
+    ∃ π₀ π₁ m₀ s₀ p₀, π = π₀ ++ π₁ ∧ Invoked n s x π₀ 0 m₀ s₀ p₀ ∧ Invoked m₀ (0 :: s₀) p₀ π₁ k m s' p := by
+  generalize hk : k + 1 = k' at h
+  induction h generalizing k with
+  | here => cases hk
+  | deeper h' _ =>
+    cases hk; exact ⟨[], _, _, _, _, rfl, .here, h'⟩
+  | alt _ ih =>
+    obtain ⟨π₀, π₁, m₀, s₀, p₀, rfl, h₀, h₁⟩ := ih hk
+    exact ⟨_ :: π₀, π₁, m₀, s₀, p₀, rfl, .alt h₀, h₁⟩
+  | guard _ ih =>
+    obtain ⟨π₀, π₁, m₀, s₀, p₀, rfl, h₀, h₁⟩ := ih hk
+    exact ⟨π₀, π₁, m₀, s₀, p₀, rfl, .guard h₀, h₁⟩
+  | hole _ ih =>
+    obtain ⟨π₀, π₁, m₀, s₀, p₀, rfl, h₀, h₁⟩ := ih hk
+    exact ⟨1 :: π₀, π₁, m₀, s₀, p₀, rfl, .hole h₀, h₁⟩
+
+/-- **At most one invocation per depth on a path.** Two invocations at the same depth whose paths
+lie on one path (one a prefix of the other) are the same invocation: re-entries at the same
+supply (`guard`) continue it, and the others (`choice`, `hole`) are exclusive alternatives. -/
+theorem Invoked.unique {n : Nat} {s : List Nat} {x : KicsLean.N.L} {π₁ π₂ : List Nat} {k m₁ m₂ : Nat}
+    {s₁ s₂ : List Nat} {p₁ p₂ : KicsLean.N.L} (h₁ : Invoked n s x π₁ k m₁ s₁ p₁)
+    (h₂ : Invoked n s x π₂ k m₂ s₂ p₂) (hπ : π₁ <+: π₂) :
+    π₁ = π₂ ∧ m₁ = m₂ ∧ s₁ = s₂ ∧ p₁ = p₂ := by
+  induction h₁ generalizing π₂ m₂ s₂ p₂ with
+  | here => cases h₂ with
+    | here => exact ⟨rfl, rfl, rfl, rfl⟩
+  | deeper _ ih => cases h₂ with
+    | deeper h₂ => exact ih h₂ hπ
+  | alt _ ih => cases h₂ with
+    | alt h₂ =>
+      obtain ⟨t, ht⟩ := hπ
+      simp only [List.cons_append, List.cons.injEq] at ht
+      obtain ⟨rfl, ht⟩ := ht
+      obtain ⟨e, h⟩ := ih h₂ ⟨t, ht⟩
+      exact ⟨e ▸ rfl, h⟩
+  | guard _ ih => cases h₂ with
+    | guard h₂ => exact ih h₂ hπ
+  | hole _ ih => cases h₂ with
+    | hole h₂ =>
+      obtain ⟨t, ht⟩ := hπ
+      simp only [List.cons_append, List.cons.injEq] at ht
+      obtain ⟨e, h⟩ := ih h₂ ⟨t, ht.2⟩
+      exact ⟨e ▸ rfl, h⟩
+
+
+theorem deep_eq_replicate : ∀ (k : Nat) (s : List Nat), deep k s = List.replicate k 0 ++ s
+  | 0, _ => rfl
+  | k + 1, s => by
+    show deep k (0 :: s) = _
+    rw [deep_eq_replicate k, List.replicate_succ', List.append_assoc]; rfl
+
+/-- Fresh digits at two depths don't meet: below depth `k` the path is all zeros. -/
+theorem meets_fresh {a₁ a₂ k₁ k₂ : Nat} (ha₁ : a₁ ≠ 0) (ha₂ : a₂ ≠ 0) (hk : k₁ ≠ k₂) :
+    meets (a₁ :: List.replicate k₁ 0) (a₂ :: List.replicate k₂ 0) = false := by
+  have key : ∀ {a b k l : Nat}, a ≠ 0 → k ≠ l →
+      ¬ (a :: List.replicate k 0) <:+ (b :: List.replicate l 0) := by
+    intro a b k l ha hkl h
+    rcases List.suffix_cons_iff.mp h with e | h
+    · exact hkl (by simpa using congrArg List.length e)
+    · exact ha (List.eq_of_mem_replicate (h.subset List.mem_cons_self))
+  unfold meets
+  simp only [Bool.or_eq_false_iff, decide_eq_false_iff_not]
+  exact ⟨key ha₁ hk, key ha₂ (Ne.symm hk)⟩
+
+/-- **J7, stated in general** (doc/TASK-V19.md). `I s π k s'`: a recursion called at supply `s`
+invokes, on the decision path `π`, invocation `k` at supply `s'`; `A` are the digits under which
+an invocation allocates locally (its fresh region is `a :: s'`, `a ∈ A`). Two invocations on one
+path (one path a prefix of the other) are the same invocation, or receive fresh regions that are
+disjoint **after rebasing**: their supplies are `r₁ ++ s` and `r₂ ++ s`, and the relative regions
+are disjoint under every base `b`, not only the caller's `s`. -/
+def J7 (A : List Nat) (I : List Nat → List Nat → Nat → List Nat → Prop) : Prop :=
+  ∀ {s π₁ π₂ : List Nat} {k₁ k₂ : Nat} {s₁ s₂ : List Nat}, I s π₁ k₁ s₁ → I s π₂ k₂ s₂ →
+    π₁ <+: π₂ →
+    (π₁ = π₂ ∧ k₁ = k₂ ∧ s₁ = s₂) ∨
+    ∃ r₁ r₂ : List Nat, s₁ = r₁ ++ s ∧ s₂ = r₂ ++ s ∧ ∀ a₁ ∈ A, ∀ a₂ ∈ A, ∀ b : List Nat,
+      KicsLean.Disj (KicsLean.Region.under (a₁ :: r₁ ++ b)) (KicsLean.Region.under (a₂ :: r₂ ++ b))
+
+/-- The invocations of `recLS _ _ n _ x`, as `J7` reads them: the depth is the index. -/
+def recInv (n : Nat) (x : KicsLean.N.L) (s π : List Nat) (k : Nat) (s' : List Nat) : Prop :=
+  ∃ m p, Invoked n s x π k m s' p
+
+/-- **D1 (J7 for the one-recursive-call shape).** For every fuel and input, the invocations of
+`recLS` satisfy J7 for any step whose local digits exclude `0`, the recursive call's digit. -/
+theorem recLS_J7 {A : List Nat} (hA : 0 ∉ A) (n : Nat) (x : KicsLean.N.L) : J7 A (recInv n x) := by
+  intro s π₁ π₂ k₁ k₂ s₁ s₂ ⟨m₁, p₁, h₁⟩ ⟨m₂, p₂, h₂⟩ hπ
+  by_cases hk : k₁ = k₂
+  · subst hk
+    obtain ⟨e, -, e', -⟩ := Invoked.unique h₁ h₂ hπ
+    exact .inl ⟨e, rfl, e'⟩
+  · refine .inr ⟨List.replicate k₁ 0, List.replicate k₂ 0, ?_, ?_, ?_⟩
+    · rw [h₁.supply, deep_eq_replicate]
+    · rw [h₂.supply, deep_eq_replicate]
+    · intro a₁ ha₁ a₂ ha₂ b
+      exact disj_paths (meets_fresh (fun e => hA (e ▸ ha₁)) (fun e => hA (e ▸ ha₂)) hk) b
+
+/-- **D1, the step's allocations.** Under `StepLocal A st` (the step exposes only its result's,
+its predecessor's or `a :: s`, `a ∈ A`), two distinct invocations on one path allocate in
+disjoint regions, at every caller supply. -/
+theorem recLS_fresh_disj {A : List Nat} (hA : 0 ∉ A) {n : Nat} {s : List Nat} {x : KicsLean.N.L}
+    {π₁ π₂ : List Nat} {k₁ k₂ m₁ m₂ : Nat} {s₁ s₂ : List Nat} {p₁ p₂ : KicsLean.N.L}
+    (h₁ : Invoked n s x π₁ k₁ m₁ s₁ p₁) (h₂ : Invoked n s x π₂ k₂ m₂ s₂ p₂) (hπ : π₁ <+: π₂)
+    (hne : ¬ (π₁ = π₂ ∧ k₁ = k₂ ∧ m₁ = m₂ ∧ s₁ = s₂ ∧ p₁ = p₂)) {a₁ a₂ : Nat} (ha₁ : a₁ ∈ A)
+    (ha₂ : a₂ ∈ A) :
+    KicsLean.Disj (KicsLean.Region.under (a₁ :: s₁)) (KicsLean.Region.under (a₂ :: s₂)) := by
+  have hk : k₁ ≠ k₂ := by
+    rintro rfl
+    obtain ⟨e₁, e₂, e₃, e₄⟩ := Invoked.unique h₁ h₂ hπ
+    exact hne ⟨e₁, rfl, e₂, e₃, e₄⟩
+  rw [h₁.supply, h₂.supply, deep_eq_replicate, deep_eq_replicate]
+  exact disj_paths (meets_fresh (fun e => hA (e ▸ ha₁)) (fun e => hA (e ▸ ha₂)) hk) s
+
+end V19D1
+
+section V19D2
+
+/-- **A match tree** (step V19.4 D2): choices and guards over leaves; a leaf calls the nullary
+continuation (`call0`), the unary one on an argument fixed by the tree (`call1 y`), or none. -/
+inductive MatchTree where
+  | call0
+  | call1 (y : N.L)
+  | fail
+  | cut
+  | choice (i : ID) (ars : List Nat) (alts : Nat → MatchTree)
+  | guard (g : ID) (cn : KicsLean.Constraint) (t : MatchTree)
+
+/-- The tree with its leaves filled by the continuations. -/
+def MatchTree.fill (c : Unit → N.L) (c₁ : N.L → N.L) : MatchTree → N.L
+  | .call0 => c ()
+  | .call1 y => c₁ y
+  | .fail => .fail
+  | .cut => .cut
+  | .choice i ars alts => .choice i ars fun j => (alts j).fill c c₁
+  | .guard g cn t => .guard g cn (t.fill c c₁)
+
+/-- **J8, stated in general** (doc/TASK-V19.md). A matcher `M` (nullary and unary continuation,
+scrutinee) invokes at most one continuation on each path at `x`: its result is one match tree, the
+same for every pair of continuations, with the continuations at its leaves. A continuation's result
+is never inspected, and no continuation's argument depends on a continuation. -/
+def J8 (M : (Unit → N.L) → (N.L → N.L) → N.L → N.L) (x : N.L) : Prop :=
+  ∃ T : MatchTree, ∀ c c₁, M c c₁ x = T.fill c c₁
+
+/-- The match tree of a generated matcher at fuel `n` on `x`: the scrutinee's choices and guards,
+and a narrowed hole's two alternatives (`cut` at fuel `0`, the lower level's leaves above). -/
+def matchTree : Nat → N.L → MatchTree
+  | _, .zero => .call0
+  | _, .succ x => .call1 x
+  | n, .choice i ars alts => .choice i ars fun j => matchTree n (alts j)
+  | _, .fail => .fail
+  | 0, .hole i => .choice i [0, 1] fun | 0 => .cut | 1 => .cut | _ => .fail
+  | _ + 1, .hole i => .choice i [0, 1] fun
+      | 0 => .call0 | 1 => .call1 (.hole (.child 0 i)) | _ => .fail
+  | n, .guard g cn x => .guard g cn (matchTree n x)
+  | _, .cut => .cut
+
+
+/-- The lower level a matcher's fuel `n` hands to a narrowed hole. -/
+def lowerL (L : Nat → (Unit → N.L) → (N.L → N.L) → N.L → N.L) (c : Unit → N.L) (c₁ : N.L → N.L) :
+    Nat → N.L → N.L
+  | 0 => fun _ => KicsLean.NonDet.cut
+  | n + 1 => L n c c₁
+
+variable {L : Nat → (Unit → N.L) → (N.L → N.L) → N.L → N.L}
+  {G : (N.L → N.L) → Nat → (Unit → N.L) → (N.L → N.L) → N.L → N.L}
+
+theorem caseL_eq_lower (hL : IsCaseL L G) (n : Nat) (c : Unit → N.L) (c₁ : N.L → N.L) (x : N.L) :
+    L n c c₁ x = G (lowerL L c c₁ n) n c c₁ x := by
+  cases n
+  · exact hL.zero c c₁ x
+  · exact hL.succ _ c c₁ x
+
+theorem caseL_zero (hL : IsCaseL L G) (hG : IsCaseG G) (n : Nat) (c : Unit → N.L)
+    (c₁ : N.L → N.L) : L n c c₁ .zero = c () := by
+  rw [caseL_eq_lower hL]; exact hG.zero ..
+
+theorem caseL_succ (hL : IsCaseL L G) (hG : IsCaseG G) (n : Nat) (c : Unit → N.L)
+    (c₁ : N.L → N.L) (y : N.L) : L n c c₁ (.succ y) = c₁ y := by
+  rw [caseL_eq_lower hL]; exact hG.succ ..
+
+theorem matchTree_fill (hL : IsCaseL L G) (hG : IsCaseG G) (n : Nat) (c : Unit → N.L)
+    (c₁ : N.L → N.L) : ∀ x : N.L, G (lowerL L c c₁ n) n c c₁ x = (matchTree n x).fill c c₁
+  | .zero => by rw [hG.zero]; cases n <;> rfl
+  | .succ x => by rw [hG.succ]; cases n <;> rfl
+  | .choice i ars alts => by
+    rw [hG.choice]
+    have e : matchTree n (.choice i ars alts) = .choice i ars fun j => matchTree n (alts j) := by
+      cases n <;> rfl
+    rw [e]; show N.L.choice i ars _ = N.L.choice i ars _
+    congr 1; funext j; exact matchTree_fill hL hG n c c₁ (alts j)
+  | .fail => by rw [hG.fail]; cases n <;> rfl
+  | .hole i => by
+    rw [hG.hole]
+    cases n with
+    | zero =>
+      show N.L.choice i [0, 1] _ = N.L.choice i [0, 1] _
+      congr 1; funext j; rcases j with _ | _ | j <;> rfl
+    | succ n =>
+      show N.L.choice i [0, 1] _ = N.L.choice i [0, 1] _
+      congr 1; funext j
+      rcases j with _ | _ | j
+      · exact caseL_zero hL hG n c c₁
+      · exact caseL_succ hL hG n c c₁ _
+      · rfl
+  | .guard g cn x => by
+    rw [hG.guard]
+    have e : matchTree n (.guard g cn x) = .guard g cn (matchTree n x) := by cases n <;> rfl
+    rw [e]; show N.L.guard g cn _ = N.L.guard g cn _
+    rw [matchTree_fill hL hG n c c₁ x]
+  | .cut => by rw [hG.cut]; cases n <;> rfl
+
+/-- **D2 (J8 for the case-tree matcher on numbers).** Any matcher whose levels satisfy `IsCaseL`
+over a one-level matcher satisfying `IsCaseG` (the generated `q.M1.L`, `q.M1.G`, by `rfl`) invokes
+at most one continuation on each path, at every fuel and scrutinee: a narrowed hole's lower level
+is eliminated by the levels' equations, not left as an opaque leaf. -/
+theorem caseL_j8 (hL : IsCaseL L G) (hG : IsCaseG G) (n : Nat) (x : N.L) : J8 (L n) x :=
+  ⟨matchTree n x, fun c c₁ => by rw [caseL_eq_lower hL]; exact matchTree_fill hL hG n c c₁ x⟩
+
+/-! ### The region half of J8: the matcher allocates nothing -/
+
+/-- A choice of the tree's skeleton. -/
+inductive MatchTree.Node : MatchTree → ID → List Nat → Prop
+  | here {i : ID} {ars : List Nat} {alts : Nat → MatchTree} : Node (.choice i ars alts) i ars
+  | alt {i j : ID} {ars bs : List Nat} {alts : Nat → MatchTree} (k : Nat) :
+      Node (alts k) j bs → Node (.choice i ars alts) j bs
+  | guard {g j : ID} {cn : KicsLean.Constraint} {t : MatchTree} {bs : List Nat} :
+      Node t j bs → Node (.guard g cn t) j bs
+
+/-- A call at a leaf of the tree: `none` for the nullary continuation, `some y` for `c₁ y`. -/
+inductive MatchTree.Calls : MatchTree → Option N.L → Prop
+  | call0 : Calls .call0 none
+  | call1 {y : N.L} : Calls (.call1 y) (some y)
+  | alt {i : ID} {ars : List Nat} {alts : Nat → MatchTree} {o : Option N.L} (k : Nat) :
+      Calls (alts k) o → Calls (.choice i ars alts) o
+  | guard {g : ID} {cn : KicsLean.Constraint} {t : MatchTree} {o : Option N.L} :
+      Calls t o → Calls (.guard g cn t) o
+
+/-- The result of the call a leaf makes. -/
+def callOut (c : Unit → N.L) (c₁ : N.L → N.L) : Option N.L → N.L
+  | none => c ()
+  | some y => c₁ y
+
+/-- Everything a filled tree exposes is a choice of its skeleton or exposed by one leaf's call. -/
+theorem MatchTree.exposes (c : Unit → N.L) (c₁ : N.L → N.L) :
+    ∀ (T : MatchTree) {j : ID} {bs : List Nat}, Exposes (T.fill c c₁).toRef j bs →
+      T.Node j bs ∨ ∃ o, T.Calls o ∧ Exposes (callOut c c₁ o).toRef j bs
+  | .call0, _, _, h => .inr ⟨none, .call0, h⟩
+  | .call1 _, _, _, h => .inr ⟨some _, .call1, h⟩
+  | .fail, _, _, h => nomatch h
+  | .cut, _, _, h => nomatch h
+  | .choice i ars alts, j, bs, h => by
+    rcases Exposes.choice_inv h with ⟨rfl, rfl⟩ | ⟨k, hk⟩
+    · exact .inl .here
+    · rcases MatchTree.exposes c c₁ (alts k) hk with h' | ⟨o, ho, h'⟩
+      · exact .inl (.alt k h')
+      · exact .inr ⟨o, .alt k ho, h'⟩
+  | .guard g cn t, j, bs, h => by
+    cases h with
+    | guard h =>
+      rcases MatchTree.exposes c c₁ t h with h' | ⟨o, ho, h'⟩
+      · exact .inl (.guard h')
+      · exact .inr ⟨o, .guard ho, h'⟩
+
+/-- The skeleton of a matcher's match tree is the scrutinee's: its choices, guards and holes. -/
+theorem matchTree_node : ∀ (n : Nat) (x : N.L) {j : ID} {bs : List Nat},
+    (matchTree n x).Node j bs → Mentions x.toRef (rootOf j)
+  | n, .choice i ars alts, j, bs, h => by
+    have e : matchTree n (.choice i ars alts) = .choice i ars fun j => matchTree n (alts j) := by
+      cases n <;> rfl
+    rw [e] at h
+    cases h with
+    | here => exact .choice
+    | alt k h => exact .alt (k := k) (matchTree_node n (alts k) h)
+  | n, .guard g cn x, j, bs, h => by
+    have e : matchTree n (.guard g cn x) = .guard g cn (matchTree n x) := by cases n <;> rfl
+    rw [e] at h
+    cases h with
+    | guard h => exact .guard (matchTree_node n x h)
+  | 0, .hole i, j, bs, h => by
+    cases h with
+    | here => exact .hole
+    | alt k h => rcases k with _ | _ | k <;> cases h
+  | _ + 1, .hole i, j, bs, h => by
+    cases h with
+    | here => exact .hole
+    | alt k h => rcases k with _ | _ | k <;> cases h
+  | 0, .zero, _, _, h | _ + 1, .zero, _, _, h => nomatch h
+  | 0, .succ _, _, _, h | _ + 1, .succ _, _, _, h => nomatch h
+  | 0, .fail, _, _, h | _ + 1, .fail, _, _, h => nomatch h
+  | 0, .cut, _, _, h | _ + 1, .cut, _, _, h => nomatch h
+
+/-- **D2, the region half (second half of J8).** The continuations take no supply, so a generated
+matcher allocates nothing: every site it exposes is the scrutinee's (a choice, guard or hole of
+`x`) or exposed by the one continuation call at a leaf of its match tree. -/
+theorem caseL_j8_regions (hL : IsCaseL L G) (hG : IsCaseG G) (n : Nat) (c : Unit → N.L)
+    (c₁ : N.L → N.L) (x : N.L) {j : ID} {bs : List Nat} (h : Exposes (L n c c₁ x).toRef j bs) :
+    Mentions x.toRef (rootOf j) ∨
+      ∃ o, (matchTree n x).Calls o ∧ Exposes (callOut c c₁ o).toRef j bs := by
+  rw [caseL_eq_lower hL, matchTree_fill hL hG] at h
+  rcases MatchTree.exposes c c₁ _ h with h | h
+  · exact .inl (matchTree_node n x h)
+  · exact .inr h
+
+
+end V19D2
 
 end Regions
 

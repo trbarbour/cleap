@@ -1,0 +1,6 @@
+Cleap.Tests.CapsuleCount.boolZero.L: validated
+Cleap.Tests.CapsuleCount.callsFree.L: validated
+Cleap.Tests.CapsuleCount.nested.L: validated
+Cleap.Tests.CapsuleCount.pickFree.G: validated
+Cleap.Tests.CapsuleCount.unused.L: validated
+Cleap.Tests.CapsuleCount.unusedFree.L: validated

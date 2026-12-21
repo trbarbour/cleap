@@ -1,0 +1,9 @@
+Cleap.Tests.Rigid.coin.L: validated
+Cleap.Tests.Rigid.inClosure.L: validated
+Cleap.Tests.Rigid.onRigid.L: validated
+Cleap.Tests.Rigid.product.L: validated
+Cleap.Tests.Rigid.square.L: validated
+Cleap.Tests.Rigid.sumR.L: validated
+Cleap.Tests.Rigid.sumT.L: validated
+Cleap.Tests.Rigid.viaAlias.L: validated
+Cleap.Tests.Rigid.viaLocal.L: validated
