@@ -177,6 +177,7 @@ info: #logic_graph Cleap.Bridge.G7Client.pqN: public input p : N × N; private u
 observation: the result, of type N
 pqN.graph: the graph, relating each public input to the results it admits
 pqN.graph_iff: at the input p₁, p₂, the number v is in the graph exactly when p₁ ≤ v (on numbers: the private unknown is the result, removed by the one-point rule)
+pqN.exists_iff: at the input p₁, p₂, a result exists at every input (no guard bounds the private unknown from above); pqN.endpoint_mem: there the result p₁ is one
 -/
 #guard_msgs in
 #logic_graph pqN public p

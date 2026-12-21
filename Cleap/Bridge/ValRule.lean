@@ -78,84 +78,340 @@ def Pre.Holds {b : Ty} : Pre b → Val b → Prop
   | .point u, w => w = u
   | .any, _ => True
 
-/-- What the image reader learns in any context: nothing is a preimage (`outside`), anything may
-be (`any`), or the variable `x` holds the value `w` in every environment deriving the output. -/
-inductive ImgRes (Δ : Ctx) where
-  | outside
+/-- **Why a value is outside the image** (step M4.1, X2): every total result is at least `n`
+(`below n`), or the one total result is `w` (`only w`). It is the evidence a reply renders;
+`img?_out` proves it. -/
+inductive OutWhy : Ty → Type where
+  | below (n : Nat) : OutWhy .nat
+  | only {c : Ty} (w : Val c) : OutWhy c
+  deriving DecidableEq
+
+/-- Whether a value is one the bound admits. -/
+def OutWhy.Admits : {c : Ty} → OutWhy c → Val c → Prop
+  | _, .below n, w => ∃ k, w = Val.ofNat k ∧ n ≤ k
+  | _, .only u, w => w = u
+
+/-- The bound one successor up. -/
+def OutWhy.succ : OutWhy .nat → OutWhy .nat
+  | .below n => .below (n + 1)
+  | .only u => .only (.succ u)
+
+/-- The bound `n` successors up (an offset by the number `n`). -/
+def OutWhy.plus : Nat → OutWhy .nat → OutWhy .nat
+  | 0, o => o
+  | n + 1, o => (OutWhy.plus n o).succ
+
+theorem num_ofNat : ∀ k : Nat, (Val.ofNat k).num? = some k
+  | 0 => rfl
+  | k + 1 => by show Option.map (· + 1) _ = _; rw [num_ofNat k]; rfl
+
+theorem ofNat_inj {a b : Nat} (h : Val.ofNat a = Val.ofNat b) : a = b := by
+  have := congrArg Val.num? h
+  rw [num_ofNat, num_ofNat] at this
+  exact Option.some.inj this
+
+theorem eq_ofNat_of_num : ∀ {w : Val .nat} {n : Nat}, w.num? = some n → w = Val.ofNat n := by
+  intro w
+  induction w using Cleap.Source.Val.nat_ind with
+  | bot => intro n h; cases h
+  | nzero => intro n h; cases h; rfl
+  | succ u ih =>
+    intro n h
+    change Option.map (· + 1) u.num? = some n at h
+    cases hu : u.num? with
+    | none => rw [hu] at h; cases h
+    | some m =>
+      rw [hu] at h; cases h
+      rw [ih hu]; rfl
+
+theorem OutWhy.admits_succ : ∀ (o : OutWhy .nat) (w : Val .nat), o.succ.Admits (.succ w) ↔ o.Admits w
+  | .below n, w => by
+    show (∃ k, Val.succ w = Val.ofNat k ∧ n + 1 ≤ k) ↔ ∃ k, w = Val.ofNat k ∧ n ≤ k
+    constructor
+    · rintro ⟨k, hk, hn⟩
+      cases k with
+      | zero => cases hk
+      | succ k => exact ⟨k, Cleap.Source.Val.succ.inj hk, Nat.le_of_succ_le_succ hn⟩
+    · rintro ⟨k, rfl, hn⟩; exact ⟨k + 1, rfl, Nat.succ_le_succ hn⟩
+  | .only u, w => ⟨Cleap.Source.Val.succ.inj, congrArg _⟩
+
+theorem OutWhy.admits_plus (o : OutWhy .nat) :
+    ∀ (n a : Nat), (o.plus n).Admits (Val.ofNat (n + a)) ↔ o.Admits (Val.ofNat a)
+  | 0, a => by rw [Nat.zero_add]; rfl
+  | n + 1, a => by
+    rw [Nat.add_right_comm n 1 a]
+    exact (OutWhy.admits_succ (o.plus n) _).trans (OutWhy.admits_plus o n a)
+
+/-- What the image reader learns in any context: nothing is a preimage (`outside`, with the
+evidence why), anything may be (`any`), or the variable `x` holds the value `w` in every
+environment deriving the output. -/
+inductive ImgRes (Δ : Ctx) (c : Ty) where
+  | outside (why : OutWhy c)
   | any
-  | var {c : Ty} (x : Var Δ c) (w : Val c)
+  | var {c' : Ty} (x : Var Δ c') (w : Val c')
 
 /-- What an `ImgRes` says about an environment. -/
-def ImgRes.Holds {Δ : Ctx} (σ : Env Δ) : ImgRes Δ → Prop
-  | .outside => False
+def ImgRes.Holds {Δ : Ctx} {c : Ty} (σ : Env Δ) : ImgRes Δ c → Prop
+  | .outside _ => False
   | .any => True
   | .var x w => w = σ.get x
 
-/-- **The image reader** (S5, S7): the result read through its guards, in the grammar
-`R ::= variable | zero | succ R`, against the requested value. A successor at zero is outside; a
-constant other than the value is outside; a successor at a successor peels one; `none` where the
-shape is not read. Structural on the term, so it reduces in the kernel. -/
-def img? {Δ : Ctx} : {c : Ty} → Tm Δ c → Val c → Option (ImgRes Δ)
-  | _, .guard _ e, v => img? e v
-  | _, .var x, v => some (.var x v)
-  | _, .nzero, v => some (if v = .nzero then .any else .outside)
-  | _, .succ e, .succ v => img? e v
-  | _, .succ _, .nzero => some .outside
+/-- A reading one successor up. -/
+def ImgRes.succ {Δ : Ctx} : ImgRes Δ .nat → ImgRes Δ .nat
+  | .outside o => .outside o.succ
+  | r => r
+
+/-- A reading `n` successors up. -/
+def ImgRes.plus {Δ : Ctx} (n : Nat) : ImgRes Δ .nat → ImgRes Δ .nat
+  | .outside o => .outside (o.plus n)
+  | r => r
+
+/-- **The public values the reader may use** (step M4.3, X7): `some` at a public variable, with
+its value in the request's environment; `none` at the private binder. -/
+abbrev Pub (Δ : Ctx) : Type := (c : Ty) → Var Δ c → Option (Val c)
+
+/-- A lookup agrees with an environment. -/
+def Pub.OK {Δ : Ctx} (σ : Env Δ) (pub : Pub Δ) : Prop :=
+  ∀ (c : Ty) (x : Var Δ c) (w : Val c), pub c x = some w → σ.get x = w
+
+/-- **The image reader** (S5, S7; steps M4.1, M4.3): the result read through its guards, in the
+grammar `R ::= variable | zero | succ R | R + public variable`, against the requested value.
+A successor at zero is outside; a constant, or a public variable, other than the value is outside;
+a successor at a successor peels one (U3's shift law); the offset `R + x` by a public variable
+holding the numeral `n` (`Tm.add R (var x)`, recursion on `R`) puts a numeral below `n` outside and
+peels `n` from the others (X7: the offset law with a public `k`; its applicability, the base being
+a public variable, is the lookup's `some`; its decision, at numerals, the rest). `Tm.addM` (the
+mutant whose step drops the successor) and `y + y` (the base is the private binder) are not read.
+`none` where the shape is not read. Structural on the term, so it reduces in the kernel. -/
+def img? {Δ : Ctx} (pub : Pub Δ) : {c : Ty} → Tm Δ c → Val c → Option (ImgRes Δ c)
+  | _, .guard _ e, v => img? pub e v
+  | _, .var x, v => some (match pub _ x with
+    | some w => if v = w then .any else .outside (.only w)
+    | none => .var x v)
+  | _, .nzero, v => some (if v = .nzero then .any else .outside (.only .nzero))
+  | _, .succ e, .succ v => (img? pub e v).map ImgRes.succ
+  | _, .succ _, .nzero => some (.outside (.below 1))
+  | _, .recNat e₁ (.var x) (.succ (.var .here)), v =>
+    match pub .nat x with
+    | some w => match w.num?, v.num? with
+      | some n, some m =>
+        if m < n then some (.outside (.below n))
+        else (img? pub e₁ (Val.ofNat (m - n))).map (ImgRes.plus n)
+      | _, _ => none
+    | none => none
   | _, _, _ => none
+
+/-- **The evidence of `outside` is checked** (step M4.1, X2): the requested value violates the
+bound, and every total value the term derives satisfies it. -/
+theorem img?_out {Δ : Ctx} (pub : Pub Δ) {c : Ty} (t : Tm Δ c) (v : Val c) :
+    ∀ (σ : Env Δ), pub.OK σ → ∀ (o : OutWhy c), img? pub t v = some (.outside o) →
+      ¬ o.Admits v ∧ ∀ w, Total w → Derives σ t w → o.Admits w := by
+  fun_induction img? pub t v with
+  | case1 Δ pub c' g e v ih =>
+    intro σ hp o h
+    obtain ⟨h1, h2⟩ := ih σ hp o h
+    refine ⟨h1, fun w hw hd => ?_⟩
+    rcases Derives.guard_iff.mp hd with rfl | ⟨_, he⟩
+    · exact nomatch hw
+    · exact h2 w hw he
+  | case2 Δ pub c' x v =>
+    intro σ hp o h
+    split at h
+    · rename_i w hx
+      split at h
+      · cases h
+      · rename_i hne
+        cases h
+        exact ⟨hne, fun w' hw hd => (hw.le_eq (Derives.var_iff.mp hd)).trans (hp _ x w hx)⟩
+    · cases h
+  | case3 Δ pub v =>
+    intro σ hp o h
+    split at h
+    · cases h
+    · rename_i hne
+      cases h
+      exact ⟨hne, fun w hw hd => hw.le_eq (Derives.nzero_iff.mp hd)⟩
+  | case4 Δ pub e v ih =>
+    intro σ hp o h
+    cases hr : img? pub e v with
+    | none => rw [hr] at h; cases h
+    | some r =>
+      rw [hr] at h
+      cases r with
+      | outside o' =>
+        cases h
+        obtain ⟨h1, h2⟩ := ih σ hp o' hr
+        refine ⟨fun ha => h1 ((OutWhy.admits_succ o' v).mp ha), fun w hw hd => ?_⟩
+        rcases Derives.succ_iff.mp hd with rfl | ⟨w', rfl, he⟩
+        · exact nomatch hw
+        · exact (OutWhy.admits_succ o' w').mpr (h2 w' (Total.succ_iff.mp hw) he)
+      | any => cases h
+      | var _ _ => cases h
+  | case5 Δ pub e =>
+    intro σ hp o h
+    cases h
+    refine ⟨fun ⟨k, hk, hn⟩ => ?_, fun w hw hd => ?_⟩
+    · cases k with
+      | zero => exact Nat.not_succ_le_zero 0 hn
+      | succ k => cases hk
+    · rcases Derives.succ_iff.mp hd with rfl | ⟨w', rfl, he⟩
+      · exact nomatch hw
+      · obtain ⟨k, rfl⟩ := (Total.succ_iff.mp hw).exists_ofNat
+        exact ⟨k + 1, rfl, Nat.succ_le_succ (Nat.zero_le k)⟩
+  | case6 Δ pub e₁ x v w hx n m hm hn hlt =>
+    intro σ hp o h
+    cases h
+    refine ⟨fun ⟨k, hk, hk'⟩ => ?_, fun w' hw hd => ?_⟩
+    · rw [eq_ofNat_of_num hm] at hk
+      have := ofNat_inj hk
+      subst this
+      exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le hlt hk')
+    · obtain ⟨a, b, -, hb, rfl⟩ := Cleap.Source.Recursion.add_total hd hw
+      have e1 : Val.ofNat b = w :=
+        ((Total.ofNat b).le_eq (Derives.var_iff.mp hb)).trans (hp _ x w hx)
+      rw [eq_ofNat_of_num hn] at e1
+      have := ofNat_inj e1
+      subst this
+      exact ⟨b + a, rfl, Nat.le_add_right b a⟩
+  | case7 Δ pub e₁ x v w hx n m hm hn hlt ih =>
+    intro σ hp o h
+    cases hr : img? pub e₁ (Val.ofNat (m - n)) with
+    | none => rw [hr] at h; cases h
+    | some r =>
+      rw [hr] at h
+      cases r with
+      | outside o' =>
+        cases h
+        obtain ⟨h1, h2⟩ := ih σ hp o' hr
+        have hv : v = Val.ofNat (n + (m - n)) := by
+          rw [eq_ofNat_of_num hm, Nat.add_sub_of_le (Nat.le_of_not_lt hlt)]
+        refine ⟨fun ha => h1 ((OutWhy.admits_plus o' n (m - n)).mp (hv ▸ ha)), fun w' hw hd => ?_⟩
+        obtain ⟨a, b, ha, hb, rfl⟩ := Cleap.Source.Recursion.add_total hd hw
+        have e1 : Val.ofNat b = w :=
+          ((Total.ofNat b).le_eq (Derives.var_iff.mp hb)).trans (hp _ x w hx)
+        rw [eq_ofNat_of_num hn] at e1
+        have := ofNat_inj e1
+        subst this
+        exact (OutWhy.admits_plus o' b a).mpr (h2 _ (Total.ofNat a) ha)
+      | any => cases h
+      | var _ _ => cases h
+  | case8 => intro σ hp o h; cases h
+  | case9 => intro σ hp o h; cases h
+  | case10 => intro σ hp o h; cases h
+
+/-- **A variable read by the image reader holds the value** at a total derived value. -/
+theorem img?_var {Δ : Ctx} (pub : Pub Δ) {c : Ty} (t : Tm Δ c) (v : Val c) :
+    ∀ (σ : Env Δ), pub.OK σ → ∀ {c' : Ty} (x : Var Δ c') (w : Val c'), img? pub t v = some (.var x w) →
+      Total v → Derives σ t v → w = σ.get x := by
+  fun_induction img? pub t v with
+  | case1 Δ pub c' g e v ih =>
+    intro σ hp _ x w h hv hd
+    rcases Derives.guard_iff.mp hd with rfl | ⟨_, he⟩
+    · exact nomatch hv
+    · exact ih σ hp x w h hv he
+  | case2 Δ pub c' y v =>
+    intro σ _ _ x w h hv hd
+    split at h
+    · split at h <;> cases h
+    · cases h; exact hv.le_eq (Derives.var_iff.mp hd)
+  | case3 Δ pub v =>
+    intro σ _ _ x w h
+    split at h <;> cases h
+  | case4 Δ pub e v ih =>
+    intro σ hp _ x w h hv hd
+    rcases Derives.succ_iff.mp hd with h0 | ⟨v', h', he⟩
+    · cases h0
+    · cases h'
+      cases hr : img? pub e v with
+      | none => rw [hr] at h; cases h
+      | some r =>
+        rw [hr] at h
+        cases r with
+        | outside _ => cases h
+        | any => cases h
+        | var _ _ => cases h; exact ih σ hp x w hr (Total.succ_iff.mp hv) he
+  | case5 => intro σ _ _ x w h; cases h
+  | case6 => intro σ _ _ x w h; cases h
+  | case7 Δ pub e₁ y v w' hx n m hm hn hlt ih =>
+    intro σ hp _ x w h hv hd
+    obtain ⟨a, b, ha, hb, hab⟩ := Cleap.Source.Recursion.add_total hd hv
+    have hb' : b = n := by
+      have e1 := ((Total.ofNat b).le_eq (Derives.var_iff.mp hb)).trans (hp _ y w' hx)
+      rw [eq_ofNat_of_num hn] at e1
+      exact ofNat_inj e1
+    have hma : m - n = a := by
+      rw [eq_ofNat_of_num hm] at hab
+      have := ofNat_inj hab
+      rw [this, hb']
+      exact Nat.add_sub_cancel_left n a
+    cases hr : img? pub e₁ (Val.ofNat (m - n)) with
+    | none => rw [hr] at h; cases h
+    | some r =>
+      rw [hr] at h
+      cases r with
+      | outside _ => cases h
+      | any => cases h
+      | var _ _ => cases h; exact ih σ hp x w hr (Total.ofNat _) (hma ▸ ha)
+  | case8 => intro σ _ _ x w h; cases h
+  | case9 => intro σ _ _ x w h; cases h
+  | case10 => intro σ _ _ x w h; cases h
 
 /-- **The image reader is sound**: at a total derived value, what it reads holds of the
 environment (a derived value is below the variable's, and equal at a total value). -/
-theorem img?_sound {Δ : Ctx} (σ : Env Δ) {c : Ty} (t : Tm Δ c) :
-    ∀ {v : Val c} {r : ImgRes Δ}, img? t v = some r → Total v → Derives σ t v → r.Holds σ := by
-  induction t with
-  | guard _ e _ ih =>
-    intro v r h hv hd
-    rcases Derives.guard_iff.mp hd with rfl | ⟨_, he⟩
-    · exact nomatch hv
-    · exact ih σ h hv he
-  | var x =>
-    intro v r h hv hd
-    cases h; exact hv.le_eq (Derives.var_iff.mp hd)
-  | nzero =>
-    intro v r h hv hd
-    have : v = .nzero := hv.le_eq (Derives.nzero_iff.mp hd)
-    subst this; cases h; trivial
-  | succ e ih =>
-    intro v r h hv hd
-    rcases Derives.succ_iff.mp hd with rfl | ⟨v', rfl, he⟩
-    · exact nomatch hv
-    · exact ih σ h (Total.succ_iff.mp hv) he
-  | _ => intro v r h; simp [img?] at h
+theorem img?_sound {Δ : Ctx} {σ : Env Δ} {pub : Pub Δ} (hp : pub.OK σ) {c : Ty} (t : Tm Δ c)
+    {v : Val c} {r : ImgRes Δ c} (h : img? pub t v = some r) (hv : Total v) (hd : Derives σ t v) :
+    r.Holds σ :=
+  match r, h with
+  | .outside o, h =>
+    (img?_out pub t v σ hp o h).1 ((img?_out pub t v σ hp o h).2 v hv hd)
+  | .any, _ => trivial
+  | .var x w, h => img?_var pub t v σ hp x w h hv hd
+
+/-- The public values of `ρ` under the private binder. -/
+def pubOf {Γ : Ctx} {b : Ty} (ρ : Env Γ) : Pub (b :: Γ)
+  | _, .here => none
+  | _, .there x => some (ρ.get x)
+
+theorem pubOf_ok {Γ : Ctx} {b : Ty} (ρ : Env Γ) (u : Val b) : (pubOf ρ).OK (Env.cons u ρ)
+  | _, .here, _, h => nomatch h
+  | _, .there _, _, h => Option.some.inj h
+
+/-- The public values of a whole environment (a body with no private binder, step M4.2). -/
+def pubAll {Γ : Ctx} (ρ : Env Γ) : Pub Γ := fun _ x => some (ρ.get x)
+
+theorem pubAll_ok {Γ : Ctx} (ρ : Env Γ) : (pubAll ρ).OK ρ := fun _ _ _ h => Option.some.inj h
 
 /-- A variable of `b :: Γ` read at output `v`: the private binder gets the point `v`; a public
-variable says nothing (`any`) where it holds `v`, and puts `v` outside otherwise. -/
+variable says nothing (`any`) where it holds `v`, and puts `v` outside otherwise (the reader
+decides public variables itself since step M4.3; this case stays for a lookup that leaves one
+open). -/
 def varPre {Γ : Ctx} {b c : Ty} (ρ : Env Γ) : Var (b :: Γ) c → Val c → Pre b
   | .here, v => .point v
   | .there x, v => if v = ρ.get x then .any else .outside
 
-/-- The reader's result under the private binder `y : b`, with the public environment `ρ`. -/
-def ImgRes.pre {Γ : Ctx} {b : Ty} (ρ : Env Γ) : ImgRes (b :: Γ) → Pre b
-  | .outside => .outside
+/-- What a reading says about the private binder. -/
+def ImgRes.pre {Γ : Ctx} {b c : Ty} (ρ : Env Γ) : ImgRes (b :: Γ) c → Pre b
+  | .outside _ => .outside
   | .any => .any
   | .var x w => varPre ρ x w
 
 /-- **The image rule's reading** of the body `t` under `let y := free`, at the value `v`. -/
 def pre? {Γ : Ctx} {b c : Ty} (ρ : Env Γ) (t : Tm (b :: Γ) c) (v : Val c) : Option (Pre b) :=
-  (img? t v).map (ImgRes.pre ρ)
+  (img? (pubOf ρ) t v).map (ImgRes.pre ρ)
 
 /-- **A2's core**: every preimage `u` of a total requested value satisfies what `pre?` reads. -/
 theorem pre?_sound {Γ : Ctx} {b c : Ty} {ρ : Env Γ} {u : Val b} (t : Tm (b :: Γ) c) {v : Val c}
     {p : Pre b} (h : pre? ρ t v = some p) (hv : Total v) (hd : Derives (Env.cons u ρ) t v) :
     p.Holds u := by
   unfold pre? at h
-  cases hr : img? t v with
+  cases hr : img? (pubOf ρ) t v with
   | none => rw [hr] at h; cases h
   | some r =>
     rw [hr] at h
     cases h
-    have hh := img?_sound (Env.cons u ρ) t hr hv hd
+    have hh := img?_sound (pubOf_ok ρ u) t hr hv hd
     cases r with
-    | outside => exact hh
+    | outside _ => exact hh
     | any => trivial
     | var x w =>
       cases x with
@@ -164,20 +420,29 @@ theorem pre?_sound {Γ : Ctx} {b c : Ty} {ρ : Env Γ} {u : Val b} (t : Tm (b ::
         have hw : w = ρ.get x := hh
         simp [ImgRes.pre, varPre, hw, Pre.Holds]
 
+/-- Whether a variable is public under one private binder. -/
+def isThere {Γ : Ctx} {b : Ty} : (c : Ty) → Var (b :: Γ) c → Bool
+  | _, .here => false
+  | _, .there _ => true
+
 /-- The shape the image reader reads, whatever the value: a result in the grammar
-`R ::= y | public variable | zero | succ R` behind guards. -/
-def resShape {Δ : Ctx} {c : Ty} : Tm Δ c → Bool
-  | .guard _ e => resShape e
+`R ::= y | public variable | zero | succ R | R + public variable` behind guards (`isPub` says
+which variables are public: the base of an offset must be one). -/
+def resShape {Δ : Ctx} (isPub : (c : Ty) → Var Δ c → Bool) {c : Ty} : Tm Δ c → Bool
+  | .guard _ e => resShape isPub e
   | .var _ => true
   | .nzero => true
-  | .succ e => resShape e
+  | .succ e => resShape isPub e
+  | .recNat e₁ (.var x) (.succ (.var .here)) => isPub _ x && resShape isPub e₁
   | _ => false
 
 /-- Whether the value rules read the body at all: `let y := free; guards; R` with `R` in the
-grammar (`#logic_neg_table` refuses value roots by name otherwise). -/
+grammar, or (step M4.2) a body with no private binder in the grammar (`#logic_neg_table` refuses
+value roots by name otherwise). -/
 def readsImage {Γ : Ctx} {a : Ty} : Tm Γ a → Bool
-  | .let_ .free t => resShape t
-  | _ => false
+  | .let_ .free t => resShape isThere t
+  | e => resShape (fun _ _ => true) e
+
 
 /-- **The value guard** (Q7; generalised in step R4, S5/S6): `let y := free; guards; R`, where
 the image reader fixes the preimage `y := u` of the requested value (`pre?` gives `point u`) and an
@@ -205,12 +470,27 @@ theorem valGuard_excl {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {v : Val a
     · cases h
   · cases h
 
-/-- **Outside the image** (step R4, S5-S7): `let y := free; guards; R` where the image reader
-finds that no value of `y` gives the requested value (`pre?` gives `outside`): a successor at
-zero, or a constant or public variable other than the value. -/
+/-- Whether a reading is `outside`. -/
+def ImgRes.isOutside {Δ : Ctx} {c : Ty} : Option (ImgRes Δ c) → Bool
+  | some (.outside _) => true
+  | _ => false
+
+theorem ImgRes.isOutside_iff {Δ : Ctx} {c : Ty} {r : Option (ImgRes Δ c)} :
+    ImgRes.isOutside r = true ↔ ∃ o, r = some (.outside o) := by
+  constructor
+  · intro h
+    match r, h with
+    | some (.outside o), _ => exact ⟨o, rfl⟩
+  · rintro ⟨o, rfl⟩; rfl
+
+/-- **Outside the image** (step R4, S5-S7; step M4.2, X4): `let y := free; guards; R` where the
+image reader finds that no value of `y` gives the requested value: a successor at zero, a constant
+or public variable other than the value, or a value below a public offset. Since step M4.2 also a
+body with no private binder in the grammar (REPORT-R4 P1): a public variable other than the value
+excludes it. -/
 def outImage {Γ : Ctx} {a : Ty} (ρ : Env Γ) : Tm Γ a → Val a → Bool
-  | .let_ .free t, v => pre? ρ t v == some .outside
-  | _, _ => false
+  | .let_ .free t, v => ImgRes.isOutside (img? (pubOf ρ) t v)
+  | e, v => ImgRes.isOutside (img? (pubAll ρ) e v)
 
 /-- **A2 of step R4**: a value outside the image is excluded (when total). -/
 theorem outImage_excl {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {v : Val a}
@@ -220,9 +500,217 @@ theorem outImage_excl {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {v : Val a
   split at h
   · rename_i b t
     obtain ⟨w, -, hw⟩ := Derives.let_iff.mp hd
-    have hp : pre? ρ t v = some .outside := beq_iff_eq.mp h
-    exact pre?_sound t hp hv hw
-  · cases h
+    obtain ⟨o, ho⟩ := ImgRes.isOutside_iff.mp h
+    exact img?_sound (pubOf_ok ρ w) t ho hv hw
+  · obtain ⟨o, ho⟩ := ImgRes.isOutside_iff.mp h
+    exact img?_sound (pubAll_ok ρ) e ho hv hd
+
+/-! ## The reason of a value exclusion, as data (step M4.1, X2, X3)
+
+A reply renders its content from the evidence: no preimage, with the checked bound on the image
+(`OutWhy`, `img?_out`), or the one preimage with the first guard that fails at it, as the atom with
+its environment's values. The kind is data (`Reason.kind`), so tests compare kinds, never text.
+`reason` agrees with the two rules (`reason_noPreimage_iff`, `reason_preimageFails`,
+`preimageFails_of_valGuard`): it reads the same reader. -/
+
+/-- An atom `Σ cᵢ · xᵢ + k rel 0` at an environment: each coefficient with its variable's value
+(`none` where the variable is not a total number). -/
+structure AtomAt where
+  rel : Cleap.Source.Rel
+  terms : List (Int × Option Nat)
+  k : Int
+  deriving DecidableEq, Repr
+
+/-- The atom at `σ`. -/
+def atomAt {Δ : Ctx} (σ : Env Δ) (rel : Cleap.Source.Rel) (ts : List (Int × Var Δ .nat)) (k : Int) :
+    AtomAt :=
+  ⟨rel, ts.map fun p => (p.1, (σ.get p.2).num?), k⟩
+
+/-- The first false atom of the guard chain, with its position (counted from `i`). -/
+def chainFail? {Δ : Ctx} {τ : Ty} (σ : Env Δ) : Tm Δ τ → Nat → Option (Nat × AtomAt)
+  | .guard (.atom rel ts k) e, i =>
+    if atomFalse σ rel ts k then some (i, atomAt σ rel ts k) else chainFail? σ e (i + 1)
+  | .guard _ e, i => chainFail? σ e (i + 1)
+  | _, _ => none
+
+/-- **The first false atom is found exactly when some atom is false.** -/
+theorem chainFail?_isSome {Δ : Ctx} {τ : Ty} (σ : Env Δ) (t : Tm Δ τ) (i : Nat) :
+    (chainFail? σ t i).isSome = chainFalse σ t := by
+  fun_induction chainFail? σ t i <;> simp_all [chainFalse]
+
+/-- The kind of a reason (X3): "no preimage", or "the one preimage fails guard g". -/
+inductive ReasonKind where
+  | noPreimage
+  | preimageFails
+  deriving DecidableEq, Repr
+
+/-- **The reason of a value exclusion** (X2, X3). -/
+inductive Reason where
+  /-- No value of the private unknown gives the value: the bound on the image it violates. -/
+  | noPreimage {c : Ty} (why : OutWhy c)
+  /-- The one preimage `u` (every preimage is `u`: `pre?_sound`) fails guard `guard` (counted
+  from 1 along the chain), the atom `atom` at the environment with `y := u`. -/
+  | preimageFails {b : Ty} (u : Val b) (guard : Nat) (atom : AtomAt)
+  deriving DecidableEq
+
+/-- The kind of a reason, as data. -/
+def Reason.kind : Reason → ReasonKind
+  | .noPreimage _ => .noPreimage
+  | .preimageFails .. => .preimageFails
+
+/-- The failing guard's position, if any. -/
+def Reason.guard? : Reason → Option Nat
+  | .noPreimage _ => none
+  | .preimageFails _ g _ => some g
+
+/-- **The reason of a value exclusion**, read by the rules' own reader. -/
+def reason {Γ : Ctx} {a : Ty} (ρ : Env Γ) : Tm Γ a → Val a → Option Reason
+  | .let_ .free t, v =>
+    match img? (pubOf ρ) t v with
+    | some (.outside o) => some (.noPreimage o)
+    | some r =>
+      match r.pre ρ with
+      | .point u => (chainFail? (.cons u ρ) t 1).map fun p => .preimageFails u p.1 p.2
+      | _ => none
+    | none => none
+  | e, v =>
+    match img? (pubAll ρ) e v with
+    | some (.outside o) => some (.noPreimage o)
+    | _ => none
+
+/-- The text of a coefficient times a value (`?` where the value is not a total number). -/
+def AtomAt.termText (p : Int × Option Nat) : String :=
+  let v := match p.2 with
+    | some n => toString n
+    | none => "?"
+  if p.1 = 1 then v else if p.1 = -1 then s!"-{v}" else s!"{p.1}*{v}"
+
+/-- **The text of an atom at an environment**: `Σ cᵢ · vᵢ + k rel 0`, with its sum. -/
+def AtomAt.render (a : AtomAt) : String :=
+  let ts := a.terms.map AtomAt.termText
+  let body := match ts with
+    | [] => "0"
+    | t :: rest => rest.foldl (fun (acc s : String) =>
+        if s.startsWith "-" then s!"{acc} - {s.drop 1}" else s!"{acc} + {s}") t
+  let kTxt := if a.k > 0 then s!" + {a.k}" else if a.k < 0 then s!" - {a.k.natAbs}" else ""
+  let rel := match a.rel with
+    | .le => "≤"
+    | .eq => "="
+  let sum : Option Int := a.terms.foldr (fun p acc => match p.2, acc with
+    | some n, some s => some (p.1 * n + s)
+    | _, _ => none) (some 0)
+  let sumTxt := match sum with
+    | some s => s!" (the sum is {s + a.k})"
+    | none => " (a variable is not a total number)"
+  s!"{body}{kTxt} {rel} 0{sumTxt}"
+
+/-- The text of a value below the image's bound `n`. -/
+def textBelow (n : Nat) : String :=
+  s!"no preimage: every result at this input is at least {n}"
+
+/-- The text of a value other than the one result `w`. -/
+def textOnly (w : String) : String :=
+  s!"no preimage: the one result at this input is {w}"
+
+/-- The text of a preimage failing a guard. -/
+def textFails (u : String) (g : Nat) (atom : String) : String :=
+  s!"the one preimage {u} of the private unknown fails guard {g}: {atom} is false"
+
+/-- **The text of a reason** (X2, X3), from its evidence. `#logic_neg_show` renders the same
+templates from the reason it reads by reduction. -/
+def Reason.render : Reason → String
+  | .noPreimage (.below n) => textBelow n
+  | .noPreimage (.only w) => textOnly (Cleap.Bridge.NegTable.valText w)
+  | .preimageFails u g a => textFails (Cleap.Bridge.NegTable.valText u) g a.render
+
+open Cleap.Bridge.NegTable (OutcomeG Explained Request Inp NegQuery Table) in
+/-- The reason of a value request's outcome, from its request (what `#logic_neg_show` reads). -/
+def outcomeReason {Γ : Ctx} {a : Ty} {L : RuleLib} {ck : TableChecker L} {q : NegQuery Γ a}
+    {tbl : Table L.Root} {req : Request q.body}
+    (_ : OutcomeG q req.input (Explained ck q tbl req)) : Option Reason :=
+  reason (Inp.env req.input) q.body req.v
+
+/-- **Agreement with `outsideImage`**: the reason is "no preimage" exactly when that rule applies. -/
+theorem reason_noPreimage_iff {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) (v : Val a) :
+    (reason ρ e v).map Reason.kind = some .noPreimage ↔ outImage ρ e v = true := by
+  unfold reason outImage
+  split
+  · rename_i b t
+    cases img? (pubOf ρ) t v with
+    | none => simp [ImgRes.isOutside]
+    | some r =>
+      cases r with
+      | outside o => simp [ImgRes.isOutside, Reason.kind]
+      | any => simp [ImgRes.isOutside, ImgRes.pre]
+      | var x w =>
+        simp only [ImgRes.isOutside]
+        split
+        · cases chainFail? _ t 1 <;> simp [Reason.kind]
+        · simp
+  · cases img? (pubAll ρ) e v with
+    | none => simp [ImgRes.isOutside]
+    | some r => cases r <;> simp [ImgRes.isOutside, Reason.kind]
+
+/-- **Agreement with `valueGuard`**: a reason "the one preimage fails" is one where that rule applies,
+and `outsideImage` does not. -/
+theorem reason_preimageFails {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) (v : Val a)
+    (h : (reason ρ e v).map Reason.kind = some .preimageFails) :
+    valGuard ρ e v = true ∧ outImage ρ e v = false := by
+  unfold reason at h
+  unfold valGuard outImage
+  split at h
+  · rename_i b t
+    simp only [pre?]
+    cases hr : img? (pubOf ρ) t v with
+    | none => rw [hr] at h; cases h
+    | some r =>
+      rw [hr] at h
+      cases r with
+      | outside o => simp [Reason.kind] at h
+      | any => simp [ImgRes.pre] at h
+      | var x w =>
+        simp only [Option.map, ImgRes.isOutside, and_true] at h ⊢
+        cases hp : ImgRes.pre ρ (.var x w) with
+        | point u =>
+          simp only [hp] at h ⊢
+          rw [← chainFail?_isSome _ t 1]
+          cases hc : chainFail? (Env.cons u ρ) t 1 <;> simp_all
+        | outside => simp [hp] at h
+        | any => simp [hp] at h
+  · split at h
+    · simp [Reason.kind] at h
+    · simp at h
+
+/-- **Agreement with `valueGuard`, converse**: where the value guard applies and `outsideImage`
+does not, the reason is "the one preimage fails". -/
+theorem preimageFails_of_valGuard {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) (v : Val a)
+    (h : valGuard ρ e v = true) (h' : outImage ρ e v = false) :
+    (reason ρ e v).map Reason.kind = some .preimageFails := by
+  unfold reason
+  unfold valGuard outImage at *
+  split
+  · rename_i b t
+    simp only [pre?] at h h'
+    cases hr : img? (pubOf ρ) t v with
+    | none => rw [hr] at h; cases h
+    | some r =>
+      rw [hr] at h h'
+      cases r with
+      | outside o => simp [ImgRes.isOutside] at h'
+      | any => simp [ImgRes.pre] at h
+      | var x w =>
+        simp only [Option.map] at h ⊢
+        cases hp : ImgRes.pre ρ (.var x w) with
+        | point u =>
+          simp only [hp] at h ⊢
+          rw [← chainFail?_isSome _ t 1] at h
+          cases hc : chainFail? (Env.cons u ρ) t 1 <;> simp_all [Reason.kind]
+        | outside => simp [hp] at h
+        | any => simp [hp] at h
+  · rename_i hne
+    split at h
+    · exact absurd rfl (hne _ _)
+    · cases h
 
 /-- The one root of the value library. -/
 inductive ValRoot where

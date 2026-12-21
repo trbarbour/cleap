@@ -47,26 +47,69 @@ theorem derives_of_lead {Γ : Ctx} {a : Ty} {σ : Env Γ} {v : Val a} :
   | .guard .free _, _, hd | .guard (.eq ..) _, _, hd | .guard (.guard ..) _, _, hd
   | .guard (.recNat ..) _, _, hd => hd
 
-/-- A result in the grammar `R ::= variable | zero | succ R`, evaluated. -/
-def resVal {Δ : Ctx} (σ : Env Δ) : {c : Ty} → Tm Δ c → Option (Val c)
+/-- Whether a variable is public under the one private binder (the base of an offset must be). -/
+def isThere {Γ : Ctx} {b : Ty} : (c : Ty) → Var (b :: Γ) c → Bool
+  | _, .here => false
+  | _, .there _ => true
+
+/-- A result in the grammar `R ::= variable | zero | succ R | R + x`, evaluated; `R + x` (step M4.3,
+X7: `Tm.add R (var x)`) only for a variable `isPub` accepts and only at numerals (`none` otherwise,
+never a guess). -/
+def resVal {Δ : Ctx} (isPub : (c : Ty) → Var Δ c → Bool) (σ : Env Δ) : {c : Ty} → Tm Δ c → Option (Val c)
   | _, .var x => some (σ.get x)
   | _, .nzero => some .nzero
-  | _, .succ e => (resVal σ e).map .succ
+  | _, .succ e => (resVal isPub σ e).map .succ
+  | _, .recNat e₁ (.var x) (.succ (.var .here)) =>
+    if isPub _ x then
+      match (resVal isPub σ e₁).bind Val.num?, (σ.get x).num? with
+      | some a, some b => some (Val.ofNat (b + a))
+      | _, _ => none
+    else none
   | _, _ => none
 
-theorem resVal_derives {Δ : Ctx} {σ : Env Δ} {c : Ty} (t : Tm Δ c) :
-    ∀ {w : Val c}, resVal σ t = some w → Derives σ t w := by
+theorem resVal_derives {Δ : Ctx} {isPub : (c : Ty) → Var Δ c → Bool} {σ : Env Δ} {c : Ty} (t : Tm Δ c) :
+    ∀ {w : Val c}, resVal isPub σ t = some w → Derives σ t w := by
   induction t with
   | var x => intro w h; cases h; exact Derives.var_iff.mpr (Le.refl _)
   | nzero => intro w h; cases h; exact Derives.nzero_iff.mpr (Le.refl _)
   | succ e ih =>
     intro w h
-    cases he : resVal σ e with
+    cases he : resVal isPub σ e with
     | none => simp [resVal, he] at h
     | some w' =>
       simp only [resVal, he, Option.map_some, Option.some.injEq] at h
       subst h
       exact Derives.succ_iff.mpr (.inr ⟨w', rfl, ih he⟩)
+  | recNat s z f ihs _ _ =>
+    cases f with
+    | succ g =>
+      cases g with
+      | var y =>
+        cases y with
+        | here =>
+          cases z with
+          | var x =>
+            intro w h
+            simp only [resVal] at h
+            split at h
+            · split at h
+              · rename_i a b hs hx
+                cases h
+                cases hr : resVal isPub σ s with
+                | none => rw [hr] at hs; cases hs
+                | some u =>
+                  rw [hr] at hs
+                  have hu := PairSound.eq_ofNat_of_num? hs
+                  subst hu
+                  have hb := PairSound.eq_ofNat_of_num? hx
+                  exact Cleap.Source.Recursion.add_derives (ihs hr)
+                    (Derives.var_iff.mpr (hb ▸ Le.refl _))
+              · cases h
+            · cases h
+          | _ => intro w h; simp [resVal] at h
+        | there _ => intro w h; simp [resVal] at h
+      | _ => intro w h; simp [resVal] at h
+    | _ => intro w h; simp [resVal] at h
   | _ => intro w h; simp [resVal] at h
 
 /-- **What the selection law gives** at the environment `ρ` (S8): a witness found by the lower
@@ -104,7 +147,7 @@ def law {Γ : Ctx} {a : Ty} (ρ : Env Γ) : (e : Tm Γ a) → Outcome ρ e
     | some bs =>
       if he : (Lin.meetAll bs).isEmpty = true then .empty (empty_excl hb he)
       else
-        match hr : resVal (.cons (Val.ofNat (Lin.meetAll bs).lo) ρ) (afterLead body) with
+        match hr : resVal isThere (.cons (Val.ofNat (Lin.meetAll bs).lo) ρ) (afterLead body) with
         | none => .noLaw
         | some w =>
           if ht : isTotal w = true then
@@ -168,19 +211,20 @@ theorem bounds_ok {Γ : Ctx} (ρ : Env Γ) :
     obtain ⟨bs, hbs⟩ := bounds_ok ρ h.2
     exact ⟨b :: bs, by simp only [bounds, hb, hbs]⟩
 
-/-- A result in the grammar, syntactically. -/
-def pureRes {Δ : Ctx} {c : Ty} : Tm Δ c → Bool
+/-- A result in the grammar, syntactically (an offset's base a variable `isPub` accepts). -/
+def pureRes {Δ : Ctx} (isPub : (c : Ty) → Var Δ c → Bool) {c : Ty} : Tm Δ c → Bool
   | .var _ => true
   | .nzero => true
-  | .succ e => pureRes e
+  | .succ e => pureRes isPub e
+  | .recNat e₁ (.var x) (.succ (.var .here)) => isPub _ x && pureRes isPub e₁
   | _ => false
 
 theorem envTotal_get {Δ : Ctx} : ∀ {σ : Env Δ} {c : Ty} (x : Var Δ c), EnvTotal σ → Total (σ.get x)
   | .cons _ _, _, .here, h => h.1
   | .cons _ _, _, .there x, h => envTotal_get x h.2
 
-theorem resVal_total {Δ : Ctx} {σ : Env Δ} (hσ : EnvTotal σ) {c : Ty} (t : Tm Δ c) :
-    pureRes t = true → ∃ w, resVal σ t = some w ∧ Total w := by
+theorem resVal_total {Δ : Ctx} {isPub : (c : Ty) → Var Δ c → Bool} {σ : Env Δ} (hσ : EnvTotal σ)
+    {c : Ty} (t : Tm Δ c) : pureRes isPub t = true → ∃ w, resVal isPub σ t = some w ∧ Total w := by
   induction t with
   | var x => intro _; exact ⟨_, rfl, envTotal_get x hσ⟩
   | nzero => intro _; exact ⟨_, rfl, .nzero⟩
@@ -188,12 +232,32 @@ theorem resVal_total {Δ : Ctx} {σ : Env Δ} (hσ : EnvTotal σ) {c : Ty} (t : 
     intro h
     obtain ⟨w, hw, ht⟩ := ih hσ h
     exact ⟨.succ w, by simp only [resVal, hw, Option.map_some], .succ ht⟩
+  | recNat s z f ihs _ _ =>
+    cases f with
+    | succ g =>
+      cases g with
+      | var y =>
+        cases y with
+        | here =>
+          cases z with
+          | var x =>
+            intro h
+            simp only [pureRes, Bool.and_eq_true] at h
+            obtain ⟨w, hw, ht⟩ := ihs hσ h.2
+            obtain ⟨a, rfl⟩ := ht.exists_ofNat
+            obtain ⟨b, hb⟩ := (envTotal_get x hσ).exists_ofNat
+            refine ⟨Val.ofNat (b + a), ?_, Total.ofNat _⟩
+            simp only [resVal, h.1, if_true, hw, Option.bind_some, PairSound.num?_ofNat, hb]
+          | _ => intro h; simp [pureRes] at h
+        | there _ => intro h; simp [pureRes] at h
+      | _ => intro h; simp [pureRes] at h
+    | _ => intro h; simp [pureRes] at h
   | _ => intro h; simp [pureRes] at h
 
 /-- **Where the law applies** (syntactic): `let y := free` over a number, leading atoms the
 translation accepts, then a result in the grammar. -/
 def applies {Γ : Ctx} {a : Ty} : Tm Γ a → Bool
-  | .let_ (a := .nat) .free body => (leadAtoms body).all atomOk && pureRes (afterLead body)
+  | .let_ (a := .nat) .free body => (leadAtoms body).all atomOk && pureRes isThere (afterLead body)
   | _ => false
 
 /-- Whether an outcome is `noLaw`. -/
