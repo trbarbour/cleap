@@ -368,9 +368,9 @@ open Cleap.Bridge.NegTable (RootSearch) in
 /-- **The search by root of `libXV`** (T3): the extended library's search, then the value guard's,
 as the second summand. -/
 def rsXV (P : Cleap.Bridge.AbsCases.Proposer) (hints : List Cleap.Bridge.AbsCases.CertX := [])
-    (two : Option (PLift (Cleap.Bridge.AbsCases.SupportTwo P)) := none) :
+    (two : Option (PLift (Cleap.Bridge.AbsCases.SupportTwo P)) := none) (share : Bool := true) :
     RootSearch libXV :=
-  (Cleap.Bridge.AbsCases.rsX P hints two).sum valRootChecker.toSearch
+  (Cleap.Bridge.AbsCases.rsX P hints two share).sum valRootChecker.toSearch
 
 /-- **The checker of `#logic_neg_table`** (step A4, T5): the sum's search by root, with the proposer
 of pairs; exact at an input where every enabled root's search is (the value guard always; the

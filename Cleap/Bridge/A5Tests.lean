@@ -9,6 +9,8 @@ input through `TableChecker.gaps`/`absGaps` (laws `gaps_spec`, `absGaps_spec`), 
 them with the checker's name (`NegTable.Gaps`).
 
 * **T2** (Z2). Three necessary rows: the reply names `freeN` as inexact here. Two rows: no such line.
+* **A5.4** (Z5, H2, T5). The private-result mismatch, minimised; the typed reason; the graph's verdict.
+* **T6** (Z6). The leading-atom summary on and off: the replies are equal, as data.
 * **T3** (Z3). A table with a root removed answers a weaker question: it is never reported as
   absence. A hint is a candidate, checked like any other.
 
@@ -202,6 +204,127 @@ cuts of the round, beside the outcome: none
 #guard_msgs in
 #logic_neg_show badHint.replyAny anyB runBad
 
+/-! ## A5.4: the private-result mismatch, minimised (Z5, H2, T5)
+
+The minimal case: one case split on the private `y`, returning the public input (`pubR`) or the
+private scrutinee (`privR`, `privS`). The lifter reads the scrutinee inside its branch as the
+constructor (`privR.L` passes `fun _ => N.L.zero`, `privS.L` passes `n.succ`), `source%` as the
+variable; so the prediction of `#logic_pairing` differs from the program. Both are right against the
+graph: refining the case preserves its meaning (`Cleap.Source.refineCase_iff`). The limit is
+recorded with a typed reason (`Cleap.Source.PairingLimit.scrutineeInBranch`, found by
+`Cleap.Source.findLimit` before prediction); Fable's ruling (option (a)). -/
+
+section Z5
+
+open Cleap.Source (Derives Total Le Val Var refineCase refineCase_iff findLimit PairingLimit CaseBranch)
+
+/-- Returns the public input in both branches: paired. -/
+@[logic] def pubR : N := let x : N := free; let y : N := free;
+  match y with | .zero => x | .succ w => atom!(w ≤ x) &> x
+/-- Returns the private scrutinee in the zero branch. -/
+@[logic] def privR : N := let x : N := free; let y : N := free;
+  match y with | .zero => y | .succ w => atom!(w ≤ x) &> x
+/-- Returns the private scrutinee in the successor branch. -/
+@[logic] def privS : N := let x : N := free; let y : N := free;
+  match y with | .zero => x | .succ w => atom!(w ≤ x) &> y
+/-- The successor branch's binder shadows the scrutinee's name: the branch reads the predecessor,
+not the scrutinee. -/
+@[logic] def shadowR : N := let x : N := free; let y : N := free;
+  match y with | .zero => x | .succ y => atom!(y ≤ x) &> x
+
+#guard_msgs (drop info) in
+#logic_graph pubR public x
+#guard_msgs (drop info) in
+#logic_graph shadowR public x
+
+/--
+error: #logic_pairing: the case at [1, 1] inspects a variable that its zero branch reads (`Cleap.Source.PairingLimit.scrutineeInBranch`, step A5 Z5): the lifted program reads the scrutinee there as the constructor, the source term as the variable; the two have one meaning (`Cleap.Source.refineCase_iff`), but the generated pairing has no rule for the refinement
+-/
+#guard_msgs in
+#logic_graph privR public x
+
+/--
+error: #logic_pairing: the case at [1, 1] inspects a variable that its successor branch reads (`Cleap.Source.PairingLimit.scrutineeInBranch`, step A5 Z5): the lifted program reads the scrutinee there as the constructor, the source term as the variable; the two have one meaning (`Cleap.Source.refineCase_iff`), but the generated pairing has no rule for the refinement
+-/
+#guard_msgs in
+#logic_graph privS public x
+
+/-- **T5, the typed reason**, on the constructor: `privR`'s zero branch and `privS`'s successor
+branch read the scrutinee of the case at `[1, 1]` (under the two `let`s); `pubR` and `shadowR` don't. -/
+theorem t5_limit :
+    findLimit (source% privR) [] = some (.scrutineeInBranch [1, 1] .zero) ∧
+    findLimit (source% privS) [] = some (.scrutineeInBranch [1, 1] .succ) ∧
+    findLimit (source% pubR) [] = none ∧
+    findLimit (source% shadowR) [] = none := by
+  refine ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
+
+/-- The successor branch: `atom!(w ≤ x) &> x`, `w` innermost, `y`, then the public `x`. -/
+def succBr : Tm [.nat, .nat, .nat] .nat :=
+  .guard (.atom .le [(1, .here), (-1, .there (.there .here))] 0) (.var (.there (.there .here)))
+def bodyPriv : Tm [.nat] .nat := .let_ .free (.caseNat (.var .here) (.var .here) succBr)
+def bodyPub : Tm [.nat] .nat := .let_ .free (.caseNat (.var .here) (.var (.there .here)) succBr)
+
+theorem succBr_iff {n : Nat} {u w : Val .nat} {v : Val .nat} (hv : Total v) :
+    Derives (.cons w (.cons u (.cons (Val.ofNat n) .nil))) succBr v →  v = Val.ofNat n := by
+  intro h
+  rcases Derives.guard_iff.mp h with h | ⟨_, hx⟩
+  · exact absurd h hv.ne_bot
+  · exact Total.le_eq hv (Derives.var_iff.mp hx)
+
+theorem succBr_zero (n : Nat) (u : Val .nat) :
+    Derives (.cons .nzero (.cons u (.cons (Val.ofNat n) .nil))) succBr (Val.ofNat n) := by
+  refine Derives.guard_iff.mpr (.inr ⟨Derives.atom_one_iff.mpr ⟨-(n : Int), ?_, ?_⟩,
+    Derives.var_iff.mpr (Le.refl _)⟩)
+  · simp only [Cleap.Source.linVal, Cleap.Source.Env.get, Cleap.Source.Val.num?, Cleap.Source.Checked.num_ofNat]
+    congr 1; omega
+  · show decide (-(n : Int) + 0 ≤ 0) = true
+    exact decide_eq_true (by omega)
+
+/-- **H2, the graph's verdict for `privR`**, at the source level: at a total public input `n`, the
+total results are `0` and `n`. It does not cover the lifted program `privR.L`: no pairing exists for
+it, so the lifted side stays unproved. -/
+theorem h2_priv (n : Nat) {v : Val .nat} (hv : Total v) :
+    Derives (.cons (Val.ofNat n) .nil) bodyPriv v ↔ v = .nzero ∨ v = Val.ofNat n := by
+  constructor
+  · intro h
+    obtain ⟨u, _, hc⟩ := Derives.let_iff.mp h
+    rcases Derives.caseNat_iff.mp hc with h | ⟨hs, hz⟩ | ⟨w, _, hf⟩
+    · exact absurd h hv.ne_bot
+    · have hu : Val.nzero = u := Total.le_eq .nzero (Derives.var_iff.mp hs)
+      exact .inl (Total.le_eq hv (hu ▸ Derives.var_iff.mp hz))
+    · exact .inr (succBr_iff hv hf)
+  · rintro (rfl | rfl)
+    · exact Derives.let_iff.mpr ⟨.nzero, Derives.free_iff.mpr trivial, Derives.caseNat_iff.mpr
+        (.inr (.inl ⟨Derives.var_iff.mpr (Le.refl _), Derives.var_iff.mpr (Le.refl _)⟩))⟩
+    · exact Derives.let_iff.mpr ⟨.succ .nzero, Derives.free_iff.mpr trivial, Derives.caseNat_iff.mpr
+        (.inr (.inr ⟨.nzero, Derives.var_iff.mpr (Le.refl _), succBr_zero n _⟩))⟩
+
+/-- **H2 for `pubR`**: at a total public input `n`, the only total result is `n`. -/
+theorem h2_pub (n : Nat) {v : Val .nat} (hv : Total v) :
+    Derives (.cons (Val.ofNat n) .nil) bodyPub v ↔ v = Val.ofNat n := by
+  constructor
+  · intro h
+    obtain ⟨u, _, hc⟩ := Derives.let_iff.mp h
+    rcases Derives.caseNat_iff.mp hc with h | ⟨_, hz⟩ | ⟨w, _, hf⟩
+    · exact absurd h hv.ne_bot
+    · exact Total.le_eq hv (Derives.var_iff.mp hz)
+    · exact succBr_iff hv hf
+  · rintro rfl
+    exact Derives.let_iff.mpr ⟨.nzero, Derives.free_iff.mpr trivial, Derives.caseNat_iff.mpr
+      (.inr (.inl ⟨Derives.var_iff.mpr (Le.refl _), Derives.var_iff.mpr (Le.refl _)⟩))⟩
+/-- The bodies are the source terms of the declarations, under the public `let`. -/
+theorem src_bodies : source% privR = .let_ .free bodyPriv ∧ source% pubR = .let_ .free bodyPub :=
+  ⟨rfl, rfl⟩
+
+/-- **T5, both routes for `privR`**: the source reading (`var y` in the branch) and the lifter's (the
+case refined in its branches, `refineCase`) derive the same values at every environment. -/
+theorem t5_routes {ρ : Cleap.Source.Env [.nat, .nat]} {v : Val .nat} :
+    Derives ρ (.caseNat (.var .here) (.var .here) succBr) v ↔
+      Derives ρ (refineCase .here (.var .here) succBr) v :=
+  refineCase_iff _ _ _
+
+end Z5
+
 /-! ## T4: R3's compatibility tests on the extended library, compared as data (Z4)
 
 R3's tests that used the older library (`libAV`, `libAVChecker`, `libA`) run on the extended library
@@ -260,6 +383,90 @@ theorem h1_data :
 
 end T4
 
+/-! ## T6: the leading-atom summary on and off (Z6)
+
+`rsX … share` takes the subproofs of its candidates from `proposeS` (one summary of the leading
+atoms per proposal call) when `share`, from `propose` otherwise; `checkX` replays every candidate
+without the summary. `findAtXS_eq` proves the two searches equal; here the replies of the two
+checkers are compared as data, listing included, on inputs where the summary is read: chains of
+guards all true, with a false atom late, under a choice, a pair and a binding with a case split. -/
+
+section T6
+
+open Cleap.Source (Rel Var)
+
+/-- The checker with the summary (the command's default) and without it. -/
+def ckOn : TableChecker libXV := .ofRootSearch (rsXV pairProposer [] pairTwo true)
+def ckOff : TableChecker libXV := .ofRootSearch (rsXV pairProposer [] pairTwo false)
+
+/-- Every root of the extended library and the value rules. -/
+def tblAllV : Table libXV.Root :=
+  ⟨RootX.all.map .inl ++ Cleap.Bridge.ValRule.ValRoot.all.map .inr, by decide⟩
+/-- The roots whose candidates take subproofs from the proposal. -/
+def tblSub : Table libXV.Root :=
+  ⟨[.inl .guardBody, .inl .choice, .inl .pairFst, .inl .pairSnd, .inl .letCases, .inl .caseSucc], by decide⟩
+
+/-- A chain of guards `x + k ≤ 0` on the one variable, then `tail`. -/
+def chainT (ks : List Int) (tail : Tm [.nat] .nat) : Tm [.nat] .nat :=
+  ks.foldr (fun k e => .guard (.atom .le [(1, .here)] k) e) tail
+
+/-- `x = 3`. -/
+def ρ3 : Env [.nat] := .cons (.ofNat 3) .nil
+
+/-- All true, then failure. -/
+def c1 : Tm [.nat] .nat := chainT [-9, -8, -7, -6, -5, -4, -3] .failed
+/-- A false atom (`3 - 2 ≤ 0`) at the end of the chain. -/
+def c2 : Tm [.nat] .nat := chainT [-9, -8, -7, -6, -5, -4, -2] (.var .here)
+/-- All true, then the variable: no certificate. -/
+def c3 : Tm [.nat] .nat := chainT [-9, -8, -7, -6, -5, -4, -3] (.var .here)
+/-- A choice of two chains. -/
+def c4 : Tm [.nat] .nat := .choice c1 c2
+/-- A pair of chains. -/
+def c5 : Tm [.nat] (.pair .nat .nat) := .pair c3 c2
+/-- A private unknown split by cases, a chain in each branch. -/
+def c6 : Tm [.nat] .nat :=
+  .let_ .free (.caseNat (.var .here)
+    (.guard (.atom .le [(1, .there .here)] (-3)) .failed)
+    (.guard (.atom .le [(1, .there (.there .here))] (-9)) (.guard (.atom .le [(1, .here)] 0) .failed)))
+
+/-- The reply of a checker: the status with the listing asked, at the value `0` and at bottom. -/
+def replyOf {a : Ty} (ck : TableChecker libXV) (tbl : Table libXV.Root) (e : Tm [.nat] a) (v : Val a) :
+    Status libXV.Cert libXV.Root × Status libXV.Cert libXV.Root × Option libXV.Cert :=
+  (statusAt ck tbl ρ3 e v false true, statusAt ck tbl ρ3 e .bot false true, ck.absent tbl ρ3 e)
+
+/-- **T6**: the replies with the summary on and off are equal, as data, on every input and table. -/
+theorem t6 :
+    replyOf ckOn tblAllV c1 (.ofNat 0) = replyOf ckOff tblAllV c1 (.ofNat 0) ∧
+    replyOf ckOn tblAllV c2 (.ofNat 0) = replyOf ckOff tblAllV c2 (.ofNat 0) ∧
+    replyOf ckOn tblAllV c3 (.ofNat 0) = replyOf ckOff tblAllV c3 (.ofNat 0) ∧
+    replyOf ckOn tblAllV c4 (.ofNat 0) = replyOf ckOff tblAllV c4 (.ofNat 0) ∧
+    replyOf ckOn tblAllV c5 (.pair (.ofNat 0) (.ofNat 0)) = replyOf ckOff tblAllV c5 (.pair (.ofNat 0) (.ofNat 0)) ∧
+    replyOf ckOn tblAllV c6 (.ofNat 0) = replyOf ckOff tblAllV c6 (.ofNat 0) ∧
+    replyOf ckOn tblSub c1 (.ofNat 0) = replyOf ckOff tblSub c1 (.ofNat 0) ∧
+    replyOf ckOn tblSub c2 (.ofNat 0) = replyOf ckOff tblSub c2 (.ofNat 0) ∧
+    replyOf ckOn tblSub c4 (.ofNat 0) = replyOf ckOff tblSub c4 (.ofNat 0) ∧
+    replyOf ckOn tblSub c5 (.pair (.ofNat 0) (.ofNat 0)) = replyOf ckOff tblSub c5 (.pair (.ofNat 0) (.ofNat 0)) ∧
+    replyOf ckOn tblSub c6 (.ofNat 0) = replyOf ckOff tblSub c6 (.ofNat 0) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+
+/-- The inputs are not vacuous: under the subproof roots, the summarised search certifies `c1` by
+the body rule over the chain, `c4` by choice, and `c5` by its second field. -/
+theorem t6_found :
+    ckOn.absent tblSub ρ3 c1 = some (.inl (.guardBody (.guardBody (.guardBody (.guardBody
+      (.guardBody (.guardBody (.guardBody .fail)))))))) ∧
+    (ckOn.absent tblSub ρ3 c4).isSome = true ∧
+    (ckOn.absent tblSub ρ3 c5).map libXV.root = some (.inl .pairSnd) := by
+  refine ⟨by decide +kernel, by decide +kernel, by decide +kernel⟩
+
+/-- The proposals themselves, summarised and not, on the inputs (`proposeS_eq` in general). -/
+theorem t6_propose :
+    proposeS pairProposer ρ3 none c2 = propose pairProposer ρ3 c2 ∧
+    proposeS pairProposer ρ3 none c4 = propose pairProposer ρ3 c4 ∧
+    proposeS pairProposer ρ3 none c6 = propose pairProposer ρ3 c6 := by
+  refine ⟨by decide +kernel, by decide +kernel, by decide +kernel⟩
+
+end T6
+
 /-! ## Axioms -/
 
 /--
@@ -286,5 +493,32 @@ info: 'Cleap.Bridge.AbsCases.exactRootX_iff' does not depend on any axioms
 info: 'Cleap.Bridge.A5Tests.h1' depends on axioms: [propext]
 -/
 #guard_msgs in #print axioms h1
+/--
+info: 'Cleap.Source.refineCase_iff' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in #print axioms Cleap.Source.refineCase_iff
+/--
+info: 'Cleap.Bridge.A5Tests.h2_priv' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in #print axioms h2_priv
+/--
+info: 'Cleap.Bridge.A5Tests.h2_pub' does not depend on any axioms
+-/
+#guard_msgs in #print axioms h2_pub
+
+/--
+info: 'Cleap.Bridge.AbsCases.proposeS_eq' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in #print axioms proposeS_eq
+
+/--
+info: 'Cleap.Bridge.AbsCases.findAtXS_eq' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in #print axioms findAtXS_eq
+
+/--
+info: 'Cleap.Bridge.A5Tests.t6' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in #print axioms t6
 
 end Cleap.Bridge.A5Tests
