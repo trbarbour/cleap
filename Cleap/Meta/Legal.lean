@@ -54,8 +54,103 @@ namespace Cleap.Meta
 /-- Legality proofs: `f.L ↦ f.L.legal`, and `q.L ↦ q.legal` for a query. -/
 initialize legalExt : MapExt Name ← registerMapExt `Cleap.Meta.legalExt
 
-/-- Why a lifted function has no legality proof. -/
+/-- Why a lifted function has no legality proof: display only, the message of the typed record's
+final reason (`legalRecordExt`, step P19.2). -/
 initialize noLegalExt : MapExt String ← registerMapExt `Cleap.Meta.noLegalExt
+
+/-! ## Typed reasons (step P19.2, doc/TASK-P19.md R2; Fable's ruling D3) -/
+
+/-- **A construct legality declines** (Fable's ruling of step S5): no legality law exists for it. -/
+inductive LegalDecline where
+  /-- A rigid call: `Known` has no legality law. -/
+  | rigid
+  /-- An embedded value: `Embed` has no legality law. -/
+  | embed
+  /-- A product, without the product owner: `Prod.L` has no legality predicate. -/
+  | product
+  deriving DecidableEq, Repr, Inhabited, ToJson, FromJson
+
+/-- The message of a declined construct. -/
+def LegalDecline.message : LegalDecline → String
+  | .rigid => "rigid calls are declined: `Known` has no legality law"
+  | .embed => "embedded values are declined: `Embed` has no legality law"
+  | .product => "products are declined: `Prod.L` has no legality predicate (import the product owner, `Cleap.Std.Prod`)"
+
+/-- **Why a legality proof is missing** (step P19.2). `detail` is display only. -/
+inductive LegalReason where
+  /-- The walk's reason. -/
+  | scope (r : ScopeReason) (detail : String)
+  /-- It uses a construct legality declines. -/
+  | declined (c : LegalDecline)
+  /-- A query without a generated typing context. -/
+  | noContext
+  /-- The tactic left goals or metavariables. -/
+  | incomplete (detail : String)
+  /-- The proof's name is already taken by a declaration of the user's. -/
+  | nameTaken (n : Name) (detail : String)
+  /-- A resource limit. -/
+  | limit (kind : Limit) (detail : String)
+  /-- A generator fault. -/
+  | fault (kind : Fault) (detail : String)
+  deriving DecidableEq, Repr, Inhabited, ToJson, FromJson
+
+/-- The tag of legality's reasons (D2). -/
+def legalReasonTag : Name := `cleap.legalReason
+
+/-- The full message, for display. -/
+def LegalReason.message : LegalReason → String
+  | .scope _ d | .incomplete d | .nameTaken _ d | .limit _ d | .fault _ d => d
+  | .declined c => c.message
+  | .noContext => "legality: no generated typing context"
+
+/-- The reason with its detail set. -/
+def LegalReason.withDetail (r : LegalReason) (d : String) : LegalReason :=
+  match r with
+  | .scope s _ => .scope s d
+  | .incomplete _ => .incomplete d
+  | .nameTaken n _ => .nameTaken n d
+  | .limit k _ => .limit k d
+  | .fault k _ => .fault k d
+  | r => r
+
+/-- The cause: constructors and names only. -/
+def LegalReason.cause : LegalReason → String
+  | .scope s _ => s.cause "legality"
+  | .declined .rigid => "declined: a rigid call"
+  | .declined .embed => "declined: an embedded value"
+  | .declined .product => "declined: a product without its owner"
+  | .noContext => "a query without a generated typing context"
+  | .incomplete _ => "the proof incomplete"
+  | .nameTaken _ _ => "the proof's name is taken"
+  | .limit .heartbeats _ => "a resource limit (heartbeats)"
+  | .limit .recDepth _ => "a resource limit (recursion depth)"
+  | .fault .injected _ => "a generator fault (injected by a test)"
+  | .fault .unexpected _ => "a generator fault"
+
+/-- Legality's reasons, in the shared machinery (step P19.2). -/
+instance : ConnReason LegalReason where
+  tag := legalReasonTag
+  limit := .limit
+  fault := .fault
+  walk? c := some (.scope (.walk c) "")
+  proof?
+    | .incomplete => some (.incomplete "")
+    | .nameTaken n => some (.nameTaken n "")
+  kind
+    | .limit l _ => .limit l
+    | .fault f _ => .fault f
+    | _ => .ordinary
+  withDetail := LegalReason.withDetail
+  message := LegalReason.message
+  cause := LegalReason.cause
+
+/-- How each lift's legality proof was attempted (step P19.2). -/
+initialize legalRecordExt : MapExt (ConnRecord ConnForm LegalReason) ←
+  registerMapExt `Cleap.Meta.legalRecordExt
+
+/-- A walk's reason as legality's, tagged onto `msg`. -/
+def legalScope (r : ScopeReason) (msg : MessageData) : MessageData :=
+  ConnReason.encodeWith (LegalReason.scope r "") msg
 
 /-- The connection of a type whose legality lemmas were generated (`connectLegal`). -/
 def legalConnection? (env : Environment) (ty : Expr) : Option Connection :=
@@ -112,25 +207,27 @@ def legalWalk : ScopeWalk where
       -- `Semantics`, `TermTyping` per field, for the hole's type code).
       return ← mkAppOptM `Prod.L.LG ((Array.replicate 14 none) ++ #[some S, some Γ, some x])
     let some c := legalConnection? env ty
-      | throwError "legality: scrutinee type `{ty}` has no legality lemmas (products are declined)"
+      | throwError (legalScope (.noLemmas .scrutinee (TypeShape.of ty))
+          m!"legality: scrutinee type `{ty}` has no legality lemmas (products are declined)")
     return mkApp3 (mkConst (c.toRef.getPrefix ++ `Legal)) S Γ x
   lemmas := legalLemmaIdents
   close ls := `(tactic| cleap_legal [$ls,*])
   ext := legalExt
   noExt := noLegalExt
+  tagScope := legalScope
 
 /-- The constructs legality declines, with the reason (Fable's ruling): a call of one of them in
 `n`'s value. -/
-def legalDeclined? (env : Environment) (n : Name) : Option String := Id.run do
+def legalDeclined? (env : Environment) (n : Name) : Option LegalDecline := Id.run do
   let some v := env.find? n |>.bind (·.value?) | return none
   let used := v.getUsedConstants
   if used.any fun c => c == ``KicsLean.Known.known || c.getPrefix == `KicsLean &&
       (c.toString.startsWith "KicsLean.rigid") then
-    return some "rigid calls are declined: `Known` has no legality law"
+    return some .rigid
   if used.any (· == ``KicsLean.Embed.embed) then
-    return some "embedded values are declined: `Embed` has no legality law"
+    return some .embed
   if !env.contains `Prod.L.LG && used.any fun c => c.getPrefix == `Prod.L then
-    return some "products are declined: `Prod.L` has no legality predicate (import the product owner, `Cleap.Std.Prod`)"
+    return some .product
   return none
 
 /-- `q.legal` for a query: legality in the empty scope at the generated typing context, at every
@@ -139,7 +236,7 @@ def legalQuery (lift : Name) : CommandElabM Unit := do
   let env ← getEnv
   let base := lift.getPrefix
   let ctx := base ++ `ctx
-  unless env.contains ctx do throwError "legality: no generated typing context"
+  unless env.contains ctx do throwReason LegalReason.noContext
   let ty ← liftTermElabM do inferType (← mkConstWithLevelParams lift)
   let withSupply ← liftTermElabM <| forallTelescopeReducing ty fun xs _ => pure (xs.size == 2)
   let callees ← liftTermElabM <| predCallees legalWalk env lift
@@ -159,17 +256,25 @@ def legalQuery (lift : Name) : CommandElabM Unit := do
 for every unit and changes nothing else (K11). -/
 def emitLegality (units : Array Name) (plain : Option Name) (lifts : Array Name) :
     CommandElabM Unit := do
-  let record (msg : String) : CommandElabM Unit :=
-    for p in lifts ++ units.map (· ++ `L) do
-      modifyEnv fun env => noLegalExt.addEntry env (p, msg)
+  let commit (r : ConnRecord ConnForm LegalReason) : CommandElabM Unit :=
+    for p in (lifts ++ units.map (· ++ `L)).toList.eraseDups do
+      modifyEnv fun env => legalRecordExt.addEntry env (p, r)
+      if let some why := r.final then
+        modifyEnv fun env => noLegalExt.addEntry env (p, ConnReason.message why)
   let env ← getEnv
+  let isQuery ← match plain with
+    | some l => isQueryLift l
+    | none => pure false
+  let form : ConnForm := if isQuery then .query else if plain.isSome then .plain else .group
+  -- A declined construct is decided before any attempt: the attempt that would have run is
+  -- recorded with it as its outcome (step P19.2).
   for n in (match plain with | some l => #[l] | none => units.map (· ++ `G)) do
-    if let some why := legalDeclined? env n then record why; return
-  let why? ← attempt do
+    if let some c := legalDeclined? env n then commit (.single form (some (.declined c))); return
+  let why? : Option LegalReason ← attemptTyped .anonymous do
     match plain with
-    | some l => if ← isQueryLift l then legalQuery l else predPlain legalWalk l
+    | some l => if isQuery then legalQuery l else predPlain legalWalk l
     | none => predGroup legalWalk units
-  if let some why := why? then record why
+  commit (.single form why?)
 
 /-- `#logic_legal f`: the legality proof generated for `f` (step S5.1, C2), or why there is
 none. -/

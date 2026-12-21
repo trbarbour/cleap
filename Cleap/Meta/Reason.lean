@@ -59,6 +59,14 @@ inductive ReasonKind where
   | fault (f : Fault)
   deriving DecidableEq, Repr, Inhabited
 
+/-- How a construct is shown in a cause. -/
+def MonoTac.WalkStuck.render : MonoTac.WalkStuck → String
+  -- A local's name is the generator's intro name (`b2`), not the source's: kept out of the cause
+  -- (Fable's addendum F2), shown in the message.
+  | .localApp _ => "an application of a local"
+  | .const n => s!"`{n}`"
+  | .other => "another term"
+
 /-- **The shape of a type**, as a cause shows it (step P19.2): its head's name, never its
 arguments (they are display detail). -/
 inductive TypeShape where
@@ -267,6 +275,24 @@ def earlier (as : Array (Attempt φ ρ)) : Array ρ :=
   if (succeeded as).isSome then as.pop.filterMap (·.outcome) else #[]
 
 end Attempts
+
+/-- **The connections** whose proofs a reason can refer to (Fable's ruling D4: an upstream cause is
+a reference, looked up in that connection's record, never a copy). -/
+inductive ConnKind where
+  | keys
+  | mono
+  | good
+  | legal
+  | typed
+  deriving DecidableEq, Repr, Inhabited, ToJson, FromJson
+
+/-- The name of a connection, as a cause shows it. -/
+def ConnKind.render : ConnKind → String
+  | .keys => "key consistency"
+  | .mono => "monotonicity"
+  | .good => "goodness"
+  | .legal => "legality"
+  | .typed => "typing"
 
 /-- **Which statement a connection's attempt tried** (step P19.2), for the connections with one
 statement per lift (keys has its own forms, `KeysForm`). -/

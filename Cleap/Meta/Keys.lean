@@ -110,14 +110,6 @@ abbrev KeysFault := Fault
 /-- The construct at which a key-consistency walk got stuck (`Cleap.Meta.WalkStuck`). -/
 abbrev KeysConstruct := MonoTac.WalkStuck
 
-/-- How a construct is shown in a cause. -/
-def MonoTac.WalkStuck.render : MonoTac.WalkStuck → String
-  -- A local's name is the generator's intro name (`b2`), not the source's: kept out of the cause
-  -- (Fable's addendum F2), shown in the message.
-  | .localApp _ => "an application of a local"
-  | .const n => s!"`{n}`"
-  | .other => "another term"
-
 /-- **Why a key-consistency proof is missing** (step P18.1, doc/TASK-P18.md G1), constructed where
 the failure happens. `detail` is display text only (Lean's own message, a goal): no check reads it.
 The class of a program (`KeysGap`) and its pinned cause are computed from the constructor and its
@@ -199,8 +191,11 @@ instance : ConnReason KeysReason where
   limit := .limit
   fault := .fault
   walk? c := some (.walk c "")
-  -- Key proofs are added by their own emitter (`addKeysTheorem`, tagged `incomplete`).
-  proof? _ := none
+  -- The shared emitter (`addKeysTheorem`): goals left are `incomplete`; a name taken stays a
+  -- generator fault, as in step P18.
+  proof?
+    | .incomplete => some (.incomplete "")
+    | .nameTaken _ => none
   kind := KeysReason.kind
   withDetail := KeysReason.withDetail
   message := KeysReason.message
@@ -862,42 +857,25 @@ def keysWalkInfo : ScopeWalk where
   close ls := `(tactic| cleap_keys [$ls,*])
   ext := keysExt
   noExt := noKeysExt
+  -- Only `predCallees` runs on it: its one reason is a callee without keys (step P19.2).
+  tagScope
+    | .callee c, msg => KeysReason.encodeWith (.callee c) msg
+    | _, msg => msg
 
 /-- **The lifted functions that `n`'s value calls** (its own units `own` excepted), each callee's
-key proof; a callee without one is the typed reason `callee` (step P18.1). The keys copy of
-`Cleap.Meta.predCallees` (same callees, same order, the same first callee named), so the reason is
-constructed where the failure happens. Duplication to consolidate when the reasons of the other
-connections are typed too. -/
-def keysCallees (env : Environment) (n : Name) (own : Array Name := #[]) : MetaM (Array Name) := do
-  let W := keysWalkInfo
-  let some ci := env.find? n | return #[]
-  let some v := ci.value? | return #[]
-  let lifts := (liftedFunExt.getState env).toList.map (·.2.lift)
-  let isLift (c : Name) := lifts.contains c || (findIn monoExt env c).isSome ||
-    (findIn noEvidenceExt env c).isSome || (findIn W.ext env c).isSome ||
-    (findIn W.noExt env c).isSome
-  let called := v.getUsedConstants.filter fun c => isLift c && !own.contains c
-  let mut out := #[]
-  for c in called do
-    match findIn W.ext env c with
-    | some g => out := out.push g
-    | none => throwKeys (.callee c)
-  return out
+key proof; a callee without one is the typed reason `callee` (step P18.1). Since step P19.2 the
+shared `Cleap.Meta.predCallees`, whose walk tags the reason as key consistency's
+(`keysWalkInfo.tagScope`): the copy of step P18 is consolidated. -/
+def keysCallees (env : Environment) (n : Name) (own : Array Name := #[]) : MetaM (Array Name) :=
+  predCallees keysWalkInfo env n own
 
-/-- **Proves `stmt` by `tac` and adds it as the theorem `name`** (the keys copy of
-`Cleap.Meta.addTheorem`, step P18.1): goals or metavariables left are the typed reason
-`incomplete`; anything else (a name taken, a kernel rejection) stays untagged, a generator fault.
-Duplication to consolidate later. -/
+/-- **Proves `stmt` by `tac` and adds it as the theorem `name`** (step P18.1; since step P19.2 the
+shared `Cleap.Meta.addTheorem`, whose failures are tagged: goals or metavariables left are the
+typed reason `incomplete`; a name taken stays a generator fault, as in step P18), then the
+checkpoint `keys`. -/
 def addKeysTheorem (name : Name) (stmt : Expr) (tac : TSyntax ``Parser.Tactic.tacticSeq) :
     TermElabM Unit := do
-  if (← getEnv).contains name then throwError "`{name}` has already been declared"
-  let mvar ← mkFreshExprMVar stmt
-  let gs ← Term.withoutErrToSorry <| Tactic.run mvar.mvarId! (Tactic.withoutRecover (Tactic.evalTactic tac))
-  synthesizeSyntheticMVarsNoPostponing
-  unless gs.isEmpty do throwKeys (.incomplete "unsolved goals")
-  let val ← instantiateMVars mvar
-  if val.hasMVar || val.hasSyntheticSorry then throwKeys (.incomplete "proof incomplete")
-  addDecl (.thmDecl { name, levelParams := [], type := ← instantiateMVars stmt, value := val })
+  addTheorem name stmt tac
   Cleap.Meta.Atomic.checkpoint "keys"
 
 /-- The proof of a plain lift `f.L`, `f.L.keys`. -/

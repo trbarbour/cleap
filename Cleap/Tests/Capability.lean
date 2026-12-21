@@ -110,7 +110,7 @@ def withReason.R.good : Nat := 0
 /--
 info: Cleap.Tests.Capability.withReason:
   iterates: proved by Cleap.Tests.Capability.withReason.R (Refining.refines, for every argument); axioms: none
-  good: internal error: the bundle did not elaborate: `Cleap.Tests.Capability.withReason.R.good` has already been declared
+  good: unsupported: `Cleap.Tests.Capability.withReason.R.good` has already been declared
   exact: unsupported: needs `iterates` and `good`
   source: unsupported: no paired source theorem (step S2's bridge)
   reading: binding
