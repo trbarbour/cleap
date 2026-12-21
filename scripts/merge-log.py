@@ -12,6 +12,7 @@ landings per busy hour, runner minutes per landing, and the two figures of N3
 
 Usage:
     scripts/merge-log.py [--repo OWNER/NAME] [--hold PR:START:END ...] PR [PR ...]
+    scripts/merge-log.py --self-test
 
 The pull requests are given in landing order. Times are UTC. A hold (Tim's) is given as
 `PR:YYYY-MM-DDTHH:MM:SSZ:YYYY-MM-DDTHH:MM:SSZ` and its overlap with any wait is counted as "held".
@@ -262,34 +263,33 @@ def main_runs(repo: str, since: datetime, until: datetime) -> list[Run]:
     return out
 
 
-def landing(repo: str, number: int, prev_landing: datetime | None, mains: list[Run],
-            holds: list[tuple[datetime, datetime]]) -> Landing:
-    pr = gh_json(f"repos/{repo}/pulls/{number}")
-    if not pr.get("merged_at"):
-        raise RuntimeError(f"PR {number} has not landed")
-    opened, merged = need(ts(pr["created_at"]), "created"), need(ts(pr["merged_at"]), "merged")
-    commits = gh_pages(f"repos/{repo}/pulls/{number}/commits")
-    fetch_pr(number)
-    own = [c for c in commits if not is_refresh(c)]
-    if not own:
-        raise RuntimeError(f"PR {number}: no commit of its own")
-    frozen = own[-1]["sha"]
-    runs_by_sha = {c["sha"]: ci_runs(repo, c["sha"]) for c in commits}
-    frozen_runs = runs_by_sha[frozen]
-    frozen_pushed = frozen_runs[0].queued if frozen_runs else need(
-        ts(own[-1]["commit"]["committer"]["date"]), "commit date")
-    receipts = codex_receipts(repo, number)
-    head = pr["head"]["sha"]
-    notes: list[str] = []
+@dataclass(frozen=True)
+class Timeline:
+    approved: datetime
+    selected: datetime
+    refresh: str | None
+    refresh_pushed: datetime | None
+    refresh_kind: str
+    stages: list[Stage]
+    notes: list[str]
 
+
+def timeline(opened: datetime, merged: datetime, frozen: str, frozen_pushed: datetime,
+             done_frozen: datetime | None, done_head: datetime | None, receipts: list[CodexReceipt],
+             prev_landing: datetime | None, refreshes: list[tuple[str, datetime, str]], lrun: Run | None,
+             mains: list[Run], holds: list[tuple[datetime, datetime]]) -> Timeline:
+    """The pure part: approval, selection, the refresh, and each wait's cause, from what the API gave.
+    `done_frozen`/`done_head`: when every check on the frozen head / the landing head had completed green
+    (None: never). `refreshes`: each merge of main as (sha, pushed, kind), in push order."""
+    notes: list[str] = []
     # Approval: every check on the frozen head complete, and a clean receipt for it (or, when the
     # frozen head's own review had a finding, the first clean receipt after it).
-    done = all_checks_done(checks(repo, frozen))
+    done = done_frozen
     clean = [r for r in receipts if r.clean and r.sha.startswith(frozen[:10])] or \
         [r for r in receipts if r.clean and r.at >= frozen_pushed]
     if done is None:
         notes.append("the frozen head's checks did not all complete green; approval taken at the landing head")
-        done = all_checks_done(checks(repo, head))
+        done = done_head
     codex_at = clean[0].at if clean else None
     if codex_at is None:
         notes.append("no clean Codex receipt found; approval from checks alone")
@@ -300,23 +300,15 @@ def landing(repo: str, number: int, prev_landing: datetime | None, mains: list[R
     selected = max(approved, prev_landing) if prev_landing is not None else approved
 
     # The refresh: the first merge of main pushed at or after selection (else the last one).
-    refreshes = [c for c in commits if is_refresh(c)]
     refresh: str | None = None
     refresh_pushed: datetime | None = None
     kind = "none"
-    for c in refreshes:
-        rs = runs_by_sha[c["sha"]]
-        pushed = rs[0].queued if rs else need(ts(c["commit"]["committer"]["date"]), "commit date")
-        refresh, refresh_pushed = c["sha"], pushed
-        kind = refresh_kind(c["sha"], [p["sha"] for p in c["parents"]])
+    for sha, pushed, k in refreshes:
+        refresh, refresh_pushed, kind = sha, pushed, k
         if pushed >= selected:
             break
     if refresh_pushed is not None and refresh_pushed < selected:
         notes.append(f"refreshed ({kind}) at {hm(refresh_pushed)}, before its selection at {hm(selected)}")
-    landing_runs = [r for r in runs_by_sha.get(head, []) if r.event == "pull_request"]
-    lrun = landing_runs[-1] if landing_runs else None
-    last_check = all_checks_done(checks(repo, head))
-    runner = sum(r.wall for rs in runs_by_sha.values() for r in rs)
 
     raw: list[Stage] = [Stage("own CI and review", opened, approved),
                         Stage("waiting for the front", approved, selected)]
@@ -335,15 +327,15 @@ def landing(repo: str, number: int, prev_landing: datetime | None, mains: list[R
             # run, is what the wait was for.
             raw.append(Stage("conflict resolution", t, refresh_pushed))
         t = refresh_pushed
-    if lrun is not None and lrun.ended <= merged:
+    if lrun is not None and t < lrun.ended <= merged:   # a landing run that ended before selection: no wait
         if lrun.queued > t:
             raw.append(Stage("idle before the refresh", t, lrun.queued))
             t = lrun.queued
         raw.append(Stage("refresh run queued", t, max(t, lrun.started)))
         raw.append(Stage("refresh run", max(t, lrun.started), lrun.ended))
         t = lrun.ended
-    gate = last_check
-    if kind != "clean" and refresh_pushed is not None:
+    gate = done_head
+    if kind not in ("clean", "none") and refresh_pushed is not None:
         # K11: a refresh with a conflict or an edit needs a new clean review.
         again = [r.at for r in receipts if r.clean and r.at >= refresh_pushed]
         if again:
@@ -355,8 +347,44 @@ def landing(repo: str, number: int, prev_landing: datetime | None, mains: list[R
         t = gate
     raw.append(Stage("idle after the last gate", t, merged))
     stages = [p for s in raw if s.end > s.start for p in split_holds(s, holds)]
-    return Landing(number, pr["title"], opened, merged, frozen, frozen_pushed, approved, selected,
-                   refresh, refresh_pushed, kind, lrun, last_check, runner, stages, notes)
+    # K2: a time at the front can't exceed approval to landing; stages tile [opened, merged] exactly.
+    assert selected >= approved and merged - selected <= merged - approved
+    assert abs(sum((s.end - s.start for s in stages), timedelta(0)) - (merged - opened)) < timedelta(seconds=1), \
+        "the stages do not tile the time from opening to landing"
+    return Timeline(approved, selected, refresh, refresh_pushed, kind, stages, notes)
+
+
+def landing(repo: str, number: int, prev_landing: datetime | None, mains: list[Run],
+            holds: list[tuple[datetime, datetime]]) -> Landing:
+    pr = gh_json(f"repos/{repo}/pulls/{number}")
+    if not pr.get("merged_at"):
+        raise RuntimeError(f"PR {number} has not landed")
+    opened, merged = need(ts(pr["created_at"]), "created"), need(ts(pr["merged_at"]), "merged")
+    commits = gh_pages(f"repos/{repo}/pulls/{number}/commits")
+    fetch_pr(number)
+    own = [c for c in commits if not is_refresh(c)]
+    if not own:
+        raise RuntimeError(f"PR {number}: no commit of its own")
+    frozen = own[-1]["sha"]
+    runs_by_sha = {c["sha"]: ci_runs(repo, c["sha"]) for c in commits}
+    frozen_runs = runs_by_sha[frozen]
+    frozen_pushed = frozen_runs[0].queued if frozen_runs else need(
+        ts(own[-1]["commit"]["committer"]["date"]), "commit date")
+    head = pr["head"]["sha"]
+    refreshes: list[tuple[str, datetime, str]] = []
+    for c in commits:
+        if is_refresh(c):
+            rs = runs_by_sha[c["sha"]]
+            pushed = rs[0].queued if rs else need(ts(c["commit"]["committer"]["date"]), "commit date")
+            refreshes.append((c["sha"], pushed, refresh_kind(c["sha"], [p["sha"] for p in c["parents"]])))
+    landing_runs = [r for r in runs_by_sha.get(head, []) if r.event == "pull_request"]
+    lrun = landing_runs[-1] if landing_runs else None
+    last_check = all_checks_done(checks(repo, head))
+    tl = timeline(opened, merged, frozen, frozen_pushed, all_checks_done(checks(repo, frozen)), last_check,
+                  codex_receipts(repo, number), prev_landing, refreshes, lrun, mains, holds)
+    runner = sum(r.wall for rs in runs_by_sha.values() for r in rs)
+    return Landing(number, pr["title"], opened, merged, frozen, frozen_pushed, tl.approved, tl.selected,
+                   tl.refresh, tl.refresh_pushed, tl.refresh_kind, lrun, last_check, runner, tl.stages, tl.notes)
 
 
 def median(xs: list[float]) -> float:
@@ -403,6 +431,36 @@ def report(ls: list[Landing]) -> str:
     return "\n".join(lines)
 
 
+def self_test() -> int:
+    """K2's rules on recorded data: PR 271 (merged before its memo check completed) and PR 267 (a conflicted
+    refresh after selection), with times from the API as of 21 December."""
+    def T(hm_: str, day: int = 20) -> datetime:
+        return datetime(2026, 12, day, int(hm_[:2]), int(hm_[3:5]), tzinfo=timezone.utc)
+    # 271: frozen head 68b0a41 (21:51) had no run; the landing head's checks completed 00:32 (21st), after
+    # the merge at 23:24; refreshed cleanly at 22:39, landing run 22:39-22:49; previous landing 22:25.
+    lrun = Run(1, "8fd6b7f", "pull_request", T("22:39"), T("22:39"), T("22:49"), "success")
+    tl = timeline(T("21:02"), T("23:24"), "68b0a41", T("21:51"), None, T("00:32", 21),
+                  [CodexReceipt(T("21:04"), "34fff09768", True)], T("22:25"),
+                  [("de9ff51", T("21:51"), "clean"), ("8fd6b7f", T("22:39"), "clean")], lrun, [], [])
+    assert tl.approved == T("23:24"), tl.approved            # capped: never approved before landing
+    assert any("capped" in n for n in tl.notes) and any("before its selection" in n for n in tl.notes)
+    assert tl.selected == tl.approved
+    # 267: approved 19:10 on the frozen head; its thread resolved a conflict, pushed 19:53; landing run 19:53-20:07.
+    lrun = Run(2, "c", "pull_request", T("19:53"), T("19:53"), T("20:07"), "success")
+    tl = timeline(T("18:49"), T("20:08"), "f00", T("19:00"), T("19:10"), T("20:07"),
+                  [CodexReceipt(T("19:05"), "f00", True), CodexReceipt(T("19:58"), "c", True)], T("19:00"),
+                  [("c", T("19:53"), "conflict")], lrun, [Run(3, "m", "push", T("19:32"), T("19:32"), T("19:46"), "success")], [])
+    causes = {s.cause: round(s.length) for s in tl.stages}
+    assert tl.approved == T("19:10") and causes["conflict resolution"] == 43 and "waiting for main's run" not in causes, causes
+    assert causes["refresh run"] == 14, causes
+    # A hold inside a wait is counted as held.
+    tl = timeline(T("18:49"), T("20:08"), "f00", T("19:00"), T("19:10"), T("20:07"),
+                  [CodexReceipt(T("19:05"), "f00", True)], None, [], None, [], [(T("19:30"), T("19:40"))])
+    assert round(sum(s.length for s in tl.stages if s.cause == "held")) == 10
+    print("merge-log: self-test passed (capped approval, refresh before selection, conflict resolution, holds)")
+    return 0
+
+
 def parse_hold(s: str) -> tuple[int, datetime, datetime]:
     try:
         pr, rest = s.split(":", 1)
@@ -413,6 +471,8 @@ def parse_hold(s: str) -> tuple[int, datetime, datetime]:
 
 
 def main(argv: list[str]) -> int:
+    if argv == ["--self-test"]:
+        return self_test()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--repo", default="trbarbour/cleap")
     ap.add_argument("--hold", action="append", default=[], type=parse_hold)

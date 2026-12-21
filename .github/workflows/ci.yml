@@ -296,9 +296,18 @@ jobs:
       #      main's run catches a bad citation.
       - name: Check the trace's citations
         run: ./scripts/check-trace.sh
-      # CB2: the published store's admission rule (K6), on simulated runs (T4).
-      - name: Self-test the published store's admission rule
-        run: python3 scripts/store-artifact.py --self-test
+      # CQ1 (I7): the integration scripts. The published store's admission rule (K6, T4), the queue's decisions
+      #      (K10, K11, T6) and the stage timing's rules (K2), each on simulated or recorded data; and the
+      #      three scripts' types (mypy --strict).
+      - name: Self-test the integration scripts
+        run: |
+          python3 scripts/store-artifact.py --self-test
+          python3 scripts/integrate.py --self-test
+          python3 scripts/merge-log.py --self-test
+      - name: Type-check the integration scripts
+        run: |
+          python3 -m pip install --quiet mypy
+          python3 -m mypy --strict scripts/store-artifact.py scripts/integrate.py scripts/merge-log.py
 
   # K3: the one verdict to require. Green only if every job above succeeded (a skipped or cancelled job
   # is not green).

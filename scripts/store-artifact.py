@@ -5,7 +5,7 @@ doc/TASK-I7.md K5, K6, K7; doc/CHECKS.md CB2).
 A green build job uploads its pruned Lake store as one artifact named by the hash of the tree it built,
 `lakestore-v3-Linux-X64-tree-<tree>.tar.zst` (K5). A later run asks for the artifact of a tree (a pull request run:
 its base's tree; `main`'s run: its own tree) and restores it only when the producing run
-  - ran in this repository on a head in this repository (the repository is public: a run on a fork's
+  - is a run of ci.yml, in this repository, on a head in this repository (the repository is public: a run on a fork's
     pull request runs here too, with the fork's workflow file, and could upload any name),
   - concluded success (every job green, so the build that wrote the store passed `--wfail`),
   - and tested a head that is now an ancestor of `main` (it landed, or it is `main`).
@@ -31,6 +31,7 @@ from dataclasses import dataclass, replace
 from typing import Any, Final
 
 GOOD_EVENTS: Final = ("pull_request", "push")
+WORKFLOW: Final = ".github/workflows/ci.yml"
 # The store's namespace, as in ci.yml's cache keys (CB1). The tree hash already fixes the toolchain (the file
 # lean-toolchain is in the tree); the runner's OS and architecture are part of the name, as in the cache keys.
 PREFIX: Final = "lakestore-v3-Linux-X64"
@@ -53,6 +54,7 @@ class Candidate:
     event: str
     conclusion: str | None
     head_sha: str
+    workflow: str            # the producing run's workflow file
 
 
 def refusal(c: Candidate, repo: str, landed: Callable[[str], bool]) -> str | None:
@@ -64,6 +66,8 @@ def refusal(c: Candidate, repo: str, landed: Callable[[str], bool]) -> str | Non
         return f"produced by a run of {c.run_repo}"
     if c.head_repo != repo:
         return f"produced by a run on a head in {c.head_repo}"
+    if c.workflow != WORKFLOW:
+        return f"produced by the workflow {c.workflow}"
     if c.event not in GOOD_EVENTS:
         return f"produced by a {c.event} run"
     if c.conclusion != "success":
@@ -100,7 +104,7 @@ def candidates(repo: str, name: str) -> list[Candidate]:
         head_repo = (run.get("head_repository") or {}).get("full_name")
         out.append(Candidate(a["id"], a["name"], bool(a["expired"]), a["created_at"], run["id"],
                              run["repository"]["full_name"], head_repo, run["event"], run["conclusion"],
-                             run["head_sha"]))
+                             run["head_sha"], run["path"]))
     return out
 
 
@@ -128,7 +132,7 @@ def find(repo: str, tree: str, prefix: str, main: str) -> list[str]:
 def self_test() -> int:
     """T4 and the other refusals, on simulated API records."""
     repo = "o/r"
-    ok = Candidate(1, "n", False, "2026-12-21T10:00:00Z", 10, repo, repo, "pull_request", "success", "a" * 40)
+    ok = Candidate(1, "n", False, "2026-12-21T10:00:00Z", 10, repo, repo, "pull_request", "success", "a" * 40, WORKFLOW)
     landed_shas = {"a" * 40}
 
     def landed(sha: str) -> bool:
@@ -144,6 +148,7 @@ def self_test() -> int:
         ("a run still going", replace(ok, conclusion=None)),
         ("a cancelled run", replace(ok, conclusion="cancelled")),
         ("a workflow_dispatch run", replace(ok, event="workflow_dispatch")),
+        ("another workflow's run", replace(ok, workflow=".github/workflows/audit-full.yml")),
         ("a head that did not land (T4: a closed pull request)", replace(ok, head_sha="b" * 40)),
     ]
     for what, c in cases:
