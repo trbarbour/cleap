@@ -14,7 +14,8 @@ the wrong one (V19Tests, P6). Here a function value's summary is indexed by arro
 * **`instUseA`/`instantiateA`**: a delegation to arrow `j` of parameter `k` (arrow `0` is the
   plain parameter delegation, `Callee.param k`; a later one `Callee.value ⟨.param k, j⟩`) is
   followed by arrow `j`'s summary, placed below the delegated region; a missing arrow is refused
-  by name. Then the identity check, as `instantiate`.
+  by name, and so is an arrow summary that delegates to a callee with no summary here
+  (`closedKind`, as `instUse` refuses one). Then the identity check, as `instantiate`.
 * **H4, composition** (`armOf_drop`, `instUseA_forward`): applying a
   function value to fewer supplies than its arrows (`c` of them), and returning it (a callee past its group of
   `c` arrows), leave the value's remaining arrows: its summary is `A.drop c`, and arrow `j` of the
@@ -46,15 +47,24 @@ def lookupArrows (env : ArrowEnv) (k : String) : Option ArrowSum :=
 
 theorem lookupArrows_cons (env : ArrowEnv) (k : String) (A : ArrowSum) :
     lookupArrows ((k, A) :: env) k = some A := by
-  simp only [lookupArrows, List.find?_cons, decide_eq_true rfl]
+  simp only [lookupArrows, List.find?_cons]
   rfl
 
 /-- Arrow `j` of a value's summary. -/
 def armOf (A : ArrowSum) (j : Nat) : Option Summary := A[j]?
 
-/-- A delegation to arrow `j` of parameter `k`, instantiated: arrow `j`'s summary must exist; its
-entries, relative to the supply handed at that arrow, are placed below the delegated region and
-extend the delegation's identity (as a named callee's are, `instUse`). -/
+/-- An entry a supplied arrow summary may hold: an allocation, or a delegation already resolved.
+Any other delegation (to the value itself, to a named callee, to a parameter or another function
+value) names a callee whose uses the supplied summary does not account for, and there is no
+summary here to follow it with (as `Regions.calleeKnown` refuses one, for `instUse`). -/
+def closedKind : UseKind → Bool
+  | .alloc | .delegate (.resolved _) => true
+  | _ => false
+
+/-- A delegation to arrow `j` of parameter `k`, instantiated: arrow `j`'s summary must exist and
+be closed (`closedKind`: an unaccounted callee inside it is refused by name, as `instUse` refuses
+one); its entries, relative to the supply handed at that arrow, are placed below the delegated
+region and extend the delegation's identity (as a named callee's are, `instUse`). -/
 def armStep (env : ArrowEnv) (u : Use) (k : String) (j : Nat) : Except String Summary :=
   match lookupArrows env k with
   | none => .error s!"no summary is supplied for the higher-order callee `{k}`"
@@ -62,8 +72,12 @@ def armStep (env : ArrowEnv) (u : Use) (k : String) (j : Nat) : Except String Su
     match armOf A j with
     | none => .error s!"the summary supplied for `{k}` has no arrow {j}"
     | some cs =>
-      .ok ({ u with kind := .delegate (.resolved k) } ::
-        cs.map fun v => { ident := u.ident ++ v.ident, path := v.path ++ u.path, kind := v.kind })
+      match cs.find? (fun v => !closedKind v.kind) with
+      | some v => .error s!"the summary supplied for arrow {j} of `{k}` delegates {v.path} to a \
+          callee with no summary here ({repr v.kind})"
+      | none =>
+        .ok ({ u with kind := .delegate (.resolved k) } ::
+          cs.map fun v => { ident := u.ident ++ v.ident, path := v.path ++ u.path, kind := v.kind })
 
 /-- **One entry, instantiated by arrow.** An allocation, or a delegation to the level or to a
 resolved callee, is kept; a delegation to arrow `j` of parameter `k` is `armStep`. Anything else (a
@@ -133,6 +147,12 @@ theorem instUseA_forward (env : ArrowEnv) (k k' : String) (A : ArrowSum) (c j : 
   have hp : (toArrow u k' j).path = (toArrow u k (c + j)).path := rfl
   have hi : (toArrow u k' j).ident = (toArrow u k (c + j)).ident := rfl
   rw [hp, hi]
-  cases armOf A (c + j) <;> rfl
+  cases armOf A (c + j) with
+  | none => rfl
+  | some cs =>
+    dsimp only
+    cases cs.find? (fun v => !closedKind v.kind) with
+    | none => rfl
+    | some v => simp only [Except.toOption, Option.map_none]
 
 end Cleap.Bridge.V20Arrows

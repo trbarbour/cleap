@@ -178,6 +178,19 @@ info: [Except.ok [([0], "resolved `f`"), ([1], "resolved `f`"), ([2], "resolved 
 #eval return [shape (instantiateA [("f", body3)] three),
   shape (instantiateA [("g", body3.drop 1), ("f", body3)] threeFwd)]
 
+-- A supplied arrow summary that delegates to a callee with no summary here (a named callee, the
+-- value itself, a parameter) is refused by name: its callee's uses are not accounted for.
+/--
+info: [Except.error "the summary supplied for arrow 0 of `f` delegates [0] to a callee with no summary here (Cleap.Bridge.Regions.UseKind.delegate (Cleap.Bridge.Regions.Callee.fn \"missing\"))",
+ Except.error "the summary supplied for arrow 2 of `f` delegates [0] to a callee with no summary here (Cleap.Bridge.Regions.UseKind.delegate (Cleap.Bridge.Regions.Callee.self))",
+ Except.error "the summary supplied for arrow 2 of `f` delegates [0] to a callee with no summary here (Cleap.Bridge.Regions.UseKind.delegate (Cleap.Bridge.Regions.Callee.param \"h\"))"]
+-/
+#guard_msgs in
+#eval return [shape (instantiateA [("f", [[⟨[0], [0], .delegate (.fn "missing")⟩]])]
+    [⟨[0], [0], .delegate (.param "f")⟩]),
+  shape (instantiateA [("f", [[], [], [⟨[0], [0], .delegate .self⟩]])] three),
+  shape (instantiateA [("f", [[], [], [⟨[0], [0], .delegate (.param "h")⟩]])] three)]
+
 /-- **A record that reuses a consumed arrow**: `apply2`'s record with its second delegation bound
 to arrow 0 of `f`, which the first already consumed. -/
 def reuseArrow0 : Record :=
