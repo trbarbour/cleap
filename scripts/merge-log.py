@@ -241,6 +241,19 @@ def overlap(a0: datetime, a1: datetime, b0: datetime, b1: datetime) -> timedelta
     return hi - lo if hi > lo else timedelta(0)
 
 
+def union_length(spans: list[tuple[datetime, datetime]]) -> timedelta:
+    """The length of the union of intervals (overlapping runs of main counted once)."""
+    total, end = timedelta(0), None
+    for a, b in sorted(x for x in spans if x[1] > x[0]):
+        if end is None or a > end:
+            total += b - a
+            end = b
+        elif b > end:
+            total += b - end
+            end = b
+    return total
+
+
 def split_holds(stage: Stage, holds: list[tuple[datetime, datetime]]) -> list[Stage]:
     """A stage with each hold's overlap cut out as a "held" stage (holds don't overlap each other)."""
     pieces: list[Stage] = []
@@ -325,9 +338,7 @@ def timeline(opened: datetime, merged: datetime, frozen: str, frozen_pushed: dat
     t = selected
     if refresh_pushed is not None and refresh_pushed > t and lrun is not None and lrun.head == refresh:
         # Waiting for main's run: the part of [t, refresh_pushed] during which a push run of main was going.
-        waiting_main = timedelta(0)
-        for m in mains:
-            waiting_main += overlap(t, refresh_pushed, m.queued, m.ended)
+        waiting_main = union_length([(max(t, m.queued), min(refresh_pushed, m.ended)) for m in mains])
         cut = t + min(waiting_main, refresh_pushed - t)
         if kind == "clean":
             raw.append(Stage("waiting for main's run", t, cut))
@@ -463,6 +474,15 @@ def self_test() -> int:
     causes = {s.cause: round(s.length) for s in tl.stages}
     assert tl.approved == T("19:10") and causes["conflict resolution"] == 43 and "waiting for main's run" not in causes, causes
     assert causes["refresh run"] == 14, causes
+    # Two overlapping runs of main count once (selection 10:00, runs 10:00-10:10 twice, refresh 10:20).
+    lr = Run(4, "r", "pull_request", T("10:20"), T("10:20"), T("10:30"), "success")
+    two = [Run(5, "m", "push", T("10:00"), T("10:00"), T("10:10"), "success"),
+           Run(6, "n", "push", T("10:00"), T("10:00"), T("10:10"), "success")]
+    tl = timeline(T("09:00"), T("10:31"), "f00", T("09:30"), T("10:00"), T("10:30"),
+                  [CodexReceipt(T("09:40"), "f00", True)], None, [("r", T("10:20"), "clean")], lr, two, [])
+    causes = {s.cause: round(s.length) for s in tl.stages}
+    assert causes["waiting for main's run"] == 10 and causes["idle before the refresh"] == 10, causes
+    assert union_length([(T("10:00"), T("10:10")), (T("10:05"), T("10:20")), (T("10:30"), T("10:40"))]) == timedelta(minutes=30)
     # A hold inside a wait is counted as held.
     tl = timeline(T("18:49"), T("20:08"), "f00", T("19:00"), T("19:10"), T("20:07"),
                   [CodexReceipt(T("19:05"), "f00", True)], None, [], None, [], [(T("19:30"), T("19:40"))])

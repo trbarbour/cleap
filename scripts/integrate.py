@@ -77,6 +77,7 @@ class Obs:
     checks: tuple[Check, ...]   # every check run on the head
     docs_only: bool             # the change touches only doc/** and *.md: CI skips it (paths-ignore), review alone
     codex_clean: bool | None    # Codex's last receipt on the change: clean, a finding, or none yet
+    advisory: frozenset[str] = frozenset()   # checks advisory on this head (CM1 after a clean refresh), ignored
 
 
 @dataclass(frozen=True)
@@ -146,12 +147,13 @@ def decide(o: Obs) -> Action:
         if o.codex_clean is None:
             return Wait("no Codex receipt yet")
         return Merge(o.head_sha)
-    red = [c.name for c in o.checks if c.completed and c.conclusion not in ("success", "skipped", "neutral")]
+    gating = [c for c in o.checks if c.name not in o.advisory]
+    red = [c.name for c in gating if c.completed and c.conclusion not in ("success", "skipped", "neutral")]
     if red:
         return Stop("red check: " + ", ".join(sorted(red)))
     if not any(c.name == REQUIRED_CHECK for c in o.checks):
         return Wait(f"no '{REQUIRED_CHECK}' check on the head yet")
-    pending = [c.name for c in o.checks if not c.completed]
+    pending = [c.name for c in gating if not c.completed]
     if pending:
         return Wait("checks still running: " + ", ".join(sorted(pending)))
     if o.codex_clean is False:
@@ -229,6 +231,12 @@ def merge_kind(sha: str, parents: list[str]) -> str:
 
 
 def frozen_head(repo: str, number: int) -> str:
+    return frozen_and_after(repo, number)[0]
+
+
+def frozen_and_after(repo: str, number: int) -> list[str]:
+    """The frozen head followed by the commits after it (each a clean merge of `main`): a clean Codex receipt
+    naming any of them reviewed the frozen head's change (K11)."""
     """The change's last commit that is not a clean merge (K11: only a conflict-free merge of `main` keeps the
     earlier review; a merge with a resolved conflict or an edit is reviewed like any other commit)."""
     fetched = subprocess.run(["git", "fetch", "-q", "origin", f"refs/pull/{number}/head"],
@@ -236,11 +244,11 @@ def frozen_head(repo: str, number: int) -> str:
     if fetched.returncode != 0:
         raise ApiError(f"git fetch refs/pull/{number}/head: {fetched.stderr.strip()}")
     commits = gh_pages(f"repos/{repo}/pulls/{number}/commits")
-    for c in reversed(commits):
+    for i in range(len(commits) - 1, -1, -1):
+        c = commits[i]
         parents = [p["sha"] for p in c["parents"]]
         if len(parents) != 2 or merge_kind(c["sha"], parents) != "clean":
-            sha: str = c["sha"]
-            return sha
+            return [str(x["sha"]) for x in commits[i:]]
     raise ApiError(f"PR {number} has no commit of its own")
 
 
@@ -248,19 +256,19 @@ RECEIPT_SHA: Final = re.compile(r"Reviewed commit:\*\*\s*`([0-9a-f]{7,40})`")
 
 
 def codex_state(repo: str, number: int) -> bool | None:
-    """Codex's verdict on the frozen head: True when its newest event is a clean receipt naming the frozen head,
-    False when its newest event is a review with findings, None when it has not reviewed the frozen head yet."""
-    frozen = frozen_head(repo, number)
-    events: list[tuple[str, bool | None]] = []
+    """Codex's verdict on the frozen head: True when its newest event is a clean receipt naming the frozen head
+    or a clean merge after it, False when its newest event is a review with findings, None when it has not
+    reviewed the frozen head yet."""
+    eligible = frozen_and_after(repo, number)
+    events: list[tuple[str, bool]] = []
     for c in gh_pages(f"repos/{repo}/issues/{number}/comments"):
         if c["user"]["login"] == CODEX_LOGIN and "codex-review-receipt" in c["body"]:
             m = RECEIPT_SHA.search(c["body"])
             if "Didn't find any major issues" not in c["body"]:
                 events.append((c["created_at"], False))
-            elif m is not None and frozen.startswith(m.group(1)):
+            elif m is not None and any(sha.startswith(m.group(1)) for sha in eligible):
                 events.append((c["created_at"], True))
-            else:
-                events.append((c["created_at"], None))   # clean, but for an older head
+            # a clean receipt for an older head says nothing about the frozen head: ignored
     for r in gh_pages(f"repos/{repo}/pulls/{number}/reviews"):
         if r["user"]["login"] == CODEX_LOGIN and r.get("submitted_at"):
             events.append((r["submitted_at"], False))
@@ -318,6 +326,25 @@ def store_published(repo: str, sha: str) -> bool:
     return out.returncode == 0 and "found=true" in out.stdout.splitlines()
 
 
+MEMO_CHECK: Final = "memo-equal"
+MEMO_PATHS: Final = (".github/workflows/audit-full.yml", "scripts/audit-full.lean", "Cleap/Meta/Audit.lean")
+
+
+def advisory_checks(repo: str, number: int, head: str) -> frozenset[str]:
+    """CM1 (doc/CHECKS.md): the memo-equality check must pass once on the frozen head; after clean refreshes
+    that bring no change to its trigger paths it is advisory on the head."""
+    frozen = frozen_head(repo, number)
+    if frozen == head:
+        return frozenset()
+    passed = any(c.name == MEMO_CHECK and c.completed and c.conclusion == "success" for c in checks_on(repo, frozen))
+    if not passed:
+        return frozenset()
+    files = gh([f"repos/{repo}/compare/{frozen}...{head}"]).get("files", [])
+    if len(files) >= 300 or any(f["filename"] in MEMO_PATHS for f in files):
+        return frozenset()
+    return frozenset({MEMO_CHECK})
+
+
 def observe(repo: str, number: int, recorded_main: str, recorded_head: str, moves: int) -> Obs:
     pr = gh([f"repos/{repo}/pulls/{number}"])
     head = pr["head"]["sha"]
@@ -330,6 +357,7 @@ def observe(repo: str, number: int, recorded_main: str, recorded_head: str, move
                main_run_done=done, main_run_failed=failed,
                main_change_code=(not behind) or main_change_code(repo, m),
                checks=checks_on(repo, head), docs_only=docs_only(repo, number),
+               advisory=advisory_checks(repo, number, head),
                codex_clean=codex_state(repo, number))
 
 
@@ -461,6 +489,13 @@ def self_test() -> int:
     assert isinstance(decide(replace(doc, codex_clean=False)), Stop)
     assert isinstance(decide(replace(doc, mergeable=False)), Stop)
     assert isinstance(decide(replace(doc, codex_clean=None)), Wait)
+    # CM1: an advisory memo check after a clean refresh neither holds nor stops the landing.
+    memo_run = green + (Check(MEMO_CHECK, False, None),)
+    assert isinstance(decide(replace(ready, checks=memo_run)), Wait)
+    assert decide(replace(ready, checks=memo_run, advisory=frozenset({MEMO_CHECK}))) == Merge(h)
+    memo_red = green + (Check(MEMO_CHECK, True, "failure"),)
+    assert isinstance(decide(replace(ready, checks=memo_red)), Stop)
+    assert decide(replace(ready, checks=memo_red, advisory=frozenset({MEMO_CHECK}))) == Merge(h)
     # Not open; main moved by someone else.
     assert isinstance(decide(replace(ready, pr_open=False)), Stop)
     assert decide(replace(ready, main_sha="q" * 40)) == Retake("q" * 40)
