@@ -8,7 +8,7 @@
 
 | Item | Status | Evidence |
 | --- | --- | --- |
-| S1 | Done. `Cleap/Bridge/AddRefRec.lean` runs `recToRef` on `Cleap.Std.add.L` and registers itself with `#logic_provider`. The five modules that derived the lemma themselves (`PairGenReg`, `V5Emission`, `E11Client`, `E12UseA`, `E12UseB`) import it; `recToRef` then finds the name and returns early. | `Cleap/Bridge/AddRefRec.lean` |
+| S1 | Done. `Cleap/Bridge/AddRefRec.lean` runs `recToRef` on `Cleap.Std.add.L` and registers itself with `#logic_provider`. The modules that derived the lemma themselves (`PairGenReg`, `V5Emission`, `E11Client`, `E12UseA`, `E12UseB`, and `M4Client`, which landed with M4 during review and was caught by the provider check on refresh) import it; `recToRef` then finds the name and returns early. | `Cleap/Bridge/AddRefRec.lean` |
 | S2 | Done: no other content; downstream set in §2 F3. | — |
 | S3 | Done. `providerExt` holds per-module registrations. `providerConflicts` reads, for each provided name, the modules that register it and the modules whose own `generatedExt`/`generatedProofExt` entries record it, and reports a conflict when they are more than one module. It reads per-module entries only, so the answer doesn't depend on import order. `#provider_check` throws the conflicts; `AuditAll` runs it, and coverage checks the whole tree. | `Cleap/Meta/Provider.lean`, `Audit/Coverage.lean` |
 | S4 | Done. `#logic_provider` refuses when a provider is already visible ("…which stays registered"), refuses a name declared in another module, one not declared, and one not recorded as generated here. A refusal leaves the registry unchanged. | `Cleap/Bridge/E5Fixtures/Provider.lean` |
