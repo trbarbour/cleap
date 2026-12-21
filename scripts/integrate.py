@@ -254,6 +254,9 @@ def frozen_and_after(repo: str, number: int) -> list[str]:
     if fetched.returncode != 0:
         raise ApiError(f"git fetch refs/pull/{number}/head: {fetched.stderr.strip()}")
     commits = gh_pages(f"repos/{repo}/pulls/{number}/commits")
+    if len(commits) >= 250:
+        # The endpoint lists at most 250 commits: the history can't be shown complete, so no review is inherited.
+        raise ApiError(f"PR {number} has 250 or more commits; its history can't be read whole")
     for i in range(len(commits) - 1, -1, -1):
         c = commits[i]
         parents = [p["sha"] for p in c["parents"]]
@@ -429,6 +432,11 @@ def _integrate(repo: str, number: int, dry: bool, logpath: str | None, poll: flo
                 time.sleep(5)
                 new = gh([f"repos/{repo}/pulls/{number}"])["head"]["sha"]
                 if new != o.head_sha:
+                    # Accept only our own refresh: a merge whose parents are the old head and the recorded main.
+                    parents = [p["sha"] for p in gh([f"repos/{repo}/commits/{new}"])["parents"]]
+                    if parents != [o.head_sha, o.main_sha]:
+                        return "stopped", (f"the head moved to {new[:10]}, which is not the refresh of "
+                                           f"{o.head_sha[:10]} with main {o.main_sha[:10]}")
                     recorded_head = new
                     break
             else:

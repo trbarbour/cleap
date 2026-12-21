@@ -254,6 +254,21 @@ def union_length(spans: list[tuple[datetime, datetime]]) -> timedelta:
     return total
 
 
+def paint(t0: datetime, t1: datetime, layers: list[tuple[str, list[tuple[datetime, datetime]]]],
+          rest: str) -> list[Stage]:
+    """[t0, t1] cut at every boundary; each piece gets the first layer whose spans cover it, else `rest`."""
+    cuts = sorted({t0, t1} | {x for _, spans in layers for a, b in spans for x in (a, b) if t0 < x < t1})
+    out: list[Stage] = []
+    for a, b in zip(cuts, cuts[1:]):
+        mid = a + (b - a) / 2
+        cause = next((c for c, spans in layers if any(s0 <= mid < s1 for s0, s1 in spans)), rest)
+        if out and out[-1].cause == cause and out[-1].end == a:
+            out[-1] = Stage(cause, out[-1].start, b)
+        else:
+            out.append(Stage(cause, a, b))
+    return out
+
+
 def split_holds(stage: Stage, holds: list[tuple[datetime, datetime]]) -> list[Stage]:
     """A stage with each hold's overlap cut out as a "held" stage (holds don't overlap each other)."""
     pieces: list[Stage] = []
@@ -363,16 +378,11 @@ def timeline(opened: datetime, merged: datetime, frozen: str, eligible: list[str
         prev_run: tuple[datetime, datetime] | None = None
         for sha, pushed, k, run in after:
             if k == "clean":
-                # The part of [t, pushed] when a push run of main was going, then the superseded refresh's own
-                # run, then idle. Placed one after another: only their lengths matter.
-                waiting_main = min(union_length([(max(t, m.queued), min(pushed, m.ended)) for m in mains]), pushed - t)
-                cut = t + waiting_main
-                raw.append(Stage("waiting for main's run", t, cut))
-                if prev_run is not None:
-                    rr = min(union_length([(max(t, prev_run[0]), min(pushed, prev_run[1]))]), pushed - cut)
-                    raw.append(Stage("refresh run", cut, cut + rr))
-                    cut = cut + rr
-                raw.append(Stage("idle before the refresh", cut, pushed))
+                # On the actual intervals of [t, pushed]: a push run of main going, else the superseded
+                # refresh's own run, else idle (so holds, applied later, cut the right cause).
+                raw.extend(paint(t, pushed, [("waiting for main's run", [(m.queued, m.ended) for m in mains]),
+                                             ("refresh run", [prev_run] if prev_run is not None else [])],
+                                 "idle before the refresh"))
             else:
                 # The change's thread resolved a conflict (or edited the merge): that work, not main's
                 # run, is what the wait was for.
@@ -537,6 +547,15 @@ def self_test() -> int:
     causes = {c: round(sum(x.length for x in tl.stages if x.cause == c)) for c in {x.cause for x in tl.stages}}
     assert causes["waiting for main's run"] == 10 and causes["refresh run"] == 20, causes
     assert causes["idle before the refresh"] == 20, causes
+    # A hold over main's run cuts main's run, not idle: selection 10:00, main 10:10-10:20, refresh 10:30,
+    # hold 10:10-10:20: 0 waiting for main, 20 idle, 10 held.
+    lr3 = Run(9, "r", "pull_request", T("10:30"), T("10:30"), T("10:40"), "success")
+    tl = timeline(T("09:00"), T("10:41"), "f00", ["f00", "r"], T("09:30"), T("10:00"), T("10:40"),
+                  [CodexReceipt(T("09:40"), "f00", True)], None, [("r", T("10:30"), "clean", None)], lr3,
+                  [Run(10, "m", "push", T("10:10"), T("10:10"), T("10:20"), "success")], [(T("10:10"), T("10:20"))])
+    causes = {c: round(sum(x.length for x in tl.stages if x.cause == c)) for c in {x.cause for x in tl.stages}}
+    assert "waiting for main's run" not in causes and causes["idle before the refresh"] == 20, causes
+    assert causes["held"] == 10, causes
     # A hold inside a wait is counted as held.
     tl = timeline(T("18:49"), T("20:08"), "f00", ["f00", "c"], T("19:00"), T("19:10"), T("20:07"),
                   [CodexReceipt(T("19:05"), "f00", True)], None, [], None, [], [(T("19:30"), T("19:40"))])
