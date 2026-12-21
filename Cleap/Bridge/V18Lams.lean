@@ -18,6 +18,7 @@ Fixtures from the review of PR 254, lifted here so that the audit checks them:
 * `retShared`: a lambda returned after a shared choice (the choice outside it, read inside).
 * `chooseParams`, `chooseLets` (step V19): a choice between locals naming function values.
 * `letInLet` (step V19): a `let`-bound value that is a `let` ending in a bare local.
+* `aliasParam`, `letRedex` (step V19): an alias of a parameter; a `let` bound to a redex.
 * `rnA`, `rnB` (step V19): a mutual group, a lambda in each unit; lambda numbering across units.
 
 `V18Tests` validates them and checks their emitted standalone lambdas.
@@ -89,5 +90,12 @@ end
 @[logic] def letInLet (x : N) : N :=
   let h := (let g := fun (y : N) => y <|> N.zero; g)
   h x
+
+-- Step V19 (review of PR 275): an alias of a parameter, and a `let` bound to a beta-redex whose
+-- body is a lambda.
+@[logic] def aliasParam (f : N → N) : N := let h := f; h N.zero
+@[logic] def letRedex (z : N) : N :=
+  let h := (fun (x : N) => fun (y : N) => y <|> x) z
+  h N.zero
 
 end Cleap.Bridge.V18Lams

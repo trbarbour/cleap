@@ -228,6 +228,9 @@ Two holes Codex found in the first reading, each with its regression:
   `V18Lams.chooseLets` (two `let`-bound lambdas): the reader now resolves a bare local in a
   choice's alternative as it resolves an application, so both validate (before: no record). `V18Lams.letInLet`: a `let` value
   that is a `let` ending in a bare local; the lifter resolves the local (before: unknown receiver).
+  `V18Lams.aliasParam` (`let h := f; h 0`): a parameter's first arrow is one form, a delegation
+  to the parameter, through an alias too (`valueCallee`). `V18Lams.letRedex`: a `let` bound to a
+  redex whose body is a lambda names that lambda.
 * **A supply handed to a chosen function value must be a scope's.** `mutSpine.L` applies a choice
   between function values to the closed supply `[]`; the reader refuses it, as the ordinary walk
   refuses a closed supply handed to any receiver. -/
@@ -242,7 +245,7 @@ def mutSpine.L (_lvl : Nat) (s : Supply) : Prod.L N.L N.L :=
 -- `rnB`'s record names its lambda `lam 1` (the run's second; `rnA`'s is `lam 0`); the reader, per
 -- body, reads it as its first. Before the fix `rnB.G` was refused as a mismatch.
 /--
-info: ["accepts", "accepts", "accepts", "accepts", "accepts",
+info: ["accepts", "accepts", "accepts", "accepts", "accepts", "accepts", "accepts",
   "refuses (the validator cannot read the body: a supply not built from a scope's by literal sites is handed to a choice between function values:\n  [])"]
 -/
 #guard_msgs in
@@ -251,6 +254,8 @@ info: ["accepts", "accepts", "accepts", "accepts", "accepts",
   verdictLine (← validateDecl ``Cleap.Bridge.V18Lams.chooseParams.L),
   verdictLine (← validateDecl ``Cleap.Bridge.V18Lams.chooseLets.L),
   verdictLine (← validateDecl ``Cleap.Bridge.V18Lams.letInLet.L),
+  verdictLine (← validateDecl ``Cleap.Bridge.V18Lams.aliasParam.L),
+  verdictLine (← validateDecl ``Cleap.Bridge.V18Lams.letRedex.L),
   verdictLine (← against ``mutSpine.L `Cleap.Tests.Sharing.y9)]
 
 /-! ## T4: J7 and J8 (V19.4)

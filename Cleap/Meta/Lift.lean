@@ -518,8 +518,11 @@ partial def liftRedex (ctx : BodyCtx) (fn : Expr) (args : Array Expr) : LiftM Te
       i := i + 1
     | .mdata _ b => f := b
     | _ => break
-  let core ← liftExpr ctx (mkAppN f args[i:])
-  mkLets binds core
+  let (core, rc?) ← liftExprRef ctx (mkAppN f args[i:])
+  let t ← mkLets binds core
+  -- the redex's value is its body's (review of PR 275): re-stamped for the binding around it
+  if let some r := rc? then stampValue r
+  return t
 
 /-- An operand of `atom!` (step P11.0, Fable's ruling 1): a projection `Prod.fst x` or `Prod.snd x`
 of a local variable `x` of an owned type is read as the owner's structural projection of the

@@ -49,7 +49,7 @@ Before G3 could be retired for a shape (J9), both properties must hold for that 
 
 ## 4. Production verdicts
 
-Production's checks (`recCallFault`, `sharedRecSupply`) are not edited. To check that nothing else moved them, I computed `productionVerdict` and the record key's hash of every keyed body on `main` (b5da21f) and on this branch, over the main environment and each separately loaded module: the verdicts are identical for every body present on both, and every lifted body's hash is unchanged. The only additions are the new fixtures (`headApp.G` and, after the review, `V18Lams.rnA`, `rnB`, `chooseParams`, `chooseLets`, `letInLet`), all accepted.
+Production's checks (`recCallFault`, `sharedRecSupply`) are not edited. To check that nothing else moved them, I computed `productionVerdict` and the record key's hash of every keyed body on `main` (b5da21f) and on this branch, over the main environment and each separately loaded module: the verdicts are identical for every body present on both, and every lifted body's hash is unchanged. The only additions are the new fixtures (`headApp.G` and, after the review, `V18Lams.rnA`, `rnB`, `chooseParams`, `chooseLets`, `letInLet`, `aliasParam`, `letRedex`), all accepted.
 
 ## 5. Choices made (small and reversible)
 
@@ -65,6 +65,9 @@ Production's checks (`recCallFault`, `sharedRecSupply`) are not edited. To check
 - **A closed supply in a chosen function's arguments.** `readSpine` skipped a supply argument it could not place, so a choice between function values applied to `[]` hid a delegation. It now refuses it, as the ordinary walk does, and reads a function value handed on crossed. Mutant `mutSpine.L`: refused.
 - **A choice between locals.** A bare local in a choice's alternative (a parameter, a `let`-bound lambda) was not resolved, so `let h := f <|> g; h 0` had no record. The reader now resolves it as it does an application. Fixtures `V18Lams.chooseParams`, `V18Lams.chooseLets`: both validate.
 - **A `let` ending in a bare local.** `let h := (let g := fun y => …; g); h x`: the lifter resolved the inner body only when it built a value, so `h` was an unknown receiver. It now resolves the body as any value (`liftExprRef`), and the reader follows. Fixture `V18Lams.letInLet`: validates.
+- **One form for a parameter's first arrow.** Through an alias (`let h := f; h 0`) the lifter recorded a delegation to the parameter and the reader a function value; both now use `valueCallee`. Fixture `V18Lams.aliasParam`.
+- **A `let` bound to a redex** whose body is a lambda: the redex now carries its body's reference. Fixture `V18Lams.letRedex`.
+- Every gap the review found failed safe (no record, or a refusal of a valid body); none let a wrong body through except the closed supply in a chosen function's arguments, fixed above.
 - `#logic_summary apply2` moved into `V18Lams`, whose generated declarations an audit job checks (coverage E6).
 
 ## 7. Proposals

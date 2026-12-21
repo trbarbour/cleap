@@ -720,6 +720,14 @@ def fnBaseOf : Cleap.Meta.FnBaseRec → FnBase
 /-- The record's reference as the bridge's (step V19.2). -/
 def fnRefOf (r : Cleap.Meta.FnRefRec) : FnRef := { base := fnBaseOf r.base, arrow := r.arrow }
 
+/-- **One form for a delegation to a function value (review of PR 275)**: a parameter's first
+arrow is a delegation to the parameter by name (step V16.3), whether the lifter or the reader
+reaches it directly or through an alias (`let h := f`); every other reference is a value. -/
+def valueCallee (r : Cleap.Meta.FnRefRec) : Callee :=
+  match r with
+  | { base := .param k, arrow := 0 } => .param k
+  | r => .value (fnRefOf r)
+
 /-- The summary entry of one record of unit `unit` (in lambda `lam?`), with identity `[i]`. A call
 of the unit itself from its own body is a delegation to the level (`self`); from a lambda's body it
 is a call of the unit by name (Fable's ruling: `instUse` renames `self` to the callee). -/
@@ -736,7 +744,7 @@ def useOfRec (unit : Name) (lam? : Option Nat) (i : Nat) (r : Cleap.Meta.SiteRec
     | .prim f => pure (.delegate (.fn (calleeName f)))
     | .applyParam k => pure (.delegate (.param k))
     | .aux u => pure (.delegate (.fn (calleeName (u ++ `G))))
-    | .applyFn f => pure (.delegate (.value (fnRefOf f)))
+    | .applyFn f => pure (.delegate (valueCallee f))
     | .applyUnknown x => throw (.unknownReceiver x)
   return { ident := [i], path, kind }
 
@@ -931,7 +939,7 @@ def spineReceiver (cx : ReadCtx) (sc : ReadScope) (p : List Nat) (head : Expr) (
     StateRefT ReadState MetaM UseKind := do
   let value (r : Cleap.Meta.FnRefRec) : StateRefT ReadState MetaM UseKind := do
     checkRef r.base
-    return .delegate (.value (fnRefOf r))
+    return .delegate (valueCallee r)
   match head with
   | .const n _ =>
     if n == cx.decl && sc.scope.isNone then
@@ -1281,7 +1289,7 @@ partial def readSpine (cx : ReadCtx) (scopes : List ReadScope) (r? : Option Clea
     let a := args[i]
     if let some (sc, p) ← basePath scopes a then
       let kind ← match r? with
-        | some r => do checkRef r.base; pure (.delegate (.value (fnRefOf (r.after j))))
+        | some r => do checkRef r.base; pure (.delegate (valueCallee (r.after j)))
         | none => do noteNoRecord (.unknownReceiver none); pure (.delegate (.fn ""))
       j := j + 1
       modify fun st => { st with occs := st.occs.push { scope := sc.scope, path := p, kind, fault := sc.crossed } }
