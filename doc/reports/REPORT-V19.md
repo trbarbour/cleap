@@ -69,7 +69,8 @@ Production's checks (`recCallFault`, `sharedRecSupply`) are not edited. To check
 - **A `let` bound to a redex** whose body is a lambda: the redex now carries its body's reference. Fixture `V18Lams.letRedex`.
 - **A partially applied choice of functions** (`let h := (f <|> g) z`) now names the choice past the arrows it fed, in the lifter (`liftValueApp` stamps the reference) and the reader. Fixture `V18Lams.choicePartial`.
 - **A returned call under a `let` it uses**: `retCheck` opens each `let` as a local before inspecting the returned call, which before was ill-scoped and refused. Fixture `V18Lams.useRetUnderLet`.
-- Every gap the review found failed safe (no record, or a refusal of a valid body); none let a wrong body through except the closed supply in a chosen function's arguments, fixed above.
+- **A supply captured by a partial application** (round 6, a soundness finding): `let h := g (site 0 s)` fed an arrow its supply but not its value, so `h` could run `g` twice with one supply while the record held one delegation. An application that stops after a supply is now read crossed (`endsMidArrow`), except a lifted function's own supply, which completes a call of its group. Mutant `mutCapture.L`: refused.
+- Apart from the closed supply in a chosen function's arguments (round 1) and the captured supply (round 6), every gap the review found failed safe (no record, or a refusal of a valid body).
 - `#logic_summary apply2` moved into `V18Lams`, whose generated declarations an audit job checks (coverage E6).
 
 ## 7. Known incomplete shapes (fail safe)

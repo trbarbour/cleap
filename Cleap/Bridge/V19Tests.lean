@@ -231,9 +231,20 @@ Two holes Codex found in the first reading, each with its regression:
   `V18Lams.aliasParam` (`let h := f; h 0`): a parameter's first arrow is one form, a delegation
   to the parameter, through an alias too (`valueCallee`). `V18Lams.letRedex`: a `let` bound to a
   redex whose body is a lambda names that lambda.
+* **A supply captured by a partial application** (a soundness finding): `mutCapture.L` binds
+  `g (site 0 s)` and runs it twice; refused, since an application that stops after a supply is
+  read crossed.
 * **A supply handed to a chosen function value must be a scope's.** `mutSpine.L` applies a choice
   between function values to the closed supply `[]`; the reader refuses it, as the ordinary walk
   refuses a closed supply handed to any receiver. -/
+
+/-- **Captured-supply mutant** (review of PR 275, a soundness finding): `compose`'s body with the
+parameter's supply handed alone and the partial application `h` run twice. The arrow is fed once,
+so the record's one delegation matches; but `g` runs twice with the same supply. An application
+that stops after a supply is read crossed (`endsMidArrow`). -/
+def mutCapture.L (_lvl : Nat) (s : Supply) (g : Supply → N.L → N.L) (x : N.L) : N.L :=
+  let h := g (Cleap.Supply.site 0 s)
+  h (h x)
 
 open KicsLean.NonDet in
 /-- **Spine mutant**: `y9`'s choice applied directly, its supply the closed `[]`. -/
@@ -246,7 +257,8 @@ def mutSpine.L (_lvl : Nat) (s : Supply) : Prod.L N.L N.L :=
 -- body, reads it as its first. Before the fix `rnB.G` was refused as a mismatch.
 /--
 info: ["accepts", "accepts", "accepts", "accepts", "accepts", "accepts", "accepts", "accepts", "accepts",
-  "refuses (the validator cannot read the body: a supply not built from a scope's by literal sites is handed to a choice between function values:\n  [])"]
+  "refuses (the validator cannot read the body: a supply not built from a scope's by literal sites is handed to a choice between function values:\n  [])",
+  "refuses (the use at [0] in the unit's body is inside a function value bound by `let h`, which may be applied more than once)"]
 -/
 #guard_msgs in
 #eval return [verdictLine (← validateDecl ``Cleap.Bridge.V18Lams.rnA.G),
@@ -258,7 +270,8 @@ info: ["accepts", "accepts", "accepts", "accepts", "accepts", "accepts", "accept
   verdictLine (← validateDecl ``Cleap.Bridge.V18Lams.letRedex.L),
   verdictLine (← validateDecl ``Cleap.Bridge.V18Lams.choicePartial.L),
   verdictLine (← validateDecl ``Cleap.Bridge.V18Lams.useRetUnderLet.L),
-  verdictLine (← against ``mutSpine.L `Cleap.Tests.Sharing.y9)]
+  verdictLine (← against ``mutSpine.L `Cleap.Tests.Sharing.y9),
+  verdictLine (← against ``mutCapture.L `Cleap.Bridge.V18Lams.compose)]
 
 /-! ## T4: J7 and J8 (V19.4)
 

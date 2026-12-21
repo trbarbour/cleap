@@ -1216,6 +1216,24 @@ partial def readFnArg (cx : ReadCtx) (scopes : List ReadScope) (why : String) (e
     withLetDecl n t v fun x => readFnArg (cx.withRef x r?) scopes why (b.instantiate1 x)
   | e => readGo cx (crossAll scopes why) e
 
+/-- Whether an application stops between an arrow's supply and its value (review of PR 275): the
+function it denotes has captured the supply and may run any number of times with it, so it is read
+crossed, never as a named value. -/
+partial def endsMidArrow (v : Expr) : MetaM Bool := do
+  let args := v.getAppArgs
+  if args.isEmpty then return false
+  unless ← isSupplyArg v.getAppFn args (args.size - 1) args.back! do return false
+  -- a lifted function's own supply completes a call of its group (arity 0: `aliasH0.L lvl s`):
+  -- the call runs once where it is bound, and its returned function takes its own supplies
+  if let .const c _ := v.getAppFn.consumeMData then
+    if let some lf ← liftedFunOf c then
+      if lf.supply then
+        let mut firstSup := none
+        for h : i in [:args.size] do
+          if firstSup.isNone && (← isSupplyArg v.getAppFn args i args[i]) then firstSup := some i
+        if firstSup == some (args.size - 1) then return false
+  return true
+
 /-- **The function value a bound term denotes, read from the body alone (step V19.2, Fable's
 ruling P3)**, reading the term as V18 did, with the parts that run once where the value is bound
 read in the enclosing scopes. `why` is `some` reason when the bound term is a function value (it
@@ -1249,7 +1267,7 @@ partial def readValue (cx : ReadCtx) (scopes : List ReadScope) (why : Option Str
   | _ =>
     -- a choice between function values applied to some of its arguments (review of PR 275): the
     -- choice's value past the arrows the spine feeds
-    if why.isSome && v.isAppOf ``Cleap.choice2 && v.getAppNumArgs > 5 then
+    if why.isSome && v.isAppOf ``Cleap.choice2 && v.getAppNumArgs > 5 && !(← endsMidArrow v) then
       let args := v.getAppArgs
       let r? ← readValue cx scopes why (mkAppN v.getAppFn (args.extract 0 5))
       let n ← readSpine cx scopes r? v.getAppFn args 5
@@ -1268,7 +1286,7 @@ partial def readValue (cx : ReadCtx) (scopes : List ReadScope) (why : Option Str
         | _, _ => none
     -- a bare local (a parameter or a `let`-bound value, as a choice's alternative) names its value
     -- as an application does (review of PR 275)
-    if v.isApp || v.isFVar then
+    if (v.isApp && !(← endsMidArrow v)) || v.isFVar then
       if let some r ← exprRef cx v then
         readGo cx scopes v
         return some r
