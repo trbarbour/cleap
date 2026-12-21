@@ -44,6 +44,11 @@ inductive Tele : Ctx → Ctx → Type 1 where
   /-- A deterministic binding (D3), realised by its value `f` of the earlier realisation. -/
   | det {Δ Γ : Ctx} {a : Ty} (T : Tele Δ Γ) (e : Tm Γ a) (f : Env Γ → Val a) (hf : DetT e f) :
       Tele Δ (a :: Γ)
+  /-- Step G10.1 (Y1, Y2): a shared binary choice of two deterministic alternatives, realised by
+  the value the decision on its one root `p` picks (`Cleap.Bridge.ChoicePick.pick`). Later entries
+  and the body read the bound variable only. -/
+  | choice {Δ Γ : Ctx} {a : Ty} (T : Tele Δ Γ) (p : List Nat) (ea eb : Tm Γ a)
+      (fa fb : Env Γ → Val a) (ha : DetT ea fa) (hb : DetT eb fb) : Tele Δ (a :: Γ)
 
 namespace Tele
 
@@ -54,24 +59,30 @@ def wrap {c : Ty} : {Γ : Ctx} → Tele Δ Γ → Tm Γ c → Tm Δ c
   | _, .nil, t => t
   | _, @free _ _ _ _ _ _ _ _ T _, t => T.wrap (.let_ .free t)
   | _, .det T e _ _, t => T.wrap (.let_ e t)
+  | _, .choice T _ ea eb _ _ _ _, t => T.wrap (.let_ (.choice ea eb) t)
 
 /-- The joint readers' realisation of the bindings over the public one. -/
 def env : {Γ : Ctx} → Tele Δ Γ → (Valuation → Env Δ) → Valuation → Env Γ
   | _, .nil, E => E
   | _, @free _ _ α _ _ _ _ _ T p, E => extE α p (T.env E)
   | _, .det T _ f _, E => fun σ => .cons (f (T.env E σ)) (T.env E σ)
+  | _, .choice T p _ _ fa fb _ _, E => fun σ =>
+    .cons (Cleap.Bridge.ChoicePick.pick σ p (fa (T.env E σ)) (fb (T.env E σ))) (T.env E σ)
 
-/-- The roots of the `free` entries. -/
+/-- **The table of roots** (Y1): the roots of the `free` entries and the decision root of each
+choice, one per entry that consumes one; a deterministic entry consumes none. -/
 def roots : {Γ : Ctx} → Tele Δ Γ → List (List Nat)
   | _, .nil => []
   | _, @free _ _ _ _ _ _ _ _ T p => p :: T.roots
   | _, .det T _ _ _ => T.roots
+  | _, .choice T p _ _ _ _ _ _ => p :: T.roots
 
 /-- Each `free` entry's root holds its type code in `S`. Decidable on a concrete context. -/
 def Typed (S : KicsLean.TypingCtx) : {Γ : Ctx} → Tele Δ Γ → Prop
   | _, .nil => True
   | _, @free _ _ α _ _ _ _ _ T p => S p = some (.data (HoleScalar.code α)) ∧ T.Typed S
   | _, .det T _ _ _ => T.Typed S
+  | _, .choice T p _ _ _ _ _ _ => S p = some .branch ∧ T.Typed S
 
 instance instDecTyped (S : KicsLean.TypingCtx) : {Γ : Ctx} → (T : Tele Δ Γ) → Decidable (T.Typed S)
   | _, .nil => isTrue trivial
@@ -79,6 +90,9 @@ instance instDecTyped (S : KicsLean.TypingCtx) : {Γ : Ctx} → (T : Tele Δ Γ)
     have := instDecTyped S T
     inferInstanceAs (Decidable (S p = some (.data (HoleScalar.code α)) ∧ T.Typed S))
   | _, .det T _ _ _ => instDecTyped S T
+  | _, .choice T p _ _ _ _ _ _ =>
+    have := instDecTyped S T
+    inferInstanceAs (Decidable (S p = some .branch ∧ T.Typed S))
 
 /-- **The source environments the bindings derive over `ρ₀`**: any value for a `free` entry, the
 deterministic value for a `det` one. -/
@@ -89,6 +103,18 @@ inductive Over : {Γ : Ctx} → Tele Δ Γ → Env Δ → Env Γ → Prop
       Over T ρ₀ ρ → Over (Tele.free (α := α) T p) ρ₀ (.cons y ρ)
   | det {Γ : Ctx} {a : Ty} {T : Tele Δ Γ} {e : Tm Γ a} {f : Env Γ → Val a} {hf : DetT e f}
       {ρ₀ : Env Δ} {ρ : Env Γ} : Over T ρ₀ ρ → Over (.det T e f hf) ρ₀ (.cons (f ρ) ρ)
+  /-- Step G10.1: a choice binds the left alternative's value, -/
+  | choiceL {Γ : Ctx} {a : Ty} {T : Tele Δ Γ} {p : List Nat} {ea eb : Tm Γ a}
+      {fa fb : Env Γ → Val a} {ha : DetT ea fa} {hb : DetT eb fb} {ρ₀ : Env Δ} {ρ : Env Γ} :
+      Over T ρ₀ ρ → Over (.choice T p ea eb fa fb ha hb) ρ₀ (.cons (fa ρ) ρ)
+  /-- the right one's, -/
+  | choiceR {Γ : Ctx} {a : Ty} {T : Tele Δ Γ} {p : List Nat} {ea eb : Tm Γ a}
+      {fa fb : Env Γ → Val a} {ha : DetT ea fa} {hb : DetT eb fb} {ρ₀ : Env Δ} {ρ : Env Γ} :
+      Over T ρ₀ ρ → Over (.choice T p ea eb fa fb ha hb) ρ₀ (.cons (fb ρ) ρ)
+  /-- or `⊥` (no decision yet). -/
+  | choiceBot {Γ : Ctx} {a : Ty} {T : Tele Δ Γ} {p : List Nat} {ea eb : Tm Γ a}
+      {fa fb : Env Γ → Val a} {ha : DetT ea fa} {hb : DetT eb fb} {ρ₀ : Env Δ} {ρ : Env Γ} :
+      Over T ρ₀ ρ → Over (.choice T p ea eb fa fb ha hb) ρ₀ (.cons .bot ρ)
 
 /-- **The open term, in the source** (D3, D6): `T.wrap t` derives `v` exactly when `t` derives it
 in an environment the bindings derive. -/
@@ -117,6 +143,24 @@ theorem derives_wrap_iff {c : Ty} : {Γ : Ctx} → (T : Tele Δ Γ) → (t : Tm 
     · rintro ⟨_, ho, h⟩
       cases ho with
       | det ho => exact ⟨_, ho, (derives_let_det hf).mpr h⟩
+  | _, .choice T p ea eb fa fb ha hb, t, ρ₀, v => by
+    show Derives ρ₀ (T.wrap (.let_ (.choice ea eb) t)) v ↔ _
+    rw [derives_wrap_iff T _ ρ₀ v]
+    constructor
+    · rintro ⟨ρ, ho, h⟩
+      obtain ⟨u, du, hu⟩ := Derives.let_iff.mp h
+      rcases Derives.choice_iff.mp du with da | db
+      · exact ⟨_, .choiceL ho, hu.env_mono
+          (Cleap.Source.Env.Le.cons ((ha.derives ρ u).mp da) (fun _ _ => Cleap.Source.Le.refl _))⟩
+      · exact ⟨_, .choiceR ho, hu.env_mono
+          (Cleap.Source.Env.Le.cons ((hb.derives ρ u).mp db) (fun _ _ => Cleap.Source.Le.refl _))⟩
+    · rintro ⟨_, ho, h⟩
+      cases ho with
+      | choiceL ho =>
+        exact ⟨_, ho, Derives.let_iff.mpr ⟨_, .choiceL ((ha.derives _ _).mpr (Cleap.Source.Le.refl _)), h⟩⟩
+      | choiceR ho =>
+        exact ⟨_, ho, Derives.let_iff.mpr ⟨_, .choiceR ((hb.derives _ _).mpr (Cleap.Source.Le.refl _)), h⟩⟩
+      | choiceBot ho => exact ⟨_, ho, Derives.let_iff.mpr ⟨_, .bot, h⟩⟩
 
 /-- The realisation is an environment the bindings derive over the public one. -/
 theorem over_env : {Γ : Ctx} → (T : Tele Δ Γ) → (E : Valuation → Env Δ) → (σ : Valuation) →
@@ -124,6 +168,13 @@ theorem over_env : {Γ : Ctx} → (T : Tele Δ Γ) → (E : Valuation → Env Δ
   | _, .nil, _, _ => .nil
   | _, @free _ _ α _ _ _ _ _ T p, E, σ => .free (α := α) (p := p) _ (over_env T E σ)
   | _, .det T _ _ _, E, σ => .det (over_env T E σ)
+  | _, .choice T p _ _ _ _ _ _, E, σ => by
+    show Over _ _ (.cons (Cleap.Bridge.ChoicePick.pick σ p _ _) _)
+    unfold Cleap.Bridge.ChoicePick.pick
+    split
+    · exact .choiceL (over_env T E σ)
+    · exact .choiceR (over_env T E σ)
+    · exact .choiceBot (over_env T E σ)
 
 /-- The root assignment realising `ρ`: each `free` entry's root the ground term of a total value
 above its value in `ρ`. -/
@@ -131,6 +182,8 @@ def asg : {Γ : Ctx} → Tele Δ Γ → Env Γ → (List Nat → KicsLean.GTerm)
   | _, .nil, _, f => f
   | _, @free _ _ α _ _ _ _ _ T p, .cons w ρ, f => upd (T.asg ρ f) p (HoleScalar.gr (α := α) (HoleScalar.top α w))
   | _, .det T _ _ _, .cons _ ρ, f => T.asg ρ f
+  | _, .choice T p _ _ fa _ _ _, .cons w ρ, f =>
+    upd (T.asg ρ f) p (.app (Cleap.Bridge.ChoicePick.decOf w (fa ρ)) [])
 
 theorem asg_typed {S : KicsLean.TypingCtx} : {Γ : Ctx} → (T : Tele Δ Γ) → T.Typed S → (ρ : Env Γ) →
     {f : List Nat → KicsLean.GTerm} → Cleap.Bridge.PairEnvKit.RootsTyped S f →
@@ -139,6 +192,8 @@ theorem asg_typed {S : KicsLean.TypingCtx} : {Γ : Ctx} → (T : Tele Δ Γ) →
   | _, @free _ _ _ _ _ _ _ _ T _, ht, .cons _ ρ, _, hf =>
     Cleap.Bridge.PairEnvKit.rootsTyped_upd (asg_typed T ht.2 ρ hf) ht.1 (HoleScalar.gr_matches _)
   | _, .det T _ _ _, ht, .cons _ ρ, _, hf => asg_typed T ht ρ hf
+  | _, .choice T _ _ _ _ _ _ _, ht, .cons _ ρ, _, hf =>
+    Cleap.Bridge.PairEnvKit.rootsTyped_upd_branch (asg_typed T ht.2 ρ hf) ht.1 _
 
 /-- **The environment is below the realisation** at every valuation whose roots hold `asg`'s ground
 terms, when the public part is below. A deterministic entry is bounded by monotonicity. -/
@@ -168,6 +223,27 @@ theorem le_env : {Γ : Ctx} → (T : Tele Δ Γ) → T.roots.Nodup → {ρ₀ : 
     | det ho =>
       have hρ := le_env T hn ho E σ h₀ f hg
       exact Cleap.Source.Env.Le.cons (hd.mono _ _ hρ) hρ
+  | _, .choice T p ea eb fa fb ha hb, hn, ρ₀, _, ho, E, σ, h₀, f, hg => by
+    have hnd : p ∉ T.roots ∧ T.roots.Nodup := List.nodup_cons.mp hn
+    have key : ∀ {ρ : Env _} {w}, T.Over ρ₀ ρ → Derives ρ (.choice ea eb) w →
+        (∀ q, q ∈ (Tele.choice T p ea eb fa fb ha hb).roots →
+          σ (.prog q) = (Tele.choice T p ea eb fa fb ha hb).asg (.cons w ρ) f q) →
+        Env.Le (.cons w ρ) ((Tele.choice T p ea eb fa fb ha hb).env E σ) := by
+      intro ρ w ho d hg
+      have hρ := le_env T hnd.2 ho E σ h₀ f fun q hq => by
+        rw [hg q (List.mem_cons_of_mem _ hq)]
+        show upd _ p _ q = _
+        unfold upd
+        rw [if_neg (fun (e : q = p) => hnd.1 (e ▸ hq))]
+      have hp : σ (.prog p) = .app (Cleap.Bridge.ChoicePick.decOf w (fa ρ)) [] := by
+        rw [hg p List.mem_cons_self]
+        show upd _ p _ p = _
+        unfold upd; rw [if_pos rfl]
+      exact Cleap.Source.Env.Le.cons (Cleap.Bridge.ChoicePick.le_pick_of_derives ha hb hρ d hp) hρ
+    cases ho with
+    | choiceL ho => exact key ho (.choiceL ((ha.derives _ _).mpr (Cleap.Source.Le.refl _))) hg
+    | choiceR ho => exact key ho (.choiceR ((hb.derives _ _).mpr (Cleap.Source.Le.refl _))) hg
+    | choiceBot ho => exact key ho .bot hg
 
 end Tele
 

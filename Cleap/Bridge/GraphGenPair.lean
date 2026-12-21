@@ -490,18 +490,20 @@ def jointEnv (pubs : List Cleap.Meta.PairEnvEmit.JRoot) (vars : Array Ident) :
   return out
 
 /-- Step G9 (D6): whether the private bindings take the telescope route: a deterministic binding,
-or three or more. -/
+a shared choice (step G10.1), or three or more. -/
 def useTele (privs : List Cleap.Meta.PairEnvEmit.JRoot) : Bool :=
-  privs.any (·.det) || privs.length ≥ 3
+  privs.any (fun jr => jr.det || jr.choiceTm.isSome) || privs.length ≥ 3
 
 /-- Step G9 (D6): the telescope of the private bindings (`Cleap.Bridge.Graph.Tele`), in binding
 order. -/
 def teleTerm (privs : List Cleap.Meta.PairEnvEmit.JRoot) : TermElabM Term := do
   let mut T ← `(Cleap.Bridge.Graph.Tele.nil)
   for jr in privs do
-    match jr.detTm with
-    | some (e, pf) => T ← `(Cleap.Bridge.Graph.Tele.det $T $e _ $pf)
-    | none => T ← `(Cleap.Bridge.Graph.Tele.free (α := $(jr.ty)) $T $(← rootTerm jr.root))
+    match jr.detTm, jr.choiceTm with
+    | some (e, pf), _ => T ← `(Cleap.Bridge.Graph.Tele.det $T $e _ $pf)
+    | none, some (ea, eb, ha, hb) =>
+      T ← `(Cleap.Bridge.Graph.Tele.choice $T $(← rootTerm jr.root) $ea $eb _ _ $ha $hb)
+    | none, none => T ← `(Cleap.Bridge.Graph.Tele.free (α := $(jr.ty)) $T $(← rootTerm jr.root))
   return T
 
 /-- **`#logic_graph q public x …`, on the joint route** (G7.2, G7.3). -/
@@ -516,13 +518,15 @@ def runGraphJoint (q : Name) (named : List (Name × Nat)) (src : Expr) : TermEla
   -- Step G8.3 (H5), G9.4 (D6): the private `free` binders are independent only on pairwise
   -- distinct roots; checked here, by name, before anything is declared.
   let privJ := jp.binds.toList.drop m
+  -- Step G10.1 (Y1): the table of roots holds the `free` roots and the choices' decision roots.
   let freeRoots := (privJ.filter (!·.det)).map (·.root)
   for (r, i) in freeRoots.zipIdx do
     if (freeRoots.drop (i + 1)).contains r then
       refuseG graphCmd m!"two private binders of `{q}` share the root {r}: the simultaneous \
-        extension (steps G8.3, G9.4) needs distinct roots"
+        extension (steps G8.3, G9.4, G10.1) needs distinct roots"
   let privs : PrivExt :=
-    if useTele privJ then .telescope (privJ.map fun jr => if jr.det then "det" else "free")
+    if useTele privJ then .telescope (privJ.map fun jr =>
+      if jr.det then "det" else if jr.choiceTm.isSome then "choice" else "free")
     else if jp.nb == m then .none else if jp.nb == m + 1 then .one else .simultaneous
   for ((x, j), jr) in named.zip (jp.binds.toList.take m) do
     let root ← allocRoot q j x
@@ -579,7 +583,8 @@ def runGraphJoint (q : Name) (named : List (Name × Nat)) (src : Expr) : TermEla
   -- claims stay over the joint form `q.graph`, labelled so.
   let (vars, _, input, _) ← userPieces pubs named
   let env ← jointEnv pubs vars
-  let privNames := (← leadingUnknowns q).toList.drop m
+  -- Step G10.2: every leading binding's name (a shared choice included), after the public ones.
+  let privNames := (← leadingBinders q).toList.drop m
   let privName := privNames.head?.map (·.eraseMacroScopes) |>.getD `y
   -- Step G9.1: the joint route passes every private binder's name (nested existentials, D1).
   let iffR ← emitGraphIff graphCmd q (.joint m privs) vars input env (← bodyResTy q) privName
@@ -592,7 +597,10 @@ def runGraphJoint (q : Name) (named : List (Name × Nat)) (src : Expr) : TermEla
   let holeText (jr : Cleap.Meta.PairEnvEmit.JRoot) : MessageData :=
     m!"the {if jr.isPair then "pair" else "number"} hole on {jr.root}"
   let teleText : MessageData := MessageData.joinSep (privJ.map fun jr =>
-    if jr.det then m!"a deterministic binding (its one value, `Real.det`)" else holeText jr) ", "
+    if jr.det then m!"a deterministic binding (its one value, `Real.det`)"
+    else if jr.choiceTm.isSome then
+      m!"a shared choice (one decision on {jr.root} for every read, `Tele.choice`; step G10.1)"
+    else holeText jr) ", "
   let privText := if useTele privJ then
       m!"{privJ.length} bindings, as one telescope in binding order: {teleText} (realised by \
         `realises_tele`: the free values on distinct roots in one merge; step G9)"
@@ -834,15 +842,12 @@ def pairRoute? (q : Name) (xs : Array Name) : TermElabM (Option (Name × Expr)) 
   -- G4's exact case: one public pair, the first leading unknown, and nothing after it but the guard.
   if let [(x, 0)] := named then
     if pairs == [x] then
+      -- Step G10.1: any binding after the pair (a `free` one, or since step G10 a shared choice)
+      -- leaves G4's exact case for the joint route.
       let (_, args) ← viewTm src
-      let (c, _) ← viewTm args.back!
-      let (bc, bargs) ← viewTm args.back!
-      let privFree ← if c == ``Cleap.Source.Tm.let_ then do
-          let (fc, _) ← viewTm bargs[bargs.size - 2]!
-          pure (fc == ``Cleap.Source.Tm.free)
-        else pure false
-      let _ := bc
-      unless privFree do return some (x, src)
+      let some rest := args.back? | return some (x, src)
+      let (c, _) ← viewTm rest
+      unless c == ``Cleap.Source.Tm.let_ do return some (x, src)
   -- Otherwise the joint route (step G7) or the number route decides.
   return none
 

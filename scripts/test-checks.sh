@@ -1,11 +1,23 @@
 #!/usr/bin/env bash
 # Self-test of the CI checks: both must reject the fixtures in AuditFixtures/,
 # so that a check that silently passes everything is caught. See doc/CHECKS.md.
+#
+# Usage: scripts/test-checks.sh [all|a|b]. CI runs the two halves as parallel jobs (K3 of doc/TASK-I7.md):
+# a = sections 1 to 6 (about 220 s locally), b = sections 7 to the end (about 230 s). The halves share no
+# state; each assumes the default targets are built.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 fail() { echo "test-checks: $*" >&2; exit 1; }
 
+part=${1:-all}
+case "$part" in
+  all|a|b) ;;
+  *) echo "usage: test-checks.sh [all|a|b]" >&2; exit 2 ;;
+esac
+in_part() { [ "$part" = all ] || [ "$part" = "$1" ]; }
+
+if in_part a; then
 # 1. The text check rejects every fixture file.
 for f in AuditFixtures/Bad.lean; do
   if ./scripts/check-forbidden.sh "$f" >/dev/null 2>&1; then
@@ -34,6 +46,12 @@ n=$(grep -c '^AuditFixtures/ClassicalText.lean:' /tmp/classical-out.txt || true)
 [ "$n" -eq 5 ] || fail "check-classical.sh reported $n of the 5 classical uses in the fixture"
 ./scripts/check-classical.sh AuditFixtures/ClassicalComments.lean >/dev/null \
   || fail "check-classical.sh rejected classical principles named only in comments"
+
+# 1b''. Step G10.4 (Y7, CG1): the guard-order check rejects PR 273's shape and accepts the tree.
+if ./scripts/check-guard-order.sh scripts/fixtures/guard-order-bad/Bad.lean >/dev/null 2>&1; then
+  fail "check-guard-order.sh accepted scripts/fixtures/guard-order-bad/Bad.lean"
+fi
+./scripts/check-guard-order.sh >/dev/null || fail "check-guard-order.sh rejected the tree"
 
 # 1c. The import-only compatibility check (S3, doc/TASK-3y.md) rejects modules that differ.
 tmp=$(mktemp -d)
@@ -225,6 +243,9 @@ for m in Cleap.Tests.E11RogueNumber Cleap.Tests.E11ClientAB Cleap.Tests.E11Clien
   grep -qF "rogueEmbed" <<<"$out" || fail "the owner scan did not name the runtime instance on N.L in $m (E11 T1): $out"
 done
 
+fi  # part a
+
+if in_part b; then
 # 7. Step E6 (doc/TASK-E6.md T1–T3): expected against checked; generated types.
 # T1: the gate job omitted from the jobs, AuditAll (which imports the same gated modules) kept:
 #     coverage fails, naming the unchecked gates and the bypasses no gate job pins.
@@ -332,6 +353,7 @@ test_option_setters=(
   Cleap/Bridge/V14Tests.lean
   Cleap/Bridge/G6Tests.lean         # step G6.4 T3: the covers request's "readers" checkpoint
   Cleap/Bridge/G7Tests.lean         # step G7 T5 (mutant) and T6 (injected "readers" failure, retry)
+  Cleap/Bridge/G10Choice.lean       # step G10 T4: the mutant that splits a shared choice's root
 )
 # Prints the offending lines of the given files (code lines only; comments ignored).
 test_option_settings() {
@@ -340,7 +362,7 @@ test_option_settings() {
     local allowed=0 a
     for a in "${test_option_setters[@]}"; do [ "$f" = "$a" ] && allowed=1; done
     [ "$allowed" -eq 1 ] && continue
-    grep -nHE 'set_option[[:space:]]+(cleap\.test\.|logic\.pairSource\.mutant)|(cleap\.test\.[A-Za-z]+|mutantDropCancelled)\.set\b|`(cleap\.test\.|logic\.pairSource\.mutant)' "$f" \
+    grep -nHE 'set_option[[:space:]]+(cleap\.test\.|logic\.pairSource\.mutant)|(cleap\.test\.[A-Za-z]+|mutantDropCancelled|mutantSplitChoiceRoot)\.set\b|`(cleap\.test\.|logic\.pairSource\.mutant)' "$f" \
       | grep -vE '^[^:]+:[0-9]+:[[:space:]]*--' || true
   done
 }
@@ -422,7 +444,7 @@ set -e
 grep -qF "$(basename "$pin")" <<<"$out" || fail "coverage did not name the doctored keys pin (P17 acceptance 3): $out"
 rm -rf "$tmp"
 
-echo "test-checks: all checks reject their fixtures"
+echo "test-checks: the checks of sections 7 to 12 reject their fixtures"
 ./scripts/check-source-deps.sh --self-test  # D1, D2 of doc/TASK-S1.md (CS1)
 ./scripts/check-owner-imports.sh --self-test  # O8 of doc/TASK-B7.md (CO1)
 ./scripts/check-trace.sh --self-test  # integration rule 3 (CT2)
@@ -484,3 +506,6 @@ rm -rf "$tmp"
 
 # CB1: verdict equivalence of the Lake store on a scratch package (scripts/test-lake-store.sh, about 10 s).
 ./scripts/test-lake-store.sh >/dev/null || fail "test-lake-store.sh failed"
+fi  # part b
+
+echo "test-checks: part $part passed"
