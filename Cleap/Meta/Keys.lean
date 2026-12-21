@@ -1,4 +1,5 @@
 import Cleap.Meta.Legal
+import Cleap.Meta.Reason
 import KicsLean.KeyShape
 library_module generator
 
@@ -100,20 +101,11 @@ def KeysType.render : KeysType → String
   | .pairWithPairField => "a pair with a pair field"
   | .pairOfUnkeyed => "a pair of types without key lemmas"
 
-/-- Which resource ran out (step P18.1): told apart by Lean's own tags (`runtime.maxHeartbeats`,
-`runtime.maxRecDepth`), never by text. -/
-inductive KeysLimit where
-  | heartbeats
-  | recDepth
-  deriving DecidableEq, Repr, Inhabited, ToJson, FromJson
+/-- Which resource ran out (step P18.1): the shared `Cleap.Meta.Limit` (step P19.1). -/
+abbrev KeysLimit := Limit
 
-/-- What kind of generator fault (step P18.1, Fable's ruling D2.3): a failure a test injected into a
-completed attempt (the injection option naming its label), or any other failure the
-generator did not classify at its source (closed world: an untagged error is a fault). -/
-inductive KeysFault where
-  | injected
-  | unexpected
-  deriving DecidableEq, Repr, Inhabited, ToJson, FromJson
+/-- What kind of generator fault (step P18.1): the shared `Cleap.Meta.Fault` (step P19.1). -/
+abbrev KeysFault := Fault
 
 /-- The construct at which a key-consistency walk got stuck (`Cleap.Meta.WalkStuck`). -/
 abbrev KeysConstruct := MonoTac.WalkStuck
@@ -194,44 +186,40 @@ def KeysReason.withDetail (r : KeysReason) (d : String) : KeysReason :=
   | .fault k _ => .fault k d
   | r => r
 
-/-- The reason as a message to throw: the rendered text, tagged with the encoded reason (D2). -/
-def KeysReason.encode (r : KeysReason) : MessageData :=
-  .tagged (keysReasonTag ++ Name.mkSimple (toJson r).compress) (r.message : MessageData)
+/-- Ordinary, a limit or a fault (step P19.1, D1). -/
+def KeysReason.kind : KeysReason → ReasonKind
+  | .limit l _ => .limit l
+  | .fault f _ => .fault f
+  | _ => .ordinary
 
-/-- The reason tagged onto a message of the throw site's own, shown in the user's naming context.
-The throw site leaves `detail` empty: the catch site renders the message once and fills it in
-(`KeysReason.withDetail`), so a walk failure caught and retried inside the generator costs no
-rendering. -/
+/-- Key consistency's reasons, in the shared machinery (step P19.1): the tag of step P18,
+unchanged (D2). -/
+instance : ConnReason KeysReason where
+  tag := keysReasonTag
+  limit := .limit
+  fault := .fault
+  walk? c := some (.walk c "")
+  -- Key proofs are added by their own emitter (`addKeysTheorem`, tagged `incomplete`).
+  proof? _ := none
+  kind := KeysReason.kind
+  withDetail := KeysReason.withDetail
+  message := KeysReason.message
+  cause := KeysReason.cause
+
+/-- The reason as a message to throw: the rendered text, tagged with the encoded reason (D2). -/
+def KeysReason.encode (r : KeysReason) : MessageData := ConnReason.encode r
+
+/-- The reason tagged onto a message of the throw site's own (`ConnReason.encodeWith`). -/
 def KeysReason.encodeWith (r : KeysReason) (msg : MessageData) : MessageData :=
-  .tagged (keysReasonTag ++ Name.mkSimple (toJson r).compress) msg
+  ConnReason.encodeWith r msg
 
 /-- Throws a typed reason (step P18.1). -/
 def throwKeys {α : Type} {m : Type → Type} [Monad m] [MonadError m] (r : KeysReason) : m α :=
-  throwError r.encode
+  throwReason r
 
-/-- The node of a message that carries its tag: below the contexts Lean adds when it records or
-reports one. Never inside a composition, so a wrapped inner reason isn't taken for the outer. -/
-partial def peelContext : MessageData → MessageData
-  | .withContext _ m | .withNamingContext _ m => peelContext m
-  | m => m
-
-/-- **Decodes** the reason a message carries, if it carries one: `some (.ok r)`; `some (.error _)` for
-a tag that doesn't decode (a fault, never a fall-back to text); `none` for an untagged message.
-Lean's resource limits are tagged too (`runtime.maxHeartbeats`, `runtime.maxRecDepth`). -/
+/-- **Decodes** the reason a message carries, if it carries one (`ConnReason.decode?`). -/
 def KeysReason.decode? (msg : MessageData) : Option (Except String KeysReason) :=
-  match peelContext msg with
-  | .tagged t _ =>
-    if t == `runtime.maxHeartbeats then some (.ok (.limit .heartbeats ""))
-    else if t == `runtime.maxRecDepth then some (.ok (.limit .recDepth ""))
-    else match t with
-      | .str p j =>
-        if p == keysReasonTag then
-          some (match Json.parse j >>= fromJson? with
-            | .ok r => .ok r
-            | .error e => .error s!"undecodable reason tag: {e}")
-        else none
-      | _ => none
-  | _ => none
+  ConnReason.decode? msg
 
 -- Round trip over every constructor (Fable's ruling D2.1).
 #guard [KeysReason.noSupply, .callee `a.L, .noKeyLemmas (.head `List.L) "d", .noKeyLemmas .typeParam "d",
@@ -280,10 +268,7 @@ inductive KeysFrame where
   deriving DecidableEq, Repr, Inhabited, ToJson, FromJson
 
 /-- **One attempt** (step P18.2, G2): the form tried and its outcome, `none` when it succeeded. -/
-structure KeysAttempt where
-  form : KeysForm
-  outcome : Option KeysReason := none
-  deriving DecidableEq, Repr, Inhabited, ToJson, FromJson
+abbrev KeysAttempt := Attempt KeysForm KeysReason
 
 /-- **The record of one lift's key proof** (steps P17.1, P18.2, P18.3): every attempt, in the order
 tried, each with its outcome, so a fault or a limit an earlier attempt met stays visible when a
@@ -301,25 +286,16 @@ structure KeysRecord where
   deriving Inhabited, Repr, ToJson, FromJson
 
 /-- The form that succeeded, if one did: the last attempt, when its outcome is a success. -/
-def KeysRecord.succeeded (r : KeysRecord) : Option KeysForm :=
-  match r.attempts.back? with
-  | some { form, outcome := none } => some form
-  | _ => none
+def KeysRecord.succeeded (r : KeysRecord) : Option KeysForm := Attempts.succeeded r.attempts
 
 /-- **The reason recorded for a lift without keys** (P17's rule, kept): a fault met by any attempt,
 else a limit, else the fallback's (the statement before P16), else the last attempt's. A generator
 bug is never pinned as an ordinary limitation, nor hidden behind a limit. -/
 def KeysRecord.final (r : KeysRecord) : Option KeysReason :=
-  if r.succeeded.isSome then none else
-  let rs := r.attempts.filterMap (·.outcome)
-  (rs.find? fun | .fault .. => true | _ => false) <|>
-  (rs.find? fun | .limit .. => true | _ => false) <|>
-  ((r.attempts.find? (·.form == .fallback)).bind (·.outcome)) <|>
-  rs.back?
+  Attempts.final r.attempts (prefer := (· == .fallback))
 
 /-- The reasons of the attempts that failed before the one that succeeded (P17's `earlier`). -/
-def KeysRecord.earlier (r : KeysRecord) : Array KeysReason :=
-  if r.succeeded.isSome then r.attempts.pop.filterMap (·.outcome) else #[]
+def KeysRecord.earlier (r : KeysRecord) : Array KeysReason := Attempts.earlier r.attempts
 
 /-- **What the future-frame generalisation was** for a proof in a future-frame form (step P18.3,
 G3, Fable's ruling D5 and addendum F1), `none` for another form: a proper extension was used
@@ -687,9 +663,9 @@ def keysWalk (ls : Array Ident) : Tactic.TacticM Unit := do
     MonoTac.candOf .keys e (← inferType e)
   let g ← Tactic.getMainGoal
   MonoTac.atomDiagRef.set #[]
-  MonoTac.keysStuckRef.set none
+  MonoTac.stuckRef.set none
   unless ← MonoTac.walk .keys lemmas 400 g do
-    let c := ((← MonoTac.keysStuckRef.get).map (·.2)).getD .other
+    let c := ((← MonoTac.stuckRef.get).map (·.2)).getD .other
     let msg := m!"cleap_keys: no congruence lemma closes the goal{indentExpr (← g.getType)}"
     throwError (KeysReason.encodeWith (.walk c "") msg)
   Tactic.replaceMainGoal []
@@ -1173,10 +1149,7 @@ work completed and a test injected a failure at its label (the injection option)
 `unexpected`; a tag that doesn't decode is an unexpected fault. -/
 def classifyAttempt (msg : MessageData) (detail : String) (completed injectedHere : Bool) :
     KeysReason :=
-  match KeysReason.decode? msg with
-  | some (.ok r) => r.withDetail detail
-  | some (.error e) => .fault .unexpected s!"{e}: {detail}"
-  | none => if completed && injectedHere then .fault .injected detail else .fault .unexpected detail
+  ConnReason.classify msg detail completed injectedHere
 
 -- A heartbeat or recursion limit, by Lean's tag; an untagged message, by the attempt's state.
 #guard classifyAttempt (.tagged `runtime.maxHeartbeats m!"t") "t" false false == .limit .heartbeats "t"
@@ -1283,15 +1256,8 @@ where
         if xs.size ≤ nCommon + 1 then return false
         xs[nCommon:xs.size - 1].toArray.anyM fun p => return (← normArgTy (← inferType p)).isForall
   /-- `attempt` with an injection label (`Atomic.attempt`), the reason typed (`classifyAttempt`). -/
-  attempt' (label : Name) (x : CommandElabM Unit) : CommandElabM (Option KeysReason) := do
-    let completed ← IO.mkRef false
-    let injectedHere := label != .anonymous &&
-      Atomic.cleap.test.injectFailureAt.get (← getOptions) == label.toString
-    match ← Atomic.attempt label (do x; completed.set true) (onError := (·.data)) with
-    | .ok () => return none
-    | .error e =>
-      let detail ← (← addMessageContext e).toString
-      return some (classifyAttempt e detail (← completed.get) injectedHere)
+  attempt' (label : Name) (x : CommandElabM Unit) : CommandElabM (Option KeysReason) :=
+    attemptTyped label x
 
 /-! ## `keycons`: the rule on hand-written terms (V2) -/
 

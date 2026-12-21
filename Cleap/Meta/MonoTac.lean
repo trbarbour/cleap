@@ -183,9 +183,10 @@ def recordAtomRefusal (ty : Expr) : MetaM Unit := do
   let ds ← atomDiagRef.get
   atomDiagRef.set (ds.push msg)
 
-/-- **Where a key-consistency walk got stuck** (step P18.1, Fable's ruling D3): the head of the
-subject of a `KeyS` goal that no candidate closed. Diagnostics only: it names the construct in a
-missing key proof's reason (`Cleap.Meta.KeysReason.walk`) and changes nothing the walk does. -/
+/-- **Where a walk got stuck** (step P18.1, Fable's ruling D3; every mode since step P19.1, D5):
+the head of the subject of a goal that no candidate closed. Diagnostics only: it names the construct
+in a missing proof's reason (`Cleap.Meta.KeysReason.walk`, and the other connections' `walk`) and
+changes nothing the walk does. -/
 inductive WalkStuck where
   /-- An application of a local: a parameter, a continuation or a bound function. -/
   | localApp (f : Name)
@@ -195,9 +196,14 @@ inductive WalkStuck where
   | other
   deriving DecidableEq, Repr, Inhabited, Lean.ToJson, Lean.FromJson
 
-/-- The stuck goal of the current key-consistency walk: the remaining fuel and the construct. Reset
-by the caller before a walk and read only after it failed (step P18.1). -/
-initialize keysStuckRef : IO.Ref (Option (Nat × WalkStuck)) ← IO.mkRef none
+/-- The stuck goal of the current walk: the remaining fuel and the construct. Reset by the caller
+before a walk and read only after it failed (steps P18.1, P19.1). One reference for every mode: a
+walk runs to its end before another starts. -/
+initialize stuckRef : IO.Ref (Option (Nat × WalkStuck)) ← IO.mkRef none
+
+/-- The tag prefix of a stuck walk's message (step P19.1): `walkStuckTag ++ json` of the
+construct, decoded by each connection's classifier (`Cleap.Meta.ConnReason.decode?`). -/
+def walkStuckTag : Name := `cleap.walkStuck
 
 /-- The construct at the head of a subject, in the goal's context. -/
 def WalkStuck.of (t : Expr) : MetaM WalkStuck := do
@@ -206,12 +212,21 @@ def WalkStuck.of (t : Expr) : MetaM WalkStuck := do
   | .const n _ => return .const n
   | _ => return .other
 
-/-- Records a failed `KeyS` goal: the first at the least remaining fuel wins (deterministic). -/
-def recordKeysStuck (fuel : Nat) (g : MVarId) (ty : Expr) : MetaM Unit := do
-  if let some (f, _) ← keysStuckRef.get then
+/-- Records a failed goal with subject `t`: the first at the least remaining fuel wins
+(deterministic). -/
+def recordStuck (fuel : Nat) (g : MVarId) (t : Expr) : MetaM Unit := do
+  if let some (f, _) ← stuckRef.get then
     if f ≤ fuel then return
-  let c ← g.withContext do WalkStuck.of (← instantiateMVars ty.appArg!)
-  keysStuckRef.set (some (fuel, c))
+  let c ← g.withContext do WalkStuck.of (← instantiateMVars t)
+  stuckRef.set (some (fuel, c))
+
+/-- Whether a failed goal is one of the walk's own (a predicate on a subject), not a side condition
+(a fuel bound, an equation, a scope inclusion): where a non-keys walk records that it got stuck. -/
+def isSubjectGoal (ty : Expr) : Bool :=
+  match ty.getAppFn with
+  | .const c _ => !(c == ``LE.le || c == ``Eq || c == ``KicsLean.Scope.Sub ||
+      c == ``KicsLean.InScope || c == ``True)
+  | _ => false
 
 /-- One step of the walk on `g`, within the depth bound `fuel`. Returns `true` if `g` closed. -/
 partial def walk (m : Mode) (lemmas : Array Cand) (fuel : Nat) (g : MVarId) : MetaM Bool := do
@@ -322,8 +337,12 @@ partial def walk (m : Mode) (lemmas : Array Cand) (fuel : Nat) (g : MVarId) : Me
           s.restore
         | _ => s.restore
       catch _ => s.restore
-  -- Step P18.1 (D3): where a key-consistency walk gives up on a `KeyS` goal.
-  if m == .keys && ty.isAppOfArity ``KicsLean.KeyS 7 then recordKeysStuck fuel g ty
+  -- Step P18.1 (D3): where a key-consistency walk gives up on a `KeyS` goal; step P19.1 (D5):
+  -- where any other walk gives up on a goal of its own.
+  if m == .keys then
+    if ty.isAppOfArity ``KicsLean.KeyS 7 then recordStuck fuel g ty.appArg!
+  else if isSubjectGoal ty then
+    if let some t := subject? m ty then recordStuck fuel g t
   return false
 
 /-- The walk in mode `m` over the named lemmas, on the main goal. -/
@@ -334,6 +353,7 @@ def runWalk (m : Mode) (tac : String) (ls : Array Ident) : TacticM Unit := do
     candOf m e (← inferType e)
   let g ← getMainGoal
   atomDiagRef.set #[]
+  stuckRef.set none
   unless ← walk m lemmas 400 g do
     -- Step S10 (X4): name the refused atoms and why, deduplicated, before the goal.
     let ds ← atomDiagRef.get
@@ -344,7 +364,10 @@ def runWalk (m : Mode) (tac : String) (ls : Array Ident) : TacticM Unit := do
       unless seen.contains str do
         seen := seen.push str
         out := out ++ m!"\n{d}"
-    throwError "{tac}: no congruence lemma closes the goal{indentExpr (← g.getType)}{out}"
+    -- Step P19.1: tagged with the construct where the walk got stuck, for the classifier.
+    let c := ((← stuckRef.get).map (·.2)).getD .other
+    throwError (.tagged (walkStuckTag ++ Name.mkSimple (toJson c).compress)
+      m!"{tac}: no congruence lemma closes the goal{indentExpr (← g.getType)}{out}")
   replaceMainGoal []
 
 /-- `cleap_mono [l₁, …]`: see the module doc. -/
