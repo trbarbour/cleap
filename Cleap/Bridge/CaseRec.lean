@@ -1,4 +1,5 @@
 import Cleap.Bridge.PairGenRules
+library_module bridge
 
 /-!
 # Cleap.Bridge.CaseRec: a case whose branches recur, and a recursive scrutinee (step V6)

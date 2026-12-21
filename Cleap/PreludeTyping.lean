@@ -1,6 +1,7 @@
 import Cleap.Prelude
 import KicsLean.SortedGeneric
 import KicsLean.AtomGuard
+theorem CleapLibraryModule.Cleap.PreludeTyping.runtime : True := trivial
 
 /-!
 # Cleap.PreludeTyping: typing of the prelude's combinators (step N2d)

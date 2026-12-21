@@ -1,5 +1,6 @@
 import Cleap.Std.ProdProj
 import Cleap.Std.ProdBranch
+library_module generator
 
 /-!
 # Cleap.Std.ProdProjSem: what a pair hole and its projections mean (step P11)

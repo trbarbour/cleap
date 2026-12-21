@@ -1,4 +1,5 @@
 import KicsLean.Core
+theorem CleapLibraryModule.Cleap.Prelude.runtime : True := trivial
 
 /-!
 # Cleap.Prelude: what generated code targets, beyond `KicsLean.Core` (TASK-3y, "Runtime types")

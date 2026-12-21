@@ -1,4 +1,5 @@
 import Cleap.Bridge.PairCompleteF
+library_module bridge
 
 /-!
 # Cleap.Bridge.PairRec: the recursion rule (step V2.2, V3)

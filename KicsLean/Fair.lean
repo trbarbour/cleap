@@ -1,4 +1,5 @@
 import KicsLean.Search
+theorem CleapLibraryModule.KicsLean.Fair.runtime : True := trivial
 
 /-!
 # KicsLean.Fair: resources, stages and a fair schedule (step F1, F1.0)

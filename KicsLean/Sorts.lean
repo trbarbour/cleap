@@ -1,5 +1,6 @@
 import KicsLean.SortCounterexample
 import KicsLean.Invariants
+theorem CleapLibraryModule.KicsLean.Sorts.runtime : True := trivial
 
 /-!
 # KicsLean.Sorts: type codes, typing contexts and compatible maps (step R2, Z1–Z8)

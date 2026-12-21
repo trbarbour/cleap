@@ -1,3 +1,4 @@
+theorem CleapLibraryModule.Cleap.Placeholders.runtime : True := trivial
 /-!
 # Cleap.Placeholders: the skeleton-side placeholders (D6, D7; TASK-3y Y2, "Placeholders")
 

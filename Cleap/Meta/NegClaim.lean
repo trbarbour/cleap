@@ -1,5 +1,6 @@
 import Cleap.Meta.Ext
 import KicsLean.Complement
+library_module generator
 
 /-!
 # Cleap.Meta.NegClaim: the claims of a negative request, registered (step NEG3, NEG3.3)

@@ -1,5 +1,6 @@
 import KicsLean.Branch
 import KicsLean.Transport
+theorem CleapLibraryModule.KicsLean.BranchTransport.runtime : True := trivial
 
 /-!
 # Typed and branch instances by transport (step N1)

@@ -1,6 +1,7 @@
 import Cleap.Std.ProdBranch
 import KicsLean.LegalHole
 import Cleap.Std.ProdProj
+library_module generator
 
 /-!
 # Cleap.Std.ProdLegal: legality of a pair, and its probe (step P11.1)

@@ -1,5 +1,6 @@
 import Lean
 import Cleap.Meta.Atomic
+library_module generator
 
 /-!
 # Cleap.Meta.Ext: environment extensions and the `logic` attribute syntax

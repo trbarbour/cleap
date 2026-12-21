@@ -1,4 +1,5 @@
 import KicsLean.RefSolver
+theorem CleapLibraryModule.KicsLean.IntervalCloser.runtime : True := trivial
 
 /-!
 # KicsLean.IntervalCloser: a checked interval closer (step K3, part K3.1)

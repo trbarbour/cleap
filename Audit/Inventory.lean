@@ -1,4 +1,4 @@
-import Cleap.Meta.Inventory
+import Audit.Library
 import Audit.InventoryExamples
 
 /-!
@@ -168,6 +168,8 @@ def check (inv : List (Name × Category × String)) (excepted : List ExceptedEdg
     let some cm := cat.find? m | continue
     for i in imps do
       let some ci := cat.find? i | continue
+      -- The foundation (step I9) is imported by every library category, as Lean's toolchain is.
+      if foundationModules.any (·.1 == i) then continue
       unless mayImport cm ci || isExcepted m i do
         out := out.push s!"H3: {m} ({cm.describe}) imports {i} ({ci.describe}), which the table forbids"
   for e in excepted do
@@ -206,7 +208,7 @@ def coverageDiff (expected : List (String × Name × Name)) (checked : List (Str
 in `Cleap.Meta.Ext` that holds it and its writer, `auditRunTokens`. A job's record is trusted as the audit command's own
 report (REPORT-E6), so no other module may write it; `lake exe inventory` checks the sources. -/
 def auditRunModules : List Name :=
-  [`Audit.Coverage, `Audit.Types, `Cleap.Meta.Audit, `Cleap.Meta.CountGate, `Cleap.Meta.Ext]
+  [`Audit.Coverage, `Audit.Types, `Cleap.Meta.AuditChecks, `Cleap.Meta.CountGate, `Cleap.Meta.Ext]
 
 /-- The tokens that name the record (built here so that this module doesn't contain them). -/
 def auditRunTokens : List String := ["auditRun" ++ "Ext", "auditBypass" ++ "Ext", "record" ++ "Checked",
@@ -219,6 +221,74 @@ def auditRunViolations (files : List (Name × String)) : List String :=
     else match auditRunTokens.find? (fun t => (text.splitOn t).length > 1) with
       | some t => some s!"E6: {m} names `{t}`; only the audit commands may write what the audit checked ({auditRunModules})"
       | none => none
+
+/-! ## Library facts against the list (step I9, L3; doc/TASK-I9.md T2, T3)
+
+Each library module states its category (`Cleap.Category`): by `library_module c` after its imports,
+or, in the runtime and the source semantics, which import nothing of Lean, by the marker theorem
+`CleapLibraryModule.<module>.<c>`. The list in `Audit/Library.lean` is the check of those facts.
+`factViolations` is one pure function of the inventory and the facts as read; `lake exe inventory`
+reads the facts from the tree's text (`textFacts`, every module, fixtures included), and `lake exe
+audit` from the loaded environment (`Cleap.Meta.Inventory.categoryOf?`) and checks that the two
+readings agree (T2). -/
+
+/-- The library category a fact's word names (`runtime`, `source`, `generator`, `bridge`). -/
+def factCategory? (w : String) : Option Category :=
+  Cleap.Meta.Inventory.libraryCategories.find? (·.keyword == w)
+
+/-- **The facts a module's text states** (L1): each `library_module c` line and each marker theorem
+`theorem CleapLibraryModule.<n>.<c> : True := trivial` at the start of a line, in order, with the
+errors of the reading: a word that is no library category, and a marker that names another module
+than `m`. A fact inside a comment would be read too; Lean reads none there, and T2 compares the two
+readings. -/
+def textFacts (m : Name) (text : String) : List Category × List String := Id.run do
+  let mut cats : Array Category := #[]
+  let mut errs : Array String := #[]
+  let markerPre := "theorem " ++ toString Cleap.Meta.Inventory.markerRoot ++ "."
+  for line in text.splitOn "\n" do
+    let line := line.trimRight
+    if line.startsWith "library_module " then
+      let w := (line.drop "library_module ".length).trim
+      match factCategory? w with
+      | some c => cats := cats.push c
+      | none => errs := errs.push s!"I9: {m} states `{w}`, which is not a library category"
+    else if line.startsWith markerPre then
+      let rest := line.drop markerPre.length
+      match rest.splitOn " " with
+      | full :: _ =>
+        let parts := full.splitOn "."
+        let w := parts.getLast!
+        let named := String.intercalate "." parts.dropLast
+        match factCategory? w with
+        | some c =>
+          if named == toString m then cats := cats.push c
+          else errs := errs.push s!"I9: {m} declares the marker of {named}, not its own"
+        | none => errs := errs.push s!"I9: {m} declares a marker for `{w}`, which is not a library category"
+      | [] => pure ()
+  return (cats.toList, errs.toList)
+
+/-- **The leaf check of the facts** (L3, T3): for every module of the inventory and every module that
+states a fact, the fact matches the list. A library module states exactly its listed category; an
+example or a fixture states none; a module in no list states none. `facts`: the modules with at least
+one fact read, and the categories read, in order. Each violation names its module. -/
+def factViolations (inv : List (Name × Category × String)) (facts : List (Name × List Category)) :
+    List String := Id.run do
+  let stated : NameMap (List Category) := facts.foldl (fun s (m, cs) => s.insert m cs) {}
+  let listed : NameMap Category := inv.foldl (fun s (m, c, _) => s.insert m c) {}
+  let mut out : Array String := #[]
+  for (m, c, _) in inv do
+    let cs := (stated.find? m).getD []
+    if c.isLibrary then
+      match cs with
+      | [] => out := out.push s!"I9: library module {m} states no category; add `library_module {c.keyword}` after its imports (or, in the runtime and the source semantics, the marker `theorem {Cleap.Meta.Inventory.markerName m c} : True := trivial`)"
+      | [c'] => if c' != c then out := out.push s!"I9: {m} states category {c'.describe}, but the list gives {c.describe}"
+      | _ => out := out.push s!"I9: {m} states a category {cs.length} times"
+    else unless cs.isEmpty do
+      out := out.push s!"I9: {m} states category {cs.head!.describe}, but the list calls it {if c == .fixture then "a fixture" else "an example"}"
+  for (m, cs) in facts do
+    if !listed.contains m && !cs.isEmpty then
+      out := out.push s!"I9: {m} states category {cs.head!.describe}, but is in no list of the inventory"
+  return out.toList
 
 /-! ## Generated files (integration step I4a, doc/CHECKS.md "Integration rules" rule 4)
 
@@ -322,7 +392,7 @@ def renderExamplesFile (es : List Entry) : String :=
   "\n".intercalate ([generatedNotice,
     "-- The examples of the module inventory (`Audit/Inventory.lean`): tests, clients, examples, tools.",
     "-- Add an entry as one line between the markers; the rest of this file is rewritten by the tool.",
-    "import Cleap.Meta.Inventory", "", "namespace Audit.Inventory", "",
+    "import Audit.Library", "", "namespace Audit.Inventory", "",
     "open Lean Cleap.Meta.Inventory", "",
     "/-- The examples: tests, clients, examples, tools (`Audit/InventoryExamples.lean`, step I4a). -/",
     "def exampleModules : List Entry := [", entriesBegin] ++

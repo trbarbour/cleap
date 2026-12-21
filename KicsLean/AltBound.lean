@@ -1,5 +1,6 @@
 import KicsLean.LocalDiscovery
 import KicsLean.AtomGuard
+theorem CleapLibraryModule.KicsLean.AltBound.runtime : True := trivial
 
 /-!
 # A bound on alternatives (step S4, A3: E5)

@@ -1,4 +1,5 @@
 import KicsLean.Completeness
+theorem CleapLibraryModule.KicsLean.Goodness.runtime : True := trivial
 
 /-!
 # KicsLean.Goodness: G9 for the unifiers and goodness of lifted functions (step 2d)

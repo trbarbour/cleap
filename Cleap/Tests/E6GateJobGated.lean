@@ -1,5 +1,5 @@
 import Cleap.Tests.E6GateFixture
-import Cleap.Meta.Audit
+import Cleap.Meta.AuditChecks
 import Audit.Types
 
 /-!

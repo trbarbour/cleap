@@ -1,4 +1,5 @@
 import Cleap.Bridge.GraphPair
+library_module bridge
 
 /-!
 # Cleap.Bridge.GraphPrivs: two private binders, one simultaneous extension (step G8.3)

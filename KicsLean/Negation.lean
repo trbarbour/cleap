@@ -1,4 +1,5 @@
 import KicsLean.SortedModel
+theorem CleapLibraryModule.KicsLean.Negation.runtime : True := trivial
 
 /-!
 # KicsLean.Negation: evidence for two polarities, and its laws (steps NEG1, NEG2)

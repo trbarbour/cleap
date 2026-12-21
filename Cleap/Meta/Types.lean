@@ -1,6 +1,7 @@
 import Cleap.Prelude
 import Cleap.Meta.Ext
 import Cleap.Meta.Shape
+library_module generator
 
 /-!
 # Cleap.Meta.Types: `deriving Lifted` (D2; TASK-3y Y2, "Types")

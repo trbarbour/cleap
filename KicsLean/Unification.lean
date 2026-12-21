@@ -1,4 +1,5 @@
 import KicsLean.Invariants
+theorem CleapLibraryModule.KicsLean.Unification.runtime : True := trivial
 
 /-!
 # KicsLean.Unification: W1, U1–U3 (step 2c)

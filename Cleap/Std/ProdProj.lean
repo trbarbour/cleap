@@ -1,4 +1,5 @@
 import Cleap.Std.ProdCore
+library_module generator
 
 /-!
 # Cleap.Std.ProdProj: the projection of an unopened pair, as an operand (step P11.0)

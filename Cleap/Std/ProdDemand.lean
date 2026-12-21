@@ -1,5 +1,6 @@
 import Cleap.Std.ProdBranch
 import KicsLean.Derive
+library_module generator
 
 /-!
 # Cleap.Std.ProdDemand: the product owner's demand bound (step P10.1)

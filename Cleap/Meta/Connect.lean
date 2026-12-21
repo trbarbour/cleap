@@ -18,6 +18,7 @@ import KicsLean.LegalHole
 import KicsLean.BoolUnifyMono
 import KicsLean.KeyShape
 import KicsLean.Derive
+library_module generator
 
 /-!
 # Cleap.Meta.Connect: generated types on the verified runtime (TASK-3i I1, decision J1)

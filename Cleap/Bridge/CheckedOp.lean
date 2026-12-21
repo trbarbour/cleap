@@ -1,4 +1,6 @@
 import Cleap.Source.Semantics
+import Cleap.Category
+library_module bridge
 
 /-!
 # Cleap.Bridge.CheckedOp: registered checked operations (step V2.4, D35, F8)

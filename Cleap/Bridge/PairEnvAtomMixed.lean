@@ -1,4 +1,5 @@
 import Cleap.Bridge.PairEnvAtom
+library_module bridge
 
 /-!
 # Cleap.Bridge.PairEnvAtomMixed: an atom on a projection and a scalar unknown (step G5.4)

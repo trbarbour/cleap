@@ -1,5 +1,7 @@
 import Lean
 import Cleap.Prelude
+import Cleap.Category
+library_module generator
 
 /-!
 # Cleap.Meta.Shape: the one place that names the extra constructors

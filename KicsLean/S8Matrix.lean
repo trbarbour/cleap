@@ -1,5 +1,6 @@
 import KicsLean.PairField
 import KicsLean.S7Matrix
+theorem CleapLibraryModule.KicsLean.S8Matrix.runtime : True := trivial
 
 /-!
 # KicsLean.S8Matrix: a number field of a pair under a constraint, the cases (step S8)

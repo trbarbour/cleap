@@ -3,6 +3,7 @@ import Cleap.Source.Syntax
 import Cleap.Placeholders
 import Cleap.Bridge.CheckedOp
 import Cleap.Meta.Ext
+library_module bridge
 
 /-!
 # Cleap.Bridge.Extract: from a `@[logic]` declaration to a source term (doc/TASK-S2.md, V7)

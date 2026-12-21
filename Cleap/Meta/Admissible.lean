@@ -1,4 +1,5 @@
 import Cleap.Meta.Ext
+library_module generator
 
 /-!
 # Cleap.Meta.Admissible: which types `free` may range over (Q15; REVIEW-3Y-2D-T2 §3)

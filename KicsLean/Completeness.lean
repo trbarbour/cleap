@@ -1,5 +1,6 @@
 import KicsLean.Unification
 import KicsLean.Proofs
+theorem CleapLibraryModule.KicsLean.Completeness.runtime : True := trivial
 
 /-!
 # KicsLean.Completeness: W3, C1 and theorem E (step 2c)

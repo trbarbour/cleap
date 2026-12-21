@@ -1,5 +1,6 @@
 import Cleap.Bridge.RecSupply
 import Cleap.Bridge.PairRecRules
+library_module bridge
 
 /-!
 # Cleap.Bridge.RecLSLift: the lift of an allocating recursion is the model (step V10.1)

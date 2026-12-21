@@ -1,4 +1,4 @@
-import Cleap.Meta.Audit
+import Cleap.Meta.AuditChecks
 
 /-!
 # The audit's axiom walk across a cycle (step B1: A1, Q1)

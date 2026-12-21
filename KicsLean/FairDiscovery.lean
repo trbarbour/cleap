@@ -1,5 +1,6 @@
 import KicsLean.FairSound
 import KicsLean.Levels
+theorem CleapLibraryModule.KicsLean.FairDiscovery.runtime : True := trivial
 
 /-!
 # KicsLean.FairDiscovery: the fair schedule finds every derivation (step F1, F1.3)

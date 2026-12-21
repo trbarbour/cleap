@@ -1,4 +1,5 @@
 import KicsLean.RigidProofs
+theorem CleapLibraryModule.KicsLean.GoodGeneric.runtime : True := trivial
 
 /-!
 # KicsLean.GoodGeneric: goodness, generic over the scope shape (step E1, E1.3; decision K5)

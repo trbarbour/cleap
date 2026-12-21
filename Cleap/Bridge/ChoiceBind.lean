@@ -1,5 +1,6 @@
 import Cleap.Bridge.DetTrack
 import Cleap.Bridge.PairCase
+library_module bridge
 
 /-!
 # Cleap.Bridge.ChoiceBind: a non-deterministic dependent binding (step G9.3)

@@ -80,7 +80,7 @@ is a library module of the inventory, or the toolchain's. Since step E10 the pag
 #guard_msgs in
 #eval show Lean.CoreM _ from do
   let env ← Lean.getEnv
-  let lib := Cleap.Meta.Inventory.librarySet
+  let lib := Cleap.Meta.Inventory.librarySetOf env
   return env.header.moduleNames.toList.filter fun m =>
     (m.getRoot == `Cleap || m.getRoot == `KicsLean || m.getRoot == `Audit) && !lib.contains m
 

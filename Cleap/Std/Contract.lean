@@ -1,3 +1,5 @@
+import Cleap.Category
+library_module generator
 /-!
 # Cleap.Std.Contract: the owners' capability contracts (step E6.3)
 

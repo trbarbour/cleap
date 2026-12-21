@@ -1,4 +1,6 @@
 import Cleap.Source.Witnesses
+import Cleap.Category
+library_module bridge
 
 /-!
 # Cleap.Bridge.SourceTrees: source terms that step S2 adds (doc/TASK-S2.md, P1, P4)

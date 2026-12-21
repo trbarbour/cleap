@@ -7,6 +7,7 @@ import Cleap.Meta.Legal
 import Cleap.Meta.Keys
 import Cleap.Meta.Admissible
 import Cleap.Meta.Audit
+library_module generator
 
 /-!
 # Cleap.Meta.Lift: generated lifted functions (D3, D8, D11, D27; TASK-3y Y1)

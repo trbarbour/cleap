@@ -4,6 +4,7 @@ import Cleap.Bridge.Extract
 import Cleap.Source.Unknowns
 import Cleap.Meta.Capability
 import KicsLean.Derive
+library_module bridge
 
 /-!
 # Cleap.Bridge.PairRoute: the route from a pairing to the claims, below the examples (step V5.1)

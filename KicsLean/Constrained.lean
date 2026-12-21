@@ -1,6 +1,7 @@
 import KicsLean.Solver
 import KicsLean.Accumulated
 import KicsLean.SearchSound
+theorem CleapLibraryModule.KicsLean.Constrained.runtime : True := trivial
 
 /-!
 # Constrained queries: atoms on a query's answers (step C1, C1.4)

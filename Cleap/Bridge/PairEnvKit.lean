@@ -7,6 +7,7 @@ import Cleap.Std.Peano
 import Cleap.Std.Ground
 import KicsLean.Numerals
 import Cleap.Bridge.DetBind
+library_module bridge
 
 /-!
 # Cleap.Bridge.PairEnvKit: per-field evidence for the generated environment rule (steps V9.3, V9.4)

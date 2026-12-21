@@ -1,5 +1,6 @@
 import Cleap.Meta.Legal
 import KicsLean.KeyShape
+library_module generator
 
 /-!
 # Cleap.Meta.Keys: generated pathwise key consistency (step S5.2, C3)

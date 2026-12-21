@@ -1,5 +1,6 @@
 import Cleap.Bridge.GraphPrivs
 import Cleap.Bridge.DetBind
+library_module bridge
 
 /-!
 # Cleap.Bridge.GraphTele: the private bindings as one typed telescope (steps G9.2, G9.4)

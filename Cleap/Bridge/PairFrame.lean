@@ -4,6 +4,7 @@ import KicsLean.OpenAnswer
 import Cleap.Std.Peano
 import Cleap.Std.Ground
 import KicsLean.Numerals
+library_module bridge
 
 /-!
 # Cleap.Bridge.PairFrame: read sets, locality, merging by roots, and `Glue` (steps P9.1, P9.2)

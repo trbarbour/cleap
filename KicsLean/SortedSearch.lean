@@ -1,5 +1,6 @@
 import KicsLean.SortedModel
 import KicsLean.Completeness
+theorem CleapLibraryModule.KicsLean.SortedSearch.runtime : True := trivial
 
 /-!
 # KicsLean.SortedSearch: the instance theorem over compatible states (step R2, Z11–Z14)

@@ -4,6 +4,7 @@ import Cleap.Meta.Messages
 import Cleap.Bridge.GraphRead
 import Cleap.Bridge.Printer
 import Cleap.Bridge.Binder
+library_module bridge
 
 /-!
 # Cleap.Bridge.GraphGen: the generated graph of one query, in three requests (steps G1.3, G2, G3)

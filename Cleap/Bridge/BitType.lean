@@ -1,5 +1,6 @@
 import Cleap
 import Cleap.Bridge.Faithful
+library_module bridge
 
 /-!
 # Cleap.Bridge.BitType: the two-constant type `Bit` and its faithful encoding (step G6.3)

@@ -1,4 +1,5 @@
 import KicsLean.Fair
+theorem CleapLibraryModule.KicsLean.DepthFirst.runtime : True := trivial
 
 /-!
 # KicsLean.DepthFirst: a depth-first search, for contrast only (step F1, F1.5)

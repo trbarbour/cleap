@@ -2,6 +2,7 @@ import KicsLean.SearchSound
 import KicsLean.SemLemmas
 import KicsLean.Transport
 import KicsLean.Numerals
+theorem CleapLibraryModule.KicsLean.OpenAnswer.runtime : True := trivial
 
 /-!
 # KicsLean.OpenAnswer: coverage, residual answers and absence (step R1)

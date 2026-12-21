@@ -1,5 +1,6 @@
 import Cleap.Bridge.RecSupply
 import Cleap.Bridge.StableIdentity
+library_module bridge
 
 /-!
 # Cleap.Bridge.Regions: regions by suffix, their typing and the overlap check (step V10.2)

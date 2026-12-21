@@ -1,5 +1,6 @@
 import Cleap.Bridge.PathRun
 import KicsLean.Derive
+library_module bridge
 
 /-!
 # Cleap.Bridge.CoverJoint: coverage from a joint source theorem (step P11.3)

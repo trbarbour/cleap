@@ -1,5 +1,6 @@
 import Cleap.Bridge.PairEnv
 import Cleap.Bridge.PairEnvJoint
+library_module bridge
 
 /-!
 # Cleap.Bridge.PairEnvGuard: the environment rule with a guard as a third reader (step V9.1)

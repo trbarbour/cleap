@@ -2,6 +2,7 @@ import Cleap.Std.ProdStep
 import Cleap.Std.ProdModel
 import KicsLean.SplitComplete
 import KicsLean.SortedGeneric
+library_module generator
 
 /-!
 # Cleap.Std.ProdInst: the product owner's instances on the split interface (step P5.2)

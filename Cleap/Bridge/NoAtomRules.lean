@@ -1,5 +1,6 @@
 import Cleap.Bridge.PairComplete
 import Cleap.Bridge.PairRec
+library_module bridge
 
 /-!
 # Cleap.Bridge.NoAtomRules: a program without atoms, structurally (step B7, B7.2)

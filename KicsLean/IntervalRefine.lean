@@ -1,4 +1,5 @@
 import KicsLean.IntervalCloser
+theorem CleapLibraryModule.KicsLean.IntervalRefine.runtime : True := trivial
 
 /-!
 # KicsLean.IntervalRefine: the interval closer refines the box step locally (step K4, part K4.1)

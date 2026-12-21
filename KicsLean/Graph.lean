@@ -1,4 +1,5 @@
 import KicsLean.NegProjection
+theorem CleapLibraryModule.KicsLean.Graph.runtime : True := trivial
 
 /-!
 # KicsLean.Graph: the public graph of a query (step G1)

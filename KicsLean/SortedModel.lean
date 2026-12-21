@@ -1,5 +1,6 @@
 import KicsLean.Sorts
 import KicsLean.Unification
+theorem CleapLibraryModule.KicsLean.SortedModel.runtime : True := trivial
 
 /-!
 # KicsLean.SortedModel: one joint, type-correct model of a compatible map (step R2, Z9–Z10)

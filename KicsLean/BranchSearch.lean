@@ -1,4 +1,5 @@
 import KicsLean.Prepare
+theorem CleapLibraryModule.KicsLean.BranchSearch.runtime : True := trivial
 
 /-!
 # KicsLean.BranchSearch: the reference search over branches, the leaf check, and S1–S4, A1, A2

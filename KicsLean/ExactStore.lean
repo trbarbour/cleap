@@ -1,6 +1,7 @@
 import KicsLean.Constrained
 import KicsLean.Sorts
 import KicsLean.Equality
+theorem CleapLibraryModule.KicsLean.ExactStore.runtime : True := trivial
 
 /-!
 # The exact store of an answer's Peano part (step C1b, C1b.2)

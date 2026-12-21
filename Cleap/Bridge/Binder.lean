@@ -1,5 +1,6 @@
 import Cleap.Bridge.GraphPair
 import Cleap.Bridge.PeanoBridge
+library_module bridge
 
 /-!
 # Cleap.Bridge.Binder: one representation of a public binder (step G6.1, G6.2)
