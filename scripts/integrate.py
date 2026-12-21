@@ -84,7 +84,7 @@ class Obs:
     main_run_failed: bool       # ... and did not succeed (K8: an incident)
     main_change_code: bool      # the landing that made `main_sha` changed a Lean source or build file
     checks: tuple[Check, ...]   # every check run on the head
-    docs_only: bool             # the change touches only doc/** and *.md: CI skips it (paths-ignore), review alone
+    docs_only: bool             # the change touches only doc/** and *.md: CI skips its Lean jobs (CD1), no refresh
     codex_clean: bool | None    # Codex's last receipt on the change: clean, a finding, or none yet
     advisory: frozenset[str] = frozenset()   # checks advisory on this head (CM1 after a clean refresh), ignored
 
@@ -146,16 +146,13 @@ def decide(o: Obs) -> Action:
             return Refresh()
         return Wait("no store published for main's tree yet, and main's push run is still going (K7 fallback)")
     if o.docs_only:
-        # The documentation fast path (CHECKS rule 5): no CI run exists; a clean textual merge and review suffice.
+        # The documentation fast path (CHECKS rule 5, CD1): not refreshed when behind, since its Lean jobs are
+        # skipped; a clean textual merge is still needed, and then its short run's checks gate it like any other
+        # (`main` is protected: the merge needs `all green`).
         if o.mergeable is None:
             return Wait("GitHub is still computing whether the branch merges main cleanly")
         if not o.mergeable:
             return Stop("conflict with main: its own thread resolves it")
-        if o.codex_clean is False:
-            return Stop("unresolved Codex finding")
-        if o.codex_clean is None:
-            return Wait("no Codex receipt yet")
-        return Merge(o.head_sha)
     gating = [c for c in o.checks if c.name not in o.advisory]
     red = [c.name for c in gating if c.completed and c.conclusion not in ("success", "skipped", "neutral")]
     if red:
@@ -346,7 +343,7 @@ DOC_FILE: Final = re.compile(r"(^doc/|\.md$)")
 
 
 def docs_only(repo: str, number: int) -> bool:
-    """Whether the change touches only files ci.yml's paths-ignore skips (doc/**, **/*.md)."""
+    """Whether the change touches only doc/** and **/*.md, for which ci.yml skips the Lean jobs (CD1, job `changes`)."""
     files = gh_pages(f"repos/{repo}/pulls/{number}/files")
     if len(files) >= 3000:
         return False   # the API lists at most 3000 files: assume code
@@ -585,7 +582,7 @@ def admit(a: Change, b: Change, rebuild_a: frozenset[str], rebuild_b: frozenset[
         if not c.ready:
             why.append(f"#{c.pr} is not ready (own CI green and Codex clean on its head)")
         if c.docs_only:
-            why.append(f"#{c.pr} is documentation only: it lands on review alone, with no run to share")
+            why.append(f"#{c.pr} is documentation only: its run skips the Lean jobs, so there is no build to share")
         kinds = sorted({k for k in map(excluded_kind, c.files) if k is not None})
         if kinds:
             why.append(f"#{c.pr} is {' and '.join(kinds)} code")
@@ -936,9 +933,13 @@ def self_test() -> int:
     # K8: main's push run failed: stop, whatever else holds.
     d = decide(replace(behind, main_run_done=True, main_run_failed=True))
     assert isinstance(d, Stop) and "K8" in d.why, d
-    # The documentation fast path: no checks, behind main: merge on review; a finding stops; a conflict stops.
-    doc = replace(ready, behind=True, checks=(), docs_only=True)
+    # The documentation fast path (CD1): behind main, no refresh; merges once its short run is green and review is
+    # clean; no run yet waits; a red run, a finding or a conflict stops.
+    doc = replace(ready, behind=True, docs_only=True)
     assert decide(doc) == Merge(h)
+    assert isinstance(decide(replace(doc, checks=())), Wait)
+    assert isinstance(decide(replace(doc, checks=(Check(REQUIRED_CHECK, False, None),))), Wait)
+    assert isinstance(decide(replace(doc, checks=(Check(REQUIRED_CHECK, True, "failure"),))), Stop)
     assert isinstance(decide(replace(doc, codex_clean=False)), Stop)
     assert isinstance(decide(replace(doc, mergeable=False)), Stop)
     assert isinstance(decide(replace(doc, codex_clean=None)), Wait)
