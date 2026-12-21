@@ -9,6 +9,8 @@ import Cleap.Tests.E11ClientAB
 import Cleap.Tests.E11ClientBA
 import Cleap.Tests.E11PublicConst
 import Cleap.Tests.E11RogueNumber
+import Cleap.Tests.E13JointAB
+import Cleap.Tests.E13JointBA
 import Cleap.Tests.E5RogueInstance
 import Cleap.Tests.E6GateFixture
 import Cleap.Tests.E6GateJob
