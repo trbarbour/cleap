@@ -99,6 +99,33 @@ write_tree; echo 'def T.C.extra : Nat := 8' >> "$pkg/T/C.lean"
 rm -rf "$SU"; cp -r "$S1" "$SU"; cp -rn "$S2"/. "$SU"/ 2>/dev/null   # afresh: the green run above pruned it to branch one
 ci_run "$SU" green; expect "branch two from the merged store" green 0
 
+# CB2 (I7.3, K9): the store travels as an artifact, a zstd tarball of the pruned store. A run that restores it
+# into an empty store gets a cold build's verdict, in each case above that a published store can meet. Only a
+# green build publishes (the build job publishes after its --wfail build passed).
+publish() {  # $1 store, $2 artifact file: pack as ci.yml does
+  tar --zstd -cf "$2" -C "$1" .
+}
+from_artifact() {  # $1 artifact file, $2 store to create: unpack as ci.yml does
+  rm -rf "$2"; mkdir -p "$2"; tar --zstd -xf "$1" -C "$2"
+}
+SA="$tmp/art-src"; A="$tmp/store.tar.zst"
+write_tree
+ci_run "$SA" green; expect "artifact: the landing run, cold" green 4
+publish "$SA" "$A"
+from_artifact "$A" "$tmp/sa1"; ci_run "$tmp/sa1" green; expect "artifact: the same tree (main's run, a check job)" green 0
+echo 'theorem T.B.w : True := sorry' >> "$pkg/T/B.lean"
+from_artifact "$A" "$tmp/sa2"; ci_run "$tmp/sa2" green; expect "artifact: a warning in the next change" red -
+write_tree
+sed -i 's/#guard T.A.val = 1/#guard T.A.val = 2/' "$pkg/T/B.lean"
+from_artifact "$A" "$tmp/sa3"; ci_run "$tmp/sa3" green; expect "artifact: a failing compile-time test" red -
+write_tree
+sed -i 's/:= 1/:= 5/' "$pkg/T/A.lean"
+from_artifact "$A" "$tmp/sa4"; ci_run "$tmp/sa4" green; expect "artifact: a changed imported definition" red -
+write_tree
+echo 'def T.C.extra : Nat := 8' >> "$pkg/T/C.lean"
+from_artifact "$A" "$tmp/sa5"; ci_run "$tmp/sa5" green; expect "artifact: the next change builds only its own module and the root" green 2
+write_tree
+
 # The hazard behind save-on-green: keep the store after a failed --wfail build, and the warning passes.
 SH="$tmp/hazard"
 write_tree
@@ -109,4 +136,4 @@ ci_run "$SH" always
 [ "$VERDICT" = green ] \
   || fail "Lake no longer passes a stored module that warned (hazard gone): CI's save-on-green rule may be relaxed; update this test"
 
-echo "test-lake-store: cold, fetched, warning, failing test, changed import, removed module, merged stores: verdicts agree; save-on-green hazard present"
+echo "test-lake-store: cold, fetched, warning, failing test, changed import, removed module, merged stores, a store restored from an artifact: verdicts agree; save-on-green hazard present"
