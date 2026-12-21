@@ -24,6 +24,15 @@ tests A1–A4, A6). Test module.
   naming the attempt's label) is rolled back, recorded as an injected fault, and the retry proves it.
 * **A4.** Monotonicity, goodness, legality and typing make one attempt per lift: an earlier fault
   beside a success arises in key consistency only (P18's T2, `P16Tests.e5aInj`).
+* **T3 (R5; Fable's rulings D14, D19, D20).** A binder's identity is a coordinate in the lifted
+  form (`MonoTac.BinderRef`), carried by a reserved name given at introduction: same-named
+  parameters at different positions, and a shadowed parameter, are told apart; a renamed parameter
+  keeps its identity and cause; an anonymous local of a generated script carries its case, phase
+  and ordinal; a function the source binds with a lambda, applied under it, is a local the walk
+  introduced (an ordinary failure, not a fault). These are lifted-form coordinates, not source
+  indices (the report says what is not delivered).
+* **A5.** The codec round-trips (`MonoTac.binderOfIntro?`, examples in `Cleap.Meta.MonoTac`), and
+  no ordinary name decodes.
 * **A6.** `typingSource`'s outputs are unchanged on its fixtures (`Cleap.Tests.Capability` and the
   typing tests, built unchanged); typing turned off is read from the record's state.
 -/
@@ -50,7 +59,7 @@ def lawsHold {ρ : Type} [ConnReason ρ] [ToJson ρ] [FromJson ρ] [DecidableEq 
 /-- Samples of every constructor of each connection's reasons. -/
 def monoSamples : List MonoReason :=
   [.callee `c "d", .notConnected .arg (.head `T.L) "d", .notConnected .result .sort "d",
-    .pairUnconnected .contArg "d", .walk (.localApp `f) "d", .walk .other "d", .incomplete "d",
+    .pairUnconnected .contArg "d", .walk (.localApp (.stmt 0)) "d", .walk .other "d", .incomplete "d",
     .nameTaken `n "d", .limit .heartbeats "d", .limit .recDepth "d", .fault .injected "d",
     .fault .unexpected "d"]
 def goodSamples : List GoodReason :=
@@ -280,6 +289,51 @@ run_cmd do
   one "goodness" (goodRecordExt.getState env)
   one "legality" (legalRecordExt.getState env)
   one "typing" (typedRecordExt.getState env)
+
+/-! ## T3: a binder's identity (step P19.4) -/
+
+@[logic] def t3a (f : N → N) (x : N) : N := f (f x)
+@[logic] def t3b (x : N) (f : N → N) : N := f (f x)
+set_option linter.unusedVariables false in
+@[logic] def t3c (f : N → N) (f : N → N) (x : N) : N := f (f x)
+@[logic] def t3r (g : N → N) (x : N) : N := g (g x)
+@[logic] def t3w (g : ((N → N) → N) → N) : N := g (fun h => h (h N.zero))
+
+/-- The construct where the key walk of `n`'s first attempt got stuck. -/
+def stuckAt (env : Environment) (n : Name) : Option MonoTac.WalkStuck :=
+  match (keysRecordOf env n).bind (·.attempts[0]?) |>.bind (·.outcome) with
+  | some (KeysReason.walk c _) => some c
+  | _ => none
+
+/-- The cause of `n`'s key reason. -/
+def keysCause (env : Environment) (n : Name) : String :=
+  ((keysReasonOf env n).map ConnReason.cause).getD ""
+
+run_cmd do
+  let env ← getEnv
+  -- The keys statement's leading binders: the supply, the frame, then the lift's parameters.
+  unless stuckAt env ``t3a.L == some (.localApp (.stmt 2)) do throwError "T3: t3a {repr (stuckAt env ``t3a.L)}"
+  unless stuckAt env ``t3b.L == some (.localApp (.stmt 3)) do throwError "T3: t3b {repr (stuckAt env ``t3b.L)}"
+  -- Two parameters named `f`: the inner one is applied, told apart from the outer by position.
+  unless stuckAt env ``t3c.L == some (.localApp (.stmt 3)) do throwError "T3: t3c {repr (stuckAt env ``t3c.L)}"
+  -- Renamed: the same identity and cause.
+  unless stuckAt env ``t3r.L == stuckAt env ``t3a.L do throwError "T3: renamed parameter"
+  unless keysCause env ``t3r.L == keysCause env ``t3a.L do throwError "T3: renamed cause"
+  -- A lambda-bound function applied under the lambda: a local the walk introduced, ordinary.
+  unless stuckAt env ``t3w.L matches some (.localApp (.walk _)) do
+    throwError "T3: t3w {repr (stuckAt env ``t3w.L)}"
+  unless (keysReasonOf env ``t3w.L).all (!ConnReason.isFault ·) do throwError "T3: t3w is a fault"
+  -- An anonymous local of a generated script: the continuation of `P17Tests.rf` at a fixed frame,
+  -- a local the group proof's first phase introduced in the case `succ`.
+  match (keysRecordOf env ``Cleap.Bridge.P17Tests.rf.L).bind (·.attempts[0]?) |>.bind (·.outcome) with
+  | some (KeysReason.fixedFrame (.intro `succ 0 _) _) => pure ()
+  | o => throwError "T3: rf {repr o}"
+
+-- A5: the codec.
+#guard MonoTac.binderOfIntro? (MonoTac.introName 7) == some (.stmt 7)
+#guard MonoTac.binderOfIntro? (MonoTac.carrierName `succ.left 1 3) == some (.intro `succ.left 1 3)
+#guard MonoTac.binderOfIntro? (MonoTac.walkName 0) == some (.walk 0)
+#guard [`f, `b0, `_b, `_i, `_w, `x.«0»].all (MonoTac.binderOfIntro? · == none)
 
 /-! ## A6: typing turned off is a state -/
 

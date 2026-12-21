@@ -288,10 +288,11 @@ def predCallees (W : ScopeWalk) (env : Environment) (n : Name) (own : Array Name
     | none => throwError (W.tagScope (.callee c) m!"it calls `{c}`, which has no {W.what} proof")
   return out
 
-/-- Distinct identifiers `b0 b1 …` for the first `max` binders of `stmt`: the binders' own
-names can repeat or be inaccessible, and `intro` only needs names. -/
+/-- Distinct identifiers for the first `max` binders of `stmt`, the reserved `MonoTac.introName i`
+(step P19.4, D15: the name carries the binder's position, so a reason names it by identity): the
+binders' own names can repeat or be inaccessible, and `intro` only needs names. -/
 def freshIdents (stmt : Expr) (max : Nat := 1000000) : Array Ident :=
-  (List.range (binderIdents stmt max).size).toArray.map fun i => mkIdent (Name.mkSimple s!"b{i}")
+  (List.range (binderIdents stmt max).size).toArray.map fun i => mkIdent (MonoTac.introName i)
 
 /-- The proof of a plain lift `f.L` (no match on an argument), `f.L.<suffix>`. -/
 def predPlain (W : ScopeWalk) (lift : Name) : CommandElabM Unit := do
@@ -351,8 +352,8 @@ def predGroup (W : ScopeWalk) (units : Array Name) : CommandElabM Unit := do
   let hxId := names.back!
   liftTermElabM <| addTheorem groupName groupStmt (← `(Parser.Tactic.tacticSeq|
     intro $names*
-    induction $hxId:ident <;> intros <;> cleap_split_ands <;> $unfoldG:tactic <;> and_intros <;>
-      intros <;> $close:tactic))
+    induction $hxId:ident <;> cleap_carry 0 <;> cleap_split_ands <;> $unfoldG:tactic <;> and_intros <;>
+      cleap_carry 1 <;> $close:tactic))
   let mut proofs := #[groupName]
   -- 2. The projections `u.G.<suffix>`: common values, `(S) Γ x hx`, common hypotheses, then the
   -- unit's parameters and theirs, in the order of the group statement.
@@ -402,10 +403,10 @@ def predGroup (W : ScopeWalk) (units : Array Name) : CommandElabM Unit := do
   liftTermElabM <| addTheorem lName lStmt (← `(Parser.Tactic.tacticSeq|
     intro $nId:ident
     induction $nId:ident with
-    | zero => and_intros <;> intros <;> $unfoldL:tactic <;> $closeL:tactic
+    | zero => and_intros <;> cleap_carry 2 <;> $unfoldL:tactic <;> $closeL:tactic
     | succ $nId:ident $ihId:ident =>
       cleap_split_ands
-      and_intros <;> intros <;> $unfoldL:tactic <;> $closeL:tactic))
+      and_intros <;> cleap_carry 2 <;> $unfoldL:tactic <;> $closeL:tactic))
   proofs := proofs.push lName
   -- 4. The projections `u.L.<suffix>`, in `predStmt`'s order.
   for j in [:m] do

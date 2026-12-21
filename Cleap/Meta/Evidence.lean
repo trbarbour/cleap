@@ -427,7 +427,7 @@ def evidenceGroup (units : Array Name) : CommandElabM Unit := do
     let hxId := mkIdent `hx
     liftTermElabM <| addTheorem groupName groupStmt (← `(Parser.Tactic.tacticSeq|
       intro $names*
-      induction $hxId:ident <;> cleap_split_ands <;> $unfoldG:tactic <;> and_intros <;> intros <;>
+      induction $hxId:ident <;> cleap_split_ands <;> $unfoldG:tactic <;> and_intros <;> cleap_carry 1 <;>
         $closeB:tactic))
     proofs := proofs.push groupName
     -- 2. The projections `u.G_mono`.
@@ -472,7 +472,7 @@ def evidenceGroup (units : Array Name) : CommandElabM Unit := do
     induction $nId:ident with
     | zero =>
       intro $n'Id:ident $hnId:ident
-      cases $n'Id:ident <;> and_intros <;> intros <;> $unfoldL:tactic <;> $closeL:tactic
+      cases $n'Id:ident <;> and_intros <;> cleap_carry 2 <;> $unfoldL:tactic <;> $closeL:tactic
     | succ $nId:ident $ihId:ident =>
       intro $n'Id:ident $hnId:ident
       cases $n'Id:ident with
@@ -480,7 +480,7 @@ def evidenceGroup (units : Array Name) : CommandElabM Unit := do
       | succ $n'Id:ident =>
         have $ihId:ident := $ihId:ident $n'Id:ident (Nat.le_of_succ_le_succ $hnId:ident)
         cleap_split_ands
-        and_intros <;> intros <;> $unfoldL:tactic <;> $closeL:tactic))
+        and_intros <;> cleap_carry 2 <;> $unfoldL:tactic <;> $closeL:tactic))
   proofs := proofs.push lName
   for j in [:m] do
     let lc ← liftTermElabM <| mkConstWithLevelParams lNames[j]!

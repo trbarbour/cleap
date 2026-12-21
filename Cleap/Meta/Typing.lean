@@ -345,8 +345,8 @@ def typedGroup (units : Array Name) : CommandElabM Unit := do
     let hxId := names.back!
     liftTermElabM <| addTheorem groupName groupStmt (← `(Parser.Tactic.tacticSeq|
       intro $names*
-      induction $hxId:ident <;> intros <;> cleap_split_ands <;> $unfoldG:tactic <;> and_intros <;>
-        intros <;> $closeB:tactic))
+      induction $hxId:ident <;> cleap_carry 0 <;> cleap_split_ands <;> $unfoldG:tactic <;> and_intros <;>
+        cleap_carry 1 <;> $closeB:tactic))
     proofs := proofs.push groupName
     -- 2. The projections `u.G.typed`, with `TermTyping.Typed` of a connected scrutinee, or
     -- the table predicate of a pair.
@@ -402,10 +402,10 @@ def typedGroup (units : Array Name) : CommandElabM Unit := do
   liftTermElabM <| addTheorem lName lStmt (← `(Parser.Tactic.tacticSeq|
     intro $nId:ident
     induction $nId:ident with
-    | zero => and_intros <;> intros <;> $unfoldL:tactic <;> $closeL:tactic
+    | zero => and_intros <;> cleap_carry 2 <;> $unfoldL:tactic <;> $closeL:tactic
     | succ $nId:ident $ihId:ident =>
       cleap_split_ands
-      and_intros <;> intros <;> $unfoldL:tactic <;> $closeL:tactic))
+      and_intros <;> cleap_carry 2 <;> $unfoldL:tactic <;> $closeL:tactic))
   proofs := proofs.push lName
   -- 4. The projections `u.L.typed`.
   for j in [:m] do

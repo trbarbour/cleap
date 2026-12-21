@@ -183,13 +183,79 @@ def recordAtomRefusal (ty : Expr) : MetaM Unit := do
   let ds ← atomDiagRef.get
   atomDiagRef.set (ds.push msg)
 
+/-- **A binder's identity** (step P19.4, R5; Fable's rulings D14–D16): a coordinate in the lifted
+form, never a name. `stmt pos` is the `pos`-th leading binder of the statement under proof;
+`intro case phase k` is the `k`-th local that phase `phase` of a generated proof script introduced
+anonymously, in the goal tagged `case`. Each is carried by a reserved name given at introduction
+(`introName`, `carrierName`), which no source binder and none of Lean's own names can spell (a
+numeric name component); a printed name is presentation only. There is no unknown value: a local
+without a carrier is a generator fault. -/
+inductive BinderRef where
+  | stmt (pos : Nat)
+  | intro (case : Name) (phase k : Nat)
+  /-- The `k`-th local the walk itself introduced, going under a binder of a goal (a lambda of
+  the lifted body, such as a function the source binds and applies; Fable's ruling D20). -/
+  | walk (k : Nat)
+  deriving DecidableEq, Repr, Inhabited, Lean.ToJson, Lean.FromJson
+
+/-- The reserved name of the statement's `i`-th leading binder, as a generated script introduces
+it (`_b.i`, the last component numeric). -/
+def introName (i : Nat) : Name := .num `_b i
+
+/-- The reserved name of the `k`-th local introduced anonymously by phase `p` of a generated
+script, in the goal tagged `case` (`case._i.p.k`). -/
+def carrierName (case : Name) (p k : Nat) : Name := .num (.num (.str case "_i") p) k
+
+/-- The reserved name of the `k`-th local the current walk introduced (`_w.k`). -/
+def walkName (k : Nat) : Name := .num `_w k
+
+/-- The identity a reserved name carries; `none` for any other name. -/
+def binderOfIntro? : Name → Option BinderRef
+  | .num (.str .anonymous "_b") i => some (.stmt i)
+  | .num (.str .anonymous "_w") k => some (.walk k)
+  | .num (.num (.str c "_i") p) k => some (.intro c p k)
+  | _ => none
+
+/-- A short presentation of a binder's identity. -/
+def BinderRef.render : BinderRef → String
+  | .stmt i => s!"the statement's binder {i}"
+  | .intro c p k => s!"local {k} introduced in phase {p}" ++
+      (if c.isAnonymous then "" else s!" of case {c}")
+  | .walk k => s!"local {k} introduced by the walk"
+
+example : binderOfIntro? (introName 3) = some (.stmt 3) := by decide
+example : binderOfIntro? (carrierName `succ 1 2) = some (.intro `succ 1 2) := by decide
+example : binderOfIntro? (carrierName .anonymous 0 0) = some (.intro .anonymous 0 0) := by decide
+example : binderOfIntro? (walkName 4) = some (.walk 4) := by decide
+example : binderOfIntro? `b0 = none := by decide
+example : binderOfIntro? `_b = none := by decide
+
+/-- `cleap_carry p` (step P19.4, D16): introduces every leading binder of the goal, then gives each
+inaccessible local of the context (the binders just introduced and the fields and hypotheses an
+`induction` or `cases` introduced anonymously) the reserved carrier `carrierName tag p k`, `k`
+counting them in context order and `tag` the goal's tag. Locals with accessible names (the
+statement's, by `introName`) keep them. -/
+elab "cleap_carry " p:num : tactic => do
+  let g ← getMainGoal
+  let (_, g) ← g.intros
+  let tag ← g.getTag
+  let mut g := g
+  let mut k := 0
+  let decls := (← g.getDecl).lctx.decls.toList.filterMap id
+  for d in decls do
+    if d.isImplementationDetail || !d.userName.hasMacroScopes then continue
+    g ← g.rename d.fvarId (carrierName tag p.getNat k)
+    k := k + 1
+  replaceMainGoal [g]
+
 /-- **Where a walk got stuck** (step P18.1, Fable's ruling D3; every mode since step P19.1, D5):
 the head of the subject of a goal that no candidate closed. Diagnostics only: it names the construct
 in a missing proof's reason (`Cleap.Meta.KeysReason.walk`, and the other connections' `walk`) and
 changes nothing the walk does. -/
 inductive WalkStuck where
-  /-- An application of a local: a parameter, a continuation or a bound function. -/
-  | localApp (f : Name)
+  /-- An application of a local: a parameter, a continuation or a bound function, by its identity
+  (step P19.4). -/
+  | localApp (b : BinderRef)
   /-- An application of a constant (a combinator, a constructor, a lifted function). -/
   | const (head : Name)
   /-- Any other head (a lambda applied, a projection, a literal). -/
@@ -199,18 +265,31 @@ inductive WalkStuck where
 /-- The stuck goal of the current walk: the remaining fuel and the construct. Reset by the caller
 before a walk and read only after it failed (steps P18.1, P19.1). One reference for every mode: a
 walk runs to its end before another starts. -/
-initialize stuckRef : IO.Ref (Option (Nat × WalkStuck)) ← IO.mkRef none
+initialize stuckRef : IO.Ref (Option (Nat × Except String WalkStuck)) ← IO.mkRef none
 
 /-- The tag prefix of a stuck walk's message (step P19.1): `walkStuckTag ++ json` of the
 construct, decoded by each connection's classifier (`Cleap.Meta.ConnReason.decode?`). -/
 def walkStuckTag : Name := `cleap.walkStuck
 
-/-- The construct at the head of a subject, in the goal's context. -/
-def WalkStuck.of (t : Expr) : MetaM WalkStuck := do
+/-- The construct at the head of a subject, in the goal's context; an error naming the local when
+the head is a local without a carrier (step P19.4, D20: a generator fault, never a name). -/
+def WalkStuck.of (t : Expr) : MetaM (Except String WalkStuck) := do
   match t.getAppFn with
-  | .fvar id => return .localApp (← id.getUserName).eraseMacroScopes
-  | .const n _ => return .const n
-  | _ => return .other
+  | .fvar id =>
+    let n ← id.getUserName
+    return match binderOfIntro? n with
+      | some b => .ok (.localApp b)
+      | none => .error s!"a walk is stuck at a local `{n.eraseMacroScopes}` that carries no identity"
+  | .const n _ => return .ok (.const n)
+  | _ => return .ok .other
+
+/-- The construct where the last walk got stuck (`.other` if none was recorded); throws an
+untagged error, classified as a generator fault, for a local without a carrier. -/
+def takeStuck : MetaM WalkStuck := do
+  match (← stuckRef.get) with
+  | none => return .other
+  | some (_, Except.ok c) => return c
+  | some (_, Except.error e) => throwError "{e}"
 
 /-- Records a failed goal with subject `t`: the first at the least remaining fuel wins
 (deterministic). -/
@@ -228,6 +307,18 @@ def isSubjectGoal (ty : Expr) : Bool :=
       c == ``KicsLean.InScope || c == ``True)
   | _ => false
 
+/-- The number of locals the current walk introduced (step P19.4, D20): reset with `stuckRef`. -/
+initialize walkIntroRef : IO.Ref Nat ← IO.mkRef 0
+
+/-- `g.intros`, each new local named by its carrier `walkName k` (step P19.4, D20). -/
+def introsCarried (g : MVarId) : MetaM MVarId := do
+  let (xs, g) ← g.intros
+  let mut g := g
+  for x in xs do
+    let k ← walkIntroRef.modifyGet fun k => (k, k + 1)
+    g ← g.rename x (walkName k)
+  return g
+
 /-- One step of the walk on `g`, within the depth bound `fuel`. Returns `true` if `g` closed. -/
 partial def walk (m : Mode) (lemmas : Array Cand) (fuel : Nat) (g : MVarId) : MetaM Bool := do
   if fuel == 0 then return false
@@ -236,7 +327,7 @@ partial def walk (m : Mode) (lemmas : Array Cand) (fuel : Nat) (g : MVarId) : Me
   -- disjointness or the inclusion of `KeyS.weak`), so it is not a goal of its own (and is not
   -- introduced: `Region` is a predicate).
   if m == .keys && (← instantiateMVars (← g.getType)).isConstOf ``KicsLean.Region then return true
-  let g ← (do let (_, g') ← g.intros; pure g')
+  let g ← introsCarried g
   let ty ← whnfR (← instantiateMVars (← g.getType))
   -- Fuel side conditions.
   if ty.isAppOfArity ``LE.le 4 then
@@ -354,6 +445,7 @@ def runWalk (m : Mode) (tac : String) (ls : Array Ident) : TacticM Unit := do
   let g ← getMainGoal
   atomDiagRef.set #[]
   stuckRef.set none
+  walkIntroRef.set 0
   unless ← walk m lemmas 400 g do
     -- Step S10 (X4): name the refused atoms and why, deduplicated, before the goal.
     let ds ← atomDiagRef.get
@@ -365,7 +457,7 @@ def runWalk (m : Mode) (tac : String) (ls : Array Ident) : TacticM Unit := do
         seen := seen.push str
         out := out ++ m!"\n{d}"
     -- Step P19.1: tagged with the construct where the walk got stuck, for the classifier.
-    let c := ((← stuckRef.get).map (·.2)).getD .other
+    let c ← takeStuck
     throwError (.tagged (walkStuckTag ++ Name.mkSimple (toJson c).compress)
       m!"{tac}: no congruence lemma closes the goal{indentExpr (← g.getType)}{out}")
   replaceMainGoal []

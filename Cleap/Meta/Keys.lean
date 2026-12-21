@@ -125,7 +125,7 @@ inductive KeysReason where
   /-- The walk found no lemma; `construct` is where it got stuck. -/
   | walk (construct : KeysConstruct) (detail : String)
   /-- A continuation `f` whose hypothesis is at a fixed frame is used after a sharing step (P16). -/
-  | fixedFrame (f : Name) (detail : String)
+  | fixedFrame (b : MonoTac.BinderRef) (detail : String)
   /-- A caller of the captured-form group `c` cannot give its captured parameter's hypothesis over
   future frames (the caller check of step P17.2); the walk got stuck at `construct`. -/
   | callerOfCaptured (c : Name) (construct : KeysConstruct) (detail : String)
@@ -218,9 +218,9 @@ def KeysReason.decode? (msg : MessageData) : Option (Except String KeysReason) :
 
 -- Round trip over every constructor (Fable's ruling D2.1).
 #guard [KeysReason.noSupply, .callee `a.L, .noKeyLemmas (.head `List.L) "d", .noKeyLemmas .typeParam "d",
-    .noKeyLemmas .pairWithPairField "d", .noKeyLemmas .pairOfUnkeyed "d", .walk (.localApp `f) "d",
-    .walk (.const `KicsLean.rigid2) "d", .walk .other "d", .fixedFrame `b2 "d",
-    .callerOfCaptured `rf.L (.localApp `g) "d", .incomplete "d", .limit .heartbeats "d",
+    .noKeyLemmas .pairWithPairField "d", .noKeyLemmas .pairOfUnkeyed "d", .walk (.localApp (.stmt 0)) "d",
+    .walk (.const `KicsLean.rigid2) "d", .walk .other "d", .fixedFrame (.stmt 2) "d",
+    .callerOfCaptured `rf.L (.localApp (.intro `succ 1 0)) "d", .incomplete "d", .limit .heartbeats "d",
     .limit .recDepth "d", .fault .injected "d", .fault .unexpected "d"].all fun r =>
   match KeysReason.decode? r.encode with
   | some (.ok r') => r' == r
@@ -665,7 +665,8 @@ syntax (name := keysSharedTac) "cleap_keys_shared " "[" ident,* "]"
 `KeyS σ K' _ t` and `t` applies a local function `f` whose key hypothesis (a local whose
 conclusion is `KeyS σ K _ (f …)`) is stated at a frame `K` other than `K'`. A function parameter's
 hypothesis is stated at the frame where it was introduced (doc/TASK-P16.md Q2); the walk doesn't
-infer the general one from it (Q3). -/
+infer the general one from it (Q3). The local's name as introduced: its reserved carrier, read
+back by `MonoTac.binderOfIntro?` (step P19.4). -/
 def fixedFrameCont? (g : MVarId) : MetaM (Option Name) := g.withContext do
   let ty ← whnfR (← instantiateMVars (← g.getType))
   unless ty.isAppOfArity ``KicsLean.KeyS 7 do return none
@@ -684,7 +685,7 @@ def fixedFrameCont? (g : MVarId) : MetaM (Option Name) := g.withContext do
       -- The same frame, or a frame the hypothesis quantifies (a general one): not fixed.
       if K == K' || xs.contains K then return none
       if (t.find? fun s => s.getAppFn == f).isSome then
-        return some (← f.fvarId!.getUserName).eraseMacroScopes
+        return some (← f.fvarId!.getUserName)
       else return none
     if let some f := found then return some f
   return none
@@ -701,8 +702,9 @@ def keysWalk (ls : Array Ident) : Tactic.TacticM Unit := do
   let g ← Tactic.getMainGoal
   MonoTac.atomDiagRef.set #[]
   MonoTac.stuckRef.set none
+  MonoTac.walkIntroRef.set 0
   unless ← MonoTac.walk .keys lemmas 400 g do
-    let c := ((← MonoTac.stuckRef.get).map (·.2)).getD .other
+    let c ← MonoTac.takeStuck
     let msg := m!"cleap_keys: no congruence lemma closes the goal{indentExpr (← g.getType)}"
     throwError (KeysReason.encodeWith (.walk c "") msg)
   Tactic.replaceMainGoal []
@@ -739,8 +741,12 @@ def keysWalk (ls : Array Ident) : Tactic.TacticM Unit := do
       s.restore
       -- Step P16 (T3): a continuation used after a sharing step, its hypothesis at a fixed frame.
       if let some f := f? then
+        -- Step P19.4 (D18, D20): the identity in the payload, the printed name in the message only;
+        -- a local without a carrier is a generator fault.
+        let some b := MonoTac.binderOfIntro? f
+          | throwError "a continuation at a fixed frame is a local `{f.eraseMacroScopes}` that carries no identity"
         let msg := m!"{fixedFrameMsg}: `{f}` is used after a sharing step extended the frame{indentD ex.toMessageData}"
-        throwError (KeysReason.encodeWith (.fixedFrame f "") msg)
+        throwError (KeysReason.encodeWith (.fixedFrame b "") msg)
       throw ex
 
 /-- `KeyS σ K R t`. -/
@@ -1016,8 +1022,8 @@ def keysGroup (units : Array Name) (mode : KeysForm := .future) : CommandElabM U
   let inv ← `(tactic| cleap_keys_inv [$invs,*])
   liftTermElabM <| addKeysTheorem groupName groupStmt (← `(Parser.Tactic.tacticSeq|
     intro $names*
-    induction $xId:ident <;> intros <;> $inv:tactic <;> cleap_split_ands <;> $unfoldG:tactic <;>
-      and_intros <;> intros <;> $close:tactic))
+    induction $xId:ident <;> cleap_carry 0 <;> $inv:tactic <;> cleap_split_ands <;> $unfoldG:tactic <;>
+      and_intros <;> cleap_carry 1 <;> $close:tactic))
   let mut proofs := #[groupName]
   -- 2. The projections `u.G.keys`, in the group statement's order.
   for j in [:m] do
@@ -1097,10 +1103,10 @@ def keysGroup (units : Array Name) (mode : KeysForm := .future) : CommandElabM U
   liftTermElabM <| addKeysTheorem lName lStmt (← `(Parser.Tactic.tacticSeq|
     intro $nId:ident
     induction $nId:ident with
-    | zero => and_intros <;> intros <;> $unfoldL:tactic <;> $closeL:tactic
+    | zero => and_intros <;> cleap_carry 2 <;> $unfoldL:tactic <;> $closeL:tactic
     | succ $nId:ident $ihId:ident =>
       cleap_split_ands
-      and_intros <;> intros <;> $unfoldL:tactic <;> $closeL:tactic))
+      and_intros <;> cleap_carry 2 <;> $unfoldL:tactic <;> $closeL:tactic))
   proofs := proofs.push lName
   -- 4. The projections `u.L.keys`.
   for j in [:m] do

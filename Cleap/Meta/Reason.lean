@@ -61,8 +61,8 @@ inductive ReasonKind where
 
 /-- How a construct is shown in a cause. -/
 def MonoTac.WalkStuck.render : MonoTac.WalkStuck → String
-  -- A local's name is the generator's intro name (`b2`), not the source's: kept out of the cause
-  -- (Fable's addendum F2), shown in the message.
+  -- A local's identity (`BinderRef`, step P19.4) is kept out of the cause (Fable's addendum F2,
+  -- D8): the constructor only.
   | .localApp _ => "an application of a local"
   | .const n => s!"`{n}`"
   | .other => "another term"
