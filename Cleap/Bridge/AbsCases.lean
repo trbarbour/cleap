@@ -63,38 +63,14 @@ The extended library as a `RuleLib` is `libX`. Step A4 gives it a search directe
   unknowns. Constructive (`ratioMax`, `two_rows`). Three rows (A3's T1) and divisibility stay outside.
 * **T9** `compatA` adapts a checker of R2's library to this one; it stays explicit.
 
-## The rule inventory (A4.6, T12)
+## The rule inventory (A4.6, T12; generated since step A5)
 
-Every root of the library behind `#logic_neg_table`: the twelve absence roots of `libX` here, and
-the value rule of `Cleap.Bridge.ValRule` (summand `libVal` of `libXV`). *Demand premises* are what
-the checker requires of the term and the environment; *introduced by* names the change of evidence
-that made the tree admissible.
-
-| Root | Printed tree | Demand premises (checked by `checkX` at `ρ`) | Scope | Introduced by |
-| --- | --- | --- | --- | --- |
-| `guardAtom` | `guardAtom` | `atom &> e` with the atom false at `ρ` (an outer operand that doesn't decode counts as false) | no result | NEG4 leaf |
-| `guardProjAtom` | `guardProjAtom` | `(let y := x.1; atom) &> e`, the atom false at the first field of `x` | no result | NEG4 leaf (G4) |
-| `guardProj` | `guardProj` | a guard whose condition is a chain of `let`-bound projections then an atom, false at the chain's environment | no result | A2.2 |
-| `fail` | `fail` | `failed` | no result | A1 (L2) |
-| `choice` | `choice(l, r)` | `e₁ ? e₂`, both subtrees accepted | no result | A1 (L3) |
-| `guardJoint` (top level) | `guardJoint` | some atom of the leading guard chain is false at `ρ` (`anyFalse`) | no result | A1 (L4) |
-| `guardJoint` (under `letFree`) | `letFree(…guardJoint…)` | bounds only: the leading atoms on the bound unknown have an empty set of values (`jointEmptyB`, the bounds procedure) | no result | R2 (`jointEmpty` in `AdmA`); atoms that don't read the unknown decided first, A2.5 (P9) |
-| `guardBody` | `guardBody(c)` | `g &> e`, the subtree accepted for `e` (`g` still demanded where the program runs) | no result | A1 |
-| `letFree` | `letFree(c)` | `let y := free; body`, `c` valid at every value of `y`: a number by `checkAll` (subtrees `fail`, `choice`, `guardBody`, `pairFst`, `pairSnd`, the bounds-only `guardJoint`), another type by `checkIndep` (the same without the leaf) | no result | A1 (L5); any checked subtree by A3 (K3; T6 of A4) |
-| `letCases` | `letCases(zero: cz, succ: cs)` | `let y := free; body` on a number, `cz` at `y = 0` and `cs` at every successor (`checkSucc`) | no result | A2.1 |
-| `caseZero` | `caseZero(c)` | a match on a number variable whose value at `ρ` is zero, `c` for the zero branch | no result | A1 (L7) |
-| `caseSucc` | `caseSucc(c)` | a match on a number variable whose value at `ρ` is a successor, `c` for the successor branch | no result | A1 (L7) |
-| `pairFst` | `pairFst(c)` | `(e₁, e₂)`, `c` for `e₁` | no result | A1 (L6) |
-| `pairSnd` | `pairSnd(c)` | `(e₁, e₂)`, `c` for `e₂` | no result | A1 (L6) |
-| `freeN` | `free{n}(multipliers ls)` | `n` private number unknowns, the leading atoms refuted by `ls` (`refutesN`: `≤` with non-negative, `=` with any multiplier; combined coefficients `≥ 0`, constant `> 0`) | no result | A2 (`free2`), vector form A3.5 |
-| `parity` | `parity{n}(atom i, divisor d)` | `n` private number unknowns, the `i`-th leading atom an equality whose coefficients `d` divides and whose constant it doesn't | no result | A3.4 |
-| `valueGuard` | `valueGuard` | the requested value is excluded by a guard on the output (`valGuard`); other values may be results | this value | R3 (`libVal`) |
-
-`guardJoint` is one root with two rules (T7): at the top level it reads atoms closed at `ρ`; under
-`letFree` it is the bounds procedure on the bound unknown. An outer conjunction and the same atoms
-under a private binding are tested apart (`A4Tests`, U4). The change of T6 (more subtrees accepted
-under `letFree` than R2's `AdmA`) is a change to tables: `AdmA.toX` keeps every old certificate
-admissible.
+The inventory of the library behind `#logic_neg_table` is data since step A5 (Z1): `rowsX` here
+(one or more rows per root, a total function of the root; `guardJoint` has two, top level and
+bounds under `letFree`), the value rules' `ValRule.rowsVal`, together `ValRule.inventoryXV`. Each
+row's exactness is the root's `exactKindX`, the decision the search reads (`rowsX_spec`).
+`#logic_rule_inventory` checks the rows against the constructors of `CertX` and `ValCert` and prints
+the table; the checked-in copy is the `#guard_msgs` in `Cleap/Bridge/A5Tests.lean`.
 -/
 
 open KicsLean (Valuation)
@@ -2999,6 +2975,78 @@ def ExactKind.text : ExactKind → String
   | .always => "exact at every input"
   | .withinTwoRows => "exact where every peeled body has at most two leading atoms (support two: rows, not unknowns)"
   | .never => "never claimed: an empty result is \"no certificate found\""
+
+/-! ## A5.1: the published inventory (Z1)
+
+One row per rule, keyed by root: `rowsX` is a total function of the root (a new root without rows
+does not compile) and every row's exactness is `(exactKindX r).text` (`rowX`), the decision the
+search reads. `#logic_rule_inventory` checks the rows against the constructors of `CertX` and prints
+the table; the checked-in copy is in `Cleap/Bridge/A5Tests.lean`. -/
+
+open Cleap.Bridge.NegTable (RuleRow) in
+/-- A row of the extended library, its exactness from the root. -/
+def rowX (r : RootX) (ctor : Lean.Name) (applies printed demand evidence : String) : RuleRow RootX :=
+  { root := r, ctor, applies, printed, demand, evidence, exact := (exactKindX r).text }
+
+open Cleap.Bridge.NegTable (RuleRow) in
+/-- **The rules of the extended library, by root** (Z1). `guardJoint` has two rules: at the top
+level it reads atoms closed at the environment; under `letFree` it is the bounds procedure on the
+bound unknown. -/
+def rowsX : RootX → List (RuleRow RootX)
+  | .guardAtom => [rowX .guardAtom ``CertX.guardAtom "anywhere" "guardAtom"
+      "`atom &> e`, the atom false at the environment (an outer operand that doesn't decode counts as false)"
+      "leaf: a false guard atom, so `atom &> e` has no output"]
+  | .guardProjAtom => [rowX .guardProjAtom ``CertX.guardProjAtom "anywhere" "guardProjAtom"
+      "`(let y := x.1; atom) &> e`, the atom false at the first field of `x`"
+      "leaf: a false atom on a first field, so the guarded term has no output"]
+  | .guardProj => [rowX .guardProj ``CertX.guardProj "anywhere" "guardProj"
+      "a guard whose condition is a chain of `let`-bound projections then an atom, false at the chain's environment"
+      "leaf: a false atom after the projection chain, so the guarded term has no output"]
+  | .fail => [rowX .fail ``CertX.fail "anywhere" "fail"
+      "`failed`"
+      "leaf: `failed` has no output"]
+  | .choice => [rowX .choice ``CertX.choice "anywhere" "choice(l, r)"
+      "`e₁ ? e₂`, both subtrees accepted"
+      "no output of either branch gives no output of the choice"]
+  | .guardJoint => [
+      rowX .guardJoint ``CertX.guardJoint "top level" "guardJoint"
+        "some atom of the leading guard chain is false at the environment (`anyFalse`)"
+        "leaf: one false atom of the chain, so the chain fails",
+      rowX .guardJoint ``CertX.guardJoint "under `letFree` (bounds only)" "letFree(…guardJoint…)"
+        "the leading atoms on the bound unknown have an empty set of values (`jointEmptyB`); atoms that don't read the unknown decided first"
+        "leaf at every value of the bound unknown: no value passes the chain"]
+  | .guardBody => [rowX .guardBody ``CertX.guardBody "anywhere" "guardBody(c)"
+      "`g &> e`, the subtree accepted for `e`"
+      "no output of the body gives no output behind the guard (`g` still demanded where the program runs)"]
+  | .letFree => [rowX .letFree ``CertX.letFree "anywhere" "letFree(c)"
+      "`let y := free; body`, `c` valid at every value of `y` (`checkAll` on a number, `checkIndep` on another type)"
+      "no output at every value of the unknown gives no output of the binding"]
+  | .letCases => [rowX .letCases ``CertX.letCases "anywhere" "letCases(zero: cz, succ: cs)"
+      "`let y := free; body` on a number, `cz` at `y = 0` and `cs` at every successor (`checkSucc`)"
+      "no output at zero and at every successor gives no output of the binding"]
+  | .caseZero => [rowX .caseZero ``CertX.caseZero "anywhere" "caseZero(c)"
+      "a match on a number variable whose value at the environment is zero, `c` for the zero branch"
+      "no output of the zero branch gives no output of the match"]
+  | .caseSucc => [rowX .caseSucc ``CertX.caseSucc "anywhere" "caseSucc(c)"
+      "a match on a number variable whose value at the environment is a successor, `c` for the successor branch"
+      "no output of the successor branch gives no output of the match"]
+  | .pairFst => [rowX .pairFst ``CertX.pairFst "anywhere" "pairFst(c)"
+      "`(e₁, e₂)`, `c` for `e₁`"
+      "no output of the first component gives no total output of the pair"]
+  | .pairSnd => [rowX .pairSnd ``CertX.pairSnd "anywhere" "pairSnd(c)"
+      "`(e₁, e₂)`, `c` for `e₂`"
+      "no output of the second component gives no total output of the pair"]
+  | .freeN => [rowX .freeN ``CertX.freeN "anywhere" "free{n}(multipliers ls)"
+      "`n` private number unknowns, the leading atoms refuted by `ls` (`refutesN`: `≤` with non-negative, `=` with any multiplier; combined coefficients `≥ 0`, constant `> 0`)"
+      "a contradictory combination of the leading atoms: no values of the unknowns pass the guard chain"]
+  | .parity => [rowX .parity ``CertX.parity "anywhere" "parity{n}(atom i, divisor d)"
+      "`n` private number unknowns, the `i`-th leading atom an equality whose coefficients `d` divides and whose constant it doesn't"
+      "an equality with no integer solution: no values of the unknowns pass the guard chain"]
+
+/-- Every row's root is its key, and its exactness is the root's (Z1, Z2: one decision). -/
+theorem rowsX_spec (r : RootX) : ∀ x ∈ rowsX r, x.root = r ∧ x.exact = (exactKindX r).text := by
+  cases r <;> intro x hx <;> simp only [rowsX, List.mem_cons, List.not_mem_nil, or_false] at hx <;>
+    first | (subst hx; exact ⟨rfl, rfl⟩) | (rcases hx with rfl | rfl <;> exact ⟨rfl, rfl⟩)
 
 /-- **Exactness at this input** (Z2, extends `findAtX_exact`): at a root whose search is exact here,
 an empty result means that no certificate with that root checks. -/

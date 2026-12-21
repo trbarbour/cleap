@@ -755,4 +755,72 @@ inductive ReadStatus where
       | .any s => s.render Cleap.Bridge.ValRule.libXV names Prod.snd
     logInfo m!"{txt}\ncuts of the round, beside the outcome: {cuts}"
 
+/-! ## A5.1: the published rule inventory (Z1)
+
+`#logic_rule_inventory` checks the inventory of the command's library (`ValRule.inventoryXV`)
+against the constructors of the two certificate types (`CertX`, `ValCert`): a constructor without a
+row, or a row naming no constructor, is an error, so a new rule without a row fails the build where
+the inventory is printed (`Cleap/Bridge/A5Tests.lean`, whose `#guard_msgs` holds the checked-in
+copy). `#logic_rule_inventory_check T [c, …]` runs the same check for any inductive type and list of
+covered constructors (the injected-failure test T1). Neither emits a declaration. -/
+
+/-- The name of the inventory command, for messages. -/
+def inventoryCmd : Name := .mkSimple "#logic_rule_inventory"
+
+/-- **The coverage check** (Z1): the constructors of `ind` that no row covers, and the covered names
+that are not constructors of `ind`. -/
+def inventoryMismatch (ind : Name) (covered : List Name) : MetaM (List Name × List Name) := do
+  let some (.inductInfo info) := (← getEnv).find? ind
+    | throwError m!"{inventoryCmd}: `{ind}` is not an inductive type"
+  let missing := info.ctors.filter (· ∉ covered)
+  let stale := covered.eraseDups.filter (· ∉ info.ctors)
+  return (missing, stale)
+
+/-- Throw unless every constructor of `ind` is covered and every covered name is a constructor. -/
+def requireCovered (ind : Name) (covered : List Name) : MetaM Unit := do
+  let (missing, stale) ← inventoryMismatch ind covered
+  unless missing.isEmpty do
+    throwError m!"{inventoryCmd}: constructor(s) of `{ind}` without an inventory row: {missing}"
+  unless stale.isEmpty do
+    throwError m!"{inventoryCmd}: inventory row(s) naming no constructor of `{ind}`: {stale}"
+
+/-- A table cell: `|` escaped. -/
+def cell (t : String) : String := t.replace "|" "\\|"
+
+/-- `#logic_rule_inventory`: check, then print, the inventory of `#logic_neg_table`'s library. -/
+syntax (name := logicRuleInventory) "#logic_rule_inventory" : command
+
+/-- `#logic_rule_inventory_check T [c, …]`: the coverage check alone, for `T` and the listed
+constructors. -/
+syntax (name := logicRuleInventoryCheck) "#logic_rule_inventory_check " ident " [" ident,* "]" : command
+
+open Cleap.Bridge.ValRule (inventoryXV libXV inventoryWorkedCase) in
+@[command_elab logicRuleInventory] def elabLogicRuleInventory : Command.CommandElab := fun _ => do
+  let txt ← Command.liftTermElabM do
+    let rows := inventoryXV
+    let cX := rows.filterMap fun x => match x.root with | .inl _ => some x.ctor | .inr _ => none
+    let cV := rows.filterMap fun x => match x.root with | .inr _ => some x.ctor | .inl _ => none
+    requireCovered ``Cleap.Bridge.AbsCases.CertX cX
+    requireCovered ``Cleap.Bridge.ValRule.ValCert cV
+    let answers (r : libXV.Root) : String := match libXV.scope r with
+      | .noResult => "no result"
+      | .valueExcluded => "this value"
+    let line (x : Cleap.Bridge.NegTable.RuleRow libXV.Root) : String :=
+      s!"| {libXV.label x.root} | {cell x.applies} | {cell x.printed} | {cell x.demand} | " ++
+        s!"{cell x.evidence} | {cell x.exact} | {answers x.root} |"
+    let hdr := "| Rule | Applies | Printed tree | Demand | Change of evidence | Exactness | Answers |\n" ++
+      "| --- | --- | --- | --- | --- | --- | --- |"
+    return s!"{inventoryCmd}: {rows.length} rules over {cX.eraseDups.length} constructors of " ++
+      s!"CertX and {cV.eraseDups.length} of ValCert, each constructor covered\n" ++
+      "\n".intercalate (hdr :: rows.map line) ++ s!"\n\n{inventoryWorkedCase}"
+  logInfo m!"{txt}"
+
+@[command_elab logicRuleInventoryCheck] def elabLogicRuleInventoryCheck : Command.CommandElab :=
+  fun stx => do
+  Command.liftTermElabM do
+    let ind ← realizeGlobalConstNoOverloadWithInfo stx[1]
+    let covered ← (stx[3].getSepArgs.toList).mapM fun c => realizeGlobalConstNoOverloadWithInfo c
+    requireCovered ind covered
+    logInfo m!"{inventoryCmd}: every constructor of `{ind}` has a row ({covered.eraseDups.length})"
+
 end Cleap.Bridge.NegTableGen

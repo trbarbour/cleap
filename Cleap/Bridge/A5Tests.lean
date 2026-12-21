@@ -23,6 +23,71 @@ open Cleap.Bridge.ValRule (libXV libXVChecker rsXV)
 
 namespace Cleap.Bridge.A5Tests
 
+/-! ## A5.1: the published inventory (Z1)
+
+The checked-in copy of the inventory: `#logic_rule_inventory` checks the rows against the
+constructors of `CertX` and `ValCert`, then prints the table; this `#guard_msgs` compares it. -/
+
+/--
+info: #logic_rule_inventory: 18 rules over 15 constructors of CertX and 2 of ValCert, each constructor covered
+| Rule | Applies | Printed tree | Demand | Change of evidence | Exactness | Answers |
+| --- | --- | --- | --- | --- | --- | --- |
+| guardAtom | anywhere | guardAtom | `atom &> e`, the atom false at the environment (an outer operand that doesn't decode counts as false) | leaf: a false guard atom, so `atom &> e` has no output | exact at every input | no result |
+| guardProjAtom | anywhere | guardProjAtom | `(let y := x.1; atom) &> e`, the atom false at the first field of `x` | leaf: a false atom on a first field, so the guarded term has no output | exact at every input | no result |
+| guardProj | anywhere | guardProj | a guard whose condition is a chain of `let`-bound projections then an atom, false at the chain's environment | leaf: a false atom after the projection chain, so the guarded term has no output | exact at every input | no result |
+| fail | anywhere | fail | `failed` | leaf: `failed` has no output | exact at every input | no result |
+| choice | anywhere | choice(l, r) | `e₁ ? e₂`, both subtrees accepted | no output of either branch gives no output of the choice | never claimed: an empty result is "no certificate found" | no result |
+| guardJoint | top level | guardJoint | some atom of the leading guard chain is false at the environment (`anyFalse`) | leaf: one false atom of the chain, so the chain fails | exact at every input | no result |
+| guardJoint | under `letFree` (bounds only) | letFree(…guardJoint…) | the leading atoms on the bound unknown have an empty set of values (`jointEmptyB`); atoms that don't read the unknown decided first | leaf at every value of the bound unknown: no value passes the chain | exact at every input | no result |
+| guardBody | anywhere | guardBody(c) | `g &> e`, the subtree accepted for `e` | no output of the body gives no output behind the guard (`g` still demanded where the program runs) | never claimed: an empty result is "no certificate found" | no result |
+| letFree | anywhere | letFree(c) | `let y := free; body`, `c` valid at every value of `y` (`checkAll` on a number, `checkIndep` on another type) | no output at every value of the unknown gives no output of the binding | exact at every input | no result |
+| letCases | anywhere | letCases(zero: cz, succ: cs) | `let y := free; body` on a number, `cz` at `y = 0` and `cs` at every successor (`checkSucc`) | no output at zero and at every successor gives no output of the binding | never claimed: an empty result is "no certificate found" | no result |
+| caseZero | anywhere | caseZero(c) | a match on a number variable whose value at the environment is zero, `c` for the zero branch | no output of the zero branch gives no output of the match | never claimed: an empty result is "no certificate found" | no result |
+| caseSucc | anywhere | caseSucc(c) | a match on a number variable whose value at the environment is a successor, `c` for the successor branch | no output of the successor branch gives no output of the match | never claimed: an empty result is "no certificate found" | no result |
+| pairFst | anywhere | pairFst(c) | `(e₁, e₂)`, `c` for `e₁` | no output of the first component gives no total output of the pair | never claimed: an empty result is "no certificate found" | no result |
+| pairSnd | anywhere | pairSnd(c) | `(e₁, e₂)`, `c` for `e₂` | no output of the second component gives no total output of the pair | never claimed: an empty result is "no certificate found" | no result |
+| freeN | anywhere | free{n}(multipliers ls) | `n` private number unknowns, the leading atoms refuted by `ls` (`refutesN`: `≤` with non-negative, `=` with any multiplier; combined coefficients `≥ 0`, constant `> 0`) | a contradictory combination of the leading atoms: no values of the unknowns pass the guard chain | exact where every peeled body has at most two leading atoms (support two: rows, not unknowns) | no result |
+| parity | anywhere | parity{n}(atom i, divisor d) | `n` private number unknowns, the `i`-th leading atom an equality whose coefficients `d` divides and whose constant it doesn't | an equality with no integer solution: no values of the unknowns pass the guard chain | never claimed: an empty result is "no certificate found" | no result |
+| valueGuard | the output, for one requested value | valueGuard | the requested value is excluded by a guard on the output (`valGuard`) | leaf: the guard on the output rejects this value; other values may be results | exact at every input | this value |
+| outsideImage | the output, for one requested value | outsideImage | `let y := free; guards; R` where the image reader finds that no value of `y` gives the requested value (`pre?`: a successor at zero, or a constant or public variable other than the value) | leaf: the value is outside the image of the result, so it is not an output | exact at every input | this value |
+
+A disabled root beneath an enabled one (A4Tests, u2_cases): the query cs is `let x := free; let y := free; match y with | zero => atom!(1 ≤ x) &> x | succ w => atom!(w ≤ x) &> failed` and its table enables guardAtom, letFree, letCases and valueGuard. At x = 0 the absence request is certified by letCases(zero: caseZero(guardAtom), succ: caseSucc(guardBody(fail))). Its root letCases is enabled; caseZero, caseSucc, guardBody and fail are not, and appear below it. A table selects the root of the certificate; subproofs come from the fixed library, and the reply names the library rules used below the root that the table does not enable.
+-/
+#guard_msgs in
+#logic_rule_inventory
+
+/-! ## T1: a scratch constructor without a row (Z1)
+
+The same coverage check on a scratch certificate type: with a row for each constructor it passes;
+with a constructor left without a row (`extra`, the injected failure), it fails, naming it; a row
+naming something that isn't a constructor fails too. The check is the one `#logic_rule_inventory`
+runs. -/
+
+/-- A scratch certificate type: two rules, and an injected third. -/
+inductive ScratchCert where
+  | leafA
+  | leafB
+  | extra
+
+/--
+info: #logic_rule_inventory: every constructor of `Cleap.Bridge.A5Tests.ScratchCert` has a row (3)
+-/
+#guard_msgs in
+#logic_rule_inventory_check ScratchCert [ScratchCert.leafA, ScratchCert.leafB, ScratchCert.extra]
+
+/--
+error: #logic_rule_inventory: constructor(s) of `Cleap.Bridge.A5Tests.ScratchCert` without an inventory row: [Cleap.Bridge.A5Tests.ScratchCert.extra]
+-/
+#guard_msgs in
+#logic_rule_inventory_check ScratchCert [ScratchCert.leafA, ScratchCert.leafB]
+
+/--
+error: #logic_rule_inventory: inventory row(s) naming no constructor of `Cleap.Bridge.A5Tests.ScratchCert`: [Cleap.Bridge.AbsCases.CertX.fail]
+-/
+#guard_msgs in
+#logic_rule_inventory_check ScratchCert [ScratchCert.leafA, ScratchCert.leafB, ScratchCert.extra,
+  Cleap.Bridge.AbsCases.CertX.fail]
+
 /-! ## T2: three necessary rows, and two (Z2) -/
 
 /-- Three atoms, every two satisfiable: `1 ≤ y`, `1 ≤ z`, `y + z ≤ 1`. A refutation needs all three
@@ -151,5 +216,13 @@ info: 'Cleap.Bridge.NegTable.TableChecker.ofRootSearch' depends on axioms: [prop
 info: 'Cleap.Bridge.NegTable.gaps_iff' depends on axioms: [propext]
 -/
 #guard_msgs in #print axioms gaps_iff
+/--
+info: 'Cleap.Bridge.AbsCases.rowsX_spec' depends on axioms: [propext]
+-/
+#guard_msgs in #print axioms rowsX_spec
+/--
+info: 'Cleap.Bridge.AbsCases.exactRootX_iff' does not depend on any axioms
+-/
+#guard_msgs in #print axioms exactRootX_iff
 
 end Cleap.Bridge.A5Tests

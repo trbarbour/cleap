@@ -359,6 +359,47 @@ instance : Repr libXV.Cert := inferInstanceAs (Repr (Cleap.Bridge.AbsCases.CertX
 /-- The value library has no scheme of scope *no result*. -/
 theorem libVal_scope (r : libVal.Root) : libVal.scope r ≠ .noResult := fun h => nomatch h
 
+/-! ## A5.1: the published inventory of `libXV` (Z1) -/
+
+/-- Every root of the value library. -/
+def ValRoot.all : List ValRoot := [.valueGuard, .outsideImage]
+
+theorem ValRoot.mem_all (r : ValRoot) : r ∈ ValRoot.all := by cases r <;> decide
+
+open Cleap.Bridge.NegTable (RuleRow) in
+/-- A row of the value library: exact at every input (`valRootChecker` decides each root). -/
+def rowV (r : ValRoot) (ctor : Lean.Name) (demand evidence : String) : RuleRow ValRoot :=
+  { root := r, ctor, applies := "the output, for one requested value", printed := r.label, demand,
+    evidence, exact := Cleap.Bridge.AbsCases.ExactKind.always.text }
+
+open Cleap.Bridge.NegTable (RuleRow) in
+/-- **The value rules, by root** (Z1). -/
+def rowsVal : ValRoot → List (RuleRow ValRoot)
+  | .valueGuard => [rowV .valueGuard ``ValCert.valueGuard
+      "the requested value is excluded by a guard on the output (`valGuard`)"
+      "leaf: the guard on the output rejects this value; other values may be results"]
+  | .outsideImage => [rowV .outsideImage ``ValCert.outsideImage
+      "`let y := free; guards; R` where the image reader finds that no value of `y` gives the requested value (`pre?`: a successor at zero, or a constant or public variable other than the value)"
+      "leaf: the value is outside the image of the result, so it is not an output"]
+
+open Cleap.Bridge.NegTable (RuleRow) in
+open Cleap.Bridge.AbsCases (RootX rowsX) in
+/-- **The inventory of the library behind `#logic_neg_table`** (Z1): the extended library's rows in
+the order of its roots, then the value rules'. -/
+def inventoryXV : List (RuleRow libXV.Root) :=
+  RootX.all.flatMap (fun r => (rowsX r).map (RuleRow.map Sum.inl)) ++
+    ValRoot.all.flatMap (fun r => (rowsVal r).map (RuleRow.map Sum.inr))
+
+/-- The worked case of a disabled root beneath an enabled one (Z1), checked by `A4Tests.u2_cases`. -/
+def inventoryWorkedCase : String :=
+  "A disabled root beneath an enabled one (A4Tests, u2_cases): the query cs is `let x := free; " ++
+  "let y := free; match y with | zero => atom!(1 ≤ x) &> x | succ w => atom!(w ≤ x) &> failed` " ++
+  "and its table enables guardAtom, letFree, letCases and valueGuard. At x = 0 the absence " ++
+  "request is certified by letCases(zero: caseZero(guardAtom), succ: caseSucc(guardBody(fail))). " ++
+  "Its root letCases is enabled; caseZero, caseSucc, guardBody and fail are not, and appear below " ++
+  "it. A table selects the root of the certificate; subproofs come from the fixed library, and the " ++
+  "reply names the library rules used below the root that the table does not enable."
+
 open Cleap.Bridge.NegTable (RootSearch) in
 /-- **The search by root of `libXV`** (T3): the extended library's search, then the value guard's,
 as the second summand. -/

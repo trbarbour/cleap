@@ -218,6 +218,30 @@ structure RuleLib where
 
 attribute [instance] RuleLib.decRoot
 
+/-- **A row of the published rule inventory** (step A5, Z1): one rule of a library, keyed by its
+root (so its exactness is read from the same decision as the search's) and by the constructor of the
+certificate type it covers (so a constructor without a row is found: `#rule_inventory`). A root
+with two rules (`guardJoint`) has two rows. -/
+structure RuleRow (R : Type) where
+  root : R
+  /-- The constructor of the certificate type this row covers. -/
+  ctor : Lean.Name
+  /-- Where the rule applies (its scope of application in the term). -/
+  applies : String
+  /-- The printed tree. -/
+  printed : String
+  /-- What the checker demands of the term and the environment. -/
+  demand : String
+  /-- How the rule changes the evidence: from its premises to its conclusion. -/
+  evidence : String
+  /-- Its condition of exactness, from the library's decision for the root. -/
+  exact : String
+  deriving Repr
+
+/-- A row of one summand as a row of a sum library. -/
+def RuleRow.map {R S : Type} (f : R → S) (x : RuleRow R) : RuleRow S :=
+  { x with root := f x.root }
+
 open Cleap.Bridge.AbsRules (Root Cert AdmA) in
 /-- **Step A1's library** (B3): the roots of `AbsRuleA`, the admissible certificates `AdmA`, every
 scheme of scope `noResult`. Subproofs come from this fixed library, whichever roots a table
