@@ -1248,7 +1248,9 @@ partial def readValue (cx : ReadCtx) (scopes : List ReadScope) (why : Option Str
         | some { base := a, arrow := 0 }, some { base := b, arrow := 0 } =>
           some { base := .choice d a b, arrow := 0 }
         | _, _ => none
-    if v.isApp then
+    -- a bare local (a parameter or a `let`-bound value, as a choice's alternative) names its value
+    -- as an application does (review of PR 275)
+    if v.isApp || v.isFVar then
       if let some r ← exprRef cx v then
         readGo cx scopes v
         return some r

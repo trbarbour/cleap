@@ -16,6 +16,7 @@ Fixtures from the review of PR 254, lifted here so that the audit checks them:
   recorded lambda too, with an empty summary.
 
 * `retShared`: a lambda returned after a shared choice (the choice outside it, read inside).
+* `chooseParams`, `chooseLets` (step V19): a choice between locals naming function values.
 * `rnA`, `rnB` (step V19): a mutual group, a lambda in each unit; lambda numbering across units.
 
 `V18Tests` validates them and checks their emitted standalone lambdas.
@@ -73,5 +74,14 @@ mutual
   | .succ m => rnA m
 end
 
+
+-- Step V19 (review of PR 275): a choice between function values that are locals, not lambdas:
+-- two parameters, and two `let`-bound lambdas.
+@[logic] def chooseParams (f g : N → N) : N := let h := f <|> g; h N.zero
+@[logic] def chooseLets (x : N) : N :=
+  let f := fun (y : N) => y <|> N.zero
+  let g := fun (y : N) => N.succ y
+  let h := f <|> g
+  h x
 
 end Cleap.Bridge.V18Lams
