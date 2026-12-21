@@ -12,7 +12,7 @@ of step G4 (run `#logic_graph q public p` first):
 
 ```
 #logic_neg_table q rules [guardAtom, guardProjAtom]
-#logic_neg_table q rules [guardAtom] checker (f) sound (h) [exact (h')]
+#logic_neg_table q rules [guardAtom] checker (f) sound (h) [exact (x) (h')]
 #logic_neg_table q rules [freeN] hints ([.freeN 2 [1, 1, 1]])
 ```
 
@@ -43,11 +43,6 @@ open Cleap.Bridge.GraphGen (refuseG addGenDefT addGenClaim atomically)
 /-- The command's name in its messages. -/
 def tableCmd : Name := .mkSimple "#logic_neg_table"
 
-/-- The roots of step A1's library (`Cleap.Bridge.NegTable.libA`), with their constructors. -/
-def libANames : List (String × Name) :=
-  Cleap.Bridge.AbsRules.Root.all.map fun r =>
-    (r.label, ``Cleap.Bridge.AbsRules.Root ++ .mkSimple r.label)
-
 /-- The roots of the extended library (`Cleap.Bridge.AbsCases.libX`), with their constructors. -/
 def libXNames : List (String × Name) :=
   Cleap.Bridge.AbsCases.RootX.all.map fun r =>
@@ -77,17 +72,17 @@ reduce to a root). -/
 def rootOnSample (f : Term) (nC : Name) : TermElabM (Option String) := do
   try
     let e ← Term.withoutErrToSorry do
-      let e ← Term.elabTermEnsuringType (← `(Option.map Cleap.Bridge.AbsRules.Cert.root
-          ($f (⟨Cleap.Bridge.AbsRules.Root.all, by decide⟩ : Cleap.Bridge.NegTable.Table _)
+      let e ← Term.elabTermEnsuringType (← `(Option.map Cleap.Bridge.AbsCases.CertX.root
+          ($f (⟨Cleap.Bridge.AbsCases.RootX.all, by decide⟩ : Cleap.Bridge.NegTable.Table _)
             (Cleap.Bridge.NegTable.sample $(mkCIdent nC)).ρ
             (Cleap.Bridge.NegTable.sample $(mkCIdent nC)).e Cleap.Source.Val.bot)))
-        (← Term.elabType (← `(Option Cleap.Bridge.AbsRules.Root)))
+        (← Term.elabType (← `(Option Cleap.Bridge.AbsCases.RootX)))
       Term.synthesizeSyntheticMVarsNoPostponing
       instantiateMVars e
     let r ← withTransparency .all (whnf e)
     unless r.isAppOfArity ``Option.some 2 do return none
     let c ← withTransparency .all (whnf r.appArg!)
-    return (libANames.find? fun (_, k) => c.isConstOf k).map (·.1)
+    return (libXNames.find? fun (_, k) => c.isConstOf k).map (·.1)
   catch _ => return none
 
 /-- **The diagnostic of a mislabelled checker** (T1 of step R1): on the library's sample of each of
@@ -115,14 +110,16 @@ def elabFails (t : Term) (ty : Term) : TermElabM (Option MessageData) := do
   catch e => pure <| some e.toMessageData
 
 /-- The table checker the command emits: the library's, or a supplied one with its proofs. -/
-def checkerTerm (sup? : Option (Term × Term × Option Term)) : TermElabM (Term × String) := do
+def checkerTerm (sup? : Option (Term × Term × Option (Term × Term))) : TermElabM (Term × String) := do
   match sup? with
   | none => return (← `(Cleap.Bridge.ValRule.libXVChecker),
       "the extended library's search, directed by the enabled roots in table order (step A4); \
       exact for the table at an input where every enabled root's search is (guardAtom, \
-      guardProjAtom, guardProj, fail, guardJoint, letFree, valueGuard, outsideImage)")
+      guardProjAtom, guardProj, fail, guardJoint, letFree, valueGuard, outsideImage; freeN where \
+      every peeled body has at most two leading atoms, step A5); a reply names the enabled \
+      searches not exact at its input")
   | some (f, h, hx?) =>
-    let lib : Term ← `(Cleap.Bridge.NegTable.libA)
+    let lib : Term ← `(Cleap.Bridge.AbsCases.libX)
     let soundStmt ← `(∀ {Γ : Cleap.Source.Ctx} {a : Cleap.Source.Ty}
       {tbl : Cleap.Bridge.NegTable.Table ($lib).Root} {ρ : Cleap.Source.Env Γ}
       {e : Cleap.Source.Tm Γ a} {v : Cleap.Source.Val a} {c : ($lib).Cert},
@@ -138,29 +135,33 @@ def checkerTerm (sup? : Option (Term × Term × Option Term)) : TermElabM (Term 
     match hx? with
     | none =>
       return (← `(Cleap.Bridge.NegTable.TableChecker.liftInl (L₂ := Cleap.Bridge.ValRule.libVal)
-          (Cleap.Bridge.AbsCases.compatA (Cleap.Bridge.NegTable.TableChecker.ofCheck (L := $lib) $f $h
-            (Cleap.Bridge.NegTable.AbsenceSearch.unknown _)))),
-        "a supplied checker over step A1's roots, sound by root, through the compatibility adapter \
-        to the extended library (T9); its knowledge of the table is not supplied")
-    | some hx =>
+          (Cleap.Bridge.NegTable.TableChecker.ofCheck (L := $lib) $f $h
+            (Cleap.Bridge.NegTable.AbsenceSearch.unknown _))),
+        "a supplied checker over the extended library's roots, sound by root; its knowledge of the \
+        table is not supplied")
+    | some (x, hx) =>
+      let testStmt ← `({Γ : Cleap.Source.Ctx} → {a : Cleap.Source.Ty} →
+        Cleap.Bridge.NegTable.Table ($lib).Root → Cleap.Source.Env Γ → Cleap.Source.Tm Γ a →
+        Cleap.Source.Val a → Bool)
+      if let some why ← elabFails x testStmt then
+        refuseG tableCmd m!"the supplied checker's test of exactness does not elaborate against \
+          `Table → Env → Tm → Val → Bool`: {why}"
       let exactStmt ← `(∀ {Γ : Cleap.Source.Ctx} {a : Cleap.Source.Ty}
         {tbl : Cleap.Bridge.NegTable.Table ($lib).Root} {ρ : Cleap.Source.Env Γ}
         {e : Cleap.Source.Tm Γ a} {v : Cleap.Source.Val a},
-        $f tbl ρ e v = none → ∀ c, ($lib).root c ∈ tbl.names → ¬ ($lib).Adm c ρ e v)
+        $x tbl ρ e v = true → $f tbl ρ e v = none → ∀ c, ($lib).root c ∈ tbl.names → ¬ ($lib).Adm c ρ e v)
       if let some why ← elabFails hx exactStmt then
         refuseG tableCmd m!"the supplied checker's exactness does not elaborate against \
-          `check tbl ρ e v = none → ∀ c, root c ∈ tbl.names → ¬ Adm c ρ e v`: {why}"
+          `exact tbl ρ e v = true → check tbl ρ e v = none → ∀ c, root c ∈ tbl.names → ¬ Adm c ρ e v`: {why}"
       return (← `(Cleap.Bridge.NegTable.TableChecker.liftInl (L₂ := Cleap.Bridge.ValRule.libVal)
-          (Cleap.Bridge.AbsCases.compatA (Cleap.Bridge.NegTable.TableChecker.ofExact (L := $lib) $f $h $hx
-            (Cleap.Bridge.NegTable.AbsenceSearch.unknown _)))),
-        "a supplied checker over step A1's roots, sound by root and exact for step A1's library, \
-        through the compatibility adapter to the extended library (T9: exact for the table only \
-        where it enables guardAtom and guardProjAtom alone, whose certificates the two libraries \
-        accept alike)")
+          (Cleap.Bridge.NegTable.TableChecker.ofExact (L := $lib) $f $h $x $hx
+            (Cleap.Bridge.NegTable.AbsenceSearch.unknown _))),
+        "a supplied checker over the extended library's roots, sound by root, exact where its test \
+        says so and the table enables no value rule")
 
-/-- **`#logic_neg_table q rules [r, …] [checker (f) sound (h) [exact (h')]]`.** It reads the graph's
+/-- **`#logic_neg_table q rules [r, …] [checker (f) sound (h) [exact (x) (h')]]`.** It reads the graph's
 record (B12) and does not rebuild the joint readers. -/
-def runTable (q : Name) (rules : Array Name) (sup? : Option (Term × Term × Option Term))
+def runTable (q : Name) (rules : Array Name) (sup? : Option (Term × Term × Option (Term × Term)))
     (hints? : Option Term := none) : TermElabM MessageData := do
   let route ← Cleap.Bridge.GraphGenPair.routeOf? q
   if route matches some .numbers then
@@ -206,12 +207,15 @@ def runTable (q : Name) (rules : Array Name) (sup? : Option (Term × Term × Opt
       if let some why ← elabFails h (← `(List Cleap.Bridge.AbsCases.CertX)) then
         refuseG tableCmd m!"the supplied certificates (`hints`) are not a list of certificates of the \
           extended library: {why}"
-      pure ((← `(Cleap.Bridge.NegTable.TableChecker.ofRootSearch
-          (Cleap.Bridge.ValRule.rsXV Cleap.Bridge.AbsCases.pairProposer $h))),
+      pure ((← `({ Cleap.Bridge.NegTable.TableChecker.ofRootSearch
+          (Cleap.Bridge.ValRule.rsXV Cleap.Bridge.AbsCases.pairProposer $h Cleap.Bridge.AbsCases.pairTwo)
+          with name := "libXVChecker with supplied certificates" })),
         "the extended library's search, directed by the enabled roots in table order (step A4), \
         the supplied certificates tried first at each root and admitted only if they check; exact \
         for the table at an input where every enabled root's search is (guardAtom, guardProjAtom, \
-        guardProj, fail, guardJoint, letFree, valueGuard, outsideImage)")
+        guardProj, fail, guardJoint, letFree, valueGuard, outsideImage; freeN where every peeled \
+        body has at most two leading atoms, step A5); a reply names the enabled searches not exact \
+        at its input")
     | none, _ => checkerTerm sup?
   let id (n : Name) : Ident := mkCIdent (q ++ n)
   let ri (n : Name) : Ident := mkCIdent n
@@ -345,17 +349,17 @@ def runTable (q : Name) (rules : Array Name) (sup? : Option (Term × Term × Opt
 /-- `#logic_neg_table q rules [r, …]`, optionally with a supplied checker. -/
 syntax (name := logicNegTable) "#logic_neg_table " ident &" rules " "[" ident,* "]"
   (&" hints " term:max)?
-  (&" checker " term:max &" sound " term:max (&" exact " term:max)?)? : command
+  (&" checker " term:max &" sound " term:max (&" exact " term:max term:max)?)? : command
 
 @[command_elab logicNegTable] def elabLogicNegTable : Command.CommandElab := fun stx => do
   let q ← Command.liftTermElabM (Cleap.Meta.PairGen.queryOf stx[1])
   let rules := stx[4].getSepArgs.map (·.getId)
   let hints? : Option Term := if stx[6].isNone then none else some ⟨stx[6][1]⟩
-  let sup? : Option (Term × Term × Option Term) :=
+  let sup? : Option (Term × Term × Option (Term × Term)) :=
     if stx[7].isNone then none
     else
       let c := stx[7]
-      some (⟨c[1]⟩, ⟨c[3]⟩, if c[4].isNone then none else some ⟨c[4][1]⟩)
+      some (⟨c[1]⟩, ⟨c[3]⟩, if c[4].isNone then none else some (⟨c[4][1]⟩, ⟨c[4][2]⟩))
   -- One report in both modes (step U1.3 covers the graph and claims commands only).
   atomically do
     let m ← runTable q rules sup? hints?
@@ -564,11 +568,32 @@ def certStx : CertX ⊕ ValCert → Term
   | .inr .outsideImage => Unhygienic.run
       `((Sum.inr Cleap.Bridge.ValRule.ValCert.outsideImage : Cleap.Bridge.ValRule.libXV.Cert))
 
+open Cleap.Bridge.AbsCases (RootX) in
+open Cleap.Bridge.ValRule (ValRoot) in
+/-- A root of the command's library as syntax. -/
+def rootStx : RootX ⊕ ValRoot → Term
+  | .inl r => Unhygienic.run
+      `((Sum.inl $(mkIdent (``Cleap.Bridge.AbsCases.RootX ++ .mkSimple r.label)) : Cleap.Bridge.ValRule.libXV.Root))
+  | .inr .valueGuard => Unhygienic.run
+      `((Sum.inr Cleap.Bridge.ValRule.ValRoot.valueGuard : Cleap.Bridge.ValRule.libXV.Root))
+  | .inr .outsideImage => Unhygienic.run
+      `((Sum.inr Cleap.Bridge.ValRule.ValRoot.outsideImage : Cleap.Bridge.ValRule.libXV.Root))
+
+open Cleap.Bridge.NegTable (Gaps) in
+open Cleap.Bridge.AbsCases (RootX) in
+open Cleap.Bridge.ValRule (ValRoot) in
+/-- The searches inexact here (Z2) as syntax. -/
+def gapsStx (g : Gaps (RootX ⊕ ValRoot)) : Term :=
+  let roots : Term := match g.roots with
+    | none => Unhygienic.run `(none)
+    | some rs => Unhygienic.run `(some [$((rs.map rootStx).toArray),*])
+  Unhygienic.run `((⟨$(Syntax.mkStrLit g.checker), $roots⟩ : Cleap.Bridge.NegTable.Gaps Cleap.Bridge.ValRule.libXV.Root))
+
 open Cleap.Bridge.NegTable (Status) in
-open Cleap.Bridge.AbsCases (CertX) in
-open Cleap.Bridge.ValRule (ValCert) in
+open Cleap.Bridge.AbsCases (CertX RootX) in
+open Cleap.Bridge.ValRule (ValCert ValRoot) in
 /-- A status as syntax. -/
-def statusStx : Status (CertX ⊕ ValCert) → Term
+def statusStx : Status (CertX ⊕ ValCert) (RootX ⊕ ValRoot) → Term
   | .certified c .notAsked => Unhygienic.run
       `(Cleap.Bridge.NegTable.Status.certified $(certStx c) .notAsked)
   | .certified c (.exact all) => Unhygienic.run
@@ -576,37 +601,58 @@ def statusStx : Status (CertX ⊕ ValCert) → Term
   | .certified c (.inexact all) => Unhygienic.run
       `(Cleap.Bridge.NegTable.Status.certified $(certStx c) (.inexact [$((all.map certStx).toArray),*]))
   | .excluded => Unhygienic.run `(Cleap.Bridge.NegTable.Status.excluded)
-  | .excludedUnknown => Unhygienic.run `(Cleap.Bridge.NegTable.Status.excludedUnknown)
+  | .excludedUnknown g => Unhygienic.run `(Cleap.Bridge.NegTable.Status.excludedUnknown $(gapsStx g))
   | .noRule => Unhygienic.run `(Cleap.Bridge.NegTable.Status.noRule)
-  | .noCertificate => Unhygienic.run `(Cleap.Bridge.NegTable.Status.noCertificate)
+  | .noCertificate g => Unhygienic.run `(Cleap.Bridge.NegTable.Status.noCertificate $(gapsStx g))
   | .unattainable => Unhygienic.run `(Cleap.Bridge.NegTable.Status.unattainable)
   | .notTotal => Unhygienic.run `(Cleap.Bridge.NegTable.Status.notTotal)
 
 open Cleap.Bridge.NegTable (AnyStatus) in
-open Cleap.Bridge.AbsCases (CertX) in
-open Cleap.Bridge.ValRule (ValCert) in
+open Cleap.Bridge.AbsCases (CertX RootX) in
+open Cleap.Bridge.ValRule (ValCert ValRoot) in
 /-- An absence status as syntax (a value as its syntax). -/
-def anyStatusStx : AnyStatus (CertX ⊕ ValCert) (Term × String) → Term
+def anyStatusStx : AnyStatus (CertX ⊕ ValCert) (RootX ⊕ ValRoot) (Term × String) → Term
   | .absent c => Unhygienic.run `(Cleap.Bridge.NegTable.AnyStatus.absent $(certStx c))
   | .hasResult (v, _) .supplied => Unhygienic.run `(Cleap.Bridge.NegTable.AnyStatus.hasResult $v .supplied)
   | .hasResult (v, _) .generated => Unhygienic.run `(Cleap.Bridge.NegTable.AnyStatus.hasResult $v .generated)
   | .noRule => Unhygienic.run `(Cleap.Bridge.NegTable.AnyStatus.noRule)
-  | .noCertificate => Unhygienic.run `(Cleap.Bridge.NegTable.AnyStatus.noCertificate)
+  | .noCertificate g => Unhygienic.run `(Cleap.Bridge.NegTable.AnyStatus.noCertificate $(gapsStx g))
   | .unattainable => Unhygienic.run `(Cleap.Bridge.NegTable.AnyStatus.unattainable)
   | .notTotal => Unhygienic.run `(Cleap.Bridge.NegTable.AnyStatus.notTotal)
 
+/-- A string read off a term, by reduction: a literal. -/
+def readString (e : Expr) : MetaM (Option String) := do
+  let e ← withTransparency .all (whnf e)
+  if let .lit (.strVal s) := e then return some s
+  return none
+
+open Cleap.Bridge.NegTable (Gaps) in
+open Cleap.Bridge.AbsCases (RootX) in
+open Cleap.Bridge.ValRule (ValRoot) in
+/-- The searches inexact here (Z2) read off a term, by reduction. -/
+def readGaps (e : Expr) : MetaM (Option (Gaps (RootX ⊕ ValRoot))) := do
+  let e ← withTransparency .all (whnf e)
+  unless e.isAppOfArity ``Cleap.Bridge.NegTable.Gaps.mk 3 do return none
+  let args := e.getAppArgs
+  let some checker ← readString args[1]! | return none
+  let o ← withTransparency .all (whnf args[2]!)
+  if o.isAppOfArity ``Option.none 1 then return some ⟨checker, none⟩
+  unless o.isAppOfArity ``Option.some 2 do return none
+  let some rs ← readList readRoot readDepth o.appArg! | return none
+  return some ⟨checker, some rs⟩
+
 open Cleap.Bridge.NegTable (Status) in
-open Cleap.Bridge.AbsCases (CertX) in
-open Cleap.Bridge.ValRule (ValCert) in
+open Cleap.Bridge.AbsCases (CertX RootX) in
+open Cleap.Bridge.ValRule (ValCert ValRoot) in
 /-- A status read off a term, by reduction. -/
-def readStatus (e : Expr) : MetaM (Option (Status (CertX ⊕ ValCert))) := do
+def readStatus (e : Expr) : MetaM (Option (Status (CertX ⊕ ValCert) (RootX ⊕ ValRoot))) := do
   let e ← withTransparency .all (whnf e)
   let some n := e.getAppFn.constName? | return none
   let s := ``Cleap.Bridge.NegTable.Status
   if n == s ++ `certified then
     let args := e.getAppArgs
-    let some c ← readCert readDepth args[1]! | return none
-    let l ← withTransparency .all (whnf args[2]!)
+    let some c ← readCert readDepth args[2]! | return none
+    let l ← withTransparency .all (whnf args[3]!)
     let some ln := l.getAppFn.constName? | return none
     let ls := ``Cleap.Bridge.NegTable.Listing
     if ln == ls ++ `notAsked then return some (.certified c .notAsked)
@@ -615,32 +661,32 @@ def readStatus (e : Expr) : MetaM (Option (Status (CertX ⊕ ValCert))) := do
     if ln == ls ++ `inexact then return some (.certified c (.inexact all))
     return none
   if n == s ++ `excluded then return some .excluded
-  if n == s ++ `excludedUnknown then return some .excludedUnknown
+  if n == s ++ `excludedUnknown then return (← readGaps e.appArg!).map .excludedUnknown
   if n == s ++ `noRule then return some .noRule
-  if n == s ++ `noCertificate then return some .noCertificate
+  if n == s ++ `noCertificate then return (← readGaps e.appArg!).map .noCertificate
   if n == s ++ `unattainable then return some .unattainable
   if n == s ++ `notTotal then return some .notTotal
   return none
 
 open Cleap.Bridge.NegTable (AnyStatus) in
-open Cleap.Bridge.AbsCases (CertX) in
-open Cleap.Bridge.ValRule (ValCert) in
+open Cleap.Bridge.AbsCases (CertX RootX) in
+open Cleap.Bridge.ValRule (ValCert ValRoot) in
 /-- An absence status read off a term, by reduction (a value as its syntax and text). -/
-def readAnyStatus (e : Expr) : MetaM (Option (AnyStatus (CertX ⊕ ValCert) (Term × String))) := do
+def readAnyStatus (e : Expr) : MetaM (Option (AnyStatus (CertX ⊕ ValCert) (RootX ⊕ ValRoot) (Term × String))) := do
   let e ← withTransparency .all (whnf e)
   let some n := e.getAppFn.constName? | return none
   let s := ``Cleap.Bridge.NegTable.AnyStatus
   let args := e.getAppArgs
-  if n == s ++ `absent then return (← readCert readDepth args[2]!).map .absent
+  if n == s ++ `absent then return (← readCert readDepth args[3]!).map .absent
   if n == s ++ `hasResult then
-    let p ← withTransparency .all (whnf args[3]!)
+    let p ← withTransparency .all (whnf args[4]!)
     let prov : Option Cleap.Bridge.NegTable.Provenance :=
       if p.isConstOf ``Cleap.Bridge.NegTable.Provenance.supplied then some .supplied
       else if p.isConstOf ``Cleap.Bridge.NegTable.Provenance.generated then some .generated else none
     let some prov := prov | return none
-    return (← readVal readDepth args[2]!).map (.hasResult · prov)
+    return (← readVal readDepth args[3]!).map (.hasResult · prov)
   if n == s ++ `noRule then return some .noRule
-  if n == s ++ `noCertificate then return some .noCertificate
+  if n == s ++ `noCertificate then return (← readGaps e.appArg!).map .noCertificate
   if n == s ++ `unattainable then return some .unattainable
   if n == s ++ `notTotal then return some .notTotal
   return none
@@ -704,12 +750,12 @@ def readReason (e : Expr) : MetaM (Option (Term × String)) := do
 syntax (name := logicNegShow) "#logic_neg_show " term : command
 
 open Cleap.Bridge.NegTable (Status AnyStatus) in
-open Cleap.Bridge.AbsCases (CertX) in
-open Cleap.Bridge.ValRule (ValCert) in
+open Cleap.Bridge.AbsCases (CertX RootX) in
+open Cleap.Bridge.ValRule (ValCert ValRoot) in
 /-- What the show command read: a value status, or an absence status. -/
 inductive ReadStatus where
-  | value (st : Status (CertX ⊕ ValCert))
-  | any (st : AnyStatus (CertX ⊕ ValCert) (Term × String))
+  | value (st : Status (CertX ⊕ ValCert) (RootX ⊕ ValRoot))
+  | any (st : AnyStatus (CertX ⊕ ValCert) (RootX ⊕ ValRoot) (Term × String))
 
 @[command_elab logicNegShow] def elabLogicNegShow : Command.CommandElab := fun stx => do
   let e : Term := ⟨stx[1]⟩
@@ -777,5 +823,74 @@ inductive ReadStatus where
       | .value s => s.render Cleap.Bridge.ValRule.libXV names
       | .any s => s.render Cleap.Bridge.ValRule.libXV names Prod.snd
     logInfo m!"{txt}{reasonTxt}\ncuts of the round, beside the outcome: {cuts}"
+
+/-! ## A5.1: the published rule inventory (Z1)
+
+`#logic_rule_inventory` checks the inventory of the command's library (`ValRule.inventoryXV`)
+against the constructors of the two certificate types (`CertX`, `ValCert`): a constructor without a
+row, or a row naming no constructor, is an error, so a new rule without a row fails the build where
+the inventory is printed (`Cleap/Bridge/A5Tests.lean`, whose `#guard_msgs` holds the checked-in
+copy). `#logic_rule_inventory_check T [c, …]` runs the same check for any inductive type and list of
+covered constructors (the injected-failure test T1). Neither emits a declaration. -/
+
+/-- The name of the inventory command, for messages. -/
+def inventoryCmd : Name := .mkSimple "#logic_rule_inventory"
+
+/-- **The coverage check** (Z1): the constructors of `ind` that no row covers, and the covered names
+that are not constructors of `ind`. -/
+def inventoryMismatch (ind : Name) (covered : List Name) : MetaM (List Name × List Name) := do
+  let some (.inductInfo info) := (← getEnv).find? ind
+    | throwError m!"{inventoryCmd}: `{ind}` is not an inductive type"
+  let missing := info.ctors.filter (· ∉ covered)
+  let stale := covered.eraseDups.filter (· ∉ info.ctors)
+  return (missing, stale)
+
+/-- Throw unless every constructor of `ind` is covered and every covered name is a constructor. -/
+def requireCovered (ind : Name) (covered : List Name) : MetaM Unit := do
+  let (missing, stale) ← inventoryMismatch ind covered
+  unless missing.isEmpty do
+    throwError m!"{inventoryCmd}: constructor(s) of `{ind}` without an inventory row: {missing}"
+  unless stale.isEmpty do
+    throwError m!"{inventoryCmd}: inventory row(s) naming no constructor of `{ind}`: {stale}"
+
+/-- A table cell: `|` escaped. -/
+def cell (t : String) : String := t.replace "|" "\\|"
+
+/-- `#logic_rule_inventory`: check, then print, the inventory of `#logic_neg_table`'s library. -/
+syntax (name := logicRuleInventory) "#logic_rule_inventory" : command
+
+/-- `#logic_rule_inventory_check T [c, …]`: the coverage check alone, for `T` and the listed
+constructors. -/
+syntax (name := logicRuleInventoryCheck) "#logic_rule_inventory_check " ident " [" ident,* "]" : command
+
+open Cleap.Bridge.ValRule (inventoryXV libXV inventoryWorkedCase) in
+@[command_elab logicRuleInventory] def elabLogicRuleInventory : Command.CommandElab := fun _ =>
+  Cleap.Meta.Atomic.atomically do
+  let txt ← Command.liftTermElabM do
+    let rows := inventoryXV
+    let cX := rows.filterMap fun x => match x.root with | .inl _ => some x.ctor | .inr _ => none
+    let cV := rows.filterMap fun x => match x.root with | .inr _ => some x.ctor | .inl _ => none
+    requireCovered ``Cleap.Bridge.AbsCases.CertX cX
+    requireCovered ``Cleap.Bridge.ValRule.ValCert cV
+    let answers (r : libXV.Root) : String := match libXV.scope r with
+      | .noResult => "no result"
+      | .valueExcluded => "this value"
+    let line (x : Cleap.Bridge.NegTable.RuleRow libXV.Root) : String :=
+      s!"| {libXV.label x.root} | {cell x.applies} | {cell x.printed} | {cell x.demand} | " ++
+        s!"{cell x.evidence} | {cell x.exact} | {answers x.root} |"
+    let hdr := "| Rule | Applies | Printed tree | Demand | Change of evidence | Exactness | Answers |\n" ++
+      "| --- | --- | --- | --- | --- | --- | --- |"
+    return s!"{inventoryCmd}: {rows.length} rules over {cX.eraseDups.length} constructors of " ++
+      s!"CertX and {cV.eraseDups.length} of ValCert, each constructor covered\n" ++
+      "\n".intercalate (hdr :: rows.map line) ++ s!"\n\n{inventoryWorkedCase}"
+  logInfo m!"{txt}"
+
+@[command_elab logicRuleInventoryCheck] def elabLogicRuleInventoryCheck : Command.CommandElab :=
+  fun stx => Cleap.Meta.Atomic.atomically do
+  Command.liftTermElabM do
+    let ind ← realizeGlobalConstNoOverloadWithInfo stx[1]
+    let covered ← (stx[3].getSepArgs.toList).mapM fun c => realizeGlobalConstNoOverloadWithInfo c
+    requireCovered ind covered
+    logInfo m!"{inventoryCmd}: every constructor of `{ind}` has a row ({covered.eraseDups.length})"
 
 end Cleap.Bridge.NegTableGen

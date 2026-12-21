@@ -12,7 +12,7 @@ In the source syntax an atom is `Σ c · v + k rel 0`. Under one private binding
 
 open Cleap.Source (Ctx Ty Tm Env Val Derives Total linVal Var Rel)
 open Cleap.Bridge.AbsRules (Excl Atom leadAtoms Cert Root AbsRuleA AdmA admCert?)
-open Cleap.Bridge.NegTable (Table Status TableChecker libA)
+open Cleap.Bridge.NegTable (Table Status TableChecker)
 open Cleap.Bridge.AbsCases
 
 namespace Cleap.Bridge.AbsLibTests
@@ -34,10 +34,10 @@ with no direct refutation supplied (certified where the checker returns a tree; 
 where it is exact; else "no certificate found"). The query of T1 has two private unknowns, which the
 generated negative request doesn't open yet (REPORT-M1, F6), so the status is computed here. -/
 def statusAt {L : Cleap.Bridge.NegTable.RuleLib} (ck : TableChecker L) (tbl : Table L.Root)
-    {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) (v : Val a) : Status L.Cert :=
+    {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) (v : Val a) : Status L.Cert L.Root :=
   match ck.check tbl ρ e v with
   | some c => .certified c .notAsked
-  | none => if ck.exactAt tbl ρ e v then .noRule else .noCertificate
+  | none => if ck.exactAt tbl ρ e v then .noRule else .noCertificate ⟨ck.name, ck.gaps tbl ρ e v⟩
 
 /-- Every root of the extended library, enabled. -/
 def allRoots : Table RootX :=
@@ -88,7 +88,9 @@ theorem t1_search :
 /-- **T1, the reply**: "no certificate found" with the proposer of pairs and nothing supplied;
 "certified" with the certificate supplied, and with Fourier–Motzkin. -/
 theorem t1_reply :
-    statusAt (ckX pairProposer) allRoots ρ0 t1 (Val.ofNat 0) = .noCertificate ∧
+    statusAt (ckX pairProposer) allRoots ρ0 t1 (Val.ofNat 0) =
+      .noCertificate ⟨"rsX (extended library by enabled root)",
+        some [.choice, .guardBody, .letCases, .caseZero, .caseSucc, .pairFst, .pairSnd, .freeN, .parity]⟩ ∧
     statusAt (ckX pairProposer [.freeN 2 [1, 1, 1]]) allRoots ρ0 t1 (Val.ofNat 0) =
       .certified (.freeN 2 [1, 1, 1]) .notAsked ∧
     statusAt (ckX fmProposer) allRoots ρ0 t1 (Val.ofNat 0) = .certified (.freeN 2 [1, 1, 1]) .notAsked :=
@@ -98,7 +100,7 @@ theorem t1_reply :
 theorem t1_excl : Excl ρ0 t1 := (checkX_sound (c := .freeN 2 [1, 1, 1]) rfl).excl
 
 /--
-info: "unanswered: no certificate found (the checker returned nothing; its knowledge of the table is not supplied)"
+info: "unanswered: no certificate found (the checker returned nothing; its knowledge of the table is not supplied)\nsearches of the table not exact at this input: choice, guardBody, letCases, caseZero, caseSucc, pairFst, pairSnd, freeN, parity (checker: rsX (extended library by enabled root)); not finding a certificate does not mean the input has a result"
 -/
 #guard_msgs in
 #eval Status.render libX allRoots.names (statusAt (ckX pairProposer) allRoots ρ0 t1 (Val.ofNat 0))
@@ -234,7 +236,7 @@ def oldCerts : List Cert :=
 theorem t7_text :
     oldCerts.map (·.toX.text) = oldCerts.map Cert.text ∧
     oldCerts.map (·.toX.root) = oldCerts.map (·.root.toX) ∧
-    oldCerts.map (fun c => libX.label (libX.root c.toX)) = oldCerts.map (fun c => libA.label c.root) :=
+    oldCerts.map (fun c => libX.label (libX.root c.toX)) = oldCerts.map (fun c => c.root.label) :=
   ⟨rfl, rfl, rfl⟩
 
 /--

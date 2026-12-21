@@ -103,14 +103,15 @@ theorem t3_root : searchT [.guardAtom] (.cons (Val.ofNat 3) .nil) gp = none := r
 info: "certified: no result at this input, by the rule pairFst (tree pairFst(guardAtom); witnessed at the canonical valuation of the input); uses library rules not enabled at the root: guardAtom (a table selects roots; subproofs come from the library)"
 -/
 #guard_msgs in
-#eval Status.render libA [Root.pairFst] (.certified (Cert.pairFst .guardAtom) .notAsked)
+#eval Status.render Cleap.Bridge.AbsCases.libX [Cleap.Bridge.AbsCases.RootX.pairFst]
+  (.certified (Cleap.Bridge.AbsCases.CertX.pairFst .guardAtom) .notAsked)
 
 /-! ## T4: knowledge not supplied, with an independent refutation (B8) -/
 
 /-- The user checker of R1's T6 (`onlyAtom`, knowledge not supplied) and the user's refutation of
 `(2, 8)` at `(2, 7)`: "output excluded, rule applicability unknown". -/
 theorem t4 : (Cleap.Bridge.R1Tests.qt6.reply Cleap.Bridge.R1Tests.req6d Cleap.Bridge.R1Tests.round6).outcome.status
-    = .excludedUnknown := by decide +kernel
+    = .excludedUnknown ⟨"a supplied checker", none⟩ := by decide +kernel
 
 /-- Never "no rule applies". -/
 theorem t4_not_noRule :
@@ -119,6 +120,7 @@ theorem t4_not_noRule :
 
 /--
 info: excluded: output excluded by a direct refutation, proved independently; rule applicability unknown (the checker's knowledge of the table is not supplied)
+searches of the table not exact at this input: not reported by the checker (checker: a supplied checker)
 cuts of the round, beside the outcome: none
 -/
 #guard_msgs in
@@ -217,7 +219,8 @@ theorem c3 (u : Val (.pair .nat .nat)) :
 info: "unattainable: the input is not total; nothing is offered"
 -/
 #guard_msgs in
-#eval Status.render libA [] (.notTotal : Status Cert)
+#eval Status.render Cleap.Bridge.AbsCases.libX []
+  (.notTotal : Status Cleap.Bridge.AbsCases.CertX Cleap.Bridge.AbsCases.RootX)
 
 /-! ## T7: the graph's record rolled back by an injected failure -/
 
@@ -261,7 +264,7 @@ theorem t8 :
     (⟨.budget, 1, none⟩ : KicsLean.Graph.CutEvent) ∉ (qa.reply req07 noNodes).cuts ∧
     (qa.reply Cleap.Bridge.R1Tests.reqBot round1).outcome.status = .unattainable ∧
     (Cleap.Bridge.R1Tests.qt6.reply Cleap.Bridge.R1Tests.req6 Cleap.Bridge.R1Tests.round6).outcome.status
-      = .noCertificate :=
+      = .noCertificate ⟨"a supplied checker", none⟩ :=
   ⟨Cleap.Bridge.R1Tests.t2_foreign, Cleap.Bridge.R1Tests.t3, Cleap.Bridge.R1Tests.t6⟩
 
 /-! ## T9: a listing is labelled by its exactness (B4, C2) -/
