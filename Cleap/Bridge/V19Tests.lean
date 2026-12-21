@@ -231,7 +231,7 @@ Two holes Codex found in the first reading, each with its regression:
   `V18Lams.aliasParam` (`let h := f; h 0`): a parameter's first arrow is one form, a delegation
   to the parameter, through an alias too (`valueCallee`). `V18Lams.letRedex`: a `let` bound to a
   redex whose body is a lambda names that lambda.
-* **A supply captured by a partial application** (a soundness finding): `mutCapture.L` binds
+* **A supply captured by an under-applied call** (a soundness finding): `mutCapture.L` binds
   `g (site 0 s)` and runs it twice; refused, since an application that stops after a supply is
   read crossed.
 * **A supply handed to a chosen function value must be a scope's.** `mutSpine.L` applies a choice
@@ -239,7 +239,7 @@ Two holes Codex found in the first reading, each with its regression:
   refuses a closed supply handed to any receiver. -/
 
 /-- **Captured-supply mutant** (review of PR 275, a soundness finding): `compose`'s body with the
-parameter's supply handed alone and the partial application `h` run twice. The arrow is fed once,
+parameter's supply handed alone and the under-applied call `h` run twice. The arrow is fed once,
 so the record's one delegation matches; but `g` runs twice with the same supply. An application
 that stops after a supply is read crossed (`endsMidArrow`). -/
 def mutCapture.L (_lvl : Nat) (s : Supply) (g : Supply → N.L → N.L) (x : N.L) : N.L :=
