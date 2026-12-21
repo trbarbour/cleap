@@ -1,0 +1,10 @@
+Cleap.Tests.Admissible.apps.G: no record: unknown receiver `head_1`
+Cleap.Tests.Admissible.qIsNil.L: validated
+Cleap.Tests.Admissible.qIsZero.L: validated
+Cleap.Tests.Admissible.qList.L: validated
+Cleap.Tests.Admissible.qListT.L: validated
+Cleap.Tests.Admissible.qN.L: validated
+Cleap.Tests.Admissible.qPair.L: validated
+Cleap.Tests.Admissible.qT.L: validated
+Cleap.Tests.Admissible.queryChoice.L: failed
+Cleap.Tests.Admissible.queryFns.L: validated

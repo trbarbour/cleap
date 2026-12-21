@@ -1,0 +1,8 @@
+Cleap.Bridge.ExtractTests.applyTo.L: validated
+Cleap.Bridge.ExtractTests.callsOther.L: validated
+Cleap.Bridge.ExtractTests.e7.L: validated
+Cleap.Bridge.ExtractTests.guardedBit.L: validated
+Cleap.Bridge.ExtractTests.redex.L: validated
+Cleap.Bridge.ExtractTests.shadowPair.L: validated
+Cleap.Bridge.ExtractTests.swapped.L: validated
+Cleap.Bridge.ExtractTests.usesFree.L: validated

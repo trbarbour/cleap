@@ -1,0 +1,13 @@
+Cleap.Bridge.V10Tests.addD.G: validated
+Cleap.Bridge.V10Tests.addTwo.G: validated
+Cleap.Bridge.V10Tests.addZ.G: validated
+Cleap.Bridge.V10Tests.coinsAt.L: validated
+Cleap.Bridge.V10Tests.headApp.G: no record: unknown receiver `head_1`
+Cleap.Bridge.V10Tests.lamCoins.L: validated
+Cleap.Bridge.V10Tests.lamRec.G: validated
+Cleap.Bridge.V10Tests.letFn.L: validated
+Cleap.Bridge.V10Tests.twiceF.L: validated
+Cleap.Bridge.V10Tests.twoHaz.L: validated
+Cleap.Bridge.V10Tests.usePartial.L: validated
+Cleap.Bridge.V10Tests.useShared.L: validated
+Cleap.Bridge.V10Tests.useTwice.L: validated
