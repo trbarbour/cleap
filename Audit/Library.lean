@@ -321,7 +321,6 @@ def metaprograms : List Name := [
   `Cleap.Meta.PairGen,
   `Cleap.Meta.PairTarget,
   `Cleap.Meta.Plan,
-  `Cleap.Meta.Reason,
   `Cleap.Meta.Surface,
   `Cleap.Meta.Types,
   `Cleap.Meta.Typing]

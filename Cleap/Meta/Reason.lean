@@ -166,7 +166,7 @@ def isReasonTag (p : Name) : Bool :=
 
 /-- The node of a message that carries its tag: below the contexts Lean adds when it records or
 reports one. Never inside a composition, so a wrapped inner reason isn't taken for the outer. -/
-partial def peelContext : MessageData → MessageData
+def peelContext : MessageData → MessageData
   | .withContext _ m | .withNamingContext _ m => peelContext m
   | m => m
 
