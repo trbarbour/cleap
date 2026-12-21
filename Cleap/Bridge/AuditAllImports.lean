@@ -130,6 +130,8 @@ import Cleap.Bridge.M2Client
 import Cleap.Bridge.M2Tests
 import Cleap.Bridge.M3Client
 import Cleap.Bridge.M3Tests
+import Cleap.Bridge.M4Client
+import Cleap.Bridge.M4Tests
 import Cleap.Bridge.MissingReadingTests
 import Cleap.Bridge.Mutants
 import Cleap.Bridge.NEG3Complement
