@@ -1413,6 +1413,24 @@ def productionVerdict (G : Name) : MetaM Verdict := do
     | none => return .accept
   catch e => return .refuse (← e.toMessageData.toString)
 
+/-- **A verdict as one pin line (step V19.1, J1)**: the three outcomes apart; a failure's reason is
+not pinned (it is printed by the tests that need it), a missing record's typed cause is. -/
+def Verdict.pinText : Verdict → String
+  | .accept => "validated"
+  | .refuse _ => "failed"
+  | .noRecord c => s!"no record: {c.text}"
+
+/-- **Every keyed body's outcome (step V19.1)**: for each record key in the environment, the module
+that wrote it, the body declaration and the validator's verdict. A declaration with keys from two
+modules is listed under each. -/
+def recordOutcomes : MetaM (Array (Name × Name × Verdict)) := do
+  let st := Cleap.Meta.recordKeyExt.getState (← getEnv)
+  let mut out := #[]
+  for (D, ks) in st.toList do
+    let v ← validateDecl D
+    for k in ks do out := out.push (k.module, D, v)
+  return out
+
 /-- **V18.2, the parallel run (R2)**: on level `G`, the validator beside the production checks. A
 disagreement is reported with both verdicts, as information; production's verdict stands. With
 no record (R4) nothing is said. -/

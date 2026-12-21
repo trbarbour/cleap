@@ -3,6 +3,7 @@ import Cleap.Meta.Ext
 import Cleap.Meta.Capability
 import Cleap.Meta.CountGate
 import Cleap.Meta.Keys
+import Cleap.Meta.PairTarget
 
 /-!
 # `lake exe coverage`: expected against checked (step E4.3, doc/TASK-E4.md H6–H8; step E6.1)
@@ -44,7 +45,10 @@ declaration name** (doc/TASK-E6.md Q1): kinds `decl` (`generatedExt`), `proof` (
    line per declaration). The *dependent* class is never pinned: it is recomputed here from the
    callees' facts (`keysClassify`), and the check fails, count-free, on a dependent whose chain
    ends at no local fact and on a generator fault. The totals per class and cause, and per proof
-   form (step P17.1), are printed, never pinned. `--pin-root DIR` compares against `DIR`.
+   form (step P17.1), are printed, never pinned. Family `records` (step V19.1, doc/TASK-V19.md J1):
+   each keyed body's outcome under the record-guided validator, one line per body in the file of
+   the module that wrote its key (`recordsPinTable`): validated, failed, or no record with its
+   typed cause; no total is pinned. `--pin-root DIR` compares against `DIR`.
 
 `--expect M...` is a test configuration (T2): the expected pairs come from the environment of `M...`
 instead of the main environment, steps 1, 3 and the fixture rules for `M...` are skipped.
@@ -158,6 +162,26 @@ recorded it (step P17.3). -/
 def keysFactsOf (env : Environment) : Array KeysFact :=
   keysFacts env (keysRecords env (current := false))
 
+/-- Every keyed body's outcome in an environment (step V19.1, `Cleap.Meta.PairGen.recordOutcomes`). -/
+def recordOutcomesOf (env : Environment) : IO (Array (Name × Name × Cleap.Meta.PairGen.Verdict)) := do
+  let (rs, _, _) ← (Cleap.Meta.PairGen.recordOutcomes).toIO
+    { fileName := "<coverage>", fileMap := default, maxHeartbeats := 0 } { env }
+  return rs
+
+/-- **The records pin family (step V19.1, doc/TASK-V19.md J1)**: one file `records/M.pin` per module
+that wrote a record key, one line per keyed body, `<declaration>: <outcome>` (validated, failed, or
+no record with its cause), sorted. The outcomes are pinned apart per module; no total is pinned. -/
+def recordsPinTable (rows : Array (Name × Name × String)) : List (String × String) := Id.run do
+  let mut byFile : Std.HashMap String (Array String) := {}
+  for (m, d, t) in rows do
+    let p := s!"records/{m.toString (escape := false)}.pin"
+    byFile := byFile.insert p ((byFile.getD p #[]).push s!"{d.toString (escape := false)}: {t}")
+  return (byFile.toList.map fun (p, ls) => (p, "\n".intercalate (ls.qsort (· < ·)).toList ++ "\n")).mergeSort
+    (fun a b => a.1 ≤ b.1)
+
+#guard recordsPinTable #[(`M, `b.G, "validated"), (`M, `a.L, "no record: no key"), (`N, `c.G, "failed")] ==
+  [("records/M.pin", "a.L: no record: no key\nb.G: validated\n"), ("records/N.pin", "c.G: failed\n")]
+
 /-- **One load, in its own process** (`--load M...`): prints a JSON record `["module", M]` for each
 module of the environment loaded from `M...`; `["exp", K, M, N]` for each pair of audit kind `K` and
 declaration `N` that module `M`'s recording extensions hold; `["chk", K, M, N]` for each pair the
@@ -199,6 +223,9 @@ def dumpLoad (mods : List Name) : IO Unit := do
   for b in ← bypassesOf env do
     let m := (env.getModuleIdxFor? b).bind (env.header.moduleNames[·.toNat]?) |>.getD .anonymous
     out.putStrLn (Json.compress (.arr #[.str "bypass", nameToJson b, nameToJson m]))
+  -- Step V19.1: each keyed body's outcome, by the module that wrote its key.
+  for (m, d, v) in ← recordOutcomesOf env do
+    out.putStrLn (Json.compress (.arr #[.str "record", nameToJson m, nameToJson d, .str v.pinText]))
 
 /-- What one load reported: its modules, the expected and checked pairs by module, owner-scan
 findings and count-gate bypasses. -/
@@ -222,6 +249,8 @@ structure Loaded where
   keysForms : Array (Name × Name × KeysRecord) := #[]
   /-- The declaring module of each recorded generated definition or proof (step E11). -/
   homes : Array (Name × Name) := #[]
+  /-- Each keyed body's outcome (step V19.1): writing module, declaration, pin text. -/
+  records : Array (Name × Name × String) := #[]
 
 /-- An audit kind as written in a record. -/
 def kindOf (s : String) : Except String AuditKind :=
@@ -252,6 +281,8 @@ def parseRecord (l : Loaded) (line : String) : Except String Loaded := do
     return { l with keysForms := l.keysForms.push (← nameOfJson m, ← nameOfJson n, ← fromJson? r) }
   | .ok (.arr #[.str "home", n, m]) =>
     return { l with homes := l.homes.push (← nameOfJson n, ← nameOfJson m) }
+  | .ok (.arr #[.str "record", m, d, .str t]) =>
+    return { l with records := l.records.push (← nameOfJson m, ← nameOfJson d, t) }
   | .ok (.arr #[.str "bypass", n, m]) =>
     return { l with bypasses := l.bypasses.push (← nameOfJson n, ← nameOfJson m) }
   | _ => throw s!"malformed record from a child load: {line.take 200}"
@@ -381,7 +412,7 @@ def pinDiff (want onDisk : List (String × String)) : List String :=
 #guard (pinDiff [] [("generated/M.pin", "decl 2 none\n")]).length == 1
 
 /-- The pin families, as directories under `Audit/pins/`. -/
-def pinFamilies : List String := ["generated", "types", "keys"]
+def pinFamilies : List String := ["generated", "types", "keys", "records"]
 
 /-- The pin files on disk, as relative path ↦ content. -/
 def readPins (root : System.FilePath) : IO (List (String × String)) := do
@@ -543,7 +574,7 @@ def main (args : List String) : IO UInt32 := do
     IO.println s!"coverage: key proofs by form: {keysFormLine l.keysForms}"
     let (want, pinErrs) := pinTable expected l.homes profiles
     errs := errs ++ pinErrs.toArray
-    let want := (want ++ keysPinTable l.keysFacts).mergeSort (fun a b => a.1 ≤ b.1)
+    let want := (want ++ keysPinTable l.keysFacts ++ recordsPinTable l.records).mergeSort (fun a b => a.1 ≤ b.1)
     let root : System.FilePath := match a.pinRoot with
       | some d => d
       | none => "Audit" / "pins"

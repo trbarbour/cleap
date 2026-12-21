@@ -237,6 +237,7 @@ def exampleModules : List Entry := [
     (`Cleap.Bridge.V18KeyForge, "a fixture of step V18 (T4): a second record key under one declaration name"),
     (`Cleap.Bridge.V18Lams, "fixtures of step V18: lifted lambdas of two arguments and inside a partial application"),
     (`Cleap.Bridge.V18Tests, "the tests of step V18 (T1-T6, E2): the record-guided validator against the production checks; imports `Cleap.Bridge.AuditAll` (H3)"),
+    (`Cleap.Bridge.V19Tests, "the tests of step V19 (T1-T3, P6): records for function values with no name of their own; imports `Cleap.Bridge.V18Tests` (H3)"),
     (`Cleap.Bridge.V2Regressions, ""),
     (`Cleap.Bridge.V5Client, ""),
     (`Cleap.Bridge.V5Emission, ""),

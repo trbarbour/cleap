@@ -1,0 +1,6 @@
+Cleap.Tests.Capability.lowReason.L: validated
+Cleap.Tests.Capability.narrowed.L: no record: `Cleap.Tests.Boundaries.forward.L` returns no syntactic lambda
+Cleap.Tests.Capability.noBundle.L: validated
+Cleap.Tests.Capability.starved.L: no record: `Cleap.Tests.Boundaries.forward.L` returns no syntactic lambda
+Cleap.Tests.Capability.twice.L: validated
+Cleap.Tests.Capability.withReason.L: validated
