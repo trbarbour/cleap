@@ -295,6 +295,94 @@ info: ["accepts", "accepts", "accepts", "accepts", "accepts", "accepts", "accept
   verdictLine (← against ``mutCaptureRet.L `Cleap.Bridge.V18Lams.useRetShared),
   verdictLine (← against ``mutCaptureVal.L `Cleap.Bridge.V10Tests.useTwice)]
 
+/-! ## V20.0: lambda numbering across units, and a supply's owner (doc/TASK-V20.md W1, W2)
+
+**W1.** `V18Lams.rcB` is the second unit of a mutual group whose first unit, `rcA`, has a lambda of
+its own; `rcB` hands a supply to its `let`-bound lambda directly and one to a choice between that
+lambda and a second. Its record validates (the renaming is one map on scopes and references). Three
+mutants of the record, each refused: the direct receiver swapped to the earlier unit's lambda; the
+same in the choice's arm; and the scope's index swapped with the references left alone (index
+right, scope wrong).
+
+**W2.** A supply handed to a chosen function value: the closed `[]` at the second arrow, after a
+legal first (`mutSpine2.L`), is refused with the supply (its owner is established: nothing); a
+projection of a parameter (`mutOwner.L`), whose owner the reader cannot establish, gives no record
+with its reason. -/
+
+/-- The record with `f` applied to every function value's base a use delegates to. -/
+def mapRefs (f : FnBase → FnBase) (r : Record) : Record :=
+  let g : Use → Use := fun u => match u.kind with
+    | .delegate (.value v) => { u with kind := .delegate (.value { v with base := f v.base }) }
+    | _ => u
+  { unit := r.unit.map g, lams := r.lams.map fun (i, s) => (i, s.map g) }
+
+/-- A direct reference `lam a` (not inside a choice) made `lam b`. -/
+def swapDirect (a b : Nat) : FnBase → FnBase
+  | .lam i => if i == a then .lam b else .lam i
+  | x => x
+
+/-- A reference `lam a` inside a choice's arm made `lam b`. -/
+def swapInChoice (a b : Nat) : FnBase → FnBase
+  | .choice n x y => .choice n (Cleap.Meta.PairGen.renumberBase (fun i => if i == a then b else i) x)
+      (Cleap.Meta.PairGen.renumberBase (fun i => if i == a then b else i) y)
+  | x => x
+
+/-- The record with scope `a`'s index made `b`, its references left alone. -/
+def relabelScope (a b : Nat) (r : Record) : Record :=
+  { r with lams := r.lams.map fun (i, s) => (if i == a then b else i, s) }
+
+/-- A verdict without its reason. -/
+def shortVerdict : Verdict → String
+  | .accept => "accepts"
+  | .refuse _ => "refuses"
+  | .noRecord c => s!"has no record ({c.text})"
+
+-- `rcB`'s lambdas are the run's second and third (`rcA`'s is `lam 0`); its direct receiver is
+-- `lam 1`, its choice receiver `choice 4 (lam 1) (lam 2)`.
+/-- info: ([1, 2], true, true) -/
+#guard_msgs in
+#eval do
+  let r : Record ← recordOf `Cleap.Bridge.V18Lams.rcB
+  let direct : UseKind := .delegate (.value { base := .lam 1, arrow := 0 })
+  let chosen : UseKind := .delegate (.value { base := .choice 4 (.lam 1) (.lam 2), arrow := 0 })
+  return (r.lams.map (fun (l : Nat × Summary) => l.1), r.unit.any (·.kind == direct), r.unit.any (·.kind == chosen))
+
+-- W1: the record validates; swapping the direct receiver, or the choice's arm, to the earlier
+-- unit's lambda is refused, and so is swapping the scope's index with the references unchanged.
+/-- info: ["accepts", "refuses", "refuses", "refuses"] -/
+#guard_msgs in
+#eval do
+  let r ← recordOf `Cleap.Bridge.V18Lams.rcB
+  let D := ``Cleap.Bridge.V18Lams.rcB.G
+  return [shortVerdict (← validateDecl D),
+    shortVerdict (← validateBody D (mapRefs (swapDirect 1 0) r)),
+    shortVerdict (← validateBody D (mapRefs (swapInChoice 1 0) r)),
+    shortVerdict (← validateBody D (relabelScope 1 0 r))]
+
+open KicsLean.NonDet in
+/-- **W2 mutant, a later arrow**: a choice between two-arrow function values applied to a legal
+supply at its first arrow and the closed `[]` at its second. -/
+def mutSpine2.L (_lvl : Nat) (s : Supply) : Prod.L N.L N.L :=
+  Prod.L.mk (Cleap.choice2 (Cleap.Supply.idAt 0 s) (fun _ (_ : Supply) (x : N.L) (_ : Supply) (_ : N.L) => x)
+    (fun _ _ x _ _ => x.succ) (Cleap.Supply.site 1 s) N.L.zero [] N.L.zero) N.L.zero
+
+open KicsLean.NonDet in
+/-- **W2 mutant, an unknown owner**: the supply handed to the chosen value is a parameter's
+projection. -/
+def mutOwner.L (_lvl : Nat) (s : Supply) (p : Supply × Nat) : Prod.L N.L N.L :=
+  Prod.L.mk (Cleap.choice2 (Cleap.Supply.idAt 0 s) (fun _ (_ : Supply) (x : N.L) => x)
+    (fun _ _ x => x.succ) p.1 N.L.zero) N.L.zero
+
+-- W2: a closed supply at a later arrow is refused with the supply; an unknown owner gives no
+-- record, with its reason.
+/--
+info: ["refuses (the validator cannot read the body: a supply not built from a scope's by literal sites is handed to a choice between function values:\n  [])",
+  "has no record (a supply whose owner is unknown, from `p`)"]
+-/
+#guard_msgs in
+#eval return [verdictLine (← against ``mutSpine2.L `Cleap.Tests.Sharing.y9),
+  verdictLine (← against ``mutOwner.L `Cleap.Tests.Sharing.y9)]
+
 /-! ## T4: J7 and J8 (V19.4)
 
 D1: on `2` the recursion invokes its step at depths `0` and `1`, at `s` and `0 :: s`; through a

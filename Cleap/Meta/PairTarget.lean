@@ -647,13 +647,16 @@ the conservative route), named by its binder when it is a local. `arityUnverifie
 lambda group of a callee disagrees with the callee's definition, or cannot be read from it.
 `returnNotLambda`: a use is handed past a callee's group, and the callee's body does not return a
 syntactic lambda there (J4: no summary is guessed). `tooManyAlternatives`: more choice
-assignments than the validator enumerates (J3). -/
+assignments than the validator enumerates (J3). `unknownSupplyOwner`: a supply handed to a
+chosen function value that is built neither from a scope's supply nor from nothing (a projection
+of a parameter, say), named by the first local it mentions (step V20.0, W2). -/
 inductive NoRecordCause where
   | noKey
   | unknownReceiver (binder : Option Name)
   | arityUnverified (callee : Name)
   | returnNotLambda (callee : Name)
   | tooManyAlternatives (count : Nat)
+  | unknownSupplyOwner (binder : Option Name)
   deriving Inhabited, BEq, Repr
 
 /-- A cause, as one short line (the records pin family, step V19.1). -/
@@ -664,6 +667,8 @@ def NoRecordCause.text : NoRecordCause → String
   | .arityUnverified c => s!"lambda group of `{c}` unverified"
   | .returnNotLambda c => s!"`{c}` returns no syntactic lambda"
   | .tooManyAlternatives n => s!"{n} choice assignments"
+  | .unknownSupplyOwner none => "a supply whose owner is unknown"
+  | .unknownSupplyOwner (some x) => s!"a supply whose owner is unknown, from `{x}`"
 
 /-- A verdict of the validator or of the production checks. Step V19.1 (J1): three outcomes,
 validated (`accept`), failed validation (`refuse`), and no record (`noRecord`, with its typed
@@ -1308,8 +1313,10 @@ where
 /-- The rest of an application spine whose head is the value `r?` (step V19.2): `head args` with
 the value's own arguments before `start`. Its `j`-th supply goes to arrow `j` of the value; without
 a value, its receiver is unknown (J5). As in the ordinary walk, a supply not built from a scope's
-by literal sites is refused, and a function value handed on is read crossed (the value's calls of
-it are not modelled). -/
+by literal sites is refused when its owner is established (closed, or built from a scope's
+supply) and gives no record otherwise (W2, step V20.0), and a function value handed on is read
+crossed (the value's calls of it are not modelled). An argument that is no supply (`isSupplyArg`,
+the ordinary walk's test) is read as the ordinary walk reads it. -/
 partial def readSpine (cx : ReadCtx) (scopes : List ReadScope) (r? : Option Cleap.Meta.FnRefRec)
     (head : Expr) (args : Array Expr) (start : Nat) : StateRefT ReadState MetaM Nat := do
   let mut j := 0
@@ -1323,8 +1330,17 @@ partial def readSpine (cx : ReadCtx) (scopes : List ReadScope) (r? : Option Clea
       modify fun st => { st with occs := st.occs.push { scope := sc.scope, path := p, kind, fault := sc.crossed } }
       continue
     if ← isSupplyArg head args i a then
-      refuseRead m!"a supply not built from a scope's by literal sites is handed to a choice \
-        between function values:{indentExpr a}"
+      -- W2 (step V20.0): a supply whose owner is established (closed, or built from a scope's
+      -- supply) and that is not a scope's by literal sites is a known violation, refused with the
+      -- supply; one whose owner the reader cannot establish gives no record, with its reason
+      let locals := (Lean.collectFVars {} a).fvarIds
+      if locals.isEmpty || locals.any (fun x => scopes.any (·.base == x)) then
+        refuseRead m!"a supply not built from a scope's by literal sites is handed to a choice \
+          between function values:{indentExpr a}"
+      let x ← locals[0]!.getUserName
+      noteNoRecord (.unknownSupplyOwner (some x))
+      j := j + 1
+      continue
     if (← whnf (← inferType a)).isForall then
       readFnArg cx scopes "is inside a function value handed to a choice between function values, \
         whose calls of it are not modelled" a

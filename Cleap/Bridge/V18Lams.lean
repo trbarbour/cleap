@@ -22,6 +22,7 @@ Fixtures from the review of PR 254, lifted here so that the audit checks them:
 * `choicePartial`, `retUnderLet`, `useRetUnderLet` (step V19): a partially applied choice of
   functions; a returned call under a `let` it uses.
 * `rnA`, `rnB` (step V19): a mutual group, a lambda in each unit; lambda numbering across units.
+* `rcA`, `rcB` (step V20.0, W1): the same, with a direct and a choice receiver in the second unit.
 
 `V18Tests` validates them and checks their emitted standalone lambdas.
 -/
@@ -78,6 +79,20 @@ mutual
   | .succ m => rnA m
 end
 
+-- Step V20.0 (W1): a mutual group whose first unit has a lambda and whose second unit hands
+-- supplies to a `let`-bound lambda directly and to a choice between it and a second lambda
+-- (`V19Tests` swaps the receivers' lambda references and the scopes' indices).
+mutual
+@[logic] def rcA (x : N) : N := match x with
+  | .zero => twiceF (fun y => y <|> N.zero) N.zero
+  | .succ m => rcB m
+@[logic] def rcB (x : N) : N := match x with
+  | .zero =>
+    let g := fun (y : N) => y <|> N.succ N.zero
+    let k := g <|> fun (y : N) => N.succ y
+    k (g N.zero)
+  | .succ m => rcA m
+end
 
 -- Step V19 (review of PR 275): a choice between function values that are locals, not lambdas:
 -- two parameters, and two `let`-bound lambdas.
