@@ -1,5 +1,15 @@
 Cleap.Bridge.V18Lams.aliasParam.L: validated
 Cleap.Bridge.V18Lams.apply2.L: validated
+Cleap.Bridge.V18Lams.chain0.L: validated
+Cleap.Bridge.V18Lams.chain1.L: validated
+Cleap.Bridge.V18Lams.chain2.L: validated
+Cleap.Bridge.V18Lams.chain3.L: validated
+Cleap.Bridge.V18Lams.chain4.L: validated
+Cleap.Bridge.V18Lams.chain5.L: validated
+Cleap.Bridge.V18Lams.chain6.L: validated
+Cleap.Bridge.V18Lams.chain7.L: validated
+Cleap.Bridge.V18Lams.chain8.L: validated
+Cleap.Bridge.V18Lams.chain9.L: validated
 Cleap.Bridge.V18Lams.choicePartial.L: validated
 Cleap.Bridge.V18Lams.chooseLets.L: validated
 Cleap.Bridge.V18Lams.chooseParams.L: validated
@@ -12,6 +22,8 @@ Cleap.Bridge.V18Lams.retShared.L: validated
 Cleap.Bridge.V18Lams.retUnderLet.L: validated
 Cleap.Bridge.V18Lams.rnA.G: validated
 Cleap.Bridge.V18Lams.rnB.G: validated
+Cleap.Bridge.V18Lams.useChain8.L: validated
+Cleap.Bridge.V18Lams.useChain9.L: no record: a chain of returned functions longer than 8 links, at `Cleap.Bridge.V18Lams.chain0.L` (an analysis limit)
 Cleap.Bridge.V18Lams.useComposed.L: validated
 Cleap.Bridge.V18Lams.useCtorClosure.L: validated
 Cleap.Bridge.V18Lams.useRetShared.L: validated
