@@ -24,7 +24,8 @@ namespace Cleap.Bridge.V8Tests
 open Cleap.Source (Val)
 open KicsLean (Valuation GTerm ID Supply)
 open KicsLean.N.L (Approx)
-open Cleap.Std (val gn)
+open Cleap.Std (val)
+open KicsLean (num)
 open PVal PairComplete PairCompleteF PairRec AllocRec StableIdentity
 
 /-- A history's observation: the number a value denotes, if it is total. Stated over every type
@@ -142,7 +143,7 @@ theorem m3_old_sites_kept {j : ID} {bs : List Nat} (h : Exposes (allocT 1 []) j 
 
 /-- A history: the unknown's value `x`, the first step's decision `d₀`, the sibling's `d₁`. -/
 def hist3 (x d₀ d₁ : Nat) : List Nat → GTerm := fun c =>
-  if c = [0] then gn x else if c = c₀ then dec d₀ else if c = c₁ then dec d₁ else dec 0
+  if c = [0] then num x else if c = c₀ then dec d₀ else if c = c₁ then dec d₁ else dec 0
 
 /-- The table of histories: `(x, d₀, d₁)`, the observation at fuel 1 and at fuel 2. -/
 def m3Table : List (Nat × Nat × Nat × Option Nat × Option Nat) :=

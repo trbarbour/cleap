@@ -11,43 +11,56 @@ rules with, and that mention no query. Until step E3 they were declared in a tes
 module imported to reach them. They keep their names (H3), so their namespaces don't match this
 module's path (REPORT-E3 lists them).
 
-* `Cleap.Std.gn`, `Cleap.Std.val`: the ground term of a number (since step E12.2 a synonym of
-  `KicsLean.num`), and a coherent valuation from its
-  values at the roots. Until step E10.5 (doc/TASK-E10.md A8) they were `Cleap.Tests.AtomSurface.gn` and
-  `.val`: generated public statements reach them, so they left the test namespace.
-* `Cleap.Bridge.AtomPaired.coherent_val`, `Cleap.Bridge.AtomPaired.matchesTypeCode_gn`.
+* `Cleap.Std.val`: a coherent valuation from its values at the roots. Until step E10.5
+  (doc/TASK-E10.md A8) it was `Cleap.Tests.AtomSurface.val`: generated public statements reach it, so it
+  left the test namespace.
+* `Cleap.Bridge.AtomPaired.coherent_val`, `Cleap.Bridge.AtomPaired.matchesTypeCode_num`.
+
+## Compatibility note: the older numeral spelling (step E13.3)
+
+The ground term of a number is `KicsLean.num`. Its older spelling `Cleap.Std.gn` was a second function
+until step E12.2, then a synonym; step E13.3 (doc/TASK-E13.md S5) moved every statement to `num` in one
+change. `gn` remains only as a deprecated synonym, with the compatibility theorem `gn_eq_num`; a client
+that still writes `gn` gets Lean's deprecation warning (an error under `--wfail`) and replaces it by
+`KicsLean.num`. Lemmas named after it were renamed in the same change: `matchesTypeCode_gn` to
+`matchesTypeCode_num`, `gval_gn` to `gval_num`, `natOf_gn` to `natOf_num`, `gn_of_matches` to
+`num_of_matches`; `decode_gn` (two copies) and `num_eq_gn` (two copies) were removed, being
+`KicsLean.N.L.decode_num` and the compatibility theorem.
 -/
 
 namespace Cleap.Std
 
 open KicsLean (GTerm ID)
 
-/-- The ground term of a number: a transparent synonym of the runtime's numeral `KicsLean.num`, its
-sole implementation since step E12.2 (doc/TASK-E12.md F3). Until then `gn` was a second function with
-the same equations (`Cleap.Bridge.E11Client.num_eq_gn`). It stays as a spelling: statements that
-name it keep it, and its equations hold by `rfl` (`Cleap.Bridge.E12Numeral`). -/
+/-- The older spelling of `KicsLean.num`, retired by step E13.3: see the compatibility note above. -/
+@[deprecated KicsLean.num (since := "2026-12-21")]
 abbrev gn : Nat → GTerm := KicsLean.num
+
+set_option linter.deprecated false in
+/-- **The compatibility theorem** (step E13.3): the older spelling is the numeral, definitionally. -/
+theorem gn_eq_num : gn = KicsLean.num := rfl
 
 /-- A coherent valuation from its values at the roots. -/
 def val (r : List Nat → GTerm) : ID → GTerm
   | .prog p => r p
-  | .arg t i => ((val r i).args[t]?).getD (gn 0)
+  | .arg t i => ((val r i).args[t]?).getD (KicsLean.num 0)
 
 end Cleap.Std
 
 namespace Cleap.Bridge.AtomPaired
 
 open KicsLean (Coherent)
-open Cleap.Std (gn val)
+open Cleap.Std (val)
+open KicsLean (num)
 
 theorem coherent_val (r : List Nat → KicsLean.GTerm) : Coherent (val r) := by
   intro i t h
-  show _ = ((val r i).args[t]?).getD (gn 0)
+  show _ = ((val r i).args[t]?).getD (num 0)
   rw [List.getElem?_eq_getElem]
   rfl
 
-theorem matchesTypeCode_gn : ∀ m, KicsLean.matchesTypeCode .nat (gn m) = true
+theorem matchesTypeCode_num : ∀ m, KicsLean.matchesTypeCode .nat (num m) = true
   | 0 => rfl
-  | m + 1 => matchesTypeCode_gn m
+  | m + 1 => matchesTypeCode_num m
 
 end Cleap.Bridge.AtomPaired

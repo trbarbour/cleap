@@ -31,7 +31,8 @@ namespace Cleap.Bridge.V11Tests
 open KicsLean Cleap.Bridge
 open Cleap.Std (N)
 open Cleap.Std.N
-open Cleap.Std (gn val)
+open Cleap.Std (val)
+open KicsLean (num)
 
 /-! ## K1 at a nested pair -/
 

@@ -225,10 +225,18 @@ def checks_on(repo: str, sha: str) -> tuple[Check, ...]:
         page += 1
 
 
+# GitHub's merge ignores .gitattributes merge drivers (`merge=union` on the files `lake exe inventory --write` writes,
+# I4a), so a merge is classified as GitHub sees it: with no attributes (the empty tree as attribute source). A refresh
+# that only a union merge makes clean is a resolved conflict, and asks for a new review (K11; Fable's ruling of
+# 21 December, "generated-file refreshes", part 1: keeping the review there waits for Tim).
+EMPTY_TREE: Final = "4b825dc642cb6eb9a060e54bf8d69288fbee4904"
+GITHUB_MERGE: Final = ("--attr-source", EMPTY_TREE)
+
+
 def merge_kind(sha: str, parents: list[str]) -> str:
     """'clean' when a two-parent commit's tree is git's own conflict-free merge of its parents; 'conflict' when
     the parents conflict; 'edited' when they merge cleanly to another tree (as in merge-log.py)."""
-    mt = subprocess.run(["git", "merge-tree", "--write-tree", *parents], capture_output=True, text=True,
+    mt = subprocess.run(["git", *GITHUB_MERGE, "merge-tree", "--write-tree", *parents], capture_output=True, text=True,
                         check=False)
     if mt.returncode == 1:
         return "conflict"

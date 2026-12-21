@@ -42,7 +42,7 @@ example : type_of% @bounded.soundAtRead = ∀ (x : Nat) (σ : Valuation) (v : Va
     PVal.gval (σ (.prog bounded.pub)) = Val.ofNat x → CandRep bounded.ctx bounded.L scalarView σ v →
       ∃ n, v = Val.ofNat n ∧ (x ≤ n ∧ n ≤ 3) := rfl
 example : type_of% @bounded.coversAtRead = ∀ (x v : Nat), x ≤ v ∧ v ≤ 3 →
-    ∃ σ, Dom bounded.ctx (iface bounded.pub) σ ∧ σ (.prog bounded.pub) = Cleap.Std.gn x ∧
+    ∃ σ, Dom bounded.ctx (iface bounded.pub) σ ∧ σ (.prog bounded.pub) = KicsLean.num x ∧
       LateRep bounded.ctx defaultSchedule bounded.L scalarView σ (Val.ofNat v) := rfl
 example : type_of% @bounded.soundAt = ∀ (x : Nat) (σ : Valuation) (v : Val .nat),
     PVal.gval (σ (.prog bounded.pub)) = Val.ofNat x → CandRep bounded.ctx bounded.L scalarView σ v →
@@ -99,9 +99,9 @@ theorem candRep_of_lateRep {sch : KicsLean.ISchedule} {σ : Valuation} {v : Val 
 /-- **F2.** At 2, the outputs 2 and 3 are covered (generated), and no one valuation represents both:
 the two coverings use two witnesses. -/
 theorem f2 :
-    (∃ σ, Dom bounded.ctx (iface bounded.pub) σ ∧ σ (.prog bounded.pub) = Cleap.Std.gn 2 ∧
+    (∃ σ, Dom bounded.ctx (iface bounded.pub) σ ∧ σ (.prog bounded.pub) = KicsLean.num 2 ∧
       LateRep bounded.ctx defaultSchedule bounded.L scalarView σ (Val.ofNat 2)) ∧
-    (∃ σ, Dom bounded.ctx (iface bounded.pub) σ ∧ σ (.prog bounded.pub) = Cleap.Std.gn 2 ∧
+    (∃ σ, Dom bounded.ctx (iface bounded.pub) σ ∧ σ (.prog bounded.pub) = KicsLean.num 2 ∧
       LateRep bounded.ctx defaultSchedule bounded.L scalarView σ (Val.ofNat 3)) ∧
     ∀ σ, ¬ (LateRep bounded.ctx defaultSchedule bounded.L scalarView σ (Val.ofNat 2) ∧
       LateRep bounded.ctx defaultSchedule bounded.L scalarView σ (Val.ofNat 3)) :=
@@ -243,7 +243,7 @@ def nb4 : Request nb.negQuery.body := .make (.ofNat 4) (.ofNat 4)
 
 /-- **T4.** At 4 the absence request finds no rule, and 4 is a result (covered). -/
 theorem t4 : (nb.reply nb4 nbFull).outcome.status = .noRule ∧
-    ∃ σ, Dom nb.ctx (iface nb.pub) σ ∧ σ (.prog nb.pub) = Cleap.Std.gn 4 ∧
+    ∃ σ, Dom nb.ctx (iface nb.pub) σ ∧ σ (.prog nb.pub) = KicsLean.num 4 ∧
       LateRep nb.ctx defaultSchedule nb.L scalarView σ (Val.ofNat 4) :=
   ⟨by decide +kernel, nb.coversAtRead 4 4 (by decide)⟩
 
@@ -327,7 +327,7 @@ a table selects roots: subproofs come from the library's rules ([guardAtom,
  parity,
  valueGuard,
  outsideImage]), enabled or not
-checker: the extended library's search, directed by the enabled roots in table order (step A4); exact for the table at an input where every enabled root's search is (guardAtom, guardProjAtom, guardProj, fail, guardJoint, letFree, valueGuard, outsideImage)
+checker: the extended library's search, directed by the enabled roots in table order (step A4); exact for the table at an input where every enabled root's search is (guardAtom, guardProjAtom, guardProj, fail, guardJoint, letFree, valueGuard, outsideImage; freeN where every peeled body has at most two leading atoms, step A5); a reply names the enabled searches not exact at its input
 read from the graph's record: the selection Cleap.Bridge.M1Tests.regB.pubs and the opened body Cleap.Bridge.M1Tests.regB.body (the query is built from them, NegQuery.ofNumSel: each public value on its root, the environment the positive side's)
 witness: Cleap.Bridge.M1Tests.regB.witness?, generated from the source's selection law (the result at the lower endpoint of the private unknown's interval, checked), passed to Cleap.Bridge.M1Tests.regB.replyAny after a supplied one; Cleap.Bridge.M1Tests.regB.witness?_complete: at a total input it returns nothing exactly when there is no result
 claims: Cleap.Bridge.M1Tests.regB.negSound (negSound), Cleap.Bridge.M1Tests.regB.negCoversRules (coversRules), registered against Cleap.Bridge.M1Tests.regB.negSpec, about the run Cleap.Bridge.M1Tests.regB.negRun; refComplete is not registered (not proved for this table)

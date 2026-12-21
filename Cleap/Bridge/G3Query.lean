@@ -106,8 +106,8 @@ example : ∀ (x y : Nat) (σ : Valuation) (v : Val .nat),
 /-- **The user's coverage theorem for two inputs**, as generated: late representation at a
 valuation of the domain whose two public roots are the numerals. -/
 example : ∀ (x y : Nat) (v : Val .nat), selGraph rel.sel rel.body (Val.ofNat x, Val.ofNat y, ()) v →
-    ∃ σ, Dom rel.ctx (ifaceN rel.pubs) σ ∧ σ (.prog [0]) = Cleap.Std.gn x ∧
-      σ (.prog [2]) = Cleap.Std.gn y ∧
+    ∃ σ, Dom rel.ctx (ifaceN rel.pubs) σ ∧ σ (.prog [0]) = KicsLean.num x ∧
+      σ (.prog [2]) = KicsLean.num y ∧
       LateRep rel.ctx Cleap.Bridge.defaultSchedule rel.L Cleap.Bridge.scalarView σ v :=
   rel.coversAt
 
@@ -136,7 +136,7 @@ theorem t1_not_symmetric :
 /-- **T1, read as a user would**: the inputs `0`, `1` and the output `1` are represented together,
 late, at one valuation whose roots `[0]` and `[2]` are the numerals `0` and `1`. -/
 theorem t1_covered : ∃ σ, Dom rel.ctx (ifaceN rel.pubs) σ ∧
-    σ (.prog [0]) = Cleap.Std.gn 0 ∧ σ (.prog [2]) = Cleap.Std.gn 1 ∧
+    σ (.prog [0]) = KicsLean.num 0 ∧ σ (.prog [2]) = KicsLean.num 1 ∧
     LateRep rel.ctx Cleap.Bridge.defaultSchedule rel.L Cleap.Bridge.scalarView σ (Val.ofNat 1) :=
   rel.coversAt 0 1 _ t1_pos
 
@@ -307,8 +307,8 @@ added: [Cleap.Bridge.G3Query.relH.cmpAt,
 /-- **T3.** Accepted, at the same selection: the user's theorems have `rel`'s statements. -/
 example : relH.sel = rel.sel := rfl
 example : ∀ (x y : Nat) (v : Val .nat), selGraph relH.sel relH.body (Val.ofNat x, Val.ofNat y, ()) v →
-    ∃ σ, Dom relH.ctx (ifaceN relH.pubs) σ ∧ σ (.prog [0]) = Cleap.Std.gn x ∧
-      σ (.prog [2]) = Cleap.Std.gn y ∧
+    ∃ σ, Dom relH.ctx (ifaceN relH.pubs) σ ∧ σ (.prog [0]) = KicsLean.num x ∧
+      σ (.prog [2]) = KicsLean.num y ∧
       LateRep relH.ctx Cleap.Bridge.defaultSchedule relH.L Cleap.Bridge.scalarView σ v :=
   relH.coversAt
 
@@ -461,8 +461,8 @@ theorem t5_indep (x x' y v : Val .nat) :
 premise, by the generated `const2.noAtom`. -/
 example : ∀ (x y : Nat) (v : Val .nat),
     selGraph const2.sel const2.body (Val.ofNat x, Val.ofNat y, ()) v →
-    ∃ σ, Dom const2.ctx (ifaceN const2.pubs) σ ∧ σ (.prog [0]) = Cleap.Std.gn x ∧
-      σ (.prog [1]) = Cleap.Std.gn y ∧
+    ∃ σ, Dom const2.ctx (ifaceN const2.pubs) σ ∧ σ (.prog [0]) = KicsLean.num x ∧
+      σ (.prog [1]) = KicsLean.num y ∧
       LateRep const2.ctx Cleap.Bridge.G2Query.noLeafSched const2.L Cleap.Bridge.scalarView σ v :=
   const2.coversAt_at.Cleap.Bridge.G2Query.noLeafSched
 

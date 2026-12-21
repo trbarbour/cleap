@@ -1,5 +1,5 @@
 import Cleap.Meta.PairGen
-import Cleap.Bridge.PairGenReg
+import Cleap.Bridge.AddRefRec
 import Audit.Registration
 import Cleap.Bridge.E12Records
 
@@ -7,7 +7,7 @@ import Cleap.Bridge.E12Records
 # Cleap.Bridge.E12UseB: the other side of the record diamond (step E12.1, T1)
 
 doc/TASK-E12.md F1. The pairing of `ub` reaches `Cleap.Std.add.toRef_rec`, the reference form of the
-library's addition, which `Cleap.Bridge.PairGenReg` (imported) declared and recorded. The command reuses it: it neither
+library's addition, which its provider `Cleap.Bridge.AddRefRec` (imported; until step E13 `Cleap.Bridge.PairGenReg`) declared and recorded. The command reuses it: it neither
 declares nor records it (the registration check lists only the query's own declarations), and the one
 record stays at its declaring module. REPORT-E11 F4's three records of this lemma were three
 declarations, by modules that imported no provider (`Cleap.Bridge.E12NoProvA` shows that case).
@@ -34,7 +34,7 @@ info: registration: command `Cleap.Meta.PairGen.elabLogicPairingSnd`: recorded 3
 #registration_check command Cleap.Meta.PairGen.elabLogicPairingSnd in
 #logic_pairing_snd ub
 
-/-- info: [(record, Cleap.Bridge.PairGenReg)]; declared in Cleap.Bridge.PairGenReg -/
+/-- info: [(record, Cleap.Bridge.AddRefRec)]; declared in Cleap.Bridge.AddRefRec -/
 #guard_msgs in
 run_meta Lean.logInfo m!"{← recordsOf `Cleap.Std.add.toRef_rec}; declared in {← homeOf `Cleap.Std.add.toRef_rec}"
 

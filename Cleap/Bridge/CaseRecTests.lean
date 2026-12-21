@@ -28,7 +28,8 @@ open Cleap.Source (Tm Val Obs Le)
 open KicsLean (Valuation Coherent)
 open KicsLean.N.L (Approx)
 open Cleap.Std (N)
-open Cleap.Std (val gn)
+open Cleap.Std (val)
+open KicsLean (num)
 open PVal PairSound PairComplete PairCompleteF PairRec PairRecGen PairLetF PairGenRules CaseRec
 open Cleap.Bridge.AtomPairedGen (s₀ hl IsCaseL IsCaseG)
 open Cleap.Bridge.LetFuelCall (addV_cmpF addV_snd)
@@ -144,7 +145,7 @@ theorem caseFail_obs_succ {b : Nat}
 /-- The observation is not vacuous: `x = 1` answers `0 + 0 = 0`. -/
 theorem caseFail_answers_zero :
     KicsLean.answersA caseFail.ctx (fun n s => (caseFail.L n s).toRef) 0 :=
-  ⟨2, val (upd (fun _ => gn 0) [0] (gn 1)), AtomPaired.coherent_val _,
+  ⟨2, val (upd (fun _ => num 0) [0] (num 1)), AtomPaired.coherent_val _,
     wellTyped_val ((rootsOK_zero (by natOnly_tac caseFail.ctx caseFail.ctxR)).upd_data rfl _),
     by decide +kernel⟩
 
@@ -241,7 +242,7 @@ theorem caseHaz_reads : source% caseHaz =
 abbrev TS (n : Nat) : KicsLean.N.L := addR n (hl 0) (hl 0)
 
 /-- The assignment `x = 1`. -/
-abbrev σ₁ : Valuation := val (upd (fun _ => gn 0) [0] (gn 1))
+abbrev σ₁ : Valuation := val (upd (fun _ => num 0) [0] (num 1))
 
 /-- **L5, the hazard.** Under `x = 1` the scrutinee `x + x` selects the successor branch at fuel 1
 and at fuel 2, but with different predecessors: the one at fuel 1 reads `⊥`, the one at fuel 2

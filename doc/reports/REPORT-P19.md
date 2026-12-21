@@ -27,7 +27,7 @@
 
 ## 2. Reasons per connection
 
-Counts are from one run on this branch (whole tree, final reason per lift; "dependent" is a `callee` or `upstream` reason). They are the report's only totals: checked-in text states none.
+Counts are from one run on this branch before it merged `main` at ab83fd8 (whole tree, final reason per lift; "dependent" is a `callee` or `upstream` reason). They are the report's only totals: checked-in text states none.
 
 | Connection | Records | Proved | Off | Faults | Most frequent causes |
 | --- | --- | --- | --- | --- | --- |

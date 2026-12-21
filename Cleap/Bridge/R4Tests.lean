@@ -149,8 +149,8 @@ example : (numB [0]).dec bad = .succ .bot := by decide +kernel
 /-- It is not admissible in `bounded`'s context, so A1 claims nothing there. -/
 example : ¬ KicsLean.Admissible bounded.ctx bad := fun h => by
   obtain ⟨m, hm⟩ := Cleap.Bridge.Graph.numeral_of_admissible bounded.pubTyped h
-  have h' : (KicsLean.GTerm.app 1 [.app 7 []]) = Cleap.Std.gn m := hm
-  rcases m with _ | _ | k <;> simp [Cleap.Std.gn, KicsLean.num] at h'
+  have h' : (KicsLean.GTerm.app 1 [.app 7 []]) = KicsLean.num m := hm
+  rcases m with _ | _ | k <;> simp [KicsLean.num, KicsLean.num] at h'
 
 /-! ## T7: names -/
 
@@ -277,7 +277,7 @@ a table selects roots: subproofs come from the library's rules ([guardAtom,
  parity,
  valueGuard,
  outsideImage]), enabled or not
-checker: the extended library's search, directed by the enabled roots in table order (step A4); exact for the table at an input where every enabled root's search is (guardAtom, guardProjAtom, guardProj, fail, guardJoint, letFree, valueGuard, outsideImage)
+checker: the extended library's search, directed by the enabled roots in table order (step A4); exact for the table at an input where every enabled root's search is (guardAtom, guardProjAtom, guardProj, fail, guardJoint, letFree, valueGuard, outsideImage; freeN where every peeled body has at most two leading atoms, step A5); a reply names the enabled searches not exact at its input
 read from the graph's record: the selection Cleap.Bridge.R4Tests.twoPubV.pubs and the opened body Cleap.Bridge.R4Tests.twoPubV.body (the query is built from them, NegQuery.ofNumSel: each public value on its root, the environment the positive side's)
 witness: Cleap.Bridge.R4Tests.twoPubV.witness?, from the source's selection law, which does not apply to this body (it reads `let y := free; atoms; R` over one private number); generates nothing, so Cleap.Bridge.R4Tests.twoPubV.witness?_complete is not emitted
 claims: Cleap.Bridge.R4Tests.twoPubV.negSound (negSound), Cleap.Bridge.R4Tests.twoPubV.negCoversRules (coversRules), registered against Cleap.Bridge.R4Tests.twoPubV.negSpec, about the run Cleap.Bridge.R4Tests.twoPubV.negRun; refComplete is not registered (not proved for this table)

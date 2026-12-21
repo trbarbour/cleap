@@ -33,7 +33,7 @@ open KicsLean Cleap.Bridge
 open Cleap.Source (Obs Val Ty Tm Total Derives Env Le)
 open Cleap.Std (N)
 open Cleap.Std.N
-open Cleap.Std (gn)
+open KicsLean (num)
 
 /-! ## T1: the independent-pair mutant -/
 
@@ -71,7 +71,7 @@ theorem not_sound_of_candidate {α β : Type} [NonDet α] [Normalize α] [Semant
 /-- The valuation with `p = (1, 0)` and `q = (a, b)`. -/
 def σpq (a b : Nat) : Valuation :=
   Valuation.ofRoots fun p =>
-    if p = [0] then .app 0 [gn 1, gn 0] else if p = [1] then .app 0 [gn a, gn b] else gn 0
+    if p = [0] then .app 0 [num 1, num 0] else if p = [1] then .app 0 [num a, num b] else num 0
 
 /-- The data roots of `ip`'s context are the two pairs. -/
 theorem ip_ctx_data {p : List Nat} {s : TypeCode} (h : ip.ctx p = some (.data s)) :
@@ -93,10 +93,10 @@ theorem σpq_wellTyped (a b : Nat) : WellTypedValuation ip.ctx (σpq a b) :=
     obtain ⟨hp, rfl⟩ := ip_ctx_data h
     rcases hp with rfl | rfl
     · simp only [if_pos, matchesTypeCode, Bool.and_eq_true]
-      exact ⟨AtomPaired.matchesTypeCode_gn 1, AtomPaired.matchesTypeCode_gn 0⟩
+      exact ⟨AtomPaired.matchesTypeCode_num 1, AtomPaired.matchesTypeCode_num 0⟩
     · simp only [if_neg (show ([1] : List Nat) ≠ [0] by decide), if_pos, matchesTypeCode,
         Bool.and_eq_true]
-      exact ⟨AtomPaired.matchesTypeCode_gn a, AtomPaired.matchesTypeCode_gn b⟩
+      exact ⟨AtomPaired.matchesTypeCode_num a, AtomPaired.matchesTypeCode_num b⟩
 
 /-- **The off-diagonal represented result, from a computed round**: round 1 of the default
 schedule has a candidate for which the valuation with `p = (1, 0)`, `q = (0, 0)` holds, and which

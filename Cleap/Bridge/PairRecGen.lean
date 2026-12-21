@@ -23,7 +23,8 @@ namespace Cleap.Bridge.PairRecGen
 open Cleap.Source (Obs Val Tm Total Derives Env Var Le)
 open KicsLean (Valuation Coherent ID)
 open Cleap.Std (N)
-open Cleap.Std (gn val)
+open Cleap.Std (val)
+open KicsLean (num)
 open PVal PairSound PairComplete PairCompleteF PairRec
 open Cleap.Bridge.AtomPairedGen (toRef_choice2 s₀)
 open Cleap.Bridge.V2Regressions
@@ -120,7 +121,7 @@ recursive result. -/
 answer 2. -/
 theorem mixQM_answers_two :
     KicsLean.answersA mixQM.ctx (fun n s => (mixQM.L n s).toRef) 2 :=
-  ⟨6, val (upd (fun _ => gn 0) [1] (.app 1 [])), AtomPaired.coherent_val _,
+  ⟨6, val (upd (fun _ => num 0) [1] (.app 1 [])), AtomPaired.coherent_val _,
     wellTyped_val ((rootsOK_zero (by natOnly_tac mixQM.ctx mixQM.ctxR)).upd_branch rfl _),
     by decide +kernel⟩
 

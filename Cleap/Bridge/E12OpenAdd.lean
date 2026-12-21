@@ -44,8 +44,9 @@ end
 /-! ## Unchanged: an accepted selective open, an unknown name -/
 
 section
-open Cleap.Std (gn N)
-example : gn 0 = .app 0 [] := rfl
+open Cleap.Std (N)
+open KicsLean (num)
+example : num 0 = .app 0 [] := rfl
 end
 
 /-- error: Unknown constant `Cleap.Std.noSuchName` -/

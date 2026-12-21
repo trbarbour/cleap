@@ -57,8 +57,8 @@ info: between.coversAtRead : ∀ (lo hi v : Nat),
   lo ≤ v ∧ v ≤ hi →
     ∃ σ,
       Dom between.ctx (ifaceN between.pubs) σ ∧
-        σ (KicsLean.ID.prog [0]) = Std.gn lo ∧
-          σ (KicsLean.ID.prog [1]) = Std.gn hi ∧
+        σ (KicsLean.ID.prog [0]) = KicsLean.num lo ∧
+          σ (KicsLean.ID.prog [1]) = KicsLean.num hi ∧
             LateRep between.ctx defaultSchedule between.L scalarView σ (Val.ofNat v)
 -/
 #guard_msgs in
@@ -85,7 +85,7 @@ theorem f2 : (between.replyAny at13 full).outcome.status = .hasResult (.ofNat 1)
 
 theorem f3 : (between.reply at13v0 full).outcome.status = .certified (.inr .valueGuard) .notAsked ∧
     (between.reply at13v4 full).outcome.status = .certified (.inr .valueGuard) .notAsked ∧
-    Cleap.Bridge.ValRule.libAV.scope (.inr .valueGuard) = .valueExcluded :=
+    Cleap.Bridge.ValRule.libXV.scope (.inr .valueGuard) = .valueExcluded :=
   ⟨by decide +kernel, by decide +kernel, rfl⟩
 
 example := between.coversAtRead 1 3 1 (by decide)
@@ -324,7 +324,7 @@ a table selects roots: subproofs come from the library's rules ([guardAtom,
  parity,
  valueGuard,
  outsideImage]), enabled or not
-checker: the extended library's search, directed by the enabled roots in table order (step A4); exact for the table at an input where every enabled root's search is (guardAtom, guardProjAtom, guardProj, fail, guardJoint, letFree, valueGuard, outsideImage)
+checker: the extended library's search, directed by the enabled roots in table order (step A4); exact for the table at an input where every enabled root's search is (guardAtom, guardProjAtom, guardProj, fail, guardJoint, letFree, valueGuard, outsideImage; freeN where every peeled body has at most two leading atoms, step A5); a reply names the enabled searches not exact at its input
 read from the graph's record: the selection Cleap.Bridge.M2Tests.regS.pubs and the opened body Cleap.Bridge.M2Tests.regS.body (the query is built from them, NegQuery.ofNumSel: each public value on its root, the environment the positive side's)
 witness: Cleap.Bridge.M2Tests.regS.witness?, generated from the source's selection law (the result at the lower endpoint of the private unknown's interval, checked), passed to Cleap.Bridge.M2Tests.regS.replyAny after a supplied one; Cleap.Bridge.M2Tests.regS.witness?_complete: at a total input it returns nothing exactly when there is no result
 claims: Cleap.Bridge.M2Tests.regS.negSound (negSound), Cleap.Bridge.M2Tests.regS.negCoversRules (coversRules), registered against Cleap.Bridge.M2Tests.regS.negSpec, about the run Cleap.Bridge.M2Tests.regS.negRun; refComplete is not registered (not proved for this table)
