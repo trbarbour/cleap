@@ -8,10 +8,12 @@
 
 | Landings | Median rebuild set, before → after | At least 250 modules, before → after |
 | --- | --- | --- |
-| 26 code landings since 20 December | 346 → 311 | 15 → 14 |
-| 50 code landings since 18 December | 296 → 210.5 | 28 → 25 |
+| 43 code landings since 20 December (00:00 UTC) | 317 → 294 | 25 → 23 |
+| 50 code landings since 18 December (00:00 UTC) | 296 → 210.5 | 28 → 25 |
 
 **Cause.** A landing that lists a new library module almost always also edits another module near the root. Of the 22 landings still at 250 or more since 18 December (three more changed the build configuration and rebuild everything), the touched module with the largest closure is `KicsLean.KeyShape` (5), `Cleap.Meta.CaseTree` (4), `Cleap.Meta.Audit` (4: hunks in `AuditState` and the axiom walk's memo, which stay with the generators' part), `Cleap.Meta.Connect` (2), `Cleap.Meta.Ext` (2), others once.
+
+**Note on the windows.** `git log --since` fills a bare date with the current time of day; the script now pins a bare date to midnight UTC, so the figures don't move with the clock (an earlier run gave 346 → 311 over 26 landings).
 
 **What it changes.** The later rebuild-set items of PLAN are worth less than its estimate implies, since no single module's removal moves many landings (section 5).
 

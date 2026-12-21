@@ -30,6 +30,8 @@ import argparse, os, re, statistics, subprocess, sys
 
 ROOT = subprocess.check_output(['git', 'rev-parse', '--show-toplevel'], text=True).strip()
 EXCLUDED = ('.lake/', 'scripts/', '.git/')
+# A change to one of these rebuilds every module.
+CONFIG_FILES = ('lakefile.toml', 'lean-toolchain', 'lake-manifest.json')
 IMPORT = re.compile(r'^\s*import\s+(.+)$')
 DECL = re.compile(r'^(?:@\[[^\]]*\]\s*)?(?:private\s+|protected\s+|noncomputable\s+|partial\s+|unsafe\s+)*'
                   r'(?:def|theorem|abbrev|structure|inductive|instance|elab|syntax|macro|register_option|initialize|class)\s+'
@@ -192,6 +194,10 @@ def audit_targets(parent, rev, after):
 
 
 def landings(since):
+    # A bare date means its midnight UTC: git would otherwise fill in the current time of day,
+    # and the window would move with the clock.
+    if re.fullmatch(r'\d{4}-\d{2}-\d{2}', since):
+        since += ' 00:00:00 +0000'
     lines = git('log', '--first-parent', '--format=%H %P', f'--since={since}', 'origin/main').split('\n')
     out = []
     for l in lines:
@@ -252,7 +258,10 @@ def main():
     args = ap.parse_args()
     after_g = graph(args.after)
     if args.touch is not None:
-        s = closure(after_g, [module_of(p) for p in args.touch])
+        if any(os.path.basename(p) in CONFIG_FILES for p in args.touch):
+            print(f'{len(after_g)} of {len(after_g)} modules (build configuration)')
+            return
+        s = closure(after_g, [module_of(p) for p in args.touch if p.endswith('.lean')])
         print(f'{len(s)} of {len(after_g)} modules')
         for m in sorted(s):
             print(' ', m)
@@ -265,7 +274,7 @@ def main():
         if parent is None:
             continue
         files = touched(parent, h)
-        if any(os.path.basename(p) in ('lakefile.toml', 'lean-toolchain') for p in files):
+        if any(os.path.basename(p) in CONFIG_FILES for p in files):
             g = graph(h)
             rows.append((h, len(g), len(g), 'build configuration'))
             details.append((g, None))
