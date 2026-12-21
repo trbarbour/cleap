@@ -196,9 +196,6 @@ info: ["accepts", "accepts", "has no record (unknown receiver `head_1`)",
 
 /-! ## P6: a parameter's later arrow at instantiation -/
 
-#guard_msgs(drop info) in
-#logic_summary Cleap.Bridge.V18Lams.apply2
-
 -- `apply2`'s summary hands arrow 0 of `f` the site `[0]` and arrow 1 the site `[1]`. A lifted
 -- lambda of two arrows draws its body's sites from its last supply (`useTwoArg`'s lambda), so its
 -- summary belongs to arrow 1 (Fable's ruling P6). The instantiation of step V13.5 binds a supplied
@@ -217,6 +214,37 @@ info: ([{ ident := [0], path := [0], kind := Cleap.Bridge.Regions.UseKind.delega
   instantiate (envOf [] [("f", ([], Cleap.Bridge.V18Lams.useTwoArg.lam0.summary))])
     Cleap.Bridge.V18Lams.apply2.summary |>.toOption |>.isSome)
 
+
+
+/-! ## Review of PR 275
+
+Two holes Codex found in the first reading, each with its regression:
+
+* **Lambda references renumbered with their scopes.** The lifter numbers lambdas across the whole
+  lift run, the reader per body; `renumberLams` now maps a reference `lam i` (through choices) as
+  it maps a scope. `V18Lams.rnB` is the second unit of a mutual group whose first unit, `rnA`, has a lambda
+  of its own; `rnB`'s `let`-bound lambda is the run's second lambda.
+* **A supply handed to a chosen function value must be a scope's.** `mutSpine.L` applies a choice
+  between function values to the closed supply `[]`; the reader refuses it, as the ordinary walk
+  refuses a closed supply handed to any receiver. -/
+
+open KicsLean.NonDet in
+/-- **Spine mutant**: `y9`'s choice applied directly, its supply the closed `[]`. -/
+def mutSpine.L (_lvl : Nat) (s : Supply) : Prod.L N.L N.L :=
+  Prod.L.mk (Cleap.choice2 (Cleap.Supply.idAt 0 s) (fun _ (_ : Supply) (x : N.L) => x)
+    (fun _ _ x => x.succ) [] N.L.zero) N.L.zero
+
+
+-- `rnB`'s record names its lambda `lam 1` (the run's second; `rnA`'s is `lam 0`); the reader, per
+-- body, reads it as its first. Before the fix `rnB.G` was refused as a mismatch.
+/--
+info: ["accepts", "accepts",
+  "refuses (the validator cannot read the body: a supply not built from a scope's by literal sites is handed to a choice between function values:\n  [])"]
+-/
+#guard_msgs in
+#eval return [verdictLine (← validateDecl ``Cleap.Bridge.V18Lams.rnA.G),
+  verdictLine (← validateDecl ``Cleap.Bridge.V18Lams.rnB.G),
+  verdictLine (← against ``mutSpine.L `Cleap.Tests.Sharing.y9)]
 
 /-! ## T4: J7 and J8 (V19.4)
 

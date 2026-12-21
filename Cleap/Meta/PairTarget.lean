@@ -1116,7 +1116,7 @@ partial def readGo (cx : ReadCtx) (scopes : List ReadScope) (e : Expr) :
     -- as the value it is, and the rest of the spine goes to it
     if head.isConstOf ``Cleap.choice2 && args.size > 5 then
       let r? ← readValue cx scopes (some "is inside a choice between function values") (mkAppN head (args.extract 0 5))
-      return ← readSpine cx scopes r? (args.extract 5 args.size)
+      return ← readSpine cx scopes r? head args 5
     unless head.isConst || head.isFVar do readGo cx scopes head
     -- a match on the scrutinee: its administrative alternatives are checked whole and skipped
     let skip ← match head with
@@ -1267,18 +1267,29 @@ where
       else readGo cx scopes a; return none
     | _ => readGo cx scopes a; return none
 
-/-- The rest of an application spine whose head is the value `r?` (step V19.2): its `j`-th supply
-goes to arrow `j` of the value; without a value, its receiver is unknown (J5). -/
+/-- The rest of an application spine whose head is the value `r?` (step V19.2): `head args` with
+the value's own arguments before `start`. Its `j`-th supply goes to arrow `j` of the value; without
+a value, its receiver is unknown (J5). As in the ordinary walk, a supply not built from a scope's
+by literal sites is refused, and a function value handed on is read crossed (the value's calls of
+it are not modelled). -/
 partial def readSpine (cx : ReadCtx) (scopes : List ReadScope) (r? : Option Cleap.Meta.FnRefRec)
-    (args : Array Expr) : StateRefT ReadState MetaM Unit := do
+    (head : Expr) (args : Array Expr) (start : Nat) : StateRefT ReadState MetaM Unit := do
   let mut j := 0
-  for a in args do
+  for h : i in [start:args.size] do
+    let a := args[i]
     if let some (sc, p) ← basePath scopes a then
       let kind ← match r? with
         | some r => do checkRef r.base; pure (.delegate (.value (fnRefOf (r.after j))))
         | none => do noteNoRecord (.unknownReceiver none); pure (.delegate (.fn ""))
       j := j + 1
       modify fun st => { st with occs := st.occs.push { scope := sc.scope, path := p, kind, fault := sc.crossed } }
+      continue
+    if ← isSupplyArg head args i a then
+      refuseRead m!"a supply not built from a scope's by literal sites is handed to a choice \
+        between function values:{indentExpr a}"
+    if (← whnf (← inferType a)).isForall then
+      readFnArg cx scopes "is inside a function value handed to a choice between function values, \
+        whose calls of it are not modelled" a
     else readGo cx scopes a
 
 /-- The value an application denotes, without reading it (step V19.2): a `let`-bound local's
@@ -1371,15 +1382,27 @@ def recordOfRun (u : Name) (rec : Cleap.Meta.LiftSummary) : Except NoRecordCause
     lams := lams.push (i, s)
   return { unit, lams := lams.toList }
 
+/-- A function value's base with its lambdas renumbered by `f`, through choices. -/
+def renumberBase (f : Nat → Nat) : FnBase → FnBase
+  | .lam i => .lam (f i)
+  | .choice site a b => .choice site (renumberBase f a) (renumberBase f b)
+  | b => b
+
 /-- Renumbers the reader's lambdas (reading order) by the record's lambda indices of the unit, in
 increasing order; a lambda the record lacks gets a number the record does not use, so the
 validator refuses it. -/
 def renumberLams (rec : Record) (os : List Occ) : List Occ :=
   let idx := (rec.lams.map (·.1)).mergeSort (· ≤ ·)
   let fresh := (idx.foldl max 0) + 1
-  os.map fun o => match o.scope with
+  let f := fun k => idx.getD k (fresh + k)
+  os.map fun o =>
+    -- a lambda reference (step V19.2) is numbered as the lambda's scope is (review of PR 275)
+    let o := match o.kind with
+      | .delegate (.value r) => { o with kind := .delegate (.value { r with base := renumberBase f r.base }) }
+      | _ => o
+    match o.scope with
     | none => o
-    | some k => { o with scope := some (idx.getD k (fresh + k)) }
+    | some k => { o with scope := some (f k) }
 
 /-- **The validator on a body against a record (V18.1)**: reads `D` and validates its occurrences
 against `r`. A body the reader cannot read is refused, with the reader's reason. -/

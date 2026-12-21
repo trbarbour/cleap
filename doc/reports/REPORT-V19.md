@@ -59,7 +59,13 @@ Production's checks (`recCallFault`, `sharedRecSupply`) are not edited. To check
 - **J5's contract command is not built.** The conservative route is J5's own alternative; a contract command emits or registers, so it would need a registration fixture and a rollback test with a retry. T2's "accepted with a correct contract" and "refused with a wrong one" are unmet.
 - **Choice assignments are capped at 16**, per Fable's ruling; above it the body has no record ("too many alternatives"). No body in the tree reaches it.
 
-## 6. Proposals
+## 6. Fixes after Codex's review of PR 275
+
+- **Lambda references numbered per unit.** The lifter numbers lambdas across the whole lift run, the reader per body; `renumberLams` mapped a lambda's scope but not a reference `lam i` to it, so a `let`-bound lambda in the second unit of a group was refused. References are now renumbered with their scopes, through choices (`renumberBase`). Fixture `V18Lams.rnA`/`rnB` (a mutual group, a lambda in each unit): both validate.
+- **A closed supply in a chosen function's arguments.** `readSpine` skipped a supply argument it could not place, so a choice between function values applied to `[]` hid a delegation. It now refuses it, as the ordinary walk does, and reads a function value handed on crossed. Mutant `mutSpine.L`: refused.
+- `#logic_summary apply2` moved into `V18Lams`, whose generated declarations an audit job checks (coverage E6).
+
+## 7. Proposals
 
 - **P1.** Generate the invocation relation and the `IsCase` structure with each lift, with instances by `rfl`, so J7 and J8 become checked per level (section 3, items 1 and 2).
 - **P2.** Extend V13.5's instantiation with arrows, so a parameter's later arrow and a returned parameter (`forward.L`) can be instantiated rather than refused.

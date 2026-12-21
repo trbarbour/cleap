@@ -16,6 +16,7 @@ Fixtures from the review of PR 254, lifted here so that the audit checks them:
   recorded lambda too, with an empty summary.
 
 * `retShared`: a lambda returned after a shared choice (the choice outside it, read inside).
+* `rnA`, `rnB` (step V19): a mutual group, a lambda in each unit; lambda numbering across units.
 
 `V18Tests` validates them and checks their emitted standalone lambdas.
 -/
@@ -56,5 +57,21 @@ supply, and the returned lambda only reads it. -/
 
 #guard_msgs(drop info) in
 #logic_summary useComposed
+
+-- Step V19 (P6 test in `V19Tests`): `apply2`'s summary, a parameter used at two arrows.
+#guard_msgs(drop info) in
+#logic_summary apply2
+
+-- Step V19 (review of PR 275): a mutual group whose first unit has a lambda, so the second
+-- unit's `let`-bound lambda is the lift run's second (`V19Tests`).
+mutual
+@[logic] def rnA (x : N) : N := match x with
+  | .zero => twiceF (fun y => y <|> N.zero) N.zero
+  | .succ m => rnB m
+@[logic] def rnB (x : N) : N := match x with
+  | .zero => let g := fun (y : N) => y <|> N.succ N.zero; g N.zero
+  | .succ m => rnA m
+end
+
 
 end Cleap.Bridge.V18Lams
