@@ -1221,13 +1221,15 @@ function it denotes has captured the supply and may run any number of times with
 crossed, never as a named value. -/
 partial def endsMidArrow (v : Expr) : MetaM Bool := do
   let args := v.getAppArgs
-  if args.isEmpty then return false
-  unless ← isSupplyArg v.getAppFn args (args.size - 1) args.back! do return false
-  -- the supply completes a group only if what remains starts a new arrow (a supply) or is no
-  -- function at all: a lifted function of arity 0 called at its own supply (`aliasH0.L lvl s`)
-  -- returns a function that takes its own supplies; anything still owing a value argument (a
-  -- parameter's arrow, a lifted function's group, a lambda group) has captured the supply
-  -- (review of PR 275)
+  -- the application has fed some arrow its supply …
+  let mut fed := false
+  for h : i in [:args.size] do
+    if ← isSupplyArg v.getAppFn args i args[i] then fed := true
+  unless fed do return false
+  -- … and stops before that arrow's group is complete: what remains still owes a value argument
+  -- (a parameter's arrow, a lifted function's group such as `retShared.L lvl s` or
+  -- `twiceF.L lvl s f`, a lambda group), so the supply is captured. A completed group leaves a
+  -- new arrow (a supply) or no function: `aliasH0.L lvl s` (review of PR 275, rounds 6 to 8)
   match ← whnf (← inferType v) with
   | .forallE _ d _ _ => return !(← instantiateMVars d).consumeMData.isConstOf ``KicsLean.Supply
   | _ => return false
