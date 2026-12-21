@@ -1,5 +1,6 @@
 import KicsLean.BranchSearch
 import KicsLean.Parallel
+theorem CleapLibraryModule.KicsLean.BranchPrune.runtime : True := trivial
 
 /-!
 # Pruning at guards, with the solver credit threaded (step C3b)

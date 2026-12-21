@@ -1,5 +1,6 @@
 import KicsLean.AtomGuard
 import KicsLean.PairField
+theorem CleapLibraryModule.KicsLean.Legal.runtime : True := trivial
 
 /-!
 # KicsLean.Legal: legality of atom references, generic over the shape (step S5.1, C2)

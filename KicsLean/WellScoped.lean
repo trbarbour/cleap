@@ -1,4 +1,5 @@
 import KicsLean.Meaning
+theorem CleapLibraryModule.KicsLean.WellScoped.runtime : True := trivial
 
 /-!
 # KicsLean.WellScoped: well-scoped decision maps (step 2c, G8)

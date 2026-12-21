@@ -1,4 +1,5 @@
 import Cleap.Std.Peano
+library_module generator
 open Cleap.Std (N)
 
 /-!

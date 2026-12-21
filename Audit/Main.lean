@@ -35,7 +35,7 @@ against the self-test's list instead of the real one.
 Exit code 0 when no rule is violated, 1 on a violation, 2 on bad arguments.
 -/
 import Lean
-import Cleap.Meta.Audit
+import Cleap.Meta.AuditChecks
 import Audit.ExceptionData
 import Audit.TestSubjects
 import Audit.Inventory
@@ -439,6 +439,43 @@ def emitExceptions (needs : Array Need) (old : List ExceptionGroup) : String := 
   out := out ++ "]\n\nend Audit\n"
   return out
 
+/-! ## Library facts against the list (step I9, L2, T2) -/
+
+/-- **L2 and T2 on the loaded environment**: for every module of the inventory that this run loaded,
+the category it states in the environment (`Cleap.Meta.Inventory.categoryOf?`, from its command or
+its marker) passes the leaf check against the list (`Audit.Inventory.factViolations`); the library
+set the policies read (`librarySetOf`) equals the list's library modules among those loaded; and the
+facts read from the module's text (`Audit.Inventory.textFacts`, what `lake exe inventory` checks)
+equal the environment's, so the two readers can't drift apart. Run from the repository's root. -/
+def checkFacts (env : Environment) : IO (List Violation) := do
+  let inv := Audit.Inventory.inventory
+  let listed : NameSet := inv.foldl (fun s (m, _, _) => s.insert m) {}
+  let loaded := env.header.moduleNames.toList.filter listed.contains
+  let loadedSet : NameSet := loaded.foldl (·.insert ·) {}
+  let mut vs : List Violation := []
+  let mut facts : List (Name × List Cleap.Meta.Inventory.Category) := []
+  for m in loaded do
+    let envCats := (Cleap.Meta.Inventory.categoryOf? env m).toList
+    unless envCats.isEmpty do facts := (m, envCats) :: facts
+    let path : System.FilePath := (m.components.map toString |> String.intercalate "/") ++ ".lean"
+    if ← path.pathExists then
+      let (textCats, errs) := Audit.Inventory.textFacts m (← IO.FS.readFile path)
+      for e in errs do vs := ⟨m, "I9 facts", e⟩ :: vs
+      if textCats != envCats then
+        vs := ⟨m, "I9 T2", s!"the text states {textCats.map (·.keyword)}, the environment {envCats.map (·.keyword)}"⟩ :: vs
+    else vs := ⟨m, "I9 T2", s!"no file {path} to read the module's fact from"⟩ :: vs
+  for e in Audit.Inventory.factViolations (inv.filter fun (m, _, _) => loadedSet.contains m) facts do
+    vs := ⟨`I9, "I9 facts", e⟩ :: vs
+  -- L2: the environment's library set is the list's, on every module loaded.
+  let envLib := Cleap.Meta.Inventory.librarySetOf env
+  for (m, c, _) in inv do
+    if loadedSet.contains m && c.isLibrary != envLib.contains m then
+      vs := ⟨m, "I9 L2", s!"the list says {c.describe}, the environment's library set {if envLib.contains m then "holds" else "lacks"} it"⟩ :: vs
+  for m in envLib.toList do
+    unless loadedSet.contains m do
+      vs := ⟨m, "I9 L2", "in the environment's library set, but in no list of the inventory"⟩ :: vs
+  return vs
+
 end Audit
 
 def main (args : List String) : IO UInt32 := do
@@ -481,7 +518,8 @@ def main (args : List String) : IO UInt32 := do
   let ((count, vs0), _) ← (Audit.auditEnv cfg env memo).toIO ctx { env }
   let (vs, waived) := Audit.applyWaiver env vs0 cfg.loadInventory
   let fx := if cfg.loadInventory then Audit.checkFixtureAxioms env Audit.fixtureAxioms else []
-  let sorted := (vs ++ r9 ++ fx).toArray.qsort (fun a b => a.render < b.render)
+  let facts ← if cfg.loadInventory then Audit.checkFacts env else pure []
+  let sorted := (vs ++ r9 ++ fx ++ facts).toArray.qsort (fun a b => a.render < b.render)
   if cfg.loadInventory then
     let r2 := (waived.filter (·.rule.startsWith "R2 ")).length
     IO.println s!"metaprograms: {Cleap.Meta.Inventory.metaprograms.length} modules, {waived.length} \

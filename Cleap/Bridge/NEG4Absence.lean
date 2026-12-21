@@ -1,5 +1,6 @@
 import Cleap.Bridge.Graph
 import KicsLean.NegCertified
+library_module bridge
 
 /-!
 # Cleap.Bridge.NEG4Absence: absence, licensed by a rule (step NEG4, NEG4.4)

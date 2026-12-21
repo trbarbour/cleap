@@ -1,4 +1,5 @@
 import Cleap.Source.Witnesses
+theorem CleapLibraryModule.Cleap.Source.PairObs.source : True := trivial
 
 /-!
 # The observation of a pair result (step P3.4, I5)

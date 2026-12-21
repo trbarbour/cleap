@@ -1,5 +1,6 @@
 import KicsLean.Derive
 import KicsLean.Rigid
+theorem CleapLibraryModule.KicsLean.KeyShape.runtime : True := trivial
 
 /-!
 # KicsLean.KeyShape: pathwise key consistency, compositionally (step S5.2, A5)

@@ -1,4 +1,4 @@
-import Cleap.Meta.Audit
+import Cleap.Meta.AuditChecks
 import Cleap.Tests.Sharing
 import Cleap.Tests.Surface
 import Cleap.Tests.Q16

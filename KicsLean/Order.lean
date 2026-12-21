@@ -1,4 +1,5 @@
 import KicsLean.Core
+theorem CleapLibraryModule.KicsLean.Order.runtime : True := trivial
 
 /-!
 # KicsLean.Order: the approximation order `⊑`

@@ -1,3 +1,4 @@
+theorem CleapLibraryModule.KicsLean.Core.runtime : True := trivial
 /-!
 # KicsLean.Core: IDs, supplies, constraints and the lifted types
 

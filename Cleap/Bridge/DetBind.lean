@@ -1,4 +1,6 @@
 import Cleap.Source.Semantics
+import Cleap.Category
+library_module bridge
 
 /-!
 # Cleap.Bridge.DetBind: a deterministic binding, read by its one value (step G9.2)

@@ -1,4 +1,5 @@
 import KicsLean.BranchDelivery
+theorem CleapLibraryModule.KicsLean.Counters.runtime : True := trivial
 
 /-!
 # KicsLean.Counters: three counters named apart (step K2, part A4)

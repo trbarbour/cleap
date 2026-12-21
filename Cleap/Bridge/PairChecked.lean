@@ -2,6 +2,7 @@ import Cleap.Bridge.PairRec
 import Cleap.Source.Checked
 import Cleap.Bridge.PairComplete
 import Cleap.Std.Ground
+library_module bridge
 
 /-!
 # Cleap.Bridge.PairChecked: rules for the checked conditional (step V2.2, V5)

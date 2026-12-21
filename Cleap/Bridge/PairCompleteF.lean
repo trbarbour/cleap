@@ -1,4 +1,5 @@
 import Cleap.Bridge.PairComplete
+library_module bridge
 
 /-!
 # Cleap.Bridge.PairCompleteF: completeness with fuel chosen per derivation (step V2.1)

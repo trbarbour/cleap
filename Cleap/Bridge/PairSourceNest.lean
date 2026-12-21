@@ -1,6 +1,6 @@
 import Cleap.Bridge.OpenPaired
 import Cleap.Bridge.PairSourceLemma
-import Cleap.Meta.Audit
+import Cleap.Meta.AuditChecks
 
 /-!
 # Cleap.Bridge.PairSourceNest: a number and a pair of numbers (step P7.4, G6)

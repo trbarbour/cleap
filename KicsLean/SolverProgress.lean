@@ -1,4 +1,5 @@
 import KicsLean.BranchDelivery
+theorem CleapLibraryModule.KicsLean.SolverProgress.runtime : True := trivial
 
 /-!
 # KicsLean.SolverProgress: solver progress as a hypothesis, and its negative control (K1.2)

@@ -1,5 +1,6 @@
 import Cleap.Bridge.PairRoute
 import Cleap.Bridge.PathRun
+library_module bridge
 
 /-!
 # Cleap.Bridge.PairRouteAt: coverage from a pairing at any schedule with its evidence (step B6)

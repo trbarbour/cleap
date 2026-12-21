@@ -1,4 +1,5 @@
 import KicsLean.SearchSound
+theorem CleapLibraryModule.KicsLean.Transport.runtime : True := trivial
 
 /-!
 # KicsLean.Transport: runtime instances by isomorphism (step 3i, I0, J1)

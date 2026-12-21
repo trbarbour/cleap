@@ -1,5 +1,6 @@
 import KicsLean.SearchSound
 import KicsLean.SplitComplete
+theorem CleapLibraryModule.KicsLean.Capability.runtime : True := trivial
 
 /-!
 # KicsLean.Capability: the fixed capability statements (step E1, E1.0, decision K1)

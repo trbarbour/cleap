@@ -1,4 +1,5 @@
 import Cleap.Bridge.GraphGenPair
+library_module bridge
 
 /-!
 # Cleap.Bridge.GraphDecide: a point of a graph decided by request (step G10.2, Y4)

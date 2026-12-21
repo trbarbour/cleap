@@ -1,5 +1,6 @@
 import KicsLean.Legal
 import KicsLean.SortedSearch
+theorem CleapLibraryModule.KicsLean.LegalHole.runtime : True := trivial
 
 /-!
 # KicsLean.LegalHole: a hole of a type's type code is legal (step P12.4)

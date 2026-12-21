@@ -1,4 +1,5 @@
 import Cleap.Source.Value
+theorem CleapLibraryModule.Cleap.Source.Semantics.source : True := trivial
 
 /-!
 # The source judgement (step S1, decisions S1d and S1e)

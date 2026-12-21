@@ -69,9 +69,9 @@ def withEdge : List (Name × List Name) :=
    "E6: decl g is reported checked by an audit job, but no module of the inventory records it"]
 
 -- Step E6.1: only the audit's own modules name its record of what it checked.
-#guard auditRunViolations [(`Cleap.Meta.Audit, "x " ++ "record" ++ "Checked .decl ns"), (`M, "nothing")] = []
+#guard auditRunViolations [(`Cleap.Meta.AuditChecks, "x " ++ "record" ++ "Checked .decl ns"), (`M, "nothing")] = []
 #guard auditRunViolations [(`M, "modifyEnv (" ++ "auditRun" ++ "Ext.addEntry · (.gate, `g))")] =
-  ["E6: M names `" ++ "auditRun" ++ "Ext`; only the audit commands may write what the audit checked ([Audit.Coverage, Audit.Types, Cleap.Meta.Audit, Cleap.Meta.CountGate, Cleap.Meta.Ext])"]
+  ["E6: M names `" ++ "auditRun" ++ "Ext`; only the audit commands may write what the audit checked ([Audit.Coverage, Audit.Types, Cleap.Meta.AuditChecks, Cleap.Meta.CountGate, Cleap.Meta.Ext])"]
 
 -- The real inventory: each list is sorted, as the format requires.
 def sorted (l : List Entry) : Bool :=
@@ -79,5 +79,76 @@ def sorted (l : List Entry) : Bool :=
 
 #guard sorted runtimeModules && sorted sourceModules && sorted generatorModules &&
   sorted bridgeModules && sorted exampleModules && sorted fixtureModules && sorted separateModules
+
+/-! ## Library facts (step I9, doc/TASK-I9.md T3)
+
+The leaf check of the facts, `factViolations`, on the small inventory `inv`, and the text reader
+`textFacts`. `lake exe inventory` runs both on the tree, and `lake exe audit` compares the text's
+facts with the environment's over every module it loads (T2). -/
+
+/-- The facts that conform to `inv`. -/
+def facts : List (Name × List Category) :=
+  [(`R, [.runtime]), (`S, [.source]), (`B, [.bridge]), (`R2, [.runtime])]
+
+#guard factViolations inv facts = []
+
+-- T3 (1): a library module with no fact.
+#guard factViolations inv (facts.filter (·.1 != `B)) =
+  ["I9: library module B states no category; add `library_module bridge` after its imports (or, in the runtime and the source semantics, the marker `theorem CleapLibraryModule.B.bridge : True := trivial`)"]
+
+-- T3 (2): a fact with the wrong category.
+#guard factViolations inv (facts.map fun (m, cs) => if m == `B then (m, [.generator]) else (m, cs)) =
+  ["I9: B states category generator, but the list gives reusable bridge"]
+
+-- T3 (3): a fact in a module the list calls an example.
+#guard factViolations inv (facts ++ [(`E, [.bridge])]) =
+  ["I9: E states category reusable bridge, but the list calls it an example"]
+
+-- T3 (4, Fable's ruling): a fact in a module the list doesn't have.
+#guard factViolations inv (facts ++ [(`Client, [.bridge])]) =
+  ["I9: Client states category reusable bridge, but is in no list of the inventory"]
+
+-- Two facts in one module.
+#guard factViolations inv (facts.map fun (m, cs) => if m == `R then (m, [.runtime, .runtime]) else (m, cs)) =
+  ["I9: R states a category 2 times"]
+
+-- The text reader: the command, the marker, and what it refuses.
+#guard textFacts `M "import Lean\nlibrary_module generator\n" = ([.generator], [])
+#guard textFacts `K.Core "theorem CleapLibraryModule.K.Core.runtime : True := trivial\n/-! doc -/" =
+  ([.runtime], [])
+#guard textFacts `K.Core "theorem CleapLibraryModule.K.Other.runtime : True := trivial" =
+  ([], ["I9: K.Core declares the marker of K.Other, not its own"])
+#guard textFacts `M "library_module example" =
+  ([], ["I9: M states `example`, which is not a library category"])
+-- Indented text (a code block in a docstring) is not a fact.
+#guard textFacts `M "  library_module bridge" = ([], [])
+
+/-! ## `library_module` emits no declaration (step I9)
+
+The command is outside the registration enumeration (`Audit.Registration.generatorModuleSet` leaves
+out the foundation): it records the module's category in an extension and adds no constant. Shown
+here on a scratch elaboration, after which the environment is restored, so this leaf module states no
+fact; a second fact in one module is refused. -/
+
+open Lean Elab Command in
+run_cmd do
+  let before ← getEnv
+  let consts (env : Environment) := env.constants.map₂.foldl (fun n _ _ => n + 1) 0
+  elabCommand (← `(command| library_module bridge))
+  let after ← getEnv
+  unless consts after == consts before do
+    throwError "library_module added {(consts after : Nat) - consts before} constant(s)"
+  unless Cleap.Meta.Inventory.categoryOf? after after.mainModule == some .bridge do
+    throwError "library_module recorded no fact"
+  unless (Cleap.Meta.Inventory.librarySetOf after).contains after.mainModule do
+    throwError "library_module: the module is not in the environment's library set"
+  -- A second fact is refused.
+  let msgs := (← get).messages
+  elabCommand (← `(command| library_module runtime))
+  unless (← get).messages.hasErrors do throwError "a second library_module was accepted"
+  modify fun s => { s with messages := msgs }
+  setEnv before
+  unless Cleap.Meta.Inventory.categoryOf? (← getEnv) (← getEnv).mainModule == none do
+    throwError "the scratch fact was not removed"
 
 end Audit.InventoryTests

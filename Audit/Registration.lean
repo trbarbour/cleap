@@ -1,6 +1,6 @@
 import Lean
 import Cleap.Meta.Ext
-import Cleap.Meta.Inventory
+import Audit.Library
 import Cleap.Meta.CountGate
 
 /-!
@@ -362,7 +362,7 @@ abbrev EntryPoint := EntryKind × Name
 /-- The audit's own modules: their commands (`#audit_generated`, `#axiom_profile`, …) judge the
 generator's output and are not a generator. Excluded by module (Fable's ruling, 5); the fixtures show
 two of them add nothing. -/
-def auditModules : List Name := [`Cleap.Meta.Audit, `Cleap.Meta.Inventory]
+def auditModules : List Name := [`Cleap.Meta.Audit, `Cleap.Meta.AuditChecks]
 
 /-- **Generator modules outside the library list** (step E9.1, doc/TASK-E9.md): the module inventory
 classifies them with the examples, since they build on the joint readers, which are not in the
@@ -377,11 +377,14 @@ step R1's rule-table generator, which builds on an example. -/
 def exampleGeneratorModules : List Name := [`Cleap.Bridge.NegTableGen]
 
 /-- The modules whose entry points are the generator's: generator and bridge modules of the library
-list (the bridge holds the pairing, `Cleap.Meta.PairGen`), minus the audit's, and the generator
-modules outside the library list (`exampleGeneratorModules`). -/
+list (the bridge holds the pairing, `Cleap.Meta.PairGen`), minus the audit's and the foundation
+(`Cleap.Category`, step I9: its one command, `library_module`, states the module's own category and
+emits no declaration, shown by `Audit/InventoryTests.lean`), and the generator modules outside the
+library list (`exampleGeneratorModules`). -/
 def generatorModuleSet : NameSet :=
   let lib := Cleap.Meta.Inventory.libraryEntries.foldl (init := {}) fun s (m, c, _) =>
-    if (c == .generator || c == .bridge) && !auditModules.contains m then s.insert m else s
+    if (c == .generator || c == .bridge) && !auditModules.contains m &&
+        !(Cleap.Meta.Inventory.foundationModules.any (·.1 == m)) then s.insert m else s
   exampleGeneratorModules.foldl (·.insert ·) lib
 
 /-- **Named like a generator module** (criterion 1 of doc/TASK-E9.md): a module of `Cleap.Meta`, or a

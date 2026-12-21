@@ -284,7 +284,9 @@ def declsOf (env : Environment) (mod : Name) : Array Name := Id.run do
       | none => #[]
   let mut out := #[]
   for n in names do
-    if !n.isInternalDetail && !(`Cleap.Tests.Negation.Check).isPrefixOf n then out := out.push n
+    -- A module's library fact (step I9, `Cleap.Category`) is not a statement of the module.
+    if !n.isInternalDetail && !(`Cleap.Tests.Negation.Check).isPrefixOf n &&
+        n.getRoot != `CleapLibraryModule then out := out.push n
   return out.qsort Name.lt
 
 open Lean in

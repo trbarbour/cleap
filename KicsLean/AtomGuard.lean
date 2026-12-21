@@ -4,6 +4,7 @@ import KicsLean.Proofs
 import KicsLean.GoodGeneric
 import KicsLean.BranchTransport
 import KicsLean.Answers
+theorem CleapLibraryModule.KicsLean.AtomGuard.runtime : True := trivial
 
 /-!
 # The runtime of `atom!` (step C3d, part 1)

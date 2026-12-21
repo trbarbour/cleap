@@ -1,5 +1,6 @@
 import Cleap.Bridge.Statement
 import Cleap.Std.Peano
+library_module bridge
 
 /-!
 # Cleap.Bridge.Encoding: the registered encoding of the number type (step E3.1)

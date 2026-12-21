@@ -1,6 +1,7 @@
 import Cleap.Bridge.PairCompleteF
 import Cleap.Std.Ground
 import Cleap.Source.Recursion
+library_module bridge
 
 /-!
 # Cleap.Bridge.PairUnify: rules for a bind guard `=:=` beside atoms (step V2.3, V6)

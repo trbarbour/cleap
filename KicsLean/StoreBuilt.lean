@@ -1,4 +1,5 @@
 import KicsLean.IndexedRounds
+theorem CleapLibraryModule.KicsLean.StoreBuilt.runtime : True := trivial
 
 /-!
 # KicsLean.StoreBuilt: the premises of a run, discharged (step S4, half A: A1, A2)

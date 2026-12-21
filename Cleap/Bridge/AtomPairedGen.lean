@@ -2,7 +2,7 @@ import Cleap.Bridge.AtomPaired
 import Cleap.Bridge.PairSound
 import Cleap.Bridge.PairComplete
 import Cleap.Bridge.PairCase
-import Cleap.Meta.Audit
+import Cleap.Meta.AuditChecks
 open Cleap.Std (N)
 
 /-!

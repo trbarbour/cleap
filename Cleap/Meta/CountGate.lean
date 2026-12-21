@@ -1,6 +1,7 @@
 import Cleap.Meta.Capability
 import KicsLean.CapsuleCount
 import Cleap.Placeholders
+library_module generator
 
 /-!
 # Cleap.Meta.CountGate: the count gate on the source (step C2c, C2c.2)

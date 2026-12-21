@@ -4,6 +4,7 @@ import Cleap.Bridge.PairEnvKit
 import Cleap.Bridge.PairEnvJoint
 import Cleap.Bridge.PairRoute
 import Cleap.Bridge.PeanoBridge
+library_module bridge
 
 /-!
 # Cleap.Bridge.PairEnvAtom: an atom guard on a projection of a free pair, as a reader (step V11.2)

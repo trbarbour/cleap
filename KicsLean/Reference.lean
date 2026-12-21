@@ -1,4 +1,5 @@
 import KicsLean.Agreement
+theorem CleapLibraryModule.KicsLean.Reference.runtime : True := trivial
 
 /-!
 # KicsLean.Reference: a plain reference unifier, and the statement of theorem U

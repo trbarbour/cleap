@@ -1,6 +1,7 @@
 import Cleap.Std.ProdInst
 import Cleap.Bridge.FaithfulProd
 import Cleap.Source.PairObs
+library_module bridge
 
 /-!
 # Cleap.Bridge.PairResultRun: a pair-result query from run to joint relation (step P5.4, G7)

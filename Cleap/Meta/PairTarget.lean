@@ -4,6 +4,7 @@ import Cleap.Bridge.Extract
 import Cleap.Bridge.RecLSLift
 import Cleap.Bridge.Regions
 import Cleap.Meta.CaseTree
+library_module bridge
 
 /-!
 # Cleap.Meta.PairTarget: the target side of a generated pairing (step V4)

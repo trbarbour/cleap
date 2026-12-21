@@ -1,4 +1,5 @@
 import KicsLean.IntervalRefine
+theorem CleapLibraryModule.KicsLean.ExtremalCloser.runtime : True := trivial
 
 /-!
 # KicsLean.ExtremalCloser: the extremal closer, and refutation progress (step K4, parts K4.2, K4.3)

@@ -1,5 +1,6 @@
 import Cleap.Meta.Typing
 import Cleap.PreludeAlts
+library_module generator
 
 /-!
 # Cleap.Meta.Alts: a generated bound on alternatives (step S4, A3)

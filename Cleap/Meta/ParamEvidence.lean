@@ -1,4 +1,5 @@
 import Cleap.Meta.Alts
+library_module generator
 
 /-!
 # Cleap.Meta.ParamEvidence: typing and the bound for definitions with parameters (step S5)

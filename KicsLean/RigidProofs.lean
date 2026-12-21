@@ -1,5 +1,6 @@
 import KicsLean.Rigid
 import KicsLean.Completeness
+theorem CleapLibraryModule.KicsLean.RigidProofs.runtime : True := trivial
 
 /-!
 # KicsLean.RigidProofs: theorems A1–A6 of the rigid lift (doc/TASK-T2.md)

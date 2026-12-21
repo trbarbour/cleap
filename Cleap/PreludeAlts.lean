@@ -1,5 +1,6 @@
 import Cleap.Prelude
 import KicsLean.AltBound
+theorem CleapLibraryModule.Cleap.PreludeAlts.runtime : True := trivial
 
 /-!
 # Cleap.PreludeAlts: the bound on alternatives of the prelude's combinators (step S4, A3)

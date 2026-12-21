@@ -1,6 +1,7 @@
 import KicsLean.Graph
 import Cleap.Bridge.PairRouteAt
 import Cleap.Source.Renaming
+library_module bridge
 
 /-!
 # Cleap.Bridge.Graph: the public graph of a number query, and its two theorems (step G1)

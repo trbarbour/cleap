@@ -1,5 +1,6 @@
 import KicsLean.RefSolver
 import KicsLean.FairDiscovery
+theorem CleapLibraryModule.KicsLean.LocalDiscovery.runtime : True := trivial
 
 /-!
 # KicsLean.LocalDiscovery: a finite joint derivation is answered from some stage on (step K2, A2)

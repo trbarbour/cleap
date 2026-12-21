@@ -1,4 +1,5 @@
 import KicsLean.AliasBranch
+theorem CleapLibraryModule.KicsLean.AliasMatrix.runtime : True := trivial
 
 /-!
 # KicsLean.AliasMatrix: the test matrix of step S6 (S6.0, S6.4)

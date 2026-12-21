@@ -1,6 +1,7 @@
 import KicsLean.AtomGuard
 import KicsLean.Equality
 import KicsLean.Answers
+theorem CleapLibraryModule.KicsLean.SortedAnswers.runtime : True := trivial
 
 /-!
 # KicsLean.SortedAnswers: well-typed and raw answers agree on typed programs (steps N2a, N2c)

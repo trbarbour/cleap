@@ -1,4 +1,5 @@
 import Cleap.Meta.Surface
+library_module generator
 
 /-!
 # Cleap.Std.ProdCore: the product lift's definitions (internal; step P2.1, split in step P6.5)

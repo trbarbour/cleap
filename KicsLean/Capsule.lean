@@ -1,5 +1,6 @@
 import KicsLean.MonoSem
 import KicsLean.SearchSound
+theorem CleapLibraryModule.KicsLean.Capsule.runtime : True := trivial
 
 /-!
 # Capsules: encapsulated search (steps C2a, C2c)

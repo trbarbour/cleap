@@ -1,4 +1,5 @@
 import KicsLean.Lifted
+theorem CleapLibraryModule.KicsLean.Rigid.runtime : True := trivial
 
 /-!
 # KicsLean.Rigid: the tier 2 rigid lift (D20, step T2)

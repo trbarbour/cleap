@@ -1,6 +1,7 @@
 import Cleap.Std.ProdInst
 import KicsLean.AltBound
 import KicsLean.BranchRounds
+library_module generator
 
 /-!
 # Cleap.Std.ProdBranch: the product owner's branch operations (step P8.2)

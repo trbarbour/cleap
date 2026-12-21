@@ -1,5 +1,6 @@
 import KicsLean.AtomTheory
 import KicsLean.Goodness
+theorem CleapLibraryModule.KicsLean.Canonize.runtime : True := trivial
 
 /-!
 # KicsLean.Canonize: reading a log through representatives, and the column map (step S7)

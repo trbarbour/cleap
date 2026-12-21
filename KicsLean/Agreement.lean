@@ -1,4 +1,5 @@
 import KicsLean.WellScoped
+theorem CleapLibraryModule.KicsLean.Agreement.runtime : True := trivial
 
 /-!
 # KicsLean.Agreement: `eval` agrees with `sem` (step 2c, S1)

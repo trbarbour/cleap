@@ -1,4 +1,5 @@
 import KicsLean.Linear
+theorem CleapLibraryModule.KicsLean.Solver.runtime : True := trivial
 
 /-!
 # KicsLean.Solver: a checked driver, projection, and one optimisation (step C1, C1.2–C1.3)

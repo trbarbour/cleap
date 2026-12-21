@@ -1,4 +1,5 @@
 import Cleap.Source.Unknowns
+theorem CleapLibraryModule.Cleap.Source.Recursion.source : True := trivial
 
 /-!
 # Structural recursion in the source (step N3, source function clauses)

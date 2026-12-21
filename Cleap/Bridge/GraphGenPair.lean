@@ -5,6 +5,7 @@ import Cleap.Bridge.GraphTele
 import Cleap.Bridge.Binder
 import Cleap.Meta.PairEnvEmit
 import Cleap.Bridge.DetTrack
+library_module bridge
 
 /-!
 # Cleap.Bridge.GraphGenPair: the graph requests for a public pair (step G4.1, G4.2)

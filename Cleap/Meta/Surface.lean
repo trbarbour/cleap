@@ -1,4 +1,5 @@
 import Cleap.Meta.Names
+library_module generator
 
 /-!
 # Cleap.Meta.Surface: `@[logic] def`, the tier attributes and `#logic_tier` (D6, D7, D20)

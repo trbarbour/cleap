@@ -1,4 +1,5 @@
 import KicsLean.SemLemmas
+theorem CleapLibraryModule.KicsLean.Cost.runtime : True := trivial
 
 /-!
 # KicsLean.Cost: what addition costs, in inspections, fuel and nodes (step F1, F1.4)
