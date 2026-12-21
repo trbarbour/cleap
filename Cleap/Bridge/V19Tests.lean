@@ -1,5 +1,6 @@
 import Cleap.Bridge.V18Tests
 import Cleap.Bridge.V18Lams
+import Cleap.Bridge.PairGenTests
 
 /-!
 # Cleap.Bridge.V19Tests: records for function values with no name of their own (step V19)
@@ -19,6 +20,10 @@ so (J5, the conservative route).
 * **T3**: J6's three, with their outcomes before and after.
 * **T5**: V18's regressions and I6's forwarding refusals are `V18Tests`'s, unchanged.
 * **P6**: the instantiation of a parameter's later arrow.
+* **T4** (V19.4): D1's invocations on small inputs, J7 failing for a recursion that hands its
+  recursive call its own supply; D2 on a generated matcher, a continuation duplicated within one
+  alternative (J8 fails, separated by two instantiations of `c₁`) and two exclusive alternatives
+  that each call it once (J8 holds).
 -/
 
 namespace Cleap.Bridge.V19Tests
@@ -211,5 +216,100 @@ info: ([{ ident := [0], path := [0], kind := Cleap.Bridge.Regions.UseKind.delega
 #eval return (Cleap.Bridge.V18Lams.apply2.summary,
   instantiate (envOf [] [("f", ([], Cleap.Bridge.V18Lams.useTwoArg.lam0.summary))])
     Cleap.Bridge.V18Lams.apply2.summary |>.toOption |>.isSome)
+
+
+/-! ## T4: J7 and J8 (V19.4)
+
+D1: on `2` the recursion invokes its step at depths `0` and `1`, at `s` and `0 :: s`; through a
+choice the two alternatives' invocations at one depth are exclusive and share a supply. J7 is not
+vacuous: a recursion whose recursive call kept the caller's supply (`sameSupply`) breaks it. -/
+
+open AllocRec (deep)
+
+example (n : Nat) (s : List Nat) : Invoked n s (.succ (.succ .zero)) [] 0 n s (.succ .zero) := .here
+example (n : Nat) (s : List Nat) : Invoked n s (.succ (.succ .zero)) [] 1 n (0 :: s) .zero :=
+  .deeper .here
+
+-- Exclusive alternatives at one depth: same supply, paths that are not prefixes of each other.
+example (n : Nat) (s : List Nat) (i : KicsLean.ID) :
+    let x : KicsLean.N.L := .choice i [0, 1] fun | 0 => .succ .zero | _ => .succ (.succ .zero)
+    Invoked n s x [0] 0 n s .zero ∧ Invoked n s x [1] 0 n s (.succ .zero) ∧ ¬ ([0] <+: [1]) :=
+  ⟨.alt .here, .alt .here, by decide⟩
+
+/-- A recursion whose step at depth `1` received the caller's own supply, as a recursive call that
+was handed `s` instead of `0 :: s` would. -/
+def sameSupply (s π : List Nat) (k : Nat) (s' : List Nat) : Prop := π = [] ∧ k ≤ 1 ∧ s' = s
+
+theorem sameSupply_not_J7 : ¬ J7 [1] sameSupply := by
+  intro h
+  rcases h (s := []) (π₁ := []) (π₂ := []) (k₁ := 0) (k₂ := 1) (s₁ := []) (s₂ := [])
+    ⟨rfl, by decide, rfl⟩ ⟨rfl, by decide, rfl⟩ (List.prefix_refl _) with
+    ⟨-, h, -⟩ | ⟨r₁, r₂, h₁, h₂, hd⟩
+  · cases h
+  · simp only [List.append_nil] at h₁ h₂
+    subst h₁ h₂
+    exact (hd 1 (by decide) 1 (by decide) []).run (.prog [1]) ⟨[], rfl⟩ ⟨[], rfl⟩
+
+example : J7 [1, 2] (recInv 3 (.succ (.succ (.succ .zero)))) := recLS_J7 (by decide) _ _
+
+/-! D2: a generated matcher (`caseRec`'s `M1`, by `rfl`) satisfies J8 at every fuel and scrutinee.
+`dupM` calls `c₁` twice within one alternative: no match tree is filled into it for every
+continuation, and two instantiations of `c₁` (identity, successor) separate. `exclM` calls `c₁`
+once in each of two exclusive alternatives: J8 holds. -/
+
+open AtomPairedGen (IsCaseG IsCaseL)
+open PairGenTests
+
+example (n : Nat) (x : N.L) : J8 (caseRec.M1.L n) x := by
+  have hL : IsCaseL caseRec.M1.L caseRec.M1.G := ⟨fun _ _ _ => rfl, fun _ _ _ _ => rfl⟩
+  have hG : IsCaseG caseRec.M1.G := ⟨fun _ _ _ _ => rfl, fun _ _ _ _ _ => rfl,
+    fun _ _ _ _ _ _ _ => rfl, fun _ _ _ _ => rfl, fun _ _ _ _ _ => rfl,
+    fun _ _ _ _ _ _ _ => rfl, fun _ _ _ _ => rfl⟩
+  exact caseL_j8 hL hG n x
+
+/-- A matcher whose successor alternative calls its continuation on its own result. -/
+def dupM (c : Unit → N.L) (c₁ : N.L → N.L) : N.L → N.L
+  | .succ y => c₁ (c₁ y)
+  | _ => c ()
+
+theorem dupM_not_J8 : ¬ J8 dupM (.succ .zero) := by
+  rintro ⟨T, hT⟩
+  have h₁ := hT (fun _ => .fail) id
+  have h₂ := hT (fun _ => .fail) .succ
+  cases T with
+  | call1 y =>
+    simp only [dupM, MatchTree.fill, id] at h₁ h₂
+    subst h₁; cases h₂
+  | _ => simp only [dupM, MatchTree.fill, id] at h₁ <;> cases h₁
+
+/-- A matcher whose successor alternative is a choice of two alternatives, each calling once. -/
+def exclM (i : KicsLean.ID) (c : Unit → N.L) (c₁ : N.L → N.L) : N.L → N.L
+  | .succ y => .choice i [0, 1] fun | 0 => c₁ y | 1 => c₁ y | _ => .fail
+  | _ => c ()
+
+theorem exclM_J8 (i : KicsLean.ID) : J8 (exclM i) (.succ .zero) :=
+  ⟨.choice i [0, 1] (fun | 0 => .call1 .zero | 1 => .call1 .zero | _ => .fail), fun c c₁ => by
+    simp only [exclM, MatchTree.fill]
+    congr 1; funext j; rcases j with _ | _ | j <;> rfl⟩
+
+/-- info: 'Cleap.Bridge.Regions.recLS_J7' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms recLS_J7
+
+/-- info: 'Cleap.Bridge.Regions.recLS_fresh_disj' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms recLS_fresh_disj
+
+/-- info: 'Cleap.Bridge.Regions.caseL_j8' depends on axioms: [Quot.sound] -/
+#guard_msgs in
+#print axioms caseL_j8
+
+/-- info: 'Cleap.Bridge.Regions.caseL_j8_regions' depends on axioms: [Quot.sound] -/
+#guard_msgs in
+#print axioms caseL_j8_regions
+
+/-- info: 'Cleap.Bridge.Regions.FnRef.render_injective' does not depend on any axioms -/
+#guard_msgs in
+#print axioms FnRef.render_injective
 
 end Cleap.Bridge.V19Tests

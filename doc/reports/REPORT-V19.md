@@ -1,0 +1,66 @@
+# Report: step V19 (records for unnamed function values; what would retire a refusal)
+
+21 December 2026 · brief: `doc/TASK-V19.md` · ruling: Fable's ruling on V19 (P1 to P9, in the thread) · design: `doc/DESIGN.md` Q25 · code: `Cleap/Bridge/Regions.lean` (`FnBase`, `FnRef`, `Callee.value`, sections "V19" and "Step V19.4"), `Cleap/Meta/CaseTree.lean` (`FnBaseRec`, `FnRefRec`, `UseRec.applyFn`, `UseRec.applyUnknown`), `Cleap/Meta/Lift.lean` (`sourceRef`, `liftExprRef`, `liftValueApp`), `Cleap/Meta/PairTarget.lean` (section `RecordValidate`: `NoRecordCause`, `Verdict.noRecord`, `readValue`, `retCheck`, `spineReceiver`, `recordOutcomes`), `Audit/Coverage.lean` (records pin family) · tests: `Cleap/Bridge/V19Tests.lean`; pins `Audit/pins/records/` · trace: TRACE V19 (`doc/trace/V19.md`)
+
+**Status: V19.1, V19.2 (J2, J3, J4, parameters' later arrows; J5 by the conservative route), V19.3 and V19.4 (D1, D2) complete. No production verdict changed (diffed over every keyed body, section 4). Every new theorem depends on at most `[propext, Quot.sound]`.** T2's two J5 contract lines are not met: no contract command was built (Fable's P9 allowed this).
+
+## Three findings for Tim
+
+1. **Of the 46 bodies V18 could not judge, 39 now have a record and validate; 7 still have none, for two reasons the reader states.** Six reach a function value through `Boundaries.forward.L`, which returns its parameter rather than a lambda: J4 needs a syntactic lambda to tie a summary to, so these stay "no record: returns no syntactic lambda". One (`Admissible.apps`, and the new fixture `V10Tests.headApp`) applies a function taken from a list by a pattern: the receiver really is unknown, and J5's conservative route keeps it without a record. Nothing is guessed.
+2. **One new disagreement, of the kind V18 already found.** `List.zipWith.G` had no record (its function parameter is used at its second arrow); now the validator accepts it and production refuses it by G3, as for `List.filter.G` and `lamRec.G`. Production's verdict stands. D2 proves the at-most-one-continuation property for the matcher on numbers; `List.zipWith.M1.L` and `List.filter.M1.L` match on lists, which D2 does not cover (section 3).
+3. **J7 and J8 are now theorems about definitions, not declarations.** D1 is proved from `recLS`'s equations through an invocation relation indexed by depth; D2 from `IsCaseG`/`IsCaseL`, whose instances hold by `rfl` on the generated matcher. That is what separates D2 from the lifter's record `LiftSummary.consumers`, which only says a consumer is a matcher.
+
+## 1. Theorems and tests
+
+| Item | Status | Evidence |
+| --- | --- | --- |
+| V19.1, J1 | Done | `Verdict` has three outcomes: `accept`, `refuse why`, `noRecord cause` with `NoRecordCause` (no key, unknown receiver, arity unverified, returns no syntactic lambda, too many alternatives). The records pin family: `Audit/pins/records/<Module>.pin`, one line per keyed body (`validated`, `failed`, or `no record: <cause>`), written by `lake exe coverage --repin` and compared by `lake exe coverage`. No total is pinned |
+| T1 | Done | `headApp`, `apps`: "no record (unknown receiver `head_1`)", not a failure; `mutSwap.G`: no key |
+| V19.2, J2 | Done | A `let`-bound function value: the lifter records the binder's reference (`FnRefRec`, base `lam i`), the reader finds the same reference from the body (`ReadCtx.refs`). `letFn.L` validated; `mutLetFn.L` refused |
+| J4 | Done | A function returned past a lifted function's group: base `ret f`. The reader checks the callee's `.L` telescope against `groupArity` and that the return is a syntactic lambda (`retCheck`), following chains of returns through lifted calls that cover exactly their group; a supply-less callee is accepted only when the returned lambda uses no supply. `y8.L`, `sharedAlias.L` validated; `oldAttribution` (the attribution V18 used) refused; `forward.L`'s clients have no record (finding 1) |
+| Parameters' later arrows (P6) | Done for record and reader | Base `param k`, arrow `j`. `apply2.L` and `List.foldl` validated; `mutFoldl.G` refused. Instantiation (V13.5) knows no arrows: it refuses a delegation to a later arrow rather than bind a summary at arrow 0 (P6 test) |
+| J3 | Done | A choice between function values: base `choice site a b` (binary, recursive). Validated per assignment of each choice site (at most 16 assignments, else "too many alternatives"). `y9.L`, `y7.L` validated; `mutY9.L`, `mutY7.L` refused |
+| J5 | Conservative route only | An unknown receiver gives "no record", with the local's name. No contract command (section 5) |
+| P2 | Done, differently | `Callee.value (r : FnRef)` is a constructor of its own, not a rendering into `Callee.fn`: injective by construction (`FnRef.render_injective`, no axioms) |
+| T3, V19.3 | Done | `List.foldl.G`: validated (was no record). `RegressFuns.foldl.G`: validated (was no record). `Admissible.apps.G`: no record, unknown receiver (was no record, no cause). `Admissible.queryChoice.L` (a stored lambda): still refused |
+| V19.4, D1 (J7) | Done for the one-recursive-call shape | `J7` stated in general over an invocation relation and local digits. `Invoked`: one rule per equation of `recLS`, tied to it by `Invoked.reaches` (depth 0 is the step applied, reached along the path) and `Invoked.nest` (depth `k + 1` is depth `k` of the recursive call the step receives). `Invoked.supply`: depth `k` receives exactly `deep k s`. `Invoked.unique`: guard re-enters the same invocation, choice and hole are exclusive alternatives, so a path has at most one invocation per depth. `recLS_J7`, `recLS_fresh_disj`: distinct invocations on one path have disjoint fresh regions after rebasing (`disj_paths`) |
+| V19.4, D2 (J8) | Done for the matcher on numbers | `J8` stated in general: the matcher's result is one `MatchTree`, the same for all continuations, with the continuations at its leaves. `caseL_j8`: every `L` with `IsCaseL` over `G` with `IsCaseG`, at every fuel and scrutinee, by induction on the scrutinee; the narrowed hole's lower level is eliminated by the levels' equations (cut at fuel 0). `caseL_j8_regions`: the continuations take no supply, so everything the matcher exposes is the scrutinee's or one leaf call's |
+| T4 | Done | `dupM` (calls `c₁` on its own result): `¬ J8`, separated by two instantiations of `c₁` (identity and successor). `exclM` (two exclusive alternatives, each calling once): J8 holds. J7 is not vacuous: `sameSupply` (a recursive call handed the caller's supply) fails it. `caseRec`'s generated matcher satisfies J8 |
+| T5 | Done | V18's tests, the `mut*` fixtures and I6's forwarding refusals unchanged; `inertArg` treats a function value with a reference as never inert (new receivers grant no whole-supply permission) |
+| Axioms | Done | `#print axioms` pinned in V19Tests: `recLS_J7`, `recLS_fresh_disj` `[propext, Quot.sound]`; `caseL_j8`, `caseL_j8_regions` `[Quot.sound]`; `FnRef.render_injective` none |
+
+## 2. What still has no record, and why
+
+At the time of writing (counted once, not pinned): 571 keyed bodies; 558 validated, 5 failed, 8 with no record. The V18 baseline on `main` before this step was 570 bodies, 519 validated, 5 failed, 46 with no record; `V10Tests.headApp` is new.
+
+| Bodies | Cause | What would give them a record |
+| --- | --- | --- |
+| `Boundaries.separateForward.L`, `Boundaries.sharedForward.L`, `Capability.narrowed.L`, `Capability.starved.L`, `Combinations.e2b.L`, `Combinations.e2c.L` | `forward.L` returns its parameter: there is no lambda to tie a returned summary to | A summary for a returned parameter: the callee's summary would be "whatever the argument's", an instantiation through the call (V13.5) with arrows, which V13.5 lacks (P6) |
+| `Admissible.apps.G`, `V10Tests.headApp.G` | The receiver is an element of a list bound by a pattern | A contract at the use (J5), or a typing of lists of function values with one summary for every element |
+
+## 3. What J7 and J8 need beyond the one shape
+
+Before G3 could be retired for a shape (J9), both properties must hold for that shape's recursion and consumer, and the walker's regions must be connected to them:
+
+1. **J7 for every recursion the lifter emits**, not only `recLS`: recursions over other types, several recursive calls in one level (out of scope here), and recursions whose step itself re-enters at its own supply. The invocation relation should be generated with the lift (one rule per equation, as `IsCaseG` is), so that `Invoked.unique` is checked per level.
+2. **J8 for every generated matcher**: matchers on lists and other inductive types (`List.filter.M1.L`, `List.zipWith.M1.L`), nested matchers, and matchers with more than one unary continuation. The proof of D2 is generic in `G` and `L`; a version per lifted type needs its `IsCase` structure generated and its instances proved by `rfl`.
+3. **The bridge from the validator to the properties.** The validator accepts `lamRec.G`, `List.filter.G`, `List.zipWith.G` from records. A retirement would need a theorem that a body the validator accepts, with consumers satisfying J8 and recursions satisfying J7, has the support the production check protects. That theorem does not exist yet.
+4. **Rebased lambdas inlined twice** (`lamRec.G`): J7 is about invocations of a recursion; a lambda copied by inlining needs the same statement for copies of a lambda, each with its own supply.
+
+## 4. Production verdicts
+
+Production's checks (`recCallFault`, `sharedRecSupply`) are not edited. To check that nothing else moved them, I computed `productionVerdict` and the record key's hash of every keyed body on `main` (b5da21f) and on this branch, over the main environment and each separately loaded module: the verdicts are identical for every body present on both, and every lifted body's hash is unchanged. The only addition is `headApp.G` (accepted).
+
+## 5. Choices made (small and reversible)
+
+- **`Callee.value` instead of a rendering into `Callee.fn`** (deviation from P2). A constructor of its own makes injectivity a fact of the type; V18's theorems needed one added case.
+- **What the reader reads uncrossed.** Inside a `let`-bound value, only a supply lambda, leading `let`s, a choice's identifier and alternatives, and an application with a reference are read as the value; everything else is read as V18 read it (crossed). Reading more uncrossed accepted V18's mutant `mutClosure`.
+- **Chains of returns.** `retCheck` follows a returned lambda through lifted calls that cover exactly their group, up to depth 8, checking each callee; a supply-less callee is accepted only if the returned lambda uses no supply.
+- **J5's contract command is not built.** The conservative route is J5's own alternative; a contract command emits or registers, so it would need a registration fixture and a rollback test with a retry. T2's "accepted with a correct contract" and "refused with a wrong one" are unmet.
+- **Choice assignments are capped at 16**, per Fable's ruling; above it the body has no record ("too many alternatives"). No body in the tree reaches it.
+
+## 6. Proposals
+
+- **P1.** Generate the invocation relation and the `IsCase` structure with each lift, with instances by `rfl`, so J7 and J8 become checked per level (section 3, items 1 and 2).
+- **P2.** Extend V13.5's instantiation with arrows, so a parameter's later arrow and a returned parameter (`forward.L`) can be instantiated rather than refused.
+- **P3.** Decide whether J5's contract command is wanted; it would give `apps` and `headApp` a checked record under an assumption.

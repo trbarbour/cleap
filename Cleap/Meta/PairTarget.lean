@@ -1013,6 +1013,10 @@ supply operation. Anything else could hide a use the skipped alternative would n
 of PR 254). -/
 def inertArg (cx : ReadCtx) (vs : Array Expr) (a : Expr) : MetaM Bool := do
   let a := a.consumeMData
+  -- A function value the reader resolved to a reference (step V19.2) carries sites: never inert
+  -- (Fable's ruling on V19: new receivers grant no whole-supply permission).
+  if let some fv := a.fvarId? then
+    if cx.refs.contains fv then return false
   if vs.contains a || cx.lhs.contains a then return true
   if mentionsSupply cx a then return false
   if (a.find? fun e => e.isConstOf ``Cleap.Supply.idAt || e.isConstOf ``Cleap.Supply.site ||
