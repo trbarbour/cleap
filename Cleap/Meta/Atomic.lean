@@ -1,4 +1,6 @@
 import Lean
+import Cleap.Category
+library_module generator
 
 /-!
 # Cleap.Meta.Atomic: a failed generator leaves nothing (step E8.2)

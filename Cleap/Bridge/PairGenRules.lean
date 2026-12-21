@@ -1,4 +1,5 @@
 import Cleap.Bridge.PairRoute
+library_module bridge
 
 /-!
 # Cleap.Bridge.PairGenRules: generic lemmas for the generated pairing (step V4)

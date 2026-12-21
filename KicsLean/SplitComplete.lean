@@ -1,6 +1,7 @@
 import KicsLean.Products
 import KicsLean.SortedSearch
 import KicsLean.Answers
+theorem CleapLibraryModule.KicsLean.SplitComplete.runtime : True := trivial
 
 /-!
 # KicsLean.SplitComplete: the split interface of a complete search (step P5.1, Q24)

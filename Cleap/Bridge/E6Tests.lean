@@ -1,5 +1,5 @@
 import Audit.Contract
-import Cleap.Meta.Audit
+import Cleap.Meta.AuditChecks
 import Cleap.Std.Prod
 import Cleap.Std.ProdJoint
 import Cleap.Std.ProdStep

@@ -1,5 +1,6 @@
 import KicsLean.OpenAnswer
 import KicsLean.Transport
+theorem CleapLibraryModule.KicsLean.MonoSem.runtime : True := trivial
 
 /-!
 # KicsLean.MonoSem: values survive refinement (step E1, E1.4; decision K7)

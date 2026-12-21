@@ -1,4 +1,5 @@
 import Cleap.Source.Syntax
+theorem CleapLibraryModule.Cleap.Source.Value.source : True := trivial
 
 /-!
 # Approximate values (step S1, decision S1c)

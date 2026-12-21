@@ -1,5 +1,7 @@
 import Cleap.Bridge.PVal
 import Cleap.Bridge.Faithful
+import Cleap.Category
+library_module bridge
 
 /-!
 # Cleap.Bridge.PairSound: soundness of atom pairings, one lemma per former (step N4a)

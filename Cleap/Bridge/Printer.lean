@@ -1,4 +1,5 @@
 import Cleap.Bridge.Extract
+library_module bridge
 
 /-!
 # Cleap.Bridge.Printer: source terms with the names of the skeleton (step U1.2)

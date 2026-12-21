@@ -1,4 +1,5 @@
 import KicsLean.ExactStore
+theorem CleapLibraryModule.KicsLean.AtomTheory.runtime : True := trivial
 
 /-!
 # KicsLean.AtomTheory: the one module of the linear theory (step C3a, C3a.0)

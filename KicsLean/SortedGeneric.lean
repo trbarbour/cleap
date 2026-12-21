@@ -1,5 +1,6 @@
 import KicsLean.SortedUnify
 import KicsLean.BranchTransport
+theorem CleapLibraryModule.KicsLean.SortedGeneric.runtime : True := trivial
 
 /-!
 # KicsLean.SortedGeneric: typing lemmas for generated programs (step N2d, part 2)

@@ -1,4 +1,5 @@
 import Cleap.Source.Semantics
+theorem CleapLibraryModule.Cleap.Source.Witnesses.source : True := trivial
 
 /-!
 # Cleap.Source.Witnesses: the terms of the source semantics the library states facts against

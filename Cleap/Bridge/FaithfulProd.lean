@@ -1,4 +1,6 @@
 import Cleap.Bridge.Faithful
+import Cleap.Category
+library_module bridge
 
 /-!
 # Cleap.Bridge.FaithfulProd: the faithful encoding of a pair, from its fields' (step P7.1, G1)

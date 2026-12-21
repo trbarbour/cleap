@@ -1,5 +1,6 @@
 import Cleap.Bridge.NEG4Absence
 import Cleap.Bridge.LinBounds
+library_module bridge
 
 /-!
 # Cleap.Bridge.AbsRules: absence by inversion, a library of rules (step A1, A1.1–A1.3)

@@ -1,5 +1,6 @@
 import Cleap.Meta.ParamEvidence
 import KicsLean.Legal
+library_module generator
 
 /-!
 # Cleap.Meta.Legal: generated legality of atom references (step S5.1, C2)

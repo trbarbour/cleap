@@ -3,6 +3,7 @@ import Cleap.Bridge.PairEnvJoint
 import Cleap.Bridge.CoverJoint
 import Cleap.Bridge.PairEnvKit
 import Cleap.Bridge.FaithfulProd
+library_module bridge
 
 /-!
 # Cleap.Bridge.GraphPair: the graph of a guarded query read by the joint readers (step G4.1, G4.2)

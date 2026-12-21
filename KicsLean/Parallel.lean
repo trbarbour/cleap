@@ -1,5 +1,6 @@
 import KicsLean.Levels
 import KicsLean.CapsuleCount
+theorem CleapLibraryModule.KicsLean.Parallel.runtime : True := trivial
 
 /-!
 # Parallel search, first slice (step C4)

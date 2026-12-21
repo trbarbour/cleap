@@ -1,5 +1,5 @@
 import Cleap.Tests.OpenAnswer
-import Cleap.Meta.Audit
+import Cleap.Meta.AuditChecks
 open Cleap.Std (N)
 
 /-!

@@ -1,4 +1,5 @@
 import Cleap.Std.ProdJoint
+library_module generator
 
 /-!
 # Cleap.Std.ProdModel: the common model of a pair (step P4.2)

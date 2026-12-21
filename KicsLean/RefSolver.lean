@@ -1,4 +1,5 @@
 import KicsLean.SolverProgress
+theorem CleapLibraryModule.KicsLean.RefSolver.runtime : True := trivial
 
 /-!
 # KicsLean.RefSolver: a reference solver with staged progress (step K2, part A1)

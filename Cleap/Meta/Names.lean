@@ -1,4 +1,5 @@
 import Cleap.Meta.Lift
+library_module generator
 
 /-!
 # Cleap.Meta.Names: name resolution through temporary stubs (D6, Q13; TASK-3y Y3)

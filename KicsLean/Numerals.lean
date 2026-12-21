@@ -1,4 +1,5 @@
 import KicsLean.Meaning
+theorem CleapLibraryModule.KicsLean.Numerals.runtime : True := trivial
 
 /-!
 # KicsLean.Numerals: the ground term of a number (step E3.1)

@@ -1,5 +1,6 @@
 import Cleap.Placeholders
 import Cleap.Meta.Connect
+library_module generator
 
 /-!
 # Cleap.Meta.CaseTree: recovering case trees, and the lifter's state (D8)

@@ -2,6 +2,7 @@ import Cleap.Std.ProdDemand
 import KicsLean.KeyShape
 import KicsLean.SortedGeneric
 import Cleap.Std.ProdProj
+library_module generator
 
 /-!
 # Cleap.Std.ProdGen: what the generator's walks need of the owner for a pair result (step P10.3)

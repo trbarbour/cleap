@@ -1,3 +1,4 @@
+import Lean
 import Audit.Inventory
 
 /-!
@@ -9,7 +10,9 @@ except the excluded directories (`.lake`, `.git`, `scripts`: the other checks' f
 each header with Lean's own header parser (`Lean.parseImports'`, as Lake does), and runs
 `Audit.Inventory.check` against the inventory compiled into this program. Exit code 0 when the tree
 conforms, 1 on a violation (each printed), 2 on an unreadable tree. Since step E6.1 it also checks that
-only the modules of `Audit.Inventory.auditRunModules` name the audit's record of what it checked.
+only the modules of `Audit.Inventory.auditRunModules` name the audit's record of what it checked, and
+since step I9 that every module's stated category (`library_module c`, or a marker) matches the list
+(`Audit.Inventory.factViolations`).
 
 It depends only on the two inventory modules, so it builds and runs without the rest of the project
 (Fable's ruling on E4, 4). A new top-level directory is scanned too: its modules are unclassified
@@ -64,6 +67,11 @@ def main (args : List String) : IO UInt32 := do
     Audit.Inventory.separateModules
   -- Step E6.1: only the audit commands write what the audit checked.
   let errs := errs ++ Audit.Inventory.auditRunViolations texts.toList
+  -- Step I9 (L3, T3): every module's stated category, read from its text, against the list.
+  let read := texts.toList.map fun (m, t) => (m, Audit.Inventory.textFacts m t)
+  let errs := errs ++ read.flatMap (·.2.2) ++
+    Audit.Inventory.factViolations Audit.Inventory.inventory
+      (read.filterMap fun (m, cs, _) => if cs.isEmpty then none else some (m, cs))
   -- Step I4a: the generated files (`Audit.Inventory.generatedFiles`) are exactly what the inventory
   -- and the import graph give. All are computed from one normalised list of examples, and only from a
   -- program built from this tree's list (review of PR 246): a stale program writes nothing.

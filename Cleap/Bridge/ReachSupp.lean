@@ -1,4 +1,5 @@
 import Cleap.Bridge.RecSupply
+library_module bridge
 
 /-!
 # Cleap.Bridge.ReachSupp: support over reachable alternatives, beside `Supp` (step V10.3)

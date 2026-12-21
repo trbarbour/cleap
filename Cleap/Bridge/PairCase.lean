@@ -1,6 +1,7 @@
 import Cleap.Bridge.PairSound
 import Cleap.Std.Ground
 import Cleap.Std.Peano
+library_module bridge
 
 /-!
 # Cleap.Bridge.PairCase: matchers reach the reference case function (step E3.2)

@@ -5,6 +5,7 @@ import Cleap.Bridge.PairEnvAtom
 import Cleap.Bridge.PairEnvAtomMixed
 import Cleap.Bridge.Printer
 import Cleap.Meta.Messages
+library_module bridge
 
 /-!
 # Cleap.Meta.PairEnvEmit: the generated source theorem of a pair query (steps V9.3–V9.5)

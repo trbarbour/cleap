@@ -1,4 +1,5 @@
 import KicsLean.StoreBuilt
+theorem CleapLibraryModule.KicsLean.AliasBranch.runtime : True := trivial
 
 /-!
 # KicsLean.AliasBranch: posting through an alias, the laws (steps S6 and S7)

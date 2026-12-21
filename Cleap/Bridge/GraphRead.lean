@@ -1,6 +1,8 @@
 import Cleap.Source.Checked
 import Cleap.Source.Recursion
+import Cleap.Category
 import Cleap.Bridge.DetBind
+library_module bridge
 
 /-!
 # Cleap.Bridge.GraphRead: the readable graph of a guarded query (step U1.4)

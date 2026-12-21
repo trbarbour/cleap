@@ -1,5 +1,6 @@
 import KicsLean.Capsule
 import KicsLean.Proofs
+theorem CleapLibraryModule.KicsLean.CapsuleCount.runtime : True := trivial
 
 /-!
 # Counted capsules (steps C2b, C2c)

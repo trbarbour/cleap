@@ -1,6 +1,7 @@
 import KicsLean.StoreBuilt
 import KicsLean.AltBound
 import KicsLean.Legal
+theorem CleapLibraryModule.KicsLean.Derive.runtime : True := trivial
 
 /-!
 # From semantic success to a finite joint derivation (step S4, Q1: E8, E9)

@@ -3,6 +3,7 @@ import Cleap.PreludeProofs
 import KicsLean.Capability
 import KicsLean.RigidGood
 import KicsLean.RigidCond
+library_module generator
 
 /-!
 # Cleap.Meta.Goodness: generated goodness (step E1, E1.3)

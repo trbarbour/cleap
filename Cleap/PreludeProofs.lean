@@ -1,5 +1,6 @@
 import Cleap.Prelude
 import KicsLean.GoodGeneric
+theorem CleapLibraryModule.Cleap.PreludeProofs.runtime : True := trivial
 
 /-!
 # Cleap.PreludeProofs: laws of the prelude's combinators (TASK-3i I3)

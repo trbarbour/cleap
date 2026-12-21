@@ -6,6 +6,7 @@ import Audit.Exceptions
 import Audit.Inventory
 import Audit.InventoryExamples
 import Audit.InventoryTests
+import Audit.Library
 import Audit.Registration
 import Audit.TestSubjects
 import Audit.Types

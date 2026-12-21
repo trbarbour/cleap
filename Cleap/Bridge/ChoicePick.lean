@@ -1,5 +1,6 @@
 import Cleap.Bridge.DetBind
 import KicsLean.Meaning
+library_module bridge
 
 /-!
 # Cleap.Bridge.ChoicePick: the value of a shared binary choice, picked by one decision (step G10.1)

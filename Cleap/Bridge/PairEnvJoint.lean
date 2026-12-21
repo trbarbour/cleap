@@ -1,4 +1,5 @@
 import Cleap.Bridge.PairEnv
+library_module bridge
 
 /-!
 # Cleap.Bridge.PairEnvJoint: the environment rule over readers, free of any meaning (step V11.3)

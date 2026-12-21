@@ -37,11 +37,12 @@ name = "AuditFixtures"
 name = "AuditData"
 roots = ["Audit.Exceptions", "Audit.ExceptionData", "Audit.TestSubjects"]
 
-# Step E4 (doc/TASK-E4.md H1): the rest of the module inventory; `Cleap.Meta.Inventory` holds the
-# library part. A leaf of tooling: nothing in the library imports it.
+# Step E4 (doc/TASK-E4.md H1): the module inventory; since step I9 `Audit.Library` holds the library
+# part (before, `Cleap.Meta.Inventory`, under the generators). A leaf of tooling: nothing in the
+# library imports it.
 [[lean_lib]]
 name = "AuditInventory"
-roots = ["Audit.Inventory", "Audit.InventoryExamples", "Audit.InventoryTests"]
+roots = ["Audit.Library", "Audit.Inventory", "Audit.InventoryExamples", "Audit.InventoryTests"]
 
 # Step E5.1 (doc/TASK-E5.md J1-J3): what a generator emits against what it records.
 [[lean_lib]]

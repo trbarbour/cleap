@@ -1,5 +1,6 @@
 import KicsLean.Proofs
 import KicsLean.Rigid
+theorem CleapLibraryModule.KicsLean.Grounding.runtime : True := trivial
 
 /-!
 # KicsLean.Grounding: a tier 2 call on a free natural number is never exhaustive (TASK-E1, T8)

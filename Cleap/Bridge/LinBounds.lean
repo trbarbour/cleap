@@ -1,4 +1,6 @@
 import KicsLean.Core
+import Cleap.Category
+library_module bridge
 
 /-!
 # Cleap.Bridge.LinBounds: unary bounds on natural numbers, their complement, and the bound of a linear relation (step R2.6)

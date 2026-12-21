@@ -1,4 +1,5 @@
 import KicsLean.RigidProofs
+theorem CleapLibraryModule.KicsLean.RigidMono.runtime : True := trivial
 
 /-!
 # KicsLean.RigidMono: monotonicity of tier 2 calls from monotonicity of `known` (step E1, E1.1)

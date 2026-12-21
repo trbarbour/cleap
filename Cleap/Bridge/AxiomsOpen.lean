@@ -1,5 +1,5 @@
 import Cleap.Bridge.OpenPaired
-import Cleap.Meta.Audit
+import Cleap.Meta.AuditChecks
 
 /-!
 # Cleap.Bridge.AxiomsOpen: pinned assumptions of step S3's open pairings (doc/TASK-S3.md)

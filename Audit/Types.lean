@@ -1,5 +1,5 @@
 import Audit.Registration
-import Cleap.Meta.Audit
+import Cleap.Meta.AuditChecks
 
 /-!
 # Audit.Types: the audit of generated inductive types (step E6.2)

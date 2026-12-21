@@ -1,5 +1,6 @@
 import KicsLean.RigidProofs
 import KicsLean.Equality
+theorem CleapLibraryModule.KicsLean.SemLemmas.runtime : True := trivial
 
 /-!
 # KicsLean.SemLemmas: valuation-level adequacy of `add`, `ensure` and `=:=` (step 3i, I0, J3)

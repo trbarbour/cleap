@@ -1,5 +1,6 @@
 import KicsLean.DeliveryPolicy
 import KicsLean.LocalDiscovery
+theorem CleapLibraryModule.KicsLean.Prediction.runtime : True := trivial
 
 /-!
 # KicsLean.Prediction: predicting delivery from a derivation (after K2, W8)

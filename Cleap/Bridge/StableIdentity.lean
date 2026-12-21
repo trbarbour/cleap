@@ -1,4 +1,5 @@
 import Cleap.Bridge.CaseRecIndexed
+library_module bridge
 
 /-!
 # Cleap.Bridge.StableIdentity: what "stable identity" means, and a swap that inclusion misses (step V8.3)

@@ -12,6 +12,7 @@ on:
       - '.github/workflows/audit-full.yml'
       - 'scripts/audit-full.lean'
       - 'Cleap/Meta/Audit.lean'
+      - 'Cleap/Meta/AuditChecks.lean'
 
 permissions:
   contents: read

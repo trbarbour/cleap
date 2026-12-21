@@ -1,4 +1,5 @@
 import Cleap.Bridge.CaseRec
+library_module bridge
 
 /-!
 # Cleap.Bridge.CaseRecIndexed: the reordered proof, and support indexed by fuel (step V8.1, V8.2)

@@ -1,5 +1,6 @@
 import KicsLean.SortedSearch
 import KicsLean.Lifted
+theorem CleapLibraryModule.KicsLean.SortedUnify.runtime : True := trivial
 
 /-!
 # KicsLean.SortedUnify: `=:=` of typed terms is typed (step N2d)

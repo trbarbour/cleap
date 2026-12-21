@@ -1,5 +1,6 @@
 import KicsLean.BranchReserve
 import KicsLean.BranchDelivery
+theorem CleapLibraryModule.KicsLean.DeliveryPolicy.runtime : True := trivial
 
 /-!
 # KicsLean.DeliveryPolicy: delivery for every capped fee policy, and the backward bound (K2, A3)

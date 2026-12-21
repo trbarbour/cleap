@@ -1,6 +1,7 @@
 import Cleap.Bridge.FaithfulProd
 import Cleap.Bridge.Statement
 import Cleap.Std.ProdInst
+library_module bridge
 
 /-!
 # Cleap.Bridge.PairSourceLemma: `SourceLevel` for a pair program from its fields (step P7.4, G5)

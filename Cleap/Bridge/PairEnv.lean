@@ -1,4 +1,5 @@
 import Cleap.Bridge.PairFrame
+library_module bridge
 
 /-!
 # Cleap.Bridge.PairEnv: the environment rule for a pair with shared and private bindings (P9.3)

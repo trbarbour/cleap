@@ -2,6 +2,7 @@ import Cleap.Bridge.PairRec
 import Cleap.Bridge.PairCase
 import Cleap.Std.Add
 import Cleap.Source.Recursion
+library_module bridge
 
 /-!
 # Cleap.Bridge.PairRecRules: a generated recursion reaches the reference recursion (step E3.2)

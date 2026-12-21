@@ -1,4 +1,5 @@
 import KicsLean.Graph
+theorem CleapLibraryModule.KicsLean.Complement.runtime : True := trivial
 
 /-!
 # KicsLean.Complement: what a complement is (step NEG3)

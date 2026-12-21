@@ -1,4 +1,4 @@
-import Cleap.Meta.Audit
+import Cleap.Meta.AuditChecks
 import Cleap.Bridge.AuditAllImports
 
 /-!

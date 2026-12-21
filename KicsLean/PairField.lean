@@ -1,5 +1,6 @@
 import KicsLean.IndexedRounds
 import KicsLean.Canonize
+theorem CleapLibraryModule.KicsLean.PairField.runtime : True := trivial
 
 /-!
 # KicsLean.PairField: a number field of a pair under a constraint (step S8)

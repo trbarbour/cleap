@@ -1,5 +1,6 @@
 import KicsLean.Transport
 import KicsLean.RigidProofs
+theorem CleapLibraryModule.KicsLean.MonoGeneric.runtime : True := trivial
 
 /-!
 # KicsLean.MonoGeneric: monotonicity lemmas over any target type (step 3i, I3)

@@ -1,6 +1,7 @@
 import Cleap.Tests.OpenAnswer
 import KicsLean.SortedAnswers
 import KicsLean.SortedUnify
+import Cleap.Meta.AuditChecks
 open Cleap.Std (N)
 
 /-!

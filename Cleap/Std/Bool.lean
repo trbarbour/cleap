@@ -1,4 +1,5 @@
 import Cleap.Meta.Surface
+library_module generator
 
 /-!
 # Cleap.Std.Bool: the lift of Lean's `Bool` (step E3.1)
