@@ -275,6 +275,24 @@ def frozen_and_after(repo: str, number: int) -> list[str]:
 
 
 RECEIPT_SHA: Final = re.compile(r"Reviewed commit:\*\*\s*`([0-9a-f]{7,40})`")
+SUMMARY_STATE: Final = re.compile(r"<!-- codex-review-state:v1 (.*?) -->", re.S)
+
+
+def codex_summary(body: str) -> tuple[str, bool] | None:
+    """Codex's newer form: one summary comment, edited in place, whose state names the commit its last completed
+    code review was on and whether that review had any finding. (commit, clean), or None when the comment holds
+    no completed review. A review on a pull request's opening posts no receipt, only this state and a reaction."""
+    m = SUMMARY_STATE.search(body)
+    if m is None:
+        return None
+    try:
+        state = json.loads(m.group(1).replace("&#123;", "{").replace("&#125;", "}"))["code_review"]
+    except (ValueError, KeyError, TypeError):
+        return None
+    sha, any_findings = state.get("commit_sha"), state.get("has_any_findings")
+    if state.get("status") != "completed" or not isinstance(sha, str) or not isinstance(any_findings, bool):
+        return None
+    return sha, not any_findings
 
 
 def codex_state(repo: str, number: int) -> bool | None:
@@ -291,6 +309,14 @@ def codex_state(repo: str, number: int) -> bool | None:
             elif m is not None and any(sha.startswith(m.group(1)) for sha in eligible):
                 events.append((c["created_at"], True))
             # a clean receipt for an older head says nothing about the frozen head: ignored
+        elif c["user"]["login"] == CODEX_LOGIN:
+            summary = codex_summary(c["body"])
+            if summary is not None:
+                sha, clean = summary
+                if not clean:
+                    events.append((c["updated_at"], False))
+                elif any(e.startswith(sha) for e in eligible):
+                    events.append((c["updated_at"], True))
     for r in gh_pages(f"repos/{repo}/pulls/{number}/reviews"):
         if r["user"]["login"] == CODEX_LOGIN and r.get("submitted_at"):
             events.append((r["submitted_at"], False))
@@ -993,6 +1019,15 @@ def self_test_candidate() -> int:
     assert isinstance(decide_candidate(replace(ok, main_run_failed=True)), Stop)
     for codex in ((True, None), (False, True)):
         assert isinstance(decide_candidate(replace(ok, codex_clean=codex)), Discard)
+    # Codex's summary state (the newer form): completed and clean, a finding, still running, malformed.
+    st = ('<!-- codex-review-state:v1 &#123;"code_review":&#123;"commit_sha":"%s","has_any_findings":%s,'
+          '"has_unresolved_findings":false,"status":"%s"&#125;&#125; -->')
+    assert codex_summary(st % ("a" * 40, "false", "completed")) == ("a" * 40, True)
+    assert codex_summary((st % ("a" * 40, "false", "completed")).replace("&#123;", "{").replace("&#125;", "}")) \
+        == ("a" * 40, True)
+    assert codex_summary(st % ("a" * 40, "true", "completed")) == ("a" * 40, False)
+    assert codex_summary(st % ("a" * 40, "null", "running")) is None
+    assert codex_summary("<!-- codex-review-state:v1 {not json} -->") is None
     print("integrate: candidate self-test passed (B1/B2 refusals; T3 red discarded, T4 moved head discarded)")
     return 0
 
