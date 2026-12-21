@@ -291,12 +291,12 @@ run, and a new Codex review after a conflicted refresh, are "a gate other than t
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 267 | 18:49 | 19:10 | 19:10 | 19:53 (conflict) | 20:08 | 57 | 21 | 0 | 0 | 0 | 43 | 0 | 14 | 0 | 1 | 0 | 35 | 50672272267 (14 min) |
 | 268 | 19:36 | 19:58 | 20:08 | 20:28 (clean) | 20:44 | 46 | 22 | 9 | 18 | 2 | 0 | 0 | 12 | 0 | 4 | 0 | 27 | 50675925508 (12 min) |
-| 269 | 20:08 | 20:38 | 20:44 | 21:03 (clean) | 21:17 | 39 | 30 | 7 | 15 | 3 | 0 | 0 | 10 | 0 | 5 | 0 | 47 | 50679570241 (10 min) |
+| 269 | 20:08 | 20:38 | 20:44 | 21:03 (clean) | 21:17 | 39 | 30 | 7 | 15 | 3 | 0 | 0 | 10 | 0 | 5 | 0 | 46 | 50679570241 (10 min) |
 | 270 | 20:46 | 21:06 | 21:17 | 21:30 (clean) | 21:51 | 45 | 20 | 11 | 10 | 3 | 0 | 0 | 17 | 0 | 4 | 0 | 37 | 50682567580 (17 min) |
-| 272 | 21:41 | 21:56 | 21:56 | 22:09 (clean) | 22:25 | 29 | 15 | 0 | 11 | 2 | 0 | 0 | 8 | 0 | 8 | 0 | 22 | 50686625253 (8 min) |
+| 272 | 21:41 | 21:56 | 21:56 | 22:09 (clean) | 22:25 | 29 | 15 | 0 | 11 | 2 | 0 | 0 | 8 | 0 | 8 | 0 | 21 | 50686625253 (8 min) |
 | 271 | 21:02 | 23:24 | 23:24 | 22:39 (clean) | 23:24 | 0 | 142 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 17 | 50689746582 (10 min) |
-| 273 | 23:00 | 23:27 | 23:27 | 23:25 (conflict) | 00:19 | 53 | 26 | 0 | 0 | 0 | 0 | 0 | 6 | 46 | 1 | 0 | 30 | 50694506793 (8 min) |
-| 254 | 11:11 | 22:22 | 00:19 | 00:54 (clean) | 01:10 | 168 | 671 | 117 | 26 | 9 | 0 | 0 | 16 | 0 | 1 | 0 | 189 | 50703890917 (16 min) |
+| 273 | 23:00 | 23:27 | 23:27 | 23:25 (conflict) | 00:19 | 53 | 26 | 0 | 0 | 0 | 0 | 0 | 6 | 46 | 1 | 0 | 29 | 50694506793 (8 min) |
+| 254 | 11:11 | 22:22 | 00:19 | 00:54 (clean) | 01:10 | 168 | 671 | 117 | 26 | 9 | 0 | 0 | 16 | 0 | 1 | 0 | 187 | 50703890917 (16 min) |
 
 Landings: 8. Approval to landing: median 45.4 min, slowest 168; within 45 minutes: 4 of 8 (targets N3: median 15, nine in ten within 45).
 - own CI and review: median 24.2 min, slowest 671
@@ -308,7 +308,7 @@ Landings: 8. Approval to landing: median 45.4 min, slowest 168; within 45 minute
 - a gate other than the build: median 0.0 min, slowest 46
 - idle after the last gate: median 2.6 min, slowest 8
 - ready queue: at most 2; busy 5.9 h; landings per busy hour 1.35
-- runner minutes per landing (every CI run on the PR's commits): median 32
+- runner minutes per landing (the jobs' durations, every CI run on the PR's commits): median 32
 - PR 271: the frozen head's checks did not all complete green; approval taken at the landing head
 - PR 271: no clean Codex receipt found; approval from checks alone
 - PR 271: approval computed after the merge (merged before every check completed); capped

@@ -72,8 +72,10 @@ class Obs:
     mergeable: bool | None      # GitHub's verdict on merging `main` into the branch (None: still computing)
     store_published: bool       # an admissible store exists for `main`'s tree (K7)
     main_run_done: bool         # `main`'s push run for `main_sha` has finished
+    main_run_failed: bool       # ... and did not succeed (K8: an incident)
     main_change_code: bool      # the landing that made `main_sha` changed a Lean source or build file
     checks: tuple[Check, ...]   # every check run on the head
+    docs_only: bool             # the change touches only doc/** and *.md: CI skips it (paths-ignore), review alone
     codex_clean: bool | None    # Codex's last receipt on the change: clean, a finding, or none yet
 
 
@@ -123,7 +125,9 @@ def decide(o: Obs) -> Action:
         if o.main_moves >= MAX_MAIN_MOVES:
             return Stop(f"main moved {o.main_moves + 1} times under this change")
         return Retake(o.main_sha)
-    if o.behind:
+    if o.main_run_failed:
+        return Stop(f"incident (K8): main's push run on {o.main_sha[:10]} failed; investigate before the next landing")
+    if o.behind and not o.docs_only:
         if o.mergeable is None:
             return Wait("GitHub is still computing whether the branch merges main cleanly")
         if not o.mergeable:
@@ -131,6 +135,17 @@ def decide(o: Obs) -> Action:
         if o.store_published or o.main_run_done or not o.main_change_code:
             return Refresh()
         return Wait("no store published for main's tree yet, and main's push run is still going (K7 fallback)")
+    if o.docs_only:
+        # The documentation fast path (CHECKS rule 5): no CI run exists; a clean textual merge and review suffice.
+        if o.mergeable is None:
+            return Wait("GitHub is still computing whether the branch merges main cleanly")
+        if not o.mergeable:
+            return Stop("conflict with main: its own thread resolves it")
+        if o.codex_clean is False:
+            return Stop("unresolved Codex finding")
+        if o.codex_clean is None:
+            return Wait("no Codex receipt yet")
+        return Merge(o.head_sha)
     red = [c.name for c in o.checks if c.completed and c.conclusion not in ("success", "skipped", "neutral")]
     if red:
         return Stop("red check: " + ", ".join(sorted(red)))
@@ -254,10 +269,24 @@ def codex_state(repo: str, number: int) -> bool | None:
     return max(events, key=lambda e: e[0])[1]
 
 
-def main_run_done(repo: str, sha: str) -> bool:
+def main_run(repo: str, sha: str) -> tuple[bool, bool]:
+    """(done, failed) for `main`'s CI push runs on `sha`: done when every one completed; failed when one of
+    those did not succeed."""
     runs = gh([f"repos/{repo}/actions/runs?head_sha={sha}&event=push&per_page=20"])["workflow_runs"]
     ci = [r for r in runs if r["name"] == "CI"]
-    return bool(ci) and all(r["status"] == "completed" for r in ci)
+    done = bool(ci) and all(r["status"] == "completed" for r in ci)
+    return done, done and any(r["conclusion"] != "success" for r in ci)
+
+
+DOC_FILE: Final = re.compile(r"(^doc/|\.md$)")
+
+
+def docs_only(repo: str, number: int) -> bool:
+    """Whether the change touches only files ci.yml's paths-ignore skips (doc/**, **/*.md)."""
+    files = gh_pages(f"repos/{repo}/pulls/{number}/files")
+    if len(files) >= 3000:
+        return False   # the API lists at most 3000 files: assume code
+    return bool(files) and all(DOC_FILE.search(f["filename"]) for f in files)
 
 
 CODE_FILE: Final = re.compile(r"(\.lean$|^lakefile\.(toml|lean)$|^lake-manifest\.json$|^lean-toolchain$)")
@@ -294,12 +323,14 @@ def observe(repo: str, number: int, recorded_main: str, recorded_head: str, move
     head = pr["head"]["sha"]
     m = main_sha(repo)
     behind = not ancestor(repo, m, head)
+    done, failed = main_run(repo, m)
     return Obs(pr_open=pr["state"] == "open", main_sha=m, recorded_main=recorded_main, main_moves=moves,
                head_sha=head, recorded_head=recorded_head, behind=behind, mergeable=pr.get("mergeable"),
                store_published=behind and store_published(repo, m),
-               main_run_done=behind and main_run_done(repo, m),
+               main_run_done=done, main_run_failed=failed,
                main_change_code=(not behind) or main_change_code(repo, m),
-               checks=checks_on(repo, head), codex_clean=codex_state(repo, number))
+               checks=checks_on(repo, head), docs_only=docs_only(repo, number),
+               codex_clean=codex_state(repo, number))
 
 
 def now() -> str:
@@ -387,8 +418,8 @@ def self_test() -> int:
     m, h = "m" * 40, "h" * 40
     green = (Check("build", True, "success"), Check(REQUIRED_CHECK, True, "success"))
     ready = Obs(pr_open=True, main_sha=m, recorded_main=m, main_moves=0, head_sha=h, recorded_head=h,
-                behind=False, mergeable=True, store_published=False, main_run_done=False, main_change_code=True,
-                checks=green, codex_clean=True)
+                behind=False, mergeable=True, store_published=False, main_run_done=False, main_run_failed=False,
+                main_change_code=True, checks=green, docs_only=False, codex_clean=True)
     assert decide(ready) == Merge(h)
     # T6 (1): behind main, no conflict: refresh once the store is published or main's run finished; else wait.
     behind = replace(ready, behind=True)
@@ -421,6 +452,15 @@ def self_test() -> int:
     d = decide(replace(ready, codex_clean=False))
     assert isinstance(d, Stop) and "Codex" in d.why
     assert isinstance(decide(replace(ready, codex_clean=None)), Wait)
+    # K8: main's push run failed: stop, whatever else holds.
+    d = decide(replace(behind, main_run_done=True, main_run_failed=True))
+    assert isinstance(d, Stop) and "K8" in d.why, d
+    # The documentation fast path: no checks, behind main: merge on review; a finding stops; a conflict stops.
+    doc = replace(ready, behind=True, checks=(), docs_only=True)
+    assert decide(doc) == Merge(h)
+    assert isinstance(decide(replace(doc, codex_clean=False)), Stop)
+    assert isinstance(decide(replace(doc, mergeable=False)), Stop)
+    assert isinstance(decide(replace(doc, codex_clean=None)), Wait)
     # Not open; main moved by someone else.
     assert isinstance(decide(replace(ready, pr_open=False)), Stop)
     assert decide(replace(ready, main_sha="q" * 40)) == Retake("q" * 40)

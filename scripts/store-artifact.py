@@ -120,8 +120,9 @@ def find(repo: str, tree: str, prefix: str, main: str) -> list[str]:
     try:
         chosen, reasons = choose(candidates(repo, name), repo, landed_on(repo, main))
     except (RuntimeError, KeyError, TypeError, json.JSONDecodeError) as e:
-        return ["found=false", f"name={name}", f"reason=API error, falling back: {str(e)[:300]}"]
-    refused = "; ".join(reasons)
+        flat = " ".join(str(e).split())   # one line: the lines go to $GITHUB_OUTPUT
+        return ["found=false", f"name={name}", f"reason=API error, falling back: {flat[:300]}"]
+    refused = " ".join("; ".join(reasons).split())
     if chosen is None:
         why = f"none admissible ({refused})" if reasons else "no artifact for this tree"
         return ["found=false", f"name={name}", f"reason={why}"]

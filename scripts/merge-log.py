@@ -177,6 +177,16 @@ def refresh_kind(sha: str, parents: list[str]) -> str:
     return "clean" if tree == merged_tree else "edited"
 
 
+def runner_minutes_of(repo: str, run_id: int) -> float:
+    """Runner time of a run: the sum of its jobs' durations (with parallel jobs, more than the run's wall)."""
+    total = 0.0
+    for j in gh_pages(f"repos/{repo}/actions/runs/{run_id}/jobs", "jobs"):
+        a, b = ts(j.get("started_at")), ts(j.get("completed_at"))
+        if a is not None and b is not None and b > a:
+            total += minutes(b - a)
+    return total
+
+
 def ci_runs(repo: str, sha: str) -> list[Run]:
     runs = gh_json(f"repos/{repo}/actions/runs?head_sha={sha}&per_page=100")["workflow_runs"]
     out: list[Run] = []
@@ -382,7 +392,7 @@ def landing(repo: str, number: int, prev_landing: datetime | None, mains: list[R
     last_check = all_checks_done(checks(repo, head))
     tl = timeline(opened, merged, frozen, frozen_pushed, all_checks_done(checks(repo, frozen)), last_check,
                   codex_receipts(repo, number), prev_landing, refreshes, lrun, mains, holds)
-    runner = sum(r.wall for rs in runs_by_sha.values() for r in rs)
+    runner = sum(runner_minutes_of(repo, r.run_id) for rs in runs_by_sha.values() for r in rs)
     return Landing(number, pr["title"], opened, merged, frozen, frozen_pushed, tl.approved, tl.selected,
                    tl.refresh, tl.refresh_pushed, tl.refresh_kind, lrun, last_check, runner, tl.stages, tl.notes)
 
@@ -423,7 +433,7 @@ def report(ls: list[Landing]) -> str:
     hours = busy.total_seconds() / 3600.0
     lines.append(f"- ready queue: at most {peak}; busy {hours:.1f} h; landings per busy hour "
                  f"{(len(ls) / hours) if hours > 0 else 0:.2f}")
-    lines.append(f"- runner minutes per landing (every CI run on the PR's commits): median "
+    lines.append(f"- runner minutes per landing (the jobs' durations, every CI run on the PR's commits): median "
                  f"{median([x.runner_minutes for x in ls]):.0f}")
     for x in ls:
         for n in x.notes:
