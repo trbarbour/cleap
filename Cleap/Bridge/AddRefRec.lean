@@ -1,6 +1,7 @@
 import Cleap.Std.Add
 import Cleap.Meta.PairTarget
 import Cleap.Meta.Provider
+library_module bridge
 
 /-!
 # Cleap.Bridge.AddRefRec: the provider of the addition's derived lemma (step E13.1)

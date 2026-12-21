@@ -1,4 +1,5 @@
 import Cleap.Meta.Ext
+library_module generator
 
 /-!
 # Cleap.Meta.Provider: a derived lemma has one provider (step E13.2)
