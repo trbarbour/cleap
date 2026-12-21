@@ -649,7 +649,10 @@ lambda group of a callee disagrees with the callee's definition, or cannot be re
 syntactic lambda there (J4: no summary is guessed). `tooManyAlternatives`: more choice
 assignments than the validator enumerates (J3). `unknownSupplyOwner`: a supply handed to a
 chosen function value that is built neither from a scope's supply nor from nothing (a projection
-of a parameter, say), named by the first local it mentions (step V20.0, W2). -/
+of a parameter, say), named by the first local it mentions (step V20.0, W2). `returnChainLimit`:
+the chain of returned functions `retCheck` follows is longer than its depth budget, at the callee
+where the budget ran out (an analysis limit, like `tooManyAlternatives`; not a finding that the
+callee returns no lambda; step V20.3, W10). -/
 inductive NoRecordCause where
   | noKey
   | unknownReceiver (binder : Option Name)
@@ -657,6 +660,7 @@ inductive NoRecordCause where
   | returnNotLambda (callee : Name)
   | tooManyAlternatives (count : Nat)
   | unknownSupplyOwner (binder : Option Name)
+  | returnChainLimit (callee : Name) (depth : Nat)
   deriving Inhabited, BEq, Repr
 
 /-- A cause, as one short line (the records pin family, step V19.1). -/
@@ -669,6 +673,7 @@ def NoRecordCause.text : NoRecordCause → String
   | .tooManyAlternatives n => s!"{n} choice assignments"
   | .unknownSupplyOwner none => "a supply whose owner is unknown"
   | .unknownSupplyOwner (some x) => s!"a supply whose owner is unknown, from `{x}`"
+  | .returnChainLimit c d => s!"a chain of returned functions longer than {d} links, at `{c}` (an analysis limit)"
 
 /-- A verdict of the validator or of the production checks. Step V19.1 (J1): three outcomes,
 validated (`accept`), failed validation (`refuse`), and no record (`noRecord`, with its typed
@@ -861,13 +866,16 @@ def liftedFunOf (c : Name) : MetaM (Option Cleap.Meta.LiftedFun) := do
   -- keyed by the source, which may be a skeleton: found by its lift
   return ((Cleap.Meta.liftedFunExt.getState (← getEnv)).toList.find? (·.2.lift == c)).map (·.2)
 
+/-- The links of a chain of returned functions `retCheck` follows past the first (step V20.3, W10). -/
+def retDepth : Nat := 8
+
 /-- **The callee's lambda group and the function it returns past it, from its definition (step
 V19.2, Fable's ruling P4).** `lf.groupArity` is lifter state, so it is checked against the lift's
 own definition: after its fuel (and its supply), exactly `groupArity` value binders, then either
 a supply binder (the returned lambda, merged into the telescope) or, through `let`s, a lambda whose
 first binder is a supply. The callee's record must be found by key with its current hash (V18.3):
 a stale or doubled record is a refusal. `none` when all hold. -/
-partial def retCheck (c : Name) (lf : Cleap.Meta.LiftedFun) (depth : Nat := 8) :
+partial def retCheck (c : Name) (lf : Cleap.Meta.LiftedFun) (depth : Nat := retDepth) :
     MetaM (Option NoRecordCause) := do
   let some ci := (← getEnv).find? c | return some (.arityUnverified c)
   let some v := ci.value? | return some (.arityUnverified c)
@@ -914,7 +922,9 @@ partial def retCheck (c : Name) (lf : Cleap.Meta.LiftedFun) (depth : Nat := 8) :
     peeled body
   let ok ← match shape with
     | .inl r => pure r
-    | .inr (c', lf') => if depth == 0 then pure (some (.returnNotLambda c)) else retCheck c' lf' (depth - 1)
+    | .inr (c', lf') =>
+      -- W10 (step V20.3): an exhausted budget is an analysis limit, not a non-lambda
+      if depth == 0 then pure (some (.returnChainLimit c' retDepth)) else retCheck c' lf' (depth - 1)
   if ok.isSome then return ok
   if !lf.supply then return none
   match ← findRecord (bodyDeclOf (← getEnv) c.getPrefix) with
