@@ -714,14 +714,40 @@ An entry is a **delegation** (G5: the subregion `path ++ s` is handed to a calle
 Step V12's `CallSites` is derived (`Summary.callSites`). Identities are paths: a callee's entries,
 once its summary is placed under a delegation, extend the delegation's identity (`instantiate`). -/
 
+/-- **What a function value with no name of its own is (step V19.2, doc/TASK-V19.md J2–J5)**,
+found from the body alone: a lifted lambda of the unit (`lam i`, numbered in reading order, D27),
+the function a lifted function returns past its lambda group (`ret callee`, J4), a function-valued
+parameter (`param k`), a pattern-bound function value under a contract supplied at the use
+(`contract x`, J5), or a choice between two of these at the choice's own identifier digit
+(`choice n a b`, J3). Binary and directly recursive, so equality is decidable. -/
+inductive FnBase where
+  | lam (i : Nat)
+  | ret (callee : String)
+  | param (k : String)
+  | contract (binder : String)
+  | choice (site : Nat) (a b : FnBase)
+  deriving DecidableEq, Repr
+
+/-- **A function value applied at one of its arrows (Fable's ruling on V19, P2).** A lifted value
+of `k` arrows takes one supply per arrow (D27); `arrow` says which of them a use is handed to
+(`let g := f a; g b` hands `b`'s supply to arrow 1 of `f`). -/
+structure FnRef where
+  base : FnBase
+  arrow : Nat
+  deriving DecidableEq, Repr
+
 /-- Who receives a delegated subregion: the recursion's own level, a named function with a summary
-of its own, or a higher-order argument, whose summary is supplied where it is instantiated (G7). -/
+of its own, or a higher-order argument, whose summary is supplied where it is instantiated (G7);
+from step V19.2 also a function value with no name of its own (`value`, a typed `FnRef`: distinct
+by construction from every name and from every `rebasedName`, so no rendering is needed). -/
 inductive Callee where
   | self
   | fn (name : String)
   | param (name : String)
   /-- A higher-order argument already instantiated: its supplied summary follows in the summary. -/
   | resolved (name : String)
+  /-- A function value with no name of its own (step V19.2). -/
+  | value (r : FnRef)
   deriving DecidableEq, Repr
 
 /-- Delegation or local allocation (G5). -/
@@ -907,7 +933,7 @@ supplied summary must already have been instantiated, so it is never known here.
 def calleeKnown (env : SumEnv) : UseKind → Bool
   | .alloc | .delegate .self | .delegate (.resolved _) => true
   | .delegate (.fn g) => env.any (·.1 == .fn g)
-  | .delegate (.param _) => false
+  | .delegate (.param _) | .delegate (.value _) => false
 
 /-- One entry, instantiated: a delegation to a named function or a higher-order argument is
 followed by the callee's entries, their identities extending the delegation's (a named callee's
@@ -944,6 +970,9 @@ def instUse (env : SumEnv) (u : Use) : Except String Summary :=
             summary here ({repr v.kind})"
         | none => .ok ({ u with kind := .delegate (.resolved k) } ::
             cs.map fun v => { v with ident := u.ident ++ v.ident })
+  | .delegate (.value r) =>
+    .error s!"the function value {repr r} has no summary here: the record-guided validator \
+      checks it in its own scope (step V19.2)"
 
 /-- **G7. Instantiation**: each entry instantiated, then the identity check on the result. -/
 def instantiate (env : SumEnv) (sum : Summary) : Except String Summary := do
@@ -2340,6 +2369,7 @@ theorem instUse_spec {env : SumEnv} {u : Use} {part : Summary} (h : instUse env 
           · obtain ⟨v, hv, rfl⟩ := List.mem_map.mp hw
             have := List.find?_eq_none.mp hreach v hv
             exact .inr ⟨by rw [hk]; nofun, by simpa using this⟩
+  · cases h
 
 /-- **F1, the coarse lemma (V16.1).** What an instantiation covers at a supply is exactly what the
 summary it instantiates covers: a delegation covers its whole region, and every entry a callee
@@ -3626,6 +3656,7 @@ def kindText : UseKind → String
   | .delegate (.fn n) => s!"`{n}`"
   | .delegate (.param n) => s!"parameter `{n}`"
   | .delegate (.resolved n) => s!"resolved `{n}`"
+  | .delegate (.value r) => s!"function value {repr r}"
 
 /-- A summary's uses, for messages: subregion and receiver, identities left out. -/
 def usesText (s : Summary) : String :=
@@ -3696,6 +3727,91 @@ theorem validate_sound {r : Record} {occs : List Occ} (h : validate r occs = non
       ok_of_toBool h5⟩
 
 end V18
+
+/-! ## Step V19: function values with no name of their own (doc/TASK-V19.md)
+
+**J3, a choice between functions.** A use handed to a choice `choice n a b` is a use of exactly
+one alternative. The validator validates the body once per assignment of alternatives to the
+choices it names and accepts only if every assignment passes (Fable's ruling on V19, P5): the
+union is never bound, since both alternatives sit at the same path and would refuse each other. -/
+
+section V19
+
+/-- An assignment of alternatives to choices, by identifier digit: `true` the first. -/
+abbrev Assignment := List (Nat × Bool)
+
+/-- The choices a reference names, by digit. -/
+def FnBase.choices : FnBase → List Nat
+  | .choice n a b => n :: (a.choices ++ b.choices)
+  | _ => []
+
+/-- A reference under an assignment: each assigned choice replaced by its alternative. -/
+def FnBase.assign (σ : Assignment) : FnBase → FnBase
+  | .choice n a b => match σ.lookup n with
+    | some true => a.assign σ
+    | some false => b.assign σ
+    | none => .choice n (a.assign σ) (b.assign σ)
+  | x => x
+
+/-- A use's kind under an assignment. -/
+def UseKind.assign (σ : Assignment) : UseKind → UseKind
+  | .delegate (.value r) => .delegate (.value { r with base := r.base.assign σ })
+  | k => k
+
+/-- The choices a use's receiver names. -/
+def UseKind.choices : UseKind → List Nat
+  | .delegate (.value r) => r.base.choices
+  | _ => []
+
+def Use.assign (σ : Assignment) (u : Use) : Use := { u with kind := u.kind.assign σ }
+def Occ.assign (σ : Assignment) (o : Occ) : Occ := { o with kind := o.kind.assign σ }
+def Record.assign (σ : Assignment) (r : Record) : Record :=
+  { unit := r.unit.map (·.assign σ), lams := r.lams.map fun (i, s) => (i, s.map (·.assign σ)) }
+
+/-- An occurrence as a use (its identity is irrelevant to the choices it names). -/
+def occUse (o : Occ) : Use := { ident := [], path := o.path, kind := o.kind }
+
+/-- Every assignment of the digits `ns`. -/
+def assignments : List Nat → List Assignment
+  | [] => [[]]
+  | n :: ns => (assignments ns).flatMap fun σ => [(n, true) :: σ, (n, false) :: σ]
+
+/-- The distinct choices named by `us`. -/
+def choiceSitesOf (us : List Use) : List Nat := (us.flatMap (·.kind.choices)).eraseDups
+
+/-- How many assignments the validator would enumerate. -/
+def choiceCount (us : List Use) : Nat := 2 ^ (choiceSitesOf us).length
+
+/-- The assignments to enumerate, or `none` past 16 (then: no record, J3). -/
+def choiceAssignments (us : List Use) : Option (List Assignment) :=
+  if choiceCount us ≤ 16 then some (assignments (choiceSitesOf us)) else none
+
+theorem sum_map_two {α : Type} : ∀ l : List α, (l.map fun _ => 2).sum = 2 * l.length
+  | [] => rfl
+  | _ :: l => by simp only [List.map_cons, List.sum_cons, sum_map_two l, List.length_cons]; omega
+
+theorem length_assignments : ∀ ns : List Nat, (assignments ns).length = 2 ^ ns.length
+  | [] => rfl
+  | n :: ns => by
+    simp only [assignments, List.length_flatMap, List.length_cons, List.length_nil]
+    rw [sum_map_two, length_assignments ns, Nat.pow_succ, Nat.mul_comm]
+
+/-- Under an assignment that decides every choice a reference names, no choice is left. -/
+theorem choices_assign_nil {σ : Assignment} : ∀ {b : FnBase},
+    (∀ n ∈ b.choices, (σ.lookup n).isSome) → (b.assign σ).choices = []
+  | .lam _, _ | .ret _, _ | .param _, _ | .contract _, _ => rfl
+  | .choice n a b, h => by
+    have hn := h n (List.mem_cons_self ..)
+    have ha : ∀ m ∈ a.choices, (σ.lookup m).isSome := fun m hm =>
+      h m (List.mem_cons_of_mem _ (List.mem_append_left _ hm))
+    have hb : ∀ m ∈ b.choices, (σ.lookup m).isSome := fun m hm =>
+      h m (List.mem_cons_of_mem _ (List.mem_append_right _ hm))
+    simp only [FnBase.assign]
+    match hσ : σ.lookup n, hn with
+    | some true, _ => exact choices_assign_nil ha
+    | some false, _ => exact choices_assign_nil hb
+
+end V19
 
 end Regions
 
