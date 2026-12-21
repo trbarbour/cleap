@@ -43,7 +43,8 @@ jobs:
     # A near-full rebuild (a PR that changes a low-level module and starts before main's
     # newest Lake cache is saved) took 21 minutes on 19 December and grows with each brief;
     # 30 cut such runs off. 90 since I6 (doc/TASK-I6.md C1): the Lake store starts cold, and a cold
-    # build of the whole tree on two cores is near 60 minutes; 90 still stops a build that hangs.
+    # build of the whole tree was near 60 minutes on two cores (the private repository's runners; 4 vCPU since it
+    # went public); 90 still stops a build that hangs.
     timeout-minutes: 90
     outputs:
       store: ${{ steps.keys.outputs.store }}

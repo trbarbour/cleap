@@ -23,7 +23,7 @@
 | T1 | `scripts/integrate.py candidate-history --since 2026-12-20T00:00Z --until 2026-12-21T00:00Z`: 0 of 46 admitted, each with every reason (§3). 271 is refused as workflow code, and so is 273 (pair #273 + #254 on 21 December). By the import graph, 273 is not near the root. |
 | T2 | Not run yet. It needs two ready changes that B2 admits, and Tim's yes to the candidate branch (§7). |
 | T3 | Self-test: a candidate with a red check is discarded (B7), also while other checks still run. Each change then goes through the usual queue alone. A live red candidate waits on T2's permission. |
-| T4 | Self-test: if either head moves during the run, the candidate is discarded and nothing lands, even when the tip is green. The landing push is a fast-forward of the recorded tip after a final recheck. |
+| T4 | Self-test: if either head moves during the run, the candidate is discarded and nothing lands, even when the tip is green. The landing (since `main`'s protection, a merge of the candidate's pull request with its head pinned to the recorded tip; first, a fast-forward push) comes after a final recheck. |
 
 ## 3. What B2 refused, and whether it was right
 
@@ -75,11 +75,11 @@ Add after step 5 of "Pull request integration":
 >      - two changes that touch a common file;
 >      - a change that touches a module importing one the other changes.
 >    - The candidate is the recorded `main` with each head merged in order. The integrator reads its combined diff, then its gates run on a draft PR from branch `claude/candidate-A-B`.
->    - If every check on the tip is green and `main`, both heads and the tip are unchanged at a final recheck, `main` is fast-forwarded to the tip in one push. Both PRs then show as merged.
+>    - If every check on the tip is green and `main`, both heads and the tip are unchanged at a final recheck, the candidate's pull request is merged with its head pinned to the tip; the merge commit has the tip's tree and the recorded `main` as first parent. Both PRs then show as merged.
 >    - Otherwise the candidate is discarded and each PR is integrated alone as above.
 >    - The trial ends after five candidates, at the first missed check, or at the first tail wait worse than serial.
 
-This text needs two things from Tim: confirmation of the class definitions above, and permission to push `claude/candidate-*` and to fast-forward `main` by push.
+This text needs two things from Tim: confirmation of the class definitions above, and permission to push `claude/candidate-*` (given once, for the T2 dry run, on 21 December).
 
 ## 6. I8.5: GitHub's merge queue (B11), described, nothing changed
 
@@ -87,7 +87,7 @@ This text needs two things from Tim: confirmation of the class definitions above
 
 **What the workflow needs:**
 - a `merge_group` trigger on `ci.yml`, beside `pull_request`, with the required check (`all green`) reported on the queue's commits;
-- the queue enabled by a branch rule (ruleset) on `main` that requires that check (`main` has no protection today);
+- the queue enabled by a branch rule (ruleset) on `main` that requires that check (`main` has been protected since 21 December, with `all green` required: the queue would add itself to that rule);
 - store keys for the queue's refs: the queue tests temporary branches (`gh-readonly-queue/main/...`), so the build job would look up the published store for the queue base's tree (`HEAD^1`) as for a PR, and save under a queue key. The published-store admission rule (CB2, head landed) holds unchanged, because the queue's commit becomes `main` when it lands.
 
 **What moving to an organization involves** (GitHub's page on transferring a repository):
@@ -102,7 +102,7 @@ This text needs two things from Tim: confirmation of the class definitions above
 
 ## 7. Decisions and departures
 
-- **Gates through a draft PR** (not a manual dispatch): the run gets pull_request semantics with no workflow change. It restores the store published for `main`'s tree, and after a fast-forward landing, `main`'s push run finds the candidate's own published store. Fable accepted it (ruling 4): `main` only moves forward, so an unchanged `main` at landing means the run's test merge had the tip's tree.
+- **Gates through a draft PR** (not a manual dispatch): the run gets pull_request semantics with no workflow change. It restores the store published for `main`'s tree, and after a landing, `main`'s push run finds the candidate's own published store. Fable accepted it (ruling 4): `main` only moves forward, so an unchanged `main` at landing means the run's test merge had the tip's tree.
 - **Deterministic tip:** the merges carry `main`'s commit date and one identity, so the same three revisions always give the same tip. The integrator reads `git diff main tip` and passes `--read TIP`. The read is logged, and the script checks that the combined diff's paths are exactly the union of the two changes' paths.
 - **Branch `claude/candidate-A-B`:** outside this thread's push rule. Tim confirms before the first push (Fable's ruling 4).
 - **Near the root = a rebuild set of at least 250 modules**, on the candidate tip's import graph (I9's threshold and script). No definition existed.
@@ -112,5 +112,5 @@ This text needs two things from Tim: confirmation of the class definitions above
 ## 8. For Tim
 
 1. **For information:** B2 as written admitted none of 52 pairs across 20 and 21 December. Even without its classes, only 2 of 46 code pairs would have passed the overlap, near-root and dependence rules. The trial's yield depends on I9's layout, and five candidates may be slow to arrive.
-2. **To confirm:** the class definitions in §5, and the push of `claude/candidate-*` branches for the dry run (the decision card in the thread).
+2. **To confirm:** the class definitions in §5. (The push of a `claude/candidate-*` branch: Tim allowed one, for the T2 dry run, on 21 December.)
 3. **Recommendation on B11:** don't move to an organization for the merge queue yet (§6).

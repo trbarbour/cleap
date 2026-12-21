@@ -76,7 +76,8 @@ script on a real ready change) comes with the first round it moves.
 
 ## 4. For Tim (information, no decision needed)
 
-- `main` has no branch protection, so `all green` is required by the procedure and the script, not by GitHub. A
-  protection rule would need the documentation fast path handled (docs-only PRs get no CI run).
+- `main` had no branch protection when this was written, so `all green` was required by the procedure and the script only.
+  Amended 21 December: Tim has since protected `main` (a pull request is required; `all green` is the one required check;
+  "up to date" is not required, so the I7 refresh rule stands; force pushes and deletion are blocked; bypass is allowed).
 - The per-landing wait for `main`'s run (about 14 minutes, `doc/integration/PLAN.md`) goes once a published store
   exists for the new base; the first landing after PR 279 is the first that can show it (T3).
