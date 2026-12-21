@@ -582,7 +582,8 @@ def runGraphJoint (q : Name) (named : List (Name × Nat)) (src : Expr) : TermEla
   -- claims stay over the joint form `q.graph`, labelled so.
   let (vars, _, input, _) ← userPieces pubs named
   let env ← jointEnv pubs vars
-  let privNames := (← leadingUnknowns q).toList.drop m
+  -- Step G10.2: every leading binding's name (a shared choice included), after the public ones.
+  let privNames := (← leadingBinders q).toList.drop m
   let privName := privNames.head?.map (·.eraseMacroScopes) |>.getD `y
   -- Step G9.1: the joint route passes every private binder's name (nested existentials, D1).
   let iffR ← emitGraphIff graphCmd q (.joint m privs) vars input env (← bodyResTy q) privName
