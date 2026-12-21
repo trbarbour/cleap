@@ -269,8 +269,9 @@ def runTable (q : Name) (rules : Array Name) (sup? : Option (Term × Term × Opt
     let shape ← instantiateMVars (← Term.elabTerm (← `(Cleap.Bridge.ValRule.readsImage ($(id `negQuery)).body)) none)
     unless (← withTransparency .all (whnf shape)).isConstOf ``Bool.true do
       valueNote := some m!"value rules: {valueRules} read the result through the image of the \
-        private unknown (`let y := free; guards; R`, with R the unknown, a public variable, zero or \
-        a successor of such); the body of `{q}` has another shape, so they certify no value here"
+        private unknown (`let y := free; guards; R`, with R the unknown, a public variable, zero, \
+        a successor of such, or such plus a public variable; or, with no private unknown, R alone); \
+        the body of `{q}` has another shape, so they certify no value here"
   addGenDefT tableCmd (q ++ `negTable)
     (← `(Cleap.Bridge.NegTable.Table Cleap.Bridge.ValRule.libXV.Root))
     (← `(⟨[$ctors,*], by decide⟩)) (bundle := true)
@@ -321,8 +322,8 @@ def runTable (q : Name) (rules : Array Name) (sup? : Option (Term × Term × Opt
   let added := (tableNames q ++ (if rc.kind matches .selection then selectionNames q else [])).filter
     env.contains
   let witLine : MessageData := if lawApplies then
-      m!"witness: {q ++ `witness?}, generated from the source's selection law (the lower endpoint of \
-        the private unknown's interval, checked), passed to {q ++ `replyAny} after a supplied one; \
+      m!"witness: {q ++ `witness?}, generated from the source's selection law (the result at the lower \
+        endpoint of the private unknown's interval, checked), passed to {q ++ `replyAny} after a supplied one; \
         {q ++ `witness?_complete}: at a total input it returns nothing exactly when there is no result"
     else
       m!"witness: {q ++ `witness?}, from the source's selection law, which does not apply to this body \
@@ -690,6 +691,61 @@ def readAnyStatus (e : Expr) : MetaM (Option (AnyStatus (CertX ⊕ ValCert) (Roo
   if n == s ++ `notTotal then return some .notTotal
   return none
 
+/-- An atom at an environment read off a term, by reduction: its syntax and its data (M4.1). -/
+def readAtomAt (e : Expr) : MetaM (Option (Term × Cleap.Bridge.ValRule.AtomAt)) := do
+  let e ← withTransparency .all (whnf e)
+  unless e.isAppOfArity ``Cleap.Bridge.ValRule.AtomAt.mk 3 do return none
+  let args := e.getAppArgs
+  let r ← withTransparency .all (whnf args[0]!)
+  let rel? : Option Cleap.Source.Rel :=
+    if r.isConstOf ``Cleap.Source.Rel.le then some .le
+    else if r.isConstOf ``Cleap.Source.Rel.eq then some .eq else none
+  let some rel := rel? | return none
+  let readTerm (p : Expr) : MetaM (Option (Int × Option Nat)) := do
+    let p ← withTransparency .all (whnf p)
+    unless p.isAppOfArity ``Prod.mk 4 do return none
+    let some c ← readInt p.appFn!.appArg! | return none
+    let o ← withTransparency .all (whnf p.appArg!)
+    if o.isAppOfArity ``Option.none 1 then return some (c, none)
+    if o.isAppOfArity ``Option.some 2 then return (← readNat o.appArg!).map fun n => (c, some n)
+    return none
+  let some ts ← readList readTerm readDepth args[1]! | return none
+  let some k ← readInt args[2]! | return none
+  let relT ← match rel with
+    | .le => `(Cleap.Source.Rel.le)
+    | .eq => `(Cleap.Source.Rel.eq)
+  let tsT ← ts.mapM fun (c, o) => match o with
+    | some n => `(($(intStx c), some $(Syntax.mkNumLit (toString n))))
+    | none => `(($(intStx c), none))
+  return some (← `(Cleap.Bridge.ValRule.AtomAt.mk $relT [$(tsT.toArray),*] $(intStx k)), ⟨rel, ts, k⟩)
+
+/-- The reason of a value exclusion read off a term, by reduction: its syntax and its text, from the
+templates `Cleap.Bridge.ValRule.Reason.render` uses (step M4.1, X2, X3). -/
+def readReason (e : Expr) : MetaM (Option (Term × String)) := do
+  let e ← withTransparency .all (whnf e)
+  let some n := e.getAppFn.constName? | return none
+  let args := e.getAppArgs
+  let r := ``Cleap.Bridge.ValRule.Reason
+  if n == r ++ `noPreimage then
+    let w ← withTransparency .all (whnf args[1]!)
+    if w.isAppOfArity ``Cleap.Bridge.ValRule.OutWhy.below 1 then
+      let some k ← readNat w.appArg! | return none
+      return some (← `(Cleap.Bridge.ValRule.Reason.noPreimage
+        (Cleap.Bridge.ValRule.OutWhy.below $(Syntax.mkNumLit (toString k)))),
+        Cleap.Bridge.ValRule.textBelow k)
+    if w.isAppOfArity ``Cleap.Bridge.ValRule.OutWhy.only 2 then
+      let some (vT, vTxt) ← readVal readDepth w.appArg! | return none
+      return some (← `(Cleap.Bridge.ValRule.Reason.noPreimage (Cleap.Bridge.ValRule.OutWhy.only $vT)),
+        Cleap.Bridge.ValRule.textOnly vTxt)
+    return none
+  if n == r ++ `preimageFails then
+    let some (uT, uTxt) ← readVal readDepth args[1]! | return none
+    let some g ← readNat args[2]! | return none
+    let some (aT, a) ← readAtomAt args[3]! | return none
+    return some (← `(Cleap.Bridge.ValRule.Reason.preimageFails $uT $(Syntax.mkNumLit (toString g)) $aT),
+      Cleap.Bridge.ValRule.textFails uTxt g a.render)
+  return none
+
 /-- `#logic_neg_show e`, for an answer `e`. -/
 syntax (name := logicNegShow) "#logic_neg_show " term : command
 
@@ -705,7 +761,7 @@ inductive ReadStatus where
   let e : Term := ⟨stx[1]⟩
   Cleap.Meta.Atomic.atomically do
     -- The reported round's index, the table's roots and the status, read off the answer.
-    let (j?, names?, st?) ← Command.liftTermElabM do
+    let (j?, names?, st?, reason?) ← Command.liftTermElabM do
       let a ← Term.withoutErrToSorry do
         let a ← Term.elabTerm e none
         Term.synthesizeSyntheticMVarsNoPostponing
@@ -726,9 +782,18 @@ inductive ReadStatus where
       let names? ← readList readRoot readDepth (← mkAppM ``Cleap.Bridge.NegTable.Table.names #[tbl])
       let stE ← mkAppM ``Cleap.Bridge.NegTable.OutcomeG.status
         #[← mkAppM ``Cleap.Bridge.NegTable.AnswerG.outcome #[a]]
-      let st? : Option ReadStatus ← if isValue then pure ((← readStatus stE).map .value)
-        else pure ((← readAnyStatus stE).map .any)
-      return (j?, names?, st?)
+      let st? : Option ReadStatus ← if isValue then pure ((← readStatus stE).map ReadStatus.value)
+        else pure ((← readAnyStatus stE).map ReadStatus.any)
+      -- Step M4.1 (X2, X3): a value excluded by a value rule shows its reason, read from the
+      -- evidence by the rules' own reader.
+      let reason? : Option (Term × String) ← match st? with
+        | some (ReadStatus.value (.certified (.inr _) _)) => do
+          let rE ← mkAppM ``Cleap.Bridge.ValRule.outcomeReason
+            #[← mkAppM ``Cleap.Bridge.NegTable.AnswerG.outcome #[a]]
+          let rE ← withTransparency .all (whnf rE)
+          if rE.isAppOfArity ``Option.some 2 then readReason rE.appArg! else pure none
+        | _ => pure none
+      return (j?, names?, st?, reason?)
     let some j := j? | throwError m!"{showCmd}: the report's round index does not reduce to a numeral"
     let some names := names? | throwError m!"{showCmd}: the table's roots do not reduce"
     let some st := st? | throwError m!"{showCmd}: the status does not reduce"
@@ -749,10 +814,15 @@ inductive ReadStatus where
         cuts? := some txt
         break
     let some cuts := cuts? | throwError m!"{showCmd}: the cuts do not reduce"
+    let mut reasonTxt := ""
+    if let some (rT, rTxt) := reason? then
+      unless ← kernelDecides (← `(Cleap.Bridge.ValRule.outcomeReason ($e).outcome = some $rT)) do
+        throwError m!"{showCmd}: the kernel does not confirm the reason read by reduction"
+      reasonTxt := s!"\nreason: {rTxt}"
     let txt := match (st : ReadStatus) with
       | .value s => s.render Cleap.Bridge.ValRule.libXV names
       | .any s => s.render Cleap.Bridge.ValRule.libXV names Prod.snd
-    logInfo m!"{txt}\ncuts of the round, beside the outcome: {cuts}"
+    logInfo m!"{txt}{reasonTxt}\ncuts of the round, beside the outcome: {cuts}"
 
 /-! ## A5.1: the published rule inventory (Z1)
 

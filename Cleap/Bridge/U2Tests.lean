@@ -42,6 +42,7 @@ info: #logic_graph Cleap.Bridge.U2Tests.ms: public input x : N; private unknowns
 observation: the result, of type N
 ms.graph: the graph, relating each public input to the results it admits
 ms.graph_iff: at the input x, the number v is in the graph exactly when x ≤ v ∧ v ≤ 3 (on numbers: the private unknown is the result, removed by the one-point rule)
+ms.exists_iff: at the input x, a result exists exactly when x ≤ 3 (the selection law: the guards at the lower endpoint of the private unknown's interval); ms.endpoint_mem: there the result x is one
 -/
 #guard_msgs in #logic_graph ms public x
 
@@ -121,6 +122,7 @@ info: #logic_graph Cleap.Bridge.U2Tests.onlyPriv: public input x : N; private un
 observation: the result, of type N
 onlyPriv.graph: the graph, relating each public input to the results it admits
 onlyPriv.graph_iff: at the input x, the number v is in the graph exactly when True (on numbers: the private unknown is the result, removed by the one-point rule)
+onlyPriv.exists_iff: at the input x, a result exists at every input (no guard bounds the private unknown from above); onlyPriv.endpoint_mem: there the result 0 is one
 -/
 #guard_msgs in #logic_graph onlyPriv public x
 
@@ -185,6 +187,7 @@ info: #logic_graph Cleap.Bridge.U2Tests.succPriv: public input x : N; private un
 observation: the result, of type N
 succPriv.graph: the graph, relating each public input to the results it admits
 succPriv.graph_iff: at the input x, the number v is in the graph exactly when 1 ≤ v ∧ x ≤ v - 1 (on numbers: the result is the private unknown plus 1, removed by the shift law; the lower bound 1 ≤ v is part of the graph)
+succPriv.exists_iff: at the input x, a result exists at every input (no guard bounds the private unknown from above); succPriv.endpoint_mem: there the result x + 1 is one
 -/
 #guard_msgs in #logic_graph succPriv public x
 
@@ -295,7 +298,7 @@ example : type_of% @withChoice.soundAt = ∀ (x : Nat) (σ : Valuation) (v : Val
 @[logic] def regM : N := let x : N := free; let y : N := free; atom!(x ≤ y) &> atom!(y ≤ 4) &> y
 
 /--
-info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 12 declarations
+info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 15 declarations
 -/
 #guard_msgs in
 #e8_rollback command Cleap.Bridge.GraphGenPair.elabLogicGraph in
@@ -305,10 +308,13 @@ info: #logic_graph Cleap.Bridge.U2Tests.regM: public input x : N; private unknow
 observation: the result, of type N
 regM.graph: the graph, relating each public input to the results it admits
 regM.graph_iff: at the input x, the number v is in the graph exactly when x ≤ v ∧ v ≤ 4 (on numbers: the private unknown is the result, removed by the one-point rule)
+regM.exists_iff: at the input x, a result exists exactly when x ≤ 4 (the selection law: the guards at the lower endpoint of the private unknown's interval); regM.endpoint_mem: there the result x is one
 ---
-info: registration: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: recorded 12, types 0, source 0, auxiliaries 0, known 0, remainder 0
+info: registration: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: recorded 14, types 0, source 0, auxiliaries 1, known 0, remainder 0
   recorded Cleap.Bridge.U2Tests.regM.T (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.U2Tests.regM.body (Cleap.Meta.generatedExt)
+  recorded Cleap.Bridge.U2Tests.regM.endpoint_mem (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.U2Tests.regM.exists_iff (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.U2Tests.regM.graph (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.U2Tests.regM.graph_iff (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.U2Tests.regM.opened (Cleap.Meta.generatedProofExt)
@@ -319,6 +325,7 @@ info: registration: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: recorded
   recorded Cleap.Bridge.U2Tests.regM.pubsTyped (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.U2Tests.regM.sel (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.U2Tests.regM.toRef_eq (Cleap.Meta.generatedProofExt)
+  auxiliary private _proof_<n> (tactic lemma of Cleap.Bridge.U2Tests.regM.exists_iff)
 -/
 #guard_msgs in
 #registration_check command Cleap.Bridge.GraphGenPair.elabLogicGraph in

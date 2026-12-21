@@ -149,6 +149,7 @@ info: #logic_graph Cleap.Bridge.M2Tests.betweenN7: public inputs lo : N, hi : N 
 observation: the result, of type N
 betweenN7.graph: the graph, relating each public input to the results it admits
 betweenN7.graph_iff: at the input lo, hi, the number v is in the graph exactly when lo ≤ v ∧ v ≤ hi (on numbers: the private unknown is the result, removed by the one-point rule)
+betweenN7.exists_iff: at the input lo, hi, a result exists exactly when lo ≤ hi (the selection law: the guards at the lower endpoint of the private unknown's interval); betweenN7.endpoint_mem: there the result lo is one
 -/
 #guard_msgs in
 #logic_graph betweenN7 public hi lo
@@ -224,37 +225,41 @@ example : True :=
 /-! ## T8: the replies, verbatim -/
 
 /--
-info: has a result: 1 (a witness generated from the source's selection law: the lower endpoint of the private unknown's interval; checked: a total value derived at the input)
+info: has a result: 1 (a witness generated from the source's selection law: the result at the lower endpoint of the private unknown's interval; checked: a total value derived at the input)
 cuts of the round, beside the outcome: none
 -/
 #guard_msgs in
 #logic_neg_show between.replyAny at13 full
 /--
 info: certified: this value is excluded, by the rule valueGuard (tree valueGuard; witnessed at the canonical valuation of the input)
+reason: the one preimage 0 of the private unknown fails guard 1: 1 - 0 ≤ 0 (the sum is 1) is false
 cuts of the round, beside the outcome: none
 -/
 #guard_msgs in
 #logic_neg_show between.reply at13v0 full
 /--
 info: certified: this value is excluded, by the rule valueGuard (tree valueGuard; witnessed at the canonical valuation of the input)
+reason: the one preimage 4 of the private unknown fails guard 2: 4 - 3 ≤ 0 (the sum is 1) is false
 cuts of the round, beside the outcome: none
 -/
 #guard_msgs in
 #logic_neg_show between.reply at13v4 full
 /--
-info: has a result: 2 (a witness generated from the source's selection law: the lower endpoint of the private unknown's interval; checked: a total value derived at the input)
+info: has a result: 2 (a witness generated from the source's selection law: the result at the lower endpoint of the private unknown's interval; checked: a total value derived at the input)
 cuts of the round, beside the outcome: none
 -/
 #guard_msgs in
 #logic_neg_show between.replyAny at22 full
 /--
 info: certified: this value is excluded, by the rule valueGuard (tree valueGuard; witnessed at the canonical valuation of the input)
+reason: the one preimage 1 of the private unknown fails guard 1: 2 - 1 ≤ 0 (the sum is 1) is false
 cuts of the round, beside the outcome: none
 -/
 #guard_msgs in
 #logic_neg_show between.reply at22v1 full
 /--
 info: certified: this value is excluded, by the rule valueGuard (tree valueGuard; witnessed at the canonical valuation of the input)
+reason: the one preimage 3 of the private unknown fails guard 2: 3 - 2 ≤ 0 (the sum is 1) is false
 cuts of the round, beside the outcome: none
 -/
 #guard_msgs in
@@ -284,7 +289,7 @@ cuts of the round, beside the outcome: budget cut at stage 0
   let lo : N := free; let hi : N := free; let y : N := free; atom!(lo ≤ y) &> atom!(y ≤ hi) &> y
 
 /--
-info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 10 declarations
+info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 12 declarations
 -/
 #guard_msgs in
 #e8_rollback command Cleap.Bridge.GraphGenPair.elabLogicGraph in
@@ -321,7 +326,7 @@ a table selects roots: subproofs come from the library's rules ([guardAtom,
  outsideImage]), enabled or not
 checker: the extended library's search, directed by the enabled roots in table order (step A4); exact for the table at an input where every enabled root's search is (guardAtom, guardProjAtom, guardProj, fail, guardJoint, letFree, valueGuard, outsideImage; freeN where every peeled body has at most two leading atoms, step A5); a reply names the enabled searches not exact at its input
 read from the graph's record: the selection Cleap.Bridge.M2Tests.regS.pubs and the opened body Cleap.Bridge.M2Tests.regS.body (the query is built from them, NegQuery.ofNumSel: each public value on its root, the environment the positive side's)
-witness: Cleap.Bridge.M2Tests.regS.witness?, generated from the source's selection law (the lower endpoint of the private unknown's interval, checked), passed to Cleap.Bridge.M2Tests.regS.replyAny after a supplied one; Cleap.Bridge.M2Tests.regS.witness?_complete: at a total input it returns nothing exactly when there is no result
+witness: Cleap.Bridge.M2Tests.regS.witness?, generated from the source's selection law (the result at the lower endpoint of the private unknown's interval, checked), passed to Cleap.Bridge.M2Tests.regS.replyAny after a supplied one; Cleap.Bridge.M2Tests.regS.witness?_complete: at a total input it returns nothing exactly when there is no result
 claims: Cleap.Bridge.M2Tests.regS.negSound (negSound), Cleap.Bridge.M2Tests.regS.negCoversRules (coversRules), registered against Cleap.Bridge.M2Tests.regS.negSpec, about the run Cleap.Bridge.M2Tests.regS.negRun; refComplete is not registered (not proved for this table)
 added: [Cleap.Bridge.M2Tests.regS.negChecker,
  Cleap.Bridge.M2Tests.regS.negQuery,
@@ -358,7 +363,7 @@ info: registration: command `Cleap.Bridge.NegTableGen.elabLogicNegTable`: record
 #registration_check command Cleap.Bridge.NegTableGen.elabLogicNegTable in
 #logic_neg_table regS rules [letFree]
 
-/-- info: client view of `Cleap.Bridge.M2Client.between`: exactly the 32 expected lines -/
+/-- info: client view of `Cleap.Bridge.M2Client.between`: exactly the 34 expected lines -/
 #guard_msgs in
 #client_expect Cleap.Bridge.M2Client.between [
   "decl Cleap.Bridge.M2Client.between.body by `#logic_graph`",
@@ -366,6 +371,8 @@ info: registration: command `Cleap.Bridge.NegTableGen.elabLogicNegTable`: record
   "decl Cleap.Bridge.M2Client.between.cmpF by `#logic_graph_covers`",
   "decl Cleap.Bridge.M2Client.between.coversAt by `#logic_graph_covers`",
   "decl Cleap.Bridge.M2Client.between.coversAtRead by `#logic_graph_covers`",
+  "decl Cleap.Bridge.M2Client.between.endpoint_mem by `#logic_graph`",
+  "decl Cleap.Bridge.M2Client.between.exists_iff by `#logic_graph`",
   "decl Cleap.Bridge.M2Client.between.graph by `#logic_graph`",
   "decl Cleap.Bridge.M2Client.between.graphCovers by `#logic_graph_covers`",
   "decl Cleap.Bridge.M2Client.between.graphSound by `#logic_graph_sound`",

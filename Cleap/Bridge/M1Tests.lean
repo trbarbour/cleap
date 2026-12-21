@@ -150,6 +150,7 @@ theorem zero_no_answers :
 
 /--
 info: certified: this value is excluded, by the rule valueGuard (tree valueGuard; witnessed at the canonical valuation of the input)
+reason: the one preimage 4 of the private unknown fails guard 2: 4 - 3 ≤ 0 (the sum is 1) is false
 cuts of the round, beside the outcome: none
 -/
 #guard_msgs in
@@ -168,6 +169,7 @@ cuts of the round, beside the outcome: none
 #logic_neg_show bounded.replyAny at4 full
 /--
 info: certified: this value is excluded, by the rule valueGuard (tree valueGuard; witnessed at the canonical valuation of the input)
+reason: the one preimage 2 of the private unknown fails guard 1: 3 - 2 ≤ 0 (the sum is 1) is false
 cuts of the round, beside the outcome: none
 -/
 #guard_msgs in
@@ -290,7 +292,7 @@ error: #logic_neg_table: `Cleap.Bridge.M1Tests.regB` has no graph: run `#logic_g
 #logic_neg_table regB rules [letFree]
 
 /--
-info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 12 declarations
+info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 15 declarations
 -/
 #guard_msgs in
 #e8_rollback command Cleap.Bridge.GraphGenPair.elabLogicGraph in
@@ -327,7 +329,7 @@ a table selects roots: subproofs come from the library's rules ([guardAtom,
  outsideImage]), enabled or not
 checker: the extended library's search, directed by the enabled roots in table order (step A4); exact for the table at an input where every enabled root's search is (guardAtom, guardProjAtom, guardProj, fail, guardJoint, letFree, valueGuard, outsideImage; freeN where every peeled body has at most two leading atoms, step A5); a reply names the enabled searches not exact at its input
 read from the graph's record: the selection Cleap.Bridge.M1Tests.regB.pubs and the opened body Cleap.Bridge.M1Tests.regB.body (the query is built from them, NegQuery.ofNumSel: each public value on its root, the environment the positive side's)
-witness: Cleap.Bridge.M1Tests.regB.witness?, generated from the source's selection law (the lower endpoint of the private unknown's interval, checked), passed to Cleap.Bridge.M1Tests.regB.replyAny after a supplied one; Cleap.Bridge.M1Tests.regB.witness?_complete: at a total input it returns nothing exactly when there is no result
+witness: Cleap.Bridge.M1Tests.regB.witness?, generated from the source's selection law (the result at the lower endpoint of the private unknown's interval, checked), passed to Cleap.Bridge.M1Tests.regB.replyAny after a supplied one; Cleap.Bridge.M1Tests.regB.witness?_complete: at a total input it returns nothing exactly when there is no result
 claims: Cleap.Bridge.M1Tests.regB.negSound (negSound), Cleap.Bridge.M1Tests.regB.negCoversRules (coversRules), registered against Cleap.Bridge.M1Tests.regB.negSpec, about the run Cleap.Bridge.M1Tests.regB.negRun; refComplete is not registered (not proved for this table)
 added: [Cleap.Bridge.M1Tests.regB.negChecker,
  Cleap.Bridge.M1Tests.regB.negQuery,
@@ -364,7 +366,7 @@ info: registration: command `Cleap.Bridge.NegTableGen.elabLogicNegTable`: record
 #registration_check command Cleap.Bridge.NegTableGen.elabLogicNegTable in
 #logic_neg_table regB rules [letFree]
 
-/-- info: client view of `Cleap.Bridge.M1Client.bounded`: exactly the 34 expected lines -/
+/-- info: client view of `Cleap.Bridge.M1Client.bounded`: exactly the 36 expected lines -/
 #guard_msgs in
 #client_expect Cleap.Bridge.M1Client.bounded [
   "decl Cleap.Bridge.M1Client.bounded.body by `#logic_graph`",
@@ -372,6 +374,8 @@ info: registration: command `Cleap.Bridge.NegTableGen.elabLogicNegTable`: record
   "decl Cleap.Bridge.M1Client.bounded.cmpF by `#logic_graph_covers`",
   "decl Cleap.Bridge.M1Client.bounded.coversAt by `#logic_graph_covers`",
   "decl Cleap.Bridge.M1Client.bounded.coversAtRead by `#logic_graph_covers`",
+  "decl Cleap.Bridge.M1Client.bounded.endpoint_mem by `#logic_graph`",
+  "decl Cleap.Bridge.M1Client.bounded.exists_iff by `#logic_graph`",
   "decl Cleap.Bridge.M1Client.bounded.graph by `#logic_graph`",
   "decl Cleap.Bridge.M1Client.bounded.graphCovers by `#logic_graph_covers`",
   "decl Cleap.Bridge.M1Client.bounded.graphSound by `#logic_graph_sound`",

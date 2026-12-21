@@ -52,7 +52,7 @@ info: #logic_graph Cleap.Bridge.G1Query.dblFree: 1 public binder(s), in source o
   x: leading unknown 0, root [0]
 private leading unknowns: []
 names: read off the binders of `LogicSkel.Cleap.Bridge.G1Query.dblFree`, as the elaborator recorded them; positions and roots are checked by the kernel (`Cleap.Bridge.G1Query.dblFree.opened`, `Cleap.Bridge.G1Query.dblFree.pubsTyped`)
-Cleap.Bridge.G1Query.dblFree.graph_iff: not generated: the body is not a guard of atoms over the public input with a result built from it (a result that is not built from the inputs (`recNat`)); the claims stay over the source term
+Cleap.Bridge.G1Query.dblFree.graph_iff: not generated: the body is not a guard of atoms over the public input with a result built from it (a recursion other than addition (`recNat` whose step is not the successor of the recursive result)); the claims stay over the source term
 added: [Cleap.Bridge.G1Query.dblFree.pubs,
  Cleap.Bridge.G1Query.dblFree.sel,
  Cleap.Bridge.G1Query.dblFree.body,
