@@ -35,7 +35,7 @@ namespace Cleap.Bridge.R3Tests
 value*: neither reply says "no result". -/
 theorem t1_at2 : (bounded.replyAny at2 full).outcome.status = .hasResult (.ofNat 2) .supplied ∧
     (bounded.reply at2v4 full).outcome.status = .certified (.inr .valueGuard) .notAsked ∧
-    libAV.scope (.inr .valueGuard) = .valueExcluded := by
+    libXV.scope (.inr .valueGuard) = .valueExcluded := by
   refine ⟨by decide +kernel, by decide +kernel, rfl⟩
 
 /-- The value request for 4 at 4. -/
@@ -128,13 +128,14 @@ open Cleap.Bridge.AbsRules (Root Cert) in
 info: "certified: no result at this input, by the rule pairFst (tree pairFst(fail); witnessed at the canonical valuation of the input); uses library rules not enabled at the root: fail (a table selects roots; subproofs come from the library)\nrules of the table found to apply (inexact listing: the checker's listing is not exact, other rules may apply): pairFst, pairFst"
 -/
 #guard_msgs in
-#eval Status.render libA [Root.pairFst]
-  (.certified (Cert.pairFst .fail) (.inexact [Cert.pairFst .fail, Cert.pairFst .guardJoint]))
+#eval Status.render Cleap.Bridge.AbsCases.libX [Cleap.Bridge.AbsCases.RootX.pairFst]
+  (.certified (Cleap.Bridge.AbsCases.CertX.pairFst .fail)
+    (.inexact [Cleap.Bridge.AbsCases.CertX.pairFst .fail, Cleap.Bridge.AbsCases.CertX.pairFst .guardJoint]))
 
 /-- The command's checker lists one tree per root (Q9). -/
-example {Γ : Ctx} {a : Ty} (tbl : Table libAV.Root) (ρ : Env Γ) (e : Tm Γ a) (v : Val a) :
-    ((libAVChecker.listAll tbl ρ e v).map libAV.root).Nodup :=
-  TableChecker.ofRoots_nodup _ tbl ρ e v
+example {Γ : Ctx} {a : Ty} (tbl : Table libXV.Root) (ρ : Env Γ) (e : Tm Γ a) (v : Val a) :
+    ((libXVChecker.listAll tbl ρ e v).map libXV.root).Nodup :=
+  TableChecker.ofRootSearch_nodup _ tbl ρ e v
 
 /-! ## T6: three outcomes, for both requests (Q4) -/
 
@@ -170,10 +171,10 @@ open Cleap.Bridge.AbsRules (Root Cert absCert?)
 abbrev ff : Tm [] (.pair .nat .nat) := .pair .failed .failed
 
 /-- Only the right component's rule enabled. -/
-def tblSnd : Table libAV.Root := ⟨[.inl .pairSnd], by decide⟩
+def tblSnd : Table libXV.Root := ⟨[.inl .pairSnd], by decide⟩
 
 /-- **The disabled-root test, live**: the command's checker finds the right component's tree. -/
-theorem t7_disabled : libAVChecker.check tblSnd .nil ff (.pair .bot .bot) = some (.inl (.pairSnd .fail)) := by
+theorem t7_disabled : libXVChecker.check tblSnd .nil ff (.pair .bot .bot) = some (.inl (.pairSnd .fail)) := by
   decide +kernel
 
 /-- **The counterexample to filtering a global first success**: the global search's first success

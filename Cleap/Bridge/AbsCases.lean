@@ -24,9 +24,9 @@ restated A1's structural rules beside it. Step A3 makes this **one certificate l
   the only theorem a search relies on: the search (`absCertP?`) proposes a tree and returns it only
   if `checkX` accepts it, so any procedure may propose (K7), and a tree found by hand is as
   admissible as one found by the search.
-* **A3.2, embeddings** (K2, B1). Step R2's library (`Cert`, `AbsRuleA`, `AdmA`, `libA`) stays as a
-  compatibility library. `Cert.toX` embeds it: roots (`Root.toX`), scope and printed text are kept,
-  the meaning is kept in both directions (`absRuleA_iff_toX`), and an admissible old certificate is
+* **A3.2, embeddings** (K2, B1). Step R2's certificates (`Cert`, `AbsRuleA`, `AdmA`) stay as the
+  source of a translation (its rule library `libA` was retired in step A5). `Cert.toX` embeds them:
+  roots (`Root.toX`), scope and printed text are kept, the meaning is kept in both directions (`absRuleA_iff_toX`), and an admissible old certificate is
   admissible (`AdmA.toX`). The converse fails, by design (K3): the extended library declares more
   trees admissible (a wider `Adm`, listed in the report).
 * **A3.3, the linear checker's limits** (K4–K7). Multipliers on `≤` are non-negative, on `=` of either
@@ -61,40 +61,17 @@ The extended library as a `RuleLib` is `libX`. Step A4 gives it a search directe
 * **A4.5, support two** (T10, B3). `findRefutN_support2`: if some multiplier list with at most two
   non-zero entries satisfies `refutesN`, the pair proposer finds a refutation, for any number of
   unknowns. Constructive (`ratioMax`, `two_rows`). Three rows (A3's T1) and divisibility stay outside.
-* **T9** `compatA` adapts a checker of R2's library to this one; it stays explicit.
+* **T9** `compatA` adapted a checker of R2's library to this one; retired with that library in step A5
+  (a supplied checker is stated over this library).
 
-## The rule inventory (A4.6, T12)
+## The rule inventory (A4.6, T12; generated since step A5)
 
-Every root of the library behind `#logic_neg_table`: the twelve absence roots of `libX` here, and
-the value rule of `Cleap.Bridge.ValRule` (summand `libVal` of `libXV`). *Demand premises* are what
-the checker requires of the term and the environment; *introduced by* names the change of evidence
-that made the tree admissible.
-
-| Root | Printed tree | Demand premises (checked by `checkX` at `ρ`) | Scope | Introduced by |
-| --- | --- | --- | --- | --- |
-| `guardAtom` | `guardAtom` | `atom &> e` with the atom false at `ρ` (an outer operand that doesn't decode counts as false) | no result | NEG4 leaf |
-| `guardProjAtom` | `guardProjAtom` | `(let y := x.1; atom) &> e`, the atom false at the first field of `x` | no result | NEG4 leaf (G4) |
-| `guardProj` | `guardProj` | a guard whose condition is a chain of `let`-bound projections then an atom, false at the chain's environment | no result | A2.2 |
-| `fail` | `fail` | `failed` | no result | A1 (L2) |
-| `choice` | `choice(l, r)` | `e₁ ? e₂`, both subtrees accepted | no result | A1 (L3) |
-| `guardJoint` (top level) | `guardJoint` | some atom of the leading guard chain is false at `ρ` (`anyFalse`) | no result | A1 (L4) |
-| `guardJoint` (under `letFree`) | `letFree(…guardJoint…)` | bounds only: the leading atoms on the bound unknown have an empty set of values (`jointEmptyB`, the bounds procedure) | no result | R2 (`jointEmpty` in `AdmA`); atoms that don't read the unknown decided first, A2.5 (P9) |
-| `guardBody` | `guardBody(c)` | `g &> e`, the subtree accepted for `e` (`g` still demanded where the program runs) | no result | A1 |
-| `letFree` | `letFree(c)` | `let y := free; body`, `c` valid at every value of `y`: a number by `checkAll` (subtrees `fail`, `choice`, `guardBody`, `pairFst`, `pairSnd`, the bounds-only `guardJoint`), another type by `checkIndep` (the same without the leaf) | no result | A1 (L5); any checked subtree by A3 (K3; T6 of A4) |
-| `letCases` | `letCases(zero: cz, succ: cs)` | `let y := free; body` on a number, `cz` at `y = 0` and `cs` at every successor (`checkSucc`) | no result | A2.1 |
-| `caseZero` | `caseZero(c)` | a match on a number variable whose value at `ρ` is zero, `c` for the zero branch | no result | A1 (L7) |
-| `caseSucc` | `caseSucc(c)` | a match on a number variable whose value at `ρ` is a successor, `c` for the successor branch | no result | A1 (L7) |
-| `pairFst` | `pairFst(c)` | `(e₁, e₂)`, `c` for `e₁` | no result | A1 (L6) |
-| `pairSnd` | `pairSnd(c)` | `(e₁, e₂)`, `c` for `e₂` | no result | A1 (L6) |
-| `freeN` | `free{n}(multipliers ls)` | `n` private number unknowns, the leading atoms refuted by `ls` (`refutesN`: `≤` with non-negative, `=` with any multiplier; combined coefficients `≥ 0`, constant `> 0`) | no result | A2 (`free2`), vector form A3.5 |
-| `parity` | `parity{n}(atom i, divisor d)` | `n` private number unknowns, the `i`-th leading atom an equality whose coefficients `d` divides and whose constant it doesn't | no result | A3.4 |
-| `valueGuard` | `valueGuard` | the requested value is excluded by a guard on the output (`valGuard`); other values may be results | this value | R3 (`libVal`) |
-
-`guardJoint` is one root with two rules (T7): at the top level it reads atoms closed at `ρ`; under
-`letFree` it is the bounds procedure on the bound unknown. An outer conjunction and the same atoms
-under a private binding are tested apart (`A4Tests`, U4). The change of T6 (more subtrees accepted
-under `letFree` than R2's `AdmA`) is a change to tables: `AdmA.toX` keeps every old certificate
-admissible.
+The inventory of the library behind `#logic_neg_table` is data since step A5 (Z1): `rowsX` here
+(one or more rows per root, a total function of the root; `guardJoint` has two, top level and
+bounds under `letFree`), the value rules' `ValRule.rowsVal`, together `ValRule.inventoryXV`. Each
+row's exactness is the root's `exactKindX`, the decision the search reads (`rowsX_spec`).
+`#logic_rule_inventory` checks the rows against the constructors of `CertX` and `ValCert` and prints
+the table; the checked-in copy is the `#guard_msgs` in `Cleap/Bridge/A5Tests.lean`.
 -/
 
 open KicsLean (Valuation)
@@ -2585,7 +2562,7 @@ theorem findRefutN_support2 {Γ : Ctx} {n : Nat} {ρ : Env Γ} {cs : List (Atom 
 
 /-! ## The extended library as a rule library -/
 
-open Cleap.Bridge.NegTable (RuleLib TableChecker Table libA RootSearch)
+open Cleap.Bridge.NegTable (RuleLib TableChecker Table RootSearch)
 
 /-- **The extended library** (K1, K5): its roots, its certificates, every scheme of scope
 `noResult`, admissibility by the checker. -/
@@ -2605,16 +2582,11 @@ instance : DecidableEq libX.Cert := inferInstanceAs (DecidableEq CertX)
 instance : DecidableEq libX.Root := inferInstanceAs (DecidableEq RootX)
 instance : Repr libX.Cert := inferInstanceAs (Repr CertX)
 
-/-- **B1 at the level of the libraries**: the embedding keeps each certificate's root (through the
-root map), its scope, its printed explanation, and admissibility. -/
-theorem libA_embeds (c : Cert) :
-    libX.root c.toX = c.root.toX ∧ libX.scope (libX.root c.toX) = libA.scope (libA.root c) ∧
-      libX.label (c.root.toX) = libA.label c.root ∧ libX.text c.toX = libA.text c :=
-  ⟨toX_root c, rfl, toX_label c.root, toX_text c⟩
-
-theorem libA_adm_embeds {Γ : Ctx} {a : Ty} {c : Cert} {ρ : Env Γ} {e : Tm Γ a} {v : Val a}
-    (h : libA.Adm c ρ e v) : libX.Adm c.toX ρ e v :=
-  AdmA.toX h
+/-- **B1 at the level of the libraries**: the translation keeps each certificate's root (through the
+root map), its label and its printed explanation; admissibility is `AdmA.toX` (H1). -/
+theorem toX_embeds (c : Cert) :
+    libX.root c.toX = c.root.toX ∧ libX.label (c.root.toX) = c.root.label ∧ libX.text c.toX = c.text :=
+  ⟨toX_root c, toX_label c.root, toX_text c⟩
 
 /-- The first supplied certificate with an enabled root that the checker accepts. -/
 def firstHint {Γ : Ctx} {a : Ty} (tbl : Table RootX) (ρ : Env Γ) (e : Tm Γ a) :
@@ -2640,7 +2612,7 @@ the fixed library (`absCertP?`, any root), so a disabled root may appear below t
 printed explanation names it. The search reads no value: admissibility in the extended library
 doesn't (every scheme has scope *no result*), so the value-facing search is this one (T3).
 
-**Exactness is local** (T8, `exactRootX`). For the roots whose certificate is fixed by the root
+**Exactness is local** (T8, `exactRootX`; since step A5 per input, `exactKindX` and `exactAtX`). For the roots whose certificate is fixed by the root
 (`guardAtom`, `guardProjAtom`, `guardProj`, `fail`, `guardJoint`) and for `letFree`, whose subtree is
 decided exactly by the proposers of a certificate at every value (`uniP_complete`,
 `indepP_complete`), an empty result proves that no certificate with that root is admissible. For the
@@ -2812,11 +2784,23 @@ theorem letFreeP_complete {Γ : Ctx} {a b : Ty} {ρ : Env Γ} {body : Tm (b :: �
   | nat => exact uniP_complete h c
   | _ => exact indepP_complete h c
 
+/-- **A proposal function** (untrusted): a certificate for a term at an environment, or nothing. The
+search for subproofs of the candidates (`candsAtW`) is parametrised by it: `propose P` (no summary)
+or `proposeS P` (one leading-atom summary per proposal call, step A5 Z6). -/
+abbrev PropFn : Type := {Γ : Ctx} → {a : Ty} → Env Γ → Tm Γ a → Option CertX
+
+/-- A proposal, returned only if the checker accepts it (`absCertP?` for any proposal function). -/
+def checkedBy {Γ : Ctx} {a : Ty} (prop : PropFn) (ρ : Env Γ) (e : Tm Γ a) : Option CertX :=
+  match prop ρ e with
+  | some c => if checkX c ρ e then some c else none
+  | none => none
+
 /-- **The candidates for a root** (T1): certificates whose root is `r`, the subproofs from the fixed
-library (`absCertP?` with the proposer, any root). A chain of private numbers is tried at every
+library (`checkedBy prop`: a proposal function, checked; any root). A chain of private numbers is tried at every
 length, the whole chain first; the linear multipliers and the divisor are proposed as by
 `chainP`. -/
-def candsAt {Γ : Ctx} {a : Ty} (P : Proposer) (r : RootX) (ρ : Env Γ) (e : Tm Γ a) : List CertX :=
+def candsAtW {Γ : Ctx} {a : Ty} (prop : PropFn) (P : Proposer) (r : RootX) (ρ : Env Γ) (e : Tm Γ a) :
+    List CertX :=
   match r with
   | .guardAtom => [.guardAtom]
   | .guardProjAtom => [.guardProjAtom]
@@ -2824,36 +2808,36 @@ def candsAt {Γ : Ctx} {a : Ty} (P : Proposer) (r : RootX) (ρ : Env Γ) (e : Tm
   | .fail => [.fail]
   | .guardJoint => [.guardJoint]
   | .choice => match e with
-    | .choice e₁ e₂ => match absCertP? P ρ e₁, absCertP? P ρ e₂ with
+    | .choice e₁ e₂ => match checkedBy prop ρ e₁, checkedBy prop ρ e₂ with
       | some c₁, some c₂ => [.choice c₁ c₂]
       | _, _ => []
     | _ => []
   | .guardBody => match e with
-    | .guard _ e' => (absCertP? P ρ e').toList.map .guardBody
+    | .guard _ e' => (checkedBy prop ρ e').toList.map .guardBody
     | _ => []
   | .letFree => match e with
     | .let_ .free body => (letFreeP ρ body).toList.map .letFree
     | _ => []
   | .letCases => match e with
-    | .let_ (a := .nat) .free body => match propose P (.cons .nzero ρ) body, succP ρ body with
+    | .let_ (a := .nat) .free body => match prop (.cons .nzero ρ) body, succP ρ body with
       | some cz, some cs => [.letCases cz cs]
       | _, _ => []
     | _ => []
   | .caseZero => match e with
     | .caseNat (.var x) z _ => match ρ.get x with
-      | .nzero => (absCertP? P ρ z).toList.map .caseZero
+      | .nzero => (checkedBy prop ρ z).toList.map .caseZero
       | _ => []
     | _ => []
   | .caseSucc => match e with
     | .caseNat (.var x) _ f => match ρ.get x with
-      | .succ u => (absCertP? P (.cons u ρ) f).toList.map .caseSucc
+      | .succ u => (checkedBy prop (.cons u ρ) f).toList.map .caseSucc
       | _ => []
     | _ => []
   | .pairFst => match e with
-    | .pair e₁ _ => (absCertP? P ρ e₁).toList.map .pairFst
+    | .pair e₁ _ => (checkedBy prop ρ e₁).toList.map .pairFst
     | _ => []
   | .pairSnd => match e with
-    | .pair _ e₂ => (absCertP? P ρ e₂).toList.map .pairSnd
+    | .pair _ e₂ => (checkedBy prop ρ e₂).toList.map .pairSnd
     | _ => []
   | .freeN => (List.range (chainLen e + 1)).reverse.filterMap fun n =>
       match peel n e with
@@ -2863,6 +2847,12 @@ def candsAt {Γ : Ctx} {a : Ty} (P : Proposer) (r : RootX) (ρ : Env Γ) (e : Tm
       match peel n e with
       | some body => (findParity n ρ (leadAtoms body)).map fun (i, d) => .parity n i d
       | none => none
+
+
+/-- **The candidates for a root** with `propose P` for the subproofs (no summary): the reference
+search of steps A3 and A4. -/
+def candsAt {Γ : Ctx} {a : Ty} (P : Proposer) (r : RootX) (ρ : Env Γ) (e : Tm Γ a) : List CertX :=
+  candsAtW (fun ρ e => propose P ρ e) P r ρ e
 
 /-- **The search for one root** (T1, T2): the supplied certificates with that root, then the
 candidates; the first with that root that the checker accepts. Value-free. -/
@@ -2930,68 +2920,409 @@ theorem findAtX_exact {Γ : Ctx} {a : Ty} {P : Proposer} {hints : List CertX} {r
     | _ => cases hc
   | _ => cases hx
 
+/-! ## A5.2: exactness at this input (Z2)
+
+`freeN` is exact at an input where every peeled body has at most two leading atoms: the support-two
+lemma (T10 of A4) then makes a proposer complete for every refutation there, since a refutation has
+one multiplier per row. The bound counts rows, not unknowns: with three necessary rows an empty
+search says nothing about satisfiability. -/
+
+/-- A proposer complete for refutations with at most two non-zero multipliers (A4's T10 property). -/
+def SupportTwo (P : Proposer) : Prop :=
+  ∀ (Γ : Ctx) (n : Nat) (ρ : Env Γ) (cs : List (Atom (natCtx n Γ))) (ls : List Int),
+    refutesN n ρ cs ls = true → ls.countP (· != 0) ≤ 2 → (findRefutN P n ρ cs).isSome
+
+/-- The pair proposer has the property (`findRefutN_support2`). -/
+theorem pairProposer_two : SupportTwo pairProposer := fun _ _ _ _ _ h hs => findRefutN_support2 h hs
+
+/-- Every body under the leading private number bindings has at most two leading atoms. -/
+def rowsLeTwo {Γ : Ctx} {a : Ty} (e : Tm Γ a) : Bool :=
+  (List.range (chainLen e + 1)).all fun n => match peel n e with
+    | some body => decide ((leadAtoms body).length ≤ 2)
+    | none => true
+
+theorem chainLen_lets {Γ : Ctx} {a : Ty} : ∀ (n : Nat) (body : Tm (natCtx n Γ) a),
+    chainLen (lets n body) = n + chainLen body
+  | 0, _ => (Nat.zero_add _).symm
+  | n + 1, body => by
+    show chainLen (lets n (.let_ .free body)) = _
+    rw [chainLen_lets n]
+    show n + (chainLen body + 1) = n + 1 + chainLen body
+    omega
+
+theorem le_chainLen_of_peel {Γ : Ctx} {a : Ty} {n : Nat} {e : Tm Γ a} {body : Tm (natCtx n Γ) a}
+    (h : peel n e = some body) : n ≤ chainLen e := by
+  rw [peel_spec h, chainLen_lets]; exact Nat.le_add_right _ _
+
+/-- **The kind of exactness of a root's search** (Z1, Z2): one decision, read both by the search
+(`exactAtX`) and by the published inventory (A5.1). -/
+inductive ExactKind where
+  /-- An empty result is exact at every input. -/
+  | always
+  /-- Exact where every peeled body has at most two leading atoms, given a proposer with
+  `SupportTwo` (the bound counts rows, not unknowns). -/
+  | withinTwoRows
+  /-- Never claimed: an empty result is "no certificate found". -/
+  | never
+  deriving DecidableEq, Repr
+
+/-- The kind of exactness of each root's search. -/
+def exactKindX : RootX → ExactKind
+  | .guardAtom | .guardProjAtom | .guardProj | .fail | .guardJoint | .letFree => .always
+  | .freeN => .withinTwoRows
+  | .choice | .guardBody | .letCases | .caseZero | .caseSucc | .pairFst | .pairSnd | .parity => .never
+
+/-- A4's exact roots are the roots of kind `always`. -/
+theorem exactRootX_iff (r : RootX) : exactRootX r = true ↔ exactKindX r = .always := by
+  cases r <;> decide
+
+/-- **Exactness of a root's search at this input** (Z2), from its kind. `two`: the proposer has
+`SupportTwo`. -/
+def exactAtX {Γ : Ctx} {a : Ty} (two : Bool) (r : RootX) (e : Tm Γ a) : Bool :=
+  match exactKindX r with
+  | .always => true
+  | .withinTwoRows => two && rowsLeTwo e
+  | .never => false
+
+/-- The text of a kind of exactness, as the inventory prints it (A5.1). -/
+def ExactKind.text : ExactKind → String
+  | .always => "exact at every input"
+  | .withinTwoRows => "exact where every peeled body has at most two leading atoms (support two: rows, not unknowns)"
+  | .never => "never claimed: an empty result is \"no certificate found\""
+
+/-! ## A5.1: the published inventory (Z1)
+
+One row per rule, keyed by root: `rowsX` is a total function of the root (a new root without rows
+does not compile) and every row's exactness is `(exactKindX r).text` (`rowX`), the decision the
+search reads. `#logic_rule_inventory` checks the rows against the constructors of `CertX` and prints
+the table; the checked-in copy is in `Cleap/Bridge/A5Tests.lean`. -/
+
+open Cleap.Bridge.NegTable (RuleRow) in
+/-- A row of the extended library, its exactness from the root. -/
+def rowX (r : RootX) (ctor : Lean.Name) (applies printed demand evidence : String) : RuleRow RootX :=
+  { root := r, ctor, applies, printed, demand, evidence, exact := (exactKindX r).text }
+
+open Cleap.Bridge.NegTable (RuleRow) in
+/-- **The rules of the extended library, by root** (Z1). `guardJoint` has two rules: at the top
+level it reads atoms closed at the environment; under `letFree` it is the bounds procedure on the
+bound unknown. -/
+def rowsX : RootX → List (RuleRow RootX)
+  | .guardAtom => [rowX .guardAtom ``CertX.guardAtom "anywhere" "guardAtom"
+      "`atom &> e`, the atom false at the environment (an outer operand that doesn't decode counts as false)"
+      "leaf: a false guard atom, so `atom &> e` has no output"]
+  | .guardProjAtom => [rowX .guardProjAtom ``CertX.guardProjAtom "anywhere" "guardProjAtom"
+      "`(let y := x.1; atom) &> e`, the atom false at the first field of `x`"
+      "leaf: a false atom on a first field, so the guarded term has no output"]
+  | .guardProj => [rowX .guardProj ``CertX.guardProj "anywhere" "guardProj"
+      "a guard whose condition is a chain of `let`-bound projections then an atom, false at the chain's environment"
+      "leaf: a false atom after the projection chain, so the guarded term has no output"]
+  | .fail => [rowX .fail ``CertX.fail "anywhere" "fail"
+      "`failed`"
+      "leaf: `failed` has no output"]
+  | .choice => [rowX .choice ``CertX.choice "anywhere" "choice(l, r)"
+      "`e₁ ? e₂`, both subtrees accepted"
+      "no output of either branch gives no output of the choice"]
+  | .guardJoint => [
+      rowX .guardJoint ``CertX.guardJoint "top level" "guardJoint"
+        "some atom of the leading guard chain is false at the environment (`anyFalse`)"
+        "leaf: one false atom of the chain, so the chain fails",
+      rowX .guardJoint ``CertX.guardJoint "under `letFree` (bounds only)" "letFree(…guardJoint…)"
+        "the leading atoms on the bound unknown have an empty set of values (`jointEmptyB`); atoms that don't read the unknown decided first"
+        "leaf at every value of the bound unknown: no value passes the chain"]
+  | .guardBody => [rowX .guardBody ``CertX.guardBody "anywhere" "guardBody(c)"
+      "`g &> e`, the subtree accepted for `e`"
+      "no output of the body gives no output behind the guard (`g` still demanded where the program runs)"]
+  | .letFree => [rowX .letFree ``CertX.letFree "anywhere" "letFree(c)"
+      "`let y := free; body`, `c` valid at every value of `y` (`checkAll` on a number, `checkIndep` on another type)"
+      "no output at every value of the unknown gives no output of the binding"]
+  | .letCases => [rowX .letCases ``CertX.letCases "anywhere" "letCases(zero: cz, succ: cs)"
+      "`let y := free; body` on a number, `cz` at `y = 0` and `cs` at every successor (`checkSucc`)"
+      "no output at zero and at every successor gives no output of the binding"]
+  | .caseZero => [rowX .caseZero ``CertX.caseZero "anywhere" "caseZero(c)"
+      "a match on a number variable whose value at the environment is zero, `c` for the zero branch"
+      "no output of the zero branch gives no output of the match"]
+  | .caseSucc => [rowX .caseSucc ``CertX.caseSucc "anywhere" "caseSucc(c)"
+      "a match on a number variable whose value at the environment is a successor, `c` for the successor branch"
+      "no output of the successor branch gives no output of the match"]
+  | .pairFst => [rowX .pairFst ``CertX.pairFst "anywhere" "pairFst(c)"
+      "`(e₁, e₂)`, `c` for `e₁`"
+      "no output of the first component gives no total output of the pair"]
+  | .pairSnd => [rowX .pairSnd ``CertX.pairSnd "anywhere" "pairSnd(c)"
+      "`(e₁, e₂)`, `c` for `e₂`"
+      "no output of the second component gives no total output of the pair"]
+  | .freeN => [rowX .freeN ``CertX.freeN "anywhere" "free{n}(multipliers ls)"
+      "`n` private number unknowns, the leading atoms refuted by `ls` (`refutesN`: `≤` with non-negative, `=` with any multiplier; combined coefficients `≥ 0`, constant `> 0`)"
+      "a contradictory combination of the leading atoms: no values of the unknowns pass the guard chain"]
+  | .parity => [rowX .parity ``CertX.parity "anywhere" "parity{n}(atom i, divisor d)"
+      "`n` private number unknowns, the `i`-th leading atom an equality whose coefficients `d` divides and whose constant it doesn't"
+      "an equality with no integer solution: no values of the unknowns pass the guard chain"]
+
+/-- Every row's root is its key, and its exactness is the root's (Z1, Z2: one decision). -/
+theorem rowsX_spec (r : RootX) : ∀ x ∈ rowsX r, x.root = r ∧ x.exact = (exactKindX r).text := by
+  cases r <;> intro x hx <;> simp only [rowsX, List.mem_cons, List.not_mem_nil, or_false] at hx <;>
+    first | (subst hx; exact ⟨rfl, rfl⟩) | (rcases hx with rfl | rfl <;> exact ⟨rfl, rfl⟩)
+
+/-- **Exactness at this input** (Z2, extends `findAtX_exact`): at a root whose search is exact here,
+an empty result means that no certificate with that root checks. -/
+theorem findAtX_exactAt {Γ : Ctx} {a : Ty} {P : Proposer} {two : Bool} (htwo : two = true → SupportTwo P)
+    {hints : List CertX} {r : RootX} {ρ : Env Γ} {e : Tm Γ a} (hx : exactAtX two r e = true)
+    (h : findAtX P hints r ρ e = none) (c : CertX) (hc : c.root = r) : checkX c ρ e = false := by
+  cases r with
+  | freeN =>
+    have h2 : two = true ∧ rowsLeTwo e = true := by
+      simp only [exactAtX, exactKindX, Bool.and_eq_true] at hx; exact hx
+    have hP := htwo h2.1
+    cases c with
+    | freeN n ls =>
+      cases hcx : checkX (.freeN n ls) ρ e with
+      | false => rfl
+      | true =>
+        exfalso
+        have hcx' := hcx
+        simp only [checkX] at hcx'
+        cases hp : peel n e with
+        | none => rw [hp] at hcx'; cases hcx'
+        | some body =>
+          rw [hp] at hcx'
+          have hn := le_chainLen_of_peel hp
+          have hrow : (leadAtoms body).length ≤ 2 := by
+            have := List.all_eq_true.mp h2.2 n (List.mem_range.mpr (Nat.lt_succ_of_le hn))
+            rw [hp] at this; exact of_decide_eq_true this
+          have hlen := refutesN_length hcx'
+          have hcnt : ls.countP (· != 0) ≤ 2 :=
+            Nat.le_trans (List.countP_le_length) (hlen ▸ hrow)
+          obtain ⟨ls', hls'⟩ := Option.isSome_iff_exists.mp (hP _ _ _ _ _ hcx' hcnt)
+          have hm : CertX.freeN n ls' ∈ candsAt P .freeN ρ e := by
+            show CertX.freeN n ls' ∈ (List.range (chainLen e + 1)).reverse.filterMap fun n =>
+              match peel n e with
+              | some body => (findRefutN P n ρ (leadAtoms body)).map (.freeN n)
+              | none => none
+            refine List.mem_filterMap.mpr ⟨n, List.mem_reverse.mpr
+              (List.mem_range.mpr (Nat.lt_succ_of_le hn)), ?_⟩
+            rw [hp]; simp only [hls', Option.map_some]
+          have hck : checkX (.freeN n ls') ρ e = true := by
+            simp only [checkX]; rw [hp]; exact findRefutN_spec hls'
+          have hno := List.find?_eq_none.mp h (.freeN n ls') (List.mem_append_right _ hm)
+          simp only [Bool.and_eq_true, beq_iff_eq, not_and] at hno
+          exact hno rfl hck
+    | _ => cases hc
+  | guardAtom => exact findAtX_exact rfl h c hc
+  | guardProjAtom => exact findAtX_exact rfl h c hc
+  | guardProj => exact findAtX_exact rfl h c hc
+  | fail => exact findAtX_exact rfl h c hc
+  | guardJoint => exact findAtX_exact rfl h c hc
+  | letFree => exact findAtX_exact rfl h c hc
+  | _ => cases hx
+
+/-! ## A5.5: one leading-atom summary per proposal call (Z6)
+
+`propose` decides, at each guard of a chain of leading atoms, the head rules (`headP`), then the
+body, then whether any leading atom is false (`anyFalse`): on a chain of `n` atoms it rescans each
+suffix, `n(n+1)/2` atom inspections for the fallback alone. `proposeS` computes the first false
+leading atom of the chain once (`AbsRules.firstFalse`, step R4.5's summary) and carries it down the
+chain (`some ff`: `ff` is the first false leading atom of the current term), where it inspects no
+atom again. The summary lives within one proposal call: it starts empty (`none`) at every call and
+at every subterm that isn't the rest of the chain (a choice, a pair, a binding, a case). The
+checker's replay (`checkX`) never reads it: a candidate is checked from scratch, so a wrong summary
+could lose a certificate and never let a wrong one through. `proposeS_eq`: with a summary that agrees with the
+chain, `proposeS` returns what `propose` returns, certificate included; so the replies with sharing
+on and off are equal (`findAtXS_eq`), and test T6 compares them as data. Wider sharing (across the
+root requests of one listing, or across environments) waits for the agreement proof of D43. -/
+
+/-- **The proposal with one leading-atom summary per call** (Z6). `s = some ff`: `ff` is the index
+of the first false leading atom of the term (`none`: every leading atom holds); `s = none`: not
+computed. Same order of explanations as `propose`: head, body, joint. -/
+def proposeS {Γ : Ctx} {a : Ty} (P : Proposer) (ρ : Env Γ) :
+    Option (Option Nat) → Tm Γ a → Option CertX
+  | _, .failed => some .fail
+  | _, .choice e₁ e₂ => match proposeS P ρ none e₁, proposeS P ρ none e₂ with
+    | some c₁, some c₂ => some (.choice c₁ c₂)
+    | _, _ => none
+  | s, .guard g e => match g with
+    | .atom rel ts k =>
+      let ff := match s with
+        | some ff => ff
+        | none => AbsRules.firstFalse ρ (leadAtoms (.guard (.atom rel ts k) e))
+      match ff with
+      | some 0 => some .guardAtom
+      | some (j + 1) => match proposeS P ρ (some (some j)) e with
+        | some c => some (.guardBody c)
+        | none => some .guardJoint
+      | none => (proposeS P ρ (some none) e).map .guardBody
+    | g => match headP ρ g with
+      | some c => some c
+      | none => match proposeS P ρ none e with
+        | some c => some (.guardBody c)
+        | none => if anyFalse ρ (leadAtoms (.guard g e)) then some .guardJoint else none
+  | _, .let_ (a := .nat) .free body =>
+    if jointEmpty ρ body then some (.letFree .guardJoint) else
+    match chainP P ρ (.let_ .free body) with
+    | some c => some c
+    | none => match uniP ρ body with
+      | some c => some (.letFree c)
+      | none => match proposeS P (.cons .nzero ρ) none body, succP ρ body with
+        | some cz, some cs => some (.letCases cz cs)
+        | _, _ => none
+  | _, .caseNat (.var x) z f => match ρ.get x with
+    | .nzero => (proposeS P ρ none z).map .caseZero
+    | .succ u => (proposeS P (.cons u ρ) none f).map .caseSucc
+    | _ => none
+  | _, .pair e₁ e₂ => match proposeS P ρ none e₁ with
+    | some c => some (.pairFst c)
+    | none => (proposeS P ρ none e₂).map .pairSnd
+  | _, _ => none
+
+theorem anyFalse_eq_firstFalse {Γ : Ctx} (ρ : Env Γ) :
+    ∀ cs : List (Atom Γ), anyFalse ρ cs = (AbsRules.firstFalse ρ cs).isSome
+  | [] => rfl
+  | c :: cs => by
+    unfold anyFalse AbsRules.firstFalse
+    cases h : c.holds? ρ <;> simp [anyFalse_eq_firstFalse ρ cs]
+
+/-- A summary that agrees with the chain: the first false leading atom of the term. -/
+def SummaryOk {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) (s : Option (Option Nat)) : Prop :=
+  ∀ ff, s = some ff → ff = AbsRules.firstFalse ρ (leadAtoms e)
+
+theorem SummaryOk.none {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} : SummaryOk ρ e none :=
+  fun _ h => nomatch h
+
+theorem firstFalse_guard {Γ : Ctx} {a : Ty} (ρ : Env Γ) (rel : Rel) (ts : List (Int × Var Γ .nat))
+    (k : Int) (e : Tm Γ a) :
+    AbsRules.firstFalse ρ (leadAtoms (.guard (.atom rel ts k) e)) =
+      if Atom.holds? ρ ⟨rel, ts, k⟩ then (AbsRules.firstFalse ρ (leadAtoms e)).map (· + 1)
+      else some 0 := rfl
+
+/-- **Z6: the summarised proposal returns what the proposal returns**, certificate included, given a
+summary that agrees with the chain. -/
+theorem proposeS_eq {P : Proposer} {Γ : Ctx} {a : Ty} (e : Tm Γ a) :
+    ∀ (ρ : Env Γ) (s : Option (Option Nat)), SummaryOk ρ e s → proposeS P ρ s e = propose P ρ e := by
+  induction e with
+  | failed => intro _ _ _; rfl
+  | choice e₁ e₂ ih₁ ih₂ =>
+    intro ρ _ _
+    simp only [proposeS, propose, ih₁ ρ none .none, ih₂ ρ none .none]
+  | guard g e _ ih =>
+    intro ρ s hs
+    cases g with
+    | atom rel ts k =>
+      -- the summary, read or computed, is the chain's first false atom
+      have key : proposeS P ρ s (.guard (.atom rel ts k) e) =
+          proposeS P ρ none (.guard (.atom rel ts k) e) := by
+        cases s with
+        | none => rfl
+        | some ff => obtain rfl := hs ff rfl; rfl
+      rw [key]
+      simp only [proposeS]
+      rw [firstFalse_guard]
+      have hhead : headP ρ (Tm.atom rel ts k) =
+          if Atom.holds? ρ ⟨rel, ts, k⟩ then none else some .guardAtom := by
+        simp only [headP, atomHead, projAtomHead, projFalse, AbsRules.atomFalse_eq]
+        cases Atom.holds? ρ ⟨rel, ts, k⟩ <;> rfl
+      simp only [propose, hhead]
+      cases hh : Atom.holds? ρ ⟨rel, ts, k⟩ with
+      | false => rfl
+      | true =>
+        simp only [if_true]
+        have hany : anyFalse ρ (leadAtoms (.guard (.atom rel ts k) e)) =
+            (AbsRules.firstFalse ρ (leadAtoms e)).isSome := by
+          rw [anyFalse_eq_firstFalse, firstFalse_guard, hh]
+          show (Option.map (fun x => x + 1) (AbsRules.firstFalse ρ (leadAtoms e))).isSome = _
+          cases AbsRules.firstFalse ρ (leadAtoms e) <;> rfl
+        rw [hany]
+        cases hf : AbsRules.firstFalse ρ (leadAtoms e) with
+        | none =>
+          simp only [Option.map_none, ih ρ (some none) (fun ff h => by cases h; exact hf.symm)]
+          cases propose P ρ e <;> rfl
+        | some j =>
+          simp only [Option.map_some, ih ρ (some (some j)) (fun ff h => by cases h; exact hf.symm)]
+          cases propose P ρ e <;> rfl
+    | _ =>
+      simp only [proposeS, propose, ih ρ none .none]
+  | @let_ _ t _ e₁ body _ ihb =>
+    intro ρ _ _
+    cases t <;> cases e₁ <;> first | rfl | simp only [proposeS, propose, ihb _ none .none]
+  | caseNat sc z f _ ihz ihf =>
+    intro ρ _ _
+    cases sc with
+    | var x =>
+      simp only [proposeS, propose]
+      cases ρ.get x with
+      | nzero => simp only [ihz ρ none .none]
+      | succ u => simp only [ihf _ none .none]
+      | bot => rfl
+    | _ => rfl
+  | pair e₁ e₂ ih₁ ih₂ =>
+    intro ρ _ _
+    simp only [proposeS, propose, ih₁ ρ none .none, ih₂ ρ none .none]
+  | _ => intro _ _ _; rfl
+
+/-- The proposal function of one call: with the leading-atom summary (`share`) or without. -/
+def proposeWith (share : Bool) (P : Proposer) : PropFn :=
+  fun ρ e => if share then proposeS P ρ none e else propose P ρ e
+
+theorem proposeWith_eq (share : Bool) (P : Proposer) {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) :
+    proposeWith share P ρ e = propose P ρ e := by
+  cases share
+  · rfl
+  · exact proposeS_eq e ρ none .none
+
+/-- **The search for one root, with sharing on or off** (Z6): `findAtX` with `proposeWith share`
+for the subproofs; the check of each candidate is `checkX`, which reads no summary. -/
+def findAtXS {Γ : Ctx} {a : Ty} (share : Bool) (P : Proposer) (hints : List CertX) (r : RootX)
+    (ρ : Env Γ) (e : Tm Γ a) : Option CertX :=
+  (hints ++ candsAtW (proposeWith share P) P r ρ e).find? fun c => c.root == r && checkX c ρ e
+
+/-- **Z6: the reply doesn't depend on sharing**: with sharing on or off the search returns what
+`findAtX` returns. -/
+theorem findAtXS_eq {Γ : Ctx} {a : Ty} (share : Bool) (P : Proposer) (hints : List CertX) (r : RootX)
+    (ρ : Env Γ) (e : Tm Γ a) : findAtXS share P hints r ρ e = findAtX P hints r ρ e := by
+  have hp : @proposeWith share P = fun {Γ} {a} (ρ : Env Γ) (e : Tm Γ a) => propose P ρ e := by
+    funext Γ a ρ e; exact proposeWith_eq share P ρ e
+  unfold findAtXS findAtX candsAt
+  rw [hp]
+
+/-- A support-two witness, if supplied, read as the hypothesis of `findAtX_exactAt`. -/
+theorem SupportTwo.ofOption {P : Proposer} : (two : Option (PLift (SupportTwo P))) →
+    two.isSome = true → SupportTwo P
+  | some w, _ => w.down
+
+/-- The witness for the proposer of pairs (support-two lemma `findRefutN_support2`). -/
+def pairTwo : Option (PLift (SupportTwo pairProposer)) := some ⟨pairProposer_two⟩
+
 /-- **The search by root of the extended library** (T1, T2, T3): the absence search is `findAtX`;
 the value-facing search is the same search, since admissibility doesn't read the value (T3: derived
 from the absence search). -/
-def rsX (P : Proposer) (hints : List CertX := []) : RootSearch libX where
-  find r ρ e _ := findAtX P hints r ρ e
-  find_sound h := findAtX_sound h
-  findExact r _ _ _ := exactRootX r
+def rsX (P : Proposer) (hints : List CertX := []) (two : Option (PLift (SupportTwo P)) := none)
+    (share : Bool := true) : RootSearch libX where
+  name := if two.isSome then "rsX (extended library by enabled root; freeN exact within two leading atoms)"
+    else "rsX (extended library by enabled root)"
+  find r ρ e _ := findAtXS share P hints r ρ e
+  find_sound h := findAtX_sound ((findAtXS_eq ..).symm.trans h)
+  findExact r _ e _ := exactAtX two.isSome r e
   find_exact hx h c hc hadm := by
-    have := findAtX_exact hx h c hc
+    have := findAtX_exactAt (SupportTwo.ofOption two) hx ((findAtXS_eq ..).symm.trans h) c hc
     have h' : checkX c _ _ = true := hadm
     rw [this] at h'; cases h'
-  abs r ρ e := findAtX P hints r ρ e
-  abs_sound h := ⟨(findAtX_sound h).1, rfl, fun _ => (findAtX_sound h).2⟩
-  absExact r _ _ := exactRootX r
+  abs r ρ e := findAtXS share P hints r ρ e
+  abs_sound h :=
+    have h := (findAtXS_eq ..).symm.trans h
+    ⟨(findAtX_sound h).1, rfl, fun _ => (findAtX_sound h).2⟩
+  absExact r _ e := exactAtX two.isSome r e
   abs_exact hx h c hc _ hall := by
-    have := findAtX_exact hx h c hc
+    have := findAtX_exactAt (SupportTwo.ofOption two) hx ((findAtXS_eq ..).symm.trans h) c hc
     have h' : checkX c _ _ = true := hall .bot
     rw [this] at h'; cases h'
 
 /-- **The checker of the extended library for a table** (T1, T8): directed by the enabled roots in
 table order; supplied certificates first at each root; exact where every enabled root's search is
-(`exactRootX`). -/
+(`exactAtX`: without a support-two witness, `freeN` is never exact). -/
 def ckX (P : Proposer) (hints : List CertX := []) : TableChecker libX :=
   .ofRootSearch (rsX P hints)
 
-/-! ## T9: the compatibility adapter for a checker of step A1's library -/
+/-! ## NEG4's leaves (Z4: exactness transfers only at the leaves)
 
-/-- The root of step A1's library that a root of the extended library embeds, if any. -/
-def RootX.toA? : RootX → Option Root
-  | .guardAtom => some .guardAtom
-  | .guardProjAtom => some .guardProjAtom
-  | .fail => some .fail
-  | .choice => some .choice
-  | .guardJoint => some .guardJoint
-  | .guardBody => some .guardBody
-  | .letFree => some .letFree
-  | .caseZero => some .caseZero
-  | .caseSucc => some .caseSucc
-  | .pairFst => some .pairFst
-  | .pairSnd => some .pairSnd
-  | _ => none
-
-theorem RootX.toA?_spec : ∀ {r : RootX} {r' : Root}, r.toA? = some r' → r'.toX = r := by
-  intro r r' h; cases r <;> cases h <;> rfl
-
-theorem Root.toX_toA? : ∀ r : Root, r.toX.toA? = some r := by
-  intro r; cases r <;> rfl
-
-/-- The roots of step A1's library that a table of the extended library enables. -/
-def tableToA (tbl : Table RootX) : Table Root where
-  names := tbl.names.filterMap RootX.toA?
-  nodup := by
-    have h := Cleap.Bridge.NegTable.RootChecker.nodup_map_root_filterMap Root.toX RootX.toA?
-      (fun _ _ h => RootX.toA?_spec h) tbl.nodup
-    exact List.Pairwise.of_map Root.toX (fun _ _ hne heq => hne (congrArg Root.toX heq)) h
-
-theorem mem_tableToA {tbl : Table RootX} {r : Root} : r ∈ (tableToA tbl).names ↔ r.toX ∈ tbl.names := by
-  unfold tableToA
-  simp only [List.mem_filterMap]
-  constructor
-  · rintro ⟨r', hr', hg⟩; exact RootX.toA?_spec hg ▸ hr'
-  · intro h; exact ⟨_, h, Root.toX_toA? r⟩
+Step A1's library and its checkers were retired in step A5 (with the adapter `compatA` of step A4's
+T9); the translation `Cert.toX` and `AdmA.toX` (H1) stay. -/
 
 /-- **NEG4's two leaves are checked exactly**: a leaf rule holds iff its certificate checks. -/
 theorem checkX_leaf_iff {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} (n : AbsName) :
@@ -3005,58 +3336,5 @@ theorem checkX_leaf_iff {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} (n : Abs
   | guardProjAtom =>
     cases hx with
     | guardProjAtom hf => exact atomFalse_of hf
-
-/-- NEG4's two leaf roots: where the extended library and step A1's accept the same certificates. -/
-def leafRoot : RootX → Bool
-  | .guardAtom | .guardProjAtom => true
-  | _ => false
-
-theorem leafRoot_cert {c : CertX} (h : leafRoot c.root = true) : ∃ n : AbsName, c = n.leaf.toX := by
-  cases c <;> cases h
-  · exact ⟨.guardAtom, rfl⟩
-  · exact ⟨.guardProjAtom, rfl⟩
-
-/-- **The compatibility adapter** (T9): a checker of step A1's library as a checker of the extended
-one, through the embedding (`Cert.toX`, `AdmA.toX`). It reads the table's roots that step A1's
-library has. A checker exact for step A1's library doesn't decide the extended table, which admits
-more trees with the same roots; its exactness carries over only where the table enables NEG4's two
-leaf roots alone, whose certificates the two libraries accept alike (`checkX_leaf_iff`). Its listing
-is not exact. Explicit, never applied silently. -/
-def compatA (ck : TableChecker libA) : TableChecker libX where
-  check tbl ρ e v := (ck.check (tableToA tbl) ρ e v).map Cert.toX
-  sound {_ _ tbl ρ e v c} h := by
-    obtain ⟨c₁, hc, rfl⟩ := Option.map_eq_some_iff.mp h
-    refine ⟨?_, AdmA.toX (ck.sound hc).2⟩
-    show c₁.toX.root ∈ tbl.names
-    rw [toX_root]; exact mem_tableToA.mp (ck.sound hc).1
-  exactAt tbl ρ e v := ck.exactAt (tableToA tbl) ρ e v && tbl.names.all leafRoot
-  exact_spec {_ _ tbl ρ e v} hx h c hc hadm := by
-    simp only [Bool.and_eq_true] at hx
-    have hl := Cleap.Bridge.NegTable.all_mem hx.2 hc
-    have hn : ck.check (tableToA tbl) ρ e v = none := Option.map_eq_none_iff.mp h
-    obtain ⟨n, rfl⟩ := leafRoot_cert hl
-    have hA : AdmA n.leaf ρ e :=
-      Cleap.Bridge.AbsRules.absRuleN_iff_admA.mp ((checkX_leaf_iff n).mp hadm)
-    refine ck.exact_spec hx.1 hn n.leaf ?_ hA
-    show n.leaf.root ∈ (tableToA tbl).names
-    apply mem_tableToA.mpr
-    rw [← toX_root]; exact hc
-  listAll tbl ρ e v := ((ck.check (tableToA tbl) ρ e v).map Cert.toX).toList
-  list_sound {_ _ tbl ρ e v c} h := by
-    obtain ⟨c₁, hc, rfl⟩ := Option.map_eq_some_iff.mp (Option.mem_toList.mp h)
-    refine ⟨?_, AdmA.toX (ck.sound hc).2⟩
-    show c₁.toX.root ∈ tbl.names
-    rw [toX_root]; exact mem_tableToA.mp (ck.sound hc).1
-  listExact _ _ _ _ := false
-  list_exact hx := absurd hx Bool.false_ne_true
-  coherent h := by simp only [h, Option.toList_none]
-  absent tbl ρ e := (ck.absent (tableToA tbl) ρ e).map Cert.toX
-  absent_sound {_ _ tbl ρ e c} h := by
-    obtain ⟨c₁, hc, rfl⟩ := Option.map_eq_some_iff.mp h
-    refine ⟨?_, rfl, fun v => AdmA.toX ((ck.absent_sound hc).2.2 v)⟩
-    show c₁.toX.root ∈ tbl.names
-    rw [toX_root]; exact mem_tableToA.mp (ck.absent_sound hc).1
-  absentExact _ _ _ := false
-  absent_exact hx := absurd hx Bool.false_ne_true
 
 end Cleap.Bridge.AbsCases
