@@ -72,8 +72,21 @@ Production's checks (`recCallFault`, `sharedRecSupply`) are not edited. To check
 - Every gap the review found failed safe (no record, or a refusal of a valid body); none let a wrong body through except the closed supply in a chosen function's arguments, fixed above.
 - `#logic_summary apply2` moved into `V18Lams`, whose generated declarations an audit job checks (coverage E6).
 
-## 7. Proposals
+## 7. Known incomplete shapes (fail safe)
+
+After five rounds of Codex review, each finding a new syntactic form that the lifter's and the reader's two resolvers of function-value references handle differently, Fable ruled (21 December): only a finding that makes the validator accept what it should not, or that changes a production verdict or lifted body, blocks; a shape that gets "no record", or a refusal of a valid body, is a known limit, recorded here with the fixture that pins its outcome, so a later change that turns it into "validated" is visible. The structural fix (one resolver, on the lifted term, owned by the reader; the lifter keeps the sites it hands out and its lambda numbering) is proposal P4 below, for a brief of its own.
+
+| Shape | Outcome | Pinned by |
+| --- | --- | --- |
+| A function value returned as a parameter, not a lambda (`Boundaries.forward.L`) | no record: returns no syntactic lambda | `Audit/pins/records/` for `Boundaries`, `Capability`, `Combinations` |
+| A function taken from a list by a pattern | no record: unknown receiver | `V10Tests.headApp`, `Admissible.apps` (V19Tests T1, records pins) |
+| A lambda stored in a list (`List.L.cons`) | refused | `Admissible.queryChoice.L` (V19Tests T3) |
+
+**The reader swept for silent skips** (Fable's ruling, step 2). The one unsound gap found by review was the reader passing over a supply without recording, refusing or noting it. Every branch of `readGo`, `readValue`, `readSpine`, `readFnArg`, `checkRef` and `spineReceiver` that returns without pushing an occurrence was checked: `readGo`'s default (`fvar`, `const`, literals, sorts, binder types) holds no supply application; a supply in argument position is recorded (`basePath`), or refused (`isSupplyArg`) in the ordinary walk and, since round 1, in a chosen function's spine; `let`-bound supplies are refused; a choice's identifier is read before its alternatives; administrative alternatives are skipped only whole, after V18's check. No further gap was found. A mechanical count of supply-typed occurrences against those read was not added.
+
+## 8. Proposals
 
 - **P1.** Generate the invocation relation and the `IsCase` structure with each lift, with instances by `rfl`, so J7 and J8 become checked per level (section 3, items 1 and 2).
 - **P2.** Extend V13.5's instantiation with arrows, so a parameter's later arrow and a returned parameter (`forward.L`) can be instantiated rather than refused.
 - **P3.** Decide whether J5's contract command is wanted; it would give `apps` and `headApp` a checked record under an assumption.
+- **P4.** One resolver for function-value references, on the lifted term, owned by the reader (Fable, 21 December): the lifter records which sites it handed to which application and its lambda numbering; the receiver's name is filled in when the record is built, by the reader's resolver over the lifted body, joined by site path. The comparison with the body (J10) stays; mutants that misname a receiver replace the lost cross-check. Ends the lifter/reader asymmetry behind section 7.
