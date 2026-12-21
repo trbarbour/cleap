@@ -1,0 +1,38 @@
+# K3 (doc/TASK-I7.md): a check job's start. It installs the pinned toolchain, restores the Lake store that
+# this run's build job published (an artifact of this run, named by the tree it built) and replays the build
+# from it, so the check sees exactly the build job's outputs. A module the store lacks is compiled here, and
+# counted: on a store from this run's build job the count is 0 (reported in the job's summary).
+name: Restore this run's build
+description: Install Lean, restore the build job's Lake store, replay the build from it.
+inputs:
+  store:
+    description: The build job's store artifact (its file name).
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Install the toolchain
+      uses: leanprover/lean-action@v1
+      with:
+        auto-config: false
+        use-github-cache: false
+
+    - name: Download the build job's store
+      uses: actions/download-artifact@v8
+      with:
+        name: ${{ inputs.store }}
+        path: ${{ runner.temp }}/store-in
+
+    - name: Replay the build from the store
+      shell: bash
+      run: |
+        mkdir -p "$LAKE_CACHE_DIR"
+        tar --zstd -xf "${{ runner.temp }}/store-in/${{ inputs.store }}" -C "$LAKE_CACHE_DIR"
+        set +e
+        lake build --wfail > "${{ runner.temp }}/replay.log" 2>&1
+        rc=$?
+        set -e
+        grep -v '^✔ \[[0-9]*/[0-9]*\] Fetched' "${{ runner.temp }}/replay.log" || true
+        built=$(grep -c '^✔ \[[0-9]*/[0-9]*\] Built' "${{ runner.temp }}/replay.log" || true)
+        echo "Replayed the build from this run's store; compiled here: $built" >> "$GITHUB_STEP_SUMMARY"
+        exit "$rc"

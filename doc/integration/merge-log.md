@@ -379,3 +379,5 @@ A PR is approved only when every check on its head has completed. The memo-equal
 head before approval; it need not be awaited again after a clean refresh that brings no change to its trigger
 paths (CM1 in `doc/CHECKS.md`). The question of batching was with Tim; on 21 December he adopted
 a bounded trial (`doc/TASK-I8.md`, `doc/integration/PLAN.md` section 6).
+
+Amended by step I7 (K7 of `doc/TASK-I7.md`): a refresh no longer waits for `main`'s push run when the store published for the new base's tree exists (CB2 in `doc/CHECKS.md`). The reason is tree identity: the landed merge commit's tree is the tree the landing run built and checked, so `main`'s run on it verifies nothing new and serves only as a backstop (K8). Where the artifact is missing (expired, a failed upload), the rule above applies as written.
