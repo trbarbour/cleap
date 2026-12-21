@@ -80,6 +80,36 @@ def PD.succD : PD .nat → PD .nat
 theorem PD.enc_succD (x : PD .nat) : x.succD.enc = .succ x.enc := by
   cases x <;> rfl
 
+/-- `a` successors of an approximant. -/
+def PD.iterSucc : Nat → PD .nat → PD .nat
+  | 0, z => z
+  | a + 1, z => (PD.iterSucc a z).succD
+
+/-- The number `a` plus an approximant: numbers add; otherwise `a` successors. -/
+def PD.addNum (a : Nat) : PD .nat → PD .nat
+  | .num b => .num (a + b)
+  | .bot => PD.iterSucc a .bot
+  | .suc x => PD.iterSucc a (.suc x)
+
+/-- **The approximant of `R + z`** (step M4.3, X7: `Tm.add R z`, recursion on `R`): two numbers
+add (written `a + b`, the recursion argument first, as the statement reads `y + lo`); otherwise the
+recursion argument's successors are put on `z`'s approximant, and `⊥` gives `⊥`. Structural over
+any index (over the fixed index `.nat` it would compile by well-founded recursion and not reduce). -/
+def PD.addD : {a : Ty} → PD a → PD .nat → PD .nat
+  | _, .num a, z => PD.addNum a z
+  | _, .suc x, z => (PD.addD x z).succD
+  | _, _, _ => .bot
+
+theorem PD.iterSucc_num (b : Nat) : ∀ a, PD.iterSucc a (.num b) = .num (b + a)
+  | 0 => rfl
+  | a + 1 => by rw [PD.iterSucc, PD.iterSucc_num b a]; rfl
+
+theorem PD.addD_num_enc (a : Nat) (z : PD .nat) : (PD.addD (.num a) z).enc = (PD.iterSucc a z).enc := by
+  cases z with
+  | num b => rw [PD.iterSucc_num, PD.addD, PD.addNum, Nat.add_comm]
+  | bot => rw [PD.addD, PD.addNum]
+  | suc x => rw [PD.addD, PD.addNum]
+
 /-- Every leaf is defined: the encoding is total (`PD.total_of_full`). -/
 def PD.full : {a : Ty} → PD a → Bool
   | _, .bot => false
@@ -157,6 +187,8 @@ def Tm.det : {Γ : Ctx} → {a : Ty} → Tm Γ a → Bool
   | _, _, .guard c e => Tm.det c && Tm.det e
   | _, _, .nzero => true
   | _, _, .succ e => Tm.det e
+  -- Step M4.3 (X7): addition, `recNat R z (succ #0)`.
+  | _, _, .recNat e z (.succ (.var .here)) => Tm.det e && Tm.det z
   -- Step G9 (T2): `failed` derives only `⊥`, the default approximant.
   | _, _, .failed => true
   | _, _, _ => false
@@ -177,6 +209,7 @@ def dev : {Γ : Ctx} → {a : Ty} → Tm Γ a → PEnv Γ → PD a
     | _ => .bot
   | _, _, .nzero, _ => .num 0
   | _, _, .succ e, δ => (dev e δ).succD
+  | _, _, .recNat e z (.succ (.var .here)), δ => PD.addD (dev e δ) (dev z δ)
   | _, _, _, _ => .bot
 
 theorem pair_bot_le_fst {a b : Ty} {v : Val a} (x : PD (.pair a b)) :
@@ -208,6 +241,99 @@ theorem one_le_enc (x : PD .bit) : (Val.one ⊑ x.enc) ↔ x = .bit true := by
     cases b with
     | false => constructor <;> intro h <;> cases h
     | true => exact ⟨fun _ => rfl, fun _ => Le.one⟩
+
+/-! ### Addition read on approximants (step M4.3, X7) -/
+
+section AddRead
+
+variable {Γ : Ctx} {ρ : Env Γ} {z : Tm Γ .nat}
+
+/-- The successor step of `add`'s recursion, read on approximants. -/
+theorem iter_succ_step {Y R : Val .nat}
+    (ih : ∀ r, (∃ n, n ⊑ Y ∧ Iter ρ z (.succ (.var .here)) n r) ↔ r ⊑ R) (v : Val .nat) :
+    (∃ n, n ⊑ .succ Y ∧ Iter ρ z (.succ (.var .here)) n v) ↔ v ⊑ .succ R := by
+  rw [Le.succ_iff]
+  constructor
+  · rintro ⟨n, hn, hi⟩
+    cases hi with
+    | bot => exact .inl rfl
+    | zero _ => rcases Le.succ_iff.mp hn with h | ⟨_, h, _⟩ <;> cases h
+    | succ hu hf =>
+      rename_i u r
+      rcases Le.succ_iff.mp hn with h | ⟨n', h, hn'⟩
+      · cases h
+      · cases h
+        rcases Derives.succ_iff.mp hf with rfl | ⟨v', rfl, hv'⟩
+        · exact .inl rfl
+        · have : v' ⊑ r := Derives.var_iff.mp hv'
+          exact .inr ⟨v', rfl, Le.trans this ((ih r).mp ⟨_, hn', hu⟩)⟩
+  · rintro (rfl | ⟨v', rfl, hv'⟩)
+    · exact ⟨.bot, .bot, .bot⟩
+    · obtain ⟨n', hn', hi⟩ := (ih v').mpr hv'
+      exact ⟨.succ n', .succ hn',
+        .succ hi (Derives.succ_iff.mpr (.inr ⟨v', rfl, Derives.var_iff.mpr (Le.refl _)⟩))⟩
+
+/-- `a` successors on `z`'s approximant. -/
+theorem iter_num {Z : PD .nat} (hz : ∀ w, Derives ρ z w ↔ w ⊑ Z.enc) :
+    ∀ (a : Nat) (v : Val .nat),
+      (∃ n, n ⊑ Val.ofNat a ∧ Iter ρ z (.succ (.var .here)) n v) ↔ v ⊑ (PD.iterSucc a Z).enc
+  | 0, v => by
+    show _ ↔ v ⊑ Z.enc
+    constructor
+    · rintro ⟨n, hn, hi⟩
+      rcases Le.nzero_iff.mp hn with rfl | rfl
+      · cases hi; exact .bot
+      · cases hi with
+        | bot => exact .bot
+        | zero hz' => exact (hz v).mp hz'
+    · intro h
+      exact ⟨.nzero, Le.refl _, .zero ((hz v).mpr h)⟩
+  | a + 1, v => by
+    show _ ↔ v ⊑ (PD.iterSucc a Z).succD.enc
+    rw [PD.enc_succD]
+    exact iter_succ_step (iter_num hz a) v
+
+/-- `iter_add_dev` over any index, so that it is proved by the recursor (structural: over the fixed
+index `.nat` a recursive proof would compile by well-founded recursion, which the audit refuses). -/
+theorem iter_add_dev_gen {Z : PD .nat} (hz : ∀ w, Derives ρ z w ↔ w ⊑ Z.enc) :
+    ∀ {a : Ty} (X : PD a) (h : a = .nat) (v : Val .nat),
+      (∃ n, n ⊑ (h ▸ X).enc ∧ Iter ρ z (.succ (.var .here)) n v) ↔ v ⊑ (PD.addD (h ▸ X) Z).enc := by
+  intro a X
+  induction X with
+  | bot =>
+    intro h v
+    subst h
+    show _ ↔ v ⊑ .bot
+    rw [Le.bot_iff]
+    constructor
+    · rintro ⟨n, hn, hi⟩
+      have hn : n = .bot := Le.bot_iff.mp hn
+      subst hn
+      cases hi; rfl
+    · rintro rfl; exact ⟨.bot, .bot, .bot⟩
+  | bit _ => intro h; cases h
+  | pair _ _ _ _ => intro h; cases h
+  | num a =>
+    intro h v
+    show (∃ n, n ⊑ (PD.num a).enc ∧ _) ↔ v ⊑ (PD.addD (PD.num a) Z).enc
+    rw [PD.addD_num_enc]
+    exact iter_num hz a v
+  | suc x ih =>
+    intro h v
+    show (∃ n, n ⊑ (PD.suc x).enc ∧ _) ↔ v ⊑ (PD.addD (PD.suc x) Z).enc
+    rw [PD.addD]
+    show _ ↔ v ⊑ (PD.addD x Z).succD.enc
+    rw [PD.enc_succD]
+    exact iter_succ_step (ih rfl) v
+
+/-- **`add`'s recursion read on approximants**: the values of `Tm.add R z` at a recursion argument
+below `X` are those below `PD.addD X Z`. -/
+theorem iter_add_dev {Z : PD .nat} (hz : ∀ w, Derives ρ z w ↔ w ⊑ Z.enc) (X : PD .nat)
+    (v : Val .nat) :
+    (∃ n, n ⊑ X.enc ∧ Iter ρ z (.succ (.var .here)) n v) ↔ v ⊑ (PD.addD X Z).enc :=
+  iter_add_dev_gen hz X rfl v
+
+end AddRead
 
 /-- **A deterministic term derives exactly the approximations of its approximant.** -/
 theorem derives_iff_dev {Γ : Ctx} {a : Ty} (t : Tm Γ a) (ht : Tm.det t = true) :
@@ -310,6 +436,24 @@ theorem derives_iff_dev {Γ : Ctx} {a : Ty} (t : Tm Γ a) (ht : Tm.det t = true)
     · rintro (rfl | ⟨v', rfl, h⟩)
       · exact .inl rfl
       · exact .inr ⟨v', rfl, (ih ht δ v').mpr h⟩
+  | recNat s z f ihs ihz _ =>
+    -- Step M4.3 (X7): only addition, `recNat R z (succ #0)`, is in the fragment.
+    rename_i c
+    cases f with
+    | succ g =>
+      cases g with
+      | var x =>
+        cases x with
+        | here =>
+          simp only [Tm.det, Bool.and_eq_true] at ht
+          intro δ v
+          rw [Derives.recNat_iff]
+          show _ ↔ v ⊑ (PD.addD (dev s δ) (dev z δ)).enc
+          rw [← iter_add_dev (ihz ht.2 δ) (dev s δ) v]
+          exact exists_congr fun n => and_congr_left fun _ => ihs ht.1 δ n
+        | there _ => exact absurd ht (by simp [Tm.det])
+      | _ => exact absurd ht (by simp [Tm.det])
+    | _ => exact absurd ht (by simp [Tm.det])
   | _ => exact absurd ht (by simp [Tm.det])
 
 /-! ## A list of guards over a result -/

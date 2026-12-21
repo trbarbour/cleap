@@ -132,6 +132,8 @@ import Cleap.Bridge.M2Client
 import Cleap.Bridge.M2Tests
 import Cleap.Bridge.M3Client
 import Cleap.Bridge.M3Tests
+import Cleap.Bridge.M4Client
+import Cleap.Bridge.M4Tests
 import Cleap.Bridge.MissingReadingTests
 import Cleap.Bridge.Mutants
 import Cleap.Bridge.NEG3Complement
@@ -217,6 +219,11 @@ import Cleap.Bridge.V14Tests
 import Cleap.Bridge.V18KeyBase
 import Cleap.Bridge.V18KeyForge
 import Cleap.Bridge.V18Lams
+import Cleap.Bridge.V20Adequacy
+import Cleap.Bridge.V20Arrows
+import Cleap.Bridge.V20Filter
+import Cleap.Bridge.V20Fixtures
+import Cleap.Bridge.V20G3Class
 import Cleap.Bridge.V2Regressions
 import Cleap.Bridge.V5Client
 import Cleap.Bridge.V5Emission

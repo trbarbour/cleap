@@ -38,6 +38,7 @@ info: #logic_graph Cleap.Bridge.U3Tests.shiftQ: public input x : N; private unkn
 observation: the result, of type N
 shiftQ.graph: the graph, relating each public input to the results it admits
 shiftQ.graph_iff: at the input x, the number v is in the graph exactly when 1 ≤ v ∧ x ≤ v - 1 (on numbers: the result is the private unknown plus 1, removed by the shift law; the lower bound 1 ≤ v is part of the graph)
+shiftQ.exists_iff: at the input x, a result exists at every input (no guard bounds the private unknown from above); shiftQ.endpoint_mem: there the result x + 1 is one
 -/
 #guard_msgs in #logic_graph shiftQ public x
 
@@ -348,7 +349,7 @@ example : selGraph pairQ.sel pairQ.body (Val.ofNat 0, ()) (Val.ofNat 0) :=
 @[logic] def regS : N := let x : N := free; let y : N := free; atom!(x ≤ y) &> atom!(y ≤ 4) &> N.succ y
 
 /--
-info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 12 declarations
+info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 17 declarations
 -/
 #guard_msgs in
 #e8_rollback command Cleap.Bridge.GraphGenPair.elabLogicGraph in
@@ -359,10 +360,13 @@ info: #logic_graph Cleap.Bridge.U3Tests.regS: public input x : N; private unknow
 observation: the result, of type N
 regS.graph: the graph, relating each public input to the results it admits
 regS.graph_iff: at the input x, the number v is in the graph exactly when 1 ≤ v ∧ x ≤ v - 1 ∧ v - 1 ≤ 4 (on numbers: the result is the private unknown plus 1, removed by the shift law; the lower bound 1 ≤ v is part of the graph)
+regS.exists_iff: at the input x, a result exists exactly when x ≤ 4 (the selection law: the guards at the lower endpoint of the private unknown's interval); regS.endpoint_mem: there the result x + 1 is one
 ---
-info: registration: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: recorded 12, types 0, source 0, auxiliaries 0, known 0, remainder 0
+info: registration: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: recorded 14, types 0, source 0, auxiliaries 3, known 0, remainder 0
   recorded Cleap.Bridge.U3Tests.regS.T (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.U3Tests.regS.body (Cleap.Meta.generatedExt)
+  recorded Cleap.Bridge.U3Tests.regS.endpoint_mem (Cleap.Meta.generatedProofExt)
+  recorded Cleap.Bridge.U3Tests.regS.exists_iff (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.U3Tests.regS.graph (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.U3Tests.regS.graph_iff (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.U3Tests.regS.opened (Cleap.Meta.generatedProofExt)
@@ -373,6 +377,9 @@ info: registration: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: recorded
   recorded Cleap.Bridge.U3Tests.regS.pubsTyped (Cleap.Meta.generatedProofExt)
   recorded Cleap.Bridge.U3Tests.regS.sel (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.U3Tests.regS.toRef_eq (Cleap.Meta.generatedProofExt)
+  auxiliary private _proof_<n> (tactic lemma of Cleap.Bridge.U3Tests.regS.exists_iff)
+  auxiliary private _proof_<n> (tactic lemma of Cleap.Bridge.U3Tests.regS.exists_iff)
+  auxiliary private _proof_<n> (tactic lemma of Cleap.Bridge.U3Tests.regS.exists_iff)
 -/
 #guard_msgs in
 #registration_check command Cleap.Bridge.GraphGenPair.elabLogicGraph in
