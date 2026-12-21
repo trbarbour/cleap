@@ -180,6 +180,7 @@ def runtimeModules : List Entry := [
 
 /-- The source semantics' modules. -/
 def sourceModules : List Entry := [
+    (`Cleap.Source.CaseRefine, "a case refined in its branches; the typed pairing limit (step A5, Z5, H2)"),
     (`Cleap.Source.Checked, ""),
     (`Cleap.Source.PairObs, ""),
     (`Cleap.Source.Recursion, ""),

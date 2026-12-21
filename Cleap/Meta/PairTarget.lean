@@ -4,6 +4,7 @@ import Cleap.Bridge.Extract
 import Cleap.Bridge.RecLSLift
 import Cleap.Bridge.Regions
 import Cleap.Meta.CaseTree
+import Cleap.Source.CaseRefine
 
 /-!
 # Cleap.Meta.PairTarget: the target side of a generated pairing (step V4)
@@ -1399,8 +1400,42 @@ structure Target where
   /-- The generated reference forms of callees. -/
   callees : Array Name
 
+/-- A list of numerals read off a term, by reduction. -/
+partial def readNatList (e : Expr) : MetaM (Option (List Nat)) := do
+  let e ← withTransparency .all (whnf e)
+  if e.isAppOfArity ``List.nil 1 then return some []
+  unless e.isAppOfArity ``List.cons 3 do return none
+  let some n ← (evalNat (← withTransparency .all (whnf e.appFn!.appArg!))).run | return none
+  let some ns ← readNatList e.appArg! | return none
+  return some (n :: ns)
+
+/-- **Z5 of step A5: a case on a variable whose branch reads it**, decided by the source-level
+function `Cleap.Source.findLimit` (by reduction), before any prediction: the path of the case and the
+branch. The lifter reads the scrutinee there as the constructor and `source%` as the variable; the
+two have one meaning (`Cleap.Source.refineCase_iff`), but no pairing rule covers the refinement. -/
+def pairingLimit? (src : Expr) : MetaM (Option (List Nat × Cleap.Source.CaseBranch)) := do
+  let e ← mkAppM ``Cleap.Source.findLimit #[src, ← mkListLit (mkConst ``Nat) []]
+  let r ← withTransparency .all (whnf e)
+  if r.isAppOfArity ``Option.none 1 then return none
+  unless r.isAppOfArity ``Option.some 2 do
+    refuse m!"internal: the pairing limit of the source term does not reduce"
+  let l ← withTransparency .all (whnf r.appArg!)
+  unless l.isAppOfArity ``Cleap.Source.PairingLimit.scrutineeInBranch 2 do
+    refuse m!"internal: an unknown pairing limit{indentExpr l}"
+  let some path ← readNatList l.appFn!.appArg! | refuse m!"internal: the limit's path does not reduce"
+  let b ← withTransparency .all (whnf l.appArg!)
+  let branch : Cleap.Source.CaseBranch :=
+    if b.isConstOf ``Cleap.Source.CaseBranch.zero then .zero else .succ
+  return some (path, branch)
+
 /-- **The target of a query**: translate, normalize, unify once, emit `q.T` and `q.toRef_eq`. -/
 def emitTarget (q : Name) (src : Expr) : MetaM Target := do
+  if let some (path, branch) ← pairingLimit? src then
+    let bt := match branch with | .zero => "zero" | .succ => "successor"
+    refuse m!"the case at {toString path} inspects a variable that its {bt} branch reads \
+      (`Cleap.Source.PairingLimit.scrutineeInBranch`, step A5 Z5): the lifted program reads the \
+      scrutinee there as the constructor, the source term as the variable; the two have one meaning \
+      (`Cleap.Source.refineCase_iff`), but the generated pairing has no rule for the refinement"
   let roots ← allocRoots [] src {}
   let trace : Trace ← IO.mkRef #[]
   let (Tval, eqTy, eqVal, lemmas) ← withLocalDeclD `n (mkConst ``Nat) fun n => do
