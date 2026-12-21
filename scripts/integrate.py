@@ -32,8 +32,8 @@ Usage:
 
 `candidate` (step I8, doc/TASK-I8.md): two reviewed changes tested once as one candidate. Without `--read` it builds
 the candidate locally, checks B1/B2 on it and prints its diff (exit 4); with `--read TIP` it runs the candidate's
-gates on a draft pull request and stops at the verdict (exit 3: would land; 5: discarded, integrate each alone);
-`--land` lands a green candidate by a fast-forward push of `main` (only once CLAUDE.md allows it). It needs
+gates on a pull request of its own and stops at the verdict (exit 3: would land; 5: discarded, integrate each alone);
+`--land` lands a green candidate by merging its pull request, head pinned (only once CLAUDE.md allows it). It needs
 scripts/rebuild-sets.py (step I9). `candidate-history` is T1: B1/B2 on each pair of consecutive landings.
 
 `--dry-run` observes and prints each decision but neither updates a branch nor merges (I8's dry run).
@@ -750,8 +750,9 @@ def candidate_branch(a: int, b: int) -> str:
 
 
 def candidate_pr(repo: str, branch: str, tip: str, a: Change, b: Change, main: str) -> int:
-    """The draft pull request that runs every gate on the tip (B3), as for any change: GitHub's test merge of the
-    tip into main has the tip's tree, and the store published for main's tree is restored (CB2)."""
+    """The pull request that runs every gate on the tip (B3), as for any change: GitHub's test merge of the
+    tip into main has the tip's tree, and the store published for main's tree is restored (CB2). Not a draft: GitHub
+    refuses to merge a draft, and landing (B4) merges this pull request; its title says it is never merged by hand."""
     git("push", "-q", "origin", f"{tip}:refs/heads/{branch}")
     owner = repo.split("/")[0]
     found = gh([f"repos/{repo}/pulls?state=open&head={owner}:{branch}"])
@@ -761,8 +762,8 @@ def candidate_pr(repo: str, branch: str, tip: str, a: Change, b: Change, main: s
             f"({b.head[:10]}) merged in order. Its gates are the test; it is never reviewed or merged by hand. "
             f"Reviews: #{a.pr}, #{b.pr} (B6). The tree main + #{a.pr} alone is never tested (B5).\n\n"
             "🤖 Generated with [Claude Code](https://claude.com/claude-code)")
-    pr = gh(["-X", "POST", f"repos/{repo}/pulls", "-f", f"title=I8 candidate: #{a.pr} + #{b.pr}",
-             "-f", f"head={branch}", "-f", "base=main", "-f", f"body={body}", "-F", "draft=true"])
+    pr = gh(["-X", "POST", f"repos/{repo}/pulls", "-f", f"title=I8 candidate: #{a.pr} + #{b.pr} (landed by the queue script, never by hand)",
+             "-f", f"head={branch}", "-f", "base=main", "-f", f"body={body}"])
     return int(pr["number"])
 
 
@@ -784,12 +785,19 @@ def observe_candidate(repo: str, recorded_main: str, a: Change, b: Change, branc
                 codex_clean=(codex_state(repo, a.pr), codex_state(repo, b.pr)))
 
 
-def land_candidate(repo: str, tip: str, recorded_main: str, a: Change, b: Change) -> str | None:
-    """B4: main moves to the tip in one push, fast-forward only, so both land or neither (git refuses the push if
-    main moved). Returns None when landed and both changes show as merged, else what went wrong."""
-    git("push", "-q", "origin", f"{tip}:refs/heads/main")
-    if main_sha(repo) != tip:
-        return f"incident (N1): main is not the tip {tip[:10]} after the push"
+def land_candidate(repo: str, number: int, tip: str, recorded_main: str, a: Change, b: Change) -> str | None:
+    """B4: both land or neither, in one merge of the candidate's pull request with its head pinned to the tip (since
+    21 December `main` is protected: a change reaches it only through a pull request whose "all green" passed). The
+    merge commit has the tip's tree, which is the tree tested, and its first parent must be the recorded main
+    (acceptance 1). Returns None when landed and both changes show as merged, else what went wrong."""
+    res = gh(["-X", "PUT", f"repos/{repo}/pulls/{number}/merge", "-f", "merge_method=merge", "-f", f"sha={tip}"])
+    merged: str = res["sha"]
+    commit = gh([f"repos/{repo}/commits/{merged}"])
+    first_parent: str = commit["parents"][0]["sha"]
+    tip_tree: str = gh([f"repos/{repo}/commits/{tip}"])["commit"]["tree"]["sha"]
+    if first_parent != recorded_main or commit["commit"]["tree"]["sha"] != tip_tree:
+        return (f"incident (N1): landed as {merged[:10]} on {first_parent[:10]}; the tested pair was main "
+                f"{recorded_main[:10]} with the tip {tip[:10]}")
     for _ in range(24):
         if all(gh([f"repos/{repo}/pulls/{c.pr}"])["merged"] for c in (a, b)):
             return None
@@ -801,7 +809,7 @@ def candidate(repo: str, na: int, nb: int, read: str | None, land: bool, logpath
               poll: float) -> tuple[str, str]:
     """I8.2. Without `read`: build the candidate locally, check B1/B2 on it, print its combined diff, exit
     ("built", tip): the integrator reads the diff (B3). With `read` = that tip: rebuild it (the same tip, being
-    deterministic), run its gates on a draft pull request, then land it (`land`) or stop at the verdict (a dry
+    deterministic), run its gates on a pull request of its own, then land it (`land`) or stop at the verdict (a dry
     run, T2). Returns (outcome, detail); outcome is built, would-land, landed, discarded or stopped."""
     try:
         red = backstop_red(repo)
@@ -854,7 +862,7 @@ def candidate(repo: str, na: int, nb: int, read: str | None, land: bool, logpath
                 if decide_candidate(observe_candidate(repo, recorded_main, a, b, branch, tip)) != act:
                     continue
                 try:
-                    problem = land_candidate(repo, tip, recorded_main, a, b)
+                    problem = land_candidate(repo, number, tip, recorded_main, a, b)
                 finally:
                     drop_candidate(repo, None, branch)
                 if problem is not None:
