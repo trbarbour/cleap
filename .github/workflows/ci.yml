@@ -30,6 +30,14 @@ jobs:
     # 30 cut such runs off. 90 since I6 (doc/TASK-I6.md C1): the Lake store starts cold, and a cold
     # build of the whole tree on two cores is near 60 minutes; 90 still stops a build that hangs.
     timeout-minutes: 90
+    # C2b: a Lean panic (`appFn!` on a constant, `xs[i]!` out of range, ...) prints to stderr and
+    #      returns a default value, so the build and every `#guard_msgs` still passed (the G9
+    #      regression of PR 262, 20 December). With this variable the Lean runtime aborts on a
+    #      panic, so the module, and the step that built or ran it, fails. It covers every step of
+    #      the job: the build, the audit, inventory and coverage executables. A module fetched from
+    #      the store was built under the same policy (the store's namespace is versioned below).
+    env:
+      LEAN_ABORT_ON_PANIC: "1"
     steps:
       # Depth 2: the cache keys below name the base commit, HEAD^1 (for a PR, HEAD is GitHub's test merge
       # of the PR into its base; for main, the merge commit of the PR that just landed).
@@ -46,7 +54,8 @@ jobs:
       #      The store is restored from the PR's own newest store and main's store for this exact base
       #      (else main's newest); both extract into one directory, a union (same name, same bytes).
       #      Keys: main saves lakestore-...-main-<sha>; a PR saves lakestore-...-pr-<N>-<base>-<head>.
-      #      The namespace is versioned (lakestore-v2): change it when the acceptance policy changes. v2
+      #      The namespace is versioned (lakestore-v3): change it when the acceptance policy changes. v3
+      #      (C2b: a panic fails the build) starts cold like v2, so no stored module predates the policy. v2
       #      starts cold, with no seed from older caches (doc/TASK-I6.md C1): when neither store is found,
       #      the build is cold.
       - name: Compute the Lake store keys
@@ -54,7 +63,7 @@ jobs:
         run: |
           echo "LAKE_ARTIFACT_CACHE=true" >> "$GITHUB_ENV"
           echo "LAKE_CACHE_DIR=$HOME/lake-store" >> "$GITHUB_ENV"
-          prefix="lakestore-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}"
+          prefix="lakestore-v3-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}"
           base=$(git rev-parse HEAD^1)
           if [ "${{ github.event_name }}" = "pull_request" ]; then
             pr="$prefix-pr-${{ github.event.pull_request.number }}"

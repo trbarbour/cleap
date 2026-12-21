@@ -21,6 +21,9 @@ jobs:
     runs-on: ubuntu-latest
     # 31 + 9 minutes locally; CI's two cores are slower.
     timeout-minutes: 300
+    # C2b: a Lean panic aborts the process, so the step fails (as in ci.yml).
+    env:
+      LEAN_ABORT_ON_PANIC: "1"
     steps:
       - uses: actions/checkout@v7
 
@@ -30,7 +33,7 @@ jobs:
         run: |
           echo "LAKE_ARTIFACT_CACHE=true" >> "$GITHUB_ENV"
           echo "LAKE_CACHE_DIR=$HOME/lake-store" >> "$GITHUB_ENV"
-          echo "main=lakestore-v2-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-main-" >> "$GITHUB_OUTPUT"
+          echo "main=lakestore-v3-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-main-" >> "$GITHUB_OUTPUT"
 
       - name: Restore main's Lake store
         uses: actions/cache/restore@v5
