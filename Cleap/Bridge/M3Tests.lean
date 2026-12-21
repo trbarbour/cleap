@@ -51,6 +51,7 @@ info: #logic_graph Cleap.Bridge.M3Tests.shiftedP: public inputs lo : N, hi : N (
 observation: the result, of type N
 shiftedP.graph: the graph, relating each public input to the results it admits
 shiftedP.graph_iff: at the input lo, hi, the number v is in the graph exactly when 1 ≤ v ∧ lo ≤ v - 1 ∧ v - 1 ≤ hi (on numbers: the result is the private unknown plus 1, removed by the shift law; the lower bound 1 ≤ v is part of the graph)
+shiftedP.exists_iff: at the input lo, hi, a result exists exactly when lo ≤ hi (the selection law: the guards at the lower endpoint of the private unknown's interval); shiftedP.endpoint_mem: there the result lo + 1 is one
 -/
 #guard_msgs in
 #logic_graph shiftedP public lo hi
@@ -183,6 +184,7 @@ theorem f5_zero : (shifted.replyAny at13 zero).outcome = (shifted.replyAny at13 
 
 /--
 info: certified: this value is excluded, by the rule valueGuard (tree valueGuard; witnessed at the canonical valuation of the input)
+reason: the one preimage 4 of the private unknown fails guard 2: 4 - 3 ≤ 0 (the sum is 1) is false
 cuts of the round, beside the outcome: budget cut at stage 0
 -/
 #guard_msgs in
@@ -212,6 +214,7 @@ info: #logic_graph Cleap.Bridge.M3Tests.mutY2: public inputs lo : N, hi : N (in 
 observation: the result, of type N
 mutY2.graph: the graph, relating each public input to the results it admits
 mutY2.graph_iff: at the input lo, hi, the number v is in the graph exactly when 2 ≤ v ∧ lo ≤ v - 2 ∧ v - 2 ≤ hi (on numbers: the result is the private unknown plus 2, removed by the shift law; the lower bound 2 ≤ v is part of the graph)
+mutY2.exists_iff: at the input lo, hi, a result exists exactly when lo ≤ hi (the selection law: the guards at the lower endpoint of the private unknown's interval); mutY2.endpoint_mem: there the result lo + 2 is one
 -/
 #guard_msgs in
 #logic_graph mutY2 public lo hi
@@ -242,55 +245,61 @@ theorem t4 :
 /-! ## T5: the replies, verbatim -/
 
 /--
-info: has a result: 1 (a witness generated from the source's selection law: the lower endpoint of the private unknown's interval; checked: a total value derived at the input)
+info: has a result: 1 (a witness generated from the source's selection law: the result at the lower endpoint of the private unknown's interval; checked: a total value derived at the input)
 cuts of the round, beside the outcome: none
 -/
 #guard_msgs in
 #logic_neg_show shifted.replyAny (Request.any (shifted.input 0 3)) full
 /--
 info: certified: this value is excluded, by the rule outsideImage (tree outsideImage; witnessed at the canonical valuation of the input)
+reason: no preimage: every result at this input is at least 1
 cuts of the round, beside the outcome: none
 -/
 #guard_msgs in
 #logic_neg_show shifted.reply (Request.value (shifted.input 0 3) (.ofNat 0)) full
 /--
 info: certified: this value is excluded, by the rule valueGuard (tree valueGuard; witnessed at the canonical valuation of the input)
+reason: the one preimage 4 of the private unknown fails guard 2: 4 - 3 ≤ 0 (the sum is 1) is false
 cuts of the round, beside the outcome: none
 -/
 #guard_msgs in
 #logic_neg_show shifted.reply (Request.value (shifted.input 0 3) (.ofNat 5)) full
 /--
-info: has a result: 2 (a witness generated from the source's selection law: the lower endpoint of the private unknown's interval; checked: a total value derived at the input)
+info: has a result: 2 (a witness generated from the source's selection law: the result at the lower endpoint of the private unknown's interval; checked: a total value derived at the input)
 cuts of the round, beside the outcome: none
 -/
 #guard_msgs in
 #logic_neg_show shifted.replyAny (Request.any (shifted.input 1 3)) full
 /--
 info: certified: this value is excluded, by the rule outsideImage (tree outsideImage; witnessed at the canonical valuation of the input)
+reason: no preimage: every result at this input is at least 1
 cuts of the round, beside the outcome: none
 -/
 #guard_msgs in
 #logic_neg_show shifted.reply (Request.value (shifted.input 1 3) (.ofNat 0)) full
 /--
 info: certified: this value is excluded, by the rule valueGuard (tree valueGuard; witnessed at the canonical valuation of the input)
+reason: the one preimage 4 of the private unknown fails guard 2: 4 - 3 ≤ 0 (the sum is 1) is false
 cuts of the round, beside the outcome: none
 -/
 #guard_msgs in
 #logic_neg_show shifted.reply (Request.value (shifted.input 1 3) (.ofNat 5)) full
 /--
-info: has a result: 3 (a witness generated from the source's selection law: the lower endpoint of the private unknown's interval; checked: a total value derived at the input)
+info: has a result: 3 (a witness generated from the source's selection law: the result at the lower endpoint of the private unknown's interval; checked: a total value derived at the input)
 cuts of the round, beside the outcome: none
 -/
 #guard_msgs in
 #logic_neg_show shifted.replyAny (Request.any (shifted.input 2 2)) full
 /--
 info: certified: this value is excluded, by the rule outsideImage (tree outsideImage; witnessed at the canonical valuation of the input)
+reason: no preimage: every result at this input is at least 1
 cuts of the round, beside the outcome: none
 -/
 #guard_msgs in
 #logic_neg_show shifted.reply (Request.value (shifted.input 2 2) (.ofNat 0)) full
 /--
 info: certified: this value is excluded, by the rule valueGuard (tree valueGuard; witnessed at the canonical valuation of the input)
+reason: the one preimage 4 of the private unknown fails guard 2: 4 - 2 ≤ 0 (the sum is 2) is false
 cuts of the round, beside the outcome: none
 -/
 #guard_msgs in
@@ -320,7 +329,7 @@ cuts of the round, beside the outcome: none
   let lo : N := free; let hi : N := free; let y : N := free; atom!(lo ≤ y) &> atom!(y ≤ hi) &> N.succ y
 
 /--
-info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 10 declarations
+info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 12 declarations
 -/
 #guard_msgs in
 #e8_rollback command Cleap.Bridge.GraphGenPair.elabLogicGraph in
@@ -340,9 +349,7 @@ info: rollback: command `Cleap.Bridge.NegTableGen.elabLogicNegTable`: the inject
 #registration_check command Cleap.Bridge.NegTableGen.elabLogicNegTable in
 #logic_neg_table regSh rules [guardAtom, letFree, valueGuard, outsideImage]
 
-/--
-info: client view of `Cleap.Bridge.M3Client.shifted`: exactly the 32 expected lines
--/
+/-- info: client view of `Cleap.Bridge.M3Client.shifted`: exactly the 34 expected lines -/
 #guard_msgs in
 #client_expect Cleap.Bridge.M3Client.shifted [
   "decl Cleap.Bridge.M3Client.shifted.body by `#logic_graph`",
@@ -350,6 +357,8 @@ info: client view of `Cleap.Bridge.M3Client.shifted`: exactly the 32 expected li
   "decl Cleap.Bridge.M3Client.shifted.cmpF by `#logic_graph_covers`",
   "decl Cleap.Bridge.M3Client.shifted.coversAt by `#logic_graph_covers`",
   "decl Cleap.Bridge.M3Client.shifted.coversAtRead by `#logic_graph_covers`",
+  "decl Cleap.Bridge.M3Client.shifted.endpoint_mem by `#logic_graph`",
+  "decl Cleap.Bridge.M3Client.shifted.exists_iff by `#logic_graph`",
   "decl Cleap.Bridge.M3Client.shifted.graph by `#logic_graph`",
   "decl Cleap.Bridge.M3Client.shifted.graphCovers by `#logic_graph_covers`",
   "decl Cleap.Bridge.M3Client.shifted.graphSound by `#logic_graph_sound`",

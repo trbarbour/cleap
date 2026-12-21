@@ -1777,7 +1777,7 @@ def AnyStatus.render {V : Type} (L : RuleLib) (names : List L.Root) (text : V â†
       s!"; uses library rules not enabled at the root: {", ".intercalate (uses.map L.label)} (a table selects roots; subproofs come from the library)"
     s!"certified: no result at this input, by the rule {L.label (L.root c)} (tree {L.text c}; every total output excluded){usesTxt}"
   | .hasResult v .supplied => s!"has a result: {text v} (a supplied witness, checked: a total value derived at the input)"
-  | .hasResult v .generated => s!"has a result: {text v} (a witness generated from the source's selection law: the lower endpoint of the private unknown's interval; checked: a total value derived at the input)"
+  | .hasResult v .generated => s!"has a result: {text v} (a witness generated from the source's selection law: the result at the lower endpoint of the private unknown's interval; checked: a total value derived at the input)"
   | .noRule => "unanswered: no rule of scope \"no result\" in the table applies (the absence search is exact for the table at this input)"
   | .noCertificate => "unanswered: no certificate of absence found (the absence search returned nothing; its knowledge of the table is not supplied)"
   | .unattainable => "unattainable: no valuation of the domain has this input"

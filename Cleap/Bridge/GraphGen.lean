@@ -518,6 +518,22 @@ def readResultF : Nat → List SVal → Expr → TermElabM (Except String SVal)
       | .ok _ => return .error "a successor of a pair"
       | .error e => return .error e
     | ``Cleap.Source.Tm.let_ => return .error "a local binding or a private unknown before the result"
+    | ``Cleap.Source.Tm.recNat =>
+      -- Step M4.3 (X7): addition `R + z`, the recursion `recNat R z (succ #0)` (`Tm.add`); any
+      -- other step (the mutant `Tm.addM` among them) is not read.
+      let isAdd ← match ← viewTm? a[4]! with
+        | some (``Cleap.Source.Tm.succ, sa) =>
+          match ← viewTm? sa[1]! with
+          | some (``Cleap.Source.Tm.var, va) => pure ((← Cleap.Bridge.Printer.varIndex va[2]!) == 0)
+          | _ => pure false
+        | _ => pure false
+      unless isAdd do
+        return .error "a recursion other than addition (`recNat` whose step is not the successor \
+          of the recursive result)"
+      match ← readResultF n env a[2]!, ← readResultF n env a[3]! with
+      | .ok (.num tR), .ok (.num tZ) => return .ok (.num (← `($tR + $tZ)))
+      | .ok _, .ok _ => return .error "an addition of something other than numbers"
+      | .error e, _ | _, .error e => return .error e
     | _ => return .error s!"a result that is not built from the inputs (`{k.getString!}`)"
 
 /-- `readResultF` with enough fuel for any body the reader builds. -/
@@ -647,6 +663,17 @@ def shiftOf (y : Name) : SVal → Option Nat
     | _ => none
   | .pair _ _ | .bot => none
 
+/-- **X7's shape** (step M4.3): the result is `y + x` for a term `x` of the public inputs that is
+not a literal (a literal is L1's shift) and does not mention `y`: the offset law with a public `k`.
+Its applicability is this syntactic check; at a decoded input it is `shift_elim` at `k := x`. -/
+def offsetOf (y : Name) : SVal → Option Term
+  | .num t => match t with
+    | `($a + $b) =>
+      if a.raw.isIdent && a.raw.getId == y && b.raw.isNatLit?.isNone && !mentions b y then some b
+      else none
+    | _ => none
+  | .pair _ _ | .bot => none
+
 /-- The readable form `L ≤ R` / `L = R` of an atom, and its proof term from `atom_le_iff` /
 `atom_eq_iff` at the condition `c` and the environment `δ`. -/
 def atomProp (c : Expr) (δ : Term) (a : AtomRead) : TermElabM (Term × Term) := do
@@ -758,6 +785,9 @@ inductive IffForm where
   | point
   /-- The result is the private unknown plus `k`, removed by the shift law (U3.1, L1). -/
   | shift (k : Nat)
+  /-- The result is the private unknown plus a public term `k`, removed by the offset law (step M4.3,
+  X7: the shift law at a public `k`); the lower bound `k ≤ v` is kept (X8). -/
+  | offset (k : String)
   /-- The private unknown is fixed by an equation and substituted (U3.2, L2); `premise` is the
   definedness premise, if one was kept. -/
   | subst (eqn : String) (premise : Option String)
@@ -890,6 +920,31 @@ def emitGraphIffNested (cmd q : Name) (route : GraphRoute) (binders : Array Iden
   return some (.ok (.nested (privBs.map fun (n, _, ys) =>
     (toString n, ys.map (toString ·.getId)))))
 
+/-- **The selection law's lower endpoint, symbolically** (step M4.2, X5): where every guard that
+mentions the private unknown `y` is a lower bound `L ≤ y` (`y` alone on the right) or an upper bound
+`y ≤ U` (`y` alone on the left), the largest lower bound (`0` without one), and the item index of
+the lower bound when there is exactly one (its conjunct `L ≤ L` is then dropped); `none` otherwise. -/
+def lowerEnd? (y : Name) (items : List Item) : TermElabM (Option (Term × Option Nat)) := do
+  let mut lows : List (Term × Nat) := []
+  for (it, j) in items.zipIdx do
+    let .guard _ _ a := it | continue
+    let ys := a.ts.filter fun (_, _, t) => mentions t y
+    if ys.isEmpty then continue
+    unless a.le do return none
+    let [(_, cv, t)] := ys | return none
+    unless t.raw.isIdent && t.raw.getId == y do return none
+    let others := a.ts.filter fun (_, _, t) => !mentions t y
+    if cv == -1 && others.all (fun (_, c, _) => c > 0) && a.kv ≥ 0 then
+      let pos := others.map fun (_, c, t) => (c.toNat, t)
+      lows := lows ++ [(← sumNT pos a.kv.toNat, j)]
+    else if cv == 1 && others.all (fun (_, c, _) => c < 0) && a.kv ≤ 0 then
+      continue
+    else return none
+  match lows with
+  | [] => return some (Syntax.mkNumLit "0", none)
+  | [(l, j)] => return some (l, some j)
+  | (l, _) :: ls => return some (← ls.foldlM (fun acc (l', _) => `(max $acc $l')) l, none)
+
 /-- **`q.graph_iff`** (U1.4, U2, U3): emitted when the body is in the fragment, with the form it took;
 otherwise the reason. `binders` are the statement's binders over `Nat` (source order), `input` the
 decoded input of `selGraph`, `env` the inputs as symbolic values (innermost first), `resTy` the
@@ -1003,6 +1058,28 @@ def emitGraphIff (cmd q : Name) (route : GraphRoute) (binders : Array Ident) (in
             (exists_congr fun $y => $chain)).trans
           (Cleap.Bridge.GraphRead.shift_elim (fun $y => [$(propsY.toArray),*]) $kS $v)),
         IffForm.shift k)
+    else if let some kT := offsetOf y.getId br.resV then do
+      -- Step M4.3, X7: the result is `y + k` for a public term `k`; on numbers, with `k ≤ v` (X8).
+      let wv ← `(Cleap.Source.Val.ofNat $v)
+      let resT ← match br.resV with
+        | .num t => pure t
+        | .pair .. | .bot => return .error "internal: an offset pair"
+      let leaf : Term → Term → TermElabM Term := fun δ' r =>
+        `((Cleap.Bridge.GraphRead.read_leaf $r $δ' rfl $wv).trans
+          (Cleap.Bridge.GraphRead.ofNat_eq_iff $v $resT))
+      let (propsY, chain) ← chainOf wv δy br.items br.res leaf
+      let propsV ← match ← propsAt (← `($v - $kT)) with
+        | .error e => return .error e
+        | .ok (ps, _) => pure ps
+      let kTxt := toString (← PrettyPrinter.ppTerm kT)
+      pure (← `(∀ ($v : Nat),
+          Cleap.Bridge.Graph.selGraph $(id `sel) $(id `body) $input (Cleap.Source.Val.ofNat $v) ↔
+            $(← conjET ((← `(($kT : Nat) ≤ $v)) :: propsV))),
+        ← `(fun $binders* $v =>
+          ((Cleap.Bridge.GraphRead.read_free $restS rfl $δ $wv).trans
+            (exists_congr fun $y => $chain)).trans
+          (Cleap.Bridge.GraphRead.shift_elim (fun $y => [$(propsY.toArray),*]) $kT $v)),
+        IffForm.offset kTxt)
     else if let some (j, i) := solve? then do
       -- U3.2, L2: the guard `y + X = Z` at item `j`; `y := Z - X` (or `Z`), premise `X ≤ Z` kept.
       let (propsY, chain) ← chainOf v δy br.items br.res (leafVal v) (solve? := some (j, i))
@@ -1050,6 +1127,40 @@ def emitGraphIff (cmd q : Name) (route : GraphRoute) (binders : Array Ident) (in
   let giTy ← (·.type) <$> getConstInfo gi
   recordRead q { thm := gi, route := route, stmt := giTy, generated := true }
   Cleap.Meta.Atomic.checkpoint "readRecord"
+  -- Step M4.2 (X5): readable existence on numbers, from the selection law's lower endpoint and
+  -- `q.graph_iff`: a result exists exactly when the guards hold at the endpoint, and the result at the
+  -- endpoint is one. The arithmetic between the two readable predicates is decided by `omega`
+  -- (Classical-free: hypotheses and atomic goals only).
+  let onNat := match form with | .point | .shift _ | .offset _ => true | _ => false
+  if onNat && binders.size > 0 then
+    if let some (lo, skip) ← lowerEnd? y.getId br.items then
+      if let .ok (ps, .num wT) ← propsAt lo skip then
+        let giI := mkCIdent gi
+        let rhs ← conjET ps
+        let mut stE ← `((∃ $v:ident : Nat, Cleap.Bridge.Graph.selGraph $(id `sel) $(id `body) $input
+            (Cleap.Source.Val.ofNat $v)) ↔ $rhs)
+        for b in binders.reverse do
+          stE ← `(∀ ($b : Nat), $stE)
+        -- `omega` on atoms and conjunctions only (`and_intros` first): on an `↔` or a conjunction
+        -- goal its proof uses `Classical.choice`, which the axiom policy refuses.
+        let valE ← `(fun $binders* => Iff.intro
+          (fun hex => Exists.elim hex fun $v h => by
+            have hh := ($giI $binders* $v).mp h
+            and_intros <;> first | trivial | omega)
+          (fun h => Exists.intro $wT (($giI $binders* $wT).mpr
+            (by and_intros <;> first | trivial | omega))))
+        let mut stW ← `($rhs → Cleap.Bridge.Graph.selGraph $(id `sel) $(id `body) $input
+            (Cleap.Source.Val.ofNat $wT))
+        for b in binders.reverse do
+          stW ← `(∀ ($b : Nat), $stW)
+        let valW ← `(fun $binders* h => ($giI $binders* $wT).mpr
+          (by and_intros <;> first | trivial | omega))
+        -- Where `omega` does not decide the step (outside the law's shape), nothing is emitted and
+        -- the report has no line for it.
+        try
+          addGenClaim cmd (q ++ `exists_iff) stE valE
+          addGenClaim cmd (q ++ `endpoint_mem) stW valW
+        catch _ => pure ()
   return .ok form
 
 /-- **A claim rewritten through `q.graph_iff`** (U1.4, G2): `src`'s statement with its graph
@@ -1206,6 +1317,9 @@ def graphIffLine (q : Name) (input : String) (r : Except String IffForm) : MetaM
         | .point => " (on numbers: the private unknown is the result, removed by the one-point rule)"
         | .shift k => s!" (on numbers: the result is the private unknown plus {k}, removed by the \
             shift law; the lower bound {k} ≤ {v} is part of the graph)"
+        | .offset k => s!" (on numbers: the result is the private unknown plus the public {k}, \
+            removed by the offset law, the shift law at a public {k}; the lower bound {k} ≤ {v} is \
+            part of the graph)"
         | .subst eqn none => s!" (the private unknown is fixed by a guard, solved as {eqn}, and \
             substituted)"
         | .subst eqn (some prem) => s!" (the private unknown is fixed by a guard, solved as {eqn}, \
@@ -1218,10 +1332,29 @@ def graphIffLine (q : Name) (input : String) (r : Except String IffForm) : MetaM
             | ys => s!"the pair {n} as {", ".intercalate ys}, shared by its projections"
           s!" (nested existentials in binding order, one per private binder: {", ".intercalate each}; \
             step G9.1)"
-      let onNat := match form with | .point | .shift _ => true | _ => false
+      let onNat := match form with | .point | .shift _ | .offset _ => true | _ => false
       let what := if onNat then "the number" else "the result"
-      return m!"{MessageData.ofConstName (q ++ `graph_iff)}: at the input {input}, {what} {v} \
+      let line := m!"{MessageData.ofConstName (q ++ `graph_iff)}: at the input {input}, {what} {v} \
         is in the graph exactly when {txt.replace "Cleap.Source." ""}{note}"
+      -- Step M4.2 (X5): readable existence, when it was generated.
+      let ex := q ++ `exists_iff
+      unless (← getEnv).contains ex do return line
+      let exTy ← inferType (mkConst ex)
+      forallTelescope exTy fun _ b => do
+        let cond := match b.iff? with | some (_, r) => r | none => b
+        let ctxt := toString (← withOptions (fun o => o.setBool `pp.fieldNotation false) (ppExpr cond))
+        let em := q ++ `endpoint_mem
+        let wtxt ← if (← getEnv).contains em then
+            forallTelescope (← inferType (mkConst em)) fun _ b => do
+              let w := b.appArg!
+              let w := if w.isAppOfArity ``Cleap.Source.Val.ofNat 1 then w.appArg! else w
+              pure (toString (← ppExpr w))
+          else pure "?"
+        let when := if ctxt == "True" then "at every input (no guard bounds the private unknown \
+            from above)" else s!"exactly when {ctxt.replace "Cleap.Source." ""} (the selection law: the \
+            guards at the lower endpoint of the private unknown's interval)"
+        return m!"{line}\n{MessageData.ofConstName ex}: at the input {input}, a result exists {when}; \
+          {MessageData.ofConstName em}: there the result {wtxt} is one"
 
 /-- The statement binders of the public inputs: the source's names of the leading unknowns. -/
 def inputIdents (q : Name) (pos : List Nat) : MetaM (List Ident) := do
@@ -1329,7 +1462,8 @@ def runGraph (q : Name) (xs : Array Name) : TermElabM Report := do
     names: read off the binders of `{`LogicSkel ++ q}`, as the elaborator recorded them; positions \
     and roots are checked by the kernel (`{q ++ `opened}`, `{q ++ `pubsTyped}`){hygLine}\n\
     {iffLine}\n\
-    added: {graphNames q pubs.length ++ (if iffR matches .ok _ then [q ++ `graph_iff] else [])}" }
+    added: {graphNames q pubs.length ++ (if iffR matches .ok _ then [q ++ `graph_iff] else []) ++
+      (if (← getEnv).contains (q ++ `exists_iff) then [q ++ `exists_iff, q ++ `endpoint_mem] else [])}" }
 
 /-! ## The shared set-up of the second and third requests -/
 
