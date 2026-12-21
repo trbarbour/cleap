@@ -1,0 +1,446 @@
+#!/usr/bin/env python3
+"""Stage timing of landed pull requests, from GitHub's API (step I7.1, doc/TASK-I7.md K1, K2).
+
+For each landed pull request it computes: opened; the frozen head (the last commit that is not a
+merge of `main`) and when it was pushed; each CI run (queue, runner start, end, verdict); Codex's
+last receipt; approval (the first moment the frozen head had every check complete and a Codex receipt
+with no finding open); selection (the later of approval and the previous landing); the refresh (the
+first merge of `main` pushed after selection) and its run; merge. Each wait gets one cause from a
+fixed list (K1). Per round it prints the medians and slowest stages, the ready queue's length,
+landings per busy hour, runner minutes per landing, and the two figures of N3
+(doc/integration/PLAN.md): the median from approval to landing and the share within 45 minutes.
+
+Usage:
+    scripts/merge-log.py [--repo OWNER/NAME] [--hold PR:START:END ...] PR [PR ...]
+
+The pull requests are given in landing order. Times are UTC. A hold (Tim's) is given as
+`PR:YYYY-MM-DDTHH:MM:SSZ:YYYY-MM-DDTHH:MM:SSZ` and its overlap with any wait is counted as "held".
+Needs `gh` with read access, run inside a clone of the repository (it fetches `refs/pull/N/head` to
+classify each refresh with `git merge-tree`). Prints Markdown on stdout. Exit 2 on bad arguments.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import statistics
+import subprocess
+import sys
+from dataclasses import dataclass, field
+from datetime import datetime, timedelta, timezone
+from typing import Any, Final
+
+CAUSES: Final = (
+    "own CI and review",
+    "waiting for the front",
+    "waiting for main's run",
+    "idle before the refresh",
+    "conflict resolution",
+    "refresh run queued",
+    "refresh run",
+    "a gate other than the build",
+    "idle after the last gate",
+    "held",
+)
+
+CODEX_LOGINS: Final = ("chatgpt-codex-connector[bot]",)
+BUILD_CHECK: Final = "build"
+CI_WORKFLOW: Final = "CI"
+
+
+def gh_json(path: str) -> Any:
+    """One `gh api` GET; the parsed JSON."""
+    out = subprocess.run(["gh", "api", path], capture_output=True, text=True, check=False)
+    if out.returncode != 0:
+        raise RuntimeError(f"gh api {path}: {out.stderr.strip()}")
+    return json.loads(out.stdout)
+
+
+def gh_pages(path: str, key: str | None = None) -> list[Any]:
+    """Every page of a list endpoint (`per_page=100&page=N`; `--paginate` can stop early)."""
+    items: list[Any] = []
+    page = 1
+    sep = "&" if "?" in path else "?"
+    while True:
+        data = gh_json(f"{path}{sep}per_page=100&page={page}")
+        batch = data[key] if key is not None else data
+        assert isinstance(batch, list)
+        items.extend(batch)
+        if len(batch) < 100:
+            return items
+        page += 1
+
+
+def ts(s: str | None) -> datetime | None:
+    return None if s is None else datetime.fromisoformat(s.replace("Z", "+00:00"))
+
+
+def need(t: datetime | None, what: str) -> datetime:
+    if t is None:
+        raise RuntimeError(f"missing time: {what}")
+    return t
+
+
+def minutes(d: timedelta) -> float:
+    return d.total_seconds() / 60.0
+
+
+def hm(t: datetime | None) -> str:
+    return "-" if t is None else t.strftime("%H:%M")
+
+
+@dataclass(frozen=True)
+class Run:
+    run_id: int
+    head: str
+    event: str
+    queued: datetime
+    started: datetime
+    ended: datetime
+    conclusion: str | None
+
+    @property
+    def wall(self) -> float:
+        return minutes(self.ended - self.started)
+
+
+@dataclass(frozen=True)
+class Check:
+    name: str
+    started: datetime | None
+    completed: datetime | None
+    conclusion: str | None
+
+
+@dataclass
+class Stage:
+    cause: str
+    start: datetime
+    end: datetime
+
+    @property
+    def length(self) -> float:
+        return max(0.0, minutes(self.end - self.start))
+
+
+@dataclass
+class Landing:
+    number: int
+    title: str
+    opened: datetime
+    merged: datetime
+    frozen: str
+    frozen_pushed: datetime
+    approved: datetime
+    selected: datetime
+    refresh: str | None
+    refresh_pushed: datetime | None
+    refresh_kind: str
+    landing_run: Run | None
+    last_check: datetime | None
+    runner_minutes: float
+    stages: list[Stage] = field(default_factory=list)
+    notes: list[str] = field(default_factory=list)
+
+    @property
+    def approval_to_landing(self) -> float:
+        return minutes(self.merged - self.approved)
+
+
+def is_refresh(commit: dict[str, Any]) -> bool:
+    """A merge of `main` into the branch (two parents, the usual message)."""
+    msg: str = commit["commit"]["message"]
+    return len(commit["parents"]) == 2 and ("origin/main" in msg or "branch 'main'" in msg
+                                             or "into main" not in msg and "main" in msg.split("\n")[0])
+
+
+def fetch_pr(number: int) -> None:
+    """Make the pull request's commits available to the local repository (for `refresh_kind`)."""
+    subprocess.run(["git", "fetch", "-q", "origin", f"refs/pull/{number}/head"],
+                   capture_output=True, text=True, check=True)
+
+
+def refresh_kind(sha: str, parents: list[str]) -> str:
+    """'clean' when the merge equals git's own conflict-free merge of its parents; 'conflict' when
+    the parents conflict textually; 'edited' when they merge cleanly but the commit's tree differs
+    (doc/CHECKS.md rule 5, TASK-I7 K11: only 'clean' keeps the earlier Codex review)."""
+    assert len(parents) == 2, sha
+    mt = subprocess.run(["git", "merge-tree", "--write-tree", parents[0], parents[1]],
+                        capture_output=True, text=True, check=False)
+    if mt.returncode == 1:
+        return "conflict"
+    if mt.returncode != 0:
+        raise RuntimeError(f"git merge-tree {parents}: {mt.stderr.strip()}")
+    merged_tree = mt.stdout.split("\n", 1)[0].strip()
+    tree = subprocess.run(["git", "rev-parse", f"{sha}^{{tree}}"], capture_output=True, text=True,
+                          check=True).stdout.strip()
+    return "clean" if tree == merged_tree else "edited"
+
+
+def ci_runs(repo: str, sha: str) -> list[Run]:
+    runs = gh_json(f"repos/{repo}/actions/runs?head_sha={sha}&per_page=100")["workflow_runs"]
+    out: list[Run] = []
+    for r in runs:
+        if r["name"] != CI_WORKFLOW:
+            continue
+        out.append(Run(r["id"], sha, r["event"], need(ts(r["created_at"]), "run created"),
+                       need(ts(r["run_started_at"]), "run started"), need(ts(r["updated_at"]), "run updated"),
+                       r["conclusion"]))
+    return sorted(out, key=lambda r: r.queued)
+
+
+def checks(repo: str, sha: str) -> list[Check]:
+    data = gh_json(f"repos/{repo}/commits/{sha}/check-runs?per_page=100")["check_runs"]
+    return [Check(c["name"], ts(c["started_at"]), ts(c["completed_at"]), c["conclusion"]) for c in data]
+
+
+def all_checks_done(cs: list[Check]) -> datetime | None:
+    """When every check on a head had completed successfully (None if one hasn't, or failed)."""
+    if not cs or any(c.completed is None or c.conclusion not in ("success", "skipped", "neutral") for c in cs):
+        return None
+    return max(need(c.completed, c.name) for c in cs)
+
+
+@dataclass(frozen=True)
+class CodexReceipt:
+    at: datetime
+    sha: str
+    clean: bool
+
+
+def codex_receipts(repo: str, number: int) -> list[CodexReceipt]:
+    """Codex's receipts: "Reviewed commit: `sha`", clean ("Didn't find any major issues") or not."""
+    out: list[CodexReceipt] = []
+    for c in gh_pages(f"repos/{repo}/issues/{number}/comments"):
+        if c["user"]["login"] not in CODEX_LOGINS:
+            continue
+        body: str = c["body"]
+        if "codex-review-receipt" not in body or "Reviewed commit:" not in body:
+            continue
+        sha = body.split("Reviewed commit:", 1)[1].split("`")[1]
+        out.append(CodexReceipt(need(ts(c["created_at"]), "comment"), sha, "Didn't find any major issues" in body))
+    for r in gh_pages(f"repos/{repo}/pulls/{number}/reviews"):
+        if r["user"]["login"] not in CODEX_LOGINS or not r.get("commit_id"):
+            continue
+        out.append(CodexReceipt(need(ts(r["submitted_at"]), "review"), r["commit_id"], False))
+    return sorted(out, key=lambda x: x.at)
+
+
+def overlap(a0: datetime, a1: datetime, b0: datetime, b1: datetime) -> timedelta:
+    lo, hi = max(a0, b0), min(a1, b1)
+    return hi - lo if hi > lo else timedelta(0)
+
+
+def split_holds(stage: Stage, holds: list[tuple[datetime, datetime]]) -> list[Stage]:
+    """A stage with each hold's overlap cut out as a "held" stage (holds don't overlap each other)."""
+    pieces: list[Stage] = []
+    cur = stage.start
+    for h0, h1 in sorted(holds):
+        if h1 <= cur or h0 >= stage.end:
+            continue
+        if h0 > cur:
+            pieces.append(Stage(stage.cause, cur, h0))
+        pieces.append(Stage("held", max(cur, h0), min(stage.end, h1)))
+        cur = min(stage.end, h1)
+    if cur < stage.end:
+        pieces.append(Stage(stage.cause, cur, stage.end))
+    return pieces
+
+
+def main_runs(repo: str, since: datetime, until: datetime) -> list[Run]:
+    """`main`'s push runs that overlap the window."""
+    out: list[Run] = []
+    for r in gh_pages(f"repos/{repo}/actions/runs?branch=main&event=push", key="workflow_runs"):
+        if r["name"] != CI_WORKFLOW:
+            continue
+        q, s, e = ts(r["created_at"]), ts(r["run_started_at"]), ts(r["updated_at"])
+        if q is None or s is None or e is None:
+            continue
+        if e < since:
+            break
+        if q <= until:
+            out.append(Run(r["id"], r["head_sha"], "push", q, s, e, r["conclusion"]))
+    return out
+
+
+def landing(repo: str, number: int, prev_landing: datetime | None, mains: list[Run],
+            holds: list[tuple[datetime, datetime]]) -> Landing:
+    pr = gh_json(f"repos/{repo}/pulls/{number}")
+    if not pr.get("merged_at"):
+        raise RuntimeError(f"PR {number} has not landed")
+    opened, merged = need(ts(pr["created_at"]), "created"), need(ts(pr["merged_at"]), "merged")
+    commits = gh_pages(f"repos/{repo}/pulls/{number}/commits")
+    fetch_pr(number)
+    own = [c for c in commits if not is_refresh(c)]
+    if not own:
+        raise RuntimeError(f"PR {number}: no commit of its own")
+    frozen = own[-1]["sha"]
+    runs_by_sha = {c["sha"]: ci_runs(repo, c["sha"]) for c in commits}
+    frozen_runs = runs_by_sha[frozen]
+    frozen_pushed = frozen_runs[0].queued if frozen_runs else need(
+        ts(own[-1]["commit"]["committer"]["date"]), "commit date")
+    receipts = codex_receipts(repo, number)
+    head = pr["head"]["sha"]
+    notes: list[str] = []
+
+    # Approval: every check on the frozen head complete, and a clean receipt for it (or, when the
+    # frozen head's own review had a finding, the first clean receipt after it).
+    done = all_checks_done(checks(repo, frozen))
+    clean = [r for r in receipts if r.clean and r.sha.startswith(frozen[:10])] or \
+        [r for r in receipts if r.clean and r.at >= frozen_pushed]
+    if done is None:
+        notes.append("the frozen head's checks did not all complete green; approval taken at the landing head")
+        done = all_checks_done(checks(repo, head))
+    codex_at = clean[0].at if clean else None
+    if codex_at is None:
+        notes.append("no clean Codex receipt found; approval from checks alone")
+    approved = max(t for t in (done, codex_at, frozen_pushed) if t is not None)
+    if approved > merged:
+        notes.append("approval computed after the merge (merged before every check completed); capped")
+        approved = merged
+    selected = max(approved, prev_landing) if prev_landing is not None else approved
+
+    # The refresh: the first merge of main pushed at or after selection (else the last one).
+    refreshes = [c for c in commits if is_refresh(c)]
+    refresh: str | None = None
+    refresh_pushed: datetime | None = None
+    kind = "none"
+    for c in refreshes:
+        rs = runs_by_sha[c["sha"]]
+        pushed = rs[0].queued if rs else need(ts(c["commit"]["committer"]["date"]), "commit date")
+        refresh, refresh_pushed = c["sha"], pushed
+        kind = refresh_kind(c["sha"], [p["sha"] for p in c["parents"]])
+        if pushed >= selected:
+            break
+    if refresh_pushed is not None and refresh_pushed < selected:
+        notes.append(f"refreshed ({kind}) at {hm(refresh_pushed)}, before its selection at {hm(selected)}")
+    landing_runs = [r for r in runs_by_sha.get(head, []) if r.event == "pull_request"]
+    lrun = landing_runs[-1] if landing_runs else None
+    last_check = all_checks_done(checks(repo, head))
+    runner = sum(r.wall for rs in runs_by_sha.values() for r in rs)
+
+    raw: list[Stage] = [Stage("own CI and review", opened, approved),
+                        Stage("waiting for the front", approved, selected)]
+    t = selected
+    if refresh_pushed is not None and refresh_pushed > t and lrun is not None and lrun.head == refresh:
+        # Waiting for main's run: the part of [t, refresh_pushed] during which a push run of main was going.
+        waiting_main = timedelta(0)
+        for m in mains:
+            waiting_main += overlap(t, refresh_pushed, m.queued, m.ended)
+        cut = t + min(waiting_main, refresh_pushed - t)
+        if kind == "clean":
+            raw.append(Stage("waiting for main's run", t, cut))
+            raw.append(Stage("idle before the refresh", cut, refresh_pushed))
+        else:
+            # The change's thread resolved a conflict (or edited the merge): that work, not main's
+            # run, is what the wait was for.
+            raw.append(Stage("conflict resolution", t, refresh_pushed))
+        t = refresh_pushed
+    if lrun is not None and lrun.ended <= merged:
+        if lrun.queued > t:
+            raw.append(Stage("idle before the refresh", t, lrun.queued))
+            t = lrun.queued
+        raw.append(Stage("refresh run queued", t, max(t, lrun.started)))
+        raw.append(Stage("refresh run", max(t, lrun.started), lrun.ended))
+        t = lrun.ended
+    gate = last_check
+    if kind != "clean" and refresh_pushed is not None:
+        # K11: a refresh with a conflict or an edit needs a new clean review.
+        again = [r.at for r in receipts if r.clean and r.at >= refresh_pushed]
+        if again:
+            gate = max(gate, again[0]) if gate is not None else again[0]
+        else:
+            notes.append(f"refresh was {kind} and no clean Codex receipt followed it")
+    if gate is not None and gate > t and gate <= merged:
+        raw.append(Stage("a gate other than the build", t, gate))
+        t = gate
+    raw.append(Stage("idle after the last gate", t, merged))
+    stages = [p for s in raw if s.end > s.start for p in split_holds(s, holds)]
+    return Landing(number, pr["title"], opened, merged, frozen, frozen_pushed, approved, selected,
+                   refresh, refresh_pushed, kind, lrun, last_check, runner, stages, notes)
+
+
+def median(xs: list[float]) -> float:
+    return statistics.median(xs) if xs else 0.0
+
+
+def report(ls: list[Landing]) -> str:
+    head = ["PR", "opened", "approved", "selected", "refresh", "landed", "approval to landing",
+            *CAUSES, "runner min", "landing run"]
+    lines = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
+    for x in ls:
+        per = {c: sum(s.length for s in x.stages if s.cause == c) for c in CAUSES}
+        lr = "-" if x.landing_run is None else f"{x.landing_run.run_id} ({x.landing_run.wall:.0f} min)"
+        lines.append(f"| {x.number} | {hm(x.opened)} | {hm(x.approved)} | {hm(x.selected)} | "
+                     f"{hm(x.refresh_pushed)} ({x.refresh_kind}) | {hm(x.merged)} | {x.approval_to_landing:.0f} | "
+                     + " | ".join(f"{per[c]:.0f}" for c in CAUSES) + f" | {x.runner_minutes:.0f} | {lr} |")
+    a2l = [x.approval_to_landing for x in ls]
+    lines.append("")
+    lines.append(f"Landings: {len(ls)}. Approval to landing: median {median(a2l):.1f} min, slowest "
+                 f"{max(a2l, default=0):.0f}; within 45 minutes: {sum(1 for v in a2l if v <= 45)} of {len(a2l)} "
+                 "(targets N3: median 15, nine in ten within 45).")
+    for c in CAUSES:
+        vs = [sum(s.length for s in x.stages if s.cause == c) for x in ls]
+        if any(vs):
+            lines.append(f"- {c}: median {median(vs):.1f} min, slowest {max(vs):.0f}")
+    # The ready queue: changes approved and not landed, sampled at each approval and landing.
+    events = sorted([(x.approved, 1) for x in ls] + [(x.merged, -1) for x in ls])
+    q, peak, busy = 0, 0, timedelta(0)
+    last: datetime | None = None
+    for t, d in events:
+        if last is not None and q > 0:
+            busy += t - last
+        q += d
+        peak = max(peak, q)
+        last = t
+    hours = busy.total_seconds() / 3600.0
+    lines.append(f"- ready queue: at most {peak}; busy {hours:.1f} h; landings per busy hour "
+                 f"{(len(ls) / hours) if hours > 0 else 0:.2f}")
+    lines.append(f"- runner minutes per landing (every CI run on the PR's commits): median "
+                 f"{median([x.runner_minutes for x in ls]):.0f}")
+    for x in ls:
+        for n in x.notes:
+            lines.append(f"- PR {x.number}: {n}")
+    return "\n".join(lines)
+
+
+def parse_hold(s: str) -> tuple[int, datetime, datetime]:
+    try:
+        pr, rest = s.split(":", 1)
+        a, b = rest[:20], rest[21:]
+        return int(pr), need(ts(a), "hold start"), need(ts(b), "hold end")
+    except (ValueError, IndexError, RuntimeError) as e:
+        raise argparse.ArgumentTypeError(f"bad hold {s!r}: {e}") from e
+
+
+def main(argv: list[str]) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--repo", default="trbarbour/cleap")
+    ap.add_argument("--hold", action="append", default=[], type=parse_hold)
+    ap.add_argument("prs", nargs="+", type=int)
+    try:
+        args = ap.parse_args(argv)
+    except SystemExit as e:
+        return 2 if e.code else 0
+    holds: dict[int, list[tuple[datetime, datetime]]] = {}
+    for pr, a, b in args.hold:
+        holds.setdefault(pr, []).append((a, b))
+    first = gh_json(f"repos/{args.repo}/pulls/{args.prs[0]}")
+    last = gh_json(f"repos/{args.repo}/pulls/{args.prs[-1]}")
+    mains = main_runs(args.repo, need(ts(first["created_at"]), "first opened"),
+                      need(ts(last["merged_at"]), "last merged") + timedelta(hours=1))
+    ls: list[Landing] = []
+    prev: datetime | None = None
+    for n in args.prs:
+        x = landing(args.repo, n, prev, mains, holds.get(n, []))
+        assert x.selected >= x.approved, n
+        assert all(s.end >= s.start for s in x.stages), n
+        # K2: a time at the front can't exceed approval to landing.
+        assert minutes(x.merged - x.selected) <= x.approval_to_landing + 1e-6, n
+        ls.append(x)
+        prev = x.merged
+    print(report(ls))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

@@ -271,6 +271,74 @@ No red `main` in this round. Green runs printed Lean panics from 19:04 (PR 262, 
 PR 271 was merged while its memo-equality check was still running (it passed later); PR 268 was merged before
 its thread's last commit arrived (that commit became PR 270).
 
+### 3.6 Round 3 again, from the API (step I7.1, test T1)
+
+From step I7 the hand-kept tables stop. `scripts/merge-log.py` computes each landing's stages from GitHub's API
+(`doc/TASK-I7.md` K1, K2) and its output is appended here per round. Run inside a clone, with the pull requests in
+landing order: `scripts/merge-log.py 267 268 269 270 272 271 273 254`. Times UTC, stages in minutes; the
+script truncates to the minute, so an approval at 19:58:48 shows as 19:58.
+
+Definitions. *Frozen head*: the last commit that is not a merge of `main`. *Approved*: the latest of the frozen
+head's push, every check on it complete and green, and a clean Codex receipt for it (or after it). *Selected*: the
+later of approval and the previous landing. *Refresh*: the first merge of `main` pushed at or after selection,
+classified with `git merge-tree` as clean (equal to git's own conflict-free merge), conflict, or edited (K11). The
+wait from selection to a clean refresh is split into the part when a push run of `main` was going ("waiting for
+main's run") and the rest ("idle before the refresh"); before a conflicted or edited one it is "conflict
+resolution", a cause added to K1's list because no listed cause describes it. Checks that end after the landing
+run, and a new Codex review after a conflicted refresh, are "a gate other than the build".
+
+| PR | opened | approved | selected | refresh | landed | approval to landing | own CI and review | waiting for the front | waiting for main's run | idle before the refresh | conflict resolution | refresh run queued | refresh run | a gate other than the build | idle after the last gate | held | runner min | landing run |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 267 | 18:49 | 19:10 | 19:10 | 19:53 (conflict) | 20:08 | 57 | 21 | 0 | 0 | 0 | 43 | 0 | 14 | 0 | 1 | 0 | 35 | 50672272267 (14 min) |
+| 268 | 19:36 | 19:58 | 20:08 | 20:28 (clean) | 20:44 | 46 | 22 | 9 | 18 | 2 | 0 | 0 | 12 | 0 | 4 | 0 | 27 | 50675925508 (12 min) |
+| 269 | 20:08 | 20:38 | 20:44 | 21:03 (clean) | 21:17 | 39 | 30 | 7 | 15 | 3 | 0 | 0 | 10 | 0 | 5 | 0 | 47 | 50679570241 (10 min) |
+| 270 | 20:46 | 21:06 | 21:17 | 21:30 (clean) | 21:51 | 45 | 20 | 11 | 10 | 3 | 0 | 0 | 17 | 0 | 4 | 0 | 37 | 50682567580 (17 min) |
+| 272 | 21:41 | 21:56 | 21:56 | 22:09 (clean) | 22:25 | 29 | 15 | 0 | 11 | 2 | 0 | 0 | 8 | 0 | 8 | 0 | 22 | 50686625253 (8 min) |
+| 271 | 21:02 | 23:24 | 23:24 | 22:39 (clean) | 23:24 | 0 | 142 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 35 | 0 | 17 | 50689746582 (10 min) |
+| 273 | 23:00 | 23:27 | 23:27 | 23:25 (conflict) | 00:19 | 53 | 26 | 0 | 0 | 0 | 0 | 0 | 6 | 46 | 1 | 0 | 30 | 50694506793 (8 min) |
+| 254 | 11:11 | 22:22 | 00:19 | 00:54 (clean) | 01:10 | 168 | 671 | 117 | 26 | 9 | 0 | 0 | 16 | 0 | 1 | 0 | 189 | 50703890917 (16 min) |
+
+Landings: 8. Approval to landing: median 45.4 min, slowest 168; within 45 minutes: 4 of 8 (targets N3: median 15, nine in ten within 45).
+- own CI and review: median 24.2 min, slowest 671
+- waiting for the front: median 3.3 min, slowest 117
+- waiting for main's run: median 10.5 min, slowest 26
+- idle before the refresh: median 1.7 min, slowest 9
+- conflict resolution: median 0.0 min, slowest 43
+- refresh run: median 11.0 min, slowest 17
+- a gate other than the build: median 0.0 min, slowest 46
+- idle after the last gate: median 4.3 min, slowest 35
+- ready queue: at most 2; busy 5.9 h; landings per busy hour 1.35
+- runner minutes per landing (every CI run on the PR's commits): median 32
+- PR 271: the frozen head's checks did not all complete green; approval taken at the landing head
+- PR 271: no clean Codex receipt found; approval from checks alone
+- PR 271: approval computed after the merge (merged before every check completed); capped
+- PR 271: refreshed (clean) at 22:39, before its selection at 23:24
+- PR 273: refreshed (conflict) at 23:25, before its selection at 23:27
+
+Differences from the hand table of section 3.5, each explained:
+
+1. **267, approval 19:10 against 20:07 (approval to landing 57 against 1).** The hand table took approval on the
+   head the R4 thread made when it resolved the conflict with A4. That head is a refresh, not the frozen head; the
+   review's correction (K2: approval counts only on a frozen head) moves approval to 19:10, and the 43 minutes
+   after it are the thread's conflict resolution, which the hand table hid.
+2. **271, approval 21:47 against "capped at the landing" (97 against 0).** The frozen head (68b0a41, a docs commit
+   pushed with a merge) had no run of its own, and on the landing head the memo-equality check ended at 00:32,
+   after the merge at 23:24. Under K1 the change was never approved before it landed: this is the procedure slip of
+   section 3.5, which the hand table counted as a normal 97-minute wait. Its time at the front is 0 in the script
+   (59 in the hand table), so the review's other correction (a time at the front can't exceed approval to
+   landing) holds by construction.
+3. **254, approval 22:09 against 22:22.** The hand table took the I6.3 Codex receipt; the last check on that head
+   ended at 22:22, and K1 requires both.
+4. **"front" against "waiting for the front".** The hand table's *front* is selection to landing; the script's
+   *waiting for the front* is approval to selection. Selection to landing in the script (landed minus selected)
+   matches the hand column within a minute for 268, 269, 270, 272, 273 and 254; it differs only where approval
+   moved (267, 271).
+5. **One-minute differences (268, 270, 272) and the median (45.4 against 44.5).** Truncation of seconds against
+   the hand table's rounding, plus items 1 to 3.
+
+By the script, the five clean refreshes made after selection waited 10 to 26 minutes for `main`'s run (8 to 26 by
+hand, which counted from the previous landing rather than from selection).
+
 ## 4. Summary
 
 Three rounds are logged under the single-integrator rule. 25 code PRs landed: 10 in round 1, 7 in round 2, 8 in
