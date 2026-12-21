@@ -1,0 +1,14 @@
+Cleap.Tests.Precondition.aFailsBFree.L: validated
+Cleap.Tests.Precondition.aFreeBFails.L: validated
+Cleap.Tests.Precondition.dCoin.L: validated
+Cleap.Tests.Precondition.dShared.L: validated
+Cleap.Tests.Precondition.p4.L: validated
+Cleap.Tests.Precondition.p6.L: validated
+Cleap.Tests.Precondition.pFree.L: validated
+Cleap.Tests.Precondition.pc.L: validated
+Cleap.Tests.Precondition.s3c.L: validated
+Cleap.Tests.Precondition.sc1.L: validated
+Cleap.Tests.Precondition.sharedOut.L: validated
+Cleap.Tests.Precondition.subSelf.L: validated
+Cleap.Tests.Precondition.zeroDivisor.L: validated
+Cleap.Tests.Precondition.zeroOrTwo.L: validated

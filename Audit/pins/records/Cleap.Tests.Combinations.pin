@@ -1,0 +1,12 @@
+Cleap.Tests.Combinations.c1.L: validated
+Cleap.Tests.Combinations.c2.L: validated
+Cleap.Tests.Combinations.c3a.L: validated
+Cleap.Tests.Combinations.c3b.L: validated
+Cleap.Tests.Combinations.c4.L: validated
+Cleap.Tests.Combinations.c5.L: validated
+Cleap.Tests.Combinations.c5f.L: validated
+Cleap.Tests.Combinations.c6.L: validated
+Cleap.Tests.Combinations.c7.L: validated
+Cleap.Tests.Combinations.e2a.L: validated
+Cleap.Tests.Combinations.e2b.L: no record: `Cleap.Tests.Boundaries.forward.L` returns no syntactic lambda
+Cleap.Tests.Combinations.e2c.L: no record: `Cleap.Tests.Boundaries.forward.L` returns no syntactic lambda
