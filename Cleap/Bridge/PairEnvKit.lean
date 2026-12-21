@@ -7,6 +7,7 @@ import Cleap.Std.Peano
 import Cleap.Std.Ground
 import KicsLean.Numerals
 import Cleap.Bridge.DetBind
+import Cleap.Bridge.ChoicePick
 
 /-!
 # Cleap.Bridge.PairEnvKit: per-field evidence for the generated environment rule (steps V9.3, V9.4)
@@ -236,6 +237,15 @@ theorem rootsTyped_upd {S : TypingCtx} {f : List Nat → GTerm} (hf : RootsTyped
   · rename_i e; subst e; rw [hp] at h; cases h; exact hg
   · exact hf q s h
 
+/-- Updating a root assignment at a branch site keeps it typed: only data roots are constrained. -/
+theorem rootsTyped_upd_branch {S : TypingCtx} {f : List Nat → GTerm} (hf : RootsTyped S f)
+    {p : List Nat} (hp : S p = some .branch) (g : GTerm) : RootsTyped S (upd f p g) := by
+  intro q s h
+  unfold upd
+  split
+  · rename_i e; subst e; rw [hp] at h; cases h
+  · exact hf q s h
+
 theorem ok_ofRoots {S : TypingCtx} {f : List Nat → GTerm} (hf : RootsTyped S f) :
     OK S (Valuation.ofRoots f) :=
   ⟨Valuation.ofRoots_coherent _, wellTyped_ofRootsT hf⟩
@@ -255,6 +265,12 @@ inductive Real : {Γ : Ctx} → Binds Γ → Type 1 where
   to `f` where it is read (`FS.var`, `FC.var`). -/
   | det {Γ : Ctx} {bs : Binds Γ} {a : Ty} (r : Real bs) (e : Tm Γ a) (f : Env Γ → Val a)
       (hf : Cleap.Bridge.DetBind.DetT e f) : Real (.snoc bs e)
+  /-- Step G10.1 (Y1, Y2; Fable's ruling on G10 (2)): a shared binary choice `ea ? eb` of two
+  deterministic alternatives, realised by the value the decision on its **one** root `p` picks
+  (`ChoicePick.pick`). Every read of the bound variable reads that one value. -/
+  | choice {Γ : Ctx} {bs : Binds Γ} {a : Ty} (r : Real bs) (p : List Nat) (ea eb : Tm Γ a)
+      (fa fb : Env Γ → Val a) (ha : Cleap.Bridge.DetBind.DetT ea fa)
+      (hb : Cleap.Bridge.DetBind.DetT eb fb) : Real (.snoc bs (.choice ea eb))
 
 namespace Real
 
@@ -264,13 +280,16 @@ def env : {Γ : Ctx} → {bs : Binds Γ} → Real bs → Valuation → Env Γ
   | _, _, @free _ _ α _ _ a _ _ r p, σ => .cons (valOf (a := a) σ (hole (α := α) (.prog p))) (r.env σ)
   | _, _, .failed r, σ => .cons .bot (r.env σ)
   | _, _, .det r _ f _, σ => .cons (f (r.env σ)) (r.env σ)
+  | _, _, .choice r p _ _ fa fb _ _, σ =>
+    .cons (Cleap.Bridge.ChoicePick.pick σ p (fa (r.env σ)) (fb (r.env σ))) (r.env σ)
 
-/-- The roots of the `free` bindings. -/
+/-- The roots of the `free` bindings and the decision roots of the choices. -/
 def roots : {Γ : Ctx} → {bs : Binds Γ} → Real bs → Roots
   | _, _, .nil => []
   | _, _, @free _ _ _ _ _ _ _ _ r p => p :: r.roots
   | _, _, .failed r => r.roots
   | _, _, .det r _ _ _ => r.roots
+  | _, _, .choice r p _ _ _ _ _ _ => p :: r.roots
 
 /-- Each `free` binding's root holds its type code in `S`. Decidable on a concrete context. -/
 def Typed (S : TypingCtx) : {Γ : Ctx} → {bs : Binds Γ} → Real bs → Prop
@@ -278,6 +297,7 @@ def Typed (S : TypingCtx) : {Γ : Ctx} → {bs : Binds Γ} → Real bs → Prop
   | _, _, @free _ _ α _ _ _ _ _ r p => S p = some (.data (HoleScalar.code α)) ∧ r.Typed S
   | _, _, .failed r => r.Typed S
   | _, _, .det r _ _ _ => r.Typed S
+  | _, _, .choice r p _ _ _ _ _ _ => S p = some .branch ∧ r.Typed S
 
 instance instDecTyped (S : TypingCtx) : {Γ : Ctx} → {bs : Binds Γ} → (r : Real bs) →
     Decidable (r.Typed S)
@@ -287,6 +307,9 @@ instance instDecTyped (S : TypingCtx) : {Γ : Ctx} → {bs : Binds Γ} → (r : 
     inferInstanceAs (Decidable (S p = some (.data (HoleScalar.code α)) ∧ r.Typed S))
   | _, _, .failed r => instDecTyped S r
   | _, _, .det r _ _ _ => instDecTyped S r
+  | _, _, .choice r p _ _ _ _ _ _ =>
+    have := instDecTyped S r
+    inferInstanceAs (Decidable (S p = some .branch ∧ r.Typed S))
 
 /-- **`hbs`.** Under every valuation the shared bindings derive their realisation. -/
 theorem derivesB : ∀ {Γ : Ctx} {bs : Binds Γ} (r : Real bs) (σ : Valuation), DerivesB bs (r.env σ)
@@ -294,6 +317,8 @@ theorem derivesB : ∀ {Γ : Ctx} {bs : Binds Γ} (r : Real bs) (σ : Valuation)
   | _, _, @free _ _ _ _ _ _ _ _ r _, σ => ⟨r.derivesB σ, .free⟩
   | _, _, .failed r, σ => ⟨r.derivesB σ, .bot⟩
   | _, _, .det r _ _ hf, σ => ⟨r.derivesB σ, (hf.derives _ _).mpr (Cleap.Source.Le.refl _)⟩
+  | _, _, .choice r p _ _ _ _ ha hb, σ =>
+    ⟨r.derivesB σ, Cleap.Bridge.ChoicePick.derives_choice_pick ha hb σ p _⟩
 
 /-- **Locality.** The realisation reads only the roots of the `free` bindings. -/
 theorem reads : ∀ {Γ : Ctx} {bs : Binds Γ} (r : Real bs) {K : Roots} (_ : ∀ p, p ∈ r.roots → p ∈ K)
@@ -311,6 +336,11 @@ theorem reads : ∀ {Γ : Ctx} {bs : Binds Γ} (r : Real bs) {K : Roots} (_ : �
   | _, _, .det r _ _ _, _, hK, _, _, ha => by
     show Env.cons _ _ = Env.cons _ _
     rw [r.reads hK ha]
+  | _, _, .choice r p _ _ _ _ _ _, _, hK, σ₁, σ₂, ha => by
+    show Env.cons _ _ = Env.cons _ _
+    rw [r.reads (fun q hq => hK q (show q ∈ p :: r.roots from List.mem_cons_of_mem _ hq)) ha,
+      Cleap.Bridge.ChoicePick.pick_congr
+        (ha (.prog p) (hK p (show p ∈ p :: r.roots from List.mem_cons_self)))]
 
 /-- The root assignment realising `ρ`: each `free` binding's root the ground term of a total value
 above its value in `ρ`. -/
@@ -319,6 +349,8 @@ def asg : {Γ : Ctx} → {bs : Binds Γ} → Real bs → Env Γ → (List Nat �
   | _, _, @free _ _ α _ _ _ _ _ r p, .cons w ρ, f => upd (r.asg ρ f) p (gr (α := α) (HoleScalar.top α w))
   | _, _, .failed r, .cons _ ρ, f => r.asg ρ f
   | _, _, .det r _ _ _, .cons _ ρ, f => r.asg ρ f
+  | _, _, .choice r p _ _ fa _ _ _, .cons w ρ, f =>
+    upd (r.asg ρ f) p (.app (Cleap.Bridge.ChoicePick.decOf w (fa ρ)) [])
 
 theorem asg_typed {S : TypingCtx} : ∀ {Γ : Ctx} {bs : Binds Γ} (r : Real bs) (_ : r.Typed S)
     (ρ : Env Γ) {f : List Nat → GTerm}, RootsTyped S f → RootsTyped S (r.asg ρ f)
@@ -327,6 +359,8 @@ theorem asg_typed {S : TypingCtx} : ∀ {Γ : Ctx} {bs : Binds Γ} (r : Real bs)
     rootsTyped_upd (r.asg_typed ht.2 ρ hf) ht.1 (HoleScalar.gr_matches _)
   | _, _, .failed r, ht, .cons _ ρ, _, hf => r.asg_typed ht ρ hf
   | _, _, .det r _ _ _, ht, .cons _ ρ, _, hf => r.asg_typed ht ρ hf
+  | _, _, .choice r _ _ _ _ _ _ _, ht, .cons _ ρ, _, hf =>
+    rootsTyped_upd_branch (r.asg_typed ht.2 ρ hf) ht.1 _
 
 /-- `ρ` is below the realisation under any valuation whose roots agree with `asg` on the roots. -/
 theorem le_env : ∀ {Γ : Ctx} {bs : Binds Γ} (r : Real bs) (_ : r.roots.Nodup) (ρ : Env Γ)
@@ -356,6 +390,20 @@ theorem le_env : ∀ {Γ : Ctx} {bs : Binds Γ} (r : Real bs) (_ : r.roots.Nodup
     have hρ := r.le_env hn ρ hb f g hg
     exact Cleap.Source.Env.Le.cons
       (((hd.derives ρ w).mp hb'.2).trans (hd.mono _ _ hρ)) hρ
+  | _, _, .choice r p _ _ fa fb ha hb, hn, .cons w ρ, hb', f, g, hg => by
+    have hbr : DerivesB _ ρ := hb'.1
+    have hnd : p ∉ r.roots ∧ r.roots.Nodup := List.nodup_cons.mp hn
+    have hρ := r.le_env hnd.2 ρ hbr f g fun q hq => by
+      rw [hg q (show q ∈ p :: r.roots from List.mem_cons_of_mem _ hq)]
+      show upd _ p _ q = _
+      unfold upd
+      rw [if_neg (fun (e : q = p) => hnd.1 (e ▸ hq))]
+    have hp : Valuation.ofRoots g (.prog p) = .app (Cleap.Bridge.ChoicePick.decOf w (fa ρ)) [] := by
+      show g p = _
+      rw [hg p (show p ∈ p :: r.roots from List.mem_cons_self)]; show upd _ p _ p = _
+      unfold upd; rw [if_pos rfl]
+    exact Cleap.Source.Env.Le.cons
+      (Cleap.Bridge.ChoicePick.le_pick_of_derives ha hb hρ hb'.2 hp) hρ
 
 /-- **`hbc`.** Every environment the shared bindings derive is below the realisation under some
 OK valuation: its `free` roots hold total values above it, the others their base. -/

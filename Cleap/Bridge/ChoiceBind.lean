@@ -1,4 +1,5 @@
 import Cleap.Bridge.DetTrack
+import Cleap.Bridge.ChoicePick
 import Cleap.Bridge.PairCase
 
 /-!
@@ -281,5 +282,123 @@ theorem seq_not_mixed : ¬ Derives (.cons .nzero .nil) (.let_ c3bind c3body)
     cases e₁
 
 end Query
+
+/-! ## G10.1: the field rule for a shared choice, realised by one decision (Y1, Y2, Y5) -/
+
+section G10
+
+open Cleap.Std (N)
+open Cleap.Bridge.ChoicePick (pick)
+open Cleap.Bridge.DetTrack (Tracks)
+
+/-- **The meaning of a binary choice is the value its decision picks** (unconditionally): one
+decision on the root for every read of the term. -/
+theorem valOf_choice2 (σ : Valuation) (p : List Nat) (a b : Unit → N.L) :
+    valOf (a := .nat) σ (Cleap.choice2 (.prog p) a b) =
+      pick σ p (valOf (a := .nat) σ (a ())) (valOf (a := .nat) σ (b ())) := by
+  unfold valOf pick
+  rw [sem_N, sem_N, sem_N, Cleap.Bridge.AtomPairedGen.toRef_choice2]
+  unfold Cleap.choice2
+  simp only [KicsLean.NonDet.choice, KicsLean.N.L.sem]
+  rcases KicsLean.choose σ (.prog p) [0, 0] with _ | _ | _ | k <;> rfl
+
+/-- **Zero** tracks the constant `0`. -/
+theorem Tracks.zero {Γ : Ctx} {S : TypingCtx} {E : Valuation → Env Γ} :
+    Tracks (β := N) S E (fun _ => .nzero) N.L.zero := fun _ _ => ⟨N.zero, rfl, rfl⟩
+
+/-- An instance is a total value below the meaning. -/
+theorem instance_iff_le_valOf {σ : Valuation} {t : N.L} {u : N} :
+    Instance σ t u ↔ Faithful.enc u ⊑ valOf (a := .nat) σ t :=
+  ⟨fun i => valOf_of_instance (a := .nat) i ▸ Cleap.Source.Le.refl _, instance_of_le_valOf⟩
+
+/-- **The runtime term `t` reads the value `f`** (G10.1; Fable's ruling on G10 (2)): at every OK
+valuation its instances are exactly the total values below `f σ`. Unlike `Tracks`, a term may have
+no instance (a choice whose root is undecided, read as `⊥`), so a shared choice and the
+deterministic terms over it are covered. -/
+def Reads (S : TypingCtx) (f : Valuation → Val .nat) (t : N.L) : Prop :=
+  ∀ σ, OK S σ → ∀ u : N, Instance σ t u ↔ Faithful.enc u ⊑ f σ
+
+/-- Every term reads its own meaning (a hole on its root, in particular). -/
+theorem Reads.self {S : TypingCtx} (t : N.L) : Reads S (fun σ => valOf (a := .nat) σ t) t :=
+  fun _ _ _ => instance_iff_le_valOf
+
+/-- **Zero** reads `0`. -/
+theorem Reads.zero {S : TypingCtx} : Reads S (fun _ => .nzero) N.L.zero := Reads.self _
+
+/-- A tracked term reads its value. -/
+theorem Reads.ofTracks {Γ : Ctx} {S : TypingCtx} {E : Valuation → Env Γ} {g : Env Γ → Val .nat}
+    {t : N.L} (h : Tracks (β := N) S E g t) {f : Valuation → Val .nat} (hf : ∀ σ, f σ = g (E σ)) :
+    Reads S f t := fun σ hσ u => by
+  obtain ⟨u', i', e⟩ := h σ hσ
+  rw [instance_iff_le_valOf, valOf_of_instance (a := .nat) i', hf σ, e]
+
+/-- The instances of a successor. -/
+theorem instance_succ_iff {σ : Valuation} {t : N.L} {u : N} :
+    Instance σ (N.L.succ t) u ↔ ∃ u', u = N.succ u' ∧ Instance σ t u' := by
+  constructor
+  · intro h
+    unfold Instance at h ⊢
+    have h' : KicsLean.Sem.map N.L.ofVal ((KicsLean.N.L.sem σ t.toRef).map (· + 1)) = .value u := h
+    revert h'
+    cases e : KicsLean.N.L.sem σ t.toRef with
+    | value k =>
+      intro h'; cases h'
+      exact ⟨N.L.ofVal k, rfl, show KicsLean.Sem.map N.L.ofVal (KicsLean.N.L.sem σ t.toRef) = _ by
+        rw [e]; rfl⟩
+    | fail => intro h'; cases h'
+    | cut => intro h'; cases h'
+  · rintro ⟨u', rfl, i⟩
+    exact DetTrack.instance_succ i
+
+/-- **The successor** reads the successor of the value (`succ ⊥` included: no instance). -/
+theorem Reads.succ {S : TypingCtx} {g f : Valuation → Val .nat} {t : N.L} (h : Reads S g t)
+    (hf : ∀ σ, f σ = .succ (g σ)) : Reads S f (N.L.succ t) := fun σ hσ u => by
+  rw [instance_succ_iff, hf σ]
+  constructor
+  · rintro ⟨u', rfl, i⟩
+    exact .succ ((h σ hσ u').mp i)
+  · intro hl
+    cases u with
+    | zero => cases hl
+    | succ u' =>
+      cases hl with
+      | succ hl => exact ⟨u', rfl, (h σ hσ u').mpr hl⟩
+
+/-- **A shared binary choice** reads the value its decision on `p` picks among the values its
+alternatives read: one decision for every read of the term (Y1, Y5). -/
+theorem Reads.choice2 {S : TypingCtx} {fa fb f : Valuation → Val .nat} {p : List Nat} {tA tB : N.L}
+    (ha : Reads S fa tA) (hb : Reads S fb tB) (hf : ∀ σ, f σ = pick σ p (fa σ) (fb σ)) :
+    Reads S f (Cleap.choice2 (.prog p) (fun _ => tA) (fun _ => tB)) := fun σ hσ u => by
+  rw [instance_iff_le_valOf, valOf_choice2, hf σ]
+  unfold pick
+  split
+  · exact (instance_iff_le_valOf.symm.trans (ha σ hσ u))
+  · exact (instance_iff_le_valOf.symm.trans (hb σ hσ u))
+  · exact Iff.rfl
+
+/-- **Rule `var` for a term that reads the variable's realisation**, soundness. -/
+theorem FS.reads {Γ : Ctx} {S : TypingCtx} {E : Valuation → Env Γ} {x : Var Γ .nat} {t : N.L}
+    (h : Reads S (fun σ => (E σ).get x) t) : FS (β := N) S E (.var x) t :=
+  fun σ u hσ i => Derives.var_iff.mpr ((h σ hσ u).mp i)
+
+/-- **Rule `var` for a term that reads the variable's realisation**, completeness keeping the
+valuation. -/
+theorem FC.reads {Γ : Ctx} {S : TypingCtx} {E : Valuation → Env Γ} {x : Var Γ .nat} {t : N.L}
+    (h : Reads S (fun σ => (E σ).get x) t) : FC (β := N) S E (.var x) t :=
+  fun σ u hσ d => (h σ hσ u).mpr (Derives.var_iff.mp d)
+
+/-- A choice of two alternatives without an atom guard adds none. -/
+theorem noAtom_choice2 {i : ID} {tA tB : N.L} (ha : KicsLean.BranchTerm.NoAtom (β := N) tA)
+    (hb : KicsLean.BranchTerm.NoAtom (β := N) tB) :
+    KicsLean.BranchTerm.NoAtom (β := N) (Cleap.choice2 i (fun _ => tA) (fun _ => tB)) := by
+  show KicsLean.N.L.NoAtom (Cleap.choice2 i (fun _ => tA) (fun _ => tB)).toRef
+  rw [Cleap.Bridge.AtomPairedGen.toRef_choice2]
+  refine KicsLean.N.L.NoAtom.choice fun k => ?_
+  match k with
+  | 0 => exact ha
+  | 1 => exact hb
+  | _ + 2 => exact KicsLean.N.L.NoAtom.fail
+
+end G10
 
 end Cleap.Bridge.ChoiceBind
