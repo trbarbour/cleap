@@ -73,6 +73,7 @@ import Cleap.Bridge.E12NoProvA
 import Cleap.Bridge.E12NoProvAB
 import Cleap.Bridge.E12NoProvB
 import Cleap.Bridge.E12NoProvBA
+import Cleap.Bridge.E12NoProvBase
 import Cleap.Bridge.E12Numeral
 import Cleap.Bridge.E12OpenAdd
 import Cleap.Bridge.E12Records
@@ -85,6 +86,7 @@ import Cleap.Bridge.E3Isolation
 import Cleap.Bridge.E4Tests
 import Cleap.Bridge.E5Fixtures
 import Cleap.Bridge.E5Fixtures.GraphDecide
+import Cleap.Bridge.E5Fixtures.Provider
 import Cleap.Bridge.E5Fixtures.RuleInventory
 import Cleap.Bridge.E5OwnerScan
 import Cleap.Bridge.E5Registration

@@ -66,7 +66,7 @@ example : type_of% @shiftQ.soundAtRead = ∀ (x : Nat) (σ : Valuation) (v : Val
     ∃ n, v = Val.ofNat n ∧ 1 ≤ n ∧ x ≤ n - 1 := rfl
 
 example : type_of% @shiftQ.coversAtRead = ∀ (x v : Nat), 1 ≤ v ∧ x ≤ v - 1 →
-    ∃ σ, Dom shiftQ.ctx (iface shiftQ.pub) σ ∧ σ (.prog shiftQ.pub) = Cleap.Std.gn x ∧
+    ∃ σ, Dom shiftQ.ctx (iface shiftQ.pub) σ ∧ σ (.prog shiftQ.pub) = KicsLean.num x ∧
       LateRep shiftQ.ctx defaultSchedule shiftQ.L scalarView σ (Val.ofNat v) := rfl
 
 /-- The underlying claims stay exposed (criterion 3). -/
@@ -159,7 +159,7 @@ example : type_of% @substQ.soundAtRead = ∀ (x : Nat) (σ : Valuation) (v : Val
     x + 1 ≤ 5 ∧ v = Val.ofNat x := rfl
 
 example : type_of% @substQ.coversAtRead = ∀ (x : Nat) (v : Val .nat), x + 1 ≤ 5 ∧ v = Val.ofNat x →
-    ∃ σ, Dom substQ.ctx (iface substQ.pub) σ ∧ σ (.prog substQ.pub) = Cleap.Std.gn x ∧
+    ∃ σ, Dom substQ.ctx (iface substQ.pub) σ ∧ σ (.prog substQ.pub) = KicsLean.num x ∧
       LateRep substQ.ctx defaultSchedule substQ.L scalarView σ v := rfl
 
 /--

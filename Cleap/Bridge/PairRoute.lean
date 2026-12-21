@@ -30,7 +30,8 @@ open KicsLean (Valuation Coherent ID Instance roundI choose Program Supply Compl
   BranchTerm TypingCtx)
 open Cleap.Source (Obs Val Derives Total Tm Env Var Ctx linVal)
 open Cleap.Std (N)
-open Cleap.Std (val gn)
+open Cleap.Std (val)
+open KicsLean (num)
 open Cleap.Bridge.PVal (pval pval_choice_some btrue btrue_iff pval_ensureL caseL)
 open Cleap.Bridge.PairComplete
 open Cleap.Bridge.PairSound (Snd relOf linVal_opsVal test_relOf)

@@ -26,7 +26,8 @@ view through the registered pair encoding (step P7, `instFaithfulProd` of the nu
 namespace Cleap.Bridge.PairRunP8
 
 open KicsLean Cleap.Bridge Cleap.Source
-open Cleap.Std (gn val)
+open Cleap.Std (val)
+open KicsLean (num)
 
 /-- **The specification**: an unknown `x`, `x ≥ 1` (`-x + 1 ≤ 0`), then `(x, x)`. -/
 def cpS : Tm [] (.pair .nat .nat) :=
@@ -89,7 +90,7 @@ theorem cp_sourceSound : SourceSound ctxP cpS scalarView constrainedPair :=
 /-! ## Coverage -/
 
 /-- `x` is `k`; every other root is zero. -/
-def σk (k : Nat) : Valuation := val fun p => if p = [0] then gn k else gn 0
+def σk (k : Nat) : Valuation := val fun p => if p = [0] then num k else num 0
 
 theorem ctxP_data {p : List Nat} {s : TypeCode} (h : ctxP p = some (.data s)) : s = .nat := by
   simp only [ctxP] at h
@@ -98,7 +99,7 @@ theorem ctxP_data {p : List Nat} {s : TypeCode} (h : ctxP p = some (.data s)) : 
   · cases h
 
 theorem typeCodeOf_ctxP : ∀ (i : ID) (s : TypeCode), typeCodeOf ctxP i = some s →
-    s = .nat ∧ ∀ k, ∃ m, σk k i = gn m
+    s = .nat ∧ ∀ k, ∃ m, σk k i = num m
   | .prog p, s, h => by
     have hd : ctxP p = some (.data s) := by
       revert h; simp only [typeCodeOf]; split
@@ -106,7 +107,7 @@ theorem typeCodeOf_ctxP : ∀ (i : ID) (s : TypeCode), typeCodeOf ctxP i = some 
       · intro h; cases h
     obtain rfl := ctxP_data hd
     refine ⟨rfl, fun k => ?_⟩
-    show ∃ m, (if p = [0] then gn k else gn 0) = gn m
+    show ∃ m, (if p = [0] then num k else num 0) = num m
     split
     · exact ⟨k, rfl⟩
     · exact ⟨0, rfl⟩
@@ -122,7 +123,7 @@ theorem typeCodeOf_ctxP : ∀ (i : ID) (s : TypeCode), typeCodeOf ctxP i = some 
         cases h
         refine ⟨rfl, fun k => ?_⟩
         obtain ⟨m, hm⟩ := hm k
-        show ∃ m', ((σk k i).args[0]?).getD (gn 0) = gn m'
+        show ∃ m', ((σk k i).args[0]?).getD (num 0) = num m'
         rw [hm]
         cases m with
         | zero => exact ⟨0, rfl⟩
@@ -133,13 +134,10 @@ theorem σk_wellTyped (k : Nat) : WellTypedValuation ctxP (σk k) := by
   intro i s h
   obtain ⟨rfl, hm⟩ := typeCodeOf_ctxP i s h
   obtain ⟨m, hm⟩ := hm k
-  rw [hm]; exact AtomPaired.matchesTypeCode_gn m
+  rw [hm]; exact AtomPaired.matchesTypeCode_num m
 
-theorem decode_gn : ∀ k, KicsLean.N.L.decode (gn k) = some k
-  | 0 => rfl
-  | k + 1 => by show (KicsLean.N.L.decode (gn k)).map (· + 1) = _; rw [decode_gn k]; rfl
 
-theorem σk_x (k : Nat) : KicsLean.N.L.decode (σk k xI) = some k := decode_gn k
+theorem σk_x (k : Nat) : KicsLean.N.L.decode (σk k xI) = some k := KicsLean.N.L.decode_num k
 
 /-- The leaf holds under `σk k` for `k ≥ 1`. -/
 theorem cpLeaf_holds {k : Nat} (hk : 1 ≤ k) : cpLeaf.Holds ctxP (σk k) where

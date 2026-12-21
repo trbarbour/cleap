@@ -6,8 +6,8 @@ open KicsLean Cleap.Bridge
 open Cleap.Source (Obs Val Ty Tm Total Derives Env Le Var Rel linVal)
 open Cleap.Std (N)
 open Cleap.Std.N
-open Cleap.Bridge.P11Query (decode_gn nhole_semA enc_N)
-open Cleap.Std (gn)
+open Cleap.Bridge.P11Query (nhole_semA enc_N)
+open KicsLean (num)
 
 /-! ## The programs (Fable's ruling 2) -/
 
@@ -297,8 +297,8 @@ theorem m6_semA (σ : Valuation) (n : Nat) (b : N × N) :
 
 theorem choose_σkj (k j : Nat) : choose (σkj k j) p0 [2] = some 0 := rfl
 
-theorem σkj_field0 (k j : Nat) : σkj k j (.arg 0 p0) = gn k := rfl
-theorem σkj_field1 (k j : Nat) : σkj k j (.arg 1 p0) = gn j := rfl
+theorem σkj_field0 (k j : Nat) : σkj k j (.arg 0 p0) = num k := rfl
+theorem σkj_field1 (k j : Nat) : σkj k j (.arg 1 p0) = num j := rfl
 
 /-- The only data root of M6's context is the pair. -/
 theorem m6_ctx_data {p : List Nat} {s : TypeCode} (h : m6.ctx p = some (.data s)) :
@@ -321,7 +321,7 @@ theorem σkj_wellTyped {S : TypingCtx}
   wellTyped_ofRootsT fun p s h => by
     obtain ⟨rfl, rfl⟩ := hS h
     simp only [if_pos, matchesTypeCode, Bool.and_eq_true]
-    exact ⟨AtomPaired.matchesTypeCode_gn k, AtomPaired.matchesTypeCode_gn j⟩
+    exact ⟨AtomPaired.matchesTypeCode_num k, AtomPaired.matchesTypeCode_num j⟩
 
 /-- **M6's joint answers**: the diagonal `(k, k)`, `k ≥ 1`. -/
 theorem m6_answersA (b : N × N) : answersA m6.ctx m6.L b ↔
@@ -339,7 +339,7 @@ theorem m6_answersA (b : N × N) : answersA m6.ctx m6.L b ↔
     refine ⟨1, σkj (Cleap.Std.N.L.toVal b₁) (Cleap.Std.N.L.toVal b₁),
       Valuation.ofRoots_coherent _, σkj_wellTyped m6_ctx_data _ _, ?_⟩
     refine (m6_semA _ 1 _).mpr ⟨Nat.add_one_ne_zero 0, choose_σkj _ _,
-      (qaAtom_truth _).mpr ⟨_, decode_gn _, h1⟩, rfl, decode_gn _, rfl⟩
+      (qaAtom_truth _).mpr ⟨_, KicsLean.N.L.decode_num _, h1⟩, rfl, KicsLean.N.L.decode_num _, rfl⟩
 
 /-- **M6's joint source theorem** (by hand, as `qa`'s until P11.6; listed as a gap). -/
 theorem m6_sourceA : SourceLevelA m6.ctx (source% m6) Faithful.enc m6.L := by

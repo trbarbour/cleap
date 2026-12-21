@@ -1,5 +1,5 @@
 import Cleap.Meta.PairGen
-import Cleap.Bridge.PairGenReg
+import Cleap.Bridge.AddRefRec
 import Audit.Registration
 import Cleap.Bridge.E12Records
 
@@ -7,7 +7,7 @@ import Cleap.Bridge.E12Records
 # Cleap.Bridge.E12UseA: one side of the record diamond (step E12.1, T1, T2)
 
 doc/TASK-E12.md F1. The pairing of `ua` reaches `Cleap.Std.add.toRef_rec`, the reference form of the
-library's addition, which `Cleap.Bridge.PairGenReg` (imported) declared and recorded. The command reuses it: it neither
+library's addition, which its provider `Cleap.Bridge.AddRefRec` (imported; until step E13 `Cleap.Bridge.PairGenReg`) declared and recorded. The command reuses it: it neither
 declares nor records it (the registration check lists only the query's own declarations), and the one
 record stays at its declaring module. REPORT-E11 F4's three records of this lemma were three
 declarations, by modules that imported no provider (`Cleap.Bridge.E12NoProvA` shows that case).
@@ -36,7 +36,7 @@ info: registration: command `Cleap.Meta.PairGen.elabLogicPairingSnd`: recorded 3
 #registration_check command Cleap.Meta.PairGen.elabLogicPairingSnd in
 #logic_pairing_snd ua
 
-/-- info: [(record, Cleap.Bridge.PairGenReg)]; declared in Cleap.Bridge.PairGenReg -/
+/-- info: [(record, Cleap.Bridge.AddRefRec)]; declared in Cleap.Bridge.AddRefRec -/
 #guard_msgs in
 run_meta Lean.logInfo m!"{← recordsOf `Cleap.Std.add.toRef_rec}; declared in {← homeOf `Cleap.Std.add.toRef_rec}"
 
@@ -44,7 +44,7 @@ run_meta Lean.logInfo m!"{← recordsOf `Cleap.Std.add.toRef_rec}; declared in {
 
 -- A generator that records the reused lemma again writes a use record, not a second record.
 /--
-info: [(record, Cleap.Bridge.PairGenReg), (use, Cleap.Bridge.E12UseA)]; declared in Cleap.Bridge.PairGenReg
+info: [(record, Cleap.Bridge.AddRefRec), (use, Cleap.Bridge.E12UseA)]; declared in Cleap.Bridge.AddRefRec
 -/
 #guard_msgs in
 run_meta do
@@ -54,7 +54,7 @@ run_meta do
 -- The generator asked for the lemma again (`recToRef`, which the pairing calls per recursive callee)
 -- finds it declared and returns it: nothing is declared, nothing recorded.
 /--
-info: Cleap.Std.add.toRef_rec: 0 declarations added; [(record, Cleap.Bridge.PairGenReg), (use, Cleap.Bridge.E12UseA)]
+info: Cleap.Std.add.toRef_rec: 0 declarations added; [(record, Cleap.Bridge.AddRefRec), (use, Cleap.Bridge.E12UseA)]
 -/
 #guard_msgs in
 run_meta do

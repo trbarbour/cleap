@@ -12,7 +12,8 @@ open KicsLean Cleap.Bridge
 open Cleap.Source (Obs Val Ty Tm Total Derives Env Le Var Rel linVal)
 open Cleap.Std (N)
 open Cleap.Std.N
-open Cleap.Std (gn val)
+open Cleap.Std (val)
+open KicsLean (num)
 
 /-- **The query** (doc/TASK-P11.md): a free pair `p` of two numbers, with `p.0 ≥ 1`, returning `p`. -/
 @[logic] def qa : N × N :=
@@ -78,9 +79,6 @@ theorem qa_L (n : Nat) :
     qa.L n Supply.root = Prod.L.guard (.prog [1]) (.atom qaAtom) (NonDet.hole (.prog [0])) := by
   cases n <;> rfl
 
-theorem decode_gn : ∀ k, KicsLean.N.L.decode (gn k) = some k
-  | 0 => rfl
-  | k + 1 => by show (KicsLean.N.L.decode (gn k)).map (· + 1) = _; rw [decode_gn k]; rfl
 
 theorem qaAtom_truth (σ : Valuation) : qaAtom.truth σ = true ↔
     ∃ k, KicsLean.N.L.decode (σ (.arg 0 (.prog [0]))) = some k ∧ 1 ≤ k := by
@@ -129,13 +127,13 @@ theorem qa_ctx_data {p : List Nat} {s : TypeCode} (h : qa.ctx p = some (.data s)
 
 /-- The pair is `(k, j)`; every other root is zero. -/
 def σkj (k j : Nat) : Valuation :=
-  Valuation.ofRoots fun p => if p = [0] then .app 0 [gn k, gn j] else gn 0
+  Valuation.ofRoots fun p => if p = [0] then .app 0 [num k, num j] else num 0
 
 theorem σkj_ok (k j : Nat) : Coherent (σkj k j) ∧ WellTypedValuation qa.ctx (σkj k j) := by
   refine ⟨Valuation.ofRoots_coherent _, wellTyped_ofRootsT fun p s h => ?_⟩
   obtain ⟨rfl, rfl⟩ := qa_ctx_data h
   simp only [if_pos, matchesTypeCode, Bool.and_eq_true]
-  exact ⟨AtomPaired.matchesTypeCode_gn k, AtomPaired.matchesTypeCode_gn j⟩
+  exact ⟨AtomPaired.matchesTypeCode_num k, AtomPaired.matchesTypeCode_num j⟩
 
 /-- **The joint answers of the program**: the pairs whose first field is at least one. -/
 theorem qa_answersA (b : N × N) : answersA qa.ctx qa.L b ↔ 1 ≤ Cleap.Std.N.L.toVal b.1 := by
@@ -152,12 +150,12 @@ theorem qa_answersA (b : N × N) : answersA qa.ctx qa.L b ↔ 1 ≤ Cleap.Std.N.
     obtain ⟨b₁, b₂⟩ := b
     refine ⟨0, σkj (Cleap.Std.N.L.toVal b₁) (Cleap.Std.N.L.toVal b₂), (σkj_ok _ _).1,
       (σkj_ok _ _).2, ?_⟩
-    refine (qa_semA _ 0 _).mpr ⟨(qaAtom_truth _).mpr ⟨_, decode_gn _, hb⟩, ?_⟩
+    refine (qa_semA _ 0 _).mpr ⟨(qaAtom_truth _).mpr ⟨_, KicsLean.N.L.decode_num _, hb⟩, ?_⟩
     refine (Cleap.Std.ProdProjSem.hole_semA_iff _ _ _).mpr ⟨_, _, rfl, ?_, ?_⟩
-    · show (KicsLean.N.L.decode (gn _)).map Cleap.Std.N.L.ofVal = _
-      rw [decode_gn, Option.map_some, Cleap.Std.N.L.ofVal_toVal]
-    · show (KicsLean.N.L.decode (gn _)).map Cleap.Std.N.L.ofVal = _
-      rw [decode_gn, Option.map_some, Cleap.Std.N.L.ofVal_toVal]
+    · show (KicsLean.N.L.decode (num _)).map Cleap.Std.N.L.ofVal = _
+      rw [KicsLean.N.L.decode_num, Option.map_some, Cleap.Std.N.L.ofVal_toVal]
+    · show (KicsLean.N.L.decode (num _)).map Cleap.Std.N.L.ofVal = _
+      rw [KicsLean.N.L.decode_num, Option.map_some, Cleap.Std.N.L.ofVal_toVal]
 
 /-- The registered encoding of a pair of numbers. -/
 theorem enc_N (b : N × N) : (Faithful.enc b : Val (.pair .nat .nat)) =
@@ -287,7 +285,7 @@ theorem i1_three_zero : qaLeaf.Holds qa.ctx (σkj 3 0) ∧ ModelCert (σkj 3 0) 
   · intro e he
     simp only [qaLeaf, List.mem_singleton] at he
     subst he
-    exact (qaAtom_truth _).mpr ⟨3, decode_gn 3, by decide⟩
+    exact (qaAtom_truth _).mpr ⟨3, KicsLean.N.L.decode_num 3, by decide⟩
   · refine ⟨fun i hi => ?_, fun k hk => ?_⟩
     · have hc : qaLeaf.log.cols = [.arg 0 (.prog [0])] := by decide +kernel
       rw [hc, List.mem_singleton] at hi

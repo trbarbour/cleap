@@ -32,7 +32,8 @@ namespace Cleap.Bridge.KxChoice
 open Cleap.Source (Obs Val Tm Total Derives Env Var Le)
 open KicsLean (Valuation Coherent ID GTerm)
 open Cleap.Std (N)
-open Cleap.Std (val gn)
+open Cleap.Std (val)
+open KicsLean (num)
 open PVal PairSound PairComplete PairCompleteF PairUnify PairRec PairRecGen
 open Cleap.Bridge.AtomPairedGen (s₀)
 open Cleap.Bridge.SumChoice (kT kT_supp kT_noAtom kT_natHoles)
@@ -81,7 +82,7 @@ theorem joint_iff {S : KicsLean.TypingCtx} {ks : Tm [] .nat} {kt : KicsLean.N.L}
     obtain ⟨rfl, rfl⟩ := he
     have eu : Val.ofNat a = u := (Total.ofNat a).le_eq (Derives.var_iff.mp h₁)
     subst eu
-    obtain ⟨r₁, hr₁, -, hle₁⟩ := hcmp trivial (fun _ => gn 0) .nil _ (rootsOK_zero hS)
+    obtain ⟨r₁, hr₁, -, hle₁⟩ := hcmp trivial (fun _ => num 0) .nil _ (rootsOK_zero hS)
       (fun _ x => nomatch x) hu
     obtain ⟨n, r₂, hr₂, ha₂, hle₂⟩ := sumTo_open_cmpF (R := [[0]]) [1] hS₀ hS₁ (by decide)
       (by decide) hna ⟨hsupp, trivial⟩ r₁ _ _ hr₁ (Env.Le.cons hle₁ (fun _ x => nomatch x)) h₂
@@ -195,7 +196,7 @@ def BranchJoint (S : KicsLean.TypingCtx) (Q : KicsLean.Program KicsLean.N.L) (c 
     σ (.prog [0]) = .app c [] ∧ pval σ (Q n KicsLean.Supply.root) = Val.ofNat b
 
 /-- The valuation with `k`'s branch `0`, `x = 2`, `y = 0`. -/
-def r₂₀ : List Nat → GTerm := upd (upd (fun _ => gn 0) [0, 1] (gn 2)) [1, 1] (gn 0)
+def r₂₀ : List Nat → GTerm := upd (upd (fun _ => num 0) [0, 1] (num 2)) [1, 1] (num 0)
 
 /-- In the exchanged call branch `0` is `k = 2`, so `x = 2` is an answer. -/
 theorem sw_branch_zero_two :

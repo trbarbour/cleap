@@ -21,8 +21,8 @@ open KicsLean Cleap.Bridge
 open Cleap.Source (Obs Val Ty Tm Total Derives Env Le)
 open Cleap.Std (N)
 open Cleap.Std.N
-open Cleap.Bridge.P11Query (qa_reads qaS_obs qaAtom qaAtom_truth decode_gn enc_N σkj)
-open Cleap.Std (gn)
+open Cleap.Bridge.P11Query (qa_reads qaS_obs qaAtom qaAtom_truth enc_N σkj)
+open KicsLean (num)
 
 /-- **I2**: the atom on the second field. -/
 @[logic] def i2 : N × N :=
@@ -85,7 +85,7 @@ theorem σkj_wellTyped_i2 (k j : Nat) : WellTypedValuation i2.ctx (σkj k j) :=
   wellTyped_ofRootsT fun p s h => by
     obtain ⟨rfl, rfl⟩ := i2_ctx_data h
     simp only [if_pos, matchesTypeCode, Bool.and_eq_true]
-    exact ⟨AtomPaired.matchesTypeCode_gn k, AtomPaired.matchesTypeCode_gn j⟩
+    exact ⟨AtomPaired.matchesTypeCode_num k, AtomPaired.matchesTypeCode_num j⟩
 
 /-- **I2, the named witness**: round 1 of the default schedule has a candidate for which the
 valuation with `p = (0, 1)` holds, and which it gives the instance `(0, 1)`. -/
@@ -107,7 +107,7 @@ theorem i2_unsound : ¬ SourceSound i2.ctx (source% Cleap.Bridge.P11Query.qa) sc
 /-- The valuation with `p = (1, 0)` and `q = (a, b)`. -/
 def σ3 (a b : Nat) : Valuation :=
   Valuation.ofRoots fun p =>
-    if p = [0] then .app 0 [gn 1, gn 0] else if p = [1] then .app 0 [gn a, gn b] else gn 0
+    if p = [0] then .app 0 [num 1, num 0] else if p = [1] then .app 0 [num a, num b] else num 0
 
 /-- The data roots of I3's context are the two pairs. -/
 theorem i3_ctx_data {p : List Nat} {s : TypeCode} (h : i3.ctx p = some (.data s)) :
@@ -129,10 +129,10 @@ theorem σ3_ok (a b : Nat) : Coherent (σ3 a b) ∧ WellTypedValuation i3.ctx (�
   obtain ⟨hp, rfl⟩ := i3_ctx_data h
   rcases hp with rfl | rfl
   · simp only [if_pos, matchesTypeCode, Bool.and_eq_true]
-    exact ⟨AtomPaired.matchesTypeCode_gn 1, AtomPaired.matchesTypeCode_gn 0⟩
+    exact ⟨AtomPaired.matchesTypeCode_num 1, AtomPaired.matchesTypeCode_num 0⟩
   · simp only [if_neg (show ([1] : List Nat) ≠ [0] by decide), if_pos, matchesTypeCode,
       Bool.and_eq_true]
-    exact ⟨AtomPaired.matchesTypeCode_gn a, AtomPaired.matchesTypeCode_gn b⟩
+    exact ⟨AtomPaired.matchesTypeCode_num a, AtomPaired.matchesTypeCode_num b⟩
 
 /-- **I3, the named witness**: round 1 of the default schedule has a candidate for which the
 valuation with `p = (1, 0)`, `q = (0, 0)` holds, and which it gives the instance `(0, 0)`. -/
@@ -169,15 +169,15 @@ theorem i3_answersA (b : N × N) : answersA i3.ctx i3.L b := by
   let σ := σ3 (Cleap.Std.N.L.toVal b₁) (Cleap.Std.N.L.toVal b₂)
   refine ⟨0, σ, (σ3_ok _ _).1, (σ3_ok _ _).2, ?_⟩
   rw [i3_L]
-  have ht : qaAtom.truth σ = true := (qaAtom_truth _).mpr ⟨1, decode_gn 1, Nat.le_refl 1⟩
+  have ht : qaAtom.truth σ = true := (qaAtom_truth _).mpr ⟨1, KicsLean.N.L.decode_num 1, Nat.le_refl 1⟩
   show (if qaAtom.truth σ = true then BranchTerm.semA σ (NonDet.hole (.prog [1]) :
     Prod.L Cleap.Std.N.L Cleap.Std.N.L) else Sem.fail) = _
   rw [if_pos ht]
   refine (Cleap.Std.ProdProjSem.hole_semA_iff _ _ _).mpr ⟨_, _, rfl, ?_, ?_⟩
-  · show (KicsLean.N.L.decode (gn _)).map Cleap.Std.N.L.ofVal = _
-    rw [decode_gn, Option.map_some, Cleap.Std.N.L.ofVal_toVal]
-  · show (KicsLean.N.L.decode (gn _)).map Cleap.Std.N.L.ofVal = _
-    rw [decode_gn, Option.map_some, Cleap.Std.N.L.ofVal_toVal]
+  · show (KicsLean.N.L.decode (num _)).map Cleap.Std.N.L.ofVal = _
+    rw [KicsLean.N.L.decode_num, Option.map_some, Cleap.Std.N.L.ofVal_toVal]
+  · show (KicsLean.N.L.decode (num _)).map Cleap.Std.N.L.ofVal = _
+    rw [KicsLean.N.L.decode_num, Option.map_some, Cleap.Std.N.L.ofVal_toVal]
 
 /-- I3's joint source theorem against its **own** reader term: every pair, on both sides. -/
 theorem i3_sourceA : SourceLevelA i3.ctx (source% i3) Faithful.enc i3.L := fun b =>

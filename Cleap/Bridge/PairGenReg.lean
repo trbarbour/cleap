@@ -1,4 +1,5 @@
 import Cleap.Meta.PairGen
+import Cleap.Bridge.AddRefRec
 import Cleap.Bridge.S5Call5
 import Cleap.Bridge.S5Guard
 -- These tests pin the long reports (step U1.3: the short mode is the default).

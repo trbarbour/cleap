@@ -57,8 +57,8 @@ info: between.coversAtRead : ∀ (lo hi v : Nat),
   lo ≤ v ∧ v ≤ hi →
     ∃ σ,
       Dom between.ctx (ifaceN between.pubs) σ ∧
-        σ (KicsLean.ID.prog [0]) = Std.gn lo ∧
-          σ (KicsLean.ID.prog [1]) = Std.gn hi ∧
+        σ (KicsLean.ID.prog [0]) = KicsLean.num lo ∧
+          σ (KicsLean.ID.prog [1]) = KicsLean.num hi ∧
             LateRep between.ctx defaultSchedule between.L scalarView σ (Val.ofNat v)
 -/
 #guard_msgs in

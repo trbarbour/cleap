@@ -24,7 +24,8 @@ open Cleap.Source (Obs Val Tm Total Derives Env Var)
 open KicsLean (Valuation Coherent ID)
 open Cleap.Std (N)
 open Cleap.Tests.AtomSurface
-open Cleap.Std (gn val)
+open Cleap.Std (val)
+open KicsLean (num)
 open PVal PairSound PairComplete PairCompleteF PairUnify PairRec PairRecGen PairUnifyGen
 open Cleap.Bridge.AtomPairedGen (s₀ hl toRef_choice2)
 open KicsLean.N.L (NoAtom)

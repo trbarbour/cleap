@@ -117,7 +117,7 @@ theorem shareHaz_diagonal {b : Nat}
 theorem shareHaz_answers_two :
     KicsLean.answersA shareHaz.ctx (fun n s => (shareHaz.L n s).toRef) 2 :=
   ⟨3, Cleap.Std.val (Cleap.Bridge.PairComplete.upd
-      (fun _ => Cleap.Std.gn 0) [0] (Cleap.Std.gn 1)),
+      (fun _ => KicsLean.num 0) [0] (KicsLean.num 1)),
     Cleap.Bridge.AtomPaired.coherent_val _,
     Cleap.Bridge.PairComplete.wellTyped_val ((Cleap.Bridge.PairComplete.rootsOK_zero
       (by natOnly_tac shareHaz.ctx shareHaz.ctxR)).upd_data rfl _),

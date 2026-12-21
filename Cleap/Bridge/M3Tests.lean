@@ -90,8 +90,8 @@ info: shifted.coversAtRead : ∀ (lo hi v : Nat),
   1 ≤ v ∧ lo ≤ v - 1 ∧ v - 1 ≤ hi →
     ∃ σ,
       Dom shifted.ctx (ifaceN shifted.pubs) σ ∧
-        σ (KicsLean.ID.prog [0]) = Std.gn lo ∧
-          σ (KicsLean.ID.prog [1]) = Std.gn hi ∧
+        σ (KicsLean.ID.prog [0]) = KicsLean.num lo ∧
+          σ (KicsLean.ID.prog [1]) = KicsLean.num hi ∧
             LateRep shifted.ctx defaultSchedule shifted.L scalarView σ (Val.ofNat v)
 -/
 #guard_msgs in

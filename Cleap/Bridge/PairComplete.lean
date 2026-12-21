@@ -34,7 +34,8 @@ namespace PairComplete
 
 open Cleap.Source (Val Total Tm Derives Env Var Ctx Rel linVal Obs Le)
 open KicsLean (Valuation Coherent ID GTerm choose)
-open Cleap.Std (val gn)
+open Cleap.Std (val)
+open KicsLean (num)
 open PVal PairSound
 
 /-! ## The branch of a case -/
@@ -282,7 +283,7 @@ theorem val_agree {r r' : List Nat → GTerm} :
     ∀ (i : ID), r (rootOf i) = r' (rootOf i) → val r i = val r' i
   | .prog _, h => h
   | .arg t i, h => by
-    show ((val r i).args[t]?).getD (gn 0) = ((val r' i).args[t]?).getD (gn 0)
+    show ((val r i).args[t]?).getD (num 0) = ((val r' i).args[t]?).getD (num 0)
     rw [val_agree i h]
 
 /-- `r` and `r'` agree on the roots `R`. -/
@@ -568,7 +569,7 @@ theorem envOf_agree {R : List (List Nat)} {r r' : List Nat → GTerm} (hR : Agre
 
 /-- Every data root of `S` is a number, and `r` gives it a numeral. -/
 def RootsOK (S : KicsLean.TypingCtx) (r : List Nat → GTerm) : Prop :=
-  ∀ p s, S p = some (.data s) → s = .nat ∧ ∃ m, r p = gn m
+  ∀ p s, S p = some (.data s) → s = .nat ∧ ∃ m, r p = num m
 
 /-- Every data root of `S` is a number. -/
 def NatOnly (S : KicsLean.TypingCtx) : Prop := ∀ p s, S p = some (.data s) → s = .nat
@@ -576,7 +577,7 @@ def NatOnly (S : KicsLean.TypingCtx) : Prop := ∀ p s, S p = some (.data s) →
 /-- Root assignments that are well-typed give well-typed valuations (generalises
 `AtomPaired.typeCodeOf_two`). -/
 theorem typeCodeOf_val {S : KicsLean.TypingCtx} {r : List Nat → GTerm} (hr : RootsOK S r) :
-    ∀ (i : ID) (s : KicsLean.TypeCode), KicsLean.typeCodeOf S i = some s → s = .nat ∧ ∃ m, val r i = gn m
+    ∀ (i : ID) (s : KicsLean.TypeCode), KicsLean.typeCodeOf S i = some s → s = .nat ∧ ∃ m, val r i = num m
   | .prog p, s, h => by
     have hd : S p = some (.data s) := by
       revert h; simp only [KicsLean.typeCodeOf]; split
@@ -594,7 +595,7 @@ theorem typeCodeOf_val {S : KicsLean.TypingCtx} {r : List Nat → GTerm} (hr : R
       | zero =>
         cases h
         refine ⟨rfl, ?_⟩
-        show ∃ m', ((val r i).args[0]?).getD (gn 0) = gn m'
+        show ∃ m', ((val r i).args[0]?).getD (num 0) = num m'
         rw [hm]
         cases m with
         | zero => exact ⟨0, rfl⟩
@@ -605,7 +606,7 @@ theorem wellTyped_val {S : KicsLean.TypingCtx} {r : List Nat → GTerm} (hr : Ro
     KicsLean.WellTypedValuation S (val r) := by
   intro i s h
   obtain ⟨rfl, m, hm⟩ := typeCodeOf_val hr i s h
-  rw [hm]; exact AtomPaired.matchesTypeCode_gn m
+  rw [hm]; exact AtomPaired.matchesTypeCode_num m
 
 /-- `r` with root `c` set to `g`. -/
 def upd (r : List Nat → GTerm) (c : List Nat) (g : GTerm) : List Nat → GTerm :=
@@ -621,15 +622,15 @@ theorem upd_agree {R : List (List Nat)} {c : List Nat} (hc : c ∉ R) (r : List 
   rw [if_neg hne]
 
 theorem RootsOK.upd_data {S : KicsLean.TypingCtx} {r : List Nat → GTerm} (hr : RootsOK S r)
-    {c : List Nat} (hc : S c = some (.data .nat)) (m : Nat) : RootsOK S (upd r c (gn m)) := by
+    {c : List Nat} (hc : S c = some (.data .nat)) (m : Nat) : RootsOK S (upd r c (num m)) := by
   intro q s hq
   by_cases e : q = c
   · subst e
     rw [hc] at hq; cases hq
-    exact ⟨rfl, m, upd_self r q (gn m)⟩
+    exact ⟨rfl, m, upd_self r q (num m)⟩
   · obtain ⟨hs, m', hm⟩ := hr q s hq
     refine ⟨hs, m', ?_⟩
-    show (if q = c then gn m else r q) = gn m'
+    show (if q = c then num m else r q) = num m'
     rw [if_neg e]; exact hm
 
 theorem RootsOK.upd_branch {S : KicsLean.TypingCtx} {r : List Nat → GTerm} (hr : RootsOK S r)
@@ -639,7 +640,7 @@ theorem RootsOK.upd_branch {S : KicsLean.TypingCtx} {r : List Nat → GTerm} (hr
   · subst e; rw [hc] at hq; cases hq
   · obtain ⟨hs, m', hm⟩ := hr q s hq
     refine ⟨hs, m', ?_⟩
-    show (if q = c then g else r q) = gn m'
+    show (if q = c then g else r q) = num m'
     rw [if_neg e]; exact hm
 
 /-! ## Completeness -/
@@ -687,8 +688,8 @@ def totN : {a : Cleap.Source.Ty} → Val a → Nat
 
 -- By induction on `totN v`: recursion on `Val .nat` compiles through well-founded recursion,
 -- which the audit of generated proofs rejects (step E3, C7).
-theorem le_totN : ∀ (v : Val .nat), v ⊑ gval (gn (totN v)) := by
-  suffices ∀ k (v : Val .nat), totN v = k → v ⊑ gval (gn k) from fun v => this _ v rfl
+theorem le_totN : ∀ (v : Val .nat), v ⊑ gval (num (totN v)) := by
+  suffices ∀ k (v : Val .nat), totN v = k → v ⊑ gval (num k) from fun v => this _ v rfl
   intro k
   induction k with
   | zero => intro v hv; cases v with
@@ -704,8 +705,8 @@ theorem le_totN : ∀ (v : Val .nat), v ⊑ gval (gn (totN v)) := by
 theorem Cmp.free {p : List Nat} (hS : S p = some (.data .nat)) (hp : p ∉ R) :
     Cmp S R τ .free (.hole (.prog p)) := by
   intro _ r ρ v hr _ _
-  refine ⟨upd r p (gn (totN v)), hr.upd_data hS _, upd_agree hp r _, ?_⟩
-  show v ⊑ gval (upd r p (gn (totN v)) p)
+  refine ⟨upd r p (num (totN v)), hr.upd_data hS _, upd_agree hp r _, ?_⟩
+  show v ⊑ gval (upd r p (num (totN v)) p)
   rw [upd_self]; exact le_totN v
 
 theorem le_nzero_eq : ∀ {w : Val .nat}, Val.nzero ⊑ w → w = .nzero
@@ -819,7 +820,7 @@ theorem encNat_eq : ∀ b, AtomPaired.encNat b = Val.ofNat b
   | 0 => rfl
   | b + 1 => by show Val.succ _ = Val.succ _; rw [encNat_eq b]
 
-theorem rootsOK_zero {S : KicsLean.TypingCtx} (hS : NatOnly S) : RootsOK S fun _ => gn 0 :=
+theorem rootsOK_zero {S : KicsLean.TypingCtx} (hS : NatOnly S) : RootsOK S fun _ => num 0 :=
   fun p s hp => ⟨hS p s hp, 0, rfl⟩
 
 /-- **`answersA_complete`.** If the program's run at some fuel is `Cmp`-related to `e` from the
@@ -827,7 +828,7 @@ empty environment, every observation is a joint answer. -/
 theorem answersA_complete {S : KicsLean.TypingCtx} {e : Tm [] .nat}
     {P : KicsLean.Program KicsLean.N.L} {n : Nat} (hc : Cmp S [] .nil e (P n KicsLean.Supply.root))
     (hS : NatOnly S) {b : Nat} (h : Obs e (Val.ofNat b)) : KicsLean.answersA S P b := by
-  obtain ⟨r', hr', -, hle⟩ := hc trivial (fun _ => gn 0) .nil _ (rootsOK_zero hS)
+  obtain ⟨r', hr', -, hle⟩ := hc trivial (fun _ => num 0) .nil _ (rootsOK_zero hS)
     (fun _ x => nomatch x) h.2
   exact ⟨n, val r', AtomPaired.coherent_val r', wellTyped_val hr',
     (pval_iff _ _ b).mpr ((Total.ofNat b).le_eq hle).symm⟩

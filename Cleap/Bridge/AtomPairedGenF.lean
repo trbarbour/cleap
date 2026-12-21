@@ -13,7 +13,8 @@ namespace Cleap.Bridge.AtomPairedGen
 
 open Cleap.Std (N)
 open Cleap.Tests.AtomSurface
-open Cleap.Std (gn val)
+open Cleap.Std (val)
+open KicsLean (num)
 open PVal PairSound PairComplete PairCompleteF
 
 theorem two_pairedF : AtomPaired.SourceLevelA twoGuards.ctx (source% twoGuards)

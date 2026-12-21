@@ -1,3 +1,4 @@
+import Cleap.Bridge.AddRefRec
 import Cleap.Bridge.GraphGenPair
 import Cleap.Bridge.NegTableGen
 import Cleap.Std.Add

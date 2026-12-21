@@ -29,7 +29,8 @@ namespace PairCompleteF
 
 open Cleap.Source (Val Total Tm Derives Env Var Ctx Obs Le)
 open KicsLean (Valuation Coherent GTerm)
-open Cleap.Std (val gn)
+open Cleap.Std (val)
+open KicsLean (num)
 open PVal PairSound PairComplete
 
 /-! ## F2: `pval` is monotone in the term order -/
@@ -106,7 +107,7 @@ environment, every observation is a joint answer. -/
 theorem answersA_completeF {S : KicsLean.TypingCtx} {e : Tm [] .nat}
     {P : KicsLean.Program KicsLean.N.L} (hc : CmpF S [] .nil e fun n => P n KicsLean.Supply.root)
     (hS : NatOnly S) {b : Nat} (h : Obs e (Val.ofNat b)) : KicsLean.answersA S P b := by
-  obtain ⟨n, r', hr', -, hle⟩ := hc trivial (fun _ => gn 0) .nil _ (rootsOK_zero hS)
+  obtain ⟨n, r', hr', -, hle⟩ := hc trivial (fun _ => num 0) .nil _ (rootsOK_zero hS)
     (fun _ x => nomatch x) h.2
   exact ⟨n, val r', AtomPaired.coherent_val r', wellTyped_val hr',
     (pval_iff _ _ b).mpr ((Total.ofNat b).le_eq hle).symm⟩

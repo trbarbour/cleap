@@ -41,20 +41,21 @@ namespace Cleap.Tests.AtomSurface
 set_option synthInstance.maxSize 512
 
 open Cleap.Tests
-open Cleap.Std (gn val)
+open Cleap.Std (val)
+open KicsLean (num)
 open KicsLean (searchP Valuation GTerm LinAtom LinRel ID)
 open Cleap.Tests.ExactStore (natCtx combSolver)
 
 /-! ## Reading results -/
 
--- `gn`, `val`: `Cleap.Std.Ground` (step E3.1).
+-- `val` (and the retired numeral spelling): `Cleap.Std.Ground` (step E3.1).
 
 /-- `x` (path `[0]`) is `n`, `y` (path `[1]`) is `m`. -/
 def σ2 (n m : Nat) : Valuation :=
-  val fun p => if p = [0] then gn n else if p = [1] then gn m else gn 0
+  val fun p => if p = [0] then num n else if p = [1] then num m else num 0
 
 /-- `x` is `n`; every other root, a program choice among them, picks branch `c`. -/
-def σc (n c : Nat) : Valuation := val fun p => if p = [0] then gn n else .app c []
+def σc (n c : Nat) : Valuation := val fun p => if p = [0] then num n else .app c []
 
 /-- What a round shows. -/
 def run (t : KicsLean.N.L) : List (KicsLean.AtomLog × List Int) × Bool × List KicsLean.Refusal × Nat :=
