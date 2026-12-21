@@ -398,6 +398,31 @@ def jset (sh : IO.Ref (Array (Option JRoot))) (k : Nat) (r : JRoot) : MetaM Unit
     unless r'.root == r.root && r'.isPair == r.isPair do
       refuseP m!"the shared binding {k + 1} is realised on two roots ({r'.root} and {r.root})"
 
+/-- **Step G10.4 (Y7), a reader of a field ID**: `ID.arg k i` gives `some i`, the ID of the pair whose
+field it is; anything else `none`. The component is returned as data, so no extraction runs before
+the shape is known. -/
+def fieldPairOf? (e : Expr) : MetaM (Option Expr) := do
+  let (c, args) ← view e
+  unless c == ``KicsLean.ID.arg do return none
+  let #[_, i] := args | return none
+  return some i
+
+/-- **Step G10.4 (Y7), a reader of a constructor decision**: `Decision.ctor k a` gives
+`some (k, a)` when both are literals; anything else `none`. -/
+def ctorDecisionOf? (e : Expr) : MetaM (Option (Nat × Nat)) := do
+  let (c, args) ← view e
+  unless c == ``KicsLean.Decision.ctor do return none
+  let #[k, a] := args | return none
+  try return some (← natLit k, ← natLit a) catch _ => return none
+
+/-- **Test mutant (step G10, Y5, T4)**: the reader of a shared choice gives the second read of the
+choice a root of its own (as a generator that duplicates the root would). Off by default; the tests
+set it to show that the joint readers then refuse the query (one binding, two roots). -/
+register_option logic.pairSource.mutantSplitChoiceRoot : Bool := {
+  defValue := false
+  descr := "(test mutant) #logic_pair_source gives a second read of a shared choice its own root"
+}
+
 /-- Step G10.1: the runtime term of one alternative of a shared choice, read as data (Y7): its
 `Reads` proof and its no-atom proof, recording the root of a `free` number binding it reads. -/
 def jaltRead (sh : IO.Ref (Array (Option JRoot))) (k : Nat) (a : JAlt) (t₀ : Expr) :
@@ -453,6 +478,9 @@ def jchoiceRead (sh : IO.Ref (Array (Option JRoot))) (_nb k : Nat) (ch : JChoice
     return body
   let tA ← altOf a
   let tB ← altOf b
+  -- T4's mutant: a second read on a root of its own (caught by `jset`).
+  let p := if logic.pairSource.mutantSplitChoiceRoot.get (← getOptions) && ((← sh.get)[k]?.join).isSome
+    then p ++ [0] else p
   jset sh k ⟨p, mkCIdent ``Cleap.Std.N.L, false, false, none, none⟩
   let (rA, nA) ← jaltRead sh k ch.left tA
   let (rB, nB) ← jaltRead sh k ch.right tB
@@ -563,8 +591,10 @@ partial def jmatch (sh : IO.Ref (Array (Option JRoot))) (nb : Nat) (hq : List Na
         let (h', hargs') ← view alts.bindingBody!
         unless ← isDefEq hargs[hargs.size - 2]! (← mkListLit (mkConst ``Nat) [mkNatLit 2]) do
           refuseP m!"a projection whose choice is not the pair's sole constructor:{indentExpr tgt}"
-        let (ac', aargs') ← view hargs'.back!
-        unless ac' == ``KicsLean.ID.arg && (← isDefEq aargs'[1]! hargs[hargs.size - 3]!) do
+        -- Step G10.4 (Y7): the field's pair read as data, then compared.
+        let some fieldPair ← fieldPairOf? hargs'.back!
+          | refuseP m!"a projection whose choice is not on the field's pair:{indentExpr tgt}"
+        unless ← isDefEq fieldPair hargs[hargs.size - 3]! do
           refuseP m!"a projection whose choice is not on the field's pair:{indentExpr tgt}"
         pure (h', hargs', true)
       else pure (h, hargs, false)
@@ -1205,8 +1235,8 @@ def emit (q : Name) : TermElabM MessageData := do
       refuseP m!"a guard binding more than one ID"
     let (_, pr) ← view largs[1]!
     let some p ← progRoot pr[pr.size - 2]! | refuseP m!"a guard binding an ID that is not a root"
-    let (dc, dargs) ← view pr.back!
-    unless dc == ``KicsLean.Decision.ctor && (← natLit dargs[0]!) == j && (← natLit dargs[1]!) == 0 do
+    -- Step G10.4 (Y7): the decision read as data (`ctor k a`), then compared.
+    unless (← ctorDecisionOf? pr.back!) == some (j, 0) do
       refuseP m!"a guard whose decision is not the constant's constructor"
     let s ← sh.get
     let ki := binds.size - 1 - k

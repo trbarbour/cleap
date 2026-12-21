@@ -35,6 +35,12 @@ n=$(grep -c '^AuditFixtures/ClassicalText.lean:' /tmp/classical-out.txt || true)
 ./scripts/check-classical.sh AuditFixtures/ClassicalComments.lean >/dev/null \
   || fail "check-classical.sh rejected classical principles named only in comments"
 
+# 1b''. Step G10.4 (Y7, CG1): the guard-order check rejects PR 273's shape and accepts the tree.
+if ./scripts/check-guard-order.sh scripts/fixtures/guard-order-bad/Bad.lean >/dev/null 2>&1; then
+  fail "check-guard-order.sh accepted scripts/fixtures/guard-order-bad/Bad.lean"
+fi
+./scripts/check-guard-order.sh >/dev/null || fail "check-guard-order.sh rejected the tree"
+
 # 1c. The import-only compatibility check (S3, doc/TASK-3y.md) rejects modules that differ.
 tmp=$(mktemp -d)
 cp -r scripts CleapCompat "$tmp"/
@@ -332,6 +338,7 @@ test_option_setters=(
   Cleap/Bridge/V14Tests.lean
   Cleap/Bridge/G6Tests.lean         # step G6.4 T3: the covers request's "readers" checkpoint
   Cleap/Bridge/G7Tests.lean         # step G7 T5 (mutant) and T6 (injected "readers" failure, retry)
+  Cleap/Bridge/G10Choice.lean       # step G10 T4: the mutant that splits a shared choice's root
 )
 # Prints the offending lines of the given files (code lines only; comments ignored).
 test_option_settings() {
@@ -340,7 +347,7 @@ test_option_settings() {
     local allowed=0 a
     for a in "${test_option_setters[@]}"; do [ "$f" = "$a" ] && allowed=1; done
     [ "$allowed" -eq 1 ] && continue
-    grep -nHE 'set_option[[:space:]]+(cleap\.test\.|logic\.pairSource\.mutant)|(cleap\.test\.[A-Za-z]+|mutantDropCancelled)\.set\b|`(cleap\.test\.|logic\.pairSource\.mutant)' "$f" \
+    grep -nHE 'set_option[[:space:]]+(cleap\.test\.|logic\.pairSource\.mutant)|(cleap\.test\.[A-Za-z]+|mutantDropCancelled|mutantSplitChoiceRoot)\.set\b|`(cleap\.test\.|logic\.pairSource\.mutant)' "$f" \
       | grep -vE '^[^:]+:[0-9]+:[[:space:]]*--' || true
   done
 }

@@ -143,6 +143,21 @@ def leadingBinders (q : Name) : MetaM (Array Name) := do
     | _ => break
   return out
 
+/-- The leading `let` bindings of the skeleton whose value is a binary choice `a <|> b` (step G10):
+the short report names them beside the private unknowns. -/
+def leadingChoices (q : Name) : MetaM (Array Name) := do
+  let some ci := (← getEnv).find? (`LogicSkel ++ q) | return #[]
+  let some v := ci.value? | return #[]
+  let mut v := v
+  let mut out := #[]
+  repeat
+    match v with
+    | .letE n _ val b _ =>
+      if val.getAppFn.isConstOf ``Logic.choice then out := out.push n
+      v := b
+    | _ => break
+  return out
+
 /-! ### The short report (step U1.3, V3 of doc/TASK-U1.md) -/
 
 /-- The leading unknowns of `q`'s skeleton with their types, as the user declared them. -/
@@ -186,10 +201,13 @@ def graphShort (q : Name) (pubs : List (Name × Nat)) : MetaM MessageData := do
   for (x, j) in pubs do bs := bs ++ [← binderText q x j]
   let privs := (names.toList.zipIdx.filter fun (_, j) => j ∉ pos).map fun (n, _) =>
     m!"{n.eraseMacroScopes}"
+  let chs ← leadingChoices q
   let privText := if privs.isEmpty then m!"none" else MessageData.joinSep privs ", "
+  let chText := if chs.isEmpty then m!"" else
+    m!"; shared choices: {MessageData.joinSep (chs.toList.map fun n => m!"{n.eraseMacroScopes}") ", "} (step G10)"
   let s := if pubs.length == 1 then "" else "s"
   let order := if pubs.length > 1 then " (in this order)" else ""
-  return m!"#logic_graph {q}: public input{s} {MessageData.joinSep bs ", "}{order}; private unknowns: {privText}" ++
+  return m!"#logic_graph {q}: public input{s} {MessageData.joinSep bs ", "}{order}; private unknowns: {privText}{chText}" ++
     m!"\nobservation: {← observationText q}" ++
     m!"\n{← declText (q ++ `graph)}: the graph, relating each public input to the results it admits"
 
@@ -596,13 +614,19 @@ def readItemsF : Nat → List SVal → Option Nat → Expr →
 /-- Whether a source type is `Ty.nat`. -/
 def isNatTy (t : Expr) : MetaM Bool := return (← whnf t).isConstOf ``Cleap.Source.Ty.nat
 
-/-- Whether a source type (in weak head normal form) is a pair of numbers. The arity is tested
-before the components are taken: a `(← …)` inside `c && (← …)` is lifted out of the `&&` and runs
-even when `c` is false, so the components must not be read there (G9 regression: `appFn!` on
-`Ty.nat` panicked). -/
+/-- **A reader of a pair type** (step G10.4, Y7): `Ty.pair a b` gives `some (a, b)`; anything else
+`none`. A `(← …)` inside `c && (← …)` is lifted out of the `&&` and runs even when `c` is false, so a
+shape is read by a reader that returns its components, never by extraction beside a guard (G9
+regression, PR 273: `appFn!` on `Ty.nat` panicked). -/
+def pairTyOf? (ty : Expr) : Option (Expr × Expr) :=
+  match ty.getAppFn.constName?, ty.getAppArgs with
+  | some ``Cleap.Source.Ty.pair, #[a, b] => some (a, b)
+  | _, _ => none
+
+/-- Whether a source type (in weak head normal form) is a pair of numbers. -/
 def isPairNatTy (ty : Expr) : MetaM Bool := do
-  unless ty.isAppOfArity ``Cleap.Source.Ty.pair 2 do return false
-  return (← isNatTy ty.appFn!.appArg!) && (← isNatTy ty.appArg!)
+  let some (a, b) := pairTyOf? ty | return false
+  return (← isNatTy a) && (← isNatTy b)
 
 /-- **Read a body** (U2, U3.3): an optional private unknown, then items. A number unknown stands for
 the term `y` in the statement; a pair of numbers for the pair of terms `yPair` (U3.3: one symbolic
@@ -1331,9 +1355,12 @@ def runGraph (q : Name) (xs : Array Name) : TermElabM Report := do
     for (k, v) in target.roots.toList do
       if k != unknownPath j then
         let v ← instantiateMVars v
-        if !v.hasMVar && (← withAtLeastTransparency .default <| isDefEq v (toExpr root)) then
-          refuseG graphCmd m!"the root {root} of `{x}` is also the root of the allocation at \
-            {toString k}"
+        -- Step G10.4 (Y7): the unifier runs only on a value without metavariables (inside
+        -- `!v.hasMVar && (← …)` it would run first, and could assign them).
+        unless v.hasMVar do
+          if ← withAtLeastTransparency .default <| isDefEq v (toExpr root) then
+            refuseG graphCmd m!"the root {root} of `{x}` is also the root of the allocation at \
+              {toString k}"
     pubs := pubs ++ [{ name := x, pos := j, root }]
   let pos := pubs.map (·.pos)
   let (Q, pf) ← openSel ((pos.getLast?).getD 0 + 1) src pos 0
