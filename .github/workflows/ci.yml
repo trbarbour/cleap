@@ -4,12 +4,9 @@ name: CI
 on:
   push:
     branches: [main]
+  # Every pull request runs, docs-only ones included: since 21 December `main` is protected and requires
+  # `all green`, so a docs-only PR must report it too. The job `changes` decides which jobs it needs.
   pull_request:
-    # A PR that changes only documentation gets the same result as main: no step reads a
-    # Markdown file (doc/CHECKS.md). Such a PR merges on review alone (Tim, 17 December).
-    paths-ignore:
-      - 'doc/**'
-      - '**/*.md'
   workflow_dispatch:
     inputs:
       cold:
@@ -35,10 +32,44 @@ env:
   LEAN_ABORT_ON_PANIC: "1"
 
 jobs:
+  # CD1: the documentation fast path. A pull request whose merge into its base changes only `doc/**` or
+  #      Markdown files gets the same result from the Lean jobs as its base (no Lean step reads those files;
+  #      Tim, 17 December), so `build`, `audit`, `imports` and `self-test` are skipped for it; `scripts`
+  #      still runs (its trace check reads doc/trace/). A push to main and a manual run always run everything.
+  #      The test is the one of scripts/integrate.py (`docs_only`): every path under doc/ or ending in .md,
+  #      and at least one path.
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      code: ${{ steps.diff.outputs.code }}
+    steps:
+      # For a PR, HEAD is GitHub's test merge and HEAD^1 its base: the diff is what the build would see.
+      - uses: actions/checkout@v7
+        if: github.event_name == 'pull_request'
+        with:
+          fetch-depth: 2
+      - id: diff
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" != pull_request ]; then echo "code=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          # --no-renames: a file renamed into doc/ counts by its old path too.
+          git diff --no-renames --name-only HEAD^1 HEAD > "$RUNNER_TEMP/changed.txt"
+          cat "$RUNNER_TEMP/changed.txt"
+          python3 - "$RUNNER_TEMP/changed.txt" >> "$GITHUB_OUTPUT" <<'PY'
+          import re, sys
+          paths = [l for l in open(sys.argv[1]).read().splitlines() if l]
+          docs = bool(paths) and all(re.search(r"(^doc/|\.md$)", p) for p in paths)
+          print("code=" + ("false" if docs else "true"))
+          PY
+
   # K3 (doc/TASK-I7.md): one job compiles and publishes the build's store; the checks then run side by
   # side, each restoring that store; "all green" is the one required verdict. Each job's verdict is the
   # verdict its steps had in the single job before I7 (doc/CHECKS.md, column "Where").
   build:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     # A near-full rebuild (a PR that changes a low-level module and starts before main's
     # newest Lake cache is saved) took 21 minutes on 19 December and grows with each brief;
@@ -223,7 +254,8 @@ jobs:
   #      by an audit job's own module, and nothing else is (doc/TASK-E4.md H6; doc/TASK-E6.md Q1, Q2);
   #      count-gate bypasses lie in a gate job's environment.
   audit:
-    needs: build
+    needs: [changes, build]
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -238,7 +270,8 @@ jobs:
         run: lake exe coverage
 
   imports:
-    needs: build
+    needs: [changes, build]
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -260,7 +293,8 @@ jobs:
 
   # C4: the checks themselves reject known-bad fixtures, in two halves of about equal length (K3).
   self-test:
-    needs: build
+    needs: [changes, build]
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
@@ -295,8 +329,7 @@ jobs:
       - name: Check the import-only compatibility modules
         run: ./scripts/check-compat.sh
       # CT2: the trace is a grow-only set: TRACE.md frozen at 129, entries in doc/trace/ (doc/CHECKS.md,
-      #      integration rules). Runs on code PRs; docs-only PRs skip CI, and the next code PR or
-      #      main's run catches a bad citation.
+      #      integration rules). Runs on every PR, docs-only ones included (CD1).
       - name: Check the trace's citations
         run: ./scripts/check-trace.sh
       # CQ1 (I7): the integration scripts. The published store's admission rule (K6, T4), the queue's decisions
@@ -312,18 +345,32 @@ jobs:
           python3 -m pip install --quiet mypy
           python3 -m mypy --strict scripts/store-artifact.py scripts/integrate.py scripts/merge-log.py
 
-  # K3: the one verdict to require. Green only if every job above succeeded (a skipped or cancelled job
-  # is not green).
+  # K3: the one verdict to require (since 21 December, by `main`'s branch protection). Green only if every
+  # job above succeeded (a skipped or cancelled job is not green), except that for a docs-only PR (CD1) the
+  # four Lean jobs must be skipped and `changes` and `scripts` must succeed.
   all-green:
     name: all green
-    needs: [build, audit, imports, self-test, scripts]
+    needs: [changes, build, audit, imports, self-test, scripts]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - name: Every job passed
         env:
-          RESULTS: ${{ toJSON(needs.*.result) }}
+          NEEDS: ${{ toJSON(needs) }}
         run: |
-          echo "results: $RESULTS"
-          python3 -c 'import json,os,sys; r=json.loads(os.environ["RESULTS"]); sys.exit(0 if r and all(x=="success" for x in r) else 1)'
+          echo "needs: $NEEDS"
+          python3 - <<'PY'
+          import json, os, sys
+          needs = json.loads(os.environ["NEEDS"])
+          result = {job: v["result"] for job, v in needs.items()}
+          lean = ("build", "audit", "imports", "self-test")
+          always = ("changes", "scripts")
+          if set(result) != set(lean + always):
+              sys.exit(f"unexpected jobs: {sorted(result)}")
+          docs = result["changes"] == "success" and needs["changes"]["outputs"].get("code") == "false"
+          ok = all(result[j] == "success" for j in always) and all(
+              result[j] == ("skipped" if docs else "success") for j in lean)
+          print("documentation only: Lean jobs skipped" if docs else "code: every job required")
+          sys.exit(0 if ok else 1)
+          PY
