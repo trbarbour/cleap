@@ -1,4 +1,5 @@
 import Cleap.Bridge.GraphDecide
+import Cleap.Bridge.E10Tests
 import Cleap.Bridge.ChoiceBind
 
 set_option cleap.messages.long true
@@ -561,6 +562,35 @@ error: #logic_graph_decide: `Cleap.Bridge.G10Choice.sh.noMix01` already exists; 
 -/
 #guard_msgs in
 #logic_graph_decide sh [0, 0] (.pair (.ofNat 0) (.ofNat 1)) as noMix01
+
+/-! ## The readable theorem is the recorded one (Codex review of PR 283)
+
+`#logic_graph_decide` resolves the readable theorem through its record (`readRecord?`), as the other
+graph requests do: a theorem registered under another name is used, and a declaration that only has
+the conventional name is not. -/
+
+-- A registered readable theorem (`E10Tests.relU_read`, the graph restated) is found by its record;
+-- its right side is not a closed condition, so the point is refused with that reason.
+/--
+error: #logic_graph_decide: the point is not decided: after peeling the shared choices [], the condition of `Cleap.Bridge.E10Tests.relU_read` is not decided by `decide`
+-/
+#guard_msgs in
+#logic_graph_decide Cleap.Bridge.E10Tests.relU [0, 0] (.ofNat 0) as dec0
+
+set_option linter.unusedVariables false in
+@[logic] def unreg : N × N :=
+  let p : N × N := free; let z : N := N.zero <|> N.succ N.zero; atom!(p.1 ≤ p.2) &> (z, z)
+
+#logic_pair_source unreg
+
+/-- A theorem with the conventional name but no record (no `#logic_graph`, no registration). -/
+theorem unreg.graph_iff (_p₁ _p₂ : Nat) (_v : Val (.pair .nat .nat)) : True ↔ True := Iff.rfl
+
+/--
+error: #logic_graph_decide: `Cleap.Bridge.G10Choice.unreg` has no readable theorem: run `#logic_graph Cleap.Bridge.G10Choice.unreg public …` first, or register one with `@[logic_graph_read Cleap.Bridge.G10Choice.unreg]`
+-/
+#guard_msgs in
+#logic_graph_decide unreg [0, 0] (.pair (.ofNat 0) (.ofNat 1)) as bogus
 
 /-! ## Y8: n-ary choice is not built (REPORT-G10 D2) -/
 
