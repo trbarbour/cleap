@@ -285,6 +285,9 @@ jobs:
       # C1: forbidden keywords in the sources (TASK.md acceptance, "checked with grep").
       - name: Check sources for forbidden keywords
         run: ./scripts/check-forbidden.sh
+      # CG1: no panicking extraction beside a Boolean guard in a metaprogram (step G10.4, Y7).
+      - name: Check guard order in metaprograms
+        run: ./scripts/check-guard-order.sh
       # C7: migrated modules use no classical principle directly (TASK-A1, V6).
       - name: Check migrated modules for classical principles
         run: ./scripts/check-classical.sh

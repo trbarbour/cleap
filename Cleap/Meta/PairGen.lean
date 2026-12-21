@@ -628,11 +628,20 @@ inductive Half where
   | both | snd | cmpF
   deriving BEq, Inhabited
 
+/-- **Step G10.4 (Y7), a reader of a source term's type**: `Tm Γ a` gives `some a`; anything else
+`none` (no `appArg!` on a type that is not an application). -/
+def tmResultTy? (ty : Expr) : Option Expr :=
+  if ty.isAppOfArity ``Cleap.Source.Tm 2 then ty.getAppArgs[1]? else none
+
 /-- The number check and the shared target (J2): emitted by the first request, rechecked against
 the present declaration by a later one. A failure here blocks both halves (J8). -/
 def prepare (q : Name) (src : Expr) : MetaM Target := do
   let ty ← whnf (← inferType src)
-  unless ty.isAppOfArity ``Cleap.Source.Tm 2 && (← whnf ty.appArg!).isConstOf ``Cleap.Source.Ty.nat do
+  -- Step G10.4 (Y7): the result type read as data (`tmResultTy?`), then compared.
+  let isNat ← match tmResultTy? ty with
+    | some a => pure ((← whnf a).isConstOf ``Cleap.Source.Ty.nat)
+    | none => pure false
+  unless isNat do
     refuse m!"the query's result is not a number (its source term has type{indentExpr ty}\n): a \
       Boolean result or a pair is outside V4's fragment"
   emitTarget q src

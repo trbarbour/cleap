@@ -18,9 +18,10 @@ doc/TASK-G9.md C2, C3, C4, T1, T2, T4, T5. Fable's ruling on G9 (2), (3).
 * **T2** (`t2q`): a `failed` binding that the body never reads: the result is the body's (D5).
 * **C4, T4** (`t4q`): three independent private numbers against one public input: one telescope, no
   proof per arity.
-* **T5**: a dependent binding the readers do not recognise is refused as "not recognised"
-  (`t5q`, a choice beside a guard), and so is a deterministic binding read by the atom
-  (`Cleap.Bridge.G8Privs.dep`, pinned there).
+* **T5**: a deterministic binding read by the atom is refused as "not recognised"
+  (`Cleap.Bridge.G8Privs.dep`, pinned there). `t5q`, a choice beside a guard, was refused here
+  until step G10, which serves it (`Real.choice`, `Tele.choice`): its pins moved to the generated
+  claims.
 * **C3, T1** (`c3q`): `let y := free; let z := (y ? succ y); (z, z)`. No generated claim (the pair
   reader refuses the choice binding by name, pinned); the hand instance of the library rule
   (`Cleap.Bridge.ChoiceBind.c3_instance`) for the query's own shared term, and T1 at source level.
@@ -255,20 +256,35 @@ info: 'Cleap.Bridge.G9Dep.t4q.coversAt' depends on axioms: [propext, Quot.sound]
 #guard_msgs in
 #print axioms t4q.coversAt
 
-/-! ## T5: an unrecognised dependent binding -/
+/-! ## T5: a choice beside a guard (served since step G10) -/
 
 set_option linter.unusedVariables false in
 @[logic] def t5q : N × N :=
   let p : N × N := free; let y : N := free; let z : N := y <|> N.succ y; atom!(p.1 ≤ y) &> (z, z)
 
 /--
-error: #logic_pair_source: the shared binding 3, whose term is `choice`, is not recognised beside an atom guard: the joint route reads `free` bindings and deterministic ones of the form `succ^k y` (step G9.2)
+info: Cleap.Bridge.G9Dep.t5q.sourceA: one application of `Cleap.Bridge.PairEnvJoint.SourceLevelA.env_rule2` (joint); key: Cleap.Bridge.G9Dep.t5q.guard_shape; realisation: binding 1: free, the pair hole on [0], binding 2: free, the hole on [1], binding 3: a shared choice of two alternatives, one decision on [2] for every read (`Real.choice`; step G10.1)
+guard: an atom of 2 terms (field 0, the number on [1]; fields of the pair on [0]) (GSAm, GCAm; keeps the realisation)
+result: keeps the realisation
+registered as `source`
 -/
 #guard_msgs in
 #logic_pair_source t5q
 
 /--
-error: #logic_graph: the pair's joint readers (as for `#logic_pair_source`) refuse: the shared binding 3, whose term is `choice`, is not recognised beside an atom guard: the joint route reads `free` bindings and deterministic ones of the form `succ^k y` (step G9.2)
+info: #logic_graph Cleap.Bridge.G9Dep.t5q: 1 public binder(s), in source order (step G7; the joint route): p (leading unknown 0, the pair hole on [0], read by `pairAt`)
+private binder: 2 bindings, as one telescope in binding order: the number hole on [1], a shared choice (one decision on [2] for every read, `Tele.choice`; step G10.1) (realised by `realises_tele`: the free values on distinct roots in one merge; step G9)
+readers: the joint readers of `#logic_pair_source`, keyed by `Cleap.Bridge.G9Dep.t5q.guard_shape`; the environment reads only the public roots (`Cleap.Bridge.G9Dep.t5q.envReads`)
+t5q.graph_iff: at the input p₁, p₂, the result v is in the graph exactly when ∃ y z, (z = y ∨ z = y + 1) ∧ p₁ ≤ y ∧ v = Val.pair (Val.ofNat z) (Val.ofNat z) (nested existentials in binding order, one per private binder: y, z; step G9.1)
+added: [Cleap.Bridge.G9Dep.t5q.sel,
+ Cleap.Bridge.G9Dep.t5q.body,
+ Cleap.Bridge.G9Dep.t5q.opened,
+ Cleap.Bridge.G9Dep.t5q.iface,
+ Cleap.Bridge.G9Dep.t5q.env,
+ Cleap.Bridge.G9Dep.t5q.envReads,
+ Cleap.Bridge.G9Dep.t5q.graph,
+ Cleap.Bridge.G9Dep.t5q.pubTyped,
+ Cleap.Bridge.G9Dep.t5q.graph_iff]
 -/
 #guard_msgs in
 #logic_graph t5q public p

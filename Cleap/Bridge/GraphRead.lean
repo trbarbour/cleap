@@ -1,5 +1,6 @@
 import Cleap.Source.Checked
 import Cleap.Source.Recursion
+import Cleap.Bridge.DetBind
 
 /-!
 # Cleap.Bridge.GraphRead: the readable graph of a guarded query (step U1.4)
@@ -959,5 +960,43 @@ theorem sread_free_pair {Γ : Ctx} {b : Ty} (t : Tm (.pair .nat .nat :: Γ) b) (
 theorem sread_det {Γ : Ctx} {a : Ty} (t : Tm Γ a) (ht : Tm.det t = true) (δ : PEnv Γ) (v : Val a) :
     SRead t δ v ↔ TRead t δ v :=
   read_det t ht δ v
+
+/-! ### G10.2: a shared binary choice peeled (step G10, Y3)
+
+`let z := ea ? eb; t` with two deterministic alternatives whose values at the environment are the
+numbers `A` and `B`: its graph is, for some number `z` that is `A` or `B`, the graph of `t` at that
+**one** `z`. Every read of `z` in `t` reads the same number, so `(z, z)` never gives a mixed pair. -/
+
+/-- **G10.2, a shared choice of two numbers peeled** (Y3). -/
+theorem sread_choice_nat {Γ : Ctx} {b : Ty} {ea eb : Tm Γ .nat} {fa fb : Env Γ → Val .nat}
+    (ha : Cleap.Bridge.DetBind.DetT ea fa) (hb : Cleap.Bridge.DetBind.DetT eb fb)
+    (t : Tm (.nat :: Γ) b) (δ : PEnv Γ) (v : Val b) (A B : Nat) (hA : fa δ.enc = Val.ofNat A)
+    (hB : fb δ.enc = Val.ofNat B) :
+    SRead (.let_ (.choice ea eb) t) δ v ↔ ∃ z : Nat, (z = A ∨ z = B) ∧ SRead t (.cons (.num z) δ) v := by
+  show (Total v ∧ Derives δ.enc (.let_ (.choice ea eb) t) v) ↔
+    ∃ z : Nat, (z = A ∨ z = B) ∧ Total v ∧ Derives (.cons (Val.ofNat z) δ.enc) t v
+  rw [Derives.let_iff]
+  constructor
+  · rintro ⟨hv, u, du, hu⟩
+    rcases Derives.choice_iff.mp du with da | db
+    · refine ⟨A, .inl rfl, hv, hu.env_mono (Env.Le.cons ?_ (fun _ _ => Le.refl _))⟩
+      exact hA ▸ (ha.derives _ _).mp da
+    · refine ⟨B, .inr rfl, hv, hu.env_mono (Env.Le.cons ?_ (fun _ _ => Le.refl _))⟩
+      exact hB ▸ (hb.derives _ _).mp db
+  · rintro ⟨z, hz | hz, hv, hd⟩ <;> subst hz
+    · exact ⟨hv, _, .choiceL ((ha.derives _ _).mpr (hA ▸ Le.refl _)), hd⟩
+    · exact ⟨hv, _, .choiceR ((hb.derives _ _).mpr (hB ▸ Le.refl _)), hd⟩
+
+/-- **G10.2, a choice-bounded existential is a finite disjunction**: what the request
+`#logic_graph_decide` peels before deciding a point of a graph. -/
+theorem exists_choice_iff (A B : Nat) (P : Nat → Prop) :
+    (∃ z : Nat, (z = A ∨ z = B) ∧ P z) ↔ P A ∨ P B := by
+  constructor
+  · rintro ⟨z, hz | hz, h⟩ <;> subst hz
+    · exact .inl h
+    · exact .inr h
+  · rintro (h | h)
+    · exact ⟨A, .inl rfl, h⟩
+    · exact ⟨B, .inr rfl, h⟩
 
 end Cleap.Bridge.GraphRead
