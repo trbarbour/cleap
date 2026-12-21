@@ -9,8 +9,9 @@ after each merge can turn a batch of n PRs into O(n²) CI runs.
    bring it up to date and resolve any conflicts. Record the resulting PR head.
 3. Require successful CI for that head integrated with the recorded base.
    Reuse a passing run for the same pair. A clean Git merge alone does not
-   establish that the combined Lean sources compile. Documentation-only PRs
-   excluded by the CI workflow still merge on review alone.
+   establish that the combined Lean sources compile. Documentation-only PRs,
+   whose CI run skips the Lean jobs, need no refresh; they merge on review
+   once that short run reports `all green`.
 4. Immediately before merging, check that both `main` and the PR head still
    match the recorded commits. If either changed, repeat from step 2.
    Coordinate with other writers so no other merge lands during this step.
