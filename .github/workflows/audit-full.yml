@@ -1,0 +1,55 @@
+# CM1 (doc/CHECKS.md): the audit's shared memos equal their reference walks on every root.
+# Fable, 20 December (step E5.5 of doc/TASK-E5.md; audit thread's PR 268): too slow for each pull
+# request, so it runs by hand, weekly, and on a pull request that changes it or the audit itself.
+name: Audit memo equality
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * 0"
+  pull_request:
+    paths:
+      - '.github/workflows/audit-full.yml'
+      - 'scripts/audit-full.lean'
+      - 'Cleap/Meta/Audit.lean'
+
+permissions:
+  contents: read
+
+jobs:
+  memo-equal:
+    runs-on: ubuntu-latest
+    # 31 + 9 minutes locally; CI's two cores are slower.
+    timeout-minutes: 300
+    # C2b: a Lean panic aborts the process, so the step fails (as in ci.yml).
+    env:
+      LEAN_ABORT_ON_PANIC: "1"
+    steps:
+      - uses: actions/checkout@v7
+
+      # CB1: read main's newest Lake store, never save (only ci.yml writes the store).
+      - name: Use the Lake store
+        id: keys
+        run: |
+          echo "LAKE_ARTIFACT_CACHE=true" >> "$GITHUB_ENV"
+          echo "LAKE_CACHE_DIR=$HOME/lake-store" >> "$GITHUB_ENV"
+          echo "main=lakestore-v3-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain') }}-main-" >> "$GITHUB_OUTPUT"
+
+      - name: Restore main's Lake store
+        uses: actions/cache/restore@v5
+        with:
+          path: ~/lake-store
+          key: ${{ steps.keys.outputs.main }}none
+          restore-keys: ${{ steps.keys.outputs.main }}
+
+      - name: Install Lean
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          use-github-cache: false
+
+      - name: Build what the audit job loads
+        run: lake build --wfail Cleap.Bridge.AuditAllImports
+
+      - name: Compare the memos with the reference walks on every root
+        run: lake -q env lean scripts/audit-full.lean
