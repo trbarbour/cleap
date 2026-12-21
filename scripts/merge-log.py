@@ -30,7 +30,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from typing import Any, Final
 
-from integrate import codex_summary   # one parser of Codex's summary state (scripts/integrate.py)
+from integrate import GITHUB_MERGE, codex_summary   # one parser of Codex's summary state (scripts/integrate.py)
 
 CAUSES: Final = (
     "own CI and review",
@@ -167,7 +167,7 @@ def refresh_kind(sha: str, parents: list[str]) -> str:
     the parents conflict textually; 'edited' when they merge cleanly but the commit's tree differs
     (doc/CHECKS.md rule 5, TASK-I7 K11: only 'clean' keeps the earlier Codex review)."""
     assert len(parents) == 2, sha
-    mt = subprocess.run(["git", "merge-tree", "--write-tree", parents[0], parents[1]],
+    mt = subprocess.run(["git", *GITHUB_MERGE, "merge-tree", "--write-tree", parents[0], parents[1]],
                         capture_output=True, text=True, check=False)
     if mt.returncode == 1:
         return "conflict"
