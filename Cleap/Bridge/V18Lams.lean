@@ -108,4 +108,8 @@ end
 @[logic] def retUnderLet (x : N) : N → N := let a := x <|> N.zero; retShared a
 @[logic] def useRetUnderLet (x : N) : N := retUnderLet x N.zero
 
+-- Step V19 (review of PR 275): `retShared` applied to its argument, bound, and run twice: the
+-- record a captured-supply mutant is compared with (`V19Tests.mutCaptureRet`).
+@[logic] def useRetShared (x : N) : N × N := let h := retShared x; (h x, h x)
+
 end Cleap.Bridge.V18Lams

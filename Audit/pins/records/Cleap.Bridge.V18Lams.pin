@@ -12,5 +12,6 @@ Cleap.Bridge.V18Lams.rnA.G: validated
 Cleap.Bridge.V18Lams.rnB.G: validated
 Cleap.Bridge.V18Lams.useComposed.L: validated
 Cleap.Bridge.V18Lams.useCtorClosure.L: validated
+Cleap.Bridge.V18Lams.useRetShared.L: validated
 Cleap.Bridge.V18Lams.useRetUnderLet.L: validated
 Cleap.Bridge.V18Lams.useTwoArg.L: validated

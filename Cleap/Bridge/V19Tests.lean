@@ -233,7 +233,9 @@ Two holes Codex found in the first reading, each with its regression:
   redex whose body is a lambda names that lambda.
 * **A supply captured by an under-applied call** (a soundness finding): `mutCapture.L` binds
   `g (site 0 s)` and runs it twice; refused, since an application that stops after a supply is
-  read crossed.
+  read crossed. `mutCaptureRet.L` does the same with a lifted call that still owes its argument
+  (`retShared.L lvl (site 0 s)`): not validated (the bound value names no receiver). Only an
+  application whose remaining type starts a new arrow, or is no function, completes its group.
 * **A supply handed to a chosen function value must be a scope's.** `mutSpine.L` applies a choice
   between function values to the closed supply `[]`; the reader refuses it, as the ordinary walk
   refuses a closed supply handed to any receiver. -/
@@ -245,6 +247,13 @@ that stops after a supply is read crossed (`endsMidArrow`). -/
 def mutCapture.L (_lvl : Nat) (s : Supply) (g : Supply → N.L → N.L) (x : N.L) : N.L :=
   let h := g (Cleap.Supply.site 0 s)
   h (h x)
+
+/-- **Captured-supply mutant through a lifted call** (review of PR 275): `retShared`'s level called
+at its own supply but not its argument, bound, and run twice; its shared choice would be allocated
+twice at one supply. -/
+def mutCaptureRet.L (lvl : Nat) (s : Supply) (x : N.L) : Prod.L N.L N.L :=
+  let h := Cleap.Bridge.V18Lams.retShared.L lvl (Cleap.Supply.site 0 s)
+  Prod.L.mk (h x (Cleap.Supply.site 1 s) x) (h x (Cleap.Supply.site 2 s) x)
 
 open KicsLean.NonDet in
 /-- **Spine mutant**: `y9`'s choice applied directly, its supply the closed `[]`. -/
@@ -258,7 +267,8 @@ def mutSpine.L (_lvl : Nat) (s : Supply) : Prod.L N.L N.L :=
 /--
 info: ["accepts", "accepts", "accepts", "accepts", "accepts", "accepts", "accepts", "accepts", "accepts",
   "refuses (the validator cannot read the body: a supply not built from a scope's by literal sites is handed to a choice between function values:\n  [])",
-  "refuses (the use at [0] in the unit's body is inside a function value bound by `let h`, which may be applied more than once)"]
+  "refuses (the use at [0] in the unit's body is inside a function value bound by `let h`, which may be applied more than once)",
+  "accepts", "has no record (unknown receiver `h`)"]
 -/
 #guard_msgs in
 #eval return [verdictLine (← validateDecl ``Cleap.Bridge.V18Lams.rnA.G),
@@ -271,7 +281,9 @@ info: ["accepts", "accepts", "accepts", "accepts", "accepts", "accepts", "accept
   verdictLine (← validateDecl ``Cleap.Bridge.V18Lams.choicePartial.L),
   verdictLine (← validateDecl ``Cleap.Bridge.V18Lams.useRetUnderLet.L),
   verdictLine (← against ``mutSpine.L `Cleap.Tests.Sharing.y9),
-  verdictLine (← against ``mutCapture.L `Cleap.Bridge.V18Lams.compose)]
+  verdictLine (← against ``mutCapture.L `Cleap.Bridge.V18Lams.compose),
+  verdictLine (← validateDecl ``Cleap.Bridge.V18Lams.useRetShared.L),
+  verdictLine (← against ``mutCaptureRet.L `Cleap.Bridge.V18Lams.useRetShared)]
 
 /-! ## T4: J7 and J8 (V19.4)
 

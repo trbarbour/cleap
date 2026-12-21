@@ -1223,16 +1223,14 @@ partial def endsMidArrow (v : Expr) : MetaM Bool := do
   let args := v.getAppArgs
   if args.isEmpty then return false
   unless ← isSupplyArg v.getAppFn args (args.size - 1) args.back! do return false
-  -- a lifted function's own supply completes a call of its group (arity 0: `aliasH0.L lvl s`):
-  -- the call runs once where it is bound, and its returned function takes its own supplies
-  if let .const c _ := v.getAppFn.consumeMData then
-    if let some lf ← liftedFunOf c then
-      if lf.supply then
-        let mut firstSup := none
-        for h : i in [:args.size] do
-          if firstSup.isNone && (← isSupplyArg v.getAppFn args i args[i]) then firstSup := some i
-        if firstSup == some (args.size - 1) then return false
-  return true
+  -- the supply completes a group only if what remains starts a new arrow (a supply) or is no
+  -- function at all: a lifted function of arity 0 called at its own supply (`aliasH0.L lvl s`)
+  -- returns a function that takes its own supplies; anything still owing a value argument (a
+  -- parameter's arrow, a lifted function's group, a lambda group) has captured the supply
+  -- (review of PR 275)
+  match ← whnf (← inferType v) with
+  | .forallE _ d _ _ => return !(← instantiateMVars d).consumeMData.isConstOf ``KicsLean.Supply
+  | _ => return false
 
 /-- **The function value a bound term denotes, read from the body alone (step V19.2, Fable's
 ruling P3)**, reading the term as V18 did, with the parts that run once where the value is bound
