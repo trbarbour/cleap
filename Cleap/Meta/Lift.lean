@@ -460,8 +460,8 @@ partial def liftExprCore (ctx : BodyCtx) (e : Expr) : LiftM Term := do
   match e with
   | .fvar _ => localIdent e
   | .mdata _ b =>
-    let t ← liftExpr ctx b
-    if let some r ← topValue then stampValue r
+    let (t, r?) ← liftExprRef ctx b
+    if let some r := r? then stampValue r
     return t
   | .letE n t v b _ =>
     let (v', r?) ← liftExprRef { ctx with origin? := some n } v
@@ -471,10 +471,11 @@ partial def liftExprCore (ctx : BodyCtx) (e : Expr) : LiftM Term := do
     -- Step G8.1: a local bound directly to `free` may be projected in a result.
     if v.consumeMData.isAppOf ``Logic.free then
       modify fun st => { st with freeVars := st.freeVars.insert x.fvarId! }
-    let b' ← liftExpr ctx (b.instantiate1 x)
+    let (b', rb?) ← liftExprRef ctx (b.instantiate1 x)
     -- A value whose body is a named function value is that value (step V19.2): re-stamped, so
-    -- the binding around this `let` sees it.
-    if let some r ← topValue then stampValue r
+    -- the binding around this `let` sees it; a bare local in the body is resolved through
+    -- `fnRefs` (review of PR 275)
+    if let some r := rb? then stampValue r
     `(let $(← localIdent x) : $(← liftTy t) := $v'; $b')
   | .lam .. => liftLambda ctx e
   | .lit _ => throwError "lift: literals are not supported yet (D9): {e}"

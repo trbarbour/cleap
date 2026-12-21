@@ -49,7 +49,7 @@ Before G3 could be retired for a shape (J9), both properties must hold for that 
 
 ## 4. Production verdicts
 
-Production's checks (`recCallFault`, `sharedRecSupply`) are not edited. To check that nothing else moved them, I computed `productionVerdict` and the record key's hash of every keyed body on `main` (b5da21f) and on this branch, over the main environment and each separately loaded module: the verdicts are identical for every body present on both, and every lifted body's hash is unchanged. The only addition is `headApp.G` (accepted).
+Production's checks (`recCallFault`, `sharedRecSupply`) are not edited. To check that nothing else moved them, I computed `productionVerdict` and the record key's hash of every keyed body on `main` (b5da21f) and on this branch, over the main environment and each separately loaded module: the verdicts are identical for every body present on both, and every lifted body's hash is unchanged. The only additions are the new fixtures (`headApp.G` and, after the review, `V18Lams.rnA`, `rnB`, `chooseParams`, `chooseLets`, `letInLet`), all accepted.
 
 ## 5. Choices made (small and reversible)
 
@@ -64,6 +64,7 @@ Production's checks (`recCallFault`, `sharedRecSupply`) are not edited. To check
 - **Lambda references numbered per unit.** The lifter numbers lambdas across the whole lift run, the reader per body; `renumberLams` mapped a lambda's scope but not a reference `lam i` to it, so a `let`-bound lambda in the second unit of a group was refused. References are now renumbered with their scopes, through choices (`renumberBase`). Fixture `V18Lams.rnA`/`rnB` (a mutual group, a lambda in each unit): both validate.
 - **A closed supply in a chosen function's arguments.** `readSpine` skipped a supply argument it could not place, so a choice between function values applied to `[]` hid a delegation. It now refuses it, as the ordinary walk does, and reads a function value handed on crossed. Mutant `mutSpine.L`: refused.
 - **A choice between locals.** A bare local in a choice's alternative (a parameter, a `let`-bound lambda) was not resolved, so `let h := f <|> g; h 0` had no record. The reader now resolves it as it does an application. Fixtures `V18Lams.chooseParams`, `V18Lams.chooseLets`: both validate.
+- **A `let` ending in a bare local.** `let h := (let g := fun y => …; g); h x`: the lifter resolved the inner body only when it built a value, so `h` was an unknown receiver. It now resolves the body as any value (`liftExprRef`), and the reader follows. Fixture `V18Lams.letInLet`: validates.
 - `#logic_summary apply2` moved into `V18Lams`, whose generated declarations an audit job checks (coverage E6).
 
 ## 7. Proposals

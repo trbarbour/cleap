@@ -2,6 +2,7 @@ Cleap.Bridge.V18Lams.apply2.L: validated
 Cleap.Bridge.V18Lams.chooseLets.L: validated
 Cleap.Bridge.V18Lams.chooseParams.L: validated
 Cleap.Bridge.V18Lams.compose.L: validated
+Cleap.Bridge.V18Lams.letInLet.L: validated
 Cleap.Bridge.V18Lams.retShared.L: validated
 Cleap.Bridge.V18Lams.rnA.G: validated
 Cleap.Bridge.V18Lams.rnB.G: validated
