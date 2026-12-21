@@ -602,6 +602,570 @@ def sharedRecSupply (G : Name) : MetaM (Option MessageData) := do
       seen := seen.push (d, base)
     return none
 
+/-! ## The record-guided validator, beside the production checks (step V18, doc/TASK-V18.md)
+
+**V18.1.** The lifter records each sub-supply use where it allocates the site (step V16.3,
+`Cleap.Meta.LiftSummary`). The validator reads the body of a unit before inlining (`D.eq_def`,
+`readOccs`) and matches each occurrence once against that record, scope by scope
+(`Cleap.Bridge.Regions.validate`, proved sound: E1, `validate_sound`): its literal digit at its
+base (the unit's supply, or a lifted lambda's own), its receiver, the enclosing unit or lambda, and
+whether the context that consumes it may run it more than once (R1). A closure handed to a callee
+whose calls of it are not modelled is such a context, as for `recCallFault`; a closure handed to a
+Lean matcher, a choice, a registered narrowing or a unit the record names as a one-per-path consumer
+(`LiftSummary.consumers`) is not.
+
+**V18.2.** On every supported lift (`recToRefS`, beside `sharedRecSupply` and `recCallFault`) both
+run; a disagreement is reported with both verdicts and production's verdict stands (R2).
+
+**V18.3.** A record is found by the declaration it describes (`findRecord`, `recordKeyExt`), and on
+consumption the hash of the current declaration is compared with the one recorded (R5). An absent
+record means only that the provenance this route needs is unavailable (R4).
+
+**Scope of the reader.** Like the walker (`V10Tests.summaryOf`), the reader is a metaprogram over the
+bodies the lifter generates; it is the trusted half of the validator. It refuses, naming the limit:
+a site or allocation whose digit is not a closed literal (a digit alias), or whose supply is not
+built from a scope's by sites; a sub-supply not handed to a receiver; a supply with an undetermined
+path handed to a callee; a supply handed to a local function value or another unknown receiver; a
+supply bound by `let` that survives alias substitution (`zetaSupplies`). -/
+
+section RecordValidate
+
+open Cleap.Bridge.Regions
+
+/-- A refusal of `#logic_summary`. -/
+def refuseSum {α : Type} (msg : MessageData) : MetaM α :=
+  throwError m!"#logic_summary: {msg}"
+
+/-- The callee name the walker gives a constant: its full name. -/
+def calleeName (n : Name) : String := n.toString
+
+/-- The summary entry of one record of unit `unit` (in lambda `lam?`), with identity `[i]`. A call
+of the unit itself from its own body is a delegation to the level (`self`); from a lambda's body it
+is a call of the unit by name (Fable's ruling: `instUse` renames `self` to the callee). -/
+def useOfRec (unit : Name) (lam? : Option Nat) (i : Nat) (r : Cleap.Meta.SiteRec) :
+    Except MessageData Use := do
+  let path : List Nat := match r.digit with
+    | some d => [d]
+    | none => []
+  let kind : UseKind ← match r.kind with
+    | .alloc => pure .alloc
+    | .callUnit u =>
+      pure (if u == unit && lam?.isNone then .delegate .self else .delegate (.fn (calleeName (u ++ `G))))
+    | .callLift l => pure (.delegate (.fn (calleeName l)))
+    | .prim f => pure (.delegate (.fn (calleeName f)))
+    | .applyParam k => pure (.delegate (.param k))
+    | .aux u => pure (.delegate (.fn (calleeName (u ++ `G))))
+    | .applyValue => throw m!"`{unit}` hands the site {path} to a function value with no name here \
+        (a let-bound function, a function a call returns, a choice between functions): its callee \
+        is unknown, so no summary is emitted (step V16.3)"
+  return { ident := [i], path, kind }
+
+/-- The summary and the origins of unit `unit` (or of its lambda `lam?`) from a run's records. -/
+def summaryOfRecs (unit : Name) (lam? : Option Nat) (sum : Cleap.Meta.LiftSummary) :
+    Except MessageData (Summary × List (List Nat × String)) := do
+  let recs := sum.sites.filter fun r => r.unit == unit && r.lam == lam?
+  let mut out : Array Use := #[]
+  let mut origins : Array (List Nat × String) := #[]
+  for h : i in [:recs.size] do
+    let r := recs[i]
+    out := out.push (← useOfRec unit lam? i r)
+    if let some o := r.origin then origins := origins.push ([i], o.toString)
+  return (out.toList, origins.toList)
+
+/-- One active scope of the reader: the supply it hands sites from (the unit's, or a lifted
+lambda's own), its scope, and the first function value crossed since that supply was bound (the
+reason an occurrence at that supply may run more than once). -/
+structure ReadScope where
+  base : FVarId
+  scope : Scope
+  crossed : Option String
+
+/-- What the reader knows of the body's declaration: its name (a call of it from the unit's own
+body is the level itself), the level's continuations (the binders before its fuel: a call of one
+at the unit's own supply is the same invocation), its function-valued parameters by binder name,
+the units the record names as one-per-path consumers (`LiftSummary.consumers`), the arguments of
+the declaration's own application on the left of its unfolding equation (`lhs`, all its binders in
+order), and the unit's supply (`base`). The last two decide which match alternatives are
+administrative (`adminAlt`). -/
+structure ReadCtx where
+  decl : Name
+  conts : Array FVarId
+  params : Array (FVarId × String)
+  consumers : Array Name
+  lhs : Array Expr
+  base : FVarId
+  /-- The body of the equation's right side, the invocation's entry: only a match that is this
+  whole term may have administrative alternatives (a nested match on a declaration argument may
+  not, review of PR 254). -/
+  entry : Option Expr := none
+
+/-- A refusal of the reader: the body is outside what it reads. -/
+def refuseRead {α : Type} (msg : MessageData) : MetaM α :=
+  throwError m!"the validator cannot read the body: {msg}"
+
+/-- The scope and path of a supply built from an active scope's supply by literal sites; `none`
+when the term is not built that way. A site whose digit is not a closed literal (a digit alias,
+`let j := 0; site j s`) is refused: its position is not determined before inlining (R1). -/
+partial def basePath (scopes : List ReadScope) : Expr → MetaM (Option (ReadScope × List Nat))
+  | .fvar id => return (scopes.find? (·.base == id)).map (·, [])
+  | .mdata _ e => basePath scopes e
+  | e@(.app (.app (.const n _) j) t) => do
+    if n != ``Cleap.Supply.site then return none
+    let some (sc, p) ← basePath scopes t | return none
+    if j.hasFVar || j.hasLooseBVars then
+      refuseRead m!"a site whose digit is not a literal (a digit alias):{indentExpr e}"
+    let some d := (← whnf j).rawNatLit? |
+      refuseRead m!"a site whose digit is not a literal:{indentExpr e}"
+    return some (sc, d :: p)
+  | _ => return none
+
+/-- Marks every active scope as crossing a function value, keeping an earlier reason. -/
+def crossAll (scopes : List ReadScope) (why : String) : List ReadScope :=
+  scopes.map fun sc => { sc with crossed := sc.crossed <|> some why }
+
+/-- The receiver of a use handed to `head` at scope `sc` and path `p`. A call of the level itself
+(or of its continuation) at the unit's own scope is a delegation to the level; at the whole supply
+(`p = []`) no record holds it, so the validator refuses it: it overlaps every recorded region. The
+lifter's own re-entries at the whole supply sit only in administrative match alternatives, which
+the reader checks and skips as a whole (`adminAlt`), never by the callee's name. `none` is never
+returned now; the option is kept for the callers' shape. -/
+def receiverOf (cx : ReadCtx) (sc : ReadScope) (p : List Nat) (head : Expr) :
+    MetaM (Option UseKind) := do
+  match head with
+  | .const n _ =>
+    if n == cx.decl && sc.scope.isNone then
+      return some (.delegate .self)
+    return some (.delegate (.fn n.toString))
+  | .fvar h =>
+    if cx.conts.contains h && sc.scope.isNone then
+      return some (.delegate .self)
+    match cx.params.find? (·.1 == h) with
+    | some (_, k) => return some (.delegate (.param k))
+    | none => refuseRead m!"the supply {p} is handed to a local function value `{head}`: its \
+        receiver is unknown"
+  | _ => refuseRead m!"the supply {p} is handed to `{head}`: its receiver is unknown"
+
+/-- A lifted lambda, standalone (step V18.4, R7): the lambda closed over the variables it mentions
+(and those their types mention), in the order of the local context, as a function of them; its
+type; and the variables (empty once the reader's telescope is left). A `let`-bound variable
+becomes a parameter (captured data), not a `let`. -/
+structure StandaloneLam where
+  value : Expr
+  type : Expr
+  vars : Array Expr
+  deriving Inhabited
+
+/-- The reader's state: the occurrences read, and the lifted lambdas met, in reading order. -/
+structure ReadState where
+  occs : Array Occ := #[]
+  lams : Array StandaloneLam := #[]
+
+/-- Closes the lambda `e` over its free variables (`StandaloneLam`). -/
+def closeLam (e : Expr) : MetaM StandaloneLam := do
+  let e ← instantiateMVars e
+  let ty ← inferType e
+  -- the variables of `e` and of its type, closed under the variables their types mention
+  let mut set : FVarIdSet := (collectFVars (collectFVars {} e) ty).fvarSet
+  let mut todo := set.toList
+  while !todo.isEmpty do
+    let x := todo.head!
+    todo := todo.tail!
+    let d ← x.getDecl
+    for y in (collectFVars {} (← instantiateMVars d.type)).fvarIds do
+      unless set.contains y do
+        set := set.insert y
+        todo := y :: todo
+  let lctx ← getLCtx
+  let xs := (set.toList.filterMap fun x => lctx.find? x).toArray.qsort (·.index < ·.index)
+  let vars := xs.map (·.toExpr)
+  let mut val := e.abstract vars
+  let mut typ := ty.abstract vars
+  for i in [:xs.size] do
+    let j := xs.size - 1 - i
+    let d := xs[j]!
+    let dty := (← instantiateMVars d.type).abstractRange j vars
+    let bi := if d.isLet then BinderInfo.default else d.binderInfo
+    val := .lam d.userName dty val bi
+    typ := .forallE d.userName dty typ bi
+  return { value := val, type := typ, vars }
+
+/-- Whether `head` is a unit the record names as a one-per-path consumer (`f.M<k>.L`, `f.A<k>.G`). -/
+def recordedConsumer (cx : ReadCtx) (head : Expr) : Bool :=
+  match head with
+  | .const n _ =>
+    -- the generated unit's own declarations only, not anything under its namespace
+    cx.consumers.contains n.getPrefix && (n.getString! == "L" || n.getString! == "G")
+  | _ => false
+
+/-- Whether `e` is the declaration's own application with its arguments unchanged except at
+position `q` (the scrutinee), where it has `sub`: the same invocation, forwarded to `sub`. -/
+def forwardedCall (cx : ReadCtx) (q : Nat) (sub : Expr) (e : Expr) : MetaM Bool := do
+  let e ← instantiateMVars e
+  unless e.consumeMData.isAppOf cx.decl do return false
+  let args := e.consumeMData.getAppArgs
+  unless args.size == cx.lhs.size do return false
+  for h : i in [:args.size] do
+    let want := if i == q then sub else cx.lhs[i]!
+    unless args[i] == want do return false
+  return true
+
+/-- Whether `e` mentions the unit's supply. -/
+def mentionsSupply (cx : ReadCtx) (e : Expr) : Bool := e.containsFVar cx.base
+
+/-- Whether an argument of an administrative wrapper beside the forwarded term is inert: one of
+the alternative's pattern variables (the scrutinee's own fields), one of the declaration's own
+arguments, or a type or a type-class instance; in every case free of the unit's supply and of any
+supply operation. Anything else could hide a use the skipped alternative would not show (review
+of PR 254). -/
+def inertArg (cx : ReadCtx) (vs : Array Expr) (a : Expr) : MetaM Bool := do
+  let a := a.consumeMData
+  if vs.contains a || cx.lhs.contains a then return true
+  if mentionsSupply cx a then return false
+  if (a.find? fun e => e.isConstOf ``Cleap.Supply.idAt || e.isConstOf ``Cleap.Supply.site ||
+      e.isConstOf ``KicsLean.Supply.id).isSome then return false
+  let t ← whnf (← inferType a)
+  if t.isSort then return true
+  return (← isClass? t).isSome
+
+/-- **An administrative alternative** (review of PR 254, Astra's review §5): the alternative of a
+match on the scrutinee `cx.lhs[q]`, with its pattern variables `vs` and body `b`, is exactly one of
+the lifter's three re-entries of the same invocation at the whole supply, and contains nothing
+else:
+* `NonDet.choice i ars (fun j => D … (v j) …)`, `v` one of `vs`;
+* `NonDet.guard g c (D … v …)`, `v` one of `vs`;
+* `T.narrow i (k s y…)` with `T.narrow` the lifted type's registered narrowing, `k` a
+  continuation, `s` the unit's supply and `y…` the declaration's arguments after its supply other
+  than the scrutinee, in order.
+In each, `D … _ …` is the declaration applied to its own arguments with only the scrutinee
+replaced (`forwardedCall`), and no other argument mentions the supply. The permission is local to
+this alternative's whole body: a guard, choice or narrowing anywhere else, or with any other
+argument, a nested binding or a sibling call, is read as any term is. -/
+def adminAlt (cx : ReadCtx) (q : Nat) (vs : Array Expr) (b : Expr) : MetaM Bool := do
+  let b := (← instantiateMVars b).consumeMData
+  let .const n _ := b.getAppFn | return false
+  let args := b.getAppArgs
+  let some last := args.back? | return false
+  let others := args.pop
+  unless ← others.allM (inertArg cx vs) do return false
+  if n == ``KicsLean.NonDet.choice then
+    let .lam jn jt jb jbi := last.consumeMData | return false
+    withLocalDecl jn jbi jt fun j => do
+      let body := jb.instantiate1 j
+      vs.anyM fun v => forwardedCall cx q (mkApp v j) body
+  else if n == ``KicsLean.NonDet.guard then
+    vs.anyM fun v => forwardedCall cx q v last
+  else
+    let some info := Cleap.Meta.findIn Cleap.Meta.liftedTypeExt (← getEnv) n.getPrefix.getPrefix |
+      return false
+    unless info.narrow == n do return false
+    let k := last.consumeMData
+    let .fvar kh := k.getAppFn | return false
+    unless cx.conts.contains kh do return false
+    let some si := cx.lhs.findIdx? (·.isFVarOf cx.base) | return false
+    let mut want := #[mkFVar cx.base]
+    for i in [si + 1:cx.lhs.size] do
+      if i != q then want := want.push cx.lhs[i]!
+    return k.getAppArgs == want
+
+/-- The alternatives of a match on the scrutinee that `adminAlt` accepts, by index; the match is
+an application of matcher `n` to `args`. Empty unless the match has one discriminant and it is one
+of the declaration's own arguments. -/
+def adminAlts (cx : ReadCtx) (n : Name) (args : Array Expr) : MetaM (Array Nat) := do
+  let some mi ← getMatcherInfo? n | return #[]
+  unless mi.numDiscrs == 1 do return #[]
+  let some d := args[mi.numParams + 1]? | return #[]
+  let some q := cx.lhs.findIdx? (· == d) | return #[]
+  let mut out := #[]
+  for i in [:mi.numAlts] do
+    let some alt := args[mi.getFirstAltPos + i]? | continue
+    let np := mi.altNumParams[i]!
+    let ok ← lambdaBoundedTelescope alt np fun vs b =>
+      if vs.size == np then adminAlt cx q vs b else return false
+    if ok then out := out.push i
+  return out
+
+/-- Whether the argument `a`, at position `i` of an application of `head` to `args`, is a supply:
+the callee's binder there is declared `Supply`, or `a`'s own type is. (`Supply` abbreviates
+`List Nat`, so neither type is unfolded: a closed `[]` handed where a supply is expected has type
+`List Nat`.) -/
+def isSupplyArg (head : Expr) (args : Array Expr) (i : Nat) (a : Expr) : MetaM Bool := do
+  if (← instantiateMVars (← inferType a)).consumeMData.isConstOf ``KicsLean.Supply then return true
+  let fty ← whnf (← inferType (mkAppN head (args.extract 0 i)))
+  match fty with
+  | .forallE _ d _ _ => return (← instantiateMVars d).consumeMData.isConstOf ``KicsLean.Supply
+  | _ => return false
+
+mutual
+/-- One pass of the reader over the body before inlining. -/
+partial def readGo (cx : ReadCtx) (scopes : List ReadScope) (e : Expr) :
+    StateRefT ReadState MetaM Unit := do
+  match e with
+  | .app .. =>
+    let head := e.getAppFn
+    let args := e.getAppArgs
+    -- a beta-redex is the binding it is
+    if let .lam n t b _ := head then
+      let rest := args.extract 1 args.size
+      return ← readGo cx scopes (mkAppN (.letE n t args[0]! b false) rest)
+    if e.isAppOfArity ``Cleap.Supply.idAt 2 then
+      let some (sc, p) ← basePath scopes args[1]! |
+        refuseRead m!"an allocation at a supply not built from a scope's by literal sites:{indentExpr e}"
+      let j := args[0]!
+      if j.hasFVar || j.hasLooseBVars then
+        refuseRead m!"an allocation whose digit is not a literal (a digit alias):{indentExpr e}"
+      let some d := (← whnf j).rawNatLit? | refuseRead m!"an allocation whose digit is not a literal:{indentExpr e}"
+      modify fun st => { st with occs := st.occs.push { scope := sc.scope, path := d :: p, kind := .alloc, fault := sc.crossed } }
+      return
+    if e.isAppOfArity ``Cleap.Supply.site 2 then
+      refuseRead m!"a sub-supply that is not handed to a receiver:{indentExpr e}"
+    unless head.isConst || head.isFVar do readGo cx scopes head
+    -- a match on the scrutinee: its administrative alternatives are checked whole and skipped
+    let skip ← match head with
+      | .const n _ => do
+        if cx.entry == some e && (← isMatcher n) then
+          let some mi ← getMatcherInfo? n | pure #[]
+          pure ((← adminAlts cx n args).map (mi.getFirstAltPos + ·))
+        else pure #[]
+      | _ => pure #[]
+    for h : i in [:args.size] do
+      let a := args[i]
+      if skip.contains i then continue
+      if let some (sc, p) ← basePath scopes a then
+        if let some kind ← receiverOf cx sc p head then
+          modify fun st => { st with occs := st.occs.push { scope := sc.scope, path := p, kind, fault := sc.crossed } }
+        continue
+      -- every supply handed on is built from a scope's by literal sites: a closed supply, or one
+      -- of a lambda group's outer binders, has no region in the record
+      if ← isSupplyArg head args i a then
+        refuseRead m!"a supply not built from a scope's by literal sites is handed to \
+          `{head}`:{indentExpr a}"
+      let fnVal := (← whnf (← inferType a)).isForall
+      let modelled := a.consumeMData.isLambda && (← modelledConsumer head)
+      if fnVal && !(modelled || (a.consumeMData.isLambda && recordedConsumer cx head)) then
+        readFnArg cx scopes s!"is inside a function value handed to `{head}`, whose calls of it are not modelled" a
+      else readGo cx scopes a
+  | .lam _ t _ _ =>
+    if t.isConstOf ``KicsLean.Supply then
+      -- a lifted lambda: one group of supply and argument binders, one record (`liftLambda` and
+      -- `partialApp` take one `freshLam` per group and draw its sites from the last supply)
+      let k := (← get).lams.size
+      let lam ← closeLam e
+      modify fun st => { st with lams := st.lams.push lam }
+      -- the value may be applied any number of times wherever it goes (returned, bound, passed):
+      -- every enclosing scope it captures is crossed; its own supply scope is fresh (review of
+      -- PR 254)
+      readGroup cx (crossAll scopes "is inside a lifted lambda, which may be applied more than once") k e
+    else
+      let .lam n t b bi := e | unreachable!
+      withLocalDecl n bi t fun x => readGo cx scopes (b.instantiate1 x)
+  | .letE n t v b _ =>
+    if t.isConstOf ``KicsLean.Supply then
+      refuseRead m!"a supply bound by `let` survives alias substitution"
+    let fnVal := (← whnf t).isForall
+    readGo cx (if fnVal then crossAll scopes s!"is inside a function value bound by `let {n}`, which may be applied more than once" else scopes) v
+    withLetDecl n t v fun x => readGo cx scopes (b.instantiate1 x)
+  | .mdata _ x | .proj _ _ x => readGo cx scopes x
+  | _ => return
+
+/-- A lifted lambda's group `fun (s₁ : Supply) x₁ => … fun (sₙ : Supply) xₙ => body`, numbered `k`:
+its body is read in a new scope whose supply is the last, `sₙ`. The outer supplies are not scopes,
+so any use of one is refused (`basePath` finds no scope for it). -/
+partial def readGroup (cx : ReadCtx) (scopes : List ReadScope) (k : Nat) (e : Expr) :
+    StateRefT ReadState MetaM Unit := do
+  match e with
+  | .lam n t b bi =>
+    withLocalDecl n bi t fun s => do
+      let b := b.instantiate1 s
+      let inScope := { base := s.fvarId!, scope := some k, crossed := none } :: scopes
+      match b with
+      | .lam m u c ci =>
+        if u.isConstOf ``KicsLean.Supply then refuseRead m!"a lifted lambda with two supplies in a row"
+        withLocalDecl m ci u fun x => do
+          let c := c.instantiate1 x
+          match c with
+          | .lam _ v _ _ =>
+            if v.isConstOf ``KicsLean.Supply then readGroup cx scopes k c
+            else readGo cx inScope c
+          | _ => readGo cx inScope c
+      | _ => readGo cx inScope b
+  | _ => readGo cx scopes e
+
+/-- A function value handed to a callee whose calls of it are not modelled: its leading `let`/`have`
+bindings are evaluated once, where the value is built (the lifter binds an under-applied call's
+arguments so, shared captured data, REPORT-V17 F3), and read in the enclosing scopes as they are;
+the rest is read with every scope crossing the function value. -/
+partial def readFnArg (cx : ReadCtx) (scopes : List ReadScope) (why : String) (e : Expr) :
+    StateRefT ReadState MetaM Unit := do
+  match e with
+  | .mdata _ x => readFnArg cx scopes why x
+  | .letE n t v b _ =>
+    if t.isConstOf ``KicsLean.Supply then
+      refuseRead m!"a supply bound by `let` survives alias substitution"
+    let fnVal := (← whnf t).isForall
+    readGo cx (if fnVal then crossAll scopes s!"is inside a function value bound by `let {n}`, which may be applied more than once" else scopes) v
+    withLetDecl n t v fun x => readFnArg cx scopes why (b.instantiate1 x)
+  | e => readGo cx (crossAll scopes why) e
+end
+
+/-- **The reader (V18.1)**: the occurrences of the body of declaration `D` (a level `u.G`, or a
+non-recursive unit's `u.L`) before inlining, read from `D.eq_def`, with `consumers` the units the
+record names as one-per-path consumers. The reader numbers lifted lambdas (a lambda whose first
+binder is a supply) in reading order. `wrap` rewrites the right side before it is read; it is the
+identity except in tests (V18Tests moves the entry match under `id`). -/
+def readBody (D : Name) (consumers : Array Name := #[]) (wrap : Expr → MetaM Expr := pure) :
+    MetaM (List Occ × Array StandaloneLam) :=
+  -- the unfolding equation may be realised here; nothing read keeps it, so it is not kept: a
+  -- command that reads a body adds no declaration (registration, step E5.1)
+  withoutModifyingEnv do
+  let some eqDef ← getUnfoldEqnFor? D (nonRec := true) | refuseRead m!"`{D}` has no unfolding equation"
+  forallTelescopeReducing (← inferType (mkConst eqDef)) fun xs b => do
+    let some (_, l, r) := b.eq? | refuseRead m!"`{eqDef}` is not an equation"
+    let some bi ← xs.findIdxM? fun x => return (← inferType x).isConstOf ``KicsLean.Supply |
+      refuseRead m!"`{D}` takes no supply"
+    let base := xs[bi]!.fvarId!
+    -- a unit takes one supply: a later supply binder starts a lifted lambda the body returns,
+    -- which the equation has folded into its binders. It is restored as the lambda it is, so its
+    -- own scope is fresh and the scopes it captures are crossed (review of PR 254).
+    let later ← (xs.extract (bi + 1) xs.size).findIdxM? fun x =>
+      return (← inferType x).isConstOf ``KicsLean.Supply
+    let (xs, l, r) ← match later with
+      | none => pure (xs, l, r)
+      | some j => do
+        let cut := bi + 1 + j
+        let lArgs := l.getAppArgs
+        unless lArgs.size == xs.size do refuseRead m!"`{eqDef}`'s left side is not `{D}` applied to its binders"
+        pure (xs.extract 0 cut, mkAppN l.getAppFn (lArgs.extract 0 cut),
+          ← mkLambdaFVars (xs.extract cut xs.size) r)
+    -- a level `G k… lvl s …` takes its group's continuations before its fuel
+    let conts := if D.getString! == "G" && bi ≥ 1 then
+      ((xs.extract 0 (bi - 1)).map (·.fvarId!)) else #[]
+    let mut params : Array (FVarId × String) := #[]
+    for x in xs do
+      if conts.contains x.fvarId! || x.fvarId! == base then continue
+      if (← whnf (← inferType x)).isForall then
+        params := params.push (x.fvarId!, (← x.fvarId!.getDecl).userName.toString)
+    let body ← wrap (zetaSupplies r)
+    let entry := some body.consumeMData
+    let lhs := l.getAppArgs
+    let cx : ReadCtx := { decl := D, conts, params, consumers, lhs, base, entry }
+    let ((), st) ← (readGo cx
+      [{ base, scope := none, crossed := none }] body).run {}
+    -- outside the telescope only the closed terms remain
+    return (st.occs.toList, st.lams.map fun l => { l with vars := #[] })
+
+/-- The occurrences of `D`'s body (`readBody`). -/
+def readOccs (D : Name) (consumers : Array Name := #[]) (wrap : Expr → MetaM Expr := pure) :
+    MetaM (List Occ) :=
+  return (← readBody D consumers wrap).1
+
+/-- The record of unit `u` from a run's records (step V16.3), per scope (R1). -/
+def recordOfRun (u : Name) (rec : Cleap.Meta.LiftSummary) : Except MessageData Record := do
+  let (unit, _) ← summaryOfRecs u none rec
+  let mut lams := #[]
+  for (i, lu) in rec.lams do
+    if lu != u then continue
+    let (s, _) ← summaryOfRecs u (some i) rec
+    lams := lams.push (i, s)
+  return { unit, lams := lams.toList }
+
+/-- The body declaration of unit `u`: its level `u.G` if it has one, else `u.L`. -/
+def bodyDeclOf (env : Environment) (u : Name) : Name :=
+  if env.contains (u ++ `G) then u ++ `G else u ++ `L
+
+/-- Renumbers the reader's lambdas (reading order) by the record's lambda indices of the unit, in
+increasing order; a lambda the record lacks gets a number the record does not use, so the
+validator refuses it. -/
+def renumberLams (rec : Record) (os : List Occ) : List Occ :=
+  let idx := (rec.lams.map (·.1)).mergeSort (· ≤ ·)
+  let fresh := (idx.foldl max 0) + 1
+  os.map fun o => match o.scope with
+    | none => o
+    | some k => { o with scope := some (idx.getD k (fresh + k)) }
+
+/-- A verdict of the validator or of the production checks. `unavailable`: the validator has no
+record for this route (R4); it says nothing about the program. -/
+inductive Verdict where
+  | accept
+  | refuse (why : String)
+  | unavailable (why : String)
+  deriving Inhabited, BEq, Repr
+
+/-- Whether two verdicts disagree: one accepts and the other refuses. -/
+def Verdict.disagrees : Verdict → Verdict → Bool
+  | .accept, .refuse _ | .refuse _, .accept => true
+  | _, _ => false
+
+/-- **The validator on a body against a record (V18.1)**: reads `D` and validates its occurrences
+against `r`. A body the reader cannot read is refused, with the reader's reason. -/
+def validateBody (D : Name) (r : Record) (consumers : Array Name := #[]) : MetaM Verdict := do
+  try
+    let os ← readOccs D consumers
+    return match validate r (renumberLams r os) with
+      | none => .accept
+      | some why => .refuse why
+  catch e => return .refuse (← e.toMessageData.toString)
+
+/-- **The record of a body declaration, by key (V18.3, R5).** The keys `recordKeyExt` holds for `D`:
+none, provenance unavailable (R4, no more said); two or more, from any modules, refused (no record
+is chosen by import order, T4); one, whose recorded hash must be the current declaration's (a
+stale record is refused, T3), and whose lift's record must exist. -/
+def findRecordIn (D : Name) (keys : Array Cleap.Meta.RecordKey) :
+    MetaM (Except Verdict (Cleap.Meta.RecordKey × Cleap.Meta.LiftSummary)) := do
+  match keys with
+  | #[] => return .error (.unavailable s!"no record of `{D}`: the provenance this route needs is not available")
+  | #[k] =>
+    let some ci := (← getEnv).find? D | return .error (.refuse s!"the record's declaration `{D}` does not exist")
+    let some v := ci.value? | return .error (.refuse s!"the record's declaration `{D}` has no body")
+    if v.hash != k.hash then
+      return .error (.refuse s!"the record of `{D}` (written by `{k.module}`) is stale: it was made for \
+        a body with hash {k.hash}, and the declaration's body now has hash {v.hash}")
+    let some rec := Cleap.Meta.findIn Cleap.Meta.liftSummaryExt (← getEnv) k.lift |
+      return .error (.refuse s!"the key of `{D}` names the lift `{k.lift}`, which has no record")
+    return .ok (k, rec)
+  | ks =>
+    let mods := (ks.toList.map (·.module)).mergeSort (·.toString ≤ ·.toString)
+    return .error (.refuse s!"`{D}` has {ks.size} records, written by {mods}: no record is chosen by \
+      import order, so all are refused")
+
+/-- `findRecordIn` with the keys the environment holds for `D`. -/
+def findRecord (D : Name) : MetaM (Except Verdict (Cleap.Meta.RecordKey × Cleap.Meta.LiftSummary)) := do
+  findRecordIn D (((Cleap.Meta.recordKeyExt.getState (← getEnv)).find? D).getD #[])
+
+/-- **The validator's verdict on the body declaration `D` (V18.1, V18.3)**: its record by key,
+then the body against it. -/
+def validateDecl (D : Name) : MetaM Verdict := do
+  match ← findRecord D with
+  | .error v => return v
+  | .ok (k, rec) =>
+    match recordOfRun k.unit rec with
+    | .error m => return .unavailable (← m.toString)
+    | .ok r => validateBody D r rec.consumers
+
+/-- **The production checks' verdict** (`recCallFault` and `sharedRecSupply`) on level `G`. -/
+def productionVerdict (G : Name) : MetaM Verdict := do
+  try
+    match ← sharedRecSupply G with
+    | some sup => return .refuse (← (m!"two independent recursive calls at one supply `{sup}`").toString)
+    | none => return .accept
+  catch e => return .refuse (← e.toMessageData.toString)
+
+/-- **V18.2, the parallel run (R2)**: on level `G`, the validator beside the production checks. A
+disagreement is reported with both verdicts, as information; production's verdict stands. With
+no record (R4) nothing is said. -/
+def parallelReport (G : Name) : MetaM Unit := do
+  let v ← validateDecl G
+  let p ← productionVerdict G
+  if v.disagrees p then
+    logInfo m!"V18 parallel run on `{G}`: the validator {verdictText v}; the production checks \
+      {verdictText p}. Production's verdict stands (step V18.2)."
+where
+  verdictText : Verdict → String
+    | .accept => "accept"
+    | .refuse why => s!"refuse ({why})"
+    | .unavailable why => s!"have no record ({why})"
+
+end RecordValidate
+
 /-- **`f.toRef_recS`, step V10.1 (H1, L1)**: the equation between the generated lift of a
 recursion **with a supply** and the model, `(f.L n s … x …).toRef = recLS z' st' n s x.toRef` for
 every fuel, supply and argument, by `PairRecGen.IsRecLS.toRef` with every field of `IsRecLS` and
@@ -675,6 +1239,8 @@ def recToRefS (L : Name) : MetaM Name := do
         more calls is refused until its layout is modelled"
     -- G3 (step V13): two occurrences before inlining are two identities; they may not share a
     -- supply, though the inlined equation reads the same after duplicates are removed.
+    -- V18.2: the record-guided validator runs beside the production checks; production stands.
+    parallelReport G
     if let some sup ← sharedRecSupply G then
       refuse m!"`{G}` makes two independent recursive calls at one supply `{sup}` (two \
         occurrences in `{G}.eq_def`, before inlining): a shared call is bound once, independent \
@@ -929,46 +1495,6 @@ section SummaryEmit
 
 open Cleap.Bridge.Regions
 
-/-- A refusal of `#logic_summary`. -/
-def refuseSum {α : Type} (msg : MessageData) : MetaM α :=
-  throwError m!"#logic_summary: {msg}"
-
-/-- The callee name the walker gives a constant: its full name. -/
-private def calleeName (n : Name) : String := n.toString
-
-/-- The summary entry of one record of unit `unit` (in lambda `lam?`), with identity `[i]`. A call
-of the unit itself from its own body is a delegation to the level (`self`); from a lambda's body it
-is a call of the unit by name (Fable's ruling: `instUse` renames `self` to the callee). -/
-def useOfRec (unit : Name) (lam? : Option Nat) (i : Nat) (r : Cleap.Meta.SiteRec) :
-    Except MessageData Use := do
-  let path : List Nat := match r.digit with
-    | some d => [d]
-    | none => []
-  let kind : UseKind ← match r.kind with
-    | .alloc => pure .alloc
-    | .callUnit u =>
-      pure (if u == unit && lam?.isNone then .delegate .self else .delegate (.fn (calleeName (u ++ `G))))
-    | .callLift l => pure (.delegate (.fn (calleeName l)))
-    | .prim f => pure (.delegate (.fn (calleeName f)))
-    | .applyParam k => pure (.delegate (.param k))
-    | .aux u => pure (.delegate (.fn (calleeName (u ++ `G))))
-    | .applyValue => throw m!"`{unit}` hands the site {path} to a function value with no name here \
-        (a let-bound function, a function a call returns, a choice between functions): its callee \
-        is unknown, so no summary is emitted (step V16.3)"
-  return { ident := [i], path, kind }
-
-/-- The summary and the origins of unit `unit` (or of its lambda `lam?`) from a run's records. -/
-def summaryOfRecs (unit : Name) (lam? : Option Nat) (sum : Cleap.Meta.LiftSummary) :
-    Except MessageData (Summary × List (List Nat × String)) := do
-  let recs := sum.sites.filter fun r => r.unit == unit && r.lam == lam?
-  let mut out : Array Use := #[]
-  let mut origins : Array (List Nat × String) := #[]
-  for h : i in [:recs.size] do
-    let r := recs[i]
-    out := out.push (← useOfRec unit lam? i r)
-    if let some o := r.origin then origins := origins.push ([i], o.toString)
-  return (out.toList, origins.toList)
-
 private def mkNatListE (l : List Nat) : Expr := toExpr l
 
 private def calleeE : Callee → Expr
@@ -1012,6 +1538,32 @@ def addGenData (n : Name) (ty val : Expr) : MetaM Unit := do
   compileDecl d
   Cleap.Meta.recordGenerated #[n]
 
+/-- Adds a lifted lambda's standalone definition (step V18.4) and records it. The tie is checked
+syntactically: the declaration as the kernel holds it has the value read from the body. -/
+def addLamFn (n : Name) (lps : List Name) (l : StandaloneLam) : MetaM Unit := do
+  if (← getEnv).contains n then
+    refuseSum m!"`{n}` already exists: `#logic_summary` does not overwrite a declaration"
+  let d := Declaration.defnDecl (← mkDefinitionValInferringUnsafe n lps l.type l.value (.regular 0))
+  addDecl d
+  compileDecl d
+  unless (← getConstInfo n).value? == some l.value do
+    refuseSum m!"`{n}` is not the lambda read from the body (step V18.4)"
+  Cleap.Meta.recordGenerated #[n]
+
+/-- **The tie of an emitted standalone lambda, on consumption (step V18.4, R7)**: lambda `i` of unit
+`u`, read again from the unit's current body, is syntactically the value of `u.lam<i>.fn`. A
+definitional equality alone is not the tie: it could identify two lambdas the history check
+tells apart. -/
+def lamTie (u : Name) (i : Nat) : MetaM Bool := do
+  let some k := (((Cleap.Meta.recordKeyExt.getState (← getEnv)).find? (bodyDeclOf (← getEnv) u)).getD #[])[0]? |
+    return false
+  let some rec := Cleap.Meta.findIn Cleap.Meta.liftSummaryExt (← getEnv) k.lift | return false
+  let own := ((rec.lams.filter (·.2 == u)).map (·.1)).toList.mergeSort (· ≤ ·)
+  let some j := own.idxOf? i | return false
+  let some ci := (← getEnv).find? (u ++ Name.mkSimple s!"lam{i}" ++ `fn) | return false
+  let (_, lams) ← readBody (bodyDeclOf (← getEnv) u) rec.consumers
+  return lams[j]?.map (·.value) == ci.value?
+
 /-- **`#logic_summary f` (step V16.3)**: the summaries the lifter recorded for `f`'s lift. Returns
 the names it added. -/
 def emitSummaries (f : Name) : MetaM (Array Name) := do
@@ -1024,12 +1576,35 @@ def emitSummaries (f : Name) : MetaM (Array Name) := do
   let mut decls : Array (Name × Expr × Expr) := #[]
   let sumTy := mkConst ``Summary
   let oTy ← mkAppM ``List #[← mkAppM ``Prod #[← mkAppM ``List #[mkConst ``Nat], mkConst ``String]]
+  let mut fns : Array (Name × List Name × StandaloneLam) := #[]
   for u in rec.units do
     let (sum, os) ← match summaryOfRecs u none rec with
       | .ok r => pure r
       | .error m => refuseSum m
     decls := decls.push (u ++ `summary, sumTy, ← summaryE sum)
     decls := decls.push (u ++ `origins, oTy, ← originsE os)
+    -- the unit's lifted lambdas, standalone (step V18.4): read once, in reading order, matched to
+    -- the record's lambdas of the unit in increasing order (as the validator matches them)
+    let own := ((rec.lams.filter (·.2 == u)).map (·.1)).toList.mergeSort (· ≤ ·)
+    let D := bodyDeclOf (← getEnv) u
+    let (occs, standalone) ← if own.isEmpty then pure ([], #[]) else do
+      try readBody D rec.consumers
+      catch e => refuseSum m!"the lifted lambdas of `{u}` cannot be read standalone: {e.toMessageData}"
+    if standalone.size != own.length then
+      refuseSum m!"`{D}` has {standalone.size} lifted lambdas where the record of `{u}` has \
+        {own.length}: no standalone lambda is emitted (step V18.4)"
+    -- the association of read lambdas with recorded ones is checked, not assumed: each lambda's
+    -- occurrences must be its record's, one to one (the validator's scope check)
+    unless own.isEmpty do
+      let r ← match recordOfRun u rec with
+        | .ok r => pure r
+        | .error m => refuseSum m
+      let os := renumberLams r occs
+      for i in own do
+        if let some (_, why) := (scopeChecks r os (some i)).find? (!·.1) then
+          refuseSum m!"the lambda of `{D}` read as lambda {i} is not the record's lambda {i} ({why}): \
+            no standalone lambda is emitted (step V18.4)"
+    let lps := (← getConstInfo D).levelParams
     for (i, lu) in rec.lams do
       if lu != u then continue
       let (lsum, los) ← match summaryOfRecs u (some i) rec with
@@ -1039,8 +1614,11 @@ def emitSummaries (f : Name) : MetaM (Array Name) := do
       decls := decls.push (ln ++ `summary, sumTy, ← summaryE lsum)
       decls := decls.push (ln ++ `origins, oTy, ← originsE los)
       decls := decls.push (ln ++ `supply, mkConst ``SupplyMode, ← supplyModeE u i rec)
+      let some k := own.idxOf? i | refuseSum m!"lambda {i} of `{u}` is not the unit's"
+      fns := fns.push (ln ++ `fn, lps, standalone[k]!)
   for (n, ty, v) in decls do addGenData n ty v
-  return decls.map (·.1)
+  for (n, lps, l) in fns do addLamFn n lps l
+  return decls.map (·.1) ++ fns.map (·.1)
 
 end SummaryEmit
 

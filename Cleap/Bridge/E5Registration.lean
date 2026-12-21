@@ -1219,7 +1219,7 @@ info: registration: command `Cleap.Meta.PairGen.elabLogicSummary`: recorded 2, t
 @[logic] def e5useTwice (x : N) : N := e5twice (fun y => N.succ y <|> N.zero) x
 
 /--
-info: rollback: command `Cleap.Meta.PairGen.elabLogicSummary`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 5 declarations
+info: rollback: command `Cleap.Meta.PairGen.elabLogicSummary`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 6 declarations
 -/
 #guard_msgs in
 #e8_rollback command Cleap.Meta.PairGen.elabLogicSummary in
@@ -1230,11 +1230,13 @@ info: [Cleap.Bridge.E5Registration.e5useTwice.summary,
  Cleap.Bridge.E5Registration.e5useTwice.origins,
  Cleap.Bridge.E5Registration.e5useTwice.lam0.summary,
  Cleap.Bridge.E5Registration.e5useTwice.lam0.origins,
- Cleap.Bridge.E5Registration.e5useTwice.lam0.supply]
+ Cleap.Bridge.E5Registration.e5useTwice.lam0.supply,
+ Cleap.Bridge.E5Registration.e5useTwice.lam0.fn]
 ---
-info: registration: command `Cleap.Meta.PairGen.elabLogicSummary`: recorded 5, types 0, source 0, auxiliaries 0, known 0, remainder 0
+info: registration: command `Cleap.Meta.PairGen.elabLogicSummary`: recorded 6, types 0, source 0, auxiliaries 0, known 0, remainder 0
   recorded Cleap.Bridge.E5Registration.e5useTwice.origins (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.E5Registration.e5useTwice.summary (Cleap.Meta.generatedExt)
+  recorded Cleap.Bridge.E5Registration.e5useTwice.lam0.fn (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.E5Registration.e5useTwice.lam0.origins (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.E5Registration.e5useTwice.lam0.summary (Cleap.Meta.generatedExt)
   recorded Cleap.Bridge.E5Registration.e5useTwice.lam0.supply (Cleap.Meta.generatedExt)
