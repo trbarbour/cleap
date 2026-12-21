@@ -83,8 +83,8 @@ import Cleap.Bridge.E3CompanyV7
 import Cleap.Bridge.E3Isolation
 import Cleap.Bridge.E4Tests
 import Cleap.Bridge.E5Fixtures
-import Cleap.Bridge.E5Fixtures.Provider
 import Cleap.Bridge.E5Fixtures.GraphDecide
+import Cleap.Bridge.E5Fixtures.Provider
 import Cleap.Bridge.E5OwnerScan
 import Cleap.Bridge.E5Registration
 import Cleap.Bridge.E5Roles
