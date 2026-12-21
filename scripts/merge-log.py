@@ -297,13 +297,14 @@ class Timeline:
     notes: list[str]
 
 
-def review_clean_from(receipts: list[CodexReceipt], frozen: str, frozen_pushed: datetime,
-                      start: datetime) -> datetime | None:
-    """The first moment at or after `start` when Codex's review state on the change is clean: replaying its
-    events from the frozen head on (receipts naming the frozen head, or later), a clean receipt makes the
-    state clean and a finding makes it unclean. None if it is never clean from `start` on."""
-    relevant = [r for r in sorted(receipts, key=lambda r: r.at)
-                if r.sha.startswith(frozen[:10]) or r.at >= frozen_pushed]
+def review_clean_from(receipts: list[CodexReceipt], eligible: list[str], start: datetime) -> datetime | None:
+    """The first moment at or after `start` when Codex's review state on the frozen head is clean: replaying
+    its events on the eligible commits (the frozen head and the merges of main after it), a clean receipt makes
+    the state clean and a finding makes it unclean; events on older heads are ignored, whenever they arrive.
+    None if it is never clean from `start` on."""
+    def ok(sha: str) -> bool:
+        return any(e.startswith(sha) or sha.startswith(e[:10]) for e in eligible)
+    relevant = [r for r in sorted(receipts, key=lambda r: r.at) if ok(r.sha)]
     state_clean, since = False, None
     for r in relevant:
         if r.at > start and state_clean:
@@ -315,7 +316,7 @@ def review_clean_from(receipts: list[CodexReceipt], frozen: str, frozen_pushed: 
     return max(start, since) if state_clean and since is not None else None
 
 
-def timeline(opened: datetime, merged: datetime, frozen: str, frozen_pushed: datetime,
+def timeline(opened: datetime, merged: datetime, frozen: str, eligible: list[str], frozen_pushed: datetime,
              done_frozen: datetime | None, done_head: datetime | None, receipts: list[CodexReceipt],
              prev_landing: datetime | None, refreshes: list[tuple[str, datetime, str]], lrun: Run | None,
              mains: list[Run], holds: list[tuple[datetime, datetime]]) -> Timeline:
@@ -330,7 +331,7 @@ def timeline(opened: datetime, merged: datetime, frozen: str, frozen_pushed: dat
         notes.append("the frozen head's checks did not all complete green; approval taken at the landing head")
         done = done_head
     start = max(t for t in (done, frozen_pushed) if t is not None)
-    codex_at = review_clean_from(receipts, frozen, frozen_pushed, start)
+    codex_at = review_clean_from(receipts, eligible, start)
     if codex_at is None:
         notes.append("no clean Codex review state found; approval from checks alone")
     approved = max(t for t in (start, codex_at) if t is not None)
@@ -404,6 +405,8 @@ def landing(repo: str, number: int, prev_landing: datetime | None, mains: list[R
     if not own:
         raise RuntimeError(f"PR {number}: no commit of its own")
     frozen = own[-1]["sha"]
+    at = [c["sha"] for c in commits].index(frozen)
+    eligible = [c["sha"] for c in commits[at:]]   # the frozen head and the merges of main after it
     runs_by_sha = {c["sha"]: ci_runs(repo, c["sha"]) for c in commits}
     frozen_runs = runs_by_sha[frozen]
     frozen_pushed = frozen_runs[0].queued if frozen_runs else need(
@@ -418,7 +421,7 @@ def landing(repo: str, number: int, prev_landing: datetime | None, mains: list[R
     landing_runs = [r for r in runs_by_sha.get(head, []) if r.event == "pull_request"]
     lrun = landing_runs[-1] if landing_runs else None
     last_check = all_checks_done(checks(repo, head))
-    tl = timeline(opened, merged, frozen, frozen_pushed, all_checks_done(checks(repo, frozen)), last_check,
+    tl = timeline(opened, merged, frozen, eligible, frozen_pushed, all_checks_done(checks(repo, frozen)), last_check,
                   codex_receipts(repo, number), prev_landing, refreshes, lrun, mains, holds)
     runner = sum(runner_minutes_of(repo, r.run_id) for rs in runs_by_sha.values() for r in rs)
     return Landing(number, pr["title"], opened, merged, frozen, frozen_pushed, tl.approved, tl.selected,
@@ -477,7 +480,7 @@ def self_test() -> int:
     # 271: frozen head 68b0a41 (21:51) had no run; the landing head's checks completed 00:32 (21st), after
     # the merge at 23:24; refreshed cleanly at 22:39, landing run 22:39-22:49; previous landing 22:25.
     lrun = Run(1, "8fd6b7f", "pull_request", T("22:39"), T("22:39"), T("22:49"), "success")
-    tl = timeline(T("21:02"), T("23:24"), "68b0a41", T("21:51"), None, T("00:32", 21),
+    tl = timeline(T("21:02"), T("23:24"), "68b0a41", ["68b0a41", "8fd6b7f"], T("21:51"), None, T("00:32", 21),
                   [CodexReceipt(T("21:04"), "34fff09768", True)], T("22:25"),
                   [("de9ff51", T("21:51"), "clean"), ("8fd6b7f", T("22:39"), "clean")], lrun, [], [])
     assert tl.approved == T("23:24"), tl.approved            # capped: never approved before landing
@@ -485,7 +488,7 @@ def self_test() -> int:
     assert tl.selected == tl.approved
     # 267: approved 19:10 on the frozen head; its thread resolved a conflict, pushed 19:53; landing run 19:53-20:07.
     lrun = Run(2, "c", "pull_request", T("19:53"), T("19:53"), T("20:07"), "success")
-    tl = timeline(T("18:49"), T("20:08"), "f00", T("19:00"), T("19:10"), T("20:07"),
+    tl = timeline(T("18:49"), T("20:08"), "f00", ["f00", "c"], T("19:00"), T("19:10"), T("20:07"),
                   [CodexReceipt(T("19:05"), "f00", True), CodexReceipt(T("19:58"), "c", True)], T("19:00"),
                   [("c", T("19:53"), "conflict")], lrun, [Run(3, "m", "push", T("19:32"), T("19:32"), T("19:46"), "success")], [])
     causes = {s.cause: round(s.length) for s in tl.stages}
@@ -494,20 +497,24 @@ def self_test() -> int:
     # Review events replayed: clean 10:05, findings 10:10, checks green 10:20, clean 10:40: approved 10:40.
     rs = [CodexReceipt(T("10:05"), "f00", True), CodexReceipt(T("10:10"), "f00", False),
           CodexReceipt(T("10:40"), "f00", True)]
-    assert review_clean_from(rs, "f00", T("10:00"), T("10:20")) == T("10:40")
-    assert review_clean_from(rs[:1], "f00", T("10:00"), T("10:20")) == T("10:20")
-    assert review_clean_from(rs[:2], "f00", T("10:00"), T("10:20")) is None
+    assert review_clean_from(rs, ["f00"], T("10:20")) == T("10:40")
+    assert review_clean_from(rs[:1], ["f00"], T("10:20")) == T("10:20")
+    assert review_clean_from(rs[:2], ["f00"], T("10:20")) is None
+    # A late clean receipt for an older head counts for nothing: frozen f00 pushed 10:00, old head's clean
+    # receipt 10:05, checks 10:10, f00's clean receipt 10:40: approved 10:40.
+    late = [CodexReceipt(T("10:05"), "e00", True), CodexReceipt(T("10:40"), "f00", True)]
+    assert review_clean_from(late, ["f00"], T("10:10")) == T("10:40")
     # Two overlapping runs of main count once (selection 10:00, runs 10:00-10:10 twice, refresh 10:20).
     lr = Run(4, "r", "pull_request", T("10:20"), T("10:20"), T("10:30"), "success")
     two = [Run(5, "m", "push", T("10:00"), T("10:00"), T("10:10"), "success"),
            Run(6, "n", "push", T("10:00"), T("10:00"), T("10:10"), "success")]
-    tl = timeline(T("09:00"), T("10:31"), "f00", T("09:30"), T("10:00"), T("10:30"),
+    tl = timeline(T("09:00"), T("10:31"), "f00", ["f00", "r"], T("09:30"), T("10:00"), T("10:30"),
                   [CodexReceipt(T("09:40"), "f00", True)], None, [("r", T("10:20"), "clean")], lr, two, [])
     causes = {s.cause: round(s.length) for s in tl.stages}
     assert causes["waiting for main's run"] == 10 and causes["idle before the refresh"] == 10, causes
     assert union_length([(T("10:00"), T("10:10")), (T("10:05"), T("10:20")), (T("10:30"), T("10:40"))]) == timedelta(minutes=30)
     # A hold inside a wait is counted as held.
-    tl = timeline(T("18:49"), T("20:08"), "f00", T("19:00"), T("19:10"), T("20:07"),
+    tl = timeline(T("18:49"), T("20:08"), "f00", ["f00", "c"], T("19:00"), T("19:10"), T("20:07"),
                   [CodexReceipt(T("19:05"), "f00", True)], None, [], None, [], [(T("19:30"), T("19:40"))])
     assert round(sum(s.length for s in tl.stages if s.cause == "held")) == 10
     print("merge-log: self-test passed (capped approval, refresh before selection, conflict resolution, holds)")
