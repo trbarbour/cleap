@@ -310,7 +310,7 @@ Landings: 8. Approval to landing: median 45.4 min, slowest 168; within 45 minute
 - ready queue: at most 2; busy 5.9 h; landings per busy hour 1.35
 - runner minutes per landing (the jobs' durations, every CI run on the PR's commits): median 32
 - PR 271: the frozen head's checks did not all complete green; approval taken at the landing head
-- PR 271: no clean Codex receipt found; approval from checks alone
+- PR 271: no clean Codex review state found; approval from checks alone
 - PR 271: approval computed after the merge (merged before every check completed); capped
 - PR 271: refreshed (clean) at 22:39, before its selection at 23:24
 - PR 273: refreshed (conflict) at 23:25, before its selection at 23:27

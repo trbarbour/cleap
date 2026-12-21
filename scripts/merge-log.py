@@ -297,6 +297,24 @@ class Timeline:
     notes: list[str]
 
 
+def review_clean_from(receipts: list[CodexReceipt], frozen: str, frozen_pushed: datetime,
+                      start: datetime) -> datetime | None:
+    """The first moment at or after `start` when Codex's review state on the change is clean: replaying its
+    events from the frozen head on (receipts naming the frozen head, or later), a clean receipt makes the
+    state clean and a finding makes it unclean. None if it is never clean from `start` on."""
+    relevant = [r for r in sorted(receipts, key=lambda r: r.at)
+                if r.sha.startswith(frozen[:10]) or r.at >= frozen_pushed]
+    state_clean, since = False, None
+    for r in relevant:
+        if r.at > start and state_clean:
+            return max(start, since) if since is not None else start
+        if r.clean and not state_clean:
+            state_clean, since = True, r.at
+        elif not r.clean:
+            state_clean, since = False, None
+    return max(start, since) if state_clean and since is not None else None
+
+
 def timeline(opened: datetime, merged: datetime, frozen: str, frozen_pushed: datetime,
              done_frozen: datetime | None, done_head: datetime | None, receipts: list[CodexReceipt],
              prev_landing: datetime | None, refreshes: list[tuple[str, datetime, str]], lrun: Run | None,
@@ -308,15 +326,14 @@ def timeline(opened: datetime, merged: datetime, frozen: str, frozen_pushed: dat
     # Approval: every check on the frozen head complete, and a clean receipt for it (or, when the
     # frozen head's own review had a finding, the first clean receipt after it).
     done = done_frozen
-    clean = [r for r in receipts if r.clean and r.sha.startswith(frozen[:10])] or \
-        [r for r in receipts if r.clean and r.at >= frozen_pushed]
     if done is None:
         notes.append("the frozen head's checks did not all complete green; approval taken at the landing head")
         done = done_head
-    codex_at = clean[0].at if clean else None
+    start = max(t for t in (done, frozen_pushed) if t is not None)
+    codex_at = review_clean_from(receipts, frozen, frozen_pushed, start)
     if codex_at is None:
-        notes.append("no clean Codex receipt found; approval from checks alone")
-    approved = max(t for t in (done, codex_at, frozen_pushed) if t is not None)
+        notes.append("no clean Codex review state found; approval from checks alone")
+    approved = max(t for t in (start, codex_at) if t is not None)
     if approved > merged:
         notes.append("approval computed after the merge (merged before every check completed); capped")
         approved = merged
@@ -474,6 +491,12 @@ def self_test() -> int:
     causes = {s.cause: round(s.length) for s in tl.stages}
     assert tl.approved == T("19:10") and causes["conflict resolution"] == 43 and "waiting for main's run" not in causes, causes
     assert causes["refresh run"] == 14, causes
+    # Review events replayed: clean 10:05, findings 10:10, checks green 10:20, clean 10:40: approved 10:40.
+    rs = [CodexReceipt(T("10:05"), "f00", True), CodexReceipt(T("10:10"), "f00", False),
+          CodexReceipt(T("10:40"), "f00", True)]
+    assert review_clean_from(rs, "f00", T("10:00"), T("10:20")) == T("10:40")
+    assert review_clean_from(rs[:1], "f00", T("10:00"), T("10:20")) == T("10:20")
+    assert review_clean_from(rs[:2], "f00", T("10:00"), T("10:20")) is None
     # Two overlapping runs of main count once (selection 10:00, runs 10:00-10:10 twice, refresh 10:20).
     lr = Run(4, "r", "pull_request", T("10:20"), T("10:20"), T("10:30"), "success")
     two = [Run(5, "m", "push", T("10:00"), T("10:00"), T("10:10"), "success"),
