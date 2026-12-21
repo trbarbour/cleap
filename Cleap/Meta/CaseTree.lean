@@ -160,17 +160,47 @@ inductive LamSupply where
 
 /-- What one run of the lifter recorded for summaries (step V16.3): its units that take a supply,
 the lifted lambdas of each unit, and every sub-supply use; for each lifted lambda, where it takes
-its supply from (step V17.3), recorded where the value is built. -/
+its supply from (step V17.3), recorded where the value is built. `consumers` (step V18.1,
+doc/TASK-V18.md R1) are the units this run generated that receive closures and run at most one of
+them per path (D3): a match site's closure matcher (`f.M<k>`) and a flattened auxiliary
+(`f.A<k>`), whose closures are suspended leaves. The record-guided validator reads a closure handed
+to one of them as consumed once per path, as it reads one handed to a Lean matcher. -/
 structure LiftSummary where
   units : Array Name := #[]
   lams : Array (Nat × Name) := #[]
   sites : Array SiteRec := #[]
   lamSupply : Array (Nat × LamSupply) := #[]
+  consumers : Array Name := #[]
   deriving Inhabited, BEq, Repr
 
 /-- What each lifted group recorded for summaries (step V16.3), under the prefix of each lift of the
 group (`f` for `f.L`). Written by `liftGroup` after the group elaborated; read by `#logic_summary`. -/
 initialize liftSummaryExt : MapExt LiftSummary ← registerMapExt `Cleap.Meta.liftSummaryExt
+
+/-- **The key of a record (step V18.3, doc/TASK-V18.md R5)**: written by the lifter for each unit
+that takes a supply, under the declaration whose body the record describes (the unit's level
+`u.G`, or `u.L` for a unit with no level). It names the lift whose record it is (the key of
+`liftSummaryExt`), the unit, the module that wrote it, and the hash of the body's value when the
+record was made. A name locates a record; the hash is compared with the current declaration on
+consumption (`Cleap.Meta.PairGen.findRecord`), and the validator then matches the body itself. -/
+structure RecordKey where
+  lift : Name
+  unit : Name
+  module : Name
+  hash : UInt64
+  deriving Inhabited, BEq, Repr
+
+/-- Adds a key to the keys of its declaration. -/
+def addRecordKey (m : NameMap (Array RecordKey)) (e : Name × RecordKey) : NameMap (Array RecordKey) :=
+  m.insert e.1 (((m.find? e.1).getD #[]).push e.2)
+
+/-- The record keys by body declaration (step V18.3). Unlike a `MapExt`, entries from different
+modules under one declaration are all kept, never the last one imported: two keys for one
+declaration are refused on consumption (T4), so no record is chosen by import order. -/
+initialize recordKeyExt : SimplePersistentEnvExtension (Name × RecordKey) (NameMap (Array RecordKey)) ←
+  registerSimplePersistentEnvExtension {
+    addEntryFn := addRecordKey
+    addImportedFn := fun arrs => arrs.foldl (fun m a => a.foldl addRecordKey m) {} }
 
 structure LiftState where
   lctx : LocalContext := {}

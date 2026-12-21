@@ -212,6 +212,9 @@ import Cleap.Bridge.U3Tests
 import Cleap.Bridge.V10Tests
 import Cleap.Bridge.V11Tests
 import Cleap.Bridge.V14Tests
+import Cleap.Bridge.V18KeyBase
+import Cleap.Bridge.V18KeyForge
+import Cleap.Bridge.V18Lams
 import Cleap.Bridge.V2Regressions
 import Cleap.Bridge.V5Client
 import Cleap.Bridge.V5Emission

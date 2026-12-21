@@ -539,7 +539,7 @@ arguments), whose innermost body is `mk sₙ args`. Only the `missing` binders t
 first lambda group still needs are abstracted; a function value it returns is left intact, so
 that the sharing set up when the group is applied is kept (D27). -/
 partial def partialApp (ctx : BodyCtx) (given : Array (Expr × Bool)) (ty : Expr) (missing : Nat)
-    (mk : Option Term → Array Term → LiftM Term) : LiftM Term := do
+    (mk : Nat → Option Term → Array Term → LiftM Term) : LiftM Term := do
   let mut binds : Array (Ident × Term × Term) := #[]
   let mut args' : Array Term := #[]
   for (a, explicit) in given do
@@ -561,7 +561,12 @@ partial def partialApp (ctx : BodyCtx) (given : Array (Expr × Bool)) (ty : Expr
     let x ← newLocal n t
     xs := xs.push (← localIdent x, ← liftTy t)
   let ss ← xs.mapM fun _ => freshIdent `s
-  let call ← mk (ss.back?.map fun s => ⟨s.raw⟩) (args' ++ xs.map fun (x, _) => (⟨x.raw⟩ : Term))
+  -- The value built here is a lifted lambda (step V16.3), whatever it calls (a lifted function,
+  -- a constructor, a rigid function): it is recorded, with a fresh supply per application (step
+  -- V17.3). It is numbered once the given arguments are lifted, the order in which the lifted
+  -- term binds them (by `let`, before the value) and the validator reads them (step V18).
+  let lam ← freshLam .perApplication
+  let call ← mk lam (ss.back?.map fun s => ⟨s.raw⟩) (args' ++ xs.map fun (x, _) => (⟨x.raw⟩ : Term))
   let mut r := call
   for ((x, t), s) in (xs.zip ss).reverse do
     r ← `(fun ($s : KicsLean.Supply) ($x : $t) => $r)
@@ -668,7 +673,7 @@ partial def liftConstApp (ctx : BodyCtx) (c : Name) (args : Array Expr) : LiftM 
     if args.size < n then
       -- The lifted constructor takes every field explicitly.
       let given := args.mapIdx fun i a => (a, decide (i ≥ cv.numParams))
-      return ← partialApp ctx given instTy (n - args.size) fun _ as => do
+      return ← partialApp ctx given instTy (n - args.size) fun _ _ as => do
         if as.isEmpty then `($(mkCIdent lc)) else `($(mkCIdent lc) $as*)
     let fields' ← args[cv.numParams:n].toArray.mapM fun a => do
       if let some t ← liftResultProj? ctx a then pure t else liftExpr ctx a
@@ -700,10 +705,9 @@ partial def liftConstApp (ctx : BodyCtx) (c : Name) (args : Array Expr) : LiftM 
     let mask := fun (i : Nat) => decide (i ≥ ntp)
     if args.size < n then
       let given := args.mapIdx fun i a => (a, mask i)
-      -- The closure built here is a lifted lambda (step V16.3): it hands its own supply to `lf`,
-      -- a binder of the value, so a fresh supply per application (step V17.3).
-      let lam ← freshLam .perApplication
-      return ← partialApp ctx given instTy (n - args.size) fun s? as => do
+      -- The closure built here is a lifted lambda (`partialApp` records it): it hands its own
+      -- supply to `lf`, a binder of the value.
+      return ← partialApp ctx given instTy (n - args.size) fun lam s? as => do
         let sArg : Array Term ← if lf.supply then
             match s? with
             | some s => do noteUse (some lam) none (.callLift lf.lift) none; pure #[s]
@@ -887,7 +891,7 @@ partial def liftRigid (ctx : BodyCtx) (c : Name) (ci : ConstantInfo) (args : Arr
   if args.size < nArgs then
     let explicitPos := fun (i : Nat) => vals.contains i
     let given := args.mapIdx fun i a => (a, explicitPos i)
-    return ← partialApp ctx given instTy (nb - args.size) fun _ as => mk as
+    return ← partialApp ctx given instTy (nb - args.size) fun _ _ as => mk as
   let mut binds : Array (Ident × Term × Term) := #[]
   let mut as : Array Term := #[]
   for i in vals do
@@ -970,6 +974,8 @@ partial def closureMatcher (ctx : BodyCtx) (t : CaseTree) : LiftM Term := do
   let some e0 := (leavesOf t)[0]? | throwError "lift: empty tree"
   let resTy ← inCtx (inferType e0)
   let name ← freshUnitName ctx.baseName "M"
+  -- a closure matcher runs one leaf per path (D3): recorded for the validator (step V18.1)
+  modify fun st => { st with summary := { st.summary with consumers := st.summary.consumers.push name } }
   let mu : LUnit := { name, struct := x, params := #[], structPos := 0, tree := mtree, resTy }
   genGroup { members := #[], units := #[mu], closures := cls.map (·.1), supply := false } 0
   -- The closures, built in the caller so that recursive calls stay under its match.
@@ -1015,6 +1021,10 @@ partial def genGroup (g : LGroup) (mainCount : Nat) : LiftM Unit := do
   while h : i < units.size do
     units := units ++ (← planUnit g.members units[i])
     i := i + 1
+  -- the flattened auxiliaries run one suspended leaf per path (D3): recorded for the validator
+  -- (step V18.1)
+  let aux := (units.extract g.units.size units.size).map (·.name)
+  modify fun st => { st with summary := { st.summary with consumers := st.summary.consumers ++ aux } }
   let g := { g with units }
   let names := units.map (·.name)
   modify fun st => if mainCount == 0 then { st with siteGroups := st.siteGroups.push names }
@@ -1343,6 +1353,16 @@ def liftGroup (src : Name) : CommandElabM Bool := do
   -- What the lifter knew at each allocation, for `#logic_summary` (step V16.3).
   for e in entries do
     modifyEnv fun env => liftSummaryExt.addEntry env (e.2.lift.getPrefix, st.summary)
+  -- The key of each unit's record (step V18.3): its body declaration and that body's hash now.
+  let mod ← getMainModule
+  for u in st.summary.units do
+    let env ← getEnv
+    let D := if env.contains (u ++ `G) then u ++ `G else u ++ `L
+    let some ci := env.find? D | continue
+    let some v := ci.value? | continue
+    let lift := ((entries.map (·.2.lift.getPrefix)).find? (· == u)).getD
+      ((entries[0]?.map (·.2.lift.getPrefix)).getD u)
+    modifyEnv fun env => recordKeyExt.addEntry env (D, { lift, unit := u, module := mod, hash := v.hash })
   -- The reading of the group (R5 of doc/TASK-B1.md), syntactically: joint if a declaration the
   -- group generated mentions `linAtom`, or calls a lift whose reading is joint or unrecorded.
   let reading := readingOf (← getEnv) st.generated

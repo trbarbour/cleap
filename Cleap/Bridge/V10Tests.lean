@@ -1880,7 +1880,8 @@ info: [Cleap.Bridge.V10Tests.useTwice.summary,
  Cleap.Bridge.V10Tests.useTwice.origins,
  Cleap.Bridge.V10Tests.useTwice.lam0.summary,
  Cleap.Bridge.V10Tests.useTwice.lam0.origins,
- Cleap.Bridge.V10Tests.useTwice.lam0.supply]
+ Cleap.Bridge.V10Tests.useTwice.lam0.supply,
+ Cleap.Bridge.V10Tests.useTwice.lam0.fn]
 -/
 #guard_msgs in
 #logic_summary useTwice
@@ -1889,7 +1890,8 @@ info: [Cleap.Bridge.V10Tests.usePartial.summary,
  Cleap.Bridge.V10Tests.usePartial.origins,
  Cleap.Bridge.V10Tests.usePartial.lam0.summary,
  Cleap.Bridge.V10Tests.usePartial.lam0.origins,
- Cleap.Bridge.V10Tests.usePartial.lam0.supply]
+ Cleap.Bridge.V10Tests.usePartial.lam0.supply,
+ Cleap.Bridge.V10Tests.usePartial.lam0.fn]
 -/
 #guard_msgs in
 #logic_summary usePartial
@@ -1898,7 +1900,8 @@ info: [Cleap.Bridge.V10Tests.lamRec.summary,
  Cleap.Bridge.V10Tests.lamRec.origins,
  Cleap.Bridge.V10Tests.lamRec.lam0.summary,
  Cleap.Bridge.V10Tests.lamRec.lam0.origins,
- Cleap.Bridge.V10Tests.lamRec.lam0.supply]
+ Cleap.Bridge.V10Tests.lamRec.lam0.supply,
+ Cleap.Bridge.V10Tests.lamRec.lam0.fn]
 -/
 #guard_msgs in
 #logic_summary lamRec
@@ -2017,7 +2020,8 @@ info: [Cleap.Bridge.V10Tests.lamCoins.summary,
  Cleap.Bridge.V10Tests.lamCoins.origins,
  Cleap.Bridge.V10Tests.lamCoins.lam0.summary,
  Cleap.Bridge.V10Tests.lamCoins.lam0.origins,
- Cleap.Bridge.V10Tests.lamCoins.lam0.supply]
+ Cleap.Bridge.V10Tests.lamCoins.lam0.supply,
+ Cleap.Bridge.V10Tests.lamCoins.lam0.fn]
 -/
 #guard_msgs in
 #logic_summary lamCoins
@@ -2439,7 +2443,8 @@ info: [Cleap.Bridge.V10Tests.useShared.summary,
  Cleap.Bridge.V10Tests.useShared.origins,
  Cleap.Bridge.V10Tests.useShared.lam0.summary,
  Cleap.Bridge.V10Tests.useShared.lam0.origins,
- Cleap.Bridge.V10Tests.useShared.lam0.supply]
+ Cleap.Bridge.V10Tests.useShared.lam0.supply,
+ Cleap.Bridge.V10Tests.useShared.lam0.fn]
 -/
 #guard_msgs in
 #logic_summary useShared
