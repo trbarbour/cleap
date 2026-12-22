@@ -195,7 +195,8 @@ where
     let st ← get
     if let some (site, alts) := branchOf st at? t then
       if let some (.generated _ _ i) := st.origins[c.fvarId!]? then
-        set { st with origins := st.origins.insert c.fvarId! (.branch site alts ctors false i) }
+        let text? := st.matchTexts[(site.decl, site.pos.asNat)]?
+        set { st with origins := st.origins.insert c.fvarId! (.branch site alts ctors false i text?) }
     modify fun s => { s with closureVars := s.closureVars.insert c.fvarId!
                              closureArity := s.closureArity.insert c.fvarId! (max vars.size 1) }
     let call := if vars.isEmpty then mkApp c (mkConst ``Unit.unit) else mkAppN c vars
@@ -212,8 +213,8 @@ def splitMatcher (x : Expr) (t : CaseTree) : LiftM (CaseTree × Array (Expr × A
   for (c, _, _) in cls do
     let some k := one? c | continue
     if (cls.filter fun (c', _, _) => one? c' == some k).size > 1 then
-      if let some (.branch site alts path _ i) := origins[c.fvarId!]? then
-        modify fun s => { s with origins := s.origins.insert c.fvarId! (.branch site alts path true i) }
+      if let some (.branch site alts path _ i text?) := origins[c.fvarId!]? then
+        modify fun s => { s with origins := s.origins.insert c.fvarId! (.branch site alts path true i text?) }
   return (t', cls)
 
 end Cleap.Meta

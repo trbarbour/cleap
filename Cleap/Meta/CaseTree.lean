@@ -124,16 +124,33 @@ inductive SiteKind where
   | callExt (ctxR : Name)
   deriving Inhabited
 
+/-- **Which call returned a function (step P22.1, R1)**: the declaration whose body the call is
+written in, and its structural place there before any reduction, as step V22 numbers places
+(`Cleap.Bridge.V22Calls.Place`: argument positions, `0` and `1` for the value and the body of a `let`,
+`0` under a `fun`; supply aliases substituted, `PairGen.zetaSupplies`). While a group is being lifted
+the call is known by the `mark` the lifter wrote around it in the generated syntax (`callMark`), which
+`Lift.placeCalls` turns into its place. `unplaced`: the record names the callee only (the test option
+`eraseOrigins`, or a mark that wasn't found at one place), and the validator then compares only
+that. -/
+inductive CallOcc where
+  | mark (k : Nat)
+  | at (body : Name) (place : List Nat)
+  | unplaced
+  deriving Inhabited, BEq, Repr
+
 /-- **What a function value with no name of its own is, as the lifter records it (step V19.2,
 doc/TASK-V19.md J2–J5).** The record-side mirror of `Cleap.Bridge.Regions.FnBase` (this module
 cannot depend on the bridge; `Cleap.Meta.PairGen.fnBaseOf` maps it totally): a lifted lambda of
 the unit, numbered as the reader numbers it (J2); the function a lifted function returns past its
-lambda group, by the function's lift (`f.L`, J4); a function-valued parameter, by binder name; a
+lambda group, by the function's lift (`f.L`, J4) and the call that returned it (step P22.1); one that a
+lifted function returns unchanged, `arrow` of `arg`'s arrows consumed (P22 R3: it keeps the origin it
+had, and no call is named); a function-valued parameter, by binder name; a
 pattern-bound function value, by the lifted body's binder name, valid only under a contract
 supplied at the use (J5); a choice between two of these at its identifier digit (J3). -/
 inductive FnBaseRec where
   | lam (i : Nat)
-  | ret (lift : Name)
+  | ret (lift : Name) (call : CallOcc)
+  | fwd (lift : Name) (arrow : Nat) (arg : FnBaseRec)
   | param (k : String)
   | contract (binder : String)
   | choice (site : Nat) (a b : FnBaseRec)
@@ -149,6 +166,34 @@ structure FnRefRec where
 
 /-- The reference after `n` more arguments. -/
 def FnRefRec.after (r : FnRefRec) (n : Nat) : FnRefRec := { r with arrow := r.arrow + n }
+
+/-- The function a reference denotes, whatever calls returned it unchanged (step P22.1, R3): its origin,
+and how many of its own arrows are consumed. -/
+def FnRefRec.origin (r : FnRefRec) : FnRefRec := go r.base r.arrow
+where
+  go : FnBaseRec → Nat → FnRefRec
+    | .fwd _ i a, j => go a (i + j)
+    | b, j => { base := b, arrow := j }
+
+/-- Rewrites the calls a function value names. -/
+def FnBaseRec.mapCalls (f : CallOcc → CallOcc) : FnBaseRec → FnBaseRec
+  | .ret l c => .ret l (f c)
+  | .fwd l i a => .fwd l i (a.mapCalls f)
+  | .choice n a b => .choice n (a.mapCalls f) (b.mapCalls f)
+  | b => b
+
+/-- The calls a function value names. -/
+def FnBaseRec.calls : FnBaseRec → List CallOcc
+  | .ret _ c => [c]
+  | .fwd _ _ a => a.calls
+  | .choice _ a b => a.calls ++ b.calls
+  | _ => []
+
+/-- Whether a function value is, or is chosen from, what a call returned. -/
+def FnBaseRec.returned : FnBaseRec → Bool
+  | .ret .. | .fwd .. => true
+  | .choice _ a b => a.returned || b.returned
+  | _ => false
 
 /-- What one sub-supply use of a lifted body is, as the lifter knows it when it allocates the site
 (step V16.3, doc/TASK-V16.md T3). Read by `#logic_summary`, which turns it into a summary
@@ -213,7 +258,54 @@ structure LiftSummary where
   sites : Array SiteRec := #[]
   lamSupply : Array (Nat × LamSupply) := #[]
   consumers : Array Name := #[]
+  /-- The units that return one of their parameters (step P22.1, R3): the unit, the parameter's position
+  among the source's leading binders (type parameters included), and how many of its arrows are
+  consumed. Only what the lifter sees in a body with no match. -/
+  forwards : Array (Name × Nat × Nat) := #[]
   deriving Inhabited, BEq, Repr
+
+/-- Rewrites the calls that a run's records name (step P22.1). -/
+def LiftSummary.mapCalls (f : CallOcc → CallOcc) (s : LiftSummary) : LiftSummary :=
+  { s with sites := s.sites.map fun r => match r.kind with
+      | .applyFn v => { r with kind := .applyFn { v with base := v.base.mapCalls f } }
+      | _ => r }
+
+/-- The calls that a run's records name (step P22.1). -/
+def LiftSummary.calls (s : LiftSummary) : Array CallOcc :=
+  s.sites.flatMap fun r => match r.kind with
+    | .applyFn v => v.base.calls.toArray
+    | _ => #[]
+
+namespace PairGen
+
+/-- Whether a binding of type `t` and value `v` is substituted by `zetaSupplies`: its type is
+`Supply` or its unfolding `List Nat`, its value is a `site` application, or its value is a
+variable (an alias, whose substitution duplicates nothing). -/
+def isSupplyAlias (t v : Expr) : Bool :=
+  t.isConstOf ``KicsLean.Supply || t == mkApp (mkConst ``List [0]) (mkConst ``Nat) ||
+    v.isAppOf ``Cleap.Supply.site || v.isFVar
+
+/-- Substitutes each `let`/`have`-bound supply (`isSupplyAlias`: a binding of type `Supply` or
+`List Nat`, whose value is a `site` application, or a variable alias) into its body, keeping every
+other binding: a supply alias must not hide that two calls receive one supply, and substituting a
+supply duplicates no call. -/
+partial def zetaSupplies : Expr → Expr
+  | .letE n t v b nd =>
+    let v := zetaSupplies v
+    if isSupplyAlias t v then zetaSupplies (b.instantiate1 v)
+    else .letE n (zetaSupplies t) v (zetaSupplies b) nd
+  | .app (.lam n t b bi) v =>
+    let v := zetaSupplies v
+    if isSupplyAlias t v then zetaSupplies (b.instantiate1 v)
+    else .app (.lam n (zetaSupplies t) (zetaSupplies b) bi) v
+  | .app f a => .app (zetaSupplies f) (zetaSupplies a)
+  | .lam n t b bi => .lam n (zetaSupplies t) (zetaSupplies b) bi
+  | .forallE n t b bi => .forallE n (zetaSupplies t) (zetaSupplies b) bi
+  | .mdata d e => .mdata d (zetaSupplies e)
+  | .proj s i e => .proj s i (zetaSupplies e)
+  | e => e
+
+end PairGen
 
 /-- What each lifted group recorded for summaries (step V16.3), under the prefix of each lift of the
 group (`f` for `f.L`). Written by `liftGroup` after the group elaborated; read by `#logic_summary`. -/
@@ -379,6 +471,12 @@ structure LiftState where
   /-- The alternatives entered on the way to each leaf, by its parent node and constructor (step
   P21.1). -/
   leafTrail : Std.HashMap (Nat × Name) (Array (SourceMatch × Alternative)) := {}
+  /-- What a reason calls each match of the group, by definition and position (step P22.2). -/
+  matchTexts : Std.HashMap (Name × Nat) MatchText := {}
+  /-- Whether the calls that return functions are marked (step P22.1): not with `eraseOrigins`. -/
+  markCalls : Bool := true
+  /-- How many calls were marked. -/
+  marks : Nat := 0
   /-- How many binders of each role were made (step P20.1). -/
   roles : Std.HashMap GenRole Nat := {}
   /-- The parameters of each generated declaration, in order (step P20.1). -/

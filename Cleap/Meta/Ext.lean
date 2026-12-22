@@ -244,6 +244,36 @@ structure SourceMatch where
   pos : SubExpr.Pos
   deriving Inhabited, BEq, ToJson, FromJson
 
+/-- **What a reason says of a source match** (step P22, R5): what it inspects, as the source writes it,
+and which of the matches of its definition with that text it is, from 0 in the source's order, of how
+many. Shown and never compared (R6): the match is identified by `SourceMatch`. -/
+structure MatchText where
+  scrutinee : String
+  ordinal : Nat
+  total : Nat
+  deriving Inhabited, BEq, ToJson, FromJson
+
+/-- `first`, `second`, … for 0, 1, … -/
+def ordinalWord (i : Nat) : String :=
+  let n := i + 1
+  match (["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth"] : List String)[i]? with
+  | some w => w
+  | none =>
+    let suffix := if n % 100 / 10 == 1 then "th" else match n % 10 with
+      | 1 => "st"
+      | 2 => "nd"
+      | 3 => "rd"
+      | _ => "th"
+    s!"{n}{suffix}"
+
+#guard [0, 1, 9, 10, 20, 21, 110].map ordinalWord == ["first", "second", "10th", "11th", "21st", "22nd", "111th"]
+
+/-- A match as a reason names it, without its definition: by what it inspects, with its number where
+several of the definition's matches inspect the same text. -/
+def MatchText.render (t : MatchText) : String :=
+  let nth := if t.total > 1 then ordinalWord t.ordinal ++ " " else ""
+  s!"{nth}match on `{t.scrutinee}`"
+
 /-- One part of a pattern (step P21, R1). -/
 inductive PatternPart where
   /-- A constructor, followed by its `arity` arguments. -/
@@ -293,18 +323,20 @@ the binders of that role made while lifting `decl`; or, for a continuation whose
 source (step P21), that match and the alternatives the continuation stands for: one, or several when
 the compiled match hasn't told them apart yet where the continuation is called (all of them given).
 `path` is the constructors that lead to it in the generated matcher, outermost first, and `split` says
-that its one alternative has other continuations in that matcher (a wildcard, say). -/
+that its one alternative has other continuations in that matcher (a wildcard, say). `text?` is what a
+reason calls the match (step P22). -/
 inductive BinderOrigin where
   | source (b : SourceBinder)
   | generated (decl : Name) (role : GenRole) (ordinal : Nat)
   | branch (site : SourceMatch) (alts : Array Alternative) (path : Array Name) (split : Bool) (ordinal : Nat)
+      (text? : Option MatchText)
   deriving Inhabited, BEq, ToJson, FromJson
 
 /-- The same origin, spelling aside (R4). -/
 def BinderOrigin.same : BinderOrigin → BinderOrigin → Bool
   | .source a, .source b => a.same b
   | .generated d r i, .generated d' r' i' => d == d' && r == r' && i == i'
-  | .branch s _ _ _ i, .branch s' _ _ _ i' => s == s' && i == i'
+  | .branch s _ _ _ i _, .branch s' _ _ _ i' _ => s == s' && i == i'
   | _, _ => false
 
 /-- **What is known of a lifted binder's origin** (R2, R6): one origin; several candidates, all of
@@ -342,12 +374,13 @@ def SourceBinder.render (b : SourceBinder) : String :=
 def BinderOrigin.render : BinderOrigin → String
   | .source b => b.render
   | .generated d r i => s!"generated {r.render} {i} of `{d}`"
-  | .branch site alts path split i =>
+  | .branch site alts path split i text? =>
+    let which := (text?.map (·.render)).getD "match"
     let case := " then ".intercalate (path.toList.map fun c => s!"`{c.getString!}`")
     match alts with
-    | #[a] => s!"the branch `{a.render}` of the match in `{site.decl}`" ++
+    | #[a] => s!"the branch `{a.render}` of the {which} in `{site.decl}`" ++
         (if split then s!", for {case}" else "")
-    | _ => s!"generated continuation {i} of the match in `{site.decl}`, for {case}, of ambiguous " ++
+    | _ => s!"generated continuation {i} of the {which} in `{site.decl}`, for {case}, of ambiguous " ++
         s!"alternative: {" or ".intercalate (alts.toList.map fun a => s!"`{a.render}`")}"
 
 /-- **The origins of one lifted declaration**: `params[i]` for its `i`-th parameter (implicit ones
