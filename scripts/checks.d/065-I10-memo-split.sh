@@ -1,4 +1,4 @@
-# group: a
+# group: c
 . scripts/checks-lib.sh
 
 # Step I10 T5 (doc/TASK-I10.md K7, CM1): the split memo comparison. scripts/audit-full.lean carries its self-test as

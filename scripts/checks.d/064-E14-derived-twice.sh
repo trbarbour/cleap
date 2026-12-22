@@ -1,4 +1,4 @@
-# group: a
+# group: b
 . scripts/checks-lib.sh
 # E14 T1 (doc/TASK-E14.md S1): a third module that derives the claims B7's two tests derive on purpose.
 set +e

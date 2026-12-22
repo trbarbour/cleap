@@ -1,4 +1,4 @@
-# group: b
+# group: a
 . scripts/checks-lib.sh
 
 # 10. Step E9 (doc/TASK-E9.md W5, T5): the test-only options are set only in fixture modules. The

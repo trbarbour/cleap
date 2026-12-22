@@ -1,4 +1,4 @@
-# group: c
+# group: a
 . scripts/checks-lib.sh
 
 # E10 T5: a bridge-class instance on an owned lift outside the owner's listed bridge part: refused.

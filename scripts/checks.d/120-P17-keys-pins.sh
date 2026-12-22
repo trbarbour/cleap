@@ -1,4 +1,4 @@
-# group: c
+# group: a
 . scripts/checks-lib.sh
 
 # 12. Step P17.3 (doc/TASK-P17.md S6, S7, T5, acceptance 3): the keys inventory as local facts.

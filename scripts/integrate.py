@@ -876,7 +876,9 @@ class Queue:
         """The change's record, with its `Ready` written when the change has just become ready (K1: once)."""
         s = self.seen.get(number)
         if s is None or s.head != head:
-            s = self.seen[number] = Seen(head, *load_record(self.repo, number))
+            # Read once: this run is the record's one writer, and GitHub may list a new comment late.
+            comment, events = load_record(self.repo, number) if s is None else (s.comment, s.events)
+            s = self.seen[number] = Seen(head, comment, events)
             if s.events:   # a refresh keeps the readiness recorded before it, whatever its own checks do
                 s.segment = tuple(frozen_and_after(self.repo, number))
                 s.ready = record.ready_of(s.events, s.segment)
