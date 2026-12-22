@@ -193,6 +193,13 @@ def observationText (q : Name) : MetaM MessageData := do
 def declText (n : Name) : MetaM MessageData := do
   return if (← getEnv).contains n then .ofConstName n else m!"{n}"
 
+/-- "at each public input, " in a report; nothing when there is no public binder (step G11.1, Y2). -/
+def eachInput (closed : Bool) : String := if closed then "" else "at each public input, "
+
+/-- "at the input x, " in a report; nothing when there is no public binder (step G11.1, Y2). -/
+def atInput (input : String) : String :=
+  if input.isEmpty then "" else s!"at the input {input}, "
+
 /-- The short report of the first request: public binders in order, private unknowns, the
 observation and the graph. -/
 def graphShort (q : Name) (pubs : List (Name × Nat)) : MetaM MessageData := do
@@ -208,9 +215,13 @@ def graphShort (q : Name) (pubs : List (Name × Nat)) : MetaM MessageData := do
     m!"; shared choices: {MessageData.joinSep (chs.toList.map fun n => m!"{n.eraseMacroScopes}") ", "} (step G10)"
   let s := if pubs.length == 1 then "" else "s"
   let order := if pubs.length > 1 then " (in this order)" else ""
-  return m!"#logic_graph {q}: public input{s} {MessageData.joinSep bs ", "}{order}; private unknowns: {privText}{chText}" ++
+  let pubText := if pubs.isEmpty then m!"no public input" else
+    m!"public input{s} {MessageData.joinSep bs ", "}{order}"
+  let graphText := if pubs.isEmpty then "the graph, the results the query admits"
+    else "the graph, relating each public input to the results it admits"
+  return m!"#logic_graph {q}: {pubText}; private unknowns: {privText}{chText}" ++
     m!"\nobservation: {← observationText q}" ++
-    m!"\n{← declText (q ++ `graph)}: the graph, relating each public input to the results it admits"
+    m!"\n{← declText (q ++ `graph)}: {graphText}"
 
 /-- One public binder, as the first request resolves it: its source name, its position among the
 leading unknowns, and its root. -/
@@ -1419,7 +1430,7 @@ def graphIffLine (q : Name) (input : String) (r : Except String IffForm) : MetaM
             step G9.1)"
       let onNat := match form with | .point | .shift _ | .offset _ => true | _ => false
       let what := if onNat then "the number" else "the result"
-      let line := m!"{MessageData.ofConstName (q ++ `graph_iff)}: at the input {input}, {what} {v} \
+      let line := m!"{MessageData.ofConstName (q ++ `graph_iff)}: {atInput input}{what} {v} \
         is in the graph exactly when {txt.replace "Cleap.Source." ""}{note}"
       -- Step M4.2 (X5): readable existence, when it was generated.
       let ex := q ++ `exists_iff
@@ -1438,7 +1449,7 @@ def graphIffLine (q : Name) (input : String) (r : Except String IffForm) : MetaM
         let when := if ctxt == "True" then "at every input (no guard bounds the private unknown \
             from above)" else s!"exactly when {ctxt.replace "Cleap.Source." ""} (the selection law: the \
             guards at the lower endpoint of the private unknown's interval)"
-        return m!"{line}\n{MessageData.ofConstName ex}: at the input {input}, a result exists {when}; \
+        return m!"{line}\n{MessageData.ofConstName ex}: {atInput input}a result exists {when}; \
           {MessageData.ofConstName em}: there the result {wtxt} is one"
 
 /-- The statement binders of the public inputs: the source's names of the leading unknowns. -/
@@ -1473,7 +1484,7 @@ def runGraph (q : Name) (xs : Array Name) : TermElabM Report := do
   let named ← publicPositions q xs
   let (src, _) ← Cleap.Bridge.Extract.ofDeclWith q
   let target ← prepare q src
-  let gen : Gen := { src, roots := target.roots, log := ← IO.mkRef #[] }
+  let gen : Gen := { pred := target.pred, roots := target.roots, log := ← IO.mkRef #[] }
   -- S8: each root from allocation data; the translation's, where it fixed one, must agree.
   let mut pubs : List PubBinder := []
   let mut unread : List Name := []
@@ -1497,7 +1508,8 @@ def runGraph (q : Name) (xs : Array Name) : TermElabM Report := do
               {toString k}"
     pubs := pubs ++ [{ name := x, pos := j, root }]
   let pos := pubs.map (·.pos)
-  let (Q, pf) ← openSel ((pos.getLast?).getD 0 + 1) src pos 0
+  -- Step G11.1 (Y2): with no public binder nothing is opened.
+  let (Q, pf) ← openSel ((pos.getLast?.map (· + 1)).getD 0) src pos 0
   -- The open term, in constructor form (the renamings of the private binders evaluated).
   let Qv ← withTransparency .all <| reduce Q
   let natTy := mkConst ``Cleap.Source.Ty.nat
@@ -1529,7 +1541,12 @@ def runGraph (q : Name) (xs : Array Name) : TermElabM Report := do
   let env := (xs.map fun (x : Ident) => SVal.num ⟨x.raw⟩).reverse
   let privName := ((← leadingUnknowns q).toList.zipIdx.find? fun (_, j) => j ∉ pos).map
     (·.1.eraseMacroScopes) |>.getD `y
-  let iffR ← emitGraphIff graphCmd q .numbers xs.toArray input env (← bodyResTy q) privName
+  -- Step G11.2: a shared choice among the leading bindings takes the nested form (step G10.2), which
+  -- needs every private binding's name; so does a closed request with several private unknowns. The
+  -- number route's forms are otherwise unchanged.
+  let privNames ← if (← leadingChoices q).isEmpty && !pos.isEmpty then pure [] else
+    pure ((← leadingBinders q).toList.zipIdx.filterMap fun (n, j) => if j ∈ pos then none else some n)
+  let iffR ← emitGraphIff graphCmd q .numbers xs.toArray input env (← bodyResTy q) privName privNames
   let iffLine ← graphIffLine q (", ".intercalate (xs.map (toString ·.getId))) iffR
   -- S3, S4: the report.
   let names ← leadingUnknowns q
@@ -1561,9 +1578,11 @@ structure Setup where
   src : Expr
   target : Target
   pubs : List PubBinder
-  hoisted : Expr
+  /-- The open term, and the term its proofs are built about (step A6, Z1). -/
+  body : Predicted
+  /-- `body` under its public unknowns, for positions and messages. -/
+  hoisted : Predicted
   roots : Roots
-  body : Expr
 
 /-- The public binders, read off the selection data `q.pubs` (S2: not off a proof). -/
 def readPubs (q : Name) : MetaM (List PubBinder) := do
@@ -1618,11 +1637,14 @@ def setup (cmd q : Name) : MetaM Setup := do
           allocation is {r}"
   let some body := (← getConstInfo (q ++ `body)).value? | throwError "internal: no body"
   let natTy := mkConst ``Cleap.Source.Ty.nat
+  let body ← predictedOf body
   let mut hoisted := body
   for i in (List.range pubs.length).reverse do
     let ctxI ← mkListLit (mkConst ``Cleap.Source.Ty) (List.replicate i natTy)
     let free ← mkAppOptM ``Cleap.Source.Tm.free #[some ctxI, some natTy]
-    hoisted ← mkAppM ``Cleap.Source.Tm.let_ #[free, hoisted]
+    hoisted := { hoisted with
+      orig := ← mkAppM ``Cleap.Source.Tm.let_ #[free, hoisted.orig]
+      term := ← mkAppM ``Cleap.Source.Tm.let_ #[free, hoisted.term] }
   return { src, target, pubs, hoisted, roots := ← hoistRoots target.roots pubs, body }
 
 /-- The bound terms of the public variables, innermost (the last in source order) first. -/
@@ -1655,7 +1677,7 @@ def runSound (q : Name) : TermElabM Report := do
   unless missing.isEmpty do
     refuseG soundCmd m!"missing {missing}: the query's generated goodness and typing"
   let logS : RuleLog ← IO.mkRef #[]
-  let gen : Gen := { src := st.hoisted, roots := st.roots, log := logS }
+  let gen : Gen := { pred := st.hoisted, roots := st.roots, log := logS }
   let natTy := mkConst ``Cleap.Source.Ty.nat
   let nilCtx := mkApp (mkConst ``List.nil [0]) (mkConst ``Cleap.Source.Ty)
   let ctxN ← mkListLit (mkConst ``Cleap.Source.Ty) (List.replicate st.pubs.length natTy)
@@ -1668,7 +1690,7 @@ def runSound (q : Name) : TermElabM Report := do
         envE ← mkAppOptM ``Cleap.Source.Env.cons
           #[none, some natTy, some (mkApp2 (mkConst ``Cleap.Bridge.PVal.pval) σ t), some envE]
       let goalTy ← mkAppOptM ``Cleap.Bridge.PairSound.Snd
-        #[some ctxN, some σ, some envE, some st.body, some (mkApp (mkConst st.target.T) n)]
+        #[some ctxN, some σ, some envE, some st.body.term, some (mkApp (mkConst st.target.T) n)]
       let core ← mkFreshExprMVar (some goalTy)
       emitSnd gen hσ st.bodyPath st.holes n core.mvarId!
       let envPub ← mkAppM ``Cleap.Bridge.PairComplete.envOf
@@ -1677,7 +1699,8 @@ def runSound (q : Name) : TermElabM Report := do
       let stmt ← mkAppOptM ``Cleap.Bridge.PairSound.Snd
         #[some ctxN, some σ, some envPub, some (mkConst (q ++ `body)), some run]
       let val ← mkAppOptM ``Cleap.Bridge.PairGenRules.Snd.of_eq
-        #[none, none, none, none, none, none, some (mkApp (mkConst st.target.toRefEq) n), some core]
+        #[none, none, none, none, none, none, some (mkApp (mkConst st.target.toRefEq) n),
+          some (← st.body.carrySnd core)]
       return (← mkForallFVars #[n, σ, hσ] stmt, ← mkLambdaFVars #[n, σ, hσ] val)
   addGenThm soundCmd (q ++ `sndAt) sndTy sndVal
   let sndRules ← logS.get
@@ -1730,8 +1753,8 @@ def runSound (q : Name) : TermElabM Report := do
   let read? ← emitReadIf soundCmd q .numbers (q ++ `soundAt) "the same"
   let readLine := match read? with | some (_, l) => l | none => m!""
   return {
-    short := m!"#logic_graph_sound {q}:\n  {← declText (q ++ `soundAt)}: at each public \
-      input, every result the search represents is in the graph; it holds at every schedule" ++ readLine,
+    short := m!"#logic_graph_sound {q}:\n  {← declText (q ++ `soundAt)}: {eachInput st.pubs.isEmpty}\
+      every result the search represents is in the graph; it holds at every schedule" ++ readLine,
     long := m!"#logic_graph_sound {q}: public roots {st.pubs.map (·.root)}\n\
     {q ++ `sndAt}: {sndRules.size} rule applications: {histogram sndRules}\n{sndLine}\n\
     added: {soundNames q ++ (if sndDerived then [q ++ `snd] else []) ++ (read?.map (·.1)).toList}" }
@@ -1831,13 +1854,13 @@ def runCovers (q : Name) (sched? : Option Name) : TermElabM Report := do
       pure m!"{q ++ `cmpAt}: reused"
     else
       let logC : RuleLog ← IO.mkRef #[]
-      let genC : Gen := { src := st.hoisted, roots := st.roots, log := logC }
+      let genC : Gen := { pred := st.hoisted, roots := st.roots, log := logC }
       let R₁ ← mkListLit pathTy (st.pubs.map (toExpr ·.root))
       let mut τ₁ := tnil
       for t in st.holes.reverse do
         τ₁ ← mkAppOptM ``Cleap.Bridge.PairComplete.TEnv.cons #[none, some t, some τ₁]
       let core ← mkFreshExprMVar (some (← mkAppOptM ``Cleap.Bridge.PairCompleteF.CmpF
-          #[some ctxN, some S, some R₁, some τ₁, some st.body, some (mkConst st.target.T)]))
+          #[some ctxN, some S, some R₁, some τ₁, some st.body.term, some (mkConst st.target.T)]))
       emitCmpF genC st.bodyPath core.mvarId!
       let cmpTy ← withLocalDeclD `n (mkConst ``Nat) fun n => do
         let run ← mkAppM ``Cleap.Std.N.L.toRef #[← runAt (q ++ `L) n]
@@ -1848,7 +1871,8 @@ def runCovers (q : Name) (sched? : Option Name) : TermElabM Report := do
           #[some ctxN, some S, some Rpub, some τpub, some (mkConst (q ++ `body)),
             some (← mkLambdaFVars #[n] run)]
       let cmpVal ← mkAppOptM ``Cleap.Bridge.PairGenRules.CmpF.of_eq
-        #[none, none, none, none, none, none, none, some (mkConst st.target.toRefEq), some core]
+        #[none, none, none, none, none, none, none, some (mkConst st.target.toRefEq),
+          some (← st.body.carryCmpF core)]
       addGenThm coversCmd (q ++ `cmpAt) cmpTy cmpVal
       let rs ← logC.get
       pure m!"{q ++ `cmpAt}: {rs.size} rule applications: {histogram rs}"
@@ -1893,6 +1917,14 @@ def runCovers (q : Name) (sched? : Option Name) : TermElabM Report := do
         Exists.elim (Cleap.Bridge.Graph.coversAtN $(id `pubsNodup) $(id `pubsTyped)
           $(mkCIdent gcName) (x, ()) hg)
           (fun σ h => ⟨σ, h.1, And.left h.2.1, h.2.2⟩)))
+  else if st.pubs.isEmpty then
+    -- Step G11.2 (Y2): with no public binder the claim is the graph's own.
+    addGenClaim coversCmd caName
+      (← `(∀ (v : Cleap.Source.Val .nat), Cleap.Bridge.Graph.selGraph $(id `sel) $(id `body) () v →
+        ∃ σ, Cleap.Bridge.Graph.Dom $(id `ctx) (Cleap.Bridge.Graph.ifaceN $(id `pubs)) σ ∧
+          Cleap.Bridge.Graph.LateRep $(id `ctx) $(mkCIdent sched) $(id `L) Cleap.Bridge.scalarView σ v))
+      (← `(fun _ hg => Exists.elim (Cleap.Bridge.Graph.coversAtN $(id `pubsNodup) $(id `pubsTyped)
+        $(mkCIdent gcName) () hg) (fun σ h => ⟨σ, h.1, h.2.2⟩)))
   else
     let xs ← binderIdents q st.pubs
     let mut concl : Term ← `(Cleap.Bridge.Graph.LateRep $(id `ctx) $(mkCIdent sched) $(id `L)
@@ -1923,8 +1955,8 @@ def runCovers (q : Name) (sched? : Option Name) : TermElabM Report := do
     | .inl _ => "the schedule's resource growth and its solver's progress along a leaf"
     | .inr _ => "the schedule's resource growth (the program posts no atom)"
   return {
-    short := m!"#logic_graph_covers {q} at `{sched}`:\n  {← declText caName}: at each public \
-      input, every result in the graph is represented, assuming {assumes}" ++ readLine,
+    short := m!"#logic_graph_covers {q} at `{sched}`:\n  {← declText caName}: {eachInput st.pubs.isEmpty}\
+      every result in the graph is represented, assuming {assumes}" ++ readLine,
     long := m!"#logic_graph_covers {q} at {sched}: public roots {st.pubs.map (·.root)}\n{routeLine}\n\
     {cmpLine}\n{cmpFLine}\n\
     added: {made ++ (if cmpAtNew then [q ++ `cmpAt] else []) ++ (if cmpFNew then [q ++ `cmpF] else []) ++
@@ -1964,12 +1996,5 @@ def atomically (act : TermElabM Report) : Command.CommandElabM Unit :=
 -- The commands' elaborators are in `Cleap/Bridge/GraphGenPair.lean` since step G6.3: one per command,
 -- dispatching on the public binders' types (`#logic_graph`) and on the route it recorded (the other
 -- two). This module holds the number route (`runGraph`, `runSound`, `runCovers`).
-
-/-- The number route's refusal of a request that names no public binder. -/
-def refuseUnnamed (q : Name) : TermElabM Unit := do
-  let names ← leadingUnknowns q
-  throwError m!"{graphCmd}: name the public binders: `#logic_graph {q} public x …`, each one of \
-    the leading unknowns {names.toList.map (·.eraseMacroScopes)} (position decides nothing); a \
-    request with no public binder is a closed request, which this command does not serve"
 
 end Cleap.Bridge.GraphGen

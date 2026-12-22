@@ -477,6 +477,23 @@ theorem FC.pair {E : Valuation → Env Γ} {e₁ : Tm Γ a} {e₂ : Tm Γ b} {t�
 
 end Pair
 
+section Failed
+
+variable {S : TypingCtx} {Γ : Ctx}
+
+/-- **Rule `failed` on a number result** (step G11.1, T4), soundness: a failure has no instance. -/
+theorem FS.failed {E : Valuation → Env Γ} :
+    FS (β := Cleap.Std.N) S E (.failed : Tm Γ .nat) (KicsLean.NonDet.fail : Cleap.Std.N.L) := by
+  intro σ u _ i
+  exact nomatch (show KicsLean.Sem.map Cleap.Std.N.L.ofVal .fail = .value u from i)
+
+/-- **Rule `failed` on a number result**, completeness: `failed` derives no value. -/
+theorem FC.failed {E : Valuation → Env Γ} :
+    FC (β := Cleap.Std.N) S E (.failed : Tm Γ .nat) (KicsLean.NonDet.fail : Cleap.Std.N.L) :=
+  fun _ u _ d => absurd (Derives.failed_iff.mp d) (Faithful.total u).ne_bot
+
+end Failed
+
 /-! ## Constants -/
 
 /-- **The table of nullary constants** (rule `const`): a source constant `k` deriving exactly the
@@ -713,6 +730,25 @@ theorem hbc_of {bs : Binds Γ} (r : Real bs) (ht : r.Typed S) (hn : r.roots.Nodu
     ∀ ρ, DerivesB bs ρ → ∃ (n : Nat) (σ : Valuation), OK S σ ∧ Env.Le ρ ((fun _ => r.env) n σ) :=
   fun ρ hb => let ⟨σ, hσ, hle⟩ := r.realise ht hn ρ hb; ⟨0, σ, hσ, hle⟩
 
+/-- **The environment rule without a guard** (step G11.1, Y1): a program that is one term `t` at the
+root at every fuel pairs with `lets bs e`, for any result type, when the result reader holds in the
+realisation in both directions. The absent guard is absent: nothing in the premises mentions one. -/
+theorem _root_.Cleap.Bridge.SourceLevel.env_result_rule {α β : Type} [Semantics α β] {c : Ty}
+    [Faithful β c] {P : Program α} {t : α} (hP : ∀ n, P n Supply.root = t) {bs : Binds Γ}
+    (r : Real bs) (ht : r.Typed S) (hn : r.roots.Nodup) {e : Tm Γ c}
+    (sR : FS (β := β) S r.env e t) (cR : FC (β := β) S r.env e t) :
+    Cleap.Bridge.SourceLevel S (lets bs e) Faithful.enc P := by
+  intro w
+  unfold Obs
+  rw [derives_lets_iff]
+  constructor
+  · rintro ⟨-, ρ, hb, d⟩
+    obtain ⟨n, σ, hσ, hle⟩ := hbc_of r ht hn ρ hb
+    exact ⟨n, σ, hσ.1, hσ.2, by rw [hP n]; exact cR σ w hσ (d.env_mono hle)⟩
+  · rintro ⟨n, σ, hc, hw, h⟩
+    rw [hP n] at h
+    exact ⟨Faithful.total w, r.env σ, r.derivesB σ, sR σ w ⟨hc, hw⟩ h⟩
+
 theorem env_reads {bs : Binds Γ} (r : Real bs) {X : Roots} (hX : ∀ p, p ∈ r.roots → p ∈ X) :
     ∀ σ₁ σ₂, AgreeRoots X σ₁ σ₂ → r.env σ₁ = r.env σ₂ :=
   fun _ _ ha => r.reads hX ha
@@ -729,3 +765,11 @@ end Cleap.Bridge.PairEnvKit
 #guard_msgs in #print axioms Cleap.Bridge.PairEnvKit.FCA.priv
 /-- info: 'Cleap.Bridge.PairEnvKit.GC.var_const' depends on axioms: [propext] -/
 #guard_msgs in #print axioms Cleap.Bridge.PairEnvKit.GC.var_const
+/--
+info: 'Cleap.Bridge.SourceLevel.env_result_rule' depends on axioms: [propext]
+-/
+#guard_msgs in #print axioms Cleap.Bridge.SourceLevel.env_result_rule
+/--
+info: 'Cleap.Bridge.PairEnvKit.FC.failed' depends on axioms: [propext]
+-/
+#guard_msgs in #print axioms Cleap.Bridge.PairEnvKit.FC.failed

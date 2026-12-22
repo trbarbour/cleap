@@ -3126,8 +3126,8 @@ at every subterm that isn't the rest of the chain (a choice, a pair, a binding, 
 checker's replay (`checkX`) never reads it: a candidate is checked from scratch, so a wrong summary
 could lose a certificate and never let a wrong one through. `proposeS_eq`: with a summary that agrees with the
 chain, `proposeS` returns what `propose` returns, certificate included; so the replies with sharing
-on and off are equal (`findAtXS_eq`), and test T6 compares them as data. Wider sharing (across the
-root requests of one listing, or across environments) waits for the agreement proof of D43. -/
+on and off are equal (`findAtXS_eq`), and test T6 compares them as data. The root requests of one
+listing share one summary (`listAtX`, step A6); a summary is not carried to another environment. -/
 
 /-- **The proposal with one leading-atom summary per call** (Z6). `s = some ff`: `ff` is the index
 of the first false leading atom of the term (`none`: every leading atom holds); `s = none`: not
@@ -3281,6 +3281,113 @@ theorem findAtXS_eq {Γ : Ctx} {a : Ty} (share : Bool) (P : Proposer) (hints : L
   unfold findAtXS findAtX candsAt
   rw [hp]
 
+/-! ## A6.5: one leading-atom summary for the root requests of a listing (Z9)
+
+At a term that starts with a guard on an atom, three roots depend on the chain of leading atoms:
+the false head (`guardAtom`), a false leading atom (`guardJoint`), and the body, whose own chain is
+the rest (`guardBody`). `listAtX` computes the first false atom once, when it is first read, and
+answers each from it: a root that the summary excludes has no candidate, so nothing is replayed for
+it. Every candidate that is proposed is still checked by `checkX`, which reads no summary. The
+summary belongs to one term and environment, as `AbsRules.firstFalse_agree` allows; below a binder,
+at a field or in a branch, a new one is computed. -/
+
+/-- **The candidates for a root, given the summary of the chain** (Z9). -/
+def candsAtL {Γ : Ctx} {a : Ty} (P : Proposer) (ff : Thunk (Option Nat)) (r : RootX) (ρ : Env Γ)
+    (e : Tm Γ a) : List CertX :=
+  match r, e with
+  | .guardAtom, .guard (.atom ..) _ => if ff.get == some 0 then [.guardAtom] else []
+  | .guardJoint, .guard (.atom ..) _ => if ff.get.isSome then [.guardJoint] else []
+  | .guardBody, .guard (.atom ..) e' =>
+    -- The summary of the rest: the chain's, one shorter; unknown below a false head.
+    let s : Option (Option Nat) := match ff.get with
+      | some 0 => none
+      | some (j + 1) => some (some j)
+      | none => some none
+    match proposeS P ρ s e' with
+    | some c => if checkX c ρ e' then [.guardBody c] else []
+    | none => []
+  | r, e => candsAtW (proposeWith true P) P r ρ e
+
+/-- **The root requests of one listing** (Z9): one summary, each candidate checked from scratch. -/
+def listAtX {Γ : Ctx} {a : Ty} (share : Bool) (P : Proposer) (hints : List CertX) (ρ : Env Γ)
+    (e : Tm Γ a) : NegTable.Requests libX a :=
+  if share then
+    let ff : Thunk (Option Nat) := .mk fun _ => AbsRules.firstFalse ρ (leadAtoms e)
+    ⟨fun r _ => (hints ++ candsAtL P ff r ρ e).find? fun c => c.root == r && checkX c ρ e⟩
+  else ⟨fun r _ => findAtXS false P hints r ρ e⟩
+
+/-- A candidate the checker refuses changes no search. -/
+theorem find?_append_refused {α : Type} {p : α → Bool} {xs : List α} {c : α} (h : p c = false) :
+    (xs ++ [c]).find? p = (xs ++ []).find? p := by
+  rw [List.find?_append, List.find?_append]
+  simp only [List.find?_cons, h, List.find?_nil]
+
+/-- **Z9: a listing with one summary returns what the separate root requests return.** -/
+theorem listAtX_eq {Γ : Ctx} {a : Ty} (share : Bool) (P : Proposer) (hints : List CertX) (ρ : Env Γ)
+    (e : Tm Γ a) (r : RootX) (v : Val a) :
+    (listAtX share P hints ρ e).find r v = findAtXS share P hints r ρ e := by
+  cases share with
+  | false => rfl
+  | true =>
+    show (hints ++ candsAtL P _ r ρ e).find? _ = (hints ++ candsAtW (proposeWith true P) P r ρ e).find? _
+    cases e with
+    | guard g e' =>
+      cases g with
+      | atom rel ts k =>
+        have hh : ∀ b, Atom.holds? ρ ⟨rel, ts, k⟩ = b →
+            checkX .guardAtom ρ (.guard (.atom rel ts k) e') = !b := fun b hb => by
+          show atomFalse ρ rel ts k = _
+          rw [AbsRules.atomFalse_eq, hb]
+        cases r with
+        | guardAtom =>
+          show (hints ++ if AbsRules.firstFalse ρ (leadAtoms (.guard (.atom rel ts k) e')) == some 0
+            then [CertX.guardAtom] else []).find? _ = (hints ++ [CertX.guardAtom]).find? _
+          rw [firstFalse_guard]
+          cases hb : Atom.holds? ρ ⟨rel, ts, k⟩ with
+          | false => rfl
+          | true =>
+            have : ((if true = true then (AbsRules.firstFalse ρ (leadAtoms e')).map (· + 1) else some 0)
+                == some 0) = false := by
+              cases AbsRules.firstFalse ρ (leadAtoms e') <;> rfl
+            rw [this]
+            refine (find?_append_refused ?_).symm
+            rw [hh true hb]; rfl
+        | guardJoint =>
+          show (hints ++ if (AbsRules.firstFalse ρ (leadAtoms (.guard (.atom rel ts k) e'))).isSome
+            then [CertX.guardJoint] else []).find? _ = (hints ++ [CertX.guardJoint]).find? _
+          rw [← anyFalse_eq_firstFalse]
+          cases hb : anyFalse ρ (leadAtoms (.guard (.atom rel ts k) e')) with
+          | true => rfl
+          | false =>
+            refine (find?_append_refused ?_).symm
+            show (_ && anyFalse ρ (leadAtoms (.guard (.atom rel ts k) e'))) = false
+            rw [hb, Bool.and_false]
+        | guardBody =>
+          have hs : ∀ s, SummaryOk ρ e' s → (match proposeS P ρ s e' with
+              | some c => if checkX c ρ e' then [CertX.guardBody c] else []
+              | none => []) = candsAtW (proposeWith true P) P .guardBody ρ (.guard (.atom rel ts k) e') := by
+            intro s hs
+            show _ = (match proposeWith true P ρ e' with
+              | some c => if checkX c ρ e' then some c else none
+              | none => none).toList.map CertX.guardBody
+            rw [proposeWith_eq, proposeS_eq e' ρ s hs]
+            cases propose P ρ e' with
+            | none => rfl
+            | some c => cases hc : checkX c ρ e' <;> simp [hc]
+          congr 2
+          refine hs _ ?_
+          show SummaryOk ρ e' (match AbsRules.firstFalse ρ (leadAtoms (.guard (.atom rel ts k) e')) with
+            | some 0 => none | some (j + 1) => some (some j) | none => some none)
+          rw [firstFalse_guard]
+          cases Atom.holds? ρ ⟨rel, ts, k⟩ with
+          | false => exact .none
+          | true =>
+            intro ff h
+            cases hf : AbsRules.firstFalse ρ (leadAtoms e') <;> rw [hf] at h <;> cases h <;> rfl
+        | _ => rfl
+      | _ => cases r <;> rfl
+    | _ => cases r <;> rfl
+
 /-- A support-two witness, if supplied, read as the hypothesis of `findAtX_exactAt`. -/
 theorem SupportTwo.ofOption {P : Proposer} : (two : Option (PLift (SupportTwo P))) →
     two.isSome = true → SupportTwo P
@@ -3307,6 +3414,8 @@ def rsX (P : Proposer) (hints : List CertX := []) (two : Option (PLift (SupportT
   abs_sound h :=
     have h := (findAtXS_eq ..).symm.trans h
     ⟨(findAtX_sound h).1, rfl, fun _ => (findAtX_sound h).2⟩
+  requests ρ e := listAtX share P hints ρ e
+  requests_eq ρ e r v := listAtX_eq share P hints ρ e r v
   absExact r _ e := exactAtX two.isSome r e
   abs_exact hx h c hc _ hall := by
     have := findAtX_exactAt (SupportTwo.ofOption two) hx ((findAtXS_eq ..).symm.trans h) c hc

@@ -76,6 +76,7 @@ def runDecide (q : Name) (ins : Array Term) (v : Term) (nm : Name) : TermElabM R
   let peel ← `(tactic| (simp only [Cleap.Bridge.GraphRead.exists_choice_iff]; decide))
   let cases : Nat := 2 ^ privs.length
   let zs := privs.map (·.1.eraseMacroScopes)
+  let at_ := if ins.isEmpty then "" else " at the input"
   let tryClaim (stmt pf : Term) : TermElabM Bool := do
     let s ← saveState
     try
@@ -85,13 +86,13 @@ def runDecide (q : Name) (ins : Array Term) (v : Term) (nm : Name) : TermElabM R
       s.restore
       return false
   if ← tryClaim lhsS (← `(($giS $ins* $v).mpr (by $peel:tactic))) then
-    let short := m!"{decideCmd} {q}: {name}: the result is in the graph at the input \
+    let short := m!"{decideCmd} {q}: {name}: the result is in the graph{at_} \
         (a witness among the {cases} decision(s) of the shared choice(s) {zs}, by `decide`)"
     return { short, long := m!"{decideCmd} {q}: {name}: member, from `{gi}`: each shared choice's existential \
         peeled into its two alternatives (`exists_choice_iff`), the closed condition decided \
         ({cases} case(s), choices {zs})\nadded: {[name]}" }
   if ← tryClaim (← `(¬ $lhsS)) (← `(fun h => absurd (($giS $ins* $v).mp h) (by $peel:tactic))) then
-    let short := m!"{decideCmd} {q}: {name}: the result is not in the graph at the input: \
+    let short := m!"{decideCmd} {q}: {name}: the result is not in the graph{at_}: \
         excluded under each of the {cases} decision(s) of the shared choice(s) {zs} (by `decide`)"
     return { short, long := m!"{decideCmd} {q}: {name}: excluded, from `{gi}`: each shared choice's existential \
         peeled into its two alternatives (`exists_choice_iff`), the closed condition decided false \

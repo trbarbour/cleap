@@ -8,8 +8,12 @@ set_option cleap.messages.long true
 
 doc/TASK-B7.md B7.1, Y1. Only `Cleap.Bridge.B7FastA.fast` is imported. The names of `b7q`'s claims
 at it are those of `Cleap.Bridge.B7Names`, where `Cleap.Bridge.B7FastB.fast` is in scope too: the
-name doesn't depend on which other schedules are imported. (The two modules are never imported
-together: each declares the claims.)
+name doesn't depend on which other schedules are imported.
+
+Each of the two modules derives the claims itself: importing one ready-made proof into both would
+remove what they test. This is a listed exception (step E14.1, `derivedTwiceExceptions` in
+`Audit/Coverage.lean`), for these two modules and these claims; a third module that derives them fails
+`lake exe coverage`. A client that wants the claims needs one provider (`Cleap.Meta.Provider`).
 -/
 
 namespace Cleap.Bridge.B7NamesOne
