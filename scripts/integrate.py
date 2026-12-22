@@ -370,12 +370,13 @@ def regenerate(main: str, head: str, branch: str, tool: Tool = INVENTORY, cwd: s
     another file conflicts, the merged tree doesn't conform, or the tool changed anything else."""
     with checkout(head) as tree:
         # The union merge of .gitattributes, so that the tool builds; its result is then overwritten.
-        subprocess.run(["git", "merge", "-q", "--no-commit", "--no-ff", main], capture_output=True, check=False, cwd=tree)
+        merged = subprocess.run(["git", "merge", "-q", "--no-commit", "--no-ff", main], capture_output=True, text=True,
+                                check=False, cwd=tree, env={**os.environ, **CANDIDATE_IDENTITY})
         left = [p for p in git("diff", "--name-only", "--diff-filter=U", cwd=tree).splitlines() if p]
         if left:
             raise ApiError(f"merging main leaves conflicts in {left}")
-        if git("rev-parse", "MERGE_HEAD", cwd=tree) != main:
-            raise ApiError("git merge did not start a merge of main")
+        if merged.returncode != 0 or git("rev-parse", "MERGE_HEAD", cwd=tree) != main:
+            raise ApiError(f"git merge did not start a merge of main: {merged.stderr.strip()[:300]}")
         why = tool.write(tree)
         if why is not None:
             raise ApiError(f"the merged tree does not conform: {why}")

@@ -73,7 +73,8 @@ jobs:
           overwrite: true
           if-no-files-found: error
 
-  # Twelve parts: three machines, four processes on each (its four processors).
+  # Twelve parts: six machines, two processes on each. The reference walks are bound by memory: four processes on one
+  # machine each took three times as long as one alone (REPORT-I10 section 5).
   memo-part:
     needs: memo-build
     runs-on: ubuntu-latest
@@ -81,7 +82,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        machine: [0, 1, 2]   # a machine missing here fails the cover check
+        machine: [0, 1, 2, 3, 4, 5]   # a machine missing here fails the cover check
     steps:
       - uses: actions/checkout@v7
       - run: echo "LAKE_CACHE_DIR=$HOME/lake-store" >> "$GITHUB_ENV"
@@ -96,8 +97,8 @@ jobs:
         run: |
           mkdir -p "$OUT"
           pids=()
-          for k in 0 1 2 3; do
-            part=$((4 * MACHINE + k))
+          for k in 0 1; do
+            part=$((2 * MACHINE + k))
             MEMO_PART=$part/12 MEMO_OUT="$OUT/memo-roots-$part.txt" \
               lake -q env lean scripts/audit-full.lean > "$RUNNER_TEMP/part-$part.log" 2>&1 &
             pids+=($!)
