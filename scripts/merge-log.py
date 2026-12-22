@@ -549,13 +549,18 @@ class Pair:
 
 def saving(p: Pair) -> float:
     """L7: the minutes by which the run's build ended earlier than an ordinary one would have; negative for a loss.
-      - Used: the early build's own compilation stands for the ordinary one, which was never run to its end.
+      - Used: the ordinary build was never run to its end. The early build's own compilation stands for it, on another
+        machine, which may be slower by half; so where the ordinary build had got somewhere, its own pace stands for it
+        if that gives less (323, 22 December: 187 of 199 modules in 522 s, where the early build took 778 s for all).
       - Not used: a loss, of at most the time in which something was looked up, fetched or unpacked beside the build.
       - No line of the job (before step I12): what the race would have given, from the recorded times."""
     if p.told is not None:
         f = p.told.fetch
         if p.told.outcome == "used":
-            return (p.early_build_s - p.told.first_s - p.told.second_s) / 60
+            ordinary = p.early_build_s
+            if 0 < p.told.built_first <= p.early_compiled:
+                ordinary = min(ordinary, p.told.first_s * p.early_compiled / p.told.built_first)
+            return (ordinary - p.told.first_s - p.told.second_s) / 60
         fetching = f.run is not None and f.unpack_s is None and not f.failed and (f.lookup_s is not None and p.there)
         beside = p.told.first_s if fetching else sum(x for x in (f.lookup_s, f.fetch_s, f.unpack_s) if x is not None)
         return -min(p.told.first_s, beside) / 60
@@ -779,7 +784,9 @@ def self_test_pairs(T: Callable[[str], datetime]) -> None:
     assert saving(other) == saving_if_waited(other) == -LOOKUP_MIN
     # What the job itself told.
     fetched = early_build.Fetch(run=5, lookup_s=3, fetch_s=20, unpack_s=10, mb=300)
-    used = replace(good, told=early_build.Told("used", fetched, 60, 30, 4, 0, 0))
+    used = replace(good, told=early_build.Told("used", fetched, 60, 30, 4, 0, 0))   # of 40 modules: ten minutes at its own pace
+    pace = replace(good, early_build_s=778, early_compiled=199, told=early_build.Told("used", fetched, 522.4, 1.5, 187, 0, 0))
+    assert 0.5 < saving(pace) < 0.6, "323: by its own pace, not by the slower machine's"
     assert used.fate == "used" and saving(used) == (420 - 90) / 60
     dear = replace(used, told=early_build.Told("used", fetched, 400, 60, 4, 0, 0))
     assert saving(dear) < 0, "a store taken just before the build's end is a loss, and shows as one"
