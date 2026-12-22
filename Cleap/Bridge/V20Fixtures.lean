@@ -22,26 +22,29 @@ are checked by the audit jobs), so the class's instances for `List.filter` are g
 namespace Cleap.Bridge.V20Fixtures
 
 /--
-info: rollback: command `Cleap.Bridge.V20G3Class.elabLogicG3Class`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 4 declarations
+info: rollback: command `Cleap.Bridge.V20G3Class.elabLogicG3Class`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 7 declarations
 -/
 #guard_msgs in
 #e8_rollback command Cleap.Bridge.V20G3Class.elabLogicG3Class in
 #logic_g3_class List.filter
 
 /--
-info: rollback: command `Cleap.Bridge.V20G3Class.elabLogicG3Class`: the injected kernel failure after its first declaration left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 4 declarations
+info: rollback: command `Cleap.Bridge.V20G3Class.elabLogicG3Class`: the injected kernel failure after its first declaration left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 7 declarations
 -/
 #guard_msgs in
 #e8_rollback command Cleap.Bridge.V20G3Class.elabLogicG3Class at "decl" in
 #logic_g3_class List.filter
 
 /--
-info: #logic_g3_class List.filter: in the class of step V20.2 (digits 0, 1, 2); List.filter.g3Class, List.filter.g3Inv (H3), from List.filter.g3Record and List.filter.g3Occs
+info: #logic_g3_class List.filter: in the class of step V20.2 (digits 0, 1, 2); the contexts read their result 1 and 1 times; List.filter.g3Class, List.filter.g3Inv (V20's invariant), from List.filter.g3Record and List.filter.g3Occs; List.filter.g3Obl (the obligation before inlining), from List.filter.g3Body and List.filter.g3Ops
 ---
-info: registration: command `Cleap.Bridge.V20G3Class.elabLogicG3Class`: recorded 4, types 0, source 0, auxiliaries 0, known 0, remainder 0
+info: registration: command `Cleap.Bridge.V20G3Class.elabLogicG3Class`: recorded 7, types 0, source 0, auxiliaries 0, known 0, remainder 0
+  recorded List.filter.g3Body (Cleap.Meta.generatedExt)
   recorded List.filter.g3Class (Cleap.Meta.generatedProofExt)
   recorded List.filter.g3Inv (Cleap.Meta.generatedProofExt)
+  recorded List.filter.g3Obl (Cleap.Meta.generatedProofExt)
   recorded List.filter.g3Occs (Cleap.Meta.generatedExt)
+  recorded List.filter.g3Ops (Cleap.Meta.generatedExt)
   recorded List.filter.g3Record (Cleap.Meta.generatedExt)
 -/
 #guard_msgs in
@@ -65,6 +68,32 @@ info: @List.filter.g3Inv : ∀ {α : Type} [inst : KicsLean.NonDet α] (n : Nat)
 -/
 #guard_msgs in
 #check @List.filter.g3Inv
+
+/--
+info: @List.filter.g3Obl : ∀ {α : Type} [inst : KicsLean.NonDet α],
+  V21Occ.G3Obl List.filter.L List.filter.G List.filter.M1.L List.filter.g3Ops List.filter.g3Body 0 1 2
+-/
+#guard_msgs in
+#check @List.filter.g3Obl
+
+/-- info: 'List.filter.g3Obl' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms List.filter.g3Obl
+
+-- the occurrences and the operations, as read
+/--
+info: def List.filter.g3Body : V21Occ.Body :=
+V21Occ.Body.mtch 0 (V21Occ.Body.tail (V21Occ.Ctx.call 1)) (V21Occ.Body.tail (V21Occ.Ctx.op1 0 (V21Occ.Ctx.call 2)))
+-/
+#guard_msgs in
+#print List.filter.g3Body
+
+/--
+info: def List.filter.g3Ops : {α : Type} → [KicsLean.NonDet α] → α → V21Occ.Ops (List.L α) :=
+fun {α} [KicsLean.NonDet α] h => V21Occ.Ops.ofLists List.L.fail [] [fun r => List.L.cons h r] []
+-/
+#guard_msgs in
+#print List.filter.g3Ops
 
 /-- info: 'List.filter.g3Inv' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in
