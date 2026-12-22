@@ -260,7 +260,7 @@ cuts of the round, beside the outcome: budget cut at stage 2
 @[logic] def sumSS : N :=
   let lo : N := free; let a : N := free; let b : N := free
   atom!(lo ≤ a) &> atom!(lo ≤ b) &> .succ (.succ (Cleap.Std.add a b))
-/-- `a + a`: not a sum that reads each unknown once. -/
+/-- `a + a`: not a sum that reads each unknown once. Since step M7 the value is read: it fixes `a`. -/
 @[logic] def dbl : N :=
   let lo : N := free; let a : N := free; let b : N := free
   atom!(lo ≤ a) &> atom!(lo ≤ b) &> Cleap.Std.add a a
@@ -280,9 +280,10 @@ theorem x4_reader :
     readTwo (ρ1 2) sum2.negQuery.body (.ofNat 3) = .line line2 := by
   decide +kernel
 
-/-- **X4, the replies**: no rule; no preimage; every preimage fails. -/
+/-- **X4, the replies**: no preimage of an odd value (step M7); no preimage; every preimage fails. -/
 theorem x4_replies :
-    (dbl.reply (Request.make (dbl.input 2) (.ofNat 3)) fullD).outcome.status = .noRule ∧
+    outcomeReason (dbl.reply (Request.make (dbl.input 2) (.ofNat 3)) fullD).outcome =
+      some (.noPreimage (.grid 0 2)) ∧
     outcomeReason (sumSS.reply (Request.make (sumSS.input 2) (.ofNat 1)) fullS).outcome =
       some (.noPreimage (.below 2)) ∧
     (outcomeReason (sumSS.reply (Request.make (sumSS.input 2) (.ofNat 5)) fullS).outcome).map
@@ -400,14 +401,15 @@ def terms : List (Tm [.nat, .nat, .nat] .nat) :=
   [y, Tm.add y p, Tm.add p y, .succ y, Tm.add y y, Tm.add p q, Tm.addM y p]
 
 /-- **What each reader reads**: the recogniser, the graph, the witness and the value reader. The
-last two keep their own domain (an offset by a public variable); nobody reads the mutant. -/
+witness keeps its own domain (an offset by a public variable); the value reader reads every sum
+(step M7.1; one without the private number has it anywhere, or nowhere); nobody reads the mutant. -/
 theorem agree_domains :
     terms.map (fun t => (sumView? t).isSome) = [true, true, true, true, true, true, false] ∧
     terms.map (fun t => Tm.det t) = [true, true, true, true, true, true, false] ∧
     terms.map (fun t => WitnessLaw.pureRes WitnessLaw.isThere t) =
       [true, true, false, true, false, true, false] ∧
     terms.map (fun t => (ValRule.pre? (.cons (Val.ofNat 2) (.cons (Val.ofNat 4) .nil)) t (.ofNat 6)).isSome) =
-      [true, true, false, true, false, true, false] := by
+      [true, true, true, true, true, true, false] := by
   decide +kernel
 
 /-- **The value reader agrees**: at `y = 4`, `p = 2`, the value the recogniser gives has the preimage

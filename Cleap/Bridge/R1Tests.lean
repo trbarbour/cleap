@@ -169,7 +169,9 @@ a table selects roots: subproofs come from the library's rules ([guardAtom,
  parity,
  valueGuard,
  outsideImage,
- fibreCover]), enabled or not
+ fibreCover,
+ valueClash,
+ guardsClash]), enabled or not
 checker: a supplied checker over the extended library's roots, sound by root; its knowledge of the table is not supplied
 read from the graph's record: Cleap.Bridge.R1Tests.qt6.env, Cleap.Bridge.R1Tests.qt6.real (the joint readers are not rebuilt)
 witness: Cleap.Bridge.R1Tests.qt6.witness?, from the source's selection law, which does not apply to this body (it reads `let y := free; atoms; R` over one private number, or over two that no atom relates); generates nothing, so Cleap.Bridge.R1Tests.qt6.witness?_complete is not emitted
@@ -244,7 +246,9 @@ a table selects roots: subproofs come from the library's rules ([guardAtom,
  parity,
  valueGuard,
  outsideImage,
- fibreCover]), enabled or not
+ fibreCover,
+ valueClash,
+ guardsClash]), enabled or not
 checker: a supplied checker over the extended library's roots, sound by root, exact where its test says so and the table enables no value rule
 read from the graph's record: Cleap.Bridge.R1Tests.qt7.env, Cleap.Bridge.R1Tests.qt7.real (the joint readers are not rebuilt)
 witness: Cleap.Bridge.R1Tests.qt7.witness?, from the source's selection law, which does not apply to this body (it reads `let y := free; atoms; R` over one private number, or over two that no atom relates); generates nothing, so Cleap.Bridge.R1Tests.qt7.witness?_complete is not emitted
@@ -301,7 +305,9 @@ error: #logic_neg_table: unknown rule `wrongFirst`: the library's rules are [gua
  parity,
  valueGuard,
  outsideImage,
- fibreCover]
+ fibreCover,
+ valueClash,
+ guardsClash]
 -/
 #guard_msgs in
 #logic_neg_table qt1 rules [guardAtom, wrongFirst]
@@ -374,8 +380,10 @@ a table selects roots: subproofs come from the library's rules ([guardAtom,
  parity,
  valueGuard,
  outsideImage,
- fibreCover]), enabled or not
-checker: the extended library's search, directed by the enabled roots in table order (step A4); exact for the table at an input where every enabled root's search is (guardAtom, guardProjAtom, guardProj, fail, guardJoint, letFree, valueGuard, outsideImage, fibreCover; freeN where every peeled body has at most two leading atoms, step A5); a reply names the enabled searches not exact at its input
+ fibreCover,
+ valueClash,
+ guardsClash]), enabled or not
+checker: the extended library's search, directed by the enabled roots in table order (step A4); exact for the table at an input where every enabled root's search is (guardAtom, guardProjAtom, guardProj, fail, guardJoint, letFree, valueGuard, outsideImage, fibreCover, valueClash, guardsClash; freeN where every peeled body has at most two leading atoms, step A5); a reply names the enabled searches not exact at its input
 read from the graph's record: Cleap.Bridge.R1Tests.qr.env, Cleap.Bridge.R1Tests.qr.real (the joint readers are not rebuilt)
 witness: Cleap.Bridge.R1Tests.qr.witness?, from the source's selection law, which does not apply to this body (it reads `let y := free; atoms; R` over one private number, or over two that no atom relates); generates nothing, so Cleap.Bridge.R1Tests.qr.witness?_complete is not emitted
 claims: Cleap.Bridge.R1Tests.qr.negSound (negSound), Cleap.Bridge.R1Tests.qr.negCoversRules (coversRules), registered against Cleap.Bridge.R1Tests.qr.negSpec, about the run Cleap.Bridge.R1Tests.qr.negRun; refComplete is not registered (not proved for this table)
