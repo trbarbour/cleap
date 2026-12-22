@@ -475,7 +475,7 @@ but the program has
   (NonDet.hole (Supply.idAt 0 KicsLean.Supply.root)).toRef
 the prediction of the source subterm at [1, 1, 1]:
   Tm.nzero
-in the branch `zero` of the match in `Cleap.Bridge.A7Tests.threeSkip` (number 1 of 3 of the match at [1, 1])
+in the branch `zero` of the match on `y` in `Cleap.Bridge.A7Tests.threeSkip` (number 1 of 3 of the match at [1, 1])
 -/
 #guard_msgs in
 #logic_pairing Mut0 from threeSkip
@@ -492,7 +492,7 @@ but the program has
 the prediction of the source subterm at [0]:
   Tm.free
 read through the variable at [1, 2, 1, 1]
-in the branch `succ zero` of the match in `Cleap.Bridge.A7Tests.threeSkip` (number 2 of 3 of the match at [1, 1])
+in the branch `succ zero` of the match on `y` in `Cleap.Bridge.A7Tests.threeSkip` (number 2 of 3 of the match at [1, 1])
 ?m.1 is the root allocated at [0] (one unknown or choice of the source, shared by every use of its variable)
 -/
 #guard_msgs in
@@ -509,7 +509,7 @@ but the program has
   (NonDet.hole (Supply.idAt 0 KicsLean.Supply.root)).toRef
 the prediction of the source subterm at [2, 2, 1, 1]:
   (Tm.var Source.Var.here.there.there.there).succ
-in the branch `succ (succ _)` of the match in `Cleap.Bridge.A7Tests.threeSkip` (number 3 of 3 of the match at [1, 1])
+in the branch `succ (succ _)` of the match on `y` in `Cleap.Bridge.A7Tests.threeSkip` (number 3 of 3 of the match at [1, 1])
 Supply.site 0
   KicsLean.Supply.root is the root allocated at [0] (one unknown or choice of the source, shared by every use of its variable)
 -/
@@ -527,7 +527,7 @@ but the program has
   (NonDet.hole (Supply.idAt 0 KicsLean.Supply.root)).toRef
 the prediction of the source subterm at [2, 1, 1]:
   (Tm.var Source.Var.here.there.there).succ
-in the branch `succ _` of the match in `Cleap.Bridge.A7Tests.skip` (number 2 of 2 of the match at [1, 1])
+in the branch `succ _` of the match on `y` in `Cleap.Bridge.A7Tests.skip` (number 2 of 2 of the match at [1, 1])
 Supply.site 0
   KicsLean.Supply.root is the root allocated at [0] (one unknown or choice of the source, shared by every use of its variable)
 -/
