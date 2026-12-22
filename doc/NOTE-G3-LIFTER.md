@@ -64,7 +64,7 @@ S1 to S3 hold for every term, so a new unit of the class needs no proof of its o
 
 ## 5. What stays trusted
 
-1. **That the term `e` is the source's meaning.** The lifter reads the source and writes `e`. A lifter that wrote one `call` for two source calls would give a well-behaved unit of the wrong program. This is the trust that translation has everywhere (D34), and paired theorems are the check on it. The source read is Lean's pre-definition of it, which isn't always what was written: step V23 found a redex that Lean had reduced before anyone read it, with a call copied (`doc/reports/REPORT-V23.md`, finding 2).
+1. **That the term `e` is the source's meaning.** The lifter reads the source and writes `e`. A lifter that wrote one `call` for two source calls would give a well-behaved unit of the wrong program. This is the trust that translation has everywhere (D34), and paired theorems are the check on it. The source read is Lean's pre-definition of it, which isn't always what was written: step V23 found a redex that Lean had reduced before anyone read it, with a call copied (`doc/reports/REPORT-V23.md`, finding 2; mended since in the front end of `@[logic]`).
 2. **That `emit` writes what `e` says**, as far as the second reader doesn't show it.
 3. **The run count of what `e` names:** the matcher and the fuel level. Their equations are compared as written (`V21Exact.exactly`). Those of a matcher could be generated the same way later.
 4. **That Lean's declaration and its compiled code keep the bindings written.**

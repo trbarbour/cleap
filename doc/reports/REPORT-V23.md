@@ -1,11 +1,11 @@
 # Report: step V23 (occurrences written beside the lift, for `List.filter`, in comparison mode)
 
-22 December 2026 · `doc/TASK-V23.md` · V23.1 to V23.5 done, except W11, which waits for step P22. Comparison mode: no production module changed, and production still refuses `List.filter`.
+22 December 2026 · `doc/TASK-V23.md` · V23.1 to V23.5 done; W11 followed once step P22 had landed (section 3). Comparison mode: no production module changed, and production still refuses `List.filter`.
 
 ## Findings
 
 1. **The arm written from the term is production's, expression for expression, for `List.filter`** and for every unit of the class whose source and arm say the same (section 3). So a switch would change no generated code there.
-2. **Lean can copy a recursive call before the lifter reads the source.** In a recursive `@[logic]` definition, `(fun r => add r r) (f k)` is lifted as `add (f k) (f k)`. Over a coin it answers 0, 1, 1, 2, where `let r := f k; add r r` answers 0 and 2. This breaks D27. Lean reduces a redex whose arguments are all calls of the definition's own group (`betaReduceLetRecApps`) when `Cleap/Meta/Surface.lean` declares the skeleton. **Nothing in this step can see it:** the lifter and the translation here both read the source after the reduction. It is outside this step's files, and has been handed on for a fix of its own. A text search of the library and the examples found no definition of this form.
+2. **Lean can copy a recursive call before the lifter reads the source.** In a recursive `@[logic]` definition, `(fun r => add r r) (f k)` is lifted as `add (f k) (f k)`. Over a coin it answers 0, 1, 1, 2, where `let r := f k; add r r` answers 0 and 2. This breaks D27. Lean reduces a redex whose arguments are all calls of the definition's own group (`betaReduceLetRecApps`) when `Cleap/Meta/Surface.lean` declares the skeleton. **Nothing in this step can see it:** the lifter and the translation here both read the source after the reduction. A text search of the library and the examples found no definition of this form. **Since mended** (PR 321, `doc/trace/Q16.md`): the front end keeps the redex, and compares the body declared with the one written. A definition lifted by `logic_narrowing` after Lean has stored it is still read as stored.
 3. **Production's check of the supplies looks at the wrong argument in units with a type parameter.** `recCallSupplies` takes the third argument of a recursive call, which is the supply in a recursion on a number. In `List.filter.G` the third is the continuation. A list unit with two independent calls at one supply, each an operation's argument, is accepted by production's checks (`V23Tests.sameSite`). The generator builds only recursions on numbers from this check, so I know of no wrong result. The validator reads the supply by the lifter's record. **It must be mended before a switch** that removes G3's first check for these units, since the second would then see nothing. `findings` takes the place from the level's type.
 4. **The two accounts disagree on one unit, for a good reason** (`V23Lams.nested`): two matches on one bound result, one inside the other. In the first's arm the lifter knows the result and writes the constant. The source's term selects on the result again. The exception is withheld and both terms are shown, as W8 asks.
 
@@ -60,6 +60,8 @@ On this branch, from `main` at `c62ed17`, over the units in the import of all mo
 
 No source of this class gives a `delay`: the lifter writes no delayed computation there. That form is tested on terms only.
 
+**The names of calls (W11).** Since step P22 the lifter's record names a returned function by its call, and step V22's reading names it from the body. Over the import of all modules, at `main` `e04d85c`, all 821 bodies with a record were read by both. They name the same 69 sites, and the same function at each. Step P22 made this comparison from the record's side. `Cleap/Bridge/V23Calls.lean` also makes it from the body's, so a call that the record leaves out is found. In a unit of `List.filter`'s class neither names any: its one function is a parameter.
+
 ## 4. What is still trusted, against section 5 of the note
 
 | The note | Now |
@@ -71,7 +73,7 @@ No source of this class gives a `delay`: the lifter writes no delayed computatio
 
 ## 5. Is the switch ready to be proposed?
 
-By the six conditions of the note's section 6: **not yet.** Three things remain.
+By the six conditions of the note's section 6: **not yet.** One thing remains.
 
 | Condition | State |
 | --- | --- |
@@ -82,7 +84,7 @@ By the six conditions of the note's section 6: **not yet.** Three things remain.
 | 5. The regressions stay | Done |
 | 6. Representation first, with S5 on every unit of the class | Done, on 7 units |
 
-The three: the fault of finding 2 mended in the front end; production's check of supplies taken by type (finding 3); and the comparison of call names with the lifter's record (W11), which waits for `doc/TASK-P22.md`.
+It is production's check of the supplies, which must take the supply's place by type (finding 3). The fault of finding 2 is mended.
 
 ## 6. Decisions and readings
 
@@ -112,6 +114,6 @@ Written down in section 8 of the note, and checked in Lean without being built. 
 
 ## 9. Proposals
 
-- **P1.** Mend finding 2 in `Cleap/Meta/Surface.lean`, and compare the skeleton declared with the one intended.
+- **P1.** Mend finding 2 in `Cleap/Meta/Surface.lean`, and compare the skeleton declared with the one intended. Done in PR 321.
 - **P2.** Take the supply's place from the level's type in `recCallSupplies`, before any switch.
 - **P3.** Then the switch for `List.filter`'s class: `Lift.lean` writes the arm from the term, and production asks `decideUnit`.
