@@ -1,0 +1,55 @@
+# half: a
+. scripts/checks-lib.sh
+
+# 4. Step E4 (doc/TASK-E4.md C11): the import check on the inventory, end to end, on a scratch copy
+#    of the tree (only headers are read, so nothing is built there). Each case must fail, naming
+#    what it names.
+expect_inventory() {  # $1: case, $2: text the failure must contain
+  set +e
+  out=$(lake -q exe inventory "$scratch" 2>&1)
+  rc=$?
+  set -e
+  [ "$rc" -eq 1 ] || fail "inventory $1: exited with $rc, expected 1"
+  grep -qF "$2" <<<"$out" || fail "inventory $1: the failure does not name $2: $out"
+}
+fresh_scratch() {
+  rm -rf "$scratch"; mkdir -p "$scratch"
+  tar --exclude=./.lake --exclude=./.git --exclude=./scripts -cf - . | tar -xf - -C "$scratch"
+}
+scratch=$(mktemp -d)
+fresh_scratch
+lake -q exe inventory "$scratch" >/dev/null || fail "inventory rejected an unchanged copy of the tree"
+# C1: a new module in no category.
+printf 'import Cleap.Bridge.Encoding\n' > "$scratch/Cleap/Bridge/E4Unlisted.lean"
+expect_inventory C1 "H2: Cleap.Bridge.E4Unlisted is in no category"
+fresh_scratch
+# C2: a reusable-bridge module made to import an example.
+sed -i '1i import Cleap.Bridge.B4Tests' "$scratch/Cleap/Bridge/PairCase.lean"
+expect_inventory C2 "H3: Cleap.Bridge.PairCase (reusable bridge) imports Cleap.Bridge.B4Tests (example)"
+fresh_scratch
+# C3: a source module made to import a runtime module: refused by the table and by CS1.
+sed -i '1i import KicsLean.Core' "$scratch/Cleap/Source/Syntax.lean"
+expect_inventory C3 "H3: Cleap.Source.Syntax (source) imports KicsLean.Core (runtime)"
+if ./scripts/check-source-deps.sh "$scratch" >/dev/null 2>&1; then
+  fail "check-source-deps.sh accepted a source module importing KicsLean.Core (C3)"
+fi
+fresh_scratch
+# C12 after E4.5: the excepted edge is gone with its entry, so the runtime's old edge to the milestone
+# fails like any other, and so does a second runtime module importing the same example. (The stale
+# entry and the excepted edge itself are tested on synthetic trees in `Audit/InventoryTests.lean`.)
+sed -i '1i import KicsLean.ReferenceMilestone' "$scratch/KicsLean/OpenAnswer.lean"
+expect_inventory C12a "H3: KicsLean.OpenAnswer (runtime) imports KicsLean.ReferenceMilestone (example)"
+fresh_scratch
+sed -i '1i import KicsLean.ReferenceMilestone' "$scratch/KicsLean/Sorts.lean"
+expect_inventory C12b "H3: KicsLean.Sorts (runtime) imports KicsLean.ReferenceMilestone (example)"
+# Step E6.1: a module outside the audit's own that writes the audit's record of what it checked.
+fresh_scratch
+printf 'import Cleap.Meta.Ext\nopen Lean in\nrun_cmd Cleap.Meta.%s .gate #[`forged]\n' "record""Checked" \
+  > "$scratch/Cleap/Bridge/E6Forged.lean"
+set +e
+out=$(lake -q exe inventory "$scratch" 2>&1)
+set -e
+# The new module is also unclassified (H2); the check of writers names it regardless.
+grep -qF "E6: Cleap.Bridge.E6Forged names" <<<"$out" \
+  || fail "inventory did not name a module that writes the audit's record (E6.1): $out"
+rm -rf "$scratch"

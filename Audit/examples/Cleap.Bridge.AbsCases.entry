@@ -1,0 +1,1 @@
+step A3: the one extended absence library (A2's rules, vector form, divisibility) as a `RuleLib`; imports the library module `Cleap.Bridge.AbsRules` and `Cleap.Bridge.NegTable` (the `RuleLib` interface)

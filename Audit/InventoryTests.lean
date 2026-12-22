@@ -23,7 +23,7 @@ def good : List (Name × List Name) :=
 #guard check inv [] good = []
 
 -- C1: a module in no category.
-#guard check inv [] (good ++ [(`New, [`R])]) = ["H2: New is in no category (add it to the inventory)"]
+#guard check inv [] (good ++ [(`New, [`R])]) = ["H2: New is in no category (add it to the inventory; an example: a file Audit/examples/New.entry)"]
 
 -- H2: an entry with no module, and a duplicate entry.
 #guard check inv [] (good.filter (·.1 != `R2)) = ["H2: R2 is listed but no such module exists"]
@@ -79,6 +79,24 @@ def sorted (l : List Entry) : Bool :=
 
 #guard sorted runtimeModules && sorted sourceModules && sorted generatorModules &&
   sorted bridgeModules && sorted exampleModules && sorted fixtureModules && sorted separateModules
+
+/-! ## The examples' entry files (step I10.3, K5 of doc/TASK-I10.md) -/
+
+/-- An entry file read as expected, or the message that refuses it. -/
+def entryOf (file text : String) : Except String Entry := parseEntryFile file text
+deriving instance DecidableEq for Except
+
+#guard entryOf "Cleap.Bridge.X.entry" "the tests of `X` (\"T1\")\n" = .ok (`Cleap.Bridge.X, "the tests of `X` (\"T1\")")
+#guard entryOf "Bench.entry" "\n" = .ok (`Bench, "")
+#guard entryOf "Bench.txt" "\n" = .error "I10: Audit/examples/Bench.txt is not named <Module>.entry"
+#guard entryOf ".entry" "\n" = .error "I10: Audit/examples/.entry: `` is not a module name"
+#guard entryOf "A..B.entry" "\n" = .error "I10: Audit/examples/A..B.entry: `A..B` is not a module name"
+-- Two lines (a merge of two reasons), no final newline, an empty file, space around the reason.
+#guard ["a\nb\n", "a", "", " a\n", "a\n\n", "\n\n", "<<<<<<< x\na\n=======\nb\n>>>>>>> y\n"].all fun t =>
+  entryOf "A.entry" t = .error "I10: Audit/examples/A.entry must hold one line, the reason (or an empty line)"
+#guard entryPath `A.B = "Audit/examples/A.B.entry"
+-- The compiled list is what its entries give, in any order of reading.
+#guard renderExamplesFile [(`B, "b"), (`A, "")] = renderExamplesFile [(`A, ""), (`B, "b")]
 
 /-! ## Library facts (step I9, doc/TASK-I9.md T3)
 

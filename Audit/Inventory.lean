@@ -25,7 +25,8 @@ namespace Audit.Inventory
 
 open Lean Cleap.Meta.Inventory
 
--- `exampleModules` is in `Audit/InventoryExamples.lean`, a data-only file (integration step I4a).
+-- `exampleModules` is in `Audit/InventoryExamples.lean`, generated from the examples' entry files
+-- (`Audit/examples/<Module>.entry`, step I10.3).
 
 /-- The negative fixtures (H7): excluded from the production audit by name, never by pattern. -/
 def fixtureModules : List Entry := [
@@ -122,11 +123,15 @@ def separateModules : List Entry := [
     (`Experiments.X5.Tiers, "the experiments' own placeholders clash with `Cleap.Placeholders` (`Logic.choice`)")
   ]
 
-/-- The whole inventory: every module with its category and reason. -/
-def inventory : List (Name × Category × String) :=
+/-- The whole inventory for a list of examples: every module with its category and reason. -/
+def inventoryOf (examples : List Entry) : List (Name × Category × String) :=
   libraryEntries ++
-  exampleModules.map (fun (m, r) => (m, .«example», r)) ++
+  examples.map (fun (m, r) => (m, .«example», r)) ++
   fixtureModules.map (fun (m, r) => (m, .fixture, r))
+
+/-- The whole inventory, with the examples compiled into `Audit/InventoryExamples.lean`: what `lake exe
+audit` and `lake exe coverage` read. `lake exe inventory` checks that list equal to the entry files. -/
+def inventory : List (Name × Category × String) := inventoryOf exampleModules
 
 /-- **The main environment**: every module of the inventory except the fixtures and the modules
 loaded on their own. All of them load together; the coverage check (H6) and rule R9 of
@@ -134,6 +139,33 @@ loaded on their own. All of them load together; the coverage check (H6) and rule
 def mainEnvironment : List Name :=
   let skip : NameSet := (fixtureModules ++ separateModules).foldl (fun s (m, _) => s.insert m) {}
   (inventory.map (·.1)).filter (!skip.contains ·)
+
+/-! ### The examples' entry files (step I10.3, K5 of doc/TASK-I10.md)
+
+Each example module has one file, `Audit/examples/<Module>.entry`, that holds its reason on one line (empty
+when there is none), so two changes that each add an example never edit one file. `lake exe inventory`
+reads them; `--write` generates `Audit/InventoryExamples.lean` from them, the list that `Audit.Main` and
+`Audit.Coverage` compile in. -/
+
+/-- The directory of the entry files, relative to the tree. -/
+def entriesDir : String := "Audit/examples"
+
+/-- The entry file of a module, relative to the tree. -/
+def entryPath (m : Name) : String := s!"{entriesDir}/{m}.entry"
+
+/-- **One entry file read**: its name and text give an entry, or say what is wrong. The file name is the
+module's name and `.entry`; the text is one line, the reason, with no space around it. -/
+def parseEntryFile (fileName text : String) : Except String Entry := do
+  unless fileName.endsWith ".entry" do
+    throw s!"I10: {entriesDir}/{fileName} is not named <Module>.entry"
+  let stem := fileName.dropRight ".entry".length
+  let m := stem.toName
+  unless !m.isAnonymous && toString m == stem do
+    throw s!"I10: {entriesDir}/{fileName}: `{stem}` is not a module name"
+  let reason := text.dropRightWhile (· == '\n')
+  unless text == reason ++ "\n" && reason.trim == reason && !reason.contains '\n' do
+    throw s!"I10: {entriesDir}/{fileName} must hold one line, the reason (or an empty line)"
+  return (m, reason)
 
 /-- Whether a name has a component that says Example, Test or Milestone (H5). -/
 def soundsLikeExample (m : Name) : Bool :=
@@ -155,7 +187,7 @@ def check (inv : List (Name × Category × String)) (excepted : List ExceptedEdg
   let treeSet : NameSet := tree.foldl (fun s (m, _) => s.insert m) {}
   -- H2: every module of the tree is listed, and every entry is a module of the tree.
   for (m, _) in tree do
-    unless cat.contains m do out := out.push s!"H2: {m} is in no category (add it to the inventory)"
+    unless cat.contains m do out := out.push s!"H2: {m} is in no category (add it to the inventory; an example: a file {entryPath m})"
   for (m, _, _) in inv do
     unless treeSet.contains m do out := out.push s!"H2: {m} is listed but no such module exists"
   -- Loaded separately: each an inventory module that isn't a fixture.
@@ -301,9 +333,9 @@ def factViolations (inv : List (Name × Category × String)) (facts : List (Name
 Three files are written whole by `lake exe inventory --write` and checked equal by `lake exe inventory`:
 the audit job's imports (`Cleap.Bridge.AuditAllImports`), the registration fixtures' aggregator
 (`Cleap.Bridge.E5Fixtures`), both computed from the inventory and the import graph, and the list of
-examples (`Audit.InventoryExamples`), sorted. Each holds nothing written by hand except the examples'
-entry lines, so git's union merge (`.gitattributes`) cannot damage any other text: whatever a union
-leaves, the check fails until the tool rewrites the file (review of PR 246 on I4a). -/
+examples (`Audit.InventoryExamples`), from its entry files (step I10.3). None holds anything written by
+hand, so a conflict in one of them is resolved by running the tool on the merged tree, whichever side is
+taken first (`.gitattributes` takes the union, so that a local merge leaves no markers). -/
 
 /-- The first line of every generated file. -/
 def generatedNotice : String :=
@@ -332,9 +364,8 @@ def e5FixturesAggregator : Name := `Cleap.Bridge.E5Fixtures
 
 /-- **What the audit job imports** (replaces `AuditAll`'s hand list): every example module of the
 main environment that is in `tree`, except the audit jobs, the modules that import one (they would
-form a cycle) and the generated imports module itself, sorted and without repeats. `examples` is the
-normalised list of examples (`normaliseEntries`), so this and the examples file are computed from one
-value. Library modules arrive through these; CI2 (`lake exe coverage`) still fails on any generated
+form a cycle) and the generated imports module itself, sorted and without repeats. `examples` is the list read from the entry files, so this and the examples
+file are computed from one value. Library modules arrive through these; CI2 (`lake exe coverage`) still fails on any generated
 name the job doesn't visit. -/
 def auditJobImports (examples : List Entry) (tree : List (Name × List Name)) : List Name :=
   let jobs : NameSet := auditJobs.foldl (·.insert ·) {}
@@ -357,78 +388,28 @@ def renderImportsFile (purpose : String) (mods : List Name) : String :=
 #guard renderImportsFile "p" [`B, `C] == s!"{generatedNotice}\n-- p\nimport B\nimport C\n"
 #guard (importersOf [(`A, [`J]), (`B, [`A]), (`C, [`D])] (NameSet.empty.insert `J)).toList.length == 2
 
-/-! ### The data-only list of examples (step I4a) -/
+/-! ### The compiled list of examples (steps I4a, I10.3) -/
 
-/-- The marker lines around the entries of `Audit/InventoryExamples.lean`. -/
-def entriesBegin : String := "-- BEGIN entries: one per line, any order; `lake exe inventory --write` sorts them"
-def entriesEnd : String := "-- END entries"
-
-/-- An entry as a line of the data file. -/
+/-- An entry as a line of the generated list. -/
 def renderEntry (e : Entry) : String := s!"    (`{e.1}, {e.2.quote}),"
 
-/-- The entries sorted by module name, exact duplicates dropped (what a union merge may leave). Two
-reasons for one module are both kept, never one picked: H2 ("listed twice") refuses them. -/
-def normaliseEntries (es : List Entry) : List Entry :=
-  let sorted := es.mergeSort (fun a b => a.1.toString < b.1.toString ||
-    (a.1.toString == b.1.toString && a.2 ≤ b.2))
-  sorted.foldr (fun e acc => match acc with
-    | e' :: _ => if e == e' then acc else e :: acc
-    | [] => [e]) []
+/-- The entries sorted by module name. The entry files give each module once. -/
+def sortEntries (es : List Entry) : List Entry :=
+  es.mergeSort (fun a b => a.1.toString ≤ b.1.toString)
 
-#guard normaliseEntries [(`B, "b"), (`A, "a"), (`B, "b")] == [(`A, "a"), (`B, "b")]
-#guard (normaliseEntries [(`B, "x"), (`B, "y")]).length == 2
+#guard sortEntries [(`B, "b"), (`A, "a")] == [(`A, "a"), (`B, "b")]
 #guard renderEntry (`A.B, "say \"hi\"") == "    (`A.B, \"say \\\"hi\\\"\"),"
 
-/-- **Repeated entries** (`doc/TASK-I5.md` C4): the modules listed more than once with one reason
-(exact duplicates, which `normaliseEntries` removes and the tool reports), and those listed with
-different reasons (refused, naming every reason: no winner is picked). -/
-def repeatedEntries (es : List Entry) : List Name × List (Name × List String) :=
-  let mods := (es.map (·.1)).eraseDups
-  mods.foldr (fun m (exact, conflicting) =>
-    let rs := (es.filter (·.1 == m)).map (·.2)
-    if rs.length ≤ 1 then (exact, conflicting)
-    else if rs.eraseDups.length == 1 then (m :: exact, conflicting)
-    else (exact, (m, rs.eraseDups) :: conflicting)) ([], [])
-
-#guard repeatedEntries [(`A, "a"), (`B, "x"), (`A, "a"), (`B, "y"), (`C, "")] ==
-  ([`A], [(`B, ["x", "y"])])
-
-/-- The whole text of `Audit/InventoryExamples.lean` for the entries `es`, normalised. -/
+/-- The whole text of `Audit/InventoryExamples.lean` for the entries `es`. -/
 def renderExamplesFile (es : List Entry) : String :=
   "\n".intercalate ([generatedNotice,
     "-- The examples of the module inventory (`Audit/Inventory.lean`): tests, clients, examples, tools.",
-    "-- Add an entry as one line between the markers; the rest of this file is rewritten by the tool.",
+    s!"-- Its source is one file for each module, `{entriesDir}/<Module>.entry` (step I10.3): add an entry there.",
     "import Audit.Library", "", "namespace Audit.Inventory", "",
     "open Lean Cleap.Meta.Inventory", "",
-    "/-- The examples: tests, clients, examples, tools (`Audit/InventoryExamples.lean`, step I4a). -/",
-    "def exampleModules : List Entry := [", entriesBegin] ++
-    (normaliseEntries es).map renderEntry ++ [entriesEnd, "  ]", "", "end Audit.Inventory"]) ++ "\n"
-
-/-- The entry lines of an examples file (between the markers, trimmed, blank lines dropped), sorted
-and without repeats; `none` unless each marker occurs exactly once, in order. -/
-def entryLines (text : String) : Option (List String) :=
-  match text.splitOn entriesBegin with
-  | [_, rest] => match rest.splitOn entriesEnd with
-    | [body, _] => some ((body.splitOn "\n").map (·.trim) |>.filter (· ≠ "") |>.eraseDups
-        |>.mergeSort (· ≤ ·))
-    | _ => none
-  | _ => none
-
-/-- **The compiled examples are the file's** (review of PR 246 on I4a): the entry lines of `text`
-equal those of `es` as a set. A program built before the file last changed fails this, so it can
-neither check nor rewrite the file from a stale list. -/
-def entriesMatch (text : String) (es : List Entry) : Option Bool :=
-  (entryLines text).map fun ls =>
-    ls == ((normaliseEntries es).map (fun e => (renderEntry e).trim) |>.eraseDups |>.mergeSort (· ≤ ·))
-
-#guard entriesMatch (renderExamplesFile [(`B, "b"), (`A, "")]) [(`A, ""), (`B, "b")] == some true
--- A union may leave the lines unsorted and doubled: still the same set.
-#guard entriesMatch s!"{entriesBegin}\n  (`B, \"b\"),\n(`A, \"\"),\n(`B, \"b\"),\n{entriesEnd}"
-  [(`A, ""), (`B, "b")] == some true
--- An entry added after the program was built.
-#guard entriesMatch (renderExamplesFile [(`A, ""), (`C, "")]) [(`A, "")] == some false
--- A doubled marker (a union of two marker edits) is refused.
-#guard entriesMatch s!"{entriesBegin}\n{entriesBegin}\n{entriesEnd}" [] == none
+    s!"/-- The examples: tests, clients, examples, tools (from `{entriesDir}/`). -/",
+    "def exampleModules : List Entry := ["] ++
+    (sortEntries es).map renderEntry ++ ["  ]", "", "end Audit.Inventory"]) ++ "\n"
 
 /-- The generated files: each module and its whole text. -/
 def generatedFiles (examples : List Entry) (tree : List (Name × List Name)) : List (Name × String) :=
@@ -439,13 +420,5 @@ def generatedFiles (examples : List Entry) (tree : List (Name × List Name)) : L
       "Every registration fixture module `Cleap.Bridge.E5Fixtures.*`, so that `#registration_complete` (E9Tests) sees each."
       (e5FixtureImports tree)),
    (`Audit.InventoryExamples, renderExamplesFile examples)]
-
--- T2 of doc/TASK-I5.md: an exact duplicate left by a union gives one entry and one import.
-#guard auditJobImports (normaliseEntries [(`X.T, "t"), (`X.T, "t")]) [(`X.T, [])] == [`X.T]
-#guard entryLines (renderExamplesFile [(`X.T, "t"), (`X.T, "t")]) == some [renderEntry (`X.T, "t") |>.trim]
-
--- T2 of doc/TASK-I5.md: an exact duplicate left by a union gives one entry and one import.
-#guard auditJobImports (normaliseEntries [(`X.T, "t"), (`X.T, "t")]) [(`X.T, [])] == [`X.T]
-#guard entryLines (renderExamplesFile [(`X.T, "t"), (`X.T, "t")]) == some [renderEntry (`X.T, "t") |>.trim]
 
 end Audit.Inventory
