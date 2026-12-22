@@ -12,6 +12,7 @@ import Audit.TestSubjects
 import Audit.Types
 import Cleap.Bridge.A4Tests
 import Cleap.Bridge.A5Tests
+import Cleap.Bridge.A6Tests
 import Cleap.Bridge.AbsCases
 import Cleap.Bridge.AbsCasesTests
 import Cleap.Bridge.AbsLibTests
