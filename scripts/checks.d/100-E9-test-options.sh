@@ -3,7 +3,8 @@
 
 # 10. Step E9 (doc/TASK-E9.md W5, T5): the test-only options are set only in fixture modules. The
 #     injection options (`cleap.test.*`, Cleap/Meta/Atomic.lean; P16's walk order, Cleap/Meta/Keys.lean) and V14's cancellation mutant
-#     (`logic.pairSource.mutantDropCancelled`, Cleap/Meta/PairEnvEmit.lean) may be declared and read in
+#     (`logic.pairSource.mutantDropCancelled`, Cleap/Meta/PairEnvEmit.lean) and G12's readers
+#     (`logic.graph.mutantUndefined`, Cleap/Bridge/GraphGen.lean) may be declared and read in
 #     library modules; a `set_option`, a `.set` or a raw option name of theirs appears only in the
 #     listed files (and the declaring module may only declare them, or clear `injectFailure` for the
 #     inner work). A guard against accident, not a proof: a client can still set an option, and a
@@ -19,14 +20,14 @@ test_option_settings() {
     local allowed=0 a
     for a in "${test_option_setters[@]}"; do [ "$f" = "$a" ] && allowed=1; done
     [ "$allowed" -eq 1 ] && continue
-    grep -nHE 'set_option[[:space:]]+(cleap\.test\.|logic\.pairSource\.mutant)|(cleap\.test\.[A-Za-z]+|mutantDropCancelled|mutantSplitChoiceRoot)\.set\b|`(cleap\.test\.|logic\.pairSource\.mutant)' "$f" \
+    grep -nHE 'set_option[[:space:]]+(cleap\.test\.|logic\.(pairSource|graph)\.mutant)|(cleap\.test\.[A-Za-z]+|mutantDropCancelled|mutantSplitChoiceRoot|mutantUndefined)\.set\b|`(cleap\.test\.|logic\.(pairSource|graph)\.mutant)' "$f" \
       | grep -vE '^[^:]+:[0-9]+:[[:space:]]*--' || true
   done
 }
 # Declarations only in the declaring modules.
 test_option_declarations() {
-  grep -nHE 'register_option[[:space:]]+(cleap\.test\.|logic\.pairSource\.mutant)' "$@" \
-    | grep -vE '^(Cleap/Meta/Atomic\.lean|Cleap/Meta/Keys\.lean|Cleap/Meta/PairEnvEmit\.lean):' || true
+  grep -nHE 'register_option[[:space:]]+(cleap\.test\.|logic\.(pairSource|graph)\.mutant)' "$@" \
+    | grep -vE '^(Cleap/Meta/Atomic\.lean|Cleap/Meta/Keys\.lean|Cleap/Meta/PairEnvEmit\.lean|Cleap/Bridge/GraphGen\.lean):' || true
 }
 mapfile -t lean_files < <(git ls-files '*.lean')
 bad=$(test_option_settings "${lean_files[@]}")
@@ -43,6 +44,9 @@ bad=$(cd "$tmp" && test_option_settings Cleap/Meta/Leak.lean)
 printf 'set_option logic.pairSource.mutantDropCancelled true in\n' > "$tmp/Cleap/Meta/Leak.lean"
 bad=$(cd "$tmp" && test_option_settings Cleap/Meta/Leak.lean)
 [ -n "$bad" ] || fail "the test-only option check accepted a library module that sets the cancellation mutant (E9 T5)"
+printf 'set_option logic.graph.mutantUndefined "drop" in\n' > "$tmp/Cleap/Meta/Leak.lean"
+bad=$(cd "$tmp" && test_option_settings Cleap/Meta/Leak.lean)
+[ -n "$bad" ] || fail "the test-only option check accepted a library module that sets the readable graph's mutant (G12 T2)"
 printf -- '-- set_option cleap.test.injectFailure true in\n' > "$tmp/Cleap/Meta/Leak.lean"
 bad=$(cd "$tmp" && test_option_settings Cleap/Meta/Leak.lean)
 [ -z "$bad" ] || fail "the test-only option check rejected a comment (E9 T5): $bad"

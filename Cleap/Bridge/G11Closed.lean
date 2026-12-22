@@ -275,7 +275,7 @@ nothing either. -/
   (z, z)
 
 /--
-info: #logic_graph Cleap.Bridge.G11Closed.unusedFail: no public input; private bindings: deterministic _y; choice z (1 root)
+info: #logic_graph Cleap.Bridge.G11Closed.unusedFail: no public input; private bindings: choice z (1 root); always failing _y
 observation: the result, of type N × N
 unusedFail.graph: the graph, the results the query admits
 unusedFail.graph_iff: the result v is in the graph exactly when ∃ z, (z = 0 ∨ z = 1) ∧ v = Val.pair (Val.ofNat z) (Val.ofNat z) (nested existentials in binding order, one per private binder: z; step G9.1)
