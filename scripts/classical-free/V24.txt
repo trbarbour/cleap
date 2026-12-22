@@ -1,0 +1,4 @@
+# Step V24 (doc/TASK-V24.md): the exception for List.filter, and the readers behind it.
+Cleap/Bridge/V24Decide.lean
+Cleap/Bridge/V24Evidence.lean
+Cleap/Bridge/V24List.lean

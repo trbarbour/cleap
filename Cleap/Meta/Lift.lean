@@ -1537,10 +1537,19 @@ def liftGroupM (src : Name) (tagged : Bool := true) : LiftM (Array (Name × Lift
     modify fun st => { st with generated := st.generated.push (unitName ++ `L) }
     entries := entries.push (src, { source := src, lift := unitName ++ `L, supply := needSupply, groupArity })
   else
+    -- Step A9.1: found in the trees as the source has them, refused when nothing else is.
+    let short ← mains.findSomeM? fun u => do
+      return (← shortCalls members u.struct u.tree)[0]?.map (u.name, ·)
     genGroup { members, units := mains, closures := #[], supply := needSupply } mains.size
     for mb in members do
       entries := entries.push (mb.source, { source := mb.source, lift := mb.unitName ++ `L,
                                             supply := needSupply, groupArity := mb.groupArity })
+    if let some (unit, call) := short then
+      let some caller := members.find? (·.unitName == unit) | throwError "lift: no member {unit}"
+      let values ← names.mapM fun n => do
+        let v? := ((Structural.eqnInfoExt.find? env n).map (·.value)) <|> (← getConstInfo n).value?
+        return (n, v?.getD (mkConst n))
+      throwError .tagged namedRefusal (← shortCallMessage caller.source members values call)
   emitTypingCtx (entries.map (·.2.lift.getPrefix))
   return entries
 
@@ -1638,7 +1647,8 @@ def liftGroup (src : Name) : CommandElabM Bool := do
     catch e =>
       -- Step P20 (R3): the message of a refusal can show source terms, whose binders are tagged; the
       -- run without tags says it in the user's names, and decides.
-      if erase || e.isRuntime || e.isInterrupt then throw e
+      -- Step A9.1: one that names what it refuses by itself needs no second run.
+      if erase || e.isRuntime || e.isInterrupt || e.toMessageData.hasTag (· == namedRefusal) then throw e
       s.restore
       (liftGroupM src (tagged := false)).run { markCalls := !erase }
   if cleap.showGenerated.get (← getOptions) then

@@ -1,3 +1,4 @@
+import Cleap.Std.Prod
 import Cleap.Meta.PairEnvEmit
 
 /-!

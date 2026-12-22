@@ -15,9 +15,19 @@ import Cleap.Bridge.A5Tests
 import Cleap.Bridge.A6Tests
 import Cleap.Bridge.A7Tests
 import Cleap.Bridge.A8Tests
+import Cleap.Bridge.A9Tests
 import Cleap.Bridge.AbsCases
 import Cleap.Bridge.AbsCasesTests
+import Cleap.Bridge.AbsCert
+import Cleap.Bridge.AbsCheck
+import Cleap.Bridge.AbsCheckSound
+import Cleap.Bridge.AbsDirected
+import Cleap.Bridge.AbsEmbed
+import Cleap.Bridge.AbsExact
 import Cleap.Bridge.AbsLibTests
+import Cleap.Bridge.AbsLinear
+import Cleap.Bridge.AbsPairs
+import Cleap.Bridge.AbsPropose
 import Cleap.Bridge.AbsTests
 import Cleap.Bridge.AllocRec
 import Cleap.Bridge.AtomPaired
@@ -143,6 +153,7 @@ import Cleap.Bridge.G9Observe
 import Cleap.Bridge.G9Read
 import Cleap.Bridge.GeneratedEvidenceTests
 import Cleap.Bridge.GuardSupp
+import Cleap.Bridge.I14Tests
 import Cleap.Bridge.KxChoice
 import Cleap.Bridge.LawsDiamond
 import Cleap.Bridge.LetFuelCall
@@ -287,6 +298,9 @@ import Cleap.Bridge.V23Rec
 import Cleap.Bridge.V23Source
 import Cleap.Bridge.V23Term
 import Cleap.Bridge.V23Tests
+import Cleap.Bridge.V24Decide
+import Cleap.Bridge.V24Evidence
+import Cleap.Bridge.V24List
 import Cleap.Bridge.V2Regressions
 import Cleap.Bridge.V5Client
 import Cleap.Bridge.V5Emission
@@ -330,6 +344,7 @@ import Cleap.Tests.ExactStore
 import Cleap.Tests.Exhibits
 import Cleap.Tests.Fairness
 import Cleap.Tests.Grounding
+import Cleap.Tests.I14Narrow
 import Cleap.Tests.IndexedRounds
 import Cleap.Tests.IntervalCloser
 import Cleap.Tests.IntervalRefine

@@ -174,6 +174,7 @@ def generatorModules : List Entry := [
     (`Cleap.Meta.Atomic, ""),
     (`Cleap.Meta.Audit, ""),
     (`Cleap.Meta.AuditChecks, ""),
+    (`Cleap.Meta.Body, "a constant's body, or that it isn't available (step I15, N5)"),
     (`Cleap.Meta.Capability, ""),
     (`Cleap.Meta.CaseTree, ""),
     (`Cleap.Meta.Connect, ""),
