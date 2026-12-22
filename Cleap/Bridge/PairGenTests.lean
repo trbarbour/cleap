@@ -219,7 +219,7 @@ error: source%: the recursive call must be on the predecessor, with the other pa
   | .succ x, y, z => N.succ (add3 x y z)
 @[logic] def add3Q : N := let a : N := free; add3 a a a
 /--
-error: #logic_pairing: `Cleap.Bridge.PairGenTests.add3.L` is not a generated recursion with at most one fixed parameter (two or more are outside the table, step V7 W8), nor a case on one number whose branches are `Unit → N.L` and `N.L → N.L` (a match Lean compiles into more alternatives, or a successor branch that ignores its predecessor, is outside V4's case table)
+error: #logic_pairing: `Cleap.Bridge.PairGenTests.add3.L` is not a generated recursion with at most one fixed parameter (two or more are outside the table, step V7 W8), nor a match on one number whose alternatives are `0` and `succ p`, or `0`, `succ 0` and `succ (succ w)`, with numbers as results
 -/
 #guard_msgs in
 #logic_pairing add3Q
@@ -501,7 +501,9 @@ branch that ignores its predecessor: matcher shapes outside the case table (`IsC
     | .zero => N.zero
     | .succ q => q
 /--
-error: #logic_pairing: `Cleap.Bridge.PairGenTests.caseFlat.M1.L` is not a generated recursion with at most one fixed parameter (two or more are outside the table, step V7 W8), nor a case on one number whose branches are `Unit → N.L` and `N.L → N.L` (a match Lean compiles into more alternatives, or a successor branch that ignores its predecessor, is outside V4's case table)
+info: Cleap.Bridge.PairGenTests.caseFlat.cmpF: 13 rule applications: Cleap.Bridge.PairGenRules.CmpF.letC ×1, Cleap.Bridge.PairCompleteF.Cmp.toF ×2, Cleap.Bridge.PairComplete.Cmp.free ×1, Cleap.Bridge.PairComplete.Supp.hole ×1, Cleap.Bridge.A7Rules.Cmp.caseThree ×1, Cleap.Bridge.PairComplete.Cmp.var ×2, Cleap.Bridge.PairComplete.Cmp.nzero ×2, Cleap.Bridge.A7Rules.Needs.case ×1, Cleap.Bridge.A7Rules.Cmp.knownZero ×1, Cleap.Bridge.A7Rules.Cmp.knownSucc ×1
+Cleap.Bridge.PairGenTests.caseFlat.snd: 9 rule applications: Cleap.Bridge.PairSound.Snd.let_ ×1, Cleap.Bridge.PairSound.Snd.free ×1, Cleap.Bridge.A7Rules.Snd.caseThree ×1, Cleap.Bridge.PairSound.Snd.var ×2, Cleap.Bridge.PairSound.Snd.nzero ×2, Cleap.Bridge.A7Rules.Snd.knownZero ×1, Cleap.Bridge.A7Rules.Snd.knownSucc ×1
+reference forms: [Cleap.Bridge.PairGenTests.caseFlat.M1.toRef_case]
 -/
 #guard_msgs in
 #logic_pairing caseFlat

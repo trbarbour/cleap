@@ -590,30 +590,38 @@ def sameSide : Rel → Int → Int → Bool
   | .le, x, y => decide (0 < x) && decide (0 < y)
   | .eq, x, y => (decide (0 < x) && decide (0 < y)) || (decide (x < 0) && decide (y < 0))
 
-/-- **The guard fails throughout** the interval, by its two ends; read for coefficients `-1`, `0`,
-`1` only (the brief's scope). -/
+/-- **The guard fails throughout** the interval, by its two ends, for every coefficient (step M6.3,
+X4): a linear term between two values on one side of zero is on that side. -/
 def Along.failsOn {Γ : Ctx} (g : Along) (ρ : Env Γ) (n : Nat) (p q : Int) : Bool :=
-  (decide (g.c = 0) || decide (g.c = 1) || decide (g.c = -1)) &&
-    sameSide g.rel (g.c * p + g.r.eval ρ n) (g.c * q + g.r.eval ρ n)
+  sameSide g.rel (g.c * p + g.r.eval ρ n) (g.c * q + g.r.eval ρ n)
+
+/-- A multiple of a number between two others is between their multiples. -/
+theorem mul_between (c : Int) {p t q : Int} (h1 : p ≤ t) (h2 : t ≤ q) :
+    (c * p ≤ c * t ∧ c * t ≤ c * q) ∨ (c * q ≤ c * t ∧ c * t ≤ c * p) := by
+  rcases Int.le_total 0 c with hc | hc
+  · exact .inl ⟨Int.mul_le_mul_of_nonneg_left h1 hc, Int.mul_le_mul_of_nonneg_left h2 hc⟩
+  · exact .inr ⟨Int.mul_le_mul_of_nonpos_left hc h2, Int.mul_le_mul_of_nonpos_left hc h1⟩
 
 theorem Along.failsOn_spec {Γ : Ctx} {g : Along} {ρ : Env Γ} {n : Nat} {p q : Int}
     (h : g.failsOn ρ n p q = true) {t : Int} (h1 : p ≤ t) (h2 : t ≤ q) : g.at ρ n t = false := by
   unfold Along.failsOn at h
   unfold Along.at
+  have hb := mul_between g.c h1 h2
   generalize g.r.eval ρ n = r at *
-  simp only [Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq] at h
-  obtain ⟨hc, hs⟩ := h
+  generalize g.c * p = x at *
+  generalize g.c * q = y at *
+  generalize g.c * t = z at *
   cases hr : g.rel with
   | le =>
-    rw [hr] at hs
-    simp only [sameSide, Bool.and_eq_true, decide_eq_true_eq] at hs
+    rw [hr] at h
+    simp only [sameSide, Bool.and_eq_true, decide_eq_true_eq] at h
     simp only [Rel.test, decide_eq_false_iff_not]
-    rcases hc with (hc | hc) | hc <;> rw [hc] at hs ⊢ <;> omega
+    rcases hb with hb | hb <;> omega
   | eq =>
-    rw [hr] at hs
-    simp only [sameSide, Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq] at hs
+    rw [hr] at h
+    simp only [sameSide, Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq] at h
     simp only [Rel.test, decide_eq_false_iff_not]
-    rcases hc with (hc | hc) | hc <;> rw [hc] at hs ⊢ <;> omega
+    rcases hb with hb | hb <;> rcases h with h | h <;> omega
 
 /-- **One piece, checked**: a nonempty interval inside the fibre's, throughout which the named guard
 fails. -/
@@ -651,7 +659,7 @@ theorem coversFrom_spec {Γ : Ctx} {ρ : Env Γ} {n : Nat} {hi : Int} :
 /-- **Every parameter fails a guard that was read**, given a checked cover. -/
 theorem coverAt_spec {Γ : Ctx} {F : Fibre} {ρ : Env Γ} {n : Nat} {gs : List (Option Along)}
     {ps : List Piece} (h : coverAt F ρ n gs ps = true) {t : Int} (ht : F.Mem ρ n t) :
-    ∃ g : Along, some g ∈ gs ∧ (g.c = 0 ∨ g.c = 1 ∨ g.c = -1) ∧ g.at ρ n t = false := by
+    ∃ g : Along, some g ∈ gs ∧ g.at ρ n t = false := by
   simp only [coverAt, Bool.and_eq_true, List.all_eq_true] at h
   obtain ⟨p, hp, h1, h2⟩ := coversFrom_spec h.2 t ht.1 ht.2
   have hk := h.1 p hp
@@ -659,12 +667,7 @@ theorem coverAt_spec {Γ : Ctx} {F : Fibre} {ρ : Env Γ} {n : Nat} {gs : List (
   have hk := hk.2
   split at hk
   · rename_i g hg
-    refine ⟨g, entry?_mem hg, ?_, Along.failsOn_spec hk h1 h2⟩
-    simp only [Along.failsOn, Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq] at hk
-    rcases hk.1 with (h | h) | h
-    · exact .inl h
-    · exact .inr (.inl h)
-    · exact .inr (.inr h)
+    exact ⟨g, entry?_mem hg, Along.failsOn_spec hk h1 h2⟩
   · cases hk
 
 /-! ## The search: at most two pieces -/
@@ -672,17 +675,35 @@ theorem coverAt_spec {Γ : Ctx} {F : Fibre} {ρ : Env Γ} {n : Nat} {gs : List (
 /-- A bound a guard puts on the parameter: the guard's number and the end. -/
 abbrev Bound : Type := Nat × End
 
-/-- The lower bound `L ≤ t` of a guard along the fibre. -/
-def Along.lower : Along → Option End
-  | ⟨_, -1, r⟩ => some r
-  | ⟨.eq, 1, r⟩ => some (r.scale (-1))
-  | _ => none
+/-- `x / m` rounded up, for a positive `m`. -/
+def ceilDiv (x m : Int) : Int := -((-x) / m)
 
-/-- The upper bound `t ≤ U` of a guard along the fibre. -/
-def Along.upper : Along → Option End
-  | ⟨_, 1, r⟩ => some (r.scale (-1))
-  | ⟨.eq, -1, r⟩ => some r
-  | _ => none
+theorem le_floor {m x t : Int} (hm : 0 < m) : t ≤ x / m ↔ m * t ≤ x := by
+  rw [Int.le_ediv_iff_mul_le hm, Int.mul_comm]
+
+theorem ceil_le {m x t : Int} (hm : 0 < m) : ceilDiv x m ≤ t ↔ x ≤ m * t := by
+  have h := le_floor (x := -x) (t := -t) hm
+  rw [Int.mul_neg] at h
+  unfold ceilDiv
+  exact ⟨fun h' => by have := h.mp (by omega); omega, fun h' => by have := h.mpr (by omega); omega⟩
+
+/-- **The lower bound** `L ≤ t` of a guard along the fibre, at an environment and a value (step M6.3,
+X4): symbolic where the coefficient is `-1` or `1`; else the evaluated bound, divided and rounded up,
+towards the interval. -/
+def Along.lower {Γ : Ctx} (ρ : Env Γ) (n : Nat) (g : Along) : Option End :=
+  if g.c < 0 then
+    some (if g.c = -1 then g.r else .const (ceilDiv (g.r.eval ρ n) (-g.c)))
+  else if g.rel = .eq ∧ 0 < g.c then
+    some (if g.c = 1 then g.r.scale (-1) else .const (ceilDiv (-g.r.eval ρ n) g.c))
+  else none
+
+/-- **The upper bound** `t ≤ U` of a guard along the fibre: as `Along.lower`, rounded down. -/
+def Along.upper {Γ : Ctx} (ρ : Env Γ) (n : Nat) (g : Along) : Option End :=
+  if 0 < g.c then
+    some (if g.c = 1 then g.r.scale (-1) else .const (-g.r.eval ρ n / g.c))
+  else if g.rel = .eq ∧ g.c < 0 then
+    some (if g.c = -1 then g.r else .const (g.r.eval ρ n / -g.c))
+  else none
 
 /-- Whether a guard that doesn't read the parameter is false. -/
 def Along.flat {Γ : Ctx} (ρ : Env Γ) (n : Nat) (g : Along) : Bool :=
@@ -714,8 +735,8 @@ def coverAt? {Γ : Ctx} (F : Fibre) (ρ : Env Γ) (n : Nat) (gs : List (Option A
   match flat? ρ n 1 gs with
   | some i => some [⟨F.lo, F.hi, i⟩]
   | none =>
-    let L := best? ρ n Along.lower 1 1 gs
-    let U := best? ρ n Along.upper (-1) 1 gs
+    let L := best? ρ n (Along.lower ρ n) 1 1 gs
+    let U := best? ρ n (Along.upper ρ n) (-1) 1 gs
     match L.filter fun l => decide (hi < l.2.eval ρ n), U.filter fun u => decide (u.2.eval ρ n < lo) with
     | some l, _ => some [⟨F.lo, F.hi, l.1⟩]
     | none, some u => some [⟨F.lo, F.hi, u.1⟩]
@@ -737,31 +758,71 @@ theorem sameSide_pos (rel : Rel) {x y : Int} (hx : 0 < x) (hy : 0 < y) : sameSid
 theorem sameSide_neg {x y : Int} (hx : x < 0) (hy : y < 0) : sameSide .eq x y = true := by
   simp [sameSide, hx, hy]
 
-theorem Along.lower_fails {g : Along} {L : End} (h : g.lower = some L) {p q : Int} (hpq : p ≤ q)
-    (hq : q < L.eval ρ n) : g.failsOn ρ n p q = true := by
+/-- **What the lower bound says**: at or above it the guard's term is on the side that holds. -/
+theorem Along.lower_spec {g : Along} {L : End} (h : g.lower ρ n = some L) :
+    (g.c < 0 ∧ ∀ t, L.eval ρ n ≤ t ↔ g.c * t + g.r.eval ρ n ≤ 0) ∨
+      (g.rel = .eq ∧ 0 < g.c ∧ ∀ t, L.eval ρ n ≤ t ↔ 0 ≤ g.c * t + g.r.eval ρ n) := by
   unfold Along.lower at h
   split at h
-  · rename_i rel r
+  · rename_i hc
     cases h
-    exact Bool.and_eq_true_iff.mpr ⟨rfl, sameSide_pos rel (by dsimp only; omega) (by dsimp only; omega)⟩
-  · rename_i r
-    cases h
-    rw [End.eval_scale] at hq
-    exact Bool.and_eq_true_iff.mpr ⟨rfl, sameSide_neg (by dsimp only; omega) (by dsimp only; omega)⟩
-  · cases h
+    refine .inl ⟨hc, fun t => ?_⟩
+    split
+    · rename_i h1; rw [h1]; constructor <;> intro _ <;> omega
+    · rw [End.eval_const, ceil_le (by omega), Int.neg_mul]; constructor <;> intro _ <;> omega
+  · split at h
+    · rename_i hc
+      cases h
+      refine .inr ⟨hc.1, hc.2, fun t => ?_⟩
+      split
+      · rename_i h1; rw [h1, End.eval_scale]; constructor <;> intro _ <;> omega
+      · rw [End.eval_const, ceil_le hc.2]; constructor <;> intro _ <;> omega
+    · cases h
 
-theorem Along.upper_fails {g : Along} {U : End} (h : g.upper = some U) {p q : Int} (hpq : p ≤ q)
-    (hp : U.eval ρ n < p) : g.failsOn ρ n p q = true := by
+/-- **What the upper bound says**. -/
+theorem Along.upper_spec {g : Along} {U : End} (h : g.upper ρ n = some U) :
+    (0 < g.c ∧ ∀ t, t ≤ U.eval ρ n ↔ g.c * t + g.r.eval ρ n ≤ 0) ∨
+      (g.rel = .eq ∧ g.c < 0 ∧ ∀ t, t ≤ U.eval ρ n ↔ 0 ≤ g.c * t + g.r.eval ρ n) := by
   unfold Along.upper at h
   split at h
-  · rename_i rel r
+  · rename_i hc
     cases h
-    rw [End.eval_scale] at hp
-    exact Bool.and_eq_true_iff.mpr ⟨rfl, sameSide_pos rel (by dsimp only; omega) (by dsimp only; omega)⟩
-  · rename_i r
-    cases h
-    exact Bool.and_eq_true_iff.mpr ⟨rfl, sameSide_neg (by dsimp only; omega) (by dsimp only; omega)⟩
-  · cases h
+    refine .inl ⟨hc, fun t => ?_⟩
+    split
+    · rename_i h1; rw [h1, End.eval_scale]; constructor <;> intro _ <;> omega
+    · rw [End.eval_const, le_floor hc]; constructor <;> intro _ <;> omega
+  · split at h
+    · rename_i hc
+      cases h
+      refine .inr ⟨hc.1, hc.2, fun t => ?_⟩
+      split
+      · rename_i h1; rw [h1]; constructor <;> intro _ <;> omega
+      · rw [End.eval_const, le_floor (by omega), Int.neg_mul]; constructor <;> intro _ <;> omega
+    · cases h
+
+theorem Along.lower_fails {g : Along} {L : End} (h : g.lower ρ n = some L) {p q : Int} (hpq : p ≤ q)
+    (hq : q < L.eval ρ n) : g.failsOn ρ n p q = true := by
+  unfold Along.failsOn
+  rcases Along.lower_spec h with ⟨_, hs⟩ | ⟨hr, _, hs⟩
+  · have h1 := mt (hs p).mpr (by omega)
+    have h2 := mt (hs q).mpr (by omega)
+    exact sameSide_pos _ (by omega) (by omega)
+  · have h1 := mt (hs p).mpr (by omega)
+    have h2 := mt (hs q).mpr (by omega)
+    rw [hr]
+    exact sameSide_neg (by omega) (by omega)
+
+theorem Along.upper_fails {g : Along} {U : End} (h : g.upper ρ n = some U) {p q : Int} (hpq : p ≤ q)
+    (hp : U.eval ρ n < p) : g.failsOn ρ n p q = true := by
+  unfold Along.failsOn
+  rcases Along.upper_spec h with ⟨_, hs⟩ | ⟨hr, _, hs⟩
+  · have h1 := mt (hs p).mpr (by omega)
+    have h2 := mt (hs q).mpr (by omega)
+    exact sameSide_pos _ (by omega) (by omega)
+  · have h1 := mt (hs p).mpr (by omega)
+    have h2 := mt (hs q).mpr (by omega)
+    rw [hr]
+    exact sameSide_neg (by omega) (by omega)
 
 theorem Along.flat_fails {g : Along} (h : g.flat ρ n = true) (p q : Int) :
     g.failsOn ρ n p q = true := by
@@ -779,34 +840,67 @@ theorem Along.flat_fails {g : Along} (h : g.flat ρ n = true) (p q : Int) :
 
 /-- **Why a guard fails at a parameter**: it is false whatever the parameter, or the parameter is
 below its lower bound or above its upper bound. -/
-theorem Along.fails_why {g : Along} (hc : g.c = 0 ∨ g.c = 1 ∨ g.c = -1) {t : Int}
-    (h : g.at ρ n t = false) : g.flat ρ n = true ∨ (∃ L, g.lower = some L ∧ t < L.eval ρ n) ∨
-      ∃ U, g.upper = some U ∧ U.eval ρ n < t := by
-  obtain ⟨rel, c, r⟩ := g
-  simp only at hc
+theorem Along.fails_why {g : Along} {t : Int}
+    (h : g.at ρ n t = false) : g.flat ρ n = true ∨ (∃ L, g.lower ρ n = some L ∧ t < L.eval ρ n) ∨
+      ∃ U, g.upper ρ n = some U ∧ U.eval ρ n < t := by
   unfold Along.at at h
-  rcases hc with rfl | rfl | rfl
+  -- A bound the guard has, from the side its term is on.
+  have low : ∀ L, g.lower ρ n = some L → ¬ L.eval ρ n ≤ t →
+      (∃ L, g.lower ρ n = some L ∧ t < L.eval ρ n) := fun L hL hn => ⟨L, hL, by omega⟩
+  have upp : ∀ U, g.upper ρ n = some U → ¬ t ≤ U.eval ρ n →
+      (∃ U, g.upper ρ n = some U ∧ U.eval ρ n < t) := fun U hU hn => ⟨U, hU, by omega⟩
+  rcases Int.lt_trichotomy g.c 0 with hc | hc | hc
+  · have hL : ∃ L, g.lower ρ n = some L := by unfold Along.lower; rw [if_pos hc]; exact ⟨_, rfl⟩
+    obtain ⟨L, hL⟩ := hL
+    have hs : ∀ t, L.eval ρ n ≤ t ↔ g.c * t + g.r.eval ρ n ≤ 0 := by
+      rcases Along.lower_spec hL with h' | h'
+      · exact h'.2
+      · exact absurd h'.2.1 (by omega)
+    cases hr : g.rel with
+    | le =>
+      rw [hr] at h
+      simp only [Rel.test, decide_eq_false_iff_not] at h
+      exact .inr (.inl (low L hL (mt (hs t).mp h)))
+    | eq =>
+      rw [hr] at h
+      simp only [Rel.test, decide_eq_false_iff_not] at h
+      by_cases hp : g.c * t + g.r.eval ρ n ≤ 0
+      · have hU : ∃ U, g.upper ρ n = some U := by
+          unfold Along.upper
+          rw [if_neg (by omega), if_pos ⟨hr, hc⟩]; exact ⟨_, rfl⟩
+        obtain ⟨U, hU⟩ := hU
+        refine .inr (.inr (upp U hU ?_))
+        rcases Along.upper_spec hU with h' | h'
+        · exact absurd h'.1 (by omega)
+        · exact mt (h'.2.2 t).mp (by omega)
+      · exact .inr (.inl (low L hL (mt (hs t).mp hp)))
   · refine .inl ?_
-    simp only [Int.zero_mul, Int.zero_add] at h
-    simp [Along.flat, h]
-  · cases rel with
+    rw [hc, Int.zero_mul, Int.zero_add] at h
+    simp [Along.flat, hc, h]
+  · have hU : ∃ U, g.upper ρ n = some U := by unfold Along.upper; rw [if_pos hc]; exact ⟨_, rfl⟩
+    obtain ⟨U, hU⟩ := hU
+    have hs : ∀ t, t ≤ U.eval ρ n ↔ g.c * t + g.r.eval ρ n ≤ 0 := by
+      rcases Along.upper_spec hU with h' | h'
+      · exact h'.2
+      · exact absurd h'.2.1 (by omega)
+    cases hr : g.rel with
     | le =>
+      rw [hr] at h
       simp only [Rel.test, decide_eq_false_iff_not] at h
-      exact .inr (.inr ⟨_, rfl, by rw [End.eval_scale]; omega⟩)
+      exact .inr (.inr (upp U hU (mt (hs t).mp h)))
     | eq =>
+      rw [hr] at h
       simp only [Rel.test, decide_eq_false_iff_not] at h
-      by_cases hl : t < -1 * r.eval ρ n
-      · exact .inr (.inl ⟨_, rfl, by rw [End.eval_scale]; exact hl⟩)
-      · exact .inr (.inr ⟨_, rfl, by rw [End.eval_scale]; omega⟩)
-  · cases rel with
-    | le =>
-      simp only [Rel.test, decide_eq_false_iff_not] at h
-      exact .inr (.inl ⟨_, rfl, by omega⟩)
-    | eq =>
-      simp only [Rel.test, decide_eq_false_iff_not] at h
-      by_cases hl : t < r.eval ρ n
-      · exact .inr (.inl ⟨_, rfl, hl⟩)
-      · exact .inr (.inr ⟨_, rfl, by omega⟩)
+      by_cases hp : g.c * t + g.r.eval ρ n ≤ 0
+      · have hL : ∃ L, g.lower ρ n = some L := by
+          unfold Along.lower
+          rw [if_neg (by omega), if_pos ⟨hr, hc⟩]; exact ⟨_, rfl⟩
+        obtain ⟨L, hL⟩ := hL
+        refine .inr (.inl (low L hL ?_))
+        rcases Along.lower_spec hL with h' | h'
+        · exact absurd h'.1 (by omega)
+        · exact mt (h'.2.2 t).mp (by omega)
+      · exact .inr (.inr (upp U hU (mt (hs t).mp hp)))
 
 theorem flat?_some : ∀ {gs : List (Option Along)} {i j : Nat}, flat? ρ n i gs = some j →
     ∃ m g, j = i + m ∧ entry? gs (m + 1) = some (some g) ∧ g.flat ρ n = true
@@ -945,7 +1039,7 @@ cover. -/
 theorem coverAt?_complete {F : Fibre} {gs : List (Option Along)}
     (hne : F.lo.eval ρ n ≤ F.hi.eval ρ n)
     (hall : ∀ t, F.Mem ρ n t →
-      ∃ g : Along, some g ∈ gs ∧ (g.c = 0 ∨ g.c = 1 ∨ g.c = -1) ∧ g.at ρ n t = false) :
+      ∃ g : Along, some g ∈ gs ∧ g.at ρ n t = false) :
     ∃ ps, coverAt? F ρ n gs = some ps := by
   simp only [coverAt?]
   split
@@ -958,21 +1052,21 @@ theorem coverAt?_complete {F : Fibre} {gs : List (Option Along)}
     · rename_i hnl hnu
       -- The tightest lower bound, or the fibre's start, is a parameter of the fibre.
       have why : ∀ t, F.Mem ρ n t →
-          (∃ l, best? ρ n Along.lower 1 1 gs = some l ∧ t < l.2.eval ρ n) ∨
-          ∃ u, best? ρ n Along.upper (-1) 1 gs = some u ∧ u.2.eval ρ n < t := by
+          (∃ l, best? ρ n (Along.lower ρ n) 1 1 gs = some l ∧ t < l.2.eval ρ n) ∨
+          ∃ u, best? ρ n (Along.upper ρ n) (-1) 1 gs = some u ∧ u.2.eval ρ n < t := by
         intro t ht
-        obtain ⟨g, hg, hc, hat⟩ := hall t ht
-        rcases Along.fails_why hc hat with h | ⟨L, hL, hlt⟩ | ⟨U, hU, hlt⟩
+        obtain ⟨g, hg, hat⟩ := hall t ht
+        rcases Along.fails_why hat with h | ⟨L, hL, hlt⟩ | ⟨U, hU, hlt⟩
         · rw [hflat g hg] at h; cases h
         · obtain ⟨b, hb, hle⟩ := best?_tight (ρ := ρ) (n := n) (s := 1) (i := 1) hg hL
           exact .inl ⟨b, hb, by omega⟩
         · obtain ⟨b, hb, hle⟩ := best?_tight (ρ := ρ) (n := n) (s := -1) (i := 1) hg hU
           exact .inr ⟨b, hb, by omega⟩
-      have hU : ∀ u, best? ρ n Along.upper (-1) 1 gs = some u → F.lo.eval ρ n ≤ u.2.eval ρ n := by
+      have hU : ∀ u, best? ρ n (Along.upper ρ n) (-1) 1 gs = some u → F.lo.eval ρ n ≤ u.2.eval ρ n := by
         intro u hu
         rw [hu] at hnu
         simpa [Option.filter] using hnu
-      cases hl : best? ρ n Along.lower 1 1 gs with
+      cases hl : best? ρ n (Along.lower ρ n) 1 1 gs with
       | none =>
         rcases why _ ⟨Int.le_refl _, hne⟩ with ⟨l, h, _⟩ | ⟨u, h, hlt⟩
         · rw [hl] at h; cases h
@@ -1051,7 +1145,7 @@ theorem coverOk_excl {Γ : Ctx} {c : Ty} {ρ : Env Γ} {e : Tm Γ c} {v : Val c}
       obtain ⟨w, -, hd⟩ := Derives.let_iff.mp hd
       obtain ⟨t, a, b, ht, rfl, rfl, hu⟩ :=
         fibre?_represents (fibre?_num (by rw [hF]; exact nofun)) hF hv hd
-      obtain ⟨g, hg, -, hat⟩ := coverAt_spec h ht
+      obtain ⟨g, hg, hat⟩ := coverAt_spec h ht
       obtain ⟨at_, hm, hal⟩ := List.mem_map.mp hg
       have := (along_holds hal hu).mp (leadAtoms_holds hv hd at_ hm)
       rw [hat] at this; cases this
@@ -1100,12 +1194,9 @@ theorem cover?_of_coverOk {Γ : Ctx} {c : Ty} {ρ : Env Γ} {e : Tm Γ c} {v : V
     · cases h
   · cases h
 
-/-- Whether an atom is in the cover's scope at a fibre: its public operands are numbers, and the
-parameter's coefficient is `-1`, `0` or `1`. -/
-def inScope {Γ : Ctx} (F : Fibre) (ρ : Env Γ) (g : Atom (Two Γ)) : Bool :=
-  match along F ρ g with
-  | some l => decide (l.c = 0) || decide (l.c = 1) || decide (l.c = -1)
-  | none => false
+/-- Whether an atom is in the cover's scope at a fibre: its public operands are numbers (step M6.3,
+X4: every coefficient is read). -/
+def inScope {Γ : Ctx} (F : Fibre) (ρ : Env Γ) (g : Atom (Two Γ)) : Bool := (along F ρ g).isSome
 
 theorem exists_of_all_false {α : Type} {p : α → Bool} :
     ∀ {l : List α}, l.all p = false → ∃ x ∈ l, p x = false
@@ -1149,13 +1240,8 @@ theorem cover?_iff {Γ : Ctx} {c : Ty} {ρ : Env Γ} {body : Tm (Two Γ) c} {v :
       cases hal : along F ρ g with
       | none => rw [hal] at h2; cases h2
       | some l =>
-        rw [hal] at h1 h2
-        simp only [Bool.or_eq_true, decide_eq_true_eq] at h2
-        refine ⟨l, List.mem_map.mpr ⟨g, hg, hal⟩, ?_, by simpa using h1⟩
-        rcases h2 with (h | h) | h
-        · exact .inl h
-        · exact .inr (.inl h)
-        · exact .inr (.inr h)
+        rw [hal] at h1
+        exact ⟨l, List.mem_map.mpr ⟨g, hg, hal⟩, by simpa using h1⟩
 
 /-- **No preimage** (X4): the value is below every result. -/
 theorem readTwo_empty {Γ : Ctx} {c : Ty} {ρ : Env Γ} {e : Tm Γ c} {v : Val c} {m : Nat}

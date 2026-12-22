@@ -129,10 +129,12 @@ theorem a1_tableEv {ρ : Valuation} (hρ : oldBounded.dom ρ) (v : Val .nat) :
 /-- The same status at every value request and every absence request (A1 (iv)). -/
 theorem a1_status (req : Request bounded.negQuery.body) (areq : AnyRequest bounded.negQuery.body) :
     (bounded.reply req full).outcome.status =
-      (reply bounded.negChecker oldBounded bounded.negTable req full).outcome.status ∧
+      (reply bounded.negChecker oldBounded bounded.negTable req full
+        (Cleap.Bridge.ValueAnswer.source bounded.negQuery.body)).outcome.status ∧
     (bounded.replyAny areq full).outcome.status =
       (replyAny bounded.negChecker oldBounded bounded.negTable areq full bounded.witness?).outcome.status :=
-  ⟨reply_status_eq _ _ bounded.negQuery oldBounded rfl rfl req full full,
+  ⟨reply_status_eq _ _ bounded.negQuery oldBounded rfl rfl req full full
+    (Cleap.Bridge.ValueAnswer.source bounded.negQuery.body),
    replyAny_status_eq _ _ bounded.negQuery oldBounded rfl rfl areq full full bounded.witness?⟩
 
 /-! ## T2: a malformed root, outside the domain -/
@@ -214,7 +216,7 @@ cuts of the round, beside the outcome: none
 #guard_msgs in
 #logic_neg_show mutLo.reply m31v2 run3
 /--
-info: unanswered: no rule of the table applies (the checker is exact for the table at this input)
+info: has a result: 1, with y = 1 (checked: every guard holds there, and the result is the requested value)
 cuts of the round, beside the outcome: none
 -/
 #guard_msgs in

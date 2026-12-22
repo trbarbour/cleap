@@ -69,6 +69,7 @@ migrated=(
   'Cleap/Source/Recursion.lean' 'Cleap/Source/Checked.lean'
   # Step A5 (doc/TASK-A5.md, Z5): a case refined in its branches, and the step's tests.
   'Cleap/Source/CaseRefine.lean' 'Cleap/Bridge/A5Tests.lean' 'Cleap/Bridge/A6Refine.lean' 'Cleap/Bridge/A6Tests.lean'
+  'Cleap/Bridge/A7Case.lean' 'Cleap/Bridge/A7Rules.lean' 'Cleap/Bridge/A7Tests.lean'
   # The bridge of step S2 (library CleapBridge, doc/TASK-S2.md).
   'Cleap/Bridge/Axioms.lean' 'Cleap/Bridge/Capability.lean' 'Cleap/Bridge/Extract.lean' 'Cleap/Bridge/ExtractTests.lean' 'Cleap/Bridge/ExtractRecTests.lean' 'Cleap/Bridge/CheckedOp.lean' 'Cleap/Bridge/CheckedOps.lean'
   'Cleap/Bridge/Mutants.lean' 'Cleap/Bridge/Paired.lean' 'Cleap/Bridge/SourceTrees.lean'
@@ -152,8 +153,16 @@ migrated=(
   'Cleap/Bridge/M3Client.lean' 'Cleap/Bridge/M3Tests.lean'
   # Step M4 (doc/TASK-M4.md): a result that varies with the public input.
   'Cleap/Bridge/M4Client.lean' 'Cleap/Bridge/M4Tests.lean'
+  # Step G12 (doc/TASK-G12.md): a binding that always fails, the description of the bindings, the claims table.
+  'Cleap/Bridge/G12Agree.lean' 'Cleap/Bridge/G12Bind.lean' 'Cleap/Bridge/G12Bindings.lean'
+  'Cleap/Bridge/G12Claims.lean' 'Cleap/Bridge/G12Read.lean' 'Cleap/Bridge/G12Reason.lean'
+  'Cleap/Bridge/G12Same.lean' 'Cleap/Bridge/G12Table.lean' 'Cleap/Bridge/G12Undef.lean'
+  'Cleap/Bridge/E5Fixtures/ClaimsTable.lean' 'Cleap/Bridge/E5Fixtures/GraphBindings.lean'
   # Step M5 (doc/TASK-M5.md): a sum of two private numbers, excluded by a cover of its fibre.
   'Cleap/Bridge/M5Fibre.lean' 'Cleap/Bridge/M5Client.lean' 'Cleap/Bridge/M5Tests.lean'
+  # Step M6 (doc/TASK-M6.md): a requested value answered with a member or an exclusion.
+  'Cleap/Bridge/M6Member.lean' 'Cleap/Bridge/M6Lines.lean' 'Cleap/Bridge/M6Client.lean'
+  'Cleap/Bridge/M6Tests.lean'
 )
 
 # A new step's modules go into a file of its own, scripts/classical-free/<step>.txt (a path on each line, then any

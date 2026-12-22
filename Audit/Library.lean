@@ -215,6 +215,8 @@ def generatorModules : List Entry := [
 /-- The reusable bridge's modules. -/
 def bridgeModules : List Entry := [
     (`Cleap.Bridge.A6Refine, "a pairing about the refined term, carried back to the original (step A6, Z2)"),
+    (`Cleap.Bridge.A7Case, "the reference forms of a matcher that ignores its predecessor and of three alternatives (step A7)"),
+    (`Cleap.Bridge.A7Rules, "the pairing rules for both, sound and complete (step A7, H1 to H3)"),
     (`Cleap.Bridge.AbsRules, "step A1's rules of absence, indexed by certificate; reusable since step R2.6"),
     (`Cleap.Bridge.AbsSearch, "the admissible certificates and the search by root of step R2 (B3-B6, C1, C2)"),
     (`Cleap.Bridge.AddRefRec, "the provider of the addition's derived lemma `Cleap.Std.add.toRef_rec` (step E13.1)"),
@@ -232,6 +234,12 @@ def bridgeModules : List Entry := [
     (`Cleap.Bridge.Extract, ""),
     (`Cleap.Bridge.Faithful, ""),
     (`Cleap.Bridge.FaithfulProd, ""),
+    (`Cleap.Bridge.G12Agree, "the joint route realises the description of the bindings, and the graphs of the two routes agree (step G12.3)"),
+    (`Cleap.Bridge.G12Bind, "one description of a query's private bindings, as data, and what it states (step G12.3)"),
+    (`Cleap.Bridge.G12Bindings, "the request `#logic_graph_bindings`: the description with its proof (step G12.3)"),
+    (`Cleap.Bridge.G12Claims, "the request `#logic_claims_table`: which kind of query gets which claims (step G12.4)"),
+    (`Cleap.Bridge.G12Read, "the readable graph: a binding that always fails, a branch in the body (steps G12.1, G12.2)"),
+    (`Cleap.Bridge.G12Reason, "why a query has no readable graph, as a list of reasons (step G12)"),
     (`Cleap.Bridge.Graph, ""),
     (`Cleap.Bridge.GraphDecide, "the request `#logic_graph_decide`: a point of a graph decided from its readable theorem (step G10.2)"),
     (`Cleap.Bridge.GraphGen, "the generator commands `#logic_graph`, `#logic_graph_sound`, `#logic_graph_covers` (steps G1.3, G2); imports the bridge"),

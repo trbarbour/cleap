@@ -1110,22 +1110,66 @@ structure Witness {Γ : Ctx} {a : Ty} (body : Tm Γ a) (input : Inp Γ) where
   total : Total v
   mem : Derives (Inp.env input) body v
 
+/-- The selection law that made a witness (step M6.4, X5): for one private unknown, or for two that no
+guard relates (`Cleap.Bridge.WitnessLaw.law`). -/
+inductive SelectionLaw where
+  | oneUnknown
+  | twoUnknowns
+  deriving DecidableEq, Repr
+
 /-- Where a positive reply's witness came from (Q5; step R4, S9): supplied with the request, or
-generated from a source-level selection law (`Cleap.Bridge.WitnessLaw`). A witness found by a round
+generated from a source-level selection law (`Cleap.Bridge.WitnessLaw`), named by the witness itself
+(step M6.4, X5). A witness found by a round
 would carry its representation in that round; no round finds one yet, and eventual coverage is
 never a provenance. -/
 inductive Provenance where
   | supplied
-  | generated
+  | generated (law : SelectionLaw := .oneUnknown)
   deriving DecidableEq, Repr
 
+/-- **A generated witness**: a checked witness with the law that made it (step M6.4, X5). -/
+structure GenWitness {Γ : Ctx} {a : Ty} (body : Tm Γ a) (input : Inp Γ) extends Witness body input where
+  law : SelectionLaw
+
 /-- **A source of generated witnesses** for a body (step R4, S8): at each input, a checked witness
-or nothing. -/
+with its law, or nothing. -/
 abbrev WitnessSource {Γ : Ctx} {a : Ty} (body : Tm Γ a) : Type :=
-  (input : Inp Γ) → Option (Witness body input)
+  (input : Inp Γ) → Option (GenWitness body input)
 
 /-- The source that generates nothing (the default: only supplied witnesses). -/
 def WitnessSource.none {Γ : Ctx} {a : Ty} {body : Tm Γ a} : WitnessSource body := fun _ => Option.none
+
+/-! ### A member for a requested value (step M6.1, X1) -/
+
+/-- **The value reached with given private unknowns** (step M6.1): the unknowns, outermost binder
+first, are the numbers of the leading `let x := free` binders, and the rest derives the value. -/
+def Reaches : (us : List Nat) → {Γ : Ctx} → {a : Ty} → Env Γ → Tm Γ a → Val a → Prop
+  | [], _, _, ρ, e, v => Derives ρ e v
+  | u :: us, _, _, ρ, .let_ (a := .nat) .free body, v => Reaches us (.cons (.ofNat u) ρ) body v
+  | _ :: _, _, _, _, _, _ => False
+
+/-- A value reached with some unknowns is a result. -/
+theorem Reaches.derives {us : List Nat} {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {v : Val a} :
+    Reaches us ρ e v → Derives ρ e v := by
+  fun_induction Reaches us ρ e v with
+  | case1 => exact id
+  | case2 _ _ _ _ _ ih => exact fun h => .let_ .free (ih h)
+  | case3 => exact False.elim
+
+/-- **A member of a value's preimages** (step M6.1, X1): the private unknowns as numbers, with the
+derivation of the value there. Evidence that the value is a result. -/
+structure Member {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) (v : Val a) where
+  unknowns : List Nat
+  reach : Reaches unknowns ρ e v
+
+/-- **A source of members** for a body: at each input and value, a member or nothing. Nothing says
+nothing about the value. -/
+abbrev MemberSource {Γ : Ctx} {a : Ty} (body : Tm Γ a) : Type :=
+  (input : Inp Γ) → (v : Val a) → Option (Member (Inp.env input) body v)
+
+/-- The source that finds no member (the default). -/
+def MemberSource.none {Γ : Ctx} {a : Ty} {body : Tm Γ a} : MemberSource body :=
+  fun _ _ => Option.none
 
 /-- **The absence request** (step R3, Q1): is there any total output at `input`? It has no output
 field; it may carry a witness (Q5), checked by its type. -/
@@ -1306,6 +1350,10 @@ structure Explained (ρ : Valuation) where
   all_exact : req.listAll = true → ck.listExact tbl (Inp.env req.input) q.body req.v = true → ∀ r,
     r ∈ all.map L.root ↔ r ∈ tbl.names ∧ ∃ c, L.root c = r ∧ L.Adm c (Inp.env req.input) q.body req.v
   explains : Explains ck q tbl req know tree ρ reply
+  /-- **A member** (step M6.1, X1): private unknowns at which the requested value is the result. It is
+  independent of the table's rules, so it stands beside a conclusion about them
+  (`replyAt_member`: then the conclusion certifies and excludes nothing). -/
+  member : Option (Member (Inp.env req.input) q.body req.v) := none
 
 /-- **The outcome of a value request**: the shell at its payload `Explained`. -/
 abbrev Outcome : Type := OutcomeG q req.input (Explained ck q tbl req)
@@ -1341,7 +1389,7 @@ theorem listing_exact (ha : req.listAll = true)
 the table checker returns a tree; else, with exact knowledge, the direct refutation if supplied
 (labelled `excluded`, no rule applies) or "no rule applies"; with knowledge not supplied, the direct
 refutation if supplied ("output excluded, rule applicability unknown") or "no certificate found". -/
-def replyAt (ρ : Valuation) (hin : q.env 0 ρ = Inp.env req.input) : Explained ck q tbl req ρ :=
+def replyRules (ρ : Valuation) (hin : q.env 0 ρ = Inp.env req.input) : Explained ck q tbl req ρ :=
   match h : ck.check tbl (Inp.env req.input) q.body req.v with
   | some c =>
     { reply := .certified ⟨L.root c, (ck.sound h).1⟩ req.obs
@@ -1397,11 +1445,20 @@ def replyAt (ρ : Valuation) (hin : q.env 0 ρ = Inp.env req.input) : Explained 
           all_exact := listing_exact ck q tbl req
           explains := ⟨rfl, h⟩ }
 
-/-- **The reply** to a value request from one run (P5): the shell (`replyG`) at `replyAt`. -/
+/-- **The reply at a valuation**: the source's member beside the rules' conclusion (`replyRules`). The
+member is a separate field, so reading it runs no rule search (step M6.1, X1: the decision that gives
+the member comes first). -/
+def replyAt (ρ : Valuation) (hin : q.env 0 ρ = Inp.env req.input) (gen : MemberSource q.body := .none) :
+    Explained ck q tbl req ρ :=
+  { replyRules ck q tbl req ρ hin with member := gen req.input req.v }
+
+/-- **The reply** to a value request from one run (P5): the shell (`replyG`) at `replyAt`, with an
+explicit source of members (none by default). -/
 def reply {α β : Type} [KicsLean.NonDet α] [KicsLean.Normalize α] [KicsLean.Semantics α β]
     [KicsLean.Simulates α β] [KicsLean.TermTyping α β] [KicsLean.BranchTerm α β]
-    {P : Program α} (rep : RunReport q.S P) : Answer ck q tbl req β rep :=
-  replyG q req.input (Explained ck q tbl req) (replyAt ck q tbl req) rep
+    {P : Program α} (rep : RunReport q.S P) (gen : MemberSource q.body := .none) :
+    Answer ck q tbl req β rep :=
+  replyG q req.input (Explained ck q tbl req) (fun ρ hin => replyAt ck q tbl req ρ hin gen) rep
 
 end Answer
 
@@ -1447,6 +1504,19 @@ theorem noCertificate_true {know tree} (hex : Explains ck q tbl req know tree ρ
     know = .notSupplied ∧ ck.check tbl (Inp.env req.input) q.body req.v = none :=
   hex
 
+/-- **A member is never beside an exclusion** (step M6.1): where an explained reply carries a member,
+its conclusion is `unanswered`: neither certified nor excluded. -/
+theorem Explained.member_unanswered (r : Explained ck q tbl req ρ)
+    (hin : q.env 0 ρ = Inp.env req.input) {m : Member (Inp.env req.input) q.body req.v}
+    (_ : r.member = some m) : ∃ why, r.reply = .unanswered why := by
+  have hd : Derives (q.env 0 ρ) q.body req.v := by rw [hin]; exact m.reach.derives
+  have hg : (q.spec L tbl).graph ρ req.v := ⟨req.obs, hd⟩
+  cases hr : r.reply with
+  | certified n hv h =>
+    exact ((q.spec L tbl).negEv_excl ρ req.v hv ((q.rules L tbl).sound n ρ req.v h) hg).elim
+  | excluded hv hn => exact (hn hg).elim
+  | unanswered why => exact ⟨why, rfl⟩
+
 end A3
 
 
@@ -1485,6 +1555,9 @@ def noRefutationNote : String :=
 the checked tree and, on request, all trees (B4), labelled by the listing's exactness. Where the
 checker is not exact here, the reply names the searches inexact at this input (step A5, Z2). -/
 inductive Status (C R : Type) where
+  /-- The value is a result, with a member of its preimages: the value, and the private unknowns,
+  outermost binder first (step M6.1, X1). -/
+  | hasResult (v : Nat) (unknowns : List Nat)
   | certified (tree : C) (all : Listing C)
   | excluded
   | excludedUnknown (gaps : Gaps R)
@@ -1556,8 +1629,8 @@ def listingOf {C R : Type} [DecidableEq R] (root : C → R) (asked exact : Bool)
   let one := firstPerRoot root [] all
   if asked then (if exact then .exact one else .inexact one) else .notAsked
 
-/-- The status of a value reply. -/
-def Explained.status {ρ : Valuation} (r : Explained ck q tbl req ρ) : Status L.Cert L.Root :=
+/-- The status of the rules' conclusion. -/
+def Explained.ruleStatus {ρ : Valuation} (r : Explained ck q tbl req ρ) : Status L.Cert L.Root :=
   let g : Gaps L.Root := ⟨ck.name, ck.gaps tbl (Inp.env req.input) q.body req.v⟩
   match r.reply, r.tree, r.know with
   | .certified _ _ _, some c, _ => .certified c (listingOf L.root req.listAll (ck.listExact tbl (Inp.env req.input) q.body req.v) r.all)
@@ -1566,6 +1639,13 @@ def Explained.status {ρ : Valuation} (r : Explained ck q tbl req ρ) : Status L
   | .excluded _ _, _, .notSupplied => .excludedUnknown g
   | .unanswered (.noRule _), _, _ => .noRule
   | .unanswered .noCertificate, _, _ => .noCertificate g
+
+/-- **The status of a value reply**: a member where there is one (step M6.1, X1: read first, so the
+rules are not searched), else the rules' conclusion. -/
+def Explained.status {ρ : Valuation} (r : Explained ck q tbl req ρ) : Status L.Cert L.Root :=
+  match r.member with
+  | some m => .hasResult (req.v.num?.getD 0) m.unknowns
+  | none => r.ruleStatus
 
 instance : HasStatus (Explained ck q tbl req) (Status L.Cert L.Root) where
   status r := r.status
@@ -1576,9 +1656,22 @@ instance : HasStatus (Explained ck q tbl req) (Status L.Cert L.Root) where
 def libraryUses (L : RuleLib) (names : List L.Root) (c : L.Cert) : List L.Root :=
   ((L.roots c).drop 1).filter (· ∉ names) |>.eraseDups
 
+/-- The text of private unknowns with their numbers, by the names given (outermost binder first). -/
+def unknownsText (names : List String) (us : List Nat) : String :=
+  let one (p : Nat × Nat) : String := s!"{names[p.2]?.getD s!"unknown {p.2 + 1}"} = {p.1}"
+  match (us.zipIdx.map one).reverse with
+  | [] => ""
+  | [x] => s!", with {x}"
+  | x :: xs => s!", with {", ".intercalate xs.reverse} and {x}"
+
 /-- **The text of a status** (B9: a certified reply is worded from its scheme's scope; B3: library
-rules used in a subproof are named). -/
-def Status.render (L : RuleLib) (names : List L.Root) : Status L.Cert L.Root → String
+rules used in a subproof are named; step M6.4, X5: a member is worded by its unknowns, named by
+`privs`, outermost binder first). -/
+def Status.render (L : RuleLib) (names : List L.Root) (st : Status L.Cert L.Root)
+    (privs : List String := []) : String :=
+  match st with
+  | .hasResult v us => s!"has a result: {v}{unknownsText privs us} (checked: every guard holds there, \
+      and the result is the requested value)"
   | .certified c all =>
     let r := L.root c
     let what := match L.scope r with
@@ -1680,7 +1773,7 @@ def replyAnyAt (ρ : Valuation) (gen : WitnessSource q.body := .none) : AnyExpla
   | some w => .hasResult w .supplied
   | none =>
     match gen req.input with
-    | some w => .hasResult w .generated
+    | some w => .hasResult w.toWitness (.generated w.law)
     | none =>
     match h : ck.absent tbl (Inp.env req.input) q.body with
     | some c => .absent ⟨c, (ck.absent_sound h).1, (ck.absent_sound h).2.1, (ck.absent_sound h).2.2⟩
@@ -1837,7 +1930,8 @@ def AnyStatus.render {V : Type} (L : RuleLib) (names : List L.Root) (text : V �
       s!"; uses library rules not enabled at the root: {", ".intercalate (uses.map L.label)} (a table selects roots; subproofs come from the library)"
     s!"certified: no result at this input, by the rule {L.label (L.root c)} (tree {L.text c}; every total output excluded){usesTxt}"
   | .hasResult v .supplied => s!"has a result: {text v} (a supplied witness, checked: a total value derived at the input)"
-  | .hasResult v .generated => s!"has a result: {text v} (a witness generated from the source's selection law: the result at the lower endpoint of the private unknown's interval; checked: a total value derived at the input)"
+  | .hasResult v (.generated .oneUnknown) => s!"has a result: {text v} (a witness generated from the source's selection law: the result at the lower endpoint of the private unknown's interval; checked: a total value derived at the input)"
+  | .hasResult v (.generated .twoUnknowns) => s!"has a result: {text v} (a witness generated from the lower endpoints of the private intervals; checked: a total value derived at the input)"
   | .noRule => "unanswered: no rule of scope \"no result\" in the table applies (the absence search is exact for the table at this input)"
   | .noCertificate g => s!"unanswered: no certificate of absence found (the absence search returned nothing; its knowledge of the table is not supplied)\n{g.render L.label}; {noRefutationNote}"
   | .unattainable => "unattainable: no valuation of the domain has this input"
@@ -1897,9 +1991,9 @@ checker, the table, the input's environment, the body and the request (`statusAt
 and of whether the representation has B10's capability. So the single-number route on the general
 one (step R4.2) changes no reply. -/
 
-/-- The status of a value reply, as a function of the checker, the table, the input's environment,
-the body and the request's fields. -/
-def statusAt {Γ : Ctx} {a : Ty} {L : RuleLib} (ck : TableChecker L) (tbl : Table L.Root)
+/-- The status of the rules' conclusion, as a function of the checker, the table, the input's
+environment, the body and the request's fields. -/
+def ruleStatusAt {Γ : Ctx} {a : Ty} {L : RuleLib} (ck : TableChecker L) (tbl : Table L.Root)
     (e : Env Γ) (body : Tm Γ a) (v : Val a) (direct listAll : Bool) : Status L.Cert L.Root :=
   match ck.check tbl e body v with
   | some c => .certified c (listingOf L.root listAll (ck.listExact tbl e body v) (if listAll then ck.listAll tbl e body v else []))
@@ -1908,29 +2002,52 @@ def statusAt {Γ : Ctx} {a : Ty} {L : RuleLib} (ck : TableChecker L) (tbl : Tabl
     else (if direct then .excludedUnknown ⟨ck.name, ck.gaps tbl e body v⟩
       else .noCertificate ⟨ck.name, ck.gaps tbl e body v⟩)
 
-theorem replyAt_status {Γ : Ctx} {a : Ty} {L : RuleLib} (ck : TableChecker L) (q : NegQuery Γ a)
+theorem replyRules_status {Γ : Ctx} {a : Ty} {L : RuleLib} (ck : TableChecker L) (q : NegQuery Γ a)
     (tbl : Table L.Root) (req : Request q.body) (ρ : Valuation) (hin : q.env 0 ρ = Inp.env req.input) :
-    (replyAt ck q tbl req ρ hin).status =
-      statusAt ck tbl (Inp.env req.input) q.body req.v req.direct.isSome req.listAll := by
-  unfold replyAt statusAt
+    (replyRules ck q tbl req ρ hin).ruleStatus =
+      ruleStatusAt ck tbl (Inp.env req.input) q.body req.v req.direct.isSome req.listAll := by
+  unfold replyRules ruleStatusAt
   split
   · rename_i c hc
-    simp only [Explained.status, listing, hc]
+    simp only [Explained.ruleStatus, listing, hc]
   · rename_i hc
     simp only [hc]
     split
     · split <;> rename_i hd <;> simp only [if_true, hd, Option.isSome] <;> rfl
     · split <;> rename_i hd <;> simp only [hd, Option.isSome] <;> rfl
 
+/-- The status of a value reply, from the member's unknowns if there is one and the rest as in
+`ruleStatusAt`. -/
+def statusAt {Γ : Ctx} {a : Ty} {L : RuleLib} (ck : TableChecker L) (tbl : Table L.Root)
+    (e : Env Γ) (body : Tm Γ a) (v : Val a) (direct listAll : Bool) (m : Option (List Nat)) :
+    Status L.Cert L.Root :=
+  match m with
+  | some us => .hasResult (v.num?.getD 0) us
+  | none => ruleStatusAt ck tbl e body v direct listAll
+
+theorem replyAt_status {Γ : Ctx} {a : Ty} {L : RuleLib} (ck : TableChecker L) (q : NegQuery Γ a)
+    (tbl : Table L.Root) (req : Request q.body) (ρ : Valuation) (hin : q.env 0 ρ = Inp.env req.input)
+    (gen : MemberSource q.body) :
+    (replyAt ck q tbl req ρ hin gen).status =
+      statusAt ck tbl (Inp.env req.input) q.body req.v req.direct.isSome req.listAll
+        ((gen req.input req.v).map (·.unknowns)) := by
+  unfold Explained.status statusAt
+  show (match gen req.input req.v with
+    | some m => Status.hasResult (req.v.num?.getD 0) m.unknowns
+    | none => (replyRules ck q tbl req ρ hin).ruleStatus) = _
+  cases gen req.input req.v with
+  | some m => rfl
+  | none => exact replyRules_status ck q tbl req ρ hin
+
 /-- The status of an absence reply, as a function of the checker, the table, the input's
 environment, the body and the supplied witness's value. -/
 def anyStatusAt {Γ : Ctx} {a : Ty} {L : RuleLib} (ck : TableChecker L) (tbl : Table L.Root)
-    (e : Env Γ) (body : Tm Γ a) (w g : Option (Val a)) : AnyStatus L.Cert L.Root (Val a) :=
+    (e : Env Γ) (body : Tm Γ a) (w : Option (Val a)) (g : Option (SelectionLaw × Val a)) : AnyStatus L.Cert L.Root (Val a) :=
   match w with
   | some v => .hasResult v .supplied
   | none =>
     match g with
-    | some v => .hasResult v .generated
+    | some (l, v) => .hasResult v (.generated l)
     | none =>
     match ck.absent tbl e body with
     | some c => .absent c
@@ -1941,7 +2058,7 @@ theorem replyAnyAt_status {Γ : Ctx} {a : Ty} {L : RuleLib} (ck : TableChecker L
     (tbl : Table L.Root) (req : AnyRequest q.body) (ρ : Valuation) (gen : WitnessSource q.body) :
     (replyAnyAt ck q tbl req ρ gen).status =
       anyStatusAt ck tbl (Inp.env req.input) q.body (req.witness.map (·.v))
-        ((gen req.input).map (·.v)) := by
+        ((gen req.input).map fun w => (w.law, w.v)) := by
   unfold replyAnyAt anyStatusAt
   split
   · rename_i w hw; simp only [hw, Option.map_some, AnyExplained.status]
@@ -1967,9 +2084,10 @@ variable {Γ : Ctx} {a : Ty} {L : RuleLib} (ck : TableChecker L) (tbl : Table L.
 
 /-- **A1 (iv), value requests**: two queries over one body, both with or both without B10's
 capability, give equal statuses at every request and any two runs. -/
-theorem reply_status_eq (hx : q.exhaustive.isSome = q'.exhaustive.isSome) (req : Request q.body) (rep : RunReport q.S P) (rep' : RunReport q'.S P') :
-    (reply ck q tbl req (β := β) rep).outcome.status =
-      (reply ck q' tbl (h ▸ req) (β := β) rep').outcome.status := by
+theorem reply_status_eq (hx : q.exhaustive.isSome = q'.exhaustive.isSome) (req : Request q.body) (rep : RunReport q.S P) (rep' : RunReport q'.S P')
+    (gen : MemberSource q.body := .none) :
+    (reply ck q tbl req (β := β) rep gen).outcome.status =
+      (reply ck q' tbl (h ▸ req) (β := β) rep' (h ▸ gen)).outcome.status := by
   obtain ⟨S', X', env', er', body', canon', cd', ce', ex'⟩ := q'
   dsimp only at h hx rep' ⊢
   subst h

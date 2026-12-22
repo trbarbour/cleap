@@ -365,6 +365,12 @@ where
     let m? ← sk.bindM fun s => matchMatcherApp? s
     let m? := m?.filter fun m => m.discrs.size == 1 && m.alts.size == 2
     let (ps, _) ← rec sc (m?.map (·.discrs[0]!)) s
+    -- A match that inspects the predecessor (step A7) lends no names: the source has two cases.
+    let m? ← m?.filterM fun m => do
+      let some (_, cs) ← Cleap.Bridge.Extract.natCtors? (← inferType m.discrs[0]!) | return true
+      withLocalDeclD `p (← inferType m.discrs[0]!) fun p => do
+        let r? ← Cleap.Bridge.Extract.altWith m #[mkApp (mkConst cs) p]
+        return r?.any (·.2 == #[p])
     let some m := m? | do
       let x := fresh "n" sc
       let (ez, _) ← rec sc none z

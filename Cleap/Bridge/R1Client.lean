@@ -129,6 +129,7 @@ theorem t4_excluded : (qa.reply req28d round1).outcome.status = .excluded := by 
 
 /--
 info: unanswered: no rule of the table applies (the checker is exact for the table at this input)
+reason: undecided: the requested value is not a number, so its preimages are not read
 cuts of the round, beside the outcome: none
 -/
 #guard_msgs in

@@ -1,6 +1,7 @@
 import Cleap.Meta.PairTarget
 import Cleap.Bridge.A6Refine
 import Cleap.Bridge.CaseRec
+import Cleap.Bridge.A7Rules
 import Cleap.Bridge.PairRouteAt
 import Cleap.Bridge.NoAtomRules
 import Cleap.Bridge.CoverJoint
@@ -38,6 +39,8 @@ is unified with the goal, and its premises become the next goals.
 | `caseNat s z f`, no recursion inside | `Cmp.toF` at fuel 1 of `Cmp.case` | `Snd.case` |
 | `caseNat s z f`, recursion in a branch, `s`'s target fuel-free | `CaseRec.CmpF.caseF` (step V6.4) | `Snd.case` |
 | `caseNat s z f`, `s`'s target depends on the fuel | `CaseRec.CmpF.caseRec`, each premise generated (step V7.1) | `Snd.case` |
+| `caseNat s z f`, `f` does not read the predecessor, no recursion inside | `A7Rules.Cmp.caseSkip` (step A7) | `A7Rules.Snd.caseSkip` |
+| `caseNat s z f` with `f` a case on the predecessor, one match in the program | `A7Rules.Cmp.caseThree`, `CmpF.caseThree` (step A7) | `A7Rules.Snd.caseThree` |
 
 Inside `Cmp` (a scrutinee, a case): `Cmp.var`, `nzero`, `failed`, `succ`, `free`, `choice`,
 `atom`, `PairRoute.Cmp.letVar`, `PairGenRules.Cmp.letC`, `PairGenRules.Cmp.letDrop`, `PairGenRules.Cmp.caseC`.
@@ -192,6 +195,7 @@ partial def solveSupp (log : RuleLog) (g : MVarId) : MetaM Unit := g.withContext
     | some ``Cleap.choice2 => pure ``Cleap.Bridge.PairGenRules.Supp.choice2
     | some ``Cleap.Bridge.PairRec.recL => pure ``Cleap.Bridge.PairRec.Supp.recL
     | some ``Cleap.Bridge.PVal.caseL => pure ``Cleap.Bridge.PairComplete.Supp.caseL
+    | some ``Cleap.Bridge.A7Case.caseV => pure ``Cleap.Bridge.A7Rules.Supp.caseV
     | some ``KicsLean.ensure.L =>
       if (← whnfR t'.getAppArgs[t'.getAppNumArgs - 2]!).isAppOf ``KicsLean.linAtom then
         pure ``Cleap.Bridge.PairGenRules.Supp.ensureL_linAtom
@@ -218,6 +222,7 @@ partial def solveApprox (log : RuleLog) (g : MVarId) : MetaM Unit := g.withConte
     | some ``KicsLean.N.L.succ => pure ``KicsLean.N.L.Approx.succ
     | some ``Cleap.Bridge.PairRec.recL => pure ``Cleap.Bridge.PairGenRules.recL_mono_all
     | some ``Cleap.Bridge.PVal.caseL => pure ``Cleap.Bridge.CaseRec.caseL_mono_all
+    | some ``Cleap.Bridge.A7Case.caseV => pure ``Cleap.Bridge.A7Rules.caseV_mono_all
     | some ``Cleap.choice2 => pure ``Cleap.choice2_mono
     | some ``KicsLean.ensure.L =>
       if (← whnfR a'.getAppArgs[a'.getAppNumArgs - 2]!).isAppOf ``KicsLean.linAtom then
@@ -350,6 +355,29 @@ def fuelFree (gen : Gen) (path : Path) (e : Expr) (τ : List Expr) : MetaM (Opti
     let t ← instantiateMVars (← tgt gen.roots false path e τ j)
     return if t.containsFVar j.fvarId! then none else some t
 
+/-- Whether the successor branch `f` of a case does not read its predecessor (step A7, Z1). -/
+def ignoresPred (f : Expr) : MetaM Bool := do
+  let r ← withTransparency .all (whnf (← mkAppM ``Cleap.Source.Tm.readsIdx #[f, mkNatLit 0]))
+  return r.isConstOf ``false
+
+/-- `Demandless f` for a branch that does not read its variable. -/
+def solveUnread (log : RuleLog) (g : MVarId) : MetaM Unit := do
+  let gs ← applyRule log g ``Cleap.Bridge.A7Rules.Demandless.of_unread []
+  let g ← argGoal gs `h
+  g.withContext do g.assign (← mkEqRefl (mkConst ``false))
+
+/-- `Needs x f` for the successor branch of a match of three alternatives: a case on `x` below
+`let`s (`innerCase?`). -/
+partial def solveNeeds (log : RuleLog) (g : MVarId) : MetaM Unit := g.withContext do
+  let ty ← instantiateMVars (← g.getType)
+  if (← viewTm ty.appArg!).1 == ``Cleap.Source.Tm.let_ then
+    solveNeeds log (← argGoal (← applyRule log g ``Cleap.Bridge.A7Rules.Needs.let_ []) `h)
+  else discard <| applyRule log g ``Cleap.Bridge.A7Rules.Needs.case []
+
+/-- The fuel at which a case with no recursion inside is complete: one level for each hole a matcher
+narrows, so two when the program has a match of three alternatives. -/
+def Gen.caseFuel (gen : Gen) : Nat := if gen.roots.three.isEmpty then 1 else 2
+
 /-- The arguments of a `CmpF`, `Cmp` or `Snd` goal. -/
 def goalArgs (g : MVarId) (c : Name) (k : Nat) : MetaM (Array Expr) := do
   let ty ← instantiateMVars (← g.getType)
@@ -406,9 +434,35 @@ partial def emitCmp (gen : Gen) (path : Path) (m : Nat) (g : MVarId) : MetaM Uni
       solveSide log (← argGoal gs `hs)
       emitCmp gen (1 :: path) m (← argGoal gs `h₂)
   | ``Cleap.Source.Tm.caseNat =>
-    unless m ≥ 1 do refuse m!"internal: a case at fuel 0"
+    unless m ≥ gen.caseFuel do refuse m!"internal: a case at fuel {m}"
+    if gen.roots.isInner path then
+      match ← knownAt path eargs[2]! τ with
+      | none =>
+        let gs ← applyRule log g ``Cleap.Bridge.A7Rules.Cmp.knownZero []
+        solveRfl (← argGoal gs `hx)
+        return ← emitCmp gen (1 :: path) m (← argGoal gs `ha)
+      | some w =>
+        let gs ← applyRule log g ``Cleap.Bridge.A7Rules.Cmp.knownSucc [(`w, w)]
+        solveRfl (← argGoal gs `hx)
+        return ← emitCmp gen (2 :: path) m (← argGoal gs `hb)
+    let X ← rootsUnder gen eargs[2]! (0 :: path)
+    if gen.roots.isThree path then
+      let gs ← applyRule log g ``Cleap.Bridge.A7Rules.Cmp.caseThree [(`X, X), (`n, mkNatLit (m - 2))]
+      emitCmp gen (0 :: path) m (← argGoal gs `hs)
+      solveSide log (← argGoal gs `hts)
+      emitCmp gen (1 :: path) m (← argGoal gs `hz)
+      solveNeeds log (← argGoal gs `hd)
+      emitCmp gen (2 :: path) m (← argGoal gs `ha)
+      return ← emitCmp gen (2 :: path) m (← (← argGoal gs `hb).intro1).2
+    if ← ignoresPred eargs[4]! then
+      let gs ← applyRule log g ``Cleap.Bridge.A7Rules.Cmp.caseSkip [(`X, X), (`n, mkNatLit (m - 1))]
+      emitCmp gen (0 :: path) m (← argGoal gs `hs)
+      solveSide log (← argGoal gs `hts)
+      emitCmp gen (1 :: path) m (← argGoal gs `hz)
+      solveUnread log (← argGoal gs `hd)
+      return ← emitCmp gen (2 :: path) m (← argGoal gs `hf)
     let gs ← applyRule log g ``Cleap.Bridge.PairGenRules.Cmp.caseC
-      [(`X, ← rootsUnder gen eargs[2]! (0 :: path)), (`n, mkNatLit (m - 1))]
+      [(`X, X), (`n, mkNatLit (m - 1))]
     emitCmp gen (0 :: path) m (← argGoal gs `hs)
     solveSide log (← argGoal gs `hts)
     emitCmp gen (1 :: path) m (← argGoal gs `hz)
@@ -494,7 +548,19 @@ partial def emitCmpF (gen : Gen) (path : Path) (g : MVarId) : MetaM Unit := g.wi
     solveSide log (← argGoal gs `hfs)
     solveSide log (← argGoal gs `hfm)
   | ``Cleap.Source.Tm.caseNat =>
+    if gen.roots.isInner path then
+      match ← knownAt path eargs[2]! τ with
+      | none =>
+        let gs ← applyRule log g ``Cleap.Bridge.A7Rules.CmpF.knownZero []
+        solveRfl (← argGoal gs `hx)
+        return ← emitCmpF gen (1 :: path) (← argGoal gs `ha)
+      | some w =>
+        let gs ← applyRule log g ``Cleap.Bridge.A7Rules.CmpF.knownSucc [(`w, w)]
+        solveRfl (← argGoal gs `hx)
+        return ← emitCmpF gen (2 :: path) (← argGoal gs `hb)
     if ← hasRec e then
+      if gen.roots.isThree path then return ← emitThreeF gen path τ eargs g
+      if ← ignoresPred eargs[4]! then return ← emitSkipF gen path τ eargs g
       -- A case whose branches or scrutinee recur: the branches are paired over families. The
       -- dispatch (step V7, W1) is on whether the scrutinee's family depends on the fuel.
       let s := eargs[2]!
@@ -541,9 +607,47 @@ partial def emitCmpF (gen : Gen) (path : Path) (g : MVarId) : MetaM Unit := g.wi
       emitCmpF gen (2 :: path) hf
       solveSide log (← argGoal gs `hfm)
       return
-    let gs ← applyRule log g ``Cleap.Bridge.PairCompleteF.Cmp.toF [(`n, mkNatLit 1)]
-    emitCmp gen path 1 (← argGoal gs `h)
+    let gs ← applyRule log g ``Cleap.Bridge.PairCompleteF.Cmp.toF [(`n, mkNatLit gen.caseFuel)]
+    emitCmp gen path gen.caseFuel (← argGoal gs `h)
   | _ => refuse m!"the source construct `{c}` at {toString path}: not in V4's table"
+
+/-- **A case that ignores its predecessor, with a recursion inside** (step A7, H1). -/
+partial def emitSkipF (gen : Gen) (path : Path) (τ : List Expr) (eargs : Array Expr) (g : MVarId) :
+    MetaM Unit := g.withContext do
+  let log := gen.log
+  let fam (f : Expr → MetaM Expr) : MetaM Expr :=
+    withLocalDeclD `j (mkConst ``Nat) fun j => do mkLambdaFVars #[j] (← f j)
+  let TS ← fam (tgt gen.roots false (0 :: path) eargs[2]! τ ·)
+  let TZ ← fam (tgt gen.roots false (1 :: path) eargs[3]! τ ·)
+  let TF ← fam (tgt gen.roots false (2 :: path) eargs[4]! (mkConst ``KicsLean.N.L.cut :: τ) ·)
+  let gs ← applyRule log g ``Cleap.Bridge.A7Rules.CmpF.caseSkip
+    [(`X, ← rootsUnder gen eargs[2]! (0 :: path)), (`TS, TS), (`TZ, TZ), (`TF, TF)]
+  emitCmpF gen (0 :: path) (← argGoal gs `hs)
+  emitCmpF gen (1 :: path) (← argGoal gs `hz)
+  solveUnread log (← argGoal gs `hd)
+  emitCmpF gen (2 :: path) (← argGoal gs `hf)
+  for h in [`hsm, `hts, `hzm, `hfm] do solveSide log (← argGoal gs h)
+
+/-- **A match of three alternatives with a recursion inside** (step A7, H3): `CmpF.caseThree`, over
+the families of the scrutinee, the zero branch and the two known predecessors. -/
+partial def emitThreeF (gen : Gen) (path : Path) (τ : List Expr) (eargs : Array Expr) (g : MVarId) :
+    MetaM Unit := g.withContext do
+  let log := gen.log
+  let fam (f : Expr → MetaM Expr) : MetaM Expr :=
+    withLocalDeclD `j (mkConst ``Nat) fun j => do mkLambdaFVars #[j] (← f j)
+  let TS ← fam (tgt gen.roots false (0 :: path) eargs[2]! τ ·)
+  let TZ ← fam (tgt gen.roots false (1 :: path) eargs[3]! τ ·)
+  let TA ← fam (tgt gen.roots false (2 :: path) eargs[4]! (mkConst ``KicsLean.N.L.zero :: τ) ·)
+  let TB ← fam fun j => withLocalDeclD `w refTy fun w => do
+    mkLambdaFVars #[w] (← tgt gen.roots false (2 :: path) eargs[4]! (mkApp (mkConst ``KicsLean.N.L.succ) w :: τ) j)
+  let gs ← applyRule log g ``Cleap.Bridge.A7Rules.CmpF.caseThree
+    [(`X, ← rootsUnder gen eargs[2]! (0 :: path)), (`TS, TS), (`TZ, TZ), (`TA, TA), (`TB, TB)]
+  emitCmpF gen (0 :: path) (← argGoal gs `hs)
+  emitCmpF gen (1 :: path) (← argGoal gs `hz)
+  solveNeeds log (← argGoal gs `hd)
+  emitCmpF gen (2 :: path) (← argGoal gs `ha)
+  emitCmpF gen (2 :: path) (← (← argGoal gs `hb).intro1).2
+  for h in [`hsm, `hts, `hzm, `ham, `hbm] do solveSide log (← argGoal gs h)
 
 end
 
@@ -599,6 +703,29 @@ partial def emitSnd (gen : Gen) (hσ : Expr) (path : Path) (τ : List Expr) (n :
     hf.withContext do
       emitSnd gen hσ (2 :: path) (mkFVar vs[2]! :: mkFVar vs[1]! :: τ) (mkFVar vs[0]!) hf
   | ``Cleap.Source.Tm.caseNat =>
+    if gen.roots.isInner path then
+      match ← knownAt path eargs[2]! τ with
+      | none =>
+        let gs ← applyRule log g ``Cleap.Bridge.A7Rules.Snd.knownZero []
+        solveRfl (← argGoal gs `hx)
+        return ← emitSnd gen hσ (1 :: path) τ n (← argGoal gs `ha)
+      | some w =>
+        let gs ← applyRule log g ``Cleap.Bridge.A7Rules.Snd.knownSucc [(`w, w)]
+        solveRfl (← argGoal gs `hx)
+        return ← emitSnd gen hσ (2 :: path) (w :: τ) n (← argGoal gs `hb)
+    if gen.roots.isThree path then
+      let gs ← applyRule log g ``Cleap.Bridge.A7Rules.Snd.caseThree [(`hσ, hσ)]
+      emitSnd gen hσ (0 :: path) τ n (← argGoal gs `hs)
+      emitSnd gen hσ (1 :: path) τ n (← argGoal gs `hz)
+      emitSnd gen hσ (2 :: path) (mkConst ``KicsLean.N.L.zero :: τ) n (← argGoal gs `ha)
+      let (w, hb) ← (← argGoal gs `hb).intro1
+      return ← hb.withContext do
+        emitSnd gen hσ (2 :: path) (mkApp (mkConst ``KicsLean.N.L.succ) (mkFVar w) :: τ) n hb
+    if ← ignoresPred eargs[4]! then
+      let gs ← applyRule log g ``Cleap.Bridge.A7Rules.Snd.caseSkip [(`hσ, hσ)]
+      emitSnd gen hσ (0 :: path) τ n (← argGoal gs `hs)
+      emitSnd gen hσ (1 :: path) τ n (← argGoal gs `hz)
+      return ← emitSnd gen hσ (2 :: path) (mkConst ``KicsLean.N.L.cut :: τ) n (← argGoal gs `hf)
     let gs ← applyRule log g ``Cleap.Bridge.PairSound.Snd.case [(`hσ, hσ)]
     emitSnd gen hσ (0 :: path) τ n (← argGoal gs `hs)
     emitSnd gen hσ (1 :: path) τ n (← argGoal gs `hz)
@@ -974,6 +1101,7 @@ partial def solveNoAtom (log : RuleLog) (g : MVarId) : MetaM Unit := do
     | some ``Cleap.choice2 => pure ``Cleap.Bridge.NoAtomRules.choice2
     | some ``Cleap.Bridge.PairRec.recL => pure ``Cleap.Bridge.NoAtomRules.recL
     | some ``Cleap.Bridge.PVal.caseL => pure ``Cleap.Bridge.NoAtomRules.caseL
+    | some ``Cleap.Bridge.A7Case.caseV => pure ``Cleap.Bridge.A7Rules.caseV_noAtom
     | some ``KicsLean.ensure.L =>
       if (← whnfR t'.getAppArgs[t'.getAppNumArgs - 2]!).isAppOf ``KicsLean.linAtom then
         refuse m!"the program posts an atom (a guard over an atom):{indentExpr t'}"

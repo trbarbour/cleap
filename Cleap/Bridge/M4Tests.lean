@@ -68,8 +68,8 @@ theorem t1_status :
     (plusLo.replyAny at24 full).outcome.status = .hasResult (.ofNat 4) .generated ∧
     (plusLo.reply (v24 1) full).outcome.status = .certified (.inr .outsideImage) .notAsked ∧
     (plusLo.reply (v24 2) full).outcome.status = .certified (.inr .valueGuard) .notAsked ∧
-    (plusLo.reply (v24 4) full).outcome.status = .noRule ∧
-    (plusLo.reply (v24 6) full).outcome.status = .noRule ∧
+    (plusLo.reply (v24 4) full).outcome.status = .hasResult 4 [2] ∧
+    (plusLo.reply (v24 6) full).outcome.status = .hasResult 6 [4] ∧
     (plusLo.reply (v24 7) full).outcome.status = .certified (.inr .valueGuard) .notAsked :=
   ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel,
    by decide +kernel⟩
@@ -221,7 +221,7 @@ theorem t6 :
       .certified (.inr .outsideImage) .notAsked ∧
     outcomeReason (retLo.reply (Request.make (retLo.input 2 4) (.ofNat 3)) fullL).outcome =
       some (.noPreimage (.only (Val.ofNat 2))) ∧
-    (retLo.reply (Request.make (retLo.input 2 4) (.ofNat 2)) fullL).outcome.status = .noRule :=
+    (retLo.reply (Request.make (retLo.input 2 4) (.ofNat 2)) fullL).outcome.status = .hasResult 2 [2] :=
   ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
 
 /--

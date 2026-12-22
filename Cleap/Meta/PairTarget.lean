@@ -1,5 +1,6 @@
 import Lean
 import Cleap.Bridge.PairGenRules
+import Cleap.Bridge.A7Case
 import Cleap.Bridge.Extract
 import Cleap.Bridge.RecLSLift
 import Cleap.Bridge.Regions
@@ -25,7 +26,7 @@ the proofs.
 * **The normal form**: one `simp only` over `(q.L n root).toRef`, unfolding `q.L` and its
   non-recursive callees and rewriting with a generated reference form per recursive callee
   (`f.toRef_rec`, by `IsRecP.toRef` with every field `rfl`) and per matcher (`M.toRef_case`, by
-  `IsCaseL.toRef`).
+  `IsCaseL.toRef`; for a match on the predecessor, step A7, `IsSkip.toRef` and `IsThree.toRef`).
 * **One unification** of the prediction against the normal form assigns the roots. The predicted
   family, instantiated, is emitted as `q.T`, and `q.toRef_eq : ∀ n, (q.L n root).toRef = q.T n`
   is the simp proof (its right side is `q.T n` up to definitional unfolding).
@@ -210,8 +211,30 @@ def Predicted.show (pr : Predicted) (path : Path) : MetaM MessageData := do
     | none => return m!"{toString q}"
   | .introduced _ => return ← pr.at_ path
 
-/-- The metavariables of the roots and supplies the translation predicts, by source position. -/
-abbrev Roots := Std.HashMap Path Expr
+/-- What the unification with the program fixes in a prediction, by source position: the
+metavariables of the roots and supplies, and which nested cases the program reads in one match. -/
+structure Roots where
+  /-- The root of an unknown or a choice, the supply of an atom. -/
+  map : Std.HashMap Path Expr := {}
+  /-- **The matches of three alternatives** (step A7, Z3): the position of a case the lifter merged
+  with the case on its predecessor, and the position of that one. The source has two cases either
+  way; the program has one matcher of three continuations, or two matchers. -/
+  three : List (Path × Path) := []
+  deriving Inhabited
+
+namespace Roots
+/-- The metavariable at a position. -/
+def get? (r : Roots) (p : Path) : Option Expr := r.map.get? p
+/-- With the metavariable `e` at `p`. -/
+def insert (r : Roots) (p : Path) (e : Expr) : Roots := { r with map := r.map.insert p e }
+/-- The positions and their metavariables. -/
+def toList (r : Roots) : List (Path × Expr) := r.map.toList
+/-- Whether the case at `p` is read with the case on its predecessor, as one match. -/
+def isThree (r : Roots) (p : Path) : Bool := r.three.any (·.1 == p)
+/-- Whether the case at `p` is the inner one of a match of three alternatives: its scrutinee is
+then a known constructor. -/
+def isInner (r : Roots) (p : Path) : Bool := r.three.any (·.2 == p)
+end Roots
 
 /-- Allocates the metavariables of `e`'s unknowns and choices (`List Nat`) and atoms (`Supply`),
 outside every binder. -/
@@ -290,6 +313,18 @@ where
     | .num m n => n :: go m
     | _ => []
 
+/-- **The scrutinee of the inner case of a match of three alternatives** (step A7): the variable's
+target, which is `zero` or `succ w` there. -/
+def knownAt (path : Path) (s : Expr) (τ : List Expr) : MetaM (Option Expr) := do
+  let (c, args) ← viewTm s
+  unless c == ``Cleap.Source.Tm.var do refuse m!"internal: the case at {toString path} is not on a variable"
+  let some t := τ[← varIdx args[2]!]? | refuse m!"internal: a variable outside the environment at {toString path}"
+  let t ← whnfR (← instantiateMVars t).consumeMData
+  match t.getAppFn.constName? with
+  | some ``KicsLean.N.L.zero => return none
+  | some ``KicsLean.N.L.succ => return some t.appArg!
+  | _ => refuse m!"internal: the predecessor inspected at {toString path} is not a known constructor:{indentExpr t}"
+
 /-- **The translation.** The predicted reference term of the source term `e` at fuel `n`, under
 the environment `τ` (the bound terms, innermost first). With `marks`, every predicted term carries
 the position it was predicted for (`markPos`), a variable's occurrence outside its bound term's:
@@ -343,8 +378,25 @@ partial def tgt (roots : Roots) (marks : Bool) (path : Path) (e : Expr) (τ : Li
           mkLambdaFVars #[j, p, q] (← tgt roots marks (2 :: path) args[4]! (q :: p :: τ) j)
       pure (mkAppN (mkConst ``Cleap.Bridge.PairRec.recL) #[tz, st, n, ts])
     | ``Cleap.Source.Tm.caseNat => do
+      if roots.isInner path then
+        -- The predecessor is known: the branch it selects (`knownZero`, `knownSucc`).
+        let t ← match ← knownAt path args[2]! τ with
+          | none => tgt roots marks (1 :: path) args[3]! τ n
+          | some w => tgt roots marks (2 :: path) args[4]! (w :: τ) n
+        return if marks then markPos path t else t
       let ts ← tgt roots marks (0 :: path) args[2]! τ n
       let tz ← tgt roots marks (1 :: path) args[3]! τ n
+      if roots.isThree path then
+        -- The successor branch at the two known predecessors (`Snd.caseThree`, `Cmp.caseThree`).
+        let zero := mkConst ``KicsLean.N.L.zero
+        let succ := mkConst ``KicsLean.N.L.succ
+        let ta ← tgt roots marks (2 :: path) args[4]! (zero :: τ) n
+        let tb ← withLocalDeclD `w refTy fun w => do
+          mkLambdaFVars #[w] (← tgt roots marks (2 :: path) args[4]! (mkApp succ w :: τ) n)
+        let F ← withLocalDeclD `m (mkConst ``Nat) fun m => do
+          mkLambdaFVars #[m] (mkAppN (mkConst ``Cleap.Bridge.PVal.caseL) #[m, ta, tb])
+        let t := mkAppN (mkConst ``Cleap.Bridge.A7Case.caseV) #[n, tz, F, ts]
+        return if marks then markPos path t else t
       let tf ← withLocalDeclD `p refTy fun p => do
         mkLambdaFVars #[p] (← tgt roots marks (2 :: path) args[4]! (p :: τ) n)
       pure (mkAppN (mkConst ``Cleap.Bridge.PVal.caseL) #[n, tz, tf, ts])
@@ -518,9 +570,8 @@ def recToRef (L : Name) : MetaM Name := do
     lambdaTelescope r fun xs body => do
       unless body.isAppOf G && xs.size == 2 do
         refuse m!"`{L}` is not a generated recursion with at most one fixed parameter (two or \
-          more are outside the table, step V7 W8), nor a case on one number whose branches are `Unit → N.L` and \
-          `N.L → N.L` (a match Lean compiles into more alternatives, or a successor branch that \
-          ignores its predecessor, is outside V4's case table)"
+          more are outside the table, step V7 W8), nor a match on one number whose alternatives are `0` and \
+          `succ p`, or `0`, `succ 0` and `succ (succ w)`, with numbers as results"
       let gargs := body.getAppArgs
       unless gargs.size == 4 do refuse m!"`{G}` does not take one parameter and a scrutinee"
       let some ip := xs.idxOf? gargs[2]! |
@@ -1811,29 +1862,90 @@ def recToRefS (L : Name) : MetaM Name := do
   addGenTheorem thm ty val
   return thm
 
-/-- **`M.toRef_case`**: the reference form of a generated matcher `M.L` on a number, by
-`IsCaseL.toRef` with every field `rfl`. -/
-def caseToRef (L : Name) : MetaM Name := do
+/-- **A structure of equations, each proved by `rfl`** (step A7): `ty` is an equation, one of the
+structures of a matcher's evidence (`IsSkip`, `IsThreeAt`, `CaseAt`), or a definition that unfolds to
+one, under binders. `what` names the matcher in a refusal. -/
+partial def proveMatcher (what : MessageData) (ty : Expr) : MetaM Expr := do
+  forallTelescope ty fun xs b => do
+    if let some (_, l, r) := b.eq? then
+      unless ← isDefEq l r do
+        refuse m!"{what}: the equation{indentExpr b}\nof the matcher the table reads does not hold"
+      return ← mkLambdaFVars xs (← mkEqRefl l)
+    if let some c := b.getAppFn.constName? then
+      if [``Cleap.Bridge.A7Case.IsSkip, ``Cleap.Bridge.A7Case.IsThreeAt,
+          ``Cleap.Bridge.A7Case.CaseAt].contains c then
+        let ctor := mkAppN (mkConst (c ++ `mk)) b.getAppArgs
+        let fields ← forallTelescope (← inferType ctor) fun fs _ => fs.mapM (inferType ·)
+        let args ← fields.mapM (proveMatcher what)
+        return ← mkLambdaFVars xs (mkAppN ctor args)
+    let some b' ← unfoldDefinition? b | refuse m!"internal: not a matcher's evidence:{indentExpr b}"
+    mkLambdaFVars xs (← proveMatcher what b')
+
+/-- The shapes of a generated matcher on a number the table reads. -/
+inductive CaseShape where
+  /-- `0` and `succ p`. -/
+  | two
+  /-- `0` and `succ _`: the successor continuation takes `Unit` (step A7, Z1). -/
+  | skip
+  /-- `0`, `succ 0` and `succ (succ w)` (step A7, Z3). -/
+  | three
+  /-- The same, the third continuation taking `Unit`. -/
+  | threeSkip
+  deriving BEq
+
+/-- **The shape of the matcher `L`**, by its type: a fuel, one continuation for each alternative
+(from `Unit`, or from the number bound by the pattern), the scrutinee. -/
+def caseShape? (L : Name) : MetaM (Option CaseShape) := do
+  let ty := (← getConstInfo L).type
+  let unit ← mkArrow (mkConst ``Unit) liftedTy
+  let num ← mkArrow liftedTy liftedTy
+  let shape (conts : List Expr) : MetaM Bool := do
+    isDefEq ty (← mkArrow (mkConst ``Nat) (← conts.foldrM (fun a b => mkArrow a b) num))
+  if ← shape [unit, num] then return some .two
+  if ← shape [unit, unit] then return some .skip
+  if ← shape [unit, unit, num] then return some .three
+  if ← shape [unit, unit, unit] then return some .threeSkip
+  return none
+
+/-- The matcher's function of the predecessor (`M.A2`): the one auxiliary level its own level
+calls. -/
+def innerMatcher (M : Name) : MetaM Name := do
+  let some v := (← getConstInfo (M ++ `G)).value? | refuse m!"`{M ++ `G}` has no value"
+  let auxs := v.getUsedConstants.filter fun c => c != M ++ `G && M.isPrefixOf c && c.getString! == "G"
+  unless auxs.size == 1 do
+    refuse m!"`{M ++ `G}` calls {auxs.size} auxiliary levels, where a match of three alternatives has one"
+  return auxs[0]!.getPrefix
+
+/-- **`M.toRef_case`**: the reference form of a generated matcher `M.L` on a number: `IsCaseL.toRef`,
+or for a match on the predecessor `IsSkip.toRef`, `IsThree.toRef` or `IsThreeSkip.toRef` (step A7),
+with every equation of its evidence `rfl`. -/
+def caseToRef (L : Name) (shape : CaseShape := .two) : MetaM Name := do
   let m := L.getPrefix
   let thm := m ++ `toRef_case
   if (← getEnv).contains thm then return thm
   let G := m ++ `G
-  let hL ← rflFields (← mkAppOptM ``Cleap.Bridge.AtomPairedGen.IsCaseL.mk
-    #[some (mkConst L), some (mkConst G)]) m!"`{L}` (fuel levels)"
-  let hG ← rflFields (← mkAppOptM ``Cleap.Bridge.AtomPairedGen.IsCaseG.mk #[some (mkConst G)])
-    m!"`{G}` (one level)"
-  let val ← mkAppOptM ``Cleap.Bridge.AtomPairedGen.IsCaseL.toRef
-    #[none, none, some hL, some hG]
-  let ty ← inferType val
+  let val ← match shape with
+    | .two => do
+      let hL ← rflFields (← mkAppOptM ``Cleap.Bridge.AtomPairedGen.IsCaseL.mk
+        #[some (mkConst L), some (mkConst G)]) m!"`{L}` (fuel levels)"
+      let hG ← rflFields (← mkAppOptM ``Cleap.Bridge.AtomPairedGen.IsCaseG.mk #[some (mkConst G)])
+        m!"`{G}` (one level)"
+      mkAppOptM ``Cleap.Bridge.AtomPairedGen.IsCaseL.toRef #[none, none, some hL, some hG]
+    | .skip => do
+      let h ← proveMatcher m!"`{L}`"
+        (mkApp2 (mkConst ``Cleap.Bridge.A7Case.IsSkip) (mkConst L) (mkConst G))
+      mkAppM ``Cleap.Bridge.A7Case.IsSkip.toRef #[h]
+    | .three | .threeSkip => do
+      let m₂ ← innerMatcher m
+      let (is, toRef) := if shape == .three
+        then (``Cleap.Bridge.A7Case.IsThree, ``Cleap.Bridge.A7Case.IsThree.toRef)
+        else (``Cleap.Bridge.A7Case.IsThreeSkip, ``Cleap.Bridge.A7Case.IsThreeSkip.toRef)
+      let ty := mkAppN (mkConst is) #[mkConst L, mkConst (m₂ ++ `L), mkConst G, mkConst (m₂ ++ `G)]
+      let h ← mkExpectedTypeHint (← proveMatcher m!"`{L}`" ty) ty
+      mkAppM toRef #[h]
+  let ty ← Core.betaReduce (← inferType val)
   addGenTheorem thm ty val
   return thm
-
-/-- Whether `L : Nat → (Unit → N.L) → (N.L → N.L) → N.L → N.L`, a matcher's shape. -/
-def isCaseShape (L : Name) : MetaM Bool := do
-  let ci ← getConstInfo L
-  let want ← mkArrow (mkConst ``Nat) (← mkArrow (← mkArrow (mkConst ``Unit) liftedTy)
-    (← mkArrow (← mkArrow liftedTy liftedTy) (← mkArrow liftedTy liftedTy)))
-  isDefEq ci.type want
 
 /-- The simp set of a query's normal form: `q.L`, its non-recursive callees unfolded, a reference
 form per recursive callee and matcher, and the lifted maps through choices, guards and atoms. -/
@@ -1849,8 +1961,8 @@ partial def collectSimp (L : Name) (seen : NameSet) (unfold : Array Name) (lemma
     if seen.contains c || !(c.getString! == "L") || !gen.contains c then continue
     seen := seen.insert c
     if (← getEnv).contains (c.getPrefix ++ `G) then
-      if ← isCaseShape c then
-        lemmas := lemmas.push (← caseToRef c)
+      if let some shape ← caseShape? c then
+        lemmas := lemmas.push (← caseToRef c shape)
       else
         lemmas := lemmas.push (← recToRef c)
     else
@@ -1945,9 +2057,90 @@ def readThrough (pr : Predicted) : List Path → MetaM (Option Path)
       if (← viewTm e).1 == ``Cleap.Source.Tm.var then return some u
     readThrough pr us
 
+/-- The case on its own predecessor that the successor branch `f` of the case at `path` starts with,
+below `let`s only: its position, or none. The source of a match of three alternatives has this form
+(`Cleap.Bridge.A7Rules.Needs`). -/
+partial def innerCase? (path : Path) (f : Expr) (i : Nat := 0) : MetaM (Option Path) := do
+  let (c, args) ← viewTm f
+  match c with
+  | ``Cleap.Source.Tm.let_ => innerCase? (1 :: path) args[4]! (i + 1)
+  | ``Cleap.Source.Tm.caseNat =>
+    let (c, xs) ← viewTm args[2]!
+    if c == ``Cleap.Source.Tm.var then
+      if (← varIdx xs[2]!) == i then return some path
+    return none
+  | _ => return none
+
+/-- What is below the binders of an expression. -/
+def underLams : Expr → Expr
+  | .lam _ _ b _ => underLams b
+  | e => e
+
+/-- **Which nested cases the program reads in one match** (step A7, Z3). The source of a match of
+three alternatives is two cases, and two nested matches are two cases too; the lifter merges a match
+on the predecessor into the match that binds it, when nothing stands between. So the choice is read
+off the program: starting from two matchers everywhere, a first mismatch of a case with a matcher of
+three marks the case, until none is left. Each mark is checked by the unification that follows. -/
+partial def readThrees (pr : Predicted) (n nf : Expr) (three : List (Path × Path) := []) :
+    MetaM (List (Path × Path)) := do
+  if (nf.find? (·.isConstOf ``Cleap.Bridge.A7Case.caseV)).isNone then return []
+  let more ← withoutModifyingState do
+    let roots := { ← allocRoots [] pr.term {} with three }
+    let some m ← firstMismatch (← tgt roots true [] pr.term [] n) nf | return none
+    let some u := m.under.head? | return none
+    -- Below binders the mismatch is closed over them (`firstMismatch`).
+    unless m.exact && (underLams m.predicted).isAppOf ``Cleap.Bridge.PVal.caseL &&
+      (underLams m.actual).isAppOf ``Cleap.Bridge.A7Case.caseV do return none
+    let some e ← subtermAt pr.term u | return none
+    let (c, args) ← viewTm e
+    unless c == ``Cleap.Source.Tm.caseNat do return none
+    return (← innerCase? (2 :: u) args[4]!).map (u, ·)
+  match more with
+  | some p => if three.contains p then return three else readThrees pr n nf (p :: three)
+  | none => return three
+
+/-- **What the lifter recorded of alternative `num` (from 1) of a match of `k`** (step P21): the
+branch the user wrote. A position of the source term names no matcher of the program, so the record is
+used only where `q.L` calls one matcher of `k` continuations. It explains, and decides nothing. -/
+def recordedBranch (q : Name) (k num : Nat) : MetaM (Option String) := do
+  let env ← getEnv
+  let some v := (env.find? (q ++ `L)).bind (·.value?) | return none
+  let ms ← v.getUsedConstants.filterM fun c => do
+    if !(c.getString! == "L" && env.contains (c.getPrefix ++ `G)) then return false
+    return match ← caseShape? c with
+      | some .two | some .skip => k == 2
+      | some .three | some .threeSkip => k == 3
+      | none => false
+  let #[m] := ms | return none
+  -- The parameters are the fuel, the continuations, the number.
+  match (Cleap.Meta.originsOf? env m).bind (·.params[num]?) with
+  | some (.known o@(.branch ..)) => return some o.render
+  | _ => return none
+
+/-- **The alternative the subterm at a position stands in** (step A7, Z6): of the innermost match
+around it, the branch the user wrote (`recordedBranch`), or its pattern by constructors where there is
+no record; its number; and the position of the match. -/
+partial def alternativeAt (q : Name) (pr : Predicted) (three : List (Path × Path)) (u : Path) :
+    MetaM (Option MessageData) := do
+  let i :: p := u | return none
+  if i == 1 || i == 2 then
+    if let some e ← subtermAt pr.term p then
+      if (← viewTm e).1 == ``Cleap.Source.Tm.caseNat then
+        let say (at_ : Path) (k num : Nat) (pat : String) : MetaM (Option MessageData) := do
+          let what := (← recordedBranch q k num).getD s!"the alternative `{pat}`"
+          return m!"\nin {what} (number {num} of {k} of the match at {← pr.at_ at_})"
+        if let some (outer, _) := three.find? (·.2 == p) then
+          return ← say outer 3 (i + 1) (if i == 1 then "succ zero" else "succ (succ _)")
+        if i == 1 then return ← say p (if three.any (·.1 == p) then 3 else 2) 1 "zero"
+        if three.any (·.1 == p) then
+          -- Above the inner case of a match of three: what its last two alternatives share.
+          return m!"\nin the alternatives `succ _` (numbers 2 and 3 of 3 of the match at {← pr.at_ p})"
+        return ← say p 2 2 "succ _"
+  alternativeAt q pr three p
+
 /-- The refusal of a program that is not the prediction of its source term, naming the source
 subterm by position (step A6.3). -/
-def mismatchMsg (pr : Predicted) (roots : Roots) (n nf : Expr) : MetaM MessageData := do
+def mismatchMsg (q : Name) (pr : Predicted) (roots : Roots) (n nf : Expr) : MetaM MessageData := do
   let what := m!"the generated program does not match its source term"
   let some m ← firstMismatch (← tgt roots true [] pr.term [] n) nf | return what
   let mut at_ : MessageData := m!""
@@ -1956,6 +2149,8 @@ def mismatchMsg (pr : Predicted) (roots : Roots) (n nf : Expr) : MetaM MessageDa
     at_ := m!"\nthe prediction of the source subterm{approx} at {← pr.show u}"
     if let some o ← readThrough pr us then
       at_ := at_ ++ m!"\nread through the variable at {← pr.at_ o}"
+  -- The alternative around it, or around the innermost variable it was read through (Z6).
+  if let some alt ← m.under.findSomeM? (alternativeAt q pr roots.three) then at_ := at_ ++ alt
   -- Name each root of the prediction by the source position that allocated it.
   for (path, r) in roots.toList do
     let r ← instantiateMVars r
@@ -1988,10 +2183,11 @@ def emitTarget (q : Name) (src : Expr) : MetaM Target := do
     let roots₀ ← allocRoots [] src {}
     withLocalDeclD `n (mkConst ``Nat) fun n => discard <| tgt roots₀ false [] src [] n
   let roots ← allocRoots [] pr.term {}
-  let (Tval, eqTy, eqVal, lemmas) ← withLocalDeclD `n (mkConst ``Nat) fun n => do
-    let pred ← tgt roots false [] pr.term [] n
+  let (Tval, eqTy, eqVal, lemmas, roots) ← withLocalDeclD `n (mkConst ``Nat) fun n => do
     let (lhs, nf, pf) ← normalForm q n
-    unless ← isDefEq pred nf do refuse (← mismatchMsg pr roots n nf)
+    let roots := { roots with three := ← readThrees pr n nf }
+    let pred ← tgt roots false [] pr.term [] n
+    unless ← isDefEq pred nf do refuse (← mismatchMsg q pr roots n nf)
     let pred ← instantiateMVars pred
     if pred.hasMVar then
       refuse m!"a root of the source term is not fixed by the generated program:{indentExpr pred}"
@@ -1999,7 +2195,7 @@ def emitTarget (q : Name) (src : Expr) : MetaM Target := do
     let eqTy ← mkForallFVars #[n] (← mkEq lhs (mkApp (mkConst (q ++ `T)) n))
     let eqVal ← mkLambdaFVars #[n] pf
     let (_, _, lemmas) ← collectSimp (q ++ `L) {} #[] #[]
-    return (Tval, eqTy, eqVal, lemmas)
+    return (Tval, eqTy, eqVal, lemmas, roots)
   let Tname := q ++ `T
   let eqName := q ++ `toRef_eq
   let env ← getEnv
@@ -2023,7 +2219,7 @@ def emitTarget (q : Name) (src : Expr) : MetaM Target := do
       (.regular 0)))
     Cleap.Meta.recordGenerated #[Tname]
     addGenTheorem eqName eqTy eqVal
-  let mut roots' : Roots := {}
+  let mut roots' : Roots := { three := roots.three }
   for (k, v) in roots.toList do roots' := roots'.insert k (← instantiateMVars v)
   return { pred := pr, roots := roots', T := Tname, toRefEq := eqName, callees := lemmas }
 
