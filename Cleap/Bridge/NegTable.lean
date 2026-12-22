@@ -493,6 +493,12 @@ proved to exclude every certificate with that root (T8: exactness is local). The
 built from it (`ofRootSearch`) is directed by the table: it asks each enabled root in table order,
 never one global search filtered by root (T1). -/
 
+/-- **The root requests of one listing at one input** (step A6, Z9): what they share is computed when
+this is built, so asking several roots reads it once. (A structure, not a bare function: compiled
+code then builds the shared part before the first request, not at each.) -/
+structure Requests (L : RuleLib) (a : Ty) where
+  find : L.Root → Val a → Option L.Cert
+
 /-- **A search by root** (T1, T2): for each root, a certificate with that root about a value
 (`find`), and a value-free absence certificate with that root (`abs`), each sound; where the flag
 says so, each is exact for that root at that input. -/
@@ -514,6 +520,22 @@ structure RootSearch (L : RuleLib) where
   abs_exact : ∀ {Γ : Ctx} {a : Ty} {r : L.Root} {ρ : Env Γ} {e : Tm Γ a},
     absExact r ρ e = true → abs r ρ e = none →
       ∀ c, L.root c = r → L.scope r = .noResult → ¬ ∀ v, L.Adm c ρ e v
+  /-- The root requests of one listing, which may share work; each returns what `find` returns. -/
+  requests : {Γ : Ctx} → {a : Ty} → Env Γ → Tm Γ a → Requests L a := fun ρ e => ⟨fun r v => find r ρ e v⟩
+  requests_eq : ∀ {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) (r : L.Root) (v : Val a),
+    (requests ρ e).find r v = find r ρ e v := by intros; rfl
+
+/-- The listing of a search: every root's request, together. -/
+def RootSearch.list {L : RuleLib} (rs : RootSearch L) {Γ : Ctx} {a : Ty} (names : List L.Root)
+    (ρ : Env Γ) (e : Tm Γ a) (v : Val a) : List L.Cert :=
+  let q := rs.requests ρ e
+  names.filterMap (q.find · v)
+
+/-- The listing returns what the separate root requests return. -/
+theorem RootSearch.list_eq {L : RuleLib} (rs : RootSearch L) {Γ : Ctx} {a : Ty} (names : List L.Root)
+    (ρ : Env Γ) (e : Tm Γ a) (v : Val a) : rs.list names ρ e v = names.filterMap (rs.find · ρ e v) := by
+  unfold RootSearch.list
+  simp only [rs.requests_eq]
 
 /-- A checker by root is a search by root, exact everywhere. -/
 def RootChecker.toSearch {L : RuleLib} (rc : RootChecker L) : RootSearch L where
@@ -566,9 +588,9 @@ def TableChecker.ofRootSearch {L : RuleLib} (rs : RootSearch L) : TableChecker L
   exactAt tbl ρ e v := tbl.names.all (rs.findExact · ρ e v)
   exact_spec hx h c hc hadm :=
     rs.find_exact (all_mem hx hc) (List.findSome?_eq_none_iff.mp h _ hc) c rfl hadm
-  listAll tbl ρ e v := tbl.names.filterMap (rs.find · ρ e v)
+  listAll tbl ρ e v := rs.list tbl.names ρ e v
   list_sound h :=
-    have ⟨r, hr, hf⟩ := List.mem_filterMap.mp h
+    have ⟨r, hr, hf⟩ := List.mem_filterMap.mp (rs.list_eq .. ▸ h)
     have ⟨hroot, hadm⟩ := rs.find_sound hf
     ⟨hroot ▸ hr, hadm⟩
   listExact tbl ρ e v := tbl.names.all (rs.findExact · ρ e v)
@@ -576,15 +598,15 @@ def TableChecker.ofRootSearch {L : RuleLib} (rs : RootSearch L) : TableChecker L
     constructor
     · intro hm
       obtain ⟨c, hc, hcr⟩ := List.mem_map.mp hm
-      obtain ⟨r', hr', hf⟩ := List.mem_filterMap.mp hc
+      obtain ⟨r', hr', hf⟩ := List.mem_filterMap.mp (rs.list_eq .. ▸ hc)
       have ⟨hroot, hadm⟩ := rs.find_sound hf
       exact ⟨hcr ▸ hroot ▸ hr', c, hcr, hadm⟩
     · rintro ⟨hr, c, hcr, hadm⟩
       cases hf : rs.find r ρ e v with
       | none => exact absurd hadm (rs.find_exact (all_mem hx hr) hf c hcr)
       | some c' =>
-        exact List.mem_map.mpr ⟨c', List.mem_filterMap.mpr ⟨r, hr, hf⟩, (rs.find_sound hf).1⟩
-  coherent h := List.filterMap_eq_nil_iff.mpr (List.findSome?_eq_none_iff.mp h)
+        exact List.mem_map.mpr ⟨c', rs.list_eq .. ▸ List.mem_filterMap.mpr ⟨r, hr, hf⟩, (rs.find_sound hf).1⟩
+  coherent h := (rs.list_eq ..).trans <| List.filterMap_eq_nil_iff.mpr (List.findSome?_eq_none_iff.mp h)
   absent tbl ρ e := tbl.names.findSome? (rs.abs · ρ e)
   absent_sound h :=
     have ⟨r, hr, hf⟩ := List.exists_of_findSome?_eq_some h
@@ -606,8 +628,10 @@ def TableChecker.ofRootSearch {L : RuleLib} (rs : RootSearch L) : TableChecker L
 /-- **Q9 for `ofRootSearch`**: its listing has one tree per root. -/
 theorem TableChecker.ofRootSearch_nodup {L : RuleLib} (rs : RootSearch L) {Γ : Ctx} {a : Ty}
     (tbl : Table L.Root) (ρ : Env Γ) (e : Tm Γ a) (v : Val a) :
-    (((TableChecker.ofRootSearch rs).listAll tbl ρ e v).map L.root).Nodup :=
-  RootChecker.nodup_map_root_filterMap L.root _ (fun _ _ h => (rs.find_sound h).1) tbl.nodup
+    (((TableChecker.ofRootSearch rs).listAll tbl ρ e v).map L.root).Nodup := by
+  show ((rs.list tbl.names ρ e v).map L.root).Nodup
+  rw [rs.list_eq]
+  exact RootChecker.nodup_map_root_filterMap L.root _ (fun _ _ h => (rs.find_sound h).1) tbl.nodup
 
 /-- **B1 of step A4, the table is respected**: the checker's answer is the first enabled root, in
 table order, whose search succeeds; so a certificate with an enabled root that its root's search
@@ -698,6 +722,16 @@ def RootSearch.sum {L₁ L₂ : RuleLib} (r₁ : RootSearch L₁) (r₂ : RootSe
     | inr r =>
       obtain ⟨c₂, hf, rfl⟩ := Option.map_eq_some_iff.mp h
       exact ⟨congrArg Sum.inr (r₂.find_sound hf).1, (r₂.find_sound hf).2⟩
+  requests ρ e :=
+    let q₁ := r₁.requests ρ e
+    let q₂ := r₂.requests ρ e
+    ⟨fun
+      | .inl r, v => (q₁.find r v).map .inl
+      | .inr r, v => (q₂.find r v).map .inr⟩
+  requests_eq ρ e r v := by
+    cases r with
+    | inl r => exact congrArg (Option.map Sum.inl) (r₁.requests_eq ρ e r v)
+    | inr r => exact congrArg (Option.map Sum.inr) (r₂.requests_eq ρ e r v)
   findExact
     | .inl r, ρ, e, v => r₁.findExact r ρ e v
     | .inr r, ρ, e, v => r₂.findExact r ρ e v
