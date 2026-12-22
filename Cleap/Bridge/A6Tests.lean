@@ -1,4 +1,8 @@
-import Cleap.Bridge.A5Tests
+import Cleap.Bridge.A5Fixtures
+import Cleap.Bridge.E8Rollback
+import Cleap.Bridge.GraphGenPair
+import Cleap.Bridge.NegTableGen
+import Audit.RegistrationCheck
 
 /-!
 # Cleap.Bridge.A6Tests: the tests of step A6

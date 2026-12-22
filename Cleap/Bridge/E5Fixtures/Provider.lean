@@ -1,5 +1,5 @@
 import Cleap.Meta.Provider
-import Audit.Registration
+import Audit.RegistrationCheck
 import Cleap.Bridge.E8Rollback
 
 /-!

@@ -1,6 +1,6 @@
 import Cleap.Bridge.GraphGenPair
 import Cleap.Bridge.G8Privs
-import Audit.Registration
+import Audit.RegistrationCheck
 import Cleap.Bridge.E8Rollback
 
 set_option cleap.messages.long true

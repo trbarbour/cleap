@@ -1,6 +1,6 @@
 import Cleap.Meta.PairGen
 import Cleap.Bridge.AddRefRec
-import Audit.Registration
+import Audit.RegistrationCheck
 import Cleap.Bridge.E12Records
 
 /-!

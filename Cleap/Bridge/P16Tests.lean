@@ -1,4 +1,5 @@
-import Cleap.Bridge.P15Tests
+import Cleap.Bridge.P11Alias
+import Cleap.Tests.Q16
 
 /-!
 # Cleap.Bridge.P16Tests: continuation hypotheses over future frames (step P16)

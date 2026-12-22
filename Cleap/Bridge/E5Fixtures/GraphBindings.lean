@@ -1,5 +1,5 @@
 import Cleap.Bridge.G12Bindings
-import Audit.Registration
+import Audit.RegistrationCheck
 import Cleap.Bridge.E8Rollback
 
 /-!
