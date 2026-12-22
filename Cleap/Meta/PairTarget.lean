@@ -2099,27 +2099,48 @@ partial def readThrees (pr : Predicted) (n nf : Expr) (three : List (Path × Pat
   | some p => if three.contains p then return three else readThrees pr n nf (p :: three)
   | none => return three
 
+/-- **What the lifter recorded of alternative `num` (from 1) of a match of `k`** (step P21): the
+branch the user wrote. A position of the source term names no matcher of the program, so the record is
+used only where `q.L` calls one matcher of `k` continuations. It explains, and decides nothing. -/
+def recordedBranch (q : Name) (k num : Nat) : MetaM (Option String) := do
+  let env ← getEnv
+  let some v := (env.find? (q ++ `L)).bind (·.value?) | return none
+  let ms ← v.getUsedConstants.filterM fun c => do
+    if !(c.getString! == "L" && env.contains (c.getPrefix ++ `G)) then return false
+    return match ← caseShape? c with
+      | some .two | some .skip => k == 2
+      | some .three | some .threeSkip => k == 3
+      | none => false
+  let #[m] := ms | return none
+  -- The parameters are the fuel, the continuations, the number.
+  match (Cleap.Meta.originsOf? env m).bind (·.params[num]?) with
+  | some (.known o@(.branch ..)) => return some o.render
+  | _ => return none
+
 /-- **The alternative the subterm at a position stands in** (step A7, Z6): of the innermost match
-around it, the pattern, its number, and the position of the match. -/
-partial def alternativeAt (pr : Predicted) (three : List (Path × Path)) (u : Path) :
+around it, the branch the user wrote (`recordedBranch`), or its pattern by constructors where there is
+no record; its number; and the position of the match. -/
+partial def alternativeAt (q : Name) (pr : Predicted) (three : List (Path × Path)) (u : Path) :
     MetaM (Option MessageData) := do
   let i :: p := u | return none
-  if (i == 1 || i == 2) then
+  if i == 1 || i == 2 then
     if let some e ← subtermAt pr.term p then
       if (← viewTm e).1 == ``Cleap.Source.Tm.caseNat then
+        let say (at_ : Path) (k num : Nat) (pat : String) : MetaM (Option MessageData) := do
+          let what := (← recordedBranch q k num).getD s!"the alternative `{pat}`"
+          return m!"\nin {what} (number {num} of {k} of the match at {← pr.at_ at_})"
         if let some (outer, _) := three.find? (·.2 == p) then
-          let pat := if i == 1 then "succ zero" else "succ (succ _)"
-          return m!"\nin the alternative `{pat}` (number {i + 1} of 3) of the match at {← pr.at_ outer}"
-        let k : Nat := if three.any (·.1 == p) then 3 else 2
-        -- What is above the inner case of a match of three stands in its last two alternatives.
-        let pat := if i == 1 then "zero" else "succ _"
-        let num := if i == 2 && k == 3 then "numbers 2 and 3" else s!"number {i}"
-        return m!"\nin the alternative `{pat}` ({num} of {k}) of the match at {← pr.at_ p}"
-  alternativeAt pr three p
+          return ← say outer 3 (i + 1) (if i == 1 then "succ zero" else "succ (succ _)")
+        if i == 1 then return ← say p (if three.any (·.1 == p) then 3 else 2) 1 "zero"
+        if three.any (·.1 == p) then
+          -- Above the inner case of a match of three: what its last two alternatives share.
+          return m!"\nin the alternatives `succ _` (numbers 2 and 3 of 3 of the match at {← pr.at_ p})"
+        return ← say p 2 2 "succ _"
+  alternativeAt q pr three p
 
 /-- The refusal of a program that is not the prediction of its source term, naming the source
 subterm by position (step A6.3). -/
-def mismatchMsg (pr : Predicted) (roots : Roots) (n nf : Expr) : MetaM MessageData := do
+def mismatchMsg (q : Name) (pr : Predicted) (roots : Roots) (n nf : Expr) : MetaM MessageData := do
   let what := m!"the generated program does not match its source term"
   let some m ← firstMismatch (← tgt roots true [] pr.term [] n) nf | return what
   let mut at_ : MessageData := m!""
@@ -2129,7 +2150,7 @@ def mismatchMsg (pr : Predicted) (roots : Roots) (n nf : Expr) : MetaM MessageDa
     if let some o ← readThrough pr us then
       at_ := at_ ++ m!"\nread through the variable at {← pr.at_ o}"
   -- The alternative around it, or around the innermost variable it was read through (Z6).
-  if let some alt ← m.under.findSomeM? (alternativeAt pr roots.three) then at_ := at_ ++ alt
+  if let some alt ← m.under.findSomeM? (alternativeAt q pr roots.three) then at_ := at_ ++ alt
   -- Name each root of the prediction by the source position that allocated it.
   for (path, r) in roots.toList do
     let r ← instantiateMVars r
@@ -2166,7 +2187,7 @@ def emitTarget (q : Name) (src : Expr) : MetaM Target := do
     let (lhs, nf, pf) ← normalForm q n
     let roots := { roots with three := ← readThrees pr n nf }
     let pred ← tgt roots false [] pr.term [] n
-    unless ← isDefEq pred nf do refuse (← mismatchMsg pr roots n nf)
+    unless ← isDefEq pred nf do refuse (← mismatchMsg q pr roots n nf)
     let pred ← instantiateMVars pred
     if pred.hasMVar then
       refuse m!"a root of the source term is not fixed by the generated program:{indentExpr pred}"

@@ -24,7 +24,7 @@ The printer of the user's source chose its names from the same kind of guess. It
 | Z2, H2 | `numMatchOf`. `three_iff`: the nested case derives `v` exactly if `v` is undefined or the alternative that some value of the scrutinee selects derives it, with `select` defined on partial numbers. | `Extract.lean`, `A7Rules.lean` |
 | Z3, H3 | `IsThreeAt`: the equations of the two functions of the matcher, each checked by `rfl`. They say which field each continuation is given and what each hole continues with. The rules `Snd.caseThree`, `Cmp.caseThree` and `CmpF.caseThree` pair the successor branch twice, at the predecessors `zero` and `succ w`. | `A7Case.lean`, `A7Rules.lean` |
 | Z5 | `refineAll` is unchanged. At the inner case the generator looks up the predecessor, finds a known constructor, and takes its branch. | `PairTarget.lean` |
-| Z6 | A mismatch adds a line such as "in the alternative `succ zero` (number 2 of 3) of the match at [1, 1]". P21 has not landed, so this is by pattern and number. | `alternativeAt` |
+| Z6 | A mismatch adds a line that names the branch by step P21's record, such as "in the branch `succ zero` of the match in `threeSkip` (number 2 of 3 of the match at [1, 1])". A position of the source term names no matcher, so the record is used only where the program calls one matcher with that many alternatives; otherwise the line gives the constructors and the number. | `alternativeAt`, `recordedBranch` |
 | Z7 | A matcher of three is `caseV` over `caseL`, that is, one more function around the evidence for two. Four would put another `caseV` between them. Not served. | `A7Case.lean` |
 
 Axioms: `propext` and `Quot.sound` only (pins in `A7Tests`). No `sorry`.
