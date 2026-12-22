@@ -60,7 +60,7 @@ On this branch, from `main` at `c62ed17`, over the units in the import of all mo
 
 No source of this class gives a `delay`: the lifter writes no delayed computation there. That form is tested on terms only.
 
-**The names of calls (W11).** Since step P22 the lifter's record names a returned function by its call, and step V22's reading names it from the body. Over the import of all modules, all 807 bodies with a record were read by both. They name the same 69 sites, and the same function at each. Step P22 made this comparison from the record's side. `Cleap/Bridge/V23Calls.lean` also makes it from the body's, so a call that the record leaves out is found. In a unit of `List.filter`'s class neither names any: its one function is a parameter.
+**The names of calls (W11).** Since step P22 the lifter's record names a returned function by its call, and step V22's reading names it from the body. Over the import of all modules, at `main` `e04d85c`, all 821 bodies with a record were read by both. They name the same 69 sites, and the same function at each. Step P22 made this comparison from the record's side. `Cleap/Bridge/V23Calls.lean` also makes it from the body's, so a call that the record leaves out is found. In a unit of `List.filter`'s class neither names any: its one function is a parameter.
 
 ## 4. What is still trusted, against section 5 of the note
 
