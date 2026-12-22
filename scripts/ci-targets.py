@@ -37,9 +37,10 @@ import tomllib
 from pathlib import Path
 from typing import Final
 
+import lean_header   # the one reader of a module's header (I15 N3)
+
 LATE: Final[tuple[str, ...]] = ("Cleap.Bridge.AuditEqual",)
 
-IMPORT: Final = re.compile(r"^(?:public\s+|private\s+|meta\s+)*import\s+(?:all\s+)?(\S+)", re.M)
 BUILT: Final = re.compile(r"^\S+ \[\d+/\d+\] Built (\S+?)(?::\S+)?(?: \(.*\))?$", re.M)
 
 
@@ -49,6 +50,14 @@ class TargetError(RuntimeError):
 
 def module_path(module: str) -> Path:
     return Path(*module.split(".")).with_suffix(".lean")
+
+
+def header_of(source: str, name: str) -> lean_header.Header:
+    """A module's header as Lean reads it; an import that isn't understood is an error (step I15, N3)."""
+    try:
+        return lean_header.parse(source)
+    except lean_header.HeaderError as e:
+        raise TargetError(f"{name}: {e}") from e
 
 
 def modules_under(root: Path, prefix: str) -> list[str]:
@@ -79,7 +88,7 @@ def build_targets(root: Path, late: tuple[str, ...]) -> list[str]:
     for f in sorted(root.rglob("*.lean")):
         if ".lake" in f.relative_to(root).parts:
             continue
-        for m in IMPORT.findall(f.read_text(encoding="utf-8")):
+        for m in header_of(f.read_text(encoding="utf-8"), str(f.relative_to(root))).modules():
             if m in late:
                 raise TargetError(f"{f.relative_to(root)} imports the late module {m}")
     return out
@@ -94,42 +103,6 @@ def built_fault(log: str, late: tuple[str, ...]) -> str | None:
     if extra:
         return f"compiled here, though the build job's store should have held them: {', '.join(extra)}"
     return None
-
-
-def without_comments(source: str) -> str:
-    """The text outside Lean's comments: block comments nest, and hold line comments as plain text."""
-    out: list[str] = []
-    depth = at = 0
-    while at < len(source):
-        two = source[at:at + 2]
-        if two == "/-" or (two == "-/" and depth > 0):
-            depth += 1 if two == "/-" else -1
-            out.append(" ")
-            at += 2
-        elif depth == 0 and two == "--":
-            end = source.find("\n", at)
-            at = len(source) if end < 0 else end
-        else:
-            out.append(source[at] if depth == 0 else " ")
-            at += 1
-    return "".join(out)
-
-
-def header_imports(source: str) -> list[str]:
-    """The import commands of a module as Lean reads them: at its head, outside comments, up to the first other command.
-    `IMPORT` finds them by line; the self-test holds the two together."""
-    out: list[str] = []
-    words = without_comments(source).split()
-    while words and words[0] in ("module", "prelude"):
-        words.pop(0)
-    while words:
-        command: list[str] = []
-        while words and words[0] in ("public", "private", "meta", "import", "all"):
-            command.append(words.pop(0))
-        if "import" not in command or not words:
-            break
-        out.append(" ".join([*command, words.pop(0)]))
-    return out
 
 
 PUBLISHES: Final = re.compile(r"upload-artifact|actions/cache@|actions/cache/save|use-github-cache:\s*[\"']?true|gh release|git push")
@@ -162,11 +135,11 @@ def stand_in_faults(workflow: str, actions: str, self_tests: dict[str, str], lat
 
 
 def stand_in_source(source: str) -> str:
-    """The import lines of a module, and nothing else."""
-    imports = [i + "\n" for i in header_imports(source)]
-    if not imports:
+    """The header of a module (its imports, and `module` if it says so), and nothing else."""
+    header = header_of(source, "a late module")
+    if not header.imports:
         raise TargetError("a late module without imports")
-    return "".join(imports)
+    return header.render()
 
 
 def write_stand_ins(root: Path, late: tuple[str, ...]) -> None:
@@ -208,18 +181,21 @@ def self_test() -> int:
     assert built_fault(log.replace("Built", "Replayed"), ("A.B.Late",)) == "not built by this job: A.B.Late"
     assert "compiled here" in str(built_fault(log + "✔ [4/4] Built A.B.One:c.o (2s)\n", ("A.B.Late",)))
     assert stand_in_source("import A.B\n\n/-! import C -/\n#audit\n") == "import A.B\n"
-    head = "/- import Z /- -/ -/\nmodule -- import Y\npublic import A.B\nmeta import all C\n\n/-! import D -/\nimport E\n#audit\nimport F\n"
-    assert header_imports(head) == ["public import A.B", "meta import all C", "import E"] and header_imports("def x := 1") == []
-    assert header_imports("/- flags use --wfail here. -/\nimport A -- /- not a block\nimport B\n") == ["import A", "import B"]
+    assert stand_in_source("module -- import Y\npublic import A.B\n\n#audit\nimport F\n") == "module\npublic import A.B\n"
+    for bad in ("def x := 1", "import A.B\nprivate import C\n"):
+        try:
+            raise AssertionError(f"accepted {stand_in_source(bad)!r}")
+        except TargetError:
+            pass
     # This tree's own late modules exist and are leaves.
     here = Path(__file__).resolve().parent.parent
     targets = build_targets(here, LATE)
     assert not any(t.lstrip("+") in LATE for t in targets)
-    # T4 of step I12: the stand-in's imports are the module's, read from the two files in both ways.
+    # T4 of step I12: the stand-in's imports are the module's.
     for m in LATE:
         real = (here / module_path(m)).read_text(encoding="utf-8")
         stand = stand_in_source(real)
-        assert header_imports(stand) == header_imports(real) != [] and IMPORT.findall(stand) == IMPORT.findall(real), m
+        assert lean_header.parse(stand) == lean_header.parse(real), m
         assert COMPARISON.search(real) and not COMPARISON.search(stand), f"{m} holds no comparison to stand in for"
     ci = (here / ".github/workflows/ci.yml").read_text(encoding="utf-8")
     actions = "".join(f.read_text(encoding="utf-8") for f in sorted((here / ".github/actions").rglob("action.yml")))

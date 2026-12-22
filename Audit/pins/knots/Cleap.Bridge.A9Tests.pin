@@ -1,0 +1,17 @@
+Cleap.Bridge.A9Tests.after.L: internal 1 over future frames; public: fixed, fixed; no call site observed uses one
+Cleap.Bridge.A9Tests.beside.L: internal 1 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A9Tests.direct.A1.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A9Tests.direct.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A9Tests.elsewhere.A1.L: internal 2 over future frames; public: fixed, fixed; no call site observed uses one
+Cleap.Bridge.A9Tests.elsewhere.L: internal 2 over future frames; public: fixed, fixed; no call site observed uses one
+Cleap.Bridge.A9Tests.fib.A1.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A9Tests.fib.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A9Tests.lazyPair.L: internal 1 over future frames; public: fixed, fixed; no call site observed uses one
+Cleap.Bridge.A9Tests.oneCall.L: internal 1 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A9Tests.pureCalls.L: internal 1 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A9Tests.pureOnce.L: internal 1 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A9Tests.strictPair.L: internal 1 over future frames; public: fixed, fixed; no call site observed uses one
+Cleap.Bridge.A9Tests.third.A1.A2.L: internal 3 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A9Tests.third.A1.L: internal 3 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A9Tests.third.L: internal 3 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A9Tests.twoCalls.L: internal 1 over future frames; public: fixed; a call site uses a proper extension

@@ -32,74 +32,41 @@ open Cleap.Bridge.V22Lams
 
 /-! ## The second reading (R4) -/
 
-/-- What the comparison of one body found. -/
-structure Agreement where
-  /-- Sites whose function both readings name, and it is one. -/
-  same : Nat := 0
-  /-- Sites whose function the reading of step V22 doesn't name. -/
-  unknown : Nat := 0
-  faults : Array String := #[]
-  deriving Inhabited
+/-- A use as a disagreement shows it. -/
+def useText (u : V22CallRead.NamedUse) : String :=
+  let scope := match u.scope with
+    | none => ""
+    | some k => s!"lambda {k}, "
+  let fn := match u.fn with
+    | .call p a => s!"the call at {p}, arrow {a}"
+    | .param i a => s!"parameter {i}, arrow {a}"
+    | .lam k a => s!"lambda {k}, arrow {a}"
+    | .other what => what
+  s!"{scope}{u.path} to {fn}"
 
-/-- Compares the calls that a body's record names with the reading of step V22. -/
-def agreement (D : Name) : MetaM Agreement := do
-  let .ok (k, rec) ← findRecord D | return {}
-  let mine := callsOfRun k.unit rec
-  if mine.isEmpty then return {}
-  let (P, uses) ← try V22CallRead.readProg D
-    catch _ => return { unknown := mine.size }
-  let binders := (← getConstInfo D).type.getForallBinderNames
-  let ρ : V22Calls.Env := (List.range binders.length).map fun k => some ⟨.input k, 0⟩
-  let mut out : Agreement := {}
-  -- the place of each lambda met, which has to be one place, and another for another lambda
-  let mut lams : Array (Nat × List Nat) := #[]
-  for u in mine do
-    let some use := uses.find? (·.path == u.path)
-      | out := { out with faults := out.faults.push s!"{D}: {u.path} is read by neither" }
-    let some ref := use.ref | out := { out with unknown := out.unknown + 1 }
-    let v? := V22Calls.eval P (2 * P.length + 32) [] D.toString ρ ref
-    let v' : Option (V22Calls.Origin × Nat) := v?.map fun v => (v.origin, v.arrow)
-    let ok? : Option Bool ← match u.fn.base, v' with
-      | .ret _ (.at D' pl), some (.made inv _ p, _) =>
-        -- made in the call, or in one of its arguments
-        pure <| some <| D' == D && match inv.getLast? with
-          | some c => c == ⟨D.toString, pl⟩
-          | none => pl.isPrefixOf p
-      | .ret _ (.at D' pl), none => pure <| some (D' == D && ref.base == .ret pl)
-      | .ret .., _ => pure (some false)
-      | .param x, some (.input i, j) => pure (some ((binders[i]?.map toString) == some x && j == u.fn.arrow))
-      | .lam i, some (.made [] _ p, j) => do
-        let known := lams.filter fun (i', p') => i' == i || p' == p
-        lams := lams.push (i, p)
-        pure (some (known.all (· == (i, p)) && j == u.fn.arrow))
-      | _, none => pure none
-      | _, _ => pure (some false)
-    match ok? with
-    | some true => out := { out with same := out.same + 1 }
-    | none => out := { out with unknown := out.unknown + 1 }
-    | some false =>
-      out := { out with faults := out.faults.push s!"{D}: the site {u.path} goes to \
-        {PairGen.fnText u.fn.base} in the record, and step V22 reads {v?.map V22CallRead.valText}" }
-  return out
+/-- How many uses of returned functions the record of `D` and the reading of its body have, each the
+same number of times (`V22CallRead.compareUses`); an error if they differ. `0` without a record. -/
+def agreed (D : Name) : MetaM Nat := do
+  match ← V22CallRead.compareUses D with
+  | none => return 0
+  | some (.ok n) => return n
+  | some (.error (r, b)) => throwError "{D}: more often in the record: {r.map useText}; \
+      more often in the body: {b.map useText}"
 
 /-- `#calls_agree`: the record of every keyed body in scope against the reading of step V22. A
 disagreement is an error; the counts are printed. -/
 elab "#calls_agree" : command => liftTermElabM do
-  let mut all : Agreement := {}
+  let mut sites := 0
   let mut bodies := 0
-  let mut unplaced := 0
+  let mut all := 0
   for (D, _) in (recordKeyExt.getState (← getEnv)).toList do
-    let a ← agreement D
-    if a.same + a.unknown + a.faults.size > 0 then bodies := bodies + 1
-    all := { same := all.same + a.same, unknown := all.unknown + a.unknown, faults := all.faults ++ a.faults }
-    if let .ok (k, rec) ← findRecord D then
-      unplaced := unplaced + (rec.sites.filter fun r => r.unit == k.unit && match r.kind with
-        | .applyFn f => f.base.calls.any fun | .at .. => false | _ => true
-        | _ => false).size
-  unless all.faults.isEmpty do throwError m!"{"\n".intercalate all.faults.toList}"
-  unless unplaced == 0 do throwError "{unplaced} calls have no place"
-  logInfo m!"{bodies} bodies hand {all.same + all.unknown} sites to functions that calls returned: \
-    both readings name {all.same}, and agree; step V22's doesn't name {all.unknown}"
+    let n ← agreed D
+    all := all + 1
+    if n > 0 then bodies := bodies + 1
+    sites := sites + n
+  if sites == 0 then throwError "nothing was compared"
+  logInfo m!"{all} bodies compared; {bodies} hand {sites} sites to functions that calls returned, and \
+    both readings name each once"
 
 /-! ## T1: results exchanged -/
 
@@ -198,9 +165,7 @@ run_cmd liftTermElabM do
 run_cmd liftTermElabM do
   for D in [``two.L, ``twoMore.L, ``alias.L, ``arms.G, ``oneResult.L, ``twoClosures.L, ``oneArgument.L,
       ``twoArguments.L, ``prefixed.L, ``chained.L, ``Cleap.Tests.Boundaries.separateForward.L] do
-    let a ← agreement D
-    unless a.same ≥ 2 && a.unknown == 0 && a.faults.isEmpty do
-      throwError "T5: {D}: {a.same}, {a.unknown}, {a.faults}"
+    unless (← agreed D) ≥ 2 do throwError "T5: {D}: {← agreed D}"
 
 -- Every keyed body in scope; the counts depend on the imports, so they aren't checked in.
 #calls_agree

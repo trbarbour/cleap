@@ -1,4 +1,5 @@
 import Cleap.Bridge.V21Read
+import Cleap.Bridge.V24Evidence
 
 /-!
 # Cleap.Bridge.V20G3Class: `#logic_g3_class`, the class of step V20.2 by generation (W7)
@@ -41,6 +42,7 @@ open Lean Meta Elab Command Term
 open Cleap.Bridge.Regions (Record Occ Use UseKind Callee FnRef FnBase validate)
 open Cleap.Bridge.V21Occ (Body)
 open Cleap.Bridge.V21Read (readBody)
+open Cleap.Bridge.V24Evidence
 open Cleap.Meta.PairGen (findRecord recordOfRun readBodyFull NoRecordCause)
 
 
@@ -78,30 +80,9 @@ def digitsOf (u : Name) (r : Record) : MetaM (Nat × Nat × Nat) := do
   | _, _, _ => refuseG3 u m!"its record is not one use delegated to a parameter and two to the \
       level, each at a one-digit path"
 
-/-- Elaborates a closed term against a type, failing on any error. -/
-def elabClosed (stx : TSyntax `term) (ty : Expr) : TermElabM Expr := do
-  let e ← withoutErrToSorry <| Term.elabTermEnsuringType stx ty
-  synthesizeSyntheticMVarsNoPostponing
-  let e ← instantiateMVars e
-  if e.hasMVar || e.hasSyntheticSorry then throwError "not fully elaborated"
-  return e
-
-/-- A value as a closed term of type `ty`, through its `Repr` (which prints full constructor names):
-parsed and elaborated. Nothing rests on the round trip: H3 is stated about the reflected data, and
-the kernel decides the validator's acceptance and the shape on it. No `ToExpr` instance is declared,
-since one would change how every importing module's `#eval` prints these types. -/
-def reflectRepr {α : Type} [Repr α] (x : α) (ty : Expr) : TermElabM Expr := do
-  let txt := toString (repr x)
-  let stx ← match Parser.runParserCategory (← getEnv) `term txt with
-    | .ok stx => pure stx
-    | .error e => throwError "internal: the record's text does not parse: {e}"
-  elabClosed ⟨stx⟩ ty
-
-/-- Adds a generated definition of data and records it for the audit. -/
-def addGenData (n : Name) (ty val : Expr) : MetaM Unit := do
-  addDecl (.defnDecl (mkDefinitionValEx n [] ty val .abbrev .safe []))
-  if ← Cleap.Meta.Atomic.recordable n then Cleap.Meta.recordGenerated #[n]
-  Cleap.Meta.Atomic.checkpoint "decl"
+/-- `#occurrences G`: the data read from `G`, or the refusal. Emits nothing. -/
+elab "#occurrences " g:ident : command => Lean.Elab.Command.liftTermElabM do
+  logInfo ((← readBody g.getId).line)
 
 /-- The type of V20's invariant for unit `u` at its digits. -/
 def invType (u : Name) (a j₁ j₂ : Nat) : TermElabM Expr := do
@@ -237,16 +218,6 @@ def productionRefusal (G : Name) : MetaM (Option ProdRefusal) := do
     if let some sup := shared then return some (.sharedSupply sup)
     return some (.other why)
   | _ => return none
-
-/-- **Whether theorem `thm` is evidence of type `ty`** (W2): it is a registered generated proof,
-and its type is `ty`, not merely its name the expected one. The reason when it is not. -/
-def notEvidence? (thm : Name) (ty : Expr) : MetaM (Option String) := do
-  let some ci := (← getEnv).find? thm | return some s!"there is no `{thm}`"
-  unless ci matches .thmInfo _ do return some s!"`{thm}` is not a theorem"
-  unless (Cleap.Meta.generatedProofExt.getState (← getEnv)).contains thm do
-    return some s!"`{thm}` is not a registered generated proof"
-  unless ci.type == ty do return some s!"`{thm}` has another type than this unit's"
-  return none
 
 /-- **Whether `u.g3Body` is the occurrences the reader reads from `u.G` now.** The erasure alone
 does not decide it: two units that differ only before inlining have one erasure. -/

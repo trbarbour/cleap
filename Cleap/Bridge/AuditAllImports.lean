@@ -15,6 +15,7 @@ import Cleap.Bridge.A5Tests
 import Cleap.Bridge.A6Tests
 import Cleap.Bridge.A7Tests
 import Cleap.Bridge.A8Tests
+import Cleap.Bridge.A9Tests
 import Cleap.Bridge.AbsCases
 import Cleap.Bridge.AbsCasesTests
 import Cleap.Bridge.AbsCert
@@ -295,6 +296,9 @@ import Cleap.Bridge.V23Rec
 import Cleap.Bridge.V23Source
 import Cleap.Bridge.V23Term
 import Cleap.Bridge.V23Tests
+import Cleap.Bridge.V24Decide
+import Cleap.Bridge.V24Evidence
+import Cleap.Bridge.V24List
 import Cleap.Bridge.V2Regressions
 import Cleap.Bridge.V5Client
 import Cleap.Bridge.V5Emission

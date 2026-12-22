@@ -29,7 +29,8 @@ namespace Cleap.Bridge.V22Class
 open Lean Meta Elab Command Term
 open Cleap.Bridge.V22Zip
 open Cleap.Bridge.V22Read (readStep agrees fuelFault)
-open Cleap.Bridge.V20G3Class (reflectRepr addGenData notEvidence? productionRefusal)
+open Cleap.Bridge.V20G3Class (productionRefusal)
+open Cleap.Bridge.V24Evidence (reflectRepr addGenData notEvidence?)
 
 /-- A refusal of `#logic_nested_class`. -/
 def refuseN {α : Type} (u : Name) (msg : MessageData) : MetaM α :=

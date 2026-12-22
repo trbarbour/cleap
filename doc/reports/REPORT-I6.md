@@ -34,7 +34,12 @@ covered the build verdict, not the output of executables.
 module on the `.olean` of every transitive import (Lean environments are transitive). On a scratch package,
 Lake cut off a change that left the `.olean` byte-identical, but a change to an unused definition rebuilt every
 transitive importer, whose `.olean` files came out byte-identical. The experimental module system did not avoid
-this under Lake 4.25 (scratch only, unverified on the tree). The same fan-out appeared under the old cache. Most
+this under Lake 4.25 (scratch only, unverified on the tree). *Corrected on 22 December (step I15): in a chain whose
+files are all modules it does, on the same Lean 4.25.0. `python3 scripts/module_experiment.py` shows it: an edit of a
+private helper, or of a hidden body, builds only the edited module again. It doesn't where a client is a legacy file,
+which reads every private part, or where a proof beside the definition uses its equation lemmas (`simp [f]`), which
+state the body in the public file; `doc/reports/REPORT-I15.md` section 2. This tree holds legacy files only, so for it
+the finding stands.* The same fan-out appeared under the old cache. Most
 PRs of the round touched near-root modules, so their landing runs built 350 to 400 of about 700 jobs.
 
 **F3. Refreshing before `main`'s store is saved costs rebuilds.** 364 of 1,121 rebuilt modules in three landing
