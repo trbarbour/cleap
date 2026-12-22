@@ -83,3 +83,25 @@ What to expect, stated so that it can be refuted: after P1 to P3, a landing that
 2. **Codex after a refresh: confirmed.** A conflict-free merge of `main` keeps the earlier Codex review; a resolved conflict or an edit asks for a new one. `doc/CHECKS.md` rule 5 says so.
 3. **Visibility: public** (the repository was private when the merge log was written). Consequences for the store. A run for a pull request from a fork takes its workflow from the fork's change, can upload artifacts, and writes caches in that pull request's own scope; it can't write `main`'s cache. So: an artifact is a source only when its run belongs to this repository and its head has landed (`doc/TASK-I7.md` K6), and a fork's pull request restores `main`'s store and its own, as any other does. Lake's input hash isn't a defence against a deliberate collision; the restriction on who can write a store is. Worth checking in the repository's settings: that workflows from first-time outside contributors need approval before they run.
 4. **Targets (N3): accepted.** A median of 15 minutes from approval to landing, nine in ten within 45.
+
+## 7. After steps I7, I8 and I9 (21 December, second round)
+
+Figures: `doc/integration/merge-log.md` section 3.7, and `doc/reports/REPORT-I7.md`, `REPORT-I8.md`, `REPORT-I9.md`.
+
+| Expected (section 5) | Found |
+| --- | --- |
+| Median from approval to landing under 15 minutes | 9.5 over twelve landings. Met. |
+| Nine in ten within 45 minutes | Ten of twelve. Not met; both cases have a named cause (the memo comparison; a conflict behind it). |
+| A landing that builds nothing takes under five minutes of run time | About six: the build at about one, then the longer half of the self-test, four and a half to six. Not met. |
+| It starts within a minute of the previous landing | Where nothing else intervened: 281 started one minute after 282. |
+| P4: large rebuilds 18 to 13, median 360 to 77 | **Wrong.** 25 to 23, and 317 to 294, over 43 landings. A change that adds a module nearly always edits another near the root. What P4 did give: adding a library module rebuilds 34 modules, where it rebuilt 365. |
+| P6: two changes in one candidate | No neighbouring pair of 63 was eligible. |
+
+The error in P4's estimate was to count edits of one file at a time. A boundary is now judged by replaying whole landings.
+
+**Next, in order** (`doc/TASK-I10.md`): the two classification gaps; one file for each contribution in the self-tests and the examples, since those shared files cause the conflicts and most refusals of a pair; the memo comparison under 20 minutes. Then the stage before approval, which is now the longest: its parts are measured first.
+
+**For Tim to decide:**
+
+1. **Park the trial of two changes?** Recommended. The queue is short (three at most) and a landing takes about seven minutes, so a pair would save about that, and none has been eligible. Parked means: no candidate lands, the dry run and its script stay, `CLAUDE.md` needs no amendment, and the log records whether a pair would have been admitted, so that the question can be reopened on evidence. The move to an organization falls away with it.
+2. **May a refresh that only regenerates generated files keep the earlier review?** Recommended: yes, when the integrator's merge differs from a conflict-free one only in the files that `lake exe inventory --write` writes, and running that command again changes nothing. `doc/CHECKS.md` rule 5 asks for a new review until this is decided.
