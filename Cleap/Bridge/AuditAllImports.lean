@@ -264,6 +264,14 @@ import Cleap.Bridge.V22Lams
 import Cleap.Bridge.V22Read
 import Cleap.Bridge.V22Twin
 import Cleap.Bridge.V22Zip
+import Cleap.Bridge.V23Arm
+import Cleap.Bridge.V23Class
+import Cleap.Bridge.V23Fixtures
+import Cleap.Bridge.V23Lams
+import Cleap.Bridge.V23Rec
+import Cleap.Bridge.V23Source
+import Cleap.Bridge.V23Term
+import Cleap.Bridge.V23Tests
 import Cleap.Bridge.V2Regressions
 import Cleap.Bridge.V5Client
 import Cleap.Bridge.V5Emission
