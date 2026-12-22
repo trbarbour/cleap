@@ -191,6 +191,10 @@ class ApiError(RuntimeError):
     pass
 
 
+class DoesNotMerge(ApiError):
+    """Two changes conflict in their text (`build_candidate`)."""
+
+
 def gh(args: list[str], tries: int = 3) -> Any:
     """One `gh api` call. A read is retried on failure (transient errors); a write (`-X`) is not."""
     write = "-X" in args
@@ -341,9 +345,16 @@ def is_regenerated(sha: str, paths: frozenset[str], tool: Tool = INVENTORY) -> b
         return False
 
 
-def merge_kind(sha: str, parents: list[str], trusted: bool = True) -> MergeKind:
+def in_this_repository(repo: str, pr: dict[str, Any]) -> bool:
+    """Whether the pull request's branch is in `repo` (not a fork's, nor a deleted fork's)."""
+    head_repo = pr["head"]["repo"]
+    return head_repo is not None and bool(head_repo["full_name"] == repo)
+
+
+def merge_kind(sha: str, parents: list[str], trusted: bool) -> MergeKind:
     """How the two-parent commit `sha` relates to GitHub's merge of its parents. `trusted`: the branch is in this
-    repository; the check of a regenerated merge runs that tree's own tool, so it isn't run for a fork's."""
+    repository (`in_this_repository`); the check of a regenerated merge runs that tree's own tool, so it isn't run for
+    a fork's, even one that landed. It has no default: each caller must say."""
     return _merge_kind(sha, tuple(parents), trusted)
 
 
@@ -416,8 +427,7 @@ def frozen_and_after(repo: str, number: int) -> list[str]:
                              capture_output=True, text=True, check=False)
     if fetched.returncode != 0:
         raise ApiError(f"git fetch refs/pull/{number}/head: {fetched.stderr.strip()}")
-    head_repo = gh([f"repos/{repo}/pulls/{number}"])["head"]["repo"]
-    trusted = head_repo is not None and head_repo["full_name"] == repo
+    trusted = in_this_repository(repo, gh([f"repos/{repo}/pulls/{number}"]))
     commits = gh_pages(f"repos/{repo}/pulls/{number}/commits")
     if len(commits) >= 250:
         # The endpoint lists at most 250 commits: the history can't be shown complete, so no review is inherited.
@@ -606,7 +616,7 @@ def observe(repo: str, number: int, recorded_main: str, recorded_head: str, move
     m = main_sha(repo)
     behind = not ancestor(repo, m, head)
     done, failed = main_run(repo, m)
-    own = pr["head"]["repo"] is not None and pr["head"]["repo"]["full_name"] == repo
+    own = in_this_repository(repo, pr)
     if behind and pr.get("mergeable") is False and own:
         git("fetch", "-q", "origin", f"refs/pull/{number}/head", "+refs/heads/main:refs/remotes/origin/main")
     return Obs(pr_open=pr["state"] == "open", main_sha=m, recorded_main=recorded_main, main_moves=moves,
@@ -692,7 +702,7 @@ def _integrate(repo: str, number: int, dry: bool, logpath: str | None, poll: flo
             # A plain push: refused when the branch moved since (the refresh descends from the recorded head only).
             git("push", "-q", "origin", f"{new}:refs/heads/{branch}")
             log(logpath, {"pr": number, "event": "regenerated", "head": new, "branch": branch,
-                          "review_kept": merge_kind(new, [o.head_sha, o.main_sha]) in REVIEW_KEPT,
+                          "review_kept": merge_kind(new, [o.head_sha, o.main_sha], True) in REVIEW_KEPT,
                           "note": "tell the change's thread that its branch moved"})
             for _ in range(60):   # until GitHub shows it on the pull request
                 if gh([f"repos/{repo}/pulls/{number}"])["head"]["sha"] != o.head_sha:
@@ -964,6 +974,19 @@ def offered_change(repo: str, number: int, recorded_main: str) -> Change:
                   o.docs_only)
 
 
+def pair_verdict(repo: str, main: str, a: Change, b: Change,
+                 build: Callable[[str, str, Change, Change, str], str] | None = None,
+                 rebuilt: Callable[[str, frozenset[str]], frozenset[str]] = rebuild_set) -> Admit | Refuse:
+    """B1 and B2 for two changes, on the import graph of the tree that holds both, as `candidate` decides them: one
+    change can add an import of a module that the other touches. (`build`, `rebuilt`: replaced by the self-test.)"""
+    try:
+        tip = (build or build_candidate)(repo, main, a, b, f"/tmp/pair-{a.pr}-{b.pr}")
+    except DoesNotMerge as e:   # no such tree: the reasons that need no graph, and this one
+        v = admit(a, b, frozenset(), frozenset())
+        return Refuse(f"{v.why}; {e}" if isinstance(v, Refuse) else str(e))
+    return admit(a, b, rebuilt(tip, a.files), rebuilt(tip, b.files))
+
+
 def log_pairs(repo: str, number: int, logpath: str | None) -> None:
     """I10 K10: at each selection, record for every other open change whether it would have been admitted beside the
     selected one, and why not, so that the parked trial can be reopened on evidence. Observation only: an error is
@@ -977,10 +1000,8 @@ def log_pairs(repo: str, number: int, logpath: str | None) -> None:
             log(logpath, {"pr": number, "event": "pairs", "others": 0})
             return
         a = offered_change(repo, number, main)
-        rebuild_a = rebuild_set(main, a.files)
         for n in others:
-            b = offered_change(repo, n, main)
-            v = admit(a, b, rebuild_a, rebuild_set(main, b.files))
+            v = pair_verdict(repo, main, a, offered_change(repo, n, main))
             log(logpath, {"pr": number, "event": "pair", "with": n, "admitted": isinstance(v, Admit),
                           "why": None if isinstance(v, Admit) else v.why})
     except (ApiError, KeyError, TypeError, ValueError, AssertionError, OSError, subprocess.CalledProcessError) as e:
@@ -989,8 +1010,8 @@ def log_pairs(repo: str, number: int, logpath: str | None) -> None:
 
 def build_candidate(repo: str, main: str, a: Change, b: Change, workdir: str) -> str:
     """B3: a commit from the recorded main with each exact head merged in order, by two merge commits that keep
-    each change's number and title (B6). Deterministic: the merges carry main's commit date and one identity, so
-    the same three revisions always make the same tip. Raises ApiError on a textual conflict."""
+    each change's number and title (B6). Local: nothing is pushed. Deterministic: the merges carry main's commit date and one identity, so
+    the same three revisions always make the same tip. Raises DoesNotMerge on a textual conflict."""
     date = git("show", "-s", "--format=%cI", main)
     env = {**CANDIDATE_IDENTITY, "GIT_AUTHOR_DATE": date, "GIT_COMMITTER_DATE": date}
     subprocess.run(["git", "worktree", "remove", "--force", workdir], capture_output=True, check=False)
@@ -1003,7 +1024,7 @@ def build_candidate(repo: str, main: str, a: Change, b: Change, workdir: str) ->
                                check=False, cwd=workdir, env={**os.environ, **env})
             if r.returncode != 0:
                 subprocess.run(["git", "merge", "--abort"], capture_output=True, check=False, cwd=workdir)
-                raise ApiError(f"#{c.pr} does not merge cleanly onto the candidate: {r.stdout.strip()[:200]}")
+                raise DoesNotMerge(f"#{c.pr} does not merge cleanly onto the candidate: {r.stdout.strip()[:200]}")
         tip = git("rev-parse", "HEAD", cwd=workdir)
     finally:
         subprocess.run(["git", "worktree", "remove", "--force", workdir], capture_output=True, check=False)
@@ -1410,6 +1431,23 @@ def self_test_candidate() -> int:
     assert codex_summary(st % ("a" * 40, "true", "completed")) == ("a" * 40, False)
     assert codex_summary(st % ("a" * 40, "null", "running")) is None
     assert codex_summary("<!-- codex-review-state:v1 {not json} -->") is None
+    # I10 K10: a logged pair is judged on the tree that holds both changes, where one may import what the other
+    # touches though neither does on main; two changes that conflict are refused for that.
+    pa = Change(1, "1" * 40, "", frozenset({"Cleap/Bridge/X.lean"}), True, False)
+    pb = Change(2, "2" * 40, "", frozenset({"Cleap/Bridge/Y.lean"}), True, False)
+    x, y = "Cleap.Bridge.X", "Cleap.Bridge.Y"
+    graphs = {("main", pa.files): {x}, ("tip", pa.files): {x, y}, ("main", pb.files): {y}, ("tip", pb.files): {y}}
+
+    def graph(rev: str, files: frozenset[str]) -> frozenset[str]:
+        return frozenset(graphs[rev, files])
+
+    def conflict(*_: object) -> str:
+        raise DoesNotMerge("#2 does not merge cleanly onto the candidate")
+    assert isinstance(admit(pa, pb, graph("main", pa.files), graph("main", pb.files)), Admit)
+    pv = pair_verdict("r", "main", pa, pb, lambda *_: "tip", graph)
+    assert isinstance(pv, Refuse) and "imports a module #1 changes" in pv.why, pv
+    pv = pair_verdict("r", "main", pa, pb, conflict, graph)
+    assert isinstance(pv, Refuse) and "does not merge" in pv.why, pv
     # I10 T8 (K10): `candidate --land` refuses before any call to GitHub or git (so it changes nothing).
     err = io.StringIO()
     with contextlib.redirect_stderr(err):

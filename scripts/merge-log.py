@@ -31,8 +31,8 @@ from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from typing import Any, Final
 
-from integrate import (MEMO_CHECK, REQUIRED_CHECK, REVIEW_KEPT, codex_summary, memo_paths, memo_touched,
-                       merge_kind)   # one classifier of a refresh, one parser of Codex's state
+from integrate import (MEMO_CHECK, REQUIRED_CHECK, REVIEW_KEPT, codex_summary, in_this_repository, memo_paths,
+                       memo_touched, merge_kind)   # one classifier of a refresh, one parser of Codex's state
 
 CAUSES: Final = (
     "own CI and review",
@@ -455,6 +455,7 @@ def landing(repo: str, number: int, prev_landing: datetime | None, mains: list[R
     frozen_pushed = frozen_runs[0].queued if frozen_runs else need(
         ts(own[-1]["commit"]["committer"]["date"]), "commit date")
     head = pr["head"]["sha"]
+    trusted = in_this_repository(repo, pr)
     refreshes: list[tuple[str, datetime, str, tuple[datetime, datetime] | None]] = []
     for c in commits:
         if is_refresh(c):
@@ -462,7 +463,7 @@ def landing(repo: str, number: int, prev_landing: datetime | None, mains: list[R
             pushed = rs[0].queued if rs else need(ts(c["commit"]["committer"]["date"]), "commit date")
             prs = [r for r in rs if r.event == "pull_request"]
             span = (prs[-1].started, prs[-1].ended) if prs else None
-            refreshes.append((c["sha"], pushed, merge_kind(c["sha"], [p["sha"] for p in c["parents"]]), span))
+            refreshes.append((c["sha"], pushed, merge_kind(c["sha"], [p["sha"] for p in c["parents"]], trusted), span))
     landing_runs = [r for r in runs_by_sha.get(head, []) if r.event == "pull_request"]
     lrun = landing_runs[-1] if landing_runs else None
     head_checks = checks(repo, head)
