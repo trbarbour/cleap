@@ -14,6 +14,7 @@ events, so the two never compute a time twice. **The record is a clock and never
 - `Selected`, `MainWait`, `Refreshed`, `Landed`: what the queue did, so that a wait for `main`'s run is counted only
   when the queue waited for it (K2).
 - `Blocked`, `Unblocked`, `Overtaken` (K3): what kept a ready change from being next.
+- `OvertakeCost` (step I13, Q5): what being overtaken was expected to cost this change, noted when it was chosen.
 - `Planned`, `PlanEnded` (step I12, L10): the change must wait for another one, noted when the integrator registers it,
   ready or not; and when that other one was closed. The time spent so is not time in the queue.
 - `LookThrown`, `AnswerLost` (step I13, Q1, Q3): the last look before the merge had to be made again, or the answer to the
@@ -31,7 +32,7 @@ import types
 import typing
 from collections.abc import Collection, Iterable, Mapping, Sequence
 from dataclasses import dataclass, fields, replace
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Any, Final, Literal
 
 Carries = Literal["same head", "clean refresh", "regenerated refresh"]
@@ -96,6 +97,21 @@ class Overtaken:
 
 
 @dataclass(frozen=True)
+class OvertakeCost:
+    """Estimates, from the import graph and the rounds before; None where they couldn't be made. The modules to rebuild
+    in both orders: `by` and then this change, or this change and then `by`."""
+    at: datetime
+    by: int
+    reason: str | None
+    left_min: int              # what is left of this change's 45 minutes from readiness to landing
+    lands_in_min: int | None   # when it would land if it goes second, its own refresh included
+    by_first: int | None
+    this_second: int | None
+    this_first: int | None
+    by_second: int | None
+
+
+@dataclass(frozen=True)
 class Planned:
     at: datetime
     on: int                    # the pull request to wait for
@@ -131,7 +147,7 @@ class Shadow:
     branch: str
 
 
-Event = Ready | Selected | MainWait | Refreshed | Landed | Blocked | Unblocked | Overtaken | Planned | PlanEnded \
+Event = Ready | Selected | MainWait | Refreshed | Landed | Blocked | Unblocked | Overtaken | OvertakeCost | Planned | PlanEnded \
     | LookThrown | AnswerLost | Shadow
 EVENTS: Final[Mapping[str, type[Event]]] = {c.__name__: c for c in typing.get_args(Event)}
 
@@ -203,6 +219,9 @@ def render(events: Sequence[Event]) -> str:
             said.append(f"ready {stamp(e.at)} (checks on `{e.head[:10]}`, review of `{e.reviewed[:10]}`)")
         elif isinstance(e, Overtaken):
             said.append(f"overtaken by {e.by}")
+        elif isinstance(e, OvertakeCost):
+            lands = "unknown" if e.lands_in_min is None else f"about {e.lands_in_min} min"
+            said.append(f"{e.by} chosen before it: {e.left_min} min were left, to land second {lands}")
         elif isinstance(e, Blocked):
             said.append(f"blocked {stamp(e.at)}")
         elif isinstance(e, Unblocked):
@@ -424,6 +443,25 @@ def pick(waiting: Sequence[Waiting], allowed: Collection[int], by_hand: int | No
     return Pick(chosen, older, ahead.get(chosen) if older else None)
 
 
+# I13 Q5, Q6: what an overtake may cost. The aim is nine in ten landed within this time from readiness (N3).
+ALLOWANCE: Final = timedelta(minutes=45)
+
+
+def allowance_left(ready: datetime, at: datetime) -> int:
+    return round((ready + ALLOWANCE - at).total_seconds() / 60)
+
+
+def refuse_overtake(this: int, cost: OvertakeCost) -> Halt | None:
+    """Q6: without a reason, a change may go before an older ready one only if that one still lands within its time. An
+    estimate that couldn't be made shows nothing, so then a reason is needed too. (A change that waits for the other
+    one is blocked, not overtaken.)"""
+    if cost.reason is not None or (cost.lands_in_min is not None and cost.lands_in_min <= cost.left_min):
+        return None
+    lands = "can't be estimated" if cost.lands_in_min is None else f"would take about {cost.lands_in_min} minutes"
+    return Halt(f"PR {this} has {cost.left_min} of its 45 minutes left, and to land after PR {cost.by} {lands}: land PR {this} "
+                f"first, or give the reason (--ahead {cost.by}:REASON)")
+
+
 # ---------------------------------------------------------------------------------------------------------------
 # K2, K9: runs on heads that were replaced.
 
@@ -477,7 +515,7 @@ def self_test() -> int:
 
     # A record survives the comment, whatever a reason says; a comment that isn't one, or that was altered, does not pass.
     events: tuple[Event, ...] = (r, Blocked(T("10:05"), "PR 7 --> @x"), Unblocked(T("10:06")), Overtaken(T("10:07"), 8, None),
-                                 Selected(T("10:08"), "m", "h"), MainWait(T("10:08"), T("10:09")),
+                                 OvertakeCost(T("10:07"), 8, None, 38, None, 1, 2, 3, 4), Selected(T("10:08"), "m", "h"), MainWait(T("10:08"), T("10:09")),
                                  Refreshed(T("10:09"), "m", "h2", "clean"), Landed(T("10:40"), "z"),
                                  Planned(T("09:50"), 5), PlanEnded(T("10:12"), 5),
                                  LookThrown(T("10:30"), "a read had to pause", 35), AnswerLost(T("10:31"), "not merged"),
@@ -486,7 +524,7 @@ def self_test() -> int:
     body = render(events)
     assert parse(body) == events and body.count("-->") == 1 and "@" not in body
     assert parse("a comment that quotes\n" + body) is None
-    for bad in (body.replace('"by": 8', '"by": "8"'), body.replace('"event": "Landed"', '"event": "Merged"'),
+    for bad in (body.replace('"by": 8', '"by": "8"', 1), body.replace('"event": "Landed"', '"event": "Merged"'),
                 body.replace('"until"', '"end"'), body.replace("same head", "trust me"), MARK + "\n[]"):
         assert bad != body
         try:
@@ -509,6 +547,11 @@ def self_test() -> int:
     once = [replace(ws[0], overtaken=1), *ws[1:]]
     assert isinstance(pick(once, every, 3, {}), Halt) and isinstance(pick(once, every, None, {3: "x"}), Halt)
     assert pick(once, every, None, {}) == Pick(1, (), None)
+    # I13 T4: an overtake that would use up the older one's time needs a reason; so does one whose cost isn't known.
+    cost = OvertakeCost(T("10:20"), 3, None, allowance_left(T("10:00"), T("10:20")), 24, 400, 200, 200, 400)
+    assert cost.left_min == 25 and refuse_overtake(1, cost) is None
+    for dear in (replace(cost, lands_in_min=26), replace(cost, lands_in_min=None), replace(cost, left_min=-3, lands_in_min=2)):
+        assert isinstance(refuse_overtake(1, dear), Halt) and refuse_overtake(1, replace(dear, reason="1 builds on it")) is None
     # A blocked change is passed without being overtaken, and is first again when the block ends.
     held = [replace(ws[0], blocked="PR 9"), *ws[1:]]
     assert pick(held, every, None, {}) == Pick(2, (), None)

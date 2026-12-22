@@ -40,7 +40,9 @@ Usage:
 The order (step I11, doc/TASK-I11.md K3; the rules are `pick` in scripts/integration_record.py). With `--ready` the
 script lands the oldest ready change of the list first; without it, the list's order is kept. Either way a change that
 goes before an older one that is ready and not blocked overtakes it, which is written in the older one's record; the
-second overtake of one change stops the queue. `--ahead` names a change that others depend on, with the reason;
+second overtake of one change stops the queue. When it is chosen, the oldest change passed over gets an estimate in its
+record: what is left of its 45 minutes, and when it would land; an overtake that would use them up needs a reason (I13 Q5,
+Q6). `--ahead` names a change that others depend on, with the reason;
 `--blocked` one that must wait: where that is for another change, it is noted in the record at once, ready or not, and
 its end too (step I12, L10). When a change becomes ready is written once in a comment of its pull request, its
 integration record (K1), which scripts/merge-log.py reads too. `--shadow` (K6): while the front change's checks run,
@@ -73,7 +75,7 @@ import tempfile
 import time
 from pathlib import Path
 from dataclasses import dataclass, replace
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from collections.abc import Callable, Iterator
 from typing import Any, Final, Literal
 
@@ -1122,12 +1124,40 @@ class Queue:
     def pick(self, waiting: list[record.Waiting], left: list[int]) -> record.Pick | record.Halt | None:
         return record.pick(waiting, left, None if self.by_age or not left else left[0], self.ahead)
 
+    def orders(self, by: int, this: int) -> Orders:
+        """What the two orders of these changes would cost (Q5)."""
+        git("fetch", "-q", "origin", "+refs/heads/main:refs/remotes/origin/main")
+        return compare_orders(main_sha(self.repo), self.seen[by].head, self.seen[this].head)
+
+    def overtake(self, choice: record.Pick, waiting: list[record.Waiting]) -> record.Halt | None:
+        """I13 Q5, Q6: what the oldest of the changes that `choice` goes before would lose is written in its record;
+        a Halt when that is more than it has and no reason was given."""
+        this = choice.passes[0]
+        ready = next(w.ready for w in waiting if w.pr == this)
+        assert ready is not None, "only a ready change is overtaken"
+        at = datetime.now(timezone.utc)
+        left = record.allowance_left(ready, at)
+        cost = record.OvertakeCost(at, choice.pr, choice.reason, left, None, None, None, None, None)
+        try:
+            o = self.orders(choice.pr, this)
+            cost = replace(cost, lands_in_min=round(o.by_first.minutes + o.this_second.minutes), by_first=o.by_first.modules,
+                           this_second=o.this_second.modules, this_first=o.this_first.modules, by_second=o.by_second.modules)
+        except OBSERVATION_ERRORS as e:
+            log(self.logpath, {"pr": this, "event": "overtake-cost", "error": str(e)[:300]})
+        halt = record.refuse_overtake(this, cost)
+        log(self.logpath, {"pr": this, "event": "overtake-cost", **record.encode(cost), "refused": halt is not None})
+        if halt is None:
+            self.note(this, cost)
+        return halt
+
     def choose(self) -> record.Pick | record.Halt | None:
         """The next change to land (K3)."""
         waiting = self.look(verify=True)
         choice = self.pick(waiting, self.left)
         log(self.logpath, {"event": "order", "ready": [[w.pr, None if w.ready is None else record.stamp(w.ready),
                                                         w.blocked] for w in waiting], "choice": str(choice)})
+        if isinstance(choice, record.Pick) and choice.passes:
+            choice = self.overtake(choice, waiting) or choice
         self.passes = choice if isinstance(choice, record.Pick) else None
         self.passed = {} if self.passes is None else {n: record.last_ready(self.seen[n].events) for n in self.passes.passes}
         return choice
@@ -1170,6 +1200,53 @@ class Queue:
                     self.note(n, e)
         except OBSERVATION_ERRORS as e:
             log(self.logpath, {"pr": front, "event": "meanwhile", "error": str(e)[:300]})
+
+
+# I13 Q5, Q7: the two orders of two changes, estimated. The minutes of a landing run are a straight line through the
+# fifteen landings of 22 December, 09:14 to 17:50 (merge-log.md 3.9 and 3.10; the residual's deviation is 3 minutes),
+# against the modules that its change reaches; between two landings the queue took a minute and a half.
+RUN_MIN: Final = 9.0
+MODULE_MIN: Final = 0.0205
+BETWEEN_MIN: Final = 1.5
+
+
+@dataclass(frozen=True)
+class Step:
+    """One landing in an order: the modules its refresh would build again, and its minutes."""
+    modules: int
+    minutes: float
+
+
+@dataclass(frozen=True)
+class Orders:
+    by_first: Step
+    this_second: Step
+    this_first: Step
+    by_second: Step
+
+
+def next_step(main: str, head: str) -> tuple[Step, str]:
+    """Landing `head` on `main`, and the commit that `main` would then be. What must be built again are the modules that
+    both the change and what landed since it was last tested reach: the rest is in the store of one side or the other."""
+    if ancestor_local(main, head):
+        return Step(0, BETWEEN_MIN), head
+    merged = subprocess.run(["git", "merge-tree", "--write-tree", "--name-only", "--no-messages", main, head],
+                            capture_output=True, text=True, check=False)   # with .gitattributes: lists are joined
+    if merged.returncode != 0:
+        raise DoesNotMerge(f"{head[:10]} does not merge cleanly into {main[:10]}")
+    new = git("commit-tree", merged.stdout.split()[0], "-p", main, "-p", head, "-m", "An order, estimated: never to be pushed",
+              env=CANDIDATE_IDENTITY)
+    mine = change_files(main, head)
+    if is_docs_only(mine):
+        return Step(0, BETWEEN_MIN), new
+    modules = len(rebuild_set(new, mine) & rebuild_set(new, change_files(head, main)))
+    return Step(modules, BETWEEN_MIN + RUN_MIN + MODULE_MIN * modules), new
+
+
+def compare_orders(main: str, by: str, this: str) -> Orders:
+    by_first, after_by = next_step(main, by)
+    this_first, after_this = next_step(main, this)
+    return Orders(by_first, next_step(after_by, this)[0], this_first, next_step(after_this, by)[0])
 
 
 def closed_at(repo: str, number: int) -> datetime:
@@ -1872,6 +1949,7 @@ def self_test_queue() -> None:
             for n in ready:
                 self.seen[n] = Seen(f"h{n}", n, (), ())
             self.down = False
+            self.takes: float | None = 0.0     # the minutes of each landing in either order; None: no estimate
             self.written: dict[int, tuple[record.Event, ...]] = {}
 
         def write(self, number: int, comment: int | None, events: tuple[record.Event, ...]) -> int | None:
@@ -1879,6 +1957,11 @@ def self_test_queue() -> None:
                 raise ApiError("GitHub is down")
             self.written[number] = events
             return comment
+
+        def orders(self, by: int, this: int) -> Orders:
+            if self.takes is None:
+                raise DoesNotMerge("they conflict")
+            return Orders(*(Step(n, self.takes) for n in (1, 2, 3, 4)))
 
         def look(self, verify: bool = False) -> list[record.Waiting]:
             return [record.Waiting(n, t, len(record.overtakes_of(self.seen[n].events)),
@@ -1902,14 +1985,28 @@ def self_test_queue() -> None:
     three = {7: at(30), 8: at(10), 9: at(20)}
     assert land(Simulated(dict(three)), [7, 8, 9], True) == (0, [8, 9, 7])
     # By hand: 7 overtakes 8 and 9 once, without a reason; 9 would overtake 8 a second time.
-    q = Simulated(dict(three))
+    fresh = datetime.now(timezone.utc)
+    late = {7: fresh, 8: fresh - timedelta(minutes=20), 9: fresh - timedelta(minutes=10)}
+    q = Simulated(dict(late))
     assert land(q, [7, 9, 8], False) == (1, [7])
-    assert [type(e) for e in q.seen[8].events] == [record.Overtaken] and len(record.overtakes_of(q.seen[9].events)) == 1
+    assert [type(e) for e in q.seen[8].events] == [record.OvertakeCost, record.Overtaken] and len(record.overtakes_of(q.seen[9].events)) == 1
     # One change ahead, with its reason in the record of the one it passed; the rest by age.
     q = Simulated(dict(three), ahead={9: "7 builds on it"})
     assert land(q, [7, 8, 9], True) == (0, [9, 8, 7])
-    e = q.seen[8].events[0]
+    e = q.seen[8].events[1]
     assert isinstance(e, record.Overtaken) and (e.by, e.reason) == (9, "7 builds on it")
+    # I13 T4: 8 has 25 minutes left. An overtake that would take 26 is refused, and nothing is written; so is one whose
+    # cost can't be told; with a reason both go, and the record of the one overtaken says what was expected.
+    for takes in (13.0, None):
+        q = Simulated(dict(late))
+        q.takes = takes
+        assert land(q, [7, 8], False) == (1, []) and q.seen[8].events == ()
+        q = Simulated(dict(late), ahead={7: "8 builds on it"})
+        q.takes = takes
+        assert land(q, [7, 8], False) == (0, [7, 8])
+        c = q.seen[8].events[0]
+        assert isinstance(c, record.OvertakeCost) and (c.by, c.reason, c.left_min) == (7, "8 builds on it", 25), c
+        assert (c.lands_in_min, c.this_second) == ((26, 2) if takes else (None, None)), c
     # A blocked change isn't overtaken; one that isn't ready is left, and the run says so.
     q = Simulated(dict(three), blocked={8: "PR 7"})
     assert land(q, [7, 9], True) == (0, [9, 7]) and q.seen[8].events == ()
@@ -1932,13 +2029,13 @@ def self_test_queue() -> None:
         globals().update(real)
     assert [type(e) for e in q.written[7]] == [record.Ready, record.Landed]
     # A change that became ready anew after the selection starts a new count.
-    q = Simulated(dict(three))
+    q = Simulated(dict(late))
     q.left = [7, 8]
     with contextlib.redirect_stdout(io.StringIO()):
         assert q.choose() == record.Pick(7, (8, 9), None)
         q.note(8, record.Ready(at(45), at(45), "h", "h", "", at(45), at(45), (), "same head"))
         q.landed(7, "m")
-    assert len(q.seen[8].events) == 1 and [type(e) for e in q.seen[9].events] == [record.Overtaken]
+    assert not record.overtakes_of(q.seen[8].events) and [type(e) for e in q.seen[9].events] == [record.Overtaken]
     # K6: the shadow takes the change that this run would land next: by age, by hand, or the one ahead; never one that
     # wasn't asked for, isn't ready or is blocked.
     q = Simulated(dict(three))
