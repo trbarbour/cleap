@@ -1,4 +1,4 @@
-import Audit.Registration
+import Audit.RegistrationCheck
 import Cleap.Bridge.AddRefRec
 import Cleap.Bridge.E8Rollback
 import Cleap.Bridge.GraphGenPair

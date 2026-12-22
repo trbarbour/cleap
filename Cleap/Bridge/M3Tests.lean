@@ -1,6 +1,10 @@
 import Cleap.Bridge.M3Client
 import Cleap.Bridge.M2Client
-import Cleap.Bridge.E9Tests
+import Cleap.Bridge.ClientView
+import Cleap.Bridge.E8Rollback
+import Cleap.Bridge.GraphGenPair
+import Cleap.Bridge.NegTableGen
+import Audit.RegistrationCheck
 
 /-!
 # Cleap.Bridge.M3Tests: the acceptance test with a result that isn't the private variable (step M3)

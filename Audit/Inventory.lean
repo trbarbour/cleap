@@ -366,13 +366,15 @@ under `Cleap/Bridge/E5Fixtures/`). -/
 def e5FixturesAggregator : Name := `Cleap.Bridge.E5Fixtures
 
 /-- **What the audit job imports** (replaces `AuditAll`'s hand list): every example module of the
-main environment that is in `tree`, except the audit jobs, the modules that import one (they would
-form a cycle) and the generated imports module itself, sorted and without repeats. `examples` is the list read from the entry files, so this and the examples
+main environment that is in `tree`, except the audit jobs, the modules that import one or the
+generated imports module (they would form a cycle) and that module itself, sorted and without repeats. `examples` is the list read from the entry files, so this and the examples
 file are computed from one value. Library modules arrive through these; CI2 (`lake exe coverage`) still fails on any generated
 name the job doesn't visit. -/
 def auditJobImports (examples : List Entry) (tree : List (Name × List Name)) : List Name :=
   let jobs : NameSet := auditJobs.foldl (·.insert ·) {}
-  let above := importersOf tree jobs
+  -- Also what imports the generated module without a job: a test over the audit's whole environment
+  -- that doesn't need its verdict (step I14.3).
+  let above := importersOf tree (jobs.insert auditImportsModule)
   let skip : NameSet := (fixtureModules ++ separateModules).foldl (fun s (m, _) => s.insert m)
     (NameSet.empty.insert auditImportsModule)
   let inTree : NameSet := tree.foldl (fun s (m, _) => s.insert m) {}
@@ -417,7 +419,7 @@ def renderExamplesFile (es : List Entry) : String :=
 /-- The generated files: each module and its whole text. -/
 def generatedFiles (examples : List Entry) (tree : List (Name × List Name)) : List (Name × String) :=
   [(auditImportsModule, renderImportsFile
-      "What the audit job `Cleap.Bridge.AuditAll` imports: every example module that doesn't import an audit job."
+      "What the audit job `Cleap.Bridge.AuditAll` imports: every example module that doesn't import an audit job or this module."
       (auditJobImports examples tree)),
    (e5FixturesAggregator, renderImportsFile
       "Every registration fixture module `Cleap.Bridge.E5Fixtures.*`, so that `#registration_complete` (E9Tests) sees each."

@@ -1,5 +1,5 @@
-import Cleap.Bridge.AuditAll
-import Cleap.Bridge.V10Tests
+import Cleap.Bridge.AuditAllImports
+import Cleap.Bridge.V18Fixtures
 import Cleap.Bridge.V18KeyForge
 
 /-!
@@ -36,30 +36,6 @@ open KicsLean (Supply)
 open Cleap.Std (N)
 
 /-! ## T1: R3's four refusals, by the validator alone -/
-
-/-- The record of unit `u`, from the lifter's records, by its key. -/
-def recordOf (u : Name) : MetaM Record := do
-  let D := bodyDeclOf (← getEnv) u
-  match ← Cleap.Meta.PairGen.findRecord D with
-  | .error v => throwError m!"no record for `{u}`: {repr v}"
-  | .ok (k, rec) =>
-    match recordOfRun k.unit rec with
-    | .ok r => return r
-    | .error c => throwError m!"no record for `{u}`: {c.text}"
-
-open KicsLean.NonDet in
-/-- **A swapped receiver**: `addC`'s level with its two sub-supplies exchanged, the allocation at
-`site 0 s` and the recursive call at `site 1 s`. The same uses, at exchanged places. -/
-def mutSwap.G (k : Supply → N.L → N.L → N.L) (lvl : Nat) (s : Supply) (y : N.L) (x : N.L) : N.L :=
-  match x with
-  | .zero => y
-  | .succ x' => Cleap.choice2 (Cleap.Supply.idAt 0 s) (fun _ => (mutSwap.G k lvl (Cleap.Supply.site 1 s) y x').succ)
-      fun _ => N.L.zero
-  | .choice i ars alts => choice i ars fun j => mutSwap.G k lvl s y (alts j)
-  | .fail => fail
-  | .hole i => N.L.narrow i (k s y)
-  | .guard g c x' => guard g c (mutSwap.G k lvl s y x')
-  | .cut => cut
 
 open KicsLean.NonDet in
 /-- **A swapped callee**: `addTwo`'s level with its sub-supply `site 0 s` handed to `addC`'s lift,
@@ -353,10 +329,6 @@ allocates at the same place. -/
 def retMut.L (_lvl : Nat) (s : Supply) (x : N.L) : Supply → N.L → N.L :=
   fun _ _ => Cleap.choice2 (Cleap.Supply.idAt 0 s) (fun _ => x) fun _ => N.L.zero
 
-/-- The verdict on a body against the record of unit `u`. -/
-def against (D : Name) (u : Name) : MetaM Verdict := do
-  validateBody D (← recordOf u)
-
 /--
 info: [Cleap.Meta.PairGen.Verdict.accept,
  Cleap.Meta.PairGen.Verdict.accept,
@@ -549,12 +521,6 @@ structure ModuleReport where
   refused : Nat := 0
   lines : Array String := #[]
 
-/-- The verdict as a short phrase, with its reason. -/
-def verdictLine : Verdict → String
-  | .accept => "accepts"
-  | .refuse why => s!"refuses ({why})"
-  | .noRecord c => s!"has no record ({c.text})"
-
 /-- **T2 for module `M`**: every body whose record module `M` wrote. For a level (`u.G`) both the
 validator and the production checks (`recCallFault`, `sharedRecSupply`) run, and a disagreement,
 or a validator without a record where production accepts, is listed with both verdicts (R2, R3).
@@ -573,7 +539,7 @@ def moduleReport (M : Name) : MetaM ModuleReport := do
     | .noRecord _ => pure ()
     if D.getString! == "G" then
       r := { r with levels := r.levels + 1 }
-      let p ← productionVerdict D
+      let p ← Cleap.Meta.PairGen.withoutG3Exception (productionVerdict D)
       let gap := match v, p with
         | .noRecord _, .accept => true
         | _, _ => v.disagrees p

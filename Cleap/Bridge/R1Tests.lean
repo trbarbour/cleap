@@ -1,6 +1,6 @@
 import Cleap.Bridge.R1Client
 import Cleap.Bridge.E8Rollback
-import Audit.Registration
+import Audit.RegistrationCheck
 
 /-!
 # Cleap.Bridge.R1Tests: the four faults, refusals, registration and rollback (step R1)

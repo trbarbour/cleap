@@ -1,7 +1,7 @@
 import Cleap.Bridge.V21Matcher
 import Cleap.Bridge.E8Rollback
 import Cleap.Tests.RegressCore
-import Audit.Registration
+import Audit.RegistrationCheck
 
 /-!
 # Cleap.Bridge.V21Fixtures: `#logic_matcher_class` on `List.zipWith`'s matcher (step V21.4)

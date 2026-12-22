@@ -1,7 +1,7 @@
 import Cleap.Bridge.E8Rollback
 import Cleap.Bridge.V21Fixtures
 import Cleap.Bridge.V22Class
-import Audit.Registration
+import Audit.RegistrationCheck
 
 /-!
 # Cleap.Bridge.V22Fixtures: `#logic_nested_class` on `List.zipWith` (step V22.2, H1)

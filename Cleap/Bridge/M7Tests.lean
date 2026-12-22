@@ -1,5 +1,9 @@
 import Cleap.Bridge.M7Client
-import Cleap.Bridge.M5Tests
+import Cleap.Bridge.M5Fixtures
+import Cleap.Bridge.E8Rollback
+import Cleap.Bridge.GraphGenPair
+import Cleap.Bridge.NegTableGen
+import Audit.RegistrationCheck
 
 /-!
 # Cleap.Bridge.M7Tests: a repeated unknown, and any result under coupled guards (step M7)
