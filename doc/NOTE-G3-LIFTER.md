@@ -74,7 +74,7 @@ An omission before the body is written is no longer in the list, except through 
 5. **The regressions stay:** a discarded argument, a call hidden in a digit, a matcher and a fuel level that run twice, another unit's theorem, and a table of operations changed under the same occurrences.
 6. **Order.** First the representation in comparison mode, with S5 checked on every unit of the class. Then the switch, in a change of its own.
 
-## 7. Questions for Tim
+## 7. Questions, and what was decided
 
 | # | Question | Recommendation |
 | --- | --- | --- |
@@ -83,3 +83,5 @@ An omission before the body is written is no longer in the list, except through 
 | Q3 | Does `List.zipWith`'s class come in the same step? | No. `List.filter` first; `V22Zip.Step` shows that the second needs a call with two supplies and a selection that binds two fields |
 | Q4 | Should the lifter's record name a returned function by its call? The lifter was outside step V22, so the validator still compares callees, and the call's identity is computed beside it | Yes, in the step that changes the lifter for this. It is one more field in `FnBaseRec.ret` |
 | Q5 | The change touches `Lift.lean` and `CaseTree.lean`, near the root. Alone in its round, or first in one? | First in one |
+
+**Decided on 22 December**, after `doc/REVIEW-I11-V22-A7-P21-G12-M6.md` section 2: as recommended, all five. With three additions: the encoding of a call with two supplies and of a selection that binds two fields is written down before the interface is fixed (Q3); the record keeps the origin of an argument that is returned unchanged (Q4); and a run has an address through the delayed computations it is inside, so that S1 is stated on runs (`doc/TASK-V23.md` W3, W4). `doc/TASK-P22.md` carries Q4. The change to the lifter itself comes after V23's comparison, first in its round (Q5).

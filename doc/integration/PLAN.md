@@ -134,3 +134,21 @@ Figures: `doc/integration/merge-log.md` section 3.8, with its corrected table; `
 **For Tim to decide, when the shadow's figures are in:** may a refresh restore the store of J's run? Nothing depends on the answer before then.
 
 **Decided (Tim, 22 December): yes, with two safeguards.** The early build's tree is read from GitHub's record of its commit, and must be the very tree under test. After a landing, `main`'s run compiles the changed modules again, apart from the early build. The rule is CB3 of `doc/CHECKS.md`; the figures are in `doc/reports/REPORT-I11.md` section 5.
+
+## 9. After step I11 (22 December)
+
+Figures: `doc/integration/merge-log.md` section 3.9; `doc/reports/REPORT-I11.md`; `doc/REVIEW-I11-V22-A7-P21-G12-M6.md` section 1. The time from the end of the build to `all green` was computed again from GitHub’s record and agrees (median 290 seconds).
+
+**What the round showed.** From the latest readiness, a median of 12 minutes and a longest of 47, which was planned: 309 waited for 310. From first readiness, a median of 26. Six changes are few, and none was a burst.
+
+**What is not known yet** is whether the early build (CB3) pays. The log takes a loss as zero, so it can’t say.
+
+| Question | Options | Choice |
+| --- | --- | --- |
+| How long to wait for an early build | A fixed ten minutes (now); a cap by the likely benefit (the review); a race | **A race.** The ordinary build starts at once. The early store is unpacked beside it and taken only if complete first. A cap needs an estimate of the build’s remaining time, and a race needs none. Its cost is a build disturbed by a download |
+| What a red run on `main` means | The newest finished run decides (now); each landed commit has its own state | **Each commit.** `main`’s run is the safeguard that Tim asked for with CB3, and a newer green run may have read from `main`’s cache what the older one failed on. The state is computed from GitHub’s record and stored nowhere |
+| The audit job, which ended last on 309, 312 and 313 | A job of its own for `AuditEqual`; a fourth group of self-tests; neither | **Neither.** A job of its own would have saved 165 seconds on 313, 13 on 309 and nothing on five others. Restoring the store varies more than that, from 22 to 128 seconds |
+
+**Judged again** after ten eligible pairs, with a red, a late and an unused one among them. If the signed total is a loss, CB3 goes back to a measurement.
+
+**The order of the next round.** I12 lands first and alone. P22 is next, the one change near the root. V23, G13, M7 and A8 land as they are ready. M7’s maximum waits for G13’s last part, and that is recorded when it is registered.
