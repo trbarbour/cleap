@@ -191,15 +191,6 @@ jobs:
         run: |
           echo "CB2: no published store restored (${{ steps.published.outputs.reason }}); falling back to main's cache (K7)" >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Restore the PR's own Lake store
-        id: restore-own
-        if: steps.keys.outputs.ispr == 'true' && inputs.cold != true
-        uses: actions/cache/restore@v5
-        with:
-          path: ~/lake-store
-          key: ${{ steps.keys.outputs.save }}
-          restore-keys: ${{ steps.keys.outputs.own }}
-
       - name: Restore main's Lake store for this base
         id: restore-main
         if: inputs.cold != true && steps.unpacked.outputs.ok != 'true'

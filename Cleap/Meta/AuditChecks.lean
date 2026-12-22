@@ -567,3 +567,5 @@ elab "#audit_cycles_on " ids:ident* : command => do
     logInfo s!"audit cycles: {groups.toList}; the shared memo equals fresh walks in both orders"
   else logError s!"audit cycles: the shared memo differs from a fresh walk for {bad.toList}"
 end Cleap.Meta
+
+-- I12, a pair made by hand: never to be merged
