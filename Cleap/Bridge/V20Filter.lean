@@ -1,5 +1,5 @@
 import Cleap.Bridge.Regions
-import Cleap.Tests.Basic
+import Cleap.Bridge.V24List
 
 /-!
 # Cleap.Bridge.V20Filter: a list recursion whose recursive calls sit in a matcher's continuations (step V20.2)

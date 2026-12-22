@@ -1,5 +1,6 @@
 import Cleap.Std.Peano
 import Cleap.Std.Prod
+import Cleap.Bridge.V24List
 open Cleap.Std (N)
 
 /-!
@@ -23,8 +24,9 @@ def n : Nat → N
 
 end Cleap.Tests
 
--- `Prod` is lifted by its owner, `Cleap.Std.Prod` (step P2.1); `Bool` by `Cleap.Std.Bool` (step E3.1).
-deriving instance Lifted for List, Option
+-- `Prod` is lifted by its owner, `Cleap.Std.Prod` (step P2.1); `Bool` by `Cleap.Std.Bool` (step E3.1),
+-- `List` by `Cleap.Bridge.V24List` (step V24.3).
+deriving instance Lifted for Option
 
 namespace Cleap.Tests
 
