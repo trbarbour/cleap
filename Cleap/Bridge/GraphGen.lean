@@ -144,8 +144,7 @@ def leadingBinders (q : Name) : MetaM (Array Name) := do
     | _ => break
   return out
 
-/-- The leading `let` bindings of the skeleton whose value is a binary choice `a <|> b` (step G10):
-the short report names them beside the private unknowns. -/
+/-- The leading `let` bindings of the skeleton whose value is a binary choice `a <|> b` (step G10). -/
 def leadingChoices (q : Name) : MetaM (Array Name) := do
   let some ci := (← getEnv).find? (`LogicSkel ++ q) | return #[]
   let some v := ci.value? | return #[]
@@ -158,6 +157,82 @@ def leadingChoices (q : Name) : MetaM (Array Name) := do
       v := b
     | _ => break
   return out
+
+/-- What a leading binding of a query is, for the report (step G11.5, Y8). -/
+inductive BindingClass where
+  /-- `free`: a dimension of search. -/
+  | free
+  /-- A shared choice, with the number of its decision roots: a dimension of search. -/
+  | choice (roots : Nat)
+  /-- A value that allocates nothing: no dimension of search. -/
+  | det
+  /-- A value that allocates otherwise (a call, a guard inside the binding). -/
+  | other
+
+/-- **The leading bindings of `q`, from allocation data** (step G11.5, Y8): for each leading `let` of
+the lifted program `q.L`, its name and class. A choice's roots are the sites the lifter allocated in
+the binding's value, one for each binary decision; a value that reads neither the supply nor the
+level allocates nothing, so it is deterministic. -/
+def leadingClasses (q : Name) : MetaM (Array (Name × BindingClass)) := do
+  let some v := ((← getEnv).find? (q ++ `L)).bind (·.value?) | return #[]
+  -- `fun lvl s => …`
+  let .lam _ tl (.lam _ ts e _) _ := v | return #[]
+  withLocalDeclD `lvl tl fun lvl => withLocalDeclD `s (ts.instantiate1 lvl) fun s => do
+    let mut e := e.instantiateRev #[lvl, s]
+    let mut out := #[]
+    repeat
+      let some (n, val, b) := (match e with
+        | .letE n _ val b _ => some (n, val, b)
+        | _ => if e.isAppOfArity ``letFun 4 then
+            match e.appArg! with
+            | .lam n _ b _ => some (n, e.appFn!.appArg!, b)
+            | _ => none
+          else none) | break
+      let cls : BindingClass :=
+        if val.isAppOf ``KicsLean.NonDet.hole then .free
+        else if val.isAppOfArity ``Cleap.choice2 5 then .choice (sites s val)
+        else if !val.containsFVar lvl.fvarId! && !val.containsFVar s.fvarId! then .det
+        else .other
+      out := out.push (n, cls)
+      -- A later value may name this binding: only the supply and the level count as allocation.
+      e := b.instantiate1 (mkConst ``Unit.unit)
+    return out
+where
+  /-- The sites `Supply.idAt k s` allocated in a value, each counted once. -/
+  sites (s val : Expr) : Nat := Id.run do
+    let mut seen : Array Expr := #[]
+    let mut todo : Array Expr := #[val]
+    while h : todo.size > 0 do
+      let e := todo[todo.size - 1]
+      todo := todo.pop
+      if e.isAppOfArity ``Cleap.Supply.idAt 2 && e.appArg! == s then
+        unless seen.contains e do seen := seen.push e
+      else
+        match e with
+        | .app f a => todo := (todo.push f).push a
+        | .lam _ t b _ | .forallE _ t b _ => todo := (todo.push t).push b
+        | .letE _ t v b _ => todo := ((todo.push t).push v).push b
+        | .mdata _ b | .proj _ _ b => todo := todo.push b
+        | _ => pure ()
+    return seen.size
+
+/-- **The private bindings in a report** (step G11.5, Y8): free, deterministic and choice bindings
+apart, the choices with the number of decision roots. The free and the choice bindings are the
+dimensions of search. `pubs` are the positions of the public binders. -/
+def privateText (q : Name) (pubs : List Nat) : MetaM MessageData := do
+  let priv := (← leadingClasses q).toList.zipIdx.filter fun (_, j) => j ∉ pubs
+  let pick (p : BindingClass → Bool) : List MessageData :=
+    (priv.filter fun ((_, c), _) => p c).map fun ((n, _), _) => m!"{n.eraseMacroScopes}"
+  let roots := priv.foldl (init := 0) fun r ((_, c), _) => match c with | .choice k => r + k | _ => r
+  let group (label : String) (xs : List MessageData) (tail : String := "") : List MessageData :=
+    if xs.isEmpty then [] else [m!"{label} {MessageData.joinSep xs ", "}{tail}"]
+  let chs := pick fun | .choice _ => true | _ => false
+  let gs := group "free" (pick fun | .free => true | _ => false)
+    ++ group "deterministic" (pick fun | .det => true | _ => false)
+    ++ group (if chs.length == 1 then "choice" else "choices") chs
+      s!" ({roots} root{if roots == 1 then "" else "s"})"
+    ++ group "other" (pick fun | .other => true | _ => false)
+  return if gs.isEmpty then m!"none" else MessageData.joinSep gs "; "
 
 /-! ### The short report (step U1.3, V3 of doc/TASK-U1.md) -/
 
@@ -200,26 +275,18 @@ def eachInput (closed : Bool) : String := if closed then "" else "at each public
 def atInput (input : String) : String :=
   if input.isEmpty then "" else s!"at the input {input}, "
 
-/-- The short report of the first request: public binders in order, private unknowns, the
+/-- The short report of the first request: public binders in order, private bindings, the
 observation and the graph. -/
 def graphShort (q : Name) (pubs : List (Name × Nat)) : MetaM MessageData := do
-  let names ← leadingUnknowns q
-  let pos := pubs.map (·.2)
   let mut bs : List MessageData := []
   for (x, j) in pubs do bs := bs ++ [← binderText q x j]
-  let privs := (names.toList.zipIdx.filter fun (_, j) => j ∉ pos).map fun (n, _) =>
-    m!"{n.eraseMacroScopes}"
-  let chs ← leadingChoices q
-  let privText := if privs.isEmpty then m!"none" else MessageData.joinSep privs ", "
-  let chText := if chs.isEmpty then m!"" else
-    m!"; shared choices: {MessageData.joinSep (chs.toList.map fun n => m!"{n.eraseMacroScopes}") ", "} (step G10)"
   let s := if pubs.length == 1 then "" else "s"
   let order := if pubs.length > 1 then " (in this order)" else ""
   let pubText := if pubs.isEmpty then m!"no public input" else
     m!"public input{s} {MessageData.joinSep bs ", "}{order}"
   let graphText := if pubs.isEmpty then "the graph, the results the query admits"
     else "the graph, relating each public input to the results it admits"
-  return m!"#logic_graph {q}: {pubText}; private unknowns: {privText}{chText}" ++
+  return m!"#logic_graph {q}: {pubText}; private bindings: {← privateText q (pubs.map (·.2))}" ++
     m!"\nobservation: {← observationText q}" ++
     m!"\n{← declText (q ++ `graph)}: {graphText}"
 
@@ -864,12 +931,12 @@ def guardProps (δ : Term) (items : List Item) (skip : Option Nat := none) :
   return out
 
 /-- **What a leading private binder is** (steps G9.1, G10.2; Y7: the shape read as data, with its
-components): a private number, a private pair of numbers, a shared choice of numbers with its two
-alternatives, or something out of scope. -/
+components): a private number, a private pair of numbers, a shared choice of numbers with its
+term, or something out of scope. -/
 inductive PrivKind where
   | freeNat
   | freePair
-  | choiceNat (ea eb : Expr)
+  | choiceNat (e : Expr)
   | other
 
 /-- Whether a binder kind is a shared choice. -/
@@ -890,8 +957,8 @@ def leadingPrivsF : Nat → Expr → TermElabM (Except String (List PrivKind × 
         if ← isNatTy ty then pure (some .freeNat)
         else if ← isPairNatTy ty then pure (some .freePair)
         else pure (some .other)
-      | some (``Cleap.Source.Tm.choice, #[_, _, ea, eb]) =>
-        if ← isNatTy ty then pure (some (.choiceNat ea eb)) else pure (some .other)
+      | some (``Cleap.Source.Tm.choice, _) =>
+        if ← isNatTy ty then pure (some (.choiceNat bnd)) else pure (some .other)
       | _ => pure none
     let some k := k? | return .ok ([], e)
     match ← leadingPrivsF n rest with
@@ -910,6 +977,36 @@ def altDetProofF : Nat → Expr → TermElabM (Option Term)
       | some pf => return some (← `(Cleap.Bridge.DetBind.DetT.succ $pf))
       | none => return none
     | _ => return none
+
+/-- **A choice's alternatives, read** (step G11.4, Y6): the numbers they are, as a proposition on `z`
+in the shape of the choice's tree (`none` when every alternative fails, which contributes no
+disjunct), a number among them, and the `AltsRead` proof. -/
+def readAltsF : Nat → List SVal → Expr → Term → Term →
+    TermElabM (Except String (Option (Term × Term) × Term))
+  | 0, _, _, _, _ => return .error "a choice too deep to read"
+  | n + 1, env, e, δ, z => do
+    match ← viewTm? e with
+    | some (``Cleap.Source.Tm.choice, #[_, _, ea, eb]) =>
+      match ← readAltsF n env ea δ z, ← readAltsF n env eb δ z with
+      | .ok (some (pA, wA), hA), .ok (some (pB, _), hB) =>
+        return .ok (some (← `($pA ∨ $pB), ← `(Exists.imp (fun _ h => Or.inl h) $wA)),
+          ← `(Cleap.Bridge.GraphRead.AltsRead.choice $hA $hB))
+      | .ok (some r, hA), .ok (none, hB) =>
+        return .ok (some r, ← `(Cleap.Bridge.GraphRead.AltsRead.choiceFailR $hA $hB))
+      | .ok (none, hA), .ok (r, hB) =>
+        return .ok (r, ← `(Cleap.Bridge.GraphRead.AltsRead.choiceFailL $hA $hB))
+      | .error err, _ | _, .error err => return .error err
+    | some (``Cleap.Source.Tm.failed, _) =>
+      return .ok (none, ← `(Cleap.Bridge.GraphRead.AltsRead.failed))
+    | _ =>
+      let .ok (.num tA) := ← readResult env e
+        | return .error "a shared choice whose alternatives are not numbers of the inputs \
+            (step G10.2)"
+      let some h := ← altDetProofF n e
+        | return .error "a shared choice whose alternatives are not `succ^k 0` or `succ^k y` \
+            (step G10.2)"
+      return .ok (some (← `($z = $tA), ← `(⟨$tA, rfl⟩)),
+        ← `(Cleap.Bridge.GraphRead.AltsRead.num $h (A := $tA) rfl))
 
 /-- **`q.graph_iff` with two or more leading private binders** (step G9.1, D1, C1): the nested
 existential in binding order, `∃ y₁ …, ∃ y₂ …, P ∧ v = r`, a private number contributing one number
@@ -958,8 +1055,8 @@ def emitGraphIffNested (cmd q : Name) (route : GraphRoute) (binders : Array Iden
   let mut envN := env
   let mut δs : List Term := []
   let mut rests : List Expr := []
-  -- Step G10.2: each choice's alternatives as numbers of the environment before it (`A`, `B`).
-  let mut altsL : List (Option (Term × Term × Term × Term)) := []
+  -- Steps G10.2, G11.4: each choice's alternatives as numbers of the environment before it.
+  let mut altsL : List (Option (Term × Term × Term)) := []
   let mut cur := body
   let mut δc := δ
   for (_, k, ys) in privBs do
@@ -967,16 +1064,14 @@ def emitGraphIffNested (cmd q : Name) (route : GraphRoute) (binders : Array Iden
     δs := δs ++ [δc]
     cur := rest
     rests := rests ++ [cur]
-    match k with
-    | .choiceNat ea eb =>
-      let (.ok (.num tA), .ok (.num tB)) := (← readResult envN ea, ← readResult envN eb)
-        | return some (.error "a shared choice whose alternatives are not numbers of the inputs \
-            (step G10.2)")
-      let (some hA, some hB) := (← altDetProofF 100000 ea, ← altDetProofF 100000 eb)
-        | return some (.error "a shared choice whose alternatives are not `succ^k 0` or `succ^k y` \
-            (step G10.2)")
-      altsL := altsL ++ [some (tA, tB, hA, hB)]
-    | _ => altsL := altsL ++ [none]
+    match k, ys with
+    | .choiceNat e, [z] =>
+      match ← readAltsF 100000 envN e δc z with
+      | .error err => return some (.error err)
+      | .ok (none, _) => return some (.error "a shared choice whose alternatives all fail: no number \
+          stands for it, though a result that does not read it exists (step G11.4)")
+      | .ok (some (p, w), h) => altsL := altsL ++ [some (p, w, h)]
+    | _, _ => altsL := altsL ++ [none]
     match k, ys with
     | .freePair, [y₁, y₂] =>
       envN := SVal.pair (.num ⟨y₁.raw⟩) (.num ⟨y₂.raw⟩) :: envN
@@ -1013,10 +1108,10 @@ def emitGraphIffNested (cmd q : Name) (route : GraphRoute) (binders : Array Iden
   for (((_, k, ys), alts), (δi, ri)) in ((privBs.zip altsL).zip (δs.zip rests)).reverse do
     let riS ← Lean.Elab.Term.exprToSyntax ri
     match k, ys, alts with
-    | .choiceNat .., [z], some (tA, tB, hA, hB) =>
-      pf ← `((Cleap.Bridge.GraphRead.sread_choice_nat $hA $hB $riS $δi $wv $tA $tB rfl rfl).trans
+    | .choiceNat .., [z], some (p, w, h) =>
+      pf ← `((Cleap.Bridge.GraphRead.sread_choice_alts (P := fun $z => $p) $δi $h $w $riS $wv).trans
         (exists_congr fun $z => and_congr_right fun _ => $pf))
-      ex ← `(∃ $z:ident : Nat, ($z = $tA ∨ $z = $tB) ∧ $ex)
+      ex ← `(∃ $z:ident : Nat, ($p) ∧ $ex)
     | .freePair, [y₁, y₂], _ =>
       pf ← `((Cleap.Bridge.GraphRead.sread_free_pair $riS $δi $wv).trans
         (exists_congr fun $y₁ => exists_congr fun $y₂ => $pf))

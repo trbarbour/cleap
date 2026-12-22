@@ -51,7 +51,7 @@ open Cleap.Bridge.A5Tests
 #logic_graph_covers privS
 
 /--
-info: #logic_graph Cleap.Bridge.A6Tests.atomR: public input x : N; private unknowns: y
+info: #logic_graph Cleap.Bridge.A6Tests.atomR: public input x : N; private bindings: free y
 observation: the result, of type N
 atomR.graph: the graph, relating each public input to the results it admits
 Cleap.Bridge.A6Tests.atomR.graph_iff: not generated: the body is not a guard of atoms over the public input with a result built from it (a result that is not built from the inputs (`caseNat`)); the claims stay over the source term

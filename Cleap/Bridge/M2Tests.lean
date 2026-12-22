@@ -145,7 +145,7 @@ theorem t3 : ((between.replyAny at31 full).toValue at31v2 rfl).map (·.outcome.s
   let lo : N := free; let hi : N := free; let y : N := free; atom!(lo ≤ y) &> atom!(y ≤ hi) &> y
 
 /--
-info: #logic_graph Cleap.Bridge.M2Tests.betweenN7: public inputs lo : N, hi : N (in this order); private unknowns: y
+info: #logic_graph Cleap.Bridge.M2Tests.betweenN7: public inputs lo : N, hi : N (in this order); private bindings: free y
 observation: the result, of type N
 betweenN7.graph: the graph, relating each public input to the results it admits
 betweenN7.graph_iff: at the input lo, hi, the number v is in the graph exactly when lo ≤ v ∧ v ≤ hi (on numbers: the private unknown is the result, removed by the one-point rule)
@@ -179,7 +179,7 @@ theorem t4 : selGraph between.sel between.body (.ofNat 1, .ofNat 2, ()) (.ofNat 
   let lo : N := free; let hi : N := free; let y : N := free; atom!(lo ≤ y) &> atom!(y ≤ hi) &> lo
 
 /--
-info: #logic_graph Cleap.Bridge.M2Tests.mutLo: public inputs lo : N, hi : N (in this order); private unknowns: y
+info: #logic_graph Cleap.Bridge.M2Tests.mutLo: public inputs lo : N, hi : N (in this order); private bindings: free y
 observation: the result, of type N
 mutLo.graph: the graph, relating each public input to the results it admits
 mutLo.graph_iff: at the input lo, hi, the result v is in the graph exactly when ∃ y, lo ≤ y ∧ y ≤ hi ∧ v = Val.ofNat lo (the existential form: the private unknown is not the result, so it stays quantified)

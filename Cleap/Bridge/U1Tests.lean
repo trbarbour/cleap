@@ -56,7 +56,7 @@ set_option cleap.print.full true in
 @[logic] def rel2 : N := let x : N := free; let y : N := free; atom!(x + 1 ≤ y) &> y
 
 /--
-info: #logic_graph Cleap.Bridge.U1Tests.rel2: public inputs x : N, y : N (in this order); private unknowns: none
+info: #logic_graph Cleap.Bridge.U1Tests.rel2: public inputs x : N, y : N (in this order); private bindings: none
 observation: the result, of type N
 rel2.graph: the graph, relating each public input to the results it admits
 rel2.graph_iff: at the input x, y, the result v is in the graph exactly when x + 1 ≤ y ∧ v = Val.ofNat y
@@ -114,7 +114,7 @@ info: 'Cleap.Bridge.U1Tests.rel2.coversAtRead' depends on axioms: [propext, Quot
   atom!(x + 1 ≤ y) &> atom!(w = x + y) &> w
 
 /--
-info: #logic_graph Cleap.Bridge.U1Tests.relW: public inputs x : N, y : N (in this order); private unknowns: w
+info: #logic_graph Cleap.Bridge.U1Tests.relW: public inputs x : N, y : N (in this order); private bindings: free w
 observation: the result, of type N
 relW.graph: the graph, relating each public input to the results it admits
 relW.graph_iff: at the input x, y, the number v is in the graph exactly when x + 1 ≤ y ∧ v = x + y (on numbers: the private unknown is the result, removed by the one-point rule)
@@ -148,7 +148,7 @@ info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: the injected
 #e8_rollback command Cleap.Bridge.GraphGenPair.elabLogicGraph in
 #logic_graph regQ public x
 /--
-info: #logic_graph Cleap.Bridge.U1Tests.regQ: public input x : N; private unknowns: none
+info: #logic_graph Cleap.Bridge.U1Tests.regQ: public input x : N; private bindings: none
 observation: the result, of type N
 regQ.graph: the graph, relating each public input to the results it admits
 regQ.graph_iff: at the input x, the result v is in the graph exactly when 2 ≤ x ∧ v = Val.ofNat x

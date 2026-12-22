@@ -124,6 +124,7 @@ def exampleModules : List Entry := [
     (`Cleap.Bridge.FirstPage, "the first page: a query, its source theorem and claims, importing only the library (step V14.4, R6)"),
     (`Cleap.Bridge.G10Choice, "the tests of step G10 (H1-H3, T1-T5): the shared choice, generated"),
     (`Cleap.Bridge.G11Closed, "the tests of step G11, parts 1 to 3 (H1, H2, T1, T4, T5): the closed shared choice, no guard"),
+    (`Cleap.Bridge.G11Tree, "the tests of step G11, part 4 (H3, T3, Y6, Y7, Y9): a shared choice among more than two, as a tree"),
     (`Cleap.Bridge.G1Mutant, "the mutant test of step G1.4 (T1, Y5)"),
     (`Cleap.Bridge.G1Query, "the query tests of step G1.3 (T2, T4)"),
     (`Cleap.Bridge.G1Scratch, "the scratch test of step G1 (T3)"),

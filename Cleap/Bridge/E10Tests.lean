@@ -41,7 +41,7 @@ was outside because of its two private unknowns, which are now read.) -/
   let y : N := free; atom!(x + 1 ≤ y) &> atom!(w = x + y) &> atom!(z = w) &> (w <|> x)
 
 /--
-info: #logic_graph Cleap.Bridge.E10Tests.relW: public inputs x : N, y : N (in this order); private unknowns: w, z
+info: #logic_graph Cleap.Bridge.E10Tests.relW: public inputs x : N, y : N (in this order); private bindings: free w, z
 observation: the result, of type N
 relW.graph: the graph, relating each public input to the results it admits
 Cleap.Bridge.E10Tests.relW.graph_iff: not generated: the body is not a guard of atoms over the public input with a result built from it (a result that is not built from the inputs (`choice`)); the claims stay over the source term

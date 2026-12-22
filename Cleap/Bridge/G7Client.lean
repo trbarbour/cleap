@@ -37,7 +37,7 @@ info: pq.sourceA: the answers of `Cleap.Bridge.G7Client.pq` are exactly the obse
 #guard_msgs in
 #logic_pair_source pq
 /--
-info: #logic_graph Cleap.Bridge.G7Client.pq: public input p : N × N; private unknowns: y
+info: #logic_graph Cleap.Bridge.G7Client.pq: public input p : N × N; private bindings: free y
 observation: the result, of type N × N
 pq.graph: the graph, relating each public input to the results it admits
 pq.graph_iff: at the input p₁, p₂, the result v is in the graph exactly when ∃ y, p₁ ≤ y ∧ v = Val.pair (Val.ofNat y) (Val.ofNat y) (the existential form: the private unknown is not the result, so it stays quantified)
@@ -71,7 +71,7 @@ info: mx.sourceA: the answers of `Cleap.Bridge.G7Client.mx` are exactly the obse
 #guard_msgs in
 #logic_pair_source mx
 /--
-info: #logic_graph Cleap.Bridge.G7Client.mx: public inputs p : N × N, x : N (in this order); private unknowns: none
+info: #logic_graph Cleap.Bridge.G7Client.mx: public inputs p : N × N, x : N (in this order); private bindings: none
 observation: the result, of type N × N
 mx.graph: the graph, relating each public input to the results it admits
 mx.graph_iff: at the input p₁, p₂, x, the result v is in the graph exactly when x ≤ p₁ ∧ v = Val.pair (Val.ofNat p₁) (Val.ofNat p₂)
@@ -105,7 +105,7 @@ info: xm.sourceA: the answers of `Cleap.Bridge.G7Client.xm` are exactly the obse
 #guard_msgs in
 #logic_pair_source xm
 /--
-info: #logic_graph Cleap.Bridge.G7Client.xm: public inputs x : N, p : N × N (in this order); private unknowns: none
+info: #logic_graph Cleap.Bridge.G7Client.xm: public inputs x : N, p : N × N (in this order); private bindings: none
 observation: the result, of type N × N
 xm.graph: the graph, relating each public input to the results it admits
 xm.graph_iff: at the input x, p₁, p₂, the result v is in the graph exactly when x ≤ p₁ ∧ v = Val.pair (Val.ofNat p₁) (Val.ofNat p₂)
@@ -139,7 +139,7 @@ info: nq.sourceA: the answers of `Cleap.Bridge.G7Client.nq` are exactly the obse
 #guard_msgs in
 #logic_pair_source nq
 /--
-info: #logic_graph Cleap.Bridge.G7Client.nq: public input x : N; private unknowns: p
+info: #logic_graph Cleap.Bridge.G7Client.nq: public input x : N; private bindings: free p
 observation: the result, of type N × N
 nq.graph: the graph, relating each public input to the results it admits
 nq.graph_iff: at the input x, the result v is in the graph exactly when ∃ p₁ p₂, x ≤ p₁ ∧ v = Val.pair (Val.ofNat p₁) (Val.ofNat p₂) (the existential form: the private pair contributes two numbers, p₁ and p₂, shared by every projection of it)
@@ -173,7 +173,7 @@ info: pqN.sourceA: the answers of `Cleap.Bridge.G7Client.pqN` are exactly the ob
 #guard_msgs in
 #logic_pair_source pqN
 /--
-info: #logic_graph Cleap.Bridge.G7Client.pqN: public input p : N × N; private unknowns: y
+info: #logic_graph Cleap.Bridge.G7Client.pqN: public input p : N × N; private bindings: free y
 observation: the result, of type N
 pqN.graph: the graph, relating each public input to the results it admits
 pqN.graph_iff: at the input p₁, p₂, the number v is in the graph exactly when p₁ ≤ v (on numbers: the private unknown is the result, removed by the one-point rule)

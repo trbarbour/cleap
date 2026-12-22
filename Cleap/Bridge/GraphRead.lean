@@ -969,36 +969,82 @@ theorem sread_det {Γ : Ctx} {a : Ty} (t : Tm Γ a) (ht : Tm.det t = true) (δ :
 numbers `A` and `B`: its graph is, for some number `z` that is `A` or `B`, the graph of `t` at that
 **one** `z`. Every read of `z` in `t` reads the same number, so `(z, z)` never gives a mixed pair. -/
 
-/-- **G10.2, a shared choice of two numbers peeled** (Y3). -/
+/-- **What a term's alternatives are, as numbers** (step G11.4, Y6): `P` holds of exactly the numbers
+the term `e` can be at `ρ`, and everything else `e` derives is `⊥` or below one of them. -/
+structure AltsRead {Γ : Ctx} (ρ : Env Γ) (e : Tm Γ .nat) (P : Nat → Prop) : Prop where
+  mem : ∀ z, P z → Derives ρ e (Val.ofNat z)
+  le : ∀ u, Derives ρ e u → u = .bot ∨ ∃ z, P z ∧ u ⊑ Val.ofNat z
+
+/-- A deterministic alternative whose value is the number `A`. -/
+theorem AltsRead.num {Γ : Ctx} {ρ : Env Γ} {e : Tm Γ .nat} {f : Env Γ → Val .nat}
+    (h : Cleap.Bridge.DetBind.DetT e f) {A : Nat} (hA : f ρ = Val.ofNat A) :
+    AltsRead ρ e (fun z => z = A) where
+  mem := fun _ hz => (h.derives _ _).mpr (hz ▸ hA ▸ Le.refl _)
+  le := fun _ d => .inr ⟨A, rfl, hA ▸ (h.derives _ _).mp d⟩
+
+/-- An alternative that fails: no number. -/
+theorem AltsRead.failed {Γ : Ctx} {ρ : Env Γ} : AltsRead ρ (.failed : Tm Γ .nat) (fun _ => False) where
+  mem := fun _ h => h.elim
+  le := fun _ d => .inl (Derives.failed_iff.mp d)
+
+/-- A choice: the numbers of either side, in the shape of the tree. -/
+theorem AltsRead.choice {Γ : Ctx} {ρ : Env Γ} {ea eb : Tm Γ .nat} {P Q : Nat → Prop}
+    (ha : AltsRead ρ ea P) (hb : AltsRead ρ eb Q) :
+    AltsRead ρ (.choice ea eb) (fun z => P z ∨ Q z) where
+  mem := fun z h => h.elim (fun h => .choiceL (ha.mem z h)) (fun h => .choiceR (hb.mem z h))
+  le := fun u d => (Derives.choice_iff.mp d).elim
+    (fun d => (ha.le u d).imp_right fun ⟨z, h, l⟩ => ⟨z, .inl h, l⟩)
+    (fun d => (hb.le u d).imp_right fun ⟨z, h, l⟩ => ⟨z, .inr h, l⟩)
+
+/-- A choice whose left side has no number: the right side's numbers. -/
+theorem AltsRead.choiceFailL {Γ : Ctx} {ρ : Env Γ} {ea eb : Tm Γ .nat} {Q : Nat → Prop}
+    (ha : AltsRead ρ ea (fun _ => False)) (hb : AltsRead ρ eb Q) : AltsRead ρ (.choice ea eb) Q where
+  mem := fun z h => .choiceR (hb.mem z h)
+  le := fun u d => (Derives.choice_iff.mp d).elim
+    (fun d => .inl ((ha.le u d).elim id fun ⟨_, h, _⟩ => h.elim)) (hb.le u)
+
+/-- A choice whose right side has no number: the left side's numbers. -/
+theorem AltsRead.choiceFailR {Γ : Ctx} {ρ : Env Γ} {ea eb : Tm Γ .nat} {P : Nat → Prop}
+    (ha : AltsRead ρ ea P) (hb : AltsRead ρ eb (fun _ => False)) : AltsRead ρ (.choice ea eb) P where
+  mem := fun z h => .choiceL (ha.mem z h)
+  le := fun u d => (Derives.choice_iff.mp d).elim (ha.le u)
+    (fun d => .inl ((hb.le u d).elim id fun ⟨_, h, _⟩ => h.elim))
+
+/-- **G11.4, a shared choice peeled** (Y3, Y6): the graph of `let z := e; t` is, for some number `z`
+among the alternatives, the graph of `t` at that one `z`. Some alternative must be a number: with
+none, a body that doesn't read `z` still has results, and `∃ z` over no numbers has none. -/
+theorem sread_choice_alts {Γ : Ctx} {b : Ty} {e : Tm Γ .nat} (δ : PEnv Γ) {P : Nat → Prop}
+    (h : AltsRead δ.enc e P) (hne : ∃ z, P z) (t : Tm (.nat :: Γ) b) (v : Val b) :
+    SRead (.let_ e t) δ v ↔ ∃ z : Nat, P z ∧ SRead t (.cons (.num z) δ) v := by
+  show (Total v ∧ Derives δ.enc (.let_ e t) v) ↔
+    ∃ z : Nat, P z ∧ Total v ∧ Derives (.cons (Val.ofNat z) δ.enc) t v
+  rw [Derives.let_iff]
+  constructor
+  · rintro ⟨hv, u, du, hu⟩
+    rcases h.le u du with rfl | ⟨z, hz, hl⟩
+    · obtain ⟨z, hz⟩ := hne
+      exact ⟨z, hz, hv, hu.env_mono (Env.Le.cons .bot (fun _ _ => Le.refl _))⟩
+    · exact ⟨z, hz, hv, hu.env_mono (Env.Le.cons hl (fun _ _ => Le.refl _))⟩
+  · rintro ⟨z, hz, hv, hd⟩
+    exact ⟨hv, _, h.mem z hz, hd⟩
+
+/-- **G10.2, a shared choice of two numbers peeled** (Y3): the case of one binary choice. -/
 theorem sread_choice_nat {Γ : Ctx} {b : Ty} {ea eb : Tm Γ .nat} {fa fb : Env Γ → Val .nat}
     (ha : Cleap.Bridge.DetBind.DetT ea fa) (hb : Cleap.Bridge.DetBind.DetT eb fb)
     (t : Tm (.nat :: Γ) b) (δ : PEnv Γ) (v : Val b) (A B : Nat) (hA : fa δ.enc = Val.ofNat A)
     (hB : fb δ.enc = Val.ofNat B) :
-    SRead (.let_ (.choice ea eb) t) δ v ↔ ∃ z : Nat, (z = A ∨ z = B) ∧ SRead t (.cons (.num z) δ) v := by
-  show (Total v ∧ Derives δ.enc (.let_ (.choice ea eb) t) v) ↔
-    ∃ z : Nat, (z = A ∨ z = B) ∧ Total v ∧ Derives (.cons (Val.ofNat z) δ.enc) t v
-  rw [Derives.let_iff]
-  constructor
-  · rintro ⟨hv, u, du, hu⟩
-    rcases Derives.choice_iff.mp du with da | db
-    · refine ⟨A, .inl rfl, hv, hu.env_mono (Env.Le.cons ?_ (fun _ _ => Le.refl _))⟩
-      exact hA ▸ (ha.derives _ _).mp da
-    · refine ⟨B, .inr rfl, hv, hu.env_mono (Env.Le.cons ?_ (fun _ _ => Le.refl _))⟩
-      exact hB ▸ (hb.derives _ _).mp db
-  · rintro ⟨z, hz | hz, hv, hd⟩ <;> subst hz
-    · exact ⟨hv, _, .choiceL ((ha.derives _ _).mpr (hA ▸ Le.refl _)), hd⟩
-    · exact ⟨hv, _, .choiceR ((hb.derives _ _).mpr (hB ▸ Le.refl _)), hd⟩
+    SRead (.let_ (.choice ea eb) t) δ v ↔ ∃ z : Nat, (z = A ∨ z = B) ∧ SRead t (.cons (.num z) δ) v :=
+  sread_choice_alts δ ((AltsRead.num ha hA).choice (.num hb hB)) ⟨A, .inl rfl⟩ t v
 
-/-- **G10.2, a choice-bounded existential is a finite disjunction**: what the request
-`#logic_graph_decide` peels before deciding a point of a graph. -/
-theorem exists_choice_iff (A B : Nat) (P : Nat → Prop) :
-    (∃ z : Nat, (z = A ∨ z = B) ∧ P z) ↔ P A ∨ P B := by
-  constructor
-  · rintro ⟨z, hz | hz, h⟩ <;> subst hz
-    · exact .inl h
-    · exact .inr h
-  · rintro (h | h)
-    · exact ⟨A, .inl rfl, h⟩
-    · exact ⟨B, .inr rfl, h⟩
+/-- **G10.2, a choice-bounded existential is a disjunction**: `z` is among the alternatives of the left
+side or of the right (each side again bounded: step G11.4). -/
+theorem exists_choice_iff (P Q R : Nat → Prop) :
+    (∃ z : Nat, (P z ∨ Q z) ∧ R z) ↔ (∃ z, P z ∧ R z) ∨ (∃ z, Q z ∧ R z) :=
+  ⟨fun ⟨z, hz, h⟩ => hz.elim (fun hz => .inl ⟨z, hz, h⟩) (fun hz => .inr ⟨z, hz, h⟩),
+    fun h => h.elim (fun ⟨z, hz, h⟩ => ⟨z, .inl hz, h⟩) (fun ⟨z, hz, h⟩ => ⟨z, .inr hz, h⟩)⟩
+
+/-- One alternative: `z` is that number. -/
+theorem exists_alt_iff (A : Nat) (R : Nat → Prop) : (∃ z : Nat, z = A ∧ R z) ↔ R A :=
+  ⟨fun ⟨_, hz, h⟩ => hz ▸ h, fun h => ⟨A, rfl, h⟩⟩
 
 end Cleap.Bridge.GraphRead
