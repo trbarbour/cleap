@@ -289,12 +289,14 @@ a table selects roots: subproofs come from the library's rules ([guardAtom,
  parity,
  valueGuard,
  outsideImage,
- fibreCover]), enabled or not
-checker: the extended library's search, directed by the enabled roots in table order (step A4); exact for the table at an input where every enabled root's search is (guardAtom, guardProjAtom, guardProj, fail, guardJoint, letFree, valueGuard, outsideImage, fibreCover; freeN where every peeled body has at most two leading atoms, step A5); a reply names the enabled searches not exact at its input
+ fibreCover,
+ valueClash,
+ guardsClash]), enabled or not
+checker: the extended library's search, directed by the enabled roots in table order (step A4); exact for the table at an input where every enabled root's search is (guardAtom, guardProjAtom, guardProj, fail, guardJoint, letFree, valueGuard, outsideImage, fibreCover, valueClash, guardsClash; freeN where every peeled body has at most two leading atoms, step A5); a reply names the enabled searches not exact at its input
 read from the graph's record: the selection Cleap.Bridge.M4Tests.maxLo.pubs and the opened body Cleap.Bridge.M4Tests.maxLo.body (the query is built from them, NegQuery.ofNumSel: each public value on its root, the environment the positive side's)
 witness: Cleap.Bridge.M4Tests.maxLo.witness?, from the source's selection law, which does not apply to this body (it reads `let y := free; atoms; R` over one private number, or over two that no atom relates); generates nothing, so Cleap.Bridge.M4Tests.maxLo.witness?_complete is not emitted
 value rules: [valueGuard,
- outsideImage] read the result through the image of the private unknown (`let y := free; guards; R`, with R the unknown, a public variable, zero, a successor of such, or such plus a public variable; or, with no private unknown, R alone); the body of `Cleap.Bridge.M4Tests.maxLo` has another shape, so they certify no value here
+ outsideImage] read the result through the image of the private unknown (`let y := free; guards; R`, with R the unknown, a public variable, zero, a successor of such, or such plus a public variable, or a sum of numbers that reads the unknown; or, with no private unknown, R alone); the body of `Cleap.Bridge.M4Tests.maxLo` has another shape, so they certify no value here
 claims: Cleap.Bridge.M4Tests.maxLo.negSound (negSound), Cleap.Bridge.M4Tests.maxLo.negCoversRules (coversRules), registered against Cleap.Bridge.M4Tests.maxLo.negSpec, about the run Cleap.Bridge.M4Tests.maxLo.negRun; refComplete is not registered (not proved for this table)
 added: [Cleap.Bridge.M4Tests.maxLo.negChecker,
  Cleap.Bridge.M4Tests.maxLo.negQuery,
@@ -332,11 +334,13 @@ def addMYLo : Tm Δ3 .nat := Tm.addM (.var .here) (.var (.there .here))
 def ρ2 : Env [.nat, .nat] := .cons (Val.ofNat 2) (.cons (Val.ofNat 4) .nil)
 
 open Cleap.Bridge.ValRule (img? pubOf pre? Pre) in
-/-- **The value reader**: reads `y + lo` (preimage 3 of 5, 1 outside), not `y + y`, not the mutant. -/
+/-- **The value reader**: reads `y + lo` (preimage 3 of 5, 1 outside) and, since step M7, `y + y`
+(preimage 2 of 4, 5 outside), not the mutant. -/
 theorem agree_value :
     pre? ρ2 addYLo (Val.ofNat 5) = some (.point (Val.ofNat 3)) ∧
     pre? ρ2 addYLo (Val.ofNat 1) = some .outside ∧
-    pre? ρ2 addYY (Val.ofNat 4) = none ∧
+    pre? ρ2 addYY (Val.ofNat 4) = some (.point (Val.ofNat 2)) ∧
+    pre? ρ2 addYY (Val.ofNat 5) = some .outside ∧
     pre? ρ2 addMYLo (Val.ofNat 5) = none := by
   decide +kernel
 

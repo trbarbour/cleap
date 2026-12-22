@@ -1,5 +1,7 @@
 import Cleap.Bridge.NegTable
 import Cleap.Bridge.M5Fibre
+import Cleap.Bridge.M7One
+import Cleap.Bridge.M7Fixed
 import Cleap.Bridge.AbsCases
 
 /-!
@@ -28,6 +30,12 @@ Restricted to one private binder at the top; anything else is refused by name in
   second certificate).
 * `SumFibre.coverOk` (step M5, X3): two private numbers whose sum is the result; a cover of the
   value's fibre by failing guards excludes it. `outImage` also reads a value below every such sum.
+* `imgOne?` (step M7.1): where `img?` reads nothing, a sum that reads the one private number any number
+  of times (`SumOne.oneRead?`): a point, or outside with the reason.
+* `fixedAt?`, `valueClash` (step M7.1): with several private numbers of which the result reads one, the value
+  fixes that one, and the guards clash with it in place.
+* `guardsClash` (step M7.2, X4): the guards have no common solution (`LeastPoint.clash?`). The one rule of
+  this library with scope *no result*.
 * `libVal`, `valRootChecker`: the rules as a library with roots `valueGuard`, `outsideImage`,
   `fibreCover` (scope
   *this value*) and its checker by root (no absence certificate: the scope is not *no result*).
@@ -86,22 +94,26 @@ def Pre.Holds {b : Ty} : Pre b → Val b → Prop
   | .any, _ => True
 
 /-- **Why a value is outside the image** (step M4.1, X2): every total result is at least `n`
-(`below n`), or the one total result is `w` (`only w`). It is the evidence a reply renders;
+(`below n`), the one total result is `w` (`only w`), or it is off the grid of the results (`grid`). It is the evidence a reply renders;
 `img?_out` proves it. -/
 inductive OutWhy : Ty → Type where
   | below (n : Nat) : OutWhy .nat
   | only {c : Ty} (w : Val c) : OutWhy c
+  /-- Every total result is `least` more than a multiple of `step` (step M7.1). -/
+  | grid (least step : Nat) : OutWhy .nat
   deriving DecidableEq
 
 /-- Whether a value is one the bound admits. -/
 def OutWhy.Admits : {c : Ty} → OutWhy c → Val c → Prop
   | _, .below n, w => ∃ k, w = Val.ofNat k ∧ n ≤ k
   | _, .only u, w => w = u
+  | _, .grid l st, w => ∃ j, w = Val.ofNat (l + st * j)
 
 /-- The bound one successor up. -/
 def OutWhy.succ : OutWhy .nat → OutWhy .nat
   | .below n => .below (n + 1)
   | .only u => .only (.succ u)
+  | .grid l st => .grid (l + 1) st
 
 /-- The bound `n` successors up (an offset by the number `n`). -/
 def OutWhy.plus : Nat → OutWhy .nat → OutWhy .nat
@@ -141,6 +153,14 @@ theorem OutWhy.admits_succ : ∀ (o : OutWhy .nat) (w : Val .nat), o.succ.Admits
       | succ k => exact ⟨k, Cleap.Source.Val.succ.inj hk, Nat.le_of_succ_le_succ hn⟩
     · rintro ⟨k, rfl, hn⟩; exact ⟨k + 1, rfl, Nat.succ_le_succ hn⟩
   | .only u, w => ⟨Cleap.Source.Val.succ.inj, congrArg _⟩
+  | .grid l st, w => by
+    show (∃ j, Val.succ w = Val.ofNat (l + 1 + st * j)) ↔ ∃ j, w = Val.ofNat (l + st * j)
+    constructor
+    · rintro ⟨j, hj⟩
+      rw [Nat.add_right_comm] at hj
+      exact ⟨j, Cleap.Source.Val.succ.inj hj⟩
+    · rintro ⟨j, rfl⟩
+      exact ⟨j, by rw [Nat.add_right_comm]; rfl⟩
 
 theorem OutWhy.admits_plus (o : OutWhy .nat) :
     ∀ (n a : Nat), (o.plus n).Admits (Val.ofNat (n + a)) ↔ o.Admits (Val.ofNat a)
@@ -394,6 +414,98 @@ def pubAll {Γ : Ctx} (ρ : Env Γ) : Pub Γ := fun _ x => some (ρ.get x)
 
 theorem pubAll_ok {Γ : Ctx} (ρ : Env Γ) : (pubAll ρ).OK ρ := fun _ _ _ h => Option.some.inj h
 
+/-! ### One private number with a coefficient (step M7.1) -/
+
+open Cleap.Bridge.SumOne (oneRead? oneRead?_point oneRead?_below oneRead?_offGrid) in
+/-- **The second reading** (step M7.1, X1), for one private number: a sum that reads it any number of
+times has one preimage or none. -/
+def imgOne? {Γ : Ctx} (ρ : Env Γ) : {b c : Ty} → Tm (b :: Γ) c → Val c → Option (ImgRes (b :: Γ) c)
+  | .nat, .nat, t, v =>
+    match oneRead? ρ t v with
+    | .unreadable => none
+    | .below l => some (.outside (.below l))
+    | .offGrid l st => some (.outside (.grid l st))
+    | .point a => some (.var .here (Val.ofNat a))
+  | _, _, _, _ => none
+
+/-- **The image reader under one private binder**: step R4's reading, else the second. -/
+def imgU? {Γ : Ctx} {b c : Ty} (ρ : Env Γ) (t : Tm (b :: Γ) c) (v : Val c) : Option (ImgRes (b :: Γ) c) :=
+  match img? (pubOf ρ) t v with
+  | some r => some r
+  | none => imgOne? ρ t v
+
+open Cleap.Bridge.SumOne (oneRead? oneRead?_point oneRead?_below oneRead?_offGrid) in
+theorem imgOne?_out {Γ : Ctx} {ρ : Env Γ} {b c : Ty} {t : Tm (b :: Γ) c} {v : Val c} {o : OutWhy c}
+    (h : imgOne? ρ t v = some (.outside o)) :
+    ¬ o.Admits v ∧ ∀ (u : Val b) (w : Val c), Total w → Derives (.cons u ρ) t w → o.Admits w := by
+  unfold imgOne? at h
+  split at h
+  · split at h
+    · cases h
+    · rename_i l hr
+      cases h
+      obtain ⟨h1, h2⟩ := oneRead?_below hr
+      refine ⟨fun ⟨k, hk, hn⟩ => ?_, fun u w hw hd => ?_⟩
+      · subst hk
+        exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le (h1 k (num_ofNat k)) hn)
+      · obtain ⟨m, hm, hl⟩ := h2 u w hw hd
+        exact ⟨m, eq_ofNat_of_num hm, hl⟩
+    · rename_i l st hr
+      cases h
+      obtain ⟨h1, h2⟩ := oneRead?_offGrid hr
+      refine ⟨fun ⟨j, hj⟩ => ?_, fun u w hw hd => ?_⟩
+      · subst hj
+        exact h1 _ (num_ofNat _) j rfl
+      · obtain ⟨j, hj⟩ := h2 u w hw hd
+        exact ⟨j, eq_ofNat_of_num hj⟩
+    · cases h
+  · cases h
+
+/-- **The evidence of `outside` is checked**, for both readings. -/
+theorem imgU?_out {Γ : Ctx} {ρ : Env Γ} {b c : Ty} {t : Tm (b :: Γ) c} {v : Val c} {o : OutWhy c}
+    (h : imgU? ρ t v = some (.outside o)) :
+    ¬ o.Admits v ∧ ∀ (u : Val b) (w : Val c), Total w → Derives (.cons u ρ) t w → o.Admits w := by
+  unfold imgU? at h
+  split at h
+  · rename_i r hr
+    cases h
+    exact ⟨(img?_out _ t v _ (pubOf_ok ρ .bot) o hr).1,
+      fun u w hw hd => (img?_out _ t v _ (pubOf_ok ρ u) o hr).2 w hw hd⟩
+  · exact imgOne?_out h
+
+open Cleap.Bridge.SumOne (oneRead?_point) in
+/-- **The reader is sound**: at a total derived value, what it reads holds of the environment. -/
+theorem imgU?_sound {Γ : Ctx} {ρ : Env Γ} {b c : Ty} {u : Val b} {t : Tm (b :: Γ) c} {v : Val c}
+    {r : ImgRes (b :: Γ) c} (h : imgU? ρ t v = some r) (hv : Total v) (hd : Derives (.cons u ρ) t v) :
+    r.Holds (.cons u ρ) := by
+  cases r with
+  | outside o => exact (imgU?_out h).1 ((imgU?_out h).2 u v hv hd)
+  | any => trivial
+  | var x w =>
+    unfold imgU? at h
+    split at h
+    · rename_i r hr
+      cases h
+      exact img?_sound (pubOf_ok ρ u) t hr hv hd
+    · unfold imgOne? at h
+      split at h
+      · split at h
+        · cases h
+        · cases h
+        · cases h
+        · rename_i a hr
+          cases h
+          exact (oneRead?_point hr hv hd).symm
+      · cases h
+
+/-- The second reading reads no binder below the first either. -/
+theorem imgU?_let {Γ : Ctx} (ρ : Env Γ) {b c d : Ty} (e : Tm (b :: Γ) d) (t : Tm (d :: b :: Γ) c) (v : Val c) :
+    imgU? ρ (.let_ e t) v = none := by
+  unfold imgU?
+  rw [img?_let]
+  unfold imgOne?
+  cases b <;> cases c <;> rfl
+
 /-- A variable of `b :: Γ` read at output `v`: the private binder gets the point `v`; a public
 variable says nothing (`any`) where it holds `v`, and puts `v` outside otherwise (the reader
 decides public variables itself since step M4.3; this case stays for a lookup that leaves one
@@ -410,19 +522,19 @@ def ImgRes.pre {Γ : Ctx} {b c : Ty} (ρ : Env Γ) : ImgRes (b :: Γ) c → Pre 
 
 /-- **The image rule's reading** of the body `t` under `let y := free`, at the value `v`. -/
 def pre? {Γ : Ctx} {b c : Ty} (ρ : Env Γ) (t : Tm (b :: Γ) c) (v : Val c) : Option (Pre b) :=
-  (img? (pubOf ρ) t v).map (ImgRes.pre ρ)
+  (imgU? ρ t v).map (ImgRes.pre ρ)
 
 /-- **A2's core**: every preimage `u` of a total requested value satisfies what `pre?` reads. -/
 theorem pre?_sound {Γ : Ctx} {b c : Ty} {ρ : Env Γ} {u : Val b} (t : Tm (b :: Γ) c) {v : Val c}
     {p : Pre b} (h : pre? ρ t v = some p) (hv : Total v) (hd : Derives (Env.cons u ρ) t v) :
     p.Holds u := by
   unfold pre? at h
-  cases hr : img? (pubOf ρ) t v with
+  cases hr : imgU? ρ t v with
   | none => rw [hr] at h; cases h
   | some r =>
     rw [hr] at h
     cases h
-    have hh := img?_sound (pubOf_ok ρ u) t hr hv hd
+    have hh := imgU?_sound hr hv hd
     cases r with
     | outside _ => exact hh
     | any => trivial
@@ -450,9 +562,10 @@ def resShape {Δ : Ctx} (isPub : (c : Ty) → Var Δ c → Bool) {c : Ty} : Tm �
   | _ => false
 
 /-- Whether the value rules read the body at all: `let y := free; guards; R` with `R` in the
-grammar, or (step M4.2) a body with no private binder in the grammar (`#logic_neg_table` refuses
+grammar or (step M7.1) a sum that reads the number `y`, or (step M4.2) a body with no private binder in the grammar (`#logic_neg_table` refuses
 value roots by name otherwise). -/
 def readsImage {Γ : Ctx} {a : Ty} : Tm Γ a → Bool
+  | .let_ (a := .nat) .free t => resShape isThere t || Cleap.Bridge.SumOne.readsOne t
   | .let_ .free t => resShape isThere t
   | e => resShape (fun _ _ => true) e
 
@@ -511,16 +624,120 @@ def _root_.Cleap.Bridge.SumFibre.FibRead.isEmpty : FibRead → Bool
   | .empty _ => true
   | _ => false
 
+/-! ### Several private numbers, one read by the result (step M7.1)
+
+These are read only where the readers above read nothing, so the reasons of the rules never compete. -/
+
+/-- What the third reader says of a value. -/
+def fixedAt? {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) (v : Val a) : Cleap.Bridge.SumOne.OneRead :=
+  match readTwo ρ e v with
+  | .unreadable => (Cleap.Bridge.LeastPoint.fixed? ρ e v).2
+  | _ => .unreadable
+
+/-- Whether the third reader reads the body at all: two private numbers or more, and a sum that reads
+exactly one of them. -/
+def readsFixed {Γ : Ctx} {a : Ty} : Tm Γ a → Bool
+  | .let_ (a := .nat) .free (.let_ (a := .nat) .free t) =>
+    match Cleap.Bridge.LeastPoint.equation (fun _ => 0) 2 t with
+    | some (cs, _) => match Cleap.Bridge.LeastPoint.single? cs with
+      | some (_, c) => decide (0 < c)
+      | none => false
+    | none => false
+  | _ => false
+
+/-- The bound a value violates, where there is no preimage. -/
+def fixedOut? {Γ : Ctx} (ρ : Env Γ) : {a : Ty} → Tm Γ a → Val a → Option (OutWhy a)
+  | .nat, e, v => match fixedAt? ρ e v with
+    | .below l => some (.below l)
+    | .offGrid l st => some (.grid l st)
+    | _ => none
+  | _, _, _ => none
+
+theorem fixedAt?_eq {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {v : Val a} {r : Cleap.Bridge.SumOne.OneRead}
+    (h : fixedAt? ρ e v = r) (hr : r ≠ .unreadable) : (Cleap.Bridge.LeastPoint.fixed? ρ e v).2 = r := by
+  unfold fixedAt? at h
+  split at h
+  · exact h
+  · exact absurd h.symm hr
+
+/-- **The evidence is checked**: the value violates the bound, and every result satisfies it. -/
+theorem fixedOut?_out {Γ : Ctx} {ρ : Env Γ} {a : Ty} {e : Tm Γ a} {v : Val a} {o : OutWhy a}
+    (h : fixedOut? ρ e v = some o) : ¬ o.Admits v ∧ ∀ w, Total w → Derives ρ e w → o.Admits w := by
+  unfold fixedOut? at h
+  split at h
+  · split at h
+    · rename_i l hr
+      cases h
+      obtain ⟨h1, h2⟩ := Cleap.Bridge.LeastPoint.fixed?_below
+        (Prod.ext rfl (fixedAt?_eq hr (by exact nofun)))
+      refine ⟨fun ⟨k, hk, hn⟩ => ?_, fun w hw hd => ?_⟩
+      · subst hk
+        exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le (h1 k (num_ofNat k)) hn)
+      · obtain ⟨m, hm, hl⟩ := h2 w hw hd
+        exact ⟨m, eq_ofNat_of_num hm, hl⟩
+    · rename_i l st hr
+      cases h
+      obtain ⟨h1, h2⟩ := Cleap.Bridge.LeastPoint.fixed?_offGrid
+        (Prod.ext rfl (fixedAt?_eq hr (by exact nofun)))
+      refine ⟨fun ⟨j, hj⟩ => ?_, fun w hw hd => ?_⟩
+      · subst hj
+        exact h1 _ (num_ofNat _) j rfl
+      · obtain ⟨j, hj⟩ := h2 w hw hd
+        exact ⟨j, eq_ofNat_of_num hj⟩
+    · cases h
+  · cases h
+
+/-- **The guards clash at the value** (step M7.1), where the readers of one unknown read nothing: the guard
+that can't be met with the fixed number in place, and the numbers reached. -/
+def valClash? {Γ : Ctx} {a : Ty} (ρ : Env Γ) : Tm Γ a → Val a → Option (Nat × List Nat)
+  | .let_ .free t, v =>
+    match imgU? ρ t v, readTwo ρ (.let_ .free t) v with
+    | none, .unreadable => Cleap.Bridge.LeastPoint.clashAt? ρ (.let_ .free t) v
+    | _, _ => none
+  | _, _ => none
+
+theorem valClash?_let {Γ : Ctx} {a b : Ty} (ρ : Env Γ) (t : Tm (b :: Γ) a) (v : Val a) :
+    valClash? ρ (.let_ .free t) v = match imgU? ρ t v, readTwo ρ (.let_ .free t) v with
+      | none, .unreadable => Cleap.Bridge.LeastPoint.clashAt? ρ (.let_ .free t) v
+      | _, _ => none := rfl
+
+theorem valClash?_excl {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {v : Val a} {p : Nat × List Nat}
+    (h : valClash? ρ e v = some p) (hv : Total v) : ¬ Derives ρ e v := by
+  unfold valClash? at h
+  split at h
+  · split at h
+    · exact Cleap.Bridge.LeastPoint.clashAt?_excl h hv
+    · cases h
+  · cases h
+
+/-- A clash is found only at a value that fixes a number. -/
+theorem valClash?_fixed {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {v : Val a} {p : Nat × List Nat}
+    (h : valClash? ρ e v = some p) : fixedOut? ρ e v = none := by
+  unfold valClash? at h
+  split at h
+  · split at h
+    · rename_i h2
+      unfold Cleap.Bridge.LeastPoint.clashAt? at h
+      split at h
+      · rename_i hf
+        cases a with
+        | nat => simp only [fixedOut?, fixedAt?, h2, hf]
+        | _ => rfl
+      · cases h
+    · cases h
+  · cases h
+
 /-- **Outside the image** (step R4, S5-S7; step M4.2, X4): `let y := free; guards; R` where the
 image reader finds that no value of `y` gives the requested value: a successor at zero, a constant
-or public variable other than the value, or a value below a public offset. Since step M4.2 also a
+or public variable other than the value, a value below a public offset, or (step M7.1) one off the grid
+of a sum that reads `y` more than once, also where other private numbers are not read. Since step M4.2 also a
 body with no private binder in the grammar (REPORT-R4 P1): a public variable other than the value
 excludes it. Since step M5 also a sum of two private numbers, below its public part. -/
 def outImage {Γ : Ctx} {a : Ty} (ρ : Env Γ) : Tm Γ a → Val a → Bool
   | .let_ .free t, v =>
-    match img? (pubOf ρ) t v with
+    match imgU? ρ t v with
     | some r => ImgRes.isOutside (some r)
-    | none => (readTwo ρ (.let_ .free t) v).isEmpty
+    | none => (readTwo ρ (.let_ .free t) v).isEmpty || (fixedOut? ρ (.let_ .free t) v).isSome
   | e, v => ImgRes.isOutside (img? (pubAll ρ) e v)
 
 /-- **A2 of step R4**: a value outside the image is excluded (when total). -/
@@ -534,11 +751,14 @@ theorem outImage_excl {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {v : Val a
     · rename_i r hr
       obtain ⟨w, -, hw⟩ := Derives.let_iff.mp hd
       obtain ⟨o, ho⟩ := ImgRes.isOutside_iff.mp h
-      exact img?_sound (pubOf_ok ρ w) t (hr.trans ho) hv hw
-    · cases hr : readTwo ρ (.let_ .free t) v with
-      | empty m => exact (readTwo_empty hr hv).2 hd
-      | unreadable => rw [hr] at h; cases h
-      | line F => rw [hr] at h; cases h
+      exact imgU?_sound (hr.trans ho) hv hw
+    · rcases (Bool.or_eq_true _ _).mp h with h | h
+      · cases hr : readTwo ρ (.let_ .free t) v with
+        | empty m => exact (readTwo_empty hr hv).2 hd
+        | unreadable => rw [hr] at h; cases h
+        | line F => rw [hr] at h; cases h
+      · obtain ⟨o, ho⟩ := Option.isSome_iff_exists.mp h
+        exact (fixedOut?_out ho).1 ((fixedOut?_out ho).2 v hv hd)
   · obtain ⟨o, ho⟩ := ImgRes.isOutside_iff.mp h
     exact img?_sound (pubAll_ok ρ) e ho hv hd
 
@@ -584,6 +804,7 @@ inductive ReasonKind where
   | noPreimage
   | preimageFails
   | preimagesFail
+  | valueClash
   deriving DecidableEq, Repr
 
 /-- **A piece of a cover at an environment** (step M5, X3, X4): the parameters it holds, the unknowns
@@ -609,6 +830,9 @@ inductive Reason where
   /-- Every preimage (the parameters `lo` to `hi` of the fibre, `SumFibre.fibre?_represents`) fails a
   guard: the pieces of a checked cover. -/
   | preimagesFail (lo hi : Int) (pieces : List PieceAt)
+  /-- The value fixes one private number, and the guards clash with it in place (step M7.1): the guard
+  that can't be met, and the numbers reached, outermost first. -/
+  | valueClash (guard : Nat) (reached : List Nat)
   deriving DecidableEq
 
 /-- The kind of a reason, as data. -/
@@ -616,11 +840,13 @@ def Reason.kind : Reason → ReasonKind
   | .noPreimage _ => .noPreimage
   | .preimageFails .. => .preimageFails
   | .preimagesFail .. => .preimagesFail
+  | .valueClash .. => .valueClash
 
 /-- The one failing guard's position, if any (a cover names one for each piece). -/
 def Reason.guard? : Reason → Option Nat
   | .preimagesFail .. => none
   | .noPreimage _ => none
+  | .valueClash g _ => some g
   | .preimageFails _ g _ => some g
 
 /-- A piece at an environment. -/
@@ -645,16 +871,28 @@ def reasonTwo {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) (v : Val a) : Opti
         | _ => [])
   | .unreadable => none
 
+/-- The reason where the value fixes one of several private numbers (step M7.1). -/
+def reasonFixed {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) (v : Val a) : Option Reason :=
+  match fixedOut? ρ e v with
+  | some o => some (.noPreimage o)
+  | none => (valClash? ρ e v).map fun p => .valueClash p.1 p.2
+
+/-- The reason where the readers of one unknown read nothing: over two private numbers, else step M7.1's. -/
+def reasonMany {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) (v : Val a) : Option Reason :=
+  match readTwo ρ e v with
+  | .unreadable => reasonFixed ρ e v
+  | _ => reasonTwo ρ e v
+
 /-- **The reason of a value exclusion**, read by the rules' own readers. -/
 def reason {Γ : Ctx} {a : Ty} (ρ : Env Γ) : Tm Γ a → Val a → Option Reason
   | .let_ .free t, v =>
-    match img? (pubOf ρ) t v with
+    match imgU? ρ t v with
     | some (.outside o) => some (.noPreimage o)
     | some r =>
       match r.pre ρ with
       | .point u => (chainFail? (.cons u ρ) t 1).map fun p => .preimageFails u p.1 p.2
       | _ => none
-    | none => reasonTwo ρ (.let_ .free t) v
+    | none => reasonMany ρ (.let_ .free t) v
   | e, v =>
     match img? (pubAll ρ) e v with
     | some (.outside o) => some (.noPreimage o)
@@ -728,6 +966,10 @@ def textBelow (n : Nat) : String :=
 def textOnly (w : String) : String :=
   s!"no preimage: the one result at this input is {w}"
 
+/-- The text of a value off the grid of the results (step M7.1). -/
+def textGrid (l st : Nat) : String :=
+  s!"no preimage: every result at this input is {if l = 0 then "" else s!"{l} more than "}a multiple of {st}"
+
 /-- The text of a preimage failing a guard. -/
 def textFails (u : String) (g : Nat) (atom : String) : String :=
   s!"the one preimage {u} of the private unknown fails guard {g}: {atom} is false"
@@ -772,13 +1014,20 @@ def textCover (names : List String) (lo hi : Int) (ps : List PieceAt) : String :
   s!"{count} a guard ({valueName pubs} is the value):" ++
     String.join (ps.map fun p => s!"\n  {p.render names}")
 
+/-- The text of a clash at a value (step M7.1). -/
+def textClash (names : List String) (g : Nat) (us : List Nat) : String :=
+  let privs := (names.take us.length).reverse
+  s!"the value fixes one private unknown, and with it guard {g} fails at {Cleap.Bridge.NegTable.numbersText privs us} and above, where the other guards allow nothing smaller"
+
 /-- **The text of a reason** (X2, X3), from its evidence, with the operands' names (innermost first). `#logic_neg_show` renders the same
 templates from the reason it reads by reduction. -/
 def Reason.render (names : List String := []) : Reason → String
   | .noPreimage (.below n) => textBelow n
   | .noPreimage (.only w) => textOnly (Cleap.Bridge.NegTable.valText w)
+  | .noPreimage (.grid l st) => textGrid l st
   | .preimageFails u g a => textFails (Cleap.Bridge.NegTable.valText u) g (a.render names)
   | .preimagesFail lo hi ps => textCover names lo hi ps
+  | .valueClash g us => textClash names g us
 
 open Cleap.Bridge.NegTable (OutcomeG Explained Request Inp NegQuery Table) in
 /-- The reason of a value request's outcome, from its request (what `#logic_neg_show` reads). -/
@@ -821,14 +1070,93 @@ theorem reasonTwo_ne {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) (v : Val a)
   | line F => cases cover? ρ e v <;> simp [Reason.kind]
   | _ => simp [Reason.kind]
 
+theorem fixedOut?_unreadable {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {v : Val a}
+    (h : (fixedOut? ρ e v).isSome = true) : readTwo ρ e v = .unreadable := by
+  unfold fixedOut? at h
+  split at h
+  · unfold fixedAt? at h
+    split at h
+    · rename_i hr; split at hr
+      · assumption
+      · cases hr
+    · rename_i hr; split at hr
+      · assumption
+      · cases hr
+    · cases h
+  · cases h
+
+theorem reasonFixed_kinds {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) (v : Val a) :
+    ((reasonFixed ρ e v).map Reason.kind = some .noPreimage ↔ (fixedOut? ρ e v).isSome = true) ∧
+      ((reasonFixed ρ e v).map Reason.kind = some .valueClash ↔ (valClash? ρ e v).isSome = true) ∧
+      (reasonFixed ρ e v).map Reason.kind ≠ some .preimageFails ∧
+      (reasonFixed ρ e v).map Reason.kind ≠ some .preimagesFail := by
+  unfold reasonFixed
+  cases ho : fixedOut? ρ e v with
+  | some o =>
+    cases hc : valClash? ρ e v with
+    | none => simp [Reason.kind]
+    | some p => rw [valClash?_fixed hc] at ho; cases ho
+  | none => cases valClash? ρ e v <;> simp [Reason.kind]
+
+/-- What each kind of reason says, where the readers of one unknown read nothing. -/
+theorem reasonMany_kinds {Γ : Ctx} {b a : Ty} {ρ : Env Γ} {t : Tm (b :: Γ) a} {v : Val a}
+    (hi : imgU? ρ t v = none) :
+    ((reasonMany ρ (.let_ .free t) v).map Reason.kind = some .noPreimage ↔
+        ((readTwo ρ (.let_ .free t) v).isEmpty || (fixedOut? ρ (.let_ .free t) v).isSome) = true) ∧
+      ((reasonMany ρ (.let_ .free t) v).map Reason.kind = some .valueClash ↔
+        (valClash? ρ (.let_ .free t) v).isSome = true) ∧
+      ((reasonMany ρ (.let_ .free t) v).map Reason.kind = some .preimagesFail ↔
+        (cover? ρ (.let_ .free t) v).isSome = true) ∧
+      (reasonMany ρ (.let_ .free t) v).map Reason.kind ≠ some .preimageFails := by
+  have hcv : readTwo ρ (.let_ .free t) v = .unreadable → cover? ρ (.let_ .free t) v = none := by
+    intro h
+    cases hc : cover? ρ (.let_ .free t) v with
+    | none => rfl
+    | some ps => obtain ⟨F, hF⟩ := cover?_line hc; rw [h] at hF; cases hF
+  have hread : readTwo ρ (.let_ .free t) v ≠ .unreadable →
+      fixedOut? ρ (.let_ .free t) v = none ∧ valClash? ρ (.let_ .free t) v = none := by
+    intro h
+    constructor
+    · cases ho : fixedOut? ρ (.let_ .free t) v with
+      | none => rfl
+      | some o => exact absurd (fixedOut?_unreadable (by rw [ho]; rfl)) h
+    · rw [valClash?_let, hi]
+      split
+      · rename_i h2; exact absurd h2 h
+      · rfl
+  have h2 : ∀ r, readTwo ρ (.let_ .free t) v = r → r ≠ .unreadable →
+      reasonMany ρ (.let_ .free t) v = reasonTwo ρ (.let_ .free t) v := by
+    intro r hr hne
+    unfold reasonMany
+    split
+    · rename_i h; exact absurd (hr.symm.trans h) hne
+    · rfl
+  cases hr : readTwo ρ (.let_ .free t) v with
+  | unreadable =>
+    have h1 : reasonMany ρ (.let_ .free t) v = reasonFixed ρ (.let_ .free t) v := by
+      unfold reasonMany; rw [hr]
+    obtain ⟨k1, k2, k3, k4⟩ := reasonFixed_kinds ρ (.let_ .free t) v
+    rw [h1, hcv hr]
+    refine ⟨?_, k2, ⟨fun h => absurd h k4, nofun⟩, k3⟩
+    rw [k1]; simp [FibRead.isEmpty]
+  | _ =>
+    obtain ⟨h3, h4⟩ := hread (by rw [hr]; exact nofun)
+    rw [h2 _ hr nofun, h3, h4, reasonTwo_noPreimage, reasonTwo_preimagesFail, hr]
+    refine ⟨by simp, ⟨fun h => ?_, nofun⟩, Iff.rfl, reasonTwo_ne ρ _ v⟩
+    exfalso
+    revert h
+    unfold reasonTwo
+    rw [hr]
+    cases cover? ρ (.let_ .free t) v <;> simp [Reason.kind]
+
 /-- **Agreement with `outsideImage`**: the reason is "no preimage" exactly when that rule applies. -/
 theorem reason_noPreimage_iff {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) (v : Val a) :
     (reason ρ e v).map Reason.kind = some .noPreimage ↔ outImage ρ e v = true := by
   unfold reason outImage
   split
   · rename_i b t
-    cases img? (pubOf ρ) t v with
-    | none => exact reasonTwo_noPreimage ρ _ v
+    cases hi : imgU? ρ t v with
+    | none => exact (reasonMany_kinds hi).1
     | some r =>
       cases r with
       | outside o => simp [ImgRes.isOutside, Reason.kind]
@@ -852,8 +1180,8 @@ theorem reason_preimageFails {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) (v 
   split at h
   · rename_i b t
     simp only [pre?]
-    cases hr : img? (pubOf ρ) t v with
-    | none => rw [hr] at h; exact absurd h (reasonTwo_ne ρ _ v)
+    cases hr : imgU? ρ t v with
+    | none => rw [hr] at h; exact absurd h (reasonMany_kinds hr).2.2.2
     | some r =>
       rw [hr] at h
       cases r with
@@ -882,7 +1210,7 @@ theorem preimageFails_of_valGuard {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a
   split
   · rename_i b t
     simp only [pre?] at h h'
-    cases hr : img? (pubOf ρ) t v with
+    cases hr : imgU? ρ t v with
     | none => rw [hr] at h; cases h
     | some r =>
       rw [hr] at h h'
@@ -910,13 +1238,13 @@ theorem reason_preimagesFail_iff {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a)
   unfold reason
   split
   · rename_i b t
-    cases hi : img? (pubOf ρ) t v with
-    | none => exact reasonTwo_preimagesFail ρ _ v
+    cases hi : imgU? ρ t v with
+    | none => exact (reasonMany_kinds hi).2.2.1
     | some r =>
       have hc : cover? ρ (.let_ .free t) v = none := by
         unfold cover?
         split
-        · rename_i heq; cases heq; rw [img?_let] at hi; cases hi
+        · rename_i heq; cases heq; rw [imgU?_let] at hi; cases hi
         · rfl
       rw [hc]
       cases r with
@@ -936,19 +1264,54 @@ theorem reason_preimagesFail_iff {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a)
     rw [hc]
     split <;> simp [Reason.kind]
 
+/-- **Agreement with `valueClash`** (step M7.1): the reason is that kind exactly when the rule applies. -/
+theorem reason_valueClash_iff {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) (v : Val a) :
+    (reason ρ e v).map Reason.kind = some .valueClash ↔ (valClash? ρ e v).isSome = true := by
+  unfold reason
+  split
+  · rename_i b t
+    cases hi : imgU? ρ t v with
+    | none => exact (reasonMany_kinds hi).2.1
+    | some r =>
+      have hc : valClash? ρ (.let_ .free t) v = none := by
+        rw [valClash?_let, hi]
+      rw [hc]
+      cases r with
+      | outside o => simp [Reason.kind]
+      | any => simp [ImgRes.pre]
+      | var x w =>
+        simp only
+        split
+        · cases chainFail? _ t 1 <;> simp [Reason.kind]
+        · simp
+  · rename_i hne
+    have hc : valClash? ρ e v = none := by
+      unfold valClash?
+      split
+      · exact absurd rfl (hne _ _)
+      · rfl
+    rw [hc]
+    split <;> simp [Reason.kind]
+
 /-- The roots of the value library. -/
 inductive ValRoot where
   | valueGuard
   | outsideImage
   | fibreCover
+  | valueClash
+  | guardsClash
   deriving DecidableEq, Repr
 
 /-- The certificates of the value library. The decisions `valGuard` and `outImage` are the whole
-proof of the first two; the third carries its cover (step M5, X3), checked by `SumFibre.coverOk`. -/
+proof of the first two; the third carries its cover (step M5, X3), checked by `SumFibre.coverOk`; the
+last two name the guard that can't be met and the numbers reached, with the value's number in place
+(`valueClash`, step M7.1) or for every value (`guardsClash`, step M7.2, X4). The check computes both again. -/
 inductive ValCert where
   | valueGuard
   | outsideImage
   | fibreCover (pieces : List Piece)
+  | valueClash (guard : Nat) (reached : List Nat)
+  | guardsClash (guard : Nat) (reached : List Nat)
   deriving DecidableEq, Repr
 
 /-- A certificate's root. -/
@@ -956,16 +1319,22 @@ def ValCert.root : ValCert → ValRoot
   | .valueGuard => .valueGuard
   | .outsideImage => .outsideImage
   | .fibreCover _ => .fibreCover
+  | .valueClash _ _ => .valueClash
+  | .guardsClash _ _ => .guardsClash
 
 /-- A root's name. -/
 def ValRoot.label : ValRoot → String
   | .valueGuard => "valueGuard"
   | .outsideImage => "outsideImage"
   | .fibreCover => "fibreCover"
+  | .valueClash => "valueClash"
+  | .guardsClash => "guardsClash"
 
 /-- A certificate's text: its root, and for a cover the guard of each piece. -/
 def ValCert.text : ValCert → String
   | .fibreCover ps => s!"fibreCover({", ".intercalate (ps.map fun p => s!"guard {p.guard}")})"
+  | .valueClash g us => s!"valueClash(guard {g}, private numbers at least {", ".intercalate (us.map toString)})"
+  | .guardsClash g us => s!"guardsClash(guard {g}, private numbers at least {", ".intercalate (us.map toString)})"
   | c => c.root.label
 
 /-- A certificate's check. -/
@@ -973,14 +1342,23 @@ def ValCert.decide {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) (v : Val a) :
   | .valueGuard => valGuard ρ e v
   | .outsideImage => outImage ρ e v
   | .fibreCover ps => coverOk ρ e v ps
+  | .valueClash g us => Decidable.decide (valClash? ρ e v = some (g, us))
+  | .guardsClash g us => Decidable.decide (Cleap.Bridge.LeastPoint.clash? ρ e = some (g, us))
 
 theorem ValCert.excl {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {v : Val a} :
     ∀ {c : ValCert}, c.decide ρ e v = true → Total v → ¬ Derives ρ e v
   | .valueGuard, h, hv => valGuard_excl h hv
   | .outsideImage, h, hv => outImage_excl h hv
   | .fibreCover _, h, hv => coverOk_excl h hv
+  | .valueClash _ _, h, hv => valClash?_excl (of_decide_eq_true h) hv
+  | .guardsClash _ _, h, hv => Cleap.Bridge.LeastPoint.clash?_excl (of_decide_eq_true h) _ hv
 
-/-- **The value library** (scope *this value*). -/
+/-- The scope of a root: a clash of the guards is about every value; the others are about one. -/
+def ValRoot.scope : ValRoot → Scope
+  | .guardsClash => .noResult
+  | _ => .valueExcluded
+
+/-- **The value library** (scope *this value*; `guardsClash`, *no result*). -/
 def libVal : RuleLib where
   Root := ValRoot
   Cert := ValCert
@@ -988,16 +1366,19 @@ def libVal : RuleLib where
   roots c := [c.root]
   label := ValRoot.label
   text := ValCert.text
-  scope _ := .valueExcluded
+  scope := ValRoot.scope
   Adm c ρ e v := c.decide ρ e v = true
   excl h hv := ValCert.excl h hv
-  noResult hs _ := nomatch hs
+  noResult {_ _ c _ _ _} hs h := match c, hs, h with
+    | .guardsClash _ _, _, h => Cleap.Bridge.LeastPoint.clash?_excl (of_decide_eq_true h)
 
 /-- The search of a root: the decision, or the cover found (`SumFibre.cover?`). -/
 def ValRoot.find {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) (v : Val a) : ValRoot → Option ValCert
   | .valueGuard => if valGuard ρ e v then some .valueGuard else none
   | .outsideImage => if outImage ρ e v then some .outsideImage else none
   | .fibreCover => (cover? ρ e v).map .fibreCover
+  | .valueClash => (valClash? ρ e v).map fun p => .valueClash p.1 p.2
+  | .guardsClash => (Cleap.Bridge.LeastPoint.clash? ρ e).map fun p => .guardsClash p.1 p.2
 
 theorem ValRoot.find_sound {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {v : Val a} :
     ∀ {r : ValRoot} {c : ValCert}, r.find ρ e v = some c → c.root = r ∧ c.decide ρ e v = true
@@ -1015,6 +1396,14 @@ theorem ValRoot.find_sound {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {v : 
     change (cover? ρ e v).map ValCert.fibreCover = some c at h
     obtain ⟨ps, hp, rfl⟩ := Option.map_eq_some_iff.mp h
     exact ⟨rfl, cover?_ok hp⟩
+  | .valueClash, c, h => by
+    change (valClash? ρ e v).map (fun p => ValCert.valueClash p.1 p.2) = some c at h
+    obtain ⟨p, hp, rfl⟩ := Option.map_eq_some_iff.mp h
+    exact ⟨rfl, decide_eq_true hp⟩
+  | .guardsClash, c, h => by
+    change (Cleap.Bridge.LeastPoint.clash? ρ e).map (fun p => ValCert.guardsClash p.1 p.2) = some c at h
+    obtain ⟨p, hp, rfl⟩ := Option.map_eq_some_iff.mp h
+    exact ⟨rfl, decide_eq_true hp⟩
 
 /-- **The search is exact**: where a certificate of a root checks, the root's search finds one (for a
 cover, `SumFibre.cover?_of_coverOk`). -/
@@ -1032,15 +1421,32 @@ theorem ValRoot.find_complete {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {v
     obtain ⟨ps', hp⟩ := cover?_of_coverOk h
     show ((cover? ρ e v).map ValCert.fibreCover).isSome = true
     rw [hp]; rfl
+  | .valueClash g us, h => by
+    have h' : valClash? ρ e v = some (g, us) := of_decide_eq_true h
+    show ((valClash? ρ e v).map _).isSome = true
+    rw [h']; rfl
+  | .guardsClash g us, h => by
+    have h' : Cleap.Bridge.LeastPoint.clash? ρ e = some (g, us) := of_decide_eq_true h
+    show ((Cleap.Bridge.LeastPoint.clash? ρ e).map _).isSome = true
+    rw [h']; rfl
 
-/-- Its checker by root: the root's search; no absence certificate. -/
+/-- The absence search of a root: the clash of the guards. -/
+def ValRoot.abs {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) : ValRoot → Option ValCert
+  | .guardsClash => (Cleap.Bridge.LeastPoint.clash? ρ e).map fun p => .guardsClash p.1 p.2
+  | _ => none
+
+/-- Its checker by root: the root's search; an absence certificate only from `guardsClash`. -/
 def valRootChecker : RootChecker libVal where
   find r ρ e v := ValRoot.find ρ e v r
   find_sound h := ValRoot.find_sound h
   find_complete h := ValRoot.find_complete h
-  abs _ _ _ := none
-  abs_sound h := nomatch h
-  abs_complete hs := nomatch hs
+  abs r ρ e := ValRoot.abs ρ e r
+  abs_sound {_ _ r _ _ _} h := match r, h with
+    | .guardsClash, h => by
+      obtain ⟨p, hp, rfl⟩ := Option.map_eq_some_iff.mp h
+      exact ⟨rfl, rfl, fun _ => decide_eq_true hp⟩
+  abs_complete {_ _ ρ e c} hs h := match c, hs, h with
+    | .guardsClash _ _, _, h => ValRoot.find_complete (v := .bot) (h .bot)
 
 /-! ## A4.3, A4.4: the value rules composed with the extended absence library (step A4, T3, T5)
 
@@ -1062,13 +1468,15 @@ instance : DecidableEq libXV.Root :=
   inferInstanceAs (DecidableEq (Cleap.Bridge.AbsCases.RootX ⊕ ValRoot))
 instance : Repr libXV.Cert := inferInstanceAs (Repr (Cleap.Bridge.AbsCases.CertX ⊕ ValCert))
 
-/-- The value library has no scheme of scope *no result*. -/
-theorem libVal_scope (r : libVal.Root) : libVal.scope r ≠ .noResult := fun h => nomatch h
+/-- The value library's one scheme of scope *no result* (since step M7.2). -/
+theorem libVal_scope {r : libVal.Root} (h : libVal.scope r = .noResult) : r = ValRoot.guardsClash :=
+  match r, h with
+  | .guardsClash, _ => rfl
 
 /-! ## A5.1: the published inventory of `libXV` (Z1) -/
 
 /-- Every root of the value library. -/
-def ValRoot.all : List ValRoot := [.valueGuard, .outsideImage, .fibreCover]
+def ValRoot.all : List ValRoot := [.valueGuard, .outsideImage, .fibreCover, .valueClash, .guardsClash]
 
 theorem ValRoot.mem_all (r : ValRoot) : r ∈ ValRoot.all := by cases r <;> decide
 
@@ -1091,6 +1499,14 @@ def rowsVal : ValRoot → List (RuleRow ValRoot)
       "`let a := free; let b := free; guards; R` where R is a sum that reads each of a and b once, beside public numbers and a constant, and at most two pieces of the line of preimages, each failing one guard throughout, cover it (`coverOk`)"
       "leaf: every pair of numbers with that sum fails a guard, so the value is not an output" with
       printed := "fibreCover(guard, …)" }]
+  | .valueClash => [{ rowV .valueClash ``ValCert.valueClash
+      "two or more private numbers first, then guards, then a sum that reads exactly one of them: the value fixes it, and raising the others from zero reaches a guard that nothing can raise (`LeastPoint.clashAt?`)"
+      "leaf: with that number every choice of the others fails a guard, so the value is not an output" with
+      printed := "valueClash(guard, numbers)" }]
+  | .guardsClash => [{ rowV .guardsClash ``ValCert.guardsClash
+      "private numbers first, then guards: raising from zero only what the guards that push up at most one unknown force up reaches a guard that nothing can raise (`LeastPoint.clash?`, in a fixed number of steps)"
+      "leaf: every solution has at least the numbers reached, where that guard fails for good, so there is no output" with
+      applies := "the guards together", printed := "guardsClash(guard, numbers)" }]
 
 open Cleap.Bridge.NegTable (RuleRow) in
 open Cleap.Bridge.AbsCases (RootX rowsX) in
@@ -1126,15 +1542,21 @@ def libXVChecker : TableChecker libXV :=
   { TableChecker.ofRootSearch (rsXV Cleap.Bridge.AbsCases.pairProposer [] Cleap.Bridge.AbsCases.pairTwo) with
     name := "libXVChecker" }
 
-/-- **T4: no hiding.** The absence search of the command's checker never returns a certificate of
-the value library: a success about one value never answers a request about existence. -/
+/-- **T4: no hiding.** The absence search of the command's checker returns a certificate of the extended
+library, or the clash of the guards (step M7.2), which excludes every value: a success about one value
+never answers a request about existence. -/
 theorem libXVChecker_absent_inl {Γ : Cleap.Source.Ctx} {a : Ty}
     {tbl : Cleap.Bridge.NegTable.Table libXV.Root} {ρ : Env Γ} {e : Tm Γ a} {c : libXV.Cert}
-    (h : libXVChecker.absent tbl ρ e = some c) : ∃ c₁, c = .inl c₁ := by
+    (h : libXVChecker.absent tbl ρ e = some c) :
+    (∃ c₁, c = .inl c₁) ∨ ∃ g us, c = .inr (.guardsClash g us) := by
   have hs := (libXVChecker.absent_sound h).2.1
   cases c with
-  | inl c₁ => exact ⟨c₁, rfl⟩
-  | inr c₂ => exact absurd hs (libVal_scope (libVal.root c₂))
+  | inl c₁ => exact .inl ⟨c₁, rfl⟩
+  | inr c₂ =>
+    have hr := libVal_scope hs
+    cases c₂ with
+    | guardsClash g us => exact .inr ⟨g, us, rfl⟩
+    | _ => cases hr
 
 /-- **T3, the specialisation**: on a root of the extended library, the command's value-facing search
 is its absence search: the value is not read. -/
