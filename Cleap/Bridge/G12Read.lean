@@ -34,6 +34,11 @@ def Undef {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) : Prop := ∀ u, Deriv
 theorem undef_failed {Γ : Ctx} {a : Ty} {ρ : Env Γ} : Undef ρ (.failed : Tm Γ a) :=
   fun _ => Derives.failed_iff.mp
 
+/-- A variable bound to the undefined value always fails (step G13.3, T6). -/
+theorem undef_var {Γ : Ctx} {a : Ty} {ρ : Env Γ} {x : Var Γ a} (h : ρ.get x = .bot) :
+    Undef ρ (.var x) :=
+  fun _ d => Le.bot_iff.mp (h ▸ Derives.var_iff.mp d)
+
 /-- A choice of two terms that always fail always fails. -/
 theorem undef_choice {Γ : Ctx} {a : Ty} {ρ : Env Γ} {ea eb : Tm Γ a} (ha : Undef ρ ea)
     (hb : Undef ρ eb) : Undef ρ (.choice ea eb) :=

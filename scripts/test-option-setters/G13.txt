@@ -1,0 +1,3 @@
+Cleap/Bridge/G13Graph.lean                # step G13.3 T5: the reader that quantifies a guard's read apart
+Cleap/Bridge/G13Points.lean               # step G13.2 T4: the decision that does not check the guards
+Cleap/Bridge/E5Fixtures/FixedPoint.lean   # step G13.1: an injected failure of the derived joint form alone

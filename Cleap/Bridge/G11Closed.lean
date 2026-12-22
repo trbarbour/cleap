@@ -434,12 +434,12 @@ info: #logic_graph_covers Cleap.Bridge.G11Closed.zy at `Cleap.Bridge.defaultSche
 #logic_graph_covers zy
 
 /--
-error: #logic_graph_decide: the private unknown `y` of `Cleap.Bridge.G11Closed.zy` ranges over all numbers (it is not bounded by a shared choice): no finite case split decides the point
+info: #logic_graph_decide Cleap.Bridge.G11Closed.zy: Cleap.Bridge.G11Closed.zy.pt: the result is in the graph, with z = 0 (from the first field), y = 7 (from the second field)
 -/
 #guard_msgs in
 #logic_graph_decide zy [] (.pair (.ofNat 0) (.ofNat 7)) as pt
 
-/-- The refusal left the graph: the point is a member, by its witnesses. -/
+/-- The same point by hand, for every value of `y`. (Until step G13 the command refused it.) -/
 theorem zy_mem (n : Nat) : selGraph zy.sel zy.body () ((Val.ofNat 0).pair (Val.ofNat n)) :=
   (zy.graph_iff _).mpr ⟨0, .inl rfl, n, rfl⟩
 

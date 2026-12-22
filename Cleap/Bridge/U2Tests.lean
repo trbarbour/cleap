@@ -265,14 +265,16 @@ twoCoef.graph_iff: at the input x, the result v is in the graph exactly when ∃
 
 /-! ## T4: unsupported syntax, refused; the claims over the source term -/
 
-/-- A choice in the body. -/
-@[logic] def withChoice : N := let x : N := free; (atom!(x ≤ 0) &> x) <|> (atom!(x = 1) &> x)
+/-- A local binding of a choice between guarded terms. (Until step G13 the choice was the body, which is
+read now: `Cleap.Bridge.G13Graph`.) -/
+@[logic] def withChoice : N := let x : N := free
+  let r : N := (atom!(x ≤ 0) &> x) <|> (atom!(x = 1) &> x); r
 
 /--
-info: #logic_graph Cleap.Bridge.U2Tests.withChoice: public input x : N; private bindings: none
+info: #logic_graph Cleap.Bridge.U2Tests.withChoice: public input x : N; private bindings: choice r (1 root)
 observation: the result, of type N
 withChoice.graph: the graph, relating each public input to the results it admits
-Cleap.Bridge.U2Tests.withChoice.graph_iff: not generated: the body is not a guard of atoms over the public input with a result built from it (a result that is not built from the inputs (`choice`)); the claims stay over the source term
+Cleap.Bridge.U2Tests.withChoice.graph_iff: not generated: the body is not a guard of atoms over the public input with a result built from it (a shared choice whose alternatives are not numbers of the inputs (step G10.2)); the claims stay over the source term
 -/
 #guard_msgs in #logic_graph withChoice public x
 

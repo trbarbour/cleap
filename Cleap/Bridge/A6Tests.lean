@@ -54,19 +54,21 @@ open Cleap.Bridge.A5Tests
 info: #logic_graph Cleap.Bridge.A6Tests.atomR: public input x : N; private bindings: free y
 observation: the result, of type N
 atomR.graph: the graph, relating each public input to the results it admits
-Cleap.Bridge.A6Tests.atomR.graph_iff: not generated: the body is not a guard of atoms over the public input with a result built from it (a result that is not built from the inputs (`caseNat`)); the claims stay over the source term
+atomR.graph_iff: at the input x, the number v is in the graph exactly when ∃ y, y = 0 ∧ v = x ∨ 1 ≤ y ∧ y ≤ x ∧ v = y (on numbers: nested existentials in binding order, one per private binder: y; step G9.1)
 -/
 #guard_msgs in
 #logic_graph atomR public x
 /--
 info: #logic_graph_sound Cleap.Bridge.A6Tests.atomR:
   atomR.soundAt: at each public input, every result the search represents is in the graph; it holds at every schedule
+  atomR.soundAtRead: the same, read through atomR.graph_iff
 -/
 #guard_msgs in
 #logic_graph_sound atomR
 /--
 info: #logic_graph_covers Cleap.Bridge.A6Tests.atomR at `Cleap.Bridge.defaultSchedule`:
   atomR.coversAt: at each public input, every result in the graph is represented, assuming the schedule's resource growth and its solver's progress along a leaf
+  atomR.coversAtRead: the same, read through atomR.graph_iff
 -/
 #guard_msgs in
 #logic_graph_covers atomR
@@ -430,7 +432,7 @@ end T6
   match y with | .zero => y | .succ w => atom!(w ≤ x) &> y
 
 /--
-info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 12 declarations
+info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 13 declarations
 -/
 #guard_msgs in
 #e8_rollback command Cleap.Bridge.GraphGenPair.elabLogicGraph in

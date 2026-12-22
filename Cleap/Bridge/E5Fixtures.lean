@@ -2,6 +2,7 @@
 -- Every registration fixture module `Cleap.Bridge.E5Fixtures.*`, so that `#registration_complete` (E9Tests) sees each.
 import Cleap.Bridge.E5Fixtures.ClaimsTable
 import Cleap.Bridge.E5Fixtures.ClosedGraph
+import Cleap.Bridge.E5Fixtures.FixedPoint
 import Cleap.Bridge.E5Fixtures.GraphBindings
 import Cleap.Bridge.E5Fixtures.GraphDecide
 import Cleap.Bridge.E5Fixtures.Provider
