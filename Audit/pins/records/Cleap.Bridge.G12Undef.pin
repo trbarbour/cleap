@@ -1,0 +1,13 @@
+Cleap.Bridge.G12Undef.besideFree.L: validated
+Cleap.Bridge.G12Undef.branch.L: validated
+Cleap.Bridge.G12Undef.cased.L: validated
+Cleap.Bridge.G12Undef.casedBoth.L: validated
+Cleap.Bridge.G12Undef.failAll.L: validated
+Cleap.Bridge.G12Undef.failOne.L: validated
+Cleap.Bridge.G12Undef.freeOnly.L: validated
+Cleap.Bridge.G12Undef.guarded.L: validated
+Cleap.Bridge.G12Undef.lazySucc.L: validated
+Cleap.Bridge.G12Undef.matched.L: validated
+Cleap.Bridge.G12Undef.nestDetN.L: validated
+Cleap.Bridge.G12Undef.readsIt.L: validated
+Cleap.Bridge.G12Undef.throughVar.L: validated

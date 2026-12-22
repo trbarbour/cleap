@@ -201,6 +201,7 @@ theorem t6 : (qt6.reply req6 round6).outcome.status = .noCertificate ⟨"a suppl
 /--
 info: unanswered: no certificate found (the checker returned nothing; its knowledge of the table is not supplied)
 searches of the table not exact at this input: not reported by the checker (checker: a supplied checker); not finding a certificate does not mean the input has a result
+reason: undecided: the requested value is not a number, so its preimages are not read
 cuts of the round, beside the outcome: none
 -/
 #guard_msgs in

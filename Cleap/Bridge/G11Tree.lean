@@ -12,7 +12,7 @@ demands only those it meets.
   the fuel.
 * **T3** (`dup`): a duplicate alternative adds a decision and no result.
 * **T3** (`failIn`, `failAll`): an alternative that fails contributes no number; a choice with no
-  other alternative has no readable restatement, and the claims stay over the joint form.
+  other alternative is read as the undefined value (step G12.1).
 * **T3** (`nest`): a nested choice whose alternatives read an earlier shared choice.
 * **H3** (`tree_one_value`, `tree_off`, `tree_fresh`, `tree_path`): one value for all reads, agreement
   off the decisions a path demands, and freshness.
@@ -235,15 +235,16 @@ failUnused.graph_iff: the result v is in the graph exactly when ∃ y, (y = 0 �
 #logic_graph failUnused
 
 /-- Every alternative fails, and the result doesn't read the choice: it still has the results `(0, 0)`
-and `(1, 1)`, so `∃ z` over no numbers would be wrong. No readable restatement is given. -/
+and `(1, 1)`, so `∃ z` over no numbers would be wrong. The readable graph leaves `_z` out: it is the undefined value,
+and nothing reads it (step G12.1; the converse case is in `Cleap.Bridge.G12Undef`). -/
 @[logic] def failAll : N × N :=
   let y : N := N.zero <|> N.succ N.zero; let _z : N := (failed : N) <|> (failed : N); (y, y)
 
 /--
-info: #logic_graph Cleap.Bridge.G11Tree.failAll: no public input; private bindings: choices y, _z (2 roots)
+info: #logic_graph Cleap.Bridge.G11Tree.failAll: no public input; private bindings: choice y (1 root); always failing _z (1 root)
 observation: the result, of type N × N
 failAll.graph: the graph, the results the query admits
-failAll.graph: the joint form (no arithmetic restatement: a shared choice whose alternatives all fail: no number stands for it, though a result that does not read it exists (step G11.4)); the claims are stated over it
+failAll.graph_iff: the result v is in the graph exactly when ∃ y, (y = 0 ∨ y = 1) ∧ v = Val.pair (Val.ofNat y) (Val.ofNat y) (nested existentials in binding order, one per private binder: y; step G9.1)
 -/
 #guard_msgs in
 #logic_graph failAll
@@ -291,7 +292,7 @@ info: #logic_graph_decide Cleap.Bridge.G11Tree.nest: Cleap.Bridge.G11Tree.nest.n
 #guard_msgs in
 #logic_graph_decide nest [] (.pair (.ofNat 2) (.ofNat 0)) as no20
 
-/-- A nested choice over a deterministic binding of a `free` one. -/
+/-- A nested choice over a deterministic binding of a `free` one (a readable graph since step G12.5). -/
 @[logic] def nestDet : N × N :=
   let y : N := free; let d : N := N.succ y
   let z : N := y <|> d <|> N.succ d
@@ -301,7 +302,7 @@ info: #logic_graph_decide Cleap.Bridge.G11Tree.nest: Cleap.Bridge.G11Tree.nest.n
 info: #logic_graph Cleap.Bridge.G11Tree.nestDet: no public input; private bindings: free y; deterministic d; choice z (2 roots)
 observation: the result, of type N × N
 nestDet.graph: the graph, the results the query admits
-nestDet.graph: the joint form (no arithmetic restatement: a local binding of something that is not a value of the inputs (a result that is not built from the inputs (`choice`))); the claims are stated over it
+nestDet.graph_iff: the result v is in the graph exactly when ∃ y z, (z = y ∨ z = y + 1 ∨ z = y + 2) ∧ v = Val.pair (Val.ofNat z) (Val.ofNat y) (nested existentials in binding order, one per private binder: y, z; step G9.1)
 -/
 #guard_msgs in
 #logic_graph nestDet

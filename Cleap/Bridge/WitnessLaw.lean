@@ -29,7 +29,7 @@ open Cleap.Source (Ctx Ty Tm Var Val Env Total Derives Le)
 open Cleap.Bridge.AbsRules (Atom leadAtoms leadAtoms_holds bounds bounds_holds srcLin split Excl AbsRuleA
   jointEmpty jointEmpty_sound)
 open Cleap.Bridge.NEG3Complement (Lin)
-open Cleap.Bridge.NegTable (EnvTotal isTotal isTotal_iff)
+open Cleap.Bridge.NegTable (EnvTotal isTotal isTotal_iff SelectionLaw)
 open Cleap.Bridge.SumFibre (Two two sumView? sumView?_derives afterLead derives_of_lead)
 
 /-- Whether a variable is public under the one private binder (the base of an offset must be). -/
@@ -98,9 +98,9 @@ theorem resVal_derives {Δ : Ctx} {isPub : (c : Ty) → Var Δ c → Bool} {σ :
   | _ => intro w h; simp [resVal] at h
 
 /-- **What the selection law gives** at the environment `ρ` (S8): a witness found by the lower
-endpoint and checked; the empty interval, with its exclusion; or no law for this body. -/
+endpoint and checked, with the law that found it (step M6.4, X5); the empty interval, with its exclusion; or no law for this body. -/
 inductive Outcome {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) : Type where
-  | found (w : Val a) (total : Total w) (mem : Derives ρ e w)
+  | found (made : SelectionLaw) (w : Val a) (total : Total w) (mem : Derives ρ e w)
   | empty (h : Excl ρ e)
   | noLaw
 
@@ -136,7 +136,7 @@ def lawOne {Γ : Ctx} {a : Ty} (ρ : Env Γ) : (e : Tm Γ a) → Outcome ρ e
         | none => .noLaw
         | some w =>
           if ht : isTotal w = true then
-            .found w ((isTotal_iff w).mp ht)
+            .found .oneUnknown w ((isTotal_iff w).mp ht)
               (.let_ .free (derives_of_lead (lead_of_meet hb (Bool.eq_false_iff.mpr he))
                 (resVal_derives _ hr)))
           else .noLaw
@@ -485,7 +485,7 @@ def lawTwo {Γ : Ctx} {a : Ty} (ρ : Env Γ) : (e : Tm Γ a) → Outcome ρ e
           match hr : sumVal (two ρ (.ofNat (Lin.meetAll la).lo) (.ofNat (Lin.meetAll lb).lo))
               (afterLead body) with
           | none => .noLaw
-          | some w => .found w (sumVal_derives hr).1
+          | some w => .found .twoUnknowns w (sumVal_derives hr).1
               (.let_ .free (.let_ .free (derives_of_lead ((sortAtoms_holds hs).mpr
                 ⟨bounds_endpoint ha (Bool.eq_false_iff.mpr hea),
                   bounds_endpoint hb (Bool.eq_false_iff.mpr heb)⟩) (sumVal_derives hr).2)))
@@ -553,7 +553,7 @@ theorem law_decides {Γ : Ctx} {a : Ty} {ρ : Env Γ} (hρ : EnvTotal ρ) {e : T
 /-- **The generated witness** at `ρ`: the law's checked witness, if it found one. -/
 def witness? {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) : Option (Val a) :=
   match law ρ e with
-  | .found w _ _ => some w
+  | .found _ w _ _ => some w
   | _ => none
 
 /-- **A3, soundness**: a generated witness is a total value derived at `ρ`. -/
@@ -561,7 +561,7 @@ theorem witness?_sound {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {w : Val 
     (h : witness? ρ e = some w) : Total w ∧ Derives ρ e w := by
   unfold witness? at h
   split at h
-  · rename_i w' ht hm _; cases h; exact ⟨ht, hm⟩
+  · rename_i _ w' ht hm _; cases h; exact ⟨ht, hm⟩
   · cases h
 
 /-- **A3, completeness**: where the law applies, at a total environment, the witness function
@@ -571,19 +571,19 @@ theorem witness?_complete {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} (ha : 
   have hd := law_decides hρ ha
   unfold witness?
   split
-  · rename_i w ht hm hl
+  · rename_i _ w ht hm hl
     exact ⟨(fun h => nomatch h), fun h => absurd ⟨w, ht, hm⟩ h⟩
   · rename_i hl
     refine ⟨fun _ => ?_, fun _ => rfl⟩
     cases hlaw : law ρ e with
-    | found w ht hm => exact absurd hlaw (hl w ht hm)
+    | found l w ht hm => exact absurd hlaw (hl l w ht hm)
     | empty hx => exact fun ⟨v, hv, hdv⟩ => hx v hv hdv
     | noLaw => rw [hlaw] at hd; cases hd
 
 /-- **The law as a source of witnesses** (S9: provenance *generated*). -/
 def source {Γ : Ctx} {a : Ty} (body : Tm Γ a) : Cleap.Bridge.NegTable.WitnessSource body :=
   fun input => match law (Cleap.Bridge.NegTable.Inp.env input) body with
-    | .found w ht hm => some ⟨w, ht, hm⟩
+    | .found l w ht hm => some ⟨⟨w, ht, hm⟩, l⟩
     | _ => none
 
 theorem source_value {Γ : Ctx} {a : Ty} (body : Tm Γ a) (input : Cleap.Bridge.NegTable.Inp Γ) :
