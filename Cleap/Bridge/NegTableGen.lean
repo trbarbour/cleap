@@ -596,9 +596,10 @@ def readLineCert (e : Expr) : MetaM (Option LineCert) := do
   if x.isAppOfArity (c ++ `fibreCover) 1 then
     return (← readList readPiece readDepth x.appArg!).map .fibreCover
   let atValue := x.isAppOfArity (c ++ `valueClash) 2
-  unless atValue || x.isAppOfArity (c ++ `guardsClash) 2 do return none
+  let cycle := x.isAppOfArity (c ++ `guardsCycle) 2
+  unless atValue || cycle || x.isAppOfArity (c ++ `guardsClash) 2 do return none
   let (some g, some us) := (← readNat x.appFn!.appArg!, ← readList readNat readDepth x.appArg!) | return none
-  return some (if atValue then .valueClash g us else .guardsClash g us)
+  return some (if atValue then .valueClash g us else if cycle then .guardsCycle g us else .guardsClash g us)
 
 open Cleap.Bridge.AbsCases (CertX) in
 open Cleap.Bridge.ValRule (ValCert) in
@@ -613,10 +614,12 @@ def readCert (fuel : Nat) (e : Expr) : MetaM (Option (CertX ⊕ ValCert)) := do
     if x.isAppOfArity ``Cleap.Bridge.ValRule.ValCert.fibreCover 1 then
       return (← readList readPiece readDepth x.appArg!).map fun ps => .inr (.fibreCover ps)
     let atValue := x.isAppOfArity ``Cleap.Bridge.ValRule.ValCert.valueClash 2
-    if atValue || x.isAppOfArity ``Cleap.Bridge.ValRule.ValCert.guardsClash 2 then
+    let cycle := x.isAppOfArity ``Cleap.Bridge.ValRule.ValCert.guardsCycle 2
+    if atValue || cycle || x.isAppOfArity ``Cleap.Bridge.ValRule.ValCert.guardsClash 2 then
       let (some g, some us) := (← readNat x.appFn!.appArg!, ← readList readNat readDepth x.appArg!)
         | return none
-      return some (.inr (if atValue then .valueClash g us else .guardsClash g us))
+      return some (.inr (if atValue then .valueClash g us else if cycle then .guardsCycle g us
+        else .guardsClash g us))
     if x.isAppOfArity ``Cleap.Bridge.ValRule.ValCert.alternatives 1 then
       return (← readList readLineCert readDepth x.appArg!).map fun cs => .inr (.alternatives cs)
   return none
@@ -696,6 +699,8 @@ def lineCertStx : Cleap.Bridge.ValRule.LineCert → Term
       `(Cleap.Bridge.ValRule.LineCert.valueClash $(natStx g) [$((us.map natStx).toArray),*])
   | .guardsClash g us => Unhygienic.run
       `(Cleap.Bridge.ValRule.LineCert.guardsClash $(natStx g) [$((us.map natStx).toArray),*])
+  | .guardsCycle b is => Unhygienic.run
+      `(Cleap.Bridge.ValRule.LineCert.guardsCycle $(natStx b) [$((is.map natStx).toArray),*])
 
 open Cleap.Bridge.AbsCases (CertX) in
 open Cleap.Bridge.ValRule (ValCert) in
@@ -714,6 +719,9 @@ def certStx : CertX ⊕ ValCert → Term
         Cleap.Bridge.ValRule.libXV.Cert))
   | .inr (.guardsClash g us) => Unhygienic.run
       `((Sum.inr (Cleap.Bridge.ValRule.ValCert.guardsClash $(natStx g) [$((us.map natStx).toArray),*]) :
+        Cleap.Bridge.ValRule.libXV.Cert))
+  | .inr (.guardsCycle b is) => Unhygienic.run
+      `((Sum.inr (Cleap.Bridge.ValRule.ValCert.guardsCycle $(natStx b) [$((is.map natStx).toArray),*]) :
         Cleap.Bridge.ValRule.libXV.Cert))
   | .inr (.alternatives cs) => Unhygienic.run
       `((Sum.inr (Cleap.Bridge.ValRule.ValCert.alternatives [$((cs.map lineCertStx).toArray),*]) :
@@ -782,6 +790,9 @@ def anyStatusStx : AnyStatus (CertX ⊕ ValCert) (RootX ⊕ ValRoot) (Term × St
   | .hasResult (v, _) (.generated (.leastNumbers us)) =>
     Unhygienic.run `(Cleap.Bridge.NegTable.AnyStatus.hasResult $v
       (.generated (.leastNumbers [$((us.map natStx).toArray),*])))
+  | .hasResult (v, _) (.generated (.sharedNumbers us)) =>
+    Unhygienic.run `(Cleap.Bridge.NegTable.AnyStatus.hasResult $v
+      (.generated (.sharedNumbers [$((us.map natStx).toArray),*])))
   | .noRule => Unhygienic.run `(Cleap.Bridge.NegTable.AnyStatus.noRule)
   | .noCertificate g => Unhygienic.run `(Cleap.Bridge.NegTable.AnyStatus.noCertificate $(gapsStx g))
   | .unattainable => Unhygienic.run `(Cleap.Bridge.NegTable.AnyStatus.unattainable)
@@ -862,6 +873,8 @@ def readAnyStatus (e : Expr) : MetaM (Option (AnyStatus (CertX ⊕ ValCert) (Roo
           pure (some (.generated .twoUnknowns))
         else if l.isAppOfArity ``Cleap.Bridge.NegTable.SelectionLaw.leastNumbers 1 then
           pure ((← readList readNat readDepth l.appArg!).map fun us => .generated (.leastNumbers us))
+        else if l.isAppOfArity ``Cleap.Bridge.NegTable.SelectionLaw.sharedNumbers 1 then
+          pure ((← readList readNat readDepth l.appArg!).map fun us => .generated (.sharedNumbers us))
         else pure none
       else pure none
     let some prov := prov | return none
@@ -989,19 +1002,51 @@ def readUnread (e : Expr) : MetaM (Option (Term × Cleap.Bridge.ValueAnswer.Unre
     return some (← `(Cleap.Bridge.ValueAnswer.Unread.guard $(natStx g)), .guard g)
   return none
 
+/-- The edges of a cycle read off a term, by reduction (step M8.2): their syntax and data. -/
+def readEdges (e : Expr) : MetaM (Option (Term × List Cleap.Bridge.Diff.Edge)) := do
+  let one (e : Expr) : MetaM (Option Cleap.Bridge.Diff.Edge) := do
+    let e ← withTransparency .all (whnf e)
+    unless e.isAppOfArity ``Cleap.Bridge.Diff.Edge.mk 4 do return none
+    let args := e.getAppArgs
+    let (some g, some d, some s, some w) := (← readNat args[0]!, ← readNat args[1]!, ← readNat args[2]!,
+      ← readInt args[3]!) | return none
+    return some ⟨g, d, s, w⟩
+  let some es ← readList one readDepth e | return none
+  let esT ← es.mapM fun e =>
+    `(Cleap.Bridge.Diff.Edge.mk $(natStx e.guard) $(natStx e.dst) $(natStx e.src) $(intStx e.w))
+  return some (← `(([$(esT.toArray),*] : List Cleap.Bridge.Diff.Edge)), es)
+
+/-- What became of the ways to share out what a guard lacks, read off a term by reduction (step M8.3). -/
+def readWays (e : Expr) : MetaM (Option (Term × Cleap.Bridge.AnyWitness.Ways)) := do
+  let e ← withTransparency .all (whnf e)
+  let w := ``Cleap.Bridge.AnyWitness.Ways
+  if e.isConstOf (w ++ `spent) then return some (← `(Cleap.Bridge.AnyWitness.Ways.spent), .spent)
+  if e.isConstOf (w ++ `allFail) then return some (← `(Cleap.Bridge.AnyWitness.Ways.allFail), .allFail)
+  if e.isConstOf (w ++ `unsettled) then return some (← `(Cleap.Bridge.AnyWitness.Ways.unsettled), .unsettled)
+  return none
+
 /-- Why an absence request has no answer, read off a term by reduction (step M7.2, X5). -/
 def readWhy (e : Expr) : MetaM (Option (Term × Cleap.Bridge.AnyWitness.Why)) := do
   let e ← withTransparency .all (whnf e)
   let w := ``Cleap.Bridge.AnyWitness.Why
   if e.isConstOf (w ++ `result) then return some (← `(Cleap.Bridge.AnyWitness.Why.result), .result)
   if e.isConstOf (w ++ `climbing) then return some (← `(Cleap.Bridge.AnyWitness.Why.climbing), .climbing)
-  let clash := e.isAppOfArity (w ++ `clash) 2
-  unless clash || e.isAppOfArity (w ++ `pushesUp) 2 do return none
-  let (some g, some us) := (← readNat e.appFn!.appArg!, ← readList readNat readDepth e.appArg!)
-    | return none
-  let usT ← `([$((us.map natStx).toArray),*])
-  if clash then return some (← `(Cleap.Bridge.AnyWitness.Why.clash $(natStx g) $usT), .clash g us)
-  return some (← `(Cleap.Bridge.AnyWitness.Why.pushesUp $(natStx g) $usT), .pushesUp g us)
+  let args := e.getAppArgs
+  let nums (us : List Nat) : MetaM Term := `([$((us.map natStx).toArray),*])
+  if e.isAppOfArity (w ++ `cycle) 1 then
+    let some (esT, es) ← readEdges args[0]! | return none
+    return some (← `(Cleap.Bridge.AnyWitness.Why.cycle $esT), .cycle es)
+  if e.isAppOfArity (w ++ `clash) 2 then
+    let (some g, some us) := (← readNat args[0]!, ← readList readNat readDepth args[1]!) | return none
+    return some (← `(Cleap.Bridge.AnyWitness.Why.clash $(natStx g) $(← nums us)), .clash g us)
+  if e.isAppOfArity (w ++ `tooWide) 3 then
+    let (some g, some d, some us) := (← readNat args[0]!, ← readNat args[1]!, ← readList readNat readDepth args[2]!)
+      | return none
+    return some (← `(Cleap.Bridge.AnyWitness.Why.tooWide $(natStx g) $(natStx d) $(← nums us)), .tooWide g d us)
+  unless e.isAppOfArity (w ++ `pushesUp) 3 do return none
+  let (some g, some us, some (xT, x)) := (← readNat args[0]!, ← readList readNat readDepth args[1]!,
+    ← readWays args[2]!) | return none
+  return some (← `(Cleap.Bridge.AnyWitness.Why.pushesUp $(natStx g) $(← nums us) $xT), .pushesUp g us x)
 
 /-- A pair read off a term, by reduction. -/
 def readPair (e : Expr) : MetaM (Option (Expr × Expr)) := do
@@ -1019,29 +1064,55 @@ def readBool (e : Expr) : MetaM (Option Bool) := do
 def pathStx (p : List Bool) : Term :=
   Unhygienic.run `([$((p.map fun b => if b then mkCIdent ``Bool.true else mkCIdent ``Bool.false).toArray),*])
 
+/-- A line's private numbers by name, innermost first: those it binds itself have no name in the source. -/
+def lineNames (names : List String) (inner : Nat) : List String :=
+  (List.range inner).reverse.map (fun i => s!"inner unknown {i + 1}") ++ names
+
+open Cleap.Bridge.ValRule (LineCert) in
+/-- One alternative's line of text: its certificate, or the reason read from the evidence. -/
+def lineText (i : Nat) (p : List Bool) (names : List String) (c : LineCert) (reason : Option String)
+    (es : List Cleap.Bridge.Diff.Edge) : String :=
+  let why := match c, reason with
+    | .guardsClash g us, _ => s!"no result, since guard {g} fails at private numbers {", ".intercalate (us.map toString)} and above, where the other guards allow nothing smaller"
+    | .guardsCycle _ _, _ => s!"no result, since the guards contradict one another: {Cleap.Bridge.Diff.cycleText names es}"
+    | _, some txt => txt.replace "\n" "\n  "
+    | c, none => c.cert.leafText
+  s!"  alternative {i} ({Cleap.Bridge.LineMember.pathText p}): {why}"
+
+open Cleap.Bridge.ValRule (LineCert) in
+/-- **The reasons of "no result" by alternatives** (step M8.1), read off `LineMember.outcomeCycles`. -/
+def readCycles (names : List String) (cs : List LineCert) (e : Expr) : MetaM (Option (Term × List String)) := do
+  let one (e : Expr) : MetaM (Option (Term × List Bool × Nat × List Cleap.Bridge.Diff.Edge)) := do
+    let some (p, e) ← readPair e | return none
+    let some (k, r) ← readPair e | return none
+    let (some p, some k, some (esT, es)) := (← readList readBool readDepth p, ← readNat k, ← readEdges r)
+      | return none
+    return some (← `(($(pathStx p), $(natStx k), $esT)), p, k, es)
+  let some ls ← readList one readDepth e | return none
+  let txts := (ls.zip cs).zipIdx.map fun (((_, p, k, es), c), i) =>
+    lineText (i + 1) p (lineNames names k) c none es
+  return some (← `([$((ls.map (·.1)).toArray),*]), txts)
+
 open Cleap.Bridge.ValRule (LineCert) in
 /-- **The reasons of an exclusion by alternatives** (step M7.3), read off `LineMember.outcomeLines` by
 reduction: the list as syntax, and a line of text for each alternative. A clash of an alternative's guards has
 its text from the certificate. -/
 def readLines (names : List String) (cs : List LineCert) (e : Expr) : MetaM (Option (Term × List String)) := do
-  let one (e : Expr) : MetaM (Option (Term × List Bool × Option String)) := do
+  let one (e : Expr) : MetaM (Option (Term × List Bool × List String × Option String × List Cleap.Bridge.Diff.Edge)) := do
     let some (p, e) ← readPair e | return none
     let some p ← readList readBool readDepth p | return none
     let some (k, r) ← readPair e | return none
     let some k ← readNat k | return none
-    let names := (List.range k).reverse.map (fun i => s!"inner unknown {i + 1}") ++ names
+    let some (r, es) ← readPair r | return none
+    let some (esT, es) ← readEdges es | return none
+    let names := lineNames names k
     let r ← withTransparency .all (whnf r)
     if r.isAppOfArity ``Option.some 2 then
       let some (rT, txt) ← readReason names r.appArg! | return none
-      return some (← `(($(pathStx p), $(natStx k), some $rT)), p, some txt)
-    return some (← `(($(pathStx p), $(natStx k), none)), p, none)
+      return some (← `(($(pathStx p), $(natStx k), some $rT, $esT)), p, names, some txt, es)
+    return some (← `(($(pathStx p), $(natStx k), none, $esT)), p, names, none, es)
   let some ls ← readList one readDepth e | return none
-  let txts := (ls.zip cs).zipIdx.map fun (((_, p, txt), c), i) =>
-    let why := match c, txt with
-      | .guardsClash g us, _ => s!"no result, since guard {g} fails at private numbers {", ".intercalate (us.map toString)} and above, where the other guards allow nothing smaller"
-      | _, some txt => txt.replace "\n" "\n  "
-      | c, none => c.cert.leafText
-    s!"  alternative {i + 1} ({Cleap.Bridge.LineMember.pathText p}): {why}"
+  let txts := (ls.zip cs).zipIdx.map fun (((_, p, names, txt, es), c), i) => lineText (i + 1) p names c txt es
   return some (← `([$((ls.map (·.1)).toArray),*]), txts)
 
 /-- **The recursion depth of the command's own evaluation** (step M6.4, X6). Reading a status by
@@ -1093,7 +1164,8 @@ inductive ReadStatus where
       -- Step M4.1 (X2, X3): a value excluded by a value rule shows its reason, read from the
       -- evidence by the rules' own reader.
       let reason? : Option (Term × String) ← match st? with
-        | some (ReadStatus.value (.certified (.inr (.alternatives _)) _)) => pure none
+        | some (ReadStatus.value (.certified (.inr (.alternatives _)) _))
+        | some (ReadStatus.value (.certified (.inr (.guardsCycle ..)) _)) => pure none
         | some (ReadStatus.value (.certified (.inr _) _)) => do
           let rE ← mkAppM ``Cleap.Bridge.ValRule.outcomeReason
             #[← mkAppM ``Cleap.Bridge.NegTable.AnswerG.outcome #[a]]
@@ -1120,6 +1192,17 @@ inductive ReadStatus where
           let some (t, txts) ← readLines (← operandNames ty.getAppArgs) cs e | pure none
           pure (some (``Cleap.Bridge.LineMember.outcomeLines, t,
             s!"reason: each of the {cs.length} alternatives excludes it:\n{"\n".intercalate txts}"))
+        | some (ReadStatus.any (.absent (.inr (.alternatives cs)))) => do
+          let e ← mkAppM ``Cleap.Bridge.LineMember.outcomeCycles #[outE]
+          let some (t, txts) ← readCycles (← operandNames ty.getAppArgs) cs e | pure none
+          pure (some (``Cleap.Bridge.LineMember.outcomeCycles, t,
+            s!"reason: none of the {cs.length} alternatives has a result:\n{"\n".intercalate txts}"))
+        | some (ReadStatus.any (.absent (.inr (.guardsCycle ..))))
+        | some (ReadStatus.value (.certified (.inr (.guardsCycle ..)) _)) => do
+          let e ← mkAppM ``Cleap.Bridge.LineMember.outcomeCycle #[outE]
+          let some (t, es) ← readEdges e | pure none
+          pure (some (``Cleap.Bridge.LineMember.outcomeCycle, t,
+            s!"reason: the guards contradict one another: {Cleap.Bridge.Diff.cycleText (← operandNames ty.getAppArgs) es}"))
         | some (ReadStatus.value .noRule) | some (ReadStatus.value (.noCertificate _)) => do
           let some x ← someOf ``Cleap.Bridge.LineMember.outcomeUndecided | pure none
           let some (i, u) ← readPair x | pure none
@@ -1136,7 +1219,7 @@ inductive ReadStatus where
           let some (i, w) ← readPair x | pure none
           let (some i, some (wT, w)) := (← readNat i, ← readWhy w) | pure none
           let txt := match w with
-            | .clash .. => "no result: on every alternative the guards clash; no rule certifies this for a body with choices"
+            | .clash .. | .cycle .. => "no result: on every alternative the guards clash; the rule alternatives, which certifies this, is not in the table"
             | w => s!"alternative {i} is {w.render []}"
           pure (some (``Cleap.Bridge.LineMember.outcomeAnyWhy, ← `(some ($(natStx i), $wT)), s!"reason: {txt}"))
         | _ => pure none
@@ -1161,11 +1244,14 @@ inductive ReadStatus where
       -- Step M6.4 (X5): a member's unknowns by the source's names, outermost binder first.
       let privs : List String ← match st? with
         | some (ReadStatus.value (.hasResult _ us))
-        | some (ReadStatus.any (.hasResult _ (.generated (.leastNumbers us)))) =>
+        | some (ReadStatus.any (.hasResult _ (.generated (.leastNumbers us))))
+        | some (ReadStatus.any (.hasResult _ (.generated (.sharedNumbers us)))) =>
           pure ((← operandNames ty.getAppArgs).take us.length).reverse
         | _ => match why? with
-          | some (_, .clash _ us) | some (_, .pushesUp _ us) =>
+          | some (_, .clash _ us) | some (_, .pushesUp _ us _) | some (_, .tooWide _ _ us) =>
             pure ((← operandNames ty.getAppArgs).take us.length).reverse
+          -- A cycle's vertices are the names by position, so all of them, in the same order.
+          | some (_, .cycle _) => pure (← operandNames ty.getAppArgs).reverse
           | _ => pure []
       return (j?, names?, st?, reason?, unread?, why?, privs, extra)
     let some j := j? | throwError m!"{showCmd}: the report's round index does not reduce to a numeral"
@@ -1258,9 +1344,12 @@ open Cleap.Bridge.ValRule (inventoryXV libXV inventoryWorkedCase) in
     let cV := rows.filterMap fun x => match x.root with | .inr _ => some x.ctor | .inl _ => none
     requireCovered ``Cleap.Bridge.AbsCases.CertX cX
     requireCovered ``Cleap.Bridge.ValRule.ValCert cV
-    let answers (r : libXV.Root) : String := match libXV.scope r with
+    let text : Cleap.Bridge.NegTable.Scope → String
       | .noResult => "no result"
       | .valueExcluded => "this value"
+    let answers (r : libXV.Root) : String := match r with
+      | .inl _ => text .noResult
+      | .inr r => ", or ".intercalate (r.answers.map text)
     let line (x : Cleap.Bridge.NegTable.RuleRow libXV.Root) : String :=
       s!"| {libXV.label x.root} | {cell x.applies} | {cell x.printed} | {cell x.demand} | " ++
         s!"{cell x.evidence} | {cell x.exact} | {answers x.root} |"
