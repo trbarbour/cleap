@@ -43,26 +43,24 @@ open Cleap.Bridge.M7Max
   let p : N := free; let q : N := free; let a : N := free; let b : N := free
   atom!(a ≤ p) &> atom!(b ≤ q) &> ((atom!(b ≤ a) &> a) <|> (atom!(a + 1 ≤ b) &> b))
 
-/-- The first guard at which two lifted bodies differ: the sides of the choices around it (0 or 1,
-outermost first), and its position among the guards of the body, from 1. -/
-partial def firstDifference (e e' : Expr) (sides : List Nat) (n : Nat) :
-    Except (List Nat × Nat) Nat := do
-  let (f, xs) := (e.getAppFn, e.getAppArgs)
-  let (f', xs') := (e'.getAppFn, e'.getAppArgs)
-  if f.isConstOf ``KicsLean.linAtom then
-    if e == e' then return n + 1 else throw (sides.reverse, n + 1)
-  match e, e' with
-  | .lam _ _ b _, .lam _ _ b' _ => firstDifference b b' sides n
-  | .letE _ _ v b _, .letE _ _ v' b' _ => firstDifference b b' sides (← firstDifference v v' sides n)
-  | _, _ =>
-    unless f == f' && xs.size == xs'.size do
-      if e == e' then return n else throw (sides.reverse, n)
-    let isChoice := f.isConstOf ``Cleap.choice2 && xs.size == 5
-    let mut n := n
-    for h : i in [:xs.size] do
-      let sides := if isChoice && 3 ≤ i then (i - 3) :: sides else sides
-      n ← firstDifference xs[i] xs'[i]! sides n
-    return n
+/-- The guards of a lifted body in order, each with the sides of the choices around it (0 or 1,
+outermost first). -/
+def guardsOf (sides : List Nat) : Expr → List (List Nat × Expr)
+  | .lam _ _ b _ => guardsOf sides b
+  | .letE _ _ v b _ => guardsOf sides v ++ guardsOf sides b
+  | .app f a =>
+    if f.getAppFn.isConstOf ``KicsLean.linAtom then [(sides, .app f a)] else
+    let inSide := f.isAppOf ``Cleap.choice2 && 3 ≤ f.getAppNumArgs
+    guardsOf sides f ++ guardsOf (if inSide then sides ++ [f.getAppNumArgs - 3] else sides) a
+  | _ => []
+
+/-- The first guard at which two lifted bodies differ: the sides of the choices around it, and its
+position among the guards of the body, from 1. -/
+def firstDifference (e e' : Expr) : Option (List Nat × Nat) := Id.run do
+  let (gs, gs') := (guardsOf [] e, guardsOf [] e')
+  for ((sides, g), (sides', g')) in gs.zip gs', n in [1:gs.length + 1] do
+    if g != g' || sides != sides' then return some (sides, n)
+  return none
 
 /-- `#keys_at p q`: whether the kernel accepts `p`'s key proof as the one of `q`, and if not, at which
 guard the two programs differ. -/
@@ -78,9 +76,9 @@ elab "#keys_at " p:ident q:ident : command => do
   | .error _ =>
     let some v := (← getConstInfo P).value? | throwError "{P} has no value"
     let some v' := (← getConstInfo Q).value? | throwError "{Q} has no value"
-    match firstDifference v v' [] 0 with
-    | .ok _ => throwError "the key proof of {p} doesn't check at {q}, and no guard differs"
-    | .error (sides, n) =>
+    match firstDifference v v' with
+    | none => throwError "the key proof of {p} doesn't check at {q}, and no guard differs"
+    | some (sides, n) =>
       let place := if sides.isEmpty then m!"outside every choice"
         else m!"in side {" of side ".intercalate (sides.reverse.map toString)} of the choice"
       logInfo m!"the key proof of {p} doesn't check at {q}: they differ at guard {n}, {place}"
