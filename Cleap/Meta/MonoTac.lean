@@ -146,15 +146,24 @@ partial def ruleClose (rules : Array Name) (fuel : Nat) (g : MVarId) : MetaM Boo
       else acc.push d.toExpr
   for h in hyps do
     if ← tryClose g h then return true
+  -- Step P23.1: the side of the goal that a rule splits when it is a union. The split loses nothing,
+  -- so it is final, and it costs no fuel: a choice whose sides have guards has a union for each.
+  let isUnion (i : Nat) : MetaM Bool := do
+    let some a := ty.getAppArgs[i]? | return false
+    return (← whnfR (← instantiateMVars a)).isAppOfArity ``KicsLean.Region.union 2
   for r in rules do
+    let split ← if r == ``KicsLean.Region.Sub.union_left || r == ``KicsLean.Disj.union_left then isUnion 0
+      else if r == ``KicsLean.Disj.union_right then isUnion 1
+      else pure false
     let s ← saveState
     try
       let gs ← g.apply (← mkConstWithFreshMVarLevels r)
       let mut ok := true
       for sg in gs do
-        unless ← ruleClose rules (fuel - 1) sg do ok := false; break
+        unless ← ruleClose rules (if split then fuel else fuel - 1) sg do ok := false; break
       if ok then return true
       s.restore
+      if split then return false
     catch _ => s.restore
   return false
 
