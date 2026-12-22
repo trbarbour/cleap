@@ -215,16 +215,18 @@ class DoesNotMerge(ApiError):
     """Two changes conflict in their text (`build_candidate`)."""
 
 
-def gh(args: list[str], tries: int = 3) -> Any:
-    """One `gh api` call. A read is retried on failure (transient errors); a write (`-X`) is not."""
-    write = "-X" in args
-    for attempt in range(1 if write else tries):
+def gh(args: list[str]) -> Any:
+    """One `gh api` call. A read is retried on failure, for longer while GitHub is down; a write (`-X`) is not."""
+    attempt = 0
+    while True:
         out = subprocess.run(["gh", "api", *args], capture_output=True, text=True, check=False)
         if out.returncode == 0:
             return json.loads(out.stdout) if out.stdout.strip() else None
-        if attempt + 1 < tries and not write:
-            time.sleep(5 * (attempt + 1))
-    raise ApiError(f"gh api {' '.join(args)}: {out.stderr.strip() or out.stdout.strip()}")
+        pause = None if "-X" in args else main_checks.read_again(attempt, out.stderr)
+        if pause is None:
+            raise ApiError(f"gh api {' '.join(args)}: {out.stderr.strip() or out.stdout.strip()}")
+        time.sleep(pause)
+        attempt += 1
 
 
 def gh_pages(path: str) -> list[Any]:

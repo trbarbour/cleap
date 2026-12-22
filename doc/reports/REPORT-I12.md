@@ -10,7 +10,7 @@
 - **I12.4:** a planned prerequisite is recorded when a change is registered, and both clocks are in the log.
 - **I12.5:** the stand-in for `AuditEqual` is held to its bounds by a test, each bound broken once.
 
-**Has CB3 earned its keep? It isn't known yet.** No landing has used an early build so far. Ten eligible pairs are wanted (L9); section 4 has the count.
+**Has CB3 earned its keep? It isn't known yet, and the first signs are modest.** Two landings have used an early build; they saved 3.3 minutes together, for 24 runner minutes. Ten eligible pairs are wanted (L9); section 4 has the count.
 
 Every check that ran before runs, with the same verdict.
 
@@ -55,6 +55,8 @@ The fetch starts as a background process at the head of the build job, beside th
 
 **On GitHub's machines.** An early build of PR 318's own tree was made by hand, and its run started again (run 51085240746, second attempt): looked up in 3 s, fetched in 5, unpacked in 14 (492 MB), all of it while the job was restoring its ordinary stores. So it was complete before the ordinary build began, nothing was compiled, and the audit, the imports and the self-tests ran on that store with the verdicts of the first attempt.
 
+**Taken in the middle of a build.** On a disposable change (PR 319, closed), the early store arrived 548 s into the ordinary build, which had compiled 141 of 142 modules. The build was killed, the store put in its place, and the second `lake build` ended after a few seconds with nothing compiled; the run was green. Two landings have since done the same: 323 (187 of 199 modules compiled when it was stopped) and 322 (55 of 105).
+
 **A disagreement.** The design (`doc/DESIGN.md` D29) and `doc/integration/PLAN.md` section 9 agree with the brief here. The review asked for a cap and a sample of ordinary builds kept as a control; the brief decided for the race, which needs neither. What stands for the ordinary build in the log is then the early build's own compilation of the same tree from the same stores.
 
 ## 4. Costs and rates (L7 to L9, T3)
@@ -71,9 +73,21 @@ The last round, replayed (no run could use an early build yet, so what the race 
 
 The three rates on it: predicted exactly, 4 of 4; there when wanted, 3 of 4; used, 0 of 4, since nothing could use one.
 
-**How a saving is reckoned.** Used: the early build's own compilation, less what the run spent on both its builds. Not used: a loss, of at most the time in which something was looked up, fetched or unpacked beside the build. Seconds lost in a build that a download disturbed can't be seen, so that is an upper bound.
+**How a saving is reckoned.** Used: what the ordinary build would have taken, less what the run spent on both its builds. The ordinary build was stopped, so its length is estimated twice, by the early build's own compilation and by the pace the ordinary one had reached, and the lower counts. (With the first alone, 323 would show 4.2 minutes instead of 0.5: its early build ran on a slower machine.) Not used: a loss, of at most the time in which something was looked up, fetched or unpacked beside the build. Seconds lost in a build that a download disturbed can't be seen, so that is an upper bound.
 
-**The count so far (L9):** one pair, made by hand, used; the replays above aren't counted. Nine more are wanted, among them a red, a late and an unused one.
+**The count so far (L9), after the round of 22 December** (`doc/integration/merge-log.md` section 3.10):
+
+| Change | Front | Tree as predicted | Early build | Taken after, s | Its runner min | `main`'s own run | Saved, min |
+| --- | --- | --- | --- | ---: | ---: | --- | ---: |
+| 323 | 324 | yes | green, used | 522 | 14 | verified | +0.5 |
+| 322 | 323 | yes | green, used | 191 | 10 | verified | +2.8 |
+| 318, by hand | | yes | green, used | 0 | 1 | | +0.3 |
+| 319, by hand, disposable | | yes | green, used | 545 | 10 | | 0.0 |
+| | | | **Signed total** | | 35 | | **+3.7** |
+
+Four of the ten pairs; predicted, there and used, 4 of 4 each. A red, a late and an unused one are still wanted; if the queue doesn't bring them, they will be made by hand. The replays above aren't counted.
+
+**A limit that the count won't change.** An early build begins when the build of the change in front has ended, and the next change's own build begins when the front has landed. So the head start is the front's remaining checks (4 to 5 minutes in this round) and the time to land it and refresh the next (about 2), and a saving can't be larger.
 
 ## 5. Prerequisites and clocks (L10, L11)
 
