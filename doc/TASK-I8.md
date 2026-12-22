@@ -6,6 +6,8 @@
 
 ## Goal and scope
 
+**Parked by Tim on 21 December, after the dry-run script landed: no neighbouring pair of 63 was eligible (`doc/integration/PLAN.md` section 7). No candidate lands. What follows is the brief as it was.**
+
 Tim adopted this trial on 21 December. **Start this step when step I7 has merged**: its stage timing is the baseline. The trial changes the rule of `CLAUDE.md` that one change lands at a time, so part I8.1 comes first, and **no candidate lands until Tim has amended `CLAUDE.md`**; a dry run (T2) needs no amendment.
 
 A serial queue serves one change per service time. The trial tests `main` with two reviewed changes merged, once, and lands both.
