@@ -29,8 +29,13 @@ the proofs.
 * **One unification** of the prediction against the normal form assigns the roots. The predicted
   family, instantiated, is emitted as `q.T`, and `q.toRef_eq : ∀ n, (q.L n root).toRef = q.T n`
   is the simp proof (its right side is `q.T n` up to definitional unfolding).
-* **The differ**: when the unification fails, the first structural mismatch is reported with the
-  source subterm whose prediction it is.
+* **Refinement** (step A6). A program with a case on a variable that a branch reads is predicted
+  from its refined term (`predictedOf`, `Cleap.Source.refineAll`), as the lifter reads the scrutinee
+  there; every other one from its source term. `Predicted` keeps both, and maps a position of the
+  refined term back to the source term's.
+* **The differ**: when the unification fails, the prediction is made again with a mark at each term
+  for the position it was predicted for (`markPos`), and the first structural mismatch is reported
+  with the source subterm at that position, or the enclosing one, marked approximate (step A6.3).
 
 The roots are allocated before the translation, outside every binder, so the prediction under a
 binder never needs a metavariable that depends on it; the same table serves the proof emitters,

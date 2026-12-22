@@ -10,7 +10,7 @@ from the refined term (`Cleap.Source.refineAll`); every statement is about `sour
 * **H3.** The graph of `privR.L` at the input `n`: exactly `0` and `n`.
 * **T1.** Five programs through the public commands.
 * **T2.** Mutant lifter outputs: the branch reads the scrutinee as the variable's hole. Refused.
-* **T3.** A partial successor as the scrutinee, shadowing, nested cases.
+* **T3.** A successor of an unknown as the scrutinee, shadowing, nested cases.
 * **T4** (Z7). Two equal subterms, one source span: the message names the one that differs.
 * **T5** (Z3). A program with no such case is predicted from its own source term.
 * **T6** (Z9, H4). The summary of a chain when an entry it did not read changes, and when one it read
@@ -212,7 +212,7 @@ read through the variable at [1, 2, 1, 1]
 #guard_msgs in
 #logic_pairing MutS from privS
 
-/-! ## T3: a partial successor as the scrutinee, shadowing, nested cases; Z6 -/
+/-! ## T3: a successor of an unknown as the scrutinee, shadowing, nested cases; Z6 -/
 
 /-- The scrutinee is a successor of an unknown. -/
 @[logic] def partR : N := let x : N := free; let y : N := .succ free;
