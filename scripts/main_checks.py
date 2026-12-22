@@ -36,6 +36,7 @@ import json
 import re
 import subprocess
 import sys
+import time
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field, replace
 from datetime import datetime, timedelta, timezone
@@ -181,11 +182,28 @@ def pending(states: Iterable[Followed], now: datetime) -> list[tuple[Followed, t
 # ---------------------------------------------------------------------------------------------------------------
 # Reading GitHub and the clone.
 
+# A read of GitHub that fails is tried again: three times in all, and for about five minutes while GitHub itself says that
+# it is down (22 December: an outage of a minute stopped the queue).
+OUTAGE: Final = re.compile(r"No server is currently available|HTTP 5\d\d|timeout|connection reset|unexpected EOF", re.I)
+PAUSES: Final = (5, 10, 20, 40, 60, 60, 60, 60)
+
+
+def read_again(attempt: int, error: str) -> float | None:
+    """The seconds to wait before trying a failed read again; None to give up. `attempt`: 0 for the first."""
+    return PAUSES[attempt] if attempt < (len(PAUSES) if OUTAGE.search(error) else 2) else None
+
+
 def gh_json(path: str) -> Any:
-    out = subprocess.run(["gh", "api", path], capture_output=True, text=True, check=False)
-    if out.returncode != 0:
-        raise RuntimeError(f"gh api {path}: {out.stderr.strip()}")
-    return json.loads(out.stdout)
+    attempt = 0
+    while True:
+        out = subprocess.run(["gh", "api", path], capture_output=True, text=True, check=False)
+        if out.returncode == 0:
+            return json.loads(out.stdout)
+        pause = read_again(attempt, out.stderr)
+        if pause is None:
+            raise RuntimeError(f"gh api {path}: {out.stderr.strip()}")
+        time.sleep(pause)
+        attempt += 1
 
 
 def git(*args: str) -> str:
@@ -359,6 +377,8 @@ def self_test() -> int:
     finally:
         globals()["gh_json"] = real
     assert states(*(a for r in w.runs.values() for a in r)) == ["red", "verified"] and len(calls) == 5, calls
+    down = "gh: No server is currently available to service your request. Sorry about that."
+    assert [read_again(k, down) for k in (0, 7, 8)] == [5, 60, None] and [read_again(k, "gh: Not Found (HTTP 404)") for k in (1, 2)] == [10, None]
     # Documentation: listed only when red. What stops the queue, what is settled, what is late.
     docs = [replace(history[0], code=False), history[1]]
     assert states(green_new, history=docs) == ["verified"] and states(red_old, green_new, history=docs) == ["red", "verified"]
