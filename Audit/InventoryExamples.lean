@@ -314,6 +314,7 @@ def exampleModules : List Entry := [
     (`Cleap.Bridge.V24Decide, "step V24.3: the one procedure behind the exception to refusal G3"),
     (`Cleap.Bridge.V24Evidence, "step V24.3: what the commands of refusal G3 share: closed terms, generated data, a theorem as evidence"),
     (`Cleap.Bridge.V24List, "step V24.3: the lift of `List`, apart from the tests"),
+    (`Cleap.Bridge.V24Supply, "production's check of the supplies, on levels with parameters in front (V24.1)"),
     (`Cleap.Bridge.V2Regressions, ""),
     (`Cleap.Bridge.V5Client, ""),
     (`Cleap.Bridge.V5Emission, ""),

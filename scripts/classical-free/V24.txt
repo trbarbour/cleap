@@ -2,3 +2,4 @@
 Cleap/Bridge/V24Decide.lean
 Cleap/Bridge/V24Evidence.lean
 Cleap/Bridge/V24List.lean
+Cleap/Bridge/V24Supply.lean

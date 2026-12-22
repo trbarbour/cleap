@@ -1,8 +1,17 @@
 # Report: step V24 (the readers behind the exception for `List.filter`, and the exception)
 
-22 December 2026 · `doc/TASK-V24.md` · Parts V24.2 and V24.3 done. V24.1 and V24.4 change `Cleap/Meta/PairTarget.lean` and have pull requests of their own.
+22 December 2026 · `doc/TASK-V24.md` · Parts V24.1, V24.2 and V24.3 done. V24.4 has a pull request of its own.
 
-## 1. Uses matched one to one (V24.2)
+## 1. The supply's place (V24.1)
+
+Production's check of the supplies finds the supply of a recursive call by the type of the level's binders (`PairGen.supplyPlace`), written as `Supply`, and not as the third argument. No such binder: a rigid unit, with nothing to compare. Two, a path that isn't written `Supply`, or fewer binders written than the type has: refused, with the reason.
+
+- **T1** (`Cleap/Bridge/V24Supply.lean`), each level handed to production's own check: accepted with two sites and with none, also with a type parameter in front; refused with one site twice, a computed site, two supplies, and a supply that can't be recognised.
+- **T2.** A reader that reduces the binder's type first is wrong on all seven levels to refuse. The third argument is wrong on four.
+- **One pinned verdict changed** (acceptance 1): `V23Tests.sameSite`, which has two calls at one site and was accepted.
+- Step V23's comparison read the arguments itself. It uses production's reader now.
+
+## 2. Uses matched one to one (V24.2)
 
 The lifter's record and step V22's reading are now made into lists of one type, and compared as multisets of (scope, path, function): `V22CallRead.compareUses`. `P22Tests` (`#calls_agree`) and step V23's W11 both use it. It replaces a lookup by path, which could use one reading for two records, and W11's comparison of paths alone.
 
@@ -15,7 +24,7 @@ The lifter's record and step V22's reading are now made into lists of one type, 
 
 **The counts are the same** (acceptance 2). Over all modules, 33 bodies hand 69 sites to functions that calls returned, before and after. The new test unit `inLams` adds one body with 2 sites, so `#calls_agree` prints 34 and 71 there.
 
-## 2. The decision apart from its tests (V24.3)
+## 3. The decision apart from its tests (V24.3)
 
 `Cleap/Bridge/V24Decide.lean` holds the decision (`decideUnit`, `noException?`). Neither it nor anything it imports is a test, a fixture or a command that prints on a unit.
 
@@ -30,7 +39,7 @@ The last was the only test that the decision needed: `List.L` was derived there.
 
 **T4.** The import check goes into the list of prohibitions that step I14 introduces (its E3), once that is in.
 
-## 3. For a rule for recursion over a list
+## 4. For a rule for recursion over a list
 
 What such a rule can take from this class, and what it lacks:
 
