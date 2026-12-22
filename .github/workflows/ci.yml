@@ -275,11 +275,6 @@ jobs:
         with:
           store: ${{ needs.build.outputs.store }}
           targets: ${{ needs.build.outputs.targets }}
-      - name: Build the late modules
-        run: |
-          set -o pipefail
-          lake build --wfail 2>&1 | tee "$RUNNER_TEMP/late.log" | { grep -v '^✔ \[[0-9]*/[0-9]*\] Fetched' || true; }
-          python3 scripts/ci-targets.py built "$RUNNER_TEMP/late.log"
       - name: Every default target is built
         run: |
           set -o pipefail
