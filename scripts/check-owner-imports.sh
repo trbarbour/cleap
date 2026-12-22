@@ -64,6 +64,8 @@ for f in "${files[@]}"; do
   mod="${mod//\//.}"
   # Lean's own header parser, as in check-source-deps.sh: every import form Lean accepts is seen.
   json=$(lean --deps-json "$tree/$f") || { echo "check-owner-imports: lean could not read $f" >&2; exit 2; }
+  # lean reports a header it refuses in the output, with exit code 0 and no imports (step I15, N3).
+  grep -q '"errors":\[\]' <<<"$json" || { echo "check-owner-imports: lean reports header errors in $f: $json" >&2; exit 2; }
   while IFS= read -r m; do
     for o in "${owners[@]}"; do
       internal="${o%%|*}"

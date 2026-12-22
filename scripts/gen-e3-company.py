@@ -11,6 +11,9 @@ it by construction). Run this script after a change to either client; with `--ch
 module is not what it writes (run by scripts/test-checks.sh).
 """
 import os, re, sys
+
+import lean_header
+
 root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 
 # Step E4 (Fable's ruling on E4, 5): the test tree is imported module by module, as the root
@@ -26,7 +29,7 @@ def test_tree():
     src = open(os.path.join(root, 'CleapTests.lean')).read()
     fx = fixtures()
     assert fx, 'no fixtures found in Audit/Inventory.lean'
-    return [m for m in re.findall(r'^import\s+([\w.]+)', src, re.M) if m not in fx]
+    return [m for m in lean_header.parse(src).modules() if m not in fx]
 
 EXAMPLES = test_tree() + [
     'Cleap.Bridge.AtomPairedGen',
@@ -47,7 +50,10 @@ IMPORT_CHECK = '-- The modules the client imports (directly or not) that hold ex
 
 def body(name):
     src = open(os.path.join(root, 'Cleap', 'Bridge', name + '.lean')).read().split('\n')
+    # The client's own imports are left out, one to a line (step I15, N3: as many lines as Lean reads imports).
     lines = [l for l in src if not l.startswith('import ')]
+    imports = lean_header.parse('\n'.join(src)).modules()
+    assert len(src) - len(lines) == len(imports), f'{name}: {len(src) - len(lines)} import lines, {len(imports)} imports'
     if IMPORT_CHECK in lines:
         i = lines.index(IMPORT_CHECK)
         j = i

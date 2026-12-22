@@ -32,10 +32,12 @@ environment are exactly `fixtureAxioms`. `--emit-exceptions` prints the current 
 `Audit/ExceptionData.lean` (reasons and next steps kept from the list for roots already in it)
 and exits 0; `--report` prints the inventory grouped by root; `--self-test-exceptions` checks
 against the self-test's list instead of the real one.
-Exit code 0 when no rule is violated, 1 on a violation, 2 on bad arguments.
+Before any rule the run requires every imported body to be loaded, as in a legacy file (step I15, N5).
+Exit code 0 when no rule is violated, 1 on a violation or a missing body, 2 on bad arguments.
 -/
 import Lean
 import Cleap.Meta.AuditChecks
+import Cleap.Meta.Body
 import Audit.ExceptionData
 import Audit.TestSubjects
 import Audit.Inventory
@@ -492,6 +494,11 @@ def main (args : List String) : IO UInt32 := do
   -- registered by `initialize` in `Cleap.Meta.Ext`, which this executable imports, so their
   -- imported entries are loaded with `loadExts`.
   let env ← importModules (mods.map ({ module := · })).toArray {} (loadExts := true)
+  -- Step I15 (N5): the walks below read bodies, and a body that isn't loaded would look like an axiom.
+  -- `importModules` at its default level loads every body, as an import by a legacy file does.
+  if let .error e := Cleap.Meta.requireBodies env then
+    IO.eprintln s!"audit: {e}"
+    return 1
   let ctx : Core.Context := { fileName := "<audit>", fileMap := default, maxHeartbeats := 0 }
   -- R9: check 3 over the profile modules, against the exception list.
   let scope := Audit.r9Scope cfg env

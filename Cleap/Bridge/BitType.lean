@@ -1,4 +1,4 @@
-import Cleap
+import Cleap.Meta.Connect
 import Cleap.Bridge.Faithful
 library_module bridge
 

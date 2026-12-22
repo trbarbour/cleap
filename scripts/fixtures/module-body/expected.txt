@@ -1,0 +1,33 @@
+== InModule
+hidden: unavailable, declared as a definition
+shown: value
+law: unavailable, declared as a theorem
+assumed: axiom
+sealed: unavailable, declared otherwise
+T: no body by its kind
+T.mk: no body by its kind
+helper: unknown
+a walk over the whole environment: refused, bodies not available
+shown as axioms by Lean: [hidden, law, assumed, sealed]
+== WithAll
+hidden: value
+shown: value
+law: value
+assumed: axiom
+sealed: value
+T: no body by its kind
+T.mk: no body by its kind
+helper: value
+a walk over the whole environment: refused, bodies not available
+shown as axioms by Lean: [assumed]
+== Legacy
+hidden: value
+shown: value
+law: value
+assumed: axiom
+sealed: value
+T: no body by its kind
+T.mk: no body by its kind
+helper: value
+a walk over the whole environment: accepted
+shown as axioms by Lean: [assumed]
