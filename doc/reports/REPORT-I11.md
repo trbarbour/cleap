@@ -71,8 +71,11 @@ The files listed before and after are the same 21 (`test-checks.sh --list`, name
 | 309 | 310 | yes | 10:31 | 10:30 | 32 | 4.8 | 5 | 3.6 |
 | 311 | 309 | yes | 10:45 | 10:42 | 58 | 9.0 | 8 | 5.6 |
 | 312 | 311 | yes | 10:58 | 10:57 | 51 | 5.5 | 5 | 4.1 |
+| 313 | 312 | yes | - | 11:10 | 125 | 6.8 | 9 | 0.0 |
 
-There was a fourth case: A7 (313) on G12 (312). The tree was again as predicted, and the shadow build failed on it at 11:17:32, as the refresh's own build did at 11:17:43: a test of G12 pins a refusal that A7 removes. Used as proposed, that shadow would have saved nothing, since a failed build publishes no store.
+Shadow runs: 4; the tree was as predicted 4 times; 13.3 minutes in all would have been saved.
+
+The fourth case, A7 (313) on G12 (312), has no end time in the table because the shadow build failed, at 11:17:32. The refresh's own build failed at 11:17:43 on the same test, which pinned a refusal that A7 removes. Used as proposed, that shadow would have saved nothing, since a failed build publishes no store.
 
 **Recommendation on K8: yes, as proposed.** The brief asks for ten cases, and there are four. But the count bears on the size of the saving and not on its safety: the store is taken only if its tree is the very tree under test, which is compared each time, and every check still runs. The saving is 4 to 6 minutes of a refresh run of 10 to 14, for 5 to 9 runner minutes, which cost nothing on a public repository.
 
