@@ -665,6 +665,8 @@ def _integrate(repo: str, number: int, dry: bool, logpath: str | None, poll: flo
     recorded_head: str = gh([f"repos/{repo}/pulls/{number}"])["head"]["sha"]
     moves = 0
     log(logpath, {"pr": number, "event": "selected", "main": recorded_main, "head": recorded_head})
+    selection = recorded_main
+    to_pair = None if dry else selected_change(repo, number, selection, logpath)   # until its pairs are logged
     while True:
         o = observe(repo, number, recorded_main, recorded_head, moves)
         a = decide(o)
@@ -674,7 +676,11 @@ def _integrate(repo: str, number: int, dry: bool, logpath: str | None, poll: flo
         if dry:
             return "would-act", str(a)
         if isinstance(a, Wait):
-            time.sleep(poll)
+            if to_pair is not None:
+                log_pairs(repo, selection, to_pair, logpath)
+                to_pair = None
+            else:
+                time.sleep(poll)
             continue
         if isinstance(a, Retake):
             recorded_main, moves = a.main, moves + 1
@@ -721,6 +727,8 @@ def _integrate(repo: str, number: int, dry: bool, logpath: str | None, poll: flo
         # recorded main, else main moved between the recheck and the merge, and the landed pair went untested.
         first_parent = gh([f"repos/{repo}/commits/{merge_sha}"])["parents"][0]["sha"]
         log(logpath, {"pr": number, "event": "landed", "merge": merge_sha, "first_parent": first_parent})
+        if to_pair is not None:
+            log(logpath, {"pr": number, "event": "pairs", "none": "merged without a wait: no run to share"})
         if first_parent != recorded_main:
             return "stopped", (f"incident (N1): landed as {merge_sha[:10]} on {first_parent[:10]}, "
                                f"not on the tested main {recorded_main[:10]}")
@@ -987,25 +995,36 @@ def pair_verdict(repo: str, main: str, a: Change, b: Change,
     return admit(a, b, rebuilt(tip, a.files), rebuilt(tip, b.files))
 
 
-def log_pairs(repo: str, number: int, logpath: str | None) -> None:
-    """I10 K10: at each selection, record for every other open change whether it would have been admitted beside the
-    selected one, and why not, so that the parked trial can be reopened on evidence. Observation only: an error is
-    logged and never holds the landing."""
+OBSERVATION_ERRORS: Final = (ApiError, KeyError, TypeError, ValueError, AssertionError, OSError,
+                             subprocess.CalledProcessError)
+
+
+def selected_change(repo: str, number: int, main: str, logpath: str | None) -> Change | None:
+    """The selected change as it is at its selection, for `log_pairs`; None when it can't be read (logged)."""
     try:
         git("fetch", "-q", "origin", "+refs/heads/main:refs/remotes/origin/main")
-        main = main_sha(repo)
+        return offered_change(repo, number, main)
+    except OBSERVATION_ERRORS as e:
+        log(logpath, {"pr": number, "event": "pairs", "error": str(e)[:300]})
+        return None
+
+
+def log_pairs(repo: str, main: str, a: Change, logpath: str | None) -> None:
+    """I10 K10: at each selection, record for every other open change whether it would have been admitted beside the
+    selected one `a` on the `main` of the selection, and why not, so that the parked trial can be reopened on evidence.
+    Observation only: an error is logged and never holds the landing. It takes about 15 seconds for each other change,
+    so the queue runs it at its first wait, when the refresh has started."""
+    try:
         open_prs = gh([f"repos/{repo}/pulls?state=open&base=main&per_page=100"])
-        others = [int(p["number"]) for p in open_prs if int(p["number"]) != number and not p.get("draft")]
+        others = [int(p["number"]) for p in open_prs if int(p["number"]) != a.pr and not p.get("draft")]
         if not others:
-            log(logpath, {"pr": number, "event": "pairs", "others": 0})
-            return
-        a = offered_change(repo, number, main)
+            log(logpath, {"pr": a.pr, "event": "pairs", "others": 0})
         for n in others:
             v = pair_verdict(repo, main, a, offered_change(repo, n, main))
-            log(logpath, {"pr": number, "event": "pair", "with": n, "admitted": isinstance(v, Admit),
+            log(logpath, {"pr": a.pr, "event": "pair", "with": n, "admitted": isinstance(v, Admit),
                           "why": None if isinstance(v, Admit) else v.why})
-    except (ApiError, KeyError, TypeError, ValueError, AssertionError, OSError, subprocess.CalledProcessError) as e:
-        log(logpath, {"pr": number, "event": "pairs", "error": str(e)[:300]})
+    except OBSERVATION_ERRORS as e:
+        log(logpath, {"pr": a.pr, "event": "pairs", "error": str(e)[:300]})
 
 
 def build_candidate(repo: str, main: str, a: Change, b: Change, workdir: str) -> str:
@@ -1525,7 +1544,6 @@ def main(argv: list[str]) -> int:
         print("integrate: a change is listed twice", file=sys.stderr)
         return 2
     for n in args.prs:
-        log_pairs(args.repo, n, args.log)
         outcome, detail = integrate(args.repo, n, args.dry_run, args.log, args.poll)
         if outcome == "stopped":
             print(f"integrate: stopped at PR {n}: {detail}", file=sys.stderr)
