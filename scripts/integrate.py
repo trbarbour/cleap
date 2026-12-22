@@ -998,8 +998,9 @@ class Queue:
                     self.note(n, record.Overtaken(at, number, self.passes.reason))
 
     def after(self, front: int, waiting: list[record.Waiting]) -> int | None:
-        """The change that this run would take next if the front one landed now: by its own order, and ready."""
-        rest = [w for w in waiting if w.pr != front]
+        """The change that this run would take next if the front one landed now: by its own order, and ready. One that
+        waits only for the front change is free then."""
+        rest = [replace(w, blocked=None) if w.blocked == f"PR {front}" else w for w in waiting if w.pr != front]
         choice = self.pick(rest, [n for n in self.left if n != front])
         ready = {w.pr for w in rest if w.ready is not None}
         return choice.pr if isinstance(choice, record.Pick) and choice.pr in ready else None
@@ -1797,6 +1798,8 @@ def self_test_queue() -> None:
     assert q.after(8, q.look()) == 7
     q.ahead, q.blocked = {}, {9: "PR 5"}
     assert q.after(8, q.look()) == 7
+    q.blocked = {9: "PR 8"}
+    assert q.after(8, q.look()) == 9
     q.left, q.by_age = [8], False
     assert q.after(8, q.look()) is None
     # An event whose write failed is written with the next one, or by the next look at the change.
