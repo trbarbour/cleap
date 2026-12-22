@@ -29,7 +29,7 @@ certified: no result at this input, by the rule guardsClash (tree guardsClash(gu
 
 reason: undecided: still climbing after 200 steps towards numbers that satisfy the guards
 
-reason: undecided: guard 1 pushes up two private unknowns, so it has no least solution; at a = 0 and b = 0, the least numbers for the other guards, it fails
+reason: undecided: guard 1 pushes up two or more private unknowns, so the search left it out; it fails at a = 0 and b = 0, the least numbers for the guards that were searched
 ```
 
 ## 2. Findings

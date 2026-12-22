@@ -67,7 +67,7 @@ namespace Cleap.Bridge.M7Client
 #logic_graph parity public lo
 #logic_neg_table parity rules [guardAtom, letFree, guardsClash]
 
-/-- `k ≤ a + b`: a guard that pushes up both unknowns has many least solutions, and no least one. -/
+/-- `k ≤ a + b`: where `k` is above 0 it has many minimal solutions, and no least one. -/
 @[logic] def together : N :=
   let k : N := free; let a : N := free; let b : N := free
   atom!(k ≤ a + b) &> Cleap.Std.add a b

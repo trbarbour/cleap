@@ -263,7 +263,7 @@ cuts of the round, beside the outcome: budget cut at stage 2
 #logic_neg_show parity.replyAny (Request.any (parity.input 0)) runP
 /--
 info: unanswered: no rule of scope "no result" in the table applies (the absence search is exact for the table at this input)
-reason: undecided: guard 1 pushes up two private unknowns, so it has no least solution; at a = 0 and b = 0, the least numbers for the other guards, it fails
+reason: undecided: guard 1 pushes up two or more private unknowns, so the search left it out; it fails at a = 0 and b = 0, the least numbers for the guards that were searched
 cuts of the round, beside the outcome: budget cut at stage 2
 -/
 #guard_msgs in

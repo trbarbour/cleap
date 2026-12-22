@@ -322,7 +322,7 @@ theorem source_complete {Γ : Ctx} {a : Ty} {body : Tm Γ a} (ha : WitnessLaw.ap
 /-! ## Why there is no answer (X5) -/
 
 /-- **Why a request for any result has no answer**: the result is not a sum of numbers; the search was
-still climbing; the guards clash, and the table lacks the rule; or a guard that pushes up two private
+still climbing; the guards clash, and the table lacks the rule; or a guard that pushes up two or more private
 numbers fails at the least numbers for the others. Guards are numbered from 1. -/
 inductive Why where
   | result
@@ -358,6 +358,6 @@ def Why.render (names : List String) : Why → String
   | .result => "undecided: no witness is looked for, since the result is not read as a sum of numbers"
   | .climbing => s!"undecided: still climbing after {fuel} steps towards numbers that satisfy the guards"
   | .clash g us => s!"no result: guard {g} fails at {NegTable.numbersText names us} and above, and the other guards allow nothing smaller; the rule guardsClash, which certifies this, is not in the table"
-  | .pushesUp g us => s!"undecided: guard {g} pushes up two private unknowns, so it has no least solution; at {NegTable.numbersText names us}, the least numbers for the other guards, it fails"
+  | .pushesUp g us => s!"undecided: guard {g} pushes up two or more private unknowns, so the search left it out; it fails at {NegTable.numbersText names us}, the least numbers for the guards that were searched"
 
 end Cleap.Bridge.AnyWitness
