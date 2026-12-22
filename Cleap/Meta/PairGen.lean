@@ -2,6 +2,7 @@ import Cleap.Meta.PairTarget
 import Cleap.Bridge.A6Refine
 import Cleap.Bridge.CaseRec
 import Cleap.Bridge.A7Rules
+import Cleap.Bridge.A8Unused
 import Cleap.Bridge.PairRouteAt
 import Cleap.Bridge.NoAtomRules
 import Cleap.Bridge.CoverJoint
@@ -312,9 +313,10 @@ def rootsUnder (gen : Gen) (src : Expr) (path : Path) : MetaM Expr := do
       let mut acc := #[]
       if c == ``Cleap.Source.Tm.free || c == ``Cleap.Source.Tm.choice then
         if let some r := gen.roots.get? p then acc := acc.push (← instantiateMVars r)
-      -- A `let` whose body is `nzero` drops its bound term, as the translation does (`tgt`):
+      -- A `let` whose body is `nzero`, or reads nothing of it, drops its bound term, as `tgt` does:
       -- the roots there are never assigned and are not part of the target.
-      let dropped ← if c == ``Cleap.Source.Tm.let_ then isNZero args[4]! else pure false
+      let dropped ← if c == ``Cleap.Source.Tm.let_ then
+          isNZero args[4]! <||> bindsUnread gen.roots p args[4]! else pure false
       let kids : List (Nat × Expr) := match c with
         | ``Cleap.Source.Tm.let_ => if dropped then [] else [(0, args[3]!), (1, args[4]!)]
         | ``Cleap.Source.Tm.choice => [(0, args[2]!), (1, args[3]!)]
@@ -363,6 +365,12 @@ def ignoresPred (f : Expr) : MetaM Bool := do
 /-- `Demandless f` for a branch that does not read its variable. -/
 def solveUnread (log : RuleLog) (g : MVarId) : MetaM Unit := do
   let gs ← applyRule log g ``Cleap.Bridge.A7Rules.Demandless.of_unread []
+  let g ← argGoal gs `h
+  g.withContext do g.assign (← mkEqRefl (mkConst ``false))
+
+/-- `Demandless f` for the body of a `let` that does not need the variable (step A8). -/
+def solveUnneeded (log : RuleLog) (g : MVarId) : MetaM Unit := do
+  let gs ← applyRule log g ``Cleap.Bridge.A7Rules.Demandless.of_unneeded []
   let g ← argGoal gs `h
   g.withContext do g.assign (← mkEqRefl (mkConst ``false))
 
@@ -422,6 +430,10 @@ partial def emitCmp (gen : Gen) (path : Path) (m : Nat) (g : MVarId) : MetaM Uni
       -- As `tgt`, `emitCmpF` and `emitSnd`: the bound term is never translated.
       let gs ← applyRule log g ``Cleap.Bridge.PairGenRules.Cmp.letDrop []
       let _ ← applyRule log (← argGoal gs `hd) ``Cleap.Bridge.PairLetF.Demandless.nzero []
+      emitCmp gen (1 :: path) m (← argGoal gs `h₂)
+    else if ← bindsUnread gen.roots path eargs[4]! then
+      let gs ← applyRule log g ``Cleap.Bridge.PairGenRules.Cmp.letDrop []
+      solveUnneeded log (← argGoal gs `hd)
       emitCmp gen (1 :: path) m (← argGoal gs `h₂)
     else if c₁ == ``Cleap.Source.Tm.var then
       let gs ← applyRule log g ``Cleap.Bridge.PairRoute.Cmp.letVar [(`x, a₁[2]!)]
@@ -508,6 +520,10 @@ partial def emitCmpF (gen : Gen) (path : Path) (g : MVarId) : MetaM Unit := g.wi
       let _ ← applyRule log (← argGoal gs `hd) ``Cleap.Bridge.PairLetF.Demandless.nzero []
       emitCmpF gen (1 :: path) (← argGoal gs `h₂)
       return
+    if ← bindsUnread gen.roots path eargs[4]! then
+      let gs ← applyRule log g ``Cleap.Bridge.PairLetF.CmpF.letDrop []
+      solveUnneeded log (← argGoal gs `hd)
+      return ← emitCmpF gen (1 :: path) (← argGoal gs `h₂)
     let X ← rootsUnder gen e₁ (0 :: path)
     match ← fuelFree gen (0 :: path) e₁ τ with
     | some t₁ =>
@@ -683,6 +699,9 @@ partial def emitSnd (gen : Gen) (hσ : Expr) (path : Path) (τ : List Expr) (n :
       let gs ← applyRule log g ``Cleap.Bridge.PairLetF.Snd.letDrop []
       emitSnd gen hσ (1 :: path) (mkConst ``KicsLean.N.L.cut :: τ) n (← argGoal gs `h₂)
       return
+    if ← bindsUnread gen.roots path eargs[4]! then
+      let gs ← applyRule log g ``Cleap.Bridge.A8Unused.Snd.letUnread []
+      return ← emitSnd gen hσ (1 :: path) (mkConst ``KicsLean.N.L.cut :: τ) n (← argGoal gs `h₂)
     let t₁ ← tgt gen.roots false (0 :: path) eargs[3]! τ n
     let gs ← applyRule log g ``Cleap.Bridge.PairSound.Snd.let_ [(`t₁, t₁)]
     emitSnd gen hσ (0 :: path) τ n (← argGoal gs `h₁)

@@ -51,23 +51,53 @@ theorem AgreeOff.cons {b : Cleap.Source.Ty} {i : Nat} {ρ ρ' : Env Γ} (h : Agr
 theorem AgreeOff.symm {i : Nat} {ρ ρ' : Env Γ} (h : AgreeOff i ρ ρ') : AgreeOff i ρ' ρ :=
   fun a x hx => (h a x hx).symm
 
-/-- **A term that does not read a variable derives the same without its value.** -/
-theorem derives_unread {Γ : Ctx} {a : Cleap.Source.Ty} (e : Tm Γ a) :
-    ∀ {i : Nat} {ρ ρ' : Env Γ} {v : Val a}, e.readsIdx i = false → AgreeOff i ρ ρ' →
+/-- **Whether a term can need a variable** (step A8): it reads it other than in a binding that nothing
+needs. As `readsIdx`, except at a `let`. -/
+def needs : {Γ : Ctx} → {a : Cleap.Source.Ty} → Tm Γ a → Nat → Bool
+  | _, _, .var x, i => x.idx == i
+  | _, _, .let_ e b, i => (needs b 0 && needs e i) || needs b (i + 1)
+  | _, _, .choice a b, i => needs a i || needs b i
+  | _, _, .failed, _ => false
+  | _, _, .zero, _ => false
+  | _, _, .one, _ => false
+  | _, _, .pair a b, i => needs a i || needs b i
+  | _, _, .fst e, i => needs e i
+  | _, _, .snd e, i => needs e i
+  | _, _, .caseBit s t f, i => needs s i || needs t i || needs f i
+  | _, _, .nzero, _ => false
+  | _, _, .succ e, i => needs e i
+  | _, _, .caseNat s z f, i => needs s i || needs z i || needs f (i + 1)
+  | _, _, .free, _ => false
+  | _, _, .eq a b, i => needs a i || needs b i
+  | _, _, .guard c e, i => needs c i || needs e i
+  | _, _, .atom _ ts _, i => ts.any (·.2.idx == i)
+  | _, _, .recNat s z f, i => needs s i || needs z i || needs f (i + 2)
+  | _, _, .checked _ x y, i => x.idx == i || y.idx == i
+
+/-- **A term that does not need a variable derives the same without its value.** -/
+theorem derives_unneeded {Γ : Ctx} {a : Cleap.Source.Ty} (e : Tm Γ a) :
+    ∀ {i : Nat} {ρ ρ' : Env Γ} {v : Val a}, needs e i = false → AgreeOff i ρ ρ' →
       Derives ρ e v → Derives ρ' e v := by
   induction e with
   | var x =>
     intro i ρ ρ' v hr h d
-    have hx : x.idx ≠ i := by simpa [Tm.readsIdx] using hr
+    have hx : x.idx ≠ i := by simpa [needs] using hr
     exact Derives.var_iff.mpr (h _ x hx ▸ Derives.var_iff.mp d)
   | let_ _ _ h₁ h₂ =>
     intro i ρ ρ' v hr h d
-    simp only [Tm.readsIdx, Bool.or_eq_false_iff] at hr
+    simp only [needs, Bool.or_eq_false_iff, Bool.and_eq_false_iff] at hr
     obtain ⟨u, d₁, d₂⟩ := Derives.let_iff.mp d
-    exact Derives.let_iff.mpr ⟨u, h₁ hr.1 h d₁, h₂ hr.2 (h.cons u) d₂⟩
+    rcases hr.1 with hb | he
+    · -- Nothing needs the bound value: it may be undefined.
+      refine Derives.let_iff.mpr ⟨.bot, .bot, h₂ hr.2 (h.cons .bot) (h₂ hb ?_ d₂)⟩
+      intro a x hx
+      cases x with
+      | here => exact absurd rfl hx
+      | there x => rfl
+    · exact Derives.let_iff.mpr ⟨u, h₁ he h d₁, h₂ hr.2 (h.cons u) d₂⟩
   | choice _ _ h₁ h₂ =>
     intro i ρ ρ' v hr h d
-    simp only [Tm.readsIdx, Bool.or_eq_false_iff] at hr
+    simp only [needs, Bool.or_eq_false_iff] at hr
     exact Derives.choice_iff.mpr ((Derives.choice_iff.mp d).imp (h₁ hr.1 h) (h₂ hr.2 h))
   | failed => intro _ _ _ _ _ _ d; exact Derives.failed_iff.mpr (Derives.failed_iff.mp d)
   | zero => intro _ _ _ _ _ _ d; exact Derives.zero_iff.mpr (Derives.zero_iff.mp d)
@@ -76,14 +106,14 @@ theorem derives_unread {Γ : Ctx} {a : Cleap.Source.Ty} (e : Tm Γ a) :
   | free => intro _ _ _ _ _ _ _; exact .free
   | pair _ _ h₁ h₂ =>
     intro i ρ ρ' v hr h d
-    simp only [Tm.readsIdx, Bool.or_eq_false_iff] at hr
+    simp only [needs, Bool.or_eq_false_iff] at hr
     exact Derives.pair_iff.mpr ((Derives.pair_iff.mp d).imp_right
       fun ⟨v₁, v₂, e, d₁, d₂⟩ => ⟨v₁, v₂, e, h₁ hr.1 h d₁, h₂ hr.2 h d₂⟩)
   | fst _ ih => intro i ρ ρ' v hr h d; exact Derives.fst_iff.mpr ((Derives.fst_iff.mp d).imp_right (ih hr h))
   | snd _ ih => intro i ρ ρ' v hr h d; exact Derives.snd_iff.mpr ((Derives.snd_iff.mp d).imp_right (ih hr h))
   | caseBit _ _ _ h₁ h₂ h₃ =>
     intro i ρ ρ' v hr h d
-    simp only [Tm.readsIdx, Bool.or_eq_false_iff] at hr
+    simp only [needs, Bool.or_eq_false_iff] at hr
     exact Derives.caseBit_iff.mpr ((Derives.caseBit_iff.mp d).imp_right fun d =>
       d.imp (fun d => ⟨h₁ hr.1.1 h d.1, h₂ hr.1.2 h d.2⟩) fun d => ⟨h₁ hr.1.1 h d.1, h₃ hr.2 h d.2⟩)
   | succ _ ih =>
@@ -91,18 +121,18 @@ theorem derives_unread {Γ : Ctx} {a : Cleap.Source.Ty} (e : Tm Γ a) :
     exact Derives.succ_iff.mpr ((Derives.succ_iff.mp d).imp_right fun ⟨w, e, d⟩ => ⟨w, e, ih hr h d⟩)
   | caseNat _ _ _ h₁ h₂ h₃ =>
     intro i ρ ρ' v hr h d
-    simp only [Tm.readsIdx, Bool.or_eq_false_iff] at hr
+    simp only [needs, Bool.or_eq_false_iff] at hr
     exact Derives.caseNat_iff.mpr ((Derives.caseNat_iff.mp d).imp_right fun d =>
       d.imp (fun d => ⟨h₁ hr.1.1 h d.1, h₂ hr.1.2 h d.2⟩)
         fun ⟨u, d₁, d₂⟩ => ⟨u, h₁ hr.1.1 h d₁, h₃ hr.2 (h.cons u) d₂⟩)
   | eq _ _ h₁ h₂ =>
     intro i ρ ρ' v hr h d
-    simp only [Tm.readsIdx, Bool.or_eq_false_iff] at hr
+    simp only [needs, Bool.or_eq_false_iff] at hr
     exact Derives.eq_iff.mpr ((Derives.eq_iff.mp d).imp_right
       fun ⟨e, w, t, d₁, d₂⟩ => ⟨e, w, t, h₁ hr.1 h d₁, h₂ hr.2 h d₂⟩)
   | guard _ _ h₁ h₂ =>
     intro i ρ ρ' v hr h d
-    simp only [Tm.readsIdx, Bool.or_eq_false_iff] at hr
+    simp only [needs, Bool.or_eq_false_iff] at hr
     exact Derives.guard_iff.mpr ((Derives.guard_iff.mp d).imp_right fun d => ⟨h₁ hr.1 h d.1, h₂ hr.2 h d.2⟩)
   | atom rel ts k =>
     intro i ρ ρ' v hr h d
@@ -120,7 +150,7 @@ theorem derives_unread {Γ : Ctx} {a : Cleap.Source.Ty} (e : Tm Γ a) :
     rw [← e]; exact d
   | recNat _ _ _ h₁ h₂ h₃ =>
     intro i ρ ρ' v hr h d
-    simp only [Tm.readsIdx, Bool.or_eq_false_iff] at hr
+    simp only [needs, Bool.or_eq_false_iff] at hr
     obtain ⟨n, d₁, d₂⟩ := Derives.recNat_iff.mp d
     refine Derives.recNat_iff.mpr ⟨n, h₁ hr.1.1 h d₁, ?_⟩
     clear d d₁
@@ -130,17 +160,31 @@ theorem derives_unread {Γ : Ctx} {a : Cleap.Source.Ty} (e : Tm Γ a) :
     | succ _ d ih => exact .succ ih (h₃ hr.2 ((h.cons _).cons _) d)
   | checked o x y =>
     intro i ρ ρ' v hr h d
-    simp only [Tm.readsIdx, Bool.or_eq_false_iff, beq_eq_false_iff_ne] at hr
+    simp only [needs, Bool.or_eq_false_iff, beq_eq_false_iff_ne] at hr
     rw [Derives.checked_iff] at d ⊢
     rw [← h _ x hr.1, ← h _ y hr.2]; exact d
 
-/-- **A body that does not read its variable does not demand it** (Z1): the premise of `letDrop` and
+/-- A term that does not read a variable does not need it. -/
+theorem needs_of_unread {Γ : Ctx} {a : Cleap.Source.Ty} (e : Tm Γ a) :
+    ∀ {i : Nat}, e.readsIdx i = false → needs e i = false := by
+  induction e <;> intro i h <;> first | exact h | (simp_all [Tm.readsIdx, needs]; done)
+
+/-- **A term that does not read a variable derives the same without its value.** -/
+theorem derives_unread {Γ : Ctx} {a : Cleap.Source.Ty} (e : Tm Γ a) {i : Nat} {ρ ρ' : Env Γ} {v : Val a}
+    (h : e.readsIdx i = false) (ha : AgreeOff i ρ ρ') (d : Derives ρ e v) : Derives ρ' e v :=
+  derives_unneeded e (needs_of_unread e h) ha d
+
+/-- **A body that does not need its variable does not demand it** (Z1): the premise of `letDrop` and
 of the skipping case, decided from the term. -/
-theorem Demandless.of_unread {e : Tm (.nat :: Γ) .nat} (h : e.readsIdx 0 = false) : Demandless e :=
-  fun ρ u _ d => derives_unread e h (ρ := .cons u ρ)
+theorem Demandless.of_unneeded {e : Tm (.nat :: Γ) .nat} (h : needs e 0 = false) : Demandless e :=
+  fun ρ u _ d => derives_unneeded e h (ρ := .cons u ρ)
     (fun a x hx => match a, x, hx with
       | _, .here, hx => absurd rfl hx
       | _, .there _, _ => rfl) d
+
+/-- The same for a body that does not read it. -/
+theorem Demandless.of_unread {e : Tm (.nat :: Γ) .nat} (h : e.readsIdx 0 = false) : Demandless e :=
+  Demandless.of_unneeded (needs_of_unread e h)
 
 /-! ## H1: the branch that ignores its predecessor -/
 

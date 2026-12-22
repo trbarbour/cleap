@@ -1,6 +1,7 @@
 import Lean
 import Cleap.Bridge.PairGenRules
 import Cleap.Bridge.A7Case
+import Cleap.Bridge.A7Rules
 import Cleap.Bridge.Extract
 import Cleap.Bridge.RecLSLift
 import Cleap.Bridge.Regions
@@ -272,6 +273,19 @@ partial def hasRec (e : Expr) : MetaM Bool := do
 def isNZero (e : Expr) : MetaM Bool := do
   return (← viewTm e).1 == ``Cleap.Source.Tm.nzero
 
+/-- Whether a term under a binder needs the variable it binds (step A8, `Cleap.Bridge.A7Rules.needs`). -/
+def needsVar (f : Expr) : MetaM Bool := do
+  let r ← withTransparency .all (whnf (← mkAppM ``Cleap.Bridge.A7Rules.needs #[f, mkNatLit 0]))
+  return !r.isConstOf ``false
+
+/-- **Whether the `let` at `path` binds what nothing reads** (step A8, Z2): `e₂` does not need the
+variable, and something is allocated for `e₁` (an unknown, a choice, an atom), whose root the program
+then fixes nowhere. The bound term is dropped, as for a body `nzero`. A bound term that allocates
+nothing is translated and paired as before. -/
+def bindsUnread (roots : Roots) (path : Path) (e₂ : Expr) : MetaM Bool := do
+  unless roots.toList.any (fun (p, _) => (0 :: path).isSuffixOf p) do return false
+  return !(← needsVar e₂)
+
 /-! ## Reference terms -/
 
 /-- `KicsLean.N.L`. -/
@@ -367,6 +381,8 @@ partial def tgt (roots : Roots) (marks : Bool) (path : Path) (e : Expr) (τ : Li
       -- A body that never demands its variable (`Demandless.nzero`): the bound term is not
       -- translated, so it imposes nothing (`CmpF.letDrop`, `Snd.letDrop`).
       if ← isNZero args[4]! then return (if marks then markPos path else id) (mkConst ``KicsLean.N.L.zero)
+      if ← bindsUnread roots path args[4]! then
+        return ← tgt roots marks (1 :: path) args[4]! (mkConst ``KicsLean.N.L.cut :: τ) n
       let t₁ ← tgt roots marks (0 :: path) args[3]! τ n
       tgt roots marks (1 :: path) args[4]! (t₁ :: τ) n
     | ``Cleap.Source.Tm.recNat => do
@@ -2175,9 +2191,61 @@ structure Target where
   /-- The generated reference forms of callees. -/
   callees : Array Name
 
+/-- The names of all the leading bindings of `q`'s skeleton, outermost first. -/
+def skeletonBinders (q : Name) : MetaM (Array Name) := do
+  let some v := ((← getEnv).find? (`LogicSkel ++ q)).bind (·.value?) | return #[]
+  let mut v := v
+  let mut out := #[]
+  repeat
+    match v with
+    | .letE n _ _ b _ => out := out.push n; v := b
+    | _ => break
+  return out
+
+/-- The unknowns of `q` that nothing reads, as the source spells them, with their types: read off the
+skeleton of `q` and of the definitions it calls. A message uses them, and nothing is decided by them. -/
+partial def unusedUnknowns (q : Name) (seen : NameSet := {}) : MetaM (Array (Name × Expr)) := do
+  let env ← getEnv
+  let some v := (env.find? (`LogicSkel ++ q)).bind (·.value?) | return #[]
+  let own ← IO.mkRef #[]
+  v.forEach fun e => do
+    if let .letE n t b body _ := e then
+      if b.getAppFn.isConstOf ``Logic.free && !body.hasLooseBVar 0 && !t.hasLooseBVars then
+        own.modify (·.push (n.eraseMacroScopes, t))
+  let mut out ← own.get
+  for c in v.getUsedConstants do
+    if (`LogicSkel).isPrefixOf c && !seen.contains c && c != `LogicSkel ++ q then
+      out := out ++ (← unusedUnknowns (c.replacePrefix `LogicSkel .anonymous) (seen.insert c))
+  return out
+
+/-- **An unread unknown the table does not serve is refused by name** (step A8, Z1), before the program
+is compared with the prediction. The table's environments hold numbers, so an unread unknown of another
+type has no place in them. -/
+partial def checkUnread (q : Name) (roots : Roots) (path : Path) (e : Expr) : MetaM Unit := do
+  let (c, args) ← viewTm e
+  if c == ``Cleap.Source.Tm.let_ then
+    if ← bindsUnread roots path args[4]! then
+      unless (← whnf args[1]!).isConstOf ``Cleap.Source.Ty.nat do
+        let named ← (← unusedUnknowns q).findM? fun (_, t) =>
+          return (← Cleap.Bridge.Extract.natCtors? t).isNone
+        let what := match named with
+          | some (n, t) => m!"`{n}` is never used, and its type `{t}`"
+          | none => m!"the binding at {toString path} is never used, and its type"
+        refuse m!"{what} is not a number: a number query is paired only when each of its unread \
+          bindings is a number. Remove the binding"
+  let kids : List (Nat × Expr) := match c with
+    | ``Cleap.Source.Tm.let_ => [(0, args[3]!), (1, args[4]!)]
+    | ``Cleap.Source.Tm.choice => [(0, args[2]!), (1, args[3]!)]
+    | ``Cleap.Source.Tm.succ => [(0, args[1]!)]
+    | ``Cleap.Source.Tm.guard => [(1, args[3]!)]
+    | ``Cleap.Source.Tm.recNat | ``Cleap.Source.Tm.caseNat => [(0, args[2]!), (1, args[3]!), (2, args[4]!)]
+    | _ => []
+  for (i, k) in kids do checkUnread q roots (i :: path) k
+
 /-- **The target of a query**: translate, normalize, unify once, emit `q.T` and `q.toRef_eq`. -/
 def emitTarget (q : Name) (src : Expr) : MetaM Target := do
   let pr ← predictedOf src
+  checkUnread q (← allocRoots [] src {}) [] src
   if pr.refined then
     -- What the table does not serve is refused at its position in the source term.
     let roots₀ ← allocRoots [] src {}
