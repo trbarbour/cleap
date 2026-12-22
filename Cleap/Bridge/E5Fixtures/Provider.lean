@@ -3,12 +3,16 @@ import Audit.Registration
 import Cleap.Bridge.E8Rollback
 
 /-!
-# Cleap.Bridge.E5Fixtures.Provider: registration and rollback of the provider commands (step E13.2)
+# Cleap.Bridge.E5Fixtures.Provider: registration and rollback of the provider commands (steps E13.2, E14.3)
 
 doc/TASK-E13.md S3, S4. `#logic_provider` and `#provider_check` declare nothing and record nothing in
 the generators' extensions: the registration check reports nothing added. `#logic_provider` writes one
 provider entry, all or none: an injected failure after it leaves nothing, and the retry registers. A
 second registration of a name that has a visible provider is refused, and the first stays (S4).
+
+The guard on the commands that use a provided lemma (`elabProviderGuard`, step E14.3) declares nothing:
+with no competing providers in sight it falls through to the command's own elaborator. Its refusals,
+which leave nothing, are in `Cleap.Tests.E14UseAB` and `Cleap.Tests.E14UseBA`.
 -/
 
 namespace Cleap.Bridge.E5Fixtures.Provider
@@ -74,5 +78,12 @@ info: registration: command `Cleap.Meta.Provider.elabProviderCheck`: recorded 0,
 #guard_msgs in
 #registration_check command Cleap.Meta.Provider.elabProviderCheck in
 #provider_check
+
+/--
+info: registration: command `Cleap.Meta.Provider.elabProviderGuard`: recorded 0, types 0, source 0, auxiliaries 0, known 0, remainder 0
+-/
+#guard_msgs in
+#registration_check command Cleap.Meta.Provider.elabProviderGuard in
+example : True := trivial
 
 end Cleap.Bridge.E5Fixtures.Provider

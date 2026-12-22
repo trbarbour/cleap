@@ -10,7 +10,8 @@ set_option cleap.messages.long true
 doc/TASK-B7.md B7.1, Y1. Two schedules named `fast`, in `Cleap.Bridge.B7FastA` and
 `Cleap.Bridge.B7FastB`, both in scope. Coverage of `b7q` at each is a separate declaration named
 by the schedule's full name; neither request is refused. `Cleap.Bridge.B7NamesOne` imports only
-the first schedule and gets the same names (O2).
+the first schedule and gets the same names (O2). Both derive the claims independently, on purpose: a
+listed exception (step E14.1, `derivedTwiceExceptions` in `Audit/Coverage.lean`).
 -/
 
 namespace Cleap.Bridge.B7Names
