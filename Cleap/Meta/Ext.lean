@@ -174,7 +174,7 @@ initialize tierExt : MapExt Tier ← registerMapExt `Cleap.Meta.tierExt
 
 Explanation data (R3): written by the lifter beside each declaration it generates and read only when
 a reason is shown. No generator, classification or pin reads it; erasing it
-(`cleap.test.eraseOrigins`) changes only what is printed. -/
+(the test option `eraseOrigins` of `Cleap.Meta.Atomic`) changes only what is printed. -/
 
 /-- **A binder of a source definition** (R1, R4): the definition (its public name) and the binder's
 position in the definition's value. The position is the identity; the spelling is shown and never
