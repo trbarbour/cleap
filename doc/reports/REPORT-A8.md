@@ -65,7 +65,7 @@ Pinned messages of older modules that changed, all in the intended direction:
 - `G4Query`: the mutant `qaM`, whose first pair is never read, was refused and is now paired. Its
   hand-written `guard_shape` is gone, because the emitter now derives the same statement.
 - `G12Table`: two rows (a public input, a number as result, an unused `free` or an unused choice, no
-  guard) go from "no" to "yes" under pairing, and note (16), which only they used, is gone.
+  guard) go from "no" to "yes" under pairing, and the note that only they used is gone.
 - `PairRouteClient`: the client's closure has five more modules (149 to 154), listed by name.
 - `A7Tests`: the refusals of `half` are removed; `A8Tests` pairs it instead.
 
