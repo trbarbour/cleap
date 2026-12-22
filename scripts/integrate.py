@@ -33,7 +33,7 @@ Usage:
 `candidate` (step I8, doc/TASK-I8.md): two reviewed changes tested once as one candidate. Without `--read` it builds
 the candidate locally, checks B1/B2 on it and prints its diff (exit 4); with `--read TIP` it runs the candidate's
 gates on a pull request of its own and stops at the verdict (exit 3: would land; 5: discarded, integrate each alone);
-`--land` lands a green candidate by merging its pull request, head pinned (only once CLAUDE.md allows it). It needs
+`--land` is refused: Tim parked the trial on 21 December (doc/TASK-I10.md K10); the landing code stays for a reopening. It needs
 scripts/rebuild-sets.py (step I9). `candidate-history` is T1: B1/B2 on each pair of consecutive landings.
 
 `--dry-run` observes and prints each decision but neither updates a branch nor merges (I8's dry run).
@@ -43,6 +43,9 @@ arguments, 3 at the first decision of a dry run (printed).
 from __future__ import annotations
 
 import argparse
+import contextlib
+import io
+import fnmatch
 import json
 import os
 import re
@@ -382,7 +385,55 @@ def store_published(repo: str, sha: str) -> bool:
 
 
 MEMO_CHECK: Final = "memo-equal"
-MEMO_PATHS: Final = (".github/workflows/audit-full.yml", "scripts/audit-full.lean", "Cleap/Meta/Audit.lean")
+MEMO_WORKFLOW: Final = ".github/workflows/audit-full.yml"
+
+
+def trigger_paths(workflow_text: str) -> tuple[str, ...]:
+    """I10 K2: the `paths` of the workflow's `pull_request` trigger, read from the workflow itself, so that the gate
+    and the trigger share one list. Only the form the workflow uses is read (block lists under `on:` ->
+    `pull_request:` -> `paths:`); anything else raises, so that a reshaped trigger fails the self-test, not silently."""
+    lines = workflow_text.splitlines()
+    out: list[str] = []
+    state = 0   # 0: before `on:`, 1: in `on:`, 2: in `pull_request:`, 3: in its `paths:`
+    for line in lines:
+        bare = line.split("#", 1)[0].rstrip()
+        if not bare:
+            continue
+        indent = len(bare) - len(bare.lstrip())
+        text = bare.strip()
+        if state == 0:
+            if indent == 0 and text in ("on:", '"on":', "'on':"):
+                state = 1
+        elif indent == 0:
+            break
+        elif state == 1 and text == "pull_request:":
+            state, base = 2, indent
+        elif state == 2 and indent <= base:
+            break
+        elif state == 2 and text == "paths:":
+            state, pbase = 3, indent
+        elif state == 3:
+            if indent <= pbase:
+                break
+            m = re.fullmatch(r"-\s*(['\"]?)([^'\"]+)\1", text)
+            if m is None:
+                raise ValueError(f"{MEMO_WORKFLOW}: unreadable trigger path line {line!r}")
+            out.append(m.group(2))
+    if not out:
+        raise ValueError(f"{MEMO_WORKFLOW}: no pull_request paths found")
+    return tuple(out)
+
+
+def memo_paths() -> tuple[str, ...]:
+    """The memo gate's paths: the trigger of the workflow as checked out beside this script (main's, when the
+    integrator runs it from main)."""
+    return trigger_paths((Path(__file__).resolve().parent.parent / MEMO_WORKFLOW).read_text())
+
+
+def memo_touched(files: list[str], paths: tuple[str, ...]) -> bool:
+    """Whether a refresh's changed files make the memo comparison required again (CM1). GitHub's compare lists at
+    most 300 files; a list that long is taken as touching them (the caller passes it truncated)."""
+    return len(files) >= 300 or any(fnmatch.fnmatchcase(f, p) for f in files for p in paths)
 
 
 def advisory_checks(repo: str, number: int, head: str) -> frozenset[str]:
@@ -395,7 +446,7 @@ def advisory_checks(repo: str, number: int, head: str) -> frozenset[str]:
     if not passed:
         return frozenset()
     files = gh([f"repos/{repo}/compare/{frozen}...{head}"]).get("files", [])
-    if len(files) >= 300 or any(f["filename"] in MEMO_PATHS for f in files):
+    if memo_touched([str(f["filename"]) for f in files], memo_paths()):
         return frozenset()
     return frozenset({MEMO_CHECK})
 
@@ -506,9 +557,10 @@ def _integrate(repo: str, number: int, dry: bool, logpath: str | None, poll: flo
 #   workflow:  .github/** and the code under scripts/ (*.sh, *.py, *.lean): what the gates are and how they run;
 #              adding a gate or its test is a workflow change; a plain list under scripts/ (*.txt) is data;
 #   toolchain: the build configuration (a change to it rebuilds every module);
-#   audit:     a file that decides what the audit checks or accepts, listed by file below (its code, and the
-#              exception data and deliberate test subjects it accepts). The lists the audit reads (inventory
-#              entries, pins, the generated import blocks) are data: two changes that both edit one of them
+#   audit:     a file that decides what the audit checks or accepts (I10 K1, refuse by default): every .lean file
+#              under Audit/ and every Cleap/Meta/Audit*.lean, plus three Cleap/Bridge/Audit* modules, unless it is
+#              on the short data list below. The lists the audit reads (inventory entries, pins, the generated
+#              import blocks) are data: two changes that both edit one of them
 #              overlap and are refused by the overlap rule, so they need no class of their own;
 #   near-root: a change whose rebuild set (scripts/rebuild-sets.py, step I9: the touched modules and every
 #              module that imports one) has at least NEAR_ROOT modules, the threshold step I9 reports by.
@@ -517,13 +569,23 @@ NEAR_ROOT: Final = 250
 WORKFLOW_PREFIX: Final = ".github/"
 WORKFLOW_SCRIPT: Final = re.compile(r"^scripts/.*\.(sh|py|lean)$")
 TOOLCHAIN_FILES: Final = frozenset({"lean-toolchain", "lakefile.toml", "lakefile.lean", "lake-manifest.json"})
-AUDIT_CODE: Final = frozenset({
-    "Audit/Contract.lean", "Audit/Coverage.lean", "Audit/ExceptionData.lean", "Audit/Exceptions.lean", "Audit/InventoryMain.lean",
-    "Audit/InventoryTests.lean", "Audit/Main.lean", "Audit/Registration.lean", "Audit/TestSubjects.lean",
-    "Audit/Types.lean",
+AUDIT_ELSEWHERE: Final = frozenset({   # audit policy outside Audit/ and Cleap/Meta/Audit*
     "Cleap/Bridge/AuditAll.lean", "Cleap/Bridge/AuditEqual.lean", "Cleap/Bridge/AuditGates.lean",
 })
+AUDIT_DATA: Final = frozenset({        # generated or pure data under the audit's paths (I10 K1); pins are .pin files
+    "Audit/InventoryExamples.lean",
+})
 AUDIT_CODE_PREFIX: Final = "Cleap/Meta/Audit"   # Cleap/Meta/Audit.lean and the parts split from it (I9)
+
+
+def is_audit_policy(path: str) -> bool:
+    """I10 K1: every `.lean` file under `Audit/` and every `Cleap/Meta/Audit*.lean` is audit policy unless it is on
+    the short data list; a new file is policy until it is listed. The list is short so that it is read."""
+    if path in AUDIT_DATA or not path.endswith(".lean"):
+        return False
+    return path.startswith("Audit/") or path.startswith(AUDIT_CODE_PREFIX) or path in AUDIT_ELSEWHERE
+
+
 NOT_MODULES: Final = (".lake/", "scripts/", ".git/")
 
 
@@ -533,9 +595,25 @@ def excluded_kind(path: str) -> str | None:
         return "workflow"
     if path in TOOLCHAIN_FILES:
         return "toolchain"
-    if path in AUDIT_CODE or (path.startswith(AUDIT_CODE_PREFIX) and path.endswith(".lean")):
+    if is_audit_policy(path):
         return "audit"
     return None
+
+
+def print_audit_classes() -> None:
+    """I10 K1: the class of every tracked file on the audit's paths, printed by the self-test so that a new file,
+    and the class it gets, is seen in the log."""
+    root = Path(__file__).resolve().parent.parent
+    out = subprocess.run(["git", "-C", str(root), "ls-files", "Audit", "Cleap/Meta", "Cleap/Bridge"],
+                         capture_output=True, text=True, check=False)
+    if out.returncode != 0:
+        print("integrate: (no git checkout: audit classes not listed)")
+        return
+    for f in out.stdout.splitlines():
+        name = f.rsplit("/", 1)[-1]
+        if f.startswith("Audit/") or name.startswith("Audit"):
+            if not f.startswith("Audit/pins/"):
+                print(f"integrate: class {excluded_kind(f) or 'data'}: {f}")
 
 
 def module_of(path: str) -> str | None:
@@ -717,6 +795,29 @@ def offered_change(repo: str, number: int, recorded_main: str) -> Change:
     alone = decide(replace(o, behind=False, docs_only=False, main_sha=recorded_main, main_run_failed=False))
     return Change(number, head, str(pr["title"]), change_files(recorded_main, head), alone == Merge(head),
                   o.docs_only)
+
+
+def log_pairs(repo: str, number: int, logpath: str | None) -> None:
+    """I10 K10: at each selection, record for every other open change whether it would have been admitted beside the
+    selected one, and why not, so that the parked trial can be reopened on evidence. Observation only: an error is
+    logged and never holds the landing."""
+    try:
+        git("fetch", "-q", "origin", "+refs/heads/main:refs/remotes/origin/main")
+        main = main_sha(repo)
+        open_prs = gh([f"repos/{repo}/pulls?state=open&base=main&per_page=100"])
+        others = [int(p["number"]) for p in open_prs if int(p["number"]) != number and not p.get("draft")]
+        if not others:
+            log(logpath, {"pr": number, "event": "pairs", "others": 0})
+            return
+        a = offered_change(repo, number, main)
+        rebuild_a = rebuild_set(main, a.files)
+        for n in others:
+            b = offered_change(repo, n, main)
+            v = admit(a, b, rebuild_a, rebuild_set(main, b.files))
+            log(logpath, {"pr": number, "event": "pair", "with": n, "admitted": isinstance(v, Admit),
+                          "why": None if isinstance(v, Admit) else v.why})
+    except (ApiError, KeyError, TypeError, ValueError, AssertionError, OSError, subprocess.CalledProcessError) as e:
+        log(logpath, {"pr": number, "event": "pairs", "error": str(e)[:300]})
 
 
 def build_candidate(repo: str, main: str, a: Change, b: Change, workdir: str) -> str:
@@ -955,6 +1056,19 @@ def self_test() -> int:
     memo_run = green + (Check(MEMO_CHECK, False, None),)
     assert isinstance(decide(replace(ready, checks=memo_run)), Wait)
     assert decide(replace(ready, checks=memo_run, advisory=frozenset({MEMO_CHECK}))) == Merge(h)
+    # I10 T2 (K2): the gate's paths are the workflow's trigger; a refresh bringing AuditChecks.lean makes it required.
+    paths = memo_paths()
+    assert "Cleap/Meta/AuditChecks.lean" in paths and "Cleap/Meta/Audit.lean" in paths, paths
+    assert memo_touched(["doc/x.md", "Cleap/Meta/AuditChecks.lean"], paths)
+    assert not memo_touched(["doc/x.md", "Cleap/Meta/Inventory.lean"], paths)
+    assert memo_touched([f"f{i}" for i in range(300)], paths)
+    assert trigger_paths("on:\n  pull_request:\n    paths:\n      - 'a/*.lean'\n      - b\njobs:\n") == ("a/*.lean", "b")
+    assert memo_touched(["a/x.lean"], ("a/*.lean",))
+    try:
+        trigger_paths("on:\n  push:\n")
+        raise AssertionError("a workflow with no pull_request paths must be refused")
+    except ValueError:
+        pass
     memo_red = green + (Check(MEMO_CHECK, True, "failure"),)
     assert isinstance(decide(replace(ready, checks=memo_red)), Stop)
     assert decide(replace(ready, checks=memo_red, advisory=frozenset({MEMO_CHECK}))) == Merge(h)
@@ -1003,6 +1117,12 @@ def self_test_candidate() -> int:
     # Dependence: b touches a module that imports one a touches (it is in a's rebuild set), or the other way.
     assert refused(admit(a, b, small_a | {"Cleap.Y"}, small_b), "#2 depends on #1")
     assert refused(admit(a, b, small_a, small_b | {"Cleap.X"}), "#1 depends on #2")
+    # I10 T1 (K1): policy by default; the data list is short.
+    for path in ("Audit/Library.lean", "Audit/Inventory.lean", "Audit/New.lean", "Cleap/Meta/AuditNew.lean"):
+        assert excluded_kind(path) == "audit", path
+    for path in ("Audit/InventoryExamples.lean", "Audit/pins/generated/Cleap.X.pin", "Audit/README.md"):
+        assert excluded_kind(path) is None, path
+    print_audit_classes()
     assert module_of("scripts/audit-full.lean") is None and module_of("Cleap/Y.lean") == "Cleap.Y"
     assert module_of("doc/trace/Y.md") is None
     # The candidate's decisions.
@@ -1045,8 +1165,18 @@ def self_test_candidate() -> int:
     assert codex_summary(st % ("a" * 40, "true", "completed")) == ("a" * 40, False)
     assert codex_summary(st % ("a" * 40, "null", "running")) is None
     assert codex_summary("<!-- codex-review-state:v1 {not json} -->") is None
-    print("integrate: candidate self-test passed (B1/B2 refusals; T3 red discarded, T4 moved head discarded)")
+    # I10 T8 (K10): `candidate --land` refuses before any call to GitHub or git (so it changes nothing).
+    err = io.StringIO()
+    with contextlib.redirect_stderr(err):
+        assert main_candidate(["--read", t, "--land", "1", "2"]) == 2
+        assert main_candidate(["--land", "1", "2"]) == 2
+    assert "parked" in err.getvalue(), err.getvalue()
+    print("integrate: candidate self-test passed (B1/B2 refusals; T3 red discarded, T4 moved head discarded; T8 --land refused)")
     return 0
+
+
+LAND_REFUSED: Final = ("candidate --land refused: the trial of two changes is parked (Tim, 21 December; "
+                       "doc/integration/PLAN.md section 7, doc/TASK-I10.md K10). The dry run (--read) still works.")
 
 
 CANDIDATE_EXIT: Final = {"landed": 0, "stopped": 1, "would-land": 3, "built": 4, "discarded": 5}
@@ -1056,7 +1186,7 @@ def main_candidate(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(prog="integrate.py candidate")
     ap.add_argument("--repo", default="trbarbour/cleap")
     ap.add_argument("--read", default=None, metavar="TIP", help="the tip whose combined diff was read: run it")
-    ap.add_argument("--land", action="store_true", help="land a green candidate (only once CLAUDE.md allows it)")
+    ap.add_argument("--land", action="store_true", help="refused: the trial is parked (I10 K10)")
     ap.add_argument("--log", default=None)
     ap.add_argument("--poll", type=float, default=60.0)
     ap.add_argument("prs", nargs=2, type=int)
@@ -1064,8 +1194,8 @@ def main_candidate(argv: list[str]) -> int:
         args = ap.parse_args(argv)
     except SystemExit as e:
         return 2 if e.code else 0
-    if args.land and args.read is None:
-        print("integrate: --land needs --read TIP", file=sys.stderr)
+    if args.land:
+        print(f"integrate: {LAND_REFUSED}", file=sys.stderr)
         return 2
     outcome, detail = candidate(args.repo, args.prs[0], args.prs[1], args.read, args.land, args.log, args.poll)
     print(f"integrate: candidate #{args.prs[0]} + #{args.prs[1]}: {outcome}: {detail}")
@@ -1112,6 +1242,7 @@ def main(argv: list[str]) -> int:
         print("integrate: a change is listed twice", file=sys.stderr)
         return 2
     for n in args.prs:
+        log_pairs(args.repo, n, args.log)
         outcome, detail = integrate(args.repo, n, args.dry_run, args.log, args.poll)
         if outcome == "stopped":
             print(f"integrate: stopped at PR {n}: {detail}", file=sys.stderr)
