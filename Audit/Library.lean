@@ -189,7 +189,6 @@ def generatorModules : List Entry := [
     (`Cleap.Meta.NegClaim, ""),
     (`Cleap.Meta.ParamEvidence, ""),
     (`Cleap.Meta.Plan, ""),
-    (`Cleap.Meta.Provider, "one provider for a derived lemma: `#logic_provider`, `#provider_check` (step E13.2)"),
     (`Cleap.Meta.Reason, "the reasons of a missing connection proof, shared by the connections (step P19.1)"),
     (`Cleap.Meta.Shape, ""),
     (`Cleap.Meta.Surface, ""),
@@ -279,7 +278,8 @@ def bridgeModules : List Entry := [
     (`Cleap.Bridge.Statement, ""),
     (`Cleap.Meta.PairEnvEmit, "the pair source emitter of step V9; imports the bridge; reusable since step G6.3"),
     (`Cleap.Meta.PairGen, "imports the bridge; not reachable from the root `Cleap`"),
-    (`Cleap.Meta.PairTarget, "imports the bridge; not reachable from the root `Cleap`")
+    (`Cleap.Meta.PairTarget, "imports the bridge; not reachable from the root `Cleap`"),
+    (`Cleap.Meta.Provider, "one provider for a derived lemma: `#logic_provider`, `#provider_check`, and the guard on the commands that use one (steps E13.2, E14.3); imports the pairing generator")
   ]
 
 /-- **The foundation** (step I9, Fable's ruling): `Cleap.Category`, which every library category may
