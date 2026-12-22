@@ -9,7 +9,8 @@ result `v` is in the graph of `q` at the public input `n₁ … nₖ` (the binde
 in its order), from the readable theorem recorded for `q` alone (`readRecord?`: `q.graph_iff` as
 `#logic_graph` generates it, or a theorem registered with `@[logic_graph_read q]`, whose shape the
 registration checks; a declaration that merely has the name `q.graph_iff` is not used): the existential of each shared choice is peeled
-into the disjunction of its two alternatives (`Cleap.Bridge.GraphRead.exists_choice_iff`), and the
+into the disjunction of its alternatives (`Cleap.Bridge.GraphRead.exists_choice_iff`, `exists_alt_iff`:
+one disjunct for each alternative that is a number, in the tree's shape; step G11.4), and the
 closed proposition left is decided by `decide`. It emits `q.name : selGraph … v` (a member) or
 `q.name : ¬ selGraph … v` (excluded), with the reason.
 
@@ -26,17 +27,26 @@ open Cleap.Meta.Messages (Report)
 /-- The command's name in messages. -/
 def decideCmd : Name := .mkSimple "#logic_graph_decide"
 
+/-- **The number of alternatives of a bound on a private binder** (Y7, step G11.4): `z = A` is one, a
+disjunction those of both sides, anything else is not a shared choice's bound. -/
+def altsCountF : Nat → Expr → Option Nat
+  | 0, _ => none
+  | n + 1, e =>
+    if e.isAppOfArity ``Or 2 then do
+      return (← altsCountF n e.appFn!.appArg!) + (← altsCountF n e.appArg!)
+    else if e.isAppOfArity ``Eq 3 then some 1 else none
+
 /-- **The private binders of a readable right side, as data** (Y7): for each existential, outermost
-first, its name and whether it is bounded by a shared choice (`(z = A ∨ z = B) ∧ _`). The walk goes
-through conjunctions and existentials only; fuel bounds it (E10's rule). -/
-def privatesF : Nat → Expr → MetaM (Except String (List (Name × Bool)))
+first, its name and, when it is bounded by a shared choice (`(z = A ∨ z = B ∨ …) ∧ _`), the number of
+alternatives. The walk goes through conjunctions and existentials only; fuel bounds it (E10's rule). -/
+def privatesF : Nat → Expr → MetaM (Except String (List (Name × Option Nat)))
   | 0, _ => return .error "a readable theorem too deep to read"
   | n + 1, e => do
     if e.isAppOfArity ``Exists 2 then
       let .lam z ty body bi := e.appArg! | return .ok []
       withLocalDecl z bi ty fun x => do
         let b := body.instantiate1 x
-        let bounded := b.isAppOfArity ``And 2 && b.appFn!.appArg!.isAppOfArity ``Or 2
+        let bounded := if b.isAppOfArity ``And 2 then altsCountF n b.appFn!.appArg! else none
         match ← privatesF n b with
         | .ok rest => return .ok ((z, bounded) :: rest)
         | .error err => return .error err
@@ -69,12 +79,15 @@ def runDecide (q : Name) (ins : Array Term) (v : Term) (nm : Name) : TermElabM R
   let privs ← match ← privatesF 100000 rhs with
     | .ok ps => pure ps
     | .error err => refuseG decideCmd m!"{err}"
-  if let some (z, _) := privs.find? (!·.2) then
+  if let some (z, _) := privs.find? (·.2.isNone) then
     refuseG decideCmd m!"the private unknown `{z.eraseMacroScopes}` of `{q}` ranges over all numbers \
       (it is not bounded by a shared choice): no finite case split decides the point"
   let lhsS ← Term.exprToSyntax lhs
-  let peel ← `(tactic| (simp only [Cleap.Bridge.GraphRead.exists_choice_iff]; decide))
-  let cases : Nat := 2 ^ privs.length
+  let peel ← `(tactic| (simp only [Cleap.Bridge.GraphRead.exists_choice_iff,
+    Cleap.Bridge.GraphRead.exists_alt_iff]; decide))
+  -- One case for each way to take one alternative of every shared choice.
+  let cases : Nat := (privs.map (·.2.getD 1)).foldl (· * ·) 1
+  let two := if privs.all (·.2 == some 2) then "two " else ""
   let zs := privs.map (·.1.eraseMacroScopes)
   let at_ := if ins.isEmpty then "" else " at the input"
   let tryClaim (stmt pf : Term) : TermElabM Bool := do
@@ -87,15 +100,15 @@ def runDecide (q : Name) (ins : Array Term) (v : Term) (nm : Name) : TermElabM R
       return false
   if ← tryClaim lhsS (← `(($giS $ins* $v).mpr (by $peel:tactic))) then
     let short := m!"{decideCmd} {q}: {name}: the result is in the graph{at_} \
-        (a witness among the {cases} decision(s) of the shared choice(s) {zs}, by `decide`)"
+        (a witness among the {cases} case(s) of the shared choice(s) {zs}, by `decide`)"
     return { short, long := m!"{decideCmd} {q}: {name}: member, from `{gi}`: each shared choice's existential \
-        peeled into its two alternatives (`exists_choice_iff`), the closed condition decided \
+        peeled into its {two}alternatives (`exists_choice_iff`), the closed condition decided \
         ({cases} case(s), choices {zs})\nadded: {[name]}" }
   if ← tryClaim (← `(¬ $lhsS)) (← `(fun h => absurd (($giS $ins* $v).mp h) (by $peel:tactic))) then
     let short := m!"{decideCmd} {q}: {name}: the result is not in the graph{at_}: \
-        excluded under each of the {cases} decision(s) of the shared choice(s) {zs} (by `decide`)"
+        excluded in each of the {cases} case(s) of the shared choice(s) {zs} (by `decide`)"
     return { short, long := m!"{decideCmd} {q}: {name}: excluded, from `{gi}`: each shared choice's existential \
-        peeled into its two alternatives (`exists_choice_iff`), the closed condition decided false \
+        peeled into its {two}alternatives (`exists_choice_iff`), the closed condition decided false \
         in every one of the {cases} case(s) (choices {zs})\nadded: {[name]}" }
   refuseG decideCmd m!"the point is not decided: after peeling the shared choices {zs}, the \
     condition of `{gi}` is not decided by `decide`"

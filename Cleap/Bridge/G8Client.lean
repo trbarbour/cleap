@@ -37,7 +37,7 @@ info: pqProj.sourceA: the answers of `Cleap.Bridge.G8Client.pqProj` are exactly 
 #guard_msgs in
 #logic_pair_source pqProj
 /--
-info: #logic_graph Cleap.Bridge.G8Client.pqProj: public input p : N × N; private unknowns: y
+info: #logic_graph Cleap.Bridge.G8Client.pqProj: public input p : N × N; private bindings: free y
 observation: the result, of type N × N
 pqProj.graph: the graph, relating each public input to the results it admits
 pqProj.graph_iff: at the input p₁, p₂, the result v is in the graph exactly when ∃ y, p₁ ≤ y ∧ v = Val.pair (Val.ofNat p₁) (Val.ofNat y) (the existential form: the private unknown is not the result, so it stays quantified)
@@ -71,7 +71,7 @@ info: pqSnd.sourceA: the answers of `Cleap.Bridge.G8Client.pqSnd` are exactly th
 #guard_msgs in
 #logic_pair_source pqSnd
 /--
-info: #logic_graph Cleap.Bridge.G8Client.pqSnd: public input p : N × N; private unknowns: y
+info: #logic_graph Cleap.Bridge.G8Client.pqSnd: public input p : N × N; private bindings: free y
 observation: the result, of type N × N
 pqSnd.graph: the graph, relating each public input to the results it admits
 pqSnd.graph_iff: at the input p₁, p₂, the result v is in the graph exactly when ∃ y, p₁ ≤ y ∧ v = Val.pair (Val.ofNat p₂) (Val.ofNat y) (the existential form: the private unknown is not the result, so it stays quantified)
@@ -106,7 +106,7 @@ info: mxB.sourceA: the answers of `Cleap.Bridge.G8Client.mxB` are exactly the ob
 #guard_msgs in
 #logic_pair_source mxB
 /--
-info: #logic_graph Cleap.Bridge.G8Client.mxB: public inputs p : N × N, x : N (in this order); private unknowns: y
+info: #logic_graph Cleap.Bridge.G8Client.mxB: public inputs p : N × N, x : N (in this order); private bindings: free y
 observation: the result, of type N × N
 mxB.graph: the graph, relating each public input to the results it admits
 mxB.graph_iff: at the input p₁, p₂, x, the result v is in the graph exactly when ∃ y, x + p₁ ≤ y ∧ v = Val.pair (Val.ofNat p₁) (Val.ofNat y) (the existential form: the private unknown is not the result, so it stays quantified)
@@ -140,7 +140,7 @@ info: pqSwap.sourceA: the answers of `Cleap.Bridge.G8Client.pqSwap` are exactly 
 #guard_msgs in
 #logic_pair_source pqSwap
 /--
-info: #logic_graph Cleap.Bridge.G8Client.pqSwap: public input p : N × N; private unknowns: none
+info: #logic_graph Cleap.Bridge.G8Client.pqSwap: public input p : N × N; private bindings: none
 observation: the result, of type N × N
 pqSwap.graph: the graph, relating each public input to the results it admits
 pqSwap.graph_iff: at the input (k, j), the result v is in the graph exactly when 1 ≤ k ∧ v = Val.pair (Val.ofNat j) (Val.ofNat k)
@@ -186,7 +186,7 @@ info: two.sourceA: the answers of `Cleap.Bridge.G8Client.two` are exactly the ob
 #guard_msgs in
 #logic_pair_source two
 /--
-info: #logic_graph Cleap.Bridge.G8Client.two: public input p : N × N; private unknowns: y, z
+info: #logic_graph Cleap.Bridge.G8Client.two: public input p : N × N; private bindings: free y, z
 observation: the result, of type N × N
 two.graph: the graph, relating each public input to the results it admits
 two.graph_iff: at the input p₁, p₂, the result v is in the graph exactly when ∃ y z, p₁ ≤ y + z ∧ v = Val.pair (Val.ofNat y) (Val.ofNat z) (nested existentials in binding order, one per private binder: y, z; step G9.1)

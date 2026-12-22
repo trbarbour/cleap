@@ -105,6 +105,7 @@ import Cleap.Bridge.ExtractTests
 import Cleap.Bridge.FirstPage
 import Cleap.Bridge.G10Choice
 import Cleap.Bridge.G11Closed
+import Cleap.Bridge.G11Tree
 import Cleap.Bridge.G1Mutant
 import Cleap.Bridge.G1Query
 import Cleap.Bridge.G1Scratch

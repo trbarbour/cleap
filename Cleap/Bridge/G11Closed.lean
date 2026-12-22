@@ -41,7 +41,7 @@ info: closedZ.source: the answers of `Cleap.Bridge.G11Closed.closedZ` are exactl
 #logic_pair_source closedZ
 
 /--
-info: #logic_graph Cleap.Bridge.G11Closed.closedZ: no public input; private unknowns: none; shared choices: z (step G10)
+info: #logic_graph Cleap.Bridge.G11Closed.closedZ: no public input; private bindings: choice z (1 root)
 observation: the result, of type N × N
 closedZ.graph: the graph, the results the query admits
 closedZ.graph_iff: the result v is in the graph exactly when ∃ z, (z = 0 ∨ z = 1) ∧ v = Val.pair (Val.ofNat z) (Val.ofNat z) (nested existentials in binding order, one per private binder: z; step G9.1)
@@ -106,25 +106,25 @@ info: logic_correct% Cleap.Bridge.G11Closed.closedZ: correctness for the reader'
 example := logic_correct% closedZ
 
 /--
-info: #logic_graph_decide Cleap.Bridge.G11Closed.closedZ: Cleap.Bridge.G11Closed.closedZ.has00: the result is in the graph (a witness among the 2 decision(s) of the shared choice(s) [z], by `decide`)
+info: #logic_graph_decide Cleap.Bridge.G11Closed.closedZ: Cleap.Bridge.G11Closed.closedZ.has00: the result is in the graph (a witness among the 2 case(s) of the shared choice(s) [z], by `decide`)
 -/
 #guard_msgs in
 #logic_graph_decide closedZ [] (.pair (.ofNat 0) (.ofNat 0)) as has00
 
 /--
-info: #logic_graph_decide Cleap.Bridge.G11Closed.closedZ: Cleap.Bridge.G11Closed.closedZ.has11: the result is in the graph (a witness among the 2 decision(s) of the shared choice(s) [z], by `decide`)
+info: #logic_graph_decide Cleap.Bridge.G11Closed.closedZ: Cleap.Bridge.G11Closed.closedZ.has11: the result is in the graph (a witness among the 2 case(s) of the shared choice(s) [z], by `decide`)
 -/
 #guard_msgs in
 #logic_graph_decide closedZ [] (.pair (.ofNat 1) (.ofNat 1)) as has11
 
 /--
-info: #logic_graph_decide Cleap.Bridge.G11Closed.closedZ: Cleap.Bridge.G11Closed.closedZ.no01: the result is not in the graph: excluded under each of the 2 decision(s) of the shared choice(s) [z] (by `decide`)
+info: #logic_graph_decide Cleap.Bridge.G11Closed.closedZ: Cleap.Bridge.G11Closed.closedZ.no01: the result is not in the graph: excluded in each of the 2 case(s) of the shared choice(s) [z] (by `decide`)
 -/
 #guard_msgs in
 #logic_graph_decide closedZ [] (.pair (.ofNat 0) (.ofNat 1)) as no01
 
 /--
-info: #logic_graph_decide Cleap.Bridge.G11Closed.closedZ: Cleap.Bridge.G11Closed.closedZ.no10: the result is not in the graph: excluded under each of the 2 decision(s) of the shared choice(s) [z] (by `decide`)
+info: #logic_graph_decide Cleap.Bridge.G11Closed.closedZ: Cleap.Bridge.G11Closed.closedZ.no10: the result is not in the graph: excluded in each of the 2 case(s) of the shared choice(s) [z] (by `decide`)
 -/
 #guard_msgs in
 #logic_graph_decide closedZ [] (.pair (.ofNat 1) (.ofNat 0)) as no10
@@ -167,7 +167,7 @@ theorem closedZ_obs (v : Val (.pair .nat .nat)) (h : Obs (source% closedZ) v) :
   let a : N := N.zero <|> N.succ N.zero; let b : N := N.zero <|> N.succ N.zero; (a, b)
 
 /--
-info: #logic_graph Cleap.Bridge.G11Closed.closedInd: no public input; private unknowns: none; shared choices: a, b (step G10)
+info: #logic_graph Cleap.Bridge.G11Closed.closedInd: no public input; private bindings: choices a, b (2 roots)
 observation: the result, of type N × N
 closedInd.graph: the graph, the results the query admits
 closedInd.graph_iff: the result v is in the graph exactly when ∃ a, (a = 0 ∨ a = 1) ∧ ∃ b, (b = 0 ∨ b = 1) ∧ v = Val.pair (Val.ofNat a) (Val.ofNat b) (nested existentials in binding order, one per private binder: a, b; step G9.1)
@@ -181,14 +181,14 @@ theorem closedInd_four (a b : Nat) (ha : a = 0 ∨ a = 1) (hb : b = 0 ∨ b = 1)
   (closedInd.graph_iff _).mpr ⟨a, ha, b, hb, rfl⟩
 
 /--
-info: #logic_graph_decide Cleap.Bridge.G11Closed.closedInd: Cleap.Bridge.G11Closed.closedInd.has01: the result is in the graph (a witness among the 4 decision(s) of the shared choice(s) [a,
+info: #logic_graph_decide Cleap.Bridge.G11Closed.closedInd: Cleap.Bridge.G11Closed.closedInd.has01: the result is in the graph (a witness among the 4 case(s) of the shared choice(s) [a,
  b], by `decide`)
 -/
 #guard_msgs in
 #logic_graph_decide closedInd [] (.pair (.ofNat 0) (.ofNat 1)) as has01
 
 /--
-info: #logic_graph_decide Cleap.Bridge.G11Closed.closedInd: Cleap.Bridge.G11Closed.closedInd.has10: the result is in the graph (a witness among the 4 decision(s) of the shared choice(s) [a,
+info: #logic_graph_decide Cleap.Bridge.G11Closed.closedInd: Cleap.Bridge.G11Closed.closedInd.has10: the result is in the graph (a witness among the 4 case(s) of the shared choice(s) [a,
  b], by `decide`)
 -/
 #guard_msgs in
@@ -239,7 +239,7 @@ info: partialZ.source: the answers of `Cleap.Bridge.G11Closed.partialZ` are exac
 #logic_pair_source partialZ
 
 /--
-info: #logic_graph Cleap.Bridge.G11Closed.partialZ: no public input; private unknowns: none; shared choices: z (step G10)
+info: #logic_graph Cleap.Bridge.G11Closed.partialZ: no public input; private bindings: choice z (1 root)
 observation: the result, of type N × N
 partialZ.graph: the graph, the results the query admits
 partialZ.graph: the joint form (no arithmetic restatement: a result that is not built from the inputs (`failed`)); the claims are stated over it
@@ -275,7 +275,7 @@ nothing either. -/
   (z, z)
 
 /--
-info: #logic_graph Cleap.Bridge.G11Closed.unusedFail: no public input; private unknowns: none; shared choices: z (step G10)
+info: #logic_graph Cleap.Bridge.G11Closed.unusedFail: no public input; private bindings: deterministic _y; choice z (1 root)
 observation: the result, of type N × N
 unusedFail.graph: the graph, the results the query admits
 unusedFail.graph_iff: the result v is in the graph exactly when ∃ z, (z = 0 ∨ z = 1) ∧ v = Val.pair (Val.ofNat z) (Val.ofNat z) (nested existentials in binding order, one per private binder: z; step G9.1)
@@ -290,7 +290,7 @@ unusedFail.graph_iff: the result v is in the graph exactly when ∃ z, (z = 0 �
   let x : N := free; let z : N := x <|> N.succ x; z
 
 /--
-info: #logic_graph Cleap.Bridge.G11Closed.numZ: public input x : N; private unknowns: none; shared choices: z (step G10)
+info: #logic_graph Cleap.Bridge.G11Closed.numZ: public input x : N; private bindings: choice z (1 root)
 observation: the result, of type N
 numZ.graph: the graph, relating each public input to the results it admits
 numZ.graph_iff: at the input x, the result v is in the graph exactly when ∃ z, (z = x ∨ z = x + 1) ∧ v = Val.ofNat z (nested existentials in binding order, one per private binder: z; step G9.1)
@@ -322,13 +322,13 @@ info: #logic_graph_covers Cleap.Bridge.G11Closed.numZ at `Cleap.Bridge.defaultSc
 #logic_graph_covers numZ
 
 /--
-info: #logic_graph_decide Cleap.Bridge.G11Closed.numZ: Cleap.Bridge.G11Closed.numZ.has4: the result is in the graph at the input (a witness among the 2 decision(s) of the shared choice(s) [z], by `decide`)
+info: #logic_graph_decide Cleap.Bridge.G11Closed.numZ: Cleap.Bridge.G11Closed.numZ.has4: the result is in the graph at the input (a witness among the 2 case(s) of the shared choice(s) [z], by `decide`)
 -/
 #guard_msgs in
 #logic_graph_decide numZ [3] (.ofNat 4) as has4
 
 /--
-info: #logic_graph_decide Cleap.Bridge.G11Closed.numZ: Cleap.Bridge.G11Closed.numZ.no5: the result is not in the graph at the input: excluded under each of the 2 decision(s) of the shared choice(s) [z] (by `decide`)
+info: #logic_graph_decide Cleap.Bridge.G11Closed.numZ: Cleap.Bridge.G11Closed.numZ.no5: the result is not in the graph at the input: excluded in each of the 2 case(s) of the shared choice(s) [z] (by `decide`)
 -/
 #guard_msgs in
 #logic_graph_decide numZ [3] (.ofNat 5) as no5
@@ -338,7 +338,7 @@ info: #logic_graph_decide Cleap.Bridge.G11Closed.numZ: Cleap.Bridge.G11Closed.nu
   let x : N := free; let z : N := x <|> N.succ x; atom!(x ≤ 3) &> z
 
 /--
-info: #logic_graph Cleap.Bridge.G11Closed.numG: public input x : N; private unknowns: none; shared choices: z (step G10)
+info: #logic_graph Cleap.Bridge.G11Closed.numG: public input x : N; private bindings: choice z (1 root)
 observation: the result, of type N
 numG.graph: the graph, relating each public input to the results it admits
 numG.graph_iff: at the input x, the result v is in the graph exactly when ∃ z, (z = x ∨ z = x + 1) ∧ x ≤ 3 ∧ v = Val.ofNat z (nested existentials in binding order, one per private binder: z; step G9.1)
@@ -351,7 +351,7 @@ numG.graph_iff: at the input x, the result v is in the graph exactly when ∃ z,
   let z : N := N.zero <|> N.succ N.zero; z
 
 /--
-info: #logic_graph Cleap.Bridge.G11Closed.closedN: no public input; private unknowns: none; shared choices: z (step G10)
+info: #logic_graph Cleap.Bridge.G11Closed.closedN: no public input; private bindings: choice z (1 root)
 observation: the result, of type N
 closedN.graph: the graph, the results the query admits
 closedN.graph_iff: the result v is in the graph exactly when ∃ z, (z = 0 ∨ z = 1) ∧ v = Val.ofNat z (nested existentials in binding order, one per private binder: z; step G9.1)
@@ -386,7 +386,7 @@ info: closedN.coversAt : ∀ (v : Val Source.Ty.nat),
 #check @closedN.coversAt
 
 /--
-info: #logic_graph_decide Cleap.Bridge.G11Closed.closedN: Cleap.Bridge.G11Closed.closedN.no2: the result is not in the graph: excluded under each of the 2 decision(s) of the shared choice(s) [z] (by `decide`)
+info: #logic_graph_decide Cleap.Bridge.G11Closed.closedN: Cleap.Bridge.G11Closed.closedN.no2: the result is not in the graph: excluded in each of the 2 case(s) of the shared choice(s) [z] (by `decide`)
 -/
 #guard_msgs in
 #logic_graph_decide closedN [] (.ofNat 2) as no2
@@ -407,7 +407,7 @@ info: #logic_derive_claims Cleap.Bridge.G11Closed.closedN:
   let z : N := N.zero <|> N.succ N.zero; let y : N := free; (z, y)
 
 /--
-info: #logic_graph Cleap.Bridge.G11Closed.zy: no public input; private unknowns: none; shared choices: z (step G10)
+info: #logic_graph Cleap.Bridge.G11Closed.zy: no public input; private bindings: free y; choice z (1 root)
 observation: the result, of type N × N
 zy.graph: the graph, the results the query admits
 zy.graph_iff: the result v is in the graph exactly when ∃ z, (z = 0 ∨ z = 1) ∧ ∃ y, v = Val.pair (Val.ofNat z) (Val.ofNat y) (nested existentials in binding order, one per private binder: z, y; step G9.1)
@@ -458,7 +458,7 @@ theorem zy_not (n : Nat) : ¬ selGraph zy.sel zy.body () ((Val.ofNat 2).pair (Va
   let x : N := free; (x, x)
 
 /--
-info: #logic_graph Cleap.Bridge.G11Closed.pubNoGuard: public input x : N; private unknowns: none
+info: #logic_graph Cleap.Bridge.G11Closed.pubNoGuard: public input x : N; private bindings: none
 observation: the result, of type N × N
 pubNoGuard.graph: the graph, relating each public input to the results it admits
 pubNoGuard.graph_iff: at the input x, the result v is in the graph exactly when v = Val.pair (Val.ofNat x) (Val.ofNat x)

@@ -38,7 +38,7 @@ open Cleap.Std (N)
 @[logic] def ms : N := let x : N := free; let y : N := free; atom!(x ≤ y) &> atom!(y ≤ 3) &> y
 
 /--
-info: #logic_graph Cleap.Bridge.U2Tests.ms: public input x : N; private unknowns: y
+info: #logic_graph Cleap.Bridge.U2Tests.ms: public input x : N; private bindings: free y
 observation: the result, of type N
 ms.graph: the graph, relating each public input to the results it admits
 ms.graph_iff: at the input x, the number v is in the graph exactly when x ≤ v ∧ v ≤ 3 (on numbers: the private unknown is the result, removed by the one-point rule)
@@ -118,7 +118,7 @@ set_option linter.unusedVariables false in
 @[logic] def onlyPriv : N := let x : N := free; let y : N := free; y
 
 /--
-info: #logic_graph Cleap.Bridge.U2Tests.onlyPriv: public input x : N; private unknowns: y
+info: #logic_graph Cleap.Bridge.U2Tests.onlyPriv: public input x : N; private bindings: free y
 observation: the result, of type N
 onlyPriv.graph: the graph, relating each public input to the results it admits
 onlyPriv.graph_iff: at the input x, the number v is in the graph exactly when True (on numbers: the private unknown is the result, removed by the one-point rule)
@@ -134,7 +134,7 @@ example : type_of% @onlyPriv.graph_iff = ∀ (x v : Nat),
   let x : N := free; let y : N := free; let z : N := free; atom!(x ≤ y + z) &> y
 
 /--
-info: #logic_graph Cleap.Bridge.U2Tests.twoPriv: public input x : N; private unknowns: y, z
+info: #logic_graph Cleap.Bridge.U2Tests.twoPriv: public input x : N; private bindings: free y, z
 observation: the result, of type N
 twoPriv.graph: the graph, relating each public input to the results it admits
 Cleap.Bridge.U2Tests.twoPriv.graph_iff: not generated: the body is not a guard of atoms over the public input with a result built from it (two private unknowns (out of scope: one at most)); the claims stay over the source term
@@ -147,7 +147,7 @@ Cleap.Bridge.U2Tests.twoPriv.graph_iff: not generated: the body is not a guard o
 @[logic] def numRes : N := let x : N := free; atom!(x ≤ 5) &> N.succ (N.succ (N.succ N.zero))
 
 /--
-info: #logic_graph Cleap.Bridge.U2Tests.numRes: public input x : N; private unknowns: none
+info: #logic_graph Cleap.Bridge.U2Tests.numRes: public input x : N; private bindings: none
 observation: the result, of type N
 numRes.graph: the graph, relating each public input to the results it admits
 numRes.graph_iff: at the input x, the result v is in the graph exactly when x ≤ 5 ∧ v = Val.ofNat 3
@@ -183,7 +183,7 @@ existential form is still `twoCoef`'s, below). -/
 @[logic] def succPriv : N := let x : N := free; let y : N := free; atom!(x ≤ y) &> N.succ y
 
 /--
-info: #logic_graph Cleap.Bridge.U2Tests.succPriv: public input x : N; private unknowns: y
+info: #logic_graph Cleap.Bridge.U2Tests.succPriv: public input x : N; private bindings: free y
 observation: the result, of type N
 succPriv.graph: the graph, relating each public input to the results it admits
 succPriv.graph_iff: at the input x, the number v is in the graph exactly when 1 ≤ v ∧ x ≤ v - 1 (on numbers: the result is the private unknown plus 1, removed by the shift law; the lower bound 1 ≤ v is part of the graph)
@@ -227,7 +227,7 @@ example : Derives (PEnv.cons (PD.bot : PD .nat) .nil).enc (.succ (.var .here) : 
 @[logic] def bindGuard : N := let x : N := free; let z : N := (atom!(x ≤ 2) &> x); N.succ z
 
 /--
-info: #logic_graph Cleap.Bridge.U2Tests.bindGuard: public input x : N; private unknowns: none
+info: #logic_graph Cleap.Bridge.U2Tests.bindGuard: public input x : N; private bindings: other z
 observation: the result, of type N
 bindGuard.graph: the graph, relating each public input to the results it admits
 Cleap.Bridge.U2Tests.bindGuard.graph_iff: not generated: the body is not a guard of atoms over the public input with a result built from it (a local binding of something that is not a value of the inputs (a result that is not built from the inputs (`guard`))); the claims stay over the source term
@@ -256,7 +256,7 @@ theorem no_free_dev : ¬ ∃ d : PD .nat, ∀ v, numGraph leU2.body 2 v ↔ (Tot
   let x : N := free; let y : N := free; atom!(x ≤ 2 * y) &> atom!(3 * y ≤ x + 6) &> x
 
 /--
-info: #logic_graph Cleap.Bridge.U2Tests.twoCoef: public input x : N; private unknowns: y
+info: #logic_graph Cleap.Bridge.U2Tests.twoCoef: public input x : N; private bindings: free y
 observation: the result, of type N
 twoCoef.graph: the graph, relating each public input to the results it admits
 twoCoef.graph_iff: at the input x, the result v is in the graph exactly when ∃ y, x ≤ 2 * y ∧ 3 * y ≤ x + 6 ∧ v = Val.ofNat x (the existential form: the private unknown is not the result, so it stays quantified)
@@ -269,7 +269,7 @@ twoCoef.graph_iff: at the input x, the result v is in the graph exactly when ∃
 @[logic] def withChoice : N := let x : N := free; (atom!(x ≤ 0) &> x) <|> (atom!(x = 1) &> x)
 
 /--
-info: #logic_graph Cleap.Bridge.U2Tests.withChoice: public input x : N; private unknowns: none
+info: #logic_graph Cleap.Bridge.U2Tests.withChoice: public input x : N; private bindings: none
 observation: the result, of type N
 withChoice.graph: the graph, relating each public input to the results it admits
 Cleap.Bridge.U2Tests.withChoice.graph_iff: not generated: the body is not a guard of atoms over the public input with a result built from it (a result that is not built from the inputs (`choice`)); the claims stay over the source term
@@ -304,7 +304,7 @@ info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: the injected
 #e8_rollback command Cleap.Bridge.GraphGenPair.elabLogicGraph in
 #logic_graph regM public x
 /--
-info: #logic_graph Cleap.Bridge.U2Tests.regM: public input x : N; private unknowns: y
+info: #logic_graph Cleap.Bridge.U2Tests.regM: public input x : N; private bindings: free y
 observation: the result, of type N
 regM.graph: the graph, relating each public input to the results it admits
 regM.graph_iff: at the input x, the number v is in the graph exactly when x ≤ v ∧ v ≤ 4 (on numbers: the private unknown is the result, removed by the one-point rule)

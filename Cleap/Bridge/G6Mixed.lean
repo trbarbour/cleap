@@ -57,7 +57,7 @@ info: mx.sourceA: the answers of `Cleap.Bridge.G6Mixed.mx` are exactly the obser
 #guard_msgs in
 #logic_pair_source mx
 /--
-info: #logic_graph Cleap.Bridge.G6Mixed.mx: public inputs p : N × N, x : N (in this order); private unknowns: none
+info: #logic_graph Cleap.Bridge.G6Mixed.mx: public inputs p : N × N, x : N (in this order); private bindings: none
 observation: the result, of type N × N
 mx.graph: the graph, relating each public input to the results it admits
 mx.graph_iff: at the input p₁, p₂, x, the result v is in the graph exactly when x ≤ p₁ ∧ v = Val.pair (Val.ofNat p₁) (Val.ofNat p₂)

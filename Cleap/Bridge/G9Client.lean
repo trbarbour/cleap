@@ -38,7 +38,7 @@ info: succ2.sourceA: the answers of `Cleap.Bridge.G9Client.succ2` are exactly th
 #guard_msgs in
 #logic_pair_source succ2
 /--
-info: #logic_graph Cleap.Bridge.G9Client.succ2: public input p : N × N; private unknowns: y
+info: #logic_graph Cleap.Bridge.G9Client.succ2: public input p : N × N; private bindings: free y; deterministic z
 observation: the result, of type N × N
 succ2.graph: the graph, relating each public input to the results it admits
 succ2.graph_iff: at the input p₁, p₂, the result v is in the graph exactly when ∃ y, p₁ ≤ y ∧ v = Val.pair (Val.ofNat y) (Val.ofNat (y + 1)) (the existential form: the private unknown is not the result, so it stays quantified)
@@ -77,7 +77,7 @@ info: unread.sourceA: the answers of `Cleap.Bridge.G9Client.unread` are exactly 
 #guard_msgs in
 #logic_pair_source unread
 /--
-info: #logic_graph Cleap.Bridge.G9Client.unread: public input p : N × N; private unknowns: y
+info: #logic_graph Cleap.Bridge.G9Client.unread: public input p : N × N; private bindings: free y; deterministic z
 observation: the result, of type N × N
 unread.graph: the graph, relating each public input to the results it admits
 unread.graph_iff: at the input p₁, p₂, the result v is in the graph exactly when ∃ y, p₁ ≤ y ∧ v = Val.pair (Val.ofNat y) (Val.ofNat y) (the existential form: the private unknown is not the result, so it stays quantified)
@@ -116,7 +116,7 @@ info: three.sourceA: the answers of `Cleap.Bridge.G9Client.three` are exactly th
 #guard_msgs in
 #logic_pair_source three
 /--
-info: #logic_graph Cleap.Bridge.G9Client.three: public input p : N × N; private unknowns: a, b, c
+info: #logic_graph Cleap.Bridge.G9Client.three: public input p : N × N; private bindings: free a, b, c
 observation: the result, of type N × N
 three.graph: the graph, relating each public input to the results it admits
 three.graph_iff: at the input p₁, p₂, the result v is in the graph exactly when ∃ a b c, p₁ ≤ a + (b + c) ∧ v = Val.pair (Val.ofNat a) (Val.ofNat b) (nested existentials in binding order, one per private binder: a, b, c; step G9.1)
