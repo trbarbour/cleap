@@ -473,7 +473,10 @@ SUMMARY_STATE: Final = re.compile(r"<!-- codex-review-state:v1 (.*?) -->", re.S)
 def codex_summary(body: str) -> tuple[str, bool] | None:
     """Codex's newer form: one summary comment, edited in place, whose state names the commit its last completed
     code review was on and whether that review had any finding. (commit, clean), or None when the comment holds
-    no completed review. A review on a pull request's opening posts no receipt, only this state and a reaction."""
+    no completed review. A review on a pull request's opening posts no receipt, only this state and a reaction.
+    On 22 December `has_any_findings` stayed true after a clean review of a later commit, all threads being resolved (PR
+    308, twice; not so on earlier changes). With `has_unresolved_findings` false such a state is no verdict, neither
+    way: None, so that only a receipt that says so makes the review clean, and a review with findings still counts."""
     m = SUMMARY_STATE.search(body)
     if m is None:
         return None
@@ -483,6 +486,8 @@ def codex_summary(body: str) -> tuple[str, bool] | None:
         return None
     sha, any_findings = state.get("commit_sha"), state.get("has_any_findings")
     if state.get("status") != "completed" or not isinstance(sha, str) or not isinstance(any_findings, bool):
+        return None
+    if any_findings and state.get("has_unresolved_findings") is False:
         return None
     return sha, not any_findings
 
@@ -1930,12 +1935,14 @@ def self_test_candidate() -> int:
         assert isinstance(decide_candidate(replace(ok, codex_clean=codex)), Discard)
     # Codex's summary state (the newer form): completed and clean, a finding, still running, malformed.
     st = ('<!-- codex-review-state:v1 &#123;"code_review":&#123;"commit_sha":"%s","has_any_findings":%s,'
-          '"has_unresolved_findings":false,"status":"%s"&#125;&#125; -->')
-    assert codex_summary(st % ("a" * 40, "false", "completed")) == ("a" * 40, True)
-    assert codex_summary((st % ("a" * 40, "false", "completed")).replace("&#123;", "{").replace("&#125;", "}")) \
+          '"has_unresolved_findings":%s,"status":"%s"&#125;&#125; -->')
+    assert codex_summary(st % ("a" * 40, "false", "false", "completed")) == ("a" * 40, True)
+    assert codex_summary((st % ("a" * 40, "false", "false", "completed")).replace("&#123;", "{").replace("&#125;", "}")) \
         == ("a" * 40, True)
-    assert codex_summary(st % ("a" * 40, "true", "completed")) == ("a" * 40, False)
-    assert codex_summary(st % ("a" * 40, "null", "running")) is None
+    for unresolved in ("true", "null"):
+        assert codex_summary(st % ("a" * 40, "true", unresolved, "completed")) == ("a" * 40, False)
+    assert codex_summary(st % ("a" * 40, "true", "false", "completed")) is None   # no verdict: the receipts decide
+    assert codex_summary(st % ("a" * 40, "null", "null", "running")) is None
     assert codex_summary("<!-- codex-review-state:v1 {not json} -->") is None
     # I10 K10: a logged pair is judged on the tree that holds both changes, where one may import what the other
     # touches though neither does on main; two changes that conflict are refused for that.

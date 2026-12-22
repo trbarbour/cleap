@@ -74,6 +74,8 @@ The files listed before and after are the same 21 (`test-checks.sh --list`, name
 - **`--ready` lands only the changes it is given,** but counts every open ready change when it looks for overtakes. So a change under a hold can't land by itself, and leaving one out isn't silent.
 - **Superseded runs (K9):** `integrate.py cancel-superseded PR`, by hand. Nothing cancels automatically.
 
+- **Codex's summary comment.** On PR 308 its field `has_any_findings` stayed true after two clean reviews of the last commit, with every thread resolved; on earlier changes it went back to false. The queue took it for a finding and stopped. Such a state is now no verdict at all: the review is clean only by an explicit receipt that names the commit.
+
 ## 7. For Tim
 
 Nothing yet. K8 (may a refresh restore a shadow's store?) will be asked with the figures of section 5.
