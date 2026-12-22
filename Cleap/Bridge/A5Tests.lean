@@ -31,7 +31,7 @@ The checked-in copy of the inventory: `#logic_rule_inventory` checks the rows ag
 constructors of `CertX` and `ValCert`, then prints the table; this `#guard_msgs` compares it. -/
 
 /--
-info: #logic_rule_inventory: 21 rules over 15 constructors of CertX and 5 of ValCert, each constructor covered
+info: #logic_rule_inventory: 22 rules over 15 constructors of CertX and 6 of ValCert, each constructor covered
 | Rule | Applies | Printed tree | Demand | Change of evidence | Exactness | Answers |
 | --- | --- | --- | --- | --- | --- | --- |
 | guardAtom | anywhere | guardAtom | `atom &> e`, the atom false at the environment (an outer operand that doesn't decode counts as false) | leaf: a false guard atom, so `atom &> e` has no output | exact at every input | no result |
@@ -55,6 +55,7 @@ info: #logic_rule_inventory: 21 rules over 15 constructors of CertX and 5 of Val
 | fibreCover | the output, for one requested value | fibreCover(guard, …) | `let a := free; let b := free; guards; R` where R is a sum that reads each of a and b once, beside public numbers and a constant, and at most two pieces of the line of preimages, each failing one guard throughout, cover it (`coverOk`) | leaf: every pair of numbers with that sum fails a guard, so the value is not an output | exact at every input | this value |
 | valueClash | the output, for one requested value | valueClash(guard, numbers) | two or more private numbers first, then guards, then a sum that reads exactly one of them: the value fixes it, and raising the others from zero reaches a guard that nothing can raise (`LeastPoint.clashAt?`) | leaf: with that number every choice of the others fails a guard, so the value is not an output | exact at every input | this value |
 | guardsClash | the guards together | guardsClash(guard, numbers) | private numbers first, then guards: raising from zero only what the guards that push up at most one unknown force up reaches a guard that nothing can raise (`LeastPoint.clash?`, in a fixed number of steps) | leaf: every solution has at least the numbers reached, where that guard fails for good, so there is no output | exact at every input | no result |
+| alternatives | the output, for one requested value | alternatives(certificate, …) | a term with choices: each of its alternatives (`Alts.lines`: the choices decided along a path, a shared choice once) is a guarded result without choices, and one of the other value rules applies to it | one certificate for each alternative, in order: no alternative gives the value, so it is not an output | exact at every input | this value |
 
 A disabled root beneath an enabled one (A4Tests, u2_cases): the query cs is `let x := free; let y := free; match y with | zero => atom!(1 ≤ x) &> x | succ w => atom!(w ≤ x) &> failed` and its table enables guardAtom, letFree, letCases and valueGuard. At x = 0 the absence request is certified by letCases(zero: caseZero(guardAtom), succ: caseSucc(guardBody(fail))). Its root letCases is enabled; caseZero, caseSucc, guardBody and fail are not, and appear below it. A table selects the root of the certificate; subproofs come from the fixed library, and the reply names the library rules used below the root that the table does not enable.
 -/

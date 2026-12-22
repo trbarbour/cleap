@@ -1,6 +1,7 @@
 import Cleap.Bridge.NegReply
 import Cleap.Bridge.Binder
 import Cleap.Bridge.AbsSearch
+import Cleap.Bridge.M7Alts
 
 /-!
 # Cleap.Bridge.NegTable: a declared rule table, and the reply computed from a request and one run (steps R1, R2, R3)
@@ -1159,10 +1160,13 @@ theorem Reaches.derives {us : List Nat} {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : T
   | case3 => exact False.elim
 
 /-- **A member of a value's preimages** (step M6.1, X1): the private unknowns as numbers, with the
-derivation of the value there. Evidence that the value is a result. -/
+derivation of the value there. Evidence that the value is a result. For a term with choices, also the path
+of the alternative that gives it (step M7.3, X11; `Alts.alts`), with the same derivation there. -/
 structure Member {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) (v : Val a) where
   unknowns : List Nat
   reach : Reaches unknowns ρ e v
+  path : List Bool := []
+  along : path = [] ∨ ∃ p ∈ Cleap.Bridge.Alts.alts e, p.1 = path ∧ Reaches unknowns ρ p.2 v := by exact .inl rfl
 
 /-- **A source of members** for a body: at each input and value, a member or nothing. Nothing says
 nothing about the value. -/
