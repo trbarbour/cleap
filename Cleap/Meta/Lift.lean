@@ -1059,7 +1059,7 @@ partial def liftTree (ctx : BodyCtx) (t : CaseTree) : LiftM Term := do
 discriminant was bound once with `let` where its `match` is (`CaseTree.bindDiscr`, D27). -/
 partial def closureMatcher (ctx : BodyCtx) (t : CaseTree) : LiftM Term := do
   let .node _ x _ _ := t | throwError "lift: closureMatcher on a leaf"
-  let (mtree, cls) ← splitTree #[x] #[] t
+  let (mtree, cls) ← splitMatcher x t
   let some e0 := (leavesOf t)[0]? | throwError "lift: empty tree"
   let resTy ← inCtx (inferType e0)
   let name ← freshUnitName ctx.baseName "M"
