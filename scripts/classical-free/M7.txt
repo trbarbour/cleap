@@ -1,0 +1,5 @@
+# Step M7 (doc/TASK-M7.md): one repeated unknown, and the least solution of coupled guards.
+Cleap/Bridge/M7One.lean
+Cleap/Bridge/M7Least.lean
+Cleap/Bridge/M7Fixed.lean
+Cleap/Bridge/M7Any.lean

@@ -1115,6 +1115,8 @@ guard relates (`Cleap.Bridge.WitnessLaw.law`). -/
 inductive SelectionLaw where
   | oneUnknown
   | twoUnknowns
+  /-- The least numbers that satisfy the guards (step M7.2), outermost binder first. -/
+  | leastNumbers (unknowns : List Nat)
   deriving DecidableEq, Repr
 
 /-- Where a positive reply's witness came from (Q5; step R4, S9): supplied with the request, or
@@ -1656,13 +1658,17 @@ instance : HasStatus (Explained ck q tbl req) (Status L.Cert L.Root) where
 def libraryUses (L : RuleLib) (names : List L.Root) (c : L.Cert) : List L.Root :=
   ((L.roots c).drop 1).filter (· ∉ names) |>.eraseDups
 
-/-- The text of private unknowns with their numbers, by the names given (outermost binder first). -/
-def unknownsText (names : List String) (us : List Nat) : String :=
+/-- Private unknowns with their numbers, by the names given (outermost binder first). -/
+def numbersText (names : List String) (us : List Nat) : String :=
   let one (p : Nat × Nat) : String := s!"{names[p.2]?.getD s!"unknown {p.2 + 1}"} = {p.1}"
   match (us.zipIdx.map one).reverse with
-  | [] => ""
-  | [x] => s!", with {x}"
-  | x :: xs => s!", with {", ".intercalate xs.reverse} and {x}"
+  | [] => "no private unknown"
+  | [x] => x
+  | x :: xs => s!"{", ".intercalate xs.reverse} and {x}"
+
+/-- The text of a member's private unknowns, nothing where there are none. -/
+def unknownsText (names : List String) (us : List Nat) : String :=
+  if us.isEmpty then "" else s!", with {numbersText names us}"
 
 /-- **The text of a status** (B9: a certified reply is worded from its scheme's scope; B3: library
 rules used in a subproof are named; step M6.4, X5: a member is worded by its unknowns, named by
@@ -1922,8 +1928,8 @@ where
 
 /-- **The text of an absence status** (Q3: a certified absence is worded *no result*; Q5: a positive
 reply names its value and its provenance). -/
-def AnyStatus.render {V : Type} (L : RuleLib) (names : List L.Root) (text : V → String) :
-    AnyStatus L.Cert L.Root V → String
+def AnyStatus.render {V : Type} (L : RuleLib) (names : List L.Root) (text : V → String)
+    (privs : List String := []) : AnyStatus L.Cert L.Root V → String
   | .absent c =>
     let uses := libraryUses L names c
     let usesTxt := if uses.isEmpty then "" else
@@ -1932,6 +1938,7 @@ def AnyStatus.render {V : Type} (L : RuleLib) (names : List L.Root) (text : V �
   | .hasResult v .supplied => s!"has a result: {text v} (a supplied witness, checked: a total value derived at the input)"
   | .hasResult v (.generated .oneUnknown) => s!"has a result: {text v} (a witness generated from the source's selection law: the result at the lower endpoint of the private unknown's interval; checked: a total value derived at the input)"
   | .hasResult v (.generated .twoUnknowns) => s!"has a result: {text v} (a witness generated from the lower endpoints of the private intervals; checked: a total value derived at the input)"
+  | .hasResult v (.generated (.leastNumbers us)) => s!"has a result: {text v}{unknownsText privs us} (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)"
   | .noRule => "unanswered: no rule of scope \"no result\" in the table applies (the absence search is exact for the table at this input)"
   | .noCertificate g => s!"unanswered: no certificate of absence found (the absence search returned nothing; its knowledge of the table is not supplied)\n{g.render L.label}; {noRefutationNote}"
   | .unattainable => "unattainable: no valuation of the domain has this input"
