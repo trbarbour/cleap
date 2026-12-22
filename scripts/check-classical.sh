@@ -156,6 +156,9 @@ migrated=(
   'Cleap/Bridge/M4Client.lean' 'Cleap/Bridge/M4Tests.lean'
   # Step M5 (doc/TASK-M5.md): a sum of two private numbers, excluded by a cover of its fibre.
   'Cleap/Bridge/M5Fibre.lean' 'Cleap/Bridge/M5Client.lean' 'Cleap/Bridge/M5Tests.lean'
+  # Step M6 (doc/TASK-M6.md): a requested value answered with a member or an exclusion.
+  'Cleap/Bridge/M6Member.lean' 'Cleap/Bridge/M6Lines.lean' 'Cleap/Bridge/M6Client.lean'
+  'Cleap/Bridge/M6Tests.lean'
 )
 
 pattern='(\bopen\s+Classical\b|(^|[^.[:alnum:]_])classical\b|\bClassical\.(byCases|em|choice)\b)'

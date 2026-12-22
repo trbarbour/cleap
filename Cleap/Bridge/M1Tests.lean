@@ -241,8 +241,9 @@ theorem t3 : numGraph mutZ.body 2 (Val.ofNat 7) ∧ ¬ (2 ≤ 7 ∧ 7 ≤ 3) :=
 def nbFull : RunReport nb.ctx nb.L := ⟨0, defaultSchedule, 2⟩
 def nb4 : Request nb.negQuery.body := .make (.ofNat 4) (.ofNat 4)
 
-/-- **T4.** At 4 the absence request finds no rule, and 4 is a result (covered). -/
-theorem t4 : (nb.reply nb4 nbFull).outcome.status = .noRule ∧
+/-- **T4.** At 4 no rule applies, and 4 is a result: the reply gives the private unknown (since step
+M6.1; until then "no rule applies"), and it is covered. -/
+theorem t4 : (nb.reply nb4 nbFull).outcome.status = .hasResult 4 [4] ∧
     ∃ σ, Dom nb.ctx (iface nb.pub) σ ∧ σ (.prog nb.pub) = KicsLean.num 4 ∧
       LateRep nb.ctx defaultSchedule nb.L scalarView σ (Val.ofNat 4) :=
   ⟨by decide +kernel, nb.coversAtRead 4 4 (by decide)⟩
