@@ -152,3 +152,19 @@ Figures: `doc/integration/merge-log.md` section 3.9; `doc/reports/REPORT-I11.md`
 **Judged again** after ten eligible pairs, with a red, a late and an unused one among them. If the signed total is a loss, CB3 goes back to a measurement.
 
 **The order of the next round.** I12 lands first and alone. P22 is next, the one change near the root. V23, G13, M7 and A8 land as they are ready. M7’s maximum waits for G13’s last part, and that is recorded when it is registered.
+
+## 10. After step I12 (22 December, evening)
+
+Figures: `doc/integration/merge-log.md` section 3.10; `doc/reports/REPORT-I12.md`; `doc/REVIEW-I12-V23-P22-G13-M7-A8.md` section 4. The build of 324 gives the seconds below (481 modules, 3572 seconds in all, four at a time).
+
+**Where the time goes.** From readiness to landing the median is 14 minutes, within the aim, and seven landings of eight took under 45. What is long is before that, and what is rebuilt: the median landing of 22 December reaches 149 modules, and the longest chain behind the lifter is about 650 seconds.
+
+| Question | Options | Choice |
+| --- | --- | --- |
+| How to shorten what a change near the root rebuilds | Lean's modules; splitting generators; removing imports that aren't used; splitting slow files | **Imports first, then the slow file.** Tried on a copy: 377 modules in place of 459 for the lifter, the chain about 415 seconds in place of about 650. For `Extract.lean` it gives nothing, and there the split of `AbsCases.lean` does. Modules help once a chain is converted to its end; the generous estimate for the finished migration is a quarter of the compile seconds. Splits of generators are chosen when these figures are known |
+| Whether modules are worth it then | Leave them; adopt them for time; adopt them for what a client sees | **For what a client sees** (L25). They do stop a private change on Lean 4.25.0, against what REPORT-I6 F2 and section 3.4 of the log say. The first conversion is one closed group of `KicsLean`, last in the round |
+| The last look before a merge | As it is; a shorter pause; thrown away when a read paused | **Thrown away.** The queue should outlast an outage, so the pauses stay, and a look that contains one proves nothing about now |
+| Letting 324 pass 323 | Forbid overtakes; allow them; allow them with their cost | **With their cost,** recorded when chosen. One case settles nothing |
+| Early builds | Extend; stop; go on counting | **Go on counting** to ten pairs. A shorter chain shrinks what they can save, and is the better gain |
+
+**The order of this round.** I14's first part and I13 first, in either order. Then V24's first part, A9 and P23, one after another: each rebuilds much, so nothing else is refreshed between them. M8, G14 and the later parts of V24 and I14 as they are ready; if M8 needs `AbsCases.lean`, I14's split goes first. I15's third part is last and alone. Prerequisites are recorded when a change is registered: V24, A9 and P23 after I14's first part; I15's third part after all.

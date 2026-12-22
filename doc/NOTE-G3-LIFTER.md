@@ -88,7 +88,7 @@ Decided on 22 December, after `doc/REVIEW-I11-V22-A7-P21-G12-M6.md` section 2, a
 2. **A difference between the two readings refuses the exception to G3 and not the lift.** Both terms are shown, and the unit stands as it does today. A failed proof of S4 and a declaration that Lean rejects still fail the generation.
 3. **`List.filter` comes first.** The encoding for `List.zipWith` is written down in section 8, before the interface is fixed, and isn't built.
 4. **The lifter's record names a returned function by its call,** and keeps the origin of an argument that is returned unchanged. `doc/TASK-P22.md` does this.
-5. **The change to the lifter is a later step,** first in its round, and rests on step V23's comparison.
+5. **The change to the lifter is a later step,** first in its round, and rests on step V23's comparison. Decided further on 22 December (`doc/TASK-V24.md` S7, S8): the exception is granted first, by a checker that production asks; the lifter writes the arm itself only when a rule for recursion over lists needs it, since the shape test refuses every such recursion before G3 is asked.
 6. **A run has an address through the delayed computations it is inside,** and S1 is stated on runs.
 
 ## 8. Room for `List.zipWith`
