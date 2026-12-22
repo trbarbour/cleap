@@ -8,6 +8,10 @@ inputs:
   store:
     description: The build job's store artifact (its file name).
     required: true
+  targets:
+    description: What the build job built, as arguments of lake build (none, the default targets).
+    required: false
+    default: ""
 runs:
   using: composite
   steps:
@@ -25,11 +29,13 @@ runs:
 
     - name: Replay the build from the store
       shell: bash
+      env:
+        TARGETS: ${{ inputs.targets }}
       run: |
         mkdir -p "$LAKE_CACHE_DIR"
         tar --zstd -xf "${{ runner.temp }}/store-in/${{ inputs.store }}" -C "$LAKE_CACHE_DIR"
         set +e
-        lake build --wfail > "${{ runner.temp }}/replay.log" 2>&1
+        lake build --wfail $TARGETS > "${{ runner.temp }}/replay.log" 2>&1
         rc=$?
         set -e
         grep -v '^✔ \[[0-9]*/[0-9]*\] Fetched' "${{ runner.temp }}/replay.log" || true
