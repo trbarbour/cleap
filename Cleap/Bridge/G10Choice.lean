@@ -12,7 +12,7 @@ doc/TASK-G10.md H1–H3, T1–T6, Y1–Y8; Fable's ruling on G10 (/mnt/project-f
 * **H1** (`sh`, `shy`): the generated readable graph of a shared choice, `∃ z, (z = A ∨ z = B) ∧ …`,
   for numerals and for an alternative that reads a public variable. The joint route needs an atom
   guard on a projection of a public pair, so each query has one (recorded in REPORT-G10: the closed,
-  guardless `let z := 0 ? 1; (z, z)` is not served by the graph requests).
+  guardless `let z := 0 ? 1; (z, z)` is served since step G11, `Cleap/Bridge/G11Closed.lean`).
 * **H2, T1** (`sh`, `ind`): the mixed pairs `(0, 1)` and `(1, 0)` are not in the shared graph, by
   request (`#logic_graph_decide`, with its reason) and by theorem at every input (`sh_fields_eq`);
   the control with two independent choices has both, by request.
