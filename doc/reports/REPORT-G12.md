@@ -14,7 +14,7 @@ failAll.graph_iff : ∀ v, selGraph failAll.sel failAll.body () v ↔ ∃ y, (y 
 
 ## 1. Which kinds have a graph and no point decision, and why
 
-Four of the 38 kinds: **a pair result with a `free` private binding**, closed or with a public input, with or without a guard. Their readable theorem has the form `∃ y : Nat, … ∧ v = (y, y)`, and `y` ranges over all numbers. `#logic_graph_decide` decides a point by splitting finitely many cases, which come from shared choices. It refuses this form and names the unknown.
+Four of the 40 kinds: **a pair result with a `free` private binding**, closed or with a public input, with or without a guard. Their readable theorem has the form `∃ y : Nat, … ∧ v = (y, y)`, and `y` ranges over all numbers. `#logic_graph_decide` decides a point by splitting finitely many cases, which come from shared choices. It refuses this form and names the unknown.
 
 A **number** result with a `free` private binding is decided. Its result is that unknown, so the reader eliminates the quantifier (`∃ y, x ≤ y ∧ v = y` is `x ≤ v`), and what is left is arithmetic on given numbers.
 
@@ -24,16 +24,16 @@ A point could be decided for the four kinds too: when a field of the result is `
 
 `#logic_claims_table` runs the generators on one representative of each kind and prints pairing, readable graph, assembled claims and point decision. The kind is read off the query. A list with a kind missing or repeated is refused. The checked-in copy is the expected message in `Cleap/Bridge/G12Table.lean`, so a build fails if they differ. A representative stands for its kind: another query of the same kind can be refused for a construct that the kinds don't describe.
 
-There are 38 kinds and not 40, because a closed query with no private binding has nothing to guard.
+A closed query with no private binding can have a guard too: an atom over no variable, written with `Logic.atom`. The command also refuses a representative that has generated theorems already, since those could be for another input or result.
 
 | What the table shows | Kinds |
 | --- | --- |
-| Everything | 21 of 38 |
+| Everything | 22 of 40 |
 | Graph and point, no claims | closed numbers with no guard, whose private bindings are none, deterministic or always failing; public pairs with no guard, whose private bindings are none or always failing |
 | Graph and claims, no point | pairs with a `free` binding and a guard |
 | Graph only | pairs with a `free` binding and no guard |
 | Graph, claims and point, no pairing | public numbers with a `free` binding or a choice, no guard (the representatives don't read the input) |
-| No graph | closed pairs: none, deterministic (both), choice with a guard, always failing (both) |
+| No graph | closed pairs: none (both), deterministic (both), choice with a guard, always failing (both) |
 
 **A finding outside this step's files.** Four kinds (pairs with no guard, with no choice and no deterministic binding: closed `free`; public with none, `free` or always failing) have a registered source theorem, a graph, soundness and coverage, but `#logic_derive_claims` replies "no source theorem registered as `source`, and no soundness half". Their source theorem is `SourceLevel`, from the older closed rule, and the assembly in `Cleap/Meta/PairGen.lean` looks only for the joint one. **P1**: let the assembly accept it, through `SourceLevel.joint_of_noGuard`, which G11 proved.
 

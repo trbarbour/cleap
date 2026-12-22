@@ -3,7 +3,7 @@ import Cleap.Bridge.G12Claims
 /-!
 # Cleap.Bridge.G12Table: which query has which claims (step G12.4, Y6)
 
-One representative for each of the 38 kinds of query. A kind is: public input or closed, number or pair
+One representative for each of the 40 kinds of query. A kind is: public input or closed, number or pair
 result, the class of private binding, with or without a guard. The kinds are read off the queries, and
 the table comes from running the generators on them. The table refuses if a kind has no representative or
 has two. T4 of doc/TASK-G12.md is the expected message below: a change in what a generator serves
@@ -21,6 +21,10 @@ set_option guard_msgs.diff false
 
 @[logic] def cNNone : N :=
   N.succ N.zero
+
+/-- An atom over no variable is a guard: `0 ≤ 1`. -/
+@[logic] def cNNoneG : N :=
+  Logic.atom (α := N) .le (.nil (Int.negSucc 0)) &> N.succ N.zero
 
 @[logic] def cNFree : N :=
   let y : N := free; y
@@ -48,6 +52,9 @@ set_option guard_msgs.diff false
 
 @[logic] def cPNone : N × N :=
   (N.zero, N.succ N.zero)
+
+@[logic] def cPNoneG : N × N :=
+  Logic.atom (α := N) .le (.nil (Int.negSucc 0)) &> (N.zero, N.succ N.zero)
 
 @[logic] def cPFree : N × N :=
   let y : N := free; (y, y)
@@ -137,6 +144,7 @@ set_option guard_msgs.diff false
 info: | input | result | private bindings | guard | pairing | graph | claims | point |
 |---|---|---|---|---|---|---|---|
 | closed | number | none | no guard | yes | yes | no (1) | yes |
+| closed | number | none | guard | yes | yes | yes | yes |
 | closed | number | free | no guard | yes | yes | yes | yes |
 | closed | number | free | guard | yes | yes | yes | yes |
 | closed | number | deterministic | no guard | yes | yes | no (1) | yes |
@@ -146,53 +154,56 @@ info: | input | result | private bindings | guard | pairing | graph | claims | p
 | closed | number | always failing | no guard | yes | yes | no (1) | yes |
 | closed | number | always failing | guard | yes | yes | yes | yes |
 | closed | pair | none | no guard | no (2) | no (3) | no (4) | no (5) |
-| closed | pair | free | no guard | yes | yes | no (6) | no (7) |
-| closed | pair | free | guard | yes | yes | yes | no (8) |
-| closed | pair | deterministic | no guard | no (9) | no (9) | no (4) | no (5) |
-| closed | pair | deterministic | guard | no (10) | no (10) | no (6) | no (5) |
+| closed | pair | none | guard | no (6) | no (6) | no (7) | no (5) |
+| closed | pair | free | no guard | yes | yes | no (7) | no (8) |
+| closed | pair | free | guard | yes | yes | yes | no (9) |
+| closed | pair | deterministic | no guard | no (10) | no (10) | no (4) | no (5) |
+| closed | pair | deterministic | guard | no (11) | no (11) | no (7) | no (5) |
 | closed | pair | choice | no guard | yes | yes | yes | yes |
-| closed | pair | choice | guard | no (11) | no (11) | no (6) | no (5) |
-| closed | pair | always failing | no guard | no (12) | no (13) | no (4) | no (5) |
-| closed | pair | always failing | guard | no (14) | no (14) | no (6) | no (5) |
+| closed | pair | choice | guard | no (12) | no (12) | no (7) | no (5) |
+| closed | pair | always failing | no guard | no (13) | no (14) | no (4) | no (5) |
+| closed | pair | always failing | guard | no (15) | no (15) | no (7) | no (5) |
 | public | number | none | no guard | yes | yes | yes | yes |
 | public | number | none | guard | yes | yes | yes | yes |
-| public | number | free | no guard | no (15) | yes | yes | yes |
+| public | number | free | no guard | no (16) | yes | yes | yes |
 | public | number | free | guard | yes | yes | yes | yes |
 | public | number | deterministic | no guard | yes | yes | yes | yes |
 | public | number | deterministic | guard | yes | yes | yes | yes |
-| public | number | choice | no guard | no (15) | yes | yes | yes |
+| public | number | choice | no guard | no (16) | yes | yes | yes |
 | public | number | choice | guard | yes | yes | yes | yes |
 | public | number | always failing | no guard | yes | yes | yes | yes |
 | public | number | always failing | guard | yes | yes | yes | yes |
-| public | pair | none | no guard | yes | yes | no (6) | yes |
+| public | pair | none | no guard | yes | yes | no (7) | yes |
 | public | pair | none | guard | yes | yes | yes | yes |
-| public | pair | free | no guard | yes | yes | no (6) | no (7) |
-| public | pair | free | guard | yes | yes | yes | no (8) |
+| public | pair | free | no guard | yes | yes | no (7) | no (8) |
+| public | pair | free | guard | yes | yes | yes | no (9) |
 | public | pair | deterministic | no guard | yes | yes | yes | yes |
 | public | pair | deterministic | guard | yes | yes | yes | yes |
 | public | pair | choice | no guard | yes | yes | yes | yes |
 | public | pair | choice | guard | yes | yes | yes | yes |
-| public | pair | always failing | no guard | yes | yes | no (6) | yes |
+| public | pair | always failing | no guard | yes | yes | no (7) | yes |
 | public | pair | always failing | guard | yes | yes | yes | yes |
 (1) certified: missing (the query has no generated goodness and typing); sound: missing (needs certified); covered: missing (the query's generated discovery evidence is missing); correct: missing (needs certified, sound and covered)
 (2) the construct `succ` in a field, outside the closed rule set (var, pair, const, priv, guard)
 (3) the construct `nzero` in the result, outside the joint route (var, pair, proj, failed)
 (4) certified: missing (the query has no generated goodness and typing); sound: missing (needs certified); covered: missing (no completeness half; the query's generated discovery evidence is missing); correct: missing (needs certified, sound and covered)
 (5) no readable graph
-(6) sound: missing (no source theorem registered as `source`, and no soundness half); covered: missing (no completeness half); correct: missing (needs certified, sound and covered)
-(7) the private unknown `y` of the query ranges over all numbers (it is not bounded by a shared choice): no finite case split decides the point
-(8) the private unknown `y₁` of the query ranges over all numbers (it is not bounded by a shared choice): no finite case split decides the point
-(9) the shared binding 1, whose term is `succ`, is not recognised: the joint route reads `free` bindings, deterministic ones of the form `succ^k y` (step G9.2) and binary choices (step G10.1)
-(10) the shared binding 1, whose term is `succ`, is not recognised beside an atom guard: the joint route reads `free` bindings, deterministic ones of the form `succ^k y` (step G9.2) and binary choices (step G10.1)
-(11) a pair below a choice (the program chooses before the pair)
-(12) a variable whose target is not the hole of a scalar of the table ([Cleap.Bridge.Bit.L …
-(13) a read of the `failed` binding 1 is not recognised (step G9: the joint route reads a `failed` binding only when the body does not use it)
-(14) the program at the root is `Prod.L.fail`, not a pair or a guarded pair
-(15) a side condition is not `rfl` …
+(6) an atom guard whose condition is `atom`, not an atom on a projection
+(7) sound: missing (no source theorem registered as `source`, and no soundness half); covered: missing (no completeness half); correct: missing (needs certified, sound and covered)
+(8) the private unknown `y` of the query ranges over all numbers (it is not bounded by a shared choice): no finite case split decides the point
+(9) the private unknown `y₁` of the query ranges over all numbers (it is not bounded by a shared choice): no finite case split decides the point
+(10) the shared binding 1, whose term is `succ`, is not recognised: the joint route reads `free` bindings, deterministic ones of the form `succ^k y` (step G9.2) and binary choices (step G10.1)
+(11) the shared binding 1, whose term is `succ`, is not recognised beside an atom guard: the joint route reads `free` bindings, deterministic ones of the form `succ^k y` (step G9.2) and binary choices (step G10.1)
+(12) a pair below a choice (the program chooses before the pair)
+(13) a variable whose target is not the hole of a scalar of the table ([Cleap.Bridge.Bit.L …
+(14) a read of the `failed` binding 1 is not recognised (step G9: the joint route reads a `failed` binding only when the body does not use it)
+(15) the program at the root is `Prod.L.fail`, not a pair or a guarded pair
+(16) a side condition is not `rfl` …
 -/
 #guard_msgs in
 #logic_claims_table
   cNNone at [] (.ofNat 1);
+  cNNoneG at [] (.ofNat 1);
   cNFree at [] 1;
   cNFreeG at [] 1;
   cNDet at [] (.ofNat 1);
@@ -202,6 +213,7 @@ info: | input | result | private bindings | guard | pairing | graph | claims | p
   cNUndef at [] (.ofNat 1);
   cNUndefG at [] (.ofNat 1);
   cPNone at [] (.pair (.ofNat 0) (.ofNat 1));
+  cPNoneG at [] (.pair (.ofNat 0) (.ofNat 1));
   cPFree at [] (.pair (.ofNat 1) (.ofNat 1));
   cPFreeG at [] (.pair (.ofNat 1) (.ofNat 2));
   cPDet at [] (.pair (.ofNat 1) (.ofNat 1));

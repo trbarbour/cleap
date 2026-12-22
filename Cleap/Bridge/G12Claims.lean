@@ -50,12 +50,12 @@ structure Kind where
   guarded : Bool
   deriving DecidableEq, Repr
 
-/-- Every kind, in the table's order. A guard is an atom over a variable, so a closed query without a
-binding has none. -/
+/-- Every kind, in the table's order. A closed query without a binding can have a guard: an atom over no
+variable, such as `Logic.atom .le (.nil (Int.negSucc 0))`. -/
 def allKinds : List Kind :=
-  ([false, true].flatMap fun p => [false, true].flatMap fun r =>
+  [false, true].flatMap fun p => [false, true].flatMap fun r =>
     [Class.none, .free, .det, .choice, .undef].flatMap fun c => [false, true].map fun g =>
-      (⟨p, r, c, g⟩ : Kind)).filter fun | ⟨false, _, .none, true⟩ => false | _ => true
+      ⟨p, r, c, g⟩
 
 def Class.text : Class → String
   | .none => "none"
@@ -138,6 +138,9 @@ def plain (q : Name) (e : String) : String := Id.run do
     if e.startsWith p then e := e.drop p.length
   return e
 
+/-- What the table reads as "generated", under the query's name. -/
+def outputs : List Name := [`cmpF, `source, `sourceA, `graph_iff, `correct, `claimsTablePoint]
+
 /-- What the generators did for one representative: for each column, that it was generated, or the
 reason. -/
 def runRep (r : Rep) (k : Kind) : CommandElabM (List (Except String Unit)) := do
@@ -187,6 +190,11 @@ def runTable (stx : Syntax) : CommandElabM Unit := do
     let q ← liftTermElabM (Cleap.Meta.PairGen.queryOf s[0])
     let pubs := if s[1].isNone then #[] else s[1][1].getArgs.map (·.getId)
     let r : Rep := { q, pubs, ins := s[4].getSepArgs.map (⟨·⟩), v := ⟨s[6]⟩ }
+    -- A theorem from before would be read as generated here, for another input or result.
+    let env ← getEnv
+    if let some n := outputs.find? fun n => env.contains (q ++ n) then
+      throwErrorAt s m!"{tableCmd}: `{q ++ n}` exists already: the table runs the generators itself, on a \
+        representative without generated theorems"
     let k ← liftTermElabM (kindOf r)
     if let some (_, r') := rows.find? (·.1 == k) then
       throwErrorAt s m!"{tableCmd}: `{r.q}` and `{r'.q}` are both of the kind ({k.text})"
