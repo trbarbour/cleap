@@ -1,6 +1,7 @@
 import Cleap.Bridge.GraphGenPair
 import Cleap.Bridge.ValRule
 import Cleap.Bridge.WitnessLaw
+import Cleap.Bridge.M6Member
 import Cleap.Meta.NegClaim
 
 /-!
@@ -306,8 +307,9 @@ def runTable (q : Name) (rules : Array Name) (sup? : Option (Term × Term × Opt
     (← `((req : Cleap.Bridge.NegTable.Request $(id `negQuery).body) →
       (rep : Cleap.Bridge.NegTable.RunReport $(id `ctx) $(id `L)) →
       Cleap.Bridge.NegTable.Answer $(id `negChecker) $(id `negQuery) $(id `negTable) req _ rep))
+    -- Step M6.1 (X1): a value that is a result is answered with a member of its preimages.
     (← `(fun req rep => Cleap.Bridge.NegTable.reply $(id `negChecker) $(id `negQuery) $(id `negTable)
-      req rep)) (bundle := true)
+      req rep (Cleap.Bridge.ValueAnswer.source $(id `negQuery).body))) (bundle := true)
   -- R4.4 (S8, S9; Fable's ruling 1 on R4 §2): the source of generated witnesses, from the
   -- selection law read off the opened body; its completeness lemma where the law applies.
   addGenDefT tableCmd (q ++ `witness?)
@@ -664,6 +666,8 @@ open Cleap.Bridge.AbsCases (CertX RootX) in
 open Cleap.Bridge.ValRule (ValCert ValRoot) in
 /-- A status as syntax. -/
 def statusStx : Status (CertX ⊕ ValCert) (RootX ⊕ ValRoot) → Term
+  | .hasResult v us => Unhygienic.run
+      `(Cleap.Bridge.NegTable.Status.hasResult $(natStx v) [$((us.map natStx).toArray),*])
   | .certified c .notAsked => Unhygienic.run
       `(Cleap.Bridge.NegTable.Status.certified $(certStx c) .notAsked)
   | .certified c (.exact all) => Unhygienic.run
@@ -684,7 +688,10 @@ open Cleap.Bridge.ValRule (ValCert ValRoot) in
 def anyStatusStx : AnyStatus (CertX ⊕ ValCert) (RootX ⊕ ValRoot) (Term × String) → Term
   | .absent c => Unhygienic.run `(Cleap.Bridge.NegTable.AnyStatus.absent $(certStx c))
   | .hasResult (v, _) .supplied => Unhygienic.run `(Cleap.Bridge.NegTable.AnyStatus.hasResult $v .supplied)
-  | .hasResult (v, _) .generated => Unhygienic.run `(Cleap.Bridge.NegTable.AnyStatus.hasResult $v .generated)
+  | .hasResult (v, _) (.generated .oneUnknown) =>
+    Unhygienic.run `(Cleap.Bridge.NegTable.AnyStatus.hasResult $v (.generated .oneUnknown))
+  | .hasResult (v, _) (.generated .twoUnknowns) =>
+    Unhygienic.run `(Cleap.Bridge.NegTable.AnyStatus.hasResult $v (.generated .twoUnknowns))
   | .noRule => Unhygienic.run `(Cleap.Bridge.NegTable.AnyStatus.noRule)
   | .noCertificate g => Unhygienic.run `(Cleap.Bridge.NegTable.AnyStatus.noCertificate $(gapsStx g))
   | .unattainable => Unhygienic.run `(Cleap.Bridge.NegTable.AnyStatus.unattainable)
@@ -719,6 +726,10 @@ def readStatus (e : Expr) : MetaM (Option (Status (CertX ⊕ ValCert) (RootX ⊕
   let e ← withTransparency .all (whnf e)
   let some n := e.getAppFn.constName? | return none
   let s := ``Cleap.Bridge.NegTable.Status
+  if n == s ++ `hasResult then
+    let args := e.getAppArgs
+    let (some v, some us) := (← readNat args[2]!, ← readList readNat readDepth args[3]!) | return none
+    return some (.hasResult v us)
   if n == s ++ `certified then
     let args := e.getAppArgs
     let some c ← readCert readDepth args[2]! | return none
@@ -750,9 +761,17 @@ def readAnyStatus (e : Expr) : MetaM (Option (AnyStatus (CertX ⊕ ValCert) (Roo
   if n == s ++ `absent then return (← readCert readDepth args[3]!).map .absent
   if n == s ++ `hasResult then
     let p ← withTransparency .all (whnf args[4]!)
-    let prov : Option Cleap.Bridge.NegTable.Provenance :=
-      if p.isConstOf ``Cleap.Bridge.NegTable.Provenance.supplied then some .supplied
-      else if p.isConstOf ``Cleap.Bridge.NegTable.Provenance.generated then some .generated else none
+    let prov : Option Cleap.Bridge.NegTable.Provenance ←
+      if p.isConstOf ``Cleap.Bridge.NegTable.Provenance.supplied then pure (some .supplied)
+      else if p.isAppOfArity ``Cleap.Bridge.NegTable.Provenance.generated 1 then
+        -- The law is the witness's own (step M6.4, X5).
+        let l ← withTransparency .all (whnf p.appArg!)
+        if l.isConstOf ``Cleap.Bridge.NegTable.SelectionLaw.oneUnknown then
+          pure (some (.generated .oneUnknown))
+        else if l.isConstOf ``Cleap.Bridge.NegTable.SelectionLaw.twoUnknowns then
+          pure (some (.generated .twoUnknowns))
+        else pure none
+      else pure none
     let some prov := prov | return none
     return (← readVal readDepth args[3]!).map (.hasResult · prov)
   if n == s ++ `noRule then return some .noRule
@@ -857,7 +876,26 @@ def readReason (names : List String) (e : Expr) : MetaM (Option (Term × String)
       [$((ps.map (·.1)).toArray),*]), Cleap.Bridge.ValRule.textCover names lo hi (ps.map (·.2)))
   return none
 
-/-- `#logic_neg_show e`, for an answer `e`. -/
+/-- Why a value has no answer, read off a term by reduction: its syntax and its data (step M6, X3). -/
+def readUnread (e : Expr) : MetaM (Option (Term × Cleap.Bridge.ValueAnswer.Unread)) := do
+  let e ← withTransparency .all (whnf e)
+  let u := ``Cleap.Bridge.ValueAnswer.Unread
+  if e.isConstOf (u ++ `value) then
+    return some (← `(Cleap.Bridge.ValueAnswer.Unread.value), .value)
+  if e.isConstOf (u ++ `result) then
+    return some (← `(Cleap.Bridge.ValueAnswer.Unread.result), .result)
+  if e.isAppOfArity (u ++ `guard) 1 then
+    let some g ← readNat e.appArg! | return none
+    return some (← `(Cleap.Bridge.ValueAnswer.Unread.guard $(natStx g)), .guard g)
+  return none
+
+/-- **The recursion depth of the command's own evaluation** (step M6.4, X6). Reading a status by
+reduction goes one level deeper for each step of a rule's search, so a search over four guards passes
+Lean's default (512) though it takes no longer. A larger depth set by the client is kept. -/
+def showDepth : Nat := 4096
+
+/-- `#logic_neg_show e`, for an answer `e`. It evaluates the answer by reduction with a recursion depth of
+at least `showDepth`, for itself only: no limit is changed for the client's other commands. -/
 syntax (name := logicNegShow) "#logic_neg_show " term : command
 
 open Cleap.Bridge.NegTable (Status AnyStatus) in
@@ -870,9 +908,11 @@ inductive ReadStatus where
 
 @[command_elab logicNegShow] def elabLogicNegShow : Command.CommandElab := fun stx => do
   let e : Term := ⟨stx[1]⟩
+  let depth (o : Options) : Options := maxRecDepth.set o (max (maxRecDepth.get o) showDepth)
+  Command.withScope (fun s => { s with opts := depth s.opts }) do
   Cleap.Meta.Atomic.atomically do
     -- The reported round's index, the table's roots and the status, read off the answer.
-    let (j?, names?, st?, reason?) ← Command.liftTermElabM do
+    let (j?, names?, st?, reason?, unread?, privs) ← Command.liftTermElabM do
       let a ← Term.withoutErrToSorry do
         let a ← Term.elabTerm e none
         Term.synthesizeSyntheticMVarsNoPostponing
@@ -905,7 +945,21 @@ inductive ReadStatus where
           if rE.isAppOfArity ``Option.some 2 then
             readReason (← operandNames ty.getAppArgs) rE.appArg! else pure none
         | _ => pure none
-      return (j?, names?, st?, reason?)
+      -- Step M6 (X3): an unanswered value shows which hypothesis of the decision fails, if one does.
+      let unread? : Option (Term × Cleap.Bridge.ValueAnswer.Unread) ← match st? with
+        | some (ReadStatus.value .noRule) | some (ReadStatus.value (.noCertificate _)) => do
+          let uE ← mkAppM ``Cleap.Bridge.ValueAnswer.outcomeUnread
+            #[← mkAppM ``Cleap.Bridge.NegTable.AnswerG.outcome #[a]]
+          let uE ← withTransparency .all (whnf uE)
+          if uE.isAppOfArity ``Option.some 2 then readUnread uE.appArg! else pure none
+        | _ => pure none
+      -- Step M6.4 (X5): a member's unknowns by the source's names, outermost binder first.
+      let privs : List String ← match st? with
+        | some (ReadStatus.value (.hasResult _ us)) =>
+          return (j?, names?, st?, reason?, unread?,
+            ((← operandNames ty.getAppArgs).take us.length).reverse)
+        | _ => pure []
+      return (j?, names?, st?, reason?, unread?, privs)
     let some j := j? | throwError m!"{showCmd}: the report's round index does not reduce to a numeral"
     let some names := names? | throwError m!"{showCmd}: the table's roots do not reduce"
     let some st := st? | throwError m!"{showCmd}: the status does not reduce"
@@ -931,8 +985,12 @@ inductive ReadStatus where
       unless ← kernelDecides (← `(Cleap.Bridge.ValRule.outcomeReason ($e).outcome = some $rT)) do
         throwError m!"{showCmd}: the kernel does not confirm the reason read by reduction"
       reasonTxt := s!"\nreason: {rTxt}"
+    if let some (uT, u) := unread? then
+      unless ← kernelDecides (← `(Cleap.Bridge.ValueAnswer.outcomeUnread ($e).outcome = some $uT)) do
+        throwError m!"{showCmd}: the kernel does not confirm the missing hypothesis read by reduction"
+      reasonTxt := s!"{reasonTxt}\nreason: {u.render}"
     let txt := match (st : ReadStatus) with
-      | .value s => s.render Cleap.Bridge.ValRule.libXV names
+      | .value s => s.render Cleap.Bridge.ValRule.libXV names (privs := privs)
       | .any s => s.render Cleap.Bridge.ValRule.libXV names Prod.snd
     logInfo m!"{txt}{reasonTxt}\ncuts of the round, beside the outcome: {cuts}"
 
