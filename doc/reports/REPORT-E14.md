@@ -9,7 +9,7 @@
 | Item | Status | Evidence |
 | --- | --- | --- |
 | S1 | Done. Coverage now refuses any generated name recorded in two or more modules with no provider. `derivedTwiceExceptions` lists the allowed cases: the modules, the names, the reason. A listed name must be derived by exactly the listed modules, and these must be tests (the inventory's examples). On the whole tree, an entry that nothing matches also fails. | `Audit/Coverage.lean` |
-| T1 | Done. Third module: `Cleap.Tests.E14ThirdB7` derives B7's claims again, and `lake exe coverage --expect Cleap.Tests.E14ThirdB7Joint` fails and names it. Production module: `#guard`s add `Cleap.Bridge.AddRefRec` to the list and get a refusal. | `scripts/test-checks.sh`, `Audit/Coverage.lean` |
+| T1 | Done. Third module: `Cleap.Tests.E14ThirdB7` derives B7's claims again, and `lake exe coverage --expect Cleap.Tests.E14ThirdB7Joint` fails and names it. Production module: `#guard`s add `Cleap.Bridge.AddRefRec` to the list and get a refusal. | `scripts/checks.d/064-E14-derived-twice.sh`, `Audit/Coverage.lean` |
 | S2, T2 | Done. `Cleap.Std.gn` and `Cleap.Std.gn_eq_num` are deleted. In Lean files `gn` now occurs only in the compatibility note, which names `KicsLean.num`. The old client's errors are below. | `Cleap/Std/Ground.lean` |
 | S3, T3 | Done. A pairing command, `#logic_derive_claims` or a declaration that adds a constant using a name with competing providers is refused, with E13's message (the provider and every deriving module) and the constant that uses it. The command leaves nothing. A command that doesn't use the name still runs, and importing is never refused. Tested in both import orders, for a pairing and for a hand-written theorem. | `elabProviderGuard` (`Cleap/Meta/Provider.lean`), `Cleap/Tests/E14UseAB.lean`, `E14UseBA.lean` |
 
@@ -32,11 +32,11 @@ The last one is misleading: with Lean's default options, `gn` is read as an auto
 
 **F3. What the guard doesn't see.** A use that adds no constant (`#check`, `example`), and `run_meta` and `mutual` blocks, are left to `#provider_check` in the audit job and to coverage. In the present tree `add.toRef_rec` is used directly only by the `toRef_eq` lemmas that the guarded commands emit.
 
-**F4. The rename rule.** The branch point is `main` at `632a8b3`; `main` had not moved, and no other pull request was open, when this report was written. The integrator's refresh repeats the check if a landing comes first.
+**F4. The rename rule.** The branch point is `main` at `632a8b3`. The branch was then merged with `6e77497` (I10), which changed only tooling (Lean files in `Audit/` and `scripts/`), and none of the changed files uses `gn`. The combined tree was built and checked. The integrator's refresh repeats the check for later landings.
 
 **F5. A provider for B7's claims would need a change here.** S1 asks both that a third deriving module fail and that a client get the claims from one provider. No client wants them today, so no provider exists. If one is added, the provider check refuses it beside the two tests, because the exception covers names without a provider. The provider's step would have to say how the two combine.
 
-**F6. Files outside the brief's list.** `Cleap/Bridge/E12Numeral.lean` lost its compatibility example and `Cleap/Bridge/E11Client.lean` a comment, both about the deleted names. The fixtures are in `Cleap/Tests/`, built through `CleapTests.lean`, and their run is in `scripts/test-checks.sh`.
+**F6. Files outside the brief's list.** `Cleap/Bridge/E12Numeral.lean` lost its compatibility example and `Cleap/Bridge/E11Client.lean` a comment, both about the deleted names. The fixtures are in `Cleap/Tests/`, built through `CleapTests.lean`, and their run is in `scripts/checks.d/064-E14-derived-twice.sh`.
 
 ## 3. Proposals for Tim
 

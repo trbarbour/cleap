@@ -17,8 +17,10 @@ The integrator runs it with an ordered list of ready pull requests. For each in 
 It stops and reports, exit 1, on: a conflict with `main`, a red check, an unresolved Codex finding, a head that
 changed while it worked, a change that is not open, `main` moving under one change more than three times, a
 landed merge whose first parent is not the tested `main` (an incident), or an API error. When `main` moves
-under a change (another landing), it records the new `main` and goes on. It never merges two changes at once and never edits a
-branch beyond merging `main` into it.
+under a change (another landing), it records the new `main` and goes on. It never merges two changes at once and never
+edits a branch beyond merging `main` into it. Where the only conflicts with `main` are in files that `lake exe inventory
+--write` writes, it merges locally, runs that command and pushes the merge (I10 K6; needs `lake` on the PATH); such a
+merge keeps the earlier review when it differs from git's only in those files and the command changes nothing more.
 
 The decision at each step is the pure function `decide` over what was observed (`Obs`), so the rules are tested
 without GitHub: `--self-test` runs T6 (a change behind `main` lands; a conflict, a head that moves, a red run
@@ -33,7 +35,7 @@ Usage:
 `candidate` (step I8, doc/TASK-I8.md): two reviewed changes tested once as one candidate. Without `--read` it builds
 the candidate locally, checks B1/B2 on it and prints its diff (exit 4); with `--read TIP` it runs the candidate's
 gates on a pull request of its own and stops at the verdict (exit 3: would land; 5: discarded, integrate each alone);
-`--land` lands a green candidate by merging its pull request, head pinned (only once CLAUDE.md allows it). It needs
+`--land` is refused: Tim parked the trial on 21 December (doc/TASK-I10.md K10); the landing code stays for a reopening. It needs
 scripts/rebuild-sets.py (step I9). `candidate-history` is T1: B1/B2 on each pair of consecutive landings.
 
 `--dry-run` observes and prints each decision but neither updates a branch nor merges (I8's dry run).
@@ -43,15 +45,21 @@ arguments, 3 at the first decision of a dry run (printed).
 from __future__ import annotations
 
 import argparse
+import contextlib
+import functools
+import io
+import fnmatch
 import json
 import os
 import re
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 from dataclasses import dataclass, replace
 from datetime import datetime, timezone
+from collections.abc import Callable, Iterator
 from typing import Any, Final, Literal
 
 CODEX_LOGIN: Final = "chatgpt-codex-connector[bot]"
@@ -86,12 +94,19 @@ class Obs:
     checks: tuple[Check, ...]   # every check run on the head
     docs_only: bool             # the change touches only doc/** and *.md: CI skips its Lean jobs (CD1), no refresh
     codex_clean: bool | None    # Codex's last receipt on the change: clean, a finding, or none yet
+    generated_conflict: bool = False         # not mergeable, but every conflicted file is a generated one (I10 K6)
     advisory: frozenset[str] = frozenset()   # checks advisory on this head (CM1 after a clean refresh), ignored
 
 
 @dataclass(frozen=True)
 class Refresh:
     kind: Literal["refresh"] = "refresh"
+
+
+@dataclass(frozen=True)
+class Regenerate:
+    """Refresh a change whose only conflicts with `main` are in generated files (I10 K6; doc/CHECKS.md rule 5)."""
+    kind: Literal["regenerate"] = "regenerate"
 
 
 @dataclass(frozen=True)
@@ -119,7 +134,7 @@ class Stop:
     kind: Literal["stop"] = "stop"
 
 
-Action = Refresh | Wait | Retake | Merge | Stop
+Action = Refresh | Regenerate | Wait | Retake | Merge | Stop
 
 MAX_MAIN_MOVES: Final = 3
 
@@ -140,10 +155,10 @@ def decide(o: Obs) -> Action:
     if o.behind and not o.docs_only:
         if o.mergeable is None:
             return Wait("GitHub is still computing whether the branch merges main cleanly")
-        if not o.mergeable:
+        if not o.mergeable and not o.generated_conflict:
             return Stop("conflict with main: its own thread resolves it (a resolved conflict needs a new review)")
         if o.store_published or o.main_run_done or not o.main_change_code:
-            return Refresh()
+            return Refresh() if o.mergeable else Regenerate()
         return Wait("no store published for main's tree yet, and main's push run is still going (K7 fallback)")
     if o.docs_only:
         # The documentation fast path (CHECKS rule 5, CD1): not refreshed when behind, since its Lean jobs are
@@ -174,6 +189,10 @@ def decide(o: Obs) -> Action:
 
 class ApiError(RuntimeError):
     pass
+
+
+class DoesNotMerge(ApiError):
+    """Two changes conflict in their text (`build_candidate`)."""
 
 
 def gh(args: list[str], tries: int = 3) -> Any:
@@ -223,25 +242,166 @@ def checks_on(repo: str, sha: str) -> tuple[Check, ...]:
 
 
 # GitHub's merge ignores .gitattributes merge drivers (`merge=union` on the files `lake exe inventory --write` writes,
-# I4a), so a merge is classified as GitHub sees it: with no attributes (the empty tree as attribute source). A refresh
-# that only a union merge makes clean is a resolved conflict, and asks for a new review (K11; Fable's ruling of
-# 21 December, "generated-file refreshes", part 1: keeping the review there waits for Tim).
+# I4a), so a merge is classified as GitHub sees it: with no attributes (the empty tree as attribute source).
 EMPTY_TREE: Final = "4b825dc642cb6eb9a060e54bf8d69288fbee4904"
 GITHUB_MERGE: Final = ("--attr-source", EMPTY_TREE)
 
+# How a merge of `main` into a branch relates to git's own merge of its parents. "clean": equal to it.
+# "regenerated" (I10 K6; Tim, 21 December): differs only in files `lake exe inventory --write` writes, and running
+# that command on the merged tree changes nothing. Both keep the earlier review. "conflict", "edited": any other.
+MergeKind = Literal["clean", "regenerated", "conflict", "edited"]
+REVIEW_KEPT: Final[tuple[MergeKind, ...]] = ("clean", "regenerated")
 
-def merge_kind(sha: str, parents: list[str]) -> str:
-    """'clean' when a two-parent commit's tree is git's own conflict-free merge of its parents; 'conflict' when
-    the parents conflict; 'edited' when they merge cleanly to another tree (as in merge-log.py)."""
-    mt = subprocess.run(["git", *GITHUB_MERGE, "merge-tree", "--write-tree", *parents], capture_output=True, text=True,
-                        check=False)
-    if mt.returncode == 1:
-        return "conflict"
-    if mt.returncode != 0:
+
+@dataclass(frozen=True)
+class TextMerge:
+    """GitHub's merge of two commits: its tree (conflict markers included) and the conflicted paths."""
+    tree: str
+    conflicted: frozenset[str]
+
+
+def text_merge(parents: list[str], cwd: str | None = None) -> TextMerge:
+    mt = subprocess.run(["git", *GITHUB_MERGE, "merge-tree", "--write-tree", "--name-only", "--no-messages", "-z", *parents],
+                        capture_output=True, text=True, check=False, cwd=cwd)
+    if mt.returncode not in (0, 1):
         raise ApiError(f"git merge-tree {parents}: {mt.stderr.strip()}")
-    tree = subprocess.run(["git", "rev-parse", f"{sha}^{{tree}}"], capture_output=True, text=True,
-                          check=True).stdout.strip()
-    return "clean" if tree == mt.stdout.split("\n", 1)[0].strip() else "edited"
+    tree, *paths = [x for x in mt.stdout.split("\0") if x]
+    assert (mt.returncode == 1) == bool(paths), "git merge-tree: exit code and conflicted paths disagree"
+    return TextMerge(tree, frozenset(paths))
+
+
+def tree_diff(a: str, b: str, cwd: str | None = None) -> frozenset[str]:
+    out = subprocess.run(["git", "diff-tree", "-r", "-z", "--no-renames", "--name-only", a, b], capture_output=True,
+                         text=True, check=False, cwd=cwd)
+    if out.returncode != 0:
+        raise ApiError(f"git diff-tree {a} {b}: {out.stderr.strip()}")
+    return frozenset(x for x in out.stdout.split("\0") if x)
+
+
+def classify_merge(merge: TextMerge, differs: frozenset[str], regenerated: Callable[[frozenset[str]], bool]) -> MergeKind:
+    """Pure but for `regenerated`, which says of the paths a merge conflicts or differs in whether K6's two
+    conditions hold. A conflicted path counts even where the commit kept git's version of it (a file changed on one
+    side and deleted on the other leaves no difference)."""
+    if not merge.conflicted and not differs:
+        return "clean"
+    if regenerated(merge.conflicted | differs):
+        return "regenerated"
+    return "conflict" if merge.conflicted else "edited"
+
+
+class Tool:
+    """`lake exe inventory` of a checked-out tree: the files it generates, whether its generated files are up to
+    date, and rewriting them. A class so that the self-test can put a stand-in (its job has no Lean)."""
+
+    def __init__(self, command: tuple[str, ...] = ("lake", "-q", "exe", "inventory")) -> None:
+        self.command = command
+
+    def run(self, tree: str, *args: str) -> subprocess.CompletedProcess[str]:
+        try:
+            return subprocess.run([*self.command, *args], capture_output=True, text=True, check=False, cwd=tree)
+        except FileNotFoundError as e:
+            raise ApiError(f"{self.command[0]} is not on the PATH: the generated files can't be checked (I10 K6)") from e
+
+    def generated(self, tree: str) -> frozenset[str]:
+        out = self.run(tree, "--list-generated")
+        paths = frozenset(out.stdout.splitlines())
+        if out.returncode != 0 or not paths:
+            raise ApiError(f"inventory --list-generated: exit {out.returncode}: {out.stderr.strip()[-300:]}")
+        return paths
+
+    def write(self, tree: str) -> str | None:
+        """Rewrites the generated files; None, or why the tree doesn't conform."""
+        out = self.run(tree, "--write")
+        return None if out.returncode == 0 else (out.stderr.strip() or out.stdout.strip())[-600:]
+
+
+INVENTORY: Final = Tool()
+
+
+@contextlib.contextmanager
+def checkout(sha: str) -> Iterator[str]:
+    """A temporary detached worktree of `sha`."""
+    with tempfile.TemporaryDirectory(prefix="integrate-") as d:
+        path = os.path.join(d, "tree")
+        git("worktree", "add", "-q", "--detach", path, sha)
+        try:
+            yield path
+        finally:
+            subprocess.run(["git", "worktree", "remove", "--force", path], capture_output=True, check=False)
+
+
+def is_regenerated(sha: str, paths: frozenset[str], tool: Tool = INVENTORY) -> bool:
+    """K6's two conditions on the commit `sha`, which differs from git's merge (or conflicted) in `paths`: each is a
+    file the command of that very tree writes, and running the command there succeeds and changes nothing."""
+    if not all(p.endswith(".lean") for p in paths):
+        return False   # the command writes Lean modules only: spare the build
+    try:
+        with checkout(sha) as tree:
+            if not paths <= tool.generated(tree):
+                return False
+            return tool.write(tree) is None and git("status", "--porcelain", cwd=tree) == ""
+    except ApiError as e:   # no `lake`, or a tree from before step I10: not shown, so a new review
+        print(f"integrate: {sha[:10]} not shown to be a regenerated merge: {e}", file=sys.stderr)
+        return False
+
+
+def in_this_repository(repo: str, pr: dict[str, Any]) -> bool:
+    """Whether the pull request's branch is in `repo` (not a fork's, nor a deleted fork's)."""
+    head_repo = pr["head"]["repo"]
+    return head_repo is not None and bool(head_repo["full_name"] == repo)
+
+
+def merge_kind(sha: str, parents: list[str], trusted: bool) -> MergeKind:
+    """How the two-parent commit `sha` relates to GitHub's merge of its parents. `trusted`: the branch is in this
+    repository (`in_this_repository`); the check of a regenerated merge runs that tree's own tool, so it isn't run for
+    a fork's, even one that landed. It has no default: each caller must say."""
+    return _merge_kind(sha, tuple(parents), trusted)
+
+
+@functools.lru_cache(maxsize=None)
+def _merge_kind(sha: str, parents: tuple[str, ...], trusted: bool) -> MergeKind:
+    merge = text_merge(list(parents))
+    return classify_merge(merge, tree_diff(merge.tree, f"{sha}^{{tree}}"),
+                          lambda paths: trusted and is_regenerated(sha, paths))
+
+
+@functools.lru_cache(maxsize=None)
+def generated_conflict(main: str, head: str) -> bool:
+    """Whether merging `main` into `head` conflicts, as GitHub sees it, only in files that `main`'s tool generates."""
+    conflicted = text_merge([head, main]).conflicted
+    if not conflicted or not all(p.endswith(".lean") for p in conflicted):
+        return False
+    with checkout(main) as tree:
+        return conflicted <= INVENTORY.generated(tree)
+
+
+def regenerate(main: str, head: str, branch: str, tool: Tool = INVENTORY, cwd: str | None = None) -> str:
+    """The refresh of doc/CHECKS.md rule 5 for a conflict in generated files only: a merge of `main` into `head`
+    (parents: head, main) whose generated files the tool wrote. Returns the commit, not pushed. Raises ApiError when
+    another file conflicts, the merged tree doesn't conform, or the tool changed anything else."""
+    with checkout(head) as tree:
+        # The union merge of .gitattributes, so that the tool builds; its result is then overwritten.
+        merged = subprocess.run(["git", "merge", "-q", "--no-commit", "--no-ff", main], capture_output=True, text=True,
+                                check=False, cwd=tree, env={**os.environ, **CANDIDATE_IDENTITY})
+        left = [p for p in git("diff", "--name-only", "--diff-filter=U", cwd=tree).splitlines() if p]
+        if left:
+            raise ApiError(f"merging main leaves conflicts in {left}")
+        if merged.returncode != 0 or git("rev-parse", "MERGE_HEAD", cwd=tree) != main:
+            raise ApiError(f"git merge did not start a merge of main: {merged.stderr.strip()[:300]}")
+        why = tool.write(tree)
+        if why is not None:
+            raise ApiError(f"the merged tree does not conform: {why}")
+        changed = frozenset(p for p in git("diff", "--name-only", cwd=tree).splitlines() if p)
+        extra = [p for p in git("ls-files", "--others", "--exclude-standard", cwd=tree).splitlines() if p]
+        if extra or not changed <= tool.generated(tree):
+            raise ApiError(f"the tool changed files it does not list: {sorted(changed)} {extra}")
+        git("add", "-u", cwd=tree)
+        git("commit", "-q", "-m", f"Merge branch 'main' into {branch}\n\nRefreshed by scripts/integrate.py: the "
+            "generated files are rewritten by `lake exe inventory --write` (doc/CHECKS.md rule 5, I10 K6).",
+            env=CANDIDATE_IDENTITY, cwd=tree)
+        new = git("rev-parse", "HEAD", cwd=tree)
+    assert git("rev-parse", f"{new}^1", f"{new}^2").split() == [head, main], "the refresh has other parents"
+    return new
 
 
 def merges_main(parent: str) -> bool:
@@ -257,16 +417,17 @@ def frozen_head(repo: str, number: int) -> str:
 
 
 def frozen_and_after(repo: str, number: int) -> list[str]:
-    """The frozen head followed by the commits after it (each a clean merge of `main`: its second parent is on
-    `main` and its tree is git's own merge): a clean Codex receipt naming any of them reviewed the frozen head's
-    change (K11). A merge of another branch is a change, reviewed like any commit."""
-    """The change's last commit that is not a clean merge (K11: only a conflict-free merge of `main` keeps the
-    earlier review; a merge with a resolved conflict or an edit is reviewed like any other commit)."""
+    """The frozen head, which is the change's last commit that is not a refresh keeping the review, followed by the
+    commits after it. A refresh keeps the review (K11, I10 K6) when its second parent is on `main` and it is git's own
+    merge, or differs from it only in generated files that the tool gives again. A clean Codex receipt naming any of
+    these commits reviewed the frozen head's change. A merge of another branch, or one with another conflict resolved
+    or an edit, is a change, reviewed like any commit."""
     fetched = subprocess.run(["git", "fetch", "-q", "origin", f"refs/pull/{number}/head",
                               "+refs/heads/main:refs/remotes/origin/main"],
                              capture_output=True, text=True, check=False)
     if fetched.returncode != 0:
         raise ApiError(f"git fetch refs/pull/{number}/head: {fetched.stderr.strip()}")
+    trusted = in_this_repository(repo, gh([f"repos/{repo}/pulls/{number}"]))
     commits = gh_pages(f"repos/{repo}/pulls/{number}/commits")
     if len(commits) >= 250:
         # The endpoint lists at most 250 commits: the history can't be shown complete, so no review is inherited.
@@ -274,7 +435,8 @@ def frozen_and_after(repo: str, number: int) -> list[str]:
     for i in range(len(commits) - 1, -1, -1):
         c = commits[i]
         parents = [p["sha"] for p in c["parents"]]
-        if len(parents) != 2 or not merges_main(parents[1]) or merge_kind(c["sha"], parents) != "clean":
+        if len(parents) != 2 or not merges_main(parents[1]) or \
+                merge_kind(c["sha"], parents, trusted) not in REVIEW_KEPT:
             return [str(x["sha"]) for x in commits[i:]]
     raise ApiError(f"PR {number} has no commit of its own")
 
@@ -382,7 +544,55 @@ def store_published(repo: str, sha: str) -> bool:
 
 
 MEMO_CHECK: Final = "memo-equal"
-MEMO_PATHS: Final = (".github/workflows/audit-full.yml", "scripts/audit-full.lean", "Cleap/Meta/Audit.lean")
+MEMO_WORKFLOW: Final = ".github/workflows/audit-full.yml"
+
+
+def trigger_paths(workflow_text: str) -> tuple[str, ...]:
+    """I10 K2: the `paths` of the workflow's `pull_request` trigger, read from the workflow itself, so that the gate
+    and the trigger share one list. Only the form the workflow uses is read (block lists under `on:` ->
+    `pull_request:` -> `paths:`); anything else raises, so that a reshaped trigger fails the self-test, not silently."""
+    lines = workflow_text.splitlines()
+    out: list[str] = []
+    state = 0   # 0: before `on:`, 1: in `on:`, 2: in `pull_request:`, 3: in its `paths:`
+    for line in lines:
+        bare = line.split("#", 1)[0].rstrip()
+        if not bare:
+            continue
+        indent = len(bare) - len(bare.lstrip())
+        text = bare.strip()
+        if state == 0:
+            if indent == 0 and text in ("on:", '"on":', "'on':"):
+                state = 1
+        elif indent == 0:
+            break
+        elif state == 1 and text == "pull_request:":
+            state, base = 2, indent
+        elif state == 2 and indent <= base:
+            break
+        elif state == 2 and text == "paths:":
+            state, pbase = 3, indent
+        elif state == 3:
+            if indent <= pbase:
+                break
+            m = re.fullmatch(r"-\s*(['\"]?)([^'\"]+)\1", text)
+            if m is None:
+                raise ValueError(f"{MEMO_WORKFLOW}: unreadable trigger path line {line!r}")
+            out.append(m.group(2))
+    if not out:
+        raise ValueError(f"{MEMO_WORKFLOW}: no pull_request paths found")
+    return tuple(out)
+
+
+def memo_paths() -> tuple[str, ...]:
+    """The memo gate's paths: the trigger of the workflow as checked out beside this script (main's, when the
+    integrator runs it from main)."""
+    return trigger_paths((Path(__file__).resolve().parent.parent / MEMO_WORKFLOW).read_text())
+
+
+def memo_touched(files: list[str], paths: tuple[str, ...]) -> bool:
+    """Whether a refresh's changed files make the memo comparison required again (CM1). GitHub's compare lists at
+    most 300 files; a list that long is taken as touching them (the caller passes it truncated)."""
+    return len(files) >= 300 or any(fnmatch.fnmatchcase(f, p) for f in files for p in paths)
 
 
 def advisory_checks(repo: str, number: int, head: str) -> frozenset[str]:
@@ -395,7 +605,7 @@ def advisory_checks(repo: str, number: int, head: str) -> frozenset[str]:
     if not passed:
         return frozenset()
     files = gh([f"repos/{repo}/compare/{frozen}...{head}"]).get("files", [])
-    if len(files) >= 300 or any(f["filename"] in MEMO_PATHS for f in files):
+    if memo_touched([str(f["filename"]) for f in files], memo_paths()):
         return frozenset()
     return frozenset({MEMO_CHECK})
 
@@ -406,6 +616,9 @@ def observe(repo: str, number: int, recorded_main: str, recorded_head: str, move
     m = main_sha(repo)
     behind = not ancestor(repo, m, head)
     done, failed = main_run(repo, m)
+    own = in_this_repository(repo, pr)
+    if behind and pr.get("mergeable") is False and own:
+        git("fetch", "-q", "origin", f"refs/pull/{number}/head", "+refs/heads/main:refs/remotes/origin/main")
     return Obs(pr_open=pr["state"] == "open", main_sha=m, recorded_main=recorded_main, main_moves=moves,
                head_sha=head, recorded_head=recorded_head, behind=behind, mergeable=pr.get("mergeable"),
                store_published=behind and store_published(repo, m),
@@ -413,7 +626,8 @@ def observe(repo: str, number: int, recorded_main: str, recorded_head: str, move
                main_change_code=(not behind) or main_change_code(repo, m),
                checks=checks_on(repo, head), docs_only=docs_only(repo, number),
                advisory=advisory_checks(repo, number, head),
-               codex_clean=codex_state(repo, number))
+               codex_clean=codex_state(repo, number),
+               generated_conflict=behind and pr.get("mergeable") is False and own and generated_conflict(m, head))
 
 
 def now() -> str:
@@ -482,6 +696,20 @@ def _integrate(repo: str, number: int, dry: bool, logpath: str | None, poll: flo
             else:
                 return "stopped", "update-branch did not move the head within five minutes"
             continue
+        if isinstance(a, Regenerate):
+            branch: str = gh([f"repos/{repo}/pulls/{number}"])["head"]["ref"]
+            new = regenerate(o.main_sha, o.head_sha, branch)
+            # A plain push: refused when the branch moved since (the refresh descends from the recorded head only).
+            git("push", "-q", "origin", f"{new}:refs/heads/{branch}")
+            log(logpath, {"pr": number, "event": "regenerated", "head": new, "branch": branch,
+                          "review_kept": merge_kind(new, [o.head_sha, o.main_sha], True) in REVIEW_KEPT,
+                          "note": "tell the change's thread that its branch moved"})
+            for _ in range(60):   # until GitHub shows it on the pull request
+                if gh([f"repos/{repo}/pulls/{number}"])["head"]["sha"] != o.head_sha:
+                    break
+                time.sleep(5)
+            recorded_head = new   # any other head is a stop at the next look
+            continue
         assert isinstance(a, Merge)
         # Recheck both commits just before merging (CLAUDE.md: recheck before merge).
         o2 = observe(repo, number, recorded_main, recorded_head, moves)
@@ -506,9 +734,10 @@ def _integrate(repo: str, number: int, dry: bool, logpath: str | None, poll: flo
 #   workflow:  .github/** and the code under scripts/ (*.sh, *.py, *.lean): what the gates are and how they run;
 #              adding a gate or its test is a workflow change; a plain list under scripts/ (*.txt) is data;
 #   toolchain: the build configuration (a change to it rebuilds every module);
-#   audit:     a file that decides what the audit checks or accepts, listed by file below (its code, and the
-#              exception data and deliberate test subjects it accepts). The lists the audit reads (inventory
-#              entries, pins, the generated import blocks) are data: two changes that both edit one of them
+#   audit:     a file that decides what the audit checks or accepts (I10 K1, refuse by default): every .lean file
+#              under Audit/ and every Cleap/Meta/Audit*.lean, plus three Cleap/Bridge/Audit* modules, unless it is
+#              on the short data list below. The lists the audit reads (inventory entries, pins, the generated
+#              import blocks) are data: two changes that both edit one of them
 #              overlap and are refused by the overlap rule, so they need no class of their own;
 #   near-root: a change whose rebuild set (scripts/rebuild-sets.py, step I9: the touched modules and every
 #              module that imports one) has at least NEAR_ROOT modules, the threshold step I9 reports by.
@@ -517,13 +746,23 @@ NEAR_ROOT: Final = 250
 WORKFLOW_PREFIX: Final = ".github/"
 WORKFLOW_SCRIPT: Final = re.compile(r"^scripts/.*\.(sh|py|lean)$")
 TOOLCHAIN_FILES: Final = frozenset({"lean-toolchain", "lakefile.toml", "lakefile.lean", "lake-manifest.json"})
-AUDIT_CODE: Final = frozenset({
-    "Audit/Contract.lean", "Audit/Coverage.lean", "Audit/ExceptionData.lean", "Audit/Exceptions.lean", "Audit/InventoryMain.lean",
-    "Audit/InventoryTests.lean", "Audit/Main.lean", "Audit/Registration.lean", "Audit/TestSubjects.lean",
-    "Audit/Types.lean",
+AUDIT_ELSEWHERE: Final = frozenset({   # audit policy outside Audit/ and Cleap/Meta/Audit*
     "Cleap/Bridge/AuditAll.lean", "Cleap/Bridge/AuditEqual.lean", "Cleap/Bridge/AuditGates.lean",
 })
+AUDIT_DATA: Final = frozenset({        # generated or pure data under the audit's paths (I10 K1); pins are .pin files
+    "Audit/InventoryExamples.lean",
+})
 AUDIT_CODE_PREFIX: Final = "Cleap/Meta/Audit"   # Cleap/Meta/Audit.lean and the parts split from it (I9)
+
+
+def is_audit_policy(path: str) -> bool:
+    """I10 K1: every `.lean` file under `Audit/` and every `Cleap/Meta/Audit*.lean` is audit policy unless it is on
+    the short data list; a new file is policy until it is listed. The list is short so that it is read."""
+    if path in AUDIT_DATA or not path.endswith(".lean"):
+        return False
+    return path.startswith("Audit/") or path.startswith(AUDIT_CODE_PREFIX) or path in AUDIT_ELSEWHERE
+
+
 NOT_MODULES: Final = (".lake/", "scripts/", ".git/")
 
 
@@ -533,9 +772,25 @@ def excluded_kind(path: str) -> str | None:
         return "workflow"
     if path in TOOLCHAIN_FILES:
         return "toolchain"
-    if path in AUDIT_CODE or (path.startswith(AUDIT_CODE_PREFIX) and path.endswith(".lean")):
+    if is_audit_policy(path):
         return "audit"
     return None
+
+
+def print_audit_classes() -> None:
+    """I10 K1: the class of every tracked file on the audit's paths, printed by the self-test so that a new file,
+    and the class it gets, is seen in the log."""
+    root = Path(__file__).resolve().parent.parent
+    out = subprocess.run(["git", "-C", str(root), "ls-files", "Audit", "Cleap/Meta", "Cleap/Bridge"],
+                         capture_output=True, text=True, check=False)
+    if out.returncode != 0:
+        print("integrate: (no git checkout: audit classes not listed)")
+        return
+    for f in out.stdout.splitlines():
+        name = f.rsplit("/", 1)[-1]
+        if f.startswith("Audit/") or name.startswith("Audit"):
+            if not f.startswith(("Audit/pins/", "Audit/examples/")):   # one data file for each module
+                print(f"integrate: class {excluded_kind(f) or 'data'}: {f}")
 
 
 def module_of(path: str) -> str | None:
@@ -719,10 +974,44 @@ def offered_change(repo: str, number: int, recorded_main: str) -> Change:
                   o.docs_only)
 
 
+def pair_verdict(repo: str, main: str, a: Change, b: Change,
+                 build: Callable[[str, str, Change, Change, str], str] | None = None,
+                 rebuilt: Callable[[str, frozenset[str]], frozenset[str]] = rebuild_set) -> Admit | Refuse:
+    """B1 and B2 for two changes, on the import graph of the tree that holds both, as `candidate` decides them: one
+    change can add an import of a module that the other touches. (`build`, `rebuilt`: replaced by the self-test.)"""
+    try:
+        tip = (build or build_candidate)(repo, main, a, b, f"/tmp/pair-{a.pr}-{b.pr}")
+    except DoesNotMerge as e:   # no such tree: the reasons that need no graph, and this one
+        v = admit(a, b, frozenset(), frozenset())
+        return Refuse(f"{v.why}; {e}" if isinstance(v, Refuse) else str(e))
+    return admit(a, b, rebuilt(tip, a.files), rebuilt(tip, b.files))
+
+
+def log_pairs(repo: str, number: int, logpath: str | None) -> None:
+    """I10 K10: at each selection, record for every other open change whether it would have been admitted beside the
+    selected one, and why not, so that the parked trial can be reopened on evidence. Observation only: an error is
+    logged and never holds the landing."""
+    try:
+        git("fetch", "-q", "origin", "+refs/heads/main:refs/remotes/origin/main")
+        main = main_sha(repo)
+        open_prs = gh([f"repos/{repo}/pulls?state=open&base=main&per_page=100"])
+        others = [int(p["number"]) for p in open_prs if int(p["number"]) != number and not p.get("draft")]
+        if not others:
+            log(logpath, {"pr": number, "event": "pairs", "others": 0})
+            return
+        a = offered_change(repo, number, main)
+        for n in others:
+            v = pair_verdict(repo, main, a, offered_change(repo, n, main))
+            log(logpath, {"pr": number, "event": "pair", "with": n, "admitted": isinstance(v, Admit),
+                          "why": None if isinstance(v, Admit) else v.why})
+    except (ApiError, KeyError, TypeError, ValueError, AssertionError, OSError, subprocess.CalledProcessError) as e:
+        log(logpath, {"pr": number, "event": "pairs", "error": str(e)[:300]})
+
+
 def build_candidate(repo: str, main: str, a: Change, b: Change, workdir: str) -> str:
     """B3: a commit from the recorded main with each exact head merged in order, by two merge commits that keep
-    each change's number and title (B6). Deterministic: the merges carry main's commit date and one identity, so
-    the same three revisions always make the same tip. Raises ApiError on a textual conflict."""
+    each change's number and title (B6). Local: nothing is pushed. Deterministic: the merges carry main's commit date and one identity, so
+    the same three revisions always make the same tip. Raises DoesNotMerge on a textual conflict."""
     date = git("show", "-s", "--format=%cI", main)
     env = {**CANDIDATE_IDENTITY, "GIT_AUTHOR_DATE": date, "GIT_COMMITTER_DATE": date}
     subprocess.run(["git", "worktree", "remove", "--force", workdir], capture_output=True, check=False)
@@ -735,7 +1024,7 @@ def build_candidate(repo: str, main: str, a: Change, b: Change, workdir: str) ->
                                check=False, cwd=workdir, env={**os.environ, **env})
             if r.returncode != 0:
                 subprocess.run(["git", "merge", "--abort"], capture_output=True, check=False, cwd=workdir)
-                raise ApiError(f"#{c.pr} does not merge cleanly onto the candidate: {r.stdout.strip()[:200]}")
+                raise DoesNotMerge(f"#{c.pr} does not merge cleanly onto the candidate: {r.stdout.strip()[:200]}")
         tip = git("rev-parse", "HEAD", cwd=workdir)
     finally:
         subprocess.run(["git", "worktree", "remove", "--force", workdir], capture_output=True, check=False)
@@ -925,6 +1214,10 @@ def self_test() -> int:
     for pub in (False, True):
         d = decide(replace(behind, mergeable=False, store_published=pub))
         assert isinstance(d, Stop) and "conflict" in d.why, d
+    # I10 K6: a conflict only in generated files is refreshed by the script, when a refresh may start; else it waits.
+    gen = replace(behind, mergeable=False, generated_conflict=True)
+    assert isinstance(decide(gen), Wait) and decide(replace(gen, store_published=True)) == Regenerate()
+    assert isinstance(decide(replace(gen, docs_only=True)), Stop)
     # T6 (3): a head that moves during the run stops.
     d = decide(replace(ready, head_sha="z" * 40))
     assert isinstance(d, Stop) and "head moved" in d.why, d
@@ -955,6 +1248,19 @@ def self_test() -> int:
     memo_run = green + (Check(MEMO_CHECK, False, None),)
     assert isinstance(decide(replace(ready, checks=memo_run)), Wait)
     assert decide(replace(ready, checks=memo_run, advisory=frozenset({MEMO_CHECK}))) == Merge(h)
+    # I10 T2 (K2): the gate's paths are the workflow's trigger; a refresh bringing AuditChecks.lean makes it required.
+    paths = memo_paths()
+    assert "Cleap/Meta/AuditChecks.lean" in paths and "Cleap/Meta/Audit.lean" in paths, paths
+    assert memo_touched(["doc/x.md", "Cleap/Meta/AuditChecks.lean"], paths)
+    assert not memo_touched(["doc/x.md", "Cleap/Meta/Inventory.lean"], paths)
+    assert memo_touched([f"f{i}" for i in range(300)], paths)
+    assert trigger_paths("on:\n  pull_request:\n    paths:\n      - 'a/*.lean'\n      - b\njobs:\n") == ("a/*.lean", "b")
+    assert memo_touched(["a/x.lean"], ("a/*.lean",))
+    try:
+        trigger_paths("on:\n  push:\n")
+        raise AssertionError("a workflow with no pull_request paths must be refused")
+    except ValueError:
+        pass
     memo_red = green + (Check(MEMO_CHECK, True, "failure"),)
     assert isinstance(decide(replace(ready, checks=memo_red)), Stop)
     assert decide(replace(ready, checks=memo_red, advisory=frozenset({MEMO_CHECK}))) == Merge(h)
@@ -964,8 +1270,82 @@ def self_test() -> int:
     assert isinstance(decide(replace(ready, main_sha="q" * 40, main_moves=MAX_MAIN_MOVES)), Stop)
     # A required check missing (CI not started on the head): wait, never merge.
     assert isinstance(decide(replace(ready, checks=(Check("build", True, "success"),))), Wait)
+    self_test_regenerate()
     print("integrate: self-test passed (T6: behind main lands; conflict, moved head, red run stop)")
     return self_test_candidate()
+
+
+STAND_IN: Final = """import pathlib, sys
+want = "-- generated\\n" + "".join(p.name + "\\n" for p in sorted(pathlib.Path("entries").iterdir()))
+if "--list-generated" in sys.argv: print("Gen.lean")
+elif "--write" in sys.argv: pathlib.Path("Gen.lean").write_text(want)
+"""
+
+
+def self_test_regenerate() -> None:
+    """I10 T7 (K6), on a scratch repository with a stand-in for `lake exe inventory`: a refresh whose only
+    differences are regenerated files keeps the review; one hand-edited line in a generated file, or one other file
+    changed, asks for a new one. Two changes that each add an entry conflict in the generated file alone (T4)."""
+    with tempfile.TemporaryDirectory(prefix="integrate-test-") as d, contextlib.chdir(d):
+        tool_file, repo = os.path.join(d, "tool.py"), os.path.join(d, "r")
+        Path(tool_file).write_text(STAND_IN)
+        tool = Tool((sys.executable, tool_file))
+        os.makedirs(os.path.join(repo, "entries"))
+        os.chdir(repo)
+        env = {**CANDIDATE_IDENTITY, "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_SYSTEM": os.devnull}
+
+        def commit(msg: str, files: dict[str, str | None], at: str | None = None) -> str:
+            if at is not None:
+                git("checkout", "-q", "--detach", at)
+            for name, text in files.items():
+                if text is None:
+                    os.remove(name)
+                else:
+                    Path(name).write_text(text)
+            git("add", "-A")
+            git("commit", "-q", "--allow-empty", "-m", msg, env=env)
+            return git("rev-parse", "HEAD")
+
+        def added(name: str) -> dict[str, str | None]:
+            """An entry added, with the generated file rewritten."""
+            names = sorted({p.name for p in Path("entries").iterdir()} | {name})
+            return {f"entries/{name}": f"reason of {name}\n", "Gen.lean": "-- generated\n" + "".join(n + "\n" for n in names)}
+
+        def kind(sha: str) -> MergeKind:
+            merge = text_merge(git("rev-parse", f"{sha}^1", f"{sha}^2").split())
+            return classify_merge(merge, tree_diff(merge.tree, f"{sha}^{{tree}}"), lambda ps: is_regenerated(sha, ps, tool))
+
+        def amended(sha: str, files: dict[str, str | None]) -> str:
+            commit("x", files, at=sha)
+            return git("commit-tree", git("rev-parse", "HEAD^{tree}"), "-p", f"{sha}^1", "-p", f"{sha}^2", "-m", "m", env=env)
+
+        git("init", "-q", "-b", "base")
+        base = commit("base", {".gitattributes": "Gen.lean merge=union\n", "A.lean": "a\n", "B.lean": "b\n", **added("m")})
+        head = commit("change", {**added("n"), "A.lean": "a, changed\n"}, at=base)
+        main = commit("main", added("o"), at=base)
+        assert text_merge([head, main]).conflicted == {"Gen.lean"}, "T4: the entries conflict"
+        good = regenerate(main, head, "x", tool)
+        assert git("show", f"{good}:Gen.lean") == "-- generated\nm\nn\no" and kind(good) == "regenerated", kind(good)
+        assert kind(amended(good, {"Gen.lean": "-- generated\nm\nn\no\n-- by hand\n"})) == "conflict"
+        assert kind(amended(good, {"B.lean": "b, changed\n"})) == "conflict"
+        assert kind(amended(good, {"notes.txt": "new\n"})) == "conflict"
+        # A merge clean for git and equal to it; the same with an edit.
+        other = commit("main 2", {"B.lean": "b, changed\n"}, at=base)
+        git("checkout", "-q", "--detach", head)
+        git("merge", "-q", "--no-ff", "-m", "m", other, env=env)
+        clean = git("rev-parse", "HEAD")
+        assert kind(clean) == "clean" and kind(amended(clean, {"A.lean": "a, edited\n"})) == "edited"
+        # A file changed on one side and deleted on the other: a conflict, although the merge kept git's version.
+        gone = commit("main 3", {**added("o"), "A.lean": None}, at=base)
+        kept = git("commit-tree", f"{good}^{{tree}}", "-p", head, "-p", gone, "-m", "m", env=env)
+        assert text_merge([head, gone]).conflicted == {"Gen.lean", "A.lean"} and kind(kept) == "conflict"
+        try:
+            regenerate(gone, head, "x", tool)
+            raise AssertionError("a conflict outside the generated files must be refused")
+        except ApiError as e:
+            assert "A.lean" in str(e), e
+        os.chdir(d)
+    print("integrate: regenerated refresh self-test passed (I10 T7)")
 
 
 def self_test_candidate() -> int:
@@ -1003,6 +1383,12 @@ def self_test_candidate() -> int:
     # Dependence: b touches a module that imports one a touches (it is in a's rebuild set), or the other way.
     assert refused(admit(a, b, small_a | {"Cleap.Y"}, small_b), "#2 depends on #1")
     assert refused(admit(a, b, small_a, small_b | {"Cleap.X"}), "#1 depends on #2")
+    # I10 T1 (K1): policy by default; the data list is short.
+    for path in ("Audit/Library.lean", "Audit/Inventory.lean", "Audit/New.lean", "Cleap/Meta/AuditNew.lean"):
+        assert excluded_kind(path) == "audit", path
+    for path in ("Audit/InventoryExamples.lean", "Audit/pins/generated/Cleap.X.pin", "Audit/README.md"):
+        assert excluded_kind(path) is None, path
+    print_audit_classes()
     assert module_of("scripts/audit-full.lean") is None and module_of("Cleap/Y.lean") == "Cleap.Y"
     assert module_of("doc/trace/Y.md") is None
     # The candidate's decisions.
@@ -1045,8 +1431,35 @@ def self_test_candidate() -> int:
     assert codex_summary(st % ("a" * 40, "true", "completed")) == ("a" * 40, False)
     assert codex_summary(st % ("a" * 40, "null", "running")) is None
     assert codex_summary("<!-- codex-review-state:v1 {not json} -->") is None
-    print("integrate: candidate self-test passed (B1/B2 refusals; T3 red discarded, T4 moved head discarded)")
+    # I10 K10: a logged pair is judged on the tree that holds both changes, where one may import what the other
+    # touches though neither does on main; two changes that conflict are refused for that.
+    pa = Change(1, "1" * 40, "", frozenset({"Cleap/Bridge/X.lean"}), True, False)
+    pb = Change(2, "2" * 40, "", frozenset({"Cleap/Bridge/Y.lean"}), True, False)
+    x, y = "Cleap.Bridge.X", "Cleap.Bridge.Y"
+    graphs = {("main", pa.files): {x}, ("tip", pa.files): {x, y}, ("main", pb.files): {y}, ("tip", pb.files): {y}}
+
+    def graph(rev: str, files: frozenset[str]) -> frozenset[str]:
+        return frozenset(graphs[rev, files])
+
+    def conflict(*_: object) -> str:
+        raise DoesNotMerge("#2 does not merge cleanly onto the candidate")
+    assert isinstance(admit(pa, pb, graph("main", pa.files), graph("main", pb.files)), Admit)
+    pv = pair_verdict("r", "main", pa, pb, lambda *_: "tip", graph)
+    assert isinstance(pv, Refuse) and "imports a module #1 changes" in pv.why, pv
+    pv = pair_verdict("r", "main", pa, pb, conflict, graph)
+    assert isinstance(pv, Refuse) and "does not merge" in pv.why, pv
+    # I10 T8 (K10): `candidate --land` refuses before any call to GitHub or git (so it changes nothing).
+    err = io.StringIO()
+    with contextlib.redirect_stderr(err):
+        assert main_candidate(["--read", t, "--land", "1", "2"]) == 2
+        assert main_candidate(["--land", "1", "2"]) == 2
+    assert "parked" in err.getvalue(), err.getvalue()
+    print("integrate: candidate self-test passed (B1/B2 refusals; T3 red discarded, T4 moved head discarded; T8 --land refused)")
     return 0
+
+
+LAND_REFUSED: Final = ("candidate --land refused: the trial of two changes is parked (Tim, 21 December; "
+                       "doc/integration/PLAN.md section 7, doc/TASK-I10.md K10). The dry run (--read) still works.")
 
 
 CANDIDATE_EXIT: Final = {"landed": 0, "stopped": 1, "would-land": 3, "built": 4, "discarded": 5}
@@ -1056,7 +1469,7 @@ def main_candidate(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(prog="integrate.py candidate")
     ap.add_argument("--repo", default="trbarbour/cleap")
     ap.add_argument("--read", default=None, metavar="TIP", help="the tip whose combined diff was read: run it")
-    ap.add_argument("--land", action="store_true", help="land a green candidate (only once CLAUDE.md allows it)")
+    ap.add_argument("--land", action="store_true", help="refused: the trial is parked (I10 K10)")
     ap.add_argument("--log", default=None)
     ap.add_argument("--poll", type=float, default=60.0)
     ap.add_argument("prs", nargs=2, type=int)
@@ -1064,8 +1477,8 @@ def main_candidate(argv: list[str]) -> int:
         args = ap.parse_args(argv)
     except SystemExit as e:
         return 2 if e.code else 0
-    if args.land and args.read is None:
-        print("integrate: --land needs --read TIP", file=sys.stderr)
+    if args.land:
+        print(f"integrate: {LAND_REFUSED}", file=sys.stderr)
         return 2
     outcome, detail = candidate(args.repo, args.prs[0], args.prs[1], args.read, args.land, args.log, args.poll)
     print(f"integrate: candidate #{args.prs[0]} + #{args.prs[1]}: {outcome}: {detail}")
@@ -1112,6 +1525,7 @@ def main(argv: list[str]) -> int:
         print("integrate: a change is listed twice", file=sys.stderr)
         return 2
     for n in args.prs:
+        log_pairs(args.repo, n, args.log)
         outcome, detail = integrate(args.repo, n, args.dry_run, args.log, args.poll)
         if outcome == "stopped":
             print(f"integrate: stopped at PR {n}: {detail}", file=sys.stderr)
