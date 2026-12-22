@@ -49,7 +49,7 @@ Both parts were then tried on the table's closed `(y, y)`, with its generated `s
 | Y5 | Every read, one unknown | A second field that asks for another number excludes the point. The reply names the field, or the guard, that failed. A point that is included shows the unknown. |
 | Y6 | Order | Fields first, then the shared choices, then a bounded unknown as today. A field may be fixed only under one alternative of a choice, and by different fields under different alternatives: eliminate after the split. |
 | Y7 | What remains | An unknown that no field fixes and no choice bounds keeps today's refusal by name, also when others were eliminated. |
-| Y8 | A choice after `free` | The body's alternatives are read below the numbers' quantifiers as they are below a shared choice (G12). The same description of bindings, one reader. The graph is a disjunction **inside** the quantifiers, so that both alternatives speak of one `y`. |
+| Y8 | A choice after `free` | The body's alternatives are read below the numbers' quantifiers as they are below a shared choice (G12). The same description of bindings, one reader. The graph is a disjunction inside the quantifiers. (With one quantifier for each alternative it would be the same relation, since `∃` distributes over `∨`; the first form keeps one description of the bindings.) What must not be split is **the reads within an alternative**: guard and result speak of one `y`. |
 | Y9 | Its pin | `G12Undef.freeOnly` changes from a refusal to a graph. Say in the report which of step E10's pins move, and why each did. |
 | Y10 | Empty and unread | A relation proved empty is a result. A program not read is a refusal. They are never shown alike. |
 
@@ -69,7 +69,7 @@ Both parts were then tried on the table's closed `(y, y)`, with its generated `s
 | T2 | Variants beside them: `(y, succ y)`, `(succ y, y)`, `(y, y)` at unequal fields, a field below its `k`, a third unknown that no field fixes, a field that always fails, a choice under which different fields fix the unknown. |
 | T3 | Y1: a source theorem of another query with a similar name; one with the inputs exchanged; one whose program has an atom. Each is refused, with its own message. |
 | T4 | Y4: a mutant that takes `y` from a field and doesn't check the guard admits a point that the graph excludes. |
-| T5 | H3: a mutant with one quantifier for each alternative differs on a program that reads the unknown after the choice. |
+| T5 | H3: a mutant that quantifies the guard's read and the result's read of one unknown apart, within an alternative, admits a value that the graph excludes: for `(atom!(y ≤ 1) &> y) <|> …`, a number above 1 that the other alternative doesn't give. |
 | T6 | An alias chain through `z <|> z` for a `z` that always fails (the review's case): empty, and proved so. |
 | T7 | `(atom!(b ≤ a) &> a) <|> (atom!(a ≤ b) &> b)` over two `free` numbers: its `graph_iff`, printed. |
 

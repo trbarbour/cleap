@@ -35,7 +35,7 @@ Run in Lean 4.25.0 (the appendix): a term with separate contexts for results and
 | W1 | Emitted, not interpreted (Q1) | The unit's arm is written by `emit`. The interpreter stays, small and independent: S4 is proved against it for each unit, S5 is computed. |
 | W2 | Two contexts | A result can't be run and a delayed computation can't be read: the types forbid it. No conversion between them is offered. |
 | W3 | What a run is | The path of arms, each with the address of its selection; the address of the execution **through the runs of delayed computations it is inside**; the call. Two runs of one delayed computation are two. |
-| W4 | On one path | S1 is stated on runs: two that no selection separates don't have one supply. Runs in arms that exclude each other may share one, and so may two reads of one result. |
+| W4 | On one path | S1 is stated on runs: two that no selection separates don't have one supply, whether they call the recursion or the predicate. Runs in arms that exclude each other may share one, and so may two reads of one result. |
 | W5 | What S1 to S3 describe | Allocation and sharing in the body before inlining. They say nothing of how often compiled code evaluates anything, and the report doesn't call it a count of evaluations. |
 | W6 | The bridge | From S1 to S3 and `den_congr` to the exact statement that G3 protects, for the unit named. V20's theorem for `filter` stays as a regression, proved again from the term. |
 | W7 | What S5 compares | Terms, by decidable equality, before any reduction of the emitted body. Bindings keep their order; an unused binding stays; metadata and binder names are ignored; instances and universe levels are not. Written down with the reader. |
@@ -58,7 +58,7 @@ Run in Lean 4.25.0 (the appendix): a term with separate contexts for results and
 
 | Id | Test |
 | --- | --- |
-| T1 | The six terms of the appendix, and a selection inside a delayed computation. |
+| T1 | The seven terms of the appendix, and a selection inside a delayed computation. |
 | T2 | S5 for each; then one mutation of the emitted body for each form (a discarded binding, a binding exchanged with a delayed one, two reads for two runs, the arms exchanged): each is caught, and the report says by which of S4 and S5. |
 | T3 | The refusal's regressions: a discarded argument, a call hidden in a digit, a matcher and a fuel level that run twice, another unit's theorem, a table of operations changed under the same occurrences. |
 | T4 | W9 on every unit of the class in the tree; the number compared is printed. |
@@ -193,10 +193,10 @@ theorem den_congr {B L : Type} {A A' : Alg B L} (h0 : A'.sel = A.sel) (h1 : A'.s
     have a1 := ih₁ ρ δ (fun d m => h d (.inl (.inr m))) (fun d m => h' d (.inl (.inr m)))
     have a2 := ih₂ ρ δ (fun d m => h d (.inr m)) (fun d m => h' d (.inr m))
     cases b <;> simp only [den, h0, h1, a0, a1, a2]
-/-- On one path each supply goes to one execution. -/
+/-- On one path each supply goes to one execution, a call of the recursion and one of the predicate alike. -/
 def once (l : List Run) : Bool :=
   (l.zipIdx).all fun p => (l.zipIdx).all fun q =>
-    p.2 == q.2 || p.1.apart q.1 || p.1.isRec != q.1.isRec || p.1.digit != q.1.digit
+    p.2 == q.2 || p.1.apart q.1 || p.1.digit != q.1.digit
 /-- `filter`: the recursion bound once, read in each arm. -/
 def filt : Tm [] [] .list := .bind (.call 1) (.select (.ask 0) (.read .here) (.op1 0 (.read .here)))
 /-- The same with the recursion delayed: one run in each arm, never two together. -/
@@ -208,7 +208,9 @@ def twice : Tm [] [] .list := .bind (.call 1) (.op2 0 (.read .here) (.read .here
 /-- Bound and unused: one run. Delayed and unused: none. -/
 def unusedB : Tm [] [] .list := .bind (.call 1) (.op0 0)
 def unusedD : Tm [] [] .list := .delay (.call 1) (.op0 0)
-#guard [filt, filtD, nest, twice, unusedB, unusedD].map (fun e => ((runs [] e).length, once (runs [] e)))
-  = [(2, true), (3, true), (2, false), (1, true), (1, true), (0, true)]
+/-- The recursion and the predicate given one supply. -/
+def clash : Tm [] [] .list := .bind (.call 0) (.select (.ask 0) (.read .here) (.op1 0 (.read .here)))
+#guard [filt, clash, filtD, nest, twice, unusedB, unusedD].map (fun e => ((runs [] e).length, once (runs [] e)))
+  = [(2, true), (2, false), (3, true), (2, false), (1, true), (1, true), (0, true)]
 end Occ
 ```
