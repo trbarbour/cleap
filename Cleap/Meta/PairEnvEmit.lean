@@ -362,9 +362,11 @@ structure JRoot where
   det : Bool := false
   /-- Step G9.2: a deterministic binding's source term and its `DetT` proof (syntax). -/
   detTm : Option (Term × Term) := none
-  /-- Step G10.1: a shared choice's two alternatives and their `DetT` proofs (syntax); `root` is its
-  decision root. -/
-  choiceTm : Option (Term × Term × Term × Term) := none
+  /-- Steps G10.1, G11.4: a shared choice's source term and its tree of alternatives (`ChoicePick.Alts`,
+  syntax); `root` is its first decision root. -/
+  choiceTm : Option (Term × Term) := none
+  /-- Step G11.4 (Y6): the roots reserved for a shared choice, one per binary decision, `root` first. -/
+  reserved : List (List Nat) := []
 
 /-- **A recognised deterministic binding** (step G9.2, D3): its bound term is `succ^k (var y)` for
 an earlier `free` number binding `y` (binding number `src`). The class of deterministic terms is a
@@ -375,17 +377,23 @@ structure JDet where
   /-- Step G9 (T2): the binding is `failed` (`DetT.failed`, the value `⊥`); `src` is unused. -/
   failed : Bool := false
 
-/-- **An alternative of a recognised shared choice** (step G10.1, Y8): `succ^k 0` (`src = none`), or
-`succ^k y` for an earlier `free` number binding `y` (binding number `src`). Both are deterministic
-(`DetT`), so the choice is realised by the value its one decision picks (`Real.choice`). -/
-structure JAlt where
-  src : Option Nat
-  succs : Nat
+/-- **An alternative of a recognised shared choice** (steps G10.1, G11.4): `succ^k 0` (`src = none`), or
+`succ^k y` for an earlier number binding `y` (binding number `src`); a failure; or a choice between
+two alternatives (Y6: the source's binary tree is kept). The first two are deterministic (`DetT`). -/
+inductive JAlt where
+  | det (src : Option Nat) (succs : Nat)
+  | failed
+  | choice (left right : JAlt)
 
 /-- **A recognised shared choice** (step G10.1): `ea ? eb`, both alternatives recognised. -/
 structure JChoice where
   left : JAlt
   right : JAlt
+
+/-- The number of binary decisions of an alternative. -/
+def JAlt.decisions : JAlt → Nat
+  | .choice l r => l.decisions + r.decisions + 1
+  | _ => 0
 
 /-- The lifted type of a pair of numbers. -/
 def pairNTy : MetaM Term := `(Prod.L Cleap.Std.N.L Cleap.Std.N.L)
@@ -398,6 +406,8 @@ def jset (sh : IO.Ref (Array (Option JRoot))) (k : Nat) (r : JRoot) : MetaM Unit
   | some r' =>
     unless r'.root == r.root && r'.isPair == r.isPair do
       refuseP m!"the shared binding {k + 1} is realised on two roots ({r'.root} and {r.root})"
+    unless r'.reserved == r.reserved do
+      refuseP m!"the shared choice {k + 1} is realised on two sets of roots ({r'.reserved} and {r.reserved})"
 
 /-- **Step G10.4 (Y7), a reader of a field ID**: `ID.arg k i` gives `some i`, the ID of the pair whose
 field it is; anything else `none`. The component is returned as data, so no extraction runs before
@@ -424,47 +434,83 @@ register_option logic.pairSource.mutantSplitChoiceRoot : Bool := {
   descr := "(test mutant) #logic_pair_source gives a second read of a shared choice its own root"
 }
 
-/-- Step G10.1: the runtime term of one alternative of a shared choice, read as data (Y7): its
-`Reads` proof and its no-atom proof, recording the root of a `free` number binding it reads. -/
-def jaltRead (sh : IO.Ref (Array (Option JRoot))) (k : Nat) (a : JAlt) (t₀ : Expr) :
-    TermElabM (Term × Term) := do
+mutual
+
+/-- **The reader of a number binding's runtime term** (steps G10.1, G11.4): its `Reads` proof and its
+no-atom proof, for the binding `k`: a `free` one is a hole on its root (recorded), a deterministic one
+the successors of its source, a shared choice the one runtime choice (`jchoiceRead`). -/
+partial def jbindingRead (sh : IO.Ref (Array (Option JRoot))) (dets : Array (Option JDet))
+    (chs : Array (Option JChoice)) (owner k : Nat) (t₀ : Expr) : TermElabM (Term × Term) := do
+  if let some ch := chs[k]?.join then return ← jchoiceRead sh dets chs k ch t₀
+  if let some d := dets[k]?.join then
+    if d.failed then
+      refuseP m!"an alternative of the shared choice {owner + 1} reads the `failed` binding {k + 1}"
+    return ← jsuccRead sh dets chs owner d.src d.succs t₀
+  let (hc, hcargs) ← view t₀
+  unless hc == ``Cleap.Std.N.L.hole do
+    refuseP m!"an alternative of the shared choice {owner + 1} whose shared term does not read a \
+      number hole:{indentExpr t₀}"
+  let some i := hcargs.back? | refuseP m!"internal: a hole without an ID"
+  let some p ← progRoot i | refuseP m!"a hole that is not on a root:{indentExpr t₀}"
+  jset sh k { root := p, ty := mkCIdent ``Cleap.Std.N.L, isPair := false }
+  return (← `(Cleap.Bridge.ChoiceBind.Reads.self _), ← `(KicsLean.BranchTerm.noAtom_hole _))
+
+/-- `n` successors of the runtime term of binding `k`. -/
+partial def jsuccRead (sh : IO.Ref (Array (Option JRoot))) (dets : Array (Option JDet))
+    (chs : Array (Option JChoice)) (owner k n : Nat) (t₀ : Expr) : TermElabM (Term × Term) := do
+  jaddSuccs n (← jbindingRead sh dets chs owner k (← jdropSuccs owner n t₀))
+
+/-- `t₀` without its `n` successors. -/
+partial def jdropSuccs (owner n : Nat) (t₀ : Expr) : MetaM Expr := do
   let mut t := t₀
-  for _ in [0:a.succs] do
+  for _ in [0:n] do
     let (sc, sargs) ← view t
     unless sc == ``Cleap.Std.N.L.succ do
-      refuseP m!"an alternative of the shared choice {k + 1} whose shared term is not the successor \
+      refuseP m!"an alternative of the shared choice {owner + 1} whose shared term is not the successor \
         it reads:{indentExpr t₀}"
     let some t' := sargs.back? | refuseP m!"internal: a successor without an argument"
     t := t'
-  let (hc, hcargs) ← view t
-  let mut r : Term ← `(Cleap.Bridge.ChoiceBind.Reads.zero)
-  let mut na : Term ← `(KicsLean.N.L.NoAtom.zero)
-  match a.src with
-  | none =>
-    unless hc == ``Cleap.Std.N.L.zero do
-      refuseP m!"an alternative of the shared choice {k + 1} whose shared term is not the numeral \
-        it reads:{indentExpr t₀}"
-  | some src =>
-    unless hc == ``Cleap.Std.N.L.hole do
-      refuseP m!"an alternative of the shared choice {k + 1} whose shared term does not read a \
-        number hole:{indentExpr t₀}"
-    let some i := hcargs.back? | refuseP m!"internal: a hole without an ID"
-    let some p ← progRoot i | refuseP m!"a hole that is not on a root:{indentExpr t₀}"
-    jset sh src ⟨p, mkCIdent ``Cleap.Std.N.L, false, false, none, none⟩
-    r ← `(Cleap.Bridge.ChoiceBind.Reads.self _)
-    na ← `(KicsLean.BranchTerm.noAtom_hole _)
-  for _ in [0:a.succs] do
+  return t
+
+/-- The proofs for `n` successors of a term read by `r`. -/
+partial def jaddSuccs (n : Nat) (r : Term × Term) : MetaM (Term × Term) := do
+  let mut (r, na) := r
+  for _ in [0:n] do
     r ← `(Cleap.Bridge.ChoiceBind.Reads.succ $r (fun _ => rfl))
     na ← `($(mkCIdent `Cleap.Bridge.DetTrack.noAtom_succ) $na)
   return (r, na)
 
-/-- **Step G10.1, the reader of a shared choice** (Y1, Y2, Y7): the target of a read of the choice
-binding `k` must be the runtime choice `choice2 (.prog p) (fun _ => tA) (fun _ => tB)` on one root
-`p` (kept unreduced by `reduceKeepChoice`); the shape is read as data (each component by a reader
-that returns it or refuses with a reason). Records `p` as the binding's root (`jset`: a second read
-on another root is refused), and returns the `Reads` and no-atom proofs. -/
-def jchoiceRead (sh : IO.Ref (Array (Option JRoot))) (_nb k : Nat) (ch : JChoice) (tgt : Expr) :
-    TermElabM (Term × Term) := do
+/-- Step G10.1: the runtime term of one alternative of a shared choice, read as data (Y7): its
+`Reads` proof, its no-atom proof and the roots of the decisions inside it (step G11.4), recording the
+roots of the bindings it reads. -/
+partial def jaltRead (sh : IO.Ref (Array (Option JRoot))) (dets : Array (Option JDet))
+    (chs : Array (Option JChoice)) (k : Nat) (a : JAlt) (t₀ : Expr) :
+    TermElabM (Term × Term × List (List Nat)) := do
+  match a with
+  | .det (some src) n =>
+    let (r, na) ← jsuccRead sh dets chs k src n t₀
+    return (r, na, [])
+  | .det none n =>
+    let (hc, _) ← view (← jdropSuccs k n t₀)
+    unless hc == ``Cleap.Std.N.L.zero do
+      refuseP m!"an alternative of the shared choice {k + 1} whose shared term is not the numeral \
+        it reads:{indentExpr t₀}"
+    let (r, na) ← jaddSuccs n (← `(Cleap.Bridge.ChoiceBind.Reads.zero), ← `(KicsLean.N.L.NoAtom.zero))
+    return (r, na, [])
+  | .failed =>
+    let (hc, _) ← view t₀
+    unless hc == ``Cleap.Std.N.L.fail || hc == ``KicsLean.NonDet.fail do
+      refuseP m!"a failing alternative of the shared choice {k + 1} whose shared term is not a \
+        failure:{indentExpr t₀}"
+    return (← `(Cleap.Bridge.ChoiceBind.Reads.failed), ← `(KicsLean.N.L.NoAtom.fail), [])
+  | .choice l r =>
+    let (_, rs, pf, na) ← jnodeRead sh dets chs k ⟨l, r⟩ t₀
+    return (pf, na, rs)
+
+/-- One binary choice of a tree: its root, the roots of the tree from it, and the proofs. -/
+partial def jnodeRead (sh : IO.Ref (Array (Option JRoot))) (dets : Array (Option JDet))
+    (chs : Array (Option JChoice)) (k : Nat) (ch : JChoice) (tgt : Expr) :
+    TermElabM (List Nat × List (List Nat) × Term × Term) := do
   unless tgt.isAppOfArity ``Cleap.choice2 5 do
     refuseP m!"a read of the shared choice {k + 1} whose shared term is not a binary choice:{indentExpr tgt}"
   let #[_, _, i, a, b] := tgt.getAppArgs
@@ -477,25 +523,42 @@ def jchoiceRead (sh : IO.Ref (Array (Option JRoot))) (_nb k : Nat) (ch : JChoice
     if body.hasLooseBVars then
       refuseP m!"a read of the shared choice {k + 1} whose alternative reads its suspension:{indentExpr tgt}"
     return body
-  let tA ← altOf a
-  let tB ← altOf b
+  let (rA, nA, rsA) ← jaltRead sh dets chs k ch.left (← altOf a)
+  let (rB, nB, rsB) ← jaltRead sh dets chs k ch.right (← altOf b)
+  return (p, p :: (rsA ++ rsB), ← `(Cleap.Bridge.ChoiceBind.Reads.choice2 $rA $rB (fun _ => rfl)),
+    ← `(Cleap.Bridge.ChoiceBind.noAtom_choice2 $nA $nB))
+
+/-- **Step G10.1, the reader of a shared choice** (Y1, Y2, Y7): the target of a read of the choice
+binding `k` must be the runtime choice `choice2 (.prog p) (fun _ => tA) (fun _ => tB)` on one root
+`p` (kept unreduced by `reduceKeepChoice`), an alternative being a choice again where the source's is
+(step G11.4); the shape is read as data (each component by a reader that returns it or refuses with a
+reason). Records the tree's roots as the binding's (`jset`: a second read on other roots is refused),
+and returns the `Reads` and no-atom proofs. -/
+partial def jchoiceRead (sh : IO.Ref (Array (Option JRoot))) (dets : Array (Option JDet))
+    (chs : Array (Option JChoice)) (k : Nat) (ch : JChoice) (tgt : Expr) :
+    TermElabM (Term × Term) := do
+  let (p, rs, pf, na) ← jnodeRead sh dets chs k ch tgt
   -- T4's mutant: a second read on a root of its own (caught by `jset`).
   let p := if logic.pairSource.mutantSplitChoiceRoot.get (← getOptions) && ((← sh.get)[k]?.join).isSome
     then p ++ [0] else p
-  jset sh k ⟨p, mkCIdent ``Cleap.Std.N.L, false, false, none, none⟩
-  let (rA, nA) ← jaltRead sh k ch.left tA
-  let (rB, nB) ← jaltRead sh k ch.right tB
-  return (← `(Cleap.Bridge.ChoiceBind.Reads.choice2 $rA $rB (fun _ => rfl)),
-    ← `(Cleap.Bridge.ChoiceBind.noAtom_choice2 $nA $nB))
+  jset sh k { root := p, ty := mkCIdent ``Cleap.Std.N.L, isPair := false, reserved := rs }
+  return (pf, na)
+
+end
 
 /-- Step G10.1: `Meta.reduce`, keeping each binary choice `Cleap.choice2 i a b` as a choice of its
 reduced ID and alternatives, so that the reader of a shared choice sees it (`jchoiceRead`) and the
-proof's term is the choice itself. -/
-def reduceKeepChoice (T : Expr) : MetaM Expr := do
+proof's term is the choice itself. The alternatives are reduced in the same way (step G11.4: a choice
+inside an alternative is kept too). -/
+partial def reduceKeepChoice (T : Expr) : MetaM Expr := do
+  -- The outermost choices: a choice inside an alternative is met in the recursive call.
   let found ← IO.mkRef (#[] : Array Expr)
-  forEachExpr T fun e => do
-    if e.isAppOfArity ``Cleap.choice2 5 && !e.hasLooseBVars then
+  let isChoice (e : Expr) : Bool := e.isAppOfArity ``Cleap.choice2 5 && !e.hasLooseBVars
+  Meta.forEachExpr' T fun e => do
+    if isChoice e then
       unless (← found.get).contains e do found.modify (·.push e)
+      return false
+    return true
   let apps ← found.get
   if apps.isEmpty then return ← Meta.reduce T
   let tys ← apps.mapM inferType
@@ -504,8 +567,10 @@ def reduceKeepChoice (T : Expr) : MetaM Expr := do
     let R ← Meta.reduce T'
     let red ← apps.mapM fun e => do
       let args := e.getAppArgs
+      let alt (a : Expr) : MetaM Expr := lambdaTelescope a fun ys b => do
+        mkLambdaFVars ys (← reduceKeepChoice b)
       return mkAppN e.getAppFn #[args[0]!, args[1]!, ← Meta.reduce args[2]!,
-        ← Meta.reduce args[3]!, ← Meta.reduce args[4]!]
+        ← alt args[3]!, ← alt args[4]!]
     return R.replaceFVars xs red
 
 /-- The result reader: soundness, completeness and no-atom syntax for a source result against its
@@ -521,7 +586,7 @@ partial def jmatch (sh : IO.Ref (Array (Option JRoot))) (nb : Nat) (hq : List Na
     -- Step G10.1 (Y1, Y2): a variable bound to a shared choice reads the one runtime choice the
     -- lifted program shares for it, on one decision root (`Reads.choice2`).
     if let some (some ch) := chs[k]? then
-      let (r, na) ← jchoiceRead sh nb k ch tgt
+      let (r, na) ← jchoiceRead sh dets chs k ch tgt
       return (← `(Cleap.Bridge.ChoiceBind.FS.reads $r), ← `(Cleap.Bridge.ChoiceBind.FC.reads $r), na)
     -- Step G9.2 (D3, D4): a variable bound to a deterministic term reads the one runtime term the
     -- lifted program shares for it: `succ^k` of the hole of the earlier binding.
@@ -537,7 +602,7 @@ partial def jmatch (sh : IO.Ref (Array (Option JRoot))) (nb : Nat) (hq : List Na
         t := sargs.back!
       -- Step G10 (T3): a deterministic binding over a shared choice reads the choice's one value.
       if let some (some ch) := chs[d.src]? then
-        let (r₀, na₀) ← jchoiceRead sh nb d.src ch t
+        let (r₀, na₀) ← jchoiceRead sh dets chs d.src ch t
         let mut r := r₀
         let mut na := na₀
         for _ in [0:d.succs] do
@@ -548,7 +613,7 @@ partial def jmatch (sh : IO.Ref (Array (Option JRoot))) (nb : Nat) (hq : List Na
       unless hc == ``Cleap.Std.N.L.hole do
         refuseP m!"a deterministic binding whose shared term does not read a number hole:{indentExpr tgt}"
       let some p ← progRoot hcargs.back! | refuseP m!"a hole that is not on a root:{indentExpr tgt}"
-      jset sh d.src ⟨p, mkCIdent ``Cleap.Std.N.L, false, false, none, none⟩
+      jset sh d.src { root := p, ty := mkCIdent ``Cleap.Std.N.L, isPair := false }
       let mut yv : Term ← `(Cleap.Source.Var.here)
       for _ in [0:nb - 1 - d.src] do yv ← `(Cleap.Source.Var.there $yv)
       let hS ← hq' p
@@ -564,12 +629,12 @@ partial def jmatch (sh : IO.Ref (Array (Option JRoot))) (nb : Nat) (hq : List Na
       unless ← isDefEq (← inferType src) (← mkAppM ``Cleap.Source.Tm #[args[0]!,
           ← mkAppM ``Cleap.Source.Ty.pair #[mkConst ``Cleap.Source.Ty.nat, mkConst ``Cleap.Source.Ty.nat]]) do
         refuseP m!"a pair variable that is not a pair of numbers (the joint route reads `nat × nat`)"
-      jset sh k ⟨p, ← pairNTy, true, false, none, none⟩
+      jset sh k { root := p, ty := ← pairNTy, isPair := true }
     else
       let some (_, α) := holeTable.find? (·.1 == h)
         | refuseP m!"a variable whose target is not a hole of the table or a pair hole:{indentExpr tgt}"
       let some p ← progRoot hargs.back! | refuseP m!"a hole that is not on a root:{indentExpr tgt}"
-      jset sh k ⟨p, mkCIdent α, false, false, none, none⟩
+      jset sh k { root := p, ty := mkCIdent α, isPair := false }
     return (← `(Cleap.Bridge.PairEnvKit.FS.var fun _ => rfl),
       ← `(Cleap.Bridge.PairEnvKit.FC.var fun _ => rfl), ← `(KicsLean.BranchTerm.noAtom_hole _))
   if c == ``Cleap.Source.Tm.pair then
@@ -607,7 +672,7 @@ partial def jmatch (sh : IO.Ref (Array (Option JRoot))) (nb : Nat) (hq : List Na
     let want := if c == ``Cleap.Source.Tm.fst then 0 else 1
     unless idx == want do refuseP m!"a projection against the other field's ID"
     let some p ← progRoot aargs[1]! | refuseP m!"a field of a pair that is not on a root"
-    jset sh k ⟨p, ← pairNTy, true, false, none, none⟩
+    jset sh k { root := p, ty := ← pairNTy, isPair := true }
     let pj ← if c == ``Cleap.Source.Tm.fst then `(Cleap.Bridge.PairEnvAtom.Proj.fst)
       else `(Cleap.Bridge.PairEnvAtom.Proj.snd)
     let hqS ← hq p
@@ -743,12 +808,45 @@ partial def jaltOf? (e : Expr) : MetaM (Option (Option Nat × Nat)) := do
     return (← jaltOf? a).map fun (v, k) => (v, k + 1)
   return none
 
-/-- Step G10.1: the `DetT` proof of a recognised alternative. -/
-def jaltProof (a : JAlt) : MetaM Term := do
-  let mut t : Term ← `(Cleap.Bridge.DetBind.DetT.nzero)
-  if a.src.isSome then t ← `(Cleap.Bridge.DetBind.DetT.var _)
-  for _ in [0:a.succs] do t ← `(Cleap.Bridge.DetBind.DetT.succ $t)
-  return t
+/-- **The recogniser of a shared choice's alternatives** (steps G10.1, G11.4) for the binding `i`: the
+tree of its binary choices, each alternative `succ^k 0`, `succ^k y` for an earlier number binding `y`,
+or `failed`. -/
+partial def jaltTree (i : Nat) (binds : Array Expr) (dets : Array (Option JDet)) (e : Expr) :
+    MetaM JAlt := do
+  let (ec, eargs) ← view e
+  if ec == ``Cleap.Source.Tm.failed then return .failed
+  if ec == ``Cleap.Source.Tm.choice then
+    let #[_, _, ea, eb] := eargs | refuseP m!"internal: a choice without two alternatives"
+    return .choice (← jaltTree i binds dets ea) (← jaltTree i binds dets eb)
+  match ← jaltOf? e with
+  | some (none, k) => return .det none k
+  | some (some v, k) =>
+    unless v < i do refuseP m!"internal: an alternative of the shared choice {i + 1} out of scope"
+    if ((dets[i - 1 - v]?).join.map (·.failed)).getD false then
+      refuseP m!"an alternative of the shared choice {i + 1} reads the `failed` binding {i - v}: \
+        write `failed` as the alternative"
+    return .det (some (i - 1 - v)) k
+  | none =>
+    refuseP m!"an alternative of the shared choice {i + 1}, `{tmName ec}`, is not recognised: \
+      the joint route reads alternatives `succ^k 0` and `succ^k y`, `y` an earlier number binding, \
+      `failed`, and choices among them (steps G10.1, G11.4)"
+
+/-- Steps G10.1, G11.4: the tree of a recognised alternative as syntax (`ChoicePick.Alts`), the roots of
+its decisions taken from `rs` in order; the roots left over are returned. -/
+def jaltStx : JAlt → List (List Nat) → MetaM (Term × List (List Nat))
+  | .det src n, rs => do
+    let mut t : Term ← `(Cleap.Bridge.DetBind.DetT.nzero)
+    if src.isSome then t ← `(Cleap.Bridge.DetBind.DetT.var _)
+    for _ in [0:n] do t ← `(Cleap.Bridge.DetBind.DetT.succ $t)
+    return (← `(Cleap.Bridge.ChoicePick.Alts.leaf $t), rs)
+  | .failed, rs =>
+    return (← `(Cleap.Bridge.ChoicePick.Alts.leaf Cleap.Bridge.DetBind.DetT.failed), rs)
+  | .choice l r, p :: rs => do
+    let (tl, rs) ← jaltStx l rs
+    let (tr, rs) ← jaltStx r rs
+    let ps : Array Term := (p.map fun k => (Syntax.mkNumLit (toString k) : Term)).toArray
+    return (← `(Cleap.Bridge.ChoicePick.Alts.node [$ps,*] $tl $tr), rs)
+  | .choice .., [] => refuseP m!"internal: a choice with fewer roots than decisions"
 
 /-- Step G9.2: the `DetT` proof of a recognised deterministic term `succ^k (var _)`. -/
 def jdetProof (d : JDet) : MetaM Term := do
@@ -885,8 +983,8 @@ def jguard (sh : IO.Ref (Array (Option JRoot))) (hq : List Nat → MetaM Term)
   unless ← withTransparency .all (isDefEq pt (← mkAppM ``Option.some #[tsUsed])) do
     refuseP m!"the posted atom's terms are not the source operands in order (none merged or \
       dropped, R3):{indentExpr tsUsed}"
-  jset sh kx ⟨p, ← pairNTy, true, false, none, none⟩
-  for (k, r) in scalarRoots do jset sh k ⟨r, mkCIdent ``Cleap.Std.N.L, false, false, none, none⟩
+  jset sh kx { root := p, ty := ← pairNTy, isPair := true }
+  for (k, r) in scalarRoots do jset sh k { root := r, ty := mkCIdent ``Cleap.Std.N.L, isPair := false }
   let ecS ← exprToSyntax ec
   let xS ← exprToSyntax xE
   let relS ← exprToSyntax relE
@@ -995,22 +1093,8 @@ def jointParts (q : Name) (P : Expr) (gC? : Option (Expr × Expr)) (T : Expr) (s
           choice of numbers (step G10.1)"
       let #[_, _, ea, eb] := bargs
         | refuseP m!"internal: a choice without two alternatives"
-      let mut alts : Array JAlt := #[]
-      for e in [ea, eb] do
-        match ← jaltOf? e with
-        | some (none, k) => alts := alts.push { src := none, succs := k }
-        | some (some v, k) =>
-          unless v < i && (dets[i - 1 - v]!).isNone && (chs[i - 1 - v]!).isNone do
-            refuseP m!"an alternative of the shared choice {i + 1} reads a binding that is not an \
-              earlier `free` one: the joint route reads alternatives `succ^k 0` and `succ^k y`, `y` \
-              an earlier `free` number binding (step G10.1)"
-          alts := alts.push { src := some (i - 1 - v), succs := k }
-        | none =>
-          let (ec, _) ← view e
-          refuseP m!"an alternative of the shared choice {i + 1}, `{tmName ec}`, is not recognised: \
-            the joint route reads alternatives `succ^k 0` and `succ^k y`, `y` an earlier `free` \
-            number binding (step G10.1)"
-      let #[l, r] := alts | refuseP m!"internal: a choice without two alternatives"
+      let l ← jaltTree i binds dets ea
+      let r ← jaltTree i binds dets eb
       dets := dets.push none
       chs := chs.push (some ⟨l, r⟩)
     else if bc == ``Cleap.Source.Tm.free then
@@ -1061,22 +1145,22 @@ def jointParts (q : Name) (P : Expr) (gC? : Option (Expr × Expr)) (T : Expr) (s
       if (← sh.get)[i]!.isNone then
         let some v ← liftedBinding? q i
           | refuseP m!"the shared choice {i + 1} is unread and the lifted program has no binding for it"
-        let _ ← jchoiceRead sh nb i ch (← reduceKeepChoice v)
+        let _ ← jchoiceRead sh dets chs i ch (← reduceKeepChoice v)
   -- Step G9.2: a deterministic binding has no root (a read of it fixed its source's root above).
   for i in [0:nb] do
     if (dets[i]?.join).isSome then
       let s ← sh.get
       if s[i]!.isSome then refuseP m!"internal: the deterministic binding {i + 1} has a root"
       let some (some d) := dets[i]? | refuseP m!"internal: no deterministic binding {i + 1}"
-      sh.set (s.set! i (some ⟨[], mkCIdent ``Cleap.Std.N.L, false, true,
-        some (← exprToSyntax binds[i]!, ← jdetProof d), none⟩))
+      let detTm := some (← exprToSyntax binds[i]!, ← jdetProof d)
+      sh.set (s.set! i (some
+        { root := [], ty := mkCIdent ``Cleap.Std.N.L, isPair := false, det := true, detTm }))
     if let some (some ch) := chs[i]? then
       let s ← sh.get
       let some jr := s[i]! | refuseP m!"internal: the shared choice {i + 1} has no root"
-      let (_, bargs) ← view binds[i]!
-      let #[_, _, ea, eb] := bargs | refuseP m!"internal: a choice without two alternatives"
-      sh.set (s.set! i (some { jr with choiceTm := some (← exprToSyntax ea, ← exprToSyntax eb,
-        ← jaltProof ch.left, ← jaltProof ch.right) }))
+      let (alts, rest) ← jaltStx (.choice ch.left ch.right) jr.reserved
+      unless rest.isEmpty do refuseP m!"internal: the shared choice {i + 1} has more roots than decisions"
+      sh.set (s.set! i (some { jr with choiceTm := some (← exprToSyntax binds[i]!, alts) }))
   let s ← sh.get
   for i in [0:nb] do
     if s[i]!.isNone then refuseP m!"the shared binding {i + 1} is `free` and unused: no hole realises it"
@@ -1090,8 +1174,8 @@ def jointParts (q : Name) (P : Expr) (gC? : Option (Expr × Expr)) (T : Expr) (s
     let pl := (jr.root.map fun k => (Syntax.mkNumLit (toString k) : Term)).toArray
     if let some (some d) := dets[i]? then
       R ← `(Cleap.Bridge.PairEnvKit.Real.det $R $(← exprToSyntax binds[i]!) _ $(← jdetProof d))
-    else if let some (ea, eb, ha, hb) := jr.choiceTm then
-      R ← `(Cleap.Bridge.PairEnvKit.Real.choice $R [$pl,*] $ea $eb _ _ $ha $hb)
+    else if let some (e, alts) := jr.choiceTm then
+      R ← `(Cleap.Bridge.PairEnvKit.Real.tree $R (e := $e) $alts)
     else
       R ← `(Cleap.Bridge.PairEnvKit.Real.free (α := $(jr.ty)) $R [$pl,*])
     jrs := jrs.push jr
@@ -1143,7 +1227,9 @@ def jointParts (q : Name) (P : Expr) (gC? : Option (Expr × Expr)) (T : Expr) (s
         if d.failed then s!"binding {i + 1}: `failed`, unread (the value ⊥, `Real.det` with `DetT.failed`; step G9, T2)" else
         s!"binding {i + 1}: deterministic, {String.join (List.replicate d.succs "succ ")}of binding {d.src + 1} (one shared term, `Real.det`; step G9.2)"
       | _ =>
-        if jr.choiceTm.isSome then
+        if jr.reserved.length > 1 then
+          s!"binding {i + 1}: a shared choice of {jr.reserved.length + 1} alternatives, a tree of {jr.reserved.length} binary decisions on {jr.reserved} for every read (`Real.tree`; step G11.4)"
+        else if jr.choiceTm.isSome then
           s!"binding {i + 1}: a shared choice of two alternatives, one decision on {jr.root} for every read (`Real.choice`; step G10.1)"
         else s!"binding {i + 1}: free, the {if jr.isPair then "pair " else ""}hole on {jr.root}"
     | none => ""

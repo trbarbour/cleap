@@ -504,8 +504,7 @@ def teleTerm (privs : List Cleap.Meta.PairEnvEmit.JRoot) : TermElabM Term := do
   for jr in privs do
     match jr.detTm, jr.choiceTm with
     | some (e, pf), _ => T ← `(Cleap.Bridge.Graph.Tele.det $T $e _ $pf)
-    | none, some (ea, eb, ha, hb) =>
-      T ← `(Cleap.Bridge.Graph.Tele.choice $T $(← rootTerm jr.root) $ea $eb _ _ $ha $hb)
+    | none, some (e, alts) => T ← `(Cleap.Bridge.Graph.Tele.tree $T (e := $e) $alts)
     | none, none => T ← `(Cleap.Bridge.Graph.Tele.free (α := $(jr.ty)) $T $(← rootTerm jr.root))
   return T
 
@@ -522,7 +521,8 @@ def runGraphJoint (q : Name) (named : List (Name × Nat)) (src : Expr) : TermEla
   -- distinct roots; checked here, by name, before anything is declared.
   let privJ := jp.binds.toList.drop m
   -- Step G10.1 (Y1): the table of roots holds the `free` roots and the choices' decision roots.
-  let freeRoots := (privJ.filter (!·.det)).map (·.root)
+  let freeRoots := (privJ.filter (!·.det)).flatMap fun jr =>
+    if jr.choiceTm.isSome then jr.reserved else [jr.root]
   for (r, i) in freeRoots.zipIdx do
     if (freeRoots.drop (i + 1)).contains r then
       refuseG graphCmd m!"two private binders of `{q}` share the root {r}: the simultaneous \
@@ -604,6 +604,8 @@ def runGraphJoint (q : Name) (named : List (Name × Nat)) (src : Expr) : TermEla
     m!"the {if jr.isPair then "pair" else "number"} hole on {jr.root}"
   let teleText : MessageData := MessageData.joinSep (privJ.map fun jr =>
     if jr.det then m!"a deterministic binding (its one value, `Real.det`)"
+    else if jr.reserved.length > 1 then
+      m!"a shared choice among {jr.reserved.length + 1} (a tree of {jr.reserved.length} decisions on {jr.reserved} for every read, `Tele.tree`; step G11.4)"
     else if jr.choiceTm.isSome then
       m!"a shared choice (one decision on {jr.root} for every read, `Tele.choice`; step G10.1)"
     else holeText jr) ", "

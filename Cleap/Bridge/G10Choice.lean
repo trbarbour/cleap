@@ -592,20 +592,21 @@ error: #logic_graph_decide: `Cleap.Bridge.G10Choice.unreg` has no readable theor
 #guard_msgs in
 #logic_graph_decide unreg [0, 0] (.pair (.ofNat 0) (.ofNat 1)) as bogus
 
-/-! ## Y8: n-ary choice is not built (REPORT-G10 D2) -/
+/-! ## Y8: an alternative outside the recognised ones
 
-set_option linter.unusedVariables false in
-/-- Three alternatives nest a choice inside an alternative, which must be deterministic: refused
-with the reason, not served by iteration. -/
-@[logic] def nary : N × N :=
-  let p : N × N := free; let z : N := N.zero <|> N.succ N.zero <|> N.succ (N.succ N.zero)
+Three alternatives were refused here (REPORT-G10 D2); step G11.4 serves them as a tree
+(`Cleap/Bridge/G11Tree.lean`). An alternative that is not a number of the earlier bindings stays
+refused, with the reason. -/
+
+@[logic] def altGuard : N × N :=
+  let p : N × N := free; let z : N := N.zero <|> (atom!(p.1 ≤ p.2) &> N.zero)
   atom!(p.1 ≤ p.2) &> (z, z)
 
 /--
-error: #logic_pair_source: an alternative of the shared choice 2, `choice`, is not recognised: the joint route reads alternatives `succ^k 0` and `succ^k y`, `y` an earlier `free` number binding (step G10.1)
+error: #logic_pair_source: an alternative of the shared choice 2, `guard`, is not recognised: the joint route reads alternatives `succ^k 0` and `succ^k y`, `y` an earlier number binding, `failed`, and choices among them (steps G10.1, G11.4)
 -/
 #guard_msgs in
-#logic_pair_source nary
+#logic_pair_source altGuard
 
 /-! ## Acceptance 1: G9's hand proof as a cross-check through the telescope -/
 

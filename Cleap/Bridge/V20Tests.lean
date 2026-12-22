@@ -13,9 +13,9 @@ pull request 275.
   empty selection of the number matcher and the empty relation of the list class (theorems in
   `Cleap.Bridge.V20Adequacy` and `Cleap.Bridge.V20Filter`, axioms pinned here).
 * **T4** (W7): `List.filter` through its public commands. Production refuses `List.filter.G` (G3);
-  `#logic_g3_class List.filter` (in `Cleap.Bridge.V20Fixtures`) generated H3 for it, so the
-  comparison says the refusal isn't needed for that class and cites `List.filter.g3Inv`. Other G3
-  refusals keep their lines. A mutant whose first recursive call shares the predicate's supply
+  `#logic_g3_class List.filter` (in `Cleap.Bridge.V20Fixtures`) generated H3 for it, and
+  since step V21 the obligation G3 protects, so the comparison cites both. Other G3 refusals cite
+  nothing. A mutant whose first recursive call shares the predicate's supply
   (`site 0`), which breaks the invariant, is refused by the validator.
 -/
 
@@ -65,17 +65,24 @@ example (A : List Nat) : J7 A V20Adequacy.emptyInv := V20Adequacy.empty_J7 A
 
 /-! ## T4 -/
 
--- T4: the comparison cites H3 only for the class's registered member.
+-- T4: the comparison cites evidence only for the class's registered member.
 /--
-info: List.filter.G: the validator accepts; production refuses; refusal not needed for the class of step V20.2 (H3: `List.filter.g3Inv`); production's verdict stands
+info: List.filter.G: the validator accepts; production refuses (G3); invariant proved (H3 of step V20: `List.filter.g3Inv`); the obligation of G3 proved on its occurrences before inlining (H1 of step V21: `List.filter.g3Obl`), so this refusal isn't needed for this unit; production's verdict stands
 -/
-#guard_msgs in #record_compare List.filter.G
-/-- info: List.zipWith.G: the validator accepts; production refuses; production's verdict stands -/
-#guard_msgs in #record_compare List.zipWith.G
+#guard_msgs in
+#record_compare List.filter.G
+
 /--
-info: Cleap.Bridge.V10Tests.lamRec.G: the validator accepts; production refuses; production's verdict stands
+info: List.zipWith.G: the validator accepts; production refuses (G3); production's verdict stands
 -/
-#guard_msgs in #record_compare Cleap.Bridge.V10Tests.lamRec.G
+#guard_msgs in
+#record_compare List.zipWith.G
+
+/--
+info: Cleap.Bridge.V10Tests.lamRec.G: the validator accepts; production refuses (G3); production's verdict stands
+-/
+#guard_msgs in
+#record_compare Cleap.Bridge.V10Tests.lamRec.G
 
 open KicsLean in
 /-- **The site-0 mutant** of `List.filter.G`: its first recursive call at the predicate's supply

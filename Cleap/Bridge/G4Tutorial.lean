@@ -42,7 +42,7 @@ info: #logic_derive_claims Cleap.Bridge.G4Tutorial.qa (from its source theorem q
 -/
 #guard_msgs in #logic_derive_claims qa
 /--
-info: #logic_graph Cleap.Bridge.G4Tutorial.qa: public input p : N × N; private unknowns: none
+info: #logic_graph Cleap.Bridge.G4Tutorial.qa: public input p : N × N; private bindings: none
 observation: the result, of type N × N
 qa.graph: the graph, relating each public input to the results it admits
 qa.graph_iff: at the input (k, j), the result v is in the graph exactly when 1 ≤ k ∧ v = Val.pair (Val.ofNat k) (Val.ofNat j)

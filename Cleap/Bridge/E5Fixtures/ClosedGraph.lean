@@ -47,7 +47,7 @@ info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: the injected
 #logic_graph regZ
 
 /--
-info: #logic_graph Cleap.Bridge.E5Fixtures.ClosedGraph.regZ: no public input; private unknowns: none; shared choices: z (step G10)
+info: #logic_graph Cleap.Bridge.E5Fixtures.ClosedGraph.regZ: no public input; private bindings: choice z (1 root)
 observation: the result, of type N × N
 regZ.graph: the graph, the results the query admits
 regZ.graph_iff: the result v is in the graph exactly when ∃ z, (z = 0 ∨ z = 1) ∧ v = Source.Val.pair (Source.Val.ofNat z) (Source.Val.ofNat z) (nested existentials in binding order, one per private binder: z; step G9.1)
@@ -119,7 +119,7 @@ info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: the injected
 #logic_graph regN
 
 /--
-info: #logic_graph Cleap.Bridge.E5Fixtures.ClosedGraph.regN: no public input; private unknowns: none; shared choices: z (step G10)
+info: #logic_graph Cleap.Bridge.E5Fixtures.ClosedGraph.regN: no public input; private bindings: choice z (1 root)
 observation: the result, of type N
 regN.graph: the graph, the results the query admits
 regN.graph_iff: the result v is in the graph exactly when ∃ z, (z = 0 ∨ z = 1) ∧ v = Source.Val.ofNat z (nested existentials in binding order, one per private binder: z; step G9.1)

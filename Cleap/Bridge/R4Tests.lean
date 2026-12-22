@@ -169,7 +169,7 @@ error: #logic_graph: `z` is not a leading unknown of `Cleap.Bridge.R4Tests.pq` (
 
 -- No `public` clause: the closed request (step G11, Y2 of doc/TASK-G11.md); refused before it.
 /--
-info: #logic_graph Cleap.Bridge.R4Tests.pq: no public input; private unknowns: x, y
+info: #logic_graph Cleap.Bridge.R4Tests.pq: no public input; private bindings: free x, y
 observation: the result, of type N
 pq.graph: the graph, the results the query admits
 pq.graph_iff: the result v is in the graph exactly when ∃ x y, x ≤ y ∧ v = Val.ofNat y (nested existentials in binding order, one per private binder: x, y; step G9.1)

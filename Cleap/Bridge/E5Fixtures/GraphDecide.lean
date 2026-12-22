@@ -22,17 +22,18 @@ set_option linter.unusedVariables false in
 #logic_graph regQ public p
 
 /--
-info: rollback: command `Cleap.Bridge.GraphDecide.elabLogicGraphDecide`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 2 declarations
+info: rollback: command `Cleap.Bridge.GraphDecide.elabLogicGraphDecide`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 3 declarations
 -/
 #guard_msgs in
 #e8_rollback command Cleap.Bridge.GraphDecide.elabLogicGraphDecide in
 #logic_graph_decide regQ [0, 0] (.pair (.ofNat 0) (.ofNat 1)) as r1
 
 /--
-info: #logic_graph_decide Cleap.Bridge.E5Fixtures.GraphDecide.regQ: Cleap.Bridge.E5Fixtures.GraphDecide.regQ.r2: the result is in the graph at the input (a witness among the 2 decision(s) of the shared choice(s) [z], by `decide`)
+info: #logic_graph_decide Cleap.Bridge.E5Fixtures.GraphDecide.regQ: Cleap.Bridge.E5Fixtures.GraphDecide.regQ.r2: the result is in the graph at the input (a witness among the 2 case(s) of the shared choice(s) [z], by `decide`)
 ---
-info: registration: command `Cleap.Bridge.GraphDecide.elabLogicGraphDecide`: recorded 1, types 0, source 0, auxiliaries 1, known 0, remainder 0
+info: registration: command `Cleap.Bridge.GraphDecide.elabLogicGraphDecide`: recorded 1, types 0, source 0, auxiliaries 2, known 0, remainder 0
   recorded Cleap.Bridge.E5Fixtures.GraphDecide.regQ.r2 (Cleap.Meta.generatedProofExt)
+  auxiliary private _simp_<n> (tactic lemma of Cleap.Bridge.E5Fixtures.GraphDecide.regQ.r2)
   auxiliary private _simp_<n> (tactic lemma of Cleap.Bridge.E5Fixtures.GraphDecide.regQ.r2)
 -/
 #guard_msgs in

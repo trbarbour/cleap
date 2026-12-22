@@ -105,6 +105,7 @@ import Cleap.Bridge.ExtractTests
 import Cleap.Bridge.FirstPage
 import Cleap.Bridge.G10Choice
 import Cleap.Bridge.G11Closed
+import Cleap.Bridge.G11Tree
 import Cleap.Bridge.G1Mutant
 import Cleap.Bridge.G1Query
 import Cleap.Bridge.G1Scratch
@@ -165,6 +166,7 @@ import Cleap.Bridge.P16Tests
 import Cleap.Bridge.P17Tests
 import Cleap.Bridge.P18Tests
 import Cleap.Bridge.P19Tests
+import Cleap.Bridge.P20Tests
 import Cleap.Bridge.P6Client
 import Cleap.Bridge.PairCheckedEx
 import Cleap.Bridge.PairEnvGenTests
@@ -233,6 +235,14 @@ import Cleap.Bridge.V20Arrows
 import Cleap.Bridge.V20Filter
 import Cleap.Bridge.V20Fixtures
 import Cleap.Bridge.V20G3Class
+import Cleap.Bridge.V21Arrows
+import Cleap.Bridge.V21Exact
+import Cleap.Bridge.V21Fixtures
+import Cleap.Bridge.V21ListCase
+import Cleap.Bridge.V21Matcher
+import Cleap.Bridge.V21Occ
+import Cleap.Bridge.V21Read
+import Cleap.Bridge.V21Twin
 import Cleap.Bridge.V2Regressions
 import Cleap.Bridge.V5Client
 import Cleap.Bridge.V5Emission

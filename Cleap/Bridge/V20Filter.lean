@@ -31,6 +31,13 @@ the class `List.filter` belongs to, the property G3 guards, from the defining eq
   depth. `filterClass_inv`: every recursion of the class has it, for every fuel (`0` included),
   supply, predicate and list (holes and choices included), provided `a ∉ {j₁, j₂}`.
 
+**What this invariant doesn't say (step V21).** It is stated on the defining equations, which are read
+after inlining. A body that makes two independent recursive calls at one supply has it too
+(`Cleap.Bridge.V21Twin.twice_inv`), so it is no reason to lift refusal G3. The statement G3 protects
+is on the occurrences before inlining: `Cleap.Bridge.V21Occ.G3Obl`, of which this invariant is one
+part. The premises `filterClass_inv` consumes are its stable interface; the validator (`filter_H3`)
+and the occurrences (`V21Occ.ne_of_linear`) both produce them.
+
 The predicate `p` is opaque: the invariant is about the supplies the recursion hands out, not about
 what `p` does below `a :: s'`. No condition on list elements is needed (W8), because the recursion
 never applies or matches an element: this is why `filter` is in the class and a function applied to
@@ -478,7 +485,8 @@ theorem filter_J7 (ha₁ : a ≠ j₁) (ha₂ : a ≠ j₂) (p : Pred α) (n : N
     subst ha₁' ha₂'
     exact disj_paths (meets_words ha₁ ha₂ hw₁ hw₂ (by rw [hl₁, hl₂]; exact hk)) b
 
-/-- **The invariant G3 guards**, for the class (Fable's ruling on V20.2): the relation is tied to
+/-- **The invariant of the class** (Fable's ruling on V20.2; what G3 protects is more, see the
+module's documentation): the relation is tied to
 the generated recursion (adequacy, at every supply), distinct invocations on one path allocate in
 disjoint fresh regions (V19's `J7` with `A = [a]`), and on one path at most one invocation per
 depth. The per-closure form G3 needs follows: each closure of each invocation runs at most once on

@@ -3,6 +3,7 @@ import KicsLean.GoodGeneric
 import KicsLean.Legal
 import KicsLean.KeyShape
 import Cleap.Category
+import Cleap.Meta.Ext
 library_module generator
 
 /-!
@@ -230,6 +231,179 @@ example : binderOfIntro? (walkName 4) = some (.walk 4) := by decide
 example : binderOfIntro? `b0 = none := by decide
 example : binderOfIntro? `_b = none := by decide
 
+/-! ## The source of a binder (step P20)
+
+A coordinate says which binder of the lifted form is meant; its origin (`Cleap.Meta.OriginView`) says
+which binder of the source that is. The origin is looked up only when a walk has failed, from the
+statement under proof and the origins the lifter recorded (`Cleap.Meta.originsOf?`). It is shown
+beside the coordinate and never read by a classifier (R3). -/
+
+/-- A local that `cleap_carry` introduced (step P20.2): its position from the end of the binders
+introduced with it, and its printed name. -/
+structure Carried where
+  case : Name
+  phase : Nat
+  k : Nat
+  fromEnd : Nat
+  name : Name
+
+/-- A walk's `intros` (step P20.3): the goal after it, its type as the lemma's application left it
+(the lambdas not yet applied: origins are read before beta reduction), under its metavariables. -/
+structure WalkIntro where
+  first : Nat
+  locals : Array FVarId
+  type : Expr
+  mctx : MetavarContext
+
+/-- What is known of the proof in progress, for looking up origins. -/
+structure ProofScope where
+  stmt? : Option Expr := none
+  carried : Array Carried := #[]
+  walks : Array WalkIntro := #[]
+  deriving Inhabited
+
+/-- The proof in progress. Diagnostics only. -/
+initialize proofScopeRef : IO.Ref ProofScope ← IO.mkRef {}
+
+/-- Runs the proof of `stmt`, whose binders' origins a failure inside can look up. -/
+def withStatement {α : Type} (stmt : Expr) (x : TermElabM α) : TermElabM α := do
+  let old ← proofScopeRef.get
+  proofScopeRef.set { stmt? := some stmt }
+  try x finally proofScopeRef.set old
+
+/-- The origins of the local `x` in the conclusion `e` (hypotheses aside): the row of each parameter
+of a lifted declaration that `x` is the argument of. -/
+partial def argOrigins (env : Environment) (x : FVarId) (e : Expr) (acc : Array OriginView := #[]) :
+    Array OriginView :=
+  match e with
+  | .forallE _ _ b _ | .lam _ _ b _ | .mdata _ b | .proj _ _ b => argOrigins env x b acc
+  | .letE _ _ v b _ => argOrigins env x b (argOrigins env x v acc)
+  | .app .. => Id.run do
+    let args := e.getAppArgs
+    let mut acc := acc
+    if let .const c _ := e.getAppFn then
+      if let some r := originsOf? env c then
+        for a in args, i in [0:args.size] do
+          if a.consumeMData.eta == .fvar x then
+            if let some v := r.params[i]? then acc := acc.push v
+    for a in args do acc := argOrigins env x a acc
+    return argOrigins env x e.getAppFn acc
+  | _ => acc
+
+/-- One view of several: every candidate of each, distinct (R6). -/
+def joinOrigins (vs : Array OriginView) : OriginView := .ofCandidates (vs.flatMap (·.candidates))
+
+/-- The side of each conjunction a goal's tag says it is on: the trailing parts `refine_1` (left) and
+`refine_2` (right) that `and_intros` adds, outermost first. -/
+def conjPath : Name → List Bool → List Bool
+  | .str p "refine_1", acc => conjPath p (true :: acc)
+  | .str p "refine_2", acc => conjPath p (false :: acc)
+  | _, acc => acc
+
+#guard conjPath `succ.refine_2.refine_1 [] == [false, true]
+#guard conjPath `succ [] == []
+
+/-- The binders of a statement down to one conjunct of its conclusion, and that conjunct. -/
+partial def openStatement (path : List Bool) (e : Expr) (xs : Array (FVarId × Name) := #[]) :
+    MetaM (Array (FVarId × Name) × Expr) := do
+  match e.consumeMData with
+  | .forallE n _ b _ =>
+    let x ← mkFreshFVarId
+    openStatement path (b.instantiate1 (.fvar x)) (xs.push (x, n))
+  | e =>
+    match path, e.and? with
+    | left :: rest, some (a, b) => openStatement rest (if left then a else b) xs
+    | _, _ => return (xs, e)
+
+/-- The lifted lambdas of the declarations a statement is about (step P20.3), by name. -/
+def statementLambdas (env : Environment) (stmt : Expr) : Array (Name × OriginView) := Id.run do
+  let decls := (stmt.getUsedConstants.filter fun c => (originsOf? env c).isSome).flatMap fun c =>
+    #[c.getPrefix ++ `G, c.getPrefix ++ `L]
+  let mut out := #[]
+  for d in decls.toList.eraseDups do
+    if let some r := originsOf? env d then out := out ++ r.lambdas
+  return out
+
+/-- The names of the lambdas that bind `x` in `e` once it is reduced: `e` applies a metavariable
+assigned a lambda to `x`. -/
+partial def lambdaNames (x : FVarId) (e : Expr) (acc : Array Name := #[]) : MetaM (Array Name) := do
+  match e with
+  | .forallE _ _ b _ | .lam _ _ b _ | .mdata _ b | .proj _ _ b => lambdaNames x b acc
+  | .letE _ _ v b _ => lambdaNames x b (← lambdaNames x v acc)
+  | .app .. =>
+    let args := e.getAppArgs
+    let mut acc := acc
+    if e.getAppFn.isMVar then
+      let mut f ← instantiateMVars e.getAppFn
+      for a in args do
+        let .lam n _ b _ := f.consumeMData | break
+        if a.consumeMData == .fvar x then acc := acc.push n
+        f := b
+    for a in args do acc ← lambdaNames x a acc
+    return acc
+  | _ => return acc
+
+/-- **The origin of a binder of the proof in progress** (steps P20.2, P20.3). -/
+def BinderRef.origin (b : BinderRef) : MetaM OriginView := do
+  let scope ← proofScopeRef.get
+  let some st := scope.stmt? | return .missing
+  let env ← getEnv
+  match b with
+  | .stmt i =>
+    let (xs, e) ← openStatement [] st
+    let some (x, _) := xs[i]? | return .missing
+    return joinOrigins (argOrigins env x e)
+  | .intro c p k =>
+    let some r := scope.carried.findRev? fun r => r.case == c && r.phase == p && r.k == k
+      | return .missing
+    let (xs, e) ← openStatement (conjPath c []) st
+    -- Counted from the end: an induction has introduced some of the first ones.
+    if r.fromEnd ≥ xs.size then return .missing
+    let (x, n) := xs[xs.size - 1 - r.fromEnd]!
+    unless n.eraseMacroScopes == r.name.eraseMacroScopes do return .missing
+    return joinOrigins (argOrigins env x e)
+  | .walk k =>
+    let some w := scope.walks.findRev? fun w => w.first ≤ k && k < w.first + w.locals.size
+      | return .missing
+    let some x := w.locals[k - w.first]? | return .missing
+    let names ← withMCtx w.mctx (lambdaNames x w.type)
+    let rows := statementLambdas env st
+    return joinOrigins <| names.flatMap fun n => rows.filterMap fun (m, v) => if m == n then some v else none
+
+/-- What a reason says of a binder beside its construct (step P20.2, R5): the source binder, then the
+coordinate. Data, carried under the reason's tag. -/
+structure BinderNote where
+  binder : BinderRef
+  origin : OriginView
+  deriving Inhabited, BEq, ToJson, FromJson
+
+/-- The note as it is shown; `none` when nothing is known, so that the coordinate stands alone. -/
+def BinderNote.render? (n : BinderNote) : Option String :=
+  match n.origin with
+  | .known o => some s!"{o.render} ({n.binder.render})"
+  | .ambiguous os =>
+    some s!"{n.binder.render}, of ambiguous origin: {" or ".intercalate (os.toList.map (·.render))}"
+  | .missing => match n.binder with
+    | .walk _ => some s!"{n.binder.render}, of no recorded origin"
+    | _ => none
+
+/-- The tag prefix of a note, placed directly under a reason's tag. -/
+def binderNoteTag : Name := `cleap.binderNote
+
+/-- Puts the origin of `b` on a message, under the reason's tag. Looking it up is best effort: it
+explains a failure and must never replace it. -/
+def noteBinder (b : BinderRef) (msg : MessageData) : MetaM MessageData := do
+  let origin ← try b.origin catch e => if e.isRuntime || e.isInterrupt then throw e else pure .missing
+  let note : BinderNote := { binder := b, origin }
+  return .tagged (binderNoteTag ++ Name.mkSimple (toJson note).compress) msg
+
+/-- The note on a message, if it carries one. -/
+def binderNote? : MessageData → Option BinderNote
+  | .withContext _ m | .withNamingContext _ m => binderNote? m
+  | .tagged (.str p j) m =>
+    if p == binderNoteTag then (Json.parse j >>= fromJson?).toOption else binderNote? m
+  | _ => none
+
 /-- `cleap_carry p` (step P19.4, D16): introduces every leading binder of the goal, then gives each
 inaccessible local of the context (the binders just introduced and the fields and hypotheses an
 `induction` or `cases` introduced anonymously) the reserved carrier `carrierName tag p k`, `k`
@@ -237,7 +411,7 @@ counting them in context order and `tag` the goal's tag. Locals with accessible 
 statement's, by `introName`) keep them. -/
 elab "cleap_carry " p:num : tactic => do
   let g ← getMainGoal
-  let (_, g) ← g.intros
+  let (xs, g) ← g.intros
   let tag ← g.getTag
   let mut g := g
   let mut k := 0
@@ -245,6 +419,9 @@ elab "cleap_carry " p:num : tactic => do
   for d in decls do
     if d.isImplementationDetail || !d.userName.hasMacroScopes then continue
     g ← g.rename d.fvarId (carrierName tag p.getNat k)
+    if let some i := xs.idxOf? d.fvarId then
+      let r : Carried := { case := tag, phase := p.getNat, k, fromEnd := xs.size - 1 - i, name := d.userName }
+      proofScopeRef.modify fun s => { s with carried := s.carried.push r }
     k := k + 1
   replaceMainGoal [g]
 
@@ -291,6 +468,22 @@ def takeStuck : MetaM WalkStuck := do
   | some (_, Except.ok c) => return c
   | some (_, Except.error e) => throwError "{e}"
 
+/-- Puts the origin of the local a walk is stuck at on its message (step P20.2). -/
+def WalkStuck.note (c : WalkStuck) (msg : MessageData) : MetaM MessageData :=
+  match c with
+  | .localApp b => noteBinder b msg
+  | _ => return msg
+
+/-- The number of locals the current walk introduced (step P19.4, D20): reset with `stuckRef`. -/
+initialize walkIntroRef : IO.Ref Nat ← IO.mkRef 0
+
+/-- Starts a walk's diagnostics afresh. -/
+def resetWalk : MetaM Unit := do
+  atomDiagRef.set #[]
+  stuckRef.set none
+  walkIntroRef.set 0
+  proofScopeRef.modify fun s => { s with walks := #[] }
+
 /-- Records a failed goal with subject `t`: the first at the least remaining fuel wins
 (deterministic). -/
 def recordStuck (fuel : Nat) (g : MVarId) (t : Expr) : MetaM Unit := do
@@ -307,13 +500,14 @@ def isSubjectGoal (ty : Expr) : Bool :=
       c == ``KicsLean.InScope || c == ``True)
   | _ => false
 
-/-- The number of locals the current walk introduced (step P19.4, D20): reset with `stuckRef`. -/
-initialize walkIntroRef : IO.Ref Nat ← IO.mkRef 0
-
-/-- `g.intros`, each new local named by its carrier `walkName k` (step P19.4, D20). -/
-def introsCarried (g : MVarId) : MetaM MVarId := do
+/-- `g.intros`, each new local named by its carrier `walkName k` (step P19.4, D20). In the pilot's
+walk (`note`, step P20.3) the goal is kept for looking up the locals' origins. -/
+def introsCarried (g : MVarId) (note : Bool) : MetaM MVarId := do
   let (xs, g) ← g.intros
   let mut g := g
+  if note && !xs.isEmpty then
+    let w : WalkIntro := { first := ← walkIntroRef.get, locals := xs, type := ← g.getType, mctx := ← getMCtx }
+    proofScopeRef.modify fun s => { s with walks := s.walks.push w }
   for x in xs do
     let k ← walkIntroRef.modifyGet fun k => (k, k + 1)
     g ← g.rename x (walkName k)
@@ -327,7 +521,7 @@ partial def walk (m : Mode) (lemmas : Array Cand) (fuel : Nat) (g : MVarId) : Me
   -- disjointness or the inclusion of `KeyS.weak`), so it is not a goal of its own (and is not
   -- introduced: `Region` is a predicate).
   if m == .keys && (← instantiateMVars (← g.getType)).isConstOf ``KicsLean.Region then return true
-  let g ← introsCarried g
+  let g ← introsCarried g (note := m == .keys)
   let ty ← whnfR (← instantiateMVars (← g.getType))
   -- Fuel side conditions.
   if ty.isAppOfArity ``LE.le 4 then
@@ -443,9 +637,7 @@ def runWalk (m : Mode) (tac : String) (ls : Array Ident) : TacticM Unit := do
     let e ← mkConstWithFreshMVarLevels c
     candOf m e (← inferType e)
   let g ← getMainGoal
-  atomDiagRef.set #[]
-  stuckRef.set none
-  walkIntroRef.set 0
+  resetWalk
   unless ← walk m lemmas 400 g do
     -- Step S10 (X4): name the refused atoms and why, deduplicated, before the goal.
     let ds ← atomDiagRef.get
@@ -458,8 +650,8 @@ def runWalk (m : Mode) (tac : String) (ls : Array Ident) : TacticM Unit := do
         out := out ++ m!"\n{d}"
     -- Step P19.1: tagged with the construct where the walk got stuck, for the classifier.
     let c ← takeStuck
-    throwError (.tagged (walkStuckTag ++ Name.mkSimple (toJson c).compress)
-      m!"{tac}: no congruence lemma closes the goal{indentExpr (← g.getType)}{out}")
+    let msg := m!"{tac}: no congruence lemma closes the goal{indentExpr (← g.getType)}{out}"
+    throwError (.tagged (walkStuckTag ++ Name.mkSimple (toJson c).compress) (← c.note msg))
   replaceMainGoal []
 
 /-- `cleap_mono [l₁, …]`: see the module doc. -/

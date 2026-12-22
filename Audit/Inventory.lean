@@ -88,7 +88,7 @@ marker. That each is in `exampleModules` is checked in `Audit.InventoryTests` an
 generates `exampleModules` compiles this file, so a check here would refuse a new module before it could be added. -/
 def stepTestModules : List Name :=
   [`Cleap.Bridge.P15Tests, `Cleap.Bridge.P16Tests, `Cleap.Bridge.P17Tests, `Cleap.Bridge.P18Tests,
-    `Cleap.Bridge.P19Tests, `Cleap.Tests.P19Fixtures]
+    `Cleap.Bridge.P19Tests, `Cleap.Tests.P19Fixtures, `Cleap.Bridge.P20Tests]
 
 /-- **Modules loaded on their own** by the coverage check (H6): each cannot share one environment
 with the rest, for the reason given. Each must contribute no generated name of its own (checked). -/
