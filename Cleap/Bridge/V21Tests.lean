@@ -143,15 +143,48 @@ def checked (G : Name) : MetaM (Bool × Array Nat) := do
 #eval return [← checked ``V21Twin.shared.G, ← checked ``V21Twin.twice.G,
   ← checked ``V21Twin.discardOne.G, ← checked ``V21Twin.discardTwo.G]
 
--- A second call in the guard arm, discarded, changes no equation (`V21Twin.guardTwice_class`): the
--- reader counts the calls of the other arms.
+-- A second call in the guard arm, discarded, changes no equation (`V21Twin.guardTwice_class`), nor
+-- does a delayed call run twice there (`V21Twin.guardClosure_class`): the other arms must be the
+-- class's, term for term.
 /--
 error: the occurrences of `Cleap.Bridge.V21Twin.guardTwice.G` cannot be read: its arm on `List.L.guard i c
-  x` does not make exactly the calls the class's arm makes: `have _r := V21Twin.guardTwice.G k lvl s p x;
-KicsLean.NonDet.guard i c (V21Twin.guardTwice.G k lvl s p x)`
+  x` is `have _r := V21Twin.guardTwice.G k lvl s p x;
+KicsLean.NonDet.guard i c
+  (V21Twin.guardTwice.G k lvl s p x)`, not the class's `KicsLean.NonDet.guard i c (V21Twin.guardTwice.G k lvl s p x)`
 -/
 #guard_msgs in
 #occurrences Cleap.Bridge.V21Twin.guardTwice.G
+
+/--
+error: the occurrences of `Cleap.Bridge.V21Twin.guardClosure.G` cannot be read: its arm on `List.L.guard i c
+  x` is `have run := fun x_1 => V21Twin.guardClosure.G k lvl s p x;
+KicsLean.NonDet.guard i c
+  ((fun r x => r) (run ()) (run ()))`, not the class's `KicsLean.NonDet.guard i c (V21Twin.guardClosure.G k lvl s p x)`
+-/
+#guard_msgs in
+#occurrences Cleap.Bridge.V21Twin.guardClosure.G
+
+-- A second call that reduction would drop: the discarded argument of a function under a binding is a
+-- binding, and the data has both calls. An argument read twice is one binding.
+/-- info: [(false, #[2, 1]), (true, #[2, 1])] -/
+#guard_msgs in
+#eval return [← checked ``V21Twin.redexDropped.G, ← checked ``V21Twin.redexShared.G]
+
+-- A second call where the reader looks for something else: in a delayed call's argument, and in a
+-- supply's digit.
+/--
+error: the occurrences of `Cleap.Bridge.V21Twin.unitArg.G` cannot be read: a delayed result run at an argument other than `()`: `run
+  (have _r := V21Twin.unitArg.G k lvl (Supply.site 1 s) p t;
+  ())`
+-/
+#guard_msgs in
+#occurrences Cleap.Bridge.V21Twin.unitArg.G
+
+/--
+error: the occurrences of `Cleap.Bridge.V21Twin.digitCall.G` cannot be read: its step mentions `@V21Twin.digitCall.G` 3 times, and the calls read from it 2 times
+-/
+#guard_msgs in
+#occurrences Cleap.Bridge.V21Twin.digitCall.G
 
 /-! ## T2: what counts as evidence -/
 

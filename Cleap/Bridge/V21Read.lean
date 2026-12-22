@@ -14,8 +14,14 @@ It refuses, naming what it met: a recursive call whose supply is not a literal s
 or that changes the level, the fuel, the predicate or the tail; a call or a bound result under a
 binder handed to an unknown function (no evidence says how often it runs); a second read of the
 predicate's result; an operation that mentions anything beside the element and results (W6: the
-tail, the supply, the predicate, the fuel). It counts the calls of the other arms too
-(`checkArms`): each forwards one call or makes none.
+tail, the supply, the predicate, the fuel). The other arms must be the class's arms term for term
+(`checkArms`).
+
+**Nothing is lost.** Terms are read as they stand: no reduction runs before a term is read, since it
+could drop or copy a call. What the reader does inline (a supply, a value with no call or result in
+it) is checked by counting: every occurrence of the level, the level below, the supply and the
+predicate in the equation is accounted for by the data (`conserved`), and so is every read of a
+binding (`bind`). An occurrence that a rule of the reader skips is therefore a refusal.
 
 The recursive result's **context** in each continuation is read here too: the continuation with its
 bindings inlined and its recursive calls abstracted. The number of places the abstracted result is
@@ -78,6 +84,47 @@ structure Scope where
 abbrev ReadM := ReaderT Step (StateT State MetaM)
 
 def fail {α : Type} (msg : MessageData) : ReadM α := do refuse (← read).G msg
+
+/-- Occurrences of a term, counted in the term as a tree. -/
+def countIn (x : Expr) : Expr → Nat
+  | .app f a => countIn x f + countIn x a
+  | .lam _ t b _ | .forallE _ t b _ => countIn x t + countIn x b
+  | .letE _ t v b _ => countIn x t + countIn x v + countIn x b
+  | .mdata _ e | .proj _ _ e => countIn x e
+  | e => if e == x then 1 else 0
+
+/-- The calls written in a term. -/
+def ctxCalls : Ctx → Nat
+  | .call _ => 1
+  | .ref _ | .op0 _ => 0
+  | .letV v b | .letC v b | .op2 _ v b => ctxCalls v + ctxCalls b
+  | .op1 _ x => ctxCalls x
+
+/-- The calls of the recursion written in a step. -/
+def bodyCalls : Body → Nat
+  | .tail c => ctxCalls c
+  | .letV v b | .letC v b => ctxCalls v + bodyCalls b
+  | .mtch _ c c₁ => bodyCalls c + bodyCalls c₁
+
+/-- The predicate's calls written in a step. -/
+def bodyPreds : Body → Nat
+  | .tail _ => 0
+  | .letV _ b | .letC _ b => bodyPreds b
+  | .mtch _ c c₁ => 1 + bodyPreds c + bodyPreds c₁
+
+/-- The reads of the `i`-th enclosing binding written in a term. -/
+def ctxRefs (i : Nat) : Ctx → Nat
+  | .ref j => if i == j then 1 else 0
+  | .call _ | .op0 _ => 0
+  | .letV v b | .letC v b => ctxRefs i v + ctxRefs (i + 1) b
+  | .op1 _ x => ctxRefs i x
+  | .op2 _ x y => ctxRefs i x + ctxRefs i y
+
+/-- The reads of the `i`-th enclosing binding written in a step. -/
+def bodyRefs (i : Nat) : Body → Nat
+  | .tail c => ctxRefs i c
+  | .letV v b | .letC v b => ctxRefs i v + bodyRefs (i + 1) b
+  | .mtch _ c c₁ => bodyRefs i c + bodyRefs i c₁
 
 /-- The literal digit of a supply `site d s` of the step. -/
 def digitOf? (e : Expr) : ReadM (Option Nat) := do
@@ -157,10 +204,16 @@ def addOp (rs : Array Expr) (e : Expr) : ReadM Nat := do
   | 1 => set { s with ops1 := s.ops1.push f }; return s.ops1.size
   | _ => set { s with ops2 := s.ops2.push f }; return s.ops2.size
 
-/-- Reads under a binding of `v`. -/
-def bind {γ : Type} [Inhabited γ] (sc : Scope) (n : Name) (t v : Expr)
+/-- Reads `b`, under a binding of `v`. Every read of the binding in `b` is one in the data
+(`refs`, which counts the reads of the innermost binding). -/
+def bind {γ : Type} (sc : Scope) (n : Name) (t v b : Expr) (refs : γ → Nat)
     (k : Scope → Expr → ReadM γ) : ReadM γ :=
-  withLocalDeclD n t fun x => k { sc with binds := (x.fvarId!, v) :: sc.binds } x
+  withLocalDeclD n t fun x => do
+    let b := b.instantiate1 x
+    let c ← k { sc with binds := (x.fvarId!, v) :: sc.binds } b
+    unless refs c == countIn x b do
+      fail m!"`{n}` is read {countIn x b} times, and {refs c} of the reads are understood: `{b}`"
+    return c
 
 /-- The nesting the reader follows. Past it the reader refuses: a limit of the analysis. -/
 def depthLimit : Nat := 200
@@ -193,17 +246,20 @@ def leaf? (sc : Scope) (e : Expr) : Nat → ReadM (Option Ctx)
   if e.isFVar then
     if let some r := ref e.fvarId! then return some r
   if e.isApp && e.appFn!.isFVar && (← isDefEq (← inferType e) (← read).β) then
-    if let some r := ref e.appFn!.fvarId! then return some r
+    if let some r := ref e.appFn!.fvarId! then
+      unless e.appArg!.isConstOf ``Unit.unit do
+        fail m!"a delayed result run at an argument other than `()`: `{e}`"
+      return some r
   if let some (x, t, v, b) := asLet? e then
     match ← kindOf sc t v with
-    | .pure => return some (← readCtx sc (b.instantiate1 v).headBeta n)
+    | .pure => return some (← readCtx sc (b.instantiate1 v) n)
     | .pred _ => fail m!"the predicate's result bound inside a continuation: `{e}`"
     | .result =>
       let cv ← readCtx sc v n
-      return some (.letV cv (← bind sc x t v fun sc x => readCtx sc (b.instantiate1 x).headBeta n))
+      return some (.letV cv (← bind sc x t v b (ctxRefs 0) fun sc b => readCtx sc b n))
     | .closure body =>
       let cv ← readCtx sc body n
-      return some (.letC cv (← bind sc x t v fun sc x => readCtx sc (b.instantiate1 x).headBeta n))
+      return some (.letC cv (← bind sc x t v b (ctxRefs 0) fun sc b => readCtx sc b n))
   return none
 
 /-- The operation around the results of `e`, each replaced by a new local. -/
@@ -259,17 +315,9 @@ def addCtx (sc : Scope) (e : Expr) : ReadM Unit := do
   if let some y := (collectFVars {} e').fvarIds.find? fun y => !allowed.contains (.fvar y) then
     fail m!"a continuation whose context mentions `{Expr.fvar y}`, beside the element and the \
       recursive result"
-  let count := countFVar x e'
+  let count := countIn x e'
   let c ← mkLambdaFVars #[st.α, st.inst, st.h] (.lam `r st.β (e'.abstract #[x]) .default)
   modify fun s => { s with ctxs := s.ctxs.push c, uses := s.uses.push count }
-where
-  /-- Occurrences of a local, counted in the term as a tree. -/
-  countFVar (x : Expr) : Expr → Nat
-    | .app f a => countFVar x f + countFVar x a
-    | .lam _ t b _ | .forallE _ t b _ => countFVar x t + countFVar x b
-    | .letE _ t v b _ => countFVar x t + countFVar x v + countFVar x b
-    | .mdata _ e | .proj _ _ e => countFVar x e
-    | e => if e == x then 1 else 0
 
 /-- The step: bindings, then the matcher with its two continuations, or a term. -/
 def readStep (sc : Scope) (e : Expr) : Nat → ReadM Body
@@ -279,20 +327,20 @@ def readStep (sc : Scope) (e : Expr) : Nat → ReadM Body
   unless ← hasMatcher e do return .tail (← readCtx sc e n)
   if let some (y, t, v, b) := asLet? e then
     match ← kindOf sc t v with
-    | .pure => return ← readStep sc (b.instantiate1 v).headBeta n
+    | .pure => return ← readStep sc (b.instantiate1 v) n
     | .pred a =>
       if sc.pred.isSome then fail m!"two bound results of the predicate"
       return ← withLocalDeclD y t fun x => do
-        let b := (b.instantiate1 x).headBeta
-        let reads := addCtx.countFVar x b
+        let b := b.instantiate1 x
+        let reads := countIn x b
         unless reads == 1 do fail m!"the predicate's bound result is read {reads} times, not once"
         readStep { sc with pred := some (x.fvarId!, a) } b n
     | .result =>
       let cv ← readCtx sc v n
-      return .letV cv (← bind sc y t v fun sc x => readStep sc (b.instantiate1 x).headBeta n)
+      return .letV cv (← bind sc y t v b (bodyRefs 0) fun sc b => readStep sc b n)
     | .closure body =>
       let cv ← readCtx sc body n
-      return .letC cv (← bind sc y t v fun sc x => readStep sc (b.instantiate1 x).headBeta n)
+      return .letC cv (← bind sc y t v b (bodyRefs 0) fun sc b => readStep sc b n)
   let some (M, c, c₁, d) ← matcher? e |
     fail m!"a matcher outside tail position, or not on the predicate's result: `{e}`"
   if let some M' := (← get).matcher then
@@ -318,35 +366,51 @@ def readStep (sc : Scope) (e : Expr) : Nat → ReadM Body
   let b ← side c
   return .mtch a b (← side c₁)
 
-/-- Occurrences of a term, counted in the term as a tree. -/
-def countIn (x : Expr) (e : Expr) : Nat := addCtx.countFVar x e
+/-- **The arms beside `cons`**, before inlining, each with its scrutinee. They are the class's arms,
+term for term: a choice and a guard forward one call at the step's own supply, a hole makes one of
+the level below, the others none. The class's equations don't fix this: a second call, bound and
+discarded, or a delayed call run twice, leaves them as they are. Returns the arms. -/
+def checkArms (G : Name) (r : Expr) (xs : Array Expr) (i ars alts cn x : Expr) :
+    MetaM (Array Expr) := do
+  let list ← inferType xs[6]!
+  let con (n : Name) (as : Array Expr) := mkAppN (.app (mkConst n) xs[0]!) as
+  let nd (n : Name) (as : Array Expr) := mkAppOptM n (#[some list, none] ++ as.map some)
+  let call (y : Expr) := mkAppN (mkConst G) #[xs[0]!, xs[1]!, xs[2]!, xs[3]!, xs[4]!, xs[5]!, y]
+  let forward ← withLocalDeclD `j (mkConst ``Nat) fun j => mkLambdaFVars #[j] (call (.app alts j))
+  let below := mkApp2 xs[2]! xs[4]! xs[5]!
+  let arms := #[(con ``_root_.List.L.nil #[], con ``_root_.List.L.nil #[]),
+    (con ``_root_.List.L.choice #[i, ars, alts], ← nd ``KicsLean.NonDet.choice #[i, ars, forward]),
+    (con ``_root_.List.L.fail #[], ← nd ``KicsLean.NonDet.fail #[]),
+    (con ``_root_.List.L.hole #[i], ← mkAppOptM ``_root_.List.L.narrow
+      #[some xs[0]!, some xs[1]!, some list, none, some i, some below]),
+    (con ``_root_.List.L.guard #[i, cn, x], ← nd ``KicsLean.NonDet.guard #[i, cn, call x]),
+    (con ``_root_.List.L.cut #[], ← nd ``KicsLean.NonDet.cut #[])]
+  arms.mapM fun (v, arm) => do
+    let .reduced e ← reduceMatcher? (r.replaceFVar xs[6]! v) |
+      refuse G m!"its body is not a match on the list"
+    unless e == arm do refuse G m!"its arm on `{v}` is `{e}`, not the class's `{arm}`"
+    return e
 
-/-- **The arms beside `cons`**, before inlining. The class's equations fix their values: a choice and
-a guard forward one call at the step's own supply, and a hole one call of the level below. A second
-call, bound and discarded, would leave the equation as it is, so the calls are counted here: one of
-the level in the choice arm and in the guard arm, one of the level below in the hole arm, none
-elsewhere, and the supply and the predicate are read by those calls only. -/
-def checkArms (G : Name) (r : Expr) (xs : Array Expr) : MetaM Unit := do
-  let α := xs[0]!
-  let list := mkApp (mkConst ``_root_.List.L) α
-  let c (n : Name) (as : Array Expr) := mkAppN (.app (mkConst n) α) as
-  withLocalDeclD `i (mkConst ``KicsLean.ID) fun i =>
-  withLocalDeclD `ars (mkApp (mkConst ``List [0]) (mkConst ``Nat)) fun ars => do
-  withLocalDeclD `alts (← mkArrow (mkConst ``Nat) list) fun alts =>
-    withLocalDeclD `c (mkConst ``KicsLean.Constraint) fun cn => withLocalDeclD `x list fun x => do
-    -- the scrutinee, and the calls of the level and of the level below its arm makes
-    let arms := [(c ``_root_.List.L.nil #[], 0, 0),
-      (c ``_root_.List.L.choice #[i, ars, alts], 1, 0), (c ``_root_.List.L.fail #[], 0, 0),
-      (c ``_root_.List.L.hole #[i], 0, 1), (c ``_root_.List.L.guard #[i, cn, x], 1, 0),
-      (c ``_root_.List.L.cut #[], 0, 0)]
-    for (v, calls, below) in arms do
-      let .reduced e ← reduceMatcher? (r.replaceFVar xs[6]! v) |
-        refuse G m!"its body is not a match on the list"
-      -- each call of the level is handed the level below, the supply and the predicate, once each
-      let ok := countIn (mkConst G) e == calls && countIn xs[2]! e == calls + below &&
-        countIn xs[4]! e == calls + below && countIn xs[5]! e == calls + below
-      unless ok do
-        refuse G m!"its arm on `{v}` does not make exactly the calls the class's arm makes: `{e}`"
+/-- **Nothing is lost** between the equation and the data. `r` is the equation's right side, `r'`
+the same with its supplies inlined, `arms` its arms beside `cons`, `e` its `cons` arm, and `body` the
+data read from `e`. -/
+def conserved (G : Name) (xs : Array Expr) (r r' : Expr) (arms : Array Expr) (e : Expr)
+    (body : Body) : MetaM Unit := do
+  let calls := bodyCalls body
+  let preds := bodyPreds body
+  -- the level, the level below, the predicate, the supply: with the occurrences the data has
+  for (y, n) in [(mkConst G, calls), (xs[2]!, calls), (xs[5]!, calls + preds),
+      (xs[4]!, calls + preds)] do
+    -- in the step: each is read by a call the data has
+    unless countIn y e == n do
+      refuse G m!"its step mentions `{y}` {countIn y e} times, and the calls read from it {n} times"
+    -- in the match: each is in an arm (not in the scrutinee, say)
+    let inArms := arms.foldl (· + countIn y ·) n
+    unless countIn y r' == inArms do
+      refuse G m!"its body mentions `{y}` {countIn y r'} times, and its arms {inArms} times"
+    -- inlining the supplies neither dropped nor copied a call
+    unless y == xs[4]! || countIn y r == countIn y r' do
+      refuse G m!"a bound supply mentions `{y}`"
 
 /-- **The occurrences of the `cons` step of a level of V20's class, before inlining.** -/
 def readBody (G : Name) : MetaM Reading := withoutModifyingEnv do
@@ -359,13 +423,18 @@ def readBody (G : Name) : MetaM Reading := withoutModifyingEnv do
     unless β.isAppOfArity ``_root_.List.L 1 && β.appArg! == xs[0]!
         && supTy.isConstOf ``KicsLean.Supply do
       refuse G m!"it isn't a level of V20's class (a supply, a predicate, a list)"
-    checkArms G (Cleap.Meta.PairGen.zetaSupplies r) xs
+    let r' := Cleap.Meta.PairGen.zetaSupplies r
+    withLocalDeclD `i (mkConst ``KicsLean.ID) fun i =>
+    withLocalDeclD `ars (mkApp (mkConst ``List [0]) (mkConst ``Nat)) fun ars => do
+    withLocalDeclD `alts (← mkArrow (mkConst ``Nat) β) fun alts =>
+    withLocalDeclD `c (mkConst ``KicsLean.Constraint) fun cn => withLocalDeclD `x β fun x => do
+    let arms ← checkArms G r' xs i ars alts cn x
     withLocalDeclD `h xs[0]! fun h => withLocalDeclD `t β fun t => do
       let cons := mkApp3 (mkConst ``_root_.List.L.cons) xs[0]! h t
-      let r := Cleap.Meta.PairGen.zetaSupplies (r.replaceFVar xs[6]! cons)
-      let .reduced e ← reduceMatcher? r | refuse G m!"its body is not a match on the list"
+      let .reduced e ← reduceMatcher? (r'.replaceFVar xs[6]! cons) | refuse G m!"its body is not a match on the list"
       let st : Step := ⟨G, xs[0]!, xs[1]!, xs[2]!, xs[3]!, xs[4]!, xs[5]!, h, t, β⟩
-      let (body, out) ← ((readStep {} e.headBeta depthLimit).run st).run {}
+      let (body, out) ← ((readStep {} e depthLimit).run st).run {}
+      conserved G xs r r' arms e body
       let some matcher := out.matcher | refuse G m!"its step applies no matcher"
       let nil := mkApp (mkConst ``_root_.List.L.fail) xs[0]!
       let β1 ← mkArrow β β

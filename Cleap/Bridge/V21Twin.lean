@@ -176,6 +176,98 @@ def guardTwice.G (k : Supply → Pred α → LL α → LL α) (lvl : Nat) (s : S
     NonDet.guard g c (guardTwice.G k lvl s p x)
   | .cut => NonDet.cut
 
+/-- `shared`, whose guard arm runs one delayed call twice and discards one result. The call is written
+once, and every equation is `shared`'s. -/
+def guardClosure.G (k : Supply → Pred α → LL α → LL α) (lvl : Nat) (s : Supply) (p : Pred α) :
+    LL α → LL α
+  | .nil => .nil
+  | .cons h t =>
+    let d := p (Cleap.Supply.site 0 s) h
+    List.filter.M1.L lvl
+      (fun _ =>
+        let r := (guardClosure.G k lvl (Cleap.Supply.site 1 s) p t)
+        glue r r)
+      (fun _ => .cons h (guardClosure.G k lvl (Cleap.Supply.site 2 s) p t))
+      d
+  | .choice i ars alts => NonDet.choice i ars fun j => guardClosure.G k lvl s p (alts j)
+  | .fail => NonDet.fail
+  | .hole i => _root_.List.L.narrow i (k s p)
+  | .guard g c x => 
+    let run := fun _ : Unit => guardClosure.G k lvl s p x
+    NonDet.guard g c ((fun r _ => r) (run ()) (run ()))
+  | .cut => NonDet.cut
+
+/-- A second call that is the discarded argument of a function under a binding. -/
+def redexDropped.G (k : Supply → Pred α → LL α → LL α) (lvl : Nat) (s : Supply) (p : Pred α) :
+    LL α → LL α
+  | .nil => .nil
+  | .cons h t =>
+    let d := p (Cleap.Supply.site 0 s) h
+    List.filter.M1.L lvl
+      (fun _ =>
+        let r := (redexDropped.G k lvl (Cleap.Supply.site 1 s) p t)
+        (fun _ : LL α => glue r r) (redexDropped.G k lvl (Cleap.Supply.site 1 s) p t))
+      (fun _ => .cons h (redexDropped.G k lvl (Cleap.Supply.site 2 s) p t))
+      d
+  | .choice i ars alts => NonDet.choice i ars fun j => redexDropped.G k lvl s p (alts j)
+  | .fail => NonDet.fail
+  | .hole i => _root_.List.L.narrow i (k s p)
+  | .guard g c x => NonDet.guard g c (redexDropped.G k lvl s p x)
+  | .cut => NonDet.cut
+
+/-- One call, the argument of a function that reads it twice: one binding. -/
+def redexShared.G (k : Supply → Pred α → LL α → LL α) (lvl : Nat) (s : Supply) (p : Pred α) :
+    LL α → LL α
+  | .nil => .nil
+  | .cons h t =>
+    let d := p (Cleap.Supply.site 0 s) h
+    List.filter.M1.L lvl
+      (fun _ =>
+        let e : LL α := .nil
+        (fun r : LL α => glue r (glue r e)) (redexShared.G k lvl (Cleap.Supply.site 1 s) p t))
+      (fun _ => .cons h (redexShared.G k lvl (Cleap.Supply.site 2 s) p t))
+      d
+  | .choice i ars alts => NonDet.choice i ars fun j => redexShared.G k lvl s p (alts j)
+  | .fail => NonDet.fail
+  | .hole i => _root_.List.L.narrow i (k s p)
+  | .guard g c x => NonDet.guard g c (redexShared.G k lvl s p x)
+  | .cut => NonDet.cut
+
+/-- A second call inside the argument a delayed call is run at. -/
+def unitArg.G (k : Supply → Pred α → LL α → LL α) (lvl : Nat) (s : Supply) (p : Pred α) :
+    LL α → LL α
+  | .nil => .nil
+  | .cons h t =>
+    let d := p (Cleap.Supply.site 0 s) h
+    List.filter.M1.L lvl
+      (fun _ =>
+        let run := fun _ : Unit => (unitArg.G k lvl (Cleap.Supply.site 1 s) p t)
+        run (let _r := (unitArg.G k lvl (Cleap.Supply.site 1 s) p t); ()))
+      (fun _ => .cons h (unitArg.G k lvl (Cleap.Supply.site 2 s) p t))
+      d
+  | .choice i ars alts => NonDet.choice i ars fun j => unitArg.G k lvl s p (alts j)
+  | .fail => NonDet.fail
+  | .hole i => _root_.List.L.narrow i (k s p)
+  | .guard g c x => NonDet.guard g c (unitArg.G k lvl s p x)
+  | .cut => NonDet.cut
+
+/-- A second call inside the digit of the first one's supply. -/
+def digitCall.G (k : Supply → Pred α → LL α → LL α) (lvl : Nat) (s : Supply) (p : Pred α) :
+    LL α → LL α
+  | .nil => .nil
+  | .cons h t =>
+    let d := p (Cleap.Supply.site 0 s) h
+    List.filter.M1.L lvl
+      (fun _ =>
+        digitCall.G k lvl (Cleap.Supply.site ((fun _ : LL α => 1) (digitCall.G k lvl (Cleap.Supply.site 1 s) p t)) s) p t)
+      (fun _ => .cons h (digitCall.G k lvl (Cleap.Supply.site 2 s) p t))
+      d
+  | .choice i ars alts => NonDet.choice i ars fun j => digitCall.G k lvl s p (alts j)
+  | .fail => NonDet.fail
+  | .hole i => _root_.List.L.narrow i (k s p)
+  | .guard g c x => NonDet.guard g c (digitCall.G k lvl s p x)
+  | .cut => NonDet.cut
+
 /-! ## H3: V20's invariant holds of both, the obligation of one -/
 
 theorem filterM_isL : IsCaseBoolL (List.filter.M1.L (α := α)) List.filter.M1.G :=
@@ -207,6 +299,12 @@ theorem shared_inv (n : Nat) (p : Pred α) (x : LL α) : G3Inv (levels shared.G)
 
 /-- A discarded second call in the guard arm changes no equation either. -/
 theorem guardTwice_class : IsFilterG (guardTwice.G (α := α)) List.filter.M1.L 0 1 2
+    (fun _ r => glue r r) _root_.List.L.cons :=
+  ⟨fun _ _ _ _ => rfl, fun _ _ _ _ _ _ => rfl, fun _ _ _ _ _ _ _ => rfl, fun _ _ _ _ => rfl,
+    fun _ _ _ _ _ => rfl, fun _ _ _ _ _ _ _ => rfl, fun _ _ _ _ => rfl⟩
+
+/-- Nor does a delayed call run twice in the guard arm. -/
+theorem guardClosure_class : IsFilterG (guardClosure.G (α := α)) List.filter.M1.L 0 1 2
     (fun _ r => glue r r) _root_.List.L.cons :=
   ⟨fun _ _ _ _ => rfl, fun _ _ _ _ _ _ => rfl, fun _ _ _ _ _ _ _ => rfl, fun _ _ _ _ => rfl,
     fun _ _ _ _ _ => rfl, fun _ _ _ _ _ _ _ => rfl, fun _ _ _ _ => rfl⟩
