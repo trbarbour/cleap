@@ -49,21 +49,22 @@ namespace Cleap.Bridge.M7Max
 #logic_graph twiceChosen public lo
 #logic_neg_table twiceChosen rules [guardAtom, letFree, alternatives]
 
+/-- **A maximum of three**: each side with two guards. -/
+@[logic] def max3 : N :=
+  let p : N := free; let q : N := free; let r : N := free
+  let a : N := free; let b : N := free; let c : N := free
+  atom!(a ≤ p) &> atom!(b ≤ q) &> atom!(c ≤ r) &>
+    ((atom!(b ≤ a) &> atom!(c ≤ a) &> a) <|> ((atom!(a ≤ b) &> atom!(c ≤ b) &> b) <|>
+      (atom!(a ≤ c) &> atom!(b ≤ c) &> c)))
+#logic_graph max3 public p q r
+#logic_neg_table max3 rules [guardAtom, letFree, alternatives]
+
 /-- The default run of each query. -/
 def runM : RunReport maxF.ctx maxF.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
 def runX : RunReport exchanged.ctx exchanged.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
 def runO : RunReport oneList.ctx oneList.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
 def runS : RunReport once.ctx once.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
+def run3 : RunReport max3.ctx max3.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
 def runT : RunReport twiceChosen.ctx twiceChosen.L := ⟨0, Cleap.Bridge.defaultSchedule, 2⟩
-
-#logic_neg_show maxF.reply (Request.value (maxF.input 9 3) (.ofNat 5)) runM
-#logic_neg_show maxF.reply (Request.value (maxF.input 3 9) (.ofNat 5)) runM
-#logic_neg_show maxF.reply (Request.value (maxF.input 3 3) (.ofNat 5)) runM
-#logic_neg_show maxF.replyAny (Request.any (maxF.input 3 3)) runM
-#logic_neg_show exchanged.reply (Request.value (exchanged.input 3 9) (.ofNat 5)) runX
-#logic_neg_show oneList.reply (Request.value (oneList.input 3 9) (.ofNat 5)) runO
-#logic_neg_show once.reply (Request.value (once.input 1) (.ofNat 3)) runS
-#logic_neg_show once.reply (Request.value (once.input 1) (.ofNat 4)) runS
-#logic_neg_show twiceChosen.reply (Request.value (twiceChosen.input 1) (.ofNat 3)) runT
 
 end Cleap.Bridge.M7Max

@@ -50,8 +50,9 @@ a table selects roots: subproofs come from the library's rules ([guardAtom,
  outsideImage,
  fibreCover,
  valueClash,
- guardsClash]), enabled or not
-checker: the extended library's search, directed by the enabled roots in table order (step A4); exact for the table at an input where every enabled root's search is (guardAtom, guardProjAtom, guardProj, fail, guardJoint, letFree, valueGuard, outsideImage, fibreCover, valueClash, guardsClash; freeN where every peeled body has at most two leading atoms, step A5); a reply names the enabled searches not exact at its input
+ guardsClash,
+ alternatives]), enabled or not
+checker: the extended library's search, directed by the enabled roots in table order (step A4); exact for the table at an input where every enabled root's search is (guardAtom, guardProjAtom, guardProj, fail, guardJoint, letFree, valueGuard, outsideImage, fibreCover, valueClash, guardsClash, alternatives; freeN where every peeled body has at most two leading atoms, step A5); a reply names the enabled searches not exact at its input
 read from the graph's record: Cleap.Bridge.G4Tutorial.qa.env, Cleap.Bridge.G4Tutorial.qa.real (the joint readers are not rebuilt)
 witness: Cleap.Bridge.G4Tutorial.qa.witness?, from the source's selection law, which does not apply to this body (it reads `let y := free; atoms; R` over one private number, or over two that no atom relates); generates nothing, so Cleap.Bridge.G4Tutorial.qa.witness?_complete is not emitted
 claims: Cleap.Bridge.G4Tutorial.qa.negSound (negSound), Cleap.Bridge.G4Tutorial.qa.negCoversRules (coversRules), registered against Cleap.Bridge.G4Tutorial.qa.negSpec, about the run Cleap.Bridge.G4Tutorial.qa.negRun; refComplete is not registered (not proved for this table)
@@ -169,6 +170,9 @@ theorem noRule27 (v : Val (.pair .nat .nat)) : ¬ qa.negSpec.negEv ρ27 v := by
         (by decide +kernel)
     | guardsClash _ _ =>
       exact absurd (show ValRule.libXV.root (.inr (.guardsClash 0 [])) ∈ qa.negTable.names from hc)
+        (by decide +kernel)
+    | alternatives _ =>
+      exact absurd (show ValRule.libXV.root (.inr (.alternatives [])) ∈ qa.negTable.names from hc)
         (by decide +kernel)
     | _ => exact absurd hc (by decide +kernel)
 
