@@ -97,16 +97,17 @@ def _root_.Cleap.Bridge.V23Arm.Frame.s4 (F : Frame) (T : OpTab) (e : Tm [] [] .l
 
 /-! ## The decision -/
 
-/-- Why the exception to refusal G3 is withheld from a unit. -/
+/-- Why the exception to refusal G3 is withheld from a unit. Expressions are held as printed text: a
+message in a data type would bring `Classical.choice` into the lemmas Lean generates for it. -/
 inductive Withheld where
   /-- The unit or its source is outside the class, or beyond a limit of the analysis. -/
-  | notClass (why : MessageData)
+  | notClass (why : String)
   /-- The arm written from the term is not the one production has. -/
-  | otherArm (e : Tm [] [] .list) (emitted arm : MessageData)
+  | otherArm (e : Tm [] [] .list) (emitted arm : String)
   /-- The two readings differ: the term made from the source, and the one read from the arm. -/
   | otherTerm (e read : Tm [] [] .list)
   | otherOps (e : Tm [] [] .list)
-  | unreadable (e : Tm [] [] .list) (why : MessageData)
+  | unreadable (e : Tm [] [] .list) (why : String)
   /-- S1 fails: two runs that no selection separates have one site. -/
   | shared (e : Tm [] [] .list)
 
@@ -134,25 +135,23 @@ structure Found where
   /-- `fun α inst h => Ops.ofLists …`. -/
   ops : Expr
 
-/-- S5 as a decision. -/
-def fromRoundTrip (e : Tm [] [] .list) : RoundTrip → Option Withheld
-  | .same => none
-  | .otherTerm e' => some (.otherTerm e e')
-  | .otherOps => some (.otherOps e)
-  | .refused why => some (.unreadable e why)
+/-- S5 as a decision: why an arm withholds the exception, if it does. -/
+def readBack (F : Frame) (arm : Expr) (e : Tm [] [] .list) (T : OpTab) : MetaM (Option Withheld) := do
+  match F.roundTrip arm e T with
+  | .ok .same => return none
+  | .ok (.otherTerm e') => return some (.otherTerm e e')
+  | .ok .otherOps => return some (.otherOps e)
+  | .error why => return some (.unreadable e (← (← addMessageContextFull why).toString))
 
 /-- **The decision on an arm**, given the term and the table from the source: the arm is the one written
 from the term, it reads back as that term, and S1 holds. -/
 def decideArm (F : Frame) (arm : Expr) (e : Tm [] [] .list) (T : OpTab) : MetaM (Option Withheld) := do
   let emitted ← ofExcept (F.emit T e)
+  let text (x : Expr) : MetaM String := do (← addMessageContextFull m!"{x}").toString
   -- the reading first: it says where the two differ
-  if let some w := fromRoundTrip e (F.roundTrip arm e T) then
-    return some <| ← match w with
-      | .unreadable e why => return .unreadable e (← addMessageContextFull why)
-      | w => return w
-  unless emitted == strip arm do
-    return some (.otherArm e (← addMessageContextFull m!"{emitted}") (← addMessageContextFull m!"{arm}"))
-  if let some w := fromRoundTrip e (F.roundTrip emitted e T) then return some w
+  if let some w ← readBack F arm e T then return some w
+  unless emitted == strip arm do return some (.otherArm e (← text emitted) (← text arm))
+  if let some w ← readBack F emitted e T then return some w
   unless e.once do return some (.shared e)
   return none
 
@@ -172,7 +171,7 @@ def decideUnit (u : Subject) : MetaM (Except Withheld Found) := withoutModifying
       if let some why ← V21Read.fuelFault u.unit then
         throwError "its fuel level may make another call than its one: {why}"
       return .ok { term := e, ops := ← mkLambdaFVars #[F.α, F.inst, F.h] (F.quoteOps T) }
-  catch ex => return .error (.notClass ex.toMessageData)
+  catch ex => return .error (.notClass (← ex.toMessageData.toString))
 
 /-! ## The evidence -/
 

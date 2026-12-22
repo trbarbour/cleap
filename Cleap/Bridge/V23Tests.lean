@@ -95,7 +95,7 @@ def tab (F : Frame) (e : Tm [] [] .list) : OpTab :=
 
 /-- What S4 and S5 say of an arm, for a term. -/
 def judge (F : Frame) (arm : Expr) (e : Tm [] [] .list) : MetaM String := do
-  let s5 := match fromRoundTrip e (F.roundTrip arm e (tab F e)) with
+  let s5 := match ← readBack F arm e (tab F e) with
     | none => "same"
     | some w => w.kind
   return s!"S4 {← F.s4 (tab F e) e arm}, S5 {s5}"
@@ -206,7 +206,7 @@ def twin (t : Name) (matcher : Name := ``List.filter.M1.L) : MetaM String := do
     | .ok (e, _) => return s!"{text e}, one run for a site on a path: {e.once}"
   let d ← match ← decideUnit u with
     | .ok _ => pure "the exception holds"
-    | .error (.notClass why) => do pure s!"outside the class: {← why.toString}"
+    | .error (.notClass why) => pure s!"outside the class: {why}"
     | .error w => pure w.kind
   return s!"{t}: {d}. Read: {own}"
 

@@ -313,20 +313,19 @@ def Frame.read (F : Frame) (e : Expr) : Except MessageData (Tm [] [] .list × Op
 
 /-! ## S5 -/
 
-/-- What S5 finds. -/
+/-- What S5 finds of an arm that can be read. -/
 inductive RoundTrip where
   | same
   /-- Another term is read: other occurrences. -/
   | otherTerm (read : Tm [] [] .list)
   /-- The same term, with other operations. -/
   | otherOps
-  | refused (why : MessageData)
 
 /-- **S5**: whether an arm reads as a term with its table. -/
-def Frame.roundTrip (F : Frame) (arm : Expr) (e : Tm [] [] .list) (T : OpTab) : RoundTrip :=
-  match F.read arm with
-  | .error why => .refused why
-  | .ok (e', T') => if e' = e then if T' == T then .same else .otherOps else .otherTerm e'
+def Frame.roundTrip (F : Frame) (arm : Expr) (e : Tm [] [] .list) (T : OpTab) :
+    Except MessageData RoundTrip :=
+  (F.read arm).map fun (e', T') =>
+    if e' = e then if T' == T then .same else .otherOps else .otherTerm e'
 
 /-! ## The term and the operations as expressions -/
 
