@@ -707,4 +707,6 @@ info: 'Cleap.Bridge.A7Tests.t2_partial' does not depend on any axioms
 -/
 #guard_msgs in #print axioms t2_partial
 
+example : True := trivial
+
 end Cleap.Bridge.A7Tests
