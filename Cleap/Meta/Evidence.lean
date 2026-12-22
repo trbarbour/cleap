@@ -249,7 +249,7 @@ def binderIdents (stmt : Expr) (max : Nat := 1000000) : Array Ident := Id.run do
 
 /-- Proves `stmt` by `tac` and adds it as the theorem `name`. -/
 def addTheorem (name : Name) (stmt : Expr) (tac : TSyntax ``Parser.Tactic.tacticSeq) :
-    TermElabM Unit := do
+    TermElabM Unit := MonoTac.withStatement stmt do
   -- `addDecl` panics on a name already taken; fail with a message instead (Codex on PR 50).
   -- Step P19.2: tagged, so each connection's classifier reads it as data.
   if (← getEnv).contains name then
