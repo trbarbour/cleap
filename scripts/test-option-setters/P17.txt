@@ -1,0 +1,2 @@
+Cleap/Bridge/P17Tests.lean        # step P17: walk order (T2), heartbeat limit (T3), captured retry
+Cleap/Tests/P17Fault.lean         # step P17 T3: an injected generator fault
