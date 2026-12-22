@@ -215,6 +215,8 @@ def generatorModules : List Entry := [
 /-- The reusable bridge's modules. -/
 def bridgeModules : List Entry := [
     (`Cleap.Bridge.A6Refine, "a pairing about the refined term, carried back to the original (step A6, Z2)"),
+    (`Cleap.Bridge.A7Case, "the reference forms of a matcher that ignores its predecessor and of three alternatives (step A7)"),
+    (`Cleap.Bridge.A7Rules, "the pairing rules for both, sound and complete (step A7, H1 to H3)"),
     (`Cleap.Bridge.AbsRules, "step A1's rules of absence, indexed by certificate; reusable since step R2.6"),
     (`Cleap.Bridge.AbsSearch, "the admissible certificates and the search by root of step R2 (B3-B6, C1, C2)"),
     (`Cleap.Bridge.AddRefRec, "the provider of the addition's derived lemma `Cleap.Std.add.toRef_rec` (step E13.1)"),

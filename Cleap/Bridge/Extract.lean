@@ -32,6 +32,7 @@ types. Terms:
 | (G8.1) `p.1`, `p.2` outside an `atom!` operand | `fst p`, `snd p` (lazy: an undefined other field is not observed) |
 | (S3) the constructors of a Peano-shaped type | `nzero`, `succ e` |
 | (S3) `match s with \| z => t \| s n => f`, on a Peano-shaped type | `caseNat s t f`, with `n` bound |
+| (A7) `match s with \| z => t \| s z => a \| s (s w) => b`, on such a type, and any match that inspects as much | `caseNat s t (caseNat #0 a b)`: the predecessor is inspected where the compiled match inspects it (`numMatchOf`) |
 | (S3) `Logic.free` | `free` |
 | (S3) `a =:= b` (`Logic.unify a b`) | `eq a b` |
 | (S3) `c &> x` (`Logic.ensure c x`) | `guard c x` |
@@ -213,6 +214,69 @@ def headDemands (vs : Array FVarId) : Nat → Expr → MetaM Bool
       unless m.discrs.size == 1 do return false
       headDemands vs fuel m.discrs[0]!
 
+/-- Which alternative of the matcher `m` handles the discriminants `ds`, and with which
+arguments: apply it to fresh alternatives, reduce, and read the head (V2.4). -/
+def altWith (m : MatcherApp) (ds : Array Expr) : MetaM (Option (Nat × Array Expr)) := do
+  let f := mkAppN (Lean.mkConst m.matcherName m.matcherLevels.toList) (m.params.push m.motive)
+  let ty ← instantiateForall (← inferType f) ds
+  forallBoundedTelescope ty m.alts.size fun alts _ => do
+    let r ← whnfD (mkAppN (mkAppN f ds) alts)
+    let some k := alts.findIdx? (· == r.getAppFn) | return none
+    let rargs := r.getAppArgs
+    if rargs.any (fun a => alts.any (a.containsFVar ·.fvarId!)) then return none
+    return some (k, rargs)
+
+/-- The source term of the alternative a number match gives at the constructor term `v` (step A7).
+Its argument is what the compiled match passes it: `Unit`, the variable `v` ends in (a binder of
+`s`), or a value built on it, when a pattern `p` or `succ p` stands where the match already inspected
+further. Such a value is bound by a `let`, once, if the alternative reads it. -/
+def numAltOf (rec : Scope → Expr → ReadM Expr) (s : Scope) (m : MatcherApp) (k : Nat)
+    (args : Array Expr) : ReadM Expr := do
+  let a := m.alts[k]!
+  unless m.altNumParams[k]! == 1 && args.size == 1 && a.isLambda do
+    throwError "source%: unsupported alternative{indentExpr a}"
+  let x := args[0]!
+  let ty ← inferType x
+  if (← whnf ty).isConstOf ``PUnit then
+    if a.bindingBody!.hasLooseBVars then throwError "source%: unsupported alternative{indentExpr a}"
+    return ← rec s a.bindingBody!
+  if x.isFVar || !a.bindingBody!.hasLooseBVars then return ← rec s (a.beta #[x])
+  withLetDecl a.bindingName! ty x fun p => do rec s (← mkLetFVars #[p] (a.beta #[p]))
+
+/-- **A `match` on a number, read by what it inspects** (step A7, Z2). The compiled match is applied
+to constructors and reduced (`altWith`). At `succ p` with `p` a variable, either an alternative is
+given, and the predecessor is not inspected: the source is one case. Or the match is stuck on `p`:
+the source is a second case, on the predecessor, whose branches are what the match gives at `succ 0`
+and at `succ (succ w)`. So the source term inspects the predecessor exactly where the compiled match
+does, also where Lean merged alternatives. A match stuck on `w` too inspects further and is refused;
+four alternatives would be a third case, read the same way (Z7). -/
+def numMatchOf (rec : Scope → Expr → ReadM Expr) (s : Scope) (e : Expr) (m : MatcherApp)
+    (cz cs : Name) : ReadM Expr := do
+  let d := m.discrs[0]!
+  let dty ← inferType d
+  let natTy := Lean.mkConst ``Cleap.Source.Ty.nat
+  let zero := Lean.mkConst cz
+  let succ (x : Expr) := mkApp (Lean.mkConst cs) x
+  let some (kz, az) ← altWith m #[zero]
+    | throwError "source%: cannot tell which alternative handles {cz}{indentExpr e}"
+  let ez ← numAltOf rec s m kz az
+  let ed ← rec s d
+  withLocalDeclD `p dty fun p => do
+    let s₁ := .binder p.fvarId! natTy :: s
+    if let some (ks, as) ← altWith m #[succ p] then
+      return ← mkAppM ``Cleap.Source.Tm.caseNat #[ed, ez, ← numAltOf rec s₁ m ks as]
+    let some (k₁, a₁) ← altWith m #[succ zero]
+      | throwError "source%: cannot tell which alternative handles `{cs} {cz}`{indentExpr e}"
+    let e₁ ← numAltOf rec s₁ m k₁ a₁
+    withLocalDeclD `w dty fun w => do
+      let some (k₂, a₂) ← altWith m #[succ (succ w)]
+        | throwError "source%: a `match` on a number that inspects the predecessor of its \
+            predecessor (more than the three alternatives `{cz}`, `{cs} {cz}`, `{cs} ({cs} w)`) is not \
+            in the fragment{indentExpr e}"
+      let e₂ ← numAltOf rec (.binder w.fvarId! natTy :: s₁) m k₂ a₂
+      let f ← mkAppM ``Cleap.Source.Tm.caseNat #[← rec s₁ p, e₁, e₂]
+      mkAppM ``Cleap.Source.Tm.caseNat #[ed, ez, f]
+
 /-- The source term of a `match` (see the module doc), given the reader for subterms. -/
 def matchOf (rec : Scope → Expr → ReadM Expr) (s : Scope) (e : Expr) (m : MatcherApp) :
     ReadM Expr := do
@@ -231,20 +295,7 @@ def matchOf (rec : Scope → Expr → ReadM Expr) (s : Scope) (e : Expr) (m : Ma
       rec s a.bindingBody!
     return ← mkAppM ``Cleap.Source.Tm.caseBit #[← rec s d, ← branch k₀, ← branch k₁]
   if let some (cz, cs) ← natCtors? dty then
-    unless m.alts.size == 2 do throwError "source%: a `match` on a number needs two alternatives"
-    let kz ← altFor m cz
-    let ks ← altFor m cs
-    let az := m.alts[kz]!
-    unless m.altNumParams[kz]! == 1 && az.isLambda && !az.bindingBody!.hasLooseBVars do
-      throwError "source%: unsupported alternative{indentExpr az}"
-    let ez ← rec s az.bindingBody!
-    let as := m.alts[ks]!
-    unless m.altNumParams[ks]! == 1 do
-      throwError "source%: unsupported alternative{indentExpr as}"
-    let es ← lambdaBoundedTelescope as 1 fun xs body => do
-      unless xs.size == 1 do throwError "source%: unsupported successor alternative{indentExpr as}"
-      rec (.binder xs[0]!.fvarId! (mkConst ``Cleap.Source.Ty.nat) :: s) body
-    return ← mkAppM ``Cleap.Source.Tm.caseNat #[← rec s d, ez, es]
+    return ← numMatchOf rec s e m cz cs
   let dty' ← whnf dty
   if dty'.isAppOfArity ``Prod 2 then
     unless m.alts.size == 1 && m.altNumParams[0]! == 2 do
@@ -309,18 +360,6 @@ def callsOf (c : Name) (e : Expr) : Array Expr :=
         | _ => acc
   go (e.approxDepth.toNat + 1) e #[]
 
-/-- Which alternative of the matcher `m` handles the discriminants `ds`, and with which
-arguments: apply it to fresh alternatives, reduce, and read the head (V2.4). -/
-def altWith (m : MatcherApp) (ds : Array Expr) : MetaM (Option (Nat × Array Expr)) := do
-  let f := mkAppN (Lean.mkConst m.matcherName m.matcherLevels.toList) (m.params.push m.motive)
-  let ty ← instantiateForall (← inferType f) ds
-  forallBoundedTelescope ty m.alts.size fun alts _ => do
-    let r ← whnfD (mkAppN (mkAppN f ds) alts)
-    let some k := alts.findIdx? (· == r.getAppFn) | return none
-    let rargs := r.getAppArgs
-    if rargs.any (fun a => alts.any (a.containsFVar ·.fvarId!)) then return none
-    return some (k, rargs)
-
 /-- **V2.4, a structural recursion on a number** (D38, F8). The call `f a₁ … aₙ` of a
 `@[logic]` function whose pre-definition is a `match` on its parameters, with one recursive call
 in the successor alternative, on the predecessor and the unchanged other parameters, is read as
@@ -375,7 +414,10 @@ def recCallOf (rec : Scope → Expr → ReadM Expr) (s : Scope) (e : Expr) (c : 
   withLocalDeclD `p (← inferType ps[k]!) fun p => do
   let ds := m.discrs.map fun d => if d == ps[k]! then mkApp (Lean.mkConst cs) p else d
   let some (ks, as) ← altWith m ds
-    | throwError "source%: the recursion's `match` must decide on its recursive parameter alone (a fixed parameter is matched){indentExpr body}"
+    | if let some _ ← altWith m (m.discrs.map fun d =>
+          if d == ps[k]! then mkApp (Lean.mkConst cs) (Lean.mkConst cz) else d) then
+        throwError "source%: the recursion's `match` inspects the predecessor of its recursive parameter (three alternatives or more), which is not in the fragment: a recursion has the alternatives `{Lean.mkConst cz}` and `{mkApp (Lean.mkConst cs) p}`{indentExpr body}"
+      throwError "source%: the recursion's `match` must decide on its recursive parameter alone (a fixed parameter is matched){indentExpr body}"
   let es := m.alts[ks]!.beta as
   if es.containsFVar ps[k]!.fvarId! then
     throwError "source%: the successor alternative of a recursion reads the recursive parameter{indentExpr es}"

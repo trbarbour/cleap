@@ -211,7 +211,7 @@ theorem sixQ_obs (v : Val .nat) : Obs (source% sixQ) v ↔ ∃ m, v = Val.ofNat 
 @[logic] def add3Q : N := let x : N := free; add3 x N.zero N.zero
 
 /--
-error: #logic_pairing: `Cleap.Bridge.E3Company.V7Client.add3.L` is not a generated recursion with at most one fixed parameter (two or more are outside the table, step V7 W8), nor a case on one number whose branches are `Unit → N.L` and `N.L → N.L` (a match Lean compiles into more alternatives, or a successor branch that ignores its predecessor, is outside V4's case table)
+error: #logic_pairing: `Cleap.Bridge.E3Company.V7Client.add3.L` is not a generated recursion with at most one fixed parameter (two or more are outside the table, step V7 W8), nor a match on one number whose alternatives are `0` and `succ p`, or `0`, `succ 0` and `succ (succ w)`, with numbers as results
 -/
 #guard_msgs in
 #logic_pairing add3Q

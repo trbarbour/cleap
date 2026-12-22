@@ -69,6 +69,7 @@ migrated=(
   'Cleap/Source/Recursion.lean' 'Cleap/Source/Checked.lean'
   # Step A5 (doc/TASK-A5.md, Z5): a case refined in its branches, and the step's tests.
   'Cleap/Source/CaseRefine.lean' 'Cleap/Bridge/A5Tests.lean' 'Cleap/Bridge/A6Refine.lean' 'Cleap/Bridge/A6Tests.lean'
+  'Cleap/Bridge/A7Case.lean' 'Cleap/Bridge/A7Rules.lean' 'Cleap/Bridge/A7Tests.lean'
   # The bridge of step S2 (library CleapBridge, doc/TASK-S2.md).
   'Cleap/Bridge/Axioms.lean' 'Cleap/Bridge/Capability.lean' 'Cleap/Bridge/Extract.lean' 'Cleap/Bridge/ExtractTests.lean' 'Cleap/Bridge/ExtractRecTests.lean' 'Cleap/Bridge/CheckedOp.lean' 'Cleap/Bridge/CheckedOps.lean'
   'Cleap/Bridge/Mutants.lean' 'Cleap/Bridge/Paired.lean' 'Cleap/Bridge/SourceTrees.lean'

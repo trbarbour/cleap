@@ -74,7 +74,7 @@ The readers return `Except Refusal _`, and `Refusal` (`Cleap/Bridge/G12Reason.le
 
 ## 7. Deviations and choices
 
-- **D1.** T2's program as a `match` whose successor branch ignores the predecessor is refused before the graph, by the pairing (V4's case table). T2 is stated with a guard on each alternative (`branch`) and with a `match` whose successor branch reads the predecessor (`cased`). `matched` pins the refusal.
+- **D1.** T2's program as a `match` whose successor branch ignores the predecessor is refused before the graph, by the pairing (V4's case table). T2 is stated with a guard on each alternative (`branch`) and with a `match` whose successor branch reads the predecessor (`cased`). `matched` pinned the refusal. *Since step A7* the pairing has a row for this shape: `matched` gets its graph, exactly `7` (`matched_seven`).
 - **D2.** Three files outside the brief's list changed. `GraphDecide.lean`: a request on a graph without a choice failed when simplification alone closed the goal. `Audit/Library.lean`: the inventory entries of the new modules. `scripts/checks.d/100-E9-test-options.sh`: it now also guards the option that selects a mutant reader.
 - **D3 (T5).** Expected messages changed in three older test modules. In `G11Tree`, the two refusals that are now served. In `G11Closed` and `G9Client`, one line each: `failed` is listed as "always failing" and no longer as "deterministic".
 - **C1.** A branch in the body is read only after a shared choice or an always failing binding. After `free` bindings alone, a choice or a case in the body keeps its refusal (`freeOnly`; step E10's pins).
