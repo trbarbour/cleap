@@ -1,5 +1,6 @@
 import Cleap.Bridge.V23Fixtures
 import Cleap.Bridge.V21Twin
+import Cleap.Bridge.V20G3Class
 
 /-!
 # Cleap.Bridge.V23Tests: the tests of step V23 (T1 to T5)
@@ -11,7 +12,7 @@ namespace Cleap.Bridge.V23Tests
 
 open Lean Meta
 open Lean.Elab.Term (TermElabM)
-open Cleap.Bridge.V23Term Cleap.Bridge.V23Arm Cleap.Bridge.V23Class
+open Cleap.Bridge.V23Term Cleap.Bridge.V23Arm Cleap.Bridge.V24Decide Cleap.Bridge.V23Class
 open KicsLean (ID Supply NonDet)
 
 /-! ## Axioms -/

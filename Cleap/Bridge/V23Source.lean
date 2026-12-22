@@ -65,7 +65,7 @@ def Src.tyOf (S : Src) (e : Expr) : SrcM Ty := do
   | _ => refuse m!"a value of type `{e}`"
 
 /-- The alternative of a match at the discriminants `ds`, applied to what the matcher gives it, and nothing
-else reduced. `Cleap.Bridge.V23Class` finds a unit's `cons` arm with it too. -/
+else reduced. `Cleap.Bridge.V24Decide` finds a unit's `cons` arm with it too. -/
 def altAt (m : MatcherApp) (e : Expr) (ds : Array Expr) : MetaM Expr := do
   let tys ← m.alts.mapM inferType
   let decls := tys.mapIdx fun i ty => ((.num `alt i : Name), fun _ => pure ty)
