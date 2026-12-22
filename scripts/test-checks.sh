@@ -367,6 +367,7 @@ test_option_setters=(
   Cleap/Bridge/G6Tests.lean         # step G6.4 T3: the covers request's "readers" checkpoint
   Cleap/Bridge/G7Tests.lean         # step G7 T5 (mutant) and T6 (injected "readers" failure, retry)
   Cleap/Bridge/G10Choice.lean       # step G10 T4: the mutant that splits a shared choice's root
+  Cleap/Bridge/G11Closed.lean       # step G11 Y4: the same mutant on a closed query
 )
 # Prints the offending lines of the given files (code lines only; comments ignored).
 test_option_settings() {
