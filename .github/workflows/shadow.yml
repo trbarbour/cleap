@@ -4,10 +4,10 @@
 # `main`, then the next change's head merged into that. This run builds it, from the stores that those two changes'
 # own runs published (named by run in the commit's message), as a refresh would.
 #
-# NOTHING READS WHAT IT MAKES. It is not a check of any pull request; it saves no cache; its store is published, so
-# that the time of publishing is measured, under a name that no reader asks for, and the admission rule refuses it
-# besides (scripts/store-artifact.py, whose self-test holds this file to that). Whether a refresh may ever restore
-# such a store is Tim's decision (doc/integration/PLAN.md section 8).
+# It is not a check of any pull request, and it saves no cache. Its store has a name of its own and one reader (Tim, 22
+# December; CB3 of doc/CHECKS.md): the next change's own run, when the tree it tests is the very tree built here, the
+# front change has landed, and all of that is read from GitHub's record of this run and its commit
+# (scripts/store-artifact.py, `early_refusal`; its self-test holds this file to the rule).
 name: Shadow
 
 on:
@@ -28,7 +28,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
+      # Depth 3: the two merged heads are HEAD^1^2 (the front change) and HEAD^2 (the next one).
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 3
 
       - name: Read the commit's message and compute the targets
         id: keys
@@ -42,6 +45,16 @@ jobs:
           echo "store=$(python3 scripts/store-artifact.py shadow-name --tree "$(git rev-parse 'HEAD^{tree}')")" >> "$GITHUB_OUTPUT"
           targets=$(python3 scripts/ci-targets.py build)
           echo "targets=$targets" >> "$GITHUB_OUTPUT"
+
+      # The message names the runs, and anyone who can push can write one; so each run must be a pull request's run of
+      # ci.yml on the head that is merged here, with a build that passed.
+      - name: Check the runs whose stores this build starts from
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          check() { python3 scripts/store-artifact.py check-input --repo "${{ github.repository }}" --run "$1" --head "$2"; }
+          check "${{ steps.keys.outputs.front }}" "$(git rev-parse 'HEAD^1^2')"
+          check "${{ steps.keys.outputs.next }}" "$(git rev-parse 'HEAD^2')"
 
       - name: Download the front change's store
         uses: actions/download-artifact@v8
@@ -80,7 +93,7 @@ jobs:
           python3 scripts/prune-lake-cache.py "$HOME/lake-store" "$RUNNER_TEMP/lake-live.jsonl"
           tar --zstd -cf "$RUNNER_TEMP/${{ steps.keys.outputs.store }}" -C ~/lake-store .
 
-      - name: Publish it under a name that nothing reads
+      - name: Publish it under the early builds' name
         uses: actions/upload-artifact@v7
         with:
           path: ${{ runner.temp }}/${{ steps.keys.outputs.store }}

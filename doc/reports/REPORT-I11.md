@@ -77,7 +77,7 @@ Shadow runs: 4; the tree was as predicted 4 times; 13.3 minutes in all would hav
 
 The fourth case, A7 (313) on G12 (312), has no end time in the table because the shadow build failed, at 11:17:32. The refresh's own build failed at 11:17:43 on the same test, which pinned a refusal that A7 removes. Used as proposed, that shadow would have saved nothing, since a failed build publishes no store.
 
-**Recommendation on K8: yes, as proposed.** The brief asks for ten cases, and there are four. But the count bears on the size of the saving and not on its safety: the store is taken only if its tree is the very tree under test, which is compared each time, and every check still runs. The saving is 4 to 6 minutes of a refresh run of 10 to 14, for 5 to 9 runner minutes, which cost nothing on a public repository.
+**Recommendation on K8: yes, as proposed.** The brief asks for ten cases, and there are four. But the count bears on the size of the saving and not on its safety: the store is taken only if its tree is the very tree under test, which is compared each time. The checks that run apart from compiling still run in full; the kernel's check of the proofs and the compile-time tests are part of compiling, so for a restored module they are the early build's. The saving is 4 to 6 minutes of a refresh run of 10 to 14, for 5 to 9 runner minutes, which cost nothing on a public repository.
 
 **The shadow branches are not deleted.** `drop_shadows` tries, but the integrator's access to GitHub refuses to delete a branch (HTTP 403). They are harmless; someone with full access has to remove them.
 
@@ -93,4 +93,4 @@ The fourth case, A7 (313) on G12 (312), has no end time in the table because the
 
 ## 7. For Tim
 
-K8: may a refresh restore the store of a shadow build whose tree is the tree it tests? Recommended: yes (section 5).
+K8: may a refresh restore the store of a shadow build whose tree is the tree it tests? Recommended: yes (section 5). **Tim, 22 December: yes, with two safeguards** (CB3 of `doc/CHECKS.md`): the tree is read from GitHub's record of the commit, and `main`'s run compiles the landed modules again, apart from any early build or pull request. Tried on the four builds of section 5, the rule takes the three that passed, refuses the red one, and refuses each of them to another change. The run on `main` becomes as long as a build (5 to 13 minutes in this round), beside the queue.

@@ -12,21 +12,37 @@ its base's tree; `main`'s run: its own tree) and restores it only when the produ
 Refusals and API errors are not failures: the run then falls back to `main`'s cache, as before (K7),
 and says so.
 
+**Early builds** (step I11 K8; Tim, 22 December). While the front change of the queue is checked, shadow.yml builds the
+next change on top of it. The next change's own run may restore that build's store, by a rule of its own
+(`early_refusal`), for the commit that was built has not landed and never will. All of it is read from GitHub's record of
+the run and its commit, none from the store's name:
+  - the run is a push run of shadow.yml, in this repository, on a commit of this repository, and concluded success;
+  - the commit's tree is the very tree under test, so its sources, its workflow and its scripts are the reviewed ones;
+  - the commit merges a front change that has landed, and the change under test (`Lineage`), so the stores that the
+    build started from came from runs of reviewed code: shadow.yml holds each to its commit (`check-input`).
+`main`'s runs never read one, nor any store of a pull request: they compile again, from `main`'s own caches.
+
 Usage:
     scripts/store-artifact.py find --repo OWNER/NAME --tree TREE [--prefix PREFIX] [--main main]
     scripts/store-artifact.py name --tree TREE
-    scripts/store-artifact.py shadow-name --tree TREE      (I11 K6: a store that nothing may read)
+    scripts/store-artifact.py shadow-name --tree TREE      (I11 K6: an early build's store)
+    scripts/store-artifact.py find-early --repo OWNER/NAME --tree TREE --head SHA [--main main] [--wait SECONDS]
+    scripts/store-artifact.py check-input --repo OWNER/NAME --run ID --head SHA
     scripts/store-artifact.py --self-test
 
 `find` prints `found=true|false`, `run=<id>`, `name=<artifact name>` and `reason=<text>` lines, ready
-for `$GITHUB_OUTPUT`, and exits 0; it exits 2 on bad arguments. Needs `gh` (GH_TOKEN in Actions).
+for `$GITHUB_OUTPUT`, and exits 0; it exits 2 on bad arguments. `find-early` prints the same; an admissible early build
+that is still running is waited for, at most SECONDS: it began first and does the same work. `check-input` exits 1,
+saying why, unless the run is a pull request's run of ci.yml on that head, in this repository, whose build job passed. Needs `gh` (GH_TOKEN in Actions).
 """
 from __future__ import annotations
 
 import argparse
 import json
+import re
 import subprocess
 import sys
+import time
 from collections.abc import Callable
 from dataclasses import dataclass, replace
 from pathlib import Path
@@ -37,8 +53,8 @@ WORKFLOW: Final = ".github/workflows/ci.yml"
 # The store's namespace, as in ci.yml's cache keys (CB1). The tree hash already fixes the toolchain (the file
 # lean-toolchain is in the tree); the runner's OS and architecture are part of the name, as in the cache keys.
 PREFIX: Final = "lakestore-v3-Linux-X64"
-# I11 K6: the shadow runs' workflow and the name of their store. Nothing reads one: no reader asks for the name, and
-# `refusal` admits only runs of ci.yml whose head has landed.
+# I11 K6: the shadow runs' workflow and the name of their store. `refusal` never admits one, whatever its name; only
+# `early_refusal` does, for a pull request's run.
 SHADOW_WORKFLOW: Final = ".github/workflows/shadow.yml"
 SHADOW_PREFIX: Final = "shadowstore-v3-Linux-X64"
 
@@ -98,6 +114,82 @@ def choose(cands: list[Candidate], repo: str, landed: Callable[[str], bool]) -> 
     return None, reasons
 
 
+@dataclass(frozen=True)
+class EarlyRun:
+    """What the API says about a run of shadow.yml."""
+    run_id: int
+    run_repo: str
+    head_repo: str | None
+    event: str
+    workflow: str
+    status: str              # "completed", or not yet
+    conclusion: str | None
+    head_sha: str
+    tree: str                # the tree of the head commit, by GitHub's record of the commit
+
+
+@dataclass(frozen=True)
+class Lineage:
+    """The two changes that an early build's commit merges: the front one, then the next one."""
+    front: str
+    next: str
+
+
+def early_refusal(r: EarlyRun, repo: str, tree: str, lineage: Callable[[str], Lineage | None],
+                  landed: Callable[[str], bool], in_change: Callable[[str], bool]) -> str | None:
+    """None when a run that tests `tree` may restore this early build's store, or may wait for it if it is still going;
+    else why not. `in_change(sha)`: is `sha` the head under test or an ancestor of it? The API is asked last."""
+    if r.run_repo != repo:
+        return f"a run of {r.run_repo}"
+    if r.head_repo != repo:
+        return f"a run on a commit in {r.head_repo}"
+    if r.workflow != SHADOW_WORKFLOW:
+        return f"a run of the workflow {r.workflow}"
+    if r.event != "push":
+        return f"a {r.event} run"
+    if r.tree != tree:
+        return f"it built the tree {r.tree[:10]}"
+    if r.status == "completed" and r.conclusion != "success":
+        return f"it concluded {r.conclusion}"
+    line = lineage(r.head_sha)
+    if line is None:
+        return "its commit is not a front change and a next one, each merged"
+    if not landed(line.front):
+        return f"the front change {line.front[:10]} it was built on has not landed"
+    if not in_change(line.next):
+        return f"it built {line.next[:10]}, which is not in the change under test"
+    return None
+
+
+def choose_early(runs: list[EarlyRun], refuse: Callable[[EarlyRun], str | None]) -> tuple[EarlyRun | None, list[str]]:
+    """The newest admissible early build, a finished one before one still going; and why the others were refused."""
+    reasons: list[str] = []
+    good: list[EarlyRun] = []
+    for r in sorted(runs, key=lambda r: r.run_id, reverse=True):
+        why = refuse(r)
+        if why is None:
+            good.append(r)
+        else:
+            reasons.append(f"run {r.run_id}: {why}")
+    good.sort(key=lambda r: r.status != "completed")      # stable: newest first within each
+    return (good[0] if good else None), reasons
+
+
+def input_refusal(run: EarlyRun, repo: str, head: str, build: str | None) -> str | None:
+    """None when an early build may start from this run's store. `build`: the conclusion of the run's build job."""
+    if run.run_repo != repo or run.head_repo != repo:
+        return f"a run of {run.run_repo} on a commit in {run.head_repo}"
+    if run.workflow != WORKFLOW:
+        return f"a run of the workflow {run.workflow}"
+    if run.event != "pull_request":
+        return f"a {run.event} run"
+    if run.head_sha != head:
+        return f"a run on {run.head_sha[:10]}, not on {head[:10]}"
+    if build != "success":
+        return f"its build job concluded {build}"
+    return None
+
+
 def gh_json(path: str) -> Any:
     out = subprocess.run(["gh", "api", path], capture_output=True, text=True, check=False)
     if out.returncode != 0:
@@ -140,6 +232,122 @@ def find(repo: str, tree: str, prefix: str, main: str) -> list[str]:
     return ["found=true", f"run={chosen.run_id}", f"name={name}", f"reason={note}"]
 
 
+def run_of(j: Any) -> EarlyRun:
+    return EarlyRun(j["id"], j["repository"]["full_name"], (j.get("head_repository") or {}).get("full_name"), j["event"],
+                    j["path"], j["status"], j["conclusion"], j["head_sha"], j["head_commit"]["tree_id"])
+
+
+def early_runs(repo: str) -> list[EarlyRun]:
+    """The newest runs of shadow.yml: an early build is for the next landing, so an old one is of no use."""
+    return [run_of(j) for j in gh_json(f"repos/{repo}/actions/workflows/{Path(SHADOW_WORKFLOW).name}/runs?per_page=30")["workflow_runs"]]
+
+
+def lineage_in(repo: str) -> Callable[[str], Lineage | None]:
+    def parents(sha: str) -> list[str]:
+        return [p["sha"] for p in gh_json(f"repos/{repo}/git/commits/{sha}")["parents"]]
+
+    def lineage(sha: str) -> Lineage | None:
+        top = parents(sha)
+        below = parents(top[0]) if len(top) == 2 else []
+        return Lineage(below[1], top[1]) if len(below) == 2 else None
+    return lineage
+
+
+def find_early(repo: str, tree: str, head: str, main: str, wait: float) -> list[str]:
+    name = shadow_name(tree)
+    deadline = time.monotonic() + wait
+    try:
+        lineage, landed, in_change = lineage_in(repo), landed_on(repo, main), landed_on(repo, head)
+        while True:
+            chosen, reasons = choose_early([r for r in early_runs(repo) if r.tree == tree],
+                                           lambda r: early_refusal(r, repo, tree, lineage, landed, in_change))
+            if chosen is None:
+                why = "none admissible (" + "; ".join(reasons) + ")" if reasons else "none for this tree"
+                return ["found=false", f"name={name}", f"reason={' '.join(why.split())}"]
+            if chosen.status == "completed":
+                arts = gh_json(f"repos/{repo}/actions/runs/{chosen.run_id}/artifacts?per_page=100")["artifacts"]
+                if not any(a["name"] == name and not a["expired"] for a in arts):
+                    return ["found=false", f"name={name}", f"reason=run {chosen.run_id} has no store left"]
+                return ["found=true", f"run={chosen.run_id}", f"name={name}", f"reason=from run {chosen.run_id}"]
+            if time.monotonic() >= deadline:
+                return ["found=false", f"name={name}", f"reason=run {chosen.run_id} still going after {wait:.0f} s"]
+            time.sleep(10)
+    except (RuntimeError, KeyError, TypeError, IndexError, json.JSONDecodeError) as e:
+        return ["found=false", f"name={name}", f"reason=API error, building without: {' '.join(str(e).split())[:300]}"]
+
+
+def check_input(repo: str, run_id: int, head: str) -> int:
+    run = run_of(gh_json(f"repos/{repo}/actions/runs/{run_id}"))
+    jobs = gh_json(f"repos/{repo}/actions/runs/{run_id}/jobs?per_page=100")["jobs"]
+    why = input_refusal(run, repo, head, next((j["conclusion"] for j in jobs if j["name"] == "build"), None))
+    print(f"store-artifact: run {run_id}: {why or 'may be started from'}")
+    return 0 if why is None else 1
+
+
+def self_test_early() -> int:
+    """I11 K8: each condition of an early build's admission, one broken at a time."""
+    repo, tree = "o/r", "c" * 40
+    front, nxt = "f" * 40, "e" * 40
+    ok = EarlyRun(5, repo, repo, "push", SHADOW_WORKFLOW, "completed", "success", "a" * 40, tree)
+    lines: dict[str, Lineage | None] = {"a" * 40: Lineage(front, nxt), "1" * 40: None, "2" * 40: Lineage("9" * 40, nxt),
+                                        "3" * 40: Lineage(front, "9" * 40)}
+    asked: list[str] = []
+
+    def lineage(sha: str) -> Lineage | None:
+        asked.append(sha)
+        return lines[sha]
+
+    def refuse(r: EarlyRun) -> str | None:
+        return early_refusal(r, repo, tree, lineage, lambda s: s == front, lambda s: s == nxt)
+    assert refuse(ok) is None
+    going = replace(ok, run_id=7, status="in_progress", conclusion=None)
+    assert refuse(going) is None
+    cheap = [("a fork's commit", replace(ok, head_repo="mallory/r")), ("no head repository", replace(ok, head_repo=None)),
+             ("another repository's run", replace(ok, run_repo="mallory/r")),
+             ("another workflow's run", replace(ok, workflow=".github/workflows/evil.yml")),
+             ("a run of ci.yml", replace(ok, workflow=WORKFLOW)), ("a manual run", replace(ok, event="workflow_dispatch")),
+             ("another tree", replace(ok, tree="d" * 40)), ("a red build", replace(ok, conclusion="failure")),
+             ("a cancelled build", replace(ok, conclusion="cancelled"))]
+    asked.clear()
+    for what, r in cheap:
+        assert refuse(r) is not None, f"admitted {what}"
+    assert asked == [], "the API was asked about a run refused on its own record"
+    dear = [("a commit of another shape", replace(ok, head_sha="1" * 40)),
+            ("a front change that didn't land", replace(ok, head_sha="2" * 40)),
+            ("another change's build of the same tree", replace(ok, head_sha="3" * 40))]
+    for what, r in dear:
+        assert refuse(r) is not None, f"admitted {what}"
+    red = replace(ok, run_id=9, conclusion="failure")
+    assert choose_early([ok, going, red], refuse) == (ok, ["run 9: it concluded failure"])
+    assert choose_early([going, red], refuse)[0] == going and choose_early([red], refuse)[0] is None
+    # What an early build may start from.
+    src = EarlyRun(3, repo, repo, "pull_request", WORKFLOW, "in_progress", None, front, "b" * 40)
+    assert input_refusal(src, repo, front, "success") is None
+    bad = [input_refusal(replace(src, head_repo="mallory/r"), repo, front, "success"),
+           input_refusal(replace(src, workflow=SHADOW_WORKFLOW), repo, front, "success"),
+           input_refusal(replace(src, event="push"), repo, front, "success"),
+           input_refusal(src, repo, nxt, "success"), input_refusal(src, repo, front, None),
+           input_refusal(src, repo, front, "failure")]
+    assert None not in bad, bad
+    return len(cheap) + len(dear) + len(bad)
+
+
+def ci_yml_rules(ci: str, shadow: str) -> None:
+    """The workflows ask as the rule supposes: only a pull request's build looks for an early build, and `main`'s run
+    restores nothing but `main`'s own caches (Tim's second safeguard, 22 December)."""
+    steps = {m.group(1): m.group(0) for m in re.finditer(r"^      - name: (.*)\n(?:(?!      - |  \S).*\n)*", ci, re.M)}
+    only_pr = "steps.keys.outputs.ispr == 'true'"
+    readers = [n for n, s in steps.items() if "store-artifact.py find" in s]
+    assert readers == ["Find an early build of this very tree", "Find the store published for the base's tree"], readers
+    for n in (*readers, "Restore the PR's own Lake store"):
+        cond = re.search(r"^        if: (.*)$", steps[n], re.M)
+        assert cond and only_pr in cond.group(1) and "||" not in cond.group(1), f"ci.yml: {n!r} may run for main"
+    assert ci.count("find-early") == 1 and "find-early" in steps[readers[0]]
+    assert "store-artifact.py shadow-name" in shadow and "store-artifact.py name" not in shadow
+    assert "actions/cache" not in shadow, "an early build must not write a cache"
+    assert shadow.count("store-artifact.py check-input") == 1 and shadow.index("check-input") < shadow.index("download-artifact")
+
+
 def self_test() -> int:
     """T4 and the other refusals, on simulated API records."""
     repo = "o/r"
@@ -160,21 +368,20 @@ def self_test() -> int:
         ("a cancelled run", replace(ok, conclusion="cancelled")),
         ("a workflow_dispatch run", replace(ok, event="workflow_dispatch")),
         ("another workflow's run", replace(ok, workflow=".github/workflows/audit-full.yml")),
-        ("a shadow run, whatever landed (I11 T5)", replace(ok, event="push", workflow=SHADOW_WORKFLOW)),
+        ("an early build, whatever landed (I11 T5)", replace(ok, event="push", workflow=SHADOW_WORKFLOW)),
         ("a head that did not land (T4: a closed pull request)", replace(ok, head_sha="b" * 40)),
     ]
     for what, c in cases:
         assert refusal(c, repo, landed) is not None, f"admitted {what}"
-    # I11 T5: a shadow run's store has a name that no reader asks for, and its workflow writes no cache.
+    # I11 T5: an early build's store has a name of its own, which `find` never asks for, and one reader.
     tree = "c" * 40
     assert shadow_name(tree) != artifact_name(tree) and not shadow_name(tree).startswith("lakestore")
     root = Path(__file__).resolve().parent.parent
-    shadow = (root / SHADOW_WORKFLOW).read_text()
-    assert "store-artifact.py shadow-name" in shadow and "store-artifact.py name" not in shadow
-    assert "actions/cache" not in shadow, "a shadow run must not write a cache"
+    ci_yml_rules((root / WORKFLOW).read_text(), (root / SHADOW_WORKFLOW).read_text())
+    early = self_test_early()
     for f in [*(root / ".github").rglob("*.yml"), *(root / "scripts").glob("*.py"), *(root / "scripts").glob("*.sh")]:
         if f.name not in ("shadow.yml", Path(__file__).name):
-            assert SHADOW_PREFIX not in f.read_text() and "shadow-name" not in f.read_text(), f"{f} names a shadow's store"
+            assert SHADOW_PREFIX not in f.read_text() and "shadow-name" not in f.read_text(), f"{f} names an early build's store"
     # The newest admissible wins; refused newer ones are reported.
     fork_newer = replace(ok, artifact_id=2, created_at="2026-12-21T11:00:00Z", run_id=11, head_repo="mallory/r")
     older = replace(ok, artifact_id=3, created_at="2026-12-21T09:00:00Z", run_id=9)
@@ -190,7 +397,7 @@ def self_test() -> int:
         return True
     refusal(replace(ok, head_repo="mallory/r"), repo, spy)
     assert asked == []
-    print(f"store-artifact: self-test passed ({len(cases)} refusals, choice by recency)")
+    print(f"store-artifact: self-test passed ({len(cases)} refusals, choice by recency; early builds: {early})")
     return 0
 
 
@@ -208,17 +415,32 @@ def main(argv: list[str]) -> int:
     nm.add_argument("--tree", required=True)
     sn = sub.add_parser("shadow-name")
     sn.add_argument("--tree", required=True)
+    fe = sub.add_parser("find-early")
+    fe.add_argument("--repo", required=True)
+    fe.add_argument("--tree", required=True)
+    fe.add_argument("--head", required=True)
+    fe.add_argument("--main", default="main")
+    fe.add_argument("--wait", type=float, default=0.0)
+    ck = sub.add_parser("check-input")
+    ck.add_argument("--repo", required=True)
+    ck.add_argument("--run", type=int, required=True)
+    ck.add_argument("--head", required=True)
     try:
         args = ap.parse_args(argv)
     except SystemExit as e:
         return 2 if e.code else 0
-    if len(args.tree) != 40 or any(ch not in "0123456789abcdef" for ch in args.tree):
-        print(f"store-artifact: not a tree hash: {args.tree}", file=sys.stderr)
-        return 2
+    for h in (getattr(args, "tree", None), getattr(args, "head", None)):
+        if h is not None and not re.fullmatch("[0-9a-f]{40}", h):
+            print(f"store-artifact: not a hash: {h}", file=sys.stderr)
+            return 2
+    if args.cmd == "check-input":
+        return check_input(args.repo, args.run, args.head)
     if args.cmd == "name":
         print(artifact_name(args.tree))
     elif args.cmd == "shadow-name":
         print(shadow_name(args.tree))
+    elif args.cmd == "find-early":
+        print("\n".join(find_early(args.repo, args.tree, args.head, args.main, args.wait)))
     else:
         print("\n".join(find(args.repo, args.tree, args.prefix, args.main)))
     return 0

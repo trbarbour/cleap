@@ -25,6 +25,7 @@ from __future__ import annotations
 import argparse
 import json
 import statistics
+import re
 import subprocess
 import sys
 from dataclasses import dataclass, field
@@ -484,11 +485,16 @@ def shadow_saving(build_start: datetime, build_end: datetime, shadow_end: dateti
     return max(0.0, minutes(build_end - max(build_start, shadow_end)) - 1.0)
 
 
+def early_build_used(build_log: str) -> bool:
+    """Did this build job restore an early build? Its own printed line says so (ci.yml, CB3), not the echo of its script."""
+    return re.search(r"^\S+Z early-build: used run \d+\s*$", build_log, re.M) is not None
+
+
 def shadow_rows(repo: str, ls: list[Landing]) -> list[str]:
     """K7's table: each change that a shadow run was started for, against the refresh it was meant to predict."""
     rows: list[str] = []
     total = 0.0
-    hits = 0
+    hits = uses = 0
     for x in ls:
         for e in x.events:
             if not isinstance(e, record.Shadow):
@@ -506,7 +512,7 @@ def shadow_rows(repo: str, ls: list[Landing]) -> list[str]:
                                   check=True).stdout.strip()
             exact = tree == e.tree
             hits += exact
-            built, wall, saving = "-", 0.0, 0.0
+            built, wall, saving, used = "-", 0.0, 0.0, False
             for r in ci_runs(repo, after[0].head)[-1:]:
                 for j in gh_pages(f"repos/{repo}/actions/runs/{r.run_id}/jobs", "jobs"):
                     if j["name"] == BUILD_CHECK and j["completed_at"]:
@@ -515,14 +521,17 @@ def shadow_rows(repo: str, ls: list[Landing]) -> list[str]:
                         out = subprocess.run(["gh", "api", f"repos/{repo}/actions/jobs/{j['id']}/logs"],
                                              capture_output=True, text=True, check=False)
                         built = str(out.stdout.count("] Built ")) if out.returncode == 0 else "?"
-            total += saving
+                        used = early_build_used(out.stdout)
+            uses += used
+            total += 0.0 if used else saving
             rows.append(f"| {x.number} | {e.front} | {'yes' if exact else 'no'} | {hm(ended)} | {hm(after[0].at)} | {built} | "
-                        f"{wall:.1f} | {cost:.0f} | {saving:.1f} |")
+                        f"{wall:.1f} | {cost:.0f} | {'used' if used else f'{saving:.1f}'} |")
     if not rows:
         return []
     return ["", "| change | front | tree as predicted | shadow ended | refresh | jobs the refresh built | its build, min | "
             "shadow runner min | would have saved, min |", "|" + "---|" * 9, *rows, "",
-            f"Shadow runs: {len(rows)}; the tree was as predicted {hits} times; {total:.1f} minutes in all would have been saved."]
+            f"Shadow runs: {len(rows)}; the tree was as predicted {hits} times; {uses} were used by the refresh; "
+            f"{total:.1f} minutes in all would have been saved on the others."]
 
 
 def self_test() -> int:
@@ -587,6 +596,9 @@ def self_test() -> int:
     # I11 K7: the saving is what is left of the build after the store is there and fetched; none for another tree.
     assert shadow_saving(T("10:00"), T("10:12"), T("09:58"), True) == 11 and shadow_saving(T("10:00"), T("10:12"), T("10:08"), True) == 3
     assert shadow_saving(T("10:00"), T("10:12"), T("10:20"), True) == 0 and shadow_saving(T("10:00"), T("10:12"), T("09:58"), False) == 0
+    t = "2026-12-22T11:00:00.1234567Z "
+    assert early_build_used(f"{t}x\n{t}early-build: used run 51\n{t}y")
+    assert not early_build_used(f'{t}\x1b[36;1m  echo "early-build: used run 51"\x1b[0m\n')
     print("merge-log: self-test passed (readiness capped, conflict resolution, recorded waits, holds, overtakes, shadow)")
     return 0
 

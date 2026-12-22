@@ -94,12 +94,18 @@ jobs:
       #      options, toolchain) and fetches it from the store, whichever commit built it. Compile-time
       #      tests (#guard, #guard_msgs) are part of a module's build, so a fetched module is not retested.
       #      Sources, a union in one directory (same name, same bytes):
-      #        1. CB2 (I7.3, K5-K7): the store published for a tree, as an artifact of the run that built it:
-      #           for a PR the base's tree, for main its own tree (the landing run built exactly that tree).
-      #           Restored only from a green run of this repository, on a head of this repository, that has
-      #           landed (scripts/store-artifact.py).
+      #        0. CB3 (I11 K8; Tim, 22 December), a PR's run only: the store of an early build (shadow.yml) of the
+      #           very tree under test, by the rule of scripts/store-artifact.py. It holds the whole build, so
+      #           nothing else is restored with it.
+      #        1. CB2 (I7.3, K5-K7), a PR's run only: the store published for its base's tree, as an artifact of
+      #           the run that built it. Restored only from a green run of this repository, on a head of this
+      #           repository, that has landed (scripts/store-artifact.py).
       #        2. The PR's own newest store (GitHub cache).
-      #        3. Only when 1 found nothing: main's store for this exact base, else main's newest (cache).
+      #        3. Only when 0 and 1 found nothing: main's store for this exact base, else main's newest (cache).
+      #      main's run takes 3 alone. So it compiles again, itself, each module that a landing changed, and no
+      #      store of a pull request or an early build ever enters main's caches: what a landing took on the word
+      #      of an early build is built a second time, apart from it. No landing waits for that run, and the queue
+      #      stops if it fails.
       #      Cache keys: main saves lakestore-...-main-<sha>; a PR saves lakestore-...-pr-<N>-<base>-<head>.
       #      The namespace is versioned (lakestore-v3): change it when the acceptance policy changes. v3
       #      (C2b: a panic fails the build) starts cold like v2, so no stored module predates the policy. v2
@@ -123,7 +129,6 @@ jobs:
           else
             echo "save=$prefix-main-$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
             echo "ispr=false" >> "$GITHUB_OUTPUT"
-            echo "lookup=$(git rev-parse 'HEAD^{tree}')" >> "$GITHUB_OUTPUT"
           fi
           echo "mainbase=$prefix-main-$base" >> "$GITHUB_OUTPUT"
           echo "main=$prefix-main-" >> "$GITHUB_OUTPUT"
@@ -131,9 +136,48 @@ jobs:
           targets=$(python3 scripts/ci-targets.py build)
           echo "targets=$targets" >> "$GITHUB_OUTPUT"
 
+      # CB3. An early build that is still going began before this run and does the same work, so it is waited for, up
+      # to ten minutes. Whatever goes wrong here, the run builds as it did before.
+      - name: Find an early build of this very tree
+        id: early
+        if: steps.keys.outputs.ispr == 'true' && inputs.cold != true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/store-artifact.py find-early --repo "${{ github.repository }}" \
+            --tree "$(git rev-parse 'HEAD^{tree}')" --head "${{ github.event.pull_request.head.sha }}" --wait 600 \
+            | tee -a "$GITHUB_OUTPUT"
+
+      - name: Download the early build's store
+        id: early-download
+        if: steps.early.outputs.found == 'true'
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: ${{ steps.early.outputs.name }}
+          run-id: ${{ steps.early.outputs.run }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/early
+
+      - name: Unpack the early build's store
+        id: early-unpacked
+        if: steps.early.outputs.found == 'true'
+        run: |
+          mkdir -p ~/lake-store
+          f="${{ runner.temp }}/early/${{ steps.early.outputs.name }}"
+          if [ "${{ steps.early-download.outcome }}" = "success" ] && tar --zstd -xf "$f" -C ~/lake-store; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+            echo "early-build: used run ${{ steps.early.outputs.run }}"
+            echo "CB3: restored the early build of this very tree, run ${{ steps.early.outputs.run }}" >> "$GITHUB_STEP_SUMMARY"
+          else
+            rm -rf ~/lake-store
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            echo "CB3: the early build of run ${{ steps.early.outputs.run }} could not be fetched; building without it" >> "$GITHUB_STEP_SUMMARY"
+          fi
+
       - name: Find the store published for the base's tree
         id: published
-        if: inputs.cold != true
+        if: steps.keys.outputs.ispr == 'true' && inputs.cold != true && steps.early-unpacked.outputs.ok != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -169,13 +213,13 @@ jobs:
           fi
 
       - name: Report a missing published store
-        if: inputs.cold != true && steps.published.outputs.found != 'true'
+        if: steps.published.outcome == 'success' && steps.published.outputs.found != 'true'
         run: |
           echo "CB2: no published store restored (${{ steps.published.outputs.reason }}); falling back to main's cache (K7)" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Restore the PR's own Lake store
         id: restore-own
-        if: steps.keys.outputs.ispr == 'true' && inputs.cold != true
+        if: steps.keys.outputs.ispr == 'true' && inputs.cold != true && steps.early-unpacked.outputs.ok != 'true'
         uses: actions/cache/restore@v5
         with:
           path: ~/lake-store
@@ -184,7 +228,7 @@ jobs:
 
       - name: Restore main's Lake store for this base
         id: restore-main
-        if: inputs.cold != true && steps.unpacked.outputs.ok != 'true'
+        if: inputs.cold != true && steps.early-unpacked.outputs.ok != 'true' && steps.unpacked.outputs.ok != 'true'
         uses: actions/cache/restore@v5
         with:
           path: ~/lake-store
