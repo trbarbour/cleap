@@ -74,6 +74,8 @@ maxF.graph_iff : selGraph maxF.sel maxF.body (p, q) v ↔ ∃ a b, a ≤ p ∧ b
 
 **F10. A side that is a constant was in no rule.** `lo + lo` with `lo` public reads no private number, and no reader took a sum without one. `constOut?` evaluates it; without it, `once` at 3 was undecided. It belongs to `outsideImage`, and changes no older reply's status in the tree.
 
+**F11. Three of the new queries have no generated key proof.** `maxF`, `exchanged` and `max3` guard a side of a choice, and the walk that writes key proofs fails at such a guard, as it did for `M4Tests.maxLo`. The graph, the replies and the claims of this step don't need it; a claim that does would (P4).
+
 ## 3. How many guards of the tree are in the class of X4?
 
 Nearly all. Counted over the leading guards of every query with a table of rules:
@@ -120,3 +122,4 @@ The list of the library's rules grew by three in every message that prints it. `
 | P1 | A bound for the fuel where one exists. For guards with coefficients -1, 0 and 1 (differences), a search that passes the sum of the constants is on a cycle, and that should give a certificate of "no result" for `a ≤ b`, `b + 1 ≤ a`. Until then this pair is undecided. |
 | P2 | A guard that pushes up two unknowns (`k ≤ a + b`): try each unknown in turn from the point reached. A search, but the check stays. |
 | P3 | "No result at all" for a term with choices: `alternatives` with a `guardsClash` for each side, for a request without a value. The theorem is `lines_iff`; what is missing is a value-free use of the root. |
+| P4 | Key proofs for a guard inside a side of a choice (F11). A maximum is the natural program that needs them. |

@@ -308,14 +308,18 @@ info: 'Cleap.Bridge.M7MaxTests.t5_three' depends on axioms: [propext, Quot.sound
 #guard_msgs in
 #print axioms t5_three
 /--
-info: 'Cleap.Bridge.M7MaxTests.t6_exchanged' depends on axioms: [propext, Quot.sound]
+info: 'Cleap.Bridge.M7MaxTests.max_iff' depends on axioms: [propext, Quot.sound]
 -/
 #guard_msgs in
 #print axioms max_iff
-/-- info: x -/
+/--
+info: 'Cleap.Bridge.M7MaxTests.replies_graph' depends on axioms: [propext, Quot.sound]
+-/
 #guard_msgs in
 #print axioms replies_graph
-/-- info: x -/
+/--
+info: 'Cleap.Bridge.M7MaxTests.t6_exchanged' depends on axioms: [propext, Quot.sound]
+-/
 #guard_msgs in
 #print axioms t6_exchanged
 /--

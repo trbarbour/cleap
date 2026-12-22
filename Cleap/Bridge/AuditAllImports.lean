@@ -161,6 +161,9 @@ import Cleap.Bridge.M6Member
 import Cleap.Bridge.M6Tests
 import Cleap.Bridge.M7Any
 import Cleap.Bridge.M7Client
+import Cleap.Bridge.M7Max
+import Cleap.Bridge.M7MaxTests
+import Cleap.Bridge.M7Member
 import Cleap.Bridge.M7Tests
 import Cleap.Bridge.MissingReadingTests
 import Cleap.Bridge.Mutants

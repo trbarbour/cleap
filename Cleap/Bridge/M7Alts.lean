@@ -17,7 +17,7 @@ alternative, and the guards belong to the alternative.
 * A **shared** choice (`let c := A <|> B; e`) is decided once: its entries are `let c := A; e'` and
   `let c := B; e'`, so every read of `c` in one entry is of one side (X8). The path has one decision for it.
 * `elim`: such a `let` of a number, a variable or a successor of these is substituted, so that an entry has
-  the form `unknowns; guards; sum`. `elim_iff`: this changes no derivation, for partial values too.
+  the form `unknowns; guards; sum`. `elim_iff`: this changes no derivation, for undefined values too.
 * `lines`: the alternatives in that form.
 -/
 
@@ -284,7 +284,7 @@ def elim : {Γ Δ : Ctx} → {a : Ty} → Sb Γ Δ → Tm Γ a → Option (Tm Δ
     | none => none
   | _, _, _, _, _ => none
 
-/-- **Substitution changes no derivation**, for partial values too. -/
+/-- **Substitution changes no derivation**, for undefined values too. -/
 theorem elim_iff {Γ Δ : Ctx} {a : Ty} {s : Sb Γ Δ} {e : Tm Γ a} :
     ∀ {e' : Tm Δ a}, elim s e = some e' → ∀ {ρ : Env Γ} {σ : Env Δ}, Agree s ρ σ →
       ∀ v, Derives ρ e v ↔ Derives σ e' v := by
