@@ -30,7 +30,7 @@ namespace Cleap.Bridge.E11Client
 @[logic] def plus : N := let x : N := free; let y : N := free; atom!(y ≤ 2) &> Cleap.Std.add x y
 
 /--
-info: #logic_graph Cleap.Bridge.E11Client.plus: public input x : N; private unknowns: y
+info: #logic_graph Cleap.Bridge.E11Client.plus: public input x : N; private bindings: free y
 observation: the result, of type N
 plus.graph: the graph, relating each public input to the results it admits
 plus.graph_iff: at the input x, the result v is in the graph exactly when ∃ y, y ≤ 2 ∧ v = Val.ofNat (x + y) (the existential form: the private unknown is not the result, so it stays quantified)
@@ -54,9 +54,6 @@ info: #logic_graph_covers Cleap.Bridge.E11Client.plus at `Cleap.Bridge.defaultSc
 -- The negative table's report belongs to the negative steps (A3, R3); this client only runs it.
 #guard_msgs (drop info) in
 #logic_neg_table plus rules [guardAtom, letFree]
-
--- `num_eq_gn`, the agreement of the two numerals, is the compatibility theorem
--- `Cleap.Std.gn_eq_num` since step E13.3.
 
 /-- `num` reads back as its number. -/
 example (k : Nat) : KicsLean.N.L.decode (num k) = some k := KicsLean.N.L.decode_num k

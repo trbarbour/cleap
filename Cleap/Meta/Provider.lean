@@ -1,8 +1,8 @@
-import Cleap.Meta.Ext
-library_module generator
+import Cleap.Meta.PairGen
+library_module bridge
 
 /-!
-# Cleap.Meta.Provider: a derived lemma has one provider (step E13.2)
+# Cleap.Meta.Provider: a derived lemma has one provider (steps E13.2, E14.3)
 
 doc/TASK-E13.md S1–S4, with Fable's ruling of 21 December (`/mnt/project-files/e13/fable-ruling.md`).
 A generator derives some lemmas on demand, under the name of the function they are about (the reference
@@ -21,9 +21,20 @@ itself, which clients import.
   in either import order. `Cleap.Bridge.AuditAll` runs it on the whole tree, and `lake exe coverage`
   makes the same check (`providerConflicts`).
 
-A joint importer that runs no check is not refused there; CI's audit job is. If two derivations differ
-in their statements, Lean's own import error ("already contains") comes first. Names derived in two
-modules with no provider are not refused (REPORT-E13 lists those found).
+* **At the first command that uses the name** (step E14.3, doc/TASK-E14.md S3): in a module that sees
+  competing providers, a pairing command, `#logic_derive_claims` or a declaration whose new constants
+  use the name is refused with the same message, and leaves nothing (`elabProviderGuard`). A module that
+  imports competing providers and uses neither is not refused: importing never is, since that would
+  also stop the audit that explains the conflict (D42).
+
+A use the guard doesn't see (`#check`, `example`, `run_meta`, a `mutual` block: no constant of a guarded
+command) is left to the audit job's check and to coverage. If two derivations differ in their
+statements, Lean's own import error ("already contains") comes first. A name derived in two modules
+with no provider is coverage's matter: allowed only by a listed exception (`Audit/Coverage.lean`,
+`derivedTwiceExceptions`, step E14.1).
+
+A bridge module since step E14.3: the guard is attached to the pairing commands' syntax
+(`Cleap.Meta.PairGen`), which a module of the generator proper may not import.
 -/
 
 open Lean Elab Command
@@ -102,5 +113,40 @@ syntax (name := providerCheckCmd) "#provider_check" : command
     logInfo m!"provider check: each provided name is derived by its provider only"
   else
     throwError (MessageData.joinSep (cs.toList.map fun (n, p, d) => conflictMessage n p d) "\n")
+
+/-- Set while `elabProviderGuard` runs the command it guards, so that the inner run falls through. -/
+register_option cleap.provider.guarded : Bool := {
+  defValue := false
+  descr := "internal (step E14.3): the command is already run by the guard against competing providers"
+}
+
+/-- The first constant, in name order, that `env` has and `before` lacks and that uses one of `names`,
+with the name it uses. -/
+def firstConsumer? (before env : Environment) (names : Array Name) : Option (Name × Name) :=
+  env.constants.map₂.foldl (init := none) fun best c ci =>
+    if before.contains c || best.any (fun (b, _) => !c.lt b) then best
+    else
+      let used := ci.getUsedConstantsAsSet
+      match names.find? used.contains with
+      | some n => some (c, n)
+      | none => best
+
+/-- **The check at the consuming command** (step E14.3, S3 of doc/TASK-E14.md). Tried before the
+command's own elaborator. With no competing providers in sight it falls through, so the command runs
+unchanged. Otherwise it runs the command and refuses it, all or none, if a constant the command added
+uses a name with competing providers. Declares nothing itself. -/
+@[command_elab Cleap.Meta.PairGen.logicPairing, command_elab Cleap.Meta.PairGen.logicPairingSnd,
+  command_elab Cleap.Meta.PairGen.logicPairingCmpF, command_elab Cleap.Meta.PairGen.logicDeriveClaims,
+  command_elab Lean.Parser.Command.declaration]
+def elabProviderGuard : CommandElab := fun stx => do
+  if cleap.provider.guarded.get (← getOptions) then throwUnsupportedSyntax
+  let before ← getEnv
+  let cs := providerConflicts before
+  if cs.isEmpty then throwUnsupportedSyntax
+  Atomic.atomically do
+    withScope (fun sc => { sc with opts := cleap.provider.guarded.set sc.opts true }) (elabCommand stx)
+    if let some (c, n) := firstConsumer? before (← getEnv) (cs.map (·.1)) then
+      if let some (_, provs, derivers) := cs.find? (·.1 == n) then
+        throwError m!"{conflictMessage n provs derivers}. Refused here because `{c}` uses it"
 
 end Cleap.Meta.Provider

@@ -47,7 +47,7 @@ namespace Cleap.Bridge.M3Tests
   let lo : N := free; let hi : N := free; let y : N := free; atom!(lo ≤ y) &> atom!(y ≤ hi) &> N.succ y
 
 /--
-info: #logic_graph Cleap.Bridge.M3Tests.shiftedP: public inputs lo : N, hi : N (in this order); private unknowns: y
+info: #logic_graph Cleap.Bridge.M3Tests.shiftedP: public inputs lo : N, hi : N (in this order); private bindings: free y
 observation: the result, of type N
 shiftedP.graph: the graph, relating each public input to the results it admits
 shiftedP.graph_iff: at the input lo, hi, the number v is in the graph exactly when 1 ≤ v ∧ lo ≤ v - 1 ∧ v - 1 ≤ hi (on numbers: the result is the private unknown plus 1, removed by the shift law; the lower bound 1 ≤ v is part of the graph)
@@ -210,7 +210,7 @@ theorem t2 : scratch 0 3 0 ∧ ¬ selGraph shifted.sel shifted.body (.ofNat 0, .
   let lo : N := free; let hi : N := free; let y : N := free; atom!(lo ≤ y) &> atom!(y ≤ hi) &> N.succ (N.succ y)
 
 /--
-info: #logic_graph Cleap.Bridge.M3Tests.mutY2: public inputs lo : N, hi : N (in this order); private unknowns: y
+info: #logic_graph Cleap.Bridge.M3Tests.mutY2: public inputs lo : N, hi : N (in this order); private bindings: free y
 observation: the result, of type N
 mutY2.graph: the graph, relating each public input to the results it admits
 mutY2.graph_iff: at the input lo, hi, the number v is in the graph exactly when 2 ≤ v ∧ lo ≤ v - 2 ∧ v - 2 ≤ hi (on numbers: the result is the private unknown plus 2, removed by the shift law; the lower bound 2 ≤ v is part of the graph)

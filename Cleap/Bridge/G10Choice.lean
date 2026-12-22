@@ -12,7 +12,7 @@ doc/TASK-G10.md H1–H3, T1–T6, Y1–Y8; Fable's ruling on G10 (/mnt/project-f
 * **H1** (`sh`, `shy`): the generated readable graph of a shared choice, `∃ z, (z = A ∨ z = B) ∧ …`,
   for numerals and for an alternative that reads a public variable. The joint route needs an atom
   guard on a projection of a public pair, so each query has one (recorded in REPORT-G10: the closed,
-  guardless `let z := 0 ? 1; (z, z)` is not served by the graph requests).
+  guardless `let z := 0 ? 1; (z, z)` is served since step G11, `Cleap/Bridge/G11Closed.lean`).
 * **H2, T1** (`sh`, `ind`): the mixed pairs `(0, 1)` and `(1, 0)` are not in the shared graph, by
   request (`#logic_graph_decide`, with its reason) and by theorem at every input (`sh_fields_eq`);
   the control with two independent choices has both, by request.
@@ -592,20 +592,21 @@ error: #logic_graph_decide: `Cleap.Bridge.G10Choice.unreg` has no readable theor
 #guard_msgs in
 #logic_graph_decide unreg [0, 0] (.pair (.ofNat 0) (.ofNat 1)) as bogus
 
-/-! ## Y8: n-ary choice is not built (REPORT-G10 D2) -/
+/-! ## Y8: an alternative outside the recognised ones
 
-set_option linter.unusedVariables false in
-/-- Three alternatives nest a choice inside an alternative, which must be deterministic: refused
-with the reason, not served by iteration. -/
-@[logic] def nary : N × N :=
-  let p : N × N := free; let z : N := N.zero <|> N.succ N.zero <|> N.succ (N.succ N.zero)
+Three alternatives were refused here (REPORT-G10 D2); step G11.4 serves them as a tree
+(`Cleap/Bridge/G11Tree.lean`). An alternative that is not a number of the earlier bindings stays
+refused, with the reason. -/
+
+@[logic] def altGuard : N × N :=
+  let p : N × N := free; let z : N := N.zero <|> (atom!(p.1 ≤ p.2) &> N.zero)
   atom!(p.1 ≤ p.2) &> (z, z)
 
 /--
-error: #logic_pair_source: an alternative of the shared choice 2, `choice`, is not recognised: the joint route reads alternatives `succ^k 0` and `succ^k y`, `y` an earlier `free` number binding (step G10.1)
+error: #logic_pair_source: an alternative of the shared choice 2, `guard`, is not recognised: the joint route reads alternatives `succ^k 0` and `succ^k y`, `y` an earlier number binding, `failed`, and choices among them (steps G10.1, G11.4)
 -/
 #guard_msgs in
-#logic_pair_source nary
+#logic_pair_source altGuard
 
 /-! ## Acceptance 1: G9's hand proof as a cross-check through the telescope -/
 

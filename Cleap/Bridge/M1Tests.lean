@@ -186,7 +186,7 @@ cuts of the round, beside the outcome: budget cut at stage 0
 @[logic] def mutX : N := let x : N := free; let y : N := free; atom!(x ≤ y) &> atom!(y ≤ 3) &> x
 
 /--
-info: #logic_graph Cleap.Bridge.M1Tests.mutX: public input x : N; private unknowns: y
+info: #logic_graph Cleap.Bridge.M1Tests.mutX: public input x : N; private bindings: free y
 observation: the result, of type N
 mutX.graph: the graph, relating each public input to the results it admits
 mutX.graph_iff: at the input x, the result v is in the graph exactly when ∃ y, x ≤ y ∧ y ≤ 3 ∧ v = Val.ofNat x (the existential form: the private unknown is not the result, so it stays quantified)
@@ -208,7 +208,7 @@ theorem t2 : selGraph bounded.sel bounded.body (.ofNat 2, ()) (.ofNat 3) ∧
   let x : N := free; let y : N := free; let z : N := free; atom!(x ≤ y) &> atom!(y ≤ 3) &> z
 
 /--
-info: #logic_graph Cleap.Bridge.M1Tests.mutZ: public input x : N; private unknowns: y, z
+info: #logic_graph Cleap.Bridge.M1Tests.mutZ: public input x : N; private bindings: free y, z
 observation: the result, of type N
 mutZ.graph: the graph, relating each public input to the results it admits
 Cleap.Bridge.M1Tests.mutZ.graph_iff: not generated: the body is not a guard of atoms over the public input with a result built from it (two private unknowns (out of scope: one at most)); the claims stay over the source term

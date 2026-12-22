@@ -29,8 +29,13 @@ the proofs.
 * **One unification** of the prediction against the normal form assigns the roots. The predicted
   family, instantiated, is emitted as `q.T`, and `q.toRef_eq : ∀ n, (q.L n root).toRef = q.T n`
   is the simp proof (its right side is `q.T n` up to definitional unfolding).
-* **The differ**: when the unification fails, the first structural mismatch is reported with the
-  source subterm whose prediction it is.
+* **Refinement** (step A6). A program with a case on a variable that a branch reads is predicted
+  from its refined term (`predictedOf`, `Cleap.Source.refineAll`), as the lifter reads the scrutinee
+  there; every other one from its source term. `Predicted` keeps both, and maps a position of the
+  refined term back to the source term's.
+* **The differ**: when the unification fails, the prediction is made again with a mark at each term
+  for the position it was predicted for (`markPos`), and the first structural mismatch is reported
+  with the source subterm at that position, or the enclosing one, marked approximate (step A6.3).
 
 The roots are allocated before the translation, outside every binder, so the prediction under a
 binder never needs a metavariable that depends on it; the same table serves the proof emitters,
@@ -83,6 +88,127 @@ def atomOps (ts : Expr) : MetaM (List (Expr × Nat)) := do
 
 /-- A path in a source term: child positions, innermost first. -/
 abbrev Path := List Nat
+
+/-! ### The refined term and its positions (step A6, Z1, Z3, Z5)
+
+The prediction of a program whose case branch reads its scrutinee is made from the refined term
+(`Cleap.Source.refineAll`), as the lifter reads the scrutinee there; every other program is predicted
+from its source term, unchanged. The refined term never appears in a statement: the assemblers carry
+each half back by `Cleap.Bridge.A6Refine`, and a message names the original's position. -/
+
+/-- A variable written as a de Bruijn index in constructors. -/
+partial def normVar (x : Expr) : MetaM Expr := do
+  let x ← whnf x
+  match x.getAppFn.constName? with
+  | some ``Cleap.Source.Var.here => return x
+  | some ``Cleap.Source.Var.there => return mkApp x.appFn! (← normVar x.appArg!)
+  | _ => refuse m!"a variable that is not a de Bruijn index:{indentExpr x}"
+
+/-- The first component of a pair, read through projections; a coefficient is kept as it was
+written. -/
+partial def normFst (e : Expr) : MetaM Expr := do
+  let e := e.headBeta
+  if e.isAppOfArity ``Prod.fst 3 then
+    let p ← whnf e.appArg!
+    if p.isAppOfArity ``Prod.mk 4 then return ← normFst p.appFn!.appArg!
+  if let .proj ``Prod 0 b := e then
+    let p ← whnf b
+    if p.isAppOfArity ``Prod.mk 4 then return ← normFst p.appFn!.appArg!
+  return e
+
+/-- A source term written in constructors throughout: what `refineAll e` computes to. -/
+partial def normTm (e : Expr) : MetaM Expr := do
+  let (c, args) ← viewTm e
+  let mut out := args
+  for i in [0:args.size] do
+    let a := args[i]!
+    let ty ← whnf (← inferType a)
+    if ty.isAppOf ``Cleap.Source.Tm then out := out.set! i (← normTm a)
+    else if ty.isAppOf ``Cleap.Source.Var then out := out.set! i (← normVar a)
+  if c == ``Cleap.Source.Tm.atom then
+    let ops ← (← listElems args[2]!).mapM fun p => do
+      let p ← whnf p
+      unless p.isAppOfArity ``Prod.mk 4 do
+        refuse m!"an atom operand that is not a pair:{indentExpr p}"
+      return mkApp (mkApp p.appFn!.appFn! (← normFst p.appFn!.appArg!)) (← normVar p.appArg!)
+    let ty ← whnf (← inferType args[2]!)
+    out := out.set! 2 (← mkListLit ty.appArg! ops)
+  return mkAppN (← whnf e).getAppFn out
+
+/-- A list of numerals read off a term, by reduction. -/
+partial def readNatList (e : Expr) : MetaM (Option (List Nat)) := do
+  let e ← withTransparency .all (whnf e)
+  if e.isAppOfArity ``List.nil 1 then return some []
+  unless e.isAppOfArity ``List.cons 3 do return none
+  let some n ← (evalNat (← withTransparency .all (whnf e.appFn!.appArg!))).run | return none
+  let some ns ← readNatList e.appArg! | return none
+  return some (n :: ns)
+
+/-- Whether the source term has a case on a variable that a branch reads (`findLimit`, decided by
+reduction): the programs whose prediction is made from the refined term (Z3). -/
+def needsRefining (src : Expr) : MetaM Bool := do
+  let e ← mkAppM ``Cleap.Source.findLimit #[src, ← mkListLit (mkConst ``Nat) []]
+  let r ← withTransparency .all (whnf e)
+  if r.isAppOfArity ``Option.none 1 then return false
+  if r.isAppOfArity ``Option.some 2 then return true
+  refuse m!"internal: the pairing limit of the source term does not reduce"
+
+/-- The term a prediction is made from, with the source term it stands for. -/
+structure Predicted where
+  /-- The source term: what every statement and message is about. -/
+  orig : Expr
+  /-- The term predicted from: `orig` itself, or `refineAll orig` in constructors. -/
+  term : Expr
+  /-- Whether `term` is the refined one. -/
+  refined : Bool
+
+/-- **The term a prediction is made from** (Z1, Z3). -/
+def predictedOf (src : Expr) : MetaM Predicted := do
+  unless ← needsRefining src do return { orig := src, term := src, refined := false }
+  return { orig := src, term := ← normTm (← mkAppM ``Cleap.Source.refineAll #[src]), refined := true }
+
+/-- **A position of the predicted term, as a position of the source term** (Z5), by
+`Cleap.Source.originOf` (law: `originOf_head`). -/
+def Predicted.originOf (pr : Predicted) (path : Path) : MetaM Cleap.Source.Origin := do
+  unless pr.refined do return .at path
+  let r ← withTransparency .all (whnf (← mkAppM ``Cleap.Source.originOf #[pr.orig, toExpr path]))
+  unless r.isAppOfArity ``Option.some 2 do
+    refuse m!"internal: no position {toString path} in the refined term"
+  let o ← withTransparency .all (whnf r.appArg!)
+  let some q ← readNatList o.appArg! | refuse m!"internal: a position does not reduce"
+  return if o.isAppOf ``Cleap.Source.Origin.introduced then .introduced q else .at q
+
+/-- The subterm of `src` at a path (innermost position first). -/
+def subtermAt (src : Expr) (path : Path) : MetaM (Option Expr) := do
+  let mut e := src
+  for i in path.reverse do
+    let (c, args) ← viewTm e
+    let kids : Array Expr := match c with
+      | ``Cleap.Source.Tm.let_ => #[args[3]!, args[4]!]
+      | ``Cleap.Source.Tm.choice => #[args[2]!, args[3]!]
+      | ``Cleap.Source.Tm.succ => #[args[1]!]
+      | ``Cleap.Source.Tm.guard => #[args[2]!, args[3]!]
+      | ``Cleap.Source.Tm.recNat => #[args[2]!, args[3]!, args[4]!]
+      | ``Cleap.Source.Tm.caseNat => #[args[2]!, args[3]!, args[4]!]
+      | _ => #[]
+    match kids[i]? with
+    | some k => e := k
+    | none => return none
+  return some e
+
+/-- A position, for a message: the source term's path. -/
+def Predicted.at_ (pr : Predicted) (path : Path) : MetaM MessageData := do
+  match ← pr.originOf path with
+  | .at q => return m!"{toString q}"
+  | .introduced q => return m!"{toString q} (a binding introduced by refining the case there)"
+
+/-- A position with its subterm, for a message: the source term's. -/
+def Predicted.show (pr : Predicted) (path : Path) : MetaM MessageData := do
+  match ← pr.originOf path with
+  | .at q => match ← subtermAt pr.orig q with
+    | some e => return m!"{toString q}:{indentExpr e}"
+    | none => return m!"{toString q}"
+  | .introduced _ => return ← pr.at_ path
 
 /-- The metavariables of the roots and supplies the translation predicts, by source position. -/
 abbrev Roots := Std.HashMap Path Expr
@@ -146,12 +272,29 @@ def relOfExpr (rel : Expr) : MetaM Expr := do
   | some ``Cleap.Source.Rel.eq => return mkConst ``KicsLean.LinRel.eq
   | _ => refuse m!"an atom relation that is not a constructor:{indentExpr rel}"
 
-/-- A record of the translation: the predicted term of each source position, for the differ. -/
-abbrev Trace := IO.Ref (Array (Expr × Path × Expr))
+/-- The key of a position mark in a marked prediction. -/
+def posKey : Name := `cleap.path
+
+/-- Marks a predicted term with the position it was predicted for (step A6.3, Z7). A mark is
+metadata, so it changes no meaning; the emitted target carries none. -/
+def markPos (path : Path) (t : Expr) : Expr :=
+  .mdata (KVMap.empty.insert posKey (.ofName (path.foldr (fun n m => .num m n) .anonymous))) t
+
+/-- The position a mark holds (`markPos`). -/
+def markedPos? (d : MData) : Option Path :=
+  match d.find posKey with
+  | some (.ofName n) => some (go n)
+  | _ => none
+where
+  go : Name → Path
+    | .num m n => n :: go m
+    | _ => []
 
 /-- **The translation.** The predicted reference term of the source term `e` at fuel `n`, under
-the environment `τ` (the bound terms, innermost first). -/
-partial def tgt (roots : Roots) (trace : Option Trace) (path : Path) (e : Expr) (τ : List Expr)
+the environment `τ` (the bound terms, innermost first). With `marks`, every predicted term carries
+the position it was predicted for (`markPos`), a variable's occurrence outside its bound term's:
+for the diagnosis of a mismatch only. -/
+partial def tgt (roots : Roots) (marks : Bool) (path : Path) (e : Expr) (τ : List Expr)
     (n : Expr) : MetaM Expr := do
   let (c, args) ← viewTm e
   let root : MetaM Expr := match roots.get? path with
@@ -166,11 +309,11 @@ partial def tgt (roots : Roots) (trace : Option Trace) (path : Path) (e : Expr) 
     | ``Cleap.Source.Tm.nzero => pure (mkConst ``KicsLean.N.L.zero)
     | ``Cleap.Source.Tm.failed => pure (mkConst ``KicsLean.N.L.fail)
     | ``Cleap.Source.Tm.succ =>
-      return mkApp (mkConst ``KicsLean.N.L.succ) (← tgt roots trace (0 :: path) args[1]! τ n)
-    | ``Cleap.Source.Tm.free => return mkHoleProg (← root)
+      pure <| mkApp (mkConst ``KicsLean.N.L.succ) (← tgt roots marks (0 :: path) args[1]! τ n)
+    | ``Cleap.Source.Tm.free => pure (mkHoleProg (← root))
     | ``Cleap.Source.Tm.choice =>
-      mkChoice2 (← root) (← tgt roots trace (0 :: path) args[2]! τ n)
-        (← tgt roots trace (1 :: path) args[3]! τ n)
+      mkChoice2 (← root) (← tgt roots marks (0 :: path) args[2]! τ n)
+        (← tgt roots marks (1 :: path) args[3]! τ n)
     | ``Cleap.Source.Tm.guard => do
       let (cc, cargs) ← viewTm args[2]!
       if cc == ``Cleap.Source.Tm.eq then
@@ -184,26 +327,26 @@ partial def tgt (roots : Roots) (trace : Option Trace) (path : Path) (e : Expr) 
         | none => refuse m!"an atom operand outside the environment: #{i}"
       let opsE ← mkListLit (← mkAppM ``Prod #[mkConst ``Int, refTy]) ops
       let b ← mkAppM ``KicsLean.linAtom #[← root, ← relOfExpr cargs[1]!, opsE, cargs[3]!]
-      mkAppM ``KicsLean.ensure.L #[n, b, ← tgt roots trace (1 :: path) args[3]! τ n]
+      mkAppM ``KicsLean.ensure.L #[n, b, ← tgt roots marks (1 :: path) args[3]! τ n]
     | ``Cleap.Source.Tm.let_ => do
       -- A body that never demands its variable (`Demandless.nzero`): the bound term is not
       -- translated, so it imposes nothing (`CmpF.letDrop`, `Snd.letDrop`).
-      if ← isNZero args[4]! then return mkConst ``KicsLean.N.L.zero
-      let t₁ ← tgt roots trace (0 :: path) args[3]! τ n
-      tgt roots trace (1 :: path) args[4]! (t₁ :: τ) n
+      if ← isNZero args[4]! then return (if marks then markPos path else id) (mkConst ``KicsLean.N.L.zero)
+      let t₁ ← tgt roots marks (0 :: path) args[3]! τ n
+      tgt roots marks (1 :: path) args[4]! (t₁ :: τ) n
     | ``Cleap.Source.Tm.recNat => do
-      let ts ← tgt roots trace (0 :: path) args[2]! τ n
+      let ts ← tgt roots marks (0 :: path) args[2]! τ n
       let tz ← withLocalDeclD `j (mkConst ``Nat) fun j => do
-        mkLambdaFVars #[j] (← tgt roots trace (1 :: path) args[3]! τ j)
+        mkLambdaFVars #[j] (← tgt roots marks (1 :: path) args[3]! τ j)
       let st ← withLocalDeclD `j (mkConst ``Nat) fun j =>
         withLocalDeclD `p refTy fun p => withLocalDeclD `q refTy fun q => do
-          mkLambdaFVars #[j, p, q] (← tgt roots trace (2 :: path) args[4]! (q :: p :: τ) j)
+          mkLambdaFVars #[j, p, q] (← tgt roots marks (2 :: path) args[4]! (q :: p :: τ) j)
       pure (mkAppN (mkConst ``Cleap.Bridge.PairRec.recL) #[tz, st, n, ts])
     | ``Cleap.Source.Tm.caseNat => do
-      let ts ← tgt roots trace (0 :: path) args[2]! τ n
-      let tz ← tgt roots trace (1 :: path) args[3]! τ n
+      let ts ← tgt roots marks (0 :: path) args[2]! τ n
+      let tz ← tgt roots marks (1 :: path) args[3]! τ n
       let tf ← withLocalDeclD `p refTy fun p => do
-        mkLambdaFVars #[p] (← tgt roots trace (2 :: path) args[4]! (p :: τ) n)
+        mkLambdaFVars #[p] (← tgt roots marks (2 :: path) args[4]! (p :: τ) n)
       pure (mkAppN (mkConst ``Cleap.Bridge.PVal.caseL) #[n, tz, tf, ts])
     | ``Cleap.Source.Tm.eq =>
       refuse m!"strict equality `=:=` (a unification) at {toString path}: the generated pairing has no \
@@ -211,8 +354,7 @@ partial def tgt (roots : Roots) (trace : Option Trace) (path : Path) (e : Expr) 
     | ``Cleap.Source.Tm.checked =>
       refuse m!"a checked conditional at {toString path}: the generated pairing has no rule for it"
     | _ => refuse m!"the source construct `{c}` at {toString path}: not a number construct of V4's table"
-  if let some tr := trace then tr.modify (·.push (t, path, e))
-  return t
+  return if marks then markPos path t else t
 
 /-! ## Generated reference forms of callees -/
 
@@ -1746,37 +1888,91 @@ def normalForm (q : Name) (n : Expr) : MetaM (Expr × Expr × Expr) := do
 
 /-! ## The differ -/
 
-/-- The first structural mismatch between a prediction and the normal form: the two subterms. -/
-partial def firstMismatch (p a : Expr) : MetaM (Option (Expr × Expr)) := do
-  if ← withNewMCtxDepth (isDefEq p a) then return none
-  let p' ← whnfR p
+/-- Where a prediction and a program first differ. -/
+structure Mismatch where
+  /-- The predicted subterm and the program's. -/
+  predicted : Expr
+  actual : Expr
+  /-- The positions the predicted subterm stands under, innermost first (`markPos`). -/
+  under : List Path
+  /-- Whether the innermost position was predicted as exactly this subterm. Otherwise it is the
+  enclosing one, and a message says so. -/
+  exact : Bool
+
+/-- Strips the marks off a term, adding their positions to those it stands under. -/
+partial def stripMarks (e : Expr) (under : List Path) : Expr × List Path × Bool :=
+  match e with
+  | .mdata d b =>
+    let (b, us, m) := stripMarks b (match markedPos? d with | some p => p :: under | none => under)
+    (b, us, m || (markedPos? d).isSome)
+  | _ => (e, under, false)
+
+/-- The first structural mismatch between a marked prediction and the normal form. The roots are
+assigned as the walk goes, in the order of the terms: the first use of an unknown fixes its root, so
+a root alone is no mismatch, and a later use that disagrees is. -/
+partial def firstMismatch (p a : Expr) (under : List Path := []) : MetaM (Option Mismatch) := do
+  if ← isDefEq p a then return none
+  let (p₀, under, exact) := stripMarks (← instantiateMVars p) under
+  let here : Mismatch := { predicted := p₀, actual := a, under, exact }
+  let p' ← whnfR p₀
   let a' ← whnfR a
   if p'.getAppFn.isConst && p'.getAppFn == a'.getAppFn &&
       p'.getAppNumArgs == a'.getAppNumArgs then
     for (x, y) in p'.getAppArgs.zip a'.getAppArgs do
-      if let some m ← firstMismatch x y then return some m
-    return some (p, a)
+      if let some m ← firstMismatch x y under then return some m
+    return some here
   if p'.isLambda && a'.isLambda then
-    return ← lambdaTelescope p' fun xs b =>
-      firstMismatch b (a'.beta xs)
-  return some (p, a)
+    return ← lambdaTelescope p' fun xs b => do
+      let some m ← firstMismatch b (a'.beta xs) under | return none
+      -- The binders are not in scope of the message.
+      return some { m with
+        predicted := ← mkLambdaFVars xs m.predicted (usedOnly := true)
+        actual := ← mkLambdaFVars xs m.actual (usedOnly := true) }
+  return some here
 
-/-- Names the source subterm whose prediction contains `t`, the innermost. -/
-def sourceOf (tr : Array (Expr × Path × Expr)) (t : Expr) : MetaM (Option (Path × Expr)) := do
-  let t ← instantiateMVars t
-  for (u, path, e) in tr do
-    let u ← instantiateMVars u
-    if u == t || (u.find? (· == t)).isSome then return some (path, e)
-  return none
+/-- Removes the marks inside a term, for a message. -/
+partial def eraseMarks (e : Expr) : Expr :=
+  e.replace fun
+    | .mdata d b => if (markedPos? d).isSome then some (eraseMarks b) else none
+    | _ => none
+
+/-- The nearest variable occurrence, outside the innermost position, that a subterm was read
+through. -/
+def readThrough (pr : Predicted) : List Path → MetaM (Option Path)
+  | [] => return none
+  | u :: us => do
+    if let some e ← subtermAt pr.term u then
+      if (← viewTm e).1 == ``Cleap.Source.Tm.var then return some u
+    readThrough pr us
+
+/-- The refusal of a program that is not the prediction of its source term, naming the source
+subterm by position (step A6.3). -/
+def mismatchMsg (pr : Predicted) (roots : Roots) (n nf : Expr) : MetaM MessageData := do
+  let what := m!"the generated program does not match its source term"
+  let some m ← firstMismatch (← tgt roots true [] pr.term [] n) nf | return what
+  let mut at_ : MessageData := m!""
+  if let u :: us := m.under then
+    let approx := if m.exact then m!"" else m!" (approximate: the smallest enclosing subterm)"
+    at_ := m!"\nthe prediction of the source subterm{approx} at {← pr.show u}"
+    if let some o ← readThrough pr us then
+      at_ := at_ ++ m!"\nread through the variable at {← pr.at_ o}"
+  -- Name each root of the prediction by the source position that allocated it.
+  for (path, r) in roots.toList do
+    let r ← instantiateMVars r
+    if (m.predicted.find? (· == r)).isSome then
+      at_ := at_ ++ m!"\n{r} is the root allocated at {← pr.at_ path} (one unknown or choice of \
+        the source, shared by every use of its variable)"
+  return m!"{what}: predicted{indentExpr (eraseMarks m.predicted)}\
+    \nbut the program has{indentExpr m.actual}{at_}"
 
 /-! ## `q.T` and `q.toRef_eq` -/
 
 /-- The translation's result for a query: `q.T` and `q.toRef_eq` emitted, and the root table
 (assigned). -/
 structure Target where
-  /-- The source term. -/
-  src : Expr
-  /-- The roots and supplies, assigned by the unification. -/
+  /-- The source term, and the term the target was predicted from. -/
+  pred : Predicted
+  /-- The roots and supplies, assigned by the unification, by position in `pred.term`. -/
   roots : Roots
   /-- `q.T`, `q.toRef_eq`. -/
   T : Name
@@ -1784,64 +1980,18 @@ structure Target where
   /-- The generated reference forms of callees. -/
   callees : Array Name
 
-/-- A list of numerals read off a term, by reduction. -/
-partial def readNatList (e : Expr) : MetaM (Option (List Nat)) := do
-  let e ← withTransparency .all (whnf e)
-  if e.isAppOfArity ``List.nil 1 then return some []
-  unless e.isAppOfArity ``List.cons 3 do return none
-  let some n ← (evalNat (← withTransparency .all (whnf e.appFn!.appArg!))).run | return none
-  let some ns ← readNatList e.appArg! | return none
-  return some (n :: ns)
-
-/-- **Z5 of step A5: a case on a variable whose branch reads it**, decided by the source-level
-function `Cleap.Source.findLimit` (by reduction), before any prediction: the path of the case and the
-branch. The lifter reads the scrutinee there as the constructor and `source%` as the variable; the
-two have one meaning (`Cleap.Source.refineCase_iff`), but no pairing rule covers the refinement. -/
-def pairingLimit? (src : Expr) : MetaM (Option (List Nat × Cleap.Source.CaseBranch)) := do
-  let e ← mkAppM ``Cleap.Source.findLimit #[src, ← mkListLit (mkConst ``Nat) []]
-  let r ← withTransparency .all (whnf e)
-  if r.isAppOfArity ``Option.none 1 then return none
-  unless r.isAppOfArity ``Option.some 2 do
-    refuse m!"internal: the pairing limit of the source term does not reduce"
-  let l ← withTransparency .all (whnf r.appArg!)
-  unless l.isAppOfArity ``Cleap.Source.PairingLimit.scrutineeInBranch 2 do
-    refuse m!"internal: an unknown pairing limit{indentExpr l}"
-  let some path ← readNatList l.appFn!.appArg! | refuse m!"internal: the limit's path does not reduce"
-  let b ← withTransparency .all (whnf l.appArg!)
-  let branch : Cleap.Source.CaseBranch :=
-    if b.isConstOf ``Cleap.Source.CaseBranch.zero then .zero else .succ
-  return some (path, branch)
-
 /-- **The target of a query**: translate, normalize, unify once, emit `q.T` and `q.toRef_eq`. -/
 def emitTarget (q : Name) (src : Expr) : MetaM Target := do
-  if let some (path, branch) ← pairingLimit? src then
-    let bt := match branch with | .zero => "zero" | .succ => "successor"
-    refuse m!"the case at {toString path} inspects a variable that its {bt} branch reads \
-      (`Cleap.Source.PairingLimit.scrutineeInBranch`, step A5 Z5): the lifted program reads the \
-      scrutinee there as the constructor, the source term as the variable; the two have one meaning \
-      (`Cleap.Source.refineCase_iff`), but the generated pairing has no rule for the refinement"
-  let roots ← allocRoots [] src {}
-  let trace : Trace ← IO.mkRef #[]
+  let pr ← predictedOf src
+  if pr.refined then
+    -- What the table does not serve is refused at its position in the source term.
+    let roots₀ ← allocRoots [] src {}
+    withLocalDeclD `n (mkConst ``Nat) fun n => discard <| tgt roots₀ false [] src [] n
+  let roots ← allocRoots [] pr.term {}
   let (Tval, eqTy, eqVal, lemmas) ← withLocalDeclD `n (mkConst ``Nat) fun n => do
-    let pred ← tgt roots (some trace) [] src [] n
+    let pred ← tgt roots false [] pr.term [] n
     let (lhs, nf, pf) ← normalForm q n
-    unless ← isDefEq pred nf do
-      let tr ← trace.get
-      let msg ← match ← firstMismatch pred nf with
-        | some (p, a) =>
-          let src? ← sourceOf tr p
-          let mut at_ : MessageData := match src? with
-            | some (path, e) => m!"\nthe prediction of the source subterm at {toString path}:{indentExpr e}"
-            | none => m!""
-          -- Name each root of the prediction by the source position that allocated it.
-          for (path, r) in roots.toList do
-            if (p.find? (· == r)).isSome then
-              at_ := at_ ++ m!"\n{r} is the root allocated at {toString path} (one unknown or choice of \
-                the source, shared by every use of its variable)"
-          pure m!"the generated program does not match its source term: predicted{indentExpr p}\
-            \nbut the program has{indentExpr a}{at_}"
-        | none => pure m!"the generated program does not match its source term"
-      refuse msg
+    unless ← isDefEq pred nf do refuse (← mismatchMsg pr roots n nf)
     let pred ← instantiateMVars pred
     if pred.hasMVar then
       refuse m!"a root of the source term is not fixed by the generated program:{indentExpr pred}"
@@ -1875,7 +2025,7 @@ def emitTarget (q : Name) (src : Expr) : MetaM Target := do
     addGenTheorem eqName eqTy eqVal
   let mut roots' : Roots := {}
   for (k, v) in roots.toList do roots' := roots'.insert k (← instantiateMVars v)
-  return { src, roots := roots', T := Tname, toRefEq := eqName, callees := lemmas }
+  return { pred := pr, roots := roots', T := Tname, toRefEq := eqName, callees := lemmas }
 
 /-- `#logic_target q`: emits `q.T` and `q.toRef_eq` alone (the translation's check). -/
 elab "#logic_target " id:ident : command => Cleap.Meta.Atomic.atomically <| Elab.Command.liftTermElabM do

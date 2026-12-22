@@ -12,6 +12,7 @@ import Audit.TestSubjects
 import Audit.Types
 import Cleap.Bridge.A4Tests
 import Cleap.Bridge.A5Tests
+import Cleap.Bridge.A6Tests
 import Cleap.Bridge.AbsCases
 import Cleap.Bridge.AbsCasesTests
 import Cleap.Bridge.AbsLibTests
@@ -85,6 +86,7 @@ import Cleap.Bridge.E3CompanyV7
 import Cleap.Bridge.E3Isolation
 import Cleap.Bridge.E4Tests
 import Cleap.Bridge.E5Fixtures
+import Cleap.Bridge.E5Fixtures.ClosedGraph
 import Cleap.Bridge.E5Fixtures.GraphDecide
 import Cleap.Bridge.E5Fixtures.Provider
 import Cleap.Bridge.E5Fixtures.RuleInventory
@@ -102,6 +104,8 @@ import Cleap.Bridge.ExtractRecTests
 import Cleap.Bridge.ExtractTests
 import Cleap.Bridge.FirstPage
 import Cleap.Bridge.G10Choice
+import Cleap.Bridge.G11Closed
+import Cleap.Bridge.G11Tree
 import Cleap.Bridge.G1Mutant
 import Cleap.Bridge.G1Query
 import Cleap.Bridge.G1Scratch
@@ -162,6 +166,7 @@ import Cleap.Bridge.P16Tests
 import Cleap.Bridge.P17Tests
 import Cleap.Bridge.P18Tests
 import Cleap.Bridge.P19Tests
+import Cleap.Bridge.P20Tests
 import Cleap.Bridge.P6Client
 import Cleap.Bridge.PairCheckedEx
 import Cleap.Bridge.PairEnvGenTests

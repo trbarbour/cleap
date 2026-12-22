@@ -57,7 +57,7 @@ info: nq.sourceA: the answers of `Cleap.Bridge.G6T2.A.nq` are exactly the observ
 #guard_msgs in
 #logic_pair_source nq
 /--
-info: #logic_graph Cleap.Bridge.G6T2.A.nq: public input x : N; private unknowns: p
+info: #logic_graph Cleap.Bridge.G6T2.A.nq: public input x : N; private bindings: free p
 observation: the result, of type N × N
 nq.graph: the graph, relating each public input to the results it admits
 nq.graph_iff: at the input x, the result v is in the graph exactly when ∃ p₁ p₂, x ≤ p₁ ∧ v = Val.pair (Val.ofNat p₁) (Val.ofNat p₂) (the existential form: the private pair contributes two numbers, p₁ and p₂, shared by every projection of it)
@@ -276,7 +276,7 @@ root is a number guard, read since step G7 by Fable's ruling B). `#logic_pair_so
 `Cleap/Bridge/G5Pair.lean`. The hand parts below are H1's reference only. -/
 
 /--
-info: #logic_graph Cleap.Bridge.G5Pair.pqN: public input p : N × N; private unknowns: y
+info: #logic_graph Cleap.Bridge.G5Pair.pqN: public input p : N × N; private bindings: free y
 observation: the result, of type N
 G5Pair.pqN.graph: the graph, relating each public input to the results it admits
 G5Pair.pqN.graph_iff: at the input p₁, p₂, the number v is in the graph exactly when p₁ ≤ v (on numbers: the private unknown is the result, removed by the one-point rule)

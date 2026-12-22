@@ -49,6 +49,10 @@ def fixtureModules : List Entry := [
     (`Cleap.Tests.E13JointBA, "step E13.2 (T2): competing providers refused, the sibling imported first; fixture"),
     (`Cleap.Tests.E13ProvA, "step E13.2 (T2): the registered provider of the fixture lemma; fixture"),
     (`Cleap.Tests.E13SibB, "step E13.2 (T2): a sibling that derives the fixture lemma again; fixture"),
+    (`Cleap.Tests.E14ThirdB7, "step E14.1 (T1): a third module that derives the claims B7's two tests derive; fixture"),
+    (`Cleap.Tests.E14ThirdB7Joint, "step E14.1 (T1): the three derivations in one environment, for coverage to refuse; fixture"),
+    (`Cleap.Tests.E14UseAB, "step E14.3 (T3): competing providers refused at the command that uses the lemma, the provider imported first; fixture"),
+    (`Cleap.Tests.E14UseBA, "step E14.3 (T3): the same, the sibling imported first; fixture"),
     (`Cleap.Tests.E5RogueInstance, "an instance on an owned lift outside its owner (step E5.2, C4)"),
     (`Cleap.Tests.E6GateFixture, "a declared count gate, audited by no production job (step E6.1, T2)"),
     (`Cleap.Tests.E6GateJob, "a job that imports a gate and doesn't audit it (step E6.1, T2)"),
@@ -83,7 +87,7 @@ change in counts they cause is never read as a regression. One list, by module; 
 marker. -/
 def stepTestModules : List Name :=
   [`Cleap.Bridge.P15Tests, `Cleap.Bridge.P16Tests, `Cleap.Bridge.P17Tests, `Cleap.Bridge.P18Tests,
-    `Cleap.Bridge.P19Tests, `Cleap.Tests.P19Fixtures]
+    `Cleap.Bridge.P19Tests, `Cleap.Tests.P19Fixtures, `Cleap.Bridge.P20Tests]
 
 -- Every step-test module is an example module.
 #guard stepTestModules.all fun m => exampleModules.any (·.1 == m)
