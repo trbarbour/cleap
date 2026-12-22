@@ -1,0 +1,4 @@
+# Step G14 (doc/TASK-G14.md): the readers of numerals, and the tests of its parts.
+Cleap/Bridge/G14Numeral.lean
+Cleap/Bridge/G14Pairs.lean
+Cleap/Bridge/G14NoSupply.lean

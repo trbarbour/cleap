@@ -1,6 +1,9 @@
 import Cleap.Bridge.M1Client
 import Cleap.Bridge.M2Client
-import Cleap.Bridge.E9Tests
+import Cleap.Bridge.E8Rollback
+import Cleap.Bridge.GraphGenPair
+import Cleap.Bridge.NegTableGen
+import Audit.RegistrationCheck
 
 /-!
 # Cleap.Bridge.R4Tests: every supported selection; one route (step R4)

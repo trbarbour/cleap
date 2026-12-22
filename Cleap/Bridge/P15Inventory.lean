@@ -1,4 +1,5 @@
-import Cleap.Bridge.AuditAll
+import Cleap.Meta.AuditChecks
+import Cleap.Bridge.AuditAllImports
 import Cleap.Bridge.P15Tests
 
 /-!

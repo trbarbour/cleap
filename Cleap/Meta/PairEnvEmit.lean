@@ -3,6 +3,7 @@ import Cleap.Bridge.PairEnvKit
 import Cleap.Bridge.ChoiceBind
 import Cleap.Bridge.PairEnvAtom
 import Cleap.Bridge.PairEnvAtomMixed
+import Cleap.Bridge.G14Numeral
 import Cleap.Bridge.Printer
 import Cleap.Meta.Messages
 library_module bridge
@@ -163,6 +164,11 @@ def FMatch.privRoot : FMatch → Option (List Nat)
   | .priv _ p _ => some p
   | _ => none
 
+/-- **The refusal of a read of a failing binding** (step G14.3, Y5), the same on both routes. -/
+def refuseFailing {α : Type} (k : Nat) : MetaM α :=
+  refuseP m!"demand on something that fails: a field reads the shared binding {k + 1}, which is \
+    `failed`, so no pair is a result (a `failed` binding is read only when nothing demands it)"
+
 /-- Matches a source field against its target, under a context of slots (innermost first).
 `top` allows a private unknown. -/
 partial def matchField (sh : IO.Ref Shared) (ctx : List Slot) (top : Bool) (src tgt : Expr) :
@@ -171,6 +177,8 @@ partial def matchField (sh : IO.Ref Shared) (ctx : List Slot) (top : Bool) (src 
   if c == ``Cleap.Source.Tm.var then
     let i ← varIdx args.back!
     let some slot := ctx[i]? | refuseP m!"internal: an unbound variable"
+    if let .shared k := slot then
+      if (← sh.get).failed[k]! then refuseFailing k
     let (h, hargs) ← view tgt
     let some (_, α) := holeTable.find? (·.1 == h)
       | refuseP m!"a variable whose target is not the hole of a scalar of the table \
@@ -180,8 +188,6 @@ partial def matchField (sh : IO.Ref Shared) (ctx : List Slot) (top : Bool) (src 
     | .priv => return .var p
     | .shared k =>
       let s ← sh.get
-      if s.failed[k]! then
-        refuseP m!"a field that reads the shared binding {k + 1}, which is `failed`"
       match s.roots[k]! with
       | none => sh.set { s with roots := s.roots.set! k (some (p, α)) }
       | some (p', α') =>
@@ -304,8 +310,11 @@ def checkShape (P : Expr) : MetaM (Option (Expr × Expr) × Expr) := do
   let t1 ← whnf (mkApp2 P (mkNatLit 1) root)
   let (h0, a0) ← view t0
   let (h1, _) ← view t1
-  if h0 == ``Prod.L.choice then refuseP m!"a pair below a choice (the program chooses \
-    before the pair)"
+  if h0 == ``Prod.L.choice then refuseP m!"a pair below a choice (the choice \
+    comes before the pair)"
+  -- Step G14.3 (Y5): a program whose guard or body fails before a pair is built.
+  if h0 == ``Prod.L.fail then
+    refuseP m!"no pair is left: the program fails before it builds a pair (`{h0}` at the root)"
   if h0 == ``Prod.L.cut then
     refuseP m!"a pair cut by fuel: the program is `cut` at fuel 0{if h1 == ``Prod.L.mk then " and a pair from fuel 1" else ""}"
   let (gC?, mkT) ← match h0 with
@@ -369,10 +378,11 @@ structure JRoot where
   reserved : List (List Nat) := []
 
 /-- **A recognised deterministic binding** (step G9.2, D3): its bound term is `succ^k (var y)` for
-an earlier `free` number binding `y` (binding number `src`). The class of deterministic terms is a
+an earlier `free` number binding `y` (binding number `src`), or, with `src = none`, the numeral
+`succ^k 0` (step G14.1, Y1). The class of deterministic terms is a
 law (`Cleap.Bridge.DetBind.DetT`); this recogniser picks the instances the joint route reads. -/
 structure JDet where
-  src : Nat
+  src : Option Nat
   succs : Nat
   /-- Step G9 (T2): the binding is `failed` (`DetT.failed`, the value `⊥`); `src` is unused. -/
   failed : Bool := false
@@ -449,7 +459,11 @@ partial def jbindingRead (sh : IO.Ref (Array (Option JRoot))) (dets : Array (Opt
   if let some d := dets[k]?.join then
     if d.failed then
       refuseP m!"an alternative of the shared choice {owner + 1} reads the `failed` binding {k + 1}"
-    return ← jsuccRead sh dets chs owner d.src d.succs t₀
+    -- Step G14.1 (Y1): a deterministic binding that is a numeral reads the numeral.
+    let some src := d.src
+      | let (r, na, _) ← jaltRead sh dets chs owner (.det none d.succs) t₀
+        return (r, na)
+    return ← jsuccRead sh dets chs owner src d.succs t₀
   let (hc, hcargs) ← view t₀
   unless hc == ``Cleap.Std.N.L.hole do
     refuseP m!"an alternative of the shared choice {owner + 1} whose shared term does not read a \
@@ -577,6 +591,41 @@ partial def reduceKeepChoice (T : Expr) : MetaM Expr := do
         ← alt args[3]!, ← alt args[4]!]
     return R.replaceFVars xs red
 
+/-- **The reader of a number built in a field** (step G14.1, Y1): `0`, and successors of a number or of a
+number variable. Its `DetT` proof, its `Reads` proof and its no-atom proof. A constant introduces no unknown;
+a variable is read as its binding is (`jbindingRead`). -/
+partial def jnumRead (sh : IO.Ref (Array (Option JRoot))) (nb : Nat) (dets : Array (Option JDet))
+    (chs : Array (Option JChoice)) (src tgt : Expr) : TermElabM (Term × Term × Term) := do
+  let (c, args) ← view src
+  let (h, hargs) ← view tgt
+  if c == ``Cleap.Source.Tm.nzero then
+    unless h == ``Cleap.Std.N.L.zero do
+      refuseP m!"the constant `0` against the target{indentExpr tgt}"
+    return (← `(Cleap.Bridge.DetBind.DetT.nzero), ← `(Cleap.Bridge.ChoiceBind.Reads.zero),
+      ← `(KicsLean.N.L.NoAtom.zero))
+  if c == ``Cleap.Source.Tm.succ then
+    unless h == ``Cleap.Std.N.L.succ do
+      refuseP m!"a successor against the target{indentExpr tgt}"
+    let (some e, some t) := (args.back?, hargs.back?)
+      | refuseP m!"internal: a successor without an argument"
+    let (d, r, na) ← jnumRead sh nb dets chs e t
+    return (← `(Cleap.Bridge.DetBind.DetT.succ $d),
+      ← `(Cleap.Bridge.ChoiceBind.Reads.succ $r (fun _ => rfl)), ← `(Cleap.Bridge.DetTrack.noAtom_succ $na))
+  if c == ``Cleap.Source.Tm.var then
+    let k := nb - 1 - (← varIdx args.back!)
+    if ((dets[k]?.join).map (·.failed)).getD false then refuseFailing k
+    let (r, na) ← jbindingRead sh dets chs k k tgt
+    return (← `(Cleap.Bridge.DetBind.DetT.var _), r, na)
+  refuseP m!"the construct `{tmName c}` under a successor in a field: the joint route reads the successor \
+    of a numeral or of a number variable (step G14.1)"
+
+/-- **Test mutant (step G14.3, T6)**: a field that reads a `failed` binding is claimed to be an arbitrary
+number, on a root of its own. Off by default; the tests set it to show that the proof is then refused. -/
+register_option logic.pairSource.mutantFailedAsUnknown : Bool := {
+  defValue := false
+  descr := "(test mutant) #logic_pair_source reads a field that fails as an arbitrary number"
+}
+
 /-- The result reader: soundness, completeness and no-atom syntax for a source result against its
 target. -/
 partial def jmatch (sh : IO.Ref (Array (Option JRoot))) (nb : Nat) (hq : List Nat → MetaM Term)
@@ -596,8 +645,18 @@ partial def jmatch (sh : IO.Ref (Array (Option JRoot))) (nb : Nat) (hq : List Na
     -- lifted program shares for it: `succ^k` of the hole of the earlier binding.
     if let some (some d) := dets[k]? then
       if d.failed then
-        refuseP m!"a read of the `failed` binding {k + 1} is not recognised (step G9: the joint route \
-          reads a `failed` binding only when the body does not use it)"
+        if logic.pairSource.mutantFailedAsUnknown.get (← getOptions) then
+          let t ← `((Cleap.Std.N.L.hole (.prog [99]) : Cleap.Std.N.L))
+          return (← `(Cleap.Bridge.PairEnvKit.FS.var (t := $t) fun _ => rfl),
+            ← `(Cleap.Bridge.PairEnvKit.FC.var (t := $t) fun _ => rfl), ← `(KicsLean.N.L.NoAtom.fail))
+        refuseFailing k
+      -- Step G14.1 (Y1): a numeral, or successors of one: the same number in each field that reads it.
+      let some src := d.src
+        | let (r, na) ← jbindingRead sh dets chs k k tgt
+          return (← `(Cleap.Bridge.ChoiceBind.FS.reads $r), ← `(Cleap.Bridge.ChoiceBind.FC.reads $r), na)
+      if (dets[src]?.join).isSome then
+        let (r, na) ← jbindingRead sh dets chs k k tgt
+        return (← `(Cleap.Bridge.ChoiceBind.FS.reads $r), ← `(Cleap.Bridge.ChoiceBind.FC.reads $r), na)
       let mut t := tgt
       for _ in [0:d.succs] do
         let (sc, sargs) ← view t
@@ -605,8 +664,8 @@ partial def jmatch (sh : IO.Ref (Array (Option JRoot))) (nb : Nat) (hq : List Na
           refuseP m!"a deterministic binding whose shared term is not the successor it reads:{indentExpr tgt}"
         t := sargs.back!
       -- Step G10 (T3): a deterministic binding over a shared choice reads the choice's one value.
-      if let some (some ch) := chs[d.src]? then
-        let (r₀, na₀) ← jchoiceRead sh dets chs d.src ch t
+      if let some (some ch) := chs[src]? then
+        let (r₀, na₀) ← jchoiceRead sh dets chs src ch t
         let mut r := r₀
         let mut na := na₀
         for _ in [0:d.succs] do
@@ -617,9 +676,9 @@ partial def jmatch (sh : IO.Ref (Array (Option JRoot))) (nb : Nat) (hq : List Na
       unless hc == ``Cleap.Std.N.L.hole do
         refuseP m!"a deterministic binding whose shared term does not read a number hole:{indentExpr tgt}"
       let some p ← progRoot hcargs.back! | refuseP m!"a hole that is not on a root:{indentExpr tgt}"
-      jset sh d.src { root := p, ty := mkCIdent ``Cleap.Std.N.L, isPair := false }
+      jset sh src { root := p, ty := mkCIdent ``Cleap.Std.N.L, isPair := false }
       let mut yv : Term ← `(Cleap.Source.Var.here)
-      for _ in [0:nb - 1 - d.src] do yv ← `(Cleap.Source.Var.there $yv)
+      for _ in [0:nb - 1 - src] do yv ← `(Cleap.Source.Var.there $yv)
       let hS ← hq' p
       let mut tr ← `($(mkCIdent `Cleap.Bridge.DetTrack.Tracks.hole) (x := $yv) $hS (fun _ => rfl))
       let mut na ← `(KicsLean.BranchTerm.noAtom_hole _)
@@ -686,6 +745,10 @@ partial def jmatch (sh : IO.Ref (Array (Option JRoot))) (nb : Nat) (hq : List Na
         ← `(Cleap.Bridge.PairEnvAtom.noAtom_sole_choice _ _))
     return (← `(Cleap.Bridge.PairEnvAtom.FS.proj $hqS (fun _ => rfl) $pj),
       ← `(Cleap.Bridge.PairEnvAtom.FC.proj $hqS (fun _ => rfl) $pj), ← `(KicsLean.BranchTerm.noAtom_hole _))
+  -- Step G14.1 (Y1): a numeral, or a successor, built in the field.
+  if c == ``Cleap.Source.Tm.nzero || c == ``Cleap.Source.Tm.succ then
+    let (d, r, na) ← jnumRead sh nb dets chs src tgt
+    return (← `(Cleap.Bridge.G14Numeral.FS.det $d $r), ← `(Cleap.Bridge.G14Numeral.FC.det $d $r), na)
   -- Step G11.1 (T4): a `failed` number in the result: a partial result, with no answers.
   if c == ``Cleap.Source.Tm.failed then
     unless h == ``Cleap.Std.N.L.fail || h == ``KicsLean.NonDet.fail do
@@ -696,7 +759,8 @@ partial def jmatch (sh : IO.Ref (Array (Option JRoot))) (nb : Nat) (hq : List Na
     refuseP m!"a private unknown in the result beside an atom guard (the joint route covers \
       shared roots only)"
   if c == ``Cleap.Source.Tm.guard then refuseP m!"a second guard (the joint route reads one)"
-  refuseP m!"the construct `{tmName c}` in the result, outside the joint route (var, pair, proj, failed)"
+  refuseP m!"the construct `{tmName c}` in the result, outside the joint route (var, pair, proj, succ, \
+    nzero, failed)"
 
 /-- **A mutant of the emitter** (step V14, T3): drop the operands of the posted atom whose
 coefficients cancel or are zero, as a simplifying emitter would. Off by default; the tests set it to
@@ -790,16 +854,8 @@ structure JointParts where
   numResult : Bool := false
   report : MessageData
 
-/-- Step G9.2: the recogniser of deterministic bindings, `succ^k (var v)`: the variable's de Bruijn
-index and `k`. -/
-partial def jdetOf? (e : Expr) : MetaM (Option (Nat × Nat)) := do
-  let (c, args) ← view e
-  if c == ``Cleap.Source.Tm.var then return some (← varIdx args.back!, 0)
-  if c == ``Cleap.Source.Tm.succ then
-    return (← jdetOf? args.back!).map fun (v, k) => (v, k + 1)
-  return none
-
-/-- Step G10.1 (Y7): the recogniser of a shared choice's alternatives, as data: `succ^k nzero`
+/-- Step G10.1 (Y7): the recogniser of a shared choice's alternatives and (steps G9.2, G14.1) of
+deterministic bindings, as data: `succ^k nzero`
 (`(none, k)`) or `succ^k (var v)` (`(some v, k)`, `v` the de Bruijn index). -/
 partial def jaltOf? (e : Expr) : MetaM (Option (Option Nat × Nat)) := do
   let (c, args) ← view e
@@ -852,12 +908,76 @@ def jaltStx : JAlt → List (List Nat) → MetaM (Term × List (List Nat))
     return (← `(Cleap.Bridge.ChoicePick.Alts.node [$ps,*] $tl $tr), rs)
   | .choice .., [] => refuseP m!"internal: a choice with fewer roots than decisions"
 
-/-- Step G9.2: the `DetT` proof of a recognised deterministic term `succ^k (var _)`. -/
+/-- Step G9.2: the `DetT` proof of a recognised deterministic term `succ^k (var _)` or (step G14.1)
+`succ^k 0`. -/
 def jdetProof (d : JDet) : MetaM Term := do
   if d.failed then return ← `(Cleap.Bridge.DetBind.DetT.failed)
-  let mut t ← `(Cleap.Bridge.DetBind.DetT.var _)
+  let mut t : Term ← `(Cleap.Bridge.DetBind.DetT.nzero)
+  if d.src.isSome then t ← `(Cleap.Bridge.DetBind.DetT.var _)
   for _ in [0:d.succs] do t ← `(Cleap.Bridge.DetBind.DetT.succ $t)
   return t
+
+/-- **The numeral a binding is** (step G14.1): `k` for `succ^k 0`, and for successors of such a binding;
+`none` for any other binding. `fuel` bounds the chain (each source is an earlier binding). -/
+def numeralOf? (dets : Array (Option JDet)) (fuel k : Nat) : Option Nat :=
+  match fuel, dets[k]?.join with
+  | fuel + 1, some d =>
+    if d.failed then none else
+    match d.src with
+    | none => some d.succs
+    | some src => (numeralOf? dets fuel src).map (· + d.succs)
+  | _, _ => none
+
+/-- A literal integer. -/
+def intLit (e : Expr) : MetaM Int := do
+  let (c, args) ← view e
+  let some a := args.back? | refuseP m!"internal: not a literal integer{indentExpr e}"
+  if c == ``Int.ofNat then return .ofNat (← natLit a)
+  if c == ``Int.negSucc then return .negSucc (← natLit a)
+  refuseP m!"internal: not a literal integer{indentExpr e}"
+
+/-- **An atom over numerals only** (step G14.1, Y3): every operand is a binding that is a numeral. The posted
+atom has no term, and its constant is the operands' sum with the source's constant: both are checked here
+and again by the proof (`guard_numerals`). An atom without operands is refused by name (G14.3, Y5): no
+binding of the query is in it, and evaluating it is another step. -/
+def jguardNumerals (nb : Nat) (dets : Array (Option JDet)) (ec g gE CE : Expr) : TermElabM JGuard := do
+  let (ac, aargs) ← view g
+  unless ac == ``Cleap.Source.Tm.atom do
+    refuseP m!"an atom guard whose condition is `{tmName ac}`, not an atom on a projection"
+  let #[_, relE, opsE, constE] := aargs | refuseP m!"internal: an atom of another form"
+  let ops ← listElems opsE
+  if ops.isEmpty then
+    refuseP m!"a guard over no variable has to be evaluated: the atom reads no binding of the query, and \
+      the joint route reads an atom on its bindings only"
+  let mut sum : Int := 0
+  let mut vals : Array Nat := #[]
+  for op in ops do
+    let (_, oargs) ← view op
+    let #[_, _, cE, xE] := oargs | refuseP m!"internal: an operand of another form"
+    let k := nb - 1 - (← varIdx xE)
+    let some v := numeralOf? dets nb k
+      | refuseP m!"an atom guard whose condition is `atom`, not an atom on a projection"
+    sum := sum + (← intLit cE) * v
+    vals := vals.push v
+  let (_, ccargs) ← view CE
+  let (_, laargs) ← view ccargs.back!
+  let #[tsE, kE, _] := laargs | refuseP m!"internal: a posted atom of another form"
+  let posted ← listElems (← whnf tsE)
+  unless posted.isEmpty && (← intLit kE) == sum + (← intLit constE) do
+    refuseP m!"the posted atom is not the source atom's value over its numerals:{indentExpr ccargs.back!}"
+  let relS ← exprToSyntax relE
+  let kS ← exprToSyntax kE
+  let sumS ← exprToSyntax (toExpr sum)
+  let pf ← `(Cleap.Bridge.G14Numeral.guard_numerals (s := $sumS) (k := $kS) rfl rfl $relS)
+  return {
+    ec := ← exprToSyntax ec
+    guardR := ← `(fun _ σ => KicsLean.LinAtom.truth σ
+      ⟨[], $kS, Cleap.Bridge.PairEnvAtom.relOf $relS⟩ = true)
+    sG := ← `(fun _ σ _ ht => ($pf σ).mp ht)
+    cG := ← `(fun _ σ _ d => ($pf σ).mpr d)
+    gS := ← exprToSyntax gE
+    root := []
+    text := s!"an atom over the numerals {vals.toList} only, no unknown (guard_numerals; keeps the realisation; step G14.1)" }
 
 /-- Reads the guard of the body under `binds.size` bindings (see `JGuard`). -/
 def jguard (sh : IO.Ref (Array (Option JRoot))) (hq : List Nat → MetaM Term)
@@ -887,9 +1007,7 @@ def jguard (sh : IO.Ref (Array (Option JRoot))) (hq : List Nat → MetaM Term)
         refuseP m!"an atom on fields of two pairs (the joint route reads one pair per atom)"
     ks := ks.push pc
     g := largs.back!
-  let some (xE, _) := xE?
-    | let (lc, _) ← view g
-      refuseP m!"an atom guard whose condition is `{tmName lc}`, not an atom on a projection"
+  let some (xE, _) := xE? | return ← jguardNumerals nb dets ec g gE CE
   let kx := nb - 1 - (← varIdx xE)
   let (ac, aargs) ← view g
   unless ac == ``Cleap.Source.Tm.atom do
@@ -1128,22 +1246,27 @@ def jointParts (q : Name) (P : Expr) (gC? : Option (Expr × Expr)) (T : Expr) (s
       chs := chs.push none
     else if bc == ``Cleap.Source.Tm.failed then
       -- Step G9 (T2): `let z := failed`, a deterministic binding whose value is `⊥`.
-      dets := dets.push (some { src := 0, succs := 0, failed := true })
+      dets := dets.push (some { src := none, succs := 0, failed := true })
       chs := chs.push none
     else
-      match ← jdetOf? b with
-      | some (v, k) =>
+      match ← jaltOf? b with
+      | some (none, k) =>
+        -- Step G14.1 (Y1): a numeral, one constant for every read.
+        dets := dets.push (some { src := none, succs := k })
+        chs := chs.push none
+      | some (some v, k) =>
         let i := binds.size
-        unless v < i && (dets[i - 1 - v]!).isNone do
+        unless v < i && ((dets[i - 1 - v]!).isNone || (numeralOf? dets i (i - 1 - v)).isSome) do
           refuseP m!"the shared binding {i + 1} (`{tmName bc}`) is not recognised: the joint route \
-            reads a deterministic binding of an earlier `free` binding or shared choice only \
-            (steps G9.2, G10)"
-        dets := dets.push (some { src := i - 1 - v, succs := k })
+            reads a deterministic binding of an earlier `free` binding, numeral or shared choice only \
+            (steps G9.2, G10, G14.1)"
+        dets := dets.push (some { src := some (i - 1 - v), succs := k })
         chs := chs.push none
       | none =>
         refuseP m!"the shared binding {binds.size + 1}, whose term is `{tmName bc}`, is not \
           recognised{beside}: the joint route reads `free` bindings, deterministic \
-          ones of the form `succ^k y` (step G9.2) and binary choices (step G10.1)"
+          ones of the form `succ^k y` (step G9.2) or `succ^k 0` (step G14.1) and binary choices \
+          (step G10.1)"
     binds := binds.push b
     body := args.back!
   let nb := binds.size
@@ -1247,14 +1370,17 @@ def jointParts (q : Name) (P : Expr) (gC? : Option (Expr × Expr)) (T : Expr) (s
     pure (hPS, m!"key: {shapeName}; ")
   | none =>
     -- The program is the result term `t` at every fuel: nothing is posted, and nothing else is read.
-    pure (← `($(mkCIdent `Cleap.Bridge.Graph.semA_noGuard) (t := $TS) (by intro n; cases n <;> rfl) $naR), m!"")
+    pure (← `($(mkCIdent `Cleap.Bridge.Graph.semA_noGuard) (P := $(← exprToSyntax P)) (t := $TS)
+      (by intro n; cases n <;> rfl) $naR), m!"")
   let realText := String.intercalate ", " <| (List.range nb).map fun i =>
     match s[i]! with
     | some jr =>
       match dets[i]? with
       | some (some d) =>
         if d.failed then s!"binding {i + 1}: `failed`, unread (the value ⊥, `Real.det` with `DetT.failed`; step G9, T2)" else
-        s!"binding {i + 1}: deterministic, {String.join (List.replicate d.succs "succ ")}of binding {d.src + 1} (one shared term, `Real.det`; step G9.2)"
+        match d.src with
+        | some src => s!"binding {i + 1}: deterministic, {String.join (List.replicate d.succs "succ ")}of binding {src + 1} (one shared term, `Real.det`; step G9.2)"
+        | none => s!"binding {i + 1}: the numeral {d.succs}, no unknown (`Real.det`; step G14.1)"
       | _ =>
         if jr.reserved.length > 1 then
           s!"binding {i + 1}: a shared choice of {jr.reserved.length + 1} alternatives, a tree of {jr.reserved.length} binary decisions on {jr.reserved} for every read (`Real.tree`; step G11.4)"
@@ -1356,6 +1482,26 @@ def hasTeleBinding (src : Expr) : MetaM Bool := do
     body := args.back!
   return false
 
+/-- Whether a field of the result, under the leading bindings, has a successor (step G14.1): the joint readers'
+fields. `false` when a field has a binding of its own (rule `priv`), which only the closed rule reads. -/
+partial def hasSuccField (src : Expr) : MetaM Bool := do
+  let mut body := src
+  repeat
+    let (c, args) ← view body
+    if c != ``Cleap.Source.Tm.let_ then break
+    body := args.back!
+  let rec go (e : Expr) : MetaM (Option Bool) := do
+    let (c, args) ← view e
+    if c == ``Cleap.Source.Tm.pair then
+      let #[_, _, _, l, r] := args | return none
+      let (some a, some b) := (← go l, ← go r) | return none
+      return some (a || b)
+    if c == ``Cleap.Source.Tm.let_ then return none
+    return some (c == ``Cleap.Source.Tm.succ)
+  let (c, _) ← view body
+  unless c == ``Cleap.Source.Tm.pair do return false
+  return (← go body).getD false
+
 /-- The emitted proof and the lines of the report. -/
 def emit (q : Name) : TermElabM MessageData := do
   let some P ← Cleap.Meta.programOf q
@@ -1367,7 +1513,8 @@ def emit (q : Name) : TermElabM MessageData := do
   let src ← Cleap.Bridge.Extract.ofDecl q
   -- Step G11.1: without a guard, a shared choice or a deterministic binding is the joint readers'.
   if gC?.isNone then
-    if ← hasTeleBinding src then return ← emitJoint q P none mkT
+    -- Step G14.1 (Y1): so is a field built by a successor.
+    if (← hasTeleBinding src) || (← hasSuccField src) then return ← emitJoint q P none mkT
   -- The shared bindings, outermost first.
   let mut body := src
   let mut binds : Array Expr := #[]

@@ -10,6 +10,24 @@ Cleap.Bridge.M5Fibre | Cleap.Meta.Lift | the theory of fibres uses nothing of th
 Cleap.Bridge.NegTable | Cleap.Meta.Lift | the absence theory uses nothing of the lifter
 Cleap.Bridge.ValRule | Cleap.Meta.Lift | the rules for a value use nothing of the lifter
 Cleap.Bridge.WitnessLaw | Cleap.Meta.Lift | the law of witnesses uses nothing of the lifter
+Cleap.Bridge.A4Tests | Cleap.Bridge.E9Tests | a test doesn't wait for another; what E9's tests shared is ClientView and E8Rollback
+Cleap.Bridge.M1Tests | Cleap.Bridge.E9Tests | as above
+Cleap.Bridge.M5Tests | Cleap.Bridge.E9Tests | as above
+Cleap.Bridge.R4Tests | Cleap.Bridge.E9Tests | as above
+Cleap.Bridge.A6Tests | Cleap.Bridge.A5Tests | they share A5Fixtures
+Cleap.Bridge.M6Tests | Cleap.Bridge.M5Tests | they share M5Fixtures
+Cleap.Bridge.M7Tests | Cleap.Bridge.M5Tests | they share M5Fixtures
+Cleap.Bridge.V19Tests | Cleap.Bridge.AuditAllImports | they share V18Fixtures; V18's tests read the whole audit's environment
+Cleap.Bridge.E4Boundary | Cleap.Bridge.AuditAll | it reads the audit's environment, not its verdict
+#
+# A fixture runs one check on what it declares. The project's lists are read by the global checks alone (step I14.4),
+# so that adding a module to a list rebuilds no fixture.
+Audit.RegistrationCheck | Audit.Library | a fixture's check reads no list of the project
+Audit.Types | Audit.Library | it reads each module's own category (step I9), not the list
+Audit.Contract | Audit.Library | as above
+Cleap.Bridge.E5Registration | Audit.Library | the fixtures of the generators; the census is E9Tests's
+Cleap.Bridge.P18Tests | Audit.Inventory | it tests the table with a small list of its own
+#
 # Step V24 (doc/TASK-V24.md S6): production may ask the decision for `List.filter`'s class, so it rests on no test.
 Cleap.Bridge.V24Checker | Cleap.Tests.Basic | the decision must not rest on what tests derive
 Cleap.Bridge.V24Checker | Cleap.Bridge.V20Fixtures | the decision must not rest on fixtures

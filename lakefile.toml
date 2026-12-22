@@ -47,13 +47,13 @@ roots = ["Audit.Library", "Audit.Inventory", "Audit.InventoryExamples", "Audit.I
 # Step E5.1 (doc/TASK-E5.md J1-J3): what a generator emits against what it records.
 [[lean_lib]]
 name = "AuditRegistration"
-roots = ["Audit.Registration"]
+roots = ["Audit.Registration", "Audit.RegistrationCheck"]
 
 # Step E6.2 (doc/TASK-E6.md Q3): the audit of generated inductive types; step E6.3: the owners'
 # contract check.
 [[lean_lib]]
 name = "AuditTypes"
-roots = ["Audit.Types", "Audit.Contract"]
+roots = ["Audit.Types", "Audit.Contract", "Audit.OwnerParts"]
 
 # E4.2: the import check on the inventory. Builds from the two inventory modules alone.
 [[lean_exe]]
