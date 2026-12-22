@@ -34,7 +34,7 @@ open Cleap.Std (N)
 @[logic] def shiftQ : N := let x : N := free; let y : N := free; atom!(x ≤ y) &> N.succ y
 
 /--
-info: #logic_graph Cleap.Bridge.U3Tests.shiftQ: public input x : N; private unknowns: y
+info: #logic_graph Cleap.Bridge.U3Tests.shiftQ: public input x : N; private bindings: free y
 observation: the result, of type N
 shiftQ.graph: the graph, relating each public input to the results it admits
 shiftQ.graph_iff: at the input x, the number v is in the graph exactly when 1 ≤ v ∧ x ≤ v - 1 (on numbers: the result is the private unknown plus 1, removed by the shift law; the lower bound 1 ≤ v is part of the graph)
@@ -92,7 +92,7 @@ info: 'Cleap.Bridge.U3Tests.shiftQ.coversAtRead' depends on axioms: [propext, Qu
   let x : N := free; let y : N := free; atom!(2 * y ≤ x) &> N.succ (N.succ y)
 
 /--
-info: #logic_graph Cleap.Bridge.U3Tests.shift2: public input x : N; private unknowns: y
+info: #logic_graph Cleap.Bridge.U3Tests.shift2: public input x : N; private bindings: free y
 observation: the result, of type N
 shift2.graph: the graph, relating each public input to the results it admits
 shift2.graph_iff: at the input x, the number v is in the graph exactly when 2 ≤ v ∧ 2 * (v - 2) ≤ x (on numbers: the result is the private unknown plus 2, removed by the shift law; the lower bound 2 ≤ v is part of the graph)
@@ -130,7 +130,7 @@ theorem t1_general : ¬ ∀ (P : Nat → Prop) (k v : Nat), (∃ y, P y ∧ v = 
   let x : N := free; let y : N := free; atom!(y = x + 1) &> atom!(y ≤ 5) &> x
 
 /--
-info: #logic_graph Cleap.Bridge.U3Tests.substQ: public input x : N; private unknowns: y
+info: #logic_graph Cleap.Bridge.U3Tests.substQ: public input x : N; private bindings: free y
 observation: the result, of type N
 substQ.graph: the graph, relating each public input to the results it admits
 substQ.graph_iff: at the input x, the result v is in the graph exactly when x + 1 ≤ 5 ∧ v = Val.ofNat x (the private unknown is fixed by a guard, solved as y = x + 1, and substituted)
@@ -180,7 +180,7 @@ info: 'Cleap.Bridge.U3Tests.substQ.coversAtRead' depends on axioms: [propext, Qu
   let x : N := free; let y : N := free; atom!(x ≤ y) &> atom!(x + 3 = y + 1) &> x
 
 /--
-info: #logic_graph Cleap.Bridge.U3Tests.substNeg: public input x : N; private unknowns: y
+info: #logic_graph Cleap.Bridge.U3Tests.substNeg: public input x : N; private bindings: free y
 observation: the result, of type N
 substNeg.graph: the graph, relating each public input to the results it admits
 substNeg.graph_iff: at the input x, the result v is in the graph exactly when x ≤ x + 2 ∧ v = Val.ofNat x (the private unknown is fixed by a guard, solved as y = x + 2, and substituted)
@@ -196,7 +196,7 @@ example : type_of% @substNeg.graph_iff = ∀ (x : Nat) (v : Val .nat),
 @[logic] def bothSides : N := let x : N := free; let y : N := free; atom!(y = y + x) &> x
 
 /--
-info: #logic_graph Cleap.Bridge.U3Tests.bothSides: public input x : N; private unknowns: y
+info: #logic_graph Cleap.Bridge.U3Tests.bothSides: public input x : N; private bindings: free y
 observation: the result, of type N
 bothSides.graph: the graph, relating each public input to the results it admits
 bothSides.graph_iff: at the input x, the result v is in the graph exactly when ∃ y, y = y + x ∧ v = Val.ofNat x (the existential form: an equation in the private unknown with a coefficient other than one, or with the unknown on both sides, is not solved, since that needs divisibility and sign reasoning; the unknown stays quantified)
@@ -212,7 +212,7 @@ example : type_of% @bothSides.graph_iff = ∀ (x : Nat) (v : Val .nat),
   let x : N := free; let y : N := free; atom!(y + x = 7) &> atom!(y ≤ 2) &> x
 
 /--
-info: #logic_graph Cleap.Bridge.U3Tests.substPrem: public input x : N; private unknowns: y
+info: #logic_graph Cleap.Bridge.U3Tests.substPrem: public input x : N; private bindings: free y
 observation: the result, of type N
 substPrem.graph: the graph, relating each public input to the results it admits
 substPrem.graph_iff: at the input x, the result v is in the graph exactly when x ≤ 7 ∧ 7 - x ≤ 2 ∧ v = Val.ofNat x (the private unknown is fixed by a guard, solved as y + x = 7, and substituted; the premise x ≤ 7 says that the substituted term is a number)
@@ -247,7 +247,7 @@ info: 'Cleap.Bridge.U3Tests.substPrem.soundAtRead' depends on axioms: [propext, 
 @[logic] def coefTwo : N := let x : N := free; let y : N := free; atom!(2 * y = x) &> x
 
 /--
-info: #logic_graph Cleap.Bridge.U3Tests.coefTwo: public input x : N; private unknowns: y
+info: #logic_graph Cleap.Bridge.U3Tests.coefTwo: public input x : N; private bindings: free y
 observation: the result, of type N
 coefTwo.graph: the graph, relating each public input to the results it admits
 coefTwo.graph_iff: at the input x, the result v is in the graph exactly when ∃ y, 2 * y = x ∧ v = Val.ofNat x (the existential form: an equation in the private unknown with a coefficient other than one, or with the unknown on both sides, is not solved, since that needs divisibility and sign reasoning; the unknown stays quantified)
@@ -279,7 +279,7 @@ before the commands did, is retired; `#logic_graph`, `#logic_graph_sound` and
 
 #guard_msgs (drop info) in #logic_pair_source pairQ
 /--
-info: #logic_graph Cleap.Bridge.U3Tests.pairQ: public input x : N; private unknowns: p
+info: #logic_graph Cleap.Bridge.U3Tests.pairQ: public input x : N; private bindings: free p
 observation: the result, of type N
 pairQ.graph: the graph, relating each public input to the results it admits
 pairQ.graph_iff: at the input x, the result v is in the graph exactly when ∃ p₁ p₂, x + (p₁ + p₂) ≤ p₁ ∧ v = Val.ofNat x (the existential form: the private pair contributes two numbers, p₁ and p₂, shared by every projection of it)
@@ -356,7 +356,7 @@ info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: the injected
 #logic_graph regS public x
 
 /--
-info: #logic_graph Cleap.Bridge.U3Tests.regS: public input x : N; private unknowns: y
+info: #logic_graph Cleap.Bridge.U3Tests.regS: public input x : N; private bindings: free y
 observation: the result, of type N
 regS.graph: the graph, relating each public input to the results it admits
 regS.graph_iff: at the input x, the number v is in the graph exactly when 1 ≤ v ∧ x ≤ v - 1 ∧ v - 1 ≤ 4 (on numbers: the result is the private unknown plus 1, removed by the shift law; the lower bound 1 ≤ v is part of the graph)
@@ -396,7 +396,7 @@ info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: the injected
 #logic_graph regE public x
 
 /--
-info: #logic_graph Cleap.Bridge.U3Tests.regE: public input x : N; private unknowns: y
+info: #logic_graph Cleap.Bridge.U3Tests.regE: public input x : N; private bindings: free y
 observation: the result, of type N
 regE.graph: the graph, relating each public input to the results it admits
 regE.graph_iff: at the input x, the result v is in the graph exactly when x ≤ 4 ∧ v = Val.ofNat x (the private unknown is fixed by a guard, solved as y + x = 4, and substituted; the premise x ≤ 4 says that the substituted term is a number)
@@ -455,7 +455,7 @@ info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: the injected
 #logic_graph regP public x
 
 /--
-info: #logic_graph Cleap.Bridge.U3Tests.regP: public input x : N; private unknowns: p
+info: #logic_graph Cleap.Bridge.U3Tests.regP: public input x : N; private bindings: free p
 observation: the result, of type N
 regP.graph: the graph, relating each public input to the results it admits
 regP.graph_iff: at the input x, the result v is in the graph exactly when ∃ p₁ p₂, x + p₂ ≤ p₁ ∧ v = Val.ofNat x (the existential form: the private pair contributes two numbers, p₁ and p₂, shared by every projection of it)

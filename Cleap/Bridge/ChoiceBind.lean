@@ -326,6 +326,15 @@ theorem Reads.self {S : TypingCtx} (t : N.L) : Reads S (fun σ => valOf (a := .n
 /-- **Zero** reads `0`. -/
 theorem Reads.zero {S : TypingCtx} : Reads S (fun _ => .nzero) N.L.zero := Reads.self _
 
+/-- **A failure** reads `⊥`: an alternative with no answers (step G11.4). -/
+theorem Reads.failed {S : TypingCtx} : Reads S (fun _ => .bot) (KicsLean.NonDet.fail : N.L) :=
+  fun σ _ u => by
+    constructor
+    · intro i
+      exact nomatch (show KicsLean.Sem.map N.L.ofVal .fail = .value u from i)
+    · intro h
+      exact absurd ((Faithful.total u).le_eq h) (Faithful.total u).ne_bot
+
 /-- A tracked term reads its value. -/
 theorem Reads.ofTracks {Γ : Ctx} {S : TypingCtx} {E : Valuation → Env Γ} {g : Env Γ → Val .nat}
     {t : N.L} (h : Tracks (β := N) S E g t) {f : Valuation → Val .nat} (hf : ∀ σ, f σ = g (E σ)) :

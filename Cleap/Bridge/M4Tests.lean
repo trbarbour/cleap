@@ -149,7 +149,7 @@ example : ¬ ∃ v : Nat, selGraph plusLo.sel plusLo.body (.ofNat 4, .ofNat 2, (
   atom!(y ≤ hi) &> atom!(lo ≤ y) &> Cleap.Std.add y lo
 
 /--
-info: #logic_graph Cleap.Bridge.M4Tests.plusLoR: public inputs lo : N, hi : N (in this order); private unknowns: y
+info: #logic_graph Cleap.Bridge.M4Tests.plusLoR: public inputs lo : N, hi : N (in this order); private bindings: free y
 observation: the result, of type N
 plusLoR.graph: the graph, relating each public input to the results it admits
 plusLoR.graph_iff: at the input lo, hi, the number v is in the graph exactly when lo ≤ v ∧ v - lo ≤ hi ∧ lo ≤ v - lo (on numbers: the result is the private unknown plus the public lo, removed by the offset law, the shift law at a public lo; the lower bound lo ≤ v is part of the graph)
@@ -260,7 +260,7 @@ error: source%: the recursive call must be on the predecessor, with the other pa
   atom!(y ≤ hi) &> ((atom!(lo ≤ y) &> y) <|> (atom!(y ≤ lo) &> lo))
 
 /--
-info: #logic_graph Cleap.Bridge.M4Tests.maxLo: public inputs lo : N, hi : N (in this order); private unknowns: y
+info: #logic_graph Cleap.Bridge.M4Tests.maxLo: public inputs lo : N, hi : N (in this order); private bindings: free y
 observation: the result, of type N
 maxLo.graph: the graph, relating each public input to the results it admits
 Cleap.Bridge.M4Tests.maxLo.graph_iff: not generated: the body is not a guard of atoms over the public input with a result built from it (a result that is not built from the inputs (`choice`)); the claims stay over the source term
@@ -359,7 +359,7 @@ theorem agree_graph : Tm.det addYLo = true ∧ Tm.det addYY = true ∧ Tm.det ad
   let lo : N := free; let hi : N := free; let y : N := free; atom!(lo ≤ y) &> atom!(y ≤ hi) &> addM y lo
 
 /--
-info: #logic_graph Cleap.Bridge.M4Tests.mutLo: public inputs lo : N, hi : N (in this order); private unknowns: y
+info: #logic_graph Cleap.Bridge.M4Tests.mutLo: public inputs lo : N, hi : N (in this order); private bindings: free y
 observation: the result, of type N
 mutLo.graph: the graph, relating each public input to the results it admits
 Cleap.Bridge.M4Tests.mutLo.graph_iff: not generated: the body is not a guard of atoms over the public input with a result built from it (a recursion other than addition (`recNat` whose step is not the successor of the recursive result)); the claims stay over the source term

@@ -30,7 +30,7 @@ namespace Cleap.Bridge.E11Client
 @[logic] def plus : N := let x : N := free; let y : N := free; atom!(y ≤ 2) &> Cleap.Std.add x y
 
 /--
-info: #logic_graph Cleap.Bridge.E11Client.plus: public input x : N; private unknowns: y
+info: #logic_graph Cleap.Bridge.E11Client.plus: public input x : N; private bindings: free y
 observation: the result, of type N
 plus.graph: the graph, relating each public input to the results it admits
 plus.graph_iff: at the input x, the result v is in the graph exactly when ∃ y, y ≤ 2 ∧ v = Val.ofNat (x + y) (the existential form: the private unknown is not the result, so it stays quantified)
