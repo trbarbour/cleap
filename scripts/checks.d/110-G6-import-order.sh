@@ -1,4 +1,4 @@
-# half: b
+# group: a
 . scripts/checks-lib.sh
 
 # 11. Step G6 (doc/TASK-G6.md T1): the graph commands give the same messages whichever of the two
