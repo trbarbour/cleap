@@ -5,7 +5,8 @@
 #     injection options (`cleap.test.*`, Cleap/Meta/Atomic.lean; P16's walk order, Cleap/Meta/Keys.lean) and V14's cancellation mutant
 #     (`logic.pairSource.mutantDropCancelled`, Cleap/Meta/PairEnvEmit.lean) and G12's readers
 #     (`logic.graph.mutantUndefined`, Cleap/Bridge/GraphGen.lean) and G13's (`logic.graph.mutantSplitRead`,
-#     the same module; `logic.graph.mutantUncheckedGuard`, Cleap/Bridge/G13Solve.lean) may be declared and read in
+#     the same module; `logic.graph.mutantUncheckedGuard`, Cleap/Bridge/G13Solve.lean) and G14's failing field
+#     (`logic.pairSource.mutantFailedAsUnknown`, Cleap/Meta/PairEnvEmit.lean) may be declared and read in
 #     library modules; a `set_option`, a `.set` or a raw option name of theirs appears only in the
 #     listed files (and the declaring module may only declare them, or clear `injectFailure` for the
 #     inner work). A guard against accident, not a proof: a client can still set an option, and a
@@ -21,7 +22,7 @@ test_option_settings() {
     local allowed=0 a
     for a in "${test_option_setters[@]}"; do [ "$f" = "$a" ] && allowed=1; done
     [ "$allowed" -eq 1 ] && continue
-    grep -nHE 'set_option[[:space:]]+(cleap\.test\.|logic\.(pairSource|graph)\.mutant)|(cleap\.test\.[A-Za-z]+|mutantDropCancelled|mutantSplitChoiceRoot|mutantUndefined|mutantSplitRead|mutantUncheckedGuard)\.set\b|`(cleap\.test\.|logic\.(pairSource|graph)\.mutant)' "$f" \
+    grep -nHE 'set_option[[:space:]]+(cleap\.test\.|logic\.(pairSource|graph)\.mutant)|(cleap\.test\.[A-Za-z]+|mutantDropCancelled|mutantSplitChoiceRoot|mutantUndefined|mutantSplitRead|mutantUncheckedGuard|mutantFailedAsUnknown)\.set\b|`(cleap\.test\.|logic\.(pairSource|graph)\.mutant)' "$f" \
       | grep -vE '^[^:]+:[0-9]+:[[:space:]]*--' || true
   done
 }

@@ -2215,22 +2215,24 @@ def runSound (q : Name) : TermElabM Report := do
       addGenThm soundCmd (q ++ `snd) sndTy val
       pure m!"{q ++ `snd}: derived from {q ++ `sndAt} by the `let` rule (snd_of_openN)"
   let id (n : Name) : Ident := mkCIdent (q ++ n)
+  -- Step G14.2 (Y4): the program, also for a query without a supply.
+  let P ← claimProgram q
   addGenClaim soundCmd (q ++ `graphSound)
     (← `(KicsLean.Graph.GraphSound $(id `graph)
-      (Cleap.Bridge.Graph.CandRep $(id `ctx) $(id `L) Cleap.Bridge.scalarView)))
+      (Cleap.Bridge.Graph.CandRep $(id `ctx) $P Cleap.Bridge.scalarView)))
     (← `(Cleap.Bridge.Graph.graphSound_of_sndAtN $(id `good) $(id `typed) $(id `sndAt)))
   if st.pubs.length == 1 then
     addGenClaim soundCmd (q ++ `soundAt)
       (← `(∀ (x : Nat) (σ : KicsLean.Valuation) (v : Cleap.Source.Val .nat),
         Cleap.Bridge.PVal.gval (σ (.prog $(id `pub))) = Cleap.Source.Val.ofNat x →
-        Cleap.Bridge.Graph.CandRep $(id `ctx) $(id `L) Cleap.Bridge.scalarView σ v →
+        Cleap.Bridge.Graph.CandRep $(id `ctx) $P Cleap.Bridge.scalarView σ v →
         Cleap.Bridge.Graph.numGraph $(id `body) x v))
       (← `(fun x _ _ hx hr => Cleap.Bridge.Graph.soundAtN $(id `graphSound) (xs := (x, ()))
         ⟨hx, trivial⟩ hr))
   else
     let xs ← binderIdents q st.pubs
     let hs ← st.pubs.mapM fun _ => do pure (mkIdent (← mkFreshUserName `h))
-    let mut prem : Term ← `(Cleap.Bridge.Graph.CandRep $(id `ctx) $(id `L) Cleap.Bridge.scalarView σ v →
+    let mut prem : Term ← `(Cleap.Bridge.Graph.CandRep $(id `ctx) $P Cleap.Bridge.scalarView σ v →
       Cleap.Bridge.Graph.selGraph $(id `sel) $(id `body) $(← envTuple xs) v)
     for (pb, x) in (st.pubs.zip xs).reverse do
       prem ← `(Cleap.Bridge.PVal.gval (σ (.prog $(quote pb.root))) = Cleap.Source.Val.ofNat $x → $prem)
@@ -2385,6 +2387,8 @@ def runCovers (q : Name) (sched? : Option Name) : TermElabM Report := do
       pure m!"{q ++ `cmpF}: derived from {q ++ `cmpAt} by the `let` rule (cmpF_of_openN; each \
         public value completed at its own root)"
   let id (n : Name) : Ident := mkCIdent (q ++ n)
+  -- Step G14.2 (Y4): the program, also for a query without a supply.
+  let P ← claimProgram q
   let hS ← natOnlyTerm q
   let (gcVal, routeLine) ← match route with
     | .inl hP => pure (← `(Cleap.Bridge.Graph.graphCovers_of_cmpAtN $(mkCIdent hR) $(mkCIdent hP)
@@ -2398,14 +2402,14 @@ def runCovers (q : Name) (sched? : Option Name) : TermElabM Report := do
   addGenClaim coversCmd gcName
     (← `(KicsLean.Graph.GraphCovers
       (Cleap.Bridge.Graph.Dom $(id `ctx) (Cleap.Bridge.Graph.ifaceN $(id `pubs))) $(id `graph)
-      (Cleap.Bridge.Graph.LateRep $(id `ctx) $(mkCIdent sched) $(id `L) Cleap.Bridge.scalarView)))
+      (Cleap.Bridge.Graph.LateRep $(id `ctx) $(mkCIdent sched) $P Cleap.Bridge.scalarView)))
     gcVal
   if st.pubs.length == 1 then
     addGenClaim coversCmd caName
       (← `(∀ (x : Nat) (v : Cleap.Source.Val .nat), Cleap.Bridge.Graph.numGraph $(id `body) x v →
         ∃ σ, Cleap.Bridge.Graph.Dom $(id `ctx) (Cleap.Bridge.Graph.iface $(id `pub)) σ ∧
           σ (.prog $(id `pub)) = KicsLean.num x ∧
-          Cleap.Bridge.Graph.LateRep $(id `ctx) $(mkCIdent sched) $(id `L) Cleap.Bridge.scalarView σ v))
+          Cleap.Bridge.Graph.LateRep $(id `ctx) $(mkCIdent sched) $P Cleap.Bridge.scalarView σ v))
       (← `(fun x _ hg =>
         Exists.elim (Cleap.Bridge.Graph.coversAtN $(id `pubsNodup) $(id `pubsTyped)
           $(mkCIdent gcName) (x, ()) hg)
@@ -2415,12 +2419,12 @@ def runCovers (q : Name) (sched? : Option Name) : TermElabM Report := do
     addGenClaim coversCmd caName
       (← `(∀ (v : Cleap.Source.Val .nat), Cleap.Bridge.Graph.selGraph $(id `sel) $(id `body) () v →
         ∃ σ, Cleap.Bridge.Graph.Dom $(id `ctx) (Cleap.Bridge.Graph.ifaceN $(id `pubs)) σ ∧
-          Cleap.Bridge.Graph.LateRep $(id `ctx) $(mkCIdent sched) $(id `L) Cleap.Bridge.scalarView σ v))
+          Cleap.Bridge.Graph.LateRep $(id `ctx) $(mkCIdent sched) $P Cleap.Bridge.scalarView σ v))
       (← `(fun _ hg => Exists.elim (Cleap.Bridge.Graph.coversAtN $(id `pubsNodup) $(id `pubsTyped)
         $(mkCIdent gcName) () hg) (fun σ h => ⟨σ, h.1, h.2.2⟩)))
   else
     let xs ← binderIdents q st.pubs
-    let mut concl : Term ← `(Cleap.Bridge.Graph.LateRep $(id `ctx) $(mkCIdent sched) $(id `L)
+    let mut concl : Term ← `(Cleap.Bridge.Graph.LateRep $(id `ctx) $(mkCIdent sched) $P
       Cleap.Bridge.scalarView σ v)
     for (pb, x) in (st.pubs.zip xs).reverse do
       concl ← `(σ (.prog $(quote pb.root)) = KicsLean.num $x ∧ $concl)
@@ -2478,10 +2482,13 @@ syntax (name := logicGraphSound) "#logic_graph_sound " ident : command
 /-- `#logic_graph_covers q [at sch]`: the graph's coverage at a schedule (G2.3, G3.5). -/
 syntax (name := logicGraphCovers) "#logic_graph_covers " ident (" at " ident)? : command
 
-/-- Runs one request atomically: a refusal restores the environment and the messages. -/
-def atomically (act : TermElabM Report) : Command.CommandElabM Unit :=
+/-- Runs one request atomically: a refusal restores the environment and the messages. `pre` runs first,
+in the same request (step G14.2: the evidence of a query without a supply). -/
+def atomically (act : TermElabM Report) (pre : Command.CommandElabM Unit := pure ()) :
+    Command.CommandElabM Unit :=
   -- The shared wrapper (doc/TASK-E8.md H1).
   Cleap.Meta.Atomic.atomically do
+    pre
     let r ← Command.liftTermElabM act
     -- U1.3: the short report unless `cleap.messages.long` is set.
     logInfo (if ← Cleap.Meta.Messages.long then r.long else r.short)

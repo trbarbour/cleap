@@ -150,15 +150,15 @@ theorem t3_diag (w : (N × N) × (N × N)) (h : answersA t3.ctx t3.L w) : w.1 = 
   cases h₂; rfl
 
 /--
-error: #logic_pair_source: a pair below a choice (the program chooses before the pair)
+error: #logic_pair_source: a pair below a choice (the choice comes before the pair)
 -/
 #guard_msgs in #logic_pair_source Cleap.Bridge.P11Alias.m6
 /--
-error: #logic_pair_source: a pair below a choice (the program chooses before the pair)
+error: #logic_pair_source: a pair below a choice (the choice comes before the pair)
 -/
 #guard_msgs in #logic_pair_source Cleap.Bridge.P11Alias.m7
 /--
-error: #logic_pair_source: a pair below a choice (the program chooses before the pair)
+error: #logic_pair_source: a pair below a choice (the choice comes before the pair)
 -/
 #guard_msgs in #logic_pair_source Cleap.Bridge.P11Alias.m8
 

@@ -515,7 +515,7 @@ refusal of an atom operand bound by a choice (`jointParts`) is the second line o
   let p : N × N := free; let y : N := free; let z : N := y <|> N.succ y; atom!(p.1 ≤ z) &> (y, y)
 
 /--
-error: #logic_pair_source: a pair below a choice (the program chooses before the pair)
+error: #logic_pair_source: a pair below a choice (the choice comes before the pair)
 -/
 #guard_msgs in
 #logic_pair_source atomChoice

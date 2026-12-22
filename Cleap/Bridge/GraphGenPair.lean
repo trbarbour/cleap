@@ -655,6 +655,8 @@ def runSoundJoint (q : Name) (m : Nat) : TermElabM Report := do
   let missing := ([`good, `typed].map (q ++ ·)).filter (!(← getEnv).contains ·)
   unless missing.isEmpty do refuseG soundCmd m!"missing {missing}: the query's generated evidence{← ownerHint q}"
   let id (n : Name) : Ident := mkCIdent (q ++ n)
+  -- Step G14.2 (Y4): the program, also for a query without a supply.
+  let P ← claimProgram q
   let gsPf ← match jp.guard? with
     -- Step G11.1 (Y1): no guard, for any private bindings (none included).
     | none => `(Cleap.Bridge.Graph.graphSound_of_tele $(id `envReads) $(← teleTerm privs) $(id `good)
@@ -674,12 +676,12 @@ def runSoundJoint (q : Name) (m : Nat) : TermElabM Report := do
         | _ => refuseG soundCmd m!"internal: {privs.length} private binders on the joint route"
   addGenClaim soundCmd (q ++ `graphSound)
     (← `(KicsLean.Graph.GraphSound $(id `graph)
-      (Cleap.Bridge.Graph.CandRep $(id `ctx) $(id `L) Cleap.Bridge.scalarView)))
+      (Cleap.Bridge.Graph.CandRep $(id `ctx) $P Cleap.Bridge.scalarView)))
     gsPf
   let (vars, eqs, u, _) ← userPieces pubs named
   let σI := mkIdent `σ
   let vI := mkIdent `v
-  let mut stmt ← `(Cleap.Bridge.Graph.CandRep $(id `ctx) $(id `L) Cleap.Bridge.scalarView $σI $vI →
+  let mut stmt ← `(Cleap.Bridge.Graph.CandRep $(id `ctx) $P Cleap.Bridge.scalarView $σI $vI →
       Cleap.Bridge.Graph.selGraph $(id `sel) $(id `body) $u $vI)
   for eq in eqs.reverse do stmt ← `($eq → $stmt)
   stmt ← `(∀ ($vars* : Nat) ($σI : KicsLean.Valuation) $vI:ident, $stmt)
@@ -699,7 +701,7 @@ def runSoundJoint (q : Name) (m : Nat) : TermElabM Report := do
   if closed then
     let (src, _) ← Cleap.Bridge.Extract.ofDeclWith q
     addGenClaim soundCmd (q ++ `soundOfGraph)
-      (← `(Cleap.Bridge.SourceSound $(id `ctx) $(← Lean.Elab.Term.exprToSyntax src) Cleap.Bridge.scalarView $(id `L)))
+      (← `(Cleap.Bridge.SourceSound $(id `ctx) $(← Lean.Elab.Term.exprToSyntax src) Cleap.Bridge.scalarView $P))
       (← `(Cleap.Bridge.Graph.sourceSound_of_graphSound_real $(jp.real) $(id `envReads) $(id `graphSound)))
   let sgText ← declText (q ++ `soundOfGraph)
   let (closedSrc, closedWhy) := closedText jp privs.isEmpty
@@ -739,6 +741,8 @@ def runCoversJoint (q : Name) (m : Nat) (sched? : Option Name) : TermElabM Repor
         leaf (`@[logic_schedule_fact]`), and the program posts an atom: coverage is refused; the \
         graph and its soundness do not need it"
   let id (n : Name) : Ident := mkCIdent (q ++ n)
+  -- Step G14.2 (Y4): the program, also for a query without a supply.
+  let P ← claimProgram q
   let schS := mkCIdent sched
   let gcPf ← match jp.guard? with
     -- Step G11.1 (Y1): no guard, for any private bindings (none included).
@@ -781,7 +785,7 @@ def runCoversJoint (q : Name) (m : Nat) (sched? : Option Name) : TermElabM Repor
     addGenClaim coversCmd gcName
       (← `(KicsLean.Graph.GraphCovers
         (Cleap.Bridge.Graph.Dom $(id `ctx) $(id `iface)) $(id `graph)
-        (Cleap.Bridge.Graph.LateRep $(id `ctx) $schS $(id `L) Cleap.Bridge.scalarView)))
+        (Cleap.Bridge.Graph.LateRep $(id `ctx) $schS $P Cleap.Bridge.scalarView)))
       gcPf
   catch
     | .error ref msg => throw (.error ref
@@ -790,7 +794,7 @@ def runCoversJoint (q : Name) (m : Nat) (sched? : Option Name) : TermElabM Repor
   let (vars, eqs, u, tots) ← userPieces pubs named
   let vI := mkIdent `v
   let σI := mkIdent `σ
-  let mut concl ← `(Cleap.Bridge.Graph.LateRep $(id `ctx) $schS $(id `L) Cleap.Bridge.scalarView $σI $vI)
+  let mut concl ← `(Cleap.Bridge.Graph.LateRep $(id `ctx) $schS $P Cleap.Bridge.scalarView $σI $vI)
   for eq in eqs.reverse do concl ← `($eq ∧ $concl)
   let stmt ← `(∀ ($vars* : Nat) $vI:ident, Cleap.Bridge.Graph.selGraph $(id `sel) $(id `body) $u $vI →
       ∃ $σI:ident, Cleap.Bridge.Graph.Dom $(id `ctx) $(id `iface) $σI ∧ $concl)
@@ -829,7 +833,7 @@ def runCoversJoint (q : Name) (m : Nat) (sched? : Option Name) : TermElabM Repor
   if closed then
     let (src, _) ← Cleap.Bridge.Extract.ofDeclWith q
     addGenClaim coversCmd cgName
-      (← `(Cleap.Bridge.Covered $(id `ctx) $schS $(← Lean.Elab.Term.exprToSyntax src) Cleap.Bridge.scalarView $(id `L)))
+      (← `(Cleap.Bridge.Covered $(id `ctx) $schS $(← Lean.Elab.Term.exprToSyntax src) Cleap.Bridge.scalarView $P))
       (← `(Cleap.Bridge.Graph.covered_of_graphCovers_real $(jp.real) (by decide) (by decide)
         $(id `envReads) $(mkCIdent gcName)))
   let cgText ← declText cgName
@@ -1002,8 +1006,8 @@ def elabLogicGraphSound : Command.CommandElab := fun stx => do
   let q ← Command.liftTermElabM (queryOf stx[1])
   match ← Command.liftTermElabM (routeOf? q) with
   | some .pair => atomically (runSoundPair q)
-  | some (.joint m _) => atomically (runSoundJoint q m)
-  | some .numbers | none => atomically (runSound q)
+  | some (.joint m _) => atomically (runSoundJoint q m) (discard <| emitNoSupplyEvidence q)
+  | some .numbers | none => atomically (runSound q) (discard <| emitNoSupplyEvidence q)
 
 /-- `#logic_graph_covers q [at sch]`, on the route of `q`'s graph. -/
 @[command_elab Cleap.Bridge.GraphGen.logicGraphCovers]
@@ -1016,7 +1020,7 @@ def elabLogicGraphCovers : Command.CommandElab := fun stx => do
       pure (some n)
   match ← Command.liftTermElabM (routeOf? q) with
   | some .pair => atomically (runCoversPair q sched?)
-  | some (.joint m _) => atomically (runCoversJoint q m sched?)
-  | some .numbers | none => atomically (runCovers q sched?)
+  | some (.joint m _) => atomically (runCoversJoint q m sched?) (discard <| emitNoSupplyEvidence q)
+  | some .numbers | none => atomically (runCovers q sched?) (discard <| emitNoSupplyEvidence q)
 
 end Cleap.Bridge.GraphGenPair
