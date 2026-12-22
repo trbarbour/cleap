@@ -1010,7 +1010,9 @@ def emitNoAtom (q : Name) : Elab.TermElabM Unit := do
 /-- **The registered joint source theorem of `q`** (B8.1; C1, C2 of doc/TASK-B8.md), if any. The
 registration is a lookup: the statement it must have is rebuilt from the query and compared with
 the registered theorem's by definitional equality; a mismatch is a refusal naming the parts that
-differ (`Cleap.Meta.sourceDiffLine`). A binding `source` (`SourceLevel`) is not this route. -/
+differ (`Cleap.Meta.sourceDiffLine`). A binding `source` (`SourceLevel`) is not this route, unless
+`#logic_pair_source` generated its joint statement `q.sourceA` beside it (step G11.1: a query without
+a guard whose bindings only the joint readers read); that statement is checked in the same way. -/
 def jointSource? (q : Name) : Elab.TermElabM (Option Name) := do
   let key := Cleap.Meta.Capability.source.key q
   let some thm := Cleap.Meta.slotFind (← getEnv) key | return none
@@ -1019,7 +1021,18 @@ def jointSource? (q : Name) : Elab.TermElabM (Option Name) := do
   let ty := (← getConstInfo thm).type
   -- Through reducible wrappers (a proposition `abbrev`), as registration's `isDefEq` sees it.
   let tyR ← whnfR ty
-  unless tyR.consumeMData.isAppOf `Cleap.Bridge.SourceLevelA do return none
+  unless tyR.consumeMData.isAppOf `Cleap.Bridge.SourceLevelA do
+    let thmA := q ++ `sourceA
+    unless tyR.consumeMData.isAppOfArity `Cleap.Bridge.SourceLevel 8 && (← getEnv).contains thmA &&
+        Cleap.Meta.findIn Cleap.Meta.declOriginExt (← getEnv) thmA ==
+          some (.mkSimple "#logic_pair_source") do return none
+    let args := tyR.consumeMData.getAppArgs
+    let want ← mkAppOptM `Cleap.Bridge.SourceLevelA
+      #[none, none, none, none, args[4]!, args[5]!, args[6]!, args[7]!]
+    let tyA := (← getConstInfo thmA).type
+    unless ← isDefEq tyA want do
+      throwError m!"#logic_derive_claims: `{thmA}` is not the joint statement of the registered source theorem `{thm}` of `{q}`: expected{indentExpr want}\nIt states{indentExpr tyA}\nNothing is added."
+    return some thmA
   let some P ← Cleap.Meta.programOf q
     | throwError m!"#logic_derive_claims: `{q}` has parameters, so its registered source theorem `{thm}` can't be checked against a program"
   let (want, _) ← Cleap.Meta.statementOf .source q P
