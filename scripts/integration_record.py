@@ -16,6 +16,8 @@ events, so the two never compute a time twice. **The record is a clock and never
 - `Blocked`, `Unblocked`, `Overtaken` (K3): what kept a ready change from being next.
 - `Planned`, `PlanEnded` (step I12, L10): the change must wait for another one, noted when the integrator registers it,
   ready or not; and when that other one was closed. The time spent so is not time in the queue.
+- `LookThrown`, `AnswerLost` (step I13, Q1, Q3): the last look before the merge had to be made again, or the answer to the
+  merge request never came.
 - `Shadow` (K6, K7): a trial build of this change on top of the front one, which decides nothing.
 
 Usage: scripts/integration_record.py --self-test
@@ -106,6 +108,19 @@ class PlanEnded:
 
 
 @dataclass(frozen=True)
+class LookThrown:
+    at: datetime
+    why: str
+    paused_s: int              # how long reads of that look waited for GitHub
+
+
+@dataclass(frozen=True)
+class AnswerLost:
+    at: datetime
+    found: str                 # what the pull request then showed
+
+
+@dataclass(frozen=True)
 class Shadow:
     at: datetime
     front: int
@@ -116,7 +131,8 @@ class Shadow:
     branch: str
 
 
-Event = Ready | Selected | MainWait | Refreshed | Landed | Blocked | Unblocked | Overtaken | Planned | PlanEnded | Shadow
+Event = Ready | Selected | MainWait | Refreshed | Landed | Blocked | Unblocked | Overtaken | Planned | PlanEnded \
+    | LookThrown | AnswerLost | Shadow
 EVENTS: Final[Mapping[str, type[Event]]] = {c.__name__: c for c in typing.get_args(Event)}
 
 
@@ -195,6 +211,10 @@ def render(events: Sequence[Event]) -> str:
             said.append(f"to wait for {e.on}, planned {stamp(e.at)}")
         elif isinstance(e, PlanEnded):
             said.append(f"{e.on} closed {stamp(e.at)}")
+        elif isinstance(e, LookThrown):
+            said.append(f"last look made again {stamp(e.at)}")
+        elif isinstance(e, AnswerLost):
+            said.append(f"no answer to the merge request {stamp(e.at)}")
         elif isinstance(e, Landed):
             said.append(f"landed {stamp(e.at)}")
     return (f"{MARK}\n{data}\n-->\nIntegration record, kept by `scripts/integrate.py` (`doc/CHECKS.md`, rule 5): "
@@ -460,6 +480,7 @@ def self_test() -> int:
                                  Selected(T("10:08"), "m", "h"), MainWait(T("10:08"), T("10:09")),
                                  Refreshed(T("10:09"), "m", "h2", "clean"), Landed(T("10:40"), "z"),
                                  Planned(T("09:50"), 5), PlanEnded(T("10:12"), 5),
+                                 LookThrown(T("10:30"), "a read had to pause", 35), AnswerLost(T("10:31"), "not merged"),
                                  Shadow(T("10:20"), 1, "f", "n", "c", "t", "shadow/1-2"))
     assert {type(e) for e in events} == set(typing.get_args(Event)), "the self-test must cover every event"
     body = render(events)
