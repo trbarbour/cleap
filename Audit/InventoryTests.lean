@@ -80,6 +80,9 @@ def sorted (l : List Entry) : Bool :=
 #guard sorted runtimeModules && sorted sourceModules && sorted generatorModules &&
   sorted bridgeModules && sorted exampleModules && sorted fixtureModules && sorted separateModules
 
+-- Every step-test module is an example module (step P18.3).
+#guard stepTestModules.all fun m => exampleModules.any (·.1 == m)
+
 /-! ## The examples' entry files (step I10.3, K5 of doc/TASK-I10.md) -/
 
 /-- An entry file read as expected, or the message that refuses it. -/

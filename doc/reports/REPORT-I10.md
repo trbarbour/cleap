@@ -112,4 +112,4 @@ One landing of the 43 that I9 replayed. **Recommendation: drop it.** Revisit if 
 - K5 asks that an entry conflict with nothing. It does; the generated list compiled into two executables still conflicts, as K6 expects of generated files.
 - `scripts/test-option-setters/` and the balance of the halves go beyond K4's letter and are small.
 - `merge-log.py` now refuses a list that isn't in landing order: such a list failed an assertion.
-- A logged pair (K10) is judged on the tree that holds both changes, built locally, since one change can add an import of what the other touches. That takes about 15 seconds for each other open change, before the selected one is looked at.
+- A logged pair (K10) is judged on the tree that holds both changes, built locally, since one change can add an import of what the other touches. That takes about 15 seconds for each other open change. PR 302 moved it to the queue's first wait, after four landings had each waited up to a minute for it.

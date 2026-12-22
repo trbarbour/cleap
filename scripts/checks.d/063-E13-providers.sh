@@ -1,4 +1,4 @@
-# half: b
+# half: a
 . scripts/checks-lib.sh
 
 # E13 T2 (doc/TASK-E13.md S3): the whole-tree check refuses competing providers of a derived lemma,
