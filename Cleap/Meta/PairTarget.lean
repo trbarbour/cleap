@@ -995,6 +995,30 @@ where
     | .mdata _ x | .proj _ _ x => go x
     | _ => return none
 
+/-- **A checker of the exception to refusal G3 (step V24.4, S7)**: for a level, `none` when the obligation
+that G3 protects is proved for it as it is now, or why not. A module that decides on a class installs one
+when it is loaded. Until then there is none, and every refusal stands. -/
+initialize g3CheckerHook : IO.Ref (Option (Name → MetaM (Option MessageData))) ← IO.mkRef none
+
+/-- Installs the checker. A second one is an error: one procedure decides. -/
+def installG3Checker (check : Name → MetaM (Option MessageData)) : IO Unit := do
+  if (← g3CheckerHook.get).isSome then throw <| IO.userError "a checker of refusal G3 is installed already"
+  g3CheckerHook.set (some check)
+
+/-- Runs `x` with no exception to refusal G3. The comparisons of steps V18, V20 and V22 ask what the
+checks say by themselves: their answers are the reason for the exception, so they can't rest on it. -/
+def withoutG3Exception {α : Type} (x : MetaM α) : MetaM α := do
+  let check? ← g3CheckerHook.get
+  g3CheckerHook.set none
+  try x finally g3CheckerHook.set check?
+
+/-- **Whether level `G` is excepted from refusal G3**: `none` if it is. Otherwise what a refusal adds: why
+the exception is withheld, or nothing where no checker is loaded. A checker that fails withholds it. -/
+def g3Withheld? (G : Name) : MetaM (Option MessageData) := do
+  let some check ← g3CheckerHook.get | return some m!""
+  let why? ← try withoutModifyingEnv (check G) catch e => pure (some e.toMessageData)
+  return why?.map fun why => m!"\nThe exception to this refusal is withheld: {why}"
+
 /-- **Step V13 G3: identity before inlining.** The supply of the first two recursive calls `G … (site
 j s) …` that are two occurrences in `G`'s unfolding equation `G.eq_def`, the body before the
 equation lemmas inline a `let`/`have`: there a call bound once is one occurrence however often its
@@ -1006,6 +1030,10 @@ alias such as `let j := 0`) is refused: the comparison needs every site's positi
 So is a recursive call outside the positions `recCallFault` allows (a data position, a function
 handed to a modelled consumer, or the whole value of a binding).
 
+**The exception (step V24.4).** Both answers of G3 (a call in a position that isn't allowed, two calls at
+one site) are withdrawn for a level that a checker has proved to be safe (`g3Withheld?`). Nothing else is:
+the sites have to be literal all the same.
+
 `place` is where `G` takes its supply. It is `G`'s own (`supplyPlace`) except in tests, which try a
 wrong one (step V24.1, T2). -/
 def sharedRecSupplyAt (place : SupplyPlace) (G : Name) : MetaM (Option MessageData) := do
@@ -1014,8 +1042,9 @@ def sharedRecSupplyAt (place : SupplyPlace) (G : Name) : MetaM (Option MessageDa
     let some (_, _, r) := b.eq? | refuse m!"`{eqDef}` is not an equation"
     let arity := (← getConstInfo G).type.getForallBinderNames.length
     if let some why ← recCallFault G arity (zetaSupplies r) then
-      refuse m!"`{G}` has {why}: inlining may copy it, so one occurrence in `{G}.eq_def` would \
-        stand for several calls; refused (step V13 G3)"
+      if let some withheld ← g3Withheld? G then
+        refuse m!"`{G}` has {why}: inlining may copy it, so one occurrence in `{G}.eq_def` would \
+          stand for several calls; refused (step V13 G3){withheld}"
     let sups := (← recCallSupplies G place (zetaSupplies r)).filter (·.isAppOfArity ``Cleap.Supply.site 2)
     let mut seen : Array (Nat × Expr) := #[]
     for e in sups do
@@ -1029,7 +1058,7 @@ def sharedRecSupplyAt (place : SupplyPlace) (G : Name) : MetaM (Option MessageDa
         not a literal site of the level's supply in `{G}.eq_def`: its identity cannot be determined \
         before inlining, so the call is refused (step V13 G3)"
       if seen.contains (d, base) then
-        return some m!"site {d} s"
+        if (← g3Withheld? G).isSome then return some m!"site {d} s"
       seen := seen.push (d, base)
     return none
 
@@ -2108,7 +2137,9 @@ def validateDecl (D : Name) : MetaM Verdict := do
 def productionVerdict (G : Name) : MetaM Verdict := do
   try
     match ← sharedRecSupply G with
-    | some sup => return .refuse (← (m!"two independent recursive calls at one supply `{sup}`").toString)
+    | some sup =>
+      return .refuse (← (m!"two independent recursive calls at one supply `{sup}`\
+        {(← g3Withheld? G).getD m!""}").toString)
     | none => return .accept
   catch e => return .refuse (← e.toMessageData.toString)
 
@@ -2225,7 +2256,7 @@ def recToRefS (L : Name) : MetaM Name := do
     if let some sup ← sharedRecSupply G then
       refuse m!"`{G}` makes two independent recursive calls at one supply `{sup}` (two \
         occurrences in `{G}.eq_def`, before inlining): a shared call is bound once, independent \
-        calls need their own supplies (step V13 G3)"
+        calls need their own supplies (step V13 G3){(← g3Withheld? G).getD m!""}"
     let s0 ← mkAppM ``Cleap.Supply.site #[toExpr (0 : Nat), xs[2]!]
     let rec_ := mkAppN Gc #[xs[0]!, xs[1]!, s0, xs[3]!, xs[4]!]
     let r' ← kabstract r rec_

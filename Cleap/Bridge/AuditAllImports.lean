@@ -298,8 +298,10 @@ import Cleap.Bridge.V23Rec
 import Cleap.Bridge.V23Source
 import Cleap.Bridge.V23Term
 import Cleap.Bridge.V23Tests
+import Cleap.Bridge.V24Checker
 import Cleap.Bridge.V24Decide
 import Cleap.Bridge.V24Evidence
+import Cleap.Bridge.V24Exception
 import Cleap.Bridge.V24List
 import Cleap.Bridge.V24Supply
 import Cleap.Bridge.V2Regressions

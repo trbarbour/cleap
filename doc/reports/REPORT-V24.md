@@ -1,6 +1,6 @@
 # Report: step V24 (the readers behind the exception for `List.filter`, and the exception)
 
-22 December 2026 · `doc/TASK-V24.md` · Parts V24.1, V24.2 and V24.3 done. V24.4 has a pull request of its own.
+22 December 2026 · `doc/TASK-V24.md` · All four parts done.
 
 ## 1. The supply's place (V24.1)
 
@@ -37,9 +37,27 @@ The lifter's record and step V22's reading are now made into lists of one type, 
 
 The last was the only test that the decision needed: `List.L` was derived there. That edit of `Cleap/Tests/Basic.lean` is outside the brief's list of files, and S6 can't be met without it. The new home is not the library: step E3 kept `List` out of it until a library module uses it. No statement, message or generated name changed.
 
-**T4.** The import check goes into the list of prohibitions that step I14 introduces (its E3), once that is in.
+**T4.** `scripts/import-bounds.txt` (step I14, E3) prohibits the checker from depending on `Cleap/Tests/Basic.lean`, step V20's fixtures, step V23's units, and the modules of commands. With the old import put back in `V20Filter`, the check fails and prints the path.
 
-## 4. For a rule for recursion over a list
+## 4. The exception (V24.4)
+
+Before production refuses by G3, it asks a checker, if one is installed (`PairGen.g3CheckerHook`). `Cleap/Bridge/V24Checker.lean` installs one when it is imported: `noException?`, which runs `decideUnit` again on the unit as it is and requires `u.occObl` to be a registered theorem of the obligation on that unit's own term and table. Where it holds, G3's two answers are withdrawn: a call in a position that isn't allowed, and two calls at one site. Every other check still runs. A second checker is an error.
+
+**T5** (`Cleap/Bridge/V24Exception.lean`).
+
+- **Granted:** `List.filter` and three more units of its class.
+- **Refused, with the reason why the exception is withheld:** an arm that can't be read; another table under the unit's name; another unit's evidence; no evidence; a level that is no lifted unit; a checker that fails. Without a checker, the refusal reads as before.
+- **Another check still refuses:** a level that fails G3 and has a computed site is refused for the site, even by a checker that grants everything. `List.filter` itself passes G3, and the rule for a recursion refuses its shape, as before.
+
+**The comparisons of steps V18, V20 and V22 don't use the exception** (`PairGen.withoutG3Exception`). They ask what the checks say by themselves, and the exception rests on their answers. So no pin of theirs changed. That takes one line in `Cleap/Bridge/V18Tests.lean`, which the brief doesn't list.
+
+**What it changes today: no client program.** No library module imports the checker, and the shape of a recursion over a list is refused in any case.
+
+**What is trusted.** The checker is code that production calls: a wrong checker could grant an exception. It is one procedure, and its answer rests on a theorem that the kernel checked, on the unit's arm written again from the term and compared with production's, and on the reading of that arm. `doc/BOUNDARY-G3.md` lists the rest.
+
+Not done: the comment in `Cleap/Std/Bool.lean` still says that the lift of `List` is in `Cleap/Tests/Basic.lean`. A comment there rebuilds most of the tree, so it can go with the next change to that file.
+
+## 5. For a rule for recursion over a list
 
 What such a rule can take from this class, and what it lacks:
 

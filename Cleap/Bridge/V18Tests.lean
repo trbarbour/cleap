@@ -573,7 +573,7 @@ def moduleReport (M : Name) : MetaM ModuleReport := do
     | .noRecord _ => pure ()
     if D.getString! == "G" then
       r := { r with levels := r.levels + 1 }
-      let p ← productionVerdict D
+      let p ← Cleap.Meta.PairGen.withoutG3Exception (productionVerdict D)
       let gap := match v, p with
         | .noRecord _, .accept => true
         | _, _ => v.disagrees p
