@@ -1399,6 +1399,101 @@ private def pushLine (lines : Array MessageData) : Option MessageData → Array 
   | some l => lines.push l
   | none => lines
 
+/-! ### Evidence of a program without a supply (step G14.2)
+
+doc/TASK-G14.md Y4. A program that makes no choice, binds no unknown and posts no atom takes no supply:
+its lift is `q.L : Nat → V`. The walks of the root generators cover such a function like any other
+(`q.L.mono`, `q.L.good`, `q.L.keys`); only the step from the function to the query, which instantiates the
+supply at the root, is made there for a lift of fuel and supply alone. Here the same step is made for a
+lift of fuel alone, when claims are asked for. The statements are the ones a query with a supply has, of
+the program `fun n _ => q.L n` (`Cleap.Meta.programOf`), so nothing after this point knows the difference:
+the private context is empty, and discovery has nothing to find. -/
+
+/-- The result type of a query whose lift takes fuel and no supply; `none` for any other declaration. -/
+def noSupplyResult? (q : Name) : MetaM (Option Expr) := do
+  unless (← getEnv).contains (q ++ `L) do return none
+  forallTelescopeReducing (← inferType (← mkConstWithLevelParams (q ++ `L))) fun xs res => do
+    let #[x] := xs | return none
+    unless (← inferType x).isConstOf ``Nat do return none
+    return some (← whnf res)
+
+/-- The evidence `q.fam` of a query without a supply, from the lifted function's own: `none` when the
+family is not one of the three, or what it needs is not there. -/
+def noSupplyUnit? (q : Name) (res : Expr) (fam : Name) :
+    Elab.Command.CommandElabM (Option (Elab.Command.CommandElabM Unit)) := do
+  let env ← getEnv
+  let lift := q ++ `L
+  let li := mkCIdent lift
+  let name := mkIdent (`_root_ ++ q ++ fam)
+  let emit (src : Name) (cmd : Elab.Command.CommandElabM Unit) :
+      Option (Elab.Command.CommandElabM Unit) :=
+    if env.contains src then some do
+      Cleap.Meta.atRoot <| Elab.Command.withScope
+        (fun sc => { sc with opts := Elab.async.set sc.opts false }) cmd
+      Cleap.Meta.recordGeneratedProofs #[q ++ fam]
+      Elab.Command.liftCoreM <| Cleap.Meta.recordDeclOrigin (q ++ fam) deriveCmd
+    else none
+  match fam with
+  | `R =>
+    let resStx ← Elab.Command.liftTermElabM <| withOptions (pp.fullNames.set · true) <|
+      PrettyPrinter.delab res
+    return emit (lift ++ `mono) do
+      Elab.Command.elabCommand (← `(command|
+        def $name:ident : KicsLean.Refining $resStx :=
+          ⟨fun n _ => $li n, fun _ h => $(mkCIdent (lift ++ `mono)) _ _ h⟩))
+  | `good =>
+    let ref (c : Cleap.Meta.Connection) : Elab.Command.CommandElabM Term :=
+      `(fun h => $(mkCIdent (c.ref ++ `good_iff)).2 ($(mkCIdent (c.toRef.getPrefix ++ `toRef_sw)) h))
+    let some pf ← (if Cleap.Meta.isGoodPair env res then do
+        unless env.contains `Cleap.Std.ProdGen.good_of_sw do return none
+        let (some ca, some cb) := (Cleap.Meta.goodConnection? env res.appFn!.appArg!,
+          Cleap.Meta.goodConnection? env res.appArg!) | return none
+        some <$> `($(mkCIdent `Cleap.Std.ProdGen.good_of_sw) $(← ref ca) $(← ref cb)
+          ($(mkCIdent (lift ++ `good)) n []))
+      else do
+        let some c := Cleap.Meta.goodConnection? env res | return none
+        some <$> `(($(mkCIdent (c.toRef.getPrefix ++ `good_untyped)) _).2
+          ($(← ref c) ($(mkCIdent (lift ++ `good)) n [])))) | return none
+    return emit (lift ++ `good) do
+      Elab.Command.elabCommand (← `(command|
+        theorem $name:ident : KicsLean.Capability.GoodAtEveryFuel (fun n _ => $li n) := fun n => $pf))
+  | `keyCons =>
+    let valueOf (ty : Expr) : Option Name :=
+      (Cleap.Meta.keysConnection? env ty).map (·.toRef.getPrefix.getPrefix)
+    let some (T, hp) ← (if Cleap.Meta.isKeysPair env res then do
+        let (some a, some b) := (valueOf res.appFn!.appArg!, valueOf res.appArg!) | return none
+        return some (← `($(mkCIdent a) × $(mkCIdent b)),
+          ← `($(mkCIdent `Cleap.Std.ProdGen.posts_eq) (fun _ _ => rfl) (fun _ _ => rfl)))
+      else do
+        let some a := valueOf res | return none
+        return some ((⟨(mkCIdent a).raw⟩ : Term), ← `(fun _ _ => rfl))) | return none
+    return emit (lift ++ `keys) do
+      Elab.Command.elabCommand (← `(command|
+        theorem $name:ident : ∀ (n : Nat) (σ : KicsLean.Valuation),
+            KicsLean.KeyCons (β := $T) σ ($li n) :=
+          fun n σ => KicsLean.KeyS.keyCons $hp
+            ($(mkCIdent (lift ++ `keys)) n σ (fun _ => none) KicsLean.Region.bot)))
+  | _ => return none
+
+/-- **The evidence families of a query without a supply** (Y4), each emitted as a unit of its own
+(a failure rolls back that family alone) under its name, `q.R`, `q.good`, `q.keyCons`. A family that is there already is left alone.
+Returns the report's lines; empty for a query with a supply. -/
+def emitNoSupplyEvidence (q : Name) : Elab.Command.CommandElabM (Array MessageData) := do
+  let some res ← Elab.Command.liftTermElabM (noSupplyResult? q) | return #[]
+  let mut lines := #[]
+  for fam in [`R, `good, `keyCons] do
+    if (← getEnv).contains (q ++ fam) then continue
+    let some unit ← noSupplyUnit? q res fam | continue
+    lines := lines.push <| match ← Cleap.Meta.Atomic.attempt (q ++ fam) unit with
+      | .ok _ => m!"{q ++ fam}: added (the program takes no supply; from the lifted function's own evidence)"
+      | .error e => m!"{q ++ fam}: absent (the program takes no supply, and the step from the lifted function's own evidence failed and was rolled back, alone: {e})"
+  return lines
+
+/-- The program the claims are about: `q.L`, or `fun n _ => q.L n` for a query without a supply. -/
+def claimProgram (q : Name) : MetaM Term := do
+  let li := mkCIdent (q ++ `L)
+  if (← noSupplyResult? q).isSome then `(fun n _ => $li n) else return li
+
 /-- What resolution finds for coverage (J3, J4, Y9; B7.2). -/
 structure CoverageResolution where
   /-- The evidence families the coverage needs that are not there. -/
@@ -1466,7 +1561,8 @@ def resolveCoverage (q sched : Name) (nm : ClaimNames) (joint? : Option Name) :
           $(id `cmpF) $(id `natOnly) $(id `good) $(id `typed) $(id `keyCons) $(id `legal) $(id `bbranching))
       else pure none
     | none, none, _ => pure none
-  let covStmt ← `(Cleap.Bridge.Covered $(id `ctx) $si (source% $qi) Cleap.Bridge.scalarView $(id `L))
+  let prog ← Elab.Command.liftTermElabM (claimProgram q)
+  let covStmt ← `(Cleap.Bridge.Covered $(id `ctx) $si (source% $qi) Cleap.Bridge.scalarView $prog)
   let covKey := Cleap.Meta.coveredKey q false 0 sched
   let plan ← if (← getEnv).contains nm.covered then
       Elab.Command.liftTermElabM <| resolveClaim q nm.covered (some (.covered, covKey)) false
@@ -1575,7 +1671,8 @@ def deriveClaims (q sched : Name) (stated : Name) : Elab.Command.CommandElabM Un
   let id (n : Name) : Ident := mkCIdent (q ++ n)
   let qi : Ident := mkIdent q
   let si : Ident := mkCIdent sched
-  let mut lines : Array MessageData := #[]
+  let mut lines : Array MessageData ← emitNoSupplyEvidence q
+  let prog ← Elab.Command.liftTermElabM (claimProgram q)
   -- B8.1 (C1, C2): the registered joint source theorem of `q`, if any. The registration is a
   -- lookup: the statement it must have is rebuilt from the query and compared with the registered
   -- theorem's by definitional equality; a mismatch is a refusal naming the parts that differ,
@@ -1602,13 +1699,13 @@ def deriveClaims (q sched : Name) (stated : Name) : Elab.Command.CommandElabM Un
   -- Certification (J4): goodness and typing.
   let certPlan ← Elab.Command.liftTermElabM <| resolveClaim q nm.certified
     (some (.certified, Cleap.Meta.Capability.certified.key q)) ((← has `good) && (← has `typed))
-    (← `(Cleap.Bridge.Certified $(id `ctx) $(id `L)))
+    (← `(Cleap.Bridge.Certified $(id `ctx) $prog))
     (← `(Cleap.Bridge.Certified.of_good_typed $(id `good) $(id `typed)))
   -- Source soundness (J4): the soundness half, goodness and typing.
   let certAvailable := !(certPlan matches .absent _)
   let soundPlan ← Elab.Command.liftTermElabM <| resolveClaim q nm.sound
     (some (.sound, Cleap.Meta.soundKey q false)) (certAvailable && (joint?.isSome || (← has `snd)))
-    (← `(Cleap.Bridge.SourceSound $(id `ctx) (source% $qi) Cleap.Bridge.scalarView $(id `L)))
+    (← `(Cleap.Bridge.SourceSound $(id `ctx) (source% $qi) Cleap.Bridge.scalarView $prog))
     (← match joint? with
       | some thm => `($(mkCIdent `Cleap.Bridge.SourceSound.of_sourceLevelA) $(id `good) $(id `typed) $(mkCIdent thm))
       | none => `(Cleap.Bridge.PairRoute.sourceSound_of_snd $(id `good) $(id `typed) $(id `snd)))
@@ -1616,7 +1713,7 @@ def deriveClaims (q sched : Name) (stated : Name) : Elab.Command.CommandElabM Un
   -- Correctness (Y3): the constructor applied to the proofs just checked.
   let correctPlan ← Elab.Command.liftTermElabM <| resolveClaim q nm.correct none
     (certAvailable && !(soundPlan matches .absent _) && !(cov.plan matches .absent _))
-    (← `(Cleap.Bridge.Correct $(id `ctx) $si (source% $qi) Cleap.Bridge.scalarView $(id `L)))
+    (← `(Cleap.Bridge.Correct $(id `ctx) $si (source% $qi) Cleap.Bridge.scalarView $prog))
     (← `(Cleap.Bridge.Correct.of_claims $(mkCIdent nm.certified) $(mkCIdent nm.sound) $(mkCIdent nm.covered)))
   -- Validation and emission, claim by claim.
   let (l, cert) ← runPlan nm.certified certPlan []

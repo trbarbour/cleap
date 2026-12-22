@@ -143,26 +143,26 @@ set_option guard_msgs.diff false
 /--
 info: | input | result | private bindings | guard | pairing | graph | claims | point |
 |---|---|---|---|---|---|---|---|
-| closed | number | none | no guard | yes | yes | no (1) | yes |
+| closed | number | none | no guard | yes | yes | yes | yes |
 | closed | number | none | guard | yes | yes | yes | yes |
 | closed | number | free | no guard | yes | yes | yes | yes |
 | closed | number | free | guard | yes | yes | yes | yes |
-| closed | number | deterministic | no guard | yes | yes | no (1) | yes |
+| closed | number | deterministic | no guard | yes | yes | yes | yes |
 | closed | number | deterministic | guard | yes | yes | yes | yes |
 | closed | number | choice | no guard | yes | yes | yes | yes |
 | closed | number | choice | guard | yes | yes | yes | yes |
-| closed | number | always failing | no guard | yes | yes | no (1) | yes |
+| closed | number | always failing | no guard | yes | yes | yes | yes |
 | closed | number | always failing | guard | yes | yes | yes | yes |
-| closed | pair | none | no guard | no (2) | no (3) | no (4) | no (5) |
-| closed | pair | none | guard | no (6) | no (6) | no (7) | no (5) |
+| closed | pair | none | no guard | yes | yes | yes | yes |
+| closed | pair | none | guard | no (1) | no (1) | no (2) | no (3) |
 | closed | pair | free | no guard | yes | yes | yes | yes |
 | closed | pair | free | guard | yes | yes | yes | yes |
-| closed | pair | deterministic | no guard | no (8) | no (8) | no (4) | no (5) |
-| closed | pair | deterministic | guard | no (9) | no (9) | no (7) | no (5) |
+| closed | pair | deterministic | no guard | yes | yes | yes | yes |
+| closed | pair | deterministic | guard | yes | yes | yes | yes |
 | closed | pair | choice | no guard | yes | yes | yes | yes |
-| closed | pair | choice | guard | no (10) | no (10) | no (7) | no (5) |
-| closed | pair | always failing | no guard | no (11) | no (12) | no (4) | no (5) |
-| closed | pair | always failing | guard | no (13) | no (13) | no (7) | no (5) |
+| closed | pair | choice | guard | no (4) | no (4) | no (2) | no (3) |
+| closed | pair | always failing | no guard | no (5) | no (5) | no (2) | no (3) |
+| closed | pair | always failing | guard | no (6) | no (6) | no (2) | no (3) |
 | public | number | none | no guard | yes | yes | yes | yes |
 | public | number | none | guard | yes | yes | yes | yes |
 | public | number | free | no guard | yes | yes | yes | yes |
@@ -183,19 +183,12 @@ info: | input | result | private bindings | guard | pairing | graph | claims | p
 | public | pair | choice | guard | yes | yes | yes | yes |
 | public | pair | always failing | no guard | yes | yes | yes | yes |
 | public | pair | always failing | guard | yes | yes | yes | yes |
-(1) certified: missing (the query has no generated goodness and typing); sound: missing (needs certified); covered: missing (the query's generated discovery evidence is missing); correct: missing (needs certified, sound and covered)
-(2) the construct `succ` in a field, outside the closed rule set (var, pair, const, priv, guard)
-(3) the construct `nzero` in the result, outside the joint route (var, pair, proj, failed)
-(4) certified: missing (the query has no generated goodness and typing); sound: missing (needs certified); covered: missing (no completeness half; the query's generated discovery evidence is missing); correct: missing (needs certified, sound and covered)
-(5) no readable graph
-(6) an atom guard whose condition is `atom`, not an atom on a projection
-(7) sound: missing (no source theorem registered as `source`, and no soundness half); covered: missing (no completeness half); correct: missing (needs certified, sound and covered)
-(8) the shared binding 1, whose term is `succ`, is not recognised: the joint route reads `free` bindings, deterministic ones of the form `succ^k y` (step G9.2) and binary choices (step G10.1)
-(9) the shared binding 1, whose term is `succ`, is not recognised beside an atom guard: the joint route reads `free` bindings, deterministic ones of the form `succ^k y` (step G9.2) and binary choices (step G10.1)
-(10) a pair below a choice (the program chooses before the pair)
-(11) a variable whose target is not the hole of a scalar of the table ([Cleap.Bridge.Bit.L …
-(12) a read of the `failed` binding 1 is not recognised (step G9: the joint route reads a `failed` binding only when the body does not use it)
-(13) the program at the root is `Prod.L.fail`, not a pair or a guarded pair
+(1) a guard over no variable has to be evaluated: the atom reads no binding of the query, and the joint route reads an atom on its bindings only
+(2) sound: missing (no source theorem registered as `source`, and no soundness half); covered: missing (no completeness half); correct: missing (needs certified, sound and covered)
+(3) no readable graph
+(4) a pair below a choice (the choice comes before the pair)
+(5) demand on something that fails: a field reads the shared binding 1, which is `failed`, so no pair is a result (a `failed` binding is read only when nothing demands it)
+(6) no pair is left: the program fails before it builds a pair (`Prod.L.fail` at the root)
 -/
 #guard_msgs in
 #logic_claims_table

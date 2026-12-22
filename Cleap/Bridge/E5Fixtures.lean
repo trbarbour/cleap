@@ -5,5 +5,6 @@ import Cleap.Bridge.E5Fixtures.ClosedGraph
 import Cleap.Bridge.E5Fixtures.FixedPoint
 import Cleap.Bridge.E5Fixtures.GraphBindings
 import Cleap.Bridge.E5Fixtures.GraphDecide
+import Cleap.Bridge.E5Fixtures.NoSupply
 import Cleap.Bridge.E5Fixtures.Provider
 import Cleap.Bridge.E5Fixtures.RuleInventory
