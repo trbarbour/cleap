@@ -1,4 +1,4 @@
-# half: b
+# group: a
 . scripts/checks-lib.sh
 
 # 7. Step E6 (doc/TASK-E6.md T1–T3): expected against checked; generated types.
