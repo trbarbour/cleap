@@ -52,7 +52,7 @@ example : source% three =
 info: #logic_graph Cleap.Bridge.A7Tests.skip: public input x : N; private bindings: free y
 observation: the result, of type N
 skip.graph: the graph, relating each public input to the results it admits
-Cleap.Bridge.A7Tests.skip.graph_iff: not generated: the body is not a guard of atoms over the public input with a result built from it (a result that is not built from the inputs (`caseNat`)); the claims stay over the source term
+skip.graph_iff: at the input x, the number v is in the graph exactly when ∃ y, y = 0 ∧ v = x ∨ 1 ≤ y ∧ v = x + 1 (on numbers: nested existentials in binding order, one per private binder: y; step G9.1)
 -/
 #guard_msgs in
 #logic_graph skip public x
@@ -621,7 +621,7 @@ example : source% catchAll =
   match y with | .zero => x | .succ .zero => y | .succ (.succ _) => x
 
 /--
-info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 12 declarations
+info: rollback: command `Cleap.Bridge.GraphGenPair.elabLogicGraph`: the injected kernel failure after its own work left nothing (no declaration, no recovery axiom, no extension entry); the retry under the same names adds 13 declarations
 -/
 #guard_msgs in
 #e8_rollback command Cleap.Bridge.GraphGenPair.elabLogicGraph in

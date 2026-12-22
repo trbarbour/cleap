@@ -552,7 +552,8 @@ added: [Cleap.Bridge.G10Choice.freeOnly.sel,
 #logic_graph freeOnly public p
 
 /--
-error: #logic_graph_decide: the private unknown `y` of `Cleap.Bridge.G10Choice.freeOnly` ranges over all numbers (it is not bounded by a shared choice): no finite case split decides the point
+info: #logic_graph_decide Cleap.Bridge.G10Choice.freeOnly: Cleap.Bridge.G10Choice.freeOnly.x: excluded, from `Cleap.Bridge.G10Choice.freeOnly.graph_iff`: each private unknown is the number that an equation of the graph gives it, and a condition or a field fails there: the second field is 1, and the query gives 0 there at y = 0 (from the first field)
+added: [Cleap.Bridge.G10Choice.freeOnly.x]
 -/
 #guard_msgs in
 #logic_graph_decide freeOnly [0, 0] (.pair (.ofNat 0) (.ofNat 1)) as x

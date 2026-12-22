@@ -1,0 +1,5 @@
+# Step G13 (doc/TASK-G13.md): the laws of a fixed unknown, and the tests of its three parts.
+Cleap/Bridge/G13Fixed.lean
+Cleap/Bridge/G13Graph.lean
+Cleap/Bridge/G13Points.lean
+Cleap/Bridge/G13Source.lean
