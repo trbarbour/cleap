@@ -2,9 +2,11 @@
 """Step I9, L7 (doc/TASK-I9.md): what each landing on `main` rebuilds, on two import graphs.
 
 The rebuild set of a change is the set of modules it touches and every module that imports one of
-them, directly or not: Lake rebuilds exactly these, since a module's trace includes its imports'
-outputs. This script computes it from the import graph alone (no build), for each first-parent commit
-of `main` since a date, twice:
+them, directly or not. **It is an estimate, and an upper bound** (step I15, N4): Lake rebuilds no other
+module, and it rebuilds fewer where an output comes out the same, or where the change stays inside a
+file with a `module` header (scripts/module_experiment.py observes which). Nothing here was observed to
+rebuild. This script computes the set from the import graph alone (no build), for each first-parent
+commit of `main` since a date, twice:
 
 * **before**: on the import graph of the landing's own tree, with the files the landing touched;
 * **after**: on the same graph with step I9's two changes applied, the same landing otherwise.
@@ -19,7 +21,8 @@ of `main` since a date, twice:
 
 Usage: scripts/rebuild-sets.py [--since 2026-12-18] [--after REV] [--landings REV...] [--touch FILE...]
   --touch FILE...: instead of landings, print the rebuild set of touching these files on the
-  graph of --after (the working tree when --after is "WORKTREE").
+  graph of --after (the working tree when --after is "WORKTREE"). The list goes to standard output,
+  where scripts/integrate.py reads it; the word that it is an estimate goes to standard error.
 
 Prints one line per landing (commit, before, after, the touched modules) and a summary: the number of
 modules, the median of each column, and how many landings rebuild at least 250 modules.
@@ -28,11 +31,12 @@ every module.
 """
 import argparse, os, re, statistics, subprocess, sys
 
+import lean_header
+
 ROOT = subprocess.check_output(['git', 'rev-parse', '--show-toplevel'], text=True).strip()
 EXCLUDED = ('.lake/', 'scripts/', '.git/')
 # A change to one of these rebuilds every module.
 CONFIG_FILES = ('lakefile.toml', 'lean-toolchain', 'lake-manifest.json')
-IMPORT = re.compile(r'^\s*import\s+(.+)$')
 DECL = re.compile(r'^(?:@\[[^\]]*\]\s*)?(?:private\s+|protected\s+|noncomputable\s+|partial\s+|unsafe\s+)*'
                   r'(?:def|theorem|abbrev|structure|inductive|instance|elab|syntax|macro|register_option|initialize|class)\s+'
                   r'(?:\(name := ([^)]+)\)\s*)?("[^"]*"|[^\s:({\[]+)')
@@ -101,27 +105,13 @@ def read(rev, path):
     return git('show', f'{rev}:{path}')
 
 
-def header_imports(text):
-    """The modules a file imports: the `import` lines of its header (comments and blank lines skipped)."""
-    out = []
-    in_block = False
-    for line in text.split('\n'):
-        s = line.strip()
-        if in_block:
-            if '-/' in s:
-                in_block = False
-            continue
-        if s.startswith('/-') and not s.startswith('/-!') and not s.startswith('/--'):
-            if '-/' not in s:
-                in_block = True
-            continue
-        if s == '' or s.startswith('--') or s.startswith('module') or s.startswith('prelude'):
-            continue
-        m = IMPORT.match(line)
-        if not m:
-            break
-        out.extend(w for w in m.group(1).split() if w not in ('all', 'public', 'meta'))
-    return out
+def header_imports(text, where):
+    """The modules a file imports, read as Lean reads its header; an import that isn't understood stops the run
+    (step I15, N3: it was taken for the end of the header, and the edges after it were lost)."""
+    try:
+        return lean_header.parse(text).modules()
+    except lean_header.HeaderError as e:
+        sys.exit(f'rebuild-sets: {where}: {e}')
 
 
 IMPORTS = {}
@@ -140,10 +130,10 @@ def graph(rev):
     for p, oid in items:
         m = module_of(p)
         if oid is None:
-            imps = header_imports(read(rev, p))
+            imps = header_imports(read(rev, p), p)
         else:
             if oid not in IMPORTS:
-                IMPORTS[oid] = header_imports(BLOBS.get(oid))
+                IMPORTS[oid] = header_imports(BLOBS.get(oid), f'{p} ({rev})')
             imps = IMPORTS[oid]
         for i in imps:
             if i in mods:
@@ -216,7 +206,7 @@ def importers_of(rev, target):
     """The modules of `rev` whose header imports `target`."""
     out = []
     for p in lean_files(rev):
-        imps = header_imports(read(rev, p)) if rev == 'WORKTREE' else None
+        imps = header_imports(read(rev, p), p) if rev == 'WORKTREE' else None
         if imps is None:
             continue
         if target in imps:
@@ -226,7 +216,7 @@ def importers_of(rev, target):
         BLOBS = BLOBS or Blobs()
         for p, oid in tree(rev).items():
             if oid not in IMPORTS:
-                IMPORTS[oid] = header_imports(BLOBS.get(oid))
+                IMPORTS[oid] = header_imports(BLOBS.get(oid), f'{p} ({rev})')
             if target in IMPORTS[oid]:
                 out.append((module_of(p), IMPORTS[oid]))
     return out
@@ -256,6 +246,7 @@ def main():
     ap.add_argument('--marginal', type=int, default=0, metavar='N',
                     help='also print the N modules whose cut alone drops the most large landings')
     args = ap.parse_args()
+    print('rebuild-sets: an estimate from the import graph (at most these modules); nothing was built', file=sys.stderr)
     after_g = graph(args.after)
     if args.touch is not None:
         if any(os.path.basename(p) in CONFIG_FILES for p in args.touch):

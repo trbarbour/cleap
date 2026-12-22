@@ -216,10 +216,14 @@ package (A imported by B imported by C) on Lean 4.25.0:
 - a change to an unused definition in A: A, B and C all rebuild, and B's and C's `.olean` files come out
   byte-identical, so the cut-off does not apply to transitive importers;
 - the experimental module system (`module`, `public import`, option `experimental.module`): a change to a private
-  definition or to a proof still rebuilt B and C under Lake 4.25.
+  definition or to a proof still rebuilt B and C under Lake 4.25. **Corrected on 22 December (step I15):** when A, B
+  and C are all modules, only A is built again, on the same Lean 4.25.0 (`python3 scripts/module_experiment.py`). B and
+  C follow if the public file of A changes: for an exposed body, and for a hidden one that a proof in A unfolds by
+  its equation lemmas (`simp [f]`). A legacy C is always built again. The scratch project behind the first
+  statement wasn't kept, so which of these it met isn't known (`doc/reports/REPORT-I15.md` section 2).
 
-So a cache keyed on all transitive inputs (requirement R2 above) rebuilds every module downstream of a changed
-module, by construction; what each PR touches decides the cost. The fan-out was the same under the old cache
+So among legacy files, which is all this tree has, a cache keyed on all transitive inputs (requirement R2 above)
+rebuilds every module downstream of a changed module, by construction; what each PR touches decides the cost. The fan-out was the same under the old cache
 (section 3.1: 367 of 693 jobs, 2,740 s): it belongs to the import graph and to what the PRs touch, not to CB1. The PRs of this round touched modules near
 the root (`Cleap.Meta.Audit` in 265; `KicsLean.KeyShape`, `Cleap.Meta.Keys` in 264; `Cleap.Meta.Ext` in 261;
 `Cleap.Bridge.PairEnvKit`, `GraphGen` in 262). The section 3.1 rule "a PR that touches a root module lands last"

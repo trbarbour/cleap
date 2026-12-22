@@ -1,4 +1,5 @@
 import Audit.Inventory
+import Cleap.Meta.Body
 import Cleap.Meta.Ext
 import Cleap.Meta.Capability
 import Cleap.Meta.CountGate
@@ -90,9 +91,11 @@ def checkedBy (env : Environment) (i : Nat) : Array (AuditKind × Name) :=
 def bypassesCheckedBy (env : Environment) (i : Nat) : Array Name :=
   Cleap.Meta.auditBypassExt.getModuleEntries env i
 
-/-- Loads an environment from modules. -/
-def load (mods : Array Name) : IO Environment :=
-  importModules (mods.map ({ module := · })) {} (loadExts := true)
+/-- Loads an environment from modules, with every body (step I15, N5). -/
+def load (mods : Array Name) : IO Environment := do
+  let env ← importModules (mods.map ({ module := · })) {} (loadExts := true)
+  if let .error e := requireBodies env then throw <| .userError s!"coverage: {e}"
+  return env
 
 /-- The command line: audit jobs (`--job M`) and, for a test configuration, the modules whose
 recording extensions give the expected pairs (`--expect M`, step E6 T2) instead of the main
