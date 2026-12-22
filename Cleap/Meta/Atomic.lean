@@ -50,6 +50,8 @@ kernel rejects (and which Lean then adds as a recovery axiom):
 * `cleap.test.dropRecord = "n"` (step E9, T1): an emitter that consults `recordable n` skips recording
   the declaration `n`, which is still added: a generator with one emitted declaration left
   unrecorded, for the registration check to find (`Cleap.Meta.PairTarget.addGenTheorem` consults it).
+* `cleap.test.eraseOrigins` (step P20, R3; not an injection): the lifter records no origin of a binder
+  (`Cleap.Meta.binderOriginExt`), which must change nothing but what a reason shows.
 
 Off by default. They may be declared and read in library modules; they are set only in fixture
 modules, and in this module, which clears `injectFailure` for the inner work (W5 of doc/TASK-E9.md,
@@ -78,6 +80,11 @@ register_option cleap.test.injectAt : String := {
 register_option cleap.test.dropRecord : String := {
   defValue := ""
   descr := "test only (doc/TASK-E9.md T1): an emitter that consults `Cleap.Meta.Atomic.recordable` adds the declaration with this name and does not record it"
+}
+
+register_option cleap.test.eraseOrigins : Bool := {
+  defValue := false
+  descr := "test only (doc/TASK-P20.md R3): the lifter records no origin of a binder, which must change nothing but what a reason shows"
 }
 
 /-- The text an injected failure's message starts with. -/

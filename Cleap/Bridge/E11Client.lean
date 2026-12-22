@@ -55,9 +55,6 @@ info: #logic_graph_covers Cleap.Bridge.E11Client.plus at `Cleap.Bridge.defaultSc
 #guard_msgs (drop info) in
 #logic_neg_table plus rules [guardAtom, letFree]
 
--- `num_eq_gn`, the agreement of the two numerals, is the compatibility theorem
--- `Cleap.Std.gn_eq_num` since step E13.3.
-
 /-- `num` reads back as its number. -/
 example (k : Nat) : KicsLean.N.L.decode (num k) = some k := KicsLean.N.L.decode_num k
 

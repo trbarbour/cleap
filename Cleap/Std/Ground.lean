@@ -16,29 +16,24 @@ module's path (REPORT-E3 lists them).
   left the test namespace.
 * `Cleap.Bridge.AtomPaired.coherent_val`, `Cleap.Bridge.AtomPaired.matchesTypeCode_num`.
 
-## Compatibility note: the older numeral spelling (step E13.3)
+## Compatibility note: the older numeral spelling (steps E13.3, E14.2)
 
 The ground term of a number is `KicsLean.num`. Its older spelling `Cleap.Std.gn` was a second function
 until step E12.2, then a synonym; step E13.3 (doc/TASK-E13.md S5) moved every statement to `num` in one
-change. `gn` remains only as a deprecated synonym, with the compatibility theorem `gn_eq_num`; a client
-that still writes `gn` gets Lean's deprecation warning (an error under `--wfail`) and replaces it by
-`KicsLean.num`. Lemmas named after it were renamed in the same change: `matchesTypeCode_gn` to
-`matchesTypeCode_num`, `gval_gn` to `gval_num`, `natOf_gn` to `natOf_num`, `gn_of_matches` to
-`num_of_matches`; `decode_gn` (two copies) and `num_eq_gn` (two copies) were removed, being
-`KicsLean.N.L.decode_num` and the compatibility theorem.
+change and deprecated `gn`. **Compatibility boundary (step E14.2, doc/TASK-E14.md S2):** from the pull
+request of step E14 on, `Cleap.Std.gn` and its compatibility theorem `Cleap.Std.gn_eq_num` no longer
+exist. A client replaces `gn` by `KicsLean.num`, and `gn_eq_num` by `rfl`. Written in full, the old name
+gives Lean's "Unknown identifier `Cleap.Std.gn`" (in `open Cleap.Std (gn)`, "Unknown constant").
+Written `gn` in a statement after `open Cleap.Std`, Lean may read it as an automatically bound variable
+and say "Function expected" instead; `set_option autoImplicit false` gives the plain error.
+Lemmas named after it were renamed by step E13.3:
+`matchesTypeCode_gn` to `matchesTypeCode_num`, `gval_gn` to `gval_num`, `natOf_gn` to `natOf_num`,
+`gn_of_matches` to `num_of_matches`; `decode_gn` is `KicsLean.N.L.decode_num`.
 -/
 
 namespace Cleap.Std
 
 open KicsLean (GTerm ID)
-
-/-- The older spelling of `KicsLean.num`, retired by step E13.3: see the compatibility note above. -/
-@[deprecated KicsLean.num (since := "2026-12-21")]
-abbrev gn : Nat → GTerm := KicsLean.num
-
-set_option linter.deprecated false in
-/-- **The compatibility theorem** (step E13.3): the older spelling is the numeral, definitionally. -/
-theorem gn_eq_num : gn = KicsLean.num := rfl
 
 /-- A coherent valuation from its values at the roots. -/
 def val (r : List Nat → GTerm) : ID → GTerm

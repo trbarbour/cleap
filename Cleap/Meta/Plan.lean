@@ -68,7 +68,7 @@ partial def suspendExpr (members : Array Member) (isSib : Expr → Expr → Bool
             let call := mkAppN fn args[:n]
             if isSib call a then
               let ty ← inCtx (inferType call)
-              let sr ← newLocal `rec (← inCtx (mkArrow (mkConst ``Unit) ty))
+              let sr ← newLocal `rec (← inCtx (mkArrow (mkConst ``Unit) ty)) .suspended
               modify fun s => s.push (sr, call)
               modifyThe LiftState fun s => { s with closureVars := s.closureVars.insert sr.fvarId!
                                                     suspVars := s.suspVars.insert sr.fvarId!
@@ -169,7 +169,7 @@ where
     -- A closure without variables takes `Unit`, so that it stays suspended.
     let ty ← if vars.isEmpty then inCtx (mkArrow (mkConst ``Unit) resTy)
       else inCtx (mkForallFVars vars resTy)
-    let c ← newLocal `c ty
+    let c ← newLocal `c ty .continuation
     modify fun s => { s with closureVars := s.closureVars.insert c.fvarId!
                              closureArity := s.closureArity.insert c.fvarId! (max vars.size 1) }
     let call := if vars.isEmpty then mkApp c (mkConst ``Unit.unit) else mkAppN c vars
