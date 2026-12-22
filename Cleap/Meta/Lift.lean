@@ -57,9 +57,7 @@ open Lean Elab Command Meta
 namespace Cleap.Meta
 
 /-- `CaseTree.betaVarsWith` with the environment's constructors. -/
-def betaVars (e : Expr) : LiftM Expr := do
-  let env ← getEnv
-  return betaVarsWith (fun c => env.isConstructor c) e
+def betaVars (e : Expr) : LiftM Expr := reduceVars e
 
 /-! ## Types -/
 
@@ -465,8 +463,8 @@ partial def liftExprCore (ctx : BodyCtx) (e : Expr) : LiftM Term := do
     if let some r := r? then stampValue r
     return t
   | .letE n t v b _ =>
-    let (v', r?) ← liftExprRef { ctx with origin? := some n } v
-    let x ← newLocal n t
+    let (v', r?) ← liftExprRef { ctx with origin? := some (untag n) } v
+    let x ← newLocal n t .captured
     if let some r := r? then
       modify fun st => { st with fnRefs := st.fnRefs.insert x.fvarId! r }
     -- Step G8.1: a local bound directly to `free` may be projected in a result.
@@ -510,8 +508,8 @@ partial def liftRedex (ctx : BodyCtx) (fn : Expr) (args : Array Expr) : LiftM Te
   while h : i < args.size do
     match f with
     | .lam n ty b _ =>
-      let (a', r?) ← liftExprRef { ctx with origin? := some n } args[i]
-      let x ← newLocal n ty
+      let (a', r?) ← liftExprRef { ctx with origin? := some (untag n) } args[i]
+      let x ← newLocal n ty .captured
       if let some r := r? then
         modify fun st => { st with fnRefs := st.fnRefs.insert x.fvarId! r }
       binds := binds.push (← localIdent x, ← liftTy ty, a')
@@ -586,8 +584,9 @@ partial def liftValueApp (ctx : BodyCtx) (head : Term) (args : Array Expr)
 /-- `fun x₁ … xₙ => b` as a function value: `fun (s₁ : Supply) (x₁ : A₁') => … fun sₙ xₙ =>
 b'`, where `b'` takes its sites from `sₙ` and captures the current fuel level (D27). -/
 partial def liftLambda (ctx : BodyCtx) (e : Expr) : LiftM Term := do
-  let (xs, body) ← introLambdas e
-  let ss ← xs.mapM fun _ => newLocal `s (mkConst ``KicsLean.Supply)
+  let (xs, body) ← introLambdas e .eta
+  let ss ← xs.mapM fun _ => newLocal `s (mkConst ``KicsLean.Supply) .supply
+  noteLambda (xs ++ ss)
   let some sLast := ss.back? | liftExpr ctx body
   -- Its sites are drawn from `sLast`, a binder of the value: a fresh supply per application.
   let lam ← freshLam .perApplication
@@ -624,7 +623,7 @@ partial def partialApp (ctx : BodyCtx) (given : Array (Expr × Bool)) (ty : Expr
       args' := args'.push (← liftExpr ctx a)
     else
       let aTy ← inCtx (inferType a)
-      let x ← newLocal `a aTy
+      let x ← newLocal `a aTy .captured
       binds := binds.push (← localIdent x, ← liftTy aTy, ← liftExpr ctx a)
       args' := args'.push (← localIdent x)
   -- The missing binders.
@@ -634,7 +633,9 @@ partial def partialApp (ctx : BodyCtx) (given : Array (Expr × Bool)) (ty : Expr
   for (n, t, explicit) in missing do
     unless explicit do throwError "lift: a partial application with a missing implicit argument"
     if t.hasLooseBVars then throwError "lift: a partial application at a dependent type"
-    let x ← newLocal n t
+    -- The callee's own binder name: a parameter this value adds, not a binder of the source.
+    let x ← newLocal (untag n) t .eta
+    noteLambda #[x]
     xs := xs.push (← localIdent x, ← liftTy t)
   let ss ← xs.mapM fun _ => freshIdent `s
   -- The value built here is a lifted lambda (step V16.3), whatever it calls (a lifted function,
@@ -988,7 +989,7 @@ partial def liftRigid (ctx : BodyCtx) (c : Name) (ci : ConstantInfo) (args : Arr
       as := as.push (← liftExpr ctx a)
     else
       let aTy ← inCtx (inferType a)
-      let x ← newLocal `r aTy
+      let x ← newLocal `r aTy .captured
       binds := binds.push (← localIdent x, ← liftTy aTy, ← liftExpr ctx a)
       as := as.push ⟨(← localIdent x).raw⟩
   let call ← mkLets binds (← mk as)
@@ -1069,6 +1070,7 @@ partial def closureMatcher (ctx : BodyCtx) (t : CaseTree) : LiftM Term := do
   -- The closures, built in the caller so that recursive calls stay under its match.
   let closureTerms ← cls.mapM fun (_, vars, sub) => do
     let body ← liftTree ctx sub
+    noteLambda vars
     if vars.isEmpty then `(fun (_ : Unit) => $body) else do
       let bs ← vars.mapM fun v => do
         `(Parser.Term.funBinder| ($(← localIdent v) : $(← localTy v)))
@@ -1118,6 +1120,9 @@ partial def genGroup (g : LGroup) (mainCount : Nat) : LiftM Unit := do
   modify fun st => if mainCount == 0 then { st with siteGroups := st.siteGroups.push names }
     else { st with mainGroup? := some names }
   let ks ← units.mapM fun _ => freshIdent `k
+  let knots ← units.mapM fun _ => return ParamRef.made (← freshOrigin .knot)
+  let fuel ← freshOrigin .fuel
+  let supplies ← if g.supply then pure #[ParamRef.made (← freshOrigin .supply)] else pure #[]
   let lvl ← freshIdent `lvl
   let s ← freshIdent `s
   let ctx : BodyCtx := { group := g, ks, lvl, supply? := if g.supply then some s else none
@@ -1132,6 +1137,19 @@ partial def genGroup (g : LGroup) (mainCount : Nat) : LiftM Unit := do
   let tps ← typeParamBinders sigTypes
   let used ← typeParamsIn sigTypes
   for u in units do modify fun st => { st with unitTps := st.unitTps.insert u.name used }
+  -- The origin of each declaration's parameters, in the order of the binders below (step P20.1).
+  let insts ← used.mapM fun _ => return ParamRef.made (← freshOrigin .inst)
+  let locs := fun (xs : Array Expr) => xs.map fun x => ParamRef.loc x.fvarId!
+  for h : ui in [:units.size] do
+    let u := units[ui]
+    let st ← get
+    let own := (st.ownTypeParams.find? u.name).getD st.typeParams
+    let tps := used.map fun t => ((st.typeParams.idxOf? t).bind (own[·]?)).getD t
+    let shared := locs tps ++ insts
+    let rest := supplies ++ locs g.closures
+    noteParams (u.name ++ `G) (shared ++ knots ++ #[.made fuel] ++ rest ++ locs (u.params.push u.struct))
+    noteParams (u.name ++ `L) (shared ++ #[.made fuel] ++ rest ++
+      locs (argOrder (ui < mainCount) u.structPos u.struct u.params))
   let kBinders ← (units.zip ks).mapM fun (u, k) => do
     `(Parser.Term.bracketedBinderF| ($k : $(← unitKType u g.supply)))
   let sBinder ← if g.supply then pure #[← `(Parser.Term.bracketedBinderF| ($s : KicsLean.Supply))] else pure #[]
@@ -1267,7 +1285,7 @@ def emitTypingCtx (sources : Array Name) : LiftM Unit := do
 
 /-- Lifts `src` and its mutual group. Returns the recorded entries; the commands are in the
 state. -/
-def liftGroupM (src : Name) : LiftM (Array (Name × LiftedFun)) := do
+def liftGroupM (src : Name) (tagged : Bool := true) : LiftM (Array (Name × LiftedFun)) := do
   let env ← getEnv
   if (WF.eqnInfoExt.find? env src).isSome then
     throwError "logic: `{src}` uses well-founded recursion; tier 1 needs structural recursion (D20: declare it `logic_rigid`)"
@@ -1277,6 +1295,11 @@ def liftGroupM (src : Name) : LiftM (Array (Name × LiftedFun)) := do
   if eqn?.isNone then
     if let some _ := (← getConstInfo src).value? then pure ()
     else throwError "logic: `{src}` has no definition to lift"
+  -- Step P20.1: the definitions a binder of the source can belong to.
+  let sources ← names.mapM fun n => do
+    let v? := ((Structural.eqnInfoExt.find? env n).map (·.value)) <|> (← getConstInfo n).value?
+    return (publicName env n, (v?.map leadingFuns).getD 0)
+  modify fun st => { st with owner := publicName env src, members := sources }
   let mut members : Array Member := #[]
   let mut mains : Array LUnit := #[]
   let mut plains : Array (Name × Array Expr × Expr) := #[]
@@ -1290,7 +1313,9 @@ def liftGroupM (src : Name) : LiftM (Array (Name × LiftedFun)) := do
         | some v => pure (ci.levelParams, v, none)
         | none => throwError "logic: `{n}` has no definition"
     let value := value.instantiateLevelParams lparams (lparams.map fun _ => levelZero)
-    let (xs, body) ← introLambdas value
+    -- Step P20.1: each source binder carries its position until `newLocal` records it.
+    let value := if tagged then tagBinders ((names.idxOf? n).getD 0) value else value
+    let (xs, body) ← introLambdas value .eta
     let body ← betaVars body
     -- A point-free body (`zipWith Prod.mk`) is eta-expanded when that binds nothing, and only
     -- up to the end of its head's first lambda group (`etaBound`, D27): a function that group
@@ -1301,7 +1326,7 @@ def liftGroupM (src : Name) : LiftM (Array (Name × LiftedFun)) := do
       | true, true, some k =>
         let lam ← inCtx <| forallBoundedTelescope (← inferType body) k fun ys _ =>
           mkLambdaFVars ys (mkAppN body ys)
-        let (ys, body') ← introLambdas lam (some k)
+        let (ys, body') ← introLambdas (untagLeading k lam) .eta (some k)
         pure (xs ++ ys, ← betaVars body')
       | _, _, _ => pure (xs, body)
     arities := arities.insert n xs.size
@@ -1321,7 +1346,8 @@ def liftGroupM (src : Name) : LiftM (Array (Name × LiftedFun)) := do
         let mut vals := #[]
         let mut body := body
         for x in xs[ntp:] do
-          let x' ← newLocal (← inCtx x.fvarId!.getUserName) (sub (← inCtx (inferType x)))
+          let x' ← newLocal (← inCtx x.fvarId!.getUserName) (sub (← inCtx (inferType x))) .eta
+          copyOrigin x x'
           body := body.replaceFVar x x'
           vals := vals.push x'
         pure (vals, sub body)
@@ -1338,6 +1364,7 @@ def liftGroupM (src : Name) : LiftM (Array (Name × LiftedFun)) := do
     bodies := bodies.push body
     let resTy ← inCtx (inferType body)
     let unitName := publicName env n
+    modify fun s => { s with ownTypeParams := s.ownTypeParams.insert unitName tps }
     let tree? ← matcherTree body
     let pos? := match tree? with
       | some (.node _ x _ _) => vals.findIdx? (· == x)
@@ -1374,7 +1401,14 @@ def liftGroupM (src : Name) : LiftM (Array (Name × LiftedFun)) := do
     if needSupply then
       modify fun st => { st with summary := { st.summary with units := st.summary.units.push unitName } }
     let body' ← liftExpr { ctx with params := vals.map (·.fvarId!) } body
-    let tps ← typeParamBinders ((← inCtx (vals.mapM inferType)).push (← inCtx (inferType body)))
+    let sigTypes := (← inCtx (vals.mapM inferType)).push (← inCtx (inferType body))
+    let tps ← typeParamBinders sigTypes
+    let used ← typeParamsIn sigTypes
+    let mut row := used.map fun t => ParamRef.loc t.fvarId!
+    for _ in used do row := row.push (.made (← freshOrigin .inst))
+    row := row.push (.made (← freshOrigin .fuel))
+    if needSupply then row := row.push (.made (← freshOrigin .supply))
+    noteParams (unitName ++ `L) (row ++ vals.map fun v => .loc v.fvarId!)
     let sB ← if needSupply then pure #[← `(Parser.Term.bracketedBinderF| ($s : KicsLean.Supply))] else pure #[]
     let vB ← vals.mapM fun v => do
       `(Parser.Term.bracketedBinderF| ($(← localIdent v) : $(← localTy v)))
@@ -1420,7 +1454,16 @@ def readingOf (env : Environment) (generated : Array Name) : Reading := Id.run d
 Returns whether it succeeded; on failure the environment is left as it was. -/
 def liftGroup (src : Name) : CommandElabM Bool := do
   if (findIn liftedFunExt (← getEnv) src).isSome then return true
-  let (entries, st) ← liftTermElabM <| (liftGroupM src).run {}
+  let erase := Atomic.cleap.test.eraseOrigins.get (← getOptions)
+  let (entries, st) ← liftTermElabM do
+    let s ← saveState
+    try (liftGroupM src (tagged := !erase)).run {}
+    catch e =>
+      -- Step P20 (R3): the message of a refusal can show source terms, whose binders are tagged; the
+      -- run without tags says it in the user's names, and decides.
+      if erase || e.isRuntime || e.isInterrupt then throw e
+      s.restore
+      (liftGroupM src (tagged := false)).run {}
   if cleap.showGenerated.get (← getOptions) then
     for c in st.out do
       logInfo m!"{← liftCoreM <| PrettyPrinter.ppCommand c}"
@@ -1432,6 +1475,10 @@ def liftGroup (src : Name) : CommandElabM Bool := do
     return false
   for e in entries do
     modifyEnv fun env => liftedFunExt.addEntry env e
+  -- Where the parameters and lambdas of each generated declaration come from (step P20).
+  unless erase do
+    for (d, r) in st.originRecords do
+      if (← getEnv).contains d then modifyEnv fun env => binderOriginExt.insert env d r
   -- The origin of each query's typing context (R2 of doc/TASK-B1.md), as `emitTypingCtx` decided.
   let origin : CtxOrigin := match st.noCtx? with
     | some why => .declined why

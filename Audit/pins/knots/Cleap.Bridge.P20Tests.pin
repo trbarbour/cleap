@@ -1,0 +1,3 @@
+Cleap.Bridge.P20Tests.Plain.add.L: internal 1 over future frames; public: fixed, fixed; no call site observed uses one
+Cleap.Bridge.P20Tests.plus.L: internal 1 over future frames; public: fixed, fixed; no call site observed uses one
+Cleap.Bridge.P20Tests.two.L: internal 1 over future frames; public: fixed, fixed, fixed; no call site observed uses one

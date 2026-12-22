@@ -1,0 +1,6 @@
+Cleap.Bridge.P20Tests.dis.L: missing proof: the walk fails at an application of a local
+Cleap.Bridge.P20Tests.dup.L: missing proof: the walk fails at an application of a local
+Cleap.Bridge.P20Tests.ev.L: missing proof: the walk fails at an application of a local
+Cleap.Bridge.P20Tests.mix.L: missing proof: the walk fails at an application of a local
+Cleap.Bridge.P20Tests.od.L: missing proof: the walk fails at an application of a local
+Cleap.Bridge.P20Tests.pf.L: missing proof: no key lemmas: a type parameter (`α : Type`)

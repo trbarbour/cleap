@@ -363,6 +363,7 @@ test_option_setters=(
   Cleap/Bridge/P17Tests.lean        # step P17: walk order (T2), heartbeat limit (T3), captured retry
   Cleap/Tests/P17Fault.lean         # step P17 T3: an injected generator fault
   Cleap/Bridge/P19Tests.lean        # step P19 T2, T6: injected faults per connection, and the retry
+  Cleap/Bridge/P20Tests.lean        # step P20 T2, T5: origins erased; an injected failure, and the retry
   Cleap/Bridge/V14Tests.lean
   Cleap/Bridge/G6Tests.lean         # step G6.4 T3: the covers request's "readers" checkpoint
   Cleap/Bridge/G7Tests.lean         # step G7 T5 (mutant) and T6 (injected "readers" failure, retry)

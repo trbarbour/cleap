@@ -82,7 +82,7 @@ change in counts they cause is never read as a regression. One list, by module; 
 marker. -/
 def stepTestModules : List Name :=
   [`Cleap.Bridge.P15Tests, `Cleap.Bridge.P16Tests, `Cleap.Bridge.P17Tests, `Cleap.Bridge.P18Tests,
-    `Cleap.Bridge.P19Tests, `Cleap.Tests.P19Fixtures]
+    `Cleap.Bridge.P19Tests, `Cleap.Tests.P19Fixtures, `Cleap.Bridge.P20Tests]
 
 -- Every step-test module is an example module.
 #guard stepTestModules.all fun m => exampleModules.any (·.1 == m)

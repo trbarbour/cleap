@@ -39,23 +39,32 @@ inductive CaseTree where
   | bindDiscr (x : Expr) (t : CaseTree)
   deriving Inhabited
 
+mutual
 /-- Reduces head redexes whose arguments are variables, types or constructor constants: the
 administrative lambdas of matcher elaboration (alternatives applied to their fields, `fun _ =>
 rhs` applied to `()`). A redex with any other argument, including a constant such as `coin`, is
 a source redex and is left for the lifter, which binds it (D27: "never beta-reduce a source
 redex"). `isCtor` decides which constants are constructors. -/
 partial def betaVarsWith (isCtor : Name → Bool) (e : Expr) : Expr :=
+  (betaVarsMerging isCtor e).1
+
+/-- `betaVarsWith`, with the merges it makes (step P20, R6: origins are read before beta reduction):
+each binder it removes by substituting a local for it, as (local, binder's name). -/
+partial def betaVarsMerging (isCtor : Name → Bool) (e : Expr) (merged : Array (FVarId × Name) := #[]) :
+    Expr × Array (FVarId × Name) :=
   match e.getAppFn.consumeMData with
-  | .lam _ _ b _ =>
+  | .lam n _ b _ =>
     let args := e.getAppArgs
     match args[0]? with
     | some a =>
       let a' := a.consumeMData
       let atomic := a'.isFVar || a'.isSort || (a'.isConst && (isCtor a'.constName! || a'.constName! == ``Unit.unit))
-      if atomic then betaVarsWith isCtor (mkAppN (b.instantiate1 a) args[1:])
-      else e
-    | none => e
-  | _ => e
+      let merged := if let .fvar x := a' then merged.push (x, n) else merged
+      if atomic then betaVarsMerging isCtor (mkAppN (b.instantiate1 a) args[1:]) merged
+      else (e, merged)
+    | none => (e, merged)
+  | _ => (e, merged)
+end
 
 /-- One generated function: a group member, a flattened auxiliary or a matcher. -/
 structure LUnit where
@@ -235,6 +244,62 @@ initialize recordKeyExt : SimplePersistentEnvExtension (Name × RecordKey) (Name
     addEntryFn := addRecordKey
     addImportedFn := fun arrs => arrs.foldl (fun m a => a.foldl addRecordKey m) {} }
 
+/-! ### The origin of a local (step P20.1)
+
+Before a source definition is read, each `fun` and `let` of its value is tagged with its position, in
+the binder's name (`sourceTag`: reserved numeric components, which no source name has). The lifter
+creates every local through `newLocal`, which takes the tag off and records it, so no tagged name
+reaches the lifting context or the generated syntax. Names carry the tag because nothing the lifter
+does depends on one (`Expr`'s equality and hash ignore them); an annotation on the binder's type would
+be seen by the code that matches on types. -/
+
+/-- The name of a source binder `n` of the `member`-th definition of the group, at `pos`. -/
+def sourceTag (n : Name) (member : Nat) (pos : SubExpr.Pos) : Name :=
+  .num (.num (.str n "_src") member) pos.asNat
+
+/-- A binder's own name, with the definition and position it is tagged with, if it is. -/
+def readTag : Name → Name × Option (Nat × SubExpr.Pos)
+  | .num (.num (.str n "_src") m) p => (n, some (m, p))
+  | n => (n, none)
+
+/-- A binder's own name. -/
+def untag (n : Name) : Name := (readTag n).1
+
+/-- Tags every `fun` and `let` of a value with its position. -/
+def tagBinders (member : Nat) : Expr → (pos : SubExpr.Pos := .root) → Expr
+  | .lam n t b bi, p => .lam (sourceTag n member p) t (tagBinders member b p.pushBindingBody) bi
+  | .letE n t v b nd, p =>
+    .letE (sourceTag n member p) t (tagBinders member v p.pushLetValue)
+      (tagBinders member b p.pushLetBody) nd
+  | .app f a, p => .app (tagBinders member f p.pushAppFn) (tagBinders member a p.pushAppArg)
+  | .mdata d e, p => .mdata d (tagBinders member e p)
+  | .proj s i e, p => .proj s i (tagBinders member e p.pushProj)
+  | e, _ => e
+
+/-- The number of leading `fun`s of a value: its parameters. -/
+def leadingFuns : Expr → Nat
+  | .lam _ _ b _ => leadingFuns b + 1
+  | .mdata _ e => leadingFuns e
+  | _ => 0
+
+/-- Takes the tags off the first `k` leading `fun`s: binders an eta-expansion adds, named after a type
+whose names can come from the source (step P20.1). -/
+def untagLeading : Nat → Expr → Expr
+  | k + 1, .lam n t b bi => .lam (untag n) t (untagLeading k b) bi
+  | _, e => e
+
+#guard readTag (sourceTag `f 1 (.ofArray #[1, 1])) == (`f, some (1, .ofArray #[1, 1]))
+#guard readTag `f == (`f, none)
+#guard tagBinders 0 (.lam `x (.sort .zero) (.bvar 0) .default) |>.equal
+  (.lam (sourceTag `x 0 .root) (.sort .zero) (.bvar 0) .default)
+
+/-- A parameter of a generated declaration: a local of the lifter, or a binder it writes directly
+(a supply, the fuel), by its origin. -/
+inductive ParamRef where
+  | loc (x : FVarId)
+  | made (o : BinderOrigin)
+  deriving Inhabited
+
 structure LiftState where
   lctx : LocalContext := {}
   /-- Syntax names of locals. -/
@@ -293,6 +358,24 @@ structure LiftState where
   built (step V19.2): set by `liftLambda`, `partialApp` and a choice between functions, so that
   the `let` that binds it knows its reference exactly when the value is the bound term itself. -/
   lastValue : Option (Nat × FnRefRec) := none
+  /-- The definition being lifted, by its public name: the owner of generated binders (step P20). -/
+  owner : Name := .anonymous
+  /-- The group's definitions, by public name, each with its number of leading `fun`s: what a tag's
+  member index refers to (step P20). -/
+  members : Array (Name × Nat) := #[]
+  /-- What each local was created as (step P20.1). -/
+  origins : Std.HashMap FVarId BinderOrigin := {}
+  /-- The source binders merged into each local by the reduction of matchers (step P20.1). -/
+  merged : Std.HashMap FVarId (Array SourceBinder) := {}
+  /-- How many binders of each role were made (step P20.1). -/
+  roles : Std.HashMap GenRole Nat := {}
+  /-- The parameters of each generated declaration, in order (step P20.1). -/
+  paramRows : Array (Name × Array ParamRef) := #[]
+  /-- The type parameters of each main unit's own definition (step P20.1): the units of a mutual group
+  share the first definition's locals. -/
+  ownTypeParams : NameMap (Array Expr) := {}
+  /-- The binders of the lifted lambdas, by the unit whose body holds them (step P20.3). -/
+  lamLocals : Array (Name × FVarId) := #[]
 
 abbrev LiftM := StateRefT LiftState TermElabM
 
@@ -311,12 +394,84 @@ def freshSynName (n : Name) : LiftM Name := do
   modify fun s => { s with usedNames := s.usedNames.insert cand }
   return cand
 
-/-- A new local of type `ty`, kept in the lifting context. -/
-def newLocal (n : Name) (ty : Expr) : LiftM Expr := do
+/-- The source binder a tagged name stands for (step P20.1). -/
+def sourceBinder? (n : Name) : LiftM (Option SourceBinder) := do
+  let (n, some (m, pos)) := readTag n | return none
+  let some (decl, arity) := (← get).members[m]? | throwError "lift: no definition {m} in the group"
+  let steps := pos.toArray
+  return some { decl, pos
+                spelling := if n.hasMacroScopes || n.isAnonymous then none else some n.toString
+                param? := if steps.all (· == 1) && steps.size < arity then some steps.size else none }
+
+/-- The next binder of a role (step P20.1, R1). -/
+def freshOrigin (role : GenRole) : LiftM BinderOrigin := do
+  let st ← get
+  let i := st.roles.getD role 0
+  set { st with roles := st.roles.insert role (i + 1) }
+  return .generated st.owner role i
+
+/-- A new local of type `ty`, kept in the lifting context. Its origin (step P20.1) is the source binder
+`n` is tagged with, or else the next of `role`: what the local is when the source has no binder for
+it. -/
+def newLocal (n : Name) (ty : Expr) (role : GenRole) : LiftM Expr := do
+  let origin ← match ← sourceBinder? n with
+    | some b => pure (.source b)
+    | none => freshOrigin role
+  let n := untag n
   let fid ← mkFreshFVarId
   let nm ← freshSynName n
-  modify fun s => { s with lctx := s.lctx.mkLocalDecl fid n ty, names := s.names.insert fid nm }
+  modify fun s => { s with lctx := s.lctx.mkLocalDecl fid n ty, names := s.names.insert fid nm
+                           origins := s.origins.insert fid origin }
   return .fvar fid
+
+/-- `betaVarsWith` on a term of the lifter: the source binders it merges into locals are recorded
+(step P20.1). -/
+def reduceVars (e : Expr) : LiftM Expr := do
+  let env ← getEnv
+  let (e, merged) := betaVarsMerging (fun c => env.isConstructor c) e
+  for (x, n) in merged do
+    if let some b ← sourceBinder? n then
+      modify fun s => { s with merged := s.merged.insert x ((s.merged.getD x #[]).push b) }
+  return e
+
+/-- **The origin of a local** (step P20.1, R2). A local made for a source binder is that binder,
+whatever a pattern calls it later. One the lifter made up (a constructor field, a matched value) is
+the source binder merged into it, if there is exactly one; several alternatives that name it
+differently leave it ambiguous. -/
+def LiftState.originOf (st : LiftState) (x : FVarId) : OriginView :=
+  match st.origins[x]? with
+  | none => .missing
+  | some (.source b) => .known (.source b)
+  | some o => match st.merged[x]? with
+    | some bs => .ofCandidates (bs.map .source)
+    | none => .known o
+
+/-- The origins of the declarations a run generated (step P20): the parameters of each, and the lifted
+lambdas of each unit under the declaration that holds its body. -/
+def LiftState.originRecords (st : LiftState) : Array (Name × OriginRecord) :=
+  st.paramRows.map fun (d, ps) =>
+    let params := ps.map fun
+      | .loc x => st.originOf x
+      | .made o => .known o
+    -- `u.G` holds the body of a unit with a match, `u.L` that of a plain lift.
+    let holds := d.getString! == "G" || !st.paramRows.any (·.1 == d.getPrefix ++ `G)
+    let lambdas := if !holds then #[] else st.lamLocals.filterMap fun (u, x) =>
+      if u == d.getPrefix then st.names[x]?.map (·, st.originOf x) else none
+    (d, { params, lambdas })
+
+/-- Records the parameters of a generated declaration, in order (step P20.1). -/
+def noteParams (d : Name) (ps : Array ParamRef) : LiftM Unit :=
+  modify fun s => { s with paramRows := s.paramRows.push (d, ps) }
+
+/-- `y` stands for the same source binder as `x` (step P20.1, R2: many to one). -/
+def copyOrigin (x y : Expr) : LiftM Unit :=
+  modify fun s => match s.origins[x.fvarId!]? with
+    | some o => { s with origins := s.origins.insert y.fvarId! o }
+    | none => s
+
+/-- Records the binders of a lifted lambda of the current unit (step P20.3). -/
+def noteLambda (xs : Array Expr) : LiftM Unit :=
+  modify fun s => { s with lamLocals := s.lamLocals ++ xs.map fun x => (s.curUnit, x.fvarId!) }
 
 /-- The identifier of a local. -/
 def localIdent (x : Expr) : LiftM Ident := do
@@ -331,8 +486,9 @@ def localIdent (x : Expr) : LiftM Ident := do
 def freshIdent (n : Name) : LiftM Ident := do
   return mkIdent (← mkFreshUserName n)
 
-/-- Instantiates up to `max?` leading lambdas of `e` with new locals. -/
-def introLambdas (e : Expr) (max? : Option Nat := none) : LiftM (Array Expr × Expr) := do
+/-- Instantiates up to `max?` leading lambdas of `e` with new locals; `role` is what one of them is
+when it isn't a binder of the source. -/
+def introLambdas (e : Expr) (role : GenRole) (max? : Option Nat := none) : LiftM (Array Expr × Expr) := do
   let mut xs : Array Expr := #[]
   let mut e := e
   repeat
@@ -340,7 +496,7 @@ def introLambdas (e : Expr) (max? : Option Nat := none) : LiftM (Array Expr × E
       if xs.size ≥ m then break
     match e with
     | .lam n ty b _ =>
-      let x ← newLocal n (ty.instantiateRev xs)
+      let x ← newLocal n (ty.instantiateRev xs) role
       xs := xs.push x
       e := b
     | _ => break
@@ -400,7 +556,7 @@ mutual
 itself a matcher application is walked too (its tree is inlined). -/
 partial def walkCases (e : Expr) : LiftM CaseTree := do
   let env ← getEnv
-  let e := betaVarsWith (fun c => env.isConstructor c) e
+  let e ← reduceVars e
   match e.getAppFn with
   | .const cn _ =>
     if isCasesOnRecursor env cn then
@@ -419,11 +575,11 @@ partial def walkCases (e : Expr) : LiftM CaseTree := do
       let mut branches := #[]
       for (ctor, minor) in iv.ctors.toArray.zip minors do
         let cv ← getConstInfoCtor ctor
-        let (fields, body) ← introLambdas minor (some cv.numFields)
+        let (fields, body) ← introLambdas minor .field (some cv.numFields)
         unless fields.size == cv.numFields do
           throwError "lift: unexpected minor premise for {ctor}"
         let ctorApp := mkAppN (mkConst ctor lvls) (params ++ fields)
-        let body := (betaVarsWith (fun c => env.isConstructor c) (mkAppN body extra)).replaceFVar major ctorApp
+        let body := (← reduceVars (mkAppN body extra)).replaceFVar major ctorApp
         branches := branches.push (ctor, fields, ← walkCases body)
       return .node (← freshNodeId) major ind branches
     if let some t ← matcherTree e then return t
@@ -433,8 +589,7 @@ partial def walkCases (e : Expr) : LiftM CaseTree := do
 /-- The case tree of a matcher application, if `e` is one. Expression discriminants become
 locals recorded in `exprDiscrs`. -/
 partial def matcherTree (e : Expr) : LiftM (Option CaseTree) := do
-  let env ← getEnv
-  let e := betaVarsWith (fun c => env.isConstructor c) e
+  let e ← reduceVars e
   let some m ← inCtx (matchMatcherApp? e) | return none
   if m.discrInfos.any (·.hName?.isSome) then
     throwError "lift: `match h : …` is not supported"
@@ -445,10 +600,10 @@ partial def matcherTree (e : Expr) : LiftM (Option CaseTree) := do
   for d in m.discrs do
     if d.isFVar then discrs := discrs.push d
     else
-      let x ← newLocal `d (← inCtx (inferType d))
+      let x ← newLocal `d (← inCtx (inferType d)) .scrutinee
       modify fun s => { s with exprDiscrs := s.exprDiscrs.insert x.fvarId! d }
       discrs := discrs.push x
-  let body := betaVarsWith (fun c => env.isConstructor c) (v.beta (m.params ++ #[m.motive] ++ discrs ++ m.alts))
+  let body ← reduceVars (v.beta (m.params ++ #[m.motive] ++ discrs ++ m.alts))
   let mut t ← walkCases (mkAppN body m.remaining)
   for d in discrs.reverse do
     if (← get).exprDiscrs.contains d.fvarId! then t := .bindDiscr d t
