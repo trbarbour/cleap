@@ -271,6 +271,15 @@ def pr : Nat → Names → Option Expr → Expr → MetaM Out
       let r := fresh "r" sc'
       let (f, _) ← pr n ({ name := r } :: sc') none a[4]!
       return (s!"recNat {s} ({z}) (fun {m} {r} => {f})", false)
+    | ``Cleap.Source.Tm.rec2 =>
+      let (s, _) ← pr n sc none a[2]!
+      let (z, _) ← pr n sc none a[3]!
+      let (o, _) ← pr n sc none a[4]!
+      let m := fresh "n" sc
+      let sc' := { name := m } :: sc
+      let r := fresh "r" sc'
+      let (f, _) ← pr n ({ name := r } :: sc') none a[5]!
+      return (s!"rec2 {s} ({z}) ({o}) (fun {m} {r} => {f})", false)
     | ``Cleap.Source.Tm.checked =>
       let x := varText sc (← varIndex a[2]!)
       let y := varText sc (← varIndex a[3]!)

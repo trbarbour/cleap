@@ -398,6 +398,10 @@ def JAlt.decisions : JAlt → Nat
 /-- The lifted type of a pair of numbers. -/
 def pairNTy : MetaM Term := `(Prod.L Cleap.Std.N.L Cleap.Std.N.L)
 
+/-- The lifted type of a hole of the table, by its name there; a pair hole is one of a pair of numbers. -/
+def holeTyStx (α : Name) : MetaM Term :=
+  if α == ``Prod.L.hole then pairNTy else return mkCIdent α
+
 /-- Records binding `k`'s realisation, refusing two different ones. -/
 def jset (sh : IO.Ref (Array (Option JRoot))) (k : Nat) (r : JRoot) : MetaM Unit := do
   let s ← sh.get
@@ -1060,6 +1064,28 @@ def liftedBinding? (q : Name) (i : Nat) : MetaM (Option Expr) := do
     | _ => break
   return vals[i]?
 
+/-- **The realisation of an unread `free` binding** (step A8, Z3): the hole the lifted program
+allocates for it, on its own root. No reader meets it, so it is read off the program's binding, as the
+root of an unread shared choice is (step G10); that its root is typed and distinct from the others is
+checked with theirs. An unread binding with no such hole is refused by name (Z1). -/
+def unreadHole (q : Name) (i : Nat) : MetaM (List Nat × Name) := do
+  let refuse' {α : Type} (why : MessageData) : MetaM α := do
+    let n := ((← Cleap.Meta.PairGen.skeletonBinders q)[i]?).map (·.eraseMacroScopes)
+    let what := match n with
+      | some n => m!"`{n}` is never used"
+      | none => m!"the shared binding {i + 1} is never used"
+    refuseP m!"{what}, and {why}"
+  let some v ← liftedBinding? q i | refuse' m!"the lifted program has no binding for it"
+  let (h, args) ← view v
+  let some i := args.back? | refuse' m!"its value in the program is not a hole"
+  let some p ← progRoot i | refuse' m!"its value in the program is not a hole on a root"
+  if h == ``Prod.L.hole then
+    if ← isDefEq (← inferType v) (← mkAppM ``Prod.L #[mkConst ``Cleap.Std.N.L, mkConst ``Cleap.Std.N.L]) then
+      return (p, h)
+  match holeTable.find? (·.1 == h) with
+  | some (_, α) => return (p, α)
+  | none => refuse' m!"its type is not one of the table's ({holeTable.map (·.2)}, and a pair of numbers)"
+
 def jointParts (q : Name) (P : Expr) (gC? : Option (Expr × Expr)) (T : Expr) (shape : Bool) :
     TermElabM JointParts := do
   let src ← Cleap.Bridge.Extract.ofDecl q
@@ -1146,6 +1172,11 @@ def jointParts (q : Name) (P : Expr) (gC? : Option (Expr × Expr)) (T : Expr) (s
         let some v ← liftedBinding? q i
           | refuseP m!"the shared choice {i + 1} is unread and the lifted program has no binding for it"
         let _ ← jchoiceRead sh dets chs i ch (← reduceKeepChoice v)
+  -- Step A8 (Z2, Z3): an unread `free` binding keeps the root the program allocates for it.
+  for i in [0:nb] do
+    if (← sh.get)[i]!.isNone && (dets[i]?.join).isNone then
+      let (p, α) ← unreadHole q i
+      jset sh i { root := p, ty := ← holeTyStx α, isPair := α == ``Prod.L.hole }
   -- Step G9.2: a deterministic binding has no root (a read of it fixed its source's root above).
   for i in [0:nb] do
     if (dets[i]?.join).isSome then
@@ -1162,8 +1193,6 @@ def jointParts (q : Name) (P : Expr) (gC? : Option (Expr × Expr)) (T : Expr) (s
       unless rest.isEmpty do refuseP m!"internal: the shared choice {i + 1} has more roots than decisions"
       sh.set (s.set! i (some { jr with choiceTm := some (← exprToSyntax binds[i]!, alts) }))
   let s ← sh.get
-  for i in [0:nb] do
-    if s[i]!.isNone then refuseP m!"the shared binding {i + 1} is `free` and unused: no hole realises it"
   let mut bsE := Lean.mkConst ``Cleap.Bridge.PairEnv.Binds.nil
   let mut R ← `(Cleap.Bridge.PairEnvKit.Real.nil)
   let mut jrs : Array JRoot := #[]
@@ -1415,11 +1444,13 @@ def emit (q : Name) : TermElabM MessageData := do
       unless p == p' && α == α' do
         refuseP m!"the guard binds the root {p}, but the variable is realised by the hole on {p'}"
     guardInfo := some (lem, site, ec, g, C)
-  let s ← sh.get
-  -- Every `free` binding is realised by a hole a reader uses.
+  -- Every `free` binding is realised by the hole a reader uses, or, unread, by the one the program
+  -- allocates for it (step A8).
   for i in [0:binds.size] do
+    let s ← sh.get
     if !s.failed[i]! && s.roots[i]!.isNone then
-      refuseP m!"the shared binding {i + 1} is `free` and unused: no hole realises it"
+      sh.set { s with roots := s.roots.set! i (some (← unreadHole q i)) }
+  let s ← sh.get
   let X : List (List Nat) := (s.roots.toList.filterMap id).map (·.1)
   -- The realisation and the bindings.
   let mut bsE := Lean.mkConst ``Cleap.Bridge.PairEnv.Binds.nil
@@ -1429,7 +1460,7 @@ def emit (q : Name) : TermElabM MessageData := do
     match s.roots[i]! with
     | some (p, α) =>
       let pl := (p.map fun k => (Syntax.mkNumLit (toString k) : Term)).toArray
-      R ← `(Cleap.Bridge.PairEnvKit.Real.free (α := $(mkCIdent α)) $R [$pl,*])
+      R ← `(Cleap.Bridge.PairEnvKit.Real.free (α := $(← holeTyStx α)) $R [$pl,*])
     | none => R ← `(Cleap.Bridge.PairEnvKit.Real.failed $R)
   let bsS ← exprToSyntax bsE
   R ← `(($R : Cleap.Bridge.PairEnvKit.Real $bsS))

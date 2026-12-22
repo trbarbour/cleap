@@ -1,0 +1,5 @@
+# Step A8 (doc/TASK-A8.md): an unknown that is never used, a recursion that steps by two.
+Cleap/Source/RecursionTwo.lean
+Cleap/Bridge/A8Unused.lean
+Cleap/Bridge/A8RecTwo.lean
+Cleap/Bridge/A8Tests.lean

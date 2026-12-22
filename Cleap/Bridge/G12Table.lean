@@ -165,11 +165,11 @@ info: | input | result | private bindings | guard | pairing | graph | claims | p
 | closed | pair | always failing | guard | no (13) | no (13) | no (7) | no (5) |
 | public | number | none | no guard | yes | yes | yes | yes |
 | public | number | none | guard | yes | yes | yes | yes |
-| public | number | free | no guard | no (14) | yes | yes | yes |
+| public | number | free | no guard | yes | yes | yes | yes |
 | public | number | free | guard | yes | yes | yes | yes |
 | public | number | deterministic | no guard | yes | yes | yes | yes |
 | public | number | deterministic | guard | yes | yes | yes | yes |
-| public | number | choice | no guard | no (14) | yes | yes | yes |
+| public | number | choice | no guard | yes | yes | yes | yes |
 | public | number | choice | guard | yes | yes | yes | yes |
 | public | number | always failing | no guard | yes | yes | yes | yes |
 | public | number | always failing | guard | yes | yes | yes | yes |
@@ -196,7 +196,6 @@ info: | input | result | private bindings | guard | pairing | graph | claims | p
 (11) a variable whose target is not the hole of a scalar of the table ([Cleap.Bridge.Bit.L …
 (12) a read of the `failed` binding 1 is not recognised (step G9: the joint route reads a `failed` binding only when the body does not use it)
 (13) the program at the root is `Prod.L.fail`, not a pair or a guarded pair
-(14) a side condition is not `rfl` …
 -/
 #guard_msgs in
 #logic_claims_table
