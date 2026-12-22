@@ -40,7 +40,7 @@ goes before an older one that is ready and not blocked overtakes it, which is wr
 second overtake of one change stops the queue. `--ahead` names a change that others depend on, with the reason;
 `--blocked` one that must wait. When a change becomes ready is written once in a comment of its pull request, its
 integration record (K1), which scripts/merge-log.py reads too. `--shadow` (K6): while the front change's checks run,
-the next change is built on top of it on a branch `shadow/...`; nothing reads that build. `cancel-superseded` (K9)
+the next change is built on top of it on a branch `shadow/...`; that change's own run may take the build (CB3 of doc/CHECKS.md). `cancel-superseded` (K9)
 cancels the runs on a change's replaced heads that no review and no required check refers to.
 
 `candidate` (step I8, doc/TASK-I8.md): two reviewed changes tested once as one candidate. Without `--read` it builds
@@ -104,7 +104,7 @@ class Obs:
     mergeable: bool | None      # GitHub's verdict on merging `main` into the branch (None: still computing)
     store_published: bool       # an admissible store exists for `main`'s tree (K7)
     main_run_done: bool         # `main`'s push run for `main_sha` has finished
-    main_run_failed: bool       # ... and did not succeed (K8: an incident)
+    main_run_failed: bool       # ... and did not succeed, or `main`'s newest finished one didn't (K8: an incident)
     main_change_code: bool      # the landing that made `main_sha` changed a Lean source or build file
     checks: tuple[Check, ...]   # every check run on the head
     docs_only: bool             # the change touches only doc/** and *.md: CI skips its Lean jobs (CD1), no refresh
@@ -167,7 +167,7 @@ def decide(o: Obs) -> Action:
             return Stop(f"main moved {o.main_moves + 1} times under this change")
         return Retake(o.main_sha)
     if o.main_run_failed:
-        return Stop(f"incident (K8): main's push run on {o.main_sha[:10]} failed; investigate before the next landing")
+        return Stop(f"incident (K8): main's newest finished push run failed (main is {o.main_sha[:10]}); investigate before the next landing")
     if o.behind and not o.docs_only:
         if o.mergeable is None:
             return Wait("GitHub is still computing whether the branch merges main cleanly")
@@ -706,6 +706,9 @@ def observe(repo: str, number: int, recorded_main: str, recorded_head: str, move
     m = main_sha(repo)
     behind = not ancestor(repo, m, head)
     done, failed = main_run(repo, m)
+    # `main`'s run compiles what a landing changed, apart from any early build (CB3), and may outlast the next landing: so
+    # its newest finished run counts too, whichever landing it was for.
+    failed = failed or backstop_red(repo) is not None
     own = in_this_repository(repo, pr)
     if behind and pr.get("mergeable") is False and own:
         git("fetch", "-q", "origin", f"refs/pull/{number}/head", "+refs/heads/main:refs/remotes/origin/main")
@@ -1060,8 +1063,9 @@ def run_queue(q: Queue, prs: list[int], by_age: bool) -> int:
 
 # ---------------------------------------------------------------------------------------------------------------
 # I11 K6: the next change built early, in shadow. The run is of .github/workflows/shadow.yml, which a push to
-# `shadow/**` starts. It builds and publishes a store under a name of its own that nothing reads
-# (scripts/store-artifact.py refuses it by name and by its rule); its result is looked at by merge-log.py only.
+# `shadow/**` starts. It publishes a store under a name of its own. The next change's own run restores it when the tree
+# it tests is the very tree built early (CB3; the rule is `early_refusal` in scripts/store-artifact.py). The queue itself
+# never looks at the build's result.
 
 SHADOW_PREFIX: Final = "shadow/"
 

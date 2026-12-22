@@ -132,3 +132,5 @@ Figures: `doc/integration/merge-log.md` section 3.8, with its corrected table; `
 **Next** (`doc/TASK-I11.md`): readiness recorded once; H; the sampled memo comparison out of the build's tail (30 to 55 seconds with nothing beside it); three groups; J measured in shadow, with nothing reading its store.
 
 **For Tim to decide, when the shadow's figures are in:** may a refresh restore the store of J's run? Nothing depends on the answer before then.
+
+**Decided (Tim, 22 December): yes, with two safeguards.** The early build's tree is read from GitHub's record of its commit, and must be the very tree under test. After a landing, `main`'s run compiles the changed modules again, apart from the early build. The rule is CB3 of `doc/CHECKS.md`; the figures are in `doc/reports/REPORT-I11.md` section 5.
