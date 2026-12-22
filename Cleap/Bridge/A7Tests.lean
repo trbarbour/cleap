@@ -1,4 +1,5 @@
 import Audit.Registration
+import Cleap.Bridge.AddRefRec
 import Cleap.Bridge.E8Rollback
 import Cleap.Bridge.GraphGenPair
 import Cleap.Tests.Basic
@@ -203,7 +204,7 @@ reference forms: [Cleap.Bridge.A7Tests.Closed.threeRec.M1.toRef_case, Cleap.Std.
 #logic_derive_claims threeRec
 end Closed
 
-/-! ## T1: partial predecessors (Z4)
+/-! ## T1: undefined predecessors (Z4)
 
 For each row, `succ failed` (or `succ (succ failed)`) under a branch that ignores what is undefined,
 which has a result, and one that needs it, which has none. The run and the theorem agree. -/

@@ -1,0 +1,3 @@
+decl 220 none
+proof 1232 propext + Quot.sound
+proof 142 none

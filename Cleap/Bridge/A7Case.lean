@@ -229,7 +229,7 @@ inductive Alt where
   | one
   | more (w : Val .nat)
 
-/-- **The alternative a partial number selects**: none while the constructor the match inspects is
+/-- **The alternative a number selects, defined or not**: none while the constructor the match inspects is
 undefined; `w` itself is never inspected. -/
 def select : Val .nat → Option Alt
   | .bot => none

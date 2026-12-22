@@ -20,7 +20,7 @@ doc/TASK-A7.md.
   asks beyond that: with the predecessor undefined the program has no result, so the branch may have
   none (Z4). The inner case on the known predecessor is resolved by `*.knownZero` and `*.knownSucc`.
 * **H2**, `three_iff`: the nested case derives exactly what the alternative selected by the compiled
-  match (`select`) derives, at every number the scrutinee derives, partial ones included.
+  match (`select`) derives, at every number the scrutinee derives, undefined and half-defined ones included.
   `pval_caseThree` is the same reading of the generated matcher's reference form.
 * **Four alternatives** (Z7) follow by iteration: `*.split` turns a branch paired at the two known
   predecessors into one paired at every predecessor, and it can be applied to its own premise.
@@ -375,7 +375,7 @@ theorem pval_caseThree {σ : Valuation} (hσ : Coherent σ) (z a : KicsLean.N.L)
     · exact .inr (.inr (.inl ⟨by rw [h₁]; rfl, h₂⟩))
     · exact .inr (.inr (.inr ⟨w, by rw [h₁]; rfl, h₂⟩))
 
-/-- **H2: the nested case has the compiled match's results at every number**, partial ones included:
+/-- **H2: the nested case has the compiled match's results at every number**, undefined and half-defined ones included:
 it derives `v` exactly if `v` is `⊥` or the alternative selected by some value of the scrutinee
 derives it. -/
 theorem three_iff {ρ : Env Γ} {s z a : Tm Γ .nat} {b : Tm (.nat :: Γ) .nat} {v : Val .nat} :
