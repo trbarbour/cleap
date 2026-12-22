@@ -15,7 +15,8 @@ Since step I10.4 (doc/TASK-I10.md K7) the comparison is split. Nearly all its ti
 walks, one independent walk for each root; the shared walks over all roots take under a minute. So
 each part runs the shared walks **whole, in both orders**, as before, and the reference walks of its own
 roots only: root `j` of the list is in part `j mod n`. What is compared for a root doesn't depend on the
-parts. Each part writes the names of the roots it compared; the cover check, a run of its own, compares
+parts. The parts are processes of their own and share
+nothing. Each part writes the names of the roots it compared; the cover check, a run of its own, compares
 these files with the list of every root (each root in one part, once), so no part is trusted to
 have divided the list rightly.
 
@@ -42,19 +43,12 @@ def partOf (roots : Array Name) (i n : Nat) : Array (Nat × Name) := Id.run do
   return out
 
 /-- **The comparison**: the positions in `part` where the shared walk's result, in the list's order
-(`fwd`) or in the reverse order (`bwd`, by position in the list), differs from the reference's.
-The reference walks are independent and pure, so they run as tasks, `width` lots of roots. -/
+(`fwd`) or in the reverse order (`bwd`, by position in the list), differs from the reference's. -/
 def mismatches {α : Type} [BEq α] [Inhabited α] (fwd bwd : Array α) (reference : Name → α)
-    (part : Array (Nat × Name)) (width : Nat) : Array Name :=
-  let lots := (List.range width).map fun w => Task.spawn fun _ => Id.run do
-    let mut bad := #[]
-    for h : k in [0:part.size] do
-      if k % width == w then
-        let (j, r) := part[k]
-        let ref := reference r
-        unless fwd[j]! == ref && bwd[j]! == ref do bad := bad.push r
-    return bad
-  lots.foldl (fun out t => out ++ t.get) #[]
+    (part : Array (Nat × Name)) : Array Name :=
+  part.filterMap fun (j, r) =>
+    let ref := reference r
+    if fwd[j]! == ref && bwd[j]! == ref then none else some r
 
 /-- **The cover check**: every root of `roots` is in exactly one part, as often as in the list, and no
 part holds another name. Each difference is one message. -/
@@ -108,8 +102,8 @@ def runPart (i n : Nat) (out : Option System.FilePath) : CommandElabM Unit := do
   let (c, t2) ← timed fun _ => sharedCheck2 env roots
   unless #[s.1, s.2, c.1, c.2].all (·.size == roots.size) do throwError "a shared walk lost a root"
   let (badS, t3) ← timed fun _ =>
-    mismatches s.1 s.2 (fun r => structuralViolations env (generated.insert r) r) part 4
-  let (badC, t4) ← timed fun _ => mismatches c.1 c.2 (fun r => (check2Axioms env r).map (·.1)) part 4
+    mismatches s.1 s.2 (fun r => structuralViolations env (generated.insert r) r) part
+  let (badC, t4) ← timed fun _ => mismatches c.1 c.2 (fun r => (check2Axioms env r).map (·.1)) part
   logInfo s!"part {i} of {n}: {part.size} of {roots.size} roots. Seconds: shared walks of check 1 \
     {t1 / 1000}, of check 2 {t2 / 1000}; reference walks of check 1 {t3 / 1000}, of check 2 {t4 / 1000}"
   unless badS.isEmpty do
@@ -150,13 +144,13 @@ private def parts3 : Array (Array Name) := #[0, 1, 2].map fun i => (partOf rs i 
 /-- A walk's result by position. -/
 private def good : Array Nat := rs.map fun n => n.toString.length
 /-- The roots that the split comparison reports over all `n` parts. -/
-private def found (fwd bwd : Array Nat) (n width : Nat) : List Name :=
-  (List.range n).flatMap fun i => (mismatches fwd bwd (·.toString.length) (partOf rs i n) width).toList
+private def found (fwd bwd : Array Nat) (n : Nat) : List Name :=
+  (List.range n).flatMap fun i => (mismatches fwd bwd (·.toString.length) (partOf rs i n)).toList
 
 -- The right memo passes; a wrong one is found, whichever order it is wrong in and whichever part has it.
-#guard (List.range 4).all fun n => (List.range 4).all fun w => found good good (n + 1) (w + 1) == []
-#guard (List.range 4).all fun n => (List.range 4).all fun w =>
-  found (good.set! 3 9) good (n + 1) (w + 1) == [`d] && found good (good.set! 4 9) (n + 1) (w + 1) == [`e]
+#guard (List.range 6).all fun n => found good good (n + 1) == []
+#guard (List.range 6).all fun n =>
+  found (good.set! 3 9) good (n + 1) == [`d] && found good (good.set! 4 9) (n + 1) == [`e]
 
 run_cmd do
   if (← IO.getEnv "MEMO_SELF_TEST").isSome then return
