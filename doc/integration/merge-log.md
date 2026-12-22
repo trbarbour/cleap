@@ -339,6 +339,48 @@ Differences from the hand table of section 3.5, each explained:
 By the script, the five clean refreshes made after selection waited 10 to 26 minutes for `main`'s run (8 to 26 by
 hand, which counted from the previous landing rather than from selection).
 
+### 3.7 The first round under step I7 (21 December), from the API
+
+`scripts/merge-log.py 279 282 281 283 285 284 286 280 287 288 291 289`, run at `2be31e9`; definitions as in section 3.6. The review's table of the same landings (`doc/REVIEW-V20-M4-G10-A5-P19-E13-I7-I8-I9.md`, section 6) measures the final run only; its eleven intervals were recomputed from the API and agree within 0.1 minute.
+
+| PR | opened | approved | selected | refresh | landed | approval to landing | own CI and review | waiting for the front | waiting for main's run | idle before the refresh | conflict resolution | refresh run queued | refresh run | a gate other than the build | idle after the last gate | held | runner min | landing run |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 279 | 07:42 | 08:36 | 08:36 | - (none) | 08:37 | 1 | 54 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 139 | 50760847868 (5 min) |
+| 282 | 08:33 | 08:44 | 08:44 | 08:45 (clean) | 08:52 | 8 | 11 | 0 | 0 | 1 | 0 | 0 | 6 | 0 | 1 | 0 | 22 | 50763008592 (6 min) |
+| 281 | 08:21 | 08:51 | 08:52 | 08:53 (clean) | 09:02 | 11 | 30 | 1 | 1 | 0 | 0 | 0 | 8 | 0 | 1 | 0 | 40 | 50764226912 (8 min) |
+| 283 | 08:36 | 09:08 | 09:08 | 09:22 (clean) | 09:38 | 31 | 32 | 0 | 0 | 14 | 0 | 0 | 16 | 0 | 1 | 0 | 92 | 50769039939 (16 min) |
+| 285 | 08:55 | 09:27 | 09:38 | 09:41 (clean) | 09:48 | 21 | 32 | 12 | 3 | 0 | 0 | 0 | 7 | 0 | 1 | 0 | 50 | 50772395035 (7 min) |
+| 284 | 08:36 | 09:34 | 09:48 | 09:50 (conflict) | 10:45 | 71 | 58 | 14 | 0 | 0 | 2 | 0 | 13 | 41 | 1 | 0 | 76 | 50774068890 (13 min) |
+| 286 | 08:56 | 10:17 | 10:45 | 11:00 (conflict) | 11:16 | 59 | 81 | 28 | 0 | 0 | 16 | 0 | 15 | 0 | 1 | 0 | 80 | 50785882331 (15 min) |
+| 280 | 08:07 | 11:23 | 11:23 | 11:17 (conflict) | 11:35 | 12 | 196 | 0 | 0 | 0 | 0 | 0 | 12 | 0 | 0 | 0 | 143 | 50788777050 (17 min) |
+| 287 | 11:36 | 11:44 | 11:44 | - (none) | 11:44 | 0 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14 | 50792024362 (7 min) |
+| 288 | 13:26 | 14:09 | 14:09 | 13:17 (conflict) | 14:10 | 1 | 43 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 74 | 50815272053 (18 min) |
+| 291 | 15:16 | 15:23 | 15:23 | - (none) | 15:23 | 1 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 14 | 50831827027 (7 min) |
+| 289 | 15:13 | 15:32 | 15:32 | 15:25 (clean) | 15:33 | 1 | 19 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 41 | 50833815166 (6 min) |
+
+Landings: 12. Approval to landing: median 9.5 min, slowest 71; within 45 minutes: 10 of 12 (targets N3: median 15, nine in ten within 45).
+- own CI and review: median 32.1 min, slowest 196
+- waiting for the front: median 0.0 min, slowest 28
+- waiting for main's run: median 0.0 min, slowest 3
+- idle before the refresh: median 0.0 min, slowest 14
+- conflict resolution: median 0.0 min, slowest 16
+- refresh run: median 6.2 min, slowest 16
+- a gate other than the build: median 0.0 min, slowest 41
+- idle after the last gate: median 0.7 min, slowest 1
+- ready queue: at most 3; busy 2.7 h; landings per busy hour 4.47
+- runner minutes per landing (the jobs' durations, every CI run on the PR's commits): median 62
+- PR 284: 2 refreshes after selection (main moved during integration)
+- PR 280: refreshed (conflict) at 11:17, before its selection at 11:23
+- PR 288: refreshed (conflict) at 13:17, before its selection at 14:09
+- PR 289: refreshed (clean) at 15:25, before its selection at 15:32
+
+Reading it:
+
+- Against round 3 (section 3.6: median 45.4, 4 of 8 within 45 minutes): the median target of N3 is met, the other (nine in ten within 45) is missed by two landings. The mix of changes differs between the rounds, so the whole difference isn't credited to I7. What is direct: waiting for `main`'s run fell from a median of 10.5 minutes to 0 (3 at most).
+- 284 took 71 minutes: 41 of them waiting for the memo comparison (CM1) after `all green`. 286 took 59: 28 behind 284, and 16 on a conflict.
+- Four landings had a refresh with a conflict (284, 286, 280, 288).
+- Before approval, "own CI and review" has a median of 32 minutes and is now the longest stage.
+
 ## 4. Summary
 
 Three rounds are logged under the single-integrator rule. 25 code PRs landed: 10 in round 1, 7 in round 2, 8 in
