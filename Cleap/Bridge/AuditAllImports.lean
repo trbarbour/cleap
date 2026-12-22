@@ -15,6 +15,7 @@ import Cleap.Bridge.A5Tests
 import Cleap.Bridge.A6Tests
 import Cleap.Bridge.A7Tests
 import Cleap.Bridge.A8Tests
+import Cleap.Bridge.A9Tests
 import Cleap.Bridge.AbsCases
 import Cleap.Bridge.AbsCasesTests
 import Cleap.Bridge.AbsLibTests
