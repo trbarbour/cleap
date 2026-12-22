@@ -1,7 +1,7 @@
 import Cleap.Bridge.V20G3Class
 import Cleap.Bridge.E8Rollback
 import Cleap.Tests.RegressCore
-import Audit.Registration
+import Audit.RegistrationCheck
 
 /-!
 # Cleap.Bridge.V20Fixtures: `#logic_g3_class` on `List.filter`, and its refusals (step V20.2)

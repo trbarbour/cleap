@@ -1,6 +1,10 @@
 import Cleap.Bridge.M6Client
 import Cleap.Bridge.M6Lines
-import Cleap.Bridge.M5Tests
+import Cleap.Bridge.M5Fixtures
+import Cleap.Bridge.E8Rollback
+import Cleap.Bridge.GraphGenPair
+import Cleap.Bridge.NegTableGen
+import Audit.RegistrationCheck
 
 /-!
 # Cleap.Bridge.M6Tests: every requested value answered with a member or an exclusion (step M6)

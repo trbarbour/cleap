@@ -1,4 +1,5 @@
-import Cleap.Bridge.AuditAll
+import Cleap.Meta.AuditChecks
+import Cleap.Bridge.AuditAllImports
 
 /-!
 # Cleap.Bridge.E4Boundary: the structural walk under the old and the new boundary (step E4, C8)
