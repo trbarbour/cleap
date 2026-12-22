@@ -454,8 +454,4 @@ def Reading.line (r : Reading) : String :=
   s!"{repr r.body}; once per path: {r.body.linear}; the contexts read their result \
     {", ".intercalate (r.uses.toList.map toString)} times"
 
-/-- `#occurrences G`: the data read from `G`, or the refusal. Emits nothing. -/
-elab "#occurrences " g:ident : command => Lean.Elab.Command.liftTermElabM do
-  logInfo ((← readBody g.getId).line)
-
 end Cleap.Bridge.V21Read

@@ -185,7 +185,7 @@ structure Table (R : Type) where
 
 /-! ## R2.1, R2.3: a rule library, and a checker that knows its table (B1, B7, B9) -/
 
-/-- **The scope of a rule scheme** (B9): what a certificate with this root proves about the request. -/
+/-- **The scope of a certificate** (B9): what it proves about the request. -/
 inductive Scope where
   /-- No total result at this input. -/
   | noResult
@@ -194,7 +194,7 @@ inductive Scope where
   deriving DecidableEq, Repr
 
 /-- **A library of absence rules** (Fable's ruling 1 on R2, item 0): rule schemes (roots), proof
-trees (certificates) with their root, each scheme's scope, and the admissible certificates with
+trees (certificates) with their root and scope, and the admissible certificates with
 their exclusion. The generic layer is parametric in it; the command uses `ValRule.libXV` (step A4;
 step A1's `libA` was retired in step A5). -/
 structure RuleLib where
@@ -207,15 +207,17 @@ structure RuleLib where
   label : Root → String
   /-- A certificate as text: the printed explanation is a function of the checked tree (B14). -/
   text : Cert → String
-  scope : Root → Scope
+  /-- What a certificate proves about the request. It is the certificate's, not its root's: one of the root
+  `alternatives` may exclude one value or every value (step M8.1). -/
+  scope : Cert → Scope
   /-- The admissible certificates (B3), about the value `v`. -/
   Adm : {Γ : Ctx} → {a : Ty} → Cert → Env Γ → Tm Γ a → Val a → Prop
   /-- Every admissible certificate excludes its value, when total. -/
   excl : ∀ {Γ : Ctx} {a : Ty} {c : Cert} {ρ : Env Γ} {e : Tm Γ a} {v : Val a},
     Adm c ρ e v → Total v → ¬ Derives ρ e v
-  /-- A scheme of scope `noResult` excludes every total value (B9). -/
+  /-- A certificate of scope `noResult` excludes every total value (B9). -/
   noResult : ∀ {Γ : Ctx} {a : Ty} {c : Cert} {ρ : Env Γ} {e : Tm Γ a} {v : Val a},
-    scope (root c) = .noResult → Adm c ρ e v → Cleap.Bridge.AbsRules.Excl ρ e
+    scope c = .noResult → Adm c ρ e v → Cleap.Bridge.AbsRules.Excl ρ e
 
 attribute [instance] RuleLib.decRoot
 
@@ -277,12 +279,12 @@ structure TableChecker (L : RuleLib) where
   absent : {Γ : Ctx} → {a : Ty} → Table L.Root → Env Γ → Tm Γ a → Option L.Cert
   absent_sound : ∀ {Γ : Ctx} {a : Ty} {tbl : Table L.Root} {ρ : Env Γ} {e : Tm Γ a} {c : L.Cert},
     absent tbl ρ e = some c →
-      L.root c ∈ tbl.names ∧ L.scope (L.root c) = .noResult ∧ ∀ v, L.Adm c ρ e v
+      L.root c ∈ tbl.names ∧ L.scope c = .noResult ∧ ∀ v, L.Adm c ρ e v
   /-- Where the absence search knows the table at the input. -/
   absentExact : {Γ : Ctx} → {a : Ty} → Table L.Root → Env Γ → Tm Γ a → Bool
   absent_exact : ∀ {Γ : Ctx} {a : Ty} {tbl : Table L.Root} {ρ : Env Γ} {e : Tm Γ a},
     absentExact tbl ρ e = true → absent tbl ρ e = none →
-      ∀ c, L.root c ∈ tbl.names → L.scope (L.root c) = .noResult → ¬ ∀ v, L.Adm c ρ e v
+      ∀ c, L.root c ∈ tbl.names → L.scope c = .noResult → ¬ ∀ v, L.Adm c ρ e v
   /-- The checker's name, as a reply names it (step A5, Z2). -/
   name : String := "a supplied checker"
   /-- **Z2, the searches inexact at this input** (step A5): where the checker decides its knowledge
@@ -311,11 +313,11 @@ structure AbsenceSearch (L : RuleLib) where
   absent : {Γ : Ctx} → {a : Ty} → Table L.Root → Env Γ → Tm Γ a → Option L.Cert
   absent_sound : ∀ {Γ : Ctx} {a : Ty} {tbl : Table L.Root} {ρ : Env Γ} {e : Tm Γ a} {c : L.Cert},
     absent tbl ρ e = some c →
-      L.root c ∈ tbl.names ∧ L.scope (L.root c) = .noResult ∧ ∀ v, L.Adm c ρ e v
+      L.root c ∈ tbl.names ∧ L.scope c = .noResult ∧ ∀ v, L.Adm c ρ e v
   absentExact : {Γ : Ctx} → {a : Ty} → Table L.Root → Env Γ → Tm Γ a → Bool
   absent_exact : ∀ {Γ : Ctx} {a : Ty} {tbl : Table L.Root} {ρ : Env Γ} {e : Tm Γ a},
     absentExact tbl ρ e = true → absent tbl ρ e = none →
-      ∀ c, L.root c ∈ tbl.names → L.scope (L.root c) = .noResult → ¬ ∀ v, L.Adm c ρ e v
+      ∀ c, L.root c ∈ tbl.names → L.scope c = .noResult → ¬ ∀ v, L.Adm c ρ e v
 
 /-- **No absence search supplied**: nothing, never exact. Its name says what it is; a reply built on
 it says "no certificate found" for every absence request. -/
@@ -327,11 +329,11 @@ def AbsenceSearch.unknown (L : RuleLib) : AbsenceSearch L where
 
 /-- **A library with no scheme of scope *no result*** (a value library): nothing, exact, since no
 root can be of that scope. -/
-def AbsenceSearch.none (L : RuleLib) (h : ∀ r, L.scope r ≠ .noResult) : AbsenceSearch L where
+def AbsenceSearch.none (L : RuleLib) (h : ∀ c, L.scope c ≠ .noResult) : AbsenceSearch L where
   absent _ _ _ := Option.none
   absent_sound h := nomatch h
   absentExact _ _ _ := true
-  absent_exact _ _ c _ hs _ := h (L.root c) hs
+  absent_exact _ _ c _ hs _ := h c hs
 
 /-- A supplied checker from a single-answer function: its soundness, not exact, listing its one
 answer (not exact); its absence search is supplied (step A4, T2). -/
@@ -400,9 +402,9 @@ structure RootChecker (L : RuleLib) where
     L.Adm c ρ e v → (find (L.root c) ρ e v).isSome = true
   abs : {Γ : Ctx} → {a : Ty} → L.Root → Env Γ → Tm Γ a → Option L.Cert
   abs_sound : ∀ {Γ : Ctx} {a : Ty} {r : L.Root} {ρ : Env Γ} {e : Tm Γ a} {c : L.Cert},
-    abs r ρ e = some c → L.root c = r ∧ L.scope r = .noResult ∧ ∀ v, L.Adm c ρ e v
+    abs r ρ e = some c → L.root c = r ∧ L.scope c = .noResult ∧ ∀ v, L.Adm c ρ e v
   abs_complete : ∀ {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {c : L.Cert},
-    L.scope (L.root c) = .noResult → (∀ v, L.Adm c ρ e v) → (abs (L.root c) ρ e).isSome = true
+    L.scope c = .noResult → (∀ v, L.Adm c ρ e v) → (abs (L.root c) ρ e).isSome = true
 
 namespace RootChecker
 
@@ -470,7 +472,7 @@ def TableChecker.ofRoots {L : RuleLib} (rc : RootChecker L) : TableChecker L whe
   absent_sound h :=
     have ⟨r, hr, hf⟩ := List.exists_of_findSome?_eq_some h
     have ⟨hroot, hsc, hadm⟩ := rc.abs_sound hf
-    ⟨hroot ▸ hr, hroot ▸ hsc, hadm⟩
+    ⟨hroot ▸ hr, hsc, hadm⟩
   absentExact _ _ _ := true
   absent_exact _ h c hc hsc hall := by
     have hn := List.findSome?_eq_none_iff.mp h _ hc
@@ -515,12 +517,12 @@ structure RootSearch (L : RuleLib) where
     findExact r ρ e v = true → find r ρ e v = none → ∀ c, L.root c = r → ¬ L.Adm c ρ e v
   abs : {Γ : Ctx} → {a : Ty} → L.Root → Env Γ → Tm Γ a → Option L.Cert
   abs_sound : ∀ {Γ : Ctx} {a : Ty} {r : L.Root} {ρ : Env Γ} {e : Tm Γ a} {c : L.Cert},
-    abs r ρ e = some c → L.root c = r ∧ L.scope r = .noResult ∧ ∀ v, L.Adm c ρ e v
+    abs r ρ e = some c → L.root c = r ∧ L.scope c = .noResult ∧ ∀ v, L.Adm c ρ e v
   /-- Where `abs` is proved exact for the root at the input. -/
   absExact : {Γ : Ctx} → {a : Ty} → L.Root → Env Γ → Tm Γ a → Bool
   abs_exact : ∀ {Γ : Ctx} {a : Ty} {r : L.Root} {ρ : Env Γ} {e : Tm Γ a},
     absExact r ρ e = true → abs r ρ e = none →
-      ∀ c, L.root c = r → L.scope r = .noResult → ¬ ∀ v, L.Adm c ρ e v
+      ∀ c, L.root c = r → L.scope c = .noResult → ¬ ∀ v, L.Adm c ρ e v
   /-- The root requests of one listing, which may share work; each returns what `find` returns. -/
   requests : {Γ : Ctx} → {a : Ty} → Env Γ → Tm Γ a → Requests L a := fun ρ e => ⟨fun r v => find r ρ e v⟩
   requests_eq : ∀ {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) (r : L.Root) (v : Val a),
@@ -552,7 +554,7 @@ def RootChecker.toSearch {L : RuleLib} (rc : RootChecker L) : RootSearch L where
   abs_sound := rc.abs_sound
   absExact _ _ _ := true
   abs_exact {_ _ r ρ e} _ h c hc hsc hall := by
-    have hs := rc.abs_complete (hc ▸ hsc) hall
+    have hs := rc.abs_complete hsc hall
     rw [hc, h] at hs
     cases hs
 
@@ -612,7 +614,7 @@ def TableChecker.ofRootSearch {L : RuleLib} (rs : RootSearch L) : TableChecker L
   absent_sound h :=
     have ⟨r, hr, hf⟩ := List.exists_of_findSome?_eq_some h
     have ⟨hroot, hsc, hadm⟩ := rs.abs_sound hf
-    ⟨hroot ▸ hr, hroot ▸ hsc, hadm⟩
+    ⟨hroot ▸ hr, hsc, hadm⟩
   absentExact tbl ρ e := tbl.names.all (rs.absExact · ρ e)
   absent_exact hx h c hc hsc hall :=
     rs.abs_exact (all_mem hx hc) (List.findSome?_eq_none_iff.mp h _ hc) c rfl hsc hall
@@ -1118,6 +1120,9 @@ inductive SelectionLaw where
   | twoUnknowns
   /-- The least numbers that satisfy the guards (step M7.2), outermost binder first. -/
   | leastNumbers (unknowns : List Nat)
+  /-- Numbers raised until the guards hold, where a guard pushes up two unknowns: what it lacks is shared between
+  them, each way tried in turn (step M8.3), outermost binder first. -/
+  | sharedNumbers (unknowns : List Nat)
   deriving DecidableEq, Repr
 
 /-- Where a positive reply's witness came from (Q5; step R4, S9): supplied with the request, or
@@ -1684,7 +1689,7 @@ def Status.render (L : RuleLib) (names : List L.Root) (st : Status L.Cert L.Root
       and the result is the requested value)"
   | .certified c all =>
     let r := L.root c
-    let what := match L.scope r with
+    let what := match L.scope c with
       | .noResult => "no result at this input"
       | .valueExcluded => "this value is excluded"
     let uses := libraryUses L names c
@@ -1727,7 +1732,7 @@ admissible at every value. -/
 structure Absent (L : RuleLib) (tbl : Table L.Root) {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) where
   c : L.Cert
   enabled : L.root c ∈ tbl.names
-  scope : L.scope (L.root c) = .noResult
+  scope : L.scope c = .noResult
   adm : ∀ v, L.Adm c ρ e v
 
 section Absent
@@ -1770,7 +1775,7 @@ inductive AnyExplained (ρ : Valuation) : Type where
   | absent (A : Absent L tbl (Inp.env req.input) q.body)
   | hasResult (w : Witness q.body req.input) (prov : Provenance)
   | noRule (hx : ck.absentExact tbl (Inp.env req.input) q.body = true)
-      (h : ∀ c, L.root c ∈ tbl.names → L.scope (L.root c) = .noResult →
+      (h : ∀ c, L.root c ∈ tbl.names → L.scope c = .noResult →
         ¬ ∀ v, L.Adm c (Inp.env req.input) q.body v)
   | noCertificate (hx : ck.absentExact tbl (Inp.env req.input) q.body = false)
       (h : ck.absent tbl (Inp.env req.input) q.body = none)
@@ -1943,6 +1948,7 @@ def AnyStatus.render {V : Type} (L : RuleLib) (names : List L.Root) (text : V �
   | .hasResult v (.generated .oneUnknown) => s!"has a result: {text v} (a witness generated from the source's selection law: the result at the lower endpoint of the private unknown's interval; checked: a total value derived at the input)"
   | .hasResult v (.generated .twoUnknowns) => s!"has a result: {text v} (a witness generated from the lower endpoints of the private intervals; checked: a total value derived at the input)"
   | .hasResult v (.generated (.leastNumbers us)) => s!"has a result: {text v}{unknownsText privs us} (a witness generated from the least numbers that satisfy the guards; checked: a total value derived at the input)"
+  | .hasResult v (.generated (.sharedNumbers us)) => s!"has a result: {text v}{unknownsText privs us} (a witness generated by raising the private unknowns until the guards hold, trying in turn the ways to share between two of them what a guard lacks; checked: a total value derived at the input)"
   | .noRule => "unanswered: no rule of scope \"no result\" in the table applies (the absence search is exact for the table at this input)"
   | .noCertificate g => s!"unanswered: no certificate of absence found (the absence search returned nothing; its knowledge of the table is not supplied)\n{g.render L.label}; {noRefutationNote}"
   | .unattainable => "unattainable: no valuation of the domain has this input"

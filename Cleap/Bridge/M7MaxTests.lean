@@ -168,8 +168,11 @@ example (ρ : Env _) (v : Val .nat) : Derives ρ maxF.negQuery.body v ↔
 
 /-- **H4**: at `p = q = 3`, 5 is excluded exactly because each side's line has a certificate. -/
 example : ∀ p ∈ lines maxF.negQuery.body, ∃ c : LineCert,
-    c.cert.leaf (Inp.env (maxF.input 3 3)) p.2 (.ofNat 5) = true :=
-  ValRule.linesOk_mem (cs := [.valueClash 1 [5, 0], .valueClash 2 [0, 5]]) (by decide +kernel)
+    c.cert.leaf (Inp.env (maxF.input 3 3)) p.2 (.ofNat 5) = true := fun p hp => by
+  have h : linesOk (Inp.env (maxF.input 3 3)) (.ofNat 5) (lines maxF.negQuery.body)
+      [.valueClash 1 [5, 0], .valueClash 2 [0, 5]] = true := by decide +kernel
+  obtain ⟨c, -, hc⟩ := ValRule.linesOk_mem h p hp
+  exact ⟨c, hc⟩
 
 /-! ## The replies -/
 

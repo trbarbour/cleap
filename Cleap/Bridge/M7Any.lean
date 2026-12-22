@@ -1,5 +1,7 @@
 import Cleap.Bridge.M6Member
 import Cleap.Bridge.M7Fixed
+import Cleap.Bridge.M8Diff
+import Cleap.Bridge.M8Split
 
 /-!
 # Cleap.Bridge.M7Any: any witness, where a guard relates the private numbers (step M7.2)
@@ -13,7 +15,8 @@ each. Where a guard relates them, the least numbers that satisfy the guards are 
   result. No fact about the proposal is a premise.
 * `least_decides` (H2): at a total input, where every guard pushes up at most one private number, the
   result is a sum and the search ends, there is a witness or a clash of the guards.
-* `source`: the laws of steps R4 and M5 where they apply, else the least numbers.
+* `source`: the laws of steps R4 and M5 where they apply, else the least numbers; where those fail, the least
+  numbers of the guards that are differences (step M8.2), then the shares of a guard that pushes up two (M8.3).
 * `why?` (X5): why a request for any result has no answer.
 -/
 
@@ -298,13 +301,31 @@ theorem fix_two {c : Con} {i a : Nat} (hl : c.cs.length = 2) (hi : i < 2) :
 
 /-! ## The source of witnesses -/
 
-/-- The witness at the least numbers, checked. -/
-def least {Γ : Ctx} {c : Ty} (body : Tm Γ c) : WitnessSource body := fun input =>
-  match leastOf (Inp.env input) body with
+/-- The witness at proposed numbers, checked on `e`, which is the body or the line of an alternative. -/
+def tryPoint {Γ : Ctx} {c : Ty} {body e : Tm Γ c} (input : Inp Γ)
+    (back : ∀ {us : List Nat} {v : Val c}, Reaches us (Inp.env input) e v → Derives (Inp.env input) body v)
+    (law : List Nat → Cleap.Bridge.NegTable.SelectionLaw) : Option (List Nat) → Option (GenWitness body input)
   | none => none
-  | some us => match h : valueAt? us (Inp.env input) body with
-    | some v => some ⟨⟨v, (valueAt?_sound h).1, (valueAt?_sound h).2.derives⟩, .leastNumbers us⟩
+  | some us => match h : valueAt? us (Inp.env input) e with
+    | some v => some ⟨⟨v, (valueAt?_sound h).1, back (valueAt?_sound h).2⟩, law us⟩
     | none => none
+
+/-- **A witness from the guards**: at their least numbers; where step M7's search gives none, at the least
+numbers of the guards that are differences (step M8.2), then at raised points (step M8.3). Each is a proposal,
+and every guard is checked at it. `trim` keeps the unknowns that the body binds before a choice. -/
+def guardWitness? {Γ : Ctx} {c : Ty} {body : Tm Γ c} (e : Tm Γ c) (input : Inp Γ)
+    (back : ∀ {us : List Nat} {v : Val c}, Reaches us (Inp.env input) e v → Derives (Inp.env input) body v)
+    (trim : List Nat → List Nat) : Option (GenWitness body input) :=
+  match tryPoint input back (fun us => .leastNumbers (trim us)) (leastOf (Inp.env input) e) with
+  | some w => some w
+  | none =>
+    match tryPoint input back (fun us => .leastNumbers (trim us)) (some (Cleap.Bridge.Diff.diffPoint (Inp.env input) e)) with
+    | some w => some w
+    | none => tryPoint input back (fun us => .sharedNumbers (trim us)) (sharedPoint? (Inp.env input) e)
+
+/-- The witness from the guards of a body without choices. -/
+def least {Γ : Ctx} {c : Ty} (body : Tm Γ c) : WitnessSource body := fun input =>
+  guardWitness? body input (fun h => h.derives) id
 
 /-- **The source of the generated `q.witness?`**: the selection law where it applies (steps R4, M5), else
 the least numbers that satisfy the guards. -/
@@ -321,14 +342,25 @@ theorem source_complete {Γ : Ctx} {a : Ty} {body : Tm Γ a} (ha : WitnessLaw.ap
 
 /-! ## Why there is no answer (X5) -/
 
+/-- What became of the ways to share out what a guard lacks: the bound on points was reached; each fails a guard;
+or some were left unsettled. -/
+inductive Ways where
+  | spent
+  | allFail
+  | unsettled
+  deriving DecidableEq, Repr
+
 /-- **Why a request for any result has no answer**: the result is not a sum of numbers; the search was
-still climbing; the guards clash, and the table lacks the rule; or a guard that pushes up two or more private
-numbers fails at the least numbers for the others. Guards are numbered from 1. -/
+still climbing; the guards clash or contradict one another round a cycle (step M8.2), and the table lacks the
+rule; or a guard that pushes up two or more private numbers fails at the least numbers for the others, and the
+ways to share out what it lacks (step M8.3) are too many or gave nothing. Guards are numbered from 1. -/
 inductive Why where
+  | cycle (edges : List Cleap.Bridge.Diff.Edge)
+  | tooWide (guard lacks : Nat) (reached : List Nat)
   | result
   | climbing
   | clash (guard : Nat) (reached : List Nat)
-  | pushesUp (guard : Nat) (reached : List Nat)
+  | pushesUp (guard : Nat) (reached : List Nat) (ways : Ways)
   deriving DecidableEq, Repr
 
 /-- The first leading guard that fails at the numbers. -/
@@ -341,9 +373,16 @@ def firstFail? : List Nat → {Γ : Ctx} → {c : Ty} → Env Γ → Tm Γ c →
 def why? {Γ : Ctx} {c : Ty} (ρ : Env Γ) (e : Tm Γ c) : Option Why :=
   match solveOf ρ e with
   | .clash g x => some (.clash g x.reverse)
-  | .climbing => some .climbing
+  | .climbing => match Cleap.Bridge.Diff.cycle? ρ e with
+    | some p => some (.cycle (Cleap.Bridge.Diff.walkEdges (Cleap.Bridge.Diff.guardEdges ρ e) p.2))
+    | none => some .climbing
   | .least x =>
-    if sumBody e then (firstFail? x.reverse ρ e).map fun g => .pushesUp g x.reverse else some .result
+    if sumBody e then (firstFail? x.reverse ρ e).map fun g => match shareOf ρ e with
+      | .tooWide g' d y => .tooWide g' d y.reverse
+      | .spent => .pushesUp g x.reverse .spent
+      | .tried false => .pushesUp g x.reverse .allFail
+      | _ => .pushesUp g x.reverse .unsettled
+    else some .result
 
 open Cleap.Bridge.NegTable (OutcomeG AnyExplained AnyRequest NegQuery Table RuleLib TableChecker) in
 /-- Why an absence request has no answer, from its request (what `#logic_neg_show` reads beside an
@@ -358,6 +397,13 @@ def Why.render (names : List String) : Why → String
   | .result => "undecided: no witness is looked for, since the result is not read as a sum of numbers"
   | .climbing => s!"undecided: still climbing after {fuel} steps towards numbers that satisfy the guards"
   | .clash g us => s!"no result: guard {g} fails at {NegTable.numbersText names us} and above, and the other guards allow nothing smaller; the rule guardsClash, which certifies this, is not in the table"
-  | .pushesUp g us => s!"undecided: guard {g} pushes up two or more private unknowns, so the search left it out; it fails at {NegTable.numbersText names us}, the least numbers for the guards that were searched"
+  | .cycle es => s!"no result: the guards contradict one another: {Cleap.Bridge.Diff.cycleText names.reverse es}; the rule guardsClash, which certifies this, is not in the table"
+  | .tooWide g d us => s!"undecided: guard {g} lacks {d} at {NegTable.numbersText names us}, and the ways to share that between two private unknowns are tried only up to {wide}"
+  | .pushesUp g us w =>
+    let at_ := s!"{NegTable.numbersText names us}, the least numbers for the guards that push up one"
+    match w with
+    | .spent => s!"undecided: guard {g} pushes up two private unknowns and fails at {at_}; the first {points} ways to raise them gave no answer"
+    | .allFail => s!"undecided: guard {g} pushes up two private unknowns and fails at {at_}; each way to raise them fails a guard, which no rule certifies"
+    | .unsettled => s!"undecided: guard {g} pushes up two or more private unknowns and fails at {at_}; the ways to raise them were not all settled (a guard that pushes up three or more is not shared out)"
 
 end Cleap.Bridge.AnyWitness

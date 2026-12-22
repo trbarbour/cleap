@@ -422,35 +422,22 @@ the prediction of the source subterm at [1, 1]:
 /-! ## T5: the shapes refused (Z7) -/
 
 /-! A call one below the parameter, alone or with one two below, is refused by the lifter, before the
-reader sees it: its two mutually recursive levels have no structural recursion there. Lean's message
-goes on with advice that the repository's keyword check forbids in a source, so only its head is
-pinned. -/
-
-/-- Elaborate the command, undo it, and report the first two lines of each message it logs. -/
-elab "#message_heads " c:command : command => do
-  let s ← get
-  modify ({ · with messages := {} })
-  Lean.Elab.Command.elabCommandTopLevel c
-  let msgs := (← get).messages.toList
-  set s
-  for m in msgs do
-    let text ← m.data.toString
-    Lean.logInfo ("\n".intercalate ((text.splitOn "\n").take 2))
+reader sees it: its two mutually recursive levels have no structural recursion there. Since step A9 the
+lifter says so by name (`A9Tests`). -/
 
 /--
-info: fail to show termination for
-  Cleap.Bridge.A8Tests.below.G
+error: logic: `Cleap.Bridge.A8Tests.below` makes the recursive call `below (N.succ n)` in the alternative `succ (succ n)`, where the supported argument is `n`. Lean accepts the recursion of `Cleap.Bridge.A8Tests.below`; the present translation has no justification for a call of this shape.
 -/
 #guard_msgs in
-#message_heads @[logic] def below : N → N
+@[logic] def below : N → N
   | .zero => .zero | .succ .zero => .zero | .succ (.succ n) => .succ (below (.succ n))
 /--
-info: fail to show termination for
-  Cleap.Bridge.A8Tests.fib.G
+error: logic: `Cleap.Bridge.A8Tests.fib` makes the recursive call `fib (N.succ n)` in the alternative `succ (succ n)`, where the supported argument is `n`. Lean accepts the recursion of `Cleap.Bridge.A8Tests.fib`; the present translation has no justification for a call of this shape.
 -/
 #guard_msgs in
-#message_heads @[logic] def fib : N → N
+@[logic] def fib : N → N
   | .zero => .zero | .succ .zero => .succ .zero | .succ (.succ n) => add (fib n) (fib (.succ n))
+
 /-- Four alternatives. -/
 @[logic] def third : N → N
   | .zero => .zero | .succ .zero => .zero | .succ (.succ .zero) => .zero
