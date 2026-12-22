@@ -1,0 +1,19 @@
+Cleap.Bridge.A8Tests.half.A1.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A8Tests.half.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A8Tests.moves.A1.L: internal 2 over future frames; public: fixed, fixed; no call site observed uses one
+Cleap.Bridge.A8Tests.moves.L: internal 2 over future frames; public: fixed, fixed; no call site observed uses one
+Cleap.Bridge.A8Tests.parity.A1.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A8Tests.parity.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A8Tests.regF.A1.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A8Tests.regF.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A8Tests.stepL.A1.L: internal 2 over future frames; public: fixed, fixed; no call site observed uses one
+Cleap.Bridge.A8Tests.stepL.L: internal 2 over future frames; public: fixed, fixed; no call site observed uses one
+Cleap.Bridge.A8Tests.stepR.A1.L: internal 2 over future frames; public: fixed, fixed; no call site observed uses one
+Cleap.Bridge.A8Tests.stepR.L: internal 2 over future frames; public: fixed, fixed; no call site observed uses one
+Cleap.Bridge.A8Tests.swapped.A1.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A8Tests.swapped.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A8Tests.third.A1.A2.L: internal 3 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A8Tests.third.A1.L: internal 3 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A8Tests.third.L: internal 3 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A8Tests.twice.A1.L: internal 2 over future frames; public: fixed; no call site observed uses one
+Cleap.Bridge.A8Tests.twice.L: internal 2 over future frames; public: fixed; no call site observed uses one

@@ -67,11 +67,17 @@ error: #logic_graph: the pair's joint readers (as for `#logic_pair_source`) refu
 #logic_graph mixed public p x
 
 set_option linter.unusedVariables false in
-/-- **The mutant** (M5): a separately allocated pair under the same constraint; `p` is never read. -/
+/-- **The mutant** (M5): a separately allocated pair under the same constraint; `p` is never read.
+Since step A8 it is paired with its own source term (`qaM.sourceA`), the unread pair at the root that
+the program allocates. Its closed claims against `qa`'s term hold as well (T3 below): only the graph
+tells the two apart. -/
 @[logic] def qaM : N × N := let p : N × N := free; let q : N × N := free; atom!(1 ≤ q.1) &> q
 
 /--
-error: #logic_pair_source: the shared binding 1 is `free` and unused: no hole realises it
+info: Cleap.Bridge.G4Query.qaM.sourceA: one application of `Cleap.Bridge.PairEnvJoint.SourceLevelA.env_rule2` (joint); key: Cleap.Bridge.G4Query.qaM.guard_shape; realisation: binding 1: free, the pair hole on [0], binding 2: free, the pair hole on [1]
+guard: an atom on field 0 of the pair on [1] (GSAm, GCAm; keeps the realisation)
+result: keeps the realisation
+registered as `source`
 -/
 #guard_msgs in
 #logic_pair_source qaM
@@ -350,17 +356,6 @@ info: true
 #guard_msgs in #eval reaches ``Cleap.Bridge.G4Tutorial.qa.sound ``Cleap.Bridge.G4Tutorial.qa.sourceA `Cleap.Bridge.G4Tutorial.qa
 
 /-! ## T3 (C4, M5): the mutant -/
-
-/-- The mutant's program, unfolded: the guard on the first field of the second hole. -/
-theorem qaM.guard_shape : ∀ (n : Nat),
-    qaM.L n Supply.root =
-      Prod.L.guard (Supply.site 2 Supply.root).id
-        (KicsLean.Constraint.atom
-          { terms := [] ++ [(KicsLean.ID.arg 0 (Supply.idAt 1 Supply.root), -1)], const := 1,
-            rel := KicsLean.LinRel.le })
-        (KicsLean.ensure.G (KicsLean.NonDet.hole (Supply.idAt 1 Supply.root)) KicsLean.cutK
-          (Bool.L.ofRef KicsLean.Bool.L.true).toRef) := by
-  intro n; cases n <;> rfl
 
 /-- The pair type of the runtime. -/
 abbrev PNN := Prod.L Cleap.Std.N.L Cleap.Std.N.L

@@ -88,7 +88,7 @@ def testTree : MetaM (List Name) := do
   return (← closure).filter fun m => (`Cleap.Tests).isPrefixOf m || m == `KicsLean.Tests
 
 /--
-info: 149
+info: 154
 -/
 #guard_msgs in
 run_meta do logInfo m!"{(← closure).length}"
@@ -130,13 +130,17 @@ run_meta do
 info: [Cleap.Bridge.A6Refine,
  Cleap.Bridge.A7Case,
  Cleap.Bridge.A7Rules,
+ Cleap.Bridge.A8RecTwo,
+ Cleap.Bridge.A8Unused,
  Cleap.Bridge.CaseRec,
  Cleap.Bridge.CaseRecIndexed,
  Cleap.Bridge.CheckedOp,
  Cleap.Bridge.CoverJoint,
+ Cleap.Bridge.DetBind,
  Cleap.Bridge.Encoding,
  Cleap.Bridge.Extract,
  Cleap.Bridge.Faithful,
+ Cleap.Bridge.GraphRead,
  Cleap.Bridge.NoAtomRules,
  Cleap.Bridge.PVal,
  Cleap.Bridge.PairCase,
@@ -190,6 +194,7 @@ info: [Cleap.Bridge.A6Refine,
  Cleap.Source.CaseRefine,
  Cleap.Source.Checked,
  Cleap.Source.Recursion,
+ Cleap.Source.RecursionTwo,
  Cleap.Source.Renaming,
  Cleap.Source.Semantics,
  Cleap.Source.Syntax,

@@ -1,4 +1,5 @@
 import Lean
+import Cleap.Source.RecursionTwo
 import Cleap.Source.Syntax
 import Cleap.Placeholders
 import Cleap.Bridge.CheckedOp
@@ -37,12 +38,14 @@ types. Terms:
 | (S3) `a =:= b` (`Logic.unify a b`) | `eq a b` |
 | (S3) `c &> x` (`Logic.ensure c x`) | `guard c x` |
 | (V2.4) `f a₁ … aₙ`, `f` a structural recursion on a number with one recursive call | `recNat x z step` (`recCallOf`), non-variable arguments first bound by `let` |
+| (A8) such an `f` with the alternatives `z`, `s z` and `s (s n)`, its one call at `n` | `rec2 x z o step` (`recTwoOf`), a defined term |
 | (V2.4) `if h : c then g … h else failed` with a registered `CheckedOp` | `checked o x y` (`checkedOf`) |
 | (B2.4) `f a₁ … aₙ`, `f` a non-recursive `@[logic]` declaration read open | `let_ a₁ (… (let_ aₙ body))` (`callOf`), `body` the open term of `f` |
 
 A recursion is read only when its pre-definition (`Structural.eqnInfoExt`, as the lifter reads
 it) is a `match` on its parameters that decides on the recursive one alone, and its successor
-alternative calls it once, on the predecessor and the unchanged other parameters. Mutual and
+alternative calls it once, on the predecessor and alternative calls it once, on the predecessor and the unchanged other parameters; or it has three
+alternatives and the third calls it once, two below (step A8). Mutual and
 well-founded recursion, several recursive calls, a recursion on a non-number and an alternative
 that reads the recursive parameter are refused. A checked conditional is read only when a
 `CheckedOp` instance proves, against `Op2.eval`, that its condition and callee compute the
@@ -360,6 +363,48 @@ def callsOf (c : Name) (e : Expr) : Array Expr :=
         | _ => acc
   go (e.approxDepth.toNat + 1) e #[]
 
+/-- **A recursion that steps by two** (step A8, Z6, Z7). The `match` of the recursion `c`
+inspects the predecessor of the recursive parameter: its alternatives are `zero`, `succ zero` and
+`succ (succ n)`, and there is one recursive call, at `n`, with the other parameters unchanged. It is read
+as `rec2 x z o step` (`Tm.rec2`; meaning `rec2_iff`): `z` and `o` are the alternatives at zero and one,
+`step` the third one with the result at `n` bound to `#0` and `n` to `#1`. Where the third alternative
+reads the predecessor of the parameter, that is `succ n`.
+
+The rest is refused by name: a match that inspects `n` too, a call at `succ n`, a call that changes
+another argument, and more than one call. Two calls at `n` would share one result here, and in the
+program each makes its own choices. -/
+def recTwoOf (rec : Scope → Expr → ReadM Expr) (s : Scope) (c : Name) (m : MatcherApp)
+    (args ps : Array Expr) (k : Nat) (cz cs : Name) (cty tz eo body : Expr) :
+    ReadM Expr := do
+  withLocalDeclD `n (← inferType ps[k]!) fun n => do
+  let zero := Lean.mkConst cz
+  let succ (e : Expr) := mkApp (Lean.mkConst cs) e
+  if eo.containsFVar ps[k]!.fvarId! then
+    throwError "source%: the alternative `{succ zero}` of a recursion reads the recursive parameter{indentExpr eo}"
+  let some (kt, at') ← altWith m (m.discrs.map fun d => if d == ps[k]! then succ (succ n) else d)
+    | throwError "source%: the recursion's `match` inspects its recursive parameter below `{succ (succ n)}` (four alternatives or more), which is not in the fragment: a recursion has the alternatives `{zero}` and `{succ n}`, or `{zero}`, `{succ zero}` and `{succ (succ n)}`{indentExpr body}"
+  let et := m.alts[kt]!.beta at'
+  if et.containsFVar ps[k]!.fvarId! then
+    throwError "source%: the alternative `{succ (succ n)}` of a recursion reads the recursive parameter{indentExpr et}"
+  unless (callsOf c eo).isEmpty do
+    throwError "source%: the alternative `{succ zero}` of a recursion that steps by two calls it again{indentExpr eo}"
+  let calls := callsOf c et
+  for call in calls do
+    let cargs := call.getAppArgs
+    if cargs.size == ps.size && cargs[k]! == succ n then
+      throwError "source%: a recursion with the alternatives `{zero}`, `{succ zero}` and `{succ (succ n)}` calls itself at `{succ n}`, one below its parameter; it is in the fragment when its call is at `{n}`, two below{indentExpr call}"
+    unless cargs.size == ps.size && cargs[k]! == n &&
+        (List.range ps.size).all (fun i => i == k || cargs[i]! == args[i]!) do
+      throwError "source%: the recursive call must be on `{n}`, two below, with the other parameters unchanged{indentExpr call}"
+  unless calls.size == 1 do
+    throwError "source%: a recursion with {calls.size} recursive calls is not in the fragment (exactly one){indentExpr et}"
+  let natTy := Lean.mkConst ``Cleap.Source.Ty.nat
+  let to ← rec s eo
+  withLocalDeclD `r (← inferType et) fun r => do
+  let et' := et.replace fun x => if x == calls[0]! then some r else none
+  let tf ← rec (.binder r.fvarId! cty :: .binder n.fvarId! natTy :: s) et'
+  mkAppM ``Cleap.Source.Tm.rec2 #[← rec s args[k]!, tz, to, tf]
+
 /-- **V2.4, a structural recursion on a number** (D38, F8). The call `f a₁ … aₙ` of a
 `@[logic]` function whose pre-definition is a `match` on its parameters, with one recursive call
 in the successor alternative, on the predecessor and the unchanged other parameters, is read as
@@ -414,9 +459,9 @@ def recCallOf (rec : Scope → Expr → ReadM Expr) (s : Scope) (e : Expr) (c : 
   withLocalDeclD `p (← inferType ps[k]!) fun p => do
   let ds := m.discrs.map fun d => if d == ps[k]! then mkApp (Lean.mkConst cs) p else d
   let some (ks, as) ← altWith m ds
-    | if let some _ ← altWith m (m.discrs.map fun d =>
+    | if let some (ko, ao) ← altWith m (m.discrs.map fun d =>
           if d == ps[k]! then mkApp (Lean.mkConst cs) (Lean.mkConst cz) else d) then
-        throwError "source%: the recursion's `match` inspects the predecessor of its recursive parameter (three alternatives or more), which is not in the fragment: a recursion has the alternatives `{Lean.mkConst cz}` and `{mkApp (Lean.mkConst cs) p}`{indentExpr body}"
+        return ← recTwoOf rec s c m args ps k cz cs cty tz (m.alts[ko]!.beta ao) body
       throwError "source%: the recursion's `match` must decide on its recursive parameter alone (a fixed parameter is matched){indentExpr body}"
   let es := m.alts[ks]!.beta as
   if es.containsFVar ps[k]!.fvarId! then

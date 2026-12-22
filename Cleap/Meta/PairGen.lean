@@ -2,6 +2,7 @@ import Cleap.Meta.PairTarget
 import Cleap.Bridge.A6Refine
 import Cleap.Bridge.CaseRec
 import Cleap.Bridge.A7Rules
+import Cleap.Bridge.A8Unused
 import Cleap.Bridge.PairRouteAt
 import Cleap.Bridge.NoAtomRules
 import Cleap.Bridge.CoverJoint
@@ -35,7 +36,9 @@ is unified with the goal, and its premises become the next goals.
 | `guard (atom …) e` | `PairRoute.CmpF.atom` | `Snd.atom` |
 | `let_ e₁ e₂`, `e₁`'s target fuel-free | `PairGenRules.CmpF.letC` | `Snd.let_` |
 | `let_ e₁ e₂` | `PairLetF.CmpF.letF`, `LetCmp.of_mono` | `Snd.let_` |
+| `let_ e₁ e₂`, `e₂` reads nothing of an `e₁` that allocates | `PairLetF.CmpF.letDrop`, `A7Rules.Demandless.of_unneeded` (step A8) | `A8Unused.Snd.letUnread` |
 | `recNat s z f` | `PairRec.CmpF.recNat` (`s` complete at one fuel) | `Snd.recNat` |
+| `rec2 s z o f`, a recursion that steps by two | `A8RecTwo.CmpF.rec2`, as `recNat` (step A8) | `A8RecTwo.Snd.rec2` |
 | `caseNat s z f`, no recursion inside | `Cmp.toF` at fuel 1 of `Cmp.case` | `Snd.case` |
 | `caseNat s z f`, recursion in a branch, `s`'s target fuel-free | `CaseRec.CmpF.caseF` (step V6.4) | `Snd.case` |
 | `caseNat s z f`, `s`'s target depends on the fuel | `CaseRec.CmpF.caseRec`, each premise generated (step V7.1) | `Snd.case` |
@@ -194,6 +197,7 @@ partial def solveSupp (log : RuleLog) (g : MVarId) : MetaM Unit := g.withContext
     | some ``KicsLean.N.L.hole => pure ``Cleap.Bridge.PairComplete.Supp.hole
     | some ``Cleap.choice2 => pure ``Cleap.Bridge.PairGenRules.Supp.choice2
     | some ``Cleap.Bridge.PairRec.recL => pure ``Cleap.Bridge.PairRec.Supp.recL
+    | some ``Cleap.Bridge.A8RecTwo.rec2L => pure ``Cleap.Bridge.A8RecTwo.Supp.rec2L
     | some ``Cleap.Bridge.PVal.caseL => pure ``Cleap.Bridge.PairComplete.Supp.caseL
     | some ``Cleap.Bridge.A7Case.caseV => pure ``Cleap.Bridge.A7Rules.Supp.caseV
     | some ``KicsLean.ensure.L =>
@@ -221,6 +225,7 @@ partial def solveApprox (log : RuleLog) (g : MVarId) : MetaM Unit := g.withConte
   let rule ← match a'.getAppFn.constName? with
     | some ``KicsLean.N.L.succ => pure ``KicsLean.N.L.Approx.succ
     | some ``Cleap.Bridge.PairRec.recL => pure ``Cleap.Bridge.PairGenRules.recL_mono_all
+    | some ``Cleap.Bridge.A8RecTwo.rec2L => pure ``Cleap.Bridge.A8RecTwo.rec2L_mono_all
     | some ``Cleap.Bridge.PVal.caseL => pure ``Cleap.Bridge.CaseRec.caseL_mono_all
     | some ``Cleap.Bridge.A7Case.caseV => pure ``Cleap.Bridge.A7Rules.caseV_mono_all
     | some ``Cleap.choice2 => pure ``Cleap.choice2_mono
@@ -312,21 +317,34 @@ def rootsUnder (gen : Gen) (src : Expr) (path : Path) : MetaM Expr := do
       let mut acc := #[]
       if c == ``Cleap.Source.Tm.free || c == ``Cleap.Source.Tm.choice then
         if let some r := gen.roots.get? p then acc := acc.push (← instantiateMVars r)
-      -- A `let` whose body is `nzero` drops its bound term, as the translation does (`tgt`):
-      -- the roots there are never assigned and are not part of the target.
-      let dropped ← if c == ``Cleap.Source.Tm.let_ then isNZero args[4]! else pure false
+      -- A `let` whose body is `nzero`, or reads nothing of it, drops its bound term, as `tgt` does:
+      -- the roots there are never assigned and are not part of the target. Its body's roots are.
+      let dropped ← if c == ``Cleap.Source.Tm.let_ then
+          isNZero args[4]! <||> bindsUnread gen.roots p args[4]! else pure false
       let kids : List (Nat × Expr) := match c with
-        | ``Cleap.Source.Tm.let_ => if dropped then [] else [(0, args[3]!), (1, args[4]!)]
+        | ``Cleap.Source.Tm.let_ => if dropped then [(1, args[4]!)] else [(0, args[3]!), (1, args[4]!)]
         | ``Cleap.Source.Tm.choice => [(0, args[2]!), (1, args[3]!)]
         | ``Cleap.Source.Tm.succ => [(0, args[1]!)]
         | ``Cleap.Source.Tm.guard => [(1, args[3]!)]
         | ``Cleap.Source.Tm.recNat => [(0, args[2]!), (1, args[3]!), (2, args[4]!)]
+        | ``Cleap.Source.Tm.rec2 => [(0, args[2]!), (1, args[3]!), (2, args[4]!), (3, args[5]!)]
         | ``Cleap.Source.Tm.caseNat => [(0, args[2]!), (1, args[3]!), (2, args[4]!)]
         | _ => []
       for (i, k) in kids do acc := acc ++ (← walk (i :: p) k fuel)
       return acc
   let rs ← walk path src 10000
   mkListLit (mkApp (mkConst ``List [0]) (mkConst ``Nat)) rs.toList
+
+/-- The families of the alternatives of a recursion that steps by two (step A8): at zero, at one, and
+the step over the term `p` two below and the result `q` there. -/
+def recTwoFamilies (gen : Gen) (path : Path) (eargs : Array Expr) (τ : List Expr) :
+    MetaM (Expr × Expr × Expr) :=
+  withLocalDeclD `j (mkConst ``Nat) fun j => do
+    let tz ← mkLambdaFVars #[j] (← tgt gen.roots false (1 :: path) eargs[3]! τ j)
+    let to ← mkLambdaFVars #[j] (← tgt gen.roots false (2 :: path) eargs[4]! τ j)
+    let st ← withLocalDeclD `p refTy fun p => withLocalDeclD `q refTy fun q => do
+      mkLambdaFVars #[j, p, q] (← tgt gen.roots false (3 :: path) eargs[5]! (q :: p :: τ) j)
+    pure (tz, to, st)
 
 /-- The root at a source position. -/
 def rootAt (gen : Gen) (path : Path) : MetaM Expr := do
@@ -363,6 +381,12 @@ def ignoresPred (f : Expr) : MetaM Bool := do
 /-- `Demandless f` for a branch that does not read its variable. -/
 def solveUnread (log : RuleLog) (g : MVarId) : MetaM Unit := do
   let gs ← applyRule log g ``Cleap.Bridge.A7Rules.Demandless.of_unread []
+  let g ← argGoal gs `h
+  g.withContext do g.assign (← mkEqRefl (mkConst ``false))
+
+/-- `Demandless f` for the body of a `let` that does not need the variable (step A8). -/
+def solveUnneeded (log : RuleLog) (g : MVarId) : MetaM Unit := do
+  let gs ← applyRule log g ``Cleap.Bridge.A7Rules.Demandless.of_unneeded []
   let g ← argGoal gs `h
   g.withContext do g.assign (← mkEqRefl (mkConst ``false))
 
@@ -423,6 +447,10 @@ partial def emitCmp (gen : Gen) (path : Path) (m : Nat) (g : MVarId) : MetaM Uni
       let gs ← applyRule log g ``Cleap.Bridge.PairGenRules.Cmp.letDrop []
       let _ ← applyRule log (← argGoal gs `hd) ``Cleap.Bridge.PairLetF.Demandless.nzero []
       emitCmp gen (1 :: path) m (← argGoal gs `h₂)
+    else if ← bindsUnread gen.roots path eargs[4]! then
+      let gs ← applyRule log g ``Cleap.Bridge.PairGenRules.Cmp.letDrop []
+      solveUnneeded log (← argGoal gs `hd)
+      emitCmp gen (1 :: path) m (← argGoal gs `h₂)
     else if c₁ == ``Cleap.Source.Tm.var then
       let gs ← applyRule log g ``Cleap.Bridge.PairRoute.Cmp.letVar [(`x, a₁[2]!)]
       emitCmp gen (1 :: path) m (← argGoal gs `h₂)
@@ -468,7 +496,7 @@ partial def emitCmp (gen : Gen) (path : Path) (m : Nat) (g : MVarId) : MetaM Uni
     emitCmp gen (1 :: path) m (← argGoal gs `hz)
     let (_, hf) ← (← argGoal gs `hf).intro1
     emitCmp gen (2 :: path) m hf
-  | ``Cleap.Source.Tm.recNat =>
+  | ``Cleap.Source.Tm.recNat | ``Cleap.Source.Tm.rec2 =>
     refuse m!"a recursion at {← gen.pred.at_ path} where completeness is at one fuel (inside a case or as a \
       recursion's scrutinee): V4 has no `CmpF.case`"
   | _ => refuse m!"the source construct `{c}` at {toString path} in `Cmp` position: not in V4's table"
@@ -508,6 +536,10 @@ partial def emitCmpF (gen : Gen) (path : Path) (g : MVarId) : MetaM Unit := g.wi
       let _ ← applyRule log (← argGoal gs `hd) ``Cleap.Bridge.PairLetF.Demandless.nzero []
       emitCmpF gen (1 :: path) (← argGoal gs `h₂)
       return
+    if ← bindsUnread gen.roots path eargs[4]! then
+      let gs ← applyRule log g ``Cleap.Bridge.PairLetF.CmpF.letDrop []
+      solveUnneeded log (← argGoal gs `hd)
+      return ← emitCmpF gen (1 :: path) (← argGoal gs `h₂)
     let X ← rootsUnder gen e₁ (0 :: path)
     match ← fuelFree gen (0 :: path) e₁ τ with
     | some t₁ =>
@@ -545,6 +577,23 @@ partial def emitCmpF (gen : Gen) (path : Path) (g : MVarId) : MetaM Unit := g.wi
     solveSide log (← argGoal gs `hzs)
     let (_, hf) ← (← argGoal gs `hf).introN 2
     emitCmpF gen (2 :: path) hf
+    solveSide log (← argGoal gs `hfs)
+    solveSide log (← argGoal gs `hfm)
+  | ``Cleap.Source.Tm.rec2 =>
+    let s := eargs[2]!
+    let some ts ← fuelFree gen (0 :: path) s τ |
+      refuse m!"a recursion at {← gen.pred.at_ path} whose scrutinee's target depends on the fuel"
+    let (tz, to, st) ← recTwoFamilies gen path eargs τ
+    let gs ← applyRule log g ``Cleap.Bridge.A8RecTwo.CmpF.rec2
+      [(`X, ← rootsUnder gen s (0 :: path)), (`ts, ts), (`tz, tz), (`to, to), (`st, st)]
+    emitCmp gen (0 :: path) 0 (← argGoal gs `hs)
+    solveSide log (← argGoal gs `hts)
+    for (h, hm, hs, i) in [(`hz, `hzm, `hzs, 1), (`ho, `hom, `hos, 2)] do
+      emitCmpF gen (i :: path) (← argGoal gs h)
+      solveSide log (← argGoal gs hm)
+      solveSide log (← argGoal gs hs)
+    let (_, hf) ← (← argGoal gs `hf).introN 2
+    emitCmpF gen (3 :: path) hf
     solveSide log (← argGoal gs `hfs)
     solveSide log (← argGoal gs `hfm)
   | ``Cleap.Source.Tm.caseNat =>
@@ -683,6 +732,9 @@ partial def emitSnd (gen : Gen) (hσ : Expr) (path : Path) (τ : List Expr) (n :
       let gs ← applyRule log g ``Cleap.Bridge.PairLetF.Snd.letDrop []
       emitSnd gen hσ (1 :: path) (mkConst ``KicsLean.N.L.cut :: τ) n (← argGoal gs `h₂)
       return
+    if ← bindsUnread gen.roots path eargs[4]! then
+      let gs ← applyRule log g ``Cleap.Bridge.A8Unused.Snd.letUnread []
+      return ← emitSnd gen hσ (1 :: path) (mkConst ``KicsLean.N.L.cut :: τ) n (← argGoal gs `h₂)
     let t₁ ← tgt gen.roots false (0 :: path) eargs[3]! τ n
     let gs ← applyRule log g ``Cleap.Bridge.PairSound.Snd.let_ [(`t₁, t₁)]
     emitSnd gen hσ (0 :: path) τ n (← argGoal gs `h₁)
@@ -702,6 +754,18 @@ partial def emitSnd (gen : Gen) (hσ : Expr) (path : Path) (τ : List Expr) (n :
     let (vs, hf) ← (← argGoal gs `hf).introN 3
     hf.withContext do
       emitSnd gen hσ (2 :: path) (mkFVar vs[2]! :: mkFVar vs[1]! :: τ) (mkFVar vs[0]!) hf
+  | ``Cleap.Source.Tm.rec2 =>
+    let ts ← tgt gen.roots false (0 :: path) eargs[2]! τ n
+    let (tz, to, st) ← recTwoFamilies gen path eargs τ
+    let gs ← applyRule log g ``Cleap.Bridge.A8RecTwo.Snd.rec2
+      [(`hσ, hσ), (`n, n), (`ts, ts), (`tz, tz), (`to, to), (`st, st)]
+    emitSnd gen hσ (0 :: path) τ n (← argGoal gs `hs)
+    for (h, i) in [(`hz, 1), (`ho, 2)] do
+      let (js, hg) ← (← argGoal gs h).intro1
+      hg.withContext do emitSnd gen hσ (i :: path) τ (mkFVar js) hg
+    let (vs, hf) ← (← argGoal gs `hf).introN 3
+    hf.withContext do
+      emitSnd gen hσ (3 :: path) (mkFVar vs[2]! :: mkFVar vs[1]! :: τ) (mkFVar vs[0]!) hf
   | ``Cleap.Source.Tm.caseNat =>
     if gen.roots.isInner path then
       match ← knownAt path eargs[2]! τ with
@@ -1100,6 +1164,7 @@ partial def solveNoAtom (log : RuleLog) (g : MVarId) : MetaM Unit := do
     | some ``KicsLean.N.L.hole => pure ``KicsLean.N.L.NoAtom.hole
     | some ``Cleap.choice2 => pure ``Cleap.Bridge.NoAtomRules.choice2
     | some ``Cleap.Bridge.PairRec.recL => pure ``Cleap.Bridge.NoAtomRules.recL
+    | some ``Cleap.Bridge.A8RecTwo.rec2L => pure ``Cleap.Bridge.A8RecTwo.rec2L_noAtom
     | some ``Cleap.Bridge.PVal.caseL => pure ``Cleap.Bridge.NoAtomRules.caseL
     | some ``Cleap.Bridge.A7Case.caseV => pure ``Cleap.Bridge.A7Rules.caseV_noAtom
     | some ``KicsLean.ensure.L =>

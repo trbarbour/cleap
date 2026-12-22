@@ -135,16 +135,7 @@ def leadingUnknowns (q : Name) : MetaM (Array Name) := do
 
 /-- Step G10.2: the names of all the leading bindings of `q`'s skeleton (`free` or not, e.g. a shared
 choice), outermost first. -/
-def leadingBinders (q : Name) : MetaM (Array Name) := do
-  let some ci := (← getEnv).find? (`LogicSkel ++ q) | return #[]
-  let some v := ci.value? | return #[]
-  let mut v := v
-  let mut out := #[]
-  repeat
-    match v with
-    | .letE n _ _ b _ => out := out.push n; v := b
-    | _ => break
-  return out
+def leadingBinders (q : Name) : MetaM (Array Name) := skeletonBinders q
 
 /-- The leading `let` bindings of the skeleton whose value is a binary choice `a <|> b` (step G10). -/
 def leadingChoices (q : Name) : MetaM (Array Name) := do
@@ -972,6 +963,8 @@ inductive IffForm where
   /-- Two or more private binders on the number route (step M5.1, X5): the nested form on numbers,
   `∃ a, ∃ b, P ∧ v = r`. -/
   | nestedNat (privs : List (String × List String))
+  /-- Private unknowns that nothing reads leave the statement (step A8, H1); the form of the rest. -/
+  | unread (ys : List String) (form : IffForm)
   /-- No result at any input (step G12.1): every result demands a binding that always fails. A claim
   (`… ↔ False`), not a refusal (Y4). -/
   | empty
@@ -979,6 +972,7 @@ inductive IffForm where
 /-- Whether the form's statement is about a number `v`, `selGraph … (Val.ofNat v)`. -/
 def IffForm.onNat : IffForm → Bool
   | .point | .shift _ | .offset _ | .nestedNat _ => true
+  | .unread _ f => f.onNat
   | _ => false
 
 /-- The guards' conjuncts of a body read (the items' atoms, in order), skipping item `skip`. -/
@@ -1247,9 +1241,13 @@ def readTreeF : Nat → List (PrivKind × List Ident) → List SVal → Term →
         let peel ← `(Cleap.Bridge.GraphRead.sread_free_nat $tS $δ $wv)
         match r.prop with
         | some p =>
+          let pf ← `(($peel).trans (exists_congr fun $y => $(r.pf)))
+          -- Step A8 (H1): nothing reads the unknown, and a number exists.
+          unless mentions p y.getId do
+            return .ok { prop := some p,
+                         pf := ← `(($pf).trans (Cleap.Bridge.A8Unused.exists_unused (P := $p) (0 : Nat))) }
           let p ← if logic.graph.mutantSplitRead.get (← getOptions) then splitReads y 1000 p else pure p
-          return .ok { prop := some (← `(∃ $y:ident : Nat, $p)),
-                       pf := ← `(($peel).trans (exists_congr fun $y => $(r.pf))) }
+          return .ok { prop := some (← `(∃ $y:ident : Nat, $p)), pf }
         | none => return .ok { prop := none, pf := ← `(($peel).trans
             (Cleap.Bridge.GraphRead.exists_none fun $y => $(r.pf))) }
       | (.freePair, [y₁, y₂]) :: rest =>
@@ -1260,9 +1258,12 @@ def readTreeF : Nat → List (PrivKind × List Ident) → List SVal → Term →
           | .ok r => pure r
         let peel ← `(Cleap.Bridge.GraphRead.sread_free_pair $tS $δ $wv)
         match r.prop with
-        | some p => return .ok { prop := some (← `(∃ $y₁:ident $y₂:ident : Nat, $p)),
-                                 pf := ← `(($peel).trans
-                                   (exists_congr fun $y₁ => exists_congr fun $y₂ => $(r.pf))) }
+        | some p =>
+          let pf ← `(($peel).trans (exists_congr fun $y₁ => exists_congr fun $y₂ => $(r.pf)))
+          if mentions p y₁.getId || mentions p y₂.getId then
+            return .ok { prop := some (← `(∃ $y₁:ident $y₂:ident : Nat, $p)), pf }
+          return .ok { prop := some p, pf := ← `(($pf).trans
+            (Cleap.Bridge.A8Unused.exists_unused_pair (P := $p) (0 : Nat) (0 : Nat))) }
         | none => return .ok { prop := none, pf := ← `(($peel).trans
             (Cleap.Bridge.GraphRead.exists_none fun $y₁ =>
               Cleap.Bridge.GraphRead.exists_none fun $y₂ => $(r.pf))) }
@@ -1437,10 +1438,13 @@ def emitGraphIffNested (cmd q : Name) (route : GraphRoute) (binders : Array Iden
   recordRead q { thm := gi, route := route, stmt := giTy, generated := true }
   Cleap.Meta.Atomic.checkpoint "readRecord"
   if r.prop.isNone then return some (.ok .empty)
+  -- Step A8: an unknown nothing reads has no quantifier, and the report names it.
+  let unread := privBs.filterMap fun (n, k, ys) =>
+    if k.isFree && !ys.any (mentions ex ·.getId) then some n else none
   let privs := privBs.filterMap fun (n, _, ys) =>
-    if ys.isEmpty then none else some (toString n, ys.map (toString ·.getId))
-  if privs.isEmpty then return some (.ok .plain)
-  return some (.ok (if onNumbers then .nestedNat privs else .nested privs))
+    if ys.isEmpty || unread.contains n then none else some (toString n, ys.map (toString ·.getId))
+  let form : IffForm := if onNumbers then .nestedNat privs else if privs.isEmpty then .plain else .nested privs
+  return some (.ok (if unread.isEmpty then form else .unread (unread.map toString) form))
 
 /-- What a guard says of the private unknown `y`, for the selection law (steps M4.2, M5.5). -/
 inductive GuardSide where
@@ -1558,10 +1562,17 @@ def emitGraphIff (cmd q : Name) (route : GraphRoute) (binders : Array Ident) (in
         (Cleap.Bridge.GraphRead.PD.num $y₁) (Cleap.Bridge.GraphRead.PD.num $y₂)) $δ)
       let (props, chain) ← chainOf v δp br.items br.res (leafVal v)
       let rhs ← conjT props (← `($v = $(← br.resV.val)))
-      pure (← `(∀ ($v : Cleap.Source.Val $resTyS), $selV ↔ ∃ $y₁:ident $y₂:ident : Nat, $rhs),
-        ← `(fun $binders* $v => (Cleap.Bridge.GraphRead.read_free_pair $restS rfl $δ $v).trans
-          (exists_congr fun $y₁ => exists_congr fun $y₂ => $chain)),
-        IffForm.pairExist (toString y₁.getId) (toString y₂.getId))
+      let pf ← `((Cleap.Bridge.GraphRead.read_free_pair $restS rfl $δ $v).trans
+          (exists_congr fun $y₁ => exists_congr fun $y₂ => $chain))
+      if mentions rhs y₁.getId || mentions rhs y₂.getId then
+        pure (← `(∀ ($v : Cleap.Source.Val $resTyS), $selV ↔ ∃ $y₁:ident $y₂:ident : Nat, $rhs),
+          ← `(fun $binders* $v => $pf),
+          IffForm.pairExist (toString y₁.getId) (toString y₂.getId))
+      else
+        pure (← `(∀ ($v : Cleap.Source.Val $resTyS), $selV ↔ $rhs),
+          ← `(fun $binders* $v => ($pf).trans
+            (Cleap.Bridge.A8Unused.exists_unused_pair (P := $rhs) (0 : Nat) (0 : Nat))),
+          IffForm.unread [toString privName] .plain)
     else if br.resIsPriv then do
       -- D6: the result is the private unknown; the statement on numbers, `y` removed.
       let wv ← `(Cleap.Source.Val.ofNat $v)
@@ -1658,10 +1669,16 @@ def emitGraphIff (cmd q : Name) (route : GraphRoute) (binders : Array Ident) (in
     else do
       let (props, chain) ← chainOf v δy br.items br.res (leafVal v)
       let rhs ← conjT props (← `($v = $(← br.resV.val)))
-      pure (← `(∀ ($v : Cleap.Source.Val $resTyS), $selV ↔ ∃ $y:ident : Nat, $rhs),
-        ← `(fun $binders* $v => (Cleap.Bridge.GraphRead.read_free $restS rfl $δ $v).trans
-          (exists_congr fun $y => $chain)),
-        IffForm.exist l3)
+      let pf ← `((Cleap.Bridge.GraphRead.read_free $restS rfl $δ $v).trans
+          (exists_congr fun $y => $chain))
+      if mentions rhs y.getId then
+        pure (← `(∀ ($v : Cleap.Source.Val $resTyS), $selV ↔ ∃ $y:ident : Nat, $rhs),
+          ← `(fun $binders* $v => $pf), IffForm.exist l3)
+      else
+        -- Step A8 (H1): nothing reads the unknown, and a number exists.
+        pure (← `(∀ ($v : Cleap.Source.Val $resTyS), $selV ↔ $rhs),
+          ← `(fun $binders* $v => ($pf).trans (Cleap.Bridge.A8Unused.exists_unused (P := $rhs) (0 : Nat))),
+          IffForm.unread [toString y.getId] .plain)
   let mut stmt := stmt
   for b in binders.reverse do
     stmt ← `(∀ ($b : Nat), $stmt)
@@ -1865,8 +1882,13 @@ def graphIffLine (q : Name) (input : String) (r : Except Refusal IffForm) : Meta
       let rhs := match body.iff? with | some (_, r) => r | none => body
       let txt := toString (← withOptions (fun o => o.setBool `pp.fieldNotation false) (ppExpr rhs))
       -- U2, U3: the form, labelled.
-      let note := match form with
+      let rec noteOf (form : IffForm) : String := match form with
         | .plain => ""
+        | .unread ys f =>
+          let names := ", ".intercalate (ys.map (s!"`{·}`"))
+          let what := if ys.length == 1 then "is never used: its type has a value, so it leaves"
+            else "are never used: their types have values, so they leave"
+          s!"{noteOf f} ({names} {what} the statement)"
         | .exist false => " (the existential form: the private unknown is not the result, so it \
             stays quantified)"
         | .exist true => " (the existential form: an equation in the private unknown with a \
@@ -1884,13 +1906,14 @@ def graphIffLine (q : Name) (input : String) (r : Except Refusal IffForm) : Meta
             and substituted; the premise {prem} says that the substituted term is a number)"
         | .pairExist y₁ y₂ => s!" (the existential form: the private pair contributes two numbers, \
             {y₁} and {y₂}, shared by every projection of it)"
-        | .empty => ""
+        | .empty | .nestedNat [] => ""
         | .nested ps | .nestedNat ps =>
           let each := ps.map fun (n, ys) => match ys with
             | [y] => if y == n then y else s!"{n} as {y}"
             | ys => s!"the pair {n} as {", ".intercalate ys}, shared by its projections"
           s!" ({if form.onNat then "on numbers: " else ""}nested existentials in binding order, one per \
             private binder: {", ".intercalate each}; step G9.1)"
+      let note := noteOf form
       let onNat := form.onNat
       let what := if onNat then "the number" else "the result"
       let line := if form matches .empty then
@@ -1976,8 +1999,9 @@ def runGraph (q : Name) (xs : Array Name) : TermElabM Report := do
   let pos := pubs.map (·.pos)
   -- Step G11.1 (Y2): with no public binder nothing is opened.
   let (Q, pf) ← openSel ((pos.getLast?.map (· + 1)).getD 0) src pos 0
-  -- The open term, in constructor form (the renamings of the private binders evaluated).
-  let Qv ← withTransparency .all <| reduce Q
+  -- The open term, in constructor form (the renamings of the private binders evaluated), a
+  -- recursion that steps by two folded back (step A8).
+  let Qv ← foldRecTwo (← withTransparency .all <| reduce Q)
   let natTy := mkConst ``Cleap.Source.Ty.nat
   let ctxN ← mkListLit (mkConst ``Cleap.Source.Ty) (List.replicate pubs.length natTy)
   let tmTy := mkApp2 (mkConst ``Cleap.Source.Tm) ctxN natTy

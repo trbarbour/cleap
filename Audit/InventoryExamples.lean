@@ -28,6 +28,7 @@ def exampleModules : List Entry := [
     (`Cleap.Bridge.A5Tests, "the tests of step A5 (T1-T4, H1)"),
     (`Cleap.Bridge.A6Tests, "the tests of step A6 (T1-T6, H2, H3, Z8)"),
     (`Cleap.Bridge.A7Tests, "the tests of step A7 (T1-T4, H1-H3, Z6)"),
+    (`Cleap.Bridge.A8Tests, "the tests of step A8 (T1-T5, H1, H3)"),
     (`Cleap.Bridge.AbsCases, "step A3: the one extended absence library (A2's rules, vector form, divisibility) as a `RuleLib`; imports the library module `Cleap.Bridge.AbsRules` and `Cleap.Bridge.NegTable` (the `RuleLib` interface)"),
     (`Cleap.Bridge.AbsCasesTests, "the tests of step A2 (T1-T7, J1-J5)"),
     (`Cleap.Bridge.AbsLibTests, "the tests of step A3 (T1-T7)"),
