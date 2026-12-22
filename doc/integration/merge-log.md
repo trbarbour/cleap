@@ -381,6 +381,59 @@ Reading it:
 - Four landings had a refresh with a conflict (284, 286, 280, 288).
 - Before approval, "own CI and review" has a median of 32 minutes and is now the longest stage.
 
+### 3.8 The round of step I10 (22 December), from the API
+
+`scripts/merge-log.py 295 301 297 296 298 300 304 299 302 303`, run at `8066854`; the gates and the runner minutes are counted as step I10.2 defines them. 295 is step I10 itself, which landed alone; 301 is its report.
+
+| PR | opened | approved | selected | refresh | landed | approval to landing | last gate | last gate to landing | own CI and review | waiting for the front | waiting for main's run | idle before the refresh | conflict resolution | refresh run queued | refresh run | a gate other than the build | idle after the last gate | held | runner min | superseded runs min | landing run |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 295 | 03:38 | 04:29 | 04:29 | - (none) | 04:30 | 1 | memo comparison | 0.7 | 52 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 14 | 42 | 50970544515 (7 min) |
+| 301 | 04:31 | 04:32 | 04:32 | - (none) | 04:33 | 1 | review | 1.0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 50972764204 (1 min) |
+| 297 | 03:50 | 04:43 | 04:43 | 04:46 (clean) | 04:54 | 10 | all green | 0.7 | 54 | 0 | 0 | 3 | 0 | 0 | 7 | 0 | 1 | 0 | 14 | 36 | 50974972006 (7 min) |
+| 296 | 03:43 | 04:05 | 04:54 | 04:56 (clean) | 05:10 | 65 | all green | 0.5 | 22 | 48 | 2 | 0 | 0 | 0 | 14 | 0 | 0 | 0 | 19 | 48 | 50976367756 (14 min) |
+| 298 | 03:51 | 04:44 | 05:10 | 05:12 (clean) | 05:33 | 49 | all green | 0.8 | 53 | 26 | 2 | 0 | 0 | 0 | 20 | 0 | 1 | 0 | 28 | 38 | 50978797816 (20 min) |
+| 300 | 04:12 | 05:54 | 05:54 | 05:34 (clean) | 05:55 | 1 | all green | 0.7 | 102 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 27 | 56 | 50982216293 (20 min) |
+| 304 | 05:23 | 05:44 | 05:55 | 05:55 (clean) | 06:10 | 26 | all green | 0.5 | 22 | 10 | 1 | 0 | 0 | 0 | 14 | 0 | 0 | 0 | 20 | 48 | 50985421177 (14 min) |
+| 299 | 03:56 | 04:28 | 06:10 | 06:11 (clean) | 06:30 | 122 | all green | 0.4 | 32 | 102 | 1 | 0 | 0 | 0 | 19 | 0 | 0 | 0 | 25 | 68 | 50987839342 (19 min) |
+| 302 | 04:49 | 05:44 | 06:30 | 06:31 (clean) | 06:39 | 55 | all green | 0.6 | 56 | 46 | 1 | 0 | 0 | 0 | 8 | 0 | 1 | 0 | 14 | 53 | 50991024600 (8 min) |
+| 303 | 05:05 | 07:07 | 07:07 | 07:08 (clean) | 07:17 | 10 | all green | 0.7 | 121 | 0 | 0 | 1 | 0 | 0 | 8 | 0 | 1 | 0 | 17 | 23 | 50997038140 (8 min) |
+
+Landings: 10. Approval to landing: median 18.0 min, slowest 122; within 45 minutes: 6 of 10 (targets N3: median 15, nine in ten within 45).
+- last gate to landing: median 0.7 min, slowest 1.0; the last gate was all green 8 times, memo comparison 1 times, review 1 times
+- own CI and review: median 52.4 min, slowest 121
+- waiting for the front: median 5.1 min, slowest 102
+- waiting for main's run: median 0.3 min, slowest 2
+- idle before the refresh: median 0.0 min, slowest 3
+- refresh run: median 8.1 min, slowest 20
+- idle after the last gate: median 0.7 min, slowest 1
+- ready queue: at most 4; busy 2.7 h; landings per busy hour 3.66
+- runner minutes per landing (the jobs' durations): on the landing head, median 18; on superseded heads, median 45, slowest 68
+- PR 300: the frozen head's checks did not all complete green; approval taken at the landing head
+- PR 300: refreshed (clean) at 05:34, before its selection at 05:54
+
+**The table overstates the wait of 296, 298 and 299.** I10 split two files that they had edited, so each thread merged `main` once, by hand, and was reviewed again. The script takes a merge of `main` for a refresh, and so counts from the approval before it. From the moment the converted head was green and clean, the times are:
+
+| PR | ready | landed | minutes | why |
+|---|---|---|---|---|
+| 297 | 04:43 | 04:54 | 11 | |
+| 296 | 04:50 | 05:10 | 20 | behind 297 |
+| 298 | 04:53 | 05:33 | 40 | behind 296; its own run took 20 minutes |
+| 299 | 04:45 | 06:30 | 105 | 296 (which others waited for), 298, 300 and 304 went before it |
+| 300 | 05:18 | 05:55 | 37 | behind 298; its own run took 20 minutes |
+| 304 | 05:44 | 06:10 | 26 | behind 300 |
+| 302 | 05:44 | 06:39 | 55 | behind 300, 304 and 299 |
+| 303 | 07:07 | 07:17 | 10 | |
+
+With 295 and 301 (1 minute each), the median is 23 minutes and eight of ten are within 45. Neither target of N3 is met.
+
+Reading it:
+
+- **The wait is now the queue itself.** Five changes became ready between 04:43 and 05:18, and each occupies the front for 9 to 22 minutes. The last of a group of five then waits for the four before it, however short each step between them is. Those steps are short: one to two minutes from a landing to the next refresh (half a minute once the pair log had moved, PR 302), and 0.7 from the last gate to the merge.
+- **What the front costs is the build.** The refresh runs took 7 to 20 minutes, of which the self-tests took four to eight. The two of 20 minutes are changes near the root (298, 300).
+- **No refresh had a conflict,** against four of twelve in the round before. Six of the eight added examples. The generated-file refresh of I10.3 was not needed: the generated lists merged as text each time. It has run only in the test of the step's report.
+- **Possible pairs (I10.6): none of 32 admitted.** In 28 a change touches the audit's code. Two pairs, 296 with 299 and 304 with 299, were refused only because both edit the generated lists, which import every module, so that each change also "depends" on the other. If the trial is reopened, that is the rule to look at first; each would have saved 15 to 20 minutes.
+- 300 counts as approved at its landing, because its last commit that isn't a merge was red and a merge fixed it.
+
 ## 4. Summary
 
 Three rounds are logged under the single-integrator rule. 25 code PRs landed: 10 in round 1, 7 in round 2, 8 in
