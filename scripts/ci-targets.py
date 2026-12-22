@@ -21,6 +21,8 @@ Usage:
 inventory, late ones included, so their fixtures' runs need the compiled file to exist; what they test is on the
 fixtures. The stand-in is the module with its imports alone. It is refused where the module is compiled already,
 and nothing that a self-test job builds is stored. The real module is loaded by the audit job, which builds it.
+`--self-test` holds the files to this (step I12.5, L12): the stand-in's imports are the module's, no job with a stand-in
+publishes or caches anything, and no check self-test reads a late module or runs the comparison that it holds.
 
 Exit 1, with a message, when a late module does not exist, is imported by another module, or belongs to no default
 library whose modules are known, and when `built` finds a late module missing or another module compiled.
@@ -94,9 +96,65 @@ def built_fault(log: str, late: tuple[str, ...]) -> str | None:
     return None
 
 
+COMMENT: Final = re.compile(r"/-|-/|--[^\n]*")
+
+
+def header_imports(source: str) -> list[str]:
+    """The import commands of a module as Lean reads them: at its head, outside comments, up to the first other command.
+    `IMPORT` finds them by line; the self-test holds the two together."""
+    text, depth, at = "", 0, 0
+    for m in COMMENT.finditer(source):          # nested block comments; a line comment counts outside them only
+        if depth == 0:
+            text += source[at:m.start()] + " "
+        depth += {"/-": 1, "-/": -1}.get(m.group(0), 0)
+        at = m.end()
+    text += source[at:] if depth == 0 else ""
+    out: list[str] = []
+    words = text.split()
+    while words and words[0] in ("module", "prelude"):
+        words.pop(0)
+    while words:
+        command: list[str] = []
+        while words and words[0] in ("public", "private", "meta", "import", "all"):
+            command.append(words.pop(0))
+        if "import" not in command or not words:
+            break
+        out.append(" ".join([*command, words.pop(0)]))
+    return out
+
+
+PUBLISHES: Final = re.compile(r"upload-artifact|actions/cache@|actions/cache/save|use-github-cache:\s*[\"']?true|gh release|git push")
+COMPARISON: Final = re.compile(r"#audit_(?:struct|check2)_equal")
+
+
+def jobs_of(workflow: str) -> dict[str, str]:
+    """The jobs of a workflow file, as text."""
+    body = workflow.split("\njobs:\n", 1)[1]
+    starts = [*re.finditer(r"^  ([\w-]+):\n", body, re.M)]
+    return {m.group(1): body[m.end():(starts[i + 1].start() if i + 1 < len(starts) else len(body))] for i, m in enumerate(starts)}
+
+
+def stand_in_faults(workflow: str, actions: str, self_tests: dict[str, str], late: tuple[str, ...]) -> list[str]:
+    """What breaks the bounds of a stand-in. `actions`: the text of this repository's own composite actions;
+    `self_tests`: the files that the self-test jobs run."""
+    out: list[str] = []
+    jobs = jobs_of(workflow)
+    users = [n for n, text in jobs.items() if "ci-targets.py stand-in" in text]
+    if users != ["self-test"]:
+        out.append(f"a stand-in is compiled by the jobs {users}, not by self-test alone")
+    out += [f"the job {n}, which has a stand-in, publishes: {m.group(0)}" for n in users for m in PUBLISHES.finditer(jobs[n])]
+    out += [f"an action that such a job uses publishes: {m.group(0)}" for m in PUBLISHES.finditer(actions)]
+    if "ci-targets.py built" not in jobs.get("audit", "") or "stand-in" in jobs.get("audit", ""):
+        out.append("the audit job doesn't build the late modules themselves")
+    for name, text in self_tests.items():
+        if COMPARISON.search(text) or any(m in text or m.split(".")[-1] in text for m in late):
+            out.append(f"{name} tests a late module or its comparison where only a stand-in is")
+    return out
+
+
 def stand_in_source(source: str) -> str:
     """The import lines of a module, and nothing else."""
-    imports = [m.group(0) + "\n" for m in IMPORT.finditer(source)]
+    imports = [i + "\n" for i in header_imports(source)]
     if not imports:
         raise TargetError("a late module without imports")
     return "".join(imports)
@@ -141,10 +199,39 @@ def self_test() -> int:
     assert built_fault(log.replace("Built", "Replayed"), ("A.B.Late",)) == "not built by this job: A.B.Late"
     assert "compiled here" in str(built_fault(log + "✔ [4/4] Built A.B.One:c.o (2s)\n", ("A.B.Late",)))
     assert stand_in_source("import A.B\n\n/-! import C -/\n#audit\n") == "import A.B\n"
+    head = "/- import Z /- -/ -/\nmodule -- import Y\npublic import A.B\nmeta import all C\n\n/-! import D -/\nimport E\n#audit\nimport F\n"
+    assert header_imports(head) == ["public import A.B", "meta import all C", "import E"] and header_imports("def x := 1") == []
     # This tree's own late modules exist and are leaves.
     here = Path(__file__).resolve().parent.parent
     targets = build_targets(here, LATE)
     assert not any(t.lstrip("+") in LATE for t in targets)
+    # T4 of step I12: the stand-in's imports are the module's, read from the two files in both ways.
+    for m in LATE:
+        real = (here / module_path(m)).read_text(encoding="utf-8")
+        stand = stand_in_source(real)
+        assert header_imports(stand) == header_imports(real) != [] and IMPORT.findall(stand) == IMPORT.findall(real), m
+        assert COMPARISON.search(real) and not COMPARISON.search(stand), f"{m} holds no comparison to stand in for"
+    ci = (here / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+    actions = "".join(f.read_text(encoding="utf-8") for f in sorted((here / ".github/actions").rglob("action.yml")))
+    tests = {str(f.relative_to(here)): f.read_text(encoding="utf-8") for f in
+             [here / "scripts/test-checks.sh", here / "scripts/checks-lib.sh", *sorted((here / "scripts/checks.d").glob("*.sh"))]}
+    assert stand_in_faults(ci, actions, tests, LATE) == []
+    # The comparison's own self-tests, on equal and on altered walks, are modules that the build job compiles.
+    uses = [f.relative_to(here) for f in sorted((here / "Cleap/Tests").rglob("*.lean")) if COMPARISON.search(f.read_text(encoding="utf-8"))]
+    assert uses, "no test module runs the comparison"
+    # Each bound broken once.
+    step = "        run: python3 scripts/ci-targets.py stand-in\n"
+    assert ci.count(step) == 1
+    upload = "      - uses: actions/upload-artifact@v7\n"
+    for what, broken in (("publishes", (ci.replace(step, step + upload), actions, tests)),
+                         ("publishes", (ci.replace(step, step + "      - uses: actions/cache/save@v5\n"), actions, tests)),
+                         ("action", (ci, actions + upload, tests)),
+                         ("not by self-test alone", (ci.replace("  scripts:\n", "  scripts:\n" + step), actions, tests)),
+                         ("audit job", (ci.replace("ci-targets.py built", "ci-targets.py late"), actions, tests)),
+                         ("where only a stand-in is", (ci, actions, {**tests, "x.sh": "lake env lean Cleap/Bridge/AuditEqual.lean"})),
+                         ("where only a stand-in is", (ci, actions, {**tests, "x.sh": "echo '#audit_struct_equal_every 50'"}))):
+        faults = stand_in_faults(*broken, LATE)
+        assert faults and all(what in f for f in faults), (what, faults)
     print(f"ci-targets: self-test passed ({len(LATE)} late module(s))")
     return 0
 
