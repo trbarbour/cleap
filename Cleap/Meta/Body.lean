@@ -24,7 +24,7 @@ namespace Cleap.Meta
 open Lean
 
 /-- What the environment says of a constant's body. -/
-inductive Body where
+inductive BodyAnswer where
   /-- The body, or the proof. -/
   | value (e : Expr)
   /-- Declared with a body of this kind, which isn't loaded here. Not an axiom, and not known to be clean. -/
@@ -37,7 +37,7 @@ inductive Body where
   | unknown
 
 /-- The body of `n`, or why there is none. -/
-def bodyOf (env : Environment) (n : Name) : Body :=
+def bodyOf (env : Environment) (n : Name) : BodyAnswer :=
   match env.find? n with
   | .none => .unknown
   | some (.axiomInfo _) =>

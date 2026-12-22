@@ -1,5 +1,6 @@
 import Cleap.Bridge.PairGenReg
 import Cleap.Bridge.B5Tests
+import Cleap.Meta.Body
 import Cleap.Meta.CountGate
 import Cleap.Tests.CapsuleCount
 import Audit.Registration
