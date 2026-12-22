@@ -497,4 +497,6 @@ info: 'Cleap.Bridge.NegTable.RootSearch.list_eq' depends on axioms: [propext, Qu
 -/
 #guard_msgs in #print axioms Cleap.Bridge.NegTable.RootSearch.list_eq
 
+example : True := trivial
+
 end Cleap.Bridge.A6Tests
