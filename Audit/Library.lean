@@ -153,7 +153,7 @@ def runtimeModules : List Entry := [
 
 /-- The source semantics' modules. -/
 def sourceModules : List Entry := [
-    (`Cleap.Source.CaseRefine, "a case refined in its branches; the typed pairing limit (step A5, Z5, H2)"),
+    (`Cleap.Source.CaseRefine, "a case refined in its branches; a whole term refined, and its positions (steps A5, A6)"),
     (`Cleap.Source.Checked, ""),
     (`Cleap.Source.PairObs, ""),
     (`Cleap.Source.Recursion, ""),
@@ -216,6 +216,7 @@ def generatorModules : List Entry := [
 /-- The reusable bridge's modules. -/
 def bridgeModules : List Entry := [
     (`Cleap.Bridge.AbsRules, "step A1's rules of absence, indexed by certificate; reusable since step R2.6"),
+    (`Cleap.Bridge.A6Refine, "a pairing about the refined term, carried back to the original (step A6, Z2)"),
     (`Cleap.Bridge.AbsSearch, "the admissible certificates and the search by root of step R2 (B3-B6, C1, C2)"),
     (`Cleap.Bridge.AddRefRec, "the provider of the addition's derived lemma `Cleap.Std.add.toRef_rec` (step E13.1)"),
     (`Cleap.Bridge.Binder, "the typed public binder of step G6 (D1, D2): laws, selections, the number and pair instances"),

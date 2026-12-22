@@ -13,6 +13,9 @@ from the refined term (`Cleap.Source.refineAll`); every statement is about `sour
 * **T3.** A partial successor as the scrutinee, shadowing, nested cases.
 * **T4** (Z7). Two equal subterms, one source span: the message names the one that differs.
 * **T5** (Z3). A program with no such case is predicted from its own source term.
+* **T6** (Z9, H4). The summary of a chain when an entry it did not read changes, and when one it read
+  does. The listing with one summary returns the separate root requests' certificates.
+* **Z8.** The tests of step R4's summarised search, on the extended library.
 * **Z5.** Positions of the refined term, mapped back. **Z6.** A second case on the same variable.
 -/
 
@@ -330,6 +333,95 @@ theorem z5_positions :
     originOf (source% privS) [3, 1, 1] = none := by
   refine ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel⟩
 
+/-! ## T6: what the summary depends on (Z9, H4) -/
+
+section T6
+
+open Cleap.Bridge.AbsRules (firstFalse leadAtoms scanned summary_agree)
+open Cleap.Bridge.AbsCases
+open Cleap.Source (Ctx Ty Var)
+
+/-- `x ≤ 9`, `x ≤ 2`, `z ≤ 4`, then `0`; `x` innermost. -/
+def chain6 : Tm [.nat, .nat] .nat :=
+  .guard (.atom .le [(1, .here)] (-9)) (.guard (.atom .le [(1, .here)] (-2))
+    (.guard (.atom .le [(1, .there .here)] (-4)) .nzero))
+/-- `x`, `z`. -/
+def ρ6 (x z : Nat) : Env [.nat, .nat] := .cons (.ofNat x) (.cons (.ofNat z) .nil)
+
+/-- At `x = 3` the second atom is the first false one, and `z` is not read. **An irrelevant entry
+changed**: the same summary, for every `z`, by the agreement lemma. -/
+theorem t6_irrelevant (z z' : Nat) :
+    firstFalse (ρ6 3 z') (leadAtoms chain6) = firstFalse (ρ6 3 z) (leadAtoms chain6) :=
+  summary_agree fun c hc p hp => by
+    have hs : scanned (ρ6 3 z) (leadAtoms chain6) =
+        [⟨.le, [(1, .here)], -9⟩, ⟨.le, [(1, .here)], -2⟩] := rfl
+    rw [hs] at hc
+    rcases List.mem_cons.mp hc with rfl | hc
+    · cases List.mem_singleton.mp hp; rfl
+    · cases List.mem_singleton.mp hc; cases List.mem_singleton.mp hp; rfl
+
+/-- **The entry of the first false atom changed**: another summary, so none is carried from one
+environment to the next; the listing at each computes its own. -/
+theorem t6_relevant :
+    firstFalse (ρ6 3 5) (leadAtoms chain6) = some 1 ∧ firstFalse (ρ6 1 5) (leadAtoms chain6) = some 2 ∧
+    firstFalse (ρ6 1 4) (leadAtoms chain6) = none := ⟨rfl, rfl, rfl⟩
+
+/-- The certificates of a listing over the three roots of a chain, at an input. -/
+def listing6 (share : Bool) (x z : Nat) : List CertX :=
+  (rsX pairProposer [] pairTwo share).list [.guardAtom, .guardJoint, .guardBody] (ρ6 x z) chain6 (.ofNat 0)
+
+/-- At each of the inputs, the listing with one summary is the listing of separate requests, as data;
+at `(10, 0)` the head is false, at `(1, 4)` every atom holds and no root applies. -/
+theorem t6_listing :
+    listing6 true 3 5 = [.guardJoint, .guardBody .guardAtom] ∧ listing6 false 3 5 = listing6 true 3 5 ∧
+    listing6 true 1 5 = [.guardJoint, .guardBody (.guardBody .guardAtom)] ∧
+    listing6 false 1 5 = listing6 true 1 5 ∧
+    listing6 true 10 0 = [.guardAtom, .guardJoint, .guardBody .guardAtom] ∧
+    listing6 false 10 0 = listing6 true 10 0 ∧
+    listing6 true 1 4 = [] ∧ listing6 false 1 4 = [] := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+
+/-- In general (Z9): the root requests of a listing return what the separate ones return. -/
+example (names : List libX.Root) {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) (v : Val a) :
+    (rsX pairProposer).list names ρ e v = names.filterMap ((rsX pairProposer).find · ρ e v) :=
+  (rsX pairProposer).list_eq names ρ e v
+
+/-! ### Z8: step R4's tests of the summarised search, on the extended library -/
+
+/-- The summarised proposal is the plain one, at every term. -/
+example {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) :
+    proposeS pairProposer ρ none e = propose pairProposer ρ e := proposeS_eq e ρ none .none
+
+/-- The prefix of a chain one pass inspects (`true`: the atom is false). -/
+def scanLen : List Bool → Nat
+  | [] => 0
+  | f :: fs => if f then 1 else 1 + scanLen fs
+
+/-- A model of `propose`'s atom inspections on a chain that ends in no certificate: at each guard the
+head, then the rest, then, where that found nothing, the whole chain from the head. -/
+def plainInsp : List Bool → Nat
+  | [] => 0
+  | f :: fs => if f then 1 else 1 + plainInsp fs + (if fs.any id then 0 else scanLen (f :: fs))
+
+/-- A model of the inspections of a listing of `guardAtom`, `guardJoint` and `guardBody`, the replay of
+the certificates found left out: with no summary, with one per proposal call, with one per listing. -/
+def listInsp (fs : List Bool) : List Nat :=
+  let replays := 1 + scanLen fs
+  [replays + plainInsp fs.tail, replays + scanLen fs.tail,
+    scanLen fs + if fs.head? == some true then scanLen fs.tail else 0]
+
+/-- Five atoms: all true; the first false; the last false. -/
+def models : List (List Nat) :=
+  [[false, false, false, false, false], [true, false, false, false, false],
+    [false, false, false, false, true]].map listInsp
+/--
+info: [[20, 10, 5], [16, 6, 5], [10, 10, 5]]
+-/
+#guard_msgs in
+#eval models
+
+end T6
+
 /-! ## Registration and rollback on a refined program -/
 
 @[logic] def regR : N := let x : N := free; let y : N := free;
@@ -383,5 +475,22 @@ info: 'Cleap.Bridge.A6Tests.h3_sound' depends on axioms: [propext, Quot.sound]
 info: 'Cleap.Bridge.A6Tests.h3_covers' depends on axioms: [propext, Quot.sound]
 -/
 #guard_msgs in #print axioms h3_covers
+
+/--
+info: 'Cleap.Bridge.AbsRules.firstFalse_agree' depends on axioms: [propext]
+-/
+#guard_msgs in #print axioms Cleap.Bridge.AbsRules.firstFalse_agree
+/--
+info: 'Cleap.Bridge.AbsRules.summary_agree' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in #print axioms Cleap.Bridge.AbsRules.summary_agree
+/--
+info: 'Cleap.Bridge.AbsCases.listAtX_eq' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in #print axioms Cleap.Bridge.AbsCases.listAtX_eq
+/--
+info: 'Cleap.Bridge.NegTable.RootSearch.list_eq' depends on axioms: [propext, Quot.sound]
+-/
+#guard_msgs in #print axioms Cleap.Bridge.NegTable.RootSearch.list_eq
 
 end Cleap.Bridge.A6Tests
