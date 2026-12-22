@@ -108,9 +108,10 @@ def write_stand_ins(root: Path, late: tuple[str, ...]) -> None:
         if out.exists():
             raise TargetError(f"{m} is compiled already: a stand-in must not replace it")
         with tempfile.TemporaryDirectory() as d:
-            src = Path(d) / "StandIn.lean"
+            src = Path(d) / module_path(m)   # lean names the module by its path below the root
+            src.parent.mkdir(parents=True)
             src.write_text(stand_in_source((root / module_path(m)).read_text(encoding="utf-8")), encoding="utf-8")
-            r = subprocess.run(["lake", "env", "lean", "-o", str(out), str(src)], cwd=root, check=False)
+            r = subprocess.run(["lake", "env", "lean", "-R", d, "-o", str(out), str(src)], cwd=root, check=False)
         if r.returncode != 0:
             raise TargetError(f"the stand-in for {m} did not compile")
         print(f"stand-in compiled: {m}")
