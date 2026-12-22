@@ -126,6 +126,50 @@ echo 'def T.C.extra : Nat := 8' >> "$pkg/T/C.lean"
 from_artifact "$A" "$tmp/sa5"; ci_run "$tmp/sa5" green; expect "artifact: the next change builds only its own module and the root" green 2
 write_tree
 
+# CB3 (I12 L5): an early build's store arrives while the ordinary build runs, with Lake itself: the build is killed at
+# its slow module, and the run goes on from the early store. The verdict is that of an ordinary build in every case.
+race_run() {  # $1 the early store to deliver; sets VERDICT, BUILT (by the second build) and TOLD
+  rm -rf "$pkg/.lake" "$tmp/work" "$tmp/early"
+  mkdir -p "$tmp/early/unpacking"
+  cp -r "$1/." "$tmp/early/unpacking/"
+  ( for _ in $(seq 600); do [ -e "$tmp/slow-began" ] && break; sleep 0.1; done
+    mv "$tmp/early/unpacking" "$tmp/early/store" ) &
+  rm -f "$tmp/slow-began"
+  set +e
+  (cd "$pkg" && python3 "$root/scripts/early_build.py" race --early "$tmp/early" --store "$tmp/work" -- \
+     lake build --wfail -o "$tmp/live.jsonl") > "$tmp/out.txt" 2>&1
+  local rc=$?
+  set -e
+  wait
+  TOLD=$(sed -n 's/^early-build: .*"outcome": "\([a-z]*\)".*/\1/p' "$tmp/out.txt")
+  BUILT=$(sed -n 's/^early-build: .*"built_second": \([0-9]*\).*/\1/p' "$tmp/out.txt")
+  if [ "$rc" -eq 0 ]; then VERDICT=green; else VERDICT=red; fi
+}
+slow() {  # T.C takes long when it is compiled where no early build made it
+  printf '#eval do\n  IO.FS.writeFile "%s" ""\n  unless (← System.FilePath.pathExists "%s") do IO.sleep 60000\n' \
+    "$tmp/slow-began" "$tmp/fast" > "$pkg/T/C.lean"
+  echo 'def T.C.val : Nat := 3' >> "$pkg/T/C.lean"
+}
+write_tree; slow; touch "$tmp/fast"
+SE="$tmp/early-src"
+ci_run "$SE" green; expect "race: the early build" green 4
+rm "$tmp/fast"
+race_run "$SE"; expect "race: the early store wins" green 0
+[ "$TOLD" = used ] || fail "race: told $TOLD, expected used"
+[ -s "$tmp/live.jsonl" ] && python3 scripts/prune-lake-cache.py "$tmp/work" "$tmp/live.jsonl" >/dev/null \
+  || fail "race: the store that is left can't be pruned to the last build's live set"
+# What the job then saves and publishes is what an ordinary build of this tree would: the same live set.
+touch "$tmp/fast"; rm -rf "$pkg/.lake"
+(cd "$pkg" && LAKE_CACHE_DIR="$tmp/work" lake build --wfail -o "$tmp/live2.jsonl") >/dev/null 2>&1 || fail "race: the store left"
+cmp -s <(sort "$tmp/live.jsonl") <(sort "$tmp/live2.jsonl") || fail "race: another live set than an ordinary build's"
+rm "$tmp/fast"
+# An early store that isn't this tree's (the rule would refuse it) can't change a verdict: Lake compiles what it lacks.
+sed -i 's/#guard T.A.val = 1/#guard T.A.val = 2/' "$pkg/T/B.lean"
+sed -i '/unless/d' "$pkg/T/C.lean"; sed -i 's/#guard/#eval IO.sleep 5000\n#guard/' "$pkg/T/B.lean"
+race_run "$SE"; expect "race: a store of another tree, and a failing test" red -
+[ "$TOLD" = used ] || fail "race: told $TOLD, expected used"
+write_tree
+
 # The hazard behind save-on-green: keep the store after a failed --wfail build, and the warning passes.
 SH="$tmp/hazard"
 write_tree
@@ -136,4 +180,4 @@ ci_run "$SH" always
 [ "$VERDICT" = green ] \
   || fail "Lake no longer passes a stored module that warned (hazard gone): CI's save-on-green rule may be relaxed; update this test"
 
-echo "test-lake-store: cold, fetched, warning, failing test, changed import, removed module, merged stores, a store restored from an artifact: verdicts agree; save-on-green hazard present"
+echo "test-lake-store: cold, fetched, warning, failing test, changed import, removed module, merged stores, a store restored from an artifact, a race with an early build: verdicts agree; save-on-green hazard present"
