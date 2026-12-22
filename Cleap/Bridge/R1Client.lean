@@ -171,6 +171,9 @@ theorem noRule27 (v : Val (.pair .nat .nat)) : ¬ qa.negSpec.negEv ρ27 v := by
     | guardsClash _ _ =>
       exact absurd (show ValRule.libXV.root (.inr (.guardsClash 0 [])) ∈ qa.negTable.names from hc)
         (by decide +kernel)
+    | guardsCycle _ _ =>
+      exact absurd (show ValRule.libXV.root (.inr (.guardsCycle 0 [])) ∈ qa.negTable.names from hc)
+        (by decide +kernel)
     | alternatives _ =>
       exact absurd (show ValRule.libXV.root (.inr (.alternatives [])) ∈ qa.negTable.names from hc)
         (by decide +kernel)

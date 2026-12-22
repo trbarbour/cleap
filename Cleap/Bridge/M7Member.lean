@@ -21,8 +21,7 @@ open Cleap.Bridge.Alts
 open Cleap.Bridge.NegTable (EnvTotal Inp Reaches Member MemberSource WitnessSource)
 open Cleap.Bridge.ValueAnswer (candidate? reachOk reachOk_sound member? unread? Unread)
 open Cleap.Bridge.ValRule (lineCert? lineCert?_sound linesCert? linesCert?_ok linesCert?_complete linesOk linesOk_excl LineCert)
-open Cleap.Bridge.LeastPoint (leastOf)
-open Cleap.Bridge.AnyWitness (valueAt? valueAt?_sound)
+open Cleap.Bridge.AnyWitness (guardWitness?)
 
 /-! ## From a line back to the term -/
 
@@ -185,15 +184,10 @@ theorem lines_decided {Γ : Ctx} {a : Ty} {ρ : Env Γ} {e : Tm Γ a} {v : Val a
 
 /-! ## Any result -/
 
-/-- A line's result at its least numbers, checked. -/
+/-- A line's result at numbers proposed from its guards, checked. -/
 def anyLine? {Γ : Ctx} {a : Ty} {body : Tm Γ a} (input : Inp Γ) (p : List Bool × Tm Γ a) (hp : p ∈ alts body) :
     Option (Cleap.Bridge.NegTable.GenWitness body input) :=
-  match leastOf (Inp.env input) (line p.2) with
-  | none => none
-  | some us => match h : valueAt? us (Inp.env input) (line p.2) with
-    | some v => some ⟨⟨v, (valueAt?_sound h).1, (reaches_of_line hp (valueAt?_sound h).2).2.derives⟩,
-        .leastNumbers (us.take (frees body))⟩
-    | none => none
+  guardWitness? (line p.2) input (fun h => (reaches_of_line hp h).2.derives) (List.take (frees body))
 
 def firstAny? {Γ : Ctx} {a : Ty} {body : Tm Γ a} (input : Inp Γ) :
     (ps : List (List Bool × Tm Γ a)) → (∀ p ∈ ps, p ∈ alts body) →
@@ -205,7 +199,7 @@ def firstAny? {Γ : Ctx} {a : Ty} {body : Tm Γ a} (input : Inp Γ) :
     | none => firstAny? input ps fun q hq => h q (.tail _ hq)
 
 /-- **The source of the generated `q.witness?`**: `AnyWitness.source`; for a term with choices, the first
-alternative whose least numbers check. -/
+alternative whose guards give numbers that check. -/
 def anySource {Γ : Ctx} {a : Ty} (body : Tm Γ a) : WitnessSource body := fun input =>
   if 1 < (alts body).length then firstAny? input (alts body) fun _ h => h
   else Cleap.Bridge.AnyWitness.source body input
@@ -237,8 +231,15 @@ clash, numbered from 1, and why; or the first, where they all do. -/
 def anyWhy? {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) : Option (Nat × Cleap.Bridge.AnyWitness.Why) :=
   if 1 < (alts e).length then
     let ws := (lines e).zipIdx.filterMap fun (p, i) => (Cleap.Bridge.AnyWitness.why? ρ p.2).map (i + 1, ·)
-    (ws.find? fun w => match w.2 with | .clash .. => false | _ => true).or ws.head?
+    (ws.find? fun w => match w.2 with | .clash .. | .cycle .. => false | _ => true).or ws.head?
   else none
+
+/-- The edges of the cycle that certifies "no result" for a term without choices; none where the certificate is
+another one (`ValRule.guardsCert?`, which the search of every table uses). -/
+def cycleOn {Γ : Ctx} {a : Ty} (ρ : Env Γ) (e : Tm Γ a) : List Cleap.Bridge.Diff.Edge :=
+  match Cleap.Bridge.ValRule.guardsCert? ρ e with
+  | some (.guardsCycle _ is) => Cleap.Bridge.Diff.walkEdges (Cleap.Bridge.Diff.guardEdges ρ e) is
+  | _ => []
 
 /-! ## What the show command reads -/
 
@@ -257,10 +258,21 @@ def outcomePath {req : Request q.body} (_ : OutcomeG q req.input (Explained ck q
   else none
 
 /-- For each alternative: its path, how many private numbers it binds itself, and the reason that its line
-excludes the value. -/
+excludes the value; and the cycle among its guards, where that is its certificate. -/
 def outcomeLines {req : Request q.body} (_ : OutcomeG q req.input (Explained ck q tbl req)) :
-    List (List Bool × Nat × Option Reason) :=
-  (lines q.body).map fun p => (p.1, frees p.2 - frees q.body, reason (Inp.env req.input) p.2 req.v)
+    List (List Bool × Nat × Option Reason × List Cleap.Bridge.Diff.Edge) :=
+  (lines q.body).map fun p =>
+    (p.1, frees p.2 - frees q.body, reason (Inp.env req.input) p.2 req.v, cycleOn (Inp.env req.input) p.2)
+
+/-- For each alternative of a request for any result: its path, how many private numbers it binds itself, and the
+cycle among its guards, where that is its certificate. -/
+def outcomeCycles {input : Inp Γ} {E : KicsLean.Valuation → Type} (_ : OutcomeG q input E) :
+    List (List Bool × Nat × List Cleap.Bridge.Diff.Edge) :=
+  (lines q.body).map fun p => (p.1, frees p.2 - frees q.body, cycleOn (Inp.env input) p.2)
+
+/-- The cycle among the guards of a term without choices. -/
+def outcomeCycle {input : Inp Γ} {E : KicsLean.Valuation → Type} (_ : OutcomeG q input E) : List Cleap.Bridge.Diff.Edge :=
+  cycleOn (Inp.env input) q.body
 
 /-- The alternative left open, and why (`undecided?`). -/
 def outcomeUndecided {req : Request q.body} (_ : OutcomeG q req.input (Explained ck q tbl req)) :
