@@ -1225,6 +1225,13 @@ class Orders:
     by_second: Step
 
 
+def reached(rev: str, files: frozenset[str]) -> frozenset[str]:
+    """The modules of `rev` whose build depends on `files`: every one, when the build configuration is among them."""
+    if any(excluded_kind(p) == "toolchain" for p in files):
+        return frozenset(m for p in git("ls-tree", "-r", "--name-only", rev).splitlines() if (m := module_of(p)) is not None)
+    return rebuild_set(rev, files)
+
+
 def next_step(main: str, head: str) -> tuple[Step, str]:
     """Landing `head` on `main`, and the commit that `main` would then be. What must be built again are the modules that
     both the change and what landed since it was last tested reach: the rest is in the store of one side or the other."""
@@ -1239,7 +1246,7 @@ def next_step(main: str, head: str) -> tuple[Step, str]:
     mine = change_files(main, head)
     if is_docs_only(mine):
         return Step(0, BETWEEN_MIN), new
-    modules = len(rebuild_set(new, mine) & rebuild_set(new, change_files(head, main)))
+    modules = len(reached(new, mine) & reached(new, change_files(head, main)))
     return Step(modules, BETWEEN_MIN + RUN_MIN + MODULE_MIN * modules), new
 
 
@@ -2007,6 +2014,10 @@ def self_test_queue() -> None:
         c = q.seen[8].events[0]
         assert isinstance(c, record.OvertakeCost) and (c.by, c.reason, c.left_min) == (7, "8 builds on it", 25), c
         assert (c.lands_in_min, c.this_second) == ((26, 2) if takes else (None, None)), c
+    # A change of the build configuration reaches every module (the estimate needs no Lean, only this repository).
+    whole = reached("HEAD", frozenset({"lean-toolchain"}))
+    assert reached("HEAD", frozenset({"doc/CHECKS.md"})) == frozenset() and "KicsLean.Core" in whole, len(whole)
+    assert "KicsLean.Core" in reached("HEAD", frozenset({"KicsLean/Core.lean"})) < whole
     # A blocked change isn't overtaken; one that isn't ready is left, and the run says so.
     q = Simulated(dict(three), blocked={8: "PR 7"})
     assert land(q, [7, 9], True) == (0, [9, 7]) and q.seen[8].events == ()

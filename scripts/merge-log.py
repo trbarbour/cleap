@@ -707,7 +707,7 @@ def pair_of(repo: str, pr: int, front: int, commit: str, run: int, attempt: int 
     began = need(ts(r["run_started_at"]), "run")
     main_jobs = [j for x in mains for j in gh_pages(f"repos/{repo}/actions/runs/{x['id']}/jobs", "jobs") if j["name"] == BUILD_CHECK]
     main_s = [minutes(need(ts(x["completed_at"]), "step") - need(ts(x["started_at"]), "step")) * 60 for j in main_jobs[-1:]
-              for x in j["steps"] if x["name"] == "Build" and x["completed_at"]]
+              for x in j["steps"] if x["name"] == "Build" and x["conclusion"] == "success"]
     return Pair(pr, front, by_hand, tree_of(repo, r["head_sha"]) == tree_of(repo, commit), ended,
                 any(e["conclusion"] == "success" for e in early), build_s, sum(runner_minutes_of(repo, e["id"]) for e in early),
                 sum(compiled_by(repo, j["id"]) for j in own), need(ts(build["started_at"]), "build"), need(ts(build["completed_at"]), "build"),
