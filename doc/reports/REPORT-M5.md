@@ -77,6 +77,7 @@ So one fibre isn't enough: the reader would return a **list** of fibres, and a c
 ## 5. Choices made, and one disagreement
 
 - **The certificate carries its pieces** (`ValCert.fibreCover pieces`), and the checker recomputes the fibre from the term. The certificate can't therefore claim a wrong fibre.
+- **Numbers only with a public input and no shared choice.** The nested form is stated on numbers (`v = a + b` with `v : Nat`) for a request with a public input whose private bindings are all unknowns. A graph with a shared choice, or of a closed request (step G11), keeps its form on values, because `#logic_graph_decide` reads that form.
 - **The value's name in a message is `v`**, or `value` if a public input is called `v`.
 - **Names come by position** from the graph's record, not by matching (X8).
 - **Pieces are searched for as at most two** (F2 shows that is complete in scope). The checker accepts any number.
