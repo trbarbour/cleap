@@ -16,6 +16,7 @@ This is a sequence of reviewable changes. None of the proposed modules, commands
 | E1. Evidence and tier 2 | A1 and explicit demand rules | Stable proof interface, correctly checked preconditions and honest diagnostics |
 | F1. Fairness and cost | A stated source fragment and scheduling assumptions | Finite-derivation coverage and one mode-specific cost theorem |
 | C1. CLP, capsules and optimisations | R2 plus the relevant observation and progress laws | Checked model transformations and preservation under the exposed observations |
+| [L25–L26. Module boundaries](TASK-MODULES.md) | Start at the foundations alongside other work | Public client proofs, deliberate failures, unchanged audit coverage and measured propagation on both sides of a boundary |
 
 R1 may start alongside S1. It becomes a source-language result only after a correspondence theorem. The audit inventory may initially record existing exceptions. New verified claims must state their actual assumptions.
 

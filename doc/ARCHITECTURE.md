@@ -1,6 +1,6 @@
 # CLeaP architecture principles
 
-15 December 2026 · Updated 17 December for L24 · Supplement to [DESIGN.md](DESIGN.md) · [Adoption plan and acceptance tests](ADOPTION.md)
+15 December 2026 · Updated 22 December for L25 and L26 · Supplement to [DESIGN.md](DESIGN.md) · [Adoption plan and acceptance tests](ADOPTION.md)
 
 **A CLeaP program describes a relation. A run spends a finite budget finding evidence about that relation.** A successful run may represent infinitely many solutions. An unsuccessful run can establish impossibility only if it carries an adequate completeness argument.
 
@@ -24,6 +24,8 @@ Keep [L1–L12](DESIGN.md#requirements). The following obligations are summarise
 | L22 | Explicit proof obligations | Can another prover or a human supply the same evidence? |
 | L23 | [Architectural integrity](#9-architectural-integrity) | What would we choose today if we were starting from scratch, and why? |
 | L24 | [Weakest sufficient assumptions](#10-weakest-sufficient-assumptions) | Which guarantee would fail if we dropped this assumption? |
+| L25 | [Information hiding](#11-information-hiding) | What can this client observe if the implementation changes? |
+| L26 | [Stable dependencies](#12-stable-dependencies) | Which clients must rerun, and which should be unaffected? |
 
 ## 1. Give the source a meaning before choosing an algorithm
 
@@ -213,6 +215,34 @@ For each capability, state what its consumer must be able to conclude. Require o
 L24 and L13 answer independent questions. L24 asks *which property does the client need?* L13 asks *which data must the client be able to compute?* A proof of eventual delivery can live in `Prop`. A scheduler that calculates a sufficient budget needs an executable bound in `Type` and a proof that it suffices. An executable uniform fee cap meets the second test but excludes a policy that charges half of each share and still delivers any finite target. Conversely, a bare existence proof of a sufficient budget leaves the scheduler without a number to use.
 
 See [the K2 recommendations](REVIEW-K2-DESIGN.md) for the delivery example and its consequences for scheduling and source translation.
+
+## 11. Information hiding
+
+**L25. Give each client the smallest interface that expresses what it needs.** A definition's public type, its equations, its body and its executable code convey different information. Decide which of these the client is entitled to use. Keep the rest private.
+
+For example, a client proving `double n = n + n` by `rfl` depends on how `double` reduces. Replacing the body with `2 * n` can break the proof while preserving the mathematical function. If the client needs only the equation, export the theorem and prove it beside the implementation. If reduction itself is promised, expose it deliberately and test the computation. Preserve the witness computation required by L13.
+
+L24 limits the laws a provider must satisfy. L25 limits the details a consumer can rely on. A library may require exactly the right laws and still expose enough implementation detail for every proof to depend on the wrong thing.
+
+**Review test.** Replace an algorithm and its proof with a different implementation satisfying the same contract. Which clients now fail? For each failure either restore the boundary or document the additional guarantee. Include generated declarations, registered facts, instances and elaboration effects in the test where clients observe them.
+
+## 12. Stable dependencies
+
+**L26. Direct dependencies towards stable contracts.** The wider the use of a component, the stronger the reason to separate its stable responsibilities from frequently changing algorithms and inputs. Keep general correctness proofs independent of the particular generator where their statements permit it. Keep the generator independent of its catalogue of applications.
+
+A changed generator can require regeneration even if its type is unchanged. A changed example should affect its own users and the whole-project checks that consume it. A new inventory entry should require reconsidering coverage, without making every generator depend on the inventory. An unchanged answer set alone does not justify reusing a stale audit, since the assumptions used to compute it can change.
+
+**Review test.** Name one edit that must propagate and one that should stop. Identify the first consumer in each case and the dependency that explains it. Distinguish checking a new input, recompiling the checker and relinking an executable. Measure actual work when a widely used boundary moves. Record a toolchain limitation separately from a semantic dependency.
+
+### Working conventions for L25 and L26
+
+* Use Lean's explicit `module` system for migrated code and new files whose dependencies permit it. Prefer narrow internal imports. Reserve umbrella imports for convenience at the public entry point and for clients explicitly testing that entry point.
+* Export names, equations and laws deliberately. Use `public import` for intended re-exports. Keep `@[expose]`, `import all` and compile-time imports as narrow as their consumers allow. Explain exceptional access at the boundary and record what would fail without it.
+* Separate representations from their builders, private state from operations on it, and reusable fixtures from tests. Split files when this removes an actual dependency. Avoid a separate abstraction for every declaration.
+* Give the lifter and auditor the access they need. If required implementation information is unavailable, reject the operation with an explanation. Never treat an inaccessible body as evidence of purity or absence of axioms.
+* Keep global completeness checks independent of the list they check. Where a list changes frequently, prefer supplying it as input to a stable checker. Retain independent discovery and check for omissions.
+
+The [migration brief](TASK-MODULES.md) applies these conventions to the current tree. They take effect as design rules now. Existing code migrates in dependency order.
 
 ## Further reading
 
